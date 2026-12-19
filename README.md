@@ -375,3 +375,79 @@ Restam sintetizados apenas sons sem gravação licenciável adequada:
 interface, dano no corpo, efeitos de entidade/magia e goteira interior.
 Fontes Cinzel, Alegreya e Alegreya Sans: SIL Open Font License (OFL),
 subset embutido.
+
+## V7 — Ambiente, Personagens, UX/UI, Áudio, Luz e Performance M1 (2026-12-19)
+
+Aplicação conjunta dos MASTER PROMPTS de Felipe (ambiente AAA,
+personagens/animação, UX/UI, direção de áudio, lighting/cinematografia
+e performance Apple M1), adaptada com honestidade ao Three.js/web.
+
+### Ambiente — território, não parque temático
+- Cadeia montanhosa monumental em 3 camadas de silhueta com perspectiva
+  atmosférica manual (névoa própria por camada), abertura ao sul.
+- Marcos colossais inalcançáveis: Torre do Sino Caído (janela acesa),
+  O Vigia de Pedra ajoelhado a leste, Aqueduto dos Mortos quebrado,
+  Portal do Sul. Fascínio pelo inalcançável, escala que humilha.
+- Identidade por território: planície de cinza com capim seco
+  instanciado, bosque verde-negro, lago frio, encosta da montanha,
+  Stonerange, pátio da catedral. Árvores de cinza, agulhas de pedra,
+  afloramentos — silêncio, vazio e distância como composição.
+- Vistas compostas: arcos de saída emolduram catedral/vale/planície/
+  bosque; Claustro arruinado e Mirante do Vigia com lore; gargantas
+  claustrofóbicas nos caminhos de montanha/castelo/bosque.
+- Feixes de luz cinematográficos e brasas distantes à noite.
+
+### Personagens e armaduras D&D 3.0
+- 12 categorias com modelo próprio (não troca de cor): acolchoada,
+  couro, couro batido, camisa de malha, gibão de peles, escamas,
+  malha, peitoral, talas, bandas, meia-armadura, completa (grande
+  elmo, sabatões, ombreiras enormes — reconhecível à distância).
+  Geometria modular em camadas sobre o corpo; materiais por tipo
+  (aço polido/escurecido, ferro oxidado, bronze, couro, linho, lã,
+  pele, osso, madeira) reagindo diferente à luz. Peso em kg real
+  entra na carga. Ferreiro gira o catálogo inteiro no estoque.
+- Escudos broquel/pequeno/grande/torre com modelo próprio — tecla **G**.
+- Biotipos por NPC (alto/magro/robusto/idoso curvado), assimetria
+  facial, arquétipos novos com silhueta de função: Guarda do Portão,
+  Mercenário sem Senhor, Viajante da Estrada Morta, Marta a Feirante.
+- Vida: respiração, piscar sem ciclo mecânico, cabeça baixa e braços
+  cruzados na chuva, tremor no frio, capa no vento; jogador inclina
+  na encosta e carrega o peso da armadura no tronco/respiração/capa.
+
+### UX/UI — interface serve ao jogo
+- HUD contextual: some na exploração tranquila, volta no combate.
+  Modos **Imersivo/Padrão/Expandido** (tecla **U**), opacidade e
+  escala configuráveis, contraste alto e reduzir movimento nas
+  configurações (persistido).
+- Inventário compara contra o equipado com setas e texto (proteção,
+  peso, mobilidade, calor / dano, alcance, stamina) — sem depender
+  só de cor; categoria D&D e kg no tooltip.
+- Clique no mapa põe marca própria; a bússola aponta para ela quando
+  não há objetivo. Gamepad: analógico move/gira câmera, botões
+  rolam/atacam/curam/interagem/abrem mapa.
+
+### Áudio — silêncio como composição
+- Estados adaptativos sobre as gravações reais CC0: quietude,
+  curiosidade, inquietação, tensão, confronto, consequência.
+  Textura respira em ciclos longos (silêncio composto); drone de
+  tensão = sino real desacelerado e raro, sem sintetizar genérico.
+- Foley por superfície (pedra/lama/neve/madeira/água) e assinatura
+  da armadura (metal pesado anuncia o passo, sem caixa de ferramentas).
+
+### Luz — Lighting Bible resumida
+- Pretos profundos sem esmagar, cinza mineral, fogo quente orgânico,
+  exterior frio difuso, carmesim só narrativo (chefe/fogueira).
+- Presets por bioma/hora/interior: vila dia/noite, amanhecer,
+  entardecer, bosque, planície, montanha, catedral, cripta, mina,
+  taverna, castelo, chefe — exposição, temperatura do sol/lua,
+  névoa com identidade. Chuva molha materiais (reflexo contido);
+  tempestade tem clarão de relâmpago breve.
+
+### Performance — M1 OPTIMIZED MASTER
+- Preset próprio para o MacBook Air M1 (passivo): resolução interna
+  alvo 1600×1000, nunca Retina nativo contínuo; escalonamento
+  dinâmico imperceptível mirando 30 FPS estáveis; culling mais justo
+  sem matar marcos; sombra 1536 focada perto do jogador.
+- Profiler embutido (`__barathrum73.perf.report()`): frame time
+  médio, 1% low, 0,1% low, resolução interna, draw calls, triângulos.
+  Medição real de FPS/térmico só no M1 físico; headless é estimativa.
