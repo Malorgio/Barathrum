@@ -53765,7 +53765,7 @@ if ( typeof window !== 'undefined' ) {
 }
 
 
-const T3={ACESFilmicToneMapping,AdditiveBlending,BackSide,BoxGeometry,BufferAttribute,BufferGeometry,CanvasTexture,CatmullRomCurve3,CircleGeometry,Clock,Color,ConeGeometry,CylinderGeometry,DirectionalLight,DodecahedronGeometry,DoubleSide,Euler,ExtrudeGeometry,Float32BufferAttribute,FogExp2,Group,HemisphereLight,InstancedMesh,MathUtils,Matrix4,Mesh,MeshBasicMaterial,MeshStandardMaterial,NoColorSpace,Object3D,OctahedronGeometry,PCFSoftShadowMap,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,Raycaster,RepeatWrapping,SRGBColorSpace,Scene,ShaderMaterial,Shape,SphereGeometry,Sprite,SpriteMaterial,TextureLoader,TorusGeometry,Vector2,Vector3,WebGLRenderer};
+const T3={ACESFilmicToneMapping,AdditiveBlending,BackSide,BoxGeometry,BufferAttribute,BufferGeometry,CanvasTexture,CatmullRomCurve3,CircleGeometry,Clock,Color,ConeGeometry,CylinderGeometry,DirectionalLight,DodecahedronGeometry,DoubleSide,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FogExp2,Group,HemisphereLight,InstancedMesh,MathUtils,Matrix4,Mesh,MeshBasicMaterial,MeshStandardMaterial,NoColorSpace,Object3D,OctahedronGeometry,PCFSoftShadowMap,PMREMGenerator,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,Raycaster,RepeatWrapping,SRGBColorSpace,Scene,ShaderMaterial,Shape,SphereGeometry,Sprite,SpriteMaterial,TextureLoader,TorusGeometry,Vector2,Vector3,WebGLRenderer};
 
 
 
@@ -53787,10 +53787,10 @@ const hemi=new T3.HemisphereLight(0x8fa3c0,0x1c1712,0.62);scene.add(hemi);
 const celestialLight=new T3.DirectionalLight(0xc4d4ea,1.05);
 celestialLight.position.set(-40,60,-30);celestialLight.castShadow=true;
 celestialLight.shadow.mapSize.set(2048,2048);
-celestialLight.shadow.camera.left=-90;celestialLight.shadow.camera.right=90;
-celestialLight.shadow.camera.top=90;celestialLight.shadow.camera.bottom=-90;
+celestialLight.shadow.camera.left=-58;celestialLight.shadow.camera.right=58;
+celestialLight.shadow.camera.top=58;celestialLight.shadow.camera.bottom=-58;
 celestialLight.shadow.camera.near=1;celestialLight.shadow.camera.far=260;
-celestialLight.shadow.bias=-0.0004;celestialLight.shadow.normalBias=0.03;
+celestialLight.shadow.bias=-0.0002;celestialLight.shadow.normalBias=0.055;
 scene.add(celestialLight);scene.add(celestialLight.target);
 
 /* ---- ciclo do dia: sol, lua, céu e luz por hora (indoors não vaza) ---- */
@@ -54341,7 +54341,7 @@ function fence(x1,z1,x2,z2){
 }
 fence(-34,-4,-34,24);fence(-34,24,-12,24);fence(12,26,34,26);fence(34,26,34,6);
 {
-  const cropMat=new T3.MeshStandardMaterial({color:0x6b5a33,roughness:1});
+  const cropMat=new T3.MeshStandardMaterial({color:0x4a3d24,roughness:1});
   const cropGeo=new T3.ConeGeometry(0.16,1.05,5);
   const crops=new T3.InstancedMesh(cropGeo,cropMat,700);
   const m4=new T3.Matrix4();let ci=0;
@@ -55163,7 +55163,7 @@ function secondaryBonfire(x,z,name){
   /* MONTANHAS NEVADAS (noroeste) */
   {
     const rockM=new T3.MeshStandardMaterial({color:0x4c4f55,roughness:1,flatShading:true});
-    const snowM=new T3.MeshStandardMaterial({color:0xf2f6fb,map:texSnow,roughness:0.85,flatShading:true});
+    const snowM=new T3.MeshStandardMaterial({color:0xc9d2dc,map:texSnow,roughness:0.85,flatShading:true});
     const peaks=[[-150,-128,34,52],[-122,-142,28,44],[-168,-96,26,40],[-108,-112,20,32],
                  [-142,-84,17,27],[-92,-132,15,24]];
     for(const [x,z,r,h] of peaks){
@@ -55171,8 +55171,8 @@ function secondaryBonfire(x,z,name){
       const peak=new T3.Mesh(new T3.ConeGeometry(r,h,7),rockM);
       peak.position.set(x,y+h/2,z);peak.rotation.y=Math.random()*3;
       peak.castShadow=peak.receiveShadow=true;scene.add(peak);
-      const cap=new T3.Mesh(new T3.ConeGeometry(r*0.42,h*0.42,7),snowM);
-      cap.position.set(x,y+h*0.79,z);cap.rotation.y=peak.rotation.y;scene.add(cap);
+      const cap=new T3.Mesh(new T3.ConeGeometry(r*0.3,h*0.3,7),snowM);
+      cap.position.set(x,y+h*0.85,z);cap.rotation.y=peak.rotation.y;scene.add(cap);
       obstacles.push({x,z,r:r*0.55});}
     // neve no chão da encosta
     const snowGround=new T3.Mesh(new T3.CircleGeometry(52,26),
@@ -55872,8 +55872,9 @@ const POND={x:34,z:40,r:13};
       th.position.set(tx,groundH(tx,tz)+0.5,tz);th.rotation.z=(Math.random()-0.5)*0.6;scene.add(th);}}
   // calçamento de pedra no caminho da capela
   for(let i=0;i<18;i++){const z=4-i*2.1;
-    const st=new T3.Mesh(new T3.BoxGeometry(2.5,0.09,1.9),i%2?stone:stoneD);
-    st.position.set((Math.random()-0.5)*0.3,groundH(0,z)+0.07,z);st.receiveShadow=true;scene.add(st);}
+    const st=new T3.Mesh(new T3.BoxGeometry(2.3,0.07,1.95),stoneD);
+    st.position.set((Math.random()-0.5)*0.22,groundH(0,z)+0.035,z);
+    st.rotation.y=(Math.random()-0.5)*0.06;st.receiveShadow=true;scene.add(st);}
 }
 /* ---- arredores vastos: bosque, campos, caminho longo, ruínas afastadas ---- */
 {
@@ -55907,7 +55908,7 @@ const POND={x:34,z:40,r:13};
   trunks.castShadow=cans.castShadow=true;scene.add(trunks);scene.add(cans);
   // campos vastos ao sul e a leste (instanciado)
   const cropG=new T3.ConeGeometry(0.16,1.05,5);
-  const cropM=new T3.MeshStandardMaterial({color:0x6b5a33,roughness:1});
+  const cropM=new T3.MeshStandardMaterial({color:0x4a3d24,roughness:1});
   const crops2=new T3.InstancedMesh(cropG,cropM,900);
   for(let i=0;i<900;i++){const south=i<560;
     const x=south?-46+Math.random()*52:40+Math.random()*34;
@@ -56613,17 +56614,17 @@ function terrainAt(zone,x,z){
 }
 /* ---- clima: influencia o jogo de verdade ---- */
 const weather={kind:'nevoa',timer:80,label:'névoa densa',dark:0.5,cold:0.7,wind:0.35,rain:false,
-  fog:0.026,rainAmt:0,snow:0,storm:0,clear:0,windDir:0.8,next:null,flashT:0,thunderT:0,
+  fog:0.012,rainAmt:0,snow:0,storm:0,clear:0,windDir:0.8,next:null,flashT:0,thunderT:0,
   cur:{dark:0.5,cold:0.7,wind:0.35,fog:0.026,rainAmt:0,snow:0,storm:0,clear:0}};
 const WEATHERS=[
-  {kind:'nevoa',label:'névoa densa',icon:'≋',dark:0.5,cold:0.7,wind:0.35,rain:false,fog:0.03,rainAmt:0,snow:0,storm:0,clear:0,price:1.05},
-  {kind:'vento',label:'vento frio',icon:'➤',dark:0.32,cold:1.25,wind:1.5,rain:false,fog:0.015,rainAmt:0,snow:0,storm:0,clear:0,price:1.0},
-  {kind:'chuva',label:'chuva',icon:'☂',dark:0.45,cold:1.0,wind:0.6,rain:true,fog:0.02,rainAmt:0.65,snow:0,storm:0,clear:0,price:1.1},
-  {kind:'tempestade',label:'tempestade',icon:'⚡',dark:0.62,cold:1.15,wind:1.7,rain:true,fog:0.024,rainAmt:1,snow:0,storm:1,clear:0,price:1.25},
-  {kind:'neve',label:'neve caindo',icon:'❄',dark:0.4,cold:1.45,wind:0.7,rain:false,fog:0.022,rainAmt:0,snow:1,storm:0,clear:0,price:1.15},
-  {kind:'noite',label:'noite fechada',icon:'☾',dark:0.78,cold:0.8,wind:0.3,rain:false,fog:0.018,rainAmt:0,snow:0,storm:0,clear:0,price:1.05},
+  {kind:'nevoa',label:'névoa densa',icon:'≋',dark:0.5,cold:0.7,wind:0.35,rain:false,fog:0.014,rainAmt:0,snow:0,storm:0,clear:0,price:1.05},
+  {kind:'vento',label:'vento frio',icon:'➤',dark:0.32,cold:1.25,wind:1.5,rain:false,fog:0.0075,rainAmt:0,snow:0,storm:0,clear:0,price:1.0},
+  {kind:'chuva',label:'chuva',icon:'☂',dark:0.45,cold:1.0,wind:0.6,rain:true,fog:0.010,rainAmt:0.65,snow:0,storm:0,clear:0,price:1.1},
+  {kind:'tempestade',label:'tempestade',icon:'⚡',dark:0.62,cold:1.15,wind:1.7,rain:true,fog:0.013,rainAmt:1,snow:0,storm:1,clear:0,price:1.25},
+  {kind:'neve',label:'neve caindo',icon:'❄',dark:0.4,cold:1.45,wind:0.7,rain:false,fog:0.011,rainAmt:0,snow:1,storm:0,clear:0,price:1.15},
+  {kind:'noite',label:'noite fechada',icon:'☾',dark:0.78,cold:0.8,wind:0.3,rain:false,fog:0.0045,rainAmt:0,snow:0,storm:0,clear:0,price:1.05},
   {kind:'limpo',label:'céu limpo estrelado',icon:'✦',dark:0.14,cold:0.45,wind:0.12,rain:false,fog:0.009,rainAmt:0,snow:0,storm:0,clear:1,price:0.9},
-  {kind:'calma',label:'calmaria',icon:'○',dark:0.22,cold:0.4,wind:0.15,rain:false,fog:0.012,rainAmt:0,snow:0,storm:0,clear:0.4,price:0.97}
+  {kind:'calma',label:'calmaria',icon:'○',dark:0.22,cold:0.4,wind:0.15,rain:false,fog:0.006,rainAmt:0,snow:0,storm:0,clear:0.4,price:0.97}
 ];
 function pickNextWeather(){
   // clima conversa com a hora: trevas fechadas não caem no meio-dia,
@@ -57052,29 +57053,23 @@ function updateVillagers(dt){
       const terr=terrainAt('vila',v.pos.x,v.pos.z);
       v.pos.x+=Math.sin(v.yaw)*speed*terr.speed*dt;
       v.pos.z+=Math.cos(v.yaw)*speed*terr.speed*dt;
-      v.walkPh+=dt*speed*1.9;collide(v.pos,0.5,'vila');
+      v.walkPh+=dt*speed*2.8;collide(v.pos,0.5,'vila');
     }
     v.g.position.set(v.pos.x,groundH(v.pos.x,v.pos.z)+
       (speed<0.1?Math.sin(t*1.7+v.home.x)*0.015:0),v.pos.z);
     v.g.rotation.y=lerpAngle(v.g.rotation.y,v.yaw,Math.min(1,dt*7));
-    const sw=Math.sin(v.walkPh)*Math.min(speed/3,1)*0.6;
-    if(v.k.legL){v.k.legL.rotation.x=sw;v.k.legR.rotation.x=-sw;}
-    if(v.atkT<=0){
-      if(speed>2.2){v.k.armR.rotation.x=sw*1.5;v.k.armL.rotation.x=-sw*1.5;} // fugindo: braços bombeiam
-      else if(speed>0.1){v.k.armR.rotation.x=sw;v.k.armL.rotation.x=-sw;}
-      else if(v.isDwarf&&dist>=6&&dayCycle.daylight>0.2){ // martelando na forja (de dia)
+    animateRig(v.k,v.walkPh,speed,v.atkT>0?v.atkT/0.7*0.46:0,0,v.hurtT,dt);
+    if(v.atkT<=0&&speed<=0.1){
+      if(v.isDwarf&&dist>=6&&dayCycle.daylight>0.2){ // martelando na forja (de dia)
         const wk=Math.sin(t*5.2+v.home.x*3);
         v.k.armR.rotation.x=-1.5+Math.max(wk,0)*1.7;v.k.armL.rotation.x=-0.5;
-        v.g.rotation.x=0.1+Math.max(wk,0)*0.08;}
+        v.k.torso.rotation.x=0.16+Math.max(wk,0)*0.14;}
       else if(!v.named&&dist>=10&&v.schedMode==='trabalho'){
-        // trabalhando: ferramenta sobe e desce
         const wk=Math.sin(t*2.1+v.home.x*3);
         v.k.armR.rotation.x=-0.7+wk*0.85;v.k.armL.rotation.x=-0.4+wk*0.4;
-        v.g.rotation.x=0.14+Math.max(wk,0)*0.1;}
-      else{v.k.armR.rotation.x=Math.sin(t*0.9+v.home.x)*0.06; // encarando, imóvel
-        v.k.armL.rotation.x=-v.k.armR.rotation.x;v.g.rotation.x=0;}
+        v.k.torso.rotation.x=0.2+Math.max(wk,0)*0.16;}
     }
-    if(speed>0.1)v.g.rotation.x=speed>2.2?0.2:0.06;
+    v.g.rotation.x=0;
     setRigHurt(v.k,v.hurtT>0);
   }
 }
@@ -57621,7 +57616,15 @@ function animateRig(k,ph,speed,atkT,rollT,hurtT,dt,atkDur=0.46,rollDur=0.52){
       +Math.sin(now*0.7+ph)*0.015*(1-sf);
     k.head.rotation.z=-Math.sin(ph-0.6)*0.035*sf;}
   if(k.cape){k.cape.rotation.x=0.1+sf*0.34+run*0.3+Math.sin(now*2.1+ph)*0.045;
-    k.cape.rotation.z=Math.sin(ph-0.9)*0.09*sf+Math.sin(now*1.3)*0.02;}
+    k.cape.rotation.z=Math.sin(ph-0.9)*0.09*sf+Math.sin(now*1.3)*0.02;
+    const cp=k.cape.geometry.attributes.position;
+    if(!k.cape.userData.base)k.cape.userData.base=cp.array.slice();
+    const base=k.cape.userData.base,amp=0.05+sf*0.1+run*0.08;
+    for(let i=0;i<cp.count;i++){const by=base[i*3+1],bx=base[i*3];
+      const hang=Math.min(1,Math.max(0,(0.45-by)/1.1));
+      cp.array[i*3+2]=base[i*3+2]+Math.sin(now*3.1+ph+by*2.6+bx*1.8)*amp*hang
+        +hang*hang*(sf*0.16+run*0.14);}
+    cp.needsUpdate=true;}
   const setElbows=(l,r)=>{if(J.elbowL){J.elbowL.rotation.x=l;J.elbowR.rotation.x=r;}};
   if(atkT>0){
     const t=1-atkT/atkDur,fam=k.atkFamily||'slash';
@@ -57684,11 +57687,14 @@ function animateRig(k,ph,speed,atkT,rollT,hurtT,dt,atkDur=0.46,rollDur=0.52){
     k.torso.rotation.x-=0.32*h;k.armL.rotation.x-=0.85*h;k.armR.rotation.z-=0.45*h;
     if(k.hips)k.hips.rotation.z+=0.08*h;}
   if(rollT>0){const t=1-rollT/rollDur;
+    const ss=(a,b,x)=>{const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u);};
+    const w=ss(0,0.2,t)*(1-ss(0.72,1,t)); // recolhe e abre: sem corte seco
     k.g.rotation.x=-t*Math.PI*2;
-    k.armL.rotation.x=-2.3;k.armR.rotation.x=-2.3;
-    k.legL.rotation.x=1.35;k.legR.rotation.x=1.35;
-    if(J.kneeL){J.kneeL.rotation.x=1.9;J.kneeR.rotation.x=1.9;}
-    setElbows(-1.7,-1.7);k.torso.rotation.x=0.8;
+    const mix=(o,v)=>{o.rotation.x+=(v-o.rotation.x)*w;};
+    mix(k.armL,-2.3);mix(k.armR,-2.3);mix(k.legL,1.35);mix(k.legR,1.35);
+    if(J.kneeL){mix(J.kneeL,1.9);mix(J.kneeR,1.9);}
+    if(J.elbowL){mix(J.elbowL,-1.7);mix(J.elbowR,-1.7);}
+    mix(k.torso,0.8);
   }else k.g.rotation.x=0;
   setRigHurt(k,hurtT>0);
 }
@@ -58819,7 +58825,7 @@ smallVillager(-8,12,0x5c4a34);smallVillager(7,15,0x44503c);
 smallVillager(-17,-4,0x51403a);smallVillager(16,9,0x3e4450);
 function makeAnimal(kind,x,z){
   const g=new T3.Group();
-  const mat=new T3.MeshStandardMaterial({color:kind==='galinha'?0xd8d2c4:kind==='gato'?0x2c2c30:0x6a5138,roughness:1});
+  const mat=new T3.MeshStandardMaterial({color:kind==='galinha'?0xa89880:kind==='gato'?0x2c2c30:0x6a5138,roughness:1});
   const body=new T3.Mesh(new T3.SphereGeometry(kind==='galinha'?0.22:0.34,9,8),mat);
   body.scale.set(1.25,0.9,0.85);body.position.y=kind==='galinha'?0.34:0.5;body.castShadow=true;g.add(body);
   const head=new T3.Mesh(new T3.SphereGeometry(kind==='galinha'?0.13:0.2,8,7),mat);
@@ -58902,23 +58908,21 @@ function updateVillageLife(dt){
       const hx=k.home.x+(k.home.x>0?3.4:-3.4),hz=k.home.z-2;
       k.yaw=Math.atan2(hx-k.pos.x,hz-k.pos.z);
       k.pos.x+=Math.sin(k.yaw)*3.6*dt;k.pos.z+=Math.cos(k.yaw)*3.6*dt;
-      k.g.scale.y=0.5;
+      k.g.scale.setScalar(0.55);
     }else{
-      k.g.scale.y=0.62;
+      k.g.scale.setScalar(0.62);
       // de noite, criança recolhe para perto de casa; de dia, brinca
       const [tx,tz]=night?[k.home.x,k.home.z]:k.wp[k.wpi];
       if(!night&&Math.hypot(tx-k.pos.x,tz-k.pos.z)<1.2)k.wpi=(k.wpi+1)%k.wp.length;
       k.yaw=lerpAngle(k.yaw,Math.atan2(tx-k.pos.x,tz-k.pos.z),Math.min(1,dt*5));
       const sp=night?(Math.hypot(tx-k.pos.x,tz-k.pos.z)>1.4?1.7:0.25):3.1;
       k.pos.x+=Math.sin(k.yaw)*sp*dt;k.pos.z+=Math.cos(k.yaw)*sp*dt;
-      k.walkPh+=dt*sp*2.6;
+      k.walkPh+=dt*sp*4.4;
     }
     collide(k.pos,0.4,'vila');
-    k.g.position.set(k.pos.x,groundH(k.pos.x,k.pos.z)+Math.abs(Math.sin(k.walkPh))*0.06,k.pos.z);
+    k.g.position.set(k.pos.x,groundH(k.pos.x,k.pos.z),k.pos.z);
     k.g.rotation.y=lerpAngle(k.g.rotation.y,k.yaw,Math.min(1,dt*8));
-    const sw=Math.sin(k.walkPh)*0.85;
-    k.k.armR.rotation.x=sw;k.k.armL.rotation.x=-sw;
-    k.k.legL.rotation.x=-sw;k.k.legR.rotation.x=sw;
+    animateRig(k.k,k.walkPh,3.1,0,0,0,dt);
   }
   for(const a of lifeAnimals){
     a.scared=Math.max(0,(a.scared||0)-dt);
@@ -59031,12 +59035,8 @@ function animatePlayerRig(dt){
   const before=parts.map(o=>[o.rotation.x,o.rotation.y,o.rotation.z]);
   animateRig(P,player.walkPh,Math.hypot(player.vel.x,player.vel.z),
     player.atkT,player.rollT,player.hurtT,dt,player.atkDur,player.rollDur);
-  const k=1-Math.exp(-dt*20);
-  parts.forEach((o,i)=>{
-    o.rotation.x=before[i][0]+(o.rotation.x-before[i][0])*k;
-    o.rotation.y=before[i][1]+(o.rotation.y-before[i][1])*k;
-    o.rotation.z=before[i][2]+(o.rotation.z-before[i][2])*k;
-  });
+  /* sem suavização com atraso: a pose alvo já é contínua na fase da
+     passada; suavizar só dessincronizava quadril do joelho (pé deslizando) */
   if(player.blocking&&player.atkT<=0){ // guarda erguida
     P.armR.rotation.x=-1.25;P.armR.rotation.z=-0.5;P.torso.rotation.y=0.35;
   }
@@ -59462,7 +59462,7 @@ function frame(){
       if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*13*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
       if(md.mag>0.1){const target=Math.atan2(md.x,md.z);
         let d=target-player.yaw;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
-        player.yaw+=d*Math.min(1,dt*11);player.walkPh+=dt*speed*1.85;}
+        player.yaw+=d*Math.min(1,dt*11);player.walkPh+=dt*speed*2.85;}
     }
     if(player.atkT>0){player.atkT-=dt;
       const w=WEAPONS[player.weapon];
@@ -59713,7 +59713,7 @@ function frame(){
       const intoPond=e.zone==='vila'&&Math.hypot(nx-POND.x,nz-POND.z)<POND.r-0.6&&
         Math.abs(nz-POND.z)>1.25;
       if(!intoPond){e.pos.x=nx;e.pos.z=nz;} // não nadam: param na margem
-      e.walkPh+=dt*speed*1.9;collide(e.pos,0.55,e.zone);}}
+      e.walkPh+=dt*speed*2.8;collide(e.pos,0.55,e.zone);}}
     const bobY=(e.kind&&(e.kind.startsWith('tentacular')||e.kind==='agarrador'))
       ?Math.abs(Math.sin(t*2.3+e.home.x))*0.22:0;
     e.k.g.position.set(e.pos.x,floorYAt(e.zone,e.pos.x,e.pos.z)+bobY,e.pos.z);
@@ -62558,8 +62558,8 @@ updateAdaptiveQuality=function(now){
 function stonePath(pts,width=2.6){
   const curve=new T3.CatmullRomCurve3(pts.map(p=>new T3.Vector3(p[0],0,p[1])));
   const len=curve.getLength(),n=Math.floor(len/0.62);
-  const geo=boxG(0.52,0.07,0.42);
-  const mat=new T3.MeshStandardMaterial({color:0x33302a,roughness:0.98});
+  const geo=boxG(0.46,0.05,0.38);
+  const mat=new T3.MeshStandardMaterial({color:0x27241f,roughness:1});
   const inst=new T3.InstancedMesh(geo,mat,n*2);
   const dummy=new T3.Object3D();let idx=0;
   let seed=pts.length*131+pts[0][0]*7;
@@ -62571,7 +62571,7 @@ function stonePath(pts,width=2.6){
       if(rnd()<0.14)continue; // pedra faltando
       const x=p.x+nx*side*width*0.5+(rnd()-0.5)*0.34;
       const z=p.z+nz*side*width*0.5+(rnd()-0.5)*0.34;
-      dummy.position.set(x,groundH(x,z)+0.03,z);
+      dummy.position.set(x,groundH(x,z)+0.012,z);
       dummy.rotation.set((rnd()-0.5)*0.07,Math.atan2(tan.x,tan.z)+(rnd()-0.5)*0.4,(rnd()-0.5)*0.07);
       const s=0.8+rnd()*0.55;dummy.scale.set(s,1,s*(0.75+rnd()*0.5));
       dummy.updateMatrix();inst.setMatrixAt(idx++,dummy.matrix);
@@ -63134,9 +63134,9 @@ window.__barathrum6={compassTarget,currentArea,AREAS,updateCompass,updateVitalHu
 {
   const st=document.createElement('style');
   st.textContent=`
-  canvas{filter:saturate(.68) contrast(1.09) brightness(.93)}
+  canvas{filter:saturate(.84) contrast(1.04) brightness(1.03)}
   #postFx{background:
-    radial-gradient(ellipse at center,transparent 44%,rgba(2,2,3,.66) 100%)!important}
+    radial-gradient(ellipse at center,transparent 54%,rgba(2,2,3,.4) 100%)!important}
   #grainFx{position:fixed;inset:-40px;pointer-events:none;z-index:5;opacity:.055;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:grainShift 1.1s steps(4) infinite}
@@ -63178,16 +63178,16 @@ const _updateSky61=updateSky;
 updateSky=function(dt){
   _updateSky61(dt);
   if(player.zone==='vila'){
-    renderer.toneMappingExposure*=0.9;
-    hemi.intensity*=0.82;
-    celestialLight.intensity*=0.86;
-    scene.fog.density=Math.min(0.045,scene.fog.density*1.22+0.0016);
+    renderer.toneMappingExposure*=1.07;
+    hemi.intensity*=1.22;
+    celestialLight.intensity*=1.14;
+    scene.fog.density=Math.min(0.02,scene.fog.density*0.55);
     const gray=new T3.Color(0x596068);
     scene.fog.color.lerp(gray,0.34);
     if(scene.background&&scene.background.isColor)scene.background.lerp(gray,0.3);
   }else{
-    renderer.toneMappingExposure*=0.94;
-    hemi.intensity*=0.88;
+    renderer.toneMappingExposure*=1.04;
+    hemi.intensity*=1.14;
   }
 };
 /* cinzas caindo, sempre — o vale queima devagar */
@@ -63269,9 +63269,17 @@ camera.far=1900;camera.updateProjectionMatrix();
   /* ---- cordilheira monumental: três camadas de silhueta com perspectiva
          atmosférica manual (fog:false, cor clareando com a distância) ---- */
   const layers=[
-    {rMin:430,rMax:560,hMin:90,hMax:175,c:0x32373f,op:0.88,snow:0x7e8894},
-    {rMin:580,rMax:720,hMin:150,hMax:265,c:0x454c55,op:0.72,snow:0x939da8},
-    {rMin:760,rMax:920,hMin:220,hMax:380,c:0x5d646e,op:0.55,snow:0xaab2bc}];
+    {rMin:430,rMax:560,hMin:90,hMax:175,c:0x2c3138,op:0.92,snow:0x5f6872},
+    {rMin:580,rMax:720,hMin:150,hMax:265,c:0x3a4048,op:0.8,snow:0x6d757f},
+    {rMin:760,rMax:920,hMin:220,hMax:380,c:0x4a515a,op:0.62,snow:0x7d858f}];
+  const ridgeGeo=()=>{const g=new T3.ConeGeometry(1,1,26,7);
+    const p=g.attributes.position;
+    for(let i=0;i<p.count;i++){const y=p.getY(i)+0.5;
+      const n=Math.sin(i*12.9898)*43758.5453,f=n-Math.floor(n);
+      const rad=1+(f-0.5)*0.55*(1-y*0.7);
+      p.setX(i,p.getX(i)*rad+(f-0.5)*0.12*(1-y));
+      p.setZ(i,p.getZ(i)*rad);}
+    g.computeVertexNormals();return g;};
   for(const L of layers){
     const spots=[],n=26;
     for(let i=0;i<n;i++){
@@ -63281,13 +63289,13 @@ camera.far=1900;camera.updateProjectionMatrix();
       const r=rr(L.rMin,L.rMax);
       spots.push([Math.cos(a)*r,Math.sin(a)*r,rr(L.hMin,L.hMax),rnd()*3,rr(0.6,0.9),rr(0.72,1.05)]);
     }
-    const peaks=new T3.InstancedMesh(new T3.ConeGeometry(1,1,6),farMat(L.c,L.op),spots.length);
-    const caps=new T3.InstancedMesh(new T3.ConeGeometry(1,1,6),farMat(L.snow,L.op),spots.length);
+    const peaks=new T3.InstancedMesh(ridgeGeo(),farMat(L.c,L.op),spots.length);
+    const caps=new T3.InstancedMesh(ridgeGeo(),farMat(L.snow,L.op),spots.length);
     spots.forEach(([x,z,h,ry,sz,wr],i)=>{
       dummy.position.set(x,h/2-14,z);dummy.rotation.set(0,ry,0);
       dummy.scale.set(h*wr,h,h*wr*sz);dummy.updateMatrix();peaks.setMatrixAt(i,dummy.matrix);
-      dummy.position.set(x,h*0.83-14,z);
-      dummy.scale.set(h*wr*0.34,h*0.34,h*wr*sz*0.34);dummy.updateMatrix();caps.setMatrixAt(i,dummy.matrix);
+      dummy.position.set(x,h*0.9-14,z);
+      dummy.scale.set(h*wr*0.2,h*0.2,h*wr*sz*0.2);dummy.updateMatrix();caps.setMatrixAt(i,dummy.matrix);
     });
     peaks.castShadow=caps.castShadow=false;scene.add(peaks);scene.add(caps);
   }
@@ -63362,9 +63370,15 @@ camera.far=1900;camera.updateProjectionMatrix();
   }
 
   /* ---- planície de cinzas (sudeste) e identidade de cada território ---- */
+  const tintTex=(()=>{const cv=document.createElement('canvas');cv.width=cv.height=128;
+    const g=cv.getContext('2d');const gr=g.createRadialGradient(64,64,8,64,64,64);
+    gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.7,'rgba(255,255,255,.55)');
+    gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);
+    return new T3.CanvasTexture(cv);})();
   const tint=(x,z,r,c,op)=>{
     const d=new T3.Mesh(new T3.CircleGeometry(r,30),
       new T3.MeshStandardMaterial({color:c,roughness:1,transparent:true,opacity:op,
+        alphaMap:tintTex,depthWrite:false,
         polygonOffset:true,polygonOffsetFactor:-1}));
     d.rotation.x=-Math.PI/2;d.position.set(x,groundH(x,z)+0.06,z);
     d.receiveShadow=true;scene.add(d);};
@@ -63394,7 +63408,7 @@ camera.far=1900;camera.updateProjectionMatrix();
   instanced(new T3.SphereGeometry(4.6,9,6),ashCanopy,ashSpots,(s)=>{
     dummy.position.set(s[0],groundH(s[0],s[1])+9.6*s[2],s[1]);
     dummy.rotation.set(0,rnd()*3,0);
-    dummy.scale.set(s[2]*rr(1.15,1.5),s[2]*0.34,s[2]*rr(1.15,1.5));});
+    dummy.scale.set(s[2]*rr(0.78,1.0),s[2]*0.88,s[2]*rr(0.78,1.0));});
   instanced(new T3.CylinderGeometry(0.09,0.2,4.6,5),ashBark,
     ashSpots.flatMap(s=>[s,s,s]),(s)=>{
       dummy.position.set(s[0]+rr(-1.4,1.4)*s[2],groundH(s[0],s[1])+8.2*s[2],s[1]+rr(-1.4,1.4)*s[2]);
@@ -64099,13 +64113,13 @@ camera.far=1900;camera.updateProjectionMatrix();
   const LIGHTING={
     exposure:1.0,contrast:1.0,saturation:0.92,
     presets:{
-      vilaDia:{exp:1.02,fog:0x8a8d90,hemi:0x9aa0a4,sun:0xd8d2c4},
-      vilaNoite:{exp:0.94,fog:0x14181e,hemi:0x3a4450,sun:0x8fa4c0},
-      amanhecer:{exp:1.05,fog:0xa89a8c,hemi:0xb0a294,sun:0xe8c9a0},
-      entardecer:{exp:1.03,fog:0x9a8878,hemi:0xa08c7a,sun:0xe0a878},
-      bosque:{exp:0.96,fog:0x2c332c,hemi:0x55604f,sun:0xc9d2b8},
-      planicie:{exp:1.04,fog:0x96938c,hemi:0xa8a498,sun:0xdcd6c6},
-      montanha:{exp:1.06,fog:0xa8b0b8,hemi:0xb4bec8,sun:0xe4e8ec},
+      vilaDia:{exp:1.16,fog:0x8a8d90,hemi:0x9aa0a4,sun:0xd8d2c4},
+      vilaNoite:{exp:1.0,fog:0x14181e,hemi:0x3a4450,sun:0x8fa4c0},
+      amanhecer:{exp:1.18,fog:0xa89a8c,hemi:0xb0a294,sun:0xe8c9a0},
+      entardecer:{exp:1.15,fog:0x9a8878,hemi:0xa08c7a,sun:0xe0a878},
+      bosque:{exp:1.08,fog:0x2c332c,hemi:0x55604f,sun:0xc9d2b8},
+      planicie:{exp:1.17,fog:0x96938c,hemi:0xa8a498,sun:0xdcd6c6},
+      montanha:{exp:1.18,fog:0xa8b0b8,hemi:0xb4bec8,sun:0xe4e8ec},
       catedral:{exp:0.92,fog:0x1c1a20,hemi:0x4a4250,sun:0xcbb8d8},
       cripta:{exp:0.88,fog:0x101014,hemi:0x2e2c34,sun:0x8a8494},
       mina:{exp:0.87,fog:0x141210,hemi:0x38302a,sun:0xa88c6c},
@@ -64329,6 +64343,42 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
    updateSky(0);updateWeatherHud();
    if(mapOpen)drawMap();
  }}
+
+/* ================= V7.1 — correção gráfica e de animação =================
+   Felipe no M1: fluido, problema é gráfico e animação bugada.
+   Metal sem mapa de ambiente vira preto: céu/terra em gradiente como
+   ambiente de reflexão (barato, uma textura) devolve leitura a armadura,
+   lâmina e água sem custo por frame. */
+{
+  const cv=document.createElement('canvas');cv.width=256;cv.height=128;
+  const g=cv.getContext('2d');const gr=g.createLinearGradient(0,0,0,128);
+  gr.addColorStop(0,'#aebacd');gr.addColorStop(0.42,'#7d8794');
+  gr.addColorStop(0.55,'#5c564c');gr.addColorStop(1,'#241f1a');
+  g.fillStyle=gr;g.fillRect(0,0,256,128);
+  const envTex=new T3.CanvasTexture(cv);
+  envTex.mapping=T3.EquirectangularReflectionMapping;
+  envTex.colorSpace=T3.SRGBColorSpace;
+  const pm=new T3.PMREMGenerator(renderer);
+  scene.environment=pm.fromEquirectangular(envTex).texture;
+  scene.environmentIntensity=0.55;
+  envTex.dispose();pm.dispose();
+  /* sombra de contato suave sob o jogador: pé no chão mesmo fora da
+     caixa de sombra direcional */
+  const sc=document.createElement('canvas');sc.width=sc.height=128;
+  const sg=sc.getContext('2d');const sgr=sg.createRadialGradient(64,64,4,64,64,64);
+  sgr.addColorStop(0,'rgba(0,0,0,.5)');sgr.addColorStop(0.6,'rgba(0,0,0,.28)');
+  sgr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=sgr;sg.fillRect(0,0,128,128);
+  const blob=new T3.Mesh(new T3.PlaneGeometry(1.5,1.5),
+    new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sc),transparent:true,
+      depthWrite:false}));
+  blob.rotation.x=-Math.PI/2;blob.renderOrder=2;scene.add(blob);
+  const _us71=updateSystems;
+  updateSystems=function(dt){_us71(dt);
+    blob.position.set(player.pos.x,
+      floorYAt(player.zone,player.pos.x,player.pos.z)+0.03,player.pos.z);
+    blob.visible=player.zone==='vila';};
+  window.__barathrum71={env:true};
+}
 
 </script>
 </body>
