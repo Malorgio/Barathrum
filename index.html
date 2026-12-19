@@ -63235,6 +63235,1028 @@ loadRealAudio=async function(){
 };
 if(window.__barathrum6)window.__barathrum6.loadRealAudio=loadRealAudio;
 
+
+/* ================= V7 — AAA ENVIRONMENT & WORLD DESIGN =================
+   Creative direction: o ambiente é o protagonista. Território, não parque
+   temático. Morrowind (geografia alienígena, civilização antiga), Dark Souls
+   (monumental melancólico, vistas compostas, verticalidade interligada),
+   Diablo (opressão, materialidade pesada, luz dramática) — sem copiar.
+   Silêncio, vazio e distância como composição. Marcos colossais
+   inalcançáveis, planície de cinzas, cordilheira no horizonte. */
+camera.far=1900;camera.updateProjectionMatrix();
+{
+  let _s=20261219;const rnd=()=>{_s=(_s*16807)%2147483647;return _s/2147483647;};
+  const rr=(a,b)=>a+rnd()*(b-a);
+  const dummy=new T3.Object3D();
+  const farMat=(c,op)=>new T3.MeshBasicMaterial({color:c,transparent:true,opacity:op,fog:false});
+  const rockMat=new T3.MeshStandardMaterial({color:0x4a4742,roughness:1,flatShading:true});
+  const rockDark=new T3.MeshStandardMaterial({color:0x35322e,roughness:1,flatShading:true});
+  const paleMat=new T3.MeshStandardMaterial({color:0x8d867a,roughness:0.96,flatShading:true});
+  const ashBark=new T3.MeshStandardMaterial({color:0x6e675e,roughness:1});
+  const ashCanopy=new T3.MeshStandardMaterial({color:0x3c4038,roughness:1,flatShading:true});
+  const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0,shadow=true)=>{
+    const m=new T3.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);
+    m.castShadow=shadow;m.receiveShadow=shadow;scene.add(m);return m;};
+  const instanced=(geo,mat,spots,place)=>{
+    const im=new T3.InstancedMesh(geo,mat,spots.length);
+    spots.forEach((s,i)=>{place(s,i);dummy.updateMatrix();im.setMatrixAt(i,dummy.matrix);});
+    im.castShadow=true;im.receiveShadow=true;scene.add(im);return im;};
+
+  /* ---- horizonte: chão do mundo até onde a vista alcança ---- */
+  const horizon=new T3.Mesh(new T3.CircleGeometry(980,48),farMat(0x2b2e30,1));
+  horizon.rotation.x=-Math.PI/2;horizon.position.y=-3.2;scene.add(horizon);
+
+  /* ---- cordilheira monumental: três camadas de silhueta com perspectiva
+         atmosférica manual (fog:false, cor clareando com a distância) ---- */
+  const layers=[
+    {rMin:430,rMax:560,hMin:90,hMax:175,c:0x32373f,op:0.88,snow:0x7e8894},
+    {rMin:580,rMax:720,hMin:150,hMax:265,c:0x454c55,op:0.72,snow:0x939da8},
+    {rMin:760,rMax:920,hMin:220,hMax:380,c:0x5d646e,op:0.55,snow:0xaab2bc}];
+  for(const L of layers){
+    const spots=[],n=26;
+    for(let i=0;i<n;i++){
+      const a=(i/n)*Math.PI*2+rr(-0.06,0.06);
+      const south=Math.abs(Math.atan2(Math.sin(a-Math.PI/2),Math.cos(a-Math.PI/2)));
+      if(south<0.34&&rnd()<0.75)continue;
+      const r=rr(L.rMin,L.rMax);
+      spots.push([Math.cos(a)*r,Math.sin(a)*r,rr(L.hMin,L.hMax),rnd()*3,rr(0.6,0.9),rr(0.72,1.05)]);
+    }
+    const peaks=new T3.InstancedMesh(new T3.ConeGeometry(1,1,6),farMat(L.c,L.op),spots.length);
+    const caps=new T3.InstancedMesh(new T3.ConeGeometry(1,1,6),farMat(L.snow,L.op),spots.length);
+    spots.forEach(([x,z,h,ry,sz,wr],i)=>{
+      dummy.position.set(x,h/2-14,z);dummy.rotation.set(0,ry,0);
+      dummy.scale.set(h*wr,h,h*wr*sz);dummy.updateMatrix();peaks.setMatrixAt(i,dummy.matrix);
+      dummy.position.set(x,h*0.83-14,z);
+      dummy.scale.set(h*wr*0.34,h*0.34,h*wr*sz*0.34);dummy.updateMatrix();caps.setMatrixAt(i,dummy.matrix);
+    });
+    peaks.castShadow=caps.castShadow=false;scene.add(peaks);scene.add(caps);
+  }
+
+  /* ---- marcos colossais inalcançáveis: civilização que acabou antes ---- */
+  { // Torre do Sino Caído, noroeste distante — janela acesa que ninguém acendeu
+    const x=-338,z=-306,g=new T3.Group();g.position.set(x,0,z);g.rotation.y=0.5;scene.add(g);
+    const m=farMat(0x40454d,0.94),md=farMat(0x33373f,0.94);
+    const shaft=new T3.Mesh(new T3.CylinderGeometry(13,19,148,8),m);
+    shaft.position.y=62;g.add(shaft);
+    const crown=new T3.Mesh(new T3.CylinderGeometry(20,15,18,8),md);
+    crown.position.y=142;g.add(crown);
+    const spire=new T3.Mesh(new T3.ConeGeometry(15,58,8),md);
+    spire.position.y=178;spire.rotation.z=0.1;g.add(spire);
+    const bell=new T3.Mesh(new T3.ConeGeometry(7,13,10),farMat(0x1d1f24,0.96));
+    bell.position.set(9,126,10);bell.rotation.z=0.42;g.add(bell);
+    for(let i=0;i<6;i++){
+      const win=new T3.Mesh(new T3.PlaneGeometry(3.2,7),
+        new T3.MeshBasicMaterial({color:i===2?0xffb45e:0x14161c,fog:false,
+          transparent:true,opacity:i===2?0.95:0.9}));
+      const a=i*1.05;win.position.set(Math.cos(a)*15.4,34+i*19,Math.sin(a)*15.4);
+      win.rotation.y=-a+Math.PI/2;g.add(win);
+    }
+  }
+  { // O Vigia de Pedra, leste: figura colossal ajoelhada, braço partido
+    const x=352,z=-196,g=new T3.Group();g.position.set(x,0,z);g.rotation.y=-0.9;scene.add(g);
+    const m=farMat(0x484d54,0.92),md=farMat(0x3a3f46,0.92);
+    const robe=new T3.Mesh(new T3.ConeGeometry(30,96,9),m);robe.position.y=42;g.add(robe);
+    const torso=new T3.Mesh(new T3.CylinderGeometry(13,19,38,8),m);
+    torso.position.y=100;torso.rotation.x=0.16;g.add(torso);
+    const head=new T3.Mesh(new T3.SphereGeometry(10.5,10,9),md);
+    head.scale.y=1.35;head.position.set(0,128,4);head.rotation.x=0.34;g.add(head);
+    const hood=new T3.Mesh(new T3.ConeGeometry(13,26,9),md);
+    hood.position.set(0,134,-2);hood.rotation.x=0.3;g.add(hood);
+    const arm=new T3.Mesh(new T3.CylinderGeometry(4.5,6,52,7),m);
+    arm.position.set(-20,84,8);arm.rotation.z=0.5;g.add(arm);
+    const armBroken=new T3.Mesh(new T3.CylinderGeometry(4.5,5.5,30,7),md);
+    armBroken.position.set(24,10,16);armBroken.rotation.set(1.35,0,0.4);g.add(armBroken);
+    const sword=new T3.Mesh(new T3.BoxGeometry(3,64,7),farMat(0x5a6068,0.9));
+    sword.position.set(-30,26,14);sword.rotation.z=0.18;g.add(sword);
+  }
+  { // Aqueduto dos Mortos, sudeste: arcos até sumir na névoa
+    const m=farMat(0x42464e,0.9);
+    for(let i=0;i<9;i++){
+      const t=i/8,x=168+t*196,z=228-t*150,h=30+t*16;
+      if(i!==4){
+        const p=new T3.Mesh(new T3.BoxGeometry(7,h,7),m);
+        p.position.set(x,h/2-4,z);p.rotation.y=0.65;scene.add(p);
+      }
+      if(i<8&&i!==3){
+        const x2=168+(i+1)/8*196,z2=228-(i+1)/8*150;
+        const len=Math.hypot(x2-x,z2-z);
+        const beam=new T3.Mesh(new T3.BoxGeometry(len+6,4.5,6),m);
+        beam.position.set((x+x2)/2,h+2,(z+z2)/2);
+        beam.rotation.y=-Math.atan2(z2-z,x2-x);scene.add(beam);
+        const arch=new T3.Mesh(new T3.TorusGeometry(len*0.32,1.7,6,14,Math.PI),m);
+        arch.position.set((x+x2)/2,h-6,(z+z2)/2);
+        arch.rotation.y=-Math.atan2(z2-z,x2-x);scene.add(arch);
+      }
+    }
+  }
+  { // Portal do Sul: dois pilares e um lintel para lugar nenhum
+    const m=farMat(0x3e434b,0.92);
+    for(const dx of[-26,26]){
+      const p=new T3.Mesh(new T3.BoxGeometry(13,86,13),m);
+      p.position.set(-46+dx,36,348);p.rotation.y=0.2;scene.add(p);
+    }
+    const lintel=new T3.Mesh(new T3.BoxGeometry(74,11,14),m);
+    lintel.position.set(-46,83,348);lintel.rotation.set(0,0.2,0.035);scene.add(lintel);
+    const fallen=new T3.Mesh(new T3.BoxGeometry(12,34,12),farMat(0x363b43,0.92));
+    fallen.position.set(-2,6,322);fallen.rotation.set(1.35,0.4,0);scene.add(fallen);
+  }
+
+  /* ---- planície de cinzas (sudeste) e identidade de cada território ---- */
+  const tint=(x,z,r,c,op)=>{
+    const d=new T3.Mesh(new T3.CircleGeometry(r,30),
+      new T3.MeshStandardMaterial({color:c,roughness:1,transparent:true,opacity:op,
+        polygonOffset:true,polygonOffsetFactor:-1}));
+    d.rotation.x=-Math.PI/2;d.position.set(x,groundH(x,z)+0.06,z);
+    d.receiveShadow=true;scene.add(d);};
+  tint(96,96,86,0x8a8478,0.34);      // planície de cinzas: pálida, vazia
+  tint(-118,62,58,0x1e261e,0.4);     // bosque: verde-negro
+  tint(34,40,24,0x27313a,0.42);      // lago sinistro: frio
+  tint(-104,-92,62,0x707a84,0.3);    // encosta da montanha
+  tint(92,30,30,0x4c4436,0.36);      // Stonerange: terra antiga
+  tint(0,-64,44,0x3a3630,0.38);      // adro da catedral: pedra e cinza
+
+  /* ---- árvores de cinza: tronco pálido, copa em guarda-chuva (identidade
+         própria do vale; esparsas — silêncio e distância) ---- */
+  const ashSpots=[];
+  for(let i=0;i<34;i++){
+    const zone=rnd();let x,z;
+    if(zone<0.42){x=rr(48,168);z=rr(38,168);}           // planície de cinzas
+    else if(zone<0.66){x=rr(-168,-70);z=rr(18,118);}    // borda do bosque
+    else if(zone<0.84){x=rr(-70,70);z=rr(66,150);}      // vale do rio
+    else{x=rr(58,150);z=rr(-70,10);}                    // caminho do castelo
+    if(Math.hypot(x,z)<52||Math.hypot(x-34,z-40)<17)continue;
+    ashSpots.push([x,z,rr(0.85,1.7)]);
+  }
+  instanced(new T3.CylinderGeometry(0.32,0.85,9,7),ashBark,ashSpots,(s)=>{
+    dummy.position.set(s[0],groundH(s[0],s[1])+4.4*s[2],s[1]);
+    dummy.rotation.set(rr(-0.06,0.06),rnd()*3,rr(-0.09,0.09));
+    dummy.scale.set(s[2],s[2],s[2]);});
+  instanced(new T3.SphereGeometry(4.6,9,6),ashCanopy,ashSpots,(s)=>{
+    dummy.position.set(s[0],groundH(s[0],s[1])+9.6*s[2],s[1]);
+    dummy.rotation.set(0,rnd()*3,0);
+    dummy.scale.set(s[2]*rr(1.15,1.5),s[2]*0.34,s[2]*rr(1.15,1.5));});
+  instanced(new T3.CylinderGeometry(0.09,0.2,4.6,5),ashBark,
+    ashSpots.flatMap(s=>[s,s,s]),(s)=>{
+      dummy.position.set(s[0]+rr(-1.4,1.4)*s[2],groundH(s[0],s[1])+8.2*s[2],s[1]+rr(-1.4,1.4)*s[2]);
+      dummy.rotation.set(rr(0.5,1.05),rnd()*6.3,rr(-0.4,0.4));
+      dummy.scale.set(s[2],s[2],s[2]);});
+  for(const s of ashSpots)if(s[2]>1.25)obstacles.push({x:s[0],z:s[1],r:1.1});
+
+  /* ---- agulhas de pedra: monólitos inclinados que marcam o território ---- */
+  const needleSpots=[];
+  for(let i=0;i<64;i++){
+    const a=rnd()*Math.PI*2,d=rr(74,196);
+    const x=Math.cos(a)*d,z=Math.sin(a)*d;
+    if(Math.hypot(x-135,z+100)<30||Math.hypot(x,z)<54)continue;
+    needleSpots.push([x,z,rr(0.7,2.6)]);
+  }
+  instanced(new T3.ConeGeometry(1.5,11,5),rockMat,needleSpots,(s)=>{
+    dummy.position.set(s[0],groundH(s[0],s[1])+4.6*s[2],s[1]);
+    dummy.rotation.set(rr(-0.16,0.16),rnd()*3,rr(-0.16,0.16));
+    dummy.scale.set(s[2],s[2],s[2]*0.72);});
+  /* afloramentos de rocha */
+  const rockSpots=[];
+  for(let i=0;i<150;i++){
+    const a=rnd()*Math.PI*2,d=rr(48,205);
+    const x=Math.cos(a)*d,z=Math.sin(a)*d;
+    if(Math.hypot(x,z)<48)continue;
+    rockSpots.push([x,z,rr(0.5,2.8)]);
+  }
+  instanced(new T3.DodecahedronGeometry(1.15,0),rockDark,rockSpots,(s)=>{
+    dummy.position.set(s[0],groundH(s[0],s[1])+0.35*s[2],s[1]);
+    dummy.rotation.set(rnd()*3,rnd()*3,rnd()*3);
+    dummy.scale.set(s[2],s[2]*rr(0.55,0.9),s[2]);});
+  /* capim seco da planície: vasto, ralo, vulnerável */
+  const drySpots=[];
+  for(let i=0;i<2600;i++){
+    const x=rr(36,190),z=rr(30,190);
+    if(Math.hypot(x,z)<50||Math.hypot(x-34,z-40)<15)continue;
+    drySpots.push([x,z]);
+  }
+  const dryGrass=instanced(new T3.ConeGeometry(0.13,0.95,4),
+    new T3.MeshStandardMaterial({color:0x6e6248,roughness:1}),drySpots,(s)=>{
+      dummy.position.set(s[0],groundH(s[0],s[1])+0.38,s[1]);
+      dummy.rotation.set(rr(-0.24,0.24),rnd()*3,rr(-0.24,0.24));
+      const sc=rr(0.7,1.25);dummy.scale.set(sc,sc,sc);});
+  dryGrass.castShadow=false;
+
+  /* ---- composição de vistas: molduras em primeiro plano ---- */
+  const frameArch=(x,z,ry,h=7.5,w=5.4,broken=0)=>{
+    const y=groundH(x,z),g=new T3.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
+    for(const sx of[-1,1]){
+      const hh=sx<0?h:h*(1-broken);
+      const p=new T3.Mesh(new T3.BoxGeometry(1.15,hh,1.15),rockMat);
+      p.position.set(sx*w/2,hh/2,0);p.castShadow=p.receiveShadow=true;g.add(p);
+      const cap=new T3.Mesh(new T3.BoxGeometry(1.6,0.55,1.6),rockDark);
+      cap.position.set(sx*w/2,hh+0.27,0);cap.castShadow=true;g.add(cap);
+      obstacles.push({x:x+Math.cos(ry)*sx*w/2,z:z-Math.sin(ry)*sx*w/2,r:1.05});
+    }
+    if(broken<0.55){
+      const lintel=new T3.Mesh(new T3.BoxGeometry(w+2.1,0.95,1.35),rockMat);
+      lintel.position.y=h+0.95;lintel.rotation.z=broken*0.14;
+      lintel.castShadow=true;g.add(lintel);
+      const key=new T3.Mesh(new T3.BoxGeometry(0.9,1.5,1.5),paleMat);
+      key.position.y=h+0.55;key.castShadow=true;g.add(key);
+    }
+  };
+  frameArch(0,-43.5,0,8.2,6.2,0.12);          // saída norte: catedral enquadrada
+  frameArch(3,55,0.1,7,5.2,0.5);              // saída sul: vale e Portal
+  frameArch(46,20,-1.15,7.4,5.6,0.25);        // leste: planície e Vigia
+  frameArch(-47,26,1.25,6.8,5,0.62);          // oeste: bosque
+  frameArch(84,-38,-0.72,8.6,6.4,0.08);       // caminho do castelo
+  frameArch(-72,-46,0.82,7.8,5.8,0.4);        // trilha da montanha e Torre
+
+  /* árvores mortas emoldurando a vista da catedral e do lago */
+  const deadSpots=[[-7,-36,1.5],[8,-33,1.25],[-13,-28,1.1],[15,-40,1.4],
+    [20,28,1.3],[47,30,1.15],[-4,48,1.2],[10,62,1.35]];
+  instanced(new T3.CylinderGeometry(0.16,0.5,7.5,6),rockDark,deadSpots,(s)=>{
+    dummy.position.set(s[0],groundH(s[0],s[1])+3.6*s[2],s[1]);
+    dummy.rotation.set(rr(-0.05,0.05),rnd()*3,rr(-0.08,0.08));
+    dummy.scale.set(s[2],s[2],s[2]);});
+  instanced(new T3.CylinderGeometry(0.05,0.14,3.8,5),rockDark,
+    deadSpots.flatMap(s=>[s,s,s,s]),(s)=>{
+      dummy.position.set(s[0]+rr(-0.9,0.9),groundH(s[0],s[1])+6.4*s[2],s[1]+rr(-0.9,0.9));
+      dummy.rotation.set(rr(0.6,1.25),rnd()*6.3,0);
+      dummy.scale.set(s[2],s[2],s[2]);});
+
+  /* ---- claustro arruinado a oeste da catedral: história sem diálogo ---- */
+  {
+    const cx=-34,cz=-62;
+    for(let i=0;i<7;i++){
+      const x=cx-13.5+i*4.5,h=[5.8,6.4,3.1,6.4,6.4,2.2,5.6][i];
+      add(new T3.CylinderGeometry(0.55,0.68,h,8),paleMat,x,groundH(x,cz)+h/2,cz);
+      if(i<6&&h>5)add(new T3.TorusGeometry(2.25,0.34,6,12,Math.PI),rockMat,
+        x+2.25,groundH(x,cz)+6.1,cz);
+      obstacles.push({x,z:cz,r:0.95});
+    }
+    for(let i=0;i<5;i++){
+      const z=cz+4.5+i*4.5,h=[6,2.6,5.4,5.4,3.4][i];
+      add(new T3.CylinderGeometry(0.55,0.68,h,8),paleMat,cx-13.5,groundH(cx-13.5,z)+h/2,z);
+      obstacles.push({x:cx-13.5,z,r:0.95});
+    }
+    add(new T3.BoxGeometry(3.4,1,1.6),rockDark,cx,groundH(cx,cz+8)+0.5,cz+8,0,0.3);
+    add(new T3.CylinderGeometry(0.5,0.62,5.2,8),paleMat,cx+5,groundH(cx+5,cz+9)+0.62,cz+9,
+      Math.PI/2.15,0,0.5);
+    lorePlaque('vila',cx+2,cz+11,'O claustro contava as horas em voz baixa, para a névoa não aprender os nomes. As colunas que restam ainda contam — só que mais devagar, e errando.');
+  }
+
+  /* ---- mirante do Vigia: verticalidade e interconexão (atalho visual
+         entre vila, planície e caminho do castelo) ---- */
+  {
+    const x=62,z=-8,y=groundH(x,z);
+    add(new T3.CylinderGeometry(7.5,10.5,4.6,9),rockMat,x,y+1.4,z);
+    add(new T3.CylinderGeometry(6.4,7.4,0.8,9),paleMat,x,y+4,z);
+    for(let i=0;i<8;i++){
+      const t=i/7,sx=x-11+t*7.5,sz=z+7-t*5.5;
+      add(new T3.BoxGeometry(3.1,0.55,1.5),rockMat,sx,groundH(sx,sz)+0.5+i*0.44,sz,0,0.63);
+    }
+    for(let i=0;i<9;i++){
+      if(i===4)continue; // balaustrada partida
+      const a=-0.4+i*0.42,bx=x+Math.cos(a)*6.1,bz=z+Math.sin(a)*6.1;
+      add(new T3.BoxGeometry(1.7,1.05,0.42),rockDark,bx,y+4.85,bz,0,-a+Math.PI/2);
+    }
+    add(new T3.CylinderGeometry(0.4,0.55,5.6,7),paleMat,x-4.6,y+7,z-3.4);
+    add(new T3.BoxGeometry(0.16,2,0.16),rockDark,x-4.6,y+10.4,z-3.4);
+    add(new T3.BoxGeometry(1.3,0.16,0.16),rockDark,x-4.6,y+10.75,z-3.4);
+    obstacles.push({x,z,r:8.6});
+    lorePlaque('vila',x-8.5,z+8.5,'Daqui o vale inteiro cabe num olhar: a vila, a catedral, o castelo — e o Vigia, que olhava de volta muito antes de haver vila.');
+  }
+
+  /* ---- passagens claustrofóbicas: gargantas de pedra nos acessos ---- */
+  const gorge=(x,z,ry,len=15)=>{
+    for(const side of[-1,1])for(let i=0;i<5;i++){
+      const t=(i/4-0.5)*len;
+      const px=x+Math.sin(ry)*t+Math.cos(ry)*side*rr(3.4,4.6);
+      const pz=z+Math.cos(ry)*t-Math.sin(ry)*side*rr(3.4,4.6);
+      const h=rr(6,11);
+      add(new T3.ConeGeometry(rr(2.2,3.4),h,6),rockDark,px,groundH(px,pz)+h/2-0.6,pz,
+        rr(-0.1,0.1),rnd()*3,side*rr(0.08,0.2));
+      obstacles.push({x:px,z:pz,r:2.5});
+    }
+  };
+  gorge(-84,-58,0.82);        // garganta da montanha
+  gorge(96,-58,-0.72);        // garganta do castelo
+  gorge(-58,44,1.1,13);       // boca do bosque
+
+  /* ---- luz cinematográfica: feixes e brasas distantes ---- */
+  const shaftMat=new T3.MeshBasicMaterial({color:0xd8c9a4,transparent:true,opacity:0.055,
+    blending:T3.AdditiveBlending,depthWrite:false,side:T3.DoubleSide,fog:false});
+  const shaft=(x,z,h,r,tilt)=>{
+    const m=new T3.Mesh(new T3.ConeGeometry(r,h,12,1,true),shaftMat);
+    m.position.set(x,groundH(x,z)+h/2,z);m.rotation.z=tilt;scene.add(m);};
+  shaft(0,-52,44,13,0.22);        // sobre a catedral
+  shaft(-104,-82,38,11,0.18);     // refúgio da montanha
+  shaft(92,30,34,10,-0.16);       // Stonerange
+  shaft(-118,62,40,15,0.24);      // coração do bosque
+  shaft(135,-100,42,14,-0.2);     // castelo
+  /* brasas de fogueiras que não são suas: o mundo habitado à distância */
+  const emberSpots=[];
+  for(let i=0;i<46;i++){
+    const a=rnd()*Math.PI*2,d=rr(150,300);
+    emberSpots.push([Math.cos(a)*d,Math.sin(a)*d]);
+  }
+  const emberGeo=new T3.BufferGeometry();
+  emberGeo.setAttribute('position',new T3.Float32BufferAttribute(
+    emberSpots.flatMap(([x,z])=>[x,rr(2,9),z]),3));
+  const embers=new T3.Points(emberGeo,new T3.PointsMaterial({color:0xff9a4e,
+    size:1.6,transparent:true,opacity:0.75,depthWrite:false,fog:false}));
+  scene.add(embers);
+
+  /* ---- direção de luz V7: contraste dramático, céu mais frio ---- */
+  const _updateSky7=updateSky;
+  updateSky=function(dt){
+    _updateSky7(dt);
+    if(player.zone==='vila'){
+      celestialLight.intensity*=1.12;                    // sol/lua com presença
+      hemi.intensity*=0.86;                             // sombra mais profunda
+      scene.fog.density=Math.min(0.04,scene.fog.density*0.94); // marcos respiram
+    }
+    embers.material.opacity=player.zone==='vila'?(dayCycle.hour>17.5||dayCycle.hour<6?0.85:0.3):0;
+  };
+
+  /* ---- vistas-chave para preview: ?v7=vista|catedral|planicie|mirante|claustro|portal ---- */
+  const q7=new URLSearchParams(location.search),v7=q7.get('v7');
+  if(v7){
+    document.getElementById('title').classList.add('hidden');started=true;
+    document.body.classList.add('playing');
+    for(const id of['areaTitle','prompt','quest','hintBar']){const el=document.getElementById(id);if(el)el.style.display='none';}
+    const views={
+      vista:[0,16,Math.PI],catedral:[0,-22,Math.PI],planicie:[72,84,2.3],
+      mirante:[40,16,-2.25],claustro:[-13,-41,-2.36],portal:[-2,66,0.25],
+      vigia:[52,52,2.28],torre:[-58,-34,2.45],garganta:[-68,-42,2.35]};
+    const v=views[v7]||views.vista;
+    player.zone='vila';player.pos.set(v[0],0,v[1]);player.yaw=v[2];camYaw=v[2];
+    if(q7.has('hour'))setDayHour(parseFloat(q7.get('hour')));
+    camera.position.set(v[0]-Math.sin(v[2])*6,groundH(v[0],v[1])+4.2,v[1]-Math.cos(v[2])*6);
+    updateSky(0);
+  }
+  window.__barathrum7={ashTrees:ashSpots.length,needles:needleSpots.length,
+    dryGrass:drySpots.length,embers:emberSpots.length};
+}
+
+
+/* ================= V7.1 — CHARACTER DESIGN + UX/UI + AUDIO DIRECTION =================
+   Personagens com peso e identidade (Dark Souls/RYL/Morrowind/PS2 por
+   princípio), interface que serve ao jogo (HUD contextual, modos,
+   acessibilidade, gamepad) e direção de áudio adaptativa sobre as
+   gravações reais CC0 — silêncio como composição. Carmesim intocado. */
+{
+  /* ---- 1. Catálogo D&D 3.0: 12 categorias, silhueta própria ---- */
+  Object.assign(ARMORS,{
+    acolchoada:{name:'Armadura acolchoada',cat:'leve',prot:0.08,atk:1.06,move:1.03,roll:1.06,stam:0.92,warm:0.55,weight:'leve',kg:4,a:0x8a7a5c,c:0x5c4e38,metal:0.02,scale:1.03,rarity:'comum',desc:'Camadas de linho costurado. Barata, quente, honesta.'},
+    couroBatido:{name:'Couro batido',cat:'leve',prot:0.24,atk:0.97,move:0.99,roll:0.97,stam:1.04,warm:0.35,weight:'leve',kg:7,a:0x5e4230,c:0x38281c,metal:0.25,scale:1.03,rarity:'incomum',desc:'Couro endurecido com rebites de ferro. Assinatura de mercenário.'},
+    camisaMalha:{name:'Camisa de cota de malha',cat:'leve',prot:0.3,atk:0.95,move:0.98,roll:0.96,stam:1.08,warm:0.3,weight:'leve',kg:9,a:0x6a6e74,c:0x3a3a3e,metal:0.8,scale:1.04,rarity:'incomum',desc:'Anéis sobre couro. Tine baixinho a cada passo.'},
+    gibaoPeles:{name:'Gibão de peles',cat:'média',prot:0.26,atk:0.98,move:0.98,roll:0.98,stam:1.02,warm:0.9,weight:'médio',kg:11,a:0x6e5638,c:0x46341f,metal:0.05,scale:1.08,rarity:'incomum',desc:'Peles sobrepostas de caçador do norte. Cheira a fumaça.'},
+    escamas:{name:'Cota de escamas',cat:'média',prot:0.4,atk:0.88,move:0.94,roll:0.88,stam:1.18,warm:0.4,weight:'médio',kg:14,a:0x707a72,c:0x333a34,metal:0.75,scale:1.09,rarity:'raro',desc:'Placas sobrepostas como escama de peixe de rio morto.'},
+    peitoral:{name:'Peitoral',cat:'média',prot:0.46,atk:0.9,move:0.95,roll:0.9,stam:1.14,warm:0.35,weight:'médio',kg:13,a:0x8a9098,c:0x3c3436,metal:0.9,scale:1.08,rarity:'raro',desc:'Placa única polida no peito. Reflete a fogueira de longe.'},
+    talas:{name:'Armadura de talas',cat:'pesada',prot:0.5,atk:0.78,move:0.9,roll:0.78,stam:1.3,warm:0.45,weight:'pesado',kg:20,a:0x64686e,c:0x302e30,metal:0.8,scale:1.12,rarity:'raro',desc:'Tiras verticais de aço sobre couro. Range ao andar.'},
+    bandas:{name:'Armadura de bandas',cat:'pesada',prot:0.54,atk:0.74,move:0.88,roll:0.74,stam:1.38,warm:0.5,weight:'pesado',kg:23,a:0x6e7278,c:0x33302e,metal:0.85,scale:1.13,rarity:'epico',desc:'Faixas horizontais articuladas. Cada passo é um anúncio.'},
+    meiaArmadura:{name:'Meia-armadura',cat:'pesada',prot:0.6,atk:0.72,move:0.87,roll:0.72,stam:1.44,warm:0.55,weight:'pesado',kg:26,a:0x82888f,c:0x383034,metal:0.92,scale:1.15,rarity:'epico',desc:'Placa no tronco e nos braços, malha no resto. Quase cavaleiro.'},
+    completa:{name:'Armadura completa',cat:'pesada',prot:0.68,atk:0.66,move:0.83,roll:0.62,stam:1.58,warm:0.65,weight:'pesado',kg:32,a:0x969ca4,c:0x3a2026,metal:0.95,scale:1.18,rarity:'lendario',desc:'Aço da cabeça aos pés. Reconhecível a cem passos — e audível também.'}});
+  ARMORS.couro.cat='leve';ARMORS.couro.kg=6;
+  ARMORS.malha.cat='média';ARMORS.malha.kg=15;
+  ARMORS.placa.cat='pesada';ARMORS.placa.kg=28;
+  const ARMOR_CATALOG=['acolchoada','couro','couroBatido','camisaMalha','gibaoPeles',
+    'escamas','malha','peitoral','talas','bandas','meiaArmadura','completa'];
+  const _armorKg71=armorKg;
+  armorKg=function(id){const a=ARMORS[id];return a&&a.kg?a.kg:_armorKg71(id);};
+
+  /* ---- 2. Materiais por tipo: cada um reage diferente à luz ---- */
+  const MAT={
+    steel:new T3.MeshStandardMaterial({color:0xa8b0b8,map:texMetal,metalness:0.92,roughness:0.34}),
+    steelDark:new T3.MeshStandardMaterial({color:0x5c6066,map:texMetal,metalness:0.85,roughness:0.52}),
+    ironRust:new T3.MeshStandardMaterial({color:0x6e5540,map:texMetal,metalness:0.45,roughness:0.82}),
+    bronze:new T3.MeshStandardMaterial({color:0x8a6c3c,map:texMetal,metalness:0.88,roughness:0.42}),
+    leather:new T3.MeshStandardMaterial({color:0x5a4230,map:texCloth,roughness:0.92}),
+    leatherDark:new T3.MeshStandardMaterial({color:0x3c2c1e,map:texCloth,roughness:0.96}),
+    linen:new T3.MeshStandardMaterial({color:0xa89a80,map:texCloth,roughness:1}),
+    wool:new T3.MeshStandardMaterial({color:0x5c5244,map:texCloth,roughness:1}),
+    fur:new T3.MeshStandardMaterial({color:0x6e5638,map:texCloth,roughness:1}),
+    bone:new T3.MeshStandardMaterial({color:0xcabfa4,roughness:0.85}),
+    wood:new T3.MeshStandardMaterial({color:0x6a5138,map:texWood,roughness:0.95})};
+
+  /* ---- 3. Equipamento modular em camadas sobre o corpo do jogador ---- */
+  const armorOverlay=new T3.Group();P.torso.add(armorOverlay);
+  const limbOverlay=new T3.Group();P.g.add(limbOverlay);
+  function clearGroup(gr){while(gr.children.length)gr.remove(gr.children[0]);}
+  function ov(parent,geo,mat,x,y,z,rx=0,ry=0,rz=0){
+    const m=new T3.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);
+    m.castShadow=true;parent.add(m);return m;}
+  function buildArmorVisual(id){
+    clearGroup(armorOverlay);clearGroup(limbOverlay);
+    const a=ARMORS[id]||{};const T=armorOverlay;
+    const skirt=(mat,n=7,len=0.34,r=0.36)=>{
+      for(let i=0;i<n;i++){const ang=(i/(n-1)-0.5)*2.2;
+        ov(T,boxG(0.17,len,0.045),mat,Math.sin(ang)*r,-0.52,Math.cos(ang)*r*0.82,
+          0.24,-ang,0);}};
+    const pauldrons=(mat,s=1)=>{
+      for(const sx of[-1,1]){
+        const p=ov(T,sphG(0.24*s,11),mat,sx*0.5,0.34,0);p.scale.set(1.08,0.78,1.08);
+        ov(T,torG(0.2*s,0.035,12),mat,sx*0.52,0.24,0,Math.PI/2);}};
+    const greaves=(mat)=>{for(const sx of[-1,1]){
+      ov(limbOverlay,cylG(0.125,0.1,0.4,9),mat,sx*0.18,0.34,0.01);
+      ov(limbOverlay,sphG(0.125,9),mat,sx*0.18,0.52,0.05);}};
+    const vambraces=(mat)=>{for(const sx of[-1,1])
+      ov(T,cylG(0.115,0.095,0.34,9),mat,sx*0.52,-0.02,0.02,0,0,sx*0.1);};
+    switch(id){
+      case 'acolchoada':
+        for(let i=0;i<5;i++){const band=ov(T,torG(0.34,0.055,14),MAT.linen,0,-0.34+i*0.17,0,Math.PI/2);
+          band.scale.set(1,0.78,1);}
+        ov(T,coneG(0.34,0.5,9),MAT.wool,0,0.78,-0.04);break;
+      case 'couroBatido':
+        for(let r=0;r<4;r++)for(let i=0;i<7;i++){
+          const ang=(i/6-0.5)*1.9;
+          ov(T,sphG(0.032,7),MAT.steelDark,Math.sin(ang)*0.37,-0.3+r*0.2,Math.cos(ang)*0.29);}
+        pauldrons(MAT.leather,0.9);break;
+      case 'camisaMalha':case 'malha':
+        {const mail=ov(T,cylG(0.39,0.34,0.72,12),MAT.steelDark,0,-0.02,0);mail.scale.z=0.78;
+         for(let i=0;i<3;i++){const ring=ov(T,torG(0.37,0.028,16),MAT.steel,0,-0.36-i*0.13,0,Math.PI/2);
+           ring.scale.set(1,0.78,1);}
+         ov(T,torG(0.27,0.09,12),MAT.steelDark,0,0.52,0,Math.PI/2.3); // coifa
+         if(id==='malha'){pauldrons(MAT.steelDark,0.95);greaves(MAT.steelDark);}}
+        break;
+      case 'gibaoPeles':case 'mantoPele':case 'couracaOgro':
+        {const collar=ov(T,torG(0.3,0.13,12),MAT.fur,0,0.44,0,Math.PI/2.25);
+         collar.scale.set(1.15,0.9,1);
+         for(let i=0;i<4;i++)ov(T,boxG(0.3,0.62,0.05),i%2?MAT.fur:MAT.leather,
+           -0.27+i*0.18,-0.16,0.3,0.1,0,(i-1.5)*0.08);
+         skirt(MAT.fur,6,0.42,0.38);}
+        break;
+      case 'escamas':
+        for(let r=0;r<5;r++)for(let i=0;i<8;i++){
+          const ang=(i/7-0.5)*2.1;
+          const sc=ov(T,sphG(0.085,8),r%2?MAT.steelDark:MAT.bronze,
+            Math.sin(ang)*0.38,-0.36+r*0.17,Math.cos(ang)*0.3,0.5,-ang,0);
+          sc.scale.set(1,1.25,0.4);}
+        pauldrons(MAT.bronze,0.92);break;
+      case 'peitoral':case 'meiaArmadura':case 'placa':case 'armaduraBispo':
+        {const bp=ov(T,sphG(0.4,14),MAT.steel,0,0.1,0.07);bp.scale.set(1.02,1.12,0.74);
+         ov(T,boxG(0.05,0.62,0.05),MAT.bronze,0,0.08,0.37);
+         for(let i=0;i<3;i++){const fauld=ov(T,torG(0.36+i*0.02,0.045,14),MAT.steel,
+           0,-0.4-i*0.12,0,Math.PI/2);fauld.scale.set(1,0.78,1);}
+         pauldrons(MAT.steel,id==='peitoral'?0.95:1.12);
+         if(id!=='peitoral'){vambraces(MAT.steel);greaves(MAT.steel);}}
+        break;
+      case 'talas':
+        for(let i=0;i<9;i++){const ang=(i/8-0.5)*2.3;
+          ov(T,boxG(0.11,0.78,0.04),i%2?MAT.steelDark:MAT.steel,
+            Math.sin(ang)*0.38,-0.02,Math.cos(ang)*0.3,0,-ang,0);}
+        pauldrons(MAT.steelDark,1);vambraces(MAT.steelDark);greaves(MAT.steelDark);break;
+      case 'bandas':case 'placaEnferrujada':
+        {const m=id==='bandas'?MAT.steel:MAT.ironRust;
+         for(let i=0;i<6;i++){const band=ov(T,torG(0.37,0.062,16),m,0,-0.4+i*0.155,0,Math.PI/2);
+           band.scale.set(1,0.78,1);}
+         pauldrons(m,1.08);vambraces(m);greaves(m);}
+        break;
+      case 'completa':
+        {const bp=ov(T,sphG(0.42,14),MAT.steel,0,0.1,0.07);bp.scale.set(1.05,1.14,0.76);
+         ov(T,boxG(0.06,0.66,0.05),MAT.bronze,0,0.08,0.39);
+         for(let i=0;i<4;i++){const fauld=ov(T,torG(0.37+i*0.02,0.05,16),MAT.steel,
+           0,-0.4-i*0.12,0,Math.PI/2);fauld.scale.set(1,0.78,1);}
+         pauldrons(MAT.steel,1.28);vambraces(MAT.steel);greaves(MAT.steel);
+         for(const sx of[-1,1]){ // sabatões pontudos
+           ov(limbOverlay,coneG(0.09,0.34,7),MAT.steel,sx*0.18,0.07,0.3,Math.PI/2);}
+         // grande elmo: cilindro com viseira e cruz de respiro
+         const gh=ov(T,cylG(0.3,0.33,0.62,12),MAT.steel,0,0.92,0);
+         ov(T,boxG(0.4,0.05,0.04),new T3.MeshBasicMaterial({color:0x050505}),0,1.0,0.3);
+         for(let i=0;i<4;i++)ov(T,sphG(0.022,6),MAT.steelDark,-0.09+i*0.06,0.82,0.31);}
+        break;
+      case 'couroRef':
+        for(let i=0;i<6;i++){const ang=(i/5-0.5)*1.8;
+          ov(T,boxG(0.16,0.3,0.05),MAT.bone,Math.sin(ang)*0.37,-0.18,Math.cos(ang)*0.29,0.15,-ang,0);}
+        pauldrons(MAT.leather,0.92);break;
+      default:break;
+    }
+    P.helm.visible=['malha','placa','talas','bandas','meiaArmadura','armaduraBispo',
+      'placaEnferrujada'].includes(id);
+    if(id==='completa')P.helm.visible=false; // grande elmo próprio
+  }
+  /* escudos D&D: broquel, pequeno, grande, torre (tecla G) */
+  const SHIELDS={
+    broquel:{name:'Broquel',w:0.42,h:0.42,round:true,mat:'steel'},
+    pequeno:{name:'Escudo pequeno',w:0.55,h:0.72,round:false,mat:'wood'},
+    grande:{name:'Escudo grande',w:0.68,h:0.95,round:false,mat:'steelDark'},
+    torre:{name:'Escudo torre',w:0.78,h:1.3,round:false,mat:'steel'}};
+  player.shieldType=localStorage.getItem('barathrum-shield')||'pequeno';
+  function buildShieldVisual(type){
+    clearGroup(P.shield);const s=SHIELDS[type]||SHIELDS.pequeno;
+    const mat=MAT[s.mat]||MAT.wood;
+    if(s.round){
+      const disc=ov(P.shield,cylG(s.w/2,s.w/2,0.06,18),mat,0,0,0,0,0,Math.PI/2);
+      ov(P.shield,sphG(0.11,10),MAT.bronze,-0.07,0,0).scale.x=0.6;
+      ov(P.shield,torG(s.w/2,0.03,20),MAT.bronze,-0.02,0,0,0,Math.PI/2);
+    }else{
+      ov(P.shield,boxG(0.07,s.h,s.w),mat,0,0,0);
+      ov(P.shield,boxG(0.045,s.h+0.06,s.w+0.06),MAT.leatherDark,0.035,0,0);
+      ov(P.shield,sphG(0.13,10),MAT.steel,-0.07,0,0).scale.x=0.6;
+      ov(P.shield,boxG(0.03,s.h*0.82,0.09),MAT.bronze,-0.055,0,0);
+      ov(P.shield,boxG(0.03,0.09,s.w*0.8),MAT.bronze,-0.055,s.h*0.22,0);
+    }
+    P.shield.visible=player.armor!=='trapos';
+  }
+  const _equipArmor71=equipArmor;
+  equipArmor=function(id){_equipArmor71(id);buildArmorVisual(id);buildShieldVisual(player.shieldType);};
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyG'&&started&&!e.repeat){
+      const order=Object.keys(SHIELDS);
+      const i=(order.indexOf(player.shieldType)+1)%order.length;
+      player.shieldType=order[i];
+      localStorage.setItem('barathrum-shield',player.shieldType);
+      buildShieldVisual(player.shieldType);
+      flashPrompt(SHIELDS[player.shieldType].name+' no braço.');
+    }});
+  buildArmorVisual(player.armor);buildShieldVisual(player.shieldType);
+
+  /* ---- 4. Biotipos, assimetria e arquétipos NPC ---- */
+  villagers.forEach((v,i)=>{
+    const seed=Math.abs(Math.sin(v.home.x*7.3+v.home.z*3.1));
+    const h=0.94+seed*0.13,w=0.9+((seed*7)%1)*0.28;
+    if(!v.isDwarf)v.g.scale.set(w,h,w);
+    v.biotype=h>1.04?'alto':w>1.08?'robusto':w<0.97?'magro':'comum';
+    v.stoop=seed>0.78?0.14:seed>0.6?0.06:0; // idoso curvado
+    v.blinkPh=seed*9;v.breathPh=seed*6.28;
+    // assimetria facial sutil + linha de idade
+    if(v.k.head){
+      const wr=part(v.k.head,boxG(0.16,0.012,0.012),
+        new T3.MeshStandardMaterial({color:0x6a5848,roughness:1}),
+        seed>0.5?0.05:-0.04,0.16,0.215,0,0,seed>0.5?0.06:-0.04);
+      wr.castShadow=false;
+    }
+  });
+  const archetype=(x,z,name,cloth,tool,gear)=>{
+    const v=makeVillager(x,z,{name,named:true,cloth,tool,dmg:14});
+    const T=v.k.torso;
+    if(gear==='guarda'){
+      const bp=ov(T,sphG(0.38,12),MAT.steel,0,0.08,0.06);bp.scale.set(1,1.1,0.72);
+      for(const sx of[-1,1]){const p=ov(T,sphG(0.2,10),MAT.steelDark,sx*0.46,0.32,0);
+        p.scale.set(1,0.8,1);}
+      ov(v.k.head,cylG(0.3,0.34,0.3,11),MAT.steelDark,0,0.24,0);
+      ov(v.k.head,boxG(0.06,0.26,0.05),MAT.steelDark,0,0.02,0.27);
+    }else if(gear==='mercenario'){
+      for(let r=0;r<4;r++)for(let i=0;i<7;i++){
+        const ang=(i/6-0.5)*2;
+        const sc=ov(T,sphG(0.08,8),r%2?MAT.steelDark:MAT.bronze,
+          Math.sin(ang)*0.36,-0.3+r*0.17,Math.cos(ang)*0.28,0.5,-ang,0);
+        sc.scale.set(1,1.25,0.4);}
+      ov(T,torG(0.26,0.08,12),MAT.fur,0,0.46,0,Math.PI/2.3);
+    }else if(gear==='viajante'){
+      ov(T,torG(0.3,0.1,12),MAT.wool,0,0.46,0,Math.PI/2.3);
+      ov(T,boxG(0.34,0.44,0.16),MAT.leatherDark,0.3,-0.42,-0.24,0.1,0,0.12); // mochila
+      ov(T,cylG(0.09,0.09,0.5,8),MAT.linen,0.3,-0.08,-0.26,0,0,Math.PI/2);   // rolo de cobertor
+    }else if(gear==='comerciante'){
+      ov(T,boxG(0.5,0.62,0.05),MAT.linen,0,-0.1,0.3,0.05);                   // avental
+      for(let i=0;i<3;i++)ov(T,sphG(0.07,8),MAT.bronze,-0.18+i*0.18,-0.42,0.28); // bolsas de moeda
+      ov(v.k.head,cylG(0.3,0.36,0.16,11),MAT.wool,0,0.26,0);
+    }
+    v.archetype=gear;return v;
+  };
+  archetype(6,-38,'Guarda do Portão',0x3a3f46,'forcado','guarda');
+  archetype(-9,18,'Mercenário sem Senhor',0x44382c,'martelo','mercenario');
+  archetype(18,30,'Viajante da Estrada Morta',0x4a4234,'bordao','viajante');
+  archetype(13,12,'Marta, a Feirante',0x54443a,'pa','comerciante');
+
+  /* ---- 5. Animação com peso, clima e vida (por cima do rig existente) ---- */
+  const _updateVillagers71=updateVillagers;
+  updateVillagers=function(dt){
+    _updateVillagers71(dt);
+    const rain=weather.cur.rainAmt,storm=weather.cur.storm,wind=weather.cur.wind;
+    const cold=weather.cur.cold;
+    for(const v of villagers){
+      const k=v.k;if(!k||v.dead)continue;
+      const breathe=Math.sin(t*1.45+v.breathPh)*0.012;
+      if(k.torso)k.torso.position.y=k.torsoBaseY+breathe;
+      if(k.neck){
+        // cabeça baixa na chuva, olhar que procura abrigo; tremor no frio
+        k.neck.rotation.x+=(rain*0.34+storm*0.14+v.stoop)*0.6;
+        k.neck.rotation.y+=Math.sin(t*0.33+v.blinkPh)*0.05*(1-rain);
+        if(cold>1.1)k.neck.rotation.z=Math.sin(t*17+v.blinkPh)*0.012; // tremendo
+      }
+      if(rain>0.25&&k.joints){ // braços cruzados contra a chuva
+        k.joints.elbowL.rotation.x=-1.55;k.joints.elbowR.rotation.x=-1.55;
+        k.armL.rotation.z=0.55;k.armR.rotation.z=-0.55;
+      }
+      if(k.cape){k.cape.rotation.x=0.1+wind*0.22+Math.sin(t*2.3+v.blinkPh)*0.05*wind;
+        k.cape.rotation.z=Math.sin(t*1.7+v.blinkPh)*0.08*wind;}
+      // piscar: olhos somem por um instante, sem ciclo mecânico
+      const blink=(Math.sin(t*0.9+v.blinkPh*7)>0.997)?0.15:1;
+      if(k.head)k.head.traverse(o=>{
+        if(o.isMesh&&o.material&&o.material.isMeshBasicMaterial&&o.geometry.parameters&&
+           o.geometry.parameters.radius<0.04)o.scale.y=blink;});
+    }
+  };
+  const _animateRig71=animateRig;
+  animateRig=function(k,ph,speed,atkT,rollT,hurtT,dt,atkDur,rollDur){
+    _animateRig71(k,ph,speed,atkT,rollT,hurtT,dt,atkDur,rollDur);
+    if(k!==P)return;
+    const a=ARMORS[player.armor]||{};
+    const heavy=a.weight==='pesado'?1:a.weight==='médio'?0.5:0.15;
+    // peso da armadura: tronco inclina, respiração funda, capa com inércia
+    k.torso.rotation.x+=heavy*0.045*(speed>0.4?1:0.4);
+    k.torso.position.y+=Math.sin(performance.now()*0.001*(1.3+heavy*0.5))*0.01*(1+heavy);
+    if(k.cape){
+      const wind=weather.cur?weather.cur.wind:0.2;
+      k.cape.rotation.x+=wind*0.16+heavy*0.05;
+      k.cape.rotation.z+=Math.sin(performance.now()*0.001*1.9)*0.05*(0.4+wind);
+    }
+    // inclinação em encosta: corpo compensa o terreno
+    if(player.zone==='vila'){
+      const gx=groundH(player.pos.x+1.4,player.pos.z)-groundH(player.pos.x-1.4,player.pos.z);
+      const gz=groundH(player.pos.x,player.pos.z+1.4)-groundH(player.pos.x,player.pos.z-1.4);
+      const fwd=gx*Math.sin(player.yaw)+gz*Math.cos(player.yaw);
+      k.hips.rotation.x=clampV(fwd*0.1,-0.14,0.14)*(speed>0.4?1:0.45);
+    }
+  };
+
+  /* ---- 6. UX/UI: HUD contextual, modos, acessibilidade ---- */
+  Object.assign(settings,{hudMode:settings.hudMode||'padrao',
+    hudOpacity:settings.hudOpacity??1,uiScale:settings.uiScale??1,
+    contrast:!!settings.contrast,reduceMotion:!!settings.reduceMotion});
+  const hudEls=['compass','quest','orbWrap','vitalBars','souls','hintBar']
+    .map(id=>document.getElementById(id)).filter(Boolean);
+  let calmTimer=0;let previewCam;
+  function applyHudSettings(){
+    document.documentElement.style.setProperty('--ui-scale',settings.uiScale);
+    document.body.classList.toggle('hud-contrast',settings.contrast);
+    const grain=document.getElementById('grainFx');
+    if(grain)grain.style.display=settings.reduceMotion?'none':'';
+    for(const el of hudEls){
+      el.style.transition='opacity .9s ease';
+      el.style.transformOrigin='bottom left';
+    }
+    const orb=document.getElementById('orbWrap');
+    if(orb)orb.style.transform='scale('+settings.uiScale+')';
+    const vb=document.getElementById('vitalBars');
+    if(vb)vb.style.transform='scale('+settings.uiScale+')';
+  }
+  const uxStyle=document.createElement('style');
+  uxStyle.textContent=`
+    body.hud-contrast #compass,body.hud-contrast #quest,body.hud-contrast #vitalBars{
+      filter:contrast(1.35) brightness(1.25)}
+    body.hud-contrast .cmark{color:#f0e8d8!important}
+    #uxCfg{margin-top:14px;border-top:1px solid rgba(190,170,140,.25);padding-top:10px;
+      font-size:13px;letter-spacing:.08em;color:#cbbfa4}
+    #uxCfg label{display:flex;justify-content:space-between;gap:12px;margin:7px 0;align-items:center}
+    #uxCfg select,#uxCfg input[type=range]{accent-color:#8f1622;background:#1a1714;color:#e4dac4;
+      border:1px solid rgba(190,170,140,.4);padding:3px 6px;font:inherit}`;
+  document.head.appendChild(uxStyle);
+  const cfg=document.getElementById('cfgPanel');
+  if(cfg){
+    const div=document.createElement('div');div.id='uxCfg';
+    div.innerHTML='<div style="letter-spacing:.3em;font-size:11px;opacity:.75">INTERFACE</div>'+
+      '<label>Modo de HUD <select id="uxHudMode">'+
+      '<option value="imersivo">Imersivo</option><option value="padrao">Padrão</option>'+
+      '<option value="expandido">Expandido</option></select></label>'+
+      '<label>Opacidade da HUD <input type="range" id="uxHudOp" min="0.35" max="1" step="0.05"></label>'+
+      '<label>Escala da interface <input type="range" id="uxScale" min="0.8" max="1.35" step="0.05"></label>'+
+      '<label>Contraste alto <input type="checkbox" id="uxContrast"></label>'+
+      '<label>Reduzir movimento <input type="checkbox" id="uxMotion"></label>'+
+      '<div style="opacity:.65;font-size:12px">U alterna o modo · G troca o escudo · gamepad suportado</div>';
+    cfg.appendChild(div);
+    const mode=div.querySelector('#uxHudMode'),op=div.querySelector('#uxHudOp'),
+      sc=div.querySelector('#uxScale'),ct=div.querySelector('#uxContrast'),
+      mo=div.querySelector('#uxMotion');
+    mode.value=settings.hudMode;op.value=settings.hudOpacity;sc.value=settings.uiScale;
+    ct.checked=settings.contrast;mo.checked=settings.reduceMotion;
+    const save=()=>{settings.hudMode=mode.value;settings.hudOpacity=Number(op.value);
+      settings.uiScale=Number(sc.value);settings.contrast=ct.checked;
+      settings.reduceMotion=mo.checked;persistSettings();applyHudSettings();};
+    [mode,op,sc,ct,mo].forEach(el=>el.addEventListener('change',save));
+  }
+  applyHudSettings();
+  addEventListener('keydown',e=>{
+    if(e.code==='KeyU'&&started&&!e.repeat){
+      const order=['imersivo','padrao','expandido'];
+      settings.hudMode=order[(order.indexOf(settings.hudMode)+1)%3];
+      persistSettings();
+      flashPrompt('HUD: '+settings.hudMode+'.');
+      const sel=document.getElementById('uxHudMode');if(sel)sel.value=settings.hudMode;
+    }});
+  /* comparação imediata no inventário: sem depender só de cor */
+  const _itemInfo71=itemInfo;
+  itemInfo=function(it){
+    const info=_itemInfo71(it);
+    const cmp=(label,cur,val,better)=>{
+      const d=val-cur;
+      const arrow=Math.abs(d)<0.005?'=':d>0?'▲':'▼';
+      return label+' '+arrow+' '+(d>0?'+':'')+d.toFixed(2).replace(/\.?0+$/,'')+
+        (Math.abs(d)<0.005?'':(better?' (melhor)':' (pior)'));};
+    if(it.kind==='armor'&&it.id!==player.armor){
+      const a=ARMORS[it.id],c=ARMORS[player.armor];
+      info.lines.push('Contra a vestida: '+
+        cmp('proteção',c.prot,a.prot,a.prot>c.prot)+' · '+
+        cmp('peso kg',armorKg(player.armor),armorKg(it.id),armorKg(it.id)<armorKg(player.armor))+' · '+
+        cmp('mobilidade',c.move,a.move,a.move>c.move)+' · '+
+        cmp('calor',c.warm,a.warm,a.warm>c.warm));
+      info.lines.push('Categoria D&D: '+(a.cat||a.weight)+' · '+armorKg(it.id)+' kg');
+    }
+    if(it.kind==='weapon'&&it.id!==player.weapon){
+      const w=WEAPONS[it.id],c=WEAPONS[player.weapon];
+      info.lines.push('Contra a da mão: '+
+        cmp('dano médio',c.dmg,w.dmg,w.dmg>c.dmg)+' · '+
+        cmp('alcance',c.range,w.range,w.range>c.range)+' · '+
+        cmp('stamina',c.stam,w.stam,w.stam<c.stam));
+    }
+    return info;
+  };
+  /* marcador próprio no mapa: clique marca, bússola aponta */
+  let customMarker=null;
+  const mapCv=document.getElementById('mapCv');
+  if(mapCv)mapCv.addEventListener('click',e=>{
+    const r=mapCv.getBoundingClientRect();
+    const nx=(e.clientX-r.left)/r.width-0.5,ny=(e.clientY-r.top)/r.height-0.5;
+    const range=mapMode==='global'?205:80;
+    customMarker={x:nx*range*2,z:ny*range*2};
+    flashPrompt('Marca posta no pergaminho.');
+  });
+  const _compassTarget71=compassTarget;
+  compassTarget=function(){
+    const qt=_compassTarget71();
+    if(qt)return qt;
+    if(customMarker&&player.zone==='vila')
+      return{x:customMarker.x,z:customMarker.z,label:'sua marca'};
+    return null;};
+  /* gamepad: analógico move, botões agem (navegação própria) */
+  let padPrev=[];
+  function pollGamepad(){
+    const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);
+    if(!gp||!started)return;
+    const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
+    keys['KeyA']=ax<-0.35;keys['KeyD']=ax>0.35;
+    keys['KeyW']=ay<-0.35;keys['KeyS']=ay>0.35;
+    if(Math.abs(gp.axes[2]||0)>0.25)camYaw+=(gp.axes[2])*0.045;
+    const btn=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed);
+    const edge=i=>btn(i)&&!padPrev[i];
+    if(edge(0))tryRoll();
+    if(edge(2))tryAttack(false);
+    if(edge(3))tryHeal();
+    if(edge(1))dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE'}));
+    if(edge(9))toggleMap();
+    padPrev=gp.buttons.map(b=>b.pressed);
+  }
+
+  /* ---- 7. Áudio adaptativo sobre gravações reais CC0 ----
+     Quatro camadas: silêncio ambiental, textura (vento/água/fogo),
+     identidade regional (sino/murmúrio/grilos por bioma) e tensão
+     (drone = sino+vento reais processados, sem sintetizar genérico).
+     Estados: quietude, curiosidade, inquietação, confronto, consequência. */
+  const audioState={mode:'quietude',tension:0,silenceT:0,stepAcc:0,lastStep:0};
+  function surfaceAt(){
+    if(player.zone!=='vila')return 'pedra';
+    if(player.swimming)return 'água rasa';
+    const t=terrainAt('vila',player.pos.x,player.pos.z);
+    return t&&t.name?t.name:'terra';
+  }
+  const _updateSystems71=updateSystems;
+  updateSystems=function(dt){
+    _updateSystems71(dt);
+    pollGamepad();
+    /* HUD contextual: some na exploração tranquila, volta no combate */
+    const threat=enemies.some(e=>!e.dead&&e.zone===player.zone&&
+      e.pos.distanceTo(player.pos)<15)||player.atkT>0||player.hurtT>0;
+    calmTimer=threat?0:calmTimer+dt;
+    const base=settings.hudOpacity;
+    const fade=settings.hudMode==='expandido'?1:
+      settings.hudMode==='imersivo'?(threat?0.92:calmTimer>4?0.16:0.5):
+      (threat?1:calmTimer>7?0.45:0.85);
+    for(const el of hudEls)el.style.opacity=String(base*fade);
+    /* estado sonoro adaptativo */
+    const boss=enemies.some(e=>!e.dead&&e.bossId&&e.zone===player.zone&&
+      e.pos.distanceTo(player.pos)<34);
+    const nearEnemy=enemies.some(e=>!e.dead&&e.zone===player.zone&&
+      e.pos.distanceTo(player.pos)<22);
+    audioState.mode=boss?'confronto':threat?'tensão':nearEnemy?'inquietação':
+      player.hp<player.maxHp*0.35?'consequência':
+      (player.zone!=='vila'||dayCycle.isNight)?'curiosidade':'quietude';
+    const target={quietude:0,curiosidade:0.25,inquietação:0.55,tensão:0.8,
+      confronto:1,consequência:0.45}[audioState.mode];
+    audioState.tension+=(target-audioState.tension)*Math.min(1,dt*0.5);
+    /* silêncio como composição: a textura respira em ciclos longos */
+    audioState.silenceT+=dt;
+    const breath=0.72+0.28*Math.sin(audioState.silenceT*0.045);
+    if(realAudio.ready&&realAudio.loops.wind&&audioCtx){
+      const now=audioCtx.currentTime;
+      const w=realAudio.loops.wind;
+      w.g.gain.setTargetAtTime(
+        clampV((0.04+weather.cur.wind*0.11+audioState.tension*0.05)*breath,0,0.4),now,1.6);
+      /* drone de tensão: sino real desacelerado, raro, sem loop curto */
+      if(audioState.tension>0.5&&Math.random()<dt*0.05)
+        playReal('bell',0.1+audioState.tension*0.12,0.5);
+      if(audioState.mode==='confronto'&&Math.random()<dt*0.16)
+        playReal('thunder',0.18,0.7);
+    }
+    /* foley: passos por superfície e assinatura da armadura */
+    const moving=Math.hypot(player.vel.x,player.vel.z);
+    if(started&&moving>0.8&&player.zone==='vila'&&!player.swimming){
+      audioState.stepAcc+=moving*dt;
+      const stride=2.1;
+      if(audioState.stepAcc>stride){
+        audioState.stepAcc=0;
+        const surf=surfaceAt();
+        const rate=surf.includes('neve')?0.72:surf.includes('lama')?0.62:
+          surf.includes('pedra')?1.18:surf.includes('madeira')?1.05:0.92;
+        const a=ARMORS[player.armor]||{};
+        const armorVol=a.weight==='pesado'?0.16:a.weight==='médio'?0.09:0.04;
+        if(realAudio.ready){
+          playReal('steps',0.1+armorVol,rate*(0.94+Math.random()*0.12));
+          if(a.metal>0.6)playReal('sword',armorVol*0.35,0.55+Math.random()*0.2);
+        }
+      }
+    }
+  };
+  window.__barathrum71={ARMOR_CATALOG,SHIELDS,buildArmorVisual,buildShieldVisual,
+    audioState,surfaceAt,get customMarker(){return customMarker;}};
+  /* previews de personagem/armadura: ?v71=armaduras|npc|hud */
+  const q71=new URLSearchParams(location.search),v71=q71.get('v71');
+  if(v71){
+    document.getElementById('title').classList.add('hidden');started=true;
+    document.body.classList.add('playing');
+    player.zone='vila';player.pos.set(0,0,10);player.yaw=Math.PI;camYaw=Math.PI;
+    if(q71.has('hour'))setDayHour(parseFloat(q71.get('hour')));
+    if(v71==='armaduras'){
+      ownedArmors.add('completa');equipArmor('completa');
+      player.shieldType='torre';buildShieldVisual('torre');
+      camYaw=player.yaw+Math.PI+0.5;camPitch=0.1;
+    }else if(v71==='escamas'){
+      ownedArmors.add('escamas');equipArmor('escamas');
+      camYaw=player.yaw+Math.PI+0.5;camPitch=0.1;
+    }else if(v71==='npc'){
+      player.pos.set(10,0,15);player.yaw=Math.PI;camYaw=Math.PI;
+      camYaw=Math.atan2(13-10,12-15);camPitch=0.22;
+    }else{
+      camPitch=0.3;
+    }
+    updateSky(0);
+  }
+}
+
+
+/* ================= V7.2 — LIGHTING DIRECTION / CINEMATOGRAPHY =================
+   Luz como linguagem: pretos profundos sem esmagar, cinza mineral,
+   fogo quente orgânico, exterior frio difuso, carmesim excepcional.
+   Presets por bioma/hora/interior sobre o updateSky existente.
+   Sem UE5/Lumen: parâmetros modulares + orçamento de luz do V6. */
+{
+  const LIGHTING={
+    exposure:1.0,contrast:1.0,saturation:0.92,
+    presets:{
+      vilaDia:{exp:1.02,fog:0x8a8d90,hemi:0x9aa0a4,sun:0xd8d2c4},
+      vilaNoite:{exp:0.94,fog:0x14181e,hemi:0x3a4450,sun:0x8fa4c0},
+      amanhecer:{exp:1.05,fog:0xa89a8c,hemi:0xb0a294,sun:0xe8c9a0},
+      entardecer:{exp:1.03,fog:0x9a8878,hemi:0xa08c7a,sun:0xe0a878},
+      bosque:{exp:0.96,fog:0x2c332c,hemi:0x55604f,sun:0xc9d2b8},
+      planicie:{exp:1.04,fog:0x96938c,hemi:0xa8a498,sun:0xdcd6c6},
+      montanha:{exp:1.06,fog:0xa8b0b8,hemi:0xb4bec8,sun:0xe4e8ec},
+      catedral:{exp:0.92,fog:0x1c1a20,hemi:0x4a4250,sun:0xcbb8d8},
+      cripta:{exp:0.88,fog:0x101014,hemi:0x2e2c34,sun:0x8a8494},
+      mina:{exp:0.87,fog:0x141210,hemi:0x38302a,sun:0xa88c6c},
+      taverna:{exp:0.98,fog:0x201812,hemi:0x5c4632,sun:0xe0b888},
+      castelo:{exp:0.93,fog:0x1a1c22,hemi:0x424a56,sun:0xb8c4d4},
+      chefe:{exp:0.95,fog:0x241418,hemi:0x503a3e,sun:0xd8a898}}};
+  const _cTmp=new T3.Color();
+  function presetFor(){
+    const z=player.zone,h=dayCycle.hour;
+    const boss=enemies.some(e=>!e.dead&&e.bossId&&e.zone===z&&
+      e.pos.distanceTo(player.pos)<30);
+    if(boss)return LIGHTING.presets.chefe;
+    if(z==='catedral')return LIGHTING.presets.catedral;
+    if(z==='cripta')return LIGHTING.presets.cripta;
+    if(z==='mina')return LIGHTING.presets.mina;
+    if(z==='taverna'||z==='cabana')return LIGHTING.presets.taverna;
+    if(z!=='vila')return LIGHTING.presets.castelo;
+    const d=Math.hypot(player.pos.x+118,player.pos.z-62);
+    if(d<52)return LIGHTING.presets.bosque;
+    if(player.pos.x>52&&player.pos.z>42)return LIGHTING.presets.planicie;
+    if(player.pos.x<-70&&player.pos.z<-40)return LIGHTING.presets.montanha;
+    if(h>5.4&&h<7.6)return LIGHTING.presets.amanhecer;
+    if(h>17.2&&h<19.4)return LIGHTING.presets.entardecer;
+    if(dayCycle.isNight)return LIGHTING.presets.vilaNoite;
+    return LIGHTING.presets.vilaDia;
+  }
+  /* materiais molhados: chuva escurece e dá reflexo contido */
+  const wetMats=[];
+  scene.traverse(o=>{
+    if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial&&
+       o.material.roughness>0.6&&wetMats.length<220)
+      wetMats.push({m:o.material,r:o.material.roughness});});
+  let lightningT=0,wetApplied=-1;
+  const _updateSky72=updateSky;
+  updateSky=function(dt){
+    _updateSky72(dt);
+    const p=presetFor();
+    const storm=weather.cur.storm,rain=weather.cur.rainAmt;
+    /* exposição estável por preset; tempestade respira, relâmpago corta */
+    let exp=p.exp*LIGHTING.exposure;
+    if(storm>0.5){
+      lightningT-=dt;
+      if(lightningT<-2-Math.random()*7)lightningT=0.14;
+      if(lightningT>0)exp+=0.55; // clarão breve, sem estourar
+    }
+    renderer.toneMappingExposure=renderer.toneMappingExposure*0.45+exp*0.55;
+    /* temperatura: sol rasante quente, meio-dia mineral, lua fria */
+    if(typeof celestialLight!=='undefined'&&celestialLight){
+      _cTmp.setHex(p.sun);celestialLight.color.lerp(_cTmp,Math.min(1,dt*1.6));
+    }
+    if(typeof hemi!=='undefined'&&hemi){
+      _cTmp.setHex(p.hemi);hemi.color.lerp(_cTmp,Math.min(1,dt*1.6));
+    }
+    /* névoa com identidade de bioma, sem esconder o mundo */
+    if(scene.fog&&player.zone==='vila'){
+      _cTmp.setHex(p.fog);
+      scene.fog.color.lerp(_cTmp,Math.min(1,dt*1.2));
+    }
+    /* chuva molha pedra/madeira/metal: rugosidade cai, reflexo sobe */
+    const wet=Math.round(rain*4)/4;
+    if(wet!==wetApplied){
+      wetApplied=wet;
+      for(const w of wetMats)w.m.roughness=Math.max(0.32,w.r-wet*0.34);
+    }
+  };
+  window.__barathrum72={LIGHTING,presetFor};
+}
+
+
+/* ================= V7.3 — PERFORMANCE APPLE M1 =================
+   MacBook Air 2020 M1, 16 GB, passivo, Retina 2560×1600, Electron arm64.
+   Preset próprio M1 OPTIMIZED MASTER: resolução interna alvo
+   1600×1000 (nunca Retina nativo contínuo), escalonamento dinâmico
+   imperceptível mirando 30 FPS estáveis (≤33,3 ms), culling mais
+   justo, sombra próxima boa, profiler com média/1% low/0,1% low.
+   Medição real só no M1 físico — headless é estimativa. */
+{
+  const perf={frames:[],last:performance.now(),scale:1,acc:0,n:0,
+    report(){const f=[...this.frames].sort((a,b)=>a-b);
+      if(!f.length)return null;
+      const avg=f.reduce((s,v)=>s+v,0)/f.length;
+      const pct=p=>f[Math.min(f.length-1,Math.floor(f.length*p))];
+      return{avgMs:+avg.toFixed(1),avgFps:+(1000/avg).toFixed(1),
+        low1Fps:+(1000/pct(0.99)).toFixed(1),low01Fps:+(1000/pct(0.999)).toFixed(1),
+        worstMs:+f[f.length-1].toFixed(1),samples:f.length,
+        internal:[Math.round(innerWidth*renderer.getPixelRatio()),
+          Math.round(innerHeight*renderer.getPixelRatio())],
+        drawCalls:renderer.info.render.calls,
+        triangles:renderer.info.render.triangles};}};
+  function m1PixelRatio(){
+    const cap=Math.min(1600/Math.max(innerWidth,1),1000/Math.max(innerHeight,1));
+    return clampV(Math.min(devicePixelRatio||1,cap)*perf.scale,0.6,1.75);
+  }
+  function applyM1(){
+    renderer.setPixelRatio(m1PixelRatio());resize();
+    if(celestialLight&&celestialLight.shadow){
+      celestialLight.shadow.mapSize.set(1536,1536);
+      const c=celestialLight.shadow.camera;
+      c.left=-46;c.right=46;c.top=46;c.bottom=-46;c.updateProjectionMatrix();
+      if(celestialLight.shadow.map){celestialLight.shadow.map.dispose();
+        celestialLight.shadow.map=null;}
+    }
+  }
+  const qSel=document.getElementById('cfgQuality');
+  if(qSel&&![...qSel.options].some(o=>o.value==='m1')){
+    const o=document.createElement('option');o.value='m1';
+    o.textContent='M1 OPTIMIZED MASTER';qSel.appendChild(o);}
+  if(!localStorage.getItem('barathrum-m1-preset')){
+    settings.quality='m1';persistSettings();
+    localStorage.setItem('barathrum-m1-preset','1');}
+  if(qSel)qSel.value=settings.quality;
+  if(settings.quality==='m1')applyM1();
+  const _applyQuality73=applyQuality;
+  applyQuality=function(){
+    if(settings.quality==='m1'){applyM1();return;}
+    _applyQuality73();};
+  const _applySettings73=applySettings;
+  applySettings=function(v){
+    if(v&&v.quality==='m1'){settings.quality='m1';persistSettings();
+      syncSettingsUI();applyM1();return;}
+    _applySettings73(v);};
+  /* culling mais justo no preset M1: detalhe longe não mantém draw call */
+  const _updateCulling73=updateCulling;
+  updateCulling=function(dt){
+    _updateCulling73(dt);
+    if(settings.quality!=='m1'||!cullList)return;
+    for(const c of cullList){
+      if(c.r>14)continue; // marcos continuam
+      const d=Math.hypot(c.x-player.pos.x,c.z-player.pos.z);
+      const vis=d<92+c.r;
+      if(c.o.visible!==vis)c.o.visible=vis;
+    }
+  };
+  /* profiler + escalonamento dinâmico por frame time sustentado */
+  const _updateSystems73=updateSystems;
+  updateSystems=function(dt){
+    _updateSystems73(dt);
+    const now=performance.now(),ms=now-perf.last;perf.last=now;
+    if(started&&ms>0&&ms<500){
+      perf.frames.push(ms);if(perf.frames.length>900)perf.frames.shift();
+      perf.acc+=ms;perf.n++;
+      if(perf.acc>3000&&settings.quality==='m1'){
+        const avg=perf.acc/perf.n;perf.acc=0;perf.n=0;
+        if(avg>36&&perf.scale>0.62){perf.scale*=0.88;applyM1();}
+        else if(avg<21&&perf.scale<1){perf.scale=Math.min(1,perf.scale*1.07);applyM1();}
+      }
+    }
+  };
+  window.__barathrum73={perf,applyM1,m1PixelRatio};
+}
+
 window.__barathrum5={CQ,CQ_DEFS,cqTalk,kills5,season,seasonDay,SEASONS,
   fireWorldEvent,worldEvent,spawnAnimal,seedAnimals,RECIPES,cook,toggleRecipes,
   eatKit,useRemedio,placeTrap,makeCamp,get camp(){return camp;},traps};
