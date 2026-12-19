@@ -451,3 +451,22 @@ e performance Apple M1), adaptada com honestidade ao Three.js/web.
 - Profiler embutido (`__barathrum73.perf.report()`): frame time
   médio, 1% low, 0,1% low, resolução interna, draw calls, triângulos.
   Medição real de FPS/térmico só no M1 físico; headless é estimativa.
+
+## V7.1 — correção gráfica e de animação (2026-12-19)
+
+Feedback do teste no MacBook Air M1: fluido, problema era gráfico e animação.
+Correções: desfazido o escurecimento empilhado (filtro CSS + vinheta +
+exposição + névoa de clima pela metade — meio-dia legível, noite continua
+noite); mapa de ambiente para metal não virar borrão preto (armadura e
+lâmina com leitura); sombra direcional mais nítida perto do jogador e
+sombra de contato sob os pés; cordilheira com silhueta irregular e neve
+menor/menos branca; manchas de território sem borda de disco; copa de
+árvore de cinza com volume; lajes do caminho assentadas e escuras.
+Animação: fase da passada casada com a velocidade (o pé deslizando era a
+causa principal do "bugado"); removida a suavização com atraso que
+dessincronizava quadril e joelho do jogador; aldeões e crianças agora
+usam o rig completo (joelho, quadril, tronco, respiração) em vez de só
+perna/braço com o corpo inclinando pelo chão; criança sem achatamento em
+Y; rolamento recolhe e abre sem corte seco; capa com onda nos vértices.
+Limitação honesta do motor web: geometria continua low-poly autoral, sem
+rig facial/cloth/foot IK completos — isso é próximo estágio, não bug.
