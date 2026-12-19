@@ -470,3 +470,35 @@ perna/braço com o corpo inclinando pelo chão; criança sem achatamento em
 Y; rolamento recolhe e abre sem corte seco; capa com onda nos vértices.
 Limitação honesta do motor web: geometria continua low-poly autoral, sem
 rig facial/cloth/foot IK completos — isso é próximo estágio, não bug.
+
+## V7.2 — próximo estágio da auditoria (2026-12-19)
+
+- **Remapeamento de comandos**: 18 ações em Configurações → Comandos
+  (clique, pressione a tecla, Esc cancela, conflito devolve o padrão,
+  persistido nas configurações). A tecla padrão de ação remapeada deixa
+  de disparar a ação antiga.
+- **Inventário com modelo 3D girável**: "O corpo que veste" na mochila —
+  personagem com a armadura/arma/escudo equipados, gira devagar sozinho
+  e arrastando, com slots anatômicos (cabeça, tronco, mãos, costas).
+  Renderizador pequeno próprio, só roda com a mochila aberta.
+- **Foot IK aproximado**: tornozelo acompanha a encosta quando o pé está
+  plantado e o quadril compensa o desnível lateral (jogador e aldeões);
+  cabeça do jogador procura o alvo travado; aldeões próximos olham para
+  o jogador.
+- **Cloth procedural**: capa com mola/inércia por vértice sobre a onda
+  existente (jogador e aldeões próximos), reagindo ao vento sem virar
+  borracha.
+- **LOD de personagem**: detalhe pequeno some além de ~27 m e sombra só
+  perto (~46 m), verificado a cada 0,3 s; sombras de contato suaves sob
+  NPCs próximos para o pé assentar no chão.
+- **Profiler visível (F9)**: fps médio, 1% low, 0,1% low, frame time,
+  resolução interna, qualidade, draw calls e triângulos — para medir no
+  MacBook Air M1 físico (headless SwiftShader não representa o M1).
+- **Anisotropia** nas texturas (até 8×): pedra e caminho legíveis em
+  ângulo rasante, custo único na carga.
+- Testado headless: 0 erros de console/página, remapeamento persistido,
+  inventário 3D e slots confirmados, save roundtrip aprovado.
+- Continua limitação honesta: trilha orquestral real licenciada (sem
+  licença confirmada, não usada), rig facial/blend shapes e cloth/foot
+  IK completos de motor AAA, navegação de menus por gamepad, medição
+  térmica 10–90 min no M1 físico.
