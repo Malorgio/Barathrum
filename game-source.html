@@ -11334,6 +11334,382 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     blob.visible=player.zone==='vila';};
   window.__barathrum71={env:true};
 }
+
+/* ================= V7.2 — próximo estágio da auditoria =================
+   Remapeamento de comandos, inventário com modelo 3D girável e slots
+   anatômicos, foot IK aproximado em encosta, capa com inércia (cloth
+   procedural), olhar/expressão, LOD de personagem, profiler visível
+   (F9) para medição no M1 físico, sombras de contato em NPCs próximos
+   e anisotropia nas texturas. Sem custo por frame relevante: LOD e
+   profiler são limitados por tempo, cloth só no jogador e vizinhos. */
+{
+  /* ---------- 1. Remapeamento de comandos ---------- */
+  const ACTIONS=[
+    ['frente','Andar para frente','KeyW'],['tras','Andar para trás','KeyS'],
+    ['esquerda','Andar para esquerda','KeyA'],['direita','Andar para direita','KeyD'],
+    ['correr','Correr','ShiftLeft'],['rolar','Rolar','Space'],
+    ['atacar','Golpe leve (segurar: forte)','KeyJ'],['forte','Golpe forte','KeyK'],
+    ['bloquear','Bloquear','KeyB'],['aparar','Aparar / escudo','KeyG'],
+    ['interagir','Usar / falar / descansar','KeyE'],['cura','Cura','KeyQ'],
+    ['arma','Trocar de arma','KeyR'],['mirar','Mirar (lock-on)','KeyF'],
+    ['mapa','Mapa','KeyM'],['mochila','Mochila','KeyI'],
+    ['tocha','Tocha','KeyT'],['hud','Modo de HUD','KeyU']];
+  settings.keybinds=settings.keybinds||{};
+  const bindOf=a=>settings.keybinds[a[0]]||a[2];
+  const pretty=code=>code.replace(/^Key/,'').replace(/^Digit/,'')
+    .replace('ShiftLeft','Shift').replace('ShiftRight','Shift dir.')
+    .replace('Space','Espaço').replace('ArrowUp','↑').replace('ArrowDown','↓')
+    .replace('ArrowLeft','←').replace('ArrowRight','→');
+  let capturing=null;
+  function translateKey(e,type){
+    if(e.__v72)return false;
+    if(capturing){
+      e.preventDefault();e.stopPropagation();
+      if(type==='keydown'){
+        if(e.code!=='Escape'){
+          // conflito: quem tinha a tecla volta ao padrão
+          for(const a of ACTIONS)
+            if(a[0]!==capturing&&bindOf(a)===e.code)delete settings.keybinds[a[0]];
+          settings.keybinds[capturing]=e.code;persistSettings();
+        }
+        capturing=null;renderBinds();
+      }
+      return true;
+    }
+    for(const a of ACTIONS){
+      const bound=bindOf(a);
+      if(e.code===bound&&bound!==a[2]){
+        e.preventDefault();e.stopPropagation();
+        const ev=new KeyboardEvent(type,{code:a[2],key:a[2],repeat:e.repeat,
+          bubbles:true,cancelable:true});
+        ev.__v72=true;dispatchEvent(ev);
+        return true;
+      }
+      // tecla padrão de ação remapeada não dispara mais a ação antiga
+      if(e.code===a[2]&&bound!==a[2]&&
+         !ACTIONS.some(o=>bindOf(o)===e.code)){
+        e.preventDefault();e.stopPropagation();return true;
+      }
+    }
+    return false;
+  }
+  addEventListener('keydown',e=>translateKey(e,'keydown'),true);
+  addEventListener('keyup',e=>translateKey(e,'keyup'),true);
+  let bindBox=null;
+  function renderBinds(){
+    if(!bindBox)return;
+    bindBox.innerHTML='<div style="letter-spacing:.3em;font-size:11px;opacity:.75;'+
+      'margin:12px 0 6px">COMANDOS — clique e pressione a tecla (Esc cancela)</div>'+
+      ACTIONS.map(a=>'<label style="display:flex;justify-content:space-between;'+
+        'gap:12px;margin:5px 0;align-items:center"><span>'+a[1]+'</span>'+
+        '<button type="button" data-bind="'+a[0]+'" style="min-width:92px;'+
+        'background:#1a1714;color:#e4dac4;border:1px solid rgba(190,170,140,.45);'+
+        'padding:3px 8px;font:inherit;cursor:pointer">'+
+        (capturing===a[0]?'…':pretty(bindOf(a)))+'</button></label>').join('')+
+      '<button type="button" id="bindReset" style="margin-top:8px;background:none;'+
+      'border:none;color:#cbbfa4;text-decoration:underline;cursor:pointer;font:inherit">'+
+      'restaurar padrões</button>';
+    bindBox.querySelectorAll('[data-bind]').forEach(b=>b.onclick=()=>{
+      capturing=b.dataset.bind;renderBinds();});
+    const r=bindBox.querySelector('#bindReset');
+    if(r)r.onclick=()=>{settings.keybinds={};persistSettings();renderBinds();};
+  }
+  const cfgPanel72=document.getElementById('cfgPanel');
+  if(cfgPanel72){
+    bindBox=document.createElement('div');bindBox.id='keyBinds';
+    bindBox.style.cssText='margin-top:14px;border-top:1px solid '+
+      'rgba(190,170,140,.25);padding-top:6px;font-size:13px;letter-spacing:.06em;'+
+      'color:#cbbfa4;max-height:38vh;overflow:auto';
+    cfgPanel72.appendChild(bindBox);renderBinds();
+  }
+
+  /* ---------- 2. Inventário: modelo 3D girável + slots anatômicos ---------- */
+  let pvRenderer=null,pvScene=null,pvCam=null,pvModel=null,pvYaw=0.6,pvPitch=0.12,
+      pvDrag=null,pvCanvas=null;
+  function ensurePreview(){
+    if(pvRenderer)return;
+    pvCanvas=document.createElement('canvas');
+    pvCanvas.width=300;pvCanvas.height=340;
+    pvCanvas.style.cssText='width:150px;height:170px;display:block;margin:0 auto;'+
+      'cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 78%,'+
+      'rgba(120,100,70,.28),rgba(0,0,0,.55) 72%);border:1px solid rgba(190,170,140,.3)';
+    pvCanvas.title='Arraste para girar';
+    pvRenderer=new THREE.WebGLRenderer({canvas:pvCanvas,antialias:true,alpha:true});
+    pvRenderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
+    pvRenderer.setSize(150,170,false);
+    pvScene=new THREE.Scene();
+    pvCam=new THREE.PerspectiveCamera(34,150/170,0.1,50);
+    pvScene.add(new THREE.HemisphereLight(0xcfd6e2,0x2a2118,1.55));
+    const key=new THREE.DirectionalLight(0xffe2b8,3.0);
+    key.position.set(2.4,3.4,2.6);pvScene.add(key);
+    const rim=new THREE.DirectionalLight(0x8fa3c8,1.1);
+    rim.position.set(-2.6,2,-2.4);pvScene.add(rim);
+    pvCanvas.addEventListener('pointerdown',e=>{
+      pvDrag={x:e.clientX,y:e.clientY};pvCanvas.setPointerCapture(e.pointerId);});
+    pvCanvas.addEventListener('pointermove',e=>{
+      if(!pvDrag)return;
+      pvYaw+=(e.clientX-pvDrag.x)*0.02;
+      pvPitch=clampV(pvPitch+(e.clientY-pvDrag.y)*0.008,-0.25,0.6);
+      pvDrag={x:e.clientX,y:e.clientY};});
+    pvCanvas.addEventListener('pointerup',()=>pvDrag=null);
+  }
+  function refreshPreviewModel(){
+    ensurePreview();
+    if(pvModel)pvScene.remove(pvModel);
+    pvModel=P.g.clone(true);
+    pvModel.position.set(0,-1.02,0);pvModel.rotation.set(0,0,0);
+    pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;});
+    pvScene.add(pvModel);
+  }
+  const _renderEquip72=renderEquip;
+  renderEquip=function(){
+    _renderEquip72();
+    const side=document.querySelector('#equipList .invSide');
+    if(!side)return;
+    refreshPreviewModel();
+    const slot=(label,val)=>'<div style="display:flex;justify-content:space-between;'+
+      'gap:8px;border-bottom:1px solid rgba(190,170,140,.16);padding:3px 0">'+
+      '<span style="opacity:.65">'+label+'</span><b style="font-weight:400">'+val+
+      '</b></div>';
+    const head=(ARMORS[player.armor]&&ARMORS[player.armor].cat==='pesada')
+      ?'grande elmo':'cabeça descoberta';
+    const wrap=document.createElement('div');
+    wrap.innerHTML='<div style="letter-spacing:.28em;font-size:11px;opacity:.75;'+
+      'text-align:center;margin-bottom:6px">O CORPO QUE VESTE</div>';
+    wrap.appendChild(pvCanvas);
+    const slots=document.createElement('div');
+    slots.style.cssText='font-size:12px;margin:8px 0 4px';
+    slots.innerHTML=slot('Cabeça',head)+
+      slot('Tronco',ARMORS[player.armor].name)+
+      slot('Mão direita',WEAPONS[player.weapon].name)+
+      slot('Mão esquerda',player.shieldType?('escudo '+player.shieldType):'livre')+
+      slot('Costas',player.torchOn?'tocha acesa':'capa');
+    wrap.appendChild(slots);
+    side.prepend(wrap);
+  };
+  let pvT=0;
+  function tickPreview(dt){
+    const eq=document.getElementById('equip');
+    if(!pvRenderer||!eq||!eq.classList.contains('open'))return;
+    pvT+=dt;
+    if(!pvDrag)pvYaw+=dt*0.45; // gira devagar sozinho, como em Dark Souls
+    if(pvModel){
+      pvModel.rotation.y=pvYaw;
+      pvModel.position.y=-1.02+Math.sin(pvT*1.5)*0.012; // respiração
+    }
+    pvCam.position.set(0,0.55+pvPitch*1.6,4.35);
+    pvCam.lookAt(0,0.18,0);
+    pvRenderer.render(pvScene,pvCam);
+  }
+
+  /* ---------- 3. Foot IK aproximado + olhar + expressão ---------- */
+  const villagerRigs=new Set(villagers.map(v=>v.k));
+  function footIK(k,ph,speed,yaw,pos){
+    if(!k.joints||player.zone!=='vila'||speed<0.3)return;
+    const fx=Math.sin(yaw),fz=Math.cos(yaw);
+    const slope=(groundH(pos.x+fx*0.9,pos.z+fz*0.9)-
+                 groundH(pos.x-fx*0.9,pos.z-fz*0.9))/1.8;
+    const side=(groundH(pos.x+fz*0.5,pos.z-fx*0.5)-
+                groundH(pos.x-fz*0.5,pos.z+fx*0.5));
+    // tornozelo acompanha a encosta quando o pé está plantado
+    const plantL=Math.max(0,Math.cos(ph)),plantR=Math.max(0,-Math.cos(ph));
+    if(k.joints.ankleL)k.joints.ankleL.rotation.x+=
+      clampV(-slope*0.85,-0.4,0.4)*plantL;
+    if(k.joints.ankleR)k.joints.ankleR.rotation.x+=
+      clampV(-slope*0.85,-0.4,0.4)*plantR;
+    if(k.hips)k.hips.rotation.z+=clampV(side*0.16,-0.1,0.1);
+  }
+  const _animateRig72=animateRig;
+  animateRig=function(k,ph,speed,atkT,rollT,hurtT,dt,atkDur,rollDur){
+    _animateRig72(k,ph,speed,atkT,rollT,hurtT,dt,atkDur,rollDur);
+    if(k===P){
+      footIK(k,ph,speed,player.yaw,player.pos);
+      // olhar: cabeça procura o alvo travado ou a direção do passo
+      if(k.neck){
+        let look=0;
+        if(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead){
+          let d=Math.atan2(lockTarget.pos.x-player.pos.x,
+                           lockTarget.pos.z-player.pos.z)-player.yaw;
+          while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
+          look=clampV(d,-0.55,0.55);
+        }
+        k.neck.rotation.y+=look*0.75;
+        if(hurtT>0)k.neck.rotation.x+=0.22; // dor encolhe
+      }
+    }
+  };
+
+  /* ---------- 4. Cloth procedural: capa com inércia ---------- */
+  const clothState=new WeakMap();
+  function clothStep(k,dt,wind){
+    if(!k||!k.cape)return;
+    const cp=k.cape.geometry.attributes.position;
+    if(!k.cape.userData.base)return;
+    const base=k.cape.userData.base;
+    let st=clothState.get(k.cape);
+    if(!st){st={z:new Float32Array(cp.count),v:new Float32Array(cp.count)};
+      clothState.set(k.cape,st);}
+    const now=performance.now()*0.001;
+    for(let i=0;i<cp.count;i++){
+      const by=base[i*3+1],bx=base[i*3];
+      const hang=clampV((0.45-by)/1.1,0,1);
+      if(hang<=0.02){st.z[i]=cp.array[i*3+2];continue;}
+      // alvo: onda do animateRig + vento; mola com inércia por vértice
+      const target=cp.array[i*3+2]+Math.sin(now*2.2+bx*3+by*2)*0.03*hang*wind;
+      const acc=(target-st.z[i])*38-st.v[i]*7.5;
+      st.v[i]+=acc*Math.min(dt,0.033);
+      st.z[i]+=st.v[i]*Math.min(dt,0.033);
+      cp.array[i*3+2]=st.z[i];
+    }
+    cp.needsUpdate=true;
+  }
+
+  /* ---------- 5. LOD de personagem + sombras de contato + olhar NPC ---------- */
+  const detailCache=new WeakMap();
+  function detailMeshes(k){
+    let list=detailCache.get(k.g);
+    if(list)return list;
+    list=[];
+    k.g.traverse(o=>{
+      if(o.isMesh&&o.geometry){
+        if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();
+        const r=o.geometry.boundingSphere?o.geometry.boundingSphere.radius:1;
+        if(r<0.1)list.push(o);
+      }});
+    detailCache.set(k.g,list);
+    return list;
+  }
+  const blobTex72=(()=>{const c=document.createElement('canvas');
+    c.width=c.height=64;const g=c.getContext('2d');
+    const gr=g.createRadialGradient(32,32,3,32,32,32);
+    gr.addColorStop(0,'rgba(0,0,0,.42)');gr.addColorStop(1,'rgba(0,0,0,0)');
+    g.fillStyle=gr;g.fillRect(0,0,64,64);
+    return new THREE.CanvasTexture(c);})();
+  const blobPool=[];
+  for(let i=0;i<20;i++){
+    const m=new THREE.Mesh(new THREE.PlaneGeometry(1.25,1.25),
+      new THREE.MeshBasicMaterial({map:blobTex72,transparent:true,
+        depthWrite:false}));
+    m.rotation.x=-Math.PI/2;m.renderOrder=2;m.visible=false;
+    scene.add(m);blobPool.push(m);
+  }
+  let lodTimer=0;
+  function updateLOD(dt){
+    lodTimer-=dt;
+    // olhar dos aldeões próximos para o jogador (vida, sem custo longe)
+    if(player.zone==='vila')for(const v of villagers){
+      if(v.dead||!v.k.neck)continue;
+      const d=Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z);
+      if(d<7){
+        let dy=Math.atan2(player.pos.x-v.pos.x,player.pos.z-v.pos.z)-v.yaw;
+        while(dy>Math.PI)dy-=6.283;while(dy<-Math.PI)dy+=6.283;
+        v.k.neck.rotation.y+=clampV(dy,-0.6,0.6)*0.8;
+      }
+      footIK(v.k,v.walkPh||0,1,v.yaw,v.pos);
+    }
+    if(lodTimer>0)return;
+    lodTimer=0.3;
+    let bi=0;
+    const apply=(k,pos,zone)=>{
+      const d=zone===player.zone?Math.hypot(pos.x-player.pos.x,
+        pos.z-player.pos.z):999;
+      const far=d>27;
+      for(const m of detailMeshes(k))if(m.visible===far)m.visible=!far;
+      k.g.traverse(o=>{if(o.isMesh)o.castShadow=!far&&d<46;});
+      if(d<24&&bi<blobPool.length&&zone==='vila'){
+        const b=blobPool[bi++];
+        b.visible=true;
+        b.position.set(pos.x,groundH(pos.x,pos.z)+0.035,pos.z);
+      }
+    };
+    for(const v of villagers)if(!v.dead)apply(v.k,v.pos,'vila');
+    for(const e of enemies)if(!e.dead&&e.k&&e.k.g)apply(e.k,e.pos,e.zone);
+    for(;bi<blobPool.length;bi++)blobPool[bi].visible=false;
+  }
+
+  /* ---------- 6. Profiler visível (F9) p/ medição no M1 ---------- */
+  const profEl=document.createElement('div');
+  profEl.style.cssText='position:fixed;left:12px;top:12px;z-index:60;display:none;'+
+    'background:rgba(8,7,6,.78);color:#d8cdb2;border:1px solid rgba(190,170,140,.4);'+
+    'padding:9px 12px;font:12px/1.55 monospace;white-space:pre;pointer-events:none';
+  document.body.appendChild(profEl);
+  let profOn=false,profTimer=0;
+  addEventListener('keydown',e=>{
+    if(e.code==='F9'){e.preventDefault();profOn=!profOn;
+      profEl.style.display=profOn?'block':'none';}});
+  function tickProfiler(dt){
+    if(!profOn)return;
+    profTimer-=dt;if(profTimer>0)return;
+    profTimer=0.5;
+    const r=window.__barathrum73&&window.__barathrum73.perf.report();
+    profEl.textContent='BARATHRUM — profiler (F9)\n'+(r?
+      'fps médio '+r.avgFps+' · 1% low '+r.low1Fps+' · 0,1% low '+r.low01Fps+
+      '\nframe '+r.avgMs+' ms · pior '+r.worstMs+' ms · amostras '+r.samples+
+      '\ninterno '+r.internal[0]+'×'+r.internal[1]+' · qualidade '+settings.quality+
+      '\ndraw calls '+r.drawCalls+' · triângulos '+
+      Math.round(r.triangles/1000)+'k'
+      :'sem amostras ainda — jogue alguns segundos');
+  }
+
+  /* ---------- 7. Anisotropia: textura legível em ângulo rasante ---------- */
+  try{
+    const maxAniso=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+    const seen=new Set();
+    scene.traverse(o=>{
+      if(o.isMesh&&o.material){
+        const mats=Array.isArray(o.material)?o.material:[o.material];
+        for(const m of mats)for(const key of['map','normalMap','roughnessMap']){
+          const tx=m[key];
+          if(tx&&!seen.has(tx)){seen.add(tx);
+            tx.anisotropy=maxAniso;tx.needsUpdate=true;}
+        }
+      }});
+  }catch(e){}
+
+  const _updateSystems72=updateSystems;
+  updateSystems=function(dt){
+    _updateSystems72(dt);
+    tickPreview(dt);
+    tickProfiler(dt);
+    updateLOD(dt);
+    const wind=weather.cur?weather.cur.wind:0.2;
+    clothStep(P,dt,wind);
+    if(player.zone==='vila')for(const v of villagers){
+      if(v.dead)continue;
+      if(Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<16)
+        clothStep(v.k,dt,wind);
+    }
+  };
+
+  /* previews V7.2: ?v72=inventario|comandos|profiler|vila */
+  const q72=new URLSearchParams(location.search),v72=q72.get('v72');
+  if(v72)setTimeout(()=>{
+    document.getElementById('title').classList.add('hidden');started=true;
+    document.body.classList.add('playing');
+    player.zone='vila';player.pos.set(2,0,14);player.yaw=Math.PI;camYaw=Math.PI;
+    if(q72.has('hour'))setDayHour(parseFloat(q72.get('hour')));
+    if(v72==='inventario'){
+      for(const id of['arco','besta','machado','lanca','adaga'])gainWeapon(id);
+      gainArmor('completa');equipArmor('completa');
+      player.shieldType='torre';if(typeof buildShieldVisual==='function')
+        buildShieldVisual('torre');
+      player.food=3;player.bandage=2;toggleEquip(true);
+    }else if(v72==='comandos'){
+      document.getElementById('title').classList.remove('hidden');started=false;
+      document.body.classList.remove('playing');
+      if(typeof showPanel==='function')showPanel('cfgPanel');
+    }else if(v72==='profiler'){
+      profOn=true;profEl.style.display='block';profTimer=0;
+    }
+    updateSky(0);
+  },800);
+
+  window.__barathrum72={ACTIONS,bindOf,pretty,
+    get capturing(){return capturing;},
+    previewReady:()=>!!pvRenderer,
+    lodDetailCount:()=>detailMeshes(P).length};
+}
+
 </script>
 </body>
 </html>
