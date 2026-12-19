@@ -1,0 +1,16 @@
+{
+  "name": "barathrum",
+  "version": "6.0.0",
+  "description": "Barathrum — dark fantasy de vila medieval sem magia, entidades na névoa e sinos que devolvem quem tenta sair.",
+  "main": "app/main.js",
+  "author": "Felipe (Malorgio)",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:mac": "electron-packager . Barathrum --platform=darwin --arch=arm64 --out=dist --overwrite --icon=icon.icns --app-bundle-id=io.github.malorgio.barathrum --app-version=6.0.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.0"
+  }
+}
