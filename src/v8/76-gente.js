@@ -64,7 +64,7 @@
   const legado=talkVillager,sorteio=(L,m)=>L[(m.q=(m.q||0)+1)%L.length];
   const humor=(id,m)=>{const p=G[id],h=dayCycle.hour;if(m.luto&&gameDay-m.luto<6)return'Você tem coragem de vir aqui. '+(m.f.find(f=>/^matou/.test(f[0]))?'Eu sei o que você fez.':'');if(m.a<=-3)return'Fala o que quer e some.';if(player.bleed>0&&m.a>-1)return'Você está pingando no chão. Vê isso primeiro.';if(m.v&&gameDay-m.v>=5&&m.c)return'Achei que tinha ido de vez. '+(gameDay-m.v)+' dias. Eu contei.';const f=m.f[0];if(f&&!m.o&&gameDay-f[1]>=1&&f[1]>0){m.o=1;return m.a>0?'Não esqueci: você '+f[0]+'.':'Você '+f[0]+'. Está anotado.';}if(h>=20.5||h<5.2)return p.u;if(player.cold>60||weather.cur.rainAmt>.3||weather.cur.snow>.3)return R()<.6?p.w:sorteio(p.d,m);return sorteio(p.d,m);};
   const titulo=id=>G[id].n+(G[id].a&&!/^sem nome/.test(G[id].a)?', '+G[id].a:'');
-  const fala=V8.conversa=function(v,abre){const id=v.p,p=G[id],m=mem(id);if(v.dead)return;let txt=abre;
+  V8.falaExtra=V8.falaExtra||[];const fala=V8.conversa=function(v,abre){const id=v.p,p=G[id],m=mem(id);if(v.dead)return;let txt=abre;
     if(txt===undefined){const r=V8.recado;if(conhece(id)){txt=p.t;gainXp(4);}else txt=humor(id,m);if(r&&r.para===id){V8.recado=null;player.coins+=18;V8.lembra(r.de,'levou o recado certo',1);V8.lembra(id,'trouxe um recado',.5);txt='(Escuta o recado e fica quieto um instante.) Certo. Toma, já veio pago. 18 cobres.';}m.v=gameDay;}
     const de=t=>setTimeout(()=>fala(v,t),0),C=[],kid=p.k1;
     const ped=id==='quiteria'||id==='elias'||id==='tome'||id==='borin'||id==='ymra';
@@ -77,6 +77,7 @@
     if(m.a>=2&&m.k<2&&p.k)C.push(['Você queria me contar uma coisa',()=>{if(m.k===1&&m.a<4)return de('Ainda não. Volta outro dia.');if(m.kd===gameDay)return de('Hoje já falei demais.');m.kd=gameDay;const t=p.k[m.k++];V8.lembra(id,'ouviu até o fim',.6);gainXp(m.k===2?40:15);if(m.k===2){player.coins+=15;V8.espalha(p.n+' anda mais leve.',p.n+' anda sem tocar o chão.');}de(t);}]);
     if(p.g&&!m.s)C.push(['[Carisma] O que você não está me contando?',()=>{if(m.td===gameDay)return de('Já perguntou hoje. A resposta não mudou.');m.td=gameDay;const d=1+Math.floor(R()*20),b=Math.floor((player.special.C-10)/2)+Math.max(-3,Math.min(4,Math.round(m.a))),tot=d+b,ok=d===20||d!==1&&tot>=p.g[0],conta='(d20: '+d+(b?(b>0?' + ':' − ')+Math.abs(b):'')+' = '+tot+', pedia '+p.g[0]+'. '+(ok?'Contou.':'Fechou a cara.')+')';if(ok){m.s=1;if(p.g[2]&&p.g[2].startsWith('lore:'))grantLore(p.g[2].slice(5));gainXp(25);V8.lembra(id,'guardou um segredo',1);de(p.g[1]+' '+conta);}else{V8.lembra(id,'perguntou demais',-.4);de('Nada que seja da sua conta. '+conta);}}]);
     if(player.food>0&&m.pd!==gameDay&&id!=='davi')C.push(['Dar um pão',()=>{player.food--;m.pd=gameDay;V8.lembra(id,'dividiu o pão',kid?1.2:.8);de(kid?'(Guarda metade no bolso.) É pra depois.':m.a>3?'Outra vez? Assim eu acostumo.':'Pão não se recusa. Obrigado.');}]);
+    for(const f of V8.falaExtra)f(id,m,v,C,de);
     C.push(['Ir embora',null]);document.exitPointerLock&&document.exitPointerLock();openChoice(titulo(id),txt,C,{social:true});};
   talkVillager=function(v){v&&v.p?fala(v):legado(v);};V8.falaCom=id=>fala(E[id]);
 
