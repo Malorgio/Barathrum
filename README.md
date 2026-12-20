@@ -530,4 +530,5 @@ rig facial/cloth/foot IK completos — isso é próximo estágio, não bug.
 - **Som**: mesa de saída com ganho e limitador; 80 gravações CC0 embutidas.
 - **App para Mac** com ícone novo: `mac/INSTALAR-NO-MAC.md`.
 - **Lista do que falta**, marcada a cada etapa testada: `docs/PENDENCIAS.md`.
+- **Águas** (mar, lago, lagoa, rio, brejo, natação e fôlego): pedido e roteiro em `docs/AGUAS.md`, ainda não começado.
 - `docs/MAPA-COLOSSAL.md` e `docs/ELENCO.md` contam segredos da história.

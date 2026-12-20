@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas de ofício de Salmoura e da entrada da V8 na `main`.
+Última revisão: 20/12/2026, depois das casas de ofício de Salmoura da entrada da V8 na `main` e do pedido das águas.
 
 ## Já feito nesta versão (V8)
 
@@ -60,6 +60,19 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] Diálogo
 - [ ] Foto de conferência das telas de receitas e baú
 - [ ] Modelos melhores dos objetos que a tela mostra de perto (adaga, martelo, garrafa)
+
+## Águas: mar, lago, lagoa e arredores (`AGUAS.md`)
+
+- [ ] 1. Auditoria das águas atuais, com prévia e custo no M1
+- [ ] 2. Superfície e física base: onda, espuma, transparência, empuxo, arrasto, correnteza
+- [ ] 3. Natação e mergulho com animação completa, em primeira e terceira pessoa
+- [ ] 4. Fôlego e oxigênio: barra visual, som e corpo, sem número
+- [ ] 5. Lagoa da Revelação e tutorial do afogado sem texto
+- [ ] 6. Lago da vila e Salmoura: palafita, píer, barco, pesca e noite
+- [ ] 7. Rio, corredeira, brejo e cachoeira, com travessia e perigo próprios
+- [ ] 8. Mar, maré e tempestade, com onda, correnteza e margem viva
+- [ ] 9. Som real das águas por corpo d'água, hora, clima e profundidade
+- [ ] 10. Auditorias, travessia completa e desempenho no M1
 
 ## Modelagem (`POLIGONOS.md`)
 
