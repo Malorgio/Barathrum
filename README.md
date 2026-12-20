@@ -530,6 +530,7 @@ rig facial/cloth/foot IK completos — isso é próximo estágio, não bug.
 - **Som**: mesa de saída com ganho e limitador; 80 gravações CC0 embutidas.
 - **App para Mac** com ícone novo: `mac/INSTALAR-NO-MAC.md`.
 - **Lista do que falta**, marcada a cada etapa testada: `docs/PENDENCIAS.md`.
+- **Relatório da V8**, com estado de cada frente, desempenho e limitações: `docs/RELATORIO-V8.md`.
 - **Águas** (mar, lago, lagoa, rio, brejo, natação e fôlego): pedido e roteiro em `docs/AGUAS.md`, ainda não começado.
 - **Céus** (nuvens, nublado, Via Láctea, constelações e céu de pacto): pedido e
   roteiro em `docs/CEUS.md`, ainda não começado.
