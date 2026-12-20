@@ -5,12 +5,12 @@
   const G=V8.GENTE,E=V8.corpoDe,S=V8.salmoura,OX=S.OX,hyp=Math.hypot,R=Math.random,LO=V8.LOJAS;
   /* ================= PORTAS ================= */
   const porta=S.casas.map(c=>{const s=Math.sin(c.ry),k=Math.cos(c.ry),lx=-c.w/4,lz=c.d/2+1.1,p={x:c.x+lx*k+lz*s,z:c.z-lx*s+lz*k,c:{gente:[],sal:1}};V8.rotina.portas.push(p);return p;});
-  const F=S.farol,pF={x:F.x-.62*3.35,z:F.z-.78*3.35,c:{gente:[],sal:1,farol:1}};V8.rotina.portas.push(pF);
+  S.portas=porta;const F=S.farol,pF={x:F.x-.62*3.35,z:F.z-.78*3.35,c:{gente:[],sal:1,farol:1}};V8.rotina.portas.push(pF);
   /* ================= HORÁRIO: [hora, x, z, modo, para onde olha] ================= */
   const D=(h,i)=>[h,porta[i].x,porta[i].z,'recolhido'],P=(h,u,z,a,m='posto')=>[h,OX+u,z,m,a],fogo=(h,a)=>[h,OX+4.6+Math.sin(a)*2.3,2253.4+Math.cos(a)*2.3,'fogueira'];
   const Z={
    belmiro:[P(6.5,13.6,2251,1.6),P(10,7,2262,.1),P(14,33,2254.6,2.9),fogo(17.5,.9),D(20,11)],
-   leocadia:[P(8,8.4,2243.6,-1.2),D(12,12),P(14,8.4,2243.6,-1.2),D(18.5,12)],
+   leocadia:[D(0,12),D(12,12)],
    onofre:[[8,pF.x-.3,pF.z-.4,'posto',3.8],P(12,7.4,2300,1.5),[16,pF.x-.3,pF.z-.4,'posto',3.8],[18,pF.x,pF.z,'recolhido']],
    rosalva:[[7,porta[0].x,porta[0].z,'trabalho',.2],P(11,-6.2,2249.6,1.5),[14,porta[0].x,porta[0].z,'trabalho',.2],fogo(18,-.9),D(20,0)],
    zeferino:[P(5.2,9,2275.4,1.5),P(12,-5.2,2241.2,.8),P(14.5,4.2,2296,-1.5),D(19.5,0)],
@@ -36,10 +36,10 @@
     if(v.gelo){v.gelo=false;v.dentro=false;const s=villagerSchedule(v);v.pos.set(s.x,0,s.z);v.pos.sal=null;collide(v.pos,.36,'vila');v.sc=null;v.rt=null;if(v.mv){v.mv.t=0;v.mv.esp=0;}}
     const m=v.mv;if(m&&v.sc&&(v.schedMode==='posto'||v.schedMode==='trabalho')){const a=olha(v);if(a!==undefined){m.base=a;m.bx=v.sc.x;}}return false;};
   const GS=Object.keys(E).filter(id=>E[id].sal).map(id=>E[id]);S.gente=GS;
-  const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);for(const v of GS)if(!v.dentro&&!v.dead)v.g.position.y+=pisoH(v.pos.x,v.pos.z)-groundH(v.pos.x,v.pos.z);};
+  const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);for(const v of GS)if(v.emCasa){const e=v.emCasa;v.g.visible=true;v.g.position.set(e[0],e[1],e[2]);v.g.rotation.y=e[3];}else if(!v.dentro&&!v.dead)v.g.position.y+=pisoH(v.pos.x,v.pos.z)-groundH(v.pos.x,v.pos.z);};
   /* ================= PORTA FECHADA ================= */
   const VZ=['Aqui se abre com sol.','Se é da água, volta para ela.','Diz o seu nome. Não, espera. Não diz.','A tranca é de ferro. O resto é madeira. Por favor.'];let bT=0;
-  for(const p of[...porta,pF])addInteract('vila',p.x,p.z,1.6,p===pF?'Bater à porta do farol':'Bater na porta',()=>{if(performance.now()-bT<1500)return;bT=performance.now();V8.som('impact',p.x,p.z,{v:.35,rate:.8,ref:4,legenda:'três batidas na madeira'});setTimeout(()=>{const v=p.c.gente.find(v=>!v.dead);if(!v)return flashPrompt('Ninguém responde.');showDialogue(v.name,p===pF?'Nove acesos, e nada de visita. Volta de dia.':R()<.6?G[v.p].u:VZ[R()*VZ.length|0]);},800);},{cond:()=>V8.trancada()||p.c.gente.length>0});
+  for(const p of[...porta,pF])addInteract('vila',p.x,p.z,1.6,p===pF?'Bater à porta do farol':'Bater na porta',()=>{if(performance.now()-bT<1500)return;bT=performance.now();V8.som('impact',p.x,p.z,{v:.35,rate:.8,ref:4,legenda:'três batidas na madeira'});setTimeout(()=>{const v=p.c.gente.find(v=>!v.dead);if(!v)return flashPrompt('Ninguém responde.');showDialogue(v.name,p===pF?'Nove acesos, e nada de visita. Volta de dia.':R()<.6?G[v.p].u:VZ[R()*VZ.length|0]);},800);},{cond:()=>V8.trancada()||p.c.gente.length>0&&!(p!==pF&&S.casas[porta.indexOf(p)].aberta)});
   /* ================= QUEM VENDE ================= */
   const B=k=>k.split(':')[1];
   const sobra=[[/peixe$/,.5,'aqui peixe é chão'],[/sal$/,.5,'sal a gente raspa'],[/peixeRaro/,.8,'aqui ninguém estranha'],[/lenha/,2.3,'madeira, aqui, vem de longe'],[/minerio/,1.6,'falta ferro em Salmoura'],[/food|racao|fruto|cogumelo/,1.5,'grão não nasce na água'],[/ervaMercado|herb|remedio/,1.35,'erva não cresce em tábua']];

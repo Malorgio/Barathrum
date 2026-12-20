@@ -26,7 +26,7 @@
     _uv(dt);
     for(const v of villagers){const p=v.p&&G[v.p];if(!p)continue;if(v.dead){morreu(v);continue;}
       if(v.puxaT>0){v.puxaT-=dt;const s=Math.sin(v.puxaT*4.2);v.k.armR.rotation.x=v.k.armL.rotation.x=-2.5+s*.9;if(v.k.torso)v.k.torso.rotation.x=.12+Math.max(0,-s)*.2;}
-      if(v.dentro)v.pos.y=600;if(v.g.visible===v.dentro)v.g.visible=!v.dentro;}
+      if(v.emCasa)continue;if(v.dentro)v.pos.y=600;if(v.g.visible===v.dentro)v.g.visible=!v.dentro;}
     if(merchant.npc&&!E.nevoa){E.nevoa=merchant.npc;merchant.npc.p='nevoa';merchant.npc.named=true;batiza('nevoa');}
   };
 

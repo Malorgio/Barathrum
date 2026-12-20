@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026.
+Última revisão: 20/12/2026, depois das casas do ramo leste.
 
 ## Já feito nesta versão (V8)
 
@@ -14,10 +14,10 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Capela dos afogados por dentro, com a escolha da tábua sem nome
 - [x] Som audível: mesa de saída com ganho e limitador
 - [x] Ícone novo do app
+- [x] Casa do Belmiro e casa da credora por dentro
 
 ## Salmoura (`CIDADES.md`)
 
-- [ ] Casa do Belmiro e casa da credora por dentro
 - [ ] As outras catorze casas por dentro, ou ao menos as de quem tem ofício
 - [ ] Crianças
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
