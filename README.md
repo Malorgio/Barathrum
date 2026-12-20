@@ -502,3 +502,22 @@ rig facial/cloth/foot IK completos — isso é próximo estágio, não bug.
   licença confirmada, não usada), rig facial/blend shapes e cloth/foot
   IK completos de motor AAA, navegação de menus por gamepad, medição
   térmica 10–90 min no M1 físico.
+
+## V8: corpo, luz, território e abertura
+
+- **Abertura jogável**: afogamento, quatro correntes, subida, lagoa, píer e
+  estrada até a vila. Roteiro, tempos e testes em `docs/ABERTURA.md`.
+- **Código em módulos** em `src/v8/`, unidos por `python3 build.py`.
+- **Bestiário** com corpo contínuo e comportamento próprio: `docs/BESTIARIO.md`.
+- **Pessoas com nome, rotina e laços** (contém segredos): `docs/ELENCO.md`.
+- **Sons e texturas** CC0, com autoria: `docs/CREDITOS.md`.
+- **Desempenho** no MacBook Air M1, 1600x956, medido em sequência com outro
+  programa pesado aberto (fps médio, original → V8): vila 38 → 51,
+  praça 30 → 39, campos 45 → 60, cemitério 48 → 60.
+- Limitações: ogros e dragão usam o modelo antigo; controle e toque não
+  foram testados; sessão longa com medição térmica não foi feita.
+- **Vila nova**: 30 casas por ofício, seis portões e anel de sinos maior.
+  Com a vila maior, a praça de dia fica perto de 30 fps no M1 (28 a 31 na
+  última medição). Estado e limites em `docs/CIDADES.md`.
+- **Interface contida**: HUD, morte, fogueira e painéis: `docs/INTERFACE.md`.
+- `docs/MAPA-COLOSSAL.md` e `docs/ELENCO.md` contam segredos da história.

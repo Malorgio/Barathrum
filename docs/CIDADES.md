@@ -1,0 +1,80 @@
+# Cinco cidades e nova vila
+
+20/12/2026. As fases 1 e 2 estão no jogo; as cidades, ainda não. Planta: `previas/27-planta-vila-da-neblina.jpg`.
+
+A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conversa. A planta foi feita só com o texto do pedido, `MAPA-COLOSSAL.md` e o relevo do jogo. Se as imagens chegarem, elas mandam.
+
+## Terreno e estradas
+
+| Lugar | Estrada | Chão hoje |
+|---|---|---|
+| Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
+| Ferrugal, noroeste, 2,6 km | falta | serra só de horizonte, sem chão para pisar |
+| Sete Selos, nordeste, 3,3 km | falta | idem; a estrada passaria por cima dos interiores, guardados entre x 240 e 1140 |
+| Derradeira, oeste, 4 km | falta | idem |
+| Ukhumar, sudeste, 4,2 km | falta | idem |
+
+| Vila | Medida |
+|---|---|
+| Inclinação até 42 m do centro (anel de hoje) | típica 5%, trechos de 26% |
+| Inclinação até 60 m (anel novo) | típica 11%, trechos de 30% |
+| Casas com mais de 0,5 m de desnível entre os cantos | 6 de 15; a pior, 1,96 m |
+
+**O que isso decide**
+- Antes de qualquer estrada nova, os interiores saem do plano do mundo, com conversão dos saves.
+- Na borda da vila, casa em terreno inclinado precisa de base de pedra em degraus.
+- As palafitas de Salmoura cabem na faixa rasa; o píer comprido precisa de estaca funda.
+
+## A vila nova
+
+- **Centro:** a praça do mercado recebe seis ruas: cinco estradas e a da igreja. O poço fica nela, sobre a câmara megalítica.
+- **Três camadas:** arco enterrado, rosto gasto e pedras; muros e três torres quebradas; casas de enxaimel por cima.
+- **30 construções:** 14 existentes, refeitas no padrão da casa da viúva, e 16 novas.
+- **Medo e preço:** sobrado e sineiro perto do sino; casa de borda, curtume e coveiro longe.
+- **Borda:** anel de sinos passa de 42 m para perto de 60 m, com portão em cada estrada.
+
+Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoje não tem casa é proposta.
+
+## Limites
+
+| Item | Limite |
+|---|---|
+| FPS no M1 | 30 sustentados, em dia de mercado |
+| Casas com interior carregado ao mesmo tempo | 1 |
+| Moradores completos à vista | 12; o resto simplificado |
+| Construção | peças repetidas; versão distante em um só objeto |
+
+## Ordem e estado
+
+| Fase | Estado |
+|---|---:|
+| 1. Terreno, estradas e planta | 100% |
+| 2. Nova vila: praça, ruas, borda e casas | 100% por fora; interiores na fase 8 |
+| 3 a 7. Ferrugal, Sete Selos, Derradeira, Salmoura, Ukhumar | 0% (estrada de Salmoura pronta) |
+| 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
+| 9. Economia e caravana | 0% |
+| 10. Auditoria, travessia, desempenho | 0% |
+
+## Resultado da fase 2
+
+- 30 casas por ofício, com a da viúva, e 3 abandonadas fora do anel; 6 portões; anel de sinos perto de 60 m.
+- Seis portões passáveis: dentro é seguro, fora não é. Nenhum inimigo nasceu dentro do anel.
+- Caminhada real pelo teclado, da estrada sul até a rua da vila, sem travar no portão.
+- Rotinas, em 2 observações: 27 e 42 rotas, 1 e 3 presos, 3 falhas em cada. Dois pontos apertados já existiam: (23,-2) e (3,34).
+- Save: guarda, recarrega e mantém o lugar, sem erro.
+
+FPS no MacBook Air M1, janela de 1280 × 765, última medição, com outro processo do sistema em uso:
+
+| Lugar | FPS médio |
+|---|---:|
+| Praça, 11h | 28,2 |
+| Mercado, 12h30 | 31,5 |
+| Igreja, 11h | 40,1 |
+| Portão sul | 34,9 |
+| Praça, 21h | 34,8 |
+| Tempestade, 20h | 34,0 |
+| Mata | 33,0 |
+
+A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados ainda não foi provada na praça de dia.** Em teste alternado na mesma sessão, a praça fez 17 a 23 FPS na versão anterior e 29 a 30 nesta.
+
+Falta: interiores das casas novas e a mancha de terra arada com borda reta a sudoeste, visível só de cima.

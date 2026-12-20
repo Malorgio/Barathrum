@@ -1,0 +1,165 @@
+# Mapa colossal: auditoria, mapa-mestre e cinco cidades
+
+Desenho em `previas/10-mapa-mestre.jpg`; com os cinco biomas, em `previas/19-mapa-cinco-biomas.jpg`. No jogo só existe a estrada de Salmoura. Contém revelações da história.
+
+## 1. O mundo de hoje
+
+| Medida | Valor |
+|---|---|
+| Raio útil | cerca de 198 m a partir da fogueira (0,12 km²) |
+| Da fogueira à borda, andando (4,3 m/s) | 46 s |
+| Correndo sem parar (7,4 m/s; o fôlego não deixa) | 27 s |
+| Dia inteiro do jogo | 12 min reais |
+| Castelo | 168 m da fogueira |
+| Montanha nevada | 163 m |
+| Covil do dragão | 163 m |
+| Floresta densa | 133 m |
+| Vale do rio | 129 m |
+| Stonerange | 97 m |
+| Lago | 52 m |
+| Catedral | 52 m |
+| Chão | uma peça só, 430 × 430 m |
+| Abertura do jogo no teste | 5,5 s |
+| Memória do processo da página | cerca de 1,7 GB |
+| Geometrias, texturas na placa | 3.014 e 159 |
+
+**O que impede crescer hoje**
+1. Tudo é criado na abertura e nunca sai da memória.
+2. Os interiores ficam no mesmo plano do mundo, de x 240 a 1140 e z −256, e a catedral em 240, 236. O mapa novo passaria por cima. Precisam mudar de lugar, com conversão dos saves.
+3. O terreno sobe e a névoa fecha perto de 200 m.
+4. O save guarda baús e portas por ordem numa lista. Com regiões que entram e saem, cada coisa precisa de nome próprio.
+
+## 2. Como as cidades cabem no pacto
+
+O jogo já diz que, na quarta manhã, a estrada não estava mais lá, e que quem sai é devolvido sem nada. Isso continua valendo.
+
+**A regra:** a névoa devolve cada pessoa uma vez só. Quem saiu da lagoa já foi devolvido, e por isso passa. A vila não sabe disso; acha que todo mundo tentou e voltou. A caravana que às vezes chega "pela estrada velha" é feita de gente devolvida em outro lugar.
+
+O anel de sinos da vila é um acordo entre seis. Cada cidade fez o seu.
+
+## 3. Mapa-mestre
+
+Área de cerca de 8 × 5,5 km, perto de 44 km²: umas 350 vezes o mundo atual.
+
+| Estrada | Comprimento | Andando sem parar | No relógio do jogo |
+|---|---|---|---|
+| Vila a Salmoura, sul | 2,6 km | 10 min | 20 h |
+| Vila a Ferrugal, noroeste | 2,6 km | 10 min | 20 h |
+| Vila a Sete Selos, leste | 3,3 km | 13 min | 1 dia e 2 h |
+| Vila a Derradeira, oeste | 4,0 km | 16 min | 1 dia e 7 h |
+| Vila a Ukhumar, sudeste | 4,2 km | 16 min | 1 dia e 8 h |
+
+Com noite, fome, peso e abrigo, ida e volta custa de dois a quatro dias do jogo. Há sino de curva ou abrigo a cada 600 m, mais ou menos. Os dois rios descem ao lago: o barco de Salmoura sobe por eles e encontra três estradas.
+
+| Região | Luz e névoa | Regra própria |
+|---|---|---|
+| Dentes Brancos | branco frio, vento | roupa molhada mata antes da fome |
+| Mata sem Fundo | verde quase preto | tocha vale meia distância; o som orienta |
+| Planície da Cinza | poeira clara, céu baixo | não há abrigo nem água; vê-se longe e é-se visto |
+| Brejo dos Devolvidos | névoa no joelho | o chão firme muda com a chuva |
+| Vale Afogado | reflexo, sinos sob a água | telhados são o caminho na cheia |
+| Mata do Meio | dourado sujo | ladrões cobram passagem; pagar é opção |
+| Terra das Pedras em Pé | sombra longa, sem vento | a bússola não serve; as pedras apontam |
+
+## 4. As cinco cidades
+
+### Sete Selos, a do comércio
+- **Fundação:** sete credores compraram o sino maior e o próprio contrato com a névoa.
+- **De longe:** duas torres de ardósia. **De perto:** arcadas, canaleta seca, guarda de capa igual.
+- **Som:** sino de hora certa e moeda. **Fé:** a palavra assinada. **Governo:** sete selos, um sempre vago.
+- **Sobra:** crédito, tecido, vidro, seguro. **Falta:** pele, minério, comida.
+- **Preço do acordo:** quem não paga a dívida é posto do lado de fora à noite.
+- **Vê a vila como** fornecedor barato e parente pobre.
+
+### Ukhumar, a dos rostos
+- **Fundação:** povo que chegou antes da névoa, seguindo as pedras.
+- **De longe:** quatro cabeças de pedra vermelha maiores que torres. **De perto:** cada casa é um rosto, e cada rosto é de alguém que foi.
+- **Som:** vento em boca de pedra; nenhum sino. **Fé:** a névoa esquece quem tem retrato. **Governo:** quem esculpe os mortos.
+- **Sobra:** máscara, pigmento, especiaria. **Falta:** ferro, sal, notícia.
+- **Preço do acordo:** um rosto por estação, talhado em vida. O retratado não pode mais se olhar na água.
+- **Comércio:** gesto, presente, depois preço. Paga alto por fragmento antigo.
+
+### Ferrugal, a da forja
+- **Fundação:** mineiros que bateram na pedra e ouviram baterem de volta, como na mina da vila. Aqui responderam.
+- **De longe:** fumaça e brasa na encosta. **De perto:** escada, trilho, elevador de carga, muro de contenção.
+- **Som:** martelo em turno. **Fé:** a batida. **Governo:** o turno, com anões e viúvas de desabamento.
+- **Sobra:** aço, carvão, conserto. **Falta:** comida, madeira, remédio.
+- **Preço do acordo:** a forja não apaga; o turno que a deixou morrer não subiu.
+
+### Salmoura, a do lago
+- **Fundação:** barqueiros que não voltaram para casa quando a estrada sumiu.
+- **De longe:** farol amarelo na névoa. **De perto:** palafita, rede, casco, fumaça de peixe.
+- **Som:** água sob tábua. **Fé:** capela dos afogados, com nomes riscados. **Governo:** quem tem mais barcos, e a credora dele.
+- **Sobra:** peixe, sal, óleo, transporte. **Falta:** madeira, ferro, grão.
+- **Preço do acordo:** uma pessoa por ano. Todos dizem que foi acidente.
+
+### Derradeira, a da fronteira
+- **Fundação:** a última parada dos que tentaram sair juntos.
+- **De longe:** igreja maior que a cidade. **De perto:** casa de madeira dentro de casa de pedra sem teto.
+- **Som:** sino rachado. **Fé:** receber. **Governo:** quem está de pé na missa.
+- **Sobra:** bênção, curativo, memória do pacto. **Falta:** tudo.
+- **Preço do acordo:** abrir a porta para todo devolvido, inclusive os que voltaram errados.
+
+## 5. Economia entre praças
+
+- O preço nasce de sobra, falta, estação, clima, estoque e reputação de cada praça, sobre o mercado que já existe na vila.
+- Plano que precisa dar certo: peixe defumado de Salmoura para Ferrugal, aço de Ferrugal para Sete Selos. O peso, a validade e a estrada são o custo.
+- Cobre vale em todo lugar. Alma vale mais em Derradeira. Crédito só em Sete Selos. Ukhumar aceita presente antes de moeda.
+- Caravana e barco têm horário, frete, atraso e assalto. São a única viagem rápida, e o tempo passa.
+- O diário guarda o preço visto com a data, e ele envelhece.
+
+## 6. Conteúdo, sem repetir lugar
+
+| Região | Lugar maior | Chefe que nasce do lugar |
+|---|---|---|
+| Ferrugal | galeria que respondeu | o Turno Perdido |
+| Salmoura | capela submersa | a mulher que todos chamam de acidente |
+| Sete Selos | porão dos contratos | o Sétimo Selo |
+| Ukhumar | cabeça inacabada | o rosto sem dono |
+| Derradeira | cemitério maior que a praça | o sineiro que voltou duas vezes |
+
+## 7. Desempenho: limites propostos
+
+São metas, ainda não medições.
+
+| Item | Limite |
+|---|---|
+| FPS no M1 | 30 sustentados, em cidade, em dia de feira |
+| Memória da página | não passar da atual (1,7 GB); idealmente 1,2 GB |
+| Célula de terreno | 128 m; detalhe só nas 9 mais próximas |
+| Trabalho de montagem por quadro | até 4 ms, com antecipação na direção da estrada |
+| Moradores completos à vista | 12; o resto simplificado |
+| Cidade | peças repetidas por cultura, marco distante em um só objeto |
+| Arquivo do jogo | hoje 7,2 MB; até 20 MB com as cinco cidades |
+
+**Regra de parada:** o terreno em células entra primeiro, com uma estrada só. Se a travessia até Salmoura não segurar 30 FPS por 20 minutos, nenhuma cidade é construída até resolver.
+
+## 8. Ordem
+
+1. Interiores fora do plano, nomes próprios no save, conversão dos saves antigos.
+2. Terreno em células e a estrada de Salmoura, medida de ponta a ponta.
+3. Salmoura completa: a mais próxima e a que prova água, barco e comércio.
+4. Ferrugal, e com ela o comércio entre três praças.
+5. Sete Selos, Derradeira e Ukhumar, uma por vez.
+6. Crises, caravanas, boatos e conteúdo entre cidades.
+7. Travessia das cinco estradas com sobrevivência ligada.
+
+A ordem difere da pedida: começo por Salmoura, e não pela cidade rica, porque a estrada mais curta prova a técnica mais cedo.
+
+## 9. Resultado da travessia até Salmoura (20/12/2026)
+
+Robô andando 7,7 km em 20 min e 40 s, MacBook Air M1, sem pausa, com inimigos, e com outras tarefas minhas rodando junto em parte do tempo.
+
+| Medida | Resultado |
+|---|---|
+| FPS médio | 55,5; o pior trecho de 10 s fez 40,1 |
+| 1% mais lento | mediana 47; abaixo de 30 em 27 de 124 trechos; o pior, 19,5 |
+| Pior quadro | 148 ms, uma vez |
+| Memória | subiu de 0,4 para 1,5 GB na primeira metade e estabilizou |
+| Geometrias | de 2.709 a 3.891; pararam de crescer na segunda metade |
+
+**Veredito:** a média passou na regra dos 30 FPS por 20 minutos. As quedas curtas ainda precisam de trabalho antes de Salmoura ter gente.
+
+A travessia achou um defeito antigo: quando a presa dos lobos morria por outra causa, a alcateia ia comer sem saber onde, e o quadro falhava. Corrigido.
+
+Medida feita antes dos corpos novos. Não testados: salvar e voltar no meio da estrada.

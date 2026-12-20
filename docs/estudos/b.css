@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#000;overflow:hidden}
+:root{--osso:#e9e1d0;--texto:#c9c0ae;--nota:#9b917f;--apagado:#665e52;--bronze:#8f7a55;--ferro:#4a4038;--brasa:#c4512f;--sangue:#7a1d1f}
+body{font:400 18px/1.45 Alegreya,serif;color:var(--texto);width:100vw}
+.fundo{position:absolute;inset:0;background-size:cover;background-position:center}
+.pedra{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 38%,rgba(16,13,11,.80),rgba(6,5,4,.975) 72%),url(pedra.jpg) center/760px}
+h1{font:400 30px/1 Cinzel,serif;color:var(--osso);letter-spacing:.03em}
+.l{height:1px;background:linear-gradient(90deg,transparent,var(--bronze) 12%,var(--ferro) 60%,transparent);opacity:.75}
+.l.e{background:linear-gradient(90deg,var(--bronze),var(--ferro) 55%,transparent)}
+/* foco: brasa presa numa cunha de ferro */
+.f{position:relative;color:var(--osso)}.f:before{content:'';position:absolute;inset:0;left:-18px;z-index:-1;background:linear-gradient(90deg,rgba(150,52,30,.62),rgba(120,36,24,.20) 46%,transparent 86%);-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.f:after{content:'';position:absolute;left:-24px;top:12%;bottom:12%;width:7px;background:linear-gradient(#f2b36b,#c4512f);clip-path:polygon(0 0,100% 50%,0 100%)}
+kbd{font:500 15px 'Alegreya Sans',sans-serif;color:var(--osso);min-width:26px;display:inline-block;text-align:center;padding:2px 7px;border:1px solid var(--bronze);border-bottom-width:2px;background:rgba(12,9,8,.8)}
+.livro{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:center;gap:46px;font:400 17px Cinzel,serif;color:var(--apagado);align-items:center}
+.livro b{font-weight:400;color:var(--osso);position:relative}.livro b:after{content:'';position:absolute;left:50%;top:32px;width:18px;height:9px;margin-left:-9px;background:var(--bronze);clip-path:polygon(0 0,100% 0,50% 100%)}
+.reg{position:absolute;top:64px;left:60px;right:60px}
+.pe{position:absolute;bottom:22px;left:60px;right:60px;display:flex;gap:30px;justify-content:flex-end;font-size:16px;color:var(--nota);align-items:center}.pe i{flex:1;font-style:normal}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}

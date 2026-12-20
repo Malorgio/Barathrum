@@ -663,7 +663,7 @@ body.playing #compass{opacity:1}
     <button id="creditsBtn" class="menuBtn">Créditos</button>
   </nav>
   <div class="menuPanel" id="howPanel"><h3>Como Jogar</h3>
-    <p><i>Você acordou junto à fogueira, com uma espada velha e nenhuma memória.
+    <p><i>Você acordou no fundo da lagoa, acorrentado e sem nenhuma memória.
     A vila é uma prisão sem muros: dentro dos sinos, seguro; fora, a névoa —
     e as coisas que devolvem quem tenta sair. Fale com a benzedeira, junto à capela.</i></p>
     <ul>
@@ -713,7 +713,7 @@ body.playing #compass{opacity:1}
 <div id="narr"><div class="barTop"></div><div id="narrTitle">BARATHRUM</div>
 <button id="narrSkip">PULAR ▸▸</button>
 <div class="barBot"><div id="narrTxt"></div></div></div>
-<div class="overlay hidden" id="death"><div class="logo">VOCÊ MORREU</div>
+<div class="overlay hidden" id="death"><div class="logo">A névoa te levou</div>
 <div class="sub">e a fogueira te espera, como espera todos</div></div>
 <div class="overlay hidden" id="capture" style="background:#000;transition:opacity .18s">
   <div class="sub" style="color:#6e675a">eles te devolveram</div>
@@ -726,6 +726,9 @@ import * as THREE from 'three';
 
 /* ---------- renderer / scene ---------- */
 const canvas=document.getElementById('c');
+/* o território é sempre o mesmo: semente fixa durante a montagem do mundo,
+   acaso verdadeiro devolvido por src/v8/90-fim.js */
+const acasoReal=Math.random;{let sm=1471;Math.random=()=>{sm=(sm*16807)%2147483647;return(sm-1)/2147483646;};}
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -946,6 +949,14 @@ const WORLD=430;
 const PADS=[[-15,-13,7],[15,-15,7],[-21,3,6.5],[21,4,7],[-13,17,6.5],[14,18,7],
   [-27,-22,7.5],[28,-26,6.5],[0,30,7],[0,-40,11],[-25,20,9],[25,-6,7],[9.5,8,5],
   [135,-100,24],[92,30,15],[-104,-82,9],[16,140,8],[0,0,10]];
+/* Lagoa da Revelação: bacia escavada no relevo, água a y fixo, píer ao norte */
+const LAGOA={x:-62,z:142,r:25,y:-2.4,fundo:-11.2,px:-60,pz0:113.2,pz1:128,pw:1.35,deck:-1.72};
+function lagoaRaio(x,z){const a=Math.atan2(z-LAGOA.z,x-LAGOA.x);
+  return Math.hypot(x-LAGOA.x,z-LAGOA.z)-Math.sin(a*3+1.2)*1.5-Math.sin(a*5-.4)*.8-Math.sin(a*9)*.35;}
+function noPier(x,z,m=0){return Math.abs(x-LAGOA.px)<LAGOA.pw+m&&z>LAGOA.pz0-m&&z<LAGOA.pz1+m;}
+/* altura em que se pisa: igual ao chão, menos sobre as tábuas do píer */
+function pisoH(x,z){if(!noPier(x,z))return groundH(x,z);
+  return Math.max(groundH(x,z),LAGOA.deck-Math.max(0,LAGOA.pz0+1.6-z)*.25);}
 function groundH(x,z){
   const d=Math.hypot(x,z);
   let h=Math.sin(x*0.045)*Math.cos(z*0.05)*2.4+Math.sin(x*0.13+z*0.09)*0.7
@@ -958,7 +969,7 @@ function groundH(x,z){
   h+=7*Math.exp(-Math.pow((Math.hypot(x+104,z+82))/30,2)); // ombro da montanha
   const cd=Math.hypot(x-135,z+100);                        // colina do castelo
   h+=6*Math.exp(-(cd*cd)/(2*40*40));
-  if(x>-50)h-=5.5*Math.exp(-Math.pow((z-122)/15,2));      // vale do rio (sul)
+  if(x>-58)h-=5.5*Math.exp(-Math.pow((z-122)/15,2))*THREE.MathUtils.smoothstep(x,-58,-34);      // vale do rio (sul)
   const pd2=Math.hypot(x-34,z-40);                         // margem do lago
   h-=2.6*Math.exp(-(pd2*pd2)/(2*13*13));
   const fd=Math.hypot(x+118,z-62);                         // depressão da floresta
@@ -976,6 +987,14 @@ function groundH(x,z){
       h=base*(1-k)+h*k;
     }
   }
+  if(x>-112&&x<-12&&z>92&&z<192){ // a bacia da lagoa
+    const lr=lagoaRaio(x,z),R=LAGOA.r;
+    if(lr<46){const sm=THREE.MathUtils.smoothstep;
+      let b;
+      if(lr<R){const q=sm(lr,9,R);b=LAGOA.fundo+(LAGOA.y+.12-LAGOA.fundo)*Math.pow(q,.82)
+        +Math.sin(x*.9+z*.4)*.16+Math.sin(x*.37-z*.8)*.22*(1-q);}
+      else b=LAGOA.y+.12+(lr-R)*.22+Math.sin(x*.6+z*.5)*.10*Math.min(1,(lr-R)*.5);
+      const k=sm(lr,R+2,46);h=b*(1-k)+h*k;}}
   return h;
 }
 const tGeo=new THREE.PlaneGeometry(WORLD,WORLD,216,216);tGeo.rotateX(-Math.PI/2);
@@ -1007,6 +1026,33 @@ const plaster=new THREE.MeshStandardMaterial({color:0xa89a82,map:texCloth,bumpMa
 const thatch=new THREE.MeshStandardMaterial({color:0x9a8254,map:texThatch,bumpMap:texThatch,bumpScale:0.9,roughness:1});
 const candleMat=new THREE.MeshBasicMaterial({color:0xffc37a});
 const obstacles=[]; // {x,z,r}
+/* ---- traçado da vila: uma fonte só para chão, cerca, árvore, mapa e zona segura ----
+   cada rua: nome, largura, pontos. Começa na praça ou noutra rua, nunca numa parede. */
+const PRACA={x:3,z:4,rx:14.2,rz:14.8};
+const RUAS=[['norte',4.2,[[3,-9],[1.2,-18],[0,-31]]],
+  ['catedral',2.8,[[1,-25],[9,-30],[17,-38],[21,-49],[28,-62],[52,-80]]],
+  ['ferrugal',3.6,[[-10,-1.6],[-19,-2.4],[-26,-4.6],[-32,-11],[-42,-17.5],[-53,-25],[-64,-39.5],[-74,-47]]],
+  ['selos',3.8,[[13,-3],[20,-2.2],[28,-1.2],[34,-8],[38,-18],[43,-28],[48.8,-38],[55,-50],[67,-68]]],
+  ['derradeira',3.4,[[-10,9],[-21,10.4],[-31,9.8],[-42,10],[-52,9],[-64,12],[-76,12]]],
+  ['salmoura',4.2,[[4,18],[6.4,28],[5.6,39],[4,52],[3,66],[-8,84]]],
+  ['ukhumar',3.6,[[17,8.5],[25,10],[36,10.5],[46,13],[54,21],[64,30],[80,40]]],
+  ['lago',2.2,[[24,10],[23.5,15],[20,20],[18.8,26],[20.6,32]]],
+  ['sul-oeste',2.2,[[5.6,33],[-6,36.2],[-16,38.4],[-24,36],[-31,30],[-41,27]]],
+  ['encosta',2.2,[[0,-27],[-14,-29.5],[-25,-30],[-34.5,-24.5],[-38,-15]]]
+ ].map(([id,w,p])=>{const pts=[];for(let i=0;i<p.length-1;i++){const a=p[Math.max(0,i-1)],b=p[i],c=p[i+1],d=p[Math.min(p.length-1,i+2)];
+   for(let k=0;k<12;k++){const u=k/12;pts.push([0,1].map(j=>.5*(2*b[j]+(c[j]-a[j])*u+(2*a[j]-5*b[j]+4*c[j]-d[j])*u*u+(3*b[j]-a[j]-3*c[j]+d[j])*u*u*u)));}}
+   pts.push(p[p.length-1]);return{id,w,pts};});
+/* distância até a beira da rua mais perto; negativa é em cima dela */
+function ruaD(x,z){let m=1e9;for(const r of RUAS)for(const p of r.pts){const d=Math.hypot(p[0]-x,p[1]-z)-r.w/2;if(d<m)m=d;}
+  return Math.min(m,(Math.hypot((x-PRACA.x)/PRACA.rx,(z-PRACA.z)/PRACA.rz)-1)*14);}
+/* o anel de sinos acompanha o terreno e as ruínas: não é um círculo */
+const ANEL=[[-14,-43],[0,-43],[14,-43],[27,-48],[41,-48],[52,-40],[53,-26],[49,-12],[48,2],[52,15],[53,30],[49,44],[40,55],[26,61],[4,62],[-14,60],[-30,56],[-41,47],[-40,36],[-40.4,26],[-46,17.5],[-57,15.5],[-57,9],[-55,-6],[-56,-20],[-49,-33],[-36,-41],[-25,-44]];
+function noAnel(x,z){let o=false;for(let i=0,j=ANEL.length-1;i<ANEL.length;j=i++){const a=ANEL[i],b=ANEL[j];
+  if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])o=!o;}return o;}
+/* portão: onde cada rua cruza o anel, virado para quem chega */
+const PORTOES=RUAS.slice(0,7).map(r=>{for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i];
+  if(noAnel(...a)&&!noAnel(...b))return{id:r.id,w:r.w,x:(a[0]+b[0])/2,z:(a[1]+b[1])/2,ry:Math.atan2(b[0]-a[0],b[1]-a[1])};}}).filter(Boolean);
+const CERCAS=[],CASAS=[]; // trechos de cerca que seguram o passo; casas com porta e tamanho de verdade
 const smokeSpots=[]; // chaminés p/ fumaça viva
 const plasterVars=[0xa89a82,0x9a8a74,0xb2a28a,0x8f8272].map(c=>
   new THREE.MeshStandardMaterial({color:c,map:texCloth,bumpMap:texCloth,bumpScale:0.35,roughness:1}));
@@ -1025,7 +1071,14 @@ function part(parent,geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0){
   const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);
   m.castShadow=true;parent.add(m);return m;}
 /* quintais instanciados: postes de cerca e mudas de horta de todas as casas */
-const YARD_POSTS=[],YARD_CROPS=[];
+const YARD_POSTS=[],YARD_CROPS=[],QUINTAIS=[];
+/* casas novas por ofício: posição, giro, medida, altura. O corpo delas é feito em src/v8/88b-casas.js */
+const CASAS_NOVAS=[['padaria',-8.2,-22.6,1.5,5.6,4.6,2.7],['sobrado',-12.5,-36,0,8,6,2.7],['sineiro',10.7,-23.4,-2.4,5.2,4.6,2.6],['lavadeira',40.4,-1.6,-1.4,6,5,2.6],['curtume',43.4,-13,-1.4,6,5,2.6],
+  ['borda',-47,-2.6,.2,6,5,2.5],['coveiro',-37.6,20,.1,5,4.4,2.4],['pescador',14.6,41.5,-1.5,5.4,4.6,2.5],['guarita',11,54.6,-1.5,4,4,2.9],['guarita',24.4,-40.6,-1.3,4,4,2.9],
+  ['caravana',-20,48.5,3.14,10,6,3.1],['lenhador',-32,48.5,3,6,5,2.5],['aprendizes',-47,-11,2.2,6,4.8,2.6],['cervejaria',13,33.4,-1.57,5.6,4.6,2.6],['ervas',29.6,4,0,5,4.4,2.5],['borda',43.6,20.6,2.5,6,5,2.5]];
+for(const[id,x,z,ry,w,d,h]of CASAS_NOVAS){CASAS.push({x,z,ry,w,d,h,quintal:0,id});smokeSpots.push({x,z,y:groundH(x,z)+6});}
+/* o maior raio livre até uma casa nova: árvore e rocha não nascem dentro */
+function casaNovaD(x,z){let m=1e9;for(const c of CASAS_NOVAS)m=Math.min(m,Math.hypot(c[1]-x,c[2]-z)-Math.hypot(c[4],c[5])/2);return m;}
 function finalizeYards(){
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),
         v=new THREE.Vector3(),sc=new THREE.Vector3();
@@ -1052,7 +1105,16 @@ function column(x,z,h,broken){
   obstacles.push({x,z,r:1.5});
 }
 /* ---- vila medieval rural: sem magia, misticismo de crença ---- */
-function house(x,z,ry,w=6,d=5,h=3.2){
+/* quintal: 0 sem cerca, 1 largo e com dono, 2 cerca caída, 3 como era */
+function house(x,z,ry,w=6,d=5,h=3.2,quintal=0){
+  CASAS.push({x,z,ry,w,d,h,quintal});
+  if(!(x===-15&&z===-13)){ // a da viúva ainda parte daqui; as outras nascem em src/v8/88b-casas.js
+    const c=Math.cos(ry),s=Math.sin(ry),mundo=(a,b)=>[x+a*c+b*s,z-a*s+b*c],lg=quintal===1,fz=d/2+(lg?5.2:3.1),fx=w/2+(lg?4:2.2),gx=-w/4;
+    const cerca=(a,b,e,f)=>{if([0,.5,1].some(u=>ruaD(...mundo(a+(e-a)*u,b+(f-b)*u))<.3))return;const q=[...mundo(a,b),...mundo(e,f)];CERCAS.push(q);QUINTAIS.push(q);};
+    if(quintal===1||quintal===3){cerca(-fx,fz,gx-1.15,fz);cerca(gx+1.15,fz,fx,fz);cerca(-fx,fz,-fx,-d/2-.6);cerca(fx,fz,fx,-d/2-.6);}
+    if(quintal!==2)for(let b=0;b<2;b++){const bx=w/4+b*1.7,bz=d/2+1.9;if([-1.1,1.1].some(q=>ruaD(...mundo(bx,bz+q))<.3))continue;
+      for(let i=0;i<8;i++){const[a,e]=mundo(bx-.42+(i%2)*.84,bz-.85+Math.floor(i/2)*.55);YARD_CROPS.push([a,groundH(a,e)+.40,e,.8+((i*37)%10)/22]);}}
+    smokeSpots.push({x,z,y:groundH(x,z)+6});obstacles.push({x,z,r:Math.max(w,d)*.62,casa:true});return;}
   const g=new THREE.Group();const gy=groundH(x,z);g.position.set(x,gy,z);g.rotation.y=ry;
   const seed=Math.abs(Math.sin(x*3.7+z*1.3));
   const wallMat=seed<0.62?plasterVars[Math.floor(seed*10)%4]:wood;
@@ -1174,19 +1236,23 @@ function house(x,z,ry,w=6,d=5,h=3.2){
   /* quintal: cerca com portão, horta, caminho de pedras, varal ou colmeia */
   const cosY=Math.cos(ry),sinY=Math.sin(ry);
   const toWorld=(lx,lz)=>[x+lx*cosY+lz*sinY,z-lx*sinY+lz*cosY];
-  const fenceRun=(x1,z1,x2,z2)=>{const len=Math.hypot(x2-x1,z2-z1),n=Math.max(1,Math.round(len/1.15));
-    for(let i=0;i<=n;i++){const lx=x1+(x2-x1)*i/n,lz=z1+(z2-z1)*i/n;
-      const [wx,wz]=toWorld(lx,lz);YARD_POSTS.push([wx,groundH(wx,wz)+0.95,wz,ry]);}
-    for(const hy of[0.85,1.28]){const rail=B(0.09,0.11,len,(x1+x2)/2,hy,(z1+z2)/2,wood);
-      rail.rotation.y=Math.atan2(x2-x1,z2-z1);}};
-  const fz=d/2+3.1,fx2=w/2+2.2,gateX=-w/4;
-  fenceRun(-fx2,fz,gateX-0.75,fz);fenceRun(gateX+0.75,fz,fx2,fz);       // frente com portão
-  fenceRun(-fx2,fz,-fx2,-d/2-0.6);fenceRun(fx2,fz,fx2,-d/2-0.6);       // laterais
-  const gate=B(1.35,0.95,0.07,gateX-0.68,1.05,fz-0.55,woodD);gate.rotation.y=0.85; // portão aberto
+  const fenceRun=(x1,z1,x2,z2)=>{if([0,.5,1].some(u=>ruaD(...toWorld(x1+(x2-x1)*u,z1+(z2-z1)*u))<.3))return; // quintal não avança na rua
+    const q=[...toWorld(x1,z1),...toWorld(x2,z2)];CERCAS.push(q);QUINTAIS.push(q);};
+  const lg=quintal===1,fz=d/2+(lg?5.2:3.1),fx2=w/2+(lg?4:2.2),gateX=-w/4;
+  if(quintal===1||quintal===3){
+    fenceRun(-fx2,fz,gateX-1.15,fz);fenceRun(gateX+1.15,fz,fx2,fz);       // frente com passagem larga
+    fenceRun(-fx2,fz,-fx2,-d/2-0.6);fenceRun(fx2,fz,fx2,-d/2-0.6);        // laterais; o fundo fica aberto
+    const gate=B(0.07,0.75,1.9,gateX-1.2,0.95,fz+1.0,woodD);gate.rotation.y=-0.18; // portão encostado para fora
+  }else if(quintal===2){ // o dono não volta: mourão torto, vara no chão
+    for(let i=0;i<9;i++){const lx=i<5?-fx2+i*fx2*0.5:(i%2?-fx2:fx2),lz=i<5?fz:fz-1.6-((i-5)>>1)*2.2;
+      if((i*7+Math.floor(seed*10))%4===0)continue;
+      B(0.13,0.75+(i%3)*0.2,0.13,lx,0.5,lz,woodD,((i*37)%10-5)*0.07,((i*53)%10-5)*0.06);
+      if(i%2){const v=B(0.09,0.1,1.9,lx+0.6,0.16,lz+0.2,wood);v.rotation.y=i*1.3;}}
+  }
   for(let i=0;i<4;i++){const st=part(g,cylG(0.42,0.48,0.09,9),stone,gateX+(i%2?0.22:-0.2),0.5,d/2+0.9+i*0.72);
     st.receiveShadow=true;}
   // horta em canteiros
-  for(let bed=0;bed<2;bed++){const bx2=w/4+bed*1.7,bz2=d/2+1.9;
+  for(let bed=0;bed<2;bed++){const bx2=w/4+bed*1.7,bz2=d/2+1.9;if([-1.1,1.1].some(q=>ruaD(...toWorld(bx2,bz2+q))<.3))continue;
     B(1.4,0.32,2.2,bx2,0.62,bz2,new THREE.MeshStandardMaterial({color:0x35291c,roughness:1}));
     for(let i=0;i<8;i++){const [wx,wz]=toWorld(bx2-0.42+(i%2)*0.84,bz2-0.85+Math.floor(i/2)*0.55);
       YARD_CROPS.push([wx,groundH(wx,wz)+0.95,wz,0.8+((i*37)%10)/22]);}}
@@ -1201,13 +1267,13 @@ function house(x,z,ry,w=6,d=5,h=3.2){
     B(0.7,0.45,0.7,-fx2+0.9,0.72,d/2+1.7,woodD);
     part(g,coneG(0.5,0.95,9),thatch,-fx2+0.9,1.42,d/2+1.7);
   }
-  scene.add(g);obstacles.push({x,z,r:Math.max(w,d)*0.62});
+  scene.add(g);obstacles.push({x,z,r:Math.max(w,d)*0.62,casa:true});
   return g;
 }
-house(-15,-13,0.5);house(15,-15,-0.45);house(-21,3,1.25,5.4,4.6,3);
+house(-15,-13,0.5,6,5,3.2,1);house(15,-15,-0.45,6,5,3.2,1);house(-21,3,1.25,5.4,4.6,3);
 house(21,4,-1.2,6.4,5.2,3.5);house(-13,17,2.75,5.2,4.6,3);
 house(14,18,-2.8,5.8,5,3.3);house(-27,-22,0.85,6.6,5.4,3.6);
-house(28,-26,-0.8,5.6,4.8,3.1);house(0,30,3.14,6.2,5.2,3.4);
+house(28,-26,-0.8,5.6,4.8,3.1,1);house(0,30,3.14,6.2,5.2,3.4);
 /* capela pequena ao norte, com sino */
 {
   const x=0,z=-40,y=groundH(x,z);
@@ -1286,15 +1352,18 @@ house(28,-26,-0.8,5.6,4.8,3.1);house(0,30,3.14,6.2,5.2,3.4);
 }
 /* cercas e plantação (campo a oeste e sul) */
 function fence(x1,z1,x2,z2){
-  const len=Math.hypot(x2-x1,z2-z1),n=Math.floor(len/1.7);
-  for(let i=0;i<=n;i++){const t=i/n,x=x1+(x2-x1)*t,z=z1+(z2-z1)*t;
-    box(0.16,1.15,0.16,x,z,Math.random()*0.3,woodD);}
-  for(const hy of[0.55,0.95]){
-    const rail=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.13,len),wood);
-    rail.position.set((x1+x2)/2,groundH((x1+x2)/2,(z1+z2)/2)+hy,(z1+z2)/2);
-    rail.rotation.y=Math.atan2(x2-x1,z2-z1);rail.castShadow=true;scene.add(rail);}
+  {const L=Math.hypot(x2-x1,z2-z1),n=Math.max(2,Math.ceil(L/.5)),ok=i=>ruaD(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n)>.35;let a=-1,cortou=false;const T=[];
+    for(let i=0;i<=n;i++){if(ok(i)){if(a<0)a=i;}else{cortou=true;if(a>=0&&i-a>3)T.push([a,i-1]);a=-1;}}
+    if(cortou){if(a>=0&&n-a>2)T.push([a,n]);for(const[a0,b0]of T)fence(x1+(x2-x1)*a0/n,z1+(z2-z1)*a0/n,x1+(x2-x1)*b0/n,z1+(z2-z1)*b0/n);return;}}
+  CERCAS.push([x1,z1,x2,z2]);QUINTAIS.push([x1,z1,x2,z2]); // a madeira nasce em src/v8/88b-casas.js
 }
-fence(-34,-4,-34,24);fence(-34,24,-12,24);fence(12,26,34,26);fence(34,26,34,6);
+// passagem: dois trechos com vão de 2,6 m no ponto pedido
+function fenceVao(x1,z1,x2,z2,...vaos){
+  const len=Math.hypot(x2-x1,z2-z1),P=f=>[x1+(x2-x1)*f/len,z1+(z2-z1)*f/len];let a=0;
+  for(const v of vaos){fence(...P(a),...P(v-1.3));a=v+1.3;}
+  fence(...P(a),x2,z2);
+}
+fence(-34,-4,-34,.3);fenceVao(-34,12.2,-34,24,4);fenceVao(-34,24,-12,24,13.5);fence(12,26,23,26);fenceVao(34,16.5,34,6,5);
 {
   const cropMat=new THREE.MeshStandardMaterial({color:0x4a3d24,roughness:1});
   const cropGeo=new THREE.ConeGeometry(0.16,1.05,5);
@@ -1308,7 +1377,7 @@ fence(-34,-4,-34,24);fence(-34,24,-12,24);fence(12,26,34,26);fence(34,26,34,6);
     m4.setPosition(x,groundH(x,z)+0.5,z);crops.setMatrixAt(ci++,m4);}
   crops.castShadow=true;scene.add(crops);
   /* espantalho — superstição no meio do campo */
-  const sx=-23,sz=11,sy=groundH(sx,sz);
+  const sx=-30,sz=19.5,sy=groundH(sx,sz); // fora do leito da rua
   box(0.16,2.5,0.16,sx,sz,0,woodD);
   const arms=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.13,0.13),woodD);
   arms.position.set(sx,sy+1.95,sz);arms.rotation.z=0.09;scene.add(arms);
@@ -1329,28 +1398,28 @@ for(const [x,z] of [[-2.2,-32],[2.2,-32],[-1.4,-31.4],[8.1,9.6],[11,6.6]]){
   f.position.set(x,y+0.42,z);scene.add(f);
 }
 /* scattered ruins + gravestones */
-[[-24,-8],[26,-16],[-30,16],[30,20],[-16,34],[20,38],[42,-34],[-44,-30],[44,6],[-46,4]].forEach(([x,z],i)=>{
+[[-24,-8],[26,-16],[-30,16],[73,14],[-16,34],[20,38],[42,-34],[-44,-30],[44,6],[-46,4]].forEach(([x,z],i)=>{
   if(i%3===0)column(x,z,4+(i%4),true);else{box(4+(i%3),2.6,1.4,x,z,i*0.7,i%2?stone:stoneD);obstacles.push({x,z,r:2.6});}
 });
 for(let i=0;i<46;i++){
-  const a=Math.random()*Math.PI*2,r=14+Math.random()*52,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  /* dois terços no adro, ao lado da igreja; o resto na beira das estradas, fora da vila */
+  const ad=i<30,sd=i%2?1:-1,a=Math.random()*Math.PI*2,r=48+Math.random()*20;
+  let x=ad?sd*(13+(i%5)*2.1+Math.random()*0.6):Math.cos(a)*r,z=ad?-50+Math.floor(i/10)*4.2+(i%10)*0.5+Math.random()*0.6:Math.sin(a)*r;
+  for(let k=0;k<20&&ruaD(x,z)<.7;k++)x+=sd*.6; // nenhuma cova no leito da rua
   const g=box(0.7,1+Math.random()*0.7,0.18,x,z,Math.random()*3,stoneD);
   g.rotation.z=(Math.random()-0.5)*0.35;
 }
 /* dead trees */
-function tree(x,z,s=1){
-  const g=new THREE.Group();const y=groundH(x,z);
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.16*s,0.42*s,4.6*s,7),bark);
-  trunk.position.y=2.3*s;trunk.castShadow=true;g.add(trunk);
-  for(let i=0;i<6;i++){
-    const b=new THREE.Mesh(new THREE.CylinderGeometry(0.03*s,0.11*s,2.4*s,5),bark);
-    b.position.y=(3.2+Math.random()*1.4)*s;
-    b.rotation.set((Math.random()-0.5)*1.7,Math.random()*6.3,0.7+Math.random()*0.8);
-    b.translateY(1.1*s);b.castShadow=true;g.add(b);
-  }
-  g.position.set(x,y,z);g.rotation.y=Math.random()*6.3;scene.add(g);
-  obstacles.push({x,z,r:0.8});
+function nearRoad(x,z,d){ // ruas principais da vila e saídas
+  for(const L of[[[2,26],[0.5,14],[-1.5,4],[1,-8],[-1,-20],[0.5,-32],[0,-42]],[[0,8],[8,10],[16,13],[24,18],[30,23]]])
+    for(let i=0;i<L.length-1;i++){const [ax,az]=L[i],[bx,bz]=L[i+1],dx=bx-ax,dz=bz-az,k=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz)));
+      if(Math.hypot(x-ax-dx*k,z-az-dz*k)<d)return true;}
+  return false;}
+function tree(x,z,s=1){ // a malha é montada em src/v8/20-territorio.js
+  if(s<3&&Math.hypot(x,z)<26||nearRoad(x,z,3.6))return;
+  (tree.list=tree.list||[]).push([x,z,s]);obstacles.push({x,z,r:0.8});
 }
+for(const[,x,z,,w,d]of CASAS_NOVAS)obstacles.push({x,z,r:Math.max(w,d)*.62,casa:true});
 for(let i=0;i<34;i++){const a=Math.random()*Math.PI*2,r=17+Math.random()*72;tree(Math.cos(a)*r,Math.sin(a)*r,0.8+Math.random()*0.9);}
 
 /* ---------- bonfire ---------- */
@@ -1576,7 +1645,7 @@ function makeKnight(armor,cloth,eye,opts={}){
   for(const sx of[-1,1])part(torso,sphG(0.055,8),matA,sx*0.24,0.38,0.24);
   if(boss==='carcereiro')for(let i=0;i<4;i++)                            // molho de chaves
     part(hips,torG(0.07,0.018,10),matA,0.36,-0.02-i*0.13,0.16,i%2?Math.PI/2:0);
-  return {g,armL,armR,legL,legR,torso,matA,matC,sword,shield,head,helm,cape,
+  return {spec:{...opts,armorHex:armor,clothHex:cloth,eyeHex:eye},g,armL,armR,legL,legR,torso,matA,matC,sword,shield,head,helm,cape,
     hips,waist,neck,torsoBaseY:0.29,hipsBaseY:0.94,
     joints:{elbowL:armLJ.elbow,elbowR:armRJ.elbow,wristL:armLJ.wrist,wristR:armRJ.wrist,
       kneeL:legLJ.knee,kneeR:legRJ.knee,ankleL:legLJ.ankle,ankleR:legRJ.ankle}};
@@ -1591,7 +1660,7 @@ const player={pos:new THREE.Vector3(0,0,7),vel:new THREE.Vector3(),yaw:Math.PI,h
 const enemies=[];
 function spawnEnemies(){
   for(let i=enemies.length-1;i>=0;i--)
-    if(enemies[i].zone==='vila'){scene.remove(enemies[i].k.g);enemies.splice(i,1);}
+    if(enemies[i].zone==='vila'&&!enemies[i].eco){scene.remove(enemies[i].k.g);enemies.splice(i,1);}
   if(typeof HOSTILE_ZONES!=='undefined')
     for(const hz of HOSTILE_ZONES){hz.active=false;hz.pending=[];}
 }
@@ -1617,7 +1686,7 @@ const interactables=[];
 const defeatedBosses=new Set();
 let wavesDone={nave:false,altar:false};
 function floorYAt(zone,x,z){
-  if(zone==='vila')return groundH(x,z);
+  if(zone==='vila')return pisoH(x,z);
   if(zone==='cripta'){ if(z>-238)return -13-Math.max(0,(-230-z))/8*3; return -16; }
   if(zone==='mina'){ if(z>-238)return -13-Math.max(0,(-230-z))/8*3; return -16; }
   if(zone==='masmorra'){ if(z>-238)return -13-Math.max(0,(-230-z))/8*3; return -16; }
@@ -1812,7 +1881,7 @@ function rollToHit(mod,ac){
 }
 function healthState(e){
   const f=e.hp/e.maxHp;
-  return f>0.75?'Saudável':f>0.45?'Levemente Ferido':f>0.2?'Ferido':'Perto da Morte';
+  return f>0.75?'inteiro':f>0.45?'arranhado':f>0.2?'ferido':'quase caindo';
 }
 /* ---- dano / almas ---- */
 function grantSouls(n){player.souls+=n;soulEl.textContent=player.souls;flashPrompt('+'+n+' almas');}
@@ -1847,7 +1916,7 @@ function damagePlayer(amount,opts={}){
     if(r.crit){amount*=1.6;flashPrompt('CRÍTICO dele — '+r.label);}
     else amount*=1.2; // acertou menos vezes, mas pesa (balanceamento)
   }
-  const prot=ARMORS[player.armor].prot*armorEff();
+  const prot=ARMORS[player.armor].prot*armorEff()+(window.__v8&&window.__v8.bon?window.__v8.bon('golpe'):0);
   armorDur[player.armor]=Math.max(0,(armorDur[player.armor]??armorMaxDur(player.armor))-1);
   const dmg=Math.max(1,Math.round(amount*(1-prot)));
   player.hp-=dmg;player.hurtT=0.35;
@@ -2235,7 +2304,7 @@ function restAt(x,z,name){
   player.hp=player.maxHp;player.st=player.maxSt;player.pain=Math.max(0,player.pain-55);
   player.bleed=0;player.cold=0;player.wet=0;player.rested=90;
   player.hunger=Math.max(0,player.hunger-7);player.thirst=Math.max(0,player.thirst-9);
-  for(let i=lootDrops.length-1;i>=0;i--)removeLoot(lootDrops[i]);
+  for(let i=lootDrops.length-1;i>=0;i--)if(!lootDrops[i].fica)removeLoot(lootDrops[i]);
   spawnEnemies();spawnZoneEnemies();
   setWeather(WEATHERS[Math.floor(Math.random()*WEATHERS.length)]);
   flashPrompt('Descansou em '+name+'. Agora é '+formatClock()+' — '+dayCycle.phase+'.');
@@ -2443,7 +2512,7 @@ let druidRef=null;
 /* ---- diálogos profundos: árvores com escolhas e consequências leves ---- */
 const DIALOGUES={
   benzedeira:{start:'raiz',nodes:{
-    raiz:{text:'Tu não és o primeiro que acorda na fogueira. Os outros tentaram sair. Tu vais perguntar o quê?',
+    raiz:{text:'Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Tu vais perguntar o quê?',
       choices:[['O que é a névoa?','nevoa'],['O tempo vai virar?','tempo'],['Quem é o Bispo?','bispo'],['E o dragão?','dragao'],['Nada. Obrigado.','fim']]},
     nevoa:{text:'A névoa desceu no inverno em que o poço amanheceu preto. Ela não prende, menino. Ela devolve. Quem sai, volta sem nada. Quem insiste, volta sem nome.',
       choices:[['Como se atravessa?','atravessa'],['Voltar','raiz']]},
@@ -2478,7 +2547,7 @@ const DIALOGUES={
       choices:[['Conta.','preta'],['O que tem no poço?','poco'],['Depois.','fim']]},
     preta:{text:'No terceiro dia, o moleiro tentou sair. Voltou sem roupa, sem ferramenta e sem palavra. A água clareou no quarto. A névoa, nunca.',
       choices:[['E você? Tentou sair?','tentou'],['Voltar','raiz']]},
-    tentou:{text:'Tentei. Acordei na fogueira com a boca cheia de cinza. Desde então conto os que acordam lá. Tu és o nono. Os outros oito... a casa vazia comeu.',
+    tentou:{text:'Tentei. Acordei na lagoa com a boca cheia de lodo. Desde então conto os que saem de lá. Tu és o nono. Os outros oito... a casa vazia comeu.',
       choices:[['A casa vazia?','casa'],['Voltar','raiz']]},
     casa:{text:'Leva comida pra ela e não entra. Quem entra, a casa guarda. É o acordo mais antigo da vila.',
       choices:[['Entendi.','fim']]},
@@ -2715,7 +2784,7 @@ addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29
   candleCluster('vila',-3,-48.6,6);candleCluster('vila',3,-48.6,6);
   // entidades do cerco, mais perto que o anel da névoa
   const cloakMat=new THREE.MeshStandardMaterial({color:0x0d0d10,roughness:1});
-  for(const [x,z] of [[-15,-50],[15,-50],[-18,-44],[18,-44],[0,-58]]){
+  for(const [x,z] of [[-15,-50],[15,-50],[0,-58]]){
     const g=new THREE.Group();
     const cloak=new THREE.Mesh(new THREE.ConeGeometry(1.05,4.6,9),cloakMat);cloak.position.y=2.3;g.add(cloak);
     const head=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,9),
@@ -2782,7 +2851,7 @@ addInteract('vila',-31,18.6,3.2,'Entrar na mina abandonada',()=>teleport('mina',
   }
   const bx=-25,bz=20;
   house(bx,bz,0.25,8,6,4.2);
-  { // celeiro: portões grandes em X, janela do feno, curral
+  if(false){ // celeiro antigo: portões grandes em X, janela do feno, curral
     const by=groundH(bx,bz),ry=0.25;
     const grp=new THREE.Group();grp.position.set(bx,by,bz);grp.rotation.y=ry;scene.add(grp);
     for(const sx of[-1,1]){
@@ -2795,8 +2864,7 @@ addInteract('vila',-31,18.6,3.2,'Entrar na mina abandonada',()=>teleport('mina',
     const loftF=new THREE.Mesh(new THREE.BoxGeometry(1.3,0.14,0.1),woodD);
     loftF.position.set(0,5.2,3.12);grp.add(loftF);
   }
-  fence(bx-7,bz+6.5,bx+7,bz+6.5);fence(bx+7,bz+6.5,bx+7,bz-1);
-  for(let i=0;i<5;i++){const bale=new THREE.Mesh(new THREE.CylinderGeometry(0.65,0.65,1.1,9),thatch);
+  for(let i=0;i<0;i++){const bale=new THREE.Mesh(new THREE.CylinderGeometry(0.65,0.65,1.1,9),thatch);
     bale.rotation.z=Math.PI/2;bale.position.set(bx-5+i*1.5,groundH(bx-5+i*1.5,bz+5)+0.65,bz+5);
     bale.castShadow=true;scene.add(bale);}
 }
@@ -2825,11 +2893,8 @@ const POND={x:34,z:40,r:13};
     for(let i=0;i<14;i++){const tx=x+(Math.random()-0.5)*5,tz=z+(Math.random()-0.5)*5;
       const th=new THREE.Mesh(new THREE.ConeGeometry(0.32,1.15,6),thornMat);
       th.position.set(tx,groundH(tx,tz)+0.5,tz);th.rotation.z=(Math.random()-0.5)*0.6;scene.add(th);}}
-  // calçamento de pedra no caminho da capela
-  for(let i=0;i<18;i++){const z=4-i*2.1;
-    const st=new THREE.Mesh(new THREE.BoxGeometry(2.3,0.07,1.95),stoneD);
-    st.position.set((Math.random()-0.5)*0.22,groundH(0,z)+0.035,z);
-    st.rotation.y=(Math.random()-0.5)*0.06;st.receiveShadow=true;scene.add(st);}
+  // as lajes retas do caminho da capela saíram: a estrada de pedra é o chão (src/v8/20-territorio.js).
+  for(let i=0;i<36;i++)Math.random(); // mantém o sorteio do resto do mundo
 }
 /* ---- arredores vastos: bosque, campos, caminho longo, ruínas afastadas ---- */
 {
@@ -2871,7 +2936,7 @@ const POND={x:34,z:40,r:13};
     m4.makeRotationY(Math.random()*6.3);m4.setPosition(x,groundH(x,z)+0.5,z);
     crops2.setMatrixAt(i,m4);}
   crops2.castShadow=true;scene.add(crops2);
-  fence(-48,42,8,42);fence(8,42,8,76);fence(38,14,76,14);
+  fenceVao(-48,42,8,42,26,48.6);fenceVao(8,42,8,76,16);
   // ruínas afastadas
   for(const [rx,rz] of [[66,-64],[-72,-40],[74,52]]){
     column(rx-4,rz-3,5.5,true);column(rx+4,rz-3,7,false);
@@ -2881,36 +2946,13 @@ const POND={x:34,z:40,r:13};
     for(let i=0;i<5;i++){const gx=rx+(Math.random()-0.5)*13,gz=rz+(Math.random()-0.5)*13;
       box(0.7,0.9+Math.random()*0.7,0.18,gx,gz,Math.random()*3,stoneD);}}
   // casas abandonadas nos arredores
-  house(-34,70,0.7,5.6,4.8,3.1);house(52,66,-2.4,6,5,3.3);house(-62,-18,1.1,5.4,4.6,3);
+  house(-34,70,0.7,5.6,4.8,3.1,2);house(52,66,-2.4,6,5,3.3,2);house(-62,-18,1.1,5.4,4.6,3,2);
   finalizeYards(); // cercas e hortas de todas as casas, instanciadas
 }
 /* ---- vila segura × zonas hostis: dentro dos sinos, nenhum inimigo ---- */
-const SAFE_C={x:0,z:-2},SAFE_R=42;
-const inSafe=(x,z)=>Math.hypot(x-SAFE_C.x,z-SAFE_C.z)<SAFE_R;
-{ // anel de sinos: postes, símbolos gravados e sininhos na borda da zona segura
-  const postG=new THREE.CylinderGeometry(0.09,0.13,2.3,6);
-  const bellG=new THREE.CylinderGeometry(0.09,0.19,0.28,8);
-  const symG=new THREE.TorusGeometry(0.3,0.035,6,16);
-  const bellM=new THREE.MeshStandardMaterial({color:0x6e5c3a,metalness:0.7,roughness:0.55});
-  const N=36,posts=new THREE.InstancedMesh(postG,woodD,N),
-        bells=new THREE.InstancedMesh(bellG,bellM,N),
-        syms=new THREE.InstancedMesh(symG,woodD,N);
-  const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e4=new THREE.Euler(),
-        v4=new THREE.Vector3(),s4=new THREE.Vector3(1,1,1);
-  for(let i=0;i<N;i++){const a=i/N*Math.PI*2;
-    const x=SAFE_C.x+Math.cos(a)*SAFE_R,z=SAFE_C.z+Math.sin(a)*SAFE_R,y=groundH(x,z);
-    e4.set(0,-a,0);q4.setFromEuler(e4);
-    m4.compose(v4.set(x,y+1.15,z),q4,s4);posts.setMatrixAt(i,m4);
-    m4.compose(v4.set(x,y+2.05,z),q4,s4);bells.setMatrixAt(i,m4);
-    e4.set(0,-a+Math.PI/2,0);q4.setFromEuler(e4);
-    m4.compose(v4.set(x-Math.cos(a)*0.16,y+1.45,z-Math.sin(a)*0.16),q4,s4);syms.setMatrixAt(i,m4);}
-  posts.castShadow=true;scene.add(posts);scene.add(bells);scene.add(syms);
-  // placa na saída sul da vila
-  const px=2.6,pz=SAFE_C.z+SAFE_R-1;
-  box(0.18,2.4,0.18,px,pz,0,woodD);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.1,0.1),wood);
-  board.position.set(px,groundH(px,pz)+1.8,pz);board.castShadow=true;scene.add(board);
-}
+const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é o ANEL
+const inSafe=(x,z)=>noAnel(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+/* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){
   const g=new THREE.Group();
@@ -3005,8 +3047,8 @@ const HOSTILE_ZONES=[
    specs:[['condenado',-7,-44],['condenado',7,-44],['condenado',0,-47]]},
   {id:'bosque',name:'O Bosque Morto',sub:'a névoa fecha atrás de você',cx:68,cz:-8,r:30,
    specs:[['condenado',58,-16],['condenado',74,2],['condenado',64,-24],['tentacular',76,-18]]},
-  {id:'campos',name:'Os Campos do Sul',sub:'a névoa fecha atrás de você',cx:-20,cz:58,r:32,
-   specs:[['condenado',-32,50],['condenado',-8,66],['condenado',-26,72],['ogro',-14,52]]},
+  {id:'campos',name:'Os Campos do Sul',sub:'a névoa fecha atrás de você',cx:-20,cz:78,r:30,
+   specs:[['condenado',-42,62],['condenado',-14,76],['condenado',-26,82],['ogro',-20,90]]},
   {id:'ruinasNE',name:'Ruínas do Nordeste',sub:'a névoa fecha atrás de você',cx:66,cz:-64,r:27,
    specs:[['condenado',58,-56],['condenado',74,-72],['agarrador',70,-58],
           ['ogroMaior',66,-66]]},
@@ -3014,8 +3056,8 @@ const HOSTILE_ZONES=[
    specs:[['tentacular',-66,-34],['tentacular',-78,-48],['condenado',-70,-30]]},
   {id:'ruinasSE',name:'Ruínas do Sudeste',sub:'a névoa fecha atrás de você',cx:74,cz:52,r:28,
    specs:[['ogro',70,46],['condenado',80,58],['condenado',66,60]]},
-  {id:'oeste',name:'Além da Mina',sub:'a névoa fecha atrás de você',cx:-54,cz:26,r:25,
-   specs:[['condenado',-48,20],['condenado',-60,32],['tentacular',-58,16]]},
+  {id:'oeste',name:'Além da Mina',sub:'a névoa fecha atrás de você',cx:-70,cz:26,r:22,
+   specs:[['condenado',-66,20],['condenado',-70,33],['tentacular',-74,17]]},
   {id:'castelo',name:'O Castelo em Ruínas',sub:'a névoa fecha atrás de você',cx:135,cz:-100,r:42,
    specs:[['condenado',126,-88],['condenado',144,-90],['ogro',135,-86],
           ['tentacular',146,-112],['condenado',124,-110]]},
@@ -3091,7 +3133,8 @@ function updateZones(dt){
     else if(d<hz.r)activateZone(hz);
     if(hz.active&&hz.pending.length){
       hz.pending=hz.pending.filter(([kind,x,z])=>{
-        if(Math.hypot(player.pos.x-x,player.pos.z-z)<17)return true; // nunca na cara
+        const dP=Math.hypot(player.pos.x-x,player.pos.z-z);
+        if(dP<17||dP<30&&Math.abs(V8.angTela(x,z))<0.7)return true; // nunca na cara, nem à vista
         zoneEnemySpec(kind,x,z,hz);return false;});
     }
   }
@@ -3378,7 +3421,7 @@ function makeVillager(x,z,o={}){
   else if(o.tool==='forcado'){for(const dx of[-0.15,0,0.15])
     part(tool,cylG(0.018,0.032,0.5,5),iron,dx,-1.35,0);}
   else if(o.tool==='martelo')part(tool,boxG(0.34,0.3,0.3),iron,0,-1.05,0);
-  else if(o.tool==='pa')part(tool,boxG(0.4,0.52,0.05),iron,0,-1.3,0);
+  else if(o.tool==='pa')part(tool,boxG(0.22,0.30,0.025),iron,0,-1.22,0);
   else part(tool,boxG(0.07,0.38,0.32),iron,0,-1.2,0.13,0.5);
   g.position.set(x,groundH(x,z),z);scene.add(g);
   const v={k:{g,armL,armR,legL,legR,torso,head,hips,waist,neck,cape:null,
@@ -3387,9 +3430,9 @@ function makeVillager(x,z,o={}){
       kneeL:legLJ.knee,kneeR:legRJ.knee,ankleL:legLJ.ankle,ankleR:legRJ.ankle}},g,pos:new THREE.Vector3(x,0,z),
     home:new THREE.Vector3(x,0,z),yaw:Math.random()*6.3,hp:o.hp??48,maxHp:o.hp??48,
     dead:false,hurtT:0,atkT:0,cool:0,walkPh:Math.random()*6,state:'stare',
-    name:o.name||'Aldeão',named:!!o.named,tool:o.tool||'enxada',dmg:o.dmg??9,
+    spec:{...o,seed},name:o.name||'Aldeão',named:!!o.named,tool:o.tool||'enxada',dmg:o.dmg??9,
     souls:35,zone:'vila',isVillager:true,lineIdx:0,talk:o.talk||null,hitDone:false};
-  villagers.push(v);return v;
+  v.k.tool=tool;villagers.push(v);return v;
 }
 const benzedeira=makeVillager(-4.5,-30,{name:'A Benzedeira',named:true,hood:true,dress:true,cloth:0x3c3428,tool:'pa',dmg:9});
 const sineiro=makeVillager(4.5,-33.5,{name:'O Sineiro',named:true,cloth:0x2e2a24,tool:'martelo',dmg:13});
@@ -3425,7 +3468,7 @@ function talkVillager(v){
     document.getElementById('questTxt').textContent=questText();return;}
   if(v===benzedeira){
     if(quests.herb===0){quests.herb=1;
-      showDialogue(v.name,'Tu não és o primeiro que acorda na fogueira. Os outros tentaram sair. Traz erva amarga da plantação — e não mastiga.');}
+      showDialogue(v.name,'Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Traz erva amarga da plantação — e não mastiga.');}
     else if(quests.herb===1&&quests.qherb){quests.herb=2;quests.qherb=false;player.trust+=2;
       player.bandage+=2;player.pain=Math.max(0,player.pain-45);player.bleed=0;
       showDialogue(v.name,'Isso. Rezo baixo pra eles não ouvirem. Toma pano e erva.');flashPrompt('+2 curativos · dor aliviada');}
@@ -3547,6 +3590,10 @@ function terrainAt(zone,x,z){
   if(zone==='catedral')return{name:'pedra da catedral',speed:1,stam:1,noise:1.25,shelter:true};
   if(zone==='cripta')return{name:'pedra da cripta',speed:0.97,stam:1.05,noise:1.2,shelter:true,cold:0.35};
   if(zone==='mina')return{name:'terra da mina',speed:0.94,stam:1.12,noise:1.05,shelter:true,cold:0.3};
+  if(x<-30&&z>108&&z<172){if(noPier(x,z))return{name:'tábuas do píer',speed:.96,stam:1,noise:1.35,wood:true};
+    const lf=LAGOA.y-groundH(x,z);if(lf>.12&&lagoaRaio(x,z)<LAGOA.r+1){
+      if(lf<.95)return{name:'água rasa',speed:.62,stam:1.3,noise:1.1,wet:1,vadeia:true};
+      return{name:'água funda',speed:.62,stam:1,noise:.6,water:true,deep:false,lagoa:true,wet:1};}}
   const pd=Math.hypot(x-POND.x,z-POND.z);
   if(pd<POND.r&&Math.abs(z-POND.z)<1.25)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};
   if(pd<POND.r)return{name:pd<7.5?'água funda':'água rasa',speed:0.55,stam:1.7,noise:0.8,water:true,deep:pd<7.5,wet:1};
@@ -3671,6 +3718,7 @@ function updateWeather(dt){
   if(weather.thunderT>0){weather.thunderT-=dt;
     if(weather.thunderT<=0){noiseBurst(1.4,90,0.5);camShake=Math.max(camShake,0.22);
       if(player.zone==='vila')flashPrompt('Trovão sobre o vale.');}}
+  if(window.__v8&&window.__v8.abertura&&window.__v8.abertura.f&&window.__v8.abertura.f!=='fim')eventTimer=Math.max(eventTimer,25);
   eventTimer-=dt;
   if(eventTimer<=0&&started){
     eventTimer=70+Math.random()*80;
@@ -3747,7 +3795,7 @@ function updateSurvival(dt){
   player.thirst=Math.max(0,player.thirst-dt*0.11*effort);
   // frio
   const fireMul=1-weather.cur.rainAmt*0.55-weather.cur.storm*0.2; // chuva apaga fogueira exposta
-  const nearFire=player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<5.5*Math.max(0.35,fireMul);
+  const nearFire=player.zone==='vila'&&(player.pos.distanceTo(bonfire.position)<5.5*Math.max(0.35,fireMul)||!!(window.__v8&&window.__v8.pertoFogo&&window.__v8.pertoFogo()));
   const forgeWarm=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<4;
   let coldRate=0;
   if(nearFire||forgeWarm)coldRate=-7;
@@ -3756,7 +3804,7 @@ function updateSurvival(dt){
   if(terr.mountain)coldRate+=2.6;                 // frio extremo de altitude
   if(player.blessing>0)coldRate-=1.6;             // bênção de Stonerange
   if(player.wet>0&&!terr.shelter)coldRate*=1.9;               // molhado + vento
-  coldRate-=ARMORS[player.armor].warm*0.55;
+  coldRate-=(ARMORS[player.armor].warm+(window.__v8&&window.__v8.bon?Math.min(1.4,window.__v8.bon('warm')):0))*0.55;
   if(player.torchOn)coldRate-=0.85;
   if(player.zone==='vila'&&!terr.shelter)coldRate+=dayCycle.cold; // madrugada gela, meio-dia alivia
   player.cold=THREE.MathUtils.clamp(player.cold+coldRate*dt*0.55,0,100);
@@ -3794,7 +3842,7 @@ function updateSurvival(dt){
   // nadar / afogar
   player.swimming=!!terr.water;
   if(player.swimming){
-    player.st=Math.max(0,player.st-dt*(terr.deep?7.5:4));
+    player.st=Math.max(terr.lagoa?12:0,player.st-dt*(terr.deep?7.5:4));
     if(player.st<=0&&terr.deep){player.hp-=dt*6;warnOnce('afoga','Afogando. Saia da água.');
       if(player.hp<=0){die();return;}}
   }else survWarn.afoga=false;
@@ -3949,7 +3997,7 @@ function updateBosses(dt){
   if(!shown)document.getElementById('bossBar').style.opacity=0;
 }
 /* ---- moradores: encaram, fogem, atacam — e vivem pela hora ---- */
-const VILLAGE_HOUSES=[[-15,-13],[15,-15],[-21,3],[21,4],[-13,17],[14,18],
+const VILLAGE_HOUSES=[...CASAS_NOVAS.map(c=>[c[1],c[2]]),[-15,-13],[15,-15],[-21,3],[21,4],[-13,17],[14,18],
   [-27,-22],[28,-26],[0,30]];
 function villagerSchedule(v){
   const h=dayCycle.hour;
@@ -3978,7 +4026,7 @@ function updateVillagers(dt){
     v.hurtT=Math.max(0,v.hurtT-dt);v.cool-=dt;
     const toP=player.pos.clone().sub(v.pos);const dist=toP.length();
     let speed=0;
-    const hostile=!v.named&&v.state==='hostile';   // só reage se provocado
+    const hostile=(!v.named||v.p)&&v.state==='hostile';   // só reage se provocado
     if(started&&player.zone==='vila'&&!player.dead){
       if(v.atkT>0){
         v.atkT-=dt;v.k.armR.rotation.x=-2.4*Math.sin((1-v.atkT/0.7)*Math.PI);
@@ -3993,33 +4041,25 @@ function updateVillagers(dt){
         // foge de estranho (de noite, congela junto à porta)
         v.yaw=Math.atan2(-toP.x,-toP.z);speed=2.5;
       }else{
-        const sched=villagerSchedule(v);
-        v.schedMode=sched?sched.mode:'posto';
-        const dx=(sched?sched.x:v.home.x)-v.pos.x,
-              dz=(sched?sched.z:v.home.z)-v.pos.z;
-        const sd=Math.hypot(dx,dz);
-        if(sd>1.6&&dist>3.4){v.yaw=Math.atan2(dx,dz);
-          speed=v.schedMode==='recolhido'?1.55:1.15;}
-        else if(dist<10)v.yaw=Math.atan2(toP.x,toP.z); // encara em silêncio
-        else v.yaw+=Math.sin(t*0.35+v.home.x)*dt*0.4;
+        speed=window.__v8.guia(v,dt,dist); // caminho, tarefa e olhar: 77-rotina.js
       }
     }
     if(speed>0&&v.atkT<=0){
       const terr=terrainAt('vila',v.pos.x,v.pos.z);
       v.pos.x+=Math.sin(v.yaw)*speed*terr.speed*dt;
       v.pos.z+=Math.cos(v.yaw)*speed*terr.speed*dt;
-      v.walkPh+=dt*speed*2.8;collide(v.pos,0.5,'vila');
+      v.walkPh+=dt*speed*2.8;collide(v.pos,0.36,'vila');
     }
     v.g.position.set(v.pos.x,groundH(v.pos.x,v.pos.z)+
       (speed<0.1?Math.sin(t*1.7+v.home.x)*0.015:0),v.pos.z);
     v.g.rotation.y=lerpAngle(v.g.rotation.y,v.yaw,Math.min(1,dt*7));
     animateRig(v.k,v.walkPh,speed,v.atkT>0?v.atkT/0.7*0.46:0,0,v.hurtT,dt);
     if(v.atkT<=0&&speed<=0.1){
-      if(v.isDwarf&&dist>=6&&dayCycle.daylight>0.2){ // martelando na forja (de dia)
+      if(v.isDwarf&&!(v.olhaT>0)&&v.schedMode==='forja'&&dayCycle.daylight>0.2){ // martelando na forja (de dia)
         const wk=Math.sin(t*5.2+v.home.x*3);
         v.k.armR.rotation.x=-1.5+Math.max(wk,0)*1.7;v.k.armL.rotation.x=-0.5;
         v.k.torso.rotation.x=0.16+Math.max(wk,0)*0.14;}
-      else if(!v.named&&dist>=10&&v.schedMode==='trabalho'){
+      else if((!v.named||v.p)&&!(v.olhaT>0)&&v.schedMode==='trabalho'){
         const wk=Math.sin(t*2.1+v.home.x*3);
         v.k.armR.rotation.x=-0.7+wk*0.85;v.k.armL.rotation.x=-0.4+wk*0.4;
         v.k.torso.rotation.x=0.2+Math.max(wk,0)*0.16;}
@@ -4232,9 +4272,7 @@ const CC0_TEX={"stone": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
  for(const m of[plaster,...plasterVars]){m.map=plasterMap;m.bumpMap=plasterMap;m.needsUpdate=true;}
  window.__cc0={mud:load('mud',6),snow:load('snow',6),cloth:load('cloth',1.4),leather:load('leather',1.4)};
 }
-  road([[0,7],[0,-32]]);road([[0,2],[-14,-11]]);road([[0,2],[14,-13]]);
-  road([[0,30],[-6,58],[-30,74]]);road([[21,4],[46,-2],[68,-14]]);
-  road([[-31,18],[-52,26],[-70,14]]);road([[28,-26],[52,-44],[64,-62]]);
+  for(const r of RUAS)road(r.pts.filter((p,i)=>i%6===0||i===r.pts.length-1));
   g.setLineDash([]);
   g.strokeStyle='rgba(34,42,30,.85)';g.lineWidth=1.6;
   const groveDraw=(gx,gz,r,n)=>{for(let i=0;i<n;i++){const a=rnd()*6.28,d=Math.sqrt(rnd())*r;
@@ -4278,13 +4316,13 @@ const CC0_TEX={"stone": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
   // borda da zona segura: anel de sinos
   if(typeof SAFE_R!=='undefined'){
     g.strokeStyle='rgba(122,106,85,.95)';g.lineWidth=2.6;g.setLineDash([10,6]);
-    g.beginPath();g.arc(X(SAFE_C.x),Y(SAFE_C.z),SAFE_R*sc,0,7);g.stroke();g.setLineDash([]);
+    g.beginPath();ANEL.forEach(([x,z],i)=>i?g.lineTo(X(x),Y(z)):g.moveTo(X(x),Y(z)));g.closePath();g.stroke();g.setLineDash([]);
     g.fillStyle=ink;
-    for(let i=0;i<24;i++){const a=i/24*6.283;
-      const x=X(SAFE_C.x+Math.cos(a)*SAFE_R),y=Y(SAFE_C.z+Math.sin(a)*SAFE_R);
+    for(const q of ANEL){
+      const x=X(q[0]),y=Y(q[1]);
       g.beginPath();g.arc(x,y,2.6,0,7);g.fill();}
     g.font='italic 600 19px Georgia,serif';g.textAlign='center';
-    g.fillText('a vila — dentro dos sinos, seguro',X(0),Y(SAFE_C.z+SAFE_R)+26);}
+    g.fillText('a vila — dentro dos sinos, seguro',X(0),Y(62)+26);}
   g.strokeStyle='rgba(40,36,34,.9)';g.lineWidth=3;g.setLineDash([3,9]);
   g.beginPath();g.arc(cx,cy,178*sc,0,7);g.stroke();g.setLineDash([]);
   g.fillStyle='rgba(24,22,24,.92)';
@@ -4514,7 +4552,7 @@ function moveDir(){
 }
 function collide(pos,r,zone='vila'){
   if(zone==='vila'){
-    for(const o of obstacles){const dx=pos.x-o.x,dz=pos.z-o.z,d=Math.hypot(dx,dz),min=o.r+r;
+    for(const o of obstacles){if(o.casa)continue;const dx=pos.x-o.x,dz=pos.z-o.z,d=Math.hypot(dx,dz),min=o.r+r;
       if(d<min&&d>0.001){pos.x=o.x+dx/d*min;pos.z=o.z+dz/d*min;}}
     const d=Math.hypot(pos.x,pos.z);if(d>192){pos.x*=192/d;pos.z*=192/d;}
   }else{
@@ -4698,7 +4736,7 @@ function beginGame(continuing){
   }else{
     showLocation('vila');
     setTimeout(()=>{if(started&&!player.dead)
-      showDialogue('A Benzedeira','Tu não és o primeiro que acorda na fogueira. Os outros tentaram sair.');},900);
+      showDialogue('A Benzedeira','Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair.');},900);
     setTimeout(()=>{if(started&&!player.dead)
       flashPrompt('Dentro dos sinos, seguro. Fora, a névoa.');},5600);
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
@@ -4729,24 +4767,25 @@ function die(){
     const names={bandage:'curativo',food:'comida',herb:'erva'};
     dropLoot(dzone,dx,dz,names[kind]+' perdido na morte',()=>{
       player[kind]++;flashPrompt('Recuperou: '+names[kind]+'.');},0xe8e2d2,900);
-    if(sub)sub.textContent='você derrubou um '+names[kind]+' onde caiu — volte para recuperar';
+    if(sub)sub.textContent='Ficou '+({bandage:'um curativo',food:'comida',herb:'erva'})[kind]+' onde você caiu. Dá para voltar e buscar.';
   }else{
     durability[player.weapon]=Math.max(0,(durability[player.weapon]??weaponMaxDur(player.weapon))-35);
     armorDur[player.armor]=Math.max(0,(armorDur[player.armor]??armorMaxDur(player.armor))-35);
-    if(sub)sub.textContent='sem consumível, sua arma e armadura deterioraram — repare na fogueira';
+    if(sub)sub.textContent='Sua arma e sua roupa voltaram mais gastas. A fogueira conserta.';
   }
   lockTarget=null;lockRing.visible=false;
-  setTimeout(()=>{d.classList.add('hidden');
+  const volta=()=>{d.classList.add('hidden');
     player.zone='vila';player.pos.set(respawnPoint.x,0,respawnPoint.z);
     player.yaw=respawnPoint.yaw;camYaw=respawnPoint.yaw;
     player.hp=player.maxHp;player.st=player.maxSt;player.dead=false;
     player.pain=25;player.bleed=0;player.wet=0;player.cold=Math.min(player.cold,40);
-    spawnEnemies();spawnZoneEnemies();saveGame();},2600);
+    spawnEnemies();spawnZoneEnemies();saveGame();};
+  if(window.__v8&&window.__v8.morte)window.__v8.morte(volta);else setTimeout(volta,2600);
 }
 
 /* ---------- save local (localStorage) + qualidade adaptativa ---------- */
 const SAVE_KEY='barathrum-save-v1';
-const SAVE_DISABLED=new URLSearchParams(location.search).has('shot'); // screenshots de dev não tocam no save
+const SAVE_DISABLED=new URLSearchParams(location.search).has('shot')||location.search.includes('cena='); // screenshots de dev não tocam no save
 const svNum=(v,d,min,max)=>{v=Number(v);return Number.isFinite(v)?Math.min(max,Math.max(min,v)):d;};
 const svInt=(v,d,min,max)=>Math.round(svNum(v,d,min,max));
 const svArr=v=>Array.isArray(v)?v:[];
@@ -4837,7 +4876,7 @@ function applySave(d){
     dragonState.furious=!!d.dragon.furious;
     dragonState.paidUntil=t+svNum(d.dragon.paidLeft,0,0,3600);}
   player.zone=p.zone;
-  player.pos.set(svNum(p.x,0,-600,600),0,svNum(p.z,7,-600,600));
+  player.pos.set(svNum(p.x,0,-1600,1600),0,svNum(p.z,7,-600,2700));
   player.vel.set(0,0,0);
   player.yaw=svNum(p.yaw,Math.PI,-7,7);
   camYaw=svNum(p.camYaw,player.yaw,-7,7);
@@ -5178,7 +5217,7 @@ function updateTargetHud(aimed){
   el.classList.add('on');
   document.getElementById('targetName').textContent=e.name;
   document.getElementById('targetState').textContent=
-    healthState(e)+' · CA '+enemyAC(e)+(e.epithet?' · '+e.epithet:'');
+    healthState(e);
   document.getElementById('targetHp').style.transform=
     'scaleX('+Math.max(0,e.hp/e.maxHp)+')';
 }
@@ -5473,7 +5512,7 @@ function openBonfire(){
   document.getElementById('bfTitle').textContent=bfSpot.name;
   document.getElementById('bfSub').textContent=
     'Almas '+player.souls+' · vida '+Math.ceil(player.hp)+'/'+player.maxHp+
-    ' · o fogo lembra de você.';
+    ' · o fogo lembra de você';
   const list=document.getElementById('bfList');
   const btn=(ic,title,desc,cost,fn)=>'<button class="bfBtn" data-bf="'+title+'"><span class="ic">'+ic+
     '</span><span><b>'+title+'</b><small>'+desc+'</small></span>'+
@@ -5490,7 +5529,7 @@ function openBonfire(){
     'Melhorar':()=>{
       list.innerHTML=
         btn('♥','Vida maior','+12 de vida máxima. Nível '+player.upg.hp,upgCost('hp')+' almas',0)+
-        btn('≋','Fôlego maior','+12 de stamina máxima. Nível '+player.upg.st,upgCost('st')+' almas',0)+
+        btn('≋','Fôlego maior','+12 de fôlego máximo. Nível '+player.upg.st,upgCost('st')+' almas',0)+
         btn('†','Dano maior','Braço mais pesado. Nível '+player.upg.dmg,upgCost('dmg')+' almas',0)+
         btn('↩','Voltar','','',0);
       const sub={'Vida maior':()=>buyUpgrade('hp'),'Fôlego maior':()=>buyUpgrade('st'),
@@ -5665,8 +5704,8 @@ function advanceDay(dt){
     dayCycle.lastHourInt=hourInt;
     if(typeof started!=='undefined'&&started&&typeof player!=='undefined'){
       if([6,12,18,0].includes(hourInt)){
-        bellTone(hourInt===0?65:82,3.4,player.zone==='vila'?0.2:0.07);
-        if(player.zone==='vila')flashPrompt(
+        const sino8=window.__v8&&__v8.horaDoSino?__v8.horaDoSino(hourInt):0;if(!sino8)bellTone(hourInt===0?65:82,3.4,player.zone==='vila'?0.2:0.07);
+        if(player.zone==='vila'&&sino8!==2)flashPrompt(
           hourInt===6?'O sino do amanhecer. A vila acorda desconfiada.':
           hourInt===12?'O sino do meio-dia. Nem a névoa dorme.':
           hourInt===18?'O sino do entardecer. Velas nas janelas, já.':
@@ -5772,7 +5811,7 @@ const updateDayCycle=updateSky;
 const lifeKids=[],lifeAnimals=[];
 function smallVillager(x,z,cloth){
   const v=makeVillager(x,z,{name:'Criança da vila',cloth});
-  v.g.scale.setScalar(0.62);v.isKid=true;
+  v.g.scale.setScalar(0.84);v.isKid=true;
   v.wp=[[x,z],[x+9,z+4],[x+3,z+11],[x-7,z+6]];v.wpi=0;v.hideT=0;
   lifeKids.push(v);return v;
 }
@@ -5809,18 +5848,7 @@ function makeAnimal(kind,x,z){
 for(let i=0;i<6;i++)makeAnimal('galinha',-6+i*2.4,20+(i%3)*2);
 makeAnimal('cachorro',5,3);makeAnimal('gato',-3.4,-27);
 { // mercado simples junto ao poço + dupla conversando
-  const mx=14.5,mz=13,my=groundH(mx,mz);
-  for(const [px,pz] of [[-1.7,-1],[1.7,-1],[-1.7,1],[1.7,1]])
-    box(0.18,2.5,0.18,mx+px,mz+pz,0,woodD,my);
-  const canopy=new THREE.Mesh(new THREE.BoxGeometry(4.3,0.14,3.0),
-    new THREE.MeshStandardMaterial({color:0x5c2c30,map:texCloth,roughness:1}));
-  canopy.position.set(mx,my+2.75,mz);canopy.rotation.x=0.16;canopy.castShadow=true;scene.add(canopy);
-  box(3.6,0.9,1.6,mx,mz,0,wood,my);
-  for(let i=0;i<9;i++){
-    const good=new THREE.Mesh(new THREE.SphereGeometry(0.17,7,6),
-      new THREE.MeshStandardMaterial({color:[0x8a6a34,0x6a7a3c,0x9a4a34][i%3],roughness:0.9}));
-    good.position.set(mx-1.4+(i%5)*0.68,my+1.55,mz-0.4+Math.floor(i/5)*0.8);scene.add(good);}
-  obstacles.push({x:mx,z:mz,r:2.4});
+  const mx=9.7,mz=20.2; // atrás da banca do pão (src/v8/89-vila.js)
   const seller=makeVillager(mx,mz-2.1,{name:'A Feirante',cloth:0x5c4038,tool:'pa'});
   seller.home.set(mx,mz-2.1,0);
   const a1=makeVillager(3.5,11,{name:'Aldeã',cloth:0x4c4438});
@@ -5842,30 +5870,30 @@ function updateVillageLife(dt){
   const candleDim=indoor?1:Math.max(0.12,(0.18+dayCycle.darkness*0.95)*
     Math.max(0.25,1-weather.cur.wind*0.3-weather.cur.rainAmt*0.45)*
     (0.85+Math.sin(t*23)*0.15*weather.cur.wind));
-  candleMat.color.setHex(night||indoor?0xffd98a:0xffc37a).multiplyScalar(candleDim);
+  candleMat.color.setHex(indoor?0xffd98a:night?0xc8812f:0xc98a42).multiplyScalar(candleDim);
   for(const v of villagers){
     if(v.isKid||v.dead)continue;
-    if(v.chatWith&&!night){
+    if(v.chatWith&&!night&&!v.dentro&&v.parado&&v.chatWith.parado&&v.pos.distanceTo(v.chatWith.pos)<4){
       const d=player.pos.distanceTo(v.pos);
       v.yaw=lerpAngle(v.yaw,Math.atan2(v.chatWith.pos.x-v.pos.x,v.chatWith.pos.z-v.pos.z),Math.min(1,dt*3));
       if(d<6&&chatTimer<=0){chatTimer=26+Math.random()*20;
         showDialogue(v.name,['O sino tocou e ninguém saiu. Bom sinal.',
           'A benzedeira disse pra não olhar a névoa. Eu olho. Não conta.',
-          'O estranho da fogueira ainda tá vivo. Milagre ou aviso?',
+          'O que veio da lagoa ainda tá vivo. Milagre ou aviso?',
           'Vela acesa, porta fechada. É o que temos.'][Math.floor(Math.random()*4)]);}
     }
   }
   chatTimer-=dt;
   for(const k of lifeKids){
-    if(k.dead)continue;
+    if(k.dead||k.guiado)continue;
     const dist=player.pos.distanceTo(k.pos);
     if(dist<(weather.cur.clear>0.6?4.2:6.5)&&player.trust<3){ // céu limpo: menos medo
       const hx=k.home.x+(k.home.x>0?3.4:-3.4),hz=k.home.z-2;
       k.yaw=Math.atan2(hx-k.pos.x,hz-k.pos.z);
       k.pos.x+=Math.sin(k.yaw)*3.6*dt;k.pos.z+=Math.cos(k.yaw)*3.6*dt;
-      k.g.scale.setScalar(0.55);
+      k.g.scale.setScalar(0.80);
     }else{
-      k.g.scale.setScalar(0.62);
+      k.g.scale.setScalar(0.84);
       // de noite, criança recolhe para perto de casa; de dia, brinca
       const [tx,tz]=night?[k.home.x,k.home.z]:k.wp[k.wpi];
       if(!night&&Math.hypot(tx-k.pos.x,tz-k.pos.z)<1.2)k.wpi=(k.wpi+1)%k.wp.length;
@@ -6045,7 +6073,7 @@ const NARR_LINES=[
    cam:[10,7,-24],look:[0,6,-52]},
   {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento contando ouro na montanha.',
    cam:[-52,9,44],look:[-104,14,-60]},
-  {txt:'Você não é da vila. Você acordou junto à fogueira, com uma espada velha, fome na barriga e nenhuma memória de ter chegado.',
+  {txt:'Você não é da vila. Você acordou no fundo da lagoa, com ferro nos pulsos, água no peito e nenhuma memória de ter chegado.',
    cam:[4.5,3.2,10.5],look:[0,1.7,6]},
   {txt:'Barathrum, os antigos chamavam o abismo onde se jogavam os condenados. O abismo não é lá fora. O abismo é aqui dentro — e ele está esperando você tentar sair.',
    cam:[0,9,26],look:[0,3,-30]},
@@ -6349,8 +6377,9 @@ function updateResidents(dt){
   for(const v of residents){
     const fy=floorYAt(v.zone,v.pos.x,v.pos.z);
     v.g.position.set(v.pos.x,fy+Math.sin(t*1.6+v.home.x)*0.015,v.pos.z);
-    if(player.zone===v.zone){
-      const want=Math.atan2(player.pos.x-v.pos.x,player.pos.z-v.pos.z);
+    if(player.zone===v.zone){ // levanta os olhos quando alguém chega; depois volta ao que fazia
+      const b=v.yaw0===undefined?(v.yaw0=v.yaw):v.yaw0;
+      const want=window.__v8.repara(v,dt)?Math.atan2(player.pos.x-v.pos.x,player.pos.z-v.pos.z):b;
       v.yaw=lerpAngle(v.yaw,want,Math.min(1,dt*3));
     }
     v.g.rotation.y=v.yaw;
@@ -6366,7 +6395,7 @@ const clock=new THREE.Clock();let t=0;
 function frame(){
   requestAnimationFrame(frame);
   updateAdaptiveQuality(performance.now());
-  let dt=Math.min(clock.getDelta(),0.05);
+  let dt=Math.min(clock.getDelta(),0.05);if(window.__v8&&window.__v8.pausa)dt=0;
   if(hitStopT>0){hitStopT-=dt;dt*=0.12;}
   t+=dt;parryT=Math.max(0,parryT-dt);camShake=Math.max(0,camShake-dt*1.6);
   updateLoot(dt);updateBursts(dt);
@@ -6376,15 +6405,6 @@ function frame(){
     if(player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<26)
       noiseBurst(0.09,3200,0.14);}
   /* fire + ash */
-  const fireMul=Math.max(0.3,1-weather.cur.rainAmt*0.6-weather.cur.wind*0.05);
-  fireLight.intensity=(24+Math.sin(t*11)*3.5+Math.sin(t*23.7)*2.5)*fireMul;
-  flame.scale.set((1+Math.sin(t*13)*0.13)*fireMul,(1+Math.sin(t*17)*0.2)*fireMul,fireMul);
-  flame.rotation.z=weather.cur.wind*0.22; // vento deita e espalha a chama
-  flameIn.scale.copy(flame.scale);flame.rotation.y=t*2.2;
-  const ep=emberGeo.attributes.position;
-  for(let i=0;i<emN;i++){let y=ep.getY(i)+dt*(0.7+((i*37)%10)/14);if(y>3.6)y=0;ep.setY(i,y);
-    ep.setX(i,ep.getX(i)+Math.sin(t*2+i)*dt*0.12);}
-  ep.needsUpdate=true;
   const ap=ashGeo.attributes.position;
   for(let i=0;i<ashN;i++){let y=ap.getY(i)-dt*0.55;if(y<0)y=26;ap.setY(i,y);
     ap.setX(i,ap.getX(i)+dt*0.7);if(ap.getX(i)>190)ap.setX(i,-190);}
@@ -6462,7 +6482,7 @@ function frame(){
               flashPrompt('Postura quebrada — finalize!');bellTone(196,1.1,0.3);}
             spawnDmgNum(e,Math.max(1,dmg-enemyArmorFlat(e)),rolled.crit||backstab||player.atkHeavy,backstab,rolled.label);
             if(riposte){riposte=false;flashPrompt('Riposte!');}
-            if(e.isVillager&&!e.named&&e.state!=='hostile')e.state='hostile';
+            if(e.isVillager&&(!e.named||e.p)&&e.state!=='hostile')e.state='hostile';
             damageEnemy(e,dmg,0.9*(w.poise||1));
             if(w.burn)e.hurtT=0.6;
             if(w.poise&&!e.boss&&!e.dead)e.cool=Math.max(e.cool,1.1);
@@ -6481,8 +6501,11 @@ function frame(){
     player.hurtT=Math.max(0,player.hurtT-dt);
   }
   {const fy=floorYAt(player.zone,player.pos.x,player.pos.z);
-   const swimY=player.swimming?groundH(POND.x,POND.z)-0.28:fy;
-   P.g.position.set(player.pos.x,swimY+(player.rollT>0?0.25:0)+
+   const nd=P.nado=(P.nado||0)+((player.swimming?1:0)-(P.nado||0))*Math.min(1,dt*3.5),
+     nv=P.nadoV=(P.nadoV||0)+(Math.min(1,Math.hypot(player.vel.x,player.vel.z)/.9)-(P.nadoV||0))*Math.min(1,dt*2.5),
+     lag=player.pos.x<-25&&player.pos.z>100,
+     swimY=player.zone!=='vila'?fy:lag?Math.max(fy,LAGOA.y-1.62+nv*.50):nd>.01?fy+(groundH(POND.x,POND.z)-0.28-fy)*nd:fy;
+   P.g.position.set(player.pos.x,swimY+((window.__v8&&window.__v8.pulo)||0)+(player.rollT>0?0.25:0)+
      (player.swimming?Math.sin(t*2.4)*0.07:0),player.pos.z);}
   P.g.rotation.y=player.yaw;
   animatePlayerRig(dt);
@@ -6490,7 +6513,7 @@ function frame(){
     const sp2=player.walkPh*1.6;
     P.armL.rotation.x=Math.sin(sp2)*2.4-0.6;P.armR.rotation.x=Math.sin(sp2+Math.PI)*2.4-0.6;
     P.legL.rotation.x=Math.sin(sp2*2)*0.55;P.legR.rotation.x=-Math.sin(sp2*2)*0.55;
-    P.g.rotation.x=0.55;P.torso.rotation.x=0.1;}
+    P.g.rotation.x=.12+.85*(P.nadoV||0);P.torso.rotation.x=0.1;}
   if(player.healT>0){const hp2=1-player.healT/player.healDur;
     P.armL.rotation.x=-2.35*Math.sin(Math.min(hp2*1.15,1)*Math.PI*0.62);
     P.torso.rotation.x=0.22*Math.sin(hp2*Math.PI);}
@@ -6498,9 +6521,12 @@ function frame(){
 
   /* enemies */
   for(const e of enemies){
-    if(e.dead){e.k.g.rotation.x=Math.max(-Math.PI/2,e.k.g.rotation.x-dt*4);
+    if(e.dead){if(e.brain)continue;
+      e.k.g.rotation.x=Math.max(-Math.PI/2,e.k.g.rotation.x-dt*4);
       e.k.g.position.y-=dt*0.12;continue;}
     if(e.zone!==player.zone){e.k.g.position.set(e.pos.x,floorYAt(e.zone,e.pos.x,e.pos.z),e.pos.z);continue;}
+    if(e.brain){if(e.state==='retreat'&&V8.vaiEmbora(e))continue;
+      e.cool-=0;e.brain(e,dt);continue;}
     const toP=player.pos.clone().sub(e.pos);const dist=toP.length();
     let speed=0;
     e.cool-=dt;e.hurtT=Math.max(0,e.hurtT-dt);
@@ -6581,7 +6607,7 @@ function frame(){
     const nightMul=1+dayCycle.danger*0.28; // à noite eles percebem e caçam melhor
     const fogMul=player.zone==='vila'?Math.max(0.45,1.25-weather.cur.fog*26+weather.cur.clear*0.25):1;
     if(started&&!player.dead&&e.state!=='chase'){
-      if(dist<(e.aggro||11)*hideMul*darkMul*fogMul*nightMul){
+      if(dist<(e.aggro||11)*hideMul*darkMul*fogMul*nightMul*(window.__v8&&window.__v8.denuncia?window.__v8.denuncia(e):1)){
         e.alert=(e.alert||0)+dt*(dist<4?2.2:1.1)*nightMul; // demora a perceber
         if(e.alert>(e.boss?0.35:0.95))e.state='chase';
       }else e.alert=Math.max(0,(e.alert||0)-dt*0.7);
@@ -6746,9 +6772,9 @@ function frame(){
   if(promptTimer>0){promptTimer-=dt;if(promptTimer<=0)promptEl.style.opacity=0;}
   else if(started&&!player.dead){
     const it=nearestInteract();
-    if(it){promptEl.textContent='E — '+it.label;promptEl.style.opacity=1;}
+    if(it){const h8='<kbd>'+V8.tecla('interagir')+'</kbd><span>'+it.label+'</span>';if(promptEl._h!==h8||!promptEl.firstElementChild){promptEl._h=h8;promptEl.innerHTML=h8;}promptEl.style.opacity=1;}
     else if(player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<3.4){
-      promptEl.textContent='E — Descansar na fogueira';promptEl.style.opacity=1;}
+      promptEl.innerHTML='<kbd>'+V8.tecla('interagir')+'</kbd><span>Descansar na fogueira</span>';promptEl.style.opacity=1;}
     else promptEl.style.opacity=0;
   }else promptEl.style.opacity=0;
 
@@ -6766,12 +6792,12 @@ frame();
 /* ---- SPECIAL (Fallout) + perícias derivadas + nível ---- */
 const SPECIAL_DEFS=[
   ['S','Força','dano corpo a corpo, carga'],
-  ['P','Percepção','tiro, perceber perigo e loot'],
+  ['P','Percepção','tiro, perigo e achados'],
   ['E','Resistência','frio, fome, sede e cansaço'],
   ['C','Carisma','preços, confiança, diálogo'],
-  ['I','Inteligência','experiência, reparo, lore'],
+  ['I','Inteligência','experiência, reparo, saber'],
   ['A','Agilidade','defesa, rolamento, furtividade'],
-  ['L','Sorte','loot, crítico, achados']];
+  ['L','Sorte','crítico e achados']];
 player.special={S:5,P:5,E:5,C:5,I:5,A:5,L:5};
 player.level=1;player.xp=0;player.attrPoints=5;player.fatigue=12;
 const spMod=k=>(player.special[k]||5)-5;
@@ -6919,7 +6945,7 @@ updateSurvival=function(dt){
   if(player.fatigue<45)survWarn.cansaco=false;
   // longe da vila, as condições apertam — preparo estende o alcance
   if(player.zone==='vila'){
-    const dist=Math.hypot(player.pos.x,player.pos.z);
+    const dist=V8.distVila(player.pos.x,player.pos.z);
     const far=Math.max(0,(dist-52)/90);            // 0 na vila, ~1.5 na borda
     if(far>0){
       const prep=(player.lit?0.35:0)+(ARMORS[player.armor].warm>0.3?0.2:0)
@@ -7014,7 +7040,7 @@ updateAmbient=function(dt){
   const near=(x,z,r)=>player.zone==='vila'?Math.max(0,1-Math.hypot(player.pos.x-x,player.pos.z-z)/r):0;
   const ac=audioCtx,now=ac.currentTime;
   const set=(g,v)=>g&&g.gain.setTargetAtTime(Math.min(0.16,v),now,0.9);
-  const market=near(16,15,26),tavernOut=near(31,24,24);
+  const market=near(5,9,26),tavernOut=near(31,24,24);
   const day=dayCycle.daylight>0.35&&weather.cur.storm<0.5;
   set(ambLayers.murmur,player.zone==='taverna'?0.085
     :indoor?0:Math.max(market*(day?0.07:0.02),tavernOut*0.05));
@@ -7038,7 +7064,7 @@ updateAmbient=function(dt){
 ZONES.taverna={name:'A Taverna do Sino Partido',sub:'calor, sopa e notícia',fy:-16,cx:1000,cz:-256};
 wallsByZone.taverna=[];
 PLACES.push(
-  {id:'praca',name:'a praça do mercado',x:16,z:15,r:24},
+  {id:'praca',name:'a praça do mercado',x:3,z:6,r:20},
   {id:'taverna',name:'a taverna',x:31,z:24,r:22},
   {id:'igreja',name:'a igreja',x:0,z:-40,r:24},
   {id:'cemiterio',name:'o cemitério do bosque',x:-56,z:30,r:26});
@@ -7046,7 +7072,7 @@ HOSTILE_ZONES.push({id:'cemiterio',name:'O Cemitério do Bosque',
   sub:'os mortos daqui tentaram sair',cx:-56,cz:30,r:24,active:false,pending:[],
   specs:[['condenado',-62,24],['condenado',-50,37],['tentacular',-58,40]]});
 { // praça do mercado: barracas em volta do poço, caixas, barris, varal de peixe seco
-  const stalls=[[11,19,0.4,0x5c2c30],[20,10,-0.7,0x44503c],[21,20,2.6,0x6a5138],[10,8,1.2,0x51403a]];
+  const stalls=[]; // as bancas de agora ficam em src/v8/89-vila.js
   for(const [mx,mz,ry,col] of stalls){
     const my=groundH(mx,mz),cos=Math.cos(ry),sin=Math.sin(ry);
     for(const [px,pz] of [[-1.7,-1],[1.7,-1],[-1.7,1],[1.7,1]])
@@ -7063,25 +7089,19 @@ HOSTILE_ZONES.push({id:'cemiterio',name:'O Cemitério do Bosque',
       scene.add(good);}
     obstacles.push({x:mx,z:mz,r:2.3});
   }
-  for(const [bx,bz] of [[13,22],[19,22.5],[23,15],[8,14]]){
+  for(const [bx,bz] of [[11.9,17.3],[-5.6,17.2]]){
     const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.32,0.92,10),wood);
     bar.position.set(bx,groundH(bx,bz)+0.46,bz);bar.castShadow=true;scene.add(bar);
     obstacles.push({x:bx,z:bz,r:0.55});}
-  addInteract('vila',16,15,4,'Ouvir a praça',()=>{
+  addInteract('vila',2.6,9.5,3,'Ouvir a praça',()=>{
     showDialogue('A praça do mercado',dayCycle.isNight
       ?'Barracas fechadas, pano molhado, ninguém. Só o sino e os cães.'
       :'Preço do pão, preço da vela, quem sumiu, quem voltou. A vila inteira passa por aqui.');
     gainXp(4);});
 }
 { // taverna: prédio grande a sudeste, placa do sino partido
-  house(31,24,-2.25,9.5,7,4.1);
+  house(31,24,-2.25,9.5,7,4.1,3);
   const sx=27.2,sz=20.6,sy=groundH(sx,sz);
-  box(0.18,3.1,0.18,sx,sz,0,woodD,sy);
-  const sign=new THREE.Mesh(new THREE.BoxGeometry(1.5,1.1,0.1),wood);
-  sign.position.set(sx+0.7,sy+2.5,sz);sign.rotation.y=-0.6;sign.castShadow=true;scene.add(sign);
-  const bell=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.34,0.5,9),
-    new THREE.MeshStandardMaterial({color:0x6e5c3a,metalness:0.7,roughness:0.55}));
-  bell.position.set(sx+0.7,sy+2.45,sz+0.12);scene.add(bell);
   candleCluster('vila',28.4,21.4,3);
   addInteract('vila',28.2,21.2,3.2,'Entrar — A Taverna do Sino Partido',()=>{
     teleport('taverna',1000-4.4,-256+3.4,Math.PI);});
@@ -7216,7 +7236,7 @@ function applyClass(id){
   const nav=document.getElementById('menuNav');
   const panel=document.createElement('div');
   panel.className='menuPanel';panel.id='classPanel';
-  panel.innerHTML='<h3>Quem acordou na fogueira?</h3>'+
+  panel.innerHTML='<h3>Quem o vale devolveu?</h3>'+
     Object.entries(CLASSES).map(([id,c])=>
       '<button class="menuBtn classBtn" data-class="'+id+'" style="margin-top:8px">'+
       c.name+'<small style="display:block;letter-spacing:.04em;text-transform:none;font-size:12px;opacity:.75">'+
@@ -7343,7 +7363,7 @@ function toggleMarket(force){
   document.getElementById('market').classList.toggle('open',marketOpen);
   if(marketOpen){driftMarket(1);renderMarket();}
 }
-addInteract('vila',16,15,4.5,'Quadro de preços — comerciar na praça',()=>toggleMarket(true));
+addInteract('vila',8.2,13.6,2.8,'Quadro de preços — comerciar na praça',()=>toggleMarket(true));
 
 /* ---- pesca, mineração, colheita ---- */
 let fishing=null;
@@ -7479,8 +7499,8 @@ addInteract('vila',25,-6,4,'Estoque dos anões ferreiros',()=>{
 
 /* ---- comerciante itinerante: evento global ---- */
 const merchant={active:false,untilDay:0,place:null,npc:null,nextDay:2,stock:[]};
-const MERCHANT_SPOTS=[['praça do mercado',16,15],['poço',9.5,11],['capela',5,-34],
-  ['lago sinistro',29,35],['Stonerange',88,26],['campos do sul',-20,52]];
+const MERCHANT_SPOTS=[['praça do mercado',12.4,12.4],['poço',9.5,11],['capela',5,-34],
+  ['lago sinistro',29,35],['Stonerange',88,26],['campos do sul',-20,50]];
 function spawnMerchantAt(place){spawnMerchant(MERCHANT_SPOTS.find(x=>x[0]===place));}
 function spawnMerchant(forced){
   const spot=forced||MERCHANT_SPOTS[Math.floor(Math.random()*MERCHANT_SPOTS.length)];
@@ -7522,7 +7542,7 @@ ZONES.cabana={name:'Sua Cabana',sub:'o único teto que é seu',fy:-16,cx:1070,cz
 wallsByZone.cabana=[];
 PLACES.push({id:'cabana',name:'sua cabana',x:-8,z:27,r:18});
 const chest={food:0,water:0,bandage:0,herb:0,arrows:0,bolts:0,stones:0,goods:{},weapons:[],armors:[]};
-{ house(-8,27,2.9,5.6,4.8,3.1);
+{ house(-8,27,2.9,5.6,4.8,3.1,3);
   addInteract('vila',-8,24.6,3.2,'Entrar — Sua Cabana',()=>{
     teleport('cabana',1070-2.4,-256+2.8,Math.PI);});
   const cx=1070,cz=-256,fy=-16,W=11,D=9;
@@ -7631,7 +7651,7 @@ for(const h of HOUSES_ENTER){
       addKarma(-4);
       const Z=ZONES[h.zone];teleport(h.zone,Z.cx-2.6,Z.cz+2.6,Math.PI);
       setTimeout(()=>{player.coins+=25+Math.floor(Math.random()*40);
-        player.food+=1;flashPrompt('Roubou moedas e comida da casa. A vila ainda não sabe.');},900);
+        player.food+=1;const q8=window.__v8&&__v8.rouba?__v8.rouba():'';flashPrompt('Levou moedas, comida'+(q8?' e '+q8.toLowerCase():'')+'. A vila ainda não sabe.');},900);
     }else{
       noiseBurst(0.35,700,0.4);bellTone(110,1.4,0.25);
       player.trust=Math.max(-10,player.trust-3);addKarma(-10,'Barulho! Vizinhos acordaram.');
@@ -7874,11 +7894,6 @@ damageEnemy=function(e,dmg,knock){
   _damageEnemy5(e,dmg,knock);
   if(wasAlive&&e.dead){
     if(e.animal){kills5.animal++;if(kills5[e.animal]!==undefined)kills5[e.animal]++;
-      const meat=e.animal==='coelho'?1:e.animal==='cervo'?3:2;
-      player.kit.carne+=meat;
-      if(e.animal!=='coelho'&&Math.random()<0.7)player.kit.pelo++;
-      flashPrompt(e.name+': +'+meat+' carne crua'+(player.kit.pelo?' · pelo na mochila':'')+
-        '. Asse antes de comer, ou a doença cobra.');
       gainXp(9);}
     else if(e.kind==='condenado')kills5.condenado++;
     else if(e.kind&&(e.kind.startsWith('tentacular')||e.kind==='agarrador'))kills5.tentacular++;
@@ -8218,8 +8233,12 @@ function makeCamp(){
     return flashPrompt('Seu acampamento já está aqui. E na fogueira dele.');
   if(player.goods.lenha<2)return flashPrompt('Acampamento pede 2 lenhas. Corte ou compre.');
   player.goods.lenha-=2;
+  ergueCamp(player.pos.x+Math.sin(player.yaw)*2.2,player.pos.z+Math.cos(player.yaw)*2.2);
+  flashPrompt('Acampamento montado: fogo, lona e um lugar pra cair. E descansa.');
+  gainXp(8);saveGame();
+}
+function ergueCamp(x,z){
   if(camp){scene.remove(camp.g);}
-  const x=player.pos.x+Math.sin(player.yaw)*2.2,z=player.pos.z+Math.cos(player.yaw)*2.2;
   const y=groundH(x,z),g=new THREE.Group();g.position.set(x,y,z);
   for(let i=0;i<5;i++){const log=new THREE.Mesh(cylG(0.09,0.11,1.1,6),bark);
     const a=i/5*Math.PI*2;log.position.set(Math.cos(a)*0.35,0.16,Math.sin(a)*0.35);
@@ -8246,8 +8265,6 @@ function makeCamp(){
       const e=enemies[enemies.length-1];e.state='chase';e.alert=2;
     }else flashPrompt('Dormiu sob a lona, fogo aceso. A névoa respeitou, desta vez.');
     saveGame();});
-  flashPrompt('Acampamento montado: fogo, lona e um lugar pra cair. E descansa.');
-  gainXp(8);saveGame();
 }
 addEventListener('keydown',e=>{
   if(!started||e.repeat)return;
@@ -8302,7 +8319,7 @@ function bossPhaseTick(){
     const frac=e.hp/e.maxHp,phase=frac<0.33?3:frac<0.66?2:1;
     if(phase>(e.phase5||1)){e.phase5=phase;
       if(phase===2){e.speed*=1.08;
-        flashPrompt(e.name+' muda o ritmo — fase 2.');}
+        flashPrompt(e.name+' respira fundo. O ritmo muda.');}
       if(phase===3){e.dmg=Math.round(e.dmg*1.15);e.speed*=1.1;
         flashPrompt(e.name+' entra em fúria — fase final!');
         bellTone(65,2.4,0.34);
@@ -8447,7 +8464,7 @@ const wrapAngle=a=>{while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;r
    '<li>Segure o clique com arco para tensionar; besta carrega devagar e fere fundo.</li>');
 }
 const COMPASS_POIS=[
- ['vila','⌂',0,4],['taverna','♨',31,24],['igreja','†',0,-40],['mercado','⚖',16,15],
+ ['vila','⌂',0,4],['taverna','♨',31,24],['igreja','†',0,-40],['mercado','⚖',8,14],
  ['cemiterio','✚',-56,30],['lago','≋',34,40],['cabana','⌂',-8,27],['fogueira','✦',0,0],
  ['ferreiro','⚒',25,-6],['catedral','♜',0,-52],['stonerange','◍',92,30],['castelo','♜',135,-100]];
 function compassTarget(){
@@ -9289,7 +9306,7 @@ updateAmbient=function(dt){
   set(realAudio.loops.rain,indoor?weather.cur.rainAmt*0.05:weather.cur.rainAmt*0.34);
   set(realAudio.loops.crickets,indoor||weather.cur.rainAmt>0.3?0:
     (dayCycle.isNight?0.2:dayCycle.phase==='entardecer'?0.08:0));
-  const crowd=player.zone==='taverna'?1:Math.max(near(16,15,26),near(31,24,24));
+  const crowd=player.zone==='taverna'?1:Math.max(near(5,9,26),near(31,24,24));
   set(realAudio.loops.murmur,crowd*(player.zone==='taverna'?0.34:
     dayCycle.daylight>0.3?0.24:0.05));
   const moving=Math.hypot(player.vel.x,player.vel.z);
@@ -9331,7 +9348,7 @@ NARR_LINES.splice(0,NARR_LINES.length,
   cam:[10,7,-24],look:[0,6,-52]},
  {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento, contando ouro e sinos fundidos na montanha.',
   cam:[-52,9,44],look:[-104,14,-60]},
- {txt:'Você não é da vila. Você acordou junto à fogueira, com uma espada velha, fome na barriga… e nenhuma memória de ter chegado.',
+ {txt:'Você não é da vila. Você acordou no fundo da lagoa, com ferro nos pulsos, água no peito… e nenhuma memória de ter chegado.',
   cam:[4.5,3.2,10.5],look:[0,1.7,6]},
  {txt:'Barathrum, os antigos chamavam o abismo onde se jogavam os condenados. O abismo não é lá fora. O abismo é aqui dentro. E ele está esperando você tentar sair.',
   cam:[0,9,26],look:[0,3,-30]});
@@ -9430,11 +9447,10 @@ function updateArea(dt){
         document.body.appendChild(at);}
       at.textContent=a.name.toUpperCase();at.style.opacity=1;
       clearTimeout(at._h);at._h=setTimeout(()=>at.style.opacity=0,2600);}
-    flashPrompt(a.name+'.');
   }else if(a.id!==player.area&&player.zone!=='vila')player.area=a.id;
 }
 /* marcos de acesso entre áreas: postes com sino */
-for(const [x,z] of [[0,47],[44,10],[-44,16],[58,-8],[-58,-24],[30,66],[-30,92],[76,30],[104,-58],[-84,-58]]){
+for(const [x,z] of [[-30,92],[76,30],[104,-58],[-84,-58]]){
   const fy=groundH(x,z);
   const post=new THREE.Mesh(cylG(0.09,0.12,2.6,7),woodD);
   post.position.set(x,fy+1.3,z);post.castShadow=true;scene.add(post);
@@ -9788,13 +9804,12 @@ drawMap=function(){
       else{const [px,pz]=pts[i-1];
         g.quadraticCurveTo(X(px),Y(pz),X((px+x)/2),Y((pz+z)/2));}});
     g.stroke();};
-  road([[2,26],[0.5,14],[-1.5,4],[1,-8],[-1,-20],[0.5,-32],[0,-42]]);
-  road([[0,8],[8,10],[16,13],[24,18],[30,23],[34,32],[34,40]]);
-  road([[4,2],[13,-1],[21,-4],[25,-6],[44,-8],[68,-8],[92,30]]);
-  road([[-2,10],[-11,15],[-19,19],[-26,22],[-42,29],[-55,30]]);
-  road([[2,26],[-2,38],[3,52],[-4,68],[-10,84],[8,104],[16,122]]);
-  road([[0,-42],[24,-58],[52,-80],[92,-92],[135,-100]]);
-  road([[-26,22],[-48,-8],[-72,-40],[-104,-72],[-126,-104]]);
+  for(const r of RUAS)road(r.pts.filter((p,i)=>i%6===0||i===r.pts.length-1));
+  g.beginPath();g.ellipse(X(PRACA.x),Y(PRACA.z),PRACA.rx*sc,PRACA.rz*sc,0,0,7);g.stroke();
+  road([[54,21],[59,8],[66,-6],[80,6],[92,30]]);
+  road([[-8,84],[8,104],[16,122]]);
+  road([[52,-80],[92,-92],[135,-100]]);road([[67,-68],[92,-82],[118,-94],[135,-100]]);
+  road([[-74,-47],[-104,-72],[-126,-104]]);road([[-76,12],[-86,40],[-96,60],[-96,78]]);
   // áreas e acessos (global) / limites (regional)
   g.setLineDash([5,5]);g.strokeStyle='rgba(120,34,38,.55)';g.lineWidth=1.4;
   for(const a of AREAS){
@@ -9802,7 +9817,7 @@ drawMap=function(){
     g.strokeRect(X(a.x0),Y(a.z0),(a.x1-a.x0)*sc,(a.z1-a.z0)*sc);}
   g.setLineDash([]);
   g.fillStyle='#8f2226';
-  for(const [x,z] of [[0,47],[44,10],[-44,16],[58,-8],[-58,-24],[30,66],[-30,92],[76,30],[104,-58],[-84,-58]]){
+  for(const [x,z] of [...PORTOES.map(p=>[p.x,p.z]),[30,66],[-30,92],[76,30],[104,-58],[-84,-58]]){
     const px=X(x),py=Y(z);
     g.save();g.translate(px,py);g.rotate(Math.PI/4);g.fillRect(-3.4,-3.4,6.8,6.8);g.restore();}
   // construções e lugares conhecidos
@@ -9812,7 +9827,7 @@ drawMap=function(){
     g.beginPath();g.moveTo(X(x)-s*0.65,Y(z)-s/2);g.lineTo(X(x),Y(z)-s*1.05);
     g.lineTo(X(x)+s*0.65,Y(z)-s/2);g.closePath();g.fill();};
   if(regional&&area.id==='vila'||!regional){
-    for(const [x,z] of [[-14,-12],[12,-16],[-18,6],[18,4],[-8,27],[31,24],[16,15],[25,-6]])
+    for(const [x,z] of [[-14,-12],[12,-16],[-18,6],[18,4],[-8,27],[31,24],[25,-6]])
       houseMark(x,z,regional?8:5);
     // catedral e capela
     g.fillStyle='rgba(52,36,18,.95)';
@@ -9916,7 +9931,7 @@ function merchantParley(){
     ['Ver as mercadorias',()=>flashPrompt('Ele abre o manto: itens raros, preço de névoa.')]],
    {social:true});
 }
-addInteract('vila',16,17.5,3.2,'Acalmar a praça',()=>{
+addInteract('vila',-3.4,8.6,3,'Acalmar a praça',()=>{
   openChoice('A praça','O povo murmura, conta sinos, olha para você de lado.',
    [['[Carisma] Acalmar a multidão',()=>{
       const r=socialCheck('apaziguar',14);
@@ -10429,9 +10444,6 @@ camera.far=1900;camera.updateProjectionMatrix();
     }
   };
   frameArch(0,-43.5,0,8.2,6.2,0.12);          // saída norte: catedral enquadrada
-  frameArch(3,55,0.1,7,5.2,0.5);              // saída sul: vale e Portal
-  frameArch(46,20,-1.15,7.4,5.6,0.25);        // leste: planície e Vigia
-  frameArch(-47,26,1.25,6.8,5,0.62);          // oeste: bosque
   frameArch(84,-38,-0.72,8.6,6.4,0.08);       // caminho do castelo
   frameArch(-72,-46,0.82,7.8,5.8,0.4);        // trilha da montanha e Torre
 
@@ -10947,6 +10959,7 @@ camera.far=1900;camera.updateProjectionMatrix();
   /* gamepad: analógico move, botões agem (navegação própria) */
   let padPrev=[];
   function pollGamepad(){
+    if(window.__v8&&window.__v8.pad)return;
     const gp=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);
     if(!gp||!started)return;
     const ax=gp.axes[0]||0,ay=gp.axes[1]||0;
@@ -11232,7 +11245,7 @@ window.__barathrum5={CQ,CQ_DEFS,cqTalk,kills5,season,seasonDay,SEASONS,
 
 window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon,equipArmor,
   gainWeapon,gainArmor,consume,quests,weather,setWeather,terrainAt,damagePlayer,tryAttack,tryRest,
-  WEAPONS,ARMORS,ownedWeapons,ownedArmors,defeatedBosses,spawnZoneEnemies,toggleMap,tryHeal,knownPlaces,PLACES,HOSTILE_ZONES,inSafe,SAFE_R,activateZone,openDialogueTree,dropLoot,lootDrops,repairAll,buyUpgrade,toggleLock,tryParry,
+  WEAPONS,ARMORS,ownedWeapons,ownedArmors,defeatedBosses,spawnZoneEnemies,toggleMap,tryHeal,knownPlaces,PLACES,HOSTILE_ZONES,inSafe,SAFE_R,ANEL,RUAS,PORTOES,ruaD,activateZone,openDialogueTree,dropLoot,lootDrops,repairAll,buyUpgrade,toggleLock,tryParry,
   SAVE_KEY,saveGame,readSave,clearSave,applySave,durability,armorDur,chain,defeatedZoneBosses,
   exportSave,importSaveText,validateSaveData,
   dayCycle,setDayHour,formatClock,clockLabel,updateSky,villagerSchedule};
@@ -11362,7 +11375,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     .replace('ArrowLeft','←').replace('ArrowRight','→');
   let capturing=null;
   function translateKey(e,type){
-    if(e.__v72)return false;
+    if(e.__v72||window.__v8)return false; // a V8 tem a própria tabela de comandos
     if(capturing){
       e.preventDefault();e.stopPropagation();
       if(type==='keydown'){
@@ -11429,16 +11442,16 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
   function ensurePreview(){
     if(pvRenderer)return;
     pvCanvas=document.createElement('canvas');
-    pvCanvas.width=300;pvCanvas.height=340;
-    pvCanvas.style.cssText='width:150px;height:170px;display:block;margin:0 auto;'+
+    pvCanvas.width=300;pvCanvas.height=780;
+    pvCanvas.style.cssText='width:150px;height:390px;display:block;margin:0 auto;'+
       'cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 78%,'+
       'rgba(120,100,70,.28),rgba(0,0,0,.55) 72%);border:1px solid rgba(190,170,140,.3)';
     pvCanvas.title='Arraste para girar';
     pvRenderer=new THREE.WebGLRenderer({canvas:pvCanvas,antialias:true,alpha:true});
     pvRenderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-    pvRenderer.setSize(150,170,false);
+    pvRenderer.setSize(150,390,false);
     pvScene=new THREE.Scene();
-    pvCam=new THREE.PerspectiveCamera(34,150/170,0.1,50);
+    pvCam=new THREE.PerspectiveCamera(27,150/390,0.1,50);
     pvScene.add(new THREE.HemisphereLight(0xcfd6e2,0x2a2118,1.55));
     const key=new THREE.DirectionalLight(0xffe2b8,3.0);
     key.position.set(2.4,3.4,2.6);pvScene.add(key);
@@ -11458,9 +11471,10 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     if(pvModel)pvScene.remove(pvModel);
     pvModel=P.g.clone(true);
     pvModel.position.set(0,-1.02,0);pvModel.rotation.set(0,0,0);
-    pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;});
+    pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;if(o.material&&o.material.isMeshBasicMaterial)o.visible=false;});
     pvScene.add(pvModel);
   }
+  if(window.__v8)window.__v8.refazRetrato=refreshPreviewModel;else window.__refazRetrato=refreshPreviewModel;
   const _renderEquip72=renderEquip;
   renderEquip=function(){
     _renderEquip72();
@@ -11497,8 +11511,8 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
       pvModel.rotation.y=pvYaw;
       pvModel.position.y=-1.02+Math.sin(pvT*1.5)*0.012; // respiração
     }
-    pvCam.position.set(0,0.55+pvPitch*1.6,4.35);
-    pvCam.lookAt(0,0.18,0);
+    pvCam.position.set(0,0.34+pvPitch*1.6,5.0);
+    pvCam.lookAt(0,0.10,0);
     pvRenderer.render(pvScene,pvCam);
   }
 
@@ -11600,7 +11614,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     if(player.zone==='vila')for(const v of villagers){
       if(v.dead||!v.k.neck)continue;
       const d=Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z);
-      if(d<7){
+      if(d<9&&v.olhaT>0){
         let dy=Math.atan2(player.pos.x-v.pos.x,player.pos.z-v.pos.z)-v.yaw;
         while(dy>Math.PI)dy-=6.283;while(dy<-Math.PI)dy+=6.283;
         v.k.neck.rotation.y+=clampV(dy,-0.6,0.6)*0.8;

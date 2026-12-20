@@ -1,0 +1,144 @@
+/* ---------- V8.2b — O AR: névoa em camadas, bíblia por bioma ----------
+   Uma conta por pixel, dentro do shader que já roda; nenhuma folha transparente.
+   1 distância · 2 altura (assenta no vale, poupa torre e monte) · 3 muralha do
+   anel dos sinos · 4 seis bolsões vivos (lago, túmulos, criatura, sangue; o fogo
+   usa valor negativo e abre clareira) · 5 luz do astro atravessando a névoa. */
+{
+  const C=h=>new THREE.Color(h),{mix,ss,clamp}=V8,v4=()=>({x:0,y:0,z:0,w:0}); // objeto puro: partilhado por referência entre materiais
+  const A={uNa:{value:v4()},uNb:{value:v4()},uNc:{value:v4()},uNs:{value:v4()},uNl:{value:v4()}};for(let i=0;i<6;i++)A['uB'+i]={value:v4()};
+  V8.arU=A;  for(const k in THREE.ShaderLib){const u=THREE.ShaderLib[k].uniforms;if(u&&u.fogColor)for(const q in A)u[q]=A[q];}
+  const K=THREE.ShaderChunk;
+  K.fog_pars_vertex='#ifdef USE_FOG\nvarying float vFogDepth;varying vec3 vFogR;\n#endif';
+  K.fog_vertex='#ifdef USE_FOG\nvFogDepth=-mvPosition.z;vFogR=mvPosition.xyz*mat3(viewMatrix);\n#endif';
+  K.fog_pars_fragment=`#ifdef USE_FOG
+   uniform vec3 fogColor;varying float vFogDepth;varying vec3 vFogR;
+   uniform vec4 uNa,uNb,uNc,uNs,uNl,uB0,uB1,uB2,uB3,uB4,uB5;
+   #ifdef FOG_EXP2
+   uniform float fogDensity;
+   #else
+   uniform float fogNear;uniform float fogFar;
+   #endif
+   float nvB(vec4 b,vec3 p){if(b.w==0.)return 0.;vec2 q=p.xz-b.xy;return b.w*exp(-dot(q,q)/(b.z*b.z));}
+  #endif`;
+  /* uNa: densidade da altura, queda, y0, t · uNb: cor da névoa baixa, muralha · uNc: raio da muralha, sol.xyz · uNs: cor do sol·força · uNl: queda dos bolsões */
+  K.fog_fragment=`#ifdef USE_FOG
+   {float d=length(vFogR);vec3 wp=cameraPosition+vFogR;
+    #ifdef FOG_EXP2
+    float f0=1.-exp(-fogDensity*fogDensity*d*d);
+    #else
+    float f0=smoothstep(fogNear,fogFar,d);
+    #endif
+    float n=.5+.25*sin(wp.x*.071+uNa.w*.21+sin(wp.z*.043-uNa.w*.13)*1.7)+.25*sin(wp.z*.089-uNa.w*.17+wp.x*.037);
+    float ya=clamp(cameraPosition.y-uNa.z,-6.,60.)*uNa.y,yb=clamp(wp.y-uNa.z,-6.,60.)*uNa.y,dy=yb-ya;
+    float I=abs(dy)<.01?exp(-ya):(exp(-ya)-exp(-yb))/dy;
+    float tau=uNa.x*d*I*(.45+n*1.1);
+    float low=exp(-max(0.,wp.y-uNl.x-(n-.5)*.8)*uNl.y),px=min(d*.16,1.);
+    tau+=max(0.,(nvB(uB0,wp)+nvB(uB1,wp)+nvB(uB2,wp)+nvB(uB3,wp)+nvB(uB4,wp)+nvB(uB5,wp))*(.35+1.3*n))*low*px;
+    if(uNb.w>0.){float r=length(wp.xz-vec2(0.,-2.));tau+=uNb.w*smoothstep(uNc.x,uNc.x+26.,r+n*7.)*exp(-max(0.,wp.y-uNl.x-2.)*.16);}
+    float op=min(nvB(uB0,wp)+nvB(uB1,wp)+nvB(uB2,wp)+nvB(uB3,wp)+nvB(uB4,wp)+nvB(uB5,wp),0.);
+    tau*=exp(op*1.6);
+    float f1=1.-exp(-tau),s=max(dot(vFogR/max(d,.001),uNc.yzw),0.);
+    vec3 c=mix(fogColor,uNb.xyz,f1/(f1+f0*.9+.001));c+=uNs.xyz*(pow(s,5.)*.45+pow(s,24.)*.4)*(f0*.5+f1*.5);
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,c,clamp(1.-(1.-f0)*(1.-f1),0.,uNs.w));}
+  #endif`;
+  V8.ar=A;
+
+  /* ================= BÍBLIA ATMOSFÉRICA =================
+     cor do ar por hora (dia, crepúsculo, noite), k: quanto manda sobre a hora,
+     d: densidade ao longe, h/q: névoa baixa e queda, sol/ceu: luz, exp: exposição,
+     p: partícula, abafa/eco: som, frio: peso no corpo */
+  V8.BIOMAS={
+    vale:     {nome:'O vale aberto',conta:'O mundo que sobrou.',c:[0xa9ada6,0x9a7f6c,0x27303e],k:.15,d:1,h:.004,q:.20,sol:1,ceu:1,exp:1,p:['cinza',.25],abafa:.1,eco:.14},
+    vila:     {nome:'Vila e anel de sinos',conta:'Segurança emprestada. Calor humano cercado.',x:0,z:0,r:44,c:[0xc0b296,0xc08a5c,0x3b3128],k:.34,d:.62,h:.0015,q:.30,sol:1.04,ceu:1.04,exp:1.02,p:['po',.5],abafa:0,eco:.22,muro:1},
+    bosque:   {nome:'Bosque antigo',conta:'Território alheio. A natureza não negocia.',x:-116,z:60,r:64,c:[0x66785a,0x4c5840,0x141d1b],k:.62,d:1.7,h:.030,q:.42,sol:.66,ceu:1.15,exp:1.32,p:['esporo',1],abafa:1,eco:.10,cedo:1},
+    morto:    {nome:'Bosque morto',conta:'Aqui parou de crescer.',x:68,z:-8,r:32,c:[0x8f8876,0x7c6754,0x211f24],k:.45,d:1.4,h:.016,q:.36,sol:.8,ceu:.92,exp:1,p:['cinza',.8],abafa:.5,eco:.14},
+    lago:     {nome:'Lago sinistro',conta:'O que foi jogado e não voltou.',x:34,z:42,r:27,c:[0x93a3a8,0x77818c,0x1e2a35],k:.58,d:1.5,h:.012,q:.55,sol:.8,ceu:1,exp:1,p:['vapor',.8],abafa:.6,eco:.34,som:1},
+    cemiterio:{nome:'Cemitério',conta:'O sol respeita o muro. Um nome riscado que alguém ainda lê.',x:-56,z:30,r:29,c:[0x8b8f8d,0x777478,0x262b33],k:.68,d:1.5,h:.040,q:.95,sol:.42,ceu:1.16,exp:.98,p:['terra',.6],abafa:.35,eco:.16},
+    planicie: {nome:'Planície de cinza',conta:'O mundo que não se importa.',x:104,z:98,r:88,c:[0xd0cdc6,0xb89a86,0x3a393f],k:.80,d:1.75,h:.010,q:.10,sol:1.16,ceu:1.06,exp:1.02,p:['vento',1],abafa:0,eco:.06},
+    campos:   {nome:'Campos do sul',conta:'Alguém semeou. Ninguém colheu.',x:-22,z:74,r:36,c:[0xcdb27a,0xbf8650,0x2e2b2c],k:.60,d:1.25,h:.008,q:.42,sol:1.02,ceu:1,exp:1,p:['po',.7],abafa:0,eco:.08},
+    montanha: {nome:'Montanha nevada',conta:'Altura e julgamento.',x:-130,z:-108,r:74,c:[0xb9cbdc,0x9a9fc0,0x33445f],k:.66,d:1.15,h:.018,q:.10,sol:1.12,ceu:1.22,exp:.94,p:['neve',1],abafa:.2,eco:.5,frio:1},
+    vale2:    {nome:'Vale do Rei Afogado',conta:'O reino que afundou sem morrer.',x:16,z:128,r:48,c:[0x7f9184,0x6d7a70,0x1c2a2a],k:.72,d:1.9,h:.040,q:.48,sol:.5,ceu:.98,exp:1,p:['vapor',1],abafa:.8,eco:.4,som:1},
+    castelo:  {nome:'Castelo em ruínas',conta:'Poder que caiu e ainda cobra.',x:135,z:-100,r:50,c:[0xa8906e,0x96694e,0x302a2c],k:.74,d:2.0,h:.014,q:.30,sol:1.1,ceu:.86,exp:1,p:['pedra',.9],abafa:.1,eco:.55},
+    catedral: {nome:'Adro da catedral',conta:'Céu de chumbo. A fé virou barricada.',x:0,z:-60,r:34,c:[0x82868e,0x72656c,0x23262f],k:.55,d:1.5,h:.014,q:.20,sol:.6,ceu:.94,exp:.97,p:['cinza',.6],abafa:.1,eco:.6},
+    pedras:   {nome:'Stonerange',conta:'Preço mais velho que o pacto.',x:92,z:30,r:33,c:[0xa3a3b4,0x93809a,0x2e2f48],k:.72,d:1.35,h:.006,q:.4,sol:.9,ceu:1.2,exp:1.03,p:['polen',1],abafa:.9,eco:.3,anel:1},
+    estrada:  {nome:'Estrada morta',conta:'Gente que escolheu o risco.',x:14,z:74,r:24,c:[0xb09a7c,0xa0785a,0x2b2627],k:.40,d:1.1,h:.012,q:.5,sol:.95,ceu:.95,exp:1,p:['terra',.8],abafa:0,eco:.08},
+    covil:    {nome:'Encosta do covil',conta:'O ar já foi respirado por algo maior.',x:-154,z:-56,r:36,c:[0xa5907c,0x9a6650,0x35262a],k:.60,d:1.4,h:.012,q:.2,sol:.8,ceu:.9,exp:.98,p:['cinza',1.2],abafa:.2,eco:.5},
+    fundo:    {nome:'Névoa profunda',conta:'O acordo em pessoa.',x:-60,z:64,r:30,c:[0x8d8a80,0x7f7672,0x2d2b31],k:.92,d:3.4,h:.055,q:.12,sol:.22,ceu:1.12,exp:1,p:['sobe',1.2],abafa:1.4,eco:.5,semnome:1}};
+  const BL=Object.entries(V8.BIOMAS).filter(([k])=>k!=='vale').map(([id,b])=>(b.id=id,b));V8.BIOMAS.vale.id='vale';
+  /* interiores: cor, névoa, altura no chão, partícula */
+  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
+
+  /* ---- estado com inércia: ninguém cruza uma linha no chão ---- */
+  const W={},num=['k','d','h','q','sol','ceu','exp','abafa','eco','frio','som','cedo','muro','semnome','anel'],S={cd:[C(0),C(0),C(0)]};for(const k of num)S[k]=V8.BIOMAS.vale[k]||0;S.cd.forEach((c,i)=>c.setHex(V8.BIOMAS.vale.c[i]));
+  V8.bioma=S;V8.pesos=W;const T=num.reduce((o,k)=>(o[k]=0,o),{}),tc=[C(0),C(0),C(0)],x0=C(0),x1=C(0),x2=C(0);let pronto=false,dono='vale',resp=0;
+  V8.misturaBioma=function(dt){const px=player.pos.x,pz=player.pos.z;let s=0,mx=0;dono='vale';for(const b of BL){const d=Math.hypot(px-b.x,pz-b.z);let w=ss(b.r*1.12,b.r*.50,d);if(b.id==='vila')w*=1-ss(-28,-42,pz)*.9;W[b.id]=w;s+=w;if(w>mx&&w>.35){mx=w;dono=b.id;}}
+    /* além do mapa a névoa profunda manda */const bd=Math.max(Math.abs(px),Math.abs(pz)),f=ss(158,186,bd);W.fundo=Math.max(W.fundo,f*2.2);s=0;for(const b of BL)s+=W[b.id];if(f>.5)dono='fundo';
+    const r0=Math.max(0,1-s),tot=s+r0;W.vale=r0;for(const k of num)T[k]=0;for(const c of tc)c.setRGB(0,0,0);for(const b of[...BL,V8.BIOMAS.vale]){const w=W[b.id]/tot;if(w<.002)continue;for(const k of num)T[k]+=(b[k]||0)*w;for(let i=0;i<3;i++){x0.setHex(b.c[i]);tc[i].r+=x0.r*w;tc[i].g+=x0.g*w;tc[i].b+=x0.b*w;}}
+    const r=pronto?Math.min(1,dt*.85):1;pronto=true;for(const k of num)S[k]+=(T[k]-S[k])*r;for(let i=0;i<3;i++)S.cd[i].lerp(tc[i],r);S.id=dono;return S;};
+  /* o sino abre o ar: a névoa recua e o Peso se desfaz enquanto ele ressoa */
+  V8.tocaSino=function(x,z,forte=1){V8.sinoT=Math.max(V8.sinoT||0,22*forte);const d=Math.hypot(player.pos.x-x,player.pos.z-z);if(player.zone==='vila'&&d<170){if(!V8.som('bell',x,z,{v:.9*forte,ref:26,max:170,prio:3}))bellTone(110,2.6,.30*forte/(1+d/60));if(d>18)V8.ouve&&V8.ouve('um sino, '+(d>70?'longe':'perto'),x,z);}};
+  V8.nev={sino:0,recuo:1,vento:1};
+  /* bolsões: candidatos fixos + fogo + criaturas + sangue; ficam os seis que mais importam aqui */
+  const FIX=[[34,40,17,.85,'lago'],[-56,30,17,1.1,'cem'],[16,122,30,.95,'rio'],[-110,66,30,.5,'bos'],[-128,44,22,.5,'bos'],[-60,66,26,1.2,'fun'],[135,-100,26,.4,'cas'],[7,-32,9,.7,'cem'],[92,30,24,.55,'ped'],[68,-8,20,.45,'bos'],[-24,66,20,.4,'bos'],[0,0,11,-1.1,'fogo'],[92,30,10.5,-1.6,'fogo']];
+  const cand=[];let bt=0;const slots=Array.from({length:6},()=>({k:null,w:0,x:0,z:0,r:1,tw:0}));
+  function bolsoes(dt,g){bt-=dt;if(bt<=0){bt=.35;cand.length=0;const px=player.pos.x,pz=player.pos.z;
+      for(const[x,z,r,w,id]of FIX){const d=Math.hypot(x-px,z-pz);if(d<r+95)cand.push({k:id+x,x,z,r,w:w<0?w:w*g[id==='lago'||id==='rio'?'agua':id==='cem'?'cem':'mata'],s:(w<0?2.2:1)*Math.abs(w)*r/(d+12)});}
+      for(const e of enemies)if(e.especie&&!e.gone&&e.zone==='vila'){const d=Math.hypot(e.pos.x-px,e.pos.z-pz);if(d<48)cand.push({k:'e'+e.chZ,e,r:e.boss?9:5.5,w:e.dead?.25:.85,s:3*(d<30?1:.4)});}
+      if(typeof camp!=='undefined'&&camp&&camp.x!==undefined)cand.push({k:'camp',x:camp.x,z:camp.z,r:8,w:-1.1,s:2});
+      for(const c of V8.carcacas||[])if(c.zone==='vila'&&!c.esp)cand.push({k:'c'+c.x,x:c.x,z:c.z,r:6,w:.40*g.mata,s:.5});
+      cand.sort((a,b)=>b.s-a.s);cand.length=Math.min(6,cand.length);
+      for(const s of slots){const c=cand.find(c=>c.k===s.k);if(c){s.tw=c.w;s.c=c;}else s.tw=0;}
+      for(const c of cand)if(!slots.some(s=>s.k===c.k)){const s=slots.find(s=>!s.k||Math.abs(s.w)<.02&&s.tw===0);if(s){s.k=c.k;s.c=c;s.w=0;s.tw=c.w;}}}
+    slots.forEach((s,i)=>{s.w+=(s.tw-s.w)*Math.min(1,dt*1.1);if(Math.abs(s.w)<.004&&s.tw===0){s.w=0;s.k=null;}const u=A['uB'+i].value;if(s.c&&s.k){const p=s.c.e?s.c.e.pos:s.c;u.x=p.x+(s.c.e?0:Math.sin(t*.05+i)*1.6);u.y=p.z+(s.c.e?0:Math.cos(t*.04+i*2)*1.6);u.z=s.c.r*(1+.10*Math.sin(t*.11+i*1.9));u.w=s.w;}else u.w=0;});}
+
+  /* ---- aplica sobre o resultado da hora e do clima ---- */
+  const _us=updateSky;updateSky=function(dt){_us(dt);const w=weather.cur,a=A;a.uNa.value.w=t;a.uNs.value.w=.985;
+    const fy=floorYAt(player.zone,player.pos.x,player.pos.z);
+    if(player.zone!=='vila'){for(let i=0;i<6;i++)a['uB'+i].value.w=0;a.uNb.value.w=0;const D=DENTRO[player.zone];a.uNs.value.x=a.uNs.value.y=a.uNs.value.z=0;if(D){x0.setHex(D[0]);Object.assign(a.uNb.value,{x:x0.r*.22,y:x0.g*.22,z:x0.b*.22});Object.assign(a.uNa.value,{x:D[1],y:D[2],z:fy+.25});}else a.uNa.value.x=0;S.id=player.zone;return;}
+    const B=V8.misturaBioma(dt),L=V8.S,day=dayCycle.daylight,cre=ss(.02,.22,day)*ss(.78,.35,day),noite=1-ss(.02,.35,day),es=season().id,h=dayCycle.hour;
+    /* bosque fecha a luz mais cedo */const cedo=1-B.cedo*.45*ss(15.2,17.6,h)*ss(20,18.5,h);
+    x1.copy(B.cd[0]).lerp(B.cd[2],noite).lerp(B.cd[1],cre*.85);if(B.semnome>.02){/* tom que o olho não nomeia: nunca para no mesmo lugar */const q=t*.07;x2.setRGB(.30+.05*Math.sin(q),.29+.045*Math.sin(q*1.31+2),.31+.05*Math.sin(q*.83+4));x2.multiplyScalar(V8.lum(x1)/V8.lum(x2));x1.lerp(x2,Math.min(1,B.semnome)*.75);}
+    if(es==='inverno')x1.lerp(x0.setHex(0x9fb4cc).multiplyScalar(mix(.16,.8,day)),.22);else if(es==='colheita')x1.lerp(x0.setHex(0xcfae78).multiplyScalar(mix(.14,.85,day)),.16);else if(es==='cinzas')x1.lerp(x0.setHex(0x8a857e).multiplyScalar(mix(.14,.75,day)),.40);
+    const lf=V8.lum(L.fog),li=V8.lum(x1),alvo=mix(lf,li,.35*B.k);x1.multiplyScalar(alvo/Math.max(.002,li));
+    L.fog.lerp(x1,B.k);const hz=x0.copy(x1);L.hor.lerp(hz,B.k*.8);L.mid.lerp(hz,B.k*.34);
+    /* respiração: lenta, nunca cortina */resp=1+.16*Math.sin(t*.09)+.09*Math.sin(t*.23+1.3);
+    const manha=ss(4.6,6.2,h)*ss(9.6,7.2,h),tarde=ss(16.6,18.6,h)*ss(21.5,19.6,h),venta=1/(1+Math.max(0,w.wind-.5)*1.1);
+    V8.nev.sino=Math.max(0,V8.nev.sino-dt*.16);const rec=1-.55*Math.min(1,V8.nev.sino),estN=es==='degelo'?1.5:es==='cinzas'?1.45:es==='inverno'?1.1:.9,sg=1+.5*(V8.cheiro?V8.cheiro():0),esc=V8.tocha&&!V8.tocha()&&noite>.5?1.2:1;
+    const g=V8.nev.g=resp*venta*rec*estN*sg*esc*(1+noite*.45+manha*.9+tarde*.6+w.fog*24+w.rainAmt*.5)*(w.clear>.5?.75:1);
+    L.dens=Math.min(.040,L.dens*mix(1,B.d,.9)*mix(1,venta,.4)*rec*(es==='cinzas'?1.2:1));
+    scene.fog.color.copy(L.fog);scene.fog.density=L.dens;scene.background.copy(L.fog);
+    /* névoa baixa: mais clara que o ar de dia, lua nela à noite */
+    x2.copy(L.fog).multiplyScalar(mix(1.22,1.06,noite)).lerp(x1,.3);
+    Object.assign(a.uNa.value,{x:B.h*g,y:B.q,z:fy+.2});a.uNl.value.x=fy;a.uNl.value.y=mix(.85,.5,Math.min(1,w.fog*30));
+    Object.assign(a.uNb.value,{x:x2.r,y:x2.g,z:x2.b,w:ss(60,34,Math.hypot(player.pos.x,player.pos.z+2))*(.10+.85*noite+.45*manha+.5*tarde+w.fog*34)*rec*estN});
+    const sd=dayCycle.sunElev>-.04?dayCycle.sunDir:dayCycle.moonDir,si=(dayCycle.sunElev>-.04?.16:.018)*(1-ss(.35,1,V8.cover))*B.sol;Object.assign(a.uNc.value,{x:40,y:sd.x,z:sd.y,w:sd.z});a.uNs.value.x=L.dir.r*si;a.uNs.value.y=L.dir.g*si;a.uNs.value.z=L.dir.b*si;
+    bolsoes(dt,{agua:g*(.35+.9*(manha+tarde)+.5*noite),cem:(.35+.55*noite+.25*w.fog*30)*resp*rec*estN,mata:g*.6});
+    celestialLight.intensity*=B.sol*cedo;celestialLight.color.copy(L.dir).lerp(x1,.18*B.k);hemi.intensity*=B.ceu*mix(1,cedo,.6)*(1+noite*.55+cre*.22);hemi.color.copy(L.sky).lerp(x1,.28*B.k);renderer.toneMappingExposure=L.exp*B.exp*(1+.34*cre+.85*noite);
+    const U=skyGroup.userData.dome.material.uniforms;U.mid.value.copy(L.mid);U.hor.value.copy(L.fog).lerp(L.hor,.5);V8.aerial.hor.value.copy(U.hor.value);V8.aerial.k.value*=mix(1,Math.min(1.6,B.d),.6);
+    /* vento com rumo: tudo o que voa obedece */const rj=.65+.35*Math.sin(t*.31)+.25*Math.max(0,Math.sin(t*.83+2));V8.vt[0]=(.25+w.wind*1.5)*rj*(B.id==='planicie'?1.6:B.id==='bosque'?.45:1);V8.vt[1]=V8.vt[0]*.28*Math.sin(t*.043);};
+
+  /* ================= PARTÍCULA: um volume só em torno da câmera ================= */
+  for(const p of[ash,dust,motes,ashFall]){p.visible=false;p.layers.set(31);}
+  /* [cor, tamanho, queda, deriva do vento, rodopio, opacidade, alto do volume, brilho próprio, alongado] */
+  const TP={cinza:[0x8d8880,.045,-.42,.8,.5,.75,14,0,0],po:[0xd8c090,.030,-.02,.35,.4,.42,7,0,0],esporo:[0xc9cfa0,.036,.05,.25,.7,.55,6,.15,0],vapor:[0xb4c0c4,.85,.07,.4,.3,.10,2.2,0,0],terra:[0xa08a68,.034,-.05,.6,.4,.45,3,0,0],vento:[0xcdbf9e,.05,-.04,3.4,.25,.42,5,0,1],neve:[0xf0f5fa,.048,-.55,2.1,.7,.8,12,0,0],pedra:[0xc4b8a2,.028,-.06,.2,.35,.5,8,0,0],polen:[0xd9d6a0,.042,.015,.1,.9,.6,5,.30,0],sobe:[0x9a968e,.055,.45,-.7,.9,.7,9,0,0],umido:[0x9fb0b4,.5,.04,.05,.2,.07,2,0,0],minerio:[0xb09a78,.026,-.05,.05,.3,.5,4,0,0],lar:[0xd6b88a,.022,-.02,.03,.3,.35,3,0,0]};
+  const NP=720,pg=new THREE.BufferGeometry(),pa=new Float32Array(NP*3),ps=new Float32Array(NP);{const r=V8.rnd(515);for(let i=0;i<NP;i++){pa[i*3]=r();pa[i*3+1]=r();pa[i*3+2]=r();ps[i]=r();}}pg.setAttribute('position',new THREE.BufferAttribute(pa,3));pg.setAttribute('s',new THREE.BufferAttribute(ps,1));
+  const PU={t:V8.uTime,cam:{value:new THREE.Vector3()},cor:{value:C(0xffffff)},dr:{value:new THREE.Vector3()},q:{value:new THREE.Vector4()},h:{value:700},y0:{value:0},bx:{value:new THREE.Vector3(26,10,26)},al:{value:0}};
+  const pm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:PU,vertexShader:`attribute float s;uniform vec3 cam,dr,bx;uniform float t,h,y0;uniform vec4 q;varying float a;varying float l;void main(){vec3 o=position*bx+dr*(.6+s*.8)+vec3(sin(t*.7*q.y+s*40.),sin(t*.5+s*70.)*.5,cos(t*.6*q.y+s*55.))*q.y;vec3 b=vec3(cam.x,y0+bx.y*.5-.1,cam.z);vec3 w=mod(o-b+bx*.5,bx)-bx*.5+b;vec4 m=viewMatrix*vec4(w,1.);float d=-m.z;a=smoothstep(bx.x*.5,bx.x*.30,length(w.xz-cam.xz))*smoothstep(.5,2.2,d)*smoothstep(y0-.1,y0+.35,w.y)*(.4+.6*s);gl_PointSize=clamp(q.x*(.6+s)*h/max(d,.5),1.,q.x>.3?260.:14.);l=q.x>.3?1.:0.;gl_Position=projectionMatrix*m;}`,
+    fragmentShader:`uniform vec3 cor;uniform float al;uniform vec4 q;varying float a,l;void main(){vec2 p=gl_PointCoord-.5;p.y*=1.+q.w*3.5;float r=length(p);gl_FragColor=vec4(cor,al*a*(l>.5?smoothstep(.5,.0,r):smoothstep(.5,.22,r)));
+     #include <tonemapping_fragment>
+     #include <colorspace_fragment>
+    }`});
+  const vol=new THREE.Points(pg,pm);vol.frustumCulled=false;vol.renderOrder=5;vol.userData.keep=true;scene.add(vol);let tipo='',al=0;const dr=PU.dr.value;
+  V8.tickAr=function(dt){const fora=player.zone==='vila',es=season().id;let q='',k=0;if(fora){const b=V8.BIOMAS[S.id]||V8.BIOMAS.vale;[q,k]=b.p;k*=ss(.3,.8,W[S.id]??1);if(es==='cinzas'&&q!=='sobe'&&q!=='vapor'){q='cinza';k=1.3;}else if(es==='colheita'&&S.id==='vila')k=1;if(q==='po'&&dayCycle.isNight)k*=.2;if(weather.cur.rainAmt>.15&&q!=='vapor')k=0;if(q==='polen'&&dayCycle.isNight)k*=1.3;if(q==='vapor')k*=Math.min(1.4,V8.nev.g||1);if(weather.cur.snow>.3&&q!=='neve'){k*=.3;}}else{q=DENTRO[player.zone]?DENTRO[player.zone][3]:'lar';k=1;}
+    if(q!==tipo){al-=dt*.7;if(al<=0||!tipo){al=0;tipo=q;}}else al+=(k-al)*Math.min(1,dt*.7);const c=TP[tipo]||TP.po,lu=fora?mix(.11,.95,dayCycle.daylight)+(V8.tocha&&V8.tocha()&&dayCycle.isNight?.30:0)+c[7]*.5:.42;
+    PU.cor.value.setHex(c[0]).multiplyScalar(lu);PU.al.value=al*c[5];PU.q.value.set(c[1],c[4],0,c[8]);dr.x+=V8.vt[0]*c[3]*dt*(fora?1:.05);dr.y+=c[2]*dt;dr.z+=V8.vt[1]*c[3]*dt;PU.bx.value.y=c[6];PU.cam.value.copy(camera.position);PU.y0.value=floorYAt(player.zone,player.pos.x,player.pos.z);PU.h.value=renderer.domElement.height*.95;vol.visible=al>.02;
+    pg.setDrawRange(0,c[1]>.3?90:NP);
+    if(!started||player.dead)return;
+    /* fôlego no frio, poeira no passo */
+    const frio=fora&&(S.frio>.4||es==='inverno'||weather.cur.snow>.3||dayCycle.isNight&&weather.cur.cold>1);bf-=dt*(player.st<player.maxSt*.4?1.8:1);if(frio&&bf<0){bf=2.7;const s=Math.sin(player.yaw),c2=Math.cos(player.yaw),y=P.g.position.y+1.62;for(let i=0;i<5;i++)V8.particula(player.pos.x+s*.28,y,player.pos.z+c2*.28,{l:1+Math.random()*.6,v:[s*.5+V8.vt[0]*.15,.12,c2*.5],s:.05,s1:.34,a:.20,c:[.75,.8,.85],br:1.4});}
+    const v=Math.hypot(player.vel.x,player.vel.z);if(fora&&v>4.6&&weather.cur.rainAmt<.1&&V8.wet<.2&&(pz_-=dt)<0){pz_=.30;V8.poeira(player.pos.x,player.pos.z,['planicie','estrada','covil'].includes(S.id)?4:S.id==='vila'?2:1);}
+    if(S.frio>.3&&fora)player.cold=Math.min(100,player.cold+dt*.22*S.frio*(player.torchOn?.5:1));};
+  let bf=2,pz_=0;
+  /* o vento leva cheiro: quem está a favor dele percebe antes */
+  V8.vento=e=>{const dx=e.pos.x-player.pos.x,dz=e.pos.z-player.pos.z,d=Math.hypot(dx,dz)||1,f=Math.hypot(...V8.vt)||1,c=(dx*V8.vt[0]+dz*V8.vt[1])/(d*f);return 1+c*.30*Math.min(1,f);};
+}

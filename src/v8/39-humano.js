@@ -1,0 +1,62 @@
+/* ---------- V8.12 — HUMANO ----------
+   Corpo e rosto de base anatômica (MakeHuman, CC0), reduzidos por
+   ferramentas/corpo.py. Aqui a pessoa é montada: idade, sexo, peso e traços de
+   rosto somam-se à forma base; o resultado dá a cabeça, as mãos, os pés e as
+   medidas que vestem a roupa. Expressões e mão fechada vivem numa textura só,
+   comum a todo mundo: cada corpo guarda apenas quatro números. */
+{
+  const {clamp,mix,ss,rnd}=V8,PI=Math.PI;
+  const bin=Uint8Array.from(atob(V8_GENTE),c=>c.charCodeAt(0)).buffer,n0=new DataView(bin).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(new Uint8Array(bin,4,n0))),O=4+n0,BL={};
+  for(const b of H.blocos)BL[b.n]=b;
+  const AR={f:Float32Array,h:Int16Array,H:Uint16Array,B:Uint8Array,b:Int8Array},cr=n=>{const b=BL[n];return new AR[b.f](bin,O+b.o,b.c);};
+  const memo=new Map(),vet=n=>{let a=memo.get(n);if(!a){const b=BL[n],q=cr(n),k=b.k/32767;a=new Float32Array(b.c);for(let i=0;i<b.c;i++)a[i]=q[i]*k;memo.set(n,a);}return a;};
+  const NC=H.nCab,NM=H.nMao,NP=H.nPe,base=vet('cab:HJ'),cav=cr('cav'),wPes=cr('wPes'),wTor=cr('wTor');
+  const soma=(o,nome,k)=>{if(!k||!BL[nome])return;const d=vet(nome),b=BL[nome];if(b.esp){const ix=cr('i:'+nome);for(let j=0;j<ix.length;j++){const i=ix[j]*3;o[i]+=d[j*3]*k;o[i+1]+=d[j*3+1]*k;o[i+2]+=d[j*3+2]*k;}}else for(let i=0;i<o.length;i++)o[i]+=d[i]*k;};
+  /* tira o pico isolado de uma linha de raios (o corte pegou o braço ou a orelha) */
+  const limpa=(t,w,volta)=>{const o=new Float32Array(t);for(let r=0;r<t.length/w;r++)for(let i=0;i<w;i++){const at=j=>t[r*w+(volta?(j+w)%w:clamp(j,0,w-1))],a=[at(i-2),at(i-1),at(i+1),at(i+2)].sort((x,y)=>x-y),m=(a[1]+a[2])/2,v=t[r*w+i];if(v>m*1.22||v<m*0.80)o[r*w+i]=m;}return o;};
+  const TB={};for(const k in H.med)TB[k]={lv:cr('lv:'+k),tr:limpa(limpa(cr('tr:'+k),17),17),br:limpa(limpa(cr('br:'+k),16,1),16,1),pn:limpa(limpa(cr('pn:'+k),16,1),16,1),cs:limpa(limpa(cr('cs:'+k),17),17)};
+  V8.H={NC,NM,NP,NEX:H.ex.length,ex:Object.fromEntries(H.ex.map((n,i)=>[n,i])),base,cav,wPes,wTor,tracos:H.tracos,tri:n=>cr('tri'+n),dente:cr('dente'),mao:n=>cr('mao'+n),pe:n=>cr('pe'+n)};
+
+  /* ---- textura de expressões: linha e = posição, linha e+N = normal ---- */
+  const WT=NC+NM,NE=H.ex.length,ht=NE*2,tx=new Float32Array(WT*ht*4);
+  const nor=(P,T,o)=>{const N=o||new Float32Array(P.length);for(let i=0;i<T.length;i+=3){const a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const q of[a,b,c]){N[q]+=x;N[q+1]+=y;N[q+2]+=z;}}
+    for(let i=0;i<N.length;i+=3){const l=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l;}return N;};
+  {const T=cr('tri4600'),N0=nor(base,T);H.ex.forEach((n,e)=>{const P=new Float32Array(base);soma(P,'e:'+n,1);const N=nor(P,T);for(let i=0;i<NC;i++)for(let a=0;a<3;a++){tx[(e*WT+i)*4+a]=P[i*3+a]-base[i*3+a];tx[((e+NE)*WT+i)*4+a]=N[i*3+a]-N0[i*3+a];}});
+   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('mao820'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
+  const exT=new THREE.DataTexture(tx,WT,ht,THREE.RGBAFormat,THREE.FloatType);exT.minFilter=exT.magFilter=THREE.NearestFilter;exT.generateMipmaps=false;exT.needsUpdate=true;
+  V8.H.GLSL=`attribute float aId;uniform sampler2D uExT;uniform vec4 uExI,uExW;uniform vec2 uPu,uOl;uniform float uExK;
+    void v8rosto(out vec3 dp,out vec3 dn){dp=vec3(0.0);dn=vec3(0.0);if(aId<0.5)return;float id=aId-1.0,sx=1.0;
+      if(id>=8000.0){dp.xy=uOl*(id-8000.0)*0.01;return;}
+      if(id>=${NC}.0){float g=uPu.y;if(id>=${NC+NM}.0){id-=${NM}.0;sx=-1.0;g=uPu.x;}if(g<0.01)return;dp=texelFetch(uExT,ivec2(int(id),0),0).xyz*g;dn=texelFetch(uExT,ivec2(int(id),${NE}),0).xyz*g;dp.x*=sx;dn.x*=sx;dp*=uExK;return;}
+      for(int i=0;i<4;i++){float w=uExW[i];if(w>0.004){int r=int(uExI[i]+0.5);dp+=texelFetch(uExT,ivec2(int(id),r),0).xyz*w;dn+=texelFetch(uExT,ivec2(int(id),r+${NE}),0).xyz*w;}}dp*=uExK;}`;
+  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1}});
+
+  /* ---- regiões do rosto, lidas uma vez na forma base ---- */
+  const ol=H.med.HJ.olho,reg=new Uint8Array(NC),RG=V8.H.RG={lab:1,sob:2,pal:3,bar:4,dente:5,ore:6};
+  let bm=0;{let z=-9;for(let i=0;i<NC;i++){const x=base[i*3],y=base[i*3+1],q=base[i*3+2];if(Math.abs(x)<.004&&y<-.005&&y>-.045&&q>z){z=q;bm=y;}}}
+  for(const i of V8.H.dente)reg[i]=RG.dente;
+  V8.H.boca=bm;V8.H.reg=reg;V8.H.olho=ol;
+
+  /* ---- montar uma pessoa ---- */
+  const NAR=['nose-hump-incr','nose-base-down','nose-base-up','nose-width1-incr','nose-width1-decr','nose-width2-incr','nose-width2-decr','nose-width3-incr','nose-width3-decr','nose-volume-incr','nose-volume-decr','nose-greek-incr','nose-scale-vert-incr','nose-scale-vert-decr','nose-scale-depth-incr','nose-scale-depth-decr','nose-point-down','nose-point-up','nose-flaring-incr'];
+  const FOR=['oval','round','square','triangular','invertedtriangular','diamond','rectangular'],tem=n=>!!BL['t:'+n];V8.H.tem=tem;
+  V8.H.pessoa=function(sp){
+    const r=rnd(Math.floor((sp.seed??.5)*99991)+77),fem=!!sp.fem,kid=!!sp.kid,g=sp.girth??1,bel=sp.belly??0,old=kid?0:ss(.35,1,sp.old??0),W={};
+    const pe=(n,k)=>{if(k)W[n]=(W[n]||0)+k;};
+    const gordo=kid?0:clamp((g-1)*2.6+bel*.42,0,1),magro=kid?0:clamp((1-g)*4.5+(sp.deadSkin?.5:0),0,1.15),mus=fem||kid?0:clamp(sp.mus??(.15+.5*r()),0,1);
+    const B=kid?(fem?'CF':'CM'):fem?'MJ':'HJ';pe(B,1);if(!kid){const V=fem?'MV':'HV';pe(V,old);pe(B,-old);if(!old||1){pe(fem?'MJg':'HJg',gordo);pe(B,-gordo);pe(fem?'MJm':'HJm',magro);pe(B,-magro);if(!fem){pe('HJf',mus);pe('HJ',-mus);}}}
+    const junta=(pref,n)=>{let o=null;for(const k in W){const nm=BL[pref+k]?pref+k:pref+(fem?'MJ':kid?'CM':'HJ');const a=n?vet(nm):TB[k][pref];o=o||new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]+=a[i]*W[k];}return o;};
+    const cab=junta('cab:',1),mao=junta('mao:',1),pes=junta('pe:',1),lv=junta('lv'),tr=junta('tr'),br=junta('br'),pn=junta('pn'),cs=junta('cs'),m={};
+    for(const k in W)for(const q in H.med[k]){const v=H.med[k][q];if(Array.isArray(v)){m[q]=m[q]||v.map(()=>0);v.forEach((x,i)=>m[q][i]+=x*W[k]);}else m[q]=(m[q]||0)+v*W[k];}m.elbow*=1.06;m.wrist*=1.05;
+    /* traços: cada um com o seu osso */
+    const T=Object.assign({},sp.tracos),t=(n,k)=>{if(tem(n))T[n]=T[n]??k;};
+    if(!sp.tracos||sp.sorteia){const s=r()*2-1,par=(a,b,k)=>{const q=(r()*2-1);t(q>0?a:b,Math.abs(q)*k);};
+      const e=kid?.45:1;t(FOR[Math.floor(r()*7)],(.45+.5*r())*e);par('nose-scale-vert-incr','nose-scale-vert-decr',.5*e);par('nose-width2-incr','nose-width2-decr',.7*e);par('nose-width3-incr','nose-width3-decr',.8*e);par('nose-scale-depth-incr','nose-scale-depth-decr',.6*e);par('nose-point-down','nose-point-up',.6*e);if(!kid&&r()<.5)t('nose-hump-incr',r()*.8);if(r()<.4)t('nose-volume-incr',r()*.6*e);
+      par('chin-height-incr','chin-height-decr',.5*e);par('chin-prominent-incr','chin-prominent-decr',.6*e);par('chin-width-incr','chin-width-decr',.7*e);if(!fem&&r()<.35)t('chin-cleft-incr',r()*.8);if(!fem&&!kid)t('chin-bones-incr',r()*.6);
+      par('cheek-bones-incr','cheek-bones-decr',.8*e);par('cheek-volume-incr','cheek-volume-decr',.6*e);par('eye-scale-incr','eye-scale-decr',.35*e);par('eye-trans-in','eye-trans-out',.5*e);par('eye-corner1-down','eye-corner1-up',.6*e);if(!kid)t('eye-eyefold-down',r()*.6);t('eye-bag-incr',old*.8+(kid?0:r()*.2));
+      par('brow-trans-down','brow-trans-up',.6*e);par('brow-angle-down','brow-angle-up',.6*e);if(!fem&&!kid)t('brow-trans-forward',r()*.5);par('mouth-scale-horiz-incr','mouth-scale-horiz-decr',.5*e);par('mouth-upperlip-volume-incr','mouth-upperlip-volume-decr',.6*e);par('mouth-lowerlip-volume-incr','mouth-lowerlip-volume-decr',.5*e);par('mouth-angles-up','mouth-angles-down',.4*e);par('ear-scale-incr','ear-scale-decr',.6*e);par('forehead-scale-vert-incr','forehead-scale-vert-decr',.5*e);
+      const A=H.tracos.filter(n=>n.startsWith('asym'));for(let i=0;i<4;i++)t(A[Math.floor(r()*A.length)],(r()-.5)*1.1);}
+    if(sp.gaunt&&!kid){t('head-fat-decr',Math.min(1,sp.gaunt*.6));T['cheek-inner-decr']=(T['cheek-inner-decr']||0)+sp.gaunt*.35;}
+    for(const n in T)if(BL['t:'+n])soma(cab,'t:'+n,T[n]);
+    return{m,cab,mao,pes,lv,tr,br,pn,cs,olho:m.olho,cas:m.cas,W};};
+}

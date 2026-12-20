@@ -1,0 +1,41 @@
+# Abertura: o afogamento, a lagoa e a estrada
+
+Código: `src/v8/79-lagoa.js` (lugar) e `src/v8/80-abertura.js` (roteiro).
+
+## Roteiro e tempos
+
+Tempos de uma partida sem erro, jogada pelo robô de teste.
+
+| Tempo | O que acontece | Comando ensinado |
+|---|---|---|
+| 0 a 10 s | Preto. Água abafada, corrente, coração. A luz chega devagar | nenhum |
+| 10 a 16 s | Pulso direito | interagir, "puxar" |
+| 16 a 21 s | Pulso esquerdo. A pele rasga | atacar, "golpear" |
+| 21 a 27 s | Cintura. O peso cai, o corpo sobe, o pé segura | bloquear, "firmar" |
+| 27 a 34 s | Tornozelo. Giro, silêncio, soltura | rolar, "girar" |
+| 34 a 44 s | Subida. O fôlego é negado uma vez perto da superfície | saltar, "nadar" |
+| 44 s | Emersão e nome do lugar | andar |
+| depois | Píer, fogo, trouxa, caldo, roupa, tocha, estrada, vila | interagir, tocha |
+
+## Regras
+
+- Errar custa ar e escurece a visão. Nunca mata e nunca recarrega. O ar para em 6%.
+- O aviso mostra a tecla atual, inclusive remapeada.
+- "Acordar no píer" só aparece na pausa, e só para quem já viu a abertura.
+- Não se salva durante o afogamento. Do nado em diante, sim.
+- Saves antigos abrem onde estavam, sem passar pela abertura.
+- Acessibilidade (Comandos): folga da janela de 1 a 3 vezes, segurar em vez de acertar o tempo, menos movimento, legendas.
+
+## Testado
+
+| Teste | Resultado |
+|---|---|
+| Partida sem erro | 44 s, 52 a 60 fps, sem erro de código |
+| 53 s só errando | vivo, ar em 6%, aviso visível |
+| 61 s parado | vivo, ar em 23% |
+| Segurar, com "interagir" remapeado para G | aviso mostra G; solta a corrente |
+| Pausa | tempo e ar congelam |
+| Salvar e continuar no píer e na estrada | mesma posição, itens e objetivo |
+| Dois saves antigos | abrem, regravam e importam |
+
+Não testado: controle, toque, e a escuta dos sons por uma pessoa.
