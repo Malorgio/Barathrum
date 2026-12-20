@@ -14,7 +14,7 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 1. Inventário e ficha do low poly restante | 100% (este documento) |
 | 2. Primeiro plano e rua da vila, antes e depois | 0% |
 | 3. Escala e textura por família de material | 0% |
-| 4. Catedral: massa e silhueta em preview | 0%, proposta abaixo |
+| 4. St. Cuthbert: massa e silhueta em preview | 80%: preview pronto, falta a aprovação |
 | 5. Catedral: pedra, janela, vitral, portal, torre | 0% |
 | 6. Catedral por dentro | 0% |
 | 7. Luz, som sagrado, noite e névoa | 0% |
@@ -109,3 +109,28 @@ A medição que vale é no M1 físico, só com o jogo aberto, antes e depois de 
 - **O Bispo Oco e o espólio dele vão para a cripta.** A chave do sacristão passa a abrir a cripta, não a igreja.
 - **A capela pequena sai e o adro se abre.** Doação, benzedeira e entrada da cripta passam para St. Cuthbert.
 - **A abside encosta no muro norte**, e a igreja passa a ser parte da defesa contra a névoa.
+
+## Fase 4: massa de St. Cuthbert (preview, aguardando aprovação)
+
+Código: `src/v8/89d-st-cuthbert.js`. Roda depois da vila (`89-*`) e tira da cena a capela de caixa, a fachada antiga, as torres, as barricadas, o cerco e as velas que ficavam no lugar. Mantém só a boca da cripta em (7, −34), que muda de lugar na fase 6.
+
+Foto: `previas/64-st-cuthbert-massa.jpg`, tirada da rua norte, do mercado, do adro, da estrada, de fora do anel, de oeste, à noite, com névoa da manhã e de cima.
+
+| Parte | Medida |
+|---|---|
+| Eixo | Portal ao sul em z = −28,5; a igreja corre para o norte até z ≈ −80 e atravessa o anel. |
+| Torre sineira sobre o portal | 8 × 8 m. Fuste até 19 m, sineira aberta até 26,4 m com o sino partido, parapeito, quatro pináculos e agulha octogonal de 16 m: ~43 m até a cruz. |
+| Nave | 10 m de largura, paredes de 15,5 m, telhado de 7,4 m. Naves laterais de 3,4 m e 7,2 m de altura. Cinco tramos com contraforte, pináculo e arcobotante de cada lado. |
+| Transepto | 27 m de ponta a ponta, rosácea e duas lancetas em cada ponta, lanterna sobre o cruzeiro. |
+| Coro e abside | Coro de 8 m; abside em meia volta de sete faces com contrafortes e janelas altas. |
+| Fundação | Plataforma de pedra mais larga que as paredes, que aparece onde o chão cai (lado leste). |
+| Custo | 4 malhas, uma por material (pedra, ardósia, vidro, bronze); ~11 mil triângulos. |
+
+Medição de FPS **não conclusiva**: havia outras cópias do jogo abertas. Mesmos pontos de antes: mercado 22,4 → 21,3 FPS (+11 chamadas), adro 23,9 → 17,1 (+16 chamadas, +35 mil triângulos). Repetir no M1 só com o jogo aberto.
+
+O que ainda é provisório nesta fase, e é de propósito: pedra lisa sem junta, janelas como vidro escuro, portal sem entalhe, sino sem detalhe. Isso tudo é a fase 5.
+
+Pontos para o Felipe decidir:
+1. Altura da torre (~43 m com a agulha): domina a vila de qualquer ponto. Pode baixar para ~36 m.
+2. Agulha de ardósia escura ou de pedra.
+3. A boca preta da cripta, ao lado do adro: vai para dentro da igreja (fase 6) ou fica fora, como entrada própria.
