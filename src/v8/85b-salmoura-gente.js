@@ -20,8 +20,13 @@
    ifigenia:[P(8,9.2,2257.0,2.9),P(13,-57.4,2246.2,-.5),P(15,9.2,2257.0,2.9),D(18.8,10)],
    otavio:[P(6,4.6,2288,-1.4),P(12,7.6,2281,1.4),fogo(18.8,-2.2),P(20.2,5.2,2292,-1.4)],
    perpetua:[P(7,2.4,2248,1.2),P(12,-64.4,2256.2,-.6),P(15,2.4,2248,1.2),D(18.6,6)],
-   domitila:[P(6,6.5,2254.8,-2.2),D(21.5,13)]};
+   domitila:[P(6,6.5,2254.8,-2.2),D(21.5,13)],
+   lino:[P(7,6.4,2284.5,-1.4),P(11,6.2,2248.4,1.2),P(13.5,8.4,2300,-1.5),fogo(16,1.7),D(17.6,9)],
+   marisa:[P(7.5,3.6,2246.4,1.0),P(12,-50,2246.2,-1.2),P(14,3.6,2246.4,1.0),fogo(15.8,-1.5),D(17.4,9)]};
   for(const id in Z)G[id].z=Z[id];
+  /* criança de Salmoura: segue o horário dela, sobre as tábuas; tempestade ou névoa fechada, em casa */
+  const _vk=villagerSchedule;villagerSchedule=function(v){const p=v.p&&G[v.p];if(!(p&&p.sal&&p.k1&&p.z))return _vk(v);const h=dayCycle.hour,L=p.z;let z=L[L.length-1];for(const q of L)if(h>=q[0])z=q;
+    if(weather.cur.storm>.5||weather.kind==='nevoa'&&weather.cur.fog>.0105||h<6.5)z=L[L.length-1];return{x:z[1],z:z[2],mode:z[3]};};
   const olha=v=>{const h=dayCycle.hour,L=G[v.p].z;let q=L[L.length-1];for(const e of L)if(h>=e[0])q=e;return q[4];};
   /* ================= CAMINHO SOBRE AS TÁBUAS ================= */
   const C=.7,X0=OX-84,Z0=2196,NX=230,NZ=196;let livre=null;
