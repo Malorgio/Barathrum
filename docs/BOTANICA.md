@@ -1,6 +1,6 @@
 # Botânica e alquimia: diagnóstico e proposta
 
-20/12/2026. Lido no código. Nada da proposta está no jogo.
+20/12/2026. As fases 3 e 4 estão no jogo (`src/v8/89c-flora.js`, prévia `previas/39-flora-no-chao.jpg`); o resto da proposta ainda não.
 
 ## O que existe
 
@@ -60,5 +60,18 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 | Fase | Estado |
 |---|---:|
 | 1. Auditoria | 100% |
-| 2. Bíblia da flora | 60%, aguarda aprovação |
-| 3 a 10 | 0% |
+| 2. Bíblia da flora | 100%, aprovada |
+| 3. Plantas no mundo | 100% |
+| 4. Colheita e rebrota | 100% |
+| 5 a 10 | 0% |
+
+## O que entrou nas fases 3 e 4
+
+- **Doze espécies no chão**, cada uma com modelo próprio: as doze primeiras do catálogo. As do Brejo, do Brasal, do Salar e da Ossada esperam os biomas.
+- **Lugar, estação e hora**: 55 manchas espalhadas pelo mapa. A espécie some fora da estação dela. Branca-de-cova e Pálida só se colhem de madrugada; Fecha-cedo fecha à noite e quando vem tempestade; os fungos só aparecem no dia seguinte à chuva. Fora da hora, a planta pode ser examinada, mas não colhida.
+- **Mancha com número**: cada mancha tem de 2 a 4 plantas. A colhida vira talo cortado e volta depois de 2 a 6 dias, conforme a espécie. As Pálidas renascem só quando a estação vira.
+- **Colher**: a colheita cansa um pouco e tem uma pausa entre uma planta e outra. Correndo, a planta se perde. Na primeira vez, a mensagem descreve o sinal da planta. Colher a Amarga de dia pode ser visto por alguém.
+- **Mercadoria**: cada espécie entra na mochila com peso, preço e ícone próprios. Fresca dura 2 dias; resina e raiz-de-ferro, 12. A feirante compra todas; a Mestra Iria compra as que curam.
+- **Desempenho**: uma chamada de desenho por espécie, e só para as espécies com mancha a menos de 90 m. Medido: 60 FPS nos campos do sul e no bosque morto; praça da vila 38,9 (antes, entre 31 e 35).
+- **Save**: guarda quanto sobrou em cada mancha, quando foi colhida e o último dia de chuva. Testado: colher, salvar e recarregar mantém tudo.
+- **Limitações**: os modelos são simples, de poucas partes. Ainda não há herbário, preparo nem efeito ao comer; isso é das fases 5 a 7.

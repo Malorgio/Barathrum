@@ -16,6 +16,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Ícone novo do app
 - [x] Casa do Belmiro e casa da credora por dentro
 - [x] Casas de ofício de Salmoura por dentro: fumo, sal, carpinteiro e velas
+- [x] Flora no chão: doze espécies com colheita e rebrota
 
 ## Salmoura (`CIDADES.md`)
 
@@ -98,8 +99,10 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Botânica e alquimia (`BOTANICA.md`)
 
-- [ ] Aprovar a bíblia da flora (60%)
-- [ ] Fases 3 a 10: plantas no mundo, colheita, alquimia
+- [x] Bíblia da flora aprovada
+- [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
+- [ ] Fase 5: herbário no bestiário (forma, depois nome, depois efeito)
+- [ ] Fases 6 a 10: preparos, efeitos com duração e toxicidade, veneno com testemunha, auditoria
 
 ## Paleta e filtros de cor (`COR.md`)
 
@@ -117,4 +120,4 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Repositório
 
 - [x] Levar a V8 para a `main`
-- [ ] Confirmar a origem e a licença da imagem do ícone em `CREDITOS.md`
+- [x] Registrar a origem do ícone em `CREDITOS.md` (gerado por IA; ferramenta não informada)

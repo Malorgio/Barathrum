@@ -100,6 +100,6 @@ Modelos de [Poly Haven](https://polyhaven.com), licença CC0, reduzidos por `fer
 
 Textura da madeira (`madeira_diff`, `madeira_nor`): recorte do banco do pacote SOI Tavern, de preço livre; o autor escreveu que é "free to use for any purpose". A casa, a lareira, a mesa, a cama, a porta e o telhado são do Barathrum.
 
-- Ícone do jogo (`assets/icone/original.webp`): imagem fornecida por quem dirige o projeto; origem e licença a confirmar.
+- Ícone do jogo (`assets/icone/original.webp`): imagem gerada por IA e fornecida por quem dirige o projeto. A ferramenta usada não foi informada; os termos de uso dela valem para o ícone.
 
 Pedra dos megalitos (`megalito_diff`): feita a partir de `tx_rm_grayrock_01`, do pacote Vivid Morrowind Repaint, pintado por Max Shawabkeh. O autor libera para qualquer uso as texturas sem origem externa na tabela do pacote; esta é uma delas. Reduzida e clareada. Não usamos deste pacote as texturas marcadas "Unknown" nem a "Bethesda Original".
