@@ -10,7 +10,7 @@
   tab(OX,2193.5,OX+.3,2202,3.5,groundH(OX,2193.5)+.02,DY,'rampa');
   via(V_.rua,3.5);via(V_.oeste,2.5);via(V_.leste,2.5);via(V_.baixoO,2.2);via(V_.baixoL,2.2);via(V_.pier,2.7);
   tab(OX+3.4,2239,OX+4.2,2258.5,23,DY,DY,'praca');tab(OX+5.6,2320.5,OX+12.4,2331,9,DY,DY,'farol');
-  tab(OX-57,2245,OX-65,2257,2.2,DY,DY);tab(OX-65,2257,OX-72,2269,2.2,DY,-6.9,'afunda');
+  tab(OX-57,2245,OX-65,2257,2.2,DY,DY);tab(OX-65,2257,OX-72,2269,2.2,DY,-5.95,'afunda');
   const _em=(t,x,z,m=0)=>{const dx=x-t.x,dz=z-t.z,a=dx*t.s+dz*t.c,b=dx*t.c-dz*t.s;return Math.abs(a)<=t.l/2+.18+m&&Math.abs(b)<=t.w/2+m?mix(t.y0,t.y1,clamp(a/t.l+.5,0,1)):null;};
   const dentro=(x,z)=>x>OX-110&&x<OX+95&&z>2190&&z<2345;
   S.piso=(x,z)=>{if(!dentro(x,z))return null;let h=null;for(const t of S.tab){const y=_em(t,x,z);if(y!==null&&(h===null||y>h))h=y;}return h;};

@@ -62,4 +62,4 @@
  V8.ladoSul=lado;
  V8.abrigos=[['O Abrigo da Garganta',560,11],['O Abrigo do Lenhador',1210,-11],['O Abrigo das Redes',1900,11]].map(([n,m,o])=>({n,o,...lado(m,o)}));
  V8.sinosSul=[300,880,1560,2290].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));
- V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20]]);}
+ V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20],[-378.20,-4.42,2279.27,.05,2.2,9]]);}

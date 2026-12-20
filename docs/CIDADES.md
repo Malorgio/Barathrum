@@ -50,7 +50,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 |---|---:|
 | 1. Terreno, estradas e planta | 100% |
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; interiores na fase 8 |
-| 6. Salmoura | 85%: cidade de pé, doze moradores, quatro bancas e barco; faltam os interiores e a capela |
+| 6. Salmoura | 90%: cidade, doze moradores, bancas, barco e capela por dentro; faltam as casas por dentro |
 | 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | 0% |
@@ -88,7 +88,8 @@ Prévias: `previas/34-salmoura.jpg` e `previas/35-gente-de-salmoura.jpg`. Códig
 - Doze moradores com nome, segredo, relações e horário (`35b-salmoura-elenco.js` e `85b-salmoura-gente.js`). Andam só sobre as tábuas e se trancam às 21h; o barqueiro continua no píer.
 - Quatro bancas. Peixe e sal custam metade; lenha, ferro, comida e erva valem mais que na vila. O diário guarda o preço visto e há quantos dias.
 - O barco de Otávio liga o píer à lagoa da vila pelo canal velho: 30 cobres, 5 horas, nunca com névoa fechada ou tempestade. Na lagoa, é preciso já ter conversado com ele.
-- **Ainda falta:** entrar nas casas, a capela por dentro e crianças. As portas só respondem por voz.
+- **Capela dos afogados, por dentro** (`88d-capela.js`, prévia `previas/36-capela-por-dentro.jpg`): o arco cedeu e a tábua que afunda leva até ele. Dentro há passarela sobre a água, bancos boiando, altar com sete velas, nomes riscados nas paredes e pegadas pequenas que só aparecem à noite. A tábua sem nome pede uma escolha: escrever o seu nome, escrever “ninguém” ou quebrá-la. A escolha fica salva, muda o que a Perpétua e o Belmiro pensam de você e vira boato.
+- **Ainda falta:** entrar nas casas e crianças. As portas só respondem por voz.
 - Andado por teclado: rua, píer do farol, ramo da capela e ramo leste. A beira segura o passo, e o farol barra. Os dois ramos de baixo não foram percorridos.
 - Save no píer e depois da travessia: volta ao mesmo lugar, com os cobres e os preços anotados.
 - Dia inteiro observado em seis horários: às 21h48 todos recolhidos, ninguém na água, 2 reposicionamentos fora da vista.
@@ -102,6 +103,6 @@ Prévias: `previas/34-salmoura.jpg` e `previas/35-gente-de-salmoura.jpg`. Códig
 | Vista do farol, 15h | 42,1 | 38,0 |
 | Praça em tempestade | 48,4 | 41,2 |
 
-Medido com os moradores presentes. Houve um engasgo isolado de cerca de 0,1 s na praça.
+Medido com os moradores presentes. Dentro da capela: 35,6 de média às 11h e 33,0 às 22h. Na praça, medições repetidas variaram de 28,8 a 38,9 com o mesmo número de chamadas de desenho; a variação é da máquina, não da capela. Houve um engasgo isolado de cerca de 0,1 s na praça.
 
 De muito longe, o farol ainda brilha pouco à noite; depende da etapa de cor.

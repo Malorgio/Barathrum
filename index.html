@@ -65269,7 +65269,7 @@ const V8={
  V8.ladoSul=lado;
  V8.abrigos=[['O Abrigo da Garganta',560,11],['O Abrigo do Lenhador',1210,-11],['O Abrigo das Redes',1900,11]].map(([n,m,o])=>({n,o,...lado(m,o)}));
  V8.sinosSul=[300,880,1560,2290].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));
- V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20]]);}
+ V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20],[-378.20,-4.42,2279.27,.05,2.2,9]]);}
 
 /* ---------- V8.2 — TERRITÓRIO ---------- */
 /* construtor de malha compartilhado pelos módulos V8 */
@@ -69003,7 +69003,7 @@ const V8dom=[];
   tab(OX,2193.5,OX+.3,2202,3.5,groundH(OX,2193.5)+.02,DY,'rampa');
   via(V_.rua,3.5);via(V_.oeste,2.5);via(V_.leste,2.5);via(V_.baixoO,2.2);via(V_.baixoL,2.2);via(V_.pier,2.7);
   tab(OX+3.4,2239,OX+4.2,2258.5,23,DY,DY,'praca');tab(OX+5.6,2320.5,OX+12.4,2331,9,DY,DY,'farol');
-  tab(OX-57,2245,OX-65,2257,2.2,DY,DY);tab(OX-65,2257,OX-72,2269,2.2,DY,-6.9,'afunda');
+  tab(OX-57,2245,OX-65,2257,2.2,DY,DY);tab(OX-65,2257,OX-72,2269,2.2,DY,-5.95,'afunda');
   const _em=(t,x,z,m=0)=>{const dx=x-t.x,dz=z-t.z,a=dx*t.s+dz*t.c,b=dx*t.c-dz*t.s;return Math.abs(a)<=t.l/2+.18+m&&Math.abs(b)<=t.w/2+m?mix(t.y0,t.y1,clamp(a/t.l+.5,0,1)):null;};
   const dentro=(x,z)=>x>OX-110&&x<OX+95&&z>2190&&z<2345;
   S.piso=(x,z)=>{if(!dentro(x,z))return null;let h=null;for(const t of S.tab){const y=_em(t,x,z);if(y!==null&&(h===null||y>h))h=y;}return h;};
@@ -69750,13 +69750,13 @@ const V8dom=[];
   {const{x,z,ry}=S.capela,M=M4(x,-8.6,z,.05,ry,-.07),l=em(x,z,pedM),W=6.4,D=10,H=5.4,p=(a,b,w,h,o)=>{const q=[peca(a.distanceTo(b),w,h,{n:2,q:1,e:.02}),eixo(a,b,o||(Math.abs(b.y-a.y)>a.distanceTo(b)*.7?V(1,0,0):V(0,1,0))),r_(.45,.75)];q[1].premultiply(M);em(x,z,madF).push(q);SOM.push(q);};
    const muro=(a,b,y0,y1,furo)=>{const L=hyp(b[0]-a[0],b[1]-a[1]),n=Math.round(L/.62),m=Math.round((y1-y0)/.46),dx=(b[0]-a[0])/L,dz=(b[1]-a[1])/L;for(let j=0;j<m;j++)for(let i=0;i<n;i++){const s=(i+.5+(j%2)*.5)*L/n,y=y0+(j+.5)*(y1-y0)/m;if(s>L||furo&&furo(s-L/2,y)||j>m-3&&R()<.28)continue;l.push([V8.oficina.bloco[R()*5|0],M4(a[0]+dx*s,y,a[1]+dz*s,r_(-.03,.03),-Math.atan2(dz,dx)+r_(-.04,.04),r_(-.03,.03),L/n*1.05,(y1-y0)/m*1.07,.52).premultiply(M),r_(.9,1.35)*mix(.5,1,ss(1.8,3.4,y))]);}};
    const arco=(w,h)=>(s,y)=>Math.abs(s)<w&&y<h+Math.sqrt(Math.max(0,w*w-s*s))*1.3;
-   muro([-W/2,D/2],[W/2,D/2],0,H,arco(.95,2.9));muro([W/2,-D/2],[-W/2,-D/2],0,H);for(const s of[-1,1])muro([s*W/2,-D/2],[s*W/2,D/2],0,H,(u,y)=>[-2.8,0,2.8].some(k=>Math.abs(u-k)<.38&&y>2.2&&y<4.3));
+   muro([-W/2,D/2],[W/2,D/2],0,H,arco(1.15,3.6));muro([W/2,-D/2],[-W/2,-D/2],0,H);for(const s of[-1,1])muro([s*W/2,-D/2],[s*W/2,D/2],0,H,(u,y)=>[-2.8,0,2.8].some(k=>Math.abs(u-k)<.38&&y>2.2&&y<4.3));
    for(let i=0;i<=6;i++){const k=-D/2+i*D/6;if(i===3)continue;for(const s of[-1,1])p(V(s*(W/2+.25),H-.1,k),V(0,H+3.3,k),.16,.2);}p(V(0,H+3.35,-D/2-.2),V(0,H+3.1,D/2+.2),.2,.2);
    for(const s of[-1,1])for(let k=0;k<11;k++){const t=(k+.5)/11;for(let j=0;j<3;j++){const z0=-D/2+j*D/3-.1,z1=z0+D/3+.1;if(R()<(s>0?.42:.16))continue;p(V(s*(W/2+.3)*(1-t),H+.06+3.3*t,z0),V(s*(W/2+.3)*(1-t),H+.06+3.3*t,z1),.36,.05,V(s*.7,-.7,0));}}
    /* torre com o sino que a maré toca */const T=2.1,tz=D/2-1.2;for(const a of[-1,1])for(const b of[-1,1])p(V(a*T/2,H+1.4,tz+b*T/2),V(a*T/2*.92,H+6.6,tz+b*T/2*.92),.24,.24);for(const y of[4.4,6.5])for(const a of[-1,1]){p(V(-T/2,H+y,tz+a*T/2),V(T/2,H+y,tz+a*T/2),.16,.18);p(V(a*T/2,H+y,tz-T/2),V(a*T/2,H+y,tz+T/2),.16,.18);}
    for(const e of[[new T3.ConeGeometry(1.95,3.4,4,1).rotateY(Math.PI/4),M4(0,H+8.2,tz).premultiply(M),.55]]){em(x,z,madF).push(e);SOM.push(e);}fer(new T3.LatheGeometry([[.001,.8],[.16,.76],[.27,.5],[.36,.1],[.46,0],[.36,.05],[.001,.65]].map(q=>new T3.Vector2(...q)),18),M4(0,H+5.3,tz).premultiply(M),1.4);p(V(0,H+9.8,tz),V(0,H+11.3,tz),.09,.09);p(V(-.45,H+10.8,tz),V(.45,H+10.8,tz),.09,.09);
-   for(let k=0;k<13;k++){const a=V(r_(-4.5,4.5),0,r_(-6.5,6.5)).applyMatrix4(M);pau(V(a.x,-9,a.z),V(a.x+r_(-.3,.3),AG+r_(.3,1.1),a.z+r_(-.3,.3)),.10,.10,.5);}
-   S.barra.push({x,z,ry,w:W/2+.4,d:D/2+.4});addInteract('vila',OX-70.6,2266.6,3,'Ouvir a capela',()=>{V8.tocaSino&&V8.tocaSino(x,z,.5);showDialogue('A capela dos afogados','A água entra e sai pela porta, devagar, como quem respira. O sino bate sem ninguém. Lá dentro, riscados na parede, nomes. Um deles ainda pinga.');});}
+   for(let k=0;k<13;k++){let u=r_(-4.5,4.5),w=r_(-6.5,6.5);if(Math.abs(u)<W/2+.5&&Math.abs(w)<D/2+.5)u=Math.sign(u||1)*(W/2+.5+Math.abs(u)*.2);const a=V(u,0,w).applyMatrix4(M);pau(V(a.x,-9,a.z),V(a.x+r_(-.3,.3),AG+r_(.3,1.1),a.z+r_(-.3,.3)),.10,.10,.5);}
+   {const cs=Math.cos(ry),sn=Math.sin(ry),B=(u,v,w,d)=>S.barra.push({x:x+u*cs+v*sn,z:z-u*sn+v*cs,ry,w,d});B(0,-D/2,W/2+.4,.42);for(const s of[-1,1]){B(s*W/2,0,.42,D/2+.4);B(s*(W/2+1.15)/2,D/2,(W/2-1.15)/2+.1,.42);}}addInteract('vila',OX-70.6,2266.6,2.2,'Ouvir a capela',()=>{V8.tocaSino&&V8.tocaSino(x,z,.5);showDialogue('A capela dos afogados','A água entra e sai pela porta, devagar, como quem respira. O sino bate sem ninguém. Lá dentro, riscados na parede, nomes. Um deles ainda pinga.');});}
   /* ================= FOGO NA PRAÇA ================= */
   {const x=OX+4.6,z=2253.4;for(let k=0;k<9;k++){const a=k/9*6.283;em(x,z,pedM).push([V8.oficina.bloco[k%5],M4(x+Math.cos(a)*.62,DY+.12,z+Math.sin(a)*.62,0,a,0,.34,.28,.3),1.1]);}em(x,z,pedM).push([new T3.CircleGeometry(.95,14).rotateX(-Math.PI/2),M4(x,DY+.03,z),.5]);for(let k=0;k<4;k++)pau(V(x-Math.cos(k*1.6)*.42,DY+.12,z-Math.sin(k*1.6)*.42),V(x+Math.cos(k*1.6)*.36,DY+.30,z+Math.sin(k*1.6)*.36),.10,.10,.3);S.circ.push([x,z,.75]);
    /* a chama e a luz nascem em 15-longe */addInteract('vila',x,z,2.6,'Aquecer-se no fogo da praça',()=>restAt(x,z,'o fogo de Salmoura'));
@@ -69771,6 +69771,61 @@ const V8dom=[];
     const h=dayCycle.hour,no=clamp(ss(16.4,18.6,h)+ss(7.4,5.8,h),0,1),c=tf%9,pis=ss(0,.5,c)*ss(3.6,3.0,c)+ss(4.2,4.7,c)*ss(6.2,5.6,c);
     luzM.color.setRGB(1.0,.55,.2).multiplyScalar(.10+1.3*no*(.94+.06*Math.sin(tf*9)));halos.material.opacity=no;halos.material.color.setRGB(1,.34,.05).multiplyScalar(1.15);poca.material.opacity=.85*no*(.95+.05*Math.sin(tf*7.3));
     fM.color.setRGB(1,.66,.24).multiplyScalar(.25+(.9+.8*no)*pis);fHalo.material.color.setRGB(1,.40,.07).multiplyScalar(1+1.2*no);const nev=Math.exp(-Math.max(0,d-60)*.0016);fHalo.material.opacity=(.35+.5*no)*pis*nev;fHalo.scale.setScalar(mix(20,90,clamp(d/900,0,1)));_f.copy(camera.position).sub(fLuz.position).normalize();fHalo.position.copy(fLuz.position).addScaledVector(_f,3.2);};
+}
+
+/* ---------- V8.26 — A CAPELA DOS AFOGADOS, POR DENTRO ----------
+   O arco cedeu e a tábua que afunda leva até ele. Dentro, uma passarela de tábua
+   sobre a água, os bancos boiando, o altar com sete velas pequenas, os nomes
+   riscados nas paredes e a tábua que ainda não tem nome. */
+{
+  const S=V8.salmoura,{x:CX,z:CZ,ry}=S.capela,cs=Math.cos(ry),sn=Math.sin(ry),hyp=Math.hypot,{ss,clamp}=V8,{peca,eixo,M4,madF}=V8.oficina,V=(x,y,z)=>new T3.Vector3(x,y,z),R=V8.rnd(7071),r_=(a,b)=>a+(b-a)*R(),AG=V8.sul.LAGO.y,YC=-5.68,W=6.4,D=10;
+  const L=(u,v)=>[CX+u*cs+v*sn,CZ-u*sn+v*cs],LU=(x,z)=>{const dx=x-CX,dz=z-CZ;return[dx*cs-dz*sn,dx*sn+dz*cs];};
+  const lista=new Map(),em=m=>{let l=lista.get(m);if(!l)lista.set(m,l=[]);return l;};
+  const pau=(a,b,w,h,t=1,o={})=>em(madF).push([peca(a.distanceTo(b),w,h,{n:1,q:1,e:.015,...o}),eixo(a,b,o.lado||(Math.abs(b.y-a.y)>a.distanceTo(b)*.7?V(1,0,0):V(0,1,0))),t*r_(.62,.9)]);
+  /* ---- a passarela: onde se pisa (85 lê S.tab) e o que se vê ---- */
+  const tab=(u0,v0,u1,v1,w,y0=YC,y1=YC,nome='capela')=>{const[x0,z0]=L(u0,v0),[x1,z1]=L(u1,v1),l=hyp(x1-x0,z1-z0),t={x:(x0+x1)/2,z:(z0+z1)/2,l,w,s:(x1-x0)/l,c:(z1-z0)/l,y0,y1,nome};S.tab.push(t);
+    const P=(a,b,dy=0)=>V(t.x+t.s*a+t.c*b,y0+(y1-y0)*clamp(a/l+.5,0,1)+dy,t.z+t.c*a-t.s*b),u=V(t.s,(y1-y0)/l,t.c).normalize();
+    for(let a=-l/2+.08;a<l/2;){const q=r_(.2,.28),fal=R()<.06;if(!fal)pau(P(a,-w/2+r_(-.06,.08),-.03),P(a,w/2+r_(-.08,.06),-.03+r_(-.015,.015)),q-.025,.05,r_(.55,.95),{lado:u,e:.005});a+=q;}
+    for(const b of[-w/2+.12,w/2-.12]){pau(P(-l/2,b,-.13),P(l/2,b,-.13),.12,.15,.55);for(let a=-l/2+.3;a<l/2;a+=1.9){const p=P(a,b,-.1);pau(V(p.x+r_(-.06,.06),-8.9,p.z+r_(-.06,.06)),p,.14,.14,.45);}}};
+  /* da ponta da tábua que afunda até o arco */
+  {const t=S.tab.find(t=>t.nome==='afunda'),e=[t.x+t.s*t.l/2,t.z+t.c*t.l/2],q=LU(...e);tab(q[0],q[1],0,3.7,1.5,-5.95,YC,'capelaPorta');}
+  tab(0,3.7,-2.05,2.9,1.1);tab(-2.05,2.9,-2.05,-2.3,1.1);tab(0,3.7,2.05,2.9,1.1);tab(2.05,2.9,2.05,-2.3,1.1);tab(-2.55,-3.45,2.55,-3.45,1.9,YC+.12,YC+.12,'altar');
+  /* ---- bancos: a fila da frente boia, a de trás afundou de lado ---- */
+  for(const[v,k]of[[1.6,0],[.3,.12],[-1.0,.25],[-2.0,.5]])for(const s of[-1,1]){if(R()<.18)continue;const u0=s*.12,u1=s*r_(1.05,1.25),y=AG+.04-k*.6+r_(-.05,.05),i=r_(-.25,.25)*(1+k*2),A=([a,b])=>V(a,y,b);
+    const p0=L(u0,v),p1=L(u1,v+r_(-.15,.15)),c0=A(p0),c1=A(p1);c1.y+=i*.3;pau(c0,c1,.34,.06,.8);const b0=L(u0,v-.22),b1=L(u1,v-.24);pau(V(b0[0],y+.32,b0[1]),V(b1[0],y+.32+i*.3,b1[1]),.06,.26,.7);}
+  /* ---- altar, velas e a tábua sem nome ---- */
+  const pedM=V8.rockM;{const[x,z]=L(0,-4.45);em(pedM).push([new T3.BoxGeometry(1.55,1.0,.72),M4(x,YC+.12+.5,z,0,ry,.02),.9],[new T3.BoxGeometry(1.75,.1,.86),M4(x,YC+.12+1.02,z,0,ry,.02),1.1]);}
+  const chM=new T3.MeshBasicMaterial({color:0xffb050});chM.userData.v8a=true;const ceraM=new T3.MeshStandardMaterial({color:0xcfc3a2,roughness:.7,emissive:0x4a2a10,emissiveIntensity:.35});
+  for(const[i,u]of[-.55,-.36,-.18,0,.2,.38,.56].entries()){const[x,z]=L(u,-4.45+(i%2?.08:-.06)),h=r_(.06,.16);em(ceraM).push([new T3.CylinderGeometry(.025,.028,h,8),M4(x,YC+1.17+h/2-.05,z),1]);if(i!==3)em(chM).push([new T3.ConeGeometry(.013,.05,6),M4(x,YC+1.17+h-.02,z),1]);}
+  {const[x,z]=L(.95,-4.0);pau(V(x,YC+.14,z),V(x+sn*.05,YC+1.35,z+cs*.05),.26,.035,1.2,{lado:V(sn,0,cs)});}
+  /* ---- nomes riscados ---- */
+  const NOMES=['Teodoro Três-Cascos','Graciana Pavio','Lúcia, nove anos','Amâncio da Rede','Joaquina Sal','Firmo','Rita Linha-Curta','os dois do Bento-Velho','Clemente','Antônia Fumaça','Nuno do Remo','Zélia','Bartolomeu, que sabia nadar','Isaura','Matias Torto','Celeste','Josué','a menina do farol','Gervásio','Ludovina','Dorotéia','Abílio','Sebastião Remo-Curto','Brígida','Lino','Olímpia','Vicente','Custódia','Aurélio'];
+  const quadro=(sem,lista)=>{const c=document.createElement('canvas');c.width=1024;c.height=256;const g=c.getContext('2d'),r=V8.rnd(sem);g.lineCap='round';
+    for(let k=0;k<70;k++){g.strokeStyle='rgba(210,205,190,'+(.08+r()*.12)+')';g.lineWidth=1+r()*2;g.beginPath();const x=r()*1024,y=r()*256;g.moveTo(x,y);g.lineTo(x+(r()-.5)*90,y+(r()-.5)*30);g.stroke();}
+    let x=20,y=46;for(const n of lista){g.save();g.font='italic '+Math.round(26+r()*10)+'px Georgia, serif';const w=g.measureText(n).width;if(x+w>1000){x=20+r()*30;y+=50;}if(y>240)break;g.translate(x,y);g.rotate((r()-.5)*.08);g.fillStyle='rgba(222,214,196,'+(.42+r()*.3)+')';g.fillText(n,0,0);g.strokeStyle='rgba(30,26,22,.5)';g.lineWidth=1;g.strokeText(n,1,1);g.restore();x+=w+30+r()*40;}
+    if(sem===2){g.strokeStyle='rgba(225,218,200,.7)';g.lineWidth=3;g.strokeRect(780,180,190,52);}const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;t.anisotropy=4;return t;};
+  const parede=[];for(const s of[-1,1]){const m=new T3.MeshStandardMaterial({map:quadro(s<0?1:2,s<0?NOMES.slice(0,15):NOMES.slice(15)),transparent:true,depthWrite:false,roughness:1,polygonOffset:true,polygonOffsetFactor:-2});const o=new T3.Mesh(new T3.PlaneGeometry(7.6,1.1),m),[x,z]=L(s*(W/2-.34),-.2);o.position.set(x,YC+.95,z);o.rotation.y=ry-s*Math.PI/2;o.renderOrder=3;o.userData.keep=true;parede.push(o);}
+  /* ---- pegadas pequenas, molhadas, só à noite ---- */
+  const pe=new T3.InstancedMesh(new T3.CircleGeometry(.5,10).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({color:0x050608,transparent:true,opacity:.55,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-3}),7);
+  for(let i=0;i<7;i++){const[x,z]=L((i%2?.12:-.12)+.05*Math.sin(i),-2.55-i*.27),m=M4(x,YC+.125,z,0,ry,0,.09,1,.17);pe.setMatrixAt(i,m);}pe.userData.keep=true;pe.renderOrder=4;
+  /* ---- entrega ---- */
+  const G=[...parede,pe];for(const[m,l]of lista)G.push(V8.junta(l,m,'capela',false));for(const o of G)if(!o.parent)scene.add(o);S.grupoCapela=G;
+  const dentro=V8.naCapela=(x,z,m=0)=>{const[u,v]=LU(x,z);return Math.abs(u)<W/2-.3+m&&v>-D/2+.3-m&&v<D/2-.1+m;};
+  let vis=null;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);const p=player.pos,d=player.zone==='vila'?hyp(p.x-CX,p.z-CZ):1e9,v=d<140;if(v!==vis){vis=v;for(const o of G)o.visible=v;}if(!v)return;const h=dayCycle.hour;pe.visible=h>=20||h<5;};
+  /* a câmera fica dentro das paredes quando você está dentro, e fora delas quando está fora */
+  const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;const pi=dentro(player.pos.x,player.pos.z,.6),[u,v]=LU(x,z);if(pi)return y>-3.0||Math.abs(u)>W/2-.32||v<-D/2+.32||v>D/2+.25&&Math.abs(u)>1.0;return Math.abs(u)<W/2+.32&&Math.abs(v)<D/2+.32&&y<-1.2;};
+  /* ---- o que se lê e o que se escolhe ---- */
+  const C=V8.capela={c:0};
+  const lerN=s=>showDialogue('Nomes riscados',s<0?'Teodoro Três-Cascos. Graciana Pavio. Lúcia, nove anos. Os riscos são de faca, de prego, de unha. Ao lado de cada nome alguém escreveu a mesma palavra pequena: acidente.':'Mais nomes, mais antigos, alguns por cima de outros. No fim da parede, um quadro riscado em volta de nada. A pedra ali está molhada, e só ali.');
+  for(const s of[-1,1]){const[x,z]=L(s*2.05,-.3);addInteract('vila',x,z,1.7,'Ler os nomes riscados',()=>lerN(s));}
+  {const[x,z]=L(0,-3.6);addInteract('vila',x,z,1.5,'Olhar o altar',()=>showDialogue('O altar',(dayCycle.hour>=20||dayCycle.hour<5?'Há pegadas pequenas no tabuado, molhadas, que vêm da água até o altar e não voltam. ':'')+'Sete velas pequenas, de sebo de peixe. A cera ainda está mole. Ninguém em Salmoura admite que vem aqui.'));}
+  const FIM={1:'A tábua tem o seu nome agora, em letra tremida. A água em volta do altar parou de mexer.',2:'Está escrito “ninguém”. Alguém, embaixo, riscou com a unha um ponto de interrogação.',3:'A tábua está em dois pedaços, boiando. Um deles voltou para perto do altar, sozinho.'};
+  {const[x,z]=L(.95,-3.75);addInteract('vila',x,z,1.4,'A tábua sem nome',V8.tabuaSemNome=()=>{if(C.c)return showDialogue('A tábua',FIM[C.c]);openChoice('A tábua sem nome','Uma tábua de mastro, nova, encostada no altar. Já tem o prego. Falta o nome do próximo acidente. Há um toco de carvão em cima dela.',[
+    ['Escrever o seu nome',()=>{C.c=1;V8.lembra&&V8.lembra('perpetua','escreveu o próprio nome na tábua',3);V8.lembra&&V8.lembra('belmiro','escreveu o próprio nome na tábua',-1);addKarma&&addKarma(3);V8.espalha&&V8.espalha('O de fora escreveu o próprio nome na tábua da capela.','O de fora já morreu afogado. Anda por aí de teimoso.');showDialogue('A tábua',FIM[1]);}],
+    ['Escrever “ninguém”',()=>{C.c=2;V8.lembra&&V8.lembra('perpetua','escreveu ninguém na tábua',1.5);V8.espalha&&V8.espalha('Alguém escreveu “ninguém” na tábua da capela.','A capela escreveu sozinha na própria tábua.');showDialogue('A tábua',FIM[2]);}],
+    ['Quebrar a tábua no joelho',()=>{C.c=3;V8.lembra&&V8.lembra('perpetua','quebrou a tábua do acidente',2.5);V8.lembra&&V8.lembra('belmiro','quebrou a tábua',-2);V8.som&&V8.som('galho',x,z,{v:.6,ref:5,legenda:'a madeira estala'});V8.espalha&&V8.espalha('Quebraram a tábua do mastro. Este ano não tem nome.','Este ano o lago vai escolher sozinho.');showDialogue('A tábua',FIM[3]);}],
+    ['Deixar como está',null]]);});}
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),capela:C.c});const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);C.c=[1,2,3].includes(d.capela)?d.capela:0;};
 }
 
 /* ---------- V8.19 — A PRAÇA E A BORDA DA VILA ----------
