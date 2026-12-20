@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas do ramo leste.
+Última revisão: 20/12/2026, depois das casas de ofício de Salmoura.
 
 ## Já feito nesta versão (V8)
 
@@ -15,10 +15,11 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Som audível: mesa de saída com ganho e limitador
 - [x] Ícone novo do app
 - [x] Casa do Belmiro e casa da credora por dentro
+- [x] Casas de ofício de Salmoura por dentro: fumo, sal, carpinteiro e velas
 
 ## Salmoura (`CIDADES.md`)
 
-- [ ] As outras catorze casas por dentro, ou ao menos as de quem tem ofício
+- [ ] As outras dez casas de Salmoura por dentro
 - [ ] Crianças
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
