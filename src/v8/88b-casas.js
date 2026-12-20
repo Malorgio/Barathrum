@@ -3,23 +3,23 @@
    o chão, enxaimel, cal ou tábua, palha ou tabuinha. Cada ofício muda a casa e
    o que fica encostado nela. Tudo fundido por setor; nenhuma casa é cópia. */
 {
-  const {ss,clamp,mix}=V8,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),{peca,eixo,M4,madF,ferF,palF,calF,relevo}=V8.oficina,h_=groundH;
+  const {ss,clamp,mix}=V8,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),{peca,eixo,M4,madF,ferF,palF,calF,relevo}=V8.oficina;let YF=null;const h_=(x,z)=>YF===null?groundH(x,z):YF;/* sobre estacas o chão é o tabuado */
   const SET=new Map(),em=(x,z,m)=>{const k=Math.floor((x+40)/80)+'_'+Math.floor((z+40)/80);let s=SET.get(k);if(!s)SET.set(k,s=new Map());let l=s.get(m);if(!l)s.set(m,l=[]);return l;};
   const calM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,bumpMap:relevo,bumpScale:1.8,vertexColors:true});calM.userData.v8a=true;
   const pedM=V8.rockM,panM=new THREE.MeshStandardMaterial({color:0xffffff,map:texCloth,bumpMap:texCloth,bumpScale:.4,roughness:1,vertexColors:true,side:THREE.DoubleSide}),terM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true});
   const TOM=[[.36,.295,.205],[.335,.235,.15],[.29,.265,.215],[.38,.31,.185],[.275,.195,.145],[.315,.285,.225]];
   /* o que cada lugar é: pisos, térreo, teto, inclinação, ofício */
   const VELHA={'15_-15':['moinho',2,'pedra','palha'],'-21_3':['cirurgia',1,'cal','tabua'],'21_4':['ferreiro',1,'pedra','tabua'],'-13_17':['vazia',1,'cal','palha'],'14_18':['feira',2,'cal','tabua'],'-27_-22':['pastor',1,'tabua','palha'],'28_-26':['arado',1,'cal','palha'],'0_30':['velho',1,'cal','palha'],'-25_20':['celeiro',1,'tabua','palha'],'31_24':['taverna',2,'pedra','tabua'],'-8_27':['cabana',1,'tabua','palha'],'-34_70':['morta',1,'cal','palha'],'52_66':['morta',1,'tabua','palha'],'-62_-18':['morta',1,'cal','palha']};
-  const NOVA={padaria:[1,'cal','tabua'],sobrado:[2,'pedra','tabua'],sineiro:[2,'cal','palha'],lavadeira:[1,'cal','palha'],curtume:[1,'tabua','tabua'],borda:[1,'cal','palha'],coveiro:[1,'tabua','palha'],pescador:[1,'tabua','tabua'],guarita:[2,'pedra','tabua'],caravana:[1,'tabua','palha'],lenhador:[1,'tabua','palha'],aprendizes:[1,'cal','palha'],cervejaria:[1,'pedra','palha'],ervas:[1,'cal','palha']};
+  const NOVA={padaria:[1,'cal','tabua'],sobrado:[2,'pedra','tabua'],sineiro:[2,'cal','palha'],lavadeira:[1,'cal','palha'],curtume:[1,'tabua','tabua'],borda:[1,'cal','palha'],coveiro:[1,'tabua','palha'],pescador:[1,'tabua','tabua'],guarita:[2,'pedra','tabua'],caravana:[1,'tabua','palha'],lenhador:[1,'tabua','palha'],aprendizes:[1,'cal','palha'],cervejaria:[1,'pedra','palha'],ervas:[1,'cal','palha'],sRede:[1,'tabua','palha'],sFumo:[1,'tabua','tabua'],sPobre:[1,'tabua','palha'],sSal:[1,'tabua','tabua'],sTorto:[1,'cal','palha'],sVelas:[1,'cal','tabua'],sBarcos:[2,'tabua','tabua'],sCredora:[2,'cal','tabua'],sEstaleiro:[1,'tabua','tabua']};
   const cx=(w,h,d,a=1,b=1,c=1)=>{const g=new THREE.BoxGeometry(w,h,d,a,b,c),u=g.attributes.uv,n=g.attributes.normal,o=Math.random()*3;for(let i=0;i<u.count;i++){const X=Math.abs(n.getX(i))>.5,Y=Math.abs(n.getY(i))>.5;u.setXY(i,u.getX(i)*(X?d:w)*.42+o,u.getY(i)*(Y?d:h)*.42+o*.7);}return g;};
   /* vidro de vela: três turnos. 0 apaga cedo, 1 depois da ceia, 2 vela a noite toda */
   const JAN=[0,1,2].map(()=>{const m=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true});m.userData.v8a=true;return m;}),vidro=k=>{const g=new THREE.PlaneGeometry(.60,.74,4,5),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i)/.3,y=p.getY(i)/.37,f=Math.exp(-(x*x*.8+(y+.45)*(y+.45)*1.1)),m=.18+1.0*f;c.push(m,m*mix(.36,.56,f),m*mix(.07,.20,f));}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g;};
   {const t0=V8.tickPoderes,APAGA=[21.3,23,99];V8.janelas=JAN;V8.tickPoderes=function(dt){t0(dt);if(player.zone!=='vila')return;const h=dayCycle.hour,n=performance.now()*.001;JAN.forEach((m,k)=>{const no=ss(16.6,18.6,h)+ss(7.2,5.8,h),sono=k<2?(h>12?ss(APAGA[k]+.15,APAGA[k],h):ss(4.6+k*.3,5.1+k*.3,h)):1,tr=.93+.05*Math.sin(n*7.3+k*2)+.02*Math.sin(n*17+k);m.color.setScalar(.055+clamp(no,0,1)*sono*.44*tr);});};}
   const SOMB=[];V8.casaConta={};
-  CASAS.forEach((c0,ix)=>{
+  CASAS.concat(V8.salmoura.casas).forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
     const[of,PIS,BASE,TETO]=c0.id?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
-    const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}{const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}c0.FL=FL;
+    const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}c0.FL=FL;
     const H=of==='celeiro'?3.5:of==='taverna'?2.7:Math.min(3.1,c0.id?c0.h:c0.h-.6),AV=PIS>1?.34:0,H2=PIS>1?H+.16+(of==='guarita'?2.1:2.25):H,DT=D+AV*2,WT=W+(of==='sobrado'||of==='taverna'?.3:0);
     const L=new Map(),a=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;},chao=(x,z)=>h_(...mundo(x,z))-FL;
     const pau=(p,q,w,h,t=1,o={})=>a(madF).push([peca(p.distanceTo(q),w,h,{n:1,e:.012,q:Math.min(w,h)<.125||undefined,...o}),eixo(p,q,o.lado||(Math.abs(q.y-p.y)>p.distanceTo(q)*.8?V(1,0,0):V(0,1,0))),t*r_(.72,1)]);
@@ -29,7 +29,7 @@
     const FACES=(w,d)=>[[V(-w/2,0,d/2),V(w/2,0,d/2),V(0,0,1)],[V(w/2,0,-d/2),V(-w/2,0,-d/2),V(0,0,-1)],[V(w/2,0,d/2),V(w/2,0,-d/2),V(1,0,0)],[V(-w/2,0,-d/2),V(-w/2,0,d/2),V(-1,0,0)]];
     const PD=[1.75,1.68,1.50];
     /* ---- base de pedra até o chão, saliente ---- */
-    for(const[A,B,n]of FACES(W+.26,D+.26)){pano(pedM,A,B,MN-FL-.35,.04,n,PD,.42,.4);}
+    if(YF===null)for(const[A,B,n]of FACES(W+.26,D+.26)){pano(pedM,A,B,MN-FL-.35,.04,n,PD,.42,.4);}
     {const g=new THREE.BoxGeometry(W+.26,.06,D+.26);a(pedM).push([g,M4(0,.02,0),.9]);}
     /* ---- paredes ---- */
     const jan=[],bate=morta&&R()<.5;
@@ -112,7 +112,7 @@
       const MB=new THREE.Matrix4().compose(V(CX,FL,CZ),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,RY,0)),V(1,1,1));for(let i=k;i<SOMB.length;i++)SOMB[i][1].premultiply(MB);}
     /* ---- entrega ao setor ---- */
     const MB=new THREE.Matrix4().compose(V(CX,FL,CZ),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,RY,0)),V(1,1,1));for(const[m,l]of L)for(const q of l){q[1]=q[1].clone().premultiply(MB);em(CX,CZ,m).push(q);}
-  });
+  });YF=null;
   /* ================= CERCA DE QUINTAL: pau fincado e duas varas ================= */
   {const R=V8.rnd(515),r_=(a,b)=>a+(b-a)*R();for(const[x0,z0,x1,z1]of QUINTAIS){const l=hyp(x1-x0,z1-z0),n=Math.max(1,Math.round(l/1.25)),P=[];for(let i=0;i<=n;i++){const x=mix(x0,x1,i/n),z=mix(z0,z1,i/n),y=h_(x,z),t=V(x+r_(-.05,.05),y+r_(.92,1.12),z+r_(-.05,.05));em(x,z,madF).push([peca(1.35,.11,.10,{n:1,q:1,fim:.8}),eixo(V(x,y-.28,z),t,V(1,0,0)),r_(.5,.85)]);P.push([V(x,y,z),t]);}
      for(let i=1;i<P.length;i++)for(const k of[.42,.82]){const p=P[i-1][0].clone().lerp(P[i-1][1],k+r_(-.05,.05)),q=P[i][0].clone().lerp(P[i][1],k+r_(-.05,.05));em(p.x,p.z,madF).push([peca(p.distanceTo(q)+.14,.075,.05,{n:1,q:1,e:.03}),eixo(p,q,V(0,1,0)),r_(.55,.9)]);}}}

@@ -1,6 +1,6 @@
 # Cinco cidades e nova vila
 
-20/12/2026. As fases 1 e 2 estão no jogo; as cidades, ainda não. Planta: `previas/27-planta-vila-da-neblina.jpg`.
+20/12/2026. As fases 1 e 2 e a parte construída de Salmoura estão no jogo. Planta: `previas/27-planta-vila-da-neblina.jpg`.
 
 A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conversa. A planta foi feita só com o texto do pedido, `MAPA-COLOSSAL.md` e o relevo do jogo. Se as imagens chegarem, elas mandam.
 
@@ -50,7 +50,8 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 |---|---:|
 | 1. Terreno, estradas e planta | 100% |
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; interiores na fase 8 |
-| 3 a 7. Ferrugal, Sete Selos, Derradeira, Salmoura, Ukhumar | 0% (estrada de Salmoura pronta) |
+| 6. Salmoura | 60%: cidade de pé, com luz e colisão; faltam gente, comércio, barco e interiores |
+| 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | 0% |
 | 10. Auditoria, travessia, desempenho | 0% |
@@ -78,3 +79,21 @@ FPS no MacBook Air M1, janela de 1280 × 765, última medição, com outro proce
 A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados ainda não foi provada na praça de dia.** Em teste alternado na mesma sessão, a praça fez 17 a 23 FPS na versão anterior e 29 a 30 nesta.
 
 Falta: interiores das casas novas e a mancha de terra arada com borda reta a sudoeste, visível só de cima.
+
+## Salmoura: o que já existe
+
+Prévia: `previas/34-salmoura.jpg`. Código: `src/v8/85-salmoura.js` (planta) e `88c-salmoura.js` (obra).
+
+- 16 casas sobre estacas, praça do mercado sobre a água, farol amarelo que acende e apaga, capela dos afogados, 14 barcos, redes e varais de peixe.
+- Ninguém abre a porta ainda. O texto trata isso como desconfiança; é também um limite real: **não há moradores nem loja**.
+- Andado por teclado: rua, píer do farol, ramo da capela e ramo leste. A beira segura o passo, e o farol barra. Os dois ramos de baixo não foram percorridos.
+- Save no meio da praça: volta ao mesmo lugar.
+
+| Lugar | FPS médio | 1% mais lento |
+|---|---:|---:|
+| Rua, 11h | 33,6 | 20,4 |
+| Praça, 21h | 45,4 | 39,5 |
+| Vista do farol, 15h | 40,9 | 35,2 |
+| Praça em tempestade | 46,1 | 39,5 |
+
+De muito longe, o farol ainda brilha pouco à noite; depende da etapa de cor.

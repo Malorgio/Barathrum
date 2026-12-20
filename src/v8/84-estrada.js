@@ -118,18 +118,14 @@
    L.push([bl(33,5.6,6.8,51),M4(q.x,y+42.4,q.z,0,q.yaw,.028),1]);const f=loc(q,23,0,-9);L.push([bl(5.4,15,5.4,77),M4(f.x,groundH(f.x,f.z)+1.4,f.z,1.42,q.yaw+.5,0),1]);obstacles.push({x:f.x,z:f.z,r:4.4});
    V8.portalSul=q;V8.junta(L,V8.rockM,'sul');addInteract('vila',q.x,q.z,5,'Ler o portal',()=>showDialogue('Riscado no pilar, à altura de um homem','Nomes. Dezenas. Todos com a mesma data, e nenhum riscado por cima.'));}
   /* ---- fim da estrada: o ancoradouro velho, antes da cidade ---- */
-  const F=V8.fimSul=V8.ladoSul(S.LEN-14,0);{const ax=-300,z0=2200,r=rnd(5);for(let k=0;k<26;k++){const z=z0+k*.95;if(k===17||k===21)continue;mad.push([new THREE.BoxGeometry(2.3+r()*.3,.09,.8),M4(ax+(r()-.5)*.12,-4.95-(k>20?.25:0),z,(r()-.5)*.05,(r()-.5)*.08,(r()-.5)*.05),.5+r()*.2]);if(k%4===0)for(const s of[-1,1])mad.push([...viga(V(ax+s*1.15,-13,z),V(ax+s*1.12,-4.1+r()*.5,z),.13,.11),.45]);}
-    for(let k=0;k<5;k++){const x=ax-13+k*6.5,z=2211+r()*5;for(const s of[-1,1])mad.push([...viga(V(x+s*.9,-9,z),V(x+s*.5,-3.4-r(),z),.10,.07),.4]);}}
+  const F=V8.fimSul=V8.ladoSul(S.LEN-14,0);
   V8.junta(mad,woodD,'sul');V8.junta(ped,V8.rockM,'sul');V8.junta(pal,thatch,'sul');const broM=new THREE.MeshStandardMaterial({color:0x7a5a30,roughness:.42,metalness:.85});V8.junta(bro,broM,'sul');
-  /* tábua que se pisa no ancoradouro */
-  const _piso=pisoH;pisoH=function(x,z){const h=_piso(x,z);return z>2199&&z<2219.5&&Math.abs(x+300)<1.2?Math.max(h,-4.9):h;};
   /* ---- o que se lê, se toca e onde se dorme ---- */
   const passos=m=>(Math.round((S.LEN-m)/.75/50)*50).toLocaleString('pt-BR');
   const FR=['A estrada não fugiu. Fomos nós que paramos de olhar.','Aqui a caravana esperou três dias. Não por medo. Por conta.','Quem canta no mato avisa a quem. Escolhe bem a música.','Sal pra quem vem. Nome pra quem volta.'];
   V8.sinosSul.forEach((q,i)=>{addInteract('vila',q.x,q.z,2.7,'Tocar o sino da curva',()=>{V8.tocaSino(q.x,q.z,1.1);let n=0;for(const e of enemies)if(!e.dead&&e.zone==='vila'&&!e.boss&&hyp(e.pos.x-q.x,e.pos.z-q.z)<70){e.state='retreat';n++;}showDialogue('Riscado no esteio','«'+FR[i]+'» Faltam '+passos(q.m)+' passos até Salmoura.');if(n)flashPrompt('O que andava perto se afasta do som.');});});
   V8.abrigos.forEach(q=>addInteract('vila',q.x,q.z,3.2,'Descansar — '+q.n,()=>restAt(q.x,q.z,q.n.replace(/^O /,'o '))));
-  addInteract('vila',-300,2214,3.2,'Olhar a água',()=>showDialogue('O ancoradouro velho','Do outro lado da névoa, uma luz amarela acende, apaga e espera. Salmoura não manda barco para quem não conhece.'));
-  PLACES.push(...V8.abrigos.map((q,i)=>({id:'abrigo'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'salmouraCais',name:'o ancoradouro velho de Salmoura',x:-300,z:2205,r:26});
+  PLACES.push(...V8.abrigos.map((q,i)=>({id:'abrigo'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'salmouraCais',name:'Salmoura',x:-298,z:2246,r:74});
   for(const p of PLACES.slice(-4)){V8.lugarTipo[p.id]=p.id==='salmouraCais'?'agua':'fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}
   /* ---- perigo com lugar e motivo ---- */
   const hz=(id,name,m,off,r,L)=>{const q=V8.ladoSul(m,off);HOSTILE_ZONES.push({id,name,sub:'a estrada não é de ninguém',cx:q.x,cz:q.z,r,active:false,pending:[],specs:L.map(([k,a,b])=>{const p=V8.ladoSul(m+a,b);return[k,p.x,p.z];})});};
