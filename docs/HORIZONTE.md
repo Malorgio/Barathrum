@@ -1,0 +1,131 @@
+# Montanhas e horizonte: auditoria e proposta
+
+20/12/2026. Base: `v8/corpo-luz-territorio` (c793610), branch local `montanhas/horizonte`. Fase 1 de 8. **Nada do jogo foi mudado.** Este documento pede aprovação do Felipe antes da fase 2.
+
+## Estado das fases
+
+| Fase | Estado |
+|---|---:|
+| 1. Auditoria do horizonte | 90%: fotos, fichas, defeitos e malha medidos; falta FPS em rodada isolada e aprovação das referências |
+| 2. Geografia nomeada e silhueta | 0% (proposta abaixo, aguardando aprovação) |
+| 3. Vale suíço de referência em prévia | 0% |
+| 4. Rocha com estrato e PBR | 0% |
+| 5. Neve por sombra, vento e inclinação | 0% |
+| 6. Vegetação por altitude e água de degelo | 0% |
+| 7. Luz, sombra de montanha, atmosfera e clima de pico | 0% |
+| 8. LOD, auditorias e desempenho no M1 | 0% |
+
+## 1. Como o horizonte é feito hoje
+
+| Peça | Onde | Como |
+|---|---|---|
+| Anel da serra | `src/v8/20-territorio.js`, cordilheira contínua | Um anel de 300 × 30 vértices, de 196 m a 1.050 m da fogueira. Relevo por ruído (`fbm` em crista), igual em toda a volta, com uma garganta ao sul. Cor só por vértice, material Lambert, **sem textura e sem mapa de normal**. Névoa aérea própria (`V8.aerial`). |
+| Malha de longe | `src/v8/84-estrada.js`, "de longe: uma malha só" | Grade de 108 × 120 vértices a cada 24 m, do lado da estrada até as serras além do lago. Mesma cor por vértice e mesma regra de neve. É o que se vê de Salmoura. |
+| Chão da serra | `src/v8/15-longe.js` (`V8.serraH`, `bruto`) | A mesma conta do anel, usada como chão de verdade ao longo da estrada. |
+| Maciço do covil (noroeste, perto) | `game-source.html`, `groundH` (maciço a −132, −112; ombro a −104, −82) | Morro de 26 m no chão da vila, com neve pintada no chão quando a altura passa de um limiar. |
+| Rochedos | `src/v8/20-territorio.js`, `crag` | Cones antigos trocados por rochedos com textura de pedra; os de mais de 20 m ganham neve por faixa de altura (`ss(.50,.74,y)`). |
+
+**Regra da neve hoje**, nas três malhas: `ss(118,196,h)`, ou seja, branco a partir de uma altura, com um pouco de ruído. É exatamente a faixa branca por altura que o pedido proíbe.
+
+## 2. Provas
+
+Grades com quatro direções (N, L, S, O), quatro horas (5 h, 12 h, 18 h 30, 23 h) e três estados do ar: névoa densa, céu limpo e "cru" (névoa do jogo e névoa aérea zeradas, para ver a geometria sem tempero).
+
+| Lugar | Ponto | Arquivo |
+|---|---|---|
+| Vila, praça | 6, 8 | `previas/50-horizonte-auditoria-vila.jpg` |
+| Estrada, saída da garganta | −70, 330 | `previas/51-horizonte-auditoria-estrada1.jpg` |
+| Estrada, meio | −210, 460 | `previas/52-horizonte-auditoria-estrada2.jpg` |
+| Estrada, alto | 10, 930 | `previas/53-horizonte-auditoria-estrada3.jpg` |
+| Lagoa da abertura | −62, 112 | `previas/54-horizonte-auditoria-lagoa.jpg` |
+| Salmoura | −300, 2200 | `previas/55-horizonte-auditoria-salmoura.jpg` |
+| Teleobjetiva (30°), vila, N e L | 6, 8 | `previas/56-horizonte-prova-vila-tele.jpg` |
+| Teleobjetiva (30°), Salmoura, N, NO e NE | −300, 2200 | `previas/57-horizonte-prova-salmoura-tele.jpg` |
+
+Ferrugal, Sete Selos, Derradeira e Ukhumar ainda não existem no chão; não há o que fotografar de lá.
+
+## 3. Defeitos com prova
+
+Severidade: **alta** quebra a imersão em qualquer hora; **média** aparece em certas horas ou ângulos.
+
+| # | Defeito | Onde se vê | Causa no código | Severidade |
+|---|---|---|---|---|
+| D1 | **Neve em faixa de altura.** Todo pico fica branco do mesmo jeito, acima da mesma cota, em parede íngreme e em face de sol. | Todas as grades; mais claro em 56 e 57 "cru". | `ss(118,196,h)` no anel e na malha de longe; `ss(.50,.74,y)` nos rochedos. | Alta |
+| D2 | **Face lisa sem textura.** Encosta é um degradê de cor de vértice, sem estrato, fenda, talude nem pedra solta. De perto parece papel dobrado. | 56 e 57 "cru", 12 h. | Material Lambert com cor por vértice, sem mapa. | Alta |
+| D3 | **Triângulo visível.** Quinas retas de 20 a 50 m nas cristas e nas encostas. | 56 "cru" (L), 57 (NE), 53 (L, morro perto). | Anel com 300 divisões na volta (22 m entre vértices a 1 km) e 30 anéis (até ~50 m na direção do raio); malha de longe a cada 24 m. | Alta |
+| D4 | **Mesma crista em toda a volta.** Serrote de dentes pequenos e parecidos, sem pico dominante, sem ombro, colo, circo ou parede. Nenhuma montanha tem forma que se reconheça e se nomeie. | Todas; 50 (N, O) e 55 (N). | Um só ruído para o anel inteiro; nenhuma silhueta desenhada. | Alta |
+| D5 | **Ao meio-dia a cadeia vira uma placa branca.** Com névoa ou céu limpo, a serra perde todo o relevo e fica um recorte claro chapado. | 52 e 55, linhas de 12 h "névoa" e "limpo"; 57 "limpo". | Névoa aérea forte demais sobre uma malha sem sombra própria; a cor de neve é quase a cor do céu. | Alta |
+| D6 | **Sem camadas de distância.** Perto, meio e longe têm o mesmo tom; não há cadeia próxima escura, média azulada e distante quase desenho. | Todas. | Uma só malha por direção, com névoa uniforme por distância. | Alta |
+| D7 | **Dentes pretos contra o céu.** Com o ar zerado, as costas de faces aparecem como serrilha preta recortada. | 52 e 53, "cru". | Material de dois lados (`DoubleSide`) e normal de grade, sem luz de céu no verso. | Média |
+| D8 | **Montanha sem vegetação, rocha nua nem água.** Da mata do vale ao pico não há transição: não há conífera subindo, pasto alto, rocha nua, geleira, riacho nem cachoeira. | Todas. | Nada disso existe nas malhas de longe. | Alta |
+| D9 | **Sem sombra de montanha.** A serra não faz sombra no vale nem em si mesma; o sol não acende a crista antes do fundo. | 50, 5 h e 18 h 30. | Iluminação só por normal; sem mapa de horizonte. | Média |
+| D10 | **Noite boa de silhueta, mas sem lua na aresta.** À noite o recorte azul funciona; é o momento mais bonito hoje. Falta a lua recortar aresta e a neve devolver luz. | 23 h em todas. | Mesmo material de dia. | Média |
+
+O que já funciona e deve ser mantido: a garganta ao sul que abre a estrada, a escala geral (anel de 196 m a 1 km, picos de 150 a 400 m) e a leitura de silhueta à noite e de madrugada.
+
+Descartado depois de conferir: a cunha escura vista de Salmoura para noroeste é a vela do barco, não corte de malha.
+
+## 4. Fichas
+
+| Trecho | Silhueta e crista | Encosta e rocha | Neve | Vegetação e água | Luz e sombra | Textura | LOD | Malha medida |
+|---|---|---|---|---|---|---|---|---|
+| Anel norte (os futuros Dentes Brancos) | serrote uniforme, sem pico dominante | degradê liso | faixa por altura | nenhuma | só pela normal | nenhuma | um nível só | anel inteiro: 2 malhas da serra somam 43.920 triângulos (anel + malha de longe) |
+| Anel leste e oeste | igual ao norte | igual | igual | nenhuma | igual | nenhuma | um nível | incluído acima |
+| Garganta sul (estrada) | abre bem o vale | morro perto com faces retas (53, L) | pouca | capim e pinheiro no pé, nada acima | ok de dia | chão do jogo perto; nada no alto | chão perto + anel | chão: 64 pedaços, 165.888 triângulos |
+| Serras além do lago (Salmoura) | dentes repetidos, cume com quina de 24 m | lisa | faixa por altura | nenhuma; o lago não reflete a serra | some ao meio-dia (D5) | nenhuma | um nível | chão de longe: 25 pedaços, 48.256 triângulos |
+| Maciço do covil (noroeste, perto) | morro baixo de 26 m, não lê como montanha de dragão | chão do jogo | pintada por altura no chão | mata em volta | normal | textura do chão | chão | dentro do chão |
+| Rochedos | bons de perto | textura de pedra real | faixa por altura nos grandes | — | normal | pedra com mapa de normal | um nível | 32 malhas, 42.320 triângulos |
+
+Chamadas de desenho por quadro, ao meio-dia de céu limpo: vila 417, estrada 734, Salmoura 139.
+
+**FPS: não medido de forma válida.** Esta máquina é o próprio MacBook Air M1 de 16 GB, mas durante a auditoria havia três cópias do jogo abertas ao mesmo tempo (outras sessões testando a vila e a catedral). Os números saíram de 12 a 34 FPS e não servem. Antes da fase 2, medir de novo com uma cópia só, nos mesmos três pontos, com e sem a serra.
+
+## 5. Proposta: geografia nomeada
+
+No jogo, norte é −z (Salmoura fica em +z). O mapa-mestre (`previas/10-mapa-mestre.jpg`) põe os Dentes Brancos fechando todo o norte, de Ferrugal até a Planície da Cinza, e uma serra descendo pelo leste. A proposta segue o mapa.
+
+| Nome | Onde, a partir da vila | Forma | Quem conta |
+|---|---|---|---|
+| **Os Dentes Brancos** | toda a cadeia norte, de 700 m a 1 km | crista longa e quebrada, com três picos que se reconhecem | — |
+| **O Covil**, montanha de Orbelkampaxis | noroeste, o maciço que já existe perto da vila, crescido e ligado à cadeia | ombro largo e escuro, sem neve no flanco do covil: a pedra é morna ali. Fumaça rala em dia frio | Tomé, vigia do poço: "Neve não para naquele ombro. Ou o chão é quente, ou alguém respira embaixo." |
+| **O Dente do Ferreiro** | noroeste, acima de Ferrugal | espigão de rocha avermelhada, estratos inclinados, quase sem neve | Martim Brasa: "A pedra lá em cima tem a cor do ferro que esfria. Meu avô dizia que Ferrugal nasceu de um pedaço que caiu." |
+| **O Colo da Forja** | entre o Covil e o Dente do Ferreiro | sela baixa onde passará a estrada de Ferrugal, em zigue-zague, com abrigo e marco | Quim Meio-Copo: "Subi até o abrigo uma vez. O fôlego acaba antes da estrada." |
+| **A Viúva** | norte, em frente à rua da igreja | o pico mais alto: uma aresta afiada de um lado e parede do outro, assimétrica. É o pico que orienta quem se perde | Elias, o sineiro: "Quando a Viúva some na nuvem, o sino tem que tocar mais alto." |
+| **Circo do Sino e Geleira do Sino** | nordeste, aos pés da Viúva | circo glacial em concha, geleira pequena, cachoeira de degelo e um lago verde-acinzentado | Dália, que acende as velas: "No verão a geleira canta. Parece sino debaixo d'água." |
+| **Rio Frio** | nasce na Geleira do Sino, desce pelo leste até o Vale Afogado e o lago de Salmoura | riacho branco no alto, rio verde contido no vale, ponte de pedra na estrada leste | Dinis Anzol: "A água do Rio Frio chega ao lago ainda com gosto de neve." |
+| **Os Sete Irmãos** | nordeste | sete torres de pedra numa crista só, cada uma com o seu chapéu de neve só onde a sombra deixa | Jeremias, o pastor: "Leva as ovelhas até o terceiro irmão. Depois do quarto, nem o lobo sobe." |
+| **Serra da Cinza** | leste, descendo para a Planície da Cinza | mais baixa, seca, sem neve no lado do sol, pedra clara | Ymra: "A serra do leste segura a chuva. Do outro lado, só cinza." |
+| **A Garganta** | sul, a que já existe | mantida | — |
+
+**Vale suíço de referência (fase 3):** o vale norte, olhando da saída norte da vila para a Viúva. Fundo verde contido com o Rio Frio sinuoso, ponte de pedra, campo cercado e uma aldeia pequena encaixada na curva (só vista de longe, sem gente nem interior), floresta de conífera subindo e espaçando, pasto alto com a cabana do pastor, cachoeira do Circo do Sino, ruína antiga na encosta e a Viúva fechando o fundo. Alma Barathrum: sino ao longe, névoa no fundo do vale de manhã.
+
+## 6. Referências
+
+Estrutura vem de pintura e foto de vale alpino; **cor nunca vem de cartão-postal**. Cada imagem escolhida entra em `docs/CREDITOS.md` com autor, fonte e licença antes de ser usada.
+
+| Referência | Licença | Copiar | Nunca copiar |
+|---|---|---|---|
+| Caspar Wolf (1735–1783), pinturas de geleiras e gargantas do Oberland | domínio público (autor morto há mais de 200 anos) | rocha com estrato, escala do homem contra a parede, luz baixa | — |
+| Joseph Anton Koch, *Der Schmadribachfall* (1821–22) | domínio público | vale em camadas: campo, mata, cachoeira, pico; composição vertical | verde saturado do primeiro plano |
+| Alexandre Calame (1810–1864), lagos e tempestades alpinas | domínio público | nuvem agarrada no pico, sombra de montanha sobre o vale, céu pesado | contraste teatral demais |
+| Fotos do vale de Lauterbrunnen e de Grindelwald no Wikimedia Commons | conferir e registrar a licença de cada arquivo (CC0, CC BY ou CC BY-SA) | forma real de circo, cachoeira de degelo, limite da floresta, neve em colo e sombra | céu azul de cartão-postal e verde de propaganda |
+| Texturas de rocha, cascalho e neve do Poly Haven e do ambientCG | CC0 | cor, normal, rugosidade e AO para rocha estratificada, talude e neve | — |
+
+Paleta-alvo: verdes de oliva escura e musgo, pedra cinza-castanha, neve que fica azulada na sombra e nunca branco puro, céu que pende para o cinza-pérola. Nada perto do caso ruim de Neverwinter Nights 2.
+
+## 7. Caminho técnico proposto (para aprovar, não implementado)
+
+1. **Silhueta desenhada:** cada pico nomeado vira um perfil de crista feito à mão (pontos de controle), com ruído de erosão só por cima. Some o serrote uniforme.
+2. **Três faixas de distância:** cadeia próxima (até ~600 m) com malha fina e textura; média com malha mais leve e tom azulado; distante como silhueta pintada em camadas (impostor), sem triângulo visível.
+3. **Rocha:** textura PBR projetada nos três eixos (triplanar), para não esticar em parede; estrato inclinado e fenda por cima.
+4. **Neve:** decidida por inclinação, sombra (face norte), concavidade (colo, circo) e vento, com borda irregular e cornija; brilho contido no fim da tarde.
+5. **Vegetação e água:** faixas que se misturam por altitude e exposição; conífera em impostor; geleira, riacho e cachoeira com névoa e som próprios.
+6. **Luz:** mapa de horizonte pré-calculado para a sombra da montanha andar pelo vale e o sol acender a crista primeiro.
+7. **Orçamento:** a serra hoje custa cerca de 44 mil triângulos. A meta é ficar perto disso na média, gastando mais na cadeia próxima e menos no longe, sempre medido no M1 com uma cópia só do jogo.
+
+## 8. Para aprovar antes da fase 2
+
+1. Os nomes, lugares e falas da seção 5.
+2. O vale norte como vale de referência.
+3. As referências e a paleta da seção 6.
+4. O caminho técnico da seção 7, em especial trocar o anel por perfis desenhados e impostores no longe.
