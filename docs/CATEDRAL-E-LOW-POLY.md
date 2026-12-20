@@ -1,0 +1,104 @@
+# Low poly restante e a catedral da vila — fase 1: auditoria
+
+20/12/2026. Base: `v8/corpo-luz-territorio` (c793610), branch local `visual/catedral`. Nada do jogo foi alterado nesta fase; só fotos, contagens e leitura do código.
+
+Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
+- `previas/60-auditoria-rua-e-igreja.jpg`: a vila na ordem do olho do jogador.
+- `previas/61-auditoria-catedral.jpg` e `previas/62-auditoria-catedral-angulos.jpg`: a catedral por fora, por dentro, de dia e de noite.
+- `previas/63-auditoria-familias-low-poly.jpg`: um exemplar de cada família de primitiva crua.
+
+## Estado
+
+| Fase | Estado |
+|---|---:|
+| 1. Inventário e ficha do low poly restante | 100% (este documento) |
+| 2. Primeiro plano e rua da vila, antes e depois | 0% |
+| 3. Escala e textura por família de material | 0% |
+| 4. Catedral: massa e silhueta em preview | 0%, proposta abaixo |
+| 5. Catedral: pedra, janela, vitral, portal, torre | 0% |
+| 6. Catedral por dentro | 0% |
+| 7. Luz, som sagrado, noite e névoa | 0% |
+| 8. Reauditoria e desempenho no M1 | 0% |
+
+## Como foi medido
+
+- Na cena da vila, com o jogo rodando, foram listadas todas as malhas visíveis feitas de primitiva crua do three.js (caixa, cilindro, cone, esfera, anel, disco, placa), até 320 m do centro: **364 peças**.
+- No código, `game-source.html` (o jogo original, anterior à V8) cria **259 primitivas** à mão. O que a V8 fez (`src/v8/`) usa peça chanfrada (`V8.oficina.peca`) e quase não aparece na lista.
+- A cena inteira tem cerca de 3 milhões de triângulos; o low poly que sobra não pesa no custo, pesa no olho.
+
+## Ficha por família, da mais destoante para a menos
+
+Severidade: **A** quebra a cena de qualquer ângulo; **B** quebra de perto; **C** quebra só procurando.
+
+| # | O quê | Onde (código) | Como é hoje | Sev. | Custo hoje |
+|---|---|---|---|:-:|---|
+| 1 | **Catedral Sitiada, fachada** | `game-source.html` ~2755–2790 | Caixa de 20 × 13 × 3 m. Duas torres em caixa de 4,2 m com agulha de cone de 4 lados. Rosácea = anel + disco vermelho + disco preto. Janelas = placas laranja chapadas. Porta = caixa. Não tem nave: é uma parede. | A | ~20 peças |
+| 2 | **Capela pequena** na frente dela | ~1277–1340 | Caixa de 9 × 14 m, telhado de duas placas, torre em caixa, agulha de cone de 4 lados, sino em cilindro, contrafortes em caixa inclinada. Fica a 3 m da porta da catedral: a fachada não pode ser vista de frente de lugar nenhum (fotos 61, 1, 3 e 8). | A | ~45 peças |
+| 3 | **Vigias da névoa**, anel de ~22 a 180 m | — | Cone preto de 4,6 m + dois cilindros + esfera de cabeça. "NPC de boneco" no horizonte de toda a vila. | A | 88 peças |
+| 4 | **Entidades do cerco** da catedral | ~2780 | Cone preto de 4,6 m + esfera. Ao lado da porta. | A | 6 peças |
+| 5 | **Castelo** a leste (≈170–280, 140–230) | — | Torres de caixa de 30–36 m sem textura (cinza liso `#898c8c`) e arcos de anel. | A de longe | ~12 peças |
+| 6 | **Bocas pretas**: cripta, porta (−36, 12), portas antigas | ~2803 e outras | Placa ou caixa preta chapada fingindo vão. | A de perto | 4+ |
+| 7 | **Chamas das fogueiras** (praça e refúgios) | fogueiras secundárias | Cone laranja de 8–9 lados, sem forma de fogo. A fogueira da praça já tem chama de verdade; as outras não. | B | 6 |
+| 8 | **Velas votivas** | ~1391 | Cilindro azulado + esfera amarela de chama. Ficam no adro, onde o olho desce. | B | 175 esferas |
+| 9 | **Lago e rio** | — | Disco de 26 m e faixa de 300 × 15 m em cor lisa `#0f1a1e`, sem reflexo nem margem. | B | 2 |
+| 10 | **Utensílios junto às casas** | várias | Cilindro com textura + caixinha cinza sem textura (`#93949e`), repetidos casa a casa. | B | ~120 |
+| 11 | **Barricadas do cerco** | ~2775 | Caixa de tábua com dois paus. | B | 15 |
+| 12 | **Interiores antigos em outra zona** | `ibox`, `wallSeg` | Catedral, cripta, mina, masmorra, taverna, cabana e prisão feitos de caixa: coluna em cilindro, degrau em caixa, estandarte em placa vermelha. | B | ~70 |
+| 13 | **Pedras soltas** (72,−24), (−108,48), (72,60) | — | Caixinhas coloridas no chão. | C | ~12 |
+
+Já resolvido pela V8, e que não entra de novo: casas da vila, chão, estrada, árvores, rochas instanciadas, gente, casa da viúva, fogueira da praça.
+
+### Visto e não explicado
+
+Em duas sessões de foto, depois de muitos minutos, as rochas, as bases de pedra das casas e as pedras da fogueira ficaram vermelho-tijolo (foto 63). A textura carregada continuava cinza. Não se repetiu ao recarregar, andando, trocando de zona nem passando pela noite. Fica anotado para a fase 3, sem causa atribuída.
+
+## A catedral: o que ela é hoje
+
+- **Fora**: só a fachada (item 1), atrás da capela (item 2), cercada de barricadas e de duas entidades de cone.
+- **Dentro**: uma **zona separada**, longe do mapa (240, 236), de 26 × 48 m e 9 m de pé-direito. Entra-se por teleporte. Bancos em caixa, colunas em cilindro, altar em caixa.
+- **Masmorra**: três inimigos fixos, duas ondas, o chefe **Bispo Oco** (3.200 almas). Itens: besta pesada, placa, malha do sineiro, armadura e lâmina do Bispo. A porta só abre com a **chave do sacristão**, que cai de um inimigo da cripta. Tudo em `game-source.html` ~2700–2800, 3046, 3233–3260, 3528–3568 e 3960.
+
+## Pedido do Felipe (20/12/2026)
+
+A Catedral Sitiada muda de nome e deixa de ser masmorra. Por dentro, uma catedral medieval coerente.
+
+## Proposta para aprovação
+
+### Nome (escolher um)
+
+1. **Sé do Sino Partido**: liga à taverna e ao sino que já existem na história.
+2. **Igreja Matriz da Vigília**: a fé que vigia a névoa.
+3. **Sé de Nossa Senhora da Névoa**.
+4. **Catedral de São Brás das Pedras**: plantada sobre a ruína megalítica.
+
+### O que sai, o que muda de lugar
+
+- **Saem** da catedral: o cerco (barricadas, entidades de cone, condenados), as ondas e a zona separada.
+- **O Bispo Oco e o seu espólio** precisam de outro lugar. Proposta: **a cripta**, embaixo da catedral, que já existe e já tem a "ligação antiga". A placa "O BISPO AINDA ESPERA A CONGREGAÇÃO" passa a fazer sentido lá embaixo. A chave do sacristão passa a abrir a cripta, não a igreja.
+- **A capela pequena** some como prédio. O que ela faz (doação à igreja, perto da benzedeira, entrada da cripta) passa para a catedral. Abre-se o adro na frente da fachada, que hoje não existe.
+
+### Massa e silhueta (fase 4, ainda sem modelar)
+
+- Planta em cruz latina, voltada para o sul, como hoje: portal em z ≈ −46, nave de ~30 m para o norte, transepto, abside.
+- **Torre sineira dominante** (~34–38 m) sobre a fachada, com o sino partido visível na sineira aberta. Hoje as torres chegam a ~24 m na ponta da agulha.
+- Contrafortes nas laterais da nave. Arco botante só onde a altura da nave pedir.
+- A abside chega perto do anel de sinos (~60 m). **Proposta:** a abside encosta no muro norte, e a igreja passa a ser parte da defesa: "a fé que segura a névoa do lado de fora", literal.
+- A base mostra blocos megalíticos da mesma família da pedra antiga da praça (`89-vila.js`): a igreja foi plantada sobre a ruína.
+- **Por dentro, no mesmo lugar**: sem teleporte, como a casa da viúva e as casas de Salmoura. O interior só é desenhado com o jogador perto ou dentro.
+- Fase 6: nave com colunas e arcos, bancos gastos, altar, velas, confessionário, sacristia, escada da torre até o sino e descida para a cripta. O Padre Anselmo ganha rotina lá dentro.
+
+### Referência
+
+Estrutura, nunca cópia: a igreja de cidade de Oblivion (Chorrol, Cheydinhal) pela **massa** (torre que orienta a cidade, nave alta, adro aberto, portal fundo). Nada de modelo, textura ou planta de outro jogo. Para pedra e detalhe: catedrais românico-góticas reais (Tournai, Durham, Santiago antiga), em fotos de licença livre, registradas na fase 5.
+
+## Desempenho de partida (não vale como medição final)
+
+Na janela de teste, com **três cópias do jogo abertas ao mesmo tempo** neste Mac (vila, montanhas e esta):
+
+| Lugar | FPS | Chamadas | Triângulos |
+|---|---:|---:|---:|
+| Mercado, olhando a catedral | 22,4 | 369 | 1,11 mi |
+| Adro, 11h | 23,9 | 607 | 1,40 mi |
+| Adro, 23h | 25,2 | 404 | 0,91 mi |
+
+A medição que vale é no M1 físico, só com o jogo aberto, antes e depois de cada fase.
