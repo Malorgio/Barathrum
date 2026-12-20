@@ -1,0 +1,93 @@
+# O que falta fazer
+
+Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
+
+Última revisão: 20/12/2026.
+
+## Já feito nesta versão (V8)
+
+- [x] Corpo, luz, território, névoa, inventário, gente com memória, comandos, abertura e HUD
+- [x] Vila nova por fora: praça, ruas, seis portões, 30 casas
+- [x] Estrada até Salmoura, com abrigos e sinos de curva
+- [x] Salmoura por fora: palafitas, praça na água, farol, capela, barcos
+- [x] Salmoura habitada: doze moradores, rotina, quatro bancas, preços anotados no diário, barco até a lagoa
+- [x] Capela dos afogados por dentro, com a escolha da tábua sem nome
+- [x] Som audível: mesa de saída com ganho e limitador
+- [x] Ícone novo do app
+
+## Salmoura (`CIDADES.md`)
+
+- [ ] Casa do Belmiro e casa da credora por dentro
+- [ ] As outras catorze casas por dentro, ou ao menos as de quem tem ofício
+- [ ] Crianças
+- [ ] Chefe da capela: a mulher que todos chamam de acidente
+- [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
+
+## Vila da Neblina
+
+- [ ] Interiores das casas novas (só a da viúva está pronta)
+- [ ] Rotina: reduzir os moradores que ainda travam ou reaparecem
+- [ ] Faixa de terra arada com borda reta a sudoeste, vista de cima
+
+## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
+
+- [ ] Ferrugal: estrada, chão, cidade, gente, galeria e chefe
+- [ ] Sete Selos: estrada, chão, cidade, gente, porão dos contratos e chefe
+- [ ] Derradeira: estrada, chão, cidade, gente
+- [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
+
+## Gente, rotina e noite nas cidades (fase 8)
+
+- [ ] Interiores visitáveis com quem mora neles
+- [ ] Noite e névoa mudando a rotina de cada cidade
+- [ ] Rosto de perto bom o bastante para conversa com câmera próxima
+- [ ] Cabelo em mechas, rosto próprio dos anões, ferramenta por ofício
+
+## Economia e caravana (fase 9)
+
+- [ ] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades
+- [ ] Caravana com horário, frete, atraso e assalto
+- [ ] Barco subindo os rios até as outras estradas
+- [ ] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar
+
+## Interface fiel a Demon's Souls (`INTERFACE.md`)
+
+- [ ] Ícones próprios, sem biblioteca
+- [ ] Criação de personagem e escolha de classe
+- [ ] Mochila
+- [ ] Mapa
+- [ ] Diálogo
+- [ ] Foto de conferência das telas de receitas e baú
+- [ ] Modelos melhores dos objetos que a tela mostra de perto (adaga, martelo, garrafa)
+
+## Modelagem (`POLIGONOS.md`)
+
+- [ ] Primeiro plano: mãos, armas, escudos, tocha, ferramentas (10%)
+- [ ] Itens e móveis (15%)
+- [ ] Estrada, campos e natureza
+- [ ] Masmorra, ruína e megálito
+- [ ] Ogro e criaturas da névoa
+- [ ] Reauditoria antes e depois
+
+## Botânica e alquimia (`BOTANICA.md`)
+
+- [ ] Aprovar a bíblia da flora (60%)
+- [ ] Fases 3 a 10: plantas no mundo, colheita, alquimia
+
+## Paleta e filtros de cor (`COR.md`)
+
+- [ ] Aprovar a bíblia de cor
+- [ ] Fases 3 a 10: aplicar por bioma, hora e clima; trocar as cores de raridade
+
+## Testes e auditorias (fase 10)
+
+- [ ] 30 FPS sustentados na praça da vila ao meio-dia (hoje entre 28 e 31)
+- [ ] Sessão longa com a máquina quente
+- [ ] Controle (gamepad)
+- [ ] Toque
+- [ ] Travessia completa entre cidades, medida de ponta a ponta
+
+## Repositório
+
+- [ ] Levar a V8 para a `main` (hoje só na branch `v8/corpo-luz-territorio`)
+- [ ] Confirmar a origem e a licença da imagem do ícone em `CREDITOS.md`
