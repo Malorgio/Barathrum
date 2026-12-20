@@ -102,3 +102,10 @@ Na janela de teste, com **três cópias do jogo abertas ao mesmo tempo** neste M
 | Adro, 23h | 25,2 | 404 | 0,91 mi |
 
 A medição que vale é no M1 físico, só com o jogo aberto, antes e depois de cada fase.
+
+## Decisões do Felipe (20/12/2026)
+
+- **Nome: Igreja de St. Cuthbert.** Substitui "Catedral Sitiada" em todo o jogo: nome do lugar, mapa e diálogos.
+- **O Bispo Oco e o espólio dele vão para a cripta.** A chave do sacristão passa a abrir a cripta, não a igreja.
+- **A capela pequena sai e o adro se abre.** Doação, benzedeira e entrada da cripta passam para St. Cuthbert.
+- **A abside encosta no muro norte**, e a igreja passa a ser parte da defesa contra a névoa.
