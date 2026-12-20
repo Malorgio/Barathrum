@@ -1,6 +1,6 @@
 # Cinco cidades e nova vila
 
-20/12/2026. As fases 1 e 2 e Salmoura, sem interiores, estão no jogo. Planta: `previas/27-planta-vila-da-neblina.jpg`.
+20/12/2026. As fases 1 e 2 e Salmoura estão no jogo; em Salmoura, a capela e seis das dezesseis casas têm interior. Planta: `previas/27-planta-vila-da-neblina.jpg`.
 
 A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conversa. A planta foi feita só com o texto do pedido, `MAPA-COLOSSAL.md` e o relevo do jogo. Se as imagens chegarem, elas mandam.
 

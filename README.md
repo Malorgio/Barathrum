@@ -4,6 +4,8 @@ RPG 3D dark fantasy de navegador. Uma vila medieval rural, sem magia, cercada
 por entidades na névoa que raptam quem tenta sair. O misticismo é crença,
 medo e superstição — nenhum feitiço.
 
+**Versão atual: V8** (20/12/2026). O que mudou está em [V8](#v8-corpo-luz-território-e-abertura), no fim deste arquivo; o que falta, em `docs/PENDENCIAS.md`.
+
 ## Jogar
 
 Abra `index.html` no navegador (arquivo único, Three.js embutido, sem servidor
@@ -520,4 +522,12 @@ rig facial/cloth/foot IK completos — isso é próximo estágio, não bug.
   Com a vila maior, a praça de dia fica perto de 30 fps no M1 (28 a 31 na
   última medição). Estado e limites em `docs/CIDADES.md`.
 - **Interface contida**: HUD, morte, fogueira e painéis: `docs/INTERFACE.md`.
+- **Salmoura**, a cidade de palafitas ao sul, a 2,6 km da vila pela estrada:
+  farol, capela dos afogados, doze moradores com rotina, quatro bancas com
+  preço próprio e barco de volta até a lagoa (30 cobres, 5 horas). A capela
+  e seis casas têm interior; as outras dez ainda não. Estado em
+  `docs/CIDADES.md`.
+- **Som**: mesa de saída com ganho e limitador; 80 gravações CC0 embutidas.
+- **App para Mac** com ícone novo: `mac/INSTALAR-NO-MAC.md`.
+- **Lista do que falta**, marcada a cada etapa testada: `docs/PENDENCIAS.md`.
 - `docs/MAPA-COLOSSAL.md` e `docs/ELENCO.md` contam segredos da história.

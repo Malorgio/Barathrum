@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas de ofício de Salmoura.
+Última revisão: 20/12/2026, depois das casas de ofício de Salmoura e da entrada da V8 na `main`.
 
 ## Já feito nesta versão (V8)
 
@@ -90,5 +90,5 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Repositório
 
-- [ ] Levar a V8 para a `main` (hoje só na branch `v8/corpo-luz-territorio`)
+- [x] Levar a V8 para a `main`
 - [ ] Confirmar a origem e a licença da imagem do ícone em `CREDITOS.md`
