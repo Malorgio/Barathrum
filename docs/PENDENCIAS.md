@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas de ofício de Salmoura da entrada da V8 na `main` e do pedido das águas.
+Última revisão: 20/12/2026, depois das casas de ofício de Salmoura da entrada da V8 na `main` e dos pedidos das águas e dos céus.
 
 ## Já feito nesta versão (V8)
 
@@ -73,6 +73,19 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] 8. Mar, maré e tempestade, com onda, correnteza e margem viva
 - [ ] 9. Som real das águas por corpo d'água, hora, clima e profundidade
 - [ ] 10. Auditorias, travessia completa e desempenho no M1
+
+## Céus: nuvens, noite estrelada e constelações (`CEUS.md`)
+
+- [ ] 1. Auditoria do céu atual por hora, clima, estação e bioma
+- [ ] 2. Ciclo do dia e luz casados com arco solar, lampião e névoa
+- [ ] 3. Nuvem com corpo: camada, volume, borda, sombra andando e tempestade
+- [ ] 4. Nublado, chuva e trovão com som real e atraso honesto
+- [ ] 5. Noite estrelada: Via Láctea, poeira estelar, lua com fase, estrela cadente
+- [ ] 6. Constelações do Barathrum nomeadas, com história e navegação
+- [ ] 7. Céu estranho de pacto, contido e errado
+- [ ] 8. Céu por bioma e cidade com assinatura própria
+- [ ] 9. Som do céu gravado por clima, hora e lugar
+- [ ] 10. Auditorias, ciclo completo e desempenho no M1
 
 ## Modelagem (`POLIGONOS.md`)
 
