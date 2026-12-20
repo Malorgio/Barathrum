@@ -70,7 +70,7 @@
    for(let k=0;k<9;k++){const a=k/9*6.283,d=V(Math.cos(a),0,Math.sin(a));pau(V(x+d.x*1.7,DY+12.5,z+d.z*1.7),V(x+d.x*2.9,DY+13.35,z+d.z*2.9),.12,.14,.7);pau(V(x+d.x*2.8,DY+13.3,z+d.z*2.8),V(x+d.x*2.8,DY+14.3,z+d.z*2.8),.09,.09,.7);const b=(k+1)/9*6.283;for(const y of[13.45,14.25])pau(V(x+d.x*2.8,DY+y,z+d.z*2.8),V(x+Math.cos(b)*2.8,DY+y,z+Math.sin(b)*2.8),y<14?.3:.08,.07,.7);pau(V(x+d.x*1.15,DY+13.2,z+d.z*1.15),V(x+d.x*1.10,DY+16.4,z+d.z*1.10),.12,.12,.65);}
    em(x,z,madF).push([new THREE.CircleGeometry(2.9,18).rotateX(-Math.PI/2),M4(x,DY+13.36,z),.6],[new THREE.ConeGeometry(1.75,1.5,9,1,true),M4(x,DY+17.1,z),.5],[new THREE.ConeGeometry(1.72,1.5,9,1,true).scale(1,1,-1),M4(x,DY+17.08,z),.2]);SOM.push([new THREE.ConeGeometry(1.75,1.5,9),M4(x,DY+17.1,z),1]);
    const d=V(-.62,0,-.78);for(let k=-2;k<=2;k++){const o=V(d.z,0,-d.x).multiplyScalar(k*.21);pau(V(x+d.x*2.66+o.x,DY,z+d.z*2.66+o.z),V(x+d.x*2.58+o.x,DY+2.05,z+d.z*2.58+o.z),.2,.06,.6,{lado:V(d.z,0,-d.x)});}
-   addInteract('vila',x+d.x*3.2,z+d.z*3.2,2.4,'Bater à porta do farol',()=>showDialogue('Uma voz, pela fresta','«A luz não é para quem chega. É para quem foi. Volta de dia, com peixe ou com notícia.»'));}
+   }
   const fM=new THREE.MeshBasicMaterial({color:0xffb040,fog:false});fM.userData.v8a=true;const fLuz=new THREE.Mesh(new THREE.SphereGeometry(.42,12,10),fM);fLuz.position.set(S.farol.x,topo,S.farol.z);fLuz.userData.keep=true;fLuz.userData.tag='salmoura';scene.add(fLuz);
   const fHalo=new THREE.Sprite(new THREE.SpriteMaterial({map:haloT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}));fHalo.material.userData.v8a=true;fHalo.userData.keep=true;fHalo.userData.tag='salmoura';fHalo.renderOrder=6;fHalo.frustumCulled=false;scene.add(fHalo);
   /* ================= A CAPELA DOS AFOGADOS ================= */
@@ -87,7 +87,7 @@
   /* ================= FOGO NA PRAÇA ================= */
   {const x=OX+4.6,z=2253.4;for(let k=0;k<9;k++){const a=k/9*6.283;em(x,z,pedM).push([V8.oficina.bloco[k%5],M4(x+Math.cos(a)*.62,DY+.12,z+Math.sin(a)*.62,0,a,0,.34,.28,.3),1.1]);}em(x,z,pedM).push([new THREE.CircleGeometry(.95,14).rotateX(-Math.PI/2),M4(x,DY+.03,z),.5]);for(let k=0;k<4;k++)pau(V(x-Math.cos(k*1.6)*.42,DY+.12,z-Math.sin(k*1.6)*.42),V(x+Math.cos(k*1.6)*.36,DY+.30,z+Math.sin(k*1.6)*.36),.10,.10,.3);S.circ.push([x,z,.75]);
    /* a chama e a luz nascem em 15-longe */addInteract('vila',x,z,2.6,'Aquecer-se no fogo da praça',()=>restAt(x,z,'o fogo de Salmoura'));
-   addInteract('vila',OX+.6,2206,2.6,'Chamar alguém',()=>showDialogue('Salmoura','Uma janela apaga. Depois outra. Alguém, do lado de dentro, conta até três e tranca a porta.'));}
+   addInteract('vila',OX+.6,2206,2.6,'Chamar alguém',()=>showDialogue('Salmoura','Uma janela apaga. Depois outra. Alguém, do lado de dentro, conta até três e tranca a porta.'),{cond:()=>V8.trancada()});}
   /* a câmera também não atravessa parede */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;if(x<OX-110||x>OX+95||z<2190||z>2345)return false;for(const c of S.casas){const dx=x-c.x,dz=z-c.z;if(dx*dx+dz*dz>45)continue;const s=Math.sin(c.ry),k=Math.cos(c.ry),u=Math.abs(dx*k-dz*s),v=Math.abs(dx*s+dz*k),a=c.h*(/sBarcos|sCredora/.test(c.id)?1.95:1),e=v/(c.d/2+.7);if(u<c.w/2+.35&&v<c.d/2+.45&&y<c.y+a+(1-Math.min(1,e))*c.d*.48+.35)return true;}const f=S.farol;return hyp(x-f.x,z-f.z)<f.r+.25&&y<DY+13;};
   /* ================= ENTREGA ================= */

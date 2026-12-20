@@ -155,3 +155,20 @@ Horas em que cada pessoa muda de lugar.
 - **Duarte**: marta (compra gema dele); catarina (desconfia que ela desconfia)
 - **O Cobrador**: ymra (ela sabe o que ele cobra); quiteria (assinou por outra pessoa)
 - **O Comerciante da Névoa**: duarte (recusou comprar dele uma vez); cobrador (cumprimentam-se de longe)
+
+## Salmoura
+
+Doze moradores do lago. Contém segredos da história.
+
+- **Belmiro Três-Cascos**, o Dono dos Barcos, 58 anos. Dono de nove dos catorze barcos. Vive: casa grande do ramo leste. Herdou um casco e um nome na tábua do mastro. O nome era do irmão.
+- **Leocádia Conta-Certa**, a Credora, 49 anos. Empresta, anota, espera. Vive: sobrado do ramo leste. Chegou com um caderno em branco. Em doze anos, a cidade inteira coube nele.
+- **Onofre Pavio**, o Faroleiro, 70 anos. Acende e apaga o farol. Vive: o farol. Acende há quarenta anos. Uma noite não acendeu. Voltaram todos, menos os que eram esperados.
+- **Rosalva da Rede**, a Redeira, 34 anos. Faz e remenda rede. Vive: primeira casa do ramo de baixo. A rede dela não rebenta. Uma vez trouxe uma que ninguém tinha lançado.
+- **Zeferino Linha-Funda**, o Pescador, 37 anos. Pescador de fundo. Vive: primeira casa do ramo de baixo. Pesca onde ninguém pesca: em cima da capela. O peixe de lá vem com cera.
+- **Severo Fumaça**, o Defumador, 45 anos. Defuma peixe. Vive: casa de fumo do ramo de baixo. O fumeiro dele não apaga desde o avô. Nem no ano em que não houve peixe.
+- **Benedita Sal-Grosso**, a Salineira, 52 anos. Raspa e vende sal. Vive: casa do sal. Raspa o sal das tábuas da capela. É o único que não derrete na névoa.
+- **Celestino Torto**, o Carpinteiro, 41 anos. Remenda casco, estaca e cabo. Vive: casa torta do ramo oeste. Fez a própria casa no prumo. A cidade é que entortou em volta.
+- **Ifigênia das Velas**, a Veleira, 29 anos. Faz vela de sebo e pavio de farol. Vive: casa das velas, ramo oeste. Faz uma vela por acidente. Acende as do ano e deixa uma sem nome.
+- **Otávio Remo-Curto**, o Barqueiro, 27 anos. Faz a travessia do canal velho. Vive: um barco, por ora. É o único que conhece o canal por baixo da névoa. Diz que não aprendeu: lembrou.
+- **Perpétua**, a do Mastro, 55 anos. Prega os nomes no mastro. Vive: ramo de baixo, última casa. Prega uma tábua por ano. A da filha, pregou sem tremer.
+- **Domitila do Caldo**, a do Fogo, 44 anos. Cozinha para quem está molhado. Vive: ramo leste, casa do meio. O fogo da praça é dela desde a noite em que nove voltaram e havia sopa para dez.

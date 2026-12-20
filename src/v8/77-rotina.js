@@ -64,7 +64,7 @@
     if(VIGIA[v.p]&&noite){const L=VIGIA[v.p],i=Math.floor(h*60/14)%L.length;return{x:L[i][0],z:L[i][1],mode:'ronda'};}
     if(v.p==='nico'){if(h>=22.5||h<4){const i=Math.floor(h*60/26)%ALVOS.length;return{x:ALVOS[i][0],z:ALVOS[i][1],mode:'espreita'};}return s;}
     if(v.p==='quim'&&(h>=21||h<.6)){const i=Math.floor(h*60/16)%3;return{x:[23.5,15,6][i],z:[15,11,12][i],mode:'bebado'};}
-    if(v.p==='elias'&&(h>=23.2||h<.6))return s;if(v.p==='bento'&&h>=4&&h<5.2)return s;
+    if(v.p==='elias'&&(h>=23.2||h<.6))return s;if(v.p==='otavio'&&weather.cur.storm<.5)return s;if(v.p==='bento'&&h>=4&&h<5.2)return s;
     const fecha=trancada()||weather.cur.storm>.5||nevoaFecha()&&(h>=17.5||h<6.5);
     if(fecha&&s.mode!=='recolhido'){const z=p&&p.z&&p.z[p.z.length-1];s=z&&z[3]==='recolhido'?{x:z[1],z:z[2],mode:'recolhido'}:{x:v.home.x,z:v.home.z,mode:'recolhido'};}
     if(s.mode==='recolhido'){const a=ABRIGO[v.p],q=a?null:portaDe(s.x,s.z);if(q)s={x:q.x,z:q.z,mode:'recolhido',porta:q};}
@@ -86,7 +86,7 @@
   let vez=0,horaA=null,salto=0;const ST=V8.rotinaSt={rotas:0,presos:0,saltos:0,falhas:0};
   const entra=(v,s)=>{if(v.dentro)return;v.dentro=true;v.porta=s.porta||null;if(v.porta){v.porta.c.gente.push(v);if(hyp(player.pos.x-v.pos.x,player.pos.z-v.pos.z)<26)V8.som('tabua',v.pos.x,v.pos.z,{v:.4,rate:.7,ref:4,legenda:trancada()?'uma tranca corre':null});}};
   const sai=v=>{if(!v.dentro)return;v.dentro=false;if(v.porta){const L=v.porta.c.gente,i=L.indexOf(v);if(i>=0)L.splice(i,1);v.pos.x=v.porta.x;v.pos.z=v.porta.z;v.porta=null;}v.pos.y=0;v.rt=null;};
-  V8.guia=function(v,dt,dist){const m=v.mv||(v.mv={t:R()*.4,esp:0,lado:R()<.5?1:-1,foco:0,focoT:0}),px=v.pos.x,pz=v.pos.z;if(!pronto)mapeia();
+  V8.guia=function(v,dt,dist){const m=v.mv||(v.mv={t:R()*.4,esp:0,lado:R()<.5?1:-1,foco:0,focoT:0}),px=v.pos.x,pz=v.pos.z;if(!pronto)mapeia();if(v.sal&&V8.geloSal&&V8.geloSal(v,dist))return 0;
     m.t-=dt;if(m.t<=0||!v.sc&&!v.livreK){m.t=dist<30?.35+R()*.15:1+R()*.4;const s=chega(villagerSchedule(v));v.livreK=!s&&v.isKid;if(v.isKid){v.guiado=!!s;if(!s){sai(v);v.sc=null;v.schedMode='brinca';return 0;}}
       if(s){if(v.dentro&&s.mode!=='recolhido')sai(v);const n=v.sc;if(!n||hyp(n.x-s.x,n.z-s.z)>.6||n.mode!==s.mode){v.rt=null;m.esp=n&&dist<50?R()*5:0;m.ch=0;m.fal=0;}v.sc=s;v.schedMode=s.mode;}else{v.sc={x:v.home.x,z:v.home.z,mode:'posto'};v.schedMode='posto';}
       if(salto>0&&!v.dentro){v.pos.x=v.sc.x+(R()-.5);v.pos.z=v.sc.z+(R()-.5);collide(v.pos,.36,'vila');v.rt=null;m.esp=0;}}
@@ -101,7 +101,7 @@
       if(!m.ch){m.ch=1;m.foco=v.yaw;m.focoT=0;}v.rt=null;v.parado=true;m.prT=0;descansa(v,m,dt,s);return 0;}
     m.ch=0;v.parado=false;v.olhaC=(v.olhaC??0)-dt;if(v.olhaT>0)v.olhaT-=dt;else if(dist<7)V8.repara(v,0);
     if(m.esp>0){m.esp-=dt;return 0;}
-    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=rota(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
+    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
     /* dá passagem: quem vem de frente desvia para a direita */
     let w=v.rt[m.i];while(w&&hyp(w[0]-px,w[1]-pz)<.55&&m.i<v.rt.length-1)w=v.rt[++m.i];if(!w){v.rt=null;return 0;}let a=Math.atan2(w[0]-px,w[1]-pz);if(m.i===v.rt.length-1&&hyp(w[0]-px,w[1]-pz)<.6)a=Math.atan2(tx-px,tz-pz);
     if((m.vT=(m.vT||0)-dt)<0){m.vT=.18;m.des=0;for(const q of villagers){if(q===v||q.dead||q.dentro)continue;const ex=q.pos.x-px,ez=q.pos.z-pz;if(ex*ex+ez*ez<1.5&&Math.abs(dif(Math.atan2(ex,ez),a))<.9){m.des=q.parado?.95*m.lado:.8;break;}}if(dist<1.3&&Math.abs(dif(Math.atan2(player.pos.x-px,player.pos.z-pz),a))<.9)m.des=.95*m.lado;}
@@ -114,7 +114,7 @@
   function descansa(v,m,dt,s){if(V8.repara(v,dt)){if(v.corpoO)v.yaw+=clamp(dif(Math.atan2(player.pos.x-v.pos.x,player.pos.z-v.pos.z),v.yaw),-dt*3,dt*3);return;}
     m.focoT-=dt;if(m.focoT<=0){m.focoT=9+R()*13;let alvo=null,bd=3.4;if(s.mode!=='trabalho'&&s.mode!=='forja'&&s.mode!=='ronda'&&s.mode!=='espreita'&&R()<.7)for(const q of villagers){if(q===v||q.dead||q.dentro||!q.parado||q.isKid)continue;const d=hyp(q.pos.x-v.pos.x,q.pos.z-v.pos.z);if(d>.5&&d<bd){bd=d;alvo=q;}}m.par=alvo;
       if(alvo){if(alvo.mv&&!alvo.mv.par){alvo.mv.par=v;alvo.mv.focoT=m.focoT*.8;}}
-      else if(s.mode==='fogueira')m.foco=hyp(v.pos.x,v.pos.z)<11?Math.atan2(-v.pos.x,-v.pos.z)+(R()-.5)*.3:Math.atan2(28-v.pos.x,21-v.pos.z)+(R()-.5);
+      else if(s.mode==='fogueira')m.foco=v.sal?Math.atan2(-295.4-v.pos.x,2253.4-v.pos.z)+(R()-.5)*.4:hyp(v.pos.x,v.pos.z)<11?Math.atan2(-v.pos.x,-v.pos.z)+(R()-.5)*.3:Math.atan2(28-v.pos.x,21-v.pos.z)+(R()-.5);
       else if(s.mode==='mercado')m.foco=(b=>Math.atan2(b[0]-v.pos.x,b[1]-v.pos.z))((V8.bancas||[[9,16.7]]).reduce((a,c)=>hyp(c[0]-v.pos.x,c[1]-v.pos.z)<hyp(a[0]-v.pos.x,a[1]-v.pos.z)?c:a))+(R()-.5)*.5;
       else if(s.mode==='ronda')m.foco=Math.atan2(v.pos.x,v.pos.z)+(R()-.5)*1.4;
       else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.5)V8.som('tabua',v.pos.x,v.pos.z,{v:.22,rate:1.3,ref:3});}

@@ -1,6 +1,6 @@
 # Mapa colossal: auditoria, mapa-mestre e cinco cidades
 
-Desenho em `previas/10-mapa-mestre.jpg`; com os cinco biomas, em `previas/19-mapa-cinco-biomas.jpg`. No jogo só existe a estrada de Salmoura. Contém revelações da história.
+Desenho em `previas/10-mapa-mestre.jpg`; com os cinco biomas, em `previas/19-mapa-cinco-biomas.jpg`. No jogo existem a estrada de Salmoura e a própria cidade, ainda sem interiores. Contém revelações da história.
 
 ## 1. O mundo de hoje
 

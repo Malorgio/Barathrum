@@ -58,7 +58,7 @@
   const servico=(id,m,v)=>{const s=G[id].s;if(!s)return null;const[a,b]=s.split(':');if(a==='loja')return[id==='borin'||id==='tobias'?'Ver o que você vende':'Ver a banca',()=>{V8.abreLoja(b);return null;}];
     if(a==='trabalho')return[FEITO[b][0]+', uma hora',()=>m.sd===gameDay?'Por hoje chega. Amanhã tem mais.':player.st<player.maxSt*.3?'Você mal fica em pé. Descansa primeiro.':(m.sd=gameDay,avanca(1),player.fatigue=Math.min(100,player.fatigue+9),player.hunger=Math.max(0,player.hunger-5),V8.lembra(id,'trabalhou lado a lado',1),gainXp(10),FEITO[b][1]())];
     if(a==='ensino')return[ENS[b][0]+(m.en?', de novo':', 40 cobres'),()=>m.en>=2?'O resto é com você.':m.sd===gameDay?'Um dia de cada vez.':paga(m.en?25:40,()=>{m.en=(m.en||0)+1;m.sd=gameDay;gainXp(25);avanca(1);return ENS[b][1]();})];
-    return[SV[a].t(m),()=>SV[a].f(m,v)];};
+    const X=SV[a]||V8.servicoExtra[a];return[X.t(m),()=>X.f(m,v)];};
 
   /* ---- a conversa ---- */
   const legado=talkVillager,sorteio=(L,m)=>L[(m.q=(m.q||0)+1)%L.length];

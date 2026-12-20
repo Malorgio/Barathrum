@@ -1,6 +1,6 @@
 # Cinco cidades e nova vila
 
-20/12/2026. As fases 1 e 2 e a parte construída de Salmoura estão no jogo. Planta: `previas/27-planta-vila-da-neblina.jpg`.
+20/12/2026. As fases 1 e 2 e Salmoura, sem interiores, estão no jogo. Planta: `previas/27-planta-vila-da-neblina.jpg`.
 
 A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conversa. A planta foi feita só com o texto do pedido, `MAPA-COLOSSAL.md` e o relevo do jogo. Se as imagens chegarem, elas mandam.
 
@@ -50,7 +50,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 |---|---:|
 | 1. Terreno, estradas e planta | 100% |
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; interiores na fase 8 |
-| 6. Salmoura | 60%: cidade de pé, com luz e colisão; faltam gente, comércio, barco e interiores |
+| 6. Salmoura | 85%: cidade de pé, doze moradores, quatro bancas e barco; faltam os interiores e a capela |
 | 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | 0% |
@@ -82,18 +82,26 @@ Falta: interiores das casas novas e a mancha de terra arada com borda reta a sud
 
 ## Salmoura: o que já existe
 
-Prévia: `previas/34-salmoura.jpg`. Código: `src/v8/85-salmoura.js` (planta) e `88c-salmoura.js` (obra).
+Prévias: `previas/34-salmoura.jpg` e `previas/35-gente-de-salmoura.jpg`. Código: `src/v8/85-salmoura.js` (planta) e `88c-salmoura.js` (obra).
 
 - 16 casas sobre estacas, praça do mercado sobre a água, farol amarelo que acende e apaga, capela dos afogados, 14 barcos, redes e varais de peixe.
-- Ninguém abre a porta ainda. O texto trata isso como desconfiança; é também um limite real: **não há moradores nem loja**.
+- Doze moradores com nome, segredo, relações e horário (`35b-salmoura-elenco.js` e `85b-salmoura-gente.js`). Andam só sobre as tábuas e se trancam às 21h; o barqueiro continua no píer.
+- Quatro bancas. Peixe e sal custam metade; lenha, ferro, comida e erva valem mais que na vila. O diário guarda o preço visto e há quantos dias.
+- O barco de Otávio liga o píer à lagoa da vila pelo canal velho: 30 cobres, 5 horas, nunca com névoa fechada ou tempestade. Na lagoa, é preciso já ter conversado com ele.
+- **Ainda falta:** entrar nas casas, a capela por dentro e crianças. As portas só respondem por voz.
 - Andado por teclado: rua, píer do farol, ramo da capela e ramo leste. A beira segura o passo, e o farol barra. Os dois ramos de baixo não foram percorridos.
-- Save no meio da praça: volta ao mesmo lugar.
+- Save no píer e depois da travessia: volta ao mesmo lugar, com os cobres e os preços anotados.
+- Dia inteiro observado em seis horários: às 21h48 todos recolhidos, ninguém na água, 2 reposicionamentos fora da vista.
 
 | Lugar | FPS médio | 1% mais lento |
 |---|---:|---:|
-| Rua, 11h | 33,6 | 20,4 |
-| Praça, 21h | 45,4 | 39,5 |
-| Vista do farol, 15h | 40,9 | 35,2 |
-| Praça em tempestade | 46,1 | 39,5 |
+| Rua, 11h | 46,8 | 41,7 |
+| Praça com as bancas abertas, 10h | 38,9 | 35,0 |
+| Fogo da praça, 18h30 | 38,8 | 34,1 |
+| Praça, 21h | 52,6 | 46,1 |
+| Vista do farol, 15h | 42,1 | 38,0 |
+| Praça em tempestade | 48,4 | 41,2 |
+
+Medido com os moradores presentes. Houve um engasgo isolado de cerca de 0,1 s na praça.
 
 De muito longe, o farol ainda brilha pouco à noite; depende da etapa de cor.
