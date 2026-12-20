@@ -42,6 +42,6 @@ A auditoria da fase 1 vai conferir e medir cada item acima.
 9. Som real das águas por corpo d'água, hora, clima e profundidade.
 10. Auditorias, travessia completa e desempenho no M1.
 
-## Ponto em aberto
+## Publicação
 
-A fase 10 do pedido diz que o GitHub e o app do Mac só devem ser atualizados quando o Felipe mandar. Hoje vale a autorização permanente de enviar cada etapa para a branch e atualizar o app instalado. Se as águas devem seguir a regra do pedido, é preciso avisar antes da fase 1.
+Decidido em 20/12/2026: cada etapa das águas, depois de testada, vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida, como nas outras frentes. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.
