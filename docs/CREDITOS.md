@@ -2,7 +2,7 @@
 
 ## Sons
 
-55 gravações reais do Freesound, todas em domínio público (CC0 1.0). Cortadas e convertidas para AAC.
+58 gravações reais do Freesound, todas em domínio público (CC0 1.0). Cortadas e convertidas para AAC.
 
 Os arquivos foram escolhidos por título, descrição e forma de onda; falta a escuta de uma pessoa.
 
@@ -37,6 +37,9 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | baleia2 | [Whale from Wales.wav](https://freesound.org/people/Terry93D/sounds/327953/) | Terry93D |
 | folego | [Creepy Breath](https://freesound.org/people/Tommi3426/sounds/353147/) | Tommi3426 |
 | apaga | [blowing out candle.wav](https://freesound.org/people/Reitanna/sounds/242867/) | Reitanna |
+| sinoIgreja | [funeral bell-cloche funèbre.wav](https://freesound.org/people/aoristos/sounds/329324/) | aoristos |
+| canto | [Gregorian Chant in a Church in spain](https://freesound.org/people/Elmer_Tom/sounds/787598/) | Elmer_Tom |
+| naveSilencio | [1800's Church Room Tone](https://freesound.org/people/composingatnight/sounds/697579/) | composingatnight |
 | sussurro | [Four_Voices_Whispering_6.wav](https://freesound.org/people/geoneo0/sounds/193812/) | geoneo0 |
 | chicote | [Whip32.wav](https://freesound.org/people/kingsrow/sounds/348099/) | kingsrow |
 | sangue | [Blood Splat](https://freesound.org/people/Vikra9409/sounds/825524/) | Vikra9409 |

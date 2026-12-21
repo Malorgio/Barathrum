@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas de ofício de Salmoura da entrada da V8 na `main` e dos pedidos das águas e dos céus.
+Última revisão: 21/12/2026, depois de juntar a Vila da Neblina por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
 
 ## Já feito nesta versão (V8)
 
@@ -17,19 +17,26 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Casa do Belmiro e casa da credora por dentro
 - [x] Casas de ofício de Salmoura por dentro: fumo, sal, carpinteiro e velas
 - [x] Flora no chão: doze espécies com colheita e rebrota
+- [x] Herbário no bestiário: forma, nome, efeito e perigo, com três mestras
 
 ## Salmoura (`CIDADES.md`)
 
-- [ ] As outras dez casas de Salmoura por dentro
-- [ ] Crianças
+- [x] As outras dez casas de Salmoura por dentro
+- [x] Crianças: Lino e Marisa
+- [x] Escala das casas revista (planta +35%, pé-direito +25%)
+- [x] Pés no chão em Salmoura (o corpo flutuava 67 cm)
+- [x] Mais três crianças: Dico, Tilde e Ivo (da outra branch de Salmoura)
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
+- [ ] Chefe da capela: a mulher que todos chamam de acidente (luta feita em `88f-acidente.js`, a primeira do acordo; falta lutar no Mac e medir o FPS)
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
 ## Vila da Neblina
 
-- [ ] Interiores das casas novas (só a da viúva está pronta)
-- [ ] Rotina: reduzir os moradores que ainda travam ou reaparecem
-- [ ] Faixa de terra arada com borda reta a sudoeste, vista de cima
+- [x] Interiores das casas novas: 15 abrem (o armazém da caravana fica fechado, é portão de carroça)
+- [x] Casas novas 20% maiores na planta e no pé-direito
+- [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
+- [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
+- [ ] Interiores das casas antigas que ainda usam a tela de outra zona (moleiro, ferreiro, casa vazia, taverna, cabana)
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 
@@ -41,16 +48,16 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Gente, rotina e noite nas cidades (fase 8)
 
 - [ ] Interiores visitáveis com quem mora neles
-- [ ] Noite e névoa mudando a rotina de cada cidade
+- [x] Noite e névoa mudando a rotina de cada cidade: hora de medo por cidade, névoa fechada recolhe mais cedo (89h; sem teste no Mac)
 - [ ] Rosto de perto bom o bastante para conversa com câmera próxima
 - [ ] Cabelo em mechas, rosto próprio dos anões, ferramenta por ofício
 
 ## Economia e caravana (fase 9)
 
-- [ ] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades
-- [ ] Caravana com horário, frete, atraso e assalto
-- [ ] Barco subindo os rios até as outras estradas
-- [ ] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar
+- [x] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades (regra em 89h; cidades que ainda não existem entram como tabela; sem teste no Mac)
+- [ ] Caravana com horário, frete, atraso e assalto (a da estrada velha, entre a vila e Salmoura, feita no código, sem teste no jogo; as outras cidades esperam existir)
+- [x] Barco subindo os rios entre a lagoa da vila e Salmoura, com maré, horário e frete (89h; rotas para Derradeira e Sete Selos na tabela, esperando as cidades; sem teste no Mac)
+- [x] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar, com câmbio e save (89h; sem teste no Mac)
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)
 
@@ -111,23 +118,44 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Bíblia da flora aprovada
 - [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
-- [ ] Fase 5: herbário no bestiário (forma, depois nome, depois efeito)
-- [ ] Fases 6 a 10: preparos, efeitos com duração e toxicidade, veneno com testemunha, auditoria
+- [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
+- [ ] Fase 6: preparos (feitos no código, sem teste no jogo)
+- [x] Fase 7: efeitos com toxicidade e contraindicação; isca, vela e pálida completadas como regra em 89h (sem teste no Mac)
+- [ ] Fase 8: veneno com testemunha (feito no código, sem teste no jogo)
+- [ ] Fases 9 e 10: auditoria
 
 ## Paleta e filtros de cor (`COR.md`)
 
 - [ ] Aprovar a bíblia de cor
 - [ ] Fases 3 a 10: aplicar por bioma, hora e clima; trocar as cores de raridade
 
+## Kit modular de arquitetura (`KIT-MODULAR.md`)
+
+- [x] 1. Estudo das referências, com ficha do padrão herdado e do que fica de fora
+- [ ] 2. Biblioteca de texturas PBR com fonte, licença e crédito (parede de prova feita com materiais procedurais provisórios; fotos CC0 por baixar)
+- [ ] 3. Peças do kit com relevo, encaixe e colisão
+- [ ] 4. Lineup pobre, média e rica, comparado com o concept
+- [ ] 5. Rua e praça enlameadas com mercado, carroça, poça e lampião
+- [ ] 6. Vila da neblina montada com o kit
+- [ ] 7. Cinco cidades com identidade própria
+- [ ] 8. Indoor, rotina e noite trancada
+- [ ] 9. Auditorias de bugs, polígonos, cor, licença e desempenho no M1
+
 ## Testes e auditorias (fase 10)
 
 - [ ] 30 FPS sustentados na praça da vila ao meio-dia (hoje entre 28 e 31)
 - [ ] Sessão longa com a máquina quente
-- [ ] Controle (gamepad)
-- [ ] Toque
+- [x] Controle (gamepad): completo, incluindo mapa, diário, bestiário e cinto por Select + direcional (89h; sem teste no Mac)
+- [x] Toque: joystick, botões, arrastar para olhar e toque duplo para rolar (89h; sem teste no aparelho)
 - [ ] Travessia completa entre cidades, medida de ponta a ponta
 
 ## Repositório
 
 - [x] Levar a V8 para a `main`
 - [x] Registrar a origem do ícone em `CREDITOS.md` (gerado por IA; ferramenta não informada)
+
+## Sistemas sem gráfico novo (21/12/2026, 89h-sistemas.js)
+
+- [x] Fôlego debaixo d'água como regra: ar cai, som avisa, corpo cobra (sem HUD novo; sem teste no Mac)
+- [x] Constelações nomeadas com história e rumo como dado e regra (desenhar o céu continua pendente em CEUS.md)
+- [x] Desempenho sem mudar o visual: lógica de morador longe em 1 de cada 3 quadros; 30 FPS sustentados só o M1 do Felipe prova

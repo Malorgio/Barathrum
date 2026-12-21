@@ -84,3 +84,14 @@ Auditoria feita no jogo rodando, janela de 1280 × 765 pontos (2560 × 1530 pixe
 | Fogueira, diário, caminhos, personagem, bestiário | nova moldura no jogo; teclado testado |
 | Receitas e baú | mesma moldura, sem foto de conferência |
 | Criação, classe, mochila, mapa, diálogo e ícones | 0% nesta segunda rodada |
+
+## Comandos Skyrim + souls (junto à HUD souls do Felipe)
+
+A HUD que fica é a do Felipe (`89i-interface-souls.js`). Da outra sessão entraram só os comandos (`70-comandos.js`):
+
+- **Shift:** um toque é esquiva, segurar corre.
+- **Mouse:** clique esquerdo ataca, direito bloqueia, clique do meio ou Q trava a mira.
+- **Cruz nas setas:** → arma, ← escudo, ↓ próximo do cinto, ↑ tocha.
+- **Outras teclas:** R usa, F alterna primeira pessoa, Tab ficha, J diário.
+
+A legenda da HUD lê as teclas configuradas (`V8.tecla`), então muda se o jogador trocar a tecla. As teclas 1-4 do cinto continuam.

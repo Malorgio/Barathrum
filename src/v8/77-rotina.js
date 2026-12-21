@@ -14,11 +14,12 @@
   const viuva=c=>c.x===-15&&c.z===-13;
   for(const c of CASAS){c.cs=Math.cos(c.ry);c.sn=Math.sin(c.ry);c.hw=c.w/2+.3;c.hd=c.d/2+.3;c.gente=[];
     const lx=-c.w/4,lz=c.d/2+1.15;c.px=c.x+lx*c.cs+lz*c.sn;c.pz=c.z-lx*c.sn+lz*c.cs;c.so=c.quintal===2;
-    if(!viuva(c)){const q=hyp(c.hw,c.hd)+1;poeCel(c.x-q,c.z-q,c.x+q,c.z+q,{t:1,...c});}}
+    if(c.aberta){/* casa que abre: quatro paredes e o vão da porta, em vez do bloco */const M=(u,v)=>[c.x+u*c.cs+v*c.sn,c.z-u*c.sn+v*c.cs],w=c.w/2-.05,d=c.d/2-.05,px=-c.w/4,P_=[[[-w,-d],[w,-d]],[[w,-d],[w,d]],[[-w,d],[-w,-d]],[[-w,d],[px-.6,d]],[[px+.6,d],[w,d]]];for(const[[a0,b0],[a1,b1]]of P_){const[a,b]=M(a0,b0),[cc,dd]=M(a1,b1);V8.muro(a,b,cc,dd,.12);}}
+    else if(!viuva(c)){const q=hyp(c.hw,c.hd)+1;poeCel(c.x-q,c.z-q,c.x+q,c.z+q,{t:1,...c});}}
   V8.casas=CASAS;
   const portao={t:0,a:0,b:0,c:0,d:0,L2:1,aberto:false};{const C=V8.curral,x=C.x+C.w/2;Object.assign(portao,{a:x,b:C.z-.9,c:x,d:C.z+.9,L2:3.24});poeCel(x-1,C.z-2,x+1,C.z+2,portao);}
   let folga=0;const _col=collide;collide=function(pos,r,zone='vila'){_col(pos,r,zone);if(zone!=='vila')return;const L=cel.get(K(Math.floor(pos.x/8),Math.floor(pos.z/8)));if(!L)return;const q=Math.min(r,.36)+folga;
-    for(const o of L){if(o.t===0){if(o.aberto||!o.alto&&pos===player.pos&&V8.pulo>.42)continue;const ex=o.c-o.a,ez=o.d-o.b,u=clamp(((pos.x-o.a)*ex+(pos.z-o.b)*ez)/o.L2,0,1),dx=pos.x-o.a-ex*u,dz=pos.z-o.b-ez*u,d=hyp(dx,dz),m=q+(o.g||.07);if(d<m&&d>1e-4){pos.x+=dx/d*(m-d);pos.z+=dz/d*(m-d);}}
+    for(const o of L){if(o.t===0){if(o.aberto||!o.alto&&pos===player.pos&&V8.pulo>.42)continue;const ex=o.c-o.a,ez=o.d-o.b,u=clamp(((pos.x-o.a)*ex+(pos.z-o.b)*ez)/o.L2,0,1),dx=pos.x-o.a-ex*u,dz=pos.z-o.b-ez*u,d=hyp(dx,dz),m=q+(o.g||.07);if(d<m&&d>1e-4){pos.x+=dx/d*(m-d);pos.z+=dz/d*(m-d);}else if(d<=1e-4){/* bem em cima da linha: sai para um dos lados, senão o mapa de passagem enxerga corredor em cima da cerca */const l=Math.sqrt(o.L2);pos.x+=-ez/l*m;pos.z+=ex/l*m;}}
       else{const dx=pos.x-o.x,dz=pos.z-o.z;let x=dx*o.cs-dz*o.sn,z=dx*o.sn+dz*o.cs;const W=o.hw+q,D=o.hd+q;if(Math.abs(x)>=W||Math.abs(z)>=D)continue;if(W-Math.abs(x)<D-Math.abs(z))x=x<0?-W:W;else z=z<0?-D:D;pos.x=o.x+x*o.cs+z*o.sn;pos.z=o.z-x*o.sn+z*o.cs;}}};
   /* a câmera para na parede, e não num círculo em volta da casa */
   const paredes=CASAS.filter(c=>!viuva(c)).map(c=>({...c,top:groundH(c.x,c.z)+c.h+2.2}));V8.casasBatem=(x,y,z)=>{for(const o of paredes){const dx=x-o.x,dz=z-o.z;if(dx*dx+dz*dz>64||y>o.top)continue;if(Math.abs(dx*o.cs-dz*o.sn)<o.hw&&Math.abs(dx*o.sn+dz*o.cs)<o.hd+.1)return true;}return false;};
@@ -48,7 +49,7 @@
   V8.rota=rota;V8.passa=(x,z)=>{if(!pronto)mapeia();const i=id(x,z);return i>=0&&!!livre[i];};
 
   /* ================= PORTAS ================= */
-  const PORTAS=CASAS.filter(c=>!c.so&&!viuva(c)&&!(c.x===-8&&c.z===27)&&!(c.x===-25&&c.z===20)).map(c=>({x:c.px,z:c.pz,c}));PORTAS.push({x:0,z:-31.9,c:{gente:[],capela:1}});
+  const PORTAS=CASAS.filter(c=>!c.so&&!viuva(c)&&!(c.x===-8&&c.z===27)&&!(c.x===-25&&c.z===20)).map(c=>({x:c.px,z:c.pz,c}));PORTAS.push({x:0,z:-26.6,c:{gente:[],capela:1}});
   for(const c of CASAS)if(c.x===31&&c.z===24){c.taverna=1;const p=PORTAS.find(p=>p.c===c);p.x=28.2;p.z=21.2;}
   const portaDe=(x,z)=>{let b=null,bd=1e9;for(const p of PORTAS){const d=hyp(p.x-x,p.z-z);if(d<bd){bd=d;b=p;}}return bd<17?b:null;};
   const ABRIGO={lazaro:[-44,32],brito:null};
@@ -59,6 +60,8 @@
   const ALVOS=[[21,9],[12,16],[16,-9],[-9,14],[27,-20]];
   const trancada=V8.trancada=()=>{const h=dayCycle.hour;return h>=21||h<5.2;},nevoaFecha=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105;
   const DIA=[[7,0],[9.2,1],[11.5,2],[14,3],[16,1]];
+  /* posto que ficou dentro de uma casa (as casas novas cresceram) vai para fora da parede mais próxima */
+  const foraDeCasa=s=>{if(!s||s.porta||s.mode==='recolhido')return s;for(const c of CASAS){const dx=s.x-c.x,dz=s.z-c.z;if(dx*dx+dz*dz>80)continue;let u=dx*c.cs-dz*c.sn,w=dx*c.sn+dz*c.cs;const W=c.hw+.5,D=c.hd+.5;if(Math.abs(u)>=W||Math.abs(w)>=D)continue;if(W-Math.abs(u)<D-Math.abs(w))u=u<0?-W:W;else w=w<0?-D:D;return{...s,x:c.x+u*c.cs+w*c.sn,z:c.z-u*c.sn+w*c.cs};}return s;};
   const _vs=villagerSchedule;villagerSchedule=function(v){const h=dayCycle.hour,p=v.p&&G[v.p];if(p&&p.k1||v.isKid){/* criança: rua só com sol e céu limpo */if(h>=18||h<7||weather.cur.storm>.5||nevoaFecha()&&(h>16||h<9)){const q=portaDe(v.home.x,v.home.z);return q&&{x:q.x,z:q.z,mode:'recolhido',porta:q};}return null;}
     let s=_vs(v);if(!s)return s;const longe=hyp(v.home.x,v.home.z)>52&&p&&p.z&&p.z.length===1;if(longe)return s;const noite=h>=19.3||h<5.2;
     if(VIGIA[v.p]&&noite){const L=VIGIA[v.p],i=Math.floor(h*60/14)%L.length;return{x:L[i][0],z:L[i][1],mode:'ronda'};}
@@ -69,6 +72,7 @@
     if(fecha&&s.mode!=='recolhido'){const z=p&&p.z&&p.z[p.z.length-1];s=z&&z[3]==='recolhido'?{x:z[1],z:z[2],mode:'recolhido'}:{x:v.home.x,z:v.home.z,mode:'recolhido'};}
     if(s.mode==='recolhido'){const a=ABRIGO[v.p],q=a?null:portaDe(s.x,s.z);if(q)s={x:q.x,z:q.z,mode:'recolhido',porta:q};}
     return s;};
+  {const _v2=villagerSchedule;villagerSchedule=function(v){return foraDeCasa(_v2(v));};}
 
   /* ================= O OLHAR TEM CAUSA ================= */
   const FR={sangue:['Isso no seu braço é seu?','Está pingando. Não na minha porta.'],arma:['Guarda isso. Tem criança.','Aqui não.'],doente:['Tosse pra lá.','Essa tosse eu conheço.'],agacha:['Perdeu o quê no chão?','Eu estou vendo você.'],pressa:['Corre de quê?'],carga:['Isso ainda está quente.'],fama:['É esse. Não olha.','Entra, menino. Entra.'],frio:['Vai morrer em pé, desse jeito.']};
@@ -101,7 +105,7 @@
       if(!m.ch){m.ch=1;m.foco=v.yaw;m.focoT=0;}v.rt=null;v.parado=true;m.prT=0;descansa(v,m,dt,s);return 0;}
     m.ch=0;v.parado=false;v.olhaC=(v.olhaC??0)-dt;if(v.olhaT>0)v.olhaT-=dt;else if(dist<7)V8.repara(v,0);
     if(m.esp>0){m.esp-=dt;return 0;}
-    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
+    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;if(ST.log)ST.log.push(['falha',v.p||'kid',+px.toFixed(1),+pz.toFixed(1),+tx.toFixed(1),+tz.toFixed(1)]);m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
     /* dá passagem: quem vem de frente desvia para a direita */
     let w=v.rt[m.i];while(w&&hyp(w[0]-px,w[1]-pz)<.55&&m.i<v.rt.length-1)w=v.rt[++m.i];if(!w){v.rt=null;return 0;}let a=Math.atan2(w[0]-px,w[1]-pz);if(m.i===v.rt.length-1&&hyp(w[0]-px,w[1]-pz)<.6)a=Math.atan2(tx-px,tz-pz);
     if((m.vT=(m.vT||0)-dt)<0){m.vT=.18;m.des=0;for(const q of villagers){if(q===v||q.dead||q.dentro)continue;const ex=q.pos.x-px,ez=q.pos.z-pz;if(ex*ex+ez*ez<1.5&&Math.abs(dif(Math.atan2(ex,ez),a))<.9){m.des=q.parado?.95*m.lado:.8;break;}}if(dist<1.3&&Math.abs(dif(Math.atan2(player.pos.x-px,player.pos.z-pz),a))<.9)m.des=.95*m.lado;}
@@ -117,7 +121,7 @@
       else if(s.mode==='fogueira')m.foco=v.sal?Math.atan2(-295.4-v.pos.x,2253.4-v.pos.z)+(R()-.5)*.4:hyp(v.pos.x,v.pos.z)<11?Math.atan2(-v.pos.x,-v.pos.z)+(R()-.5)*.3:Math.atan2(28-v.pos.x,21-v.pos.z)+(R()-.5);
       else if(s.mode==='mercado')m.foco=(b=>Math.atan2(b[0]-v.pos.x,b[1]-v.pos.z))((V8.bancas||[[9,16.7]]).reduce((a,c)=>hyp(c[0]-v.pos.x,c[1]-v.pos.z)<hyp(a[0]-v.pos.x,a[1]-v.pos.z)?c:a))+(R()-.5)*.5;
       else if(s.mode==='ronda')m.foco=Math.atan2(v.pos.x,v.pos.z)+(R()-.5)*1.4;
-      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.5)V8.som('tabua',v.pos.x,v.pos.z,{v:.22,rate:1.3,ref:3});}
+      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.35)V8.som('tabua',v.pos.x,v.pos.z,{v:.14,rate:1.25+R()*.15,ref:3,max:22});}
       else if(s.mode==='trabalho'||s.mode==='forja'){if(m.base===undefined||m.bx!==s.x){m.base=Math.abs(Math.sin(s.x*7.1+s.z*3.3))*TAU;m.bx=s.x;}m.foco=m.base+(R()-.5)*.9;}
       else{if(m.base===undefined||m.bx!==s.x){m.base=Math.atan2(s.x-v.home.x||-s.x,s.z-v.home.z||-s.z);m.bx=s.x;}m.foco=m.base+(R()-.5)*1.6;}}
     const q=m.par;if(q&&(q.dead||q.dentro||!q.parado))m.par=null;const a=m.par?Math.atan2(m.par.pos.x-v.pos.x,m.par.pos.z-v.pos.z):m.foco;v.yaw+=clamp(dif(a,v.yaw),-dt*1.6,dt*1.6);}
@@ -136,5 +140,5 @@
     if(it){const f=it.fn,l=it.label,vazia=/Vazia/i.test(l);it.fn=()=>{if(trancada()&&(!vazia||moradores(c).length))bate(c,c.px,c.pz,f);else f();};Object.defineProperty(it,'label',{get:()=>trancada()&&(!vazia||c.gente.length)?'Bater na porta':l,configurable:true});
       const ar=interactables.find(i=>/^Arrombar/.test(i.label)&&hyp(i.x-it.x,i.z-it.z)<.5);if(ar){const k=ar.cond;ar.cond=()=>k()&&!!V8.agachado;const k2=it.cond;it.cond=()=>(!k2||k2())&&!(V8.agachado&&dayCycle.isNight);}}
     else addInteract('vila',c.px,c.pz,1.7,'Bater na porta',()=>bate(c,c.px,c.pz,null),{cond:()=>trancada()||c.gente.length>0});}
-  V8.rotina={portas:PORTAS,mapeia,livre:()=>livre,sai,entra};
+  V8.rotina={portas:PORTAS,mapeia,livre:()=>livre,sai,entra,rota,id};
 }

@@ -9,7 +9,7 @@
 
   /* ---- animais selvagens: grupos com território ---- */
   const GR=[['cervoN','cervo',-24,66,3],['cervoS','cervo',10,96,2],['cervoO','cervo',-96,50,3],['cervoL','cervo',58,18,2],['coeN','coelho',-14,47,2],['coeE','coelho',24,50,2],['coeO','coelho',-52,-18,2],['coeS','coelho',42,-46,2],
-    ['javL','javali',64,-4,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,5],['matC','lobo',-40,86,3],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
+    ['javL','javali',64,-4,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,2],['matC','lobo',-40,86,1],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
   for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};
   Object.assign(ANIMAL_CONF,{urso:{name:'Urso pardo',hp:430,dmg:30,speed:3,aggro:10,souls:0,prey:false}});for(const k in ANIMAL_CONF)ANIMAL_CONF[k].souls=0;
   ANIMAL_CONF.lobo.name='Lobo do vale';ANIMAL_CONF.lobo.hp=88;ANIMAL_CONF.coelho.name='Coelho';
@@ -17,7 +17,7 @@
   const tira=e=>{scene.remove(e.k.g);e.dead=e.gone=true;};
   for(let i=enemies.length-1;i>=0;i--)if(enemies[i].animal){scene.remove(enemies[i].k.g);enemies.splice(i,1);}
   seedAnimals=function(){};
-  const novaMatilha=(x,z,o={})=>{const P={m:[],ini:1,modo:'ronda',t:0,uT:20+R()*60,uivaT:0,fala:0,fome:.3+R()*.4,den:[x,z],rota:[x,z],r:34,giro:R()<.5?-1:1,raio:9,ang:0,tok:2,...o};V8.packs.push(P);return P;};
+  const novaMatilha=(x,z,o={})=>{const P={m:[],ini:1,modo:'ronda',t:0,uT:60+R()*90,uivaT:0,fala:0,fome:.3+R()*.4,den:[x,z],rota:[x,z],r:34,giro:R()<.5?-1:1,raio:9,ang:0,tok:2,...o};V8.packs.push(P);return P;};
   const _sa=spawnAnimal;spawnAnimal=function(kind,x,z,P){const e=_sa(kind,x,z);e.eco=true;e.brain=V8.BR[kind];e.ax=x;e.az=z;if(kind==='lobo'){const Q=P||novaMatilha(x,z);e.pack=Q;Q.m.push(e);Q.ini=Math.max(Q.ini,Q.m.length);}return e;};
   const livre=(x,z)=>!inSafe(x,z)&&hyp(x-POND.x,z-POND.z)>POND.r+2;
   function povoa(){const px=player.pos.x,pz=player.pos.z;for(const[id,k,x,z]of GR){const G=eco.g[id],d=hyp(px-x,pz-z);
@@ -108,7 +108,7 @@
     let nev=null,nd=52;for(const e of enemies)if(e.especie&&!e.dead&&e.zone==='vila'){const d=hyp(e.pos.x,e.pos.z);if(d<nd+20&&hyp(e.pos.x-px,e.pos.z-pz)<70){nev=e;break;}}const tenso=!!nev||weather.cur.fog>.028&&dayCycle.isNight;
     for(const a of V8dom){if(a.morto)continue;const p=a.pz.p,d=hyp(px-a.pos.x,pz-a.pos.z);a.t-=dt;a.med=Math.max(0,a.med-dt);for(const k of['deita','senta','coca','sacode','rosna','fareja','agacha'])p[k]=0;a.pz.pasta=0;a.pz.alert=false;a.pz.orelha=0;let vx=null,vz=null,v=0;if(d>75){continue;}
       const noite=h>a.pr+18.6||h<5.4+a.pr*.5,ruim=player.karma<-20||a.lembra>gameDay,ameaca=(pv>5||player.atkT>0||ruim||V8.carga)&&d<(MED[a.kind]||0)*(player.atkT>0?2.2:1.35);
-      if(ameaca&&a.med<=0){a.med=2+R()*1.6;a.fa=Math.atan2(a.pos.x-px,a.pos.z-pz);if(a.kind==='galinha'){V8.som('galinhaSusto',a.pos.x,a.pos.z,{v:.5,max:30});for(const b of V8dom)if(b.kind==='galinha'&&b!==a&&!b.morto&&hyp(b.pos.x-a.pos.x,b.pos.z-a.pos.z)<4){b.med=1.6;b.fa=a.fa+(R()-.5)*2;}}else if(a.kind==='gato'&&d<2.4)V8.som('gato2',a.pos.x,a.pos.z,{v:.5});else if(R()<.5)V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.5,rate:1.1});}
+      if(ameaca&&a.med<=0){a.med=2+R()*1.6;a.fa=Math.atan2(a.pos.x-px,a.pos.z-pz);if(a.kind==='galinha'){V8.som('galinhaSusto',a.pos.x,a.pos.z,{v:.5,max:30});for(const b of V8dom)if(b.kind==='galinha'&&b!==a&&!b.morto&&hyp(b.pos.x-a.pos.x,b.pos.z-a.pos.z)<4){b.med=1.6;b.fa=a.fa+(R()-.5)*2;}}else{const ag=performance.now()*.001;if(a.kind==='gato'){if(d<1.8&&!(ag<(a.vozT||0))){a.vozT=ag+40+R()*30;V8.som('gato2',a.pos.x,a.pos.z,{v:.28,max:18});}}else if(R()<.5&&!(ag<(a.vozT||0))){a.vozT=ag+12+R()*10;V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.45,rate:1.1});}}}
       if(a.med>0){if(a.kind==='galinha'&&R()<dt*5)a.fa+=(R()-.5)*2.6;vx=a.pos.x+Math.sin(a.fa)*5;vz=a.pos.z+Math.cos(a.fa)*5;v=a.kind==='galinha'?3.4:a.kind==='gato'?6:3.2;}
       else if(tenso&&a.kind==='cachorro'){const A=nev?Math.atan2(nev.pos.x-a.pos.x,nev.pos.z-a.pos.z):Math.atan2(a.pos.x,a.pos.z);a.yaw+=clamp(wrap(A-a.yaw),-4*dt,4*dt);p.rosna=1;a.pz.alert=true;if(a.t<0){a.t=2.5+R()*5;V8.som(R()<.4?'rosnado':'late',a.pos.x,a.pos.z,{v:.6,ref:10,prio:1,legenda:nev&&R()<.5?'os cães latem para o '+V8.rumo(nev):null});}}
       else if(tenso&&!noite){a.pz.alert=true;if(a.pen&&a.t<0){a.t=4+R()*6;V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.35,rate:.9});}}
