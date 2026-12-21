@@ -15,7 +15,7 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 2. Primeiro plano e rua da vila, antes e depois | 0% |
 | 3. Escala e textura por família de material | 0% |
 | 4. St. Cuthbert: massa e silhueta | 100%, aprovada com a torre de ~36 m |
-| 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 50%: alvenaria, vitral e portal em preview; faltam entalhe do portal, sino e torre de perto |
+| 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 90%: alvenaria e vitral aprovados; portal, lâmpada, ex-votos, sino e pináculos em preview |
 | 6. Catedral por dentro | 0% |
 | 7. Luz, som sagrado, noite e névoa | 0% |
 | 8. Reauditoria e desempenho no M1 | 0% |
@@ -185,3 +185,20 @@ Foto: `previas/66-st-cuthbert-alvenaria-vitral.jpg`: portal, parede da nave late
 - Sino partido e sineira de perto.
 - Pináculos com crochê.
 - A cruz contida, revista de perto.
+
+## Fase 5, segunda etapa: portal, lâmpada, ex-votos, sino e pináculos (preview)
+
+Foto: `previas/67-st-cuthbert-portal-sino.jpg`: portal de frente, arquivoltas, lâmpada de dia e de noite, ex-votos, degraus, sino, pináculos e portal à noite.
+
+- **Arquivoltas entalhadas:** folhagem na de fora, figuras gastas na do meio, dentes na de dentro. Colunelos com base e capitel de folha dos dois lados, e tímpano liso com a cruz contida em relevo.
+- **Degraus gastos:** o meio de cada degrau é 4,5 cm mais baixo e mais escuro (o passo de séculos), e as quinas estão comidas.
+- **Lâmpada forjada** no contraforte direito: braço em voluta, gaiola de quatro barras, vidro âmbar. A chama é uma lente âmbar com uma fenda escura em pé no meio, o olho do dragão da montanha, e tremula. À noite acende, com halo; a luz de verdade fica para a fase 7.
+- **Ex-votos** no contraforte esquerdo: tábua pregada com mão, perna, coração e criança de cera, tocos de vela e tabuinhas pintadas. Dá para examinar ("Examinar os ex-votos"), e a tabuinha mais nova é de Beatriz, a filha do sineiro.
+- **Sino partido:**
+  - bronze velho com pátina em manchas, lasca faltando na boca e rachadura subindo;
+  - cepo de carvalho com cintas de ferro sobre mancais de pedra, badalo pendurado;
+  - a lasca caída de borco no piso da sineira, e a corda descendo pela torre.
+- **Pináculos:** crochê de folha enrolada nas quatro arestas, em três alturas, e florão no topo, nos 18 pináculos.
+- **Custo:** ~37 mil triângulos em 11 malhas, contando o sino e a lâmpada.
+
+Ainda falta na fase 5: a lasca do sino não aparece de frente (a boca partida fica virada para o norte), e as tabuinhas pintadas quase não se leem no escuro do portal.
