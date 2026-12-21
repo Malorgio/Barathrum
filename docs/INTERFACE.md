@@ -111,3 +111,12 @@ Cada informação fica num lugar só:
 | Acima da borda | Barra do chefe, com o nome. |
 
 Sem bússola: DeS não tem. Material do design system Carmesim (github.com/Malorgio/Carmesim/interface): molduras de aço forjado com volume (gradiente de luz do alto à esquerda, desgaste por ruído, cravos de bronze nas pontas, poços de obsidiana afundados), barras em trilho de aço com cravo de bronze, carmesim só na vida e na aresta da arma, medalhão com o rubi do Carmesim. Sem letras de tecla nos losangos. Ícones 3D dos itens renderizados a 256 px com luz de contorno. Some com a morte, os diálogos e as telas cheias.
+
+## Tela de título à moda de Demon's Souls (prévia: previas/77)
+
+Substitui o "BARATHRUM" em letras soltas sobre preto e vermelho. Arquivo: `src/v8/89k-titulo.js`.
+
+- O mundo ao fundo quase apagado e sem cor, com névoa lenta passando por cima.
+- O nome no centro, forjado em aço (gradiente de luz, contorno escuro, sombra funda), sem espaçamento exagerado.
+- Fio de bronze e aço com o selo carmesim no meio e um brilho que corre devagar; o lema pequeno, em itálico, embaixo.
+- Menu centrado, pequeno, em versaletes; o item escolhido acende com uma faixa de luz quente. Os painéis (Como jogar, Configurações) ganham moldura de aço.
