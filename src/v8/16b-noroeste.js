@@ -38,9 +38,11 @@
       if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
   /* ---- o Vale da Fuligem: do Colo a Ferrugal ---- */
   const F={x:-1885,z:-1595};/* praça de baixo de Ferrugal */
-  const VALE=spline([[K.x+40,K.z+40],[K.x,K.z],[-560,-650],[-790,-835],[-1060,-1005],[-1350,-1210],[-1625,-1410],[F.x,F.z],[F.x-150,F.z-120]],4);
+  const UX=-.698,UZ=-.716;/* encosta acima: de Ferrugal para a Bigorna */
+  const VALE=spline([[K.x+40,K.z+40],[K.x,K.z],[-560,-650],[-790,-835],[-1060,-1005],[-1350,-1210],[-1625,-1410],[F.x,F.z],[F.x+UX*200,F.z+UZ*200],[F.x+UX*520,F.z+UZ*520]],4);
   const V=caminho(VALE,16);
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
+  const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale: daí para cima é a cabeceira */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
   const chegada=spline([[-64,-39.5],[-74,-47],[-86,-60],[-98,-88],[-108,-140],[-114,-185],[A.x,A.z],doEixo(6,6)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
@@ -54,9 +56,9 @@
   /* ---- a forma da terra ---- */
   const HK=119;/* altura da estrada na sela */
   /* fundo do vale: cai depressa logo depois da sela, depois vai manso até Ferrugal */
-  const fundo=t=>mix(HK-3,92,ss(0,300,t))-34*ss(260,VL*.92,t)-6*ss(VL*.85,VL,t);
+  const fundo=t=>{t=Math.min(t,tF);return mix(HK-3,92,ss(0,300,t))-34*ss(260,tF*.97,t)-6*ss(tF*.9,tF,t);};
   /* largura do fundo e altura das paredes do vale, por trecho */
-  const meia=t=>mix(46,230,ss(120,1300,t))+60*ss(1900,2350,t);
+  const meia=t=>(mix(46,230,ss(120,1300,t))+60*ss(1900,2350,t))*mix(1,.55,ss(tF-60,tF+320,t));
   /* a Bigorna: maciço de ferro atrás de Ferrugal; a cidade sobe a encosta sudeste dela */
   const MAC=[[-2075,-1790,330,700,430,Math.PI*.22,1.15],[-1500,-1760,250,520,380,Math.PI*.30,1.2],[-1200,-760,230,520,420,-Math.PI*.75,1.2],[-2350,-1250,260,620,460,0,1.15],[-900,-1350,280,600,420,Math.PI*.5,1.25]];
   const macico=(x,z)=>{let s=0,mx=0;for(const m of MAC){const dx=x-m[0],dz=z-m[1],d=hyp(dx,dz);if(d>m[3])continue;const c=d>1e-3?(dx*Math.cos(m[5])+dz*Math.sin(m[5]))/d:0,R=m[4]+(m[3]-m[4])*(1-c)*.5,u=1-d/R;if(u<=0)continue;const h=m[2]*Math.pow(u,m[6]);s+=Math.exp(h/30);mx=Math.max(mx,h);}
@@ -67,6 +69,8 @@
     /* a parede não é lisa: espigões, estrato em degrau e cascalho no pé */
     const cr=1-Math.abs(fbm(x*.011+3,z*.011+8,4)*2-1),pa=ss(.04,.35,sobe),es=h/8.5+fbm(x*.006+1,z*.006+6,3)*1.6,fr=es-Math.floor(es);
     h+=pa*((cr-.5)*44+(ss(.55,.8,fr)-.5)*5.5*ss(.3,.7,sobe))+(1-pa)*(fbm(x*.08+2,z*.08+5,2)-.5)*1.4*ss(8,40,la);
+    /* a cabeceira: a encosta da Bigorna, onde Ferrugal sobe em terraços */
+    h+=Math.pow(ss(tF-40,tF+340,t),1.3)*290*(.85+.3*big);
     return{h:Math.max(h,f+macico(x,z)*ss(w*.35,w+120,la)),t,la,w};};
   /* ---- setor que o noroeste comanda ---- */
   const setor=b=>ss(262,280,b)*ss(356,343,b);
@@ -79,7 +83,8 @@
     if(ws>0){const C=crista(b),di=C.r-r,V_=vale(x,z),wv=ss(-10,-190,di)*ws;h=mix(h,V_.h,wv);}
     /* a rampa do Colo, escavada no flanco */
     const [t,l]=eixo(x,z);if(t>-80&&t<AL+90&&l>LO-RV-110&&l<LE+RV+110){const hr=rampa(t);
-      const w=ss(LO-RV-90,LO-RV-14,l)*ss(LE+RV+90,LE+RV+14,l)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,Math.max(hr,h-(h-hr)*1),w);}
+      const w=ss(LO-RV-90,LO-RV-14,l)*ss(LE+RV+90,LE+RV+14,l)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,hr,w);}
+    if(V8.cidadeNO)h=V8.cidadeNO(x,z,h);/* Ferrugal: terraços (16c) */
     return h;};
   let hA=12;const rampa=t=>mix(hA,HK,clamp(t/AL,0,1))+(t>AL?-(t-AL)*.06:0)+(fbm(t*.04,3.3,2)-.5)*1.2;
   hA=_gl(A.x,A.z);
@@ -104,7 +109,7 @@
     const V_=vale(x,z);if(V_.la<V_.w+140&&r>crista(b).r){D.verde=Math.max(D.verde||0,ss(V_.w+60,V_.w*.6,V_.la)*.8);D.mata=Math.max(D.mata||0,ss(V_.w*.5,V_.w+40,V_.la)*ss(V_.w+260,V_.w+90,V_.la)*.9);D.neve*=ss(150,230,h);}
     return D;};
   const lado=(m,off)=>{const i=clamp(Math.round(m/2),0,N-1),dx=PX[i+1]-PX[i],dz=PZ[i+1]-PZ[i],l=hyp(dx,dz)||1;return{x:PX[i]-dz/l*off,z:PZ[i]+dx/l*off,yaw:Math.atan2(dx,dz),m};};
-  V8.noroeste={em:E.perto,N,PX,PZ,PH,LEN,iA,iK,A,K,F,piso,altura:alturaNO,vale,fundo,meia,eixo,doEixo,AL,noNO,lado,setor,rumo,d:(x,z)=>E.perto(x,z)[0],valeEm:V.perto};
+  V8.noroeste={UX,UZ,tF,em:E.perto,N,PX,PZ,PH,LEN,iA,iK,A,K,F,piso,altura:alturaNO,vale,fundo,meia,eixo,doEixo,AL,noNO,lado,setor,rumo,d:(x,z)=>E.perto(x,z)[0],valeEm:V.perto};
   V8.ladoNO=lado;
   /* ---- o que segura o passo: encosta e nada mais, perto da estrada e no vale ---- */
   const solidos=V8.solidosNO=new Map(),LIMQ=WORLD/2;
@@ -115,7 +120,7 @@
     if(d0<230)for(const o of obstacles){const dx=pos.x-o.x,dz=pos.z-o.z,d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
     for(const L of solidos.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z;if(dx>4||dx<-4||dz>4||dz<-4)continue;const d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
     if(V8.ferrugalBate)V8.ferrugalBate(pos,r);
-    if(D>9){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
+    if(D>9&&!(V8.ferrugalPlano&&V8.ferrugalPlano(pos.x,pos.z))){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
     /* o fim do mundo do noroeste: além de Ferrugal a serra fecha */
     const xm=-2600,zm=-2350;if(pos.x<xm)pos.x=xm;if(pos.z<zm)pos.z=zm;};
