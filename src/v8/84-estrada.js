@@ -142,6 +142,8 @@
     if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);}}
     /* quem chega de repente (save, descanso) espera o chão existir */
     const c=p.z>Z0-4?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:p.z>Z0-120?3:1.6);tCapim();
+    /* e a cortina só abre com o chão debaixo: sem isso a malha de longe aparecia lisa por um instante */
+    {const f=document.getElementById('fade');if(falta&&f){f.style.opacity=1;av.seg=1;}else if(av.seg&&f&&!transitioning){f.style.opacity=0;av.seg=0;}}
     if(V8.fundoT&&(!av.f||t-av.f>14)){av.f=t;flashPrompt('A água gela até o osso. A nado, ninguém atravessa.');}V8.fundoT=0;};
   for(const e of entities){const x=Math.cos(e.angle)*e.baseR,z=Math.sin(e.angle)*e.baseR;if(z>120&&em(x,z)[0]<14)e.angle+=.22;}
 }
