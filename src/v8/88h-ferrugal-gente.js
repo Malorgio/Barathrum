@@ -41,7 +41,7 @@
    celina:c=>[P(7.5,c.u-c.d/2-2,c.v+1,'posto',-1,0),P(11,-11,-2,'posto',1,0),P(13,c.u-c.d/2-2,c.v+1,'posto',-1,0),D(18.5,c)],
    fagulha:c=>[P(7.2,-1,2.8,'posto',0,1),P(9.5,30,-1,'posto',-1,0),P(12,-1,-6,'posto',1,0),P(15,62,4,'posto',-1,0),D(18,c)]};
   const TRV_=C.TRV;
-  for(const id in N){const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ferrugal) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
     if(p.kid)v.g.scale.setScalar(.84);/* menino, mas segue o turno como gente grande */v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
   /* ================= CAMINHO: GRADE SOBRE OS TERRAÇOS ================= */
   const CL=.8,U0=-24,V0=-46,NU=Math.ceil((106-U0)/CL),NV=Math.ceil(92/CL);let livre=null,alt=null;
