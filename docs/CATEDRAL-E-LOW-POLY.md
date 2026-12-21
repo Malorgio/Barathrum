@@ -284,7 +284,7 @@ Prévia: `previas/69-st-cuthbert-luz-som.jpg` (sol da manhã pelo leste, sol da 
 - visto de lado, um feixe vira um risco fino e claro (o plano fica de perfil);
 - a névoa do vale continua igual dentro da nave.
 
-## Fase 8: reauditoria e desempenho (em andamento)
+## Fase 8: reauditoria e desempenho (preview, aguardando aprovação)
 
 **Feito:**
 
@@ -297,7 +297,30 @@ Prévia: `previas/69-st-cuthbert-luz-som.jpg` (sol da manhã pelo leste, sol da 
   - Olhando para o altar, o desenho cai de ~590 mil para ~140 mil triângulos.
 - **Som da vila** (commit à parte), corrigido porque prejudicava a imersão: o martelo da forja, que estalava dia e noite; a emenda dos laços; o passo do urso a 100 m; o gato.
 
-**Pendente:**
+**FPS no M1** (MacBook Air M1, janela 1280×765, só a cópia de teste aberta, build da main `dec6bbb`):
 
-- FPS limpo no M1. A máquina de teste estava com carga alta de outras sessões, então o FPS medido não vale.
+| Vista | Sem esconder a vila | Com |
+|---|---|---|
+| Nave para o altar | 40,8 | **60** |
+| Coro | 38,6 | **45,7** |
+| Nave de lado | 31,9 | **40,9** |
+
+**Lado de fora:**
+
+| Vista | Com a igreja | Sem a igreja |
+|---|---|---|
+| Adro para a igreja, dia | 42,6 | 35,8 |
+| Adro para a igreja, noite | 31,5 | 33,9 |
+| Praça para a igreja | 27,5 | 30,3 |
+| Adro para a vila | 27,7 | 28,8 |
+
+- Tirar a igreja muda o FPS de fora em 1 a 3 pontos, dentro do ruído. A igreja não é o gargalo.
+- As vistas abaixo de 30 olham para a vila: casas e vila ~400 mil triângulos, gente e bichos 160 mil, trigo 160 mil, vale do Rio Frio ~150 mil, lagoa 77 mil. A igreja inteira são 55 mil. É trabalho da vila, fora desta fase.
+
+**Prévia final:** `previas/72-st-cuthbert-final.jpg`. O quadro 3 saiu ruim porque a câmera caiu sob o telhado de uma banca do mercado; é ângulo, não defeito.
+
+**Fica para depois:**
+
 - As fases 2 e 3 do plano de low poly.
+- Num ângulo de perfil, o feixe de sol vira um risco fino e claro.
+- A altura das pessoas não segue os degraus do presbitério.
