@@ -72,8 +72,8 @@
         vec3 roc=tri(tRoc,vWp/16.0,bw)*vec3(0.92,0.90,0.86);
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
-        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(vec3(0.62,0.80,0.56),vec3(0.80,0.80,0.56),clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
-        vec3 mat=tri(tMat,vWp/11.0,bw)*vec3(0.36,0.46,0.34);
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
+        vec3 mat=tri(tMat,vWp/11.0,bw)*${V8.PALETA.g('valeMata')};
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
         c*=mix(1.0,mac,0.35);

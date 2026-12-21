@@ -127,7 +127,7 @@ class V8Geo{
       if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);}
       float lm=dot(md,vec3(0.333)),lc=dot(cd,vec3(0.333)),lr=dot(rd,vec3(0.333));
       float gW=smoothstep(0.18,0.62,s.b+(n2-0.5)*0.5);
-      vec3 col=mix(md*vec3(0.82,0.80,0.80),gd*vec3(0.78,0.86,0.66),gW);
+      gd=mix(vec3(dot(gd,vec3(0.333))),gd,${V8.PALETA.chaoCapimSat.toFixed(2)});vec3 col=mix(md*${V8.PALETA.g('terra')},gd*${V8.PALETA.g('chaoCapim')},gW);
       col=mix(col,vec3(dot(col,vec3(0.333)))*vec3(1.28,1.20,1.08),smoothstep(0.0,1.0,vMix.z)*0.72); // planície de cinza
       float pW=smoothstep(0.22,0.66,s.r+(n2-0.5)*0.46+(lm-0.16)*0.5);
       vec3 pc=md*vec3(1.22,1.08,0.92)*(0.80+n1*0.5);
@@ -221,7 +221,7 @@ class V8Geo{
        transformed.x+=bend+pp.x/max(pd,0.05)*push*0.34;transformed.z+=bend*0.55+pp.y/max(pd,0.05)*push*0.34;transformed.y*=1.0-push*0.45;
        transformed+=vec3(pw.x,gy-0.02,pw.y);
        float dry=smoothstep(0.40,0.66,n3*0.6+nn*0.5);
-       vec3 a0=mix(vec3(0.030,0.040,0.017),vec3(0.060,0.048,0.024),dry),a1=mix(vec3(0.125,0.150,0.060),vec3(0.200,0.165,0.090),dry);
+       vec3 a0=mix(${V8.PALETA.g('capimPe')},${V8.PALETA.g('capimPeSeco')},dry),a1=mix(${V8.PALETA.g('capimVivo')},${V8.PALETA.g('capimSeco')},dry);
        vG=mix(a0,a1,uv.y)*(0.78+aOff.w*0.44);`)
      .replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(normal.x*0.5,1.0,normal.z*0.5));');
      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vG;')

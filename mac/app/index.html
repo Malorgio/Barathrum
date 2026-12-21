@@ -64794,6 +64794,31 @@ const V8={
   fbm(x,y,o=4){let a=0.5,s=0,n=0;for(let i=0;i<o;i++){s+=a*V8.noise(x,y);n+=a;x=x*2.03+17.1;y=y*2.03+9.2;a*=0.5;}return s/n;}
 };
 
+/* ---------- PALETA DO MUNDO DE FORA (fase 3 do ambiente) ----------
+   Uma tabela só para o que cobre o chão e as paredes. Cores em linear (o que o
+   shader recebe), sempre terrosas: o verde do capim puxa para oliva e palha,
+   a cal é osso e não branco, a neve é azul-cinza. Quem pinta o mundo lê daqui.
+   g(k) devolve o texto 'vec3(r,g,b)' para entrar num shader. */
+{
+  const P=V8.PALETA={
+    /* capim em tufo: pé escuro, ponta viva e ponta seca */
+    capimPe:     [0.030,0.034,0.020],
+    capimPeSeco: [0.056,0.046,0.026],
+    capimVivo:   [0.100,0.112,0.064],
+    capimSeco:   [0.176,0.146,0.092],
+    /* capim no chão (tinta sobre a textura) e quanto da cor da textura fica */
+    chaoCapim:   [0.80,0.80,0.66],chaoCapimSat:0.72,
+    /* vale: capim do fundo, do meio ao seco */
+    valeCapimA:  [0.66,0.74,0.56],valeCapimB:[0.80,0.78,0.58],
+    valeMata:    [0.34,0.42,0.32],
+    /* cal das casas: fator sobre os tons de ocre de cada casa */
+    calFator:    0.82,
+    /* referência (já usadas assim no jogo; ficam na tabela para a fase 4 e 5) */
+    terra:       [0.82,0.80,0.80],pedra:[1.75,1.68,1.50],tabua:[0.62,0.56,0.47],
+    neve:        [0.62,0.66,0.72],agua:[0.018,0.020,0.022]};
+  P.g=k=>'vec3('+P[k].map(v=>v.toFixed(3)).join(',')+')';
+}
+
 /* ---------- V8.1 — LUZ: uma só autoridade ----------
    As camadas V6.1/V7/V7.2 multiplicavam exposição, hemisfério e névoa umas
    sobre as outras e os presets eram refeitos a cada quadro (efeito nulo).
@@ -65556,7 +65581,7 @@ class V8Geo{
       if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);}
       float lm=dot(md,vec3(0.333)),lc=dot(cd,vec3(0.333)),lr=dot(rd,vec3(0.333));
       float gW=smoothstep(0.18,0.62,s.b+(n2-0.5)*0.5);
-      vec3 col=mix(md*vec3(0.82,0.80,0.80),gd*vec3(0.78,0.86,0.66),gW);
+      gd=mix(vec3(dot(gd,vec3(0.333))),gd,${V8.PALETA.chaoCapimSat.toFixed(2)});vec3 col=mix(md*${V8.PALETA.g('terra')},gd*${V8.PALETA.g('chaoCapim')},gW);
       col=mix(col,vec3(dot(col,vec3(0.333)))*vec3(1.28,1.20,1.08),smoothstep(0.0,1.0,vMix.z)*0.72); // planície de cinza
       float pW=smoothstep(0.22,0.66,s.r+(n2-0.5)*0.46+(lm-0.16)*0.5);
       vec3 pc=md*vec3(1.22,1.08,0.92)*(0.80+n1*0.5);
@@ -65650,7 +65675,7 @@ class V8Geo{
        transformed.x+=bend+pp.x/max(pd,0.05)*push*0.34;transformed.z+=bend*0.55+pp.y/max(pd,0.05)*push*0.34;transformed.y*=1.0-push*0.45;
        transformed+=vec3(pw.x,gy-0.02,pw.y);
        float dry=smoothstep(0.40,0.66,n3*0.6+nn*0.5);
-       vec3 a0=mix(vec3(0.030,0.040,0.017),vec3(0.060,0.048,0.024),dry),a1=mix(vec3(0.125,0.150,0.060),vec3(0.200,0.165,0.090),dry);
+       vec3 a0=mix(${V8.PALETA.g('capimPe')},${V8.PALETA.g('capimPeSeco')},dry),a1=mix(${V8.PALETA.g('capimVivo')},${V8.PALETA.g('capimSeco')},dry);
        vG=mix(a0,a1,uv.y)*(0.78+aOff.w*0.44);`)
      .replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(normal.x*0.5,1.0,normal.z*0.5));');
      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vG;')
@@ -65926,8 +65951,8 @@ class V8Geo{
         vec3 roc=tri(tRoc,vWp/16.0,bw)*vec3(0.92,0.90,0.86);
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
-        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(vec3(0.62,0.80,0.56),vec3(0.80,0.80,0.56),clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
-        vec3 mat=tri(tMat,vWp/11.0,bw)*vec3(0.36,0.46,0.34);
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
+        vec3 mat=tri(tMat,vWp/11.0,bw)*${V8.PALETA.g('valeMata')};
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
         c*=mix(1.0,mac,0.35);
@@ -69958,7 +69983,7 @@ const V8dom=[];
   const SET=new Map(),em=(x,z,m)=>{const k=Math.floor((x+40)/80)+'_'+Math.floor((z+40)/80);let s=SET.get(k);if(!s)SET.set(k,s=new Map());let l=s.get(m);if(!l)s.set(m,l=[]);return l;};
   const calM=new T3.MeshStandardMaterial({color:0xffffff,roughness:.97,bumpMap:relevo,bumpScale:1.8,vertexColors:true});calM.userData.v8a=true;
   const pedM=V8.rockM,panM=new T3.MeshStandardMaterial({color:0xffffff,map:texCloth,bumpMap:texCloth,bumpScale:.4,roughness:1,vertexColors:true,side:T3.DoubleSide}),terM=new T3.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true});
-  const TOM=[[.36,.295,.205],[.335,.235,.15],[.29,.265,.215],[.38,.31,.185],[.275,.195,.145],[.315,.285,.225]];
+  const TOM=[[.36,.295,.205],[.335,.235,.15],[.29,.265,.215],[.38,.31,.185],[.275,.195,.145],[.315,.285,.225]].map(t=>t.map(v=>v*V8.PALETA.calFator));/* cal de osso: no sol forte não estoura em branco */
   /* o que cada lugar é: pisos, térreo, teto, inclinação, ofício */
   const VELHA={'15_-15':['moinho',2,'pedra','palha'],'-21_3':['cirurgia',1,'cal','tabua'],'21_4':['ferreiro',1,'pedra','tabua'],'-13_17':['vazia',1,'cal','palha'],'14_18':['feira',2,'cal','tabua'],'-27_-22':['pastor',1,'tabua','palha'],'28_-26':['arado',1,'cal','palha'],'0_30':['velho',1,'cal','palha'],'-25_20':['celeiro',1,'tabua','palha'],'31_24':['taverna',2,'pedra','tabua'],'-8_27':['cabana',1,'tabua','palha'],'-34_70':['morta',1,'cal','palha'],'52_66':['morta',1,'tabua','palha'],'-62_-18':['morta',1,'cal','palha']};
   const NOVA={padaria:[1,'cal','tabua'],sobrado:[2,'pedra','tabua'],sineiro:[2,'cal','palha'],lavadeira:[1,'cal','palha'],curtume:[1,'tabua','tabua'],borda:[1,'cal','palha'],coveiro:[1,'tabua','palha'],pescador:[1,'tabua','tabua'],guarita:[2,'pedra','tabua'],caravana:[1,'tabua','palha'],lenhador:[1,'tabua','palha'],aprendizes:[1,'cal','palha'],cervejaria:[1,'pedra','palha'],ervas:[1,'cal','palha'],sRede:[1,'tabua','palha'],sFumo:[1,'tabua','tabua'],sPobre:[1,'tabua','palha'],sSal:[1,'tabua','tabua'],sTorto:[1,'cal','palha'],sVelas:[1,'cal','tabua'],sBarcos:[2,'tabua','tabua'],sCredora:[2,'cal','tabua'],sEstaleiro:[1,'tabua','tabua']};
