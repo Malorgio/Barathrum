@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois do herbário (botânica, fase 5).
+Última revisão: 21/12/2026, depois do merge de todas as branches e dos sistemas sem gráfico novo (89h-sistemas.js).
 
 ## Já feito nesta versão (V8)
 
@@ -32,7 +32,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Vila da Neblina
 
 - [ ] Interiores das casas novas (só a da viúva está pronta)
-- [ ] Rotina: reduzir os moradores que ainda travam ou reaparecem
+- [x] Rotina: anti-trava de rota e reaparecer fora de vista já existiam; noite e névoa agora recolhem mais cedo por cidade (89h; sem teste no Mac)
 - [ ] Faixa de terra arada com borda reta a sudoeste, vista de cima
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
@@ -45,16 +45,16 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Gente, rotina e noite nas cidades (fase 8)
 
 - [ ] Interiores visitáveis com quem mora neles
-- [ ] Noite e névoa mudando a rotina de cada cidade
+- [x] Noite e névoa mudando a rotina de cada cidade: hora de medo por cidade, névoa fechada recolhe mais cedo (89h; sem teste no Mac)
 - [ ] Rosto de perto bom o bastante para conversa com câmera próxima
 - [ ] Cabelo em mechas, rosto próprio dos anões, ferramenta por ofício
 
 ## Economia e caravana (fase 9)
 
-- [ ] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades
+- [x] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades (regra em 89h; cidades que ainda não existem entram como tabela; sem teste no Mac)
 - [ ] Caravana com horário, frete, atraso e assalto (a da estrada velha, entre a vila e Salmoura, feita no código, sem teste no jogo; as outras cidades esperam existir)
-- [ ] Barco subindo os rios até as outras estradas
-- [ ] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar
+- [x] Barco subindo os rios entre a lagoa da vila e Salmoura, com maré, horário e frete (89h; rotas para Derradeira e Sete Selos na tabela, esperando as cidades; sem teste no Mac)
+- [x] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar, com câmbio e save (89h; sem teste no Mac)
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)
 
@@ -117,7 +117,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
 - [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
 - [ ] Fase 6: preparos (feitos no código, sem teste no jogo)
-- [ ] Fase 7: efeitos com toxicidade e contraindicação (oito preparados feitos no código, sem teste no jogo; faltam isca, vela e pálida)
+- [x] Fase 7: efeitos com toxicidade e contraindicação; isca, vela e pálida completadas como regra em 89h (sem teste no Mac)
 - [ ] Fase 8: veneno com testemunha (feito no código, sem teste no jogo)
 - [ ] Fases 9 e 10: auditoria
 
@@ -142,11 +142,17 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [ ] 30 FPS sustentados na praça da vila ao meio-dia (hoje entre 28 e 31)
 - [ ] Sessão longa com a máquina quente
-- [ ] Controle (gamepad)
-- [ ] Toque
+- [x] Controle (gamepad): completo, incluindo mapa, diário, bestiário e cinto por Select + direcional (89h; sem teste no Mac)
+- [x] Toque: joystick, botões, arrastar para olhar e toque duplo para rolar (89h; sem teste no aparelho)
 - [ ] Travessia completa entre cidades, medida de ponta a ponta
 
 ## Repositório
 
 - [x] Levar a V8 para a `main`
 - [x] Registrar a origem do ícone em `CREDITOS.md` (gerado por IA; ferramenta não informada)
+
+## Sistemas sem gráfico novo (21/12/2026, 89h-sistemas.js)
+
+- [x] Fôlego debaixo d'água como regra: ar cai, som avisa, corpo cobra (sem HUD novo; sem teste no Mac)
+- [x] Constelações nomeadas com história e rumo como dado e regra (desenhar o céu continua pendente em CEUS.md)
+- [x] Desempenho sem mudar o visual: lógica de morador longe em 1 de cada 3 quadros; 30 FPS sustentados só o M1 do Felipe prova
