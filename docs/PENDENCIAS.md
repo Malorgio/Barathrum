@@ -21,7 +21,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Salmoura (`CIDADES.md`)
 
 - [ ] As outras dez casas de Salmoura por dentro
-- [ ] Crianças
+- [ ] Crianças (três feitas no código, sem teste no jogo: Lino, Tilde e Ivo)
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
