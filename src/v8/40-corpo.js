@@ -414,7 +414,7 @@
     if(sp.armor)sp.hood=sp.armor==='couro';
     if(boss)Object.assign(sp,{hood:false,cloak:true,cloakL:1.35,girth:1.18,wide:1.12});
     if(boss==='guardiao')Object.assign(sp,{armor:'placa',steel:C_.ferro,steelS:S_.ferro,horns:1});else if(boss==='carcereiro')Object.assign(sp,{armor:'placaEnferrujada',horns:1});
-    else if(boss==='bispo')Object.assign(sp,{armor:'',dress:1,mitre:1,shawl:1,wideSleeve:1,bald:1,c1:col(0x6a5a52)});else if(boss==='capataz')Object.assign(sp,{armor:'gibaoPeles',blind:1,bald:1,belly:1});else if(boss)Object.assign(sp,{armor:'completa',steel:C_.ferro,steelS:S_.ferro});
+    else if(boss==='bispo')Object.assign(sp,{armor:'',dress:1,mitre:1,shawl:1,wideSleeve:1,bald:1,c1:col(0x6a5a52)});else if(boss==='capataz')Object.assign(sp,{armor:'gibaoPeles',blind:1,bald:1,belly:1});else if(boss==='acidente')Object.assign(sp,{armor:'',cloak:false,hood:false,dress:1,fem:1,bald:false,hairLen:.42,shawl:1,girth:.78,wide:.9,gaunt:1.7,c1:col(0x26302c)});else if(boss)Object.assign(sp,{armor:'completa',steel:C_.ferro,steelS:S_.ferro});
     V8.dress(k,sp,[k.sword,k.shield,k.cape]);if(k.cape){k.torso.remove(k.cape);k.cape=null;}
     k.shield.position.set(-0.11,-0.16,0.02);k.joints={elbowL:k.J.elbowL,elbowR:k.J.elbowR};if(V8.fixBlade)V8.fixBlade(k.sword);return k;};
   V8.playerSpec=()=>{const id=player.armor,a=ARMORS[id]||{};const base={seed:0.4137,player:1,c1:toneOf(a.c??0x4a4034),girth:1.0,wide:1,skin:1,hairHex:0x3a281a,hairLen:0.07,beard:0.035,armor:id==='trapos'?'':id,vest:id==='trapos',gaunt:0.6};

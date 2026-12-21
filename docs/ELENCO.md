@@ -158,7 +158,7 @@ Horas em que cada pessoa muda de lugar.
 
 ## Salmoura
 
-Doze moradores do lago. Contém segredos da história.
+Doze moradores do lago e três crianças. Contém segredos da história.
 
 - **Belmiro Três-Cascos**, o Dono dos Barcos, 58 anos. Dono de nove dos catorze barcos. Vive: casa grande do ramo leste. Herdou um casco e um nome na tábua do mastro. O nome era do irmão.
 - **Leocádia Conta-Certa**, a Credora, 49 anos. Empresta, anota, espera. Vive: sobrado do ramo leste. Chegou com um caderno em branco. Em doze anos, a cidade inteira coube nele.
@@ -172,3 +172,9 @@ Doze moradores do lago. Contém segredos da história.
 - **Otávio Remo-Curto**, o Barqueiro, 27 anos. Faz a travessia do canal velho. Vive: um barco, por ora. É o único que conhece o canal por baixo da névoa. Diz que não aprendeu: lembrou.
 - **Perpétua**, a do Mastro, 55 anos. Prega os nomes no mastro. Vive: ramo de baixo, última casa. Prega uma tábua por ano. A da filha, pregou sem tremer.
 - **Domitila do Caldo**, a do Fogo, 44 anos. Cozinha para quem está molhado. Vive: ramo leste, casa do meio. O fogo da praça é dela desde a noite em que nove voltaram e havia sopa para dez.
+
+Três crianças (`35c-salmoura-criancas.js`, horário em `85c`). Corpo de criança, como as da vila; rua só com sol e céu limpo.
+
+- **Dico Nó-Cego**, o Menino do Fumeiro, 9 anos. Atiça a brasa e vira o peixe. Vive: casa de fumo, com o tio Severo. Nunca viu a brasa do tio apagada. Uma noite viu alguém atiçando, e não era o tio.
+- **Tilde**, a que Põe a Mesa, 8 anos. Põe a mesa e lava as tigelas. Vive: casa da Domitila, a madrinha. Põe uma tigela a mais todo dia. Diz que a madrinha mandou. A madrinha diz que não mandou.
+- **Ivo Sem-Barco**, o Mergulhador, 10 anos. Segura a tábua para o tio Celestino. Vive: casa das velas, com a tia Ifigênia. Mergulha onde a capela afundou e volta com um prego na mão. Nunca o mesmo prego.

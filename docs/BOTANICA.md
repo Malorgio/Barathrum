@@ -1,6 +1,6 @@
 # Botânica e alquimia: diagnóstico e proposta
 
-20/12/2026. As fases 3 e 4 estão no jogo (`src/v8/89c-flora.js`, prévia `previas/39-flora-no-chao.jpg`); o resto da proposta ainda não.
+20/12/2026. As fases 3 a 5 estão no jogo (`src/v8/89c-flora.js` e `src/v8/89d-herbario.js`; prévias `previas/39-flora-no-chao.jpg` e `previas/40-herbario.jpg`); o resto da proposta ainda não.
 
 ## O que existe
 
@@ -63,7 +63,11 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 | 2. Bíblia da flora | 100%, aprovada |
 | 3. Plantas no mundo | 100% |
 | 4. Colheita e rebrota | 100% |
-| 5 a 10 | 0% |
+| 5. Herbário | 100% |
+| 6. Preparos | feito no código, sem teste no jogo |
+| 7. Efeitos | feito no código para os oito preparados de cura e comida, sem teste no jogo |
+| 8. Veneno com testemunha | feito no código, sem teste no jogo |
+| 9 e 10 | 0% |
 
 ## O que entrou nas fases 3 e 4
 
@@ -74,4 +78,42 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 - **Mercadoria**: cada espécie entra na mochila com peso, preço e ícone próprios. Fresca dura 2 dias; resina e raiz-de-ferro, 12. A feirante compra todas; a Mestra Iria compra as que curam.
 - **Desempenho**: uma chamada de desenho por espécie, e só para as espécies com mancha a menos de 90 m. Medido: 60 FPS nos campos do sul e no bosque morto; praça da vila 38,9 (antes, entre 31 e 35).
 - **Save**: guarda quanto sobrou em cada mancha, quando foi colhida e o último dia de chuva. Testado: colher, salvar e recarregar mantém tudo.
-- **Limitações**: os modelos são simples, de poucas partes. Ainda não há herbário, preparo nem efeito ao comer; isso é das fases 5 a 7.
+- **Limitações**: os modelos são simples, de poucas partes. Ainda não há preparo nem efeito ao comer; isso é das fases 6 e 7.
+
+## O que entrou na fase 5
+
+- **Herbário dentro do bestiário**: um quarto grupo, "Plantas", com as doze espécies. Cada ficha tem gravura feita do próprio modelo do chão e cinco campos: forma, onde e quando, o que vale, efeito e perigo.
+- **Três degraus**: 1, forma (olhou ou colheu uma vez); 2, nome (colheu três vezes); 3, efeito e perigo (alguém ensinou). Cada campo só aparece no degrau dele; antes disso, a ficha diz o que falta fazer.
+- **O nome é o que você sabe**: antes do degrau 2, a planta aparece pela forma ("flor amarela rente ao chão") no chão, na mensagem da colheita, na mochila e na banca. A partir do 2, pelo nome.
+- **As parecidas enganam**: até alguém ensinar, a salsa-do-afogado se chama "salsa-d'água" e a orelha-fria se chama "orelha-de-viúva", em todo lugar. No herbário ela só aparece depois de vista, e com o nome errado. O sinal continua no modelo, e a feira paga mais por ela.
+- **Quem ensina**: Dona Quitéria (flores, amarga e as salsas), Mestra Iria (o que cura e as salsas; cobra 10 cobres) e Ymra (fungos, raiz, resina e a Pálida). Na conversa, "Mostrar uma erva" lista o que está na mochila. Quitéria e Ymra ficam com uma planta como pagamento. Quem ensina uma das parecidas ensina as duas. Ninguém ensina a quem tem a relação muito ruim com ela.
+- **Save**: o degrau fica em `eco.know` (chaves `h:<espécie>`), que o save já guardava. Testado: aprender, salvar, zerar e recarregar devolve o degrau. Novo jogo começa sem nada.
+- **Desempenho**: nada roda por quadro. A gravura é desenhada uma vez, ao abrir a ficha.
+- **Ainda não**: aprender por livro e por erro (comer a planta errada). O erro depende dos efeitos da fase 7.
+
+## O que entrou na fase 6 (sem teste no jogo)
+
+- **Preparos** (`src/v8/89e-preparos.js`), na tela de receitas: secar cada uma das doze espécies e doze preparados, um por espécie, como na coluna "Preparado" do catálogo: chá de fecha-cedo, mel com cera, infusão de branca-de-cova, chá de amarga, curativo de pano-verde, caldo de salsa-d'água, veneno de lâmina, sopa de orelha-de-viúva, isca para fera, raiz-de-ferro moída, vela de resina e pálida curada.
+- **Onde**: secar só na fogueira. Chás, caldo, sopa e vela na fogueira ou na cozinha da taverna. Mel com cera, curativo, raiz moída e pálida curada na bancada da benzedeira, com a Quitéria ao lado. Veneno e isca só na fogueira. Fora do lugar, o botão fica apagado e a receita diz onde se faz.
+- **Quem prepara**: a receita só aparece para quem chegou ao degrau 3 do herbário daquela planta. Quem ensina o efeito ensina o preparo, e as parecidas não se denunciam na tela de receitas.
+- **Frescor, peso e valor**: fresca dura 2 dias (já era assim); seca dura 12, pesa 60% e vale uma vez e meia. O preparado vale 1,6 vez o que entrou nele e pesa menos que as entradas. A Mestra Iria compra secas e preparados que curam, nunca o veneno nem a isca; o receptador compra o resto.
+- **Ainda não**: o que cada preparado faz no corpo (fase 7), o veneno em gente com testemunha (fase 8) e o tempo que secar leva (hoje é na hora).
+
+## O que entrou na fase 7 (sem teste no jogo)
+
+- **Usar na mochila** (`src/v8/89f-efeitos.js`): os oito preparados de cura e comida ganham o botão Beber, Comer ou Usar, com o tempo do gesto.
+- **O que cada um faz**: chá de fecha-cedo cura a tosse; mel com cera fecha a ferida e estanca o sangue; infusão de branca-de-cova tira o cansaço; chá de amarga baixa a febre; curativo de pano-verde fecha a ferida e cura a infecção; caldo de salsa-d'água mata a sede e cura o mal do pântano; sopa de orelha-de-viúva mata a fome e aquece; raiz-de-ferro moída devolve o fôlego inteiro.
+- **Contraindicações**: chá de amarga em estômago vazio tira vida e fome; infusão de branca-de-cova dobrada em meio dia, ou num corpo fraco, faz mal; raiz-de-ferro sempre cobra um pouco de vida, e mais no frio.
+- **Toxicidade**: cada dose de chá, infusão ou raiz soma toxicidade, que baixa sozinha com os dias. Muita erva em poucos dias revira o estômago; demais, tira vida. O corpo avisa em palavras, sem número.
+- **Ficha da mochila**: cada preparado mostra o que faz e o cuidado.
+- **Save**: toxicidade e a hora da última dose de cada preparado.
+- **Ainda não**: isca para fera, vela de resina e pálida curada, que dependem do comportamento das feras, da luz e da névoa; comer a planta crua e aprender pelo erro.
+
+## O que entrou na fase 8 (sem teste no jogo)
+
+- **Veneno de lâmina** (`src/v8/89g-veneno.js`): na mochila, "Passar na lâmina" com uma arma de corte na mão (arco, besta, funda e tocha não servem). Rende três golpes com aquela arma.
+- **O golpe envenena**: o corpo perde 12 de vida em 6 segundos; em chefe, metade. Se a vida zerar pelo veneno, a morte passa pelo caminho de sempre, com almas, saque e, em gente, a regra de assassinato.
+- **Testemunha**: cortar gente com a lâmina suja diante de alguém baixa a confiança da vila e vira boato; a vítima, se tem nome, lembra.
+- **Save**: a arma envenenada e quantos golpes restam.
+- **Ainda não**: lâmina com cor de veneno; outros danos com a arma na mão, como armadilha, também gastam um golpe.
+

@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas de ofício de Salmoura da entrada da V8 na `main` e dos pedidos das águas e dos céus.
+Última revisão: 20/12/2026, depois do herbário (botânica, fase 5).
 
 ## Já feito nesta versão (V8)
 
@@ -17,12 +17,16 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Casa do Belmiro e casa da credora por dentro
 - [x] Casas de ofício de Salmoura por dentro: fumo, sal, carpinteiro e velas
 - [x] Flora no chão: doze espécies com colheita e rebrota
+- [x] Herbário no bestiário: forma, nome, efeito e perigo, com três mestras
 
 ## Salmoura (`CIDADES.md`)
 
-- [ ] As outras dez casas de Salmoura por dentro
+- [ ] As outras dez casas de Salmoura por dentro (feitas no código, sem teste no jogo: falta entrar em cada uma no Mac e medir FPS)
 - [ ] Crianças
+- [ ] As outras dez casas de Salmoura por dentro
+- [ ] Crianças (três feitas no código, sem teste no jogo: Dico, Tilde e Ivo)
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
+- [ ] Chefe da capela: a mulher que todos chamam de acidente (luta feita em `88f-acidente.js`, a primeira do acordo; falta lutar no Mac e medir o FPS)
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
 ## Vila da Neblina
@@ -48,7 +52,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Economia e caravana (fase 9)
 
 - [ ] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades
-- [ ] Caravana com horário, frete, atraso e assalto
+- [ ] Caravana com horário, frete, atraso e assalto (a da estrada velha, entre a vila e Salmoura, feita no código, sem teste no jogo; as outras cidades esperam existir)
 - [ ] Barco subindo os rios até as outras estradas
 - [ ] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar
 
@@ -111,13 +115,28 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Bíblia da flora aprovada
 - [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
-- [ ] Fase 5: herbário no bestiário (forma, depois nome, depois efeito)
-- [ ] Fases 6 a 10: preparos, efeitos com duração e toxicidade, veneno com testemunha, auditoria
+- [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
+- [ ] Fase 6: preparos (feitos no código, sem teste no jogo)
+- [ ] Fase 7: efeitos com toxicidade e contraindicação (oito preparados feitos no código, sem teste no jogo; faltam isca, vela e pálida)
+- [ ] Fase 8: veneno com testemunha (feito no código, sem teste no jogo)
+- [ ] Fases 9 e 10: auditoria
 
 ## Paleta e filtros de cor (`COR.md`)
 
 - [ ] Aprovar a bíblia de cor
 - [ ] Fases 3 a 10: aplicar por bioma, hora e clima; trocar as cores de raridade
+
+## Kit modular de arquitetura (`KIT-MODULAR.md`)
+
+- [x] 1. Estudo das referências, com ficha do padrão herdado e do que fica de fora
+- [ ] 2. Biblioteca de texturas PBR com fonte, licença e crédito (parede de prova feita com materiais procedurais provisórios; fotos CC0 por baixar)
+- [ ] 3. Peças do kit com relevo, encaixe e colisão
+- [ ] 4. Lineup pobre, média e rica, comparado com o concept
+- [ ] 5. Rua e praça enlameadas com mercado, carroça, poça e lampião
+- [ ] 6. Vila da neblina montada com o kit
+- [ ] 7. Cinco cidades com identidade própria
+- [ ] 8. Indoor, rotina e noite trancada
+- [ ] 9. Auditorias de bugs, polígonos, cor, licença e desempenho no M1
 
 ## Testes e auditorias (fase 10)
 

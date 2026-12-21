@@ -86,12 +86,14 @@
     m.k--;m.dia=hoje();const n=player.classe==='druida'&&R()<.4?2:1;V8.dar('g:'+e.id,n,hoje());pinta(e);gainXp(e.id==='palida'?40:4);
     V8.som&&V8.som('passo',m.x,m.z,{v:.25,rate:1.6,ref:3});
     const vis=V8.floraVista[e.id]=(V8.floraVista[e.id]||0)+1;
-    flashPrompt(`+${n} ${e.nome.toLowerCase()}${vis===1?'. '+s[9].split('. ')[0]+'.':''}`);
+    const nm=V8.floraNome?V8.floraNome(e.id):e.nome,fo=V8.floraForma?V8.floraForma(e.id):s[9];flashPrompt(`+${n} ${nm.toLowerCase()}${vis===1?'. '+fo.split('. ')[0]+'.':''}${V8.floraColheu?V8.floraColheu(e.id,vis):''}`);
     if(e.id==='amarga'&&noite(7,18)&&R()<.35){flashPrompt('A plantação tem dono. Alguém viu a sua mão.');if(V8.karma)V8.karma(-1,'colheu na plantação alheia');}};
   V8.floraVista={};
   for(const m of MANCHAS){const e=m.e,s=e.s,tem=()=>(!e.es||e.es.includes(est()))&&player.zone==='vila';
-    addInteract('vila',m.x,m.z,1.5,'Colher '+e.nome.toLowerCase(),()=>colhe(m),{cond:()=>tem()&&m.k>0&&e.ab()});
-    addInteract('vila',m.x,m.z,1.5,'Olhar '+e.nome.toLowerCase(),()=>showDialogue(e.nome,s[9]+(m.k>0?' Agora não é hora de colher.':' Colhida há pouco: só o talo cortado.')),{cond:()=>tem()&&(m.k<=0||!e.ab())});}
+    /* o nome que aparece é o que você sabe dela (herbário): forma, depois nome, depois o perigo */
+    const nm=()=>V8.floraNome?V8.floraNome(e.id):e.nome,fo=()=>V8.floraForma?V8.floraForma(e.id):s[9];
+    const a=addInteract('vila',m.x,m.z,1.5,'',()=>colhe(m),{cond:()=>tem()&&m.k>0&&e.ab()});Object.defineProperty(a,'label',{get:()=>'Colher '+nm().toLowerCase(),configurable:true});
+    const b=addInteract('vila',m.x,m.z,1.5,'',()=>{if(V8.floraOlhou)V8.floraOlhou(e.id);showDialogue(nm(),fo()+(m.k>0?' Agora não é hora de colher.':' Colhida há pouco: só o talo cortado.'));},{cond:()=>tem()&&(m.k<=0||!e.ab())});Object.defineProperty(b,'label',{get:()=>'Olhar '+nm().toLowerCase(),configurable:true});}
   /* ---- rebrota e estação, uma vez por hora de jogo; chuva marcada ---- */
   let ultEst=null,ultH=-1;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);if(weather.cur.rainAmt>.3)chuvaDia=hoje();const h=Math.floor(hoje()*24);if(h===ultH)return;ultH=h;const s=est(),mudou=s!==ultEst;ultEst=s;
     for(const e of ESP){let ch=mudou;for(const m of e.ms){const dias=e.s[6];if(m.k<e.por&&hoje()-m.dia>=dias){m.k=e.por;ch=true;}if(mudou&&e.id==='palida'){m.k=e.por;ch=true;}}if(ch)pinta(e);}
