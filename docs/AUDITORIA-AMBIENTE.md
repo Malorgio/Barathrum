@@ -172,7 +172,7 @@ As duas rodadas de "depois" têm o mesmo código. A primeira veio logo depois de
 ## Fase 5 aplicada (dentro)
 
 - **Casas novas (vila e Salmoura):** cada parede era uma caixa só, com a textura esticada. Agora é tábua em pé de 18 a 28 cm sobre fundo escuro (a junta é o fundo), com travessa e rodapé. De dia, uma luz fria entra pela primeira janela e some no crepúsculo; à noite a vela vai de 1,4 a 4,2. As duas luzes são compartilhadas: uma de cada, na casa em que o jogador está.
-- **Taverna, cabana e casas de entrar** (`src/v8/89x-dentro-antigo.js`): a parede de reboco com textura de pano virou tábua da oficina (foto de madeira com relevo), e o piso virou assoalho. Toda caixa passa a ter a textura no tamanho dela. Mesas e bancos ganharam pés, a cama ganhou postes e cabeceira, e o baú ganhou cintas de ferro. Nenhuma construção antiga foi editada: o módulo age por cima.
+- **Taverna, cabana e casas de entrar** (`src/v8/89x-dentro-antigo.js`, removido depois: ver abaixo): a parede de reboco com textura de pano virou tábua da oficina (foto de madeira com relevo), e o piso virou assoalho. Toda caixa passa a ter a textura no tamanho dela. Mesas e bancos ganharam pés, a cama ganhou postes e cabeceira, e o baú ganhou cintas de ferro. Nenhuma construção antiga foi editada: o módulo age por cima.
 - **Nave:** os bancos têm cabeceira recortada (pé, braço e espaldar alto), espaldar de travessas e genuflexório.
 - **Cripta e mina:** ficam como saíram da fase 2.
 - **Console:** sem erros. **FPS:** não medido nesta fase, porque a máquina segue nas condições descritas na fase 4. A conta de desenho quase não muda: as peças novas são fundidas por material.
@@ -196,3 +196,7 @@ Medido com o build 58e01e1 no preset M1, a 1440 × 765, com só uma cópia do jo
 - Nenhuma cena fica abaixo de 50 FPS, e o pior p99 (27,5 ms, na nave) ainda cabe nos 33 ms da meta de 30 FPS.
 - Na primeira passada, Salmoura deu 41 FPS: a máquina tinha voltado para o estado "fair" bem nessa última cena. Com a máquina fria de novo, o build da fase 4 e o da fase 5 deram os dois 60,1. A diferença era calor, não código.
 - Os 13 a 22 FPS medidos mais cedo vieram de duas coisas juntas: a máquina estava quente e outra cópia do jogo estava aberta, renderizando ao mesmo tempo.
+
+### Sobreposição com o PR #19
+
+O PR #19 (na main desde 0af36cf) passou a abrir a taverna, a cabana e as casas do moleiro, do ferreiro e a vazia no próprio lugar, construídas pelo `88f-vila-dentro.js`. É o mesmo construtor que ganhou, na fase 5, a tábua em pé, a luz de janela e a vela da noite, então essas casas já recebem a melhoria. As salas antigas da zona subterrânea deixaram de ter entrada, e o `89x-dentro-antigo.js` só servia a elas. Por isso foi removido depois do merge da main na `interface/hud-aaa`. O merge não deu conflito, e o `index.html` gerado pelo build ficou idêntico ao que veio do merge.
