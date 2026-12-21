@@ -2622,7 +2622,9 @@ function buildDungeon(zone,cx,cz,opts){
   ibox(zone,18,0.4,54,cx,fy-0.2,cz-10,stone);                  // chão
   ibox(zone,18,0.4,54,cx,fy+6.2,cz-10,stoneD);                 // teto
   wallSeg(zone,cx-8.5,cz-10,1,54);wallSeg(zone,cx+8.5,cz-10,1,54);
-  wallSeg(zone,cx,cz+16.5,18,1);wallSeg(zone,cx,cz-36.5,18,1);
+  wallSeg(zone,cx,cz+16.5,18,1);
+  if(opts.sul){wallSeg(zone,cx-5.1,cz-36.5,7.8,1);wallSeg(zone,cx+5.1,cz-36.5,7.8,1);ibox(zone,2.4,2.2,1,cx,fy+4.9,cz-36.5,stone);}
+  else wallSeg(zone,cx,cz-36.5,18,1);
   // divisórias com porta
   const g1=opts.gap1,g2=opts.gap2;
   wallSeg(zone,cx-8+(g1+6.5)/2,cz-2,(g1+6.5),1);wallSeg(zone,cx+g1+1.5+(6.5-g1)/2,cz-2,(6.5-g1),1);
@@ -2638,7 +2640,7 @@ function buildDungeon(zone,cx,cz,opts){
   torchAt(zone,cx-7.6,cz-20);torchAt(zone,cx+7.6,cz-30);
   candleCluster(zone,cx-5,cz+13,6);candleCluster(zone,cx+5,cz-33,7);
 }
-buildDungeon('cripta',240,-240,{gap1:0,gap2:-4});
+buildDungeon('cripta',240,-240,{gap1:0,gap2:-4,sul:true});
 buildDungeon('mina',-240,-240,{gap1:-3,gap2:2});
 buildDungeon('masmorra',480,-240,{gap1:3,gap2:-2});
 { // celas, grades, correntes e tesouro da masmorra
@@ -2662,8 +2664,8 @@ for(const [x,z,ry] of [[234,-250,0.2],[246,-252,-0.15],[235,-266,0.1],[245,-270,
   ibox('cripta',1.1,0.75,2.5,x,-15.6,z,stone,ry);propCollider('cripta',x,z,1.6,2.6);
   ibox('cripta',0.9,0.18,2.2,x,-15.15,z,stoneD,ry);
 }
-ibox('cripta',4.5,1.1,1.6,240,-15.45,-278,stone);propCollider('cripta',240,-278,4.6,1.8);
-candleCluster('cripta',238.4,-278,6);candleCluster('cripta',241.6,-278,6);
+ibox('cripta',4.5,1.1,1.6,240,-15.45,-298.6,stone);propCollider('cripta',240,-298.6,4.6,1.8);
+candleCluster('cripta',238.4,-298.6,6);candleCluster('cripta',241.6,-298.6,6);
 lorePlaque('cripta',236,-238,'“AQUI DORMEM OS QUE TENTARAM SAIR. NÃO ACORDA.”');
 lorePlaque('cripta',244,-258,'“O sino toca. A gente desce. É o acordo.”');
 chestAt('cripta',246.5,-256,'Abrir o baú do sacristão',()=>{gainArmor('malha');gainWeapon('maca');});
@@ -2696,58 +2698,32 @@ addInteract('mina',-233,-276,2.6,'Subir pelo poço de ventilação (atalho ao po
 marker('mina',-233,-276,0xffc37a);
 const bellPlate=ibox('mina',2.2,0.12,2.2,-238,-15.94,-264,ironMat());
 let bellTrapArmed=true;
-/* catedral interior */
+/* câmara do Bispo: o fundo da cripta de St. Cuthbert, atrás da grade do sacristão */
 {
-  const fy=0;
-  ibox('catedral',26,0.4,48,240,-0.2,236,stone);
-  ibox('catedral',26,0.4,48,240,9.2,236,stoneD);
-  wallSeg('catedral',228,236,1.2,48,9);wallSeg('catedral',252,236,1.2,48,9);
-  wallSeg('catedral',240,259.5,26,1.2,9);wallSeg('catedral',240,212.5,26,1.2,9);
-  // colunas da nave
-  for(const dz of[248,240,232])for(const dx of[233,247]){
-    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.8,1.0,9,10),stone);
-    col.position.set(dx,4.5,dz);col.castShadow=col.receiveShadow=true;scene.add(col);
-    propCollider('catedral',dx,dz,1.9,1.9);}
-  // bancos virados / barricada
-  for(let i=0;i<6;i++){const z=246-i*3.4;
-    for(const x of[236.5,243.5]){const pew=ibox('catedral',4.6,0.55,1.1,x,0.45,z,i%2?wood:woodD,i%3?0:0.35);
-      pew.rotation.x=i%2?0.5:0;propCollider('catedral',x,z,4.8,1.4);}}
-  for(const [x,z,ry] of [[240,238,0.2],[237,237,-0.3],[243,237.4,0.5],[240,230,-0.15]]){
-    ibox('catedral',4.2,1.5,0.5,x,0.75,z,woodD,ry);propCollider('catedral',x,z,4.2,1.2);}
-  // vitrais quebrados
-  const glassCols=[0x5d1420,0x1d3350,0x6e5a20,0x2c4a34];
-  for(let i=0;i<4;i++){const z=250-i*9;
-    for(const x of[228.7,251.3]){
-      const g=new THREE.Mesh(new THREE.PlaneGeometry(2.6,5.2),
-        new THREE.MeshBasicMaterial({color:glassCols[i],transparent:true,opacity:0.55,side:THREE.DoubleSide}));
-      g.position.set(x,5.4,z);g.rotation.y=Math.PI/2;scene.add(g);
-      const hole=new THREE.Mesh(new THREE.CircleGeometry(0.8,9),new THREE.MeshBasicMaterial({color:0x05070c,side:THREE.DoubleSide}));
-      hole.position.set(x+(x<240?0.03:-0.03),5.9,z+0.5);hole.rotation.y=Math.PI/2;scene.add(hole);}}
-  // altar + degraus + velas
-  for(let i=0;i<4;i++)ibox('catedral',12,0.3,1.1,240,0.15+i*0.3,225.5-i*1.05,stone);
-  ibox('catedral',5.5,1.25,1.8,240,1.82,219,stone);propCollider('catedral',240,219,5.6,2);
-  candleCluster('catedral',237.6,219,8);candleCluster('catedral',242.4,219,8);
-  candleCluster('catedral',231,254,7);candleCluster('catedral',249,254,7);
-  torchAt('catedral',229.2,252);torchAt('catedral',250.8,244);
-  torchAt('catedral',229.2,234);torchAt('catedral',250.8,226);
-  // torre do sino: escada lateral até o mezanino com recompensa
-  for(let i=0;i<8;i++)ibox('catedral',2.2,0.28,1.15,249.3,0.3+i*0.35,245+i*1.12,stone);
-  ibox('catedral',3.4,0.3,4.5,249.3,2.85,255.5,woodD);
-  const bigBell=new THREE.Mesh(new THREE.CylinderGeometry(0.55,1.05,1.5,12),
-    new THREE.MeshStandardMaterial({color:0x6e5c3a,metalness:0.75,roughness:0.5}));
-  bigBell.position.set(249.3,4.6,256);scene.add(bigBell);
-  chestAt('catedral',249.3,254.2,'Abrir o baú do sineiro',()=>{
+  const Z='cripta',fy=-16,cz=-289;
+  ibox(Z,18,0.4,24,240,fy-0.2,cz,stone);ibox(Z,18,0.4,24,240,fy+6.2,cz,stoneD);
+  wallSeg(Z,231.5,cz,1,24);wallSeg(Z,248.5,cz,1,24);wallSeg(Z,240,-301.5,18,1);
+  for(const dz of[-283,-293])for(const dx of[-5.5,5.5]){
+    const col=new THREE.Mesh(new THREE.CylinderGeometry(0.65,0.8,6,9),stone);
+    col.position.set(240+dx,fy+3,dz);col.castShadow=col.receiveShadow=true;scene.add(col);propCollider(Z,240+dx,dz,1.5,1.5);}
+  /* jazigos dos bispos ao longo das paredes */
+  for(const z of[-281,-287,-293])for(const x of[233.4,246.6]){ibox(Z,1.2,0.8,2.6,x,fy+0.4,z,stone);ibox(Z,1.0,0.18,2.3,x,fy+0.88,z,stoneD);propCollider(Z,x,z,1.6,2.8);}
+  /* degraus do altar */for(let i=0;i<2;i++)ibox(Z,8,0.2,0.9,240,fy+0.1+i*0.2,-296.4-i*0.6,stone);
+  torchAt(Z,231.9,-284);torchAt(Z,248.1,-292);torchAt(Z,231.9,-297);
+  chestAt(Z,246.4,-298.8,'Abrir o baú do sineiro',()=>{
     player.arrows+=14;player.torch+=120;flashPrompt('+14 flechas · óleo de tocha');});
-  chestAt('catedral',230.5,244,'Abrir o armário da guarda',()=>{gainArmor('placa');});
-  lorePlaque('catedral',232,256,'“O BISPO AINDA ESPERA A CONGREGAÇÃO.”');
-  addInteract('catedral',230.5,216,2.6,'Descer à cripta (ligação antiga)',
-    ()=>teleport('cripta',235,-272,Math.PI));
-  marker('catedral',230.5,216,0xffc37a);
-  addInteract('catedral',250.5,252,2.6,'Porta lateral (atalho à fogueira)',
-    ()=>teleport('vila',4.5,4.5,Math.PI));
-  marker('catedral',250.5,252,0xffc37a);
-  addInteract('catedral',240,257.5,2.8,'Sair pela porta principal',
-    ()=>teleport('vila',0,-45.5,0));
+  chestAt(Z,233.6,-298.8,'Abrir o armário da guarda',()=>{gainArmor('placa');});
+  lorePlaque(Z,244,-300.7,'“O BISPO AINDA ESPERA A CONGREGAÇÃO.”');
+  /* a grade: fecha a passagem até a chave do sacristão */
+  const gr=new THREE.Group(),fe=new THREE.MeshStandardMaterial({color:0x2e2c2a,metalness:.7,roughness:.6});
+  for(let i=0;i<7;i++){const b=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,3.8,6),fe);b.position.set(-1.05+i*.35,1.9,0);gr.add(b);}
+  for(const y of[.4,1.9,3.5]){const b=new THREE.Mesh(new THREE.BoxGeometry(2.4,.08,.06),fe);b.position.y=y;gr.add(b);}
+  gr.position.set(240,fy,-276.5);scene.add(gr);
+  const trava={minX:238.8,maxX:241.2,minZ:-277.2,maxZ:-275.8};wallsByZone[Z].push(trava);
+  const abre=()=>{const k=wallsByZone[Z].indexOf(trava);if(k>=0)wallsByZone[Z].splice(k,1);gr.position.y=fy+3.6;};
+  addInteract(Z,240,-275,2.2,'Abrir a grade do fundo',()=>{
+    if(!player.hasKey){showDialogue('Grade trancada','Ferro novo numa cripta velha. Alguém quis o Bispo bem guardado. A fechadura pede a chave do sacristão.');return;}
+    abre();bellTone(70,1.6,0.22);flashPrompt('A chave do sacristão gira. A grade sobe.');},{cond:()=>wallsByZone[Z].includes(trava)});
 }
 /* saídas das dungeons */
 addInteract('cripta',240,-231.5,3,'Subir a St. Cuthbert',()=>teleport('vila',10.5,-60.2,0));
@@ -2793,13 +2769,6 @@ addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29
     g.position.set(x,groundH(x,z),z);g.rotation.y=Math.atan2(0-x,-45-z);scene.add(g);
   }
 }
-addInteract('vila',0,-48.2,3.4,'Porta principal da catedral',()=>{
-  if(player.hasKey){bellTone(82,2.6,0.35);teleport('catedral',240,255,Math.PI);}
-  else showDialogue('Porta barricada','Trancada por dentro e por fora. Falta a chave do sacristão — dizem que desceu à cripta.');
-});
-addInteract('vila',8.5,-48.6,3,'Brecha no vitral lateral (entrar rastejando)',
-  ()=>teleport('catedral',250,246,-Math.PI/2));
-marker('vila',8.5,-48.6,0x8f1622,0.2);
 /* entrada da cripta ao lado da capela */
 {
   box(4.4,3.4,1.2,7,-34,0.5,stoneD);obstacles.push({x:7,z:-34,r:2.2});
@@ -3230,7 +3199,7 @@ function spawnZoneEnemies(){
   if(!defeatedBosses.has('guardiao'))
     makeEnemy('cripta',240,-274,{hp:430,dmg:27,speed:2.5,aggro:19,souls:1400,boss:true,bossId:'guardiao',
       name:'Guardião da Cripta',scale:1.28,armor:0x5c5648,cloth:0x241a20,
-      onDeath:()=>{player.hasKey=true;flashPrompt('Chave do sacristão — a catedral pode abrir.');}});
+      onDeath:()=>{player.hasKey=true;flashPrompt('Chave do sacristão. Abre a grade do fundo da cripta.');}});
   // mina
   makeEnemy('mina',-244,-248,{hp:90,dmg:16,souls:200,name:'Mineiro Cego'});
   makeEnemy('mina',-235,-258,{hp:105,dmg:19,souls:260,name:'Mineiro Cego'});
@@ -3248,11 +3217,11 @@ function spawnZoneEnemies(){
       boss:true,bossId:'carcereiro',name:'O Carcereiro-Mor',
       onDeath:()=>{gainWeapon('casteloMachado');}});
   // catedral: patrulhas do cerco por dentro
-  makeEnemy('catedral',236,250,{hp:110,dmg:19,souls:320,name:'Condenado do Cerco'});
-  makeEnemy('catedral',244,242,{hp:110,dmg:19,souls:320,name:'Condenado do Cerco'});
-  makeEnemy('catedral',240,233,{hp:135,dmg:22,souls:420,name:'Guarda da Nave',armor:0x555a60});
+  makeEnemy('cripta',236,-286,{hp:110,dmg:19,souls:320,name:'Condenado do Cerco'});
+  makeEnemy('cripta',244,-289,{hp:110,dmg:19,souls:320,name:'Condenado do Cerco'});
+  makeEnemy('cripta',240,-291,{hp:135,dmg:22,souls:420,name:'Guarda da Nave',armor:0x555a60});
   if(!defeatedBosses.has('bispo'))
-    makeEnemy('catedral',240,220.5,{hp:820,dmg:33,speed:2.35,aggro:22,souls:3200,boss:true,bossId:'bispo',
+    makeEnemy('cripta',240,-294.5,{hp:820,dmg:33,speed:2.35,aggro:13,souls:3200,boss:true,bossId:'bispo',
       name:'O Bispo Oco',scale:1.45,armor:0x6a6250,cloth:0x2c1420,
       onDeath:()=>{player.maxHp+=25;player.hp=Math.min(player.maxHp,player.hp+50);
         flashPrompt('Coração de sino: vida máxima +25.');}});
@@ -3523,9 +3492,9 @@ pickup('vila',-25,16,'Vestir couro curtido (celeiro)',()=>gainArmor('couro'));
 pickup('vila',15,-12,'Pegar comida na casa',()=>{player.food+=2;flashPrompt('+2 comida');});
 pickup('vila',-15,-16,'Pegar curativo',()=>{player.bandage+=1;flashPrompt('+1 curativo');});
 pickup('vila',20,1,'Pegar flechas',()=>{player.arrows+=8;flashPrompt('+8 flechas');});
-pickup('cripta',242.5,-276,'Pegar o badalo do sino',()=>{quests.clapper=true;flashPrompt('Badalo do sino');document.getElementById('questTxt').textContent=questText();},true,0xe8e2d2);
+pickup('cripta',244.5,-273,'Pegar o badalo do sino',()=>{quests.clapper=true;flashPrompt('Badalo do sino');document.getElementById('questTxt').textContent=questText();},true,0xe8e2d2);
 pickup('mina',-234.5,-270,'Pegar ervas e pano',()=>{player.bandage+=2;player.herb+=1;flashPrompt('+2 curativos · +1 erva');});
-pickup('catedral',231,228,'Pegar besta pesada',()=>{gainWeapon('besta');player.bolts+=6;flashPrompt('+6 virotes');});
+pickup('cripta',233.4,-284,'Pegar besta pesada',()=>{gainWeapon('besta');player.bolts+=6;flashPrompt('+6 virotes');});
 /* recursos renováveis */
 for(const [x,z] of [[-26,6],[-20,16],[-30,20],[18,12],[26,20],[16,22]]){
   const m=marker('vila',x,z,0x9aa24a,0.13);
@@ -3563,9 +3532,9 @@ pickup('vila',-112,50,'Pegar traje do caçador',()=>gainArmor('cacador'));
 pickup('vila',-104,-86,'Pegar manto de neve',()=>gainArmor('mantoNeve'));
 pickup('vila',74,58,'Pegar couraça do ogro',()=>gainArmor('couracaOgro'));
 pickup('vila',-126,-118,'Pegar lança do vento nevado',()=>gainWeapon('montanhaLanca'));
-pickup('catedral',249.3,250,'Pegar malha do sineiro',()=>gainArmor('malhaSineiro'));
-pickup('catedral',240,217.5,'Pegar armadura do Bispo Oco',()=>gainArmor('armaduraBispo'));
-pickup('catedral',237,217.5,'Pegar lâmina do Bispo Oco',()=>gainWeapon('bispoEspada'));
+pickup('cripta',246.6,-284,'Pegar malha do sineiro',()=>gainArmor('malhaSineiro'));
+pickup('cripta',241.5,-297.6,'Pegar armadura do Bispo Oco',()=>gainArmor('armaduraBispo'));
+pickup('cripta',238.5,-297.6,'Pegar lâmina do Bispo Oco',()=>gainWeapon('bispoEspada'));
 /* missões encadeadas e segredos */
 const chain={sinoCastelo:0,minerio:0,oferendaNoite:0};
 addInteract('vila',135,-86,3.4,'Pegar o sino caído do castelo',()=>{
@@ -11257,7 +11226,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
    const spots={vila:[0,7,Math.PI,'vila'],cripta:[240,-238,Math.PI,'cripta'],
      mina:[-240,-238,Math.PI,'mina'],catedral:[240,252,Math.PI,'catedral'],
      povo:[-2,-24,Math.PI,'vila'],rua:[-6,-6,2.6,'vila'],personagem:[4.2,14.2,Math.PI,'vila'],lago:[24,36,Math.PI/2,'vila'],
-     chefe:[240,232,Math.PI,'catedral'],mapa:[0,7,Math.PI,'vila'],arredores:[-6,58,Math.PI,'vila'],tentaculos:[-63,-29,0,'vila'],ogro:[-11,69,0,'vila']};
+     chefe:[240,-286,Math.PI,'cripta'],mapa:[0,7,Math.PI,'vila'],arredores:[-6,58,Math.PI,'vila'],tentaculos:[-63,-29,0,'vila'],ogro:[-11,69,0,'vila']};
    const sp=spots[shot]||spots.vila;
    player.zone=sp[3];player.pos.set(sp[0],0,sp[1]);player.yaw=sp[2];camYaw=sp[2];
    camera.position.set(sp[0]-Math.sin(sp[2])*5,floorYAt(sp[3],sp[0],sp[1])+3.6,sp[1]-Math.cos(sp[2])*5);

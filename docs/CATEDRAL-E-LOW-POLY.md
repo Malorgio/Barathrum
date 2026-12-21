@@ -17,7 +17,7 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 4. St. Cuthbert: massa e silhueta | 100%, aprovada com a torre de ~36 m |
 | 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 100%, aprovada ("Aprovo, interior") |
 | 6. Catedral por dentro | 100%, aprovada ("Aprovo, fase 7") |
-| 7. Luz, som sagrado, noite e névoa | 90%: em preview (previas/69) |
+| 7. Luz, som sagrado, noite e névoa | 100%, aprovada ("Aprovo, fase 8") |
 | 8. Reauditoria e desempenho no M1 | 0% |
 
 ## Como foi medido
@@ -283,3 +283,21 @@ Prévia: `previas/69-st-cuthbert-luz-som.jpg` (sol da manhã pelo leste, sol da 
 
 - visto de lado, um feixe vira um risco fino e claro (o plano fica de perfil);
 - a névoa do vale continua igual dentro da nave.
+
+## Fase 8: reauditoria e desempenho (em andamento)
+
+**Feito:**
+
+- **Câmara do Bispo:** a antiga zona "catedral sitiada", sem entrada desde a fase 6, saiu da fonte. O que havia nela foi para uma câmara nova no fundo da cripta de St. Cuthbert (z −277 a −301): o Bispo Oco, os Condenados, o Guarda da Nave, a besta pesada, a malha do sineiro, a armadura e a lâmina do Bispo, os dois baús e a placa.
+  - Fica atrás de uma grade de ferro que só a chave do sacristão (deixada pelo Guardião da Cripta) abre.
+  - O altar da cripta foi para o fundo da câmara.
+- **A vila não se desenha de dentro da igreja.** Com a câmera dentro e sem olhar para a porta, as peças que não têm nenhuma parte dentro da igreja deixam de ser desenhadas.
+  - Valem só durante o desenho, e a visibilidade volta logo depois.
+  - Gente e bichos são testados de novo pela posição a cada quadro.
+  - Olhando para o altar, o desenho cai de ~590 mil para ~140 mil triângulos.
+- **Som da vila** (commit à parte), corrigido porque prejudicava a imersão: o martelo da forja, que estalava dia e noite; a emenda dos laços; o passo do urso a 100 m; o gato.
+
+**Pendente:**
+
+- FPS limpo no M1. A máquina de teste estava com carga alta de outras sessões, então o FPS medido não vale.
+- As fases 2 e 3 do plano de low poly.

@@ -375,7 +375,7 @@
    const fm=new THREE.ShaderMaterial({uniforms:{uOp:{value:0},uT:V8.uTime||{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
      vertexShader:'attribute float aF;varying vec2 vU;varying float vF;varying vec3 vP;void main(){vU=uv;vF=aF;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
      fragmentShader:'uniform float uOp;uniform float uT;varying vec2 vU;varying float vF;varying vec3 vP;void main(){float lado=smoothstep(0.,.35,vU.x)*smoothstep(1.,.65,vU.x);float ao=smoothstep(0.,.08,vU.y)*mix(1.,.25,vU.y);float p=.75+.25*sin(vP.y*2.3+vP.x*1.7+uT*.35)*sin(vP.z*1.9-uT*.27);gl_FragColor=vec4(vec3(1.,.9,.72)*lado*ao*p*vF*uOp*.28,1.);}'});
-   const feixes=new THREE.InstancedMesh(geo,fm,JW.length);feixes.frustumCulled=false;feixes.userData.keep=true;const aF=new THREE.InstancedBufferAttribute(new Float32Array(JW.length),1);geo.setAttribute('aF',aF);scene.add(feixes);
+   const feixes=new THREE.InstancedMesh(geo,fm,JW.length);feixes.frustumCulled=false;feixes.userData.keep=feixes.userData.stDentro=true;const aF=new THREE.InstancedBufferAttribute(new Float32Array(JW.length),1);geo.setAttribute('aF',aF);scene.add(feixes);
    const sd_=new THREE.Vector3(),q_=new THREE.Quaternion(),zA=new THREE.Vector3(0,0,1),m_=new THREE.Matrix4();let ultS='';
    const arruma=()=>{if(dayCycle.sunDir&&dayCycle.sunDir.isVector3)sd_.copy(dayCycle.sunDir).normalize();else sd_.copy(celestialLight.position).sub(celestialLight.target.position).normalize();/* para o sol */const k=sd_.x.toFixed(2)+sd_.y.toFixed(2)+sd_.z.toFixed(2);if(k===ultS)return;ultS=k;
      const d=sd_.clone().negate();if(d.y>-.08)d.y=-.08;d.normalize();q_.setFromUnitVectors(zA,d);
@@ -408,4 +408,35 @@
      eraD=na;};
    /* o eco: dentro da nave, a voz volta da pedra (60-som lê esta marca) */
    V8.ecoNave=()=>V8.naNave()?1.25:0;}
+
+  /* ================= FASE 8: DE DENTRO, A VILA NÃO SE DESENHA ================= */
+  /* Com a câmera na nave e sem olhar para a porta, nada lá fora aparece: paredes, vitrais e abóbada
+     fecham a vista. Esconde só durante o desenho (sombra incluída) e devolve o estado logo depois,
+     sem brigar com quem mais mexe na visibilidade. Só peças paradas; gente e bicho ficam. */
+  {const CX0=-14.5,CX1=14.5,CZ0=Z0-(C1+8.5),CZ1=Z0+8.5;/* caixa da igreja, com a torre e o adro curto */
+   let lista=[],nFilhos=-1;const tmp=new THREE.Vector3(),m4=new THREE.Matrix4(),meus=new Set(G),LIVRE=/^(chao|grama|sombraCasas)$/;
+   const naCaixa=(x,z,r)=>{const dx=Math.max(CX0-x,0,x-CX1),dz=Math.max(CZ0-z,0,z-CZ1);return dx*dx+dz*dz<r*r;};
+   const dentroV=(x,y,z)=>V8.naIgreja(x,z)&&y<FL+AB+7;
+   /* uma peça grande só fica se alguma parte dela (vértice ou instância) está de fato dentro da igreja */
+   const tocaDentro=q=>{const g=q.geometry,P_=g.attributes.position;if(!P_)return true;q.updateWorldMatrix(true,false);
+     if(q.isInstancedMesh){if(!g.boundingSphere)g.computeBoundingSphere();const rr=g.boundingSphere.radius;for(let k=0;k<q.count;k++){q.getMatrixAt(k,m4);m4.premultiply(q.matrixWorld);const sc=m4.getMaxScaleOnAxis();if(sc<1e-4)continue;tmp.setFromMatrixPosition(m4);if(naCaixa(tmp.x,tmp.z,rr*sc)&&V8.naIgreja(tmp.x,tmp.z))return true;}return false;}
+     const e=q.matrixWorld.elements;for(let k=0;k<P_.count;k++){const x=P_.getX(k),y=P_.getY(k),z=P_.getZ(k),wx=e[0]*x+e[4]*y+e[8]*z+e[12],wy=e[1]*x+e[5]*y+e[9]*z+e[13],wz=e[2]*x+e[6]*y+e[10]*z+e[14];if(wx>CX0&&wx<CX1&&wz>CZ0&&wz<CZ1&&dentroV(wx,wy,wz))return true;}return false;};
+   const ceu=q=>{const m=Array.isArray(q.material)?q.material[0]:q.material;return !m||m.side===THREE.BackSide||/ceu|sky|nuvem|neblina|fog/i.test((q.userData.tag||'')+(q.name||''));};
+   const fora=(o)=>{let R=0;o.updateWorldMatrix(true,true);const op=new THREE.Vector3().setFromMatrixPosition(o.matrixWorld);const acc=[];let sk=false;o.traverse(q=>{if(q.isSkinnedMesh)sk=true;else if((q.isMesh||q.isInstancedMesh)&&q.geometry)acc.push(q);});
+     if(sk)return naCaixa(op.x,op.z,2.5)?0:2.5;/* gente e bicho: testados de novo pela posição a cada desenho */if(!acc.length)return 0;
+     for(const q of acc){if(meus.has(q)||q.userData.stDentro||ceu(q))return 0;const g=q.geometry;if(!g.boundingSphere)g.computeBoundingSphere();const bs=q.isInstancedMesh?(q.boundingSphere||(q.computeBoundingSphere&&(q.computeBoundingSphere(),q.boundingSphere))||g.boundingSphere):g.boundingSphere;
+       tmp.copy(bs.center).applyMatrix4(q.isInstancedMesh&&q.boundingSphere?q.matrixWorld:q.matrixWorld);const r=bs.radius*q.matrixWorld.getMaxScaleOnAxis();
+       if(naCaixa(tmp.x,tmp.z,r)){if(!LIVRE.test(q.userData.tag||q.name||'')&&tocaDentro(q))return 0;R=1e5;/* fica escondida sempre que se está dentro */}else R=Math.max(R,tmp.distanceTo(op)+r);}return R;};
+   const pega=(o,d)=>{if(o.isLight||o.isCamera||meus.has(o)||o.userData.stDentro||o===P.g||o.isPoints||o.isSprite||o.isLine)return;const R=fora(o);if(R){lista.push([o,R>=1e5?0:R]);return;}
+     if(d<4&&!o.isMesh&&o.children.length){let sk=false;o.traverse(q=>{if(q.isSkinnedMesh)sk=true;});if(!sk)for(const c of o.children)pega(c,d+1);}};
+   const monta=()=>{lista=[];nFilhos=scene.children.length;for(const o of scene.children)pega(o,0);};
+   const fwd=new THREE.Vector3();let fechado=false,olhaT=0;
+   V8.igrejaFecha=()=>{if(player.zone!=='vila'||!V8.naIgreja(camera.position.x,camera.position.z)||camera.position.y>FL+AB+6)return false;
+     camera.getWorldDirection(fwd);const vp=Z0-camera.position.z;/* olhando para a porta, e perto o bastante para vê-la? */const pz=Z0+.5-camera.position.z,px=-camera.position.x,dd=Math.hypot(px,pz);
+     if((px*fwd.x+pz*fwd.z)/dd>Math.cos((camera.fov*camera.aspect*.5+18)*Math.PI/180))return false;return true;};
+   const _r=renderer.render.bind(renderer),est=[];
+   renderer.render=function(sc,cam){if(sc!==scene||cam!==camera||!V8.igrejaFecha())return _r(sc,cam);
+     if(nFilhos!==scene.children.length)monta();let n=0;for(const[o,R]of lista){if(R&&naCaixa(o.matrixWorld.elements[12],o.matrixWorld.elements[14],R))continue;est[n]=o;est[n+1]=o.visible;n+=2;o.visible=false;}est.length=n;
+     try{return _r(sc,cam);}finally{for(let i=0;i<est.length;i+=2)est[i].visible=est[i+1];}};
+   V8.igrejaLista=()=>{if(nFilhos!==scene.children.length)monta();return lista.length;};}
 }
