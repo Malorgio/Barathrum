@@ -54166,6 +54166,11 @@ function house(x,z,ry,w=6,d=5,h=3.2,quintal=0){
   const roofMat=roofVars[Math.floor(seed*10)%3];
   const B=(bw,bh,bd,bx,by,bz,mat,rz=0,rx=0)=>{const m=new T3.Mesh(new T3.BoxGeometry(bw,bh,bd),mat);
     m.position.set(bx,by,bz);m.rotation.z=rz;m.rotation.x=rx;m.castShadow=m.receiveShadow=true;g.add(m);return m;};
+  /* o quintal pisa o chão do próprio ponto, não o do centro da casa: chaoL é a terra em altura local do grupo,
+     baseL a mais baixa sob a peça (centro e quatro cantos), para nada ficar com um lado no ar */
+  const cY=Math.cos(ry),sY=Math.sin(ry),chaoL=(lx,lz)=>groundH(x+lx*cY+lz*sY,z-lx*sY+lz*cY)-gy;
+  const baseL=(lx,lz,hw,hd)=>{let m=1e9;for(const[a,b]of[[0,0],[-hw,-hd],[hw,-hd],[-hw,hd],[hw,hd]])m=Math.min(m,chaoL(lx+a,lz+b));return m;};
+  const topoL=(lx,lz,hw,hd)=>{let m=-1e9;for(const[a,b]of[[0,0],[-hw,-hd],[hw,-hd],[-hw,hd],[hw,hd]])m=Math.max(m,chaoL(lx+a,lz+b));return m;};
   // fundação de pedra + degrau
   B(w+0.5,0.85,d+0.5,0,0.28,0,stoneD);
   B(1.5,0.28,0.85,-w/4,0.14,d/2+0.55,stone);
@@ -54234,8 +54239,10 @@ function house(x,z,ry,w=6,d=5,h=3.2,quintal=0){
     for(const hy of[0.62,1.08]){
       const hoop=new T3.Mesh(new T3.TorusGeometry(0.345,0.025,5,16),woodD);
       hoop.rotation.x=Math.PI/2;hoop.position.set(bx,hy,bz);g.add(hoop);}}
-  for(let i=0;i<5;i++)B(0.13,1.05,0.13,-w/2+0.4+i*(w-0.8)/4,0.95,d/2+2.1,woodD);
-  B(w-0.4,0.12,0.1,0,1.25,d/2+2.1,wood);
+  {// cerca do fundo: cada mourão fincado 10 cm no chão dele; a travessa corre na média, apoiada nas cabeças
+   const zf=d/2+2.1,PXS=[0,1,2,3,4].map(i=>-w/2+0.4+i*(w-0.8)/4),gs=PXS.map(px=>baseL(px,zf,0.065,0.065)),tr=gs.reduce((a,b)=>a+b,0)/5+0.85;
+   PXS.forEach((px,i)=>{const b0=gs[i]-0.1,hh=tr+0.1-b0;B(0.13,hh,0.13,px,b0+hh/2,zf,woodD);});
+   B(w-0.4,0.12,0.1,0,tr,zf,wood);}
   if(seed>0.55){ // carroça encostada
     const cg=new T3.Group();cg.position.set(w/2+2.0,0.62,d/2+1.2);cg.rotation.y=0.4;g.add(cg);
     const bed=new T3.Mesh(new T3.BoxGeometry(2.3,0.18,1.25),wood);
@@ -54287,30 +54294,34 @@ function house(x,z,ry,w=6,d=5,h=3.2,quintal=0){
   if(quintal===1||quintal===3){
     fenceRun(-fx2,fz,gateX-1.15,fz);fenceRun(gateX+1.15,fz,fx2,fz);       // frente com passagem larga
     fenceRun(-fx2,fz,-fx2,-d/2-0.6);fenceRun(fx2,fz,fx2,-d/2-0.6);        // laterais; o fundo fica aberto
-    const gate=B(0.07,0.75,1.9,gateX-1.2,0.95,fz+1.0,woodD);gate.rotation.y=-0.18; // portão encostado para fora
+    const gate=B(0.07,0.75,1.9,gateX-1.2,baseL(gateX-1.2,fz+1.0,0.1,0.95)-0.02+0.375,fz+1.0,woodD);gate.rotation.y=-0.18; // portão encostado para fora, com o pé na terra
   }else if(quintal===2){ // o dono não volta: mourão torto, vara no chão
     for(let i=0;i<9;i++){const lx=i<5?-fx2+i*fx2*0.5:(i%2?-fx2:fx2),lz=i<5?fz:fz-1.6-((i-5)>>1)*2.2;
       if((i*7+Math.floor(seed*10))%4===0)continue;
-      B(0.13,0.75+(i%3)*0.2,0.13,lx,0.5,lz,woodD,((i*37)%10-5)*0.07,((i*53)%10-5)*0.06);
-      if(i%2){const v=B(0.09,0.1,1.9,lx+0.6,0.16,lz+0.2,wood);v.rotation.y=i*1.3;}}
+      const hh=0.75+(i%3)*0.2;B(0.13,hh,0.13,lx,baseL(lx,lz,0.07,0.07)-0.12+hh/2,lz,woodD,((i*37)%10-5)*0.07,((i*53)%10-5)*0.06);
+      if(i%2){const v=B(0.09,0.1,1.9,lx+0.6,baseL(lx+0.6,lz+0.2,0.7,0.7)+0.03,lz+0.2,wood);v.rotation.y=i*1.3;}}
   }
-  for(let i=0;i<4;i++){const st=part(g,cylG(0.42,0.48,0.09,9),stone,gateX+(i%2?0.22:-0.2),0.5,d/2+0.9+i*0.72);
+  for(let i=0;i<4;i++){const sx=gateX+(i%2?0.22:-0.2),sz=d/2+0.9+i*0.72,st=part(g,cylG(0.42,0.48,0.09,9),stone,sx,baseL(sx,sz,0.34,0.34)+0.015,sz);
     st.receiveShadow=true;}
   // horta em canteiros
   for(let bed=0;bed<2;bed++){const bx2=w/4+bed*1.7,bz2=d/2+1.9;if([-1.1,1.1].some(q=>ruaD(...toWorld(bx2,bz2+q))<.3))continue;
-    B(1.4,0.32,2.2,bx2,0.62,bz2,new T3.MeshStandardMaterial({color:0x35291c,roughness:1}));
-    for(let i=0;i<8;i++){const [wx,wz]=toWorld(bx2-0.42+(i%2)*0.84,bz2-0.85+Math.floor(i/2)*0.55);
-      YARD_CROPS.push([wx,groundH(wx,wz)+0.95,wz,0.8+((i*37)%10)/22]);}}
+    // o canteiro nasce na terra mais baixa sob ele e sobe 28 cm acima da mais alta: nunca fica no ar
+    const cb=baseL(bx2,bz2,0.7,1.1)-0.04,ct=topoL(bx2,bz2,0.7,1.1)+0.28;
+    B(1.4,ct-cb,2.2,bx2,(cb+ct)/2,bz2,new T3.MeshStandardMaterial({color:0x35291c,roughness:1}));
+    for(let i=0;i<8;i++){const [wx,wz]=toWorld(bx2-0.42+(i%2)*0.84,bz2-0.85+Math.floor(i/2)*0.55),k=0.8+((i*37)%10)/22;
+      YARD_CROPS.push([wx,gy+ct+0.24*k-0.03,wz,k]);}} // a couve (20-territorio) fica 16 a 24 cm abaixo da origem
   if(seed>0.45){ // varal com pano remendado
-    B(0.13,2.3,0.13,-fx2+0.6,1.6,d/2+1.6,woodD);
-    const line=part(g,cylG(0.015,0.015,3.4,4),woodD,-fx2+2.3,2.68,d/2+1.6,0,0,Math.PI/2);
+    const v0=baseL(-fx2+0.6,d/2+1.6,0.07,0.07)-0.25,v1=baseL(-fx2+4.0,d/2+1.6,0.07,0.07)-0.25,vt=Math.max(v0,v1)+2.33;
+    for(const[vx,vb]of[[-fx2+0.6,v0],[-fx2+4.0,v1]])B(0.13,vt-vb,0.13,vx,(vt+vb)/2,d/2+1.6,woodD); // um mourão em cada ponta da corda
+    const line=part(g,cylG(0.015,0.015,3.4,4),woodD,-fx2+2.3,vt-0.1,d/2+1.6,0,0,Math.PI/2);
     line.castShadow=false;
     for(let i=0;i<3;i++){const cloth2=part(g,cachedGeo('clothP',()=>new T3.PlaneGeometry(0.72,0.9)),
       new T3.MeshStandardMaterial({color:[0x6e6050,0x55483c,0x63543f][i],roughness:1,side:T3.DoubleSide}),
-      -fx2+1.25+i*1.05,2.12,d/2+1.6,0.06,0.15*(i-1),0.03*(i-1));cloth2.castShadow=false;}
+      -fx2+1.25+i*1.05,vt-0.66,d/2+1.6,0.06,0.15*(i-1),0.03*(i-1));cloth2.castShadow=false;}
   }else{ // colmeia de palha sobre banquinho
-    B(0.7,0.45,0.7,-fx2+0.9,0.72,d/2+1.7,woodD);
-    part(g,coneG(0.5,0.95,9),thatch,-fx2+0.9,1.42,d/2+1.7);
+    const cm=baseL(-fx2+0.9,d/2+1.7,0.35,0.35)-0.03; // o banquinho assenta na terra; a palha, no banquinho
+    B(0.7,0.45,0.7,-fx2+0.9,cm+0.225,d/2+1.7,woodD);
+    part(g,coneG(0.5,0.95,9),thatch,-fx2+0.9,cm+0.45+0.475-0.02,d/2+1.7);
   }
   scene.add(g);obstacles.push({x,z,r:Math.max(w,d)*0.62,casa:true});
   return g;
@@ -67742,7 +67753,12 @@ const V8dom=[];
 
   /* ================= NO CHÃO ================= */
   V8.chao=[];const NOMES=[[/flecha/i,'m:arrows'],[/virote/i,'m:bolts'],[/pedra/i,'m:stones'],[/pão|comida/i,'c:food'],[/água/i,'c:water'],[/curativo|pano/i,'c:bandage'],[/erva/i,'c:herb'],[/alma|cobre|moeda|bolsa/i,'moedas'],[/carne/i,'k:carne'],[/tocha/i,'w:tochaArma'],[/chave/i,'chave'],[/sino/i,'g:sinoPartido']];
-  const pousa=(zone,x,z,k,jogado)=>{const g=new T3.Group(),m=V8.modelo(k).clone(true);g.add(m);const y=floorYAt(zone,x,z);g.position.set(x,y+(jogado?1.0:.5),z);g.rotation.y=R()*6.28;g.userData.keep=true;g.userData.q={vy:jogado?.6:1.2,gy:y,vx:0,vz:0,quica:0,ok:false,rz:(R()-.5)*.5};scene.add(g);return g;};V8.pousa=pousa;
+  /* coisa no chão deita: o modelo vem na pose da mão, em pé e centrado. Aqui a menor medida vira a altura
+     e a raiz do grupo passa a ser o meio da base, para o chão encostar embaixo e não cortar o item ao meio */
+  const deita=m=>{const b=new T3.Box3(),s=new T3.Vector3(),c=new T3.Vector3();m.updateMatrixWorld(true);b.setFromObject(m);b.getSize(s);
+    if(s.y>Math.min(s.x,s.z)*1.05){if(s.x<s.z)m.rotateZ(Math.PI/2);else m.rotateX(Math.PI/2);m.updateMatrixWorld(true);b.setFromObject(m);}
+    if(b.isEmpty())return;b.getCenter(c);m.position.x-=c.x;m.position.z-=c.z;m.position.y-=b.min.y-0.004;};
+  const pousa=(zone,x,z,k,jogado)=>{const g=new T3.Group(),m=V8.modelo(k).clone(true);g.add(m);deita(m);const y=floorYAt(zone,x,z);g.position.set(x,y+(jogado?1.0:.5),z);g.rotation.y=R()*6.28;g.userData.keep=true;g.userData.q={vy:jogado?.6:1.2,gy:y,vx:0,vz:0,quica:0,ok:false,rz:(R()-.5)*.5};scene.add(g);return g;};V8.pousa=pousa;
   const _dl=dropLoot;dropLoot=function(zone,x,z,label,fn,cor,ttl=240){let k='espolio';for(const[r,q]of NOMES)if(r.test(label)){k=q;break;}for(const id in WEAPONS)if(label.includes(WEAPONS[id].name))k='w:'+id;for(const id in ARMORS)if(label.includes(ARMORS[id].name))k='a:'+id;const a=R()*6.28;const m=pousa(zone,x+Math.cos(a)*.6,z+Math.sin(a)*.6,k);m.scale.setScalar(1.15);const it=addInteract(zone,m.position.x,m.position.z,2.3,'Pegar '+label,()=>{if(it.pego)return;V8.faz('pegando',.4,()=>{it.pego=true;fn();removeLoot(it);V8.som('patas',player.pos.x,player.pos.z,{v:.12});});},{mesh:m});it.loot=true;it.ttl=Math.max(ttl,600);lootDrops.push(it);return it;};
   updateLoot=function(dt){for(let i=lootDrops.length-1;i>=0;i--){const it=lootDrops[i];it.ttl-=dt;const g=it.mesh,q=g&&g.userData.q;if(q&&!q.ok){q.vy-=9.8*dt;g.position.y+=q.vy*dt;g.rotation.z+=(q.rz*.2-g.rotation.z)*Math.min(1,dt*6);if(g.position.y<=q.gy){g.position.y=q.gy;if(q.quica<2&&q.vy<-1.2){q.vy*=-.28;q.quica++;if(q.quica===1){V8.som('queda',g.position.x,g.position.z,{v:.14,rate:1.5});}}else{q.ok=true;if(it.zone==='vila'){const e=.3,hx=(groundH(g.position.x+e,g.position.z)-groundH(g.position.x-e,g.position.z))/(2*e),hz=(groundH(g.position.x,g.position.z+e)-groundH(g.position.x,g.position.z-e))/(2*e);g.rotation.set(Math.atan(hz)*.8,g.rotation.y,-Math.atan(hx)*.8);}}}}if(it.ttl<=0)removeLoot(it);}};
   const põeNoChao=(c,jog)=>{const nome=()=>{const[a,b]=c.k.split(':');return(a==='w'?WEAPONS[b].name:a==='a'?ARMORS[b].name:a==='p'?PE[b][0]:IT[c.k][1])+(c.n>1?', '+c.n:'')+(IT[c.k]&&IT[c.k][5]&&est(c.k,c.dia)!=='fresco'?' ('+est(c.k,c.dia)+')':'');};const m=pousa(c.zone,c.x,c.z,c.k,jog);if(!jog){m.position.y=m.userData.q.gy;}const it=addInteract(c.zone,c.x,c.z,2.2,'',()=>{if(!V8.temLugar(c.k))return flashPrompt('Não cabe. A bolsa está cheia.');V8.faz('pegando',.45,()=>{V8.dar(c.k,c.n,c.dia,c.dur);if(c.furto)V8.furto[c.k]=1;V8.chao=V8.chao.filter(q=>q!==c);removeLoot(it);flashPrompt('Pegou: '+nome()+'.');});},{mesh:m});Object.defineProperty(it,'label',{get:()=>'Pegar '+nome()});it.loot=true;it.fica=true;it.ttl=1e9;lootDrops.push(it);c.it=it;};

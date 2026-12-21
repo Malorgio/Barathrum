@@ -11,7 +11,7 @@ A área da igreja da vila, (−15..15, −80..−25), ficou de fora: ela está s
 | Fase | O que é | % |
 |---|---|---|
 | 1 | Varredura do mundo inteiro, fichas, fotos de antes | **100%** |
-| 2 | Correções na vila e no mercado: F1, F2, F3 e F8 (item de coleta), com a prova de antes e depois | 0% |
+| 2 | Correções na vila e no mercado: F1, F2, F3 e F8 (item de coleta), com a prova de antes e depois | **100%** (aguarda aprovação) |
 | 3 | Correções no lago, na estrada, em Salmoura e na capela: F5, F7, F10 e F12 | 0% |
 | 4 | Correções nas ruínas, no castelo e na montanha, e no chão desenhado: F4, F6, F9 e F11 | 0% |
 | 5 | Corpos e bichos (F13), nova varredura do mundo inteiro com o mesmo medidor, prova final | 0% |
@@ -84,7 +84,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **B**: em lugar de visita fora da vila, visível de perto.
 - **C**: longe, alto, embaixo d'água, ou só um canto de poucos centímetros.
 
-### F1 · Colmeia do quintal da viúva solta no ar: **A**
+### F1 · Colmeia do quintal da viúva solta no ar: **A**, corrigida na fase 2
 
 - **Lugar:** quintal da casa da viúva, (−18,3; −6,4). A colmeia fica ao lado do caminho do celeiro.
 - **Objeto:** o banquinho e o cone de palha da colmeia.
@@ -92,7 +92,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** `game-source.html:1118` põe o grupo da casa na altura do chão do centro (`gy=groundH(x,z)`). Todas as peças do quintal nascem filhas desse grupo, com altura local fixa. A colmeia está em `game-source.html:1266-1268`: o banquinho em y=0,72 e o cone em 1,42. O quintal fica de 5 a 6 m do centro, num declive de uns 60 cm, então a colmeia fica no ar.
 - **Correção:** dentro de `house()`, criar um `noChao(lx,lz)` que devolva `groundH(mundo(lx,lz)) − gy`. Toda peça do quintal (banquinho, portão, canteiro, mourão, varal, pedras do caminho) passa a nascer em `noChao + h/2`. O banquinho ganha quatro pés que descem até o chão de cada canto. Assim a causa sai para o quintal inteiro, não só para a colmeia.
 
-### F2 · Portão encostado solto no ar: **A**
+### F2 · Portão encostado solto no ar: **A**, corrigida na fase 2
 
 - **Lugar:** frente do quintal da viúva, (−13,2; −4,1), na beira da rua de pedra.
 - **Objeto:** a folha do portão, 1,9 m × 0,75 m.
@@ -100,7 +100,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** `game-source.html:1245`, `B(0.07,0.75,1.9,gateX-1.2,0.95,fz+1.0…)`. É a mesma altura local fixa da F1. O portão "encostado para fora" não encosta em nada.
 - **Correção:** a mesma `noChao` da F1, com o pé do portão no chão e uma inclinação que o apoie no mourão (rotação em x), para ele de fato encostar.
 
-### F3 · Mourões do fundo e canteiros da horta da viúva: **A**
+### F3 · Mourões do fundo e canteiros da horta da viúva: **A**, corrigida na fase 2
 
 - **Lugar:** fundo do quintal da viúva, de (−15,1; −7,7) a (−10,5; −10,2).
 - **Objeto:** 5 mourões da cerca, os 2 canteiros e as 16 couves sobre eles.
@@ -148,7 +148,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** `src/v8/88c-salmoura.js:31`, `casco(…, y=AG+.08 …)`. A quilha fica só um palmo abaixo da linha d'água padrão.
 - **Correção:** o calado vira proporcional ao casco. Hoje a quilha fica 14 cm abaixo do `y` do casco, então basta `y = AG + 0,14 − 0,3·H`, com `H = L·0,13`, o que dá um calado de 17 a 28 cm conforme o tamanho. Junto, um balanço lento na água. Os cascos virados na praia (`:39`) estão certos e não mudam.
 
-### F8 · Itens de coleta em pé, atravessando o chão: **A**
+### F8 · Itens de coleta em pé, atravessando o chão: **A**, corrigida na fase 2
 
 - **Lugar:** pontos de coleta fixos da vila e do mundo, por exemplo:
   - arco de caça (18; −13);
@@ -214,6 +214,47 @@ Severidade, onde o primeiro plano pesa mais:
 - **Ogros da montanha:** os pés tocam a neve. As peças rígidas do rig (dodecaedro e cones) ficam até 1,7 m abaixo do chão, invisíveis. É só um registro.
 - **Tentaculares da floresta:** ficam de 24 a 90 cm abaixo do chão, por desenho (saem da terra), e não estavam à vista.
 - **Salmoura:** não havia gente à vista na hora medida (12 h). O caso do **corpo 67 cm acima das tábuas** já foi resolvido em outra branch e fica só registrado aqui.
+
+## Fase 2: o que mudou e a prova
+
+**Quintal da `house()` antiga (F1, F2, F3)**, `game-source.html`, logo depois de `B(...)`:
+- `chaoL(lx,lz)` devolve a terra no ponto da peça, em altura local do grupo. `baseL`/`topoL` pegam a mais baixa e a mais alta sob a peça (centro e 4 cantos).
+- **Colmeia:** o banquinho assenta na terra mais baixa sob ele, 3 cm para dentro; a palha assenta no banquinho.
+- **Portão:** o pé fica 2 cm dentro da terra.
+- **Cerca do fundo:** cada mourão vai até 10 cm abaixo da terra dele; a travessa corre na média, a 85 cm, apoiada nas cabeças.
+- **Mourões tortos do quintal abandonado, vara caída e pedras do caminho:** cada um no próprio chão.
+- **Canteiros:** nascem 4 cm abaixo da terra mais baixa sob eles e sobem até 28 cm acima da mais alta, então nunca ficam no ar, nem na encosta. As couves leem o topo do canteiro (a geometria da couve de `20-territorio.js` fica 16–24 cm abaixo da origem; a base cai 3 cm dentro da terra do canteiro).
+- **Varal:** ganha o segundo mourão que faltava na ponta da corda; os dois fincados no chão de cada um, a corda e os panos medidos do topo deles.
+- O mesmo código serve as 7 casas antigas da vila, não só a da viúva. Na da viúva, o que fica dentro do assoalho novo continua removido por `88-casa.js:15`.
+
+**Itens no chão (F8)**, `src/v8/72-inventario.js`, função `deita` chamada por `pousa`:
+- se o modelo é mais alto que a menor medida horizontal, gira 90° para a menor medida virar a altura;
+- centra o meio da caixa na raiz e apoia a base 4 mm acima do chão. Serve aos pontos fixos e aos drops, e a queda e a inclinação do `updateLoot` não mudam.
+
+**Medido depois (mesmo medidor, mesmas regiões):**
+
+| Caso | Antes | Depois |
+|---|---|---|
+| Colmeia | +64 cm | apoiada (−3 cm) |
+| Portão | +53 cm | apoiado (−2 cm) |
+| Mourões do fundo | +37 a +45 cm | fincados 10 cm |
+| Canteiro | +34 cm | base 4 cm dentro da terra |
+| Couves | sobre o canteiro só no plano | base 3 cm dentro da terra do canteiro |
+| Vila noroeste: peças no ar / pés soltos | 5 / 17 | 4 / 12 (o que sobra é F9/F11 e coisas na mão de aldeão andando) |
+| Interior da viúva: pés soltos | 5 | 1 (a chaminé, por desenho) |
+| Arco de caça | 95 cm enterrado, em pé | deitado, vão −9 cm (curvatura do arco), altura 21 cm |
+| Foice | 48 cm enterrada | deitada no cabo, vão −3 cm |
+| Corrente do poço | 22 cm | apoiada, +0,4 cm |
+| Pá, forcado, martelo | 20 cm | +0,4 cm |
+| Drops de teste (12) | +2 a −13 cm; tocha −17 cm | −7 a +1 cm; tocha +0,5 cm |
+
+Os vãos negativos que restam nos itens são a terra mais alta sob uma ponta do item (o medidor lê o ponto mais baixo da caixa contra o chão sob o centro), não item atravessado.
+
+Fotos com os mesmos ângulos: `previas/70-flutuantes-vila-depois.jpg` (dia, noite e névoa) e `previas/70-flutuantes-itens-depois.jpg`, para comparar com `70-flutuantes-vila.jpg` e `70-flutuantes-itens.jpg`. Os rótulos das fotos são os do "antes", para casar os quadros.
+
+**Custo:** as contas rodam uma vez na montagem (35 leituras de `groundH` por casa e uma caixa por item pousado). Nada por quadro; os 30 FPS no M1 não mudam.
+
+**Observação da cópia de teste:** com a abertura desligada, o filtro de `89b-leve.js` zera trigo e couve na contagem (`V8.pecas` mostra 0 de 120), então as couves não aparecem nas fotos, nem no antes nem no depois. A altura delas foi medida direto nas matrizes. Vale confirmar no jogo normal na prévia.
 
 ## Registro: já resolvidos em outras branches
 
