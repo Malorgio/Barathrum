@@ -69014,7 +69014,7 @@ const V8dom=[];
   casa('baixoL',0,.60,1,'sSal',6,4.4,2.5,-.04);casa('baixoL',1,.34,-1,'sPobre',4.6,4,2.3,.07);casa('baixoL',2,.22,1,'sRede',4.8,4,2.4,-.08);casa('baixoL',2,.90,-1,'sPobre',4.4,3.8,2.3,.04);
   casa('oeste',0,.66,1,'sTorto',5.2,4.4,2.5,-.07);casa('oeste',0,.60,-1,'sPobre',4.8,4.2,2.4,.06);casa('oeste',1,.62,-1,'sRede',5.2,4.2,2.4,-.05);casa('oeste',2,.45,1,'sVelas',4.8,4.4,2.5,.08);
   casa('leste',0,.62,1,'sBarcos',7,5.2,2.6,0);casa('leste',0,.70,-1,'sCredora',6.2,5,2.6,.04);casa('leste',1,.60,1,'sFumo',5.6,4.4,2.5,-.05);casa('leste',2,.40,-1,'sPobre',4.8,4.2,2.4,.07);casa('leste',2,.78,1,'sEstaleiro',6.4,4.8,2.8,-.03);
-  for(const c of S.casas)if(/^s(Barcos|Credora|Fumo|Sal|Torto|Velas)$/.test(c.id))c.aberta=1;
+  for(const c of S.casas)c.aberta=1;
   S.farol={x:OX+10.6,z:2327,r:2.7};S.capela={x:OX-76,z:2275.5,ry:Math.atan2(7,-12)};
   S.circ=[[S.farol.x,S.farol.z,S.farol.r]];
   /* ---- pisar ---- */
@@ -69832,10 +69832,12 @@ const V8dom=[];
 /* ---------- V8.27 — SALMOURA POR DENTRO ----------
    As duas casas do ramo leste abrem: a do dono dos barcos e a da credora.
    Parede de dentro, teto de tábua, porta com dobradiça que tranca no toque da noite,
-   móveis de cada ofício e uma luz de vela só, que acompanha a casa onde você está. */
+   móveis de cada ofício e uma luz de vela só, que acompanha a casa onde você está.
+   V8.31: as dezesseis casas abrem. A da Rosalva e do Zeferino, a da Perpétua, a da Domitila
+   (que antes repetia o fumeiro), o estaleiro e oito casas fechadas, cada uma com uma coisa para ver. */
 {
   const S=V8.salmoura,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z),{peca,eixo,M4,madF,ferF}=V8.oficina,R=V8.rnd(5150),r_=(a,b)=>a+(b-a)*R(),{clamp}=V8;
-  const panoM=new T3.MeshStandardMaterial({color:0x5a4634,roughness:.95}),lencoM=new T3.MeshStandardMaterial({color:0x6a6050,roughness:1}),papelM=new T3.MeshStandardMaterial({color:0xcfc4a6,roughness:.9}),chM=new T3.MeshBasicMaterial({color:0xffb050});chM.userData.v8a=true;const pedraM=new T3.MeshStandardMaterial({color:0x58534c,roughness:.95});const brasaM=new T3.MeshBasicMaterial({color:0xc2401a});brasaM.userData.v8a=true;const peixeM=new T3.MeshStandardMaterial({color:0x6b4a26,roughness:.6,metalness:.1}),salM=new T3.MeshStandardMaterial({color:0xd8d4c8,roughness:1}),sacoM=new T3.MeshStandardMaterial({color:0x5e5240,roughness:1}),seboM=new T3.MeshStandardMaterial({color:0xe6dcb8,roughness:.7});
+  const panoM=new T3.MeshStandardMaterial({color:0x5a4634,roughness:.95}),lencoM=new T3.MeshStandardMaterial({color:0x6a6050,roughness:1}),papelM=new T3.MeshStandardMaterial({color:0xcfc4a6,roughness:.9}),chM=new T3.MeshBasicMaterial({color:0xffb050});chM.userData.v8a=true;const pedraM=new T3.MeshStandardMaterial({color:0x58534c,roughness:.95});const brasaM=new T3.MeshBasicMaterial({color:0xc2401a});brasaM.userData.v8a=true;const peixeM=new T3.MeshStandardMaterial({color:0x6b4a26,roughness:.6,metalness:.1}),salM=new T3.MeshStandardMaterial({color:0xd8d4c8,roughness:1}),sacoM=new T3.MeshStandardMaterial({color:0x5e5240,roughness:1}),seboM=new T3.MeshStandardMaterial({color:0xe6dcb8,roughness:.7});const redeM=new T3.MeshStandardMaterial({color:0x4a3c2a,roughness:1}),corticaM=new T3.MeshStandardMaterial({color:0x9a7a52,roughness:1}),lamaM=new T3.MeshStandardMaterial({color:0x3a3226,roughness:1}),breuM=new T3.MeshStandardMaterial({color:0x0e0c0a,roughness:.25});
   const CASAS=S.casas.map((c,i)=>[c,i]).filter(([c])=>c.aberta);
   const luz=new T3.PointLight(0xff9a48,0,9,1.6);luz.castShadow=false;scene.add(luz);
   const INFO=[];
@@ -69863,7 +69865,81 @@ const V8dom=[];
     const obj=(id,x,y,z,r=0,s=1)=>{const g=V8.objeto(id,true),[a,b]=mundo(x,z);g.position.set(a,FL+y,b);g.rotation.y=c.ry+r;g.scale.setScalar(s);g.traverse(m=>{if(m.isMesh){m.castShadow=false;}});return g;};
     const soltos=[],col=[];let lp=null,banco=null;const it=[];
     const cama=(x,z)=>{caixa(madF,1.0,.3,1.9,x,.17,z,0,.7);caixa(lencoM,.9,.12,1.75,x,.38,z,0,1);caixa(panoM,.92,.06,.8,x,.45,z+.4,0,1);};
-    if(c.id==='sBarcos'){
+    if(i===0){
+      /* casa da Rosalva e do Zeferino: tear de rede, boias, a rede que ninguém lançou e a linha de fundo */
+      const tx=1.1,tz=-D/2+e+.28;for(const s of[-1,1])pau(P(tx+s*.85,.02,tz),P(tx+s*.85,2.05,tz),.07,.07,.8);for(const y of[.45,1.95])pau(P(tx-.9,y,tz),P(tx+.9,y,tz),.05,.05,.8);
+      for(let x=tx-.78;x<=tx+.78;x+=.1)caixa(redeM,.008,1.46,.008,x,1.2,tz,0,1);for(let y=.52;y<1.92;y+=.1)caixa(redeM,1.62,.008,.008,tx,y,tz,0,1);
+      pau(P(-.2,1.75,-D/2+e+.06),P(.15,1.75,-D/2+e+.06),.02,.02,.6);for(let k=0;k<7;k++)em(corticaM).push([new T3.CylinderGeometry(.06,.06,.09,9).rotateZ(Math.PI/2),Mw(-.5+k*.13,1.62,-D/2+e+.08),1]);
+      mesa(1.25,.65,1.1,.6);soltos.push(obj('jarra',1.0,.8,.6,0,.8),obj('tigela',1.45,.8,.72));for(const x of[.95,1.5])caixa(redeM,.008,.01,.5,x,.82,.65,0,1);lp=vela(1.65,.80,.5);
+      banco=[1.25,.05,0];soltos.push(obj('banco',1.25,0,.05,0,.95));
+      {const bx=-W/2+e+.8,bz=-D/2+e+1.0;caixa(madF,1.45,.3,1.9,bx,.17,bz,0,.7);caixa(lencoM,1.35,.12,1.75,bx,.38,bz,0,1);caixa(panoM,1.38,.06,.8,bx,.45,bz+.4,0,1);col.push([bx,bz,.75,1.0]);}
+      {const cx=W/2-e-.4,cz=D/2-e-.45;soltos.push(obj('caixote',cx,0,cz,.1));caixa(redeM,.48,.16,.4,cx,.5,cz,.1,1);em(corticaM).push([new T3.CylinderGeometry(.06,.06,.09,9).rotateZ(Math.PI/2),Mw(cx+.1,.62,cz-.05),1]);col.push([cx,cz,.3,.3]);
+        it.push([cx,cz,1.1,'A rede dobrada',()=>showDialogue('A rede dobrada','Uma rede dobrada num caixote, à parte das outras. As boias dela levam um entalhe que ninguém usa em Salmoura. A linha ainda pinga, e o fundo do caixote está seco.')]);}
+      {const lx=-.2,lz=-D/2+e+.3;pau(P(lx,.02,lz),P(lx+.08,1.4,lz),.04,.04,.8);em(ferF).push([new T3.SphereGeometry(.035,8,6),Mw(lx+.05,1.0,lz+.04),.6]);em(seboM).push([new T3.BoxGeometry(.04,.03,.02),Mw(lx+.09,1.32,lz+.05),1]);
+        it.push([lx,lz+.3,1.0,'A linha de fundo',()=>showDialogue('A linha de fundo','Linha enrolada num pau, com chumbada de pedra. No anzol ficou presa uma lasca de cera de vela. Ele não limpa o anzol, e não diz onde pescou.')]);}
+      col.push([tx,tz,.92,.15],[1.25,.65,.58,.33]);
+    }else if(i===6){
+      /* casa da Perpétua: martelo, pregos e as tábuas que esperam nome */
+      mesa(.9,-D/2+e+.45,1.6,.55,.82);em(ferF).push([new T3.BoxGeometry(.12,.05,.05),Mw(.5,.86,-D/2+e+.42),.6]);caixa(madF,.03,.03,.3,.5,.85,-D/2+e+.58,0,1);caixa(madF,.22,.08,.14,1.2,.86,-D/2+e+.4,0,.8);
+      for(let k=0;k<4;k++)caixa(madF,.26,1.15,.03,1.75-k*.07,.6,-D/2+e+.12+k*.05,.03,1.15-k*.08);
+      it.push([1.6,-D/2+e+.4,1.1,'As tábuas em branco',()=>showDialogue('As tábuas em branco','Quatro tábuas aplainadas, encostadas na parede e já furadas para o prego. Nenhuma tem nome ainda. Na de baixo, alguém começou uma letra e lixou por cima.')]);
+      {const bx=-W/2+e+.6,bz=-D/2+e+1.0;cama(bx,bz);col.push([bx,bz,.55,1.0]);}
+      pau(P(W/2-e-.06,1.7,.3),P(W/2-e-.2,1.7,.3),.03,.03,.7);caixa(panoM,.04,.9,.5,W/2-e-.12,1.25,.3,0,.9);
+      mesa(.6,.75,.8,.5);lp=vela(.8,.80,.7);banco=[.6,.15,0];soltos.push(obj('banco',.6,0,.15,0,.95),obj('balde',W/2-e-.35,0,D/2-e-.35));
+      col.push([.9,-D/2+e+.45,.82,.3],[.6,.75,.42,.27]);
+    }else if(i===13){
+      /* casa da Domitila: fogão baixo, a panela grande e uma tigela a mais na mesa */
+      const fx=1.4,fz=-D/2+e+.5;caixa(pedraM,1.6,.42,.8,fx,.21,fz,0,.8);em(brasaM).push([new T3.BoxGeometry(1.1,.04,.45),Mw(fx,.44,fz),1]);soltos.push(obj('panela',fx,.44,fz,0,1.6));
+      pau(P(fx-.8,1.6,fz),P(fx+.8,1.6,fz),.04,.04,.8);for(let k=0;k<5;k++)caixa(madF,.035,.3,.012,fx-.6+k*.3,1.44,fz+.03,0,1.1);lp=P(fx,.8,fz);
+      const mx=.35,mz=.55;mesa(mx,mz,2.2,.75);for(const s of[-1,1])caixa(madF,2.0,.05,.3,mx,.45,mz+s*.62,0,.8),caixa(madF,.06,.45,.28,mx,.22,mz+s*.62,0,.7);
+      for(let k=0;k<10;k++)em(madF).push([new T3.CylinderGeometry(.055,.085,.055,12),Mw(mx-.9+(k%5)*.45,.83,mz+(k<5?-.18:.18)),k===7?1.25:.95]);
+      banco=null;
+      it.push([mx,mz,1.4,'O prato a mais',()=>showDialogue('O prato a mais','Dez tigelas na mesa, viradas para baixo, e lugar no banco para nove. Uma delas está mais limpa que as outras. Ninguém come nela, e ninguém a guarda.')]);
+      {const bx=-W/2+e+.6,bz=-D/2+e+1.0;cama(bx,bz);col.push([bx,bz,.55,1.0]);}
+      soltos.push(obj('barril',W/2-e-.4,0,D/2-e-.45),obj('cesto',.3,0,-D/2+e+.35),obj('jarra',fx+.6,.45,fz,0,.9));
+      col.push([fx,fz,.82,.42],[mx,mz,1.12,.82],[W/2-e-.4,D/2-e-.45,.3,.3]);
+    }else if(c.id==='sPobre'||c.id==='sRede'){
+      /* casas fechadas: ninguém mora, e cada uma guarda uma coisa só */
+      {const bx=-W/2+e+.6,bz=-D/2+e+1.0;caixa(madF,1.0,.3,1.9,bx,.17,bz,0,.6);caixa(lencoM,.9,.1,1.75,bx,.36,bz,0,.9);caixa(panoM,.6,.12,.45,bx,.47,bz+.3,0,.9);col.push([bx,bz,.55,1.0]);}
+      lp=P(dx,2.1,D/2-e-.6);
+      if(c.id==='sRede'){
+        const tx=.9,tz=-D/2+e+.28;for(const s of[-1,1])pau(P(tx+s*.8,.02,tz),P(tx+s*.8,2.0,tz),.07,.07,.7);for(const y of[.45,1.9])pau(P(tx-.85,y,tz),P(tx+.85,y,tz),.05,.05,.7);
+        const meia=i===5;for(let x=tx-.72;x<=tx+.72;x+=.1)caixa(redeM,.008,meia?.7:1.4,.008,x,meia?1.55:1.17,tz,0,1);for(let y=meia?1.22:.5;y<1.88;y+=.1)caixa(redeM,1.5,.008,.008,tx,y,tz,0,1);
+        col.push([tx,tz,.88,.15]);
+        if(meia){em(madF).push([new T3.BoxGeometry(.03,.16,.012),Mw(tx+.2,1.18,tz+.02),1]);
+          it.push([tx,tz+.3,1.1,'A rede pela metade',()=>showDialogue('A rede pela metade','Uma rede pela metade no tear, com a agulha ainda presa no último nó. O nó é o da Perpétua, o mesmo que a Rosalva aprendeu com ela.')]);}
+        else{pau(P(-W/2+e+.3,1.7,.6),P(W/2-e-.3,1.7,.6),.02,.02,.6);for(let k=0;k<9;k++)em(corticaM).push([new T3.CylinderGeometry(.06,.06,.09,9).rotateZ(Math.PI/2),Mw(-W/2+e+.7+k*.32,1.6,.6),1]);
+          it.push([0,.6,1.3,'As boias marcadas',()=>showDialogue('As boias marcadas','Boias de cortiça num cordão, cada uma com a marca de uma casa queimada a ferro. Uma das marcas foi riscada tantas vezes que a cortiça afundou ali.')]);}
+        soltos.push(obj('cesto',W/2-e-.35,0,D/2-e-.4),obj('banco',.9,0,-D/2+e+.9,0,.9));
+      }else if(i===2){
+        mesa(.9,.2,1.0,.6);soltos.push(obj('tigela',.8,.8,.2),obj('colher',.95,.8,.2,.4),obj('jarra',1.2,.8,.1,0,.8),obj('banco',.9,0,-.4,0,.95));caixa(lencoM,.98,.004,.58,.9,.805,.2,0,.5);
+        it.push([.9,.2,1.1,'O lugar posto',()=>showDialogue('O lugar posto','Uma tigela, uma colher e uma jarra, postas para uma pessoa. Tudo debaixo de um dedo de poeira, menos a borda da tigela, que alguém limpa.')]);col.push([.9,.2,.52,.32]);
+      }else if(i===4){
+        const bx=1.2,bz=-D/2+e+.35;caixa(madF,.9,.5,.5,bx,.25,bz,0,.55);caixa(madF,.9,.04,.5,bx,.72,bz-.22,-.9,.55);for(let k=0;k<3;k++)caixa(panoM,.7,.07,.38,bx,.42+k*.08,bz,R()*.2,1-k*.1);
+        soltos.push(obj('balde',-.2,0,D/2-e-.35),obj('banco',.4,0,.4,.5,.95));
+        it.push([bx,bz+.3,1.1,'O baú de roupa',()=>showDialogue('O baú de roupa','Roupa de homem dobrada no baú, ainda úmida e com cheiro de lago. A janela está pregada por fora desde o último inverno.')]);col.push([bx,bz,.47,.27]);
+      }else if(i===8){
+        const sx=dx+.75,sz=D/2-e-.25;for(let k=0;k<2;k++)for(const s of[-1,1])caixa(madF,.1,.08,.27,sx+k*.3+s*.06,.05,sz,0,.6);for(let k=0;k<2;k++)for(const s of[-1,1])caixa(lamaM,.11,.03,.28,sx+k*.3+s*.06,.02,sz,0,1);
+        mesa(1.1,-.6,1.0,.6);soltos.push(obj('jarra',1.0,.8,-.6,0,.8),obj('caixote',W/2-e-.4,0,D/2-e-.45),obj('vassoura',-W/2+e+.12,0,D/2-e-.5,0,1));
+        it.push([sx+.15,sz,1.0,'Os tamancos',()=>showDialogue('Os tamancos','Dois pares de tamancos ao lado da porta, virados para fora, prontos para calçar. Têm lodo seco até o tornozelo, e lodo novo na sola.')]);col.push([1.1,-.6,.52,.32]);
+      }else{
+        mesa(1.0,-.3,1.2,.65);caixa(madF,.24,.025,1.05,1.0,.82,-.3,.08,1.2);for(const z of[-.72,.12])em(ferF).push([new T3.CylinderGeometry(.008,.008,.03,6),Mw(1.0,.84,z),.5]);
+        soltos.push(obj('banco',1.0,0,-.95,0,.95),obj('cesto',W/2-e-.35,0,D/2-e-.4));
+        it.push([1.0,-.3,1.1,'A tábua devolvida',()=>showDialogue('A tábua devolvida','Uma tábua do mastro, com os furos dos pregos ainda claros. O nome foi raspado a faca até a madeira ficar funda. Alguém a tirou de lá e trouxe para casa.')]);col.push([1.0,-.3,.62,.35]);
+      }
+    }else if(c.id==='sEstaleiro'){
+      /* estaleiro: um casco em cavaletes, breu no fogo, remos encostados */
+      const hx=.55,hz=-.45,L_=3.6;for(const s of[-1,1]){caixa(madF,.12,.55,1.1,hx+s*1.2,.28,hz,0,.6);}
+      pau(P(hx-L_/2,.62,hz),P(hx+L_/2,.7,hz),.12,.14,.9);
+      for(let k=0;k<9;k++){const t=k/8,x=hx-L_/2+.25+t*(L_-.5),w=.55*Math.sin(Math.PI*(.12+.76*t));for(const s of[-1,1])pau(P(x,.66,hz),P(x,1.25,hz+s*w),.06,.08,.8,{lado:V(co,0,-si)});}
+      for(const s of[-1,1])for(const y of[.82,1.02])pau(P(hx-L_/2+.4,y,hz+s*.28),P(hx+L_/2-.4,y+.03,hz+s*.3),.04,.14,.85);
+      caixa(madF,.36,.25,.03,hx+L_/2-.15,1.05,hz,0,1.2);
+      it.push([hx,hz+.9,1.6,'O casco sem nome',()=>showDialogue('O casco sem nome','Um casco pela metade, de quilha nova. Salmoura tem catorze barcos; este seria o décimo quinto. A tábua do nome, presa na proa, está aplainada e lisa.')]);
+      const bx=-W/2+e+.6,bz=-D/2+e+.5;caixa(pedraM,.7,.36,.6,bx,.18,bz,0,.8);em(brasaM).push([new T3.BoxGeometry(.5,.03,.4),Mw(bx,.37,bz),1]);soltos.push(obj('panela',bx,.37,bz,0,1.3));em(breuM).push([new T3.CylinderGeometry(.16,.16,.02,12),Mw(bx,.6,bz),1]);lp=P(bx,.8,bz);
+      for(let k=0;k<4;k++)pau(P(W/2-e-.12,.02,.8+k*.2),P(W/2-e-.05,2.4,.7+k*.2),.05,.05,.85);
+      mesa(-W/2+e+.6,1.2,.6,1.2,.85);caixa(ferF,.04,.02,.5,-W/2+e+.6,.88,1.1,0,.6);soltos.push(obj('balde',-W/2+e+1.2,0,-D/2+e+.4),obj('barril',W/2-e-.4,0,-D/2+e+.45));
+      banco=null;col.push([hx,hz,1.85,.6],[bx,bz,.37,.32],[-W/2+e+.6,1.2,.32,.62]);
+    }else if(c.id==='sBarcos'){
       mesa(.9,-.5,2.3,.95);for(const s of[-1,1])caixa(madF,2.0,.05,.32,.9,.45,-.5+s*.72,0,.8),caixa(madF,.06,.45,.3,.9,.22,-.5+s*.72,0,.7);
       for(let k=0;k<14;k++){const x=.0+(k%7)*.27,z=-.75+(k/7|0)*.42;caixa(madF,.17,.05,.06,x,.83,z,R()*.3,1.1);}
       soltos.push(obj('pote',1.85,.80,-.3,0,.6));for(let k=0;k<9;k++)caixa(papelM,.012,.22,.012,1.85+r_(-.03,.03),.92,-.3+r_(-.03,.03),0,.8);
@@ -69950,13 +70026,14 @@ const V8dom=[];
   }
   S.casasDentro=INFO;
   /* quem mora: de dia na mesa; de noite, se você ficou lá dentro, também */
-  const DONO={sBarcos:'belmiro',sCredora:'leocadia',sFumo:'severo',sVelas:'ifigenia'};
+  /* por índice da casa em S.casas, o mesmo que a rotina usa para mandar cada um dormir */
+  const DONO={11:'belmiro',12:'leocadia',1:'severo',10:'ifigenia',0:'rosalva',6:'perpetua',13:'domitila'};
   let vis=null;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);const p=player.pos,on=player.zone==='vila';let perto=null;
-    for(const q of INFO){const d=on?hyp(p.x-q.c.x,p.z-q.c.z):1e9,v=d<14;if(q.vis!==v){q.vis=v;for(const o of q.G)o.visible=v;}if(!v)continue;
+    for(const q of INFO){const d=on?hyp(p.x-q.c.x,p.z-q.c.z):1e9,v=d<10;if(q.vis!==v){q.vis=v;for(const o of q.G)o.visible=v;}if(!v)continue;
       q.aberta=!V8.trancada();const alvo=q.aberta?-1.45:0;q.an+=(alvo-q.an)*Math.min(1,dt*3);q.porta.rotation.y=q.c.ry+q.an;
       if(q.an>-.3){q.folha.x=q.fx;q.folha.z=q.fz;}else{q.folha.x=q.folha.z=1e6;}
       const ali=q.dentro(p.x,p.z,.3);if(d<9&&(!perto||ali))perto=q;
-      const v_=V8.corpoDe[DONO[q.c.id]],porta_=S.portas&&S.portas[S.casas.indexOf(q.c)];
+      const v_=V8.corpoDe[DONO[S.casas.indexOf(q.c)]],porta_=S.portas&&S.portas[S.casas.indexOf(q.c)];
       if(v_&&!v_.dead){const em=ali&&v_.dentro&&porta_&&porta_.c.gente.includes(v_)&&q.banco;if(em&&!v_.emCasa){const[x,z]=q.mundo(q.banco[0],q.banco[1]+.05);v_.emCasa=[x,q.FL+.02,z,q.c.ry];v_.pos.x=x;v_.pos.z=z;}else if(!em&&v_.emCasa){v_.emCasa=null;if(porta_){v_.pos.x=porta_.x;v_.pos.z=porta_.z;}}}}
     if(perto&&perto.lp){luz.position.copy(perto.lp);const h=dayCycle.hour;luz.intensity=(perto.dentro(p.x,p.z,.3)?1.5:.6)*(.93+.07*Math.sin(performance.now()*.011));}else luz.intensity=0;};
   /* câmera: dentro da casa, ela não sai pelas paredes nem pelo teto */

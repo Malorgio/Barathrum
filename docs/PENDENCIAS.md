@@ -20,7 +20,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Salmoura (`CIDADES.md`)
 
-- [ ] As outras dez casas de Salmoura por dentro
+- [ ] As outras dez casas de Salmoura por dentro (feitas no código, sem teste no jogo: falta entrar em cada uma no Mac e medir FPS)
 - [ ] Crianças
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
