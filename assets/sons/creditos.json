@@ -438,5 +438,32 @@
   "url": "https://freesound.org/people/ckvoiceover/sounds/401334/",
   "lic": "publicdomain/zero",
   "dur": "3.45977"
+ },
+ "sinoIgreja": {
+  "id": 329324,
+  "titulo": "funeral bell-cloche funèbre.wav",
+  "autor": "aoristos",
+  "url": "https://freesound.org/people/aoristos/sounds/329324/",
+  "lic": "publicdomain/zero",
+  "dur": "28.866",
+  "uso": "duas badaladas cortadas (sinoIgreja1, sinoIgreja2): o sino da torre de St. Cuthbert"
+ },
+ "canto": {
+  "id": 787598,
+  "titulo": "Gregorian Chant in a Church in spain",
+  "autor": "Elmer_Tom",
+  "url": "https://freesound.org/people/Elmer_Tom/sounds/787598/",
+  "lic": "publicdomain/zero",
+  "dur": "17.797",
+  "uso": "canto1: o coro de St. Cuthbert"
+ },
+ "naveSilencio": {
+  "id": 697579,
+  "titulo": "1800's Church Room Tone",
+  "autor": "composingatnight",
+  "url": "https://freesound.org/people/composingatnight/sounds/697579/",
+  "lic": "publicdomain/zero",
+  "dur": "61.354",
+  "uso": "laço de 30 s, sem emenda: o silêncio da nave"
  }
 }

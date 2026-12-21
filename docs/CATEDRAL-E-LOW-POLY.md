@@ -16,8 +16,8 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 3. Escala e textura por família de material | 0% |
 | 4. St. Cuthbert: massa e silhueta | 100%, aprovada com a torre de ~36 m |
 | 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 100%, aprovada ("Aprovo, interior") |
-| 6. Catedral por dentro | 90%: interior no lugar em preview (previas/68) |
-| 7. Luz, som sagrado, noite e névoa | 0% |
+| 6. Catedral por dentro | 100%, aprovada ("Aprovo, fase 7") |
+| 7. Luz, som sagrado, noite e névoa | 90%: em preview (previas/69) |
 | 8. Reauditoria e desempenho no M1 | 0% |
 
 ## Como foi medido
@@ -246,3 +246,40 @@ Dentro, a vila inteira ainda é desenhada atrás das paredes. Esconder o que fic
 
 - O padre não sobe os degraus do presbitério, porque a altura dos moradores não segue o `pisoH`; o posto dele ficou diante dos degraus.
 - A escada da cripta fica muito escura de dia: a fase 7 põe uma lamparina.
+
+## Fase 7: luz, som sagrado, noite e névoa (preview, aguardando aprovação)
+
+Prévia: `previas/69-st-cuthbert-luz-som.jpg` (sol da manhã pelo leste, sol da tarde pelo oeste, abóbada e coroa de luz, entardecer, nave e altar à noite, lamparina da cripta, portal à noite, nave de dia).
+
+**Luz** (`src/v8/89d-st-cuthbert.js`, bloco "FASE 7"):
+
+- **Coroa de luz:** aro de ferro com oito velas, pendurada no meio da nave por três correntes.
+- **Velas:**
+  - três velas em cada uma das três bandejas votivas;
+  - os castiçais do altar;
+  - uma lamparina de pé junto à boca da cripta.
+- **Quatro luzes** (altar, coroa, velas votivas, lamparina). Elas entram no conjunto de seis luzes que o jogo já distribui pelas fontes mais próximas, então não recompilam shader. À noite ficam mais fortes, e a luz indireta do céu dentro da nave cai de 0,5 para 0,25: quem ilumina é a vela.
+- **Halos:** um só desenho em pontos, aditivo, com tremor de chama.
+- **Feixes de sol:** 24 feixes num único desenho instanciado. Saem das janelas do lado onde está o sol (`dayCycle.sunDir`) e descem inclinados até o lajeado. De manhã entram pelo leste, à tarde pelo oeste, e somem com o céu fechado e à noite.
+- **Poeira:** 420 grãos no ar da nave, visíveis só de perto e mais fortes quando há feixe.
+- **Noite vista de fora:** os vitrais acendem âmbar (fase 5), e pela porta aberta se vê o interior iluminado pelas velas.
+
+**Som sagrado.** Três gravações CC0 do Freesound, baixadas com o OK do Felipe e registradas em `docs/CREDITOS.md` e `assets/sons/creditos.json`:
+
+- **Sino da torre** (`sinoIgreja1` e `sinoIgreja2`): duas badaladas do sino fúnebre de uma igreja medieval em Coupiac, na França (aoristos). Tocam da torre, a 18 m. A amostra genérica `bell` continua nos sinos da estrada.
+- **Canto do coro** (`canto1`): canto gregoriano gravado numa igreja na Espanha (Elmer_Tom). Vem do coro na primeira entrada do dia, nas Vésperas (18h) e nas Completas (21h).
+- **Silêncio da nave** (`naveSilencio`): 30 s em laço sem emenda, tirados de uma gravação de igreja do século XIX (composingatnight). Entra baixo ao cruzar a porta.
+- **Eco:** dentro da nave, todo som do mundo ganha eco de pedra (`V8.ecoNave`, lido em `60-som.js`).
+
+**Medições** (Mac de teste, com outras duas cópias do jogo abertas por outras sessões, então não valem como medição final):
+
+- FPS dentro: nave 20,5 de dia, 25,6 à noite;
+- FPS fora: adro 22,7;
+- o build cresceu 560 KB por causa dos sons.
+
+**Não verificado:** ninguém ouviu os sons no jogo. A escolha seguiu o título, a descrição e o envelope de volume das gravações.
+
+**Pendências:**
+
+- visto de lado, um feixe vira um risco fino e claro (o plano fica de perfil);
+- a névoa do vale continua igual dentro da nave.

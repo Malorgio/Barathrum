@@ -20,7 +20,7 @@
     const sn=Math.sin(camYaw),cs=Math.cos(camYaw),fr=dx*sn+dz*cs,rt=-dx*cs+dz*sn,l=Math.max(d,.4),per=Math.min(1,d/1.6);
     if(p.positionX){p.positionX.value=rt/l*per;p.positionY.value=0;p.positionZ.value=-fr/l*per-.05;}else p.setPosition(rt/l*per,0,-fr/l*per-.05);
     s.connect(f);f.connect(g);g.connect(p);p.connect(ac.destination);
-    const q=ac.createGain();q.gain.value=(player.zone==='catedral'?1.3:player.zone==='cripta'||player.zone==='mina'||player.zone==='masmorra'?.9:V8.bioma?V8.bioma.eco??.18:.18)*(.5+Math.min(1,d/40));g.connect(q);q.connect(sendG);
+    const q=ac.createGain();q.gain.value=(V8.ecoNave&&V8.ecoNave()?V8.ecoNave():player.zone==='catedral'?1.3:player.zone==='cripta'||player.zone==='mina'||player.zone==='masmorra'?.9:V8.bioma?V8.bioma.eco??.18:.18)*(.5+Math.min(1,d/40));g.connect(q);q.connect(sendG);
     s.start();vivo.push({s,pr,fim:ac.currentTime+s.buffer.duration/s.playbackRate.value});
     if(pr>=2)V8.duck=Math.max(V8.duck,Math.min(1,.25+.75*(1-d/max)));
     if(o.legenda)V8.ouve(o.legenda,x,z,pr);V8.ultimoSom=[nome,Math.round(d)];return true;};

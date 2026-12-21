@@ -278,6 +278,22 @@
   for(let i=0;i<9;i++){const y=PISO-(i+1)*.3;caixa(ESC.u0,ESC.u1,y-.3,y,ESC.v0+i*.38,ESC.v0+(i+1)*.38,pedM,.75-i*.04);}
   for(let i=0;i<7;i++)poe(V8.oficina.ferF,new THREE.CylinderGeometry(.018,.018,2.2,5),M4(ESC.u0+.15+i*.28,FL+PISO-2.0,Zv(ESC.v1-.05)),.3);caixa(ESC.u0,ESC.u1,-2.95,-2.7,ESC.v0,ESC.v1,pedM,.3);
 
+  /* ================= FASE 7: O QUE QUEIMA LÁ DENTRO ================= */
+  const CHAMAS=[];/* [x,y,z,força]: onde a luz nasce, para halo e luz do conjunto */
+  const chama=(x,y,z,k=1)=>{poe(chamaM,new THREE.ConeGeometry(.022*k,.085*k,6),M4(x,y,z),1);CHAMAS.push([x,y+.03,z,k]);};
+  /* coroa de luz no meio da nave: aro de ferro, oito velas, três correntes até o fecho */
+  const CO=[0,FL+5.4,Zv(19.6)];{const[x,y,z]=CO,F=V8.oficina.ferF;poe(F,new THREE.TorusGeometry(1.15,.035,6,28),M4(x,y,z,Math.PI/2,0,0),.4);poe(F,new THREE.TorusGeometry(1.15,.02,5,28),M4(x,y-.14,z,Math.PI/2,0,0),.35);
+    for(let i=0;i<8;i++){const a=i*Math.PI/4,cx=x+Math.cos(a)*1.15,cz=z+Math.sin(a)*1.15;poe(F,new THREE.CylinderGeometry(.045,.03,.06,6),M4(cx,y+.04,cz),.4);poe(ceraM,new THREE.CylinderGeometry(.028,.03,.2+((i*37)%5)*.03,7),M4(cx,y+.17,cz),1);chama(cx,y+.32+((i*37)%5)*.015,cz);}
+    for(let i=0;i<3;i++){const a=i*Math.PI*2/3+.3,cx=x+Math.cos(a)*1.1,cz=z+Math.sin(a)*1.1,top=FL+AB+6.1,l=Math.hypot(top-y,1.1),an=Math.atan2(1.1,top-y);poe(F,new THREE.CylinderGeometry(.012,.012,l,4),M4((cx+x)/2,(y+top)/2,(cz+z)/2,0,-a,0).multiply(new THREE.Matrix4().makeRotationZ(an)),.35);}
+    poe(F,new THREE.SphereGeometry(.09,8,6),M4(x,y+.5,z),.4);}
+  /* chamas nas bandejas votivas, diante dos degraus */
+  for(const[u,v]of[[-2.6,37.1],[2.6,37.1],[-3.4,33.4]])for(let i=0;i<3;i++){const x=X(u-.25+i*.25),z=Zv(v+(i%2?.12:-.1));poe(ceraM,new THREE.CylinderGeometry(.03,.034,.12,6),M4(x,FL+PISO+.12,z),.95);chama(x,FL+PISO+.21,z,.8);}
+  /* chamas nos castiçais do altar */for(const x of[-1.05,1.05])CHAMAS.push([x,FL+PISO+2.43,Zv(AL+.2),1]);
+  /* lamparina de pé junto à boca da cripta */
+  const LE=[X(ESC.u0-.75),FL+PISO,Zv(ESC.v0-.2)];{const[x,y,z]=LE,F=V8.oficina.ferF;poe(F,new THREE.CylinderGeometry(.025,.035,1.75,6),M4(x,y+.88,z),.38);poe(F,new THREE.CylinderGeometry(.18,.22,.05,8),M4(x,y+.03,z),.38);
+    poe(F,new THREE.ConeGeometry(.13,.12,4),M4(x,y+2.12,z,0,Math.PI/4,0),.38);poe(F,new THREE.BoxGeometry(.2,.025,.2),M4(x,y+1.77,z),.38);for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])poe(F,new THREE.BoxGeometry(.018,.28,.018),M4(x+a*.09,y+1.92,z+b*.09),.38);
+    for(const[a,b,ry]of[[0,1,0],[1,0,Math.PI/2],[0,-1,Math.PI],[-1,0,-Math.PI/2]])poe(lampVM,new THREE.PlaneGeometry(.17,.26),M4(x+a*.088,y+1.92,z+b*.088,0,ry,0),1);chama(x,y+1.86,z,1.1);PAR.push([ESC.u0-1,ESC.u0-.5,ESC.v0-.45,ESC.v0+.05]);}
+
   /* ---- juntar por material: poucas chamadas de desenho ---- */
   const G=[];for(const[m,l]of L){const o=V8.junta(l,m,'stCuthbert',true);o.traverse(q=>{if(q.isMesh){q.castShadow=true;q.receiveShadow=true;}});scene.add(o);G.push(o);}
   const halo=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,190,110,1)');gr.addColorStop(.25,'rgba(255,150,60,.45)');gr.addColorStop(1,'rgba(255,120,40,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);
@@ -340,4 +356,56 @@
     for(let i=obstacles.length-1;i>=0;i--){const b=obstacles[i];if(b.x!=null&&distC(b.x,b.z)<3.5&&distC(b.x,b.z)>-60)obstacles.splice(i,1);}}
   {const m4=new THREE.Matrix4(),p=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);
     scene.traverse(o=>{if(!o.isInstancedMesh||!/^(troncos|folhas|rocha|trigo|couve|marcos)$/.test(o.userData.tag))return;let mx=false;for(let k=0;k<o.count;k++){o.getMatrixAt(k,m4);p.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld);if(livrar(p.x,p.z)){o.setMatrixAt(k,z0);mx=true;}}if(mx){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere&&o.computeBoundingSphere();}});}
+
+  /* ================= FASE 7: LUZ, NOITE, NÉVOA E SOM ================= */
+  {const ss=V8.ss,dentroCam=()=>V8.naIgreja(camera.position.x,camera.position.z)&&camera.position.y<FL+AB+6,perto=()=>distC(camera.position.x,camera.position.z)<14;
+   /* luzes: entram no conjunto de seis luzes do mundo; quem está mais perto do jogador acende */
+   const LZ=[[0,FL+PISO+2.6,Zv(AL-.4),0xffa04a,1.5,10],[CO[0],CO[1]-.3,CO[2],0xffa850,2.3,16],[0,FL+PISO+.6,Zv(36),0xff9442,1.0,7],[LE[0],LE[1]+1.9,LE[2],0xff9a48,1.2,7.5]].map(([x,y,z,c,i,d])=>{const l=new THREE.PointLight(c,i,d,1.7);l.position.set(x,y,z);l.castShadow=false;l.userData.b=i;scene.add(l);return l;});
+   /* halos das chamas: um só desenho em pontos, aditivo, cresce no escuro */
+   const hg=new THREE.BufferGeometry();hg.setAttribute('position',new THREE.Float32BufferAttribute(CHAMAS.flatMap(c=>[c[0],c[1],c[2]]),3));hg.setAttribute('k',new THREE.Float32BufferAttribute(CHAMAS.map(c=>c[3]),1));
+   const hm=new THREE.ShaderMaterial({uniforms:{uOp:{value:.5},uT:V8.uTime||{value:0},uPx:{value:innerHeight}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+     vertexShader:'attribute float k;uniform float uPx;uniform float uT;varying float vF;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;vF=.85+.1*sin(uT*7.+position.x*9.)+.05*sin(uT*13.+position.z*5.);gl_PointSize=k*uPx*.16/max(.6,-mv.z);}',
+     fragmentShader:'uniform float uOp;varying float vF;void main(){float d=length(gl_PointCoord-.5)*2.;float a=exp(-d*d*5.)*.55+exp(-d*d*40.)*.6;gl_FragColor=vec4(vec3(1.,.66,.32)*a*uOp*vF,1.);}'});
+   const halos=new THREE.Points(hg,hm);halos.frustumCulled=false;halos.userData.keep=true;scene.add(halos);
+   /* feixes dos vitrais: luz de sol que entra pelas janelas do lado do sol e desce inclinada até o lajeado */
+   const JW=[];for(const sd of[-1,1])for(const v of[10.8,15.2,19.6,24,28.4]){JW.push([sd*4.35,FL+HA+4.4,Zv(v),sd,1.3]);JW.push([sd*7.65,FL+3.4,Zv(v),sd,1.15]);}
+   for(const sd of[-1,1])for(const v of[40,43.6])JW.push([sd*4.35,FL+6,Zv(v),sd,1.2]);
+   const bg=new THREE.PlaneGeometry(1,1,1,8);bg.translate(0,.5,0);bg.rotateX(Math.PI/2);/* comprimento ao longo de +z */const bg2=bg.clone().rotateZ(Math.PI/2);
+   const bgeo=V8.junta?null:null;const geo=new THREE.BufferGeometry().copy(bg);{const m=[bg,bg2],P=[],U=[];for(const g of m){P.push(...g.attributes.position.array);U.push(...g.attributes.uv.array);}geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));const I=[...bg.index.array],n=bg.attributes.position.count;for(const i of bg.index.array)I.push(i+n);geo.setIndex(I);geo.deleteAttribute&&geo.deleteAttribute('normal');}
+   const fm=new THREE.ShaderMaterial({uniforms:{uOp:{value:0},uT:V8.uTime||{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+     vertexShader:'attribute float aF;varying vec2 vU;varying float vF;varying vec3 vP;void main(){vU=uv;vF=aF;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
+     fragmentShader:'uniform float uOp;uniform float uT;varying vec2 vU;varying float vF;varying vec3 vP;void main(){float lado=smoothstep(0.,.35,vU.x)*smoothstep(1.,.65,vU.x);float ao=smoothstep(0.,.08,vU.y)*mix(1.,.25,vU.y);float p=.75+.25*sin(vP.y*2.3+vP.x*1.7+uT*.35)*sin(vP.z*1.9-uT*.27);gl_FragColor=vec4(vec3(1.,.9,.72)*lado*ao*p*vF*uOp*.28,1.);}'});
+   const feixes=new THREE.InstancedMesh(geo,fm,JW.length);feixes.frustumCulled=false;feixes.userData.keep=true;const aF=new THREE.InstancedBufferAttribute(new Float32Array(JW.length),1);geo.setAttribute('aF',aF);scene.add(feixes);
+   const sd_=new THREE.Vector3(),q_=new THREE.Quaternion(),zA=new THREE.Vector3(0,0,1),m_=new THREE.Matrix4();let ultS='';
+   const arruma=()=>{if(dayCycle.sunDir&&dayCycle.sunDir.isVector3)sd_.copy(dayCycle.sunDir).normalize();else sd_.copy(celestialLight.position).sub(celestialLight.target.position).normalize();/* para o sol */const k=sd_.x.toFixed(2)+sd_.y.toFixed(2)+sd_.z.toFixed(2);if(k===ultS)return;ultS=k;
+     const d=sd_.clone().negate();if(d.y>-.08)d.y=-.08;d.normalize();q_.setFromUnitVectors(zA,d);
+     JW.forEach(([x,y,z,sd,w],i)=>{const face=Math.max(0,sd_.x*sd);/* janela do lado do sol */const len=Math.min(22,(y-FL-PISO)/-d.y);m_.compose(new THREE.Vector3(x,y,z),q_,new THREE.Vector3(w,w,len));feixes.setMatrixAt(i,m_);aF.setX(i,ss(.05,.45,face));});
+     feixes.instanceMatrix.needsUpdate=true;aF.needsUpdate=true;};
+   /* poeira no ar da nave: só se vê de perto e na luz */
+   const NP=420,pp=new Float32Array(NP*3),pr=V8.rnd(77);for(let i=0;i<NP;i++){pp[i*3]=(pr()-.5)*14;pp[i*3+1]=FL+1+pr()*11;pp[i*3+2]=Zv(9+pr()*36);}
+   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
+   const pm=new THREE.ShaderMaterial({uniforms:{uT:V8.uTime||{value:0},uOp:{value:0},uPx:{value:innerHeight}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+     vertexShader:'uniform float uT;uniform float uPx;varying float vA;void main(){vec3 p=position;p.x+=sin(uT*.13+p.y*1.7)*.35;p.y+=sin(uT*.09+p.z*.8)*.4;p.z+=cos(uT*.11+p.x*1.3)*.35;vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;float d=-mv.z;vA=smoothstep(14.,3.,d)*smoothstep(.3,1.2,d);gl_PointSize=uPx*.0045/max(.3,d)*3.;}',
+     fragmentShader:'uniform float uOp;varying float vA;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vec3(1.,.92,.78)*(1.-d)*vA*uOp,1.);}'});
+   const poeira=new THREE.Points(pg,pm);poeira.frustumCulled=false;poeira.userData.keep=true;scene.add(poeira);
+   /* ---- som: eco de nave, silêncio de pedra, o sino da torre e o canto do coro ---- */
+   const _toca=V8.tocaSino;V8.tocaSino=function(x,z,forte=1){if(Math.hypot(x,z+42)<14&&player.zone==='vila'){V8.sinoT=Math.max(V8.sinoT||0,22*forte);const bx=0,bz=Zv(4),d=Math.hypot(player.pos.x-bx,player.pos.z-bz);
+       if(d<220&&V8.som('sinoIgreja',bx,bz,{v:1.0*forte,ref:30,max:230,prio:3})){if(d>18)V8.ouve&&V8.ouve('o sino de St. Cuthbert, '+(d>70?'longe':'perto'),bx,bz);return;}}return _toca(x,z,forte);};
+   let laco=null,lacoG=null,cantoT=40,cantoDia=-1;
+   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=realAudio.buffers.naveSilencio;laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
+   V8.naNave=()=>V8.naIgreja(player.pos.x,player.pos.z)&&player.zone==='vila';
+   let t=0,eraD=false;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);t+=dt;if(t<.1)return;const dd=t;t=0;
+     const den=dentroCam(),pt=den||perto(),n=uLuz.value,dia=dayCycle.daylight||0;halos.visible=pt;feixes.visible=den&&dia>.3;poeira.visible=den;
+     if(pt){hm.uniforms.uOp.value=.35+n*.55;hm.uniforms.uPx.value=pm.uniforms.uPx.value=innerHeight;}
+     if(feixes.visible){arruma();const sol=Math.max(0,sd_.y);fm.uniforms.uOp.value=ss(.3,.7,dia)*ss(.04,.25,sol)*Math.min(1.3,celestialLight.intensity/1.05);}
+     pm.uniforms.uOp.value=den?.22+.35*fm.uniforms.uOp.value:0;
+     /* luz indireta: de dia meia, à noite quase nada; a vela manda */uIn.value=den?.5-.25*n:.5;
+     for(const l of LZ)l.intensity=l.userData.b*(.55+.45*n);
+     const na=V8.naNave();if(na)liga();if(lacoG){const alvo=na?.10*settings.volume:0;lacoG.gain.value+=(alvo-lacoG.gain.value)*Math.min(1,dd*1.5);}
+     /* o canto: o coro do ofício. Ao entrar pela primeira vez no dia, nas Vésperas (18h) e nas Completas (21h) */
+     if(na){const h=dayCycle.hour,dn=dayCycle.day??Math.floor((performance.now()/1000)/600);cantoT-=dd;const hora=(Math.abs(h-18)<.08||Math.abs(h-21)<.08);
+       if(!eraD&&cantoDia!==dn||hora&&cantoT<=0||cantoT<-150){cantoDia=dn;cantoT=60;V8.som('canto',0,Zv(42),{v:.7,ref:14,max:60,prio:1});}}
+     eraD=na;};
+   /* o eco: dentro da nave, a voz volta da pedra (60-som lê esta marca) */
+   V8.ecoNave=()=>V8.naNave()?1.25:0;}
 }
