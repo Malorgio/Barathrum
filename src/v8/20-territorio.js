@@ -387,7 +387,10 @@ class V8Geo{
        const Dn=V8.dentes(x,z),wN=V8.ss(200,40,z);h=V8.mix(h,Dn.h,wN);ZZ.push(z);/* norte, leste e oeste: os Dentes Brancos; sul: a garganta de antes */
        const base=j===0?Math.min(groundH(Math.cos(a)*210,Math.sin(a)*210),9)-5:6*(1-q);h+=base;
        const sn=V8.ss(118,196,h+(V8.noise(x*0.03,z*0.03)-0.5)*80)*V8.mix(1,Dn.neve,wN),sh=0.60+V8.mix(rid,Dn.rid,wN)*0.55;
-       const c=[V8.mix(0.105*sh,0.62,sn),V8.mix(0.108*sh,0.66,sn),V8.mix(0.112*sh,0.72,sn)];
+       /* vale do Rio Frio: pasto no fundo, mata de conífera nas paredes (16-dentes.js) */
+       const vv=(Dn.verde||0)*wN,mt=(Dn.mata||0)*wN,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(Dn.campo||0)*wN-.35*(Dn.sebe||0)*wN);
+       const c0=[V8.mix(V8.mix(0.105*sh,0.096*sp,vv),0.042*sp,mt),V8.mix(V8.mix(0.108*sh,0.108*sp,vv),0.056*sp,mt),V8.mix(V8.mix(0.112*sh,0.056*sp,vv),0.036*sp,mt)];
+       const c=[V8.mix(c0[0],0.62,sn),V8.mix(c0[1],0.66,sn),V8.mix(c0[2],0.72,sn)];
        g.v(x,h,z,0,1,0,0,0,c);}}
    for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new THREE.Vector4(1e6,1e6,1e6,1e6)};
@@ -395,8 +398,9 @@ class V8Geo{
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
      sh.vertexShader='varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
      sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-vDs*uAk*mix(1.9,0.75,smoothstep(0.0,190.0,vHh)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
-   const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
+   const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;
+   if(V8.valeMalhas)mesh.add(V8.valeMalhas());/* o vale do Rio Frio anda junto com a serra */}
 
   /* ---- partículas no ar: ponto macio, nunca quadrado na cara da câmera ---- */
   const dot=card(g=>{const r=g.createRadialGradient(128,128,0,128,128,120);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(0.4,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,256,256);});

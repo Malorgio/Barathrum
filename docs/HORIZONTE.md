@@ -7,8 +7,8 @@
 | Fase | Estado |
 |---|---:|
 | 1. Auditoria do horizonte | 100%, aprovada pelo Felipe em 20/12 (falta só FPS com uma cópia do jogo) |
-| 2. Geografia nomeada e silhueta | 90%: norte aprovado (prévia 58); paredes do vale ao sul no jogo, aguardando aprovação da prévia 60 |
-| 3. Vale suíço de referência em prévia | 0% |
+| 2. Geografia nomeada e silhueta | 100%: prévias 58 e 60 e nomes aprovados (21/12) |
+| 3. Vale suíço de referência em prévia | 40%: composição do vale do Rio Frio no jogo (prévia 61); acabamento ainda não chega ao padrão |
 | 4. Rocha com estrato e PBR | 0% |
 | 5. Neve por sombra, vento e inclinação | 0% |
 | 6. Vegetação por altitude e água de degelo | 0% |
@@ -183,3 +183,39 @@ Na primeira tentativa as paredes ficaram baixas demais e o vale perdeu imponênc
 **Nomes:** estes maciços ainda não têm nome no jogo. Para aprovar, proponho dois:
 - o chifre a noroeste de Salmoura se chamaria **o Espeto do Sal**;
 - o maciço mais alto do leste se chamaria **o Ombro do Rio Frio**, por onde o rio desce até o lago.
+
+## 11. Fase 3: o vale do Rio Frio (prévia de composição)
+
+O Felipe aprovou a prévia 60 e os nomes Espeto do Sal e Ombro do Rio Frio em 21/12. Benedita (a salineira) e Onofre (o faroleiro) falam deles em Salmoura.
+
+**O que entrou** (`src/v8/16-dentes.js`, ligado no anel em `20-territorio.js`):
+- **Vale glacial em U** no rumo 8°, da borda norte da vila até o pé da Viúva. A vila fica num terraço, uns 25 m acima do fundo. O fundo, de 60 a 110 m de largura, sobe devagar. As paredes sobem de 85 a 225 m, com nervura e ravina.
+- **Cores por faixa:** pasto no fundo, dividido em parcelas com tons de pasto e feno e sebes. Mata escura de conífera nas paredes até ~150 m acima do fundo, depois rocha. Sem neve no fundo.
+- **Rio Frio** em curvas, nascendo no pé da cachoeira e sumindo atrás do terraço da vila.
+- **Degrau do Circo do Sino** em rocha nua, com a cachoeira e a bacia de espuma.
+- **A aldeia na curva do rio:** oito casas de pedra e madeira com telhado de lousa e uma capela com torre.
+- **Construções soltas:** dois celeiros, a cabana do pastor no pasto alto, uma ruína de torre na encosta leste e a ponte de pedra.
+- **Névoa da serra:** passa a começar a 150 m, com 35% da névoa do bioma. O tempo fechado ainda sobe a névoa sozinho. Com isso o perto lê o relevo e o longe continua velado, que é a correção do defeito D6 (camadas de distância). Isso adianta um pedaço da fase 7 e vale para a serra inteira.
+
+**Ponto de vista:** a vila não deixa sair para o norte, e do chão a borda do terraço esconde o vale. Da torre do sino, a catedral tapa. Por isso a prévia é tirada de um **mirante proposto na muralha norte**, a 16 m de altura, em (20, −188). Ele ainda não existe no jogo. Construí-lo é proposta para aprovar.
+
+**Prévia:** `previas/61-vale-rio-frio-mirante.jpg`, rumos 352°, 8° e 24°, quatro horas, névoa, céu limpo e ar zerado. No build antigo esse ponto ficava dentro do morro; não havia vale.
+
+**Custo:** o vale soma 746 triângulos, e o anel continua com os mesmos 70.412 da serra. Medi antes e depois alternados. Do mirante deu antes 19,3 e 20,8 e depois 21,4 e 20,0 FPS: diferença dentro do ruído, ainda com outra cópia do jogo aberta.
+
+**Avaliação honesta:** a composição está certa; o rio leva o olho até a aldeia, a cachoeira e a Viúva. O acabamento **não chega a "deslumbrante"**:
+- o rio parece uma faixa escura e não reflete o céu;
+- a cachoeira sai como uma haste fina e marrom;
+- o paredão do circo mostra listras verticais (as colunas do anel);
+- as paredes são lisas, sem textura, estrato nem árvore;
+- com névoa e céu limpo o fundo do vale ainda fica velado.
+
+A causa é a mesma: o vale está desenhado no anel do horizonte, que tem um vértice a cada 15 a 20 m na direção do raio, sem textura e com uma cor por vértice. Serve para longe, não para um vale que é o quadro principal da vila.
+
+**Proposta para chegar ao padrão:** uma malha própria para o vale, com 2 a 4 m entre vértices perto e mais aberta longe, com:
+- rocha, pasto e neve em textura PBR CC0, projetada nos três eixos;
+- conífera em impostor;
+- rio com o material de água do lago, refletindo o céu;
+- cachoeira com espuma e névoa.
+
+Isso junta as fases 4, 5 e 6 neste vale. O vale vira a prova de qualidade, que depois se espalha para o resto da cadeia.

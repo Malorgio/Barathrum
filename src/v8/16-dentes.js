@@ -55,6 +55,8 @@
   const {ss,clamp,fbm}=V8,hyp=Math.hypot;
   /* [x, z, altura, raio do lado manso, raio do lado íngreme, rumo da parede (rad, 0 = +x), forma] */
   const W=0,E=Math.PI,SE=-Math.PI*.25,SO=-Math.PI*.75;
+  /* nomes aprovados (21/12): o chifre a noroeste de Salmoura é o Espeto do Sal (−830, 1470);
+     o mais alto do leste é o Ombro do Rio Frio (820, 1480) */
   const M=V8.macicosSul=[
     [-1000,820,566,627,280,W,1.25],[-1190,1070,435,515,336,W,1.3],[-830,1470,486,314,190,W,1.6],[-1260,1620,384,582,403,W,1.2],[-1060,1960,312,493,291,SE,1.2],
     [560,600,268,717,526,E,1.0],[740,1010,312,650,470,E,1.05],[820,1480,508,448,269,E,1.35],[1000,1720,435,493,358,E,1.3],[610,2060,319,448,291,SO,1.2]];
@@ -66,4 +68,80 @@
     /* nervuras e ravinas descendo, mais fundas no alto */
     const rv=1-Math.abs(fbm(x*.0065+7,z*.0065+3,4)*2-1);h*=.82+.30*rv*ss(.15,.7,mx/560);
     return Math.max(0,h);};
+}
+/* ---------- o vale do Rio Frio (vale de referência, fase 3) ----------
+   Da borda norte da vila, que fica num terraço acima dele, sobe um vale glacial em U, no rumo 8°, até o pé da Viúva.
+   Fundo de pasto largo e quase plano, o Rio Frio em curvas, paredes que sobem com mata
+   e acabam em rocha; no fim, o degrau do Circo do Sino com a cachoeira. */
+{
+  const {ss,clamp,mix,fbm}=V8;
+  const DX=Math.sin(8*Math.PI/180),DZ=-Math.cos(8*Math.PI/180);
+  const rioLat=t=>24*Math.sin(t*.0105+.6)+9*Math.sin(t*.029+2.1);
+  const larg=t=>58+(t-196)*.11,piso=t=>-22*ss(196,250,t)+(t-196)*.055+125*ss(650,790,t);/* a vila fica num terraço, uns 25 m acima do fundo */
+  const altP=t=>mix(85,225,ss(250,640,t));
+  V8.vale={DX,DZ,rioLat,larg,piso,
+    /* x,z do mundo -> posição no vale */
+    em:(x,z)=>{const t=x*DX+z*DZ,l=x*(-DZ)+z*DX;return[t,l];},
+    ponto:(t,l)=>[t*DX-l*DZ,t*DZ+l*DX]};
+  const _d=V8.dentes;
+  V8.dentes=(x,z)=>{const D=_d(x,z),t=x*DX+z*DZ,l=x*(-DZ)+z*DX,fw=larg(t),la=Math.abs(l-rioLat(t)*.35),hf=piso(t);
+    const k=ss(fw+430,fw+300,la)*ss(150,215,t)*(1-ss(790,870,t));D.verde=0;D.mata=0;if(k<=0)return D;
+    /* parede: sobe em U, com nervura e ravina */
+    const u=ss(fw-6,fw+380,la),rv=1-Math.abs(fbm(t*.016+5,la*.01+(l>0?3:9),3)*2-1),hw=hf+altP(t)*Math.pow(u,1.35)*(.82+.32*rv);
+    const hv=mix(hf+.04*la,Math.max(D.h,hw),ss(fw-12,fw+40,la));D.h=mix(D.h,hv,k);
+    /* cor: pasto no fundo, mata nas paredes até ~150 m acima do fundo, depois rocha */
+    const acima=D.h-hf;D.verde=k*ss(fw+30,fw-10,la);D.mata=k*ss(fw-5,fw+60,la)*ss(175,110,acima+30*(fbm(x*.02,z*.02,3)-.5));
+    /* o degrau do Circo do Sino é rocha nua, molhada pela cachoeira */
+    const deg=ss(655,700,t);D.verde*=1-deg;D.mata*=1-deg;
+    D.neve*=1-k*ss(140,60,acima);return D;};
+}
+/* ---------- o que mora no vale: Rio Frio, cachoeira, ponte, aldeia, campos ----------
+   Tudo isso só é visto de longe (a vila não deixa sair para o norte), então vai na mesma
+   malha e no mesmo material da serra: mesma névoa aérea, nenhum custo de sombra. */
+{
+  const {ss,mix,fbm,hash2}=V8,VL=V8.vale;
+  /* a altura que o anel da serra desenha num ponto (mesma conta de 20-territorio.js) */
+  const alt=(x,z)=>{const r=Math.hypot(x,z),q=Math.pow(Math.max(0,Math.min(1,(r-196)/854)),1/1.35);return V8.dentes(x,z).h+6*(1-q);};
+  V8.valeAlt=alt;
+  /* campos: parcelas com tons de pasto e de feno, divididas por sebe */
+  const _d=V8.dentes;
+  V8.dentes=(x,z)=>{const D=_d(x,z);if(D.verde>0){const [t,l]=VL.em(x,z),a=Math.floor(t/36),b=Math.floor((l+500)/28),hs=hash2?hash2(a,b):((Math.sin(a*12.9+b*78.2)*43758.5)%1+1)%1;
+      const se=Math.min(Math.abs(t/36-a-.5),Math.abs((l+500)/28-b-.5));D.campo=hs*ss(.40,.47,se)*ss(260,330,t)*(1-ss(560,620,t));D.sebe=ss(.44,.5,se)*ss(260,330,t)*(1-ss(560,620,t));}return D;};
+  V8.valeMalhas=()=>{const g=new V8Geo(),C=(r,gg,b)=>[r,gg,b];
+    const vtx=(x,y,z,nx,ny,nz,c)=>g.v(x,y,z,nx,ny,nz,0,0,c);
+    const fita=(pts,larg,cor,dy=0)=>{let p0=-1;for(let i=0;i<pts.length;i++){const[x,y,z]=pts[i],[x2,,z2]=pts[Math.min(pts.length-1,i+1)],[x1,,z1]=pts[Math.max(0,i-1)];let dx=x2-x1,dz=z2-z1;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const w=typeof larg==='function'?larg(i/(pts.length-1)):larg;
+        const a=vtx(x-dz*w,y+dy,z+dx*w,0,1,0,cor(i/(pts.length-1),0)),b=vtx(x+dz*w,y+dy,z-dx*w,0,1,0,cor(i/(pts.length-1),1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
+    /* o rio: nasce no pé da cachoeira, desce em curvas e some atrás do terraço da vila */
+    const rio=[];for(let t=640;t>=228;t-=4){const l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l);rio.push([x,alt(x,z)+.55,z,t]);}
+    fita(rio,u=>mix(2.6,5.2,u),(u,s)=>{const k=.85+.3*fbm(u*40,s,2);return C(.30*k,.36*k,.38*k);/* devolve o céu: cinza-azulado, nunca preto */});
+    /* cascalho claro nas margens */
+    fita(rio,u=>mix(5,9,u),(u,s)=>C(.15,.15,.14),-.05);
+    /* a cachoeira do Circo do Sino: desce o degrau, branca no meio e cinza na borda */
+    const ca=[];for(let t=800;t>=636;t-=3){const l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l);ca.push([x,alt(x,z)+1.0,z]);}
+    fita(ca,u=>mix(3.2,7.5,u*u),(u,s)=>{const f=ss(.0,.5,u)*ss(1,.5,u),k=mix(.55,.78,f)*(.9+.2*fbm(u*60,s*3,2));return C(k*.95,k,k*1.03);});
+    /* bacia de espuma no pé */
+    {const[t,l]=[640,VL.rioLat(640)*.8],[x,z]=VL.ponto(t,l),y=alt(x,z)+.7,c0=vtx(x,y,z,0,1,0,C(.58,.6,.62));for(let i=0;i<=16;i++){const a=i/16*6.2832;vtx(x+Math.cos(a)*11,y,z+Math.sin(a)*8,0,1,0,C(.26,.30,.31));if(i)g.i.push(c0,c0+i,c0+i+1);}}
+    /* caixa com telhado de duas águas: casa, celeiro, capela */
+    const casa=(t,l,w,d,hp,ht,ry,cp,ct)=>{const[x,z]=VL.ponto(t,l),y0=alt(x,z)-1,cs=Math.cos(ry),sn=Math.sin(ry),P=(a,b,y)=>[x+a*cs-b*sn,y,z+a*sn+b*cs];
+      const face=(p,n,c)=>{const b=g.count;for(const q of p)vtx(q[0],q[1],q[2],n[0],n[1],n[2],c);g.q(b,b+1,b+2,b+3);};
+      const N=(a,b,y=0)=>[a*cs-b*sn,y,a*sn+b*cs],hw=w/2,hd=d/2,yt=y0+hp,yc=yt+ht;
+      face([P(-hw,hd,y0),P(hw,hd,y0),P(hw,hd,yt),P(-hw,hd,yt)],N(0,1),cp);face([P(hw,-hd,y0),P(-hw,-hd,y0),P(-hw,-hd,yt),P(hw,-hd,yt)],N(0,-1),cp);
+      face([P(hw,hd,y0),P(hw,-hd,y0),P(hw,-hd,yt),P(hw,hd,yt)],N(1,0),cp);face([P(-hw,-hd,y0),P(-hw,hd,y0),P(-hw,hd,yt),P(-hw,-hd,yt)],N(-1,0),cp);
+      /* empenas e as duas águas do telhado, com beiral */
+      {const b=g.count;for(const q of[P(-hw,hd,yt),P(hw,hd,yt),P(0,hd,yc)])vtx(q[0],q[1],q[2],...N(0,1),cp);g.i.push(b,b+1,b+2);}
+      {const b=g.count;for(const q of[P(hw,-hd,yt),P(-hw,-hd,yt),P(0,-hd,yc)])vtx(q[0],q[1],q[2],...N(0,-1),cp);g.i.push(b,b+1,b+2);}
+      const e=.8,k=ht/(hw+e);face([P(0,hd+e,yc),P(-hw-e,hd+e,yt-e*k),P(-hw-e,-hd-e,yt-e*k),P(0,-hd-e,yc)],N(-k,0,1),ct);
+      face([P(hw+e,hd+e,yt-e*k),P(0,hd+e,yc),P(0,-hd-e,yc),P(hw+e,-hd-e,yt-e*k)],N(k,0,1),ct);};
+    /* a aldeia na curva do rio: casas de pedra e madeira escura, telhado de lousa */
+    const AL=[[452,30,8,11,4,4.6,.2],[462,44,7,9,3.6,4,.35],[474,28,9,12,4.2,5,.1],[486,40,7,8,3.4,3.8,.5],[444,52,10,14,4.6,5.4,.25],[498,24,6,8,3.2,3.6,.0],[470,62,12,16,5,5.2,.3],[506,50,7,9,3.6,4.2,.4]];
+    for(const[t,l,w,d,hp,ht,ry]of AL){const s=.85+.3*fbm(t*.3,l*.3,2);casa(t,VL.rioLat(t)*.8+l,w,d,hp,ht,ry,C(.17*s,.15*s,.13*s),C(.075,.08,.09));}
+    /* capela com torre */
+    casa(480,VL.rioLat(480)*.8+50,7,13,5,4.6,.28,C(.22,.21,.19),C(.07,.075,.085));casa(480+7.5,VL.rioLat(487.5)*.8+50,3.6,3.6,15,5.5,.28,C(.22,.21,.19),C(.07,.075,.085));
+    /* celeiros e a cabana do pastor no pasto alto, na parede oeste */
+    casa(380,-118,9,13,4,4.5,.6,C(.14,.11,.09),C(.09,.085,.08));casa(560,98,8,11,3.6,4,-.3,C(.14,.11,.09),C(.09,.085,.08));casa(600,-190,6,8,2.8,3.4,.9,C(.15,.13,.11),C(.08,.08,.085));
+    /* ruína de torre antiga na encosta leste */
+    casa(410,205,7,7,16,.4,.15,C(.20,.19,.18),C(.20,.19,.18));
+    /* a ponte de pedra onde a trilha cruza o rio */
+    {const t=338,l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l),y=alt(x,z)+.4;casa(t,l,4.2,18,2.2,.3,Math.atan2(VL.DZ,VL.DX),C(.24,.23,.21),C(.24,.23,.21));}
+    const m=new THREE.Mesh(g.build(false),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='vale';return m;};
 }

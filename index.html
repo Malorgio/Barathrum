@@ -65330,6 +65330,8 @@ const V8={
   const {ss,clamp,fbm}=V8,hyp=Math.hypot;
   /* [x, z, altura, raio do lado manso, raio do lado íngreme, rumo da parede (rad, 0 = +x), forma] */
   const W=0,E=Math.PI,SE=-Math.PI*.25,SO=-Math.PI*.75;
+  /* nomes aprovados (21/12): o chifre a noroeste de Salmoura é o Espeto do Sal (−830, 1470);
+     o mais alto do leste é o Ombro do Rio Frio (820, 1480) */
   const M=V8.macicosSul=[
     [-1000,820,566,627,280,W,1.25],[-1190,1070,435,515,336,W,1.3],[-830,1470,486,314,190,W,1.6],[-1260,1620,384,582,403,W,1.2],[-1060,1960,312,493,291,SE,1.2],
     [560,600,268,717,526,E,1.0],[740,1010,312,650,470,E,1.05],[820,1480,508,448,269,E,1.35],[1000,1720,435,493,358,E,1.3],[610,2060,319,448,291,SO,1.2]];
@@ -65341,6 +65343,82 @@ const V8={
     /* nervuras e ravinas descendo, mais fundas no alto */
     const rv=1-Math.abs(fbm(x*.0065+7,z*.0065+3,4)*2-1);h*=.82+.30*rv*ss(.15,.7,mx/560);
     return Math.max(0,h);};
+}
+/* ---------- o vale do Rio Frio (vale de referência, fase 3) ----------
+   Da borda norte da vila, que fica num terraço acima dele, sobe um vale glacial em U, no rumo 8°, até o pé da Viúva.
+   Fundo de pasto largo e quase plano, o Rio Frio em curvas, paredes que sobem com mata
+   e acabam em rocha; no fim, o degrau do Circo do Sino com a cachoeira. */
+{
+  const {ss,clamp,mix,fbm}=V8;
+  const DX=Math.sin(8*Math.PI/180),DZ=-Math.cos(8*Math.PI/180);
+  const rioLat=t=>24*Math.sin(t*.0105+.6)+9*Math.sin(t*.029+2.1);
+  const larg=t=>58+(t-196)*.11,piso=t=>-22*ss(196,250,t)+(t-196)*.055+125*ss(650,790,t);/* a vila fica num terraço, uns 25 m acima do fundo */
+  const altP=t=>mix(85,225,ss(250,640,t));
+  V8.vale={DX,DZ,rioLat,larg,piso,
+    /* x,z do mundo -> posição no vale */
+    em:(x,z)=>{const t=x*DX+z*DZ,l=x*(-DZ)+z*DX;return[t,l];},
+    ponto:(t,l)=>[t*DX-l*DZ,t*DZ+l*DX]};
+  const _d=V8.dentes;
+  V8.dentes=(x,z)=>{const D=_d(x,z),t=x*DX+z*DZ,l=x*(-DZ)+z*DX,fw=larg(t),la=Math.abs(l-rioLat(t)*.35),hf=piso(t);
+    const k=ss(fw+430,fw+300,la)*ss(150,215,t)*(1-ss(790,870,t));D.verde=0;D.mata=0;if(k<=0)return D;
+    /* parede: sobe em U, com nervura e ravina */
+    const u=ss(fw-6,fw+380,la),rv=1-Math.abs(fbm(t*.016+5,la*.01+(l>0?3:9),3)*2-1),hw=hf+altP(t)*Math.pow(u,1.35)*(.82+.32*rv);
+    const hv=mix(hf+.04*la,Math.max(D.h,hw),ss(fw-12,fw+40,la));D.h=mix(D.h,hv,k);
+    /* cor: pasto no fundo, mata nas paredes até ~150 m acima do fundo, depois rocha */
+    const acima=D.h-hf;D.verde=k*ss(fw+30,fw-10,la);D.mata=k*ss(fw-5,fw+60,la)*ss(175,110,acima+30*(fbm(x*.02,z*.02,3)-.5));
+    /* o degrau do Circo do Sino é rocha nua, molhada pela cachoeira */
+    const deg=ss(655,700,t);D.verde*=1-deg;D.mata*=1-deg;
+    D.neve*=1-k*ss(140,60,acima);return D;};
+}
+/* ---------- o que mora no vale: Rio Frio, cachoeira, ponte, aldeia, campos ----------
+   Tudo isso só é visto de longe (a vila não deixa sair para o norte), então vai na mesma
+   malha e no mesmo material da serra: mesma névoa aérea, nenhum custo de sombra. */
+{
+  const {ss,mix,fbm,hash2}=V8,VL=V8.vale;
+  /* a altura que o anel da serra desenha num ponto (mesma conta de 20-territorio.js) */
+  const alt=(x,z)=>{const r=Math.hypot(x,z),q=Math.pow(Math.max(0,Math.min(1,(r-196)/854)),1/1.35);return V8.dentes(x,z).h+6*(1-q);};
+  V8.valeAlt=alt;
+  /* campos: parcelas com tons de pasto e de feno, divididas por sebe */
+  const _d=V8.dentes;
+  V8.dentes=(x,z)=>{const D=_d(x,z);if(D.verde>0){const [t,l]=VL.em(x,z),a=Math.floor(t/36),b=Math.floor((l+500)/28),hs=hash2?hash2(a,b):((Math.sin(a*12.9+b*78.2)*43758.5)%1+1)%1;
+      const se=Math.min(Math.abs(t/36-a-.5),Math.abs((l+500)/28-b-.5));D.campo=hs*ss(.40,.47,se)*ss(260,330,t)*(1-ss(560,620,t));D.sebe=ss(.44,.5,se)*ss(260,330,t)*(1-ss(560,620,t));}return D;};
+  V8.valeMalhas=()=>{const g=new V8Geo(),C=(r,gg,b)=>[r,gg,b];
+    const vtx=(x,y,z,nx,ny,nz,c)=>g.v(x,y,z,nx,ny,nz,0,0,c);
+    const fita=(pts,larg,cor,dy=0)=>{let p0=-1;for(let i=0;i<pts.length;i++){const[x,y,z]=pts[i],[x2,,z2]=pts[Math.min(pts.length-1,i+1)],[x1,,z1]=pts[Math.max(0,i-1)];let dx=x2-x1,dz=z2-z1;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const w=typeof larg==='function'?larg(i/(pts.length-1)):larg;
+        const a=vtx(x-dz*w,y+dy,z+dx*w,0,1,0,cor(i/(pts.length-1),0)),b=vtx(x+dz*w,y+dy,z-dx*w,0,1,0,cor(i/(pts.length-1),1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
+    /* o rio: nasce no pé da cachoeira, desce em curvas e some atrás do terraço da vila */
+    const rio=[];for(let t=640;t>=228;t-=4){const l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l);rio.push([x,alt(x,z)+.55,z,t]);}
+    fita(rio,u=>mix(2.6,5.2,u),(u,s)=>{const k=.85+.3*fbm(u*40,s,2);return C(.30*k,.36*k,.38*k);/* devolve o céu: cinza-azulado, nunca preto */});
+    /* cascalho claro nas margens */
+    fita(rio,u=>mix(5,9,u),(u,s)=>C(.15,.15,.14),-.05);
+    /* a cachoeira do Circo do Sino: desce o degrau, branca no meio e cinza na borda */
+    const ca=[];for(let t=800;t>=636;t-=3){const l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l);ca.push([x,alt(x,z)+1.0,z]);}
+    fita(ca,u=>mix(3.2,7.5,u*u),(u,s)=>{const f=ss(.0,.5,u)*ss(1,.5,u),k=mix(.55,.78,f)*(.9+.2*fbm(u*60,s*3,2));return C(k*.95,k,k*1.03);});
+    /* bacia de espuma no pé */
+    {const[t,l]=[640,VL.rioLat(640)*.8],[x,z]=VL.ponto(t,l),y=alt(x,z)+.7,c0=vtx(x,y,z,0,1,0,C(.58,.6,.62));for(let i=0;i<=16;i++){const a=i/16*6.2832;vtx(x+Math.cos(a)*11,y,z+Math.sin(a)*8,0,1,0,C(.26,.30,.31));if(i)g.i.push(c0,c0+i,c0+i+1);}}
+    /* caixa com telhado de duas águas: casa, celeiro, capela */
+    const casa=(t,l,w,d,hp,ht,ry,cp,ct)=>{const[x,z]=VL.ponto(t,l),y0=alt(x,z)-1,cs=Math.cos(ry),sn=Math.sin(ry),P=(a,b,y)=>[x+a*cs-b*sn,y,z+a*sn+b*cs];
+      const face=(p,n,c)=>{const b=g.count;for(const q of p)vtx(q[0],q[1],q[2],n[0],n[1],n[2],c);g.q(b,b+1,b+2,b+3);};
+      const N=(a,b,y=0)=>[a*cs-b*sn,y,a*sn+b*cs],hw=w/2,hd=d/2,yt=y0+hp,yc=yt+ht;
+      face([P(-hw,hd,y0),P(hw,hd,y0),P(hw,hd,yt),P(-hw,hd,yt)],N(0,1),cp);face([P(hw,-hd,y0),P(-hw,-hd,y0),P(-hw,-hd,yt),P(hw,-hd,yt)],N(0,-1),cp);
+      face([P(hw,hd,y0),P(hw,-hd,y0),P(hw,-hd,yt),P(hw,hd,yt)],N(1,0),cp);face([P(-hw,-hd,y0),P(-hw,hd,y0),P(-hw,hd,yt),P(-hw,-hd,yt)],N(-1,0),cp);
+      /* empenas e as duas águas do telhado, com beiral */
+      {const b=g.count;for(const q of[P(-hw,hd,yt),P(hw,hd,yt),P(0,hd,yc)])vtx(q[0],q[1],q[2],...N(0,1),cp);g.i.push(b,b+1,b+2);}
+      {const b=g.count;for(const q of[P(hw,-hd,yt),P(-hw,-hd,yt),P(0,-hd,yc)])vtx(q[0],q[1],q[2],...N(0,-1),cp);g.i.push(b,b+1,b+2);}
+      const e=.8,k=ht/(hw+e);face([P(0,hd+e,yc),P(-hw-e,hd+e,yt-e*k),P(-hw-e,-hd-e,yt-e*k),P(0,-hd-e,yc)],N(-k,0,1),ct);
+      face([P(hw+e,hd+e,yt-e*k),P(0,hd+e,yc),P(0,-hd-e,yc),P(hw+e,-hd-e,yt-e*k)],N(k,0,1),ct);};
+    /* a aldeia na curva do rio: casas de pedra e madeira escura, telhado de lousa */
+    const AL=[[452,30,8,11,4,4.6,.2],[462,44,7,9,3.6,4,.35],[474,28,9,12,4.2,5,.1],[486,40,7,8,3.4,3.8,.5],[444,52,10,14,4.6,5.4,.25],[498,24,6,8,3.2,3.6,.0],[470,62,12,16,5,5.2,.3],[506,50,7,9,3.6,4.2,.4]];
+    for(const[t,l,w,d,hp,ht,ry]of AL){const s=.85+.3*fbm(t*.3,l*.3,2);casa(t,VL.rioLat(t)*.8+l,w,d,hp,ht,ry,C(.17*s,.15*s,.13*s),C(.075,.08,.09));}
+    /* capela com torre */
+    casa(480,VL.rioLat(480)*.8+50,7,13,5,4.6,.28,C(.22,.21,.19),C(.07,.075,.085));casa(480+7.5,VL.rioLat(487.5)*.8+50,3.6,3.6,15,5.5,.28,C(.22,.21,.19),C(.07,.075,.085));
+    /* celeiros e a cabana do pastor no pasto alto, na parede oeste */
+    casa(380,-118,9,13,4,4.5,.6,C(.14,.11,.09),C(.09,.085,.08));casa(560,98,8,11,3.6,4,-.3,C(.14,.11,.09),C(.09,.085,.08));casa(600,-190,6,8,2.8,3.4,.9,C(.15,.13,.11),C(.08,.08,.085));
+    /* ruína de torre antiga na encosta leste */
+    casa(410,205,7,7,16,.4,.15,C(.20,.19,.18),C(.20,.19,.18));
+    /* a ponte de pedra onde a trilha cruza o rio */
+    {const t=338,l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l),y=alt(x,z)+.4;casa(t,l,4.2,18,2.2,.3,Math.atan2(VL.DZ,VL.DX),C(.24,.23,.21),C(.24,.23,.21));}
+    const m=new T3.Mesh(g.build(false),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='vale';return m;};
 }
 
 /* ---------- V8.2 — TERRITÓRIO ---------- */
@@ -65732,7 +65810,10 @@ class V8Geo{
        const Dn=V8.dentes(x,z),wN=V8.ss(200,40,z);h=V8.mix(h,Dn.h,wN);ZZ.push(z);/* norte, leste e oeste: os Dentes Brancos; sul: a garganta de antes */
        const base=j===0?Math.min(groundH(Math.cos(a)*210,Math.sin(a)*210),9)-5:6*(1-q);h+=base;
        const sn=V8.ss(118,196,h+(V8.noise(x*0.03,z*0.03)-0.5)*80)*V8.mix(1,Dn.neve,wN),sh=0.60+V8.mix(rid,Dn.rid,wN)*0.55;
-       const c=[V8.mix(0.105*sh,0.62,sn),V8.mix(0.108*sh,0.66,sn),V8.mix(0.112*sh,0.72,sn)];
+       /* vale do Rio Frio: pasto no fundo, mata de conífera nas paredes (16-dentes.js) */
+       const vv=(Dn.verde||0)*wN,mt=(Dn.mata||0)*wN,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(Dn.campo||0)*wN-.35*(Dn.sebe||0)*wN);
+       const c0=[V8.mix(V8.mix(0.105*sh,0.096*sp,vv),0.042*sp,mt),V8.mix(V8.mix(0.108*sh,0.108*sp,vv),0.056*sp,mt),V8.mix(V8.mix(0.112*sh,0.056*sp,vv),0.036*sp,mt)];
+       const c=[V8.mix(c0[0],0.62,sn),V8.mix(c0[1],0.66,sn),V8.mix(c0[2],0.72,sn)];
        g.v(x,h,z,0,1,0,0,0,c);}}
    for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new T3.Vector4(1e6,1e6,1e6,1e6)};
@@ -65740,8 +65821,9 @@ class V8Geo{
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
      sh.vertexShader='varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
      sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-vDs*uAk*mix(1.9,0.75,smoothstep(0.0,190.0,vHh)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
-   const mesh=new T3.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
+   const mesh=new T3.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;
+   if(V8.valeMalhas)mesh.add(V8.valeMalhas());/* o vale do Rio Frio anda junto com a serra */}
 
   /* ---- partículas no ar: ponto macio, nunca quadrado na cara da câmera ---- */
   const dot=card(g=>{const r=g.createRadialGradient(128,128,0,128,128,120);r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(0.4,'rgba(255,255,255,.55)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,256,256);});
@@ -65998,7 +66080,7 @@ class V8Geo{
   leocadia:{x:-284,z0:2254,n:'Leocádia Conta-Certa',a:'a Credora',c:'a mulher do caderno de capa molhada',i:49,f:1,m:'sobrado do ramo leste',o:'empresta, anota, espera',r:{belmiro:'é dona dele, na prática',cobrador:'trocaram cartas, uma vez',perpetua:'perdoou a dívida dela e nunca disse por quê'},j:'Escreve enquanto você fala. Escreve mais do que você falou.',h:'Chegou com um caderno em branco. Em doze anos, a cidade inteira coube nele.',v:{fem:1,dress:1,c1:0x2a2430,hairLen:.1,old:.4,shawl:1,scarf:0},
    t:'Nome completo. É só para o caso de você voltar devendo.',d:['Dívida boa é a que ninguém paga. Essa segura a pessoa.','Compro o que pesa pouco e conta muito.','Não cobro juro de viúva. Cobro do barco.'],u:'De noite eu leio o caderno. Dorme-se bem, sabendo.',w:'Papel não gosta de chuva. Fala depressa.',g:[17,'Há uma folha do caderno que não é minha letra. Lista de nomes, um por ano. O próximo já está escrito, mas a tinta não seca.',null],k:['Perdoei a Perpétua porque o nome da filha dela estava na folha, antes do acidente. Eu li e não avisei.','Arranquei a folha. Dei ao lago. De manhã estava seca, em cima da mesa.'],s:'loja:leocadia'},
   onofre:{x:-291.5,z0:2324.5,n:'Onofre Pavio',a:'o Faroleiro',c:'o velho de sobrancelha queimada',i:70,m:'o farol',o:'acende e apaga o farol',r:{otavio:'acena com a luz quando ele volta',ifigenia:'só ela acerta o pavio do farol'},j:'Conta nove entre uma frase e outra, e nem percebe.',h:'Acende há quarenta anos. Uma noite não acendeu. Voltaram todos, menos os que eram esperados.',v:{fem:0,dress:0,old:1,c1:0x4a4238,beard:.2,cloak:1,hat:'la',gaunt:.9},
-   t:'A luz não é para quem chega. É para quem foi.',d:['Três acesos, um apagado, um aceso curto. É um nome, se você souber ler.','Azeite de peixe. Fede, mas não mente.','Daqui de cima se vê a capela. Ela também vê.'],u:'De noite eu não converso. Conto.',w:'Com névoa eu acendo mais cedo. Eles andam mais cedo também.',g:[14,'O nome que o farol escreve é de minha mulher. Faz trinta e um anos que ela responde. Do outro lado do lago não há farol nenhum.',null],k:['Uma noite respondi errado, de propósito. A luz de lá ficou apagada uma semana. Chorei como menino.','Ontem ela escreveu o seu nome. O seu. Achei que devia saber.'],s:'boato'},
+   t:'A luz não é para quem chega. É para quem foi.',d:['Quem volta de noite mira o Ombro do Rio Frio. Ele fica escuro contra as estrelas, e o farol fica embaixo dele.','Três acesos, um apagado, um aceso curto. É um nome, se você souber ler.','Azeite de peixe. Fede, mas não mente.','Daqui de cima se vê a capela. Ela também vê.'],u:'De noite eu não converso. Conto.',w:'Com névoa eu acendo mais cedo. Eles andam mais cedo também.',g:[14,'O nome que o farol escreve é de minha mulher. Faz trinta e um anos que ela responde. Do outro lado do lago não há farol nenhum.',null],k:['Uma noite respondi errado, de propósito. A luz de lá ficou apagada uma semana. Chorei como menino.','Ontem ela escreveu o seu nome. O seu. Achei que devia saber.'],s:'boato'},
   rosalva:{x:-316,z0:2228,n:'Rosalva da Rede',a:'a Redeira',c:'a mulher de dedos cortados de linha',i:34,f:1,m:'primeira casa do ramo de baixo',o:'faz e remenda rede',r:{zeferino:'marido, quando ele está em terra',perpetua:'aprendeu o nó com ela',severo:'irmão mais velho'},j:'Amarra qualquer coisa que fique parada na mesa.',h:'A rede dela não rebenta. Uma vez trouxe uma que ninguém tinha lançado.',v:{fem:1,dress:1,c1:0x3c4a4a,apron:1,hairLen:.16,rolled:1,scarf:1},
    t:'Segura esta ponta. Assim. Agora pode falar.',d:['Nó bom aperta quando puxam. Gente também.','O Zeferino voltou com a rede cheia e calado. Prefiro vazia e contando.','Lã da sua terra seca depressa. Linho daqui nunca secou.'],u:'De noite a rede fica fora da água. Regra velha.',w:'Com chuva a linha encolhe. Ninguém pesca, todo mundo remenda.',g:[12,'Achei cabelo na rede. Trançado. Era a trança que eu mesma faço, e minha menina nunca nasceu.',null],k:['Desfiz a trança, fio por fio. Doeu em mim, na cabeça.','Agora faço as redes com um buraco no meio. Do tamanho de uma pessoa. Para quem quiser sair.'],s:'remendo'},
   zeferino:{x:-292,z0:2276,n:'Zeferino Linha-Funda',a:'o Pescador',c:'o homem sentado na beira do píer',i:37,m:'primeira casa do ramo de baixo',o:'pescador de fundo',r:{rosalva:'mulher dele; não conta a ela o que vê',dinis:'primo de longe, do lado da vila',otavio:'pescou com ele até o ano passado'},j:'Responde olhando para a linha.',h:'Pesca onde ninguém pesca: em cima da capela. O peixe de lá vem com cera.',v:{fem:0,dress:0,c1:0x35404a,beard:.06,hat:'palha',girth:.95},
@@ -66006,7 +66088,7 @@ class V8Geo{
   severo:{x:-306,z0:2243.5,n:'Severo Fumaça',a:'o Defumador',c:'o homem que cheira a lenha molhada',i:45,m:'casa de fumo do ramo de baixo',o:'defuma peixe',r:{rosalva:'irmã',benedita:'compra sal dela e discute o grão',bento:'trocou peixe por pão, antes de a estrada sumir'},j:'Cheira a moeda antes de guardar.',h:'O fumeiro dele não apaga desde o avô. Nem no ano em que não houve peixe.',v:{fem:0,dress:0,c1:0x4a3226,apron:1,rolled:1,beard:.1,belly:.4},
    t:'Prova. Se gostar, custa. Se não gostar, custou.',d:['Peixe fresco dura um dia. Peixe meu dura uma estrada.','Traz lenha de cima que eu pago bem. Aqui até tábua velha é de alguém.','Tem um padeiro na vila, o Bento? Ainda assa um a mais?'],u:'Fumeiro não dorme. Eu cochilo em pé.',w:'Fumaça baixa é chuva de três dias.',g:[12,'No ano sem peixe o fumeiro ficou cheio. Pendurei. Ninguém perguntou o que era, e todos comeram.',null],k:['Faz vinte anos que não como carne do meu próprio gancho.','Apaguei o fogo ontem. Uma hora. O mundo não acabou. Acendi de novo, com lenha sua.'],s:'loja:severo'},
   benedita:{x:-305,z0:2254,n:'Benedita Sal-Grosso',a:'a Salineira',c:'a mulher de mãos brancas',i:52,f:1,m:'casa do sal',o:'raspa e vende sal',r:{severo:'vende a ele e discute o grão',quiteria:'manda sal benzido para ela, quando há quem leve',domitila:'prima'},j:'Faz um risco de sal entre ela e quem não conhece.',h:'Raspa o sal das tábuas da capela. É o único que não derrete na névoa.',v:{fem:1,dress:1,c1:0x6a6258,old:.5,apron:1,hood:1,shawl:0,hairLen:.08},
-   t:'Passa por cima do risco, não por dentro. Isso. Então é gente.',d:['Sal de lago não existe, dizem. Então o que é isto?','A benzedeira de vocês ainda está viva? Então o sal serve.','Um punhado na soleira. Dois, se já bateram.'],u:'Meu risco está feito. Fala de lá.',w:'Umidade come o risco. Refaço de hora em hora.',g:[13,'O sal vem das paredes da capela, por dentro. Não é do lago. É de choro. Choro demais, muito tempo.',null],k:['Esta semana a parede não deu sal. Pela primeira vez. Fiquei feliz e depois fiquei com medo.','Voltou a dar. Pouco, e doce. Não sei o que é pior.'],s:'loja:benedita'},
+   t:'Passa por cima do risco, não por dentro. Isso. Então é gente.',d:['O sal da gente seca com o vento que desce do Espeto do Sal. Quando o Espeto some na nuvem, o sal fica mole.','Sal de lago não existe, dizem. Então o que é isto?','A benzedeira de vocês ainda está viva? Então o sal serve.','Um punhado na soleira. Dois, se já bateram.'],u:'Meu risco está feito. Fala de lá.',w:'Umidade come o risco. Refaço de hora em hora.',g:[13,'O sal vem das paredes da capela, por dentro. Não é do lago. É de choro. Choro demais, muito tempo.',null],k:['Esta semana a parede não deu sal. Pela primeira vez. Fiquei feliz e depois fiquei com medo.','Voltou a dar. Pouco, e doce. Não sei o que é pior.'],s:'loja:benedita'},
   celestino:{x:-322,z0:2246,n:'Celestino Torto',a:'o Carpinteiro',c:'o homem de ombro caído',i:41,m:'casa torta do ramo oeste',o:'remenda casco, estaca e cabo',r:{belmiro:'trabalha para ele e cobra dobrado',simao:'aprenderam o ofício juntos, na vila',ifigenia:'irmã dele por parte de mãe'},j:'Bate em toda tábua antes de pisar.',h:'Fez a própria casa no prumo. A cidade é que entortou em volta.',v:{fem:0,dress:0,c1:0x55482f,rolled:1,apron:1,beard:.04,girth:1.05},
    t:'Essa tábua não. A outra. Pronto, pode vir.',d:['Estaca boa dura vinte anos. Aqui dura até esquecerem dela.','Ferro! Um punhado de prego vale um peixe do tamanho do meu braço.','O Simão ainda mede com a mão? Por isso fica torto.'],u:'De noite as estacas cantam. Uma desafina. Amanhã eu acho.',w:'Madeira molhada promete tudo e não segura nada.',g:[11,'Troquei uma estaca debaixo da praça. A velha tinha degraus. Degraus, do lado de baixo.',null],k:['Desci. Sete degraus. No oitavo havia outro martelo batendo, no mesmo compasso que o meu.','Preguei por cima. Com os seus pregos, se quer saber. Bateram uma vez, de agradecimento.'],s:'reparo'},
   ifigenia:{x:-349,z0:2249,n:'Ifigênia das Velas',a:'a Veleira',c:'a mulher com cera nas mangas',i:29,f:1,m:'casa das velas, ramo oeste',o:'faz vela de sebo e pavio de farol',r:{celestino:'irmão',onofre:'faz o pavio dele e ganha histórias',dalia:'mandou velas a ela, por um barqueiro'},j:'Apaga a vela com os dedos quando mente.',h:'Faz uma vela por acidente. Acende as do ano e deixa uma sem nome.',v:{fem:1,dress:1,c1:0x5a4a30,hairLen:.22,apron:1,scarf:0},
