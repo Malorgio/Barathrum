@@ -45,7 +45,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Ferrugal: o "pé a 41 cm" no m1050 era leitura falsa: o raio pegava a malha do vale, que ali é descartada no shader; o pé fica a 2–3 cm da estrada
 - [x] Sete Selos: estrada e chão (Garganta, Passo do Selo, Vale do Pasto)
 - [x] Sete Selos: a cidade murada (portão que fecha, praça, arcadas, Casa dos Selos, torres, câmbio)
-- [ ] Sete Selos: gente, porão dos contratos e chefe
+- [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
+- [ ] Sete Selos: porão dos contratos e o Sétimo Selo
 - [ ] Derradeira: estrada, chão, cidade, gente
 - [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
 

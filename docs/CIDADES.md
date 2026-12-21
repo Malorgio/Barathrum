@@ -10,7 +10,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
 | Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
-| Sete Selos, nordeste, 3,0 km | pronta | Garganta, Passo do Selo, Vale do Pasto e a cidade murada; faltam gente, porão e chefe |
+| Sete Selos, nordeste, 3,0 km | pronta | Garganta, Passo do Selo, Vale do Pasto, a cidade murada e a gente; faltam porão e chefe |
 | Derradeira, oeste, 4 km | falta | idem |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
 
@@ -254,3 +254,27 @@ Testes no app copiado:
 - O piso da praça fica na mesma altura do pé.
 
 FPS medido na mesma sessão, com o Mac mais ocupado que nas medições de antes: Sete Selos 30 a 34 (portão, rua, praça, arcada) e Ferrugal 31 a 37. Esconder a cidade inteira não muda o número: o peso é a vila e a mata vistas de longe.
+
+### A gente (fase 3, `88k-selos-gente.js`)
+
+Dez moradores, no mesmo formato do elenco da vila.
+
+| Morador | Papel e lugar |
+|---|---|
+| Eufêmia | a Primeira Cadeira, na Casa dos Selos |
+| Vasco | o Capitão da Guarda, no portão |
+| Bartolomeu | o Sineiro, na Torre do Sino |
+| Honório | o Guardião do Cofre, na Torre do Cofre |
+| Genoveva | a Cambista, dentro do câmbio |
+| Rufino | o Tecelão, numa banca da praça |
+| Clarisse | a Vidreira, numa banca da praça |
+| Anselmo | o Segurador, na arcada |
+| Tobias | o Devedor, varre a canaleta |
+| Íris | a Mensageira, a menina dos bilhetes |
+
+- O caminho é uma grade de 0,8 m sobre a cidade, com o portão aberto e um pedaço do lado de fora.
+- Quem fica a mais de 140 m dorme parado.
+- À noite, o capitão monta guarda do lado de fora do portão e o Tobias dorme no banco dos devedores. Os dois estão em modo de trabalho, que o toque de recolher (77) deixa passar.
+- Os segredos de cada um levam ao porão: a cadeira reservada, a cera quente, os nomes que aparecem sozinhos no livro, o relógio que conta para trás e o contrato com o espaço da assinatura em branco.
+
+Teste no app copiado: às 9h36 os dez estão nos postos. Às 23h12 oito estão em casa e os dois da noite estão do lado de fora.
