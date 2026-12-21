@@ -106,3 +106,9 @@ Textura da madeira (`madeira_diff`, `madeira_nor`): recorte do banco do pacote S
 - Ícone do jogo (`assets/icone/original.webp`): imagem gerada por IA e fornecida por quem dirige o projeto. A ferramenta usada não foi informada; os termos de uso dela valem para o ícone.
 
 Pedra dos megalitos (`megalito_diff`): feita a partir de `tx_rm_grayrock_01`, do pacote Vivid Morrowind Repaint, pintado por Max Shawabkeh. O autor libera para qualquer uso as texturas sem origem externa na tabela do pacote; esta é uma delas. Reduzida e clareada. Não usamos deste pacote as texturas marcadas "Unknown" nem a "Bethesda Original".
+
+## Animações das pessoas
+
+Clipes da [Universal Animation Library](https://quaternius.com), de Quaternius, licença CC0. Vieram no arquivo `arp-body_retargeted.blend` que Felipe mandou, já passados para um rig Auto-Rig Pro; os nomes das 127 ações batem com os da biblioteca. As ferramentas de `ferramentas/anima/` leem o .blend sem Blender, avaliam os controles quadro a quadro e guardam só as posições das juntas em `src/v8/89q-anima-dados.js`. Usamos 13 clipes: os de ficar parado, sentar no chão, agachar, ajoelhar, beber, mexer em algo e apanhar do chão.
+
+Não usamos a malha nem as texturas desse .blend: o corpo veste texturas de Morrowind (Bethesda). Os mods de Morrowind que vieram junto (Animation Overhaul, Sturdy Steed, DN 1st Person, Just Face It, Robert's Bodies) não dão permissão de reuso ou derivam de material da Bethesda; serviram só de referência.
