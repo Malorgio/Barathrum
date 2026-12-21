@@ -95,3 +95,21 @@ A HUD que fica é a do Felipe (`89i-interface-souls.js`). Da outra sessão entra
 - **Outras teclas:** R usa, F alterna primeira pessoa, Tab ficha, J diário.
 
 A legenda da HUD lê as teclas configuradas (`V8.tecla`), então muda se o jogador trocar a tecla. As teclas 1-4 do cinto continuam.
+
+## HUD única, limpa (em prévia: previas/73 a 75)
+
+Substitui a HUD souls anterior e a antiga `#v8hud`, que se sobrepunham ("molhado" saía duas vezes, um deles por cima do losango do cinto; as letras das teclas montavam nas bordas; os ícones eram emoji). Arquivo: `src/v8/89j-hud.js`.
+
+Cada informação fica num lugar só:
+
+| Lugar | O quê |
+|---|---|
+| Topo esquerdo | Vida, fôlego e tocha (só acesa). As barras crescem com o corpo, deixam rastro do golpe e se recolhem fora de luta, com tudo cheio. Embaixo, os estados em pictograma desenhado a traço; a palavra só aparece quando o estado é novo. |
+| Topo centro | Bússola fina (N, NE, L, SE, S, SO, O, NO) com o losango do objetivo e a distância em metros. O tempo ("névoa densa, inverno") só aparece quando muda. |
+| Topo direito | Objetivo: acende quando muda e esmaece depois. |
+| Baixo esquerdo | Cruz das mãos com ícones reais dos itens, recortados no losango: munição ou tocha em cima, escudo à esquerda, arma à direita, cinto embaixo. A tecla fica do lado de fora de cada losango. Ao lado, o item do cinto com a quantidade; o nome da arma aparece ao trocar e some. |
+| Baixo direito | Almas e cobres. |
+| Centro baixo | Aviso de interação, com a tecla em destaque. |
+| Acima da borda | Barra do chefe, com o nome. |
+
+Some com a morte, os diálogos e as telas cheias.
