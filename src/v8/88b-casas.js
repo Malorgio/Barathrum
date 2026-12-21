@@ -3,7 +3,7 @@
    o chão, enxaimel, cal ou tábua, palha ou tabuinha. Cada ofício muda a casa e
    o que fica encostado nela. Tudo fundido por setor; nenhuma casa é cópia. */
 {
-  const {ss,clamp,mix}=V8,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),{peca,eixo,M4,madF,ferF,palF,calF,relevo}=V8.oficina;let YF=null;const h_=(x,z)=>YF===null?groundH(x,z):YF;/* sobre estacas o chão é o tabuado */
+  const {ss,clamp,mix}=V8,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),{peca,eixo,M4,madF,ferF,palF,calF,relevo}=V8.oficina;let YF=null;const h_=(x,z)=>YF===null?groundH(x,z):(V8.salmoura.piso(x,z)??YF)-.025;/* sobre estacas o chão é o topo da tábua desenhada (pisoH − 2,5 cm, 88c-salmoura.js:13), não o nível da casa */
   const SET=new Map(),em=(x,z,m)=>{const k=Math.floor((x+40)/80)+'_'+Math.floor((z+40)/80);let s=SET.get(k);if(!s)SET.set(k,s=new Map());let l=s.get(m);if(!l)s.set(m,l=[]);return l;};
   const calM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,bumpMap:relevo,bumpScale:1.8,vertexColors:true});calM.userData.v8a=true;
   const pedM=V8.rockM,panM=new THREE.MeshStandardMaterial({color:0xffffff,map:texCloth,bumpMap:texCloth,bumpScale:.4,roughness:1,vertexColors:true,side:THREE.DoubleSide}),terM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true});
@@ -19,7 +19,7 @@
   CASAS.concat(V8.salmoura.casas).forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
     const[of,PIS,BASE,TETO]=c0.id?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
-    const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}c0.FL=FL;
+    const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}if(YF!==null)FL=YF; /* em Salmoura a casa segue no nível dela (c.y); só o que fica fora pisa a tábua */c0.FL=FL;
     const H=of==='celeiro'?3.5:of==='taverna'?2.7:Math.min(3.1,c0.id?c0.h:c0.h-.6),AV=PIS>1?.34:0,H2=PIS>1?H+.16+(of==='guarita'?2.1:2.25):H,DT=D+AV*2,WT=W+(of==='sobrado'||of==='taverna'?.3:0);
     const L=new Map(),a=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;},chao=(x,z)=>h_(...mundo(x,z))-FL;
     const pau=(p,q,w,h,t=1,o={})=>a(madF).push([peca(p.distanceTo(q),w,h,{n:1,e:.012,q:Math.min(w,h)<.125||undefined,...o}),eixo(p,q,o.lado||(Math.abs(q.y-p.y)>p.distanceTo(q)*.8?V(1,0,0):V(0,1,0))),t*r_(.72,1)]);

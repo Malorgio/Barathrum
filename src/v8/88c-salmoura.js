@@ -7,7 +7,7 @@
   const pau=(a,b,w,h,t=1,o={})=>{const q=[peca(a.distanceTo(b),w,h,{n:1,q:1,e:.02,...o}),eixo(a,b,o.lado||(Math.abs(b.y-a.y)>a.distanceTo(b)*.7?V(1,0,0):V(0,1,0))),t*r_(.72,1)];em(a.x,a.z,madF).push(q);if(Math.max(w,h)>.16)SOM.push(q);return q;};
   const fer=(g,m,t=1)=>em(m.elements[12],m.elements[14],ferF).push([g,m,t]);
   /* ================= TABUADO ================= */
-  const estaca=(x,z,y,sobe=0)=>{const g=groundH(x,z);if(y-g<.35&&!sobe)return;const tx=r_(-.10,.10),tz=r_(-.10,.10);pau(V(x+tx,Math.max(g-.5,-15),z+tz),V(x,y+sobe,z),r_(.19,.27),r_(.19,.27),.62);};
+  const estaca=(x,z,y,sobe=0)=>{const g=groundH(x,z);if(y-g<.35&&!sobe)return;const tx=r_(-.10,.10),tz=r_(-.10,.10);pau(V(x+tx,g-.4,z+tz),V(x,y+sobe,z),r_(.19,.27),r_(.19,.27),.62);};
   S.lampadas=[];let lado=1;
   for(const t of S.tab){const P=(a,b,dy=0)=>V(t.x+t.s*a+t.c*b,mix(t.y0,t.y1,clamp(a/t.l+.5,0,1))+dy,t.z+t.c*a-t.s*b),cas=t.nome==='casa',pr=t.w>8,nb=pr?4:1,u=V(t.s,(t.y1-t.y0)/t.l,t.c).normalize();
     for(let a=-t.l/2+.1;a<t.l/2;){const w=r_(.22,.31),vao=!pr&&!cas&&R()<.018;if(!vao)for(let k=0;k<nb;k++){const b0=-t.w/2+t.w*k/nb,b1=-t.w/2+t.w*(k+1)/nb,f0=k?0:r_(-.16,.10),f1=k<nb-1?-.02:r_(-.10,.16);const dy=-.028+r_(-.014,.014)-(cas?.012:0);pau(P(a,b0+f0,dy+r_(-.01,.01)),P(a,b1+f1,dy),w-.02,.055,r_(.7,1.05),{lado:u,e:.006});}a+=w;}
@@ -34,8 +34,13 @@
     const M=M4(x,y,z,0,ry,rol+vira),l=em(x,z,madF);l.push([g,M,1]);SOM.push([g,M,1]);const p=(a,b,w,h)=>{const q=[peca(a.distanceTo(b),w,h,{n:1,q:1,e:.01}),eixo(a,b,V(0,1,0)),r_(.6,.95)];q[1].premultiply(M);l.push(q);};
     for(const s of[-.30,.06,.36])p(V(-W*.93,H*.42,s*L),V(W*.93,H*.42,s*L),.04,.24);
     for(const f of[-1,1])for(let i=0;i<ns;i++){const c=k=>{const s=k/ns*2-1;return V(f*(W*Math.pow(1-Math.pow(Math.abs(s),2.4),.62)+.02),H*(.55+.5*s**4+.16*s*s),s*L/2);};p(c(i),c(i+1).add(V(0,0,.01)),.09,.07);}
-    if(!vira)for(const f of[-1,1])p(V(f*W*.35,H*.55,-L*.34),V(f*W*.5,H*.62,L*.30),.05,.05);return M;};
-  for(const[x,z,ry,L,rol]of[[-4.6,2212,.1,4.4,.05],[5.2,2230,-.2,5,-.04],[-27,2234,1.4,4.6,.03],[-47,2240,1.8,5.2,.05],[24,2243,1.5,4.4,-.05],[55,2240,1.2,5.4,.04],[11.5,2270,.2,6.4,.03],[1.8,2284,-.15,5,-.05],[12,2302,.1,7.2,.04],[68,2262,.6,4.6,.06],[-63,2234,.4,4.2,-.06],[9.5,2213.5,.5,4.2,.04]])casco(OX+x,z,ry,L,AG+.10+L*.028,rol);
+    if(!vira)for(const f of[-1,1])p(V(f*W*.35,H*.55,-L*.34),V(f*W*.5,H*.62,L*.30),.05,.05);
+    /* paneiro: o casco flutua com calado de ~4% do comprimento, então a água passa do fundo de dentro;
+       tábuas de fundo 3,5 cm acima da linha d'água cobrem o porão. Meia largura tirada do perfil do casco nessa altura */
+    if(!vira){const yA=AG-y+.035;for(let s=-.74;s<=.741;s+=.11){const w=W*Math.pow(1-Math.pow(Math.abs(s),2.4),.62)*.94,kk=H*(.55+.5*s**4+.16*s*s),qq=H*.62*Math.abs(s)**3,b0=qq-H*.45+.05;
+      if(yA<=b0)continue;const u=Math.min(1,(yA-b0)/Math.max(.01,kk-b0)),c=Math.pow(1-u,1.25),hw=w*Math.sqrt(Math.max(0,1-c*c))*.9;if(hw<.08)continue;p(V(-hw,yA,s*L/2),V(hw,yA,s*L/2),.03,.1);}}
+    return M;};
+  for(const[x,z,ry,L,rol]of[[-4.6,2212,.1,4.4,.05],[5.2,2230,-.2,5,-.04],[-27,2234,1.4,4.6,.03],[-47,2240,1.8,5.2,.05],[24,2243,1.5,4.4,-.05],[55,2240,1.2,5.4,.04],[11.5,2270,.2,6.4,.03],[1.8,2284,-.15,5,-.05],[12,2302,.1,7.2,.04],[68,2262,.6,4.6,.06],[-63,2234,.4,4.2,-.06],[9.5,2213.5,.5,4.2,.04]])casco(OX+x,z,ry,L,AG+L*.0185,rol);
   casco(OX+16,2199.5,1.2,5.2,groundH(OX+16,2199.5)+.75,0,Math.PI*.94);casco(OX-14,2203,-.5,4.4,groundH(OX-14,2203)+.62,0,Math.PI*1.07);S.circ.push([OX+16,2199.5,1.1],[OX-14,2203,1]);
   /* ================= REDE E PEIXE ================= */
   const redeM=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.strokeStyle='#fff';g.lineWidth=2.6;for(let i=-8;i<=16;i++){g.beginPath();g.moveTo(i*16,0);g.lineTo(i*16+128,128);g.moveTo(i*16,128);g.lineTo(i*16+128,0);g.stroke();}const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return new THREE.MeshStandardMaterial({color:0x8a7a5c,map:t,alphaTest:.32,side:THREE.DoubleSide,roughness:1,vertexColors:true});})();
@@ -82,7 +87,7 @@
    for(const s of[-1,1])for(let k=0;k<11;k++){const t=(k+.5)/11;for(let j=0;j<3;j++){const z0=-D/2+j*D/3-.1,z1=z0+D/3+.1;if(R()<(s>0?.42:.16))continue;p(V(s*(W/2+.3)*(1-t),H+.06+3.3*t,z0),V(s*(W/2+.3)*(1-t),H+.06+3.3*t,z1),.36,.05,V(s*.7,-.7,0));}}
    /* torre com o sino que a maré toca */const T=2.1,tz=D/2-1.2;for(const a of[-1,1])for(const b of[-1,1])p(V(a*T/2,H+1.4,tz+b*T/2),V(a*T/2*.92,H+6.6,tz+b*T/2*.92),.24,.24);for(const y of[4.4,6.5])for(const a of[-1,1]){p(V(-T/2,H+y,tz+a*T/2),V(T/2,H+y,tz+a*T/2),.16,.18);p(V(a*T/2,H+y,tz-T/2),V(a*T/2,H+y,tz+T/2),.16,.18);}
    for(const e of[[new THREE.ConeGeometry(1.95,3.4,4,1).rotateY(Math.PI/4),M4(0,H+8.2,tz).premultiply(M),.55]]){em(x,z,madF).push(e);SOM.push(e);}fer(new THREE.LatheGeometry([[.001,.8],[.16,.76],[.27,.5],[.36,.1],[.46,0],[.36,.05],[.001,.65]].map(q=>new THREE.Vector2(...q)),18),M4(0,H+5.3,tz).premultiply(M),1.4);p(V(0,H+9.8,tz),V(0,H+11.3,tz),.09,.09);p(V(-.45,H+10.8,tz),V(.45,H+10.8,tz),.09,.09);
-   for(let k=0;k<13;k++){let u=r_(-4.5,4.5),w=r_(-6.5,6.5);if(Math.abs(u)<W/2+.5&&Math.abs(w)<D/2+.5)u=Math.sign(u||1)*(W/2+.5+Math.abs(u)*.2);const a=V(u,0,w).applyMatrix4(M);pau(V(a.x,-9,a.z),V(a.x+r_(-.3,.3),AG+r_(.3,1.1),a.z+r_(-.3,.3)),.10,.10,.5);}
+   for(let k=0;k<13;k++){let u=r_(-4.5,4.5),w=r_(-6.5,6.5);if(Math.abs(u)<W/2+.5&&Math.abs(w)<D/2+.5)u=Math.sign(u||1)*(W/2+.5+Math.abs(u)*.2);const a=V(u,0,w).applyMatrix4(M);pau(V(a.x,groundH(a.x,a.z)-.4,a.z),V(a.x+r_(-.3,.3),AG+r_(.3,1.1),a.z+r_(-.3,.3)),.10,.10,.5);}
    {const cs=Math.cos(ry),sn=Math.sin(ry),B=(u,v,w,d)=>S.barra.push({x:x+u*cs+v*sn,z:z-u*sn+v*cs,ry,w,d});B(0,-D/2,W/2+.4,.42);for(const s of[-1,1]){B(s*W/2,0,.42,D/2+.4);B(s*(W/2+1.15)/2,D/2,(W/2-1.15)/2+.1,.42);}}addInteract('vila',OX-70.6,2266.6,2.2,'Ouvir a capela',()=>{V8.tocaSino&&V8.tocaSino(x,z,.5);showDialogue('A capela dos afogados','A água entra e sai pela porta, devagar, como quem respira. O sino bate sem ninguém. Lá dentro, riscados na parede, nomes. Um deles ainda pinga.');});}
   /* ================= FOGO NA PRAÇA ================= */
   {const x=OX+4.6,z=2253.4;for(let k=0;k<9;k++){const a=k/9*6.283;em(x,z,pedM).push([V8.oficina.bloco[k%5],M4(x+Math.cos(a)*.62,DY+.12,z+Math.sin(a)*.62,0,a,0,.34,.28,.3),1.1]);}em(x,z,pedM).push([new THREE.CircleGeometry(.95,14).rotateX(-Math.PI/2),M4(x,DY+.03,z),.5]);for(let k=0;k<4;k++)pau(V(x-Math.cos(k*1.6)*.42,DY+.12,z-Math.sin(k*1.6)*.42),V(x+Math.cos(k*1.6)*.36,DY+.30,z+Math.sin(k*1.6)*.36),.10,.10,.3);S.circ.push([x,z,.75]);

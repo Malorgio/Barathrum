@@ -11,8 +11,8 @@ A área da igreja da vila, (−15..15, −80..−25), ficou de fora: ela está s
 | Fase | O que é | % |
 |---|---|---|
 | 1 | Varredura do mundo inteiro, fichas, fotos de antes | **100%** |
-| 2 | Correções na vila e no mercado: F1, F2, F3 e F8 (item de coleta), com a prova de antes e depois | **100%** (aguarda aprovação) |
-| 3 | Correções no lago, na estrada, em Salmoura e na capela: F5, F7, F10 e F12 | 0% |
+| 2 | Correções na vila e no mercado: F1, F2, F3 e F8 (item de coleta), com a prova de antes e depois | **100%** |
+| 3 | Correções no lago, na estrada, em Salmoura e na capela: F5, F7, F10 e F12 | **100%** |
 | 4 | Correções nas ruínas, no castelo e na montanha, e no chão desenhado: F4, F6, F9 e F11 | 0% |
 | 5 | Corpos e bichos (F13), nova varredura do mundo inteiro com o mesmo medidor, prova final | 0% |
 
@@ -116,7 +116,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** o muro está em `game-source.html:2133`, `box(w,9,d,…,cy)`. O `box()` de `game-source.html:1095` enterra toda peça 0,3 m, então o topo do muro fica em `cy+8,7`. As ameias estão em `game-source.html:2143-2145` e nascem em `cy+9,4−0,3 = cy+9,1`.
 - **Correção:** a altura do muro vira constante (`ALT=9`) e a ameia nasce em `cy+ALT−0,3`, ou seja, no topo calculado do mesmo muro. A ameia não deve ter número próprio.
 
-### F5 · Tábuas do cais do lago sem viga: **B**
+### F5 · Tábuas do cais do lago sem viga: **B**, corrigida na fase 3
 
 - **Lugar:** cais do lago da vila, de (21; 40) a (38; 40). Fica perto do portão sul, visível de quem desce à margem.
 - **Objeto:** 21 tábuas de 1,3 × 2,3 m e os postes.
@@ -140,7 +140,7 @@ Severidade, onde o primeiro plano pesa mais:
   - `game-source.html:1095`: o `box()` lê `groundH(x,z)` só do centro, com 0,3 m de enterro fixo. Ele vale para ruína oeste (`:2945`), castelo e capela velha.
 - **Correção:** criar um `baseNoChao(w,d,x,z,ry)`. Ele lê o chão nos 4 cantos e no centro e põe a base no **mais baixo**, aumentando a altura da peça pela diferença: o lado alto se enterra e nada fica no ar. Usar esse helper no `box()`, no `add()` das ruínas e nas paredes da aldeia queimada, cada uma com o seu próprio ponto.
 
-### F7 · Barcos de Salmoura pousados em cima da água: **B**
+### F7 · Barcos de Salmoura pousados em cima da água: **B**, corrigida na fase 3
 
 - **Lugar:** água de Salmoura, entre os píeres. Exemplos em (−304,6; 2212), (−347; 2240) e (−294,8; 2230).
 - **Objeto:** cerca de 12 cascos de 4,4 a 7,2 m.
@@ -183,7 +183,7 @@ Severidade, onde o primeiro plano pesa mais:
 
   Não se troca `groundH` por `chaoVisto` na física inteira de uma vez: isso fica para a fase 4.
 
-### F10 · Lenha e móveis das varandas e casas de Salmoura enterrados na tábua: **B**
+### F10 · Lenha e móveis das varandas e casas de Salmoura enterrados na tábua: **B**, corrigida na fase 3
 
 - **Lugar:** as 7 casas de Salmoura que abrem, nas varandas e por dentro. Por exemplo, a lenha em (−318,3; 2220,3) e (−270,8; 2249,3).
 - **Objeto:** pilhas de lenha, caixotes e os pés dos postes de canto de `88b-casas`.
@@ -199,7 +199,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** `game-source.html:2936`, `setPosition(x, groundH(x,z)+0.5, z)`. É o centro de novo, como na F6.
 - **Correção:** o `baseNoChao` da F6 também serve para instâncias: base no menor dos 5 pontos e escala vertical compensando. É barato e roda uma vez só.
 
-### F12 · Estacas de Salmoura e da capela que não chegam ao fundo: **C**
+### F12 · Estacas de Salmoura e da capela que não chegam ao fundo: **C**, corrigida na fase 3
 
 - **Lugar:** sob os píeres de Salmoura e da capela dos afogados, por exemplo em (−373,4; 2278,8).
 - **Objeto:** estacas de cerca de 4 m.
@@ -255,6 +255,20 @@ Fotos com os mesmos ângulos: `previas/70-flutuantes-vila-depois.jpg` (dia, noit
 **Custo:** as contas rodam uma vez na montagem (35 leituras de `groundH` por casa e uma caixa por item pousado). Nada por quadro; os 30 FPS no M1 não mudam.
 
 **Observação da cópia de teste:** com a abertura desligada, o filtro de `89b-leve.js` zera trigo e couve na contagem (`V8.pecas` mostra 0 de 120), então as couves não aparecem nas fotos, nem no antes nem no depois. A altura delas foi medida direto nas matrizes. Vale confirmar no jogo normal na prévia.
+
+## Fase 3: o que mudou e a prova
+
+**F5 cais da lagoa** (`game-source.html`, bloco `POND`): duas longarinas de 28,6 m sob as tábuas (base delas em `wy+0,24`) e um par de postes a cada 4 m, do fundo (`groundH−0,3`) até a longarina. Onde a terra da margem já alcança a viga, o poste não nasce. Medido: 12 postes, topo em −3,10 = base da viga; viga de −3,10 a −2,90 = base das tábuas. Os tocos que atravessavam a tábua saíram.
+
+**F7 barcos** (`src/v8/88c-salmoura.js`, `casco`): o código já estava em `AG+0,10+0,028·L`, não em `AG+0,08` como dizia a ficha; o calado continuava de 3 a 6 cm. Agora `y = AG + 0,0185·L`, a quilha fica `0,04·L` abaixo d'água: 18 cm no barco de 4,4 m e 29 cm no de 7,2 m, com borda livre de 40 a 65 cm. Com o calado real, a água passaria do fundo de dentro do casco aberto; por isso cada barco ganha um paneiro (tábuas de fundo) 3,5 cm acima da linha d'água, com a largura tirada do perfil do casco naquela altura. Os cascos virados na praia não mudam. Balanço na água ficou de fora: os barcos são fundidos em lote estático, e balançar exigiria tirá-los do lote.
+
+**F10 lenha e peças de fora das casas de Salmoura** (`src/v8/88b-casas.js:6` e `:22`). **Correção da ficha:** a lenha não estava dentro da tábua, estava **8,5 cm acima** dela. A fase 1 comparou com −4,565, que é o assoalho de dentro (88e), mas a lenha fica na varanda, sobre o tabuado de fora, cujo topo desenhado é −4,73. Correção: fora da casa, o chão das peças é o topo da tábua (`S.piso − 2,5 cm`, a espessura do desenho em `88c-salmoura.js:13`); a casa em si continua no nível dela (`FL = c.y`), então paredes e o interior da 88e não mudam. Medido: base da lenha em −4,73 contra tábua em −4,731.
+
+**F12 estacas** (`88c-salmoura.js:10` e `:85`): a estaca descia até `max(chão−0,5; −15)`, e o fundo perto da capela está em −17,3; as estacas soltas da capela começavam em −9 fixo. Agora as duas descem até `groundH−0,4`.
+
+Fotos: `previas/70-flutuantes-fase3-antes.jpg` e `previas/70-flutuantes-fase3-depois.jpg`, com os ângulos de `ferramentas/flutuantes/angulos-fase3.json` (cais de dia e de noite, barco de lado, de cima e na névoa, lenha das duas casas). O quadro "cais, de lado" caiu em cima do cais e não serve de prova; o "cais do lago" mostra a viga.
+
+Custo: só montagem. O paneiro acrescenta cerca de 14 tábuas por barco, fundidas no mesmo lote dos cascos; as estacas mais longas não mudam a quantidade de triângulos.
 
 ## Registro: já resolvidos em outras branches
 
