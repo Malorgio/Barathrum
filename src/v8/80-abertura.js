@@ -184,7 +184,7 @@
     const[d,q]=V8.estrada.em(player.pos.x,player.pos.z);if(A.f==='margem'){dayCycle.hour=A.ora=Math.min(3.9,A.ora+dt*.004);if(d<9&&q>.10||hyp(player.pos.x-LAGOA.x,player.pos.z-LAGOA.z)>46){A.f='estrada';A.et=0;hud(2);objetivo();saveGame();}}
     if(A.f==='estrada'){A.ora=Math.max(A.ora,mix(3.9,6.35,ss(.08,.98,d<30?q:0)));dayCycle.hour=A.ora;const px=player.pos.x,pz=player.pos.z;
       if(uma('cor',q>.14))V8.som('coruja',px-14,pz-8,{v:.7,ref:14,legenda:'uma coruja'});if(uma('esc',q>.20)&&!player.torchOn&&player.torch>0)flashPrompt('O escuro fecha. '+V8.tecla('tocha')+' acende a tocha.');if(uma('gal',q>.34))V8.som('galho',px+9,pz-5,{v:.8,ref:8,prio:1,legenda:'um galho quebra no mato'});if(uma('gal2',q>.39))V8.som('pata',px+13,pz-9,{v:.5,ref:7,legenda:'algo se afasta'});
-      if(uma('uiv',q>.50))V8.som('uivo',px+60,pz-20,{v:.9,ref:40,max:140,prio:1,legenda:'um uivo, longe'});if(uma('vis',q>.60)){knownPlaces.add('fogueira');knownPlaces.add('lagoa');flashPrompt('Luz de vela, lá no alto. Uma vila.');V8.som('bell',0,-42,{v:1.5,ref:60,max:300,prio:3,legenda:'um sino chama'});}
+      if(uma('uiv',q>.50))V8.som('uivo',px+60,pz-20,{v:.6,ref:24,max:140,prio:1,legenda:'um uivo, longe'});if(uma('vis',q>.60)){knownPlaces.add('fogueira');knownPlaces.add('lagoa');flashPrompt('Luz de vela, lá no alto. Uma vila.');V8.som('bell',0,-42,{v:1.5,ref:60,max:300,prio:3,legenda:'um sino chama'});}
       if(inSafe0(px,pz)||q>.985&&d<6)chegou();}};
   const inSafe0=noAnel;
   /* a vila reconhece quem voltou: param, olham, ninguém explica */
