@@ -14,8 +14,8 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 1. Inventário e ficha do low poly restante | 100% (este documento) |
 | 2. Primeiro plano e rua da vila, antes e depois | 0% |
 | 3. Escala e textura por família de material | 0% |
-| 4. St. Cuthbert: massa e silhueta em preview | 80%: preview pronto, falta a aprovação |
-| 5. Catedral: pedra, janela, vitral, portal, torre | 0% |
+| 4. St. Cuthbert: massa e silhueta | 100%, aprovada com a torre de ~36 m |
+| 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 50%: alvenaria, vitral e portal em preview; faltam entalhe do portal, sino e torre de perto |
 | 6. Catedral por dentro | 0% |
 | 7. Luz, som sagrado, noite e névoa | 0% |
 | 8. Reauditoria e desempenho no M1 | 0% |
@@ -149,3 +149,39 @@ A igreja encostava em casas. Agora tem espaço livre em volta, para ficar em des
 - **Quem tinha posto dentro da igreja foi para o adro**: o padre Anselmo (degraus do portal), a benzedeira, Elias o sineiro, o Irmão Calisto e o guarda do portão norte (agora junto ao portão, em (16; −41)). Brás e a benzedeira se recolhem ao lado da torre. A porta da rotina passou para a frente do portal.
 - **Conferido** às 6h30, 12h, 17h30 e 20h: nenhum dos 55 moradores fica dentro do contorno da igreja, e nenhum fica parado perto dela.
 - **Atenção no merge:** a branch `cidades/vila-neblina` também aumentou essas três casas em 20% e mudou a do sineiro de lugar. As duas mudanças vão se encontrar em `CASAS_NOVAS` (`game-source.html`) e precisam ser juntadas à mão.
+
+## Fase 5, primeira etapa: alvenaria, vitral e portal (preview)
+
+Foto: `previas/66-st-cuthbert-alvenaria-vitral.jpg`: portal, parede da nave lateral de perto, cunhal da torre, abside ao norte, transepto, rua, estrada e duas de noite.
+
+**Alvenaria** (no shader da pedra, sem triângulo a mais):
+- Fiadas de 46 cm, pedras de 0,9 a 1,45 m em junta desencontrada, com junta de argamassa recuada e aresta da pedra chanfrada na luz.
+- Pedra de três eras por manchas: a mais velha acinzentada, a de reparo mais quente, e uma ou outra pedra trocada, mais escura.
+- Fuligem no pé da parede e escorrido de chuva abaixo dos beirais.
+- Musgo nas faces viradas ao norte e nas faces de cima, mais forte junto ao chão.
+
+**Peça nova:**
+- Cunhais de pedra lavrada mais clara nos cantos da torre, do transepto e das naves laterais, alternando comprido e curto.
+- Blocos megalíticos ao pé das paredes, onde o chão cai: a igreja plantada sobre a pedra antiga.
+
+**Janelas:**
+- Ogiva corrigida: o arco estava mal desenhado e nenhuma janela aparecia.
+- Moldura vazada, mainel e óculo no rendilhado das janelas largas.
+
+**Vitral:**
+- Losangos de chumbo e vidro claro na maioria, com azul, rubi, âmbar e verde esparsos.
+- Gasto em manchas, com um ou outro vidro quebrado.
+- Escuro e sóbrio por fora durante o dia. Aceso em âmbar de dentro entre 19h e 6h: o farol da vila.
+
+**Portal:** três arquivoltas vazadas para fora da parede, porta de madeira com seis braços de ferragem forjada.
+
+**Limpeza:** saiu uma laje da ruína antiga que ficava a 3 m da ponta do transepto e cobria as janelas. Agora nada solto fica a menos de 4 m das paredes.
+
+**Custo:** a igreja tem ~23 mil triângulos em 7 malhas (eram ~11 mil). Mesmos pontos de antes, com outras cópias do jogo abertas, então só serve como comparação: mercado 24,5 FPS, adro 18,1.
+
+**Ainda falta na fase 5:**
+- Entalhe das arquivoltas (folhagem e figuras gastas).
+- Lâmpada e ex-votos no portal, e degraus gastos.
+- Sino partido e sineira de perto.
+- Pináculos com crochê.
+- A cruz contida, revista de perto.
