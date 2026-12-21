@@ -128,3 +128,35 @@ As duas rodadas de "depois" têm o mesmo código. A primeira veio logo depois de
 
 - O adro e a nave são as cenas mais apertadas: entre 35 e 43 FPS, com quadros p99 de até 41 ms.
 - A medida foi feita na qualidade "média". No seu perfil, o preset M1 deve estar ativo.
+
+## Fase 2 aplicada: luz e filtros, medida no M1
+
+**Condições da medida.** App copiado com perfil novo, só uma cópia do jogo aberta, janela na frente, 1440 × 765 pontos. Cada cena ficou 5 s parada. O perfil novo já começa com o preset **M1**, que é o padrão do jogo; a fase 1 tinha sido medida na qualidade "média" de um perfil antigo, então as duas tabelas não se comparam número a número.
+
+| Cena | FPS | Quadro mediano | Quadro p99 |
+|---|---|---|---|
+| praça, dia | 60,1 | 16,5 ms | 20 ms |
+| praça, noite | 60,0 | 16,6 ms | 19 ms |
+| adro da catedral | 59,4 | 16,8 ms | 21 ms |
+| nave | 55,0 | 17,4 ms | 35 ms |
+| vila, leste | 60,0 | 16,7 ms | 20 ms |
+| padaria, por dentro | 60,0 | 16,6 ms | 21 ms |
+| estrada | 60,1 | 16,7 ms | 18 ms |
+| Salmoura | 60,1 | 16,7 ms | 19 ms |
+
+**O que entrou na fase 2:**
+
+- **Céu (`89v-ceu.js`):** nuvens baixas, claras do lado do sol e com base escura, e cirros altos. A cobertura de nuvens vem do tempo que já existia.
+- **Névoa do tempo:**
+  - "Névoa densa" agora engrossa o ar também na vila.
+  - A serra, o chão do vale, os recortes de montanha ao longe e o céu se velam juntos.
+  - Com névoa ou chuva, o sol amolece e o céu devolve parte da luz.
+- **Subterrâneo:** cripta, mina e masmorra têm o ambiente mais alto. O escuro fica na distância e na névoa, não no chão sob os pés.
+- **Nave:** os feixes dos vitrais passam a aparecer, e do lado da sombra sobra um claro de céu.
+- **Filtro de cor depois do ACES:** 12% menos saturação, sombra fria e luz morna.
+
+**O que ficou para as próximas fases:**
+
+- **Fase 3:** o capim verde demais do vale.
+- **Fase 4:** os lençóis da serra de perto, com buracos, que a névoa deixa mais visíveis.
+- **Fase 5:** a mina e a cripta, que ainda são salas de caixa.
