@@ -37,7 +37,7 @@
   const q=s=>hud.querySelector(s);
   const ICONE={espada:'🗡',adaga:'🗡',machado:'🪓',arco:'🏹',besta:'🏹',lanca:'🔱',martelo:'🔨',maca:'🔨',bordao:'🪵'};
   setInterval(()=>{
-    if(!window.player||!started)return;
+    if(typeof player==='undefined'||!started)return;
     q('.vida i').style.transform='scaleX('+Math.max(0,player.hp/player.maxHp)+')';
     q('.folego i').style.transform='scaleX('+Math.max(0,player.st/player.maxSt)+')';
     q('.postura i').style.transform='scaleX('+Math.max(0,1-(player.pain||0)/100)+')';
@@ -55,7 +55,8 @@
     q('.sItem small').textContent=c?c.n():'';
     q('.rotulo .arma').textContent=(w.name||player.weapon)+' · '+(player.shieldName||'Escudo pequeno');
     q('.rotulo .item').textContent=c?(typeof c.nome==='function'?c.nome():c.nome):'';
-    q('.rotulo .tecla').textContent='Q usa · 1-4 cinto · F trava a mira';
+    if(V8.tecla){const T=V8.tecla,cur=k=>{const t=T(k)||'';return t.length>6?t.replace(/^Seta /,'').replace(/^Clique do meio$/,'M3').slice(0,6):t.replace(/^Seta /,'');};q('.sArma b').textContent=cur('arma');q('.sEscudo b').textContent=cur('escudo');q('.sMunicao b').textContent=cur('municao');q('.sItem b').textContent=cur('usar');}
+    q('.rotulo .tecla').textContent=V8.tecla?V8.tecla('usar')+' usa · 1-4 cinto · '+V8.tecla('travar')+' trava a mira':'Q usa · 1-4 cinto · F trava a mira';
     q('.almas .n').textContent=player.souls||0;
     q('.almas .c').textContent=(player.coins||0)+' cobres';
     q('.ponto').style.opacity=(lockTarget||WEAPONS[player.weapon].type==='ranged')?1:0;
