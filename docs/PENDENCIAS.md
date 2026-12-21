@@ -36,7 +36,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
 - [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
 - [x] Casas antigas do moleiro, do ferreiro e a casa vazia abrem no próprio lugar, sem tela preta, com móveis do ofício e quem mora à mesa (21/12)
-- [ ] Taverna e cabana ainda entram por tela preta numa sala de outra zona
+- [x] Taverna e cabana abrem no próprio lugar, sem tela preta; não trancam no sino (21/12)
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 

@@ -13,7 +13,7 @@
   const luz=V8.luzCasa||new THREE.PointLight(0xff9a48,0,9,1.6);if(!V8.luzCasa){luz.castShadow=false;scene.add(luz);V8.luzCasa=luz;}
   const INFO=[],ja={};
   for(const c of CASAS){
-    const ix=V8.casas.indexOf(c),co=Math.cos(c.ry),si=Math.sin(c.ry),FL=c.FL,W=c.w,D=c.d,H=Math.min(3.5,c.h),dx=-W/4,e=.1,w=W/2-e,d=D/2-e,n=ja[c.id]=(ja[c.id]||0)+1;
+    const ix=V8.casas.indexOf(c),co=Math.cos(c.ry),si=Math.sin(c.ry),FL=c.FL,W=c.w,D=c.d,H=c.id==='taverna'?2.6:Math.min(3.5,c.h),dx=-W/4,e=.1,w=W/2-e,d=D/2-e,n=ja[c.id]=(ja[c.id]||0)+1;
     const mundo=(x,z)=>[c.x+x*co+z*si,c.z-x*si+z*co],local=(x,z)=>{const a=x-c.x,b=z-c.z;return[a*co-b*si,a*si+b*co];};
     const L=new Map(),em=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;};
     const Mw=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const[a,b]=mundo(x,z);return M4(a,FL+y,b,rx,c.ry+ry,rz,sx,sy,sz);};
@@ -166,6 +166,22 @@
       it.push([.2,-.2,1.1,'A mesa posta',()=>{showDialogue('A mesa posta','Dois pratos. Um com migalha de pão fresco, de hoje. A vela baixou um dedo desde ontem. A cadeira está fora do lugar, virada para a porta, como quem espera alguém entrar.');grantLore('casaVazia');}]);
       it.push([-w+.5,d-1.2,1.1,'O catre',()=>showDialogue('O catre','O lençol está esticado, mas morno no meio. Debaixo do travesseiro, um pente de osso com fios de cabelo de muitas cores.')]);
       col.push([.2,-.2,.62,.4],[-.9,.6,.25,.25],[-w+.5,d-1.2,.45,.95],[.0,-d+.17,.72,.16]);
+    }else if(T==='taverna'){
+      /* a Taverna do Sino Partido: lareira, balcão, barris, duas mesas e a cama do canto */
+      caixa(rochaM,1.0,1.4,1.7,-w+.5,.7,-1.4,0,.75);caixa(brasaM,.6,.05,.05,-w+1.0,.25,-1.4);caixa(pretoM,.06,.7,.9,-w+1.0,.5,-1.4,0,1);obj('panela',-w+1.25,0,-.45,0,1.1);
+      caixa(madF,2.6,1.05,.55,2.0,.52,-1.9,0,.8);caixa(madF,2.8,.06,.7,2.0,1.08,-1.9,0,.9);prat(2.0,-d+.17,0,2.4,1.5);for(let k=0;k<6;k++)obj(k%2?'jarra':'pote',1.0+k*.4,1.6,-d+.2,0,.6);
+      for(let k=0;k<3;k++)obj('barril',w-.45,0,-2.6+k*.9,0,1.1);
+      for(const[x,z]of[[-.9,-.7],[1.0,.6]]){mesa(x,z,1.4,.8);for(const s of[-1,1])obj('banco',x,0,z+s*.7,0,1);vela(x+.3,.81,z);}lp=vela(1.2,1.11,-1.9);
+      cama(w-.6,d-1.2);obj('caixote',w-.5,0,.4,0,1);
+      it.push([-w+1.2,-1.4,1.3,'A lareira',()=>showDialogue('A lareira','A pedra da lareira tem um sino riscado, com a boca partida. Alguém riscou de novo por cima, mais fundo, como quem conserta.')]);
+      col.push([-w+.5,-1.4,.5,.85],[2.0,-1.9,1.3,.3],[w-.45,-1.7,.45,1.35],[-.9,-.7,.72,.42],[1.0,.6,.72,.42],[w-.6,d-1.2,.55,1.0]);
+    }else if(T==='cabana'){
+      /* a sua cabana: cama, fogãozinho, baú e mesa */
+      cama(w-.6,-d+1.05);caixa(rochaM,.9,1.0,.8,-w+.5,.5,-d+.45,0,.75);caixa(brasaM,.4,.04,.04,-w+.5,.3,-d+.86);cil(ferF,.2,.17,.22,-w+.5,1.12,-d+.45,0,0,0,.6,12);
+      caixa(madF,1.0,.55,.6,-w+.55,.28,d-.45,0,.8);caixa(madF,1.06,.08,.66,-w+.55,.6,d-.45,0,.9);for(const s of[-1,1])caixa(ferF,.05,.5,.62,-w+.55+s*.35,.3,d-.45,0,.5);
+      mesa(.2,.0,1.1,.7);obj('banco',.2,0,.55,0,.9);lp=vela(.4,.81,-.1);banco=[.2,.55,Math.PI];
+      it.push([.2,.0,1.0,'A mesa',()=>showDialogue('A mesa','Uma cadeira só. A outra você nunca comprou. Na madeira, o risco que você fez no primeiro dia, para contar os dias. Parou no nono.')]);
+      col.push([w-.6,-d+1.05,.55,1.0],[-w+.5,-d+.45,.5,.45],[-w+.55,d-.45,.55,.35],[.2,.0,.6,.4]);
     }
     /* ---- a porta: quatro tábuas numa dobradiça; fecha e tranca no sino da noite ---- */
     const porta=new THREE.Group(),[hx,hz]=mundo(dx-.5,D/2+.02);porta.position.set(hx,FL+.04,hz);porta.rotation.y=c.ry;
@@ -196,7 +212,7 @@
   let T0=0;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);const p=player.pos,on=player.zone==='vila';let perto=null;
     for(const q of INFO){const dd=on?hyp(p.x-q.c.x,p.z-q.c.z):1e9,v=dd<16;if(q.vis!==v){q.vis=v;for(const o of q.G)if(o!==q.porta)o.visible=v;}
       /* de longe, sem o interior, a porta fica fechada: ninguém vê a casa vazia pelo vão */if(!v){if(q.an!==0){q.an=0;q.porta.rotation.y=q.c.ry;}q.porta.visible=on;continue;}
-      q.aberta=!V8.trancada();const alvo=q.aberta?-1.45:0;q.an+=(alvo-q.an)*Math.min(1,dt*3);q.porta.rotation.y=q.c.ry+q.an;
+      q.aberta=q.c.sempre?true:!V8.trancada();const alvo=q.aberta?-1.45:0;q.an+=(alvo-q.an)*Math.min(1,dt*3);q.porta.rotation.y=q.c.ry+q.an;
       const ali=q.dentro(p.x,p.z,.3);if(dd<9&&(!perto||ali))perto=q;
       const v_=q.banco&&(q.c.gente||[]).find(g=>g.dentro&&!g.dead);
       if(q.mora&&q.mora!==v_){q.mora.emCasa=null;q.mora=null;}

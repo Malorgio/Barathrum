@@ -98,8 +98,15 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
 - **Casa vazia:** a mesa posta com migalha de hoje, a cadeira virada para a porta, e um catre morno no meio.
 - **Quem mora:** a mulher do moleiro e a filha do ferreiro, que viviam na sala da outra zona, ficam à mesa da própria casa e só aparecem com o interior por perto. O baú de antes virou um achado na prateleira, que só se pega uma vez e fica no save.
 - **Testado no app copiado:** nas três casas, entrar pela porta, os pés no piso, parar nas paredes e nos móveis, falar com quem mora, o achado uma vez só, a tranca à noite e o console sem erros. A entrada antiga por tela preta não existe mais para essas três.
-- **Falta:** a taverna e a cabana ainda usam a sala de outra zona.
-- Prévias: `previas/76-casa-do-ferreiro-por-dentro.jpg` e `previas/77-casa-do-moleiro-por-dentro.jpg`.
+- **Taverna e cabana** (`88fb-taverna-cabana.js`): também abrem no lugar e não trancam no sino, porque a taverna recebe quem chega tarde e a cabana é sua.
+  - **Taverna:** lareira com panela, balcão com prateleira, três barris, duas mesas com bancos e a cama do canto.
+  - **Cabana:** cama, fogãozinho, baú e uma mesa com o risco dos dias.
+  - **Ações:** o que se fazia na sala de outra zona (sopa, cama, ouvir os fregueses, fogãozinho e baú) foi levado para o lugar certo de cada casa, com o mesmo efeito.
+  - **Gente:** o taverneiro e os três fregueses ficam dentro da casa da vila.
+  - **`naZona()`:** o murmúrio, o bardo, as escolhas de conversa e o preparo "na cozinha da taverna" perguntavam se o jogador estava na zona da taverna. Agora perguntam por `naZona()` (no `game-source.html`), que também vale dentro da casa (`V8.dentroDe`).
+  - **Testado no app copiado:** nas duas casas, entrar pela porta à noite, pés no piso, as ações dentro, sopa, cama, baú, fogãozinho, o preparo na cozinha só dentro, e console sem erros.
+  - **Pendência antiga:** a fala "Falar com o taverneiro" já não aparecia antes desta mudança. O taverneiro Tobias é morador da rotina.
+- Prévias: `previas/76-casa-do-ferreiro-por-dentro.jpg`, `previas/77-casa-do-moleiro-por-dentro.jpg`, `previas/78-taverna-por-dentro.jpg` e `previas/79-cabana-por-dentro.jpg`.
 
 ## Rotina
 
