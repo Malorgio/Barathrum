@@ -40,6 +40,21 @@
   body #dlgTree .dlgChoice:hover::before,body #dlgTree .dlgChoice:focus::before{height:60%;margin-top:-30%}
   body #dlgTree .tag{font:600 11.5px Alegreya Sans,sans-serif;letter-spacing:.06em;color:#b39a6a!important;margin-right:6px}
   body #dlgTree .tag.fail{color:#7c7366!important}
+  /* painéis grandes: sem moldura externa, o mundo escurecido por gradiente lateral */
+  body #equip,body #market,body #chest,body #bestiary{background:linear-gradient(90deg,rgba(4,3,3,.93),rgba(4,3,3,.84) 55%,rgba(4,3,3,.62))!important}
+  body #equipBox,body #marketBox,body #chestBox,body #bestBox{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+  body #equipBox::before,body #equipBox::after,body #marketBox::before,body #marketBox::after{display:none!important}
+  body #equip .eqBtn,body #market .eqBtn,body #chest .eqBtn,body #recipes .eqBtn,body #special .eqBtn,body #journal .eqBtn,body #bestiary .eqBtn{background:none!important;box-shadow:none!important;border:0!important;border-bottom:1px solid rgba(161,139,101,.35)!important;border-radius:0!important}
+  body #equip .eqBtn:hover,body #market .eqBtn:hover,body #recipes .eqBtn:not([disabled]):hover,body #equip .eqBtn:focus-visible,body #market .eqBtn:focus-visible{border-bottom-color:#973029!important;color:#f1e9d8!important;outline:none}
+  /* personagem: perícias em duas colunas e rolagem própria; nunca sai da tela */
+  body #specialBox{max-height:94dvh!important;overflow:auto!important;scrollbar-width:thin}
+  body #specialBox{display:grid!important;grid-template-columns:minmax(0,560px) minmax(0,420px);column-gap:64px;align-content:start;width:min(1110px,94vw)!important}
+  body #specialBox>*{grid-column:2}body #specialBox>h2,body #specialBox>.sub2{grid-column:1/-1}body #specialBox>.spGrid{grid-column:1;grid-row:3/span 30}
+  body #specialBox>h3:first-of-type{margin-top:6px!important}
+  body #special .spSkills{display:grid!important;grid-template-columns:1fr 1fr;column-gap:22px}
+  body #special{background:linear-gradient(90deg,rgba(4,3,3,.9),rgba(4,3,3,.78) 70%,rgba(4,3,3,.55))!important}
+  body #journalBox,body #recipesBox{max-height:94dvh!important;overflow:auto!important;scrollbar-width:thin}
+  body #bestiary .bestGrid .bestCard:empty{display:none}
   `;document.head.appendChild(css);
 
   const chama=(n,...a)=>{try{const f=eval(n);if(typeof f==='function')f(...a);}catch(e){}};
