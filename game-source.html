@@ -1073,11 +1073,15 @@ function part(parent,geo,mat,x=0,y=0,z=0,rx=0,ry=0,rz=0){
 /* quintais instanciados: postes de cerca e mudas de horta de todas as casas */
 const YARD_POSTS=[],YARD_CROPS=[],QUINTAIS=[];
 /* casas novas por ofício: posição, giro, medida, altura. O corpo delas é feito em src/v8/88b-casas.js */
-const CASAS_NOVAS=[['padaria',-8.2,-22.6,1.5,5.6,4.6,2.7],['sobrado',-12.5,-36,0,8,6,2.7],['sineiro',10.7,-23.4,-2.4,5.2,4.6,2.6],['lavadeira',40.4,-1.6,-1.4,6,5,2.6],['curtume',43.4,-13,-1.4,6,5,2.6],
+const CASAS_NOVAS=[['padaria',-8.2,-22.6,1.5,5.6,4.6,2.7],['sobrado',-12.5,-36,0,8,6,2.7],['sineiro',11.5,-24.1,-2.4,5.2,4.6,2.6],['lavadeira',40.4,-1.6,-1.4,6,5,2.6],['curtume',43.4,-13,-1.4,6,5,2.6],
   ['borda',-47,-2.6,.2,6,5,2.5],['coveiro',-37.6,20,.1,5,4.4,2.4],['pescador',14.6,41.5,-1.5,5.4,4.6,2.5],['guarita',11,54.6,-1.5,4,4,2.9],['guarita',24.4,-40.6,-1.3,4,4,2.9],
   ['caravana',-20,48.5,3.14,10,6,3.1],['lenhador',-32,48.5,3,6,5,2.5],['aprendizes',-47,-11,2.2,6,4.8,2.6],['cervejaria',13,33.4,-1.57,5.6,4.6,2.6],['ervas',29.6,4,0,5,4.4,2.5],['borda',43.6,20.6,2.5,6,5,2.5]];
-for(const[id,x,z,ry,w,d,h]of CASAS_NOVAS){CASAS.push({x,z,ry,w,d,h,quintal:0,id});smokeSpots.push({x,z,y:groundH(x,z)+6});}
+/* o corpo mal cabia nos cômodos: as casas novas crescem 20% na planta e no pé-direito */
+for(const c of CASAS_NOVAS){c[4]=+(c[4]*1.2).toFixed(2);c[5]=+(c[5]*1.2).toFixed(2);c[6]=+(c[6]*1.2).toFixed(2);}
+for(const[id,x,z,ry,w,d,h]of CASAS_NOVAS){CASAS.push({x,z,ry,w,d,h,quintal:0,id,aberta:id==='caravana'?0:1});/* casa nova: abre por dentro (src/v8/88f-vila-dentro.js) */smokeSpots.push({x,z,y:groundH(x,z)+6});}
 /* o maior raio livre até uma casa nova: árvore e rocha não nascem dentro */
+/* distância até a frente da porta de uma casa nova que abre: cerca não passa ali */
+function portaNovaD(x,z){let m=1e9;for(const[id,cx,cz,ry,w,d]of CASAS_NOVAS){if(id==='caravana')continue;const u=-w/4,v=d/2+1.0;m=Math.min(m,Math.hypot(cx+u*Math.cos(ry)+v*Math.sin(ry)-x,cz-u*Math.sin(ry)+v*Math.cos(ry)-z));}return m;}
 function casaNovaD(x,z){let m=1e9;for(const c of CASAS_NOVAS)m=Math.min(m,Math.hypot(c[1]-x,c[2]-z)-Math.hypot(c[4],c[5])/2);return m;}
 function finalizeYards(){
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),
@@ -1363,7 +1367,7 @@ house(28,-26,-0.8,5.6,4.8,3.1,1);house(0,30,3.14,6.2,5.2,3.4);
 }
 /* cercas e plantação (campo a oeste e sul) */
 function fence(x1,z1,x2,z2){
-  {const L=Math.hypot(x2-x1,z2-z1),n=Math.max(2,Math.ceil(L/.5)),ok=i=>ruaD(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n)>.35;let a=-1,cortou=false;const T=[];
+  {const L=Math.hypot(x2-x1,z2-z1),n=Math.max(2,Math.ceil(L/.5)),ok=i=>ruaD(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n)>.35&&portaNovaD(x1+(x2-x1)*i/n,z1+(z2-z1)*i/n)>1.4;let a=-1,cortou=false;const T=[];
     for(let i=0;i<=n;i++){if(ok(i)){if(a<0)a=i;}else{cortou=true;if(a>=0&&i-a>3)T.push([a,i-1]);a=-1;}}
     if(cortou){if(a>=0&&n-a>2)T.push([a,n]);for(const[a0,b0]of T)fence(x1+(x2-x1)*a0/n,z1+(z2-z1)*a0/n,x1+(x2-x1)*b0/n,z1+(z2-z1)*b0/n);return;}}
   CERCAS.push([x1,z1,x2,z2]);QUINTAIS.push([x1,z1,x2,z2]); // a madeira nasce em src/v8/88b-casas.js
@@ -6520,7 +6524,7 @@ function frame(){
   {const fy=floorYAt(player.zone,player.pos.x,player.pos.z);
    const nd=P.nado=(P.nado||0)+((player.swimming?1:0)-(P.nado||0))*Math.min(1,dt*3.5),
      nv=P.nadoV=(P.nadoV||0)+(Math.min(1,Math.hypot(player.vel.x,player.vel.z)/.9)-(P.nadoV||0))*Math.min(1,dt*2.5),
-     lag=player.pos.x<-25&&player.pos.z>100,
+     lag=Math.hypot(player.pos.x-LAGOA.x,player.pos.z-LAGOA.z)<LAGOA.r+8, /* só a lagoa da abertura, não tudo a sudoeste */
      swimY=player.zone!=='vila'?fy:lag?Math.max(fy,LAGOA.y-1.62+nv*.50):nd>.01?fy+(groundH(POND.x,POND.z)-0.28-fy)*nd:fy;
    P.g.position.set(player.pos.x,swimY+((window.__v8&&window.__v8.pulo)||0)+(player.rollT>0?0.25:0)+
      (player.swimming?Math.sin(t*2.4)*0.07:0),player.pos.z);}

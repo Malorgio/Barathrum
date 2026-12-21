@@ -15,13 +15,17 @@
   const dentro=(x,z)=>x>OX-110&&x<OX+95&&z>2190&&z<2345;
   S.piso=(x,z)=>{if(!dentro(x,z))return null;let h=null;for(const t of S.tab){const y=_em(t,x,z);if(y!==null&&(h===null||y>h))h=y;}return h;};
   /* ---- casas: de frente para o tabuado, cada uma com a sua varanda ---- */
-  const casa=(via,seg,t,lado,id,w,d,h=2.5,gira=0)=>{const P=V_[via],[a,b]=[P[seg],P[seg+1]],L=hyp(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,nx=uz*lado,nz=-ux*lado,lar=/baixo/.test(via)?1.1:1.25,q=lar+1.15+d/2,x=OX+mix(a[0],b[0],t)+nx*q,z=mix(a[1],b[1],t)+nz*q,ry=Math.atan2(-nx,-nz)+gira;
+  /* escala: o corpo cabe com folga; a planta cresce 35% e o pé-direito 25% */
+  const EW=S.EW=1.35,EH=S.EH=1.25;
+  const casa=(via,seg,t,lado,id,w,d,h=2.5,gira=0)=>{w*=EW;d*=EW;h*=EH;const P=V_[via],[a,b]=[P[seg],P[seg+1]],L=hyp(b[0]-a[0],b[1]-a[1]),ux=(b[0]-a[0])/L,uz=(b[1]-a[1])/L,nx=uz*lado,nz=-ux*lado,lar=/baixo/.test(via)?1.1:1.25,q=lar+1.15+d/2,x=OX+mix(a[0],b[0],t)+nx*q,z=mix(a[1],b[1],t)+nz*q,ry=Math.atan2(-nx,-nz)+gira;
     S.casas.push({id,x,z,ry,w,d,h,y:DY+.06});S.tab.push({x:x-nx*.25,z:z-nz*.25,l:d+2.2,w:w+2.5,s:Math.sin(ry),c:Math.cos(ry),y0:DY,y1:DY,nome:'casa'});S.barra.push({x,z,ry,w:w/2+.12,d:d/2+.12});};
   casa('baixoO',0,.62,1,'sRede',5,4.2,2.4,.05);casa('baixoO',1,.30,-1,'sFumo',5.6,4.4,2.5,-.06);casa('baixoO',1,.86,1,'sPobre',4.4,3.8,2.3,.1);
   casa('baixoL',0,.60,1,'sSal',6,4.4,2.5,-.04);casa('baixoL',1,.34,-1,'sPobre',4.6,4,2.3,.07);casa('baixoL',2,.22,1,'sRede',4.8,4,2.4,-.08);casa('baixoL',2,.90,-1,'sPobre',4.4,3.8,2.3,.04);
   casa('oeste',0,.66,1,'sTorto',5.2,4.4,2.5,-.07);casa('oeste',0,.60,-1,'sPobre',4.8,4.2,2.4,.06);casa('oeste',1,.62,-1,'sRede',5.2,4.2,2.4,-.05);casa('oeste',2,.45,1,'sVelas',4.8,4.4,2.5,.08);
   casa('leste',0,.62,1,'sBarcos',7,5.2,2.6,0);casa('leste',0,.70,-1,'sCredora',6.2,5,2.6,.04);casa('leste',1,.60,1,'sFumo',5.6,4.4,2.5,-.05);casa('leste',2,.40,-1,'sPobre',4.8,4.2,2.4,.07);casa('leste',2,.78,1,'sEstaleiro',6.4,4.8,2.8,-.03);
-  for(const c of S.casas)if(/^s(Barcos|Credora|Fumo|Sal|Torto|Velas)$/.test(c.id))c.aberta=1;
+  /* o que cada casa é por dentro, na ordem em que foram erguidas; todas abrem */
+  const TIPO=['rede','fumo','alagada','sal','botas','vazia','mastro','torto','passagem','criancas','velas','barcos','credora','caldo','alga','estaleiro'];
+  S.casas.forEach((c,i)=>{c.tipo=TIPO[i];c.aberta=1;});
   S.farol={x:OX+10.6,z:2327,r:2.7};S.capela={x:OX-76,z:2275.5,ry:Math.atan2(7,-12)};
   S.circ=[[S.farol.x,S.farol.z,S.farol.r]];
   /* ---- pisar ---- */

@@ -94,7 +94,7 @@
    /* a chama e a luz nascem em 15-longe */addInteract('vila',x,z,2.6,'Aquecer-se no fogo da praça',()=>restAt(x,z,'o fogo de Salmoura'));
    addInteract('vila',OX+.6,2206,2.6,'Chamar alguém',()=>showDialogue('Salmoura','Uma janela apaga. Depois outra. Alguém, do lado de dentro, conta até três e tranca a porta.'),{cond:()=>V8.trancada()});}
   /* a câmera também não atravessa parede */
-  const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;if(x<OX-110||x>OX+95||z<2190||z>2345)return false;for(const c of S.casas){const dx=x-c.x,dz=z-c.z;if(dx*dx+dz*dz>45)continue;const s=Math.sin(c.ry),k=Math.cos(c.ry),u=Math.abs(dx*k-dz*s),v=Math.abs(dx*s+dz*k),a=c.h*(/sBarcos|sCredora/.test(c.id)?1.95:1),e=v/(c.d/2+.7);if(u<c.w/2+.35&&v<c.d/2+.45&&y<c.y+a+(1-Math.min(1,e))*c.d*.48+.35)return true;}const f=S.farol;return hyp(x-f.x,z-f.z)<f.r+.25&&y<DY+13;};
+  const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;if(x<OX-110||x>OX+95||z<2190||z>2345)return false;for(const c of S.casas){const dx=x-c.x,dz=z-c.z;if(dx*dx+dz*dz>100)continue;const s=Math.sin(c.ry),k=Math.cos(c.ry),u=Math.abs(dx*k-dz*s),v=Math.abs(dx*s+dz*k),a=c.h*(/sBarcos|sCredora/.test(c.id)?1.95:1),e=v/(c.d/2+.7);if(u<c.w/2+.35&&v<c.d/2+.45&&y<c.y+a+(1-Math.min(1,e))*c.d*.48+.35)return true;}const f=S.farol;return hyp(x-f.x,z-f.z)<f.r+.25&&y<DY+13;};
   /* ================= ENTREGA ================= */
   const G=[halos,poca,fLuz,fHalo];for(const s of SET.values())for(const[m,L]of s)if(L.length){const o=V8.junta(L,m,'salmoura',false);G.push(o);}
   if(gl.length)G.push(V8.junta(gl,luzM,'salmoura',false));G.push(V8.silhueta(SOM,'sombraSalmoura'));S.grupo=G;S.tri=Math.round(G.reduce((a,o)=>a+(o.geometry.index?o.geometry.index.count/3:0),0));

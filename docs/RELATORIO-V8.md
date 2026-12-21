@@ -16,10 +16,10 @@
 | Abertura jogável: afogamento, lagoa, píer e estrada | feito | `ABERTURA.md` |
 | Bestiário com corpo contínuo e comportamento | feito (ogros e dragão ainda no modelo antigo) | `BESTIARIO.md` |
 | Gente com nome, memória, rotina e laços | feito | `ELENCO.md`, `COMPORTAMENTO.md` |
-| Vila nova: praça, 30 casas, seis portões | feito por fora; só a casa da viúva por dentro | `CIDADES.md` |
-| Salmoura, a cidade de palafitas | 94% | `CIDADES.md` |
+| Vila nova: praça, 30 casas, seis portões | feito; a casa da viúva e 15 casas novas por dentro | `CIDADES.md` |
+| Salmoura, a cidade de palafitas | 98% | `CIDADES.md` |
 | Som audível, com mesa de saída e limitador | feito | `FOGO-SOM-BIOMAS-SPAWN.md` |
-| Botânica | 40% (fases 1 a 4 de 10) | `BOTANICA.md` |
+| Botânica | 50% (fases 1 a 5 de 10) | `BOTANICA.md` |
 | Outras quatro cidades | 0% | `CIDADES.md`, `MAPA-COLOSSAL.md` |
 | Interface fiel a Demon's Souls | parcial: HUD, morte, fogueira e painéis | `INTERFACE.md` |
 | Paleta de cor | bíblia escrita, não aplicada | `COR.md` |
@@ -33,14 +33,17 @@
 - Doze moradores com rotina de dia e de noite, quatro bancas com preço próprio e os preços anotados no diário.
 - Barco de travessia até a lagoa: 30 cobres e 5 horas.
 - Capela dos afogados por dentro, com a escolha da tábua sem nome.
-- Seis casas por dentro: a do Belmiro, a da credora, o fumeiro, a casa do sal, a casa no prumo e a casa das velas. Faltam dez casas e as crianças.
+- As dezesseis casas por dentro, maiores que antes (planta +35%, pé-direito +25%).
+- Duas crianças, Lino e Marisa, com casa, rotina e segredo.
+- Corrigido: o corpo andava 67 cm acima das tábuas.
 
 ### Botânica, em detalhe
 
 - Doze espécies no chão, com modelo próprio, lugar, estação e hora.
 - Colheita com pausa e cansaço; correndo, a planta se perde. A mancha rebrota em dias.
 - Cada espécie é mercadoria, com peso, preço, frescor e ícone.
-- Faltam o herbário, os preparos, os efeitos com toxicidade e o veneno com testemunha.
+- Herbário no bestiário: forma, depois nome, depois efeito e perigo. Quitéria, Iria e Ymra ensinam com a planta na mão; até lá, as venenosas passam pelas irmãs.
+- Faltam os preparos, os efeitos com toxicidade e o veneno com testemunha.
 
 ## Desempenho no MacBook Air M1
 
@@ -76,9 +79,9 @@ Todos os sons e texturas são CC0 ou de licença confirmada, com autoria em `CRE
 
 ## Próximos passos, pela ordem da fila
 
-1. Botânica, fase 5: o herbário (forma, depois nome, depois efeito e perigo).
-2. As outras dez casas de Salmoura por dentro e as crianças.
-3. Ferrugal e as outras cidades.
+1. Botânica, fase 6: os preparos (secar, ferver, moer, misturar).
+2. Ferrugal e as outras cidades.
+3. Vila da Neblina: as casas antigas que ainda entram por tela de outra zona.
 4. O resto da interface: ícones, criação de personagem, mochila, mapa e diálogo.
 5. Águas e céus, cada um em dez fases, começando pela auditoria.
 6. Gente e economia (fases 8 e 9), cor e auditorias finais.

@@ -1,6 +1,6 @@
 # Cinco cidades e nova vila
 
-20/12/2026. As fases 1 e 2 e Salmoura estão no jogo; em Salmoura, a capela e seis das dezesseis casas têm interior. Planta: `previas/27-planta-vila-da-neblina.jpg`.
+20/12/2026. As fases 1 e 2 e Salmoura estão no jogo; em Salmoura, a capela e as dezesseis casas têm interior. Planta: `previas/27-planta-vila-da-neblina.jpg`.
 
 A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conversa. A planta foi feita só com o texto do pedido, `MAPA-COLOSSAL.md` e o relevo do jogo. Se as imagens chegarem, elas mandam.
 
@@ -49,8 +49,8 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | Fase | Estado |
 |---|---:|
 | 1. Terreno, estradas e planta | 100% |
-| 2. Nova vila: praça, ruas, borda e casas | 100% por fora; interiores na fase 8 |
-| 6. Salmoura | 94%: cidade, doze moradores, bancas, barco, capela e seis casas por dentro; faltam dez casas por dentro |
+| 2. Nova vila: praça, ruas, borda e casas | 100% por fora; 15 das 16 casas novas por dentro |
+| 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
 | 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | 0% |
@@ -78,7 +78,27 @@ FPS no MacBook Air M1, janela de 1280 × 765, última medição, com outro proce
 
 A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados ainda não foi provada na praça de dia.** Em teste alternado na mesma sessão, a praça fez 17 a 23 FPS na versão anterior e 29 a 30 nesta.
 
-Falta: interiores das casas novas e a mancha de terra arada com borda reta a sudoeste, visível só de cima.
+## A vila por dentro (20/12/2026)
+
+- **Escala**: as 16 casas novas cresceram 20% na planta e no pé-direito (teto de 2,9 a 3,7 m). Nenhuma encosta em outra casa nem em rua. A do sineiro andou 1 m para longe da cerca do moleiro, que já raspava nela.
+- **Quinze casas abrem** (`88f-vila-dentro.js`): padaria, sobrado, sineiro, lavadeira, curtume, as duas casas de borda, coveiro, pescador, as duas guaritas, lenhador, aprendizes, cervejaria e ervas. O armazém da caravana fica fechado: é portão de carroça. Cada uma tem os móveis do ofício e uma coisa para olhar ligada a quem mora ali: o pão a mais do Bento, os riscos do sineiro por Beatriz, a camisa do marido da Inês, a pele do urso com o nome do irmão do Nuno, a lista de 309 nomes do Lázaro, o cinto de cortiça do Dinis, o berço na guarita do Mateus, o manto do capitão Heitor, a tábua das cento e quatro marcas do Rui, a tina virada da Aldonça, o caderno da parteira, o sal na soleira e os pregos sobre a cama nas casas de borda, o livro de contas do sobrado e o cordão sem sino dos aprendizes.
+- **Porta**: dobradiça que abre de dia e tranca às 21h, como em Salmoura; de dentro, "Destrancar e sair". De longe, sem o interior carregado, a porta aparece fechada. A parede de cal e de pedra agora deixa o vão da porta (vale também para as casas de cal de Salmoura).
+- **Chão**: o terreno sob cada casa que abre desce até um palmo abaixo da soleira e volta ao nível em 2,5 m (`16-terreiro.js`). A terra só desce. Assim terra, capim e trigo não atravessam o piso. Um recorte no material do chão foi tentado antes e derrubava o FPS (o `discard` no terreno pesa na GPU do M1); foi descartado.
+- **Colisão**: casa que abre vira quatro paredes com o vão da porta; móveis seguram o passo sem empurrar ninguém parede afora; a câmera não sai pelas paredes nem pelo teto.
+- **Morador em casa**: quem a rotina recolheu naquela casa aparece no banco quando você entra.
+- **Medido no app de teste**: nas 15 casas, entrar pela porta, bater nas paredes, chegar aos cantos e sair; à noite as 15 trancam. Pés a 3 cm do piso dentro das casas. Save dentro de casa volta dentro. O FPS não ficou abaixo da versão anterior em medições alternadas nos mesmos pontos, mas o Mac estava dividido com outras duas cópias do jogo: os números absolutos não valem como medição do M1.
+- Prévia: `previas/42-vila-por-dentro.jpg`.
+
+## Rotina
+
+- Medido em janelas de 35 s às 7h30 e às 17h30. Versão anterior: 1 preso às 7h30 (Abel) e 5 às 17h30 (Aldonça na fogueira). Com as casas maiores e ainda sem a correção: 1 preso e 4 rotas falhas às 7h30 e 6 presos às 17h30 (a Zulmira entrou na lista, presa na ponta de uma cerca). Depois da correção: 0 presos e 0 falhas nas duas janelas.
+- Causa principal, antiga: um ponto exatamente em cima da linha de uma cerca não era empurrado para lado nenhum. Como a grade do mapa de passagem cai sobre cercas em coordenada inteira, o mapa via um corredor livre em cima da cerca. Agora quem está sobre a linha sai para um dos lados.
+- Posto que caiu dentro de uma casa aumentada (o do Brás, dentro da padaria) vai para fora da parede mais próxima.
+- Falta uma observação longa, de um dia inteiro de jogo.
+
+## Terra arada
+
+- Mancha de 36 por 19 m de sulcos retos, fora do anel, a sudoeste (perto de -58, 69), no lugar mais livre de rua, casa e árvore num leque a sudoeste (`89e-terra-arada.js`). De cima se lê inteira; do chão, como faixa de sulcos entre as árvores. Capim e trigo não nascem nela. "Olhar a terra virada" conta o que ninguém na vila sabe explicar. Prévia: `previas/43-terra-arada.jpg`.
 
 ## Salmoura: o que já existe
 
@@ -91,7 +111,12 @@ Prévias: `previas/34-salmoura.jpg` e `previas/35-gente-de-salmoura.jpg`. Códig
 - **Capela dos afogados, por dentro** (`88d-capela.js`, prévia `previas/36-capela-por-dentro.jpg`): o arco cedeu e a tábua que afunda leva até ele. Dentro há passarela sobre a água, bancos boiando, altar com sete velas, nomes riscados nas paredes e pegadas pequenas que só aparecem à noite. A tábua sem nome pede uma escolha: escrever o seu nome, escrever “ninguém” ou quebrá-la. A escolha fica salva, muda o que a Perpétua e o Belmiro pensam de você e vira boato.
 - **Duas casas por dentro** (`88e-salmoura-dentro.js`, prévia `previas/37-casas-de-salmoura.jpg`): a do Belmiro, com a mesa dos catorze barcos e o pote de palitos, e a da Leocádia, com o caderno, a balança, o cofre e a cama atrás da cortina. Têm porta de dobradiça, que abre de dia e tranca às 21h; quem ficar dentro sai pela tranca. A Leocádia passa o dia na mesa e atende ali. Uma luz de vela só, que vai para a casa onde você está. Medido: 60 FPS nas duas, entrando andando pela porta; save dentro volta dentro.
 - **Casas de ofício por dentro** (prévia `previas/38-casas-de-oficio.jpg`): o fumeiro do Severo, com a brasa que não apaga e o varal de peixe; a casa do sal da Benedita, com o tacho, os sacos e a raspadeira; a casa no prumo do Celestino, com a bancada e o prumo que cai reto; a casa das velas da Ifigênia, com o varal de sebo e a vela sem nome. Cada uma tem algo para examinar. O interior só é desenhado a menos de 14 m, para não pesar na praça (127 draw calls, contra 163 antes). Medido: 60 FPS no fumeiro às 19h e 58 na casa das velas; entrada a pé testada nas seis casas.
-- **Ainda falta:** as outras dez casas por dentro e crianças. As portas só respondem por voz.
+- **As outras dez casas por dentro** (`88e-salmoura-dentro.js`): a da Rosalva e do Zeferino, com a rede que muda de nó no meio; a da Domitila, com dez tigelas, uma pequena, e o caldo que se pode tomar uma vez por dia; a da Perpétua, com as tábuas esperando nome; o estaleiro com o décimo quinto casco; a casa alagada; a das botas na porta; a da mesa posta debaixo de pó; a casa dos devolvidos, com roupa seca em pregos; a das crianças, com os riscos no batente; e a do baú com alga e tranca por dentro. Cada uma tem algo para olhar. O que cada casa é fica em `c.tipo`, em `85-salmoura.js`.
+- **Crianças**: Lino Escama, 9 anos, conta os barcos no píer, e Marisa, 7, lê os nomes do mastro com a Perpétua. Moram juntos na casa dos riscos, andam só pelas tábuas, recolhem às 17h30 e ficam em casa com tempestade ou névoa fechada. Têm fala, segredo e laços com a Domitila, a Perpétua e o Otávio. Prévia: `previas/41-criancas-de-salmoura.jpg`.
+- **Escala**: as casas cresceram 35% na planta e 25% no pé-direito (de 4,4–7 m para 5,9–9,5 m de largura, e de 2,3–2,8 m para 2,9–3,5 m de altura), porque o corpo mal cabia nos cômodos. Os móveis das seis casas antigas mantêm o tamanho; o que estava a menos de 1 m da parede continua encostado nela e o miolo se espalha. Conferido: nenhuma casa encosta em outra, todas as portas dão para as tábuas e nenhum ponto de rotina caiu dentro de parede.
+- **Pés no chão**: em Salmoura o corpo andava 67 cm acima das tábuas. A regra que segura o corpo na água da lagoa da abertura valia para todo o sudoeste do mapa; agora vale só a até 8 m da lagoa. Medido depois: os pés ficam a 3 cm do piso na rua, na praça e dentro das casas, igual à vila.
+- **Desempenho** na janela de teste (1280x765): 60 FPS na praça às 10h e dentro da casa do caldo, da casa dos barcos e da casa das crianças, com o 1% mais lento entre 53 e 55. Save dentro da casa volta dentro.
+- As portas ainda só respondem por voz.
 - Andado por teclado: rua, píer do farol, ramo da capela e ramo leste. A beira segura o passo, e o farol barra. Os dois ramos de baixo não foram percorridos.
 - Save no píer e depois da travessia: volta ao mesmo lugar, com os cobres e os preços anotados.
 - Dia inteiro observado em seis horários: às 21h48 todos recolhidos, ninguém na água, 2 reposicionamentos fora da vista.
@@ -107,4 +132,4 @@ Prévias: `previas/34-salmoura.jpg` e `previas/35-gente-de-salmoura.jpg`. Códig
 
 Medido com os moradores presentes. Dentro da capela: 35,6 de média às 11h e 33,0 às 22h. Na praça, medições repetidas variaram de 28,8 a 38,9 com o mesmo número de chamadas de desenho; a variação é da máquina, não da capela. Houve um engasgo isolado de cerca de 0,1 s na praça.
 
-De muito longe, o farol ainda brilha pouco à noite; depende da etapa de cor.
+De muito longe, o farol ainda brilha pouco à noite; depende da etapa de cor. Ainda falta a chefe da capela.

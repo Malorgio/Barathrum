@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 20/12/2026, depois das casas de ofício de Salmoura da entrada da V8 na `main` e dos pedidos das águas e dos céus.
+Última revisão: 20/12/2026, depois das dezesseis casas de Salmoura por dentro, das crianças e da escala das casas.
 
 ## Já feito nesta versão (V8)
 
@@ -17,19 +17,24 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Casa do Belmiro e casa da credora por dentro
 - [x] Casas de ofício de Salmoura por dentro: fumo, sal, carpinteiro e velas
 - [x] Flora no chão: doze espécies com colheita e rebrota
+- [x] Herbário no bestiário: forma, nome, efeito e perigo, com três mestras
 
 ## Salmoura (`CIDADES.md`)
 
-- [ ] As outras dez casas de Salmoura por dentro
-- [ ] Crianças
+- [x] As outras dez casas de Salmoura por dentro
+- [x] Crianças: Lino e Marisa
+- [x] Escala das casas revista (planta +35%, pé-direito +25%)
+- [x] Pés no chão em Salmoura (o corpo flutuava 67 cm)
 - [ ] Chefe da capela: a mulher que todos chamam de acidente
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
 ## Vila da Neblina
 
-- [ ] Interiores das casas novas (só a da viúva está pronta)
-- [ ] Rotina: reduzir os moradores que ainda travam ou reaparecem
-- [ ] Faixa de terra arada com borda reta a sudoeste, vista de cima
+- [x] Interiores das casas novas: 15 abrem (o armazém da caravana fica fechado, é portão de carroça)
+- [x] Casas novas 20% maiores na planta e no pé-direito
+- [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
+- [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
+- [ ] Interiores das casas antigas que ainda usam a tela de outra zona (moleiro, ferreiro, casa vazia, taverna, cabana)
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 
@@ -111,7 +116,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Bíblia da flora aprovada
 - [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
-- [ ] Fase 5: herbário no bestiário (forma, depois nome, depois efeito)
+- [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
 - [ ] Fases 6 a 10: preparos, efeitos com duração e toxicidade, veneno com testemunha, auditoria
 
 ## Paleta e filtros de cor (`COR.md`)

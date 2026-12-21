@@ -1,6 +1,6 @@
 # Botânica e alquimia: diagnóstico e proposta
 
-20/12/2026. As fases 3 e 4 estão no jogo (`src/v8/89c-flora.js`, prévia `previas/39-flora-no-chao.jpg`); o resto da proposta ainda não.
+20/12/2026. As fases 3 a 5 estão no jogo (`src/v8/89c-flora.js` e `src/v8/89d-herbario.js`; prévias `previas/39-flora-no-chao.jpg` e `previas/40-herbario.jpg`); o resto da proposta ainda não.
 
 ## O que existe
 
@@ -63,7 +63,8 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 | 2. Bíblia da flora | 100%, aprovada |
 | 3. Plantas no mundo | 100% |
 | 4. Colheita e rebrota | 100% |
-| 5 a 10 | 0% |
+| 5. Herbário | 100% |
+| 6 a 10 | 0% |
 
 ## O que entrou nas fases 3 e 4
 
@@ -74,4 +75,15 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 - **Mercadoria**: cada espécie entra na mochila com peso, preço e ícone próprios. Fresca dura 2 dias; resina e raiz-de-ferro, 12. A feirante compra todas; a Mestra Iria compra as que curam.
 - **Desempenho**: uma chamada de desenho por espécie, e só para as espécies com mancha a menos de 90 m. Medido: 60 FPS nos campos do sul e no bosque morto; praça da vila 38,9 (antes, entre 31 e 35).
 - **Save**: guarda quanto sobrou em cada mancha, quando foi colhida e o último dia de chuva. Testado: colher, salvar e recarregar mantém tudo.
-- **Limitações**: os modelos são simples, de poucas partes. Ainda não há herbário, preparo nem efeito ao comer; isso é das fases 5 a 7.
+- **Limitações**: os modelos são simples, de poucas partes. Ainda não há preparo nem efeito ao comer; isso é das fases 6 e 7.
+
+## O que entrou na fase 5
+
+- **Herbário dentro do bestiário**: um quarto grupo, "Plantas", com as doze espécies. Cada ficha tem gravura feita do próprio modelo do chão e cinco campos: forma, onde e quando, o que vale, efeito e perigo.
+- **Três degraus**: 1, forma (olhou ou colheu uma vez); 2, nome (colheu três vezes); 3, efeito e perigo (alguém ensinou). Cada campo só aparece no degrau dele; antes disso, a ficha diz o que falta fazer.
+- **O nome é o que você sabe**: antes do degrau 2, a planta aparece pela forma ("flor amarela rente ao chão") no chão, na mensagem da colheita, na mochila e na banca. A partir do 2, pelo nome.
+- **As parecidas enganam**: até alguém ensinar, a salsa-do-afogado se chama "salsa-d'água" e a orelha-fria se chama "orelha-de-viúva", em todo lugar. No herbário ela só aparece depois de vista, e com o nome errado. O sinal continua no modelo, e a feira paga mais por ela.
+- **Quem ensina**: Dona Quitéria (flores, amarga e as salsas), Mestra Iria (o que cura e as salsas; cobra 10 cobres) e Ymra (fungos, raiz, resina e a Pálida). Na conversa, "Mostrar uma erva" lista o que está na mochila. Quitéria e Ymra ficam com uma planta como pagamento. Quem ensina uma das parecidas ensina as duas. Ninguém ensina a quem tem a relação muito ruim com ela.
+- **Save**: o degrau fica em `eco.know` (chaves `h:<espécie>`), que o save já guardava. Testado: aprender, salvar, zerar e recarregar devolve o degrau. Novo jogo começa sem nada.
+- **Desempenho**: nada roda por quadro. A gravura é desenhada uma vez, ao abrir a ficha.
+- **Ainda não**: aprender por livro e por erro (comer a planta errada). O erro depende dos efeitos da fase 7.
