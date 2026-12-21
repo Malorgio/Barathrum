@@ -33,7 +33,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Interiores das casas novas: 15 abrem (o armazém da caravana fica fechado, é portão de carroça)
 - [x] Casas novas 20% maiores na planta e no pé-direito
-- [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
+- [x] Rotina: observado um dia inteiro (21/12). 0 rotas falhas e presos só momentâneos, depois de corrigir os apelidos repetidos entre as cidades e o portão do curral
 - [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
 - [x] Casas antigas do moleiro, do ferreiro e a casa vazia abrem no próprio lugar, sem tela preta, com móveis do ofício e quem mora à mesa (21/12)
 - [x] Taverna e cabana abrem no próprio lugar, sem tela preta; não trancam no sino (21/12)

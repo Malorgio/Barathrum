@@ -113,7 +113,16 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
 - Medido em janelas de 35 s às 7h30 e às 17h30. Versão anterior: 1 preso às 7h30 (Abel) e 5 às 17h30 (Aldonça na fogueira). Com as casas maiores e ainda sem a correção: 1 preso e 4 rotas falhas às 7h30 e 6 presos às 17h30 (a Zulmira entrou na lista, presa na ponta de uma cerca). Depois da correção: 0 presos e 0 falhas nas duas janelas.
 - Causa principal, antiga: um ponto exatamente em cima da linha de uma cerca não era empurrado para lado nenhum. Como a grade do mapa de passagem cai sobre cercas em coordenada inteira, o mapa via um corredor livre em cima da cerca. Agora quem está sobre a linha sai para um dos lados.
 - Posto que caiu dentro de uma casa aumentada (o do Brás, dentro da padaria) vai para fora da parede mais próxima.
-- Falta uma observação longa, de um dia inteiro de jogo.
+- **Observação de um dia inteiro (21/12/2026):** uma janela de 25 s por hora, das 5h às 23h, com o jogador na vila.
+  - **Antes da correção:** 49 rotas falhas. Quase todas vinham de apelidos repetidos entre as cidades.
+  - **Apelidos repetidos:** a vila e as cidades gravam no mesmo `V8.GENTE` e no mesmo `V8.corpoDe`. Por isso, Inês, Cosme e Berta de Derradeira, e Vasco e Tobias de Sete Selos, sobrescreviam os homônimos da vila, e Lino de Derradeira sobrescrevia o de Salmoura. O morador da vila ganhava a agenda e a descrição do outro: a Inês da vila tentava andar até Derradeira, e o taverneiro aparecia como "o homem que dorme do lado de fora".
+    - Os moradores das cidades ganharam apelidos únicos: `inespe`, `cosmepa`, `bertalinha`, `linocruz`, `vascocapa` e `tobiasselo`.
+    - Cada cidade avisa no console se um apelido repetir no futuro.
+  - **Portão do curral:** o mapa de passagem contava o portão fechado como parede, então Jeremias, dentro do curral, não achava rota para fora.
+    - O mapa agora conta o portão como passagem.
+    - Quem anda pela vila abre o portão ao chegar, e ele fecha sozinho 1,2 s depois que a pessoa passa.
+    - Se foi o jogador quem abriu, vale a regra de antes: o portão fecha quando ele se afasta.
+  - **Depois:** 0 rotas falhas no dia inteiro e 10 presos momentâneos, de 0 a 2 por hora (alguém parado 1,5 s num posto, na fogueira ou numa ronda), que se soltam sozinhos. Console sem erros.
 
 ## Terra arada
 

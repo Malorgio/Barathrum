@@ -39,7 +39,7 @@
    sumi:c=>[sol(5),P(7.6,-30,20,'posto',0,1),P(10,20,-30,'posto',0,-1),P(13,-50,-4,'posto',-1,0),P(16,30,22,'posto',0,1),D(20,c)],
    kenu:c=>[sol(6),P(7.1,OF.u+1.5,OF.v-1,'trabalho',OF.du,OF.dv),P(12,QUINTA.u-QUINTA.l/2-4,3,'trabalho',1,0),P(15,OF.u+1.5,OF.v-1,'trabalho',OF.du,OF.dv),D(21,c)],
    yaru:c=>[sol(7),P(7.5,-8,-16,'posto',0,-1),P(10.5,...pe(CABECAS[3],3),'posto',1,0),P(13,12,14,'posto',1,0),P(16,-20,6,'posto',-1,0),D(19.5,c)]};
-  for(const id in N){const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ukhumar) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
     if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
   /* ================= CAMINHO: GRADE SOBRE A MESA ================= */
   const CL=.8,Uo=-RM-34,Vo=-RM-2,NU=Math.ceil((RM+2-Uo)/CL),NV=Math.ceil((RM+2-Vo)/CL);let livre=null;/* a mesa e a rua da Chegada */
