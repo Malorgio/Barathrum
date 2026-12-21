@@ -53,7 +53,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | 6. Salmoura | 94%: cidade, doze moradores, bancas, barco, capela e seis casas por dentro; faltam dez casas por dentro |
 | 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
-| 9. Economia e caravana | 0% |
+| 9. Economia e caravana | caravana da estrada velha entre a vila e Salmoura no código (`85d-caravana.js`), sem teste no jogo |
 | 10. Auditoria, travessia, desempenho | 0% |
 
 ## Resultado da fase 2

@@ -48,7 +48,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Economia e caravana (fase 9)
 
 - [ ] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades
-- [ ] Caravana com horário, frete, atraso e assalto
+- [ ] Caravana com horário, frete, atraso e assalto (a da estrada velha, entre a vila e Salmoura, feita no código, sem teste no jogo; as outras cidades esperam existir)
 - [ ] Barco subindo os rios até as outras estradas
 - [ ] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar
 
