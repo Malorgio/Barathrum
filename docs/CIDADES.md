@@ -9,8 +9,8 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 | Lugar | Estrada | Chão hoje |
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
-| Ferrugal, noroeste, 2,9 km | estrada e cidade por fora | terraços, escada, trilho, elevador e laje da galeria; faltam gente, interiores e chefe |
-| Sete Selos, nordeste, 3,3 km | falta | idem; a estrada passaria por cima dos interiores, guardados entre x 240 e 1140 |
+| Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
+| Sete Selos, nordeste, 3,0 km | pronta (fase 1) | Garganta, Passo do Selo e o Vale do Pasto; a estrada passa a 62 m da faixa dos interiores |
 | Derradeira, oeste, 4 km | falta | idem |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
 
@@ -200,3 +200,28 @@ O Turno Perdido:
 - Se você sai da galeria ou morre, eles voltam para as bigornas.
 - Vencido o turno, "Riscar o quinto" no quadro da câmara fecha a fila, rende o Giz de osso e muda o que Celina, Agostinho e Brígida lembram.
 - O estado fica no save: chefe vencido, quadro riscado e grade aberta.
+
+## Sete Selos
+
+### Estrada e chão (fase 1, `16d-nordeste.js` e `84c-estrada-selos.js`)
+
+O mesmo molde de Ferrugal, espelhado para o nordeste.
+
+- A rua sai do portão nordeste e sobe em zigue-zague a Garganta, de 12 a 150 m.
+- Corta a crista no Passo do Selo, onde fica o marco dos sete círculos, um deles liso.
+- Desce o Vale do Pasto, que se abre de 90 m a quase 1,2 km de largura e chega à planície da cidade a 80 m de altura.
+- No total são 2,97 km.
+- O zigue-zague só se abre para o lado de lá da faixa dos interiores (x 240 a 1140, z −256). A estrada passa a 62 m dela, então os interiores não precisaram mudar de lugar.
+- O setor do nordeste vai de 6° a 98°. O Vale do Rio Frio continua por baixo: a malha dele lê o mesmo relevo, e a mata dele sai do leito da estrada.
+- Dois abrigos com fogo (do Passo e do Pasto), três sinos de curva e três perigos: a Garganta, o Pasto Sem Dono e os Postos Para Fora.
+- Na metade de baixo o pasto tira a mata.
+
+Medido no Mac, com o robô a 6,5 m/s:
+
+| Estrada | Média | Pior 10 s | Mediana |
+|---|---|---|---|
+| Sete Selos | 37,1 | 26,5 | 35,6 |
+| Ferrugal | 33 | 23,1 | 31,9 |
+| Salmoura | 37,5 | 24,3 | — |
+
+O pé fica a 3 cm da fita da estrada em seis pontos, do m300 ao m2900. O único degrau, de 33% logo depois do Passo, foi alisado em 120 m.
