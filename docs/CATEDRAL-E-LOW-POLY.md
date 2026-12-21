@@ -15,8 +15,8 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 2. Primeiro plano e rua da vila, antes e depois | 0% |
 | 3. Escala e textura por família de material | 0% |
 | 4. St. Cuthbert: massa e silhueta | 100%, aprovada com a torre de ~36 m |
-| 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 90%: alvenaria e vitral aprovados; portal, lâmpada, ex-votos, sino e pináculos em preview |
-| 6. Catedral por dentro | 0% |
+| 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 100%, aprovada ("Aprovo, interior") |
+| 6. Catedral por dentro | 90%: interior no lugar em preview (previas/68) |
 | 7. Luz, som sagrado, noite e névoa | 0% |
 | 8. Reauditoria e desempenho no M1 | 0% |
 
@@ -202,3 +202,47 @@ Foto: `previas/67-st-cuthbert-portal-sino.jpg`: portal de frente, arquivoltas, l
 - **Custo:** ~37 mil triângulos em 11 malhas, contando o sino e a lâmpada.
 
 Ainda falta na fase 5: a lasca do sino não aparece de frente (a boca partida fica virada para o norte), e as tabuinhas pintadas quase não se leem no escuro do portal.
+
+## Fase 6: St. Cuthbert por dentro (preview, aguardando aprovação)
+
+Prévia: `previas/68-st-cuthbert-interior.jpg` (nove quadros: nave da porta, padre diante do altar, nave de volta à porta, transepto com a escada da cripta, abóbada, nave lateral, altar à noite, portal aberto, cruzeiro de fora).
+
+**Entra-se andando, sem tela preta.** A antiga zona `catedral` (teleporte para outro lugar do mapa) não é mais alcançável da vila: as interações "Porta principal", "Brecha no vitral" e afins foram retiradas. O código da zona continua em `game-source.html` e pode ser apagado na fase 8.
+
+O que foi feito, todo em `src/v8/89d-st-cuthbert.js`:
+
+- **Paredes ocas.** As caixas maciças viraram paredes com espessura de 0,8–0,9 m. Os vãos de janela e de porta são recortados na pedra, e o vitral fica dentro do vão. A base da torre é oca, com forro de tábua a 6 m e um arco que dá para a nave.
+- **Nave.** Arcadas em ogiva entre os pilares, cada pilar com meia coluna, capitel de folha e fuste que sobe até a abóbada. Claraboia acima das arcadas. Abóbada de berço quebrado com nervuras e cumeeira. As naves laterais têm forro de tábua.
+- **Cruzeiro.** A abóbada e o telhado da nave atravessam o cruzeiro até o coro. Os braços do transepto abrem por arcos diafragma com tímpano. Um recorte no shader esconde a água do telhado do transepto que entrava na abóbada.
+- **Abside.** Meia cúpula com janelas recortadas nas sete faces.
+- **Lajeado.** O piso fica a 0,25 m acima do adro, com o caminho do meio da nave mais gasto e lápides no transepto. O terreno subia até 1,5 m sob o coro e furava o piso: a malha do chão é rebaixada só dentro das paredes, e o capim é zerado na planta da igreja.
+- **Mobiliário.**
+  - bancos gastos, com falhas e um torto;
+  - presbitério em dois degraus, altar de pedra com toalha, castiçais e uma cruz de madeira;
+  - púlpito com escadinha;
+  - pia batismal com tampa;
+  - caixa das esmolas (a interação de doar foi para ela);
+  - archote no suporte (a "Pegar tocha" antiga foi para ele);
+  - três bandejas de velas votivas diante dos degraus (a missão das velas da Benzedeira continua valendo).
+- **Descida à cripta.** Fica no braço leste do transepto: parapeito, nove degraus e grade de ferro no fundo. "Descer à cripta" leva à cripta antiga, e "Subir a St. Cuthbert" volta para a escada. A boca preta ao lado da capela velha saiu. A cripta passou a se chamar "Cripta de St. Cuthbert"; o mapa e o marcador da missão do badalo apontam para a escada.
+- **Passo e câmera.**
+  - `pisoH` devolve o lajeado, os degraus e a escada;
+  - `terrainAt` devolve abrigo ("lajes de St. Cuthbert");
+  - `collide` empurra o jogador para fora de pilares, bancos, altar, púlpito, pia, parapeito e abside;
+  - o contorno de `V8.muro` tem a porta aberta;
+  - `V8.casasBatem` prende a câmera dentro das paredes e abaixo da abóbada.
+- **Luz.** Dentro da planta da igreja, a luz indireta do céu cai pela metade, no mesmo padrão das casas. O vitral, visto de dentro, deixa passar luz de dia e acende âmbar à noite. A luz de velas e a luz própria do interior ficam para a fase 7.
+- **Gente.** O padre passa a tarde (13h–17h) diante do altar e dorme na sacristia, na base da torre. A rota dele entra pela porta e sobe a nave pelo corredor do meio (testado: chega ao posto). A Benzedeira atende no posto dela, no adro.
+
+**Medições** (Mac de teste, com outra cópia do jogo aberta por outra sessão, então não valem como medição final):
+
+- igreja: 54 mil triângulos, 13 malhas (antes eram 37 mil);
+- FPS fora: mercado 23,7, adro 22,7;
+- FPS dentro: nave 22,2 com 654 chamadas, cruzeiro olhando a porta 32,7.
+
+Dentro, a vila inteira ainda é desenhada atrás das paredes. Esconder o que fica fora quando a câmera está dentro da igreja é a primeira tarefa da fase 8.
+
+**Pendências.**
+
+- O padre não sobe os degraus do presbitério, porque a altura dos moradores não segue o `pisoH`; o posto dele ficou diante dos degraus.
+- A escada da cripta fica muito escura de dia: a fase 7 põe uma lamparina.

@@ -1668,7 +1668,7 @@ function spawnEnemies(){
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
   vila:{name:'A Vila',sub:'ninguém sai',fy:null},
-  cripta:{name:'Cripta da Capela',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
+  cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
   catedral:{name:'Catedral Sitiada',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
   masmorra:{name:'Masmorra do Castelo',sub:'celas de quem tentou sair',fy:-16,cx:480,cz:-256},
@@ -2750,7 +2750,7 @@ let bellTrapArmed=true;
     ()=>teleport('vila',0,-45.5,0));
 }
 /* saídas das dungeons */
-addInteract('cripta',240,-231.5,3,'Subir à capela',()=>teleport('vila',6.5,-30.5,0));
+addInteract('cripta',240,-231.5,3,'Subir a St. Cuthbert',()=>teleport('vila',10.5,-60.2,0));
 addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29,19.5,Math.PI/2));
 /* ---- exterior: catedral sitiada ao norte ---- */
 {
@@ -4169,7 +4169,7 @@ const PLACES=[
   {id:'fogueira',name:'a fogueira',x:0,z:0,r:14},
   {id:'poco',name:'o poço',x:9.5,z:8,r:16},
   {id:'capela',name:'a capela',x:0,z:-40,r:24},
-  {id:'cripta',name:'a cripta',x:6.2,z:-32.4,r:15},
+  {id:'cripta',name:'a cripta',x:10.5,z:-62,r:15},
   {id:'catedral',name:'a catedral sitiada',x:0,z:-52,r:26},
   {id:'mina',name:'a boca da mina',x:-31,z:18.6,r:20},
   {id:'plantacao',name:'a plantação',x:-23,z:11,r:22},
@@ -4206,7 +4206,7 @@ function updateDiscovery(){
 }
 function questTarget(){
   if(quests.herb===1)return quests.qherb?[-4.5,-30,'a benzedeira']:[-24,8,'erva amarga'];
-  if(quests.bell===1)return quests.clapper?[4.5,-33.5,'o sineiro']:[6.2,-32.4,'a cripta'];
+  if(quests.bell===1)return quests.clapper?[6.2,-26.5,'o sineiro']:[10.5,-62,'a cripta'];
   if(quests.food===1)return[-13,14.5,'a casa vazia'];
   if(quests.candles===1)return[0,-31,'as velas da capela'];
   if(quests.herb===0)return[-4.5,-30,'a benzedeira'];
@@ -4373,7 +4373,7 @@ const CC0_TEX={"stone": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     g.moveTo(px+6,py-6);g.lineTo(px-6,py+6);g.stroke();
     g.fillStyle=blood;g.font='italic 600 19px Georgia,serif';
     g.fillText(ql,px,py-20);}
-  const zoneMark={cripta:[6.2,-32.4,'você está sob a capela'],
+  const zoneMark={cripta:[10.5,-62,'você está sob St. Cuthbert'],
     mina:[-31,18.6,'você está sob a terra'],
     catedral:[0,-52,'você está na catedral']};
   let px,pz,note=null;

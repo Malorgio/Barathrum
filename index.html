@@ -53765,7 +53765,7 @@ if ( typeof window !== 'undefined' ) {
 }
 
 
-const T3={ACESFilmicToneMapping,AdditiveBlending,AmbientLight,BackSide,Bone,Box3,BoxGeometry,BufferAttribute,BufferGeometry,CanvasTexture,CatmullRomCurve3,CircleGeometry,ClampToEdgeWrapping,Clock,Color,ConeGeometry,CustomBlending,CylinderGeometry,DataTexture,DataUtils,DirectionalLight,DodecahedronGeometry,DoubleSide,DynamicDrawUsage,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FloatType,FogExp2,FrontSide,Group,HalfFloatType,HemisphereLight,IcosahedronGeometry,InstancedBufferAttribute,InstancedBufferGeometry,InstancedMesh,LatheGeometry,Layers,LinearFilter,LinearMipmapLinearFilter,MathUtils,Matrix3,Matrix4,Mesh,MeshBasicMaterial,MeshLambertMaterial,MeshStandardMaterial,MirroredRepeatWrapping,NearestFilter,NoColorSpace,NormalBlending,Object3D,OctahedronGeometry,OneFactor,OneMinusSrcAlphaFactor,PCFSoftShadowMap,PMREMGenerator,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,RGBAFormat,Raycaster,RedFormat,RepeatWrapping,RingGeometry,SRGBColorSpace,Scene,ShaderChunk,ShaderLib,ShaderMaterial,Shape,ShapeGeometry,Skeleton,SkinnedMesh,Sphere,SphereGeometry,SplineCurve,Sprite,SpriteMaterial,TextureLoader,TorusGeometry,TubeGeometry,Uint16BufferAttribute,Vector2,Vector3,Vector4,WebGLRenderTarget,WebGLRenderer};
+const T3={ACESFilmicToneMapping,AdditiveBlending,AmbientLight,BackSide,Bone,Box3,BoxGeometry,BufferAttribute,BufferGeometry,CanvasTexture,CatmullRomCurve3,CircleGeometry,ClampToEdgeWrapping,Clock,Color,ConeGeometry,CustomBlending,CylinderGeometry,DataTexture,DataUtils,DirectionalLight,DodecahedronGeometry,DoubleSide,DynamicDrawUsage,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FloatType,FogExp2,FrontSide,Group,HalfFloatType,HemisphereLight,IcosahedronGeometry,InstancedBufferAttribute,InstancedBufferGeometry,InstancedMesh,LatheGeometry,Layers,LinearFilter,LinearMipmapLinearFilter,MathUtils,Matrix3,Matrix4,Mesh,MeshBasicMaterial,MeshLambertMaterial,MeshStandardMaterial,MirroredRepeatWrapping,NearestFilter,NoColorSpace,NormalBlending,Object3D,OctahedronGeometry,OneFactor,OneMinusSrcAlphaFactor,PCFSoftShadowMap,PMREMGenerator,Path,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,RGBAFormat,Raycaster,RedFormat,RepeatWrapping,RingGeometry,SRGBColorSpace,Scene,ShaderChunk,ShaderLib,ShaderMaterial,Shape,ShapeGeometry,Skeleton,SkinnedMesh,Sphere,SphereGeometry,SplineCurve,Sprite,SpriteMaterial,TextureLoader,TorusGeometry,TubeGeometry,Uint16BufferAttribute,Vector2,Vector3,Vector4,WebGLRenderTarget,WebGLRenderer};
 
 
 
@@ -54713,7 +54713,7 @@ function spawnEnemies(){
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
   vila:{name:'A Vila',sub:'ninguém sai',fy:null},
-  cripta:{name:'Cripta da Capela',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
+  cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
   catedral:{name:'Catedral Sitiada',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
   masmorra:{name:'Masmorra do Castelo',sub:'celas de quem tentou sair',fy:-16,cx:480,cz:-256},
@@ -55795,7 +55795,7 @@ let bellTrapArmed=true;
     ()=>teleport('vila',0,-45.5,0));
 }
 /* saídas das dungeons */
-addInteract('cripta',240,-231.5,3,'Subir à capela',()=>teleport('vila',6.5,-30.5,0));
+addInteract('cripta',240,-231.5,3,'Subir a St. Cuthbert',()=>teleport('vila',10.5,-60.2,0));
 addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29,19.5,Math.PI/2));
 /* ---- exterior: catedral sitiada ao norte ---- */
 {
@@ -57214,7 +57214,7 @@ const PLACES=[
   {id:'fogueira',name:'a fogueira',x:0,z:0,r:14},
   {id:'poco',name:'o poço',x:9.5,z:8,r:16},
   {id:'capela',name:'a capela',x:0,z:-40,r:24},
-  {id:'cripta',name:'a cripta',x:6.2,z:-32.4,r:15},
+  {id:'cripta',name:'a cripta',x:10.5,z:-62,r:15},
   {id:'catedral',name:'a catedral sitiada',x:0,z:-52,r:26},
   {id:'mina',name:'a boca da mina',x:-31,z:18.6,r:20},
   {id:'plantacao',name:'a plantação',x:-23,z:11,r:22},
@@ -57251,7 +57251,7 @@ function updateDiscovery(){
 }
 function questTarget(){
   if(quests.herb===1)return quests.qherb?[-4.5,-30,'a benzedeira']:[-24,8,'erva amarga'];
-  if(quests.bell===1)return quests.clapper?[4.5,-33.5,'o sineiro']:[6.2,-32.4,'a cripta'];
+  if(quests.bell===1)return quests.clapper?[6.2,-26.5,'o sineiro']:[10.5,-62,'a cripta'];
   if(quests.food===1)return[-13,14.5,'a casa vazia'];
   if(quests.candles===1)return[0,-31,'as velas da capela'];
   if(quests.herb===0)return[-4.5,-30,'a benzedeira'];
@@ -57418,7 +57418,7 @@ const CC0_TEX={"stone": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
     g.moveTo(px+6,py-6);g.lineTo(px-6,py+6);g.stroke();
     g.fillStyle=blood;g.font='italic 600 19px Georgia,serif';
     g.fillText(ql,px,py-20);}
-  const zoneMark={cripta:[6.2,-32.4,'você está sob a capela'],
+  const zoneMark={cripta:[10.5,-62,'você está sob St. Cuthbert'],
     mina:[-31,18.6,'você está sob a terra'],
     catedral:[0,-52,'você está na catedral']};
   let px,pz,note=null;
@@ -65860,7 +65860,7 @@ class V8Geo{
   dinis:{q:27,n:'Dinis Anzol',a:'o Pescador',c:'o homem de vara, na beira do lago',i:40,m:'barraco do lago',o:'pescador',r:{tome:'tio',joana:'vende a ela e se demora'},j:'Fala com o lago primeiro, com você depois.',h:'Não sabe nadar. Acha que é por isso que o lago o respeita.',v:{c1:0x3a4238,hat:'palha',rolled:1,beard:.04},
    t:'Não bate o pé. Eles contam.',d:['Peixe sinistro paga bem na praça. Mas se ele olhar de volta, solta.','Vento leste, linha curta.','O lago sobe quando ninguém olha. Finquei uma vara pra provar.'],u:'De noite quem pesca é ele.',w:'Gelo fino fala. Aprende a língua antes de pisar.',g:[12,'Fisguei uma mão. Ela abriu, soltou o anzol e desceu. Educada.',null],k:['A vara que finquei sumiu. Tem outra no lugar. Mais velha.','Entrei até o joelho. Primeira vez. A Joana segurou minha mão.'],s:'peixe',z:[[5.5,29,35,'posto'],[12,11.4,12,'mercado'],[13.5,29,35,'posto'],[18,1,7,'fogueira'],[20.5,11.1,40.4,'recolhido']]},
   padre:{q:28,n:'Padre Anselmo',a:'o Padre',c:'o homem de batina, na porta da capela',i:57,m:'sacristia',o:'padre',r:{elias:'discutem quem manda na corda',lazaro:'trabalham juntos',martim:'encomendou pregos mais compridos'},j:'Ouve bem. Responde com outra pergunta.',h:'Veio por uma missa. A estrada não o deixou voltar. São onze anos.',v:{old:.7,c1:0x1e1b1a,dress:1,fem:0,bald:1,hood:0,hat:0,shawl:0,beard:0},
-   t:'Confessa, filho. A névoa escuta, mas eu escuto primeiro.',d:['Fé é ficar na porta quando ninguém vem.','Enterrei gente boa este mês. E gente. Dá o mesmo trabalho.','A capela tem um andar a mais para baixo. Sempre teve.'],u:'A porta fica destrancada. É a única.',w:'Traz os pés pra perto da vela. Deus não repara.',g:[15,'Os pregos compridos são pra porta da cripta. Alguém os tira. Por dentro.',null],k:['Escrevi ao bispo onze cartas. Chegou resposta hoje. A letra é minha.','Queimei as cartas. Rezei por mim, pra variar. Ficou mais leve a batina.'],s:'bencao',z:[[6,2.6,-24.6,'posto'],[10,-40,27,'posto'],[13,2.6,-24.6,'posto'],[20.5,2,-34,'recolhido']]},
+   t:'Confessa, filho. A névoa escuta, mas eu escuto primeiro.',d:['Fé é ficar na porta quando ninguém vem.','Enterrei gente boa este mês. E gente. Dá o mesmo trabalho.','A capela tem um andar a mais para baixo. Sempre teve.'],u:'A porta fica destrancada. É a única.',w:'Traz os pés pra perto da vela. Deus não repara.',g:[15,'Os pregos compridos são pra porta da cripta. Alguém os tira. Por dentro.',null],k:['Escrevi ao bispo onze cartas. Chegou resposta hoje. A letra é minha.','Queimei as cartas. Rezei por mim, pra variar. Ficou mais leve a batina.'],s:'bencao',z:[[6,2.6,-24.6,'posto'],[10,-40,27,'posto'],[13,0,-64.6,'posto'],[17,2.6,-24.6,'posto'],[20.5,2,-34,'recolhido']]},
   rodrigo:{q:29,n:'Rodrigo Tranca',a:'o Guarda',c:'o guarda do portão norte',i:35,m:'guarita norte',o:'guarda do portão norte',r:{mateus:'divide a guarda',quim:'foi soldado dele'},j:'Repete a ordem para acreditar nela.',h:'Assumiu na manhã em que o Capitão Heitor não voltou.',v:{archetype:'guarda'},
    t:'Nome, destino e hora de volta. O terceiro é o que importa.',d:['Portão abre com sol. Sem sol, é parede.','Contei vinte saindo este ano. Voltaram vinte e um.','Se te chamarem de fora com a minha voz, não sou eu.'],u:'Ninguém sai. Ninguém entra. Nem eu.',w:'Lança gela na mão. Enrolei pano. Conselho de graça.',g:[14,'O vigésimo primeiro entrou comigo de serviço. Eu disse o nome dele no registro. Não lembro o nome.',null],k:['Achei o registro. A página tem a minha letra e a tinta ainda molha.','Arranquei a página e dei ao padre. Hoje contei vinte. Vinte.'],s:'caminho',z:[[0,16,-41,'posto']]},
   vasco:{q:30,n:'Vasco',a:'Sem-Senhor',c:'o homem de escamas que não guarda a espada',i:42,m:'canto da taverna',o:'mercenário sem senhor',r:{catarina:'lutaram do mesmo lado uma vez',rodrigo:'recusou a farda dele'},j:'Cortês. Conta as saídas de cada lugar.',h:'O último senhor o dispensou numa carta. A carta chegou antes da batalha.',v:{archetype:'mercenario'},
@@ -70249,24 +70249,29 @@ const V8dom=[];
    Esta fase decide só forma, tamanho e lugar. Pedra entalhada, vitral, portal, sino e interior
    vêm nas fases 5 a 7 (docs/CATEDRAL-E-LOW-POLY.md). */
 {
-  const hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z),{M4,relevo}=V8.oficina,R=V8.rnd(1187),r_=(a,b)=>a+(b-a)*R();
+  const clamp=V8.clamp||((x,a,b)=>Math.max(a,Math.min(b,x))),hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z),{M4,relevo}=V8.oficina,R=V8.rnd(1187),r_=(a,b)=>a+(b-a)*R();
   /* eixo: u para leste, v para o norte a partir da fachada; o portal olha a rua norte */
   const Z0=-28.5,X=u=>u,Zv=v=>Z0-v;
   let MN=99,FL=-99;for(let u=-13;u<=13;u+=1)for(let v=0;v<=52;v+=1){const h=groundH(u,Zv(v));MN=Math.min(MN,h);FL=Math.max(FL,h);}
   FL=groundH(0,Z0+1)+.45;const B0=MN-.6-FL;/* base da fundação, abaixo do chão mais baixo */
   /* ---- tirar o que estava ali: capela de caixa, fachada, torres, barricadas, cerco, velas ---- */
-  {const vivos=new Set((typeof villagers!=='undefined'?villagers:[]).map(v=>v.g)),fora=o=>{const p=o.position;return!(p.x>-17&&p.x<17&&p.z>-61&&p.z<-30.4)||hyp(p.x-7,p.z+34)<3;};
+  {const vivos=new Set((typeof villagers!=='undefined'?villagers:[]).map(v=>v.g)),fora=o=>{const p=o.position;return!(p.x>-17&&p.x<17&&p.z>-61&&p.z<-30.4)&&!(hyp(p.x-7,p.z+34)<3&&false);};
     for(const o of[...scene.children]){if(o.userData.keep||vivos.has(o)||o===camera||o.isDirectionalLight||o.isHemisphereLight||o.isAmbientLight)continue;if(!(o.isMesh||o.isGroup||o.isPointLight||o.isPoints))continue;if(fora(o))continue;scene.remove(o);}
     for(let i=obstacles.length-1;i>=0;i--){const b=obstacles[i];if(b.x>-17&&b.x<17&&b.z>-61&&b.z<-37)obstacles.splice(i,1);}
     const k=HOSTILE_ZONES.findIndex(z=>z.id==='catedralFora');if(k>=0)HOSTILE_ZONES.splice(k,1);
     const pl=PLACES.find(p=>p.id==='catedral');if(pl){pl.name='a Igreja de St. Cuthbert';pl.x=0;pl.z=-44;pl.r=30;}}
   /* ---- materiais: pedra da vila clareada para calcário; ardósia escura; vidro fosco ---- */
-  const pedM=V8.rockM.clone();pedM.color.setRGB(1.55,1.47,1.33);pedM.userData.v8a=true;const ardM=new T3.MeshStandardMaterial({color:0x4b4f57,roughness:.82,metalness:.05,bumpMap:relevo,bumpScale:1.1,vertexColors:true});ardM.userData.v8a=true;
-  const vidM=new T3.MeshStandardMaterial({color:0x1c2026,roughness:.35,metalness:.25,vertexColors:true});vidM.userData.v8a=true;
+  const pedM=V8.rockM.clone();pedM.color.setRGB(1.55,1.47,1.33);pedM.userData.v8a=true;const ardM=new T3.MeshStandardMaterial({side:T3.DoubleSide,color:0x4b4f57,roughness:.82,metalness:.05,bumpMap:relevo,bumpScale:1.1,vertexColors:true});ardM.userData.v8a=true;
+  const vidM=new T3.MeshStandardMaterial({side:T3.DoubleSide,color:0x1c2026,roughness:.35,metalness:.25,vertexColors:true});vidM.userData.v8a=true;
   const ceraM=new T3.MeshStandardMaterial({color:0xcdbd98,roughness:.55,vertexColors:true});ceraM.userData.v8a=true;
   const lampVM=new T3.MeshStandardMaterial({color:0x4a3c24,roughness:.25,metalness:.1,transparent:true,opacity:.42,emissive:0xff9a40,emissiveIntensity:.05,vertexColors:true,depthWrite:false});lampVM.userData.v8a=true;
   const chamaM=new T3.MeshBasicMaterial({color:0xffb24a,side:T3.DoubleSide,vertexColors:true,toneMapped:false});chamaM.userData.v8a=true;
   const bronzeM=new T3.MeshStandardMaterial({color:0x5c4a2e,roughness:.5,metalness:.7,vertexColors:true});bronzeM.userData.v8a=true;
+  const uIn={value:.5};
+  const sombraDentro=m=>{const a=m.onBeforeCompile;m.onBeforeCompile=sh=>{a&&a.call(m,sh);sh.uniforms.uIn=uIn;sh.uniforms.uZ0={value:Z0};if(!/varying vec3 vW;/.test(sh.vertexShader)){sh.vertexShader='varying vec3 vW;\n'+sh.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');sh.fragmentShader='varying vec3 vW;\n'+sh.fragmentShader;}
+    sh.fragmentShader='uniform float uIn;uniform float uZ0;\nfloat stDentro(vec3 p,float z0){float u=p.x,v=z0-p.z;float d=0.;if(abs(u)<3.15&&v>.85&&v<7.15)d=1.;if(abs(u)<7.65&&v>8.0&&v<30.8)d=1.;if(abs(u)<12.25&&v>30.0&&v<37.25)d=1.;if(abs(u)<4.35&&v>30.0&&v<46.)d=1.;if(v>=46.&&length(vec2(u,v-46.))<4.45)d=1.;return d;}\n'+sh.fragmentShader.replace('#include <aomap_fragment>','#include <aomap_fragment>\nif(stDentro(vW,uZ0)>.5){reflectedLight.indirectDiffuse*=uIn;reflectedLight.indirectSpecular*=uIn*.5;}');};m.customProgramCacheKey=()=>'stDentro'+(a?a.toString().length:0);return m;};
+  const madI=sombraDentro(V8.oficina.madF.clone());madI.userData.v8a=true;
+  const linhoM=sombraDentro(new T3.MeshStandardMaterial({color:0xcfc6b2,roughness:.95,vertexColors:true}));linhoM.userData.v8a=true;
   const brM=new T3.MeshStandardMaterial({color:0x5a4a30,roughness:.5,metalness:.65,vertexColors:true});brM.userData.v8a=true;
   /* ---- alvenaria no shader: fiada, junta, pedra de cada era, fuligem, escorrido e musgo ao norte ---- */
   const GLSL_H='varying vec3 vW;varying vec3 vWN;uniform float uFL;\nfloat h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x),f.y);}\n';
@@ -70289,7 +70294,7 @@ const V8dom=[];
     vec3 dW=ex<ey?tW*(fx<L*.5?-1.:1.):bW*(fy<CH*.5?-1.:1.);dW*=bev*.55*(1.-musgo*.6);`)
     .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=min(1.,roughnessFactor+J*.04+musgo*.08);')
     .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(dW,0.)).xyz);');};
-  pedM.customProgramCacheKey=()=>'stCuthbertPedra';
+  sombraDentro(pedM);
   /* vitral: losangos de chumbo, cor por vidro, gasto, quebrado aqui e ali; aceso por dentro à noite */
   const uLuz={value:0};
   vidM.onBeforeCompile=sh=>{VS(sh);sh.uniforms.uLuz=uLuz;sh.fragmentShader='uniform float uLuz;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+PLANO+`
@@ -70298,8 +70303,10 @@ const V8dom=[];
     vec3 vc=k<.14?vec3(.10,.14,.26):k<.24?vec3(.27,.08,.06):k<.33?vec3(.34,.25,.09):k<.39?vec3(.12,.18,.10):vec3(.30,.30,.26)*(.8+.3*h21(cel+3.));
     float gasto=.45+.4*vn(q*2.3)*vn(q*.6+4.),quebra=step(.955,h21(cel*1.31+5.));vc*=gasto*(1.-quebra*.85);
     diffuseColor.rgb=mix(vc*.42,vec3(.03,.028,.026),chumbo);float vit=(1.-chumbo)*(1.-quebra);`)
-    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vc*vec3(1.,.74,.46)*vit*uLuz*2.6;');};
+    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vc*vec3(1.,.74,.46)*vit*uLuz*2.6;if(!gl_FrontFacing)totalEmissiveRadiance+=vc*vit*(1.-uLuz)*.6;');};
   vidM.customProgramCacheKey=()=>'stCuthbertVitral';
+  /* a água do transepto não entra no cruzeiro: dentro do volume da abóbada da nave, a ardósia some */
+  ardM.onBeforeCompile=sh=>{VS(sh);sh.uniforms.uZ0={value:Z0};sh.fragmentShader='uniform float uZ0;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n{float u=abs(vW.x),v=uZ0-vW.z;if(u<4.7&&v>29.5&&v<38.5){float e=uFL+13.3+sqrt(max(0.,51.6-(u+2.58)*(u+2.58)));if(vW.y<e+.05)discard;}}');};ardM.customProgramCacheKey=()=>'stArdosia';
   bronzeM.onBeforeCompile=sh=>{VS(sh);sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nfloat pt=smoothstep(.45,.75,vn(vW.xy*3.1+vW.z*2.)*.7+vn(vec2(vW.x*9.,vW.y*1.5))*.3+(1.-smoothstep(uFL+18.,uFL+19.6,vW.y))*.0);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.24,.32,.27),pt*.42);').replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor*=1.-pt*.7;');};
   bronzeM.customProgramCacheKey=()=>'stCuthbertBronze';
   const L=new Map(),em=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;},I4=new T3.Matrix4();
@@ -70307,6 +70314,17 @@ const V8dom=[];
   const mundoUV=(g,s)=>{g=g.index?g.toNonIndexed():g;g.computeVertexNormals();const p=g.attributes.position,n=g.attributes.normal,u=new Float32Array(p.count*2);
     for(let i=0;i<p.count;i++){const X_=Math.abs(n.getX(i)),Y_=Math.abs(n.getY(i)),Z_=Math.abs(n.getZ(i)),x=p.getX(i),y=p.getY(i),z=p.getZ(i),q=Y_>X_&&Y_>Z_?[x,z]:X_>Z_?[z,y]:[x,y];u[i*2]=q[0]*s;u[i*2+1]=q[1]*s;}g.setAttribute('uv',new T3.BufferAttribute(u,2));return g;};
   const poe=(m,g,M,t=1,s=.22)=>{g=g.clone().applyMatrix4(M);em(m).push([mundoUV(g,m===pedM?s:.5),I4,t]);};
+  const PAR=[];/* retângulos (u0,u1,v0,v1) que seguram o passo, em coordenadas da igreja */
+  const ogivaP=(w,h,dx=0,dy=0)=>{const q=ogiva(w,h,dy),P=new T3.Path();const pts=q.getPoints(10);P.moveTo(pts[0].x+dx,pts[0].y);for(let i=1;i<pts.length;i++)P.lineTo(pts[i].x+dx,pts[i].y);P.closePath();return P;};
+  /* parede: eixo 'v' = face olha para v (estende em u), eixo 'u' = face olha para u (estende em v); c0..c1 é a espessura */
+  const parede=(eixo,c0,c1,a0,a1,y0,y1,furos=[],m=pedM,t=1)=>{
+    if(!furos.length){if(eixo==='v')caixa(a0,a1,y0,y1,c0,c1,m,t);else caixa(c0,c1,y0,y1,a0,a1,m,t);}
+    else{const sh=new T3.Shape();sh.moveTo(a0,y0);sh.lineTo(a1,y0);sh.lineTo(a1,y1);sh.lineTo(a0,y1);sh.closePath();
+      for(const f of furos){if(f.t==='c'){const P=new T3.Path();P.absarc(f.a,f.y,f.r,0,Math.PI*2,false);sh.holes.push(P);}else sh.holes.push(ogivaP(f.w,f.h,f.a,f.y));}
+      const g=new T3.ExtrudeGeometry(sh,{depth:c1-c0,bevelEnabled:false,curveSegments:10});
+      if(eixo==='v')poe(m,g,M4(0,FL,Zv(c1)),t);else poe(m,g,M4(c0,FL,Zv(0),0,Math.PI/2,0),t);}
+    if(y0<2){const cs=furos.filter(f=>f.t!=='c'&&f.y<.6).map(f=>[f.a-f.w/2,f.a+f.w/2]).sort((p,q)=>p[0]-q[0]);let a=a0;
+      for(const[b0,b1]of cs){if(b0>a)PAR.push(eixo==='v'?[a,b0,c0,c1]:[c0,c1,a,b0]);a=Math.max(a,b1);}if(a<a1)PAR.push(eixo==='v'?[a,a1,c0,c1]:[c0,c1,a,a1]);}};
   const caixa=(u0,u1,y0,y1,v0,v1,m=pedM,t=1)=>poe(m,new T3.BoxGeometry(u1-u0,y1-y0,v1-v0),M4((u0+u1)/2,FL+(y0+y1)/2,Zv((v0+v1)/2)),t);
   /* empena: triângulo extrudado, em pedra */
   const empena=(u0,u1,y0,yt,v,e=.8,ao=0)=>{const s=new T3.Shape();s.moveTo(-(u1-u0)/2,0);s.lineTo((u1-u0)/2,0);s.lineTo(0,yt-y0);s.closePath();const g=new T3.ExtrudeGeometry(s,{depth:e,bevelEnabled:false});g.translate(0,0,-e/2);poe(pedM,g,M4((u0+u1)/2,FL+y0,Zv(v),0,ao),1);};
@@ -70350,7 +70368,9 @@ const V8dom=[];
     for(let k=0;k<3;k++){const uu=r_(u0+.4,u1-.4);if(Math.abs(uu)<m+.1)continue;caixa(uu-.22,uu+.22,y1-.05,y1+.004,v0-.01,v0+.12,pedM,.6);}}
 
   /* ================= TORRE SINEIRA SOBRE O PORTAL ================= */
-  caixa(-4,4,0,11,0,8);caixa(-3.7,3.7,11,17,.3,7.7);
+  parede('v',0,.9,-4,4,0,6.4,[{a:0,y:.2,w:2.2,h:4.4}]);parede('v',7.1,8,-4,4,0,6.4,[{a:0,y:.25,w:3.4,h:5.9}]);
+  parede('u',-4,-3.1,.9,7.1,0,6.4);parede('u',3.1,4,.9,7.1,0,6.4);caixa(-4,4,6.4,11,0,8);caixa(-3.7,3.7,11,17,.3,7.7);
+  /* forro de tabuado sob a sala dos sinos, com três vigas */caixa(-3.1,3.1,6.05,6.4,.9,7.1,madI,.75);for(const v of[2.4,4,5.6])caixa(-3.1,3.1,5.75,6.05,v-.18,v+.18,madI,.6);
   /* sineira aberta: quatro pilares e o vão por onde se vê o sino partido */
   for(const[a,b]of[[-3.5,.5],[3.5,.5],[-3.5,7.5],[3.5,7.5]])caixa(a-.85,a+.85,17,22.5,b-.85,b+.85,pedM,.95);
   caixa(-3.7,3.7,17,17.5,.3,7.7,pedM,.9);caixa(-3.9,3.9,22.5,23.4,.1,7.9,pedM,.95);
@@ -70378,8 +70398,9 @@ const V8dom=[];
   for(const[a,b]of[[-1,0],[1,0]]){contraforte(a*4,.6,a,0,13);contraforte(a*2.9,0,0,-1,13,1.0);}
   /* portal fundo: três arquivoltas e a porta escura */
   for(let k=0;k<3;k++){const w=3.6-k*.55,h=6.2-k*.55,g=new T3.ExtrudeGeometry(moldura(w+.6,h+.4,w,h,0),{depth:.36,bevelEnabled:false,curveSegments:10});poe(pedM,g,M4(0,FL+.2,Zv(-1.08+k*.36)),.92-k*.05);}
-  {const g=new T3.ShapeGeometry(ogiva(2.2,4.4),8);poe(V8.oficina.madF,g,M4(0,FL+.2,Zv(-.03)),.55);
-    /* ferragem forjada: três braços em cada folha */for(const y of[.9,2.2,3.4])for(const sx of[-1,1])poe(V8.oficina.ferF,new T3.BoxGeometry(.85,.09,.04),M4(sx*.5,FL+.2+y,Zv(-.06)),.38);}
+  /* as duas folhas abertas para dentro, encostadas na parede da torre; ferragem forjada nas tábuas */
+  for(const sx of[-1,1]){const u=sx*1.04,v=.95+.55;poe(V8.oficina.madF,new T3.BoxGeometry(.09,3.9,1.08),M4(u+sx*.05,FL+.25+1.95,Zv(v),0,0,0),.55);
+    for(const y of[.7,1.9,3.1])poe(V8.oficina.ferF,new T3.BoxGeometry(.03,.09,.86),M4(u-sx*.01,FL+.25+y,Zv(v),0,0,0),.38);}
   /* arquivoltas entalhadas: folhagem na de fora, figuras gastas na do meio, dentes na de dentro; colunelos com capitel */
   for(let k=0;k<3;k++){const w=3.6-k*.55,h=6.2-k*.55,zf=Zv(-1.08+k*.36)+.36+.04,pts=ogiva(w+.3,h+.2).getPoints(24).filter(p=>p.y>h*.55-.2);
     for(let i=0;i<pts.length;i+=k===1?2:1){const p=pts[i];if(i&&p.distanceTo(pts[i-(k===1?2:1)])<.05)continue;const x=p.x,y=FL+.2+p.y,an=Math.atan2(p.y-(h*.55),p.x);
@@ -70410,32 +70431,96 @@ const V8dom=[];
   janela('s',0,-.03,11.8,1.5,4.2);rosa('s',0,-.04,8.6,1.25);
 
   /* ================= NAVE, NAVES LATERAIS E ARCOBOTANTES ================= */
-  const NV0=8,NV1=30,NW=5,AW=8.4,HN=15.5,HA=7.2;
-  caixa(-NW,NW,0,HN,NV0,NV1);telhado(-NW,NW,NV0,NV1,HN,7.4);empena(-NW-.4,NW+.4,HN,HN+7.4,NV0+.3,.7);
-  for(const s of[-1,1]){caixa(s>0?NW:-AW,s>0?AW:-NW,0,HA,NV0+.4,NV1);
+  const NV0=8,NV1=30,NW=5,AW=8.4,HN=15.5,HA=7.2,T0=30,T1=38,TW=13;
+  const PIL=[NV0,13,17.4,21.8,26.2,NV1],JAN=[10.8,15.2,19.6,24,28.4],AB=13.3;/* pilares, janelas e arranque da abóbada */
+  for(const s of[-1,1]){const fur=[];for(let i=0;i<PIL.length-1;i++){const a=(i?PIL[i]+.55:PIL[i]+.4),b=(i<PIL.length-2?PIL[i+1]-.55:PIL[i+1]-.1);fur.push({a:(a+b)/2,y:0,w:b-a,h:6.8});}
+    for(const v of JAN)fur.push({a:v,y:HA+2.7,w:1.4,h:3.4});parede('u',s>0?4.3:-NW,s>0?NW:-4.3,NV0,NV1,0,HN,fur);}
+  caixa(-NW,-3.6,6.4,HN,NV0-.35,NV0+.4);caixa(3.6,NW,6.4,HN,NV0-.35,NV0+.4);
+  telhado(-NW,NW,NV0,T1,HN,7.4);empena(-NW-.4,NW+.4,HN,HN+7.4,NV0+.3,.7);
+  for(const s of[-1,1]){parede('u',s>0?AW-.8:-AW,s>0?AW:-AW+.8,NV0+.4,NV1,0,HA,JAN.map(v=>({a:v,y:1.6,w:1.3,h:3.6})));
+    /* forro de tábua das naves laterais */caixa(s>0?NW:-AW+.8,s>0?AW-.8:-NW,HA-.2,HA,NV0+.4,NV1,madI,.7);for(const v of PIL.slice(1,-1))caixa(s>0?NW:-AW+.8,s>0?AW-.8:-NW,HA-.45,HA-.2,v-.15,v+.15,madI,.55);
     {const w=AW-NW+.5,a=Math.atan2(2.6,w),g=new T3.BoxGeometry(w/Math.cos(a),.28,NV1-NV0+.2);poe(ardM,g,M4(s*(NW+AW)/2+s*.1,FL+HA+1.4,Zv((NV0+NV1)/2+.2),0,0,s*-a*-1*-1),1);}
     /* frente das naves laterais, ao lado da torre */caixa(s>0?4:-AW,s>0?AW:-4,0,HA,7.4,8.4,pedM,.97);
-    for(let v=NV0+2.6;v<NV1-1;v+=4.4){janela(s,s*AW,v+.2,1.6,1.3,3.6);janela(s,s*NW,v+.2,HA+2.7,1.4,4.6);
+    for(let v=NV0+2.6;v<NV1-1;v+=4.4){janela(s,s*AW,v+.2,1.6,1.3,3.6);janela(s,s*NW,v+.2,HA+2.7,1.4,3.4);
       contraforte(s*AW,v-1.3+.2,s,0,HA+3.4,1.0);pinaculo(s*(AW+.75),v-1.3+.2,HA+3.6,3.2,.34);
       /* arcobotante: do pilar à parede alta, um arco de pedras */
       const A=V(s*(AW+.5),HA+3.0,0),Bp=V(s*NW,HN-2.2,0),C=V(s*(AW-.2),HN-1.0,0);for(let i=0;i<7;i++){const t0=i/7,t1=(i+1)/7,P=t=>V((1-t)*(1-t)*A.x+2*(1-t)*t*C.x+t*t*Bp.x,(1-t)*(1-t)*A.y+2*(1-t)*t*C.y+t*t*Bp.y,0),p0=P(t0),p1=P(t1),l=p0.distanceTo(p1),an=Math.atan2(p1.y-p0.y,p1.x-p0.x);poe(pedM,new T3.BoxGeometry(l+.05,.42,.55),M4((p0.x+p1.x)/2,FL+(p0.y+p1.y)/2,Zv(v-1.3+.2),0,0,an),.9);}}}
 
   /* ================= TRANSEPTO, CRUZEIRO, CORO E ABSIDE ================= */
-  const T0=30,T1=38,TW=13;
-  caixa(-TW,TW,0,HN,T0,T1);telhado(-TW,TW,T0,T1,HN,7.4,true);
+  const TM=(T0+T1)/2;for(const s of[-1,1]){parede('u',s>0?TW-.8:-TW,s>0?TW:-TW+.8,T0,T1,0,HN,[{t:'c',a:TM,y:HN-3.6,r:2.2},{a:TM-2.3,y:2.2,w:1.3,h:5.2},{a:TM+2.3,y:2.2,w:1.3,h:5.2}]);
+    parede('v',T0,T0+.8,s>0?AW:-TW+.8,s>0?TW-.8:-AW,0,HN);parede('v',T0,T0+.8,s>0?NW:-AW,s>0?AW:-NW,HA,HN);parede('v',T1-.8,T1,s>0?NW:-TW+.8,s>0?TW-.8:-NW,0,HN);}
+  telhado(-TW,TW,T0,T1,HN,7.4,true);
   for(const s of[-1,1]){const g=new T3.Shape();g.moveTo(-(T1-T0)/2-.4,0);g.lineTo((T1-T0)/2+.4,0);g.lineTo(0,7.4);g.closePath();const ge=new T3.ExtrudeGeometry(g,{depth:.7,bevelEnabled:false});ge.translate(0,0,-.35);poe(pedM,ge,M4(s*(TW+.05),FL+HN,Zv((T0+T1)/2),0,Math.PI/2,0),1);
     rosa(s,s*TW,(T0+T1)/2,HN-3.6,2.2);janela(s,s*TW,(T0+T1)/2-2.3,2.2,1.3,5.2);janela(s,s*TW,(T0+T1)/2+2.3,2.2,1.3,5.2);
     for(const v of[T0,T1])contraforte(s*TW,v,s,0,HN-2,1.2),pinaculo(s*(TW+.8),v,HN-1.8,3.6,.4);}
   /* lanterna leve sobre o cruzeiro */
   {caixa(-1.6,1.6,HN+6.6,HN+9.4,T0+2.4,T0+5.6,pedM,.9);const g=new T3.LatheGeometry([V(0,5.2,0),V(.4,3.8,0),V(1.8,.2,0),V(2.2,0,0)],8);poe(ardM,g,M4(0,FL+HN+9.4,Zv(T0+4),0,Math.PI/8,0),1);}
-  const C1=46,CH=14.5;caixa(-NW,NW,0,CH,T1,C1);telhado(-NW,NW,T1,C1,CH,7.0);
+  const C1=46,CH=14.5;for(const s of[-1,1])parede('u',s>0?4.3:-NW,s>0?NW:-4.3,T1,C1,0,CH,[{a:40,y:2.8,w:1.3,h:6.4},{a:43.6,y:2.8,w:1.3,h:6.4},...(s>0?[{a:41.8,y:.25,w:1.1,h:2.5}]:[])]);
+  telhado(-NW,NW,T1,C1,CH,7.0);
   for(const s of[-1,1])for(let v=T1+2;v<C1;v+=3.6){janela(s,s*NW,v,2.8,1.3,6.4);contraforte(s*NW,v+1.8,s,0,CH-1.5,1.0);}
   /* abside: meia volta em sete faces, teto cônico de ardósia */
   {const r=NW,n=7,Hp=CH-.5;for(let i=0;i<n;i++){const a0=Math.PI*i/n,a1=Math.PI*(i+1)/n,am=(a0+a1)/2,l=2*r*Math.sin(Math.PI/n/2)+.05,cu=Math.cos(am)*r*Math.cos(Math.PI/n/2),cv=C1+Math.sin(am)*r*Math.cos(Math.PI/n/2);
-      poe(pedM,new T3.BoxGeometry(l,Hp,.9),M4(cu,FL+Hp/2,Zv(cv),0,-(am-Math.PI/2)+0,0).multiply(new T3.Matrix4()),1);
+      {const sh=new T3.Shape();sh.moveTo(-l/2,0);sh.lineTo(l/2,0);sh.lineTo(l/2,Hp);sh.lineTo(-l/2,Hp);sh.closePath();sh.holes.push(ogivaP(1.1,5.6,0,3.2));const g=new T3.ExtrudeGeometry(sh,{depth:.9,bevelEnabled:false,curveSegments:8});g.translate(0,0,-.45);
+        poe(pedM,g,M4(cu,FL,Zv(cv),0,-(am-Math.PI/2),0),1);PAR.push({ab:1,cu,cv,an:-(am-Math.PI/2),l});}
       if(i>0){const ab=a0,bu=Math.cos(ab)*(r+.2),bv=C1+Math.sin(ab)*(r+.2);contraforte(bu,bv,0,0,Hp-1.5,1.0);caixa(bu-.55,bu+.55,0,Hp-2.5,bv-.55,bv+.55,pedM,.92);}
       const wj=1.1,ju=Math.cos(am)*(r*Math.cos(Math.PI/n/2)+.47),jv=C1+Math.sin(am)*(r*Math.cos(Math.PI/n/2)+.47);const M=M4(ju,FL+3.2,Zv(jv),0,Math.PI/2-am+Math.PI/2*0+(-Math.PI/2),0);poe(vidM,new T3.ShapeGeometry(ogiva(wj,5.6),6),M4(ju,FL+3.2,Zv(jv),0,-(am-Math.PI/2)+Math.PI,0),1);}
     const g=new T3.ConeGeometry(r+.5,6.4,14,1,true,0,Math.PI);poe(ardM,g,M4(0,FL+Hp+3.2,Zv(C1),0,Math.PI/2,0),1);}
+
+  /* ================= POR DENTRO ================= */
+  const PISO=.25;
+  /* abóbada de berço quebrado: faixa entre o arco de dentro e o de fora; t = espessura */
+  const faixa=(w,t)=>{const r=w*.8,c=r-w/2,ap=Math.sqrt(r*r-c*c),ta=Math.acos(c/r),n=14,pt=(cx,rr,a)=>new T3.Vector2(cx+rr*Math.cos(a),rr*Math.sin(a)),sh=new T3.Shape();
+    const A0=Math.PI,A1=Math.PI-ta,B0=ta,B1=0;sh.moveTo(-w/2,0);
+    for(let i=1;i<=n;i++){const p=pt(c,r,A0+(A1-A0)*i/n);sh.lineTo(p.x,p.y);}for(let i=1;i<=n;i++){const p=pt(-c,r,B0+(B1-B0)*i/n);sh.lineTo(p.x,p.y);}
+    sh.lineTo(w/2+t,0);for(let i=1;i<=n;i++){const p=pt(-c,r+t,B1+(B0-B1)*i/n);sh.lineTo(p.x,p.y);}for(let i=1;i<=n;i++){const p=pt(c,r+t,A1+(A0-A1)*i/n);sh.lineTo(p.x,p.y);}sh.closePath();return[sh,ap];};
+  const abobV=(v0,v1,w,y,t=.3,m=pedM,tt=.95)=>{const[sh]=faixa(w,t);poe(m,new T3.ExtrudeGeometry(sh,{depth:v1-v0,bevelEnabled:false}),M4(0,FL+y,Zv(v1)),tt);};
+  const abobU=(u0,u1,vc,w,y,t=.3)=>{const[sh]=faixa(w,t);poe(pedM,new T3.ExtrudeGeometry(sh,{depth:u1-u0,bevelEnabled:false}),M4(u0,FL+y,Zv(vc),0,Math.PI/2,0),.95);};
+  abobV(NV0,C1,8.6,AB);for(const s of[-1,1])abobU(s>0?4.3:-TW+.8,s>0?TW-.8:-4.3,TM,T1-T0-1.6,HN-.55);
+  /* arco diafragma entre cruzeiro e cada braço: vão em ogiva baixo, tímpano cheio até a abóbada do braço */
+  {const w=T1-T0-1.6,yb=AB-w*.8*0-((w*.8)**2-(w*.8-w/2)**2)**.5,arco=(r,c,a0,a1,y0,n,out)=>{for(let i=0;i<=n;i++){const a=a0+(a1-a0)*i/n;out.push([c+r*Math.cos(a),y0+r*Math.sin(a)]);}};
+    const r=w*.8,c=r-w/2,ta=Math.acos(c/r),P=[];arco(r,c,Math.PI,Math.PI-ta,yb,12,P);arco(r,-c,ta,0,yb,12,P);const ys=HN-.55,rt=r+.35;P.push([w/2,ys]);arco(rt,-c,0,ta,ys,12,P);arco(rt,c,Math.PI-ta,Math.PI,ys,12,P);P.push([-w/2,ys]);
+    const sh=new T3.Shape();sh.moveTo(P[0][0],P[0][1]);for(const q of P.slice(1))sh.lineTo(q[0],q[1]);sh.closePath();
+    for(const s of[-1,1]){const g=new T3.ExtrudeGeometry(sh,{depth:.5,bevelEnabled:false,curveSegments:8});poe(pedM,g,M4(s*4.3+(s>0?0:-.5),FL,Zv(TM),0,Math.PI/2,0),.98);
+      /* a aduela do arco, mais clara */const g2=new T3.ExtrudeGeometry((()=>{const q=new T3.Shape(),A=[];arco(r,c,Math.PI,Math.PI-ta,yb,12,A);arco(r,-c,ta,0,yb,12,A);const B=[];arco(r+.32,-c,0,ta,yb,12,B);arco(r+.32,c,Math.PI-ta,Math.PI,yb,12,B);q.moveTo(A[0][0],A[0][1]);for(const p of A.slice(1))q.lineTo(p[0],p[1]);q.lineTo(w/2+.32,yb);for(const p of B)q.lineTo(p[0],p[1]);q.closePath();return q;})(),{depth:.6,bevelEnabled:false,curveSegments:8});
+      poe(pedM,g2,M4(s*4.3+(s>0?-.05:-.55),FL,Zv(TM),0,Math.PI/2,0),1.12);}}
+  /* nervura de cumeeira: corre no fecho das abóbadas */caixa(-.2,.2,AB+6.12,AB+6.42,NV0,C1,pedM,1.12);for(const s of[-1,1])caixa(s>0?4.8:-TW+.8,s>0?TW-.8:-4.8,HN-.55+4.5,HN-.55+4.8,TM-.2,TM+.2,pedM,1.12);
+  /* nervuras: arcos de pedra lavrada em cada pilar, mais claros */
+  for(const v of[...PIL.slice(1,-1),T0+.8,T1-.8]){const[sh]=faixa(8.0,.32);poe(pedM,new T3.ExtrudeGeometry(sh,{depth:.42,bevelEnabled:false}),M4(0,FL+AB,Zv(v+.21)),1.12);}
+  /* meia cúpula da abside, e o crescente que fecha entre ela e o berço do coro */
+  {const g=new T3.SphereGeometry(4.3,16,8,0,Math.PI,0,Math.PI/2);g.scale(1,1,1);const ix=g.index.array;for(let i=0;i<ix.length;i+=3){const a=ix[i];ix[i]=ix[i+1];ix[i+1]=a;}const nn=g.attributes.normal;for(let i=0;i<nn.count;i++)nn.setXYZ(i,-nn.getX(i),-nn.getY(i),-nn.getZ(i));
+    poe(pedM,g,M4(0,FL+AB,Zv(C1),0,Math.PI,0),.95);
+    const sh=new T3.Shape(),r=8.6*.8,c=r-4.3,ta=Math.acos(c/r),n=14;sh.moveTo(-4.3,0);for(let i=1;i<=n;i++){const a=Math.PI+((Math.PI-ta)-Math.PI)*i/n;sh.lineTo(c+r*Math.cos(a),r*Math.sin(a));}for(let i=1;i<=n;i++){const a=ta-ta*i/n;sh.lineTo(-c+r*Math.cos(a),r*Math.sin(a));}
+    for(let i=1;i<n;i++){const a=Math.PI*i/n;sh.lineTo(4.3*Math.cos(a),4.3*Math.sin(a));}sh.closePath();poe(pedM,new T3.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:false}),M4(0,FL+AB,Zv(C1)),.95);}
+  /* pilares: meia coluna em cada face, capitel de folha; fuste da nervura sobe até a abóbada */
+  for(const s of[-1,1])for(const v of PIL.slice(1,-1)){for(const f of[-1,1]){const u=s*4.65+f*.62;poe(pedM,new T3.CylinderGeometry(.27,.3,4.6,10),M4(u,FL+PISO+2.3,Zv(v)),1.05);poe(pedM,new T3.BoxGeometry(.7,.18,.7),M4(u,FL+PISO+.09,Zv(v)),.9);
+      poe(pedM,CRO,M4(u,FL+PISO+4.55,Zv(v),0,R(),0,.42,.3,.42),1.05);poe(pedM,new T3.BoxGeometry(.78,.14,.78),M4(u,FL+PISO+4.8,Zv(v)),1);}
+    poe(pedM,new T3.CylinderGeometry(.16,.16,AB-4.9,8),M4(s*4.15,FL+4.9+(AB-4.9)/2+PISO,Zv(v)),1.08);PAR.push([s*4.65-1.0,s*4.65+1.0,v-.3,v+.3]);}
+  /* bancos gastos, alguns faltando, um torto */
+  for(let v=10.2;v<25.5;v+=1.15)for(const s of[-1,1]){if(R()<.12)continue;const u0=s*.85,u1=s*3.85,cu=(u0+u1)/2,tw=R()<.08?r_(-.12,.12):0,t=r_(.62,.95);
+    poe(madI,new T3.BoxGeometry(3,.07,.42),M4(cu,FL+PISO+.46,Zv(v),0,tw,0),t);poe(madI,new T3.BoxGeometry(3,.5,.05),M4(cu,FL+PISO+.78,Zv(v+.2),-.12,tw,0),t*.9);
+    for(const e of[-1,1])poe(madI,new T3.BoxGeometry(.06,.9,.5),M4(cu+e*1.45,FL+PISO+.45,Zv(v+.05),0,tw,0),t*.85);PAR.push([Math.min(u0,u1),Math.max(u0,u1),v-.3,v+.32]);}
+  /* lajeado: grandes lajes gastas, mais escuras no meio da nave onde se pisa há séculos */
+  {const F=[[-3.1,3.1,.9,7.1],[-1.75,1.75,7.1,8.4],[-1.12,1.12,-.45,.9],[-7.6,7.6,8.4,30.8],[-12.2,9.5,30.8,37.2],[9.5,11.5,30.8,32.5],[9.5,11.5,36,37.2],[11.5,12.2,30.8,37.2],[-4.3,4.3,37.2,46]];
+    for(const[a,b,c,d]of F)caixa(a,b,-.4,PISO,c,d,pedM,.74);poe(pedM,new T3.CylinderGeometry(4.4,4.4,.65,16,1,false,-Math.PI/2,Math.PI),M4(0,FL+PISO-.325,Zv(46)),.74);
+    for(let v=9;v<30;v+=1.6)caixa(-.8,.8,PISO,PISO+.004,v,v+1.5,pedM,.62);
+    /* lápides no chão do transepto: nomes que ninguém mais lê */for(const[u,v]of[[-8,33],[-6,35.4],[-9.8,35.4],[6,33.2]])caixa(u-.45,u+.45,PISO,PISO+.01,v-.95,v+.95,pedM,.92);}
+  /* presbitério: dois degraus, altar de pedra com toalha, castiçais de ferro, cruz contida de madeira */
+  caixa(-4.3,4.3,PISO,PISO+.18,T1-.4,C1,pedM,.98);caixa(-4.3,4.3,PISO+.18,PISO+.36,T1,C1,pedM,1.02);{const g=new T3.CylinderGeometry(4.3,4.3,.36,16,1,false,-Math.PI/2,Math.PI);poe(pedM,g,M4(0,FL+PISO+.18,Zv(C1),0,0,0),1.02);}
+  const AL=43.6;caixa(-1.3,1.3,PISO+.36,PISO+1.36,AL-.5,AL+.5,pedM,1.05);caixa(-1.45,1.45,PISO+1.36,PISO+1.48,AL-.62,AL+.62,pedM,1.15);
+  poe(linhoM,new T3.BoxGeometry(2.7,.02,1.0),M4(0,FL+PISO+1.5,Zv(AL)),1);poe(linhoM,new T3.BoxGeometry(2.7,.55,.02),M4(0,FL+PISO+1.22,Zv(AL-.62)),.95);
+  for(const x of[-1.05,1.05]){poe(V8.oficina.ferF,new T3.CylinderGeometry(.03,.09,.55,6),M4(x,FL+PISO+1.76,Zv(AL+.2)),.35);poe(ceraM,new T3.CylinderGeometry(.035,.035,.32,8),M4(x,FL+PISO+2.2,Zv(AL+.2)),1);poe(chamaM,new T3.ConeGeometry(.018,.07,6),M4(x,FL+PISO+2.4,Zv(AL+.2)),1);}
+  poe(madI,new T3.BoxGeometry(.09,1.1,.07),M4(0,FL+PISO+2.05,Zv(AL+.4)),.6);poe(madI,new T3.BoxGeometry(.55,.08,.07),M4(0,FL+PISO+2.3,Zv(AL+.4)),.6);
+  PAR.push([-1.6,1.6,AL-.75,AL+.75]);
+  /* púlpito de pedra no pilar do lado do evangelho, com escadinha */
+  {const u=-3.35,v=21.8;poe(pedM,new T3.CylinderGeometry(.18,.25,1.5,8),M4(u,FL+PISO+.75,Zv(v)),1);poe(pedM,new T3.CylinderGeometry(.62,.42,1.05,8,1,true),M4(u,FL+PISO+2.0,Zv(v)),1.02);poe(pedM,new T3.CylinderGeometry(.42,.42,.12,8),M4(u,FL+PISO+1.5,Zv(v)),1);
+    for(let i=0;i<6;i++)caixa(u-.95-.05,u-.6,PISO,PISO+.25*(i+1),v-1.6+i*.25,v-1.35+i*.25,pedM,.9);PAR.push([u-1.1,u+.7,v-1.7,v+.7]);}
+  /* pia batismal na base da torre: bacia de pedra, tampa de madeira */
+  {const u=-1.9,v=3.9;poe(pedM,new T3.LatheGeometry([V(0,0,0),V(.35,0,0),V(.22,.15,0),V(.2,.6,0),V(.5,.75,0),V(.55,1.0,0),V(.48,1.02,0),V(0,.9,0)],10),M4(u,FL+PISO,Zv(v)),1.04);poe(madI,new T3.CylinderGeometry(.56,.56,.06,10),M4(u,FL+PISO+1.05,Zv(v)),.7);PAR.push([u-.6,u+.6,v-.6,v+.6]);}
+  /* boca da cripta no braço leste do transepto: parapeito, escada que desce, grade de ferro no fundo */
+  const ESC={u0:9.5,u1:11.5,v0:32.5,v1:36};
+  for(const[a,b,c,d]of[[ESC.u0-.25,ESC.u0,ESC.v0,ESC.v1+.25],[ESC.u1,ESC.u1+.25,ESC.v0,ESC.v1+.25],[ESC.u0,ESC.u1,ESC.v1,ESC.v1+.25]]){caixa(a,b,PISO,PISO+.95,c,d,pedM,1.02);PAR.push([a,b,c,d]);}
+  for(let i=0;i<9;i++){const y=PISO-(i+1)*.3;caixa(ESC.u0,ESC.u1,y-.3,y,ESC.v0+i*.38,ESC.v0+(i+1)*.38,pedM,.75-i*.04);}
+  for(let i=0;i<7;i++)poe(V8.oficina.ferF,new T3.CylinderGeometry(.018,.018,2.2,5),M4(ESC.u0+.15+i*.28,FL+PISO-2.0,Zv(ESC.v1-.05)),.3);caixa(ESC.u0,ESC.u1,-2.95,-2.7,ESC.v0,ESC.v1,pedM,.3);
 
   /* ---- juntar por material: poucas chamadas de desenho ---- */
   const G=[];for(const[m,l]of L){const o=V8.junta(l,m,'stCuthbert',true);o.traverse(q=>{if(q.isMesh){q.castShadow=true;q.receiveShadow=true;}});scene.add(o);G.push(o);}
@@ -70447,10 +70532,47 @@ const V8dom=[];
   {const vg=G.find(o=>o.material===vidM);if(vg)vg.onBeforeRender=()=>{const h=dayCycle.hour,n=Math.max(V8.ss(18.2,19.8,h),1-V8.ss(5.0,6.6,h));uLuz.value=n;};}
   /* ---- contorno da igreja: segura o passo e decide o recuo livre em volta ---- */
   const CONT=[[-4.6,-.6],[4.6,-.6],[4.6,8],[9.1,8],[9.1,29.6],[13.6,29.6],[13.6,38.6],[5.6,38.6],[5.6,46],[4,50],[0,51.6],[-4,50],[-5.6,46],[-5.6,38.6],[-13.6,38.6],[-13.6,29.6],[-9.1,29.6],[-9.1,8],[-4.6,8]].map(([u,v])=>[X(u),Zv(v)]);
-  for(let i=0;i<CONT.length;i++){const a=CONT[i],b=CONT[(i+1)%CONT.length];V8.muro(a[0],a[1],b[0],b[1],.3);}
+  for(let i=0;i<CONT.length;i++){const a=CONT[i],b=CONT[(i+1)%CONT.length];if(i===0){V8.muro(a[0],a[1],-1.35,a[1],.3);V8.muro(1.35,b[1],b[0],b[1],.3);continue;}V8.muro(a[0],a[1],b[0],b[1],.3);}
   const dentroC=(x,z)=>{let o=false;for(let i=0,j=CONT.length-1;i<CONT.length;j=i++){const a=CONT[i],b=CONT[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])o=!o;}return o;};
   const distC=(x,z)=>{let m=1e9;for(let i=0;i<CONT.length;i++){const[a,b]=CONT[i],[c,d]=CONT[(i+1)%CONT.length],dx=c-a,dz=d-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));m=Math.min(m,hyp(x-a-dx*t,z-b-dz*t));}return dentroC(x,z)?-m:m;};
   V8.stCuthbert.dist=distC;
+  /* ================= ENTRAR SEM TELA PRETA ================= */
+  const dentroI=(u,v)=>Math.abs(u)<3.15&&v>.85&&v<7.15||Math.abs(u)<1.75&&v>=7.1&&v<=8.45||Math.abs(u)<1.12&&v>-.45&&v<=.9||Math.abs(u)<4.3&&v>8&&v<30.8||Math.abs(u)<7.6&&v>8.4&&v<30.8||Math.abs(u)<12.2&&v>=30.8&&v<37.2||Math.abs(u)<4.3&&v>=30&&v<46||v>=46&&hyp(u,v-46)<4.4;
+  const naEsc=(u,v)=>u>ESC.u0&&u<ESC.u1&&v>ESC.v0&&v<ESC.v1;
+  V8.naIgreja=(x,z)=>dentroI(x,Z0-z);
+  /* o chão do vale sobe sob o coro: a malha do terreno desce para baixo do lajeado, só dentro das paredes */
+  {const alvo=FL+PISO-.2,w=new T3.Vector3();scene.traverse(o=>{if(!o.isMesh||o.userData.tag!=='chao')return;o.updateMatrixWorld();const P=o.geometry.attributes.position;let mx=false;
+    for(let i=0;i<P.count;i++){w.set(P.getX(i),P.getY(i),P.getZ(i)).applyMatrix4(o.matrixWorld);if(w.y<=alvo||Math.abs(w.x)>14||w.z>Z0+2||w.z<Z0-52)continue;const u=w.x,v=Z0-w.z;let d=false;for(const[a,b]of[[0,0],[.7,0],[-.7,0],[0,.7],[0,-.7]])if(dentroI(u+a,v+b))d=true;
+      if(d){P.setY(i,P.getY(i)-(w.y-alvo));mx=true;}}if(mx){P.needsUpdate=true;o.geometry.computeBoundingSphere();o.geometry.computeBoundingBox();}});}
+  /* capim não nasce no lajeado: zera a densidade (canal azul) sob a igreja */
+  {const gU=V8.grassU,c=gU&&gU.padrao[1].image;if(c&&c.getContext){const W=gU.gJ.value.z,H=W/2,N=c.width,px=x=>Math.floor((x+H)/W*N),x0=px(-15),x1=px(15),z0=px(Z0-52),z1=px(Z0+1.5),cx=c.getContext('2d'),im=cx.getImageData(x0,z0,x1-x0+1,z1-z0+1),d=im.data;
+    for(let j=0;j<=z1-z0;j++)for(let i=0;i<=x1-x0;i++){const wx=(x0+i+.5)/N*W-H,wz=(z0+j+.5)/N*W-H,u=wx,v=Z0-wz;let dd=false;for(const[a,b]of[[0,0],[.8,0],[-.8,0],[0,.8],[0,-.8]])if(dentroI(u+a,v+b))dd=true;if(dd)d[(j*(x1-x0+1)+i)*4+2]=0;}
+    cx.putImageData(im,x0,z0);gU.padrao[1].needsUpdate=true;}}
+  const _ph=pisoH;pisoH=function(x,z){const u=x,v=Z0-z;if(Math.abs(u)>14||v<-1||v>51)return _ph(x,z);if(naEsc(u,v))return FL+PISO-Math.min(8,Math.floor((v-ESC.v0)/.38)+1)*.3;
+    if(!dentroI(u,v))return _ph(x,z);if(Math.abs(u)<4.3&&(v>=T1||v>=46))return FL+PISO+.36;if(Math.abs(u)<4.3&&v>=T1-.4)return FL+PISO+.18;return FL+PISO;};
+  const _ta=terrainAt;terrainAt=function(zone,x,z){if(zone==='vila'&&dentroI(x,Z0-z))return{name:'lajes de St. Cuthbert',speed:1,stam:1,noise:1.35,shelter:true,casa:true};return _ta(zone,x,z);};
+  const _colI=collide;collide=function(pos,r,zone='vila'){_colI(pos,r,zone);if(zone!=='vila')return;let u=pos.x,v=Z0-pos.z;if(u<-15||u>15||v<-2||v>52)return;const q=Math.min(r,.32);let mex=false;
+    const bate=(a,b,c,d)=>{const cu=clamp(u,a,b),cv=clamp(v,c,d),du=u-cu,dv=v-cv,dd=hyp(du,dv);if(dd>=q)return;mex=true;if(dd>.0005){u=cu+du/dd*q;v=cv+dv/dd*q;}else{const e=[u-a,b-u,v-c,d-v],m=Math.min(...e);if(m===e[0])u=a-q;else if(m===e[1])u=b+q;else if(m===e[2])v=c-q;else v=d+q;}};
+    for(let k=0;k<2;k++)for(const w of PAR){if(!w.ab){bate(w[0],w[1],w[2],w[3]);continue;}
+      const co=Math.cos(w.an),si=Math.sin(w.an),dx=u-w.cu,dz=-(v-w.cv);let lx=dx*co-dz*si,lz=dx*si+dz*co;const ou=u,ov=v;u=lx;v=lz;bate(-w.l/2,w.l/2,-.45,.45);if(u!==lx||v!==lz){const X_=u*co+v*si,Z_=-u*si+v*co;u=w.cu+X_;v=w.cv-Z_;}else{u=ou;v=ov;}}
+    /* o fundo da escada da cripta é grade */if(naEsc(u,v)&&v>ESC.v1-.45){v=ESC.v1-.45;mex=true;}
+    if(mex){pos.x=u;pos.z=Z0-v;}};
+  const _cbI=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cbI&&_cbI(x,y,z))return true;const u=x,v=Z0-z;if(Math.abs(u)>16||v<-3||v>53)return false;
+    if(dentroI(player.pos.x,Z0-player.pos.z))return!dentroI(u,v)||y>FL+12.6;return distC(x,z)<-.2&&y<FL+HN+6;};
+  /* o que era da Catedral Sitiada e da capela velha, e a descida à cripta que vem para a escada */
+  for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(it.zone!=='vila'||distC(it.x,it.z)>2.5)continue;if(/cripta/i.test(it.label)){it.x=X((ESC.u0+ESC.u1)/2);it.z=Zv(ESC.v0+.6);it.r=1.8;it.label='Descer à cripta';continue;}
+    if(/catedral|vitral|barricad|capela/i.test(it.label))interactables.splice(i,1);}
+  /* velas votivas: três bandejas de areia ao pé dos degraus do presbitério, onde a Benzedeira manda acender */
+  {const VT=[[-2.6,37.1],[2.6,37.1],[-3.4,33.4]];let k=0;for(const it of interactables)if(it.zone==='vila'&&it.label==='Acender a vela'&&k<3){const[u,v]=VT[k++];it.x=X(u);it.z=Zv(v);it.r=1.8;}
+    for(const[u,v]of VT){caixa(u-.45,u+.45,PISO,PISO+.06,v-.3,v+.3,pedM,.8);for(let i=0;i<4;i++)poe(ceraM,new T3.CylinderGeometry(.03,.035,r_(.06,.16),6),M4(u+r_(-.35,.35),FL+PISO+.1,Zv(v+r_(-.2,.2))),.7);}}
+  /* caixa das esmolas no pé da torre, ao lado da porta: carvalho com cintas de ferro e fenda */
+  {const u=2.4,v=1.6;poe(madI,new T3.BoxGeometry(.5,.8,.4),M4(u,FL+PISO+.4,Zv(v)),.6);for(const y of[.15,.65])poe(V8.oficina.ferF,new T3.BoxGeometry(.52,.05,.42),M4(u,FL+PISO+y,Zv(v)),.35);PAR.push([u-.3,u+.3,v-.25,v+.25]);
+    for(const it of interactables)if(it.zone==='vila'&&/^Doar 30/.test(it.label)&&hyp(it.x-3.2,it.z+31)<.5){it.x=X(u);it.z=Zv(v)-.5;it.r=1.6;it.label='Doar 30 cobres na caixa das esmolas';}}
+  /* archote no suporte da parede da torre: o que se pega ao entrar */
+  {const u=3.05,v=4;poe(V8.oficina.ferF,new T3.BoxGeometry(.06,.3,.12),M4(u,FL+PISO+1.7,Zv(v)),.35);poe(madI,new T3.CylinderGeometry(.03,.04,.6,6),M4(u-.12,FL+PISO+1.9,Zv(v),0,0,.25),.5);
+    for(const it of interactables)if(it.zone==='vila'&&it.label==='Pegar tocha'&&hyp(it.x-2,it.z+31)<.5){it.x=X(u-.5);it.z=Zv(v);}}
+  /* a Benzedeira atende no posto dela, no adro */
+  for(const it of interactables)if(it.zone==='vila'&&/^Benzedeira:/.test(it.label)){it.x=-6.5;it.z=-25.5;}
   /* recuo livre: 3 m em volta da igreja, e o chão das casas que se afastaram dela */
   const casasNovas=CASAS.filter(c=>/^(padaria|sobrado|sineiro)$/.test(c.id)).map(c=>[c.x,c.z,hyp(c.w,c.d)/2+1.6]);
   const livrar=(x,z)=>distC(x,z)<3||casasNovas.some(([cx,cz,r])=>hyp(x-cx,z-cz)<r);
