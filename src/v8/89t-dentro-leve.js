@@ -20,3 +20,14 @@
     try{return _r.call(this,s,c);}finally{for(const o of off)o.visible=true;}};
   V8.dentroLeve={n:()=>lista.length,ativo:()=>ativo};
 }
+
+/* ---------- TELA ESCONDIDA NÃO SE DESENHA ----------
+   As telas .overlay (título, morte, captura) se escondiam só com opacity:0: sumiam do olho mas
+   continuavam no quadro, e o título, com o logo de cinco sombras e as névoas animadas, era
+   repintado a cada quadro do jogo. Medido no M1 com a janela na frente: 4,7 FPS com o título
+   transparente por cima, 37,7 sem ele. Depois do esmaecer, a tela sai do desenho. */
+{
+  const st=document.createElement('style');
+  st.textContent='.overlay.hidden{visibility:hidden!important;transition:opacity 1.2s,visibility 0s linear 1.2s!important}.overlay:not(.hidden){transition:opacity 1.2s,visibility 0s!important}';
+  document.head.appendChild(st);
+}
