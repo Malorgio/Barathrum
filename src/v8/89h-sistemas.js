@@ -19,7 +19,7 @@ sistemas:{
     seteSelos:{nome:'Sete Selos',sobra:/^(g:)?(tecido|vinho|gema|especiaria)/,falta:/^(g:)?(residuo|sinoPartido)/,base:1.12},
     derradeira:{nome:'Derradeira',sobra:/^(g:)?(osso|pena|residuo)/,falta:/^(g:)?(sal|ferro|grao|remedio|peixe)/,base:1.18},
     ukhumar:{nome:'Ukhumar',sobra:/^(g:)?(pedra|pigmento|palida)/,falta:/^(g:)?(peixe|grao|madeira)/,base:1.08}};
-  const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},primavera:{erva:1.1},verao:{peixe:.9,sal:.9}};
+  const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},degelo:{peixe:.9,sal:.9},cinzas:{erva:1.1}};
   const categoria=k=>/peixe/.test(k)?'peixe':/sal/.test(k)?'sal':/grao|farinha|pao/.test(k)?'comida':/^(k:)?(sec_|prep_)/.test(k)?'erva':null;
   /* estoque da praça anda com o dia, determinístico: mesma praça, mesmo dia, mesmo preço */
   const estoquePraca=(cidade,k)=>{const p=PRACAS[cidade];if(!p)return 6;let e=4+Math.floor(det(gameDay,k.length*7+k.charCodeAt(2))*8);

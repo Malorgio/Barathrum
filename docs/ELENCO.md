@@ -6,7 +6,7 @@ No jogo o nome só aparece depois que a pessoa se apresenta. Antes disso vale a 
 
 | Nome | À primeira vista | Ofício | Onde mora | História |
 |---|---|---|---|---|
-| **Dona Quitéria**, a Benzedeira | a mulher do capuz, junto à capela | benzedeira | casebre atrás da capela | Enterrou dois maridos e batizou meia vila. Foi ela quem deixou o lume aceso no píer. |
+| **Dona Quitéria**, a Benzedeira | a mulher do capuz, junto à capela | benzedeira | casebre atrás da capela | Enterrou dois maridos e batizou meia vila. Não deixa ninguém perguntar de onde a Dália veio. |
 | **Elias Badalo**, o Sineiro | o homem de mãos grossas, ao pé do sino | sineiro | torre da capela | Perdeu a filha, Beatriz, na noite em que o badalo sumiu. Toca por ela. |
 | **Seu Tomé**, o do Poço | o velho de bengala, perto do poço | vigia do poço | quarto dos fundos da taverna | Bebeu a água preta no segundo dia. Desde então sabe quando vai chover. |
 | **Borin**, o Ferreiro | o anão de barba trançada, na forja | ferreiro | forja | Veio da serra quando a mina fechou por dentro. Trouxe a bigorna nas costas. |

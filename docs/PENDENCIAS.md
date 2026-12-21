@@ -159,3 +159,15 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Fôlego debaixo d'água como regra: ar cai, som avisa, corpo cobra (sem HUD novo; sem teste no Mac)
 - [x] Constelações nomeadas com história e rumo como dado e regra (desenhar o céu continua pendente em CEUS.md)
 - [x] Desempenho sem mudar o visual: lógica de morador longe em 1 de cada 3 quadros; 30 FPS sustentados só o M1 do Felipe prova
+
+## Roteiro e texto do jogo (21/12/2026)
+
+- [x] Roteiro completo em `docs/ROTEIRO.md`: mundo, main quest, 25 side quests, 22 eventos globais, ficha e falas de cada morador, diálogos das quests
+- [x] Inventário dos 5.243 textos do jogo com destino de cada um em `docs/ROTEIRO-INVENTARIO.md`
+- [x] Falas para gerar áudio em `docs/voz/falas.jsonl` (102 falas com id, personagem e notas de voz; sobrevoos de Orbelkampaxis com a voz do ancião de Carmesim como referência)
+- [x] Texto trocado no código: falas do elenco, avisos globais (no máximo um evento por dia na vila, sempre com nome), combate sem gritos, falas antigas que contradiziam a main quest, condenados renomeados (sem teste no Mac)
+- [x] Cronologia em aberto por escolha: 46 anos pelas tábuas, cem pela história, sem explicação
+- [ ] Mecânicas novas dos eventos globais e das side quests (gelo, cesta, sobrevoos do dragão): estão no roteiro, ainda não no código
+- [ ] Gerar os áudios a partir de `docs/voz/falas.jsonl`
+- [ ] Cidades ainda não construídas: os moradores delas estão no roteiro, marcados como ideia nova
+

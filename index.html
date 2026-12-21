@@ -54962,7 +54962,7 @@ function damagePlayer(amount,opts={}){
       floorYAt(player.zone,player.pos.x,player.pos.z)+1.5,
       player.pos.z+Math.cos(player.yaw)*0.8,0xd8c9a0,10);
     if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=0.9;
-      flashPrompt('Guarda quebrada!');}
+      }
     else flashPrompt('Bloqueou.');
     amount*=0.22;
   }
@@ -54973,14 +54973,14 @@ function damagePlayer(amount,opts={}){
       const d=e.pos.distanceTo(player.pos);if(d<bd){bd=d;best=e;}}
     if(best){best.cool=Math.max(best.cool,2.6);best.atkT=0;best.slamT=0;best.grabT=0;
       if(best.ring)best.ring.material.opacity=0;}
-    flashPrompt('Aparou! Golpeie agora.');
+    dicaUmaVez('aparar','Aparou. Golpeie.');
     spawnBurst(player.pos.x,floorYAt(player.zone,player.pos.x,player.pos.z)+1.5,player.pos.z,0xffe9a8,16);
     return;}
   if(opts.atkMod!==undefined&&!opts.trueDmg){
     const r=rollToHit(opts.atkMod,playerAC());
     if(!r.hit){flashPrompt((opts.attackerName||'Ele')+' errou — '+r.label);
       noiseBurst(0.1,1500,0.12);return;}
-    if(r.crit){amount*=1.6;flashPrompt('CRÍTICO dele — '+r.label);}
+    if(r.crit){amount*=1.6;}
     else amount*=1.2; // acertou menos vezes, mas pesa (balanceamento)
   }
   const prot=ARMORS[player.armor].prot*armorEff()+(window.__v8&&window.__v8.bon?window.__v8.bon('golpe'):0);
@@ -55037,7 +55037,7 @@ function damageEnemy(e,dmg,knock=0.9){
       showDialogue(e.name,'O sino cala. Por enquanto.');
       if(e.onDeath)e.onDeath();
       document.getElementById('bossBar').style.opacity=0;saveGame();}
-    if(e.isVillager){player.trust-=2;flashPrompt('A vila viu. A vila lembra.');}
+    if(e.isVillager){player.trust-=2;flashPrompt('A Joana viu. Até a tarde, a praça inteira sabe.');}
   }
 }
 function showBossBar(e){
@@ -55511,15 +55511,15 @@ const dragonState={paidUntil:0,furious:false,negotiated:false};
     dragonState.furious=true;
     for(const e of enemies)if(e.kind==='dragao'&&!e.dead){
       e.state='chase';e.alert=3;e.dmg=Math.round(e.dmg*1.25);}
-    showDialogue('Orbelkampaxis','MEU. TUDO MEU. ATÉ VOCÊ, AGORA.');
+    showDialogue('Orbelkampaxis','Isso é meu. Aquilo é meu. E você... você eu não contei.');
     bellTone(49,3.4,0.5);camShake=0.7;});
   addInteract('vila',x,z+9,4,'Oferecer tributo (800 almas)',()=>{
-    if(dragonState.negotiated){showDialogue('Orbelkampaxis','Já pagou uma vez. Não abuso da sorte, homenzinho.');return;}
-    if(player.souls<800){showDialogue('Orbelkampaxis','Oitocentas almas. Nem uma a menos. Ele conta.');return;}
+    if(dragonState.negotiated){showDialogue('Orbelkampaxis','Uma vez. Eu aceito uma vez. Já foi.');return;}
+    if(player.souls<800){showDialogue('Orbelkampaxis','Oitocentas. Eu conto devagar. Não erro.');return;}
     player.souls-=800;soulEl.textContent=player.souls;
     dragonState.negotiated=true;dragonState.paidUntil=t+180;dragonState.furious=false;
     knownPlaces.add('montanha');knownPlaces.add('castelo');
-    showDialogue('Orbelkampaxis','Tributo aceito. Passe. E ouça: o bispo guarda a chave, eu guardo o resto.');
+    showDialogue('Orbelkampaxis','Passe. O bispo também guarda coisas. Mal.');
     flashPrompt('Rotas conhecidas: castelo e montanha.');});
 }
 /* ---- anões ferreiros da vila ---- */
@@ -55529,7 +55529,7 @@ const DWARF_LINES=[
   'Meu avô forjou sino pra essa vila. O dragão levou três.',
   'Não cospe na forja. Cospe na névoa, se tiver coragem.',
   'Armadura pesada, passo lento, vivo no fim. Escolhe.',
-  'O Bispo não pagou a última encomenda. Cem anos de juros.'];
+  'O Bispo não pagou a última encomenda. Os juros eu já nem conto.'];
 function makeDwarf(x,z,o={}){
   const v=makeVillager(x,z,{...o,named:true,tool:'martelo',dmg:16,dwarf:true,
     beardColor:o.beard??0x8a4a26,apron:true,
@@ -55579,18 +55579,18 @@ let druidRef=null;
 /* ---- diálogos profundos: árvores com escolhas e consequências leves ---- */
 const DIALOGUES={
   benzedeira:{start:'raiz',nodes:{
-    raiz:{text:'Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Tu vais perguntar o quê?',
+    raiz:{text:'Saíste daquela água amarrado e vivo. Isso não acontece. Tu vais perguntar o quê?',
       choices:[['O que é a névoa?','nevoa'],['O tempo vai virar?','tempo'],['Quem é o Bispo?','bispo'],['E o dragão?','dragao'],['Nada. Obrigado.','fim']]},
     nevoa:{text:'A névoa desceu no inverno em que o poço amanheceu preto. Ela não prende, menino. Ela devolve. Quem sai, volta sem nada. Quem insiste, volta sem nome.',
       choices:[['Como se atravessa?','atravessa'],['Voltar','raiz']]},
-    atravessa:{text:'Ninguém atravessou. Mas o Bispo guardava uma chave, e Orbelkampaxis guarda o resto. Talvez a porta não seja sair. Talvez seja descer.',
+    atravessa:{text:'Ninguém atravessou. O padre de antes escreveu que eles devolvem. Nunca escreveu para onde.',
       choices:[['Descer pra onde?','descer'],['Voltar','raiz']]},
     descer:{text:'Cripta, mina, masmorra do castelo. O que a névoa não quer que a gente veja, ela enterra. Traz erva quando voltar. Se voltar.',
       choices:[['Vou voltar.','fimConf']]},
     tempo:{text:()=>forecastText('benzedeira'),choices:[['Voltar','raiz']]},
     bispo:{text:'Ele trancou a catedral por dentro numa noite de vento. Cem anos esperando a congregação. O sino toca sozinho porque ele ainda conta os fiéis. Falta um. Talvez sejas tu.',
       choices:[['Não vou ser fiel dele.','fimConf'],['Voltar','raiz']]},
-    dragao:{text:'Orbelkampaxis. Roubou os sinos fundidos, o ouro da catedral e três gerações de teimosos. Ele aceita tributo uma vez. Uma. Depois, ele conta você no monte.',
+    dragao:{text:'Orbelkampaxis. O que some do vale vai para o monte dele: sino, ouro, gente teimosa. Aceita tributo uma vez. Uma.',
       choices:[['Onde ele dorme?','covil'],['Voltar','raiz']]},
     covil:{text:'Na encosta da montanha, onde a névoa é fina de medo. Não pega do tesouro dele sem estar pronto pra ser contado.',
       choices:[['Entendi.','fimConf']]},
@@ -55614,9 +55614,9 @@ const DIALOGUES={
       choices:[['Conta.','preta'],['O que tem no poço?','poco'],['Depois.','fim']]},
     preta:{text:'No terceiro dia, o moleiro tentou sair. Voltou sem roupa, sem ferramenta e sem palavra. A água clareou no quarto. A névoa, nunca.',
       choices:[['E você? Tentou sair?','tentou'],['Voltar','raiz']]},
-    tentou:{text:'Tentei. Acordei na lagoa com a boca cheia de lodo. Desde então conto os que saem de lá. Tu és o nono. Os outros oito... a casa vazia comeu.',
+    tentou:{text:'Tentei sair uma vez. Acordei na fogueira sem a camisa. Desde então eu fico perto do poço. É mais perto de onde a gente devia estar.',
       choices:[['A casa vazia?','casa'],['Voltar','raiz']]},
-    casa:{text:'Leva comida pra ela e não entra. Quem entra, a casa guarda. É o acordo mais antigo da vila.',
+    casa:{text:'Leva comida pra ela e não entra. Quem entra, a casa guarda. É costume mais velho que eu.',
       choices:[['Entendi.','fim']]},
     poco:{text:'Água, sino afogado e o que a vila joga fora pra não olhar. Bebe de manhã. Depois do sino, não.',
       choices:[['Voltar','raiz']]},
@@ -55647,7 +55647,7 @@ const DIALOGUES={
       choices:[['Você conhece o dragão?','dragao'],['Voltar','raiz']]},
     dragao:{text:'Orbelkampaxis era velho quando as pedras eram jovens. A avareza dele é uma estação: não passa. Tributo uma vez. Tesouro, nunca sem guerra.',
       choices:[['Voltar','raiz']]},
-    ajuda:{text:'Oferenda no altar: erva ou comida. A pedra devolve cura e um tempo sem frio. É o acordo mais velho que existe.',
+    ajuda:{text:'Oferenda no altar: erva ou comida. A pedra devolve cura e um tempo sem frio. É a troca mais velha que existe.',
       choices:[['Vou ofertar.','fim'],['Voltar','raiz']]},
     fim:{text:'A pedra fica. Tu passas. É assim com tudo.',choices:[]}}},
   ferreiro:{start:'raiz',nodes:{
@@ -56140,7 +56140,7 @@ function zoneEnemySpec(kind,x,z,hz){
     return makeEnemy('vila',x,z,{...base,hp:2600,dmg:38,speed:2.5,aggro:20,
       souls:6000,name:'Orbelkampaxis, o Avarento',boss:true,bossId:'orbelkampaxis',
       onDeath:()=>{gainWeapon('dragaoGarra');
-        showDialogue('Orbelkampaxis','Meu... tudo... meu...');}});}
+        showDialogue('Orbelkampaxis','Isso estava no monte. Devolva.');}});}
   return makeEnemy('vila',x,z,{...base,hp:70,dmg:14,speed:2.8,aggro:10,souls:160,name:'Condenado'});
 }
 function activateZone(hz,force){
@@ -56185,21 +56185,21 @@ function updateZones(dt){
 /* ---- nomes dos hostis: quem foram, antes da névoa ---- */
 const HOSTILE_NAMES={
   condenado:[['Tomás','o que tentou sair','Saiu pela estrada que não existe mais. Voltou contando os próprios passos, para sempre.'],
-    ['Marta','a que contou os sinos','Contava as badaladas para dormir. Um dia contou uma a mais.'],
-    ['Rui','o moleiro calado','Não é o moleiro. Mas calou igual, e a névoa não distingue.'],
-    ['Inês','a da vela apagada','Deixou a janela escura uma noite só. Uma.'],
-    ['Baltazar','o que bebeu do poço','Bebeu no terceiro dia, quando a água estava preta.'],
+    ['Benvinda','a que contou os sinos','Contava as badaladas para dormir. Um dia contou uma a mais.'],
+    ['Caetano','o calado','Calou como o moleiro dos primeiros dias. A névoa não distingue.'],
+    ['Graça','a da vela apagada','Deixou a janela escura uma noite só. Uma.'],
+    ['Silvério','o que bebeu do poço','Bebeu no terceiro dia, quando a água estava preta.'],
     ['Cecília','a que riu do sino','Ria quando o sino tocava. Agora o sino ri dela.'],
     ['Antão','o guarda da cerca','Guardava a cerca dos sinos. Ainda guarda, do lado de fora.'],
     ['Luzia','a que seguiu os corvos','Os corvos sabiam o caminho. Sabiam demais.'],
     ['Damião','o sineiro antes do sineiro','Tocava o sino grande. Um dia o sino tocou ele.'],
-    ['Rosa','a da plantação','Colhia erva amarga de noite, quando a benzedeira não via.'],
+    ['Glória','a da plantação','Colhia erva amarga de noite, quando a benzedeira não via.'],
     ['Vicente','o caçador','Entrou na floresta com arco e sem luz. A floresta ficou com os dois.'],
     ['Eulália','a que ofertou em Stonerange','Ofertou o próprio nome à pedra. A pedra aceitou.'],
-    ['Gaspar','o do badalo','Jurava que ouvia o badalo chamando da cripta. Desceu para responder.'],
+    ['Bartolomeu','o do badalo','Jurava que ouvia o badalo chamando da cripta. Desceu para responder.'],
     ['Madalena','a feirante antiga','Vendia na feira antes da névoa. Ainda espera freguês na estrada.'],
-    ['Onofre','o lenhador','Cortava lenha além dos sinos porque a vila tinha frio.'],
-    ['Beatriz','a que contou as estrelas','Numa noite limpa contou até mil. Na mil e uma, eles contaram ela.']],
+    ['Ambrósio','o lenhador','Cortava lenha além dos sinos porque a vila tinha frio.'],
+    ['Aurora','a que contou as estrelas','Numa noite limpa contou até mil. Na mil e uma, eles contaram ela.']],
   ogro:[['Gorg','o da passagem','Desceu das colinas pelo cheiro de gente presa. Ficou pelo costume.'],
     ['Bruna','a quebra-cerca','Quebrou a cerca dos sinos uma vez. O povo nunca consertou direito.'],
     ['Torga','o do vale','Dorme no vale e acorda com fome de sino.']],
@@ -56307,39 +56307,39 @@ function spawnWave(zone,pts,label){
 /* ---- povo místico, sem instrução e hostil ---- */
 const villagers=[];
 const VILLAGER_LINES=[
-  'Não olha pra névoa. Quem olha, ela olha de volta.',
-  'Estranho aqui ou é morto ou é culpado. Qual dos dois é tu?',
-  'A gente rezou. O céu fez que não ouviu.',
-  'Não toca no sino. O sino chama eles.',
-  'Minha mãe dizia: porta fechada, vela acesa, boca calada.',
-  'Tu veio de fora? Então tu já era.',
-  'Não bebe a água do poço depois do sino. Não pergunta.',
-  'O padre trancou a catedral. Deus ficou lá dentro com ele.',
-  'O frio aqui não é frio. É a névoa encostando.',
-  'Ouviu? O sino tocou sozinho de novo. Corre pra dentro dos sinos.',
-  'O dragão conta o ouro de noite. Dá pra ouvir da montanha.',
-  'Anão cobra alma, mas entrega fio. Justo é justo.',
-  'Stonerange de noite não é lugar de gente. De dia, quase.',
-  'A druida fala com pedra. A pedra responde mais que o padre.',
-  'Ogros desceram das colinas quando a estrada sumiu.',
-  'Se ver olho demais no escuro, não conta quantos. Corre.',
-  'Casa apagada é casa entregue. Acende a vela.',
-  'O castelo caiu, mas a guarda continua de pé. Morta, mas de pé.',
-  'Na floresta, luz acesa ou nem entra.',
-  'Quem sai volta sem nada. Quem insiste, volta sem nome.'];
+  'O Dinis diz que o lago olha de volta. O Dinis não sabe nadar, então ele sabe do que fala.',
+  'Você é o que a benzedeira foi ver na lagoa? Ela voltou calada.',
+  'O padre reza na porta da capela todo dia. A porta é a única coisa destrancada na vila.',
+  'O Elias toca o último toque pra contar quem falta. Ontem faltou um.',
+  'A Dália acende as velas. Ela sabe qual janela apagou antes de ver.',
+  'O Rodrigo contou vinte saindo este ano e vinte e um voltando. Você é o vinte e dois?',
+  'O Seu Tomé bebeu a água preta e sabe quando chove. Pergunta pra ele, não pra mim.',
+  'O cozinheiro dos ladrões serviu o banquete do bispo. Cem lugares. Ele não gosta de falar disso.',
+  'A viúva tem manta no baú. Empresta para quem treme.',
+  'A filha do ferreiro ouve sino que ninguém toca. O pai tapa a janela.',
+  'Neve não para no ombro do Covil. O Seu Tomé diz que alguém respira embaixo.',
+  'O Borin cobra caro e faz cara de roubo. Mas a lâmina dele não quebra.',
+  'A mulher das pedras troca erva com a benzedeira sem as duas se verem.',
+  'O padeiro assa um pão a mais desde que a filha foi para as pedras.',
+  'O Quim subiu até o abrigo do Colo da Forja uma vez. Diz que o fôlego acaba antes da estrada.',
+  'O Firmino diz que lobo testa três vezes. Na terceira não é teste.',
+  'Casa apagada é casa entregue. Quem disse isso primeiro foi a benzedeira de antes. Ninguém lembra o nome dela.',
+  'O Vasco conta as saídas de todo lugar. Do castelo ele diz que não tem nenhuma.',
+  'O Rui marcou cem árvores. Voltou contando cento e quatro.',
+  'Quem sai volta sem nada. A Zulmira sai e volta com cartas. Ninguém pergunta como.'];
 function villagerLine(v){
-  if(dayCycle.isNight)return 'Noite. Fica dentro dos sinos, estranho.';
-  if(weather.kind==='noite')return 'Trevas em pleno dia. Isso não é tempo, é aviso.';
-  if(weather.kind==='vento')return 'Esse vento apaga vela e coragem. Segura a tocha.';
-  if(weather.kind==='chuva')return 'Chuva molha até o osso. Depois o frio cobra.';
-  if(weather.kind==='tempestade')return 'Tempestade! Pra dentro, estranho, antes que o raio te conte!';
-  if(weather.kind==='neve')return 'Neve de novo. O caminho some e a perna pesa.';
+  if(dayCycle.isNight)return 'Noite. O Elias já tocou o último.';
+  if(weather.kind==='noite')return 'Escureceu de dia. A Dália saiu acendendo as velas antes da hora.';
+  if(weather.kind==='vento')return 'Vento leste. Apaga primeiro a janela da viúva.';
+  if(weather.kind==='chuva')return 'Chuva. A Inês recolheu os panos e contou um a mais.';
+  if(weather.kind==='tempestade')return 'Tempestade. Os portões fecham cedo hoje.';
+  if(weather.kind==='neve')return 'Neve. O Rui diz que o frio racha tronco sozinho.';
   if(weather.kind==='limpo')return dayCycle.daylight>0.35
-    ?'Sol no vale! Hoje a vila respira. Fica um pouco, estranho.'
-    :'Céu limpo! Hoje a vila respira. Fica um pouco, estranho.';
-  if(player.cold>65)return 'Tu tá tremendo. Fogueira, já. Antes que a névoa te conte.';
+    ?'Céu limpo. O Amaro saiu sem olhar para cima.'
+    :'Céu limpo e estrelado. O Amaro saiu sem olhar para cima.';
+  if(player.cold>65)return 'Você está tremendo. A fogueira da praça é de todo mundo.';
   if(player.trust>=4)return 'Tu já é quase da vila. Quase. Não estraga.';
-  if(player.trust<=-2)return 'A vila viu o que tu fez. A vila lembra.';
+  if(player.trust<=-2)return 'A Joana viu o que você fez. A praça inteira já sabe.';
   let line;do{line=VILLAGER_LINES[Math.floor(Math.random()*VILLAGER_LINES.length)];}
   while(line===v.lastLine);
   v.lastLine=line;return line;
@@ -56510,7 +56510,7 @@ function talkVillager(v){
     document.getElementById('questTxt').textContent=questText();return;}
   if(v===benzedeira){
     if(quests.herb===0){quests.herb=1;
-      showDialogue(v.name,'Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Traz erva amarga da plantação — e não mastiga.');}
+      showDialogue(v.name,'Saíste daquela água amarrado e vivo. Isso não acontece. Traz erva amarga da plantação, e não mastiga.');}
     else if(quests.herb===1&&quests.qherb){quests.herb=2;quests.qherb=false;player.trust+=2;
       player.bandage+=2;player.pain=Math.max(0,player.pain-45);player.bleed=0;
       showDialogue(v.name,'Isso. Rezo baixo pra eles não ouvirem. Toma pano e erva.');flashPrompt('+2 curativos · dor aliviada');}
@@ -56519,7 +56519,7 @@ function talkVillager(v){
     else showDialogue(v.name,'Vela acesa, boca calada. É assim que a gente dura.');
   }else if(v===sineiro){
     if(quests.bell===0){quests.bell=1;
-      showDialogue(v.name,'Roubaram o badalo. Sem badalo, sino é só ferro. E ferro não espanta nada. Tá lá embaixo, na cripta.');}
+      showDialogue(v.name,'O badalo sumiu. Sem badalo, sino é só ferro. E ferro não espanta nada. Dizem que está lá embaixo, na cripta.');}
     else if(quests.bell===1&&quests.clapper){quests.bell=2;quests.clapper=false;player.trust+=2;
       player.arrows+=12;player.torch+=90;bellTone(98,2.6,0.34);
       showDialogue(v.name,'Ele voltou. Agora a gente ouve eles chegando.');flashPrompt('+12 flechas · óleo de tocha');}
@@ -56690,11 +56690,10 @@ function setWeather(w,quiet){
   weather.windDir=Math.random()*Math.PI*2;
   weather.next=pickNextWeather();updateWeatherHud();
   if(started&&player.zone==='vila'&&!quiet){
-    flashPrompt('O tempo vira: '+weatherLabel()+'.');
-    if(w.kind==='tempestade')showDialogue('A Vila','Tempestade! Recolhe, recolhe! Vela acesa e porta fechada!');
-    if(w.kind==='limpo')showDialogue('A Vila',dayCycle.daylight>0.35
-      ?'Céu limpo… fazia tempo. Hoje a vila respira.'
-      :'Céu limpo… fazia tempo. Hoje eles não contam a gente.');
+    /* um aviso de tempo por dia, no máximo, e sempre com alguém da vila */
+    if((w.kind==='tempestade'||w.kind==='limpo')&&weather.avisoDia!==gameDay){weather.avisoDia=gameDay;
+      flashPrompt(w.kind==='tempestade'?'O Elias tocou o recolher antes da hora. Os portões fecham.'
+        :'O Amaro saiu de casa sem olhar para o céu.');}
   }
 }
 weather.next=pickNextWeather();
@@ -56765,12 +56764,12 @@ function updateWeather(dt){
   if(eventTimer<=0&&started){
     eventTimer=70+Math.random()*80;
     const ev=Math.random();
-    if(ev<0.4){bellTone(87,3,0.16);flashPrompt('O sino toca. Sozinho. Eles ouviram.');
+    if(ev<0.4){bellTone(87,3,0.16);
       fogBump=1;
       for(const e of enemies)if(!e.dead&&e.zone===player.zone)e.alert=Math.max(e.alert||0,0.85);}
     else if(ev<0.7){noiseBurst(0.5,2400,0.1);setTimeout(()=>noiseBurst(0.4,2100,0.08),260);
-      flashPrompt('Corvos. Depois, nada.');}
-    else{bellTone(55,2.4,0.1);flashPrompt('Um uivo longe. Ou perto.');}
+      }
+    else{bellTone(55,2.4,0.1);}
   }
 }
 /* chuva e neve visíveis ao redor do jogador + pegadas na neve */
@@ -56859,7 +56858,7 @@ function updateSurvival(dt){
     const exposed=!terr.shelter&&player.zone==='vila';
     player.torch-=dt*(1+(exposed?weather.cur.wind*0.55+weather.cur.rainAmt*1.5:0));
     if(exposed&&weather.cur.storm>0.5&&Math.random()<dt*0.12){
-      player.torchOn=false;flashPrompt('A tempestade apagou a tocha!');}
+      player.torchOn=false;flashPrompt('A chuva apagou a tocha.');}
     if(player.torch<=0){player.torch=0;player.torchOn=false;flashPrompt('A tocha morreu.');}
   }
   const lit=(player.torchOn||torchWeapon)&&player.torch>0;
@@ -56973,7 +56972,7 @@ function updateProjectiles(dt){
           flashPrompt('O tiro errou — '+hr.label);continue;}
         const dmg2=hr.crit?Math.round(p.dmg*1.35):p.dmg;
         spawnDmgNum(e,Math.max(1,dmg2-enemyArmorFlat(e)),p.crit||hr.crit,false,hr.label+' · '+p.rollLabel);
-        if(p.crit||hr.crit)flashPrompt('CRÍTICO! '+hr.label);
+        
         damageEnemy(e,dmg2,0.35);hit=true;break;}
     }
     const ground=floorYAt(p.zone,p.m.position.x,p.m.position.z);
@@ -57033,7 +57032,7 @@ function updateBosses(dt){
       }
     }else if(dist<5.2&&e.slamCool<=0){
       e.slamT=0.85;bellTone(147,0.9,0.18);
-      flashPrompt(e.name+' levanta o braço — role!');
+      dicaUmaVez('braco',e.name+' levanta o braço.');
     }
   }
   if(!shown)document.getElementById('bossBar').style.opacity=0;
@@ -57546,7 +57545,7 @@ function tryAttack(heavy=false,charge=0){
   player.atkHeavy=!!heavy;
   if(heavy)player.st=Math.max(0,player.st-4);
   player.atkDur=w.dur/a.atk*(player.pain>55?1.18:1)*(heavy?1.5:1)*(player.combo===3?1.12:1);
-  if(player.combo===3)flashPrompt('Terceiro golpe!');
+  
   P.atkFamily=w.type==='ranged'?'aim'
     :['adaga','lanca','forcado','garrafa'].includes(player.weapon)?'thrust'
     :['machado','maca','martelo','pa','enxada','machadoLenha','bordao'].includes(player.weapon)?'overhead':'slash';
@@ -57579,6 +57578,8 @@ function tryRest(){
     restAt(0,0,'a fogueira da vila');}
 function flashPromptOnce(key,msg){if(!survWarn[key]){survWarn[key]=true;flashPrompt(msg);}}
 function flashPrompt(t){const el=document.getElementById('prompt');el.textContent=t;el.style.opacity=1;promptTimer=2.4;}
+/* dica que só aparece na primeira vez, guardada no aparelho */
+function dicaUmaVez(k,t){try{const s=JSON.parse(localStorage.getItem('barathrum.dicas')||'{}');if(s[k])return;s[k]=1;localStorage.setItem('barathrum.dicas',JSON.stringify(s));}catch(e){}flashPrompt(t);}
 
 function moveDir(){
   let x=0,z=0;
@@ -57778,7 +57779,7 @@ function beginGame(continuing){
   }else{
     showLocation('vila');
     setTimeout(()=>{if(started&&!player.dead)
-      showDialogue('A Benzedeira','Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair.');},900);
+      showDialogue('A Benzedeira','Saíste daquela água amarrado e vivo. Isso não acontece. Senta antes que alguém veja.');},900);
     setTimeout(()=>{if(started&&!player.dead)
       flashPrompt('Dentro dos sinos, seguro. Fora, a névoa.');},5600);
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
@@ -58649,7 +58650,6 @@ function endOnboarding(){
   onboarding.active=false;onboarding.done=true;onboarding.replay=false;
   document.getElementById('tip').classList.remove('on');
   document.getElementById('tipSkip').classList.remove('on');
-  flashPrompt('A vila é sua para sobreviver. A névoa espera.');
   document.getElementById('questTxt').textContent=questText();
   saveGame();
 }
@@ -58747,11 +58747,6 @@ function advanceDay(dt){
     if(typeof started!=='undefined'&&started&&typeof player!=='undefined'){
       if([6,12,18,0].includes(hourInt)){
         const sino8=window.__v8&&__v8.horaDoSino?__v8.horaDoSino(hourInt):0;if(!sino8)bellTone(hourInt===0?65:82,3.4,player.zone==='vila'?0.2:0.07);
-        if(player.zone==='vila'&&sino8!==2)flashPrompt(
-          hourInt===6?'O sino do amanhecer. A vila acorda desconfiada.':
-          hourInt===12?'O sino do meio-dia. Nem a névoa dorme.':
-          hourInt===18?'O sino do entardecer. Velas nas janelas, já.':
-          'Meia-noite. O sino conta quem falta.');
       }
       // "noite fechada" é tempo, não hora: de manhã ela vira calmaria
       if(hourInt===7&&weather.kind==='noite')
@@ -58761,9 +58756,7 @@ function advanceDay(dt){
   if(dayCycle.phase!==dayCycle.lastPhase){
     const ph=dayCycle.phase;dayCycle.lastPhase=ph;
     if(typeof started!=='undefined'&&started&&player.zone==='vila'&&!player.dead){
-      if(ph==='amanhecer')flashPrompt('Amanhece sobre o vale. As entidades recuam um passo.');
-      else if(ph==='entardecer')flashPrompt('O sol desce. A vila acende as velas.');
-      else if(ph==='noite')flashPrompt('Noite. Fora dos sinos, é deles.');
+      if(ph==='entardecer'&&gameDay<=3)flashPrompt('A Dália começou pela casa da viúva.');
     }
   }
   updateWeatherHud();
@@ -58919,10 +58912,10 @@ function updateVillageLife(dt){
       const d=player.pos.distanceTo(v.pos);
       v.yaw=lerpAngle(v.yaw,Math.atan2(v.chatWith.pos.x-v.pos.x,v.chatWith.pos.z-v.pos.z),Math.min(1,dt*3));
       if(d<6&&chatTimer<=0){chatTimer=26+Math.random()*20;
-        showDialogue(v.name,['O sino tocou e ninguém saiu. Bom sinal.',
-          'A benzedeira disse pra não olhar a névoa. Eu olho. Não conta.',
-          'O que veio da lagoa ainda tá vivo. Milagre ou aviso?',
-          'Vela acesa, porta fechada. É o que temos.'][Math.floor(Math.random()*4)]);}
+        showDialogue(v.name,['O Lázaro cavou ontem sem ninguém ter morrido. Então alguém vai.',
+          'A Joana trançou nome novo na cesta. De quem, ela não diz.',
+          'O que veio da lagoa passou pela névoa e voltou com a roupa. Ninguém volta com a roupa.',
+          'O Bento não pôs sal no pão hoje. Ele nunca põe. Desde a menina.'][Math.floor(Math.random()*4)]);}
     }
   }
   chatTimer-=dt;
@@ -59510,21 +59503,21 @@ function frame(){
             rolled.label=hitRoll.label+' · '+rolled.label;
             let dmg=rolled.dmg;
             if(rolled.crit){hitStopT=Math.max(hitStopT,0.08);camShake=Math.max(camShake,0.3);
-              flashPrompt('CRÍTICO! '+rolled.label);}
+              }
             if(rolled.fumble)flashPrompt('A arma resvala. '+rolled.label);
             const facing=Math.atan2(player.pos.x-e.pos.x,player.pos.z-e.pos.z)-e.yaw;
             let fd=facing;while(fd>Math.PI)fd-=6.283;while(fd<-Math.PI)fd+=6.283;
             const backstab=Math.abs(fd)>2.35&&!e.boss;
-            if(backstab){dmg=Math.round(dmg*2.25);flashPrompt('Pelas costas!');}
+            if(backstab){dmg=Math.round(dmg*2.25);}
             if(e.postureBroken>0){dmg=Math.round(dmg*2.4);e.postureBroken=0;
-              flashPrompt('FINALIZAÇÃO!');hitStopT=0.09;camShake=Math.max(camShake,0.4);}
+              hitStopT=0.09;camShake=Math.max(camShake,0.4);}
             e.posture=(e.posture??(e.boss?420:120))-dmg*(w.poise||1)*(player.atkHeavy?1.9:1);
             if(e.posture<=0&&!(e.postureBroken>0)){e.posture=e.boss?420:120;e.postureBroken=4.5;
               e.cool=Math.max(e.cool,3.2);e.atkT=0;e.slamT=0;e.grabT=0;
               if(e.ring)e.ring.material.opacity=0;
-              flashPrompt('Postura quebrada — finalize!');bellTone(196,1.1,0.3);}
+              dicaUmaVez('postura','Postura quebrada.');bellTone(196,1.1,0.3);}
             spawnDmgNum(e,Math.max(1,dmg-enemyArmorFlat(e)),rolled.crit||backstab||player.atkHeavy,backstab,rolled.label);
-            if(riposte){riposte=false;flashPrompt('Riposte!');}
+            if(riposte){riposte=false;}
             if(e.isVillager&&(!e.named||e.p)&&e.state!=='hostile')e.state='hostile';
             damageEnemy(e,dmg,0.9*(w.poise||1));
             if(w.burn)e.hurtT=0.6;
@@ -59613,7 +59606,7 @@ function frame(){
           while(ang>Math.PI)ang-=6.283;while(ang<-Math.PI)ang+=6.283;
           if(dist<17&&Math.abs(ang)<0.55&&player.rollT<=0&&!player.dead){
             damagePlayer(46);player.bleed=Math.max(player.bleed,6);
-            flashPrompt('O sopro de Orbelkampaxis!');}
+            }
           e.breathCool=7+Math.random()*3;}}
       else if(e.state==='chase'&&started&&!playerSafe){
         e.yaw=Math.atan2(toP.x,toP.z);
@@ -59622,11 +59615,11 @@ function frame(){
           if(hpFrac<0.66)e.flew1=true;if(hpFrac<0.33)e.flew2=true;
           e.flyT=2.2;const a=Math.random()*6.28;
           e.flyTx=-152+Math.cos(a)*16;e.flyTz=-60+Math.sin(a)*16;
-          showDialogue(e.name,'Ninguém toca no meu monte!');
+          showDialogue(e.name,'Isso é do monte.');
           noiseBurst(0.7,110,0.5);camShake=0.6;}
         else if(dist>9&&dist<24&&e.breathCool<=0){
           e.breathT=1.15;bellTone(55,1.6,0.4);
-          flashPrompt('Orbelkampaxis inspira — saia da frente!');}
+          dicaUmaVez('sopro','Orbelkampaxis inspira.');}
         else if(dist>6.2)dsp=e.speed;
         else if(e.cool<=0){e.atkT=0.8;e.cool=2.0;e.hitDone=false;
           noiseBurst(0.3,200,0.4);}
@@ -59855,7 +59848,7 @@ function gainXp(n){
   player.xp+=n*(1+spMod('I')*0.06);
   while(player.xp>=xpNeed()){player.xp-=xpNeed();player.level++;player.attrPoints+=2;
     player.hp=player.maxHp;player.st=player.maxSt;
-    flashPrompt('Nível '+player.level+'! +2 pontos de atributo — tecla C.');
+    flashPrompt('Nível '+player.level+'. Dois pontos de atributo para distribuir (C).');
     bellTone(220,1.6,0.2);}
 }
 const _grantSouls=grantSouls;
@@ -60192,13 +60185,13 @@ HOSTILE_ZONES.push({id:'cemiterio',name:'O Cemitério do Bosque',
     addInteract('taverna',cx+px,cz+pz,3,'Ouvir '+nm,()=>{
       showDialogue(nm,['Na montanha, o frio mata antes do ogro. Roupa pesada ou nem vai.',
         'Cemitério do bosque? Enterramos quem tentou sair. Alguns não ficaram enterrados.',
-        'Lago sinistro ao leste. Peixe não morde. Coisa morde.',
+        'O lago a leste. O Dinis pesca lá e não entra na água.',
         'Sem luz na floresta, tu é comida. Com luz, tu é visita.'][Math.floor(Math.random()*4)]);
       gainXp(6);});
   }
   const priceMul=()=>Math.ceil(60*weatherPriceMul());
   addInteract('taverna',cx+4.6,cz-3.2,3.4,'Falar com o taverneiro',()=>{
-    showDialogue('O Taverneiro','Sopa quente, cama no canto e notícia de graça. '+
+    showDialogue('O Taverneiro','Notícia é de graça. A verdade custa uma caneca. '+
       'Quem dorme aqui acorda inteiro. Quem só bebe, acorda devendo.');gainXp(4);});
   addInteract('taverna',cx+2.8,cz-4.4,3,'Comer sopa quente',()=>{
     const cost=priceMul();
@@ -60417,7 +60410,7 @@ function tryFish(){
     fishing=null;
     if(good){
       const rare=Math.random()<(player.classe==='druida'?0.16:0.09)+Math.max(0,spMod('L'))*0.015;
-      if(rare){player.goods.peixeRaro++;flashPrompt('Peixe sinistro! Olho demais, preço alto no mercado.');}
+      if(rare){player.goods.peixeRaro++;flashPrompt('Peixe sinistro. Olho demais. Na praça pagam bem por ele.');}
       else{player.goods.peixe++;flashPrompt('Peixe do lago. Vende na praça ou come.');}
       gainXp(8);player.fatigue=Math.min(100,player.fatigue+2);
       if(Math.random()<0.14)contractDisease('pantano');
@@ -60427,9 +60420,9 @@ function tryFish(){
   fishing={biteAt:0};
   flashPrompt('Linha na água… espera a fisgada e aperta E de novo.');
   setTimeout(()=>{if(fishing){fishing.biteAt=performance.now();
-    flashPrompt('FISGOU! E agora!');noiseBurst(0.12,1500,0.16);
+    flashPrompt('Fisgou. Puxa.');noiseBurst(0.12,1500,0.16);
     setTimeout(()=>{if(fishing&&fishing.biteAt){fishing=null;
-      flashPrompt('Demorou. O peixe levou a isca e a dignidade.');}},1100);}},
+      flashPrompt('Demorou. O peixe levou a isca.');}},1100);}},
     1400+Math.random()*3200);
 }
 addInteract('vila',30,37,5,'Pescar no lago sinistro',tryFish);
@@ -60441,7 +60434,7 @@ function gather(kind,label){
   player.fatigue=Math.min(100,player.fatigue+4);
   const luck=Math.max(0,spMod('L'))*0.02;
   if(kind==='mina'){
-    if(Math.random()<0.16+luck){player.goods.gema++;flashPrompt('Gema bruta na pedra! Vale cobres de verdade.');}
+    if(Math.random()<0.16+luck){player.goods.gema++;flashPrompt('Gema bruta na pedra. Na praça vale cobre de verdade.');}
     else{player.goods.minerio++;flashPrompt('+1 minério de ferro. Pesa.');}
     const w=WEAPONS[player.weapon];
     if(durability[player.weapon]!==undefined)
@@ -60475,7 +60468,7 @@ const pescador=fixedNpc(29,35,'O Pescador',0x3a4238,{tool:'bordao'});
 const padre=fixedNpc(2.6,-24.6,'Padre Anselmo',0x2a2622,{hood:true});
 addInteract('vila',-43,30,3.4,'Falar com o coveiro',()=>{
   showDialogue('O Coveiro',player.karma<-25
-    ?'Tu cheira a problema. Cova rasa pra gente assim, ouve bem.'
+    ?'Não mede. Eu que meço.'
     :'Enterro quem tentou sair. Cobro dos vivos, que os mortos já pagaram.');
   gainXp(5);});
 addInteract('vila',29,35,3.4,'Falar com o pescador',()=>{
@@ -60697,7 +60690,7 @@ for(const h of HOUSES_ENTER){
         player.food+=1;const q8=window.__v8&&__v8.rouba?__v8.rouba():'';flashPrompt('Levou moedas, comida'+(q8?' e '+q8.toLowerCase():'')+'. A vila ainda não sabe.');},900);
     }else{
       noiseBurst(0.35,700,0.4);bellTone(110,1.4,0.25);
-      player.trust=Math.max(-10,player.trust-3);addKarma(-10,'Barulho! Vizinhos acordaram.');
+      player.trust=Math.max(-10,player.trust-3);addKarma(-10,'Barulho. Acendeu uma vela na casa do lado.');
       militiaHeat=Math.min(100,militiaHeat+45);
       showDialogue('A vila','LADRÃO! Pega o estranho! O sino! Toca o sino!');
     }
@@ -60952,12 +60945,12 @@ function cqReward(coins,karma,txt){
 }
 const CQ_DEFS={
  taverneiro:{name:'O Taverneiro',zone:'taverna',x:1002.2,z:-259.4,steps:[
-   {ask:'A lareira da taverna come lenha que nem o dragão come sino. Traz 3 lenhas e eu pago — ou ajuda de graça e a vila fica sabendo.',
+   {ask:'A lareira da taverna come lenha, e o Seu Tomé dorme no quarto dos fundos sem esquentar. Traz 3 lenhas e eu pago. Ou ajuda de graça, e a vila fica sabendo.',
     need:()=>player.goods.lenha>=3,take:()=>player.goods.lenha-=3,
     obj:'Leve 3 lenhas ao taverneiro.',
     choices:[['Cobrar 90 cobres',()=>cqReward(90,0,'Lenha empilhada, lareira viva. O taverneiro paga sem sorrir.')],
              ['Ajudar de graça',()=>{player.food+=2;cqReward(0,6,'Sopa de graça por uma semana, e seu nome dito com respeito. +2 comida.');}]]},
-   {ask:'Lobo rondou a porta ontem. Matou o cão do lenhador. Mata 2 lobos nos campos e a taverna dorme.',
+   {ask:'Lobos rondaram o curral do Jeremias ontem. Mata 2 nos campos. O de orelha cortada, não: esse é do menino.',
     need:()=>kills5.lobo>=2,take:()=>{},obj:'Mate 2 lobos ('+0+'/2).',
     choices:[['Cobrar 160 cobres',()=>cqReward(160,0,'Pele de lobo na parede da taverna. O povo brinda ao seu nome.')],
              ['Pedir a cama de graça',()=>{player.rested=300;cqReward(40,4,'Cama do canto é sua quando quiser. E o povo lembra quem matou o lobo.');}]]}]},
@@ -60967,7 +60960,7 @@ const CQ_DEFS={
     obj:'Leve 2 ervas medicinais ao padre.',
     choices:[['Entregar sem cobrar',()=>cqReward(0,7,'O padre reza seu nome baixinho. A névoa ouve. Ela sempre ouve.')],
              ['Cobrar 70 cobres',()=>cqReward(70,-2,'Ele paga com a caixinha da igreja. Sem olhar nos seus olhos.')]]},
-   {ask:'Funeral sem cogumelo na sopa é funeral duas vezes. Traz 3 cogumelos pra família do moleiro.',
+   {ask:'Funeral sem cogumelo na sopa é funeral duas vezes. Traz 3 cogumelos para a família de quem a febre levou.',
     need:()=>player.goods.cogumelo>=3,take:()=>player.goods.cogumelo-=3,
     obj:'Leve 3 cogumelos ao padre.',
     choices:[['Ficar pro funeral',()=>cqReward(30,8,'Você ficou até a última pá de terra. A viúva apertou sua mão.')],
@@ -60983,7 +60976,7 @@ const CQ_DEFS={
     choices:[['Ajudar a queimar',()=>cqReward(40,6,'Fumaça subiu reta, sem vento. Bom sinal, diz ele. Quase nunca acontece.')],
              ['Só entregar',()=>cqReward(75,0,'Lenha entregue. Ele não pergunta de onde veio. Você não conta.')]]}]},
  pescador:{name:'O Pescador',zone:'vila',x:30.4,z:33.6,steps:[
-   {ask:'Minhas mãos tremem e a linha escapa. Pesca 3 peixes pra mim que eu pago melhor que a praça.',
+   {ask:'Minhas mãos tremem desde aquela fisgada. A linha escapa. Pesca 3 peixes pra mim que eu pago melhor que a praça.',
     need:()=>player.goods.peixe>=3,take:()=>player.goods.peixe-=3,
     obj:'Pesque 3 peixes e leve ao pescador.',
     choices:[['Vender por 110 cobres',()=>cqReward(110,0,'Ele pesa cada um com a mão e paga sem discutir.')],
@@ -61020,7 +61013,7 @@ const CQ_DEFS={
     obj:'Leve 3 minérios a Borin.',
     choices:[['Cobrar 150 cobres',()=>cqReward(150,0,'Minério bom. Ele bate o martelo duas vezes: aprovado.')],
              ['Reparo completo grátis',()=>{repairAll(0);cqReward(0,4,'Aço de volta ao fio, sem cobrar alma. Anão lembra de quem ajuda.');}]]},
-   {ask:'Gema bruta. Uma. Minha sobrinha casa na estação que vem e eu não vou de mão vazia.',
+   {ask:'Gema bruta. Uma. Vou cravar no cabo do martelo que o Dwalin ganha no dia em que bater certo.',
     need:()=>player.goods.gema>=1,take:()=>player.goods.gema-=1,
     obj:'Leve 1 gema bruta a Borin.',
     choices:[['Vender por 260 cobres',()=>cqReward(260,0,'Ele segura a gema contra a luz da forja. Sorri. Anão sorrindo é evento.')],
@@ -61150,7 +61143,7 @@ tryAttack=function(heavy,charge){
   const id=player.weapon;
   if(id==='adaga'||id==='facao'){ // lâmina curta: combo fecha com estocada
     if(player.combo===3){player.atkMul*=1.45;player.atkDur*=0.82;
-      flashPrompt('Estocada final!');}}
+      }}
   else if(id==='lanca'||id==='alabarda'||id==='forcado'){ // haste: alcance e perfuração
     player.atkMul*=player.combo===2?1.3:1.08;}
   else if(id==='machado'||id==='maca'||id==='martelo'||id==='mangual'){ // peso: quebra postura
@@ -61303,7 +61296,7 @@ function ergueCamp(x,z){
     player.pain=Math.max(0,player.pain-35);
     setDayHour(dayCycle.isNight?6.6:dayCycle.hour+3);
     if(!safe&&Math.random()<0.4){
-      flashPrompt('Você acorda com o fogo baixo — e olhos na névoa. Emboscada!');
+      flashPrompt('O fogo baixou. Tem olhos na borda da luz.');
       spawnAnimal(Math.random()<0.6?'lobo':'javali',x+9,z+7);
       const e=enemies[enemies.length-1];e.state='chase';e.alert=2;
     }else flashPrompt('Dormiu sob a lona, fogo aceso. A névoa respeitou, desta vez.');
@@ -61324,26 +61317,26 @@ const worldEvent={timer:75,last:null,funeralUntil:0,caravanUntil:0};
 function fireWorldEvent(forced){
   const pool=['sino','neblina','caravana','funeral','lobo','corvos'];
   const ev=forced||pool[Math.floor(Math.random()*pool.length)];
-  worldEvent.last=ev;worldEvent.timer=110+Math.random()*110;
+  worldEvent.last=ev;worldEvent.timer=600+Math.random()*240;
   if(ev==='sino'){bellTone(73,3.4,0.4);
-    showDialogue('A vila','O sino tocou. Sozinho. Todo mundo parou. Ninguém contou as badaladas em voz alta.');
+    showDialogue('A vila','O sino tocou sozinho. A Nina contou as badaladas e não quis dizer quantas.');
     player.trust=Math.max(-10,player.trust-0);}
   else if(ev==='neblina'){const w=WEATHERS.find(w2=>w2.kind==='nevoa');if(w)setWeather(w);
-    flashPrompt('Neblina espessa desce sobre o vale. Luz vira lei.');}
+    flashPrompt('O Pipo voltou sem o recado. Disse que a névoa fechou a estrada antes da curva.');}
   else if(ev==='caravana'){worldEvent.caravanUntil=gameDay+1;
     for(const id in GOODS)market.stock[id]=Math.min(14,market.stock[id]+4);
     driftMarket(0.9);
-    showDialogue('A praça','Caravana de fora chegou pela estrada velha! Estoque cheio e preço caindo na praça — só até amanhã.');
+    showDialogue('A praça','A caravana deixou carga na banca da Marta antes de seguir. O preço cai até amanhã.');
     bellTone(147,2,0.22);}
   else if(ev==='funeral'){worldEvent.funeralUntil=performance.now()+180000;
-    showDialogue('A vila','Funeral no cemitério do bosque. Quem aparece, a vila lembra. Quem não aparece, também.');
+    showDialogue('A vila','O Lázaro bateu a pá no portão do cemitério. Tem enterro no bosque hoje.');
     bellTone(98,3,0.3);}
   else if(ev==='lobo'){const a=Math.random()*6.28;
     const e=spawnAnimal('lobo',Math.sin(a)*44,Math.cos(a)*44);
     e.state='chase';e.alert=2;
-    flashPrompt('Lobo faminto entrou na vila! O povo corre pras portas.');
+    flashPrompt('Um lobo passou pela cerca do Zeca e entrou na vila. O povo corre para as portas.');
     noiseBurst(0.4,300,0.3);}
-  else{flashPrompt('Corvos sobem do bosque de uma vez. Depois, nada. Pior que barulho.');
+  else{flashPrompt('Os corvos pousaram em fila no telhado do coveiro.');
     noiseBurst(0.5,1800,0.16);}
   return ev;
 }
@@ -61352,7 +61345,7 @@ addInteract('vila',-56,30,5,'Participar do funeral',()=>{
     return flashPrompt('Só lápides e vento. O funeral já foi.');
   worldEvent.funeralUntil=0;addKarma(5,'Você ficou até a última pá de terra.');
   player.trust=Math.min(10,player.trust+1);gainXp(20);
-  showDialogue('O Coveiro','Tu vieste. Poucos vêm. A vila anota isso num lugar que não é papel.');
+  showDialogue('O Coveiro','Você veio. Pouca gente vem. Eu anoto. No papel mesmo.');
 },{cond:()=>performance.now()<worldEvent.funeralUntil});
 
 /* ---- chefe em fases: reforço e fúria ---- */
@@ -61362,16 +61355,16 @@ function bossPhaseTick(){
     const frac=e.hp/e.maxHp,phase=frac<0.33?3:frac<0.66?2:1;
     if(phase>(e.phase5||1)){e.phase5=phase;
       if(phase===2){e.speed*=1.08;
-        flashPrompt(e.name+' respira fundo. O ritmo muda.');}
+        }
       if(phase===3){e.dmg=Math.round(e.dmg*1.15);e.speed*=1.1;
-        flashPrompt(e.name+' entra em fúria — fase final!');
+        
         bellTone(65,2.4,0.34);
         if(e.zone==='vila'&&e.kind!=='dragao'&&!e.summoned5){e.summoned5=true;
           for(let i=0;i<2;i++){const m=makeEnemy(e.zone,
             e.pos.x+(i?5:-5),e.pos.z+4,{kind:'condenado',hp:90,dmg:15,speed:3,
             aggro:20,souls:200,name:'Servo do chefe',zoneId:e.zoneId});
             m.state='chase';m.alert=2;}
-          showDialogue(e.name,'Não caio sozinho. Nunca caí.');}}
+          }}
     }
   }
 }
@@ -64240,7 +64233,7 @@ camera.far=1900;camera.updateProjectionMatrix();
   const qSel=document.getElementById('cfgQuality');
   if(qSel&&![...qSel.options].some(o=>o.value==='m1')){
     const o=document.createElement('option');o.value='m1';
-    o.textContent='M1 OPTIMIZED MASTER';qSel.appendChild(o);}
+    o.textContent='Otimizado para M1';qSel.appendChild(o);}
   if(!localStorage.getItem('barathrum-m1-preset')){
     settings.quality='m1';persistSettings();
     localStorage.setItem('barathrum-m1-preset','1');}
@@ -66099,102 +66092,102 @@ class V8Geo{
    g segredo [dificuldade, texto, efeito] · k arco [meio, fim] · s serviço · z rotina [hora, x, z, modo] */
 {
   const G=V8.GENTE={
-  quiteria:{q:0,n:'Dona Quitéria',a:'a Benzedeira',c:'a mulher do capuz, junto à capela',i:67,f:1,m:'casebre atrás da capela',o:'benzedeira',r:{elias:'cunhado; não se falam em dia de sino',iria:'ensinou tudo o que podia e calou o resto',dalia:'neta de criação'},j:'Fala baixo para que a outra coisa não ouça. Nunca diz o nome da névoa.',h:'Enterrou dois maridos e batizou meia vila. Foi ela quem deixou o lume aceso no píer.',v:{old:1,hood:1,dress:1,shawl:1,c1:0x3c3428},
-   t:'Acordou, então. Os outros não acordavam com essa cara.',d:['Vela acesa, boca calada. É assim que a gente dura.','Conta os sinos. Se der um a mais, não é nosso.','Erva amarga cura. Conselho amargo, às vezes.'],u:'De noite eu só benzo quem já está dentro.',w:'Esse frio não é de tempo. É de gente faltando.',g:[14,'Você não é o primeiro que saiu daquela água. É o sétimo. Os outros seis tinham a sua voz.','lore:sinos'],k:['Minha irmã tocava o sino antes do Elias. Um dia tocou pelo lado de fora.','Ela voltou ontem, em sonho, e pediu desculpa. Leva isto. Era dela.'],s:'cura',z:[[5,-6.5,-25.5,'posto'],[17,-6,-23.5,'posto'],[21,-8.5,-30,'recolhido']]},
+  quiteria:{q:0,n:'Dona Quitéria',a:'a Benzedeira',c:'a mulher do capuz, junto à capela',i:67,f:1,m:'casebre atrás da capela',o:'benzedeira',r:{elias:'cunhado; não se falam em dia de sino',iria:'ensinou tudo o que podia e calou o resto',dalia:'neta de criação'},j:'Fala baixo para que a outra coisa não ouça. Nunca diz o nome da névoa.',h:'Enterrou dois maridos e batizou meia vila. Não deixa ninguém perguntar de onde a Dália veio.',v:{old:1,hood:1,dress:1,shawl:1,c1:0x3c3428},
+   t:'Acordou, então. Os outros não acordavam com essa cara.',d:['Vela acesa, boca calada. É assim que a gente dura.','Conta os sinos. Se der um a mais, não é nosso.','A erva amarga cresce no lado frio da cerca. Traz com raiz, senão não serve.'],u:'De noite eu só benzo quem já está dentro.',w:'Esse frio não é de tempo. É de gente faltando.',g:[14,'Eu já escrevi o seu nome uma vez. Com esta mão. Num lugar onde não se apaga.','lore:sinos'],k:['Minha irmã tocava o sino antes do Elias. Um dia tocou pelo lado de fora.','Achei o dedal dela na minha soleira hoje. Faz vinte anos. Leva. Eu não consigo olhar para ele.'],s:'cura',z:[[5,-6.5,-25.5,'posto'],[17,-6,-23.5,'posto'],[21,-8.5,-30,'recolhido']]},
   elias:{q:1,n:'Elias Badalo',a:'o Sineiro',c:'o homem de mãos grossas, ao pé do sino',i:52,m:'torre da capela',o:'sineiro',r:{quiteria:'cunhada; culpa dele, ela diz',nina:'ensina a contar os toques',padre:'discutem quem manda na corda'},j:'Um pouco surdo. Responde à pergunta anterior.',h:'Perdeu a filha, Beatriz, na noite em que o badalo sumiu. Toca por ela.',v:{bald:1,c1:0x2e2a24,rolled:1,girth:1.1},
-   t:'Fala do lado de cá. O outro ouvido ficou na torre.',d:['Quando a Viúva some na nuvem, o sino tem que tocar mais alto.','Eu toco e eles param na névoa. Por um tempo.','Seis, doze, dezoito e o último. Se eu faltar um, corre.','Corda nova. A velha tinha marca de mão que não era minha.'],u:'O último é o que conta quem falta. Vai pra dentro.',w:'Sino frio tem voz feia. Trinca se eu bater com raiva.',g:[13,'Na noite da Beatriz eu toquei treze. Contei depois. Ninguém mais contou.','lore:vela'],k:['Beatriz tinha nove. Corria na frente do toque, pra chegar antes dele.','Ouvi ela rir hoje, dentro do bronze. Não vou contar isso a ninguém. Contei a você.'],s:'sino',z:[[5.4,6.2,-26.5,'posto'],[7,9,-27,'trabalho'],[11.6,6.2,-26.5,'posto'],[13,6.6,13,'mercado'],[17.5,6.2,-26.5,'posto'],[19,25,24,'fogueira'],[23.4,6.2,-26.5,'posto'],[0.6,9.3,-26.8,'recolhido']]},
+   t:'Fala do lado de cá. O outro ouvido ficou na torre.',d:['Quando a Viúva some na nuvem, o sino tem que tocar mais alto.','Sem badalo eu bato com o martelo do Martim. Soa como panela. Eles sabem a diferença.','Seis, doze, dezoito e o último. Se eu faltar um, corre.','Corda nova. A velha tinha marca de mão que não era minha.'],u:'O último é o que conta quem falta. Vai pra dentro.',w:'Sino frio tem voz feia. Trinca se eu bater com raiva.',g:[13,'Na noite da Beatriz eu toquei treze. Contei depois. Ninguém mais contou.','lore:vela'],k:['Beatriz tinha nove. Corria na frente do toque, pra chegar antes dele.','Esse sino é dela. O badalo que você trouxe cabe nele, não no meu. Então era isso que ela levava.'],s:'sino',z:[[5.4,6.2,-26.5,'posto'],[7,9,-27,'trabalho'],[11.6,6.2,-26.5,'posto'],[13,6.6,13,'mercado'],[17.5,6.2,-26.5,'posto'],[19,25,24,'fogueira'],[23.4,6.2,-26.5,'posto'],[0.6,9.3,-26.8,'recolhido']]},
   tome:{q:2,n:'Seu Tomé',a:'o do Poço',c:'o velho de bengala, perto do poço',i:78,m:'quarto dos fundos da taverna',o:'vigia do poço',r:{pipo:'manda nos recados dele',dinis:'sobrinho; nunca aprendeu a nadar'},j:'Conta tudo pela metade e cobra a outra metade em companhia.',h:'Bebeu a água preta no segundo dia. Desde então sabe quando vai chover.',v:{old:1,beard:.2,cloak:1,c1:0x443a2c},
-   t:'Senta aí na pedra. Ela não morde. O poço eu não garanto.',d:['Neve não para no ombro do Covil. Ou a pedra é quente, ou alguém respira embaixo.','A água já foi preta por três dias. Eu bebi no segundo. Não recomendo.','Joguei uma moeda em 1300 e pouco. Ainda não ouvi bater.','Gente nova anda depressa. Depois aprende.'],u:'De noite o balde sobe sozinho. Não puxa.',w:'Meu joelho avisou ontem. Ninguém pergunta pro joelho.',g:[11,'Tem um degrau dentro do poço. Onze palmos abaixo da água. Degrau é coisa de quem sobe.','lore:poco'],k:['Meu irmão desceu atrás do balde. Eu segurei a corda até ela ficar leve.','Larguei a corda hoje. Quarenta anos com ela na mão. Olha como treme sem peso.'],s:'boato',z:[[7,11.5,5.5,'posto'],[12,8.4,13.4,'mercado'],[14,11.5,5.5,'posto'],[18,5,3,'fogueira'],[21,27,20,'recolhido']]},
+   t:'Senta aí na pedra. Ela não morde. O poço eu não garanto.',d:['Neve não para no ombro do Covil. Ou a pedra é quente, ou alguém respira embaixo.','A água já foi preta por três dias. Eu bebi no segundo. Não recomendo.','Joguei uma moeda aí quando era moço. Ainda não ouvi bater.','Gente nova anda depressa. Depois aprende.','O caldo estava bom? Não me olha assim. Perguntei por perguntar.'],u:'De noite o balde sobe sozinho. Não puxa.',w:'Meu joelho avisou ontem. Ninguém pergunta pro joelho.',g:[11,'Tem um degrau dentro do poço. Onze palmos abaixo da água. Degrau é coisa de quem sobe.','lore:poco'],k:['Meu irmão desceu atrás do balde. Eu segurei a corda até ela ficar leve.','Fui eu que acendi o fogo no píer. Eu sabia em que noite seria. Todo ano eu sei. Este ano eu fui.'],s:'boato',z:[[7,11.5,5.5,'posto'],[12,8.4,13.4,'mercado'],[14,11.5,5.5,'posto'],[18,5,3,'fogueira'],[21,27,20,'recolhido']]},
   borin:{q:3,n:'Borin',a:'o Ferreiro',c:'o anão de barba trançada, na forja',i:141,m:'forja',o:'ferreiro',r:{thrain:'pai; não admite',dwalin:'sobrinho e mão esquerda',martim:'rival; trocam ferro de madrugada'},j:'Elogia reclamando. Cobra justo e faz cara de roubo.',h:'Veio da serra quando a mina fechou por dentro. Trouxe a bigorna nas costas.',v:{},
    t:'Mão de quem nunca segurou martelo. Tudo bem. Alguém tem que pagar.',d:['Ferro lembra quem bateu nele. Homem também.','Lâmina cega mata o dono. Traz aqui antes.','Minério da montanha canta diferente. Traz que eu te mostro.'],u:'Fogo aceso não é convite. Fala logo.',w:'Na serra isso é primavera.',g:[14,'A mina não fechou. Nós fechamos. Com gente dentro, dos dois lados.','lore:anoes'],k:['Thrain ainda conta os nomes. São quarenta e um. Eu conto com ele, baixo.','Fiz quarenta e um pregos. Vou bater um por noite. Segura este até eu voltar.'],s:'loja:ferreiro',z:[[6,23,-4,'forja'],[20,25,-8,'posto'],[22,27,-10,'recolhido']]},
   dwalin:{q:4,n:'Dwalin',a:'o Ajudante',c:'o anão moço que carrega carvão',i:58,m:'forja',o:'ajudante da forja',r:{borin:'tio',lia:'ensina escondido',cosme:'apostam tudo'},j:'Ri antes da piada. Para de rir perto da mina.',h:'Nasceu do lado de cá. Nunca viu a serra por dentro e mente que viu.',v:{},
-   t:'Opa! Cuidado com a brasa. E com o tio. A brasa é mais mansa.',d:['Carvão, água, carvão. Um dia eu bato. Hoje, carvão.','Apostei com o Cosme que você não volta da floresta. Não leva a mal.','Se o machado soltar do cabo, a culpa é do cabo.'],u:'O tio ronca em anão. Dá pra aprender a língua.',w:'Fica perto da forja. É de graça até ele ver.',g:[10,'Eu fiz uma espada sozinho. Entortou. Enterrei atrás da forja, com reza e tudo.',null],k:['Vou pedir pra bater hoje. Se eu não pedir, me lembra amanhã.','Bati. Ficou torta. Ele olhou, pendurou na parede e não disse nada. Nada!'],s:'ensino:forja',z:[[6,27,-8.2,'forja'],[12,10,13.2,'mercado'],[13,27,-8.2,'forja'],[18,6,3,'fogueira'],[21,27,-9,'recolhido']]},
+   t:'Cuidado com a brasa. E com o tio. A brasa é mais mansa.',d:['Carvão, água, carvão. Um dia eu bato. Hoje, carvão.','Apostei com o Cosme que você não volta da floresta. Não leva a mal.','Na serra o ferro sai vermelho da pedra. Eu vi. Meu tio viu. Dá no mesmo.'],u:'O tio fala dormindo. Na língua velha. Uns nomes.',w:'Fica perto da forja. É de graça até ele ver.',g:[10,'Eu fiz uma espada sozinho. Entortou. Enterrei atrás da forja, com reza e tudo.',null],k:['Vou pedir pra bater hoje. Se eu não pedir, me lembra amanhã.','Bati. Ficou torta. Ele olhou, pendurou na parede e não disse nada. Pendurou.'],s:'ensino:forja',z:[[6,27,-8.2,'forja'],[12,10,13.2,'mercado'],[13,27,-8.2,'forja'],[18,6,3,'fogueira'],[21,27,-9,'recolhido']]},
   thrain:{q:5,n:'Thrain',a:'o Velho',c:'o anão de barba branca, sentado',i:268,m:'forja',o:'guarda os nomes',r:{borin:'filho; não admite',tome:'jogam dama sem tabuleiro'},j:'Responde em nomes de mortos quando está cansado.',h:'Fechou a mina com as próprias mãos. Sabe de cor quem ficou.',v:{old:1},
-   t:'Outro de pé. Bom. Poucos ficam.',d:['Nome dito não apaga. Diz o teu de vez em quando.','Pedra espera. É o que ela faz melhor.','Meu filho bate forte demais. O ferro não fez nada.'],u:'Eles batem de noite. Do lado de lá. Devagar, agora.',w:'Frio conserva. Pergunta pros da mina.',g:[15,'Do quarenta e dois eu não falo. Contei quarenta e um. Um saiu comigo. Não era dos nossos.','lore:anoes'],k:['Balin, Dori, Nar. Três por noite, pra não gastar.','Hoje bateram três vezes e pararam. Bati de volta. Agora chega.'],s:'boato',z:[[7,24.6,-9.4,'posto'],[18,24,-7,'posto'],[20,26,-10,'recolhido']]},
+   t:'Outro de pé. Bom. Poucos ficam.',d:['Nome dito não apaga. Diz o teu de vez em quando.','A névoa devolve uma vez. Uma. Quem volta pela segunda, volta sem o nome.','Meu filho bate forte demais. O ferro não fez nada.'],u:'Eles batem de noite. Do lado de lá. Devagar, agora.',w:'Frio conserva. Pergunta pros da mina.',g:[15,'Do quarenta e dois eu não falo. Contei quarenta e um. Um saiu comigo. Não era dos nossos.','lore:anoes'],k:['Gundar, Balin, Dori. Três por noite, pra não gastar.','Hoje bateram três vezes e pararam. Bati de volta. Agora chega.'],s:'boato',z:[[7,24.6,-9.4,'posto'],[18,24,-7,'posto'],[20,26,-10,'recolhido']]},
   ymra:{q:6,n:'Ymra',a:'a das Pedras',c:'a mulher de manto verde, entre as pedras',i:44,f:1,m:'Stonerange',o:'druida',r:{quiteria:'trocam ervas sem se ver, na mesma pedra',cobrador:'sabe o que ele cobra'},j:'Espera o vento terminar antes de responder.',h:'Nasceu na vila com outro nome. O nome está debaixo da terceira pedra.',v:{hood:1,cloak:1,dress:1,c1:0x2e3a2a},
-   t:'O corvo disse que você vinha. Disse também outras coisas.',d:['A Serra da Cinza segura a chuva. Do outro lado, só cinza.','As pedras contam diferente dos sinos. Uma das duas mente.','Colhe com a mão esquerda. A direita já fez muita coisa.','O lobo não é mau. É pontual.'],u:'Fica dentro do círculo. Fora dele, hoje, não há dentro.',w:'Neve é a única honesta. Mostra por onde passaram.',g:[15,'A névoa não veio de fora. Saiu. Alguém abriu a boca no lugar errado.','lore:stonerange'],k:['Já fui filha do padeiro. Ele me dá bom-dia sem saber.','Ele soube hoje. Trouxe pão até aqui. Estava quente ainda.'],s:'bencao',z:[[0,88.6,33.8,'posto']]},
+   t:'Você veio pela pedra torta. Quem conhece vem pela outra.',d:['A Serra da Cinza segura a chuva. Do outro lado, só cinza.','As pedras contam diferente dos sinos. Uma das duas mente.','Colhe com a mão esquerda. A direita já fez muita coisa.','O lobo não é mau. É pontual.'],u:'Fica dentro do círculo. Fora dele, hoje, não há dentro.',w:'Neve é a única honesta. Mostra por onde passaram.',g:[15,'A névoa não veio de fora. Saiu. Alguém abriu a boca no lugar errado.','lore:stonerange'],k:['Já fui filha do padeiro. Ele me dá bom-dia sem saber.','Ele soube hoje. Trouxe pão até aqui. Estava quente ainda.'],s:'bencao',z:[[0,88.6,33.8,'posto']]},
   nuno:{q:7,n:'Nuno Curtume',a:'o Cheiroso',c:'o homem que cheira a couro molhado',i:39,m:'curtume, a oeste',o:'curtidor e caçador',r:{jeremias:'compra pele e acusa lobo de menos',firmino:'aprendeu a atirar com ele'},j:'Seco. Elogia bicho, não gente.',h:'Caçou com Firmino até o dia do urso. Voltou com o urso e sem o irmão.',v:{fem:0,dress:0,c1:0x3a2c20,apron:1,beard:.06,hat:'couro',apronC:1},
-   t:'Não respira fundo e a gente se entende.',d:['Um golpe só, no pescoço. Pele furada é pano de chão.','Vento nas costas é bicho na frente rindo.','Urso ferido não foge. Lembra disso.'],u:'Guardei as peles. De noite vem coisa cheirar.',w:'Tempo bom pra pele. Ruim pro resto.',g:[12,'Meu irmão não morreu do urso. Morreu do meu tiro. O urso só estava lá.',null],k:['O Firmino sabe. Nunca disse. Também nunca mais caçou comigo.','Fui à taverna e falei em voz alta. Ele pagou a cerveja. Só isso.'],s:'loja:curtidor',z:[[7,-14,-9,'trabalho'],[12,-2,13.4,'mercado'],[13.5,-14,-9,'trabalho'],[18,-5,4,'fogueira'],[20.5,39.5,-13.9,'recolhido']]},
+   t:'Não respira fundo e a gente se entende.',d:['Um golpe só, no pescoço. Pele furada é pano de chão.','Vento nas costas é bicho na frente avisado.','Urso ferido não foge. Lembra disso.'],u:'Guardei as peles. De noite vem coisa cheirar.',w:'Tempo bom pra pele. Ruim pro resto.',g:[12,'Meu irmão não morreu do urso. Morreu do meu tiro. O urso só estava lá.',null],k:['O Firmino sabe. Nunca disse. Também nunca mais caçou comigo.','Fui à taverna e falei em voz alta. Ele pagou a cerveja. Só isso.'],s:'loja:curtidor',z:[[7,-14,-9,'trabalho'],[12,-2,13.4,'mercado'],[13.5,-14,-9,'trabalho'],[18,-5,4,'fogueira'],[20.5,39.5,-13.9,'recolhido']]},
   iria:{q:8,n:'Mestra Iria',a:'a Parteira',c:'a mulher de avental manchado',i:48,f:1,m:'casa do lado leste',o:'parteira e cirurgiã',r:{quiteria:'mestra; discorda dela em silêncio',berta:'fez o parto de ninguém falar'},j:'Olha a ferida antes do rosto.',h:'Trouxe ao mundo quase toda criança da vila. Uma nasceu sem sombra. Ela anotou.',v:{fem:1,dress:1,apron:1,scarf:1,c1:0x4a4450,belly:0},
-   t:'Está mancando da esquerda. Senta.',d:['Pano fervido. Duas vezes. Reza depois, se sobrar tempo.','Água parada mata mais que espada.','Dorme de lado se levou pancada na cabeça.'],u:'Nascimento e morte não olham hora. Fala.',w:'Dedo branco, esfrega. Dedo preto, me chama.',g:[13,'Há uma criança nesta vila que eu não ajudei a nascer. Ninguém lembra de mãe nenhuma.',null],k:['Tenho o caderno dos partos. Faltam duas folhas. A letra do corte é minha.','Achei as folhas na caixa de Quitéria. Fizemos chá. Queimamos uma. A outra fica.'],s:'loja:cirurgiao',z:[[6.5,14,-11,'trabalho'],[12,-3.8,13.6,'mercado'],[13,14,-11,'trabalho'],[18,4,6,'fogueira'],[20,14.5,-12,'recolhido']]},
+   t:'Está mancando da esquerda. Senta.',d:['Pano fervido. Duas vezes. Reza depois, se sobrar tempo.','Água parada mata mais que espada.','Dorme de lado se levou pancada na cabeça.'],u:'Nascimento e morte não olham hora. Fala.',w:'Dedo branco, esfrega. Dedo preto, me chama.',g:[13,'Há uma criança nesta vila que eu não ajudei a nascer. Ninguém lembra de mãe nenhuma.',null],k:['Tenho o caderno dos partos. Faltam duas folhas. A letra do corte é minha.','Achei as folhas na caixa da Quitéria. Queimamos uma. A outra eu te dou. Lê longe de mim.'],s:'loja:cirurgiao',z:[[6.5,14,-11,'trabalho'],[12,-3.8,13.6,'mercado'],[13,14,-11,'trabalho'],[18,4,6,'fogueira'],[20,14.5,-12,'recolhido']]},
   gaspar:{q:9,n:'Gaspar Mó',a:'o Calado',c:'o homem coberto de farinha que não responde',i:43,m:'casa do moleiro',o:'moleiro',r:{berta:'mulher; fala por ele',joao:'irmão morto, João da Mó',bento:'vende a farinha, não cobra'},j:'Não fala. Aponta, pesa, devolve o troco certo.',h:'Entrou na névoa atrás do irmão e voltou dez dias depois, seco, num dia de chuva.',v:{fem:0,dress:0,c1:0x8a8274,apron:1,hat:0,cap:1,belly:.8},
-   t:'(Ele olha para a sua boca, depois para a sua. Balança a cabeça.)',d:['(Aponta a mó. Dá três voltas no ar com o dedo e para na metade da quarta.)','(Pesa um punhado de farinha na mão e o devolve ao saco, grão por grão.)','(Desenha um círculo no pó. Risca por cima, depressa.)'],u:'(Está virado para a parede. Escuta alguma coisa dentro dela.)',w:'(Estende a mão para a chuva e conta os pingos.)',g:[16,'Ele diz uma palavra só, com a voz de outro homem: “Desce.” Depois chora, sem som.','lore:moleiro'],k:['(Escreve na farinha: J O Ã O. Sopra antes que você termine de ler.)','(Pela primeira vez, abre a boca. “Pão”, ele diz. Berta deixa cair o prato.)'],s:null,z:[[6,-20,7,'trabalho'],[12,-14,5,'trabalho'],[18,13,-11,'recolhido']]},
+   t:'(Ele olha para a sua boca, depois para a sua mão. Balança a cabeça.)',d:['(Aponta a mó. Dá três voltas no ar com o dedo e para na metade da quarta.)','(Pesa um punhado de farinha na mão e o devolve ao saco, grão por grão.)','(Desenha dois homens no pó. Apaga um, depressa.)'],u:'(Está virado para a parede, escutando.)',w:'(Estende a mão para a chuva e conta os pingos.)',g:[16,'Ele diz uma palavra só, com a voz de outro homem: “Desce.” Depois chora, sem som.','lore:moleiro'],k:['(Escreve na farinha: J O Ã O. Sopra antes que você termine de ler.)','(Pela primeira vez, abre a boca. “Pão”, ele diz. Berta deixa cair o prato.)'],s:null,z:[[6,-20,7,'trabalho'],[12,-14,5,'trabalho'],[18,13,-11,'recolhido']]},
   bento:{q:10,n:'Bento Forno-Frio',a:'o Padeiro',c:'o homem de braços queimados',i:61,m:'padaria, perto da praça',o:'padeiro',r:{ymra:'filha que ele acha que morreu',gaspar:'compra dele a farinha',pipo:'paga o recado em casca'},j:'Generoso até pesar o pão.',h:'A filha saiu para as pedras há vinte anos. Ele ainda assa um a mais.',v:{fem:0,dress:0,c1:0x6a5a48,apron:1,belly:1,cap:1,hat:0,rolled:1,old:.6},
-   t:'Quente agora. Pedra amanhã. Escolhe.',d:['Acordo antes do sino. Alguém tem que acordar o sino.','Esse a mais? É costume. Leva, se quiser. Não, deixa.','Farinha vem curta. Dia vem comprido.'],u:'Massa descansa de noite. Padeiro, não.',w:'Encosta no forno. Não fala nada e encosta.',g:[11,'O pão a mais é da minha menina. Vinte anos. Os corvos engordaram.',null],k:['Sonhei que ela pedia sal. Sal! Eu disse que amanhã.','Ela está viva. Está viva e colhe com a mão esquerda. Toma, toma dois.'],s:'loja:padeiro',z:[[4,18.5,9.5,'trabalho'],[10,-0.6,13.7,'mercado'],[14,19,9,'trabalho'],[17.5,4,-5,'fogueira'],[19,-4.9,-21.0,'recolhido']]},
+   t:'Quente agora. Pedra amanhã. Escolhe.',d:['Acordo antes do sino. Alguém tem que acordar o sino.','Esse a mais? É costume. Leva, se quiser. Não, deixa.','Farinha vem curta. Dia vem comprido.'],u:'Massa descansa de noite. Padeiro, não.',w:'Encosta no forno. Não fala nada e encosta.',g:[11,'O pão a mais é da minha menina. Vinte anos. Os corvos engordaram.',null],k:['Ela gostava do pão com sal por cima. Eu parei de pôr sal.','Ela está viva. Está viva e colhe com a mão esquerda. Toma, toma dois.'],s:'loja:padeiro',z:[[4,18.5,9.5,'trabalho'],[10,-0.6,13.7,'mercado'],[14,19,9,'trabalho'],[17.5,4,-5,'fogueira'],[19,-4.9,-21.0,'recolhido']]},
   aldonca:{q:11,n:'Aldonça do Malte',a:'a Cervejeira',c:'a mulher que canta baixo junto às tinas',i:36,f:1,m:'casa do sul',o:'cervejeira',r:{tobias:'fornece e cobra fiado',quim:'prima; parou de servir a ele',simao:'namoram, dizem'},j:'Canta quando mente.',h:'Herdou as tinas do pai, que se afogou numa delas. Lavou bem.',v:{fem:1,dress:1,apron:1,rolled:1,c1:0x5a4632,hairHex:0x6a3a1c,scarf:0},
    t:'Prova antes de perguntar. Pergunta antes de repetir.',d:['Cevada é gente: azeda se abafar.','Meu pai dizia que cerveja não mata. Pois é.','O Tobias põe água. Não fui eu que disse.'],u:'Último gole é dos santos. Derrama e entra.',w:'Cerveja quente com gordura. Não faz cara, funciona.',g:[12,'Eu tranquei a porta da adega naquela noite. Não ouvi ele chamar. Cantei por cima.',null],k:['Não canto mais aquela música. Reparou?','Cantei inteira hoje, com a porta aberta. Ninguém chamou.'],s:'calor',z:[[7,-12,20,'trabalho'],[12,6,-4.4,'mercado'],[14,-12,20,'trabalho'],[18,27,24,'fogueira'],[22,9.5,32.0,'recolhido']]},
   rui:{q:12,n:'Rui Lasca',a:'o Lenhador',c:'o homem de machado às costas',i:33,m:'cabana do sul',o:'lenhador',r:{simao:'sócio; cada um com um lado da árvore',jeremias:'cunhado'},j:'Mede tudo em passos e em árvores.',h:'Marcou cem árvores na divisa da floresta. Na volta, havia cento e quatro marcas.',v:{fem:0,dress:0,c1:0x5a3a28,beard:.12,vest:1,rolled:1,hat:0,girth:1.1},
-   t:'Fala andando. Parado eu esfrio.',d:['Árvore velha avisa antes de cair. As da divisa, não.','Nunca corta a que tem pano amarrado.','Lenha verde fuma. Fumaça chama.'],u:'De noite a floresta anda. Dois, três passos. Eu medi.',w:'Frio racha o tronco sozinho. Meio trabalho feito.',g:[13,'As quatro marcas a mais estavam na altura de criança.',null],k:['Contei de novo. Cento e cinco.','Apaguei todas. Queimei o machado velho. Hoje não contei, e foi bom.'],s:'ensino:lenha',z:[[6.5,-34,40,'trabalho'],[12,7.6,-4.2,'mercado'],[13.5,-34,40,'trabalho'],[17.5,-4,-5,'fogueira'],[20,-30.0,45.1,'recolhido']]},
+   t:'Fala andando. Parado eu esfrio.',d:['Árvore velha avisa antes de cair. As da divisa, não.','Nunca corta a que tem pano amarrado.','Lenha verde fuma. Fumaça chama.'],u:'De noite a floresta anda. Dois, três passos. Eu medi.',w:'Frio racha o tronco sozinho. Meio trabalho feito.',g:[13,'As quatro marcas a mais estavam na altura de criança.',null],k:['Segui as marcas novas em ordem. Elas não ficam na divisa. Descem para o sudoeste.','Apaguei todas. Queimei o machado velho. Hoje não contei, e foi bom.'],s:'ensino:lenha',z:[[6.5,-34,40,'trabalho'],[12,7.6,-4.2,'mercado'],[13.5,-34,40,'trabalho'],[17.5,-4,-5,'fogueira'],[20,-30.0,45.1,'recolhido']]},
   jeremias:{q:13,n:'Jeremias Cajado',a:'o Pastor',c:'o homem que fala com as ovelhas',i:55,m:'curral, a oeste',o:'pastor',r:{rui:'cunhado',zeca:'deixa contar as ovelhas',nuno:'desconfia dele'},j:'Chama todo mundo por nome de ovelha, sem perceber.',h:'Perdeu onze ovelhas numa noite sem sangue. Acharam os sinos delas, em fila.',v:{fem:0,dress:0,c1:0x6a6250,cloak:1,hat:'palha',beard:.1},
-   t:'Devagar, Mimosa. Você, não a outra.',d:['Leva as ovelhas até o terceiro dos Sete Irmãos. Depois do quarto, nem o lobo sobe.','Ovelha olha pra onde vem. Gente olha pra onde quer.','Se elas fazem roda, entra na roda.','Doze. Doze. Treze. Doze.'],u:'Recolhi cedo. Elas pediram.',w:'Lã molhada pesa o dobro. A minha também.',g:[10,'Uma das ovelhas é a mais. Não sei qual. Todas me conhecem.',null],k:['Pus sino novo em todas. De noite, toca um que eu não pus.','Tirei os sinos. Dormimos todos. Devia ter feito isso antes.'],s:'trabalho:queijo',z:[[6,-31,4,'trabalho'],[12,-26,2,'trabalho'],[18,-6,3,'fogueira'],[20,-27,-18,'recolhido']]},
+   t:'Devagar, Mimosa. Você, não a outra.',d:['Leva as ovelhas até o terceiro dos Sete Irmãos. Depois do quarto, nem o lobo sobe.','Ovelha olha pra onde vem. Gente olha pra onde quer.','Os sinos estavam em fila, sem uma gota de sangue. Apontando para o Covil.','Doze. Doze. Treze. Doze.'],u:'Recolhi cedo. Elas pediram.',w:'Lã molhada pesa o dobro. A minha também.',g:[10,'Uma das ovelhas é a mais. Não sei qual. Todas me conhecem.',null],k:['Pus sino novo em todas. De noite, toca um que eu não pus.','Tirei os sinos. Dormimos todos. Devia ter feito isso antes.'],s:'trabalho:queijo',z:[[6,-31,4,'trabalho'],[12,-26,2,'trabalho'],[18,-6,3,'fogueira'],[20,-27,-18,'recolhido']]},
   teresa:{q:14,n:'Teresa do Arado',a:'a Lavradora',c:'a mulher de enxada, no campo leste',i:41,f:1,m:'casa do nordeste',o:'lavradora',r:{amaro:'irmão; dividem o boi e a culpa',ines:'amiga'},j:'Prática. Reza com a mão ocupada.',h:'Plantou o campo que ninguém queria. O trigo veio de costas para a estrada.',v:{fem:1,dress:1,scarf:1,c1:0x54443a,rolled:1},
    t:'Se veio ajudar, ali. Se veio olhar, mais pra lá.',d:['Terra boa aqui é a que ninguém cavou fundo.','Trigo virou pra oeste de novo. O vento não vem de lá.','Corvo parado eu respeito. Corvo andando, eu corro.'],u:'Campo de noite não é campo.',w:'Geada boa mata praga. Geada ruim mata a gente.',g:[12,'Achei um sapato no sulco. Pequeno. Plantei em volta. Cresce melhor ali.',null],k:['Amaro quer vender a terra. Ninguém compra terra que escuta.','Ficamos. Ele plantou a fileira dele do lado da minha. Virada pra cá.'],s:'trabalho:colheita',z:[[6.5,27,-22,'trabalho'],[12,-6.8,3.6,'mercado'],[13,27,-22,'trabalho'],[18,5,-4,'fogueira'],[20,28,-23,'recolhido']]},
   amaro:{q:15,n:'Amaro do Arado',a:'o Lavrador',c:'o homem que não para de olhar o céu',i:38,m:'cabana perto da plantação',o:'lavrador',r:{teresa:'irmã',gaspar:'leva o trigo a ele'},j:'Pessimista com método.',h:'Previu três geadas e um enterro.',v:{fem:0,dress:0,c1:0x4a4034,hat:'palha',vest:1,beard:.03},
-   t:'Vai chover. Se não chover, pior.',d:['Três nuvens e nenhuma sombra. Já viu isso?','Boi não quis sair hoje. Ouço o boi.','Ano bom é o que acaba.'],u:'Sem lua não se planta nem se pergunta.',w:'Eu disse.',g:[9,'Eu não adivinho nada. Escuto o Seu Tomé reclamar do joelho.',null],k:['Queria ir embora. Todo ano eu quero, depois da colheita.','Fiz um banco. Quem vai embora não faz banco, né?'],s:'trabalho:colheita',z:[[6.5,-23,13,'trabalho'],[12,-6.7,5.4,'mercado'],[13,-23,13,'trabalho'],[18,-5,-3,'fogueira'],[20,-13,14,'recolhido']]},
+   t:'Vai chover. Se não chover, pior.',d:['Três nuvens e nenhuma sombra. Já viu isso?','Boi não quis sair hoje. Ouço o boi.','Ano bom é o que acaba.'],u:'Sem lua não se planta nem se pergunta.',w:'Eu disse.',g:[9,'Eu não adivinho nada. Escuto o Seu Tomé reclamar do joelho.',null],k:['Queria ir embora. Todo ano eu quero, depois da colheita.','Fiz um banco. Quem vai embora não faz banco.'],s:'trabalho:colheita',z:[[6.5,-23,13,'trabalho'],[12,-6.7,5.4,'mercado'],[13,-23,13,'trabalho'],[18,-5,-3,'fogueira'],[20,-13,14,'recolhido']]},
   martim:{q:16,n:'Martim Brasa',a:'o outro Ferreiro',c:'o homem de avental de couro',i:46,m:'casa do ferreiro',o:'ferreiro de ferraduras e pregos',r:{clara:'filha',borin:'rival; trocam ferro de madrugada',lia:'aprendiz',cosme:'aprendiz'},j:'Orgulhoso. Aponta os defeitos do próprio trabalho antes que alguém aponte.',h:'Era o ferreiro da vila antes dos anões. Ainda faz os pregos dos caixões.',v:{fem:0,dress:0,c1:0x3c3430,apron:1,apronC:1,rolled:1,girth:1.2,wide:1.1,beard:.05,hat:0},
    t:'Espada é com o anão. Comigo é o que segura a casa em pé.',d:['A pedra do Dente do Ferreiro tem a cor do ferro esfriando. Meu avô dizia que Ferrugal nasceu de um pedaço que caiu de lá.','Ferradura, prego, dobradiça. Ninguém canta, todo mundo usa.','Vi a emenda da sua lâmina. Foi pressa.','Faço caixão bem pregado. Por dentro e por fora.'],u:'Clara ainda não dormiu. Também não durmo.',w:'Ferro frio queima. Luva.',g:[13,'Pediram pregos mais compridos esse mês. O padre pediu. Não perguntei.',null],k:['A Clara ouve o sino quando ele não toca. Eu tapo a janela. Ela ri.','Deixei a janela aberta. Ouvi também. É bonito, se você não responde.'],s:'reparo',z:[[6.5,21,-1,'trabalho'],[12,5,12.2,'mercado'],[13.5,21,-1,'trabalho'],[18,6,-2,'fogueira'],[21,21,1,'recolhido']]},
   lia:{q:17,n:'Lia Fagulha',a:'a Aprendiz',c:'a moça de mãos pretas de carvão',i:16,f:1,m:'sótão do ferreiro',o:'aprendiz de ferreira',r:{martim:'mestre',dwalin:'ensina escondido',cosme:'irmão gêmeo'},j:'Pergunta três coisas de cada vez e já sabe duas.',h:'Chegou com o irmão num cesto, com um sino pequeno dentro. O sino sumiu.',v:{fem:1,dress:0,apron:1,apronC:1,c1:0x50463c,hairLen:.08,scarf:1},
-   t:'Essa lâmina é sua? Quem temperou? Por que está torta?',d:['O Dwalin me deixou bater duas vezes. Não conta.','Água, óleo ou neve. Cada um dá um ferro diferente.','Vou fazer uma que não quebra. Vai demorar.'],u:'Não estou acordada. Você não me viu.',w:'Neve limpa dá têmpera boa. Juntei num balde.',g:[10,'O sino do cesto está comigo. Só toca perto do Cosme.',null],k:['Fiz uma faca. Martim achou que era do anão. Não desmenti.','Contei. Ele ficou uma hora olhando a faca. Depois me deu o martelo dele.'],s:null,z:[[7,19.5,-2.5,'trabalho'],[12,-1.2,12,'mercado'],[14,19.5,-2.5,'trabalho'],[18,27,-6,'posto'],[21,-43.2,-11.9,'recolhido']]},
+   t:'Essa lâmina é sua? Quem temperou? Por que está torta?',d:['O Dwalin me deixou bater duas vezes. Não conta.','Água, óleo ou neve. Cada um dá um ferro diferente.','O cesto em que a gente chegou tinha dois buracos de corda. Dois sinos. Eu só tenho um.'],u:'Não estou acordada. Você não me viu.',w:'Neve limpa dá têmpera boa. Juntei num balde.',g:[10,'O sino do cesto está comigo. Só toca perto do Cosme.',null],k:['Fiz uma faca. Martim achou que era do anão. Não desmenti.','Contei. Ele ficou uma hora olhando a faca. Depois me deu o martelo dele.'],s:null,z:[[7,19.5,-2.5,'trabalho'],[12,-1.2,12,'mercado'],[14,19.5,-2.5,'trabalho'],[18,27,-6,'posto'],[21,-43.2,-11.9,'recolhido']]},
   cosme:{q:18,n:'Cosme Fagulha',a:'o Aprendiz',c:'o rapaz que assobia',i:16,m:'sótão do ferreiro',o:'aprendiz de ferreiro',r:{lia:'irmã gêmea',dwalin:'apostam tudo',nina:'deixa ganhar no jogo de pedras'},j:'Assobia. Para quando alguém assobia de volta de longe.',h:'Aposta que sai do vale antes dos vinte. Já perdeu três vezes.',v:{fem:0,dress:0,apron:1,c1:0x54503e,beard:0,hat:0,cap:1,old:0},
    t:'Apostei em você. Não morre até sexta.',d:['Se assobiarem de volta, não é eco.','Um dia eu saio. Pela estrada, de dia, com mapa.','A Lia bate melhor que eu. Não conta.'],u:'Assobiaram três vezes hoje. Eu só assobiei duas.',w:'Dia ótimo pra ficar perto do fole.',g:[9,'Cheguei até a curva da estrada. A curva deu na curva. Três vezes.',null],k:['Vou tentar de novo no degelo. Com corda.','Fiquei. Alguém tem que ouvir a Lia bater ferro.'],s:'recado',z:[[7,23,0.5,'trabalho'],[12,9.2,-4.8,'mercado'],[14,23,0.5,'trabalho'],[18,3,-6,'fogueira'],[21,-43.2,-11.9,'recolhido']]},
-  pipo:{q:19,n:'Pipo',a:'Perna-Curta',c:'o menino que corre com recados',i:8,k1:1,m:'taverna',o:'leva recados',r:{tobias:'dorme no celeiro dele',tome:'quem mais manda recado'},j:'Entrega o recado e a opinião.',h:'Nunca perdeu um recado. Perdeu quem mandou, duas vezes.',v:{},t:'Tem recado? Cobro uma casca de pão.',d:['O velho mandou dizer que não mandou dizer nada.','Corro mais que a sombra. Testei.'],u:'O Tobias disse dentro. Eu tô quase dentro.',w:'Corro mais quando chove!',g:[8,'Tem um recado que ninguém me deu. Eu sei ele de cor.',null],k:['Quer ouvir? “Diga a ele que a fogueira era minha.”','Entreguei o recado pro poço. Agora esqueci. Que bom.'],s:'recado',z:null},
+  pipo:{q:19,n:'Pipo',a:'Perna-Curta',c:'o menino que corre com recados',i:8,k1:1,m:'taverna',o:'leva recados',r:{tobias:'dorme no celeiro dele',tome:'quem mais manda recado'},j:'Entrega o recado e a opinião.',h:'Nunca perdeu um recado. Perdeu quem mandou, duas vezes.',v:{},t:'Tem recado? Cobro uma casca de pão.',d:['O velho mandou dizer que não mandou dizer nada.','Da taverna ao portão sul eu vou em cento e vinte passos. A Nina diz cento e dezoito.'],u:'O Tobias disse dentro. Eu tô quase dentro.',w:'Com chuva ninguém me para pra perguntar. Chego mais rápido.',g:[8,'Tem um recado que ninguém me deu. Eu sei ele de cor.',null],k:['Quer ouvir? “Diga a ele que a fogueira era minha.”','Entreguei. O Seu Tomé disse que era pra você. Agora esqueci. Que bom.'],s:'recado',z:null},
   nina:{q:20,n:'Nina',a:'Conta-Sinos',c:'a menina que conta nos dedos',i:7,f:1,k1:1,m:'casa da viúva',o:'ajuda o sineiro a contar',r:{elias:'conta os toques com ele',amelia:'mora com ela'},j:'Séria. Corrige adultos.',h:'Sabe quantos passos há entre todas as portas.',v:{},t:'Você é o quarenta e três.',d:['Hoje tocou certo.','Da porta da viúva até o poço: sessenta e dois. Ontem, sessenta e três.'],u:'Não pode contar no escuro. Alguém conta junto.',w:'Não dá pra contar neve.',g:[8,'Quando eu conto todo mundo na fogueira, dá um a mais. Eu não olho pra ele.',null],k:['Ele senta do seu lado, às vezes.','Hoje deu certo. Contei três vezes. Ninguém a mais.'],s:null,z:null},
-  zeca:{q:21,n:'Zeca',a:'dos Bichos',c:'o menino com uma galinha no colo',i:9,k1:1,m:'curral',o:'cuida de galinhas e gatos',r:{jeremias:'ajuda no curral',dalia:'irmã'},j:'Apresenta os bichos pelo nome.',h:'Trouxe um filhote de lobo para casa. Levaram embora de noite. Ele deixa comida na cerca.',v:{},t:'Essa é a Duquesa. Não pega nela.',d:['Gato olha pro canto vazio? Sai do canto.','A Duquesa botou um ovo preto. Enterrei.'],u:'Os bichos já foram. Bicho sabe.',w:'Galinha molhada é triste e engraçada.',g:[8,'O lobo volta. Come da minha mão. Agora ele é deste tamanho, ó.',null],k:['Ele trouxe outro. Só olharam.','Um lobo ficou a noite toda na cerca. De costas pra vila. Guardando.'],s:null,z:null},
-  dalia:{q:22,n:'Dália',a:'das Velas',c:'a menina que acende velas',i:10,f:1,k1:1,m:'casebre da benzedeira',o:'acende as velas das janelas',r:{quiteria:'avó de criação',zeca:'irmão'},j:'Fala sussurrando, mesmo de dia.',h:'Iria não lembra do parto dela. Nem a mãe. Dália lembra.',v:{},t:'Sua sombra chegou antes.',d:['No verão a Geleira do Sino canta. Parece sino debaixo d\'água.','Uma em cada janela. Se apagar, eu sei qual.','Cera de abelha é melhor. Sebo chora.'],u:'Falta uma janela. Sempre falta uma.',w:'O vento sopra as velas por nome.',g:[9,'Eu me lembro de antes. Era quente e tinha sino. Não posso contar.',null],k:['Quitéria disse que eu vim da capela. Da parte de baixo.','Hoje todas ficaram acesas. Até a que falta.'],s:null,z:null},
+  zeca:{q:21,n:'Zeca',a:'dos Bichos',c:'o menino com uma galinha no colo',i:9,k1:1,m:'curral',o:'cuida de galinhas e gatos',r:{jeremias:'ajuda no curral',dalia:'irmã'},j:'Apresenta os bichos pelo nome.',h:'Trouxe um filhote de lobo para casa. Levaram embora de noite. Ele deixa comida na cerca.',v:{},t:'Essa é a Duquesa. Não pega nela.',d:['Gato olha pro canto vazio? Sai do canto.','A Duquesa botou um ovo preto. Enterrei.'],u:'Os bichos já foram. Bicho sabe.',w:'Com chuva o lobo não vem na cerca. Deixo a comida debaixo da tábua.',g:[8,'O lobo volta. Come da minha mão. Agora ele é deste tamanho, ó.',null],k:['Ele trouxe outro. Só olharam.','Um lobo ficou a noite toda na cerca. De costas pra vila. Guardando.'],s:null,z:null},
+  dalia:{q:22,n:'Dália',a:'das Velas',c:'a menina que acende velas',i:10,f:1,k1:1,m:'casebre da benzedeira',o:'acende as velas das janelas',r:{quiteria:'avó de criação',zeca:'irmão'},j:'Fala sussurrando, mesmo de dia.',h:'Iria não lembra do parto dela. Nem a mãe. Dália lembra.',v:{},t:'Sua sombra chegou antes.',d:['No degelo a Geleira do Sino canta. Parece sino debaixo d\'água.','Uma em cada janela. Se apagar, eu sei qual.','A vela de Salmoura dura mais. A moça de lá manda pelo barqueiro.'],u:'Falta uma janela. Sempre falta uma.',w:'O vento apaga primeiro a janela da viúva. Sempre a dela.',g:[9,'Eu me lembro de antes. Era quente e tinha sino. Não posso contar.',null],k:['Quitéria disse que eu vim da capela. Da parte de baixo.','Hoje todas ficaram acesas. Até a que falta.'],s:null,z:null},
   joana:{q:23,n:'Joana Cesta',a:'a das Cestas',c:'a mulher cercada de cestas',i:34,f:1,m:'casa do sudeste',o:'feirante de cestas e verduras',r:{marta:'irmã mais nova',dinis:'compra peixe e conversa'},j:'Ri fácil. Conta troco devagar, de propósito.',h:'Trança o nome dos que partiram no fundo das cestas.',v:{fem:1,dress:1,apron:1,scarf:1,c1:0x5c4038},
-   t:'Cesta boa segura até água, se você andar depressa.',d:['A Marta vende. Eu converso. Dá no mesmo, no fim.','Couve, nabo, conversa. O nabo é o mais caro.','Vira a cesta. Lê. Sabia ler? Então não lê.'],u:'Desmontei a banca. Desmonta a cara também, vai dormir.',w:'Vime molhado dobra fácil. Eu também.',g:[11,'Trancei o seu nome. Na semana passada. Você nem tinha acordado ainda.',null],k:['Desfiz. Não gosto de terminar cesta antes da hora.','Fiz outra, sem nome nenhum. Essa é pra usar.'],s:'boato',z:[[7,14,10,'trabalho'],[18,3,5.5,'fogueira'],[20,14,16,'recolhido']]},
+   t:'Cesta boa segura até água, se você andar depressa.',d:['A Marta vende. Eu converso. Dá no mesmo, no fim.','Couve, nabo, conversa. O nabo é o mais caro.','Vira a cesta. Lê. Sabia ler? Então não lê.'],u:'Desmontei a banca. Vai dormir.',w:'Vime molhado dobra fácil. Eu também.',g:[11,'Trancei o seu nome. Na semana passada. Você nem tinha acordado ainda.',null],k:['Desfiz. Não gosto de terminar cesta antes da hora.','Fiz outra, sem nome nenhum. Essa é pra usar.'],s:'boato',z:[[7,14,10,'trabalho'],[18,3,5.5,'fogueira'],[20,14,16,'recolhido']]},
   ines:{q:24,n:'Inês do Véu',a:'a Lavadeira',c:'a mulher de luto que torce panos',i:29,f:1,m:'casa do sudeste',o:'lavadeira',r:{heitor:'viúva do Capitão Heitor',quim:'cunhado',teresa:'amiga'},j:'Doce e exata. Nunca pergunta de quem é o sangue.',h:'O marido saiu para fechar o portão norte. O portão estava fechado quando foram ver. Por fora.',v:{fem:1,dress:1,scarf:1,c1:0x2c2826,shawl:1,old:.1},
-   t:'Dá cá. Essa mancha sai. A outra, não.',d:['Sangue, água fria. Sempre fria.','Estendi doze panos. Recolhi treze.','O Quim era homem bom. Ainda é, até o meio-dia.'],u:'Ele batia três vezes na porta. Se baterem quatro, não abro.',w:'Pano gela no varal e fica de pé. Dá susto, parece ele.',g:[13,'Bateram quatro, ontem. Com a mão dele. Conheço a mão.',null],k:['Hoje bateram três.','Não abri. Disse o nome dele e disse adeus. Pararam.'],s:'calor',z:[[7,8,10,'trabalho'],[12,-6.2,6.6,'mercado'],[14,8,9,'trabalho'],[18,-2,6.5,'fogueira'],[20,36.5,-2.5,'recolhido']]},
+   t:'Dá cá. Essa mancha sai. A outra, não.',d:['Sangue, água fria. Sempre fria.','Estendi doze panos. Recolhi treze.','O Quim era homem bom. Ainda é, até o meio-dia.'],u:'Ele batia três vezes na porta. Se baterem quatro, não abro.',w:'Pano gela no varal e fica de pé. Dá susto, parece ele.',g:[13,'Bateram quatro, ontem. Com a mão dele. Conheço a mão.',null],k:['Pedi ao Lázaro pra abrir o caixão do Heitor. Estava vazio. Eu já sabia.','Não abri. Disse o nome dele e disse adeus. Pararam.'],s:'calor',z:[[7,8,10,'trabalho'],[12,-6.2,6.6,'mercado'],[14,8,9,'trabalho'],[18,-2,6.5,'fogueira'],[20,36.5,-2.5,'recolhido']]},
   quim:{q:25,n:'Quim Meio-Copo',a:'o Bêbado',c:'o homem que fala com o copo',i:45,m:'onde cair',o:'já foi da guarda',r:{heitor:'irmão mais novo do Capitão',ines:'cunhada',aldonca:'primo'},j:'Lúcido por acidente.',h:'Era ele quem devia fechar o portão naquela noite.',v:{fem:0,dress:0,c1:0x3c362c,beard:.1,hat:0,belly:.7,rag:1},
-   t:'Dois de você. O da esquerda é o educado?',d:['Subi até o abrigo do Colo da Forja uma vez. O fôlego acaba antes da estrada.','O copo está meio cheio. Do quê, é outra conversa.','Guardei o portão dez anos. Ele me guardou um.','Não empresta dinheiro pra mim. Sério. Mas se quiser...'],u:'Shh. O portão está ouvindo.',w:'Por dentro eu estou quente.',g:[12,'Eu vi quem fechou. Tinha a farda do Heitor. Não tinha o Heitor.',null],k:['Pedi meu posto de volta. O Rodrigo não riu. Foi pior.','Três dias sem. Olha a mão. Treme, mas fecha portão.'],s:'boato',z:[[9,4.6,11.4,'posto'],[14,24,22,'posto'],[18,2,-5,'fogueira'],[22,26,22,'recolhido']]},
+   t:'Senta. O copo não se importa com quem você é. Eu também não.',d:['Subi até o abrigo do Colo da Forja uma vez. O fôlego acaba antes da estrada.','O copo está meio cheio. Do quê, é outra conversa.','Guardei o portão dez anos. Ele me guardou um.','A farda do meu irmão sumiu do baú na mesma noite. A Inês acha que fui eu.'],u:'O portão norte range quando fecha. Ontem rangeu e ninguém estava lá.',w:'Por dentro eu estou quente.',g:[12,'Eu vi quem fechou. Tinha a farda do Heitor. Não tinha o Heitor.',null],k:['Pedi meu posto de volta. O Rodrigo não riu. Foi pior.','Três dias sem. Olha a mão. Treme, mas fecha portão.'],s:'boato',z:[[9,4.6,11.4,'posto'],[14,24,22,'posto'],[18,2,-5,'fogueira'],[22,26,22,'recolhido']]},
   lazaro:{q:26,n:'Lázaro Pá-Curta',a:'o Coveiro',c:'o homem da pá, no cemitério',i:50,m:'casa do cemitério',o:'coveiro',r:{padre:'trabalham juntos, rezam separado',martim:'compra os pregos'},j:'Bem-humorado como quem já viu o fim.',h:'Enterrou trezentos e nove. Desenterrou um, a pedido.',v:{c1:0x2e2a24,hat:'couro',beard:.08,vest:1},
-   t:'Não mede. Eu que meço.',d:['Enterro quem tentou sair. Cobro dos vivos, que os mortos já pagaram.','Cova rasa é pressa. Pressa volta.','Segunda-feira é dia morto. Todo dia é, na verdade.'],u:'De noite eu não cavo. Às vezes já está cavado.',w:'Terra gelada quebra pá. E paciência.',g:[14,'O que eu desenterrei estava de bruços. Eu enterro de costas.',null],k:['Pus uma pedra em cima. No outro dia, a pedra estava do lado. Limpa.','Deitei lá uma noite inteira, pra ver. Dormi bem. Foi o que me assustou.'],s:'trabalho:cova',z:[[7,-43,30,'trabalho'],[18,-5,6,'fogueira'],[20.5,-38.5,23.5,'recolhido']]},
+   t:'Não mede. Eu que meço.',d:['Enterro quem tentou sair. Cobro dos vivos, que os mortos já pagaram.','Cova rasa é pressa. Pressa volta.','Trezentos e nove na minha lista. Trezentos e oito estão onde eu pus.'],u:'De noite eu não cavo. Às vezes já está cavado.',w:'Terra gelada quebra pá. E paciência.',g:[14,'O que eu desenterrei estava de bruços. Eu enterro de costas.',null],k:['Pus uma pedra em cima. No outro dia, a pedra estava do lado. Limpa.','Deitei lá uma noite inteira, pra ver. Dormi bem. Foi o que me assustou.'],s:'trabalho:cova',z:[[7,-43,30,'trabalho'],[18,-5,6,'fogueira'],[20.5,-38.5,23.5,'recolhido']]},
   dinis:{q:27,n:'Dinis Anzol',a:'o Pescador',c:'o homem de vara, na beira do lago',i:40,m:'barraco do lago',o:'pescador',r:{tome:'tio',joana:'vende a ela e se demora'},j:'Fala com o lago primeiro, com você depois.',h:'Não sabe nadar. Acha que é por isso que o lago o respeita.',v:{c1:0x3a4238,hat:'palha',rolled:1,beard:.04},
-   t:'Não bate o pé. Eles contam.',d:['A água do Rio Frio chega ao lago ainda com gosto de neve.','Peixe sinistro paga bem na praça. Mas se ele olhar de volta, solta.','Vento leste, linha curta.','O lago sobe quando ninguém olha. Finquei uma vara pra provar.'],u:'De noite quem pesca é ele.',w:'Gelo fino fala. Aprende a língua antes de pisar.',g:[12,'Fisguei uma mão. Ela abriu, soltou o anzol e desceu. Educada.',null],k:['A vara que finquei sumiu. Tem outra no lugar. Mais velha.','Entrei até o joelho. Primeira vez. A Joana segurou minha mão.'],s:'peixe',z:[[5.5,29,35,'posto'],[12,11.4,12,'mercado'],[13.5,29,35,'posto'],[18,1,7,'fogueira'],[20.5,11.1,40.4,'recolhido']]},
+   t:'Não bate o pé. Eles contam.',d:['A água do Rio Frio chega ao lago ainda com gosto de neve.','Peixe sinistro paga bem na praça. Mas se ele olhar de volta, solta.','O Zeferino, de Salmoura, é meu primo. Ele pesca onde eu não teria coragem.','O lago sobe quando ninguém olha. Finquei uma vara pra provar.'],u:'De noite quem pesca é ele.',w:'Gelo fino fala. Aprende a língua antes de pisar.',g:[12,'Fisguei uma mão. Ela abriu, soltou o anzol e desceu. Educada.',null],k:['A vara que finquei sumiu. Tem outra no lugar. Mais velha.','Entrei até o joelho. Primeira vez. A Joana segurou minha mão.'],s:'peixe',z:[[5.5,29,35,'posto'],[12,11.4,12,'mercado'],[13.5,29,35,'posto'],[18,1,7,'fogueira'],[20.5,11.1,40.4,'recolhido']]},
   padre:{q:28,n:'Padre Anselmo',a:'o Padre',c:'o homem de batina, na porta da capela',i:57,m:'sacristia',o:'padre',r:{elias:'discutem quem manda na corda',lazaro:'trabalham juntos',martim:'encomendou pregos mais compridos'},j:'Ouve bem. Responde com outra pergunta.',h:'Veio por uma missa. A estrada não o deixou voltar. São onze anos.',v:{old:.7,c1:0x1e1b1a,dress:1,fem:0,bald:1,hood:0,hat:0,shawl:0,beard:0},
-   t:'Confessa, filho. A névoa escuta, mas eu escuto primeiro.',d:['Fé é ficar na porta quando ninguém vem.','Enterrei gente boa este mês. E gente. Dá o mesmo trabalho.','A capela tem um andar a mais para baixo. Sempre teve.'],u:'A porta fica destrancada. É a única.',w:'Traz os pés pra perto da vela. Deus não repara.',g:[15,'Os pregos compridos são pra porta da cripta. Alguém os tira. Por dentro.',null],k:['Escrevi ao bispo onze cartas. Chegou resposta hoje. A letra é minha.','Queimei as cartas. Rezei por mim, pra variar. Ficou mais leve a batina.'],s:'bencao',z:[[6,2.6,-24.6,'posto'],[10,-40,27,'posto'],[13,0,-64.6,'posto'],[17,2.6,-24.6,'posto'],[20.5,2,-34,'recolhido']]},
+   t:'Confessa, filho. A névoa escuta, mas eu escuto primeiro.',d:['Fé é ficar na porta quando ninguém vem.','Enterrei gente boa este mês. E gente. Dá o mesmo trabalho.','A capela tem um andar a mais para baixo. Sempre teve.','O livro do primeiro padre está na sacristia. Leio a primeira página toda noite. Nunca virei a segunda.'],u:'A porta fica destrancada. É a única.',w:'Traz os pés pra perto da vela. Ninguém aqui vai reparar.',g:[15,'Os pregos compridos são pra porta da cripta. Alguém os tira. Por dentro.',null],k:['Escrevi ao bispo onze cartas. Chegou resposta hoje. A letra é minha.','Queimei as cartas. Rezei por mim, pra variar. Ficou mais leve a batina.'],s:'bencao',z:[[6,2.6,-24.6,'posto'],[10,-40,27,'posto'],[13,0,-64.6,'posto'],[17,2.6,-24.6,'posto'],[20.5,2,-34,'recolhido']]},
   rodrigo:{q:29,n:'Rodrigo Tranca',a:'o Guarda',c:'o guarda do portão norte',i:35,m:'guarita norte',o:'guarda do portão norte',r:{mateus:'divide a guarda',quim:'foi soldado dele'},j:'Repete a ordem para acreditar nela.',h:'Assumiu na manhã em que o Capitão Heitor não voltou.',v:{archetype:'guarda'},
    t:'Nome, destino e hora de volta. O terceiro é o que importa.',d:['Portão abre com sol. Sem sol, é parede.','Contei vinte saindo este ano. Voltaram vinte e um.','Se te chamarem de fora com a minha voz, não sou eu.'],u:'Ninguém sai. Ninguém entra. Nem eu.',w:'Lança gela na mão. Enrolei pano. Conselho de graça.',g:[14,'O vigésimo primeiro entrou comigo de serviço. Eu disse o nome dele no registro. Não lembro o nome.',null],k:['Achei o registro. A página tem a minha letra e a tinta ainda molha.','Arranquei a página e dei ao padre. Hoje contei vinte. Vinte.'],s:'caminho',z:[[0,16,-41,'posto']]},
   vasco:{q:30,n:'Vasco',a:'Sem-Senhor',c:'o homem de escamas que não guarda a espada',i:42,m:'canto da taverna',o:'mercenário sem senhor',r:{catarina:'lutaram do mesmo lado uma vez',rodrigo:'recusou a farda dele'},j:'Cortês. Conta as saídas de cada lugar.',h:'O último senhor o dispensou numa carta. A carta chegou antes da batalha.',v:{archetype:'mercenario'},
    t:'Segura mais baixo. O punho. Vão te desarmar.',d:['Escudo não é parede. É pergunta.','Quem grita antes do golpe quer que você fuja. Considera.','Serviço tem preço. Conselho, hoje, não.'],u:'Durmo sentado. Não encosta.',w:'Couro embaixo, ferro em cima, lã entre os dois. Nessa ordem.',g:[13,'Eu li a carta em voz alta para os outros. Mudei a última linha. Morreram por isso.',null],k:['São dezenove nomes. Digo um a cada manhã.','Falei deles ao Thrain. Trocamos nomes. Pesa menos, trocado.'],s:'ensino:luta',z:[[7,-9,18,'posto'],[12,1,13,'mercado'],[14,-9,18,'posto'],[18,28,23,'fogueira'],[23,47.0,18.6,'recolhido']]},
   abel:{q:31,n:'Abel',a:'da Estrada Morta',c:'o viajante de mochila grande',i:60,m:'nenhuma',o:'andarilho',r:{zulmira:'cruzam na estrada, ela mais depressa',calisto:'não confia em quem reza andando'},j:'Responde a distância em dias, o tempo em botas.',h:'Andou a Estrada Morta até o fim. O fim era aqui.',v:{archetype:'viajante'},
-   t:'De que lado você veio? Não. De que lado você acha?',d:['Três botas. Foi longe, então.','Estrada boa tem bosta de cavalo. Essa não tem faz tempo.','Se cruzar com você mesmo, não para pra conversar.'],u:'Eu caminho de noite, por dentro. Não faz barulho.',w:'Neve apaga o caminho. Um favor, às vezes.',g:[12,'Encontrei minha pegada vindo pra cá. Mais funda. Eu vinha carregando alguém.',null],k:['Larguei metade da mochila. Ainda pesa igual.','Vou ficar o inverno. Não diz que eu disse ficar.'],s:'caminho',z:[[8,18,30,'posto'],[18,-1,-6.5,'fogueira'],[21,27,22,'recolhido']]},
+   t:'De que lado você veio? Não. De que lado você acha?',d:['Três botas. Foi longe, então.','Estrada boa tem bosta de cavalo. Essa não tem faz tempo.','A caravana que vem pela estrada velha não tem um rosto que eu conheça. E eu conheço todas as estradas.'],u:'Eu caminho de noite, por dentro. Não faz barulho.',w:'Neve apaga o caminho. Um favor, às vezes.',g:[12,'Encontrei minha pegada vindo pra cá. Mais funda. Eu vinha carregando alguém.',null],k:['Larguei metade da mochila. Ainda pesa igual.','Vou ficar o inverno. Não diz que eu disse ficar.'],s:'caminho',z:[[8,18,30,'posto'],[18,-1,-6.5,'fogueira'],[21,27,22,'recolhido']]},
   marta:{q:32,n:'Marta da Praça',a:'a Feirante',c:'a mulher da banca, na praça',i:37,f:1,m:'casa do sudeste',o:'feirante',r:{joana:'irmã mais velha',tobias:'disputam o preço do peixe'},j:'Faz conta de cabeça, guarda mágoa de cor.',h:'Trouxe a banca nas costas quando a vila velha ficou para fora da névoa.',v:{archetype:'comerciante',fem:1,dress:1,c1:0x54443a},
    t:'Olha com os olhos. A mão custa.',d:['Sal subiu. Sal sempre sobe. A vida que desce.','Vendo tudo, menos conselho. Esse a Joana dá.','Pesa na frente do freguês. É o que separa a gente do Duarte.'],u:'Fechou. Amanhã tem, ou não tem.',w:'Cobre molhado é cobre igual. Anda logo.',g:[11,'Compro gema do Duarte. Fecho o olho esquerdo. Com o direito, conto.',null],k:['Vou parar com o Duarte. Na próxima lua.','Parei. Ganho menos e durmo de lado. Compensa, quase.'],s:'loja:feirante',z:[[7,9.8,18.5,'trabalho'],[19,4,4.5,'fogueira'],[20.5,13.5,16,'recolhido']]},
   amelia:{q:'A Viúva',n:'Dona Amélia',a:'a Viúva',c:'a mulher de preto, na casa da vela',i:63,f:1,m:'primeira casa a oeste',o:'fia e cria',r:{nina:'cria desde bebê',quiteria:'comadres'},j:'Oferece cadeira antes de oferecer palavra.',h:'O marido saiu para buscar lenha há dezenove invernos. A cadeira dele não junta pó.',v:{old:1,dress:1,shawl:1,hood:1,c1:0x2a2624},
    t:'Entra, estranho. Vela acesa, boca calada. Mas você pode sentar. Nessa não. Na outra.',d:['Fio bom não tem pressa.','A Nina contou você. Disse que está certo.','Come. Magro assim, a névoa leva no vento.'],u:'Deixo a vela. Ele vinha pela luz.',w:'Tem manta no baú. Devolve, ou não devolve.',g:[12,'A cadeira está quente de manhã. Todo dia. Eu agradeço.','lore:vela'],k:['Sentei nela ontem. Era só uma cadeira.','Dei a cadeira pra Nina. Ela contou os pés. Quatro. Está tudo certo.'],s:'abrigo',z:null},
   berta:{q:'Mulher do Moleiro',n:'Berta da Mó',a:'a que fala por dois',c:'a mulher que atende pelo marido',i:40,f:1,m:'casa do moleiro',o:'toca as contas do moinho',r:{gaspar:'marido calado',iria:'fez o parto de que não falam'},j:'Responde e traduz o silêncio dele.',h:'Esperou dez dias na porta. No décimo, ele veio seco, debaixo de chuva.',v:{fem:1,dress:1,apron:1,c1:0x4a4034,bun:1},
-   t:'Ele não fala desde que voltou. Eu falo por dois. Senta, come alguma coisa.',d:['Ele está bem. Ele disse que está bem. Do jeito dele.','Farinha conta segredo. Olha as pegadas no chão.','Se ele te der troco errado, não é erro.'],u:'Ele está de pé no canto. Não liga. É de pé que ele dorme.',w:'A mó gela e geme. Ele geme junto.',g:[13,'Ele tem uma cicatriz que mudou de lado.','lore:moleiro'],k:['Perguntei se era ele. Ele fez que não. Depois fez que sim.','Falou. “Pão.” Uma palavra! Chorei meio saco de farinha.'],s:'trabalho:farinha',z:null},
+   t:'Ele não fala desde que voltou. Eu falo por dois. Senta, come alguma coisa.',d:['Ele está bem. Ele disse que está bem. Do jeito dele.','Farinha conta segredo. Olha as pegadas no chão.','Se ele te der troco errado, não é erro.'],u:'Ele está de pé no canto. Não liga. É de pé que ele dorme.',w:'A mó gela e geme. Ele geme junto.',g:[13,'Ele tem uma cicatriz que mudou de lado.','lore:moleiro'],k:['Perguntei se era ele. Ele fez que não. Depois fez que sim.','Falou. “Pão.” Uma palavra. Chorei meio saco de farinha.'],s:'trabalho:farinha',z:null},
   clara:{q:'A Filha do Ferreiro',n:'Clara Brasa',a:'a Filha do Ferreiro',c:'a moça que ri na hora errada',i:19,f:1,m:'casa do ferreiro',o:'empena flechas',r:{martim:'pai',lia:'como irmã'},j:'Ri antes da coisa ruim. Costuma acertar.',h:'Ouve um sino que ninguém toca. Começou quando a Beatriz sumiu.',v:{fem:1,dress:1,c1:0x51403a,hairLen:.24,scarf:0},
-   t:'Ouviu o sino? Eu ouço sempre. Hah. Desculpa. É que ele chama pelo meu nome.',d:['Pena de corvo voa mais reto. Corvo não erra.','Meu pai tapou a janela. Agora ele entra pela chaminé. O som, digo.','Hah. Nada. Cuidado com a perna.'],u:'Doze. Treze. Hah.',w:'Com neve ele soa mais perto.',g:[13,'É a Beatriz que toca. Ela não quer que eu vá. Quer que eu conte.','lore:filha'],k:['Hoje ele tocou errado. Ela errou de propósito. Sempre me fazia rir.','Parou. Senti falta até do susto. Toma as flechas. Fiz ouvindo.'],s:'flechas',z:null},
+   t:'Ouviu o sino? Eu ouço sempre. Desculpa. É que ele chama pelo meu nome.',d:['Pena de corvo voa mais reto. Corvo não erra.','Meu pai tapou a janela. O som entra pela chaminé.','O toque vem do lado da estrada do sul. Da laje. Sempre de lá.'],u:'Doze. Treze. (Ela para de contar e ri baixo.)',w:'Com neve ele soa mais perto.',g:[13,'É a Beatriz que toca. Ela não quer que eu vá. Quer que eu conte.','lore:filha'],k:['Hoje ele tocou errado. Ela errou de propósito. Sempre me fazia rir.','Parou. Senti falta até do susto. Toma as flechas. Fiz ouvindo.'],s:'flechas',z:null},
   tobias:{q:'O Taverneiro',n:'Tobias',a:'do Sino Partido',c:'o homem atrás do balcão',i:49,m:'taverna',o:'taverneiro',r:{pipo:'dorme no celeiro, come de graça',aldonca:'deve a ela',marta:'disputam o peixe'},j:'Escuta tudo e devolve a metade, com juros.',h:'Pendurou o sino partido na parede para lembrar do que acontece com quem não avisa.',v:{apron:1,belly:1,fem:0,dress:0,c1:0x5c4632,beard:.07,rolled:1,hat:0},
    t:'Pagou, sentou. Não pagou, varre.',d:['Notícia é de graça. A verdade custa uma caneca.','Aquele sino? Partiu avisando. Melhor que muita gente.','Mesa do canto está ocupada. Eu sei que parece vazia.'],u:'Tranco à meia-noite. Fica dentro ou fica fora. Meio, não.',w:'Sopa. Antes de falar, sopa.',g:[12,'A mesa do canto paga. Toda noite, uma moeda molhada.',null],k:['Guardei as moedas numa jarra. Está cheia e ainda pinga.','Joguei a jarra no poço. Hoje alguém sentou no canto. De carne. Servi.'],s:'loja:taverneiro',z:null},
   firmino:{q:'Caçador velho',n:'Firmino',a:'Velho-Faro',c:'o velho que cheira o ar antes de falar',i:70,m:'taverna',o:'caçador aposentado',r:{nuno:'ensinou a atirar; sabe o que houve',ymra:'trocaram um favor'},j:'Nunca termina a história do urso.',h:'Seguiu um cervo branco por três dias. Voltou e tinham passado três semanas.',v:{old:1,fem:0,dress:0,beard:.14,c1:0x3c4034,vest:1,hat:'couro'},
-   t:'Você pisa do calcanhar. Todo bicho do vale já sabe.',d:['Na montanha, o frio mata antes do ogro. Roupa pesada, ou nem vai.','Lobo testa três vezes. Na terceira não é teste.','Pega o vento na cara. Sempre na cara.'],u:'Silêncio de grilo é aviso. Escuta.',w:'Rastro na neve é livro aberto. Pra todo mundo.',g:[12,'O cervo branco parou e me olhou. Tinha os olhos da minha mãe.',null],k:['O Nuno veio falar. Paguei a cerveja. Que mais se faz?','Vamos caçar no degelo, ele e eu. Sem arco. Só andar.'],s:'ensino:caca',z:null},
+   t:'Você pisa do calcanhar. Todo bicho do vale já sabe.',d:['Na montanha, o frio mata antes do ogro. Roupa pesada, ou nem vai.','Lobo testa três vezes. Na terceira não é teste.','O cervo branco só desce quando a geleira canta. Fui atrás três dias. Lá fora passaram três semanas.'],u:'Silêncio de grilo é aviso. Escuta.',w:'Rastro na neve é livro aberto. Pra todo mundo.',g:[12,'O cervo branco parou e me olhou. Tinha os olhos da minha mãe.',null],k:['O Nuno veio falar. Paguei a cerveja. Que mais se faz?','Vamos caçar no degelo, ele e eu. Sem arco. Só andar.'],s:'ensino:caca',z:null},
   rosa:{q:'A Viúva do Moleiro',n:'Rosa',a:'do Outro Moleiro',c:'a mulher de xale cinza, na taverna',i:44,f:1,m:'taverna',o:'costura remendos',r:{joao:'viúva de João da Mó',gaspar:'cunhado; não olha para ele',berta:'não se visitam'},j:'Costura enquanto acusa.',h:'João e Gaspar entraram juntos na névoa. Voltou um. Ela não tem certeza de qual.',v:{fem:1,dress:1,shawl:1,c1:0x4a3a3a,old:.4},
-   t:'Remendo, dez cobres. Verdade, não faço.',d:['Cemitério do bosque? Enterramos quem tentou sair. Alguns não ficaram enterrados.','Gaspar coça a orelha esquerda. O João que coçava.','Ponto miúdo segura mais que reza.'],u:'Ele passa na rua de noite. Para na minha porta. Nunca bate.',w:'Agulha fria, dedo furado, pano certo.',g:[14,'Chamei “João” na rua. O Gaspar virou.',null],k:['Fui ao moinho. Ele escreveu um nome na farinha e soprou.','Era o João. Ou bastante dele. Vou remendar o que der.'],s:'remendo',z:null},
+   t:'Remendo, dez cobres. Verdade, não faço.',d:['Cemitério do bosque? Enterramos quem tentou sair. Alguns não ficaram enterrados.','Gaspar coça a orelha esquerda. O João que coçava.','Dizem que em Derradeira recebem todo mundo que volta. Até os que voltaram errado. Até os repetidos.'],u:'Ele passa na rua de noite. Para na minha porta. Nunca bate.',w:'Agulha fria, dedo furado, pano certo.',g:[14,'Chamei “João” na rua. O Gaspar virou.',null],k:['Fui ao moinho. Ele escreveu um nome na farinha e soprou.','Era o João. Ou bastante dele. Vou remendar o que der.'],s:'remendo',z:null},
   simao:{q:'Lenhador',n:'Simão Duas-Cunhas',a:'o Sócio',c:'o homem que ocupa duas cadeiras',i:37,m:'taverna',o:'lenhador',r:{rui:'sócio',aldonca:'namoram, dizem'},j:'Enorme e tímido.',h:'Segurou uma árvore caindo até os outros saírem. O ombro nunca desceu.',v:{fem:0,dress:0,girth:1.25,wide:1.15,beard:.16,c1:0x40342a,vest:1,hat:0},
-   t:'Licença. Desculpa. Licença.',d:['Sem luz na floresta, você é comida. Com luz, é visita.','O Rui conta as árvores. Eu só peço desculpa a elas.','A Aldonça canta bem, né? Digo. A cerveja.'],u:'Fico até ela fechar as tinas. Por segurança.',w:'Meu ombro chove antes.',g:[10,'A árvore que eu segurei falou obrigada. Com voz de velha.',null],k:['Fiz um banco pra dois. Ela sentou sozinha, sem querer.','Sentou comigo. Cantou a música que não cantava. Não respirei.'],s:'boato',z:null},
+   t:'Licença. Desculpa. Licença.',d:['Sem luz na floresta, você é comida. Com luz, é visita.','O Rui conta as árvores. Eu só peço desculpa a elas.','O Celestino, de Salmoura, mede com prumo. Eu media com a mão. Por isso ele foi para lá.','A Aldonça canta bem, não canta? Digo. A cerveja.'],u:'Fico até ela fechar as tinas. Por segurança.',w:'Meu ombro chove antes.',g:[10,'A árvore que eu segurei falou obrigada. Com voz de velha.',null],k:['Fiz um banco pra dois. Ela sentou sozinha, sem querer.','Sentou comigo. Cantou a música que não cantava. Não respirei.'],s:'boato',z:null},
   bras:{x:-2,z0:8,n:'Brás',a:'o Devolvido',c:'o homem que olha através de você',i:31,m:'alpendre da capela',o:'nenhum, desde que voltou',r:{padre:'dá a ele onde dormir',quiteria:'benze todo dia, sem dizer por quê'},j:'Repete frases que você vai dizer.',h:'Sumiu na névoa três anos. Voltou com a barba do mesmo tamanho.',v:{fem:0,dress:0,c1:0x6a665c,rag:1,gaunt:1.1,beard:.05,hairLen:.14,hat:0,girth:.85},
-   t:'“Quem é você?” Você ia dizer isso.',d:['Lá dentro é sempre a mesma tarde.','Eu não voltei. Eu fui devolvido. Tem diferença.','Ela conhece o seu nome. Acha bonito.'],u:'Agora. Escuta. Agora não. Agora.',w:'Frio? Isto é só o tempo. O frio é outro.',g:[15,'Perguntaram quem eu queria que viesse no meu lugar. Eu disse. Não vou dizer quem.',null],k:['Lembrei o nome da minha mãe. Durou a manhã toda.','Chorei hoje. De tristeza comum. O padre disse que é ótimo sinal.'],s:'boato',z:[[8,-7,-24,'posto'],[12,11,13,'posto'],[16,-2,8,'posto'],[20,-7,-31,'recolhido']]},
+   t:'“Quem é você?” Você ia dizer isso.',d:['Lá dentro é sempre a mesma tarde.','Eu não voltei. Eu fui devolvido. Tem diferença.','Lá dentro tem uma coisa que conta. Ela contou você e parou no meio.'],u:'De noite eu ouço a mesma tarde de lá. Não dorme perto de mim.',w:'Frio? Isto é só o tempo. O frio é outro.',g:[15,'Perguntaram quem eu queria que viesse no meu lugar. Eu disse. Não vou dizer quem.',null],k:['Lembrei o nome da minha mãe. Durou a manhã toda.','Chorei hoje. De tristeza comum. O padre disse que é ótimo sinal.'],s:'boato',z:[[8,-7,-24,'posto'],[12,11,13,'posto'],[16,-2,8,'posto'],[20,-7,-31,'recolhido']]},
   mateus:{x:5.6,z0:58.5,n:'Mateus Vau',a:'o Guarda do Sul',c:'o guarda do portão sul',i:27,m:'guarita sul',o:'guarda do portão sul',r:{rodrigo:'divide a guarda',zulmira:'espera por ela, finge que não'},j:'Conta os sinos em voz alta.',h:'Nasceu na guarita, numa noite de cerco. Nunca dormiu fora dela.',v:{archetype:'guarda'},
    t:'Estranho não sai sem sino, sem luz e sem juízo.',d:['Sul é campo e rio. Campo tem lobo, rio tem o Rei. Escolhe.','Se a Zulmira passar, me avisa. Pelo registro. Só pelo registro.','Volta antes de escurecer, ouviu?'],u:'Daqui não passa vela nem gente.',w:'O rio fumega de manhã. Bonito. Não chega perto.',g:[12,'Deixei um passar, no cerco. Era criança. Acho que era criança.',null],k:['Escrevi uma carta pra Zulmira. Ela que entrega as cartas. Entende o problema?','Ela leu na minha frente. Guardou no bolso de dentro.'],s:'caminho',z:[[0,5.6,58.5,'posto']]},
   calisto:{x:-6,z0:60,n:'Irmão Calisto',a:'o Peregrino',c:'o homem descalço na estrada',i:47,m:'a estrada',o:'peregrino',r:{padre:'estudaram juntos; um dos dois mentiu',abel:'não confia nele'},j:'Agradece por tudo, até pela pedra no pé.',h:'Caminha até uma igreja que, segundo o mapa dele, fica debaixo da nossa.',v:{fem:0,dress:1,hood:1,c1:0x5a5040,rag:1,beard:.18,shawl:0,old:.5},
-   t:'Bendita a pedra, bendito o pé. Maldita a pressa.',d:['Meu mapa é de 1180. As igrejas eram mais fundas.','Dou a bênção por pão. Ou por nada, se não houver pão.','O Anselmo engordou. Não diga que fui eu.'],u:'Rezo alto, para eles saberem onde não vir.',w:'Pé descalço aprende. Devagar, mas aprende.',g:[14,'A igreja que eu procuro foi enterrada de propósito. Com a missa no meio.',null],k:['Pedi ao Anselmo para descer. Ele rezou e disse não. Nessa ordem.','Ajoelhei em cima, onde ela está. Cantaram comigo. De baixo.'],s:'bencao',z:[[6,-6,60,'posto'],[12,-3,52,'posto'],[19,-1.5,-24.8,'posto']]},
+   t:'Bendita a pedra, bendito o pé. Maldita a pressa.',d:['Meu mapa é de 1180. As igrejas eram mais fundas.','Dou a bênção por pão. Ou por nada, se não houver pão.','O Anselmo jura que a capela termina no porão. Ele estudou comigo. Sabe que não termina.'],u:'Rezo alto, para eles saberem onde não vir.',w:'Pé descalço aprende. Devagar, mas aprende.',g:[14,'A igreja que eu procuro foi enterrada de propósito. Com a missa no meio.',null],k:['Pedi ao Anselmo para descer. Ele rezou e disse não. Nessa ordem.','Ajoelhei em cima, onde ela está. Cantaram comigo. De baixo.'],s:'bencao',z:[[6,-6,60,'posto'],[12,-3,52,'posto'],[19,-1.5,-24.8,'posto']]},
   zulmira:{x:5,z0:56,n:'Zulmira',a:'Passo-Largo',c:'a mulher que nunca para de andar',i:26,f:1,m:'nenhuma, por gosto',o:'mensageira',r:{mateus:'sabe que ele espera',abel:'cruza na estrada'},j:'Fala no ritmo do passo.',h:'A única que sai e volta. Diz que é porque nunca olha se está saindo.',v:{fem:1,dress:0,cloak:1,pack:1,c1:0x4a3c30,hairLen:.06,hat:'couro',scarf:0},
-   t:'Anda comigo ou fala depressa.',d:['Carta de lá chega molhada. Não chove lá.','Segredo? Não conto passos. Quem conta, volta no meio.','O Mateus perguntou de mim? Pelo registro, imagino.'],u:'De noite eu durmo em árvore. Nunca na mesma.',w:'Barro segura. Corre na grama.',g:[12,'Metade das cartas que eu levo é para gente que já morreu. Alguém assina por eles.',null],k:['Tem uma carta sem destino no meu bolso. É a letra do Mateus.','Li. Ele escreve mal e diz bem. Fico até domingo.'],s:'recado',z:[[6,5,56,'trabalho'],[10,7.4,12,'mercado'],[14,8,48,'trabalho'],[18,4,42,'posto'],[21,24,26,'recolhido']]},
+   t:'Anda comigo ou fala depressa.',d:['Carta de lá chega molhada. Não chove lá.','Segredo? Não olho se estou saindo. A névoa só devolve quem olha. Ou é o que eu digo.','O Mateus perguntou de mim? Pelo registro, imagino.'],u:'De noite eu durmo em árvore. Nunca na mesma.',w:'Barro segura. Corre na grama.',g:[12,'Metade das cartas que eu levo é para gente que já morreu. Alguém assina por eles.',null],k:['Tem uma carta sem destino no meu bolso. É a letra do Mateus.','Li. Ele escreve mal e diz bem. Fico até domingo.'],s:'recado',z:[[6,5,56,'trabalho'],[10,7.4,12,'mercado'],[14,8,48,'trabalho'],[18,4,42,'posto'],[21,24,26,'recolhido']]},
   davi:{x:-46,z0:52,n:'Davi',a:'o Fugido',c:'o rapaz escondido atrás das pedras',i:22,m:'mata a sudoeste',o:'fugitivo',r:{catarina:'deve a ela',rodrigo:'é procurado por ele'},j:'Ouve passos que não existem. Às vezes existem.',h:'Roubou o livro de registro do portão. Nele, o próprio nome saía e não voltava.',v:{fem:0,dress:0,hood:1,rag:1,c1:0x38342e,beard:.02,girth:.88},
-   t:'Não grita. Por favor. Não grita.',d:['Se perguntarem, você viu um cervo.','Tem comida? Eu pago. Um dia.','O livro diz que eu morri em outubro. Então quem é que está com fome?'],u:'De noite eles andam em fila. Eu conto e não respiro.',w:'Fogo, não posso. Vão ver. Fala perto, aquece.',g:[11,'Seu nome está no livro. Entrada, sim. A data é do ano que vem.',null],k:['Vou devolver o livro. Quando eu souber ler a última página.','A última página era em branco. Escrevi “voltou”. E voltei.'],s:'abrigar',z:[[0,-46,52,'posto']]},
+   t:'Não grita. Por favor. Não grita.',d:['Se perguntarem, você viu um cervo.','Tem comida? Eu pago. Um dia.','O livro diz que eu morri em outubro. Então quem é que está com fome?'],u:'De noite eles andam em fila. Eu conto e não respiro.',w:'Fogo, não posso. Vão ver. Fala perto, aquece.',g:[11,'Seu nome está no livro. Saída, sim. Volta, não. E a data é de antes de eu nascer.',null],k:['Vou devolver o livro. Quando eu souber ler a última página.','A última página era em branco. Escrevi “voltou”. E voltei.'],s:'abrigar',z:[[0,-46,52,'posto']]},
   catarina:{x:58,z0:-40,n:'Catarina Dente-de-Ouro',a:'a Chefe',c:'a mulher sentada na melhor pedra',i:38,f:1,m:'ruínas a nordeste',o:'chefe dos ladrões',r:{vasco:'lutaram do mesmo lado uma vez',duarte:'confia nele de dia'},j:'Educada como faca limpa.',h:'Era professora na vila velha. Ensina os dela a ler. Com bilhetes de resgate.',v:{fem:1,dress:0,armor:'couro',c1:0x3a2428,hairLen:.2,scarf:0,furCollar:1},
-   t:'Chegou andando e com as mãos à vista. Boa educação é rara.',d:['Não roubamos a vila. A vila perde coisas.','Todos aqui sabem ler. Pergunte na sua praça quantos.','O Vasco ainda conta as saídas? Conte que há uma nova.'],u:'De noite trabalhamos. Você está no nosso escritório.',w:'Frio faz gente honesta roubar lenha. Nós vendemos.',g:[15,'O ouro do dente é do Capitão Heitor. Ele mesmo me deu. Depois de sumir.',null],k:['Estou cansada de ruína. Uma escola tem janelas.','O padre me ofereceu a sacristia, às terças. Aceitei. Ria e eu corto você.'],s:'ensino:furto',z:[[0,58,-40,'posto']]},
+   t:'Chegou andando e com as mãos à vista. Boa educação é rara.',d:['Não roubamos a vila. A vila perde coisas.','Todos aqui sabem ler. Pergunte na sua praça quantos.','O Vasco ainda conta as saídas? Conte que há uma nova.'],u:'De noite trabalhamos. Você está no nosso escritório.',w:'Frio faz gente honesta roubar lenha. Nós vendemos.',g:[15,'O ouro do dente é do Capitão Heitor. Ele mesmo me deu. Depois de sumir.',null],k:['Estou cansada de ruína. Uma escola tem janelas.','O padre me ofereceu a sacristia, às terças. Aceitei. Se rir, eu corto você.'],s:'ensino:furto',z:[[0,58,-40,'posto']]},
   nico:{x:52,z0:-36,n:'Nico Coruja',a:'o Vigia',c:'o rapaz magro em cima do muro',i:18,m:'ruínas a nordeste',o:'vigia dos ladrões',r:{catarina:'ensinou a ler',cosme:'assobiam um pro outro, sem saber quem'},j:'Assobia em código. Esquece o código.',h:'Assobia de noite para a vila. Alguém responde. Ele acha que é a névoa.',v:{fem:0,dress:0,hood:1,c1:0x2e3230,girth:.85,beard:0},
-   t:'Alto! Quem... ah. Já passou. Droga.',d:['Vi você da curva. E da outra curva. Você anda em curva.','Assobio e respondem. Três curtos. Não sei o que significa.','Dormi não. Descansei os olhos no serviço.'],u:'Psst. Não olha pra cima. Já olhou.',w:'Trocava a lua por uma sopa do Baltasar.',g:[9,'Eu abri o portão norte uma vez. Só pra ver se abria.',null],k:['Responderam com nome hoje. “Cosme”, em assobio. Dá pra fazer nome!','Vamos nos encontrar na curva. De dia. Levo a Coruja. É um gato.'],s:'boato',z:[[0,52,-36,'posto']]},
+   t:'Alto! Quem... ah. Já passou. Droga.',d:['Vi você da curva. E da outra curva. Você anda em curva.','Assobio e respondem. Três curtos. Não sei o que significa.','Daqui de cima eu vejo o portão norte. Tem noite que ele fecha sozinho. Por fora.'],u:'Não olha pra cima. Eu estou vendo daqui.',w:'Com frio o Baltasar põe osso na sopa. É assim que se sabe o inverno aqui.',g:[9,'Eu abri o portão norte uma vez. Só pra ver se abria.',null],k:['Responderam com nome hoje. “Cosme”, em assobio. Dá pra fazer nome.','Vamos nos encontrar na curva. De dia. Levo a Coruja. É um gato.'],s:'boato',z:[[0,52,-36,'posto']]},
   baltasar:{x:60,z0:-36,n:'Baltasar Panela',a:'o Cozinheiro',c:'o homem gordo que mexe um caldeirão',i:53,m:'ruínas a nordeste',o:'cozinheiro dos ladrões',r:{bento:'foi aprendiz dele',catarina:'tem medo de salgar errado'},j:'Chora cortando cebola. Diz que é a cebola.',h:'Cozinhava para o bispo. Fugiu na noite em que pediram um prato para muitos que já não comiam.',v:{fem:0,dress:0,belly:1,apron:1,girth:1.2,c1:0x5a4434,cap:1,beard:.09,hat:0},
-   t:'Prova isto. Se morrer, era o cogumelo.',d:['Segredo da sopa é osso. Segredo do osso, não pergunta.','O Bento ainda assa um a mais? Que saudade do pão de ontem.','Sal, sal, sal. Todo crime começa por falta de sal.'],u:'Fogo baixo. Panela tampada. Boca também.',w:'Caldo gordo. Come de pé, é mais rápido.',g:[13,'O banquete do bispo tinha cem lugares. Servi todos. Só eu tinha sombra.',null],k:['Escrevi a receita do pão do Bento. Ficou faltando uma coisa. Não sei qual.','Era esperar. Mandei um pra ele. Mandou dois de volta.'],s:'sopa',z:[[0,60,-36,'trabalho']]},
+   t:'Prova isto. Depois me diz o que falta. Sempre falta uma coisa.',d:['Segredo da sopa é osso. Segredo do osso, não pergunta.','O Bento ainda assa um a mais? Que saudade do pão de ontem.','Na cozinha do bispo tinha uma porta que dava na nave. Ninguém usava. Eu usei uma vez, para fugir.'],u:'Fogo baixo. Panela tampada. Boca também.',w:'Caldo gordo. Come de pé, é mais rápido.',g:[13,'O banquete do bispo tinha cem lugares. Servi todos. Só eu tinha sombra.',null],k:['Escrevi a receita do pão do Bento. Ficou faltando uma coisa. Não sei qual.','Era esperar. Mandei um pra ele. Mandou dois de volta.'],s:'sopa',z:[[0,60,-36,'trabalho']]},
   duarte:{x:63,z0:-41,n:'Duarte',a:'Sem-Pergunta',c:'o homem que olha suas mãos',i:44,m:'ruínas a nordeste',o:'receptador',r:{marta:'compra gema dele',catarina:'desconfia que ela desconfia'},j:'Começa toda frase pelo meio.',h:'Vendeu o mesmo sino três vezes. Ao mesmo dono.',v:{fem:0,dress:0,cloak:1,c1:0x3a3440,hat:'couro',beard:.03,belly:.4},
-   t:'...e não me conta de onde veio. Sério. Não conta.',d:['...porque dono é quem está segurando.','...e a Marta manda lembranças. Ela diz que não manda.','...oitenta por cento do preço, se você não fizer essa cara.'],u:'...de noite é mais barato. Por razões.',w:'...molhado desconta.',g:[12,'...o badalo da capela passou por aqui. Comprei. De manhã tinha ido embora andando.',null],k:['...pensei em loja. Com porta. Com placa!','...pus a placa. Catarina leu em voz alta. Corrigiu a vírgula.'],s:'loja:receptador',z:[[0,63,-41,'posto']]},
+   t:'...e não me conta de onde veio. Sério. Não conta.',d:['...porque dono é quem está segurando.','...e a Marta manda lembranças. Ela diz que não manda.','...oitenta por cento do preço, se você não fizer essa cara.','...um sino pequeno, de cesto. Vendi três vezes ao mesmo homem de Sete Selos. Ele pagou as três sem reclamar. Isso me incomoda.'],u:'...de noite é mais barato. Por razões.',w:'...molhado desconta.',g:[12,'...o badalo da capela passou por aqui. Comprei. De manhã tinha ido embora andando.',null],k:['...pensei em loja. Com porta. Com placa.','...pus a placa. Catarina leu em voz alta. Corrigiu a vírgula.'],s:'loja:receptador',z:[[0,63,-41,'posto']]},
   cobrador:{x:-72,z0:-52,n:'O Cobrador',a:'do Pacto',c:'o eremita que escreve no ar',i:0,m:'sopé da montanha',o:'cobra o que foi prometido',r:{ymra:'ela sabe o que ele cobra',quiteria:'assinou por outra pessoa'},j:'Cordial. Lê cláusulas de memória.',h:'A vila prometeu algo em troca dos sinos. Ninguém lembra o quê. Ele lembra.',v:{fem:0,dress:1,old:1,hood:1,cloak:1,c1:0x24211f,beard:.26,gaunt:1.2,shawl:0},
-   t:'Você não está na lista. Interessante. Espere, deixe-me olhar de novo.',d:['Não cobro de quem não deve. É uma conversa curta com quase ninguém.','Cláusula quarta: o sétimo acorda. Parabéns.','Atraso não é recusa. Eu espero bem.'],u:'A esta hora eu não estou aqui. Volte e eu estarei.',w:'Inverno é juro.',g:[17,'Prometeram um nome por ano. Pararam de mandar. Então os nomes passaram a ir sozinhos.',null],k:['Quitéria pediu prazo. Dou prazo. Gosto dela. Não conte.','Rasguei uma folha. Uma. Ninguém vai sentir falta de uma dívida.'],s:'caminho',z:[[0,-72,-52,'posto']]},
+   t:'Você não está na lista. Interessante. Espere, deixe-me olhar de novo.',d:['Não cobro de quem não deve. É uma conversa curta com quase ninguém.','Cláusula quarta: o que foi gasto não se conta duas vezes. Você foi gasto. Parabéns.','Atraso não é recusa. Eu espero bem.'],u:'A esta hora eu não estou aqui. Volte e eu estarei.',w:'Inverno é juro.',g:[17,'Prometeram um nome por ano. Pararam de mandar. Então os nomes passaram a ir sozinhos.',null],k:['Quitéria pediu prazo. Dou prazo. Gosto dela. Não conte.','Rasguei uma folha. Uma. Ninguém vai sentir falta de uma dívida.'],s:'caminho',z:[[0,-72,-52,'posto']]},
   nevoa:{q:'O Comerciante da Névoa',n:'O Comerciante da Névoa',a:'sem nome que se saiba',c:'o homem que chegou com a névoa',i:0,m:'nenhuma',o:'comerciante',r:{duarte:'recusou comprar dele uma vez',cobrador:'cumprimentam-se de longe'},j:'Sabe o preço antes da pergunta.',h:'Monta a banca onde a névoa abre. Nunca foi visto chegando.',v:{hood:1,c1:0x3a2c44,fem:0,dress:0,cloak:1},
    t:'O preço já estava certo antes de você chegar.',d:['Não vendo o que você quer. Vendo o que vai querer.','Moeda serve. Lembrança também, mas hoje só moeda.','Amanhã eu não estive aqui.'],u:'É a melhor hora para comprar luz.',w:'O tempo é problema de quem fica.',g:[16,'Você já comprou comigo. Pagou com a memória de ter comprado.',null],k:['Segunda vez. Você melhorou o aperto de mão.','Desta vez não vai esquecer. É o brinde.'],s:'loja:nevoa',z:null}};
   /* os que não voltam: aparecem nas falas, nas covas e no diário, nunca em pé */
@@ -66215,23 +66208,23 @@ class V8Geo{
   belmiro:{x:-284,z0:2250,n:'Belmiro Três-Cascos',a:'o Dono dos Barcos',c:'o homem que conta barcos em voz baixa',i:58,m:'casa grande do ramo leste',o:'dono de nove dos catorze barcos',r:{leocadia:'deve a ela mais do que tem',otavio:'empregado dele; já foi sócio',celestino:'paga atrasado e reclama do prego'},j:'Nunca diz quantos são os barcos sem olhar para conferir.',h:'Herdou um casco e um nome na tábua do mastro. O nome era do irmão.',v:{fem:0,dress:0,cloak:1,c1:0x2c343a,beard:.12,belly:.7,furCollar:1,hat:'couro'},
    t:'Veio a pé? Pela água a gente vê quem chega. A pé, só ouve.',d:['Catorze cascos. Ontem eram catorze também. Eu olho todo dia.','Madeira falta, ferro falta. Peixe sobra. Ninguém constrói barco de peixe.','Aqui não tem dono. Tem quem empresta barco.'],u:'Quem rema de noite, rema sozinho na volta.',w:'Lago crespo. Hoje ele está pensando.',g:[16,'Todo ano alguém tira o palito curto. Eu seguro os palitos. Nunca me pediram para mostrar a mão fechada.',null],k:['O irmão da tábua fui eu que empurrei. Não. Fui eu que não puxei. Na água é igual.','Este ano quebrei os palitos. Estão todos do mesmo tamanho. Agora tenho medo de junho.'],s:'boato'},
   leocadia:{x:-284,z0:2254,n:'Leocádia Conta-Certa',a:'a Credora',c:'a mulher do caderno de capa molhada',i:49,f:1,m:'sobrado do ramo leste',o:'empresta, anota, espera',r:{belmiro:'é dona dele, na prática',cobrador:'trocaram cartas, uma vez',perpetua:'perdoou a dívida dela e nunca disse por quê'},j:'Escreve enquanto você fala. Escreve mais do que você falou.',h:'Chegou com um caderno em branco. Em doze anos, a cidade inteira coube nele.',v:{fem:1,dress:1,c1:0x2a2430,hairLen:.1,old:.4,shawl:1,scarf:0},
-   t:'Nome completo. É só para o caso de você voltar devendo.',d:['Dívida boa é a que ninguém paga. Essa segura a pessoa.','Compro o que pesa pouco e conta muito.','Não cobro juro de viúva. Cobro do barco.'],u:'De noite eu leio o caderno. Dorme-se bem, sabendo.',w:'Papel não gosta de chuva. Fala depressa.',g:[17,'Há uma folha do caderno que não é minha letra. Lista de nomes, um por ano. O próximo já está escrito, mas a tinta não seca.',null],k:['Perdoei a Perpétua porque o nome da filha dela estava na folha, antes do acidente. Eu li e não avisei.','Arranquei a folha. Dei ao lago. De manhã estava seca, em cima da mesa.'],s:'loja:leocadia'},
+   t:'Nome completo. É só para o caso de você voltar devendo.',d:['Dívida boa é a que ninguém paga. Essa segura a pessoa.','Aprendi a contar numa cidade em que cada contrato tem sete selos. Aqui basta um caderno.','Não cobro juro de viúva. Cobro do barco.'],u:'De noite eu leio o caderno. Dorme-se bem, sabendo.',w:'Papel não gosta de chuva. Fala depressa.',g:[17,'Há uma folha do caderno que não é minha letra. Lista de nomes, um por ano. O próximo já está escrito, mas a tinta não seca.',null],k:['Perdoei a Perpétua porque o nome da filha dela estava na folha, antes do acidente. Eu li e não avisei.','Arranquei a folha. Dei ao lago. De manhã estava seca, em cima da mesa.'],s:'loja:leocadia'},
   onofre:{x:-291.5,z0:2324.5,n:'Onofre Pavio',a:'o Faroleiro',c:'o velho de sobrancelha queimada',i:70,m:'o farol',o:'acende e apaga o farol',r:{otavio:'acena com a luz quando ele volta',ifigenia:'só ela acerta o pavio do farol'},j:'Conta nove entre uma frase e outra, e nem percebe.',h:'Acende há quarenta anos. Uma noite não acendeu. Voltaram todos, menos os que eram esperados.',v:{fem:0,dress:0,old:1,c1:0x4a4238,beard:.2,cloak:1,hat:'la',gaunt:.9},
    t:'A luz não é para quem chega. É para quem foi.',d:['Quem volta de noite mira o Ombro do Rio Frio. Ele fica escuro contra as estrelas, e o farol fica embaixo dele.','Três acesos, um apagado, um aceso curto. É um nome, se você souber ler.','Azeite de peixe. Fede, mas não mente.','Daqui de cima se vê a capela. Ela também vê.'],u:'De noite eu não converso. Conto.',w:'Com névoa eu acendo mais cedo. Eles andam mais cedo também.',g:[14,'O nome que o farol escreve é de minha mulher. Faz trinta e um anos que ela responde. Do outro lado do lago não há farol nenhum.',null],k:['Uma noite respondi errado, de propósito. A luz de lá ficou apagada uma semana. Chorei como menino.','Ontem ela escreveu o seu nome. O seu. Achei que devia saber.'],s:'boato'},
   rosalva:{x:-316,z0:2228,n:'Rosalva da Rede',a:'a Redeira',c:'a mulher de dedos cortados de linha',i:34,f:1,m:'primeira casa do ramo de baixo',o:'faz e remenda rede',r:{zeferino:'marido, quando ele está em terra',perpetua:'aprendeu o nó com ela',severo:'irmão mais velho'},j:'Amarra qualquer coisa que fique parada na mesa.',h:'A rede dela não rebenta. Uma vez trouxe uma que ninguém tinha lançado.',v:{fem:1,dress:1,c1:0x3c4a4a,apron:1,hairLen:.16,rolled:1,scarf:1},
    t:'Segura esta ponta. Assim. Agora pode falar.',d:['Nó bom aperta quando puxam. Gente também.','O Zeferino voltou com a rede cheia e calado. Prefiro vazia e contando.','Lã da sua terra seca depressa. Linho daqui nunca secou.'],u:'De noite a rede fica fora da água. Regra velha.',w:'Com chuva a linha encolhe. Ninguém pesca, todo mundo remenda.',g:[12,'Achei cabelo na rede. Trançado. Era a trança que eu mesma faço, e minha menina nunca nasceu.',null],k:['Desfiz a trança, fio por fio. Doeu em mim, na cabeça.','Agora faço as redes com um buraco no meio. Do tamanho de uma pessoa. Para quem quiser sair.'],s:'remendo'},
   zeferino:{x:-292,z0:2276,n:'Zeferino Linha-Funda',a:'o Pescador',c:'o homem sentado na beira do píer',i:37,m:'primeira casa do ramo de baixo',o:'pescador de fundo',r:{rosalva:'mulher dele; não conta a ela o que vê',dinis:'primo de longe, do lado da vila',otavio:'pescou com ele até o ano passado'},j:'Responde olhando para a linha.',h:'Pesca onde ninguém pesca: em cima da capela. O peixe de lá vem com cera.',v:{fem:0,dress:0,c1:0x35404a,beard:.06,hat:'palha',girth:.95},
-   t:'Baixo. Ele está escutando a linha.',d:['Quarenta braças e não bate no fundo. No ano passado batia.','Manda lembrança ao Dinis. Diz que aqui também olham de volta.','Peixe com cera na boca a gente devolve.'],u:'À noite puxam a linha de lá para cá.',w:'Chuva boa. Apaga o barulho que vem de baixo.',g:[13,'Uma vez puxei e era uma mão. Fechada na linha, viva. Cortei. Desde então tem uma linha que aparece sozinha no píer.',null],k:['Amarrei um pão nessa linha. Puxaram devagar. Com educação.','Hoje veio um papel: “frio”. Só isso. Mandei um cobertor. Não conta à Rosalva.'],s:'linha'},
+   t:'Baixo. Ele está escutando a linha.',d:['Quarenta braças e não bate no fundo. No ano passado batia.','Manda lembrança ao Dinis. Diz que aqui também olham de volta.','Peixe com cera na boca a gente devolve. A cera é das velas da capela. Eu conheço o cheiro.'],u:'À noite puxam a linha de lá para cá.',w:'Chuva boa. Apaga o barulho que vem de baixo.',g:[13,'Uma vez puxei e era uma mão. Fechada na linha, viva. Cortei. Desde então tem uma linha que aparece sozinha no píer.',null],k:['Amarrei um pão nessa linha. Puxaram devagar. Com educação.','Hoje veio um papel: “frio”. Só isso. Mandei um cobertor. Não conta à Rosalva.'],s:'linha'},
   severo:{x:-306,z0:2243.5,n:'Severo Fumaça',a:'o Defumador',c:'o homem que cheira a lenha molhada',i:45,m:'casa de fumo do ramo de baixo',o:'defuma peixe',r:{rosalva:'irmã',benedita:'compra sal dela e discute o grão',bento:'trocou peixe por pão, antes de a estrada sumir'},j:'Cheira a moeda antes de guardar.',h:'O fumeiro dele não apaga desde o avô. Nem no ano em que não houve peixe.',v:{fem:0,dress:0,c1:0x4a3226,apron:1,rolled:1,beard:.1,belly:.4},
    t:'Prova. Se gostar, custa. Se não gostar, custou.',d:['Peixe fresco dura um dia. Peixe meu dura uma estrada.','Traz lenha de cima que eu pago bem. Aqui até tábua velha é de alguém.','Tem um padeiro na vila, o Bento? Ainda assa um a mais?'],u:'Fumeiro não dorme. Eu cochilo em pé.',w:'Fumaça baixa é chuva de três dias.',g:[12,'No ano sem peixe o fumeiro ficou cheio. Pendurei. Ninguém perguntou o que era, e todos comeram.',null],k:['Faz vinte anos que não como carne do meu próprio gancho.','Apaguei o fogo ontem. Uma hora. O mundo não acabou. Acendi de novo, com lenha sua.'],s:'loja:severo'},
   benedita:{x:-305,z0:2254,n:'Benedita Sal-Grosso',a:'a Salineira',c:'a mulher de mãos brancas',i:52,f:1,m:'casa do sal',o:'raspa e vende sal',r:{severo:'vende a ele e discute o grão',quiteria:'manda sal benzido para ela, quando há quem leve',domitila:'prima'},j:'Faz um risco de sal entre ela e quem não conhece.',h:'Raspa o sal das tábuas da capela. É o único que não derrete na névoa.',v:{fem:1,dress:1,c1:0x6a6258,old:.5,apron:1,hood:1,shawl:0,hairLen:.08},
    t:'Passa por cima do risco, não por dentro. Isso. Então é gente.',d:['O sal da gente seca com o vento que desce do Espeto do Sal. Quando o Espeto some na nuvem, o sal fica mole.','Sal de lago não existe, dizem. Então o que é isto?','A benzedeira de vocês ainda está viva? Então o sal serve.','Um punhado na soleira. Dois, se já bateram.'],u:'Meu risco está feito. Fala de lá.',w:'Umidade come o risco. Refaço de hora em hora.',g:[13,'O sal vem das paredes da capela, por dentro. Não é do lago. É de choro. Choro demais, muito tempo.',null],k:['Esta semana a parede não deu sal. Pela primeira vez. Fiquei feliz e depois fiquei com medo.','Voltou a dar. Pouco, e doce. Não sei o que é pior.'],s:'loja:benedita'},
   celestino:{x:-322,z0:2246,n:'Celestino Torto',a:'o Carpinteiro',c:'o homem de ombro caído',i:41,m:'casa torta do ramo oeste',o:'remenda casco, estaca e cabo',r:{belmiro:'trabalha para ele e cobra dobrado',simao:'aprenderam o ofício juntos, na vila',ifigenia:'irmã dele por parte de mãe'},j:'Bate em toda tábua antes de pisar.',h:'Fez a própria casa no prumo. A cidade é que entortou em volta.',v:{fem:0,dress:0,c1:0x55482f,rolled:1,apron:1,beard:.04,girth:1.05},
-   t:'Essa tábua não. A outra. Pronto, pode vir.',d:['Estaca boa dura vinte anos. Aqui dura até esquecerem dela.','Ferro! Um punhado de prego vale um peixe do tamanho do meu braço.','O Simão ainda mede com a mão? Por isso fica torto.'],u:'De noite as estacas cantam. Uma desafina. Amanhã eu acho.',w:'Madeira molhada promete tudo e não segura nada.',g:[11,'Troquei uma estaca debaixo da praça. A velha tinha degraus. Degraus, do lado de baixo.',null],k:['Desci. Sete degraus. No oitavo havia outro martelo batendo, no mesmo compasso que o meu.','Preguei por cima. Com os seus pregos, se quer saber. Bateram uma vez, de agradecimento.'],s:'reparo'},
+   t:'Essa tábua não. A outra. Pronto, pode vir.',d:['Estaca boa dura vinte anos. Aqui dura até esquecerem dela.','Ferro! Um punhado de prego vale um peixe do tamanho do meu braço.','O casco do estaleiro é o décimo quinto. Já foi barco. O Ivo me traz os pregos dele, um por um, do fundo.'],u:'De noite as estacas cantam. Uma desafina. Amanhã eu acho.',w:'Madeira molhada promete tudo e não segura nada.',g:[11,'Troquei uma estaca debaixo da praça. A velha tinha degraus. Degraus, do lado de baixo.',null],k:['Desci. Sete degraus. No oitavo havia outro martelo batendo, no mesmo compasso que o meu.','Preguei por cima. Com os seus pregos, se quer saber. Bateram uma vez, de agradecimento.'],s:'reparo'},
   ifigenia:{x:-349,z0:2249,n:'Ifigênia das Velas',a:'a Veleira',c:'a mulher com cera nas mangas',i:29,f:1,m:'casa das velas, ramo oeste',o:'faz vela de sebo e pavio de farol',r:{celestino:'irmão',onofre:'faz o pavio dele e ganha histórias',dalia:'mandou velas a ela, por um barqueiro'},j:'Apaga a vela com os dedos quando mente.',h:'Faz uma vela por acidente. Acende as do ano e deixa uma sem nome.',v:{fem:1,dress:1,c1:0x5a4a30,hairLen:.22,apron:1,scarf:0},
    t:'Cuidado com o pavio. Está secando, não está à venda.',d:['Sebo de peixe fede e dura. Como parente.','Há uma menina na vila que acende velas, não há? Ela segura o fósforo do lado certo?','A capela acende sozinha, às vezes. Com vela minha. Eu conheço o meu pavio.'],u:'Uma vela na janela. Só uma. Duas é convite.',w:'Vento leste. Apaga tudo menos a da capela.',g:[12,'A vela sem nome deste ano já está gasta pela metade. Eu nunca a acendi.',null],k:['Fiquei sentada com ela a noite inteira. De manhã tinha meu nome, escrito por dentro da cera.','Derreti e fiz sete pequenas. Não dá para escrever um nome em sete pedaços. Dá?'],s:'loja:ifigenia'},
   otavio:{x:-295,z0:2294,n:'Otávio Remo-Curto',a:'o Barqueiro',c:'o rapaz que cochila num barco amarrado',i:27,m:'um barco, por ora',o:'faz a travessia do canal velho',r:{belmiro:'o barco é dele, o braço é meu',onofre:'a luz dele me traz de volta',zulmira:'levou carta dela uma vez, sem molhar'},j:'Rema parado, quando está nervoso.',h:'É o único que conhece o canal por baixo da névoa. Diz que não aprendeu: lembrou.',v:{fem:0,dress:0,c1:0x3a4438,hairLen:.07,rolled:1,beard:0,scarf:1},
-   t:'O canal velho sai na sua lagoa. Já sabia, não sabia?',d:['Na ida eu falo. Na volta eu remo. Não troca a ordem.','Com névoa não vou. A água fica comprida.','Daquele píer já trouxe seis. Você é o primeiro que volta para pedir carona.'],u:'Noite limpa, ainda vou. Você não olha para a água.',w:'Tempestade não. Nem por prata.',g:[13,'Quem deitou você naquele píer fui eu. Pagaram adiantado. Moeda de antes da vila. Não perguntei o nome, porque o rosto era o seu.','lore:sinos'],k:['Remexi o fundo do barco. Ainda tem um botão seu. Do outro você.','Não aceito mais carga de noite. Quem quiser deitar alguém num píer, que reme.'],s:'barco'},
+   t:'O canal velho sai na sua lagoa. Já sabia, não sabia?',d:['Na ida eu falo. Na volta eu remo. Não troca a ordem.','Com névoa não vou. A água fica comprida.','Já levei gente daquele píer até o meio do lago. Você é o primeiro que volta para pedir carona.'],u:'Noite limpa, ainda vou. Você não olha para a água.',w:'Tempestade não. Nem por prata.',g:[13,'Fui eu que remei você até o meio do lago. Pagaram adiantado. Não olhei o seu rosto. Agora olho todo dia.','lore:sinos'],k:['Ainda tem um botão da sua camisa no fundo do barco. Guardei. Não sei para quê.','Não aceito mais carga de noite. Quem quiser afundar alguém, que reme.'],s:'barco'},
   perpetua:{x:-297.5,z0:2246.8,n:'Perpétua',a:'a do Mastro',c:'a mulher que lê as tábuas',i:55,f:1,m:'ramo de baixo, última casa',o:'prega os nomes no mastro',r:{leocadia:'não deve mais nada a ela, e não entende',belmiro:'não fala com ele em dia de vento',rosalva:'ensinou a ela o nó',marisa:'ensina as letras pelas tábuas'},j:'Diz “acidente” do jeito que outros dizem “amém”.',h:'Prega uma tábua por ano. A da filha, pregou sem tremer.',v:{fem:1,dress:1,c1:0x24262a,hood:1,old:.6,shawl:1,gaunt:.9},
    t:'Foi acidente. Todos foram. Pode ler.',d:['Quarenta e seis tábuas. Uma por ano. Que cidade azarada, não é?','A mais nova está em branco. Já preguei, para não demorar depois.','Martelo, prego e nome. O resto é conversa de margem.'],u:'De noite elas batem umas nas outras. Conversam.',w:'Chuva lava a letra. Eu repinto. A letra volta igual.',g:[15,'Minha filha não caiu. Ela foi andando, pela tábua que afunda, de vestido limpo. E a cidade inteira virou de costas, junto, como quem ensaiou.',null],k:['Fui até a porta da capela. Ela veio até a porta, do lado de dentro. Cresceu.','Tirei a tábua em branco. Que o lago pergunte, desta vez. Nós já respondemos demais.'],s:'boato'},
   domitila:{x:-293.5,z0:2255,n:'Domitila do Caldo',a:'a do Fogo',c:'a mulher gorda junto ao fogo da praça',i:44,f:1,m:'ramo leste, casa do meio',o:'cozinha para quem está molhado',r:{benedita:'prima; salga por ela',baltasar:'já comeu da panela dele e ainda fala disso',otavio:'guarda um prato até ele voltar',lino:'guarda a raspa da panela para ele'},j:'Serve antes de perguntar.',h:'O fogo da praça é dela desde a noite em que nove voltaram e havia sopa para dez.',v:{fem:1,dress:1,c1:0x5c3a2c,apron:1,belly:.8,girth:1.15,cap:1,rolled:1,hairLen:.06},
@@ -71760,7 +71753,7 @@ sistemas:{
     seteSelos:{nome:'Sete Selos',sobra:/^(g:)?(tecido|vinho|gema|especiaria)/,falta:/^(g:)?(residuo|sinoPartido)/,base:1.12},
     derradeira:{nome:'Derradeira',sobra:/^(g:)?(osso|pena|residuo)/,falta:/^(g:)?(sal|ferro|grao|remedio|peixe)/,base:1.18},
     ukhumar:{nome:'Ukhumar',sobra:/^(g:)?(pedra|pigmento|palida)/,falta:/^(g:)?(peixe|grao|madeira)/,base:1.08}};
-  const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},primavera:{erva:1.1},verao:{peixe:.9,sal:.9}};
+  const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},degelo:{peixe:.9,sal:.9},cinzas:{erva:1.1}};
   const categoria=k=>/peixe/.test(k)?'peixe':/sal/.test(k)?'sal':/grao|farinha|pao/.test(k)?'comida':/^(k:)?(sec_|prep_)/.test(k)?'erva':null;
   /* estoque da praça anda com o dia, determinístico: mesma praça, mesmo dia, mesmo preço */
   const estoquePraca=(cidade,k)=>{const p=PRACAS[cidade];if(!p)return 6;let e=4+Math.floor(det(gameDay,k.length*7+k.charCodeAt(2))*8);
