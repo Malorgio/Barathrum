@@ -73,7 +73,7 @@
     h+=Math.pow(ss(tF-40,tF+340,t),1.3)*290*(.85+.3*big);
     return{h:Math.max(h,f+macico(x,z)*ss(w*.35,w+120,la)),t,la,w};};
   /* ---- setor que o noroeste comanda ---- */
-  const setor=b=>ss(262,280,b)*ss(356,343,b);
+  const setor=b=>ss(275,290,b)*ss(356,343,b);/* abaixo de 275° é a cunha de Derradeira (16f) */
   const crista=V8.crista;
   /* altura final que o anel desenha e o pé pisa, fora da vila (r>=196) */
   const alturaNO=(x,z,cru)=>{const r=hyp(x,z),b=rumo(x,z),D=_den(x,z),q=qR(r);let h=D.h+6*(1-q);
@@ -97,7 +97,7 @@
   /* o chão que se pisa: alturaNO, e perto da estrada o leito dela */
   const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaNO(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
   /* onde o noroeste vale: no setor, além de 170 m da fogueira; dentro do anel só perto da estrada */
-  const noNO=(x,z)=>{if(x>40||z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(b<250&&b>5)return 0;return 1;};
+  const noNO=(x,z)=>{if(x>40||z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(b<275&&b>5)return 0;return 1;};
   groundH=function(x,z){if(!noNO(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
       const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}

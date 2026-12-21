@@ -11,7 +11,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
 | Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
 | Sete Selos, nordeste, 3,0 km | pronta | pronta: cidade murada, gente, Casa dos Selos por dentro, porão e chefe |
-| Derradeira, oeste, 4 km | falta | idem |
+| Derradeira, oeste, 3,3 km | pronta | Fenda, Charneca, a cidade no morro, a gente, a cripta e o Ambrósio |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
 
 | Vila | Medida |
@@ -52,7 +52,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; 15 das 16 casas novas por dentro |
 | 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
 | 3. Ferrugal | estrada e exterior prontos |
-| 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | 0% |
+| 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | Sete Selos e Derradeira prontas; falta Ukhumar |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | caravana da estrada velha entre a vila e Salmoura no código (`85d-caravana.js`), sem teste no jogo |
 | 10. Auditoria, travessia, desempenho | 0% |
@@ -310,3 +310,92 @@ Teste no app copiado, todo o caminho:
 4. Na metade da vida do chefe, cinco inimigos.
 5. Vencido o chefe, nenhum inimigo.
 6. Subir de volta para dentro da Casa dos Selos.
+
+## Derradeira
+
+Derradeira é a última parada dos que tentaram sair juntos. Fica num morro baixo na beira da névoa da fronteira e não tem muralha. Mantém o mesmo molde de Sete Selos: as contas da estrada ficam em `16f-oeste.js` e o que se vê em `84d-estrada-derradeira.js`; a planta da cidade fica em `16g-derradeira.js` e a obra em `88m-derradeira.js`.
+
+### Onde fica
+
+O oeste já era de Ferrugal (de 262° a 356°), e a estrada de Salmoura passa ao sul de z 150. Por isso:
+
+- Ferrugal passou a começar em 275°.
+- Derradeira ocupa a cunha de 232° a 283°. Ela passa 8° de 275° para que as duas não deixem uma fresta.
+- A malha de longe de Ferrugal não desenha mais a cunha.
+
+Conferido no app: o chão sobe contínuo de 25 m para 49 m entre 262° e 286°, a 400 m da vila.
+
+### A estrada (fase 1)
+
+A estrada tem 3,3 km e vai pelos trechos abaixo:
+
+1. Sai da rua de Derradeira da vila.
+2. Sobe em reta, com uma curva mansa, até a **Fenda**, uma sela larga a 104 m. A crista em volta passa de 170 m.
+   - Primeiro tentei um corte estreito, mas o anel da serra de longe é grosso demais para desenhar garganta e ficava flutuando sobre ela.
+3. Desce pela **Charneca**, pelada, com urze e árvore morta, até o pé do morro da cidade.
+
+Ao longo do caminho há:
+
+- dois abrigos: o da Fenda e o da Charneca;
+- três sinos;
+- o **Marco da Fenda**, coberto de nomes riscados;
+- três zonas hostis, a última delas «Os Que Voltaram Errados».
+
+Além da cidade, o chão cai para a névoa e não deixa passar.
+
+### A cidade (fase 2)
+
+- **As casas** são cascas de pedra sem teto. Dentro de cada uma alguém ergueu uma casa de madeira, e entre as duas fica um quintal por onde se anda.
+- **A igreja** é a única coisa inteira e é maior que a cidade:
+  - nave de 56 m com contrafortes, janelas altas, rosácea, bancos e o altar com sete velas;
+  - na quina, a torre do sino rachado, com 44 m.
+- **O sino** bate o ângelus às 6h, 12h e 18h, com duas notas que não combinam. À meia-noite bate duas vezes sozinho, até alguém resolver o Ambrósio.
+- **O adro** tem o cruzeiro.
+- **O cemitério** fica ao sul, é maior que a praça e tem 984 covas: pedra para quem ficou, cruz de pau para quem voltou e cruz dupla para quem voltou duas vezes.
+- **A Casa de Receber** dá curativo uma vez por dia e troca almas. No altar pede-se a bênção, uma por dia.
+
+### A gente (fase 3, `88n-derradeira-gente.js`)
+
+Oito moradores:
+
+| Morador | Papel |
+|---|---|
+| Custódia | a porteira |
+| Dimas | o sineiro |
+| Inês | a que fica de pé |
+| Cosme | o coveiro |
+| Berta | a costureira |
+| Joaquim | voltou duas vezes |
+| Matilde | lembra o pacto |
+| Lino | conta as cruzes |
+
+Às 6h54 todos vão à missa e ficam de pé na nave, porque governa quem está de pé. Recolhem entre 18h e 19h. Os segredos de cada um levam à cripta.
+
+### A cripta e o Ambrósio (fase 4, `88o-derradeira-cripta.js`)
+
+A cripta dos sineiros fica embaixo da torre. É uma zona própria, em x 1280, z −256. Tem nichos com as cordas e o sino velho caído, e o Ambrósio fica de costas no nicho vazio.
+
+A cidade jurou não decidir por ele; quem vem de fora decide:
+
+- **Recebê-lo:** ele canta a nota certa de pé na missa e senta para sempre. Você ganha carma, e a névoa chega mais perto da cidade.
+- **Deitá-lo de vez:** luta. Ele tem 1000 de vida e, na metade, chama dois devolvidos errados. Se você sobe a escada ou morre, ele volta ao nicho.
+
+Nos dois casos o sino para de bater à meia-noite, os moradores lembram e a notícia corre. O resultado fica no save.
+
+### Testes no app copiado
+
+- **Colisões:** a parede da igreja segura, e a porta dela passa. Na casca, o jogador para no quintal, entre a pedra e a madeira.
+- **Casa de Receber:** o curativo cura.
+- **Moradores:** às 9h30 os oito estão nos postos; às 22h os oito estão recolhidos.
+- **Cripta:** testados os dois caminhos.
+  - Na luta, o chefe acorda sozinho, chega a três inimigos na metade da vida e a zero quando morre; depois dá para subir de volta.
+  - Ao recebê-lo, a outra escolha some.
+- **Console:** limpo.
+
+FPS medido no Mac:
+
+| Lugar | FPS |
+|---|---|
+| Fenda, olhando para a frente | 30 a 40 |
+| Fenda, olhando de volta para a vila | 25,6 |
+| Cidade | 46 a 60 |

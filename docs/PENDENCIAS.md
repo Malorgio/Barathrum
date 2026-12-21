@@ -47,7 +47,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Sete Selos: a cidade murada (portão que fecha, praça, arcadas, Casa dos Selos, torres, câmbio)
 - [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
 - [x] Sete Selos: a Casa dos Selos por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
-- [ ] Derradeira: estrada, chão, cidade, gente
+- [x] Derradeira: estrada pela Fenda e pela Charneca, a cidade no morro, a gente da missa, a cripta dos sineiros e o Ambrósio (receber ou deitar)
 - [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
 
 ## Gente, rotina e noite nas cidades (fase 8)
