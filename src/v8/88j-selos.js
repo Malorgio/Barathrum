@@ -139,8 +139,8 @@
   for(const[k,m]of[['ped',pedM],['ard',ardM],['piso',pisoM],['mad',madF],['fer',ferM],['jan',janM],['bro',bronzeM],['pano',panoM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'selos');scene.remove(o);o.userData.keep=true;raiz.add(o);}
   const luzD=new THREE.PointLight(0xffb060,0,16,1.6);raiz.add(luzD);
   /* ================= O CÂMBIO ================= */
-  {const c=CASAS.find(q=>q.id==='cambio'),[x,z]=mundo(c.u,c.v),sis=V8.sis;
-   if(sis){addInteract('vila',x,z,3.2,'Comprar 5 créditos de Sete Selos',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
+  {const c=CASAS.find(q=>q.id==='cambio'),[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
+   {addInteract('vila',x,z,3.2,'Comprar 5 créditos de Sete Selos',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
      addInteract('vila',x,z,3.2,'Vender os créditos',()=>flashPrompt(sis.trocarMoeda('credito',player.moedas.credito||0,false)),{cond:()=>S.dentro===c&&(player.moedas.credito||0)>0});}}
   /* ================= O PORTÃO À NOITE ================= */
   {const[x,z]=mundo(M.u0-2.5,0);

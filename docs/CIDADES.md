@@ -12,7 +12,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 | Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
 | Sete Selos, nordeste, 3,0 km | pronta | pronta: cidade murada, gente, Casa dos Selos por dentro, porão e chefe |
 | Derradeira, oeste, 3,3 km | pronta | Fenda, Charneca, a cidade no morro, a gente, a cripta e o Ambrósio |
-| Ukhumar, sudeste, 4,2 km | falta | idem |
+| Ukhumar, sudeste, 3,2 km | pronta | Boca do Vento, Terra das Pedras em Pé, a mesa dos rostos, a gente, a quinta cabeça e o rosto sem dono |
 
 | Vila | Medida |
 |---|---|
@@ -52,7 +52,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; 15 das 16 casas novas por dentro |
 | 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
 | 3. Ferrugal | estrada e exterior prontos |
-| 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | Sete Selos e Derradeira prontas; falta Ukhumar |
+| 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | prontas |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | caravana da estrada velha entre a vila e Salmoura no código (`85d-caravana.js`), sem teste no jogo |
 | 10. Auditoria, travessia, desempenho | 0% |
@@ -399,3 +399,107 @@ FPS medido no Mac:
 | Fenda, olhando para a frente | 30 a 40 |
 | Fenda, olhando de volta para a vila | 25,6 |
 | Cidade | 46 a 60 |
+
+## Ukhumar
+
+O povo que chegou antes da névoa, seguindo as pedras. A cidade fica numa mesa baixa de pedra vermelha, no meio da Terra das Pedras em Pé. Mesmo molde das outras:
+
+- `16h-sudeste.js`: as contas da estrada.
+- `84e-estrada-ukhumar.js`: o que se vê da estrada.
+- `16i-ukhumar.js`: a planta.
+- `88p-ukhumar.js`: a obra.
+- `88q-ukhumar-gente.js`: a gente.
+- `88r-ukhumar-cabeca.js`: a quinta cabeça.
+
+### Onde fica
+
+A cunha vai de 86° a 160°.
+
+- **Lado do nordeste:** o setor de Sete Selos (16d) acaba na linha z 40, que corta entre 91° e 96°, e não em 98°. Por isso Ukhumar começa em 86°, sem fresta.
+- **Lado de Salmoura:** ao sul de z 186 a base é o chão de Salmoura (15).
+- **Chão perto da estrada:** no chão de Salmoura (z > 215, x < 1075), cada célula fica com a estrada que tem o centro dela (84 e 84e). Antes, as duas desenhavam e o calçamento da Boca aparecia em três faixas.
+- **Chão de longe:** a malha de longe de Ukhumar não desenha onde a de Salmoura já desenha.
+
+### A estrada (fase 1)
+
+São 3,2 km:
+
+1. Sai da rua de Ukhumar da vila e sobe em reta até a **Boca do Vento**, uma sela larga a 100 m.
+2. Desce para a **Terra das Pedras em Pé**: chão vermelho de trilha, quase sem capim, entre quatro mesas de pedra de topo chato.
+
+No caminho:
+
+- **dois abrigos:** o da Boca e o das Pedras;
+- **três sinos:** são da vila, porque a cidade não tem sino;
+- **o Primeiro Rosto:** uma laje talhada com as duas mãos do gesto;
+- **três zonas hostis:** a última é «Os Sem Rosto».
+
+Atrás da cidade, paredões que não deixam passar. O ar é seco: a névoa perto da mesa é fina, e as cabeças se veem de longe.
+
+### A cidade (fase 2)
+
+No meio da praça fica **o lago dos retratos**: quem tem o rosto talhado não se olha nele.
+
+Em volta há dois anéis com 44 casas. Cada casa é um rosto voltado para o lago:
+
+- a laje de cima é a testa;
+- as janelas são os olhos, pintados de cal;
+- a porta é a boca.
+
+**As quatro cabeças** das quinas têm 36 m. Olham para fora e têm braseiro no pé.
+
+**A quinta cabeça**, no fundo, é bloco bruto com um olho só e andaime. A entrada é pela boca.
+
+Duas casas abrem:
+
+- **a oficina da escultora;**
+- **a casa dos presentes:** primeiro o gesto, depois o presente, depois o preço.
+
+Não há sino: de tempos em tempos o vento assobia nas bocas. A colisão das casas usa caixas giradas, porque elas seguem o anel e não a rua.
+
+### A gente (fase 3)
+
+São oito:
+
+| Nome | Quem é |
+|---|---|
+| Ixa | a escultora, que governa |
+| Tumaq | guarda as cabeças |
+| Nayra | mói o pigmento |
+| Achu | cuida dos presentes |
+| Wila | a retratada, de venda nos olhos |
+| Sumi | fala com os rostos |
+| Kenu | o aprendiz |
+| Yaru | o menino que risca rostos no chão |
+
+Ao nascer do sol ficam em volta do lago, de costas para ele. Recolhem às 21h.
+
+### Dentro da quinta cabeça (fase 4)
+
+Uma sala oca que ninguém cavou. As paredes são rostos começados, de olhos fechados, e no chão está deitado o rosto sem dono. Há duas escolhas:
+
+- **Dar o seu rosto:** a cabeça fica pronta, você ganha três presentes e carma, e o lago não mostra mais você.
+- **Quebrar o rosto:** luta contra um chefe de 1050 de vida. Na metade da vida ele chama dois Sem Rosto. Se você sai ou morre, ele deita de novo.
+
+O resultado fica no save.
+
+### Câmbio
+
+O câmbio de Sete Selos, de Derradeira e de Ukhumar agora pega o sistema de moedas (89h) na hora do uso. Antes, as cidades carregavam antes do 89h, e o botão de trocar não aparecia.
+
+### Testes no app copiado
+
+- **Estrada e cidade:** carregam com 3.188 m de estrada, 44 casas e 8 moradores. A rampa máxima é 0,285, e o chão encontra a mesa sem degrau.
+- **Colisões:** a casa fechada segura o jogador a 5,05 m do centro (a meia profundidade dela é 4,5 m), e o lago também segura.
+- **Casa dos presentes:** o gesto libera a compra, que dá 1 presente por 25 cobres.
+- **O câmbio** aparece em Sete Selos e em Derradeira.
+- **Moradores:** às 9h30 os oito estão no posto; às 22h30 os oito estão recolhidos.
+- **Quinta cabeça:**
+  - entrar funciona;
+  - na luta, o chefe acorda e, na metade da vida, a sala chega a 3 inimigos;
+  - quando ele morre, sobra 0, e a saída funciona;
+  - dar o rosto também funciona, e o save registra.
+- **Console:** sem erros.
+- **FPS:** a medida comparou as cidades entre si, com o app atrás de outras janelas. Ukhumar mediu de 12,5 a 14,7, Sete Selos 12,5, Derradeira 11,8 e a vila 8,6. Falta medir com a janela na frente.
+
+Prévias: 73 (Boca do Vento), 74 (Terra das Pedras em Pé), 75 (praça e lago).

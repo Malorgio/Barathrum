@@ -106,9 +106,9 @@
   const luzD=new THREE.PointLight(0xffb060,0,14,1.6);raiz.add(luzD);
   const luzI=new THREE.PointLight(0xffc27a,0,40,1.4);{const[x,z]=mundo(IG.u+IG.hu-6,IG.v);luzI.position.set(x,H0+4,z);}raiz.add(luzI);
   /* ================= A CASA DE RECEBER ================= */
-  {const c=RECEBE,[x,z]=mundo(c.u,c.v),sis=V8.sis;D.receber=c;
+  {const c=RECEBE,[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */D.receber=c;
    addInteract('vila',x,z,3.4,'Pedir curativo',()=>{if(D.curou===(gameDay||1))return flashPrompt('Já curaram você hoje. Amanhã, se voltar.');D.curou=gameDay||1;player.hp=player.maxHp;showDialogue('A Casa de Receber','Lavam a ferida com água de chuva e amarram com pano limpo. Não perguntam de onde você vem, só se é a primeira vez. «Da segunda em diante, a gente anota.»');},{cond:()=>D.dentro===c});
-   if(sis){addInteract('vila',x,z,3.4,'Trocar cobre por almas',()=>flashPrompt(sis.trocarMoeda('alma',3,true)),{cond:()=>D.dentro===c});
+   {addInteract('vila',x,z,3.4,'Trocar cobre por almas',()=>flashPrompt(sis.trocarMoeda('alma',3,true)),{cond:()=>D.dentro===c});
      addInteract('vila',x,z,3.4,'Trocar as almas',()=>flashPrompt(sis.trocarMoeda('alma',player.moedas.alma||0,false)),{cond:()=>D.dentro===c&&(player.moedas.alma||0)>0});}}
   {const[x,z]=mundo(IG.u+IG.hu-5,IG.v);addInteract('vila',x,z,3.2,'Pedir a bênção',()=>{if(D.bencao===(gameDay||1))return flashPrompt('A bênção é uma por dia.');D.bencao=gameDay||1;showDialogue('O altar','Não tem padre. Quem abençoa é quem está de pé, e hoje é você que está. Alguém atrás põe a mão no seu ombro e diz o seu nome, certo, sem nunca ter ouvido.');V8.lembra&&V8.lembra('custodia','recebeu a bênção de pé',1);},{cond:()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>IG.u&&Math.abs(v-IG.v)<IG.hv;}});}
   {const[x,z]=mundo(ADRO.u,ADRO.v);addInteract('vila',x,z,3.4,'Ler o cruzeiro',()=>showDialogue('O cruzeiro','No pé da cruz: «Saímos juntos. Chegamos aqui. Daqui ninguém passou.» Embaixo, mais recente, a giz: «A porta fica aberta. Para todos.» E alguém sublinhou «todos» duas vezes.'));}

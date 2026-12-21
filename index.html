@@ -66083,6 +66083,200 @@ const V8={
   V8.derradeira={F,H0,UX,UZ,VX,VZ,mundo,local,ang,RM,ADRO,IG,TORRE,CASAS,RECEBE,SINEIRO,CEM,CX,CI,frente};
 }
 
+/* ---------- V8.16h — O SUDESTE: CHÃO E TRAÇADO DA ESTRADA DE UKHUMAR ----------
+   A rua de Ukhumar sai da vila para o sudeste e sobe reta até a Boca do Vento, uma sela
+   larga onde o vento assobia na pedra. Do outro lado começa a Terra das Pedras em Pé:
+   chão vermelho, seco, mesas de pedra e, no meio, a cidade dos rostos. Depois dela, só
+   paredões. A cunha vai de 86° (encosta no nordeste, 16d) a 160° (o chão de Salmoura, 15).
+   Mesmo molde de 16f: aqui as contas, em 84e o que se vê. */
+{
+  const {mix,ss,clamp,fbm}=V8,hyp=Math.hypot,R2D=180/Math.PI;
+  const _den=V8.dentes,_gl=groundH;
+  const rumo=(x,z)=>((Math.atan2(x,-z)*R2D)%360+360)%360;
+  const qR=r=>Math.pow(clamp((r-196)/854,0,1),1/1.35);
+  /* ---- caminhos: pontos a cada 2 m e uma grade para achar o mais perto ---- */
+  const caminho=(pts,GS=16)=>{const N=pts.length-1,PX=new Float32Array(N+1),PZ=new Float32Array(N+1);pts.forEach((p,i)=>{PX[i]=p[0];PZ[i]=p[1];});
+    let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(let i=0;i<=N;i++){x0=Math.min(x0,PX[i]);x1=Math.max(x1,PX[i]);z0=Math.min(z0,PZ[i]);z1=Math.max(z1,PZ[i]);}
+    x0-=700;z0-=700;x1+=700;z1+=700;const GW=Math.ceil((x1-x0)/GS),GH=Math.ceil((z1-z0)/GS),G=new Uint16Array(GW*GH);
+    for(let j=0;j<GH;j++)for(let i=0;i<GW;i++){const x=x0+(i+.5)*GS,z=z0+(j+.5)*GS;let b=1e12,k=0;for(let n=0;n<=N;n+=5){const d=(PX[n]-x)**2+(PZ[n]-z)**2;if(d<b){b=d;k=n;}}G[j*GW+i]=k;}
+    const out=[0,0,0];
+    /* devolve [distância, índice fracionário, lado (+ à direita de quem anda)] */
+    const perto=(x,z)=>{const i=clamp(Math.floor((x-x0)/GS),0,GW-1),j=clamp(Math.floor((z-z0)/GS),0,GH-1),k=G[j*GW+i];let b=1e12,m=k;
+      for(let n=Math.max(0,k-14),e=Math.min(N,k+14);n<=e;n++){const d=(PX[n]-x)**2+(PZ[n]-z)**2;if(d<b){b=d;m=n;}}
+      const a=Math.max(0,m-1),c=Math.min(N,m+1),ux=PX[c]-PX[a],uz=PZ[c]-PZ[a],l=ux*ux+uz*uz||1,t=clamp(((x-PX[a])*ux+(z-PZ[a])*uz)/l,0,1),qx=PX[a]+ux*t,qz=PZ[a]+uz*t;
+      out[0]=hyp(qx-x,qz-z);out[1]=a+(c-a)*t;out[2]=Math.sign((x-qx)*uz-(z-qz)*ux)||1;return out;};
+    return{N,PX,PZ,perto,box:[x0,z0,x1,z1]};};
+  const spline=(P,passo=2)=>{const C=new T3.CatmullRomCurve3(P.map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=Math.max(200,P.length*60);C.updateArcLengths();
+    const L=C.getLength(),n=Math.max(2,Math.round(L/passo)),o=[];for(let i=0;i<=n;i++){const p=C.getPointAt(i/n);o.push([p.x,p.z]);}return o;};
+  /* ---- a subida da Boca: eixo da rampa, de A (pé) a K (sela) ---- */
+  const A={x:208,z:120},K={x:594,z:371};
+  const AX=K.x-A.x,AZ=K.z-A.z,AL=hyp(AX,AZ),ex=AX/AL,ez=AZ/AL,nx=-ez,nz=ex;
+  const eixo=(x,z)=>{const dx=x-A.x,dz=z-A.z;return[dx*ex+dz*ez,dx*nx+dz*nz];};
+  const doEixo=(t,l)=>[A.x+ex*t+nx*l,A.z+ez*t+nz*l];
+  const LE=14,LO=-14,RV=0;/* lances vão de LO (lado do Covil) a LE (lado do Ferreiro); curva de raio RV */
+  const TL=AL,zig=[];/* a Boca: reta, com uma curva mansa de 14 m para cada lado */
+  {const n=Math.round(AL/2);for(let k=0;k<=n;k++){const t=k/n*AL;if(t<8)continue;/* a chegada já passou do pé: sem voltar */zig.push(doEixo(t,14*Math.sin(t/AL*Math.PI*2)));}}
+  /* ---- a Terra das Pedras em Pé: da Boca a Ukhumar ---- */
+  const F={x:2560,z:1980};/* o lago dos retratos, no meio da praça */
+  const UX=0.7739,UZ=0.6333;/* rumo do vale, de quem chega: sudeste */
+  const VALE=spline([[555, 339],[594, 371],[861, 550],[1110, 845],[1477, 1029],[1736, 1344],[2090, 1543],[2323, 1812],[F.x,F.z],[F.x+UX*200,F.z+UZ*200],[F.x+UX*520,F.z+UZ*520]],4);
+  const V=caminho(VALE,16);
+  const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
+  const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
+  /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
+  const chegada=spline([[80,40],[98,52],[124,70],[152,88],[180,104],[A.x,A.z],doEixo(6,0)],2);
+  while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
+  const descida=spline([K,[718, 457],[920, 604],[1078, 806],[1284, 949],[1512, 1065],[1681, 1253],[1853, 1438],[2083, 1551],[2253, 1739],[2447, 1896],[F.x,F.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2);
+  const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
+  /* reamostra a 2 m: o zigue-zague tem pontos irregulares nas curvas */
+  const pts=[TODOS[0]];{let acc=0;for(let i=1;i<TODOS.length;i++){const a=TODOS[i-1],b=TODOS[i],l=hyp(b[0]-a[0],b[1]-a[1]);let s=2-acc;while(s<=l){const u=s/l;pts.push([a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]);s+=2;}acc=l-(s-2);}}
+  const E=caminho(pts,16),N=E.N,PX=E.PX,PZ=E.PZ,LEN=N*2;
+  /* índices onde cada parte começa: pé da rampa e sela */
+  let iA=0,iK=0;{let bA=1e9,bK=1e9;for(let i=0;i<=N;i++){const a=hyp(PX[i]-A.x,PZ[i]-A.z),k=hyp(PX[i]-K.x,PZ[i]-K.z);if(a<bA){bA=a;iA=i;}if(k<bK){bK=k;iK=i;}}}
+  /* ---- a forma da terra ---- */
+  const HK=100;/* altura da estrada na Boca: a crista passa de 120 ali */
+  /* fundo do vale: desce da Boca para a terra vermelha; a cidade fica numa mesa baixa */
+  const fundo=t=>{t=Math.min(t,tF);return mix(HK-2,46,ss(0,800,t))-8*ss(900,tF*.9,t)+12*ss(tF-260,tF,t);};
+  /* largura do fundo e altura das paredes do vale, por trecho */
+  const meia=t=>mix(30,230,ss(60,900,t))+60*ss(1500,tF,t);
+  /* as mesas de pedra vermelha em volta da planície */
+  const MAC=[[3250,2350,230,560,400,Math.PI*.25,.6],[1700,2050,160,420,330,Math.PI*.9,.55],[2350,1150,190,470,360,-Math.PI*.6,.6],[1300,1000,150,380,300,-Math.PI*.7,.6]];/* expoente baixo: topo chato, paredão */
+  const macico=(x,z)=>{let s=0,mx=0;for(const m of MAC){const dx=x-m[0],dz=z-m[1],d=hyp(dx,dz);if(d>m[3])continue;const c=d>1e-3?(dx*Math.cos(m[5])+dz*Math.sin(m[5]))/d:0,R=m[4]+(m[3]-m[4])*(1-c)*.5,u=1-d/R;if(u<=0)continue;const h=m[2]*Math.pow(u,m[6]);s+=Math.exp(h/30);mx=Math.max(mx,h);}
+    if(mx<=0)return 0;const rv=1-Math.abs(fbm(x*.0062+11,z*.0062+4,4)*2-1);return Math.max(0,30*Math.log(s))*(.82+.3*rv);};
+  const vale=(x,z)=>{const o=V.perto(x,z),la=o[0],t=o[1]*4,f=fundo(t),w=meia(t);
+    const sobe=ss(w*.55,w+260,la),rid=1-Math.abs(fbm(x*.0045+5,z*.0045+2,5)*2-1),big=fbm(x*.0019+1,z*.0019+9,3);
+    let h=f+.03*la+Math.pow(sobe,1.35)*(90+120*big)*(.7+.5*rid)*mix(1,.6,ss(800,tF,t))+(fbm(x*.03,z*.03,3)-.5)*3*ss(10,60,la);
+    /* a parede não é lisa: espigões, estrato em degrau e cascalho no pé */
+    const cr=1-Math.abs(fbm(x*.011+3,z*.011+8,4)*2-1),pa=ss(.04,.35,sobe),es=h/8.5+fbm(x*.006+1,z*.006+6,3)*1.6,fr=es-Math.floor(es);
+    h+=pa*((cr-.5)*44+(ss(.55,.8,fr)-.5)*5.5*ss(.3,.7,sobe))+(1-pa)*(fbm(x*.08+2,z*.08+5,2)-.5)*1.4*ss(8,40,la);
+    /* depois da cidade, os paredões */
+    h+=Math.pow(ss(tF+160,tF+560,t),1.3)*170;
+    return{h:Math.max(h,f+macico(x,z)*ss(w*.35,w+120,la)),t,la,w};};
+  /* ---- setor que o sudeste comanda: a cunha entre o nordeste e Salmoura ---- */
+  const setor=b=>ss(86,96,b)*ss(160,148,b);/* o nordeste (16d) acaba na linha z 40, que corta entre 91° e 96°: começa antes, sem fresta */
+  const crista=V8.crista,rK=hyp(K.x,K.z);
+  /* altura final que o anel desenha e o pé pisa, fora da vila (r>=196) */
+  const alturaU=(x,z,cru)=>{const r=hyp(x,z),b=rumo(x,z),D=_den(x,z),q=qR(r),sz=ss(186,214,z);let h=mix(D.h+6*(1-q),_gl(x,z),sz);/* ao sul de z 186 a base é o chão de Salmoura (15) */
+    const ws=setor(b);if(ws<=0&&r<1050)return h;
+    /* longe, fora do setor: o planalto de trás da crista vira serra */
+    if(r>1050&&sz<1){const rid=1-Math.abs(fbm(x*.0038+7,z*.0038+1,5)*2-1);h+=(rid-.45)*90*ss(1050,1500,r)*(1-sz);}
+    if(ws>0){const C=crista(b),di=C.r-r,V_=vale(x,z),wv=Math.max(ss(-10,-190,di),ss(rK-70,rK+50,r))*ws;h=mix(h,V_.h,wv);}
+    /* a rampa do Colo, escavada no flanco */
+    const [t,l]=eixo(x,z);if(t>-80&&t<AL+90&&l>LO-RV-260&&l<LE+RV+260){const hr=rampa(t);/* a Boca é uma sela larga: o anel da serra é grosso demais para garganta estreita */
+      const w=Math.pow(ss(LO-RV-240,LO-RV-20,l)*ss(LE+RV+240,LE+RV+20,l),.7)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,hr,w);}
+    if(V8.cidadeU&&!cru)h=V8.cidadeU(x,z,h);/* Ukhumar: a mesa dos rostos (16i) */
+    return h;};
+  let hA=12;const rampa=t=>mix(hA,HK,clamp(t/AL,0,1))+(t>AL?-(t-AL)*.06:0)+(fbm(t*.04,3.3,2)-.5)*1.2;
+  hA=_gl(A.x,A.z);
+  /* ---- altura da estrada ---- */
+  const PH=new Float32Array(N+1);
+  {const R=new Float32Array(N+1);for(let i=0;i<=N;i++){const x=PX[i],z=PZ[i];
+      if(i<=iA)R[i]=mix(_gl(x,z),hA,ss(iA-40,iA,i));else if(i<=iK){const [t]=eixo(x,z);R[i]=rampa(t);}else{const o=V.perto(x,z);R[i]=mix(HK,Math.min(HK,fundo(o[1]*4)),ss(0,60,i-iK));}}
+    for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}}
+  const piso=s=>{const i=clamp(Math.floor(s),0,N-1);return mix(PH[i],PH[i+1],s-i);};
+  /* o chão que se pisa: alturaU, e perto da estrada o leito dela */
+  const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaU(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
+  /* onde o sudeste vale: na cunha; dentro do anel só perto da estrada */
+  const noU=(x,z)=>{if(x<40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(b<86||b>=160)return 0;return 1;};
+  groundH=function(x,z){if(!noU(x,z))return _gl(x,z);const r=hyp(x,z);
+    if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
+      const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
+    if(setor(rumo(x,z))<=0&&r<1050)return _gl(x,z);
+    return fora(x,z);};
+  /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, o passo e o vale */
+  V8.dentes=function(x,z){const D=_den(x,z),r=hyp(x,z),b=rumo(x,z);if(setor(b)<=0||r<120)return D;const q=qR(r);
+    const o=E.perto(x,z);let h=alturaU(x,z);if(o[0]<15)h=mix(piso(o[1])-.1,h,ss(2.4,15,o[0]));if(o[0]<26)D.mata=(D.mata||0)*ss(9,26,o[0]);D.h=Math.max(0,h-6*(1-q)-(Math.abs(x)<218&&Math.abs(z)<218?2.2:0));/* dentro do quadrado o chão de base manda: o anel fica por baixo */
+    const V_=vale(x,z);if(V_.la<V_.w+140&&r>crista(b).r){D.verde=Math.max(D.verde||0,ss(V_.w+60,V_.w*.6,V_.la)*.8);D.mata=Math.max(D.mata||0,ss(V_.w*.5,V_.w+40,V_.la)*ss(V_.w+260,V_.w+90,V_.la)*.9);D.neve*=ss(150,230,h);}
+    return D;};
+  const lado=(m,off)=>{const i=clamp(Math.round(m/2),0,N-1),dx=PX[i+1]-PX[i],dz=PZ[i+1]-PZ[i],l=hyp(dx,dz)||1;return{x:PX[i]-dz/l*off,z:PZ[i]+dx/l*off,yaw:Math.atan2(dx,dz),m};};
+  V8.sudeste={UX,UZ,tF,em:E.perto,N,PX,PZ,PH,LEN,iA,iK,A,K,F,piso,altura:alturaU,vale,fundo,meia,eixo,doEixo,AL,noU,lado,setor,rumo,d:(x,z)=>E.perto(x,z)[0],valeEm:V.perto};
+  V8.ladoU=lado;
+  /* ---- o que segura o passo: encosta e nada mais, perto da estrada e no vale ---- */
+  const solidos=V8.solidosU=new Map(),LIMQ=WORLD/2;
+  const _col=collide;collide=function(pos,r,zone='vila'){
+    if(zone!=='vila'||!noU(pos.x,pos.z))return _col(pos,r,zone);
+    const d0=hyp(pos.x,pos.z),D=E.perto(pos.x,pos.z)[0],dentro=Math.abs(pos.x)<LIMQ&&Math.abs(pos.z)<LIMQ;
+    if(dentro&&D>34&&d0<230)return _col(pos,r,zone);
+    if(d0<230)for(const o of obstacles){const dx=pos.x-o.x,dz=pos.z-o.z,d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
+    for(const L of solidos.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z;if(dx>4||dx<-4||dz>4||dz<-4)continue;const d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
+    for(const L of V8.solidosLonge.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z;if(dx>4||dx<-4||dz>4||dz<-4)continue;const d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}/* as árvores das células de Salmoura */
+    if(V8.ukhumarBate)V8.ukhumarBate(pos,r);
+    if(D>9&&!(V8.ukhumarPlano&&V8.ukhumarPlano(pos.x,pos.z))){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
+      if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
+    /* além de Ukhumar, os paredões: não se passa */
+    {const du=(pos.x-F.x)*UX+(pos.z-F.z)*UZ;if(du>380){pos.x-=UX*(du-380);pos.z-=UZ*(du-380);}}};
+  /* o aperto da névoa: na estrada para de crescer, como ao sul */
+  const _dv=V8.distVila;V8.distVila=(x,z)=>{if(!noU(x,z))return _dv(x,z);const d=hyp(x,z),e=E.perto(x,z)[0];if(d<185&&e>30)return _dv(x,z);
+    const a=ss(150,215,d);const L=V8.abrigosU&&V8.abrigosU.some(q=>hyp(q.x-x,q.z-z)<16),urb=V8.emUkhumar&&V8.emUkhumar(x,z);
+    return mix(_dv(x,z),urb?40:L?50:104+34*ss(14,90,e)+(dayCycle.isNight?16*ss(5,30,e):0),a);};
+}
+/* abrigos e sinos da estrada de Ukhumar; 79 acende os fogos dos abrigos */
+{const N=V8.sudeste,lado=N.lado,mK=N.iK*2;
+ V8.abrigosU=[['O Abrigo da Boca',mK+40,-11],['O Abrigo das Pedras',Math.round(N.LEN*.66),11]].map(([n,m,o])=>({n,o,...lado(m,o)}));
+ V8.sinosU=[N.iA*2+300,mK+700,N.LEN-600].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));
+ V8.marcoRosto=lado(mK,6.2);
+ V8.fogosLonge.push(...V8.abrigosU.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]));}
+
+/* ---------- V8.27a — UKHUMAR: A PLANTA ----------
+   O povo que chegou antes da névoa, seguindo as pedras. A cidade fica numa mesa baixa de
+   pedra vermelha. No meio, o lago dos retratos, onde quem tem rosto talhado não pode se
+   olhar. Em volta, dois anéis de casas, e cada casa é um rosto de alguém que foi, de frente
+   para o lago. Nas quatro quinas da mesa, quatro cabeças maiores que torres olham para fora.
+   No fundo, a quinta, inacabada. Não há sino: há vento na boca das pedras.
+   u segue a estrada (de quem chega para dentro), v vai à esquerda. A obra está em 88p. */
+{
+  const {ss,mix}=V8,U_=V8.sudeste,hyp=Math.hypot,F=U_.F,UX=U_.UX,UZ=U_.UZ,VX=-UZ,VZ=UX,R=V8.rnd(6113),r_=(a,b)=>a+(b-a)*R();
+  const mundo=(u,v)=>[F.x+UX*u+VX*v,F.z+UZ*u+VZ*v],local=(x,z)=>{const dx=x-F.x,dz=z-F.z;return[dx*UX+dz*UZ,dx*VX+dz*VZ];};
+  const ang=(du,dv)=>Math.atan2(UX*du+VX*dv,UZ*du+VZ*dv);
+  const H0=Math.round(U_.PH[U_.N]*10)/10;
+  const RM=112,LAGO={r:9},PRACA=34;
+  /* ruas: quatro, em cruz; a da Chegada vem de −u */
+  const RUAS=[Math.PI,Math.PI/2,-Math.PI/2,0],LR=4.2;
+  const naRua=(a,rr,m=0)=>RUAS.some(q=>{let d=Math.abs(Math.atan2(Math.sin(a-q),Math.cos(a-q)));return d*rr<LR+m;});
+  /* ---- casas-rosto: centro (u,v), frente para o lago, w ao longo do anel, d para fora ---- */
+  const CASAS=[];
+  const anel=(r0,w0,d,h0,pre)=>{const n=Math.floor(2*Math.PI*r0/(w0+1.6));for(let k=0;k<n;k++){const a=(k+.5)/n*2*Math.PI;if(naRua(a,r0,w0/2+.6))continue;
+      const w=w0*r_(.85,1),h=h0*r_(.85,1.15),u=Math.cos(a)*(r0+d/2),v=Math.sin(a)*(r0+d/2);CASAS.push({id:pre+k,u,v,a,w,d,h,du:-Math.cos(a),dv:-Math.sin(a),aberta:0});}};
+  anel(PRACA+8,9,9,7,'r1_');anel(PRACA+30,9.5,10,6.5,'r2_');
+  /* duas abrem: a oficina da escultora, de frente para a Chegada, e a casa dos presentes */
+  const perto=a=>CASAS.filter(c=>c.id.startsWith('r1_')).sort((p,q)=>Math.abs(Math.atan2(Math.sin(p.a-a),Math.cos(p.a-a)))-Math.abs(Math.atan2(Math.sin(q.a-a),Math.cos(q.a-a))))[0];
+  const OFICINA=perto(.35);OFICINA.id='oficina';OFICINA.aberta=1;OFICINA.tipo='oficina';OFICINA.h=8;
+  const PRESENTES=perto(Math.PI-.35);PRESENTES.id='presentes';PRESENTES.aberta=1;PRESENTES.tipo='presentes';
+  /* ---- as quatro cabeças, olhando para fora, e a quinta, inacabada, no fundo ---- */
+  const CABECAS=[1,3,5,7].map((k,i)=>{const a=k*Math.PI/4,r=RM-14;return{i,u:Math.cos(a)*r,v:Math.sin(a)*r,a,l:12,h:36};});
+  const QUINTA={u:RM-10,v:0,a:0,l:16,h:30,boca:{u:RM-18.5,v:0}};
+  /* ---- a estrada acaba na beira da mesa ---- */
+  let fim=U_.N;for(let i=U_.N;i>0;i--){const[u,v]=local(U_.PX[i],U_.PZ[i]);if(hyp(u,v)>RM+2){fim=i;break;}}U_.fim=fim+1;
+  for(let i=0;i<=U_.N;i++){const[u,v]=local(U_.PX[i],U_.PZ[i]),e=hyp(u,v)-RM;if(e<60)U_.PH[i]=mix(H0,U_.PH[i],ss(0,60,e));}
+  V8.cidadeU=(x,z,h)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>200*200)return h;const[u,v]=local(x,z),e=hyp(u,v)-RM;return e<=0?H0:mix(H0,h,ss(0,60,e));};
+  V8.ukhumarVis=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz<(RM+1)*(RM+1)?-.2:0;};
+  V8.emUkhumar=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz<150*150;};
+  V8.ukhumarLivre=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz>(RM+12)*(RM+12);};
+  V8.ukhumarPlano=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz<(RM+16)*(RM+16);};
+  {const _nl=V8.nevoaLonge;V8.nevoaLonge=(x,z)=>(_nl?_nl(x,z):1)*(1-.88*ss(560,260,hyp(x-F.x,z-F.z)));/* o ar seco: as cabeças se veem de longe */}
+  /* ---- o que segura o passo: caixas giradas (centro, frente, meias medidas) e círculos ---- */
+  const OB=[],CI=[];
+  /* caixa no referencial da casa: lx ao longo do anel, lz para a frente (o lago) */
+  const ob=(cu,cv,du,dv,lx,lz,hx,hz)=>{const tx=dv,tv=-du;OB.push({u:cu+tx*lx+du*lz,v:cv+tv*lx+dv*lz,du,dv,hx,hz});};
+  for(const c of CASAS){const hx=c.w/2,hz=c.d/2;
+    if(!c.aberta)ob(c.u,c.v,c.du,c.dv,0,0,hx,hz);
+    else{const e=.3,pg=.8;ob(c.u,c.v,c.du,c.dv,0,-hz+e/2,hx,e/2);ob(c.u,c.v,c.du,c.dv,-hx+e/2,0,e/2,hz);ob(c.u,c.v,c.du,c.dv,hx-e/2,0,e/2,hz);
+      ob(c.u,c.v,c.du,c.dv,-(hx+pg)/2,hz-e/2,(hx-pg)/2,e/2);ob(c.u,c.v,c.du,c.dv,(hx+pg)/2,hz-e/2,(hx-pg)/2,e/2);c.ih=[hx-e,hz-e];}}
+  for(const k of CABECAS)CI.push([k.u,k.v,k.l*.62]);
+  ob(QUINTA.u,QUINTA.v,-1,0,0,0,QUINTA.l/2,QUINTA.l/2);
+  CI.push([0,0,LAGO.r+.4]);
+  V8.ukhumarBate=(pos,r)=>{const dx=pos.x-F.x,dz=pos.z-F.z;if(dx*dx+dz*dz>(RM+20)*(RM+20))return;let[u,v]=local(pos.x,pos.z),mex=false;
+    for(const b of OB){const pu=u-b.u,pv=v-b.v;if(pu*pu+pv*pv>(Math.max(b.hx,b.hz)+r+1)**2)continue;const tx=b.dv,tv=-b.du,lx=pu*tx+pv*tv,lz=pu*b.du+pv*b.dv,ox=b.hx+r-Math.abs(lx),oz=b.hz+r-Math.abs(lz);
+      if(ox<=0||oz<=0)continue;let nx=lx,nz=lz;if(ox<oz)nx=Math.sign(lx||1)*(b.hx+r);else nz=Math.sign(lz||1)*(b.hz+r);u=b.u+tx*nx+b.du*nz;v=b.v+tv*nx+b.dv*nz;mex=true;}
+    for(const o of CI){const du=u-o[0],dv=v-o[1],d=hyp(du,dv),m=o[2]+r;if(d<m&&d>1e-3){u=o[0]+du/d*m;v=o[1]+dv/d*m;mex=true;}}
+    if(mex){const[x,z]=mundo(u,v);pos.x=x;pos.z=z;}};
+  /* fogos que se veem de longe: braseiros nas bocas das cabeças e na beira do lago */
+  {const p=(u,v,dy,h,l,a)=>{const[x,z]=mundo(u,v);V8.fogosLonge.push([x,H0+dy,z,h,l,a]);};
+   for(const k of CABECAS)p(k.u+Math.cos(k.a)*(k.l*.62+.8),k.v+Math.sin(k.a)*(k.l*.62+.8),1.6,.5,16,14);
+   for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4;p(Math.cos(a)*(LAGO.r+3),Math.sin(a)*(LAGO.r+3),1.2,.35,12,10);}}
+  V8.ukhumar={F,H0,UX,UZ,VX,VZ,mundo,local,ang,RM,LAGO,PRACA,RUAS,LR,CASAS,OFICINA,PRESENTES,CABECAS,QUINTA,OB,CI};
+}
+
 /* ---------- V8.2 — TERRITÓRIO ---------- */
 /* construtor de malha compartilhado pelos módulos V8 */
 class V8Geo{
@@ -66142,7 +66336,7 @@ class V8Geo{
   /* a estrada da lagoa até o portão sul, como linha única: distância e avanço (0 píer, 1 portão) */
   {const L=new T3.CatmullRomCurve3([[-60,113],[-61,106],[-56,98],[-47,92],[-42,85],[-38,78],[-30,75],[-18,73.5],[-7,71],[1,67.5],[3.4,61]].map(p=>new T3.Vector3(p[0],0,p[1]))).getSpacedPoints(130);
    V8.estrada={pts:L,em(x,z){let b=1e9,k=0;for(let i=0;i<L.length;i++){const d=(L[i].x-x)**2+(L[i].z-z)**2;if(d<b){b=d;k=i;}}return[Math.sqrt(b),k/130,L[k],L[Math.min(130,k+1)]];}};}
-  const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&!(V8.noroeste&&V8.noroeste.noNO(x,z)&&Math.hypot(x,z)>70&&V8.noroeste.d(x,z)<m+1.4)&&!(V8.nordeste&&V8.nordeste.noNE(x,z)&&Math.hypot(x,z)>70&&V8.nordeste.d(x,z)<m+1.4)&&!(V8.oeste&&V8.oeste.noW(x,z)&&Math.hypot(x,z)>70&&V8.oeste.d(x,z)<m+1.4)&&(!(x>-112&&x<8&&z>44&&z<190)||(lagoaRaio(x,z)>LAGOA.r+2.5&&V8.estrada.em(x,z)[0]>m));
+  const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&!(V8.noroeste&&V8.noroeste.noNO(x,z)&&Math.hypot(x,z)>70&&V8.noroeste.d(x,z)<m+1.4)&&!(V8.nordeste&&V8.nordeste.noNE(x,z)&&Math.hypot(x,z)>70&&V8.nordeste.d(x,z)<m+1.4)&&!(V8.oeste&&V8.oeste.noW(x,z)&&Math.hypot(x,z)>70&&V8.oeste.d(x,z)<m+1.4)&&!(V8.sudeste&&V8.sudeste.noU(x,z)&&Math.hypot(x,z)>70&&V8.sudeste.d(x,z)<m+1.4)&&(!(x>-112&&x<8&&z>44&&z<190)||(lagoaRaio(x,z)>LAGOA.r+2.5&&V8.estrada.em(x,z)[0]>m));
   const stroke=(g,r,mul,al)=>{const {w,pts}=curve(r);g.globalAlpha=al;
     for(let i=1;i<pts.length;i++){const wob=0.72+V8.fbm(pts[i].x*0.21,pts[i].z*0.21,3)*0.62;
       g.lineWidth=w*mul*wob*K;g.beginPath();g.moveTo(X(pts[i-1].x),X(pts[i-1].z));g.lineTo(X(pts[i].x),X(pts[i].z));g.stroke();}
@@ -69048,7 +69242,7 @@ const V8dom=[];
     if(v.p==='nico'){if(h>=22.5||h<4){const i=Math.floor(h*60/26)%ALVOS.length;return{x:ALVOS[i][0],z:ALVOS[i][1],mode:'espreita'};}return s;}
     if(v.p==='quim'&&(h>=21||h<.6)){const i=Math.floor(h*60/16)%3;return{x:[23.5,15,6][i],z:[15,11,12][i],mode:'bebado'};}
     if(v.p==='elias'&&(h>=23.2||h<.6))return s;if(v.p==='otavio'&&weather.cur.storm<.5)return s;if(v.p==='bento'&&h>=4&&h<5.2)return s;
-    const fecha=trancada()&&!((v.fer||v.sel||v.der)&&s.mode==='trabalho')||weather.cur.storm>.5||nevoaFecha()&&(h>=17.5||h<6.5);
+    const fecha=trancada()&&!((v.fer||v.sel||v.der||v.ukh)&&s.mode==='trabalho')||weather.cur.storm>.5||nevoaFecha()&&(h>=17.5||h<6.5);
     if(fecha&&s.mode!=='recolhido'){const z=p&&p.z&&p.z[p.z.length-1];s=z&&z[3]==='recolhido'?{x:z[1],z:z[2],mode:'recolhido'}:{x:v.home.x,z:v.home.z,mode:'recolhido'};}
     if(s.mode==='recolhido'){const a=ABRIGO[v.p],q=a?null:portaDe(s.x,s.z);if(q)s={x:q.x,z:q.z,mode:'recolhido',porta:q};}
     return s;};
@@ -69070,7 +69264,7 @@ const V8dom=[];
   let vez=0,horaA=null,salto=0;const ST=V8.rotinaSt={rotas:0,presos:0,saltos:0,falhas:0};
   const entra=(v,s)=>{if(v.dentro)return;v.dentro=true;v.porta=s.porta||null;if(v.porta){v.porta.c.gente.push(v);if(hyp(player.pos.x-v.pos.x,player.pos.z-v.pos.z)<26)V8.som('tabua',v.pos.x,v.pos.z,{v:.4,rate:.7,ref:4,legenda:trancada()?'uma tranca corre':null});}};
   const sai=v=>{if(!v.dentro)return;v.dentro=false;if(v.porta){const L=v.porta.c.gente,i=L.indexOf(v);if(i>=0)L.splice(i,1);v.pos.x=v.porta.x;v.pos.z=v.porta.z;v.porta=null;}v.pos.y=0;v.rt=null;};
-  V8.guia=function(v,dt,dist){const m=v.mv||(v.mv={t:R()*.4,esp:0,lado:R()<.5?1:-1,foco:0,focoT:0}),px=v.pos.x,pz=v.pos.z;if(!pronto)mapeia();if(v.sal&&V8.geloSal&&V8.geloSal(v,dist))return 0;if(v.sel&&V8.geloSel&&V8.geloSel(v,dist))return 0;if(v.der&&V8.geloDer&&V8.geloDer(v,dist))return 0;if(v.fer&&V8.geloFer&&V8.geloFer(v,dist))return 0;
+  V8.guia=function(v,dt,dist){const m=v.mv||(v.mv={t:R()*.4,esp:0,lado:R()<.5?1:-1,foco:0,focoT:0}),px=v.pos.x,pz=v.pos.z;if(!pronto)mapeia();if(v.sal&&V8.geloSal&&V8.geloSal(v,dist))return 0;if(v.sel&&V8.geloSel&&V8.geloSel(v,dist))return 0;if(v.der&&V8.geloDer&&V8.geloDer(v,dist))return 0;if(v.ukh&&V8.geloUkh&&V8.geloUkh(v,dist))return 0;if(v.fer&&V8.geloFer&&V8.geloFer(v,dist))return 0;
     m.t-=dt;if(m.t<=0||!v.sc&&!v.livreK){m.t=dist<30?.35+R()*.15:1+R()*.4;const s=chega(villagerSchedule(v));v.livreK=!s&&v.isKid;if(v.isKid){v.guiado=!!s;if(!s){sai(v);v.sc=null;v.schedMode='brinca';return 0;}}
       if(s){if(v.dentro&&s.mode!=='recolhido')sai(v);const n=v.sc;if(!n||hyp(n.x-s.x,n.z-s.z)>.6||n.mode!==s.mode){v.rt=null;m.esp=n&&dist<50?R()*5:0;m.ch=0;m.fal=0;}v.sc=s;v.schedMode=s.mode;}else{v.sc={x:v.home.x,z:v.home.z,mode:'posto'};v.schedMode='posto';}
       if(salto>0&&!v.dentro){v.pos.x=v.sc.x+(R()-.5);v.pos.z=v.sc.z+(R()-.5);collide(v.pos,.36,'vila');v.rt=null;m.esp=0;}}
@@ -69085,7 +69279,7 @@ const V8dom=[];
       if(!m.ch){m.ch=1;m.foco=v.yaw;m.focoT=0;}v.rt=null;v.parado=true;m.prT=0;descansa(v,m,dt,s);return 0;}
     m.ch=0;v.parado=false;v.olhaC=(v.olhaC??0)-dt;if(v.olhaT>0)v.olhaT-=dt;else if(dist<7)V8.repara(v,0);
     if(m.esp>0){m.esp-=dt;return 0;}
-    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:v.fer?V8.rotaFer:v.sel?V8.rotaSel:v.der?V8.rotaDer:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;if(ST.log)ST.log.push(['falha',v.p||'kid',+px.toFixed(1),+pz.toFixed(1),+tx.toFixed(1),+tz.toFixed(1)]);m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
+    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:v.fer?V8.rotaFer:v.sel?V8.rotaSel:v.der?V8.rotaDer:v.ukh?V8.rotaUkh:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;if(ST.log)ST.log.push(['falha',v.p||'kid',+px.toFixed(1),+pz.toFixed(1),+tx.toFixed(1),+tz.toFixed(1)]);m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
     /* dá passagem: quem vem de frente desvia para a direita */
     let w=v.rt[m.i];while(w&&hyp(w[0]-px,w[1]-pz)<.55&&m.i<v.rt.length-1)w=v.rt[++m.i];if(!w){v.rt=null;return 0;}let a=Math.atan2(w[0]-px,w[1]-pz);if(m.i===v.rt.length-1&&hyp(w[0]-px,w[1]-pz)<.6)a=Math.atan2(tx-px,tz-pz);
     if((m.vT=(m.vT||0)-dt)<0){m.vT=.18;m.des=0;for(const q of villagers){if(q===v||q.dead||q.dentro)continue;const ex=q.pos.x-px,ez=q.pos.z-pz;if(ex*ex+ez*ez<1.5&&Math.abs(dif(Math.atan2(ex,ez),a))<.9){m.des=q.parado?.95*m.lado:.8;break;}}if(dist<1.3&&Math.abs(dif(Math.atan2(player.pos.x-px,player.pos.z-pz),a))<.9)m.des=.95*m.lado;}
@@ -69887,7 +70081,7 @@ const V8dom=[];
       V8.solidosLonge.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   const LX0=-12,LX1=11,LZ1=26;
   function plano(){fila=[];ger=null;const q=[];
-    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;if(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL))continue;/* esta é da estrada de Ukhumar (84e) */const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
   const jan=V8.janela.value;
@@ -70397,6 +70591,147 @@ const V8dom=[];
   V8.tiradosW=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noW(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosW++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=NO.noW(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);}}
+    const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:perto?3:1.6);tCapim();};
+}
+
+/* ---------- V8.84e — A ESTRADA DE UKHUMAR ----------
+   O mesmo molde das outras (84b, 84c, 84d): células de 107,5 m em volta de quem anda,
+   malha de longe, fita, marcos, sinos, os dois abrigos e o Primeiro Rosto na Boca. A conta
+   da terra está em 16h. Onde o chão já é de Salmoura (z > 215, x < 1075), cada célula fica
+   com a estrada que tem o centro dela; a malha de longe de lá desenha o resto. */
+{
+  const {mix,ss,clamp,fbm,hash2,rnd}=V8,NO=V8.sudeste,CL=107.5,X0=-215,Z0=-215,em=NO.em,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z);
+  const F=NO.F;
+  /* a Terra das Pedras em Pé: sem fuligem e sem mata; o chão é vermelho */
+  const fuligem=()=>0,pasto=()=>.97;
+  const R_={t:0,c:0,g:0};
+  function pele(x,z,h){const d=em(x,z)[0],fu=fuligem(x,z);
+    const des=ss(1000,1700,hyp(x,z));/* a terra vermelha: chão de trilha e quase nada de capim */
+    R_.t=Math.max(ss(3.6,1.9,d)*.95,des*(.7+.25*V8.noise(x*.04,z*.04)));R_.c=0;R_.g=(1-des*.92)*clamp((.22+.78*ss(.28,.56,V8.noise(x*.055+9,z*.055)*.62+V8.noise(x*.19,z*.19+4)*.38))*(1-fu*.75),0,1)*ss(2.5,4.8,d)*ss(170,120,h);return R_;}
+  const pedraK=sl=>clamp(sl*3.4-.12,0,1);
+  /* uma célula fica de fora quando cai inteira dentro do quadrado da vila ou longe do noroeste */
+  const conta=(a,b)=>{const x0=X0+a*CL,z0=Z0+b*CL,x1=x0+CL,z1=z0+CL;if(x0>=-215&&x1<=215&&z0>=-215&&z1<=215)return false;if(z0>=215&&x1<=1076)return!!NO.noU((x0+x1)/2,(z0+z1)/2);/* no chão de Salmoura (84), a célula é de quem tem o centro */
+    for(const[x,z]of[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[(x0+x1)/2,(z0+z1)/2]])if(NO.noU(x,z))return true;return false;};
+  function* chao(ix,iz,n){const st=CL/n,x0=X0+ix*CL,z0=Z0+iz*CL,H=new Float32Array((n+3)*(n+3)),W=n+3;
+    for(let j=-1;j<=n+1;j++){for(let i=-1;i<=n+1;i++){const x=x0+i*st,z=z0+j*st,d=em(x,z)[0];H[(j+1)*W+i+1]=groundH(x,z)-.16*ss(5.2,3.6,d)+(V8.ukhumarVis?V8.ukhumarVis(x,z):0);}if(j%2)yield;}
+    const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};
+    for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const k=(j+1)*W+i+1,x=x0+i*st,z=z0+j*st,nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),h=H[k],p=pele(x,z,h),sl=1-1/l;
+        g.v(x,h,z,nx/l,1/l,nz/l);g.x.aMix.a.push(pedraK(sl),clamp(ss(165,230,h+(V8.noise(x*.03,z*.03)-.5)*40),0,1),fuligem(x,z)*.7);g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;g.q(a,a+n+1,a+n+2,a+1);}
+    const bor=(f,vira)=>{let pv=-1;for(let i=0;i<=n;i++){const a=f(i),b=g.v(g.p[a*3],g.p[a*3+1]-7,g.p[a*3+2],g.n[a*3],g.n[a*3+1],g.n[a*3+2]);for(const q of[g.x.aMix.a,g.x.aSp.a])q.push(q[a*3],q[a*3+1],q[a*3+2]);if(i){const c=f(i-1);vira?g.q(c,a,b,pv):g.q(c,pv,b,a);}pv=b;}};
+    bor(i=>i,1);bor(i=>n*(n+1)+i,0);bor(j=>j*(n+1),0);bor(j=>j*(n+1)+n,1);yield;
+    const m=new T3.Mesh(g.build(),V8.chaoLonge);m.receiveShadow=true;m.matrixAutoUpdate=false;m.userData.keep=true;m.userData.tag='chaoLonge';return m;}
+  /* ---- o que cresce e o que caiu nela ---- */
+  const B=V8.bosque,pedrinha=(()=>{const g=new T3.IcosahedronGeometry(1,1),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.74+fbm(x*1.5+4,z*1.5+y*1.2,2)*.5;p.setXYZ(i,x*k,y*k*.78,z*k);const s=.65+k*.35;c.push(s,s,s);}g.setAttribute('color',new T3.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;})();
+  const Q=new T3.Quaternion(),E_=new T3.Euler();
+  const mtx=(x,z,s,ry,sy=1,dy=0,rx=0)=>new T3.Matrix4().compose(V(x,groundH(x,z)+dy,z),Q.setFromEuler(E_.set(rx,ry,0)).clone(),V(s,s*sy,s));
+  const inst=(geo,mat,ms,tag,sombra)=>{const m=new T3.InstancedMesh(geo,mat,ms.length);ms.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;m.userData.tag=tag;m.computeBoundingSphere();return m;};
+  const livreP=(x,z)=>{for(const a of V8.abrigosU)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosU)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoRosto.x-x,V8.marcoRosto.z-z)<5)return false;if(V8.ukhumarLivre&&!V8.ukhumarLivre(x,z))return false;return true;};
+  function* verde(ix,iz){const x0=X0+ix*CL,z0=Z0+iz*CL,r=rnd((ix+90)*613+iz*131+7),pin=[[],[]],mor=[[],[]],ped=[],mio=[],obs=[],st=7.2,n=Math.floor(CL/st);
+    for(let j=0;j<n;j++){for(let i=0;i<n;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,a=r(),b=r(),c=r(),d=em(x,z)[0];if(d<5.4||!NO.noU(x,z)||!livreP(x,z))continue;if(Math.abs(x)<215&&Math.abs(z)<215)continue;
+        const h=groundH(x,z),gx=groundH(x+1.5,z)-groundH(x-1.5,z),gz=groundH(x,z+1.5)-groundH(x,z-1.5),sl=hyp(gx,gz)/3,fu=fuligem(x,z);
+        const vv=NO.valeEm(x,z),w=NO.meia(vv[1]*4),mt=ss(w*.4,w+60,vv[0])*ss(w+330,w+120,vv[0])*ss(190,130,h)*(.55+.6*fbm(x*.012+3,z*.012+5,3))*(1-.85*pasto(x,z));
+        const pp=mt*.62*(1-fu*.8)*ss(6,13,d),pm=.06;
+        if(sl<.85&&a<pp){const k=.72+b*.62;pin[c<.5?0:1].push(mtx(x,z,k,b*40,.9+c*.3));obs.push({x,z,r:.42*k});}
+        else if(sl<.7&&a<pp+pm){const k=.7+b*.5;mor[c<.5?0:1].push(mtx(x,z,k,b*40));obs.push({x,z,r:.4*k});}
+        else if(a>.955-sl*.06){const k=.5+b*b*2.3;ped.push(mtx(x,z,k,b*40,.7+c*.4,-.12*k,c));if(k>.7)obs.push({x,z,r:k*.86});}
+        else if(a>.84)mio.push(mtx(x,z,.12+b*.22,b*40,.8,0,c));}yield;}
+    const L=[];for(let v=0;v<2;v++){if(pin[v].length)L.push(inst(B.pines[v].t,B.barkM,pin[v],'troncos',true),inst(B.pines[v].f,B.pineM,pin[v],'folhas',true));if(mor[v].length)L.push(inst(B.dead[v].g,B.barkM,mor[v],'troncos',true));}
+    if(ped.length)L.push(inst(V8.boulder,V8.rockM,ped,'rocha',true));if(mio.length)L.push(inst(pedrinha,V8.rockM,mio,'rocha',false));yield;
+    return{L,obs};}
+  /* ---- fila: o mundo se monta adiante do passo ---- */
+  const cel=new Map(),key=(a,b)=>a+','+b,raiz=new T3.Group();raiz.userData.keep=true;raiz.name='v8sudeste';scene.add(raiz);
+  const N_=44,n_=16;let fila=[],ger=null,cx=1e9,cz=1e9;
+  const solta=o=>{raiz.remove(o);if(o.isInstancedMesh)o.dispose();else o.geometry.dispose();};
+  const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosU.delete(k);cel.delete(k);};
+  function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
+    const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+      V8.solidosU.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
+  function plano(){fila=[];ger=null;const q=[];
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
+        const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
+    q.sort((a,b)=>a[0]-b[0]);fila=q;}
+  const jan=V8.janela.value;
+  function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
+    if(!cel.size){jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
+  let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasU=EST;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length;EST.cel=cel.size;}
+  /* ---- capim: a mesma janela de 160 m da estrada do sul ---- */
+  const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
+  let gi=0,gx=1e9,gz=1e9,gG=null;const gU=V8.grassU;
+  function* capim(x1,z1){const q=gj[gi^1];for(let j=0;j<GN;j++){for(let i=0;i<GN;i++){const x=x1+((i+.5)/GN-.5)*GW,z=z1+((j+.5)/GN-.5)*GW,k=j*GN+i,h=groundH(x,z);q.h[k]=T3.DataUtils.toHalfFloat(h);
+        let g;if(Math.abs(x)<215&&Math.abs(z)<215&&hyp(x,z)<190)g=V8.splatAt(x,z)[2];else g=pele(x,z,h).g;if(V8.semCapim&&V8.semCapim(x,z)||V8.ukhumarLivre&&!V8.ukhumarLivre(x,z))g=0;q.s[k*4+2]=g*255;q.s[k*4+3]=255;}if(j%4===3)yield;}
+    q.H.needsUpdate=q.P.needsUpdate=true;gi^=1;gx=x1;gz=z1;gU.hT.value=q.H;gU.sp.value=q.P;gU.gJ.value.set(x1,z1,GW);gU.gM.value=80;}
+  let gOn=false;
+  function tCapim(){const p=player.pos,on=NO.noU(p.x,p.z)&&hyp(p.x,p.z)>165;if(!on){if(gOn){gOn=false;gG=null;gx=1e9;gU.hT.value=gU.padrao[0];gU.sp.value=gU.padrao[1];gU.gJ.value.set(0,0,WORLD);gU.gM.value=9;}return;}
+    if(!gG&&hyp(p.x-gx,p.z-gz)>20)gG=capim(p.x,p.z);if(gG){const t0=performance.now();while(performance.now()-t0<(gOn?1.2:14))if(gG.next().done){gG=null;gOn=true;break;}}}
+  /* ---- de longe: uma malha só, da Boca até os paredões atrás de Ukhumar ---- */
+  {const g=new V8Geo(),NX=142,NZ=142,st=24,x0=100,z0=-300,R=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=x0+i*st,z=z0+j*st,r=hyp(x,z);R.push(r);
+      const h=r>196?groundH(x,z):0,vv=NO.valeEm(x,z),w=NO.meia(vv[1]*4),mt=ss(w*.4,w+60,vv[0])*ss(w+330,w+120,vv[0])*ss(190,130,h)*(1-.85*pasto(x,z)),pa=ss(w*.9,w*.4,vv[0])*NO.setor(NO.rumo(x,z)),fu=fuligem(x,z);
+      const sn=ss(150,250,h+(V8.noise(x*.03,z*.03)-.5)*80),rr=.72+fbm(x*.02,z*.02,3)*.5,gg=r>196?Math.hypot(groundH(x+12,z)-groundH(x-12,z),groundH(x,z+12)-groundH(x,z-12))/24:0,sl=Math.max(ss(60,180,h),ss(.45,.9,gg));
+      let c=[mix(mix(.092,.040,mt),.108,sl)*rr,mix(mix(.086,.050,mt),.110,sl)*rr,mix(mix(.052,.034,mt),.114,sl)*rr];{const ver=ss(700,1400,hyp(x,z));c=c.map((v,k)=>v*mix(1,[1.55,.92,.68][k],ver));}/* a terra vermelha */c=c.map((v,k)=>mix(v,[.092,.100,.052][k]*rr,pa*.6));c=c.map(v=>v*(1-fu*.45));c=c.map((v,k)=>mix(v,[.62,.66,.72][k],sn));
+      g.v(x,h-1.2,z,0,1,0,0,0,c);}
+   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=[a,a+1,a+NX+1,a+NX+2];if(b.every(k=>R[k]<1030))continue;if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0;return!NO.noU(x0+i*st,z0+j*st);}))continue;if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0,x=x0+i*st,z=z0+j*st;return x<=1087&&z>=215;}))continue;/* ali desenha a malha de Salmoura (84) */g.q(a,a+NX+1,a+NX+2,a+1);}
+   const m=V8.longeU=new T3.Mesh(g.build(true),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='serra';raiz.add(m);}
+  /* ---- a fita da estrada ---- */
+  const LG=[-4.2,-2.9,-2.0,-1.2,-.72,-.24,.24,.72,1.2,2.0,2.9,4.2];
+  {const i0=(()=>{for(let i=0;i<NO.N;i++)if(hyp(NO.PX[i],NO.PZ[i])>82)return i;return 0;})(),pas=70;const NF=NO.fim||NO.N;/* a fita acaba na porta da cidade */for(let a=i0;a<NF;a+=pas){const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};const e=Math.min(NF,a+pas),W=LG.length;
+     for(let i=a;i<=e;i++){const p=Math.max(0,i-1),q=Math.min(NO.N,i+1),dx=NO.PX[q]-NO.PX[p],dz=NO.PZ[q]-NO.PZ[p],l=hyp(dx,dz),nx=-dz/l,nz=dx/l,cob=ss(.50,.60,V8.noise(i*.021+17,5))*.95;
+       for(const o of LG){const w=o*(1+(V8.noise(i*.13,o>0?19:12)-.5)*.30*(Math.abs(o)>1.5?1:0)),x=NO.PX[i]+nx*w,z=NO.PZ[i]+nz*w,ab=Math.abs(o),sulco=ab>1&&ab<1.4||ab>.6&&ab<.8?-.045:0,h=groundH(x,z);
+         g.v(x,h+(ab>4?-.22:ab>2.8?-.01:.015+sulco),z,0,1,0);const k=pele(x,z,h);g.x.aMix.a.push(0,0,fuligem(x,z)*.55);g.x.aSp.a.push(ss(3.5,2.2,ab),cob*ss(2.6,1.7,ab),ab>2.8?k.g:0);}}
+     for(let i=0;i<e-a;i++)for(let j=0;j<W-1;j++){const b=i*W+j;g.q(b,b+W,b+W+1,b+1);}
+     const geo=g.build(true);const NN=geo.attributes.normal;let s=0;for(let i=0;i<NN.count;i++)s+=NN.getY(i);if(s<0){geo.index.array.reverse();geo.computeVertexNormals();}
+     const m=new T3.Mesh(geo,V8.chaoLonge);m.receiveShadow=true;m.matrixAutoUpdate=false;m.userData.keep=true;m.userData.tag='estrada';raiz.add(m);}}
+  /* ---- marcos: pedra com o número dos passos que faltam ---- */
+  const M4=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>new T3.Matrix4().compose(V(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz)),V(sx,sy,sz));
+  {const g=new T3.CylinderGeometry(.20,.30,1.25,6,3),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const k=.88+hash2(p.getX(i)*9|0,p.getY(i)*5+p.getZ(i)*7|0)*.2;p.setXYZ(i,p.getX(i)*k,p.getY(i)+(p.getY(i)>.5?p.getX(i)*.35:0),p.getZ(i)*k*.75);c.push(.80,.74,.70);}g.setAttribute('color',new T3.Float32BufferAttribute(c,3));g.computeVertexNormals();
+   const ms=[],i0=82;for(let m=110,k=0;m<NO.LEN-30;m+=34,k++){const q=V8.ladoU(m,k%2?3.7:-3.7),r=hash2(m,13);if(r>.93||!livreP(q.x,q.z)||hyp(q.x,q.z)<i0)continue;ms.push(mtx(q.x,q.z,.8+r*.35,q.yaw+r,1,.42,(r-.5)*.28));obstacles.push({x:q.x,z:q.z,r:.3});}
+   const lotes={};for(const q of ms){const k=Math.floor(q.elements[12]/330)+','+Math.floor(q.elements[14]/330);(lotes[k]=lotes[k]||[]).push(q);}for(const k in lotes)raiz.add(inst(g,V8.rockM,lotes[k],'marcos',true));}
+  /* ---- sinos de curva, abrigos e o Primeiro Rosto ---- */
+  const mad=[],ped=[],pal=[],bro=[],fer=[];const viga=(a,b,r0,r1,n=7)=>{const d=b.clone().sub(a),l=d.length(),g=new T3.CylinderGeometry(r1,r0,l,n,1);return[g,new T3.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),new T3.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1))];};
+  const loc=(q,x,y,z)=>{const c=Math.cos(q.yaw),s=Math.sin(q.yaw);return V(q.x+x*c+z*s,groundH(q.x,q.z)+y,q.z-x*s+z*c);};
+  const sinoG=new T3.LatheGeometry([[.03,.50],[.10,.48],[.15,.40],[.17,.24],[.21,.10],[.28,0],[.25,-.01],[.17,.12],[.14,.36],[0,.44]].map(p=>new T3.Vector2(p[0],p[1])),20);
+  for(const q of V8.sinosU){mad.push([...viga(loc(q,-1.0,-.5,0),loc(q,-.82,3.1,0),.12,.09),.5],[...viga(loc(q,1.0,-.5,0),loc(q,.82,3.1,0),.12,.09),.6]);
+    fer.push([...viga(loc(q,-1.25,2.98,0),loc(q,1.25,3.04,0),.06,.06),.55]);/* travessão de ferro, como o da estrada de Ferrugal */
+    const c=loc(q,0,2.28,0);bro.push([sinoG,M4(c.x,c.y,c.z,0,q.yaw,.05),.9]);for(const s of[-1,1])ped.push([pedrinha,(()=>{const e=loc(q,s,.08,.1);return M4(e.x,e.y,e.z,0,s,0,.36,.3,.36);})(),1]);for(const s of[-1,1]){const e=loc(q,s*.95,0,0);obstacles.push({x:e.x,z:e.z,r:.28});}}
+  V8.abrigosU.forEach((q,n)=>{const sg=Math.sign(q.o),dentro=(x,y,z)=>loc({...q,yaw:q.yaw+(sg>0?-Math.PI/2:Math.PI/2)},x,y,z),r=rnd(191+n*7);
+    for(let x=-2.6;x<=2.6;x+=.52)for(let y=0;y<4;y++){const e=dentro(x+(y%2)*.22+(r()-.5)*.1,y*.34+.06,-3.5+(r()-.5)*.14);ped.push([pedrinha,M4(e.x,e.y,e.z,r(),r()*6,r(),.36+r()*.08,.30,.30),.8+r()*.3]);}
+    for(const s of[-1,1])for(let z=-3.3;z<-1.2;z+=.5)for(let y=0;y<3;y++){const e=dentro(s*2.75+(r()-.5)*.12,y*.34+.06,z+(y%2)*.2);ped.push([pedrinha,M4(e.x,e.y,e.z,r(),r()*6,r(),.30,.30,.34+r()*.08),.8+r()*.3]);}
+    for(const x of[-2.6,0,2.6]){mad.push([...viga(dentro(x,-.4,-1.0),dentro(x,2.5,-1.0),.10,.08),.5],[...viga(dentro(x,-.4,-3.5),dentro(x,1.75,-3.5),.10,.08),.5],[...viga(dentro(x,1.62,-3.9),dentro(x,2.66,-.5),.07,.06),.6]);}
+    mad.push([...viga(dentro(-3,2.52,-1.0),dentro(3,2.50,-1.0),.08,.07),.5],[...viga(dentro(-3,1.78,-3.5),dentro(3,1.76,-3.5),.08,.07),.5]);
+    /* telhado de lajes, não de palha: no alto o vento leva palha */
+    for(let k=0;k<7;k++){const z=-3.95+k*.55,y=1.70+k*.162,a=dentro(0,y,z);pal.push([new T3.BoxGeometry(6.5,.12,.78),new T3.Matrix4().compose(a,new T3.Quaternion().setFromEuler(new T3.Euler(-.29+(r()-.5)*.05,q.yaw+(sg>0?-Math.PI/2:Math.PI/2),(r()-.5)*.03,'YXZ')),V(1,1,1)),.6+r()*.3]);}
+    for(const x of[-1.5,1.4]){const e=dentro(x,.14,-2.5);mad.push([new T3.BoxGeometry(1.0,.24,1.9),M4(e.x,e.y,e.z,0,q.yaw+(sg>0?-Math.PI/2:Math.PI/2),0),.7]);}
+    for(let k=0;k<8;k++){const a=k/8*6.28,x=q.x+Math.cos(a)*.62,z=q.z+Math.sin(a)*.62;ped.push([pedrinha,M4(x,groundH(x,z)+.06,z,0,a,0,.2,.17,.2),.6]);}
+    for(let k=0;k<3;k++)mad.push([...viga(V(q.x-Math.cos(k*2.1)*.5,groundH(q.x,q.z)+.06,q.z-Math.sin(k*2.1)*.5),V(q.x+Math.cos(k*2.1)*.4,groundH(q.x,q.z)+.22,q.z+Math.sin(k*2.1)*.4),.07,.06),.25]);
+    for(let x=-2.6;x<=2.6;x+=.87){const e=dentro(x,0,-3.5);obstacles.push({x:e.x,z:e.z,r:.5});}for(const s of[-1,1])for(const z of[-3,-2.2,-1.4]){const e=dentro(s*2.75,0,z);obstacles.push({x:e.x,z:e.z,r:.4});}obstacles.push({x:q.x,z:q.z,r:.55});});
+  /* o Primeiro Rosto: uma laje alta na Boca, com um rosto talhado de olhos fechados */
+  {const q=V8.marcoRosto,bl=(w,h,d,sd)=>{const g=new T3.BoxGeometry(w,h,d,Math.ceil(w/.4),Math.ceil(h/.4),Math.ceil(d/.4)),p=g.attributes.position,c=[];for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k),f=fbm(x*1.3+sd+z,y*.9+z*.8,4)-.5;p.setXYZ(k,x*(1+f*.18)+f*.05,y+f*.12,z*(1+f*.2));const s=.66+f*.6;c.push(s*1.05,s*.92,s*.84);}g.setAttribute('color',new T3.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;};
+   const y=groundH(q.x,q.z);ped.push([bl(1.2,3.6,.55,41),M4(q.x,y+1.55,q.z,.03,q.yaw+.3,-.04),1]);ped.push([bl(1.9,.5,1.2,43),M4(q.x,y+.05,q.z,0,q.yaw+.2,0),.9]);obstacles.push({x:q.x,z:q.z,r:.95});
+   addInteract('vila',q.x,q.z,3,'Ler o marco',()=>showDialogue('O Primeiro Rosto','Um rosto talhado na laje, de olhos fechados, gasto de vento. Na base, em vez de nome, um gesto: duas mãos abertas, uma oferecendo, outra recebendo. Alguém deixou ali uma pena, uma conta de vidro e uma pitada de pó vermelho. O vento passa pela boca de pedra e assobia baixo.'));}
+  const lajeM=new T3.MeshStandardMaterial({color:0x6a6460,roughness:.95,map:V8.TX.rockD});
+  V8.junta(mad,woodD,'sudeste');V8.junta(ped,V8.rockM,'sudeste');V8.junta(pal,lajeM,'sudeste');const broM=new T3.MeshStandardMaterial({color:0x7a5a30,roughness:.42,metalness:.85});V8.junta(bro,broM,'sudeste');
+  const ferM=new T3.MeshStandardMaterial({color:0x2a2622,roughness:.6,metalness:.8});V8.junta(fer,ferM,'sudeste');
+  /* ---- o que se lê, se toca e onde se dorme ---- */
+  const passos=m=>(Math.round((NO.LEN-m)/.75/50)*50).toLocaleString('pt-BR');
+  const FR=['Depois da Boca, ninguém toca sino. Lá, quem fala é o vento.','Leve um presente. Em Ukhumar, a moeda vem depois.','Se vir o seu rosto na pedra, não olhe na água.'];
+  V8.sinosU.forEach((q,i)=>{addInteract('vila',q.x,q.z,2.7,'Tocar o sino da curva',()=>{V8.tocaSino(q.x,q.z,1.1);let n=0;for(const e of enemies)if(!e.dead&&e.zone==='vila'&&!e.boss&&hyp(e.pos.x-q.x,e.pos.z-q.z)<70){e.state='retreat';n++;}showDialogue('Riscado no esteio','«'+FR[i]+'» Faltam '+passos(q.m)+' passos até Ferrugal.');if(n)flashPrompt('O que andava perto se afasta do som.');});});
+  V8.abrigosU.forEach(q=>addInteract('vila',q.x,q.z,3.2,'Descansar — '+q.n,()=>restAt(q.x,q.z,q.n.replace(/^O /,'o '))));
+  const novos=[...V8.abrigosU.map((q,i)=>({id:'abrigoU'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'boca',name:'a Boca do Vento',x:V8.marcoRosto.x,z:V8.marcoRosto.z,r:40},{id:'ukhumar',name:'Ukhumar',x:F.x,z:F.z,r:140}];
+  PLACES.push(...novos);for(const p of novos){V8.lugarTipo[p.id]=p.id==='ukhumar'?'torre':'fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}
+  /* ---- perigo com lugar e motivo ---- */
+  const hz=(id,name,sub,m,off,r,L)=>{const q=V8.ladoU(m,off);HOSTILE_ZONES.push({id,name,sub,cx:q.x,cz:q.z,r,active:false,pending:[],specs:L.map(([k,a,b])=>{const p=V8.ladoU(m+a,b);return[k,p.x,p.z];})});};
+  hz('uBoca','A Boca do Vento','o vento sabe o seu nome',NO.iA*2+420,24,30,[['condenado',-10,20],['condenado',12,30]]);
+  hz('uPedras','As Pedras em Pé','algumas não são pedra',Math.round(NO.LEN*.5),-22,34,[['tentacular',0,-24],['condenado',14,-18]]);
+  hz('uSemRosto','Os Sem Rosto','esquecidos pela névoa, procuram um',Math.round(NO.LEN*.84),18,34,[['condenado',-12,16],['condenado',0,24],['condenado',14,15]]);
+  /* nada de antes fica no meio da estrada nova */
+  V8.tiradosU=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noU(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosU++;}}
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
+    const perto=NO.noU(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
     if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:perto?3:1.6);tCapim();};
 }
@@ -72323,8 +72658,8 @@ const V8dom=[];
   for(const[k,m]of[['ped',pedM],['ard',ardM],['piso',pisoM],['mad',madF],['fer',ferM],['jan',janM],['bro',bronzeM],['pano',panoM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'selos');scene.remove(o);o.userData.keep=true;raiz.add(o);}
   const luzD=new T3.PointLight(0xffb060,0,16,1.6);raiz.add(luzD);
   /* ================= O CÂMBIO ================= */
-  {const c=CASAS.find(q=>q.id==='cambio'),[x,z]=mundo(c.u,c.v),sis=V8.sis;
-   if(sis){addInteract('vila',x,z,3.2,'Comprar 5 créditos de Sete Selos',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
+  {const c=CASAS.find(q=>q.id==='cambio'),[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
+   {addInteract('vila',x,z,3.2,'Comprar 5 créditos de Sete Selos',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
      addInteract('vila',x,z,3.2,'Vender os créditos',()=>flashPrompt(sis.trocarMoeda('credito',player.moedas.credito||0,false)),{cond:()=>S.dentro===c&&(player.moedas.credito||0)>0});}}
   /* ================= O PORTÃO À NOITE ================= */
   {const[x,z]=mundo(M.u0-2.5,0);
@@ -72600,9 +72935,9 @@ const V8dom=[];
   const luzD=new T3.PointLight(0xffb060,0,14,1.6);raiz.add(luzD);
   const luzI=new T3.PointLight(0xffc27a,0,40,1.4);{const[x,z]=mundo(IG.u+IG.hu-6,IG.v);luzI.position.set(x,H0+4,z);}raiz.add(luzI);
   /* ================= A CASA DE RECEBER ================= */
-  {const c=RECEBE,[x,z]=mundo(c.u,c.v),sis=V8.sis;D.receber=c;
+  {const c=RECEBE,[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */D.receber=c;
    addInteract('vila',x,z,3.4,'Pedir curativo',()=>{if(D.curou===(gameDay||1))return flashPrompt('Já curaram você hoje. Amanhã, se voltar.');D.curou=gameDay||1;player.hp=player.maxHp;showDialogue('A Casa de Receber','Lavam a ferida com água de chuva e amarram com pano limpo. Não perguntam de onde você vem, só se é a primeira vez. «Da segunda em diante, a gente anota.»');},{cond:()=>D.dentro===c});
-   if(sis){addInteract('vila',x,z,3.4,'Trocar cobre por almas',()=>flashPrompt(sis.trocarMoeda('alma',3,true)),{cond:()=>D.dentro===c});
+   {addInteract('vila',x,z,3.4,'Trocar cobre por almas',()=>flashPrompt(sis.trocarMoeda('alma',3,true)),{cond:()=>D.dentro===c});
      addInteract('vila',x,z,3.4,'Trocar as almas',()=>flashPrompt(sis.trocarMoeda('alma',player.moedas.alma||0,false)),{cond:()=>D.dentro===c&&(player.moedas.alma||0)>0});}}
   {const[x,z]=mundo(IG.u+IG.hu-5,IG.v);addInteract('vila',x,z,3.2,'Pedir a bênção',()=>{if(D.bencao===(gameDay||1))return flashPrompt('A bênção é uma por dia.');D.bencao=gameDay||1;showDialogue('O altar','Não tem padre. Quem abençoa é quem está de pé, e hoje é você que está. Alguém atrás põe a mão no seu ombro e diz o seu nome, certo, sem nunca ter ouvido.');V8.lembra&&V8.lembra('custodia','recebeu a bênção de pé',1);},{cond:()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>IG.u&&Math.abs(v-IG.v)<IG.hv;}});}
   {const[x,z]=mundo(ADRO.u,ADRO.v);addInteract('vila',x,z,3.4,'Ler o cruzeiro',()=>showDialogue('O cruzeiro','No pé da cruz: «Saímos juntos. Chegamos aqui. Daqui ninguém passou.» Embaixo, mais recente, a giz: «A porta fica aberta. Para todos.» E alguém sublinhou «todos» duas vezes.'));}
@@ -72742,6 +73077,214 @@ const V8dom=[];
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),derradeiraCripta:{fim:A.fim,recebeu:A.recebeu,desceu:A.desceu}});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.derradeiraCripta||{};A.fim=+q.fim||0;A.recebeu=+q.recebeu||0;A.desceu=+q.desceu||0;vulto.visible=!A.fim&&!A.recebeu;if(A.fase)some(null);};
+}
+
+/* ---------- V8.27b — UKHUMAR: A OBRA ----------
+   Pedra vermelha de grão grosso, pigmento nos olhos, nada de ferro. Cada casa é um rosto:
+   a testa é a laje de cima, os olhos são as janelas, a boca é a porta. As quatro cabeças
+   das quinas são do mesmo jeito, só que do tamanho de torres, com braseiro no pé. A quinta
+   está pela metade: um olho pronto, o resto em bloco, e andaime. Planta em 16i. */
+{
+  const {ss,mix}=V8,K=V8.ukhumar,{H0,CASAS,CABECAS,QUINTA,LAGO,PRACA,RUAS,LR,RM,OFICINA,PRESENTES,mundo,local,ang}=K,hyp=Math.hypot,R=V8.rnd(8821),r_=(a,b)=>a+(b-a)*R();
+  const {tela}=V8.oficina,madF=V8.oficina.madF;
+  const raiz=new T3.Group();raiz.userData.keep=true;scene.add(raiz);
+  /* ================= MATÉRIA ================= */
+  const verT=tela(512,512,(g,w,h)=>{g.fillStyle='#5a2a1a';g.fillRect(0,0,w,h);for(let j=0;j<10;j++){const y=j*h/10;g.fillStyle=`rgba(${R()<.5?'150,70,40':'110,50,30'},.5)`;g.fillRect(0,y,w,h/10*r_(.6,1));}
+    for(let n=0;n<4000;n++){const k=R();g.fillStyle=`rgba(${k<.4?'60,24,14':k<.8?'190,110,70':'140,90,60'},${.1+R()*.25})`;g.fillRect(R()*w,R()*h,1+R()*4,1+R()*2);}});
+  verT.repeat.set(.25,.25);
+  const pedM=new T3.MeshStandardMaterial({map:verT,bumpMap:verT,bumpScale:2.5,roughness:.95,vertexColors:true});pedM.userData.v8a=true;
+  const lajT=tela(512,512,(g,w,h)=>{g.fillStyle='#3a2018';g.fillRect(0,0,w,h);for(let j=0;j<6;j++){let x=-R()*60;while(x<w){const l=r_(70,140),k=r_(.75,1);g.fillStyle=`rgb(${150*k|0},${84*k|0},${56*k|0})`;g.fillRect(x+3,j*85+3,l-6,79);x+=l;}}});
+  lajT.repeat.set(.2,.2);
+  const pisoM=new T3.MeshStandardMaterial({map:lajT,bumpMap:lajT,bumpScale:2,roughness:.92,vertexColors:true});pisoM.userData.v8a=true;
+  const pigM=new T3.MeshStandardMaterial({color:0xd8c8a0,roughness:.8,vertexColors:true});/* o branco de cal dos olhos */
+  const janM=new T3.MeshStandardMaterial({color:0x140c08,emissive:0xff8a3a,emissiveIntensity:0,roughness:.4});
+  const pretoM=new T3.MeshBasicMaterial({color:0x070403});
+  const L={ped:[],piso:[],pig:[],mad:[],jan:[],preto:[]};
+  const _cx=new Map(),caixa=(w,h,d)=>{const k=[w,h,d].map(q=>q.toFixed(2)).join();let g=_cx.get(k);if(g)return g;g=new T3.BoxGeometry(w,h,d);const uv=g.attributes.uv,dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const q=f*4+i;uv.setXY(q,uv.getX(q)*dims[f][0],uv.getY(q)*dims[f][1]);}_cx.set(k,g);return g;};
+  const E_=new T3.Euler(0,0,0,'YXZ');
+  const base=(u,v,y,ry)=>{const[x,z]=mundo(u,v);return new T3.Matrix4().makeRotationY(ry).setPosition(x,y,z);};
+  const em=(B,lx,ly,lz,rx=0,ry=0,rz=0)=>B.clone().multiply(new T3.Matrix4().makeRotationFromEuler(E_.set(rx,ry,rz)).setPosition(lx,ly,lz));
+  /* ================= CHÃO ================= */
+  L.piso.push([new T3.CylinderGeometry(RM,RM+1.5,3.5,64),base(0,0,H0-1.77,0),.8]);/* com rodapé: a beira da mesa não flutua */
+  L.piso.push([new T3.CylinderGeometry(PRACA,PRACA,.1,48),base(0,0,H0+.02,0),1]);
+  {const B=base(-RM-10,0,H0-.3,ang(1,0));L.piso.push([caixa(LR*2,.5,24),em(B,0,0,0),.75]);}
+  /* o lago: borda de pedra baixa e a água escura, parada */
+  for(let k=0;k<24;k++){const a=k/24*Math.PI*2,B=base(Math.cos(a)*(LAGO.r+.35),Math.sin(a)*(LAGO.r+.35),H0,ang(Math.cos(a),Math.sin(a)));L.ped.push([caixa(2.5,.6,.7),em(B,0,.3,0),r_(.6,.8)]);}
+  const agua=new T3.Mesh(new T3.CircleGeometry(LAGO.r,40),new T3.MeshStandardMaterial({color:0x0c1416,roughness:.05,metalness:.2}));agua.rotation.x=-Math.PI/2;{const[x,z]=mundo(0,0);agua.position.set(x,H0+.25,z);}agua.userData.keep=true;raiz.add(agua);
+  /* ================= ROSTOS ================= */
+  /* um rosto na frente (+z) de uma caixa w×h: testa, olhos, nariz, boca e as listras de pigmento */
+  const rosto=(B,w,h,z,porta,esc=1,meio=false)=>{const s=esc,yo=h*.62,ex=w*.2;
+    L.ped.push([caixa(w*.92,h*.09,.6*s),em(B,0,h*.78,z+.3*s),.75]);/* testa */
+    for(const sx of[-1,1]){if(meio&&sx>0)continue;L.pig.push([caixa(w*.2,h*.1,.06),em(B,sx*ex,yo,z+.04),.9]);L.jan.push([caixa(w*.09,h*.08,.08),em(B,sx*ex,yo,z+.06),1]);}
+    if(meio)return;
+    L.ped.push([caixa(w*.11,h*.22,.9*s),em(B,0,h*.47,z+.35*s,-.28),.72]);/* nariz */
+    for(const sx of[-1,1])L.pig.push([caixa(w*.05,h*.32,.05),em(B,sx*w*.3,h*.42,z+.04),.55]);
+    if(porta)L.preto.push([caixa(Math.min(1.5,w*.18),Math.min(2.3,h*.3),.08),em(B,0,Math.min(1.15,h*.15),z+.05),1]);
+    else L.preto.push([caixa(w*.36,h*.07,.1),em(B,0,h*.26,z+.05),1]);};
+  const dentro=[];
+  for(const c of CASAS){const B=base(c.u,c.v,H0,ang(c.du,c.dv)),w=c.w,d=c.d,h=c.h,t=r_(.68,.85);
+    if(c.aberta){const e=.3,pg=.8;for(const[x,z,a,b]of[[0,-d/2+e/2,w,e],[-w/2+e/2,0,e,d],[w/2-e/2,0,e,d]])L.ped.push([caixa(a,h,b),em(B,x,h/2-.3,z),t]);
+      for(const s of[-1,1])L.ped.push([caixa((w-2*pg)/2,h,e),em(B,s*(w/2+pg)/2,h/2-.3,d/2-e/2),t]);L.ped.push([caixa(2*pg,h-2.4,e),em(B,0,2.4+(h-2.4)/2-.3,d/2-e/2),t]);
+      L.ped.push([caixa(w,.3,d),em(B,0,h-.15,0),t*.9]);dentro.push(c);}
+    else L.ped.push([caixa(w,h,d),em(B,0,h/2-.3,0),t]);
+    {const[x,z]=mundo(c.u+c.du*(d/2+1.1),c.v+c.dv*(d/2+1.1));c.porta={x,z};}
+    L.ped.push([caixa(w+.4,.5,d+.4),em(B,0,h,0),t*.85]);/* a laje de cima */
+    rosto(B,w,h,d/2,true);}
+  /* as quatro cabeças: pescoço, cabeça, toucado; olham para fora */
+  for(const k of CABECAS){const B=base(k.u,k.v,H0,ang(Math.cos(k.a),Math.sin(k.a))),l=k.l,hn=9,hh=k.h-hn-4;
+    L.ped.push([caixa(l*1.15,hn,l*1.15),em(B,0,hn/2-.4,0),.62],[caixa(l,hh,l*.9),em(B,0,hn+hh/2,0),.7],[caixa(l*1.2,4,l*1.05),em(B,0,hn+hh+2,-.4),.6]);
+    for(const s of[-1,1])L.ped.push([caixa(1.2,hh*.7,l*.7),em(B,s*(l/2+.4),hn+hh*.45,-.5),.62]);/* orelhas compridas */
+    rosto(em(B,0,hn,0),l,hh,l*.45,false,3);}
+  /* a quinta cabeça: bloco bruto, metade do rosto, andaime; a boca é uma entrada */
+  {const q=QUINTA,B=base(q.u,q.v,H0,ang(-1,0)),l=q.l;
+    L.ped.push([caixa(l,q.h,l),em(B,0,q.h/2-.4,0),.55]);rosto(em(B,0,q.h*.35,0),l,q.h*.6,l/2,false,3,true);
+    L.preto.push([caixa(2.4,3,.1),em(B,0,1.5,l/2+.05),1]);
+    for(let i=0;i<4;i++)for(const s of[-1,1])L.mad.push([caixa(.22,q.h*.9,.22),em(B,s*(l/2+.9),q.h*.45,l/2+1.2-i*(l/3)),.5]);
+    for(let j=1;j<5;j++)L.mad.push([caixa(.18,.18,l+2.6),em(B,-l/2-.9,j*q.h/5,0),.5],[caixa(l+2,.18,.18),em(B,0,j*q.h/5,l/2+1.2),.5],[caixa(l+2,.1,1.2),em(B,0,j*q.h/5+.12,l/2+1.4),.45]);}
+  /* ================= JUNTAR ================= */
+  for(const[k,m]of[['ped',pedM],['piso',pisoM],['pig',pigM],['mad',madF],['jan',janM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'ukhumar');scene.remove(o);o.userData.keep=true;raiz.add(o);}
+  const luzD=new T3.PointLight(0xffa060,0,14,1.6);raiz.add(luzD);
+  /* ================= PRESENTE ANTES DE PREÇO ================= */
+  {const c=PRESENTES,[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
+   addInteract('vila',x,z,3.2,'Oferecer um gesto',()=>{K.gesto=gameDay||1;showDialogue('A casa dos presentes','Você abre as duas mãos, como no Primeiro Rosto. O homem atrás do balcão faz o mesmo e só então olha o que você traz. «Agora podemos falar de preço.»');},{cond:()=>K.dentro===c&&K.gesto!==(gameDay||1)});
+   addInteract('vila',x,z,3.2,'Comprar um presente de Ukhumar',()=>flashPrompt(sis.trocarMoeda('presente',1,true)),{cond:()=>K.dentro===c&&K.gesto===(gameDay||1)});
+   addInteract('vila',x,z,3.2,'Trocar os presentes',()=>flashPrompt(sis.trocarMoeda('presente',player.moedas.presente||0,false)),{cond:()=>K.dentro===c&&K.gesto===(gameDay||1)&&(player.moedas.presente||0)>0});}
+  {const[x,z]=mundo(OFICINA.u,OFICINA.v);addInteract('vila',x,z,3.2,'Ver os rostos por fazer',()=>showDialogue('A oficina','Lajes encostadas na parede, cada uma com um rosto começado. Alguns têm nome riscado no pé; um não tem nome nenhum e está mais adiantado que todos. Pó vermelho até o teto. No chão, um balde de água coberto com pano.'),{cond:()=>K.dentro===OFICINA});}
+  {const[x,z]=mundo(-LAGO.r-1.6,0);addInteract('vila',x,z,2.6,'Olhar no lago',()=>{if(K.rostoDado)return showDialogue('O lago','Você se inclina e para. O seu rosto está na quinta cabeça agora. Os de Ukhumar desviam os olhos de você, com respeito, e você entende: olhar seria tirar dele o que você deu.');
+     showDialogue('O lago','Água escura e parada. Seu rosto aparece, cansado, e atrás dele, por um instante, outros rostos, de pedra, que não estão em volta. A névoa não entra na mesa. Dizem que é porque aqui todo mundo tem retrato.');});}
+  /* ================= TEMPO ================= */
+  let tt=0,vento=8;
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-K.F.x,p.z-K.F.z),on=player.zone==='vila'&&d<1600;raiz.visible=on;if(!on)return;tt+=dt;
+    {let q=null;const[u,v]=local(p.x,p.z);for(const c of dentro){const pu=u-c.u,pv=v-c.v,lx=pu*c.dv-pv*c.du,lz=pu*c.du+pv*c.dv;if(Math.abs(lx)<c.ih[0]&&Math.abs(lz)<c.ih[1])q=c;}K.dentro=q;
+     if(q){const[x,z]=mundo(q.u,q.v);luzD.position.set(x,H0+q.h-1.2,z);luzD.intensity=3.4+.3*Math.sin(tt*7);}else luzD.intensity=0;}
+    janM.emissiveIntensity=ss(.25,.75,dayCycle.darkness)*1.6;
+    /* nenhum sino: o vento passa nas bocas das cabeças e assobia */
+    vento-=dt;if(vento<=0){vento=14+R()*16;if(d<900){const f=Math.max(.05,1-d/900);noiseBurst(1.8,260+R()*120,.06*f);}}};
+  /* ================= GUARDAR ================= */
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),ukhumar:{gesto:K.gesto||0}});
+  const _ax=V8.applyExtra;V8.applyExtra=dd=>{_ax(dd);K.gesto=+(dd&&dd.ukhumar&&dd.ukhumar.gesto)||0;};
+}
+
+/* ---------- V8.27c — UKHUMAR: A GENTE DO RETRATO ----------
+   Aqui governa a escultora, porque é ela quem decide de quem é o próximo rosto. Ninguém
+   olha no lago depois de ter o rosto talhado. Ao nascer do sol, todos ficam em volta do
+   lago, de costas para ele, e cumprimentam o dia com o gesto das duas mãos. Recolhem às
+   nove da noite. Mesmo formato de 88n; o caminho é uma grade sobre a mesa. */
+{
+  const G=V8.GENTE,E=V8.corpoDe,C=V8.ukhumar,{mundo,local,LAGO,CABECAS,QUINTA,OFICINA,PRESENTES,RM}=C,hyp=Math.hypot;
+  const fechadas=C.CASAS.filter(c=>!c.aberta&&c.porta);
+  const casa=id=>C.CASAS.find(c=>c.id===id)||fechadas[(+id.slice(1)*7)%fechadas.length];
+  const N={
+  ixa:{casa:'oficina',n:'Ixa Mão-de-Pó',a:'a Escultora',c:'a mulher de pó vermelho até os cotovelos',i:61,f:1,m:'a oficina',o:'decide de quem é o próximo rosto, e talha',r:{kenu:'ensina, e não elogia',tumaq:'confia a ele as cabeças prontas'},j:'Olha o seu rosto como quem mede pedra.',h:'Talhou metade dos rostos da cidade. O dela não está em nenhum.',v:{fem:1,dress:1,c1:0x7a3a22,hairLen:.5},
+   t:'Bonito queixo. Não se assuste: aqui isso é elogio e é ameaça.',d:['Cada casa é alguém que foi. A gente mora dentro de quem amou.','A quinta cabeça tem um olho só. Falta o rosto de quem não tem ninguém para lembrar dele.'],u:'De noite eu não talho. Pedra de noite mostra o rosto errado.',w:'Vento forte é bom: tira o pó dos olhos das cabeças.',g:[10,'Talhei um rosto que ninguém encomendou. Amanheceu na oficina, adiantado, sem nome.',null],k:['A quinta cabeça está oca por dentro. Ninguém cavou. Lá dentro tem um rosto deitado, pronto, sem dono. Entra-se pela boca.'],s:null},
+  tumaq:{casa:'c1',n:'Tumaq Ombro-Largo',a:'o Guardião das Cabeças',c:'o homem que nunca vira as costas para as quinas',i:47,m:'as quatro cabeças',o:'acende os braseiros e conta as rachaduras',r:{ixa:'guarda o que ela termina',yaru:'deixa o menino subir no pescoço da cabeça norte'},j:'Fala olhando por cima do seu ombro.',h:'O avô dele é a cabeça do leste. Ele diz bom-dia para ela todo dia.',v:{fem:0,dress:0,c1:0x5a3020,beard:.3},
+   t:'As quatro olham para fora. Alguém tem que olhar para dentro. Esse sou eu.',d:['Braseiro aceso no pé de cada cabeça. Se apagar, a névoa acha que a cidade dormiu.','Rachadura nova na cabeça do sul. Rosto também envelhece.'],u:'De noite eu subo e fico com a do leste. Meu avô não gostava de escuro.',w:'O vento passa pelas bocas e assobia. É eles falando. Não responda.',g:[11,'A quinta cabeça respira. Encostei a mão de noite e a pedra estava morna.',null],k:['Lá dentro tem coisa que quer um rosto. Se você entrar, leve o seu bem guardado.'],s:null},
+  nayra:{casa:'c2',n:'Nayra Ocre',a:'a do Pigmento',c:'a mulher de dedos brancos e vermelhos',i:33,f:1,m:'a praça',o:'mói cal e ocre para os olhos das casas',r:{ixa:'discorda dela sobre o branco',sumi:'divide o pilão'},j:'Pinta riscos no próprio braço enquanto fala.',h:'Os olhos de todas as casas são dela. Diz que conhece cada um pelo brilho.',v:{fem:1,dress:0,c1:0xb08050,hairLen:.3},
+   t:'Olho sem cal é olho morto. Eu reponho o branco toda estação.',d:['O ocre vem das pedras em pé. Tem que pedir antes de raspar.','Rosto sem pigmento esquece de quem era.'],u:'De noite eu deixo o pilão virado. Senão ele mói sozinho.',w:'Chuva aqui é rara e leva o branco. Fico o dia inteiro repintando.',g:[11,'Os olhos da quinta cabeça brilham de noite, e eu não pintei.',null],k:['Pintei o olho que ela tem. O outro, quem pintar vai ter que ser o dono do rosto.'],s:null},
+  achu:{casa:'presentes',n:'Achu Duas-Mãos',a:'o dos Presentes',c:'o homem de mãos sempre abertas',i:52,m:'a casa dos presentes',o:'troca, mas só depois do gesto',r:{wila:'cuida dela',nayra:'compra o ocre dela em presente'},j:'Não aceita nada sem antes abrir as duas mãos.',h:'Já foi mercador na vila. Aqui aprendeu que preço sem presente é roubo.',v:{fem:0,dress:0,c1:0x6a4a2a,belly:.3},
+   t:'Primeiro o gesto. Depois o presente. Depois, se ainda quiser, o preço.',d:['Presente de Ukhumar vale em qualquer lugar onde alguém tenha rosto.','Moeda sem gesto aqui pesa. Ninguém pega.'],u:'De noite eu fecho a mão. É o único momento.',w:'Vento leva o pó para dentro. Varro com as duas mãos.',g:[10,'Alguém deixou um presente no balcão sem fazer o gesto. Ninguém tocou. Está lá há três dias.',null],k:['O presente é da quinta cabeça. Ela pede um rosto em troca. Ninguém aceitou ainda.'],s:null},
+  wila:{casa:'c3',n:'Wila Sem-Espelho',a:'a Retratada',c:'a moça de venda nos olhos',i:23,f:1,m:'o lago',o:'teve o rosto talhado e não pode se olhar',r:{achu:'é cuidada por ele',sumi:'a ensina a ouvir'},j:'Vira o rosto para a sua voz, não para você.',h:'O rosto dela está na casa da esquina, de frente para o lago. Ela nunca viu.',v:{fem:1,dress:1,c1:0xc8b090,hairLen:.6},
+   t:'Dizem que ficou bonito. Eu acredito. Não posso olhar: se olhar, o rosto volta para mim e a casa fica cega.',d:['A venda é para o lago. Fora dele, eu poderia tirar. Não tiro.','Quem é talhado vira de costas para a água ao nascer do sol. Eu viro sempre.'],u:'De noite eu tiro a venda. Escuro não reflete.',w:'O vento conta onde as coisas estão. Eu escuto melhor que vejo.',g:[11,'Ouvi meu nome dentro da quinta cabeça. Era a minha voz, mas mais velha.',null],k:['O rosto deitado lá dentro não é de ninguém. Por isso quer o de alguém.'],s:null},
+  sumi:{casa:'c4',n:'Sumi Fala-Pedra',a:'a que Fala com os Rostos',c:'a velha que conversa com as paredes',i:78,f:1,m:'as ruas',o:'visita cada casa e conta as notícias para o rosto',r:{wila:'ensina a ouvir',ixa:'sabe o nome de todo rosto dela'},j:'Termina a frase como se alguém tivesse respondido.',h:'Ninguém sabe a idade dela. Ela diz que tem a idade da primeira casa.',v:{fem:1,dress:1,cloak:1,c1:0x4a2a1e,hairLen:.3},
+   t:'Bom dia, Tomás. Bom dia, Kusi. Este aqui é novo; diga seu nome, que eu apresento.',d:['Rosto que ninguém visita esquece. Eu visito todos.','A névoa não entra na mesa porque aqui todo mundo é lembrado.'],u:'De noite eu falo baixo. Eles dormem.',w:'Vento é a resposta deles. Hoje estão falantes.',g:[10,'A quinta cabeça me pediu um nome. Eu disse que não tinha nenhum sobrando.',null],k:['Esquecidos pela névoa viram os Sem Rosto. Andam pela terra vermelha procurando um. A quinta cabeça chama por eles.'],s:null},
+  kenu:{casa:'oficina',n:'Kenu Talha-Torto',a:'o Aprendiz',c:'o rapaz de dedos cortados',i:19,m:'a oficina',o:'desbasta pedra e erra os narizes',r:{ixa:'aprende com ela',yaru:'deixa o menino riscar os blocos'},j:'Esconde as mãos quando fala de trabalho.',h:'Quer talhar o primeiro rosto antes dos vinte. Falta um ano e um nariz.',v:{fem:0,dress:0,c1:0x8a5a3a},
+   t:'Não olhe o nariz daquela casa. Fui eu.',d:['A Ixa diz que pedra não perdoa. Mas ela esquece rápido.','O andaime da quinta cabeça é meu. Não suba de noite.'],u:'De noite eu treino nariz em barro. Ninguém vê.',w:'Vento faz o cinzel escorregar. Mais um nariz torto.',g:[11,'Ontem o andaime amanheceu mais alto. Eu não subi.',null],k:['Lá dentro da quinta cabeça tem cinzel que não é nosso. Ferro preto, de antes da névoa.'],s:null},
+  yaru:{casa:'c2',n:'Yaru Risca-Chão',a:'o Menino dos Rostos',c:'o menino de graveto na mão',i:9,m:'a praça',o:'risca rostos no chão de pedra',r:{tumaq:'sobe no pescoço da cabeça norte',kenu:'risca os blocos dele'},j:'Desenha o seu rosto no chão enquanto você fala.',h:'Nasceu em Ukhumar. Já tem um rosto riscado em cada laje da praça.',v:{fem:0,dress:0,c1:0xa06a3a},kid:1,
+   t:'Fica parado. Pronto: agora você mora aqui no chão.',d:['A Wila não pode se olhar. Eu desenho ela para ela.','O vento apaga os riscos. Eu faço de novo.'],u:'De noite eu não risco. Mamãe diz que o desenho acorda.',w:'Hoje o vento apagou o seu. Faço outro.',g:[9,'Risquei um rosto que eu não conheço. Ele estava no chão de manhã, mais fundo.',null],k:['O rosto sem dono é igual ao que eu risquei. Eu vi pela boca da quinta cabeça.'],s:null}};
+  const porta={};for(const c of C.CASAS)if(c.porta){const p={x:c.porta.x,z:c.porta.z,c:{gente:[],ukh:1}};V8.rotina.portas.push(p);porta[c.id]=p;}
+  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(u,v);return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,porta[c.id].x,porta[c.id].z,'recolhido'];
+  /* o nascer do sol: todos em volta do lago, de costas para ele, olhando a cidade */
+  const sol=k=>{const a=k/8*Math.PI*2+.2;return P(5.9,Math.cos(a)*(LAGO.r+2.4),Math.sin(a)*(LAGO.r+2.4),'posto',Math.cos(a),Math.sin(a));};
+  const pe=(q,o=1)=>{const a=q.a;return[Math.cos(a)*(RM-14-q.l*.62-o-1),Math.sin(a)*(RM-14-q.l*.62-o-1)];};
+  const OF=OFICINA,PR=PRESENTES,fr=(c,o)=>[c.u+c.du*(c.d/2+o),c.v+c.dv*(c.d/2+o)],ca=k=>[Math.cos(CABECAS[k].a),Math.sin(CABECAS[k].a)];
+  const ESCALA={
+   ixa:c=>[sol(0),P(7,OF.u,OF.v,'trabalho',OF.du,OF.dv),P(12.5,...fr(OF,4),'posto',OF.du,OF.dv),P(14,OF.u,OF.v,'trabalho',OF.du,OF.dv),D(21,c)],
+   tumaq:c=>[sol(1),P(7,...pe(CABECAS[0]),'trabalho',...ca(0)),P(11,...pe(CABECAS[1]),'trabalho',...ca(1)),P(14,...pe(CABECAS[2]),'trabalho',...ca(2)),P(17.5,...pe(CABECAS[3]),'trabalho',...ca(3)),D(20.8,c)],
+   nayra:c=>[sol(2),P(7.2,-14,12,'trabalho',1,0),P(12,-16,-14,'trabalho',0,1),D(20.5,c)],
+   achu:c=>[sol(3),P(7,PR.u,PR.v,'trabalho',PR.du,PR.dv),D(21,c)],
+   wila:c=>[sol(4),P(7.4,LAGO.r+5,4,'posto',1,0),P(11,-LAGO.r-6,-3,'posto',-1,0),P(15,LAGO.r+5,4,'posto',1,0),D(20.4,c)],
+   sumi:c=>[sol(5),P(7.6,-30,20,'posto',0,1),P(10,20,-30,'posto',0,-1),P(13,-50,-4,'posto',-1,0),P(16,30,22,'posto',0,1),D(20,c)],
+   kenu:c=>[sol(6),P(7.1,OF.u+1.5,OF.v-1,'trabalho',OF.du,OF.dv),P(12,QUINTA.u-QUINTA.l/2-4,3,'trabalho',1,0),P(15,OF.u+1.5,OF.v-1,'trabalho',OF.du,OF.dv),D(21,c)],
+   yaru:c=>[sol(7),P(7.5,-8,-16,'posto',0,-1),P(10.5,...pe(CABECAS[3],3),'posto',1,0),P(13,12,14,'posto',1,0),P(16,-20,6,'posto',-1,0),D(19.5,c)]};
+  for(const id in N){const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+    if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+  /* ================= CAMINHO: GRADE SOBRE A MESA ================= */
+  const CL=.8,Uo=-RM-34,Vo=-RM-2,NU=Math.ceil((RM+2-Uo)/CL),NV=Math.ceil((RM+2-Vo)/CL);let livre=null;/* a mesa e a rua da Chegada */
+  const idx=(u,v)=>{const a=Math.round((u-Uo)/CL),b=Math.round((v-Vo)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>Uo+(i%NU)*CL,cv=i=>Vo+(i/NU|0)*CL;
+  const mapa=()=>{livre=new Uint8Array(NU*NV);const p=new T3.Vector3();for(let i=0;i<livre.length;i++){const u=cu(i),v=cv(i);const[x,z]=mundo(u,v);p.set(x,0,z);V8.ukhumarBate(p,.36);if(hyp(p.x-x,p.z-z)>.02)continue;livre[i]=1;}};
+  const perto=(u,v)=>{const i=idx(u,v);if(i<0)return-1;if(livre[i])return i;let b=-1,bd=1e9;for(let a=-6;a<=6;a++)for(let c=-6;c<=6;c++){const j=i+a+c*NU;if(j>=0&&j<livre.length&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;b=j;}}return b;};
+  const reto=(a,b)=>{const u0=cu(a),v0=cv(a),u1=cu(b),v1=cv(b),n=Math.ceil(hyp(u1-u0,v1-v0)/.3);for(let i=1;i<=n;i++){const j=idx(u0+(u1-u0)*i/n,v0+(v1-v0)*i/n);if(j<0||!livre[j])return false;}return true;};
+  V8.rotaUkh=(x0,z0,x1,z1)=>{if(!livre)mapa();const[a0,b0]=local(x0,z0),[a1,b1]=local(x1,z1),s=perto(a0,b0),f=perto(a1,b1);if(s<0||f<0)return null;
+    const de=new Int32Array(livre.length).fill(-2),Q=[f];de[f]=-1;
+    for(let k=0;k<Q.length&&de[s]===-2;k++){const i=Q[k],a=i%NU;for(const d of[1,-1,NU,-NU]){const j=i+d;if(j<0||j>=livre.length||(d===1&&a===NU-1)||(d===-1&&a===0)||de[j]!==-2||!livre[j])continue;de[j]=i;Q.push(j);}}
+    if(de[s]===-2)return null;const L=[];for(let i=s;i>=0;i=de[i])L.push(i);const O=[];let k=0;while(k<L.length-1){let m=Math.min(L.length-1,k+50);while(m>k+1&&!reto(L[k],L[m]))m--;O.push(mundo(cu(L[m]),cv(L[m])));k=m;}if(!O.length)O.push(mundo(cu(f),cv(f)));return O;};
+  /* ================= DORMIR DE LONGE ================= */
+  const olha=v=>{const h=dayCycle.hour,L=G[v.p]&&G[v.p].z;if(!L)return;let q=L[L.length-1];for(const e of L)if(h>=e[0])q=e;return q[4];};
+  V8.geloUkh=(v,dist)=>{if(dist>140){if(!v.gelo){if(v.dentro)V8.rotina.sai(v);v.gelo=true;v.dentro=true;v.rt=null;}v.parado=true;return true;}
+    if(v.gelo){v.gelo=false;v.dentro=false;const s=villagerSchedule(v);v.pos.set(s.x,0,s.z);collide(v.pos,.36,'vila');v.sc=null;v.rt=null;if(v.mv){v.mv.t=0;v.mv.esp=0;}}
+    const m=v.mv;if(m&&v.sc&&(v.schedMode==='posto'||v.schedMode==='trabalho')){const a=olha(v);if(a!==undefined){m.base=a;m.bx=v.sc.x;}}return false;};
+  C.gente=Object.keys(E).filter(id=>E[id].ukh).map(id=>E[id]);
+}
+
+/* ---------- V8.27d — UKHUMAR: DENTRO DA QUINTA CABEÇA ----------
+   A quinta cabeça está oca. Ninguém cavou: a sala já estava lá quando a Ixa começou o
+   bloco. As paredes são rostos começados, todos de olhos fechados. No chão, deitado, um
+   rosto inteiro, pronto, sem dono: o dos esquecidos pela névoa, que viram os Sem Rosto.
+   Ele quer um rosto. Quem entra escolhe: dar o seu (a cabeça fica pronta com ele, e você
+   nunca mais se olha no lago) ou quebrar o rosto sem dono. Zona própria, como a cripta. */
+{
+  const C=V8.ukhumar,{QUINTA,mundo,ang}=C,NOME='O Rosto Sem Dono',ID='semDono';
+  const Z='cabeca',cx=1350,cz=-256,fy=-16,W=18,D=18,HH=9;
+  ZONES[Z]={name:'Dentro da Quinta Cabeça',sub:'aqui ninguém tem rosto ainda',fy,cx,cz};wallsByZone[Z]=[];
+  {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy:_f(zone,x,z);};}
+  const verM=new T3.MeshStandardMaterial({color:0x7a3a24,roughness:.95});
+  const calM=new T3.MeshStandardMaterial({color:0xd8c8a0,roughness:.8});
+  /* ================= A SALA ================= */
+  ibox(Z,W,.4,D,cx,fy-.2,cz,stoneD);ibox(Z,W,.4,D,cx,fy+HH+.2,cz,stoneD);
+  wallSeg(Z,cx,cz-D/2,W,.8,HH,stoneD);wallSeg(Z,cx,cz+D/2,W,.8,HH,stoneD);wallSeg(Z,cx-W/2,cz,.8,D,HH,stoneD);wallSeg(Z,cx+W/2,cz,.8,D,HH,stoneD);
+  /* as paredes: rostos começados, de olhos fechados (uma risca de cal onde seria o olho) */
+  for(const s of[-1,1])for(let k=0;k<4;k++){const z=cz-6+k*4,x=cx+s*(W/2-.6);
+    const f=new T3.Mesh(new T3.BoxGeometry(.5,3.4,2.6),verM);f.position.set(x,fy+3.2,z);scene.add(f);
+    for(const e of[-1,1]){const o=new T3.Mesh(new T3.BoxGeometry(.06,.08,.55),calM);o.position.set(x-s*.27,fy+3.8,z+e*.6);scene.add(o);}
+    if(k%2){const n=new T3.Mesh(new T3.BoxGeometry(.4,.8,.35),verM);n.position.set(x-s*.4,fy+3.2,z);scene.add(n);}}
+  /* o rosto deitado, no meio, do tamanho de um homem deitado três vezes */
+  const deitado=new T3.Group();{const b=new T3.Mesh(new T3.BoxGeometry(3.4,.9,5),verM);b.position.y=.45;deitado.add(b);
+    for(const e of[-1,1]){const o=new T3.Mesh(new T3.BoxGeometry(.7,.06,.3),calM);o.position.set(e*.8,.93,-1);deitado.add(o);}
+    const n=new T3.Mesh(new T3.BoxGeometry(.5,.5,1.1),verM);n.position.set(0,1.1,.1);deitado.add(n);
+    const m=new T3.Mesh(new T3.BoxGeometry(1.3,.06,.2),new T3.MeshBasicMaterial({color:0x070403}));m.position.set(0,.93,1.3);deitado.add(m);}
+  deitado.position.set(cx,fy,cz+1);scene.add(deitado);propCollider(Z,cx,cz+1,3.6,5.2);
+  torchAt(Z,cx-6,cz-7);torchAt(Z,cx+6,cz-7);torchAt(Z,cx-6,cz+7);torchAt(Z,cx+6,cz+7);candleCluster(Z,cx,cz+4.6,5);
+  lorePlaque(Z,cx+5,cz-8.4,'Riscado fundo na pedra, letra de criança: «Quem não é lembrado vira ninguém. Ninguém quer ser alguém.» Por cima, na letra da Ixa: «Não fui eu que talhei esta sala.»');
+  /* ================= ENTRAR E SAIR ================= */
+  const A=C.cabeca={fase:0,e:null,mais:[],fim:0,deu:0,entrou:0,cd:0};
+  {const[x,z]=mundo(QUINTA.boca.u,QUINTA.boca.v);
+   addInteract('vila',x,z,2.6,'Entrar pela boca da quinta cabeça',()=>{if(!A.entrou){A.entrou=1;flashPrompt('A boca é baixa. Lá dentro o vento não entra, e a pedra está morna.');}teleport(Z,cx,cz-D/2+2.6,0);});}
+  addInteract(Z,cx,cz-D/2+1.8,2.4,'Sair pela boca',()=>{if(A.fase>0)return flashPrompt('A boca está fechada por rostos que não estavam lá.');const[x,z]=mundo(QUINTA.boca.u-2.6,QUINTA.boca.v);teleport('vila',x,z,ang(-1,0));});
+  /* ================= ELE ================= */
+  const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
+  const some=m=>{tira(A.e);A.mais.forEach(tira);A.e=null;A.mais=[];A.fase=0;A.cd=15;deitado.visible=!A.fim&&!A.deu;const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};
+  const semRosto=(x,z)=>{const e=makeEnemy(Z,x,z,{hp:180,dmg:18,speed:2.6,aggro:40,souls:320,name:'Sem Rosto',armor:0x6a3a28,cloth:0x3a2018,hood:true});e.state='chase';e.alert=3;return e;};
+  const fim=()=>{const e=A.e;A.e=null;A.fase=0;A.fim=gameDay||1;A.mais.forEach(tira);A.mais=[];if(e)setTimeout(()=>tira(e),2500);deitado.visible=false;
+    setTimeout(()=>showDialogue('O rosto sem dono','Ele racha da testa ao queixo e cai em pó vermelho. Por um instante o pó tem rostos, muitos, e todos abrem os olhos ao mesmo tempo. Depois é só pó. Lá fora, o vento para de assobiar nas bocas das cabeças.'),1200);
+    V8.lembra&&V8.lembra('ixa','quebrou o rosto que eu não talhei',4);V8.lembra&&V8.lembra('tumaq','a quinta cabeça esfriou',4);V8.lembra&&V8.lembra('sumi','os Sem Rosto não têm mais para onde ir',3);
+    V8.espalha&&V8.espalha('Em Ukhumar, o vento parou de assobiar.','Dizem que alguém de fora entrou na quinta cabeça e quebrou o rosto sem dono. Os Sem Rosto continuam na terra vermelha, mas agora não procuram nada.');};
+  const acorda=()=>{A.fase=1;deitado.visible=false;
+    A.e=makeEnemy(Z,cx,cz+1,{hp:1050,dmg:28,speed:2.1,aggro:40,souls:3600,boss:true,bossId:ID,name:NOME,scale:1.45,armor:0x7a3a24,cloth:0x3a1a10,hood:true,onDeath:fim});A.e.state='chase';A.e.alert=3;
+    showDialogue('O rosto sem dono','O rosto deitado se levanta inteiro, como uma porta. Atrás dele não há corpo, só o que a névoa esqueceu. A boca não se mexe, mas você ouve: «Então eu tomo.»');noiseBurst(2.4,180,.14);camShake=Math.max(camShake,.4);};
+  addInteract(Z,cx-2.6,cz+1,2.6,'Olhar o rosto deitado',()=>showDialogue('O rosto deitado','Um rosto inteiro, de olhos fechados, sem nome no pé. Parece com todos e com ninguém. Quando você se aproxima, ele muda um pouco, devagar, na direção do seu. Falta pouco. Falta você.'),{cond:()=>!A.fim&&!A.deu&&A.fase===0});
+  addInteract(Z,cx+2.6,cz,2.6,'Dar o seu rosto',()=>{A.deu=gameDay||1;C.rostoDado=1;deitado.visible=false;player.moedas=player.moedas||{};player.moedas.presente=(player.moedas.presente||0)+3;typeof addKarma==='function'&&addKarma(6,'Deu o próprio rosto a quem não tinha.');
+    showDialogue('O seu rosto','Você se deita ao lado dele, de olhos fechados. A pedra fica morna, depois quente, depois é você. Quando levanta, o rosto deitado tem a sua testa e o seu queixo, e lá fora a quinta cabeça amanhece com os dois olhos. Achu deixa três presentes na sua mão sem pedir gesto. Ninguém mais em Ukhumar olha você nos olhos: é respeito. Você nunca mais vai se olhar no lago.');
+    V8.lembra&&V8.lembra('ixa','deu o rosto para a quinta cabeça',6);V8.lembra&&V8.lembra('wila','agora também não pode se olhar',4);V8.lembra&&V8.lembra('yaru','o rosto que eu risquei era o dele',3);
+    V8.espalha&&V8.espalha('Em Ukhumar, a quinta cabeça ficou pronta.','Dizem que alguém de fora deu o próprio rosto aos esquecidos. Os Sem Rosto da terra vermelha pararam de procurar.');},{cond:()=>!A.fim&&!A.deu&&A.fase===0});
+  addInteract(Z,cx,cz+4.2,2.6,'Quebrar o rosto',()=>{if(A.cd>0)return flashPrompt('O rosto ainda está quente da última vez. Espere.');acorda();},{cond:()=>!A.fim&&!A.deu&&A.fase===0});
+  /* ================= TEMPO ================= */
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(A.cd>0)A.cd-=dt;
+    if(A.fase>0){if(player.dead||player.zone!==Z){some(player.dead?null:'Atrás de você, o rosto deita de novo e espera.');return;}
+      const e=A.e;if(e&&A.fase===1&&e.hp/e.maxHp<=.5){A.fase=2;A.mais.push(semRosto(cx-5,cz-5),semRosto(cx+5,cz-5));
+        showDialogue(NOME,'As paredes abrem os olhos. Dois rostos começados se soltam da pedra e descem, com corpo de névoa e passo de gente. São os Sem Rosto: vieram porque ele chamou.');noiseBurst(2,140,.16);camShake=Math.max(camShake,.45);}}};
+  /* ================= GUARDAR ================= */
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),ukhumarCabeca:{fim:A.fim,deu:A.deu,entrou:A.entrou}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.ukhumarCabeca||{};A.fim=+q.fim||0;A.deu=+q.deu||0;A.entrou=+q.entrou||0;C.rostoDado=A.deu?1:0;deitado.visible=!A.fim&&!A.deu;if(A.fase)some(null);};
 }
 
 /* ---------- V8.19 — A PRAÇA E A BORDA DA VILA ----------
