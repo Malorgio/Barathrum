@@ -9,7 +9,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 | Lugar | Estrada | Chão hoje |
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
-| Ferrugal, noroeste, 2,6 km | falta | serra só de horizonte, sem chão para pisar |
+| Ferrugal, noroeste, 2,9 km | estrada e cidade por fora | terraços, escada, trilho, elevador e laje da galeria; faltam gente, interiores e chefe |
 | Sete Selos, nordeste, 3,3 km | falta | idem; a estrada passaria por cima dos interiores, guardados entre x 240 e 1140 |
 | Derradeira, oeste, 4 km | falta | idem |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
@@ -51,7 +51,8 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | 1. Terreno, estradas e planta | 100% |
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; 15 das 16 casas novas por dentro |
 | 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
-| 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
+| 3. Ferrugal | estrada e exterior prontos |
+| 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
 | 9. Economia e caravana | caravana da estrada velha entre a vila e Salmoura no código (`85d-caravana.js`), sem teste no jogo |
 | 10. Auditoria, travessia, desempenho | 0% |
@@ -135,3 +136,67 @@ Prévias: `previas/34-salmoura.jpg` e `previas/35-gente-de-salmoura.jpg`. Códig
 Medido com os moradores presentes. Dentro da capela: 35,6 de média às 11h e 33,0 às 22h. Na praça, medições repetidas variaram de 28,8 a 38,9 com o mesmo número de chamadas de desenho; a variação é da máquina, não da capela. Houve um engasgo isolado de cerca de 0,1 s na praça.
 
 De muito longe, o farol ainda brilha pouco à noite; depende da etapa de cor. Ainda falta a chefe da capela.
+
+
+## Ferrugal
+
+Arquivos: `16b-noroeste.js` (estrada e vale), `16c-ferrugal.js` (planta, colisão, elevador), `84b-estrada-ferrugal.js` (chão em células), `88g-ferrugal.js` (obra).
+
+A estrada sai do portão noroeste, sobe o Colo da Forja em zigue-zague (cinco lances), passa a sela a 119 m e desce 2,9 km pelo Vale da Fuligem. Tem marcos, três sinos de curva, dois abrigos e o Marco da Forja.
+
+A cidade sobe a encosta da Bigorna:
+
+- A praça e cinco terraços de 7 m, cada um seguro por um muro de cantaria com contrafortes.
+- Uma escada de 28 degraus por lance sobe pelo meio, entre muretas.
+- 25 casas de pedra com telhado de ardósia, chaminé com fumaça e janelas que acendem à noite.
+- Na praça ficam a forja (alpendre, fornalha acesa, bigorna, carvão), a Casa do Turno (torre, sino e quadro dos turnos), a cantina e o armazém.
+- Um trilho inclinado sobe da praça ao guincho, com um vagonete que vai e volta.
+- No terraço de cima, o paredão segura a montanha. A gaiola do elevador sobe 16 m até a laje da galeria velha, onde uma grade fechada leva à próxima fase.
+
+O chão que se vê fica 30 cm abaixo do que se pisa, e o pé de cada muro recua 2,6 m (`V8.ferrugalVis`). Assim, o piso e o muro cobrem o degrau que a malha de 1,7 m não desenha. A névoa profunda recua perto da cidade (`V8.nevoaLonge`, gancho em 12-ar).
+
+Medido no app de teste às 10h30:
+
+| Lugar | FPS | Chamadas de desenho |
+|---|---|---|
+| Praça | 60 | 75 |
+| Terraço 3 | 60 | 67 |
+| Laje | 60 | 57 |
+
+Na estrada, um robô a 6,5 m/s fez média de 33 FPS (Salmoura: 37,5).
+
+Testes:
+
+- Muro e mureta seguram.
+- O elevador sobe e desce com o jogador.
+- Da laje não se cai.
+- O pé fica a 3 cm do chão na praça e a 10–22 cm dentro dos degraus.
+
+Gente (`88h-ferrugal-gente.js`): dez moradores com rotina por turno.
+
+- O Mestre do Turno, a Mestra da Forja, o fundidor, o carvoeiro, a cantineira, o do armazém, o do guincho, a afiadora, a viúva do turno vazio e um aprendiz.
+- O sino da Casa do Turno bate três vezes às 6h, às 14h e às 22h.
+- O fundidor faz o turno da noite e não obedece ao toque de recolher.
+- Para andar, usam uma grade de 0,8 m sobre os terraços que só passa onde o degrau tem menos de 60 cm. Assim sobem pela escada e nunca pelo muro.
+- Testado: às 7h30 todos estavam no posto. Às 15h24 os que voltam para casa entraram depois de subir a escada.
+- Os segredos de todos apontam para a galeria e para os cinco do Turno Perdido.
+
+Por dentro: a Casa do Turno e a cantina abrem. Têm parede de 30 cm com vão de porta e uma lamparina que acende quando você entra.
+- Casa do Turno: o quadro dos turnos, onde a sétima fila tem quatro riscos e nenhum corte. A torre do sino ficou atrás da casa, porque o trilho passa na frente.
+- Cantina: a mesa comprida e as cinco tigelas à parte, sempre mornas.
+- As outras casas ficam fechadas, como em Salmoura.
+
+A galeria que respondeu (`88i-ferrugal-galeria.js`):
+
+- A corrente da grade da laje se quebra e a grade abre.
+- Um túnel escorado de 30 m, com os trilhos do vagonete, leva à câmara do quinto turno: cinco bigornas e o quadro com a sétima fila aberta.
+- A batida (três, pausa, três) se ouve da cidade e fica mais forte perto da laje.
+- A montanha fica inteira por fora; o chão da galeria é só o que se pisa.
+
+O Turno Perdido:
+
+- Ao entrar na câmara, o capataz (820 de vida) e dois mineiros acordam.
+- Com metade da vida dele, chegam os outros dois do turno pelo túnel.
+- Se você sai da galeria ou morre, eles voltam para as bigornas.
+- Vencido o turno, "Riscar o quinto" no quadro da câmara fecha a fila, rende o Giz de osso e muda o que Celina, Agostinho e Brígida lembram.
+- O estado fica no save: chefe vencido, quadro riscado e grade aberta.

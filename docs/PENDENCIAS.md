@@ -26,7 +26,6 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Escala das casas revista (planta +35%, pé-direito +25%)
 - [x] Pés no chão em Salmoura (o corpo flutuava 67 cm)
 - [x] Mais três crianças: Dico, Tilde e Ivo (da outra branch de Salmoura)
-- [ ] Chefe da capela: a mulher que todos chamam de acidente
 - [ ] Chefe da capela: a mulher que todos chamam de acidente (luta feita em `88f-acidente.js`, a primeira do acordo; falta lutar no Mac e medir o FPS)
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
@@ -40,7 +39,10 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 
-- [ ] Ferrugal: estrada, chão, cidade, gente, galeria e chefe
+- [x] Ferrugal: estrada, chão e cidade por fora (terraços, escada, trilho, elevador)
+- [x] Ferrugal: gente e rotina dos turnos
+- [x] Ferrugal: Casa do Turno e cantina por dentro, a galeria e o Turno Perdido
+- [x] Ferrugal: o "pé a 41 cm" no m1050 era leitura falsa: o raio pegava a malha do vale, que ali é descartada no shader; o pé fica a 2–3 cm da estrada
 - [ ] Sete Selos: estrada, chão, cidade, gente, porão dos contratos e chefe
 - [ ] Derradeira: estrada, chão, cidade, gente
 - [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
