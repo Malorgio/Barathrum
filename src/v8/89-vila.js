@@ -10,7 +10,7 @@
     for(let i=0;i<p.count;i++){const x=p.getX(i)*sx,y=p.getY(i)*sy,z=p.getZ(i)*sz,X=Math.abs(n.getX(i)),Y=Math.abs(n.getY(i)),Z=Math.abs(n.getZ(i)),q=Y>X&&Y>Z?[x,z]:X>Z?[z,y]:[x,y];u[i*2]=q[0]*.42+a;u[i*2+1]=q[1]*.42+b;}g.setAttribute('uv',new THREE.BufferAttribute(u,2));return g;};
   /* pedra maciça dos mais antigos. Base: "tx_rm_grayrock_01", de Max Shawabkeh (uso livre); aqui ela clareia, perde cor e ganha relevo e líquen */
   const megT=tela(512,512,(g)=>{g.fillStyle='#8a867e';g.fillRect(0,0,512,512);}),megB=tela(512,512,(g)=>{g.fillStyle='#808080';g.fillRect(0,0,512,512);});megT.colorSpace=THREE.SRGBColorSpace;
-  const megaM=new THREE.MeshStandardMaterial({map:megT,bumpMap:megB,bumpScale:1.7,roughness:.97,vertexColors:true,color:0xffffff});megaM.userData.v8a=true;
+  const megaM=new THREE.MeshStandardMaterial({map:megT,bumpMap:megB,bumpScale:1.7,roughness:.97,vertexColors:true,color:0xffffff});megaM.userData.v8a=true;V8.megaM=megaM;
   {const im=new Image();im.onload=()=>{const g=megT.image.getContext('2d'),b=megB.image.getContext('2d');g.drawImage(im,0,0,512,512);const D=g.getImageData(0,0,512,512),B=b.createImageData(512,512),d=D.data;let m=0;for(let i=0;i<d.length;i+=4)m+=d[i]+d[i+1]+d[i+2];m/=d.length*.75;
      for(let y=0;y<512;y++)for(let x=0;x<512;x++){const i=(y*512+x)*4,l=(d[i]+d[i+1]+d[i+2])/3/m,q=Math.pow(clamp(l*.5,0,1.6),.62),X=x/512*6.2832,Y=y/512*6.2832,n=V8.fbm(Math.cos(X)*1.4+5,Math.sin(X)*1.4+Math.cos(Y)*1.4+Math.sin(Y)*.9+7,4),li=ss(.56,.66,n)*ss(.5,.75,q),v=66+q*58+(n-.5)*70;
        d[i]=clamp(mix(v*1.02,134,li*.5),0,255);d[i+1]=clamp(mix(v*.99,140,li*.5),0,255);d[i+2]=clamp(mix(v*.93,108,li*.6),0,255);B.data[i]=B.data[i+1]=B.data[i+2]=clamp(q*175,0,255);B.data[i+3]=255;}
@@ -66,7 +66,7 @@
     else if(g.id==='ukhumar'){for(const s of[-1,1]){const[x,z]=P(s*(H+.25));mega(x,z,1.25,4.4,.95,g.ry,0,s*.03,.8);bloqueia(x,z,.72);}const[x,z]=P(0);em(x,z,megaM).push([V8.blocoG,M4(x,y0+3.45,z,0,g.ry,.02,H*2+2.0,.85,1.05),.86]);pende(0,y0+3.02,1.4);const p=pe(H-.5,0,y0+2.9);lampiao(p.x,p.y,p.z,g.ry);}
     else{for(const s of[-1,1]){const[x,z]=P(s*(H+.2));mega(x,z,1.1,s>0?4.6:2.6,.85,g.ry,0,s>0?-.07:.12,.75);bloqueia(x,z,.66);}const[x,z]=P(-H-2.2,1.2);em(x,z,megaM).push([V8.blocoG,M4(x,h_(x,z)+.25,z,.12,g.ry+.5,1.45,.8,2.6,.8),.7]);bloqueia(x,z,.8);const p=pe(H-.25,.5,y0+2.4);pau(mad,pe(H+.3,.5,y0+2.45),pe(H-.45,.5,y0+2.45),.09,.09,.7,{lado:V(0,1,0)});lampiao(p.x,p.y,p.z,g.ry);}
     /* o nome do caminho, na altura do olho, do lado de dentro e de fora */
-    {const f=-2.4,a=g.w/2+.75,p=pe(a,f,0),b=h_(p.x,p.z),i=ids.indexOf(g.id);pau(mad,V(p.x,b-.3,p.z),V(p.x,b+2.25,p.z),.15,.15,.8,{lado});bloqueia(p.x,p.z,.2);const G=new THREE.BoxGeometry(1.5,.36,.055),u=G.attributes.uv;for(let k=0;k<u.count;k++){const fr=k>=16;u.setXY(k,fr?.04+u.getX(k)*.92:u.getX(k)*.02,1-(i+(1-(fr?u.getY(k):.1))*.86+.07)/6);}em(p.x,p.z,placaM).push([G,M4(p.x,b+1.86,p.z,0,g.ry+Math.PI,r_(-.035,.035)),1.5]);}}
+    {const cand=[1,-1].flatMap(sd=>[3.2,4.4].map(f=>pe(sd*(g.w/2+1.9),f,0))),livre=q=>!casaPerto(q.x,q.z,1.8)&&!noMuro(q.x,q.z)&&!bate(q.x,q.z,.9)&&ruaD(q.x,q.z)>.9,p=cand.find(livre)||cand[0];V8.placa(p.x,p.z,[{nome:NOME[g.id],para:g.ry},{nome:'A Fogueira',para:g.ry+Math.PI}],{ry:g.ry});}}
 
   /* ================= O ANEL: POSTE, BRAÇO, SINO ================= */
   {const L=[];for(let i=0;i<ANEL.length;i++){const a=ANEL[i],b=ANEL[(i+1)%ANEL.length],n=Math.max(1,Math.round(hyp(b[0]-a[0],b[1]-a[1])/1.2));for(let k=0;k<n;k++)L.push([mix(a[0],b[0],k/n),mix(a[1],b[1],k/n),Math.atan2(b[0]-a[0],b[1]-a[1])]);}
@@ -121,4 +121,5 @@
   /* gente longe não projeta sombra: ninguém vê e custa um corpo inteiro */
   {const t0=V8.tickPoderes;let T=0;V8.tickPoderes=function(dt){t0(dt);if((T-=dt)>0)return;T=.4;for(const v of villagers){if(!v.g)continue;const s=!v.dentro&&hyp(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<17;if(v.somb===s)continue;v.somb=s;v.g.traverse(m=>{if(m.isMesh){if(m.userData.cs===undefined)m.userData.cs=m.castShadow;m.castShadow=s&&m.userData.cs;}});}};}
   const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);const h=dayCycle.hour,a=Math.max(ss(17.2,18.6,h),ss(7.4,6.2,h));glM.opacity=a*(.82+.12*Math.sin(performance.now()*.011)+.06*Math.sin(performance.now()*.027));const v=a>.02&&player.zone==='vila';for(const s of luzes)s.visible=v;};
+  V8.placaFim();
 }

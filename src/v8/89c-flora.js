@@ -21,7 +21,7 @@
     ['orelhaFria','Orelha-fria',[[68,-8,22,3]],['degelo','colheita','cinzas'],()=>depoisChuva(),3,2,15,.04,'Parece a orelha-de-viúva, sem o anel. A seiva escurece no corte. Fera come e deita.','tronco morto à sombra'],
     ['raizFerro','Raiz-de-ferro',[[-126,-104,30,3]],['inverno'],()=>true,2,6,34,.12,'Raiz cinzenta e dura que racha a pedra da encosta. Dá fôlego. Cobra do coração.','montanha'],
     ['resina','Resina de pinho',[[-118,62,34,5],[68,-8,20,2]],TODAS,()=>true,3,2,6,.08,'Lágrima âmbar no tronco do pinho. Cola, acende e perfuma.','bosque'],
-    ['palida','Pálida de Stonerange',[[92,30,9,1]],TODAS,()=>noite(1,5),3,6,140,.02,'Flor sem cor, quase transparente, entre as pedras do círculo. Só três por estação. Dizem que quem a usa vê na névoa, e que a névoa vê de volta.','entre as pedras']];
+    ['palida','Pálida do Círculo Ancestral',[[92,30,9,1]],TODAS,()=>noite(1,5),3,6,140,.02,'Flor sem cor, quase transparente, entre as pedras do círculo. Só três por estação. Dizem que quem a usa vê na névoa, e que a névoa vê de volta.','entre as pedras']];
   /* ---- mercadoria: entra na tabela de bens, no mercado e no inventário, com frescor ---- */
   const IT=V8.ITENS,MO=V8.MO;
   for(const s of SP){const[id,nome,,,,,,base,kg,sinal]=s;GOODS[id]={name:nome,base,kg};market.prices[id]=base;market.trend[id]=0;market.stock[id]=4;

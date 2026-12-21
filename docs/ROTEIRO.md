@@ -124,7 +124,7 @@ Conta ouro e sinos fundidos [R]. Aceita tributo uma vez e se enfurece se pegarem
 | A cripta | O Guardião e o badalo; os pregos compridos que alguém tira por dentro | [R] |
 | A mina da vila | A batida que responde, a mesma de Ferrugal | [R + M] |
 | A catedral | O Bispo Oco, o banquete, o livro do primeiro padre | [R + M] |
-| Stonerange | A terceira pedra, com o nome antigo da Ymra | [R] |
+| Círculo Ancestral | A terceira pedra, com o nome antigo da Ymra | [R] |
 | A terra arada | Sulcos retos que, vistos da Viúva, formam uma lista de nomes | [R + S] |
 | O Covil | Pedra morna, neve que não para no ombro, o monte | [R + M] |
 | O Circo do Sino | A geleira que canta no degelo; o cervo branco | [R + S] |
@@ -279,7 +279,7 @@ São os “famosos” do vale: ninguém vivo os conheceu direito, mas todo mundo
 | A primeira do acordo [R] | A afogada do ano em que a estrada sumiu; o nome nunca foi escrito | Salmoura |
 | Os Sete Credores [R + nomes N] | Compraram o sino maior e o contrato de Sete Selos; um selo sempre vago | Sete Selos, Salmoura |
 | Mestre Gundar [N] | Chefe do turno que deixou a forja de Ferrugal apagar e não subiu | Ferrugal, forja da vila |
-| O Primeiro Rosto [N] | O escultor que talhou o primeiro rosto de Ukhumar, o próprio | Ukhumar, Stonerange |
+| O Primeiro Rosto [N] | O escultor que talhou o primeiro rosto de Ukhumar, o próprio | Ukhumar, o Círculo Ancestral |
 | Capitão Heitor [R] | Saiu para fechar o portão norte; o portão estava fechado por fora | Vila, Derradeira |
 | Orbelkampaxis [R] | O Avarento; o vale é o monte dele [M] | Em toda parte, como marca de posse |
 
@@ -389,7 +389,7 @@ Cidade ainda não construída no jogo. Moradores novos [N]: o velho Oru, que esc
 
 **Quem:** Ymra e Bento Forno-Frio [R]. A Ymra nasceu na vila com outro nome, que está debaixo da terceira pedra [R]. A filha do Bento saiu para as pedras há vinte anos, e ele ainda assa um pão a mais [R]. São a mesma pessoa, e só o elenco sabe disso [R].
 
-- **Tarefa:** cavar sob a terceira pedra de Stonerange, que já existe no jogo, e depois achar em Ukhumar um rosto de moça com as mãos marcadas de forno [N]. Ela deu o rosto para passar pelas pedras e voltou com outro nome.
+- **Tarefa:** cavar sob a terceira pedra do Círculo Ancestral, que já existe no jogo, e depois achar em Ukhumar um rosto de moça com as mãos marcadas de forno [N]. Ela deu o rosto para passar pelas pedras e voltou com outro nome.
 - **Item:** *Plaquinha de chumbo.* “Letra de criança, enterrada com cuidado de adulto. Em Ukhumar, quem troca de nome enterra o velho onde possa voltar a buscá-lo.”
 - **Escolha:** contar ao Bento, contar só à Ymra, ou deixar a placa onde estava.
 - **No epílogo:** o arco da Ymra já termina com o Bento levando pão quente às pedras [R]; a quest dá a esse fim um caminho jogável e o rosto em Ukhumar [N].
@@ -404,7 +404,7 @@ Cidade ainda não construída no jogo. Moradores novos [N]: o velho Oru, que esc
 
 #### Os fragmentos do Primeiro Rosto
 
-**Quem:** Ama do Pigmento [N]. Ukhumar paga alto por fragmento antigo [R]. Há cinco espalhados: um em Stonerange, um na terra arada, um na câmara sob o poço, um no Brejo dos Devolvidos e um no Vale Afogado [lugares R, fragmentos N].
+**Quem:** Ama do Pigmento [N]. Ukhumar paga alto por fragmento antigo [R]. Há cinco espalhados: um no Círculo Ancestral, um na terra arada, um na câmara sob o poço, um no Brejo dos Devolvidos e um no Vale Afogado [lugares R, fragmentos N].
 
 - **Item:** *Fragmento de rosto antigo*, cinco peças. Cada descrição conta um pedaço do Primeiro Rosto, o escultor que chegou seguindo as pedras antes da névoa [R] e talhou o próprio rosto primeiro [N]. A quinta diz: “O segundo rosto que ele talhou foi de uma mulher da vila, com sinos no pescoço.”
 - **Figura:** Brígida dos Sinos aparece aqui pela primeira vez, sem nome, só pelos sinos.
@@ -781,7 +781,7 @@ Antes de se apresentar, ninguém tem nome na tela: aparece a descrição "à pri
 | vila.thrain.arco.2 | arco | Hoje bateram três vezes e pararam. Bati de volta. Agora chega. | k, mantida |
 
 ### Ymra, a das Pedras
-`vila.ymra` · 44 anos · druida · Stonerange · à primeira vista: "a mulher de manto verde, entre as pedras"
+`vila.ymra` · 44 anos · druida · Círculo Ancestral · à primeira vista: "a mulher de manto verde, entre as pedras"
 
 - **Voz:** espera o vento terminar antes de responder [R]. Precisa, sem misticismo de feira: fala de pedra, chuva e bicho como quem conhece.
 - **Quer:** o nome antigo de volta, sem perder o novo.
@@ -2860,7 +2860,7 @@ Hoje os moradores sem nome sorteiam vinte frases soltas [R, linhas 3265–3284].
 | povo.boato.10 | Ouviu? O sino tocou sozinho de novo. Corre pra dentro dos sinos. | A filha do ferreiro ouve sino que ninguém toca. O pai tapa a janela. |
 | povo.boato.11 | O dragão conta o ouro de noite. Dá pra ouvir da montanha. | Neve não para no ombro do Covil. O Seu Tomé diz que alguém respira embaixo. |
 | povo.boato.12 | Anão cobra alma, mas entrega fio. Justo é justo. | O Borin cobra caro e faz cara de roubo. Mas a lâmina dele não quebra. |
-| povo.boato.13 | Stonerange de noite não é lugar de gente. De dia, quase. | A mulher das pedras troca erva com a benzedeira sem as duas se verem. |
+| povo.boato.13 | O Círculo Ancestral de noite não é lugar de gente. De dia, quase. | A mulher das pedras troca erva com a benzedeira sem as duas se verem. |
 | povo.boato.14 | A druida fala com pedra. A pedra responde mais que o padre. | O padeiro assa um pão a mais desde que a filha foi para as pedras. |
 | povo.boato.15 | Ogros desceram das colinas quando a estrada sumiu. | O Quim subiu até o abrigo do Colo da Forja uma vez. Diz que o fôlego acaba antes da estrada. |
 | povo.boato.16 | Se ver olho demais no escuro, não conta quantos. Corre. | O Firmino diz que lobo testa três vezes. Na terceira não é teste. |

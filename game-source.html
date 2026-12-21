@@ -2516,18 +2516,18 @@ let druidRef=null;
   obstacles.push({x:STONE.x,z:STONE.z,r:2});
   candleCluster('vila',STONE.x-1.6,STONE.z+1.4,7);
   candleCluster('vila',STONE.x+1.7,STONE.z-1.2,5);
-  secondaryBonfire(STONE.x+5.5,STONE.z+5,'fogueira ritual de Stonerange');
+  secondaryBonfire(STONE.x+5.5,STONE.z+5,'fogueira ritual do Círculo Ancestral');
   for(const [hx,hz] of [[-7,-5],[8,-6],[-6,8],[7,7],[0,-12]])
     addInteract('vila',STONE.x+hx,STONE.z+hz,2.6,'Colher erva rara',()=>{
       player.herb+=2;flashPrompt('+2 ervas raras');},{respawn:90});
   addInteract('vila',STONE.x,STONE.z+2.6,3.2,'Fazer oferenda (1 erva ou 1 comida)',()=>{
     if(player.herb>0)player.herb--;else if(player.food>0)player.food--;
-    else{showDialogue('Stonerange','A pedra não aceita mão vazia.');return;}
+    else{showDialogue('Círculo Ancestral','A pedra não aceita mão vazia.');return;}
     player.hp=player.maxHp;player.pain=0;player.bleed=0;player.cold=0;
     player.blessing=240;
     knownPlaces.add('floresta');knownPlaces.add('vale');
     showDialogue('A Druida','A pedra aceitou. O frio vai te poupar por um tempo. E escuta: a floresta tem saída pelo rio.');
-    flashPrompt('Bênção de Stonerange · rotas conhecidas');});
+    flashPrompt('Bênção do Círculo Ancestral · rotas conhecidas');});
 
 }
 
@@ -2591,7 +2591,7 @@ const DIALOGUES={
       effect:()=>{player.trust+=1;},choices:[['Até logo.','fim']]},
     fim:{text:'A forja não espera. Nem eu.',choices:[]}}},
   druida:{start:'raiz',nodes:{
-    raiz:{text:'A pedra te ouviu chegar antes de mim. Stonerange é mais velha que a vila, que a catedral, que o medo. O que procuras?',
+    raiz:{text:'A pedra te ouviu chegar antes de mim. O Círculo Ancestral é mais velho que a vila, que a catedral, que o medo. O que procuras?',
       choices:[['O que é este lugar?','lugar'],['O tempo vai virar?','tempo'],['A névoa tem fim?','nevoa'],['Preciso de ajuda.','ajuda'],['Nada.','fim']]},
     tempo:{text:()=>forecastText('druida'),choices:[['Voltar','raiz']]},
     lugar:{text:'Um círculo de quem rezava pra terra antes de rezarem pro céu. As pedras contam as estações. A névoa conta a gente. Aqui, ela conta mais devagar.',
@@ -2618,7 +2618,7 @@ function openDialogueTree(id){
   dlgOpen=true;
   const box=document.getElementById('dlgTree');
   const names={benzedeira:'A Benzedeira',sineiro:'O Sineiro',velho:'O Velho do Poço',
-    borin:'Borin, o Ferreiro',druida:'A Druida de Stonerange',ferreiro:'Ferreiro anão'};
+    borin:'Borin, o Ferreiro',druida:'A Druida do Círculo Ancestral',ferreiro:'Ferreiro anão'};
   const show=nodeId=>{
     const node=tree.nodes[nodeId];if(!node){closeDialogueTree();return;}
     if(node.effect&&!node._done){node._done=true;node.effect();}
@@ -3068,7 +3068,7 @@ const HOSTILE_ZONES=[
    specs:[['condenado',2,138],['reiAfogado',26,140],['agarrador',-14,132]]},
   {id:'covil',name:'Orbelkampaxis, o Avarento',sub:'ele conta o ouro. Ele conta você.',cx:-152,cz:-58,r:40,
    specs:[['dragao',-152,-62]]},
-  {id:'stonerange',name:'Stonerange',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
+  {id:'stonerange',name:'Círculo Ancestral',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
    specs:[['tentacular',84,22],['agarrador',100,38]]},
   {id:'nevoaSul',name:'A Borda da Névoa',sub:'a névoa fecha atrás de você',cx:-58,cz:62,r:26,
    specs:[['agarrador',-64,56],['tentacularMaior',-60,68]]},
@@ -3150,7 +3150,7 @@ const HOSTILE_NAMES={
     ['Damião','o sineiro antes do sineiro','Tocava o sino grande. Um dia o sino tocou ele.'],
     ['Glória','a da plantação','Colhia erva amarga de noite, quando a benzedeira não via.'],
     ['Vicente','o caçador','Entrou na floresta com arco e sem luz. A floresta ficou com os dois.'],
-    ['Eulália','a que ofertou em Stonerange','Ofertou o próprio nome à pedra. A pedra aceitou.'],
+    ['Eulália','a que ofertou no Círculo Ancestral','Ofertou o próprio nome à pedra. A pedra aceitou.'],
     ['Bartolomeu','o do badalo','Jurava que ouvia o badalo chamando da cripta. Desceu para responder.'],
     ['Madalena','a feirante antiga','Vendia na feira antes da névoa. Ainda espera freguês na estrada.'],
     ['Ambrósio','o lenhador','Cortava lenha além dos sinos porque a vila tinha frio.'],
@@ -3161,7 +3161,7 @@ const HOSTILE_NAMES={
   ogroMaior:[['Gorgath','o Maior','O maior dos que desceram. A passagem é dele porque ninguém discorda.']],
   tentacular:[['O Conta-Olhos','nome do povo','O povo deu nome porque sem nome era pior de olhar.'],
     ['A Mão de Fora','nome do povo','Não é mão. Mas pega como mão, e é isso que importa.'],
-    ['O Que Escuta a Pedra','nome do povo','Vem a Stonerange de noite ouvir o que a pedra não diz.']],
+    ['O Que Escuta a Pedra','nome do povo','Vem ao Círculo Ancestral de noite ouvir o que a pedra não diz.']],
   agarrador:[['O Que Puxa','nome do povo','Quem ele puxa, a névoa recebe. Quem volta, volta sem nome.'],
     ['O Anzol','nome do povo','Fica na borda do escuro, pescando gente distraída.']],
   tentacularMaior:[['O de Fora, Maior','nome do povo','O povo sussurra o nome. Alto, ele ouve.']],
@@ -3438,7 +3438,7 @@ benzedeira.talkId='benzedeira';sineiro.talkId='sineiro';velhoPoco.talkId='velho'
 borin=makeDwarf(23.2,-4.2,{name:'Borin, o Ferreiro',cloth:0x4a3220,beard:0x9a5228,talkId:'borin'});
 makeDwarf(27,-8.2,{name:'Dwalin, o Ajudante',cloth:0x3c3428,beard:0x5a4632,talkId:'ferreiro'});
 makeDwarf(24.6,-9.4,{name:'Thrain, o Velho',cloth:0x443a2c,beard:0xb8b0a0,talkId:'ferreiro'});
-druidRef=makeVillager(STONE.x-3.4,STONE.z+3.8,{name:'A Druida de Stonerange',
+druidRef=makeVillager(STONE.x-3.4,STONE.z+3.8,{name:'A Druida do Círculo Ancestral',
   named:true,hood:true,dress:true,cloak:true,cloth:0x2e3a2a,tool:'bordao',toolLen:1.7,dmg:12});
 druidRef.talkId='druida';
 [[-14,-9,'foice'],[14,-11,'enxada'],[-20,7,'forcado'],[20,9,'martelo'],[-12,20,'foice'],
@@ -3606,7 +3606,7 @@ function terrainAt(zone,x,z){
   if(Math.hypot(x+25,z-20)<6)return{name:'celeiro',speed:1,stam:1,noise:1.25,shelter:true,wood:true};
   if(Math.hypot(x+126,z+104)<58)return{name:'neve da montanha',speed:0.78,stam:1.5,noise:0.6,mountain:true};
   if(Math.hypot(x+118,z-62)<46)return{name:'floresta densa',speed:0.88,stam:1.2,noise:0.5,hide:true,forest:true};
-  if(Math.hypot(x-92,z-30)<15)return{name:'Stonerange',speed:1,stam:1,noise:0.8,shelter:true};
+  if(Math.hypot(x-92,z-30)<15)return{name:'Círculo Ancestral',speed:1,stam:1,noise:0.8,shelter:true};
   if(Math.abs(z-122)<7&&x>-50&&Math.abs(x-10)>2.4)
     return{name:'rio do vale',speed:0.55,stam:1.7,noise:0.8,water:true,deep:Math.abs(z-122)<3,wet:1};
   return{name:'terra da vila',speed:1,stam:1,noise:1};
@@ -3798,7 +3798,7 @@ function updateSurvival(dt){
   else if(terr.shelter)coldRate=(terr.cold||0)*1.1-0.55;
   else coldRate=weather.cur.cold*(0.75+weather.cur.wind*0.45);
   if(terr.mountain)coldRate+=2.6;                 // frio extremo de altitude
-  if(player.blessing>0)coldRate-=1.6;             // bênção de Stonerange
+  if(player.blessing>0)coldRate-=1.6;             // bênção do Círculo Ancestral
   if(player.wet>0&&!terr.shelter)coldRate*=1.9;               // molhado + vento
   coldRate-=(ARMORS[player.armor].warm+(window.__v8&&window.__v8.bon?Math.min(1.4,window.__v8.bon('warm')):0))*0.55;
   if(player.torchOn)coldRate-=0.85;
@@ -6144,7 +6144,7 @@ const BESTIARY={
     lore:'Desceram das colinas quando a estrada sumiu, atraídos pelo cheiro de gente presa.'},
   ogroMaior:{name:'Ogro Maior',where:'passagem guardada, masmorra',weak:'arco, rolamento, paciência',dice:'2d8',sil:'M5 2 h10 l2 6 -2 11 h-10 l-2 -11 Z M2 7 L0 17 M18 7 L20 17',
     lore:'O maior dos que desceram. Esmaga o chão onde você estava — role antes.'},
-  tentacular:{name:'O de Fora',where:'zonas fundas, Stonerange à noite',weak:'luz, fogo, distância',dice:'1d10',sil:'M10 3 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8 M4 11 Q2 16 5 19 M16 11 Q18 16 15 19 M10 11 Q10 16 8 19',
+  tentacular:{name:'O de Fora',where:'zonas fundas, o Círculo Ancestral à noite',weak:'luz, fogo, distância',dice:'1d10',sil:'M10 3 a4 4 0 1 1 0 8 a4 4 0 1 1 0 -8 M4 11 Q2 16 5 19 M16 11 Q18 16 15 19 M10 11 Q10 16 8 19',
     lore:'Formas alienígenas de tentáculo e olho demais. O povo deu nome porque sem nome era pior.'},
   agarrador:{name:'O Que Puxa',where:'bordas do escuro',weak:'rolar no telegrafo, luz',dice:'1d8',sil:'M10 3 a3.5 3.5 0 1 1 0 7 a3.5 3.5 0 1 1 0 -7 M3 10 Q1 15 6 18 M17 10 Q19 15 14 18',
     lore:'Agarra de longe e puxa para a névoa. O anel no chão avisa: role.'},
@@ -6203,7 +6203,7 @@ const LORE={
   bispo:{t:'O Bispo Oco',x:'A catedral foi sitiada numa noite de vento e nunca mais abriu por dentro. Dizem que o Bispo ainda está no altar, esperando uma congregação que fugiu há cem anos.'},
   dragao:{t:'Orbelkampaxis, o Avarento',x:'O dragão juntou ouro, sinos fundidos e o que a vila perdeu. Ele aceita tributo uma vez. Tocar no monte sem pagar é outra história.'},
   anoes:{t:'Os anões da forja',x:'Vieram pela mina, ficaram pela névoa. Anão não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra.'},
-  stonerange:{t:'Stonerange',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
+  stonerange:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
   mina:{t:'As batidas da mina',x:'Os mineiros abandonaram a mina depois que algo bateu de volta, de dentro da pedra, no mesmo ritmo. O Capataz Cego ainda conta os turnos lá embaixo.'},
   moleiro:{t:'O moleiro que calou',x:'Ele foi um dos primeiros a tentar sair. Voltou sem nada e nunca mais falou. A família põe um prato a mais na mesa, por costume ou por medo.'},
   filha:{t:'A filha do ferreiro',x:'Ela também tentou sair. Voltou rindo. Ri até hoje quando ouve sino — um riso curto, errado, que faz a vila inteira calar.'},
@@ -6239,7 +6239,7 @@ const _talkLore=talkVillager;
 talkVillager=function(v){
   _talkLore(v);
   const byName={'A Benzedeira':'sinos','O Sineiro':'vela','O Velho do Poço':'poco',
-    'Borin, o Ferreiro':'anoes','A Druida de Stonerange':'stonerange'};
+    'Borin, o Ferreiro':'anoes','A Druida do Círculo Ancestral':'stonerange'};
   if(byName[v.name])setTimeout(()=>grantLore(byName[v.name]),600);
 };
 
@@ -6355,7 +6355,7 @@ for(const [x,z,label,id] of [
   [2,-31,'Ler o livro da capela','devolvem'],
   [-29,16,'Ler o aviso da mina','mina'],
   [20,-3,'Ouvir a forja','anoes'],
-  [88,26,'Tocar a pedra de Stonerange','stonerange'],
+  [88,26,'Tocar a pedra do Círculo Ancestral','stonerange'],
   [-140,-48,'Olhar para o covil','dragao'],
   [4,-47,'Ler a porta da catedral','bispo'],
   [128,-84,'Ler o brasão caído','castelo'],
@@ -7211,7 +7211,7 @@ const CLASSES={
     bonus:{C:2,I:1},gear:()=>{player.coins+=60;player.food+=2;}},
   bruxo:{name:'Bruxo',desc:'Inteligência. Lore, doenças e entidades sem ilusão. O povo desconfia.',
     bonus:{I:2,P:1},gear:()=>{player.herb+=3;player.bandage+=1;player.trust-=1;}},
-  druida:{name:'Druida',desc:'Percepção e Resistência. Bosque, colheita e Stonerange.',
+  druida:{name:'Druida',desc:'Percepção e Resistência. Bosque, colheita e o Círculo Ancestral.',
     bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('stonerange');}},
 };
 /* zona de verdade ou casa da vila que faz as vezes dela (taverna e cabana abrem no lugar: src/v8/88fb) */
@@ -7493,7 +7493,7 @@ addInteract('vila',25,-6,4,'Estoque dos anões ferreiros',()=>{
 /* ---- comerciante itinerante: evento global ---- */
 const merchant={active:false,untilDay:0,place:null,npc:null,nextDay:2,stock:[]};
 const MERCHANT_SPOTS=[['praça do mercado',12.4,12.4],['poço',9.5,11],['capela',5,-34],
-  ['lago sinistro',29,35],['Stonerange',88,26],['campos do sul',-20,50]];
+  ['lago sinistro',29,35],['Círculo Ancestral',88,26],['campos do sul',-20,50]];
 function spawnMerchantAt(place){spawnMerchant(MERCHANT_SPOTS.find(x=>x[0]===place));}
 function spawnMerchant(forced){
   const spot=forced||MERCHANT_SPOTS[Math.floor(Math.random()*MERCHANT_SPOTS.length)];
@@ -7954,13 +7954,13 @@ const CQ_DEFS={
     obj:'Faça 1 remédio (tecla X) e leve à benzedeira.',
     choices:[['Aprender com ela',()=>{player.bandage+=3;cqReward(30,6,'Chá amargo, reza curta, mão firme. +3 curativos e um respeito novo.');}],
              ['Cobrar pelo frasco',()=>cqReward(130,0,'Ela cheira, prova uma gota, aprova. Paga como quem compra silêncio.')]]}]},
- druida:{name:'A Druida de Stonerange',zone:'vila',x:86.6,z:32.4,steps:[
+ druida:{name:'A Druida do Círculo Ancestral',zone:'vila',x:86.6,z:32.4,steps:[
    {ask:'A pedra pede fruto, não ouro. Traz 3 frutos do bosque e o círculo te reconhece.',
     need:()=>player.goods.fruto>=3,take:()=>player.goods.fruto-=3,
     obj:'Leve 3 frutos do bosque à druida.',
     choices:[['Ofertar ao círculo',()=>{player.blessing=Math.max(player.blessing||0,420);cqReward(0,6,'A pedra aceita. O frio vai te poupar por um tempo.');}],
              ['Trocar por ervas',()=>{player.herb+=4;cqReward(25,2,'Ela troca sem pesar. A pedra não liga pra comércio. +4 ervas.');}]]},
-   {ask:'Um dos de tentáculo ronda o círculo de noite. Mata 1 e Stonerange volta a ser só pedra e vento.',
+   {ask:'Um dos de tentáculo ronda o círculo de noite. Mata 1 e o Círculo Ancestral volta a ser só pedra e vento.',
     need:()=>kills5.tentacular>=1,take:()=>{},obj:'Mate 1 tentacular.',
     choices:[['Pedir a bênção da pedra',()=>{player.blessing=Math.max(player.blessing||0,600);player.hp=player.maxHp;cqReward(0,7,'Mão na pedra fria, corpo quente de novo. O círculo te guarda.');}],
              ['Cobrar em cobres',()=>cqReward(180,-2,'Ela paga com moedas velhas demais. Aceitáveis na praça. Estranhas na mão.')]]}]},
@@ -9409,7 +9409,7 @@ const AREAS=[
  {id:'montanha',name:'Montanhas Nevadas',x0:-190,x1:-70,z0:-170,z1:-30},
  {id:'ruinas',name:'Ruínas do Vale',x0:36,x1:130,z0:-110,z1:-30},
  {id:'castelo',name:'Castelo em Ruínas',x0:96,x1:190,z0:-150,z1:-50},
- {id:'stonerange',name:'Stonerange',x0:60,x1:130,z0:2,z1:70},
+ {id:'stonerange',name:'Círculo Ancestral',x0:60,x1:130,z0:2,z1:70},
  {id:'floresta',name:'Floresta Escura',x0:-180,x1:-70,z0:20,z1:130}];
 const AREA_INDOOR={taverna:'Taverna do Sino Partido',cabana:'Sua Cabana',
  cripta:'Cripta da Capela',mina:'Mina Abandonada',catedral:'A Catedral Sitiada',
@@ -10362,7 +10362,7 @@ camera.far=1900;camera.updateProjectionMatrix();
   tint(-118,62,58,0x1e261e,0.4);     // bosque: verde-negro
   tint(34,40,24,0x27313a,0.42);      // lago sinistro: frio
   tint(-104,-92,62,0x707a84,0.3);    // encosta da montanha
-  tint(92,30,30,0x4c4436,0.36);      // Stonerange: terra antiga
+  tint(92,30,30,0x4c4436,0.36);      // Círculo Ancestral: terra antiga
   tint(0,-64,44,0x3a3630,0.38);      // adro da catedral: pedra e cinza
 
   /* ---- árvores de cinza: tronco pálido, copa em guarda-chuva (identidade
@@ -10535,7 +10535,7 @@ camera.far=1900;camera.updateProjectionMatrix();
     m.position.set(x,groundH(x,z)+h/2,z);m.rotation.z=tilt;scene.add(m);};
   shaft(0,-52,44,13,0.22);        // sobre a catedral
   shaft(-104,-82,38,11,0.18);     // refúgio da montanha
-  shaft(92,30,34,10,-0.16);       // Stonerange
+  shaft(92,30,34,10,-0.16);       // Círculo Ancestral
   shaft(-118,62,40,15,0.24);      // coração do bosque
   shaft(135,-100,42,14,-0.2);     // castelo
   /* brasas de fogueiras que não são suas: o mundo habitado à distância */

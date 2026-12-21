@@ -17,7 +17,7 @@ Claridade vai de 0 a 1. Croma é a força da cor: abaixo de 0,012 o olho lê cin
 | Campos, 11 h | 0,48 | 0,045 | 0% | boa |
 | Planície, 11 h | 0,56 | 0,027 | 0% | pálida |
 | Lago, 11 h | 0,45 | 0,028 | 0% | aceitável |
-| Castelo e Stonerange | 0,35 a 0,38 | 0,024 | 0% | pedra quase preta |
+| Castelo e o Círculo Ancestral | 0,35 a 0,38 | 0,024 | 0% | pedra quase preta |
 | Cemitério, névoa | 0,34 | 0,019 | 0% | aceitável |
 | Bosque, 11 h | 0,34 | 0,033 | 0% | boa |
 | Bosque, 23 h | 0,17 | 0,011 | 3% | **cinza e escuro** |

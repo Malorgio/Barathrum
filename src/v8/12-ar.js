@@ -60,7 +60,7 @@
     vale2:    {nome:'Vale do Rei Afogado',conta:'O reino que afundou sem morrer.',x:16,z:128,r:48,c:[0x7f9184,0x6d7a70,0x1c2a2a],k:.72,d:1.9,h:.040,q:.48,sol:.5,ceu:.98,exp:1,p:['vapor',1],abafa:.8,eco:.4,som:1},
     castelo:  {nome:'Castelo em ruínas',conta:'Poder que caiu e ainda cobra.',x:135,z:-100,r:50,c:[0xa8906e,0x96694e,0x302a2c],k:.74,d:2.0,h:.014,q:.30,sol:1.1,ceu:.86,exp:1,p:['pedra',.9],abafa:.1,eco:.55},
     catedral: {nome:'Adro da catedral',conta:'Céu de chumbo. A fé virou barricada.',x:0,z:-60,r:34,c:[0x82868e,0x72656c,0x23262f],k:.55,d:1.5,h:.014,q:.20,sol:.6,ceu:.94,exp:.97,p:['cinza',.6],abafa:.1,eco:.6},
-    pedras:   {nome:'Stonerange',conta:'Preço mais velho que o pacto.',x:92,z:30,r:33,c:[0xa3a3b4,0x93809a,0x2e2f48],k:.72,d:1.35,h:.006,q:.4,sol:.9,ceu:1.2,exp:1.03,p:['polen',1],abafa:.9,eco:.3,anel:1},
+    pedras:   {nome:'Círculo Ancestral',conta:'Preço mais velho que o pacto.',x:92,z:30,r:33,c:[0xa3a3b4,0x93809a,0x2e2f48],k:.72,d:1.35,h:.006,q:.4,sol:.9,ceu:1.2,exp:1.03,p:['polen',1],abafa:.9,eco:.3,anel:1},
     estrada:  {nome:'Estrada morta',conta:'Gente que escolheu o risco.',x:14,z:74,r:24,c:[0xb09a7c,0xa0785a,0x2b2627],k:.40,d:1.1,h:.012,q:.5,sol:.95,ceu:.95,exp:1,p:['terra',.8],abafa:0,eco:.08},
     covil:    {nome:'Encosta do covil',conta:'O ar já foi respirado por algo maior.',x:-154,z:-56,r:36,c:[0xa5907c,0x9a6650,0x35262a],k:.60,d:1.4,h:.012,q:.2,sol:.8,ceu:.9,exp:.98,p:['cinza',1.2],abafa:.2,eco:.5},
     fundo:    {nome:'Névoa profunda',conta:'O acordo em pessoa.',x:-60,z:64,r:30,c:[0x8d8a80,0x7f7672,0x2d2b31],k:.92,d:3.4,h:.055,q:.12,sol:.22,ceu:1.12,exp:1,p:['sobe',1.2],abafa:1.4,eco:.5,semnome:1}};

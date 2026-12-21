@@ -15,7 +15,7 @@ Desenho em `previas/10-mapa-mestre.jpg`; com os cinco biomas, em `previas/19-map
 | Covil do dragão | 163 m |
 | Floresta densa | 133 m |
 | Vale do rio | 129 m |
-| Stonerange | 97 m |
+| Círculo Ancestral | 97 m |
 | Lago | 52 m |
 | Catedral | 52 m |
 | Chão | uma peça só, 430 × 430 m |

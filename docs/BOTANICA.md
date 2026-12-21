@@ -6,9 +6,9 @@
 
 | Planta | Onde | Regra | Uso |
 |---|---|---|---|
-| "Erva" | plantação a oeste (dois pontos), Stonerange, restos de inimigos, mina | ponto fixo que volta em 60 a 90 segundos, ou sem limite | vale como curativo |
+| "Erva" | plantação a oeste (dois pontos), o Círculo Ancestral, restos de inimigos, mina | ponto fixo que volta em 60 a 90 segundos, ou sem limite | vale como curativo |
 | "Erva medicinal" | mesma plantação | sem limite; só custa fadiga | venda (13 cobres) |
-| "Erva rara" | Stonerange | volta em 90 segundos | é a mesma erva, contada em dobro |
+| "Erva rara" | Círculo Ancestral | volta em 90 segundos | é a mesma erva, contada em dobro |
 | Erva amarga | plantação | uma vez, na missão | entrega à benzedeira |
 | "Cogumelos" | dois bosques | metade de chance a cada gesto | sopa, venda (11 cobres) |
 | "Frutos" | dois bosques | idem | ração, venda (8 cobres) |
@@ -38,7 +38,7 @@
 | **Orelha-fria** | tronco morto à sombra | depois da chuva | incomum | **veneno lento** | isca para fera | 15 |
 | Raiz-de-ferro | montanha | inverno | rara | amarga | fôlego; cobra do coração | 34 |
 | Resina de pinho | bosque | o ano todo | comum | cola | vela, tocha, incenso | 6 |
-| Pálida de Stonerange | entre as pedras | madrugada, 3 por estação | lendária | nada | ver na névoa; ela também vê você | 140 |
+| Pálida do Círculo Ancestral | entre as pedras | madrugada, 3 por estação | lendária | nada | ver na névoa; ela também vê você | 140 |
 | Febre-do-brejo, capim de enxofre | Brejo | com o bioma | — | — | mal do pântano | — |
 | Musgo de brasa, flor de cinza | Brasal | com o bioma | — | — | frio, queimadura | — |
 | Cristaleira, sombra-de-pedra | Salar, Ossada | com o bioma | — | — | sede, calor | — |

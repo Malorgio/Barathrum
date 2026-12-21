@@ -66,7 +66,7 @@ Lugar de cada um em `previas/19-mapa-cinco-biomas.jpg`.
 
 | O que existe | Como é hoje |
 |---|---|
-| Zonas hostis | nascem quando se entra no raio, a qualquer hora; só Stonerange depende da noite |
+| Zonas hostis | nascem quando se entra no raio, a qualquer hora; só o Círculo Ancestral depende da noite |
 | Criaturas da névoa | aparecem também ao meio-dia de céu limpo |
 | Ladrões hostis | não existem; há um bando de gente com nome nas ruínas do nordeste |
 | Animais | 13 grupos com território, fome e reposição por dias: já funciona como ecologia |
