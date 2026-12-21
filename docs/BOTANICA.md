@@ -64,7 +64,8 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 | 3. Plantas no mundo | 100% |
 | 4. Colheita e rebrota | 100% |
 | 5. Herbário | 100% |
-| 6 a 10 | 0% |
+| 6. Preparos | feito no código, sem teste no jogo |
+| 7 a 10 | 0% |
 
 ## O que entrou nas fases 3 e 4
 
@@ -87,3 +88,12 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 - **Save**: o degrau fica em `eco.know` (chaves `h:<espécie>`), que o save já guardava. Testado: aprender, salvar, zerar e recarregar devolve o degrau. Novo jogo começa sem nada.
 - **Desempenho**: nada roda por quadro. A gravura é desenhada uma vez, ao abrir a ficha.
 - **Ainda não**: aprender por livro e por erro (comer a planta errada). O erro depende dos efeitos da fase 7.
+
+## O que entrou na fase 6 (sem teste no jogo)
+
+- **Preparos** (`src/v8/89e-preparos.js`), na tela de receitas: secar cada uma das doze espécies e doze preparados, um por espécie, como na coluna "Preparado" do catálogo: chá de fecha-cedo, mel com cera, infusão de branca-de-cova, chá de amarga, curativo de pano-verde, caldo de salsa-d'água, veneno de lâmina, sopa de orelha-de-viúva, isca para fera, raiz-de-ferro moída, vela de resina e pálida curada.
+- **Onde**: secar só na fogueira. Chás, caldo, sopa e vela na fogueira ou na cozinha da taverna. Mel com cera, curativo, raiz moída e pálida curada na bancada da benzedeira, com a Quitéria ao lado. Veneno e isca só na fogueira. Fora do lugar, o botão fica apagado e a receita diz onde se faz.
+- **Quem prepara**: a receita só aparece para quem chegou ao degrau 3 do herbário daquela planta. Quem ensina o efeito ensina o preparo, e as parecidas não se denunciam na tela de receitas.
+- **Frescor, peso e valor**: fresca dura 2 dias (já era assim); seca dura 12, pesa 60% e vale uma vez e meia. O preparado vale 1,6 vez o que entrou nele e pesa menos que as entradas. A Mestra Iria compra secas e preparados que curam, nunca o veneno nem a isca; o receptador compra o resto.
+- **Ainda não**: o que cada preparado faz no corpo (fase 7), o veneno em gente com testemunha (fase 8) e o tempo que secar leva (hoje é na hora).
+

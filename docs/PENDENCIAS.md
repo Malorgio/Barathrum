@@ -103,7 +103,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Bíblia da flora aprovada
 - [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
 - [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
-- [ ] Fases 6 a 10: preparos, efeitos com duração e toxicidade, veneno com testemunha, auditoria
+- [ ] Fase 6: preparos (feitos no código, sem teste no jogo)
+- [ ] Fases 7 a 10: efeitos com duração e toxicidade, veneno com testemunha, auditoria
 
 ## Paleta e filtros de cor (`COR.md`)
 
