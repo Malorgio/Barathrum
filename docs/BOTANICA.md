@@ -65,7 +65,8 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 | 4. Colheita e rebrota | 100% |
 | 5. Herbário | 100% |
 | 6. Preparos | feito no código, sem teste no jogo |
-| 7 a 10 | 0% |
+| 7. Efeitos | feito no código para os oito preparados de cura e comida, sem teste no jogo |
+| 8 a 10 | 0% |
 
 ## O que entrou nas fases 3 e 4
 
@@ -96,4 +97,14 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 - **Quem prepara**: a receita só aparece para quem chegou ao degrau 3 do herbário daquela planta. Quem ensina o efeito ensina o preparo, e as parecidas não se denunciam na tela de receitas.
 - **Frescor, peso e valor**: fresca dura 2 dias (já era assim); seca dura 12, pesa 60% e vale uma vez e meia. O preparado vale 1,6 vez o que entrou nele e pesa menos que as entradas. A Mestra Iria compra secas e preparados que curam, nunca o veneno nem a isca; o receptador compra o resto.
 - **Ainda não**: o que cada preparado faz no corpo (fase 7), o veneno em gente com testemunha (fase 8) e o tempo que secar leva (hoje é na hora).
+
+## O que entrou na fase 7 (sem teste no jogo)
+
+- **Usar na mochila** (`src/v8/89f-efeitos.js`): os oito preparados de cura e comida ganham o botão Beber, Comer ou Usar, com o tempo do gesto.
+- **O que cada um faz**: chá de fecha-cedo cura a tosse; mel com cera fecha a ferida e estanca o sangue; infusão de branca-de-cova tira o cansaço; chá de amarga baixa a febre; curativo de pano-verde fecha a ferida e cura a infecção; caldo de salsa-d'água mata a sede e cura o mal do pântano; sopa de orelha-de-viúva mata a fome e aquece; raiz-de-ferro moída devolve o fôlego inteiro.
+- **Contraindicações**: chá de amarga em estômago vazio tira vida e fome; infusão de branca-de-cova dobrada em meio dia, ou num corpo fraco, faz mal; raiz-de-ferro sempre cobra um pouco de vida, e mais no frio.
+- **Toxicidade**: cada dose de chá, infusão ou raiz soma toxicidade, que baixa sozinha com os dias. Muita erva em poucos dias revira o estômago; demais, tira vida. O corpo avisa em palavras, sem número.
+- **Ficha da mochila**: cada preparado mostra o que faz e o cuidado.
+- **Save**: toxicidade e a hora da última dose de cada preparado.
+- **Ainda não**: veneno de lâmina e a testemunha (fase 8); isca para fera, vela de resina e pálida curada, que dependem do comportamento das feras, da luz e da névoa; comer a planta crua e aprender pelo erro.
 
