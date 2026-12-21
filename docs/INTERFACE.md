@@ -104,12 +104,10 @@ Cada informação fica num lugar só:
 
 | Lugar | O quê |
 |---|---|
-| Topo esquerdo | Vida (14 px), fôlego (10 px) e tocha (só acesa). As barras crescem com o corpo, deixam rastro do golpe e se recolhem fora de luta, com tudo cheio. Embaixo, os estados em pictograma desenhado a traço; a palavra só aparece quando o estado é novo. |
-| Topo centro | Bússola fina (N, NE, L, SE, S, SO, O, NO) com o losango do objetivo e a distância em metros. O tempo ("névoa densa, inverno") só aparece quando muda. |
-| Topo direito | Objetivo: acende quando muda e esmaece depois. |
-| Baixo esquerdo | Cruz das mãos fiel à de Demon's Souls: quatro quadros de 60 px quase encostados (4 px), com o ícone real do item: munição ou tocha em cima, escudo à esquerda, arma à direita, cinto embaixo. A tecla vai no canto de cima e a quantidade no canto de baixo de cada quadro. O nome do item do cinto fica centrado embaixo da cruz. Ao lado, o item do cinto com a quantidade; o nome da arma aparece ao trocar e some. |
-| Baixo direito | Almas e cobres num quadro com moldura, como em Demon's Souls. |
+| Topo esquerdo | Como no Demon's Souls remake: medalhão de ferro e, ao lado, barras finas emolduradas — vida em vermelho, tocha (só acesa) em âmbar no lugar do azul da magia, fôlego em verde. Rastro do golpe; recolhem fora de luta com tudo cheio. Estados em pictograma embaixo. |
+| Topo direito | Almas com o ícone e o número, sem caixa, como em DeS; cobres embaixo. O objetivo aparece sob elas quando muda e some. |
+| Baixo esquerdo | A cruz de losangos de DeS: quatro losangos que dividem as arestas — munição ou tocha em cima, escudo à esquerda, arma à direita, cinto embaixo, com a quantidade dentro. Aresta vermelha de fora: durabilidade da arma (direita) e o escudo (esquerda). Losango pequeno com o próximo item do cinto; nome do item embaixo. |
 | Centro baixo | Aviso de interação, com a tecla em destaque. |
 | Acima da borda | Barra do chefe, com o nome. |
 
-Some com a morte, os diálogos e as telas cheias.
+Sem bússola: DeS não tem. Some com a morte, os diálogos e as telas cheias.
