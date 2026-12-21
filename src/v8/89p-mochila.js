@@ -48,17 +48,18 @@
   /* tudo cabe numa tela: corpo, lista e ficha têm a mesma altura; a lista e a ficha rolam por dentro */
   #equipBox:has(.v8lista){max-height:100dvh!important;overflow:hidden!important;padding-top:18px!important;padding-bottom:12px!important}
   .v8lista .v8cab{margin-bottom:12px;padding-bottom:10px}
-  .v8lista .v8co{height:calc(100dvh - 330px);max-height:430px;grid-template-rows:1fr}
+  .v8lista .v8co{height:calc(100dvh - 350px);max-height:420px;grid-template-rows:1fr}
   .v8lista .v8co>div{gap:5px}
   .v8lista .v8re{grid-template-columns:auto auto auto auto;gap:2px 12px;font-size:14px;margin-top:8px}
   .v8lista #v8gr{max-height:calc(100dvh - 230px)}
   .v8lista .v8fi{max-height:calc(100dvh - 230px);overflow:auto;scrollbar-width:thin;font-size:15px;padding-right:6px}
   .v8lista .v8fi .v8fx{width:110px;height:110px;margin:0 auto 6px}
   .v8lista .v8fi .v8ac{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(0deg,rgba(6,5,4,.96) 70%,transparent)}
-  .v8lista .v8ci{grid-column:1/3;margin-top:10px;padding-top:10px}
-  .v8lista .v8rod{grid-column:3;align-self:end;margin-top:10px;padding-top:10px;border-top:1px solid rgba(161,139,101,.2);flex-wrap:wrap;gap:6px 16px}
+  .v8lista .v8base{grid-column:1/-1;display:flex;align-items:center;gap:34px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(161,139,101,.2)}
+  .v8lista .v8base .v8ci{margin:0!important;padding:0!important;border:0!important;flex-wrap:nowrap!important;flex:none}.v8lista .v8base .v8ci .v8s{width:40px;height:40px}.v8lista .v8base #v8loja{flex:1;min-width:0}.v8lista .v8base #v8loja .v8ci{flex-wrap:wrap!important}.v8lista .v8base #v8loja .v8ci{gap:4px 14px}.v8lista .v8base #v8loja .v8b{font-size:14.5px;min-height:28px;padding:3px 2px}
+  .v8lista .v8rod{margin:0 0 0 auto!important;flex-wrap:wrap;gap:6px 16px;max-width:330px}
   .v8lista .v8cab h2{font-family:Cinzel,serif!important}
-  .v8lista #v8pv{overflow:hidden;position:relative}.v8lista [data-a=move]{display:none}
+  .v8lista #v8pv{position:relative;display:flex;justify-content:center}.v8lista .v8co+div{margin-top:10px!important}.v8lista #v8pv{align-items:flex-start}.v8lista #v8pv canvas{height:88%!important;width:auto!important;max-width:100%!important;border:0!important}.v8lista [data-a=move]{display:none}
   @media(max-width:980px){#equipList .v8lista{grid-template-columns:1fr!important}}
   `;document.head.appendChild(css);
   const _r=renderEquip;
@@ -74,9 +75,9 @@
     const bu=inv.querySelector('#v8bu');if(bu)bu.addEventListener('input',()=>{gr.classList.toggle('busca',!!bu.value);poda();});
     /* arrastar não faz sentido numa lista: o clique escolhe, o duplo clique usa */
     gr.addEventListener('pointermove',e=>e.stopPropagation(),true);
-    const ci=inv.querySelector('.v8ci');if(ci)inv.appendChild(ci);
+    const base=document.createElement('div');base.className='v8base';inv.appendChild(base);const ci=gr.parentNode.querySelector(':scope > .v8ci');if(ci)base.appendChild(ci);const lo=inv.querySelector('#v8loja');if(lo)base.appendChild(lo);
     const rod=document.createElement('div');rod.className='v8rod';const t=k=>V8.tecla?V8.tecla(k):'';
-    rod.innerHTML='<span><kbd>Enter</kbd>usar ou vestir</span><span><kbd>Del</kbd>largar</span><span><kbd>Shift</kbd>marcar vários</span><span><kbd>'+(t('mochila')||'Tab')+'</kbd>fechar</span>';inv.appendChild(rod);
+    rod.innerHTML='<span><kbd>Enter</kbd>usar ou vestir</span><span><kbd>Del</kbd>largar</span><span><kbd>Shift</kbd>marcar vários</span><span><kbd>'+(t('mochila')||'Tab')+'</kbd>fechar</span>';base.appendChild(rod);
     /* a ficha ganha o retrato 3D da coisa escolhida */
     const fi=inv.querySelector('#v8fi');if(fi){const pin=()=>{const k=fi.dataset.k,i=k&&de(k);if(!i||fi.querySelector('.v8fx'))return;const h=fi.querySelector('h3');if(!h||!V8.img)return;
       const w=document.createElement('div');w.innerHTML=V8.img(i.k);const im=w.firstElementChild;if(im){im.classList.add('v8fx');h.after(im);}};
