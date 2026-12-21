@@ -51,7 +51,7 @@ Para 30 FPS, CPU e GPU juntos precisam caber em 33 ms por quadro.
 | 8 | Capim do vale (08) | Cartões repetidos, verde-amarelo saturado demais | Paleta do capim fora da faixa sóbria; pouca variação de altura e de cor |
 | 9 | Nave (12) | Bancos de caixa; nave escura, sem feixe de luz das janelas | Faltam modelo nos bancos e luz direcional entrando pelos vitrais |
 | 10 | Desempenho geral | Catedral e praça pesadas; interiores desenham o lado de fora; 8 luzes sempre ligadas | Nada é escondido por oclusão; as luzes não são cortadas por zona |
-| 11 | Hardware | Não há opção de qualidade: o jogo roda igual em qualquer máquina | Falta um ajuste de qualidade (resolução, sombras, distância) e um modo automático para o M1 |
+| 11 | Hardware | O preset "M1 OPTIMIZED MASTER" já existe e vem ligado: resolução interna até 1600 × 1000, escala que cai quando a média passa de 36 ms e profiler com média e 1% low (`__barathrum73.perf`). A escala reage ao que mede, então baixa a resolução até quando o gargalo é a CPU | Ajustar o preset para cortar chamadas e sombras, não só pixels |
 
 O que está bom e fica:
 
@@ -63,8 +63,8 @@ O que está bom e fica:
 
 1. **Régua de desempenho e qualidade para o seu hardware.**
    - Medir o FPS de verdade, com uma cópia só do jogo aberta.
-   - Criar três níveis de qualidade (Baixa, Média, Alta) e um modo automático.
-   - O modo automático baixa a resolução interna e a distância de sombra quando o quadro passa de 33 ms, e volta a subir quando sobra folga.
+   - Usar o preset M1 que já existe e o profiler dele como régua, com média, 1% low e 0,1% low por cena.
+   - Quando o gargalo for de CPU (chamadas), o preset passa a cortar detalhe e sombra em vez de só baixar a resolução.
    - Entram também:
      - interiores sem o mundo de fora;
      - catedral com versões simplificadas para a distância;
