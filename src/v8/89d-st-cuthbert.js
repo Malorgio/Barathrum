@@ -103,10 +103,15 @@
   /* ---- juntar por material: poucas chamadas de desenho ---- */
   const G=[];for(const[m,l]of L){const o=V8.junta(l,m,'stCuthbert',true);o.traverse(q=>{if(q.isMesh){q.castShadow=true;q.receiveShadow=true;}});scene.add(o);G.push(o);}
   V8.stCuthbert={G,FL,Z0};
-  /* ---- o que segura o passo: o contorno da igreja (o interior vem na fase 6) ---- */
-  {const P=[[-4.6,-.6],[4.6,-.6],[4.6,8],[9.1,8],[9.1,29.6],[13.6,29.6],[13.6,38.6],[5.6,38.6],[5.6,46],[4,50],[0,51.6],[-4,50],[-5.6,46],[-5.6,38.6],[-13.6,38.6],[-13.6,29.6],[-9.1,29.6],[-9.1,8],[-4.6,8]];
-    for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];V8.muro(a[0],Zv(a[1]),b[0],Zv(b[1]),.3);}}
-  /* árvore, rocha ou trigo que caiu dentro da igreja sai */
-  {const m4=new THREE.Matrix4(),p=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0),dentro=(x,z)=>{const v=Z0-z;return v>-1.5&&v<53&&Math.abs(x)<(v>29&&v<39.5?14.6:v<9?5.6:v>45?6.6:10.2);};
-    scene.traverse(o=>{if(!o.isInstancedMesh||!/^(troncos|folhas|rocha|trigo|couve|marcos)$/.test(o.userData.tag))return;let mx=false;for(let k=0;k<o.count;k++){o.getMatrixAt(k,m4);p.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld);if(dentro(p.x,p.z)){o.setMatrixAt(k,z0);mx=true;}}if(mx){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere&&o.computeBoundingSphere();}});}
+  /* ---- contorno da igreja: segura o passo e decide o recuo livre em volta ---- */
+  const CONT=[[-4.6,-.6],[4.6,-.6],[4.6,8],[9.1,8],[9.1,29.6],[13.6,29.6],[13.6,38.6],[5.6,38.6],[5.6,46],[4,50],[0,51.6],[-4,50],[-5.6,46],[-5.6,38.6],[-13.6,38.6],[-13.6,29.6],[-9.1,29.6],[-9.1,8],[-4.6,8]].map(([u,v])=>[X(u),Zv(v)]);
+  for(let i=0;i<CONT.length;i++){const a=CONT[i],b=CONT[(i+1)%CONT.length];V8.muro(a[0],a[1],b[0],b[1],.3);}
+  const dentroC=(x,z)=>{let o=false;for(let i=0,j=CONT.length-1;i<CONT.length;j=i++){const a=CONT[i],b=CONT[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])o=!o;}return o;};
+  const distC=(x,z)=>{let m=1e9;for(let i=0;i<CONT.length;i++){const[a,b]=CONT[i],[c,d]=CONT[(i+1)%CONT.length],dx=c-a,dz=d-b,t=Math.max(0,Math.min(1,((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz)));m=Math.min(m,hyp(x-a-dx*t,z-b-dz*t));}return dentroC(x,z)?-m:m;};
+  V8.stCuthbert.dist=distC;
+  /* recuo livre: 3 m em volta da igreja, e o chão das casas que se afastaram dela */
+  const casasNovas=CASAS.filter(c=>/^(padaria|sobrado|sineiro)$/.test(c.id)).map(c=>[c.x,c.z,hyp(c.w,c.d)/2+1.6]);
+  const livrar=(x,z)=>distC(x,z)<3||casasNovas.some(([cx,cz,r])=>hyp(x-cx,z-cz)<r);
+  {const m4=new THREE.Matrix4(),p=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);
+    scene.traverse(o=>{if(!o.isInstancedMesh||!/^(troncos|folhas|rocha|trigo|couve|marcos)$/.test(o.userData.tag))return;let mx=false;for(let k=0;k<o.count;k++){o.getMatrixAt(k,m4);p.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld);if(livrar(p.x,p.z)){o.setMatrixAt(k,z0);mx=true;}}if(mx){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere&&o.computeBoundingSphere();}});}
 }

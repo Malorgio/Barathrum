@@ -48,7 +48,7 @@
   V8.rota=rota;V8.passa=(x,z)=>{if(!pronto)mapeia();const i=id(x,z);return i>=0&&!!livre[i];};
 
   /* ================= PORTAS ================= */
-  const PORTAS=CASAS.filter(c=>!c.so&&!viuva(c)&&!(c.x===-8&&c.z===27)&&!(c.x===-25&&c.z===20)).map(c=>({x:c.px,z:c.pz,c}));PORTAS.push({x:0,z:-31.9,c:{gente:[],capela:1}});
+  const PORTAS=CASAS.filter(c=>!c.so&&!viuva(c)&&!(c.x===-8&&c.z===27)&&!(c.x===-25&&c.z===20)).map(c=>({x:c.px,z:c.pz,c}));PORTAS.push({x:0,z:-26.6,c:{gente:[],capela:1}});
   for(const c of CASAS)if(c.x===31&&c.z===24){c.taverna=1;const p=PORTAS.find(p=>p.c===c);p.x=28.2;p.z=21.2;}
   const portaDe=(x,z)=>{let b=null,bd=1e9;for(const p of PORTAS){const d=hyp(p.x-x,p.z-z);if(d<bd){bd=d;b=p;}}return bd<17?b:null;};
   const ABRIGO={lazaro:[-44,32],brito:null};

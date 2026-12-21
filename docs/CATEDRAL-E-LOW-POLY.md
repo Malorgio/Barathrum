@@ -134,3 +134,18 @@ Pontos para o Felipe decidir:
 1. ~~Altura da torre~~: decidido, baixada para ~36 m (20/12/2026).
 2. Agulha de ardósia escura ou de pedra.
 3. A boca preta da cripta, ao lado do adro: vai para dentro da igreja (fase 6) ou fica fora, como entrada própria.
+
+## Recuo em volta de St. Cuthbert (pedido do Felipe, 20/12/2026)
+
+A igreja encostava em casas. Agora tem espaço livre em volta, para ficar em destaque. Foto: `previas/65-st-cuthbert-recuo.jpg` (antes: `previas/64-st-cuthbert-massa.jpg`, foto 9).
+
+| Casa | Antes | Agora | Distância livre até a igreja |
+|---|---|---|---|
+| Sobrado | (−12,5; −36), sobreposto à nave lateral | (−21,5; −37,5), na bolsa a oeste, entre a estrada da encosta e o muro | 7,4 m |
+| Padaria | (−8,2; −22,6), a 2,8 m da torre | (−30,5; −35,5), ao lado do sobrado | 17,8 m |
+| Casa do sineiro | (10,7; −23,4), a 4,1 m | (21; −30,5), a leste, perto da estrada da igreja | 9,9 m |
+
+- Árvores, rochas, marcos e trigo saem de uma faixa de 3 m em volta das paredes e do chão das três casas que mudaram.
+- **Quem tinha posto dentro da igreja foi para o adro**: o padre Anselmo (degraus do portal), a benzedeira, Elias o sineiro, o Irmão Calisto e o guarda do portão norte (agora junto ao portão, em (16; −41)). Brás e a benzedeira se recolhem ao lado da torre. A porta da rotina passou para a frente do portal.
+- **Conferido** às 6h30, 12h, 17h30 e 20h: nenhum dos 55 moradores fica dentro do contorno da igreja, e nenhum fica parado perto dela.
+- **Atenção no merge:** a branch `cidades/vila-neblina` também aumentou essas três casas em 20% e mudou a do sineiro de lugar. As duas mudanças vão se encontrar em `CASAS_NOVAS` (`game-source.html`) e precisam ser juntadas à mão.
