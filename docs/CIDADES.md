@@ -9,8 +9,8 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 | Lugar | Estrada | Chão hoje |
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
-| Ferrugal, noroeste, 2,9 km | estrada e cidade por fora | terraços, escada, trilho, elevador e laje da galeria; faltam gente, interiores e chefe |
-| Sete Selos, nordeste, 3,3 km | falta | idem; a estrada passaria por cima dos interiores, guardados entre x 240 e 1140 |
+| Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
+| Sete Selos, nordeste, 3,0 km | pronta | pronta: cidade murada, gente, Casa dos Selos por dentro, porão e chefe |
 | Derradeira, oeste, 4 km | falta | idem |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
 
@@ -200,3 +200,113 @@ O Turno Perdido:
 - Se você sai da galeria ou morre, eles voltam para as bigornas.
 - Vencido o turno, "Riscar o quinto" no quadro da câmara fecha a fila, rende o Giz de osso e muda o que Celina, Agostinho e Brígida lembram.
 - O estado fica no save: chefe vencido, quadro riscado e grade aberta.
+
+## Sete Selos
+
+### Estrada e chão (fase 1, `16d-nordeste.js` e `84c-estrada-selos.js`)
+
+O mesmo molde de Ferrugal, espelhado para o nordeste.
+
+- A rua sai do portão nordeste e sobe em zigue-zague a Garganta, de 12 a 150 m.
+- Corta a crista no Passo do Selo, onde fica o marco dos sete círculos, um deles liso.
+- Desce o Vale do Pasto, que se abre de 90 m a quase 1,2 km de largura e chega à planície da cidade a 80 m de altura.
+- No total são 2,97 km.
+- O zigue-zague só se abre para o lado de lá da faixa dos interiores (x 240 a 1140, z −256). A estrada passa a 62 m dela, então os interiores não precisaram mudar de lugar.
+- O setor do nordeste vai de 6° a 98°. O Vale do Rio Frio continua por baixo: a malha dele lê o mesmo relevo, e a mata dele sai do leito da estrada.
+- Dois abrigos com fogo (do Passo e do Pasto), três sinos de curva e três perigos: a Garganta, o Pasto Sem Dono e os Postos Para Fora.
+- Na metade de baixo o pasto tira a mata.
+
+Medido no Mac, com o robô a 6,5 m/s:
+
+| Estrada | Média | Pior 10 s | Mediana |
+|---|---|---|---|
+| Sete Selos | 37,1 | 26,5 | 35,6 |
+| Ferrugal | 33 | 23,1 | 31,9 |
+| Salmoura | 37,5 | 24,3 | — |
+
+O pé fica a 3 cm da fita da estrada em seis pontos, do m300 ao m2900. O único degrau, de 33% logo depois do Passo, foi alisado em 120 m.
+
+### A cidade (fase 2, `16e-selos.js` e `88j-selos.js`)
+
+Cidade de planície, murada, num chão plano a 80 m.
+
+- **Muralha:** 150 × 130 m, com ameias e um portão só, o dos Credores, de frente para a estrada.
+- **Portão à noite:** fecha das 22h30 às 5h30. Quem bate é anotado no livro da guarda e entra; a dívida fica no save.
+- **Banco dos devedores:** fica do lado de fora, com lampião e a tábua dos nomes.
+- **Rua dos Credores:** casas de comércio dos dois lados e a canaleta seca no meio, que vai até o chafariz.
+- **Praça dos Selos:**
+  - O chafariz seco, com sete canaletas e sete bicas de bronze.
+  - Seis bancas.
+  - Arcadas dos dois lados, com lojas no fundo.
+- **Casa dos Selos:** três andares e seis discos de bronze sobre a porta. O sétimo é de pedra lisa.
+- **Torres de ardósia:**
+  - Torre do Sino (30 m): o relógio só tem ponteiro de hora, e o sino bate as horas cheias, ouvido até 900 m.
+  - Torre do Cofre (27 m): janelas gradeadas.
+- **Armazéns:** três, atrás da Casa dos Selos.
+- **Casas que abrem:** a Casa dos Selos e a casa de câmbio da rua, onde se compram e vendem créditos de Sete Selos (89h).
+- **Ao todo:** cerca de 60 casas.
+- **Estrada:** a fita acaba na porta; dentro, o chão é o lajeado.
+
+Testes no app copiado:
+
+- Muro, casas da rua e casas que abrem seguram o passo.
+- O portão barra às 23h e abre depois de bater.
+- O piso da praça fica na mesma altura do pé.
+
+FPS medido na mesma sessão, com o Mac mais ocupado que nas medições de antes: Sete Selos 30 a 34 (portão, rua, praça, arcada) e Ferrugal 31 a 37. Esconder a cidade inteira não muda o número: o peso é a vila e a mata vistas de longe.
+
+### A gente (fase 3, `88k-selos-gente.js`)
+
+Dez moradores, no mesmo formato do elenco da vila.
+
+| Morador | Papel e lugar |
+|---|---|
+| Eufêmia | a Primeira Cadeira, na Casa dos Selos |
+| Vasco | o Capitão da Guarda, no portão |
+| Bartolomeu | o Sineiro, na Torre do Sino |
+| Honório | o Guardião do Cofre, na Torre do Cofre |
+| Genoveva | a Cambista, dentro do câmbio |
+| Rufino | o Tecelão, numa banca da praça |
+| Clarisse | a Vidreira, numa banca da praça |
+| Anselmo | o Segurador, na arcada |
+| Tobias | o Devedor, varre a canaleta |
+| Íris | a Mensageira, a menina dos bilhetes |
+
+- O caminho é uma grade de 0,8 m sobre a cidade, com o portão aberto e um pedaço do lado de fora.
+- Quem fica a mais de 140 m dorme parado.
+- À noite, o capitão monta guarda do lado de fora do portão e o Tobias dorme no banco dos devedores. Os dois estão em modo de trabalho, que o toque de recolher (77) deixa passar.
+- Os segredos de cada um levam ao porão: a cadeira reservada, a cera quente, os nomes que aparecem sozinhos no livro, o relógio que conta para trás e o contrato com o espaço da assinatura em branco.
+
+Teste no app copiado: às 9h36 os dez estão nos postos. Às 23h12 oito estão em casa e os dois da noite estão do lado de fora.
+
+### Por dentro, o porão e o Sétimo Selo (fase 4, `88l-selos-porao.js`)
+
+**A Casa dos Selos por dentro.** A mesa dos sete tem seis cadeiras e a do sétimo, na cabeceira, coberta de pano cinza. No fundo fica a porta com a sétima fechadura, que tem cera no lugar da chave.
+
+**O porão.** É uma zona própria, como a cripta e a masmorra: 16 m abaixo do chão, em x 1210, z −256, ao lado dos outros interiores. Tem:
+
+- estantes de contratos nas duas paredes compridas;
+- a mesa de baixo;
+- o relógio que conta para trás;
+- o selo de cera na parede do fundo;
+- a escada e a placa da pedra.
+
+`floorYAt` conhece a zona nova.
+
+**As duas saídas:**
+
+- **Assinar no lugar do sétimo:** não há luta. Você ganha 40 créditos e perde carma, o chafariz continua seco e a Eufêmia e o Tobias lembram.
+- **Quebrar o sétimo selo:** acordam o Sétimo Selo (900 de vida) e dois devedores de capa cinza. Na metade da vida dele chegam mais dois. Se você sobe a escada ou morre, a cera fecha de novo.
+  - Vencida a luta, a água volta ao chafariz e às sete canaletas.
+  - Muda o que Eufêmia, Tobias e Íris lembram, e a notícia corre.
+
+O estado fica no save: se desceu, se venceu e se assinou.
+
+Teste no app copiado, todo o caminho:
+
+1. Entrar na Casa dos Selos e descer.
+2. No porão, a parede segura.
+3. Quebrar o selo: três inimigos.
+4. Na metade da vida do chefe, cinco inimigos.
+5. Vencido o chefe, nenhum inimigo.
+6. Subir de volta para dentro da Casa dos Selos.
