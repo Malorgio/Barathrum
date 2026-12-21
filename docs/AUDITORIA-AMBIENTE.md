@@ -168,3 +168,12 @@ As duas rodadas de "depois" têm o mesmo código. A primeira veio logo depois de
 - **Estrada:** a mancha lisa era a malha de longe, visível entre o fim do fade da viagem (760 ms) e a primeira célula de chão (cerca de 930 ms). Agora a cortina só abre quando o chão está debaixo do jogador.
 - **Mapas:** os três níveis gravados (c5e157c) estão de pé. Ficam duas pendências no arquivo do Felipe: no da Vila, o rótulo "poço" se sobrepõe a "praça do mercado"; no do Vale, as montanhas são um emaranhado de traços.
 - **FPS:** em 21/12 a máquina estava em estado térmico "fair", reiniciada havia 47 min e com o Spotlight reindexando. Nessas condições, o build da fase 2 (antes 55–60) caiu para 13–22 FPS. Medidos lado a lado nas mesmas condições, fase 2, fase 3 e HEAD dão o mesmo número (praça 13,4 / 12,5 / 12,8; padaria 22,5 / 18,2 / 22,0), então as fases 3 e 4 não custam nada a mais. O número absoluto precisa ser medido de novo com a máquina fria.
+
+## Fase 5 aplicada (dentro)
+
+- **Casas novas (vila e Salmoura):** cada parede era uma caixa só, com a textura esticada. Agora é tábua em pé de 18 a 28 cm sobre fundo escuro (a junta é o fundo), com travessa e rodapé. De dia, uma luz fria entra pela primeira janela e some no crepúsculo; à noite a vela vai de 1,4 a 4,2. As duas luzes são compartilhadas: uma de cada, na casa em que o jogador está.
+- **Taverna, cabana e casas de entrar** (`src/v8/89x-dentro-antigo.js`): a parede de reboco com textura de pano virou tábua da oficina (foto de madeira com relevo), e o piso virou assoalho. Toda caixa passa a ter a textura no tamanho dela. Mesas e bancos ganharam pés, a cama ganhou postes e cabeceira, e o baú ganhou cintas de ferro. Nenhuma construção antiga foi editada: o módulo age por cima.
+- **Nave:** os bancos têm cabeceira recortada (pé, braço e espaldar alto), espaldar de travessas e genuflexório.
+- **Cripta e mina:** ficam como saíram da fase 2.
+- **Console:** sem erros. **FPS:** não medido nesta fase, porque a máquina segue nas condições descritas na fase 4. A conta de desenho quase não muda: as peças novas são fundidas por material.
+- As prévias estão em `previas/dentro-f5/`.

@@ -189,7 +189,7 @@
       else if(v_&&!ali&&v_.emCasa&&q.mora===v_){v_.emCasa=null;q.mora=null;const pr=(V8.rotina&&V8.rotina.portas||[]).find(o=>o.c===q.c);if(pr){v_.pos.x=pr.x;v_.pos.z=pr.z;}}}
     const dk=diaK(),dentro_=perto&&perto.dentro(p.x,p.z,.3);
     if(perto&&perto.lp){luz.position.copy(perto.lp);luz.intensity=(dentro_?mix(4.2,1.4,dk):.6)*(.93+.07*Math.sin(performance.now()*.011)+.04*Math.sin(performance.now()*.027));}
-    if(dentro_&&perto.jan){luzJ.position.copy(perto.jan);luzJ.intensity=7*dk*(1-.6*(weather.cur&&weather.cur.fog?Math.min(1,weather.cur.fog*40):0));}else luzJ.intensity=0;};
+    if(dentro_&&perto.jan){luzJ.position.copy(perto.jan);luzJ.intensity=7*dk*(1-.6*(weather.cur&&weather.cur.fog?Math.min(1,weather.cur.fog*40):0));}else if(!((V8.salmoura&&V8.salmoura.casasDentro)||[]).some(q=>q.dentro&&q.dentro(p.x,p.z,.3)))luzJ.intensity=0;};
   const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);for(const v of corpos){if(v.emCasa){const e_=v.emCasa;v.g.visible=true;v.g.position.set(e_[0],e_[1],e_[2]);v.g.rotation.y=e_[3];}else corpos.delete(v);}};
   /* câmera: dentro da casa, ela não sai pelas paredes nem pelo teto */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{const q=INFO.find(q=>q.vis&&q.dentro(player.pos.x,player.pos.z,.25));if(q){const[u,v]=q.local(x,z);return y>q.FL+q.H-.12||Math.abs(u)>q.w-.12||v<-q.d+.12||v>q.d-.12&&!(Math.abs(u-q.dx)<.5&&y<q.FL+2);}return!!(_cb&&_cb(x,y,z));};
