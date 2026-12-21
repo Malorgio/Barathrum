@@ -91,3 +91,40 @@ O que está bom e fica:
    - Texturas apenas fotográficas CC0 ou pintadas, com a licença registrada em `docs/CREDITOS.md`.
 
 A fase 1 vem primeiro porque as outras acrescentam peso: sem a régua, não dá para provar que cada uma cabe nos 33 ms.
+
+## Fase 1 aplicada: medida de verdade no M1
+
+Medido no app copiado com só uma cópia do jogo aberta, a janela na frente, 1440 × 765 pontos e escala de pixel 1,25 (qualidade "média" do perfil de teste). Cada cena ficou 5 s parada.
+
+**O gargalo era a tela de título.** Depois do esmaecer, ela continuava por cima do jogo com `opacity:0`, e o logo de cinco sombras com névoas animadas era repintado a cada quadro. A conta era essa:
+
+- o código de um quadro levava 7 ms e o desenho do 3D, 8 ms;
+- mesmo assim, saíam 5 a 6 quadros por segundo em qualquer cena;
+- escondendo só o título, o jogo subia para 37,7 FPS.
+
+O defeito entrou com o redesenho do título (`cb82bce`) e só existe nesta branch: a main e o app instalado não têm.
+
+| Cena | Antes (FPS) | Depois, 1ª rodada | Depois, rodada final | Quadro p99 final |
+|---|---|---|---|---|
+| praça, dia | 5,3 | 21,3 | 37,6 | 33 ms |
+| praça, noite | 4,5 | 23,4 | 38,5 | 29 ms |
+| adro da catedral | 6,0 | 19,2 | 34,8 | 37 ms |
+| nave | 5,8 | 20,7 | 42,9 | 41 ms |
+| vila, leste | 6,0 | 19,0 | 59,9 | 22 ms |
+| padaria, por dentro | 5,9 | 27,8 | 60,1 | 19 ms |
+| estrada | 6,8 | — | 59,5 | 20 ms |
+| Salmoura | 6,7 | 27,9 | 55,5 | 34 ms |
+
+As duas rodadas de "depois" têm o mesmo código. A primeira veio logo depois de meia hora de medidas seguidas, com o M1 (sem ventoinha) quente. A rodada final veio depois de um minuto de descanso.
+
+**O que mais entrou nesta fase:**
+
+- **Dentro de casa, só a casa:** o que fica a mais de 24 m sai do desenho enquanto quem joga está lá dentro. A padaria caiu de 296 para 86 chamadas.
+- **Peças do mesmo material viram uma malha só:** portas, vultos da névoa e itens no chão. A nave caiu de 759 para 674 chamadas, e a praça de 464 para 418.
+
+**O que foi testado e não pesa:** a sombra do fogo. Em quatro medidas alternadas, com e sem ela, deu 30,2 contra 31,5 FPS.
+
+**O que fica para medir na próxima rodada:**
+
+- O adro e a nave são as cenas mais apertadas: entre 35 e 43 FPS, com quadros p99 de até 41 ms.
+- A medida foi feita na qualidade "média". No seu perfil, o preset M1 deve estar ativo.
