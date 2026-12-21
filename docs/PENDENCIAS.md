@@ -109,6 +109,18 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] Aprovar a bíblia de cor
 - [ ] Fases 3 a 10: aplicar por bioma, hora e clima; trocar as cores de raridade
 
+## Kit modular de arquitetura (`KIT-MODULAR.md`)
+
+- [x] 1. Estudo das referências, com ficha do padrão herdado e do que fica de fora
+- [ ] 2. Biblioteca de texturas PBR com fonte, licença e crédito (parede de prova feita com materiais procedurais provisórios; fotos CC0 por baixar)
+- [ ] 3. Peças do kit com relevo, encaixe e colisão
+- [ ] 4. Lineup pobre, média e rica, comparado com o concept
+- [ ] 5. Rua e praça enlameadas com mercado, carroça, poça e lampião
+- [ ] 6. Vila da neblina montada com o kit
+- [ ] 7. Cinco cidades com identidade própria
+- [ ] 8. Indoor, rotina e noite trancada
+- [ ] 9. Auditorias de bugs, polígonos, cor, licença e desempenho no M1
+
 ## Testes e auditorias (fase 10)
 
 - [ ] 30 FPS sustentados na praça da vila ao meio-dia (hoje entre 28 e 31)
