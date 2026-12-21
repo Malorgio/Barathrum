@@ -54,7 +54,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Gente, rotina e noite nas cidades (fase 8)
 
 - [ ] Interiores visitáveis com quem mora neles
-- [x] Noite e névoa mudando a rotina de cada cidade: hora de medo por cidade, névoa fechada recolhe mais cedo (89h; sem teste no Mac)
+- [x] Noite e névoa mudando a rotina de cada cidade: hora de medo por cidade, névoa fechada recolhe mais cedo (89h; testado no Mac em 21/12, depois de corrigir: só valia na vila e a rotina desfazia)
 - [ ] Rosto de perto bom o bastante para conversa com câmera próxima
 - [ ] Cabelo em mechas, rosto próprio dos anões, ferramenta por ofício
 
