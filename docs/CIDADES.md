@@ -124,6 +124,15 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
     - Se foi o jogador quem abriu, vale a regra de antes: o portão fecha quando ele se afasta.
   - **Depois:** 0 rotas falhas no dia inteiro e 10 presos momentâneos, de 0 a 2 por hora (alguém parado 1,5 s num posto, na fogueira ou numa ronda), que se soltam sozinhos. Console sem erros.
 
+- **Noite e névoa por cidade (`89h-sistemas.js`, 21/12/2026):** cada cidade tem sua hora de medo, e a névoa fechada adianta essa hora. Depois dela, cada morador segue a agenda da noite: quem tem casa recolhe, e quem é da ronda ou da taverna vai para o posto da noite.
+  - **Dois defeitos corrigidos:**
+    - A cidade era decidida pela praça onde o jogador estava, que só distinguia Salmoura e vila. Agora é a cidade do próprio morador.
+    - A regra trocava o destino a cada 2 s e a rotina desfazia a troca 1 s depois. Agora a regra fica dentro da agenda, que a rotina relê.
+  - **Testado no app copiado:**
+    - Depois da hora de medo, recolhidos: vila 29 de 39 (o resto tem papel de noite), Ferrugal 10 de 10, Derradeira 8 de 8, Ukhumar 8 de 8, Sete Selos 8 de 10 (fica a guarda da noite). Em Salmoura quase todos já recolhem antes, pela própria agenda.
+    - Com névoa fechada, Derradeira e Ukhumar recolhem 8 de 8 na hora da névoa, contra 0 com céu limpo.
+    - Ao vivo na vila, às 18h36: 2 adultos em casa com céu limpo; 25 em casa e 7 a caminho com névoa. Console sem erros.
+
 ## Terra arada
 
 - Mancha de 36 por 19 m de sulcos retos, fora do anel, a sudoeste (perto de -58, 69), no lugar mais livre de rua, casa e árvore num leque a sudoeste (`89e-terra-arada.js`). De cima se lê inteira; do chão, como faixa de sulcos entre as árvores. Capim e trigo não nascem nela. "Olhar a terra virada" conta o que ninguém na vila sabe explicar. Prévia: `previas/43-terra-arada.jpg`.

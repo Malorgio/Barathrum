@@ -99,13 +99,16 @@ sistemas:{
   const nevoaFechada=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105||weather.cur.storm>.5;
   const horaRecolher=cidade=>{const m=MEDO[cidade]||MEDO.vila;return nevoaFechada()?m.nevoa:m.recolhe;};
   const deveRecolher=(cidade,hora)=>{const r=horaRecolher(cidade);return hora>=r||hora<4.5;};
-  let noiteT=0;
-  const tickNoite=dt=>{noiteT-=dt;if(noiteT>0)return;noiteT=2;
-    const cidade=pracaAtual();if(!deveRecolher(cidade,dayCycle.hour))return;
-    for(const v of villagers){if(v.dead||v.dentro||v.isKid||V8.conversando===v)continue;
-      if(v.sc&&v.sc.mode!=='recolhido'&&v.home&&hyp(v.pos.x-v.home.x,v.pos.z-v.home.z)>6){
-        v.sc={x:v.home.x,z:v.home.z,mode:'recolhido'};v.rt=null;if(v.mv)v.mv.t=0;}}};
-
+  /* a cidade é a do morador, não a da praça onde o jogador está; a regra entra na agenda
+     (que a rotina relê a cada segundo), senão a rotina desfaz o recolher logo em seguida.
+     Depois da hora de medo, ou na névoa fechada, vale a agenda da noite de cada um:
+     quem é da ronda ou da taverna continua no seu posto da noite. */
+  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'seteSelos':v.der?'derradeira':v.ukh?'ukhumar':'vila';
+  const _vsN=villagerSchedule;villagerSchedule=function(v){const h=dayCycle.hour;
+    if(v.isKid||v.salKid||h<12||h>=23.5||!deveRecolher(cidadeDe(v),h))return _vsN(v);
+    const s=_vsN(v);if(!s||s.mode==='recolhido')return s;
+    dayCycle.hour=23.5;try{return _vsN(v)||s;}finally{dayCycle.hour=h;}};
+  const tickNoite=()=>{};
   /* ================= 7. BOTÂNICA: ISCA, VELA E PÁLIDA ================= */
   const _uso=V8.usoExtra;
   V8.usoExtra=k=>{const antes=_uso?_uso(k):null;if(antes)return antes;
@@ -199,6 +202,6 @@ sistemas:{
     AR.v=clamp(+v.ar||100,0,100);V8.velaAte=+v.velaAte||0;V8.palidaAte=+v.palidaAte||0;};
 
   V8.sis={PRACAS,precoPraca,estoquePraca,pracaAtual,MOEDAS,cambio,trocarMoeda,pagarPraca,
-    ROTAS_BARCO,mare,barcoAqui,freteBarco,MEDO,horaRecolher,deveRecolher,nevoaFechada,
+    ROTAS_BARCO,mare,barcoAqui,freteBarco,MEDO,horaRecolher,deveRecolher,nevoaFechada,cidadeDe,
     AR,CONSTELACOES,constelacoesVisiveis,rumoPorConstelacao};
 }
