@@ -65466,7 +65466,7 @@ const V8={
       if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
   /* ---- o Vale da Fuligem: do Colo a Ferrugal ---- */
   const F={x:-1885,z:-1595};/* praça de baixo de Ferrugal */
-  const UX=-.698,UZ=-.716;/* encosta acima: de Ferrugal para a Bigorna */
+  const UX=-.698/Math.hypot(.698,.716),UZ=-.716/Math.hypot(.698,.716);/* encosta acima: de Ferrugal para a Bigorna */
   const VALE=spline([[K.x+40,K.z+40],[K.x,K.z],[-560,-650],[-790,-835],[-1060,-1005],[-1350,-1210],[-1625,-1410],[F.x,F.z],[F.x+UX*200,F.z+UZ*200],[F.x+UX*520,F.z+UZ*520]],4);
   const V=caminho(VALE,16);
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
@@ -65504,7 +65504,7 @@ const V8={
   const setor=b=>ss(262,280,b)*ss(356,343,b);
   const crista=V8.crista;
   /* altura final que o anel desenha e o pé pisa, fora da vila (r>=196) */
-  const alturaNO=(x,z)=>{const r=hyp(x,z),b=rumo(x,z),D=_den(x,z),q=qR(r);let h=D.h+6*(1-q);
+  const alturaNO=(x,z,cru)=>{const r=hyp(x,z),b=rumo(x,z),D=_den(x,z),q=qR(r);let h=D.h+6*(1-q);
     const ws=setor(b);if(ws<=0&&r<1050)return h;
     /* longe, fora do setor: o planalto de trás da crista vira serra */
     if(r>1050){const rid=1-Math.abs(fbm(x*.0038+7,z*.0038+1,5)*2-1);h+=(rid-.45)*90*ss(1050,1500,r);}
@@ -65512,7 +65512,7 @@ const V8={
     /* a rampa do Colo, escavada no flanco */
     const [t,l]=eixo(x,z);if(t>-80&&t<AL+90&&l>LO-RV-110&&l<LE+RV+110){const hr=rampa(t);
       const w=ss(LO-RV-90,LO-RV-14,l)*ss(LE+RV+90,LE+RV+14,l)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,hr,w);}
-    if(V8.cidadeNO)h=V8.cidadeNO(x,z,h);/* Ferrugal: terraços (16c) */
+    if(V8.cidadeNO&&!cru)h=V8.cidadeNO(x,z,h);/* Ferrugal: terraços (16c) */
     return h;};
   let hA=12;const rampa=t=>mix(hA,HK,clamp(t/AL,0,1))+(t>AL?-(t-AL)*.06:0)+(fbm(t*.04,3.3,2)-.5)*1.2;
   hA=_gl(A.x,A.z);
@@ -65579,6 +65579,9 @@ const V8={
   const PRACA={u0:-20,u1:16,y:0,w:27};
   const T=[PRACA];for(let k=1;k<=5;k++)T.push({u0:16+(k-1)*17,u1:16+k*17,y:7*k,w:44-4*k});
   const LAJE={u0:T[5].u1-1,u1:T[5].u1+9,v0:-15,v1:-1,y:T[5].y+16};/* a laje da galeria velha, em cima da parede */
+  /* a galeria velha: um túnel reto encosta adentro e a câmara do turno no fim; o chão fica na altura da laje */
+  const GAL={gv:(LAJE.v0+LAJE.v1)/2+2,u0:LAJE.u1-1,u1:140,m:1.8,c0:140,c1:162,cv0:-17,cv1:5,y:LAJE.y};
+  const naGal=(u,v,m=0)=>u>GAL.u0-m&&(u<GAL.u1+m&&Math.abs(v-GAL.gv)<GAL.m+m||u>=GAL.c0-m&&u<GAL.c1+m&&v>GAL.cv0-m&&v<GAL.cv1+m);
   const ESC=2.1,RAMPA=6;/* meia-largura da escada e meio comprimento de cada lance */
   const TRV=14;/* o trilho corre em v=14 */
   /* altura dos terraços num ponto local; devolve também quanto a cidade manda ali (0..1) */
@@ -65596,15 +65599,15 @@ const V8={
     /* de lado, o terraço morre no barranco em 7 m */
     const lado=ss(w+7,w,Math.abs(v)),fim=ss(PRACA.u0-14,PRACA.u0,u)*ss(T[5].u1+12,T[5].u1+2,u);
     return[H0+y,Math.max(lado*fim,u>LAJE.u0&&u<LAJE.u1&&v>LAJE.v0&&v<LAJE.v1?1:0)];};
-  V8.cidadeNO=(x,z,h)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>200*200)return h;const[u,v]=local(x,z),r=terr(u,v);if(!r)return h;
+  V8.cidadeNO=(x,z,h)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>200*200)return h;const[u,v]=local(x,z);if(naGal(u,v,.5))return H0+GAL.y;const r=terr(u,v);if(!r)return h;
     /* atrás do terraço de cima a montanha segue a dela, mas nunca abaixo da laje */
     return mix(h,r[0],r[1]);};
   /* o chão que se vê fica um palmo abaixo do que se pisa e o pé de cada muro recua 2,6 m
      encosta acima: as lajes do terraço e o muro cobrem o degrau, que a malha de 1,7 m não desenha */
-  V8.ferrugalVis=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>200*200)return 0;const[u,v]=local(x,z),a=terr(u,v),b=terr(u,v,2.6);if(!a)return 0;return(b[0]-a[0]-.3)*a[1];};
+  V8.ferrugalVis=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>200*200)return 0;const[u,v]=local(x,z);if(naGal(u,v,.5)&&u>LAJE.u1+.5)return Math.max(0,NO.altura(x,z,1)-(H0+GAL.y));/* por fora a montanha fica inteira */const a=terr(u,v),b=terr(u,v,2.6);if(!a)return 0;return(b[0]-a[0]-.3)*a[1];};
   /* ---- casas: [u, v, largura (ao longo de v), fundo (ao longo de u), altura, ofício, terraço] ---- */
   const CASAS=[];
-  CASAS.push({id:'forja',u:6,v:-14,w:13,d:10,h:7,k:0},{id:'turno',u:7,v:15,w:12,d:8.5,h:8,k:0},{id:'cantina',u:-12,v:-19,w:9,d:7,h:5.5,k:0},{id:'armazem',u:-12,v:19,w:10,d:7,h:5.5,k:0});
+  CASAS.push({id:'forja',u:6,v:-14,w:13,d:10,h:7,k:0},{id:'turno',u:6,v:21.4,w:10,d:8.5,h:8,k:0,aberta:1},{id:'cantina',u:-12,v:-19,w:9,d:7,h:5.5,k:0,aberta:1},{id:'armazem',u:-12,v:19,w:10,d:7,h:5.5,k:0});
   {const OF=['casa','casa','ferreiro','casa','fundidor','casa','viuva','casa','carvoeiro','casa','casa','afiador','casa','viuva','casa','casa','lamparina','casa','casa','casa'];let n=0;
    for(let k=1;k<=4;k++){const t=T[k],d=6.5,u=t.u1-d/2-1.6;for(let v=-t.w+5;v<=t.w-5;v+=9.6){if(Math.abs(v)<ESC+4.2||Math.abs(v-TRV)<6.5)continue;CASAS.push({id:OF[n%OF.length]+n,of:OF[n%OF.length],u,v,w:7+(n*7%3)*.5,d,h:5.2+(n%3)*.6,k});n++;}}}
   CASAS.push({id:'guincho',u:T[5].u0+5,v:TRV+5.5,w:6,d:5,h:4.5,k:5});
@@ -65623,13 +65626,21 @@ const V8={
   /* pontos de fogo: a fornalha da forja e os braseiros; 79-lagoa acende tudo de uma vez */
   {const fo=CASAS[0],p=(u,v,dy,h,l,a)=>{const[x,z]=mundo(u,v);V8.fogosLonge.push([x,H0+dy,z,h,l,a]);};
    p(fo.u-fo.d/2-1.3,fo.v-3.2,.75,.55,30,26);p(-2,ESC+1.3,.2,.4,0,0);p(-2,-ESC-1.3,.2,.4,0,0);p(T[5].u0+3,-ESC-1.5,T[5].y+.2,.45,0,0);}
-  V8.ferrugalBate=(pos,r)=>{const dx=pos.x-F.x,dz=pos.z-F.z;if(dx*dx+dz*dz>170*170)return;let[u,v]=local(pos.x,pos.z),mex=false;/* player.pos.y não anda: a altura de quem pisa vem do último quadro (88g) */const alto=(pos===player.pos&&V8.ferrugal.yJ!==undefined?V8.ferrugal.yJ:pos.y)>H0+LAJE.y-3;
+  V8.ferrugalBate=(pos,r)=>{const dx=pos.x-F.x,dz=pos.z-F.z;if(dx*dx+dz*dz>200*200)return;let[u,v]=local(pos.x,pos.z),mex=false;/* player.pos.y não anda: a altura de quem pisa vem do último quadro (88g) */const alto=(pos===player.pos&&V8.ferrugal.yJ!==undefined?V8.ferrugal.yJ:groundH(pos.x,pos.z))>H0+LAJE.y-3;
+    /* dentro da galeria: só as paredes dela */
+    if(alto&&V8.ferrugal.grade&&u>LAJE.u1-.2&&naGal(u,v,1.5)){if(u<GAL.c0-r){v=clamp(v,GAL.gv-GAL.m+r,GAL.gv+GAL.m-r);if(!V8.ferrugal.grade&&u<LAJE.u1+.3+r)u=LAJE.u1+.3+r;}else{v=clamp(v,GAL.cv0+r,GAL.cv1-r);u=Math.min(u,GAL.c1-r);if(u<GAL.c0+r&&Math.abs(v-GAL.gv)>GAL.m-r)u=GAL.c0+r;}const[x,z]=mundo(u,v);pos.x=x;pos.z=z;return;}
     for(const[b,v0,v1]of SEG){if(v<v0-r||v>v1+r||Math.abs(u-b)>r+.55)continue;/* muro de .9 m de espessura, de b-.45 a b+.45 */const s=u<b?-1:1;u=b+s*(.45+r);mex=true;}
-    for(const c of CASAS){const cu=c.u,cv=c.v,hu=c.d/2+r,hv=c.w/2+r,du=u-cu,dv=v-cv;if(Math.abs(du)<hu&&Math.abs(dv)<hv){const pu=hu-Math.abs(du),pv=hv-Math.abs(dv);if(pu<pv)u=cu+Math.sign(du||1)*hu;else v=cv+Math.sign(dv||1)*hv;mex=true;}}
+    for(const c of CASAS){const cu=c.u,cv=c.v,hu=c.d/2+r,hv=c.w/2+r,du=u-cu,dv=v-cv;
+      if(c.aberta){if(Math.abs(du)>=hu||Math.abs(dv)>=hv)continue;/* parede de 30 cm; a frente (du<0) tem o vão da porta em dv=0 */
+        const iu=c.d/2-.3-r,iv=c.w/2-.3-r,bu=Math.abs(du)>iu,bv=Math.abs(dv)>iv,porta=du<0&&Math.abs(dv)<.65-r;
+        if(bu&&!porta){const fora=hu-Math.abs(du),dentro=Math.abs(du)-iu;u=cu+Math.sign(du)*(fora<dentro?hu:iu);mex=true;}
+        else if(bv&&!(porta&&Math.abs(du)>iu)){const fora=hv-Math.abs(dv),dentro=Math.abs(dv)-iv;v=cv+Math.sign(dv)*(fora<dentro?hv:iv);mex=true;}
+        continue;}
+      if(Math.abs(du)<hu&&Math.abs(dv)<hv){const pu=hu-Math.abs(du),pv=hv-Math.abs(dv);if(pu<pv)u=cu+Math.sign(du||1)*hu;else v=cv+Math.sign(dv||1)*hv;mex=true;}}
     /* laje: quem está em cima não cai pela frente nem pelos lados, só desce pelo elevador */
     if(alto&&u>EL.u0-3&&!(naGaiola(u,v,0)&&EL.y>EL.alto-3.5)){const porta=EL.y>EL.alto-.05&&Math.abs(v-EL.v)<EL.m-r;
       if(u<LAJE.u0+.4+r&&!porta){u=LAJE.u0+.4+r;mex=true;}if(porta&&u<EL.u0+r){u=EL.u0+r;mex=true;}
-      if(u>LAJE.u0+.4&&v<LAJE.v0+r){v=LAJE.v0+r;mex=true;}if(u>LAJE.u0+.4&&v>LAJE.v1-r){v=LAJE.v1-r;mex=true;}if(u>LAJE.u1-r){u=LAJE.u1-r;mex=true;}}
+      if(u>LAJE.u0+.4&&v<LAJE.v0+r){v=LAJE.v0+r;mex=true;}if(u>LAJE.u0+.4&&v>LAJE.v1-r){v=LAJE.v1-r;mex=true;}if(u>LAJE.u1-r&&!(V8.ferrugal.grade&&Math.abs(v-GAL.gv)<GAL.m-r)){u=LAJE.u1-r;mex=true;}}
     /* as muretas da escada */
     for(let i=0;i<T.length-1;i++){const b=T[i].u1;if(Math.abs(u-b)>RAMPA+r)continue;const m=ESC+.25,av=Math.abs(v);if(Math.abs(av-m)<.25+r){v=Math.sign(v)*(av<m?m-.25-r:m+.25+r);mex=true;}}
     /* o trilho baixo */
@@ -65645,10 +65656,10 @@ const V8={
   /* perto da cidade a névoa profunda recua: quem manda no ar daqui é a fuligem (12-ar) */
   {const _nl=V8.nevoaLonge;V8.nevoaLonge=(x,z)=>(_nl?_nl(x,z):1)*(1-.8*ss(520,240,hyp(x-F.x,z-F.z)));}
   V8.emFerrugal=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz<150*150;};
-  V8.ferrugalLivre=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>190*190)return true;const[u,v]=local(x,z);return!(u>PRACA.u0-12&&u<LAJE.u1+6&&Math.abs(v)<50);};
+  V8.ferrugalLivre=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>190*190)return true;const[u,v]=local(x,z);return!(u>PRACA.u0-12&&u<LAJE.u1+6&&Math.abs(v)<50||naGal(u,v,4));};
   /* nos planos dos terraços a encosta não empurra: quem segura são os muros */
-  V8.ferrugalPlano=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>140*140)return false;const[u,v]=local(x,z);if(u>LAJE.u0-1&&u<LAJE.u1+.5&&v>LAJE.v0-.5&&v<LAJE.v1+.5)return true;if(u<PRACA.u0-2||u>T[5].u1-.3)return false;for(const t of T)if(u>=t.u0-1&&u<=t.u1+1&&Math.abs(v)<t.w+1)return true;return false;};
-  V8.ferrugal={H0,T,PRACA,LAJE,ESC,RAMPA,TRV,TR,EL,naGaiola,CASAS,SEG,mundo,local,UX,UZ,VX,VZ,F,terr};
+  V8.ferrugalPlano=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>200*200)return false;const[u,v]=local(x,z);if(u>LAJE.u0-1&&u<LAJE.u1+.5&&v>LAJE.v0-.5&&v<LAJE.v1+.5)return true;if(naGal(u,v,.5))return true;if(u<PRACA.u0-2||u>T[5].u1-.3)return false;for(const t of T)if(u>=t.u0-1&&u<=t.u1+1&&Math.abs(v)<t.w+1)return true;return false;};
+  V8.ferrugal={GAL,naGal,grade:false,H0,T,PRACA,LAJE,ESC,RAMPA,TRV,TR,EL,naGaiola,CASAS,SEG,mundo,local,UX,UZ,VX,VZ,F,terr};
 }
 
 /* ---------- V8.2 — TERRITÓRIO ---------- */
@@ -71196,14 +71207,21 @@ const V8dom=[];
     L.ard.push([caixa(w+.8,.22,.34),em(B,0,h+rh+.06,0),.7]);};
   const fumos=[];
   const casa=(c)=>{const B=base(c.x,c.y,c.z),w=c.w,d=c.d,h=c.h,rh=d*.36,t=r_(.5,.72);
-    L.ped.push([corpo(w,d,h,rh),B,t]);telhado(B,w,d,h,rh);
+    if(c.aberta){/* casa que abre: parede de 30 cm, empena dos lados, vão de porta na frente */
+      for(const sx of[-1,1])L.ped.push([corpo(.3,d,h,rh),em(B,sx*(w/2-.15),0,0),t]);
+      L.ped.push([caixa(w-.6,h,.3),em(B,0,h/2,-d/2+.15),t]);
+      for(const sx of[-1,1]){const l=w/2-.65-.3;L.ped.push([caixa(l,h,.3),em(B,sx*(.65+l/2),h/2,d/2-.15),t]);}
+      L.ped.push([caixa(1.3,h-2.25,.3),em(B,0,2.25+(h-2.25)/2,d/2-.15),t]);
+      L.mad.push([caixa(w-.6,.2,.2),em(B,0,h-.1,d/2-.45),.5],[caixa(w-.6,.2,.2),em(B,0,h-.1,-d/2+.45),.5]);
+      for(let x=-w/2+1.5;x<w/2-1;x+=2.2)L.mad.push([caixa(.22,.26,d-.6),em(B,x,h-.13,0),.45]);}
+    else L.ped.push([corpo(w,d,h,rh),B,t]);telhado(B,w,d,h,rh);
     /* soco de pedra mais escura no pé, onde bate a lama */
     L.ped.push([caixa(w+.12,.7,d+.12),em(B,0,.3,0),t*.7]);
     /* chaminé */
     const chx=(R()<.5?-1:1)*(w/2-1.1),cht=h+rh+1.4;L.ped.push([caixa(1,cht-h+1,1),em(B,chx,h-1+(cht-h+1)/2,-d*.18),t*.8]);L.ped.push([caixa(1.2,.2,1.2),em(B,chx,cht+.1,-d*.18),.5]);
     fumos.push([B,chx,cht+.3,-d*.18,c.id==='forja'?2:1]);
     /* porta e janelas na frente */
-    const pv=r_(-w/4,w/4);{const q=V(pv,0,d/2+1.1).applyMatrix4(B);c.porta={x:q.x,z:q.z};}L.mad.push([caixa(1.15,2.15,.14),em(B,pv,1.07,d/2+.04),r_(.45,.7)]);
+    const pv=c.aberta?0:r_(-w/4,w/4);{const q=V(pv,0,d/2+1.1).applyMatrix4(B);c.porta={x:q.x,z:q.z};}if(!c.aberta)L.mad.push([caixa(1.15,2.15,.14),em(B,pv,1.07,d/2+.04),r_(.45,.7)]);
     L.fer.push([caixa(.9,.06,.03),em(B,pv,1.55,d/2+.12),1],[caixa(.9,.06,.03),em(B,pv,.6,d/2+.12),1]);
     L.ped.push([caixa(1.6,.28,.32),em(B,pv,2.3,d/2+.1),t*.9]);
     for(const jx of[-w/2+1.3,w/2-1.3])if(Math.abs(jx-pv)>1.6){L.jan.push([caixa(.75,.85,.08),em(B,jx,1.55,d/2+.03),1]);L.ped.push([caixa(1.0,.16,.3),em(B,jx,1.05,d/2+.1),t]);}
@@ -71224,10 +71242,10 @@ const V8dom=[];
       /* a chaminé grande da forja */
       L.ped.push([caixa(1.8,h+5,1.8),em(B,w/2-1.4,(h+5)/2,-d/4),.45]);fumos.push([B,w/2-1.4,h+5.4,-d/4,3]);}
     if(c.id==='turno'){/* a Casa do Turno: torre com o sino de ferro e o quadro dos turnos */
-      const th=h+9;L.ped.push([caixa(4,th,4),em(B,-w/2+2,th/2,0),.7]);
-      L.ard.push([new T3.ConeGeometry(3.3,2.6,4,1),em(B,-w/2+2,th+1.3,0,0,Math.PI/4),.8]);
-      for(const s of[-1,1])L.ped.push([caixa(.5,2,4.1),em(B,-w/2+2+s*1.75,th-1.4,0),.6]);
-      L.fer.push([new T3.CylinderGeometry(.35,.75,1.1,14,1,true),em(B,-w/2+2,th-1.5,0),1],[caixa(3.6,.12,.12),em(B,-w/2+2,th-.85,0),1]);
+      const th=h+9,TX=0,TZ=-d/2-2.1;/* a torre fica atrás, encosta acima: na frente passa o trilho */L.ped.push([caixa(4,th,4),em(B,TX,th/2,TZ),.7]);
+      L.ard.push([new T3.ConeGeometry(3.3,2.6,4,1),em(B,TX,th+1.3,TZ,0,Math.PI/4),.8]);
+      for(const s of[-1,1])L.ped.push([caixa(.5,2,4.1),em(B,TX+s*1.75,th-1.4,TZ),.6]);
+      L.fer.push([new T3.CylinderGeometry(.35,.75,1.1,14,1,true),em(B,TX,th-1.5,TZ),1],[caixa(3.6,.12,.12),em(B,TX,th-.85,TZ),1]);
       L.mad.push([caixa(3.2,2,.12),em(B,1.8,2.9,d/2+.12),.6]);
       for(let k=0;k<5;k++)L.preto.push([caixa(.08,.9,.03),em(B,.8+k*.42,2.9,d/2+.2,0,0,k===4?1.1:0),1]);}
     if(c.id==='guincho'){/* a roda do guincho, de frente para o trilho */
@@ -71253,12 +71271,28 @@ const V8dom=[];
    pisoR(LAJE.u0-.1,LAJE.u1,LAJE.v0,LAJE.v1,H0+LAJE.y+.02);
    /* a boca da galeria: moldura de vigas, escuro, grade */
    const gu=LAJE.u1-.6,gv=(LAJE.v0+LAJE.v1)/2+2,gy=H0+LAJE.y;
-   L.preto.push([caixa(3,3.2,2.5),em(cid(gu+1.2,gv,gy+1.6),0,0,0),1]);
    for(const s of[-1,1])L.mad.push([caixa(.4,3.6,.4),em(cid(gu,gv+s*1.7,gy+1.8),0,0,0),.4]);L.mad.push([caixa(4,.45,.5),em(cid(gu,gv,gy+3.7),0,0,0),.4]);
-   for(let k=-6;k<=6;k++)L.fer.push([caixa(.05,3.1,.05),em(cid(gu-.15,gv+k*.25,gy+1.55),0,0,0),1]);
-   for(const y of[.5,1.6,2.7])L.fer.push([caixa(3.1,.07,.05),em(cid(gu-.15,gv,gy+y),0,0,0),1]);
-   const[gx,gz]=mundo(gu-1.4,gv);
-   addInteract('vila',gx,gz,2.4,'A galeria que respondeu',()=>showDialogue('A galeria velha','A grade está presa com corrente nova, de elo ainda azulado da têmpera. Lá dentro, longe, um martelo bate: três, pausa, três. É o ritmo de um turno, mas o quadro da Casa do Turno não escala ninguém para esta galeria há trinta anos.'),{cond:()=>(C.yJ??0)>H0+LAJE.y-3});}
+}
+  /* ================= POR DENTRO: CASA DO TURNO E CANTINA ================= */
+  const quadroT=tela(512,256,(g,w,h)=>{g.fillStyle='#1d211e';g.fillRect(0,0,w,h);g.strokeStyle='rgba(225,220,205,.85)';g.lineWidth=2.2;
+    for(let row=0;row<7;row++){const y=22+row*31,n=row===6?4:5+(row*3%4);for(let k=0;k<n;k++){const x0=96+k*70;for(let j=0;j<4;j++){g.beginPath();g.moveTo(x0+j*10,y);g.lineTo(x0+j*10+2,y+20);g.stroke();}if(row<6||k<n-1){g.beginPath();g.moveTo(x0-4,y+18);g.lineTo(x0+38,y+3);g.stroke();}}
+      g.fillStyle='rgba(225,220,205,.7)';g.fillRect(14,y+6,60,3);}
+    g.strokeStyle='rgba(160,40,30,.7)';g.strokeRect(6,22+6*31-4,w-12,28);});
+  const quadroM=new T3.MeshStandardMaterial({map:quadroT,roughness:.9});
+  const dentro=[];
+  for(const c of CASAS)if(c.aberta){const B=base(c.x,c.y,c.z),w=c.w,d=c.d,h=c.h;dentro.push(c);
+    if(c.id==='turno'){const q=new T3.Mesh(new T3.PlaneGeometry(5,2.5),quadroM);q.applyMatrix4(em(B,0,2.2,-d/2+.32));q.userData.keep=true;raiz.add(q);
+      L.mad.push([caixa(5.3,.14,2.8),em(B,0,2.2,-d/2+.36,Math.PI/2),.5]);
+      L.mad.push([caixa(2.2,.1,1),em(B,2.6,.85,-1),.55],[caixa(.1,.8,.1),em(B,1.6,.4,-1.4),.5],[caixa(.1,.8,.1),em(B,3.6,.4,-1.4),.5],[caixa(.1,.8,.1),em(B,1.6,.4,-.6),.5],[caixa(.1,.8,.1),em(B,3.6,.4,-.6),.5]);
+      L.mad.push([caixa(.6,.5,.6),em(B,2.6,.25,.2),.5]);L.fer.push([caixa(.04,3.2,.04),em(B,-w/2+.8,h-1.6,1),1]);
+      const[x,z]=mundo(c.u-d/2+1.3,c.v);addInteract('vila',x,z,2.2,'Ler o quadro dos turnos',()=>showDialogue('O quadro dos turnos','Seis filas cheias de riscos de giz, de quatro em quatro, cortados pelo quinto: os turnos que desceram e voltaram. A sétima fila, embaixo, está cercada de vermelho. Tem quatro riscos e nenhum corte. Ao lado, cinco nomes que ninguém apaga, e a letra não é do Agostinho. O giz no parapeito está gasto de um lado só, como se alguém riscasse de baixo para cima.'),{cond:()=>V8.ferrugal.dentro===c});}
+    if(c.id==='cantina'){L.mad.push([caixa(1,.1,5.4),em(B,0,.82,-.3),.55]);for(const sx of[-1,1]){L.mad.push([caixa(.35,.08,5.2),em(B,sx*.95,.45,-.3),.5]);for(const zz of[-2.6,2])L.mad.push([caixa(.08,.8,.08),em(B,sx*.35,.4,zz),.5]);}
+      for(let k=0;k<9;k++)L.ped.push([new T3.CylinderGeometry(.13,.08,.08,10),em(B,(k%2?-.25:.25),.9,-2.6+k*.55),.5]);
+      for(let k=0;k<5;k++)L.ped.push([new T3.CylinderGeometry(.13,.08,.08,10),em(B,-3.2,.9,-2.2+k*.42),.55]);L.mad.push([caixa(.9,.1,2.6),em(B,-3.2,.82,-1.4),.5]);
+      L.fer.push([new T3.CylinderGeometry(.5,.42,.6,14),em(B,3.2,.5,-2.3),1]);L.brasa.push([caixa(.7,.1,.7),em(B,3.2,.12,-2.3),1]);
+      const[x,z]=mundo(c.u+d/2-2.2,c.v+3.2);addInteract('vila',x,z,1.6,'As cinco tigelas',()=>showDialogue('As cinco tigelas','Cinco tigelas na mesa pequena do fundo, separadas das outras. Estão limpas e ainda mornas, de boca para cima. No fundo de cada uma alguém riscou quatro traços com a ponta da faca, sem o quinto.'),{cond:()=>V8.ferrugal.dentro===c});}}
+  V8.ferrugalObs=(V8.ferrugalObs||[]).concat(CASAS.filter(c=>c.id==='turno').map(c=>[c.u+c.d/2+2.1,c.v,2.3]));
+  const luzD=new T3.PointLight(0xffa456,0,11,1.6);luzD.userData.keep=true;raiz.add(luzD);
   /* ================= JUNTA ================= */
   const mats={ped:pedM,ard:ardM,piso:pisoM,mad:madF,fer:ferM,jan:janM,brasa:brasaM,preto:pretoM};
   for(const k in L)if(L[k].length){const m=V8.junta(L[k],mats[k],'ferrugal',k!=='piso'&&k!=='jan'&&k!=='brasa');scene.remove(m);raiz.add(m);}
@@ -71284,7 +71318,9 @@ const V8dom=[];
   const iB=addInteract('vila',bx,bz,2.8,'Subir no elevador',()=>{if(Math.abs(EL.y-EL.alvo)>.01)return;if(EL.y<.05){lev(EL.u,EL.v);EL.alvo=EL.alto;flashPrompt&&flashPrompt('A corrente estica; a gaiola sobe.');}else EL.alvo=0;},{cond:()=>(C.yJ??0)<EL.base+4});
   const iT=addInteract('vila',tx,tz,2.6,'Descer no elevador',()=>{if(Math.abs(EL.y-EL.alvo)>.01)return;if(EL.y>EL.alto-.05){lev(EL.u,EL.v);EL.alvo=0;}else EL.alvo=EL.alto;},{cond:()=>(C.yJ??0)>EL.base+EL.alto-3});
   /* ================= TEMPO ================= */
-  let tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-C.F.x,p.z-C.F.z),on=player.zone==='vila'&&d<1300;raiz.visible=on;if(!on){C.yJ=undefined;return;}tt+=dt;C.yJ=d<140?floorYAt('vila',p.x,p.z):undefined;
+  let tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-C.F.x,p.z-C.F.z),on=player.zone==='vila'&&d<1300;raiz.visible=on;if(!on){C.yJ=undefined;return;}tt+=dt;C.yJ=d<200?floorYAt('vila',p.x,p.z):undefined;
+    {let q=null;const[u,v]=C.local(p.x,p.z);for(const c of dentro)if(Math.abs(u-c.u)<c.d/2-.2&&Math.abs(v-c.v)<c.w/2-.2)q=c;C.dentro=q;
+     if(q){luzD.position.set(q.x,q.y+q.h-1.2,q.z);luzD.intensity=4.5+.4*Math.sin(tt*9);}else luzD.intensity=0;}
     janM.emissiveIntensity=ss(.25,.75,dayCycle.darkness)*1.6;brasaM.color.setRGB(1,.42+.12*Math.sin(tt*7)*Math.sin(tt*2.3),.1);
     /* elevador */
     if(Math.abs(EL.y-EL.alvo)>.001){const s=Math.sign(EL.alvo-EL.y);EL.y=clamp(EL.y+s*1.7*dt,Math.min(EL.y,EL.alvo),Math.max(EL.y,EL.alvo));}
@@ -71328,7 +71364,7 @@ const V8dom=[];
   const porta={};for(const c of C.CASAS)if(c.porta){const p={x:c.porta.x,z:c.porta.z,c:{gente:[],fer:1}};V8.rotina.portas.push(p);porta[c.id]=p;}
   const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(u,v);return[h,x,z,m,Math.atan2(C.UX*au+C.VX*av,C.UZ*au+C.VZ*av)];},D=(h,c)=>[h,porta[c.id].x,porta[c.id].z,'recolhido'];
   const ESCALA={
-   agostinho:c=>[P(5.5,0,9,'posto',1,0),P(9,-6,-2,'posto',0,1),P(13.5,0,9,'posto',1,0),P(16,-12,-14,'posto',0,1),P(21.5,0,9,'posto',1,0),D(22.3,c)],
+   agostinho:c=>[P(5.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),P(9,-6,-2,'posto',0,1),P(13.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),P(16,-12,-14,'posto',0,1),P(21.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),D(22.3,c)],
    brigida:c=>[P(5.8,-1.4,-12,'trabalho',1,0),P(13.8,-8,-17,'posto',0,-1),P(15,-1.4,-12,'trabalho',1,0),D(21.8,c)],
    teodoro:c=>[P(6,-1.4,-17.5,'trabalho',1,.2),P(14.2,-8,-17,'posto',0,-1),D(15.2,c),P(21.8,-1.4,-17.5,'trabalho',1,.2)],/* o turno da noite: a forja não apaga */
    jacinto:c=>[P(6.5,-2.6,-8.5,'trabalho',1,0),P(13,-4,16,'posto',0,1),P(15,30,24.5,'posto',-1,0),D(20.5,c)],
@@ -71363,6 +71399,88 @@ const V8dom=[];
   let hA=null,toq=0,tq=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const h=dayCycle.hour;
     if(hA!==null)for(const t of[6,14,22])if(hA<t&&h>=t&&h-hA<1){const d=hyp(player.pos.x-C.F.x,player.pos.z-C.F.z);if(player.zone==='vila'&&d<600){toq=3;tq=0;}}
     hA=h;if(toq>0){tq-=dt;if(tq<=0){toq--;tq=1.6;if(typeof bellTone==='function')bellTone(110,2.4,.22*Math.max(.15,1-hyp(player.pos.x-C.F.x,player.pos.z-C.F.z)/600));}}};
+}
+
+/* ---------- V8.24e — FERRUGAL: A GALERIA QUE RESPONDEU ----------
+   Atrás da grade da laje, um túnel escorado sobe reto encosta adentro até a câmara
+   onde o quinto turno ficou. Eles ainda batem: três, pausa, três. O que esperam é que
+   alguém risque a saída deles no quadro. Antes, porém, eles defendem o turno. */
+{
+  const {clamp}=V8,C=V8.ferrugal,{GAL,LAJE,H0,mundo,local,UX,UZ}=C,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z),R=V8.rnd(4405),r_=(a,b)=>a+(b-a)*R();
+  const RY=Math.atan2(-UX,-UZ),Y=H0+GAL.y,NOME='O Turno Perdido',ID='turnoPerdido';
+  const B=(u,v,y,ry=0)=>{const[x,z]=mundo(u,v);return new T3.Matrix4().makeRotationY(RY+ry).setPosition(x,y,z);};
+  const cx=new Map(),caixa=(w,h,d)=>{const k=w+','+h+','+d;let g=cx.get(k);if(!g)cx.set(k,g=new T3.BoxGeometry(w,h,d));return g;};
+  const rocha=[],mad=[],fer=[],raiz=new T3.Group();raiz.userData.keep=true;scene.add(raiz);
+  /* ---- o túnel: rocha dos lados e em cima, cambotas de madeira a cada 2 m ---- */
+  {const L=GAL.u1-GAL.u0,um=(GAL.u0+GAL.u1)/2,m=GAL.m;
+   for(const s of[-1,1])for(let u=GAL.u0;u<GAL.u1;u+=2.5){const hh=3.8+r_(-.2,.3);rocha.push([caixa(2.6,hh,.9+r_(0,.4)),B(u+1.25,GAL.gv+s*(m+.5),Y+hh/2-.2,Math.PI/2),r_(.25,.4)]);}
+   for(let u=GAL.u0;u<GAL.u1;u+=2.5)rocha.push([caixa(2.6,1,2*m+2),B(u+1.25,GAL.gv,Y+3.7+r_(0,.3),Math.PI/2),r_(.22,.32)]);
+   for(let u=GAL.u0+1;u<GAL.u1;u+=2){for(const s of[-1,1])mad.push([caixa(.24,3.1,.24),B(u,GAL.gv+s*(m-.1),Y+1.55),.45]);mad.push([caixa(.26,.26,2*m+.2),B(u,GAL.gv,Y+3.2,Math.PI/2),.42]);}
+   /* os trilhos do vagonete seguem por dentro */for(const s of[-.55,.55])fer.push([caixa(.09,.1,L),B(um,GAL.gv+s,Y+.06),1]);}
+  /* ---- a câmara ---- */
+  {const cu=(GAL.c0+GAL.c1)/2,cv=(GAL.cv0+GAL.cv1)/2,wu=GAL.c1-GAL.c0,wv=GAL.cv1-GAL.cv0,h=7;
+   for(let v=GAL.cv0;v<GAL.cv1;v+=2.4)rocha.push([caixa(2.6,h+1,1.4),B(GAL.c1+.6,v+1.2,Y+h/2),r_(.22,.36)]);
+   for(const[vv,s]of[[GAL.cv0-.6,1],[GAL.cv1+.6,1]])for(let u=GAL.c0;u<GAL.c1+1;u+=2.4)rocha.push([caixa(1.4,h+1,2.6),B(u+1.2,vv,Y+h/2),r_(.22,.36)]);
+   for(let v=GAL.cv0;v<GAL.cv1;v+=2.4)if(Math.abs(v+1.2-GAL.gv)>GAL.m+.6)rocha.push([caixa(1.4,h+1,2.6),B(GAL.c0-.6,v+1.2,Y+h/2,Math.PI/2),r_(.22,.36)]);
+   rocha.push([caixa(wv+3,1.2,wu+3),B(cu,cv,Y+h+.4),.2]);
+   for(let u=GAL.c0+2;u<GAL.c1-1;u+=4)mad.push([caixa(.3,.3,wv),B(u,cv,Y+h-.3,Math.PI/2),.4]);
+   for(const[u,v]of[[GAL.c0+3,GAL.cv0+3],[GAL.c1-3,GAL.cv0+3],[GAL.c0+3,GAL.cv1-3],[GAL.c1-3,GAL.cv1-3]])mad.push([caixa(.36,h,.36),B(u,v,Y+h/2),.4]);
+   /* bigornas velhas e picaretas largadas: cinco lugares de trabalho */
+   for(let k=0;k<5;k++){const u=GAL.c0+5+k*3,v=GAL.cv0+2.2;fer.push([caixa(.5,.6,.5),B(u,v,Y+.3),1],[caixa(1,.22,.36),B(u,v,Y+.71),1]);mad.push([caixa(.06,1,.06),B(u+.7,v+.4,Y+.5,0),.5]);}}
+  /* chão de rocha batida, do túnel e da câmara; e a frente de cantaria na boca */
+  {const um=(GAL.u0+GAL.u1)/2,L=GAL.u1-GAL.u0+1;rocha.push([caixa(2*GAL.m+1.2,.5,L),B(um+.5,GAL.gv,Y-.24),.3]);
+   const cu=(GAL.c0+GAL.c1)/2,cv=(GAL.cv0+GAL.cv1)/2;rocha.push([caixa(GAL.cv1-GAL.cv0+1,.5,GAL.c1-GAL.c0+1),B(cu,cv,Y-.24),.28]);
+   const fu=LAJE.u1+.35,hf=8;for(const[a,b]of[[LAJE.v0-1,GAL.gv-GAL.m-.2],[GAL.gv+GAL.m+.2,LAJE.v1+1]])rocha.push([caixa(b-a,hf,.8),B(fu,(a+b)/2,Y+hf/2-.3),.5]);
+   rocha.push([caixa(2*GAL.m+.4,hf-3.6,.8),B(fu,GAL.gv,Y+3.6+(hf-3.6)/2-.3),.5]);}
+  const jr=V8.junta(rocha,V8.rockM,'galeria');scene.remove(jr);raiz.add(jr);const jm=V8.junta(mad,V8.oficina.madF,'galeria');scene.remove(jm);raiz.add(jm);
+  const ferM=new T3.MeshStandardMaterial({color:0x2a2622,roughness:.6,metalness:.8});const jf=V8.junta(fer,ferM,'galeria');scene.remove(jf);raiz.add(jf);
+  /* ---- o quadro da câmara: o mesmo da Casa do Turno, com a sétima fila aberta ---- */
+  const qT=(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#111312';g.fillRect(0,0,512,256);g.strokeStyle='rgba(225,220,205,.8)';g.lineWidth=2.4;
+    for(let k=0;k<5;k++){const x0=80+k*80;for(let j=0;j<4;j++){g.beginPath();g.moveTo(x0+j*11,100);g.lineTo(x0+j*11+2,140);g.stroke();}}const t=new T3.CanvasTexture(c);t.userData={c,g};return t;})();
+  const quadro=new T3.Mesh(new T3.PlaneGeometry(4,2),new T3.MeshStandardMaterial({map:qT,roughness:.9}));quadro.applyMatrix4(B(GAL.c1-.3,(GAL.cv0+GAL.cv1)/2,Y+2.2));raiz.add(quadro);
+  /* ---- a grade: abre quando a corrente cede ---- */
+  const grade=new T3.Group();{const gl=[];for(let k=-6;k<=6;k++)gl.push([caixa(.05,3.1,.05),new T3.Matrix4().makeTranslation(k*.25+1.5,1.55,0),1]);for(const y of[.5,1.6,2.7])gl.push([caixa(3.1,.07,.05),new T3.Matrix4().makeTranslation(1.5,y,0),1]);const m=V8.junta(gl,ferM,'grade');scene.remove(m);grade.add(m);}
+  {const[x,z]=mundo(LAJE.u1-.75,GAL.gv-1.5);grade.position.set(x,Y,z);grade.rotation.y=RY-Math.PI/2;raiz.add(grade);}
+  /* ---- luz: uma lamparina que só acende quando você está lá dentro ---- */
+  const luz=new T3.PointLight(0xffa050,0,26,1.5);{const[x,z]=mundo(GAL.c0+4,(GAL.cv0+GAL.cv1)/2);luz.position.set(x,Y+5,z);}raiz.add(luz);
+  /* ================= ESTADO ================= */
+  const A=C.turno={fase:0,e:null,mais:[],fim:0,riscou:0,cd:0};
+  const naCamara=()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>GAL.c0+1&&u<GAL.c1&&v>GAL.cv0&&v<GAL.cv1&&(C.yJ??0)>Y-3;};
+  const naGaleria=()=>{const[u,v]=local(player.pos.x,player.pos.z);return C.naGal(u,v,.5)&&u>LAJE.u1-.5&&(C.yJ??0)>Y-3;};
+  const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
+  const some=m=>{tira(A.e);A.mais.forEach(tira);A.e=null;A.mais=[];A.fase=0;A.cd=20;const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};
+  const mineiro=(u,v,o={})=>{const[x,z]=mundo(u,v);const e=makeEnemy('vila',x,z,{hp:150,dmg:15,speed:2.4,aggro:40,souls:260,name:'Mineiro do quinto turno',scale:1.02,armor:0x2a2824,cloth:0x2c2a26,...o});e.state='chase';e.alert=3;return e;};
+  const fim=()=>{const e=A.e;A.e=null;A.fase=0;A.fim=gameDay||1;A.mais.forEach(tira);A.mais=[];if(e)setTimeout(()=>tira(e),2500);
+    setTimeout(()=>showDialogue(NOME,'O capataz cai de joelhos com o martelo ainda na mão e bate no chão uma vez só. Os outros param no meio do golpe. Ninguém responde. No quadro, a sétima fila continua com quatro riscos, esperando o quinto.'),1200);
+    V8.lembra&&V8.lembra('celina','o quinto turno parou de bater',3);V8.lembra&&V8.lembra('agostinho','o quinto turno parou de bater',2);V8.lembra&&V8.lembra('brigida','a galeria não responde mais',2);
+    V8.espalha&&V8.espalha('Em Ferrugal, a galeria velha parou de responder ao martelo.','Dizem que alguém desceu na galeria de Ferrugal e calou o turno que ninguém escalou.');};
+  const acorda=()=>{A.fase=1;const cv=(GAL.cv0+GAL.cv1)/2;
+    A.e=mineiro(GAL.c1-3,cv,{hp:820,dmg:27,speed:2.05,aggro:40,souls:2900,boss:true,bossId:ID,name:NOME,scale:1.3,armor:0x34302a,cloth:0x221f1c,onDeath:fim});
+    A.mais=[mineiro(GAL.c1-4,cv-5),mineiro(GAL.c1-4,cv+5)];
+    showDialogue(NOME,'Cinco lugares de trabalho, cinco bigornas frias. Três vultos se levantam delas no mesmo tempo, sem pressa, como quem ouviu o sino. O maior traz o martelo do capataz e a fila de riscos marcada a giz no braço.');bellTone(55,3,.4);camShake=Math.max(camShake,.4);};
+  /* ================= INTERAÇÕES ================= */
+  {const[x,z]=mundo(LAJE.u1-1.6,GAL.gv);
+   addInteract('vila',x,z,2.2,'Quebrar a corrente da grade',()=>{C.grade=true;flashPrompt('O elo novo cede no terceiro golpe. Lá dentro, alguém para de bater.');bellTone(160,.5,.25);},{cond:()=>!C.grade&&(C.yJ??0)>Y-3});
+   addInteract('vila',x,z,2.2,'A galeria que respondeu',()=>showDialogue('A galeria velha','A grade aberta range com a corrente. Lá dentro, longe, o martelo voltou: três, pausa, três. Os trilhos do vagonete entram no escuro e estão brilhando de uso.'),{cond:()=>C.grade&&!A.fim&&(C.yJ??0)>Y-3});}
+  {const[x,z]=mundo(GAL.c1-1.6,(GAL.cv0+GAL.cv1)/2);
+   addInteract('vila',x,z,2.4,'Riscar o quinto',()=>{if(A.fase>0){flashPrompt('Não com eles de pé.');return;}
+     if(!A.fim){flashPrompt('O giz está aqui, mas o turno ainda não terminou.');return;}if(A.riscou)return;A.riscou=1;
+     const{g}=qT.userData.c?qT.userData:{g:null};if(g){g.beginPath();g.moveTo(74,136);g.lineTo(470,104);g.lineWidth=3;g.stroke();qT.needsUpdate=true;}
+     showDialogue('O quinto risco','Você risca por cima dos quatro, de baixo para cima, como no giz gasto da Casa do Turno. Na galeria, cinco pares de botas andam para a saída sem pisar em nada. Lá fora, o sino do Agostinho bate uma vez fora de hora.');
+     flashPrompt('Pegou: Giz de osso.');if(typeof bellTone==='function')bellTone(110,2.6,.3);V8.lembra&&V8.lembra('celina','alguém riscou a saída do turno',4);},{cond:()=>naCamara()});}
+  /* ================= TEMPO ================= */
+  let tt=0,bate=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-C.F.x,p.z-C.F.z),on=player.zone==='vila'&&d<400;raiz.visible=on;if(!on){if(A.fase)some(null);return;}tt+=dt;
+    grade.rotation.y+=((RY-Math.PI/2+(C.grade?-1.7:0))-grade.rotation.y)*Math.min(1,dt*1.5);
+    const gal=naGaleria();luz.intensity=gal?5.2+.5*Math.sin(tt*7):0;
+    /* três, pausa, três: o ritmo que a cidade ouve, mais alto perto da laje */
+    if(!A.fim&&A.fase===0&&d<200){bate-=dt;if(bate<=0){const k=Math.floor(tt/.42)%8;bate=.42;if(k<3||k>3&&k<7){const[u]=local(p.x,p.z),f=gal?1:Math.max(.05,1-Math.abs(u-GAL.c0)/170);if(typeof noiseBurst==='function')noiseBurst(.07,900,.05*f);}}}
+    if(A.cd>0)A.cd-=dt;
+    if(!A.fim&&A.fase===0&&A.cd<=0&&naCamara()){const[u]=local(p.x,p.z);if(u>GAL.c0+4)acorda();}
+    if(A.fase>0){if(player.dead||!gal){some(player.dead?null:'Atrás de você, as bigornas voltam a bater. O turno não sai da câmara.');return;}
+      const e=A.e;if(e&&A.fase===1&&e.hp/e.maxHp<=.5){A.fase=2;const cv=(GAL.cv0+GAL.cv1)/2;A.mais.push(mineiro(GAL.c0+3,cv-6),mineiro(GAL.c0+3,cv+6));showDialogue(NOME,'O capataz bate o martelo na bigorna: três, pausa, três. Do túnel atrás de você chegam os outros dois do turno. Agora são cinco.');camShake=Math.max(camShake,.4);}}};
+  /* ================= GUARDAR ================= */
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),turnoPerdido:{fim:A.fim,riscou:A.riscou,grade:C.grade?1:0}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.turnoPerdido||{};A.fim=+q.fim||0;A.riscou=q.riscou?1:0;C.grade=!!q.grade;if(A.fase)some(null);};
 }
 
 /* ---------- V8.19 — A PRAÇA E A BORDA DA VILA ----------

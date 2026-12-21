@@ -30,7 +30,7 @@
   const porta={};for(const c of C.CASAS)if(c.porta){const p={x:c.porta.x,z:c.porta.z,c:{gente:[],fer:1}};V8.rotina.portas.push(p);porta[c.id]=p;}
   const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(u,v);return[h,x,z,m,Math.atan2(C.UX*au+C.VX*av,C.UZ*au+C.VZ*av)];},D=(h,c)=>[h,porta[c.id].x,porta[c.id].z,'recolhido'];
   const ESCALA={
-   agostinho:c=>[P(5.5,0,9,'posto',1,0),P(9,-6,-2,'posto',0,1),P(13.5,0,9,'posto',1,0),P(16,-12,-14,'posto',0,1),P(21.5,0,9,'posto',1,0),D(22.3,c)],
+   agostinho:c=>[P(5.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),P(9,-6,-2,'posto',0,1),P(13.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),P(16,-12,-14,'posto',0,1),P(21.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),D(22.3,c)],
    brigida:c=>[P(5.8,-1.4,-12,'trabalho',1,0),P(13.8,-8,-17,'posto',0,-1),P(15,-1.4,-12,'trabalho',1,0),D(21.8,c)],
    teodoro:c=>[P(6,-1.4,-17.5,'trabalho',1,.2),P(14.2,-8,-17,'posto',0,-1),D(15.2,c),P(21.8,-1.4,-17.5,'trabalho',1,.2)],/* o turno da noite: a forja não apaga */
    jacinto:c=>[P(6.5,-2.6,-8.5,'trabalho',1,0),P(13,-4,16,'posto',0,1),P(15,30,24.5,'posto',-1,0),D(20.5,c)],

@@ -42,7 +42,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Ferrugal: estrada, chão e cidade por fora (terraços, escada, trilho, elevador)
 - [x] Ferrugal: gente e rotina dos turnos
-- [ ] Ferrugal: interiores, galeria e o Turno Perdido; pé a 41 cm no m1050 da estrada
+- [x] Ferrugal: Casa do Turno e cantina por dentro, a galeria e o Turno Perdido
+- [ ] Ferrugal: pé a 41 cm no m1050 da estrada
 - [ ] Sete Selos: estrada, chão, cidade, gente, porão dos contratos e chefe
 - [ ] Derradeira: estrada, chão, cidade, gente
 - [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe

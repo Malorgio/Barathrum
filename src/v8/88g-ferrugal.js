@@ -65,14 +65,21 @@
     L.ard.push([caixa(w+.8,.22,.34),em(B,0,h+rh+.06,0),.7]);};
   const fumos=[];
   const casa=(c)=>{const B=base(c.x,c.y,c.z),w=c.w,d=c.d,h=c.h,rh=d*.36,t=r_(.5,.72);
-    L.ped.push([corpo(w,d,h,rh),B,t]);telhado(B,w,d,h,rh);
+    if(c.aberta){/* casa que abre: parede de 30 cm, empena dos lados, vão de porta na frente */
+      for(const sx of[-1,1])L.ped.push([corpo(.3,d,h,rh),em(B,sx*(w/2-.15),0,0),t]);
+      L.ped.push([caixa(w-.6,h,.3),em(B,0,h/2,-d/2+.15),t]);
+      for(const sx of[-1,1]){const l=w/2-.65-.3;L.ped.push([caixa(l,h,.3),em(B,sx*(.65+l/2),h/2,d/2-.15),t]);}
+      L.ped.push([caixa(1.3,h-2.25,.3),em(B,0,2.25+(h-2.25)/2,d/2-.15),t]);
+      L.mad.push([caixa(w-.6,.2,.2),em(B,0,h-.1,d/2-.45),.5],[caixa(w-.6,.2,.2),em(B,0,h-.1,-d/2+.45),.5]);
+      for(let x=-w/2+1.5;x<w/2-1;x+=2.2)L.mad.push([caixa(.22,.26,d-.6),em(B,x,h-.13,0),.45]);}
+    else L.ped.push([corpo(w,d,h,rh),B,t]);telhado(B,w,d,h,rh);
     /* soco de pedra mais escura no pé, onde bate a lama */
     L.ped.push([caixa(w+.12,.7,d+.12),em(B,0,.3,0),t*.7]);
     /* chaminé */
     const chx=(R()<.5?-1:1)*(w/2-1.1),cht=h+rh+1.4;L.ped.push([caixa(1,cht-h+1,1),em(B,chx,h-1+(cht-h+1)/2,-d*.18),t*.8]);L.ped.push([caixa(1.2,.2,1.2),em(B,chx,cht+.1,-d*.18),.5]);
     fumos.push([B,chx,cht+.3,-d*.18,c.id==='forja'?2:1]);
     /* porta e janelas na frente */
-    const pv=r_(-w/4,w/4);{const q=V(pv,0,d/2+1.1).applyMatrix4(B);c.porta={x:q.x,z:q.z};}L.mad.push([caixa(1.15,2.15,.14),em(B,pv,1.07,d/2+.04),r_(.45,.7)]);
+    const pv=c.aberta?0:r_(-w/4,w/4);{const q=V(pv,0,d/2+1.1).applyMatrix4(B);c.porta={x:q.x,z:q.z};}if(!c.aberta)L.mad.push([caixa(1.15,2.15,.14),em(B,pv,1.07,d/2+.04),r_(.45,.7)]);
     L.fer.push([caixa(.9,.06,.03),em(B,pv,1.55,d/2+.12),1],[caixa(.9,.06,.03),em(B,pv,.6,d/2+.12),1]);
     L.ped.push([caixa(1.6,.28,.32),em(B,pv,2.3,d/2+.1),t*.9]);
     for(const jx of[-w/2+1.3,w/2-1.3])if(Math.abs(jx-pv)>1.6){L.jan.push([caixa(.75,.85,.08),em(B,jx,1.55,d/2+.03),1]);L.ped.push([caixa(1.0,.16,.3),em(B,jx,1.05,d/2+.1),t]);}
@@ -93,10 +100,10 @@
       /* a chaminé grande da forja */
       L.ped.push([caixa(1.8,h+5,1.8),em(B,w/2-1.4,(h+5)/2,-d/4),.45]);fumos.push([B,w/2-1.4,h+5.4,-d/4,3]);}
     if(c.id==='turno'){/* a Casa do Turno: torre com o sino de ferro e o quadro dos turnos */
-      const th=h+9;L.ped.push([caixa(4,th,4),em(B,-w/2+2,th/2,0),.7]);
-      L.ard.push([new THREE.ConeGeometry(3.3,2.6,4,1),em(B,-w/2+2,th+1.3,0,0,Math.PI/4),.8]);
-      for(const s of[-1,1])L.ped.push([caixa(.5,2,4.1),em(B,-w/2+2+s*1.75,th-1.4,0),.6]);
-      L.fer.push([new THREE.CylinderGeometry(.35,.75,1.1,14,1,true),em(B,-w/2+2,th-1.5,0),1],[caixa(3.6,.12,.12),em(B,-w/2+2,th-.85,0),1]);
+      const th=h+9,TX=0,TZ=-d/2-2.1;/* a torre fica atrás, encosta acima: na frente passa o trilho */L.ped.push([caixa(4,th,4),em(B,TX,th/2,TZ),.7]);
+      L.ard.push([new THREE.ConeGeometry(3.3,2.6,4,1),em(B,TX,th+1.3,TZ,0,Math.PI/4),.8]);
+      for(const s of[-1,1])L.ped.push([caixa(.5,2,4.1),em(B,TX+s*1.75,th-1.4,TZ),.6]);
+      L.fer.push([new THREE.CylinderGeometry(.35,.75,1.1,14,1,true),em(B,TX,th-1.5,TZ),1],[caixa(3.6,.12,.12),em(B,TX,th-.85,TZ),1]);
       L.mad.push([caixa(3.2,2,.12),em(B,1.8,2.9,d/2+.12),.6]);
       for(let k=0;k<5;k++)L.preto.push([caixa(.08,.9,.03),em(B,.8+k*.42,2.9,d/2+.2,0,0,k===4?1.1:0),1]);}
     if(c.id==='guincho'){/* a roda do guincho, de frente para o trilho */
@@ -122,12 +129,28 @@
    pisoR(LAJE.u0-.1,LAJE.u1,LAJE.v0,LAJE.v1,H0+LAJE.y+.02);
    /* a boca da galeria: moldura de vigas, escuro, grade */
    const gu=LAJE.u1-.6,gv=(LAJE.v0+LAJE.v1)/2+2,gy=H0+LAJE.y;
-   L.preto.push([caixa(3,3.2,2.5),em(cid(gu+1.2,gv,gy+1.6),0,0,0),1]);
    for(const s of[-1,1])L.mad.push([caixa(.4,3.6,.4),em(cid(gu,gv+s*1.7,gy+1.8),0,0,0),.4]);L.mad.push([caixa(4,.45,.5),em(cid(gu,gv,gy+3.7),0,0,0),.4]);
-   for(let k=-6;k<=6;k++)L.fer.push([caixa(.05,3.1,.05),em(cid(gu-.15,gv+k*.25,gy+1.55),0,0,0),1]);
-   for(const y of[.5,1.6,2.7])L.fer.push([caixa(3.1,.07,.05),em(cid(gu-.15,gv,gy+y),0,0,0),1]);
-   const[gx,gz]=mundo(gu-1.4,gv);
-   addInteract('vila',gx,gz,2.4,'A galeria que respondeu',()=>showDialogue('A galeria velha','A grade está presa com corrente nova, de elo ainda azulado da têmpera. Lá dentro, longe, um martelo bate: três, pausa, três. É o ritmo de um turno, mas o quadro da Casa do Turno não escala ninguém para esta galeria há trinta anos.'),{cond:()=>(C.yJ??0)>H0+LAJE.y-3});}
+}
+  /* ================= POR DENTRO: CASA DO TURNO E CANTINA ================= */
+  const quadroT=tela(512,256,(g,w,h)=>{g.fillStyle='#1d211e';g.fillRect(0,0,w,h);g.strokeStyle='rgba(225,220,205,.85)';g.lineWidth=2.2;
+    for(let row=0;row<7;row++){const y=22+row*31,n=row===6?4:5+(row*3%4);for(let k=0;k<n;k++){const x0=96+k*70;for(let j=0;j<4;j++){g.beginPath();g.moveTo(x0+j*10,y);g.lineTo(x0+j*10+2,y+20);g.stroke();}if(row<6||k<n-1){g.beginPath();g.moveTo(x0-4,y+18);g.lineTo(x0+38,y+3);g.stroke();}}
+      g.fillStyle='rgba(225,220,205,.7)';g.fillRect(14,y+6,60,3);}
+    g.strokeStyle='rgba(160,40,30,.7)';g.strokeRect(6,22+6*31-4,w-12,28);});
+  const quadroM=new THREE.MeshStandardMaterial({map:quadroT,roughness:.9});
+  const dentro=[];
+  for(const c of CASAS)if(c.aberta){const B=base(c.x,c.y,c.z),w=c.w,d=c.d,h=c.h;dentro.push(c);
+    if(c.id==='turno'){const q=new THREE.Mesh(new THREE.PlaneGeometry(5,2.5),quadroM);q.applyMatrix4(em(B,0,2.2,-d/2+.32));q.userData.keep=true;raiz.add(q);
+      L.mad.push([caixa(5.3,.14,2.8),em(B,0,2.2,-d/2+.36,Math.PI/2),.5]);
+      L.mad.push([caixa(2.2,.1,1),em(B,2.6,.85,-1),.55],[caixa(.1,.8,.1),em(B,1.6,.4,-1.4),.5],[caixa(.1,.8,.1),em(B,3.6,.4,-1.4),.5],[caixa(.1,.8,.1),em(B,1.6,.4,-.6),.5],[caixa(.1,.8,.1),em(B,3.6,.4,-.6),.5]);
+      L.mad.push([caixa(.6,.5,.6),em(B,2.6,.25,.2),.5]);L.fer.push([caixa(.04,3.2,.04),em(B,-w/2+.8,h-1.6,1),1]);
+      const[x,z]=mundo(c.u-d/2+1.3,c.v);addInteract('vila',x,z,2.2,'Ler o quadro dos turnos',()=>showDialogue('O quadro dos turnos','Seis filas cheias de riscos de giz, de quatro em quatro, cortados pelo quinto: os turnos que desceram e voltaram. A sétima fila, embaixo, está cercada de vermelho. Tem quatro riscos e nenhum corte. Ao lado, cinco nomes que ninguém apaga, e a letra não é do Agostinho. O giz no parapeito está gasto de um lado só, como se alguém riscasse de baixo para cima.'),{cond:()=>V8.ferrugal.dentro===c});}
+    if(c.id==='cantina'){L.mad.push([caixa(1,.1,5.4),em(B,0,.82,-.3),.55]);for(const sx of[-1,1]){L.mad.push([caixa(.35,.08,5.2),em(B,sx*.95,.45,-.3),.5]);for(const zz of[-2.6,2])L.mad.push([caixa(.08,.8,.08),em(B,sx*.35,.4,zz),.5]);}
+      for(let k=0;k<9;k++)L.ped.push([new THREE.CylinderGeometry(.13,.08,.08,10),em(B,(k%2?-.25:.25),.9,-2.6+k*.55),.5]);
+      for(let k=0;k<5;k++)L.ped.push([new THREE.CylinderGeometry(.13,.08,.08,10),em(B,-3.2,.9,-2.2+k*.42),.55]);L.mad.push([caixa(.9,.1,2.6),em(B,-3.2,.82,-1.4),.5]);
+      L.fer.push([new THREE.CylinderGeometry(.5,.42,.6,14),em(B,3.2,.5,-2.3),1]);L.brasa.push([caixa(.7,.1,.7),em(B,3.2,.12,-2.3),1]);
+      const[x,z]=mundo(c.u+d/2-2.2,c.v+3.2);addInteract('vila',x,z,1.6,'As cinco tigelas',()=>showDialogue('As cinco tigelas','Cinco tigelas na mesa pequena do fundo, separadas das outras. Estão limpas e ainda mornas, de boca para cima. No fundo de cada uma alguém riscou quatro traços com a ponta da faca, sem o quinto.'),{cond:()=>V8.ferrugal.dentro===c});}}
+  V8.ferrugalObs=(V8.ferrugalObs||[]).concat(CASAS.filter(c=>c.id==='turno').map(c=>[c.u+c.d/2+2.1,c.v,2.3]));
+  const luzD=new THREE.PointLight(0xffa456,0,11,1.6);luzD.userData.keep=true;raiz.add(luzD);
   /* ================= JUNTA ================= */
   const mats={ped:pedM,ard:ardM,piso:pisoM,mad:madF,fer:ferM,jan:janM,brasa:brasaM,preto:pretoM};
   for(const k in L)if(L[k].length){const m=V8.junta(L[k],mats[k],'ferrugal',k!=='piso'&&k!=='jan'&&k!=='brasa');scene.remove(m);raiz.add(m);}
@@ -153,7 +176,9 @@
   const iB=addInteract('vila',bx,bz,2.8,'Subir no elevador',()=>{if(Math.abs(EL.y-EL.alvo)>.01)return;if(EL.y<.05){lev(EL.u,EL.v);EL.alvo=EL.alto;flashPrompt&&flashPrompt('A corrente estica; a gaiola sobe.');}else EL.alvo=0;},{cond:()=>(C.yJ??0)<EL.base+4});
   const iT=addInteract('vila',tx,tz,2.6,'Descer no elevador',()=>{if(Math.abs(EL.y-EL.alvo)>.01)return;if(EL.y>EL.alto-.05){lev(EL.u,EL.v);EL.alvo=0;}else EL.alvo=EL.alto;},{cond:()=>(C.yJ??0)>EL.base+EL.alto-3});
   /* ================= TEMPO ================= */
-  let tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-C.F.x,p.z-C.F.z),on=player.zone==='vila'&&d<1300;raiz.visible=on;if(!on){C.yJ=undefined;return;}tt+=dt;C.yJ=d<140?floorYAt('vila',p.x,p.z):undefined;
+  let tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-C.F.x,p.z-C.F.z),on=player.zone==='vila'&&d<1300;raiz.visible=on;if(!on){C.yJ=undefined;return;}tt+=dt;C.yJ=d<200?floorYAt('vila',p.x,p.z):undefined;
+    {let q=null;const[u,v]=C.local(p.x,p.z);for(const c of dentro)if(Math.abs(u-c.u)<c.d/2-.2&&Math.abs(v-c.v)<c.w/2-.2)q=c;C.dentro=q;
+     if(q){luzD.position.set(q.x,q.y+q.h-1.2,q.z);luzD.intensity=4.5+.4*Math.sin(tt*9);}else luzD.intensity=0;}
     janM.emissiveIntensity=ss(.25,.75,dayCycle.darkness)*1.6;brasaM.color.setRGB(1,.42+.12*Math.sin(tt*7)*Math.sin(tt*2.3),.1);
     /* elevador */
     if(Math.abs(EL.y-EL.alvo)>.001){const s=Math.sign(EL.alvo-EL.y);EL.y=clamp(EL.y+s*1.7*dt,Math.min(EL.y,EL.alvo),Math.max(EL.y,EL.alvo));}

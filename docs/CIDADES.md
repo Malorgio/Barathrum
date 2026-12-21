@@ -181,4 +181,22 @@ Gente (`88h-ferrugal-gente.js`): dez moradores com rotina por turno.
 - Testado: às 7h30 todos estavam no posto. Às 15h24 os que voltam para casa entraram depois de subir a escada.
 - Os segredos de todos apontam para a galeria e para os cinco do Turno Perdido.
 
-Falta: interiores, a galeria e o Turno Perdido. Na estrada, no m1050, o pé fica a 41 cm.
+Por dentro: a Casa do Turno e a cantina abrem. Têm parede de 30 cm com vão de porta e uma lamparina que acende quando você entra.
+- Casa do Turno: o quadro dos turnos, onde a sétima fila tem quatro riscos e nenhum corte. A torre do sino ficou atrás da casa, porque o trilho passa na frente.
+- Cantina: a mesa comprida e as cinco tigelas à parte, sempre mornas.
+- As outras casas ficam fechadas, como em Salmoura.
+
+A galeria que respondeu (`88i-ferrugal-galeria.js`):
+
+- A corrente da grade da laje se quebra e a grade abre.
+- Um túnel escorado de 30 m, com os trilhos do vagonete, leva à câmara do quinto turno: cinco bigornas e o quadro com a sétima fila aberta.
+- A batida (três, pausa, três) se ouve da cidade e fica mais forte perto da laje.
+- A montanha fica inteira por fora; o chão da galeria é só o que se pisa.
+
+O Turno Perdido:
+
+- Ao entrar na câmara, o capataz (820 de vida) e dois mineiros acordam.
+- Com metade da vida dele, chegam os outros dois do turno pelo túnel.
+- Se você sai da galeria ou morre, eles voltam para as bigornas.
+- Vencido o turno, "Riscar o quinto" no quadro da câmara fecha a fila, rende o Giz de osso e muda o que Celina, Agostinho e Brígida lembram.
+- O estado fica no save: chefe vencido, quadro riscado e grade aberta. Na estrada, no m1050, o pé fica a 41 cm.

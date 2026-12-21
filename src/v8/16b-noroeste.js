@@ -38,7 +38,7 @@
       if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
   /* ---- o Vale da Fuligem: do Colo a Ferrugal ---- */
   const F={x:-1885,z:-1595};/* praça de baixo de Ferrugal */
-  const UX=-.698,UZ=-.716;/* encosta acima: de Ferrugal para a Bigorna */
+  const UX=-.698/Math.hypot(.698,.716),UZ=-.716/Math.hypot(.698,.716);/* encosta acima: de Ferrugal para a Bigorna */
   const VALE=spline([[K.x+40,K.z+40],[K.x,K.z],[-560,-650],[-790,-835],[-1060,-1005],[-1350,-1210],[-1625,-1410],[F.x,F.z],[F.x+UX*200,F.z+UZ*200],[F.x+UX*520,F.z+UZ*520]],4);
   const V=caminho(VALE,16);
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
@@ -76,7 +76,7 @@
   const setor=b=>ss(262,280,b)*ss(356,343,b);
   const crista=V8.crista;
   /* altura final que o anel desenha e o pé pisa, fora da vila (r>=196) */
-  const alturaNO=(x,z)=>{const r=hyp(x,z),b=rumo(x,z),D=_den(x,z),q=qR(r);let h=D.h+6*(1-q);
+  const alturaNO=(x,z,cru)=>{const r=hyp(x,z),b=rumo(x,z),D=_den(x,z),q=qR(r);let h=D.h+6*(1-q);
     const ws=setor(b);if(ws<=0&&r<1050)return h;
     /* longe, fora do setor: o planalto de trás da crista vira serra */
     if(r>1050){const rid=1-Math.abs(fbm(x*.0038+7,z*.0038+1,5)*2-1);h+=(rid-.45)*90*ss(1050,1500,r);}
@@ -84,7 +84,7 @@
     /* a rampa do Colo, escavada no flanco */
     const [t,l]=eixo(x,z);if(t>-80&&t<AL+90&&l>LO-RV-110&&l<LE+RV+110){const hr=rampa(t);
       const w=ss(LO-RV-90,LO-RV-14,l)*ss(LE+RV+90,LE+RV+14,l)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,hr,w);}
-    if(V8.cidadeNO)h=V8.cidadeNO(x,z,h);/* Ferrugal: terraços (16c) */
+    if(V8.cidadeNO&&!cru)h=V8.cidadeNO(x,z,h);/* Ferrugal: terraços (16c) */
     return h;};
   let hA=12;const rampa=t=>mix(hA,HK,clamp(t/AL,0,1))+(t>AL?-(t-AL)*.06:0)+(fbm(t*.04,3.3,2)-.5)*1.2;
   hA=_gl(A.x,A.z);
