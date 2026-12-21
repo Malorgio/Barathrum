@@ -79,7 +79,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
   for(let q=0;q<46;q++){const a=R()*Math.PI*2,r=q<30?R0+r_(-1.8,3.2):RF+r_(-1.5,2.5),x=CX+Math.cos(a)*r,z=CZ+Math.sin(a)*r,k=['m1l','m2l','m3l','beisl'][q%4],sz=r_(.35,.9);
     if(hyp(x-86.6,z-32.4)<1.8||hyp(x-97.5,z-35)<1.8)continue;const s=V8_PEDRAS[k].s*2,M=new THREE.Matrix4().compose(new THREE.Vector3(x,g_(x,z)-sz*.2,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(r_(-1.4,1.4),R()*6.3,r_(-1.4,1.4))),new THREE.Vector3(1,1,1)).multiply(new THREE.Matrix4().makeScale(sz*1.2/s,sz,sz/s));
     Ll.push(peca(k,sz*1.2/s,sz,sz/s,M,.85,true));}
-  V8.junta(L,V8.megaM,'circulo');V8.junta(Ll,V8.megaM,'circulo');
+  V8.menir=pilar;V8.pecaPedra=peca;V8.junta(L,V8.megaM,'circulo');V8.junta(Ll,V8.megaM,'circulo');
   /* as ervas raras ficam no vão entre o anel e a ferradura, longe das pedras */
   const ervas=interactables.filter(it=>it.label==='Colher erva rara'&&hyp(it.x-CX,it.z-CZ)<14);
   ervas.forEach((it,i)=>{const a=ENTRADA+Math.PI+(i-(ervas.length-1)/2)*.78,r=11.6;it.x=CX+Math.cos(a)*r;it.z=CZ+Math.sin(a)*r;});
