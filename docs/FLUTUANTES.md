@@ -14,7 +14,7 @@ A área da igreja da vila, (−15..15, −80..−25), ficou de fora: ela está s
 | 2 | Correções na vila e no mercado: F1, F2, F3 e F8 (item de coleta), com a prova de antes e depois | **100%** |
 | 3 | Correções no lago, na estrada, em Salmoura e na capela: F5, F7, F10 e F12 | **100%** |
 | 4 | Correções nas ruínas, no castelo e na montanha, e no chão desenhado: F4, F6, F9 e F11 | **100%** |
-| 5 | Corpos e bichos (F13), nova varredura do mundo inteiro com o mesmo medidor, prova final | 0% |
+| 5 | Corpos e bichos (F13), nova varredura do mundo inteiro com o mesmo medidor, prova final | **100%** |
 
 Cada fase só começa depois da aprovação do Felipe com prévia.
 
@@ -207,7 +207,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** `src/v8/88c-salmoura.js:94` (lote das estacas) usa um comprimento fixo a partir das tábuas.
 - **Correção:** a estaca desce até `groundH−0,3` do fundo, ou some na turbidez com o mesmo material da água. A prioridade é baixa.
 
-### F13 · Corpos e bichos: **C**, com registro
+### F13 · Corpos e bichos: **C**, conferida na fase 5
 
 - **Aldeões:** 31 medidos na vila e 4 nas ruínas, a pé e parados. A mediana do pé fica entre −3 e +3 cm do chão. O pior momento é de −7,6 cm, um pé que afunda no declive durante o passo. Está dentro do aceitável e não vira ficha própria; melhora com a F9.
 - **Veado caído na floresta**, (−98,2; 52,9): o ponto mais baixo fica fixo em +22 cm, deitado. Isso pede verificação na fase 5, com foto rente.
@@ -300,6 +300,52 @@ O que o jogo antigo monta antes da V8 (árvores, rochas e casas de `game-source.
 Fotos: `previas/70-flutuantes-fase4-antes.jpg` e `-depois.jpg` (`angulos-fase4.json`). Os quadros da montanha ficaram com a câmera dentro do relevo e não servem; a prova da F9 é a tabela.
 
 Custo: `chaoVisto` é mais barato que a função lisa (4 leituras e uma conta), e `chaoMin` roda só na montagem.
+
+## Fase 5: corpos, bichos, varredura final e prova
+
+**F13 corpos e bichos** (versão final, `medidas-final/pVila|pFlor|pMont.json`, 12 leituras por figura):
+- **Aldeões:** 32 medidos na vila. A mediana do pé fica a **0,9 cm** do chão (antes ±3 cm), e o pior momento fica abaixo de 6 cm. O "viajante de mochila" aparece a +1,6 m no medidor, mas a raiz dele está no chão (−0,65 = `groundH`) e a foto mostra os pés no chão: o ponto mais baixo achado é a mochila. Falso positivo.
+- **Veado caído** (−98,2; 53,1): **−0,2 cm** (antes +22 cm). Resolvido pela F9.
+- **Lobos do vale na floresta:** mediana de −0,4 a −2,5 cm. A pata afunda de 10 a 15 cm **no meio do passo**. Testei o corpo rolando com a encosta de lado (`ferramentas/flutuantes/teste-rolamento-bichos.js`, com o rolamento desligado, ligado e invertido): os números ficaram iguais (pior pata −10,4 / −9,5 / −9,8 cm na floresta; −15,4 / −14,1 / −16 cm perto da vila). Por isso a mudança foi **desfeita**. O afundamento vem do balanço da pata no passo, e não da encosta; corrigir isso exigiria IK nas patas, o que fica fora desta auditoria.
+- **Ogros:** as peças rígidas seguem 1,72 m abaixo da neve, invisíveis (registro). **Tentaculares e agarrador:** de −30 a +21 cm, saindo da terra por desenho.
+
+**Varredura final do mundo inteiro**, com o mesmo medidor e as mesmas 23 regiões da fase 1 (`ferramentas/flutuantes/varre-mundo.sh`, resultados em `medidas-final/`). A colunas são: peças no ar / pés soltos / cantos no ar / chão desenhado − lógico. A igreja da vila continua fora.
+
+| Região | No ar | Pés soltos | Cantos no ar | Chão desenh. − lógico |
+|---|---|---|---|---|
+| Vila noroeste | 5 → 4 | 17 → 13 | 2 → 2 | +50 / −7 → +51 / −0,3 cm ¹ |
+| Vila nordeste | 4 → 3 | 34 → 36 | 0 → 0 | ±11 → ±0,5 cm |
+| Vila sudoeste | 6 → 8 | 12 → 18 | 4 → 0 | ±6 → ±0,6 cm |
+| Vila sudeste | 13 → 7 | 18 → 21 | 4 → 1 | +5 / −7 → ±0,9 cm |
+| Vila sul | 5 → 5 | 12 → 11 | 2 → 5 | ±6 → ±0,7 cm |
+| Mercado | 3 → 4 | 3 → 3 | 0 → 0 | ±2 → ±0,2 cm |
+| Lago (cais) | 11 → 1 | 1 → 1 | 7 → 0 | ±5 → ±0,9 cm |
+| Lagoa | 0 → 0 | 3 → 3 | 8 → 7 | +5,5 m ² / −29 → −0,3 cm |
+| Casas abandonadas | 0 → 0 | 0 → 0 | 11 → 1 | ±4 → ±0,3 cm |
+| Aldeia queimada | 0 → 0 | 0 → 0 | 3 → 0 | ±5 → 0 |
+| Ponte partida | 0 → 2 ³ | 1 → 1 | 0 → 1 | ±4 → 0 |
+| Ruínas NE / O / SE | 0 → 0 | 0 → 0 | 3 → 2 | até ±7 → até −0,8 cm |
+| Floresta | 0 → 0 | 0 → 0 | 0 → 0 | ±5 → ±0,5 cm |
+| Montanha | 0 → 0 | 0 → 0 | 0 → 0 | +53 / −44 → 0 |
+| Castelo | 10 → 10 ⁴ | 0 → 0 | 0 → 0 | ±14 → 0 |
+| Abrigos da estrada (3) | 0 → 0 | 4 → 4 | 0 → 0 | igual (fora da grade) |
+| Salmoura oeste / leste | 22 → 16 ⁵ | 115 → 63 | 2 → 0 | — |
+| Capela dos afogados | 15 → 6 | 1 → 0 | 1 → 1 | — |
+
+¹ +51 cm é o assoalho da casa da viúva, que `pisoH` soma; não é chão.
+² Idem: a plataforma da lagoa.
+³ Os dois são os tabuleiros da ponte partida, que ficam no alto por desenho, sobre os pilares (foto conferida).
+⁴ São as ameias, medidas contra o chão e não contra o muro: hoje ficam 5 cm dentro do topo do muro.
+⁵ Lampiões pendurados (falso positivo da fase 1). "Pés soltos" inclui janelas e postigos que encostam pelo lado.
+
+**O que apareceu de novo na varredura e foi triado:**
+- ruína oeste: o arco da trilha da montanha (`frameArch`, `game-source.html:10453`) tinha um pilar 28 cm no ar, porque o grupo só lia o chão do centro do arco; com o chão novo, a diferença apareceu. **Corrigido**: cada pilar desce até o canto mais baixo do próprio ponto (`chaoMin`). A nova varredura da ruína oeste deu 0 no ar e 0 cantos;
+- vila: uma ferramenta na mão de aldeão andando, uma janela a 2,5 m e uma lança caída a 8 cm, com uma ponta na calçada e outra na terra (apoiada). Falsos positivos;
+- vila sudoeste e mercado: uma peça de 3 cm da vila (`89-vila.js`). Fica como registro.
+
+**Prova:** `previas/70-flutuantes-final.jpg` (`angulos-final.json`) junta, na versão final, a colmeia, o portão, o arco e a foice deitados, o cais com viga, o barco com paneiro, a lenha na tábua e as ameias no muro. No quadro do arco, a câmera fica atrás da fundação da casa vizinha, mas o arco aparece deitado no chão (medido +0,4 cm).
+
+**Cuidados com o medidor:** em lote, o leitor às vezes devolve a resposta da chamada anterior. Por isso a varredura final foi reorganizada pelo nome que cada resposta traz dentro, e as 2 regiões sem resposta própria (vila sul e capela) foram refeitas uma a uma. Isso também explica por que a nova varredura de Salmoura da fase 3 saiu igual para as duas regiões. Os números da tabela acima já são os reorganizados.
 
 ## Registro: já resolvidos em outras branches
 

@@ -10454,8 +10454,10 @@ camera.far=1900;camera.updateProjectionMatrix();
     const y=groundH(x,z),g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=ry;scene.add(g);
     for(const sx of[-1,1]){
       const hh=sx<0?h:h*(1-broken);
-      const p=new THREE.Mesh(new THREE.BoxGeometry(1.15,hh,1.15),rockMat);
-      p.position.set(sx*w/2,hh/2,0);p.castShadow=p.receiveShadow=true;g.add(p);
+      // o pilar desce até o chão do próprio ponto (o grupo só leu o centro do arco)
+      const lo=Math.min(0,chaoMin(1.15,1.15,x+Math.cos(ry)*sx*w/2,z-Math.sin(ry)*sx*w/2,ry)-y-0.15);
+      const p=new THREE.Mesh(new THREE.BoxGeometry(1.15,hh-lo,1.15),rockMat);
+      p.position.set(sx*w/2,(hh+lo)/2,0);p.castShadow=p.receiveShadow=true;g.add(p);
       const cap=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.55,1.6),rockDark);
       cap.position.set(sx*w/2,hh+0.27,0);cap.castShadow=true;g.add(cap);
       obstacles.push({x:x+Math.cos(ry)*sx*w/2,z:z-Math.sin(ry)*sx*w/2,r:1.05});
