@@ -22,7 +22,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [ ] As outras dez casas de Salmoura por dentro
 - [ ] Crianças
-- [ ] Chefe da capela: a mulher que todos chamam de acidente
+- [ ] Chefe da capela: a mulher que todos chamam de acidente (luta feita em `88f-acidente.js`, a primeira do acordo; falta lutar no Mac e medir o FPS)
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
 ## Vila da Neblina
