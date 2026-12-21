@@ -16,7 +16,7 @@
 | Abertura jogável: afogamento, lagoa, píer e estrada | feito | `ABERTURA.md` |
 | Bestiário com corpo contínuo e comportamento | feito (ogros e dragão ainda no modelo antigo) | `BESTIARIO.md` |
 | Gente com nome, memória, rotina e laços | feito | `ELENCO.md`, `COMPORTAMENTO.md` |
-| Vila nova: praça, 30 casas, seis portões | feito por fora; só a casa da viúva por dentro | `CIDADES.md` |
+| Vila nova: praça, 30 casas, seis portões | feito; a casa da viúva e 15 casas novas por dentro | `CIDADES.md` |
 | Salmoura, a cidade de palafitas | 98% | `CIDADES.md` |
 | Som audível, com mesa de saída e limitador | feito | `FOGO-SOM-BIOMAS-SPAWN.md` |
 | Botânica | 50% (fases 1 a 5 de 10) | `BOTANICA.md` |
@@ -80,8 +80,8 @@ Todos os sons e texturas são CC0 ou de licença confirmada, com autoria em `CRE
 ## Próximos passos, pela ordem da fila
 
 1. Botânica, fase 6: os preparos (secar, ferver, moer, misturar).
-2. Vila da Neblina: interiores das casas novas e a rotina que ainda trava.
-3. Ferrugal e as outras cidades.
+2. Ferrugal e as outras cidades.
+3. Vila da Neblina: as casas antigas que ainda entram por tela de outra zona.
 4. O resto da interface: ícones, criação de personagem, mochila, mapa e diálogo.
 5. Águas e céus, cada um em dez fases, começando pela auditoria.
 6. Gente e economia (fases 8 e 9), cor e auditorias finais.

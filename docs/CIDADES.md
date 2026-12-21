@@ -49,7 +49,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | Fase | Estado |
 |---|---:|
 | 1. Terreno, estradas e planta | 100% |
-| 2. Nova vila: praça, ruas, borda e casas | 100% por fora; interiores na fase 8 |
+| 2. Nova vila: praça, ruas, borda e casas | 100% por fora; 15 das 16 casas novas por dentro |
 | 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
 | 3, 4, 5 e 7. Ferrugal, Sete Selos, Derradeira, Ukhumar | 0% |
 | 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
@@ -78,7 +78,27 @@ FPS no MacBook Air M1, janela de 1280 × 765, última medição, com outro proce
 
 A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados ainda não foi provada na praça de dia.** Em teste alternado na mesma sessão, a praça fez 17 a 23 FPS na versão anterior e 29 a 30 nesta.
 
-Falta: interiores das casas novas e a mancha de terra arada com borda reta a sudoeste, visível só de cima.
+## A vila por dentro (20/12/2026)
+
+- **Escala**: as 16 casas novas cresceram 20% na planta e no pé-direito (teto de 2,9 a 3,7 m). Nenhuma encosta em outra casa nem em rua. A do sineiro andou 1 m para longe da cerca do moleiro, que já raspava nela.
+- **Quinze casas abrem** (`88f-vila-dentro.js`): padaria, sobrado, sineiro, lavadeira, curtume, as duas casas de borda, coveiro, pescador, as duas guaritas, lenhador, aprendizes, cervejaria e ervas. O armazém da caravana fica fechado: é portão de carroça. Cada uma tem os móveis do ofício e uma coisa para olhar ligada a quem mora ali: o pão a mais do Bento, os riscos do sineiro por Beatriz, a camisa do marido da Inês, a pele do urso com o nome do irmão do Nuno, a lista de 309 nomes do Lázaro, o cinto de cortiça do Dinis, o berço na guarita do Mateus, o manto do capitão Heitor, a tábua das cento e quatro marcas do Rui, a tina virada da Aldonça, o caderno da parteira, o sal na soleira e os pregos sobre a cama nas casas de borda, o livro de contas do sobrado e o cordão sem sino dos aprendizes.
+- **Porta**: dobradiça que abre de dia e tranca às 21h, como em Salmoura; de dentro, "Destrancar e sair". De longe, sem o interior carregado, a porta aparece fechada. A parede de cal e de pedra agora deixa o vão da porta (vale também para as casas de cal de Salmoura).
+- **Chão**: o terreno sob cada casa que abre desce até um palmo abaixo da soleira e volta ao nível em 2,5 m (`16-terreiro.js`). A terra só desce. Assim terra, capim e trigo não atravessam o piso. Um recorte no material do chão foi tentado antes e derrubava o FPS (o `discard` no terreno pesa na GPU do M1); foi descartado.
+- **Colisão**: casa que abre vira quatro paredes com o vão da porta; móveis seguram o passo sem empurrar ninguém parede afora; a câmera não sai pelas paredes nem pelo teto.
+- **Morador em casa**: quem a rotina recolheu naquela casa aparece no banco quando você entra.
+- **Medido no app de teste**: nas 15 casas, entrar pela porta, bater nas paredes, chegar aos cantos e sair; à noite as 15 trancam. Pés a 3 cm do piso dentro das casas. Save dentro de casa volta dentro. O FPS não ficou abaixo da versão anterior em medições alternadas nos mesmos pontos, mas o Mac estava dividido com outras duas cópias do jogo: os números absolutos não valem como medição do M1.
+- Prévia: `previas/42-vila-por-dentro.jpg`.
+
+## Rotina
+
+- Medido em janelas de 35 s às 7h30 e às 17h30. Versão anterior: 1 preso às 7h30 (Abel) e 5 às 17h30 (Aldonça na fogueira). Com as casas maiores e ainda sem a correção: 1 preso e 4 rotas falhas às 7h30 e 6 presos às 17h30 (a Zulmira entrou na lista, presa na ponta de uma cerca). Depois da correção: 0 presos e 0 falhas nas duas janelas.
+- Causa principal, antiga: um ponto exatamente em cima da linha de uma cerca não era empurrado para lado nenhum. Como a grade do mapa de passagem cai sobre cercas em coordenada inteira, o mapa via um corredor livre em cima da cerca. Agora quem está sobre a linha sai para um dos lados.
+- Posto que caiu dentro de uma casa aumentada (o do Brás, dentro da padaria) vai para fora da parede mais próxima.
+- Falta uma observação longa, de um dia inteiro de jogo.
+
+## Terra arada
+
+- Mancha de 36 por 19 m de sulcos retos, fora do anel, a sudoeste (perto de -58, 69), no lugar mais livre de rua, casa e árvore num leque a sudoeste (`89e-terra-arada.js`). De cima se lê inteira; do chão, como faixa de sulcos entre as árvores. Capim e trigo não nascem nela. "Olhar a terra virada" conta o que ninguém na vila sabe explicar. Prévia: `previas/43-terra-arada.jpg`.
 
 ## Salmoura: o que já existe
 

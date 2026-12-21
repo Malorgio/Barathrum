@@ -30,9 +30,11 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Vila da Neblina
 
-- [ ] Interiores das casas novas (só a da viúva está pronta)
-- [ ] Rotina: reduzir os moradores que ainda travam ou reaparecem
-- [ ] Faixa de terra arada com borda reta a sudoeste, vista de cima
+- [x] Interiores das casas novas: 15 abrem (o armazém da caravana fica fechado, é portão de carroça)
+- [x] Casas novas 20% maiores na planta e no pé-direito
+- [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
+- [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
+- [ ] Interiores das casas antigas que ainda usam a tela de outra zona (moleiro, ferreiro, casa vazia, taverna, cabana)
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 
