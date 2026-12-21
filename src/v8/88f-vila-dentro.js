@@ -140,6 +140,32 @@
       cama(-w+.6,d-1.4);caixa(papelM,.3,.04,.22,-.3,.82,-.45,.2);cil(pedraM,.1,.08,.14,.3,.87,-.3);
       it.push([-.3,-.45,1.1,'O caderno da parteira',()=>showDialogue('O caderno da parteira','Nascimentos, ano a ano: nome, mãe, hora, se chorou. Numa linha do meio, onde devia estar o nome, só uma palavra: sombra. Riscada três vezes, e escrita de novo embaixo.')]);
       col.push([.0,-.4,.7,.4],[w-.2,-.3,.2,.85],[-w+.6,d-1.4,.55,1.0]);
+    }else if(T==='moleiro'){
+      /* a casa do moinho: sacos, a mó de mão, farinha no chão; ele não fala, ela fala por dois */
+      for(let k=0;k<5;k++)em(panoM).push([new THREE.SphereGeometry(.32,10,7),Mw(-w+.45+(k%2)*.1,.28+(k>2?.42:0),-d+.5+(k%3)*.62,0,R()*3,0,1,1.15,.9),r_(.8,1)]);
+      cil(pedraM,.42,.42,.16,w-.6,.5,-d+.6,0,0,0,.8,18);cil(pedraM,.42,.42,.14,w-.6,.66,-d+.6,0,0,0,.7,18);pau(P(w-.6+.3,.74,-d+.6),P(w-.6+.3,1.1,-d+.6),.04,.04,.6);caixa(madF,.95,.42,.95,w-.6,.21,-d+.6,0,.7);
+      caixa(salM,1.6,.01,1.1,.4,.004,-d+1.0,0,.5);mesa(.3,.45,1.4,.75);for(const s of[-1,1])obj('banco',.3+s*.55,0,.95,0,.9);obj('cesto',.1,.81,.4,0,.7);lp=vela(.7,.81,.35);banco=[-.25,.95,Math.PI];
+      cama(-w+.6,d-1.2);obj('panela',w-.45,0,d-.7,0,1);
+      it.push([.3,.45,1.1,'Os dois pratos',()=>showDialogue('Os dois pratos','Dois pratos na mesa. O dela, raspado. O dele, cheio, frio, com a colher atravessada. Ela serve todo dia. Ele come de noite, sozinho, quando acha que ela dorme.')]);
+      it.push([w-.6,-d+.6,1.2,'A mó de mão',()=>showDialogue('A mó de mão','Gasta de um lado só, como se alguém moesse sempre virado para a porta. Entre as duas pedras, farinha fina e, misturado nela, um fio de cabelo branco comprido demais para ser dele.')]);
+      col.push([-w+.5,-d+1.1,.5,.9],[w-.6,-d+.6,.5,.5],[.3,.45,.72,.4],[-w+.6,d-1.2,.55,1.0]);
+    }else if(T==='ferreiro'){
+      /* a casa do ferreiro velho: a forja é lá fora; aqui ficam os pregos, as ferraduras e a filha que ouve o sino */
+      caixa(madF,1.4,.8,.6,-w+.75,.4,-d+.35,0,.8);for(let k=0;k<6;k++)em(ferF).push([new THREE.TorusGeometry(.09,.02,5,12,Math.PI*1.4),Mw(-w+.35+k*.16,1.4,-d+.06,0,0,Math.PI/2),.7]);
+      for(let k=0;k<4;k++)cil(ferF,.012,.012,.16,-w+.5+k*.08,.86,-d+.3,Math.PI/2,0,0,.5,5);caixa(ferF,.5,.25,.3,-w+1.1,.93,-d+.3,0,.5);
+      mesa(.4,-.3,1.3,.75);for(const s of[-1,1])obj('banco',.4+s*.55,0,.2,0,.9);lp=vela(.7,.81,-.4);obj('jarra',.2,.81,-.35,0,.8);banco=[.95,.2,Math.PI];
+      cama(w-.6,d-1.2);catre(w-.5,-d+1.1);obj('castical',w-.3,0,.2,0,1);
+      it.push([-w+.75,-d+.35,1.1,'As ferraduras na parede',()=>showDialogue('As ferraduras na parede','Seis ferraduras viradas para cima, para guardar a sorte. Uma está virada para baixo e presa com três pregos a mais. Alguém desvirou de noite, mais de uma vez; agora não desvira.')]);
+      it.push([w-.5,-d+1.1,1.1,'O catre da filha',()=>showDialogue('O catre da filha','Encostado na parede que dá para o campanário. Na madeira da cabeceira, riscos de unha em grupos de três. Três badaladas. Ela conta até quando dorme.')]);
+      col.push([-w+.75,-d+.35,.7,.3],[.4,-.3,.68,.4],[w-.6,d-1.2,.55,1.0],[w-.5,-d+1.1,.45,.95]);
+    }else if(T==='vazia'){
+      /* a casa onde alguém come: ninguém mora, e a mesa está posta */
+      mesa(.2,-.2,1.2,.75);obj('banco',.2,0,.35,.9,.9);caixa(madF,.42,.04,.42,-.9,.45,.6,.6,.8);for(const a of[-1,1])for(const b of[-1,1])caixa(madF,.04,.45,.04,-.9+a*.17,.22,.6+b*.17,.6,.6);
+      cil(papelM,.13,.11,.03,.0,.79,-.25);cil(papelM,.13,.11,.03,.45,.79,-.15);lp=vela(.2,.81,-.45);obj('jarra',.5,.81,-.4,0,.8);
+      catre(-w+.5,d-1.2);caixa(lencoM,.7,.04,1.6,-w+.5,.3,d-1.2,0,.6);obj('balde',w-.35,0,-d+.35,0,1);prat(.0,-d+.17,0,1.4,1.4);obj('pote',-.3,1.42,-d+.2,0,.6);obj('pote',.35,1.42,-d+.2,0,.6);
+      it.push([.2,-.2,1.1,'A mesa posta',()=>{showDialogue('A mesa posta','Dois pratos. Um com migalha de pão fresco, de hoje. A vela baixou um dedo desde ontem. A cadeira está fora do lugar, virada para a porta, como quem espera alguém entrar.');grantLore('casaVazia');}]);
+      it.push([-w+.5,d-1.2,1.1,'O catre',()=>showDialogue('O catre','O lençol está esticado, mas morno no meio. Debaixo do travesseiro, um pente de osso com fios de cabelo de muitas cores.')]);
+      col.push([.2,-.2,.62,.4],[-.9,.6,.25,.25],[-w+.5,d-1.2,.45,.95],[.0,-d+.17,.72,.16]);
     }
     /* ---- a porta: quatro tábuas numa dobradiça; fecha e tranca no sino da noite ---- */
     const porta=new THREE.Group(),[hx,hz]=mundo(dx-.5,D/2+.02);porta.position.set(hx,FL+.04,hz);porta.rotation.y=c.ry;

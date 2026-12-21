@@ -65274,6 +65274,15 @@ const V8={
  V8.sinosSul=[300,880,1560,2290].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));
  V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20],[-378.20,-4.42,2279.27,.05,2.2,9]]);}
 
+/* ---------- V8.15b — AS CASAS ANTIGAS ABREM NO LUGAR ----------
+   A do moleiro, a do ferreiro e a casa vazia passavam por tela preta para uma sala
+   igual às outras, maior que a casa por fora. Agora abrem como as casas novas:
+   parede de dentro, porta com dobradiça, móveis do ofício (88f) e o morador lá dentro
+   (88fa). Vêm antes do 16-terreiro, que baixa o chão sob toda casa que abre. */
+{
+  for(const[id,x,z]of[['moleiro',15,-15],['ferreiro',21,4],['vazia',-13,17]]){const c=CASAS.find(q=>q.x===x&&q.z===z&&!q.id);if(c){c.id=id;c.aberta=1;c.antiga=1;}}
+}
+
 /* ---------- V8.29 — OS DENTES BRANCOS ----------
    O horizonte deixa de ser um ruído só dando a volta. Cada pico tem nome, lugar e forma:
    o ombro largo do Covil, o espigão do Dente do Ferreiro, a sela do Colo da Forja, a Viúva
@@ -71377,7 +71386,7 @@ const V8dom=[];
   const SOMB=[];V8.casaConta={};
   CASAS.concat(V8.salmoura.casas).forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
-    const[of,PIS,BASE,TETO]=c0.id?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
+    const[of,PIS,BASE,TETO]=c0.id&&!c0.antiga?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
     const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}if(YF!==null)FL=YF; /* em Salmoura a casa segue no nível dela (c.y); só o que fica fora pisa a tábua */c0.FL=FL;
     const H=of==='celeiro'?3.5:of==='taverna'?2.7:(c0.id?Math.min(3.5,c0.h):Math.min(3.1,c0.h-.6)),AV=PIS>1?.34:0,H2=PIS>1?H+.16+(of==='guarita'?2.1:2.25):H,DT=D+AV*2,WT=W+(of==='sobrado'||of==='taverna'?.3:0);
     const L=new Map(),a=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;},chao=(x,z)=>h_(...mundo(x,z))-FL;
@@ -72132,6 +72141,32 @@ const V8dom=[];
       cama(-w+.6,d-1.4);caixa(papelM,.3,.04,.22,-.3,.82,-.45,.2);cil(pedraM,.1,.08,.14,.3,.87,-.3);
       it.push([-.3,-.45,1.1,'O caderno da parteira',()=>showDialogue('O caderno da parteira','Nascimentos, ano a ano: nome, mãe, hora, se chorou. Numa linha do meio, onde devia estar o nome, só uma palavra: sombra. Riscada três vezes, e escrita de novo embaixo.')]);
       col.push([.0,-.4,.7,.4],[w-.2,-.3,.2,.85],[-w+.6,d-1.4,.55,1.0]);
+    }else if(T==='moleiro'){
+      /* a casa do moinho: sacos, a mó de mão, farinha no chão; ele não fala, ela fala por dois */
+      for(let k=0;k<5;k++)em(panoM).push([new T3.SphereGeometry(.32,10,7),Mw(-w+.45+(k%2)*.1,.28+(k>2?.42:0),-d+.5+(k%3)*.62,0,R()*3,0,1,1.15,.9),r_(.8,1)]);
+      cil(pedraM,.42,.42,.16,w-.6,.5,-d+.6,0,0,0,.8,18);cil(pedraM,.42,.42,.14,w-.6,.66,-d+.6,0,0,0,.7,18);pau(P(w-.6+.3,.74,-d+.6),P(w-.6+.3,1.1,-d+.6),.04,.04,.6);caixa(madF,.95,.42,.95,w-.6,.21,-d+.6,0,.7);
+      caixa(salM,1.6,.01,1.1,.4,.004,-d+1.0,0,.5);mesa(.3,.45,1.4,.75);for(const s of[-1,1])obj('banco',.3+s*.55,0,.95,0,.9);obj('cesto',.1,.81,.4,0,.7);lp=vela(.7,.81,.35);banco=[-.25,.95,Math.PI];
+      cama(-w+.6,d-1.2);obj('panela',w-.45,0,d-.7,0,1);
+      it.push([.3,.45,1.1,'Os dois pratos',()=>showDialogue('Os dois pratos','Dois pratos na mesa. O dela, raspado. O dele, cheio, frio, com a colher atravessada. Ela serve todo dia. Ele come de noite, sozinho, quando acha que ela dorme.')]);
+      it.push([w-.6,-d+.6,1.2,'A mó de mão',()=>showDialogue('A mó de mão','Gasta de um lado só, como se alguém moesse sempre virado para a porta. Entre as duas pedras, farinha fina e, misturado nela, um fio de cabelo branco comprido demais para ser dele.')]);
+      col.push([-w+.5,-d+1.1,.5,.9],[w-.6,-d+.6,.5,.5],[.3,.45,.72,.4],[-w+.6,d-1.2,.55,1.0]);
+    }else if(T==='ferreiro'){
+      /* a casa do ferreiro velho: a forja é lá fora; aqui ficam os pregos, as ferraduras e a filha que ouve o sino */
+      caixa(madF,1.4,.8,.6,-w+.75,.4,-d+.35,0,.8);for(let k=0;k<6;k++)em(ferF).push([new T3.TorusGeometry(.09,.02,5,12,Math.PI*1.4),Mw(-w+.35+k*.16,1.4,-d+.06,0,0,Math.PI/2),.7]);
+      for(let k=0;k<4;k++)cil(ferF,.012,.012,.16,-w+.5+k*.08,.86,-d+.3,Math.PI/2,0,0,.5,5);caixa(ferF,.5,.25,.3,-w+1.1,.93,-d+.3,0,.5);
+      mesa(.4,-.3,1.3,.75);for(const s of[-1,1])obj('banco',.4+s*.55,0,.2,0,.9);lp=vela(.7,.81,-.4);obj('jarra',.2,.81,-.35,0,.8);banco=[.95,.2,Math.PI];
+      cama(w-.6,d-1.2);catre(w-.5,-d+1.1);obj('castical',w-.3,0,.2,0,1);
+      it.push([-w+.75,-d+.35,1.1,'As ferraduras na parede',()=>showDialogue('As ferraduras na parede','Seis ferraduras viradas para cima, para guardar a sorte. Uma está virada para baixo e presa com três pregos a mais. Alguém desvirou de noite, mais de uma vez; agora não desvira.')]);
+      it.push([w-.5,-d+1.1,1.1,'O catre da filha',()=>showDialogue('O catre da filha','Encostado na parede que dá para o campanário. Na madeira da cabeceira, riscos de unha em grupos de três. Três badaladas. Ela conta até quando dorme.')]);
+      col.push([-w+.75,-d+.35,.7,.3],[.4,-.3,.68,.4],[w-.6,d-1.2,.55,1.0],[w-.5,-d+1.1,.45,.95]);
+    }else if(T==='vazia'){
+      /* a casa onde alguém come: ninguém mora, e a mesa está posta */
+      mesa(.2,-.2,1.2,.75);obj('banco',.2,0,.35,.9,.9);caixa(madF,.42,.04,.42,-.9,.45,.6,.6,.8);for(const a of[-1,1])for(const b of[-1,1])caixa(madF,.04,.45,.04,-.9+a*.17,.22,.6+b*.17,.6,.6);
+      cil(papelM,.13,.11,.03,.0,.79,-.25);cil(papelM,.13,.11,.03,.45,.79,-.15);lp=vela(.2,.81,-.45);obj('jarra',.5,.81,-.4,0,.8);
+      catre(-w+.5,d-1.2);caixa(lencoM,.7,.04,1.6,-w+.5,.3,d-1.2,0,.6);obj('balde',w-.35,0,-d+.35,0,1);prat(.0,-d+.17,0,1.4,1.4);obj('pote',-.3,1.42,-d+.2,0,.6);obj('pote',.35,1.42,-d+.2,0,.6);
+      it.push([.2,-.2,1.1,'A mesa posta',()=>{showDialogue('A mesa posta','Dois pratos. Um com migalha de pão fresco, de hoje. A vela baixou um dedo desde ontem. A cadeira está fora do lugar, virada para a porta, como quem espera alguém entrar.');grantLore('casaVazia');}]);
+      it.push([-w+.5,d-1.2,1.1,'O catre',()=>showDialogue('O catre','O lençol está esticado, mas morno no meio. Debaixo do travesseiro, um pente de osso com fios de cabelo de muitas cores.')]);
+      col.push([.2,-.2,.62,.4],[-.9,.6,.25,.25],[-w+.5,d-1.2,.45,.95],[.0,-d+.17,.72,.16]);
     }
     /* ---- a porta: quatro tábuas numa dobradiça; fecha e tranca no sino da noite ---- */
     const porta=new T3.Group(),[hx,hz]=mundo(dx-.5,D/2+.02);porta.position.set(hx,FL+.04,hz);porta.rotation.y=c.ry;
@@ -72172,6 +72207,30 @@ const V8dom=[];
   const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);for(const v of corpos){if(v.emCasa){const e_=v.emCasa;v.g.visible=true;v.g.position.set(e_[0],e_[1],e_[2]);v.g.rotation.y=e_[3];}else corpos.delete(v);}};
   /* câmera: dentro da casa, ela não sai pelas paredes nem pelo teto */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{const q=INFO.find(q=>q.vis&&q.dentro(player.pos.x,player.pos.z,.25));if(q){const[u,v]=q.local(x,z);return y>q.FL+q.H-.12||Math.abs(u)>q.w-.12||v<-q.d+.12||v>q.d-.12&&!(Math.abs(u-q.dx)<.5&&y<q.FL+2);}return!!(_cb&&_cb(x,y,z));};
+}
+
+/* ---------- V8.28b — QUEM MORA NAS CASAS ANTIGAS ----------
+   A mulher do moleiro e a filha do ferreiro moravam numa sala de outra zona. Agora ficam
+   dentro da própria casa, à mesa, e a entrada por tela preta deixa de existir. O baú de
+   cada casa vira o que se encontra uma vez na prateleira. A casa vazia continua vazia. */
+{
+  const Q=id=>(V8.vilaDentro||[]).find(q=>q.c.id===id);
+  const H={moleiro:{zone:'casa1',quem:1,sit:[-.25,.95,Math.PI]},ferreiro:{zone:'casa2',quem:1,sit:[.95,.2,Math.PI]},vazia:{zone:'casa3',quem:null}};
+  const ach=V8.casasAntigas={};
+  for(const id in H){const q=Q(id),h=H[id],o=HOUSES_ENTER.find(e=>e.zone===h.zone);if(!q||!o)continue;
+    /* a porta de tela preta sai */
+    for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(it.zone==='vila'&&it.label==='Entrar — '+ZONES[h.zone].name)interactables.splice(i,1);}
+    /* quem mora: senta à mesa, dentro da casa, no mesmo lugar da vila */
+    if(h.quem){const v=residents.find(r=>r.zone===h.zone);if(v){const nome=v.name;const[x,z]=q.mundo(h.sit[0],h.sit[1]);v.zone='vila';v.pos.set(x,0,z);v.home.set(x,0,z);v.g.position.set(x,q.FL+.1,z);v.yaw=q.c.ry+h.sit[2];v.g.rotation.y=v.yaw;v.casaAntiga=q;
+      for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(it.zone===h.zone&&/^Falar com /.test(it.label))interactables.splice(i,1);}
+      addInteract('vila',x,z,1.6,'Falar com '+nome,()=>{showDialogue(nome,o.line);grantLore(o.lore);},{cond:()=>q.dentro(player.pos.x,player.pos.z,.2)});}}
+    else{const[x,z]=q.mundo(.6,.9);addInteract('vila',x,z,1.4,'Escutar a casa vazia',()=>{showDialogue('A casa vazia','Nada. Depois, um estalo no assoalho, do outro lado do quarto.');grantLore('casaVazia');},{cond:()=>q.dentro(player.pos.x,player.pos.z,.2)});}
+    /* o que se encontra uma vez */
+    {const[x,z]=q.mundo(q.w-.5,-q.d+.5);addInteract('vila',x,z,1.2,'Procurar na prateleira',()=>{ach[id]=1;o.loot();},{cond:()=>!ach[id]&&q.dentro(player.pos.x,player.pos.z,.2)});}}
+  /* quem mora não sai: fica visível só com o interior por perto */
+  const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);for(const v of residents)if(v.casaAntiga)v.g.visible=player.zone==='vila'&&v.casaAntiga.vis;};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({...(_se?_se():{}),casasAntigas:{...ach}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{if(_ax)_ax(d);const q=d&&d.casasAntigas||{};for(const k in ach)delete ach[k];Object.assign(ach,q);};
 }
 
 /* ---------- V8.24c — FERRUGAL: A OBRA ----------
