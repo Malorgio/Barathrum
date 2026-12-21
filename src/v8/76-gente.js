@@ -17,7 +17,7 @@
   const boato=()=>{while(BO.length<3){const s=semente[Math.floor(R()*semente.length)];if(BO.some(b=>b[0]===s[0]))break;BO.push([...s,gameDay-Math.floor(R()*5)]);}for(let i=BO.length-1;i>=0;i--)if(gameDay-BO[i][2]>=10)BO.splice(i,1);if(merchant.active&&!BO.some(b=>/Comerciante/.test(b[0])))V8.espalha('O Comerciante da Névoa abriu banca: '+merchant.place+'.','O Comerciante levou alguém: '+merchant.place+'.');const b=BO[Math.floor(R()*BO.length)];if(!b)return'Hoje ninguém diz nada. Isso é que é estranho.';const i=gameDay-b[2];return(i<=1?'Fresco, de hoje: ':i<4?'Ouvi anteontem: ':'Já rodou muito, isto: ')+(i<4?b[0]:b[1]);};V8.ouveBoato=boato;
 
   /* ---- onde cada um está ---- */
-  const sinoH=[6,12,18,0];V8.horaDoSino=h=>{const v=E.elias;if(v&&v.dead)return 2;if(!v)return 0;const p=v.pos;if(hyp(p.x-4.5,p.z+33.5)>9){v.pos.set(4.5,v.pos.y,-33.5);}V8.tocaSino(0,-42,h===0?.7:1);v.k&&(v.puxaT=3);return 1;};
+  const sinoH=[6,12,18,0];V8.horaDoSino=h=>{const v=E.elias;if(v&&v.dead)return 2;if(!v)return 0;const p=v.pos;if(hyp(p.x-6.2,p.z+26.5)>9){v.pos.set(6.2,v.pos.y,-26.5);}V8.tocaSino(0,-42,h===0?.7:1);v.k&&(v.puxaT=3);return 1;};
   const _sc=villagerSchedule;villagerSchedule=function(v){const p=v.p&&G[v.p];if(!p||!p.z)return v.p&&p.k1?null:_sc(v);const h=dayCycle.hour,tem=weather.cur.storm>.5,fora=p.z.length===1;let z=p.z[p.z.length-1];for(const q of p.z)if(h>=q[0])z=q;
     if(tem&&!fora&&z[3]!=='posto')z=p.z[p.z.length-1];else if(weather.cur.rainAmt>.4&&z[3]==='fogueira')z=p.z[p.z.length-1];
     let x=z[1],y=z[2];if(season().id==='inverno'&&z[3]==='trabalho'&&/lavrador/.test(p.o)){x=-30+(v.p==='teresa'?3:0);y=41;}const m=MEM[v.p];if(m&&m.luto>gameDay-3&&z[3]==='mercado'){x=-44;y=31;}return{x,z:y,mode:z[3]};};

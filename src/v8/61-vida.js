@@ -118,7 +118,7 @@ const V8dom=[];
     poe(e);}
   /* ================= URSO — ergue-se antes de esmagar ================= */
   function urso(e,dt){if(recua(e,dt))return;const d=pd(e),q=(e.pz=e.pz||{p:{}}).p,perto=emCampo()&&!seguro()&&!V8.noFogo();e.hurtT=Math.max(0,e.hurtT-dt);e.tm=(e.tm||0)-dt;q.ergue=q.agacha=q.rosna=q.deita=q.fareja=0;e.pz.manca=e.hp<e.maxHp*.35?1:0;
-    const pes=()=>{if((e.cs=(e.cs||0)-dt*Math.max(.3,e.sp))<0){e.cs=1.1;V8.som('queda',e.pos.x,e.pos.z,{v:.35,rate:.7,ref:8,prio:1});if(d<9)camShake=Math.max(camShake,.05);}};
+    const pes=()=>{if(e.sp<.6||d>40)return;if((e.cs=(e.cs||0)-dt*e.sp)<0){e.cs=1.1;V8.som('queda',e.pos.x,e.pos.z,{v:.3,rate:.7,ref:6,max:45,prio:1});if(d<9)camShake=Math.max(camShake,.05);}};
     switch(e.m){
       case'aviso':vira(e,paraP(e),1.6,dt);q.ergue=1;if(e.tm<0){if(d>15||!perto||V8.tocha()&&e.hp===e.maxHp&&R()<.5){e.m='';e.calmo=14;}else{e.m='segue';e.tm=9;}}break;
       case'segue':anda(e,player.pos.x,player.pos.z,5.2,2.1,dt,{ac:2,r:.9});pes();q.rosna=.6;if(d<3.2){if(R()<.5){e.m='ergue';e.tm=1.15;avisa(e,'urso',{rate:.8,legenda:'o urso se ergue'});}else{e.m='prep';e.tm=.7;avisa(e,'urso',{rate:1.05});}}else if(e.tm<0||d>30||!perto){e.m='';e.calmo=8;}break;
