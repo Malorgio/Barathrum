@@ -2013,12 +2013,12 @@ const durability={};
 function gainWeapon(id){
   if(!ownedWeapons.has(id)){ownedWeapons.add(id);
     durability[id]=weaponMaxDur(id);
-    flashPrompt('Pegou: '+WEAPONS[id].name+' ('+RARITY[WEAPONS[id].rarity].name+') — R troca de arma');}
+    flashPrompt('Pegou: '+WEAPONS[id].name+' ('+RARITY[WEAPONS[id].rarity].name+') — '+(window.V8&&V8.tecla?V8.tecla('arma'):'→')+' troca de arma');}
   else{durability[id]=weaponMaxDur(id);flashPrompt(WEAPONS[id].name+' restaurada na mão.');}
 }
 function gainArmor(id){
   if(!ownedArmors.has(id)){ownedArmors.add(id);armorDur[id]=armorMaxDur(id);
-    flashPrompt('Pegou: '+ARMORS[id].name+' ('+RARITY[ARMORS[id].rarity].name+') — Tab veste');}
+    flashPrompt('Pegou: '+ARMORS[id].name+' ('+RARITY[ARMORS[id].rarity].name+') — '+(window.V8&&V8.tecla?V8.tecla('mochila'):'I')+' veste');}
   else{armorDur[id]=armorMaxDur(id);flashPrompt(ARMORS[id].name+' restaurada.');}
 }
 function buildWeaponVisual(id){

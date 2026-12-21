@@ -84,3 +84,53 @@ Auditoria feita no jogo rodando, janela de 1280 × 765 pontos (2560 × 1530 pixe
 | Fogueira, diário, caminhos, personagem, bestiário | nova moldura no jogo; teclado testado |
 | Receitas e baú | mesma moldura, sem foto de conferência |
 | Criação, classe, mochila, mapa, diálogo e ícones | 0% nesta segunda rodada |
+
+## Comandos no esquema Skyrim + souls e HUD no estilo souls (21/12/2026)
+
+Pedido do Felipe: comandos como os do Skyrim, combate de souls, e HUD no estilo do Demon's Souls. A HUD é um desenho próprio nessa linha, não cópia da arte do jogo. Prévias: `previas/70-hud-souls-praca.png` e `previas/71-hud-souls-luta.png`.
+
+### Teclado e mouse (padrão; tudo continua remapeável)
+
+| Ação | Tecla | De onde vem |
+|---|---|---|
+| Andar | W A S D | Skyrim |
+| Correr | segurar Shift | Skyrim |
+| Esquivar | toque curto em Shift (menos de 0,21 s), ou Option | botão de rolar dos souls |
+| Saltar | Espaço | Skyrim |
+| Agachar | Control | Skyrim |
+| Ataque leve | clique | souls (R1) |
+| Ataque pesado | segurar o clique | ataque forte do Skyrim, R2 dos souls |
+| Bloquear; no tempo certo, apara | clique direito | souls (L1) |
+| Travar no alvo | clique do meio, ou Q | souls (R3) |
+| Ativar, falar, pegar | E | Skyrim |
+| Usar o item do cinto | R | Dark Souls no PC |
+| Cruz das mãos | ↑ tocha · ← escudo · → arma · ↓ próximo item (ou roda do mouse) | direcional dos souls |
+| Primeira ou terceira pessoa | F | Skyrim |
+| Personagem | Tab (ou C) | Skyrim |
+| Mochila | I (ou B) | Skyrim |
+| Mapa | M | Skyrim |
+| Diário | J (ou L) | Skyrim |
+| Habilidades | K (ou P) | — |
+| Bestiário, ajuda, modo da HUD, pausa | N, H, U, Esc | — |
+
+O duplo toque em W A S D para rolar ficou desligado por padrão, porque a esquiva agora é o toque em Shift. Quem já tinha ajuste salvo mantém o dele.
+
+### Controle
+
+O controle segue o padrão souls:
+
+- RB: ataque leve; segurar carrega. RT: ataque pesado.
+- LB: bloquear. LT: aparar.
+- B: toque curto esquiva, segurar corre.
+- A: ativar. X: usar item. Y: saltar.
+- R3: travar no alvo. L3: agachar.
+- Direcional: ↑ tocha, → arma, ↓ item. ← troca o escudo; segurado por meio segundo, alterna a câmera.
+
+### HUD souls (`src/v8/83c-souls.js`)
+
+- **No alto, à esquerda:** a barra de vida (vermelha) e a de fôlego (verde) crescem com o máximo do personagem. As duas mostram o rastro claro do golpe, que escorre depois de 0,7 s. A vida pulsa abaixo de 25%. Uma barra fina âmbar mostra o combustível da tocha enquanto ela está acesa. As queixas do corpo (frio, fome, molhado…) aparecem logo abaixo.
+- **Embaixo, à esquerda:** a cruz das mãos, com os ícones renderizados do próprio inventário. A tecla de cada casa aparece no canto. Ao lado ficam o nome da arma e do escudo, o item do cinto e a tecla de usar. Aparecem também a munição e o desgaste das armas improvisadas.
+- **Embaixo, à direita:** as almas num quadro, que brilha quando sobem, com os cobres embaixo.
+- **Chefe:** a barra fica longa, embaixo, no centro.
+- **Sem bússola**, como nos souls.
+- **O estilo anterior** (globo de sangue e bússola) continua em Ajustes > Interface > Estilo > Barathrum.

@@ -150,6 +150,7 @@
     ['Volume','tudo o que se ouve no vale',()=>settings.volume,v=>{settings.volume=v;},0,1,.05,v=>v?Math.round(v*100)+' em 100':'mudo'],
     ['Som por escrito','uivos, passos e direção viram palavra',()=>settings.soundCaptions!==false?1:0,v=>{settings.soundCaptions=!!v;},0,1,1],
     ['h','Interface'],
+    ['Estilo','souls: vida e fôlego no alto, a cruz das mãos embaixo',()=>settings.hudEstilo==='barathrum'?1:0,v=>{settings.hudEstilo=v?'barathrum':'souls';},0,1,1,v=>v?'Barathrum':'Souls'],
     ['Quanto aparece','imersivo só mostra o que pede socorro',()=>Math.max(0,MD.indexOf(settings.hudMode)),v=>{settings.hudMode=MD[v];},0,2,1,v=>MN[v]],
     ['Tamanho','letras e desenhos durante o jogo',()=>settings.uiScale||1,v=>{settings.uiScale=v;},.8,1.5,.05,v=>Math.round(v*100)+' em 100'],
     ['Força','mais baixa deixa o mundo na frente',()=>settings.hudOpacity??1,v=>{settings.hudOpacity=v;},.3,1,.05,v=>Math.round(v*100)+' em 100'],
