@@ -62819,12 +62819,16 @@ drawMap=function(){
   const ink='rgba(52,36,18,.9)',inkSoft='rgba(52,36,18,.55)';
   // relevo: hachuras nas montanhas e colinas
   g.strokeStyle=inkSoft;g.lineWidth=1.4;
-  for(let i=0;i<46;i++){
-    const x=-178+rnd()*96,z=-158+rnd()*118;
-    if(Math.hypot(x+126,z+104)>72)continue;
-    const px=X(x),py=Y(z),s=(7+rnd()*9)*sc*2.2;
-    g.beginPath();g.moveTo(px-s,py+s*0.7);g.lineTo(px,py-s);g.lineTo(px+s,py+s*0.7);
-    g.moveTo(px,py-s);g.lineTo(px+s*0.3,py+s*0.7);g.stroke();}
+  /* serra gravada: picos de trás para a frente, cada um com fundo de papel (o da frente cobre o de trás),
+     contorno com ombro, e hachura só na encosta de sombra; tamanho limitado para não virar emaranhado */
+  {const pk=[];for(let i=0;i<46;i++){const x=-178+rnd()*96,z=-158+rnd()*118,k=rnd();if(Math.hypot(x+126,z+104)>72)continue;pk.push([x,z,k]);}
+   pk.sort((a,b)=>a[1]-b[1]);
+   for(const[x,z,k]of pk){const px=X(x),py=Y(z),s=Math.min(30,Math.max(7,(5+k*6)*sc*2.2)),hh=s*(1.05+k*.35),om=.35+k*.2;
+     g.beginPath();g.moveTo(px-s,py);g.lineTo(px-s*.42,py-hh*om);g.lineTo(px-s*.08,py-hh);g.lineTo(px+s*.18,py-hh*.86);g.lineTo(px+s,py);g.closePath();
+     g.fillStyle='#cdb68a';g.fill();g.strokeStyle=ink;g.lineWidth=1.1;g.stroke();
+     g.strokeStyle=inkSoft;g.lineWidth=.8;g.beginPath();const n=3+Math.round(k*3);
+     for(let j=1;j<=n;j++){const f=j/(n+1),ax=px-s*.08+(s*1.08)*f*.55,ay=py-hh+(hh)*f*.55;g.moveTo(ax,ay);g.lineTo(ax+s*.10,py-1);}
+     g.stroke();}}
   // rio do vale e lago
   g.strokeStyle='rgba(52,84,104,.8)';g.lineWidth=Math.max(2,7*sc);g.lineCap='round';
   g.beginPath();
@@ -62883,6 +62887,14 @@ drawMap=function(){
   }
   g.font='italic 600 '+(regional?17:15)+'px Alegreya, Georgia, serif';
   g.textAlign='center';
+  /* rótulo sem atropelo: tenta acima, abaixo, à direita e à esquerda; fica no primeiro lugar livre */
+  /* halo de papel atrás da letra: lê por cima de serra, mata e estrada */
+  const halo=(txt,x,y)=>{g.save();g.lineJoin='round';g.lineWidth=3.2;g.strokeStyle='rgba(214,194,150,.88)';g.strokeText(txt,x,y);g.restore();g.fillText(txt,x,y);};
+  const ocup=[];const rot=(txt,px,py,pref)=>{const w=g.measureText(txt).width,h=14;
+    const tenta=[[0,pref],[0,-pref+12],[w/2+10,4],[-w/2-10,4],[0,pref-14],[0,-pref+26]];
+    for(const[dx,dy]of tenta){const x=px+dx,y=py+dy,r=[x-w/2-2,y-h+2,x+w/2+2,y+3];
+      if(!ocup.some(o=>r[0]<o[2]&&r[2]>o[0]&&r[1]<o[3]&&r[3]>o[1])){ocup.push(r);halo(txt,x,y);return;}}
+    const r=[px-w/2,py+pref-h,px+w/2,py+pref];ocup.push(r);halo(txt,px,py+pref);};
   for(const pl of PLACES){
     if(!knownPlaces.has(pl.id))continue;
     const px=X(pl.x),py=Y(pl.z);
@@ -62890,14 +62902,14 @@ drawMap=function(){
     g.fillStyle='#5c1420';
     g.save();g.translate(px,py);g.rotate(Math.PI/4);g.fillRect(-3,-3,6,6);g.restore();
     g.fillStyle=ink;
-    g.fillText(pl.name.replace(/^a |^o |^os /,''),px,py-9);
+    rot(pl.name.replace(/^a |^o |^os /,''),px,py,-9);
   }
   // NPCs importantes (regional vila)
   if(regional&&area.id==='vila'){
     g.font='italic 13px Alegreya, Georgia, serif';g.fillStyle='rgba(92,20,32,.9)';
     for(const [n,x,z] of [['benzedeira',-6.5,-25.5],['sineiro',6.2,-26.5],
       ['Borin, o ferreiro',23.2,-4.2],['taverneiro',31,24],['Padre Anselmo',2.6,-24.6]])
-      g.fillText('✦ '+n,X(x),Y(z)+16);
+      rot('✦ '+n,X(x),Y(z),16);
   }
   // objetivo
   const target=compassTarget();
