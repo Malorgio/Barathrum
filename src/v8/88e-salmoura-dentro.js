@@ -20,14 +20,21 @@
     const pau=(p,q,w,h,t=1,o={})=>em(madF).push([peca(p.distanceTo(q),w,h,{n:1,q:1,e:.01,...o}),eixo(p,q,o.lado||(Math.abs(q.y-p.y)>p.distanceTo(q)*.7?V(1,0,0):V(0,1,0))),t*r_(.62,.92)]);
     /* ---- casca de dentro: paredes com vão de porta, teto e vigas ---- */
     const e=.1,ti=.04,yW=H/2+.03;
-    caixa(madF,W-2*e,H,ti,0,yW,-D/2+e,0,.55);for(const s of[-1,1])caixa(madF,ti,H,D-2*e,s*(W/2-e),yW,0,0,.55);
-    {const a=-W/2+e,b=dx-.56,c2=dx+.56,d=W/2-e;caixa(madF,b-a,H,ti,(a+b)/2,yW,D/2-e,0,.55);caixa(madF,d-c2,H,ti,(c2+d)/2,yW,D/2-e,0,.55);caixa(madF,1.12,H-2.12,ti,dx,2.12+(H-2.12)/2,D/2-e,0,.55);}
+    /* fundo escuro atrás e tábua em pé na frente (fase 5, como a vila): a junta é o fundo */
+    caixa(madF,W-2*e,H,ti,0,yW,-D/2+e,0,.16);for(const s of[-1,1])caixa(madF,ti,H,D-2*e,s*(W/2-e),yW,0,0,.16);
+    {const a=-W/2+e,b=dx-.56,c2=dx+.56,d=W/2-e;caixa(madF,b-a,H,ti,(a+b)/2,yW,D/2-e,0,.16);caixa(madF,d-c2,H,ti,(c2+d)/2,yW,D/2-e,0,.16);caixa(madF,1.12,H-2.12,ti,dx,2.12+(H-2.12)/2,D/2-e,0,.16);
+     const w=W/2-e,d_=D/2-e,LX=V(co,0,-si),LZ=V(si,0,co),fi=.045,tab=(u0,u1,ao,fixo,lado,y0=0,y1=H)=>{for(let u=u0;u<u1-.08;){const l=Math.min(u1-u,r_(.18,.28)),m=u+l/2,
+         p=ao==='x'?[m,fixo]:[fixo,m];pau(P(p[0],y0+.01,p[1]),P(p[0],y1-.02,p[1]),l-.012,.03,r_(.66,1.0)/.77,{lado});u+=l;}};
+     tab(-w,w,'x',-d_+fi,LX);tab(-w,b,'x',d_-fi,LX);tab(c2,w,'x',d_-fi,LX);tab(b,c2,'x',d_-fi,LX,2.12,H);
+     for(const s of[-1,1])tab(-d_,d_,'z',s*(w-fi),LZ);
+     for(const y of[.12,H*.62]){pau(P(-w+.05,y,-d_+fi+.03),P(w-.05,y,-d_+fi+.03),.06,y<.2?.14:.09,.8,{lado:V(0,1,0)});
+       for(const s of[-1,1])pau(P(s*(w-fi-.03),y,-d_+.05),P(s*(w-fi-.03),y,d_-.05),.06,y<.2?.14:.09,.8,{lado:V(0,1,0)});}}
     for(let x=-W/2+.06;x<W/2;x+=.27)pau(P(x,H-.03,-D/2+e),P(x,H-.03,D/2-e),.26,.04,.6,{lado:V(co,0,-si)});
     for(let z=-D/2+.6;z<D/2;z+=1.3)pau(P(-W/2+e,H-.12,z),P(W/2-e,H-.12,z),.16,.16,.7);
     for(let z=-D/2+e+.12;z<D/2-e;z+=.25)pau(P(-W/2+e,.075,z),P(W/2-e,.075+r_(-.006,.006),z),.24,.04,r_(.5,.85),{lado:V(si,0,co),e:.004});
     /* janelas: por dentro, só as duas folhas fechadas */
     const J=[];J.push([0,W/4]);if(ix%3)J.push([2,-D*.12]);if(ix%2)J.push([3,D*.14]);if(ix%4===1)J.push([1,W*.2]);
-    for(const[f,j]of J){const yj=H*.56,[x,z,r]=f===0?[j,D/2-e-.03,0]:f===1?[-j,-D/2+e+.03,Math.PI]:f===2?[W/2-e-.03,-j,Math.PI/2]:[-W/2+e+.03,j,-Math.PI/2];caixa(madF,.78,.9,.04,x,yj,z,r,.7);caixa(ferF,.05,.6,.03,x,yj,z,r,.4);}
+    let jan=null;for(const[f,j]of J){const yj=H*.56,[x,z,r]=f===0?[j,D/2-e-.03,0]:f===1?[-j,-D/2+e+.03,Math.PI]:f===2?[W/2-e-.03,-j,Math.PI/2]:[-W/2+e+.03,j,-Math.PI/2];caixa(madF,.78,.9,.04,x,yj,z,r,.7);caixa(ferF,.05,.6,.03,x,yj,z,r,.4);if(!jan)jan=P(x*.78,yj+.3,z*.78);}
     /* ---- móveis ---- */
     const vela=(x,y,z)=>{em(papelM).push([new THREE.CylinderGeometry(.03,.034,.16,8),Mw(x,y+.08,z),1]);em(chM).push([new THREE.ConeGeometry(.016,.06,6),Mw(x,y+.19,z),1]);return P(x,y+.25,z);};
     const mesa=(x,z,w,d,h=.78,r=0)=>{caixa(madF,w,.05,d,x,h,z,r,.85);for(const a of[-1,1])for(const b of[-1,1]){const k=Math.cos(r),s=Math.sin(r),u=a*(w/2-.08),v=b*(d/2-.08);caixa(madF,.07,h,.07,x+u*k+v*s,h/2,z-u*s+v*k,r,.7);}};
@@ -206,7 +213,7 @@
     {const[a,b]=mundo(dx,D/2-.7);addInteract('vila',a,b,1.1,'Destrancar e sair',()=>{const[x,z]=mundo(dx,D/2+1.3);player.pos.set(x,0,z);player.pos.sal=null;V8.som&&V8.som('tabua',x,z,{v:.4,rate:.7,ref:4,legenda:'a tranca corre'});},{cond:()=>!info.aberta});}
     const G=[];for(const[m,l]of L)G.push(V8.junta(l,m,'salmouraDentro',false));for(const o of G)scene.add(o);for(const s of soltos){scene.add(s);G.push(s);}G.push(porta);
     const dentro=(x,z,m=0)=>{const[u,v]=local(x,z);return Math.abs(u)<W/2-e+m&&Math.abs(v)<D/2-e+m;};
-    const info={c,G,porta,folha,fx,fz,dentro,local,mundo,W,D,H,FL,e,dx,lp,an:0,aberta:true,banco};INFO.push(info);c.dentroInfo=info;
+    const info={c,G,porta,folha,fx,fz,dentro,local,mundo,W,D,H,FL,e,dx,lp,jan,an:0,aberta:true,banco};INFO.push(info);c.dentroInfo=info;
   }
   S.casasDentro=INFO;
   /* quem mora: de dia na mesa; de noite, se você ficou lá dentro, também */
@@ -218,7 +225,9 @@
       const ali=q.dentro(p.x,p.z,.3);if(d<9&&(!perto||ali))perto=q;
       const v_=V8.corpoDe[DONO[q.c.tipo]],porta_=S.portas&&S.portas[S.casas.indexOf(q.c)];
       if(v_&&!v_.dead){const em=ali&&v_.dentro&&porta_&&porta_.c.gente.includes(v_)&&q.banco;if(em&&!v_.emCasa){const[x,z]=q.mundo(q.banco[0],q.banco[1]+.05);v_.emCasa=[x,q.FL+.02,z,q.c.ry];v_.pos.x=x;v_.pos.z=z;}else if(!em&&v_.emCasa){v_.emCasa=null;if(porta_){v_.pos.x=porta_.x;v_.pos.z=porta_.z;}}}}
-    if(perto&&perto.lp){luz.position.copy(perto.lp);const h=dayCycle.hour;luz.intensity=(perto.dentro(p.x,p.z,.3)?1.5:.6)*(.93+.07*Math.sin(performance.now()*.011));}else luz.intensity=0;};
+    const h=dayCycle.hour,dk=V8.ss(5.8,8,h)*V8.ss(19.6,17.4,h),dentro_=perto&&perto.dentro(p.x,p.z,.3),luzJ=V8.luzJanela;
+    if(perto&&perto.lp){luz.position.copy(perto.lp);luz.intensity=(dentro_?V8.mix(4.2,1.4,dk):.6)*(.93+.07*Math.sin(performance.now()*.011)+.04*Math.sin(performance.now()*.027));}else luz.intensity=0;
+    if(luzJ&&perto&&perto.jan&&dentro_){luzJ.position.copy(perto.jan);luzJ.intensity=6*dk;}else if(luzJ&&!(V8.vilaDentro||[]).some(q=>q.dentro&&q.dentro(p.x,p.z,.3)))luzJ.intensity=0;};
   /* câmera: dentro da casa, ela não sai pelas paredes nem pelo teto */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{const q=INFO.find(q=>q.vis&&q.dentro(player.pos.x,player.pos.z,.25));if(q){const[u,v]=q.local(x,z);return y>q.FL+q.H-.12||Math.abs(u)>q.W/2-q.e-.12||v<-q.D/2+q.e+.12||v>q.D/2-q.e-.12;}return!!(_cb&&_cb(x,y,z));};
 }

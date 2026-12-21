@@ -130,13 +130,9 @@
   /* sineira aberta: quatro pilares e o vão por onde se vê o sino partido */
   for(const[a,b]of[[-3.5,.5],[3.5,.5],[-3.5,7.5],[3.5,7.5]])caixa(a-.85,a+.85,17,22.5,b-.85,b+.85,pedM,.95);
   caixa(-3.7,3.7,17,17.5,.3,7.7,pedM,.9);caixa(-3.9,3.9,22.5,23.4,.1,7.9,pedM,.95);
-  for(const f of[-1,1]){for(const k of[-1,1]){pinaculo(f*3.6,k>0?7.4:.6,23.4,2.8,.42);}}
-  /* parapeito com ameia baixa */
-  for(let i=0;i<8;i++){const a=-3.4+i*.97;caixa(a-.3,a+.3,23.4,24.1,.1,.6,pedM,.9);caixa(a-.3,a+.3,23.4,24.1,7.4,7.9,pedM,.9);caixa(-3.9,-3.3,23.4,24.1,.6+i*.85,.9+i*.85,pedM,.9);caixa(3.3,3.9,23.4,24.1,.6+i*.85,.9+i*.85,pedM,.9);}
-  /* agulha octogonal com quatro bicos de transição e lucarnas */
-  {const h=11.5,r=3.15,g=new THREE.LatheGeometry([V(0,h,0),V(.1,h-.4,0),V(r*.55,h*.42,0),V(r*.86,h*.12,0),V(r,0,0)],8);poe(ardM,g,M4(0,FL+23.4,Zv(4),0,Math.PI/8,0),1);
-    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const g2=new THREE.ConeGeometry(1.5,3.2,4,1);poe(ardM,g2,M4(a*2.45,FL+24.9,Zv(4+b*2.45),0,Math.PI/4,0),.95);}
-    for(const[a,b,ry]of[[0,-1,0],[1,0,Math.PI/2],[0,1,Math.PI],[-1,0,-Math.PI/2]]){const M=M4(a*2.35,FL+26.6,Zv(4+b*2.35)+0,0,ry,0);poe(ardM,new THREE.BoxGeometry(1.2,1.6,1.4),M,.9);const s=new THREE.Shape();s.moveTo(-.75,0);s.lineTo(.75,0);s.lineTo(0,1);s.closePath();const g3=new THREE.ExtrudeGeometry(s,{depth:1.4,bevelEnabled:false});g3.translate(0,.8,-.7);poe(ardM,g3,M,.9);}
+  /* agulha de quatro águas: cada aresta nasce de um canto da cornija, com um leve beiral no pé */
+  {const h=12.5,r=3.98*Math.SQRT2,pf=[V(0,h,0),V(r*.06,h*.94,0),V(r*.84,h*.07,0),V(r*.97,.12,0),V(r,0,0)];
+    let g=new THREE.LatheGeometry(pf,4,Math.PI/4);g=g.toNonIndexed();g.computeVertexNormals();poe(ardM,g,M4(0,FL+23.4,Zv(4)),1);
     /* cruz contida no topo */poe(brM,new THREE.BoxGeometry(.12,1.4,.12),M4(0,FL+23.4+h+.6,Zv(4)),1);poe(brM,new THREE.BoxGeometry(.75,.12,.12),M4(0,FL+23.4+h+.85,Zv(4)),1);}
   /* o sino partido, visto pelo vão */
   /* o sino partido: bronze velho com pátina, cepo de carvalho com cintas de ferro, a lasca caída no piso da sineira */
@@ -252,9 +248,16 @@
       poe(pedM,CRO,M4(u,FL+PISO+4.55,Zv(v),0,R(),0,.42,.3,.42),1.05);poe(pedM,new THREE.BoxGeometry(.78,.14,.78),M4(u,FL+PISO+4.8,Zv(v)),1);}
     poe(pedM,new THREE.CylinderGeometry(.16,.16,AB-4.9,8),M4(s*4.15,FL+4.9+(AB-4.9)/2+PISO,Zv(v)),1.08);PAR.push([s*4.65-1.0,s*4.65+1.0,v-.3,v+.3]);}
   /* bancos gastos, alguns faltando, um torto */
+  /* cabeceira do banco: perfil recortado (pé, braço e espaldar alto), uma peça para todos. Zv inverte: o espaldar fica em z menor */
+  const cab=(()=>{const sh=new THREE.Shape();sh.moveTo(-.27,0);sh.lineTo(.27,0);sh.lineTo(.27,.98);sh.quadraticCurveTo(.27,1.08,.17,1.08);sh.lineTo(.12,1.08);sh.quadraticCurveTo(.06,1.0,.06,.9);
+    sh.lineTo(.0,.62);sh.quadraticCurveTo(-.12,.6,-.2,.66);sh.quadraticCurveTo(-.27,.66,-.27,.56);sh.lineTo(-.27,.08);sh.quadraticCurveTo(-.2,.1,-.2,.04);sh.lineTo(-.27,0);
+    const g=new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:1,curveSegments:5});g.translate(0,0,-.03);g.rotateY(Math.PI/2);return g;})();
   for(let v=10.2;v<25.5;v+=1.15)for(const s of[-1,1]){if(R()<.12)continue;const u0=s*.85,u1=s*3.85,cu=(u0+u1)/2,tw=R()<.08?r_(-.12,.12):0,t=r_(.62,.95);
-    poe(madI,new THREE.BoxGeometry(3,.07,.42),M4(cu,FL+PISO+.46,Zv(v),0,tw,0),t);poe(madI,new THREE.BoxGeometry(3,.5,.05),M4(cu,FL+PISO+.78,Zv(v+.2),-.12,tw,0),t*.9);
-    for(const e of[-1,1])poe(madI,new THREE.BoxGeometry(.06,.9,.5),M4(cu+e*1.45,FL+PISO+.45,Zv(v+.05),0,tw,0),t*.85);PAR.push([Math.min(u0,u1),Math.max(u0,u1),v-.3,v+.32]);}
+    poe(madI,new THREE.BoxGeometry(2.9,.06,.40),M4(cu,FL+PISO+.46,Zv(v),0,tw,0),t);poe(madI,new THREE.BoxGeometry(2.9,.05,.05),M4(cu,FL+PISO+.44,Zv(v-.18),0,tw,0),t*.8);
+    for(const y of[.62,.96])poe(madI,new THREE.BoxGeometry(2.9,.08,.045),M4(cu,FL+PISO+y,Zv(v+.2+(y-.62)*.12),-.12,tw,0),t*.8);
+    poe(madI,new THREE.BoxGeometry(2.86,.3,.025),M4(cu,FL+PISO+.79,Zv(v+.22),-.12,tw,0),t*.95);
+    poe(madI,new THREE.BoxGeometry(2.8,.07,.13),M4(cu,FL+PISO+.1,Zv(v-.55),0,tw,0),t*.7);
+    for(const e of[-1,1])poe(madI,cab,M4(cu+e*1.47,FL+PISO,Zv(v+.05),0,tw,0),t*.85);PAR.push([Math.min(u0,u1),Math.max(u0,u1),v-.3,v+.32]);}
   /* lajeado: grandes lajes gastas, mais escuras no meio da nave onde se pisa há séculos */
   {const F=[[-3.1,3.1,.9,7.1],[-1.75,1.75,7.1,8.4],[-1.12,1.12,-.45,.9],[-7.6,7.6,8.4,30.8],[-12.2,9.5,30.8,37.2],[9.5,11.5,30.8,32.5],[9.5,11.5,36,37.2],[11.5,12.2,30.8,37.2],[-4.3,4.3,37.2,46]];
     for(const[a,b,c,d]of F)caixa(a,b,-.4,PISO,c,d,pedM,.74);poe(pedM,new THREE.CylinderGeometry(4.4,4.4,.65,16,1,false,-Math.PI/2,Math.PI),M4(0,FL+PISO-.325,Zv(46)),.74);
@@ -374,12 +377,12 @@
    const bgeo=V8.junta?null:null;const geo=new THREE.BufferGeometry().copy(bg);{const m=[bg,bg2],P=[],U=[];for(const g of m){P.push(...g.attributes.position.array);U.push(...g.attributes.uv.array);}geo.setAttribute('position',new THREE.Float32BufferAttribute(P,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));const I=[...bg.index.array],n=bg.attributes.position.count;for(const i of bg.index.array)I.push(i+n);geo.setIndex(I);geo.deleteAttribute&&geo.deleteAttribute('normal');}
    const fm=new THREE.ShaderMaterial({uniforms:{uOp:{value:0},uT:V8.uTime||{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
      vertexShader:'attribute float aF;varying vec2 vU;varying float vF;varying vec3 vP;void main(){vU=uv;vF=aF;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
-     fragmentShader:'uniform float uOp;uniform float uT;varying vec2 vU;varying float vF;varying vec3 vP;void main(){float lado=smoothstep(0.,.35,vU.x)*smoothstep(1.,.65,vU.x);float ao=smoothstep(0.,.08,vU.y)*mix(1.,.25,vU.y);float p=.75+.25*sin(vP.y*2.3+vP.x*1.7+uT*.35)*sin(vP.z*1.9-uT*.27);gl_FragColor=vec4(vec3(1.,.9,.72)*lado*ao*p*vF*uOp*.28,1.);}'});
+     fragmentShader:'uniform float uOp;uniform float uT;varying vec2 vU;varying float vF;varying vec3 vP;void main(){float lado=smoothstep(0.,.35,vU.x)*smoothstep(1.,.65,vU.x);float ao=smoothstep(0.,.08,vU.y)*mix(1.,.25,vU.y);float p=.75+.25*sin(vP.y*2.3+vP.x*1.7+uT*.35)*sin(vP.z*1.9-uT*.27);gl_FragColor=vec4(vec3(1.,.9,.72)*lado*ao*p*vF*uOp*.50,1.);}'});
    const feixes=new THREE.InstancedMesh(geo,fm,JW.length);feixes.frustumCulled=false;feixes.userData.keep=feixes.userData.stDentro=true;const aF=new THREE.InstancedBufferAttribute(new Float32Array(JW.length),1);geo.setAttribute('aF',aF);scene.add(feixes);
    const sd_=new THREE.Vector3(),q_=new THREE.Quaternion(),zA=new THREE.Vector3(0,0,1),m_=new THREE.Matrix4();let ultS='';
    const arruma=()=>{if(dayCycle.sunDir&&dayCycle.sunDir.isVector3)sd_.copy(dayCycle.sunDir).normalize();else sd_.copy(celestialLight.position).sub(celestialLight.target.position).normalize();/* para o sol */const k=sd_.x.toFixed(2)+sd_.y.toFixed(2)+sd_.z.toFixed(2);if(k===ultS)return;ultS=k;
      const d=sd_.clone().negate();if(d.y>-.08)d.y=-.08;d.normalize();q_.setFromUnitVectors(zA,d);
-     JW.forEach(([x,y,z,sd,w],i)=>{const face=Math.max(0,sd_.x*sd);/* janela do lado do sol */const len=Math.min(22,(y-FL-PISO)/-d.y);m_.compose(new THREE.Vector3(x,y,z),q_,new THREE.Vector3(w,w,len));feixes.setMatrixAt(i,m_);aF.setX(i,ss(.05,.45,face));});
+     JW.forEach(([x,y,z,sd,w],i)=>{const face=Math.max(0,sd_.x*sd);/* janela do lado do sol */const len=Math.min(22,(y-FL-PISO)/-d.y);m_.compose(new THREE.Vector3(x,y,z),q_,new THREE.Vector3(w,w,len));feixes.setMatrixAt(i,m_);aF.setX(i,.12+.88*ss(.05,.45,face));/* do lado da sombra, só o claro do céu */});
      feixes.instanceMatrix.needsUpdate=true;aF.needsUpdate=true;};
    /* poeira no ar da nave: só se vê de perto e na luz */
    const NP=420,pp=new Float32Array(NP*3),pr=V8.rnd(77);for(let i=0;i<NP;i++){pp[i*3]=(pr()-.5)*14;pp[i*3+1]=FL+1+pr()*11;pp[i*3+2]=Zv(9+pr()*36);}

@@ -95,3 +95,28 @@ A HUD que fica é a do Felipe (`89i-interface-souls.js`). Da outra sessão entra
 - **Outras teclas:** R usa, F alterna primeira pessoa, Tab ficha, J diário.
 
 A legenda da HUD lê as teclas configuradas (`V8.tecla`), então muda se o jogador trocar a tecla. As teclas 1-4 do cinto continuam.
+
+## HUD única, limpa (em prévia: previas/73 a 75)
+
+Substitui a HUD souls anterior e a antiga `#v8hud`, que se sobrepunham ("molhado" saía duas vezes, um deles por cima do losango do cinto; as letras das teclas montavam nas bordas; os ícones eram emoji). Arquivo: `src/v8/89j-hud.js`.
+
+Cada informação fica num lugar só:
+
+| Lugar | O quê |
+|---|---|
+| Topo esquerdo | Como no Demon's Souls remake: medalhão de ferro e, ao lado, barras finas emolduradas — vida em vermelho, tocha (só acesa) em âmbar no lugar do azul da magia, fôlego em verde. Rastro do golpe; recolhem fora de luta com tudo cheio. Estados em pictograma embaixo. |
+| Topo direito | Almas com o ícone e o número, sem caixa, como em DeS; cobres embaixo. O objetivo aparece sob elas quando muda e some. |
+| Baixo esquerdo | A cruz de losangos de DeS: quatro losangos que dividem as arestas — munição ou tocha em cima, escudo à esquerda, arma à direita, cinto embaixo, com a quantidade dentro. Aresta vermelha de fora: durabilidade da arma (direita) e o escudo (esquerda). Losango pequeno com o próximo item do cinto; nome do item embaixo. |
+| Centro baixo | Aviso de interação, com a tecla em destaque. |
+| Acima da borda | Barra do chefe, com o nome. |
+
+Sem bússola: DeS não tem. Material do design system Carmesim (github.com/Malorgio/Carmesim/interface): molduras de aço forjado com volume (gradiente de luz do alto à esquerda, desgaste por ruído, cravos de bronze nas pontas, poços de obsidiana afundados), barras em trilho de aço com cravo de bronze, carmesim só na vida e na aresta da arma, medalhão com o rubi do Carmesim. Sem letras de tecla nos losangos. Ícones 3D dos itens renderizados a 256 px com luz de contorno. Some com a morte, os diálogos e as telas cheias.
+
+## Tela de título à moda de Demon's Souls (prévia: previas/77)
+
+Substitui o "BARATHRUM" em letras soltas sobre preto e vermelho. Arquivo: `src/v8/89k-titulo.js`.
+
+- O mundo ao fundo quase apagado e sem cor, com névoa lenta passando por cima.
+- O nome é o protagonista: grande, forjado em aço polido (faixas de reflexo, contorno escuro, sombra funda) e um lampejo que corre pelo metal a cada poucos segundos.
+- Sem lema. Embaixo do nome, só o fio de bronze e aço com o selo carmesim.
+- Menu centrado, pequeno, em versaletes; o item escolhido acende com uma faixa de luz quente. Os painéis (Como jogar, Configurações) ganham moldura de aço.
