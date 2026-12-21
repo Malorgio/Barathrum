@@ -119,7 +119,7 @@ Foto: `previas/64-st-cuthbert-massa.jpg`, tirada da rua norte, do mercado, do ad
 | Parte | Medida |
 |---|---|
 | Eixo | Portal ao sul em z = −28,5; a igreja corre para o norte até z ≈ −80 e atravessa o anel. |
-| Torre sineira sobre o portal | 8 × 8 m. Fuste até 19 m, sineira aberta até 26,4 m com o sino partido, parapeito, quatro pináculos e agulha octogonal de 16 m: ~43 m até a cruz. |
+| Torre sineira sobre o portal | 8 × 8 m. Fuste até 17 m, sineira aberta até 23,4 m com o sino partido, parapeito, quatro pináculos e agulha octogonal de 11,5 m: ~36 m até a cruz (baixada a pedido do Felipe; a versão de ~43 m está em `previas/64-st-cuthbert-massa-torre-alta.jpg`). |
 | Nave | 10 m de largura, paredes de 15,5 m, telhado de 7,4 m. Naves laterais de 3,4 m e 7,2 m de altura. Cinco tramos com contraforte, pináculo e arcobotante de cada lado. |
 | Transepto | 27 m de ponta a ponta, rosácea e duas lancetas em cada ponta, lanterna sobre o cruzeiro. |
 | Coro e abside | Coro de 8 m; abside em meia volta de sete faces com contrafortes e janelas altas. |
@@ -131,6 +131,6 @@ Medição de FPS **não conclusiva**: havia outras cópias do jogo abertas. Mesm
 O que ainda é provisório nesta fase, e é de propósito: pedra lisa sem junta, janelas como vidro escuro, portal sem entalhe, sino sem detalhe. Isso tudo é a fase 5.
 
 Pontos para o Felipe decidir:
-1. Altura da torre (~43 m com a agulha): domina a vila de qualquer ponto. Pode baixar para ~36 m.
+1. ~~Altura da torre~~: decidido, baixada para ~36 m (20/12/2026).
 2. Agulha de ardósia escura ou de pedra.
 3. A boca preta da cripta, ao lado do adro: vai para dentro da igreja (fase 6) ou fica fora, como entrada própria.

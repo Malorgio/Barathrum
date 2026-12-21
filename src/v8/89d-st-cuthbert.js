@@ -51,26 +51,26 @@
   for(let i=0;i<4;i++)caixa(-3.4-i*.4,3.4+i*.4,-.45-i*.18-.2,.2-i*.18,-1.0-i*.8,-.2-i*.8+.8,pedM,.78);
 
   /* ================= TORRE SINEIRA SOBRE O PORTAL ================= */
-  caixa(-4,4,0,11,0,8);caixa(-3.7,3.7,11,19,.3,7.7);
+  caixa(-4,4,0,11,0,8);caixa(-3.7,3.7,11,17,.3,7.7);
   /* sineira aberta: quatro pilares e o vão por onde se vê o sino partido */
-  for(const[a,b]of[[-3.5,.5],[3.5,.5],[-3.5,7.5],[3.5,7.5]])caixa(a-.85,a+.85,19,25.5,b-.85,b+.85,pedM,.95);
-  caixa(-3.7,3.7,19,19.5,.3,7.7,pedM,.9);caixa(-3.9,3.9,25.5,26.4,.1,7.9,pedM,.95);
-  for(const f of[-1,1]){for(const k of[-1,1]){pinaculo(f*3.6,k>0?7.4:.6,26.4,3.4,.42);}}
+  for(const[a,b]of[[-3.5,.5],[3.5,.5],[-3.5,7.5],[3.5,7.5]])caixa(a-.85,a+.85,17,22.5,b-.85,b+.85,pedM,.95);
+  caixa(-3.7,3.7,17,17.5,.3,7.7,pedM,.9);caixa(-3.9,3.9,22.5,23.4,.1,7.9,pedM,.95);
+  for(const f of[-1,1]){for(const k of[-1,1]){pinaculo(f*3.6,k>0?7.4:.6,23.4,2.8,.42);}}
   /* parapeito com ameia baixa */
-  for(let i=0;i<8;i++){const a=-3.4+i*.97;caixa(a-.3,a+.3,26.4,27.1,.1,.6,pedM,.9);caixa(a-.3,a+.3,26.4,27.1,7.4,7.9,pedM,.9);caixa(-3.9,-3.3,26.4,27.1,.6+i*.85,.9+i*.85,pedM,.9);caixa(3.3,3.9,26.4,27.1,.6+i*.85,.9+i*.85,pedM,.9);}
+  for(let i=0;i<8;i++){const a=-3.4+i*.97;caixa(a-.3,a+.3,23.4,24.1,.1,.6,pedM,.9);caixa(a-.3,a+.3,23.4,24.1,7.4,7.9,pedM,.9);caixa(-3.9,-3.3,23.4,24.1,.6+i*.85,.9+i*.85,pedM,.9);caixa(3.3,3.9,23.4,24.1,.6+i*.85,.9+i*.85,pedM,.9);}
   /* agulha octogonal com quatro bicos de transição e lucarnas */
-  {const h=16,r=3.15,g=new THREE.LatheGeometry([V(0,h,0),V(.1,h-.4,0),V(r*.55,h*.42,0),V(r*.86,h*.12,0),V(r,0,0)],8);poe(ardM,g,M4(0,FL+26.4,Zv(4),0,Math.PI/8,0),1);
-    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const g2=new THREE.ConeGeometry(1.5,3.2,4,1);poe(ardM,g2,M4(a*2.45,FL+27.9,Zv(4+b*2.45),0,Math.PI/4,0),.95);}
-    for(const[a,b,ry]of[[0,-1,0],[1,0,Math.PI/2],[0,1,Math.PI],[-1,0,-Math.PI/2]]){const M=M4(a*2.35,FL+30.4,Zv(4+b*2.35)+0,0,ry,0);poe(ardM,new THREE.BoxGeometry(1.2,1.6,1.4),M,.9);const s=new THREE.Shape();s.moveTo(-.75,0);s.lineTo(.75,0);s.lineTo(0,1);s.closePath();const g3=new THREE.ExtrudeGeometry(s,{depth:1.4,bevelEnabled:false});g3.translate(0,.8,-.7);poe(ardM,g3,M,.9);}
-    /* cruz contida no topo */poe(brM,new THREE.BoxGeometry(.12,1.4,.12),M4(0,FL+26.4+h+.6,Zv(4)),1);poe(brM,new THREE.BoxGeometry(.75,.12,.12),M4(0,FL+26.4+h+.85,Zv(4)),1);}
+  {const h=11.5,r=3.15,g=new THREE.LatheGeometry([V(0,h,0),V(.1,h-.4,0),V(r*.55,h*.42,0),V(r*.86,h*.12,0),V(r,0,0)],8);poe(ardM,g,M4(0,FL+23.4,Zv(4),0,Math.PI/8,0),1);
+    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const g2=new THREE.ConeGeometry(1.5,3.2,4,1);poe(ardM,g2,M4(a*2.45,FL+24.9,Zv(4+b*2.45),0,Math.PI/4,0),.95);}
+    for(const[a,b,ry]of[[0,-1,0],[1,0,Math.PI/2],[0,1,Math.PI],[-1,0,-Math.PI/2]]){const M=M4(a*2.35,FL+26.6,Zv(4+b*2.35)+0,0,ry,0);poe(ardM,new THREE.BoxGeometry(1.2,1.6,1.4),M,.9);const s=new THREE.Shape();s.moveTo(-.75,0);s.lineTo(.75,0);s.lineTo(0,1);s.closePath();const g3=new THREE.ExtrudeGeometry(s,{depth:1.4,bevelEnabled:false});g3.translate(0,.8,-.7);poe(ardM,g3,M,.9);}
+    /* cruz contida no topo */poe(brM,new THREE.BoxGeometry(.12,1.4,.12),M4(0,FL+23.4+h+.6,Zv(4)),1);poe(brM,new THREE.BoxGeometry(.75,.12,.12),M4(0,FL+23.4+h+.85,Zv(4)),1);}
   /* o sino partido, visto pelo vão */
-  {const p=[V(0,1.5,0),V(.35,1.48,0),V(.55,1.3,0),V(.62,.9,0),V(.75,.35,0),V(1.0,.05,0),V(1.06,0,0)],g=new THREE.LatheGeometry(p,20,.5,Math.PI*2-.5);poe(brM,g,M4(0,FL+20.6,Zv(4),0,.3,0),1);caixa(-.15,.15,22.1,23.2,3.85,4.15,pedM,.6);poe(brM,new THREE.BoxGeometry(3.2,.3,.3),M4(0,FL+23.2,Zv(4)),.8);}
+  {const p=[V(0,1.5,0),V(.35,1.48,0),V(.55,1.3,0),V(.62,.9,0),V(.75,.35,0),V(1.0,.05,0),V(1.06,0,0)],g=new THREE.LatheGeometry(p,20,.5,Math.PI*2-.5);poe(brM,g,M4(0,FL+18.4,Zv(4),0,.3,0),1);caixa(-.15,.15,19.9,21.0,3.85,4.15,pedM,.6);poe(brM,new THREE.BoxGeometry(3.2,.3,.3),M4(0,FL+21.0,Zv(4)),.8);}
   /* contrafortes de canto da torre */
-  for(const[a,b]of[[-1,0],[1,0]]){contraforte(a*4,.6,a,0,15);contraforte(a*2.9,0,0,-1,15,1.0);}
+  for(const[a,b]of[[-1,0],[1,0]]){contraforte(a*4,.6,a,0,13);contraforte(a*2.9,0,0,-1,13,1.0);}
   /* portal fundo: três arquivoltas e a porta escura */
   for(let k=0;k<3;k++){const w=3.6-k*.55,h=6.2-k*.55,g=new THREE.ExtrudeGeometry(ogiva(w+.6,h+.4),{depth:.35,bevelEnabled:false,curveSegments:8});poe(pedM,g,M4(0,FL+.2,Zv(-.35+k*.32)),.9-k*.05);}
   {const g=new THREE.ShapeGeometry(ogiva(2.2,4.4),8);poe(vidM,g,M4(0,FL+.2,Zv(.62)),.35);}
-  janela('s',0,-.03,12.6,1.5,4.4);rosa('s',0,-.04,8.6,1.25);janela('s',0,.27,20.2,2.6,5.0);
+  janela('s',0,-.03,11.8,1.5,4.2);rosa('s',0,-.04,8.6,1.25);
 
   /* ================= NAVE, NAVES LATERAIS E ARCOBOTANTES ================= */
   const NV0=8,NV1=30,NW=5,AW=8.4,HN=15.5,HA=7.2;
