@@ -130,13 +130,9 @@
   /* sineira aberta: quatro pilares e o vão por onde se vê o sino partido */
   for(const[a,b]of[[-3.5,.5],[3.5,.5],[-3.5,7.5],[3.5,7.5]])caixa(a-.85,a+.85,17,22.5,b-.85,b+.85,pedM,.95);
   caixa(-3.7,3.7,17,17.5,.3,7.7,pedM,.9);caixa(-3.9,3.9,22.5,23.4,.1,7.9,pedM,.95);
-  for(const f of[-1,1]){for(const k of[-1,1]){pinaculo(f*3.6,k>0?7.4:.6,23.4,2.8,.42);}}
-  /* parapeito com ameia baixa */
-  for(let i=0;i<8;i++){const a=-3.4+i*.97;caixa(a-.3,a+.3,23.4,24.1,.1,.6,pedM,.9);caixa(a-.3,a+.3,23.4,24.1,7.4,7.9,pedM,.9);caixa(-3.9,-3.3,23.4,24.1,.6+i*.85,.9+i*.85,pedM,.9);caixa(3.3,3.9,23.4,24.1,.6+i*.85,.9+i*.85,pedM,.9);}
-  /* agulha octogonal com quatro bicos de transição e lucarnas */
-  {const h=11.5,r=3.15,g=new THREE.LatheGeometry([V(0,h,0),V(.1,h-.4,0),V(r*.55,h*.42,0),V(r*.86,h*.12,0),V(r,0,0)],8);poe(ardM,g,M4(0,FL+23.4,Zv(4),0,Math.PI/8,0),1);
-    for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const g2=new THREE.ConeGeometry(1.5,3.2,4,1);poe(ardM,g2,M4(a*2.45,FL+24.9,Zv(4+b*2.45),0,Math.PI/4,0),.95);}
-    for(const[a,b,ry]of[[0,-1,0],[1,0,Math.PI/2],[0,1,Math.PI],[-1,0,-Math.PI/2]]){const M=M4(a*2.35,FL+26.6,Zv(4+b*2.35)+0,0,ry,0);poe(ardM,new THREE.BoxGeometry(1.2,1.6,1.4),M,.9);const s=new THREE.Shape();s.moveTo(-.75,0);s.lineTo(.75,0);s.lineTo(0,1);s.closePath();const g3=new THREE.ExtrudeGeometry(s,{depth:1.4,bevelEnabled:false});g3.translate(0,.8,-.7);poe(ardM,g3,M,.9);}
+  /* agulha de quatro águas: cada aresta nasce de um canto da cornija, com um leve beiral no pé */
+  {const h=12.5,r=3.98*Math.SQRT2,pf=[V(0,h,0),V(r*.06,h*.94,0),V(r*.84,h*.07,0),V(r*.97,.12,0),V(r,0,0)];
+    let g=new THREE.LatheGeometry(pf,4,Math.PI/4);g=g.toNonIndexed();g.computeVertexNormals();poe(ardM,g,M4(0,FL+23.4,Zv(4)),1);
     /* cruz contida no topo */poe(brM,new THREE.BoxGeometry(.12,1.4,.12),M4(0,FL+23.4+h+.6,Zv(4)),1);poe(brM,new THREE.BoxGeometry(.75,.12,.12),M4(0,FL+23.4+h+.85,Zv(4)),1);}
   /* o sino partido, visto pelo vão */
   /* o sino partido: bronze velho com pátina, cepo de carvalho com cintas de ferro, a lasca caída no piso da sineira */
