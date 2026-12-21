@@ -6,8 +6,8 @@
 
 | Fase | Estado |
 |---|---:|
-| 1. Auditoria do horizonte | 90%: fotos, fichas, defeitos e malha medidos; falta FPS em rodada isolada e aprovação das referências |
-| 2. Geografia nomeada e silhueta | 0% (proposta abaixo, aguardando aprovação) |
+| 1. Auditoria do horizonte | 100%, aprovada pelo Felipe em 20/12 (falta só FPS com uma cópia do jogo) |
+| 2. Geografia nomeada e silhueta | 70%: crista desenhada e falas no jogo; aguardando aprovação da prévia |
 | 3. Vale suíço de referência em prévia | 0% |
 | 4. Rocha com estrato e PBR | 0% |
 | 5. Neve por sombra, vento e inclinação | 0% |
@@ -129,3 +129,36 @@ Paleta-alvo: verdes de oliva escura e musgo, pedra cinza-castanha, neve que fica
 2. O vale norte como vale de referência.
 3. As referências e a paleta da seção 6.
 4. O caminho técnico da seção 7, em especial trocar o anel por perfis desenhados e impostores no longe.
+
+## 9. Fase 2: o que já entrou (aguardando aprovação)
+
+**Crista desenhada** (`src/v8/16-dentes.js`, ligada no anel em `20-territorio.js`):
+- Cada pico da seção 5 tem rumo, raio, altura e forma próprios. A Viúva tem parede de um lado e aresta do outro. Os Sete Irmãos têm espaçamento e porte desiguais. O Covil é largo e sem neve.
+- Altura máxima, a partir do chão: Viúva 470 m, Dente do Ferreiro 360 m, Circo do Sino 330 m, Sete Irmãos até 334 m, Covil 250 m (mais perto, a 440 m), Serra da Cinza e colinas do oeste de 150 a 180 m.
+- Entre os picos, a crista fica mais baixa, com dentes onde a pedra é dura e quase lisa onde é gasta. Nervuras e ravinas descem da crista.
+- O sul (garganta e estrada) continua igual. A malha de longe vista de Salmoura não mudou nesta etapa.
+- O anel ficou mais fino: 720 × 44 vértices em vez de 300 × 30, e não monta mais os triângulos ao sul que o material já escondia.
+
+**Falas:** Tomé, Martim, Quim, Elias, Dália, Dinis, Jeremias e Ymra ganharam uma fala de dia cada, com a frase da seção 5.
+
+**Prévia:**
+- `previas/58-dentes-antes-depois-torre.jpg`: antes e depois da torre do sino, às 7 h (ar zerado), 18 h 30 e 23 h.
+- `previas/59-dentes-nomes-torre.jpg`: o depois em quatro horas, com e sem ar, com os nomes dos picos.
+
+**Custo:** a serra passou de 43.920 para 70.412 triângulos (o anel sozinho, de cerca de 18 mil para cerca de 44,5 mil). A cena inteira tem de 1,2 a 1,8 milhão, então são 2% a mais. Medindo antes e depois alternados, duas vezes, na mesma máquina e com a mesma carga:
+
+| Ponto | Antes | Depois |
+|---|---|---|
+| Vila, olhando o norte | 13,3 e 14,6 | 15,0 e 14,7 |
+| Estrada | 18,9 e 19,1 | 20,9 e 19,6 |
+| Torre do sino | 15,1 e 15,6 | 15,7 e 16,1 |
+
+A diferença fica dentro do ruído. Os números absolutos **não valem para a meta de 30 FPS**: havia mais duas cópias do jogo abertas por outras sessões.
+
+**O que a prévia ainda não resolve (fica para as próximas fases):**
+- Neve ainda por faixa de altura, exceto no Covil (fase 5).
+- Face ainda lisa, sem textura nem estrato (fase 4).
+- Ao meio-dia de céu limpo a névoa aérea ainda lava a cadeia (fase 7).
+- Sem vegetação, geleira, rio nem cachoeira (fase 6).
+- A malha de longe vista de Salmoura ainda é a de antes.
+- Visto da torre, há umas placas claras flutuando a leste às 7 h sem névoa. Já estavam no antes; não são da serra.
