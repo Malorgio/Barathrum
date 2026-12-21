@@ -80,3 +80,11 @@ Prévias: `previas/auditoria/depois-*.jpg`.
 - **Diálogo** sem caixa: o nome em versalete e a fala como legenda embaixo; as escolhas numa lista à direita sobre gradiente lateral que se apaga nas bordas, com traço carmesim no foco.
 - **HUD minimalista:** barras finas e chapadas (vida 6 px, fôlego 4 px, tocha 3 px), sem medalhão nem material; os quatro losangos separados por 12 px, cada um com a sua tecla dentro; almas só em número, embaixo à direita; sumiu o nome repetido da arma em cima da cruz.
 - **Ícones 3D** detalhados para as 30 peças da cruz (`src/v8/89l-icones.js`, `previas/78-icones-3d.jpg`).
+
+## Aplicado (fases 3 a 5)
+
+- **Painéis sem moldura** (mochila, mercado, baú, bestiário): o mundo escurece por gradiente lateral; botões viram texto com fio embaixo, carmesim no foco.
+- **Personagem em duas colunas:** atributos à esquerda, perícias e estado do corpo à direita; nada sai da tela.
+- **Mapa em três níveis** (`src/v8/89n-mapa.js`): Vila, Vale e Província. Q/E (ou ←/→) trocam, M abre e fecha. A Província é o desenho gravado do estudo `docs/estudos/mapa.html`, no traço do mapa de referência, com "você está aqui" em carmesim.
+- **Fogueira** (`src/v8/89o-fogueira.js`): ao abrir, o corpo vira para o fogo e senta devagar (joelhos dobram primeiro, depois a bacia desce, por fim o tronco e os braços); ao fechar, levanta no mesmo ritmo. Não anda enquanto senta.
+- **Morte:** acorda sentado junto da fogueira e levanta devagar, com "A Morte não garante fuga" numa faixa em gradiente; o nome do lugar não aparece por cima.
