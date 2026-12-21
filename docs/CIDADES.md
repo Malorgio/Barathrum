@@ -199,4 +199,4 @@ O Turno Perdido:
 - Com metade da vida dele, chegam os outros dois do turno pelo túnel.
 - Se você sai da galeria ou morre, eles voltam para as bigornas.
 - Vencido o turno, "Riscar o quinto" no quadro da câmara fecha a fila, rende o Giz de osso e muda o que Celina, Agostinho e Brígida lembram.
-- O estado fica no save: chefe vencido, quadro riscado e grade aberta. Na estrada, no m1050, o pé fica a 41 cm.
+- O estado fica no save: chefe vencido, quadro riscado e grade aberta.
