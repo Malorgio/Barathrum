@@ -18,7 +18,7 @@ Fotos (mesma janela de teste, 1280 × 765, câmera fixa, sem luz extra):
 | 5. St. Cuthbert: pedra, janela, vitral, portal, torre | 100%, aprovada ("Aprovo, interior") |
 | 6. Catedral por dentro | 100%, aprovada ("Aprovo, fase 7") |
 | 7. Luz, som sagrado, noite e névoa | 100%, aprovada ("Aprovo, fase 8") |
-| 8. Reauditoria e desempenho no M1 | 0% |
+| 8. Reauditoria e desempenho no M1 | 100%, aprovada |
 
 ## Como foi medido
 
@@ -284,7 +284,7 @@ Prévia: `previas/69-st-cuthbert-luz-som.jpg` (sol da manhã pelo leste, sol da 
 - visto de lado, um feixe vira um risco fino e claro (o plano fica de perfil);
 - a névoa do vale continua igual dentro da nave.
 
-## Fase 8: reauditoria e desempenho (preview, aguardando aprovação)
+## Fase 8: reauditoria e desempenho (aprovada: "Aprovo, pra main")
 
 **Feito:**
 
