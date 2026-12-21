@@ -1917,7 +1917,7 @@ function damagePlayer(amount,opts={}){
       floorYAt(player.zone,player.pos.x,player.pos.z)+1.5,
       player.pos.z+Math.cos(player.yaw)*0.8,0xd8c9a0,10);
     if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=0.9;
-      flashPrompt('Guarda quebrada!');}
+      }
     else flashPrompt('Bloqueou.');
     amount*=0.22;
   }
@@ -1928,14 +1928,14 @@ function damagePlayer(amount,opts={}){
       const d=e.pos.distanceTo(player.pos);if(d<bd){bd=d;best=e;}}
     if(best){best.cool=Math.max(best.cool,2.6);best.atkT=0;best.slamT=0;best.grabT=0;
       if(best.ring)best.ring.material.opacity=0;}
-    flashPrompt('Aparou! Golpeie agora.');
+    dicaUmaVez('aparar','Aparou. Golpeie.');
     spawnBurst(player.pos.x,floorYAt(player.zone,player.pos.x,player.pos.z)+1.5,player.pos.z,0xffe9a8,16);
     return;}
   if(opts.atkMod!==undefined&&!opts.trueDmg){
     const r=rollToHit(opts.atkMod,playerAC());
     if(!r.hit){flashPrompt((opts.attackerName||'Ele')+' errou — '+r.label);
       noiseBurst(0.1,1500,0.12);return;}
-    if(r.crit){amount*=1.6;flashPrompt('CRÍTICO dele — '+r.label);}
+    if(r.crit){amount*=1.6;}
     else amount*=1.2; // acertou menos vezes, mas pesa (balanceamento)
   }
   const prot=ARMORS[player.armor].prot*armorEff()+(window.__v8&&window.__v8.bon?window.__v8.bon('golpe'):0);
@@ -1992,7 +1992,7 @@ function damageEnemy(e,dmg,knock=0.9){
       showDialogue(e.name,'O sino cala. Por enquanto.');
       if(e.onDeath)e.onDeath();
       document.getElementById('bossBar').style.opacity=0;saveGame();}
-    if(e.isVillager){player.trust-=2;flashPrompt('A vila viu. A vila lembra.');}
+    if(e.isVillager){player.trust-=2;flashPrompt('A Joana viu. Até a tarde, a praça inteira sabe.');}
   }
 }
 function showBossBar(e){
@@ -2466,15 +2466,15 @@ const dragonState={paidUntil:0,furious:false,negotiated:false};
     dragonState.furious=true;
     for(const e of enemies)if(e.kind==='dragao'&&!e.dead){
       e.state='chase';e.alert=3;e.dmg=Math.round(e.dmg*1.25);}
-    showDialogue('Orbelkampaxis','MEU. TUDO MEU. ATÉ VOCÊ, AGORA.');
+    showDialogue('Orbelkampaxis','Isso é meu. Aquilo é meu. E você... você eu não contei.');
     bellTone(49,3.4,0.5);camShake=0.7;});
   addInteract('vila',x,z+9,4,'Oferecer tributo (800 almas)',()=>{
-    if(dragonState.negotiated){showDialogue('Orbelkampaxis','Já pagou uma vez. Não abuso da sorte, homenzinho.');return;}
-    if(player.souls<800){showDialogue('Orbelkampaxis','Oitocentas almas. Nem uma a menos. Ele conta.');return;}
+    if(dragonState.negotiated){showDialogue('Orbelkampaxis','Uma vez. Eu aceito uma vez. Já foi.');return;}
+    if(player.souls<800){showDialogue('Orbelkampaxis','Oitocentas. Eu conto devagar. Não erro.');return;}
     player.souls-=800;soulEl.textContent=player.souls;
     dragonState.negotiated=true;dragonState.paidUntil=t+180;dragonState.furious=false;
     knownPlaces.add('montanha');knownPlaces.add('castelo');
-    showDialogue('Orbelkampaxis','Tributo aceito. Passe. E ouça: o bispo guarda a chave, eu guardo o resto.');
+    showDialogue('Orbelkampaxis','Passe. O bispo também guarda coisas. Mal.');
     flashPrompt('Rotas conhecidas: castelo e montanha.');});
 }
 /* ---- anões ferreiros da vila ---- */
@@ -2484,7 +2484,7 @@ const DWARF_LINES=[
   'Meu avô forjou sino pra essa vila. O dragão levou três.',
   'Não cospe na forja. Cospe na névoa, se tiver coragem.',
   'Armadura pesada, passo lento, vivo no fim. Escolhe.',
-  'O Bispo não pagou a última encomenda. Cem anos de juros.'];
+  'O Bispo não pagou a última encomenda. Os juros eu já nem conto.'];
 function makeDwarf(x,z,o={}){
   const v=makeVillager(x,z,{...o,named:true,tool:'martelo',dmg:16,dwarf:true,
     beardColor:o.beard??0x8a4a26,apron:true,
@@ -2534,18 +2534,18 @@ let druidRef=null;
 /* ---- diálogos profundos: árvores com escolhas e consequências leves ---- */
 const DIALOGUES={
   benzedeira:{start:'raiz',nodes:{
-    raiz:{text:'Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Tu vais perguntar o quê?',
+    raiz:{text:'Saíste daquela água amarrado e vivo. Isso não acontece. Tu vais perguntar o quê?',
       choices:[['O que é a névoa?','nevoa'],['O tempo vai virar?','tempo'],['Quem é o Bispo?','bispo'],['E o dragão?','dragao'],['Nada. Obrigado.','fim']]},
     nevoa:{text:'A névoa desceu no inverno em que o poço amanheceu preto. Ela não prende, menino. Ela devolve. Quem sai, volta sem nada. Quem insiste, volta sem nome.',
       choices:[['Como se atravessa?','atravessa'],['Voltar','raiz']]},
-    atravessa:{text:'Ninguém atravessou. Mas o Bispo guardava uma chave, e Orbelkampaxis guarda o resto. Talvez a porta não seja sair. Talvez seja descer.',
+    atravessa:{text:'Ninguém atravessou. O padre de antes escreveu que eles devolvem. Nunca escreveu para onde.',
       choices:[['Descer pra onde?','descer'],['Voltar','raiz']]},
     descer:{text:'Cripta, mina, masmorra do castelo. O que a névoa não quer que a gente veja, ela enterra. Traz erva quando voltar. Se voltar.',
       choices:[['Vou voltar.','fimConf']]},
     tempo:{text:()=>forecastText('benzedeira'),choices:[['Voltar','raiz']]},
     bispo:{text:'Ele trancou a catedral por dentro numa noite de vento. Cem anos esperando a congregação. O sino toca sozinho porque ele ainda conta os fiéis. Falta um. Talvez sejas tu.',
       choices:[['Não vou ser fiel dele.','fimConf'],['Voltar','raiz']]},
-    dragao:{text:'Orbelkampaxis. Roubou os sinos fundidos, o ouro da catedral e três gerações de teimosos. Ele aceita tributo uma vez. Uma. Depois, ele conta você no monte.',
+    dragao:{text:'Orbelkampaxis. O que some do vale vai para o monte dele: sino, ouro, gente teimosa. Aceita tributo uma vez. Uma.',
       choices:[['Onde ele dorme?','covil'],['Voltar','raiz']]},
     covil:{text:'Na encosta da montanha, onde a névoa é fina de medo. Não pega do tesouro dele sem estar pronto pra ser contado.',
       choices:[['Entendi.','fimConf']]},
@@ -2569,9 +2569,9 @@ const DIALOGUES={
       choices:[['Conta.','preta'],['O que tem no poço?','poco'],['Depois.','fim']]},
     preta:{text:'No terceiro dia, o moleiro tentou sair. Voltou sem roupa, sem ferramenta e sem palavra. A água clareou no quarto. A névoa, nunca.',
       choices:[['E você? Tentou sair?','tentou'],['Voltar','raiz']]},
-    tentou:{text:'Tentei. Acordei na lagoa com a boca cheia de lodo. Desde então conto os que saem de lá. Tu és o nono. Os outros oito... a casa vazia comeu.',
+    tentou:{text:'Tentei sair uma vez. Acordei na fogueira sem a camisa. Desde então eu fico perto do poço. É mais perto de onde a gente devia estar.',
       choices:[['A casa vazia?','casa'],['Voltar','raiz']]},
-    casa:{text:'Leva comida pra ela e não entra. Quem entra, a casa guarda. É o acordo mais antigo da vila.',
+    casa:{text:'Leva comida pra ela e não entra. Quem entra, a casa guarda. É costume mais velho que eu.',
       choices:[['Entendi.','fim']]},
     poco:{text:'Água, sino afogado e o que a vila joga fora pra não olhar. Bebe de manhã. Depois do sino, não.',
       choices:[['Voltar','raiz']]},
@@ -2602,7 +2602,7 @@ const DIALOGUES={
       choices:[['Você conhece o dragão?','dragao'],['Voltar','raiz']]},
     dragao:{text:'Orbelkampaxis era velho quando as pedras eram jovens. A avareza dele é uma estação: não passa. Tributo uma vez. Tesouro, nunca sem guerra.',
       choices:[['Voltar','raiz']]},
-    ajuda:{text:'Oferenda no altar: erva ou comida. A pedra devolve cura e um tempo sem frio. É o acordo mais velho que existe.',
+    ajuda:{text:'Oferenda no altar: erva ou comida. A pedra devolve cura e um tempo sem frio. É a troca mais velha que existe.',
       choices:[['Vou ofertar.','fim'],['Voltar','raiz']]},
     fim:{text:'A pedra fica. Tu passas. É assim com tudo.',choices:[]}}},
   ferreiro:{start:'raiz',nodes:{
@@ -3095,7 +3095,7 @@ function zoneEnemySpec(kind,x,z,hz){
     return makeEnemy('vila',x,z,{...base,hp:2600,dmg:38,speed:2.5,aggro:20,
       souls:6000,name:'Orbelkampaxis, o Avarento',boss:true,bossId:'orbelkampaxis',
       onDeath:()=>{gainWeapon('dragaoGarra');
-        showDialogue('Orbelkampaxis','Meu... tudo... meu...');}});}
+        showDialogue('Orbelkampaxis','Isso estava no monte. Devolva.');}});}
   return makeEnemy('vila',x,z,{...base,hp:70,dmg:14,speed:2.8,aggro:10,souls:160,name:'Condenado'});
 }
 function activateZone(hz,force){
@@ -3140,21 +3140,21 @@ function updateZones(dt){
 /* ---- nomes dos hostis: quem foram, antes da névoa ---- */
 const HOSTILE_NAMES={
   condenado:[['Tomás','o que tentou sair','Saiu pela estrada que não existe mais. Voltou contando os próprios passos, para sempre.'],
-    ['Marta','a que contou os sinos','Contava as badaladas para dormir. Um dia contou uma a mais.'],
-    ['Rui','o moleiro calado','Não é o moleiro. Mas calou igual, e a névoa não distingue.'],
-    ['Inês','a da vela apagada','Deixou a janela escura uma noite só. Uma.'],
-    ['Baltazar','o que bebeu do poço','Bebeu no terceiro dia, quando a água estava preta.'],
+    ['Benvinda','a que contou os sinos','Contava as badaladas para dormir. Um dia contou uma a mais.'],
+    ['Caetano','o calado','Calou como o moleiro dos primeiros dias. A névoa não distingue.'],
+    ['Graça','a da vela apagada','Deixou a janela escura uma noite só. Uma.'],
+    ['Silvério','o que bebeu do poço','Bebeu no terceiro dia, quando a água estava preta.'],
     ['Cecília','a que riu do sino','Ria quando o sino tocava. Agora o sino ri dela.'],
     ['Antão','o guarda da cerca','Guardava a cerca dos sinos. Ainda guarda, do lado de fora.'],
     ['Luzia','a que seguiu os corvos','Os corvos sabiam o caminho. Sabiam demais.'],
     ['Damião','o sineiro antes do sineiro','Tocava o sino grande. Um dia o sino tocou ele.'],
-    ['Rosa','a da plantação','Colhia erva amarga de noite, quando a benzedeira não via.'],
+    ['Glória','a da plantação','Colhia erva amarga de noite, quando a benzedeira não via.'],
     ['Vicente','o caçador','Entrou na floresta com arco e sem luz. A floresta ficou com os dois.'],
     ['Eulália','a que ofertou em Stonerange','Ofertou o próprio nome à pedra. A pedra aceitou.'],
-    ['Gaspar','o do badalo','Jurava que ouvia o badalo chamando da cripta. Desceu para responder.'],
+    ['Bartolomeu','o do badalo','Jurava que ouvia o badalo chamando da cripta. Desceu para responder.'],
     ['Madalena','a feirante antiga','Vendia na feira antes da névoa. Ainda espera freguês na estrada.'],
-    ['Onofre','o lenhador','Cortava lenha além dos sinos porque a vila tinha frio.'],
-    ['Beatriz','a que contou as estrelas','Numa noite limpa contou até mil. Na mil e uma, eles contaram ela.']],
+    ['Ambrósio','o lenhador','Cortava lenha além dos sinos porque a vila tinha frio.'],
+    ['Aurora','a que contou as estrelas','Numa noite limpa contou até mil. Na mil e uma, eles contaram ela.']],
   ogro:[['Gorg','o da passagem','Desceu das colinas pelo cheiro de gente presa. Ficou pelo costume.'],
     ['Bruna','a quebra-cerca','Quebrou a cerca dos sinos uma vez. O povo nunca consertou direito.'],
     ['Torga','o do vale','Dorme no vale e acorda com fome de sino.']],
@@ -3262,39 +3262,39 @@ function spawnWave(zone,pts,label){
 /* ---- povo místico, sem instrução e hostil ---- */
 const villagers=[];
 const VILLAGER_LINES=[
-  'Não olha pra névoa. Quem olha, ela olha de volta.',
-  'Estranho aqui ou é morto ou é culpado. Qual dos dois é tu?',
-  'A gente rezou. O céu fez que não ouviu.',
-  'Não toca no sino. O sino chama eles.',
-  'Minha mãe dizia: porta fechada, vela acesa, boca calada.',
-  'Tu veio de fora? Então tu já era.',
-  'Não bebe a água do poço depois do sino. Não pergunta.',
-  'O padre trancou a catedral. Deus ficou lá dentro com ele.',
-  'O frio aqui não é frio. É a névoa encostando.',
-  'Ouviu? O sino tocou sozinho de novo. Corre pra dentro dos sinos.',
-  'O dragão conta o ouro de noite. Dá pra ouvir da montanha.',
-  'Anão cobra alma, mas entrega fio. Justo é justo.',
-  'Stonerange de noite não é lugar de gente. De dia, quase.',
-  'A druida fala com pedra. A pedra responde mais que o padre.',
-  'Ogros desceram das colinas quando a estrada sumiu.',
-  'Se ver olho demais no escuro, não conta quantos. Corre.',
-  'Casa apagada é casa entregue. Acende a vela.',
-  'O castelo caiu, mas a guarda continua de pé. Morta, mas de pé.',
-  'Na floresta, luz acesa ou nem entra.',
-  'Quem sai volta sem nada. Quem insiste, volta sem nome.'];
+  'O Dinis diz que o lago olha de volta. O Dinis não sabe nadar, então ele sabe do que fala.',
+  'Você é o que a benzedeira foi ver na lagoa? Ela voltou calada.',
+  'O padre reza na porta da capela todo dia. A porta é a única coisa destrancada na vila.',
+  'O Elias toca o último toque pra contar quem falta. Ontem faltou um.',
+  'A Dália acende as velas. Ela sabe qual janela apagou antes de ver.',
+  'O Rodrigo contou vinte saindo este ano e vinte e um voltando. Você é o vinte e dois?',
+  'O Seu Tomé bebeu a água preta e sabe quando chove. Pergunta pra ele, não pra mim.',
+  'O cozinheiro dos ladrões serviu o banquete do bispo. Cem lugares. Ele não gosta de falar disso.',
+  'A viúva tem manta no baú. Empresta para quem treme.',
+  'A filha do ferreiro ouve sino que ninguém toca. O pai tapa a janela.',
+  'Neve não para no ombro do Covil. O Seu Tomé diz que alguém respira embaixo.',
+  'O Borin cobra caro e faz cara de roubo. Mas a lâmina dele não quebra.',
+  'A mulher das pedras troca erva com a benzedeira sem as duas se verem.',
+  'O padeiro assa um pão a mais desde que a filha foi para as pedras.',
+  'O Quim subiu até o abrigo do Colo da Forja uma vez. Diz que o fôlego acaba antes da estrada.',
+  'O Firmino diz que lobo testa três vezes. Na terceira não é teste.',
+  'Casa apagada é casa entregue. Quem disse isso primeiro foi a benzedeira de antes. Ninguém lembra o nome dela.',
+  'O Vasco conta as saídas de todo lugar. Do castelo ele diz que não tem nenhuma.',
+  'O Rui marcou cem árvores. Voltou contando cento e quatro.',
+  'Quem sai volta sem nada. A Zulmira sai e volta com cartas. Ninguém pergunta como.'];
 function villagerLine(v){
-  if(dayCycle.isNight)return 'Noite. Fica dentro dos sinos, estranho.';
-  if(weather.kind==='noite')return 'Trevas em pleno dia. Isso não é tempo, é aviso.';
-  if(weather.kind==='vento')return 'Esse vento apaga vela e coragem. Segura a tocha.';
-  if(weather.kind==='chuva')return 'Chuva molha até o osso. Depois o frio cobra.';
-  if(weather.kind==='tempestade')return 'Tempestade! Pra dentro, estranho, antes que o raio te conte!';
-  if(weather.kind==='neve')return 'Neve de novo. O caminho some e a perna pesa.';
+  if(dayCycle.isNight)return 'Noite. O Elias já tocou o último.';
+  if(weather.kind==='noite')return 'Escureceu de dia. A Dália saiu acendendo as velas antes da hora.';
+  if(weather.kind==='vento')return 'Vento leste. Apaga primeiro a janela da viúva.';
+  if(weather.kind==='chuva')return 'Chuva. A Inês recolheu os panos e contou um a mais.';
+  if(weather.kind==='tempestade')return 'Tempestade. Os portões fecham cedo hoje.';
+  if(weather.kind==='neve')return 'Neve. O Rui diz que o frio racha tronco sozinho.';
   if(weather.kind==='limpo')return dayCycle.daylight>0.35
-    ?'Sol no vale! Hoje a vila respira. Fica um pouco, estranho.'
-    :'Céu limpo! Hoje a vila respira. Fica um pouco, estranho.';
-  if(player.cold>65)return 'Tu tá tremendo. Fogueira, já. Antes que a névoa te conte.';
+    ?'Céu limpo. O Amaro saiu sem olhar para cima.'
+    :'Céu limpo e estrelado. O Amaro saiu sem olhar para cima.';
+  if(player.cold>65)return 'Você está tremendo. A fogueira da praça é de todo mundo.';
   if(player.trust>=4)return 'Tu já é quase da vila. Quase. Não estraga.';
-  if(player.trust<=-2)return 'A vila viu o que tu fez. A vila lembra.';
+  if(player.trust<=-2)return 'A Joana viu o que você fez. A praça inteira já sabe.';
   let line;do{line=VILLAGER_LINES[Math.floor(Math.random()*VILLAGER_LINES.length)];}
   while(line===v.lastLine);
   v.lastLine=line;return line;
@@ -3465,7 +3465,7 @@ function talkVillager(v){
     document.getElementById('questTxt').textContent=questText();return;}
   if(v===benzedeira){
     if(quests.herb===0){quests.herb=1;
-      showDialogue(v.name,'Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Traz erva amarga da plantação — e não mastiga.');}
+      showDialogue(v.name,'Saíste daquela água amarrado e vivo. Isso não acontece. Traz erva amarga da plantação, e não mastiga.');}
     else if(quests.herb===1&&quests.qherb){quests.herb=2;quests.qherb=false;player.trust+=2;
       player.bandage+=2;player.pain=Math.max(0,player.pain-45);player.bleed=0;
       showDialogue(v.name,'Isso. Rezo baixo pra eles não ouvirem. Toma pano e erva.');flashPrompt('+2 curativos · dor aliviada');}
@@ -3474,7 +3474,7 @@ function talkVillager(v){
     else showDialogue(v.name,'Vela acesa, boca calada. É assim que a gente dura.');
   }else if(v===sineiro){
     if(quests.bell===0){quests.bell=1;
-      showDialogue(v.name,'Roubaram o badalo. Sem badalo, sino é só ferro. E ferro não espanta nada. Tá lá embaixo, na cripta.');}
+      showDialogue(v.name,'O badalo sumiu. Sem badalo, sino é só ferro. E ferro não espanta nada. Dizem que está lá embaixo, na cripta.');}
     else if(quests.bell===1&&quests.clapper){quests.bell=2;quests.clapper=false;player.trust+=2;
       player.arrows+=12;player.torch+=90;bellTone(98,2.6,0.34);
       showDialogue(v.name,'Ele voltou. Agora a gente ouve eles chegando.');flashPrompt('+12 flechas · óleo de tocha');}
@@ -3645,11 +3645,10 @@ function setWeather(w,quiet){
   weather.windDir=Math.random()*Math.PI*2;
   weather.next=pickNextWeather();updateWeatherHud();
   if(started&&player.zone==='vila'&&!quiet){
-    flashPrompt('O tempo vira: '+weatherLabel()+'.');
-    if(w.kind==='tempestade')showDialogue('A Vila','Tempestade! Recolhe, recolhe! Vela acesa e porta fechada!');
-    if(w.kind==='limpo')showDialogue('A Vila',dayCycle.daylight>0.35
-      ?'Céu limpo… fazia tempo. Hoje a vila respira.'
-      :'Céu limpo… fazia tempo. Hoje eles não contam a gente.');
+    /* um aviso de tempo por dia, no máximo, e sempre com alguém da vila */
+    if((w.kind==='tempestade'||w.kind==='limpo')&&weather.avisoDia!==gameDay){weather.avisoDia=gameDay;
+      flashPrompt(w.kind==='tempestade'?'O Elias tocou o recolher antes da hora. Os portões fecham.'
+        :'O Amaro saiu de casa sem olhar para o céu.');}
   }
 }
 weather.next=pickNextWeather();
@@ -3720,12 +3719,12 @@ function updateWeather(dt){
   if(eventTimer<=0&&started){
     eventTimer=70+Math.random()*80;
     const ev=Math.random();
-    if(ev<0.4){bellTone(87,3,0.16);flashPrompt('O sino toca. Sozinho. Eles ouviram.');
+    if(ev<0.4){bellTone(87,3,0.16);
       fogBump=1;
       for(const e of enemies)if(!e.dead&&e.zone===player.zone)e.alert=Math.max(e.alert||0,0.85);}
     else if(ev<0.7){noiseBurst(0.5,2400,0.1);setTimeout(()=>noiseBurst(0.4,2100,0.08),260);
-      flashPrompt('Corvos. Depois, nada.');}
-    else{bellTone(55,2.4,0.1);flashPrompt('Um uivo longe. Ou perto.');}
+      }
+    else{bellTone(55,2.4,0.1);}
   }
 }
 /* chuva e neve visíveis ao redor do jogador + pegadas na neve */
@@ -3814,7 +3813,7 @@ function updateSurvival(dt){
     const exposed=!terr.shelter&&player.zone==='vila';
     player.torch-=dt*(1+(exposed?weather.cur.wind*0.55+weather.cur.rainAmt*1.5:0));
     if(exposed&&weather.cur.storm>0.5&&Math.random()<dt*0.12){
-      player.torchOn=false;flashPrompt('A tempestade apagou a tocha!');}
+      player.torchOn=false;flashPrompt('A chuva apagou a tocha.');}
     if(player.torch<=0){player.torch=0;player.torchOn=false;flashPrompt('A tocha morreu.');}
   }
   const lit=(player.torchOn||torchWeapon)&&player.torch>0;
@@ -3928,7 +3927,7 @@ function updateProjectiles(dt){
           flashPrompt('O tiro errou — '+hr.label);continue;}
         const dmg2=hr.crit?Math.round(p.dmg*1.35):p.dmg;
         spawnDmgNum(e,Math.max(1,dmg2-enemyArmorFlat(e)),p.crit||hr.crit,false,hr.label+' · '+p.rollLabel);
-        if(p.crit||hr.crit)flashPrompt('CRÍTICO! '+hr.label);
+        
         damageEnemy(e,dmg2,0.35);hit=true;break;}
     }
     const ground=floorYAt(p.zone,p.m.position.x,p.m.position.z);
@@ -3988,7 +3987,7 @@ function updateBosses(dt){
       }
     }else if(dist<5.2&&e.slamCool<=0){
       e.slamT=0.85;bellTone(147,0.9,0.18);
-      flashPrompt(e.name+' levanta o braço — role!');
+      dicaUmaVez('braco',e.name+' levanta o braço.');
     }
   }
   if(!shown)document.getElementById('bossBar').style.opacity=0;
@@ -4501,7 +4500,7 @@ function tryAttack(heavy=false,charge=0){
   player.atkHeavy=!!heavy;
   if(heavy)player.st=Math.max(0,player.st-4);
   player.atkDur=w.dur/a.atk*(player.pain>55?1.18:1)*(heavy?1.5:1)*(player.combo===3?1.12:1);
-  if(player.combo===3)flashPrompt('Terceiro golpe!');
+  
   P.atkFamily=w.type==='ranged'?'aim'
     :['adaga','lanca','forcado','garrafa'].includes(player.weapon)?'thrust'
     :['machado','maca','martelo','pa','enxada','machadoLenha','bordao'].includes(player.weapon)?'overhead':'slash';
@@ -4534,6 +4533,8 @@ function tryRest(){
     restAt(0,0,'a fogueira da vila');}
 function flashPromptOnce(key,msg){if(!survWarn[key]){survWarn[key]=true;flashPrompt(msg);}}
 function flashPrompt(t){const el=document.getElementById('prompt');el.textContent=t;el.style.opacity=1;promptTimer=2.4;}
+/* dica que só aparece na primeira vez, guardada no aparelho */
+function dicaUmaVez(k,t){try{const s=JSON.parse(localStorage.getItem('barathrum.dicas')||'{}');if(s[k])return;s[k]=1;localStorage.setItem('barathrum.dicas',JSON.stringify(s));}catch(e){}flashPrompt(t);}
 
 function moveDir(){
   let x=0,z=0;
@@ -4733,7 +4734,7 @@ function beginGame(continuing){
   }else{
     showLocation('vila');
     setTimeout(()=>{if(started&&!player.dead)
-      showDialogue('A Benzedeira','Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair.');},900);
+      showDialogue('A Benzedeira','Saíste daquela água amarrado e vivo. Isso não acontece. Senta antes que alguém veja.');},900);
     setTimeout(()=>{if(started&&!player.dead)
       flashPrompt('Dentro dos sinos, seguro. Fora, a névoa.');},5600);
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
@@ -5604,7 +5605,6 @@ function endOnboarding(){
   onboarding.active=false;onboarding.done=true;onboarding.replay=false;
   document.getElementById('tip').classList.remove('on');
   document.getElementById('tipSkip').classList.remove('on');
-  flashPrompt('A vila é sua para sobreviver. A névoa espera.');
   document.getElementById('questTxt').textContent=questText();
   saveGame();
 }
@@ -5702,11 +5702,6 @@ function advanceDay(dt){
     if(typeof started!=='undefined'&&started&&typeof player!=='undefined'){
       if([6,12,18,0].includes(hourInt)){
         const sino8=window.__v8&&__v8.horaDoSino?__v8.horaDoSino(hourInt):0;if(!sino8)bellTone(hourInt===0?65:82,3.4,player.zone==='vila'?0.2:0.07);
-        if(player.zone==='vila'&&sino8!==2)flashPrompt(
-          hourInt===6?'O sino do amanhecer. A vila acorda desconfiada.':
-          hourInt===12?'O sino do meio-dia. Nem a névoa dorme.':
-          hourInt===18?'O sino do entardecer. Velas nas janelas, já.':
-          'Meia-noite. O sino conta quem falta.');
       }
       // "noite fechada" é tempo, não hora: de manhã ela vira calmaria
       if(hourInt===7&&weather.kind==='noite')
@@ -5716,9 +5711,7 @@ function advanceDay(dt){
   if(dayCycle.phase!==dayCycle.lastPhase){
     const ph=dayCycle.phase;dayCycle.lastPhase=ph;
     if(typeof started!=='undefined'&&started&&player.zone==='vila'&&!player.dead){
-      if(ph==='amanhecer')flashPrompt('Amanhece sobre o vale. As entidades recuam um passo.');
-      else if(ph==='entardecer')flashPrompt('O sol desce. A vila acende as velas.');
-      else if(ph==='noite')flashPrompt('Noite. Fora dos sinos, é deles.');
+      if(ph==='entardecer'&&gameDay<=3)flashPrompt('A Dália começou pela casa da viúva.');
     }
   }
   updateWeatherHud();
@@ -5874,10 +5867,10 @@ function updateVillageLife(dt){
       const d=player.pos.distanceTo(v.pos);
       v.yaw=lerpAngle(v.yaw,Math.atan2(v.chatWith.pos.x-v.pos.x,v.chatWith.pos.z-v.pos.z),Math.min(1,dt*3));
       if(d<6&&chatTimer<=0){chatTimer=26+Math.random()*20;
-        showDialogue(v.name,['O sino tocou e ninguém saiu. Bom sinal.',
-          'A benzedeira disse pra não olhar a névoa. Eu olho. Não conta.',
-          'O que veio da lagoa ainda tá vivo. Milagre ou aviso?',
-          'Vela acesa, porta fechada. É o que temos.'][Math.floor(Math.random()*4)]);}
+        showDialogue(v.name,['O Lázaro cavou ontem sem ninguém ter morrido. Então alguém vai.',
+          'A Joana trançou nome novo na cesta. De quem, ela não diz.',
+          'O que veio da lagoa passou pela névoa e voltou com a roupa. Ninguém volta com a roupa.',
+          'O Bento não pôs sal no pão hoje. Ele nunca põe. Desde a menina.'][Math.floor(Math.random()*4)]);}
     }
   }
   chatTimer-=dt;
@@ -6465,21 +6458,21 @@ function frame(){
             rolled.label=hitRoll.label+' · '+rolled.label;
             let dmg=rolled.dmg;
             if(rolled.crit){hitStopT=Math.max(hitStopT,0.08);camShake=Math.max(camShake,0.3);
-              flashPrompt('CRÍTICO! '+rolled.label);}
+              }
             if(rolled.fumble)flashPrompt('A arma resvala. '+rolled.label);
             const facing=Math.atan2(player.pos.x-e.pos.x,player.pos.z-e.pos.z)-e.yaw;
             let fd=facing;while(fd>Math.PI)fd-=6.283;while(fd<-Math.PI)fd+=6.283;
             const backstab=Math.abs(fd)>2.35&&!e.boss;
-            if(backstab){dmg=Math.round(dmg*2.25);flashPrompt('Pelas costas!');}
+            if(backstab){dmg=Math.round(dmg*2.25);}
             if(e.postureBroken>0){dmg=Math.round(dmg*2.4);e.postureBroken=0;
-              flashPrompt('FINALIZAÇÃO!');hitStopT=0.09;camShake=Math.max(camShake,0.4);}
+              hitStopT=0.09;camShake=Math.max(camShake,0.4);}
             e.posture=(e.posture??(e.boss?420:120))-dmg*(w.poise||1)*(player.atkHeavy?1.9:1);
             if(e.posture<=0&&!(e.postureBroken>0)){e.posture=e.boss?420:120;e.postureBroken=4.5;
               e.cool=Math.max(e.cool,3.2);e.atkT=0;e.slamT=0;e.grabT=0;
               if(e.ring)e.ring.material.opacity=0;
-              flashPrompt('Postura quebrada — finalize!');bellTone(196,1.1,0.3);}
+              dicaUmaVez('postura','Postura quebrada.');bellTone(196,1.1,0.3);}
             spawnDmgNum(e,Math.max(1,dmg-enemyArmorFlat(e)),rolled.crit||backstab||player.atkHeavy,backstab,rolled.label);
-            if(riposte){riposte=false;flashPrompt('Riposte!');}
+            if(riposte){riposte=false;}
             if(e.isVillager&&(!e.named||e.p)&&e.state!=='hostile')e.state='hostile';
             damageEnemy(e,dmg,0.9*(w.poise||1));
             if(w.burn)e.hurtT=0.6;
@@ -6568,7 +6561,7 @@ function frame(){
           while(ang>Math.PI)ang-=6.283;while(ang<-Math.PI)ang+=6.283;
           if(dist<17&&Math.abs(ang)<0.55&&player.rollT<=0&&!player.dead){
             damagePlayer(46);player.bleed=Math.max(player.bleed,6);
-            flashPrompt('O sopro de Orbelkampaxis!');}
+            }
           e.breathCool=7+Math.random()*3;}}
       else if(e.state==='chase'&&started&&!playerSafe){
         e.yaw=Math.atan2(toP.x,toP.z);
@@ -6577,11 +6570,11 @@ function frame(){
           if(hpFrac<0.66)e.flew1=true;if(hpFrac<0.33)e.flew2=true;
           e.flyT=2.2;const a=Math.random()*6.28;
           e.flyTx=-152+Math.cos(a)*16;e.flyTz=-60+Math.sin(a)*16;
-          showDialogue(e.name,'Ninguém toca no meu monte!');
+          showDialogue(e.name,'Isso é do monte.');
           noiseBurst(0.7,110,0.5);camShake=0.6;}
         else if(dist>9&&dist<24&&e.breathCool<=0){
           e.breathT=1.15;bellTone(55,1.6,0.4);
-          flashPrompt('Orbelkampaxis inspira — saia da frente!');}
+          dicaUmaVez('sopro','Orbelkampaxis inspira.');}
         else if(dist>6.2)dsp=e.speed;
         else if(e.cool<=0){e.atkT=0.8;e.cool=2.0;e.hitDone=false;
           noiseBurst(0.3,200,0.4);}
@@ -6810,7 +6803,7 @@ function gainXp(n){
   player.xp+=n*(1+spMod('I')*0.06);
   while(player.xp>=xpNeed()){player.xp-=xpNeed();player.level++;player.attrPoints+=2;
     player.hp=player.maxHp;player.st=player.maxSt;
-    flashPrompt('Nível '+player.level+'! +2 pontos de atributo — tecla C.');
+    flashPrompt('Nível '+player.level+'. Dois pontos de atributo para distribuir (C).');
     bellTone(220,1.6,0.2);}
 }
 const _grantSouls=grantSouls;
@@ -7147,13 +7140,13 @@ HOSTILE_ZONES.push({id:'cemiterio',name:'O Cemitério do Bosque',
     addInteract('taverna',cx+px,cz+pz,3,'Ouvir '+nm,()=>{
       showDialogue(nm,['Na montanha, o frio mata antes do ogro. Roupa pesada ou nem vai.',
         'Cemitério do bosque? Enterramos quem tentou sair. Alguns não ficaram enterrados.',
-        'Lago sinistro ao leste. Peixe não morde. Coisa morde.',
+        'O lago a leste. O Dinis pesca lá e não entra na água.',
         'Sem luz na floresta, tu é comida. Com luz, tu é visita.'][Math.floor(Math.random()*4)]);
       gainXp(6);});
   }
   const priceMul=()=>Math.ceil(60*weatherPriceMul());
   addInteract('taverna',cx+4.6,cz-3.2,3.4,'Falar com o taverneiro',()=>{
-    showDialogue('O Taverneiro','Sopa quente, cama no canto e notícia de graça. '+
+    showDialogue('O Taverneiro','Notícia é de graça. A verdade custa uma caneca. '+
       'Quem dorme aqui acorda inteiro. Quem só bebe, acorda devendo.');gainXp(4);});
   addInteract('taverna',cx+2.8,cz-4.4,3,'Comer sopa quente',()=>{
     const cost=priceMul();
@@ -7374,7 +7367,7 @@ function tryFish(){
     fishing=null;
     if(good){
       const rare=Math.random()<(player.classe==='druida'?0.16:0.09)+Math.max(0,spMod('L'))*0.015;
-      if(rare){player.goods.peixeRaro++;flashPrompt('Peixe sinistro! Olho demais, preço alto no mercado.');}
+      if(rare){player.goods.peixeRaro++;flashPrompt('Peixe sinistro. Olho demais. Na praça pagam bem por ele.');}
       else{player.goods.peixe++;flashPrompt('Peixe do lago. Vende na praça ou come.');}
       gainXp(8);player.fatigue=Math.min(100,player.fatigue+2);
       if(Math.random()<0.14)contractDisease('pantano');
@@ -7384,9 +7377,9 @@ function tryFish(){
   fishing={biteAt:0};
   flashPrompt('Linha na água… espera a fisgada e aperta E de novo.');
   setTimeout(()=>{if(fishing){fishing.biteAt=performance.now();
-    flashPrompt('FISGOU! E agora!');noiseBurst(0.12,1500,0.16);
+    flashPrompt('Fisgou. Puxa.');noiseBurst(0.12,1500,0.16);
     setTimeout(()=>{if(fishing&&fishing.biteAt){fishing=null;
-      flashPrompt('Demorou. O peixe levou a isca e a dignidade.');}},1100);}},
+      flashPrompt('Demorou. O peixe levou a isca.');}},1100);}},
     1400+Math.random()*3200);
 }
 addInteract('vila',30,37,5,'Pescar no lago sinistro',tryFish);
@@ -7398,7 +7391,7 @@ function gather(kind,label){
   player.fatigue=Math.min(100,player.fatigue+4);
   const luck=Math.max(0,spMod('L'))*0.02;
   if(kind==='mina'){
-    if(Math.random()<0.16+luck){player.goods.gema++;flashPrompt('Gema bruta na pedra! Vale cobres de verdade.');}
+    if(Math.random()<0.16+luck){player.goods.gema++;flashPrompt('Gema bruta na pedra. Na praça vale cobre de verdade.');}
     else{player.goods.minerio++;flashPrompt('+1 minério de ferro. Pesa.');}
     const w=WEAPONS[player.weapon];
     if(durability[player.weapon]!==undefined)
@@ -7432,7 +7425,7 @@ const pescador=fixedNpc(29,35,'O Pescador',0x3a4238,{tool:'bordao'});
 const padre=fixedNpc(2.6,-24.6,'Padre Anselmo',0x2a2622,{hood:true});
 addInteract('vila',-43,30,3.4,'Falar com o coveiro',()=>{
   showDialogue('O Coveiro',player.karma<-25
-    ?'Tu cheira a problema. Cova rasa pra gente assim, ouve bem.'
+    ?'Não mede. Eu que meço.'
     :'Enterro quem tentou sair. Cobro dos vivos, que os mortos já pagaram.');
   gainXp(5);});
 addInteract('vila',29,35,3.4,'Falar com o pescador',()=>{
@@ -7654,7 +7647,7 @@ for(const h of HOUSES_ENTER){
         player.food+=1;const q8=window.__v8&&__v8.rouba?__v8.rouba():'';flashPrompt('Levou moedas, comida'+(q8?' e '+q8.toLowerCase():'')+'. A vila ainda não sabe.');},900);
     }else{
       noiseBurst(0.35,700,0.4);bellTone(110,1.4,0.25);
-      player.trust=Math.max(-10,player.trust-3);addKarma(-10,'Barulho! Vizinhos acordaram.');
+      player.trust=Math.max(-10,player.trust-3);addKarma(-10,'Barulho. Acendeu uma vela na casa do lado.');
       militiaHeat=Math.min(100,militiaHeat+45);
       showDialogue('A vila','LADRÃO! Pega o estranho! O sino! Toca o sino!');
     }
@@ -7909,12 +7902,12 @@ function cqReward(coins,karma,txt){
 }
 const CQ_DEFS={
  taverneiro:{name:'O Taverneiro',zone:'taverna',x:1002.2,z:-259.4,steps:[
-   {ask:'A lareira da taverna come lenha que nem o dragão come sino. Traz 3 lenhas e eu pago — ou ajuda de graça e a vila fica sabendo.',
+   {ask:'A lareira da taverna come lenha, e o Seu Tomé dorme no quarto dos fundos sem esquentar. Traz 3 lenhas e eu pago. Ou ajuda de graça, e a vila fica sabendo.',
     need:()=>player.goods.lenha>=3,take:()=>player.goods.lenha-=3,
     obj:'Leve 3 lenhas ao taverneiro.',
     choices:[['Cobrar 90 cobres',()=>cqReward(90,0,'Lenha empilhada, lareira viva. O taverneiro paga sem sorrir.')],
              ['Ajudar de graça',()=>{player.food+=2;cqReward(0,6,'Sopa de graça por uma semana, e seu nome dito com respeito. +2 comida.');}]]},
-   {ask:'Lobo rondou a porta ontem. Matou o cão do lenhador. Mata 2 lobos nos campos e a taverna dorme.',
+   {ask:'Lobos rondaram o curral do Jeremias ontem. Mata 2 nos campos. O de orelha cortada, não: esse é do menino.',
     need:()=>kills5.lobo>=2,take:()=>{},obj:'Mate 2 lobos ('+0+'/2).',
     choices:[['Cobrar 160 cobres',()=>cqReward(160,0,'Pele de lobo na parede da taverna. O povo brinda ao seu nome.')],
              ['Pedir a cama de graça',()=>{player.rested=300;cqReward(40,4,'Cama do canto é sua quando quiser. E o povo lembra quem matou o lobo.');}]]}]},
@@ -7924,7 +7917,7 @@ const CQ_DEFS={
     obj:'Leve 2 ervas medicinais ao padre.',
     choices:[['Entregar sem cobrar',()=>cqReward(0,7,'O padre reza seu nome baixinho. A névoa ouve. Ela sempre ouve.')],
              ['Cobrar 70 cobres',()=>cqReward(70,-2,'Ele paga com a caixinha da igreja. Sem olhar nos seus olhos.')]]},
-   {ask:'Funeral sem cogumelo na sopa é funeral duas vezes. Traz 3 cogumelos pra família do moleiro.',
+   {ask:'Funeral sem cogumelo na sopa é funeral duas vezes. Traz 3 cogumelos para a família de quem a febre levou.',
     need:()=>player.goods.cogumelo>=3,take:()=>player.goods.cogumelo-=3,
     obj:'Leve 3 cogumelos ao padre.',
     choices:[['Ficar pro funeral',()=>cqReward(30,8,'Você ficou até a última pá de terra. A viúva apertou sua mão.')],
@@ -7940,7 +7933,7 @@ const CQ_DEFS={
     choices:[['Ajudar a queimar',()=>cqReward(40,6,'Fumaça subiu reta, sem vento. Bom sinal, diz ele. Quase nunca acontece.')],
              ['Só entregar',()=>cqReward(75,0,'Lenha entregue. Ele não pergunta de onde veio. Você não conta.')]]}]},
  pescador:{name:'O Pescador',zone:'vila',x:30.4,z:33.6,steps:[
-   {ask:'Minhas mãos tremem e a linha escapa. Pesca 3 peixes pra mim que eu pago melhor que a praça.',
+   {ask:'Minhas mãos tremem desde aquela fisgada. A linha escapa. Pesca 3 peixes pra mim que eu pago melhor que a praça.',
     need:()=>player.goods.peixe>=3,take:()=>player.goods.peixe-=3,
     obj:'Pesque 3 peixes e leve ao pescador.',
     choices:[['Vender por 110 cobres',()=>cqReward(110,0,'Ele pesa cada um com a mão e paga sem discutir.')],
@@ -7977,7 +7970,7 @@ const CQ_DEFS={
     obj:'Leve 3 minérios a Borin.',
     choices:[['Cobrar 150 cobres',()=>cqReward(150,0,'Minério bom. Ele bate o martelo duas vezes: aprovado.')],
              ['Reparo completo grátis',()=>{repairAll(0);cqReward(0,4,'Aço de volta ao fio, sem cobrar alma. Anão lembra de quem ajuda.');}]]},
-   {ask:'Gema bruta. Uma. Minha sobrinha casa na estação que vem e eu não vou de mão vazia.',
+   {ask:'Gema bruta. Uma. Vou cravar no cabo do martelo que o Dwalin ganha no dia em que bater certo.',
     need:()=>player.goods.gema>=1,take:()=>player.goods.gema-=1,
     obj:'Leve 1 gema bruta a Borin.',
     choices:[['Vender por 260 cobres',()=>cqReward(260,0,'Ele segura a gema contra a luz da forja. Sorri. Anão sorrindo é evento.')],
@@ -8107,7 +8100,7 @@ tryAttack=function(heavy,charge){
   const id=player.weapon;
   if(id==='adaga'||id==='facao'){ // lâmina curta: combo fecha com estocada
     if(player.combo===3){player.atkMul*=1.45;player.atkDur*=0.82;
-      flashPrompt('Estocada final!');}}
+      }}
   else if(id==='lanca'||id==='alabarda'||id==='forcado'){ // haste: alcance e perfuração
     player.atkMul*=player.combo===2?1.3:1.08;}
   else if(id==='machado'||id==='maca'||id==='martelo'||id==='mangual'){ // peso: quebra postura
@@ -8260,7 +8253,7 @@ function ergueCamp(x,z){
     player.pain=Math.max(0,player.pain-35);
     setDayHour(dayCycle.isNight?6.6:dayCycle.hour+3);
     if(!safe&&Math.random()<0.4){
-      flashPrompt('Você acorda com o fogo baixo — e olhos na névoa. Emboscada!');
+      flashPrompt('O fogo baixou. Tem olhos na borda da luz.');
       spawnAnimal(Math.random()<0.6?'lobo':'javali',x+9,z+7);
       const e=enemies[enemies.length-1];e.state='chase';e.alert=2;
     }else flashPrompt('Dormiu sob a lona, fogo aceso. A névoa respeitou, desta vez.');
@@ -8281,26 +8274,26 @@ const worldEvent={timer:75,last:null,funeralUntil:0,caravanUntil:0};
 function fireWorldEvent(forced){
   const pool=['sino','neblina','caravana','funeral','lobo','corvos'];
   const ev=forced||pool[Math.floor(Math.random()*pool.length)];
-  worldEvent.last=ev;worldEvent.timer=110+Math.random()*110;
+  worldEvent.last=ev;worldEvent.timer=600+Math.random()*240;
   if(ev==='sino'){bellTone(73,3.4,0.4);
-    showDialogue('A vila','O sino tocou. Sozinho. Todo mundo parou. Ninguém contou as badaladas em voz alta.');
+    showDialogue('A vila','O sino tocou sozinho. A Nina contou as badaladas e não quis dizer quantas.');
     player.trust=Math.max(-10,player.trust-0);}
   else if(ev==='neblina'){const w=WEATHERS.find(w2=>w2.kind==='nevoa');if(w)setWeather(w);
-    flashPrompt('Neblina espessa desce sobre o vale. Luz vira lei.');}
+    flashPrompt('O Pipo voltou sem o recado. Disse que a névoa fechou a estrada antes da curva.');}
   else if(ev==='caravana'){worldEvent.caravanUntil=gameDay+1;
     for(const id in GOODS)market.stock[id]=Math.min(14,market.stock[id]+4);
     driftMarket(0.9);
-    showDialogue('A praça','Caravana de fora chegou pela estrada velha! Estoque cheio e preço caindo na praça — só até amanhã.');
+    showDialogue('A praça','A caravana deixou carga na banca da Marta antes de seguir. O preço cai até amanhã.');
     bellTone(147,2,0.22);}
   else if(ev==='funeral'){worldEvent.funeralUntil=performance.now()+180000;
-    showDialogue('A vila','Funeral no cemitério do bosque. Quem aparece, a vila lembra. Quem não aparece, também.');
+    showDialogue('A vila','O Lázaro bateu a pá no portão do cemitério. Tem enterro no bosque hoje.');
     bellTone(98,3,0.3);}
   else if(ev==='lobo'){const a=Math.random()*6.28;
     const e=spawnAnimal('lobo',Math.sin(a)*44,Math.cos(a)*44);
     e.state='chase';e.alert=2;
-    flashPrompt('Lobo faminto entrou na vila! O povo corre pras portas.');
+    flashPrompt('Um lobo passou pela cerca do Zeca e entrou na vila. O povo corre para as portas.');
     noiseBurst(0.4,300,0.3);}
-  else{flashPrompt('Corvos sobem do bosque de uma vez. Depois, nada. Pior que barulho.');
+  else{flashPrompt('Os corvos pousaram em fila no telhado do coveiro.');
     noiseBurst(0.5,1800,0.16);}
   return ev;
 }
@@ -8309,7 +8302,7 @@ addInteract('vila',-56,30,5,'Participar do funeral',()=>{
     return flashPrompt('Só lápides e vento. O funeral já foi.');
   worldEvent.funeralUntil=0;addKarma(5,'Você ficou até a última pá de terra.');
   player.trust=Math.min(10,player.trust+1);gainXp(20);
-  showDialogue('O Coveiro','Tu vieste. Poucos vêm. A vila anota isso num lugar que não é papel.');
+  showDialogue('O Coveiro','Você veio. Pouca gente vem. Eu anoto. No papel mesmo.');
 },{cond:()=>performance.now()<worldEvent.funeralUntil});
 
 /* ---- chefe em fases: reforço e fúria ---- */
@@ -8319,16 +8312,16 @@ function bossPhaseTick(){
     const frac=e.hp/e.maxHp,phase=frac<0.33?3:frac<0.66?2:1;
     if(phase>(e.phase5||1)){e.phase5=phase;
       if(phase===2){e.speed*=1.08;
-        flashPrompt(e.name+' respira fundo. O ritmo muda.');}
+        }
       if(phase===3){e.dmg=Math.round(e.dmg*1.15);e.speed*=1.1;
-        flashPrompt(e.name+' entra em fúria — fase final!');
+        
         bellTone(65,2.4,0.34);
         if(e.zone==='vila'&&e.kind!=='dragao'&&!e.summoned5){e.summoned5=true;
           for(let i=0;i<2;i++){const m=makeEnemy(e.zone,
             e.pos.x+(i?5:-5),e.pos.z+4,{kind:'condenado',hp:90,dmg:15,speed:3,
             aggro:20,souls:200,name:'Servo do chefe',zoneId:e.zoneId});
             m.state='chase';m.alert=2;}
-          showDialogue(e.name,'Não caio sozinho. Nunca caí.');}}
+          }}
     }
   }
 }
@@ -11209,7 +11202,7 @@ camera.far=1900;camera.updateProjectionMatrix();
   const qSel=document.getElementById('cfgQuality');
   if(qSel&&![...qSel.options].some(o=>o.value==='m1')){
     const o=document.createElement('option');o.value='m1';
-    o.textContent='M1 OPTIMIZED MASTER';qSel.appendChild(o);}
+    o.textContent='Otimizado para M1';qSel.appendChild(o);}
   if(!localStorage.getItem('barathrum-m1-preset')){
     settings.quality='m1';persistSettings();
     localStorage.setItem('barathrum-m1-preset','1');}

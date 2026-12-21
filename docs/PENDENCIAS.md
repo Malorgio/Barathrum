@@ -166,3 +166,15 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Fôlego debaixo d'água como regra: ar cai, som avisa, corpo cobra. Testado no Mac em 21/12: o aviso toca a partir de uns 20 s, aos 28 s o ar acaba, a estamina zera e a vida cai; ao subir, para de cair. Só vale na Lagoa da Revelação: `V8.lagoaY`, que o 89h lê para o caso de quem nada, não existe
 - [x] Constelações nomeadas com história e rumo como dado e regra (desenhar o céu continua pendente em CEUS.md)
 - [x] Desempenho sem mudar o visual: a lógica de morador longe roda em 1 de cada 3 quadros. Medido no Mac em 21/12: longe da vila, 107 de 161 quadros poupados; perto, nenhum
+
+## Roteiro e texto do jogo (21/12/2026)
+
+- [x] Roteiro completo em `docs/ROTEIRO.md`: mundo, main quest, 25 side quests, 22 eventos globais, ficha e falas de cada morador, diálogos das quests
+- [x] Inventário dos 5.243 textos do jogo com destino de cada um em `docs/ROTEIRO-INVENTARIO.md`
+- [x] Falas para gerar áudio em `docs/voz/falas.jsonl` (102 falas com id, personagem e notas de voz; sobrevoos de Orbelkampaxis com a voz do ancião de Carmesim como referência)
+- [x] Texto trocado no código: falas do elenco, avisos globais (no máximo um evento por dia na vila, sempre com nome), combate sem gritos, falas antigas que contradiziam a main quest, condenados renomeados (sem teste no Mac)
+- [x] Cronologia em aberto por escolha: 46 anos pelas tábuas, cem pela história, sem explicação
+- [ ] Mecânicas novas dos eventos globais e das side quests (gelo, cesta, sobrevoos do dragão): estão no roteiro, ainda não no código
+- [ ] Gerar os áudios a partir de `docs/voz/falas.jsonl`
+- [ ] Cidades construídas depois do roteiro (Ferrugal, Sete Selos, Derradeira, Ukhumar): conferir se os moradores delas batem com as fichas do roteiro
+
