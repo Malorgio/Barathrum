@@ -54137,9 +54137,16 @@ function finalizeYards(){
     m4.compose(v.set(x,y,z),q,sc.set(k,k,k));crops.setMatrixAt(i,m4);});
   scene.add(crops);
 }
+/* o chão mais baixo e o mais alto sob uma peça w×d girada ry: centro e quatro cantos */
+function chaoMin(w,d,x,z,ry=0){const c=Math.cos(ry),s=Math.sin(ry);let m=groundH(x,z);
+  for(const[a,b]of[[-w/2,-d/2],[w/2,-d/2],[-w/2,d/2],[w/2,d/2]])m=Math.min(m,groundH(x+a*c+b*s,z-a*s+b*c));return m;}
 function box(w,h,d,x,z,ry=0,mat=stone,y=null){
-  const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),mat);
-  m.position.set(x,(y??groundH(x,z))+h/2-0.3,z);m.rotation.y=ry;
+  /* peça pousada no chão (sem altura dada, ou dada rente ao chão): a base desce até o canto mais baixo
+     e o topo fica onde estava; nada fica com uma ponta no ar na encosta */
+  let lo=(y??groundH(x,z))-0.3;const top=lo+h;
+  if(y===null||Math.abs(y-groundH(x,z))<0.6)lo=Math.min(lo,chaoMin(w,d,x,z,ry)-0.15);
+  const m=new T3.Mesh(new T3.BoxGeometry(w,top-lo,d),mat);
+  m.position.set(x,(top+lo)/2,z);m.rotation.y=ry;
   m.castShadow=m.receiveShadow=true;scene.add(m);return m;
 }
 function column(x,z,h,broken){
@@ -55186,7 +55193,7 @@ function secondaryBonfire(x,z,name){
   seg3(74,52,96,84);seg3(96,84,104,118);
   /* CASTELO EM RUÍNAS (nordeste distante) */
   const CX=135,CZ=-100,cy=groundH(CX,CZ);
-  const wall=(x,z,w,d,h=9)=>{box(w,h,d,x,z,0,stone,cy);obstacles.push({x,z,r:Math.max(w,d)*0.55});};
+  const ALT=9,wall=(x,z,w,d,h=ALT)=>{box(w,h,d,x,z,0,stone,cy);obstacles.push({x,z,r:Math.max(w,d)*0.55});};
   wall(CX-17,CZ,2.2,36);wall(CX+17,CZ,2.2,36);
   wall(CX-10,CZ-18,16,2.2);wall(CX+10,CZ-18,16,2.2);
   wall(CX-11,CZ+18,14,2.2);wall(CX+11,CZ+18,14,2.2);   // portão ao sul
@@ -55197,8 +55204,8 @@ function secondaryBonfire(x,z,name){
     const roof=new T3.Mesh(new T3.ConeGeometry(4.4,5.5,11),woodD);
     roof.position.set(CX+tx,cy+19.7,CZ+tz);roof.castShadow=true;scene.add(roof);}
   for(let i=0;i<12;i++){ // ameias quebradas
-    box(1.4,1.1,0.8,CX-16+i*2.9,CZ-18,Math.random()*0.3,stoneD,cy+9.4);
-    if(i%3)box(1.4,1.1,0.8,CX-16+i*2.9,CZ+18,0,stoneD,cy+9.4);}
+    box(1.4,1.1,0.8,CX-16+i*2.9,CZ-18,Math.random()*0.3,stoneD,cy+ALT-0.05); // a ameia senta 5 cm no topo do muro (box enterra 0,3)
+    if(i%3)box(1.4,1.1,0.8,CX-16+i*2.9,CZ+18,0,stoneD,cy+ALT-0.05);}
   // salão do castelo
   box(18,8,12,CX,CZ-9,0,stone,cy);obstacles.push({x:CX,z:CZ-9,r:9});
   const hallRoof=new T3.Mesh(new T3.ConeGeometry(11,5,4),woodD);
@@ -55995,7 +56002,7 @@ const POND={x:34,z:40,r:13};
   for(let i=0;i<900;i++){const south=i<560;
     const x=south?-46+Math.random()*52:40+Math.random()*34;
     const z=south?44+Math.random()*30:16+Math.random()*26;
-    m4.makeRotationY(Math.random()*6.3);m4.setPosition(x,groundH(x,z)+0.5,z);
+    m4.makeRotationY(Math.random()*6.3);m4.setPosition(x,chaoMin(0.32,0.32,x,z)+0.47,z); // pé no lado baixo da encosta
     crops2.setMatrixAt(i,m4);}
   crops2.castShadow=true;scene.add(crops2);
   fenceVao(-48,42,8,42,26,48.6);fenceVao(8,42,8,76,16);
@@ -62704,26 +62711,27 @@ for(const ru of RUINS){
   const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{
     const m=new T3.Mesh(geo,mat);m.position.set(x,y,z);
     m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
+  /* muro ou bloco no chão: o topo fica em ref+h (ref = chão do ponto, ou o da ruína) e a base desce até o canto mais baixo */
+  const poe=(w,h,d,mat,px,pz,ry=0,ref=groundH(px,pz))=>{const t=ref+h,lo=Math.min(ref,chaoMin(w,d,px,pz,ry)-0.12);return add(boxG(w,t-lo,d),mat,px,(t+lo)/2,pz,0,ry);};
   if(ru.id==='torreCaida'){
     add(cylG(3.4,4,9,10),stoneMat,ru.x,gy+4.5,ru.z,0,0,0.06);
     add(cylG(2.6,3.2,7,9),darkMat,ru.x+6.5,gy+1.6,ru.z+3,Math.PI/2.25,0,0.5);
-    for(let i=0;i<7;i++)add(boxG(1+rndSafe(i),0.8,1),stoneMat,
-      ru.x-4+i*1.4,gy+0.4,ru.z+5+Math.sin(i*2)*1.6,0,i);
+    for(let i=0;i<7;i++)poe(1+rndSafe(i),0.8,1,stoneMat,ru.x-4+i*1.4,ru.z+5+Math.sin(i*2)*1.6,i,gy);
   }else if(ru.id==='aqueduto'){
     for(let i=0;i<5;i++){const x=ru.x-16+i*8;
       if(i===2)continue;
-      add(boxG(1.6,9,1.6),stoneMat,x,groundH(x,ru.z)+4.5,ru.z);
+      poe(1.6,9,1.6,stoneMat,x,ru.z);
       if(i<4&&i!==1)add(boxG(8.4,1.1,1.8),stoneMat,x+4,groundH(x,ru.z)+9.4,ru.z);}
     add(boxG(7,1,1.7),darkMat,ru.x,gy+0.6,ru.z+2,0.2,0.4);
   }else if(ru.id==='mosteiro'){
     for(const [dx,dz,w,h,ry] of [[-6,0,12,5,0],[6,0,12,3.4,0],[0,-6,12,4.4,Math.PI/2],[0,6,8,2.6,Math.PI/2]])
-      add(boxG(w,h,0.8),stoneMat,ru.x+dx,gy+h/2,ru.z+dz,0,ry);
+      poe(w,h,0.8,stoneMat,ru.x+dx,ru.z+dz,ry,gy);
     add(cylG(0.5,0.7,7,7),darkMat,ru.x-6,gy+3.5,ru.z-6);
     add(boxG(0.14,1.8,0.14),darkMat,ru.x-6,gy+7.8,ru.z-6);
   }else if(ru.id==='aldeiaQueimada'){
     for(let i=0;i<4;i++){const x=ru.x-7+(i%2)*13,z=ru.z-6+Math.floor(i/2)*12;
-      add(boxG(6,2.2,0.5),darkMat,x,groundH(x,z)+1.1,z);
-      add(boxG(0.5,1.7,5),darkMat,x-3,groundH(x,z)+0.85,z+2.5);
+      poe(6,2.2,0.5,darkMat,x,z);
+      poe(0.5,1.7,5,darkMat,x-3,z+2.5); // cada muro no chão do próprio ponto
       add(cylG(0.09,0.13,3.4,6),darkMat,x+1.6,groundH(x,z)+1.7,z+1,0,0,0.24);}
   }else if(ru.id==='circuloMenor'){
     for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
@@ -65530,6 +65538,13 @@ class V8Geo{
   const SEG=288,CH=8,S1=SEG+1,H=new Float32Array(S1*S1),step=WORLD/SEG;
   for(let j=0;j<S1;j++)for(let i=0;i<S1;i++){const x=i*step-HALF,z=j*step-HALF;H[j*S1+i]=groundH(x,z)-(z>158?.16*V8.ss(5.2,3.6,V8.sul.d(x,z))*V8.ss(158,164,z):0);}
   const hAt=(i,j)=>H[V8.clamp(j,0,SEG)*S1+V8.clamp(i,0,SEG)];
+  /* o chão que se vê: o mesmo triângulo da malha abaixo (quadrado (i,j)-(i+1,j+1), diagonal do canto 00 ao 11).
+     Dali em diante groundH responde por ele dentro da grade: pé, item, casa e pedra pisam o desenho,
+     não a função lisa que a grade de 1,49 m não acompanha (até ±50 cm na montanha) */
+  V8.chaoVisto=(x,z)=>{const u=(x+HALF)/step,v=(z+HALF)/step,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=SEG||j>=SEG)return null;
+    const fx=u-i,fz=v-j,k=j*S1+i,h00=H[k],h10=H[k+1],h01=H[k+S1],h11=H[k+S1+1];
+    return fz>=fx?h00+fz*(h01-h00)+fx*(h11-h01):h00+fx*(h10-h00)+fz*(h11-h10);};
+  {const _gl=groundH;groundH=function(x,z){const h=V8.chaoVisto(x,z);return h===null?_gl(x,z):h;};V8.groundLiso=_gl;}
   const tMat=new T3.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});
   const tU={sp:{value:splat},mD:{value:TX.mudD},mN:{value:TX.mudN},gD:{value:TX.gD},cD:{value:TX.cobD},cN:{value:TX.cobN},
     rD:{value:TX.rockD},rN:{value:TX.rockN},nz:{value:V8.noiseTex},uWet:{value:0}};
@@ -69923,7 +69938,7 @@ const V8dom=[];
     const sm=smokeSpots.find(s=>hyp(s.x-CX,s.z-CZ)<(of==='taverna'?4:2.6)&&!s.forge);if(/celeiro|morta|caravana|guarita/.test(of)){if(sm){sm.x=sm.z=sm.y=-900;}if(of==='morta')a(pedM).push([cx(.8,1.1,.8,2,3,2),M4(W/2-.65,CUM-.2,.5,.04,0,.05),1]);}
     else{const x=(ix%2?1:-1)*(WT/2-.62),top=CUM+.95,F=.40;for(const[A,B,n]of FACES(F*2,F*2))pano(pedM,A.clone().add(V(x,0,.28)),B.clone().add(V(x,0,.28)),H2-.2,top,n,PD,.5,0);for(const[y,q,h]of[[top,.50,.12],[top+.12,.42,.10]])a(pedM).push([cx(q*2,h,q*2,2,1,2),M4(x,y,.28,0,r_(-.04,.04)),1.2]);a(ferF).push([new T3.BoxGeometry(.5,.02,.5),M4(x,top+.175,.28),.05]);if(sm){const[a1,b1]=mundo(x,.28);sm.x=a1;sm.z=b1;sm.y=FL+top+.35;}}
     /* ================= O QUE O OFÍCIO LARGA DO LADO DE FORA ================= */
-    const obj=(id,x,z,y=null,s=1,ry=R()*6)=>{const[q,w]=mundo(x,z),Y=y===null?h_(q,w):FL+y;for(const m of V8.objeto(id).children)em(q,w,m.material).push([m.geometry,M4(q,Y,w,0,ry,0,s,s,s),1]);};
+    const obj=(id,x,z,y=null,s=1,ry=R()*6)=>{const[q,w]=mundo(x,z),Y=y===null?Math.min(h_(q,w),...[[.35,0],[-.35,0],[0,.35],[0,-.35]].map(([a,b])=>h_(q+a,w+b)))-.02:FL+y;/* no chão: o lado baixo da encosta */for(const m of V8.objeto(id).children)em(q,w,m.material).push([m.geometry,M4(q,Y,w,0,ry,0,s,s,s),1]);};
     const LD=W/2+.55,tora=(x,y,z,l,r,ry=0)=>a(madF).push([new T3.CylinderGeometry(r,r*.95,l,8),M4(x,y,z,Math.PI/2,0,ry),r_(.5,.85)]);
     const lenha=(x,z0,n,k)=>{const b=chao(x,z0);for(let j=0;j<k;j++)for(let i=0;i<n-j;i++)a(madF).push([peca(.62,.16,.15,{n:1,q:1,e:.02}),eixo(V(x-.3,b+.09+j*.155,z0+i*.17+j*.085),V(x+.3,b+.09+j*.155,z0+i*.17+j*.085),V(0,1,0)),r_(.5,.95)]);};
     const varal=(x,z,n)=>{const b=chao(x,z);for(const s of[-1,1])pau(V(x+s*n*.55,b-.2,z),V(x+s*n*.55+s*.06,b+2.0,z),.09,.09,.8);a(ferF).push([new T3.CylinderGeometry(.008,.008,n*1.1,4),M4(x,b+1.93,z,0,0,Math.PI/2),.8]);for(let i=0;i<n;i++){const g=new T3.PlaneGeometry(.78,.95,5,5),p=g.attributes.position,k=[],c=[[.62,.57,.48],[.40,.25,.20],[.46,.48,.42],[.55,.46,.30]][(i+ix)%4];for(let q=0;q<p.count;q++){const u=p.getX(q),v=p.getY(q);p.setZ(q,Math.sin(u*7+i)*.05*(.6-v)+(V8.noise(u*4+i,v*3)-.5)*.08);const m=.8+V8.noise(u*5,v*5+i)*.4;k.push(c[0]*m,c[1]*m,c[2]*m);}g.setAttribute('color',new T3.Float32BufferAttribute(k,3));g.computeVertexNormals();a(panM).push([g,M4(x+(i-(n-1)/2)*.98,b+1.45,z),1]);}};

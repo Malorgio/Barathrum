@@ -99,6 +99,13 @@ class V8Geo{
   const SEG=288,CH=8,S1=SEG+1,H=new Float32Array(S1*S1),step=WORLD/SEG;
   for(let j=0;j<S1;j++)for(let i=0;i<S1;i++){const x=i*step-HALF,z=j*step-HALF;H[j*S1+i]=groundH(x,z)-(z>158?.16*V8.ss(5.2,3.6,V8.sul.d(x,z))*V8.ss(158,164,z):0);}
   const hAt=(i,j)=>H[V8.clamp(j,0,SEG)*S1+V8.clamp(i,0,SEG)];
+  /* o chão que se vê: o mesmo triângulo da malha abaixo (quadrado (i,j)-(i+1,j+1), diagonal do canto 00 ao 11).
+     Dali em diante groundH responde por ele dentro da grade: pé, item, casa e pedra pisam o desenho,
+     não a função lisa que a grade de 1,49 m não acompanha (até ±50 cm na montanha) */
+  V8.chaoVisto=(x,z)=>{const u=(x+HALF)/step,v=(z+HALF)/step,i=Math.floor(u),j=Math.floor(v);if(i<0||j<0||i>=SEG||j>=SEG)return null;
+    const fx=u-i,fz=v-j,k=j*S1+i,h00=H[k],h10=H[k+1],h01=H[k+S1],h11=H[k+S1+1];
+    return fz>=fx?h00+fz*(h01-h00)+fx*(h11-h01):h00+fx*(h10-h00)+fz*(h11-h10);};
+  {const _gl=groundH;groundH=function(x,z){const h=V8.chaoVisto(x,z);return h===null?_gl(x,z):h;};V8.groundLiso=_gl;}
   const tMat=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});
   const tU={sp:{value:splat},mD:{value:TX.mudD},mN:{value:TX.mudN},gD:{value:TX.gD},cD:{value:TX.cobD},cN:{value:TX.cobN},
     rD:{value:TX.rockD},rN:{value:TX.rockN},nz:{value:V8.noiseTex},uWet:{value:0}};

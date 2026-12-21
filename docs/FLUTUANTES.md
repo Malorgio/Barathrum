@@ -13,7 +13,7 @@ A área da igreja da vila, (−15..15, −80..−25), ficou de fora: ela está s
 | 1 | Varredura do mundo inteiro, fichas, fotos de antes | **100%** |
 | 2 | Correções na vila e no mercado: F1, F2, F3 e F8 (item de coleta), com a prova de antes e depois | **100%** |
 | 3 | Correções no lago, na estrada, em Salmoura e na capela: F5, F7, F10 e F12 | **100%** |
-| 4 | Correções nas ruínas, no castelo e na montanha, e no chão desenhado: F4, F6, F9 e F11 | 0% |
+| 4 | Correções nas ruínas, no castelo e na montanha, e no chão desenhado: F4, F6, F9 e F11 | **100%** |
 | 5 | Corpos e bichos (F13), nova varredura do mundo inteiro com o mesmo medidor, prova final | 0% |
 
 Cada fase só começa depois da aprovação do Felipe com prévia.
@@ -108,7 +108,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** os mourões estão em `game-source.html:1192`, com y local 0,95 e altura 1,05, ou seja, a base 42 cm acima do centro. Os canteiros estão em `game-source.html:1256`, com y local 0,62. As couves estão em `game-source.html:1258`: elas usam `groundH(wx,wz)+0.95`, que é altura absoluta, enquanto o canteiro é relativo ao centro. Por isso a couve só cai sobre o canteiro em terreno plano.
 - **Correção:** `noChao` da F1 para mourões e canteiros. As couves passam a ler o topo do canteiro de que são filhas, não o chão mais 0,95.
 
-### F4 · Ameias do castelo 40 cm acima do muro: **B**
+### F4 · Ameias do castelo 40 cm acima do muro: **B**, corrigida na fase 4
 
 - **Lugar:** muralhas norte e sul do castelo em ruínas, (127..142; −118) e (130..142; −82).
 - **Objeto:** 20 ameias de 1,4 × 1,1 × 0,8 m.
@@ -127,7 +127,7 @@ Severidade, onde o primeiro plano pesa mais:
   - postes que descem até `groundH` do fundo e terminam rente à longarina;
   - tábuas pousadas na longarina, com a altura tirada do topo dela.
 
-### F6 · Muros de ruína em encosta com uma ponta no ar: **B**
+### F6 · Muros de ruína em encosta com uma ponta no ar: **B**, corrigida na fase 4
 
 - **Lugar:**
   - aldeia queimada, (28; 92,5), (41; 92,5) e (44; 90);
@@ -170,7 +170,7 @@ Severidade, onde o primeiro plano pesa mais:
 
   Os pontos fixos e os drops passam a usar a mesma conta.
 
-### F9 · Chão desenhado × chão lógico: **B** (C na vila)
+### F9 · Chão desenhado × chão lógico: **B** (C na vila), corrigida na fase 4
 
 - **Lugar:** o mundo inteiro. A diferença é de ±5 a 11 cm na vila (média de 1 cm), **+53 / −44 cm na montanha nevada** e ±14 cm no castelo.
 - **Objeto:** tudo que é posto com `groundH` sem malha própria embaixo, como rocha, arbusto, item ou pé.
@@ -191,7 +191,7 @@ Severidade, onde o primeiro plano pesa mais:
 - **Causa:** `src/v8/88b-casas.js:6`, `h_=(x,z)=>YF??groundH`, com `YF=c0.y=−4,66`, que é o nível da estrutura e não o topo da tábua. O assoalho de `88e-salmoura-dentro.js` fica 9,5 cm acima.
 - **Correção:** `YF` passa a ser o topo da tábua (`S.piso(x,z)`, ou `c.y + espessura`), num lugar só, e os dois arquivos leem dele. A casa nova da vila com terra acima do piso, já resolvida em outra branch, é o mesmo tipo de erro, um piso com duas alturas. Vale conferir as duas juntas.
 
-### F11 · Arbustos, barris e pedras grandes com um canto no ar: **C**
+### F11 · Arbustos, barris e pedras grandes com um canto no ar: **C**, corrigida na fase 4
 
 - **Lugar:** casas abandonadas, margem do lago, ruína sudeste e vila sudeste (barril deitado em (35; 20,4)).
 - **Objeto:** arbustos instanciados (`crops2`), barris de `88b` e rochas.
@@ -269,6 +269,37 @@ Fotos com os mesmos ângulos: `previas/70-flutuantes-vila-depois.jpg` (dia, noit
 Fotos: `previas/70-flutuantes-fase3-antes.jpg` e `previas/70-flutuantes-fase3-depois.jpg`, com os ângulos de `ferramentas/flutuantes/angulos-fase3.json` (cais de dia e de noite, barco de lado, de cima e na névoa, lenha das duas casas). O quadro "cais, de lado" caiu em cima do cais e não serve de prova; o "cais do lago" mostra a viga.
 
 Custo: só montagem. O paneiro acrescenta cerca de 14 tábuas por barco, fundidas no mesmo lote dos cascos; as estacas mais longas não mudam a quantidade de triângulos.
+
+## Fase 4: o que mudou e a prova
+
+Feita sobre a `main` que já tinha as montanhas (fases 1 a 3), para o merge não voltar atrás em nada delas.
+
+**F9 chão desenhado** (`src/v8/20-territorio.js`, logo depois da grade `H`): `V8.chaoVisto(x,z)` interpola o mesmo triângulo da malha do chão (quadrado da grade de 1,49 m, diagonal do canto 00 ao 11). Logo em seguida, `groundH` passa a responder por ele dentro da grade (±215 m); fora dela continua a função de antes (a de `15-longe.js` ao sul). A função lisa fica em `V8.groundLiso`. Com isso, tudo que é posto ou anda depois dos módulos de território (pés de gente e bicho, itens, drops, casas da V8, vila, Salmoura fica fora da grade) pisa o desenho. Medido (`pisoH` − chão desenhado, maior para cima / para baixo):
+
+| Região | Antes | Depois |
+|---|---|---|
+| Montanha nevada | +53 / −44 cm | 0 / 0 |
+| Castelo | +13 / −14 cm | 0 / 0 |
+| Ruínas oeste e sudeste | até +7 / −4 cm | 0 / −1 cm |
+| Aldeia queimada | ±5 cm | ±0,4 cm |
+| Vila sudeste | +5 / −7 cm | ±0,9 cm (o resto é o piso da rua e das casas, que `pisoH` soma) |
+
+O que o jogo antigo monta antes da V8 (árvores, rochas e casas de `game-source.html`) foi posto com a função lisa e continua com a diferença antiga, de até ~9 cm na vila. Subir a resolução da grade na montanha não foi feito: com `groundH` igual ao desenho, o que restava era o formato, não objeto no ar, e mais triângulos custariam quadros no M1.
+
+**F4 ameias** (`game-source.html`, castelo): a altura do muro virou `ALT=9`, e a ameia nasce em `cy+ALT−0,05`. Como o `box()` enterra 0,3 m, a base dela fica 5 cm dentro do topo do muro. Medido: as 10 ameias passaram de 9,10 m sobre o chão (40 cm acima do muro) para 8,65 m (5 cm dentro do muro de 8,70 m).
+
+**F6 muros em encosta:**
+- `chaoMin(w,d,x,z,ry)` lê o chão no centro e nos 4 cantos da peça girada;
+- o `box()` antigo, quando a peça é pousada (sem altura, ou com altura a menos de 60 cm do chão), desce a base até o canto mais baixo e mantém o topo: serve à ruína oeste, às ruínas afastadas, ao salão e aos muros do castelo, à capela velha;
+- nas ruínas com lore, um `poe(...)` faz o mesmo para os muros do mosteiro, os pilares do aqueduto, os blocos da torre caída e os muros da aldeia queimada, cada um no chão do próprio ponto (o segundo muro da aldeia lia o chão do primeiro).
+
+**F11 cantos no ar:** os cones dos campos (`crops2`) pousam no chão mais baixo sob eles; os objetos de `88b-casas` (barril, caixote, cesto) pousam no lado baixo de uma cruz de 35 cm. Cantos no ar nas regiões varridas: castelo 0 → 0, ruína oeste 1 → 0, ruína sudeste 10 → 2, aldeia queimada 6 → 0, vila sudeste 8 → 1.
+
+**Peças no ar (varredura):** as mesmas antes e depois, todas já triadas: as ameias (vão medido contra o chão, não contra o muro), janelas e postigos que encostam pelo lado, e a parede de cal da casa em (2; 30), que subiu de 6 para 21 cm sobre o chão porque o piso dela foi recalculado sobre o chão desenhado; ela está sobre a fundação de pedra, que desce até a terra (foto conferida).
+
+Fotos: `previas/70-flutuantes-fase4-antes.jpg` e `-depois.jpg` (`angulos-fase4.json`). Os quadros da montanha ficaram com a câmera dentro do relevo e não servem; a prova da F9 é a tabela.
+
+Custo: `chaoVisto` é mais barato que a função lisa (4 leituras e uma conta), e `chaoMin` roda só na montagem.
 
 ## Registro: já resolvidos em outras branches
 

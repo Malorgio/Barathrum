@@ -1092,9 +1092,16 @@ function finalizeYards(){
     m4.compose(v.set(x,y,z),q,sc.set(k,k,k));crops.setMatrixAt(i,m4);});
   scene.add(crops);
 }
+/* o chão mais baixo e o mais alto sob uma peça w×d girada ry: centro e quatro cantos */
+function chaoMin(w,d,x,z,ry=0){const c=Math.cos(ry),s=Math.sin(ry);let m=groundH(x,z);
+  for(const[a,b]of[[-w/2,-d/2],[w/2,-d/2],[-w/2,d/2],[w/2,d/2]])m=Math.min(m,groundH(x+a*c+b*s,z-a*s+b*c));return m;}
 function box(w,h,d,x,z,ry=0,mat=stone,y=null){
-  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-  m.position.set(x,(y??groundH(x,z))+h/2-0.3,z);m.rotation.y=ry;
+  /* peça pousada no chão (sem altura dada, ou dada rente ao chão): a base desce até o canto mais baixo
+     e o topo fica onde estava; nada fica com uma ponta no ar na encosta */
+  let lo=(y??groundH(x,z))-0.3;const top=lo+h;
+  if(y===null||Math.abs(y-groundH(x,z))<0.6)lo=Math.min(lo,chaoMin(w,d,x,z,ry)-0.15);
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,top-lo,d),mat);
+  m.position.set(x,(top+lo)/2,z);m.rotation.y=ry;
   m.castShadow=m.receiveShadow=true;scene.add(m);return m;
 }
 function column(x,z,h,broken){
@@ -2141,7 +2148,7 @@ function secondaryBonfire(x,z,name){
   seg3(74,52,96,84);seg3(96,84,104,118);
   /* CASTELO EM RUÍNAS (nordeste distante) */
   const CX=135,CZ=-100,cy=groundH(CX,CZ);
-  const wall=(x,z,w,d,h=9)=>{box(w,h,d,x,z,0,stone,cy);obstacles.push({x,z,r:Math.max(w,d)*0.55});};
+  const ALT=9,wall=(x,z,w,d,h=ALT)=>{box(w,h,d,x,z,0,stone,cy);obstacles.push({x,z,r:Math.max(w,d)*0.55});};
   wall(CX-17,CZ,2.2,36);wall(CX+17,CZ,2.2,36);
   wall(CX-10,CZ-18,16,2.2);wall(CX+10,CZ-18,16,2.2);
   wall(CX-11,CZ+18,14,2.2);wall(CX+11,CZ+18,14,2.2);   // portão ao sul
@@ -2152,8 +2159,8 @@ function secondaryBonfire(x,z,name){
     const roof=new THREE.Mesh(new THREE.ConeGeometry(4.4,5.5,11),woodD);
     roof.position.set(CX+tx,cy+19.7,CZ+tz);roof.castShadow=true;scene.add(roof);}
   for(let i=0;i<12;i++){ // ameias quebradas
-    box(1.4,1.1,0.8,CX-16+i*2.9,CZ-18,Math.random()*0.3,stoneD,cy+9.4);
-    if(i%3)box(1.4,1.1,0.8,CX-16+i*2.9,CZ+18,0,stoneD,cy+9.4);}
+    box(1.4,1.1,0.8,CX-16+i*2.9,CZ-18,Math.random()*0.3,stoneD,cy+ALT-0.05); // a ameia senta 5 cm no topo do muro (box enterra 0,3)
+    if(i%3)box(1.4,1.1,0.8,CX-16+i*2.9,CZ+18,0,stoneD,cy+ALT-0.05);}
   // salão do castelo
   box(18,8,12,CX,CZ-9,0,stone,cy);obstacles.push({x:CX,z:CZ-9,r:9});
   const hallRoof=new THREE.Mesh(new THREE.ConeGeometry(11,5,4),woodD);
@@ -2950,7 +2957,7 @@ const POND={x:34,z:40,r:13};
   for(let i=0;i<900;i++){const south=i<560;
     const x=south?-46+Math.random()*52:40+Math.random()*34;
     const z=south?44+Math.random()*30:16+Math.random()*26;
-    m4.makeRotationY(Math.random()*6.3);m4.setPosition(x,groundH(x,z)+0.5,z);
+    m4.makeRotationY(Math.random()*6.3);m4.setPosition(x,chaoMin(0.32,0.32,x,z)+0.47,z); // pé no lado baixo da encosta
     crops2.setMatrixAt(i,m4);}
   crops2.castShadow=true;scene.add(crops2);
   fenceVao(-48,42,8,42,26,48.6);fenceVao(8,42,8,76,16);
@@ -9659,26 +9666,27 @@ for(const ru of RUINS){
   const add=(geo,mat,x,y,z,rx=0,ry=0,rz=0)=>{
     const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
     m.rotation.set(rx,ry,rz);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m;};
+  /* muro ou bloco no chão: o topo fica em ref+h (ref = chão do ponto, ou o da ruína) e a base desce até o canto mais baixo */
+  const poe=(w,h,d,mat,px,pz,ry=0,ref=groundH(px,pz))=>{const t=ref+h,lo=Math.min(ref,chaoMin(w,d,px,pz,ry)-0.12);return add(boxG(w,t-lo,d),mat,px,(t+lo)/2,pz,0,ry);};
   if(ru.id==='torreCaida'){
     add(cylG(3.4,4,9,10),stoneMat,ru.x,gy+4.5,ru.z,0,0,0.06);
     add(cylG(2.6,3.2,7,9),darkMat,ru.x+6.5,gy+1.6,ru.z+3,Math.PI/2.25,0,0.5);
-    for(let i=0;i<7;i++)add(boxG(1+rndSafe(i),0.8,1),stoneMat,
-      ru.x-4+i*1.4,gy+0.4,ru.z+5+Math.sin(i*2)*1.6,0,i);
+    for(let i=0;i<7;i++)poe(1+rndSafe(i),0.8,1,stoneMat,ru.x-4+i*1.4,ru.z+5+Math.sin(i*2)*1.6,i,gy);
   }else if(ru.id==='aqueduto'){
     for(let i=0;i<5;i++){const x=ru.x-16+i*8;
       if(i===2)continue;
-      add(boxG(1.6,9,1.6),stoneMat,x,groundH(x,ru.z)+4.5,ru.z);
+      poe(1.6,9,1.6,stoneMat,x,ru.z);
       if(i<4&&i!==1)add(boxG(8.4,1.1,1.8),stoneMat,x+4,groundH(x,ru.z)+9.4,ru.z);}
     add(boxG(7,1,1.7),darkMat,ru.x,gy+0.6,ru.z+2,0.2,0.4);
   }else if(ru.id==='mosteiro'){
     for(const [dx,dz,w,h,ry] of [[-6,0,12,5,0],[6,0,12,3.4,0],[0,-6,12,4.4,Math.PI/2],[0,6,8,2.6,Math.PI/2]])
-      add(boxG(w,h,0.8),stoneMat,ru.x+dx,gy+h/2,ru.z+dz,0,ry);
+      poe(w,h,0.8,stoneMat,ru.x+dx,ru.z+dz,ry,gy);
     add(cylG(0.5,0.7,7,7),darkMat,ru.x-6,gy+3.5,ru.z-6);
     add(boxG(0.14,1.8,0.14),darkMat,ru.x-6,gy+7.8,ru.z-6);
   }else if(ru.id==='aldeiaQueimada'){
     for(let i=0;i<4;i++){const x=ru.x-7+(i%2)*13,z=ru.z-6+Math.floor(i/2)*12;
-      add(boxG(6,2.2,0.5),darkMat,x,groundH(x,z)+1.1,z);
-      add(boxG(0.5,1.7,5),darkMat,x-3,groundH(x,z)+0.85,z+2.5);
+      poe(6,2.2,0.5,darkMat,x,z);
+      poe(0.5,1.7,5,darkMat,x-3,z+2.5); // cada muro no chão do próprio ponto
       add(cylG(0.09,0.13,3.4,6),darkMat,x+1.6,groundH(x,z)+1.7,z+1,0,0,0.24);}
   }else if(ru.id==='circuloMenor'){
     for(let i=0;i<9;i++){const a=i/9*Math.PI*2;
