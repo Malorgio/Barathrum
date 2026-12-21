@@ -26,8 +26,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Escala das casas revista (planta +35%, pé-direito +25%)
 - [x] Pés no chão em Salmoura (o corpo flutuava 67 cm)
 - [x] Mais três crianças: Dico, Tilde e Ivo (da outra branch de Salmoura)
-- [ ] Chefe da capela: a mulher que todos chamam de acidente
-- [ ] Chefe da capela: a mulher que todos chamam de acidente (luta feita em `88f-acidente.js`, a primeira do acordo; falta lutar no Mac e medir o FPS)
+- [x] Chefe da capela: a mulher que todos chamam de acidente (`88f-acidente.js`). Testada no Mac em 21/12: acorda à noite, as fases 2 e 3 entram, ler um nome tira 6 tábuas e as velas apagam. Sair faz ela afundar, voltar acorda de novo, e a vitória fica no save. 40 FPS na luta
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
 ## Vila da Neblina
@@ -36,14 +35,21 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Casas novas 20% maiores na planta e no pé-direito
 - [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
 - [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
-- [ ] Interiores das casas antigas que ainda usam a tela de outra zona (moleiro, ferreiro, casa vazia, taverna, cabana)
+- [x] Casas antigas do moleiro, do ferreiro e a casa vazia abrem no próprio lugar, sem tela preta, com móveis do ofício e quem mora à mesa (21/12)
+- [x] Taverna e cabana abrem no próprio lugar, sem tela preta; não trancam no sino (21/12)
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 
-- [ ] Ferrugal: estrada, chão, cidade, gente, galeria e chefe
-- [ ] Sete Selos: estrada, chão, cidade, gente, porão dos contratos e chefe
-- [ ] Derradeira: estrada, chão, cidade, gente
-- [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
+- [x] Ferrugal: estrada, chão e cidade por fora (terraços, escada, trilho, elevador)
+- [x] Ferrugal: gente e rotina dos turnos
+- [x] Ferrugal: Casa do Turno e cantina por dentro, a galeria e o Turno Perdido
+- [x] Ferrugal: o "pé a 41 cm" no m1050 era leitura falsa: o raio pegava a malha do vale, que ali é descartada no shader; o pé fica a 2–3 cm da estrada
+- [x] Sete Selos: estrada e chão (Garganta, Passo do Selo, Vale do Pasto)
+- [x] Sete Selos: a cidade murada (portão que fecha, praça, arcadas, Casa dos Selos, torres, câmbio)
+- [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
+- [x] Sete Selos: a Casa dos Selos por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
+- [x] Derradeira: estrada pela Fenda e pela Charneca, a cidade no morro, a gente da missa, a cripta dos sineiros e o Ambrósio (receber ou deitar)
+- [x] Ukhumar: estrada pela Boca do Vento e pela Terra das Pedras em Pé, a mesa dos rostos, a gente do retrato, a quinta cabeça e o rosto sem dono (dar o rosto ou quebrar)
 
 ## Gente, rotina e noite nas cidades (fase 8)
 
@@ -55,9 +61,9 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Economia e caravana (fase 9)
 
 - [x] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades (regra em 89h; cidades que ainda não existem entram como tabela; sem teste no Mac)
-- [ ] Caravana com horário, frete, atraso e assalto (a da estrada velha, entre a vila e Salmoura, feita no código, sem teste no jogo; as outras cidades esperam existir)
+- [x] Caravana da estrada velha, entre a vila e Salmoura: horário em ciclo de três dias, frete de 37 cobres, 5 h de atraso na tempestade, 9 h de viagem, recusa sem dinheiro, assalto em 9% das viagens. Testada no Mac em 21/12. As outras cidades ainda não têm caravana
 - [x] Barco subindo os rios entre a lagoa da vila e Salmoura, com maré, horário e frete (89h; rotas para Derradeira e Sete Selos na tabela, esperando as cidades; sem teste no Mac)
-- [x] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar, com câmbio e save (89h; sem teste no Mac)
+- [x] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar, com câmbio e save (89h). Testadas no Mac em 21/12: o câmbio aparece nas três cidades e 1 presente custa 25 cobres
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)
 
@@ -119,9 +125,9 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Bíblia da flora aprovada
 - [x] Fases 3 e 4: doze espécies no chão, com lugar, estação, hora, colheita e rebrota
 - [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
-- [ ] Fase 6: preparos (feitos no código, sem teste no jogo)
+- [x] Fase 6: preparos. Testados no Mac em 21/12: sem conhecer a planta não se prepara; perto do fogo seca e faz o veneno; longe do fogo, não
 - [x] Fase 7: efeitos com toxicidade e contraindicação; isca, vela e pálida completadas como regra em 89h (sem teste no Mac)
-- [ ] Fase 8: veneno com testemunha (feito no código, sem teste no jogo)
+- [x] Fase 8: veneno com testemunha. Testado no Mac em 21/12: a lâmina rende 3 golpes de 2/s por 6 s, e o morador cortado na frente de alguém baixa a confiança em 1 e espalha a notícia
 - [ ] Fases 9 e 10: auditoria
 
 ## Paleta e filtros de cor (`COR.md`)
@@ -144,6 +150,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Testes e auditorias (fase 10)
 
 - [ ] 30 FPS sustentados na praça da vila ao meio-dia (hoje entre 28 e 31)
+- [ ] FPS medido no Mac em 21/12, janela na frente, meio-dia e qualidade m1: vila 21, Ukhumar praça 47,5, chegada 47,7, Boca do Vento 24,9, Pedras em Pé 32,3, Derradeira 25,1, Sete Selos 27. A vila ficou abaixo dos 28–31 de antes; repetir com a máquina fria
 - [ ] Sessão longa com a máquina quente
 - [x] Controle (gamepad): completo, incluindo mapa, diário, bestiário e cinto por Select + direcional (89h; sem teste no Mac)
 - [x] Toque: joystick, botões, arrastar para olhar e toque duplo para rolar (89h; sem teste no aparelho)
@@ -156,9 +163,9 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Sistemas sem gráfico novo (21/12/2026, 89h-sistemas.js)
 
-- [x] Fôlego debaixo d'água como regra: ar cai, som avisa, corpo cobra (sem HUD novo; sem teste no Mac)
+- [x] Fôlego debaixo d'água como regra: ar cai, som avisa, corpo cobra. Testado no Mac em 21/12: o aviso toca a partir de uns 20 s, aos 28 s o ar acaba, a estamina zera e a vida cai; ao subir, para de cair. Só vale na Lagoa da Revelação: `V8.lagoaY`, que o 89h lê para o caso de quem nada, não existe
 - [x] Constelações nomeadas com história e rumo como dado e regra (desenhar o céu continua pendente em CEUS.md)
-- [x] Desempenho sem mudar o visual: lógica de morador longe em 1 de cada 3 quadros; 30 FPS sustentados só o M1 do Felipe prova
+- [x] Desempenho sem mudar o visual: a lógica de morador longe roda em 1 de cada 3 quadros. Medido no Mac em 21/12: longe da vila, 107 de 161 quadros poupados; perto, nenhum
 
 ## Roteiro e texto do jogo (21/12/2026)
 
@@ -169,5 +176,5 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Cronologia em aberto por escolha: 46 anos pelas tábuas, cem pela história, sem explicação
 - [ ] Mecânicas novas dos eventos globais e das side quests (gelo, cesta, sobrevoos do dragão): estão no roteiro, ainda não no código
 - [ ] Gerar os áudios a partir de `docs/voz/falas.jsonl`
-- [ ] Cidades ainda não construídas: os moradores delas estão no roteiro, marcados como ideia nova
+- [ ] Cidades construídas depois do roteiro (Ferrugal, Sete Selos, Derradeira, Ukhumar): conferir se os moradores delas batem com as fichas do roteiro
 

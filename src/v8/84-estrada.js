@@ -50,7 +50,7 @@
       V8.solidosLonge.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   const LX0=-12,LX1=11,LZ1=26;
   function plano(){fila=[];ger=null;const q=[];
-    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;if(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL))continue;/* esta é da estrada de Ukhumar (84e) */const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
   const jan=V8.janela.value;
@@ -142,6 +142,8 @@
     if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);}}
     /* quem chega de repente (save, descanso) espera o chão existir */
     const c=p.z>Z0-4?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:p.z>Z0-120?3:1.6);tCapim();
+    /* e a cortina só abre com o chão debaixo: sem isso a malha de longe aparecia lisa por um instante */
+    {const f=document.getElementById('fade');if(falta&&f){f.style.opacity=1;av.seg=1;}else if(av.seg&&f&&!transitioning){f.style.opacity=0;av.seg=0;}}
     if(V8.fundoT&&(!av.f||t-av.f>14)){av.f=t;flashPrompt('A água gela até o osso. A nado, ninguém atravessa.');}V8.fundoT=0;};
   for(const e of entities){const x=Math.cos(e.angle)*e.baseR,z=Math.sin(e.angle)*e.baseR;if(z>120&&em(x,z)[0]<14)e.angle+=.22;}
 }

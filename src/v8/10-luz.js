@@ -24,14 +24,15 @@
   /* interiores: cor do ambiente, força, névoa, exposição — vela e fogo mandam */
   const ROOMS={
     catedral:[0x77809c,0x221c1c,0.58,0x0b0c12,0.0110,1.20],
-    cripta:  [0x5e6a80,0x1a1614,0.46,0x07080b,0.0240,1.22],
-    mina:    [0x7a6a55,0x1c1510,0.42,0x090705,0.0260,1.24],
+    cripta:  [0x8e98a8,0x2c2622,3.10,0x0b0b0c,0.0200,1.55],
+    mina:    [0x9a9488,0x3a3028,2.60,0x0c0b0a,0.0230,1.50],
     taverna: [0xb98a5a,0x3a2413,0.72,0x140c06,0.0060,1.10],
     cabana:  [0xb08a62,0x33210f,0.66,0x120b06,0.0060,1.10],
-    masmorra:[0x66708a,0x1b1716,0.44,0x07080c,0.0220,1.22],
-    prisao:  [0x66708a,0x1b1716,0.46,0x07080c,0.0180,1.22],
+    masmorra:[0x8e96a6,0x2a2422,2.60,0x0b0b0c,0.0220,1.50],
+    prisao:  [0x8e96a6,0x2a2422,2.40,0x0b0b0c,0.0180,1.45],
     casa:    [0xb08a62,0x33210f,0.66,0x120b06,0.0060,1.10],
-    padrao:  [0x7c7a80,0x201a16,0.52,0x0a0908,0.0160,1.18]};
+    padrao:  [0x8a888c,0x2a221c,2.20,0x0b0a09,0.0160,1.40]};
+  /* subterrâneo (fase 2 do ambiente): o escuro fica na distância e na névoa, não no chão sob os pés */
   /* território: pequena torção de cor e densidade, sempre com transição */
   const LANDS=[]; // substituído pela bíblia atmosférica (12-ar.js)
 

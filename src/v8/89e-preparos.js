@@ -10,7 +10,7 @@ preparos:{
   /* ---- onde se prepara ---- */
   const quiteria=()=>{const v=V8.corpoDe&&V8.corpoDe.quiteria;return v&&!v.dead&&!v.dentro&&player.zone==='vila'&&hyp(player.pos.x-v.pos.x,player.pos.z-v.pos.z)<3.2;};
   const EST={fogo:['na fogueira',()=>player.zone==='vila'&&!!(V8.pertoFogo&&V8.pertoFogo())],
-             taverna:['na cozinha da taverna',()=>player.zone==='taverna'],
+             taverna:['na cozinha da taverna',()=>naZona('taverna')],/* a taverna abre no lugar (88fb) */
              benzedeira:['na bancada da benzedeira, com ela ao lado',quiteria]};
   const onde=r=>r.est.map(e=>EST[e][0]).join(' ou ');
   const aqui=r=>r.est.some(e=>EST[e][1]());

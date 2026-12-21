@@ -57,7 +57,7 @@ class V8Geo{
   /* a estrada da lagoa até o portão sul, como linha única: distância e avanço (0 píer, 1 portão) */
   {const L=new THREE.CatmullRomCurve3([[-60,113],[-61,106],[-56,98],[-47,92],[-42,85],[-38,78],[-30,75],[-18,73.5],[-7,71],[1,67.5],[3.4,61]].map(p=>new THREE.Vector3(p[0],0,p[1]))).getSpacedPoints(130);
    V8.estrada={pts:L,em(x,z){let b=1e9,k=0;for(let i=0;i<L.length;i++){const d=(L[i].x-x)**2+(L[i].z-z)**2;if(d<b){b=d;k=i;}}return[Math.sqrt(b),k/130,L[k],L[Math.min(130,k+1)]];}};}
-  const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&(!(x>-112&&x<8&&z>44&&z<190)||(lagoaRaio(x,z)>LAGOA.r+2.5&&V8.estrada.em(x,z)[0]>m));
+  const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&!(V8.noroeste&&V8.noroeste.noNO(x,z)&&Math.hypot(x,z)>70&&V8.noroeste.d(x,z)<m+1.4)&&!(V8.nordeste&&V8.nordeste.noNE(x,z)&&Math.hypot(x,z)>70&&V8.nordeste.d(x,z)<m+1.4)&&!(V8.oeste&&V8.oeste.noW(x,z)&&Math.hypot(x,z)>70&&V8.oeste.d(x,z)<m+1.4)&&!(V8.sudeste&&V8.sudeste.noU(x,z)&&Math.hypot(x,z)>70&&V8.sudeste.d(x,z)<m+1.4)&&(!(x>-112&&x<8&&z>44&&z<190)||(lagoaRaio(x,z)>LAGOA.r+2.5&&V8.estrada.em(x,z)[0]>m));
   const stroke=(g,r,mul,al)=>{const {w,pts}=curve(r);g.globalAlpha=al;
     for(let i=1;i<pts.length;i++){const wob=0.72+V8.fbm(pts[i].x*0.21,pts[i].z*0.21,3)*0.62;
       g.lineWidth=w*mul*wob*K;g.beginPath();g.moveTo(X(pts[i-1].x),X(pts[i-1].z));g.lineTo(X(pts[i].x),X(pts[i].z));g.stroke();}
@@ -127,7 +127,7 @@ class V8Geo{
       if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);}
       float lm=dot(md,vec3(0.333)),lc=dot(cd,vec3(0.333)),lr=dot(rd,vec3(0.333));
       float gW=smoothstep(0.18,0.62,s.b+(n2-0.5)*0.5);
-      vec3 col=mix(md*vec3(0.82,0.80,0.80),gd*vec3(0.78,0.86,0.66),gW);
+      gd=mix(vec3(dot(gd,vec3(0.333))),gd,${V8.PALETA.chaoCapimSat.toFixed(2)});vec3 col=mix(md*${V8.PALETA.g('terra')},gd*${V8.PALETA.g('chaoCapim')},gW);
       col=mix(col,vec3(dot(col,vec3(0.333)))*vec3(1.28,1.20,1.08),smoothstep(0.0,1.0,vMix.z)*0.72); // planície de cinza
       float pW=smoothstep(0.22,0.66,s.r+(n2-0.5)*0.46+(lm-0.16)*0.5);
       vec3 pc=md*vec3(1.22,1.08,0.92)*(0.80+n1*0.5);
@@ -221,7 +221,7 @@ class V8Geo{
        transformed.x+=bend+pp.x/max(pd,0.05)*push*0.34;transformed.z+=bend*0.55+pp.y/max(pd,0.05)*push*0.34;transformed.y*=1.0-push*0.45;
        transformed+=vec3(pw.x,gy-0.02,pw.y);
        float dry=smoothstep(0.40,0.66,n3*0.6+nn*0.5);
-       vec3 a0=mix(vec3(0.030,0.040,0.017),vec3(0.060,0.048,0.024),dry),a1=mix(vec3(0.125,0.150,0.060),vec3(0.200,0.165,0.090),dry);
+       vec3 a0=mix(${V8.PALETA.g('capimPe')},${V8.PALETA.g('capimPeSeco')},dry),a1=mix(${V8.PALETA.g('capimVivo')},${V8.PALETA.g('capimSeco')},dry);
        vG=mix(a0,a1,uv.y)*(0.78+aOff.w*0.44);`)
      .replace('#include <beginnormal_vertex>','vec3 objectNormal=normalize(vec3(normal.x*0.5,1.0,normal.z*0.5));');
      sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vG;')
@@ -384,7 +384,7 @@ class V8Geo{
   for(const o of [...scene.children]){const p=o.geometry&&o.geometry.parameters;if(!p)continue;
     if(o.geometry.type==='CircleGeometry'&&p.radius===980)scene.remove(o);
     if(o.isInstancedMesh&&o.geometry.type==='ConeGeometry'&&p.radius===1&&p.height===1)scene.remove(o);}
-  {const g=new V8Geo(),NA=720,NR=44,ZZ=[];/* meio grau por coluna: a crista desenhada (16-dentes.js) precisa de resolução para ler */
+  {const g=new V8Geo(),NA=720,NR=44,ZZ=[];g.x.aNeve={a:[],n:1};/* neve: a cor fica sem ela; o shader põe por pixel (altura, encosta, ruído) *//* meio grau por coluna: a crista desenhada (16-dentes.js) precisa de resolução para ler */
    for(let j=0;j<=NR;j++){const q=j/NR,r=V8.mix(196,1050,Math.pow(q,1.35));
      for(let i=0;i<=NA;i++){const a=(i%NA)/NA*6.2832,x=Math.cos(a)*r,z=Math.sin(a)*r;
        const south=V8.ss(0.75,0.15,Math.abs(Math.atan2(Math.sin(a-1.5708),Math.cos(a-1.5708)))); // garganta ao sul
@@ -397,14 +397,35 @@ class V8Geo{
        /* vale do Rio Frio: pasto no fundo, mata de conífera nas paredes (16-dentes.js) */
        const vv=(Dn.verde||0)*wN,mt=(Dn.mata||0)*wN,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(Dn.campo||0)*wN-.35*(Dn.sebe||0)*wN);
        const c0=[V8.mix(V8.mix(0.105*sh,0.096*sp,vv),0.042*sp,mt),V8.mix(V8.mix(0.108*sh,0.108*sp,vv),0.056*sp,mt),V8.mix(V8.mix(0.112*sh,0.056*sp,vv),0.036*sp,mt)];
-       const c=[V8.mix(c0[0],0.62,sn),V8.mix(c0[1],0.66,sn),V8.mix(c0[2],0.72,sn)];
+       const c=c0;g.x.aNeve.a.push(V8.mix(1,Dn.neve,wN));
        g.v(x,h,z,0,1,0,0,0,c);}}
    for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new THREE.Vector4(1e6,1e6,1e6,1e6)};
+   /* fase 4: rocha em três projeções (perto lê a pedra, longe some no ar), estrato e neve por pixel:
+      a neve só pega onde a encosta deita, e a borda dela segue o ruído, não o polígono */
+   const SERRA_DET=`#include <color_fragment>
+     {vec3 wn=normalize(vWn),bw=pow(abs(wn),vec3(4.0));bw/=dot(bw,vec3(1.0));
+      vec3 r1=texture2D(tR,vWp.zy/130.0).rgb*bw.x+texture2D(tR,vWp.xz/130.0).rgb*bw.y+texture2D(tR,vWp.xy/130.0).rgb*bw.z;
+      vec3 r2=texture2D(tR,vWp.zy/31.0).rgb*bw.x+texture2D(tR,vWp.xz/31.0).rgb*bw.y+texture2D(tR,vWp.xy/31.0).rgb*bw.z;
+      float rl=dot(r1*0.6+r2*0.4,vec3(0.333)),fd=1.0-smoothstep(520.0,1500.0,vDs);
+      diffuseColor.rgb*=mix(1.0,clamp(pow(rl/0.085,1.4),0.45,1.65),fd);/* a rocha tem média linear ~0,085: dividir por ela dá o contraste da pedra sem mudar o tom */
+      float n1=texture2D(nzS,vWp.xz/160.0).r,n2=texture2D(nzS,vWp.xz/37.0).r;
+      diffuseColor.rgb*=1.0+sin(vWp.y*0.21+n1*9.0)*0.06*fd;
+      float sn=smoothstep(118.0,196.0,vWp.y+(n1-0.5)*80.0+(n2-0.5)*26.0)*vNeve*smoothstep(0.36,0.68,wn.y+(n2-0.5)*0.30);
+      diffuseColor.rgb=mix(diffuseColor.rgb,${V8.PALETA.g('neve')}*(0.86+clamp(rl/0.085,0.6,1.4)*0.14),sn);}`;
+   /* relevo na luz: a normal tomba pelo declive de dois ruídos (sulco grande e quebra miúda); perto pesa, longe some */
+   const SERRA_REL=`#include <normal_fragment_maps>
+     {float fdR=1.0-smoothstep(380.0,1300.0,vDs),tx=1.0/256.0;
+      vec2 qa=vWp.xz/150.0,qb=vWp.xz/34.0;
+      float a0=texture2D(nzS,qa).r,ax=texture2D(nzS,qa+vec2(tx,0.0)).r,az=texture2D(nzS,qa+vec2(0.0,tx)).r;
+      float b0=texture2D(nzS,qb).r,bx=texture2D(nzS,qb+vec2(tx,0.0)).r,bz=texture2D(nzS,qb+vec2(0.0,tx)).r;
+      vec3 bp=(vec3(a0-ax,0.0,a0-az)*30.0+vec3(b0-bx,0.0,b0-bz)*14.0)*fdR;
+      normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);}`;
    const faz=longe=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,fog:false,side:THREE.DoubleSide});m.customProgramCacheKey=()=>'v8serra'+longe;
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
-     sh.vertexShader='varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
-     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
+     sh.uniforms.tR={value:V8.TX.rockD};sh.uniforms.nzS={value:V8.noiseTex};
+     sh.vertexShader='attribute float aNeve;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNeve=aNeve;vWp=position;vWn=normal;vDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
+     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',SERRA_DET).replace('#include <normal_fragment_maps>',SERRA_REL).replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 

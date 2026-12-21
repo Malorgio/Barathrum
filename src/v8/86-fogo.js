@@ -95,7 +95,7 @@
   /* ================= LENHA ================= */
   const luzDe=g=>g.children.find(c=>c.isPointLight),FO=V8.fogueiras=[];
   const fog=(id,x,z,g,h,piso,max,li,o={})=>{const f={id,x,z,g,h,piso,max,li,base:li?li.intensity:0,u:max*.5,k:1,...o};FO.push(f);return f;};
-  const praca=fog('praca',0,0,bonfire,1.25,.20,12,fireLight,{u:12,povo:true});V8.chama({x:0,y:bonfire.position.y+.16,z:0,h:1.25,tipo:2,fumo:1,brasa:true,fo:praca,corpo:4});
+  fireLight.distance=15;fireLight.position.y=.8;const praca=fog('praca',0,0,bonfire,.9,.20,12,fireLight,{u:12,povo:true});V8.chama({x:0,y:bonfire.position.y+.12,z:0,h:.9,tipo:2,fumo:1,brasa:true,fo:praca,corpo:4});
   for(const b of BONFIRES){const g=scene.children.find(c=>c.isGroup&&c!==bonfire&&Math.abs(c.position.x-b.x)<.01&&Math.abs(c.position.z-b.z)<.01&&luzDe(c));if(g)fog(b.name,b.x,b.z,g,1.05,.30,10,luzDe(g),{u:2.5});}
   /* pedra de rio e tora queimada no lugar das formas facetadas */
   const M4=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz)),new THREE.Vector3(sx,sy,sz)),V=(x,y,z)=>new THREE.Vector3(x,y,z);
@@ -111,7 +111,7 @@
       const pf=[[0,.0],[.16,.015],[.27,.09],[.315,.22],[.29,.34],[.25,.39],[.275,.425],[.255,.42],[.23,.385],[.27,.33],[.29,.22],[.25,.11],[.14,.045],[0,.035]].map(p=>new THREE.Vector2(p[0],p[1]));fer.push([new THREE.LatheGeometry(pf,24),M4(0,1.30,0),.42]);fer.push([new THREE.TorusGeometry(.25,.010,5,20,3.1416),M4(0,1.70,0,0,.5,0,1,.48,1),.8]);}
     /* cinza no chão: a luz não estoura no calçamento por baixo */{const g_=new THREE.CircleGeometry(r*.98,26),p=g_.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,i?.0:.05);mad.push([g_,M4(0,.035,0,-Math.PI/2),.055]);}
     const o=[];for(const[L,m]of[[ped,V8.rockM],[mad,toraM],[fer,V8.ferroM]])if(L.length){const q=V8.junta(L,m,'fogo');scene.remove(q);q.castShadow=q.receiveShadow=true;g.add(q);o.push(q);}return o;}
-  {let i=7;for(const f of FO){f.pecas=lareira(f.g,f.povo?1.05:.92,f.povo,i+=13);if(f.li){f.li.userData.sombra=true;f.base*=.82;}}}
+  {let i=7;for(const f of FO){f.pecas=lareira(f.g,f.povo?1.05:.92,f.povo,i+=13);/* a da praça na escala de gente: tripé na altura do peito, panela na cintura */if(f.povo)for(const q of f.pecas)q.scale.setScalar(.7);if(f.li){f.li.userData.sombra=true;f.base*=.82;}}}
   V8.forcaFogo=f=>f.u>0?f.piso+(1-f.piso)*ss(0,2.4,f.u):f.piso>0?f.piso:.20*ss(-2,0,f.u);
   const estado=f=>f.k>.8?'chama alta':f.k>.5?'fogo firme':f.k>.24?'fogo baixo':f.k>.02?'só brasa':'apagada';V8.estadoFogo=estado;
   V8.poeLenha=f=>{if((player.goods.lenha||0)<1){flashPrompt('Sem lenha. O monte fica no bosque, a oeste.');return false;}if(f.u>f.max-1){flashPrompt('Não cabe mais lenha.');return false;}

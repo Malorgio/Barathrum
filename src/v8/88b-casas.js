@@ -7,7 +7,7 @@
   const SET=new Map(),em=(x,z,m)=>{const k=Math.floor((x+40)/80)+'_'+Math.floor((z+40)/80);let s=SET.get(k);if(!s)SET.set(k,s=new Map());let l=s.get(m);if(!l)s.set(m,l=[]);return l;};
   const calM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.97,bumpMap:relevo,bumpScale:1.8,vertexColors:true});calM.userData.v8a=true;
   const pedM=V8.rockM,panM=new THREE.MeshStandardMaterial({color:0xffffff,map:texCloth,bumpMap:texCloth,bumpScale:.4,roughness:1,vertexColors:true,side:THREE.DoubleSide}),terM=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,vertexColors:true});
-  const TOM=[[.36,.295,.205],[.335,.235,.15],[.29,.265,.215],[.38,.31,.185],[.275,.195,.145],[.315,.285,.225]];
+  const TOM=[[.36,.295,.205],[.335,.235,.15],[.29,.265,.215],[.38,.31,.185],[.275,.195,.145],[.315,.285,.225]].map(t=>t.map(v=>v*V8.PALETA.calFator));/* cal de osso: no sol forte não estoura em branco */
   /* o que cada lugar é: pisos, térreo, teto, inclinação, ofício */
   const VELHA={'15_-15':['moinho',2,'pedra','palha'],'-21_3':['cirurgia',1,'cal','tabua'],'21_4':['ferreiro',1,'pedra','tabua'],'-13_17':['vazia',1,'cal','palha'],'14_18':['feira',2,'cal','tabua'],'-27_-22':['pastor',1,'tabua','palha'],'28_-26':['arado',1,'cal','palha'],'0_30':['velho',1,'cal','palha'],'-25_20':['celeiro',1,'tabua','palha'],'31_24':['taverna',2,'pedra','tabua'],'-8_27':['cabana',1,'tabua','palha'],'-34_70':['morta',1,'cal','palha'],'52_66':['morta',1,'tabua','palha'],'-62_-18':['morta',1,'cal','palha']};
   const NOVA={padaria:[1,'cal','tabua'],sobrado:[2,'pedra','tabua'],sineiro:[2,'cal','palha'],lavadeira:[1,'cal','palha'],curtume:[1,'tabua','tabua'],borda:[1,'cal','palha'],coveiro:[1,'tabua','palha'],pescador:[1,'tabua','tabua'],guarita:[2,'pedra','tabua'],caravana:[1,'tabua','palha'],lenhador:[1,'tabua','palha'],aprendizes:[1,'cal','palha'],cervejaria:[1,'pedra','palha'],ervas:[1,'cal','palha'],sRede:[1,'tabua','palha'],sFumo:[1,'tabua','tabua'],sPobre:[1,'tabua','palha'],sSal:[1,'tabua','tabua'],sTorto:[1,'cal','palha'],sVelas:[1,'cal','tabua'],sBarcos:[2,'tabua','tabua'],sCredora:[2,'cal','tabua'],sEstaleiro:[1,'tabua','tabua']};
@@ -18,7 +18,7 @@
   const SOMB=[];V8.casaConta={};
   CASAS.concat(V8.salmoura.casas).forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
-    const[of,PIS,BASE,TETO]=c0.id?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
+    const[of,PIS,BASE,TETO]=c0.id&&!c0.antiga?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
     const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}if(YF!==null)FL=YF; /* em Salmoura a casa segue no nível dela (c.y); só o que fica fora pisa a tábua */c0.FL=FL;
     const H=of==='celeiro'?3.5:of==='taverna'?2.7:(c0.id?Math.min(3.5,c0.h):Math.min(3.1,c0.h-.6)),AV=PIS>1?.34:0,H2=PIS>1?H+.16+(of==='guarita'?2.1:2.25):H,DT=D+AV*2,WT=W+(of==='sobrado'||of==='taverna'?.3:0);
     const L=new Map(),a=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;},chao=(x,z)=>h_(...mundo(x,z))-FL;
