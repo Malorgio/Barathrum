@@ -46,7 +46,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Sete Selos: estrada e chão (Garganta, Passo do Selo, Vale do Pasto)
 - [x] Sete Selos: a cidade murada (portão que fecha, praça, arcadas, Casa dos Selos, torres, câmbio)
 - [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
-- [ ] Sete Selos: porão dos contratos e o Sétimo Selo
+- [x] Sete Selos: a Casa dos Selos por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
 - [ ] Derradeira: estrada, chão, cidade, gente
 - [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
 

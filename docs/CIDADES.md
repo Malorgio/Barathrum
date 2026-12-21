@@ -10,7 +10,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
 | Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
-| Sete Selos, nordeste, 3,0 km | pronta | Garganta, Passo do Selo, Vale do Pasto, a cidade murada e a gente; faltam porão e chefe |
+| Sete Selos, nordeste, 3,0 km | pronta | pronta: cidade murada, gente, Casa dos Selos por dentro, porão e chefe |
 | Derradeira, oeste, 4 km | falta | idem |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
 
@@ -278,3 +278,35 @@ Dez moradores, no mesmo formato do elenco da vila.
 - Os segredos de cada um levam ao porão: a cadeira reservada, a cera quente, os nomes que aparecem sozinhos no livro, o relógio que conta para trás e o contrato com o espaço da assinatura em branco.
 
 Teste no app copiado: às 9h36 os dez estão nos postos. Às 23h12 oito estão em casa e os dois da noite estão do lado de fora.
+
+### Por dentro, o porão e o Sétimo Selo (fase 4, `88l-selos-porao.js`)
+
+**A Casa dos Selos por dentro.** A mesa dos sete tem seis cadeiras e a do sétimo, na cabeceira, coberta de pano cinza. No fundo fica a porta com a sétima fechadura, que tem cera no lugar da chave.
+
+**O porão.** É uma zona própria, como a cripta e a masmorra: 16 m abaixo do chão, em x 1210, z −256, ao lado dos outros interiores. Tem:
+
+- estantes de contratos nas duas paredes compridas;
+- a mesa de baixo;
+- o relógio que conta para trás;
+- o selo de cera na parede do fundo;
+- a escada e a placa da pedra.
+
+`floorYAt` conhece a zona nova.
+
+**As duas saídas:**
+
+- **Assinar no lugar do sétimo:** não há luta. Você ganha 40 créditos e perde carma, o chafariz continua seco e a Eufêmia e o Tobias lembram.
+- **Quebrar o sétimo selo:** acordam o Sétimo Selo (900 de vida) e dois devedores de capa cinza. Na metade da vida dele chegam mais dois. Se você sobe a escada ou morre, a cera fecha de novo.
+  - Vencida a luta, a água volta ao chafariz e às sete canaletas.
+  - Muda o que Eufêmia, Tobias e Íris lembram, e a notícia corre.
+
+O estado fica no save: se desceu, se venceu e se assinou.
+
+Teste no app copiado, todo o caminho:
+
+1. Entrar na Casa dos Selos e descer.
+2. No porão, a parede segura.
+3. Quebrar o selo: três inimigos.
+4. Na metade da vida do chefe, cinco inimigos.
+5. Vencido o chefe, nenhum inimigo.
+6. Subir de volta para dentro da Casa dos Selos.
