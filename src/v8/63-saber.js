@@ -21,7 +21,7 @@
    guardiao:['Guardião da Cripta','Cripta da capela','Não dorme.','Golpes largos com armadura velha.','Quebre a postura. O contragolpe o abre.','Postura','Chave do sacristão','"Enterraram ele com a chave."'],
    capataz:['Capataz Cego','Mina abandonada','No ritmo dos turnos.','Ouve antes de bater.','Ande devagar. Chegue pelas costas.','Costas, sino','Machado de guerra','"Bate na pedra, e a pedra responde."'],
    carcereiro:['O Carcereiro-Mor','Masmorra do castelo','Ronda celas vazias.','Corrente e peso.','Distância. Arco.','Arco, postura','Chave e ferro','"A guarda não caiu."'],
-   bispo:['O Bispo Oco','Catedral sitiada','Espera a congregação.','Sino, luz fria e mão pesada.','Ataque quando a oração para.','Luz, postura','O que resta do altar','"Falta um fiel."'],
+   bispo:['O Bispo Oco','Cripta de St. Cuthbert','Espera a congregação.','Sino, luz fria e mão pesada.','Ataque quando a oração para.','Luz, postura','O que resta do altar','"Falta um fiel."'],
    reiAfogado:['O Rei Afogado','Vale do rio','Na margem alagada.','Esmaga a água rasa.','Traga-o para o seco.','Arco, margem seca','Manto de pele','"O rio tem o rei agora."']};
   V8.FICHAS=F;const GRAU=['','avistado','observado','testado','aberto'],mapa={tentacular:'contaOlhos',agarrador:'puxa',tentacularMaior:'sinos'};
   const grau=k=>{let g=eco.know[k]||0;for(const[a,b]of Object.entries(mapa))if(b===k){if(bestKilled.has(a))g=Math.max(g,3);else if(bestSeen.has(a))g=Math.max(g,1);}if(bestKilled.has(k))g=Math.max(g,['condenado','ogro'].includes(k)?3:4);else if(bestSeen.has(k))g=Math.max(g,1);return g;};V8.grau=grau;

@@ -48,7 +48,7 @@
   V8.rota=rota;V8.passa=(x,z)=>{if(!pronto)mapeia();const i=id(x,z);return i>=0&&!!livre[i];};
 
   /* ================= PORTAS ================= */
-  const PORTAS=CASAS.filter(c=>!c.so&&!viuva(c)&&!(c.x===-8&&c.z===27)&&!(c.x===-25&&c.z===20)).map(c=>({x:c.px,z:c.pz,c}));PORTAS.push({x:0,z:-31.9,c:{gente:[],capela:1}});
+  const PORTAS=CASAS.filter(c=>!c.so&&!viuva(c)&&!(c.x===-8&&c.z===27)&&!(c.x===-25&&c.z===20)).map(c=>({x:c.px,z:c.pz,c}));PORTAS.push({x:0,z:-26.6,c:{gente:[],capela:1}});
   for(const c of CASAS)if(c.x===31&&c.z===24){c.taverna=1;const p=PORTAS.find(p=>p.c===c);p.x=28.2;p.z=21.2;}
   const portaDe=(x,z)=>{let b=null,bd=1e9;for(const p of PORTAS){const d=hyp(p.x-x,p.z-z);if(d<bd){bd=d;b=p;}}return bd<17?b:null;};
   const ABRIGO={lazaro:[-44,32],brito:null};
@@ -117,7 +117,7 @@
       else if(s.mode==='fogueira')m.foco=v.sal?Math.atan2(-295.4-v.pos.x,2253.4-v.pos.z)+(R()-.5)*.4:hyp(v.pos.x,v.pos.z)<11?Math.atan2(-v.pos.x,-v.pos.z)+(R()-.5)*.3:Math.atan2(28-v.pos.x,21-v.pos.z)+(R()-.5);
       else if(s.mode==='mercado')m.foco=(b=>Math.atan2(b[0]-v.pos.x,b[1]-v.pos.z))((V8.bancas||[[9,16.7]]).reduce((a,c)=>hyp(c[0]-v.pos.x,c[1]-v.pos.z)<hyp(a[0]-v.pos.x,a[1]-v.pos.z)?c:a))+(R()-.5)*.5;
       else if(s.mode==='ronda')m.foco=Math.atan2(v.pos.x,v.pos.z)+(R()-.5)*1.4;
-      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.5)V8.som('tabua',v.pos.x,v.pos.z,{v:.22,rate:1.3,ref:3});}
+      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.35)V8.som('tabua',v.pos.x,v.pos.z,{v:.14,rate:1.25+R()*.15,ref:3,max:22});}
       else if(s.mode==='trabalho'||s.mode==='forja'){if(m.base===undefined||m.bx!==s.x){m.base=Math.abs(Math.sin(s.x*7.1+s.z*3.3))*TAU;m.bx=s.x;}m.foco=m.base+(R()-.5)*.9;}
       else{if(m.base===undefined||m.bx!==s.x){m.base=Math.atan2(s.x-v.home.x||-s.x,s.z-v.home.z||-s.z);m.bx=s.x;}m.foco=m.base+(R()-.5)*1.6;}}
     const q=m.par;if(q&&(q.dead||q.dentro||!q.parado))m.par=null;const a=m.par?Math.atan2(m.par.pos.x-v.pos.x,m.par.pos.z-v.pos.z):m.foco;v.yaw+=clamp(dif(a,v.yaw),-dt*1.6,dt*1.6);}
