@@ -48,7 +48,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
 - [x] Sete Selos: a Casa dos Selos por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
 - [x] Derradeira: estrada pela Fenda e pela Charneca, a cidade no morro, a gente da missa, a cripta dos sineiros e o Ambrósio (receber ou deitar)
-- [ ] Ukhumar: estrada, chão, cidade, gente, cabeça inacabada e chefe
+- [x] Ukhumar: estrada pela Boca do Vento e pela Terra das Pedras em Pé, a mesa dos rostos, a gente do retrato, a quinta cabeça e o rosto sem dono (dar o rosto ou quebrar)
 
 ## Gente, rotina e noite nas cidades (fase 8)
 
