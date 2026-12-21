@@ -6,7 +6,7 @@
   const S=V8.salmoura,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),{peca,eixo,M4,madF,ferF}=V8.oficina,R=V8.rnd(5150),r_=(a,b)=>a+(b-a)*R(),{clamp}=V8;
   const panoM=new THREE.MeshStandardMaterial({color:0x5a4634,roughness:.95}),lencoM=new THREE.MeshStandardMaterial({color:0x6a6050,roughness:1}),papelM=new THREE.MeshStandardMaterial({color:0xcfc4a6,roughness:.9}),chM=new THREE.MeshBasicMaterial({color:0xffb050});chM.userData.v8a=true;const pedraM=new THREE.MeshStandardMaterial({color:0x58534c,roughness:.95});const redeM=new THREE.MeshStandardMaterial({color:0x47523f,roughness:1}),couroM=new THREE.MeshStandardMaterial({color:0x3a2a1c,roughness:.8}),poM=new THREE.MeshStandardMaterial({color:0x8a847a,roughness:1}),aguaM=new THREE.MeshStandardMaterial({color:0x22302e,roughness:.12,metalness:.2,transparent:true,opacity:.82});const brasaM=new THREE.MeshBasicMaterial({color:0xc2401a});brasaM.userData.v8a=true;const peixeM=new THREE.MeshStandardMaterial({color:0x6b4a26,roughness:.6,metalness:.1}),salM=new THREE.MeshStandardMaterial({color:0xd8d4c8,roughness:1}),sacoM=new THREE.MeshStandardMaterial({color:0x5e5240,roughness:1}),seboM=new THREE.MeshStandardMaterial({color:0xe6dcb8,roughness:.7});
   const CASAS=S.casas.map((c,i)=>[c,i]).filter(([c])=>c.aberta);
-  const luz=new THREE.PointLight(0xff9a48,0,9,1.6);luz.castShadow=false;scene.add(luz);
+  const luz=new THREE.PointLight(0xff9a48,0,9,1.6);luz.castShadow=false;scene.add(luz);V8.luzCasa=luz;
   const INFO=[];
   for(const[c,i]of CASAS){
     const co=Math.cos(c.ry),si=Math.sin(c.ry),FL=c.FL??c.y,W1=c.w,D1=c.d,H=Math.min(3.6,c.h),dx=-W1/4,ix=V8.casas.length+i;let W=W1,D=D1,ES=null;

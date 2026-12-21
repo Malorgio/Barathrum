@@ -14,7 +14,8 @@
   const viuva=c=>c.x===-15&&c.z===-13;
   for(const c of CASAS){c.cs=Math.cos(c.ry);c.sn=Math.sin(c.ry);c.hw=c.w/2+.3;c.hd=c.d/2+.3;c.gente=[];
     const lx=-c.w/4,lz=c.d/2+1.15;c.px=c.x+lx*c.cs+lz*c.sn;c.pz=c.z-lx*c.sn+lz*c.cs;c.so=c.quintal===2;
-    if(!viuva(c)){const q=hyp(c.hw,c.hd)+1;poeCel(c.x-q,c.z-q,c.x+q,c.z+q,{t:1,...c});}}
+    if(c.aberta){/* casa que abre: quatro paredes e o vão da porta, em vez do bloco */const M=(u,v)=>[c.x+u*c.cs+v*c.sn,c.z-u*c.sn+v*c.cs],w=c.w/2-.05,d=c.d/2-.05,px=-c.w/4,P_=[[[-w,-d],[w,-d]],[[w,-d],[w,d]],[[-w,d],[-w,-d]],[[-w,d],[px-.6,d]],[[px+.6,d],[w,d]]];for(const[[a0,b0],[a1,b1]]of P_){const[a,b]=M(a0,b0),[cc,dd]=M(a1,b1);V8.muro(a,b,cc,dd,.12);}}
+    else if(!viuva(c)){const q=hyp(c.hw,c.hd)+1;poeCel(c.x-q,c.z-q,c.x+q,c.z+q,{t:1,...c});}}
   V8.casas=CASAS;
   const portao={t:0,a:0,b:0,c:0,d:0,L2:1,aberto:false};{const C=V8.curral,x=C.x+C.w/2;Object.assign(portao,{a:x,b:C.z-.9,c:x,d:C.z+.9,L2:3.24});poeCel(x-1,C.z-2,x+1,C.z+2,portao);}
   let folga=0;const _col=collide;collide=function(pos,r,zone='vila'){_col(pos,r,zone);if(zone!=='vila')return;const L=cel.get(K(Math.floor(pos.x/8),Math.floor(pos.z/8)));if(!L)return;const q=Math.min(r,.36)+folga;
