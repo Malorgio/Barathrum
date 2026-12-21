@@ -248,9 +248,16 @@
       poe(pedM,CRO,M4(u,FL+PISO+4.55,Zv(v),0,R(),0,.42,.3,.42),1.05);poe(pedM,new THREE.BoxGeometry(.78,.14,.78),M4(u,FL+PISO+4.8,Zv(v)),1);}
     poe(pedM,new THREE.CylinderGeometry(.16,.16,AB-4.9,8),M4(s*4.15,FL+4.9+(AB-4.9)/2+PISO,Zv(v)),1.08);PAR.push([s*4.65-1.0,s*4.65+1.0,v-.3,v+.3]);}
   /* bancos gastos, alguns faltando, um torto */
+  /* cabeceira do banco: perfil recortado (pé, braço e espaldar alto), uma peça para todos. Zv inverte: o espaldar fica em z menor */
+  const cab=(()=>{const sh=new THREE.Shape();sh.moveTo(-.27,0);sh.lineTo(.27,0);sh.lineTo(.27,.98);sh.quadraticCurveTo(.27,1.08,.17,1.08);sh.lineTo(.12,1.08);sh.quadraticCurveTo(.06,1.0,.06,.9);
+    sh.lineTo(.0,.62);sh.quadraticCurveTo(-.12,.6,-.2,.66);sh.quadraticCurveTo(-.27,.66,-.27,.56);sh.lineTo(-.27,.08);sh.quadraticCurveTo(-.2,.1,-.2,.04);sh.lineTo(-.27,0);
+    const g=new THREE.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelSize:.008,bevelThickness:.008,bevelSegments:1,curveSegments:5});g.translate(0,0,-.03);g.rotateY(Math.PI/2);return g;})();
   for(let v=10.2;v<25.5;v+=1.15)for(const s of[-1,1]){if(R()<.12)continue;const u0=s*.85,u1=s*3.85,cu=(u0+u1)/2,tw=R()<.08?r_(-.12,.12):0,t=r_(.62,.95);
-    poe(madI,new THREE.BoxGeometry(3,.07,.42),M4(cu,FL+PISO+.46,Zv(v),0,tw,0),t);poe(madI,new THREE.BoxGeometry(3,.5,.05),M4(cu,FL+PISO+.78,Zv(v+.2),-.12,tw,0),t*.9);
-    for(const e of[-1,1])poe(madI,new THREE.BoxGeometry(.06,.9,.5),M4(cu+e*1.45,FL+PISO+.45,Zv(v+.05),0,tw,0),t*.85);PAR.push([Math.min(u0,u1),Math.max(u0,u1),v-.3,v+.32]);}
+    poe(madI,new THREE.BoxGeometry(2.9,.06,.40),M4(cu,FL+PISO+.46,Zv(v),0,tw,0),t);poe(madI,new THREE.BoxGeometry(2.9,.05,.05),M4(cu,FL+PISO+.44,Zv(v-.18),0,tw,0),t*.8);
+    for(const y of[.62,.96])poe(madI,new THREE.BoxGeometry(2.9,.08,.045),M4(cu,FL+PISO+y,Zv(v+.2+(y-.62)*.12),-.12,tw,0),t*.8);
+    poe(madI,new THREE.BoxGeometry(2.86,.3,.025),M4(cu,FL+PISO+.79,Zv(v+.22),-.12,tw,0),t*.95);
+    poe(madI,new THREE.BoxGeometry(2.8,.07,.13),M4(cu,FL+PISO+.1,Zv(v-.55),0,tw,0),t*.7);
+    for(const e of[-1,1])poe(madI,cab,M4(cu+e*1.47,FL+PISO,Zv(v+.05),0,tw,0),t*.85);PAR.push([Math.min(u0,u1),Math.max(u0,u1),v-.3,v+.32]);}
   /* lajeado: grandes lajes gastas, mais escuras no meio da nave onde se pisa há séculos */
   {const F=[[-3.1,3.1,.9,7.1],[-1.75,1.75,7.1,8.4],[-1.12,1.12,-.45,.9],[-7.6,7.6,8.4,30.8],[-12.2,9.5,30.8,37.2],[9.5,11.5,30.8,32.5],[9.5,11.5,36,37.2],[11.5,12.2,30.8,37.2],[-4.3,4.3,37.2,46]];
     for(const[a,b,c,d]of F)caixa(a,b,-.4,PISO,c,d,pedM,.74);poe(pedM,new THREE.CylinderGeometry(4.4,4.4,.65,16,1,false,-Math.PI/2,Math.PI),M4(0,FL+PISO-.325,Zv(46)),.74);
