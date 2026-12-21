@@ -160,3 +160,11 @@ As duas rodadas de "depois" têm o mesmo código. A primeira veio logo depois de
 - **Fase 3:** o capim verde demais do vale.
 - **Fase 4:** os lençóis da serra de perto, com buracos, que a névoa deixa mais visíveis.
 - **Fase 5:** a mina e a cripta, que ainda são salas de caixa.
+
+## Fase 4 aplicada (lado de fora)
+
+- **Serra:** a rocha usa três projeções em duas escalas (130 m e 31 m), normalizada pela média da textura, com estratos. A normal tomba pelo declive de dois ruídos, então o relevo aparece na luz. A neve é calculada por pixel: pega só onde a encosta deita e tem a borda de ruído, não a do polígono. O detalhe some entre 520 e 1500 m.
+- **Poço e forja:** refeitos peça por peça em `src/v8/89w-poco-forja.js`, com as peças antigas retiradas por área. O poço ganhou anel em fiadas, capa de lajes, sarilho, corda, balde de aduelas e telhadinho de tabuinha. A forja ganhou telheiro com mão-francesa, lareira de pedra com brasa que pulsa, coifa e chaminé, fole de couro, bigorna com chifre, tina, rebolo e parede de ferramentas. Tudo é juntado por material com `V8.fundir`.
+- **Estrada:** a mancha lisa era a malha de longe, visível entre o fim do fade da viagem (760 ms) e a primeira célula de chão (cerca de 930 ms). Agora a cortina só abre quando o chão está debaixo do jogador.
+- **Mapas:** os três níveis gravados (c5e157c) estão de pé. Ficam duas pendências no arquivo do Felipe: no da Vila, o rótulo "poço" se sobrepõe a "praça do mercado"; no do Vale, as montanhas são um emaranhado de traços.
+- **FPS:** em 21/12 a máquina estava em estado térmico "fair", reiniciada havia 47 min e com o Spotlight reindexando. Nessas condições, o build da fase 2 (antes 55–60) caiu para 13–22 FPS. Medidos lado a lado nas mesmas condições, fase 2, fase 3 e HEAD dão o mesmo número (praça 13,4 / 12,5 / 12,8; padaria 22,5 / 18,2 / 22,0), então as fases 3 e 4 não custam nada a mais. O número absoluto precisa ser medido de novo com a máquina fria.
