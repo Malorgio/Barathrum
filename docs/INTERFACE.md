@@ -107,7 +107,7 @@ Cada informação fica num lugar só:
 | Topo esquerdo | Vida, fôlego e tocha (só acesa). As barras crescem com o corpo, deixam rastro do golpe e se recolhem fora de luta, com tudo cheio. Embaixo, os estados em pictograma desenhado a traço; a palavra só aparece quando o estado é novo. |
 | Topo centro | Bússola fina (N, NE, L, SE, S, SO, O, NO) com o losango do objetivo e a distância em metros. O tempo ("névoa densa, inverno") só aparece quando muda. |
 | Topo direito | Objetivo: acende quando muda e esmaece depois. |
-| Baixo esquerdo | Cruz das mãos com ícones reais dos itens, recortados no losango: munição ou tocha em cima, escudo à esquerda, arma à direita, cinto embaixo. A tecla fica do lado de fora de cada losango. Ao lado, o item do cinto com a quantidade; o nome da arma aparece ao trocar e some. |
+| Baixo esquerdo | Cruz das mãos fiel à de Demon's Souls: quatro quadros de 60 px quase encostados (4 px), com o ícone real do item: munição ou tocha em cima, escudo à esquerda, arma à direita, cinto embaixo. A tecla vai no canto de cima e a quantidade no canto de baixo de cada quadro. Ao lado, o item do cinto com a quantidade; o nome da arma aparece ao trocar e some. |
 | Baixo direito | Almas e cobres. |
 | Centro baixo | Aviso de interação, com a tecla em destaque. |
 | Acima da borda | Barra do chefe, com o nome. |

@@ -47,20 +47,17 @@
   #hx .obj2 p{margin:0;font-size:16px;line-height:1.35;color:#ece4d1}
   #hx .obj2.calmo{opacity:.45}#hx .obj2.vazio{opacity:0}
   /* cruz das mãos */
-  #hx .cruz{position:absolute;left:40px;bottom:40px;width:176px;height:176px}
-  #hx .sl{position:absolute;width:58px;height:58px;display:flex;align-items:center;justify-content:center}
-  #hx .sl::before{content:'';position:absolute;inset:7px;transform:rotate(45deg);background:radial-gradient(circle at 50% 45%,rgba(30,26,20,.78),rgba(8,7,6,.86));box-shadow:0 0 0 1px rgba(0,0,0,.8),inset 0 0 0 1px rgba(214,196,152,.34),0 3px 10px rgba(0,0,0,.5)}
-  #hx .sl img,#hx .sl svg{position:relative;width:40px;height:40px;object-fit:contain;-webkit-clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
-  #hx .sl svg{width:26px;height:26px;fill:none;stroke:#e2d6b8;stroke-width:1.5}
-  #hx .sl em{position:absolute;right:-2px;bottom:-1px;font:600 13px Alegreya Sans,sans-serif;font-style:normal;color:#f0e8d6}
-  #hx .sl kbd{position:absolute;font:600 10.5px Alegreya Sans,sans-serif;color:#d6c9a8;background:rgba(8,7,6,.82);border:1px solid rgba(214,196,152,.32);padding:0 4px;line-height:15px;border-radius:2px;white-space:nowrap}
-  #hx .sl.c{left:59px;top:0}#hx .sl.c kbd{left:50%;top:-14px;transform:translateX(-50%)}
-  #hx .sl.e{left:0;top:59px}#hx .sl.e kbd{left:-14px;top:50%;transform:translate(-100%,-50%)}
-  #hx .sl.d{left:118px;top:59px}#hx .sl.d kbd{right:-14px;top:50%;transform:translate(100%,-50%)}
-  #hx .sl.b{left:59px;top:118px}#hx .sl.b kbd{left:50%;bottom:-14px;transform:translateX(-50%)}
-  #hx .sl.vz img,#hx .sl.vz svg{opacity:.35}#hx .sl.aceso::before{box-shadow:0 0 0 1px rgba(0,0,0,.8),inset 0 0 0 1px rgba(232,170,90,.75),0 0 14px rgba(232,150,60,.35)}
-  #hx .sl .du{position:absolute;left:21px;right:21px;bottom:13px;height:2px;background:rgba(0,0,0,.6)}#hx .sl .du i{display:block;height:100%;background:#c9b37a;transform-origin:0 50%}
-  #hx .nome{position:absolute;left:236px;bottom:58px;white-space:nowrap}
+  #hx .cruz{position:absolute;left:38px;bottom:38px;width:188px;height:188px}
+  #hx .sl{position:absolute;width:60px;height:60px;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(rgba(24,21,17,.78),rgba(8,7,6,.84));box-shadow:0 0 0 1px rgba(0,0,0,.85),inset 0 0 0 1px rgba(206,190,152,.42),inset 0 0 14px rgba(0,0,0,.7),0 2px 8px rgba(0,0,0,.45)}
+  #hx .sl img,#hx .sl svg{position:relative;width:46px;height:46px;object-fit:contain}
+  #hx .sl svg{width:28px;height:28px;fill:none;stroke:#e2d6b8;stroke-width:1.5}
+  #hx .sl em{position:absolute;right:4px;bottom:2px;font:600 13px Alegreya Sans,sans-serif;font-style:normal;color:#f0e8d6;text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .sl kbd{position:absolute;left:4px;top:2px;font:600 10px Alegreya Sans,sans-serif;color:#cdbf9c;opacity:.9;text-shadow:0 1px 2px #000}
+  #hx .sl.c{left:64px;top:0}#hx .sl.e{left:0;top:64px}#hx .sl.d{left:128px;top:64px}#hx .sl.b{left:64px;top:128px}
+  #hx .sl.vz img,#hx .sl.vz svg{opacity:.35}#hx .sl.aceso{box-shadow:0 0 0 1px rgba(0,0,0,.85),inset 0 0 0 1px rgba(232,170,90,.8),inset 0 0 14px rgba(0,0,0,.6),0 0 12px rgba(232,150,60,.3)}
+  #hx .sl .du{position:absolute;left:6px;right:6px;bottom:3px;height:2px;background:rgba(0,0,0,.6)}#hx .sl .du i{display:block;height:100%;background:#c9b37a;transform-origin:0 50%}
+  #hx .nome{position:absolute;left:236px;bottom:44px;white-space:nowrap}
   #hx .nome .it{font-size:18px;color:#f0e8d6}#hx .nome .it small{font-size:13px;color:#cfc3a6;margin-left:8px}
   #hx .nome .ar{font-size:13.5px;color:#cdbf9f;margin-top:3px;transition:opacity 1.2s}#hx .nome .ar.calmo{opacity:0}
   /* almas */
