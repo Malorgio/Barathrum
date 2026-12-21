@@ -110,4 +110,4 @@ Cada informação fica num lugar só:
 | Centro baixo | Aviso de interação, com a tecla em destaque. |
 | Acima da borda | Barra do chefe, com o nome. |
 
-Sem bússola: DeS não tem. Some com a morte, os diálogos e as telas cheias.
+Sem bússola: DeS não tem. Material do design system Carmesim (github.com/Malorgio/Carmesim/interface): molduras de aço forjado com volume (gradiente de luz do alto à esquerda, desgaste por ruído, cravos de bronze nas pontas, poços de obsidiana afundados), barras em trilho de aço com cravo de bronze, carmesim só na vida e na aresta da arma, medalhão com o rubi do Carmesim. Sem letras de tecla nos losangos. Ícones 3D dos itens renderizados a 256 px com luz de contorno. Some com a morte, os diálogos e as telas cheias.
