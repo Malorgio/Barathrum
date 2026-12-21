@@ -56837,7 +56837,7 @@ function updateSurvival(dt){
   player.thirst=Math.max(0,player.thirst-dt*0.11*effort);
   // frio
   const fireMul=1-weather.cur.rainAmt*0.55-weather.cur.storm*0.2; // chuva apaga fogueira exposta
-  const nearFire=player.zone==='vila'&&(player.pos.distanceTo(bonfire.position)<5.5*Math.max(0.35,fireMul)||!!(window.__v8&&window.__v8.pertoFogo&&window.__v8.pertoFogo()));
+  const nearFire=player.zone==='vila'&&(player.pos.distanceTo(bonfire.position)<4.2*Math.max(0.35,fireMul)||!!(window.__v8&&window.__v8.pertoFogo&&window.__v8.pertoFogo()));
   const forgeWarm=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<4;
   let coldRate=0;
   if(nearFire||forgeWarm)coldRate=-7;
@@ -57451,7 +57451,7 @@ function updateSurvHud(dt){
   updateWeatherHud();
   if(player.wet>35)mods.push('molhado');
   if(player.cold>68)mods.push('gelando');
-  else if(player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<5.5)mods.push('aquecido');
+  else if(player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<4.2)mods.push('aquecido');
   if(player.hunger<26)mods.push('faminto');
   if(player.thirst<26)mods.push('com sede');
   if(player.bleed>0)mods.push('sangrando');
@@ -69592,7 +69592,7 @@ const V8dom=[];
   /* ================= LENHA ================= */
   const luzDe=g=>g.children.find(c=>c.isPointLight),FO=V8.fogueiras=[];
   const fog=(id,x,z,g,h,piso,max,li,o={})=>{const f={id,x,z,g,h,piso,max,li,base:li?li.intensity:0,u:max*.5,k:1,...o};FO.push(f);return f;};
-  const praca=fog('praca',0,0,bonfire,1.25,.20,12,fireLight,{u:12,povo:true});V8.chama({x:0,y:bonfire.position.y+.16,z:0,h:1.25,tipo:2,fumo:1,brasa:true,fo:praca,corpo:4});
+  fireLight.distance=15;fireLight.position.y=.8;const praca=fog('praca',0,0,bonfire,.9,.20,12,fireLight,{u:12,povo:true});V8.chama({x:0,y:bonfire.position.y+.12,z:0,h:.9,tipo:2,fumo:1,brasa:true,fo:praca,corpo:4});
   for(const b of BONFIRES){const g=scene.children.find(c=>c.isGroup&&c!==bonfire&&Math.abs(c.position.x-b.x)<.01&&Math.abs(c.position.z-b.z)<.01&&luzDe(c));if(g)fog(b.name,b.x,b.z,g,1.05,.30,10,luzDe(g),{u:2.5});}
   /* pedra de rio e tora queimada no lugar das formas facetadas */
   const M4=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>new T3.Matrix4().compose(new T3.Vector3(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz)),new T3.Vector3(sx,sy,sz)),V=(x,y,z)=>new T3.Vector3(x,y,z);
@@ -69608,7 +69608,7 @@ const V8dom=[];
       const pf=[[0,.0],[.16,.015],[.27,.09],[.315,.22],[.29,.34],[.25,.39],[.275,.425],[.255,.42],[.23,.385],[.27,.33],[.29,.22],[.25,.11],[.14,.045],[0,.035]].map(p=>new T3.Vector2(p[0],p[1]));fer.push([new T3.LatheGeometry(pf,24),M4(0,1.30,0),.42]);fer.push([new T3.TorusGeometry(.25,.010,5,20,3.1416),M4(0,1.70,0,0,.5,0,1,.48,1),.8]);}
     /* cinza no chão: a luz não estoura no calçamento por baixo */{const g_=new T3.CircleGeometry(r*.98,26),p=g_.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,i?.0:.05);mad.push([g_,M4(0,.035,0,-Math.PI/2),.055]);}
     const o=[];for(const[L,m]of[[ped,V8.rockM],[mad,toraM],[fer,V8.ferroM]])if(L.length){const q=V8.junta(L,m,'fogo');scene.remove(q);q.castShadow=q.receiveShadow=true;g.add(q);o.push(q);}return o;}
-  {let i=7;for(const f of FO){f.pecas=lareira(f.g,f.povo?1.05:.92,f.povo,i+=13);if(f.li){f.li.userData.sombra=true;f.base*=.82;}}}
+  {let i=7;for(const f of FO){f.pecas=lareira(f.g,f.povo?1.05:.92,f.povo,i+=13);/* a da praça na escala de gente: tripé na altura do peito, panela na cintura */if(f.povo)for(const q of f.pecas)q.scale.setScalar(.7);if(f.li){f.li.userData.sombra=true;f.base*=.82;}}}
   V8.forcaFogo=f=>f.u>0?f.piso+(1-f.piso)*ss(0,2.4,f.u):f.piso>0?f.piso:.20*ss(-2,0,f.u);
   const estado=f=>f.k>.8?'chama alta':f.k>.5?'fogo firme':f.k>.24?'fogo baixo':f.k>.02?'só brasa':'apagada';V8.estadoFogo=estado;
   V8.poeLenha=f=>{if((player.goods.lenha||0)<1){flashPrompt('Sem lenha. O monte fica no bosque, a oeste.');return false;}if(f.u>f.max-1){flashPrompt('Não cabe mais lenha.');return false;}
