@@ -60085,7 +60085,7 @@ updateAmbient=function(dt){
   const set=(g,v)=>g&&g.gain.setTargetAtTime(Math.min(0.16,v),now,0.9);
   const market=near(5,9,26),tavernOut=near(31,24,24);
   const day=dayCycle.daylight>0.35&&weather.cur.storm<0.5;
-  set(ambLayers.murmur,player.zone==='taverna'?0.085
+  set(ambLayers.murmur,naZona('taverna')?0.085
     :indoor?0:Math.max(market*(day?0.07:0.02),tavernOut*0.05));
   set(ambLayers.crickets,indoor?0:(dayCycle.isNight&&weather.cur.rainAmt<0.3?0.028:0));
   // grilos à noite, cães ao fundo, povo falando, fogo estalando
@@ -60097,9 +60097,9 @@ updateAmbient=function(dt){
     if(!indoor&&weather.cur.storm<0.6)dogBark();}
   murmurTimer-=dt;
   if(murmurTimer<=0){murmurTimer=1.2+Math.random()*2.6;
-    const crowd=player.zone==='taverna'?1:Math.max(market,tavernOut);
-    if(crowd>0.25&&(day||player.zone==='taverna'))voiceBlip(0.02+crowd*0.035);}
-  if(Math.random()<dt*9&&(near(0,0,12)>0.2||player.zone==='taverna'))
+    const crowd=naZona('taverna')?1:Math.max(market,tavernOut);
+    if(crowd>0.25&&(day||naZona('taverna')))voiceBlip(0.02+crowd*0.035);}
+  if(Math.random()<dt*9&&(near(0,0,12)>0.2||naZona('taverna')))
     noiseBurst(0.04,2800,0.045); // fogo estalando
 };
 
@@ -60266,6 +60266,8 @@ const CLASSES={
   druida:{name:'Druida',desc:'Percepção e Resistência. Bosque, colheita e Stonerange.',
     bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('stonerange');}},
 };
+/* zona de verdade ou casa da vila que faz as vezes dela (taverna e cabana abrem no lugar: src/v8/88fb) */
+function naZona(z){return player.zone===z||(typeof V8!=='undefined'&&V8.dentroDe===z);}
 function applyClass(id){
   if(!CLASSES[id]||player.classe)return false;
   player.classe=id;
@@ -60835,7 +60837,7 @@ updateSystems=function(dt){
     spawnMilitia();flashPrompt('A milícia da vila veio atrás de você.');
   }
   // bardo toca na taverna; druida colhe melhor; bruxo lê o mundo
-  if(player.classe==='bardo'&&player.zone==='taverna'&&Math.random()<dt*0.02){
+  if(player.classe==='bardo'&&naZona('taverna')&&Math.random()<dt*0.02){
     player.coins+=3;flashPrompt('Alaúde na taverna: +3 cobres e um olhar de respeito.');}
 };
 window.__barathrum4={CLASSES,applyClass,addKarma,karmaLabel,DISEASES,contractDisease,
@@ -61821,7 +61823,7 @@ function socialChoices(name,inTavern){
 }
 const _openChoice6=openChoice;
 openChoice=function(name,text,choices,opts){
-  const extra=opts&&opts.social?[]:socialChoices(name,player.zone==='taverna');
+  const extra=opts&&opts.social?[]:socialChoices(name,naZona('taverna'));
   _openChoice6(name,text,[...choices,...extra]);
   document.querySelectorAll('#dlgTreeChoices .dlgChoice').forEach(b=>{
     if(b.textContent.includes('[Carisma]'))
@@ -62340,7 +62342,7 @@ updateAmbient=function(dt){
   const now=audioCtx.currentTime;
   const set=(loop,v)=>{if(loop)loop.g.gain.setTargetAtTime(clampV(v,0,0.5),now,0.7);};
   const fireNear=Math.max(near(0,0,15),near(25,-6,13),
-    player.zone==='taverna'||player.zone==='cabana'?0.75:0,
+    naZona('taverna')||naZona('cabana')?0.75:0,
     (typeof camp!=='undefined'&&camp&&player.zone==='vila')?
       Math.max(0,1-Math.hypot(player.pos.x-camp.x,player.pos.z-camp.z)/13):0);
   set(realAudio.loops.fire,fireNear*0.42);
@@ -62349,8 +62351,8 @@ updateAmbient=function(dt){
   set(realAudio.loops.rain,indoor?weather.cur.rainAmt*0.05:weather.cur.rainAmt*0.34);
   set(realAudio.loops.crickets,indoor||weather.cur.rainAmt>0.3?0:
     (dayCycle.isNight?0.2:dayCycle.phase==='entardecer'?0.08:0));
-  const crowd=player.zone==='taverna'?1:Math.max(near(5,9,26),near(31,24,24));
-  set(realAudio.loops.murmur,crowd*(player.zone==='taverna'?0.34:
+  const crowd=naZona('taverna')?1:Math.max(near(5,9,26),near(31,24,24));
+  set(realAudio.loops.murmur,crowd*(naZona('taverna')?0.34:
     dayCycle.daylight>0.3?0.24:0.05));
   const moving=Math.hypot(player.vel.x,player.vel.z);
   set(realAudio.loops.steps,started&&moving>0.6&&!player.swimming?
@@ -65275,12 +65277,12 @@ const V8={
  V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20],[-378.20,-4.42,2279.27,.05,2.2,9]]);}
 
 /* ---------- V8.15b — AS CASAS ANTIGAS ABREM NO LUGAR ----------
-   A do moleiro, a do ferreiro e a casa vazia passavam por tela preta para uma sala
+   A do moleiro, a do ferreiro, a casa vazia, a taverna e a sua cabana passavam por tela preta para uma sala
    igual às outras, maior que a casa por fora. Agora abrem como as casas novas:
    parede de dentro, porta com dobradiça, móveis do ofício (88f) e o morador lá dentro
    (88fa). Vêm antes do 16-terreiro, que baixa o chão sob toda casa que abre. */
 {
-  for(const[id,x,z]of[['moleiro',15,-15],['ferreiro',21,4],['vazia',-13,17]]){const c=CASAS.find(q=>q.x===x&&q.z===z&&!q.id);if(c){c.id=id;c.aberta=1;c.antiga=1;}}
+  for(const[id,x,z]of[['moleiro',15,-15],['ferreiro',21,4],['vazia',-13,17],['taverna',31,24],['cabana',-8,27]]){const c=CASAS.find(q=>q.x===x&&q.z===z&&!q.id);if(c){c.id=id;c.aberta=1;c.antiga=1;if(id==='taverna'||id==='cabana')c.sempre=1;/* taverna e cabana não trancam no sino */}}
 }
 
 /* ---------- V8.29 — OS DENTES BRANCOS ----------
@@ -72014,7 +72016,7 @@ const V8dom=[];
   const luz=V8.luzCasa||new T3.PointLight(0xff9a48,0,9,1.6);if(!V8.luzCasa){luz.castShadow=false;scene.add(luz);V8.luzCasa=luz;}
   const INFO=[],ja={};
   for(const c of CASAS){
-    const ix=V8.casas.indexOf(c),co=Math.cos(c.ry),si=Math.sin(c.ry),FL=c.FL,W=c.w,D=c.d,H=Math.min(3.5,c.h),dx=-W/4,e=.1,w=W/2-e,d=D/2-e,n=ja[c.id]=(ja[c.id]||0)+1;
+    const ix=V8.casas.indexOf(c),co=Math.cos(c.ry),si=Math.sin(c.ry),FL=c.FL,W=c.w,D=c.d,H=c.id==='taverna'?2.6:Math.min(3.5,c.h),dx=-W/4,e=.1,w=W/2-e,d=D/2-e,n=ja[c.id]=(ja[c.id]||0)+1;
     const mundo=(x,z)=>[c.x+x*co+z*si,c.z-x*si+z*co],local=(x,z)=>{const a=x-c.x,b=z-c.z;return[a*co-b*si,a*si+b*co];};
     const L=new Map(),em=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;};
     const Mw=(x,y,z,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>{const[a,b]=mundo(x,z);return M4(a,FL+y,b,rx,c.ry+ry,rz,sx,sy,sz);};
@@ -72167,6 +72169,22 @@ const V8dom=[];
       it.push([.2,-.2,1.1,'A mesa posta',()=>{showDialogue('A mesa posta','Dois pratos. Um com migalha de pão fresco, de hoje. A vela baixou um dedo desde ontem. A cadeira está fora do lugar, virada para a porta, como quem espera alguém entrar.');grantLore('casaVazia');}]);
       it.push([-w+.5,d-1.2,1.1,'O catre',()=>showDialogue('O catre','O lençol está esticado, mas morno no meio. Debaixo do travesseiro, um pente de osso com fios de cabelo de muitas cores.')]);
       col.push([.2,-.2,.62,.4],[-.9,.6,.25,.25],[-w+.5,d-1.2,.45,.95],[.0,-d+.17,.72,.16]);
+    }else if(T==='taverna'){
+      /* a Taverna do Sino Partido: lareira, balcão, barris, duas mesas e a cama do canto */
+      caixa(rochaM,1.0,1.4,1.7,-w+.5,.7,-1.4,0,.75);caixa(brasaM,.6,.05,.05,-w+1.0,.25,-1.4);caixa(pretoM,.06,.7,.9,-w+1.0,.5,-1.4,0,1);obj('panela',-w+1.25,0,-.45,0,1.1);
+      caixa(madF,2.6,1.05,.55,2.0,.52,-1.9,0,.8);caixa(madF,2.8,.06,.7,2.0,1.08,-1.9,0,.9);prat(2.0,-d+.17,0,2.4,1.5);for(let k=0;k<6;k++)obj(k%2?'jarra':'pote',1.0+k*.4,1.6,-d+.2,0,.6);
+      for(let k=0;k<3;k++)obj('barril',w-.45,0,-2.6+k*.9,0,1.1);
+      for(const[x,z]of[[-.9,-.7],[1.0,.6]]){mesa(x,z,1.4,.8);for(const s of[-1,1])obj('banco',x,0,z+s*.7,0,1);vela(x+.3,.81,z);}lp=vela(1.2,1.11,-1.9);
+      cama(w-.6,d-1.2);obj('caixote',w-.5,0,.4,0,1);
+      it.push([-w+1.2,-1.4,1.3,'A lareira',()=>showDialogue('A lareira','A pedra da lareira tem um sino riscado, com a boca partida. Alguém riscou de novo por cima, mais fundo, como quem conserta.')]);
+      col.push([-w+.5,-1.4,.5,.85],[2.0,-1.9,1.3,.3],[w-.45,-1.7,.45,1.35],[-.9,-.7,.72,.42],[1.0,.6,.72,.42],[w-.6,d-1.2,.55,1.0]);
+    }else if(T==='cabana'){
+      /* a sua cabana: cama, fogãozinho, baú e mesa */
+      cama(w-.6,-d+1.05);caixa(rochaM,.9,1.0,.8,-w+.5,.5,-d+.45,0,.75);caixa(brasaM,.4,.04,.04,-w+.5,.3,-d+.86);cil(ferF,.2,.17,.22,-w+.5,1.12,-d+.45,0,0,0,.6,12);
+      caixa(madF,1.0,.55,.6,-w+.55,.28,d-.45,0,.8);caixa(madF,1.06,.08,.66,-w+.55,.6,d-.45,0,.9);for(const s of[-1,1])caixa(ferF,.05,.5,.62,-w+.55+s*.35,.3,d-.45,0,.5);
+      mesa(.2,.0,1.1,.7);obj('banco',.2,0,.55,0,.9);lp=vela(.4,.81,-.1);banco=[.2,.55,Math.PI];
+      it.push([.2,.0,1.0,'A mesa',()=>showDialogue('A mesa','Uma cadeira só. A outra você nunca comprou. Na madeira, o risco que você fez no primeiro dia, para contar os dias. Parou no nono.')]);
+      col.push([w-.6,-d+1.05,.55,1.0],[-w+.5,-d+.45,.5,.45],[-w+.55,d-.45,.55,.35],[.2,.0,.6,.4]);
     }
     /* ---- a porta: quatro tábuas numa dobradiça; fecha e tranca no sino da noite ---- */
     const porta=new T3.Group(),[hx,hz]=mundo(dx-.5,D/2+.02);porta.position.set(hx,FL+.04,hz);porta.rotation.y=c.ry;
@@ -72197,7 +72215,7 @@ const V8dom=[];
   let T0=0;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);const p=player.pos,on=player.zone==='vila';let perto=null;
     for(const q of INFO){const dd=on?hyp(p.x-q.c.x,p.z-q.c.z):1e9,v=dd<16;if(q.vis!==v){q.vis=v;for(const o of q.G)if(o!==q.porta)o.visible=v;}
       /* de longe, sem o interior, a porta fica fechada: ninguém vê a casa vazia pelo vão */if(!v){if(q.an!==0){q.an=0;q.porta.rotation.y=q.c.ry;}q.porta.visible=on;continue;}
-      q.aberta=!V8.trancada();const alvo=q.aberta?-1.45:0;q.an+=(alvo-q.an)*Math.min(1,dt*3);q.porta.rotation.y=q.c.ry+q.an;
+      q.aberta=q.c.sempre?true:!V8.trancada();const alvo=q.aberta?-1.45:0;q.an+=(alvo-q.an)*Math.min(1,dt*3);q.porta.rotation.y=q.c.ry+q.an;
       const ali=q.dentro(p.x,p.z,.3);if(dd<9&&(!perto||ali))perto=q;
       const v_=q.banco&&(q.c.gente||[]).find(g=>g.dentro&&!g.dead);
       if(q.mora&&q.mora!==v_){q.mora.emCasa=null;q.mora=null;}
@@ -72231,6 +72249,38 @@ const V8dom=[];
   const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);for(const v of residents)if(v.casaAntiga)v.g.visible=player.zone==='vila'&&v.casaAntiga.vis;};
   const _se=V8.saveExtra;V8.saveExtra=()=>({...(_se?_se():{}),casasAntigas:{...ach}});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{if(_ax)_ax(d);const q=d&&d.casasAntigas||{};for(const k in ach)delete ach[k];Object.assign(ach,q);};
+}
+
+/* ---------- V8.28c — A TAVERNA E A SUA CABANA, NO LUGAR ----------
+   As duas últimas que entravam por tela preta. Agora a porta abre na própria casa e o que
+   se fazia na sala de outra zona (sopa, cama, notícia, fogãozinho, baú) acontece lá dentro.
+   Não trancam no sino: a taverna fica aberta para quem chega tarde, e a cabana é sua.
+   Quem pergunta "estou na taverna?" pergunta também V8.dentroDe (murmúrio, bardo, conversa,
+   preparo na cozinha). Móveis em 88f; marcação em 15b. */
+{
+  const Q=id=>(V8.vilaDentro||[]).find(q=>q.c.id===id),hyp=Math.hypot;
+  const L={taverna:{cx:1000,cz:-256,sx:8.5,sz:6,it:{'Falar com o taverneiro':[2.0,-1.2],'Comer sopa quente':[1.0,-1.35],'Dormir na cama do canto':[q=>q.w-.6,q=>q.d-1.2]},
+              gente:[[4.6,-3.4,2.0,-2.8,Math.PI*0],[-2.5,-3.2,-.9,-1.45,0],[1.5,-1.4,-.9,.05,Math.PI],[3.4,2.4,1.0,1.3,Math.PI]]},
+           cabana:{cx:1070,cz:-256,sx:5.5,sz:4.5,it:{'Dormir na sua cama':[q=>q.w-.6,q=>-q.d+1.05],'Cozinhar no fogãozinho':[q=>-q.w+.5,q=>-q.d+1.05],'Baú de itens (guardar / retirar)':[q=>-q.w+.55,q=>q.d-1.0]},gente:[]}};
+  const val=(f,q)=>typeof f==='function'?f(q):f;
+  for(const id in L){const q=Q(id),o=L[id];if(!q)continue;
+    const dentro=()=>q.vis&&q.dentro(player.pos.x,player.pos.z,.2);
+    /* quem mora ou bebe ali: do mesmo jeito, só que dentro da casa da vila */
+    const novo={};
+    for(const v of residents){if(v.zone!==id)continue;const ox=v.pos.x-o.cx,oz=v.pos.z-o.cz;const g=o.gente.find(e=>hyp(e[0]-ox,e[1]-oz)<.3);
+      const[u,w]=g?[g[2],g[3]]:[ox*(q.w-.6)/o.sx,oz*(q.d-.6)/o.sz];const[x,z]=q.mundo(u,w);novo[ox.toFixed(1)+'_'+oz.toFixed(1)]=[u,w];
+      v.zone='vila';v.pos.set(x,0,z);v.home.set(x,0,z);v.g.position.set(x,q.FL+.1,z);v.yaw=q.c.ry+(g?g[4]:0);v.g.rotation.y=v.yaw;v.casaAntiga=q;}
+    /* o que se fazia lá: mesmo efeito, no lugar certo da casa */
+    for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];
+      if(it.zone==='vila'&&it.label==='Entrar — '+ZONES[id].name){interactables.splice(i,1);continue;}
+      if(it.zone!==id)continue;if(it.label==='Sair para a vila'){interactables.splice(i,1);continue;}
+      const ox=it.x-o.cx,oz=it.z-o.cz,e=o.it[it.label],k=novo[ox.toFixed(1)+'_'+oz.toFixed(1)];
+      const[u,w]=e?[val(e[0],q),val(e[1],q)]:k||[ox*(q.w-.6)/o.sx,oz*(q.d-.6)/o.sz];const[x,z]=q.mundo(u,w);
+      const c0=it.cond;it.zone='vila';it.x=x;it.z=z;it.r=Math.min(it.r,1.5);it.cond=()=>dentro()&&(!c0||c0());}
+  }
+  /* onde o jogador está, para o código que perguntava pela zona */
+  V8.dentroDe=null;const qs=['taverna','cabana'].map(Q).filter(Boolean);
+  const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);let d=null;if(player.zone==='vila')for(const q of qs)if(q.vis&&q.dentro(player.pos.x,player.pos.z,.1))d=q.c.id;V8.dentroDe=d;};
 }
 
 /* ---------- V8.24c — FERRUGAL: A OBRA ----------
@@ -74155,7 +74205,7 @@ preparos:{
   /* ---- onde se prepara ---- */
   const quiteria=()=>{const v=V8.corpoDe&&V8.corpoDe.quiteria;return v&&!v.dead&&!v.dentro&&player.zone==='vila'&&hyp(player.pos.x-v.pos.x,player.pos.z-v.pos.z)<3.2;};
   const EST={fogo:['na fogueira',()=>player.zone==='vila'&&!!(V8.pertoFogo&&V8.pertoFogo())],
-             taverna:['na cozinha da taverna',()=>player.zone==='taverna'],
+             taverna:['na cozinha da taverna',()=>naZona('taverna')],/* a taverna abre no lugar (88fb) */
              benzedeira:['na bancada da benzedeira, com ela ao lado',quiteria]};
   const onde=r=>r.est.map(e=>EST[e][0]).join(' ou ');
   const aqui=r=>r.est.some(e=>EST[e][1]());
