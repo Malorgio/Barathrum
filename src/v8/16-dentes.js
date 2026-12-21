@@ -107,20 +107,11 @@
   const _d=V8.dentes;
   V8.dentes=(x,z)=>{const D=_d(x,z);if(D.verde>0){const [t,l]=VL.em(x,z),a=Math.floor(t/36),b=Math.floor((l+500)/28),hs=hash2?hash2(a,b):((Math.sin(a*12.9+b*78.2)*43758.5)%1+1)%1;
       const se=Math.min(Math.abs(t/36-a-.5),Math.abs((l+500)/28-b-.5));D.campo=hs*ss(.40,.47,se)*ss(260,330,t)*(1-ss(560,620,t));D.sebe=ss(.44,.5,se)*ss(260,330,t)*(1-ss(560,620,t));}return D;};
-  V8.valeMalhas=()=>{const g=new V8Geo(),C=(r,gg,b)=>[r,gg,b];
+  V8.valeMalhas=(altF=alt)=>{const g=new V8Geo(),C=(r,gg,b)=>[r,gg,b],alt=altF;
     const vtx=(x,y,z,nx,ny,nz,c)=>g.v(x,y,z,nx,ny,nz,0,0,c);
     const fita=(pts,larg,cor,dy=0)=>{let p0=-1;for(let i=0;i<pts.length;i++){const[x,y,z]=pts[i],[x2,,z2]=pts[Math.min(pts.length-1,i+1)],[x1,,z1]=pts[Math.max(0,i-1)];let dx=x2-x1,dz=z2-z1;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const w=typeof larg==='function'?larg(i/(pts.length-1)):larg;
         const a=vtx(x-dz*w,y+dy,z+dx*w,0,1,0,cor(i/(pts.length-1),0)),b=vtx(x+dz*w,y+dy,z-dx*w,0,1,0,cor(i/(pts.length-1),1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
-    /* o rio: nasce no pé da cachoeira, desce em curvas e some atrás do terraço da vila */
-    const rio=[];for(let t=640;t>=228;t-=4){const l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l);rio.push([x,alt(x,z)+.55,z,t]);}
-    fita(rio,u=>mix(2.6,5.2,u),(u,s)=>{const k=.85+.3*fbm(u*40,s,2);return C(.30*k,.36*k,.38*k);/* devolve o céu: cinza-azulado, nunca preto */});
-    /* cascalho claro nas margens */
-    fita(rio,u=>mix(5,9,u),(u,s)=>C(.15,.15,.14),-.05);
-    /* a cachoeira do Circo do Sino: desce o degrau, branca no meio e cinza na borda */
-    const ca=[];for(let t=800;t>=636;t-=3){const l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l);ca.push([x,alt(x,z)+1.0,z]);}
-    fita(ca,u=>mix(3.2,7.5,u*u),(u,s)=>{const f=ss(.0,.5,u)*ss(1,.5,u),k=mix(.55,.78,f)*(.9+.2*fbm(u*60,s*3,2));return C(k*.95,k,k*1.03);});
-    /* bacia de espuma no pé */
-    {const[t,l]=[640,VL.rioLat(640)*.8],[x,z]=VL.ponto(t,l),y=alt(x,z)+.7,c0=vtx(x,y,z,0,1,0,C(.58,.6,.62));for(let i=0;i<=16;i++){const a=i/16*6.2832;vtx(x+Math.cos(a)*11,y,z+Math.sin(a)*8,0,1,0,C(.26,.30,.31));if(i)g.i.push(c0,c0+i,c0+i+1);}}
+    /* rio, cachoeira e chão do vale moram em 21-vale.js, numa malha própria */
     /* caixa com telhado de duas águas: casa, celeiro, capela */
     const casa=(t,l,w,d,hp,ht,ry,cp,ct)=>{const[x,z]=VL.ponto(t,l),y0=alt(x,z)-1,cs=Math.cos(ry),sn=Math.sin(ry),P=(a,b,y)=>[x+a*cs-b*sn,y,z+a*sn+b*cs];
       const face=(p,n,c)=>{const b=g.count;for(const q of p)vtx(q[0],q[1],q[2],n[0],n[1],n[2],c);g.q(b,b+1,b+2,b+3);};

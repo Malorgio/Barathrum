@@ -94,7 +94,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Aprovação do Felipe: nomes, vale de referência, referências e caminho técnico (20/12)
 - [x] Fase 2, norte: crista desenhada e falas (prévia 58 aprovada em 21/12)
 - [x] Fase 2, sul: paredes do vale da estrada; prévia 60 e nomes aprovados (21/12)
-- [ ] Fase 3: vale do Rio Frio, composição no jogo (prévia 61). Decidir: mirante na muralha norte e malha própria com textura para o vale
+- [x] Fase 3: vale do Rio Frio em malha própria com textura, mata, rio e cachoeira (prévias 62 a 64)
+- [ ] Vale do Rio Frio: aprovar as prévias; construir o mirante na muralha norte; medir FPS com uma cópia só no M1
 - [ ] Fases 2 a 8: silhueta desenhada, vale suíço, rocha, neve, vegetação e água, luz e clima, LOD e desempenho
 
 ## Modelagem (`POLIGONOS.md`)

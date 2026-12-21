@@ -8,7 +8,7 @@
 |---|---:|
 | 1. Auditoria do horizonte | 100%, aprovada pelo Felipe em 20/12 (falta só FPS com uma cópia do jogo) |
 | 2. Geografia nomeada e silhueta | 100%: prévias 58 e 60 e nomes aprovados (21/12) |
-| 3. Vale suíço de referência em prévia | 40%: composição do vale do Rio Frio no jogo (prévia 61); acabamento ainda não chega ao padrão |
+| 3. Vale suíço de referência em prévia | 75%: malha própria com textura, mata, rio e cachoeira (prévias 62 a 64); falta aprovação e o mirante |
 | 4. Rocha com estrato e PBR | 0% |
 | 5. Neve por sombra, vento e inclinação | 0% |
 | 6. Vegetação por altitude e água de degelo | 0% |
@@ -219,3 +219,43 @@ A causa é a mesma: o vale está desenhado no anel do horizonte, que tem um vér
 - cachoeira com espuma e névoa.
 
 Isso junta as fases 4, 5 e 6 neste vale. O vale vira a prova de qualidade, que depois se espalha para o resto da cadeia.
+
+## 12. Fase 3: o vale do Rio Frio em malha própria
+
+Aprovado em 21/12 fazer a malha própria (`src/v8/21-vale.js`).
+
+**O que entrou:**
+- **Chão próprio** num retângulo de 660 × 1.120 m ao longo do vale. Tem 3 m entre vértices ao longo do vale e de 4 a 9 m para o lado, mais fino no meio. São 79.800 triângulos. O anel deixa de desenhar esse retângulo. Nas bordas a malha repete a altura e a cor do anel, com uma saia de 14 m, para não ficar emenda nem fresta.
+- **Relevo novo:**
+  - estrato em degraus e crista quebrada nas encostas íngremes;
+  - leito do rio cavado 1,5 m abaixo do pasto;
+  - pequenas ondulações no fundo.
+- **Textura** projetada nos três eixos, sem esticar em parede. As três são do Poly Haven, CC0, já creditadas em `docs/CREDITOS.md`:
+  - `rock_wall_08`: rocha, com estrato inclinado e quebrado;
+  - `aerial_grass_rock`: pasto em parcelas de pasto e feno;
+  - `forrest_ground_01`: chão de mata.
+  - Uma mancha grande por cima quebra a repetição.
+- **Neve** decidida por inclinação, face norte e altura acima do fundo, e não mais por faixa só. É a primeira prova da fase 5.
+- **3.472 coníferas** em três andares de cone, só onde a mata cabe. Ficam mais espaçadas no alto, com tons variados.
+- **O Rio Frio:**
+  - água de verdade, que devolve o céu e corre;
+  - nível sempre descendo, 60 cm abaixo da margem.
+- **A cachoeira do Circo do Sino:** lâmina com filetes que escorrem e um véu de água no pé.
+- **Casas, capela, ponte, celeiros e ruína:** passaram para a altura nova do chão.
+
+**Prévias:**
+- `previas/62-vale-malha-propria-antes-depois.jpg`: o vale no anel (prévia 61) contra a malha própria. Mostra 12 h com céu limpo, 12 h com ar zerado e 18 h 30.
+- `previas/63-vale-malha-propria-mirante.jpg`: a grade completa do mirante.
+- `previas/64-vale-malha-propria-tele.jpg`: a teleobjetiva (28°).
+
+**Custo:**
+- O vale soma ~154 mil triângulos (79.800 do chão e ~73 mil das árvores), e a cena vai de 1,2–1,8 milhão para 1,4–1,9 milhão.
+- Chão e árvores agora saem do quadro quando a câmera não olha para eles.
+- O A/B com o build anterior não deu conclusão. Duas outras cópias do jogo estavam abertas, e o mesmo build variou de 12 a 33 FPS. Na primeira rodada o depois veio mais lento, na segunda não.
+- **É o item mais urgente da fase 8: medir com uma cópia só no M1.** Se pesar, há duas saídas: árvores longe em impostor e chão mais aberto nas cristas.
+
+**Falta, com honestidade:**
+- Com névoa e céu limpo o fundo do vale ainda vela muito. O ar de dia claro de montanha é da fase 7.
+- O paredão do circo é uma parede escura e contínua. Pede saliências, cornijas e escorrimento.
+- A cachoeira é uma lâmina reta. Pede degraus e respingo.
+- Visto da vila no chão, o vale não aparece; só do mirante proposto, que ainda não existe.
