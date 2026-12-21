@@ -165,6 +165,6 @@
     const o=AU.onda.value;if(player.swimming){const v=hyp(player.vel.x,player.vel.z);if((o.z+=dt)>2.4||o.w<=.01&&v>.2){o.x=player.pos.x;o.y=player.pos.z;o.z=0;}o.w=Math.min(1,.25+v*.4);}else{o.z+=dt;o.w=Math.max(0,o.w-dt*.4);}};
   V8.agita=(x,z,k)=>{const o=AU.onda.value;o.x=x;o.y=z;o.z=0;o.w=k;};
   /* água batendo na margem: gravação real, só perto */
-  let lm=null;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!realAudio.ready||!ambMaster)return;if(!lm&&realAudio.buffers.margem){const ac=audioCtx,s=ac.createBufferSource();s.buffer=realAudio.buffers.margem;s.loop=true;const g=ac.createGain();g.gain.value=0;s.connect(g);g.connect(ambMaster);s.start();lm=g;}
+  let lm=null;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!realAudio.ready||!ambMaster)return;if(!lm&&realAudio.buffers.margem){const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers.margem);s.loop=true;const g=ac.createGain();g.gain.value=0;s.connect(g);g.connect(ambMaster);s.start();lm=g;}
     if(lm){const d=hyp(player.pos.x-LAGOA.x,player.pos.z-LAGOA.z),k=player.zone==='vila'?clamp(1-(d-18)/34,0,1):0;lm.gain.setTargetAtTime(k*.34*(V8.submerso?0:1),audioCtx.currentTime,.4);const L=realAudio.loops.fire;if(L&&player.zone==='vila'){const f=Math.max(0,1-hyp(player.pos.x-px0,player.pos.z-pz0)/13,(1-hyp(player.pos.x+60.5,player.pos.z-115.2)/8)*.6);if(f>0&&!V8.submerso)L.g.gain.setTargetAtTime(f*.4,audioCtx.currentTime,.5);}}};
 }

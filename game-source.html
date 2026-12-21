@@ -2471,7 +2471,7 @@ function makeDwarf(x,z,o={}){
   return v;
 }
 let borin=null;
-let hammerTimer=0;
+let hammerTimer=0,hammerN=0;
 /* ---- STONERANGE: círculo druídico ---- */
 const STONE={x:92,z:30};
 let druidRef=null;
@@ -6401,9 +6401,10 @@ function frame(){
   updateLoot(dt);updateBursts(dt);
   if(player.blessing>0)player.blessing-=dt;
   hammerTimer-=dt;
-  if(hammerTimer<=0){hammerTimer=1.15+Math.random()*0.5;
-    if(player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<26)
-      noiseBurst(0.09,3200,0.14);}
+  if(hammerTimer<=0){/* o ferreiro bate em sessões de 5 a 9 golpes e descansa; só no horário de trabalho */
+    hammerTimer=(++hammerN)%7===0?9+Math.random()*16:1.1+Math.random()*0.45;
+    const hh=dayCycle.hour;if(player.zone==='vila'&&hh>7.5&&hh<17.5&&weather.cur.storm<.5&&Math.hypot(player.pos.x-25,player.pos.z+6)<30){
+      if(!(V8.som&&realAudio.buffers.sword&&V8.som('sword',25,-6,{v:.16,rate:1.32+Math.random()*.1,ref:5,max:40})))noiseBurst(0.06,1300,0.05);}}
   /* fire + ash */
   const ap=ashGeo.attributes.position;
   for(let i=0;i<ashN;i++){let y=ap.getY(i)-dt*0.55;if(y<0)y=26;ap.setY(i,y);

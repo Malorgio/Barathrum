@@ -392,7 +392,7 @@
    const _toca=V8.tocaSino;V8.tocaSino=function(x,z,forte=1){if(Math.hypot(x,z+42)<14&&player.zone==='vila'){V8.sinoT=Math.max(V8.sinoT||0,22*forte);const bx=0,bz=Zv(4),d=Math.hypot(player.pos.x-bx,player.pos.z-bz);
        if(d<220&&V8.som('sinoIgreja',bx,bz,{v:1.0*forte,ref:30,max:230,prio:3})){if(d>18)V8.ouve&&V8.ouve('o sino de St. Cuthbert, '+(d>70?'longe':'perto'),bx,bz);return;}}return _toca(x,z,forte);};
    let laco=null,lacoG=null,cantoT=40,cantoDia=-1;
-   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=realAudio.buffers.naveSilencio;laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
+   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=V8.semEmenda(realAudio.buffers.naveSilencio);laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
    V8.naNave=()=>V8.naIgreja(player.pos.x,player.pos.z)&&player.zone==='vila';
    let t=0,eraD=false;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);t+=dt;if(t<.1)return;const dd=t;t=0;
      const den=dentroCam(),pt=den||perto(),n=uLuz.value,dia=dayCycle.daylight||0;halos.visible=pt;feixes.visible=den&&dia>.3;poeira.visible=den;

@@ -55516,7 +55516,7 @@ function makeDwarf(x,z,o={}){
   return v;
 }
 let borin=null;
-let hammerTimer=0;
+let hammerTimer=0,hammerN=0;
 /* ---- STONERANGE: círculo druídico ---- */
 const STONE={x:92,z:30};
 let druidRef=null;
@@ -59446,9 +59446,10 @@ function frame(){
   updateLoot(dt);updateBursts(dt);
   if(player.blessing>0)player.blessing-=dt;
   hammerTimer-=dt;
-  if(hammerTimer<=0){hammerTimer=1.15+Math.random()*0.5;
-    if(player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<26)
-      noiseBurst(0.09,3200,0.14);}
+  if(hammerTimer<=0){/* o ferreiro bate em sessões de 5 a 9 golpes e descansa; só no horário de trabalho */
+    hammerTimer=(++hammerN)%7===0?9+Math.random()*16:1.1+Math.random()*0.45;
+    const hh=dayCycle.hour;if(player.zone==='vila'&&hh>7.5&&hh<17.5&&weather.cur.storm<.5&&Math.hypot(player.pos.x-25,player.pos.z+6)<30){
+      if(!(V8.som&&realAudio.buffers.sword&&V8.som('sword',25,-6,{v:.16,rate:1.32+Math.random()*.1,ref:5,max:40})))noiseBurst(0.06,1300,0.05);}}
   /* fire + ash */
   const ap=ashGeo.attributes.position;
   for(let i=0;i<ashN;i++){let y=ap.getY(i)-dt*0.55;if(y<0)y=26;ap.setY(i,y);
@@ -66974,6 +66975,10 @@ class V8Geo{
    Toda criatura fala de um ponto do mundo: direção, distância, abafamento e eco.
    No máximo 14 vozes; quem ameaça tem prioridade e a trilha recua para ela. */
 {
+  /* laço sem emenda: o fim de uma gravação raramente casa com o começo, e a volta estala.
+     Funde o último meio segundo no começo (potência constante) e encurta o laço. Uma vez por gravação. */
+  const semE=new Map();V8.semEmenda=b=>{if(!b||!audioCtx)return b;if(semE.has(b))return semE.get(b);const sr=b.sampleRate,N=Math.min(sr*.5|0,b.length/4|0),L=b.length-N,o=audioCtx.createBuffer(b.numberOfChannels,L,sr);
+    for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),e=o.getChannelData(c);e.set(d.subarray(0,L));for(let i=0;i<N;i++){const t=i/N;e[i]=d[i]*Math.sin(t*Math.PI/2)+d[L+i]*Math.cos(t*Math.PI/2);}}semE.set(b,o);return o;};
   const grupos={},vivo=[];let verb=null,sendG=null;V8.duck=0;V8.calaT=0;V8.ultimoSom=null;
   const acha=n=>{if(grupos[n]&&grupos[n].length)return grupos[n];const L=Object.keys(realAudio.buffers).filter(k=>k===n||k.replace(/\d+$/,'')===n);if(realAudio.ready)grupos[n]=L;return L;};
   const eco=()=>{if(verb)return;const ac=audioCtx,N=ac.sampleRate*2.2|0,b=ac.createBuffer(2,N,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/N,3.2)*(i<600?i/600:1);}
@@ -67154,7 +67159,7 @@ const V8dom=[];
     poe(e);}
   /* ================= URSO — ergue-se antes de esmagar ================= */
   function urso(e,dt){if(recua(e,dt))return;const d=pd(e),q=(e.pz=e.pz||{p:{}}).p,perto=emCampo()&&!seguro()&&!V8.noFogo();e.hurtT=Math.max(0,e.hurtT-dt);e.tm=(e.tm||0)-dt;q.ergue=q.agacha=q.rosna=q.deita=q.fareja=0;e.pz.manca=e.hp<e.maxHp*.35?1:0;
-    const pes=()=>{if((e.cs=(e.cs||0)-dt*Math.max(.3,e.sp))<0){e.cs=1.1;V8.som('queda',e.pos.x,e.pos.z,{v:.35,rate:.7,ref:8,prio:1});if(d<9)camShake=Math.max(camShake,.05);}};
+    const pes=()=>{if(e.sp<.6||d>40)return;if((e.cs=(e.cs||0)-dt*e.sp)<0){e.cs=1.1;V8.som('queda',e.pos.x,e.pos.z,{v:.3,rate:.7,ref:6,max:45,prio:1});if(d<9)camShake=Math.max(camShake,.05);}};
     switch(e.m){
       case'aviso':vira(e,paraP(e),1.6,dt);q.ergue=1;if(e.tm<0){if(d>15||!perto||V8.tocha()&&e.hp===e.maxHp&&R()<.5){e.m='';e.calmo=14;}else{e.m='segue';e.tm=9;}}break;
       case'segue':anda(e,player.pos.x,player.pos.z,5.2,2.1,dt,{ac:2,r:.9});pes();q.rosna=.6;if(d<3.2){if(R()<.5){e.m='ergue';e.tm=1.15;avisa(e,'urso',{rate:.8,legenda:'o urso se ergue'});}else{e.m='prep';e.tm=.7;avisa(e,'urso',{rate:1.05});}}else if(e.tm<0||d>30||!perto){e.m='';e.calmo=8;}break;
@@ -67354,7 +67359,7 @@ const V8dom=[];
     let nev=null,nd=52;for(const e of enemies)if(e.especie&&!e.dead&&e.zone==='vila'){const d=hyp(e.pos.x,e.pos.z);if(d<nd+20&&hyp(e.pos.x-px,e.pos.z-pz)<70){nev=e;break;}}const tenso=!!nev||weather.cur.fog>.028&&dayCycle.isNight;
     for(const a of V8dom){if(a.morto)continue;const p=a.pz.p,d=hyp(px-a.pos.x,pz-a.pos.z);a.t-=dt;a.med=Math.max(0,a.med-dt);for(const k of['deita','senta','coca','sacode','rosna','fareja','agacha'])p[k]=0;a.pz.pasta=0;a.pz.alert=false;a.pz.orelha=0;let vx=null,vz=null,v=0;if(d>75){continue;}
       const noite=h>a.pr+18.6||h<5.4+a.pr*.5,ruim=player.karma<-20||a.lembra>gameDay,ameaca=(pv>5||player.atkT>0||ruim||V8.carga)&&d<(MED[a.kind]||0)*(player.atkT>0?2.2:1.35);
-      if(ameaca&&a.med<=0){a.med=2+R()*1.6;a.fa=Math.atan2(a.pos.x-px,a.pos.z-pz);if(a.kind==='galinha'){V8.som('galinhaSusto',a.pos.x,a.pos.z,{v:.5,max:30});for(const b of V8dom)if(b.kind==='galinha'&&b!==a&&!b.morto&&hyp(b.pos.x-a.pos.x,b.pos.z-a.pos.z)<4){b.med=1.6;b.fa=a.fa+(R()-.5)*2;}}else if(a.kind==='gato'&&d<2.4)V8.som('gato2',a.pos.x,a.pos.z,{v:.5});else if(R()<.5)V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.5,rate:1.1});}
+      if(ameaca&&a.med<=0){a.med=2+R()*1.6;a.fa=Math.atan2(a.pos.x-px,a.pos.z-pz);if(a.kind==='galinha'){V8.som('galinhaSusto',a.pos.x,a.pos.z,{v:.5,max:30});for(const b of V8dom)if(b.kind==='galinha'&&b!==a&&!b.morto&&hyp(b.pos.x-a.pos.x,b.pos.z-a.pos.z)<4){b.med=1.6;b.fa=a.fa+(R()-.5)*2;}}else{const ag=performance.now()*.001;if(a.kind==='gato'){if(d<1.8&&!(ag<(a.vozT||0))){a.vozT=ag+40+R()*30;V8.som('gato2',a.pos.x,a.pos.z,{v:.28,max:18});}}else if(R()<.5&&!(ag<(a.vozT||0))){a.vozT=ag+12+R()*10;V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.45,rate:1.1});}}}
       if(a.med>0){if(a.kind==='galinha'&&R()<dt*5)a.fa+=(R()-.5)*2.6;vx=a.pos.x+Math.sin(a.fa)*5;vz=a.pos.z+Math.cos(a.fa)*5;v=a.kind==='galinha'?3.4:a.kind==='gato'?6:3.2;}
       else if(tenso&&a.kind==='cachorro'){const A=nev?Math.atan2(nev.pos.x-a.pos.x,nev.pos.z-a.pos.z):Math.atan2(a.pos.x,a.pos.z);a.yaw+=clamp(wrap(A-a.yaw),-4*dt,4*dt);p.rosna=1;a.pz.alert=true;if(a.t<0){a.t=2.5+R()*5;V8.som(R()<.4?'rosnado':'late',a.pos.x,a.pos.z,{v:.6,ref:10,prio:1,legenda:nev&&R()<.5?'os cães latem para o '+V8.rumo(nev):null});}}
       else if(tenso&&!noite){a.pz.alert=true;if(a.pen&&a.t<0){a.t=4+R()*6;V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.35,rate:.9});}}
@@ -68109,7 +68114,7 @@ const V8dom=[];
       else if(s.mode==='fogueira')m.foco=v.sal?Math.atan2(-295.4-v.pos.x,2253.4-v.pos.z)+(R()-.5)*.4:hyp(v.pos.x,v.pos.z)<11?Math.atan2(-v.pos.x,-v.pos.z)+(R()-.5)*.3:Math.atan2(28-v.pos.x,21-v.pos.z)+(R()-.5);
       else if(s.mode==='mercado')m.foco=(b=>Math.atan2(b[0]-v.pos.x,b[1]-v.pos.z))((V8.bancas||[[9,16.7]]).reduce((a,c)=>hyp(c[0]-v.pos.x,c[1]-v.pos.z)<hyp(a[0]-v.pos.x,a[1]-v.pos.z)?c:a))+(R()-.5)*.5;
       else if(s.mode==='ronda')m.foco=Math.atan2(v.pos.x,v.pos.z)+(R()-.5)*1.4;
-      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.5)V8.som('tabua',v.pos.x,v.pos.z,{v:.22,rate:1.3,ref:3});}
+      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.35)V8.som('tabua',v.pos.x,v.pos.z,{v:.14,rate:1.25+R()*.15,ref:3,max:22});}
       else if(s.mode==='trabalho'||s.mode==='forja'){if(m.base===undefined||m.bx!==s.x){m.base=Math.abs(Math.sin(s.x*7.1+s.z*3.3))*TAU;m.bx=s.x;}m.foco=m.base+(R()-.5)*.9;}
       else{if(m.base===undefined||m.bx!==s.x){m.base=Math.atan2(s.x-v.home.x||-s.x,s.z-v.home.z||-s.z);m.bx=s.x;}m.foco=m.base+(R()-.5)*1.6;}}
     const q=m.par;if(q&&(q.dead||q.dentro||!q.parado))m.par=null;const a=m.par?Math.atan2(m.par.pos.x-v.pos.x,m.par.pos.z-v.pos.z):m.foco;v.yaw+=clamp(dif(a,v.yaw),-dt*1.6,dt*1.6);}
@@ -68341,7 +68346,7 @@ const V8dom=[];
     const o=AU.onda.value;if(player.swimming){const v=hyp(player.vel.x,player.vel.z);if((o.z+=dt)>2.4||o.w<=.01&&v>.2){o.x=player.pos.x;o.y=player.pos.z;o.z=0;}o.w=Math.min(1,.25+v*.4);}else{o.z+=dt;o.w=Math.max(0,o.w-dt*.4);}};
   V8.agita=(x,z,k)=>{const o=AU.onda.value;o.x=x;o.y=z;o.z=0;o.w=k;};
   /* água batendo na margem: gravação real, só perto */
-  let lm=null;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!realAudio.ready||!ambMaster)return;if(!lm&&realAudio.buffers.margem){const ac=audioCtx,s=ac.createBufferSource();s.buffer=realAudio.buffers.margem;s.loop=true;const g=ac.createGain();g.gain.value=0;s.connect(g);g.connect(ambMaster);s.start();lm=g;}
+  let lm=null;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!realAudio.ready||!ambMaster)return;if(!lm&&realAudio.buffers.margem){const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers.margem);s.loop=true;const g=ac.createGain();g.gain.value=0;s.connect(g);g.connect(ambMaster);s.start();lm=g;}
     if(lm){const d=hyp(player.pos.x-LAGOA.x,player.pos.z-LAGOA.z),k=player.zone==='vila'?clamp(1-(d-18)/34,0,1):0;lm.gain.setTargetAtTime(k*.34*(V8.submerso?0:1),audioCtx.currentTime,.4);const L=realAudio.loops.fire;if(L&&player.zone==='vila'){const f=Math.max(0,1-hyp(player.pos.x-px0,player.pos.z-pz0)/13,(1-hyp(player.pos.x+60.5,player.pos.z-115.2)/8)*.6);if(f>0&&!V8.submerso)L.g.gain.setTargetAtTime(f*.4,audioCtx.currentTime,.5);}}};
 }
 
@@ -70636,7 +70641,7 @@ const V8dom=[];
    const _toca=V8.tocaSino;V8.tocaSino=function(x,z,forte=1){if(Math.hypot(x,z+42)<14&&player.zone==='vila'){V8.sinoT=Math.max(V8.sinoT||0,22*forte);const bx=0,bz=Zv(4),d=Math.hypot(player.pos.x-bx,player.pos.z-bz);
        if(d<220&&V8.som('sinoIgreja',bx,bz,{v:1.0*forte,ref:30,max:230,prio:3})){if(d>18)V8.ouve&&V8.ouve('o sino de St. Cuthbert, '+(d>70?'longe':'perto'),bx,bz);return;}}return _toca(x,z,forte);};
    let laco=null,lacoG=null,cantoT=40,cantoDia=-1;
-   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=realAudio.buffers.naveSilencio;laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
+   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=V8.semEmenda(realAudio.buffers.naveSilencio);laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
    V8.naNave=()=>V8.naIgreja(player.pos.x,player.pos.z)&&player.zone==='vila';
    let t=0,eraD=false;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);t+=dt;if(t<.1)return;const dd=t;t=0;
      const den=dentroCam(),pt=den||perto(),n=uLuz.value,dia=dayCycle.daylight||0;halos.visible=pt;feixes.visible=den&&dia>.3;poeira.visible=den;

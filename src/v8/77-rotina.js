@@ -117,7 +117,7 @@
       else if(s.mode==='fogueira')m.foco=v.sal?Math.atan2(-295.4-v.pos.x,2253.4-v.pos.z)+(R()-.5)*.4:hyp(v.pos.x,v.pos.z)<11?Math.atan2(-v.pos.x,-v.pos.z)+(R()-.5)*.3:Math.atan2(28-v.pos.x,21-v.pos.z)+(R()-.5);
       else if(s.mode==='mercado')m.foco=(b=>Math.atan2(b[0]-v.pos.x,b[1]-v.pos.z))((V8.bancas||[[9,16.7]]).reduce((a,c)=>hyp(c[0]-v.pos.x,c[1]-v.pos.z)<hyp(a[0]-v.pos.x,a[1]-v.pos.z)?c:a))+(R()-.5)*.5;
       else if(s.mode==='ronda')m.foco=Math.atan2(v.pos.x,v.pos.z)+(R()-.5)*1.4;
-      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.5)V8.som('tabua',v.pos.x,v.pos.z,{v:.22,rate:1.3,ref:3});}
+      else if(s.mode==='espreita'){const p=portaDe(v.pos.x,v.pos.z);m.foco=p?Math.atan2(p.x-v.pos.x,p.z-v.pos.z):m.foco;if(dt&&R()<.35)V8.som('tabua',v.pos.x,v.pos.z,{v:.14,rate:1.25+R()*.15,ref:3,max:22});}
       else if(s.mode==='trabalho'||s.mode==='forja'){if(m.base===undefined||m.bx!==s.x){m.base=Math.abs(Math.sin(s.x*7.1+s.z*3.3))*TAU;m.bx=s.x;}m.foco=m.base+(R()-.5)*.9;}
       else{if(m.base===undefined||m.bx!==s.x){m.base=Math.atan2(s.x-v.home.x||-s.x,s.z-v.home.z||-s.z);m.bx=s.x;}m.foco=m.base+(R()-.5)*1.6;}}
     const q=m.par;if(q&&(q.dead||q.dentro||!q.parado))m.par=null;const a=m.par?Math.atan2(m.par.pos.x-v.pos.x,m.par.pos.z-v.pos.z):m.foco;v.yaw+=clamp(dif(a,v.yaw),-dt*1.6,dt*1.6);}

@@ -2,6 +2,10 @@
    Toda criatura fala de um ponto do mundo: direção, distância, abafamento e eco.
    No máximo 14 vozes; quem ameaça tem prioridade e a trilha recua para ela. */
 {
+  /* laço sem emenda: o fim de uma gravação raramente casa com o começo, e a volta estala.
+     Funde o último meio segundo no começo (potência constante) e encurta o laço. Uma vez por gravação. */
+  const semE=new Map();V8.semEmenda=b=>{if(!b||!audioCtx)return b;if(semE.has(b))return semE.get(b);const sr=b.sampleRate,N=Math.min(sr*.5|0,b.length/4|0),L=b.length-N,o=audioCtx.createBuffer(b.numberOfChannels,L,sr);
+    for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),e=o.getChannelData(c);e.set(d.subarray(0,L));for(let i=0;i<N;i++){const t=i/N;e[i]=d[i]*Math.sin(t*Math.PI/2)+d[L+i]*Math.cos(t*Math.PI/2);}}semE.set(b,o);return o;};
   const grupos={},vivo=[];let verb=null,sendG=null;V8.duck=0;V8.calaT=0;V8.ultimoSom=null;
   const acha=n=>{if(grupos[n]&&grupos[n].length)return grupos[n];const L=Object.keys(realAudio.buffers).filter(k=>k===n||k.replace(/\d+$/,'')===n);if(realAudio.ready)grupos[n]=L;return L;};
   const eco=()=>{if(verb)return;const ac=audioCtx,N=ac.sampleRate*2.2|0,b=ac.createBuffer(2,N,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/N,3.2)*(i<600?i/600:1);}
