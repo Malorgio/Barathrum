@@ -66083,8 +66083,6 @@ class V8Geo{
   let ct=0;const far=[46,118,330];
   /* as casas que abrem (88, 88e, 88f) dizem se quem joga está lá dentro, longe das paredes */
   V8.dentroDeCasa=()=>{const p=player.pos;if(V8.dentro)return true;for(const L of[V8.vilaDentro,V8.salmoura&&V8.salmoura.casasDentro])if(L)for(const q of L)if(q.vis!==false&&q.dentro(p.x,p.z,-.7))return true;return false;};
-  /* as casas que abrem (88, 88e, 88f) dizem se quem joga está lá dentro, longe das paredes */
-  V8.dentroDeCasa=()=>{const p=player.pos;if(V8.dentro)return true;for(const L of[V8.vilaDentro,V8.salmoura&&V8.salmoura.casasDentro])if(L)for(const q of L)if(q.vis!==false&&q.dentro(p.x,p.z,-.7))return true;return false;};
   V8.tickBatch=function(dt){
     if(!built){if(V8.ready&&V8.sweep())V8.buildBatch();return;}
     wetU.value=V8.wet;
