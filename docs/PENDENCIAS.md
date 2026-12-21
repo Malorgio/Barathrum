@@ -35,7 +35,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Casas novas 20% maiores na planta e no pé-direito
 - [x] Rotina: 0 presos e 0 rotas falhas nas janelas medidas (na versão anterior, 6 presos); falta uma observação longa de um dia inteiro
 - [x] Faixa de terra arada com borda reta a sudoeste, vista de cima
-- [ ] Interiores das casas antigas que ainda usam a tela de outra zona (moleiro, ferreiro, casa vazia, taverna, cabana)
+- [x] Casas antigas do moleiro, do ferreiro e a casa vazia abrem no próprio lugar, sem tela preta, com móveis do ofício e quem mora à mesa (21/12)
+- [ ] Taverna e cabana ainda entram por tela preta numa sala de outra zona
 
 ## Outras cidades (`CIDADES.md`, `MAPA-COLOSSAL.md`)
 

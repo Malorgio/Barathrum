@@ -90,6 +90,17 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
 - **Medido no app de teste**: nas 15 casas, entrar pela porta, bater nas paredes, chegar aos cantos e sair; à noite as 15 trancam. Pés a 3 cm do piso dentro das casas. Save dentro de casa volta dentro. O FPS não ficou abaixo da versão anterior em medições alternadas nos mesmos pontos, mas o Mac estava dividido com outras duas cópias do jogo: os números absolutos não valem como medição do M1.
 - Prévia: `previas/42-vila-por-dentro.jpg`.
 
+## As casas antigas por dentro (21/12/2026)
+
+- **No lugar, sem tela preta:** as casas do moleiro, do ferreiro e a casa vazia abriam numa sala de 11 × 9 m em outra zona, maior que a casa por fora. Agora abrem como as casas novas: porta com dobradiça que tranca às 21h, parede de dentro, piso de tábua e colisão nos móveis. São marcadas em `15b-casas-antigas.js`, antes do `16-terreiro.js` baixar o chão debaixo delas. Os móveis ficam em `88f-vila-dentro.js` e quem mora nelas em `88fa-casas-antigas-dentro.js`.
+- **Casa do moleiro:** sacos de farinha, a mó de mão gasta de um lado só e dois pratos na mesa, o dele frio.
+- **Casa do ferreiro:** ferraduras na parede (uma pregada de boca para baixo), pregos, e o catre da filha com os riscos de três em três.
+- **Casa vazia:** a mesa posta com migalha de hoje, a cadeira virada para a porta, e um catre morno no meio.
+- **Quem mora:** a mulher do moleiro e a filha do ferreiro, que viviam na sala da outra zona, ficam à mesa da própria casa e só aparecem com o interior por perto. O baú de antes virou um achado na prateleira, que só se pega uma vez e fica no save.
+- **Testado no app copiado:** nas três casas, entrar pela porta, os pés no piso, parar nas paredes e nos móveis, falar com quem mora, o achado uma vez só, a tranca à noite e o console sem erros. A entrada antiga por tela preta não existe mais para essas três.
+- **Falta:** a taverna e a cabana ainda usam a sala de outra zona.
+- Prévias: `previas/76-casa-do-ferreiro-por-dentro.jpg` e `previas/77-casa-do-moleiro-por-dentro.jpg`.
+
 ## Rotina
 
 - Medido em janelas de 35 s às 7h30 e às 17h30. Versão anterior: 1 preso às 7h30 (Abel) e 5 às 17h30 (Aldonça na fogueira). Com as casas maiores e ainda sem a correção: 1 preso e 4 rotas falhas às 7h30 e 6 presos às 17h30 (a Zulmira entrou na lista, presa na ponta de uma cerca). Depois da correção: 0 presos e 0 falhas nas duas janelas.

@@ -18,7 +18,7 @@
   const SOMB=[];V8.casaConta={};
   CASAS.concat(V8.salmoura.casas).forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
-    const[of,PIS,BASE,TETO]=c0.id?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
+    const[of,PIS,BASE,TETO]=c0.id&&!c0.antiga?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
     const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}if(YF!==null)FL=YF; /* em Salmoura a casa segue no nível dela (c.y); só o que fica fora pisa a tábua */c0.FL=FL;
     const H=of==='celeiro'?3.5:of==='taverna'?2.7:(c0.id?Math.min(3.5,c0.h):Math.min(3.1,c0.h-.6)),AV=PIS>1?.34:0,H2=PIS>1?H+.16+(of==='guarita'?2.1:2.25):H,DT=D+AV*2,WT=W+(of==='sobrado'||of==='taverna'?.3:0);
     const L=new Map(),a=m=>{let l=L.get(m);if(!l)L.set(m,l=[]);return l;},chao=(x,z)=>h_(...mundo(x,z))-FL;
