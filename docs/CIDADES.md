@@ -10,7 +10,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
 | Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
-| Sete Selos, nordeste, 3,0 km | pronta (fase 1) | Garganta, Passo do Selo e o Vale do Pasto; a estrada passa a 62 m da faixa dos interiores |
+| Sete Selos, nordeste, 3,0 km | pronta | Garganta, Passo do Selo, Vale do Pasto e a cidade murada; faltam gente, porão e chefe |
 | Derradeira, oeste, 4 km | falta | idem |
 | Ukhumar, sudeste, 4,2 km | falta | idem |
 
@@ -225,3 +225,32 @@ Medido no Mac, com o robô a 6,5 m/s:
 | Salmoura | 37,5 | 24,3 | — |
 
 O pé fica a 3 cm da fita da estrada em seis pontos, do m300 ao m2900. O único degrau, de 33% logo depois do Passo, foi alisado em 120 m.
+
+### A cidade (fase 2, `16e-selos.js` e `88j-selos.js`)
+
+Cidade de planície, murada, num chão plano a 80 m.
+
+- **Muralha:** 150 × 130 m, com ameias e um portão só, o dos Credores, de frente para a estrada.
+- **Portão à noite:** fecha das 22h30 às 5h30. Quem bate é anotado no livro da guarda e entra; a dívida fica no save.
+- **Banco dos devedores:** fica do lado de fora, com lampião e a tábua dos nomes.
+- **Rua dos Credores:** casas de comércio dos dois lados e a canaleta seca no meio, que vai até o chafariz.
+- **Praça dos Selos:**
+  - O chafariz seco, com sete canaletas e sete bicas de bronze.
+  - Seis bancas.
+  - Arcadas dos dois lados, com lojas no fundo.
+- **Casa dos Selos:** três andares e seis discos de bronze sobre a porta. O sétimo é de pedra lisa.
+- **Torres de ardósia:**
+  - Torre do Sino (30 m): o relógio só tem ponteiro de hora, e o sino bate as horas cheias, ouvido até 900 m.
+  - Torre do Cofre (27 m): janelas gradeadas.
+- **Armazéns:** três, atrás da Casa dos Selos.
+- **Casas que abrem:** a Casa dos Selos e a casa de câmbio da rua, onde se compram e vendem créditos de Sete Selos (89h).
+- **Ao todo:** cerca de 60 casas.
+- **Estrada:** a fita acaba na porta; dentro, o chão é o lajeado.
+
+Testes no app copiado:
+
+- Muro, casas da rua e casas que abrem seguram o passo.
+- O portão barra às 23h e abre depois de bater.
+- O piso da praça fica na mesma altura do pé.
+
+FPS medido na mesma sessão, com o Mac mais ocupado que nas medições de antes: Sete Selos 30 a 34 (portão, rua, praça, arcada) e Ferrugal 31 a 37. Esconder a cidade inteira não muda o número: o peso é a vila e a mata vistas de longe.
