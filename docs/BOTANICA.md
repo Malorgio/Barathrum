@@ -66,7 +66,8 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 | 5. Herbário | 100% |
 | 6. Preparos | feito no código, sem teste no jogo |
 | 7. Efeitos | feito no código para os oito preparados de cura e comida, sem teste no jogo |
-| 8 a 10 | 0% |
+| 8. Veneno com testemunha | feito no código, sem teste no jogo |
+| 9 e 10 | 0% |
 
 ## O que entrou nas fases 3 e 4
 
@@ -106,5 +107,13 @@ Limite: uma chamada de desenho por espécie visível, até 6 por quadro, até 1 
 - **Toxicidade**: cada dose de chá, infusão ou raiz soma toxicidade, que baixa sozinha com os dias. Muita erva em poucos dias revira o estômago; demais, tira vida. O corpo avisa em palavras, sem número.
 - **Ficha da mochila**: cada preparado mostra o que faz e o cuidado.
 - **Save**: toxicidade e a hora da última dose de cada preparado.
-- **Ainda não**: veneno de lâmina e a testemunha (fase 8); isca para fera, vela de resina e pálida curada, que dependem do comportamento das feras, da luz e da névoa; comer a planta crua e aprender pelo erro.
+- **Ainda não**: isca para fera, vela de resina e pálida curada, que dependem do comportamento das feras, da luz e da névoa; comer a planta crua e aprender pelo erro.
+
+## O que entrou na fase 8 (sem teste no jogo)
+
+- **Veneno de lâmina** (`src/v8/89g-veneno.js`): na mochila, "Passar na lâmina" com uma arma de corte na mão (arco, besta, funda e tocha não servem). Rende três golpes com aquela arma.
+- **O golpe envenena**: o corpo perde 12 de vida em 6 segundos; em chefe, metade. Se a vida zerar pelo veneno, a morte passa pelo caminho de sempre, com almas, saque e, em gente, a regra de assassinato.
+- **Testemunha**: cortar gente com a lâmina suja diante de alguém baixa a confiança da vila e vira boato; a vítima, se tem nome, lembra.
+- **Save**: a arma envenenada e quantos golpes restam.
+- **Ainda não**: lâmina com cor de veneno; outros danos com a arma na mão, como armadilha, também gastam um golpe.
 

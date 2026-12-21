@@ -105,7 +105,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Fase 5: herbário no bestiário (forma, depois nome, depois efeito); aprender por livro e por erro fica para depois da fase 7
 - [ ] Fase 6: preparos (feitos no código, sem teste no jogo)
 - [ ] Fase 7: efeitos com toxicidade e contraindicação (oito preparados feitos no código, sem teste no jogo; faltam isca, vela e pálida)
-- [ ] Fases 8 a 10: veneno com testemunha, auditoria
+- [ ] Fase 8: veneno com testemunha (feito no código, sem teste no jogo)
+- [ ] Fases 9 e 10: auditoria
 
 ## Paleta e filtros de cor (`COR.md`)
 
