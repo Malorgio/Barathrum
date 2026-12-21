@@ -50,7 +50,7 @@
       V8.solidosLonge.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   const LX0=-12,LX1=11,LZ1=26;
   function plano(){fila=[];ger=null;const q=[];
-    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;if(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL))continue;/* esta é da estrada de Ukhumar (84e) */const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
   const jan=V8.janela.value;

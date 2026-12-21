@@ -7040,7 +7040,7 @@ updateAmbient=function(dt){
   const set=(g,v)=>g&&g.gain.setTargetAtTime(Math.min(0.16,v),now,0.9);
   const market=near(5,9,26),tavernOut=near(31,24,24);
   const day=dayCycle.daylight>0.35&&weather.cur.storm<0.5;
-  set(ambLayers.murmur,player.zone==='taverna'?0.085
+  set(ambLayers.murmur,naZona('taverna')?0.085
     :indoor?0:Math.max(market*(day?0.07:0.02),tavernOut*0.05));
   set(ambLayers.crickets,indoor?0:(dayCycle.isNight&&weather.cur.rainAmt<0.3?0.028:0));
   // grilos à noite, cães ao fundo, povo falando, fogo estalando
@@ -7052,9 +7052,9 @@ updateAmbient=function(dt){
     if(!indoor&&weather.cur.storm<0.6)dogBark();}
   murmurTimer-=dt;
   if(murmurTimer<=0){murmurTimer=1.2+Math.random()*2.6;
-    const crowd=player.zone==='taverna'?1:Math.max(market,tavernOut);
-    if(crowd>0.25&&(day||player.zone==='taverna'))voiceBlip(0.02+crowd*0.035);}
-  if(Math.random()<dt*9&&(near(0,0,12)>0.2||player.zone==='taverna'))
+    const crowd=naZona('taverna')?1:Math.max(market,tavernOut);
+    if(crowd>0.25&&(day||naZona('taverna')))voiceBlip(0.02+crowd*0.035);}
+  if(Math.random()<dt*9&&(near(0,0,12)>0.2||naZona('taverna')))
     noiseBurst(0.04,2800,0.045); // fogo estalando
 };
 
@@ -7221,6 +7221,8 @@ const CLASSES={
   druida:{name:'Druida',desc:'Percepção e Resistência. Bosque, colheita e Stonerange.',
     bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('stonerange');}},
 };
+/* zona de verdade ou casa da vila que faz as vezes dela (taverna e cabana abrem no lugar: src/v8/88fb) */
+function naZona(z){return player.zone===z||(typeof V8!=='undefined'&&V8.dentroDe===z);}
 function applyClass(id){
   if(!CLASSES[id]||player.classe)return false;
   player.classe=id;
@@ -7790,7 +7792,7 @@ updateSystems=function(dt){
     spawnMilitia();flashPrompt('A milícia da vila veio atrás de você.');
   }
   // bardo toca na taverna; druida colhe melhor; bruxo lê o mundo
-  if(player.classe==='bardo'&&player.zone==='taverna'&&Math.random()<dt*0.02){
+  if(player.classe==='bardo'&&naZona('taverna')&&Math.random()<dt*0.02){
     player.coins+=3;flashPrompt('Alaúde na taverna: +3 cobres e um olhar de respeito.');}
 };
 window.__barathrum4={CLASSES,applyClass,addKarma,karmaLabel,DISEASES,contractDisease,
@@ -8776,7 +8778,7 @@ function socialChoices(name,inTavern){
 }
 const _openChoice6=openChoice;
 openChoice=function(name,text,choices,opts){
-  const extra=opts&&opts.social?[]:socialChoices(name,player.zone==='taverna');
+  const extra=opts&&opts.social?[]:socialChoices(name,naZona('taverna'));
   _openChoice6(name,text,[...choices,...extra]);
   document.querySelectorAll('#dlgTreeChoices .dlgChoice').forEach(b=>{
     if(b.textContent.includes('[Carisma]'))
@@ -9295,7 +9297,7 @@ updateAmbient=function(dt){
   const now=audioCtx.currentTime;
   const set=(loop,v)=>{if(loop)loop.g.gain.setTargetAtTime(clampV(v,0,0.5),now,0.7);};
   const fireNear=Math.max(near(0,0,15),near(25,-6,13),
-    player.zone==='taverna'||player.zone==='cabana'?0.75:0,
+    naZona('taverna')||naZona('cabana')?0.75:0,
     (typeof camp!=='undefined'&&camp&&player.zone==='vila')?
       Math.max(0,1-Math.hypot(player.pos.x-camp.x,player.pos.z-camp.z)/13):0);
   set(realAudio.loops.fire,fireNear*0.42);
@@ -9304,8 +9306,8 @@ updateAmbient=function(dt){
   set(realAudio.loops.rain,indoor?weather.cur.rainAmt*0.05:weather.cur.rainAmt*0.34);
   set(realAudio.loops.crickets,indoor||weather.cur.rainAmt>0.3?0:
     (dayCycle.isNight?0.2:dayCycle.phase==='entardecer'?0.08:0));
-  const crowd=player.zone==='taverna'?1:Math.max(near(5,9,26),near(31,24,24));
-  set(realAudio.loops.murmur,crowd*(player.zone==='taverna'?0.34:
+  const crowd=naZona('taverna')?1:Math.max(near(5,9,26),near(31,24,24));
+  set(realAudio.loops.murmur,crowd*(naZona('taverna')?0.34:
     dayCycle.daylight>0.3?0.24:0.05));
   const moving=Math.hypot(player.vel.x,player.vel.z);
   set(realAudio.loops.steps,started&&moving>0.6&&!player.swimming?
