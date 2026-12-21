@@ -117,6 +117,6 @@ Sem bússola: DeS não tem. Material do design system Carmesim (github.com/Malor
 Substitui o "BARATHRUM" em letras soltas sobre preto e vermelho. Arquivo: `src/v8/89k-titulo.js`.
 
 - O mundo ao fundo quase apagado e sem cor, com névoa lenta passando por cima.
-- O nome no centro, forjado em aço (gradiente de luz, contorno escuro, sombra funda), sem espaçamento exagerado.
-- Fio de bronze e aço com o selo carmesim no meio e um brilho que corre devagar; o lema pequeno, em itálico, embaixo.
+- O nome é o protagonista: grande, forjado em aço polido (faixas de reflexo, contorno escuro, sombra funda) e um lampejo que corre pelo metal a cada poucos segundos.
+- Sem lema. Embaixo do nome, só o fio de bronze e aço com o selo carmesim.
 - Menu centrado, pequeno, em versaletes; o item escolhido acende com uma faixa de luz quente. Os painéis (Como jogar, Configurações) ganham moldura de aço.
