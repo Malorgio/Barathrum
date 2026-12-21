@@ -1,0 +1,61 @@
+{
+ "a": {
+  "nome": "pFlor",
+  "x": -118,
+  "z": 62,
+  "R": 40,
+  "wait": 4000,
+  "n": 14
+ },
+ "n": 4,
+ "out": [
+  {
+   "nome": "tentacular",
+   "tipo": "inimigo",
+   "x": -100.5,
+   "z": 52.1,
+   "med": -0.241,
+   "min": -0.9,
+   "max": 0.012,
+   "medL": -0.208,
+   "dentro": false,
+   "est": "patrol"
+  },
+  {
+   "nome": "animal",
+   "tipo": "inimigo",
+   "x": -97.8,
+   "z": 53.8,
+   "med": 0.221,
+   "min": 0.221,
+   "max": 0.221,
+   "medL": 0.212,
+   "dentro": false,
+   "est": "patrol"
+  },
+  {
+   "nome": "bicho",
+   "tipo": "bicho",
+   "x": -97.8,
+   "z": 53.8,
+   "med": 0.221,
+   "min": 0.221,
+   "max": 0.221,
+   "medL": 0.212,
+   "dentro": false,
+   "est": ""
+  },
+  {
+   "nome": "tentacular",
+   "tipo": "inimigo",
+   "x": -129.1,
+   "z": 74.8,
+   "med": -0.086,
+   "min": -0.16,
+   "max": 0.017,
+   "medL": -0.088,
+   "dentro": false,
+   "est": "patrol"
+  }
+ ]
+}

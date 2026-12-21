@@ -1,0 +1,183 @@
+{
+ "a": {
+  "nome": "abandon",
+  "x": -34,
+  "z": 70,
+  "R": 16,
+  "wait": 3500
+ },
+ "n": 359,
+ "comp": 35,
+ "voa": [],
+ "pes": [],
+ "canto": [
+  {
+   "src": "55984:32",
+   "x": -20.44,
+   "z": 70.16,
+   "ar": 0.172,
+   "tam": [
+    1.2,
+    1.23,
+    1.22
+   ],
+   "quem": "#trigo[143]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -23.7,
+   "z": 57.89,
+   "ar": 0.16,
+   "tam": [
+    1.14,
+    1.23,
+    1.17
+   ],
+   "quem": "#trigo[235]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -23.09,
+   "z": 66.54,
+   "ar": 0.147,
+   "tam": [
+    1.27,
+    1.23,
+    1.26
+   ],
+   "quem": "#trigo[99]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -20.87,
+   "z": 61.09,
+   "ar": 0.141,
+   "tam": [
+    1.15,
+    1.23,
+    1.18
+   ],
+   "quem": "#trigo[52]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -21.86,
+   "z": 62.7,
+   "ar": 0.123,
+   "tam": [
+    1.03,
+    1.23,
+    1.07
+   ],
+   "quem": "#trigo[256]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -20.49,
+   "z": 67.36,
+   "ar": 0.114,
+   "tam": [
+    1.1,
+    1.23,
+    1.14
+   ],
+   "quem": "#trigo[55]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -28.2,
+   "z": 58.44,
+   "ar": 0.113,
+   "tam": [
+    1.25,
+    1.23,
+    1.24
+   ],
+   "quem": "#trigo[20]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -22,
+   "z": 65.51,
+   "ar": 0.111,
+   "tam": [
+    1.25,
+    1.23,
+    1.26
+   ],
+   "quem": "#trigo[105]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -26.32,
+   "z": 57.15,
+   "ar": 0.109,
+   "tam": [
+    1.27,
+    1.23,
+    1.27
+   ],
+   "quem": "#trigo[122]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -23.88,
+   "z": 64.96,
+   "ar": 0.108,
+   "tam": [
+    0.95,
+    1.23,
+    0.99
+   ],
+   "quem": "#trigo[305]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  },
+  {
+   "src": "55984:32",
+   "x": -19.24,
+   "z": 73.14,
+   "ar": 0.104,
+   "tam": [
+    1.14,
+    1.23,
+    1.11
+   ],
+   "quem": "#trigo[37]",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  }
+ ],
+ "dif": {
+  "max": 0.043,
+  "onde": [
+   -32,
+   57.5
+  ],
+  "min": -0.037,
+  "ondeMin": [
+   -18.5,
+   63.5
+  ],
+  "media": 0.01,
+  "n": 4225
+ }
+}

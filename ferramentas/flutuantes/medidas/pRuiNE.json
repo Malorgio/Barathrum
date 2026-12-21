@@ -1,0 +1,61 @@
+{
+ "a": {
+  "nome": "pRuiNE",
+  "x": 66,
+  "z": -64,
+  "R": 40,
+  "wait": 4000,
+  "n": 14
+ },
+ "n": 4,
+ "out": [
+  {
+   "nome": "o rapaz magro em c",
+   "tipo": "aldeao",
+   "x": 50.7,
+   "z": -35.1,
+   "med": -0.025,
+   "min": -0.061,
+   "max": -0.012,
+   "medL": 0.002,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "o homem gordo que ",
+   "tipo": "aldeao",
+   "x": 60.1,
+   "z": -35.9,
+   "med": -0.02,
+   "min": -0.072,
+   "max": 0.007,
+   "medL": -0.014,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "o homem que olha s",
+   "tipo": "aldeao",
+   "x": 62.6,
+   "z": -40.7,
+   "med": -0.016,
+   "min": -0.033,
+   "max": -0.004,
+   "medL": 0.002,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "a mulher sentada n",
+   "tipo": "aldeao",
+   "x": 57.7,
+   "z": -39.7,
+   "med": 0.003,
+   "min": -0.045,
+   "max": 0.02,
+   "medL": 0,
+   "dentro": false,
+   "est": "stare"
+  }
+ ]
+}

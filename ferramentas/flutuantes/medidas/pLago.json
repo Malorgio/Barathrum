@@ -1,0 +1,97 @@
+{
+ "a": {
+  "nome": "pLago",
+  "x": 34,
+  "z": 40,
+  "R": 35,
+  "wait": 4000,
+  "n": 14
+ },
+ "n": 7,
+ "out": [
+  {
+   "nome": "animal",
+   "tipo": "inimigo",
+   "x": 59.5,
+   "z": 22.7,
+   "med": -0.043,
+   "min": -0.08,
+   "max": 0.047,
+   "medL": -0.043,
+   "dentro": false,
+   "est": "patrol"
+  },
+  {
+   "nome": "bicho",
+   "tipo": "bicho",
+   "x": 59.5,
+   "z": 22.7,
+   "med": -0.043,
+   "min": -0.08,
+   "max": 0.047,
+   "medL": -0.043,
+   "dentro": false,
+   "est": ""
+  },
+  {
+   "nome": "o viajante de moch",
+   "tipo": "aldeao",
+   "x": 17.6,
+   "z": 30.1,
+   "med": -0.031,
+   "min": -0.042,
+   "max": -0.013,
+   "medL": -0.006,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "a menina que conta",
+   "tipo": "aldeao",
+   "x": 14.4,
+   "z": 14.7,
+   "med": 0.028,
+   "min": -0.004,
+   "max": 0.042,
+   "medL": 0.031,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "a menina que acend",
+   "tipo": "aldeao",
+   "x": 17.2,
+   "z": 16.6,
+   "med": 0.021,
+   "min": -0.01,
+   "max": 0.055,
+   "medL": 0.015,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "o guarda do portão",
+   "tipo": "aldeao",
+   "x": 5.1,
+   "z": 58.5,
+   "med": 0.01,
+   "min": -0.067,
+   "max": 0.031,
+   "medL": -0.006,
+   "dentro": false,
+   "est": "stare"
+  },
+  {
+   "nome": "a mulher da banca,",
+   "tipo": "aldeao",
+   "x": 10.4,
+   "z": 18.7,
+   "med": -0.002,
+   "min": -0.052,
+   "max": 0.021,
+   "medL": -0.008,
+   "dentro": false,
+   "est": "stare"
+  }
+ ]
+}

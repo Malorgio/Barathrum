@@ -1,0 +1,4 @@
+(async()=>{const out=[];for(const it of interactables){const g=it.mesh;if(!g||!g.userData||!g.userData.q||it.loot)continue;if(it.zone!=='vila')continue;g.updateMatrixWorld(true);const b=new T3.Box3();g.traverse(m=>{if(m.isMesh){if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();b.union(m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld));}});if(b.isEmpty())continue;
+ const cx=(b.min.x+b.max.x)/2,cz=(b.min.z+b.max.z)/2;let gmx=-1e9;for(const[fx,fz]of[[0,0],[-.8,-.8],[.8,-.8],[-.8,.8],[.8,.8]]){const x=cx+fx*(b.max.x-b.min.x)/2,z=cz+fz*(b.max.z-b.min.z)/2;gmx=Math.max(gmx,__F.rG(x,z)??pisoH(x,z));}
+ out.push({l:String(it.label).slice(0,30),x:+cx.toFixed(1),z:+cz.toFixed(1),vao:+(b.min.y-gmx).toFixed(3),alto:+(b.max.y-b.min.y).toFixed(2),vis:g.visible});}
+return out.sort((a,b)=>b.vao-a.vao).slice(0,40);})()

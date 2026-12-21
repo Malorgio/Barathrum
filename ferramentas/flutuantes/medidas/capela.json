@@ -1,0 +1,341 @@
+{
+ "a": {
+  "nome": "capela",
+  "x": -376,
+  "z": 2275,
+  "R": 14,
+  "wait": 3500
+ },
+ "n": 886,
+ "comp": 22,
+ "voa": [
+  {
+   "x": -374.76,
+   "y": -5.66,
+   "z": 2274.65,
+   "vao": 11.69,
+   "vaoL": 11.69,
+   "n": 1,
+   "tam": [
+    1.02,
+    0.11,
+    0.77
+   ],
+   "quem": "#capela",
+   "src": "64963:17 68190:119 69814:59",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "capela"
+  },
+  {
+   "x": -376.49,
+   "y": -5.78,
+   "z": 2275.14,
+   "vao": 11.57,
+   "vaoL": 11.57,
+   "n": 1,
+   "tam": [
+    0.96,
+    0.13,
+    0.7
+   ],
+   "quem": "#capela",
+   "src": "64963:17 68190:119 69814:59",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "capela"
+  },
+  {
+   "x": -376.05,
+   "y": -5.89,
+   "z": 2276.89,
+   "vao": 11.457,
+   "vaoL": 11.457,
+   "n": 1,
+   "tam": [
+    1.06,
+    0.15,
+    0.76
+   ],
+   "quem": "#capela",
+   "src": "64963:17 68190:119 69814:59",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "capela"
+  },
+  {
+   "x": -375.73,
+   "y": -6.14,
+   "z": 2273.84,
+   "vao": 11.209,
+   "vaoL": 11.209,
+   "n": 1,
+   "tam": [
+    0.9,
+    0.4,
+    0.5
+   ],
+   "quem": "#capela",
+   "src": "64963:17 68190:119 69814:59",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "capela"
+  },
+  {
+   "x": -377.55,
+   "y": -6.46,
+   "z": 2276.95,
+   "vao": 10.891,
+   "vaoL": 10.891,
+   "n": 1,
+   "tam": [
+    0.91,
+    0.34,
+    0.49
+   ],
+   "quem": "#capela",
+   "src": "64963:17 68190:119 69814:59",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "capela"
+  },
+  {
+   "x": -373.41,
+   "y": -9,
+   "z": 2278.78,
+   "vao": 8.349,
+   "vaoL": 8.349,
+   "n": 1,
+   "tam": [
+    0.13,
+    3.97,
+    0.17
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -376.56,
+   "y": -9,
+   "z": 2267.96,
+   "vao": 8.348,
+   "vaoL": 8.348,
+   "n": 1,
+   "tam": [
+    0.21,
+    4.03,
+    0.15
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -381.97,
+   "y": -9,
+   "z": 2277.32,
+   "vao": 8.348,
+   "vaoL": 8.348,
+   "n": 1,
+   "tam": [
+    0.15,
+    4.01,
+    0.27
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -378.83,
+   "y": -9,
+   "z": 2272.19,
+   "vao": 8.347,
+   "vaoL": 8.347,
+   "n": 1,
+   "tam": [
+    0.23,
+    3.33,
+    0.2
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -374.6,
+   "y": -9,
+   "z": 2281.18,
+   "vao": 8.347,
+   "vaoL": 8.347,
+   "n": 1,
+   "tam": [
+    0.34,
+    3.57,
+    0.1
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -378.77,
+   "y": -9.01,
+   "z": 2281.17,
+   "vao": 8.345,
+   "vaoL": 8.345,
+   "n": 1,
+   "tam": [
+    0.24,
+    3.73,
+    0.23
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -377.71,
+   "y": -9.01,
+   "z": 2270.84,
+   "vao": 8.344,
+   "vaoL": 8.344,
+   "n": 1,
+   "tam": [
+    0.2,
+    3.45,
+    0.32
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -380.8,
+   "y": -9.01,
+   "z": 2275.24,
+   "vao": 8.343,
+   "vaoL": 8.343,
+   "n": 1,
+   "tam": [
+    0.36,
+    3.94,
+    0.3
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -380.02,
+   "y": -9.01,
+   "z": 2274.06,
+   "vao": 8.342,
+   "vaoL": 8.342,
+   "n": 1,
+   "tam": [
+    0.33,
+    3.36,
+    0.38
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "ffffff",
+   "inst": false,
+   "tag": "salmoura"
+  },
+  {
+   "x": -374.73,
+   "y": 2.21,
+   "z": 2272.38,
+   "vao": 7.895,
+   "vaoL": 7.895,
+   "n": 1,
+   "tam": [
+    0.92,
+    0.83,
+    0.91
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "a69181",
+   "inst": false,
+   "tag": "salmoura"
+  }
+ ],
+ "pes": [
+  {
+   "x": -374.94,
+   "y": -4.12,
+   "z": 2279.62,
+   "vao": 1.442,
+   "vaoL": 1.442,
+   "tam": [
+    0.78,
+    0.52,
+    0.8
+   ],
+   "quem": "#salmoura",
+   "src": "64963:17 68190:119 69769:106",
+   "geo": "BufferGeometry",
+   "cor": "d0ccc6",
+   "grp": 865
+  }
+ ],
+ "canto": [
+  {
+   "src": "64963:17 68190:119 69814:59",
+   "x": -376.48,
+   "z": 2277.62,
+   "ar": 10.964,
+   "tam": [
+    0.91,
+    0.46,
+    0.74
+   ],
+   "quem": "#capela",
+   "geo": "BufferGeometry",
+   "cor": "ffffff"
+  }
+ ],
+ "dif": {
+  "max": -1000000000,
+  "onde": null,
+  "min": 1000000000,
+  "ondeMin": null,
+  "media": null,
+  "n": 0
+ }
+}
