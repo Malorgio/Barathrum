@@ -1,0 +1,93 @@
+# Auditoria do ambiente: fora, dentro, luz, paleta, filtros e o MacBook Air M1
+
+21 cenas fotografadas no app copiado em 21/12/2026, janela de 1440 × 765 pontos (a tela do M1, sem a barra de menus), escala de pixel 1,25. As fotos estão em `previas/ambiente/`.
+
+## Como medi, e o que ainda falta medir
+
+- **CPU**: tempo do quadro do jogo (simulação, IA, poses e chamadas de desenho), mediana de 3 s.
+- **GPU**: um quadro desenhado com espera da placa (`gl.finish`), mediana de 7.
+- **Ainda não medido**: FPS na tela.
+  - Durante a auditoria, outra cópia do jogo, de outra sessão, estava aberta e dividia a GPU. Com as duas abertas, a janela recebia 2 a 4 quadros por segundo.
+  - Os tempos de GPU acima de 100 ms vêm dessa disputa e não valem como medida.
+  - Antes de mudar qualquer coisa, repito a medida com só uma cópia aberta e a janela na frente. Esse número passa a ser a régua de cada fase.
+
+| Cena | CPU ms | GPU ms | Chamadas | Triângulos |
+|---|---|---|---|---|
+| 01 praça, dia | 14,1 | 38,6 | 438 | 1,19 M |
+| 02 praça, noite | 9,1 | 15,2 | 407 | 1,13 M |
+| 04 praça, chuva | 13,8 | 12,1 | 446 | 1,19 M |
+| 05 adro da catedral | 11,2 | (disputa) | 604 | 1,58 M |
+| 06 vila, leste | 12,3 | (disputa) | 651 | 1,71 M |
+| 07 vila, oeste | 10,2 | 14,7 | 332 | 1,09 M |
+| 08 vale norte | 7,9 | 11,2 | 137 | 0,58 M |
+| 09 estrada | 9,4 | 9,1 | 108 | 0,56 M |
+| 10 Salmoura | 13,0 | 10,2 | 167 | 0,79 M |
+| 12 nave da catedral | 12,8 | (disputa) | 754 | 1,79 M |
+| 14 cripta | 5,7 | 8,7 | 116 | 0,13 M |
+| 15 padaria, por dentro | 9,5 | 11,9 | 224 | 0,88 M |
+| 16 taverna | 4,8 | 7,5 | 30 | 0,07 M |
+| 17 cabana | 5,2 | 6,8 | 19 | 0,04 M |
+| 18 mina | 5,9 | 8,0 | 73 | 0,07 M |
+| 20 casa de Salmoura | 10,3 | 11,4 | 163 | 0,74 M |
+| 21 capela de Salmoura | 10,2 | 11,4 | 172 | 1,23 M |
+
+Para 30 FPS, CPU e GPU juntos precisam caber em 33 ms por quadro.
+
+- **Onde a conta aperta**: onde a catedral aparece, que passa de 600 chamadas e 1,6 M triângulos. A praça de dia também é pesada, com 38,6 ms de GPU.
+- **Onde sobra folga**: nos interiores das zonas antigas (taverna, cabana, mina, cripta).
+- **Desperdício**: dentro das casas novas da vila e de Salmoura, o mundo lá fora continua sendo desenhado (de 160 a 220 chamadas e até 1,2 M triângulos), mesmo sem aparecer.
+
+## Defeitos, por gravidade
+
+| # | Onde | O que se vê | Causa provável |
+|---|---|---|---|
+| 1 | Cripta, mina (14, 18) | Quase preto: não se lê a arquitetura nem o chão | Exposição e luz ambiente baixas demais; só a tocha ilumina, e com alcance curto |
+| 2 | Estrada (09) | Uma mancha verde-oliva lisa, sem textura, no primeiro plano | Malha de chão sem material de terreno, ou com cor chapada |
+| 3 | Montanhas (01, 03, 09) | Facetas grandes e cinza chapado; neve em polígonos recortados | Anel do horizonte com poucos vértices e sombreamento facetado; a neve não acompanha o relevo |
+| 4 | Casas novas por dentro (06, 15) | Parede de madeira que parece casca cinza borrada, sem tábua nem junta; luz chapada | Textura pequena esticada na parede inteira; nenhuma luz quente da janela ou da vela |
+| 5 | Taverna (16) | Parede com padrão miúdo repetido, como papel de parede; móveis de caixa; fogo plano | Zona antiga, que nunca passou pela reforma das casas novas |
+| 6 | Névoa (03) | A cena "névoa" saiu limpa, com céu aberto | Falta conferir se a névoa demora a subir ou se só existe no vale |
+| 7 | Céu (01, 03, 09) | Degradê liso, sem nuvem e sem camada de luz | Céu de cor única |
+| 8 | Capim do vale (08) | Cartões repetidos, verde-amarelo saturado demais | Paleta do capim fora da faixa sóbria; pouca variação de altura e de cor |
+| 9 | Nave (12) | Bancos de caixa; nave escura, sem feixe de luz das janelas | Faltam modelo nos bancos e luz direcional entrando pelos vitrais |
+| 10 | Desempenho geral | Catedral e praça pesadas; interiores desenham o lado de fora; 8 luzes sempre ligadas | Nada é escondido por oclusão; as luzes não são cortadas por zona |
+| 11 | Hardware | Não há opção de qualidade: o jogo roda igual em qualquer máquina | Falta um ajuste de qualidade (resolução, sombras, distância) e um modo automático para o M1 |
+
+O que está bom e fica:
+
+- A praça de dia, com o calçamento, as casas da praça e a fogueira.
+- Salmoura na neblina: as palafitas, a cor da água e as lanternas funcionam.
+- A pedra da catedral.
+
+## Proposta de trabalho, em fases (cada uma com prévia para aprovação)
+
+1. **Régua de desempenho e qualidade para o seu hardware.**
+   - Medir o FPS de verdade, com uma cópia só do jogo aberta.
+   - Criar três níveis de qualidade (Baixa, Média, Alta) e um modo automático.
+   - O modo automático baixa a resolução interna e a distância de sombra quando o quadro passa de 33 ms, e volta a subir quando sobra folga.
+   - Entram também:
+     - interiores sem o mundo de fora;
+     - catedral com versões simplificadas para a distância;
+     - luzes cortadas por zona.
+   - Meta: 30 FPS estáveis no MacBook Air M1 em todas as 21 cenas.
+2. **Luz e filtros.**
+   - Exposição por lugar: subterrâneo, interior, rua de dia e rua de noite.
+   - Correção de cor com paleta sóbria e névoa de altura nos vales.
+   - Céu com nuvens em camadas e a luz do sol atravessando os vitrais da nave.
+   - Cripta e mina legíveis, sem perder o escuro.
+3. **Paleta.**
+   - Uma tabela de cores para terra, capim, pedra, madeira, palha, neve e água.
+   - Aplicada a todos os materiais de fora, com o capim e o verde do vale trazidos para tons mais terrosos.
+4. **Fora.**
+   - Montanhas com mais relevo e neve que acompanha a encosta, sem os polígonos recortados.
+   - O chão chapado da estrada corrigido.
+   - O poço e a forja refeitos, sem low poly (pendência antiga).
+   - Os mapas da vila e do vale no estilo gravado da província.
+5. **Dentro.**
+   - Paredes de tábua com junta e textura no tamanho certo.
+   - Luz de janela de dia e de vela à noite.
+   - Taverna, cabana e casas antigas refeitas no padrão das casas novas.
+   - Bancos e móveis da nave modelados.
+   - Texturas apenas fotográficas CC0 ou pintadas, com a licença registrada em `docs/CREDITOS.md`.
+
+A fase 1 vem primeiro porque as outras acrescentam peso: sem a régua, não dá para provar que cada uma cabe nos 33 ms.
