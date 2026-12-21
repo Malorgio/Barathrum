@@ -1663,7 +1663,7 @@ function makeKnight(armor,cloth,eye,opts={}){
 }
 const P=makeKnight(0x6a7078,0x3a2026,0x0a0a0a,{player:true,beard:0x3a2c20});scene.add(P.g);
 const player={pos:new THREE.Vector3(0,0,7),vel:new THREE.Vector3(),yaw:Math.PI,hp:100,maxHp:100,
-  st:100,maxSt:100,souls:0,atkT:0,rollT:0,hurtT:0,dead:false,walkPh:0,hitDone:false,
+  st:140,maxSt:140,souls:0,atkT:0,rollT:0,hurtT:0,dead:false,walkPh:0,hitDone:false,
   zone:'vila',weapon:'espada',armor:'trapos',hunger:88,thirst:86,cold:18,pain:0,bleed:0,wet:0,rested:0,
   food:2,water:1,bandage:1,herb:0,arrows:8,bolts:0,stones:12,torch:90,torchOn:false,hasKey:false,
   atkDur:0.46,rollDur:0.52,reloadT:0,trust:0,healT:0,healDur:1.15};
@@ -6414,14 +6414,14 @@ function frame(){
     }
     const mudSlip=(terr.mud&&weather.cur.rainAmt>0.15)?0.82:1;   // lama molhada escorrega
     const snowDrag=(terr.mountain||weather.cur.snow>0.4)?0.9:1;  // neve acumulada cansa
-    const speed=(running?7.4:4.3)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
+    const speed=(running?7.9:3.6)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
       survivalMul()*slopeMul*mudSlip*snowDrag*(player.swimming?0.62:1);
     if(player.rollT>0){player.rollT-=dt;}
     else{
       const acc=1-Math.exp(-dt*((terr.mud&&weather.cur.rainAmt>0.15)?2.6:(md.mag>0.1?7.5:10))); // escorrega: demora a parar
       player.vel.x+=(md.x*speed-player.vel.x)*acc;
       player.vel.z+=(md.z*speed-player.vel.z)*acc;
-      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*13*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
+      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*7*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
       if(md.mag>0.1){const target=Math.atan2(md.x,md.z);
         let d=target-player.yaw;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
         player.yaw+=d*Math.min(1,dt*11);player.walkPh+=dt*speed*2.85;}
