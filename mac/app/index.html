@@ -70371,6 +70371,10 @@ preparos:{
     player.kit[r.id]=player.kit[r.id]||0;const antes=player.kit[r.id];_cook(r);
     if(player.kit[r.id]>antes){for(const k in r.p1||{})player[k]-=r.p1[k];if(V8.acertaLevas)V8.acertaLevas();renderRecipes();saveGame();}};
   const _rr=renderRecipes;renderRecipes=function(){const fora=RECIPES.filter(r=>r.preparo&&!sabe(r.saber)),guarda=[...RECIPES];for(const r of fora)RECIPES.splice(RECIPES.indexOf(r),1);try{return _rr();}finally{RECIPES.length=0;RECIPES.push(...guarda);}};
+  /* ---- guardar: um jogo novo recria o kit sem estas chaves, então elas vão também à parte ---- */
+  const CH=Object.keys(KIT_NAME).filter(k=>/^(sec|prep)_/.test(k));
+  const _se=V8.saveExtra;V8.saveExtra=()=>({...(_se?_se():{}),kitPrep:Object.fromEntries(CH.map(k=>[k,player.kit[k]||0]))});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{if(_ax)_ax(v);const q=v&&v.kitPrep||{};for(const k of CH){const n=parseInt(q[k]);player.kit[k]=Number.isFinite(n)?Math.max(0,Math.min(999,n)):(player.kit[k]||0);}};
   /* ---- quem compra: a cirurgiã, o que cura; o receptador já compra o resto ---- */
   if(V8.LOJAS&&V8.LOJAS.cirurgiao){const f=V8.LOJAS.cirurgiao[2],cura=/^k:(sec_(fechaCedo|melDeSino|brancaDeCova|amarga|panoVerde|salsaAgua|raizFerro|resina)|prep_(chaCedo|melCera|infCova|chaAmarga|panoVerde|caldoSalsa|raizMoida))$/;V8.LOJAS.cirurgiao[2]=k=>f(k)||cura.test(k);}
 }
