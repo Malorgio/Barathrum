@@ -177,3 +177,22 @@ As duas rodadas de "depois" têm o mesmo código. A primeira veio logo depois de
 - **Cripta e mina:** ficam como saíram da fase 2.
 - **Console:** sem erros. **FPS:** não medido nesta fase, porque a máquina segue nas condições descritas na fase 4. A conta de desenho quase não muda: as peças novas são fundidas por material.
 - As prévias estão em `previas/dentro-f5/`.
+
+## FPS com a máquina fria (21/12, depois das fases 1–5)
+
+Medido com o build 58e01e1 no preset M1, a 1440 × 765, com só uma cópia do jogo aberta e a janela na frente. Antes de medir, a máquina estava em estado térmico "nominal" e o jogo ficou 5 s parado em cada cena.
+
+| Cena | FPS | Mediana do quadro | p99 | Chamadas |
+|---|---|---|---|---|
+| praça, dia | 57,3 | 17,7 ms | 25,5 ms | 348 |
+| praça, noite | 58,4 | 19,1 ms | 26,4 ms | 328 |
+| adro | 60,1 | 16,8 ms | 21,2 ms | 525 |
+| nave | 50,7 | 19,0 ms | 27,5 ms | 635 |
+| leste | 60,0 | 16,6 ms | 20,1 ms | 193 |
+| padaria | 60,0 | 16,8 ms | 18,6 ms | 79 |
+| estrada | 60,1 | 16,7 ms | 18,1 ms | 145 |
+| Salmoura | 60,1 | 16,6 ms | 18,6 ms | 109 |
+
+- Nenhuma cena fica abaixo de 50 FPS, e o pior p99 (27,5 ms, na nave) ainda cabe nos 33 ms da meta de 30 FPS.
+- Na primeira passada, Salmoura deu 41 FPS: a máquina tinha voltado para o estado "fair" bem nessa última cena. Com a máquina fria de novo, o build da fase 4 e o da fase 5 deram os dois 60,1. A diferença era calor, não código.
+- Os 13 a 22 FPS medidos mais cedo vieram de duas coisas juntas: a máquina estava quente e outra cópia do jogo estava aberta, renderizando ao mesmo tempo.
