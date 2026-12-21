@@ -65233,9 +65233,11 @@ const V8={
   const AGUA=-6,LAGO={x:-300,z:2625,rx:1150,rz:420,y:AGUA};
   const lago=(x,z)=>{const a=Math.atan2(z-LAGO.z,x-LAGO.x);return hyp((x-LAGO.x)/LAGO.rx,(z-LAGO.z)/LAGO.rz)*(1+.035*Math.sin(a*5+1)+.02*Math.sin(a*11));};
   const larg=s=>mix(mix(mix(20,95,ss(180,420,s)),205,ss(1000,1350,s)),320,ss(1900,2200,s));
+  /* a montanha: maciços desenhados (16-dentes.js) por cima de um pé de morro de ruído */
   const bruto=(x,z,d,s)=>{const r=hyp(x,z),q=Math.pow(clamp((r-196)/854,0,1),1/1.35),w=larg(s),le=lago(x,z);
+    const mc=V8.macicos&&d>w?V8.macicos(x,z):0;/* o granulado de 70 m cede onde há maciço */
     const v=ss(w,w+230,d),col=(fbm(x*.008+4,z*.008+7,3)-.5)*24*ss(6,60,d)+(fbm(x*.034+1,z*.034,3)-.5)*4.2+(V8.noise(x*.16,z*.16)-.5)*.5;
-    let h=mix(5,-3.2,ss(1300,2150,z))+6*(1-q)+col*ss(1,1.4,le)+(serra(x,z)+34*v+(1-Math.abs(fbm(x*.019+2,z*.019+6,4)*2-1)-.6)*70*v)*v*ss(1,1.5,le);
+    let h=mix(5,-3.2,ss(1300,2150,z))+6*(1-q)+col*ss(1,1.4,le)+(Math.max(serra(x,z)*.62,mc)+34*v+(1-Math.abs(fbm(x*.019+2,z*.019+6,4)*2-1)-.6)*70*v*(1-.75*ss(40,220,mc)))*v*ss(1,1.5,le);
     if(le<1.22)h=mix(AGUA-.35-11*ss(1,.82,le),h,ss(.985,1.22,le));return h;};
   /* perfil da estrada: o chão natural, alisado em 70 m */
   {const R=new Float32Array(N+1);for(let i=0;i<=N;i++)R[i]=PZ[i]<200?_g0(PX[i],PZ[i])*(1-ss(150,200,PZ[i]))+5*ss(150,200,PZ[i]):bruto(PX[i],PZ[i],0,i*2);
@@ -65318,6 +65320,27 @@ const V8={
     else{rib=.5;const fr=1-.28*ss(0,260,-di),tras=(tab(BASE,b+11)*.95+70*(roda(b,.2,5.5,3)-.3))*ss(20,220,-di);h=Math.max(C.h*fr,tras);}
     const er=(1-Math.abs(fbm(x*.011+3,z*.011+9,4)*2-1))-.5;h+=er*.10*C.h*clamp(h/Math.max(1,C.h),0,1);
     return{h:Math.max(0,h),neve:1-.9*C.covil,rid:rib,dom:C.dom};};
+}
+/* ---------- as paredes do vale da estrada ----------
+   Ao sul o chão é de verdade (15-longe.js), então a forma entra na altura do chão, não só
+   na malha de longe: quem anda até lá pisa no mesmo morro que viu de Salmoura. Cada maciço
+   é um pico com encosta íngreme virada para a estrada e lado manso para fora; juntos fazem
+   a crista. O ruído antigo sobra baixo, só como pé de morro. */
+{
+  const {ss,clamp,fbm}=V8,hyp=Math.hypot;
+  /* [x, z, altura, raio do lado manso, raio do lado íngreme, rumo da parede (rad, 0 = +x), forma] */
+  const W=0,E=Math.PI,SE=-Math.PI*.25,SO=-Math.PI*.75;
+  const M=V8.macicosSul=[
+    [-1000,820,566,627,280,W,1.25],[-1190,1070,435,515,336,W,1.3],[-830,1470,486,314,190,W,1.6],[-1260,1620,384,582,403,W,1.2],[-1060,1960,312,493,291,SE,1.2],
+    [560,600,268,717,526,E,1.0],[740,1010,312,650,470,E,1.05],[820,1480,508,448,269,E,1.35],[1000,1720,435,493,358,E,1.3],[610,2060,319,448,291,SO,1.2]];
+  V8.macicos=(x,z)=>{let s=0,mx=0;for(const m of M){const dx=x-m[0],dz=z-m[1],d=hyp(dx,dz);if(d>m[3])continue;
+      /* de que lado estou: o lado da parede tem raio curto, o outro raio longo */
+      const c=d>1e-3?(dx*Math.cos(m[5])+dz*Math.sin(m[5]))/d:0,R=m[4]+(m[3]-m[4])*(1-c)*.5,u=1-d/R;if(u<=0)continue;
+      const h=m[2]*Math.pow(u,m[6]);s+=Math.exp(h/30);mx=Math.max(mx,h);}
+    if(mx<=0)return 0;let h=30*Math.log(s);
+    /* nervuras e ravinas descendo, mais fundas no alto */
+    const rv=1-Math.abs(fbm(x*.0065+7,z*.0065+3,4)*2-1);h*=.82+.30*rv*ss(.15,.7,mx/560);
+    return Math.max(0,h);};
 }
 
 /* ---------- V8.2 — TERRITÓRIO ---------- */

@@ -46,3 +46,24 @@
     const er=(1-Math.abs(fbm(x*.011+3,z*.011+9,4)*2-1))-.5;h+=er*.10*C.h*clamp(h/Math.max(1,C.h),0,1);
     return{h:Math.max(0,h),neve:1-.9*C.covil,rid:rib,dom:C.dom};};
 }
+/* ---------- as paredes do vale da estrada ----------
+   Ao sul o chão é de verdade (15-longe.js), então a forma entra na altura do chão, não só
+   na malha de longe: quem anda até lá pisa no mesmo morro que viu de Salmoura. Cada maciço
+   é um pico com encosta íngreme virada para a estrada e lado manso para fora; juntos fazem
+   a crista. O ruído antigo sobra baixo, só como pé de morro. */
+{
+  const {ss,clamp,fbm}=V8,hyp=Math.hypot;
+  /* [x, z, altura, raio do lado manso, raio do lado íngreme, rumo da parede (rad, 0 = +x), forma] */
+  const W=0,E=Math.PI,SE=-Math.PI*.25,SO=-Math.PI*.75;
+  const M=V8.macicosSul=[
+    [-1000,820,566,627,280,W,1.25],[-1190,1070,435,515,336,W,1.3],[-830,1470,486,314,190,W,1.6],[-1260,1620,384,582,403,W,1.2],[-1060,1960,312,493,291,SE,1.2],
+    [560,600,268,717,526,E,1.0],[740,1010,312,650,470,E,1.05],[820,1480,508,448,269,E,1.35],[1000,1720,435,493,358,E,1.3],[610,2060,319,448,291,SO,1.2]];
+  V8.macicos=(x,z)=>{let s=0,mx=0;for(const m of M){const dx=x-m[0],dz=z-m[1],d=hyp(dx,dz);if(d>m[3])continue;
+      /* de que lado estou: o lado da parede tem raio curto, o outro raio longo */
+      const c=d>1e-3?(dx*Math.cos(m[5])+dz*Math.sin(m[5]))/d:0,R=m[4]+(m[3]-m[4])*(1-c)*.5,u=1-d/R;if(u<=0)continue;
+      const h=m[2]*Math.pow(u,m[6]);s+=Math.exp(h/30);mx=Math.max(mx,h);}
+    if(mx<=0)return 0;let h=30*Math.log(s);
+    /* nervuras e ravinas descendo, mais fundas no alto */
+    const rv=1-Math.abs(fbm(x*.0065+7,z*.0065+3,4)*2-1);h*=.82+.30*rv*ss(.15,.7,mx/560);
+    return Math.max(0,h);};
+}

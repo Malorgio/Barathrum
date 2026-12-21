@@ -7,7 +7,7 @@
 | Fase | Estado |
 |---|---:|
 | 1. Auditoria do horizonte | 100%, aprovada pelo Felipe em 20/12 (falta só FPS com uma cópia do jogo) |
-| 2. Geografia nomeada e silhueta | 70%: crista desenhada e falas no jogo; aguardando aprovação da prévia |
+| 2. Geografia nomeada e silhueta | 90%: norte aprovado (prévia 58); paredes do vale ao sul no jogo, aguardando aprovação da prévia 60 |
 | 3. Vale suíço de referência em prévia | 0% |
 | 4. Rocha com estrato e PBR | 0% |
 | 5. Neve por sombra, vento e inclinação | 0% |
@@ -160,5 +160,26 @@ A diferença fica dentro do ruído. Os números absolutos **não valem para a me
 - Face ainda lisa, sem textura nem estrato (fase 4).
 - Ao meio-dia de céu limpo a névoa aérea ainda lava a cadeia (fase 7).
 - Sem vegetação, geleira, rio nem cachoeira (fase 6).
-- A malha de longe vista de Salmoura ainda é a de antes.
 - Visto da torre, há umas placas claras flutuando a leste às 7 h sem névoa. Já estavam no antes; não são da serra.
+
+## 10. Fase 2: as paredes do vale da estrada
+
+O Felipe aprovou a prévia 58 em 21/12.
+
+Ao sul o chão é de verdade: dá para andar até lá, e a malha de longe só repete o chão. Por isso a forma entrou na altura do chão (`bruto` em `src/v8/15-longe.js`), não só na malha de longe. Quem anda até a encosta pisa no mesmo morro que viu de Salmoura.
+
+- Dez maciços desenhados em `V8.macicosSul` (`src/v8/16-dentes.js`), cinco de cada lado da estrada, de 270 a 570 m de altura.
+- Cada maciço tem a parede íngreme virada para a estrada e o lado manso para fora. Juntos fazem a crista.
+- O destaque é um chifre estreito a noroeste de Salmoura, a cerca de 830 m da estrada.
+- O ruído antigo sobra mais baixo, como pé de morro entre os maciços. O granulado de 70 m cede onde há maciço.
+- Nada muda a menos de ~500 m da estrada, nem no lago, nem em Salmoura.
+
+**Prévia:** `previas/60-macicos-antes-depois-salmoura.jpg`, antes e depois de Salmoura às 7 h e 23 h sem ar e às 18 h 30 com céu limpo.
+
+Na primeira tentativa as paredes ficaram baixas demais e o vale perdeu imponência. Subi os maciços em 45% e o pé de morro, e é essa a versão da prévia.
+
+**Custo:** o chão não ganhou triângulos; só mudou a altura. Medi antes e depois alternados, duas vezes. Em Salmoura deu antes 24,1 e 32,8 e depois 29,9 e 38,9 FPS. O mesmo build variou até 9 FPS entre rodadas, porque outra cópia do jogo estava aberta. Não há sinal de custo novo, mas a medição limpa no M1 continua pendente.
+
+**Nomes:** estes maciços ainda não têm nome no jogo. Para aprovar, proponho dois:
+- o chifre a noroeste de Salmoura se chamaria **o Espeto do Sal**;
+- o maciço mais alto do leste se chamaria **o Ombro do Rio Frio**, por onde o rio desce até o lago.

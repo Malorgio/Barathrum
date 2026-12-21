@@ -92,7 +92,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Fase 1: auditoria com fotos, fichas e defeitos (falta medir FPS com uma cópia só do jogo)
 - [x] Aprovação do Felipe: nomes, vale de referência, referências e caminho técnico (20/12)
-- [ ] Fase 2: crista desenhada e falas no jogo; aprovar a prévia 58 e 59; levar a crista para a malha de longe de Salmoura
+- [x] Fase 2, norte: crista desenhada e falas (prévia 58 aprovada em 21/12)
+- [ ] Fase 2, sul: paredes do vale da estrada (aprovar a prévia 60 e os nomes Espeto do Sal e Ombro do Rio Frio)
 - [ ] Fases 2 a 8: silhueta desenhada, vale suíço, rocha, neve, vegetação e água, luz e clima, LOD e desempenho
 
 ## Modelagem (`POLIGONOS.md`)
