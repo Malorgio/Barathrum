@@ -65250,9 +65250,11 @@ const V8={
   const AGUA=-6,LAGO={x:-300,z:2625,rx:1150,rz:420,y:AGUA};
   const lago=(x,z)=>{const a=Math.atan2(z-LAGO.z,x-LAGO.x);return hyp((x-LAGO.x)/LAGO.rx,(z-LAGO.z)/LAGO.rz)*(1+.035*Math.sin(a*5+1)+.02*Math.sin(a*11));};
   const larg=s=>mix(mix(mix(20,95,ss(180,420,s)),205,ss(1000,1350,s)),320,ss(1900,2200,s));
+  /* a montanha: maciços desenhados (16-dentes.js) por cima de um pé de morro de ruído */
   const bruto=(x,z,d,s)=>{const r=hyp(x,z),q=Math.pow(clamp((r-196)/854,0,1),1/1.35),w=larg(s),le=lago(x,z);
+    const mc=V8.macicos&&d>w?V8.macicos(x,z):0;/* o granulado de 70 m cede onde há maciço */
     const v=ss(w,w+230,d),col=(fbm(x*.008+4,z*.008+7,3)-.5)*24*ss(6,60,d)+(fbm(x*.034+1,z*.034,3)-.5)*4.2+(V8.noise(x*.16,z*.16)-.5)*.5;
-    let h=mix(5,-3.2,ss(1300,2150,z))+6*(1-q)+col*ss(1,1.4,le)+(serra(x,z)+34*v+(1-Math.abs(fbm(x*.019+2,z*.019+6,4)*2-1)-.6)*70*v)*v*ss(1,1.5,le);
+    let h=mix(5,-3.2,ss(1300,2150,z))+6*(1-q)+col*ss(1,1.4,le)+(Math.max(serra(x,z)*.62,mc)+34*v+(1-Math.abs(fbm(x*.019+2,z*.019+6,4)*2-1)-.6)*70*v*(1-.75*ss(40,220,mc)))*v*ss(1,1.5,le);
     if(le<1.22)h=mix(AGUA-.35-11*ss(1,.82,le),h,ss(.985,1.22,le));return h;};
   /* perfil da estrada: o chão natural, alisado em 70 m */
   {const R=new Float32Array(N+1);for(let i=0;i<=N;i++)R[i]=PZ[i]<200?_g0(PX[i],PZ[i])*(1-ss(150,200,PZ[i]))+5*ss(150,200,PZ[i]):bruto(PX[i],PZ[i],0,i*2);
@@ -65287,6 +65289,145 @@ const V8={
  V8.abrigos=[['O Abrigo da Garganta',560,11],['O Abrigo do Lenhador',1210,-11],['O Abrigo das Redes',1900,11]].map(([n,m,o])=>({n,o,...lado(m,o)}));
  V8.sinosSul=[300,880,1560,2290].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));
  V8.fogosLonge=V8.abrigos.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]).concat([[-295.4,-4.56,2253.4,.85,24,20],[-378.20,-4.42,2279.27,.05,2.2,9]]);}
+
+/* ---------- V8.29 — OS DENTES BRANCOS ----------
+   O horizonte deixa de ser um ruído só dando a volta. Cada pico tem nome, lugar e forma:
+   o ombro largo do Covil, o espigão do Dente do Ferreiro, a sela do Colo da Forja, a Viúva
+   com parede de um lado e aresta do outro, o Circo do Sino em concha, os Sete Irmãos em
+   torre, a Serra da Cinza baixa e gasta. A crista é desenhada; o ruído só desgasta por cima.
+   Vale para o anel do horizonte (20-territorio.js). O sul, com a garganta e a estrada, fica
+   como estava. Rumo em graus a partir do norte (−z), no sentido do relógio. */
+{
+  const {ss,clamp,mix,fbm}=V8,hyp=Math.hypot,R2D=180/Math.PI,D2R=Math.PI/180;
+  const dif=(a,b)=>{let d=a-b;while(d>180)d-=360;while(d<-180)d+=360;return d;};
+  /* ruído que dá a volta sem emenda: k ondulações por grau */
+  const roda=(b,k,s,o=4)=>{const R=k*360/(2*Math.PI);return fbm(Math.cos(b*D2R)*R+s,Math.sin(b*D2R)*R+s*1.7,o);};
+  /* [nome, rumo, raio da crista, altura, meia-largura esq. e dir. (graus), forma esq. e dir. (<1 parede, >1 aresta), aspereza] */
+  /* meia-largura em graus: a 880 m, 10° são 150 m de flanco; montanha de verdade nunca é agulha */
+  const PICOS=[
+    ['covil',307,440,250,26,18,.62,.62,.18],
+    ['ferreiro',327,800,360,6,13,.8,1.9,.55],
+    ['dente1',337,840,270,7,7,1.2,1.2,.5],['dente2',346,850,290,6,8,1.25,1.25,.5],
+    ['viuva',4,880,470,7,24,.55,1.6,.32],
+    ['circoO',13,905,330,9,9,1.1,1.1,.4],['circoL',33,885,312,9,10,1.1,1.1,.4],
+    ['irmaos',53,840,270,15,17,.9,.9,.3],
+    ['cinza1',98,700,175,24,22,.65,.65,.12],['cinza2',130,640,160,20,24,.65,.65,.12],
+    ['oeste1',236,600,160,20,18,.75,.75,.2],['oeste2',266,640,180,18,20,.75,.75,.2],['oeste3',292,560,150,12,14,.8,.8,.2]];
+  /* torres que se somam ao maciço: os Sete Irmãos */
+  /* [rumo, altura acima do maciço, meia-largura, forma]: espaçamento e porte desiguais, cada irmão é um */
+  const TORRES=[[41,40,1.7,1.6],[44.6,30,2.6,1.2],[49.4,52,1.9,1.9],[53,64,2.8,1.5],[58.2,44,1.6,2.2],[62.3,34,2.4,1.3],[66.8,26,1.8,1.7]];
+  /* altura e raio da crista entre os picos, por rumo */
+  const BASE=[[0,225],[30,215],[60,205],[80,130],[150,105],[210,105],[240,115],[300,125],[312,105],[317,82],[322,150],[345,230],[360,225]];
+  const RAIO=[[0,880],[30,880],[60,830],[90,700],[150,650],[210,650],[270,620],[300,520],[308,450],[318,640],[326,800],[360,880]];
+  const tab=(T,b)=>{b=((b%360)+360)%360;for(let i=1;i<T.length;i++)if(b<=T[i][0]){const[a0,v0]=T[i-1],[a1,v1]=T[i],t=(b-a0)/(a1-a0),s=t*t*(3-2*t);return mix(v0,v1,s);}return T[T.length-1][1];};
+  const crista=b=>{let h=tab(BASE,b),r=tab(RAIO,b),dom=null,dv=0,asp=.2,covil=0;
+    r+=90*Math.max(0,1-Math.abs(dif(b,22))/9);/* o circo se abre para trás */
+    for(const p of PICOS){const d=dif(b,p[1]),w=d<0?p[4]:p[5],e=d<0?p[6]:p[7],u=1-Math.abs(d)/w;if(u<=0)continue;const v=p[3]*Math.pow(u,e);
+      if(p[0]==='covil')covil=Math.max(covil,u);if(v>h){const k=clamp((v-h)/(p[3]*.25),0,1);r=mix(r,p[2],k);asp=mix(asp,p[8],k);h=v;dom=p[0];dv=u;}}
+    for(const t of TORRES){const u=1-Math.abs(dif(b,t[0]))/t[2];if(u>0)h+=t[1]*Math.pow(u,t[3]);}
+    /* aspereza: a crista quebra em dentes onde a pedra é dura, e quase nada onde é gasta */
+    const j=1-Math.abs(roda(b,.55,3.1,4)*2-1),j2=roda(b,2.4,8.3,3)-.5;h+=h*asp*(.10*(j-.5)+.05*j2);
+    return{h,r,dom,asp,covil};};
+  V8.picos=PICOS;V8.crista=crista;
+  /* altura no anel: x,z do mundo; devolve altura, máscara de neve e nervura para o tom */
+  V8.dentes=(x,z)=>{const r=hyp(x,z),b=Math.atan2(x,-z)*R2D,C=crista(b),di=C.r-r;let h,rib;
+    if(di>0){const Win=clamp(C.r*.62,200,520),s=clamp(1-di/Win,0,1);let f=Math.pow(s,1.5);
+      /* nervuras descem da crista para o vale; entre elas, ravinas */
+      rib=1-Math.abs(roda(b+di*.012,.32,11.7,3)*2-1);f*=mix(1,.62+.5*rib,ss(.05,.7,1-s));h=C.h*f;}
+    else{rib=.5;const fr=1-.28*ss(0,260,-di),tras=(tab(BASE,b+11)*.95+70*(roda(b,.2,5.5,3)-.3))*ss(20,220,-di);h=Math.max(C.h*fr,tras);}
+    const er=(1-Math.abs(fbm(x*.011+3,z*.011+9,4)*2-1))-.5;h+=er*.10*C.h*clamp(h/Math.max(1,C.h),0,1);
+    return{h:Math.max(0,h),neve:1-.9*C.covil,rid:rib,dom:C.dom};};
+}
+/* ---------- as paredes do vale da estrada ----------
+   Ao sul o chão é de verdade (15-longe.js), então a forma entra na altura do chão, não só
+   na malha de longe: quem anda até lá pisa no mesmo morro que viu de Salmoura. Cada maciço
+   é um pico com encosta íngreme virada para a estrada e lado manso para fora; juntos fazem
+   a crista. O ruído antigo sobra baixo, só como pé de morro. */
+{
+  const {ss,clamp,fbm}=V8,hyp=Math.hypot;
+  /* [x, z, altura, raio do lado manso, raio do lado íngreme, rumo da parede (rad, 0 = +x), forma] */
+  const W=0,E=Math.PI,SE=-Math.PI*.25,SO=-Math.PI*.75;
+  /* nomes aprovados (21/12): o chifre a noroeste de Salmoura é o Espeto do Sal (−830, 1470);
+     o mais alto do leste é o Ombro do Rio Frio (820, 1480) */
+  const M=V8.macicosSul=[
+    [-1000,820,566,627,280,W,1.25],[-1190,1070,435,515,336,W,1.3],[-830,1470,486,314,190,W,1.6],[-1260,1620,384,582,403,W,1.2],[-1060,1960,312,493,291,SE,1.2],
+    [560,600,268,717,526,E,1.0],[740,1010,312,650,470,E,1.05],[820,1480,508,448,269,E,1.35],[1000,1720,435,493,358,E,1.3],[610,2060,319,448,291,SO,1.2]];
+  V8.macicos=(x,z)=>{let s=0,mx=0;for(const m of M){const dx=x-m[0],dz=z-m[1],d=hyp(dx,dz);if(d>m[3])continue;
+      /* de que lado estou: o lado da parede tem raio curto, o outro raio longo */
+      const c=d>1e-3?(dx*Math.cos(m[5])+dz*Math.sin(m[5]))/d:0,R=m[4]+(m[3]-m[4])*(1-c)*.5,u=1-d/R;if(u<=0)continue;
+      const h=m[2]*Math.pow(u,m[6]);s+=Math.exp(h/30);mx=Math.max(mx,h);}
+    if(mx<=0)return 0;let h=30*Math.log(s);
+    /* nervuras e ravinas descendo, mais fundas no alto */
+    const rv=1-Math.abs(fbm(x*.0065+7,z*.0065+3,4)*2-1);h*=.82+.30*rv*ss(.15,.7,mx/560);
+    return Math.max(0,h);};
+}
+/* ---------- o vale do Rio Frio (vale de referência, fase 3) ----------
+   Da borda norte da vila, que fica num terraço acima dele, sobe um vale glacial em U, no rumo 8°, até o pé da Viúva.
+   Fundo de pasto largo e quase plano, o Rio Frio em curvas, paredes que sobem com mata
+   e acabam em rocha; no fim, o degrau do Circo do Sino com a cachoeira. */
+{
+  const {ss,clamp,mix,fbm}=V8;
+  const DX=Math.sin(8*Math.PI/180),DZ=-Math.cos(8*Math.PI/180);
+  const rioLat=t=>24*Math.sin(t*.0105+.6)+9*Math.sin(t*.029+2.1);
+  const larg=t=>58+(t-196)*.11,piso=t=>-22*ss(196,250,t)+(t-196)*.055+125*ss(650,790,t);/* a vila fica num terraço, uns 25 m acima do fundo */
+  const altP=t=>mix(85,225,ss(250,640,t));
+  V8.vale={DX,DZ,rioLat,larg,piso,
+    /* x,z do mundo -> posição no vale */
+    em:(x,z)=>{const t=x*DX+z*DZ,l=x*(-DZ)+z*DX;return[t,l];},
+    ponto:(t,l)=>[t*DX-l*DZ,t*DZ+l*DX]};
+  const _d=V8.dentes;
+  V8.dentes=(x,z)=>{const D=_d(x,z),t=x*DX+z*DZ,l=x*(-DZ)+z*DX,fw=larg(t),la=Math.abs(l-rioLat(t)*.35),hf=piso(t);
+    const k=ss(fw+430,fw+300,la)*ss(150,215,t)*(1-ss(790,870,t));D.verde=0;D.mata=0;if(k<=0)return D;
+    /* parede: sobe em U, com nervura e ravina */
+    const u=ss(fw-6,fw+380,la),rv=1-Math.abs(fbm(t*.016+5,la*.01+(l>0?3:9),3)*2-1),hw=hf+altP(t)*Math.pow(u,1.35)*(.82+.32*rv);
+    const hv=mix(hf+.04*la,Math.max(D.h,hw),ss(fw-12,fw+40,la));D.h=mix(D.h,hv,k);
+    /* cor: pasto no fundo, mata nas paredes até ~150 m acima do fundo, depois rocha */
+    const acima=D.h-hf;D.verde=k*ss(fw+30,fw-10,la);D.mata=k*ss(fw-5,fw+60,la)*ss(175,110,acima+30*(fbm(x*.02,z*.02,3)-.5));
+    /* o degrau do Circo do Sino é rocha nua, molhada pela cachoeira */
+    const deg=ss(655,700,t);D.verde*=1-deg;D.mata*=1-deg;
+    D.neve*=1-k*ss(140,60,acima);return D;};
+}
+/* ---------- o que mora no vale: Rio Frio, cachoeira, ponte, aldeia, campos ----------
+   Tudo isso só é visto de longe (a vila não deixa sair para o norte), então vai na mesma
+   malha e no mesmo material da serra: mesma névoa aérea, nenhum custo de sombra. */
+{
+  const {ss,mix,fbm,hash2}=V8,VL=V8.vale;
+  /* a altura que o anel da serra desenha num ponto (mesma conta de 20-territorio.js) */
+  const alt=(x,z)=>{const r=Math.hypot(x,z),q=Math.pow(Math.max(0,Math.min(1,(r-196)/854)),1/1.35);return V8.dentes(x,z).h+6*(1-q);};
+  V8.valeAlt=alt;
+  /* campos: parcelas com tons de pasto e de feno, divididas por sebe */
+  const _d=V8.dentes;
+  V8.dentes=(x,z)=>{const D=_d(x,z);if(D.verde>0){const [t,l]=VL.em(x,z),a=Math.floor(t/36),b=Math.floor((l+500)/28),hs=hash2?hash2(a,b):((Math.sin(a*12.9+b*78.2)*43758.5)%1+1)%1;
+      const se=Math.min(Math.abs(t/36-a-.5),Math.abs((l+500)/28-b-.5));D.campo=hs*ss(.40,.47,se)*ss(260,330,t)*(1-ss(560,620,t));D.sebe=ss(.44,.5,se)*ss(260,330,t)*(1-ss(560,620,t));}return D;};
+  V8.valeMalhas=(altF=alt)=>{const g=new V8Geo(),C=(r,gg,b)=>[r,gg,b],alt=altF;
+    const vtx=(x,y,z,nx,ny,nz,c)=>g.v(x,y,z,nx,ny,nz,0,0,c);
+    const fita=(pts,larg,cor,dy=0)=>{let p0=-1;for(let i=0;i<pts.length;i++){const[x,y,z]=pts[i],[x2,,z2]=pts[Math.min(pts.length-1,i+1)],[x1,,z1]=pts[Math.max(0,i-1)];let dx=x2-x1,dz=z2-z1;const L=Math.hypot(dx,dz)||1;dx/=L;dz/=L;const w=typeof larg==='function'?larg(i/(pts.length-1)):larg;
+        const a=vtx(x-dz*w,y+dy,z+dx*w,0,1,0,cor(i/(pts.length-1),0)),b=vtx(x+dz*w,y+dy,z-dx*w,0,1,0,cor(i/(pts.length-1),1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
+    /* rio, cachoeira e chão do vale moram em 21-vale.js, numa malha própria */
+    /* caixa com telhado de duas águas: casa, celeiro, capela */
+    const casa=(t,l,w,d,hp,ht,ry,cp,ct)=>{const[x,z]=VL.ponto(t,l),y0=alt(x,z)-1,cs=Math.cos(ry),sn=Math.sin(ry),P=(a,b,y)=>[x+a*cs-b*sn,y,z+a*sn+b*cs];
+      const face=(p,n,c)=>{const b=g.count;for(const q of p)vtx(q[0],q[1],q[2],n[0],n[1],n[2],c);g.q(b,b+1,b+2,b+3);};
+      const N=(a,b,y=0)=>[a*cs-b*sn,y,a*sn+b*cs],hw=w/2,hd=d/2,yt=y0+hp,yc=yt+ht;
+      face([P(-hw,hd,y0),P(hw,hd,y0),P(hw,hd,yt),P(-hw,hd,yt)],N(0,1),cp);face([P(hw,-hd,y0),P(-hw,-hd,y0),P(-hw,-hd,yt),P(hw,-hd,yt)],N(0,-1),cp);
+      face([P(hw,hd,y0),P(hw,-hd,y0),P(hw,-hd,yt),P(hw,hd,yt)],N(1,0),cp);face([P(-hw,-hd,y0),P(-hw,hd,y0),P(-hw,hd,yt),P(-hw,-hd,yt)],N(-1,0),cp);
+      /* empenas e as duas águas do telhado, com beiral */
+      {const b=g.count;for(const q of[P(-hw,hd,yt),P(hw,hd,yt),P(0,hd,yc)])vtx(q[0],q[1],q[2],...N(0,1),cp);g.i.push(b,b+1,b+2);}
+      {const b=g.count;for(const q of[P(hw,-hd,yt),P(-hw,-hd,yt),P(0,-hd,yc)])vtx(q[0],q[1],q[2],...N(0,-1),cp);g.i.push(b,b+1,b+2);}
+      const e=.8,k=ht/(hw+e);face([P(0,hd+e,yc),P(-hw-e,hd+e,yt-e*k),P(-hw-e,-hd-e,yt-e*k),P(0,-hd-e,yc)],N(-k,0,1),ct);
+      face([P(hw+e,hd+e,yt-e*k),P(0,hd+e,yc),P(0,-hd-e,yc),P(hw+e,-hd-e,yt-e*k)],N(k,0,1),ct);};
+    /* a aldeia na curva do rio: casas de pedra e madeira escura, telhado de lousa */
+    const AL=[[452,30,8,11,4,4.6,.2],[462,44,7,9,3.6,4,.35],[474,28,9,12,4.2,5,.1],[486,40,7,8,3.4,3.8,.5],[444,52,10,14,4.6,5.4,.25],[498,24,6,8,3.2,3.6,.0],[470,62,12,16,5,5.2,.3],[506,50,7,9,3.6,4.2,.4]];
+    for(const[t,l,w,d,hp,ht,ry]of AL){const s=.85+.3*fbm(t*.3,l*.3,2);casa(t,VL.rioLat(t)*.8+l,w,d,hp,ht,ry,C(.17*s,.15*s,.13*s),C(.075,.08,.09));}
+    /* capela com torre */
+    casa(480,VL.rioLat(480)*.8+50,7,13,5,4.6,.28,C(.22,.21,.19),C(.07,.075,.085));casa(480+7.5,VL.rioLat(487.5)*.8+50,3.6,3.6,15,5.5,.28,C(.22,.21,.19),C(.07,.075,.085));
+    /* celeiros e a cabana do pastor no pasto alto, na parede oeste */
+    casa(380,-118,9,13,4,4.5,.6,C(.14,.11,.09),C(.09,.085,.08));casa(560,98,8,11,3.6,4,-.3,C(.14,.11,.09),C(.09,.085,.08));casa(600,-190,6,8,2.8,3.4,.9,C(.15,.13,.11),C(.08,.08,.085));
+    /* ruína de torre antiga na encosta leste */
+    casa(410,205,7,7,16,.4,.15,C(.20,.19,.18),C(.20,.19,.18));
+    /* a ponte de pedra onde a trilha cruza o rio */
+    {const t=338,l=VL.rioLat(t)*.8,[x,z]=VL.ponto(t,l),y=alt(x,z)+.4;casa(t,l,4.2,18,2.2,.3,Math.atan2(VL.DZ,VL.DX),C(.24,.23,.21),C(.24,.23,.21));}
+    const m=new T3.Mesh(g.build(false),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='vale';return m;};
+}
 
 /* ---------- V8.2 — TERRITÓRIO ---------- */
 /* construtor de malha compartilhado pelos módulos V8 */
@@ -65667,24 +65808,28 @@ class V8Geo{
   for(const o of [...scene.children]){const p=o.geometry&&o.geometry.parameters;if(!p)continue;
     if(o.geometry.type==='CircleGeometry'&&p.radius===980)scene.remove(o);
     if(o.isInstancedMesh&&o.geometry.type==='ConeGeometry'&&p.radius===1&&p.height===1)scene.remove(o);}
-  {const g=new V8Geo(),NA=300,NR=30;
+  {const g=new V8Geo(),NA=720,NR=44,ZZ=[];/* meio grau por coluna: a crista desenhada (16-dentes.js) precisa de resolução para ler */
    for(let j=0;j<=NR;j++){const q=j/NR,r=V8.mix(196,1050,Math.pow(q,1.35));
      for(let i=0;i<=NA;i++){const a=(i%NA)/NA*6.2832,x=Math.cos(a)*r,z=Math.sin(a)*r;
        const south=V8.ss(0.75,0.15,Math.abs(Math.atan2(Math.sin(a-1.5708),Math.cos(a-1.5708)))); // garganta ao sul
        const rid=1-Math.abs(V8.fbm(x*0.0052+20,z*0.0052+11,5)*2-1),big=V8.fbm(x*0.0021+3,z*0.0021+8,3);
        const env=V8.ss(0.02,0.36,q)*(0.62+0.38*V8.ss(0.3,0.8,q));
        let h=env*(Math.pow(rid,2.1)*(150+big*250)+big*70)*(1-south*0.86)*(z>120?V8.ss(60,290,V8.sul.d(x,z)):1);
+       const Dn=V8.dentes(x,z),wN=V8.ss(200,40,z);h=V8.mix(h,Dn.h,wN);ZZ.push(z);/* norte, leste e oeste: os Dentes Brancos; sul: a garganta de antes */
        const base=j===0?Math.min(groundH(Math.cos(a)*210,Math.sin(a)*210),9)-5:6*(1-q);h+=base;
-       const sn=V8.ss(118,196,h+(V8.noise(x*0.03,z*0.03)-0.5)*80),sh=0.60+rid*0.55;
-       const c=[V8.mix(0.105*sh,0.62,sn),V8.mix(0.108*sh,0.66,sn),V8.mix(0.112*sh,0.72,sn)];
+       const sn=V8.ss(118,196,h+(V8.noise(x*0.03,z*0.03)-0.5)*80)*V8.mix(1,Dn.neve,wN),sh=0.60+V8.mix(rid,Dn.rid,wN)*0.55;
+       /* vale do Rio Frio: pasto no fundo, mata de conífera nas paredes (16-dentes.js) */
+       const vv=(Dn.verde||0)*wN,mt=(Dn.mata||0)*wN,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(Dn.campo||0)*wN-.35*(Dn.sebe||0)*wN);
+       const c0=[V8.mix(V8.mix(0.105*sh,0.096*sp,vv),0.042*sp,mt),V8.mix(V8.mix(0.108*sh,0.108*sp,vv),0.056*sp,mt),V8.mix(V8.mix(0.112*sh,0.056*sp,vv),0.036*sp,mt)];
+       const c=[V8.mix(c0[0],0.62,sn),V8.mix(c0[1],0.66,sn),V8.mix(c0[2],0.72,sn)];
        g.v(x,h,z,0,1,0,0,0,c);}}
-   for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;g.q(a,a+1,a+NA+2,a+NA+1);}
+   for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new T3.Vector4(1e6,1e6,1e6,1e6)};
    const faz=longe=>{const m=new T3.MeshLambertMaterial({vertexColors:true,fog:false,side:T3.DoubleSide});m.customProgramCacheKey=()=>'v8serra'+longe;
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
      sh.vertexShader='varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
-     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-vDs*uAk*mix(1.9,0.75,smoothstep(0.0,190.0,vHh)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
+     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new T3.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 
   /* ---- partículas no ar: ponto macio, nunca quadrado na cara da câmera ---- */
@@ -65700,6 +65845,132 @@ class V8Geo{
     if(V8.waters)for(const w of V8.waters){w.userData.flow.offset.x=(t*0.010)%1;w.userData.flow.offset.y=(t*0.016)%1;}
     for(const c of V8.chunks)c.visible=out;
   };
+}
+
+/* ---------- V8.30 — O VALE DO RIO FRIO, EM MALHA PRÓPRIA ----------
+   O vale de referência é o quadro que a vila olha ao norte. O anel do horizonte tem um
+   vértice a cada 15 a 20 m e cor por vértice; aqui o chão tem 3 a 8 m entre vértices,
+   estrato na rocha, textura de verdade (Poly Haven, CC0: aerial_grass_rock, rock_wall_08,
+   forrest_ground_01) e neve que obedece à inclinação e à face norte.
+   O anel deixa de desenhar este retângulo (20-territorio.js) e esta malha repete a altura e
+   a cor dele nas bordas, para não haver emenda. Tudo é filho da serra: aparece e some com ela.
+   Rumo do vale 8°; t ao longo do vale, l para o lado (16-dentes.js, V8.vale). */
+{
+  const {ss,mix,clamp,fbm}=V8,VL=V8.vale,hyp=Math.hypot,TX=V8.TX;
+  const T0=200,T1=860,LM=560,NT=230,NL=170;
+  const q01=r=>Math.pow(clamp((r-196)/854,0,1),1/1.35);
+  /* ---- altura: a do anel, mais o estrato da rocha e o leito do rio ---- */
+  const rioT0=228,rioT1=640,rioL=t=>VL.rioLat(t)*.8;
+  const base=(x,z)=>{const D=V8.dentes(x,z);return[D.h+6*(1-q01(hyp(x,z))),D];};
+  const detalhe=(x,z,b,g,t,l)=>{const e=ss(0,45,Math.min(t-T0,T1-t,LM-Math.abs(l)));if(e<=0)return 0;
+    const ing=ss(.45,1.15,g),s=b/7.5+fbm(x*.008+2,z*.008+5,3)*1.6,f=s-Math.floor(s),deg=(ss(.55,.82,f)-.5)*2.4;
+    const cr=(1-Math.abs(fbm(x*.035+1,z*.035+7,3)*2-1)-.5)*3.2,chao=(fbm(x*.07+4,z*.07+3,2)-.5)*.7;
+    let d=(deg+cr)*ing+chao*(1-ing);
+    /* o leito: o Rio Frio corre um palmo abaixo do pasto */
+    if(t>rioT0-6&&t<rioT1+6){const dl=Math.abs(l-rioL(t));d-=1.5*ss(7.5,2.6,dl)*ss(rioT0-6,rioT0+10,t)*ss(rioT1+6,rioT1-10,t);}
+    return d*e;};
+  /* ---- a grade: fina no meio do vale, mais aberta nas cristas ---- */
+  const LL=[];for(let j=0;j<=NL;j++){const u=j/NL*2-1;LL.push(Math.sign(u)*LM*Math.pow(Math.abs(u),1.3));}
+  const N=(NT+1)*(NL+1),P=new Float32Array(N*3),H=new Float32Array(N),B=new Float32Array(N),DV=[];
+  for(let i=0;i<=NT;i++){const t=T0+(T1-T0)*i/NT;for(let j=0;j<=NL;j++){const k=i*(NL+1)+j,l=LL[j],[x,z]=VL.ponto(t,l),[b,D]=base(x,z);P[k*3]=x;P[k*3+2]=z;B[k]=b;DV[k]=D;}}
+  /* inclinação da base pela própria grade, sem recalcular a serra */
+  const grad=(A,i,j)=>{const k=i*(NL+1)+j,i0=Math.max(0,i-1),i1=Math.min(NT,i+1),j0=Math.max(0,j-1),j1=Math.min(NL,j+1),
+      a=i0*(NL+1)+j,c=i1*(NL+1)+j,d=i*(NL+1)+j0,e=i*(NL+1)+j1,dt=(i1-i0)*(T1-T0)/NT,dl=LL[j1]-LL[j0];
+      return[(A[c]-A[a])/dt,(A[e]-A[d])/dl];};
+  for(let i=0;i<=NT;i++){const t=T0+(T1-T0)*i/NT;for(let j=0;j<=NL;j++){const k=i*(NL+1)+j,[gt,gl]=grad(B,i,j);H[k]=B[k]+detalhe(P[k*3],P[k*3+2],B[k],hyp(gt,gl),t,LL[j]);P[k*3+1]=H[k];}}
+  V8.valeH=(x,z)=>{const[t,l]=VL.em(x,z);if(t<T0||t>T1||Math.abs(l)>LM)return V8.valeAlt(x,z);
+    const fi=(t-T0)/(T1-T0)*NT,i=Math.min(NT-1,Math.floor(fi));let j=0;while(j<NL-1&&LL[j+1]<l)j++;
+    const fj=clamp((l-LL[j])/(LL[j+1]-LL[j]),0,1),a=fi-i,k=i*(NL+1)+j;return mix(mix(H[k],H[k+1],fj),mix(H[k+NL+1],H[k+NL+2],fj),a);};
+  /* ---- o que cobre cada vértice: pasto, mata, rocha, neve; e a cor do anel para a borda ---- */
+  const MIX=new Float32Array(N*4),COR=new Float32Array(N*3),BORDA=new Float32Array(N);
+  for(let i=0;i<=NT;i++){const t=T0+(T1-T0)*i/NT;for(let j=0;j<=NL;j++){const k=i*(NL+1)+j,x=P[k*3],z=P[k*3+2],h=H[k],D=DV[k],l=LL[j];
+    const[gt,gl]=grad(H,i,j),g=hyp(gt,gl),gz=(gt*VL.DZ+gl*VL.DX),norte=clamp(gz/Math.max(g,.05),-1,1);/* sobe para o sul = face para o norte */
+    const acima=h-VL.piso(t),n1=V8.noise(x*.03,z*.03)-.5;
+    const pasto=Math.max(D.verde*ss(.62,.38,g),(1-D.verde)*ss(.42,.24,g)*ss(250,170,acima+n1*60)*ss(40,90,acima));
+    const mata=D.mata*ss(.95,.62,g)*(1-pasto*.6);
+    /* neve: só onde ela para (pouca inclinação), mais na face norte, nunca no fundo */
+    const neve=ss(150,220,h+n1*70+norte*35)*ss(.95,.55,g)*D.neve*ss(80,140,acima);
+    MIX[k*4]=pasto;MIX[k*4+1]=mata;MIX[k*4+2]=neve;MIX[k*4+3]=(D.campo||0)-.35*(D.sebe||0);
+    /* a cor que o anel teria aqui (mesma conta de 20-territorio.js) */
+    const sh=.60+D.rid*.55,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(D.campo||0)-.35*(D.sebe||0)),vv=D.verde,mt=D.mata;
+    const c0=[mix(mix(.105*sh,.096*sp,vv),.042*sp,mt),mix(mix(.108*sh,.108*sp,vv),.056*sp,mt),mix(mix(.112*sh,.056*sp,vv),.036*sp,mt)],sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80)*D.neve;
+    COR[k*3]=mix(c0[0],.62,sn);COR[k*3+1]=mix(c0[1],.66,sn);COR[k*3+2]=mix(c0[2],.72,sn);
+    BORDA[k]=ss(0,70,Math.min(t-T0,T1-t,LM-Math.abs(l)));}}
+  const idx=[];for(let i=0;i<NT;i++)for(let j=0;j<NL;j++){const a=i*(NL+1)+j;idx.push(a,a+NL+1,a+NL+2,a,a+NL+2,a+1);}
+  /* saia: a borda desce 14 m, para nenhuma fresta mostrar o céu entre esta malha e o anel */
+  const sk=[];const borda=[];for(let j=0;j<=NL;j++)borda.push(j);for(let i=1;i<=NT;i++)borda.push(i*(NL+1)+NL);for(let j=NL-1;j>=0;j--)borda.push(NT*(NL+1)+j);for(let i=NT-1;i>=1;i--)borda.push(i*(NL+1));borda.push(0);
+  const geo=new T3.BufferGeometry(),NP=N+borda.length,P2=new Float32Array(NP*3),M2=new Float32Array(NP*4),C2=new Float32Array(NP*3),E2=new Float32Array(NP);
+  P2.set(P);M2.set(MIX);C2.set(COR);E2.set(BORDA);
+  borda.forEach((k,n)=>{const m=N+n;P2[m*3]=P[k*3];P2[m*3+1]=P[k*3+1]-14;P2[m*3+2]=P[k*3+2];for(let c=0;c<4;c++)M2[m*4+c]=MIX[k*4+c];for(let c=0;c<3;c++)C2[m*3+c]=COR[k*3+c];
+    if(n)idx.push(borda[n-1],k,m,borda[n-1],m,m-1);});
+  geo.setAttribute('position',new T3.BufferAttribute(P2,3));geo.setAttribute('aMix',new T3.BufferAttribute(M2,4));geo.setAttribute('aCor',new T3.BufferAttribute(C2,3));geo.setAttribute('aBorda',new T3.BufferAttribute(E2,1));
+  for(let n=0;n<idx.length;n+=3){const q=idx[n+1];idx[n+1]=idx[n+2];idx[n+2]=q;}/* face para cima */
+  geo.setIndex(idx);geo.computeVertexNormals();geo.computeBoundingSphere();
+  /* ---- material: triplanar, sem esticar textura em parede ---- */
+  const capim=new T3.TextureLoader().load(V8_TEX['aerial_grass_rock_diff']);capim.wrapS=capim.wrapT=T3.RepeatWrapping;capim.colorSpace=T3.SRGBColorSpace;capim.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+  const chaoM=new T3.MeshLambertMaterial({fog:false});chaoM.customProgramCacheKey=()=>'v8vale';
+  chaoM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{uHor:V8.aerial.hor,uAk:V8.aerial.k,tRoc:{value:TX.rockD},tCap:{value:capim},tMat:{value:TX.gD}});
+    sh.vertexShader='attribute vec4 aMix;attribute vec3 aCor;attribute float aBorda;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+sh.vertexShader
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vCor=aCor;vBorda=aBorda;vWp=position;vWn=normal;')
+      .replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);');
+    sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
+      'vec3 tri(sampler2D s,vec3 p,vec3 w){return texture2D(s,p.zy).rgb*w.x+texture2D(s,p.xz).rgb*w.y+texture2D(s,p.xy).rgb*w.z;}\n'+sh.fragmentShader
+      .replace('#include <map_fragment>',`
+        vec3 n=normalize(vWn),bw=pow(abs(n),vec3(4.0));bw/=dot(bw,vec3(1.0));
+        float mac=texture2D(tCap,vWp.xz/520.0).g*1.6+0.35;            /* mancha grande: quebra a repetição */
+        vec3 roc=tri(tRoc,vWp/16.0,bw)*vec3(0.92,0.90,0.86);
+        float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
+        roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(vec3(0.62,0.80,0.56),vec3(0.80,0.80,0.56),clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
+        vec3 mat=tri(tMat,vWp/11.0,bw)*vec3(0.36,0.46,0.34);
+        vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
+        vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
+        c*=mix(1.0,mac,0.35);
+        diffuseColor.rgb=mix(vCor,c,vBorda);`)
+      .replace('#include <opaque_fragment>',`#include <opaque_fragment>
+        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vWp.y)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};
+  const chao=new T3.Mesh(geo,chaoM);chao.frustumCulled=true;/* fora do quadro, não desenha */chao.userData.keep=true;chao.userData.tag='vale';chao.receiveShadow=false;
+  const G=new T3.Group();G.add(chao);
+  /* ---- coníferas: cones em três andares, a mata que sobe e espaça ---- */
+  {const g=new V8Geo(),S=7,AND=[[0,2.7,1.0,8.4,.62],[1,2.05,5.2,12.6,.78],[2,1.35,9.4,16.6,.95]];
+   for(const[k,r,y0,y1,cl]of AND){const ap=g.v(0,y1,0,0,1,0,0,0,[.045*cl,.062*cl,.040*cl]);const b0=g.count;
+     for(let s=0;s<=S;s++){const a=s/S*6.2832;g.v(Math.cos(a)*r,y0,Math.sin(a)*r,Math.cos(a),.45,Math.sin(a),0,0,[.030*cl,.044*cl,.030*cl]);}
+     for(let s=0;s<S;s++)g.i.push(ap,b0+s+1,b0+s);}
+   const geoA=g.build(true),pos=[],R=V8.rnd(808);
+   for(let i=0;i<=NT;i++)for(let j=0;j<=NL;j++){const k=i*(NL+1)+j,w=MIX[k*4+1];if(w<.3||R()>w*.42)continue;
+     const x=P[k*3]+(R()-.5)*2.2,z=P[k*3+2]+(R()-.5)*2.2;pos.push([x,H[k]-.6,z,.75+R()*.75,R()*6.28,.8+R()*.4]);}
+   if(pos.length){const m=new T3.InstancedMesh(geoA,V8.serraMat(1),pos.length),M=new T3.Matrix4(),Q=new T3.Quaternion(),U=new T3.Vector3(0,1,0),C=new T3.Color();
+     pos.forEach((p,i)=>{M.compose(new T3.Vector3(p[0],p[1],p[2]),Q.setFromAxisAngle(U,p[4]),new T3.Vector3(p[3],p[3]*p[5],p[3]));m.setMatrixAt(i,M);m.setColorAt(i,C.setRGB(.8+R()*.4,.8+R()*.4,.8+R()*.35));});
+     m.computeBoundingSphere();m.frustumCulled=true;m.userData.keep=true;m.userData.tag='vale';G.add(m);V8.valeArvores=pos.length;}}
+  /* ---- o Rio Frio: água que devolve o céu, correndo para a vila ---- */
+  {const g=new V8Geo(),pts=[];for(let t=rioT1;t>=rioT0;t-=3){const l=rioL(t),[x,z]=VL.ponto(t,l);pts.push([x,V8.valeH(x,z),z,t,l]);}
+   /* a água fica no nível da margem menos 60 cm, sempre descendo */
+   let yw=1e9;for(const p of pts){const[xb,zb]=VL.ponto(p[3],p[4]+8);yw=Math.min(yw,V8.valeH(xb,zb)-.6);p[1]=yw;}
+   let p0=-1;pts.forEach((p,i)=>{const q=pts[Math.min(pts.length-1,i+1)],o=pts[Math.max(0,i-1)];let dx=q[0]-o[0],dz=q[2]-o[2];const L=hyp(dx,dz)||1;dx/=L;dz/=L;const w=mix(2.4,5.4,i/(pts.length-1));
+     const a=g.v(p[0]-dz*w,p[1],p[2]+dx*w,0,1,0,0,i*.25),b=g.v(p[0]+dz*w,p[1],p[2]-dx*w,0,1,0,1,i*.25);if(p0>=0)g.q(p0,p0+1,b,a);p0=a;});
+   const n=V8.waterN.clone();n.repeat.set(1.5,1);n.needsUpdate=true;
+   const m=new T3.MeshStandardMaterial({color:0x1a242a,roughness:.32,metalness:0,normalMap:n,normalScale:new T3.Vector2(.5,.5),envMapIntensity:.55,fog:false,side:T3.DoubleSide});
+   m.customProgramCacheKey=()=>'v8rio';m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
+     sh.vertexShader='varying float vDs;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);');
+     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;varying float vDs;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','#include <opaque_fragment>\nfloat af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35);gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);');};
+   const rio=new T3.Mesh(g.build(false),m);rio.frustumCulled=false;rio.userData.keep=true;rio.userData.tag='vale';
+   let tp=performance.now();rio.onBeforeRender=()=>{const t=performance.now(),d=Math.min(.1,(t-tp)/1000);tp=t;n.offset.y+=d*.35;};G.add(rio);}
+  /* ---- a cachoeira do Circo do Sino: lâmina que escorre o degrau, e o véu de água no pé ---- */
+  {const cv=document.createElement('canvas');cv.width=64;cv.height=256;const c=cv.getContext('2d'),R=V8.rnd(91);c.fillStyle='#000';c.fillRect(0,0,64,256);
+   for(let i=0;i<70;i++){const x=R()*64,w=1+R()*4;const gr=c.createLinearGradient(0,0,0,256);const a=.12+R()*.55;gr.addColorStop(0,`rgba(255,255,255,0)`);gr.addColorStop(R()*.5,`rgba(255,255,255,${a})`);gr.addColorStop(1,`rgba(255,255,255,${a*.6})`);c.fillStyle=gr;c.fillRect(x,0,w,256);}
+   const tx=new T3.CanvasTexture(cv);tx.wrapS=tx.wrapT=T3.RepeatWrapping;tx.repeat.set(2,3);
+   const g=new V8Geo();let p0=-1;const pts=[];for(let t=812;t>=rioT1-2;t-=2.5){const l=rioL(t),[x,z]=VL.ponto(t,l);pts.push([x,V8.valeH(x,z),z,t]);}
+   pts.forEach((p,i)=>{const w=mix(2.2,6.5,Math.pow(i/(pts.length-1),1.5)),lx=VL.DZ*-1,lz=VL.DX;/* largura de lado, no sentido l */
+     const a=g.v(p[0]-lx*w,p[1]+1.1,p[2]-lz*w,-VL.DX,0,-VL.DZ,0,i/(pts.length-1)),b=g.v(p[0]+lx*w,p[1]+1.1,p[2]+lz*w,-VL.DX,0,-VL.DZ,1,i/(pts.length-1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;});
+   const m=new T3.MeshBasicMaterial({color:0x9ea6aa,opacity:.8,alphaMap:tx,transparent:true,depthWrite:false,side:T3.DoubleSide,fog:false});
+   const ca=new T3.Mesh(g.build(false),m);ca.frustumCulled=false;ca.userData.keep=true;ca.userData.tag='vale';let tp=performance.now();ca.onBeforeRender=()=>{const t=performance.now();tx.offset.y-=(t-tp)/1000*1.1;tp=t;};G.add(ca);
+   /* véu de água no pé da queda */
+   const vc=document.createElement('canvas');vc.width=vc.height=64;const v=vc.getContext('2d'),rg=v.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'rgba(255,255,255,.75)');rg.addColorStop(1,'rgba(255,255,255,0)');v.fillStyle=rg;v.fillRect(0,0,64,64);
+   const[xp,zp]=VL.ponto(rioT1+4,rioL(rioT1+4)),sp=new T3.Sprite(new T3.SpriteMaterial({map:new T3.CanvasTexture(vc),color:0xd6dade,opacity:.38,transparent:true,depthWrite:false,fog:false}));
+   sp.position.set(xp,V8.valeH(xp,zp)+9,zp);sp.scale.set(38,22,1);sp.userData.keep=true;G.add(sp);}
+  /* ---- casas, capela, ponte, celeiros e ruína, agora no chão novo ---- */
+  if(V8.valeMalhas)G.add(V8.valeMalhas(V8.valeH));
+  V8.range.add(G);V8.valeG=G;
 }
 
 /* ---------- V8.3 — LOTES ----------
@@ -65827,9 +66098,9 @@ class V8Geo{
   quiteria:{q:0,n:'Dona Quitéria',a:'a Benzedeira',c:'a mulher do capuz, junto à capela',i:67,f:1,m:'casebre atrás da capela',o:'benzedeira',r:{elias:'cunhado; não se falam em dia de sino',iria:'ensinou tudo o que podia e calou o resto',dalia:'neta de criação'},j:'Fala baixo para que a outra coisa não ouça. Nunca diz o nome da névoa.',h:'Enterrou dois maridos e batizou meia vila. Foi ela quem deixou o lume aceso no píer.',v:{old:1,hood:1,dress:1,shawl:1,c1:0x3c3428},
    t:'Acordou, então. Os outros não acordavam com essa cara.',d:['Vela acesa, boca calada. É assim que a gente dura.','Conta os sinos. Se der um a mais, não é nosso.','Erva amarga cura. Conselho amargo, às vezes.'],u:'De noite eu só benzo quem já está dentro.',w:'Esse frio não é de tempo. É de gente faltando.',g:[14,'Você não é o primeiro que saiu daquela água. É o sétimo. Os outros seis tinham a sua voz.','lore:sinos'],k:['Minha irmã tocava o sino antes do Elias. Um dia tocou pelo lado de fora.','Ela voltou ontem, em sonho, e pediu desculpa. Leva isto. Era dela.'],s:'cura',z:[[5,-4.5,-30,'posto'],[17,-2,-27,'posto'],[21,-6,-31,'recolhido']]},
   elias:{q:1,n:'Elias Badalo',a:'o Sineiro',c:'o homem de mãos grossas, ao pé do sino',i:52,m:'torre da capela',o:'sineiro',r:{quiteria:'cunhada; culpa dele, ela diz',nina:'ensina a contar os toques',padre:'discutem quem manda na corda'},j:'Um pouco surdo. Responde à pergunta anterior.',h:'Perdeu a filha, Beatriz, na noite em que o badalo sumiu. Toca por ela.',v:{bald:1,c1:0x2e2a24,rolled:1,girth:1.1},
-   t:'Fala do lado de cá. O outro ouvido ficou na torre.',d:['Eu toco e eles param na névoa. Por um tempo.','Seis, doze, dezoito e o último. Se eu faltar um, corre.','Corda nova. A velha tinha marca de mão que não era minha.'],u:'O último é o que conta quem falta. Vai pra dentro.',w:'Sino frio tem voz feia. Trinca se eu bater com raiva.',g:[13,'Na noite da Beatriz eu toquei treze. Contei depois. Ninguém mais contou.','lore:vela'],k:['Beatriz tinha nove. Corria na frente do toque, pra chegar antes dele.','Ouvi ela rir hoje, dentro do bronze. Não vou contar isso a ninguém. Contei a você.'],s:'sino',z:[[5.4,4.5,-33.5,'posto'],[7,9,-27,'trabalho'],[11.6,4.5,-33.5,'posto'],[13,6.6,13,'mercado'],[17.5,4.5,-33.5,'posto'],[19,25,24,'fogueira'],[23.4,4.5,-33.5,'posto'],[0.6,9.3,-26.8,'recolhido']]},
+   t:'Fala do lado de cá. O outro ouvido ficou na torre.',d:['Quando a Viúva some na nuvem, o sino tem que tocar mais alto.','Eu toco e eles param na névoa. Por um tempo.','Seis, doze, dezoito e o último. Se eu faltar um, corre.','Corda nova. A velha tinha marca de mão que não era minha.'],u:'O último é o que conta quem falta. Vai pra dentro.',w:'Sino frio tem voz feia. Trinca se eu bater com raiva.',g:[13,'Na noite da Beatriz eu toquei treze. Contei depois. Ninguém mais contou.','lore:vela'],k:['Beatriz tinha nove. Corria na frente do toque, pra chegar antes dele.','Ouvi ela rir hoje, dentro do bronze. Não vou contar isso a ninguém. Contei a você.'],s:'sino',z:[[5.4,4.5,-33.5,'posto'],[7,9,-27,'trabalho'],[11.6,4.5,-33.5,'posto'],[13,6.6,13,'mercado'],[17.5,4.5,-33.5,'posto'],[19,25,24,'fogueira'],[23.4,4.5,-33.5,'posto'],[0.6,9.3,-26.8,'recolhido']]},
   tome:{q:2,n:'Seu Tomé',a:'o do Poço',c:'o velho de bengala, perto do poço',i:78,m:'quarto dos fundos da taverna',o:'vigia do poço',r:{pipo:'manda nos recados dele',dinis:'sobrinho; nunca aprendeu a nadar'},j:'Conta tudo pela metade e cobra a outra metade em companhia.',h:'Bebeu a água preta no segundo dia. Desde então sabe quando vai chover.',v:{old:1,beard:.2,cloak:1,c1:0x443a2c},
-   t:'Senta aí na pedra. Ela não morde. O poço eu não garanto.',d:['A água já foi preta por três dias. Eu bebi no segundo. Não recomendo.','Joguei uma moeda em 1300 e pouco. Ainda não ouvi bater.','Gente nova anda depressa. Depois aprende.'],u:'De noite o balde sobe sozinho. Não puxa.',w:'Meu joelho avisou ontem. Ninguém pergunta pro joelho.',g:[11,'Tem um degrau dentro do poço. Onze palmos abaixo da água. Degrau é coisa de quem sobe.','lore:poco'],k:['Meu irmão desceu atrás do balde. Eu segurei a corda até ela ficar leve.','Larguei a corda hoje. Quarenta anos com ela na mão. Olha como treme sem peso.'],s:'boato',z:[[7,11.5,5.5,'posto'],[12,8.4,13.4,'mercado'],[14,11.5,5.5,'posto'],[18,5,3,'fogueira'],[21,27,20,'recolhido']]},
+   t:'Senta aí na pedra. Ela não morde. O poço eu não garanto.',d:['Neve não para no ombro do Covil. Ou a pedra é quente, ou alguém respira embaixo.','A água já foi preta por três dias. Eu bebi no segundo. Não recomendo.','Joguei uma moeda em 1300 e pouco. Ainda não ouvi bater.','Gente nova anda depressa. Depois aprende.'],u:'De noite o balde sobe sozinho. Não puxa.',w:'Meu joelho avisou ontem. Ninguém pergunta pro joelho.',g:[11,'Tem um degrau dentro do poço. Onze palmos abaixo da água. Degrau é coisa de quem sobe.','lore:poco'],k:['Meu irmão desceu atrás do balde. Eu segurei a corda até ela ficar leve.','Larguei a corda hoje. Quarenta anos com ela na mão. Olha como treme sem peso.'],s:'boato',z:[[7,11.5,5.5,'posto'],[12,8.4,13.4,'mercado'],[14,11.5,5.5,'posto'],[18,5,3,'fogueira'],[21,27,20,'recolhido']]},
   borin:{q:3,n:'Borin',a:'o Ferreiro',c:'o anão de barba trançada, na forja',i:141,m:'forja',o:'ferreiro',r:{thrain:'pai; não admite',dwalin:'sobrinho e mão esquerda',martim:'rival; trocam ferro de madrugada'},j:'Elogia reclamando. Cobra justo e faz cara de roubo.',h:'Veio da serra quando a mina fechou por dentro. Trouxe a bigorna nas costas.',v:{},
    t:'Mão de quem nunca segurou martelo. Tudo bem. Alguém tem que pagar.',d:['Ferro lembra quem bateu nele. Homem também.','Lâmina cega mata o dono. Traz aqui antes.','Minério da montanha canta diferente. Traz que eu te mostro.'],u:'Fogo aceso não é convite. Fala logo.',w:'Na serra isso é primavera.',g:[14,'A mina não fechou. Nós fechamos. Com gente dentro, dos dois lados.','lore:anoes'],k:['Thrain ainda conta os nomes. São quarenta e um. Eu conto com ele, baixo.','Fiz quarenta e um pregos. Vou bater um por noite. Segura este até eu voltar.'],s:'loja:ferreiro',z:[[6,23,-4,'forja'],[20,25,-8,'posto'],[22,27,-10,'recolhido']]},
   dwalin:{q:4,n:'Dwalin',a:'o Ajudante',c:'o anão moço que carrega carvão',i:58,m:'forja',o:'ajudante da forja',r:{borin:'tio',lia:'ensina escondido',cosme:'apostam tudo'},j:'Ri antes da piada. Para de rir perto da mina.',h:'Nasceu do lado de cá. Nunca viu a serra por dentro e mente que viu.',v:{},
@@ -65837,7 +66108,7 @@ class V8Geo{
   thrain:{q:5,n:'Thrain',a:'o Velho',c:'o anão de barba branca, sentado',i:268,m:'forja',o:'guarda os nomes',r:{borin:'filho; não admite',tome:'jogam dama sem tabuleiro'},j:'Responde em nomes de mortos quando está cansado.',h:'Fechou a mina com as próprias mãos. Sabe de cor quem ficou.',v:{old:1},
    t:'Outro de pé. Bom. Poucos ficam.',d:['Nome dito não apaga. Diz o teu de vez em quando.','Pedra espera. É o que ela faz melhor.','Meu filho bate forte demais. O ferro não fez nada.'],u:'Eles batem de noite. Do lado de lá. Devagar, agora.',w:'Frio conserva. Pergunta pros da mina.',g:[15,'Do quarenta e dois eu não falo. Contei quarenta e um. Um saiu comigo. Não era dos nossos.','lore:anoes'],k:['Balin, Dori, Nar. Três por noite, pra não gastar.','Hoje bateram três vezes e pararam. Bati de volta. Agora chega.'],s:'boato',z:[[7,24.6,-9.4,'posto'],[18,24,-7,'posto'],[20,26,-10,'recolhido']]},
   ymra:{q:6,n:'Ymra',a:'a das Pedras',c:'a mulher de manto verde, entre as pedras',i:44,f:1,m:'Stonerange',o:'druida',r:{quiteria:'trocam ervas sem se ver, na mesma pedra',cobrador:'sabe o que ele cobra'},j:'Espera o vento terminar antes de responder.',h:'Nasceu na vila com outro nome. O nome está debaixo da terceira pedra.',v:{hood:1,cloak:1,dress:1,c1:0x2e3a2a},
-   t:'O corvo disse que você vinha. Disse também outras coisas.',d:['As pedras contam diferente dos sinos. Uma das duas mente.','Colhe com a mão esquerda. A direita já fez muita coisa.','O lobo não é mau. É pontual.'],u:'Fica dentro do círculo. Fora dele, hoje, não há dentro.',w:'Neve é a única honesta. Mostra por onde passaram.',g:[15,'A névoa não veio de fora. Saiu. Alguém abriu a boca no lugar errado.','lore:stonerange'],k:['Já fui filha do padeiro. Ele me dá bom-dia sem saber.','Ele soube hoje. Trouxe pão até aqui. Estava quente ainda.'],s:'bencao',z:[[0,88.6,33.8,'posto']]},
+   t:'O corvo disse que você vinha. Disse também outras coisas.',d:['A Serra da Cinza segura a chuva. Do outro lado, só cinza.','As pedras contam diferente dos sinos. Uma das duas mente.','Colhe com a mão esquerda. A direita já fez muita coisa.','O lobo não é mau. É pontual.'],u:'Fica dentro do círculo. Fora dele, hoje, não há dentro.',w:'Neve é a única honesta. Mostra por onde passaram.',g:[15,'A névoa não veio de fora. Saiu. Alguém abriu a boca no lugar errado.','lore:stonerange'],k:['Já fui filha do padeiro. Ele me dá bom-dia sem saber.','Ele soube hoje. Trouxe pão até aqui. Estava quente ainda.'],s:'bencao',z:[[0,88.6,33.8,'posto']]},
   nuno:{q:7,n:'Nuno Curtume',a:'o Cheiroso',c:'o homem que cheira a couro molhado',i:39,m:'curtume, a oeste',o:'curtidor e caçador',r:{jeremias:'compra pele e acusa lobo de menos',firmino:'aprendeu a atirar com ele'},j:'Seco. Elogia bicho, não gente.',h:'Caçou com Firmino até o dia do urso. Voltou com o urso e sem o irmão.',v:{fem:0,dress:0,c1:0x3a2c20,apron:1,beard:.06,hat:'couro',apronC:1},
    t:'Não respira fundo e a gente se entende.',d:['Um golpe só, no pescoço. Pele furada é pano de chão.','Vento nas costas é bicho na frente rindo.','Urso ferido não foge. Lembra disso.'],u:'Guardei as peles. De noite vem coisa cheirar.',w:'Tempo bom pra pele. Ruim pro resto.',g:[12,'Meu irmão não morreu do urso. Morreu do meu tiro. O urso só estava lá.',null],k:['O Firmino sabe. Nunca disse. Também nunca mais caçou comigo.','Fui à taverna e falei em voz alta. Ele pagou a cerveja. Só isso.'],s:'loja:curtidor',z:[[7,-14,-9,'trabalho'],[12,-2,13.4,'mercado'],[13.5,-14,-9,'trabalho'],[18,-5,4,'fogueira'],[20.5,39.5,-13.9,'recolhido']]},
   iria:{q:8,n:'Mestra Iria',a:'a Parteira',c:'a mulher de avental manchado',i:48,f:1,m:'casa do lado leste',o:'parteira e cirurgiã',r:{quiteria:'mestra; discorda dela em silêncio',berta:'fez o parto de ninguém falar'},j:'Olha a ferida antes do rosto.',h:'Trouxe ao mundo quase toda criança da vila. Uma nasceu sem sombra. Ela anotou.',v:{fem:1,dress:1,apron:1,scarf:1,c1:0x4a4450,belly:0},
@@ -65851,13 +66122,13 @@ class V8Geo{
   rui:{q:12,n:'Rui Lasca',a:'o Lenhador',c:'o homem de machado às costas',i:33,m:'cabana do sul',o:'lenhador',r:{simao:'sócio; cada um com um lado da árvore',jeremias:'cunhado'},j:'Mede tudo em passos e em árvores.',h:'Marcou cem árvores na divisa da floresta. Na volta, havia cento e quatro marcas.',v:{fem:0,dress:0,c1:0x5a3a28,beard:.12,vest:1,rolled:1,hat:0,girth:1.1},
    t:'Fala andando. Parado eu esfrio.',d:['Árvore velha avisa antes de cair. As da divisa, não.','Nunca corta a que tem pano amarrado.','Lenha verde fuma. Fumaça chama.'],u:'De noite a floresta anda. Dois, três passos. Eu medi.',w:'Frio racha o tronco sozinho. Meio trabalho feito.',g:[13,'As quatro marcas a mais estavam na altura de criança.',null],k:['Contei de novo. Cento e cinco.','Apaguei todas. Queimei o machado velho. Hoje não contei, e foi bom.'],s:'ensino:lenha',z:[[6.5,-34,40,'trabalho'],[12,7.6,-4.2,'mercado'],[13.5,-34,40,'trabalho'],[17.5,-4,-5,'fogueira'],[20,-30.0,45.1,'recolhido']]},
   jeremias:{q:13,n:'Jeremias Cajado',a:'o Pastor',c:'o homem que fala com as ovelhas',i:55,m:'curral, a oeste',o:'pastor',r:{rui:'cunhado',zeca:'deixa contar as ovelhas',nuno:'desconfia dele'},j:'Chama todo mundo por nome de ovelha, sem perceber.',h:'Perdeu onze ovelhas numa noite sem sangue. Acharam os sinos delas, em fila.',v:{fem:0,dress:0,c1:0x6a6250,cloak:1,hat:'palha',beard:.1},
-   t:'Devagar, Mimosa. Você, não a outra.',d:['Ovelha olha pra onde vem. Gente olha pra onde quer.','Se elas fazem roda, entra na roda.','Doze. Doze. Treze. Doze.'],u:'Recolhi cedo. Elas pediram.',w:'Lã molhada pesa o dobro. A minha também.',g:[10,'Uma das ovelhas é a mais. Não sei qual. Todas me conhecem.',null],k:['Pus sino novo em todas. De noite, toca um que eu não pus.','Tirei os sinos. Dormimos todos. Devia ter feito isso antes.'],s:'trabalho:queijo',z:[[6,-31,4,'trabalho'],[12,-26,2,'trabalho'],[18,-6,3,'fogueira'],[20,-27,-18,'recolhido']]},
+   t:'Devagar, Mimosa. Você, não a outra.',d:['Leva as ovelhas até o terceiro dos Sete Irmãos. Depois do quarto, nem o lobo sobe.','Ovelha olha pra onde vem. Gente olha pra onde quer.','Se elas fazem roda, entra na roda.','Doze. Doze. Treze. Doze.'],u:'Recolhi cedo. Elas pediram.',w:'Lã molhada pesa o dobro. A minha também.',g:[10,'Uma das ovelhas é a mais. Não sei qual. Todas me conhecem.',null],k:['Pus sino novo em todas. De noite, toca um que eu não pus.','Tirei os sinos. Dormimos todos. Devia ter feito isso antes.'],s:'trabalho:queijo',z:[[6,-31,4,'trabalho'],[12,-26,2,'trabalho'],[18,-6,3,'fogueira'],[20,-27,-18,'recolhido']]},
   teresa:{q:14,n:'Teresa do Arado',a:'a Lavradora',c:'a mulher de enxada, no campo leste',i:41,f:1,m:'casa do nordeste',o:'lavradora',r:{amaro:'irmão; dividem o boi e a culpa',ines:'amiga'},j:'Prática. Reza com a mão ocupada.',h:'Plantou o campo que ninguém queria. O trigo veio de costas para a estrada.',v:{fem:1,dress:1,scarf:1,c1:0x54443a,rolled:1},
    t:'Se veio ajudar, ali. Se veio olhar, mais pra lá.',d:['Terra boa aqui é a que ninguém cavou fundo.','Trigo virou pra oeste de novo. O vento não vem de lá.','Corvo parado eu respeito. Corvo andando, eu corro.'],u:'Campo de noite não é campo.',w:'Geada boa mata praga. Geada ruim mata a gente.',g:[12,'Achei um sapato no sulco. Pequeno. Plantei em volta. Cresce melhor ali.',null],k:['Amaro quer vender a terra. Ninguém compra terra que escuta.','Ficamos. Ele plantou a fileira dele do lado da minha. Virada pra cá.'],s:'trabalho:colheita',z:[[6.5,27,-22,'trabalho'],[12,-6.8,3.6,'mercado'],[13,27,-22,'trabalho'],[18,5,-4,'fogueira'],[20,28,-23,'recolhido']]},
   amaro:{q:15,n:'Amaro do Arado',a:'o Lavrador',c:'o homem que não para de olhar o céu',i:38,m:'cabana perto da plantação',o:'lavrador',r:{teresa:'irmã',gaspar:'leva o trigo a ele'},j:'Pessimista com método.',h:'Previu três geadas e um enterro.',v:{fem:0,dress:0,c1:0x4a4034,hat:'palha',vest:1,beard:.03},
    t:'Vai chover. Se não chover, pior.',d:['Três nuvens e nenhuma sombra. Já viu isso?','Boi não quis sair hoje. Ouço o boi.','Ano bom é o que acaba.'],u:'Sem lua não se planta nem se pergunta.',w:'Eu disse.',g:[9,'Eu não adivinho nada. Escuto o Seu Tomé reclamar do joelho.',null],k:['Queria ir embora. Todo ano eu quero, depois da colheita.','Fiz um banco. Quem vai embora não faz banco, né?'],s:'trabalho:colheita',z:[[6.5,-23,13,'trabalho'],[12,-6.7,5.4,'mercado'],[13,-23,13,'trabalho'],[18,-5,-3,'fogueira'],[20,-13,14,'recolhido']]},
   martim:{q:16,n:'Martim Brasa',a:'o outro Ferreiro',c:'o homem de avental de couro',i:46,m:'casa do ferreiro',o:'ferreiro de ferraduras e pregos',r:{clara:'filha',borin:'rival; trocam ferro de madrugada',lia:'aprendiz',cosme:'aprendiz'},j:'Orgulhoso. Aponta os defeitos do próprio trabalho antes que alguém aponte.',h:'Era o ferreiro da vila antes dos anões. Ainda faz os pregos dos caixões.',v:{fem:0,dress:0,c1:0x3c3430,apron:1,apronC:1,rolled:1,girth:1.2,wide:1.1,beard:.05,hat:0},
-   t:'Espada é com o anão. Comigo é o que segura a casa em pé.',d:['Ferradura, prego, dobradiça. Ninguém canta, todo mundo usa.','Vi a emenda da sua lâmina. Foi pressa.','Faço caixão bem pregado. Por dentro e por fora.'],u:'Clara ainda não dormiu. Também não durmo.',w:'Ferro frio queima. Luva.',g:[13,'Pediram pregos mais compridos esse mês. O padre pediu. Não perguntei.',null],k:['A Clara ouve o sino quando ele não toca. Eu tapo a janela. Ela ri.','Deixei a janela aberta. Ouvi também. É bonito, se você não responde.'],s:'reparo',z:[[6.5,21,-1,'trabalho'],[12,5,12.2,'mercado'],[13.5,21,-1,'trabalho'],[18,6,-2,'fogueira'],[21,21,1,'recolhido']]},
+   t:'Espada é com o anão. Comigo é o que segura a casa em pé.',d:['A pedra do Dente do Ferreiro tem a cor do ferro esfriando. Meu avô dizia que Ferrugal nasceu de um pedaço que caiu de lá.','Ferradura, prego, dobradiça. Ninguém canta, todo mundo usa.','Vi a emenda da sua lâmina. Foi pressa.','Faço caixão bem pregado. Por dentro e por fora.'],u:'Clara ainda não dormiu. Também não durmo.',w:'Ferro frio queima. Luva.',g:[13,'Pediram pregos mais compridos esse mês. O padre pediu. Não perguntei.',null],k:['A Clara ouve o sino quando ele não toca. Eu tapo a janela. Ela ri.','Deixei a janela aberta. Ouvi também. É bonito, se você não responde.'],s:'reparo',z:[[6.5,21,-1,'trabalho'],[12,5,12.2,'mercado'],[13.5,21,-1,'trabalho'],[18,6,-2,'fogueira'],[21,21,1,'recolhido']]},
   lia:{q:17,n:'Lia Fagulha',a:'a Aprendiz',c:'a moça de mãos pretas de carvão',i:16,f:1,m:'sótão do ferreiro',o:'aprendiz de ferreira',r:{martim:'mestre',dwalin:'ensina escondido',cosme:'irmão gêmeo'},j:'Pergunta três coisas de cada vez e já sabe duas.',h:'Chegou com o irmão num cesto, com um sino pequeno dentro. O sino sumiu.',v:{fem:1,dress:0,apron:1,apronC:1,c1:0x50463c,hairLen:.08,scarf:1},
    t:'Essa lâmina é sua? Quem temperou? Por que está torta?',d:['O Dwalin me deixou bater duas vezes. Não conta.','Água, óleo ou neve. Cada um dá um ferro diferente.','Vou fazer uma que não quebra. Vai demorar.'],u:'Não estou acordada. Você não me viu.',w:'Neve limpa dá têmpera boa. Juntei num balde.',g:[10,'O sino do cesto está comigo. Só toca perto do Cosme.',null],k:['Fiz uma faca. Martim achou que era do anão. Não desmenti.','Contei. Ele ficou uma hora olhando a faca. Depois me deu o martelo dele.'],s:null,z:[[7,19.5,-2.5,'trabalho'],[12,-1.2,12,'mercado'],[14,19.5,-2.5,'trabalho'],[18,27,-6,'posto'],[21,-43.2,-11.9,'recolhido']]},
   cosme:{q:18,n:'Cosme Fagulha',a:'o Aprendiz',c:'o rapaz que assobia',i:16,m:'sótão do ferreiro',o:'aprendiz de ferreiro',r:{lia:'irmã gêmea',dwalin:'apostam tudo',nina:'deixa ganhar no jogo de pedras'},j:'Assobia. Para quando alguém assobia de volta de longe.',h:'Aposta que sai do vale antes dos vinte. Já perdeu três vezes.',v:{fem:0,dress:0,apron:1,c1:0x54503e,beard:0,hat:0,cap:1,old:0},
@@ -65865,17 +66136,17 @@ class V8Geo{
   pipo:{q:19,n:'Pipo',a:'Perna-Curta',c:'o menino que corre com recados',i:8,k1:1,m:'taverna',o:'leva recados',r:{tobias:'dorme no celeiro dele',tome:'quem mais manda recado'},j:'Entrega o recado e a opinião.',h:'Nunca perdeu um recado. Perdeu quem mandou, duas vezes.',v:{},t:'Tem recado? Cobro uma casca de pão.',d:['O velho mandou dizer que não mandou dizer nada.','Corro mais que a sombra. Testei.'],u:'O Tobias disse dentro. Eu tô quase dentro.',w:'Corro mais quando chove!',g:[8,'Tem um recado que ninguém me deu. Eu sei ele de cor.',null],k:['Quer ouvir? “Diga a ele que a fogueira era minha.”','Entreguei o recado pro poço. Agora esqueci. Que bom.'],s:'recado',z:null},
   nina:{q:20,n:'Nina',a:'Conta-Sinos',c:'a menina que conta nos dedos',i:7,f:1,k1:1,m:'casa da viúva',o:'ajuda o sineiro a contar',r:{elias:'conta os toques com ele',amelia:'mora com ela'},j:'Séria. Corrige adultos.',h:'Sabe quantos passos há entre todas as portas.',v:{},t:'Você é o quarenta e três.',d:['Hoje tocou certo.','Da porta da viúva até o poço: sessenta e dois. Ontem, sessenta e três.'],u:'Não pode contar no escuro. Alguém conta junto.',w:'Não dá pra contar neve.',g:[8,'Quando eu conto todo mundo na fogueira, dá um a mais. Eu não olho pra ele.',null],k:['Ele senta do seu lado, às vezes.','Hoje deu certo. Contei três vezes. Ninguém a mais.'],s:null,z:null},
   zeca:{q:21,n:'Zeca',a:'dos Bichos',c:'o menino com uma galinha no colo',i:9,k1:1,m:'curral',o:'cuida de galinhas e gatos',r:{jeremias:'ajuda no curral',dalia:'irmã'},j:'Apresenta os bichos pelo nome.',h:'Trouxe um filhote de lobo para casa. Levaram embora de noite. Ele deixa comida na cerca.',v:{},t:'Essa é a Duquesa. Não pega nela.',d:['Gato olha pro canto vazio? Sai do canto.','A Duquesa botou um ovo preto. Enterrei.'],u:'Os bichos já foram. Bicho sabe.',w:'Galinha molhada é triste e engraçada.',g:[8,'O lobo volta. Come da minha mão. Agora ele é deste tamanho, ó.',null],k:['Ele trouxe outro. Só olharam.','Um lobo ficou a noite toda na cerca. De costas pra vila. Guardando.'],s:null,z:null},
-  dalia:{q:22,n:'Dália',a:'das Velas',c:'a menina que acende velas',i:10,f:1,k1:1,m:'casebre da benzedeira',o:'acende as velas das janelas',r:{quiteria:'avó de criação',zeca:'irmão'},j:'Fala sussurrando, mesmo de dia.',h:'Iria não lembra do parto dela. Nem a mãe. Dália lembra.',v:{},t:'Sua sombra chegou antes.',d:['Uma em cada janela. Se apagar, eu sei qual.','Cera de abelha é melhor. Sebo chora.'],u:'Falta uma janela. Sempre falta uma.',w:'O vento sopra as velas por nome.',g:[9,'Eu me lembro de antes. Era quente e tinha sino. Não posso contar.',null],k:['Quitéria disse que eu vim da capela. Da parte de baixo.','Hoje todas ficaram acesas. Até a que falta.'],s:null,z:null},
+  dalia:{q:22,n:'Dália',a:'das Velas',c:'a menina que acende velas',i:10,f:1,k1:1,m:'casebre da benzedeira',o:'acende as velas das janelas',r:{quiteria:'avó de criação',zeca:'irmão'},j:'Fala sussurrando, mesmo de dia.',h:'Iria não lembra do parto dela. Nem a mãe. Dália lembra.',v:{},t:'Sua sombra chegou antes.',d:['No verão a Geleira do Sino canta. Parece sino debaixo d\'água.','Uma em cada janela. Se apagar, eu sei qual.','Cera de abelha é melhor. Sebo chora.'],u:'Falta uma janela. Sempre falta uma.',w:'O vento sopra as velas por nome.',g:[9,'Eu me lembro de antes. Era quente e tinha sino. Não posso contar.',null],k:['Quitéria disse que eu vim da capela. Da parte de baixo.','Hoje todas ficaram acesas. Até a que falta.'],s:null,z:null},
   joana:{q:23,n:'Joana Cesta',a:'a das Cestas',c:'a mulher cercada de cestas',i:34,f:1,m:'casa do sudeste',o:'feirante de cestas e verduras',r:{marta:'irmã mais nova',dinis:'compra peixe e conversa'},j:'Ri fácil. Conta troco devagar, de propósito.',h:'Trança o nome dos que partiram no fundo das cestas.',v:{fem:1,dress:1,apron:1,scarf:1,c1:0x5c4038},
    t:'Cesta boa segura até água, se você andar depressa.',d:['A Marta vende. Eu converso. Dá no mesmo, no fim.','Couve, nabo, conversa. O nabo é o mais caro.','Vira a cesta. Lê. Sabia ler? Então não lê.'],u:'Desmontei a banca. Desmonta a cara também, vai dormir.',w:'Vime molhado dobra fácil. Eu também.',g:[11,'Trancei o seu nome. Na semana passada. Você nem tinha acordado ainda.',null],k:['Desfiz. Não gosto de terminar cesta antes da hora.','Fiz outra, sem nome nenhum. Essa é pra usar.'],s:'boato',z:[[7,14,10,'trabalho'],[18,3,5.5,'fogueira'],[20,14,16,'recolhido']]},
   ines:{q:24,n:'Inês do Véu',a:'a Lavadeira',c:'a mulher de luto que torce panos',i:29,f:1,m:'casa do sudeste',o:'lavadeira',r:{heitor:'viúva do Capitão Heitor',quim:'cunhado',teresa:'amiga'},j:'Doce e exata. Nunca pergunta de quem é o sangue.',h:'O marido saiu para fechar o portão norte. O portão estava fechado quando foram ver. Por fora.',v:{fem:1,dress:1,scarf:1,c1:0x2c2826,shawl:1,old:.1},
    t:'Dá cá. Essa mancha sai. A outra, não.',d:['Sangue, água fria. Sempre fria.','Estendi doze panos. Recolhi treze.','O Quim era homem bom. Ainda é, até o meio-dia.'],u:'Ele batia três vezes na porta. Se baterem quatro, não abro.',w:'Pano gela no varal e fica de pé. Dá susto, parece ele.',g:[13,'Bateram quatro, ontem. Com a mão dele. Conheço a mão.',null],k:['Hoje bateram três.','Não abri. Disse o nome dele e disse adeus. Pararam.'],s:'calor',z:[[7,8,10,'trabalho'],[12,-6.2,6.6,'mercado'],[14,8,9,'trabalho'],[18,-2,6.5,'fogueira'],[20,36.5,-2.5,'recolhido']]},
   quim:{q:25,n:'Quim Meio-Copo',a:'o Bêbado',c:'o homem que fala com o copo',i:45,m:'onde cair',o:'já foi da guarda',r:{heitor:'irmão mais novo do Capitão',ines:'cunhada',aldonca:'primo'},j:'Lúcido por acidente.',h:'Era ele quem devia fechar o portão naquela noite.',v:{fem:0,dress:0,c1:0x3c362c,beard:.1,hat:0,belly:.7,rag:1},
-   t:'Dois de você. O da esquerda é o educado?',d:['O copo está meio cheio. Do quê, é outra conversa.','Guardei o portão dez anos. Ele me guardou um.','Não empresta dinheiro pra mim. Sério. Mas se quiser...'],u:'Shh. O portão está ouvindo.',w:'Por dentro eu estou quente.',g:[12,'Eu vi quem fechou. Tinha a farda do Heitor. Não tinha o Heitor.',null],k:['Pedi meu posto de volta. O Rodrigo não riu. Foi pior.','Três dias sem. Olha a mão. Treme, mas fecha portão.'],s:'boato',z:[[9,4.6,11.4,'posto'],[14,24,22,'posto'],[18,2,-5,'fogueira'],[22,26,22,'recolhido']]},
+   t:'Dois de você. O da esquerda é o educado?',d:['Subi até o abrigo do Colo da Forja uma vez. O fôlego acaba antes da estrada.','O copo está meio cheio. Do quê, é outra conversa.','Guardei o portão dez anos. Ele me guardou um.','Não empresta dinheiro pra mim. Sério. Mas se quiser...'],u:'Shh. O portão está ouvindo.',w:'Por dentro eu estou quente.',g:[12,'Eu vi quem fechou. Tinha a farda do Heitor. Não tinha o Heitor.',null],k:['Pedi meu posto de volta. O Rodrigo não riu. Foi pior.','Três dias sem. Olha a mão. Treme, mas fecha portão.'],s:'boato',z:[[9,4.6,11.4,'posto'],[14,24,22,'posto'],[18,2,-5,'fogueira'],[22,26,22,'recolhido']]},
   lazaro:{q:26,n:'Lázaro Pá-Curta',a:'o Coveiro',c:'o homem da pá, no cemitério',i:50,m:'casa do cemitério',o:'coveiro',r:{padre:'trabalham juntos, rezam separado',martim:'compra os pregos'},j:'Bem-humorado como quem já viu o fim.',h:'Enterrou trezentos e nove. Desenterrou um, a pedido.',v:{c1:0x2e2a24,hat:'couro',beard:.08,vest:1},
    t:'Não mede. Eu que meço.',d:['Enterro quem tentou sair. Cobro dos vivos, que os mortos já pagaram.','Cova rasa é pressa. Pressa volta.','Segunda-feira é dia morto. Todo dia é, na verdade.'],u:'De noite eu não cavo. Às vezes já está cavado.',w:'Terra gelada quebra pá. E paciência.',g:[14,'O que eu desenterrei estava de bruços. Eu enterro de costas.',null],k:['Pus uma pedra em cima. No outro dia, a pedra estava do lado. Limpa.','Deitei lá uma noite inteira, pra ver. Dormi bem. Foi o que me assustou.'],s:'trabalho:cova',z:[[7,-43,30,'trabalho'],[18,-5,6,'fogueira'],[20.5,-38.5,23.5,'recolhido']]},
   dinis:{q:27,n:'Dinis Anzol',a:'o Pescador',c:'o homem de vara, na beira do lago',i:40,m:'barraco do lago',o:'pescador',r:{tome:'tio',joana:'vende a ela e se demora'},j:'Fala com o lago primeiro, com você depois.',h:'Não sabe nadar. Acha que é por isso que o lago o respeita.',v:{c1:0x3a4238,hat:'palha',rolled:1,beard:.04},
-   t:'Não bate o pé. Eles contam.',d:['Peixe sinistro paga bem na praça. Mas se ele olhar de volta, solta.','Vento leste, linha curta.','O lago sobe quando ninguém olha. Finquei uma vara pra provar.'],u:'De noite quem pesca é ele.',w:'Gelo fino fala. Aprende a língua antes de pisar.',g:[12,'Fisguei uma mão. Ela abriu, soltou o anzol e desceu. Educada.',null],k:['A vara que finquei sumiu. Tem outra no lugar. Mais velha.','Entrei até o joelho. Primeira vez. A Joana segurou minha mão.'],s:'peixe',z:[[5.5,29,35,'posto'],[12,11.4,12,'mercado'],[13.5,29,35,'posto'],[18,1,7,'fogueira'],[20.5,11.1,40.4,'recolhido']]},
+   t:'Não bate o pé. Eles contam.',d:['A água do Rio Frio chega ao lago ainda com gosto de neve.','Peixe sinistro paga bem na praça. Mas se ele olhar de volta, solta.','Vento leste, linha curta.','O lago sobe quando ninguém olha. Finquei uma vara pra provar.'],u:'De noite quem pesca é ele.',w:'Gelo fino fala. Aprende a língua antes de pisar.',g:[12,'Fisguei uma mão. Ela abriu, soltou o anzol e desceu. Educada.',null],k:['A vara que finquei sumiu. Tem outra no lugar. Mais velha.','Entrei até o joelho. Primeira vez. A Joana segurou minha mão.'],s:'peixe',z:[[5.5,29,35,'posto'],[12,11.4,12,'mercado'],[13.5,29,35,'posto'],[18,1,7,'fogueira'],[20.5,11.1,40.4,'recolhido']]},
   padre:{q:28,n:'Padre Anselmo',a:'o Padre',c:'o homem de batina, na porta da capela',i:57,m:'sacristia',o:'padre',r:{elias:'discutem quem manda na corda',lazaro:'trabalham juntos',martim:'encomendou pregos mais compridos'},j:'Ouve bem. Responde com outra pergunta.',h:'Veio por uma missa. A estrada não o deixou voltar. São onze anos.',v:{old:.7,c1:0x1e1b1a,dress:1,fem:0,bald:1,hood:0,hat:0,shawl:0,beard:0},
    t:'Confessa, filho. A névoa escuta, mas eu escuto primeiro.',d:['Fé é ficar na porta quando ninguém vem.','Enterrei gente boa este mês. E gente. Dá o mesmo trabalho.','A capela tem um andar a mais para baixo. Sempre teve.'],u:'A porta fica destrancada. É a única.',w:'Traz os pés pra perto da vela. Deus não repara.',g:[15,'Os pregos compridos são pra porta da cripta. Alguém os tira. Por dentro.',null],k:['Escrevi ao bispo onze cartas. Chegou resposta hoje. A letra é minha.','Queimei as cartas. Rezei por mim, pra variar. Ficou mais leve a batina.'],s:'bencao',z:[[6,3.2,-31,'posto'],[10,-40,27,'posto'],[13,3.2,-31,'posto'],[20.5,2,-34,'recolhido']]},
   rodrigo:{q:29,n:'Rodrigo Tranca',a:'o Guarda',c:'o guarda do portão norte',i:35,m:'guarita norte',o:'guarda do portão norte',r:{mateus:'divide a guarda',quim:'foi soldado dele'},j:'Repete a ordem para acreditar nela.',h:'Assumiu na manhã em que o Capitão Heitor não voltou.',v:{archetype:'guarda'},
@@ -65942,7 +66213,7 @@ class V8Geo{
   leocadia:{x:-284,z0:2254,n:'Leocádia Conta-Certa',a:'a Credora',c:'a mulher do caderno de capa molhada',i:49,f:1,m:'sobrado do ramo leste',o:'empresta, anota, espera',r:{belmiro:'é dona dele, na prática',cobrador:'trocaram cartas, uma vez',perpetua:'perdoou a dívida dela e nunca disse por quê'},j:'Escreve enquanto você fala. Escreve mais do que você falou.',h:'Chegou com um caderno em branco. Em doze anos, a cidade inteira coube nele.',v:{fem:1,dress:1,c1:0x2a2430,hairLen:.1,old:.4,shawl:1,scarf:0},
    t:'Nome completo. É só para o caso de você voltar devendo.',d:['Dívida boa é a que ninguém paga. Essa segura a pessoa.','Compro o que pesa pouco e conta muito.','Não cobro juro de viúva. Cobro do barco.'],u:'De noite eu leio o caderno. Dorme-se bem, sabendo.',w:'Papel não gosta de chuva. Fala depressa.',g:[17,'Há uma folha do caderno que não é minha letra. Lista de nomes, um por ano. O próximo já está escrito, mas a tinta não seca.',null],k:['Perdoei a Perpétua porque o nome da filha dela estava na folha, antes do acidente. Eu li e não avisei.','Arranquei a folha. Dei ao lago. De manhã estava seca, em cima da mesa.'],s:'loja:leocadia'},
   onofre:{x:-291.5,z0:2324.5,n:'Onofre Pavio',a:'o Faroleiro',c:'o velho de sobrancelha queimada',i:70,m:'o farol',o:'acende e apaga o farol',r:{otavio:'acena com a luz quando ele volta',ifigenia:'só ela acerta o pavio do farol'},j:'Conta nove entre uma frase e outra, e nem percebe.',h:'Acende há quarenta anos. Uma noite não acendeu. Voltaram todos, menos os que eram esperados.',v:{fem:0,dress:0,old:1,c1:0x4a4238,beard:.2,cloak:1,hat:'la',gaunt:.9},
-   t:'A luz não é para quem chega. É para quem foi.',d:['Três acesos, um apagado, um aceso curto. É um nome, se você souber ler.','Azeite de peixe. Fede, mas não mente.','Daqui de cima se vê a capela. Ela também vê.'],u:'De noite eu não converso. Conto.',w:'Com névoa eu acendo mais cedo. Eles andam mais cedo também.',g:[14,'O nome que o farol escreve é de minha mulher. Faz trinta e um anos que ela responde. Do outro lado do lago não há farol nenhum.',null],k:['Uma noite respondi errado, de propósito. A luz de lá ficou apagada uma semana. Chorei como menino.','Ontem ela escreveu o seu nome. O seu. Achei que devia saber.'],s:'boato'},
+   t:'A luz não é para quem chega. É para quem foi.',d:['Quem volta de noite mira o Ombro do Rio Frio. Ele fica escuro contra as estrelas, e o farol fica embaixo dele.','Três acesos, um apagado, um aceso curto. É um nome, se você souber ler.','Azeite de peixe. Fede, mas não mente.','Daqui de cima se vê a capela. Ela também vê.'],u:'De noite eu não converso. Conto.',w:'Com névoa eu acendo mais cedo. Eles andam mais cedo também.',g:[14,'O nome que o farol escreve é de minha mulher. Faz trinta e um anos que ela responde. Do outro lado do lago não há farol nenhum.',null],k:['Uma noite respondi errado, de propósito. A luz de lá ficou apagada uma semana. Chorei como menino.','Ontem ela escreveu o seu nome. O seu. Achei que devia saber.'],s:'boato'},
   rosalva:{x:-316,z0:2228,n:'Rosalva da Rede',a:'a Redeira',c:'a mulher de dedos cortados de linha',i:34,f:1,m:'primeira casa do ramo de baixo',o:'faz e remenda rede',r:{zeferino:'marido, quando ele está em terra',perpetua:'aprendeu o nó com ela',severo:'irmão mais velho'},j:'Amarra qualquer coisa que fique parada na mesa.',h:'A rede dela não rebenta. Uma vez trouxe uma que ninguém tinha lançado.',v:{fem:1,dress:1,c1:0x3c4a4a,apron:1,hairLen:.16,rolled:1,scarf:1},
    t:'Segura esta ponta. Assim. Agora pode falar.',d:['Nó bom aperta quando puxam. Gente também.','O Zeferino voltou com a rede cheia e calado. Prefiro vazia e contando.','Lã da sua terra seca depressa. Linho daqui nunca secou.'],u:'De noite a rede fica fora da água. Regra velha.',w:'Com chuva a linha encolhe. Ninguém pesca, todo mundo remenda.',g:[12,'Achei cabelo na rede. Trançado. Era a trança que eu mesma faço, e minha menina nunca nasceu.',null],k:['Desfiz a trança, fio por fio. Doeu em mim, na cabeça.','Agora faço as redes com um buraco no meio. Do tamanho de uma pessoa. Para quem quiser sair.'],s:'remendo'},
   zeferino:{x:-292,z0:2276,n:'Zeferino Linha-Funda',a:'o Pescador',c:'o homem sentado na beira do píer',i:37,m:'primeira casa do ramo de baixo',o:'pescador de fundo',r:{rosalva:'mulher dele; não conta a ela o que vê',dinis:'primo de longe, do lado da vila',otavio:'pescou com ele até o ano passado'},j:'Responde olhando para a linha.',h:'Pesca onde ninguém pesca: em cima da capela. O peixe de lá vem com cera.',v:{fem:0,dress:0,c1:0x35404a,beard:.06,hat:'palha',girth:.95},
@@ -65950,7 +66221,7 @@ class V8Geo{
   severo:{x:-306,z0:2243.5,n:'Severo Fumaça',a:'o Defumador',c:'o homem que cheira a lenha molhada',i:45,m:'casa de fumo do ramo de baixo',o:'defuma peixe',r:{rosalva:'irmã',benedita:'compra sal dela e discute o grão',bento:'trocou peixe por pão, antes de a estrada sumir'},j:'Cheira a moeda antes de guardar.',h:'O fumeiro dele não apaga desde o avô. Nem no ano em que não houve peixe.',v:{fem:0,dress:0,c1:0x4a3226,apron:1,rolled:1,beard:.1,belly:.4},
    t:'Prova. Se gostar, custa. Se não gostar, custou.',d:['Peixe fresco dura um dia. Peixe meu dura uma estrada.','Traz lenha de cima que eu pago bem. Aqui até tábua velha é de alguém.','Tem um padeiro na vila, o Bento? Ainda assa um a mais?'],u:'Fumeiro não dorme. Eu cochilo em pé.',w:'Fumaça baixa é chuva de três dias.',g:[12,'No ano sem peixe o fumeiro ficou cheio. Pendurei. Ninguém perguntou o que era, e todos comeram.',null],k:['Faz vinte anos que não como carne do meu próprio gancho.','Apaguei o fogo ontem. Uma hora. O mundo não acabou. Acendi de novo, com lenha sua.'],s:'loja:severo'},
   benedita:{x:-305,z0:2254,n:'Benedita Sal-Grosso',a:'a Salineira',c:'a mulher de mãos brancas',i:52,f:1,m:'casa do sal',o:'raspa e vende sal',r:{severo:'vende a ele e discute o grão',quiteria:'manda sal benzido para ela, quando há quem leve',domitila:'prima'},j:'Faz um risco de sal entre ela e quem não conhece.',h:'Raspa o sal das tábuas da capela. É o único que não derrete na névoa.',v:{fem:1,dress:1,c1:0x6a6258,old:.5,apron:1,hood:1,shawl:0,hairLen:.08},
-   t:'Passa por cima do risco, não por dentro. Isso. Então é gente.',d:['Sal de lago não existe, dizem. Então o que é isto?','A benzedeira de vocês ainda está viva? Então o sal serve.','Um punhado na soleira. Dois, se já bateram.'],u:'Meu risco está feito. Fala de lá.',w:'Umidade come o risco. Refaço de hora em hora.',g:[13,'O sal vem das paredes da capela, por dentro. Não é do lago. É de choro. Choro demais, muito tempo.',null],k:['Esta semana a parede não deu sal. Pela primeira vez. Fiquei feliz e depois fiquei com medo.','Voltou a dar. Pouco, e doce. Não sei o que é pior.'],s:'loja:benedita'},
+   t:'Passa por cima do risco, não por dentro. Isso. Então é gente.',d:['O sal da gente seca com o vento que desce do Espeto do Sal. Quando o Espeto some na nuvem, o sal fica mole.','Sal de lago não existe, dizem. Então o que é isto?','A benzedeira de vocês ainda está viva? Então o sal serve.','Um punhado na soleira. Dois, se já bateram.'],u:'Meu risco está feito. Fala de lá.',w:'Umidade come o risco. Refaço de hora em hora.',g:[13,'O sal vem das paredes da capela, por dentro. Não é do lago. É de choro. Choro demais, muito tempo.',null],k:['Esta semana a parede não deu sal. Pela primeira vez. Fiquei feliz e depois fiquei com medo.','Voltou a dar. Pouco, e doce. Não sei o que é pior.'],s:'loja:benedita'},
   celestino:{x:-322,z0:2246,n:'Celestino Torto',a:'o Carpinteiro',c:'o homem de ombro caído',i:41,m:'casa torta do ramo oeste',o:'remenda casco, estaca e cabo',r:{belmiro:'trabalha para ele e cobra dobrado',simao:'aprenderam o ofício juntos, na vila',ifigenia:'irmã dele por parte de mãe'},j:'Bate em toda tábua antes de pisar.',h:'Fez a própria casa no prumo. A cidade é que entortou em volta.',v:{fem:0,dress:0,c1:0x55482f,rolled:1,apron:1,beard:.04,girth:1.05},
    t:'Essa tábua não. A outra. Pronto, pode vir.',d:['Estaca boa dura vinte anos. Aqui dura até esquecerem dela.','Ferro! Um punhado de prego vale um peixe do tamanho do meu braço.','O Simão ainda mede com a mão? Por isso fica torto.'],u:'De noite as estacas cantam. Uma desafina. Amanhã eu acho.',w:'Madeira molhada promete tudo e não segura nada.',g:[11,'Troquei uma estaca debaixo da praça. A velha tinha degraus. Degraus, do lado de baixo.',null],k:['Desci. Sete degraus. No oitavo havia outro martelo batendo, no mesmo compasso que o meu.','Preguei por cima. Com os seus pregos, se quer saber. Bateram uma vez, de agradecimento.'],s:'reparo'},
   ifigenia:{x:-349,z0:2249,n:'Ifigênia das Velas',a:'a Veleira',c:'a mulher com cera nas mangas',i:29,f:1,m:'casa das velas, ramo oeste',o:'faz vela de sebo e pavio de farol',r:{celestino:'irmão',onofre:'faz o pavio dele e ganha histórias',dalia:'mandou velas a ela, por um barqueiro'},j:'Apaga a vela com os dedos quando mente.',h:'Faz uma vela por acidente. Acende as do ano e deixa uma sem nome.',v:{fem:1,dress:1,c1:0x5a4a30,hairLen:.22,apron:1,scarf:0},

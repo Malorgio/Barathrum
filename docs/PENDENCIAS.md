@@ -88,6 +88,16 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] 9. Som do céu gravado por clima, hora e lugar
 - [ ] 10. Auditorias, ciclo completo e desempenho no M1
 
+## Montanhas e horizonte (`HORIZONTE.md`)
+
+- [x] Fase 1: auditoria com fotos, fichas e defeitos (falta medir FPS com uma cópia só do jogo)
+- [x] Aprovação do Felipe: nomes, vale de referência, referências e caminho técnico (20/12)
+- [x] Fase 2, norte: crista desenhada e falas (prévia 58 aprovada em 21/12)
+- [x] Fase 2, sul: paredes do vale da estrada; prévia 60 e nomes aprovados (21/12)
+- [x] Fase 3: vale do Rio Frio em malha própria com textura, mata, rio e cachoeira (prévias 62 a 64)
+- [ ] Vale do Rio Frio: aprovar as prévias; construir o mirante na muralha norte; medir FPS com uma cópia só no M1
+- [ ] Fases 2 a 8: silhueta desenhada, vale suíço, rocha, neve, vegetação e água, luz e clima, LOD e desempenho
+
 ## Modelagem (`POLIGONOS.md`)
 
 - [ ] Primeiro plano: mãos, armas, escudos, tocha, ferramentas (10%)

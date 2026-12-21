@@ -377,24 +377,28 @@ class V8Geo{
   for(const o of [...scene.children]){const p=o.geometry&&o.geometry.parameters;if(!p)continue;
     if(o.geometry.type==='CircleGeometry'&&p.radius===980)scene.remove(o);
     if(o.isInstancedMesh&&o.geometry.type==='ConeGeometry'&&p.radius===1&&p.height===1)scene.remove(o);}
-  {const g=new V8Geo(),NA=300,NR=30;
+  {const g=new V8Geo(),NA=720,NR=44,ZZ=[];/* meio grau por coluna: a crista desenhada (16-dentes.js) precisa de resolução para ler */
    for(let j=0;j<=NR;j++){const q=j/NR,r=V8.mix(196,1050,Math.pow(q,1.35));
      for(let i=0;i<=NA;i++){const a=(i%NA)/NA*6.2832,x=Math.cos(a)*r,z=Math.sin(a)*r;
        const south=V8.ss(0.75,0.15,Math.abs(Math.atan2(Math.sin(a-1.5708),Math.cos(a-1.5708)))); // garganta ao sul
        const rid=1-Math.abs(V8.fbm(x*0.0052+20,z*0.0052+11,5)*2-1),big=V8.fbm(x*0.0021+3,z*0.0021+8,3);
        const env=V8.ss(0.02,0.36,q)*(0.62+0.38*V8.ss(0.3,0.8,q));
        let h=env*(Math.pow(rid,2.1)*(150+big*250)+big*70)*(1-south*0.86)*(z>120?V8.ss(60,290,V8.sul.d(x,z)):1);
+       const Dn=V8.dentes(x,z),wN=V8.ss(200,40,z);h=V8.mix(h,Dn.h,wN);ZZ.push(z);/* norte, leste e oeste: os Dentes Brancos; sul: a garganta de antes */
        const base=j===0?Math.min(groundH(Math.cos(a)*210,Math.sin(a)*210),9)-5:6*(1-q);h+=base;
-       const sn=V8.ss(118,196,h+(V8.noise(x*0.03,z*0.03)-0.5)*80),sh=0.60+rid*0.55;
-       const c=[V8.mix(0.105*sh,0.62,sn),V8.mix(0.108*sh,0.66,sn),V8.mix(0.112*sh,0.72,sn)];
+       const sn=V8.ss(118,196,h+(V8.noise(x*0.03,z*0.03)-0.5)*80)*V8.mix(1,Dn.neve,wN),sh=0.60+V8.mix(rid,Dn.rid,wN)*0.55;
+       /* vale do Rio Frio: pasto no fundo, mata de conífera nas paredes (16-dentes.js) */
+       const vv=(Dn.verde||0)*wN,mt=(Dn.mata||0)*wN,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(Dn.campo||0)*wN-.35*(Dn.sebe||0)*wN);
+       const c0=[V8.mix(V8.mix(0.105*sh,0.096*sp,vv),0.042*sp,mt),V8.mix(V8.mix(0.108*sh,0.108*sp,vv),0.056*sp,mt),V8.mix(V8.mix(0.112*sh,0.056*sp,vv),0.036*sp,mt)];
+       const c=[V8.mix(c0[0],0.62,sn),V8.mix(c0[1],0.66,sn),V8.mix(c0[2],0.72,sn)];
        g.v(x,h,z,0,1,0,0,0,c);}}
-   for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;g.q(a,a+1,a+NA+2,a+NA+1);}
+   for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new THREE.Vector4(1e6,1e6,1e6,1e6)};
    const faz=longe=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,fog:false,side:THREE.DoubleSide});m.customProgramCacheKey=()=>'v8serra'+longe;
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
      sh.vertexShader='varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
-     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-vDs*uAk*mix(1.9,0.75,smoothstep(0.0,190.0,vHh)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
+     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 
   /* ---- partículas no ar: ponto macio, nunca quadrado na cara da câmera ---- */

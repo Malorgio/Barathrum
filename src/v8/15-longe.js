@@ -26,9 +26,11 @@
   const AGUA=-6,LAGO={x:-300,z:2625,rx:1150,rz:420,y:AGUA};
   const lago=(x,z)=>{const a=Math.atan2(z-LAGO.z,x-LAGO.x);return hyp((x-LAGO.x)/LAGO.rx,(z-LAGO.z)/LAGO.rz)*(1+.035*Math.sin(a*5+1)+.02*Math.sin(a*11));};
   const larg=s=>mix(mix(mix(20,95,ss(180,420,s)),205,ss(1000,1350,s)),320,ss(1900,2200,s));
+  /* a montanha: maciços desenhados (16-dentes.js) por cima de um pé de morro de ruído */
   const bruto=(x,z,d,s)=>{const r=hyp(x,z),q=Math.pow(clamp((r-196)/854,0,1),1/1.35),w=larg(s),le=lago(x,z);
+    const mc=V8.macicos&&d>w?V8.macicos(x,z):0;/* o granulado de 70 m cede onde há maciço */
     const v=ss(w,w+230,d),col=(fbm(x*.008+4,z*.008+7,3)-.5)*24*ss(6,60,d)+(fbm(x*.034+1,z*.034,3)-.5)*4.2+(V8.noise(x*.16,z*.16)-.5)*.5;
-    let h=mix(5,-3.2,ss(1300,2150,z))+6*(1-q)+col*ss(1,1.4,le)+(serra(x,z)+34*v+(1-Math.abs(fbm(x*.019+2,z*.019+6,4)*2-1)-.6)*70*v)*v*ss(1,1.5,le);
+    let h=mix(5,-3.2,ss(1300,2150,z))+6*(1-q)+col*ss(1,1.4,le)+(Math.max(serra(x,z)*.62,mc)+34*v+(1-Math.abs(fbm(x*.019+2,z*.019+6,4)*2-1)-.6)*70*v*(1-.75*ss(40,220,mc)))*v*ss(1,1.5,le);
     if(le<1.22)h=mix(AGUA-.35-11*ss(1,.82,le),h,ss(.985,1.22,le));return h;};
   /* perfil da estrada: o chão natural, alisado em 70 m */
   {const R=new Float32Array(N+1);for(let i=0;i<=N;i++)R[i]=PZ[i]<200?_g0(PX[i],PZ[i])*(1-ss(150,200,PZ[i]))+5*ss(150,200,PZ[i]):bruto(PX[i],PZ[i],0,i*2);
