@@ -87,6 +87,8 @@ Auditoria feita no jogo rodando, janela de 1280 × 765 pontos (2560 × 1530 pixe
 
 ## Comandos no esquema Skyrim + souls e HUD no estilo souls (21/12/2026)
 
+**Aprovado pelo Felipe em 21/12/2026.**
+
 Pedido do Felipe: comandos como os do Skyrim, combate de souls, e HUD no estilo do Demon's Souls. A HUD é um desenho próprio nessa linha, não cópia da arte do jogo. Prévias: `previas/70-hud-souls-praca.png` e `previas/71-hud-souls-luta.png`.
 
 ### Teclado e mouse (padrão; tudo continua remapeável)
