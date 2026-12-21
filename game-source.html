@@ -1667,7 +1667,7 @@ function makeKnight(armor,cloth,eye,opts={}){
 }
 const P=makeKnight(0x6a7078,0x3a2026,0x0a0a0a,{player:true,beard:0x3a2c20});scene.add(P.g);
 const player={pos:new THREE.Vector3(0,0,7),vel:new THREE.Vector3(),yaw:Math.PI,hp:100,maxHp:100,
-  st:100,maxSt:100,souls:0,atkT:0,rollT:0,hurtT:0,dead:false,walkPh:0,hitDone:false,
+  st:300,maxSt:300,souls:0,atkT:0,rollT:0,hurtT:0,dead:false,walkPh:0,hitDone:false,
   zone:'vila',weapon:'espada',armor:'trapos',hunger:88,thirst:86,cold:18,pain:0,bleed:0,wet:0,rested:0,
   food:2,water:1,bandage:1,herb:0,arrows:8,bolts:0,stones:12,torch:90,torchOn:false,hasKey:false,
   atkDur:0.46,rollDur:0.52,reloadT:0,trust:0,healT:0,healDur:1.15};
@@ -1904,7 +1904,7 @@ function damagePlayer(amount,opts={}){
   if(player.dead||capturing)return;
   if(player.rollT>0&&!opts.trueDmg)return;              // i-frames do rolamento
   if(player.blocking&&player.st>0&&player.rollT<=0){
-    const cost=amount*0.85;player.st-=cost;
+    const cost=amount*0.4;player.st-=cost;
     noiseBurst(0.14,1900,0.26);hitStopT=Math.max(hitStopT,0.03);
     spawnBurst(player.pos.x+Math.sin(player.yaw)*0.8,
       floorYAt(player.zone,player.pos.x,player.pos.z)+1.5,
@@ -2028,12 +2028,12 @@ const durability={};
 function gainWeapon(id){
   if(!ownedWeapons.has(id)){ownedWeapons.add(id);
     durability[id]=weaponMaxDur(id);
-    flashPrompt('Pegou: '+WEAPONS[id].name+' ('+RARITY[WEAPONS[id].rarity].name+') — R troca de arma');}
+    flashPrompt('Pegou: '+WEAPONS[id].name+' ('+RARITY[WEAPONS[id].rarity].name+') — '+(window.V8&&V8.tecla?V8.tecla('arma'):'→')+' troca de arma');}
   else{durability[id]=weaponMaxDur(id);flashPrompt(WEAPONS[id].name+' restaurada na mão.');}
 }
 function gainArmor(id){
   if(!ownedArmors.has(id)){ownedArmors.add(id);armorDur[id]=armorMaxDur(id);
-    flashPrompt('Pegou: '+ARMORS[id].name+' ('+RARITY[ARMORS[id].rarity].name+') — Tab veste');}
+    flashPrompt('Pegou: '+ARMORS[id].name+' ('+RARITY[ARMORS[id].rarity].name+') — '+(window.V8&&V8.tecla?V8.tecla('mochila'):'I')+' veste');}
   else{armorDur[id]=armorMaxDur(id);flashPrompt(ARMORS[id].name+' restaurada.');}
 }
 function buildWeaponVisual(id){
@@ -2358,7 +2358,7 @@ function toggleLock(){
 function tryParry(){
   if(!started||player.dead||parryT>0||player.atkT>0||player.rollT>0)return;
   if(player.st<14){flashPrompt('Sem fôlego para aparar.');return;}
-  player.st-=14;parryT=0.3;noiseBurst(0.1,1800,0.12);}
+  player.st-=8;parryT=0.3;noiseBurst(0.1,1800,0.12);}
 
 /* ---- ORBELKAMPAXIS, O AVARENTO: dragão antigo sobre o tesouro roubado ---- */
 function makeDragonRig(){
@@ -4485,14 +4485,14 @@ document.getElementById('equipClose').addEventListener('click',()=>toggleEquip(f
 function tryAttack(heavy=false,charge=0){
   if(!started||player.dead||player.atkT>0||player.rollT>0||player.reloadT>0||player.healT>0)return;
   const w=WEAPONS[player.weapon],a=ARMORS[player.armor];
-  const cost=w.stam*a.stam;
+  const cost=w.stam*a.stam*0.3;
   if(player.st<cost){flashPrompt('Sem fôlego.');return;}
   const nowC=performance.now()/1000;
   player.combo=(nowC-(player.comboT||0)<1.15)?Math.min(3,(player.combo||0)+1):1;
   player.comboT=nowC+player.atkDur;
   player.atkMul=(heavy?1.55+charge*1.15:1)*(1+(player.combo-1)*0.14);
   player.atkHeavy=!!heavy;
-  if(heavy)player.st=Math.max(0,player.st-9);
+  if(heavy)player.st=Math.max(0,player.st-4);
   player.atkDur=w.dur/a.atk*(player.pain>55?1.18:1)*(heavy?1.5:1)*(player.combo===3?1.12:1);
   if(player.combo===3)flashPrompt('Terceiro golpe!');
   P.atkFamily=w.type==='ranged'?'aim'
@@ -4508,7 +4508,7 @@ function tryAttack(heavy=false,charge=0){
   }
 }
 function tryRoll(){
-  const a=ARMORS[player.armor],cost=18*a.stam;
+  const a=ARMORS[player.armor],cost=10*a.stam;
   if(!started||player.dead||player.rollT>0||player.healT>0||player.st<cost||player.swimming)return;
   player.rollDur=0.52/a.roll;player.rollT=player.rollDur;player.st-=cost;
   let f=moveDir();
@@ -6418,14 +6418,14 @@ function frame(){
     }
     const mudSlip=(terr.mud&&weather.cur.rainAmt>0.15)?0.82:1;   // lama molhada escorrega
     const snowDrag=(terr.mountain||weather.cur.snow>0.4)?0.9:1;  // neve acumulada cansa
-    const speed=(running?7.4:4.3)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
+    const speed=(running?6.5:4)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
       survivalMul()*slopeMul*mudSlip*snowDrag*(player.swimming?0.62:1);
     if(player.rollT>0){player.rollT-=dt;}
     else{
       const acc=1-Math.exp(-dt*((terr.mud&&weather.cur.rainAmt>0.15)?2.6:(md.mag>0.1?7.5:10))); // escorrega: demora a parar
       player.vel.x+=(md.x*speed-player.vel.x)*acc;
       player.vel.z+=(md.z*speed-player.vel.z)*acc;
-      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*13*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
+      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*5*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
       if(md.mag>0.1){const target=Math.atan2(md.x,md.z);
         let d=target-player.yaw;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
         player.yaw+=d*Math.min(1,dt*11);player.walkPh+=dt*speed*2.85;}

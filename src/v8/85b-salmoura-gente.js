@@ -27,7 +27,7 @@
   /* criança de Salmoura: segue o horário dela, sobre as tábuas; tempestade ou névoa fechada, em casa */
   const _vk=villagerSchedule;villagerSchedule=function(v){const p=v.p&&G[v.p];if(!(p&&p.sal&&p.k1&&p.z))return _vk(v);const h=dayCycle.hour,L=p.z;let z=L[L.length-1];for(const q of L)if(h>=q[0])z=q;
     if(weather.cur.storm>.5||weather.kind==='nevoa'&&weather.cur.fog>.0105||h<6.5)z=L[L.length-1];return{x:z[1],z:z[2],mode:z[3]};};
-  const olha=v=>{const h=dayCycle.hour,L=G[v.p].z;let q=L[L.length-1];for(const e of L)if(h>=e[0])q=e;return q[4];};
+  const olha=v=>{const h=dayCycle.hour,L=G[v.p]&&G[v.p].z;if(!L)return;let q=L[L.length-1];for(const e of L)if(h>=e[0])q=e;return q[4];};
   /* ================= CAMINHO SOBRE AS TÁBUAS ================= */
   const C=.7,X0=OX-84,Z0=2196,NX=230,NZ=196;let livre=null;
   const id_=(x,z)=>{const a=Math.round((x-X0)/C),b=Math.round((z-Z0)/C);return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a;},cx=i=>X0+(i%NX)*C,cz=i=>Z0+(i/NX|0)*C;
