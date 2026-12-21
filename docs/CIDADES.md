@@ -172,4 +172,13 @@ Testes:
 - Da laje não se cai.
 - O pé fica a 3 cm do chão na praça e a 10–22 cm dentro dos degraus.
 
-Falta: gente e rotina, interiores, a galeria e o Turno Perdido. Na estrada, no m1050, o pé fica a 41 cm.
+Gente (`88h-ferrugal-gente.js`): dez moradores com rotina por turno.
+
+- O Mestre do Turno, a Mestra da Forja, o fundidor, o carvoeiro, a cantineira, o do armazém, o do guincho, a afiadora, a viúva do turno vazio e um aprendiz.
+- O sino da Casa do Turno bate três vezes às 6h, às 14h e às 22h.
+- O fundidor faz o turno da noite e não obedece ao toque de recolher.
+- Para andar, usam uma grade de 0,8 m sobre os terraços que só passa onde o degrau tem menos de 60 cm. Assim sobem pela escada e nunca pelo muro.
+- Testado: às 7h30 todos estavam no posto. Às 15h24 os que voltam para casa entraram depois de subir a escada.
+- Os segredos de todos apontam para a galeria e para os cinco do Turno Perdido.
+
+Falta: interiores, a galeria e o Turno Perdido. Na estrada, no m1050, o pé fica a 41 cm.
