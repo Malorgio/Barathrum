@@ -60,7 +60,7 @@
     let d=(fbm(x*.011+2,z*.011,3)-.5)*mix(8,3,pl)+(noise(x*.05,z*.05)-.5)*.9;
     if(al>0){const wx=x+(noise(x*.007,z*.007+4)-.5)*70,wz=z+(noise(x*.007+8,z*.007)-.5)*70,rv=1-Math.abs(fbm(wx*.0062+7,wz*.0062+3,5)*2-1),es=h/13+fbm(x*.008,z*.008+6,3)*2.4,fr=es-Math.floor(es);d+=al*((rv-.62)*105+(ss(.5,.85,fr)-.5)*6);}
     if(ar>.02){/* a duna: dorso manso do lado do vento (noroeste), queda curta do outro */const u=(x*.8+z*.6)*.0066+fbm(x*.0017,z*.0017+9,3)*6.2+noise(x*.006,z*.006)*.35,f=u-Math.floor(u),c=f<.72?ss(0,.72,f):ss(1,.72,f);d+=ar*ss(.2,.7,ar)*c*(3+17*ss(.30,.75,fbm(x*.0023+3,z*.0023,2)))*ss(140,420,s);}
-    return Math.max(MAR+1.5,MAR+h+d);};
+    if(V8.rioCala)d*=V8.rioCala(x,z);return Math.max(MAR+1.5,MAR+h+d);};
   const chaoT=(x,z,s)=>{const w=tnH(x,z);if(w<=0)return _g(x,z);const n=terra(x,z,s);return w>=1?n:mix(_g(x,z),n,w);};
   const larg=k=>mix(27,78,k);
   const chao=(x,z)=>{const r=hyp(x,z);if(r<970)return _g(x,z);if(r<RMIN)return chaoT(x,z,1200);const s=costa(x,z);if(s>=1190)return comTrilha(x,z,chaoT(x,z,s));
@@ -111,7 +111,7 @@
     /* o vento do mar varre a bruma fina; névoa, neve e tempestade continuam fechando o ar. 0 a 1 */
     limpo:(x,z)=>{const a=V8.ilha.abertoK(x,z),w=weather.cur;return a<=0?0:a*(1-ss(.0085,.013,(w.fog||0)*(1-.6*(w.clear||0))))*(1-V8.ilha.fimK(x,z));},
     /* os bosques das terras novas: manchas com clareira; na terra seca do sudeste, ralos. 0 a 1 */
-    bosque:(x,z)=>{const w=tn(x,z);if(w<.15)return 0;return ss(.15,.6,w)*ss(.47,.59,fbm(x*.0016+20,z*.0016+4,3))*ss(.30,.52,fbm(x*.011+7,z*.011+1,2)+.06)*ss(45,150,costa(x,z))*(1-ss(.15,.6,MP.peso('cinza',x,z)+MP.peso('areia',x,z)))*(1-.75*MP.peso('gelo',x,z))*(1-.5*MP.peso('seco',x,z));},
+    bosque:(x,z)=>{const w=tn(x,z);if(w<.15)return 0;return ss(.15,.6,w)*ss(.47,.59,fbm(x*.0016+20,z*.0016+4,3)+.13*Math.min(1,MP.peso('pinho',x,z)+MP.peso('mata',x,z))-.09*MP.peso('capim',x,z)-.06*MP.peso('brejo',x,z))*ss(.30,.52,fbm(x*.011+7,z*.011+1,2)+.06)*ss(45,150,costa(x,z))*(1-ss(.15,.6,MP.peso('cinza',x,z)+MP.peso('areia',x,z)))*(1-.75*MP.peso('gelo',x,z))*(1-.5*MP.peso('seco',x,z));},
     /* quanto a terra é seca: areia, capim seco e cinza */
     secoK:(x,z)=>Math.min(1,MP.peso('areia',x,z)+.65*MP.peso('seco',x,z)+.45*MP.peso('cinza',x,z)),
     /* a pele do chão na orla: sem capim nem lama, o seixo vem no shader do chão (aMix.z de 1 a 2) */

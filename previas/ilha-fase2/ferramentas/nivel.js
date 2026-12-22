@@ -1,0 +1,1 @@
+(()=>{const I=V8.ilha,R=I.RI[0],L=[];for(let i=0;i<=R.n;i+=25)L.push([i,R.P[i][0]|0,R.P[i][1]|0,Math.round(I.semRio(...R.P[i])),Math.round(R.A[i])].join(' '));return JSON.stringify({L,X:I.RI.map(R=>R.X.map(u=>[u.i,+u.alto.toFixed(1),u.ponte])),pontes:I.pontes});})()

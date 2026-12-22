@@ -89,7 +89,7 @@ f.rx(r"  const terra=\(x,z,s\)=>\{.*?\n(?=  const chaoT)", lambda m: """  /* o r
     let d=(fbm(x*.011+2,z*.011,3)-.5)*mix(8,3,pl)+(noise(x*.05,z*.05)-.5)*.9;
     if(al>0){const wx=x+(noise(x*.007,z*.007+4)-.5)*70,wz=z+(noise(x*.007+8,z*.007)-.5)*70,rv=1-Math.abs(fbm(wx*.0062+7,wz*.0062+3,5)*2-1),es=h/13+fbm(x*.008,z*.008+6,3)*2.4,fr=es-Math.floor(es);d+=al*((rv-.62)*105+(ss(.5,.85,fr)-.5)*6);}
     if(ar>.02){/* a duna: dorso manso do lado do vento (noroeste), queda curta do outro */const u=(x*.8+z*.6)*.0066+fbm(x*.0017,z*.0017+9,3)*6.2+noise(x*.006,z*.006)*.35,f=u-Math.floor(u),c=f<.72?ss(0,.72,f):ss(1,.72,f);d+=ar*ss(.2,.7,ar)*c*(3+17*ss(.30,.75,fbm(x*.0023+3,z*.0023,2)))*ss(140,420,s);}
-    return Math.max(MAR+1.5,MAR+h+d);};
+    if(V8.rioCala)d*=V8.rioCala(x,z);return Math.max(MAR+1.5,MAR+h+d);};
 """)
 f.tr("const w=tn(x,z);if(w<=0)return _g(x,z);const n=terra", "const w=tnH(x,z);if(w<=0)return _g(x,z);const n=terra")
 f.tr("if(r<RMIN)return r<1500?_g(x,z):comTrilha(x,z,_g(x,z));", "if(r<970)return _g(x,z);if(r<RMIN)return chaoT(x,z,1200);")
@@ -101,5 +101,35 @@ f = F('84f-costa.js'); f.tr("tw>0&&V8.sudeste.noU(x,z)?tw:0", "tw*I.secoK(x,z)")
 f = F('89x-ilha-chao.js'); f.tr("(V8.sudeste.noU(x,z)?.5*t:0)", ".5*n*I.secoK(x,z)"); f.grava()
 f = F('89z-ilha-ruinas.js')
 for a, b in (("farol,7250,4450", "farol,6650,3420"), ("capela,250,4060", "capela,1650,3780"), ("aldeia,-5700,1750", "aldeia,-5700,1750"), ("torre,-4000,-4250", "torre,-4000,-3950"), ("antas,-3150,5250", "antas,-3000,3980"), ("aqueduto,5000,2500", "aqueduto,5350,2250")): f.tr(a, b)
+f.grava()
+
+# ---- os rios ----
+p = O / '16k-rios.js'; t = p.read_text(encoding='utf8'); RI = [q[:2] for q in json.load(open(R / 'rios.json'))]
+p.write_text(re.sub(r'const DADO=/\*RIOS\*/.*?;\n', lambda m: 'const DADO=/*RIOS*/' + json.dumps(RI, separators=(',', ':'), ensure_ascii=False) + ';\n', t, count=1, flags=re.S), encoding='utf8')
+f = F('89y-ilha-mata.js'); f.tr("if(s<2)continue;", "if(s<2)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4)continue;}"); f.grava()
+
+# ---- a cor de cada bioma ----
+f = F('16j-ilha.js'); f.t = (O / f.n).read_text(encoding='utf8')
+f.tr("ss(.47,.59,fbm(x*.0016+20,z*.0016+4,3))", "ss(.47,.59,fbm(x*.0016+20,z*.0016+4,3)+.13*Math.min(1,MP.peso('pinho',x,z)+MP.peso('mata',x,z))-.09*MP.peso('capim',x,z)-.06*MP.peso('brejo',x,z))"); f.grava()
+f = F('89x-ilha-chao.js'); f.t = (O / f.n).read_text(encoding='utf8')
+f.tr("const t=ss(60,120,I.trilha(x,z)[0]);", "const t=ss(60,120,I.trilha(x,z)[0])*ss(70,170,I.rio(x,z)[0]);")
+f.tr("  /* camadas 0-7 cor,", """  /* segundo mapa: R cinza, G brejo, B areia, A gelo */
+  const mb=new Uint8Array(NM*NM*4);for(let j=0;j<NM;j++)for(let i=0;i<NM;i++){const x=((i+.5)/NM-.5)*LT,z=((j+.5)/NM-.5)*LT;['cinza','brejo','areia','gelo'].forEach((n,q)=>mb[(j*NM+i)*4+q]=V8.relevo.peso(n,x,z)*255);}
+  const mq=new THREE.DataTexture(mb,NM,NM,THREE.RGBAFormat);mq.minFilter=mq.magFilter=THREE.LinearFilter;mq.needsUpdate=true;
+  /* camadas 0-7 cor,""")
+f.tr("mk:{value:mk},gn,", "mk:{value:mk},mq:{value:mq},gn,")
+f.tr("uniform sampler2D mk;", "uniform sampler2D mk,mq;")
+f.tr("      c=re;\n", """      c=re;vec4 Q=texture(mq,w/${LT}.+.5);
+      /* brejo: turfa escura e encharcada, com poça; cinza: pó escuro com veio claro; areia: ondulada pelo vento */
+      if(Q.g>.02){float k=smoothstep(.15,.6,Q.g+(n2-.5)*.4);vec3 e=ilP(3,w,1./5.,gx,gy,n1)*vec3(.062,.060,.036);float po=smoothstep(.56,.66,n1*.6+n2*.4)*smoothstep(.06,.02,sl);e=mix(e,vec3(.016,.019,.017),po*.85);c=mix(c,mix(re*vec3(.72,.80,.60),e,smoothstep(.36,.60,n3*.5+n2*.5)+po*.5),k);ilR=mix(ilR,.35,po*k);}
+      if(Q.r>.02){float k=smoothstep(.12,.6,Q.r+(n2-.5)*.4);vec3 e=ilP(7,w,1./7.,gx,gy,n1);e=vec3(dot(e,vec3(.333)))*mix(vec3(.040,.038,.038),vec3(.105,.100,.096),smoothstep(.45,.72,n1*.5+n3*.5));c=mix(c,e,k);ilN=mix(ilN,ilB(7,w/7.,gx/7.,gy/7.)*.8,k);}
+      if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4),o=sin((w.x*.8+w.y*.6)*5.2+n1*22.+n2*5.);vec3 e=vec3(.42,.31,.155)*(.84+.3*n1)*(1.+o*.05*pt);c=mix(c,e,k);ilN=mix(ilN,vec2(.8,.6)*o*.22*pt,k);}
+""")
+f.tr("ilR=.95;", "ilR=min(ilR,.95);")
+f.tr("vec2 w=p.xz,gx=dFdx(w)", "ilR=.95;vec2 w=p.xz,gx=dFdx(w)")
+f.tr("float hn=mix(p.y-70.,p.y,cd)+", "float hn=mix(p.y-70.,p.y,cd)+smoothstep(.35,.95,Q.a)*95.+")
+# de longe, a planície também é chão, e não pedra: a borda reta com o de perto some
+f.tr("diffuseColor.rgb=mix(diffuseColor.rgb,e,smoothstep(0.,.55,M.r));ilN*=smoothstep(0.,.55,M.r);", "float ck=max(smoothstep(0.,.55,M.r),smoothstep(.30,.12,1.-normalize(vWn).y)*step(4.2e6,dot(vWp.xz,vWp.xz)));e*=mix(1.45,1.,smoothstep(0.,.55,M.r));diffuseColor.rgb=mix(diffuseColor.rgb,e,ck);ilN*=ck;")
+f.tr("{const y=groundH(x,z),a=groundH(x+1.5,z)-y", "{R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y")
 f.grava()
 print('módulos:', *sorted(q.name for q in O.glob('*.js')))
