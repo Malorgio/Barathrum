@@ -1,4 +1,4 @@
-/* ---------- PRÉVIA, AMBIENTE DA ILHA 1: O CHÃO ----------
+/* ---------- V8.89x — AMBIENTE DA ILHA 1: O CHÃO ----------
    Oito fotos de chão e pedra (Poly Haven, CC0) numa textura em camadas, com o relevo de cada uma.
    Perto (células das estradas) e longe (quadros de 448 m) usam a MESMA função de cor: a emenda some.
    Só pesa onde a terra é nova; cidades, estradas e o miolo antigo ficam como são. */

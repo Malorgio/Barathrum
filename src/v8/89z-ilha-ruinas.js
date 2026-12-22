@@ -1,4 +1,4 @@
-/* ---------- PRÉVIA, AMBIENTE DA ILHA 3: AS RUÍNAS ----------
+/* ---------- V8.89z — AMBIENTE DA ILHA 3: AS RUÍNAS ----------
    Seis lugares nas terras novas. Alvenaria fotografada (Poly Haven, CC0) sobre parede modelada pedra a pedra:
    a parede é uma grade de blocos; onde o bloco caiu, a face de dentro aparece. Arco, cunhal e entulho são cantaria solta. */
 {

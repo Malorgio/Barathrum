@@ -1,4 +1,4 @@
-/* ---------- PRÉVIA, AMBIENTE DA ILHA 2: MATA, PEDRA E MADEIRA CAÍDA ----------
+/* ---------- V8.89y — AMBIENTE DA ILHA 2: MATA, PEDRA E MADEIRA CAÍDA ----------
    Abetos com ramo e casca de fotografia; rocha, tronco, toco e samambaia escaneados (Poly Haven, CC0).
    A mesma árvore existe em três níveis: inteira (até ~90 m), enxuta (~160 m) e retrato dela mesma (até 1 km).
    Uma malha por espécie para o mundo todo; só se reescreve quando se muda de quadro de 64 m. */
@@ -76,9 +76,9 @@
     for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2)continue;const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
       if(s<W+30){/* a orla: rochedo escaneado nas pontas de pedra, madeira que o mar trouxe */
         if(k<.4&&s>7&&tr>14&&c<.045&&semRuina(x,z,14)&&noise(x*.012+3,z*.012)>.47){const y=groundH(x,z),es=1.0+d*d*2.3;/* o escaneado só tem frente: duas peças de costas uma para a outra fecham o rochedo */
-          const g=f*6.28,u=Math.sin(g)*.95*es,v=Math.cos(g)*.95*es;poe('drone_rock_01',x+u,y-1.0*es,z+v,es,es*(.8+e*.5),g,0,0,2.3*es);poe('drone_rock_01',x-u,y-1.0*es,z-v,es,es*(.72+e*.5),g+3.05,0,0,2.3*es);continue;}
+          const g=f*6.28,u=Math.sin(g)*.6*es,v=Math.cos(g)*.6*es;poe('drone_rock_01',x+u,y-1.75*es,z+v,es,es*(.8+e*.5),g,0,0,2.3*es);poe('drone_rock_01',x-u,y-1.75*es,z-v,es,es*(.72+e*.5),g+3.05,0,0,2.3*es);continue;}
         if(c>.975&&s>W*.4&&s<W*.9&&tr>5){const y=groundH(x,z),o=I.paraTerra(x,z);poe('dead_tree_trunk_02',x,y-.18,z,.8+d*.9,.8+d*.7,Math.atan2(-o[0],-o[1])+(e-.5)*.9,0,(f-.5)*.08,.7);continue;}
-        if(c>.90&&c<.935){const y=groundH(x,z),es=.5+d*d*1.7;poe(d>.5?'boulder_02':'boulder_01',x,y-.22*es,z,es,es,f*6.28,0,0,es>.7?.8*es:0);continue;}if(s<W+6)continue;}
+        if(c>.90&&c<.935&&tr>6&&semRuina(x,z)){const y=groundH(x,z),es=.5+d*d*1.7;poe(d>.5?'boulder_02':'boulder_01',x,y-.22*es,z,es,es,f*6.28,0,0,es>.7?.8*es:0);continue;}if(s<W+6)continue;}
       if(w<.3||tr<5.5||!semRuina(x,z))continue;
       const bo=I.bosque(x,z),[y,gx,gz]=inc(x,z),sl=hyp(gx,gz),cd=I.cordK(x,z);
       if(sl<.8&&!(cd>.2&&y>125)&&c<bo*.62+(sl<.5?.012:0)){const v=e<.45?0:e<.8?1:2,es=(.62+d*.62)*(bo<.1?.85:1);q.arv.push([x,y-.15,z,es,v,f]);q.ob.push({x,z,r:.38*es});poe('ab'+v,x,y-.15,z,es,es*(.92+f*.2),f*40);poe('am'+v,x,y-.15,z,es,es*(.92+f*.2),f*40);continue;}

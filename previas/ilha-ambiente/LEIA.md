@@ -1,15 +1,15 @@
-# Ambiente da ilha: prévia para aprovar
+# Ambiente da ilha
 
-Está **fora do jogo**: nada em `src/v8`, `index.html` ou `mac/app` mudou. Para montar o jogo com a prévia num arquivo à parte, da raiz do repo:
+Aprovado por Felipe em 22/12 e **dentro do jogo**. As fotos desta pasta são da prévia; depois delas os rochedos da orla foram assentados mais fundo e três pedras saíram das trilhas.
 
-    python3 previas/ilha-ambiente/monta.py /caminho/previa.html
+Código em `src/v8/89x-ilha-chao.js`, `89y-ilha-mata.js` e `89z-ilha-ruinas.js`; texturas em `assets/ilha/`, malhas em `assets/ilha.bin` (feitas por `ferramentas/ilha_modelos.py`).
 
 ## O que tem
 
-- **Chão** (`src/1-chao.js`): oito fotos (urze com pedra, relva, capim seco, chão de bosque, rocha, falésia com musgo, neve, cascalho), com relevo. Perto e longe usam a mesma conta de cor. Só pesa nas terras novas; perto das cidades some.
+- **Chão** (`89x`): oito fotos (urze com pedra, relva, capim seco, chão de bosque, rocha, falésia com musgo, neve, cascalho), com relevo. Perto e longe usam a mesma conta de cor. Só pesa nas terras novas; perto das cidades some.
 - **Cordilheira**: aresta e canaleta nos picos, só acima de 112 m e longe das trilhas.
-- **Mata** (`src/2-mata.js`): três abetos com ramo e casca de fotografia, em três níveis de detalhe; o mais leve chega a 1 km. Rochedo, pedra com musgo, tronco, toco e samambaia escaneados. Madeira trazida pelo mar na praia.
-- **Ruínas** (`src/3-ruinas.js`), com nomes provisórios, só para saber qual é qual:
+- **Mata** (`89y`): três abetos com ramo e casca de fotografia, em três níveis de detalhe; o mais leve chega a 1 km. Rochedo, pedra com musgo, tronco, toco e samambaia escaneados. Madeira trazida pelo mar na praia.
+- **Ruínas** (`89z`), com nomes provisórios, só para saber qual é qual:
 
 | Ruína | Onde | x, z |
 |---|---|---|
@@ -23,8 +23,8 @@ Está **fora do jogo**: nada em `src/v8`, `index.html` ou `mac/app` mudou. Para 
 ## Checado na cópia de teste
 
 - Porta da capela, do farol, da torre e de uma casa da aldeia, arco do aqueduto: passa. Paredes e pilar: seguram.
-- Nenhuma pedra ou árvore nova em cima das trilhas, nos lugares visitados. Orla de 80 km sem degrau nem empurrão.
-- O chão das cidades é o mesmo do commit da ilha. Nenhum erro registrado.
+- Nenhuma pedra ou árvore nova em cima das cinco trilhas, percorridas de ponta a ponta. Orla de 80 km sem degrau nem empurrão.
+- O chão das cidades é o mesmo do commit da ilha (ee216fa). Nenhum erro registrado.
 - FPS não medido, por ordem de Felipe. O arquivo passa de 21 para 30 MB.
 
 ## Proposta para o mapa da Província (desenho de Felipe; nada foi trocado)
@@ -37,4 +37,4 @@ Tudo do [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`
 
 - Chão e parede: coast_sand_rocks_02, leafy_grass, withered_grass, forest_leaves_02, rock_face_03, aerial_rocks_02, snow_02, forest_ground_04, old_stone_wall, castle_wall_slates.
 - Ramo e casca: fir_tree_01 (só as fotos; a árvore é modelada aqui).
-- Escaneados: namaqualand_cliff_01, namaqualand_boulder_02, boulder_01, rock_face_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, fern_02. Malha reduzida por `modelos.py`.
+- Escaneados: namaqualand_cliff_01, namaqualand_boulder_02, boulder_01, rock_face_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, fern_02. Malha reduzida por `ferramentas/ilha_modelos.py`.

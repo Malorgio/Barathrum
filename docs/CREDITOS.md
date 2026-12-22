@@ -155,3 +155,11 @@ Jardins, oásis, templo e bazar (22-12-2026):
 | [Straw_ Bag](https://sketchfab.com/3d-models/e241d70f0c9048b98ae351c1be54c0cf) | KOREA HERITAGE SERVICE [KHS] | CC BY 4.0 | sacos de palha |
 | [Hanging Ancient Pottery Set](https://sketchfab.com/3d-models/b2dece16dffa404cac37184d72ca0ce3) | Glowbox 3D | CC BY 4.0 | potes pendurados |
 | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin | CC BY 4.0 | potes de cerâmica |
+
+## Ambiente da ilha
+
+Tudo do [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`).
+
+- Chão e parede: coast_sand_rocks_02, leafy_grass, withered_grass, forest_leaves_02, rock_face_03, aerial_rocks_02, snow_02, forest_ground_04, old_stone_wall, castle_wall_slates.
+- Ramo e casca: fir_tree_01 (só as fotos; a árvore é modelada aqui).
+- Escaneados: namaqualand_cliff_01, namaqualand_boulder_02, boulder_01, rock_face_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, fern_02. Malha reduzida por `ferramentas/ilha_modelos.py`.

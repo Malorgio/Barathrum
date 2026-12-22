@@ -1,8 +1,8 @@
-"""Modelos glTF do Poly Haven (CC0) -> modelos.bin (malha reduzida por ferramentas/simplifica.js) e tex/*.jpg.
-Uso: python3 -I modelos.py PASTA_DO_POLYHAVEN PASTA_TEMP"""
+"""Modelos glTF do Poly Haven (CC0) -> assets/ilha.bin (malha reduzida por ferramentas/simplifica.js) e assets/ilha/*.jpg.
+Uso: python3 -I ferramentas/ilha_modelos.py PASTA_DO_POLYHAVEN PASTA_TEMP"""
 import json,os,struct,subprocess,sys,math
 from concurrent.futures import ThreadPoolExecutor
-D,TMP=sys.argv[1:3];AQ=os.path.dirname(os.path.abspath(__file__));RZ=os.path.dirname(os.path.dirname(AQ))
+D,TMP=sys.argv[1:3];AQ=os.path.dirname(os.path.abspath(__file__));RZ=os.path.dirname(AQ)
 JSC='/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
 # modelo, triângulos por peça (0 = como veio), peças (None = todas), textura
 L=[('namaqualand_cliff_01',5200,None,1024),('namaqualand_boulder_02',1500,None,512),('boulder_01',1200,None,512),('rock_face_01',2600,None,1024),
@@ -22,7 +22,7 @@ for n,al,so,tx in L:
         q=g['meshes'][nd['mesh']]['primitives'][0];A=q['attributes'];P=acc(A['POSITION']);N=acc(A['NORMAL']);R=nd.get('rotation',[0,0,0,1]);S=nd.get('scale',[1,1,1])
         P=[c for k in range(0,len(P),3) for c in rot(R,[P[k+e]*S[e] for e in range(3)])];N=[c for k in range(0,len(N),3) for c in rot(R,N[k:k+3])]
         T.append((n,nd['name'],al,{'p':P,'n':N,'u':acc(A['TEXCOORD_0']),'i':acc(q['indices'])}))
-    for s,o in(('diff','c'),('nor_gl','n')):subprocess.run(['sips','-Z',str(tx if s=='diff' else 512),'-s','format','jpeg','-s','formatOptions','72',f'{p}textures/{n}_{s}_1k.jpg','--out',f'{AQ}/tex/{n}-{o}.jpg'],check=True,capture_output=True)
+    for s,o in(('diff','c'),('nor_gl','n')):subprocess.run(['sips','-Z',str(tx if s=='diff' else 512),'-s','format','jpeg','-s','formatOptions','72',f'{p}textures/{n}_{s}_1k.jpg','--out',f'{RZ}/assets/ilha/{n}-{o}.jpg'],check=True,capture_output=True)
 def limpa(m,f=.02):
     # lascas soltas do escaneamento saem: só fica pedaço com mais de 2% dos triângulos; triângulo muito esticado também sai
     P,I=m['p'],m['i'];W={};pai=[]
@@ -51,4 +51,4 @@ with ThreadPoolExecutor(4) as ex:
         P=[v-(cx,mi[1],cz)[k%3] for k,v in enumerate(P)];nv=len(P)//3;assert nv<65536,nm
         H.append({'m':n,'id':nm,'nv':nv,'ni':len(m['i']),'d':[round(ma[k]-mi[k],3) for k in range(3)],'p':poe(struct.pack('<%df'%len(P),*P)),'n':poe(struct.pack('<%db'%len(P),*[max(-127,min(127,round(v*127))) for v in m['n']])),'u':poe(struct.pack('<%df'%len(m['u']),*m['u'])),'i':poe(struct.pack('<%dH'%len(m['i']),*m['i']))})
         print(nm,len(m['i'])//3,H[-1]['d'],flush=True)
-h=json.dumps(H,separators=(',',':')).encode();h+=b' '*(-len(h)%4);open(AQ+'/modelos.bin','wb').write(struct.pack('<I',len(h))+h+blob);print((len(h)+len(blob))//1024,'KB')
+h=json.dumps(H,separators=(',',':')).encode();h+=b' '*(-len(h)%4);open(RZ+'/assets/ilha.bin','wb').write(struct.pack('<I',len(h))+h+blob);print((len(h)+len(blob))//1024,'KB')

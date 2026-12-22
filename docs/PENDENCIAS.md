@@ -109,7 +109,10 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] Felipe aprovar o contorno e as fotos (prévias 85 a 95)
 - [ ] Nomes: a ilha, a baía, o mar de dentro, o braço, a cauda, a ria, as três ilhas de fora
 - [ ] Mapa da Província (`89n-mapa.js`) ainda não mostra a costa
-- [ ] Gente, ruína, bicho e motivo de ir nas terras novas: hoje há relevo, bosque e pedra
+- [x] Ambiente das terras novas: chão de fotografia, mata, rochedos, cordilheira e seis ruínas (aprovado por Felipe e no jogo em 22/12; `previas/ilha-ambiente/LEIA.md`)
+- [ ] Nomes das seis ruínas; árvore de folha larga; tom da árvore entre perto e longe
+- [ ] Medir FPS e tempo de carregar com o ambiente novo (o arquivo foi de 21 para 30 MB)
+- [ ] Gente, bicho e motivo de ir nas terras novas
 - [ ] Barco no mar (hoje só se nada, perto de 2,7 m/s)
 
 ## Montanhas e horizonte (`HORIZONTE.md`)
