@@ -132,7 +132,7 @@ Nenhum download novo. Temperos, sacaria e lona que vinham só com cor lisa receb
 
 ## Colisão, testada
 
-Busca em grade de 0,25 m a partir da entrada poente (68 mil pontos): alcança mercado, escribas, oferendas, os dois lados da via, as três pontes, as ruas laterais, os terraços e o topo do zigurate. Não alcança água, guarda-corpo, muros, fachadas nem o lado de fora. Em 705 pontos sorteados, o piso calculado foi comparado com a geometria: 12 diferem mais de 16 cm. Sete são o arredondamento dos degraus do zigurate (até 34 cm), três são pessoas, que ainda não têm colisão, e dois são pano ou base de tenda.
+Busca em grade de 0,25 m a partir da entrada poente (68 mil pontos): alcança mercado, escribas, oferendas, os dois lados da via, as três pontes, as ruas laterais, os terraços e o topo do zigurate. Não alcança água, guarda-corpo, muros, fachadas nem o lado de fora. Em 705 pontos sorteados, o piso calculado foi comparado com a geometria: 12 diferem mais de 16 cm. Oito são o arredondamento dos degraus do zigurate (até 34 cm), duas são pessoas, que ainda não têm colisão, e dois são pano ou base de tenda.
 
 ## Custo
 
