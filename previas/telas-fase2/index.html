@@ -1,0 +1,117 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Barathrum · telas, fase 2</title><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="fontes.css">
+<style>
+/* medidas em vh e vw: a mesma composição em 1920×1080 e em 2880×1800 */
+:root{--osso:#e6ddcb;--po:#aaa08e;--luz:rgba(236,205,150,.20);--fio:rgba(226,208,172,.42)}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#050404;overflow:hidden}
+body{font:400 2.05vh/1.5 Alegreya,serif;color:var(--osso);-webkit-font-smoothing:antialiased;cursor:default}
+.cena{position:absolute;inset:0;overflow:hidden}
+/* o quadro mantém 16:10 e cobre a tela; corta igual em cima e embaixo */
+.q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,160vh);aspect-ratio:16/10}
+.q img,.q canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#mundo{filter:saturate(.82) contrast(1.10) brightness(.94);transition:filter 1.6s,opacity 1.1s}
+#mundo img{opacity:0}#mundo img:first-child{opacity:1}
+#fg{left:68.055%!important;top:47.777%!important;width:19.444%!important;height:42.222%!important;
+  -webkit-mask:radial-gradient(ellipse 46% 48% at 50% 58%,#000 55%,transparent);mask:radial-gradient(ellipse 46% 48% at 50% 58%,#000 55%,transparent);opacity:0}
+.som{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,5,8,.66),rgba(6,5,8,.34) 34%,transparent 58%),linear-gradient(0deg,rgba(5,4,5,.55),transparent 30%);opacity:0;transition:opacity 1.6s}
+.titulo .som,.sub .som{opacity:1}
+.sub #mundo{filter:saturate(.55) contrast(1.02) brightness(.36) blur(.5vh)}
+/* ---- nome ---- */
+.nome{position:absolute;left:7vw;top:13vh;font:400 7.4vw/1 Cinzel,serif;letter-spacing:.02em;margin-left:-.05em;opacity:0;transition:opacity 1.8s .3s;
+  color:transparent;background:linear-gradient(180deg,#f4f0e6 12%,#cfd1cd 32%,#8d959a 49%,#5a6167 53%,#b9b3a4 60%,#96907f 78%,#5d574c 92%);-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 .1vh 0 rgba(0,0,0,.9)) drop-shadow(0 .5vh .5vh rgba(0,0,0,.55)) drop-shadow(0 0 5vh rgba(10,8,12,.55))}
+.titulo .nome{opacity:1}
+/* ---- lista: o foco é só uma faixa de luz que some nas duas pontas ---- */
+.menu{position:absolute;left:7vw;bottom:9vh;width:min(27vw,52vh);opacity:0;visibility:hidden;transition:opacity 1.2s 1s,visibility 0s 1s}
+.titulo .menu{opacity:1;visibility:visible}
+.i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:var(--po);text-align:left;font:400 2.75vh/1 Alegreya,serif;padding:1.35vh 0 1.35vh 0;cursor:pointer;outline:0;text-shadow:0 .15vh .5vh #000,0 0 1.6vh rgba(0,0,0,.7);transition:color .18s}
+.i::before{content:'';position:absolute;inset:0 -3vw 0 -5vw;pointer-events:none;background:linear-gradient(90deg,transparent,var(--luz) 24%,rgba(236,205,150,.09) 62%,transparent);opacity:0;transition:opacity .22s;z-index:-1}
+.i::after{content:'';position:absolute;left:-5vw;right:-3vw;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--fio) 26%,transparent 88%);opacity:0;transition:opacity .22s}
+.i.f{color:#fff6e2}.i.f::before,.i.f::after{opacity:1}
+.i small{font:italic 400 1.95vh/1 Alegreya,serif;color:#b7ab95;margin-left:1.4vh}
+/* ---- telas por cima da cena ---- */
+.tela{position:absolute;left:7vw;right:7vw;top:11vh;bottom:8vh;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;display:flex;flex-direction:column}
+.tela.on{opacity:1;visibility:visible;transition:opacity .45s}
+.tela h1{font:400 4.6vh/1 Cinzel,serif;color:var(--osso);margin-bottom:1.6vh}
+.tela h1+*{border-top:1px solid transparent;border-image:linear-gradient(90deg,var(--fio),transparent 78%) 1;padding-top:2.4vh}
+.pe{margin-top:auto;padding-top:1.6vh;font-size:1.9vh;color:var(--po)}.pe b{font-weight:400;color:var(--osso)}
+.cols{flex:1;min-height:0;columns:3;column-gap:5vw;column-fill:auto}
+.gr{font:400 2.1vh/1 Cinzel,serif;color:#c9b98f;margin:0 0 1vh;break-after:avoid}
+.li{display:flex;justify-content:space-between;gap:1.4vw;padding:.62vh 0;font-size:2vh;line-height:1.25;break-inside:avoid;color:#d5cbb8}.li span:last-child{color:var(--osso);white-space:nowrap}
+.li em{color:#a2967f;font-size:1.75vh;display:block}
+.ul{margin-bottom:2.6vh}
+.op{width:min(56vw,100vh)}.op .i{display:flex;justify-content:space-between;align-items:center;font-size:2.5vh}.op .v{color:var(--osso);display:flex;align-items:center;gap:1.2vh;font-size:2.2vh}
+.tr{width:22vh;height:1px;background:rgba(226,208,172,.35);position:relative}.tr i{position:absolute;left:0;top:-1px;height:3px;background:linear-gradient(90deg,transparent,#e6cf9d)}
+.rolo{flex:1;min-height:0;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 12%,#000 86%,transparent);mask:linear-gradient(transparent,#000 12%,#000 86%,transparent)}
+.rolo>div{will-change:transform}.cr{display:grid;grid-template-columns:1.35fr 1fr .5fr;gap:.5vh 3vw;font-size:2.05vh;width:min(76vw,140vh)}.cr h2{grid-column:1/-1;font:400 2.7vh/1 Cinzel,serif;color:#c9b98f;margin:5vh 0 1.2vh}.cr span:nth-of-type(3n){color:#a2967f}
+.cr p{grid-column:1/-1;max-width:70ch;color:#d5cbb8}
+/* ---- passagem ---- */
+#pas{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s,visibility 0s .7s;background:#050404}#pas.on{opacity:1;visibility:visible;transition:opacity .7s}
+#pas .foto{position:absolute;inset:-1.5%;background:center/cover;filter:saturate(.72) contrast(1.08) brightness(.66);animation:chega 14s linear both}@keyframes chega{from{transform:scale(1)}to{transform:scale(1.035)}}
+#pas .som{opacity:1;background:linear-gradient(180deg,rgba(6,5,6,.62),transparent 42%),linear-gradient(0deg,rgba(5,4,5,.72),transparent 36%)}
+#pas h1{position:absolute;left:7vw;top:10vh;font:400 7.6vh/1 Cinzel,serif;color:#efe6d4;text-shadow:0 .3vh 1.4vh rgba(0,0,0,.6)}
+#pas h2{position:absolute;left:7vw;top:19.6vh;padding-top:1.7vh;width:44vw;font:italic 400 2.7vh/1 Alegreya,serif;color:#cfc3aa;border-top:1px solid transparent;border-image:linear-gradient(90deg,var(--fio),transparent) 1;text-shadow:0 .2vh .8vh #000}
+#pas p{position:absolute;left:7vw;bottom:9.4vh;max-width:52vw;font:400 2.9vh/1.35 Alegreya,serif;color:#e6ddcb;text-shadow:0 .2vh 1vh #000}
+#chama{position:absolute;right:6vw;bottom:7.6vh;height:17vh;width:auto;mix-blend-mode:screen;-webkit-mask:linear-gradient(#000 66%,rgba(0,0,0,.55) 80%,transparent 93%);mask:linear-gradient(#000 66%,rgba(0,0,0,.55) 80%,transparent 93%)}
+/* a luz da chama no canto: pouca, só para ela não parecer colada */
+#pas .luz{position:absolute;right:-6vw;bottom:-14vh;width:44vw;height:58vh;background:radial-gradient(ellipse at 54% 62%,rgba(255,150,70,.20),transparent 62%);mix-blend-mode:screen}
+#v{position:absolute;inset:0;background:#050404;opacity:1;pointer-events:none;transition:opacity 1.4s}.vivo #v{opacity:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<body>
+<div class="cena"><div class="q" id="mundo"><img src="img/cena0.jpg"><img src="img/cena1.jpg"><img src="img/cena2.jpg"><img src="img/cena3.jpg"><canvas id="fg" width="560" height="760"></canvas></div><div class="som"></div></div>
+<h1 class="nome" aria-label="Barathrum">BARATHRUM</h1>
+<nav class="menu" id="menu"></nav>
+<section class="tela" id="comandos"><h1>Comandos</h1><div class="cols" id="cmd"></div><div class="pe"><b>Esc</b> volta</div></section>
+<section class="tela" id="config"><h1>Configurações</h1><div class="op" id="op"></div><div class="pe"><b>↑ ↓</b> escolhe &nbsp; <b>← →</b> muda &nbsp; <b>Esc</b> volta</div></section>
+<section class="tela" id="creditos"><h1>Quem fez</h1><div class="rolo"><div id="cr"></div></div><div class="pe"><b>Esc</b> volta</div></section>
+<div id="pas"><div class="foto"></div><div class="som"></div><h1></h1><h2></h2><div class="luz"></div><canvas id="chama" width="320" height="430"></canvas><p></p></div>
+<div id="v"></div>
+<script src="dados.js"></script>
+<script>
+const $=s=>document.querySelector(s),Q=new URLSearchParams(location.search),B=document.body,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},dorme=ms=>new Promise(r=>setTimeout(r,ms));
+const im=s=>new Promise((r,e)=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>e(Error(s));i.src=s;});
+const LUG={aldermere:['Aldermere','a Vila do Nevoeiro','cena3'],ukhumar:['Ukhumar','a do Zigurate','ukhumar'],salmoura:['Salmoura','a do Sal','salmoura']};
+let vez=0,D,FR,k=0,tela='',alvo=0;
+/* fogo[k]: 0 apagado … 1 alto. As quatro fotos são do jogo, com a fogueira em quatro forças */
+const camadas=[...document.querySelectorAll('#mundo img')];
+function fogo(v){k=v;camadas[1].style.opacity=ss(.02,.34,v);camadas[2].style.opacity=ss(.34,.68,v);camadas[3].style.opacity=ss(.68,1,v);$('#fg').style.opacity=ss(.8,1,v);}
+/* a chama viva: sete quadros do próprio jogo, um passando para o outro */
+let a=0,b=1,m=0,ant=0;
+function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;m+=dt*7;if(m>=1){m=0;a=b;do b=Math.random()*7|0;while(b===a);}
+  if(FR){const g=$('#fg').getContext('2d');g.globalAlpha=1;g.drawImage(FR[a],0,0);g.globalAlpha=m;g.drawImage(FR[b],0,0);
+    if($('#pas').classList.contains('on'))chama(dt);}
+  requestAnimationFrame(quadro);}
+let CH,pk=1,cf=0;
+/* a chama da passagem: o fogo do jogo filmado sobre preto, indo e voltando; cresce conforme o lugar carrega */
+function chama(dt){const g=$('#chama').getContext('2d'),N=CH.length*2-2,q=i=>CH[(i%=N)<CH.length?i:N-i];cf=(cf+dt*11)%N;const i=cf|0,f=cf-i,h=.34+.66*pk,w=.62+.38*pk;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,320,430);g.setTransform(w,0,0,h,160*(1-w),412*(1-h));g.drawImage(q(i),0,0);g.globalAlpha=f;g.drawImage(q(i+1),0,0);}
+/* ---- lista com teclado e mouse ---- */
+function lista(el,L,fim){let n=0;el.innerHTML='';const bs=L.map(([t,f,h],i)=>{const e=document.createElement('button');e.className='i';e.innerHTML=t;e.onmouseenter=()=>foco(i);e.onclick=()=>{foco(i);f&&f();};el.append(e);return e;});
+  function foco(i){n=(i+L.length)%L.length;bs.forEach((e,j)=>e.classList.toggle('f',j===n));}foco(0);return{tecla(c){if(c==='ArrowDown')foco(n+1);else if(c==='ArrowUp')foco(n-1);else if(c==='Enter')bs[n].click();},foco};}
+let M,O;
+function abre(t){tela=t;B.classList.toggle('titulo',t==='titulo');B.classList.toggle('sub',['comandos','config','creditos'].includes(t));for(const s of document.querySelectorAll('.tela'))s.classList.toggle('on',s.id===t);if(t==='creditos')cy=0;}
+async function passa(l,volta=true){const[n,s,f]=LUG[l];const F=$('#pas .foto');F.style.backgroundImage=`url(img/${f}.jpg)`;F.style.filter=l==='salmoura'?'saturate(.8) contrast(1.05) brightness(1.12)':'';F.style.animation='none';F.offsetWidth;F.style.animation='';$('#pas h1').textContent=n;$('#pas h2').textContent=s;$('#pas p').textContent=D.tips[l==='ukhumar'?1:Math.random()*D.tips.length|0];$('#pas').classList.add('on');tela='passagem';
+  if(!volta)return;for(let i=0;i<=60;i++){pk=.12+.88*i/60;await dorme(75);}$('#pas').classList.remove('on');abre('titulo');}
+/* ---- créditos ---- */
+let cy=0,ct=0;function rola(t){const dt=Math.min(.05,(t-ct)/1000);ct=t;const e=$('#cr'),H=e.parentNode.clientHeight;if(tela==='creditos'&&!Q.has('fixo')){cy+=dt*innerHeight*.045;if(cy>e.offsetHeight-H*.5)cy=-H*.6;}e.style.transform=`translateY(${-cy}px)`;requestAnimationFrame(rola);}
+const TC=c=>({Mouse0:'botão esquerdo',Mouse1:'botão do meio',Mouse2:'botão direito',Space:'Espaço',ShiftLeft:'Shift',ShiftRight:'Shift direito',ControlLeft:'Ctrl',AltLeft:'Alt',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Escape:'Esc',WheelUp:'roda ↑',WheelDown:'roda ↓'}[c]||c.replace('Key',''));
+addEventListener('keydown',e=>{if(tela==='titulo')M.tecla(e.key);else if(tela==='config'){if(e.key==='Escape')abre('titulo');else O.tecla(e.key);}else if(e.key==='Escape'&&tela!=='passagem'&&tela)abre('titulo');});
+(async()=>{
+  /* primeiro a cena apagada; o resto carrega por trás dela */
+  await im('img/cena0.jpg');B.classList.add('vivo');
+  D=DADOS;await Promise.all([1,2,3].map(i=>im(`img/cena${i}.jpg`)));FR=await Promise.all(D.fogo.map(im));CH=await Promise.all(D.chama.map(im));requestAnimationFrame(quadro);requestAnimationFrame(rola);
+  M=lista($('#menu'),[['Continuar<small>Aldermere, terceiro dia</small>',()=>passa('aldermere')],['Novo jogo',()=>passa(['salmoura','ukhumar'][vez++%2])],['Comandos',()=>abre('comandos')],['Configurações',()=>abre('config')],['Quem fez',()=>abre('creditos')]]);
+  const tr=p=>`<span class="v"><span class="tr"><i style="width:${p}%"></i></span></span>`,v=t=>`<span class="v">${t}</span>`;
+  O=lista($('#op'),[['Volume'+tr(70)],['Qualidade'+v('Automática')],['Sensibilidade da câmera'+tr(45)],['Inverter o eixo vertical'+v('Não')],['Números de dano'+v('Não')],['Guardar o jogo num arquivo'],['Trazer um jogo guardado']]);
+  const G={};for(const[,g,n,h,t1,t2]of D.cmd)(G[g]=G[g]||[]).push(`<div class="li"><span>${n}${h?`<em>${h}</em>`:''}</span><span>${TC(t1)}${t2?' ou '+TC(t2):''}</span></div>`);$('#cmd').innerHTML=Object.entries(G).map(([g,L])=>`<div class="ul"><div class="gr">${g}</div>${L.join('')}</div>`).join('');
+  const s=(t,L)=>`<h2>${t}</h2>`+L.map(c=>`<span>${c[0]}</span><span>${c[1]}</span><span>${c[2]}</span>`).join('');
+  $('#cr').innerHTML=`<div class="cr"><h2>Barathrum</h2><p>Direção, mundo e história: Felipe.<br>Construção: Sascha Vykos.</p>${s('Modelos',D.cred.filter(c=>c[3]!=='Sons'))}${s('Sons gravados',D.cred.filter(c=>c[3]==='Sons'))}<h2>Texturas</h2><p>Fotografias do Poly Haven e do ambientCG, em domínio público (CC0).</p><h2>Licenças</h2><p>CC BY 4.0: creativecommons.org/licenses/by/4.0. Os modelos foram reduzidos e adaptados para o jogo.<br>CC0 1.0: creativecommons.org/publicdomain/zero/1.0.</p></div>`;
+  window.__v8={ready:true};
+  const t=Q.get('tela');
+  if(t==='carregando'){fogo(+(Q.get('k')||0));return;}
+  if(t==='passagem'){fogo(1);pk=+(Q.get('k')||1);passa(Q.get('lugar')||'ukhumar',false);return;}
+  if(t){fogo(1);abre(t);return;}
+  /* no jogo, este valor vem do carregamento de verdade; aqui são 12 s de demonstração */
+  const t0=performance.now();for(;;){const u=(performance.now()-t0)/12000;fogo(Math.min(1,u));if(u>=1)break;await dorme(33);}await dorme(500);abre('titulo');
+})();
+</script></body></html>

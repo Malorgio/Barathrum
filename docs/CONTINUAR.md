@@ -35,12 +35,12 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Derradeira | porta aberta ou portão; o padre | `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | planta e clima; farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
 | Hrafnvik | planta e concept; o lugar, entre três opções | `HRAFNVIK.md`, `previas/hrafnvik/` |
-| Telas | logo metálico em Cinzel, ou Uncial Antiqua sem degradê, ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
+| Telas | a prévia de carregamento, título e passagem (`previas/telas-fase2/`); logo metálico em Cinzel, ou Uncial Antiqua sem degradê, ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
 ## TODO, na ordem
 
-1. **Telas, fase 2** (fichas aprovadas em 22/12): prévia de carregamento, título e passagem entre lugares. Direção já escolhida: uma cena só, St. Cuthbert ao anoitecer com luz perto, menu pequeno à esquerda, foco em faixa que some; a chama acende conforme carrega; foto do destino na passagem. Dois defeitos a mais no título atual: a névoa mostra emendas retas, e o contorno do logo revela os pedaços das letras.
+1. **Telas, fase 2:** a prévia está pronta em `previas/telas-fase2/` e espera a aprovação de Felipe. Depois, levar para o jogo pela lista do `LEIA.md` de lá.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
 3. **Mapa da ilha:** aplicar o plano escolhido (rios com leito, rampas das estradas, curva no trecho do brejo).
 4. **Cidades:** seguir a fase aberta de cada uma e só depois encostar no terreno novo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
