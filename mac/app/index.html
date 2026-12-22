@@ -73676,7 +73676,8 @@ const passos=()=>{const g=(n,f,cel=40,z=null)=>()=>{grupo(n,cel,z);f();},L=[g('t
     return{passos,veus,veuM,LAMP,dados,poeO:o=>{O=o;}};})();
   /* ================= MONTAR ================= */
   let pronto=false,fase=0;
-  const obra=async()=>{const T0=performance.now(),et=[];let t0=T0;const respira=async()=>{if(performance.now()-t0>9){await folga();t0=performance.now();}};
+  /* quem já chega dentro espera na tela de passagem: ali a fatia pode ser grande */const perto=()=>D.d2(player.pos.x,player.pos.z)<460;
+  const obra=async()=>{const T0=performance.now(),et=[];let t0=T0;const respira=async()=>{if(performance.now()-t0>(perto()?60:9)){await folga();t0=performance.now();}};
     await LV.fazMateriais();for(const m of Object.values(LV.M))if(m.isMaterial){m.userData.v8a=true;m.envMapIntensity=m===LV.M.agua||m===LV.M.chao?.9:.6;}
     const O={};for(const id of['barril','balde','lampiao','castical','cesto'])try{O[id]=[];V8.objeto(id).traverse(m=>{if(m.isMesh){m.updateMatrix();O[id].push({g:m.geometry,m:m.material});}});}catch(e){O[id]=[];}VL.poeO(O);
     D.solta(-20,2);await respira();
@@ -73685,8 +73686,17 @@ const passos=()=>{const g=(n,f,cel=40,z=null)=>()=>{grupo(n,cel,z);f();},L=[g('t
     D.preparaRota&&D.preparaRota();await respira();VL.veus();raiz.traverse(m=>{m.userData.keep=true;if(m!==raiz&&!m.isLight){m.matrixAutoUpdate=false;m.updateMatrixWorld(true);}});
     D.passosMs=et.map(x=>Math.round(x));D.obraMs=performance.now()-T0;};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>D.d2(x,z)<460,monta:()=>D.monta(),pronta:()=>pronto||!!D.erro});
+  /* compilar não basta: a placa só liga o programa e recebe malha e foto no primeiro desenho. Cada peça passa por ela uma vez, poucas
+     por quadro, numa camada que a câmera do jogo não vê; o quadro de verdade cobre o que sobrar na tela */
+  const aquece=async()=>{const c=camera.clone(),L=[];c.layers.set(31);raiz.traverse(m=>{if(m.isMesh)L.push(m);});let i=0,n=4,pior=0;const T0=performance.now();
+    while(i<L.length){const a=performance.now(),l=L.slice(i,i+=n),g=l.map(m=>[m.visible,m.frustumCulled]),luz=[],bg=scene.background,rv=raiz.visible,lm=l.map(m=>m.layers.mask);
+      scene.traverseVisible(o=>{if(o.isLight&&!o.layers.test(c.layers)){o.layers.enable(31);luz.push(o);}});raiz.visible=true;scene.background=null;for(const m of l){m.visible=true;m.frustumCulled=false;m.layers.enable(31);}
+      try{renderer.shadowMap.needsUpdate=true;V8.renderCru.call(renderer,scene,c);}catch(e){console.warn('aquece',e);}
+      l.forEach((m,j)=>{m.visible=g[j][0];m.frustumCulled=g[j][1];m.layers.mask=lm[j];});for(const o of luz)o.layers.disable(31);scene.background=bg;raiz.visible=rv;
+      const d=performance.now()-a;pior=Math.max(pior,d);const q=perto()?4:1;n=d<8*q?Math.min(40*q,n+3*q):d>16*q?Math.max(1,n>>1):n;await new Promise(r=>setTimeout(r,q>1?0:12));}
+    renderer.shadowMap.needsUpdate=true;D.aqueceMs=[performance.now()-T0|0,pior|0,L.length];};
   D.monta=()=>{if(fase)return D.pronta;fase=1;return D.pronta=(async()=>{ATIVO=await __pacote('derradeira');await obra();ATIVO=null;olho.set(1e9,0,0);
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;pronto=true;})().catch(e=>{console.error('Derradeira',e);D.erro=String(e&&e.stack||e);});};
+      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}await aquece();pronto=true;})().catch(e=>{console.error('Derradeira',e);D.erro=String(e&&e.stack||e);});};
   /* ================= A CASA DE RECEBER, O ALTAR E O QUE SE LÊ ================= */
   const luzD=new T3.PointLight(0xffb060,0,13,1.6);raiz.add(luzD);const luzI=new T3.PointLight(0xffc27a,0,46,1.3);luzI.position.set(IG.u+12,IG.piso+6,-IG.v);raiz.add(luzI);
   {const[u,v]=[RECEBE.u+1.2,RECEBE.v],[x,z]=mundo(u,v),troca=(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.',la=()=>D.dentro===RECEBE;D.receber=RECEBE;
