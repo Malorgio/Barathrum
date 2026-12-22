@@ -13,6 +13,7 @@
   const LP=[],LE=[];
   /* árvores e pedras soltas (instanciadas) e obstáculos que caíam dentro das paredes saem do sítio */
   const limpa=(cx,cz,rr)=>{const M=new THREE.Matrix4(),p=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0);
+    for(const o of[...scene.children])if(o.isMesh&&!o.isInstancedMesh&&o.userData.tag==='rocha'&&hyp(o.position.x-cx,o.position.z-cz)<rr+1)scene.remove(o);/* penedos soltos (malha própria) também */
     scene.traverse(m=>{if(!m.isInstancedMesh)return;let mud=false;for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);p.setFromMatrixPosition(M).applyMatrix4(m.matrixWorld);if(hyp(p.x-cx,p.z-cz)<rr){m.setMatrixAt(i,Z);mud=true;}}if(mud){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere&&m.computeBoundingSphere();}});
     for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(hyp(o.x-cx,o.z-cz)<rr&&!o.casa)obstacles.splice(i,1);}};
   /* fora o pórtico repetido */
@@ -268,8 +269,44 @@
    for(let q=0;q<26;q++){const a=r_(1.9,3.3),d=r_(8,10.5),x=X+Math.cos(a)*d,z=Z+Math.sin(a)*d;pedra(LE,x,groundH(x,z)+.12,z,r_(.4,1),r_(.3,.5),r_(.4,1),.85,R()*6);}
    obstacles.push({x:X,z:Z,r:R0+.7});}
 
+  /* ===== o cemitério do bosque (-56,30) =====
+     antes: cerca de varetas, caixas de pé e cunhas de terra. Agora: muro de pedra seca à volta, caído
+     em trechos; o portão coberto de madeira a leste; lápides, cruzes de pedra (algumas de anel), cruzes de
+     pau dos pobres, campas rasas e montes de terra; o ossário de pedra a oeste. */
+  {const CX=-56,CZ=30,RC=13.5,LW=[],{pau}=V8.oficina,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+   for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x-CX,p.z-CZ)>14.2)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
+     const wd=(w,d)=>Math.abs(q.width-w)<.01&&Math.abs(q.depth-d)<.01;if(t==='BoxGeometry'&&(wd(.09,.09)||wd(.16,.16)||wd(.85,.15)||wd(.85,.2)||wd(1.1,2.2)))scene.remove(o);}
+   limpa(CX,CZ,12.8);
+   /* o muro: 20 lances à volta, aberto a leste para o portão */
+   const N=20;for(let k=0;k<N;k++){const a0=k/N*6.283+.16,a1=(k+1)/N*6.283-.0,b1=k===N-1?6.283-.16:a1;if(a0>=b1)continue;const qu=k===6||k===7||k===13;
+     muro(CX+Math.cos(a0)*RC,CZ+Math.sin(a0)*RC,CX+Math.cos(b1)*RC,CZ+Math.sin(b1)*RC,{esp:.7,hf:.34,topo:s=>qu?Math.max(.3,.5*ruido(s+k,2)+.15):1.05+.15*ruido(s*.8+k,3),sd:140+k});}
+   /* o portão coberto: pilares de pedra, esteios e telhadinho de tábua */
+   {const gx=CX+RC,gz=CZ,ry=Math.PI/2;for(const f of[-1,1]){const z=gz+f*1.55,g=groundH(gx,z);for(let j=0;j<4;j++)pedra(LP,gx,g-.1+j*.42+.21,z,.75,.42,.75,1,ry);obstacles.push({x:gx,z,r:.55});
+      pau(LW,V3(gx-.55,g+1.55,z),V3(gx-.55,g+2.55,z),.18,.18,.75);pau(LW,V3(gx+.55,g+1.55,z),V3(gx+.55,g+2.55,z),.18,.18,.75);}
+    const g=groundH(gx,gz)+2.6;for(const s of[-1,1]){pau(LW,V3(gx+s*.55,g,gz-1.9),V3(gx+s*.55,g,gz+1.9),.16,.2,.8);}
+    pau(LW,V3(gx,g+.85,gz-2),V3(gx,g+.85,gz+2),.16,.16,.8);
+    for(const s of[-1,1])for(let z=-1.95;z<=1.95;z+=.3)pau(LW,V3(gx,g+.9,gz+z),V3(gx+s*1.15,g+.12,gz+z),.29,.04,.7+.1*R(),{lado:V3(0,0,1)});}
+   /* as covas, em fileiras tortas viradas a leste */
+   const ring=new THREE.TorusGeometry(.26,.05,5,12),earth=V8.boulder;
+   for(let i=0;i<30;i++){const col=i%6,row=i/6|0,x=CX-8.5+col*3.1+r_(-.5,.5),z=CZ-8.2+row*3.7+r_(-.4,.4);if(hyp(x-CX,z-CZ)<2.6)continue;const g=groundH(x,z),ry=Math.PI/2+r_(-.12,.12),tp=(i*7+3)%9;
+     /* a cabeceira fica a oeste da cova */
+     const hx=x-1.05,hz=z;
+     if(tp<3){const h=r_(.7,1.05);LP.push([V8.oficina.bloco[R()*5|0],M4(hx,groundH(hx,hz)+h/2-.12,hz,r_(-.1,.1),ry,r_(-.12,.12),.68,h,.17),r_(.85,1.05)]);}
+     else if(tp<5){const gh=groundH(hx,hz);pedra(LP,hx,gh+.12,hz,.5,.24,.5,1,ry);pedra(LP,hx,gh+.85,hz,.17,1.25,.17,1.05,ry);pedra(LP,hx,gh+1.17,hz,.17,.17,.75,1.05,ry);if(tp===4)LP.push([ring,M4(hx,gh+1.17,hz,0,ry+Math.PI/2,0),1.05]);}
+     else if(tp<7){const gh=groundH(hx,hz),lean=r_(-.25,.25);pau(LW,V3(hx,gh-.1,hz),V3(hx+lean*.3,gh+1.2,hz),.11,.11,.55);pau(LW,V3(hx+lean*.2,gh+.85,hz-.36),V3(hx+lean*.2,gh+.85,hz+.36),.09,.09,.55);}
+     else {pedra(LP,x,g+.1,z,1.95,.2,.85,.95,ry+Math.PI/2);}
+     if(tp<7)LP.push([earth,M4(x,g-.04,z,0,ry+Math.PI/2,0,.85,.1,.42),.78]);}
+   /* o ossário: casinha de pedra com a porta virada para as covas */
+   {const ox=CX-9.6,oz=CZ+1,P=[[ox-1.7,oz-2.1],[ox+1.7,oz-2.1],[ox+1.7,oz+2.1],[ox-1.7,oz+2.1]];
+    muro(...P[0],...P[3],{esp:.6,hf:.34,topo:s=>2.2,sd:171});muro(...P[3],...P[2],{esp:.6,hf:.34,topo:s=>2.2,sd:173});muro(...P[1],...P[0],{esp:.6,hf:.34,topo:s=>2.2,sd:175});
+    muro(...P[2],...P[1],{esp:.6,hf:.34,topo:s=>{const k=1-Math.abs(s-2.1)/2.1;return 2.2+k*1.5;},vaos:[[1.55,2.65,0,1.7]],arco:true,sd:177});
+    muro(...P[0],...P[3].map((v,i)=>i?v:v),{esp:.6,hf:.34,topo:s=>{const k=1-Math.abs(s-2.1)/2.1;return 2.2+k*1.5;},sd:179});
+    const g=groundH(ox,oz)+2.2;for(const f of[-1,1])for(let z=-2.4;z<=2.4;z+=.62){const a=Math.atan2(1.5,2.0)*f;LP.push([V8.oficina.bloco[R()*5|0],M4(ox+f*1.0,g+.78,oz+z,0,0,-a,2.35,.16,.66),.8]);}
+    obstacles.push({x:ox,z:oz,r:2.3});}
+   V8.junta(LW,V8.oficina.madF,'ruinas');}
+
   /* as estradas espalham penedos depois do carregamento: quando terminam, os que caíram dentro das ruínas saem */
-  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[8,108,17],[62,-8,10]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
+  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[8,108,17],[62,-8,10],[-56,30,12]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
    const M=new THREE.Matrix4(),p=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0),visto=new WeakMap();
    const varre=()=>scene.traverse(m=>{if(!m.isInstancedMesh||m.userData.tag!=='rocha'||visto.get(m)===m.count)return;visto.set(m,m.count);let mud=false;
      for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);p.setFromMatrixPosition(M).applyMatrix4(m.matrixWorld);if(SIT.some(([x,z,r])=>hyp(p.x-x,p.z-z)<r+1.5)){m.setMatrixAt(i,Z);mud=true;for(let k=obstacles.length-1;k>=0;k--){const o=obstacles[k];if(!o.casa&&hyp(o.x-p.x,o.z-p.z)<.4)obstacles.splice(k,1);}}}
