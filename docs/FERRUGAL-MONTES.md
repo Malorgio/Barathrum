@@ -13,6 +13,14 @@ Nada disto está no jogo. Cada fase só começa depois que o Felipe aprova a pr�
 
 **Mudança de lugar:** outra sessão avisou que, na ilha nova (plano B, 15 × 10 km), a praça de baixo passa de (-1885, -1595) para cerca de (-4250, -2700). A prévia usa só coordenadas da cidade (`u`, `v`), mas `atual.json` e `longe.json` guardam o relevo do lugar antigo. Quando o chão novo existir, é preciso medir os dois de novo e repetir os testes; paredões, cortes e volumes podem mudar.
 
+Segundo a sessão da ilha, em 22/12/2026 (ainda não medido aqui):
+
+- `UX` e `UZ` continuam iguais; `H0` passa de 52 para cerca de 80 m. A encosta e a chegada da estrada vão junto com a cidade.
+- A partir de uns 430 m da praça o relevo é o do mapa novo. Por isso `longe.js` agora mede com `groundH`, e não com `V8.noroeste.altura`. A troca ainda não foi executada.
+- Para gerar o jogo com a ilha: branch `ambiente/edificios` (de76c37), `previas/ilha-fase2/remenda.py` e depois `monta.py` com uma pasta vazia só para isso, porque ele apaga a pasta indicada.
+- O lugar foi aprovado; o relevo em 3D ainda não. Vale medir de novo só depois dessa aprovação.
+- Esporões, fim da estrada em `u` = -34 e `V8.ferrugalPlano` entram quando a planta nova de Ferrugal for para o jogo.
+
 **Ferramentas:** ficam em `previas/ferrugal/ferramentas/`.
 
 - `terreno.js`, `longe.js` e `gente.js` medem o jogo e gravam os três arquivos `.json`. O servidor precisa abrir a página do jogo.
