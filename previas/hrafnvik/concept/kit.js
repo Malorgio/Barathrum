@@ -10,6 +10,8 @@ float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fr
 float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+17.;a*=.5;}return s;}`;
+/* ganchos do tempo real (trecho/): ruído barato, oclusão, névoa, janela de corte. Vazios, o concept fica igual */
+export const CFG={gl:null,oc:'',fim:'',u:{},janela:null};
 const TX=`uniform sampler2D tMad,tRoc,tGra,tTer,tPed,tCas;
 vec3 fo(sampler2D t,vec2 u){vec2 w=mat2(.80,.60,-.60,.80)*u*.613+.37;float k=smoothstep(.38,.62,vn(vec3(u*.9,7.)));return mix(texture2D(t,u).rgb,texture2D(t,w).rgb,k);}
 vec3 tri(sampler2D t,vec3 p,vec3 a,float s){a=pow(a,vec3(3.));a/=a.x+a.y+a.z;vec3 c=vec3(0.);if(a.x>.04)c+=a.x*fo(t,p.zy*s);if(a.y>.04)c+=a.y*fo(t,p.xz*s);if(a.z>.04)c+=a.z*fo(t,p.xy*s);return c;}
@@ -54,7 +56,7 @@ const uT={};export async function fotos(d='../../../assets/textures/'){const l=n
 const _m={};
 export function mat(k,op={}){const id=k+(op.uv?'uv':'');if(_m[id])return _m[id];const D=MATS[k],m=new T.MeshStandardMaterial({roughness:D.r,metalness:D.m||0,side:D.dupla||op.dupla?T.DoubleSide:T.FrontSide});if(k==='brilho'){m.emissive.setRGB(1,.42,.13);m.emissiveIntensity=9;}
  m.name=k;m.defines={UVM:op.uv?1:0};
- m.onBeforeCompile=s=>{Object.assign(s.uniforms,uT);
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,uT,CFG.u);
   s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
    varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;attribute float aR;attribute vec3 aC;`).replace('#include <begin_vertex>',`#include <begin_vertex>
    mat4 W=modelMatrix;
@@ -63,8 +65,8 @@ export function mat(k,op={}){const id=k+(op.uv?'uv':'');if(_m[id])return _m[id];
    #endif
    vP=(W*vec4(position,1.)).xyz;vNW=normalize(mat3(W)*normal);vNL=normal;vL=position*vec3(length(W[0].xyz),length(W[1].xyz),length(W[2].xyz));vR=aR;vC=aC;vU=uv;`);
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-   varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;${GL}${TX}
-   float gH,gR,gM;`).replace('#include <map_fragment>',`vec3 c=vec3(.5);float H=0.,rg=roughness,mt=metalness;{${D.g}}diffuseColor.rgb=max(c,vec3(.0015));gH=H;gR=rg;gM=mt;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
+   varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;${CFG.gl||GL}${TX}
+   float gH,gR,gM;`).replace('#include <map_fragment>',`vec3 c=vec3(.5);float H=0.,rg=roughness,mt=metalness;{${D.g}}diffuseColor.rgb=max(c,vec3(.0015));gH=H;gR=rg;gM=mt;`).replace('#include <aomap_fragment>',CFG.oc).replace('#include <tonemapping_fragment>',CFG.fim+'\n#include <tonemapping_fragment>').replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
    .replace('#include <normal_fragment_maps>',`{vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);float a=dFdx(gH),b=dFdy(gH);float lim=length(dx)+length(dy);a=clamp(a,-lim*.6,lim*.6);b=clamp(b,-lim*.6,lim*.6);normal=normalize(abs(de)*normal+sign(de)*(a*r1+b*r2));}`);};
  m.customProgramCacheKey=()=>id;return _m[id]=m;}
 /* ---- véu: fumaça, espuma e queda d'água. Cada quadro sorteia quais pontos existem; a soma dos quadros vira transparência e movimento ---- */
@@ -77,7 +79,7 @@ export const FUMO_=()=>veu('fumo',`float w=.10+.30*v.y;float x=(v.x-.5)+(fb(vec3
 export const raiz=new T.Group();const L=new Map(),M4=T.Matrix4,Q=new T.Quaternion(),E_=new T.Euler();
 export const tr=(x,y,z,ry=0,sx=1,sy=1,sz=1,rx=0,rz=0)=>new M4().compose(V(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')).clone(),V(sx,sy,sz));
 let pai=null;export const sob=(m,f)=>{const a=pai;pai=a?a.clone().multiply(m):m;f();pai=a;};export const mundoDe=(x,y,z)=>{const v=V(x,y,z);return pai?v.applyMatrix4(pai):v;};
-export function poe(g,mk,m,cor=null,r=null){if(pai)m=pai.clone().multiply(m);const mt=typeof mk==='string'?mat(mk):mk,k=g.uuid+mt.uuid;let q=L.get(k);if(!q)L.set(k,q={g,mt,m:[],r:[],c:[]});q.m.push(m);q.r.push(r??r_());if(cor)q.c.push(...cor);else q.c.push(1,1,1);}
+export function poe(g,mk,m,cor=null,r=null){if(pai)m=pai.clone().multiply(m);if(CFG.janela&&!CFG.janela(m.elements,g))return;const mt=typeof mk==='string'?mat(mk):mk,k=g.uuid+mt.uuid;let q=L.get(k);if(!q)L.set(k,q={g,mt,m:[],r:[],c:[]});q.m.push(m);q.r.push(r??r_());if(cor)q.c.push(...cor);else q.c.push(1,1,1);}
 export const CENSO={};
 export function fecha(){for(const q of L.values()){const g=q.g.clone();if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));const nt=(g.index?g.index.count:g.attributes.position.count)/3*q.m.length;CENSO[q.mt.name]=(CENSO[q.mt.name]||0)+nt;
   /* corta em blocos de 64 m para a câmera descartar o que não vê */
@@ -94,7 +96,7 @@ const VAR=5;const lavra=i=>memo('lav'+i,()=>{const q=rnd(i*77+5),S=6,P=[],I=[],p
   for(let f=0;f<8;f++)for(let s=0;s<=S;s++)for(const e of[f,(f+1)%8])P.push(s/S-.5+(s%S?0:(q()-.5)*.004),pr[e][0]*fl[e][s],pr[e][1]*fl[e][s]);
   for(let f=0;f<8;f++)for(let s=0;s<S;s++){const a=(f*(S+1)+s)*2;I.push(a,a+2,a+1,a+1,a+2,a+3);}
   for(const s of[0,S]){const b=P.length/3;for(let e=0;e<8;e++)P.push(s/S-.5,pr[e][0]*fl[e][s],pr[e][1]*fl[e][s]);for(let e=1;e<7;e++)s?I.push(b,b+e+1,b+e):I.push(b,b+e,b+e+1);}
-  return malha(P,I);});
+  const g=malha(P,I);g.userData.t='viga';return g;});
 /* confere e vira a face para fora uma vez */
 const fora=g=>{if(g.userData.ok)return g;const p=g.attributes.position,n=g.attributes.normal;let s=0;for(let i=0;i<p.count;i++)s+=n.getY(i)*p.getY(i)+n.getZ(i)*p.getZ(i);if(s<0){const a=g.index.array;for(let i=0;i<a.length;i+=3){const t=a[i];a[i]=a[i+1];a[i+1]=t;}g.computeVertexNormals();}g.userData.ok=1;return g;};
 /* tábua: caixa simples, para o que é fino e muito repetido */
@@ -105,7 +107,7 @@ const DX=V(1,0,0);
 export function entre(a,b,h,w,mk,g=null,vira=0,cor=null,r=null){const A=V(...a),B=V(...b),d=B.clone().sub(A),l=d.length();if(l<.001)return;d.normalize();const up=Math.abs(d.y)>.98?V(0,0,1):V(0,1,0),z=V(0,0,0).crossVectors(d,up).normalize(),y=V(0,0,0).crossVectors(z,d);const m=new M4().makeBasis(d,y,z);if(vira)m.multiply(new M4().makeRotationX(vira));m.setPosition(A.add(B).multiplyScalar(.5));m.multiply(new M4().makeScale(l,h,w));poe(g||viga(),mk,m,cor,r);}
 /* tronco roliço, com tortura e conicidade */
 const tora_=i=>memo('tora'+i,()=>{const q=rnd(i*31+9),S=7,N=9,P=[],I=[];const wx=[...Array(S+1)].map(()=>(q()-.5)*.16),wz=[...Array(S+1)].map(()=>(q()-.5)*.16);for(let s=0;s<=S;s++)for(let k=0;k<=N;k++){const a=k/N*6.2832,ra=.5*(1.06-.14*s/S)*(1+.05*Math.sin(a*3+s));P.push(s/S-.5,Math.cos(a)*ra+wx[s],Math.sin(a)*ra+wz[s]);}for(let s=0;s<S;s++)for(let k=0;k<N;k++){const a=s*(N+1)+k,b=a+N+1;I.push(a,a+1,b,b,a+1,b+1);}
-  for(const s of[0,S]){const b=P.length/3;for(let k=0;k<N;k++){const o=(s*(N+1)+k)*3;P.push(P[o],P[o+1],P[o+2]);}for(let k=1;k<N-1;k++)s?I.push(b,b+k,b+k+1):I.push(b,b+k+1,b+k);}return malha(P,I);});
+  for(const s of[0,S]){const b=P.length/3;for(let k=0;k<N;k++){const o=(s*(N+1)+k)*3;P.push(P[o],P[o+1],P[o+2]);}for(let k=1;k<N-1;k++)s?I.push(b,b+k,b+k+1):I.push(b,b+k+1,b+k);}const g=malha(P,I);g.userData.t='tora';return g;});
 export const tora=()=>fora(tora_(r_(0,4)|0));
 export const poste=(x,y0,y1,z,d,mk='alcatrao',inx=0,inz=0)=>entre([x-inx,y0,z-inz],[x+inx,y1,z+inz],d,d,mk,tora());
 export const mastro=(x,y0,y1,z,w,mk='alcatrao')=>entre([x,y0,z],[x,y1,z],w,w,mk);
@@ -147,4 +149,4 @@ export async function acervo(url){const b=await(await fetch(url)).arrayBuffer(),
  for(const q of h){const pt=[];for(const p of q.pt){const g=new T.BufferGeometry(),N_=C(Int8Array,p.n),nf=new Float32Array(N_.length);for(let i=0;i<nf.length;i++)nf[i]=N_[i]/127;g.setAttribute('position',new T.BufferAttribute(C(Float32Array,p.p),3));g.setAttribute('normal',new T.BufferAttribute(nf,3));g.setAttribute('uv',new T.BufferAttribute(C(Float32Array,p.u),2));g.setIndex(new T.BufferAttribute(C(Uint32Array,p.i),1));
    const m=new T.MeshStandardMaterial({map:await tx(p.d,p.al,1),normalMap:await tx(p.nm),roughness:.85,alphaTest:p.al?.4:0,side:p.al||q.id==='navio'?T.DoubleSide:T.FrontSide});m.name=q.id+':'+p.mat;pt.push({g,m,mat:p.mat,grupo:p.g});}AC[q.id]={pt,mi:q.mi,ma:q.ma};}}
 export function gira(id,m){const q=AC[id],B=new T.Box3();for(const p of q.pt){p.g.applyMatrix4(m);p.g.computeBoundingBox();B.union(p.g.boundingBox);}q.B=B;}
-export {M4};
+export {M4,L,uT};

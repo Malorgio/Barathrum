@@ -37,7 +37,7 @@ export function muros(){
 }
 /* ================= ESCADAS, RAMPAS, PASSARELAS ================= */
 const ESC2=[[2,-3],[2,47],[2,93],[3,-28],[3,36],[3,70]];
-function lance(X,u0,u1,larg,pedra_=true){const a=V(X,alt(X,zu(X,u0))+.02,zu(X,u0)),b=V(X,alt(X,zu(X,u1))+.06,zu(X,u1)),n=Math.max(3,Math.round((b.y-a.y)/.18));for(let i=0;i<n;i++){const t=(i+.5)/n,y=mix(a.y,b.y,(i+1)/n),z=mix(a.z,b.z,t),run=Math.abs(b.z-a.z)/n;for(let k=0;k<3;k++)poe(K.pedra_((i+k)%7),'pedra',tr(X+(k-1)*larg/3,y-.16,z,r_(-.05,.05),larg/3*1.36,.46,run*1.75,r_(-.02,.02),r_(-.02,.02)));
+export function lance(X,u0,u1,larg,pedra_=true){const a=V(X,alt(X,zu(X,u0))+.02,zu(X,u0)),b=V(X,alt(X,zu(X,u1))+.06,zu(X,u1)),n=Math.max(3,Math.round((b.y-a.y)/.18));for(let i=0;i<n;i++){const t=(i+.5)/n,y=mix(a.y,b.y,(i+1)/n),z=mix(a.z,b.z,t),run=Math.abs(b.z-a.z)/n;for(let k=0;k<3;k++)poe(K.pedra_((i+k)%7),'pedra',tr(X+(k-1)*larg/3,y-.16,z,r_(-.05,.05),larg/3*1.36,.46,run*1.75,r_(-.02,.02),r_(-.02,.02)));
    for(const s of[-1,1])if(i%2===0)pedra(X+s*(larg/2+.28),y+.05,z,.55,.75,run*2.2,r_(-.1,.1));}
   return[a,b];}
 export function escadas(){for(const X of ESCADAS){lance(X,20.6,30.6,2.6);guarda(X-1.9,20.6,30.6);}
@@ -48,7 +48,7 @@ export function escadas(){for(const X of ESCADAS){lance(X,20.6,30.6,2.6);guarda(
  const m=70,c=STAVE,a0=-.36,a1=1.0;const pt=t=>{const a=mix(a0,a1,t),R=c.r+3.4+Math.sin(a*3+1)*2.4+1.6*Math.sin(a*5)-ss(.86,1,t)*6;return[c.x+Math.cos(a)*R,mix(alt(c.x+Math.cos(a0)*(c.r+6),c.z+Math.sin(a0)*(c.r+6)),c.y+.1,Math.min(1,t/.9)),c.z+Math.sin(a)*R,a];};
  for(let i=0;i<m;i++){const[x,y,z,a]=pt((i+.5)/m),dx=Math.cos(a),dz=Math.sin(a);entre([x-dx*1.3,y,z-dz*1.3],[x+dx*1.3,y,z+dz*1.3],.09,.46,'cinza');if(i%5===0){for(const s of[-1.1,1.1]){const g=alt(x+dx*s,z+dz*s);if(g<y-.2)poste(x+dx*s,Math.max(g-.5,y-14),y,z+dz*s,.24,'casca');}entre([x-dx*1.4,y-.18,z-dz*1.4],[x+dx*1.4,y-.18,z+dz*1.4],.2,.2,'alcatrao');mastro(x+dx*1.25,y,y+1.1,z+dz*1.25,.12);if(i<m-5){const[X2,Y2,Z2,A2]=pt((i+5.5)/m);entre([x+dx*1.25,y+1.05,z+dz*1.25],[X2+Math.cos(A2)*1.25,Y2+1.05,Z2+Math.sin(A2)*1.25],.1,.09,'cinza');}}}
 }
-function guarda(X,u0,u1){const a=alt(X,zu(X,u0)),b=alt(X,zu(X,u1));for(let i=0;i<4;i++){const t=i/3,y=mix(a,b,t),z=zu(X,mix(u0,u1,t));mastro(X-.1,y,y+1.2,z,.13);}entre([X-.1,a+1.1,zu(X,u0)],[X-.1,b+1.1,zu(X,u1)],.12,.1,'cinza');}
+export function guarda(X,u0,u1){const a=alt(X,zu(X,u0)),b=alt(X,zu(X,u1));for(let i=0;i<4;i++){const t=i/3,y=mix(a,b,t),z=zu(X,mix(u0,u1,t));mastro(X-.1,y,y+1.2,z,.13);}entre([X-.1,a+1.1,zu(X,u0)],[X-.1,b+1.1,zu(X,u1)],.12,.1,'cinza');}
 /* ================= CAIS ================= */
 export const PIER=[-42,-6,32,70];
 export function cais(){const y=N.cais;for(let X=-76;X<130;X+=.31){const b=beira(X),a=ang(X),y_=y+.10*Math.sin(X*.11)+r_(-.012,.012),c=Math.cos(a),s=Math.sin(a),p=q=>[X+s*q,y_,b+c*q];if(r_()<.012)continue;entre(p(-1.5),p(6.6+r_(-.12,.12)),.075,.285,'cinza',cubo,r_(-.012,.012));}
@@ -58,7 +58,7 @@ export function cais(){const y=N.cais;for(let X=-76;X<130;X+=.31){const b=beira(
  for(const X of PIER)pier(X);
  /* degrau baixo para barco pequeno, junto à água, com escada */for(const[x0,x1]of[[-64,-50],[84,100]]){for(let X=x0;X<x1;X+=.31){const b=beira(X)+7;entre([X,.72,b],[X,.72,b+3],.07,.285,'cinza',cubo);}for(let X=x0;X<=x1;X+=3.4)for(const q of[7.3,9.7])poste(X,-2,.7,beira(X)+q,.26,'casca');for(let i=0;i<7;i++)entre([x0+1+i*.32,.75+i*.2,beira(x0)+6.7],[x0+1+i*.32,.75+i*.2,beira(x0)+8],.07,.30,'cinza',cubo);}
 }
-function pier(X){const b=beira(X)+6,L=23;sob(tr(X,0,b),()=>{for(let z=0;z<L;z+=.31)if(r_()>.02)entre([-1.8+r_(-.06,.06),1.95+r_(-.01,.01),z],[1.8+r_(-.06,.06),1.95+r_(-.01,.01),z],.075,.285,'cinza',cubo);for(let z=1;z<L;z+=3.6){for(const s of[-1.5,1.5]){const al=(z%7.2<3.6);poste(s,-2.5,al?2.9+r_(0,.3):1.7,z,r_(.30,.38),'casca',r_(-.06,.06),r_(-.05,.05));}entre([-1.9,1.75,z],[1.9,1.75,z],.24,.24,'alcatrao');entre([-1.5,.2,z],[1.5,1.5,z],.14,.14,'casca',tora());}
+export function pier(X){const b=beira(X)+6,L=23;sob(tr(X,0,b),()=>{for(let z=0;z<L;z+=.31)if(r_()>.02)entre([-1.8+r_(-.06,.06),1.95+r_(-.01,.01),z],[1.8+r_(-.06,.06),1.95+r_(-.01,.01),z],.075,.285,'cinza',cubo);for(let z=1;z<L;z+=3.6){for(const s of[-1.5,1.5]){const al=(z%7.2<3.6);poste(s,-2.5,al?2.9+r_(0,.3):1.7,z,r_(.30,.38),'casca',r_(-.06,.06),r_(-.05,.05));}entre([-1.9,1.75,z],[1.9,1.75,z],.24,.24,'alcatrao');entre([-1.5,.2,z],[1.5,1.5,z],.14,.14,'casca',tora());}
   for(const s of[-1.65,1.65])entre([s,1.72,0],[s,1.72,L],.22,.2,'alcatrao');lampada(-1.5,1.95,L-1.2);barril(1.1,1.98,L-2.4);rolo(1.0,2.0,L-5);caixote(-1.0,1.98,6,.7);});}
 /* ================= MIUDEZAS ================= */
 const tonel=memo('tonel',()=>torno([[.0,0],[.27,0],[.29,.02],[.35,.30],[.37,.48],[.35,.66],[.29,.94],[.27,.96],[.26,.90],[0,.90]],14)),aro=memo('aro',()=>new T.TorusGeometry(1,.035,4,18).rotateX(HP));
