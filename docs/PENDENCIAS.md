@@ -83,7 +83,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Telas, fase 2: carregamento, título e passagem entre lugares (no jogo desde 22/12)
 - [x] Telas, fase 3: HUD (22/12)
 - [x] Telas, fase 4: mochila, mapas, diálogo, criação, origem e as outras telas (22/12)
-- [ ] Telas, fase 5: limpeza das HUDs antigas
+- [x] Telas, fase 5: limpeza das HUDs antigas (22/12)
+- [ ] Telas, fase 6: repetir a auditoria e medir o desempenho
 - [ ] Câmera da morte não pode parar dentro de parede
 - [ ] Som, fase 2: travessia de prova, com vídeo e áudio
 

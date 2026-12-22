@@ -10,15 +10,8 @@
   #c{position:fixed;inset:0;display:block;touch-action:none}
   .vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.78) 100%);z-index:3}
   /* HUD */
-  #hud{position:fixed;left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top));z-index:5;pointer-events:none}
   .bar{width:min(300px,52vw);height:7px;background:rgba(0,0,0,.72);border:1px solid rgba(216,210,196,.35);margin-bottom:5px;position:relative}
   .bar i{position:absolute;inset:0;transform-origin:left;background:linear-gradient(90deg,#5d0d16,#8f1622)}
-  #stam{width:min(240px,44vw);height:5px}
-  #stam i{background:linear-gradient(90deg,#2e4a2c,#4d7a45)}
-  #souls{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;text-align:right;pointer-events:none}
-  #souls b{font-size:26px;font-weight:400;letter-spacing:.08em;color:#e8e2d2;text-shadow:0 2px 8px #000}
-  #souls span{display:block;font-size:10px;letter-spacing:.42em;color:#8b8578;text-transform:uppercase}
-  #hint{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;font-size:12px;letter-spacing:.18em;color:rgba(216,210,196,.55);text-transform:uppercase;pointer-events:none;white-space:nowrap}
   #prompt{position:fixed;left:50%;bottom:22%;transform:translateX(-50%);z-index:5;font-size:15px;letter-spacing:.24em;color:#e8e2d2;text-shadow:0 2px 10px #000;opacity:0;transition:opacity .3s;pointer-events:none;text-transform:uppercase}
   /* Title / death */
   .overlay{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 62%,rgba(20,8,8,.25),rgba(0,0,0,.88) 78%);transition:opacity 1.2s}
@@ -51,15 +44,9 @@
   .tbtn{position:fixed;z-index:6;width:64px;height:64px;border-radius:50%;border:1px solid rgba(216,210,196,.35);background:rgba(10,10,12,.45);color:#d8d2c4;font-family:inherit;font-size:11px;letter-spacing:.12em;display:none;touch-action:none}
   #btnAtk{right:26px;bottom:120px}#btnRoll{right:104px;bottom:64px}#btnUse{right:30px;bottom:204px;width:52px;height:52px}
   body.touch #joy,body.touch .tbtn{display:block}
-  body.touch #hint{display:none}
   #dark{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:4;transition:opacity .6s}
   #painV{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:0;background:radial-gradient(ellipse at center,transparent 46%,rgba(90,4,10,.85) 100%)}
   #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9;transition:opacity .45s}
-  #surv{position:fixed;left:max(18px,env(safe-area-inset-left));top:calc(max(16px,env(safe-area-inset-top)) + 34px);z-index:5;pointer-events:none;font-size:11px;letter-spacing:.22em;color:rgba(216,210,196,.78);text-transform:uppercase;line-height:1.9;text-shadow:0 1px 6px #000}
-  #surv .low{color:#c8554a}
-  #mods{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 26px);z-index:5;pointer-events:none;font-size:11px;letter-spacing:.2em;color:#b7ab90;text-transform:uppercase;line-height:1.8;text-shadow:0 1px 6px #000;max-width:46vw}
-  #quest{position:fixed;right:max(18px,env(safe-area-inset-right));top:max(16px,env(safe-area-inset-top));z-index:5;pointer-events:none;text-align:right;font-size:12px;letter-spacing:.14em;color:rgba(232,226,210,.85);text-shadow:0 1px 8px #000;max-width:min(340px,58vw);line-height:1.7}
-  #quest span{display:block;font-size:10px;letter-spacing:.4em;color:#8b8578;text-transform:uppercase}
   #dialogue{position:fixed;left:50%;bottom:15%;transform:translateX(-50%);z-index:6;width:min(620px,88vw);text-align:center;pointer-events:none;opacity:0;transition:opacity .3s}
   #dialogue b{display:block;font-size:11px;letter-spacing:.42em;color:#a99c80;text-transform:uppercase;margin-bottom:6px}
   #dialogue p{font-size:clamp(16px,2.6vw,21px);font-style:italic;color:#e8e2d2;text-shadow:0 2px 12px #000;line-height:1.45}
@@ -95,7 +82,6 @@
   .dlgChoice{text-align:left;background:rgba(216,210,196,.05);border:1px solid rgba(216,210,196,.25);
     color:#d8d2c4;font-family:inherit;font-size:15px;padding:10px 14px;cursor:pointer;letter-spacing:.04em}
   .dlgChoice:hover{border-color:#c8a24a;background:rgba(200,162,74,.12)}
-  body.touch #quest{top:calc(max(16px,env(safe-area-inset-top)) + 66px)}
   #map{position:fixed;inset:0;z-index:9;display:none;align-items:center;justify-content:center;background:rgba(2,2,4,.55)}
   #map.open{display:flex}
   #mapPaper{width:min(92vmin,860px);height:min(92vmin,860px);position:relative;
@@ -109,9 +95,6 @@
   body.playing #c{cursor:none}
   .bar{height:9px;border:1px solid rgba(200,162,74,.45);background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(20,14,10,.85));box-shadow:0 2px 10px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.8);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 100%,0 100%)}
   .bar i{background:linear-gradient(180deg,#b02a36,#6d1016 55%,#42060c);box-shadow:inset 0 1px 0 rgba(255,210,190,.35)}
-  #stam{height:6px}.bar#stam i{background:linear-gradient(180deg,#7da56a,#3f6038 60%,#243d20)}
-  #surv{font-size:12px;background:linear-gradient(90deg,rgba(5,4,3,.55),transparent);padding:6px 26px 6px 8px;border-left:2px solid rgba(200,162,74,.5)}
-  #surv .ic{display:inline-block;width:16px;text-align:center;color:#c8a24a}
   #targetHud{position:fixed;left:50%;top:calc(max(14px,env(safe-area-inset-top)) + 34px);transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center;opacity:0;transition:opacity .25s;text-shadow:0 1px 8px #000}
   #targetHud.on{opacity:1}
   #targetHud b{display:block;font-weight:400;font-size:15px;letter-spacing:.22em;text-indent:.22em;color:#e8e2d2;text-transform:uppercase}
@@ -129,9 +112,7 @@
   .bestCard p{color:#cbbfa5;font-size:13px;line-height:1.6;font-style:italic}
   .bestCard .stats{font-style:normal;color:#a99c80;font-size:12px;letter-spacing:.06em;margin-top:7px;line-height:1.7}
   .bestCard.unknown{opacity:.55}.bestCard.unknown svg{filter:brightness(0)}
-  #weatherHud{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:5;pointer-events:none;font-size:11px;letter-spacing:.3em;text-indent:.3em;color:rgba(216,210,196,.72);text-transform:uppercase;text-shadow:0 1px 8px #000;background:linear-gradient(90deg,transparent,rgba(5,4,3,.5),transparent);padding:5px 30px;white-space:nowrap}
   #flash{position:fixed;inset:0;background:#dfe8ff;opacity:0;pointer-events:none;z-index:8}
-  #quest{background:linear-gradient(270deg,rgba(5,4,3,.5),transparent);padding:6px 8px 6px 26px;border-right:2px solid rgba(143,22,34,.65)}
   #crosshair{position:fixed;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:7;pointer-events:none;opacity:0;transition:opacity .25s;filter:drop-shadow(0 1px 3px #000)}
   #crosshair.on{opacity:.92}
   #crosshair i{position:absolute;background:#d8d2c4;transition:all .15s}
@@ -236,8 +217,6 @@
   #journalBox p{color:#cbbfa5;font-size:14.5px;line-height:1.7;font-style:italic}
   #btnJournal{right:calc(max(18px,env(safe-area-inset-right)) + 132px);top:max(16px,env(safe-area-inset-top));width:56px;height:56px}
 
-  body:not(.playing) #hud,body:not(.playing) #survival,body:not(.playing) #quest,
-  body:not(.playing) #soulsBox,body:not(.playing) #controlsHint,body:not(.playing) #terrainTag,
   body:not(.playing) #crosshair{opacity:0!important;pointer-events:none}
   body:not(.playing) .tbtn,body:not(.playing) #joy,body:not(.playing) #joyBase{opacity:0!important;pointer-events:none}
 
@@ -275,7 +254,7 @@ html,body{background:var(--cm-void);color:var(--cm-text);font-family:var(--cm-f-
 .logo,#loading h2,#equipBox h2,#bestBox h2,#journalBox h2,#bonfireBox h2,#narrTitle,#loc b{
   font-family:var(--cm-f-disp);font-weight:400;text-transform:uppercase;color:var(--cm-title);text-shadow:var(--cm-carve)}
 .logo{letter-spacing:.34em}
-.sub,#bonfireBox .sub2,#loc span,#souls span,#quest span,#tip b{font-family:var(--cm-f-disp);color:var(--cm-gold);letter-spacing:.2em;text-transform:uppercase}
+.sub,#bonfireBox .sub2,#loc span,#tip b{font-family:var(--cm-f-disp);color:var(--cm-gold);letter-spacing:.2em;text-transform:uppercase}
 .rule,#title .rule{height:12px;background:radial-gradient(circle 3px at 50% 50%,var(--cm-ember) 98%,transparent),linear-gradient(90deg,transparent,var(--cm-bronze) 30% 70%,transparent) 50% 50%/100% 1px no-repeat;border:0}
 
 /* botões (cm-btn / cm-pri / cm-steel / cm-danger): placa de ferro, calor no hover */
@@ -333,16 +312,13 @@ html,body{background:var(--cm-void);color:var(--cm-text);font-family:var(--cm-f-
 #stam{height:8px}#stam i{background:linear-gradient(rgb(234 226 210/.22),transparent 45%),linear-gradient(var(--cm-steel-hi),var(--cm-steel))}
 #targetHud .tbar i{background:linear-gradient(rgb(234 226 210/.22),transparent 45%),linear-gradient(var(--cm-ember),var(--cm-wine))}
 #loading .barLoad i{background:linear-gradient(90deg,var(--cm-bronze),var(--cm-gold))}
-#souls b{font-family:var(--cm-f-ui);font-weight:700;color:var(--cm-bone);font-variant-numeric:tabular-nums lining-nums;text-shadow:0 2px 4px #000}
-#surv,#mods,#weatherHud,#quest,#targetHud{
+#targetHud{
   color:var(--cm-text);background:var(--cm-q-fill);border:1px solid var(--cm-q-line);border-radius:var(--cm-r-panel);
   box-shadow:0 12px 32px -16px #000;backdrop-filter:blur(3px)}
-#surv .ic{color:var(--cm-gold)}#surv .low{color:var(--cm-blush)}
-#questTxt{color:var(--cm-title)}
 #targetHud b{font-family:var(--cm-f-disp);letter-spacing:.1em;color:var(--cm-title);text-shadow:var(--cm-carve)}
 #targetHud span{color:var(--cm-meta)}
 #bossBar span{font-family:var(--cm-f-disp);letter-spacing:.24em;text-transform:uppercase;color:var(--cm-title);text-shadow:var(--cm-carve)}
-#hint,#prompt{font-family:var(--cm-f-ui);color:var(--cm-meta);letter-spacing:.14em;text-shadow:var(--cm-carve)}
+#prompt{font-family:var(--cm-f-ui);color:var(--cm-meta);letter-spacing:.14em;text-shadow:var(--cm-carve)}
 #prompt{color:var(--cm-bone)}
 #crosshair i{background:var(--cm-bone);box-shadow:0 1px 3px #000}
 #crosshair.enemy i{background:var(--cm-blush)}
@@ -458,94 +434,8 @@ body{font-family:var(--cm-f-ui)}
 #saveTools{opacity:.72}#saveTools:hover{opacity:1}
 .saveBtn{background:none;border:0;border-bottom:1px solid var(--cm-line);box-shadow:none}
 /* HUD sem caixas SaaS: só traço, osso e carmesim */
-#surv,#mods,#weatherHud,#quest,#targetHud{background:none;border:0;border-radius:0;
+#targetHud{background:none;border:0;border-radius:0;
   box-shadow:none;backdrop-filter:none}
-#weatherHud{display:none}
-#quest{border-right:1px solid rgb(151 48 41/.55);padding:4px 12px 4px 30px;text-align:right}
-#quest span{font-size:10px}
-#mods{display:none}
-#hint{opacity:.55;font-size:11px}
-#souls b{display:none}
-#souls span{font-size:10px}
-#soulOrb{width:13px;height:13px;margin:0 auto 3px;border-radius:50%;
-  background:radial-gradient(circle at 38% 32%,#f3e9d2,var(--cm-flame) 42%,#5a2c18 78%,#160b06);
-  box-shadow:0 0 14px rgb(201 163 106/.55),inset 0 -3px 6px rgb(0 0 0/.7)}
-/* bússola + relógio solar */
-#compass{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);
-  z-index:6;width:min(560px,72vw);height:54px;pointer-events:none;opacity:0;transition:opacity .5s}
-body.playing #compass{opacity:1}
-#compass .rail{position:absolute;left:0;right:0;top:25px;height:1px;
-  background:linear-gradient(90deg,transparent,rgb(183 162 124/.5) 18% 82%,transparent)}
-#compass .needle{position:absolute;left:50%;top:17px;width:1px;height:17px;margin-left:-.5px;
-  background:var(--cm-bone);box-shadow:0 0 8px rgb(234 226 210/.8)}
-#compass .needle::after{content:'';position:absolute;left:-3.5px;top:-6px;
-  border:4px solid transparent;border-top:6px solid var(--cm-ember)}
-.cmark{position:absolute;top:8px;transform:translateX(-50%);font-family:var(--cm-f-disp);
-  font-size:13px;letter-spacing:.08em;color:var(--cm-meta);text-shadow:0 1px 6px #000;white-space:nowrap}
-.cmark.major{color:var(--cm-title);font-size:15px}
-.cmark.tick{top:21px;width:1px;height:8px;background:rgb(183 162 124/.55)}
-.cpoi{position:absolute;top:31px;transform:translateX(-50%);color:var(--cm-gold);
-  font-size:12px;text-shadow:0 1px 6px #000;opacity:.85}
-#cObj{position:absolute;top:29px;transform:translateX(-50%);color:var(--cm-flame);
-  font-size:15px;text-shadow:0 0 12px rgb(201 163 106/.95),0 1px 5px #000;z-index:2}
-#cObj.edgeL::before{content:'◂ ';font-size:11px}#cObj.edgeR::after{content:' ▸';font-size:11px}
-#solar{position:absolute;left:50%;top:38px;transform:translateX(-50%);width:150px;height:24px;
-  overflow:visible}
-#solar .arc{position:absolute;left:0;right:0;top:2px;height:30px;border-top:1px solid rgb(183 162 124/.4);
-  border-radius:50%}
-#solarBody{position:absolute;width:15px;height:15px;margin:-7px;border-radius:50%;
-  background:radial-gradient(circle at 40% 35%,#fff3d0,var(--cm-flame) 55%,#8a5a28);
-  box-shadow:0 0 16px rgb(201 163 106/.85);transition:background .8s,box-shadow .8s}
-#solarBody.moon{background:radial-gradient(circle at 62% 38%,transparent 52%,#dfe6ee 54%,#8d99a8);
-  box-shadow:0 0 12px rgb(190 205 230/.65)}
-#solarWx{position:absolute;left:50%;top:20px;transform:translateX(-50%);font-size:10px;
-  letter-spacing:.3em;text-indent:.3em;text-transform:uppercase;color:rgb(174 164 147/.8);
-  text-shadow:0 1px 6px #000;white-space:nowrap}
-/* orbe de sangue + barras finas */
-#hud{left:max(22px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));
-  width:auto;display:flex;align-items:flex-end;gap:14px}
-#hud .bar{display:none}
-#orbWrap{position:relative;width:104px;height:104px;flex:none}
-#orb{position:absolute;inset:5px;border-radius:50%;overflow:hidden;
-  background:radial-gradient(circle at 36% 28%,rgb(255 255 255/.16),transparent 42%),
-    radial-gradient(circle at 50% 55%,#2a1214,#0d0607 72%);
-  box-shadow:inset 0 0 0 1px rgb(234 226 210/.22),inset 0 -14px 28px rgb(0 0 0/.85),
-    inset 0 10px 22px rgb(255 255 255/.06),0 14px 34px rgb(0 0 0/.75)}
-#orbBlood{position:absolute;left:-12%;right:-12%;bottom:0;height:100%;
-  background:linear-gradient(180deg,#b02a36,#7a1d1f 34%,#43100f 78%,#2a0809);
-  transition:height .45s var(--cm-ease)}
-#orbBlood::before{content:'';position:absolute;left:0;right:0;top:-7px;height:14px;border-radius:50%;
-  background:radial-gradient(ellipse at 50% 50%,#d05a52,#8f2226 62%,transparent 72%);
-  animation:orbWave 3.4s ease-in-out infinite alternate}
-@keyframes orbWave{from{transform:translateX(-5px) rotate(-1.4deg)}to{transform:translateX(5px) rotate(1.4deg)}}
-#orbBlood i{position:absolute;border-radius:50%;background:rgb(255 190 170/.5);
-  animation:orbBubble linear infinite}
-@keyframes orbBubble{from{transform:translateY(8px);opacity:0}25%{opacity:.8}to{transform:translateY(-58px);opacity:0}}
-#orbGlass{position:absolute;inset:5px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(ellipse 42% 26% at 34% 20%,rgb(255 255 255/.34),transparent 70%),
-    radial-gradient(circle at 50% 50%,transparent 58%,rgb(0 0 0/.5) 96%)}
-#orbRing{position:absolute;inset:0;border-radius:50%;border:2px solid #4a3a28;
-  box-shadow:0 0 0 1px #171008,inset 0 0 0 1px rgb(234 226 210/.14),0 10px 26px rgb(0 0 0/.8)}
-#orbRing::before,#orbRing::after{content:'◆';position:absolute;left:50%;transform:translateX(-50%);
-  color:var(--cm-bronze);font-size:12px;text-shadow:0 1px 4px #000}
-#orbRing::before{top:-8px}#orbRing::after{bottom:-8px}
-#orbWrap.low #orb{animation:orbPulse 1.15s ease-in-out infinite}
-@keyframes orbPulse{50%{box-shadow:inset 0 0 0 1px rgb(255 160 140/.5),0 0 30px rgb(151 48 41/.75)}}
-#vitalBars{display:flex;flex-direction:column;gap:7px;padding-bottom:8px;min-width:168px}
-.vbar{display:flex;align-items:center;gap:8px}
-.vbar .vic{width:15px;text-align:center;color:var(--cm-gold);font-size:11px;text-shadow:0 1px 5px #000}
-.vbar .track{position:relative;flex:1;height:5px;background:rgb(6 5 4/.72);
-  box-shadow:0 0 0 1px rgb(64 53 42/.9),inset 0 1px 3px #000;clip-path:polygon(0 0,100% 0,calc(100% - 4px) 100%,0 100%)}
-.vbar .fill{position:absolute;inset:0;transform-origin:left;transition:transform .35s var(--cm-ease)}
-.vbar.stam .track{height:8px}.vbar.stam .fill{background:linear-gradient(180deg,#a7b2b7,#5c6b74 60%,#33404a)}
-.vbar.cold .fill{background:linear-gradient(90deg,#7d9bb8,#c8d8e8)}
-.vbar.hunger .fill{background:linear-gradient(90deg,#8a6a34,#c9a36a)}
-.vbar.thirst .fill{background:linear-gradient(90deg,#3c5a6e,#7da8c0)}
-.vbar.fatigue .fill{background:linear-gradient(90deg,#5a4a6e,#9a86b8)}
-.vbar.torch .fill{background:linear-gradient(90deg,#973029,#e8a13c)}
-.vbar.bad .vic{color:var(--cm-blush)}
-.vbar.bad .track{box-shadow:0 0 0 1px rgb(151 48 41/.95),0 0 12px rgb(151 48 41/.45)}
-#surv{display:none}
 /* criação / skills / social */
 #creator,#skillTree{position:fixed;inset:0;z-index:14;display:none}
 #creator.open,#skillTree.open{display:block}
@@ -601,19 +491,17 @@ body.playing #compass{opacity:1}
 .invItem{overflow:hidden}
 #mapHint{font-family:var(--cm-f-disp)}
 @media(max-width:820px){
-  #orbWrap{width:78px;height:78px}#vitalBars{min-width:118px}
-  #compass{width:86vw}.skCols{grid-template-columns:repeat(2,1fr)}
+  .skCols{grid-template-columns:repeat(2,1fr)}
   #creator{background:rgb(6 5 4/.72)}#creatorBox{right:50%;transform:translate(50%,-50%)}
-  #quest{display:none}}
+  }
 
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
 <div class="vignette"></div>
-<div id="hud"><div class="bar"><i id="hp"></i></div><div class="bar" id="stam"><i id="st"></i></div></div>
 <div id="dark"></div><div id="painV"></div><div id="fade"></div>
-<div id="surv"></div><div id="mods"></div><div id="weatherHud"></div><div id="flash"></div>
+<div id="flash"></div>
 <div id="targetHud"><b id="targetName"></b><span id="targetState"></span><div class="tbar"><i id="targetHp"></i></div></div>
 <div id="bestiary"><div id="bestBox"><h2>Bestiário</h2><div class="bestGrid" id="bestGrid"></div>
 <button class="eqBtn" id="bestClose" style="text-align:center;margin-top:18px">FECHAR — B</button></div></div>
@@ -626,7 +514,6 @@ body.playing #compass{opacity:1}
 <div id="crosshair"><i class="ring"></i><i class="n"></i><i class="s"></i><i class="w"></i><i class="e"></i><i class="dot"></i></div>
 <div id="tip"><b id="tipTitle">a névoa ensina</b><span id="tipTxt"></span></div>
 <button id="tipSkip">PULAR ▸</button>
-<div id="hint">WASD mover · clique leve · segurar forte · espaço rolar · B bloquear · Q cura · T tocha · M mapa</div>
 <div id="joy"><i id="joyKnob"></i></div>
 <button class="tbtn" id="btnAtk">ATACAR</button>
 <button class="tbtn" id="btnRoll">ROLAR</button>
@@ -873,7 +760,6 @@ function setDayHour(h){
   sampleDay();
   dayCycle.lastHourInt=Math.floor(dayCycle.hour);
   dayCycle.lastPhase=dayCycle.phase;
-  if(typeof updateWeatherHud==='function')updateWeatherHud();
   return dayCycle.hour;
 }
 sampleDay();
@@ -3639,7 +3525,7 @@ function pickNextWeather(){
 function setWeather(w,quiet){
   Object.assign(weather,w);weather.timer=75+Math.random()*60;
   weather.windDir=Math.random()*Math.PI*2;
-  weather.next=pickNextWeather();updateWeatherHud();
+  weather.next=pickNextWeather();
   if(started&&player.zone==='vila'&&!quiet){
     /* um aviso de tempo por dia, no máximo, e sempre com alguém da vila */
     if((w.kind==='tempestade'||w.kind==='limpo')&&weather.avisoDia!==gameDay){weather.avisoDia=gameDay;
@@ -3668,21 +3554,12 @@ function forecastText(who){
     (soon?'já já, ':'daqui a um tempo, ')+frases[n.kind];
 }
 function weatherPriceMul(){return weather.price||1;}
-let _whud='';
 function weatherLabel(){
   if(weather.kind==='limpo')
     return dayCycle.daylight>0.35?'céu limpo':'céu limpo estrelado';
   if(weather.kind==='noite')
     return dayCycle.isNight?'noite fechada':'trevas fechadas';
   return weather.label;
-}
-function updateWeatherHud(){
-  const clock=clockLabel();
-  const txt=player.zone==='vila'
-    ?clock+'  ·  '+(weather.icon||'≋')+' '+weatherLabel()+'  ·  vento '+
-      ['↑','↗','→','↘','↓','↙','←','↖'][Math.round(((weather.windDir%(Math.PI*2))+Math.PI*2)/(Math.PI/4))%8]
-    :clock+'  ·  dentro';
-  if(txt!==_whud){_whud=txt;document.getElementById('weatherHud').textContent=txt;}
 }
 let eventTimer=55;
 function updateWeather(dt){
@@ -4381,37 +4258,10 @@ const CC0_TEX={"stone": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBD
 }
 
 /* ---- HUD de sobrevivência e modificadores ---- */
-let hudTimer=0;
 function updateSurvHud(dt){
   const wd=durability[player.weapon]??weaponMaxDur(player.weapon);
   if(wd/weaponMaxDur(player.weapon)<0.25&&started)
     flashPromptOnce('dur','Sua arma está quase quebrando. Repare.');
-  hudTimer-=dt;if(hudTimer>0)return;hudTimer=0.25;
-  const bar=(label,val,invert)=>{
-    const bad=invert?val>68:val<26;
-    return '<span class="'+(bad?'low':'')+'">'+label+' '+Math.round(val)+'</span>';};
-  const ic=(s2,l,v,inv)=>'<span class="ic">'+s2+'</span>'+bar(l,v,inv);
-  document.getElementById('surv').innerHTML=
-    ic('❄','frio',player.cold,true)+'<br>'+ic('✦','luz',player.lit?Math.min(100,player.torch):8,false)+
-    '<br>'+ic('◐','fome',player.hunger,false)+'<br>'+ic('✚','dor',player.pain,true)+
-    '<br>'+ic('≋','sede',player.thirst,false);
-  const mods=[];
-  const terr=player.terrain||terrainAt(player.zone,player.pos.x,player.pos.z);
-  mods.push(terr.name);
-  updateWeatherHud();
-  if(player.wet>35)mods.push('molhado');
-  if(player.cold>68)mods.push('gelando');
-  else if(player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<4.2)mods.push('aquecido');
-  if(player.hunger<26)mods.push('faminto');
-  if(player.thirst<26)mods.push('com sede');
-  if(player.bleed>0)mods.push('sangrando');
-  else if(player.pain>45)mods.push('ferido');
-  if(player.rested>0)mods.push('descansado');
-  if(player.zone==='vila'&&Math.hypot(player.pos.x,player.pos.z)>46&&!player.lit)mods.push('amedrontado');
-  if(terr.hide)mods.push('escondido na plantação');
-  if(player.swimming)mods.push('nadando');
-  mods.push(ARMORS[player.armor].weight+' · '+WEAPONS[player.weapon].name);
-  document.getElementById('mods').textContent=mods.join(' · ');
 }
 
 /* ---------- input ---------- */
@@ -4714,8 +4564,7 @@ function animateKind(e,dt){
 }
 
 /* ---------- HUD / start / death ---------- */
-const hpEl=document.getElementById('hp'),stEl=document.getElementById('st'),
-      soulEl=document.getElementById('soulN'),promptEl=document.getElementById('prompt');
+const soulEl=document.getElementById('soulN'),promptEl=document.getElementById('prompt');
 function beginGame(continuing){
   if(!continuing)setDayHour(6.75); // acordou junto à fogueira, no amanhecer
   document.getElementById('title').classList.add('hidden');started=true;
@@ -5716,7 +5565,6 @@ function advanceDay(dt){
       if(ph==='entardecer'&&gameDay<=3)flashPrompt('A Dália começou pela casa da viúva.');
     }
   }
-  updateWeatherHud();
 }
 function updateSky(dt){
   advanceDay(dt);
@@ -6761,8 +6609,6 @@ function frame(){
   /* luz celeste posicionada no updateSky, conforme a hora */
 
   /* HUD */
-  hpEl.style.transform=`scaleX(${player.hp/player.maxHp})`;
-  stEl.style.transform=`scaleX(${player.st/player.maxSt})`;
   if(promptTimer>0){promptTimer-=dt;if(promptTimer<=0)promptEl.style.opacity=0;}
   else if(started&&!player.dead){
     const it=nearestInteract();
@@ -6968,18 +6814,6 @@ updateSurvival=function(dt){
 };
 const _restAt2=restAt;
 restAt=function(x,z,name){player.fatigue=Math.max(0,player.fatigue-55);_restAt2(x,z,name);};
-const _updateSurvHud=updateSurvHud;
-updateSurvHud=function(dt){_updateSurvHud(dt);
-  const surv=document.getElementById('surv');
-  if(surv&&!surv.dataset.sp){surv.dataset.sp=1;}
-  if(surv&&hudTimer>0.2){ // logo após redesenhar
-    surv.innerHTML+='<br><span class="ic">☾</span><span class="'+(player.fatigue>68?'low':'')+
-      '">cansaço '+Math.round(player.fatigue)+'</span>';
-    const mods=document.getElementById('mods');
-    if(mods)mods.textContent+=' · carga '+carryWeight().toFixed(0)+'/'+carryCap()+'kg'+
-      (encumbrance()>1?' (pesado)':'')+' · Nv '+player.level;
-  }};
-
 /* ---- trilha sonora ambiente: corvos, grilos, cães, povo, fogo ---- */
 let cricketTimer=2,dogTimer=26,murmurTimer=4;
 function cricketChirp(){
@@ -7860,12 +7694,6 @@ gather=function(kind,label){
   if(y<0.7&&Math.random()<0.3)
     flashPrompt('Inverno: a terra guarda o que tem. Colheita magra.');
 };
-const _updateWeatherHud5=updateWeatherHud;
-updateWeatherHud=function(){_updateWeatherHud5();
-  const el=document.getElementById('weatherHud');
-  if(el&&el.textContent&&!el.textContent.includes('· '+season().name))
-    el.textContent+=' · '+season().name+' '+seasonDay()+'/6';};
-
 /* ---- escolha em diálogo (reusa a caixa do design system) ---- */
 function openChoice(name,text,choices){
   dlgOpen=true;
@@ -8420,35 +8248,13 @@ applySave=function(d){
    camera.position.set(player.pos.x-Math.sin(camYaw)*5.5,
      floorYAt(player.zone,player.pos.x,player.pos.z)+3.4,
      player.pos.z-Math.cos(camYaw)*5.5);
-   updateWeatherHud();
  },700);}
 
 /* ================= V6 — imersão: HUD, corpo, SPECIAL, skills, social ================= */
 const clampV=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrapAngle=a=>{while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;return a;};
-/* ---- HUD Carmesim: orbe, barras sem números, bússola, relógio solar ---- */
+/* ---- textos do título ---- */
 {
-  const hud=document.getElementById('hud');
-  hud.insertAdjacentHTML('beforeend',
-   '<div id="orbWrap" title="Vida"><div id="orb"><div id="orbBlood"></div></div>'+
-   '<div id="orbGlass"></div><div id="orbRing"></div></div>'+
-   '<div id="vitalBars">'+
-   [['stam','◆','Fôlego'],['cold','❄','Frio'],['hunger','◐','Fome'],
-    ['thirst','≋','Sede'],['fatigue','☾','Cansaço'],['torch','✦','Tocha']]
-   .map(([k,ic,n])=>'<div class="vbar '+k+'" id="vb-'+k+'" title="'+n+'">'+
-     '<span class="vic">'+ic+'</span><span class="track"><span class="fill"></span></span></div>').join('')+
-   '</div>');
-  const blood=document.getElementById('orbBlood');
-  for(let i=0;i<9;i++){const b=document.createElement('i');
-    const sz=3+((i*37)%7);b.style.cssText='left:'+(12+((i*53)%72))+'%;bottom:'+(4+((i*29)%30))+
-      '%;width:'+sz+'px;height:'+sz+'px;animation-duration:'+(2.6+((i*41)%30)/10)+'s;animation-delay:'+(i*0.37)+'s';
-    blood.appendChild(b);}
-  document.body.insertAdjacentHTML('beforeend',
-   '<div id="compass"><div class="rail"></div><div id="cMarks"></div><div id="cPois"></div>'+
-   '<div id="cObj">◆</div><div class="needle"></div>'+
-   '<div id="solar"><div class="arc"></div><div id="solarBody"></div><div id="solarWx"></div></div></div>');
-  const souls=document.getElementById('souls');
-  souls.insertAdjacentHTML('afterbegin','<div id="soulOrb"></div>');
   const credits=document.querySelector('#creditsPanel p:nth-of-type(2)');
   if(credits)credits.innerHTML='Direção, mundo e história: <b>Felipe</b>.<br>'+
     'Construção: Sascha Vykos, em código e névoa.<br>'+
@@ -8477,74 +8283,6 @@ function compassTarget(){
         if(player.zone!=='vila')return{x:d.x,z:d.z,label:d.name,exit:true};}
       return{x:d.x,z:d.z,label:d.name};}}
   return null;
-}
-let compassTimer=0;
-function updateCompass(dt){
-  compassTimer-=dt;if(compassTimer>0)return;compassTimer=0.05;
-  const el=document.getElementById('compass');if(!el)return;
-  const bearing=Math.atan2(Math.sin(camYaw),-Math.cos(camYaw)); // 0=N, horário
-  const arc=2.35; // rad visíveis na barra
-  const pos=rel=>50+(rel/arc)*50;
-  let marks='';
-  const cards=[[0,'N',1],[Math.PI/4,'NE',0],[Math.PI/2,'L',1],[3*Math.PI/4,'SE',0],
-    [Math.PI,'S',1],[-3*Math.PI/4,'SO',0],[-Math.PI/2,'O',1],[-Math.PI/4,'NO',0]];
-  for(const [a,n,maj] of cards){const rel=wrapAngle(a-bearing);
-    if(Math.abs(rel)<=arc/2)marks+='<span class="cmark'+(maj?' major':'')+
-      '" style="left:'+pos(rel)+'%">'+n+'</span>';}
-  for(let i=0;i<24;i++){const a=i*Math.PI/12,rel=wrapAngle(a-bearing);
-    if(Math.abs(rel)<=arc/2&&i%3)marks+='<span class="cmark tick" style="left:'+pos(rel)+'%"></span>';}
-  document.getElementById('cMarks').innerHTML=marks;
-  let pois='';
-  if(player.zone==='vila')for(const [id,ic,x,z] of COMPASS_POIS){
-    const d=Math.hypot(x-player.pos.x,z-player.pos.z);
-    if(d<7||d>95)continue;
-    if(!knownPlaces.has(id)&&!['vila','mercado','igreja'].includes(id))continue;
-    const rel=wrapAngle(Math.atan2(x-player.pos.x,-(z-player.pos.z))-bearing);
-    if(Math.abs(rel)<=arc/2)pois+='<span class="cpoi" style="left:'+pos(rel)+
-      '%;opacity:'+clampV(1.15-d/95,0.25,0.9)+'">'+ic+'</span>';}
-  document.getElementById('cPois').innerHTML=pois;
-  const obj=document.getElementById('cObj'),tg=compassTarget();
-  if(!tg){obj.style.display='none';}
-  else{obj.style.display='block';
-    const dx=tg.x-player.pos.x,dz=tg.z-player.pos.z;
-    const d=Math.hypot(dx,dz);
-    const rel=wrapAngle(Math.atan2(dx,-dz)-bearing);
-    const clamped=clampV(rel,-arc/2,arc/2);
-    obj.style.left=pos(clamped)+'%';
-    obj.className=Math.abs(rel)>arc/2?(rel<0?'edgeL':'edgeR'):'';
-    const s=clampV(1.35-d/160,0.72,1.3);
-    obj.style.transform='translateX(-50%) scale('+s+')';
-    obj.style.opacity=clampV(1.2-d/220,0.45,1);
-    obj.title=tg.label;}
-  // relógio solar: sol de dia, lua à noite, arco sem números
-  const h=dayCycle.hour,body=document.getElementById('solarBody');
-  const isDay=h>=5.6&&h<=18.9;
-  const f=isDay?(h-5.6)/13.3:(((h+24-18.9)%24)/10.7);
-  const ang=Math.PI*(1-clampV(f,0,1));
-  body.style.left=(50+Math.cos(ang)*46)+'%';
-  body.style.top=(19-Math.sin(ang)*17)+'px';
-  body.classList.toggle('moon',!isDay);
-  document.getElementById('solarWx').textContent=
-    (player.zone==='vila'?weatherLabel()+' · '+dayCycle.phase:'dentro · '+dayCycle.phase);
-}
-function updateVitalHud(){
-  const f=clampV(player.hp/player.maxHp,0,1);
-  document.getElementById('orbBlood').style.height=(f*100)+'%';
-  document.getElementById('orbWrap').classList.toggle('low',f<0.3&&started);
-  const set=(k,v,bad)=>{const el=document.getElementById('vb-'+k);if(!el)return;
-    el.querySelector('.fill').style.transform='scaleX('+clampV(v,0,1)+')';
-    el.classList.toggle('bad',!!bad);};
-  set('stam',player.st/player.maxSt,player.st<18);
-  set('cold',1-player.cold/100,player.cold>68);
-  set('hunger',player.hunger/100,player.hunger<26);
-  set('thirst',player.thirst/100,player.thirst<26);
-  set('fatigue',1-(player.fatigue||0)/100,(player.fatigue||0)>68);
-  const torchF=clampV(player.torch/240,0,1);
-  set('torch',torchF,player.torch>0&&player.torch<35);
-  document.getElementById('vb-torch').style.opacity=
-    (player.torchOn||player.weapon==='tochaArma'||player.torch<60)?1:0.45;
-  const so=document.getElementById('soulOrb');
-  if(so)so.style.filter='brightness('+(0.65+Math.min(1,player.souls/2500)*0.8)+')';
 }
 /* ---- aparência / criação (Dark Souls): sexo, altura, porte, rosto, cabelo ---- */
 player.appearance={name:'',sex:'masculino',height:'normal',build:'normal',face:'sereno',
@@ -10025,7 +9763,7 @@ resetNewGameState=function(){
 const _updateSystems6=updateSystems;
 updateSystems=function(dt){
   _updateSystems6(dt);
-  updateCompass(dt);updateVitalHud();updateArea(dt);updateCulling(dt);
+  updateArea(dt);updateCulling(dt);
   grassTime.value=t;
   motes.position.set(player.pos.x,player.zone==='vila'?groundH(player.pos.x,player.pos.z):0,player.pos.z);
   motes.material.opacity=player.zone!=='vila'?0.18:
@@ -10042,7 +9780,7 @@ updateSystems=function(dt){
   }
 };
 /* hooks de teste V6 */
-window.__barathrum6={compassTarget,currentArea,AREAS,updateCompass,updateVitalHud,
+window.__barathrum6={compassTarget,currentArea,AREAS,
   appearanceBonus,applyAppearance,applyAppearanceBonus,recalcEndurance,
   SKILL_TREES,hasSkill,socialCheck,socialAction,statusMods,statusTier,
   WEAPONS,spriteFor,realAudio,playReal,loadRealAudio,drawMap,
@@ -10103,7 +9841,6 @@ window.__barathrum6={compassTarget,currentArea,AREAS,updateCompass,updateVitalHu
      quests.herb=1;toggleMap(true);
      if(v6==='mapaGlobal'){mapMode='global';drawMap();}}
    if(v6==='criacao'){openCreator(false);}
-   updateCompass(1);updateVitalHud();updateWeatherHud();
  },750);}
 
 
@@ -10132,19 +9869,6 @@ window.__barathrum6={compassTarget,currentArea,AREAS,updateCompass,updateVitalHu
   #menuNav .menuBtn:hover,#menuNav .menuBtn:focus-visible,
   #title .menuBtn:hover{color:#ece5d4!important}
   #hintBar,.hintBar{opacity:.34!important}
-  /* HUD quase invisível */
-  #compass{opacity:.62;width:min(480px,64vw)!important}
-  #compass .rail{background:linear-gradient(90deg,transparent,rgba(190,180,160,.34),transparent)!important}
-  .cmark{color:rgba(216,210,196,.66)!important;font-size:12px!important}
-  .cmark.major{color:rgba(232,226,210,.92)!important}
-  #solarWx{color:rgba(169,159,138,.72)!important;letter-spacing:.3em!important}
-  #orbWrap{width:82px!important;height:82px!important;opacity:.92}
-  #vitalBars{opacity:.78}
-  .vbar .track{height:3px!important;background:rgba(20,18,16,.55)!important}
-  .vbar .vic{opacity:.55;font-size:10px!important}
-  #quest{opacity:.82}
-  #questTxt{font-size:14px!important;color:rgba(216,208,190,.86)!important}
-  #souls{opacity:.7}
   #prompt{letter-spacing:.22em!important}
   .dlgChoice{letter-spacing:.06em}
   `;
@@ -10152,7 +9876,7 @@ window.__barathrum6={compassTarget,currentArea,AREAS,updateCompass,updateVitalHu
   const grain=document.createElement('div');grain.id='grainFx';
   document.body.appendChild(grain);
 }
-document.head.insertAdjacentHTML('beforeend','<style>body:not(.playing) #compass,body:not(.playing) #areaTitle{display:none!important}</style>');
+document.head.insertAdjacentHTML('beforeend','<style>body:not(.playing) #areaTitle{display:none!important}</style>');
 /* luz escassa: exposição menor, céu cinza, névoa protagonista */
 const _updateSky61=updateSky;
 updateSky=function(dt){
@@ -10572,7 +10296,7 @@ camera.far=1900;camera.updateProjectionMatrix();
   if(v7){
     document.getElementById('title').classList.add('hidden');started=true;
     document.body.classList.add('playing');
-    for(const id of['areaTitle','prompt','quest','hintBar']){const el=document.getElementById(id);if(el)el.style.display='none';}
+    for(const id of['areaTitle','prompt']){const el=document.getElementById(id);if(el)el.style.display='none';}
     const views={
       vista:[0,16,Math.PI],catedral:[0,-22,Math.PI],planicie:[72,84,2.3],
       mirante:[40,16,-2.25],claustro:[-13,-41,-2.36],portal:[-2,66,0.25],
@@ -10864,66 +10588,13 @@ camera.far=1900;camera.updateProjectionMatrix();
   Object.assign(settings,{hudMode:settings.hudMode||'padrao',
     hudOpacity:settings.hudOpacity??1,uiScale:settings.uiScale??1,
     contrast:!!settings.contrast,reduceMotion:!!settings.reduceMotion});
-  const hudEls=['compass','quest','orbWrap','vitalBars','souls','hintBar']
-    .map(id=>document.getElementById(id)).filter(Boolean);
-  let calmTimer=0;let previewCam;
+  let previewCam;
   function applyHudSettings(){
     document.documentElement.style.setProperty('--ui-scale',settings.uiScale);
-    document.body.classList.toggle('hud-contrast',settings.contrast);
     const grain=document.getElementById('grainFx');
     if(grain)grain.style.display=settings.reduceMotion?'none':'';
-    for(const el of hudEls){
-      el.style.transition='opacity .9s ease';
-      el.style.transformOrigin='bottom left';
-    }
-    const orb=document.getElementById('orbWrap');
-    if(orb)orb.style.transform='scale('+settings.uiScale+')';
-    const vb=document.getElementById('vitalBars');
-    if(vb)vb.style.transform='scale('+settings.uiScale+')';
-  }
-  const uxStyle=document.createElement('style');
-  uxStyle.textContent=`
-    body.hud-contrast #compass,body.hud-contrast #quest,body.hud-contrast #vitalBars{
-      filter:contrast(1.35) brightness(1.25)}
-    body.hud-contrast .cmark{color:#f0e8d8!important}
-    #uxCfg{margin-top:14px;border-top:1px solid rgba(190,170,140,.25);padding-top:10px;
-      font-size:13px;letter-spacing:.08em;color:#cbbfa4}
-    #uxCfg label{display:flex;justify-content:space-between;gap:12px;margin:7px 0;align-items:center}
-    #uxCfg select,#uxCfg input[type=range]{accent-color:#8f1622;background:#1a1714;color:#e4dac4;
-      border:1px solid rgba(190,170,140,.4);padding:3px 6px;font:inherit}`;
-  document.head.appendChild(uxStyle);
-  const cfg=document.getElementById('cfgPanel');
-  if(cfg){
-    const div=document.createElement('div');div.id='uxCfg';
-    div.innerHTML='<div style="letter-spacing:.3em;font-size:11px;opacity:.75">INTERFACE</div>'+
-      '<label>Modo de HUD <select id="uxHudMode">'+
-      '<option value="imersivo">Imersivo</option><option value="padrao">Padrão</option>'+
-      '<option value="expandido">Expandido</option></select></label>'+
-      '<label>Opacidade da HUD <input type="range" id="uxHudOp" min="0.35" max="1" step="0.05"></label>'+
-      '<label>Escala da interface <input type="range" id="uxScale" min="0.8" max="1.35" step="0.05"></label>'+
-      '<label>Contraste alto <input type="checkbox" id="uxContrast"></label>'+
-      '<label>Reduzir movimento <input type="checkbox" id="uxMotion"></label>'+
-      '<div style="opacity:.65;font-size:12px">U alterna o modo · G troca o escudo · gamepad suportado</div>';
-    cfg.appendChild(div);
-    const mode=div.querySelector('#uxHudMode'),op=div.querySelector('#uxHudOp'),
-      sc=div.querySelector('#uxScale'),ct=div.querySelector('#uxContrast'),
-      mo=div.querySelector('#uxMotion');
-    mode.value=settings.hudMode;op.value=settings.hudOpacity;sc.value=settings.uiScale;
-    ct.checked=settings.contrast;mo.checked=settings.reduceMotion;
-    const save=()=>{settings.hudMode=mode.value;settings.hudOpacity=Number(op.value);
-      settings.uiScale=Number(sc.value);settings.contrast=ct.checked;
-      settings.reduceMotion=mo.checked;persistSettings();applyHudSettings();};
-    [mode,op,sc,ct,mo].forEach(el=>el.addEventListener('change',save));
   }
   applyHudSettings();
-  addEventListener('keydown',e=>{
-    if(e.code==='KeyU'&&started&&!e.repeat){
-      const order=['imersivo','padrao','expandido'];
-      settings.hudMode=order[(order.indexOf(settings.hudMode)+1)%3];
-      persistSettings();
-      flashPrompt('HUD: '+settings.hudMode+'.');
-      const sel=document.getElementById('uxHudMode');if(sel)sel.value=settings.hudMode;
-    }});
   /* comparação imediata no inventário: sem depender só de cor */
   const _itemInfo71=itemInfo;
   itemInfo=function(it){
@@ -11004,15 +10675,8 @@ camera.far=1900;camera.updateProjectionMatrix();
   updateSystems=function(dt){
     _updateSystems71(dt);
     pollGamepad();
-    /* HUD contextual: some na exploração tranquila, volta no combate */
     const threat=enemies.some(e=>!e.dead&&e.zone===player.zone&&
       e.pos.distanceTo(player.pos)<15)||player.atkT>0||player.hurtT>0;
-    calmTimer=threat?0:calmTimer+dt;
-    const base=settings.hudOpacity;
-    const fade=settings.hudMode==='expandido'?1:
-      settings.hudMode==='imersivo'?(threat?0.92:calmTimer>4?0.16:0.5):
-      (threat?1:calmTimer>7?0.45:0.85);
-    for(const el of hudEls)el.style.opacity=String(base*fade);
     /* estado sonoro adaptativo */
     const boss=enemies.some(e=>!e.dead&&e.bossId&&e.zone===player.zone&&
       e.pos.distanceTo(player.pos)<34);
@@ -11320,7 +10984,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
    camera.position.set(player.pos.x-Math.sin(camYaw)*5,
      floorYAt(player.zone,player.pos.x,player.pos.z)+3.4,
      player.pos.z-Math.cos(camYaw)*5);
-   updateSky(0);updateWeatherHud();
+   updateSky(0);
    if(mapOpen)drawMap();
  }}
 

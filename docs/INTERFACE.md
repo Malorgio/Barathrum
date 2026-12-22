@@ -45,7 +45,7 @@ Auditoria feita no jogo rodando, janela de 1280 × 765 pontos (2560 × 1530 pixe
 
 # Segunda auditoria: diante de Demon's Souls
 
-20/12/2026. Estudei as 113 miniaturas da galeria (Game UI Database, 455), lado a lado, por categoria, e fotografei 18 telas do jogo. Hoje: `previas/28-interface-hoje-completa.jpg`. Proposta: `previas/29-hud-contido.jpg`. No jogo: `previas/30-hud-no-jogo.jpg` e `previas/33-paineis-no-jogo.jpg`.
+20/12/2026. Estudei as 113 miniaturas da galeria (Game UI Database, 455), lado a lado, por categoria, e fotografei 18 telas do jogo. Hoje: `previas/arquivo/28-interface-hoje-completa.jpg`. Proposta: `previas/arquivo/29-hud-contido.jpg`. No jogo: `previas/arquivo/30-hud-no-jogo.jpg` e `previas/arquivo/33-paineis-no-jogo.jpg`.
 
 ## O que a referência faz
 

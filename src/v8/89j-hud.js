@@ -8,14 +8,14 @@
    Fora de luta, com vida e fôlego cheios, as barras se recolhem. */
 {
   const css=document.createElement('style');css.textContent=`
-  #soulsHud,#hud,#souls,#v8hud,#compass,#quest{display:none!important}
+  /* o objetivo e a conta das almas são lidos destes dois; na tela, quem mostra é #hx */
+  #souls,#quest{display:none!important}
   #hx{position:fixed;inset:0;z-index:7;pointer-events:none;color:#e9e1cf;font:400 15px/1.3 Alegreya,serif;text-shadow:0 1px 2px rgba(0,0,0,.9);opacity:0;transition:opacity .4s}
-  body.playing #hx{opacity:1}body.v8pag #hx,body.dlg #hx{opacity:0}
+  body.playing #hx{opacity:var(--v8op,1)}body.v8pag #hx,body.dlg #hx{opacity:0}
   #hx .rec{transition:opacity .8s}#hx .rec.fora{opacity:0}
+  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx .b{background:#000;box-shadow:0 0 0 2px #000}body.v8con #hx :is(.nome .it,.alm b,.obj2 p,.est){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
   /* vitais */
   #hx .vit{position:absolute;left:34px;top:30px}
-  #hx .med{position:absolute;left:0;top:-2px;width:64px;height:64px}
-  #hx .med svg{width:64px;height:64px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.9))}
   /* barras finas: cor chapada, 1 px de contorno escuro, nada de material */
   #hx .b{position:relative;height:5px;margin:0 0 5px;background:rgba(10,9,8,.55);box-shadow:0 0 0 1px rgba(0,0,0,.75)}
   #hx .b i,#hx .b u{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%}
@@ -31,19 +31,6 @@
   #hx .est svg{width:17px;height:17px;fill:none;stroke:#e2d6b8;stroke-width:1.6;filter:drop-shadow(0 1px 1.5px #000)}
   #hx .est em{font-style:normal;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .6s}
   #hx .est span.novo em{max-width:120px}
-  /* bússola */
-  #hx .bus{position:absolute;left:50%;top:22px;width:440px;margin-left:-220px;height:30px;
-    -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
-  #hx .bus .lin{position:absolute;left:0;right:0;top:15px;height:1px;background:rgba(226,212,178,.32)}
-  #hx .bus .r{position:absolute;top:0;left:0;height:30px;will-change:transform}
-  #hx .bus .r b{position:absolute;top:0;width:24px;margin-left:-12px;text-align:center;font:600 12px Cinzel,serif;letter-spacing:.06em;color:#e9e1cf}
-  #hx .bus .r b.c{font-size:14px;color:#f1e6c8}
-  #hx .bus .r i{position:absolute;top:12px;width:1px;height:7px;background:rgba(226,212,178,.5)}
-  #hx .bus .obj{position:absolute;top:9px;width:9px;height:9px;margin-left:-4.5px;transform:rotate(45deg);background:#d8b46a;box-shadow:0 0 6px rgba(216,180,106,.7)}
-  #hx .bus .obj.lado{opacity:.55}
-  #hx .busD{position:absolute;left:50%;top:52px;width:220px;margin-left:-110px;text-align:center;font-size:13px;color:#d8cdb2;letter-spacing:.02em}
-  #hx .bus,#hx .busD{display:none}
-  #hx .busD .tp{opacity:0;transition:opacity 1s;display:block}#hx .busD .tp.ve{opacity:.9}
   /* objetivo */
   #hx .obj2{position:absolute;right:34px;top:30px;max-width:300px;text-align:right;transition:opacity 1.2s}
   #hx .obj2 small{display:block;font:600 10.5px Cinzel,serif;letter-spacing:.22em;color:#c7ad78;margin-bottom:4px}
@@ -72,7 +59,6 @@
   /* almas */
   #hx .alm{position:absolute;right:36px;bottom:36px;text-align:right;padding:6px 0 6px 70px;background:linear-gradient(90deg,transparent,rgba(4,3,3,.45))}
   #hx .alm b{display:block;font:400 22px/1 Cinzel,serif;letter-spacing:.04em;color:#ece4d1;text-shadow:0 1px 3px #000}
-  #hx .alm b svg,#hx .alm .fio{display:none}
   #hx .alm small{display:block;font:400 12.5px Alegreya Sans,sans-serif;letter-spacing:.06em;color:#aea493;margin-top:4px}
   #hx .alm.ganha b{animation:hxGanha .9s}@keyframes hxGanha{0%{color:#fff3c8;text-shadow:0 0 14px #e8c878}100%{}}
   /* aviso, chefe, legendas: um lugar para cada */
@@ -106,7 +92,6 @@
   #bossName{font:400 2vh/1 Cinzel,serif!important;text-align:left!important;margin:0 0 .9vh!important}
   `;document.head.appendChild(css);
 
-  const NS='http://www.w3.org/2000/svg';
   /* pictogramas desenhados a traço: nada de emoji */
   const IC={
     molhado:'<path d="M12 3c3 4.5 6 8 6 11a6 6 0 0 1-12 0c0-3 3-6.5 6-11z"/>',
@@ -121,37 +106,14 @@
     vazio:'<path d="M7 7l10 10M17 7L7 17"/>'};
   const svg=k=>'<svg viewBox="0 0 24 24">'+(IC[k]||IC.vazio)+'</svg>';
 
-  /* medalhão: anel de ferro com a lâmina ao centro */
-  const FORJA='<filter id="hxF" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b"/><feSpecularLighting in="b" surfaceScale="2.6" specularConstant=".7" specularExponent="22" lighting-color="#f0e8d8" result="sp"><feDistantLight azimuth="235" elevation="40"/></feSpecularLighting><feComposite in="sp" in2="SourceAlpha" operator="in" result="li"/><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.6 -.85" result="w"/><feComposite in="w" in2="SourceAlpha" operator="in" result="wa"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="wa"/><feMergeNode in="li"/></feMerge></filter>';
-  const MED='<svg viewBox="0 0 64 64"><defs>'+FORJA+'<linearGradient id="hxA" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="#a9b3b8"/><stop offset=".3" stop-color="#5c6b74"/><stop offset=".65" stop-color="#2c353a"/><stop offset="1" stop-color="#14191c"/></linearGradient>'+
-    '<radialGradient id="hxV" cx=".5" cy=".38" r=".62"><stop offset="0" stop-color="#7a1d1f"/><stop offset=".55" stop-color="#3a0c0e"/><stop offset="1" stop-color="#120405"/></radialGradient><linearGradient id="hxR" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#d8c59c"/><stop offset=".5" stop-color="#8a7550"/><stop offset="1" stop-color="#3a3022"/></linearGradient></defs>'+
-    '<circle cx="32" cy="32" r="31" fill="#030202"/><g filter="url(#hxF)"><circle cx="32" cy="32" r="26.5" fill="none" stroke="url(#hxA)" stroke-width="8"/>'+
-    Array.from({length:16},(_,i)=>{const a=i/16*Math.PI*2,c=Math.cos(a),s2=Math.sin(a);return '<path d="M'+(32+c*23.2).toFixed(2)+' '+(32+s2*23.2).toFixed(2)+'L'+(32+c*29.8).toFixed(2)+' '+(32+s2*29.8).toFixed(2)+'" stroke="#11161a" stroke-width="'+(i%4?1:2.2)+'"/>';}).join('')+'</g>'+
-    '<circle cx="32" cy="32" r="22" fill="url(#hxV)" stroke="#030202" stroke-width="1.5"/><ellipse cx="27" cy="22" rx="11" ry="5" fill="rgba(255,225,215,.14)"/>'+
-    '<g filter="url(#hxF)"><path d="M32 13.5c1.6 0 2.6 1 2.6 2.4v1.2c5.2 1.3 7.4 5.8 7.4 11.4v6.2l3.4 4.6H18.6l3.4-4.6v-6.2c0-5.6 2.2-10.1 7.4-11.4v-1.2c0-1.4 1-2.4 2.6-2.4z" fill="url(#hxR)" stroke="#120d08" stroke-width=".9"/><circle cx="32" cy="43.6" r="3.2" fill="url(#hxR)" stroke="#120d08" stroke-width=".9"/></g>'+
-    '<path d="M6 25a27 27 0 0 1 30-19.6" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="1"/></svg>';
-  /* moldura da cruz: aço forjado com volume, gasto pelo ruído, cravos de bronze nas pontas, poços de obsidiana */
-  const dia=(x,y,r)=>'M'+x+' '+(y-r)+'L'+(x+r)+' '+y+'L'+x+' '+(y+r)+'L'+(x-r)+' '+y+'Z';
-  const crav=(x,y)=>'<g transform="translate('+x+' '+y+')"><path d="M0 -5 5 0 0 5 -5 0Z" fill="url(#hxB)" stroke="#060504"/><path d="M0 -5 -5 0 0 0Z" fill="rgba(255,240,215,.45)"/></g>';
-  const MOLD='<svg class="moldura" viewBox="0 0 184 184"><defs><linearGradient id="hxS" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#e3e8ea"/><stop offset=".22" stop-color="#a7b2b7"/><stop offset=".55" stop-color="#5c6b74"/><stop offset="1" stop-color="#262d31"/></linearGradient>'+
-    '<linearGradient id="hxB" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#d8c59c"/><stop offset=".45" stop-color="#8a7550"/><stop offset="1" stop-color="#2a231b"/></linearGradient><radialGradient id="hxW" cx=".42" cy=".36" r=".72"><stop stop-color="#241c19"/><stop offset=".7" stop-color="#0e0b0a"/><stop offset="1" stop-color="#040303"/></radialGradient>'+
-    '<filter id="hxG" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.2 -1"/><feComposite in2="SourceAlpha" operator="in" result="p"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="p"/></feMerge></filter></defs>'+
-    '<path d="'+dia(92,92,89)+'" fill="#060504"/><path filter="url(#hxG)" d="'+dia(92,92,87)+'" fill="url(#hxS)"/>'+
-    '<path d="M5 92 92 5 179 92" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.2"/><path d="M5 92 92 179 179 92" fill="none" stroke="#0b0d0e" stroke-width="1.2"/>'+
-    [[92,51],[51,92],[133,92],[92,133]].map(([x,y])=>'<path d="'+dia(x,y,37.5)+'" fill="#060504"/><path d="'+dia(x,y,36)+'" fill="url(#hxW)"/><path d="M'+(x-36)+' '+y+'L'+x+' '+(y-36)+'L'+(x+36)+' '+y+'" fill="none" stroke="#000" stroke-opacity=".8" stroke-width="2.2"/><path d="M'+(x-35)+' '+(y+1)+'L'+x+' '+(y+36)+'L'+(x+35)+' '+(y+1)+'" fill="none" stroke="rgba(234,226,210,.13)" stroke-width="1"/>').join('')+
-    '<path class="duA" d="M179.5 92 92 179.5" fill="none" stroke="#060504" stroke-width="5"/><path class="duF" d="M179 92 92 179" fill="none" stroke="#b0402f" stroke-width="3" pathLength="1" stroke-dasharray="1 1"/>'+
-    '<path d="M4.5 92 92 179.5" fill="none" stroke="#060504" stroke-width="5"/><path d="M5 92 92 179" fill="none" stroke="#7a1d1f" stroke-width="3"/>'+
-    crav(92,6)+crav(178,92)+crav(92,178)+crav(6,92)+
-    '<g transform="translate(92 92)"><path d="M0 -7 7 0 0 7 -7 0Z" fill="url(#hxB)" stroke="#060504"/><path d="M0 -4.2 4.2 0 0 4.2 -4.2 0Z" fill="#973029"/><path d="M0 -4.2 -4.2 0 0 0Z" fill="#d09a90"/></g></svg>';
   const hx=document.createElement('div');hx.id='hx';
   hx.innerHTML='<div class="vit rec"><div class="b hp"><u></u><i></i></div><div class="b st"><u></u><i></i></div><div class="b arm"><i></i></div><div class="b to off"><i></i></div><div class="est"></div></div>'+
-    '<div class="bus"><div class="lin"></div><div class="r"></div><div class="obj"></div></div><div class="busD"><span class="dist"></span><span class="tp"></span></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="prox"><div class="in"></div></div>'+
     '<div class="nome"><div class="it"></div><div class="ar"></div></div>'+
-    '<div class="alm"><b><svg viewBox=\"0 0 40 40\"><defs><radialGradient id=\"hxL\" cx=\".45\" cy=\".4\" r=\".6\"><stop offset=\"0\" stop-color=\"#f6f1e6\"/><stop offset=\".5\" stop-color=\"#b9c2c7\"/><stop offset=\"1\" stop-color=\"#4b555b\"/></radialGradient></defs><circle cx=\"20\" cy=\"20\" r=\"18.5\" fill=\"#070606\" stroke=\"url(#hxA)\" stroke-width=\"3\" filter=\"url(#hxF)\"/><g filter=\"url(#hxF)\"><path d=\"M26.5 12.5c-3.2-3.4-9.8-3.2-12.6 1.2-2.7 4.4-.3 10 4.6 10.4 4 .3 6.2-3.6 4-6.2-1.7-2-5.1-1-4.6 1.3\" fill=\"none\" stroke=\"url(#hxL)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M10.5 25.5c3.4 4.8 11 6.2 16 2.2\" fill=\"none\" stroke=\"url(#hxL)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></g></svg><span>0</span></b><span class="fio"></span><small></small></div>';
+    '<div class="alm"><b><span>0</span></b><span class="fio"></span><small></small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),rosa:$('.bus .r'),obj:$('.bus .obj'),dist:$('.busD .dist'),tp:$('.busD .tp'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b span'),als:$('.alm small')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b span'),als:$('.alm small')};
   const SL={c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')};
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
   const hp=barra(B.hp),st=barra(B.st),to=barra(B.to),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
@@ -159,15 +121,13 @@
   const enche=(o,f,dt)=>{f=Math.max(0,Math.min(1,f));if(f<o.f-.002)o.t=.6;o.f=f;o.v.style.transform='scaleX('+f.toFixed(4)+')';
     if(!o.r)return;if(o.rv<f)o.rv=f;else if((o.t-=dt)<=0)o.rv=Math.max(f,o.rv-dt*.45);o.r.style.transform='scaleX('+o.rv.toFixed(4)+')';};
 
-  /* bússola: rosa com marcas a cada 15°, letras nos pontos cardeais e colaterais */
-  const PX=2.2;/* pixels por grau */const NOMES={0:'N',45:'NE',90:'L',135:'SE',180:'S',225:'SO',270:'O',315:'NO'};
-  {let h='';for(let k=-1;k<=1;k++)for(let a=0;a<360;a+=15){const x=(a+k*360)*PX;h+=NOMES[a]!=null?'<b class="'+(a%90?'':'c')+'" style="left:'+x+'px">'+NOMES[a]+'</b>':'<i style="left:'+x+'px"></i>';}B.rosa.innerHTML=h;}
   const tec=id=>V8.tecla?(V8.tecla(id)||'').replace(/^Seta /,'').replace(/^Clique do meio$/,'M3'):'';
   const slot=(el,k)=>{if(el.k===k.key)return;el.k=k.key;
     el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>'+(k.du!=null?'<div class="du'+(k.du<.25?' fim':k.du<.5?' meio':'')+'"><i style="transform:scaleX('+k.du+')"></i></div>':'');
     el.classList.toggle('vz',!!k.vz);el.classList.toggle('aceso',!!k.aceso);};
   const ESC={pequeno:'Escudo pequeno',broquel:'Broquel',grande:'Escudo grande',torre:'Pavês'};
-  let almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0,tpAnt='',tpT=0,yaw0=0;
+  let almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
+  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.prox,.nome,.alm')];for(const e of MAOS)e.classList.add('rec');
   const estados=new Map();
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
@@ -184,16 +144,9 @@
       B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2000?'novo':'')+'">'+svg(k)+'<em>'+({sede:'com sede'}[k]||k)+'</em></span>').join('');}
     /* fora de luta e inteiro, as barras se recolhem */
     const luta=(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead)||p.atkT>0||p.blocking||(V8.perigo&&V8.perigo>0);
-    if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;B.vit.classList.toggle('fora',calmoT>5);
-    /* bússola */
-    const yaw=typeof camYaw==='number'?camYaw:p.yaw;let gr=((-(yaw)*180/Math.PI)%360+360+180)%360;/* 0 = norte (−z) */
-    B.rosa.style.transform='translateX('+(220-(gr+360)*PX).toFixed(1)+'px)';
-    let alvo=null;try{alvo=typeof compassTarget==='function'?compassTarget():null;}catch(e){}
-    if(alvo&&p.zone==='vila'||alvo&&alvo.exit){const dx=alvo.x-p.pos.x,dz=alvo.z-p.pos.z,ga=((Math.atan2(dx,-dz)*180/Math.PI)+360)%360;let rel=((ga-gr+540)%360)-180;
-      const lado=Math.abs(rel)>95;B.obj.classList.toggle('lado',lado);B.obj.style.display='';B.obj.style.left=(220+Math.max(-95,Math.min(95,rel))*PX).toFixed(1)+'px';const d=Math.hypot(dx,dz);B.dist.textContent=alvo.exit?'saída':d<8?'aqui':Math.round(d)+' m';}
-    else{B.obj.style.display='none';B.dist.textContent='';}
-    /* o tempo só aparece quando muda */
-    const wx=document.getElementById('solarWx'),tpx=(wx&&wx.textContent)||'';if(tpx!==tpAnt){tpAnt=tpx;tpT=6;B.tp.textContent=tpx;}tpT-=dt;B.tp.classList.toggle('ve',tpT>0);
+    if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
+    /* imersivo: as mãos também se recolhem; voltam na luta, no perigo e quando o que se leva muda */
+    const mao=p.weapon+(V8.cintoI|0)+(p.shieldType||'')+(p.torchOn?1:0);if(mao!==maoAnt){maoAnt=mao;maoT=4;}else maoT-=dt;const fm=md==='imersivo'&&maoT<=0&&calmoT>2;if(fm!==maoF){maoF=fm;for(const e of MAOS)e.classList.toggle('fora',fm);}
     /* objetivo: acende quando muda, esmaece depois */
     const qt=document.getElementById('questTxt'),ot=(qt&&qt.textContent||'').trim();if(ot!==objAnt){objAnt=ot;objT=5;B.obp.textContent=ot;}/* o objetivo é o último da fila: espera a tela calar */const vez=!V8.fila||V8.fila.livre;if(vez)objT-=dt;B.ob.classList.toggle('vazio',!ot);B.ob.classList.toggle('calmo',objT<=0||!vez);
     /* losango: ↑ arma · ← escudo · → munição · ↓ cinto (a tocha é uma coisa do cinto) */

@@ -25,13 +25,13 @@ Severidade: crítica quebra a identidade ou vaza sobre o jogo; alta é elemento 
 | Ponto | Severidade | O que é |
 |---|---|---|
 | Ícone antigo no app instalado | alta | `/Applications/Barathrum.app` traz `app/icon.png` com o sino chapado e o letreiro antigo. O ícone que o Mac mostra (`electron.icns`) é o aprovado. O `icon.png` já não existe no repositório: some na próxima vez que o app for montado do zero. |
-| Quatro HUDs antigos no código | média | `78-hud.js`, `82-tela.js`, `89i` e o HUD da base continuam sendo criados e atualizados, escondidos por estilo. Custam trabalho por quadro e podem voltar a aparecer. |
+| Quatro HUDs antigos no código | resolvido em 22/12 | `78-hud.js`, `82-tela.js`, `89i` e o HUD da base continuam sendo criados e atualizados, escondidos por estilo. Custam trabalho por quadro e podem voltar a aparecer. |
 | Sem fila de mensagens | crítica | Lugar, aviso, dica, fala e objetivo têm cada um o seu relógio e nenhum espera o outro. |
 | Conta de dados na tela durante a luta | crítica | Cada golpe escreve a regra no centro: "Guardião da Cripta errou — 1+6=7 vs CA 12 — errou feio". Foto 16b. Cobre a luta e quebra a imersão; proposta: sai da tela e fica só no console de teste. |
 | Som de interface sintético | média | O som de página do mapa pede uma gravação ("pagina") que não existe na pasta de sons: hoje fica mudo. Outros toques ainda são gerados por código. |
 | Voz de leitura do sistema | média | A narração antiga usa a voz do computador (`narrSpeak`). Decidir se sai junto com os sons sintéticos. |
 | Interfaces diferentes em outras branches | média | `v8/corpo-luz-territorio` tem outra versão de Comandos, da tela e da base; `botanica/efeitos` e `botanica/veneno` têm outra mochila. Juntar sem olhar traz tela velha de volta. |
-| Estudos e prévias superados | baixa | `docs/estudos/` (hud, hud-contido, mapa, menu, mochila) e as prévias 04 a 09, 11, 18, 28 a 30, 33 e 73 a 77. Proposta: mover para `previas/arquivo/` com uma lista, sem apagar. |
+| Estudos e prévias superados | resolvido em 22/12 (`previas/arquivo/LEIA.md`) | `docs/estudos/` (hud, hud-contido, mapa, menu, mochila) e as prévias 04 a 09, 11, 18, 28 a 30, 33 e 73 a 77. Proposta: mover para `previas/arquivo/` com uma lista, sem apagar. |
 | Documentos com regras vencidas | baixa | `docs/INTERFACE.md` e `docs/AUDITORIA-INTERFACE.md` ainda descrevem versões passadas do HUD. |
 
 ## Fichas

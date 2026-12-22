@@ -45,7 +45,7 @@
   /* o cinto: até seis coisas à mão */
   const CT=V8.cinto=[{id:'curativo',n:()=>player.bandage+player.herb,nome:()=>player.bandage>0?'Curativo':'Erva',usa:()=>tryHeal()},{id:'comida',n:()=>player.food,nome:'Pão',usa:()=>V8.faz('comendo',1.7,()=>consume('food'))},{id:'agua',n:()=>player.water,nome:'Cantil',usa:()=>V8.faz('bebendo',1.3,()=>consume('water'))},{id:'assado',n:()=>player.kit.carneAssada+player.kit.sopa+player.kit.racao,nome:'Refeição',usa:()=>V8.faz('comendo',2.1,()=>eatKit())},{id:'remedio',n:()=>player.kit.remedio,nome:'Remédio',usa:()=>V8.faz('tomando remédio',1.8,()=>useRemedio())}];V8.cintoI=0;
   V8.usaTocha=()=>R.tocha();
-  const roda=d=>{for(let k=1;k<=CT.length;k++){const i=(V8.cintoI+d*k+CT.length*9)%CT.length;if(CT[i].n()>0||k===CT.length){V8.cintoI=i;break;}}V8.cintoT=3;if(V8.pintaCinto)V8.pintaCinto();};
+  const roda=d=>{for(let k=1;k<=CT.length;k++){const i=(V8.cintoI+d*k+CT.length*9)%CT.length;if(CT[i].n()>0||k===CT.length){V8.cintoI=i;break;}}V8.cintoT=3;};
   const R={pular:pula,rolar:()=>rola(null),agachar:()=>{if(cfg.segura.agachar)V8.agachado=true;else V8.agachado=!V8.agachado;},
    atacar:()=>{if(V8.fazendo&&V8.fazendo())return;atkDown=performance.now();pressT=atkDown;player.charging=true;},
    bloquear:()=>{if(WEAPONS[player.weapon].type==='ranged'){V8.aponta=cfg.segura.mirar?true:!V8.aponta;return;}if(!cfg.segura.bloquear&&player.blocking){player.blocking=false;return;}player.blocking=true;pT0=performance.now();if(player.st>=14&&parryT<=0&&player.atkT<=0&&player.rollT<=0)parryT=.20;},
@@ -60,6 +60,8 @@
   const limpa=()=>{for(const k of['KeyW','KeyA','KeyS','KeyD','ShiftLeft'])keys[k]=false;player.blocking=false;player.charging=false;V8.aponta=false;};addEventListener('blur',limpa);
 
   /* ================= TECLADO E MOUSE ================= */
+  /* 1 a 6 usam direto o espaço do cinto; tecla que tiver outro comando fica com ele */
+  const cintoN=i=>{const c=CT[i];if(!c)return;V8.cintoI=i;V8.cintoT=3;if(c.n()>0){if(!(V8.fazendo&&V8.fazendo()))c.usa();}else flashPrompt('Nada nesse espaço do cinto.');};
   let capt=null;const digita=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||'')&&e.target.type!=='range'&&e.target.type!=='checkbox';
   const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
     if(!started||player.dead)return;if(narration.active)return;
@@ -68,7 +70,7 @@
       const s={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.code];if(s&&!(document.activeElement&&document.activeElement.type==='range'&&s[1]===0)){e.preventDefault();e.stopImmediatePropagation();if(V8.movendo&&V8.movendo())V8.moveItem(s);else navega(T,s);return;}if(e.code==='Enter'&&V8.movendo&&V8.movendo()){e.preventDefault();e.stopImmediatePropagation();V8.moveItem(null);return;}
       if(/^Digit[1-9]$/.test(e.code)&&T.id==='dlgTree'){const b=T.querySelectorAll('button')[+e.code.slice(5)-1];if(b){e.stopImmediatePropagation();b.click();}return;}
       if(id&&FECHA[id]&&!['dlgTree','v8pausa'].includes(T.id)){e.preventDefault();e.stopImmediatePropagation();fecha(T);R[id]();return;}if(!['Enter','Space','Tab','Backspace','Delete'].includes(e.code))e.stopImmediatePropagation();return;}
-    if(e.metaKey&&e.code!=='MetaLeft')return;e.stopImmediatePropagation();if(/^F\d/.test(e.code)){const x=new KeyboardEvent('keydown',{code:e.code});x.__v8=x.__v72=true;dispatchEvent(x);return;}e.preventDefault();if(!travado()&&!e.repeat&&jogando()&&performance.now()-semTrava>1500)prende();if(id)desce(id,e.repeat);};
+    if(e.metaKey&&e.code!=='MetaLeft')return;e.stopImmediatePropagation();if(/^F\d/.test(e.code)){const x=new KeyboardEvent('keydown',{code:e.code});x.__v8=x.__v72=true;dispatchEvent(x);return;}e.preventDefault();if(!travado()&&!e.repeat&&jogando()&&performance.now()-semTrava>1500)prende();if(id)desce(id,e.repeat);else if(/^Digit[1-6]$/.test(e.code)&&!e.repeat&&jogando())cintoN(+e.code.slice(5)-1);};
   window.addEventListener('keydown',e=>tecla(e,true),true);window.addEventListener('keyup',e=>tecla(e,false),true);
   let fx=null,fy=0,flick=0,flickT=0,mx=0,my=0;
   const olha=(dx,dy)=>{if(lockTarget){flick+=dx;flickT=.22;if(Math.abs(flick)>110){trocaAlvo(Math.sign(flick));flick=0;}camPitch=clamp(camPitch+dy*.0012*cfg.sensY,-.35,1.1);return;}mx+=dx;my+=dy;onboarding.camMoved+=Math.abs(dx)*.004;};

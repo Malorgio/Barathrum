@@ -3,9 +3,6 @@
    Na morte, uma linha só, e quem decide a hora de acordar é quem joga. */
 {
   const css=document.createElement('style');css.textContent=`
-   body.playing #v8cinto{transition:opacity .9s;gap:20px}body.v8paz #v8cinto{opacity:calc(var(--v8op,1)*.5)}body.v8paz #v8cinto::before{opacity:0}body #v8cinto .q{width:60px;height:60px;margin-bottom:2px}
-   #v8cinto .nm{min-height:20px;display:block;position:relative}#v8cinto .nm em{font-style:normal;position:absolute;right:0;bottom:84px;white-space:nowrap;opacity:0;transition:opacity .5s}#v8cinto div:first-child .nm em{bottom:108px}#v8cinto.diz .nm em{opacity:1}#v8cinto .nm b{font:500 17px Alegreya Sans,sans-serif;color:var(--osso)}
-   body.v8paz #v8cinto.diz{opacity:var(--v8op,1)}
    /* ---- chefe e alvo ---- */
    body #bossBar{bottom:max(11.5%,92px)!important;width:min(590px,62vw);text-align:left}body #bossBar span{font:400 23px/1.2 Cinzel,serif!important;letter-spacing:.04em!important;text-indent:0!important;text-transform:none!important;color:var(--osso)!important;text-shadow:0 1px 3px #000,0 0 12px #000!important}
    body #bossBar .bar,body #targetHud .tbar{position:relative;overflow:visible;height:7px;margin-top:9px;background:rgba(8,6,5,.80);border:0;border-top:1px solid rgba(143,122,85,.55);border-bottom:1px solid rgba(0,0,0,.6);box-shadow:none;border-radius:0}

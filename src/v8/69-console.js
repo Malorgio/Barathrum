@@ -51,7 +51,7 @@
     additem:{d:'dá um item; sem nome, lista os ids',u:'additem <id ou nome> [quantidade]',f:a=>{if(!a.length){lista();return;}let n=1;if(a.length>1&&/^\d+$/.test(a[a.length-1]))n=+a.pop();const q=a.join(' '),r=achaItem(q);if(!r){diz('Não conheço "'+q+'". additem sozinho lista os ids.','e');return;}
       const[t,id]=r;if(t==='arma'){gainWeapon(id);diz('Arma: '+(WEAPONS[id].name||id));}else if(t==='armadura'){gainArmor(id);diz('Armadura: '+(ARMORS[id].name||id));}
       else if(t==='conta'){player[id]=(player[id]||0)+n*(id==='torch'?60:1);diz('+'+n+' '+id);}else if(t==='bem'){player.goods[id]=(player.goods[id]||0)+n;diz('+'+n+' '+GOODS[id].name);}else{player.kit[id]=(player.kit[id]||0)+n;diz('+'+n+' '+id);}
-      V8.pintaCinto&&V8.pintaCinto();}},
+      }},
     teleport:{d:'leva a um lugar ou a x z',u:'teleport <lugar> | teleport <x> <z>',f:a=>{if(!a.length){diz('Uso: teleport <lugar> ou teleport <x> <z>. "lugares" lista os nomes.','e');return;}
       let x,z,n;if(a.length>=2&&a.every(v=>isFinite(+v))){x=+a[0];z=+a[1];n=x+' '+z;}else{const q=sem(a.join(' ')),L=lugares(),p=L.find(l=>l.id===q)||L.find(l=>l.id.includes(q)||sem(l.n).includes(q));if(!p){diz('Nenhum lugar com "'+a.join(' ')+'".','e');return;}x=p.x;z=p.z;n=p.n;}
       {const s=V8.ilha.costa(x,z);if(s<-990){const v=V8.ilha.paraTerra(x,z),k=-990-s;x+=v[0]*k;z+=v[1]*k;}}/* a ilha inteira e o mar até 1 km */fecha();teleport('vila',x,z,camYaw,true);diz('→ '+n);}},
