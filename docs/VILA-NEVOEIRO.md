@@ -7,6 +7,22 @@ Nome oficial, por ordem do Felipe em 22/12/2026: **Aldermere, A Vila do Nevoeiro
 ![Planta](../previas/vila-nevoeiro/planta.jpg)
 ![Cortes](../previas/vila-nevoeiro/cortes.jpg)
 
+## Situação em 22/12/2026
+
+Tudo aqui é prévia, em `previas/vila-nevoeiro/`. **Nada está no jogo.**
+
+| fase | estado |
+|---|---|
+| 1. Concept e planta | pronta e aprovada pelo Felipe |
+| 2. Trecho da Rua do Sal com materiais em foto | pronta na prévia; **espera a aprovação do Felipe** |
+| 3. Praça e catedral | não começou; depende da aprovação da fase 2 |
+| 4. Interior, gente, sino e noite | não começou |
+| 5. Auditoria | não começou |
+
+**Falta na fase 2:** medir o FPS com a placa de vídeo livre (não confirmado); baixar de 776 mil para 700 mil triângulos olhando para a igreja; corrigir a emenda de um muro perto do portal e a foto esticada no topo da lenha.
+
+**Falta antes de entrar no jogo:** mover ou refazer os 6 moradores e as 68 interações que caem dentro de volumes novos, e a aprovação do Felipe para implementar.
+
 ## Hoje e proposta
 
 Números de hoje lidos do jogo em execução (main `9efb07b`); os da proposta, de `planta.js`.
