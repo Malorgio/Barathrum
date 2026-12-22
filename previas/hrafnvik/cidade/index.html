@@ -4,7 +4,7 @@
 import*as K from'../concept/kit.js';import*as C from'../concept/cidade.js';import*as P from'../concept/planta.js';import*as M from'./medidas.js';import*as Q from'./colisao.js';import*as B from'./pecas.js';import*as LD from'./lod.js';import*as Z from'./luz.js';import*as CH from'./chao.js';import*as AR from'./arvores.js';
 const{T,V,poe,tr,mix,ss,clamp}=K,q=new URLSearchParams(location.search),FIXO=q.has('w'),W0=+(q.get('w')||0),H0=+(q.get('h')||0),D='../concept/dados/',t0=performance.now(),el=i=>document.getElementById(i);Object.assign(window,{CH,AR,K,C,P,M,Q,T,LD,Z});
 const f32=async n=>new Float32Array(await(await fetch(D+n)).arrayBuffer());
-const[pe,lo,chao]=await Promise.all([f32('perto.bin'),f32('longe.bin'),f32('chao.bin'),K.fotos(),K.acervo(D+'modelos.bin'),C.gente(D)]);P.usa(pe,lo);M.prepara();Z.prepara();
+const[pe,lo,chao]=await Promise.all([f32('perto.bin'),f32('longe.bin'),f32('chao.bin'),K.fotos(),K.acervo(D+'modelos.bin'),C.gente(D)]);P.usa(pe,lo);Q.usaChao(chao);M.prepara();Z.prepara();
 for(const p of K.AC.navio.pt){p.m.color.setRGB(...({ldhull:[.50,.42,.36],quillandcarvings:[.42,.34,.28],ropes:[.5,.45,.4]}[p.mat]||(/shield/.test(p.mat)?[.40,.36,.33]:[.48,.42,.36])));p.m.roughness=.8;Z.vesteModelo(p.m);}
 {const m=new K.M4();K.gira('corvo',m.makeScale(1/37,1/37,1/37));K.gira('corvo',new K.M4().makeTranslation(0,-K.AC.corvo.B.min.y,0));K.gira('abeto',new K.M4());K.gira('pinheiro',new K.M4());for(const p of K.AC.corvo.pt){p.m.color.setRGB(.35,.36,.4);Z.vesteModelo(p.m);}}
 CH.chao(chao);CH.junta();const T1=performance.now();B.monta();const T2=performance.now();LD.fecha();console.log('tempos chão',(T1-t0|0),'peças',(T2-T1|0),'blocos',(performance.now()-T2|0));

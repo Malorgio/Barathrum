@@ -7,6 +7,9 @@ const HP=Math.PI/2;
 const G={x0:-130,z0:-132,p:.5,W:761,H:460},GA=new Float32Array(G.W*G.H).fill(NaN),BA=new Float32Array(1530).fill(NaN);
 export const beira=X=>{const u=clamp((X-G.x0)*4,0,BA.length-1.01),i=u|0,g=k=>BA[k]===BA[k]?BA[k]:BA[k]=M.beira(G.x0+k/4);return mix(g(i),g(i+1),u-i);};
 export const alt=(X,Z)=>{const u=(X-G.x0)/G.p,v=(Z-G.z0)/G.p;if(u<0||v<0||u>=G.W-1||v>=G.H-1)return M.alt(X,Z);const i=u|0,j=v|0,g=(a,b)=>{const k=b*G.W+a;return GA[k]===GA[k]?GA[k]:GA[k]=M.alt(G.x0+a*G.p,G.z0+b*G.p);};return mix(mix(g(i,j),g(i+1,j),u-i),mix(g(i,j+1),g(i+1,j+1),u-i),v-j);};
+/* o chão em que se pisa é o que se vê: os triângulos de chao.bin (terreno e rochedo da stave), o mais alto em cada ponto da grade */
+export function usaChao(D){let o=0;[[441,241,1],[281,221],[81,81],[281,130],[226,56],[170,26,1]].forEach(([W,H,sim])=>{const b=o*5;o+=W*H;if(!sim)return;const v=k=>[(D[b+k*5]-G.x0)/G.p,D[b+k*5+1],(D[b+k*5+2]-G.z0)/G.p],tri=(p,q,r)=>{const x0=Math.max(0,Math.ceil(Math.min(p[0],q[0],r[0]))),x1=Math.min(G.W-1,Math.floor(Math.max(p[0],q[0],r[0]))),z0=Math.max(0,Math.ceil(Math.min(p[2],q[2],r[2]))),z1=Math.min(G.H-1,Math.floor(Math.max(p[2],q[2],r[2])));if(x0>x1||z0>z1)return;const d=(q[2]-r[2])*(p[0]-r[0])+(r[0]-q[0])*(p[2]-r[2]);if(Math.abs(d)<1e-9)return;for(let j=z0;j<=z1;j++)for(let i=x0;i<=x1;i++){const a=((q[2]-r[2])*(i-r[0])+(r[0]-q[0])*(j-r[2]))/d,e=((r[2]-p[2])*(i-r[0])+(p[0]-r[0])*(j-r[2]))/d,f=1-a-e;if(a<-1e-6||e<-1e-6||f<-1e-6)continue;const y=a*p[1]+e*q[1]+f*r[1],k=j*G.W+i;if(!(GA[k]>=y))GA[k]=y;}};
+ for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const a=j*W+i,A=v(a),B=v(a+1),C=v(a+W),E=v(a+W+1);tri(A,C,B);tri(B,C,E);}});}
 const recuo=(X,Z)=>{const q=beira(X)-Z;return q-M.onda(X)*ss(16,30,q);};
 export const NADO=-1.62,SOBE=.5,DESCE=1.1,DAGUA=.95;
 /* obstáculos em células de 4 m */
@@ -28,12 +31,16 @@ export function monta(){M.prepara();SOL.length=COISAS.length=ARV.length=POVO.len
   a.abre.forEach((g,i)=>{const s=i?1:-1;if(g<.5)m(s*.75,z1+.12,.75,.07);else{const[x,z]=[s*1.5+s*Math.cos(Math.PI-g)*.75,z1+.12+Math.sin(g)*.75];const[X,Z]=M.de(a,x,z);caixa(X,Z,.75,.07,a.a+s*g);}});}
  for(const c of CASAS){caixa(c.X,c.Z,c.L/2+.4,c.W/2+.38,c.a);const l=(x,z,mx,mz)=>{const[X,Z]=M.de(c,x,z);caixa(X,Z,mx,mz,c.a);},zp=c.wz(c.porta)+1.55;for(const s of[-1,1]){const[X,Z]=M.de(c,c.porta+s*(c.lp/2+.55),zp);circ(X,Z,.13);}
   l(c.porta+4.1,c.wz(c.porta+3.4)+.6,.95,.42);{const[X,Z]=M.de(c,c.porta-1.7,c.wz(c.porta)+.6);circ(X,Z,.42);}
+  /* folha de porta entreaberta e pé das escoras */
+  {const[X,Z]=M.de(c,c.porta-c.lp/2+Math.cos(1)*c.lp/2,c.wz(c.porta)+.12+Math.sin(1)*c.lp/2);caixa(X,Z,c.lp/2,.05,c.a-1);}
+  const ne=Math.round(c.L/2.5);for(const s of[-1,1])for(let i=0;i<=ne;i++){const x=mix(-c.L/2+.3,c.L/2-.3,i/ne);if(s>0&&Math.abs(x-c.porta)<2.2)continue;const[X,Z]=M.de(c,x,s*(c.wz(x)+1.0));circ(X,Z,.24);}
   if(c.jarl)for(const x of[-c.L/2+2.2,-c.L/2+9.8]){let[X,Z]=M.de(c,x,c.W/2+2.4);circ(X,Z,.5);[X,Z]=M.de(c,x+(x<-10?-1.2:1.2),c.W/2+4.4);circ(X,Z,.16);}}
  for(const n of NAVIOS)for(const d of[-1.4,0,1.4])caixa(n.X,n.Z+d*n.k,.42*n.k,.7*n.k,0,-1,3);
  /* rampa, subida da stave e pontes: corrimão */
  for(let i=0;i<13;i++){const a=P.rampa(i/13),b=P.rampa(Math.min(1,(i+1)/13));corr(a[0],a[2]+1.65,b[0],b[2]+1.65,a[1]-.8,b[1]+1.4);}
  for(let i=0;i<14;i++){const a=P.subida(i/14),b=P.subida((i+1)/14),f=p=>[p[0]+Math.cos(p[3])*1.25,p[2]+Math.sin(p[3])*1.25];corr(...f(a),...f(b),a[1]-1,b[1]+1.4);}
  for(const[x,y,z]of PONTES)for(const s of[-1.6,1.6])corr(x-2.5,z+s,x+2.5,z+s,y-1,y+2);
+ /* pedras de ladeira das escadas */for(const e of ESCADAS)for(const s of[-1,1])trilho(e.X+s*(e.m+.3),(e.z0+e.z1)/2,.24,(e.z0-e.z1)/2,0,-9,99);
  for(const e of ESCADAS)if(e.n===1)corr(e.X-2,e.z0,e.X-2,e.z1,-9,99);
  /* stave: corpo, sacrário, parapeito da galeria, alpendre */
  {const l=(x,z,mx,mz,f)=>{const[X,Z]=M.de(SV,x,z);(f?trilho:caixa)(X,Z,mx,mz,SV.a);},c=(x,z,r)=>{const[X,Z]=M.de(SV,x,z);circ(X,Z,r);};l(0,0,7.1,5.1);l(-9.4,0,2.5,3.2);for(const s of[-1,1]){l(0,s*6.8,9,.08,1);l(9,s*4.2,.08,2.6,1);c(11.7,s*1.45,.18);c(11.3,s*3.4,.5);}l(-9,0,.08,6.8,1);
@@ -90,7 +97,7 @@ export function piso(X,Z){const b=beira(X),d=Z-b,h=alt(X,Z);
 const noCanal=(X,Z)=>{if(X<104||X>132||Z<-100||Z>beira(X)-1.4)return false;for(let i=0;i<CANAL_P.length;i+=1){const p=CANAL_P[i];if(Math.abs(Z-p[1])<1.5&&Math.hypot(X-p[0],Z-p[1])<1.55)return true;}return false;};
 export function vedado(X,Z){const d=Z-beira(X);if(X<LIM.x0||X>LIM.x1||d>LIM.mar)return true;if(X>210&&d<0&&P.estrada(X,Z)[0]>4.5&&alt(X,Z)>1)return true;const u=recuo(X,Z);if(u>113&&!(X>140&&P.estrada(X,Z)[0]<5))return true;
  /* o rochedo da stave é a pique: só se sobe pela escada de madeira */
- {const dx=X-STAVE.x,dz=(Z-STAVE.z)*.92,A=Math.atan2(dz,dx),e=Math.hypot(dx,dz)-STAVE.r-2.4*Math.sin(A*3+1)-1.6*Math.sin(A*5);if(e>.2&&e<4.8&&naSubida(X,Z)===null){const s=P.subida(0);if(Math.hypot(X-s[0],Z-s[2])>4||alt(X,Z)>s[1]+1.2)return true;}}
+ {const dx=X-STAVE.x,dz=(Z-STAVE.z)*.92,A=Math.atan2(dz,dx),e=Math.hypot(dx,dz)-STAVE.r-2.4*Math.sin(A*3+1)-1.6*Math.sin(A*5);if(e>-.5&&e<4.8&&naSubida(X,Z)===null){const s=P.subida(0);if(Math.hypot(X-s[0],Z-s[2])>4||alt(X,Z)>s[1]+1.2)return true;}}
  if(naPonte(X,Z)!==null)return false;if(noCanal(X,Z))return true;
  if(u>24&&u<78&&Math.hypot(X-STAVE.x,Z-STAVE.z)>33)for(const[a,b,x0,x1]of MUROS)if(u>a&&u<b&&X>x0-.6&&X<x1){for(const e of ESCADAS)if(Math.abs(X-e.X)<e.m-.12&&Z<e.z0+.6&&Z>e.z1-.6)return false;if(a<30){if(X<-73.5&&naRampa(X,Z)!==null)return false;for(const m of ARM)if(Math.abs(X-m.X)<2&&ponte(m,M.para(m,X,Z)))return false;}return true;}
  return false;}

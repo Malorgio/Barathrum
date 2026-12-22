@@ -1,7 +1,7 @@
 /* Teste de colisão da cidade. Uso: node teste.mjs <mapa|passeio0..5> [pasta-dados] */
 import fs from'fs';import*as M from'./medidas.js';import*as C from'./colisao.js';import*as P from'../concept/planta.js';
 const D=process.argv[3]||new URL('../concept/dados/',import.meta.url).pathname.replaceAll('%20',' '),f=n=>{const b=fs.readFileSync(D+n);return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));};
-P.usa(f('perto.bin'),f('longe.bin'));const t0=Date.now();C.monta();let parte=process.argv[2]||'mapa';const trava=parte==='trava';if(trava){parte='mapa';C.TESTE.semSubida=1;}let falhas=0;const ok=(n,v,e='')=>{if(!v)falhas++;console.log(v?'passou':'FALHOU',n,e);};
+P.usa(f('perto.bin'),f('longe.bin'));const t0=Date.now();C.usaChao(f('chao.bin'));C.monta();let parte=process.argv[2]||'mapa';const trava=parte==='trava';if(trava){parte='mapa';C.TESTE.semSubida=1;}let falhas=0;const ok=(n,v,e='')=>{if(!v)falhas++;console.log(v?'passou':'FALHOU',n,e);};
 const zq=(X,q)=>M.beira(X)-q,L={};
 L.rua=[-28,zq(-28,5)];for(const p of M.PIERES)L['píer '+p.X]=[p.X,p.z1-3.6];for(const n of M.NAVIOS)L['convés '+n.X]=[n.X,n.Z-3.4*n.k];for(const b of M.BAIXOS)L['degrau baixo '+b.x0]=[b.x1-1,M.beira(b.x1-1)+8.5];
 for(const a of M.ARM){L['térreo '+a.X]=M.de(a,0,4);L['sótão '+a.X]=M.de(a,0,-5);L['passarela '+a.X]=M.de(a,0,-a.D/2-1);}

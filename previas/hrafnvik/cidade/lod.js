@@ -34,7 +34,7 @@ export function fecha(){etiqueta();junta1();const B=new Map(),B2=new Map();
  for(const b of B2.values()){const g=T_[b.t][1],o=g?(b.cl?malhaDe(g(),K.mat('longe'),grossas(b.its),1):malhaDe(g(),b.q.mt,b.its)):null;const bs=new T.Box3(),v=V(0,0,0);for(const[q,i]of b.its)bs.expandByPoint(v.setFromMatrixPosition(q.m[i]));const e=bs.getBoundingSphere(new T.Sphere()),nn={c:e.center.clone(),r:e.radius,grande:1,longe:o};for(const n of NOS)if(n.gr===b)n.pai=nn;GR.push(nn);}
  L.clear();conta.nos=NOS.length;conta.grandes=GR.length;}
 /* o bloco grande só entra quando está inteiro além de D2, e aí os finos que ele contém somem: nada dobra, nada falta */
-export function atualiza(p,forca=-1){for(const s of SO){const d=s.c.distanceTo(p)-s.r,k=forca===2||d>55?2:d>24?1:0;for(const o of s.v)o.visible=false;s.at=s.v[k];s.at.visible=d<s.d*(forca===2?.22:1);}for(const n of GR){n.on=forca===2||(forca<0&&n.c.distanceTo(p)-n.r>D2);if(n.longe)n.longe.visible=n.on;}
+export function atualiza(p,forca=-1){for(const s of SO){const d=s.c.distanceTo(p)-s.r,k=forca===0?0:forca===2||d>55?2:d>24?1:0;for(const o of s.v)o.visible=false;s.at=s.v[k];s.at.visible=d<s.d*(forca===2?.22:1);}for(const n of GR){n.on=forca===2||(forca<0&&n.c.distanceTo(p)-n.r>D2);if(n.longe)n.longe.visible=n.on;}
  for(const n of NOS){if(!n.pai)continue;const k=forca>=0?Math.min(forca,1):n.c.distanceTo(p)-n.r<D1?0:1;for(let i=0;i<2;i++)for(const o of n.n[i])o.visible=!n.pai.on&&i===k;}}
 /* o passe de profundidade só leva o que está perto; longe, quase nada se cobre */
 let esc=[];export function corta(p,d){esc=[];const f=(o,c,r)=>{if(o.visible&&c.distanceTo(p)-r>d){o.visible=false;esc.push(o);}};for(const n of GR)if(n.longe)f(n.longe,n.c,n.r);for(const s of SO)f(s.at,s.c,s.r);}
