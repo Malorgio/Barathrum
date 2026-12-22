@@ -117,7 +117,7 @@ Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeri
 | 4 | Ruas de pátio, muros, casas, gente, rotina, noite com braseiros | Por fazer |
 | 5 | Auditoria | Por fazer |
 
-**Arredores:** os 15 lugares estão em prévia desde 22/12/2026 (`previas/arredores-ukhumar/`, branch `arredores/ukhumar`). Falta Felipe aprovar, medir FPS e pôr no jogo.
+**Arredores:** os 15 lugares estão em prévia desde 22/12/2026 (`previas/arredores-ukhumar/`, branch `arredores/ukhumar`). Aprovados por Felipe em 22/12/2026. Falta medir FPS e pôr no jogo.
 
 O mapa da província ainda desenha Ukhumar com rostos. Pessoas da prévia não têm colisão.
 

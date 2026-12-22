@@ -1,6 +1,6 @@
 # Arredores de Ukhumar
 
-Prévia 3D fora do jogo, **feita em 22/12/2026 e ainda não aprovada por Felipe**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha, com dunas por cima; canais, zonas e lugares de `previas/arredores-mapa/arredores.json`; peças e materiais da cidade aprovada (`previas/ukhumar-babilonia/`).
+Prévia 3D fora do jogo, **feita e aprovada por Felipe em 22/12/2026**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha, com dunas por cima; canais, zonas e lugares de `previas/arredores-mapa/arredores.json`; peças e materiais da cidade aprovada (`previas/ukhumar-babilonia/`).
 
 ## O que há
 
