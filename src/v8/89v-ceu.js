@@ -66,7 +66,7 @@
     /* na costa e nas terras abertas o vento varre a bruma fina; a névoa fechada continua fechada */
     const nv=U.nev.value*(1-V8.ilha.limpo(player.pos.x,player.pos.z));if(nv<.01){if(longe)for(const e of longe)if(e.m.color.equals(e.ult)){e.m.color.copy(e.orig);e.ult.set(-1,-1,-1);}return;}
     /* não passa do que a névoa da fronteira já faz; só engrossa onde o ar estava limpo */
-    const f=scene.fog;f.density=Math.max(f.density,mix(f.density,.024,nv*.9*(1-Math.min(1,(V8.pesos.ukhumar||0)/2))));
+    const f=scene.fog;f.density=Math.max(f.density,mix(f.density,.024,nv*.9*(1-Math.min(1,((V8.pesos.ukhumar||0)+(V8.pesos.aurelia||0))/2))));
     scene.background.copy(f.color);
     /* luz de sol difusa no ar grosso: sombra mole, o céu devolve parte */
     celestialLight.intensity*=1-.7*nv;hemi.intensity*=1+.3*nv;

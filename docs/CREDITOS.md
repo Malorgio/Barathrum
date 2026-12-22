@@ -88,7 +88,7 @@ Todas de [Poly Haven](https://polyhaven.com), licença CC0:
 - [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01)
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 
-Para Sete Selos em Roma (por ora só na prévia, `previas/sete-selos-roma/trecho/tex/`; 36 arquivos, 47,7 MB baixados em 22/12/2026, reduzidos para uso):
+Para Sete Selos em Roma (prévia em `previas/sete-selos-roma/trecho/tex/`, no jogo em `assets/aurelia-nova/`; 36 arquivos, 47,7 MB baixados em 22/12/2026, reduzidos para uso):
 
 - [castle_brick_02_red](https://polyhaven.com/a/castle_brick_02_red)
 - [church_bricks_02](https://polyhaven.com/a/church_bricks_02)
@@ -209,7 +209,7 @@ Tudo do [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`
 - Ramo e casca: fir_tree_01 (só as fotos; a árvore é modelada aqui).
 - Escaneados: namaqualand_cliff_01, namaqualand_boulder_02, boulder_01, rock_face_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, fern_02. Malha reduzida por `ferramentas/ilha_modelos.py`.
 
-Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
+Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 
 | Modelo | Autor | Licença | Uso |
 |---|---|---|---|

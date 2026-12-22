@@ -82,7 +82,7 @@ export function mat(k,op={}){const id=k+JSON.stringify(op);if(_m[id])return _m[i
  m.customProgramCacheKey=()=>id.replace(/"map".*/,'map');return _m[id]=m;}
 /* ================= JUNTAR: peça igual vira instância ================= */
 export const raiz=new T.Group();
-/* leve: o trecho jogável troca a telha longe do beiral por capa comprida; o concept não usa */export const MODO={leve:false,serve:null};
+/* leve: o trecho jogável troca a telha longe do beiral por capa comprida; o concept não usa */export const MODO={leve:false,serve:null,raso:false/* sem chanfro: a cidade dentro do jogo */};
 export const pega=()=>{const a=[...L.values()];L.clear();return a;};
 const L=new Map(),M4=T.Matrix4,Q=new T.Quaternion(),E_=new T.Euler();
 export const tr=(x,y,z,ry=0,sx=1,sy=1,sz=1,rx=0,rz=0)=>new M4().compose(V(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')).clone(),V(sx,sy,sz));
@@ -95,7 +95,7 @@ const _g={},memo=(k,f)=>_g[k]||(_g[k]=f());
 const junta=gs=>{let P=[],N=[],U=[],I=[],b=0;for(const g0 of gs){const g=g0,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));U.push(u?u.getX(i):0,u?u.getY(i):0);}if(g.index)for(const i of g.index.array)I.push(b+i);else for(let i=0;i<p.count;i++)I.push(b+i);b+=p.count;}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);return g;};
 /* bloco de canto quebrado: chanfro irregular, 44 triângulos, em caixa unitária de medida real */
-export const bloco=(w,h,d,ch=.015)=>MODO.leve&&Math.min(w,h,d)<.3?caixa(w,h,d):memo('b'+[w,h,d,ch].map(q=>q.toFixed(3)),()=>{const s=new T.Shape(),x=w/2-ch,y=h/2-ch;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.lineTo(w/2,-y);s.lineTo(w/2,y);s.lineTo(x,h/2);s.lineTo(-x,h/2);s.lineTo(-w/2,y);s.lineTo(-w/2,-y);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d-2*ch,bevelEnabled:true,bevelThickness:ch,bevelSize:ch,bevelOffset:-ch,bevelSegments:1,curveSegments:1});g.translate(0,0,-(d-2*ch)/2);return g;});
+export const bloco=(w,h,d,ch=.015)=>MODO.raso||MODO.leve&&Math.min(w,h,d)<.3?caixa(w,h,d):memo('b'+[w,h,d,ch].map(q=>q.toFixed(3)),()=>{const s=new T.Shape(),x=w/2-ch,y=h/2-ch;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.lineTo(w/2,-y);s.lineTo(w/2,y);s.lineTo(x,h/2);s.lineTo(-x,h/2);s.lineTo(-w/2,y);s.lineTo(-w/2,-y);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d-2*ch,bevelEnabled:true,bevelThickness:ch,bevelSize:ch,bevelOffset:-ch,bevelSegments:1,curveSegments:1});g.translate(0,0,-(d-2*ch)/2);return g;});
 export const caixa=(w,h,d)=>memo('c'+[w,h,d].map(q=>q.toFixed(3)),()=>new T.BoxGeometry(w,h,d));
 export const cx=(mk,x0,x1,y0,y1,z0,z1,cor,r)=>poe(caixa(1,1,1),mk,tr((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,0,x1-x0,y1-y0,z1-z0),cor,r);
 const torno=(pts,n=24)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),n);
@@ -113,7 +113,7 @@ export const ALT_CAP=2.35;
 export function coluna(x,y,z,h,r,op={}){const mf=op.fuste||'marmore',hb=1.2*r,hc=(op.cap==='jonico'?1.15:ALT_CAP)*r;poe(base_(r),op.base||'marmore',tr(x,y,z));poe(fuste(r,+(h-hb-hc).toFixed(3),op.can?1:0),mf,tr(x,y+hb,z,r_(0,6.28)));
   if(op.cap!==0){const q=AC[op.cap||'capitel'];if(q)for(const p of q.pt){const w=op.cap==='jonico'?2.9*r:3.05*r;const s=w/q.w;poe(p.g,p.m,tr(x,y+h-hc,z,op.ry||0,s,hc/q.h,s));}}}
 /* arco aduela por aduela, no plano xy, centro na nascença; devolve nada, assenta tudo */
-const aduela=(ri,re,d,a)=>memo('ad'+[ri,re,d,a].map(q=>q.toFixed(3)),()=>{const s=new T.Shape(),f=.012/ri;const p=(r,t)=>[Math.sin(t)*r,Math.cos(t)*r];const n=3;for(let i=0;i<=n;i++){const q=p(re,mix(-a/2+f,a/2-f,i/n));i?s.lineTo(...q):s.moveTo(...q);}for(let i=0;i<=n;i++)s.lineTo(...p(ri,mix(a/2-f,-a/2+f,i/n)));s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d-.02,bevelEnabled:true,bevelThickness:.01,bevelSize:.008,bevelOffset:-.008,bevelSegments:1,curveSegments:1});g.translate(0,0,-(d-.02)/2);return g;});
+const aduela=(ri,re,d,a)=>memo('ad'+[ri,re,d,a].map(q=>q.toFixed(3)),()=>{const s=new T.Shape(),f=.012/ri;const p=(r,t)=>[Math.sin(t)*r,Math.cos(t)*r];const n=3;for(let i=0;i<=n;i++){const q=p(re,mix(-a/2+f,a/2-f,i/n));i?s.lineTo(...q):s.moveTo(...q);}for(let i=0;i<=n;i++)s.lineTo(...p(ri,mix(a/2-f,-a/2+f,i/n)));s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d-.02,bevelEnabled:!MODO.raso,bevelThickness:.01,bevelSize:.008,bevelOffset:-.008,bevelSegments:1,curveSegments:1});g.translate(0,0,-(d-.02)/2);return g;});
 export function arco(m,ri,esp,d,n,mk='pedra',op={}){const a=Math.PI/n;sob(m,()=>{for(let k=0;k<n;k++){const t=-Math.PI/2+(k+.5)*a,fe=n%2&&k===(n-1)/2&&op.fecho;poe(aduela(ri,ri+esp*(fe?1.28:1),d+(fe?.08:0),a),mk,tr(0,0,r_(-.006,.006),0,1,1,1,0,-t));}});}
 /* parede no plano xy com vãos em arco: [cx, base, raio, altura até a nascença] ou retos [cx,base,meia largura,altura,1] */
 export function parede(m,w,h,d,vaos,mk){const s=new T.Shape();s.moveTo(-w/2,0);s.lineTo(-w/2,h);s.lineTo(w/2,h);s.lineTo(w/2,0);

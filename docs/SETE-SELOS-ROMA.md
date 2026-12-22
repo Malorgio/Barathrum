@@ -3,7 +3,7 @@
 Nome novo por ordem de Felipe, 22/12/2026, repassada pela sessão principal. O prédio é a **Basílica de Aurelia**; os sete selos de bronze continuam dentro dela.
 Pastas, branch e nome deste arquivo ainda usam o nome antigo.
 
-**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 aprovada; fase 4 aprovada no mesmo dia. Nada disto entrou no jogo.**
+**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 aprovada; fase 4 aprovada no mesmo dia. No jogo desde 22/12/2026: estado e pendências em `CONTINUAR.md`, fotos em `previas/aurelia-no-jogo/`.**
 O código de estúdio está em `previas/sete-selos-roma/concept/` e o trecho jogável em `previas/sete-selos-roma/trecho/`.
 
 A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do

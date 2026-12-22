@@ -84,7 +84,7 @@
     for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}}
   const piso=s=>{const i=clamp(Math.floor(s),0,N-1);return mix(PH[i],PH[i+1],s-i);};
   /* o chão que se pisa: alturaNE, e perto da estrada o leito dela */
-  const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaNE(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
+  const fora=(x,z)=>{if(V8.aureliaDentro&&V8.aureliaDentro(x,z))return V8.cidadeNE(x,z,0);const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaNE(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
   /* onde o nordeste vale: no setor; dentro do anel só perto da estrada */
   const noNE=(x,z)=>{if(x<-40||z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(b<5||b>100)return 0;return 1;};
   groundH=function(x,z){if(!noNE(x,z))return _gl(x,z);const r=hyp(x,z);

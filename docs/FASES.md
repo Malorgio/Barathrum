@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte | medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Aurelia | 1 a 4 aprovadas | reduzir o peso |
+| Aurelia | no jogo desde 22/12 | medir FPS com o Mac livre |
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
@@ -77,13 +77,13 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
 
 ### Aurelia, a Imperial
-[SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) · `previas/sete-selos-roma/` (a pasta ainda tem o nome antigo) · nada no jogo
+[SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) · `previas/sete-selos-roma/` (a pasta ainda tem o nome antigo) · fotos no jogo em `previas/aurelia-no-jogo/`
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 a 4 | Planta, via triunfal, fórum e cidade inteira | Aprovadas em 22/12 |
-| Peso | 374 MB de texturas e até 1,6 milhão de triângulos por vista. Começar por laranjeiras, capitéis e pedras vistas de longe | Por fazer; **não depende de ninguém** |
-| No jogo | Planície da Cinza, perto de (4500, −2700); refazer o encontro do muro com o chão e o teste de colisão | Por fazer; depende da ilha |
+| Peso | Pacote assado de 30 MB; 3,4 milhões de vértices no total | Feito em 22/12; falta medir FPS com o Mac livre |
+| No jogo | Planície da Cinza, perto de (4500, −2700); encontro do muro com o chão, colisão, moradores e missão | **No jogo desde 22/12** |
 | 5 | Gente, rotinas, noite, FPS e auditoria | Por fazer |
 
 As falas que citam o chafariz seco precisam mudar: agora seis bicas correm e a sétima é seca.
