@@ -1,0 +1,2 @@
+import fs from 'fs';import*as P from './planta.mjs';import*as C from './cidade.mjs';
+const D=process.env.D,[k,i,n]=process.env.K.split(',').map(Number);const f=n=>{const b=fs.readFileSync(D+n);return new Float32Array(b.buffer,b.byteOffset,b.length/4);};P.usa(f('perto.bin'),f('longe.bin'));const H=C.altura(k);const a=C.linhas(k,Math.floor(H*i/n),Math.floor(H*(i+1)/n));fs.writeFileSync(process.env.O+`/c${k}_${i}.f32`,Buffer.from(a.buffer));

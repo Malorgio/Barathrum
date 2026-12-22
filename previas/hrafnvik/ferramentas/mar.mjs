@@ -1,0 +1,9 @@
+import fs from'fs';import*as P from'./planta_m.mjs';const D=process.argv[2]+'/previas/hrafnvik/concept/dados/';const f=n=>{const b=fs.readFileSync(D+n);return b.buffer.slice(b.byteOffset,b.byteOffset+b.length)};
+P.usa(new Float32Array(f('perto.bin')),new Float32Array(f('longe.bin')));const I=new Int16Array(f('ilha.bin'));const al=(x,z)=>I[Math.round((z+7600)/20)*801+Math.round((x+7600)/20)]/10+6;
+// água mais funda em cada X (proposto) e largura
+for(let X=-1000;X<=-250;X+=50){let m=1e9,w=0,zc=0;for(let Z=-400;Z<=400;Z+=2){const h=P.alt(X,Z);if(h<0)w+=2;if(h<m){m=h;zc=Z}}const[x,z]=P.mundo(X,zc);console.log(X,'fundo',m.toFixed(1),'larg',w,'Z',zc,'mundo',x|0,z|0,'ilha hoje',al(x,z).toFixed(0))}
+// mar: inundação a partir do ponto da boca no terreno de hoje, 8 viz.
+const q=[];const seen=new Uint8Array(801*731);const[bx,bz]=P.mundo(-500,0);let best=null;for(let j=0;j<731;j++)for(let i=0;i<801;i++)if(I[j*801+i]/10+6<-2){const x=i*20-7600,z=j*20-7600,d=Math.hypot(x-bx,z-bz);if(!best||d<best[0])best=[d,x,z,j*801+i]}console.log('agua<-2m mais perto de X-500',best);
+q.push(best[3]);seen[best[3]]=1;let borda=0;for(let k=0;k<q.length;k++){const c=q[k],i=c%801,j=c/801|0;if(!i||!j||i==800||j==730){borda++;continue}for(const d of[1,-1,801,-801])if(!seen[c+d]&&I[c+d]/10+6<-2){seen[c+d]=1;q.push(c+d)}}console.log('celulas',q.length,'toca borda',borda)
+for(const lim of[-2,-.5,0]){const s2=new Uint8Array(801*731),q=[best[3]];s2[best[3]]=1;for(let k=0;k<q.length;k++){const c=q[k],i=c%801,j=c/801|0;if(!i||!j||i==800||j==730)continue;for(const d of[1,-1,801,-801])if(!s2[c+d]&&I[c+d]/10+6<lim){s2[c+d]=1;q.push(c+d)}}
+for(const[x,z]of[[-300,2700],[-300,2400],[-300,3000],[-300,4200]]){const c=Math.round((z+7600)/20)*801+Math.round((x+7600)/20);console.log('lim',lim,x,z,'alt',(I[c]/10+6).toFixed(1),'ligado ao mar',s2[c])}}

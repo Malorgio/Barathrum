@@ -1,0 +1,6 @@
+import fs from 'fs';import*as K from './kit.mjs';import*as P from './planta.mjs';import*as C from './cidade.mjs';
+const D=process.env.D;const f=n=>{const b=fs.readFileSync(D+n);return new Float32Array(b.buffer,b.byteOffset,b.length/4);};P.usa(f('perto.bin'),f('longe.bin'));
+const T=K.T;const B=(a,b)=>new T.Box3(new T.Vector3(...a),new T.Vector3(...b));for(const[k,b]of[['navio',B([-1,-1,-1],[1,1,1])],['corvo',B([0,0,0],[1,1,1])],['abeto',B([0,0,0],[1,10,1])],['pinheiro',B([0,0,0],[1,10,1])]])K.AC[k]={B:b,pt:[{g:new T.BoxGeometry(1,1,1),m:new T.MeshStandardMaterial({name:k}),mat:k}]};
+for(const n of['terreno','muros','escadas','cais','cidade','stave','estaleiro','cachoeira','entrada','vigia','mato','povo']){const t=performance.now();C[n]();console.log(n,(performance.now()-t|0)+'ms');}
+let nan=0;K.fecha();K.raiz.traverse(o=>{if(o.geometry){const a=o.geometry.attributes.position.array;for(let i=0;i<a.length;i+=97)if(a[i]!==a[i]){nan++;break;}const m=o.instanceMatrix.array;for(let i=0;i<m.length;i+=16)if(m[i+12]!==m[i+12]){nan++;break;}}});
+let tot=0;for(const k in K.CENSO){tot+=K.CENSO[k];}console.log('objs',K.raiz.children.length,'nan',nan,'tri',tot|0,JSON.stringify(K.CENSO),'luzes',C.LUZES.length);
