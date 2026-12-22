@@ -1,6 +1,6 @@
 # Salmoura, a do Sal: cidade lacustre
 
-Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) aprovada em 22/12/2026. Fase 3 (a cidade inteira) aprovada em 22/12/2026; fase 4 (interiores, maré, noite e som) em obra. Ver [Fase 3](#fase-3-a-cidade-inteira).
+Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) aprovada em 22/12/2026. Fase 3 (a cidade inteira) aprovada em 22/12/2026; fase 4 (interiores, maré, noite e som) pronta, espera aprovação. Ver [Fase 3](#fase-3-a-cidade-inteira).
 
 Prévia fora do jogo, em `previas/salmoura/`. Nada disto está na cidade.
 
@@ -210,6 +210,25 @@ O que mais pesa onde passou é telhado e parede das casas vistas de perto; o cor
 
 **Fica para depois:** portas fechadas (interiores são da fase 4); sem gente e sem som; o junco some a 110 m, o que aparece nas vistas altas; colisão e baixio ainda não ligados ao jogo.
 
+## Fase 4: interiores, maré, noite e som
+
+Montada e testada em 22/12/2026, à espera do Felipe. Nada foi posto no jogo. Fotos em `previas/salmoura/cidade/imagens/`; som em `previas/salmoura/cidade/som.html` (abrir por servidor local).
+
+- **Interiores (`cidade/dentro.js`):** 20 lugares com porta aberta: 16 casas, Armazém B, capela, farol e Capela Afogada. As outras 24 casas e os armazéns A e C seguem fechados. O interior só é montado a menos de 16 m.
+- **Maré:** sobe e desce 25 cm; água, espelho e barcos acompanham. Só há degrau, beira de terra e a Tábua que Afunda debaixo d’água na cheia.
+- **Noite:** casas acesas e apagadas, luz da sala saindo pela porta aberta.
+- **Som (`cidade/som.js`):** seis lugares, com pontos de som em posição real, só com gravações do repositório. Nível medido; ainda não ouvido por ninguém.
+- **Colisão (`cidade/dados/colisao.txt`):** entra-se nos 20 lugares e alcança-se o chão livre (536 m²); 19 de 19 portas passadas correndo (a Capela Afogada ficou fora desse teste); 1.200 posições de câmera, nenhuma dentro de parede; os cinco canais navegáveis na cheia e na vazante. Fase 3 e trecho repetidos, sem regressão.
+
+**Problemas conhecidos**
+
+- Peso acima do teto proposto (500 mil triângulos, 150 desenhos): as vistas de dentro contam de 494 mil a 1,18 milhão de triângulos e de 185 a 266 desenhos, sem descartar o que a câmera não vê. FPS não medido.
+- A câmera encosta no personagem quando ele está de costas para a parede (braço de 0 m).
+- Chamas ainda claras demais; ruído no céu das fotos noturnas com névoa.
+- O teste de pé contra tábua desenhada (`flutua`) não foi repetido com os interiores.
+
+**Gravações que faltam** (todas CC0 no Freesound; nada baixado, precisa do sim do Felipe): [WavesOnTheShore, água no píer](https://freesound.org/people/richardemoore/sounds/260263/) 7,6 MB; [Mooring Rope](https://freesound.org/people/Rmutt/sounds/145721/) 11,7 MB; [Oars Rowing](https://freesound.org/people/craigsmith/sounds/438846/) 8,2 MB; [Bell buoy](https://freesound.org/people/craigsmith/sounds/675693/) 12,4 MB. Total: 39,9 MB. O original exige conta. Continuam sem candidato escolhido: fogo de lareira, roda de guindaste, vozes de mercado e de mesa.
+
 ## Próximas fases, na ordem nova
 
 Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas e rotinas depois.
@@ -218,7 +237,7 @@ Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas 
 |---|---|---|
 | 2 (aprovada) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
 | 3 (aprovada) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
-| 4 (em obra) | Interiores, maré, noite e som do lugar | gente |
+| 4 (espera aprovação) | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
 
 Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A Salmoura do jogo só é trocada quando isso estiver pronto, para nenhuma missão ficar sem dono.
@@ -231,8 +250,8 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Para continuar em outra conta
 
-- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, aprovada; fase 3, cidade inteira, aprovada.
-- **Espera o Felipe:** avaliar a fase 4 quando ficar pronta; farol baixo ou alto; duas capelas ou uma.
-- **Falta:** fases 4 e 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, aprovada; fase 3, cidade inteira, aprovada; fase 4, interiores, maré, noite e som, em prévia.
+- **Espera o Felipe:** aprovar a fase 4; liberar o download de quatro gravações; farol baixo ou alto; duas capelas ou uma.
+- **Falta:** fase 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.
