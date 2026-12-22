@@ -1,0 +1,25 @@
+ok    área pisável ligada à estrada: 5802 m²
+ok    portas de casa: 40 de 40
+ok    portas de armazém: 3 de 3
+ok    escadas, no alto: 12 de 12
+ok    escadas de água, no pé: 6 de 6
+ok    plataformas: 5 de 5
+ok    pontes, no alto: 10 de 10
+ok    capela por dentro: altar: 1 de 1
+ok    porta do farol: 1 de 1
+ok    capela dos afogados, na ponta da tábua: 1 de 1
+ok    tanques de sal pela crista: 39 de 39
+ok    ruas sem trecho cortado: 24 ruas
+TUDO PASSOU (16 s)
+ok    corridas contra tudo: 6000 corridas, 0 furos; barrado por beira 75148, peça 14233, alto 5240, parede 3696, queda 3211, guarda-corpo 2825, capela 1873, farol 796, armazém 229
+TUDO PASSOU (25 s)
+ok    canoa, remador sentado, Canal do Sino: do ponto 0 ao fim, 107 pontos, 0 toques
+ok    canoa, remador sentado, Canal das Redes: do ponto 0 ao fim, 65 pontos, 0 toques
+ok    canoa, remador sentado, Canal do Sal: do ponto 0 ao fim, 87 pontos, 0 toques
+ok    canoa, remador sentado, Beco d’Água: do ponto 5 ao fim, 35 pontos, 0 toques
+ok    canoa, remador sentado, Beco das Velas: do ponto 0 ao fim, 60 pontos, 0 toques
+ok    barco de pesca, Canal do Sino: do ponto 0 ao fim, 107 pontos, 0 toques
+ok    barco de pesca, Canal do Sal: do ponto 1 ao fim, 87 pontos, 2 toques
+TUDO PASSOU (1 s)
+ok    câmera do barco sob as 10 pontes: 2293 posições, 0 dentro do tabuado
+TUDO PASSOU (2 s)

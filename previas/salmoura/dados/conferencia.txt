@@ -18,18 +18,19 @@ rua fora 17 m alcançada 100%
 rua fora2 36 m alcançada 100%
 rua sal 76 m alcançada 100%
 rua sal2 33 m alcançada 100%
+rua sal3 11 m alcançada 100%
 rua miolo 16 m alcançada 100%
 rua miolo2 19 m alcançada 100%
 rua cais 39 m alcançada 100%
 rua cais2 10 m alcançada 100%
-rua liga1 4 m alcançada 100%
+rua liga1 9 m alcançada 100%
 rua liga2 3 m alcançada 100%
 rua liga4 4 m alcançada 100%
 rua liga3 7 m alcançada 100%
 rua sino 32 m alcançada 100%
 rua afogados 46 m alcançada 100%
 rua afunda 6 m alcançada 100%
-área andável 2660 m²; por faixa de 25 cm {
+área andável 2672 m²; por faixa de 25 cm {
   '0.00': '0%',
   '0.25': '0%',
   '0.50': '5%',
@@ -58,9 +59,9 @@ becoO2   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.47 faixa em pé 0.0
 becoO3   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.43 faixa em pé 0.0 m rampa máx 25° | mesmo ponto: a pé 1.95 barco 0
 becoO1   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.49 faixa em pé 0.0 m rampa máx 17° | mesmo ponto: a pé 1.95 barco 0
 becoL2   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.48 faixa em pé 0.0 m rampa máx 18° | mesmo ponto: a pé 1.95 barco 0
-piso 1.49 µs; água 2.04 µs por pergunta 
+piso 4.40 µs; água 2.96 µs por pergunta 
 salinas 39 tanques 1891 m²; canais Canal do Sino 167 m, Canal das Redes 100 m, Canal do Sal 134 m, Beco d’Água 56 m, Beco das Velas 94 m
-tábua sobre água navegável fora de ponte, em 1793 pontos: [ 'sal -79,52' ]
+tábua sobre água navegável fora de ponte, em 1793 pontos: []
 de chegada, a pé                vê: nenhum marco
 de crista da Ponte da Chegada   vê: luz do farol (10,5), agulha da capela (15)
 de barco, bacia                 vê: luz do farol (10,5), agulha da capela (15)

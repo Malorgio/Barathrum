@@ -9,7 +9,13 @@ let RE=null,PO={},GS=new Map(),VG=[];const ch=(u,v)=>Math.floor(u/2)*4096+Math.f
 export function carrega(hoje,s){RE=hoje.relevo;PO=s.portas;GS.clear();VG=s.vagas.filter(b=>!b.anda);for(const q of s.solidos){const m=q[3]+.4;for(let i=Math.floor((q[0]-m)/2);i<=Math.floor((q[0]+m)/2);i++)for(let j=Math.floor((q[2]-m)/2);j<=Math.floor((q[2]+m)/2);j++){const k=i*4096+j;(GS.get(k)||GS.set(k,[]).get(k)).push(q);}}}
 const relevo=(u,v)=>{const a=cl((u-300-RE.x0)/RE.st,0,RE.nx-1.001),b=cl((v+2200-RE.z0)/RE.st,0,RE.nz-1.001),i=a|0,j=b|0,p=a-i,q=b-j,h=(x,y)=>RE.H[y*RE.nx+x];return(h(i,j)*(1-p)+h(i+1,j)*p)*(1-q)+(h(i,j+1)*(1-p)+h(i+1,j+1)*p)*q+6;};
 const local=(c,u,v)=>{const x=u-c.u,y=v-c.v,s=Math.sin(c.ry),k=Math.cos(c.ry);return[x*k-y*s,x*s+y*k];};
-export const CASAS=P.CASAS.filter(c=>c.u>-78&&c.u<104&&c.v>-42&&c.v<120);
+export const CASAS=P.CASAS;
+/* obras grandes: retângulos no eixo de cada uma [x0,x1,z0,z1]. A capela é oca e se entra pela porta */
+export const OBRAS=[...P.ARMAZENS.map(a=>({...a,n:'armazém '+a.id,q:[[-a.w/2-.15,a.w/2+.15,-a.d/2-.15,a.d/2+.12]]})),{...P.FAROL,n:'farol',q:[[-P.FAROL.base/2,P.FAROL.base/2,-P.FAROL.base/2,P.FAROL.base/2]]},{...P.AFOGADA,n:'capela dos afogados',q:[[-P.AFOGADA.w/2-.2,P.AFOGADA.w/2+.2,-P.AFOGADA.d/2-.2,P.AFOGADA.d/2+.2]]},
+ {...P.CAPELA,n:'capela',q:(({w,d})=>[[-w/2-.25,-w/2+.2,-d/2,d/2],[w/2-.2,w/2+.25,-d/2,d/2],[-w/2,w/2,-d/2-.2,-d/2+.66],[-w/2,-.78,d/2-.25,d/2+.2],[.78,w/2,d/2-.25,d/2+.2],[-.8,.8,-d/2+1.3,-d/2+1.9],...[0,1,2,3].flatMap(i=>[-1,1].map(s=>[Math.min(s*.8,s*2.8),Math.max(s*.8,s*2.8),-2.16+i*1.3,-1.84+i*1.3]))])(P.CAPELA)}];
+const RAMPA=3.4,rampas=(u,v)=>{for(const a of P.ARMAZENS){if(Math.abs(u-a.u)+Math.abs(v-a.v)>22)continue;const[x,z]=local(a,u,v),t=(z-a.d/2)/RAMPA;if(Math.abs(x)<=1.75&&t>=-.1&&t<=1.12)return mix(a.piso,1.05,cl(t,0,1));}return null;};
+/* diques das salinas: anda-se na crista, não dentro do tanque */const dSeg=(a,b,u,v)=>{const x=b[0]-a[0],z=b[1]-a[1],t=cl(((u-a[0])*x+(v-a[1])*z)/(x*x+z*z),0,1);return hyp(a[0]+x*t-u,a[1]+z*t-v);};
+export const dique=(u,v)=>{if(u>-105||u<-206||v<-30||v>24)return null;let d=9;for(const t of P.SAL.tq){if(P.noPol(t.P,u,v))return null;for(let i=0;i<4;i++)d=Math.min(d,dSeg(t.P[i],t.P[(i+1)%4],u,v));}return d<1.0?.76:null;};
 /* varanda inteira, e degrau só diante da porta, onde ele está desenhado */
 const varanda=(u,v)=>{let h=null;for(const c of CASAS){if(Math.abs(u-c.u)+Math.abs(v-c.v)>16)continue;const[x,z]=local(c,u,v),y=z-c.d/2-1.05;if(z<c.d/2||Math.abs(x)>c.w/2)continue;if(y<=.02){h=Math.max(h??-9,c.piso);continue;}const[px,n]=PO[c.id]||[0,0];if(n&&Math.abs(x-px)<=.85&&y<=(n-1)*.17+.13){const i=cl(Math.round(y/.17),1,n-1);h=Math.max(h??-9,c.piso+(c.pr-c.piso)*i/n);}}return h;};
 /* chão de tábua como está desenhado: ponta de rua reta (sem meia-lua de piso invisível), trecho mais próximo na dobra da rampa, e degrau por degrau na escada */
@@ -22,9 +28,10 @@ export function chao(u,v){const S=TQ.get(Math.floor(u/4)*4096+Math.floor(v/4));i
   else{const{a,b,w}=o.e,x=b[0]-a[0],z=b[1]-a[1],l=hyp(x,z),t=((u-a[0])*x+(v-a[1])*z)/(l*l);if(t>=-.02&&t<=1.02&&Math.abs((u-a[0])*z-(v-a[1])*x)/l<=w/2)y=a[2]+(cl(Math.floor(t*o.n),0,o.n-1)+1)*(b[2]-a[2])/o.n,e=e===null?y:Math.max(e,y),y=null;}
   if(y!==null&&(h===null||y>h))h=y;}/* a escada tem recorte próprio na rua e na plataforma */return e!==null?e:h;}
 /* piso da camada tábua, ou null onde não se pisa */
-export function piso(u,v){const a=chao(u,v),b=varanda(u,v);let h=a===null?b:b===null?a:Math.max(a,b);if(h===null&&v<-3){const t=relevo(u,v);if(t>.12)h=t;}return h;}
+export function piso(u,v){const a=chao(u,v),b=varanda(u,v);let h=a===null?b:b===null?a:Math.max(a,b);const rp=rampas(u,v);if(rp!==null)h=h===null?rp:Math.max(h,rp);if(h===null)h=dique(u,v);if(h===null&&v<-3){const t=relevo(u,v);if(t>.12)h=t;}return h;}
 /* o que barra um corpo de raio r em pé na altura h */
 export function barra(u,v,h,r=R){for(const c of CASAS){if(Math.abs(u-c.u)+Math.abs(v-c.v)>16)continue;const[x,z]=local(c,u,v),dx=Math.max(0,Math.abs(x)-c.w/2-.03),dz=Math.max(0,Math.abs(z)-c.d/2-.03);if(hyp(dx,dz)<r)return'parede '+c.id;}
+ for(const o of OBRAS){if(Math.abs(u-o.u)+Math.abs(v-o.v)>16)continue;const[x,z]=local(o,u,v);for(const q of o.q)if(hyp(Math.max(q[0]-x,0,x-q[1]),Math.max(q[2]-z,0,z-q[3]))<r)return o.n;}
  for(const p of P.PONTES){const a=u-p.u,b=v-p.v,s=(a*p.d[0]+b*p.d[1])/(p.l/2),w=-a*p.d[1]+b*p.d[0];if(Math.abs(s)>1+r/(p.l/2)||Math.abs(w)>p.w/2+r)continue;const G=guarda(p,Math.sign(w)||1),fo=Math.max(G[0]-s,s-G[1],0)*p.l/2;if(hyp(fo,Math.abs(w)-(p.w/2-.06))<r+.06&&Math.abs(h-P.hPonte(p,cl(s,-1,1)))<1.3)return'guarda-corpo '+p.id;}
  const L=GS.get(ch(u,v));if(L)for(const q of L)if(q[1]+q[4]>h+DEGRAU&&q[1]<h+1.7&&hyp(q[0]-u,q[2]-v)<q[3]+r)return'peça';return null;}
 export function pode(e,u,v){const h=piso(u,v);if(h===null)return'beira';if(h>e.h+DEGRAU)return'alto';if(h<e.h-DEGRAU*1.6)return'queda';for(const[a,b]of[[.14,0],[-.14,0],[0,.14],[0,-.14]])if(piso(u+a,v+b)===null)return'beira';return barra(u,v,h);}

@@ -3,7 +3,7 @@
    Por cima entram só marcas com causa: alcatrão que escorre, prata do sol, linha d'água com alga, sal onde a maré seca, poça. */
 import{T,MATS,TEX,MED}from'./kit.js';
 export const LISTA=['riet_01','reed_roof_03','roof_tiles_14','dark_wooden_planks','wood_planks_grey','rough_wood','moss_wood','seaworn_stone_tiles','brown_mud_03'];
-export async function carrega(aniso=8){await Promise.all(LISTA.flatMap(n=>['c','n','r'].map(async k=>{const im=await createImageBitmap(await(await fetch(`tex/${n}_${k}.jpg`)).blob(),{imageOrientation:'flipY'});const t=new T.Texture(im);t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;if(k==='c'){t.colorSpace=T.SRGBColorSpace;const c=new OffscreenCanvas(32,32),x=c.getContext('2d');x.drawImage(im,0,0,32,32);const d=x.getImageData(0,0,32,32).data,m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let q=0;q<3;q++)m[q]+=Math.pow(d[i+q]/255,2.2)/1024;MED[n]=new T.Vector3(...m);}t.needsUpdate=true;TEX[n+'_'+k]=t;})));}
+export async function carrega(aniso=8){await Promise.all(LISTA.flatMap(n=>['c','n','r'].map(async k=>{const im=await createImageBitmap(await(await fetch(new URL(`tex/${n}_${k}.jpg`,import.meta.url))).blob(),{imageOrientation:'flipY'});const t=new T.Texture(im);t.flipY=false;t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=aniso;if(k==='c'){t.colorSpace=T.SRGBColorSpace;const c=new OffscreenCanvas(32,32),x=c.getContext('2d');x.drawImage(im,0,0,32,32);const d=x.getImageData(0,0,32,32).data,m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let q=0;q<3;q++)m[q]+=Math.pow(d[i+q]/255,2.2)/1024;MED[n]=new T.Vector3(...m);}t.needsUpdate=true;TEX[n+'_'+k]=t;})));}
 const f3=n=>[n+'_c',n+'_n',n+'_r'];
 /* lê a foto n: uc é a coordenada contínua (dá a derivada e o relevo), ut a sorteada */
 const foto=(n,uc,ut,nk=1)=>`vec2 uc=${uc},gx=dFdx(uc),gy=dFdy(uc),ut=${ut};vec3 ph=textureGrad(t_${n}_c,ut,gx,gy).rgb;NT=textureGrad(t_${n}_n,ut,gx,gy).xyz*2.-1.;float pr=textureGrad(t_${n}_r,ut,gx,gy).g;float ve=lum(ph)/lum(m_${n});vec3 pn=ph/m_${n};UVT=uc;NK=${nk.toFixed(2)};H=0.;`;
@@ -65,6 +65,6 @@ Object.assign(MATS,{
  peixe:{g:`float d=smoothstep(-.5,.7,vNW.y);c=mix(vec3(.36,.37,.36),vec3(.060,.076,.088),d)*(.75+.5*vR);c*=.75+.5*vn(vP*60.);rg=.26;H=vn(vP*90.)*.0015;`},
  sal:{g:`float a=fb(vP*2.2+vR*9.),b=vn(vP*42.);c=mix(vec3(.42,.40,.36),vec3(.72,.71,.67),a)*(.84+.24*b);c=mix(c,vec3(.33,.27,.20),smoothstep(.60,.75,fb(vP*1.2+5.))*.5);rg=.6;H=a*.05+b*.008;`},
  pena:{g:`c=mix(vec3(.60,.60,.58),vec3(.20,.215,.23),smoothstep(.25,.75,vNW.y+.3*(vR-.5)));`},
- opaco:{r:.95,g:`c=vC*(.8+.4*fb(vP*5.));`},breu:{r:1,g:`c=vec3(.010,.009,.008);`},
+ opaco:{r:.95,g:`c=vC*(.8+.4*fb(vP*5.));`},pelo:{r:.9,g:`c=mix(vec3(.045,.040,.036),vec3(.20,.13,.075),step(.5,vR))*(.7+.5*vn(vP*60.));`},bronze:{m:.8,r:.5,g:`float a=fb(vP*6.+vR*9.);c=mix(vec3(.16,.105,.045),vec3(.07,.13,.105),smoothstep(.42,.66,a));rg=mix(.42,.8,a);mt=mix(.85,.2,smoothstep(.42,.66,a));H=a*.004;`},breu:{r:1,g:`c=vec3(.010,.009,.008);`},
  longe:{r:1,g:`float a=fb(vP*.03);c=mix(vec3(.060,.066,.040),vec3(.115,.105,.064),a)*(.6+.8*fb(vP*.15));`},
 });

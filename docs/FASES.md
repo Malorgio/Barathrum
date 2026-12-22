@@ -23,7 +23,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
-| Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
+| Salmoura | 3, cidade inteira em prévia | Fase 4: interiores, maré, noite e som |
 | Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
@@ -131,13 +131,13 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 
 | Fase | O que entra | Estado |
 |---|---|---|
-| 1 | Canais, palafitas, mercado, salinas, farol | **Espera Felipe:** planta e clima |
-| 2 | Canal do Sino: passarela, ponte, casa e barco | Em obra em `previas/salmoura/trecho/` |
-| 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Por fazer |
+| 1 | Canais, palafitas, mercado, salinas, farol | Feita, aprovada |
+| 2 | Canal do Sino: passarela, ponte, casa e barco | Feita em `previas/salmoura/trecho/` |
+| 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Feita em `previas/salmoura/cidade/` |
 | 4 | Interiores, maré, gente, noite de sino de névoa | Por fazer |
 | 5 | Auditoria | Por fazer |
 
-Perguntas: farol baixo ou alto? Uma capela ou duas?
+Seguiu o recomendado, Felipe pode mudar: farol baixo, de sino, e duas capelas.
 
 ### Hrafnvik, a dos Corvos
 [HRAFNVIK.md](HRAFNVIK.md) · `previas/hrafnvik/` · cidade nova, nada no jogo

@@ -165,14 +165,43 @@ Contagem só do que a câmera vê, sem sombra nem reflexo. Não é medição de 
 
 **Fica para depois:** as casas são só fachada, sem interior; a Capela dos Afogados aparece ao fundo como volume; mercado, armazéns, salinas e farol não estão no trecho; não há gente nem som. A colisão ainda precisa ser ligada ao código do jogo.
 
+## Fase 3: a cidade inteira
+
+Prévia em `previas/salmoura/cidade/`, com 13 fotos em `imagens/`. Usa as peças e os materiais do trecho na planta toda: canais, mercado, lota, balança, cais e três armazéns, salinas, capela, farol, Capela dos Afogados, 40 casas e barcos. Nada está no jogo. Seguiu o recomendado: farol de sino baixo e duas capelas.
+
+**Mudou na planta:**
+
+- Entrou a Prancha das Salinas: antes não se chegava às salinas a pé.
+- A rua do cais estava solta da rua ao lado, com 3 m de vão. Agora liga.
+- A escada de água do cais saía para fora da tábua. Foi virada para o canal.
+- Na boca do Canal das Redes, um barco amarrado sob a ponte fechava a passagem. Foi 7 m canal adentro. Isso muda uma amarração no trecho da fase 2, que passou de novo nos testes.
+
+**Colisão da cidade** (`cidade/dados/colisao.txt`): portas das 40 casas e dos 3 armazéns, escadas, 10 pontes, 5 plataformas, altar da capela, farol e os 39 tanques, alcançados a pé desde a estrada; 6.000 corridas sem furo; canoa nos cinco canais e barco de pesca nos dois largos; câmera sob as 10 pontes. No Beco d'Água a canoa larga do sexto ponto, porque a ponta tem barco amarrado.
+
+**O que cada vista desenha**, contando só o que está no quadro e sem os passes de sombra e reflexo. Não é FPS:
+
+| Vista | Triângulos | Desenhos | Teto proposto |
+|---|---|---|---|
+| Ponte, do barco | 589 mil | 189 | 450 mil / 140 |
+| Lota | 564 mil | 149 | 500 mil / 150 |
+| Canal | 552 mil | 182 | 450 mil / 140 |
+| Beco | 544 mil | 147 | |
+| Mercado | 513 mil | 143 | 500 mil / 150 |
+| Farol | 281 mil | 127 | 300 mil / 90 |
+| Salinas | 180 mil | 70 | 250 mil / 70 |
+
+Canal e ponte passam do teto; farol passa só em desenhos. Enxugar fica para a etapa de FPS.
+
+**Falta:** interiores, maré, noite andada e som (fase 4); auditoria (fase 5); gente e rotinas depois.
+
 ## Próximas fases, na ordem nova
 
 Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas e rotinas depois.
 
 | Fase | Entra | Fica para depois |
 |---|---|---|
-| 2 (feita, falta aprovar) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
-| 3 | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
+| 2 (feita) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
+| 3 (feita, em prévia) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
 | 4 | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
 
@@ -186,8 +215,8 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Para continuar em outra conta
 
-- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, com vistas e testes.
-- **Espera o Felipe:** aprovar a fase 2 para abrir a fase 3; farol baixo ou alto; duas capelas ou uma.
-- **Falta:** fases 3 a 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino; fase 3, cidade inteira em `previas/salmoura/cidade/`, com vistas e testes. Branch `salmoura/canal-do-sino`.
+- **Seguiu o recomendado, Felipe pode mudar:** farol baixo, de sino; duas capelas.
+- **Falta:** fases 4 e 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.

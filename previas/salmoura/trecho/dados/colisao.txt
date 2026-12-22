@@ -1,18 +1,16 @@
-Conferido em 22/12/2026
-ok    portas alcançadas a pé desde a estrada: 25 de 25; 3785 m² pisáveis
+ok    portas alcançadas a pé desde a estrada: 25 de 25; 3749 m² pisáveis
 ok    subir o degrau e parar na varanda, diante da porta: 25 de 25
 ok    descer a escada até a água: 2 de 2
 ok    ruas sem trecho entupido: todas
-TUDO PASSOU (3 s)
-ok    corrida contra barreira a 30 quadros/s: 2500 corridas, 0 furos; paradas: beira 30839, queda 2631, alto 3523, guarda-corpo 2767, peça 2777, parede 1824
-ok    corrida contra barreira a 8 quadros/s (engasgo): 2500 corridas, 0 furos; paradas: beira 8173, peça 850, alto 1146, guarda-corpo 670, parede 672, queda 756
+TUDO PASSOU (16 s)
+ok    corrida contra barreira a 30 quadros/s: 2500 corridas, 0 furos; paradas: beira 31278, alto 3602, peça 3079, capela 1864, parede 1439, queda 2425, guarda-corpo 2018
+ok    corrida contra barreira a 8 quadros/s (engasgo): 2500 corridas, 0 furos; paradas: beira 8640, peça 871, guarda-corpo 550, alto 1079, queda 797, parede 630, capela 326
 ok    guarda-corpo da Ponte da Chegada: 228 investidas, 0 saídas
-TUDO PASSOU (7 s)
+TUDO PASSOU (26 s)
 ok    canoa, remador sentado pelo Canal do Sino, com 14 barcos amarrados: 46/46 pontos, 0 toques, 24 passos sob a Ponte da Chegada com gente de pé em cima a 2.85 m
 ok    barco de pesca, gente sentada pelo Canal do Sino, com 14 barcos amarrados: 46/46 pontos, 0 toques, 24 passos sob a Ponte da Chegada com gente de pé em cima a 2.85 m
 ok    canoa, remador em pé pelo Canal do Sino, com 14 barcos amarrados: 46/46 pontos, 0 toques, 24 passos sob a Ponte da Chegada com gente de pé em cima a 2.85 m
-ok    barco solto contra margem, casco e ponte: 250 saídas, 0 furos; paradas: margem 28031, casco 18922
-TUDO PASSOU (2 s)
+ok    barco solto contra margem, casco e ponte: 250 saídas, 0 furos; paradas: margem 28031, casco 18907
+TUDO PASSOU (15 s)
 ok    câmera do barco sob as pontes: 1820 posições, 0 dentro do tabuado; braço mais curto 0.9 m; 3 vezes vira visão de olho; maior salto 4.4 m por 15 cm (o jogo tem de amaciar)
-TUDO PASSOU (1 s)
-ok    pé contra tábua desenhada: 1500 pontos, 1498 a menos de 9 cm; os 2 outros são tábuas que faltam de propósito
+TUDO PASSOU (10 s)

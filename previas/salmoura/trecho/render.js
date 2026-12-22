@@ -14,8 +14,8 @@ const CEU=`  float hh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);
 export const AG={tR:{value:null},mR:{value:new T.Matrix4()},cam:{value:V(0,0,0)},sol:{value:V(0,1,0)},cS:{value:V(1,1,1)},cA:{value:V(1,1,1)},cB:{value:V(1,1,1)},sd:{value:0},cL:{value:V(1,1,1)}};
 export const aguaMat=(cor,ond,fundo,jan)=>new T.ShaderMaterial({uniforms:{...AG,cor:{value:V(...cor)},ond:{value:ond},tF:{value:fundo},jF:{value:new T.Vector4(...jan)}},side:T.DoubleSide,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`varying vec3 P;uniform sampler2D tR;uniform mat4 mR;uniform vec3 cam,sol,cS,cA,cB,cor,cL;uniform float sd,ond;uniform sampler2D tF;uniform vec4 jF;
   ${CEU}
-  float fu(vec2 p){vec2 q=(p-jF.xy)/jF.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return -2.;vec2 t=q*256.-.5,f=fract(t);t=floor(t);
-   #define FF(a,b) texelFetch(tF,ivec2(clamp(t+vec2(a,b),0.,255.)),0).r
+  float fu(vec2 p){vec2 q=(p-jF.xy)/jF.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return -2.;float tn=float(textureSize(tF,0).x);vec2 t=q*tn-.5,f=fract(t);t=floor(t);
+   #define FF(a,b) texelFetch(tF,ivec2(clamp(t+vec2(a,b),0.,tn-1.)),0).r
    return mix(mix(FF(0,0),FF(1,0),f.x),mix(FF(0,1),FF(1,1),f.x),f.y);}
   float al(vec2 p){return n2(p*vec2(1.7,2.3))*.5+n2(p*vec2(4.1,3.3)+7.)*.27+n2(p*9.3+3.)*.13+n2(p*21.)*.05;}
   void main(){vec3 d=normalize(P-cam);float D=length(P-cam);vec2 p=P.xz;float ab=smoothstep(135.,175.,p.y)+smoothstep(95.,130.,p.x);float cal=smoothstep(.30,.68,fb(p*.09+4.));float A=ond*mix(.035,.105,cal)*(1.+1.6*ab);A*=1./(1.+D*.012);

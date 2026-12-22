@@ -43,6 +43,7 @@ const TABUAS=beira('sino',.05,.40,-1,1.9,[1.35,1.7,1.45,1.35,1.05,1.45]),BEIRAN=
 const parte=(R,id,nome,c,l,w)=>{let m=1e9,k=0;R.forEach((p,i)=>{const d=perto(CANAIS[c].L,p[0],p[1]).d;if(d<m){m=d;k=i;}});const a=R[k-1],b=R[k+1],n=hyp(b[0]-a[0],b[1]-a[1]),p={id,nome,c,u:R[k][0],v:R[k][1],d:[(b[0]-a[0])/n,(b[1]-a[1])/n],l,w,h0:1.35,h1:1.35,hc:1.95};PONTES.push(p);const S=q=>((q[0]-p.u)*p.d[0]+(q[1]-p.v)*p.d[1])/(l/2),g=Math.round(6/1.5),f=(q,i,j)=>[q[0],q[1],mix(1.35,q[2],Math.min(1,Math.abs(i-j)/g))];
  const i0=R.findIndex((q,i)=>i<k&&S(q)>-.98&&hyp(q[0]-p.u,q[1]-p.v)<l),i1=R.findLastIndex((q,i)=>i>k&&S(q)<.98&&hyp(q[0]-p.u,q[1]-p.v)<l);return[R.slice(0,i0+1).map((q,i)=>f(q,i,i0)),R.slice(i1).map((q,i)=>f(q,i,0))];};
 const[T1,T2]=parte(TABUAS,'becoO1','Pontilhão da Rua','becoO',7.6,3.2),[B1,B2]=parte(BEIRAN,'becoL2','Pontilhão da Beira','becoL',7.4,2.4);
+const CAIS=beira('sal',.50,.80,-1,2.7,[1.05,1.05,1.05,1.05]);
 export const RUAS=[
  {id:'rampa',w:3.6,L:[[.3,-7,.36],[.3,-1,1.05],[1.2,5,1.35]]},
  {id:'tabuas',nome:'Rua das Tábuas',w:3.2,L:[[1.2,5,1.35],[5.2,9,1.35],...T1]},{id:'tabuas2',w:3.2,L:T2},
@@ -54,11 +55,12 @@ export const RUAS=[
  {id:'fora2',w:2.0,L:nivel(curva([fim('becoL1',1),[47,28],[52,30],[59,36],[62,44],[61,53.5]]),[1.35,1.7,1.35,1.1,1.4])},
  {id:'sal',nome:'Rua do Sal',w:2.6,L:nivel(curva([[1.2,5],[-12,6],[-30,10],[-46,12.5],[-60,16],[-74,14.5]]),[1.35,1.6,1.3,1.75,1.35,1.7])},
  {id:'sal2',w:2.6,L:nivel(curva([[-74,14.5],[-85,11.5],[-96,8],[-105.5,7]]),[1.7,1.6,1.1,.80])},
+ {id:'sal3',nome:'Prancha das Salinas',w:1.6,L:[[-105.5,7,.80],[-109.2,4.0,.78],[-112.2,2.5,.77],[-114.9,2.2,.76]]},
  {id:'miolo',nome:'Travessa das Velas',w:2.2,L:nivel(curva([[-31,10],[-30.5,17],fim('becoO2',-1)]),[1.32,1.7,1.35])},
  {id:'miolo2',w:2.6,L:nivel(curva([fim('becoO2',1),[-32.5,40],[-33,50]]),[1.35,1.7,2.15])},
- {id:'cais',nome:'Cais do Sal',w:5.2,L:beira('sal',.50,.80,-1,2.7,[1.05,1.05,1.05,1.05])},
+ {id:'cais',nome:'Cais do Sal',w:5.2,L:CAIS},
  {id:'cais2',w:2.4,L:nivel(curva([fim('becoO3',1),[-52,63],[-46.5,63]]),[1.05,1.2,1.45])},
- {id:'liga1',w:3,L:[[...fim('becoO3',-1),1.05],[-65.6,57.7,1.05]]},
+ {id:'liga1',w:3,L:[[...fim('becoO3',-1),1.05],[-65.6,57.7,1.05],[CAIS[1][0],CAIS[1][1],1.05]]},
  {id:'liga2',w:2.6,L:[[...fim('capela',1),1.35],[-1.2,65.8,1.45]]},
  {id:'liga4',w:3.2,L:[[...fim('balsa',-1),1.45],[-31.4,76.5,1.45]]},
  {id:'liga3',w:2.6,L:[[...fim('balsa',1),1.35],[-29.5,93.5,1.35]]},
@@ -81,7 +83,7 @@ export const ESC=[
  {id:'cap',a:[-1.2,65.6,1.45],b:[.6,69.6,N.capela],w:3.0},
  /* escadas que descem para a água: a troca de camada acontece no pé delas */
  {id:'aguaCheg',agua:1,a:[8.9,13.2,.18],b:[6.4,13.2,1.4],w:1.5},{id:'aguaLota',agua:1,a:[-15.6,74,.18],b:[-18.6,74,N.lota],w:2.2},{id:'aguaCap',agua:1,a:[-8.0,79.5,.18],b:[-4.4,79.5,N.capela],w:2.6},
- {id:'aguaRedes',agua:1,a:[27.6,50.6,.18],b:[27.9,53.6,1.45],w:1.4},{id:'aguaFarol',agua:1,a:[-34.0,130,.18],b:[-37.6,130,N.farol],w:2.0},{id:'aguaCais',agua:1,a:[-77.0,54.6,.18],b:[-79.0,51.9,1.05],w:1.8}].filter(e=>e.w);
+ {id:'aguaRedes',agua:1,a:[27.6,50.6,.18],b:[27.9,53.6,1.45],w:1.4},{id:'aguaFarol',agua:1,a:[-34.0,130,.18],b:[-37.6,130,N.farol],w:2.0},{id:'aguaCais',agua:1,a:[-77.2,52.9,.18],b:[-75.7,50.7,1.05],w:1.8}].filter(e=>e.w);
 /* ================= CONSTRUÇÕES ================= */
 /* casa: [id, tipo de hoje, rua, posição na rua 0–1, lado, largura, fundo, pé-direito até o beiral, andares, telhado, giro] */
 const F=(id,tipo,rua,s,lado,w,d,h,and,tel,g=0)=>({id,tipo,rua,s,lado,w,d,h,and,tel,g});
