@@ -16,7 +16,7 @@ Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia
 ## Regras de Felipe
 
 - Responder em português. Felipe dirige e aprova; **nada entra no jogo sem prévia aprovada**, fase por fase.
-- Enviar ao GitHub e juntar na `main` só com a ordem dele.
+- Enviar ao GitHub e juntar na `main` só com a ordem dele, com uma exceção que ele deixou como padrão em 22/12: **quando faltarem 5% da sessão de 5 horas**, cada sessão envia ao GitHub o que tem pronto e atualiza este arquivo e o `FASES.md` para a outra conta. Vale para código, prévias e documentos; não autoriza pôr prévia não aprovada dentro do jogo. No Claude do Mac, o uso se lê com `get_usage`; não há aviso automático, então confira entre uma etapa e outra.
 - Nunca mexer em `/Applications/Barathrum.app` nem nos saves. Testar em cópia, com perfil separado.
 - Alvo: MacBook Air M1 a 30 FPS. Não dizer "otimizado" sem medir.
 - Texturas em foto CC0 ou pintura de qualidade, com licença registrada. Modelos do Sketchfab só CC BY ou CC0, com crédito em `CREDITOS.md` e `REFERENCIAS-EDIFICIOS.md`. Felipe deu permissão permanente para buscar e baixar lá sem perguntar caso a caso, relatando arquivo e tamanho; quem entra na conta do Sketchfab é ele. Prefira o GLB com textura de 1024. Depois de uns 16 pedidos seguidos o site bloqueia por um tempo.
@@ -32,7 +32,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 | Frente | O que decidir | Onde ver |
 |---|---|---|
-| Ilha | a costa e o relevo em 3D (o plano B do mapa já foi escolhido) | `previas/ilha-fase2/` |
+| Ilha | o Rio do Maciço acaba numa gruta, e não no lago de Salmoura como no mapa: chegar lá cortaria 160 m de serra aprovada (costa e relevo aprovados em 22/12) | `previas/ilha-fase2/` |
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Ferrugal | o trecho da fase 2; anões próprios; galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
@@ -46,7 +46,11 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 1. **Telas, fase 2:** prévia aprovada por Felipe em 22/12. Levar para o jogo pela lista do `LEIA.md` de `previas/telas-fase2/` (em obra; veja `FASES.md`, seção 1).
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
-3. **Ilha:** com o relevo em 3D aprovado, fechar a fase 2 (leito dos rios, cortes das estradas) e levar ao jogo com `previas/ilha-fase2/remenda.py`.
+3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:
+   1. Monte a prévia numa pasta vazia: `python3 previas/ilha-fase2/remenda.py` e depois `python3 previas/ilha-fase2/monta.py <pasta>` (a pasta é apagada antes).
+   2. Fotografe a garganta do Degelo (−2900, −1300), o vau (1240, 906), a gruta (1652, 1513) e os biomas: brejo (−2520, 2200), cinza (5650, −2700), areia (5940, 2900), gelo (720, −2600). Olhe se a borda reta entre o chão de perto e o de longe sumiu, a partir de (3700, −2430).
+   3. Meça de novo os cortes das estradas de Ferrugal e Ukhumar (eram 74 e 58 m) e ande as quatro estradas com a colisão do jogo.
+   4. Mostre as fotos a Felipe. Só com o sim dele leve ao jogo.
 4. **Cidades:** seguir a fase aberta de cada uma e só depois encostar no terreno novo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
 5. **Aurelia** (fase 4 aprovada em 22/12): reduzir o peso (374 MB de texturas, até 1,6 milhão de triângulos por vista) e levar para o jogo na Planície da Cinza, quando o chão da ilha estiver pronto. Reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
