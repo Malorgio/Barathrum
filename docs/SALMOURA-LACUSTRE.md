@@ -16,7 +16,7 @@ Coordenadas: u = x + 300 (leste), v = z − 2200 (sul). Alturas sobre a água do
 | 2.655 m² de tábua, 98% num único nível, a 1,28 m da água | 2.660 m² em níveis de 0,05 a 2,85 m; a faixa de 25 cm mais comum tem cerca de um terço da área |
 | Praça plana de 23 × 19,5 m | Sai. Vira lota, mercado e balança, em três alturas |
 | 16 casas, 5,9–9,4 × 5,1–7,0 m, pé-direito 2,9–3,5 m | Ficam as 16, com o mesmo dono, porta e quarto, maiores e em outro ponto (de 14 a 105 m). Entram 24 casas novas |
-| 12 moradores adultos, crianças, horário por porta | Ficam. Rotas e pontos de parada são refeitos na fase 3 |
+| 12 moradores adultos, crianças, horário por porta | Ficam. Rotas e pontos de parada são refeitos depois das cidades prontas |
 | Farol de 19 m em (10,6; 127) | Sai. Entra o farol de sino, 13,6 m, em (−43,6; 129,6) |
 | Capela dos Afogados, com a missão da tábua e o chefe | **Fica no lugar.** A capela de pescador é outra, nova |
 | Mastro das contas e fogo de descanso | Vão para a Balança do Sal |
@@ -74,7 +74,7 @@ Barco de mastro para na baía. São dez pontes, com rampa de até 25°.
 
 - **Exigência de terreno:** o fundo cai a 11,35 m sob a cidade de hoje, fundo demais para estaca crível. A proposta pede um **baixio de lodo** só ali (u −128 a 104, v −4 a 150): −2 m sob a cidade, −2 a −3 m nos canais, bancos de junco à flor d'água. Fora disso, o terreno fica como está.
 - **Bacia da chegada:** o canal entra 3,6 m terra adentro, a leste da estrada.
-- **Ilha:** a maior diferença que a sessão da ilha fez no chão perto daqui é de 2,69 m, em (−408; 2060), fora da cidade. Não há conflito no traçado.
+- **Ilha:** medido de novo sobre o terreno já em commit (`ee216fa`). Entre x −440 e −190 e z 2150 e 2480, onde fica a cidade, nenhum ponto mudou mais de 5 cm. Estrada, margem, fundo, casas, farol e capela deram os mesmos números. A maior diferença no entorno segue sendo 2,69 m, em (−408; 2060), no ramal da trilha nova para a orla.
 - **Mar:** tem a mesma altura do lago, mas há de 1.050 a 1.115 m de terra entre os dois, sem ligação. A maré da fase 4 (±0,25 m) seria do próprio lago; ligar ao mar é outra obra.
 
 ## Alturas e o que se vê
@@ -104,15 +104,15 @@ A cena do concept tem cerca de 8,3 milhões de triângulos e 150 a 250 desenhos 
 | Salinas | 250 mil | 70 |
 | Farol | 300 mil | 90 |
 
-Mais o reflexo da água, que redesenha parte da cena: propor meia resolução e só o que está perto. Tudo a medir no M1 na fase 2. A Salmoura atual já registrou 37,5 FPS de média na estrada e 24,3 no pior trecho.
+Mais o reflexo da água, que redesenha parte da cena: propor meia resolução e só o que está perto. A medição de FPS fica para depois da modelagem, por ordem do Felipe; até lá estes tetos guiam os níveis de detalhe e não valem como desempenho declarado.
 
 ## O que serve e o que falta
 
 | | Já temos | Falta |
 |---|---|---|
 | Modelos | barril, cesto, balde, pote, jarra, lampião; junco, saco, caixote e banca do pacote de Ukhumar | barco trincado, rede, peixe, âncora, gaivota, gato, roldana e roda de guindaste |
-| Texturas | madeira, casca, lama, rocha e pedra de calçamento (Poly Haven); fotos da fase 2 de Ukhumar (ambientCG) | tábua alcatroada, junco de telhado, telha gasta, sal, rede |
-| Sons | passos na tábua, respingo, nado, margem, casco, corrente, sinos de igreja, gato, vento; gaivota e praia na sessão da ilha, sem commit | água batendo em estaca, barco rangendo, remo, corda, guindaste, vozes de mercado de peixe, sino de névoa |
+| Texturas | madeira, casca, lama, rocha e pedra de calçamento (Poly Haven); fotos do teste de Ukhumar (ambientCG); chão, rocha com musgo e muro antigo da prévia da ilha (Poly Haven) | tábua alcatroada, junco de telhado, telha gasta, sal, rede |
+| Sons | passos na tábua, respingo, nado, margem, casco, corrente, sinos de igreja, gato, vento; gaivota, praia, rochedo e mar aberto, da ilha | água batendo em estaca, barco rangendo, remo, corda, guindaste, vozes de mercado de peixe, sino de névoa |
 
 Nenhum modelo foi baixado nesta fase.
 
@@ -130,7 +130,18 @@ Nenhum modelo foi baixado nesta fase.
 2. Farol baixo, como no texto, ou alto, como na imagem de noite.
 3. Duas capelas (a nova e a dos Afogados, que guarda a missão) ou uma só.
 
-A fase 2 seria um trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco que passa por baixo, com texturas finais e FPS medido.
+## Próximas fases, na ordem nova
+
+Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas e rotinas depois.
+
+| Fase | Entra | Fica para depois |
+|---|---|---|
+| 2 | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
+| 3 | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
+| 4 | Interiores, maré, noite e som do lugar | gente |
+| 5 | Auditoria de imagem e colisão | |
+
+Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A Salmoura do jogo só é trocada quando isso estiver pronto, para nenhuma missão ficar sem dono.
 
 ## Origem do que foi usado
 
