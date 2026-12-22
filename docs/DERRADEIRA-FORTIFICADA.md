@@ -85,7 +85,7 @@ Está pesado demais para o jogo: cada telha é uma peça e não há nível de de
 | Igreja fortificada | 600 mil | 150 |
 | Cemitério | 350 mil | 90 |
 
-A fase 2 confirma ou corrige esses números no M1, com um trecho da rua.
+Medido na fase 2: ver [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md).
 
 ## Modelos e texturas
 

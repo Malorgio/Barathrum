@@ -88,6 +88,12 @@ Todas de [Poly Haven](https://polyhaven.com), licença CC0:
 - [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01)
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 
+Só na prévia de Derradeira (`previas/derradeira/fase2/fotos/`), ainda fora do jogo, também Poly Haven, CC0:
+
+- [rough_plaster_broken](https://polyhaven.com/a/rough_plaster_broken)
+- [clay_roof_tiles_03](https://polyhaven.com/a/clay_roof_tiles_03)
+- [brown_mud_03](https://polyhaven.com/a/brown_mud_03)
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.
