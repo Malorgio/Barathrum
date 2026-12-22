@@ -1,6 +1,6 @@
 # Arredores de Aldermere
 
-Prévia 3D fora do jogo, **feita de novo em 22/12/2026 e ainda não aprovada por Felipe**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha; lotes, rio e lugares de `previas/arredores-mapa/arredores.json`; casas, igreja e materiais da vila aprovada (`previas/vila-nevoeiro/`).
+Prévia 3D fora do jogo, **feita de novo e aprovada por Felipe em 22/12/2026**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha; lotes, rio e lugares de `previas/arredores-mapa/arredores.json`; casas, igreja e materiais da vila aprovada (`previas/vila-nevoeiro/`).
 
 ## O que há
 
