@@ -12,7 +12,7 @@ Cada fase termina numa prévia em tamanho real, aprovada antes da fase seguinte.
 | 2. Biblioteca de texturas PBR | parede de prova feita com materiais procedurais provisórios; fotos CC0 por baixar |
 | 3. Peças do kit com relevo, encaixe e colisão | por fazer |
 | 4. Lineup pobre, média e rica, comparado com o concept | por fazer |
-| 5. Rua e praça enlameadas com mercado, carroça, poça e lampião | por fazer |
+| 5. Rua e praça enlameadas com mercado, carroça, poça e lampião | feito no jogo (21/12), com texturas procedurais provisórias |
 | 6. Vila da neblina montada com o kit | por fazer |
 | 7. Cinco cidades com identidade própria | por fazer |
 | 8. Indoor, rotina e noite trancada | por fazer |
@@ -61,3 +61,26 @@ Script: `ferramentas/kit_parede_de_prova.py` (Blender 5.3, Cycles). Prévias: `p
 A peça é de render, não de jogo: só a parede passa de 400 mil triângulos, e a palha é feita de fios. Para entrar no jogo, o relevo precisa ser assado em mapas de normal e AO sobre uma malha leve, e a palha virar cards com alpha. FPS no M1 não foi medido.
 
 **Limites vistos na prévia:** pedra com cara de almofada e veio desenhado, madeira com cara de pintura, reboco limpo demais e palha que lê como pelo de perto. São os pontos que a foto CC0 resolve.
+
+## Fase 5: rua e praça enlameadas
+
+Módulo `src/v8/89w-lama.js`. Prévias: `previas/87` a `90`.
+
+O chão já tinha barro, pedra e poça no shader do terreno, mas o mapa de mistura tem 42 cm por pixel. O módulo acrescenta o que só aparece na escala do pé, sempre com causa:
+
+- **Sulco de roda:** nas seis ruas de carroça, da feira até uns 14 m fora do anel. São duas passadas, a de hoje e uma mais apagada; a largura varia e há falhas. No meio, a pisada do boi. Sobre a pedra o sulco é só sujeira, e no meio da praça some.
+- **Lama pisada:** na frente das quatro bancas, na borda da praça onde a pedra acaba, nos portões das ruas de carroça e onde a rua de terra vira pedra.
+- **Goteira:** uma linha sob cada beiral das casas da vila. O `88b-casas.js` agora exporta `V8.goteiras`, com centro, giro, largura e distância do beiral.
+- **Poça:** só onde o chão quase não cai (no máximo 7,5 cm de desnível). Fica no fundo do sulco, na lama e na goteira, e sempre tem beira de barro molhado. Reflete o céu, encrespa com a chuva e corre com o vento.
+- **Carroças:** são duas, de duas rodas, com os varais no chão.
+  - Uma descarrega caixotes e cestos na banca da horta, com um caixote já no chão.
+  - A outra está atolada na rua de Salmoura: roda esquerda afundada, tábua socada, pedra de calço e barris no leito.
+  - As duas seguram o passo.
+- **Lampião:** nas bancas do pão e do peixe, num braço de ferro com mão-francesa. Acende do fim da tarde até o dia firmar, como os dos portões.
+- **Clima:** a lama escurece e brilha com a umidade (`V8.wet`).
+
+**Custo:** 22 mil triângulos em quatro malhas de decalque (lama, goteira, sulco, água), mais uma malha por material das carroças e dos lampiões; nenhuma luz nova. Na cena da praça, isso soma uns 10 desenhos aos 427 e 22 mil triângulos aos 1,25 milhão. O FPS não foi medido.
+
+**Testado no app copiado:** as rotas dos moradores às 7h, 12h e 18h não tiveram falha nem gente presa, e o console ficou sem erros.
+
+**Limites:** as texturas são procedurais, feitas no próprio módulo, como a parede de prova da fase 2. A foto CC0 continua esperando o download. De longe, os sulcos da rua de terra ainda leem um pouco como linha.

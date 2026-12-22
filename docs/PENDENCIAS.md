@@ -142,7 +142,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] 2. Biblioteca de texturas PBR com fonte, licença e crédito (parede de prova feita com materiais procedurais provisórios; fotos CC0 por baixar)
 - [ ] 3. Peças do kit com relevo, encaixe e colisão
 - [ ] 4. Lineup pobre, média e rica, comparado com o concept
-- [ ] 5. Rua e praça enlameadas com mercado, carroça, poça e lampião
+- [x] 5. Rua e praça enlameadas com mercado, carroça, poça e lampião (21/12; texturas procedurais provisórias; FPS não medido)
 - [ ] 6. Vila da neblina montada com o kit
 - [ ] 7. Cinco cidades com identidade própria
 - [ ] 8. Indoor, rotina e noite trancada
