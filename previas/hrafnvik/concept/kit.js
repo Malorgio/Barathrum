@@ -15,20 +15,20 @@ vec3 fo(sampler2D t,vec2 u){vec2 w=mat2(.80,.60,-.60,.80)*u*.613+.37;float k=smo
 vec3 tri(sampler2D t,vec3 p,vec3 a,float s){a=pow(a,vec3(3.));a/=a.x+a.y+a.z;vec3 c=vec3(0.);if(a.x>.04)c+=a.x*fo(t,p.zy*s);if(a.y>.04)c+=a.y*fo(t,p.xz*s);if(a.z>.04)c+=a.z*fo(t,p.xy*s);return c;}
 float lu(vec3 c){return dot(c,vec3(.33));}
 /* rocha de fiorde: gnaisse em bandas deitadas, fenda em pé, escorrido de água */
-vec3 rocha(vec3 p,vec3 n,out float H,out float mol){vec3 a=abs(n);float r=lu(tri(tRoc,p,a,.11)),r2=lu(tri(tRoc,p+9.,a,.62));float ba=fb(vec3(p.x*.018,p.y*.16+fb(p*.02)*3.,p.z*.018));vec3 c=mix(vec3(.105,.108,.112),vec3(.245,.24,.228),smoothstep(.34,.66,ba));
- c*=.42+7.*r+4.*r2;c*=.72+.55*fb(p*vec3(.05,.03,.05));float ve=fb(vec3(p.x*.55,p.y*.02,p.z*.55));mol=smoothstep(.52,.68,ve)*(1.-a.y);c*=1.-.62*mol;c=mix(c,vec3(.20,.205,.17)*(.7+.6*r2*8.),smoothstep(.6,.72,fb(p*.7+3.))*.28);H=r*.55+r2*.10;return c;}`;
+vec3 rocha(vec3 p,vec3 n,out float H,out float mol){vec3 a=abs(n);float r=lu(tri(tRoc,p,a,.11)),r2=lu(tri(tRoc,p+9.,a,.62));float ba=fb(vec3(p.x*.018,p.y*.16+fb(p*.02)*7.+fb(p*.09)*1.4,p.z*.018));vec3 c=mix(vec3(.135,.137,.138),vec3(.225,.219,.206),smoothstep(.30,.70,ba))*(.75+.5*vn(p*vec3(.4,.9,.4)));
+ c*=.52+5.2*r+3.*r2;c*=.72+.55*fb(p*vec3(.05,.03,.05));float fe=fb(vec3(p.x*.17,p.y*.022,p.z*.17)+5.);fe=smoothstep(.022,.0,abs(fe-.5))*(1.-a.y);c*=1.-.22*fe;float ve=fb(vec3(p.x*.55,p.y*.02,p.z*.55));mol=smoothstep(.52,.68,ve)*(1.-a.y);c*=1.-.62*mol;c=mix(c,vec3(.20,.205,.17)*(.7+.6*r2*8.),smoothstep(.6,.72,fb(p*.7+3.))*.28);H=r*.8+r2*.14-fe*.03;return c;}`;
 /* madeira: x local é o comprimento da peça */
 const MAD=(claro,escuro,ex='')=>`vec2 mu=UVM==1?vU:(abs(vNL.y)>.7?vL.zx:(abs(vNL.z)>.7?vL.yx:vL.zy*4.));vec2 q=vec2(mu.x*1.7+vR*7.3,mu.y*.52+vR*13.7);vec3 f=texture2D(tMad,q).rgb;float g=lu(f)*6.4;float fi=vn(vec3(mu.x*70.,mu.y*2.2,vR*50.));
  c=mix(${escuro},${claro},clamp(g*.62*(.55+.8*vR)+.12*(fi-.5),0.,1.));c*=.72+.5*fb(vP*1.7);H=g*.006+fi*.0016;${ex}`;
 export const MATS={
  chao:{r:.96,cor:1,g:`float sl=vNW.y;float a=fb(vP*.05),b=fb(vP*.33),d=fb(vP*1.9);vec3 gr=fo(tGra,vP.xz*.23);gr=mix(vec3(lu(gr)),gr,.62)*vec3(.46,.50,.30);gr=mix(gr,vec3(.17,.125,.062)*(.5+2.2*lu(gr)*2.),smoothstep(.42,.64,a)*.75);gr*=.5+.95*b;
    vec3 te=fo(tTer,vP.xz*.36);te=mix(vec3(lu(te)),te,.45)*vec3(.62,.54,.44)*(.6+.8*b);
-   float Hr,mo;vec3 ro=rocha(vP,vNW,Hr,mo);float s=smoothstep(.80,.62,sl+.20*(b-.5));
+   float Hr,mo;vec3 ro=rocha(vP,vNW,Hr,mo);float s=smoothstep(.87,.72,sl+.16*(b-.5));
    c=mix(gr,te,smoothstep(.30,.70,vC.y+(d-.5)*.7));H=d*.03;rg=.98;
    vec3 pe=fo(tPed,vP.xz*.34);float lp=lu(pe);pe=mix(vec3(lp),pe,.35)*vec3(.40,.405,.41)*(.55+.8*b);float kp=smoothstep(.35,.65,vC.x+(d-.5)*.5);c=mix(c,pe,kp);H=mix(H,lp*.05,kp);
-   float po=smoothstep(.56,.66,fb(vP*.42+31.))*max(kp,smoothstep(.4,.8,vC.y));c*=1.-.45*po;rg=mix(mix(.95,.62,kp),.12,po);
+   float po=smoothstep(.56,.66,fb(vP*.42+31.))*max(kp,smoothstep(.4,.8,vC.y));c*=1.-.45*po;rg=mix(mix(.95,.72,kp),.34,po);
    c=mix(c,ro,s);H=mix(H,Hr,s);rg=mix(rg,mix(.86,.34,mo),s);
-   float ma=smoothstep(1.5,.2,vP.y);c*=1.-.68*ma;c=mix(c,vec3(.035,.042,.018),ma*.5*smoothstep(.4,.6,d));rg=mix(rg,.25,ma);`},
+   float ma=smoothstep(1.5,.2,vP.y);c*=1.-.68*ma;c=mix(c,vec3(.035,.042,.018),ma*.5*smoothstep(.4,.6,d));rg=mix(rg,.62,ma);`},
  pedra:{r:.92,g:`vec3 an2=abs(vNW);float r=lu(tri(tRoc,vP+vR*30.,an2,.55));float t=fb(vP*1.4+vR*20.);c=mix(vec3(.145,.147,.15),vec3(.33,.315,.285),vR)*(.45+7.5*r)*(.65+.7*t);float mu=smoothstep(.50,.72,fb(vP*1.9)+.30*max(vNW.y,0.)-.05);c=mix(c,vec3(.075,.085,.034)*(.6+.9*vn(vP*40.)),mu*.72);float ma=smoothstep(1.7,.4,vP.y);c*=1.-.6*ma;rg=mix(.92,.3,ma);H=r*.10+t*.01;`},
  alcatrao:{r:.62,g:MAD('vec3(.135,.088,.055)','vec3(.020,.0145,.011)',`float es=smoothstep(.45,.7,fb(vec3(vP.x*3.,vP.y*.3,vP.z*3.)));c*=.62+.7*es;rg=mix(.42,.80,es);`)},
  cinza:{r:.93,g:MAD('vec3(.30,.275,.235)','vec3(.062,.054,.045)',`float ma=smoothstep(1.4,.3,vP.y);c=mix(c*(1.-.6*ma),vec3(.03,.04,.016),ma*.45);rg=mix(.93,.35,ma);`)},
@@ -44,7 +44,7 @@ export const MATS={
  osso:{r:.8,g:`c=vec3(.50,.45,.36)*(.6+.6*fb(vP*5.+vR*20.));H=0.;`},
  peixe:{r:.75,g:`c=mix(vec3(.24,.19,.125),vec3(.42,.36,.26),vR)*(.6+.7*fb(vP*9.));H=0.;`},
  runa:{r:.8,g:`c=vec3(.23,.045,.032)*(.5+.9*fb(vP*4.));H=0.;`},
- opaco:{r:.95,cor:1,g:`c=vC*(.62+.4*fb(vP*5.));H=0.;`},
+ opaco:{r:.95,cor:1,g:`c=mix(vec3(lu(vC)),vC,.42)*vec3(.62,.58,.54)*(.55+.4*fb(vP*5.));H=0.;`},
  riacho:{r:.12,g:`float a=fb(vec3(vP.x*2.,vP.y*2.,vP.z*2.));c=mix(vec3(.012,.016,.017),vec3(.30,.33,.34),smoothstep(.56,.72,a));H=a*.05;`},
  breu:{r:1,g:`c=vec3(.007,.006,.005);H=0.;`},
  brilho:{r:.4,g:`c=vec3(0.);H=0.;`},
@@ -70,8 +70,8 @@ export function mat(k,op={}){const id=k+(op.uv?'uv':'');if(_m[id])return _m[id];
 /* ---- véu: fumaça, espuma e queda d'água. Cada quadro sorteia quais pontos existem; a soma dos quadros vira transparência e movimento ---- */
 export const SEM={value:0},LV={value:new T.Vector3(.5,.55,.6)};
 export const veu=(k,f)=>_m[k]||(_m[k]=new T.ShaderMaterial({name:'veu',side:T.DoubleSide,uniforms:{s:SEM,lv:LV},vertexShader:`varying vec2 v;varying vec3 p;varying float r;attribute float aR;void main(){v=uv;r=aR;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying vec2 v;varying vec3 p;varying float r;uniform float s;uniform vec3 lv;${GL}void main(){float d;vec3 c;${f}if(d<h1(gl_FragCoord.xy+fract(s)*913.7))discard;gl_FragColor=vec4(c,1.);}`}));
-export const QUEDA_=()=>veu('queda',`float a=fb(vec3(v.x*9.+r*30.,v.y*.16-s*.35,r*9.)),b=vn(vec3(v.x*38.,v.y*.7-s*1.3,r*20.));float e=smoothstep(0.,.22,v.x)*smoothstep(1.,.78,v.x);d=e*smoothstep(.30,.62,a*.75+b*.35);c=lv*(.75+.9*b);`);
-export const NEVOA_=()=>veu('nevoa',`vec2 q=v-.5;float e=smoothstep(.5,.05,length(q));d=e*smoothstep(.32,.8,fb(vec3(v*3.+r*40.,s*.15)))*.5;c=lv*.95;`);
+export const QUEDA_=()=>veu('queda',`float a=fb(vec3(v.x*9.+r*30.,v.y*.16-s*.35,r*9.)),b=vn(vec3(v.x*38.,v.y*.7-s*1.3,r*20.));float e=smoothstep(0.,.22,v.x)*smoothstep(1.,.78,v.x);d=e*(.25+.75*smoothstep(.36,.62,a*.7+b*.35))*.85;c=lv*(.55+.75*b);`);
+export const NEVOA_=()=>veu('nevoa',`vec2 q=v-.5;float e=smoothstep(.5,.05,length(q));d=e*smoothstep(.32,.8,fb(vec3(v*3.+r*40.,s*.15)))*.95;c=lv*.95;`);
 export const FUMO_=()=>veu('fumo',`float w=.10+.30*v.y;float x=(v.x-.5)+(fb(vec3(v.y*2.6+r*30.,1.,s*.05))-.5)*.55*v.y;float e=smoothstep(w,0.,abs(x));d=e*smoothstep(1.,.35,v.y)*smoothstep(0.,.03,v.y)*(.25+.75*fb(vec3(v.x*5.,v.y*7.+r*20.,s*.12)))*.75;c=lv*.62;`);
 /* ================= JUNTAR ================= */
 export const raiz=new T.Group();const L=new Map(),M4=T.Matrix4,Q=new T.Quaternion(),E_=new T.Euler();
@@ -110,11 +110,10 @@ export const tora=()=>fora(tora_(r_(0,4)|0));
 export const poste=(x,y0,y1,z,d,mk='alcatrao',inx=0,inz=0)=>entre([x-inx,y0,z-inz],[x+inx,y1,z+inz],d,d,mk,tora());
 export const mastro=(x,y0,y1,z,w,mk='alcatrao')=>entre([x,y0,z],[x,y1,z],w,w,mk);
 /* pedra solta: bola amassada de faces largas, achatada, várias formas */
-export const pedra_=(i,det=2)=>memo('ped'+i+'_'+det,()=>{const q=rnd(i*131+3),g=new T.IcosahedronGeometry(.5,det),p=g.attributes.position,F=[];for(let k=0;k<11;k++){const v=V(q()-.5,(q()-.5)*1.1,q()-.5).normalize();F.push([v,.33+q()*.10]);}F.push([V(0,1,0),.36],[V(0,-1,0),.36],[V(0,0,1),.38],[V(0,0,-1),.38]);const v=V(0,0,0);
-  for(let k=0;k<p.count;k++){v.fromBufferAttribute(p,k).normalize().multiplyScalar(.52);for(const[n,d]of F){const e=v.dot(n)-d;if(e>0)v.addScaledVector(n,-e*.94);}p.setXYZ(k,v.x,v.y,v.z);}
-  /* normal lisa por posição */const M=new Map();const n=g.attributes.normal;g.computeVertexNormals();for(let k=0;k<p.count;k++){const key=[p.getX(k),p.getY(k),p.getZ(k)].map(c=>c.toFixed(4)).join();const a=M.get(key)||V(0,0,0);a.add(v.fromBufferAttribute(n,k));M.set(key,a);}for(let k=0;k<p.count;k++){const a=M.get([p.getX(k),p.getY(k),p.getZ(k)].map(c=>c.toFixed(4)).join()).clone().normalize();n.setXYZ(k,a.x,a.y,a.z);}return g;});
+export const pedra_=i=>memo('ped'+i,()=>{const q=rnd(i*131+3),g=new T.BoxGeometry(1,1,1,2,2,2),p=g.attributes.position,h={};const tx=(q()-.5)*.22,tz=(q()-.5)*.22;for(let k=0;k<p.count;k++){const x=p.getX(k),y=p.getY(k),z=p.getZ(k),key=[x,y,z].map(c=>c.toFixed(2)).join();const f=h[key]||(h[key]=[(q()-.5)*.13,(q()-.5)*.13,(q()-.5)*.13]);const c=(Math.abs(x)>.4)+(Math.abs(y)>.4)+(Math.abs(z)>.4),s=c===3?.83:c===2?.93:1;p.setXYZ(k,(x*s+f[0]+tx*y)*.80,(y*s+f[1])*.80,(z*s+f[2]+tz*y)*.80);}
+  const n=g.toNonIndexed();n.computeVertexNormals();const M=new Map(),v=V(0,0,0),P=n.attributes.position,N=n.attributes.normal,ky=j=>[P.getX(j),P.getY(j),P.getZ(j)].map(c=>c.toFixed(3)).join();for(let j=0;j<P.count;j++){const o=M.get(ky(j))||V(0,0,0);o.add(v.fromBufferAttribute(N,j));M.set(ky(j),o);}for(let j=0;j<P.count;j++){const o=M.get(ky(j)).clone().normalize().multiplyScalar(.45).add(v.fromBufferAttribute(N,j)).normalize();N.setXYZ(j,o.x,o.y,o.z);}return n;});
 export const rocha1=i=>memo('roc'+i,()=>{const q=rnd(i*131+3),g=new T.IcosahedronGeometry(.5,1).toNonIndexed(),p=g.attributes.position,h={};for(let k=0;k<p.count;k++){const key=[p.getX(k),p.getY(k),p.getZ(k)].map(c=>c.toFixed(3)).join();const f=h[key]||(h[key]=.78+q()*.36);p.setXYZ(k,p.getX(k)*f,p.getY(k)*f,p.getZ(k)*f);}g.computeVertexNormals();return g;});
-export const pedra=(x,y,z,w,h,d,ry=0,mk='pedra')=>poe(pedra_(r_(0,7)|0,1),mk,tr(x,y,z,ry,w*1.35,h*1.35,d*1.35,r_(-.07,.07),r_(-.07,.07)));
+export const pedra=(x,y,z,w,h,d,ry=0,mk='pedra')=>poe(pedra_(r_(0,9)|0),mk,tr(x,y,z,ry,w*1.35,h*1.35,d*1.35,r_(-.07,.07),r_(-.07,.07)));
 export const tubo=(pts,r,n=40,k=6,fecho=false)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p=>V(...p)),fecho),n,r,k,fecho);
 export const torno=(pts,n=16)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),n);
 /* corda com barriga entre dois pontos */

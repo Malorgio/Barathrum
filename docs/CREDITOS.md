@@ -155,3 +155,12 @@ Jardins, oásis, templo e bazar (22-12-2026):
 | [Straw_ Bag](https://sketchfab.com/3d-models/e241d70f0c9048b98ae351c1be54c0cf) | KOREA HERITAGE SERVICE [KHS] | CC BY 4.0 | sacos de palha |
 | [Hanging Ancient Pottery Set](https://sketchfab.com/3d-models/b2dece16dffa404cac37184d72ca0ce3) | Glowbox 3D | CC BY 4.0 | potes pendurados |
 | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin | CC BY 4.0 | potes de cerâmica |
+
+### Hrafnvik (CC BY 4.0, via Sketchfab; só na prévia)
+
+| Peça | Modelo | Autoria | Licença | Uso |
+|---|---|---|---|---|
+| navio | [Viking longship](https://sketchfab.com/3d-models/3d649f8373514860b69ff6f874c0efb5) | greg-l (massive-graphisme) | CC BY 4.0 | 49.406 faces, 22,0 MB; navios do cais, sem a vela |
+| corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
+| abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
+| pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |

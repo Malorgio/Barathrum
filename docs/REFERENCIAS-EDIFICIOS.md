@@ -148,3 +148,14 @@ Modelos baixados do Sketchfab (download liberado, CC BY 4.0). Reduzidos em `ferr
 | potes | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin (conkin) | CC BY 4.0 | potes de cerâmica |
 
 Sons do bioma (Freesound, CC0): vento do deserto, rajada, areia, rolinha, fonte e bazar; ver `docs/CREDITOS.md`.
+
+## Hrafnvik: fase 1 (22-12-2026)
+
+Baixados em GLB de 1K e reduzidos para `previas/hrafnvik/concept/dados/modelos.bin`. Ainda fora do jogo.
+
+| Peça | Modelo | Autoria | Licença | Uso |
+|---|---|---|---|---|
+| navio | [Viking longship](https://sketchfab.com/3d-models/3d649f8373514860b69ff6f874c0efb5) | greg-l (massive-graphisme) | CC BY 4.0 | 49.406 faces, 22,0 MB; navios do cais, sem a vela |
+| corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
+| abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
+| pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
