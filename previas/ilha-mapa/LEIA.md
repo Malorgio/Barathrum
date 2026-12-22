@@ -51,4 +51,4 @@ A Ilha da Caldeira é a boca do vulcão de onde veio a cinza; o miolo verde é t
 - Um trecho da estrada nova do brejo corre 840 m quase reto; precisa de curva.
 - O fiorde de Hrafnvik é da prévia da cidade (`cidades/hrafnvik`) e entra com ela.
 - FPS não medido: não há geometria nova ainda.
-- Nomes: no código ainda não há nenhuma "Aldermere" nem "Aurelia"; "Sete Selos" aparece 25 vezes. A troca é o primeiro passo depois da aprovação. O texto de Felipe diz "Taurelia" uma vez e "Aurelia" nas outras; os mapas dizem "Aurelia".
+- Nomes: a troca já está feita na branch local `nomes/cidades-e-som` (commit ddda4d1): Sete Selos virou Aurelia, a vila virou Aldermere. Falta juntar aqui, com o OK de Felipe, e refazer o `index.html` com `build.py`. Ensaio de junção em 22/12: sem conflito. O texto de Felipe diz "Taurelia" uma vez e "Aurelia" nas outras; vale "Aurelia" até ele corrigir.
