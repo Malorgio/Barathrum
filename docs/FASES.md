@@ -8,6 +8,8 @@
 - **Em obra:** começou e não terminou.
 - **Por fazer:** não começou.
 
+**Desde 22/12 à tarde a aprovação é automática:** onde está "Espera Felipe", siga a opção recomendada (regra em `CONTINUAR.md`).
+
 Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer que entrou no jogo: a coluna "Onde está" diz isso.
 
 ## Resumo
