@@ -4,6 +4,18 @@
 
 `ilha-de-cima.jpg` é o chão calculado pelo próprio jogo com a prévia montada.
 
+## Fases da ilha (22/12/2026)
+
+| Fase | Estado | Falta |
+|---|---|---|
+| 1. Mapa desenhado | aprovada, plano B | nada |
+| 2. Costa e relevo | costa e relevo aprovados em prévia; rios feitos depois, em conferência | fotos dos rios; OK de Felipe para o Rio do Maciço acabar na gruta; reduzir os cortes de Ferrugal e Ukhumar; pôr no jogo |
+| 3. Biomas e entornos | em andamento: cor do chão escrita | conferir por foto; vegetação própria de cada bioma; entorno das cidades |
+| 4. Estradas e travessia | não começou | estradas entre cidades, ponte da Caldeira, trilhas da orla |
+| 5. Auditoria com veto | não começou | tudo, com a medida de 30 FPS no MacBook Air M1 |
+
+Nada das fases 2 e 3 está no jogo: `src/v8` e `index.html` não mudaram.
+
 ## Como montar
 
 1. `python3 previas/ilha-fase2/remenda.py` gera em `v8/` os módulos trocados, a partir de `src/v8`. Se um trecho de `src/v8` mudou, ele para e diz qual.
@@ -27,6 +39,17 @@ Escritos à mão: `v8/16a-mapa.js` e `v8/62b-save-ilha.js`. Os outros em `v8/` s
 - **Quatro estradas novas**: 83 paradas, cerca de 2.300 obstáculos carregados, nenhum no leito. O corpo anda o traçado novo inteiro; só para no portão de Ukhumar, onde para igual no jogo de hoje.
 - **Saves antigos**: a conta foi testada com 12 posições. Quem estava numa cidade que mudou acorda na mesma rua, no lugar novo; quem estava longe acorda no último ponto da estrada antiga que foi mantido. Salmoura e Aldermere não mudam. Falta abrir um save antigo de verdade.
 - **Fotos à altura dos olhos** nas quatro chegadas: `chegada-*.jpg`.
+
+## Em andamento: rios e cor dos biomas
+
+Felipe aprovou a costa e o relevo em 22/12/2026. Entraram na prévia, ainda sem conferir por foto:
+
+- `16k-rios.js` (leito, margem, vau) e `84g-rios.js` (água, bocas de pedra); traçado em `rios.json`, gravado por `grava.js`.
+- Rio do Degelo: 4,3 km. Corre num cânion e passa por baixo da estrada de Ferrugal numa ponte natural de pedra, a uns 50 m da água; passa também sob a de Derradeira.
+- Rio do Maciço: 1,1 km. Cruza a estrada de Ukhumar num vau e some numa gruta. **Difere do mapa:** até o lago de Salmoura seria preciso cortar 160 m de serra aprovada. Falta o OK de Felipe.
+- Cor de cinza, brejo, areia e gelo no chão (`89x`), e um acerto para a borda reta entre perto e longe.
+
+**Fotos de 22/12:** garganta e ponte natural boas (`r-garganta.jpg`). Na gruta (`r-gruta.jpg`) o relevo grosso de longe atravessa o leito: consertar. No vau de Ukhumar a água não aparece na foto. Biomas ainda não vistos.
 
 ## Ainda não conferido
 

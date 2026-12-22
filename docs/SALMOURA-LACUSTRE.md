@@ -1,4 +1,6 @@
-# Salmoura lacustre: proposta da fase 1
+# Salmoura, a do Sal: cidade lacustre
+
+Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) pronta para ele avaliar: ver [Fase 2](#fase-2-o-trecho-do-canal-do-sino).
 
 Prévia fora do jogo, em `previas/salmoura/`. Nada disto está na cidade.
 
@@ -68,7 +70,7 @@ Barco de mastro para na baía. São dez pontes, com rampa de até 25°.
 - Canoa com remador sentado percorre os cinco canais inteiros. Pesca e balsa percorrem o do Sino e o do Sal.
 - Cada consulta levou de 0,3 a 4 µs, conforme a carga da máquina.
 
-**Custo estimado no jogo:** um arquivo novo de 150 a 250 linhas e quatro pontos de contato (altura do piso, colisão, tipo de terreno e câmera). Sob ponte baixa, a câmera de 8,2 m tem de descer para o olho; isso ainda não foi testado. É o primeiro item da fase 2.
+**Custo estimado no jogo:** um arquivo novo de 150 a 250 linhas e quatro pontos de contato (altura do piso, colisão, tipo de terreno e câmera). Sob ponte baixa, a câmera de 8,2 m tem de descer para o olho; isso foi testado na fase 2, fora do jogo.
 
 ## Lago, margem, estrada e mar
 
@@ -114,9 +116,9 @@ Mais o reflexo da água, que redesenha parte da cena: propor meia resolução e 
 | Texturas | madeira, casca, lama, rocha e pedra de calçamento (Poly Haven); fotos do teste de Ukhumar (ambientCG); chão, rocha com musgo e muro antigo da prévia da ilha (Poly Haven) | tábua alcatroada, junco de telhado, telha gasta, sal, rede |
 | Sons | passos na tábua, respingo, nado, margem, casco, corrente, sinos de igreja, gato, vento; gaivota, praia, rochedo e mar aberto, da ilha | água batendo em estaca, barco rangendo, remo, corda, guindaste, vozes de mercado de peixe, sino de névoa |
 
-Nenhum modelo foi baixado nesta fase.
+Nenhum modelo foi baixado na fase 1. As texturas de tábua alcatroada, junco, telha e pedra entraram na fase 2.
 
-## Provisório na prévia
+## Provisório na prévia da fase 1
 
 - Materiais calculados, não as texturas finais.
 - Gente do jogo em pose fixa, só para escala.
@@ -126,9 +128,42 @@ Nenhum modelo foi baixado nesta fase.
 
 ## Decisões do Felipe
 
-1. Aprovar esta planta e o clima para abrir a fase 2.
+1. Aprovar o trecho da fase 2 para abrir a fase 3.
 2. Farol baixo, como no texto, ou alto, como na imagem de noite.
 3. Duas capelas (a nova e a dos Afogados, que guarda a missão) ou uma só.
+
+## Fase 2: o trecho do Canal do Sino
+
+Em `previas/salmoura/trecho/`, ainda fora do jogo. Mesma planta e mesmas formas da fase 1. Vistas em `trecho/imagens/`.
+
+**Texturas.** Nove fotos do Poly Haven, CC0, creditadas em `CREDITOS.md`: palha velha e nova, telha, parede alcatroada, tábua de piso, viga, alga, cantaria e lodo. Foram 60,0 MB baixados e 8 MB depois de reduzidos. Cada tábua, telha e pedra pega um pedaço diferente da foto, para não repetir. Alga, sal, limo e desgaste entram por cima, conforme a altura da água e a face que toma chuva.
+
+**Luz.** As vistas usam luz de estúdio: sombra suave, luz que rebate e reflexo da água, somados em 40 quadros. O jogo não faz isso em tempo real. `ponte-luz-direta.jpg` e `passarela-luz-direta.jpg` usam um sol e um céu simples, mais perto do que o jogo mostraria.
+
+**Níveis de detalhe.** Peça a peça até 16 m, peças simples até 55 m, volume depois disso; o junco troca antes. Comparação em `niveis.jpg`; o par de baixo está ampliado para mostrar a troca a 55 m.
+
+| Vista | Triângulos | Desenhos | Teto proposto |
+|---|---|---|---|
+| Canal | 492 mil | 120 | 450 mil / 140 |
+| Passarela | 474 mil | 123 | |
+| Ponte, do barco | 470 mil | 123 | 450 mil / 140 |
+| Alto da ponte | 409 mil | 116 | |
+| Sob a ponte | 404 mil | 115 | |
+| Chegada | 380 mil | 104 | |
+
+Contagem só do que a câmera vê, sem sombra nem reflexo. Não é medição de desempenho: o FPS fica para depois, por ordem do Felipe. O canal passa 9% do teto de triângulos; os desenhos cabem.
+
+**Colisão, testada em protótipo fora do jogo** (`colide.js`, `testa_colisao.mjs`, resultado em `dados/colisao.txt`):
+
+- **Tábua:** as 25 portas do trecho são alcançadas a pé desde a estrada, com o corpo inteiro. Em 5.000 corridas contra parede, guarda-corpo, estaca e carga, ninguém atravessou.
+- **Pé no chão:** em 1.500 pontos sorteados, 1.498 ficam a menos de 9 cm da tábua desenhada. Os outros dois são tábuas que faltam de propósito.
+- **Sob a ponte:** canoa e barco de pesca percorrem o canal inteiro com 14 barcos amarrados, sem encostar, e passam sob a Ponte da Chegada com gente em cima.
+- **Margem:** barco solto 250 vezes contra margem, casco e ponte, sem furar. As duas escadas de água do trecho descem até a água.
+- **Câmera do barco:** em 1.820 posições, nunca entra no tabuado. Sob a ponte o braço encurta de 8,2 m para até 0,9 m. O maior salto é de 4,4 m, e o jogo terá de suavizar.
+
+**Defeitos que o teste achou, corrigidos:** guarda-corpo que atravessava a rua e isolava a margem leste; piso invisível na ponta das ruas; degraus enterrados sob a rua, agora num recorte de 55 cm na tábua. Os barcos também foram abaixados, porque a quilha aparecia fora da água.
+
+**Fica para depois:** as casas são só fachada, sem interior; a Capela dos Afogados aparece ao fundo como volume; mercado, armazéns, salinas e farol não estão no trecho; não há gente nem som. A colisão ainda precisa ser ligada ao código do jogo.
 
 ## Próximas fases, na ordem nova
 
@@ -136,7 +171,7 @@ Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas 
 
 | Fase | Entra | Fica para depois |
 |---|---|---|
-| 2 | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
+| 2 (feita, falta aprovar) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
 | 3 | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
 | 4 | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
@@ -145,6 +180,14 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Origem do que foi usado
 
-- Estúdio de fotos e parte do kit de peças: concept de Sete Selos (commit `f5f08c9`), com água espelhada e materiais novos.
+- Estúdio de fotos e parte do kit de peças: concept de Sete Selos, hoje Aurelia, a Imperial (commit `f5f08c9`), com água espelhada e materiais novos.
 - Barril, cesto, balde, banco, jarra, pote e castiçal: Poly Haven, CC0, já creditados em `CREDITOS.md`.
 - Casas, pontes, barcos, guindastes, farol, capela, peixes, redes e junco: feitos para esta prévia.
+
+## Para continuar em outra conta
+
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, com vistas e testes.
+- **Espera o Felipe:** aprovar a fase 2 para abrir a fase 3; farol baixo ou alto; duas capelas ou uma.
+- **Falta:** fases 3 a 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
+- **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
+- **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.

@@ -16,7 +16,7 @@ Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia
 ## Regras de Felipe
 
 - Responder em português. Felipe dirige e aprova; **nada entra no jogo sem prévia aprovada**, fase por fase.
-- Enviar ao GitHub e juntar na `main` só com a ordem dele.
+- Enviar ao GitHub e juntar na `main` só com a ordem dele, com uma exceção que ele deixou como padrão em 22/12: **quando faltarem 5% da sessão de 5 horas**, cada sessão envia ao GitHub o que tem pronto e atualiza este arquivo e o `FASES.md` para a outra conta. Vale para código, prévias e documentos; não autoriza pôr prévia não aprovada dentro do jogo. No Claude do Mac, o uso se lê com `get_usage`; não há aviso automático, então confira entre uma etapa e outra.
 - Nunca mexer em `/Applications/Barathrum.app` nem nos saves. Testar em cópia, com perfil separado.
 - Alvo: MacBook Air M1 a 30 FPS. Não dizer "otimizado" sem medir.
 - Texturas em foto CC0 ou pintura de qualidade, com licença registrada. Modelos do Sketchfab só CC BY ou CC0, com crédito em `CREDITOS.md` e `REFERENCIAS-EDIFICIOS.md`. Felipe deu permissão permanente para buscar e baixar lá sem perguntar caso a caso, relatando arquivo e tamanho; quem entra na conta do Sketchfab é ele. Prefira o GLB com textura de 1024. Depois de uns 16 pedidos seguidos o site bloqueia por um tempo.
@@ -32,7 +32,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 | Frente | O que decidir | Onde ver |
 |---|---|---|
-| Ilha | a costa e o relevo em 3D (o plano B do mapa já foi escolhido) | `previas/ilha-fase2/` |
+| Ilha | o Rio do Maciço acaba numa gruta, e não no lago de Salmoura como no mapa: chegar lá cortaria 160 m de serra aprovada (costa e relevo aprovados em 22/12) | `previas/ilha-fase2/` |
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Ferrugal | o trecho da fase 2; anões próprios; galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
@@ -44,9 +44,21 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## TODO, na ordem
 
-1. **Telas, fase 2:** prévia aprovada por Felipe em 22/12. Levar para o jogo pela lista do `LEIA.md` de `previas/telas-fase2/` (em obra; veja `FASES.md`, seção 1).
+1. **Telas, fase 2: código escrito, teste incompleto.** Está no ramo `telas/fase2-no-jogo` (commit `63ad931`), **fora da `main` de propósito**. Prévia aprovada por Felipe em 22/12. Junte a `main` nesse ramo, rode `python3 build.py`, teste e só então leve para a `main`.
+   - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, Comandos, Configurações, Quem fez e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
+   - **Já visto funcionando a 1920×1080:** carregamento vira título na mesma cena; menu, Comandos, Configurações e Quem fez pelo teclado, com Esc voltando. A passagem até Ferrugal levou 8 s e chegou com o chão pronto e o jogo solto.
+   - **Conferir primeiro, tempo de abertura:** de 24 s a 81 s com a máquina ocupada; antes eram 17,6 s com ela livre. Não se sabe se é a carga da máquina ou o carregamento em pedaços. Medir as duas versões, uma de cada vez, com a máquina livre.
+   - **Corrigido, mas sem foto depois do conserto:** filtro e desfoque da cena nos submenus, e o nome da qualidade "para o M1", que aparecia "undefined".
+   - **Não testado:** Novo jogo e a criação, Continuar com save, Guardar e Trazer, controle, passagem entrando e saindo de casa até o fim, 2880×1800 e FPS.
+   - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
+   - **Frase proibida** ("eles não nos prendem…"): saiu das telas nesse ramo, mas ainda está em duas falas de `game-source.html` (perto das linhas 6062 e 9341). Perguntar a Felipe se sai delas também.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
-3. **Ilha:** com o relevo em 3D aprovado, fechar a fase 2 (leito dos rios, cortes das estradas) e levar ao jogo com `previas/ilha-fase2/remenda.py`.
+3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:
+   1. Monte a prévia numa pasta vazia: `python3 previas/ilha-fase2/remenda.py` e depois `python3 previas/ilha-fase2/monta.py <pasta>` (a pasta é apagada antes).
+   2. Fotografe a garganta do Degelo (−2900, −1300), o vau (1240, 906), a gruta (1652, 1513) e os biomas: brejo (−2520, 2200), cinza (5650, −2700), areia (5940, 2900), gelo (720, −2600). Olhe se a borda reta entre o chão de perto e o de longe sumiu, a partir de (3700, −2430).
+      **Já visto em 22/12:** a garganta e a ponte natural estão boas (`r-garganta.jpg`). A gruta tem defeito (`r-gruta.jpg`): placas marrons e verdes do relevo grosso de longe atravessam o leito. Causa provável, ainda sem prova: as malhas de longe (24 e 28 m por ponto: `84b` a `84e` e `84f`) não acompanham o leito; conserto sugerido: baixar os pontos delas perto de rio, com `V8.ilha.rio(x,z)`. No vau de Ukhumar a água não aparece na foto; conferir de perto. Os biomas ainda não foram vistos.
+   3. Meça de novo os cortes das estradas de Ferrugal e Ukhumar (eram 74 e 58 m) e ande as quatro estradas com a colisão do jogo.
+   4. Mostre as fotos a Felipe. Só com o sim dele leve ao jogo.
 4. **Cidades:** seguir a fase aberta de cada uma e só depois encostar no terreno novo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
 5. **Aurelia** (fase 4 aprovada em 22/12): reduzir o peso (374 MB de texturas, até 1,6 milhão de triângulos por vista) e levar para o jogo na Planície da Cinza, quando o chão da ilha estiver pronto. Reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.

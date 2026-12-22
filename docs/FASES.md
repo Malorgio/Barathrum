@@ -14,8 +14,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2, aprovada em 22/12, em obra no jogo | ligar ao carregamento de verdade |
-| Ilha | 2, costa e relevo | Felipe aprovar o relevo em 3D |
+| Telas | 2, aprovada em 22/12; código no ramo `telas/fase2-no-jogo` | terminar os testes (lista em `CONTINUAR.md`, item 1) e juntar |
+| Ilha | 2 e 3: relevo aprovado; rios e cor dos biomas em prévia | conferir por foto; Felipe decidir o fim do Rio do Maciço |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 1 a 4 aprovadas | reduzir o peso |
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder duas perguntas |
@@ -49,8 +49,8 @@ Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COL
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Mapa, biomas e lugar das cidades | Aprovada: **plano B**, com Ferrugal, Aurelia, Derradeira e Ukhumar em lugar novo |
-| 2 | Costa e relevo em 3D, estradas novas, conversão de saves | **Espera Felipe.** Falta: leito dos rios, cortes fundos das estradas de Ferrugal (74 m) e Ukhumar (58 m), abrir um save antigo de verdade |
-| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | Por fazer |
+| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | Costa e relevo **aprovados em 22/12**, em prévia. Rios escritos e **em obra**: medidos, sem conferir por foto. Falta: medir de novo os cortes das estradas de Ferrugal (74 m) e Ukhumar (58 m), abrir um save antigo de verdade, levar ao jogo |
+| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Em obra:** cor de cinza, brejo, areia e gelo e acerto da borda escritos, sem conferir por foto. Falta a vegetação própria e o entorno das cidades |
 | 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | Por fazer |
 | 5 | Auditoria e FPS na travessia do gelo às dunas | Por fazer |
 
