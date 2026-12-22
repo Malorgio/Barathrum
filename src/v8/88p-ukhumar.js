@@ -395,7 +395,7 @@ const funde=q=>{const S=q.filter(p=>!p.m.map),C=q.filter(p=>p.m.map);if(!S.lengt
 const LARG=1600,ALT=900;let ren,cam;
 const monta=async()=>{ren=renderer;cam=camera;
   await fazMateriais();M.gente=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.92});
-  const A=await Promise.all(['relevos','longe','guardioes','plantas'].map(n=>abre(ATIVO[n])));PC=Object.assign({},...A);{const U=await abre(V8_UKH);for(const[n,h,ry]of[['banca',2.7,PI/2],['especiarias',1.05,0],['tendaarab',2.35,0],['tendapano',2.5,0],['tapetevelho',.115,0],['cestos',.5,0],['caixote',.45,0],['saco',.42,0],['saco2',.72,0],['potes',.95,0],['potespend',.85,0],['lanterna',.55,0],['bule',.28,0],['dallah',.3,0],['jarro',.85,0],['ceramica',.24,0]]){const q=norma(U[n],h,false,ry?new THREE.Matrix4().makeRotationY(ry):null);PC[n]=funde(q);for(const p of PC[n]){p.m.roughness=.92;p.m.metalness=0;if(p.m.map)p.m.color.multiplyScalar(n==='tapetevelho'?.55:.74);veste(p.m,0,.35);}}}
+  const A=await Promise.all(['relevos','longe','guardioes','plantas'].map(n=>abre(ATIVO[n])));PC=Object.assign({},...A);{const U=await abre(ATIVO.gente_da_terra);for(const[n,h,ry]of[['banca',2.7,PI/2],['especiarias',1.05,0],['tendaarab',2.35,0],['tendapano',2.5,0],['tapetevelho',.115,0],['cestos',.5,0],['caixote',.45,0],['saco',.42,0],['saco2',.72,0],['potes',.95,0],['potespend',.85,0],['lanterna',.55,0],['bule',.28,0],['dallah',.3,0],['jarro',.85,0],['ceramica',.24,0]]){const q=norma(U[n],h,false,ry?new THREE.Matrix4().makeRotationY(ry):null);PC[n]=funde(q);for(const p of PC[n]){p.m.roughness=.92;p.m.metalness=0;if(p.m.map)p.m.color.multiplyScalar(n==='tapetevelho'?.55:.74);veste(p.m,0,.35);}}}
   const rlv=(n,h,p)=>{const a=norma(PC[n],h),b=norma(PC[n+'2'],h);for(const[q,z]of[[a,p/a.s.z],[b,p/b.s.z]])for(const x of q)x.g.scale(1,1,z);b.forEach(x=>x.m=(a.find(y=>y.nome===x.nome)||a[0]).m);for(const x of a){x.m.color.setRGB(.86,.86,.88);x.m.roughness=.62;quebra(x.m);for(const y of[...a,...b])if(!y.g.attributes.aq)y.g.setAttribute('aq',new THREE.BufferAttribute(new Float32Array(y.g.attributes.position.count),1));}PC[n]=a;PC[n+'2']=b;
     /* versão quebrada: a cabeça foi arrancada; o relevo volta ao fundo, com a fratura irregular */
     const H=CAB[n];PC[n+'Q']=a.map(x=>{const g=x.g.clone(),P=g.attributes.position,q=new Float32Array(P.count);g.computeBoundingBox();const z0=g.boundingBox.min.z;for(let i=0;i<P.count;i++){const X=P.getX(i),Y=P.getY(i),d=Math.hypot((X-H[0])/H[2],(Y-H[1])/H[3])+.13*Math.sin(X*19+Y*7)+.09*Math.sin(Y*31-X*11)+.06*Math.sin(X*53+Y*41);const k=1-Math.min(1,Math.max(0,(d-.82)/.2));q[i]=k;if(k>0)P.setZ(i,P.getZ(i)*(1-k)+(z0-.07)*k);}g.setAttribute('aq',new THREE.BufferAttribute(q,1));g.computeVertexNormals();return{g,m:x.m,nome:x.nome};});};
@@ -423,7 +423,9 @@ const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,
   return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};
   /* ================= MONTAR AO CHEGAR PERTO ================= */
   let O=null,fase=0;K.obra=raiz;
-  K.monta=async()=>{if(fase)return K.pronta;fase=1;K.pronta=(async()=>{const t0=performance.now(),el=document.getElementById('ukn');ATIVO=JSON.parse(el.textContent);el.remove();
+  /* quem chega de passagem ou continua um save aqui perto espera a cidade pronta (89k-titulo) */
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-V8.sudeste.F.x,z-V8.sudeste.F.z)<420,monta:()=>K.monta(),pronta:()=>!!V8.ukhObraPronta||!!K.erro});
+  K.monta=async()=>{if(fase)return K.pronta;fase=1;K.pronta=(async()=>{const t0=performance.now(),_=0;ATIVO=await __pacote('ukhumar');
       const q=await obra();ATIVO=null;
       raiz.traverse(o=>{o.userData.keep=true;if(o.material)o.material.userData.v8a=true;});
       try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}

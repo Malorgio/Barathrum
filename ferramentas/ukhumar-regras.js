@@ -1,6 +1,8 @@
   /* ================= MONTAR AO CHEGAR PERTO ================= */
   let O=null,fase=0;K.obra=raiz;
-  K.monta=async()=>{if(fase)return K.pronta;fase=1;K.pronta=(async()=>{const t0=performance.now(),el=document.getElementById('ukn');ATIVO=JSON.parse(el.textContent);el.remove();
+  /* quem chega de passagem ou continua um save aqui perto espera a cidade pronta (89k-titulo) */
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-V8.sudeste.F.x,z-V8.sudeste.F.z)<420,monta:()=>K.monta(),pronta:()=>!!V8.ukhObraPronta||!!K.erro});
+  K.monta=async()=>{if(fase)return K.pronta;fase=1;K.pronta=(async()=>{const t0=performance.now(),_=0;ATIVO=await __pacote('ukhumar');
       const q=await obra();ATIVO=null;
       raiz.traverse(o=>{o.userData.keep=true;if(o.material)o.material.userData.v8a=true;});
       try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}

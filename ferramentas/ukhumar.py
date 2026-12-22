@@ -22,7 +22,7 @@ P=t(P,"const cena=new THREE.Scene(),PI=Math.PI;","const cena=raiz,PI=Math.PI;")
 P=t(P,"export const ","const ",0)
 i=P.index("ren=new THREE.WebGLRenderer");j=P.index("await fazMateriais();")
 P=P[:i]+"ren=renderer;cam=camera;\n  "+P[j:]
-P=t(P,"abre(n+'.bin')","abre(ATIVO[n])");P=t(P,"abre('/assets/ukhumar.bin')","abre(V8_UKH)")
+P=t(P,"abre(n+'.bin')","abre(ATIVO[n])");P=t(P,"abre('/assets/ukhumar.bin')","abre(ATIVO.gente_da_terra)")
 i=P.index("  GENTE=(await(await fetch(");j=P.index("  const ceu=new THREE.Mesh");k=P.index("  via();rua();",j)
 P=P[:i]+P[k:]
 P=t(P,"const pessoa=(k,x,y,z,ry)=>{","const pessoa=(k,x,y,z,ry)=>{return;/* os moradores do jogo ocupam a praça */")

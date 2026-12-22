@@ -14,6 +14,7 @@
 <div id="cg" role="status" aria-label="Carregando"><div class="q"><img src="{{cena0}}" onload="this.style.opacity=1"><img src="{{cena1}}"><img src="{{cena2}}"><img src="{{cena3}}"><div class="fg"><img src="{{chama00}}"><img src="{{chama04}}"><img src="{{chama08}}"><img src="{{chama12}}"><img src="{{chama16}}"></div></div><p></p></div>
 <script>
 /* Enquanto o jogo monta: nenhuma tecla chega a ele, e relógio e quadro que ele pedir só correm no fim, como acontecia quando o código era um bloco só. */
+window.__pacote=n=>new Promise((ok,ruim)=>{const pega=()=>{const p=(window.__PAC||{})[n];if(p){delete window.__PAC[n];ok(p);}else ruim(new Error('pacote '+n));};const e=document.createElement('script');e.src='@DADOS@'+n+'.js';e.onload=()=>{e.remove();pega();};e.onerror=()=>{e.remove();ruim(new Error('falta dados/'+n+'.js'));};document.head.appendChild(e);});
 window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTimeout.bind(W),si=W.setInterval.bind(W),ct=W.clearTimeout.bind(W),ci=W.clearInterval.bind(W),caf=W.cancelAnimationFrame.bind(W);
   const fila=new Map(),real=new Map();let n=0,solto=false;const $=s=>document.querySelector(s),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
   const adia=f=>{const id=-(++n);fila.set(id,f);return id;};
@@ -29,7 +30,7 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
     pinta:()=>new Promise(r=>{let f=0;const v=()=>{if(!f){f=1;r();}};raf(()=>st(v,0));st(v,120);}),
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
     apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>{e.remove();document.body.classList.remove('v8entra');},1500);},
-    async monta(peso){/* ligar o áudio do Mac pela primeira vez pode levar segundos: melhor aqui do que no Novo jogo */{const t=performance.now();try{W.__som=new (W.AudioContext||W.webkitAudioContext)();}catch(e){}C.t.som=performance.now()-t|0;}let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
+    async monta(peso){/* ligar o áudio do Mac pela primeira vez pode levar segundos: melhor aqui do que no Novo jogo */{const t=performance.now();try{W.__som=new (W.AudioContext||W.webkitAudioContext)();}catch(e){}C.t.som=performance.now()-t|0;}let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();if(W.__falta){C.erro('falta dados/'+W.__falta+'.js');$('#cg p').textContent='Faltam arquivos do jogo. A pasta «dados» precisa ficar junto dele.';return;}
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
       for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}
         const x=document.createElement('script'),t0=performance.now();x.textContent=e.textContent+'\n//# sourceURL=barathrum/'+e.dataset.p;e.remove();document.head.appendChild(x);x.remove();C.tempos.push([e.dataset.p,Math.round(performance.now()-t0)]);s+=p;if(deu)return C.erro(e.dataset.p+': '+deu);}
