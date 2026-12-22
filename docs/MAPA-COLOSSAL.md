@@ -163,3 +163,21 @@ Robô andando 7,7 km em 20 min e 40 s, MacBook Air M1, sem pausa, com inimigos, 
 A travessia achou um defeito antigo: quando a presa dos lobos morria por outra causa, a alcateia ia comer sem saber onde, e o quadro falhava. Corrigido.
 
 Medida feita antes dos corpos novos. Não testados: salvar e voltar no meio da estrada.
+
+## 10. Travessia das cinco estradas (21/12/2026)
+
+Robô correndo cada estrada da vila até a cidade, com a sobrevivência ligada (fome, sede, frio e inimigos), saindo às 9h. A cada 10 s ele mede o FPS e conta quantas vezes ficou preso (menos de 1,5 m em 3 s). O jogador fica imortal: quando a vida cai abaixo de 30%, ela volta e o robô conta um socorro.
+
+| Estrada | Comprimento | Tempo | Chegou | Presos | Socorros |
+|---|---|---|---|---|---|
+| Salmoura (sul) | 2,6 km | 10 min 31 s | sim | 0 | 0 |
+| Ferrugal (noroeste) | 2,9 km | 11 min 45 s | sim | 0 | 0 |
+| Sete Selos (nordeste) | 3,0 km | 12 min 18 s | sim | 1, na entrada da cidade | 0 |
+| Derradeira (oeste) | 3,3 km | 13 min 5 s | sim | 0 | 0 |
+| Ukhumar (sudeste) | 3,2 km | 13 min 17 s até 98%; o trecho final, de 85% ao fim, em 2 min 1 s | sim | 0 | 0 |
+
+- **Defeito achado:** a água do "rio do vale" (`terrainAt`) seguia para leste sem fim, mas a água desenhada termina em x=170. A estrada de Ukhumar cruza a linha do rio em x≈205, e o jogador nadava 26 s em terra seca. Agora a água só existe onde aparece (x < 168), e o vale a leste fica seco. Nenhuma estrada passa mais por água.
+- **Defeito do robô, não do jogo:** o jogo solta as teclas quando a janela perde o foco. Na primeira corrida, quatro estradas pararam no meio por isso; o robô agora segura as teclas a cada passo.
+- **FPS:** a janela do teste não ficou na frente o tempo todo, e o Mac estava dividido com outra cópia do jogo. Por isso os números (média de 31 a 40 por estrada) não valem como medição do M1. A medida de FPS da travessia fica com a sessão que mede com a máquina fria.
+- **Não testado:** salvar e voltar no meio da estrada.
+

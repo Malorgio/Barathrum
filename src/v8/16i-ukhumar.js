@@ -39,6 +39,9 @@
   const OB=[],CI=[];
   /* caixa no referencial da casa: lx ao longo do anel, lz para a frente (o lago) */
   const ob=(cu,cv,du,dv,lx,lz,hx,hz)=>{const tx=dv,tv=-du;OB.push({u:cu+tx*lx+du*lz,v:cv+tv*lx+dv*lz,du,dv,hx,hz});};
+  /* as quatro casas de quem mora aqui abrem (88s). 88q achava cada uma pela lista das fechadas;
+     como agora abrem, ganham o id que o morador procura (c1 a c4) */
+  {const fe=CASAS.filter(c=>!c.aberta),n=fe.length;[1,2,3,4].map(k=>fe[(k*7)%n]).forEach((c,k)=>{if(c.aberta)return;c.id='c'+(k+1);c.aberta=1;c.morada=1;});}
   for(const c of CASAS){const hx=c.w/2,hz=c.d/2;
     if(!c.aberta)ob(c.u,c.v,c.du,c.dv,0,0,hx,hz);
     else{const e=.3,pg=.8;ob(c.u,c.v,c.du,c.dv,0,-hz+e/2,hx,e/2);ob(c.u,c.v,c.du,c.dv,-hx+e/2,0,e/2,hz);ob(c.u,c.v,c.du,c.dv,hx-e/2,0,e/2,hz);

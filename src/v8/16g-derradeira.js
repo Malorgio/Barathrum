@@ -47,6 +47,8 @@
   /* parede oca com vão na frente: [u0,u1,v0,v1], espessura a, porta de meia-largura pg */
   const oca=(u0,u1,v0,v1,a,fr,pg,uc,vc)=>{const L=[[u0,u0+a,v0,v1,'-u'],[u1-a,u1,v0,v1,'+u'],[u0,u1,v0,v0+a,'-v'],[u0,u1,v1-a,v1,'+v']];
     for(const q of L){if(q[4]!==fr){cx_(...q.slice(0,4));continue;}if(fr[1]==='u'){cx_(q[0],q[1],q[2],vc-pg);cx_(q[0],q[1],vc+pg,q[3]);}else{cx_(q[0],uc-pg,q[2],q[3]);cx_(uc+pg,q[1],q[2],q[3]);}}};
+  /* as casas de quem mora aqui abrem (móveis e morador em 88s) */
+  for(const id of['rc-1','rc1','rn']){const c=CASAS.find(q=>q.id.startsWith(id));if(c&&!c.aberta){c.aberta=1;c.morada=1;}}
   const frente=c=>c.du<0?'-u':c.du>0?'+u':c.dv<0?'-v':'+v';
   for(const c of CASAS){const fr=frente(c);oca(c.u-c.hu,c.u+c.hu,c.v-c.hv,c.v+c.hv,.6,fr,1.1,c.u,c.v);
     /* a casa de madeira dentro: fechada, ou oca se abre */

@@ -53,7 +53,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Gente, rotina e noite nas cidades (fase 8)
 
-- [ ] Interiores visitáveis com quem mora neles
+- [x] Interiores visitáveis com quem mora neles: 19 casas de morador abertas nas quatro cidades, com móveis e o morador em casa à noite (21/12)
+- [x] Casas das cidades: porta com tranca à noite e conversa com o morador dentro de casa (21/12)
 - [x] Noite e névoa mudando a rotina de cada cidade: hora de medo por cidade, névoa fechada recolhe mais cedo (89h; testado no Mac em 21/12, depois de corrigir: só valia na vila e a rotina desfazia)
 - [ ] Rosto de perto bom o bastante para conversa com câmera próxima
 - [ ] Cabelo em mechas, rosto próprio dos anões, ferramenta por ofício
@@ -154,7 +155,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] Sessão longa com a máquina quente
 - [x] Controle (gamepad): completo, incluindo mapa, diário, bestiário e cinto por Select + direcional (89h; sem teste no Mac)
 - [x] Toque: joystick, botões, arrastar para olhar e toque duplo para rolar (89h; sem teste no aparelho)
-- [ ] Travessia completa entre cidades, medida de ponta a ponta
+- [x] Travessia completa entre cidades: as cinco estradas percorridas de ponta a ponta por robô, sem bloqueio, depois de corrigir a água invisível do rio na estrada de Ukhumar (21/12; resultado em `docs/MAPA-COLOSSAL.md` §10)
+- [ ] FPS da travessia com a máquina fria e a janela na frente; salvar e voltar no meio da estrada
 
 ## Repositório
 
@@ -176,5 +178,6 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Cronologia em aberto por escolha: 46 anos pelas tábuas, cem pela história, sem explicação
 - [ ] Mecânicas novas dos eventos globais e das side quests (gelo, cesta, sobrevoos do dragão): estão no roteiro, ainda não no código
 - [ ] Gerar os áudios a partir de `docs/voz/falas.jsonl`
-- [ ] Cidades construídas depois do roteiro (Ferrugal, Sete Selos, Derradeira, Ukhumar): conferir se os moradores delas batem com as fichas do roteiro
+- [x] Cidades construídas depois do roteiro: conferido em `docs/CONFERENCIA-ELENCO-CIDADES.md` (21/12). Nenhum nome bate: 4 fichas casam com um morador, 5 são parciais e 4 faltam
+- [ ] Aplicar a conferência: renomear os 4 que casam, ajustar o roteiro nos 5 parciais, criar Tibúrcio, Homem da Roda, Homem da Lenha e Capitão Heitor (decisão de cânone: muda falas e áudio)
 
