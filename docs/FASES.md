@@ -22,7 +22,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
 | Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
-| Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar |
+| Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
@@ -142,7 +142,7 @@ Perguntas: farol baixo ou alto? Uma capela ou duas?
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Cais em níveis, casas longas, igreja de madeira, estaleiro, a Boca | **Espera Felipe:** planta e lugar, entre três. A sessão recomenda o A, em (1640, −3100) |
-| 2 | Trecho do cais com colisão | Em obra em `previas/hrafnvik/trecho/` |
+| 2 | Trecho do cais com colisão, em `previas/hrafnvik/trecho/` | **Espera Felipe.** Desempenho baixo: 23 a 25 FPS nas 3 medidas com a placa livre, até 731 desenhos contra o teto de 400. Reduzir e medir antes de ampliar |
 | 3 | Terraços, mercado, cachoeira, sombra da montanha | Por fazer |
 | 4 | Casa do jarl, igreja, estaleiro, gente, noite de Boca fechada | Por fazer |
 | 5 | Auditoria | Por fazer |
