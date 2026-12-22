@@ -98,5 +98,5 @@ for(let i=0;i<520;i++){const e=Math.floor(r(0,4)),u=R(),d=Math.pow(R(),2)*150;co
   const nivel=d=>{const i=(NIV.indexOf(mapMode)+d+NIV.length)%NIV.length;mapMode=NIV[i];drawMap();if(V8.som)try{V8.som('pagina',player.pos.x,player.pos.z,{v:.2});}catch(e){}};
   addEventListener('keydown',e=>{if(!mapOpen||e.repeat)return;if(e.code==='KeyQ'||e.code==='ArrowLeft'){nivel(-1);e.preventDefault();e.stopImmediatePropagation();}
     else if(e.code==='KeyE'||e.code==='ArrowRight'){nivel(1);e.preventDefault();e.stopImmediatePropagation();}},true);
-  V8.mapa={nivel,fazProv};
+  V8.mapa={nivel,fazProv,dica};
 }

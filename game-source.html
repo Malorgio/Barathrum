@@ -10957,8 +10957,8 @@ camera.far=1900;camera.updateProjectionMatrix();
   if(mapCv)mapCv.addEventListener('click',e=>{
     const r=mapCv.getBoundingClientRect();
     const nx=(e.clientX-r.left)/r.width-0.5,ny=(e.clientY-r.top)/r.height-0.5;
-    const range=mapMode==='global'?205:80;
-    customMarker={x:nx*range*2,z:ny*range*2};
+    const q=V8.mapa.mundo(nx,ny);if(!q)return;
+    customMarker=window.__marca=q;
     flashPrompt('Marca posta no pergaminho.');
   });
   const _compassTarget71=compassTarget;

@@ -16,7 +16,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2 e 3 (HUD) no jogo desde 22/12 | conferir controle e luta de chefe; depois fase 4 |
+| Telas | 2, 3 (HUD) e 4 no jogo desde 22/12 | restos da fase 4, controle e luta de chefe; depois fase 5, limpeza |
 | Ilha | 2 e 3: relevo aprovado; rios e cor dos biomas em prévia | conferir por foto; Felipe decidir o fim do Rio do Maciço |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 1 a 4 aprovadas | reduzir o peso |
@@ -39,7 +39,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 1 | Inventário e 35 fichas | Aprovada |
 | 2 | Carregamento, título e passagem entre lugares | No jogo desde 22/12; falta conferir controle e refazer fotos (`CONTINUAR.md`, item 1) |
 | 3 | HUD: ordem nova do losango, estado abaixo das barras, uma fila só de mensagens, conta de dados da luta fora da tela | No jogo desde 22/12; falta conferir em luta de chefe e com controle |
-| 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | Por fazer |
+| 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12; faltam criação, origem e os restos listados em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Por fazer |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Por fazer |
 
