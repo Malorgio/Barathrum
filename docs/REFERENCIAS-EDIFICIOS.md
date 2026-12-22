@@ -121,3 +121,30 @@ Baixados e avaliados, mas fora do jogo por ora: Persian Winged Bull (shahriyarsh
 Só referência de forma (sem download): Tomb of Artaxerxes II, Sarvestan Palace, Persian Column (Persepolis bull), Ruined House 02.
 
 Casas, muralha, tendas, varais, tapetes e palmeiras são geometria do próprio jogo.
+
+## Ukhumar: oásis, jardim persa, templo faraônico e bazar (22-12-2026)
+
+Modelos baixados do Sketchfab (download liberado, CC BY 4.0). Reduzidos em `ferramentas/ukhumar.py` e instanciados em `src/v8/88p-ukhumar.js`.
+
+| id | Modelo | Autor | Licença | Uso |
+|---|---|---|---|---|
+| tamareira | [Date Palm](https://sketchfab.com/3d-models/11acf710e6c149daa8d6fb8cdc5d087f) | evolveduk (evolveduk) | CC BY 4.0 | tamareiras da avenida, do oásis e das pracinhas |
+| cipreste | [Cypress tree](https://sketchfab.com/3d-models/249d8cb553a8469e9d645713f8e96ed1) | ElectroNick (ElectroNick) | CC BY 4.0 | ciprestes nos eixos do jardim |
+| junco | [Reeds low poly](https://sketchfab.com/3d-models/a8923e7b4fd44c2c9ba7f006fb952626) | daniel.2U (daniel.2U) | CC BY 4.0 | juncos na margem do oásis |
+| colpapiro | [Egyptian papyrus column](https://sketchfab.com/3d-models/8c28ce11d21848239482a8eec8854f4b) | MasterMek (MasterMek) | CC BY 4.0 | colunas papiriformes do templo |
+| tendaarab | [Tent Arab](https://sketchfab.com/3d-models/f3bb254a2fbe449e9450fe999a538d0a) | omarme37 (omarme37) | CC BY 4.0 | tendas do bazar (chá e cobre) |
+| tendapano | [Medieval tent](https://sketchfab.com/3d-models/62f298ff9a46473085bd9342f8276e51) | rakutin (rakutin) | CC BY 4.0 | tendas de lona do bazar |
+| banca | [Medieval Market Stall](https://sketchfab.com/3d-models/b5d87398b87a4e7ab8959da2c6a47056) | AspectStudios (AspectStudio) | CC BY 4.0 | bancas de fruta do bazar |
+| especiarias | [Spice Market](https://sketchfab.com/3d-models/4bf878e7c95c4de48c98b1ee58087ec6) | zeroual.elmehdi (zeroual.elmehdi) | CC BY 4.0 | montes de especiarias |
+| tapetevelho | [Old Persian Carpet_14_MB](https://sketchfab.com/3d-models/08fee343183d4287a9ac8269ec4e97c5) | Mehdi Shahsavan (ahmagh2e) | CC BY 4.0 | tapetes dos vendedores |
+| cestos | [Wicker Basket Pack](https://sketchfab.com/3d-models/0783e48c8c71463582f4e0a4535aef9a) | koss2712 (koss2712) | CC BY 4.0 | cestos de vime |
+| lanterna | [Ornate Islamic Arabian lantern lamp Hanging 2](https://sketchfab.com/3d-models/35ccc83ccc514982848a4f7f7adbc00c) | Kemo graphics (karam1992mohamed) | CC BY 4.0 | lanternas das tendas |
+| bule | [Scanned Brass Teapot](https://sketchfab.com/3d-models/405337ef57d8406598393200f975bf33) | 3Digify (3digify) | CC BY 4.0 | bules de latão |
+| dallah | [Dallah - Arabian Coffee pot](https://sketchfab.com/3d-models/1aa080b38eb142688b14e49dc8701ae0) | CGDELUXE (CGDELUXE) | CC BY 4.0 | cafeteiras |
+| caixote | [Fruit Crate](https://sketchfab.com/3d-models/d7380a8bbd8442728d4e9d0aebbdd773) | bilgehan.korkmaz (bilgehan.korkmaz) | CC BY 4.0 | caixotes |
+| saco | [Grain Sack](https://sketchfab.com/3d-models/9f4cc3c241b641f0aac43e1ffe497559) | dalroron (dalroron) | CC BY 4.0 | sacos de grão |
+| saco2 | [Straw_ Bag](https://sketchfab.com/3d-models/e241d70f0c9048b98ae351c1be54c0cf) | KOREA HERITAGE SERVICE [KHS] (KHS_Asset) | CC BY 4.0 | sacos de palha |
+| potespend | [Hanging Ancient Pottery Set](https://sketchfab.com/3d-models/b2dece16dffa404cac37184d72ca0ce3) | Glowbox 3D (glowbox3d) | CC BY 4.0 | potes pendurados |
+| potes | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin (conkin) | CC BY 4.0 | potes de cerâmica |
+
+Sons do bioma (Freesound, CC0): vento do deserto, rajada, areia, rolinha, fonte e bazar; ver `docs/CREDITOS.md`.
