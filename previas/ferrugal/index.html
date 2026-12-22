@@ -1,0 +1,24 @@
+<!doctype html><meta charset="utf-8"><title>Ferrugal · fase 1</title><style>body{margin:0;background:#0d0f12;color:#ccd}canvas{width:100%;display:block}#m{position:fixed;left:8px;top:8px;font:13px Georgia}#m button{background:#1a1e24;color:#ccd;border:1px solid #445;margin:2px;padding:4px 8px}</style><div id="m"></div>
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>window.__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>window.__e.push(String(e.reason&&e.reason.stack||e.reason));
+const P=await import('./cidade.js');
+/* [de [u,v,y], para [u,v,y], abertura, foco da sombra, raio da sombra, noite] ; olhos a 1,9 m do piso */
+const V={
+ chegada:[[-37,2,3.0],[30,2,16.5],66,[0,0,5],62],
+ patio:[[-27.5,-9,1.9],[14,-26,8.5],66,[0,-18,4],48],
+ fundicao:[[-9,-14.5,1.9],[14,-26,5],66,[6,-24,4],32],
+ mina:[[13.6,-51,6.4],[38,-56.4,10],70,[30,-55,6],34],
+ rua:[[-6.5,3.4,2.0],[34,8.4,12],62,[16,8,6],40],
+ roda:[[7.6,7.4,5.3],[20,15.6,8.4],68,[14,14,6],30],
+ mercado:[[46.4,1.6,15.0],[52,-30,18.6],68,[48,-14,14],40],
+ alto:[[60.9,3.6,30.1],[4,-12,7],66,[20,-10,10],64],
+ guilda:[[64.4,.6,29.9],[88,-15,39],74,[82,-4,32],46],
+ igreja:[[64.6,3,29.9],[82,29,42],70,[80,20,34],46],
+ portal:[[73,-3,29.9],[98,-4,41],66,[94,-4,36],36],
+ geral:[[-104,-58,40],[46,-3,22],44,[34,0,14],112],
+ noite:[[-104,-58,40],[46,-3,22],44,[34,0,14],112,1],
+ ruaNoite:[[-6.5,3.4,2.0],[34,8.4,12],62,[16,8,6],40,1]};
+window.V=V;window.P=P;window.foto=async(n,v)=>{const a=v||V[n],r=P.vista(a);await fetch('/'+n+'.jpg',{method:'POST',body:P.ren.domElement.toDataURL('image/jpeg',.9)});return n+' '+JSON.stringify(r);};
+const t0=performance.now();await P.monta();P.vista(V.chegada);window.__pronto=(performance.now()-t0)|0;
+for(const k in V){const b=document.createElement('button');b.textContent=k;b.onclick=()=>P.vista(V[k]);document.getElementById('m').append(b);}
+</script>
