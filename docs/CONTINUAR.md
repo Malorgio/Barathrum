@@ -44,7 +44,14 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## TODO, na ordem
 
-1. **Telas, fase 2:** prévia aprovada por Felipe em 22/12. Levar para o jogo pela lista do `LEIA.md` de `previas/telas-fase2/` (em obra; veja `FASES.md`, seção 1).
+1. **Telas, fase 2: código escrito, teste incompleto.** Está no ramo `telas/fase2-no-jogo` (commit `63ad931`), **fora da `main` de propósito**. Prévia aprovada por Felipe em 22/12. Junte a `main` nesse ramo, rode `python3 build.py`, teste e só então leve para a `main`.
+   - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, Comandos, Configurações, Quem fez e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
+   - **Já visto funcionando a 1920×1080:** carregamento vira título na mesma cena; menu, Comandos, Configurações e Quem fez pelo teclado, com Esc voltando. A passagem até Ferrugal levou 8 s e chegou com o chão pronto e o jogo solto.
+   - **Conferir primeiro, tempo de abertura:** de 24 s a 81 s com a máquina ocupada; antes eram 17,6 s com ela livre. Não se sabe se é a carga da máquina ou o carregamento em pedaços. Medir as duas versões, uma de cada vez, com a máquina livre.
+   - **Corrigido, mas sem foto depois do conserto:** filtro e desfoque da cena nos submenus, e o nome da qualidade "para o M1", que aparecia "undefined".
+   - **Não testado:** Novo jogo e a criação, Continuar com save, Guardar e Trazer, controle, passagem entrando e saindo de casa até o fim, 2880×1800 e FPS.
+   - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
+   - **Frase proibida** ("eles não nos prendem…"): saiu das telas nesse ramo, mas ainda está em duas falas de `game-source.html` (perto das linhas 6062 e 9341). Perguntar a Felipe se sai delas também.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
 3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:
    1. Monte a prévia numa pasta vazia: `python3 previas/ilha-fase2/remenda.py` e depois `python3 previas/ilha-fase2/monta.py <pasta>` (a pasta é apagada antes).

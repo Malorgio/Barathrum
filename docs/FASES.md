@@ -14,7 +14,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2, aprovada em 22/12, em obra no jogo | ligar ao carregamento de verdade |
+| Telas | 2, aprovada em 22/12; código no ramo `telas/fase2-no-jogo` | terminar os testes (lista em `CONTINUAR.md`, item 1) e juntar |
 | Ilha | 2 e 3: relevo aprovado; rios e cor dos biomas em prévia | conferir por foto; Felipe decidir o fim do Rio do Maciço |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 1 a 4 aprovadas | reduzir o peso |
