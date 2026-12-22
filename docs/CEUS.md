@@ -43,6 +43,28 @@ A auditoria da fase 1 vai conferir e medir cada item acima.
 9. Som do céu gravado, por clima, hora e lugar.
 10. Auditorias, ciclo completo e desempenho no M1.
 
+## Fase 1: auditoria (21/12/2026)
+
+Folha de contato: `previas/92-auditoria-ceu.jpg`, com 12 vistas da praça da vila: amanhecer e entardecer para os dois lados, meio-dia, 21h, madrugada limpa, chuva, tempestade, névoa, neve e noite de chuva.
+
+**O que existe na cena:** um domo com shader (624 triângulos), estrelas e uma faixa difusa em duas nuvens de pontos (1.667 pontos), sol e lua em discos chapados, dois halos e as duas camadas de nuvem do `89v-ceu` dentro do shader do céu, com a cobertura vinda de `V8.cover`. Ao todo, uns 2,3 mil triângulos e 7 desenhos. O FPS não foi medido, pelo mesmo motivo das águas.
+
+**Por hora**
+
+- **Amanhecer e entardecer:** céu rosado e enevoado, com a serra recortada. É o melhor momento do céu hoje.
+- **Meio-dia:** azul pálido com uma nuvem só, borrada. Lê como "nuvem de algodão", que o pedido proíbe.
+- **21h:** lua grande, sempre cheia, sem fase visível.
+- **Madrugada limpa:** estrelas espalhadas por igual, sem constelação.
+
+**Por clima**
+
+- Chuva, tempestade, névoa e neve saem quase iguais ao meio-dia: o mesmo cinza liso. Não há nuvem de tempestade, a tempestade não escurece mais que a chuva, e a troca de clima é só de cor. É o defeito mais alto do céu.
+- A cobertura medida é 0,74 na chuva, 1 na tempestade e 0,49 na névoa.
+
+**Corrigido nesta fase:** o disco da lua atravessava a nuvem de chuva. Ele só perdia 78% da opacidade com o céu fechado. Agora some entre as coberturas 0,40 e 0,76, e fica só o clarão do halo (`89v-ceu`). Medido: na chuva o disco some, na tempestade some, na névoa fica a 62% e com céu limpo fica inteiro.
+
+**Fora do céu, visto nas fotos:** uma casa antiga de tijolo na praça fica vermelho-saturado com o filtro de cor de dia. É assunto da paleta, não do céu.
+
 ## Publicação
 
 Segue a mesma regra decidida para as águas em 20/12/2026: cada etapa testada vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.

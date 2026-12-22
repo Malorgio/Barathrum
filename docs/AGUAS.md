@@ -42,6 +42,35 @@ A auditoria da fase 1 vai conferir e medir cada item acima.
 9. Som real das águas por corpo d'água, hora, clima e profundidade.
 10. Auditorias, travessia completa e desempenho no M1.
 
+## Fase 1: auditoria (21/12/2026)
+
+Folha de contato: `previas/91-auditoria-aguas.jpg` (Lagoa de dia, ao entardecer e à noite com névoa; lago da vila; Salmoura de dia e de noite). Medido no app copiado, com câmera fixa renderizada pelo próprio script.
+
+**O que existe na cena**
+
+| Água | Malha | Material | Custo |
+|---|---|---|---|
+| Lagoa da Revelação (`79-lagoa`) | bacia própria, 59 m | shader próprio, com efeito submerso (névoa, luz e lodo presos ao olho do jogador) | 4.224 triângulos, 1 desenho |
+| Lago da vila (34, 40) | disco de 13 m de raio | padrão: cor #0f1a1e, rugosidade 0,10, relevo de onda, opacidade 0,93 | 30 triângulos |
+| Rio do vale (z ≈ 122) | plano de 300 x 15 m | o mesmo do lago da vila | 2 triângulos |
+| Lago de Salmoura (`84-estrada`) | plano de 2.576 x 941 m | padrão: cor #10191b, rugosidade 0,14, relevo de onda | 72 triângulos |
+| Tanques de Sete Selos | 4 bacias | cinza #545b5f, metal 0,3, sem relevo | 68 triângulos |
+| Poças da vila (`89w-lama`, fase 5 do kit) | 27 poças | reflexo, relevo que corre com o vento e encrespa com a chuva | parte de 22 mil |
+
+Tudo somado: uns 4,4 mil triângulos e 8 desenhos. O FPS não foi medido: a janela de teste fica atrás das outras e o Mac não desenha a 60 quadros.
+
+**Onde se nada hoje** (`terrainAt` devolve `water`): na Lagoa, no lago da vila (raso até 7,5 m do centro, fundo dentro disso) e no rio (fundo a 3 m do eixo). Em Salmoura não foi conferido.
+
+**Defeitos, do mais alto ao mais baixo**
+
+1. **Água igual com outro filtro (defeito alto pelo pedido).** O lago da vila, o rio e Salmoura usam quase o mesmo material: cor quase preta, rugosidade de 0,10 a 0,14 e o mesmo tipo de relevo. Só a Lagoa tem água própria.
+2. **Rio sem correnteza.** São dois triângulos parados. O corpo anda a 55% e cansa, mas nada empurra, e a margem é só a borda do plano.
+3. **Lago da vila chapado.** De dia lê como um cinza liso, sem céu refletido legível nem margem molhada.
+4. **Salmoura sem onda.** Um plano liso de quase três quilômetros. À noite as luzes da vila e do farol refletem, e isso está bom.
+5. **Ainda não existem:** mar, maré, brejo, cachoeira, criatura aquática, pesca jogável, mergulho para coleta, fôlego na tela e som por corpo d'água.
+
+**A conferir na fase 2:** o efeito submerso fora da Lagoa. Ele só liga quando o olho do jogador está dentro do raio da Lagoa; no lago da vila e no rio, a câmera debaixo d'água vê o céu de cima.
+
 ## Publicação
 
 Decidido em 20/12/2026: cada etapa das águas, depois de testada, vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida, como nas outras frentes. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.

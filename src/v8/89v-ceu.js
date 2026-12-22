@@ -72,4 +72,7 @@
     /* a serra e o chão do vale têm o próprio véu (V8.aerial): engrossa junto */
     const A=V8.aerial;A.k.value=mix(A.k.value,.03,nv*.9);A.hor.value.lerp(f.color,nv);
     if(longe)for(const e of longe){const c=e.m.color;if(c.equals(e.ult))c.copy(e.orig);else e.orig.copy(c);c.lerp(f.color,nv*.92);e.ult.copy(c);}};
+
+  /* céu fechado esconde o disco da lua; fica só o clarão difuso do halo (auditoria de 21/12: a lua passava pela chuva) */
+  {const _us=updateSky;updateSky=function(dt){_us(dt);const f=ss(.40,.76,V8.cover||0);if(f>0&&moonMesh.visible){moonMesh.material.opacity*=1-f;moonMesh.visible=moonMesh.material.opacity>.02;}};}
 }
