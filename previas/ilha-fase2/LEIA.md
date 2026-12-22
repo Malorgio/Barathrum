@@ -1,0 +1,46 @@
+# Ilha, fase 2: costa e relevo em 3D (22/12/2026)
+
+**INACABADO E FORA DO JOGO.** `src/v8` e `index.html` não têm nada desta pasta. Felipe escolheu o plano B do mapa (`previas/ilha-mapa/`): Ferrugal, Aurelia, Derradeira e Ukhumar mudam de lugar. Falta ele aprovar o resultado em 3D antes de entrar no jogo.
+
+`ilha-de-cima.jpg` é o chão calculado pelo próprio jogo com a prévia montada.
+
+## Como montar
+
+1. `python3 previas/ilha-fase2/remenda.py` gera em `v8/` os módulos trocados, a partir de `src/v8`. Se um trecho de `src/v8` mudou, ele para e diz qual.
+2. `python3 previas/ilha-fase2/monta.py <pasta vazia>` monta o jogo nessa pasta. **A pasta indicada é apagada antes**: use uma só para isso. O jogo sai em `<pasta>/mac/app/index.html`.
+3. `grava.js` só é preciso se o mapa mudar: refaz `ilha-mapa.bin` e `estradas.json` (roda com o Electron do app e `ELECTRON_RUN_AS_NODE=1`).
+
+Escritos à mão: `v8/16a-mapa.js` e `v8/62b-save-ilha.js`. Os outros em `v8/` são gerados; mude o `remenda.py`, não eles.
+
+## Pronto na prévia
+
+- Costa, relevo e biomas do mapa aprovado, lidos como dado gravado.
+- As quatro cidades no lugar novo, com a estrada inteira até a porta: Ferrugal 6,5 km, Aurelia 6,2, Derradeira 7,2, Ukhumar 6,6. O começo de cada estrada (até 1,5 km da vila) é o de hoje.
+- Rampa dos trechos novos limitada a 0,19 na conta. As mais fortes medidas (0,21 a 0,36) incluem trechos que já existem hoje.
+- Nenhum trecho de estrada a menos de 331 m do mar. Seis ruínas em terra, no lugar novo.
+- Serra, dunas e planície da cinza no relevo. Serra atrás de Aurelia retirada.
+- Conversão de saves antigos escrita.
+
+## Ainda não conferido
+
+- Chão das cidades comparado, ponto a ponto, com o de hoje.
+- Caminhada nas quatro estradas novas à procura de árvore ou pedra no leito.
+- Conversão de saves em uso.
+- Fotos aéreas sem névoa e fotos ao nível do chão.
+- FPS.
+
+Os testes dessas partes estão em `ferramentas/`. Os scripts têm caminhos de uma pasta temporária desta máquina: ajuste a variável `S`. Eles precisam de uma cópia do app de teste que obedece a comandos por arquivo; ela não está no repositório.
+
+## Falta fazer
+
+- Fase 2: leito dos rios; cortes fundos na estrada de Ferrugal (74 m) e de Ukhumar (58 m); degraus retos antigos perto da vila.
+- Fase 3: cor e vegetação de cada bioma (neve, cinza, areia, brejo).
+- Fase 4: estradas entre as cidades, ponte da Caldeira e trilhas da orla. As cinco trilhas de hoje foram retiradas nesta prévia, porque a orla mudou.
+- Fase 5: auditoria e FPS na travessia do gelo às dunas.
+- Mapa da Província (`src/v8/89n-mapa.js`): é desenho de Felipe; propor, não trocar.
+
+## Espera Felipe
+
+- Aprovar a costa e o relevo em 3D (depois das fotos).
+- "Aurelia" ou "Taurelia": o texto dele traz as duas; vale "Aurelia" até ele corrigir.
+- Ilha da Caldeira como origem da cinza é proposta nossa.
