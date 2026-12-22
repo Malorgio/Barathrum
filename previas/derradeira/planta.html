@@ -1,0 +1,64 @@
+<!doctype html><meta charset="utf-8"><title>Derradeira fortificada · planta e cortes</title><style>body{margin:0;background:#14171a}svg{width:100%;display:block}</style><div id=a></div><div id=b></div>
+<script type="module">
+/* Planta e cortes tirados das mesmas contas da cena (relevo.js) sobre a cidade medida (planta-atual.json) */
+import * as K from './relevo.js';const A=await(await fetch('planta-atual.json')).json();K.carrega(A);
+const C='#d8d2c4',AP='#8d9299',VM='#c2604a',AZ='#6f93b0',AM='#c9a25c';
+const t=(x,y,s,z=3,a='middle',c=C,w=400)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" font-weight="${w}" font-family="Georgia">${s}</text>`;
+const re=(x0,x1,y0,y1,f,s='none',w=.3,e='')=>`<rect x="${Math.min(x0,x1)}" y="${Math.min(y0,y1)}" width="${Math.abs(x1-x0)}" height="${Math.abs(y1-y0)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`;
+const li=(x0,y0,x1,y1,c=C,w=.25,e='')=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const pl=(P,c,w,f='none',e='')=>`<polyline points="${P.map(p=>p.join(',')).join(' ')}" fill="${f}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const cota=(x0,x1,y,s,z=2.6)=>li(x0,y,x1,y)+li(x0,y-1,x0,y+1)+li(x1,y-1,x1,y+1)+t((x0+x1)/2,y-1.1,s,z);
+const cv=(x,y0,y1,s,l=1,z=2.6)=>li(x,y0,x,y1)+li(x-1,y0,x+1,y0)+li(x-1,y1,x+1,y1)+t(x+l*1.6,(y0+y1)/2+.9,s,z,l>0?'start':'end');
+const f1=(x,d=1)=>x.toFixed(d).replace('.',',');
+/* ---------- planta: u para a direita (chegada à esquerda), norte em cima ---------- */
+let g=re(-272,122,-104,132,'#1b2023');
+/* curvas de nível do chão proposto, de metro em metro */
+{const st=3;for(let h=47;h<=80;h++){let d='';for(let u=-270;u<120;u+=st)for(let v=-130;v<100;v+=st){const q=[[u,v],[u+st,v],[u+st,v+st],[u,v+st]].map(p=>[...p,K.base(...p)-h]),x=[];for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4];if(a[2]*b[2]<0){const k=a[2]/(a[2]-b[2]);x.push([a[0]+(b[0]-a[0])*k,-(a[1]+(b[1]-a[1])*k)]);}}if(x.length===2)d+=`M${x[0].map(z=>z.toFixed(1))}L${x[1].map(z=>z.toFixed(1))}`;}g+=`<path d="${d}" stroke="${h%5?'#2f383d':'#46535a'}" stroke-width="${h%5?.22:.4}" fill="none"/>`;}}
+/* estrada e rua */
+{const E=[],R1=[],R2=[];for(let u=-270;u<=-176;u+=3)E.push([u,-(K.eixo(u)+(K.eixoEstrada(u)-K.eixo(u))*K.ss(-178,-215,u))]);g+=pl(E,'#4b4238',7.5);for(let u=-176;u<=-16;u+=1.5){R1.push([u,-(K.eixo(u)+K.meia(u))]);R2.unshift([u,-(K.eixo(u)-K.meia(u))]);}g+=`<polygon points="${[...R1,...R2].map(p=>p.join(',')).join(' ')}" fill="#5a4d40"/>`;const V=[];for(let u=-184;u<=-22;u+=2)V.push([u,-K.eixo(u)]);g+=pl(V,AZ,1);}
+/* cemitério */
+{const c=K.CEM;g+=re(c.u0,c.u1,-c.v0,-c.v1,'#2b332a','#8c927f',.7);for(let v=c.v1-4;v>c.v0+2;v-=4.4)for(let u=c.u0+3;u<c.u1-2;u+=4.2)if(Math.abs(u-c.porta)>2)g+=re(u-.35,u+.35,-v-.7,-v+.7,'#7d8473');g+=re(c.porta-1.6,c.porta+1.6,-c.v1-1,-c.v1+1,AM);}
+/* fortaleza */
+const el=(q,f,s,w)=>`<ellipse cx="${K.C.u}" cy="${-K.C.v}" rx="${q.a}" ry="${q.b}" fill="${f}" stroke="${s}" stroke-width="${w}"/>`;g+=el(K.FORA,'#3a3732','#cfc7b4',2.6)+el(K.DENTRO,'#4a453c','#cfc7b4',1.7);
+{const P=[[],[]];for(const[a,b]of[[62,168],[192,308]]){const o=[],i=[];for(let q=a;q<=b;q+=4){o.push(K.noAnel({a:K.DENTRO.a-1,b:K.DENTRO.b-1},q));i.unshift(K.noAnel({a:K.DENTRO.a-5.5,b:K.DENTRO.b-5.5},q));}g+=`<polygon points="${[...o,...i].map(p=>p[0]+','+-p[1]).join(' ')}" fill="#6d5033" stroke="#a5794d" stroke-width=".3"/>`;}}
+for(const[q,r]of[[0,4.3],[47,3.2],[-47,3.6],[98,3.6],[-101,3.2],[146,3.2],[-150,3.6]]){const[u,v]=K.noAnel(K.FORA,q);g+=re(u-r,u+r,-v-r,-v+r,q?'#b9b09c':AM,'#14171a',.3);}{const[u,v]=K.noAnel(K.DENTRO,K.PDENTRO);g+=re(u-3.3,u+3.3,-v-3.3,-v+3.3,AM,'#14171a',.3);}
+{const n=K.NAVE,T=K.TORRE;g+=re(n.u-n.hu,n.u+n.hu,-n.v-n.hv,-n.v+n.hv,'#d9d1bd','#14171a',.4)+re(T.u-3.8,T.u+3.8,-T.v-3.8,-T.v+3.8,'#f0e8d2','#14171a',.4);}
+/* casas propostas */
+for(const l of K.LOTES){const c=l.tipo==='estalagem'?'#a5794d':l.tipo==='receber'?'#7f9aa8':l.morada?'#b9a988':'#7c7364';g+=re(l.u0,l.u1,-l.vf,-l.vb,c,'#14171a',.35)+re(l.g0,l.g1,-l.vf,-(l.vf+l.s*1),AM);}
+for(const L of K.PAL)g+=pl(L.map(p=>[p[0],-p[1]]),'#a5794d',1.3,'none','stroke-dasharray="1.1 .5"');
+{const v=K.VIGIA;g+=re(v.u-2.2,v.u+2.2,-v.v-2.2,-v.v+2.2,'#a5794d',C,.3)+re(K.PORTAO-1,K.PORTAO+1,-K.eixo(K.PORTAO)-3,-K.eixo(K.PORTAO)+3,AM);g+=`<circle cx="${K.POCO.u}" cy="${-K.POCO.v}" r="1.7" fill="${AZ}"/><circle cx="${K.CRUZ.u}" cy="${-K.CRUZ.v}" r="1.5" fill="#f0e8d2"/>`;}
+/* hoje, por cima, em vermelho tracejado */
+const H='stroke-dasharray="1.6 1"';for(const c of A.casas)g+=re(c.u-c.hu,c.u+c.hu,-c.v-c.hv,-c.v+c.hv,'none',VM,.5,H);{const c=A.CEM;g+=re(c.u0??-70,c.u1??78,34,108,'none',VM,.4,H);}g+=`<circle cx="0" cy="0" r="95" fill="none" stroke="${VM}" stroke-width=".35" ${H}/>`;
+/* nomes */
+const n=(u,v,s,z=3.2,a='middle',c=C)=>t(u,-v,s,z,a,c);
+g+=n(-262,14,'da estrada','3','start',AP)+n(-190,-46,'portão da névoa · 51,0 m',3.4)+li(-190,43,-177,3)+n(-190,52,'torre de vigia',3.2)+li(-186,-50,-172,-17)+n(-120,48,'paliçada · cerca de 310 m',3.2,'middle','#c99b6b')+n(-98,-46.5,'poço, estalagem e quadro no meio da ladeira',3.2)+li(-98,43.5,-97,4)+n(-34,24,'largo do cruzeiro · 63,7 → 64,7 m',3)+li(-30,-22.6,-28,-8)+n(44,3,'nave (onde está hoje)',3.2,'middle','#14171a')+n(5,58,'torre sineira · topo a 127,5 m',3.2)+li(8,-57,11.5,2)+n(52,50,'muralha de fora, caminho de ronda a 72,2 m',3.2)+n(74,-37.5,'celeiros por dentro do muro',2.8,'start','#c99b6b')+li(76,35,62,24,'#c99b6b')+n(5,-119.5,'cemitério · 150 × 68 m, portão que range em u −30',3.4)+n(100,-60,'chão atual',2.8,'middle',AP)+n(100,-64,'64 m',2.8,'middle',AP);
+g+=cota(-176,-16,-66,'rua: 160 m, sobe 13,7 m')+cota(-14,98,-68,'fortaleza: 112 × 82 m')+cota(-268,-248,116,'20 m');
+g+=t(-268,-95,'Derradeira, a da Fronteira · planta proposta sobre a cidade de hoje',6,'start',C,700)+t(-268,-88,'chegada à esquerda, igreja no alto à direita · curvas de nível de 1 m, mais fortes a cada 5 m',3.2,'start',AP);
+{let x=-268;for(const[c,s,e]of[['#b9a988','casa com morador'],['#7c7364','casa fechada'],['#7f9aa8','Casa de Receber'],['#a5794d','estalagem e madeira'],[AM,'portões'],[AZ,'água']]){g+=re(x,x+4,124,127.4,c)+t(x+5.4,127,s,3,'start');x+=12+s.length*1.75;}g+=re(x,x+4,124,127.4,'none',VM,.5,H)+t(x+5.4,127,'hoje: 17 casas, cemitério e o platô plano de 95 m (saem ou mudam)',3,'start',VM);}
+document.getElementById('a').innerHTML=`<svg viewBox="-272 -104 394 236" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+/* ---------- cortes ---------- */
+let k=re(-272,122,0,262,'#1b2023');const Y=h=>150-h;/* corte longo, mesma escala nos dois eixos */
+k+=t(-268,11,'Corte pela rua, do vale até o fundo da igreja',6,'start',C,700)+t(-268,17.5,'mesma escala na altura e no comprimento · vermelho: chão de hoje',3.2,'start',AP);
+{const P=[],Q=[];for(let u=-270;u<=120;u+=1.5){P.push([u,Y(K.base(u,u<-14?K.eixo(u):4.5))]);Q.push([u,Y(u<-220?50.96:K.hoje(u,K.eixo(u)))]);}k+=`<polygon points="${P.map(p=>p.join(',')).join(' ')} 120,${Y(43)} -270,${Y(43)}" fill="#3a342c" stroke="#9a8c74" stroke-width=".5"/>`+pl(Q,VM,.5,'none',H);
+ for(const l of K.LOTES.filter(l=>l.s>0)){const b=l.piso-.1,e=l.tipo==='estalagem'?'#a5794d':'#8d8068';k+=`<polygon points="${l.u0},${Y(b)} ${l.u0},${Y(b+l.h)} ${(l.u0+l.u1)/2},${Y(b+l.h+l.rh)} ${l.u1},${Y(b+l.h)} ${l.u1},${Y(b)}" fill="${e}" stroke="#14171a" stroke-width=".3"/>`+re(l.g0,l.g1,Y(b),Y(b+3.7),'#5f5648');}
+ const tr=(u,w,b,h,r,c)=>`<polygon points="${u-w},${Y(b)} ${u-w},${Y(b+h)} ${u-w-1},${Y(b+h)} ${u},${Y(b+h+r)} ${u+w+1},${Y(b+h)} ${u+w},${Y(b+h)} ${u+w},${Y(b)}" fill="${c}" stroke="#14171a" stroke-width=".35"/>`;
+ const N=K.NAVE,T=K.TORRE;k+=re(N.u-N.hu,N.u+N.hu,Y(K.PATIO),Y(K.PATIO+17.5),'#cfc7b4','#14171a',.3)+`<polygon points="${N.u-N.hu},${Y(K.PATIO+17.5)} ${N.u-N.hu},${Y(K.PATIO+30.5)} ${N.u+N.hu},${Y(K.PATIO+30.5)} ${N.u+N.hu},${Y(K.PATIO+17.5)}" fill="#8a5a48"/>`+tr(T.u,3.8,K.PATIO,39.5,21.5,'#e8e0ca')+tr(-14,4.3,K.ZW,16.2,8.4,'#cfc7b4')+tr(98,3.5,K.ZW,12.3,7.4,'#bdb5a2');
+ k+=re(-177,-175,Y(51),Y(57.4),'#a5794d')+tr(-170.5,2.2,51.2,10.3,2.9,'#a5794d');}
+/* olhos e linhas de vista */
+const olho=(u,h,s,L)=>{let q='';for(const[a,b,c]of L)q+=li(u,Y(h),a,Y(b),AM,.22,'stroke-dasharray="1.2 .9"')+t(u+(a-u)*.40,Y(h+(b-h)*.40)-1,c,2.7,'middle',AM);return q+`<circle cx="${u}" cy="${Y(h)}" r=".9" fill="${AM}"/>`;};
+k+=olho(-187,52.7,'',[[11.5,127.5,'topo da torre a 20,6°'],[-14,89.8,'torre da porta a 12,1°']])+olho(-97,59.2,'',[[11.5,127.5,'do poço: 32°']]);
+for(const[u,h,s]of[[-232,50.35,'50,4'],[-176,51,'51,0'],[-112,56.6,'56,6'],[-38,63.7,'63,7'],[60,66.5,'66,5']])k+=li(u,Y(h),u,Y(43)+4,AP,.18)+t(u,Y(43)+7.5,s+' m',2.8,'middle',AP);k+=cv(108,Y(66.5),Y(127.5),'61 m',1)+cv(-232,Y(50.4),Y(64),'',1)+t(-229,Y(57.6),'13,6 m abaixo da porta da igreja',2.8,'start',AP)+t(-176,Y(43)+12,'portão',2.8)+t(-97,Y(43)+12,'poço',2.8)+t(-27,Y(43)+12,'largo',2.8)+t(44,Y(43)+12,'pátio e nave',2.8);
+/* corte da rua, em u -76, ampliado 5x */
+const E=(ox,oy,z)=>({x:v=>ox+v*z,y:h=>oy-h*z});{const u=-134,z=3.1,q=E(-190,228,z),b=K.S(u),v0=K.eixo(u),X=v=>q.x(v-v0),YY=h=>q.y(h-b),P=[];for(let v=v0-24;v<=v0+24;v+=.12){let h=K.base(u,v);const d=Math.abs(v-v0);h-=.55*K.ss(.74,.52,d);for(const s of[1.75,3.15])h-=.10*Math.exp(-(((d-s)/.17)**2));P.push([X(v),YY(h)]);}
+ k+=t(-268,137,'Corte da rua',6,'start',C,700)+t(-268,143.5,'9,4 m de fachada a fachada, 3,1 vezes ampliado',3.2,'start',AP)+`<polygon points="${P.map(p=>p.map(x=>x.toFixed(2)).join(',')).join(' ')} ${X(v0+24)},250 ${X(v0-24)},250" fill="#3a342c" stroke="#9a8c74" stroke-width=".5"/>`+re(X(v0-.6),X(v0+.6),YY(b-.55),YY(b-.33),AZ);
+ for(const s of[1,-1]){const l=K.LOTES.find(l=>l.s===s&&l.u0<=u+3&&l.g1>=u),a=l.vf,bk=l.vb,h=Math.max(l.h,3.6),c='#8d8068';const lim=Math.max(-24,Math.min(24,bk-v0))+v0;k+=re(X(a),X(lim),YY(l.piso-.9),YY(l.piso+h),c,'#14171a',.4)+`<polygon points="${X(a-s*.6)},${YY(l.piso+h-.3)} ${X(a+s*2)},${YY(l.piso+h+l.rh)} ${X(lim)},${YY(l.piso+h+l.rh)} ${X(lim)},${YY(l.piso+h-.3)}" fill="#8a5a48" stroke="#14171a" stroke-width=".4"/>`;k+=re(X(a)-.7*s,X(a)+.7*s,YY(l.piso),YY(l.piso+2.25),'#3a2a1c');}
+ const pv=v0-2.6;k+=`<circle cx="${X(pv)}" cy="${YY(b+1.66)}" r=".55" fill="${C}"/>`+li(X(pv),YY(b+1.45),X(pv),YY(b),C,1.3)+t(X(pv)-1.6,YY(b+1.9),'1,8 m',2.6,'end')+cota(X(v0-4.7),X(v0+4.7),YY(b+4.6),'9,4 m')+t(X(v0),YY(b-1.7),'valeta 1,24 × 0,55 m',2.7)+t(X(v0),YY(b+13),'cumeeiras de 8,1 a 12,1 m',2.7);}
+/* corte da fortaleza, em u 42, ampliado 1.6 */
+{const u=42,z=1.95,q=E(16,236,z),X=v=>q.x(-(v-4)),YY=h=>q.y(h-65.2),P=[];for(let v=54;v>=-46;v-=.25)P.push([X(v),YY(K.base(u,v))]);k+=t(-92,137,'Corte da fortaleza, pelo meio da nave',6,'start',C,700)+t(-92,143.5,'olhando para o fundo; norte à esquerda; 1,95 vez ampliado',3.2,'start',AP)+`<polygon points="${P.map(p=>p.join(',')).join(' ')} ${X(-46)},252 ${X(54)},252" fill="#3a342c" stroke="#9a8c74" stroke-width=".5"/>`;
+ for(const s of[1,-1]){const V=d=>4+s*d,o=K.FORA.b,i=K.DENTRO.b,y=65.2;k+=`<polygon points="${[[o+1.95,y-1],[o+1.2,y+7.95],[o+.8,y+7.95],[o+.8,y+7],[o-1.2,y+7],[o-1.25,y-1]].map(p=>X(V(p[0]))+','+YY(p[1])).join(' ')}" fill="#cfc7b4" stroke="#14171a" stroke-width=".3"/>`+`<polygon points="${[[o+2.1,y+9.5],[o,y+11.1],[o-1.75,y+9.7]].map(p=>X(V(p[0]))+','+YY(p[1])).join(' ')}" fill="#8a5a48"/>`+li(X(V(o-1.1)),YY(y+7),X(V(o-1.1)),YY(y+9.8),'#a5794d',.5)+li(X(V(o+1)),YY(y+7.9),X(V(o+1)),YY(y+9.8),'#a5794d',.5);
+  k+=`<polygon points="${[[i+1.4,y-1],[i+.8,74.7],[i,75.3],[i-.8,74.7],[i-.85,66]].map(p=>X(V(p[0]))+','+YY(p[1])).join(' ')}" fill="#cfc7b4" stroke="#14171a" stroke-width=".3"/>`+re(X(V(i-.85)),X(V(i-4.7)),YY(66.5),YY(71.8),'#6d5033','#a5794d',.4)+li(X(V(i-.85)),YY(69.25),X(V(i-5.9)),YY(69.25),'#a5794d',.6)+`<polygon points="${[[i-.7,73.9],[i-6.45,71.4],[i-.7,71.8]].map(p=>X(V(p[0]))+','+YY(p[1])).join(' ')}" fill="#8a5a48"/>`;}
+ k+=`<polygon points="${[[-12,66.5],[-12,84],[0,97],[12,84],[12,66.5]].map(p=>X(4+p[0])+','+YY(p[1])).join(' ')}" fill="#e0d8c4" stroke="#14171a" stroke-width=".4"/><polygon points="${[[-10.8,66.5],[-10.8,81],[0,93],[10.8,81],[10.8,66.5]].map(p=>X(4+p[0])+','+YY(p[1])).join(' ')}" fill="#2a2723"/>`+t(X(4),YY(76),'nave 21,6 m livres',3)+t(X(4),YY(73.6),'cumeeira 30,5 m',3);
+ k+=cota(X(4-40),X(4-29.5),YY(79),'entre muros')+cota(X(4+27.4),X(4+12),YY(77.5),'')+t(X(4+19.8),YY(78.3),'pátio e celeiros',2.6)+cv(X(4-43.6),YY(65.2),YY(72.2),'7 m',1)+t(X(4+41),YY(78),'ronda',2.8);
+ k+=t(X(4),YY(61.4),'pátio 66,5 m',2.7)+t(X(4+35),YY(61.4),'65,2 m',2.7);}
+document.getElementById('b').innerHTML=`<svg viewBox="-272 0 394 262" xmlns="http://www.w3.org/2000/svg">${k}</svg>`;window.__pronto=1;
+</script>
