@@ -20,12 +20,13 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 e 3: relevo aprovado; rios e cor dos biomas em prévia | conferir por foto; Felipe decidir o fim do Rio do Maciço |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 1 a 4 aprovadas | reduzir o peso |
-| Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder duas perguntas |
+| Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
 | Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
 | Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
+| Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
 
@@ -95,10 +96,10 @@ As falas que citam o chafariz seco precisam mudar: agora seis bicas correm e a s
 | 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
 | 2 | Rua das oficinas, portal e boca da mina com material final | **Espera Felipe.** Portal e mina sem modo de caminhar |
 | 3 | Três terraços, fundições, mercado, guilda, igreja | Por fazer |
-| 4 | Mina, salões dos anões, oficinas, gente, turnos, noite | Por fazer |
+| 4 | Mina, oficinas, gente, turnos, noite | Por fazer |
 | 5 | Auditoria | Por fazer |
 
-Perguntas: Ferrugal ganha anões próprios e Borin, Dwalin e Thrain ficam em Aldermere? A galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.
+Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.
 
 ### Ukhumar, a do Zigurate
 [UKHUMAR-BABILONIA.md](UKHUMAR-BABILONIA.md) · `previas/ukhumar-babilonia/`, `ukhumar-portao/`, `ukhumar-praca/` · nada no jogo
@@ -199,6 +200,8 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 
 ## 11. Gente
 
+**Suspenso em 22/12:** o elenco inteiro será refeito ([RECRIACAO.md](RECRIACAO.md)). Não renomear nem criar moradores do elenco antigo.
+
 Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferramenta por ofício; rotina nas terras e cidades novas. Conferência de elenco ([CONFERENCIA-ELENCO-CIDADES.md](CONFERENCIA-ELENCO-CIDADES.md)): renomear 4 moradores, ajustar 5, criar Tibúrcio, Homem da Roda, Homem da Lenha e Capitão Heitor. Espera Felipe, porque muda falas.
 
 ## 12. Roteiro, botânica e luta
@@ -213,6 +216,10 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 - Nome de lugar por cima do anterior depois de duas viagens rápidas seguidas.
 - `icon.png` antigo dentro do app instalado.
 
-## 14. Desempenho, por último
+## 14. Recriação total ([RECRIACAO.md](RECRIACAO.md))
+
+As oito fases estão por fazer. Começa depois da modelagem da ilha e das cidades; a fase 1, só documento, pode ser adiantada.
+
+## 15. Desempenho, por último
 
 Meta: 30 FPS sustentados no MacBook Air M1. Nada da ilha, das nuvens ou das cidades novas foi medido com a máquina livre. Medir com uma cópia só do jogo, janela na frente e máquina fria; depois, sessão longa com ela quente.

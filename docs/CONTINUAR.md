@@ -35,7 +35,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 |---|---|---|
 | Ilha | o Rio do Maciço acaba numa gruta, e não no lago de Salmoura como no mapa: chegar lá cortaria 160 m de serra aprovada (costa e relevo aprovados em 22/12) | `previas/ilha-fase2/` |
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Ferrugal | o trecho da fase 2; anões próprios; galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
+| Ferrugal | o trecho da fase 2; sem anões (decidido em 22/12, ver `RECRIACAO.md`); galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
 | Derradeira | começar a fase 3 (a fase 2, poço e estalagem, está em prévia); portão com postigo destrancado; padre que chegou depois | `DERRADEIRA-FORTIFICADA.md` (seção "Estado para continuar"), `DERRADEIRA-FASE2.md`, `previas/derradeira/` |
 | Salmoura | planta e clima; farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
@@ -69,7 +69,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 5. **Aurelia** (fase 4 aprovada em 22/12): reduzir o peso (374 MB de texturas, até 1,6 milhão de triângulos por vista) e levar para o jogo na Planície da Cinza, quando o chão da ilha estiver pronto. Reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
-8. **Gente e rotinas** nas terras e cidades novas.
+8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
 11. **Título de lugar:** depois de dois teleportes seguidos, o nome novo aparece por cima do antigo.

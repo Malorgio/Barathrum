@@ -212,3 +212,15 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Cidades construídas depois do roteiro: conferido em `docs/CONFERENCIA-ELENCO-CIDADES.md` (21/12). Nenhum nome bate: 4 fichas casam com um morador, 5 são parciais e 4 faltam
 - [ ] Aplicar a conferência: renomear os 4 que casam, ajustar o roteiro nos 5 parciais, criar Tibúrcio, Homem da Roda, Homem da Lenha e Capitão Heitor (decisão de cânone: muda falas e áudio)
 
+## Recriação total (22/12/2026, [RECRIACAO.md](RECRIACAO.md))
+
+Suspende a conferência do elenco, as mecânicas do roteiro e os áudios, listados acima.
+
+- [ ] 1. Documento de recriação: remoções, camada do além, culturas, origens, sistema e as 100 missões em ficha. Antes de qualquer código
+- [ ] 2. Corpos e animação, com prova em vídeo a 30 FPS no M1
+- [ ] 3. Sistema jogável: atributos, perícias, classes, talentos, sobrevivência, perturbação e HUD
+- [ ] 4. Bestiários, ecossistema marinho, pesca e coleta
+- [ ] 5. Catálogo e economia
+- [ ] 6. Main quest, um ato por vez
+- [ ] 7. Montarias, fogueiras, morte e renascimento
+- [ ] 8. Auditoria final, com veto
