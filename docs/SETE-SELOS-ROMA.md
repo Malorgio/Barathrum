@@ -1,6 +1,9 @@
-# Sete Selos em Roma
+# Aurelia, a Imperial (antiga Sete Selos)
 
-**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 pronta, aguardando aprovação. Nada disto entrou no jogo.**
+Nome novo por ordem de Felipe, 22/12/2026, repassada pela sessão principal. O prédio é a **Basílica de Aurelia**; os sete selos de bronze continuam dentro dela.
+Pastas, branch e nome deste arquivo ainda usam o nome antigo.
+
+**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 aprovada; fase 4 pronta, aguardando aprovação. Nada disto entrou no jogo.**
 O código de estúdio está em `previas/sete-selos-roma/concept/` e o trecho jogável em `previas/sete-selos-roma/trecho/`.
 
 A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do
@@ -187,6 +190,19 @@ Fotos em `previas/sete-selos-roma/forum/`. As peças novas estão em `concept/es
 
 Fica para a fase 4: o interior da basílica e do claustro, o chão entre as casas, vegetação, morros e as ruas de trás.
 
+## Fase 4: a cidade inteira
+
+Mesma página, `previas/sete-selos-roma/trecho/index.html`, agora da estrada ao muro do fundo. Fotos em `previas/sete-selos-roma/cidade/`.
+
+- **Interiores:** a Basílica de Aurelia tem a porta do meio aberta, com nave, naves laterais, abside e os sete selos lá dentro. O claustro tem entrada pela praça.
+- **Bairros:** muralha com torres e portão, quatro ruas, duas travessas, 74 casas, aqueduto, quatro bicas de rua e o pátio dos fundos com poço. As casas não têm interior.
+- **Vegetação (`concept/verde.js`):** ciprestes na estrada, oliveiras, pinheiros-mansos, hera, capim, parreiras e vasos. A folha é desenhada por código, sem modelo baixado, e balança ao vento.
+- **Morros:** pasto, manchas de mata e rocha nas encostas íngremes. O relevo é o de antes; o terreno compartilhado não mudou.
+- **Luz:** fim de tarde fixo. O sol entra pelas janelas e pela porta da basílica; a vista se ajusta ao entrar na nave e nas ruas sombreadas.
+- **Interiores e detalhes pequenos** só são desenhados de perto.
+- **Colisão:** varredura a partir da estrada chegou aos 28 pontos previstos. Torres, fontes e o lado de fora do muro continuam fechados; nenhuma das 74 casas é atravessável. Cinco caminhadas automáticas passaram.
+- **Peso:** 374 MB de texturas e 300 MB de malha. De 0,5 a 1,6 milhão de triângulos por vista no chão e até 766 desenhos; do alto, 1,9 milhão e 821. **FPS não medido.** Está pesado para o jogo.
+
 ### O que falta para o jogo
 
 - Ligar a luz por vértice ao sol, ao clima e à noite do jogo; aqui a hora é fixa.
@@ -206,8 +222,8 @@ Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFER
 
 1. Concept e planta: **aprovada em 22/12/2026**.
 2. Um trecho da via triunfal em teste separado, com FPS medido: **segunda versão aprovada em 22/12/2026**.
-3. Fórum e escadarias: **pronta na prévia, aguardando aprovação**.
-4. Cidade: arquitetura, vegetação, água e luz do lugar.
+3. Fórum e escadarias: **aprovada em 22/12/2026**.
+4. Cidade: arquitetura, vegetação, água e luz do lugar: **pronta na prévia, aguardando aprovação**.
 5. Depois do mundo modelado: gente, rotinas, medição de FPS e auditoria.
 
 Cada fase só começa com a anterior aprovada.

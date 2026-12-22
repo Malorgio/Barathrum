@@ -15,7 +15,7 @@ export const FOTO={
  porfiro:{f:'granite_tile_03',S:2,corte:[.36,.03,.28,.45],rep:[3,2],n:512,nf:.4,g:'c=c*(.45+.55*L/a);'},
  telha:{f:'clay_roof_tiles_02',S:5,n:1024,g:'c=mix(p,L*vec3(1.45,.95,.68),  .68)*1.75;'},
  madeira:{f:'weathered_brown_planks',S:1.8,n:1024,g:'c=p*1.5;'},
- calcada:{f:'monastery_stone_floor',S:3.6,n:2048,g:'c=mix(p,L*vec3(1.02,1.,.97),.55)*1.55;'},
+ calcada:{f:'monastery_stone_floor',S:3.6,n:1024,g:'c=mix(p,L*vec3(1.02,1.,.97),.55)*1.55;'},
  reboco:{f:'rough_plaster_brick_04',S:2,n:1024,nf:.8,g:'c=vec3(.40,.30,.19)*mix(1.,L/a,.85);'},
  reboco2:{f:'damaged_plaster',S:1.9,n:1024,g:'float t=smoothstep(.22,.42,(p.r-p.b)/max(p.r,.04));c=mix(vec3(.40,.30,.19)*L/a,p*1.6,t);'},
  terra:{d:J+'brown_mud_leaves_01_diff.jpg',r:J+'brown_mud_leaves_01_nor_gl.jpg',S:2.6,n:1024,g:'c=mix(p,vec3(L)*vec3(1.15,1.,.8),.3)*1.25;'},
