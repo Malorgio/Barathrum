@@ -640,7 +640,7 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
     pinta:()=>new Promise(r=>{let f=0;const v=()=>{if(!f){f=1;r();}};raf(()=>st(v,0));st(v,120);}),
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
     apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>e.remove(),1600);},
-    async monta(peso){let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
+    async monta(peso){/* ligar o áudio do Mac pela primeira vez pode levar segundos: melhor aqui do que no Novo jogo */{const t=performance.now();try{W.__som=new (W.AudioContext||W.webkitAudioContext)();}catch(e){}C.t.som=performance.now()-t|0;}let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
       for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}
         const x=document.createElement('script'),t0=performance.now();x.textContent=e.textContent+'\n//# sourceURL=barathrum/'+e.dataset.p;e.remove();document.head.appendChild(x);x.remove();C.tempos.push([e.dataset.p,Math.round(performance.now()-t0)]);s+=p;if(deu)return C.erro(e.dataset.p+': '+deu);}
@@ -54605,7 +54605,7 @@ const entities=[];
 let capturing=false,audioCtx=null;
 function dryThud(){
   try{
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx=audioCtx||window.__som||new (window.AudioContext||window.webkitAudioContext)();
     const t0=audioCtx.currentTime;
     const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
     osc.type='sine';osc.frequency.setValueAtTime(72,t0);
@@ -54868,7 +54868,7 @@ function chestAt(zone,x,z,label,fn){
   addInteract(zone,x,z,2.6,label,()=>{fn();bellTone(196,0.25,0.12);},{once:true});
 }
 /* ---- sons sintetizados ---- */
-function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+function ensureAudio(){try{audioCtx=audioCtx||window.__som||new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}return audioCtx;}
 function bellTone(freq=98,dur=2.2,vol=0.32){
   const ac=ensureAudio();if(!ac)return;const t0=ac.currentTime;
@@ -64582,7 +64582,9 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
   function refreshPreviewModel(){
     ensurePreview();
     if(pvModel)pvScene.remove(pvModel);
-    pvModel=P.g.clone(true);
+    /* clone() copia userData como texto; com malhas e materiais dentro, virava todas as fotos em texto e travava segundos. A cópia leva só valores simples */
+    {const L=[];P.g.traverse(o=>{const u=o.userData,l={};for(const k in u)if(u[k]===null||typeof u[k]!=='object'&&typeof u[k]!=='function')l[k]=u[k];L.push([o,u]);o.userData=l;});
+     try{pvModel=P.g.clone(true);}finally{for(const[o,u]of L)o.userData=u;}}
     pvModel.position.set(0,-1.02,0);pvModel.rotation.set(0,0,0);
     pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;if(o.material&&o.material.isMeshBasicMaterial)o.visible=false;});
     pvScene.add(pvModel);
@@ -64977,7 +64979,8 @@ const V8={
    envs.push(mk('#7b8fa4','#a9aca8','#5a4e3e','#2a231b'));  // dia
    envs.push(mk('#1c1611','#3a2818','#1c130c','#0c0806'));  // interior quente
    envs.push(mk('#12141a','#23262e','#121110','#080707'));  // interior frio
-   pm.dispose();}
+   pm.dispose();
+   scene.environment=envs[0];/* o tamanho do reflexo entra no programa de cada material: com o do jogo já aqui, o título prepara os certos (eram 41 recompilados no Novo jogo) */}
   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=0.8;});
 
   /* ---- albedo: levanta o que estava preto, sem lavar o que já estava certo ---- */

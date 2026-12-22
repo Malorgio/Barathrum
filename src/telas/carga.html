@@ -29,7 +29,7 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
     pinta:()=>new Promise(r=>{let f=0;const v=()=>{if(!f){f=1;r();}};raf(()=>st(v,0));st(v,120);}),
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
     apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>e.remove(),1600);},
-    async monta(peso){let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
+    async monta(peso){/* ligar o áudio do Mac pela primeira vez pode levar segundos: melhor aqui do que no Novo jogo */{const t=performance.now();try{W.__som=new (W.AudioContext||W.webkitAudioContext)();}catch(e){}C.t.som=performance.now()-t|0;}let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
       for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}
         const x=document.createElement('script'),t0=performance.now();x.textContent=e.textContent+'\n//# sourceURL=barathrum/'+e.dataset.p;e.remove();document.head.appendChild(x);x.remove();C.tempos.push([e.dataset.p,Math.round(performance.now()-t0)]);s+=p;if(deu)return C.erro(e.dataset.p+': '+deu);}

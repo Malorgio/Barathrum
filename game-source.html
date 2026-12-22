@@ -1505,7 +1505,7 @@ const entities=[];
 let capturing=false,audioCtx=null;
 function dryThud(){
   try{
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    audioCtx=audioCtx||window.__som||new (window.AudioContext||window.webkitAudioContext)();
     const t0=audioCtx.currentTime;
     const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
     osc.type='sine';osc.frequency.setValueAtTime(72,t0);
@@ -1768,7 +1768,7 @@ function chestAt(zone,x,z,label,fn){
   addInteract(zone,x,z,2.6,label,()=>{fn();bellTone(196,0.25,0.12);},{once:true});
 }
 /* ---- sons sintetizados ---- */
-function ensureAudio(){try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+function ensureAudio(){try{audioCtx=audioCtx||window.__som||new (window.AudioContext||window.webkitAudioContext)();
   if(audioCtx.state==='suspended')audioCtx.resume();}catch(e){}return audioCtx;}
 function bellTone(freq=98,dur=2.2,vol=0.32){
   const ac=ensureAudio();if(!ac)return;const t0=ac.currentTime;
@@ -11482,7 +11482,9 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
   function refreshPreviewModel(){
     ensurePreview();
     if(pvModel)pvScene.remove(pvModel);
-    pvModel=P.g.clone(true);
+    /* clone() copia userData como texto; com malhas e materiais dentro, virava todas as fotos em texto e travava segundos. A cópia leva só valores simples */
+    {const L=[];P.g.traverse(o=>{const u=o.userData,l={};for(const k in u)if(u[k]===null||typeof u[k]!=='object'&&typeof u[k]!=='function')l[k]=u[k];L.push([o,u]);o.userData=l;});
+     try{pvModel=P.g.clone(true);}finally{for(const[o,u]of L)o.userData=u;}}
     pvModel.position.set(0,-1.02,0);pvModel.rotation.set(0,0,0);
     pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;if(o.material&&o.material.isMeshBasicMaterial)o.visible=false;});
     pvScene.add(pvModel);

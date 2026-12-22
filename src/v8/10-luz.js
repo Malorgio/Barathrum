@@ -91,7 +91,8 @@
    envs.push(mk('#7b8fa4','#a9aca8','#5a4e3e','#2a231b'));  // dia
    envs.push(mk('#1c1611','#3a2818','#1c130c','#0c0806'));  // interior quente
    envs.push(mk('#12141a','#23262e','#121110','#080707'));  // interior frio
-   pm.dispose();}
+   pm.dispose();
+   scene.environment=envs[0];/* o tamanho do reflexo entra no programa de cada material: com o do jogo já aqui, o título prepara os certos (eram 41 recompilados no Novo jogo) */}
   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=0.8;});
 
   /* ---- albedo: levanta o que estava preto, sem lavar o que já estava certo ---- */

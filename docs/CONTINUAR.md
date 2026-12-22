@@ -52,8 +52,18 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
    - **Refazer a foto:** na prévia, câmera `[0,1.75,8.6]` olhando para `[-10,11.5,-20]`, abertura 72, sem gente, fim de tarde; a fogueira cai em 66,8% da largura e 86,9% da altura, e a chama em `#cg .fg` depende disso.
    - **Conferido em cópia isolada:** menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar, classe e entrada; passagem para Aurelia com a foto nova. Antes da troca das fotos: Continuar com save, passagem para Ferrugal e para dentro e fora da cabana.
    - **Falta resolver, tempo de abertura:** com o Mac em uso, o menu apareceu em 41 a 43 s (com ele livre, versões anteriores abriram em 15 a 19 s). O primeiro quadro do mundo também trava de 17 a 29 s depois de "Novo jogo", com a foto na tela. Em medidas seguidas, a montagem em pedaços saiu mais lenta que a do jogo antigo (`307b87d`). Medir as duas com o Mac livre, na tomada e com a janela em primeiro plano; se confirmar, investigar a montagem em `<script>` separados e preparar geometria e texturas aos poucos durante o título.
-   - **Abertura mais rápida (22/12, tarde):** o menu passou de 44–60 s para 26–40 s, medido em janela de teste atrás das outras, em cópia separada, com outra conversa às vezes usando o Mac. O relevo é idêntico: 40 mil alturas comparadas, mesmo resultado bit a bit. O que mudou: os cantos do ruído ficam guardados (`00-base`), as camadas do chão da vila são desfocadas uma vez só (`20-territorio`; a borda da trilha muda de leve), o leito de seixo é desenhado em fatias atrás do título, a média de cor é tirada uma vez por foto (`10-luz`) e `junta` usa listas de tamanho certo (`79-lagoa`). O que resta está espalhado: relevo das serras, corpos (`40-corpo`), Ukhumar e estradas.
-   - **"Novo jogo" ainda congela de 16 a 17 s no primeiro quadro.** Esperar o `compileAsync` do título (5,8 s) quase não ajuda: faltam 52 programas e 116 texturas que só entram no primeiro quadro.
+   - **Abertura mais rápida (22/12, tarde).** Janela de teste em cópia separada, Mac sem outro uso pesado, uma medida de cada:
+
+     | | Menu, antes | Menu, agora | Congela no "Novo jogo", antes | Agora |
+     |---|---|---|---|---|
+     | Primeira abertura (sem cache) | 20,9 s | 11,1 s | 8,8 s | 4,9 s |
+     | Aberturas seguintes | 18,8 s | 11,9 s | 7,8 s | 4,3 s |
+
+     Com o Mac ocupado, os mesmos arquivos levaram de 2 a 4 vezes mais: só compare medidas feitas em seguida. O relevo é idêntico (40 mil alturas, mesmo resultado bit a bit). O que mudou:
+     - ruído com os cantos guardados (`00-base`); chão da vila desfocado uma vez só, com a borda da trilha um pouco diferente (`20-territorio`); seixo desenhado em fatias atrás do título; média de cor uma vez por foto (`10-luz`); `junta` com listas de tamanho certo (`79-lagoa`);
+     - áudio ligado durante o carregamento (`carga.html`); corpo do inventário copiado sem malhas e fotos dentro de `userData` (`game-source.html`); reflexo de ambiente do jogo já no título, para o preparo servir (`10-luz`: eram 41 materiais refeitos).
+   - **O que ainda congela no "Novo jogo":** 11 materiais que o título não prepara (sombras das luzes de ponto e telas de efeito) e o mapa de caminhos dos moradores (`mapeia`, em `77-rotina`, uns 1,6 s). Os dois podem ser feitos aos poucos atrás do título.
+   - **Conferido em 22/12:** salvar, fechar, abrir e Continuar voltam ao mesmo ponto; mochila e personagem abrem sem erro. Faltam controle, mouse, Guardar e Trazer, e save da versão de 21/12.
    - **App instalado no Mac de Felipe:** segue na versão de 21/12, 18:22; em 22/12 ele mandou pular a atualização. Só trocar com nova ordem dele. Antes, conferir que um save feito naquela versão abre na nova: a tentativa falhou ao carregar a cópia de teste, então isso ainda não foi provado.
    - **Falta conferir:** controle, mouse, Guardar e Trazer, Continuar com a foto nova, as outras passagens, FPS.
    - **Fotos a refazer:** mina, cripta e masmorra (ângulos fracos); os interiores ainda são os antigos.
@@ -70,6 +80,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 5. **Aurelia** (fase 4 aprovada em 22/12): reduzir o peso (374 MB de texturas, até 1,6 milhão de triângulos por vista) e levar para o jogo na Planície da Cinza, quando o chão da ilha estiver pronto. Reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
+   - **Lago da Revelação como tela de início (pedido em 22/12):** está em outra conversa, na branch `lago/revelacao`, como prévia. Vai trocar a foto da praça no título.
 8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
