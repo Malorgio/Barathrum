@@ -75,6 +75,16 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
    Consertado na entrada: relevo grosso que atravessava a gruta; árvores de longe pretas ou flutuando na névoa; abeto na cinza e na areia; troncos, tocos e samambaia conforme o bioma.
    **Falta:** andar as quatro estradas dentro do jogo (só andadas na prévia); rampa de 0,95 medida na estrada de Ferrugal junto à vila, em (−118, −215), sem saber se é antiga; cortes fundos de Ferrugal e Ukhumar; borda do chão a partir de (3700, −2430), escondida pela névoa na foto; névoa muito fechada nas chegadas; costa no mapa da província; FPS e tempo de carregar.
 4. **Cidades (foco pedido por Felipe em 22/12):** trocar os prédios antigos pelos das prévias aprovadas, uma cidade por vez, no terreno que já está no jogo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
+   **Ordem de Felipe em 22/12: esquecer as cidades antigas.** Não ler, não consertar e não reaproveitar os prédios delas; saem conforme cada nova entra. Conferido no mesmo dia: não há versão mais nova das cidades em outra branch nem em outra conversa; as prévias da `main` são as últimas.
+   **Primeira: Ukhumar** (`previas/ukhumar-praca/praca.js` e `base.js`), nada escrito ainda. Como encaixar:
+   - A cidade nova vai de x −45,6 a 102 e até |z| 46; cabe no disco plano de raio 112 m que o terreno já tem. Centrar com u = x − 28. O eixo x da prévia segue a estrada (`V8.sudeste.UX`, `UZ`).
+   - Os materiais contam sujeira e textura pela posição no mundo: passar a contar pela posição dentro da cidade (matriz inversa do grupo no `VERT` de `base.js`), senão tudo sai errado longe da origem.
+   - Sai da prévia: câmera, `WebGLRenderer`, céu, sol de 4096, névoa e pessoas paradas. O jogo já tem os seus. A sombra tem de usar a do jogo.
+   - `chao(x,z)` da prévia já dá a altura do piso e onde não se passa: vira o chão e a colisão da cidade.
+   - Texturas: 9,6 MB em `previas/ukhumar-portao/`; reduzir antes de embutir. Montar só ao chegar perto, para não pesar na abertura.
+   - Peso medido na prévia: até 800 mil triângulos e 260 desenhos por vista, contra o teto de 600 mil e 150.
+   - Gente, missões e interiores antigos (`88q`, `88r`, `88s`) dependem da planta velha: precisam de lugar novo antes de a antiga sair, ou missões ficam sem dono.
+   Depois dela: Aurelia (inteira em prévia, precisa perder peso); as outras cinco têm só trecho pronto e pedem a fase 3 antes.
 5. **Aurelia** (fase 4 aprovada em 22/12): reduzir o peso (374 MB de texturas, até 1,6 milhão de triângulos por vista) e levar para o jogo na Planície da Cinza, quando o chão da ilha estiver pronto. Reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
