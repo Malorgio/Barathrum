@@ -61,3 +61,49 @@ Teto proposto por vista, a confirmar no M1 na fase 2: 600 mil triângulos e 150 
 | [Ivy pack](https://sketchfab.com/3d-models/0c80d67aa8fb4688bd1187518e4cc686) | LOLIPOP (lolipop_1707) | CC BY 4.0 |
 
 Tamareira e junco são os que já estão no jogo, com crédito em `CREDITOS.md`. Todos foram reduzidos e recoloridos. Alvenaria, colunas, arcos, escadas, mobiliário e as demais texturas foram feitos para esta prévia.
+
+# Fase 2: teste do portão e da via
+
+Prévia fora do jogo, em `previas/ukhumar-portao/`. `index.html` abre a cena em que se anda (WASD, arrastar, Shift); `index.html?foto` serve para fotografar; `materiais.html` refaz as texturas; `medir.js` repete a medição.
+
+## O que há no trecho
+
+- Portão com torres, dois guardiões alados sobre plinto escrito, folhas de porta com ferragem, passagem e pé da escada do zigurate.
+- 30 m da via rebaixada: oito painéis por lado, canal, duas pontes, guarda-corpo, muro com pendentes.
+- Dois relevos quebrados, sem cabeça, com o entulho embaixo; painéis com fuligem e painéis sem esmalte.
+
+## O que mudou em relação à planta da fase 1
+
+O plinto dos guardiões fechava a passagem entre a rua e a escada. O portão foi de u=36 para **u=39,4** e o centro do zigurate de u=74 para **u=77,4**. A fase 3 parte destes valores.
+
+## Materiais
+
+Sete atlas próprios (barro, esmalte, silhar, pedra, basalto, madeira, escrita), 9,6 MB em disco. Junta, lasca e desgaste são desenhados em `materiais.html`; a matéria vem de fotos do [ambientCG](https://ambientcg.com), CC0: Rock054, Rock061, Ground102, Wood062, Concrete012 e Tiles143. Cada tijolo usa um recorte diferente da foto.
+
+## Colisão, testada
+
+Busca em grade de 0,2 m a partir da via (22 mil pontos): alcança os dois lados do canal, a ponte, as duas ruas, o portão e o pátio. Não alcança a água, o guarda-corpo nem o lado de fora dos muros. Testado também com as teclas, contra a parede e subindo a escada.
+
+## Custo, medido
+
+Cena sozinha no M1, 1600 × 900, com outra cópia do jogo aberta ao mesmo tempo (carga 8). Mediana de 11 quadros por vista, esperando a GPU terminar. **Não é o FPS do jogo.**
+
+| Vista | Triângulos | Desenhos (sem a sombra) | Tempo |
+|---|---|---|---|
+| Portão | 338 mil | 86 | 16,9 ms |
+| Via | 434 mil | 113 | 18,2 ms |
+| Rua | 424 mil | 113 | 17,6 ms |
+| Guardião | 282 mil | 78 | 15,3 ms |
+| Água | 275 mil | 59 | 14,5 ms |
+
+O teto da fase 1 era 400 mil triângulos e 110 desenhos no portão e na via, e 250 mil e 90 na rua. O portão cabe. A via passa pouco (434 mil, 113). A rua passa bastante em triângulos (424 mil) e em desenhos (113), porque daqui se vê o portão inteiro.
+
+Memória estimada: 271 MB de texturas, mais a sombra de 4096 e a captura da água; 12 MB de geometria.
+
+**Sessão longa: ainda sem número válido.** No passeio de 4 minutos, o processo gráfico do aplicativo que hospeda o navegador caiu; a causa não foi identificada. Na cópia isolada do executável do jogo, a cena rodou 30 s sem queda, mas com a máquina em carga 40 a 78, o que invalida o tempo medido (133 ms).
+
+## Ainda provisório
+
+- As pessoas são moradores atuais do jogo, em pose fixa, só para escala.
+- Guardião em alto-relevo sobre bloco: o modelo tem um lado só, e o verso é pedra lisa.
+- Sem som, sem noite e sem rotina. A água reflete uma captura fixa da cena.
