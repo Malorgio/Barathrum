@@ -10,7 +10,7 @@ const _e=new THREE.Euler(),_q=new THREE.Quaternion(),_p=V3(),_s=V3(1,1,1);
 export const mt=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(_p.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz,'YXZ')),_s);
 
 /* ================= MATERIAIS ================= metros por repetição da foto */
-export const ESC={pedra:2.0,rocha:9,talha:3.6,alven:2.6,reboco:3.2,viga:1.5,tabua:1.9,ardosia:1.3,telhado:3,chao:2.5,terra:2.4,neve:3,ferro:1.1,tijolo:2.2,bronze:1.1,carvao:.8,escoria:1.2,vidro:1,brasa:1,vela:1,preto:1,gelo:1,pano:1.2,agua:1,queda:1};
+export const ESC={pedra:2.0,rocha:9,talha:3.6,alven:2.6,reboco:3.2,viga:1.5,tabua:1.9,ardosia:1.3,telhado:3,chao:2.5,terra:2.4,neve:3,ferro:1.1,tijolo:2.2,bronze:1.1,carvao:.8,escoria:1.2,vidro:1,brasa:1,vela:1,preto:1,gelo:1,pano:1.2,panoE:1.2,agua:1,queda:1};
 export const RUI=`float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
 const NEVOA=`{float dd=length(vM-cameraPosition),bx=exp(-max(vM.y+3.,0.)/14.)*(.35+smoothstep(-20.,60.,vM.z));float ff=1.-exp(-dd*uDens*(1.+bx*1.5));gl_FragColor.rgb=mix(gl_FragColor.rgb,uNev,ff*ff*.35+ff*.65);}`;
@@ -68,12 +68,14 @@ export const carrega=async()=>{const L=new THREE.TextureLoader(),k=['pedra','roc
   st('carvao','rocha',{ganho:.42,sat:0,tinta:[.95,.98,1.05],rug:[0,.7],musgo:0,suj:0,neve:.3},1.4);
   st('escoria','rocha',{ganho:1.1,sat:.8,tinta:[1.25,.92,.74],rug:[.1,.95],musgo:0,suj:0,neve:.6},1.4);
   st('pano','reboco',{ganho:.42,sat:.7,tinta:[1.02,.90,.74],rug:[.6,1],musgo:0,suj:.6,neve:.3},.5,{side:THREE.DoubleSide});
-  M.gelo=new THREE.MeshPhysicalMaterial({color:0xbfd2dc,roughness:.12,transparent:true,opacity:.62,envMapIntensity:1.6});M.agua=agua('a');M.queda=agua('q',{queda:1});for(const q in M)if(!['agua','queda','vidro','gelo'].includes(q))M[q].shadowSide=THREE.DoubleSide;
+  st('panoE','reboco',{ganho:.34,sat:.3,tinta:[1.25,.34,.26],rug:[.6,1],musgo:0,suj:.5,neve:.2},.5,{side:THREE.DoubleSide});M.gelo=new THREE.MeshPhysicalMaterial({color:0xbfd2dc,roughness:.12,transparent:true,opacity:.62,envMapIntensity:1.6});M.agua=agua('a');M.queda=agua('q',{queda:1});for(const q in M)if(!['agua','queda','vidro','gelo'].includes(q))M[q].shadowSide=THREE.DoubleSide;
   M.brasa=lisa('brasa','float q=mn(vM*5.1+vec3(0.,uT*.25,0.));diffuseColor.rgb=mix(vec3(.10,.012,.003),vec3(5.2,1.5,.22),smoothstep(.30,.80,q*.8+.25*mn(vM*17.+uT*.4)))*(vA.x*2.);');
   M.vela=lisa('vela','diffuseColor.rgb=vec3(4.4,2.0,.60)*(.75+.25*mn(vec3(uT*7.,vM.x,vM.z)));');M.preto=lisa('preto','diffuseColor.rgb=vec3(.004);');
   /* vidro em losangos de chumbo; aceso conforme vA.y e a noite */
   M.vidro=lisa('vidro',`vec2 g=vQ*vec2(7.,5.2);vec2 r=vec2(g.x+g.y,g.x-g.y)*.72;vec2 i=floor(r),f=abs(fract(r)-.5);float ch=smoothstep(.43,.465,max(f.x,f.y)),h=hh(vec3(i,3.));vec3 n=normalize(cross(dFdx(vM),dFdy(vM)));vec3 rd=reflect(normalize(vM-cameraPosition),normalize(n+(vec3(hh(vec3(i,1.)),hh(vec3(i,2.)),h)-.5)*.16));vec3 ce=mix(vec3(.05,.055,.06),vec3(.30,.35,.41),smoothstep(-.1,.7,rd.y))*mix(1.,.10,uNoite);float fr=.12+.6*pow(1.-abs(dot(n,normalize(cameraPosition-vM))),3.);vec3 lz=vec3(2.1,.92,.30)*(.35+.65*mn(vM*2.6))*(.72+.5*h)*max(uNoite*vA.y,vA.y*.38);diffuseColor.rgb=mix(ce*fr*(.6+.8*h)+vec3(.008,.010,.010)+lz,vec3(.018,.019,.021),ch);`);};
 
+/* listas em memória tipada: a cidade inteira não cabe em listas comuns */
+class Lista{constructor(T,n=3072){this.T=T;this.a=new T(n);this.n=0;}push(...v){if(this.n+v.length>this.a.length){const b=new this.T(Math.max(this.a.length*2,this.n+v.length));b.set(this.a);this.a=b;}for(const x of v)this.a[this.n++]=x;}fim(){return this.a.slice(0,this.n);}}
 /* ================= OBRA ================= */
 const SET=16,_v=V3();
 export class Obra{constructor(solto=0){this.B=new Map();this.F=new THREE.Matrix4();this.lod=2;this.nv=.8;this.mo=0;this.solto=solto;this.tri=[0,0,0];}
@@ -82,8 +84,8 @@ export class Obra{constructor(solto=0){this.B=new Map();this.F=new THREE.Matrix4
   /* P pontos locais [x,y,z]; UV em metros; I triângulos; liso = normais suaves; tom ~1 */
   add(mat,P,UV,I,{tom=1,nv=this.nv,mo=this.mo,ou=R()*9,ov=R()*9,at}={}){const e=this.F.elements,n=P.length,W=new Float32Array(n*3),N=new Float32Array(n*3);let cx=0,cz=0;for(let i=0;i<n;i++){const[x,y,z]=P[i],X=e[0]*x+e[4]*y+e[8]*z+e[12],Yy=e[1]*x+e[5]*y+e[9]*z+e[13],Z=e[2]*x+e[6]*y+e[10]*z+e[14];W[i*3]=X;W[i*3+1]=Yy;W[i*3+2]=Z;cx+=X;cz+=Z;}
     for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,x1=W[b]-W[a],y1=W[b+1]-W[a+1],z1=W[b+2]-W[a+2],x2=W[c]-W[a],y2=W[c+1]-W[a+1],z2=W[c+2]-W[a+2],nx=y1*z2-z1*y2,ny=z1*x2-x1*z2,nz=x1*y2-y1*x2;for(const q of[a,b,c]){N[q]+=nx;N[q+1]+=ny;N[q+2]+=nz;}}
-    const k=this.solto?mat:mat+'|'+this.lod+'|'+Math.floor(cx/n/SET)+'|'+Math.floor(cz/n/SET);let b=this.B.get(k);if(!b)this.B.set(k,b={mat,lod:this.lod,sx:Math.floor(cx/n/SET),sz:Math.floor(cz/n/SET),P:[],N:[],U:[],A:[],I:[],n:0});const s=1/ESC[mat],o=b.n;
-    for(let i=0;i<n;i++){const q=i*3,l=hyp(N[q],N[q+1],N[q+2])||1;b.P.push(W[q],W[q+1],W[q+2]);b.N.push(N[q]/l,N[q+1]/l,N[q+2]/l);b.U.push((UV[i][0]+ou)*s,(UV[i][1]+ov)*s);const g=at?at(i,W[q],W[q+1],W[q+2],N[q+1]/l):null;b.A.push(clamp((g?g[0]:tom)*127,0,255),clamp((g?g[1]:nv)*255,0,255),clamp((g?g[2]:mo)*255,0,255),255);}
+    const k=this.solto?mat:mat+'|'+this.lod+'|'+Math.floor(cx/n/SET)+'|'+Math.floor(cz/n/SET);let b=this.B.get(k);if(!b)this.B.set(k,b={mat,lod:this.lod,sx:Math.floor(cx/n/SET),sz:Math.floor(cz/n/SET),P:new Lista(Float32Array),N:new Lista(Int8Array),U:new Lista(Float32Array,2048),A:new Lista(Uint8Array,4096),I:new Lista(Uint32Array),n:0});const s=1/ESC[mat],o=b.n;
+    for(let i=0;i<n;i++){const q=i*3,l=hyp(N[q],N[q+1],N[q+2])||1;b.P.push(W[q],W[q+1],W[q+2]);b.N.push(N[q]/l*127,N[q+1]/l*127,N[q+2]/l*127);b.U.push((UV[i][0]+ou)*s,(UV[i][1]+ov)*s);const g=at?at(i,W[q],W[q+1],W[q+2],N[q+1]/l):null;b.A.push(clamp((g?g[0]:tom)*127,0,255),clamp((g?g[1]:nv)*255,0,255),clamp((g?g[2]:mo)*255,0,255),255);}
     for(const i of I)b.I.push(i+o);b.n+=n;this.tri[this.lod]+=I.length/3;}
   quad(mat,a,b,c,d,o={}){const l=hyp(b[0]-a[0],b[1]-a[1],b[2]-a[2]),h=hyp(d[0]-a[0],d[1]-a[1],d[2]-a[2]);this.add(mat,[a,b,c,d],o.gira?[[0,0],[0,l],[h,l],[h,0]]:[[0,0],[l,0],[l,h],[0,h]],[0,1,2,0,2,3],o);}
   /* malha: f(s,t) com s,t em 0..1; ds × dt aponta para fora */
@@ -124,7 +126,7 @@ export class Obra{constructor(solto=0){this.B=new Map();this.F=new THREE.Matrix4
     if(o.topo)this.quad(mat,[x0,y1,0],[x1,y1,0],[x1,y1,-e],[x0,y1,-e],o);}
   /* manta de neve: plano xz local virado para +y; só aparece onde a espessura é positiva */
   manta(x0,x1,z0,z1,esp,o={}){const st=o.st||.3,nu=Math.max(2,Math.round((x1-x0)/st)),nv=Math.max(2,Math.round((z1-z0)/st)),k=o.k??R()*99;this.grade('neve',nu,nv,(s,t)=>{const x=mix(x0,x1,s),z=mix(z1,z0,t);return[x,esp(x,z,k),z];},(s,t)=>[mix(x0,x1,s),mix(z1,z0,t)],{tom:1,nv:0,mo:0,ou:0,ov:0,...o});}
-  fecha(cena,mats=M){const G=new Map(),out=[];for(const b of this.B.values()){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(b.P),3));const n8=new Int8Array(b.N.length);for(let i=0;i<n8.length;i++)n8[i]=b.N[i]*127;g.setAttribute('normal',new THREE.BufferAttribute(n8,3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(b.U),2));g.setAttribute('aA',new THREE.BufferAttribute(new Uint8Array(b.A),4,true));g.setIndex(b.I);g.computeBoundingSphere();const m=new THREE.Mesh(g,mats[b.mat]);m.castShadow=!['agua','queda','vidro','brasa','vela','gelo','neve'].includes(b.mat);m.receiveShadow=true;m.userData={lod:b.lod,mat:b.mat,c:[(b.sx+.5)*SET,(b.sz+.5)*SET]};m.matrixAutoUpdate=false;cena.add(m);out.push(m);}this.B.clear();return out;}}
+  fecha(cena,mats=M){const G=new Map(),out=[];for(const b of this.B.values()){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(b.P.fim(),3));g.setAttribute('normal',new THREE.BufferAttribute(b.N.fim(),3,true));g.setAttribute('uv',new THREE.BufferAttribute(b.U.fim(),2));g.setAttribute('aA',new THREE.BufferAttribute(b.A.fim(),4,true));g.setIndex(new THREE.BufferAttribute(b.I.fim(),1));g.computeBoundingSphere();const m=new THREE.Mesh(g,mats[b.mat]);m.castShadow=!['agua','queda','vidro','brasa','vela','gelo','neve'].includes(b.mat);m.receiveShadow=true;m.userData={lod:b.lod,mat:b.mat,c:[(b.sx+.5)*SET,(b.sz+.5)*SET]};m.matrixAutoUpdate=false;cena.add(m);out.push(m);}this.B.clear();return out;}}
 
 /* ================= LUZ DO CÉU POR VÉRTICE ================= ocupação em cubos de 25 cm e 26 raios por vértice */
 export const luzCeu=(ms,cx=[-34,-3,-46],n=[272,132,280],c=.25)=>{const[X,Y,Z]=n,O=new Uint8Array(X*Y*Z);let raios=0;
