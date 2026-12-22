@@ -30,11 +30,11 @@ export const veste=(m,o={})=>{const{esc=2,sat=.35,ganho=1,tinta=[1,1,1],rel=1,lo
      cc*=mix(.74,1.18,n1)*mix(.86,1.12,n2);cc*=1.-lado*.42*smoothstep(.55,.85,n3)*${suj.toFixed(2)};
      ${estr?'float ca=mn(vec3(vMun.x*.10,vMun.y*.62+mn(vMun*.12)*3.,vMun.z*.10));cc*=mix(.55,1.25,ca)*mix(.7,1.12,mn(vMun*.55+5.));':''}float fu=clamp(fuli(vMun),0.,1.);cc*=mix(1.,.40,fu*(.45+.75*n1)*${suj.toFixed(2)});
      float mg=${musgo.toFixed(2)}*smoothstep(.55,.8,n1*.6+n2*.5)*(1.-fu)*smoothstep(-.6,.9,vNm.z*-.6+vNm.y);cc=mix(cc,cc*vec3(.72,.86,.46)+vec3(.012,.018,.004),mg);
-     gMol=clamp(gMol+${molha.toFixed(2)},0.,1.);float poc=smoothstep(.62,.70,mn(vMun*vec3(.55,.1,.55)+3.)+n2*.12)*step(.8,vNm.y)*gMol;cc*=1.-.42*gMol;cc=mix(cc,vec3(.018,.02,.022),poc*.85);
+     gMol=clamp(gMol+${molha.toFixed(2)},0.,1.);float poc=smoothstep(.62,.70,mn(vMun*vec3(.55,.1,.55)+3.)+n2*.12)*step(.8,vNm.y)*smoothstep(.3,.5,gMol);cc*=1.-.42*gMol;cc=mix(cc,vec3(.018,.02,.022),poc*.85);
      float ne=${neve.toFixed(2)}*pn;ne*=smoothstep(.62,.80,vNm.y*(.72+.5*mn(vMun*vec3(.42,.42,.42)+11.))-.10*n2+${nlu.toFixed(2)}*lu)*(1.-poc)*(1.-fu*.75);gNev=clamp(ne,0.,1.);gMol=max(gMol*(1.-gNev),poc);
      vec3 nc=mix(vec3(.50,.54,.60),vec3(.17,.165,.165),clamp(fu*1.3*n2+.12*n3,0.,1.));cc=mix(cc,nc,gNev);diffuseColor.rgb=cc;`)
-   .replace('#include <color_fragment>','').replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(mix(roughness,.95-.25*gH,.35),.34,gMol*.75);if(poc>.5)roughnessFactor=.08;roughnessFactor=mix(roughnessFactor,.88,gNev);`)
-   .replace('#include <normal_fragment_maps>',`{vec2 dx=dFdx(eq),dy=dFdy(eq);float hx=dot(texture2D(map,eq+dx).rgb,vec3(.33)),hy=dot(texture2D(map,eq+dy).rgb,vec3(.33)),h0=dot(texture2D(map,eq).rgb,vec3(.33));vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float de=dot(sx,r1);vec3 gr=sign(de)*((hx-h0)*r1+(hy-h0)*r2)*${(rel*.16).toFixed(3)}*(1.-gNev*.8)*(1.-poc);normal=normalize(abs(de)*normal-gr);}`)
+   .replace('#include <color_fragment>','').replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(mix(roughness,.95-.25*gH,.35),.34,gMol*.75);roughnessFactor=mix(roughnessFactor,.10,poc);roughnessFactor=mix(roughnessFactor,.88,gNev);`)
+   .replace('#include <normal_fragment_maps>',`{vec2 dx=dFdx(eq),dy=dFdy(eq);float hx=dot(texture2D(map,eq+dx).rgb,vec3(.33)),hy=dot(texture2D(map,eq+dy).rgb,vec3(.33)),h0=dot(texture2D(map,eq).rgb,vec3(.33));vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float de=dot(sx,r1);vec3 gr=sign(de)*((hx-h0)*r1+(hy-h0)*r2)*${(rel*.16).toFixed(3)}*(1.-gNev*.9)*(1.-poc)*(1.-poc);normal=normalize(abs(de)*normal-gr);}`)
    .replace('#include <fog_fragment>',NEVOA);};
   const k=JSON.stringify(o);m.customProgramCacheKey=()=>k;return m;};
 export const M={};export const ROCHA=fur=>({esc:7,sat:.12,ganho:.62,tinta:[.95,.99,1.05],rel:3.4,local:0,fur,musgo:.5,suj:.9,estr:1});
@@ -51,7 +51,7 @@ export const fazMateriais=async()=>{const A='../../assets/textures/',[ped,mur,ca
   M.ardo=std(ped,{esc:1.7,sat:.05,ganho:.30,tinta:[.86,.97,1.16],rel:1.5,musgo:.3,suj:.7},{roughness:.62});
   M.reb=std(ped,{esc:3.6,sat:.32,ganho:.60,tinta:[1.02,.98,.90],rel:.9,neve:0,musgo:.1,suj:1.35});
   M.tijo=std(mur,{esc:1.6,sat:.5,ganho:.95,tinta:[1.22,.88,.72],rel:2,suj:1.2});
-  M.fer=std(roc,{esc:1.4,sat:.2,ganho:1.7,tinta:[1.02,.97,.93],rel:.7,neve:.4,musgo:0,suj:.4},{roughness:.48,metalness:.55});
+  M.fer=std(ped,{esc:1.4,sat:.1,ganho:.15,tinta:[1.02,.97,.93],rel:.7,neve:.4,musgo:0,suj:.4},{roughness:.48,metalness:.55});
   M.bron=std(roc,{esc:1.4,sat:.2,ganho:3.2,tinta:[1.05,.86,.56],rel:.6,neve:.2,musgo:.2,suj:.4},{roughness:.42,metalness:.6});
   M.carv=std(roc,{esc:.7,sat:0,ganho:.55,tinta:[.92,.96,1.05],rel:1.6,neve:.35,musgo:0,suj:0},{roughness:.36});
   M.min=std(roc,{esc:.8,sat:.4,ganho:2.2,tinta:[1.12,.88,.72],rel:2,neve:.5,musgo:0});
