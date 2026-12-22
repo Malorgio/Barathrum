@@ -1,6 +1,6 @@
 # Sete Selos em Roma
 
-**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 pronta, aguardando aprovação. Nada disto entrou no jogo.**
+**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 refeita a pedido dele (materiais e arquitetura), aguardando aprovação. Nada disto entrou no jogo.**
 O código de estúdio está em `previas/sete-selos-roma/concept/` e o trecho jogável em `previas/sete-selos-roma/trecho/`.
 
 A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do
@@ -75,11 +75,9 @@ O jogo guarda **uma altura de chão por ponto**. Ninguém pode andar por cima e 
 
 Hoje o chafariz é seco: "É contrato". A água só volta quando o jogador quebra o Sétimo Selo. O pedido traz um aqueduto que alimenta a fonte.
 
-**Proposta:** seis bicas correm e **a sétima é seca**. A inscrição diz "AQVA SEPTEM SIGILLORVM · SEX FLVVNT · SEPTIMA DEBET"
+**Decidido por Felipe em 22/12/2026:** seis bicas correm e **a sétima é seca**. A inscrição diz "AQVA SEPTEM SIGILLORVM · SEX FLVVNT · SEPTIMA DEBET"
 (a água dos sete selos: seis correm, a sétima deve). Quebrar o selo faz correr a sétima. O final continua valendo, mas é preciso
 reescrever as falas que citam o chafariz seco. O mesmo sinal se repete na sétima estátua, sem cabeça, na cadeira coberta de pano e no selo liso.
-
-A alternativa é manter tudo seco: o aqueduto fica como ruína e o ninfeu, sem água.
 
 ## Custo
 
@@ -125,7 +123,21 @@ Se a via não chegar a 30 com a janela visível e o jogo recém-aberto, o orçam
 `previas/sete-selos-roma/trecho/`: do meio da via ao arrimo do terceiro terraço, para andar com teclado e mouse. Tem pórtico,
 mosaico, fonte, duas escadarias, casas e gente. A basílica e o resto da cidade ficam de fora, por isso o fundo aparece vazio.
 
-### Medido
+### Segunda versão: materiais fotográficos e arquitetura
+
+Felipe pediu mudança em materiais e arquitetura.
+
+- **Materiais:** 12 fotografias do Poly Haven (CC0) no lugar das texturas geradas por código, com cor, relevo e brilho. A via é basalto
+  poligonal; as paredes, tijolo fino; os telhados, telha de barro. Tijolo e reboco levam remendo de uma segunda alvenaria. O mármore, o granito e o
+  pórfiro misturam a foto com veios gerados. Os mosaicos continuam desenhados, com grão de pedra fotografada.
+- **Casas:** embasamento de pedra bruta, cunhais, cornijas, mísulas sob o beiral, janelas com frontão, loggias no último andar e insígnias de guilda.
+- **Mercado:** pilastras entre as lojas, impostas, entablamento em faixas e piso nobre com frontões alternados.
+- **Correções:** uma janela flutuava na ponta do mercado; o terreno acabava num paredão além da via.
+- **Colisão:** via, duas escadarias, tanque, casa e mercado testados por caminhada automática.
+- **Memória:** 393 MB de texturas, contra 263 MB na primeira versão. Precisa cair antes de somar o resto da cidade.
+- **Triângulos:** até 678 mil por vista. **O FPS desta versão não foi medido**, conforme a ordem de trabalho nova.
+
+### Medido na primeira versão (não vale para a segunda)
 
 Mac M1 de 16 GB, 22/12/2026, janela visível, 1800 × 1125 pontos, processo novo; dois processos, pior valor de cada vista.
 O app Claude estava aberto. "Custo" é o tempo real de um quadro, sem o teto de 60 da tela; a última coluna refaz a sombra em todo quadro.
@@ -165,7 +177,6 @@ A conta de cima inclui gente e morro, que a estimativa deixava de fora. Medido, 
 ### Para andar
 
 Servir a raiz do repositório e abrir `previas/sete-selos-roma/trecho/index.html`. W A S D anda, Shift corre.
-`?seca=1` mostra a fonte toda seca.
 
 ## Modelos baixados
 
@@ -174,7 +185,7 @@ Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFER
 ## Fases
 
 1. Concept e planta: **aprovada em 22/12/2026**.
-2. Um trecho da via triunfal em teste separado, com FPS medido: **pronta, aguardando aprovação**.
+2. Um trecho da via triunfal em teste separado, com FPS medido: **segunda versão pronta, aguardando aprovação**.
 3. Fórum e escadarias.
 4. Cidade: arquitetura, vegetação, água e luz do lugar.
 5. Depois do mundo modelado: gente, rotinas, medição de FPS e auditoria.

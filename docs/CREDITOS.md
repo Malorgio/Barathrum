@@ -84,6 +84,21 @@ Todas de [Poly Haven](https://polyhaven.com), licença CC0:
 - [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01)
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 
+Para Sete Selos em Roma (por ora só na prévia, `previas/sete-selos-roma/trecho/tex/`; 36 arquivos, 47,7 MB baixados em 22/12/2026, reduzidos para uso):
+
+- [castle_brick_02_red](https://polyhaven.com/a/castle_brick_02_red)
+- [church_bricks_02](https://polyhaven.com/a/church_bricks_02)
+- [clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02)
+- [damaged_plaster](https://polyhaven.com/a/damaged_plaster)
+- [granite_tile_03](https://polyhaven.com/a/granite_tile_03)
+- [marble_01](https://polyhaven.com/a/marble_01)
+- [monastery_stone_floor](https://polyhaven.com/a/monastery_stone_floor)
+- [rough_plaster_brick_04](https://polyhaven.com/a/rough_plaster_brick_04)
+- [sandstone_blocks_05](https://polyhaven.com/a/sandstone_blocks_05)
+- [sandstone_blocks_08](https://polyhaven.com/a/sandstone_blocks_08)
+- [sandstone_cracks](https://polyhaven.com/a/sandstone_cracks)
+- [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks)
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.

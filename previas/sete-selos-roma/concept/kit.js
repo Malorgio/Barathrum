@@ -22,6 +22,8 @@ export const MATS={
    b*=.8+.4*vn(vP*23.);vec3 m=vec3(.46,.41,.34)*(.75+.5*vn(vP*31.));c=mix(m,b,f.z);H=f.z*.012+vn(vP*40.)*.004+k*.004;`},
  /* travertino em blocos, para embasamento e muros de arrimo */
  bloco:{r:.9,g:`vec2 q=SQ;vec4 f=fiada(q,1.25,.56,.016,.3);float k=h1(f.xy);c=mix(vec3(.47,.42,.34),vec3(.63,.57,.46),k);float ve=fb(vec3(q.x*1.2,q.y*9.,k*20.));c*=.72+.5*ve;c*=1.-.35*smoothstep(.62,.72,vn(vec3(q.x*7.,q.y*34.,k*9.)));c=mix(c*.42,c,f.z);H=f.z*.014+ve*.006;`},
+ /* embasamento de pedra bruta; no concept usa a mesma conta do bloco */
+ rustico:{r:.95,g:`vec4 f=fiada(SQ,.8,.4,.03,.4);c=mix(vec3(.40,.36,.29),vec3(.55,.5,.40),h1(f.xy))*(.7+.5*fb(vP*3.));c=mix(c*.45,c,f.z);H=f.z*.03+fb(vP*5.)*.01;`},
  /* degrau: pedra comprida, só a junta de topo; o pé clareia a quina */
  degrau:{r:.82,g:`float fi=floor(vP.y*7.+.5);float x=vP.z+h1(vec2(fi,4.))*1.7;float k=h1(vec2(floor(x/1.7),fi)),j=min(fract(x/1.7),1.-fract(x/1.7))*1.7;c=mix(vec3(.50,.455,.375),vec3(.65,.595,.49),k)*(.78+.4*fb(vec3(vP.x*5.,vP.y*9.,vP.z*1.3)));float jt=smoothstep(.006,.016,j);c*=mix(.4,1.,jt);H=jt*.008+vn(vP*26.)*.002;`},
  /* a mesma pedra, quando a peça já é geometria */
@@ -32,6 +34,8 @@ export const MATS={
  basalto:{r:.72,g:`c=vec3(.115,.115,.12)*(.7+.7*fb(vP*3.+vR*30.));c*=.8+.4*vR;H=vn(vP*16.)*.005;`},
  /* telha de barro: tom por peça; peça nova denuncia o conserto; musgo do lado do norte (-v) */
  telha:{r:.93,g:`c=mix(vec3(.36,.165,.095),vec3(.55,.29,.165),vR);c=mix(c,vec3(.66,.34,.18),step(.955,vR));c=mix(c,vec3(.24,.15,.115),step(vR,.09));c*=.72+.5*fb(vP*5.+vR*30.);float mu=smoothstep(.5,.72,fb(vP*1.1+3.)+.16*(-vNW.z));c=mix(c,vec3(.17,.175,.09)*(.7+.6*vn(vP*30.)),mu*.65);H=vn(vP*30.)*.004;`},
+ /* barro cozido: vaso, ânfora e aduela de tijolo */
+ barro:{r:.93,g:`c=mix(vec3(.36,.165,.095),vec3(.55,.29,.165),vR);c=mix(c,vec3(.66,.34,.18),step(.955,vR));c=mix(c,vec3(.24,.15,.115),step(vR,.09));c*=.72+.5*fb(vP*5.+vR*30.);float mu=.0*smoothstep(.5,.72,fb(vP*1.1+3.)+.16*(-vNW.z));c=mix(c,vec3(.17,.175,.09)*(.7+.6*vn(vP*30.)),mu*.65);H=vn(vP*30.)*.004;`},
  chumbo:{r:.62,m:.35,g:`float ve=fb(vP*1.3+vR*9.);c=mix(vec3(.20,.225,.24),vec3(.36,.385,.39),ve);float es=fb(vec3(vP.x*5.,vP.y*.5,vP.z*5.));c=mix(c,vec3(.52,.53,.50),smoothstep(.55,.75,es)*.5);H=ve*.01;rg=.5+.3*ve;`},
  bronze:{r:.42,m:.85,g:`float pt=smoothstep(.46,.66,fb(vP*4.+vR*20.)+.12*(1.-abs(vNW.y)));c=mix(vec3(.40,.25,.11),vec3(.56,.38,.17),vn(vP*9.));c=mix(c,vec3(.13,.21,.17),pt*.75);mt=mix(.9,.25,pt);rg=mix(.36,.8,pt);H=vn(vP*24.)*.002;`},
  ferro:{r:.62,m:.7,g:`c=vec3(.10,.093,.088)*(.7+.6*fb(vP*6.));c=mix(c,vec3(.23,.11,.06),smoothstep(.56,.7,fb(vP*5.+8.))*.6);H=vn(vP*24.)*.004;`},
