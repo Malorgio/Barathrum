@@ -1,5 +1,5 @@
 """Gera index.html e mac/app/index.html (arquivo único) a partir de
-game-source.html + src/v8/*.js + assets/textures + assets/ilha + three.module.js."""
+game-source.html + src/telas + src/v8/*.js + assets/ + three.module.js."""
 import base64, glob, json, re
 
 html = open('game-source.html', encoding='utf8').read()
@@ -20,16 +20,27 @@ ilha = {p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + base64.b64encode(open
 ilham = base64.b64encode(open('assets/ilha.bin', 'rb').read()).decode()
 v8 = 'const ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
 v8 += 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_UKH="' + ukh + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
-v8 += '\n'.join(open(p, encoding='utf8').read() for p in sorted(glob.glob('src/v8/*.js')))
 
+jpg = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
+v8 += 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
+    'chama': [jpg(p) for p in sorted(glob.glob('assets/telas/chama*.jpg'))],
+    'fotos': {p.split('/')[-1][:-4]: jpg(p) for p in sorted(glob.glob('assets/telas/lugares/*.jpg'))}}, ensure_ascii=False) + ';\n'
+
+# O jogo entra em pedaços: um <script type="text/plain"> por módulo, montados em ordem por src/telas/carga.html,
+# que pinta a tela entre um e outro. Por isso, nada no nível de fora de um módulo pode depender de um módulo seguinte.
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)
-game = m.group(1).replace("import * as THREE from 'three';", '') + '\n' + v8
-names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', game)))
-game = game.replace('THREE.', 'T3.')
-inline = '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n' + game + '\n</script>'
+partes = [('base', m.group(1).replace("import * as THREE from 'three';", ''))]
+partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sorted(glob.glob('src/v8/*.js'))]
+names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', '\n'.join(t for _, t in partes))))
+pedaco = lambda n, t: '<script type="text/plain" data-p="' + n + '">' + t.replace('THREE.', 'T3.') + '</script>\n'
+peso = open('src/telas/tempos.json', encoding='utf8').read().strip()
+inline = '<script>\n' + v8 + '</script>\n<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
+inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'
 html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)
 html = html[:m.start()] + inline + html[m.end():]
+carga = re.sub(r'\{\{(\w+)\}\}', lambda k: jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
+html = html.replace('<body>', '<body>\n' + carga, 1)
 for out in ('index.html', 'mac/app/index.html'):
     open(out, 'w', encoding='utf8').write(html)
 print('index.html + mac/app/index.html:', len(html) // 1024, 'KB')

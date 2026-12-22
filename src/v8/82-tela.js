@@ -142,9 +142,9 @@
   /* aberta a página, o relógio do jogo pode parar: o HUD some mesmo assim */
   setInterval(()=>{if(!started)return;const p=!!V8.tela()||narration.active||player.dead;if(p!==pag){pag=p;document.body.classList.toggle('v8pag',p);}},120);
 
-  const QL=['auto','baixa','media','alta'],QN=['automática','baixa','média','alta'],MD=['imersivo','padrao','expandido'],MN=['Imersivo','Padrão','Expandido'];
+  const QL=['auto','m1','baixa','media','alta'],QN=['automática','para o M1','baixa','média','alta'],MD=['imersivo','padrao','expandido'],MN=['Imersivo','Padrão','Expandido'];
   const AJ=[['h','Imagem'],
-    ['Qualidade','automática ajusta sozinha para o M1 não esquentar',()=>QL.indexOf(settings.quality),v=>{settings.quality=QL[v];applyQuality();},0,3,1,v=>QN[v]],
+    ['Qualidade','automática ajusta sozinha para o M1 não esquentar',()=>QL.indexOf(settings.quality),v=>{settings.quality=QL[v];applyQuality();},0,4,1,v=>QN[v]],
     ['Campo de visão','mais largo mostra mais e aproxima menos',()=>V8.cmd.fov,v=>{V8.cmd.fov=v;},50,80,1,v=>v+' graus'],
     ['h','Som'],
     ['Volume','tudo o que se ouve no vale',()=>settings.volume,v=>{settings.volume=v;},0,1,.05,v=>v?Math.round(v*100)+' em 100':'mudo'],
@@ -158,14 +158,14 @@
     ['Contraste alto','fundo preto atrás das letras',()=>settings.contrast?1:0,v=>{settings.contrast=!!v;},0,1,1],
     ['Reduzir movimento','menos tremor, sem ondas nem pulsos',()=>settings.reduceMotion?1:0,v=>{settings.reduceMotion=!!v;},0,1,1]];
   function ajustes(onde){onde.innerHTML='';for(const a of AJ){if(a[0]==='h'){const h=document.createElement('h3');h.textContent=a[1];onde.appendChild(h);continue;}const[n,s,le,por,mi,ma,st,txt]=a,r=document.createElement('label'),f=txt||(v=>v?'sim':'não');r.className='v8r s v8f';r.innerHTML='<span>'+n+'<small>'+s+'</small></span><span class="v8aj"><input class="v8g" type="range" min="'+mi+'" max="'+ma+'" step="'+st+'"><output></output></span>';const i=r.querySelector('input'),o=r.querySelector('output'),pin=()=>{const v=+i.value;o.textContent=f(v);i.setAttribute('aria-valuetext',f(v));i.style.setProperty('--p',(v-mi)/(ma-mi)*100+'%');};i.setAttribute('aria-label',n);i.value=le();pin();i.oninput=()=>{por(+i.value);pin();persistSettings();V8.cmdGrava&&V8.cmdGrava();aplica();};onde.appendChild(r);}}
-  V8.ajustes=ajustes;
+  V8.ajustes=ajustes;V8.AJ=AJ;
 
   /* ================= MENU PRINCIPAL ================= */
   const $=id=>document.getElementById(id),tit=$('title'),nav=$('menuNav');
   {const sp=document.createElement('div');sp.className='menuPanel';sp.id='savePanel';sp.innerHTML='<h3>Seu save</h3><p>O jogo guarda sozinho neste Mac. Leve uma cópia para outro lugar, ou traga uma.</p>';nav.after(sp);sp.appendChild($('saveTools'));const v=document.createElement('button');v.className='menuBtn panelBack';v.textContent='Voltar';v.onclick=()=>showPanel(null);sp.appendChild(v);menuPanels.save='savePanel';
     const b=document.createElement('button');b.className='menuBtn';b.id='saveBtn';b.textContent='Guardar ou trazer um save';b.onclick=()=>showPanel('savePanel');nav.insertBefore(b,$('creditsBtn'));$('creditsBtn').textContent='Quem fez';$('howBtn').textContent='Como jogar';nav.insertBefore($('cfgBtn'),$('howBtn'));
     const cp=$('cfgPanel');cp.innerHTML='<h3>Configurações</h3><div id="v8cl" class="tl"></div>';const v2=v.cloneNode(true);v2.onclick=()=>showPanel(null);cp.appendChild(v2);cp.querySelector('#v8cl').removeAttribute('id');
-    const cr=$('creditsPanel').querySelector('h3');if(cr)cr.textContent='Quem fez';const s=tit.querySelector('.sub');s.textContent='Eles não nos prendem. Eles nos devolvem.';tit.insertBefore(tit.querySelector('.rule'),s);
+    const cr=$('creditsPanel').querySelector('h3');if(cr)cr.textContent='Quem fez';const s=tit.querySelector('.sub');tit.insertBefore(tit.querySelector('.rule'),s);
     tit.querySelectorAll('.menuBtn,.saveBtn').forEach(b=>b.classList.add('v8f'));const pe=document.createElement('div');pe.id='v8pe';pe.innerHTML='<span><span class="v8t">↑</span> <span class="v8t">↓</span>&ensp;escolher</span><span><span class="v8t">Enter</span>&ensp;confirmar</span><span class="es" hidden><span class="v8t">Esc</span>&ensp;voltar</span>';tit.appendChild(pe);
     const _sp=showPanel;showPanel=function(id){_sp(id);tit.classList.toggle('pn',!!id);pe.querySelector('.es').hidden=!id;$('saveTools').style.display='';if(id==='cfgPanel'){ajustes(cp.querySelector('.tl'));setTimeout(()=>cp.querySelector('input').focus(),40);}if(!id)showSaveMsg('');};}
   /* a lista de ajustes do título usa o mesmo desenho da pausa */

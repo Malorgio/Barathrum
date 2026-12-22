@@ -1,0 +1,661 @@
+{
+"dicas": [
+"Casa apagada é casa entregue. Acende a vela.",
+"Se bater na pedra, não espera resposta.",
+"O Bispo ainda espera a congregação.",
+"Quem sai volta sem nada. Quem insiste, volta sem nome.",
+"Sem badalo, sino é só ferro. E ferro não espanta nada.",
+"Na floresta, luz acesa ou nem entra.",
+"O dragão conta o ouro de noite. Dá pra ouvir da montanha."
+],
+"creditos": [
+[
+"wolfs.wav",
+"ondrosik",
+"CC0",
+"Sons"
+],
+[
+"wolves.wav",
+"Paresh",
+"CC0",
+"Sons"
+],
+[
+"dog_growling 2.wav",
+"15GPanskaBokstefflova_Nicola",
+"CC0",
+"Sons"
+],
+[
+"25 low growl",
+"annieroze",
+"CC0",
+"Sons"
+],
+[
+"Animal Dog Bark And Growl 01.wav",
+"abhisheky948",
+"CC0",
+"Sons"
+],
+[
+"Dog Whimper 2",
+"aunrea",
+"CC0",
+"Sons"
+],
+[
+"Single Dog Bark",
+"kwahmah_02",
+"CC0",
+"Sons"
+],
+[
+"single bark - small to medium dog",
+"haulaway",
+"CC0",
+"Sons"
+],
+[
+"catHisses1.wav",
+"Zabuhailo",
+"CC0",
+"Sons"
+],
+[
+"cat meow",
+"tuberatanka",
+"CC0",
+"Sons"
+],
+[
+"Chicken clucking",
+"Breviceps",
+"CC0",
+"Sons"
+],
+[
+"Chickens",
+"elricadavis",
+"CC0",
+"Sons"
+],
+[
+"Birds_flapping 1.wav",
+"deleted_user_2104797",
+"CC0",
+"Sons"
+],
+[
+"Pig - Grunt 1 - 96kHz.wav",
+"JarredGibb",
+"CC0",
+"Sons"
+],
+[
+"Pig - Grunt 2 - 96kHz.wav",
+"JarredGibb",
+"CC0",
+"Sons"
+],
+[
+"Pig in slop squealing",
+"mrmunk",
+"CC0",
+"Sons"
+],
+[
+"Single Goat Bleating 2x",
+"Kinoton",
+"CC0",
+"Sons"
+],
+[
+"Ewe Shetland Sheep",
+"satoristudios3",
+"CC0",
+"Sons"
+],
+[
+"Horse(snort)_3.wav",
+"o_ciz",
+"CC0",
+"Sons"
+],
+[
+"Crows.wav",
+"PhilllChabbb",
+"CC0",
+"Sons"
+],
+[
+"Bear Angry Growl",
+"celldroid",
+"CC0",
+"Sons"
+],
+[
+"Twigs snapping 3",
+"giddster",
+"CC0",
+"Sons"
+],
+[
+"BODY FALL - V HVY - DIRT",
+"leonelmail",
+"CC0",
+"Sons"
+],
+[
+"Horror / Zombie - Biting on bones",
+"Breviceps",
+"CC0",
+"Sons"
+],
+[
+"Gore Rend",
+"magnuswaker",
+"CC0",
+"Sons"
+],
+[
+"16 - Corte.wav",
+"MichaelGillighan",
+"CC0",
+"Sons"
+],
+[
+"Whale from Wales.wav",
+"Terry93D",
+"CC0",
+"Sons"
+],
+[
+"Creepy Breath",
+"Tommi3426",
+"CC0",
+"Sons"
+],
+[
+"blowing out candle.wav",
+"Reitanna",
+"CC0",
+"Sons"
+],
+[
+"funeral bell-cloche funèbre.wav",
+"aoristos",
+"CC0",
+"Sons"
+],
+[
+"Gregorian Chant in a Church in spain",
+"Elmer_Tom",
+"CC0",
+"Sons"
+],
+[
+"1800's Church Room Tone",
+"composingatnight",
+"CC0",
+"Sons"
+],
+[
+"Four_Voices_Whispering_6.wav",
+"geoneo0",
+"CC0",
+"Sons"
+],
+[
+"Whip32.wav",
+"kingsrow",
+"CC0",
+"Sons"
+],
+[
+"Blood Splat",
+"Vikra9409",
+"CC0",
+"Sons"
+],
+[
+"R13-19-Muffled Hooves.wav",
+"craigsmith",
+"CC0",
+"Sons"
+],
+[
+"Bending Metal",
+"NachtmahrTV",
+"CC0",
+"Sons"
+],
+[
+"dog walking.wav",
+"jocelynlopez",
+"CC0",
+"Sons"
+],
+[
+"DRAGGING CHAIN.wav",
+"genel",
+"CC0",
+"Sons"
+],
+[
+"Bubbles 001.wav",
+"ristooooo1",
+"CC0",
+"Sons"
+],
+[
+"Bubbles",
+"hotpin7",
+"CC0",
+"Sons"
+],
+[
+"SLOW HEARTBEAT",
+"daandraait",
+"CC0",
+"Sons"
+],
+[
+"Chain Rattling - 1",
+"Roxis_Boy",
+"CC0",
+"Sons"
+],
+[
+"chain",
+"Nireesa",
+"CC0",
+"Sons"
+],
+[
+"Owl Hoot",
+"Breviceps",
+"CC0",
+"Sons"
+],
+[
+"S21-24 Underwater metal clanking.wav",
+"craigsmith",
+"CC0",
+"Sons"
+],
+[
+"Gargling Underwater.aif",
+"ftpalad",
+"CC0",
+"Sons"
+],
+[
+"man holds breath- gasp",
+"morganveilleux",
+"CC0",
+"Sons"
+],
+[
+"Man gasp of breath",
+"ckvoiceover",
+"CC0",
+"Sons"
+],
+[
+"Loch Lomond Water",
+"HighPeakEmma",
+"CC0",
+"Sons"
+],
+[
+"Hydrophone Underwater movements.wav",
+"JavierZumer",
+"CC0",
+"Sons"
+],
+[
+"Big Water Splash",
+"qubodup",
+"CC0",
+"Sons"
+],
+[
+"rock splash.wav",
+"13GPanska_Kubinova_Karolina",
+"CC0",
+"Sons"
+],
+[
+"Underwater Ambience",
+"Fission9",
+"CC0",
+"Sons"
+],
+[
+"Wood Creak Single V10",
+"Rudmer_Rotteveel",
+"CC0",
+"Sons"
+],
+[
+"2022-02-06 wood creak 4.wav",
+"sit_walk",
+"CC0",
+"Sons"
+],
+[
+"wringing wet cloth onto paving.WAV",
+"phonoflora",
+"CC0",
+"Sons"
+],
+[
+"Man Coughing",
+"ckvoiceover",
+"CC0",
+"Sons"
+],
+[
+"Chergui wind in Agadir",
+"clement.bernardeau",
+"CC0",
+"Sons"
+],
+[
+"S41-20 Gusty desert wind.wav",
+"craigsmith",
+"CC0",
+"Sons"
+],
+[
+"dust storm.m4a",
+"samwd",
+"CC0",
+"Sons"
+],
+[
+"Turtle Dove",
+"naturenotesuk",
+"CC0",
+"Sons"
+],
+[
+"Fountain Babbling",
+"CheatinSloth",
+"CC0",
+"Sons"
+],
+[
+"Khan El Khalili bazaar .wav",
+"3bagbrew",
+"CC0",
+"Sons"
+],
+[
+"BGSaSc Ocean Large Waves Pebble Beach Stones Rumble.wav",
+"Profispiesser",
+"CC0",
+"Sons"
+],
+[
+"Waves_Crashing_Rocks_IT.wav",
+"uniuniversal",
+"CC0",
+"Sons"
+],
+[
+"Sea waves on the rocks - Open sea",
+"HarmonicMess",
+"CC0",
+"Sons"
+],
+[
+"Sea_Seagulls on cliff.wav",
+"KaleidacousticsAudio",
+"CC0",
+"Sons"
+],
+[
+"Date Palm",
+"evolveduk",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Cypress tree",
+"ElectroNick",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Reeds low poly",
+"daniel.2U",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Egyptian papyrus column",
+"MasterMek",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Tent Arab",
+"omarme37",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Medieval tent",
+"rakutin",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Medieval Market Stall",
+"AspectStudios",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Spice Market",
+"zeroual.elmehdi",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Old Persian Carpet_14_MB",
+"Mehdi Shahsavan",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Wicker Basket Pack",
+"koss2712",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Ornate Islamic Arabian lantern lamp Hanging 2",
+"Kemo graphics",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Scanned Brass Teapot",
+"3Digify",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Dallah - Arabian Coffee pot",
+"CGDELUXE",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Fruit Crate",
+"bilgehan.korkmaz",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Grain Sack",
+"dalroron",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Straw_ Bag",
+"KOREA HERITAGE SERVICE [KHS]",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Hanging Ancient Pottery Set",
+"Glowbox 3D",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"Antique Ceramic Pottery",
+"conkin",
+"CC BY 4.0",
+"Animações das pessoas"
+],
+[
+"(REMAKE) - Corinthian Capital",
+"fts_ltx",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Ionic Capital",
+"GlobalDigitalHeritage",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Lion fountain head",
+"jerryfisher",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Augusto pontefice massimo / Augustus",
+"davide100",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Roman Statue Copy Chiswick House",
+"artfletch",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"4k Ancient roman statue (megascan)",
+"Lokaton",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Roman, Bronze Statue",
+"TheHuntMuseum",
+"CC0",
+"Ambiente da ilha"
+],
+[
+"Roman Legionary Avatar, Second Life 3D scan",
+"mcnabbot",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Indoor_plants_lemon_tree",
+"yasongeeee",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Viking longship",
+"greg-l (massive-graphisme)",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Low Poly Crow",
+"ClintonAbbott.Art",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Spruce",
+"evolveduk",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Pine Tree [Game-ready]",
+"Wenedi",
+"CC BY 4.0",
+"Ambiente da ilha"
+],
+[
+"Lamassu",
+"shahriyarshahrabi",
+"CC BY 4.0",
+"Ukhumar (CC BY 4.0, via Sketchfab)"
+],
+[
+"Winged Lion statue",
+"jordanfletcher",
+"CC BY 4.0",
+"Ukhumar (CC BY 4.0, via Sketchfab)"
+],
+[
+"Ishtar Gate",
+"7assanhadi",
+"CC BY 4.0",
+"Ukhumar (CC BY 4.0, via Sketchfab)"
+],
+[
+"Ziggurat",
+"giulien",
+"CC BY 4.0",
+"Ukhumar (CC BY 4.0, via Sketchfab)"
+],
+[
+"Small Clay Pottery",
+"wolfgar74",
+"CC BY 4.0",
+"Ukhumar (CC BY 4.0, via Sketchfab)"
+],
+[
+"Pottery",
+"ehsan.avard",
+"CC BY 4.0",
+"Ukhumar (CC BY 4.0, via Sketchfab)"
+],
+[
+"Menhirs",
+"DragonJojo",
+"CC BY 4.0",
+"Crédito exigido (CC BY 4.0), quando o modelo entrar"
+],
+[
+"Men Marz Menhir",
+"Loïc Norgeot",
+"CC BY 4.0",
+"Crédito exigido (CC BY 4.0), quando o modelo entrar"
+],
+[
+"Menhir of Béisenerbierg",
+"Sascha Schmitz",
+"CC BY 4.0",
+"Crédito exigido (CC BY 4.0), quando o modelo entrar"
+]
+]
+}
