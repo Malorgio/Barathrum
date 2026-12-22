@@ -1,0 +1,18 @@
+Conferido em 22/12/2026
+ok    portas alcançadas a pé desde a estrada: 25 de 25; 3785 m² pisáveis
+ok    subir o degrau e parar na varanda, diante da porta: 25 de 25
+ok    descer a escada até a água: 2 de 2
+ok    ruas sem trecho entupido: todas
+TUDO PASSOU (25 s)
+ok    corrida contra barreira a 30 quadros/s: 2500 corridas, 0 furos; paradas: beira 31067, alto 3130, peça 2464, parede 1948, guarda-corpo 2397, queda 3390
+ok    corrida contra barreira a 8 quadros/s (engasgo): 2500 corridas, 0 furos; paradas: beira 8503, peça 741, alto 1084, guarda-corpo 633, parede 605, queda 741
+ok    guarda-corpo da Ponte da Chegada: 228 investidas, 0 saídas
+TUDO PASSOU (34 s)
+ok    canoa, remador sentado pelo Canal do Sino, com 14 barcos amarrados: 46/46 pontos, 0 toques, 24 passos sob a Ponte da Chegada com gente de pé em cima a 2.85 m
+ok    barco de pesca, gente sentada pelo Canal do Sino, com 14 barcos amarrados: 46/46 pontos, 0 toques, 24 passos sob a Ponte da Chegada com gente de pé em cima a 2.85 m
+ok    canoa, remador em pé pelo Canal do Sino, com 14 barcos amarrados: 46/46 pontos, 0 toques, 24 passos sob a Ponte da Chegada com gente de pé em cima a 2.85 m
+ok    barco solto contra margem, casco e ponte: 250 saídas, 0 furos; paradas: margem 28031, casco 18922
+TUDO PASSOU (19 s)
+ok    câmera do barco sob as pontes: 1820 posições, 0 dentro do tabuado; braço mais curto 0.9 m; 3 vezes vira visão de olho; maior salto 4.4 m por 15 cm (o jogo tem de amaciar)
+TUDO PASSOU (10 s)
+ok    pé contra tábua desenhada: 1500 pontos, 1498 a menos de 9 cm; os 2 outros são tábuas que faltam de propósito
