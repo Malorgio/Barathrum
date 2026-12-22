@@ -151,3 +151,17 @@ Jardins, oásis, templo e bazar (22-12-2026):
 | [Straw_ Bag](https://sketchfab.com/3d-models/e241d70f0c9048b98ae351c1be54c0cf) | KOREA HERITAGE SERVICE [KHS] | CC BY 4.0 | sacos de palha |
 | [Hanging Ancient Pottery Set](https://sketchfab.com/3d-models/b2dece16dffa404cac37184d72ca0ce3) | Glowbox 3D | CC BY 4.0 | potes pendurados |
 | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin | CC BY 4.0 | potes de cerâmica |
+
+Sete Selos em Roma, só nas pranchas de concept por enquanto (22-12-2026):
+
+| Modelo | Autor | Licença | Uso |
+|---|---|---|---|
+| [(REMAKE) - Corinthian Capital](https://sketchfab.com/3d-models/0529fdd8b0c149018c94de806d42eff8) | fts_ltx | CC BY 4.0 | capitéis coríntios |
+| [Ionic Capital](https://sketchfab.com/3d-models/013efb95bcc74ddb8877be527a62b2b2) | GlobalDigitalHeritage | CC BY 4.0 | capitéis jônicos |
+| [Lion fountain head](https://sketchfab.com/3d-models/44393a46a9d44fbbb4bb0bec6dc31d2a) | jerryfisher | CC BY 4.0 | bicas do ninfeu |
+| [Augusto pontefice massimo / Augustus](https://sketchfab.com/3d-models/88d06e2dff3f4d1daa7fd864fa0c5db1) | davide100 | CC BY 4.0 | estátuas dos fundadores |
+| [Roman Statue Copy Chiswick House](https://sketchfab.com/3d-models/9168748070ce434d81c93e41fe7ef82e) | artfletch | CC BY 4.0 | estátuas dos fundadores |
+| [4k Ancient roman statue (megascan)](https://sketchfab.com/3d-models/9bf6c2aafe0849fdbf9b8427585c4d12) | Lokaton | CC BY 4.0 | o sétimo fundador, sem cabeça |
+| [Roman, Bronze Statue](https://sketchfab.com/3d-models/561e6081e19c4442883b8777540e5205) | TheHuntMuseum | CC0 | estátua de bronze |
+| [Roman Legionary Avatar, Second Life 3D scan](https://sketchfab.com/3d-models/57a6472aa744458db5d77f1ff8d7712c) | mcnabbot | CC BY 4.0 | guarda, só para escala na prancha |
+| [Indoor_plants_lemon_tree](https://sketchfab.com/3d-models/a96026fd56264898b682dcf36843d77b) | yasongeeee | CC BY 4.0 | laranjeiras em vaso do átrio |

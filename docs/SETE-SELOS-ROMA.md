@@ -1,0 +1,141 @@
+# Sete Selos em Roma: concept e planta (fase 1)
+
+**Situação: aguardando a aprovação de Felipe. Nada disto entrou no jogo.** Só há pranchas, código de estúdio em
+`previas/sete-selos-roma/concept/` e este documento.
+
+A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do
+mercado aos escribas e dos escribas aos selos, com a cúpula à vista desde a estrada.
+
+## Pranchas
+
+| Arquivo em `previas/sete-selos-roma/` | O que mostra |
+|---|---|
+| `planta.jpg` | planta com cotas e níveis, sobre a cidade de hoje, a estrada e as curvas do terreno do jogo |
+| `corte-forum.jpg` | corte do portão à abside e o fórum ampliado |
+| `portao.jpg`, `forum.jpg`, `nave.jpg`, `atrio.jpg` | as quatro vistas pedidas |
+| `via.jpg`, `ninfeu.jpg`, `abside.jpg`, `estrada.jpg`, `aerea.jpg` | vistas de apoio |
+
+São imagens de three.js, com a cidade modelada inteira. As pessoas são os moradores de hoje, exportados do jogo com
+cerca de 2,1 m. **A luz é de estúdio:** cada foto soma dezenas de quadros. Em tempo real, sombra e rebatida ficam mais simples.
+Defeito conhecido das pranchas: nas empenas da via, o tijolo ainda mostra faixas inclinadas; é do material do concept e se resolve na fase 2.
+
+## Níveis e medidas
+
+Alturas sobre o chão de hoje (H0 = 80 m). O eixo `u` vai do portão para dentro; `v` cresce para a direita de quem chega.
+
+| Lugar | Nível | Medida |
+|---|---|---|
+| Portão | 0,00 | no lugar de hoje; duas torres redondas de 7,8 m de diâmetro |
+| Via triunfal | 0,00 a +2,40 | 9 m de largura, 57 m até o fórum, curva suave; 5 grupos de 4 degraus de 12 × 80 cm |
+| Terraço 1, mercado | +2,40 | 44 × 62 m, pórtico e lojas dos dois lados |
+| Escadaria E1 | | 20 m de largura, 2 lances de 7 degraus, patamar de 2 m |
+| Terraço 2, escribas e cambistas | +4,80 | 30 × 76 m |
+| Escadaria E2 | | 18 m de largura, 2 lances de 10 degraus, patamar de 2 m |
+| Terraço 3, selos | +8,20 | 94 × 86 m, com basílica, átrio e as duas torres |
+| Basílica | +8,71 | 11 vãos de 4,40 m; nave de 12,4 m entre eixos; 24,4 m com as laterais |
+| Cúpula | topo a +47,6 | tambor de 12 janelas, lanternim e o selo maior em bronze |
+| Átrio | +8,34 | 36 × 34 m |
+| Torre do Sino e Torre do Cofre | | 31 m e 19 m |
+| Aqueduto | canal a +12,4 | entra pela muralha norte e desce no ninfeu |
+| Muralha | 9 m | contorno de 14 lados, 238 × 160 m |
+
+A E2 não fica em frente à E1: o eixo desloca 13 m para a esquerda. A basílica aparece de lado e só fica de frente no terceiro terraço.
+
+## O que sai, o que muda, o que fica
+
+| Hoje | Na proposta |
+|---|---|
+| Praça plana com arcadas iguais dos dois lados | **sai**; viram os três terraços |
+| Muralha retangular de 150 × 130 m | **sai**; contorno irregular que cresce para o fundo e para os lados |
+| Casa dos Selos no meio da praça | **vira** a Basílica dos Sete Selos, 70 m mais ao fundo |
+| Chafariz de sete bicas no centro | **vira** o ninfeu, encostado no arrimo do terraço 2 |
+| Torre do Sino e Torre do Cofre | **mudam** para o terraço 3; o relógio só de horas continua |
+| Três armazéns | **viram** as lojas do pórtico do mercado |
+| Casa de câmbio | **muda** para o terraço 2 |
+| Porta do porão | **muda** para a abside; o porão em si não muda |
+| Portão, horário de fechar, estrada e banco dos devedores | **ficam** |
+| Casas `ra-1, ra1, rc-1, rc1, rf-1, rf1, cambio, selos` | **ficam** com o mesmo nome interno, em endereço novo, para rotina e save continuarem valendo |
+
+## Encaixe no terreno
+
+- O terreno foi medido no jogo. No eixo da cidade ele é plano até uns 185 m além do portão e só depois sobe; por isso a cidade cresce para o fundo sem cortar morro.
+- O portão não sai do lugar, então a estrada não precisa mudar.
+- Precisa mudar o platô da própria cidade em `16e-selos.js`, que hoje tem uma altura só, e os raios presos ao tamanho antigo (`emSelos`, `selosLivre`, `selosVis`, `selosBate`, `cidadeNE`).
+- **Terreno compartilhado:** o platô encosta no vale que a sessão da ilha também usa. A fase 2 não toca nele; a fase 3 precisa combinar a ordem.
+
+## Limite do motor que a planta respeita
+
+O jogo guarda **uma altura de chão por ponto**. Ninguém pode andar por cima e por baixo do mesmo lugar. Por isso:
+
+- aqueduto, arco do portão e pórticos são só para passar por baixo;
+- o caminho de ronda existe e se vê, mas não é andável nesta proposta;
+- o porão continua numa zona própria.
+
+## Uma decisão de história
+
+Hoje o chafariz é seco: "É contrato". A água só volta quando o jogador quebra o Sétimo Selo. O pedido traz um aqueduto que alimenta a fonte.
+
+**Proposta:** seis bicas correm e **a sétima é seca**. A inscrição diz "AQVA SEPTEM SIGILLORVM · SEX FLVVNT · SEPTIMA DEBET"
+(a água dos sete selos: seis correm, a sétima deve). Quebrar o selo faz correr a sétima. O final continua valendo, mas é preciso
+reescrever as falas que citam o chafariz seco. O mesmo sinal se repete na sétima estátua, sem cabeça, na cadeira coberta de pano e no selo liso.
+
+A alternativa é manter tudo seco: o aqueduto fica como ruína e o ninfeu, sem água.
+
+## Custo
+
+### Medido no concept, sem nenhum corte
+
+Um quadro, sem o passe de sombra, com a cidade inteira na memória. **É peso demais para o jogo** e não é o que se propõe levar.
+
+| Vista | Triângulos | Desenhos |
+|---|---:|---:|
+| Portão | 6,94 mi | 947 |
+| Via | 6,89 mi | 812 |
+| Fórum | 6,64 mi | 710 |
+| Basílica por dentro | 6,03 mi | 258 |
+| Átrio | 6,08 mi | 282 |
+
+De 6,95 milhões no total, as telhas soltas somam 3,18 milhões (46%) e os 125 capitéis coríntios, 0,92 milhão (13%). São os dois primeiros cortes.
+
+### Orçamento para o jogo: **estimativa, não medido**
+
+Só a cidade, por vista, sem contar gente, terreno e passe de sombra.
+
+| Vista | Triângulos (estimativa) | Desenhos (estimativa) |
+|---|---:|---:|
+| Portão | até 160 mil | até 80 |
+| Via | até 260 mil | até 130 |
+| Fórum em terraços | até 320 mil | até 160 |
+| Basílica por dentro | até 220 mil | até 70 |
+| Átrio | até 200 mil | até 90 |
+
+Como chegar lá:
+
+- telha solta só no beiral e perto da câmera; de longe, água de telhado com relevo;
+- capitel em três versões, de 7,3 mil, 1,5 mil e 300 triângulos;
+- peças iguais juntas por quarteirão, para o que está atrás da câmera não ser desenhado;
+- de dentro da basílica, a cidade não é desenhada;
+- casas de fundo em versão simples a partir de 60 m.
+
+A última medição de Sete Selos no Mac deu **27 FPS**, já abaixo do alvo de 30. A fase 2 existe para medir um trecho antes de construir o resto.
+Se a via não chegar a 30 com a janela visível e o jogo recém-aberto, o orçamento cai.
+
+## Modelos baixados
+
+Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFERENCIAS-EDIFICIOS.md`. Todo o resto foi modelado por código.
+
+## Fases
+
+1. **Concept e planta** (esta, aguardando aprovação).
+2. Um trecho da via triunfal em teste separado, com FPS medido.
+3. Fórum e escadarias.
+4. Cidade, gente e noite.
+5. Auditoria.
+
+Cada fase só começa com a anterior aprovada.
+
+## Refazer as pranchas
+
+Servir a raiz do repositório e abrir `previas/sete-selos-roma/concept/index.html`. No console, `await foto('forum', 40)` desenha a vista na página;
+o envio para `/salva` depende de um servidor local que aceite POST. Os desenhos saem de `(await import('./desenhos.js')).default()`.
+As fotos pesam na placa de vídeo: uma vista por carga da página.
