@@ -15,12 +15,17 @@ MacBook Air M1, 1440×900 com nitidez 1,25, só a prévia, sem o jogo. Mediana d
 | ponte | 11,9 | 228.782 | 131 |
 | alto | 10,5 | 315.478 | 353 |
 
+## Interface
+
+W A S D anda, Shift corre, mouse olha, L abre a lista dos 14 lugares e salta para o escolhido; o nome aparece ao chegar, com aviso no que está por construir. Centro livre, sem caixa. Conferido por código: caminho do trigal ao moinho e ao celeiro, parada nas paredes e os 14 saltos.
+
 ## Falta
 
 - Gente ceifando, moleiro, viajantes: hoje não há ninguém, e produção sem gente é veto.
 - Estrada, pomar, horta, curral e feno, forno, árvore com altar, espantalhos com roupa de morto, ossos na cerca, cemitério, caçadores, margem dos sapos.
 - Rio sem correnteza nem margem; céu liso; chão com repetição; vila sem textura.
-- Andar com colisão. A câmera só tem as quatro vistas; a página parada não desenha sozinha.
+- Colisão só no moinho e no celeiro; a ponte ainda não se atravessa por cima.
+- Interface sem conferência em imagem: falta ver o nome do lugar e a lista na tela, e medir andando.
 - Som, noite e medida dentro do jogo.
 
 ## Para abrir
