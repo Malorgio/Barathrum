@@ -11,8 +11,10 @@ const V8={
   lum:c=>c.r*0.2126+c.g*0.7152+c.b*0.0722,
   isLive(o){for(let p=o;p;p=p.parent)if(p===scene)return true;return false;},
   hash2(x,y){const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);},
-  noise(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,
-    u=f*f*(3-2*f),v=g*g*(3-2*g),h=V8.hash2;
-    return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v;},
+  /* os quatro cantos de cada casa do ruído ficam guardados: o relevo pergunta a mesma casa milhares de vezes, e o seno era o maior gasto da abertura. Os valores são os mesmos de hash2 */
+  noise:(()=>{const M=32767,I=new Int32Array(M+1).fill(0x7fffffff),J=new Int32Array(M+1),K=new Float64Array((M+1)*4);
+    return function(x,y){const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g),k=(Math.imul(i,73856093)^Math.imul(j,19349663))>>>7&M,q=k*4;
+      if(I[k]!==i||J[k]!==j){const h=V8.hash2;I[k]=i;J[k]=j;K[q]=h(i,j);K[q+1]=h(i+1,j);K[q+2]=h(i,j+1);K[q+3]=h(i+1,j+1);}
+      return (K[q]*(1-u)+K[q+1]*u)*(1-v)+(K[q+2]*(1-u)+K[q+3]*u)*v;};})(),
   fbm(x,y,o=4){let a=0.5,s=0,n=0;for(let i=0;i<o;i++){s+=a*V8.noise(x,y);n+=a;x=x*2.03+17.1;y=y*2.03+9.2;a*=0.5;}return s/n;}
 };

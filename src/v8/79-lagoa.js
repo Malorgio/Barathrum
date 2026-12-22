@@ -5,11 +5,12 @@
 {
   const {mix,ss,clamp}=V8,R=V8.rnd(90210),V=(x,y,z)=>new THREE.Vector3(x,y,z),C=h=>new THREE.Color(h),WY=LAGOA.y,hyp=Math.hypot;
   /* ---- fundir peças de mesma matéria ---- */
-  const junta=(L,mat,tag,sombra=true)=>{const P=[],N=[],U=[],K=[],I=[];let b=0;const v=V(),nm=new THREE.Matrix3();
+  const junta=(L,mat,tag,sombra=true)=>{let nv=0,ni=0;for(const[g]of L){nv+=g.attributes.position.count;ni+=(g.index||g.attributes.position).count;}
+    const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=new Float32Array(nv*2),K=new Float32Array(nv*3),I=nv>65535?new Uint32Array(ni):new Uint16Array(ni);let b=0,e=0;const v=V(),nm=new THREE.Matrix3();
     for(const[g,m,tint]of L){const p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv,c=g.attributes.color,ix=g.index;nm.getNormalMatrix(m);const t_=tint??1;
-      for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);P.push(v.x,v.y,v.z);v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N.push(v.x,v.y,v.z);U.push(u?u.getX(i):0,u?u.getY(i):0);K.push((c?c.getX(i):1)*t_,(c?c.getY(i):1)*t_,(c?c.getZ(i):1)*t_);}
-      if(ix)for(let i=0;i<ix.count;i++)I.push(ix.getX(i)+b);else for(let i=0;i<p.count;i++)I.push(i+b);b+=p.count;}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);g.computeBoundingSphere();
+      for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);const k=(b+i)*3,k2=(b+i)*2;P[k]=v.x;P[k+1]=v.y;P[k+2]=v.z;v.fromBufferAttribute(n,i).applyMatrix3(nm).normalize();N[k]=v.x;N[k+1]=v.y;N[k+2]=v.z;if(u){U[k2]=u.getX(i);U[k2+1]=u.getY(i);}K[k]=(c?c.getX(i):1)*t_;K[k+1]=(c?c.getY(i):1)*t_;K[k+2]=(c?c.getZ(i):1)*t_;}
+      if(ix)for(let i=0;i<ix.count;i++)I[e++]=ix.getX(i)+b;else for(let i=0;i<p.count;i++)I[e++]=i+b;b+=p.count;}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('color',new THREE.BufferAttribute(K,3));g.setIndex(new THREE.BufferAttribute(I,1));g.computeBoundingSphere();
     const o=new THREE.Mesh(g,mat);o.castShadow=sombra;o.receiveShadow=true;o.userData.keep=true;o.userData.tag=tag;scene.add(o);return o;};
   V8.junta=junta;
   /* sombra barata: cada peça vira a caixa que a contém; vara fina não projeta */
