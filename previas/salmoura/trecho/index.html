@@ -1,0 +1,30 @@
+<!DOCTYPE html><meta charset=utf8><title>Salmoura, a do Sal: trecho do Canal do Sino</title>
+<body style="margin:0;background:#111;color:#ccc;font:13px sans-serif"><script type=module>
+import*as K from'./kit.js';import{carrega}from'./fotos.js';import{estudio}from'./render.js';import*as O from'./obra.js';import*as P from'../concept/planta.js';import*as M from'../concept/camadas.js';
+const{T,V}=K,Q=new URLSearchParams(location.search),W=+(Q.get('w')||1920),H=+(Q.get('h')||1080);Object.assign(window,{K,P,T,O,M});const t0=performance.now();
+await carrega();await O.dados();O.tudo();const nj=O.junco();const E=estudio(W,H);O.aguas(E);document.body.append(E.cv);E.cv.style.width='100%';window.E=E;
+const rs=[];for(let i=0;i<8;i++){const l=new T.PointLight(0xffa05c,0,24,1.8);E.cena.add(l);rs.push(l);}
+const cam=(p,a,fov)=>{const c=new T.PerspectiveCamera(fov,W/H,.12,2600);c.position.set(...p);c.lookAt(...a);c.updateMatrixWorld();return c;};
+const DIA={sol:V(-.80,.40,.30).normalize(),corSol:[1,.80,.58],fSol:3.7,ceuAlto:[.24,.30,.37],ceuBaixo:[.60,.60,.56],fCeu:1.12,corB:[.30,.29,.24],ambN:[.44,.46,.46],bounce:.10,nevoa:.0011,nevoaBaixa:.011,alturaN:2.4,ambF:.86,feixe:1.2,expo:2.3,luz:1.3};
+const LESTE={...DIA,sol:V(.78,.42,.10).normalize()},BRUMA={...DIA,sol:V(.60,.20,.62).normalize(),corSol:[1,.72,.48],fSol:3.0,nevoa:.004,nevoaBaixa:.050,alturaN:2.0,feixe:1.7,ambF:.80,expo:2.1};
+const NOITE={...DIA,noite:1,sol:V(.55,.55,-.45).normalize(),corSol:[.50,.62,.85],fSol:.34,ceuAlto:[.010,.016,.028],ceuBaixo:[.040,.052,.066],fCeu:1,ambN:[.075,.09,.11],corB:[.02,.025,.03],bounce:.05,nevoa:.0022,nevoaBaixa:.020,alturaN:3.4,expo:2.6,luz:15,ambF:.62};
+window.VISTAS={
+ chegada:{c:()=>cam([1.2,2.7,-6.2],[9.6,2.5,24],66),o:{...DIA,foco:V(5,3,16),raio:44}},
+ ponte:{c:()=>cam([14.2,1.15,4.4],[12.2,2.3,20],70),o:{...LESTE,foco:V(12,3,16),raio:32}},
+ passarela:{c:()=>cam([6.0,1.37+1.7,11.2],[14.6,2.5,19.5],72),o:{...LESTE,foco:V(12,3,16),raio:30}},
+ crista:{c:()=>cam([12.6,2.85+1.72,15.2],[7.0,1.6,40],70),o:{...DIA,foco:V(10,3,30),raio:36}},
+ casa:{c:()=>cam([10.4,2.1,17.2],[21.4,4.4,22.6],74),o:{...DIA,foco:V(19,4,22),raio:22}},
+ barco:{c:()=>cam([9.7,1.55,8.6],[13.2,.55,12.6],58),o:{...DIA,foco:V(12,1,12),raio:18}},
+ margem:{c:()=>cam([13.4,.95,24.6],[8.0,.25,29.4],60),o:{...DIA,foco:V(10,1,27),raio:18}},
+ telhado:{c:()=>cam([13.0,5.6,22.0],[22.5,6.6,30],56),o:{...DIA,foco:V(20,5,28),raio:24}},
+ bruma:{c:()=>cam([13.4,1.3,3.4],[11.4,2.3,26],66),o:{...BRUMA,foco:V(11,3,20),raio:44}},
+ noite:{c:()=>cam([12.4,1.5,4.2],[11.6,2.4,24],68),o:{...NOITE,foco:V(11,3,20),raio:40}},
+ alto:{c:()=>cam([34,24,-16],[10,0,24],50),o:{...LESTE,foco:V(12,0,24),raio:70,nevoaBaixa:.003}}};
+window.monta=(n,op)=>{const c=typeof n==='string'?VISTAS[n].c():n;return K.monta(c,op);};
+window.foto=async(n,N_=64,ex={})=>{const v=VISTAS[n],o={...v.o,...ex},c=ex.cam?cam(...ex.cam):v.c(),d=c.getWorldDirection(V(0,0,0));O.noite(o.noite);const m=K.monta(c,{nivel:ex.nivel});
+ const L=O.LUZES.map(l=>{const q=V(l[0]-c.position.x,l[1]-c.position.y,l[2]-c.position.z),D=q.length();return[D*(q.dot(d)<-3?5:1)/Math.sqrt(l[3]),l];}).sort((a,b)=>a[0]-b[0]).slice(0,8);rs.forEach((l,i)=>{const q=L[i];if(!q){l.intensity=0;return;}l.position.set(q[1][0],q[1][1]-.05,q[1][2]);l.intensity=(o.luz||2.6)*q[1][3];});
+ const t=performance.now();await E.foto(c,N_,o);const b=await E.salva((ex.nome||n)+'.jpg');return{n:ex.nome||n,obj:m.objetos,tri:m.tri,des:m.desenhos,s:(performance.now()-t)/1000|0,b};};
+window.tabela=(n,op)=>{const m=monta(n,op),t={};for(const o of K.OBJ){if(o.nv==null)continue;}const c=VISTAS[n].c();for(const o of K.OBJ){const d=c.position.distanceTo(o.p)-o.raio,v=o.op.fixo?0:d<K.LIM[0]?0:d<K.LIM[1]?1:2,k=o.nome.split(' ')[0]+v;t[k]=t[k]||[0,0];t[k][0]++;t[k][1]+=K.conta(o,v);}return{m,t};};
+window.PRONTO=(performance.now()-t0)/1000;window.NJ=nj;
+if(Q.get('f')){const r=[],ex=JSON.parse(Q.get('ex')||'{}');for(const n of Q.get('f').split(','))try{r.push(await foto(n,+(Q.get('n')||64),{...ex,...(Q.get('suf')?{nome:n+Q.get('suf')}:{})}));}catch(e){r.push(n+': '+e+' '+(e.stack||'').slice(0,300));}window.FIM=r;}
+</script>
