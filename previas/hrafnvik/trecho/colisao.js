@@ -11,7 +11,8 @@ export const grade=()=>{for(let i=0;i<G.W;i++)for(let j=0;j<G.H;j++)alt(G.x0+i*G
 export const NADO=-1.62,SOBE=.5,DESCE=1.1,DAGUA=.95;
 let escA,escB,z0E,z1E;export const SOL=[];
 /* caixa girada e círculo; y0..y1 é a faixa de altura em que o obstáculo existe */
-export const caixa=(X,Z,mx,mz,a=0,y0=-9,y1=99)=>SOL.push({X,Z,mx,mz,c:Math.cos(a),s:Math.sin(a),a,y0,y1}),circ=(X,Z,r,y0=-9,y1=99)=>SOL.push({X,Z,r,y0,y1});
+export const caixa=(X,Z,mx,mz,a=0,y0=-9,y1=99)=>SOL.push({X,Z,mx,mz,c:Math.cos(a),s:Math.sin(a),a,y0,y1}),circ=(X,Z,r,y0=-9,y1=99)=>SOL.push({X,Z,r,y0,y1}),
+/* corrimão: fino, o corpo encosta mais perto do que numa parede */trilho=(X,Z,mx,mz,a,y0,y1)=>{caixa(X,Z,mx,mz,a,y0,y1);SOL[SOL.length-1].f=.15;};
 export const COISAS=[];/* [tipo,X,Z,y,giro]: tralha com corpo, desenhada e colidida pela mesma lista */
 const coisa=(t,X,Z,g=0,r=.42)=>{const y=piso(X,Z);COISAS.push([t,X,Z,y,g]);circ(X,Z,r,y-.6,y+1.6);};
 export function monta(){M.prepara();SOL.length=COISAS.length=0;
@@ -22,6 +23,10 @@ export function monta(){M.prepara();SOL.length=COISAS.length=0;
   for(const s of[-1,1])m(s*(w+.85)/2,-z1,(w-.85)/2,.14);                            /* fundo, com porta de 1,7 m para a passarela */
   for(const s of[-1,1])m(s*(w/2+1.38),-z1/2+ZL/2,(w/2-1.3)+.02,(z1+ZL)/2-.1,yl-1,99);/* beira do telhado: onde a cabeça não cabe */
   for(const x of[-w*.52,w*.52])m(x,ZL+.05,.13,.13,-9,yl-.6);                        /* esteios da frente do sótão */
+  const g_=(x,z,mx,mz,y0,y1)=>{const[X,Z]=M.de(a,x,z);trilho(X,Z,mx,mz,a.a,y0,y1);},sx=a.lado*ESC_X;
+  for(const s of[-1,1])g_(sx+s*(ESC_M+.03),(ZL+ESC_Z)/2,.04,(ESC_Z-ZL)/2,-9,yl+1);    /* corrimão da escada */
+  for(const[p,q]of[[-w,sx-ESC_M-.03],[sx+ESC_M+.03,w]])if(q-p>.1)g_((p+q)/2,ZL+.02,(q-p)/2,.04,yl-.5,yl+2); /* guarda do sótão */
+  {const zt=M.para(a,a.X,M.zu(a.X,31.3))[1]-.3,z0=-z1-.25;for(const s of[-1,1])g_(s,(z0+zt)/2,.05,(z0-zt)/2,yl-.6,yl+2);}/* guarda da passarela */
   a.abre.forEach((g,i)=>{const s=i?1:-1;if(g<.5)m(s*.75,z1+.12,.75,.07);else{const[x,z]=[s*1.5+s*Math.cos(Math.PI-g)*.75,z1+.12+Math.sin(g)*.75];const[X,Z]=M.de(a,x,z);caixa(X,Z,.75,.07,a.a+s*g);}});
  }
  caixa(CASA.X,CASA.Z,CASA.L/2+.3,CASA.W/2+.35,CASA.a);{const px=CASA.L*.22;for(const s of[-1,1]){const[X,Z]=M.de(CASA,px+s*1.3,CASA.W/2+1.6);circ(X,Z,.2);}}
@@ -60,9 +65,10 @@ const aperto=(X,Z,h,r)=>{for(const[a,b]of DIR){const x=X+a*r*.75,z=Z+b*r*.75;if(
 /* borda do navio: por dentro, só se sai pela prancha */
 const amurada=(X0,Z0,X1,Z1)=>{const a=naNave(X0,Z0),b=naNave(X1,Z1);if(a===b)return false;const p=(X,Z)=>X<=PRANCHA.x0+.25&&X>=PRANCHA.x1&&Math.abs(Z-PRANCHA.z)<PRANCHA.m;return!(p(X0,Z0)||p(X1,Z1));};
 export function pode(X0,Z0,X1,Z1,r=.4){if(vedado(X1,Z1)||amurada(X0,Z0,X1,Z1))return false;const a=piso(X0,Z0),b=piso(X1,Z1),agua=a<-1;
+ if(b<-1&&Math.abs(X1-NAVIO.X)<NAVIO.casco(Z1-NAVIO.Z)&&!(agua&&Math.abs(X0-NAVIO.X)<NAVIO.casco(Z0-NAVIO.Z)))return false;/* ninguém nada por dentro do casco */
  if(b-a>(agua?DAGUA-NADO:SOBE))return false;if(a-b>DESCE&&!(b<-1))return false;
  if(!agua&&b>-1&&aperto(X1,Z1,b,r)&&!aperto(X0,Z0,a,r))return false;return true;}
-export function empurra(p,r){for(let k=0;k<3;k++){let n=0;for(const o of SOL){if(p.y<o.y0-.2||p.y>o.y1)continue;const dx=p.x-o.X,dz=p.z-o.Z;
+export function empurra(p,r0){let r=r0;for(let k=0;k<3;k++){let n=0;for(const o of SOL){if(p.y<o.y0-.2||p.y>o.y1)continue;r=r0-(o.f||0);const dx=p.x-o.X,dz=p.z-o.Z;
    if(o.r!==undefined){const d=Math.hypot(dx,dz),m=o.r+r;if(d<m){const k=d>1e-4?m/d:0;p.x=k?o.X+dx*k:o.X+m;p.z=k?o.Z+dz*k:o.Z;n++;}continue;}
    if(Math.abs(dx)+Math.abs(dz)>o.mx+o.mz+r+2)continue;let x=dx*o.c-dz*o.s,z=dx*o.s+dz*o.c;const cx=clamp(x,-o.mx,o.mx),cz=clamp(z,-o.mz,o.mz),ex=x-cx,ez=z-cz,d=Math.hypot(ex,ez);if(d>=r)continue;
    if(d>1e-4){x=cx+ex/d*r;z=cz+ez/d*r;}else{const a=o.mx-Math.abs(x),b=o.mz-Math.abs(z);if(a<b)x=Math.sign(x||1)*(o.mx+r);else z=Math.sign(z||1)*(o.mz+r);}
