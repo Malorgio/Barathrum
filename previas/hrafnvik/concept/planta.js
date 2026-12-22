@@ -1,0 +1,63 @@
+/* HRAFNVIK, fase 1: a única fonte das medidas.
+   Eixos da cidade: X corre ao longo do fiorde, da saída para o fundo; Z+ é a água, Z- é a montanha.
+   Alturas em metros sobre a água (no jogo, a água está em y = -6).
+   No mapa: x = 1640 + .7071 (X - Z), z = -3100 + .7071 (X + Z). */
+export const O=[1640,-3100],K=Math.SQRT1_2,mundo=(X,Z)=>[O[0]+K*(X-Z),O[1]+K*(X+Z)],local=(x,z)=>[K*(x-O[0]+z-O[1]),K*(z-O[1]-x+O[0])];
+export const clamp=(v,a,b)=>v<a?a:v>b?b:v,mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);};
+const h2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
+export const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return(h2(i,j)*(1-u)+h2(i+1,j)*u)*(1-v)+(h2(i,j+1)*(1-u)+h2(i+1,j+1)*u)*v;};
+export const fbm=(x,y,o=4)=>{let a=.5,s=0,n=0;for(let i=0;i<o;i++){s+=a*noise(x,y);n+=a;x=x*2.03+17.1;y=y*2.03+9.2;a*=.5;}return s/n;};
+/* o chão de hoje: 5 m por ponto perto, 40 m por ponto longe (saído de groundH do jogo, commit ab1c671) */
+let P=null,L=null;export const usa=(perto,longe)=>{P=perto;L=longe;};
+const gr=(A,W,H,x0,z0,p,X,Z)=>{const u=clamp((X-x0)/p,0,W-1.001),v=clamp((Z-z0)/p,0,H-1.001),i=u|0,j=v|0,a=u-i,b=v-j,k=j*W+i;return(A[k]*(1-a)+A[k+1]*a)*(1-b)+(A[k+W]*(1-a)+A[k+W+1]*a)*b;};
+export const hoje=(X,Z)=>{const m=Math.min(560-Math.abs(X),440-Math.abs(Z));if(m<=0)return gr(L,161,161,-3200,-3200,40,X,Z);const p=gr(P,225,177,-560,-440,5,X,Z);return m>60?p:mix(gr(L,161,161,-3200,-3200,40,X,Z),p,m/60);};
+/* eixo do fiorde: [X, Z, meia largura da água] */
+export const FIO=[[-500,-330,95],[-440,-225,62],[-400,-150,36],[-365,-95,25],[-325,-45,25],[-270,5,32],[-205,45,44],[-130,60,50],[-40,71,56],[60,73,57],[140,58,50],[205,42,38],[250,26,22],[280,14,8]];
+const FN=(()=>{const o=[];for(let i=0;i<FIO.length-1;i++){const a=FIO[Math.max(0,i-1)],b=FIO[i],c=FIO[i+1],d=FIO[Math.min(FIO.length-1,i+2)];for(let k=0;k<8;k++){const t=k/8,f=q=>.5*(2*b[q]+(c[q]-a[q])*t+(2*a[q]-5*b[q]+4*c[q]-d[q])*t*t+(3*b[q]-a[q]-3*c[q]+d[q])*t*t*t);o.push([f(0),f(1),f(2)]);}}o.push(FIO[FIO.length-1]);return o;})();export{FN};
+const r=[0,0,0];/* distância à água (+ terra), lado (-1 = cidade), posição no eixo 0..1 */
+export const fio=(X,Z)=>{let m=1e9,l=0,t=0;for(let i=0;i<FN.length-1;i++){const a=FN[i],b=FN[i+1],ux=b[0]-a[0],uz=b[1]-a[1],q=clamp(((X-a[0])*ux+(Z-a[1])*uz)/(ux*ux+uz*uz),0,1),dx=X-a[0]-ux*q,dz=Z-a[1]-uz*q,d=Math.hypot(dx,dz)-mix(a[2],b[2],q);if(d<m){m=d;l=(ux*dz-uz*dx)<0?-1:1;t=(i+q)/(FN.length-1);}}r[0]=m;r[1]=l;r[2]=t;return r;};
+/* ---- os níveis da cidade ---- */
+export const N={cais:2.1,rua:2.6,t1:8.6,t2:15.4,t3:22.4,stave:34,estaleiro:1.2,entrada:15};
+/* recuo do cais: a rua acompanha a curva da água */
+const BT=[];export const beira=X=>{const u=clamp(X+160,0,419.9),i=u|0;const f=k=>{if(BT[k]===undefined){const x=k-160;let a=70-(x>150?(x-150)*.42:0),b=a-75;for(let e=0;e<18;e++){const c=(a+b)/2;fio(x,c)[0]>0?b=c:a=c;}BT[k]=(a+b)/2;}return BT[k];};return mix(f(i),f(i+1),u-i);};
+export const STAVE={x:-96,z:-58,r:23,y:N.stave},QUEDA={x:127,z:-116,y:128},JARL={x:12,z:-85};
+export const CANAL=[[127,-113,24.5],[126,-98,23.0],[123,-90,20.0],[121,-77,15.9],[118,-66,14.6],[116,-54,9.4],[113,-42,8.0],[111,-30,3.4],[109,-14,2.2],[108,1,1.2]];
+export const canal=(X,Z)=>{let m=1e9,y=0;for(let i=0;i<CANAL.length-1;i++){const a=CANAL[i],b=CANAL[i+1],ux=b[0]-a[0],uz=b[1]-a[1],q=clamp(((X-a[0])*ux+(Z-a[1])*uz)/(ux*ux+uz*uz),0,1),d=Math.hypot(X-a[0]-ux*q,Z-a[1]-uz*q);if(d<m){m=d;y=mix(a[2],b[2],q);}}return[m,y];};
+/* níveis andáveis ao longo de X: nenhum terraço é plano nem reto */
+export const y1=X=>N.t1+1.3*Math.sin(X/33+1)+.5*Math.sin(X/11),y2=X=>N.t2+1.5*Math.sin(X/41+2.4)+.4*Math.sin(X/13),y3=X=>N.t3+1.4*Math.sin(X/37)+.5*Math.sin(X/15+1),yr=X=>N.rua+.45*Math.sin(X/19)+.25*Math.sin(X/7.3+1);
+/* faixas: distância q da beira da água para dentro */
+export const F={rua:[0,10],arm:[10,24],m1:[25,30],t1:[30,50],m2:[50,55],t2:[55,72],m3:[72,78],t3:[78,97],pe:[97,112]};
+export const onda=X=>3.4*Math.sin(X/27+2)+1.8*Math.sin(X/12.5);
+const cidadeY=(X,q)=>{const o=onda(X),u=q-o*ss(16,30,q);let h=yr(X)+ss(9,14,q)*.5;h=mix(h,y1(X),ss(25,29.5,u));h=mix(h,y2(X),ss(50,54.5,u));h=mix(h,y3(X),ss(72,76.5,u));return h+ss(95,113,u)*7;};
+export const SERRA={topo:262};export const crista=X=>SERRA.topo+16*Math.sin(X/70+1)+9*Math.sin(X/23);
+export function alt(X,Z){
+ const b=hoje(X,Z);if(X<-520||X>420||Z<-330||Z>330)return b;
+ const[d,l,t]=fio(X,Z);const perto_=ss(330,230,Math.hypot(Math.max(0,Math.abs(X+40)-260),Z*.9));
+ const n1=fbm(X*.021+4,Z*.021+9,4)-.5,n2=fbm(X*.075,Z*.075+3,3)-.5;
+ if(d<=0&&t>.02){const f=-Math.min(38,1.2+Math.pow(-d,1.15)*1.15)-n2*2;return Math.min(b,mix(f,b,ss(.10,.02,t)));}
+ /* parede do fiorde: pé a pique, degrau de rocha, topo do planalto de hoje */
+ const wall=(e,top,W)=>{const u=clamp((e+n1*22+n2*7)/W,0,1),fr=u*5+n1*1.4,de=(Math.floor(fr)+ss(.25,.85,fr-Math.floor(fr))-n1*1.4)/5;return Math.max(.4,mix(u,clamp(de,0,1),.62)*top);};
+ let h=b;const W0=l<0?46:52,lim=ss(.03,.12,t);
+ if(d<150)h=mix(b,Math.min(wall(d,Math.max(b,60),W0),Math.max(b,3)),lim*ss(150,90,d));
+ /* a lâmina de rocha atrás da cidade: o que hoje tem 100 a 130 m sobe para 170 a 200 */
+ const q=-(Z)+beira(X);
+ const kx=ss(-190,-150,X)*ss(330,250,X);
+ {const c=-172+10*Math.sin(X/60),w=Z<c?ss(-268,c,Z):1;const topo=(crista(X)+n1*46+n2*10)*kx*w;if(Z<c+8)h=Math.max(h,topo);}
+ /* a plataforma da cidade e a parede que sobe dela */
+ const kc=ss(-148,-128,X)*ss(232,200,X);if(l<0&&kx>0&&q>0&&Z>-182){
+  const pe=108+7*Math.sin(X/31)-(X>150?ss(150,230,X)*30:0),c0=cidadeY(X,q);
+  let c=X>138?mix(c0,mix(N.estaleiro+Math.max(0,q-3)*.075,N.entrada+ (q-46)*.12,ss(30,46,q)),ss(138,152,X)):c0;
+  const sobe=wall(q-pe,crista(X)-20+n1*40,56);c=q>pe-10?Math.max(c,(cidadeY(X,Math.min(q,pe)))+sobe*ss(pe-10,pe+4,q)):c;
+  h=mix(h,c,Math.min(1,kc*ss(0,1.2,q)));}
+ /* o rochedo da stave: ponta da curva, corpo de pedra que entra na água */
+ {const dx=X-STAVE.x,dz=(Z-STAVE.z)*.92,a=Math.atan2(dz,dx),R=STAVE.r+2.4*Math.sin(a*3+1)+1.6*Math.sin(a*5),e=Math.hypot(dx,dz)-R;if(e<30){const y=e<=0?STAVE.y+.25*Math.sin(X*.4)*Math.cos(Z*.35):STAVE.y-wall(e*1.55,STAVE.y+2,34);if(e<=0)h=y;else if(y>h)h=y;}}
+ /* leito do canal da cachoeira */
+ if(X>95&&X<140&&Z<2&&Z>-118){const[cd,cy]=canal(X,Z);h=mix(cy-.75,h,ss(1.1,2.1,cd));}
+ /* a estrada desce do planalto pela cabeceira */
+ {const[ed,ey]=estrada(X,Z);if(ed<26)h=mix(ey,h,ss(2.6,24,ed));}
+ return h;}
+/* estrada de terra: do planalto (110 m) à entrada (15 m), em voltas na cabeceira */
+export const EST=[[196,-48,15.2],[232,-38,21],[262,-26,27.5],[294,-14,34],[308,-22,37.5],[316,-90,54],[323,-98,56.5],[331,-90,59],[334,-10,77],[341,-2,79.5],[349,-10,82],[352,-90,100],[359,-98,102.5],[367,-90,105],[370,-20,121],[377,-12,123.5],[385,-20,126],[390,-90,142]];
+export const estrada=(X,Z)=>{let m=1e9,y=0;for(let i=0;i<EST.length-1;i++){const a=EST[i],b=EST[i+1],ux=b[0]-a[0],uz=b[1]-a[1],q=clamp(((X-a[0])*ux+(Z-a[1])*uz)/(ux*ux+uz*uz),0,1),d=Math.hypot(X-a[0]-ux*q,Z-a[1]-uz*q);if(d<m){m=d;y=mix(a[2],b[2],q);}}return[m,y];};
+/* o sol do jogo (game-source.html, sampleDay), girado para os eixos da cidade */
+export const sol=h=>{const a=(h-5.7)/13*Math.PI,x=Math.cos(a),y=Math.max(Math.sin(a),-.35)*1.25,z=-.38,l=Math.hypot(x,y,z);return[K*(x+z)/l,y/l,K*(z-x)/l];};

@@ -1,0 +1,36 @@
+<!DOCTYPE html><meta charset=utf8><title>Hrafnvik, fase 1: concept</title>
+<body style="margin:0;background:#111;color:#ccc;font:13px sans-serif"><script type=module>
+import*as K from'./kit.js';import{estudio}from'./render.js';import*as C from'./cidade.js';import*as P from'./planta.js';
+const{T,V,r_}=K,Q=new URLSearchParams(location.search),W=+(Q.get('w')||1920),H=+(Q.get('h')||1080),t0=performance.now();Object.assign(window,{K,P,T,C});
+const f32=async n=>new Float32Array(await(await fetch('dados/'+n)).arrayBuffer());
+const[a,b,chao]=await Promise.all([f32('perto.bin'),f32('longe.bin'),f32('chao.bin'),K.fotos(),K.acervo('dados/modelos.bin'),C.gente()]);P.usa(a,b);
+/* tons: nada saturado, madeira e pelo escuros */
+{const M=K.M4,R=(ax,g)=>new M()['makeRotation'+ax](g);for(const p of K.AC.navio.pt){p.m.color.setRGB(...({ldhull:[.50,.42,.36],quillandcarvings:[.42,.34,.28],ropes:[.5,.45,.4]}[p.mat]||(/shield/.test(p.mat)?[.40,.36,.33]:[.48,.42,.36])));p.m.roughness=.8;}K.gira('corvo',new M().makeScale(1/37,1/37,1/37));for(const p of K.AC.corvo.pt)p.m.color.setRGB(.35,.36,.4);
+ const B0=K.AC.corvo.B.min.y;K.gira('corvo',new M().makeTranslation(0,-B0,0));K.gira('abeto',new M());K.gira('pinheiro',new M());for(const id of['abeto','pinheiro'])for(const p of K.AC[id].pt)p.m.color.setRGB(...(id==='abeto'?[.42,.50,.42]:[.34,.42,.34]));}
+C.terreno(chao);for(const n of['muros','escadas','cais','cidade','stave','estaleiro','cachoeira','entrada','vigia','mato','povo'])C[n]();
+console.log('carregou',(performance.now()-t0)|0);K.fecha();console.log('juntou',(performance.now()-t0)|0,JSON.stringify(K.CENSO));const E=estudio(W,H);document.body.append(E.cv);E.cv.style.width='100%';window.E=E;
+const rs=[];for(let i=0;i<14;i++){const l=new T.PointLight(0xff8a3c,0,30,1.7);E.cena.add(l);rs.push(l);}
+const{beira,N,STAVE,alt}=P,O=(X,q,h)=>[X,h,beira(X)-q],sol=h=>V(...P.sol(h)).normalize();
+const cam=(p,a,fov)=>{const c=new T.PerspectiveCamera(fov,W/H,.12,3500);c.position.set(...p);c.lookAt(...a);c.updateMatrixWorld();return c;};
+/* luzes do dia: manhã de fiorde (cidade na sombra), dia nublado, fim de tarde pela Boca, noite */
+const MANHA={sol:sol(9.6),corSol:[1,.84,.62],fSol:3.4,ceuAlto:[.22,.29,.37],ceuBaixo:[.50,.55,.58],fCeu:.85,nevoa:.0007,nevoaBaixa:.0062,alturaN:11,ambN:[.38,.43,.47],nub:.05,lamp:.7},
+ NUBLADO={sol:sol(11),corSol:[.95,.95,.92],fSol:1.0,ceuAlto:[.36,.41,.45],ceuBaixo:[.46,.50,.52],fCeu:1,nevoa:.0009,nevoaBaixa:.0036,alturaN:16,ambN:[.36,.39,.41],nub:.16,maciez:.25,lamp:.7},
+ TARDE={sol:sol(17),corSol:[1,.62,.34],fSol:4.6,ceuAlto:[.17,.22,.31],ceuBaixo:[.55,.46,.38],fCeu:.75,nevoa:.0009,nevoaBaixa:.003,alturaN:14,ambN:[.38,.35,.34],nub:.03,lamp:1},
+ ANOITECER={sol:V(-.80,.10,.45).normalize(),corSol:[1,.45,.22],fSol:.35,ceuAlto:[.036,.052,.082],ceuBaixo:[.105,.115,.135],fCeu:.9,bounce:.03,nevoa:.0009,nevoaBaixa:.0042,alturaN:12,ambN:[.075,.092,.118],nub:.10,expo:2.5,lamp:1.5,ambF:.9,onda:.8};
+const vis=(c,a,f,o)=>({c:()=>cam(c,a,f),o:{foco:V(...a),...o}});
+window.VISTAS={
+ chegada:vis([-236,2.5,30],[-70,20,-8],58,{...MANHA,foco:V(-70,20,-10),raio:190}),
+ cais:vis(O(-34,2.4,N.rua+1.95),O(40,1.2,6.4),62,{...NUBLADO,foco:V(10,8,0),raio:80}),
+ noite:vis([22,2.4,58],[4,16,-46],62,{...ANOITECER,foco:V(5,14,-30),raio:130}),
+ estaleiro:vis([199,alt(199,beira(199)-7)+1.95,beira(199)-7],[166,6.4,-22],64,{...NUBLADO,foco:V(174,6,-14),raio:52}),
+ stave:vis([-73,P.STAVE.y+1.2,-34],[-97,STAVE.y+13,-60],66,{...NUBLADO,foco:V(-92,46,-56),raio:44}),
+ entrada:vis([212,alt(212,-47)+2.3,-46.4],[172,20.5,-52],62,{...MANHA,foco:V(184,18,-52),raio:60}),
+ aerea:vis([-120,128,232],[24,14,-42],44,{...NUBLADO,foco:V(20,20,-40),raio:230,nevoaBaixa:.0012,nevoa:.0003}),
+ terraco:vis([-37,alt(-37,beira(-37)-57)+2.0,beira(-37)-57.5],[30,19,-52],64,{...TARDE,foco:V(0,18,-44),raio:70}),
+ queda:vis([104,alt(104,beira(104)-31)+2.2,beira(104)-31.5],[123,24,-84],66,{...NUBLADO,foco:V(119,20,-66),raio:80}),
+ boca:vis(O(-66,-5.6,N.cais+2.05),[-230,18,36],58,{...ANOITECER,foco:V(-110,14,-10),raio:120,boca:.05,nevoaBaixa:.006,expo:2.6})};
+window.foto=async(n,N_=40,extra={})=>{const v=VISTAS[n],o={...v.o,...extra},c=extra.cam?cam(...extra.cam):v.c();K.mat('brilho').emissiveIntensity=o.lamp>1?9:5;
+ const f=V(0,0,0);c.getWorldDirection(f);const L=C.LUZES.map(l=>{const d=V(l[0]-c.position.x,l[1]-c.position.y,l[2]-c.position.z),D=d.length();return[D*(d.dot(f)>-4?1:4),l];}).sort((a,b)=>a[0]-b[0]).slice(0,rs.length);rs.forEach((l,i)=>{const q=L[i][1];l.position.set(q[0],q[1],q[2]);l.intensity=8*q[3]*(o.lamp||1);});
+ const t=performance.now(),i=await E.foto(c,N_,o),cr=E.conta(c),b=await E.salva((extra.nome||n)+'.jpg');return{n,cru:cr,s:(performance.now()-t)/1000|0,b};};
+window.PRONTO=(performance.now()-t0)/1000;
+</script></body>

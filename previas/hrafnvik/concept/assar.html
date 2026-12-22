@@ -1,0 +1,25 @@
+<!DOCTYPE html><meta charset=utf8><title>Hrafnvik: assar modelos</title><script type=module>
+/* lê os GLB baixados (fora do repositório), tira o que não serve, junta por material, reduz as fotos e grava dados/modelos.bin */
+import * as T from '../../../three.module.js';
+const glb=async u=>{const b=await(await fetch('/baixa/'+u+'.glb')).arrayBuffer(),n=new DataView(b).getUint32(12,true),j=JSON.parse(new TextDecoder().decode(new Uint8Array(b,20,n))),o0=20+n+8;
+ const CT={5120:Int8Array,5121:Uint8Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},NC={SCALAR:1,VEC2:2,VEC3:3,VEC4:4};
+ const ac=i=>{const a=j.accessors[i],v=j.bufferViews[a.bufferView],K=CT[a.componentType],c=NC[a.type],st=(v.byteStride||c*K.BYTES_PER_ELEMENT),base=o0+(v.byteOffset||0)+(a.byteOffset||0),o=new K(a.count*c),dv=new Uint8Array(b);for(let k=0;k<a.count;k++)o.set(new K(dv.slice(base+k*st,base+k*st+c*K.BYTES_PER_ELEMENT).buffer),k*c);return o;};
+ const P=[];const anda=(i,M)=>{const d=j.nodes[i],m=new T.Matrix4();if(d.matrix)m.fromArray(d.matrix);else m.compose(new T.Vector3(...(d.translation||[0,0,0])),new T.Quaternion(...(d.rotation||[0,0,0,1])),new T.Vector3(...(d.scale||[1,1,1])));m.premultiply(M);
+  if(d.mesh!==undefined)for(const p of j.meshes[d.mesh].primitives){const v=new T.BufferGeometry();v.setAttribute('position',new T.BufferAttribute(ac(p.attributes.POSITION),3));v.setAttribute('normal',new T.BufferAttribute(ac(p.attributes.NORMAL),3));const uv=ac(p.attributes.TEXCOORD_0);v.setIndex(new T.BufferAttribute(Uint32Array.from(ac(p.indices)),1));v.applyMatrix4(m);P.push({mesh:d.mesh,mat:p.material,p:v.attributes.position.array,n:v.attributes.normal.array,u:uv,i:v.index.array});}
+  for(const c of d.children||[])anda(c,m);};for(const r of j.scenes[j.scene||0].nodes)anda(r,new T.Matrix4());
+ const im=async t=>{if(!t)return null;const g=j.images[j.textures[t.index].source],v=j.bufferViews[g.bufferView];return createImageBitmap(new Blob([new Uint8Array(b,o0+(v.byteOffset||0),v.byteLength)],{type:g.mimeType}));};
+ return{j,P,im};};
+const blobs=[];let off=0;const bota=a=>{const u=a instanceof Uint8Array?a:new Uint8Array(a.buffer,a.byteOffset,a.byteLength),p=(4-off%4)%4;if(p){blobs.push(new Uint8Array(p));off+=p;}const r=[off,u.length];blobs.push(u);off+=u.length;return r;};
+const foto=async(im,S,alfa)=>{if(!im)return null;const c=new OffscreenCanvas(S,Math.round(S*im.height/im.width));c.getContext('2d').drawImage(im,0,0,c.width,c.height);const q=await c.convertToBlob({type:alfa?'image/png':'image/jpeg',quality:.86});return bota(new Uint8Array(await q.arrayBuffer()));};
+const H=[];const pega=async(id,u,op)=>{const g=await glb(u),G=new Map();let mi=[1e9,1e9,1e9],ma=[-1e9,-1e9,-1e9];
+ for(const p of g.P){if(op.fora&&op.fora(p,g.j.materials[p.mat].name))continue;const k=(op.grupo?op.grupo(p):'')+'|'+p.mat;if(!G.has(k))G.set(k,[]);G.get(k).push(p);for(let i=0;i<p.p.length;i++){mi[i%3]=Math.min(mi[i%3],p.p[i]);ma[i%3]=Math.max(ma[i%3],p.p[i]);}}
+ const pt=[],tx={};for(const[k,L]of G){let nv=0,ni=0;for(const p of L){nv+=p.p.length/3;ni+=p.i.length;}const p=new Float32Array(nv*3),n=new Int8Array(nv*3),uv=new Float32Array(nv*2),ix=new Uint32Array(ni);let a=0,b=0;for(const q of L){p.set(q.p,a*3);for(let i=0;i<q.n.length;i++)n[a*3+i]=Math.round(q.n[i]*127);uv.set(q.u,a*2);for(let i=0;i<q.i.length;i++)ix[b+i]=q.i[i]+a;a+=q.p.length/3;b+=q.i.length;}
+  const m=g.j.materials[L[0].mat],al=m.alphaMode&&m.alphaMode!=='OPAQUE',mk=L[0].mat;if(!tx[mk]){const S=(op.foto&&op.foto[m.name])||512,pb=m.pbrMetallicRoughness||{};const di=pb.baseColorTexture||(m.extensions&&Object.values(m.extensions)[0].diffuseTexture);tx[mk]={d:await foto(await g.im(di),S,al),nm:await foto(await g.im(m.normalTexture),S)};}
+  pt.push({g:k.split('|')[0],mat:m.name,al:al?1:0,p:bota(p),n:bota(n),u:bota(uv),i:bota(ix),...tx[mk]});}
+ H.push({id,mi,ma,pt});return[id,mi,ma,pt.map(q=>q.g+q.mat+':'+q.i[1]/12)];};
+window.vai=async()=>{const r=[];
+ r.push(await pega('navio','3d649f8373514860b69ff6f874c0efb5',{fora:(p,m)=>m==='sail'||m==='mastsandpaddles'&&p.i.length/3===194,grupo:p=>p.mesh===68||p.mesh===69?'cabeca':'',foto:{ldhull:1024,quillandcarvings:1024,ropes:256,bucket:256}}));
+ r.push(await pega('corvo','2e24c954890d4616adc990ba2fdf6c62',{}));
+ r.push(await pega('abeto','a50a5df3164246a5af97992cec33a143',{}));r.push(await pega('pinheiro','dc3fbd9205cf4027a4455d1f415e0478',{}));
+ let h=new TextEncoder().encode(JSON.stringify(H));const pad=(4-h.length%4)%4,h2=new Uint8Array(h.length+pad).fill(32);h2.set(h);const n=new Uint8Array(new Uint32Array([h2.length]).buffer);await fetch('/salva?n=modelos.bin',{method:'POST',body:new Blob([n,h2,...blobs])});return r;};
+</script>
