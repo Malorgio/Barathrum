@@ -25,7 +25,7 @@ const zona=t=>A.zonas.find(z=>z[0]===t)[1],raio=(x,z,Z,m)=>{let d=1e9;for(let i=
 export const Z_={ruina:zona('ruina'),duna:zona('duna'),horta:zona('horta'),tam:zona('tamareira')};export const na=(t,x,z,m=8)=>raio(x,z,Z_[t],m);
 /* ---- lugares, com o chão que cada um pede: [x, z, meia largura, meio fundo, beira, altura] ---- */
 export const LU={oasis:[-240,292],cova:[-396,180],fosso:[392,-40],templo:[520,-150],tumba:[560,70],relogio:[300,130],nomes:[60,330],jaula:[-545,84],caca:[-60,545],saque:[668,-180],osso:[190,-470],duna:[500,330]};
-const EDI=[[...LU.templo,15,21,12],[...LU.tumba,9,9,10],[...LU.relogio,13,13,10],[...LU.nomes,28,20,22],[...LU.jaula,18,9,14],[...LU.caca,10,8,14],[...LU.saque,13,11,14],[...LU.osso,24,16,20]];
+const EDI=[[...LU.templo,15,21,12],[...LU.tumba,9,9,10],[...LU.relogio,13,13,10],[...LU.nomes,28,20,22],[...LU.jaula,18,9,14],[...LU.caca,10,8,14],[...LU.saque,13,11,14],[...LU.osso,24,18,20],[-187,-293,13,28,20],[-392,133,15,8,12],[469,288.5,5,5,11]];
 /* duna: sobe devagar de quem vem do vento, cai de repente do outro lado */
 const onda=(x,z,C,v)=>{const s=x*.95+z*.31+C*1.1*fbm(x/C*.34+v,z/C*.34,3)+C*.22*Math.sin(z/C*1.3),p=((s/C)%1+1)%1;return p<.76?Math.pow(p/.76,1.6):Math.pow(1-(p-.76)/.24,1.15);};
 const areia=(x,z)=>{const c=ss(1.06,1.75,muro(x,z)),d=na('duna',x,z,55),r=na('ruina',x,z,30),l=.25+.75*ss(2,26,trilha(x,z)),v=ss(.25,.7,fbm(x*.0045+7,z*.0045,3));let h=onda(x,z,78,2)*(1.6+8.4*v)*c*l*(1-.62*r)*(1-d);h+=d*(onda(x,z,96,5)*(8+5*fbm(x*.01,z*.01,2))+onda(x,z,31,1)*.8)*(.3+.7*l);return h+.5*(fbm(x*.03,z*.03,3)-.5)*c;};

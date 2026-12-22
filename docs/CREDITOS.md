@@ -242,3 +242,7 @@ Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
 ## Arredores de Aldermere
 
 Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: thatch_roof_angled, leafy_grass, farm_furrows, ganges_river_pebbles, grass_path_2, bark_willow (`casca`), tree_small_02 (`ramo`) e grass_medium_01 (`capim`).
+
+## Arredores de Ukhumar
+
+Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: sand_03, dense_sand, dry_ground_01 e sandy_gravel_02. A terra da horta é a farm_soil da prévia de Aurelia. Plantas, relevos e gente são os da prévia da cidade.
