@@ -45,6 +45,8 @@
   {const OF=['casa','casa','ferreiro','casa','fundidor','casa','viuva','casa','carvoeiro','casa','casa','afiador','casa','viuva','casa','casa','lamparina','casa','casa','casa'];let n=0;
    for(let k=1;k<=4;k++){const t=T[k],d=6.5,u=t.u1-d/2-1.6;for(let v=-t.w+5;v<=t.w-5;v+=9.6){if(Math.abs(v)<ESC+4.2||Math.abs(v-TRV)<6.5)continue;CASAS.push({id:OF[n%OF.length]+n,of:OF[n%OF.length],u,v,w:7+(n*7%3)*.5,d,h:5.2+(n%3)*.6,k});n++;}}}
   CASAS.push({id:'guincho',u:T[5].u0+5,v:TRV+5.5,w:6,d:5,h:4.5,k:5});
+  /* as casas de quem mora aqui abrem (móveis e morador em 88s); o morador acha a casa pelo começo do id */
+  for(const id of['afiador','carvoeiro','casa','fundidor','guincho','viuva']){const c=CASAS.find(q=>q.id===id)||CASAS.find(q=>q.id.startsWith(id));if(c&&!c.aberta){c.aberta=1;c.morada=1;}}
   for(const c of CASAS){const[x,z]=mundo(c.u,c.v);c.x=x;c.z=z;c.y=H0+T[c.k].y;c.ry=Math.atan2(-UX,-UZ);/* frente para baixo da encosta */}
   /* ---- o que barra o passo: muros (segmentos) e casas (caixas) ---- */
   const SEG=[];/* [u, v0, v1] na face de cada muro */
