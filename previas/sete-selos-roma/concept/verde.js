@@ -34,7 +34,7 @@ export const vaso=(u,y,v,s=1)=>{poe(memo('vz',()=>torno([[0,0],[.16,0],[.21,.1],
 const dRua=(u,v)=>{let m=1e9;for(const r of RUAS)for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],x=b[0]-a[0],y=b[1]-a[1],t=Math.max(0,Math.min(1,((u-a[0])*x+(v-a[1])*y)/(x*x+y*y)));m=Math.min(m,Math.hypot(u-a[0]-x*t,v-a[1]-y*t)-r.l/2);}return m;};
 const emCasa=(u,v,m)=>CASAS.some(c=>Math.abs(c.u-u)+Math.abs(c.v-v)<22&&dentro(u,v,cantos(c,m)));
 export const vago=(u,v,m)=>dentro(u,v)&&dMuro(u,v)>m+1.6&&dRua(u,v)>m&&!emCasa(u,v,m)&&!(u<-15&&Math.abs(v-vc(u))<6.4+m)&&!(u>T1.u0-1-m&&u<57&&v>-40.5-m&&v<42.5+m)&&!(u>=56&&u<152+m&&v>-42-m&&v<48+m)&&!(Math.abs(u-AQ.u)<2.4+m&&v<-28);
-const estradaV=u=>u<-78?(-7.4+(u+75)*.088)*K.ss(-78,-100,u):0;
+const estradaV=u=>K.MODO.estrada?K.MODO.estrada(u):u<-78?(-7.4+(u+75)*.088)*K.ss(-78,-100,u):0;
 /* pátio dos fundos: lajes atrás da basílica e do claustro, e a borda que fecha o terraço contra o terreno */
 export function patio(){const y=N.t3+.012;for(const[a,b,c,d]of[[ATR.u1+.6,T3.u1,T3.v0+.1,T3.v1-.1],[84,ATR.u1+.6,ATR.v1+.6,T3.v1-.1],[84,ATR.u1+.6,T3.v0+.1,-22.9]])cx('degrau',a,b,y-.2,y,c,d);cx('bloco',T3.u1-.02,T3.u1+2.6,N.t3-3,N.t3-.03,T3.v0-2.2,T3.v1+2.2);
  for(const v of[-12,-2,28,38])cx('marmore',T3.u1-1.5,T3.u1-.9,y+.42,y+.54,v-1.3,v+1.3),cx('marmore',T3.u1-1.4,T3.u1-1,y,y+.42,v-1,v-.7),cx('marmore',T3.u1-1.4,T3.u1-1,y,y+.42,v+.7,v+1);
