@@ -1,4 +1,4 @@
-/* Teste de colisão do trecho. Uso: node teste.mjs <parte> ; partes: mapa, passeio0..3. Precisa de dados/chao-trecho.bin */
+/* Teste de colisão do trecho. Uso: node teste.mjs <parte> ; partes: mapa, passeio0..3. Precisa de nenhum arquivo extra */
 import fs from'fs';import*as M from'./medidas.js';import*as C from'./colisao.js';import*as P from'../concept/planta.js';
 const d=new URL('../concept/dados/',import.meta.url).pathname.replaceAll('%20',' '),f=n=>{const b=fs.readFileSync(d+n);return new Float32Array(b.buffer.slice(b.byteOffset,b.byteOffset+b.length));};
 P.usa(f('perto.bin'),f('longe.bin'));const t0=Date.now();C.monta();C.grade();const parte=process.argv[2]||'mapa';let falhas=0;const ok=(n,v,e='')=>{if(!v)falhas++;console.log(v?'passou':'FALHOU',n,e);};

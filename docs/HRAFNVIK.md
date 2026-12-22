@@ -1,4 +1,4 @@
-# Hrafnvik, a dos Corvos: fase 1, concept e planta
+# Hrafnvik, a dos Corvos: concept, planta e trecho do cais
 
 Proposta para aprovação, 22-12-2026. Nada daqui está no jogo. A cena, os desenhos e os dados ficam em `previas/hrafnvik/`; as medidas saem de `concept/planta.js`, que lê o terreno atual da ilha.
 
@@ -118,10 +118,51 @@ Contagem sem sombra nem reflexo. Os maiores cortes virão das pedras dos muros, 
 ## Limites desta fase
 
 - As pessoas são figuras paradas, só para escala.
-- Interiores, colisão e rotinas não existem.
+- Interiores, colisão e rotinas não existiam na fase 1 (ver a fase 2).
 - As paredes de rocha são folhas próprias da prévia, não o terreno do jogo.
 - As imagens somam muitos quadros por foto. O jogo em tempo real não terá essa luz sem trabalho próprio.
 
+## Fase 2: trecho do cais (22/12/2026)
+
+O Felipe aprovou o lugar A e o início da fase 2. O trecho está em `previas/hrafnvik/trecho/`, **fora do jogo**: dois armazéns, um píer, um navio, o primeiro muro de arrimo com escada e duas passarelas. A casa comprida do terraço é só volume.
+
+**Abrir:** `python3 -m http.server 8080` na raiz do repositório e depois `http://localhost:8080/previas/hrafnvik/trecho/`. W A S D anda, Shift corre, E sobe pela escada do píer, H troca dia, tarde e noite, F mostra os números.
+
+- **Armazéns:** 8,2 e 9,6 m de frente por 12,4 m de fundo, porta de 3 m, pé-direito aberto até o telhado na frente. Escada interna até o sótão, que sai pela passarela direto no terraço.
+- **Terreno:** na beira, a planta da fase 1 tinha um lombo de terra e a rua ficava até 0,8 m acima do cais. Corrigido só no trecho (`alt` em `medidas.js`); a fase 3 precisa levar isso para a planta.
+
+### Colisão
+
+`colisao.js` não depende de gráficos. O jogo usa uma altura de piso por ponto e, na zona `vila`, só obstáculos redondos. Para ligar: embrulhar `pisoH` com `piso` e `collide` com `mover`, só dentro do trecho. Isso não foi feito nem testado no jogo.
+
+| Teste | Resultado |
+|---|---|
+| Alcance (`teste.mjs mapa`) | Passou: chega a todos os lugares previstos; da água só se sai pelo degrau baixo ou pela escada do píer |
+| Passeio ao acaso, 4 × 21.600 passos | Passou: 0 presos, 0 dentro de obstáculo |
+| Raios contra o desenho, 1.092 pontos | 0 flutuando, 0 atravessando, 2 com a canela 0,3 m dentro de um banco do navio |
+
+Os raios acharam erros que os outros testes não viam: o corpo entrava nos escudos do navio e nos corrimãos. Corrigido.
+
+### Custo por quadro
+
+Contagem com reflexo e com o passe de profundidade, que desenha tudo duas vezes.
+
+| | Triângulos | Desenhos |
+|---|---|---|
+| Vista mais pesada, quadro comum | 1,05 mi | 731 |
+| Quadro em que a sombra é refeita (a cada 8 m) | 1,49 mi | 1.254 |
+| Teto proposto na fase 1, sem sombra nem reflexo | 1,1 mi | 400 |
+
+**Os desenhos passam do teto proposto.** Sem o passe de profundidade seriam no máximo 316 na vista, sem contar o reflexo.
+
+**Desempenho ainda não está comprovado.** Medido neste M1 com cópias do jogo de outras sessões usando a placa. Só 3 de 35 rodadas foram limpas: 40 a 44 ms por quadro em 1600×900, perto de 23 a 25 quadros por segundo. Depois disso o antisserrilhado caiu de 4 para 2 amostras, o que no melhor caso poupou 12 ms, mas não houve nova rodada limpa. Com a placa disputada, a página interativa marcou de 6 a 12 quadros por segundo, e até a cena vazia ficou entre 9 e 25. O peso está no cálculo dos materiais por ponto da tela, não na geometria. **Medir de novo com a máquina livre antes da fase 3.**
+
+### Limites
+
+- Pessoas paradas, só para escala. Sem som.
+- Paredões ao fundo são folhas da prévia, lisas de perto. A madeira alcatroada, a telha e a turfa são variações das texturas do jogo, não fotos próprias.
+- Lampiões não fazem sombra, e a luz vaza um pouco pelas frestas das tábuas.
+
 ## Próximo passo
 
-A fase 2 é um trecho isolado do cais: dois armazéns, um píer, um navio, o primeiro muro e a passarela, com colisão. Ela só começa com a aprovação do Felipe e a escolha do lugar.
+A fase 3 é a cidade inteira nesse padrão. Ela só começa com a aprovação do Felipe.

@@ -1,6 +1,6 @@
 # Ferramentas da prévia de Hrafnvik
 
-Usadas na fase 1 para renderizar e medir. Estão como foram usadas; só os caminhos viraram marcadores, e não foram testadas em outra máquina.
+Usadas nas fases 1 e 2 para renderizar e medir. Estão como foram usadas; só os caminhos viraram marcadores, e não foram testadas em outra máquina.
 
 - `@HV@`: pasta de trabalho temporária. `@REPO@`: raiz do repositório. Troque os dois antes de usar.
 - `abre.sh` e `no` esperam `@HV@/hv.app`: uma **cópia** do Barathrum.app com `Contents/Resources/app/app/main.js` trocado por `oficina-main.js`. Nunca alterar o aplicativo instalado. O perfil usado é separado e não toca nos saves.
@@ -11,12 +11,17 @@ Usadas na fase 1 para renderizar e medir. Estão como foram usadas; só os camin
 
 Os quatro GLB originais (33 MB) não estão aqui. A versão reduzida está em `concept/dados/modelos.bin`, e os links para baixar de novo, em `docs/CREDITOS.md`.
 
+Fase 2, sobre `trecho/`:
+
+- `teste.mjs mapa` e `passeio0..3`: colisão sem gráficos. Rodar numa cópia de `trecho/` e `concept/` com um `package.json` que tenha `"type": "module"`.
+- `tv.sh raiz vistas largura altura [js]`: fotos do trecho em `@HV@/tr`. A primeira compila os materiais e leva de 20 a 50 s.
+- `raios.js` (trocar `+SEM` por um número), `calmo.js`, `var.js`: passar como `[js]` do `tv.sh`. Conferem desenho contra colisão, medem só com a placa livre e comparam o peso de cada parte.
+
 ## Para continuar
 
-- Pronto: fase 1 inteira, em `docs/HRAFNVIK.md`.
-- Espera o Felipe: o lugar (A recomendado) e a fase 2.
-- Depois do sim: fase 2 (trecho de cais com colisão), 3 (cidade), 4 (interiores, gente, noite de Boca), 5 (auditoria).
-- Pedido à sessão da ilha, só depois do sim: canal, bancada, serra e estrada de `concept/planta.js`.
+- Pronto: fases 1 e 2, em `docs/HRAFNVIK.md`. Nada entrou no jogo.
+- Espera o Felipe: aprovar o trecho e a fase 3 (cidade). Depois, 4 (interiores, gente, noite de Boca) e 5 (auditoria).
+- Primeiro da fase 3: medir com a máquina livre e reduzir desenhos; levar a correção de terreno de `trecho/medidas.js` para `concept/planta.js`.
+- Pedir à sessão da ilha, na fase 3: canal, bancada, serra e estrada de `concept/planta.js`.
 - Decisões abertas: levar barcos a Salmoura (arrasto sobre toras ou canal) e rampa de carroça entre o primeiro e o segundo terraço.
 - Faltam sons (cachoeira, estaleiro, cordas, remo, sino de madeira) e texturas (madeira alcatroada, telha gasta, turfa, rocha de fiorde).
-- Desempenho nunca foi medido.

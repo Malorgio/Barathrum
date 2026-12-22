@@ -1,0 +1,8 @@
+LD.atualiza(cam.position,0);const obs=K.raiz.children.filter(o=>o.visible&&!['veu','brilho'].includes(o.material.name));const R=K.rnd(+SEM),rc=new T.Raycaster(),dn=new T.Vector3(0,-1,0);
+const ini=[[-30,P.beira(-30)-4.5],M.de(M.ARM[0],-.5,4),M.de(M.ARM[1],.6,-4),[-6,P.beira(-6)+15],[-30,M.zu(-30,33)],[M.NAVIO.X,M.NAVIO.Z+3]];
+let nb=0,nf=0,na=0,np=0,ns=0;const mau=[],atr=[],T0=performance.now();
+for(let k=0;performance.now()-T0<38e3;k++){const o=ini[k%ini.length],p={x:o[0],z:o[1],y:Q.piso(o[0],o[1])};let a=R()*6.28;const n=10+R()*50|0;for(let i=0;i<n;i++){if(R()<.15)a+=R()*3-1.5;Q.mover(p,Math.cos(a)*.3,Math.sin(a)*.3);p.y=Q.piso(p.x,p.z);}
+ if(p.y<-1){na++;continue;}np++;
+ let d=-9,h=null;for(const[ox,oz]of[[0,0],[.12,.07],[-.07,.12],[.05,-.13]]){rc.set(new T.Vector3(p.x+ox,p.y+1.2,p.z+oz),dn);rc.far=4;const g=rc.intersectObjects(obs,false)[0];if(g&&Math.abs(g.point.y-p.y)<Math.abs(d)){d=g.point.y-p.y;h=g;}if(Math.abs(d)<.2)break;}if(Math.abs(d)<=.2)nb++;else{d<0?nf++:ns++;mau.push([+p.x.toFixed(1),+p.z.toFixed(1),+p.y.toFixed(2),+d.toFixed(2),h?h.object.material.name:'nada']);}
+ const q={...p};Q.mover(q,Math.cos(a)*.35,Math.sin(a)*.35);const v=new T.Vector3(q.x-p.x,0,q.z-p.z),L=v.length();if(L>.05){v.normalize();rc.set(new T.Vector3(p.x,p.y+1.1,p.z),v);rc.far=L;const w=rc.intersectObjects(obs,false)[0];if(w)atr.push([+p.x.toFixed(1),+p.z.toFixed(1),+p.y.toFixed(2),w.object.material.name]);}}
+console.log('PONTOS',np,'agua',na,'piso certo',nb,'flutua',nf,'afunda',ns,'atravessa',atr.length);console.log('MAU',JSON.stringify(mau.slice(0,45)));console.log('ATR',JSON.stringify(atr.slice(0,30)))
