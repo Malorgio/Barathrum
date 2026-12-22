@@ -37,6 +37,18 @@ i=P.index("  const l=new THREE.PointLight(0xff8a3c");j=P.index("  const fm=fogoT
 i=P.index("  const nm=fogoTx([[0,'rgba(196,176,150");j=P.index("const LUZ=[],NEVOA=[];");P=P[:i]+"};\n"+P[j:]
 i=P.index("const ceuM=");j=P.index("const fogoTx=");P=P[:i]+P[j:]
 P=t(P,"const patio=(X,z,w,d,h,s)=>{","const patio=(X,z,w,d,h,s)=>{QU.push([X,z,w,d]);");P=t(P,"const casario=","const QU=[];const casario=")
+# leveza: detalhe do material só perto, fuligem só junto do fogo, sem mapas que quase não se veem
+B=t(B,"float n1=texture2D(uR,h*.031).r,n2=texture2D(uR,h*.13+.37).g,n3=texture2D(uR,vec2((w.x+w.z)*.21,w.y*.022)).b;",
+ "float lo=length(vViewPosition),pt=1.-smoothstep(34.,52.,lo),n1=.5,n2=.5,n3=.5;if(pt>0.){n1=mix(.5,texture2D(uR,h*.031).r,pt);n2=mix(.5,texture2D(uR,h*.13+.37).g,pt);n3=mix(.5,texture2D(uR,vec2((w.x+w.z)*.21,w.y*.022)).b,pt);}")
+# fuligem por vértice: no ponto custava 25 ms por quadro
+i=B.index("   for(int i=0;i<NFOGO;i++){vec3 d=w-uF[i].xyz;");j=B.index("}}`;",i);B=B[:i]+"   diffuseColor.rgb*=1.-.8*vFul*(.55+.6*n2);"+B[j+1:]
+B=t(B,"vMun=wq.xyz;vNm=wn;","vMun=wq.xyz;vNm=wn;vFul=0.;for(int i=0;i<NFOGO;i++){vec3 d=vMun-uF[i].xyz;vFul=max(vFul,smoothstep(uF[i].w*1.5,.1,length(d.xz)-max(d.y,0.)*.16)*smoothstep(-.35,.5,d.y)*smoothstep(6.5,1.,d.y));}")
+B=t(B,"varying vec3 vMun;varying vec3 vNm;\n${extra}","varying vec3 vMun;varying vec3 vNm;varying float vFul;uniform vec4 uF[${NFOGO}];\n#define NFOGO ${NFOGO}\n${extra}") if "varying vec3 vMun;varying vec3 vNm;\n${extra}" in B else t(B,"varying vec3 vMun;varying vec3 vNm;\\n${extra}","varying vec3 vMun;varying vec3 vNm;varying float vFul;uniform vec4 uF[${NFOGO}];\\n#define NFOGO ${NFOGO}\\n${extra}")
+B=t(B,"uniform sampler2D uR;uniform vec4 uF[NFOGO];","varying float vFul;uniform sampler2D uR;")
+B=t(B,"return{map,normalMap,roughnessMap:a,aoMap:a};","return{map,normalMap};")
+B=t(B,"const[map,normalMap,a]=await Promise.all([tx(n+'-c.jpg',1),tx(n+'-n.jpg'),tx(n+'-a.jpg')]);","const[map,normalMap]=await Promise.all([tx(n+'-c.jpg',1),tx(n+'-n.jpg')]);")
+# sem mapa de aspereza, o vértice não pode escrever o UV dele
+B=t(B,"vNormalMapUv=q;vRoughnessMapUv=q;","vNormalMapUv=q;")
 # água
 P=t(P,"new THREE.WebGLCubeRenderTarget(512","new THREE.WebGLCubeRenderTarget(256")
 P=t(P,"cc.position.copy(c);cena.add(cc);cc.updateMatrixWorld(true);cc.update(ren,cena);cena.remove(cc);","cc.position.copy(raiz.localToWorld(c.clone()));cc.updateMatrixWorld(true);cc.update(ren,scene);")
@@ -45,7 +57,7 @@ P=t(P,"varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;g
 P=t(P,"s:{value:SOL}}","s:{value:SOL},p_:{value:new THREE.Vector3((XA+XB)/2,Y0-.42,0)}}")
 P=t(P,"uniform vec3 c,a,b,s;","uniform vec3 c,a,b,s,o_;uniform float dia;uniform mat3 g_;")
 P=t(P,"normalize(w-cameraPosition);float D=length(w-cameraPosition)","normalize(w-o_);float D=length(w-o_)")
-P=t(P,"textureCube(e,L,1.).rgb;","textureCube(e,g_*L*vec3(1.),1.).rgb;")
+P=t(P,"textureCube(e,L,1.).rgb;","textureCube(e,g_*L,1.).rgb*.42;")
 P=t(P,"gl_FragColor=vec4(col,.97);","gl_FragColor=vec4(col*dia,.97);")
 P=t(P,"const uT={value:0};","const uT={value:0},uDia={value:1},uOlho={value:new THREE.Vector3()};")
 imp="const {"+",".join(sorted(set(nomes)))+"}=base;\n"

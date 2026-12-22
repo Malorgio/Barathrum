@@ -22,13 +22,17 @@
   const sons=(on,p)=>{const[x,z]=local(p.x,p.z),fx=Math.max(-46-x,x-55,0),fz=Math.max(Math.abs(z)-24,0),f=hyp(fx,fz),r=hyp(x-28,z),dia=1-ss(.3,.75,dayCycle.darkness||0),vt=Math.min(1.4,.5+(weather.cur.wind||.4));
     laco('ventodeserto',on?.30*vt*(f<1?.45:1)*ss(370,190,r):0);laco('areia',on?.22*vt*ss(4,40,f)*ss(310,230,r):0);
     laco('bazar',on?.42*dia*ss(34,4,hyp(Math.max(-34-x,x-34,0),z+18)):0);laco('fonte',on?.3*ss(20,3,hyp(Math.max(-26-x,x-30,0),z)):0);laco('rola',on?.16*dia*ss(30,0,f):0);};
+  /* do mais perto ao mais longe: o que está na frente poupa o que está atrás */
+  let JT=null;const pv=new THREE.Vector3();
+  const ordena=()=>{if(!JT){JT=[];raiz.traverse(o=>{if(!o.isMesh||!o.material.isMeshStandardMaterial||o.material.transparent)return;if(/^lod/.test(o.name))return;o.geometry.computeBoundingBox();const b=o.isInstancedMesh?(o.computeBoundingBox(),o.boundingBox):o.geometry.boundingBox;JT.push([o,b]);});for(const l of O.LODS)l.N.forEach((n,i)=>{const d=i?l.N[i-1].ate:0;for(const m of n.V)m.renderOrder=-500+Math.min(300,d+6);});}
+    const e=O.uOlho.value;for(const[o,b]of JT)o.renderOrder=-500+Math.min(300,b.clampPoint(e,pv).distanceTo(e));};
   /* ================= TEMPO ================= */
   let tt=0,vento=8;const up=new THREE.Vector3(1e9,0,0),uq=new THREE.Quaternion();
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-K.F.x,p.z-K.F.z),on=player.zone==='vila'&&d<1500;
     if(on&&d<900&&!fase)K.monta();
     raiz.visible=on&&!!O;try{sons(on&&d<420,p);}catch(e){}if(!on)return;tt+=dt;
     if(O){O.uT.value=tt;O.uDia.value=Math.max(.05,1-(dayCycle.darkness||0));camera.updateMatrixWorld();raiz.worldToLocal(O.uOlho.value.setFromMatrixPosition(camera.matrixWorld));
-      if(up.distanceTo(camera.position)>.6||uq.angleTo(camera.quaternion)>.05){up.copy(camera.position);uq.copy(camera.quaternion);O.atualizaLod(camera);}}
+      if(up.distanceTo(camera.position)>.6||uq.angleTo(camera.quaternion)>.05){up.copy(camera.position);uq.copy(camera.quaternion);O.atualizaLod(camera);ordena();}}
     vento-=dt;if(vento<=0){vento=12+Math.random()*16;if(d<360){const a=Math.PI+(Math.random()-.5)*1.2;V8.som('rajadadeserto',p.x+Math.cos(a)*25,p.z+Math.sin(a)*25,{v:.5,ref:20,max:80});}}};
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),ukhumar:{gesto:K.gesto||0}});

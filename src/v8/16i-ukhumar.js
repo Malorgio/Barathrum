@@ -20,7 +20,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
   if(x<-36.9){return a<11.7&&!perto(x,a,-37,6.95,1.05)?0:null;}
   /* plataformas e suas escadas */
   if(a>11.55){if(x<-34.7||x>35.7||(s>0&&x>.3&&x<1.7))return null;const h=s<0?.9:x<1?1.5:2.4;for(const q of DEGR)if(q.s===s){const d=Math.abs(x-q.e),p=q.n*q.pi,a0=12.2-p;if(d<2.7&&a<12.2&&a>a0){if(d>1.9)return null;return h*Math.ceil((a-a0)/q.pi)/q.n;}}return a<12.2?null:a<24?h:null;}
-  for(const q of DEGR)if(q.s===s){const d=Math.abs(x-q.e),p=q.n*q.pi,a0=12.2-p;if(d<2.75&&a>a0-.4){if(d>1.9)return null;if(a>a0-.02)return q.h*Math.ceil((a-a0)/q.pi)/q.n;}}
+  for(const q of DEGR)if(q.s===s){const d=Math.abs(x-q.e),p=q.n*q.pi,a0=12.2-p;if(d<2.75&&a>a0-.05){if(d>1.9)return null;if(a>a0-.02)return q.h*Math.ceil((a-a0)/q.pi)/q.n;}}
   if(a>7.75)return 0;if(a>5.8)return null;for(const p of PONTES)if(Math.abs(Math.abs(x-p)-1.42)<.35&&a>2.4&&a<3.1)return null;
   for(const[X,d]of[[XA,-1],[XB,1]]){const e=(x-X)*d;if(e>-.5){if(a<2.95&&e<1.5)return null;if(e<0)break;return e<4.2?Y0+Math.ceil(e/.42)*.15:e<6.8?-1.5:Math.min(0,-1.5+Math.ceil((e-6.8)/.42)*.15);}}
   if(a<2.75){const p=PONTES.find(q=>Math.abs(x-q)<1.15);if(p!==undefined)return Y0+.34*(1-(z/2.55)**2>0?1-(z/2.55)**2:0)+.05;return a>2.35&&!PONTES.some(q=>Math.abs(x-q)<1.8)?Y0:null;}return Y0;};
@@ -39,7 +39,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
     return 4.8*cr(a*.55+Math.sin(b)*.6)*(.6+.4*Math.sin(c))+2.1*cr(b*.9+Math.sin(a*.7))*(.5+.5*Math.cos(c*1.7))+.35*Math.sin(x*.11+z*.07);};
   V8.cidadeU=(X,Z,h)=>{if(r2(X,Z)>(RM+175)**2)return h;const[x,z]=local(X,Z),e=hyp(x-DX,z)-RM;if(e<=0||pe(x,z)){const c=pe(x,z)?chao(x,z):0;return H0+(c||0);}return mix(H0,h,ss(0,60,e))+DUNA(X,Z)*ss(4,26,e)*ss(170,120,e);};
   /* ---- o que segura o passo: campo de distância até a parede ou o degrau alto, em malha de 25 cm ---- */
-  const QU=/*QU*/[]/*FQ*/,CL=.25,X0=-94,Z0=-86,NX=836,NZ=688;let SD=null;
+  const QU=[[-46.33,-47.06,10.06,9.96],[-46.23,-58.18,9.9,10.07],[-46.88,-71.56,9.91,10.75],[-36.08,-46.22,8.63,10.87],[-35.36,-59.21,10.08,10.16],[-35.41,-72.69,9.49,10.75],[-24.4,-46.94,9.59,9.9],[-24.08,-59.81,9.77,9.28],[-24.72,-71.88,9.97,9.54],[-13.14,-46.1,9.58,9.55],[-13.41,-59.44,9.5,10.56],[-12.97,-71.34,10.17,10.62],[-2.82,-45.92,8.61,10.72],[-1.91,-59.46,8.79,10.84],[-2.08,-72.2,9.72,10.26],[9.25,-46.79,9.06,9.49],[9.14,-58.97,8.73,10.87],[9.42,-72.78,9.39,10.72],[19.87,-46.87,9.04,10.92],[20.9,-59.34,9.16,10.48],[20.74,-72.44,9.22,10.02],[31.76,-46.87,9.77,9.58],[30.71,-59.25,9.42,10.04],[31.56,-72.78,9.64,9.14],[41.9,-45.77,9.06,10.38],[43.36,-60.08,9.48,9.04],[43.15,-71.78,9.24,10.68],[53.11,-44.84,9.6,9.64],[53.31,-58.43,10.05,10.38],[54.45,-71.52,9.29,9.13],[64.54,-47.02,9.75,10.39],[65.2,-58.55,9.52,10],[64.23,-71.38,9,10.16],[-42.5,-19.6,9.4,13.6],[-42.5,-33,9.4,11],[55.8,-30,6.8,9],[-47.62,47.18,10.03,9.99],[-47.57,58.07,8.88,9.4],[-46.54,72.08,8.93,10.6],[-35.24,45.35,9.96,9.43],[-35.96,58.59,8.88,10.67],[-35.78,72.06,9.01,10.93],[-23.82,46.91,9.6,10.55],[-25.31,59.72,8.97,9.11],[-25.28,71.3,10,10.44],[-12.97,46.35,9.26,9.82],[-13.98,58.93,9.37,10.54],[-12.66,71.82,9.67,10.26],[-1.94,45.61,9.82,9.31],[-2.44,59.38,8.91,9.32],[-1.96,72.25,9.11,9.82],[8.25,44.97,8.79,10.92],[9.28,58.28,9.49,10.76],[9.51,72.19,10.12,9.48],[20.85,45.3,10.18,10.16],[19.51,58.92,10.15,10.3],[20.47,71.53,10.15,9.74],[31.87,47.11,9.3,10.86],[32.08,58.47,10.19,9.45],[31.08,71.97,9.85,10.92],[43.25,46.16,9.67,10.33],[42.73,58.91,9.53,10.68],[42,72.24,9.33,10.6],[53.51,45.09,9.57,9.74],[53.27,59.59,9.27,10.32],[53.48,72.76,8.96,10.79],[64.36,45.78,9.21,9],[64.37,59.14,10.16,9.21],[64.95,72.01,9.68,9.85],[-42.5,19.6,9.4,13.6],[-42.5,33,9.4,11],[55.8,30,6.8,9]],CL=.25,X0=-94,Z0=-86,NX=836,NZ=688;let SD=null;
   const campo=()=>{const n=NX*NZ,H=new Float32Array(n),B=new Uint8Array(n);for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const x=X0+i*CL,z=Z0+j*CL,h=pe(x,z)?chao(x,z):0,k=j*NX+i;H[k]=h===null?NaN:h;B[k]=h===null?1:0;}
     for(const[a,b,w,d]of QU)for(let j=Math.ceil((b-d/2-Z0)/CL);j<=(b+d/2-Z0)/CL;j++)for(let i=Math.ceil((a-w/2-X0)/CL);i<=(a+w/2-X0)/CL;i++)B[j*NX+i]=1;
     for(let j=1;j<NZ-1;j++)for(let i=1;i<NX-1;i++){const k=j*NX+i;if(B[k])continue;for(const d of[1,NX])if(!B[k+d]&&Math.abs(H[k]-H[k+d])>.62)B[k]=B[k+d]=1;}
@@ -55,8 +55,9 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
   const solta=(x,z,q=.6)=>{if(sd(x,z)>=q)return[x,z];for(let r=.25;r<9;r+=.25)for(let a=0;a<6.28;a+=.4){const p=x+Math.cos(a)*r,s=z+Math.sin(a)*r;if(chao(p,s)!==null&&sd(p,s)>=q)return[p,s];}return[x,z];};
   const _cb=V8.casasBatem;V8.casasBatem=(X,Y,Z)=>{if(r2(X,Z)<130*130){const[x,z]=local(X,Z);if(Y<H0+5.5&&(x<-46||Math.abs(z)>24.6)&&sd(x,z)<-.05&&pe(x,z))return true;}return!!(_cb&&_cb(X,Y,Z));};
   /* lugares de gente e de missão */
-  const LUG={presentes:[-8,-20],oficina:[-28,18],agua:[9,2.6],sala:[30,22.6],portao:[41,0],oferenda:[17,16],praca:[-41,2]};
+  const LUG={presentes:[-8,-20],oficina:[-28,18],agua:[9,2.6],sala:[25.5,23],portao:[41,0],oferenda:[17,12.95],praca:[-41,2]};
   const RUA=[-52,-57,-62,-67,-72,-77].map((x,i)=>[x,curva(x)+(i%2?1.2:-1.2)]);
   {const p=(x,z,dy,h,l,a)=>{const w=mundo(x,z);V8.fogosLonge.push([w[0],H0+dy,w[1],h,l,a]);};p(44,-5.3,1.7,.4,15,13);p(44,5.3,1.7,.4,15,13);p(94.4,0,34,2.6,40,30);}
+  Object.assign(V8.BIOMAS.ukhumar,{x:F.x,z:F.z,r:460});
   V8.ukhumar={F,H0,UX,UZ,mundo,local,ang,RM,CASAS:[],chao,pe,sd,solta,LUG,RUA,curva};
 }

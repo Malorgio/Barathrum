@@ -34,8 +34,8 @@
    nayra:c=>[sol(2),P(7.2,-22,-18.5,'trabalho',0,1),P(12,10,-18.5,'trabalho',0,1),D(20.5,c)],
    achu:c=>[sol(3),P(7,PR[0],PR[1],'trabalho',0,1),D(21,c)],
    wila:c=>[sol(4),P(7.4,-6,4.6,'posto',0,-1),P(11,12,-4.6,'posto',0,1),P(15,-6,4.6,'posto',0,-1),D(20.4,c)],
-   sumi:c=>[sol(5),P(7.6,-41,4,'posto',1,0),P(10,-10,-9.6,'posto',0,-1),P(13,17,16,'posto',0,1),P(16,-41,4,'posto',1,0),D(20,c)],
-   kenu:c=>[sol(6),P(7.1,OF[0]+4,OF[1]+1,'trabalho',0,-1),P(12,30,16,'trabalho',0,1),P(15,OF[0]+4,OF[1]+1,'trabalho',0,-1),D(21,c)],
+   sumi:c=>[sol(5),P(7.6,-41,4,'posto',1,0),P(10,-10,-9.6,'posto',0,-1),P(13,17,12.95,'posto',0,1),P(16,-41,4,'posto',1,0),D(20,c)],
+   kenu:c=>[sol(6),P(7.1,OF[0]+4,OF[1]+1,'trabalho',0,-1),P(12,25,16,'trabalho',-1,0),P(15,OF[0]+4,OF[1]+1,'trabalho',0,-1),D(21,c)],
    yaru:c=>[sol(7),P(7.5,-30,9.4,'posto',1,0),P(10.5,-2,-9.4,'posto',0,-1),P(13,24,9.4,'posto',-1,0),P(16,-38,0,'posto',1,0),D(19.5,c)]};
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ukhumar) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
     if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.x,0,c.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
