@@ -1,0 +1,40 @@
+<!DOCTYPE html><meta charset=utf8><title>Sete Selos em Roma: concept</title>
+<body style="margin:0;background:#111;color:#ccc;font:13px sans-serif"><script type=module>
+import * as K from './kit.js';import{estudio,LUZ}from'./render.js';import * as C from'./cidade.js';import * as P from'./planta.js';
+const{T,V}=K,{N,BAS,ATR,E1,E2,hv,vc}=P,Q=new URLSearchParams(location.search),W=+(Q.get('w')||1920),H=+(Q.get('h')||1080);
+window.K=K;window.P=P;window.T=T;window.C=C;const t0=performance.now();
+await K.acervo('dados/modelos.bin');K.AC.togado.w*=1;await C.gente();
+const H15=new Float32Array(await(await fetch('dados/terreno.bin')).arrayBuffer());
+const alt=C.terreno(H15);C.muralha(alt);C.portao();C.via();C.forum();C.agua_(alt);C.basilica();C.atrio();C.ruas(alt);
+/* gente em volta, na altura do jogo (2,1 m) */
+const g=C.pessoa,PI=Math.PI;
+C.guarda(-79.2,0,-3.7,-PI/2);C.guarda(-79.0,0,3.9,-PI/2+.2);g(1,-80.6,0,.9,-PI/2-.5);g(8,-82.6,0,.6,PI/2-.4);g(5,-90,0,-2.4,PI/2);g(9,-89.4,0,-3.3,PI/2);g(4,-71,0,-1,PI/2);
+[[-60,1.5,1.6],[-54,-6,.3],[-47,-3,1.5],[-40,-7,-1.5],[-31,-1,1.7],[-28,2.5,-1.4],[-23,-3,1.6]].forEach(([u,d,r],i)=>g(i+2,u,hv(u),vc(u)+d,r));
+[[-13,-3,1.5],[-12.2,-4,1.2],[-8,-17.4,3],[-5.4,-17.2,-2.6],[-9,8,2.2],[-7.6,9.2,1.3],[0,-9,1.9],[1,-8,-1.6],[8,-13,.6],[9.2,-12.2,-2.4],[17,-22,.4],[18.3,-19,.8],[13,8,1.2],[4,20,2.8],[-7,13,-.4],[16,2,1.5],[21,-27,-2],[-6,-9,-.6],[-14.5,14.5,1.2],[-2,16.2,.2],[3.4,22,2.2],[9.5,17.2,-1.8],[13.4,16.6,1.9],[2.6,-17.6,.3],[-13.6,-16.4,2.4],[18.2,-14.6,1.5],[18.0,-13.2,1.2]].forEach(([u,v,r],i)=>g(i,u,N.t1,v,r));
+[[31,12.1,0],[31.4,15.1,3.1],[36,13.3,0],[37,16.8,3.1],[33,-22,2.9],[39,-24,3.2],[44,2,1.6],[45,1,1.4],[30,-12,-1.5],[41,-16,1.8]].forEach(([u,v,r],i)=>g(i+3,u,N.t2,v,r));
+g(2,E2.u+4.4+.7,N.t2+1.7,-13,1.6);g(6,E2.u+5,N.t2+1.7,-5,1.4);C.guarda(58.6,N.t3,-19.4,-PI/2,2.12);C.guarda(58.6,N.t3,-.6,-PI/2,2.12);[[64,-14,1.5],[65,-13,1.6],[70,-6,1.4],[72,12,-2],[71,13,1],[68,30,.4]].forEach(([u,v,r],i)=>g(i,u,N.t3,v,r));
+/* dentro da basílica e do claustro */
+[[91.5,-13.4,-1.3],[92.4,-12.4,-1.9],[98,-13.5,1.2],[107,-7,-1.4],[116,-11,1.6],[104,.6,3],[95,-20.6,.2]].forEach(([u,v,r],i)=>g(i+1,u,N.bas,v,r));g(0,BAS.u2-3.2,N.bas,BAS.v-.8,-PI/2);g(3,BAS.u2-3.6,N.bas,BAS.v+2,-PI/2-.3);g(2,BAS.u2-5.5,N.bas,BAS.v-3,.9);
+[[ATR.u0+2.2,18,.1],[ATR.u0+9,ATR.v0+2,1.6],[ATR.u1-11,24.4,-2.2],[104,27,-1]].forEach(([u,v,r],i)=>g(i+4,u,N.t3+.14,v,r));
+K.fecha();const E=estudio(W,H);document.body.append(E.cv);E.cv.style.width='100%';window.E=E;
+const rs=[];for(let i=0;i<8;i++){const l=new T.PointLight(0xffa05c,0,22,1.8);E.cena.add(l);rs.push(l);}
+/* câmeras: olho a 1,95 m onde a vista é de jogador */
+const cam=(p,a,fov)=>{const c=new T.PerspectiveCamera(fov,W/H,.12,1500);c.position.set(...p);c.lookAt(...a);c.updateMatrixWorld();return c;};
+const DENTRO={foco:V(110,16,BAS.v),raio:50,dentro:1,sol:V(-.38,.60,.70).normalize(),fSol:20,fCeu:4,bounce:.16,nevoa:.0065,feixe:3.2,ambF:.10,ambN:[.44,.36,.28],corB:[.60,.44,.31],
+ rebate:[{a:[84,8.85,-17],b:[126,8.85,-9],d:[.02,1,0],c:[1,.76,.52],f:260},{a:[84,16,-15.6],b:[126,22,-15.6],d:[0,-.15,1],c:[1,.78,.55],f:210},{a:[129,11,-13],b:[132,20,-7],d:[1,.05,0],c:[1,.80,.58],f:120}]};
+window.VISTAS={
+ portao:{c:()=>cam([-101,1.75,-5.4],[-70,8.2,.6],60),o:{foco:V(-70,8,0),raio:56,nevoa:.0009,nevoaBaixa:.010,alturaN:3.2,expo:1.0}},
+ forum:{c:()=>cam([-16.8,N.t1+3.3,10.5],[45,N.t2+6.6,-9.5],64),o:{foco:V(45,10,-4),raio:85,nevoa:.0010,nevoaBaixa:.002,baseN:N.t1,expo:1}},
+ nave:{c:()=>cam([BAS.u0+4.2,N.bas+1.95,BAS.v+1.1],[BAS.u2,N.bas+6.6,BAS.v-.4],70),o:{...DENTRO,expo:1.75}},
+ atrio:{c:()=>cam([ATR.u0+5.4,N.t3+2.1,ATR.v1-5.2],[ATR.u1+4,N.t3+8.6,ATR.v0+3],74),o:{foco:V(105,14,16),raio:52,nevoa:.0009,nevoaBaixa:.002,baseN:N.t3,expo:1.5,rebate:[{a:[90,8.6,12],b:[112,8.6,32],d:[.02,1,0],c:[1,.80,.58],f:95}]}},
+ aerea:{c:()=>cam([-138,56,84],[40,5,-6],38),o:{foco:V(36,8,0),raio:165,nevoa:.0006,nevoaBaixa:.0010,alturaN:6}},
+ estrada:{c:()=>cam([-215,4.0,-17],[-40,14,2],34),o:{foco:V(20,8,0),raio:150,nevoa:.0009,nevoaBaixa:.006,alturaN:4}},
+ via:{c:()=>cam([-58.4,hv(-58.4)+2.0,-3.4],[-14,6.6,-4.2],60),o:{sol:V(-.42,.50,.76).normalize(),expo:1.3,foco:V(-32,8,0),raio:52,nevoa:.0010,nevoaBaixa:.006,alturaN:3}},
+ mosaico:{c:()=>cam([-12,N.t1+1.95,-1],[16,N.t1-.2,4.6],58),o:{foco:V(20,6,0),raio:60}},
+ ninfeu:{c:()=>cam([13.4,N.t1+1.95,-12.6],[27,N.t1+3.7,-19.6],66),o:{foco:V(24,6,-18),raio:45}},
+ abside:{c:()=>cam([BAS.u1-7,N.bas+1.95,BAS.v-2.2],[BAS.u2+4,N.bas+5.6,BAS.v+.5],62),o:{...DENTRO,foco:V(120,16,BAS.v),expo:1.75}}};
+window.foto=async(n,N_=64,extra={})=>{const v=VISTAS[n],c=extra.cam||v.c(),f=(extra.foco||v.o.foco||c.position);const L=C.LUZES.map(l=>[Math.hypot(l[0]-c.position.x,l[1]-c.position.y,l[2]-c.position.z),l]).sort((a,b)=>a[0]-b[0]).slice(0,8);rs.forEach((l,i)=>{const q=L[i];if(!q){l.intensity=0;return;}l.position.set(q[1][0],q[1][1]+.25,q[1][2]);l.intensity=(v.o.dentro?22:13)*q[1][3];});
+ const t=performance.now(),i=await E.foto(c,N_,{...v.o,...extra});const cr=E.conta(c);const b=await E.salva((extra.nome||n)+'.jpg');return window.FIM={n,comSombra:i,cru:cr,s:(performance.now()-t)/1000|0,b};};
+/* uma foto de cada vez */window.FILA=[];let fl=Promise.resolve();window.fila=(...L)=>{for(const[n,N_,x]of L)fl=fl.then(()=>foto(n,N_,x)).then(r=>FILA.push(r),e=>FILA.push(n+': '+e));return L.length;};
+window.PRONTO=(performance.now()-t0)/1000;
+</script>

@@ -88,6 +88,21 @@ Todas de [Poly Haven](https://polyhaven.com), licença CC0:
 - [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01)
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 
+Para Sete Selos em Roma (por ora só na prévia, `previas/sete-selos-roma/trecho/tex/`; 36 arquivos, 47,7 MB baixados em 22/12/2026, reduzidos para uso):
+
+- [castle_brick_02_red](https://polyhaven.com/a/castle_brick_02_red)
+- [church_bricks_02](https://polyhaven.com/a/church_bricks_02)
+- [clay_roof_tiles_02](https://polyhaven.com/a/clay_roof_tiles_02)
+- [damaged_plaster](https://polyhaven.com/a/damaged_plaster)
+- [granite_tile_03](https://polyhaven.com/a/granite_tile_03)
+- [marble_01](https://polyhaven.com/a/marble_01)
+- [monastery_stone_floor](https://polyhaven.com/a/monastery_stone_floor)
+- [rough_plaster_brick_04](https://polyhaven.com/a/rough_plaster_brick_04)
+- [sandstone_blocks_05](https://polyhaven.com/a/sandstone_blocks_05)
+- [sandstone_blocks_08](https://polyhaven.com/a/sandstone_blocks_08)
+- [sandstone_cracks](https://polyhaven.com/a/sandstone_cracks)
+- [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks)
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.
@@ -163,3 +178,17 @@ Tudo do [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`
 - Chão e parede: coast_sand_rocks_02, leafy_grass, withered_grass, forest_leaves_02, rock_face_03, aerial_rocks_02, snow_02, forest_ground_04, old_stone_wall, castle_wall_slates.
 - Ramo e casca: fir_tree_01 (só as fotos; a árvore é modelada aqui).
 - Escaneados: namaqualand_cliff_01, namaqualand_boulder_02, boulder_01, rock_face_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, fern_02. Malha reduzida por `ferramentas/ilha_modelos.py`.
+
+Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
+
+| Modelo | Autor | Licença | Uso |
+|---|---|---|---|
+| [(REMAKE) - Corinthian Capital](https://sketchfab.com/3d-models/0529fdd8b0c149018c94de806d42eff8) | fts_ltx | CC BY 4.0 | capitéis coríntios |
+| [Ionic Capital](https://sketchfab.com/3d-models/013efb95bcc74ddb8877be527a62b2b2) | GlobalDigitalHeritage | CC BY 4.0 | capitéis jônicos |
+| [Lion fountain head](https://sketchfab.com/3d-models/44393a46a9d44fbbb4bb0bec6dc31d2a) | jerryfisher | CC BY 4.0 | bicas do ninfeu |
+| [Augusto pontefice massimo / Augustus](https://sketchfab.com/3d-models/88d06e2dff3f4d1daa7fd864fa0c5db1) | davide100 | CC BY 4.0 | estátuas dos fundadores |
+| [Roman Statue Copy Chiswick House](https://sketchfab.com/3d-models/9168748070ce434d81c93e41fe7ef82e) | artfletch | CC BY 4.0 | estátuas dos fundadores |
+| [4k Ancient roman statue (megascan)](https://sketchfab.com/3d-models/9bf6c2aafe0849fdbf9b8427585c4d12) | Lokaton | CC BY 4.0 | o sétimo fundador, sem cabeça |
+| [Roman, Bronze Statue](https://sketchfab.com/3d-models/561e6081e19c4442883b8777540e5205) | TheHuntMuseum | CC0 | estátua de bronze |
+| [Roman Legionary Avatar, Second Life 3D scan](https://sketchfab.com/3d-models/57a6472aa744458db5d77f1ff8d7712c) | mcnabbot | CC BY 4.0 | guarda, só para escala na prancha |
+| [Indoor_plants_lemon_tree](https://sketchfab.com/3d-models/a96026fd56264898b682dcf36843d77b) | yasongeeee | CC BY 4.0 | laranjeiras em vaso do átrio |

@@ -148,3 +148,19 @@ Modelos baixados do Sketchfab (download liberado, CC BY 4.0). Reduzidos em `ferr
 | potes | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin (conkin) | CC BY 4.0 | potes de cerâmica |
 
 Sons do bioma (Freesound, CC0): vento do deserto, rajada, areia, rolinha, fonte e bazar; ver `docs/CREDITOS.md`.
+
+## Sete Selos: direção romana (22-12-2026)
+
+Baixados do Sketchfab com download liberado, 88,9 MB no total. Reduzidos por `ferramentas/sete_selos.py`. Estão só no concept (`previas/sete-selos-roma/concept/dados/`); nada entrou no jogo. Ver `SETE-SELOS-ROMA.md`.
+
+| id | Modelo | Autor | Licença | Baixado | Faces → triângulos | Uso |
+|---|---|---|---|---|---|---|
+| capitel | [(REMAKE) - Corinthian Capital](https://sketchfab.com/3d-models/0529fdd8b0c149018c94de806d42eff8) | fts_ltx | CC BY 4.0 | 12,5 MB | 7.348 → 7.348 | capitéis coríntios |
+| jonico | [Ionic Capital](https://sketchfab.com/3d-models/013efb95bcc74ddb8877be527a62b2b2) | GlobalDigitalHeritage | CC BY 4.0 | 6,5 MB | 197.784 → 3.500 | capitéis jônicos |
+| leao | [Lion fountain head](https://sketchfab.com/3d-models/44393a46a9d44fbbb4bb0bec6dc31d2a) | jerryfisher | CC BY 4.0 | 3,9 MB | 107.933 → 3.000 | bicas do ninfeu |
+| augusto | [Augusto pontefice massimo / Augustus](https://sketchfab.com/3d-models/88d06e2dff3f4d1daa7fd864fa0c5db1) | davide100 | CC BY 4.0 | 22,3 MB | 583.911 → 12.000 | estátuas dos fundadores |
+| togado | [Roman Statue Copy Chiswick House](https://sketchfab.com/3d-models/9168748070ce434d81c93e41fe7ef82e) | artfletch | CC BY 4.0 | 15,1 MB | 432.348 → 11.000 | estátuas dos fundadores |
+| torso | [4k Ancient roman statue (megascan)](https://sketchfab.com/3d-models/9bf6c2aafe0849fdbf9b8427585c4d12) | Lokaton | CC BY 4.0 | 3,9 MB | 29.344 → 8.000 | o sétimo fundador, sem cabeça |
+| bronze | [Roman, Bronze Statue](https://sketchfab.com/3d-models/561e6081e19c4442883b8777540e5205) | TheHuntMuseum | CC0 | 7,2 MB | 180.000 → 9.000 | estátua de bronze |
+| centuriao | [Roman Legionary Avatar, Second Life 3D scan](https://sketchfab.com/3d-models/57a6472aa744458db5d77f1ff8d7712c) | mcnabbot | CC BY 4.0 | 16,4 MB | 301.358 → 18.540 | guarda, só para escala na prancha |
+| laranjeira | [Indoor_plants_lemon_tree](https://sketchfab.com/3d-models/a96026fd56264898b682dcf36843d77b) | yasongeeee | CC BY 4.0 | 1,1 MB | 28.120 → 9.013 | laranjeiras em vaso do átrio |
