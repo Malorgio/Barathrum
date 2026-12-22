@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 22/12/2026, na junção de tudo na `main` (comece por [CONTINUAR.md](CONTINUAR.md)). A anterior: 21/12/2026, depois de juntar a Aldermere por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
+Última revisão: 22/12/2026, na junção de tudo na `main` (comece por [CONTINUAR.md](CONTINUAR.md); as fases de cada frente estão em [FASES.md](FASES.md)). A anterior: 21/12/2026, depois de juntar a Aldermere por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
 
 ## Já feito nesta versão (V8)
 
@@ -78,8 +78,9 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Nomes oficiais das cidades no jogo, no mapa, nos saves e nos documentos (`NOMES.md`)
 - [x] Auditoria das telas, fase 1: 35 fichas com foto (`AUDITORIA-TELAS.md`)
 - [x] Mapa sonoro, fase 1 (`MAPA-SONORO.md`)
-- [ ] Aprovação de Felipe para as fichas das telas e para o mapa sonoro
-- [ ] Telas, fase 2: carregamento, título e passagem entre lugares
+- [x] Fichas das telas aprovadas por Felipe (22/12)
+- [ ] Aprovação de Felipe para o mapa sonoro
+- [ ] Telas, fase 2: carregamento, título e passagem entre lugares (prévia aprovada em 22/12; falta entrar no jogo)
 - [ ] Som, fase 2: travessia de prova, com vídeo e áudio
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)

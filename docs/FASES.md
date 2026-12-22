@@ -1,0 +1,216 @@
+# Todas as fases que faltam
+
+22/12/2026. Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
+
+**Como ler o estado**
+- **Aprovada:** Felipe aprovou.
+- **Espera Felipe:** está pronta na prévia; não avance sem o sim dele.
+- **Em obra:** começou e não terminou.
+- **Por fazer:** não começou.
+
+Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer que entrou no jogo: a coluna "Onde está" diz isso.
+
+## Resumo
+
+| Frente | Fase aberta agora | Próximo passo |
+|---|---|---|
+| Telas | 2, aprovada em 22/12, em obra no jogo | ligar ao carregamento de verdade |
+| Ilha | 2, costa e relevo | Felipe aprovar o relevo em 3D |
+| Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
+| Aurelia | 1 a 4 aprovadas | reduzir o peso |
+| Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder duas perguntas |
+| Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
+| Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
+| Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
+| Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar |
+| Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
+
+A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
+
+## 1. Telas
+
+Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fase2/`.
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Inventário e 35 fichas | Aprovada |
+| 2 | Carregamento, título e passagem entre lugares | Prévia aprovada em 22/12; **levar ao jogo está em obra** |
+| 3 | HUD: ordem nova do losango, estado abaixo das barras, uma fila só de mensagens, conta de dados da luta fora da tela | Por fazer |
+| 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | Por fazer |
+| 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Por fazer |
+| 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Por fazer |
+
+O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos do código: `#title` e `#loading` em `game-source.html`, `teleport()`, `82-tela.js` (ajustes, save), `89k-titulo.js`, `89ma-criacao.js`. O jogo é um bloco só de código que trava a página enquanto monta: para a fogueira acender aos poucos, o carregamento precisa ser dividido em pedaços.
+
+## 2. A ilha
+
+Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COLOSSAL.md](MAPA-COLOSSAL.md).
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Mapa, biomas e lugar das cidades | Aprovada: **plano B**, com Ferrugal, Aurelia, Derradeira e Ukhumar em lugar novo |
+| 2 | Costa e relevo em 3D, estradas novas, conversão de saves | **Espera Felipe.** Falta: leito dos rios, cortes fundos das estradas de Ferrugal (74 m) e Ukhumar (58 m), abrir um save antigo de verdade |
+| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | Por fazer |
+| 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | Por fazer |
+| 5 | Auditoria e FPS na travessia do gelo às dunas | Por fazer |
+
+Está no jogo hoje a **primeira** versão da ilha, com o ambiente dela. A segunda (plano B) está só na prévia. Também faltam: nomes da ilha, da baía, das três ilhas e das seis ruínas; a costa no mapa da província; barco no mar; gente, bicho e motivo de ir às terras novas.
+
+## 3. Cidades
+
+Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. cidade completa; 4. interior, gente, rotina e noite; 5. auditoria. A cidade velha só sai do jogo quando a nova estiver pronta, para nenhuma missão ficar sem dono.
+
+### Aldermere, a Vila do Nevoeiro
+[VILA-NEVOEIRO.md](VILA-NEVOEIRO.md) · `previas/vila-nevoeiro/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Ruas sinuosas, praça de mercado, catedral de St. Cuthbert | Aprovada |
+| 2 | Trecho da Rua do Sal com materiais em foto | **Espera Felipe.** Falta: medir FPS; de 776 para 700 mil triângulos; emenda de um muro; foto esticada na lenha |
+| 3 | Praça e catedral, com o poço e a forja já aprovados | Por fazer |
+| 4 | Nave, cemitério, taverna, gente, sino, noite de névoa | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
+
+### Aurelia, a Imperial
+[SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) · `previas/sete-selos-roma/` (a pasta ainda tem o nome antigo) · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 a 4 | Planta, via triunfal, fórum e cidade inteira | Aprovadas em 22/12 |
+| Peso | 374 MB de texturas e até 1,6 milhão de triângulos por vista. Começar por laranjeiras, capitéis e pedras vistas de longe | Por fazer; **não depende de ninguém** |
+| No jogo | Planície da Cinza, perto de (4500, −2700); refazer o encontro do muro com o chão e o teste de colisão | Por fazer; depende da ilha |
+| 5 | Gente, rotinas, noite, FPS e auditoria | Por fazer |
+
+As falas que citam o chafariz seco precisam mudar: agora seis bicas correm e a sétima é seca.
+
+### Ferrugal, a da Forja
+[FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
+| 2 | Rua das oficinas, portal e boca da mina com material final | **Espera Felipe.** Portal e mina sem modo de caminhar |
+| 3 | Três terraços, fundições, mercado, guilda, igreja | Por fazer |
+| 4 | Mina, salões dos anões, oficinas, gente, turnos, noite | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+Perguntas: Ferrugal ganha anões próprios e Borin, Dwalin e Thrain ficam em Aldermere? A galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.
+
+### Ukhumar, a do Zigurate
+[UKHUMAR-BABILONIA.md](UKHUMAR-BABILONIA.md) · `previas/ukhumar-babilonia/`, `ukhumar-portao/`, `ukhumar-praca/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 e 2 | Planta; portão e via | Aprovadas |
+| 3 | Praça completa, zigurate, mercado | **Espera Felipe** para entrar no mundo. Passa do teto proposto: até 800 mil triângulos e 260 desenhos, contra 600 mil e 150 |
+| 4 | Ruas de pátio, muros, casas, gente, rotina, noite com braseiros | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+O mapa da província ainda desenha Ukhumar com rostos. Pessoas da prévia não têm colisão.
+
+### Derradeira, a da Fronteira
+[DERRADEIRA-FORTIFICADA.md](DERRADEIRA-FORTIFICADA.md), [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md) · `previas/derradeira/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Rua em declive, igreja fortificada, cemitério, paliçada, portão | Pronta |
+| 2 | Poço e estalagem com material final, dia e noite | **Espera Felipe** |
+| 3 | Cidade completa, colisão, estrada, terreno, perto de (−6950, 420) | Por fazer. Baixar os desenhos no portão, na rua, no pátio e no cemitério; achar a causa do contorno serrilhado |
+| 4 | Igreja-refúgio, estalagem, gente, sino, noite de portão fechado | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a cidade ainda não confia nele?
+
+### Salmoura, a do Sal
+[SALMOURA-LACUSTRE.md](SALMOURA-LACUSTRE.md) · `previas/salmoura/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Canais, palafitas, mercado, salinas, farol | **Espera Felipe:** planta e clima |
+| 2 | Canal do Sino: passarela, ponte, casa e barco | Em obra em `previas/salmoura/trecho/` |
+| 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Por fazer |
+| 4 | Interiores, maré, gente, noite de sino de névoa | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+Perguntas: farol baixo ou alto? Uma capela ou duas?
+
+### Hrafnvik, a dos Corvos
+[HRAFNVIK.md](HRAFNVIK.md) · `previas/hrafnvik/` · cidade nova, nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Cais em níveis, casas longas, igreja de madeira, estaleiro, a Boca | **Espera Felipe:** planta e lugar, entre três. A sessão recomenda o A, em (1640, −3100) |
+| 2 | Trecho do cais com colisão | Em obra em `previas/hrafnvik/trecho/` |
+| 3 | Terraços, mercado, cachoeira, sombra da montanha | Por fazer |
+| 4 | Casa do jarl, igreja, estaleiro, gente, noite de Boca fechada | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+Perguntas: como o barco chega a Salmoura, já que o lago não liga ao mar (arrastado sobre toras, ou por canal)? Entra uma rampa de carroça entre o primeiro e o segundo terraço? Faltam fotos de madeira alcatroada, telha gasta, turfa e rocha de fiorde.
+
+## 4. Som
+
+Documento: [MAPA-SONORO.md](MAPA-SONORO.md).
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Mapa por bioma, hora e cidade | **Espera Felipe** |
+| 2 | Travessia de prova: mata, planície, Aldermere, lago, Salmoura, em vídeo com áudio | Por fazer. Precisa do sim dele para baixar 14 gravações, cerca de 6 MB |
+| 3 | Assinatura de cada cidade, com distância e parede abafando | Por fazer |
+| 4 | Chuva por superfície, trovão com atraso, névoa abafando, a Boca de Hrafnvik | Por fazer |
+| 5 | Auditoria de ouvido: repetição, corte, clique, som sintético escondido | Por fazer |
+
+Separado disso: gerar as vozes a partir de `voz/falas.jsonl` (102 falas).
+
+## 5. Montanhas ([HORIZONTE.md](HORIZONTE.md))
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 e 2 | Auditoria; nomes e silhueta | Aprovadas |
+| 3 | Vale do Rio Frio | **Espera Felipe** (prévias 62 a 64). Falta o mirante na muralha norte |
+| 4 | Rocha com estrato | Por fazer |
+| 5 | Neve por sombra, vento e inclinação | Por fazer |
+| 6 | Vegetação por altura e água de degelo | Por fazer |
+| 7 | Luz, sombra de montanha e clima de pico | Por fazer |
+| 8 | Níveis de detalhe, auditoria e FPS | Por fazer |
+
+## 6. Águas ([AGUAS.md](AGUAS.md))
+
+A fase 1, auditoria, está feita. Por fazer: 2. superfície e física; 3. natação e mergulho animados; 4. fôlego sem número; 5. Lagoa da Revelação e o começo sem texto; 6. lago e Salmoura; 7. rio, corredeira, brejo e cachoeira; 8. mar, maré e tempestade; 9. som das águas; 10. auditoria e FPS.
+
+## 7. Céus ([CEUS.md](CEUS.md))
+
+As fases 1 (auditoria) e 3 (nuvem com corpo) estão no jogo, sem FPS medido. Por fazer: 2. ciclo do dia e luz; 4. chuva e trovão com som gravado; 5. noite estrelada; 6. constelações desenhadas (a regra e os nomes já existem); 7. céu estranho de pacto; 8. céu por bioma e cidade; 9. som do céu; 10. auditoria e FPS.
+
+## 8. Cor ([COR.md](COR.md))
+
+O diagnóstico está feito. **Espera Felipe** a bíblia de cor. Por fazer, fases 3 a 10: aplicar por bioma, hora e clima, e trocar as cores de raridade.
+
+## 9. Kit de arquitetura ([KIT-MODULAR.md](KIT-MODULAR.md))
+
+Feitas: 1. estudo, 5. rua e praça enlameadas, 8. interiores. Por fazer: 2. texturas em foto; 3. peças com encaixe e colisão; 4. casa pobre, média e rica; 7. as cidades; 9. auditoria. A 6, vila com o kit, disputa o lugar da Aldermere nova; a proposta é que a Aldermere a substitua.
+
+## 10. Modelagem ([POLIGONOS.md](POLIGONOS.md), [CATEDRAL-E-LOW-POLY.md](CATEDRAL-E-LOW-POLY.md))
+
+Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada, campos e natureza; masmorra, ruína e megálito; ogro e criaturas da névoa; auditoria antes e depois. A igreja de St. Cuthbert que está no jogo foi aprovada em todas as fases.
+
+## 11. Gente
+
+Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferramenta por ofício; rotina nas terras e cidades novas. Conferência de elenco ([CONFERENCIA-ELENCO-CIDADES.md](CONFERENCIA-ELENCO-CIDADES.md)): renomear 4 moradores, ajustar 5, criar Tibúrcio, Homem da Roda, Homem da Lenha e Capitão Heitor. Espera Felipe, porque muda falas.
+
+## 12. Roteiro, botânica e luta
+
+- Eventos e missões que estão em [ROTEIRO.md](ROTEIRO.md) e não no código: gelo, cesta, sobrevoos do dragão.
+- Botânica: fases 9 e 10, auditoria ([BOTANICA.md](BOTANICA.md)).
+- Jogar do começo ao fim: a luta, a abertura do afogamento e as missões não foram testadas inteiras depois da troca de nomes.
+
+## 13. Defeitos conhecidos
+
+- Chão preto ao chegar de viagem rápida em Ferrugal (item 10 de [CONTINUAR.md](CONTINUAR.md), com causa provável e conserto).
+- Nome de lugar por cima do anterior depois de duas viagens rápidas seguidas.
+- `icon.png` antigo dentro do app instalado.
+
+## 14. Desempenho, por último
+
+Meta: 30 FPS sustentados no MacBook Air M1. Nada da ilha, das nuvens ou das cidades novas foi medido com a máquina livre. Medir com uma cópia só do jogo, janela na frente e máquina fria; depois, sessão longa com ela quente.
