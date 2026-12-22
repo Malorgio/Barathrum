@@ -23,7 +23,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
-| Salmoura | 4, por dentro, maré, noite e som em prévia | Fase 5: auditoria |
+| Salmoura | 4, aprovada, em prévia | Fase 5: auditoria, pausada por Felipe em 22/12 |
 | Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
@@ -135,7 +135,7 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 | 2 | Canal do Sino: passarela, ponte, casa e barco | Feita em `previas/salmoura/trecho/` |
 | 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Feita em `previas/salmoura/cidade/` |
 | 4 | Interiores, maré, noite, névoa e som; gente fica para depois | Feita, aprovada em 22/12, em `previas/salmoura/cidade/`; faltam gravações de barco, remo, corda, guindaste e mercado |
-| 5 | Auditoria | Por fazer |
+| 5 | Auditoria | Pausada por Felipe em 22/12, antes de começar |
 
 Seguiu o recomendado, Felipe pode mudar: farol baixo, de sino, e duas capelas.
 

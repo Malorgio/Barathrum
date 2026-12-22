@@ -250,7 +250,7 @@ Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas 
 | 2 (feita) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
 | 3 (feita, em prévia) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
 | 4 (aprovada, em prévia) | Interiores, maré, noite e som do lugar | gente |
-| 5 | Auditoria de imagem e colisão | |
+| 5 (pausada antes de começar) | Auditoria de imagem e colisão | |
 
 Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A Salmoura do jogo só é trocada quando isso estiver pronto, para nenhuma missão ficar sem dono.
 
@@ -262,8 +262,11 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Para continuar em outra conta
 
-- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino; fase 3, cidade inteira em `previas/salmoura/cidade/`, com vistas e testes; fase 4, interiores, maré, noite e som, na mesma pasta. Branch `salmoura/canal-do-sino`.
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino; fase 3, cidade inteira em `previas/salmoura/cidade/`, com vistas e testes; fase 4, interiores, maré, noite e som, na mesma pasta, aprovada em 22/12. Branch `salmoura/canal-do-sino`.
 - **Seguiu o recomendado, Felipe pode mudar:** farol baixo, de sino; duas capelas.
+- **Parou aqui:** Felipe pausou a fase 5 em 22/12, antes de qualquer foto, teste ou correção. Só retomar quando ele mandar.
+- **Ao retomar a fase 5:** primeiro, uma ferramenta que compare o que está desenhado com a colisão e aponte parede invisível, objeto que se atravessa e pé flutuando; depois, fotos rua por rua; corrigir, repetir os testes e mostrar.
+- **Espera o sim dele:** baixar gravações CC0 de barco rangendo, remo, corda, guindaste e vozes de mercado. Antes, dizer arquivo, fonte, licença e tamanho.
 - **Falta:** fase 5; sobrado e moradores das casas novas; gravações de som que não temos; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.

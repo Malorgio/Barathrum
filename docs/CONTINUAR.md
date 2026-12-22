@@ -37,7 +37,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ferrugal | o trecho da fase 2; sem anões (decidido em 22/12, ver `RECRIACAO.md`); galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
 | Derradeira | começar a fase 3 (a fase 2, poço e estalagem, está em prévia); portão com postigo destrancado; padre que chegou depois | `DERRADEIRA-FORTIFICADA.md` (seção "Estado para continuar"), `DERRADEIRA-FASE2.md`, `previas/derradeira/` |
-| Salmoura | fases 2, 3 e 4 em prévia; segue com farol baixo e duas capelas, se ele não mudar | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
+| Salmoura | fase 4 aprovada em 22/12; fase 5 pausada por Felipe antes de começar; baixar cinco sons depende do sim dele; segue com farol baixo e duas capelas, se ele não mudar | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
 | Hrafnvik | planta; o lugar, entre três; como o barco chega a Salmoura; rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik/` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
