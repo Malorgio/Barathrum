@@ -1,6 +1,6 @@
 # Sete Selos em Roma
 
-**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 refeita a pedido dele (materiais e arquitetura), aguardando aprovação. Nada disto entrou no jogo.**
+**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 pronta, aguardando aprovação. Nada disto entrou no jogo.**
 O código de estúdio está em `previas/sete-selos-roma/concept/` e o trecho jogável em `previas/sete-selos-roma/trecho/`.
 
 A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do
@@ -61,7 +61,7 @@ A E2 não fica em frente à E1: o eixo desloca 13 m para a esquerda. A basílica
 - O terreno foi medido no jogo. No eixo da cidade ele é plano até uns 185 m além do portão e só depois sobe; por isso a cidade cresce para o fundo sem cortar morro.
 - O portão não sai do lugar, então a estrada não precisa mudar.
 - Precisa mudar o platô da própria cidade em `16e-selos.js`, que hoje tem uma altura só, e os raios presos ao tamanho antigo (`emSelos`, `selosLivre`, `selosVis`, `selosBate`, `cidadeNE`).
-- **Terreno compartilhado:** o platô encosta no vale que a sessão da ilha também usa. A fase 2 não toca nele; a fase 3 precisa combinar a ordem.
+- **Terreno compartilhado:** o platô encosta no vale que a sessão da ilha também usa. As fases 2 e 3 não tocam nele; levar a cidade para o jogo exige combinar a ordem.
 
 ## Limite do motor que a planta respeita
 
@@ -167,6 +167,26 @@ A conta de cima inclui gente e morro, que a estimativa deixava de fora. Medido, 
 - Capitéis e estátuas têm versões menores; a telha solta fica só nas duas fiadas do beiral.
 - Os pisos têm no máximo 9 milhões de pontos por imagem.
 
+## Fase 3: o fórum completo
+
+Mesma página da fase 2, `previas/sete-selos-roma/trecho/index.html`, agora até o fundo da basílica (`?trecho` volta ao recorte antigo).
+Fotos em `previas/sete-selos-roma/forum/`. As peças novas estão em `concept/escribas.js`.
+
+- **Primeiro terraço, mercado:** o da fase 2, inteiro.
+- **Segundo terraço, escribas:** dez bancas com toldo encostadas no arrimo, armários de rolos nos dois pórticos, a balança pública com um prato
+  mais baixo que o outro e quatro tábuas de pedra com os devedores. A última não tem nomes.
+- **Terceiro terraço, selos:** seis matrizes de bronze em pedestais de pórfiro ao redor dos sete discos do chão. A sétima é de mármore liso,
+  fica afastada das outras e tem um pano cinza por cima.
+- **Sombra desenhada:** um obelisco serve de ponteiro de relógio de sol, com as horas em bronze no chão. As linhas são desenho; não foram calculadas para o sol do jogo.
+- **Frente da basílica:** pórtico, portas de bronze fechadas, torre do Sino, torre do Cofre, cúpula e muro do claustro.
+- **Níveis de detalhe:** peça miúda some a uns 50 m, pequena a uns 95 m; capitéis e estátuas trocam por versão simples a 42 m (`trecho/dados/longe.bin`).
+- **Colisão:** tirada da própria geometria, em células de 20 cm. Uma varredura a partir da via chegou aos 24 pontos previstos e a nenhum dos 8 que
+  devem ficar fechados (nave, claustro, torres, tanque, pedestais). Oito caminhadas automáticas passaram.
+- **Peso:** 368 MB de texturas e 143 MB de malha. No chão, até 926 mil triângulos e 501 desenhos por vista, no mercado olhando o fórum inteiro; do alto passa de
+  1 milhão. **FPS não medido.** É mais pesado que a fase 2 e precisa cair antes de entrar no jogo.
+
+Fica para a fase 4: o interior da basílica e do claustro, o chão entre as casas, vegetação, morros e as ruas de trás.
+
 ### O que falta para o jogo
 
 - Ligar a luz por vértice ao sol, ao clima e à noite do jogo; aqui a hora é fixa.
@@ -185,8 +205,8 @@ Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFER
 ## Fases
 
 1. Concept e planta: **aprovada em 22/12/2026**.
-2. Um trecho da via triunfal em teste separado, com FPS medido: **segunda versão pronta, aguardando aprovação**.
-3. Fórum e escadarias.
+2. Um trecho da via triunfal em teste separado, com FPS medido: **segunda versão aprovada em 22/12/2026**.
+3. Fórum e escadarias: **pronta na prévia, aguardando aprovação**.
 4. Cidade: arquitetura, vegetação, água e luz do lugar.
 5. Depois do mundo modelado: gente, rotinas, medição de FPS e auditoria.
 
