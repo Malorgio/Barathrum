@@ -1,0 +1,132 @@
+# Ferrugal dos Montes Metalíferos: proposta da fase 1
+
+Prévia fora do jogo, em `previas/ferrugal/`. Nada disto está na cidade. `relevo.js` guarda todas as medidas; `planta.html` desenha planta e cortes a partir dele, e `index.html` monta a cena. Para abrir: `python3 previas/ferrugal/servidor.py . 8861` e `http://127.0.0.1:8861/previas/ferrugal/`.
+
+Medidas em metros. `u` sobe a encosta, `v` vai para a direita de quem sobe. Altura 0 é a praça de hoje (52 m no mundo).
+
+## O que existe hoje e o que acontece com cada coisa
+
+| Hoje, medido no código | Na proposta |
+|---|---|
+| Praça e cinco terraços iguais de 7 m, um eixo reto | Sai. Entram três terraços desiguais: 0, +13 e +28 |
+| Escada central, 28 degraus por lance, 58% | Sai. Entra a Rua dos Ferreiros, com curva, a 26% |
+| 21 casas (`CIDADES.md` diz 25), de 6,5 a 8 × 6,5 m nas moradas | Saem os modelos. Entram 16 casas de 7,4 a 14 m de fachada e 4 obras grandes |
+| Forja, 13 × 10 | Vira a fundição, 25 × 16, com três chaminés |
+| Casa do Turno, com sino e quadro | Muda para o mercado, junto da escada da mina. O quadro vai junto; o sino do turno passa para a torre e há outro na boca da mina |
+| Cantina, armazém e guincho | Ficam na função, mudam de lugar |
+| Seis moradas abertas e dez moradores | Todos têm endereço novo na planta; as rotinas precisam de novos pontos |
+| Trilho reto na encosta | Sai. O novo vai da mina ao pátio, com ramal para a fundição |
+| Elevador de 16 m até a laje (+51) | Sai. O guincho passa a servir a carga entre mercado e guilda |
+| Galeria velha e câmara do Turno Perdido (+51) | Descem para dentro da mina, como ramal trancado. Mesmas medidas, chefe, grade e dados salvos |
+| 7 interações, 6 portas, 51 obstáculos, 10 trechos de muro | Refeitos nos lugares novos. As falas que citam a laje (`88h`, linhas 22 e 25) mudam |
+| Estrada, chega em u ≈ 0, v ≈ 0 | Fica. Só o fim muda, ver abaixo |
+
+## Alturas e subidas
+
+| Nível | Altura |
+|---|---|
+| Pátio de minério | 0 |
+| Fundição / oficinas da rua / casa do martelo | +0,9 / +2,4 e +6,6 / +3 |
+| Plataforma da mina | +4,5 |
+| Mercado / mercado alto | +13 / +14,2 |
+| Guilda / soleira do portal / adro | +28 / +29,6 / +30,4 |
+
+| Subida | De → até | Comprimento | Degraus | Inclinação |
+|---|---|---|---|---|
+| Rua dos Ferreiros | 0 → 13 | 49,8 | 81 de 16 cm | 26% |
+| Escada da Levada | 0 → 13 | 27,0 | 72 de 18 cm | 48% |
+| Rampa do trilho | 0 → 4,5 | 41,7 | liso | 11% |
+| Escada do Turno | 4,5 → 13 | 17,0 | 48 de 18 cm | 50% |
+| Escadaria da Muralha | 14,2 → 28 | 37,5 | 81 de 17 cm | 37% |
+| Escada do Adro | 13 → 28 | 30,0 | 83 de 18 cm | 50% |
+
+A pior subida é mais suave que a de hoje (58%). O jogo não limita a altura do degrau: ele reduz o passo na ladeira. O teste usou regra mais dura que a dos moradores: células de 0,4 m, desnível máximo de 0,3 m. Os 14 pontos testados foram alcançados a pé a partir da estrada, incluindo mina, portal, adro e salão. São cerca de 11.700 m² andáveis. Nenhum prédio encosta em outro, em escada ou no canal (`conflitos()` devolve lista vazia).
+
+## Água
+
+A água nasce na rocha atrás da igreja e desce 35 m em cerca de 205 m de percurso. Vazão adotada: 0,22 m³/s. A potência é calculada, não simulada.
+
+| Roda | Diâmetro | Queda | Potência | Move |
+|---|---|---|---|---|
+| Fole, no mercado | 9,0 | 10,0 | 14,0 kW | dois foles, por hastes de madeira de cerca de 83 m sobre o muro |
+| Martelo, na rua | 7,6 | 8,5 | 11,9 kW | martelo de forja |
+| Pilão, no pátio | 5,0 | 3,1 | 3,3 kW | pilão de minério |
+
+As hastes existiram de verdade nas minas do Harz e dos Montes Metalíferos. A cidade fica no ponto mais baixo do vale, então a água não tem para onde correr: ela sai por uma galeria de esgotamento em (−33, 48), a −3,8 m.
+
+## Tamanhos e vistas
+
+| Peça | Medida | Contra uma casa (cerca de 12 m até a cumeeira) |
+|---|---|---|
+| Porta de casa / térreo | 1,4 × 2,6 / pé-direito 3,9 | morador de hoje mede até 2,13 m, com chapéu |
+| Boca da mina | vão 5,4 × 6,2, frente de 15,5 | 1,3 vez |
+| Chaminés | topo entre +30 e +34 | cerca de 2,7 vezes |
+| Portal dos anões | vão 6,8 × 10,5, frente de 27 | 2,2 vezes |
+| Igreja / torre | cumeeira a 19 / ponta a 45 acima do adro | 1,6 / 3,7 vezes |
+
+- **Do pátio:** fundição e chaminés na frente, a rua subindo, a torre como ponto mais alto. A mina fica à esquerda, na plataforma. O portal não aparece inteiro; é a surpresa do alto.
+- **Do mercado:** oficinas de um lado, muralha de 14 m do outro. A torre some atrás do muro perto dele.
+- **Da guilda:** portal e igreja de um lado; do outro, telhados, chaminés e o vale.
+
+## Mina e salão
+
+O piso do jogo guarda uma altura por ponto. Por isso só a boca fica no mapa: 12 m de túnel na mina (piso +4,5) e 14 m no portal (piso +29,6). O fundo vira zona própria, como o porão dos selos e a cripta. O salão tem reserva de 48 × 36 × 17 m. Sua planta passa por baixo da galeria atual. A rocha acima das duas bocas precisa ficar bloqueada ao passo. As pontes cobrem só o canal; ninguém passa por baixo.
+
+## O que o relevo exige de fora
+
+- **Terreno:** dois esporões de rocha, em v ≈ ±60 a ±150, e afloramentos na encosta. Hoje a rampa é lisa demais para fechar uma cidade de montanha.
+- **Escavação:** cerca de 176 mil m³ de corte, contra 89 mil hoje. É conta de volume, não de custo no jogo.
+- **Estrada:** os últimos 35 m, de u = −34 a 0, passam a ser o pátio. A estrada termina em u ≈ −34, na altura 0; hoje ela chega ali a cerca de 0,9 m, então precisa de rebaixo suave.
+- **Colisão:** a exceção `V8.ferrugalPlano` (`16b`) tem de cobrir a planta nova. Esse arquivo está em edição em outra sessão.
+
+## Custo da prévia, medido
+
+Cena sozinha, 1600 × 900, Apple M1, mediana de 9 quadros, contexto íntegro. A máquina estava muito carregada (carga entre 22 e 32), então os tempos variaram e servem só de ordem de grandeza. **Não é o FPS do jogo.**
+
+| Vista | Triângulos sem / com sombra | Desenhos sem / com sombra | Tempo com sombra |
+|---|---|---|---|
+| Chegada | 2,88 / 5,45 mi | 631 / 1082 | 171 ms |
+| Pátio | 2,77 / 5,23 mi | 537 / 952 | 136 ms |
+| Boca da mina | 2,03 / 4,06 mi | 296 / 544 | 53 ms |
+| Mercado | 2,12 / 4,64 mi | 378 / 778 | 66 ms |
+| Guilda | 1,51 / 3,82 mi | 214 / 515 | 56 ms |
+| Portal | 1,44 / 3,36 mi | 187 / 396 | 47 ms |
+
+É pesada demais para o jogo: cada bloco de pedra é uma peça solta. A malha da cidade de hoje tem cerca de 129 mil triângulos no total.
+
+**Tetos propostos, sem a sombra, a confirmar no M1 quando o Felipe liberar a medição de FPS:**
+
+| Vista | Triângulos | Desenhos |
+|---|---|---|
+| Pátio de minério | 600 mil | 150 |
+| Mercado | 450 mil | 120 |
+| Terraço da guilda | 450 mil | 110 |
+| Boca da mina | 300 mil | 90 |
+| Salão dos anões | 400 mil | 100 |
+
+## Modelos e texturas
+
+**Servem do jogo:** os moradores, `cobblestone_floor_04` e `rock_wall_08` (Poly Haven, CC0), `madeira_diff` e `megalito_diff` (origem em `CREDITOS.md`). Da prévia de Ukhumar vieram `pedra-c` e `basalto-c`, feitas de fotos CC0 do [ambientCG](https://ambientcg.com). Nada foi baixado nesta fase.
+
+**Faltam:** ardósia, reboco com fuligem, ferro e bronze em foto; anões de verdade para os guardas do portal; roda, vagonete, foles, martelo e pilão com acabamento; sino; ferramentas de ofício; sons gravados de roda, martelo, fole e sino.
+
+## Ainda provisório
+
+- As pessoas são moradores atuais em pose fixa, só para escala. Alguns aparecem com espada na mão.
+- As estátuas e o relevo do portal são esboço de volume. O rosto precisa de escultura melhor.
+- Os paredões perto da mina estão escuros e com textura esticada em alguns pontos.
+- Interiores, colisão, som, rotina e animação não existem na prévia. A névoa e a fumaça são simples.
+
+## Ordem das próximas fases
+
+Pedido do Felipe em 22/12/2026: primeiro modelagem, texturas e ambiente; depois FPS, pessoas e rotinas.
+
+- **Fase 2, depois de aprovada:** arquitetura, materiais em foto (ardósia, reboco com fuligem, ferro, bronze, pedra) e ambiente (rocha, neve, água, fumaça, luz), ainda em prévia. Entram também as estátuas do portal e os paredões da mina.
+- **Continuam valendo:** níveis de detalhe e teste de colisão.
+- **Ficam para depois:** medição de FPS, moradores, anões e rotinas. Até lá, nenhum desempenho é declarado.
+
+## Decisões do Felipe
+
+1. **Aprovar a planta e os volumes** para a fase 2.
+2. **Borin, Dwalin e Thrain** vivem hoje na Vila da Neblina, com loja e missões. Ferrugal não tem nenhum anão no código. Proposta: eles ficam na vila e Ferrugal recebe anões próprios (Gorm, Hilda Escora e Mestre Gundar já estão no roteiro). A "Ferraria da rua" fica reservada.
+3. **Galeria do Turno Perdido** desce da laje para dentro da mina.
