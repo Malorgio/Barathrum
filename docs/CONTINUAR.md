@@ -45,7 +45,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 ## Arredores das cidades (branch `arredores/mapa`, fora da `main`)
 
 - **Fase 1, pronta e esperando a aprovação de Felipe:** mapa dos arredores das sete cidades em `previas/arredores-mapa/` e fichas em [ARREDORES.md](ARREDORES.md).
-- **Fase 2, começada e ainda sem imagem:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`. Terreno e plantas escritos, não testados. O que falta está no `LEIA.md` de lá.
+- **Fase 2, primeira prova pronta e esperando a aprovação de Felipe:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`, com fotos, medidas e defeitos conhecidos no `LEIA.md` de lá. Nada foi para o jogo.
 - **A decidir:** a «maré do lago» de Salmoura e o desvio do aqueduto de Aurelia para cima da Vinha de Baixo.
 
 ## TODO, na ordem
