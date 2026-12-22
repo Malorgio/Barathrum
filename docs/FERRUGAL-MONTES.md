@@ -94,7 +94,7 @@ Cena sozinha, 1600 × 900, Apple M1, mediana de 9 quadros, contexto íntegro. A 
 
 É pesada demais para o jogo: cada bloco de pedra é uma peça solta. A malha da cidade de hoje tem cerca de 129 mil triângulos no total.
 
-**Tetos propostos, sem a sombra, a confirmar no M1 na fase 2:**
+**Tetos propostos, sem a sombra, a confirmar no M1 quando o Felipe liberar a medição de FPS:**
 
 | Vista | Triângulos | Desenhos |
 |---|---|---|
@@ -116,6 +116,14 @@ Cena sozinha, 1600 × 900, Apple M1, mediana de 9 quadros, contexto íntegro. A 
 - As estátuas e o relevo do portal são esboço de volume. O rosto precisa de escultura melhor.
 - Os paredões perto da mina estão escuros e com textura esticada em alguns pontos.
 - Interiores, colisão, som, rotina e animação não existem na prévia. A névoa e a fumaça são simples.
+
+## Ordem das próximas fases
+
+Pedido do Felipe em 22/12/2026: primeiro modelagem, texturas e ambiente; depois FPS, pessoas e rotinas.
+
+- **Fase 2, depois de aprovada:** arquitetura, materiais em foto (ardósia, reboco com fuligem, ferro, bronze, pedra) e ambiente (rocha, neve, água, fumaça, luz), ainda em prévia. Entram também as estátuas do portal e os paredões da mina.
+- **Continuam valendo:** níveis de detalhe e teste de colisão.
+- **Ficam para depois:** medição de FPS, moradores, anões e rotinas. Até lá, nenhum desempenho é declarado.
 
 ## Decisões do Felipe
 
