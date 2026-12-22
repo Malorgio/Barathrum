@@ -49,6 +49,8 @@ Felipe aprovou a costa e o relevo em 22/12/2026. Entraram na prévia, ainda sem 
 - Rio do Maciço: 1,1 km. Cruza a estrada de Ukhumar num vau e some numa gruta. **Difere do mapa:** até o lago de Salmoura seria preciso cortar 160 m de serra aprovada. Falta o OK de Felipe.
 - Cor de cinza, brejo, areia e gelo no chão (`89x`), e um acerto para a borda reta entre perto e longe.
 
+**Fotos de 22/12:** garganta e ponte natural boas (`r-garganta.jpg`). Na gruta (`r-gruta.jpg`) o relevo grosso de longe atravessa o leito: consertar. No vau de Ukhumar a água não aparece na foto. Biomas ainda não vistos.
+
 ## Ainda não conferido
 
 - Cidades por dentro e gente nas ruas, no lugar novo.
