@@ -76444,6 +76444,7 @@ sistemas:{
     if(Array.isArray(fk)){const q=box.querySelector('[data-cr="'+fk[0]+'"][data-val="'+fk[1]+'"]');if(q)q.focus({preventScroll:true});}else if(fk==='crName'&&n)n.focus();};
   const _oc=openCreator;openCreator=function(f){_oc(f);document.body.classList.add('v8cria');liga(cv);setTimeout(()=>{const n=$('crName');if(n)n.focus();},60);};
   const _cc=closeCreator;closeCreator=function(){_cc();desliga();if(!$('classPanel').classList.contains('open'))document.body.classList.remove('v8cria');};
+  $('crBack').onclick=()=>closeCreator();/* o botão guardava a função de antes: voltava sem devolver o menu */
 
   /* ---- "Quem o vale devolveu?" ---- */
   const LEVA={guerreiro:['Gibão de couro, vestido','Dois curativos a mais'],ladrao:['Adaga na mão','Trinta cobres a mais'],bardo:['Sessenta cobres a mais','Dois pães a mais'],
