@@ -45,8 +45,10 @@ class V8Geo{
   const SN=1024,sc=document.createElement('canvas');sc.width=sc.height=SN;
   const ctx=sc.getContext('2d',{willReadFrequently:true});
   const X=x=>(x+HALF)/WORLD*SN,K=SN/WORLD;
-  const layer=draw=>{const c=document.createElement('canvas');c.width=c.height=SN;const g=c.getContext('2d');
-    g.fillStyle='#000';g.fillRect(0,0,SN,SN);g.strokeStyle=g.fillStyle='#fff';g.lineCap=g.lineJoin='round';draw(g);
+  /* pinta tudo e desfoca uma vez só: desfocar pincelada por pincelada custava de 3 a 16 s na abertura */
+  const layer=(px,draw,depois)=>{const novo=()=>{const c=document.createElement('canvas');c.width=c.height=SN;return c.getContext('2d');};
+    const a=novo();a.fillStyle='#000';a.fillRect(0,0,SN,SN);a.strokeStyle=a.fillStyle='#fff';a.lineCap=a.lineJoin='round';draw(a);
+    const g=novo();g.fillStyle='#000';g.fillRect(0,0,SN,SN);g.filter='blur('+px+'px)';g.drawImage(a.canvas,0,0);g.filter='none';if(depois)depois(g);
     return g.getImageData(0,0,SN,SN).data;};
   const RU=RUAS.map(r=>[...r.pts.filter((p,i)=>i%6===0||i===r.pts.length-1),r.w]);
   const ROADS=[...RU,[[50,62],[36,67],[18,69],[3,68],1.8],[[54,21],[59,8],[66,-6],[80,6],[92,30],2.0],[[67,-68],[92,-82],[118,-94],[135,-100],2.6],
@@ -60,23 +62,23 @@ class V8Geo{
   const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&!(V8.noroeste&&V8.noroeste.noNO(x,z)&&Math.hypot(x,z)>70&&V8.noroeste.d(x,z)<m+1.4)&&!(V8.nordeste&&V8.nordeste.noNE(x,z)&&Math.hypot(x,z)>70&&V8.nordeste.d(x,z)<m+1.4)&&!(V8.oeste&&V8.oeste.noW(x,z)&&Math.hypot(x,z)>70&&V8.oeste.d(x,z)<m+1.4)&&!(V8.sudeste&&V8.sudeste.noU(x,z)&&Math.hypot(x,z)>70&&V8.sudeste.d(x,z)<m+1.4)&&(!(x>-112&&x<8&&z>44&&z<190)||(lagoaRaio(x,z)>LAGOA.r+2.5&&V8.estrada.em(x,z)[0]>m));
   const stroke=(g,r,mul,al)=>{const {w,pts}=curve(r);g.globalAlpha=al;
     for(let i=1;i<pts.length;i++){const wob=0.72+V8.fbm(pts[i].x*0.21,pts[i].z*0.21,3)*0.62;
-      g.lineWidth=w*mul*wob*K;g.beginPath();g.moveTo(X(pts[i-1].x),X(pts[i-1].z));g.lineTo(X(pts[i].x),X(pts[i].z));g.stroke();}
+      g.lineWidth=w*mul*wob*K+1.3;g.beginPath();g.moveTo(X(pts[i-1].x),X(pts[i-1].z));g.lineTo(X(pts[i].x),X(pts[i].z));g.stroke();}
     g.globalAlpha=1;};
   const blob=(g,x,z,r,al=1)=>{const gr=g.createRadialGradient(X(x),X(z),r*K*0.35,X(x),X(z),r*K);
     gr.addColorStop(0,`rgba(255,255,255,${al})`);gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;
     g.beginPath();g.arc(X(x),X(z),r*K,0,7);g.fill();};
   const homes=[[-15,-13],[15,-15],[-21,3],[21,4],[-13,17],[14,18],[-27,-22],[28,-26],[0,30],[-25,20],[25,-6],[-34,70],[52,66],[-62,-18],[31,24],...CASAS_NOVAS.map(c=>[c[1],c[2]])];
-  const trail=layer(g=>{g.filter='blur(2.2px)';for(const r of ROADS){stroke(g,r,1.7,0.35);stroke(g,r,1.0,0.95);}
+  const trail=layer(2.2,g=>{for(const r of ROADS){stroke(g,r,1.7,0.35);stroke(g,r,1.0,0.95);}
     for(const [x,z] of homes)blob(g,x,z,6.4,0.8);
     blob(g,0,0,10,1);blob(g,3,4,18,1);blob(g,9.5,8,5,1);blob(g,25,-7,8,0.9);blob(g,0,-34,9,0.8);blob(g,135,-100,26,0.8);blob(g,92,30,13,0.6);
     blob(g,-104,-82,8,0.7);blob(g,16,140,7,0.8);blob(g,-96,78,7,0.8);});
   /* a pedra nasce cheia na praça e vai rareando até o portão: só as três ruas largas chegam lá */
-  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|aurelia/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
+  const cob=layer(1.4,g=>{for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|aurelia/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
      for(let i=1;i<L.length;i++){d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);if(!noAnel(L[i][0],L[i][1]))break;const a=.95*V8.ss(lim,lim*.55,d);if(a<.04)break;
        g.globalAlpha=a;g.lineWidth=r.w*(.80+V8.fbm(L[i][0]*.23,L[i][1]*.23,3)*.40)*K;g.beginPath();g.moveTo(X(L[i-1][0]),X(L[i-1][1]));g.lineTo(X(L[i][0]),X(L[i][1]));g.stroke();}}
     g.globalAlpha=.96;g.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.28318,q=.93+V8.fbm(Math.cos(a)*2+5,Math.sin(a)*2+5,3)*.16;g.lineTo(X(PRACA.x+Math.cos(a)*PRACA.rx*q),X(PRACA.z+Math.sin(a)*PRACA.rz*q));}g.fill();g.globalAlpha=1;
     for(const [x,z,r] of [[0,-34,7],[0,-52,16],[135,-100,17]])blob(g,x,z,r,0.95);
-    g.filter='none';g.globalCompositeOperation='multiply'; // faltas e remendos: calçamento velho
+    },g=>{g.globalCompositeOperation='multiply'; // faltas e remendos: calçamento velho
     for(let i=0;i<900;i++){const a=R1()*6.28,d=Math.sqrt(R1())*70;g.globalAlpha=0.5*R1();g.fillStyle='#000';
       g.beginPath();g.ellipse(X(Math.cos(a)*d),X(Math.sin(a)*d),R1()*3.4,R1()*2.2,R1()*3,0,7);g.fill();}});
   const img=ctx.createImageData(SN,SN),D=img.data;
@@ -110,14 +112,15 @@ class V8Geo{
      Desenhado uma vez, repete sem emenda; as pedras soltas de verdade vêm por cima, em 84f */
   {const S=512,cv=document.createElement('canvas');cv.width=cv.height=S;const t=V8.seixoT=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;
    const g=cv.getContext('2d');g.fillStyle='#6b6963';g.fillRect(0,0,S,S);
-   const im=new Image();im.onload=()=>{const a=document.createElement('canvas');a.width=a.height=S;const q=a.getContext('2d');q.drawImage(im,0,0,S,S);const F=q.getImageData(0,0,S,S).data,O=g.createImageData(S,S),D=O.data,r=V8.rnd(808);
+   const im=new Image();im.onload=()=>{/* em fatias de 8 ms: levava 3,4 s de uma vez e segurava a abertura */const obra=(function*(){const a=document.createElement('canvas');a.width=a.height=S;const q=a.getContext('2d',{willReadFrequently:true});q.drawImage(im,0,0,S,S);const F=q.getImageData(0,0,S,S).data,O=g.createImageData(S,S),D=O.data,r=V8.rnd(808);
      for(let i=0;i<S*S;i++){const li=(F[i*4]+F[i*4+1]+F[i*4+2])/3*.36+14;D[i*4]=li*1.02;D[i*4+1]=li;D[i*4+2]=li*.95;D[i*4+3]=255;}
      /* da miúda para a graúda, uma pousada na outra, com a sombra do contato embaixo */
-     const LV=[[2600,3.5,6],[900,6,10.5],[230,10,17],[34,17,27]];for(const[n,r0,r1]of LV)for(let z=0;z<n;z++){const R=r0+(r1-r0)*r()*r(),e=.62+r()*.33,an=r()*3.14,co=Math.cos(an),si=Math.sin(an),cx=r()*S,cy=r()*S,ex=2+r()*.7,ox=r()*S|0,oy=r()*S|0,tn=r(),v=.70+r()*.44,w1=r()*6.28,w2=r()*6.28,T=tn>.965?[1.5,1.47,1.40]:tn>.84?[1.10,.99,.88]:tn>.5?[.93,.98,1.03]:[1,.99,.96],B=Math.ceil(R*1.32);
-       for(let y=-B;y<=B;y++)for(let x=-B;x<=B;x++){const A=Math.abs(x*co+y*si)/R,C=Math.abs(y*co-x*si)/(R*e),th=Math.atan2(y,x),d=Math.pow(Math.pow(A,ex)+Math.pow(C,ex),1/ex)*(1+.045*Math.sin(th*2+w1)+.03*Math.sin(th*3+w2));if(d>1.24)continue;
+     const LV=[[2600,3.5,6],[900,6,10.5],[230,10,17],[34,17,27]];for(const[n,r0,r1]of LV)for(let z=0;z<n;z++){if(!(z&3))yield;const R=r0+(r1-r0)*r()*r(),e=.62+r()*.33,an=r()*3.14,co=Math.cos(an),si=Math.sin(an),cx=r()*S,cy=r()*S,ex=2+r()*.7,ox=r()*S|0,oy=r()*S|0,tn=r(),v=.70+r()*.44,w1=r()*6.28,w2=r()*6.28,T=tn>.965?[1.5,1.47,1.40]:tn>.84?[1.10,.99,.88]:tn>.5?[.93,.98,1.03]:[1,.99,.96],B=Math.ceil(R*1.32);
+       for(let y=-B;y<=B;y++)for(let x=-B;x<=B;x++){const A=Math.abs(x*co+y*si)/R,C=Math.abs(y*co-x*si)/(R*e);if(A>1.35||C>1.35)continue;const th=Math.atan2(y,x),d=Math.pow(Math.pow(A,ex)+Math.pow(C,ex),1/ex)*(1+.045*Math.sin(th*2+w1)+.03*Math.sin(th*3+w2));if(d>1.24)continue;
          const X=((cx+x|0)+S)%S,Y=((cy+y|0)+S)%S,i=(Y*S+X)*4;if(d>1){const k=.52+.48*(d-1)/.24;D[i]*=k;D[i+1]*=k;D[i+2]*=k;continue;}
          const n4=(((Y+oy)%S)*S+(X+ox)%S)*4,li=(F[n4]+F[n4+1]+F[n4+2])/3,K=v*(.60+.50*Math.sqrt(1-d*d*.92)-(x*.7+y)/R*.10);for(let c=0;c<3;c++)D[i+c]=Math.min(255,(li*.62+52)*T[c]*K);}}
-     g.putImageData(O,0,0);t.needsUpdate=true;};im.src=V8_TEX.rock_wall_08_diff;}
+     g.putImageData(O,0,0);t.needsUpdate=true;})();
+     const anda=()=>{const t0=performance.now();while(performance.now()-t0<8)if(obra.next().done)return;setTimeout(anda,8);};setTimeout(anda,0);};im.src=V8_TEX.rock_wall_08_diff;}
   const tMat=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});
   const tU={sp:{value:splat},mD:{value:TX.mudD},mN:{value:TX.mudN},gD:{value:TX.gD},cD:{value:TX.cobD},cN:{value:TX.cobN},
     rD:{value:TX.rockD},rN:{value:TX.rockN},nz:{value:V8.noiseTex},uWet:{value:0}};

@@ -33,7 +33,10 @@
   /* ================= MAPA DE PASSAGEM ================= */
   const S=.8,X0=-84,Z0=-72,NX=210,NZ=200,N=NX*NZ,livre=new Uint8Array(N),peso=new Float32Array(N);
   const id=(x,z)=>{const a=Math.round((x-X0)/S),b=Math.round((z-Z0)/S);return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a;},cx=i=>X0+(i%NX)*S,cz=i=>Z0+(i/NX|0)*S;
-  let pronto=false;function mapeia(){const p=new THREE.Vector3(),t0=performance.now();folga=.13;const pa=portao.aberto;portao.aberto=true;/* o mapa conta o portão como passagem: quem anda abre */for(let i=0;i<N;i++){const x=cx(i),z=cz(i);p.set(x,0,z);collide(p,.49,'vila');livre[i]=hyp(p.x-x,p.z-z)<.02?1:0;}folga=0;portao.aberto=pa;
+  let pronto=false,feito=0;
+  /* o título adianta o mapa em fatias (mapeiaUm); se o jogo precisar antes, mapeia() faz só o que falta */
+  const mapeiaUm=ms=>{if(!pronto)mapeia(performance.now()+ms);return pronto;};
+  function mapeia(ate=Infinity){if(ate===Infinity&&pronto)feito=0;const p=new THREE.Vector3(),t0=performance.now();folga=.13;const pa=portao.aberto;portao.aberto=true;/* o mapa conta o portão como passagem: quem anda abre */for(;feito<N;feito++){if(!(feito&127)&&performance.now()>ate)break;const i=feito,x=cx(i),z=cz(i);p.set(x,0,z);collide(p,.49,'vila');livre[i]=hyp(p.x-x,p.z-z)<.02?1:0;}folga=0;portao.aberto=pa;if(feito<N)return;
     for(let i=0;i<N;i++){if(!livre[i])continue;let n=0;for(const d of[1,-1,NX,-NX,NX+1,NX-1,-NX+1,-NX-1])if(!livre[i+d])n++;const x=cx(i),z=cz(i);peso[i]=1+n*.16+(hyp(x-POND.x,z-POND.z)<POND.r-1?7:0)+(hyp(x,z)<2.2?9:0);}
     pronto=true;V8.mapaMs=performance.now()-t0;}
   const solta=i=>{if(i>=0&&livre[i])return i;if(i<0)return-1;for(let r=1;r<9;r++){let b=-1,bd=1e9;for(let a=-r;a<=r;a++)for(let c=-r;c<=r;c++){if(Math.max(Math.abs(a),Math.abs(c))!==r)continue;const j=i+a+c*NX;if(j>=0&&j<N&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;b=j;}}if(b>=0)return b;}return-1;};
@@ -140,5 +143,5 @@
     if(it){const f=it.fn,l=it.label,vazia=/Vazia/i.test(l);it.fn=()=>{if(trancada()&&(!vazia||moradores(c).length))bate(c,c.px,c.pz,f);else f();};Object.defineProperty(it,'label',{get:()=>trancada()&&(!vazia||c.gente.length)?'Bater na porta':l,configurable:true});
       const ar=interactables.find(i=>/^Arrombar/.test(i.label)&&hyp(i.x-it.x,i.z-it.z)<.5);if(ar){const k=ar.cond;ar.cond=()=>k()&&!!V8.agachado;const k2=it.cond;it.cond=()=>(!k2||k2())&&!(V8.agachado&&dayCycle.isNight);}}
     else addInteract('vila',c.px,c.pz,1.7,'Bater na porta',()=>bate(c,c.px,c.pz,null),{cond:()=>trancada()||c.gente.length>0});}
-  V8.rotina={portas:PORTAS,mapeia,livre:()=>livre,sai,entra,rota,id};
+  V8.rotina={portas:PORTAS,mapeia,mapeiaUm,livre:()=>livre,sai,entra,rota,id};
 }

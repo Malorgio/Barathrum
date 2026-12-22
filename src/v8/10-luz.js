@@ -91,20 +91,22 @@
    envs.push(mk('#7b8fa4','#a9aca8','#5a4e3e','#2a231b'));  // dia
    envs.push(mk('#1c1611','#3a2818','#1c130c','#0c0806'));  // interior quente
    envs.push(mk('#12141a','#23262e','#121110','#080707'));  // interior frio
-   pm.dispose();}
+   pm.dispose();
+   scene.environment=envs[0];/* o tamanho do reflexo entra no programa de cada material: com o do jogo já aqui, o título prepara os certos (eram 41 recompilados no Novo jogo) */}
   scene.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial)o.material.envMapIntensity=0.8;});
 
   /* ---- albedo: levanta o que estava preto, sem lavar o que já estava certo ---- */
-  const meanOf=new WeakMap();
+  const meanOf=new WeakMap(),meanIm=new WeakMap();/* por textura e por imagem: a mesma foto serve a muitas texturas */
   function texMean(tx){
     if(!tx||!tx.image)return 1;
     if(meanOf.has(tx))return meanOf.get(tx);
     const im=tx.image;if(im.complete===false||!(im.width>0))return null;
-    const q=document.createElement('canvas');q.width=q.height=8;const g=q.getContext('2d');
+    const foto=im instanceof HTMLImageElement;if(foto&&meanIm.has(im)){meanOf.set(tx,meanIm.get(im));return meanIm.get(im);}
+    const q=document.createElement('canvas');q.width=q.height=8;const g=q.getContext('2d',{willReadFrequently:true});
     let m=0.2;try{g.drawImage(im,0,0,8,8);const d=g.getImageData(0,0,8,8).data;let s=0;
       const c=new THREE.Color();for(let i=0;i<64;i++){c.setRGB(d[i*4]/255,d[i*4+1]/255,d[i*4+2]/255,THREE.SRGBColorSpace);s+=V8.lum(c);}
       m=s/64;}catch(e){}
-    meanOf.set(tx,m);return m;}
+    meanOf.set(tx,m);if(foto)meanIm.set(im,m);return m;}
   V8.fixAlbedo=function(m){
     if(!m||!m.isMeshStandardMaterial||m.userData.v8a)return true;
     const mean=texMean(m.map);if(mean===null)return false;
