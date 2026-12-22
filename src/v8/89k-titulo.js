@@ -105,7 +105,19 @@
   const cena=()=>!started&&!V8.foto&&__carga.fase==='pronto'&&!velho.classList.contains('hidden');
   const _us=updateSystems;updateSystems=function(dt){if(!cena())_us(dt);};const _rr=renderer.render;let volta=0;renderer.render=function(sc,c){if(c===camera&&cena())return;_rr.call(renderer,sc,c);if(volta&&c===camera&&!--volta)__carga.apaga();};
   /* a foto só sai depois de três quadros do mundo prontos: nada aparece pela metade */const devolve=()=>{if(!volta)volta=3;};
-  __carga.fim.push(()=>{setTimeout(()=>{if(!__carga.fundo||started)return;const t=performance.now();__carga.prep=0;const p=renderer.compileAsync&&renderer.compileAsync(scene,camera);if(p)p.then(()=>{__carga.prep=performance.now()-t|0;});},2500);});
+  __carga.fim.push(()=>{setTimeout(()=>{if(!__carga.fundo||started)return;const t=performance.now();__carga.prep=0;const p=renderer.compileAsync&&renderer.compileAsync(scene,camera);const fim=()=>{__carga.prep=performance.now()-t|0;ensaio();};if(p)p.then(fim,fim);else fim();},2500);});
+  /* o ensaio: um exemplo de cada material é desenhado de verdade atrás da foto, poucos por vez, e o mapa de caminhos dos moradores é feito em fatias.
+     Compilar não basta: a placa só monta o material e recebe as fotos no primeiro desenho, e isso travava o Novo jogo */
+  function ensaio(){const CAM=31,vistos=new Set(),L=[],luz=[],c=camera.clone();c.layers.set(CAM);let i=0,lote=3;const t0=performance.now();
+    scene.traverseVisible(o=>{if(o.isLight){luz.push(o);return;}if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.material)return;const g=o.geometry&&o.geometry.attributes||{};
+      const k=[].concat(o.material).map(m=>m.uuid).join()+(o.isSkinnedMesh?'s':o.isInstancedMesh?'i':'')+(o.castShadow?1:0)+(g.color?'c':'')+(g.uv?'u':'');if(!vistos.has(k)){vistos.add(k);L.push(o);}});
+    const passo=()=>{if(started||!cena())return;const a=performance.now();
+      if(i<L.length){const l=L.slice(i,i+=lote),fc=l.map(o=>o.frustumCulled),at=scene.background;for(const o of l){o.layers.enable(CAM);o.frustumCulled=false;}for(const o of luz)o.layers.enable(CAM);
+        try{renderer.shadowMap.needsUpdate=true;V8.renderCru.call(renderer,scene,c);}catch(e){console.warn('ensaio',e);}
+        l.forEach((o,j)=>{o.layers.disable(CAM);o.frustumCulled=fc[j];});for(const o of luz)o.layers.disable(CAM);scene.background=at;
+        const d=performance.now()-a;lote=d<25?Math.min(12,lote+1):d>60?1:lote;}
+      else if(V8.rotina.mapeiaUm(12)){renderer.shadowMap.needsUpdate=true;__carga.ensaio=[performance.now()-t0|0,L.length];return;}
+      setTimeout(passo,16);};passo();}
   const _as=applySave;applySave=function(...a){devolve();return _as(...a);};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
   const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on)__carga.fundo=true;if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;

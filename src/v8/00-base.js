@@ -5,6 +5,7 @@ const V8={
   version:'8.0',ready:false,vt:[.6,.2],wet:0,uTime:{value:0},uWind:{value:0.3},
   rnd(seed){let s=(seed|0)%2147483647;if(s<=0)s+=2147483646;
     return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};},
+  renderCru:renderer.render,/* o desenho sem as camadas que os módulos põem por cima: serve ao preparo do título */
   clamp:(v,a,b)=>v<a?a:v>b?b:v,
   mix:(a,b,k)=>a+(b-a)*k,
   ss(a,b,x){const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u);},

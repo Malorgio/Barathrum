@@ -64847,6 +64847,7 @@ const V8={
   version:'8.0',ready:false,vt:[.6,.2],wet:0,uTime:{value:0},uWind:{value:0.3},
   rnd(seed){let s=(seed|0)%2147483647;if(s<=0)s+=2147483646;
     return()=>{s=(s*16807)%2147483647;return (s-1)/2147483646;};},
+  renderCru:renderer.render,/* o desenho sem as camadas que os módulos põem por cima: serve ao preparo do título */
   clamp:(v,a,b)=>v<a?a:v>b?b:v,
   mix:(a,b,k)=>a+(b-a)*k,
   ss(a,b,x){const u=Math.min(1,Math.max(0,(x-a)/(b-a)));return u*u*(3-2*u);},
@@ -69679,7 +69680,10 @@ const V8dom=[];
   /* ================= MAPA DE PASSAGEM ================= */
   const S=.8,X0=-84,Z0=-72,NX=210,NZ=200,N=NX*NZ,livre=new Uint8Array(N),peso=new Float32Array(N);
   const id=(x,z)=>{const a=Math.round((x-X0)/S),b=Math.round((z-Z0)/S);return a<0||b<0||a>=NX||b>=NZ?-1:b*NX+a;},cx=i=>X0+(i%NX)*S,cz=i=>Z0+(i/NX|0)*S;
-  let pronto=false;function mapeia(){const p=new T3.Vector3(),t0=performance.now();folga=.13;const pa=portao.aberto;portao.aberto=true;/* o mapa conta o portão como passagem: quem anda abre */for(let i=0;i<N;i++){const x=cx(i),z=cz(i);p.set(x,0,z);collide(p,.49,'vila');livre[i]=hyp(p.x-x,p.z-z)<.02?1:0;}folga=0;portao.aberto=pa;
+  let pronto=false,feito=0;
+  /* o título adianta o mapa em fatias (mapeiaUm); se o jogo precisar antes, mapeia() faz só o que falta */
+  const mapeiaUm=ms=>{if(!pronto)mapeia(performance.now()+ms);return pronto;};
+  function mapeia(ate=Infinity){if(ate===Infinity&&pronto)feito=0;const p=new T3.Vector3(),t0=performance.now();folga=.13;const pa=portao.aberto;portao.aberto=true;/* o mapa conta o portão como passagem: quem anda abre */for(;feito<N;feito++){if(!(feito&127)&&performance.now()>ate)break;const i=feito,x=cx(i),z=cz(i);p.set(x,0,z);collide(p,.49,'vila');livre[i]=hyp(p.x-x,p.z-z)<.02?1:0;}folga=0;portao.aberto=pa;if(feito<N)return;
     for(let i=0;i<N;i++){if(!livre[i])continue;let n=0;for(const d of[1,-1,NX,-NX,NX+1,NX-1,-NX+1,-NX-1])if(!livre[i+d])n++;const x=cx(i),z=cz(i);peso[i]=1+n*.16+(hyp(x-POND.x,z-POND.z)<POND.r-1?7:0)+(hyp(x,z)<2.2?9:0);}
     pronto=true;V8.mapaMs=performance.now()-t0;}
   const solta=i=>{if(i>=0&&livre[i])return i;if(i<0)return-1;for(let r=1;r<9;r++){let b=-1,bd=1e9;for(let a=-r;a<=r;a++)for(let c=-r;c<=r;c++){if(Math.max(Math.abs(a),Math.abs(c))!==r)continue;const j=i+a+c*NX;if(j>=0&&j<N&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;b=j;}}if(b>=0)return b;}return-1;};
@@ -69786,7 +69790,7 @@ const V8dom=[];
     if(it){const f=it.fn,l=it.label,vazia=/Vazia/i.test(l);it.fn=()=>{if(trancada()&&(!vazia||moradores(c).length))bate(c,c.px,c.pz,f);else f();};Object.defineProperty(it,'label',{get:()=>trancada()&&(!vazia||c.gente.length)?'Bater na porta':l,configurable:true});
       const ar=interactables.find(i=>/^Arrombar/.test(i.label)&&hyp(i.x-it.x,i.z-it.z)<.5);if(ar){const k=ar.cond;ar.cond=()=>k()&&!!V8.agachado;const k2=it.cond;it.cond=()=>(!k2||k2())&&!(V8.agachado&&dayCycle.isNight);}}
     else addInteract('vila',c.px,c.pz,1.7,'Bater na porta',()=>bate(c,c.px,c.pz,null),{cond:()=>trancada()||c.gente.length>0});}
-  V8.rotina={portas:PORTAS,mapeia,livre:()=>livre,sai,entra,rota,id};
+  V8.rotina={portas:PORTAS,mapeia,mapeiaUm,livre:()=>livre,sai,entra,rota,id};
 }
 </script>
 <script type="text/plain" data-p="78-hud">/* ---------- V8.14 — O QUE APARECE NA TELA ----------
@@ -76049,7 +76053,19 @@ sistemas:{
   const cena=()=>!started&&!V8.foto&&__carga.fase==='pronto'&&!velho.classList.contains('hidden');
   const _us=updateSystems;updateSystems=function(dt){if(!cena())_us(dt);};const _rr=renderer.render;let volta=0;renderer.render=function(sc,c){if(c===camera&&cena())return;_rr.call(renderer,sc,c);if(volta&&c===camera&&!--volta)__carga.apaga();};
   /* a foto só sai depois de três quadros do mundo prontos: nada aparece pela metade */const devolve=()=>{if(!volta)volta=3;};
-  __carga.fim.push(()=>{setTimeout(()=>{if(!__carga.fundo||started)return;const t=performance.now();__carga.prep=0;const p=renderer.compileAsync&&renderer.compileAsync(scene,camera);if(p)p.then(()=>{__carga.prep=performance.now()-t|0;});},2500);});
+  __carga.fim.push(()=>{setTimeout(()=>{if(!__carga.fundo||started)return;const t=performance.now();__carga.prep=0;const p=renderer.compileAsync&&renderer.compileAsync(scene,camera);const fim=()=>{__carga.prep=performance.now()-t|0;ensaio();};if(p)p.then(fim,fim);else fim();},2500);});
+  /* o ensaio: um exemplo de cada material é desenhado de verdade atrás da foto, poucos por vez, e o mapa de caminhos dos moradores é feito em fatias.
+     Compilar não basta: a placa só monta o material e recebe as fotos no primeiro desenho, e isso travava o Novo jogo */
+  function ensaio(){const CAM=31,vistos=new Set(),L=[],luz=[],c=camera.clone();c.layers.set(CAM);let i=0,lote=3;const t0=performance.now();
+    scene.traverseVisible(o=>{if(o.isLight){luz.push(o);return;}if(!(o.isMesh||o.isPoints||o.isLine||o.isSprite)||!o.material)return;const g=o.geometry&&o.geometry.attributes||{};
+      const k=[].concat(o.material).map(m=>m.uuid).join()+(o.isSkinnedMesh?'s':o.isInstancedMesh?'i':'')+(o.castShadow?1:0)+(g.color?'c':'')+(g.uv?'u':'');if(!vistos.has(k)){vistos.add(k);L.push(o);}});
+    const passo=()=>{if(started||!cena())return;const a=performance.now();
+      if(i<L.length){const l=L.slice(i,i+=lote),fc=l.map(o=>o.frustumCulled),at=scene.background;for(const o of l){o.layers.enable(CAM);o.frustumCulled=false;}for(const o of luz)o.layers.enable(CAM);
+        try{renderer.shadowMap.needsUpdate=true;V8.renderCru.call(renderer,scene,c);}catch(e){console.warn('ensaio',e);}
+        l.forEach((o,j)=>{o.layers.disable(CAM);o.frustumCulled=fc[j];});for(const o of luz)o.layers.disable(CAM);scene.background=at;
+        const d=performance.now()-a;lote=d<25?Math.min(12,lote+1):d>60?1:lote;}
+      else if(V8.rotina.mapeiaUm(12)){renderer.shadowMap.needsUpdate=true;__carga.ensaio=[performance.now()-t0|0,L.length];return;}
+      setTimeout(passo,16);};passo();}
   const _as=applySave;applySave=function(...a){devolve();return _as(...a);};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
   const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on)__carga.fundo=true;if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
