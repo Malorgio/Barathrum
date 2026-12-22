@@ -1,6 +1,6 @@
 /* ---------- O PRÓLOGO À BEIRA DO LUME: O SEU TOMÉ ----------
    O roteiro (docs/ROTEIRO.md, Prólogo) pede que o Velho — o Seu Tomé, do poço — seja quem acendeu
-   o lume, deixou o caldo e leva o afogado a Barathrum. Até aqui o acampamento ficava vazio.
+   o lume, deixou o caldo e leva o afogado a Aldermere. Até aqui o acampamento ficava vazio.
    Agora ele está sentado no tronco, de costas para a estrada, mexendo o fogo. Quando o afogado
    chega perto, fala sem levantar; a conversa apresenta o vale, a vila, os sinos e a névoa, e
    termina mandando seguir a estrada. Na vila, ele já está no poço: "sempre chego antes".
@@ -21,7 +21,7 @@
     const L={
       oi:'Respira primeiro. A água devolve, mas não devolve o fôlego junto.\n\nSenta. O tronco aguenta dois, e o fogo é de quem chegar.',
       quem:'Tomé. Tomo conta do poço, lá em cima. Ninguém me pergunta o nome lá, então aproveita.\n\nFui eu que acendi o lume. Eu sabia que noite era. Todo ano eu sei.',
-      onde:'No fundo do vale, na Lagoa da Revelação. É o nome que o padre deu. O povo chama de lagoa e pronto.\n\nA estrada sobe até Barathrum, a vila dos sinos. Lá em cima tem pão, cama e gente que vai olhar torto para você. Não leva a mal: olham torto para mim faz quarenta anos.',
+      onde:'No fundo do vale, na Lagoa da Revelação. É o nome que o padre deu. O povo chama de lagoa e pronto.\n\nA estrada sobe até Aldermere, a vila dos sinos. Lá em cima tem pão, cama e gente que vai olhar torto para você. Não leva a mal: olham torto para mim faz quarenta anos.',
       sinos:'Escuta. Ouviu? Enquanto der para ouvir os sinos, você está perto de casa.\n\nDentro do anel dos sinos ninguém entra. Fora dele anda a névoa. Ela não mata quem tenta sair. Devolve. Igual a lagoa devolveu você.\n\nSe contar um sino a mais, não é nosso. Aí corre.',
       amarra:'Isso eu conto pela metade. Ninguém se amarra sozinho pelos dois pulsos, pela cintura e pelo pé. Amarraram você para ficar lá embaixo.\n\nA outra metade custa caro. Pergunta na vila quem riscou um nome numa tábua este ano. Pergunta baixinho.',
       vai:'Seca essa roupa no fogo, come do caldo enquanto está quente e desata a sua trouxa. O nó é seu; eu não mexi.\n\nDepois segue a estrada e a luz das velas. Eu fico mais um pouco com o fogo.\n\nNão se preocupa comigo. Eu sempre chego antes.'};

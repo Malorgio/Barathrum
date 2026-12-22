@@ -42,7 +42,7 @@ Grades com quatro direções (N, L, S, O), quatro horas (5 h, 12 h, 18 h 30, 23 
 | Teleobjetiva (30°), vila, N e L | 6, 8 | `previas/56-horizonte-prova-vila-tele.jpg` |
 | Teleobjetiva (30°), Salmoura, N, NO e NE | −300, 2200 | `previas/57-horizonte-prova-salmoura-tele.jpg` |
 
-Ferrugal, Sete Selos, Derradeira e Ukhumar ainda não existem no chão; não há o que fotografar de lá.
+Ferrugal, Aurelia, Derradeira e Ukhumar ainda não existem no chão; não há o que fotografar de lá.
 
 ## 3. Defeitos com prova
 

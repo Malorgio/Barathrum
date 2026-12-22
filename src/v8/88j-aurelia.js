@@ -1,10 +1,10 @@
-/* ---------- V8.25b — SETE SELOS: A OBRA ----------
+/* ---------- V8.25b — AURELIA: A OBRA ----------
    Calcário claro, ardósia nos telhados, ferro só onde guarda dinheiro. A muralha tem um
    portão, que fecha às dez e meia; quem fica de fora dorme no banco dos devedores. A praça
-   tem arcadas, o chafariz seco e sete canaletas que não levam água a lugar nenhum. A Casa dos
-   Selos fica entre a Torre do Sino, que bate a hora certa, e a Torre do Cofre. Planta em 16e. */
+   tem arcadas, o chafariz seco e sete canaletas que não levam água a lugar nenhum. A Basílica
+   de Aurelia fica entre a Torre do Sino, que bate a hora certa, e a Torre do Cofre. Planta em 16e. */
 {
-  const {ss,clamp,mix}=V8,S=V8.selos,{H0,M,PORTA,CASAS,ARC,TORRES,GUARITAS,CANTOS,CHAF,BANCO,SELO,G,mundo,local,ang,UX,UZ}=S,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),R=V8.rnd(9113),r_=(a,b)=>a+(b-a)*R();
+  const {ss,clamp,mix}=V8,S=V8.aurelia,{H0,M,PORTA,CASAS,ARC,TORRES,GUARITAS,CANTOS,CHAF,BANCO,SELO,G,mundo,local,ang,UX,UZ}=S,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),R=V8.rnd(9113),r_=(a,b)=>a+(b-a)*R();
   const {tela}=V8.oficina,madF=V8.oficina.madF;
   const raiz=new THREE.Group();raiz.userData.keep=true;scene.add(raiz);
   /* ================= MATÉRIA ================= */
@@ -81,7 +81,7 @@
   const corpo=(w,d,h,rh)=>{const s=new THREE.Shape([new THREE.Vector2(-d/2,0),new THREE.Vector2(d/2,0),new THREE.Vector2(d/2,h),new THREE.Vector2(0,h+rh),new THREE.Vector2(-d/2,h)]);const g=new THREE.ExtrudeGeometry(s,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(-Math.PI/2);const uv=g.attributes.uv,gr=g.groups[1];if(gr)for(let i=gr.start;i<gr.start+gr.count;i++){const a=uv.getX(i),b=uv.getY(i);uv.setXY(i,b,a);}return g;};
   const telhado=(B,w,d,h,rh)=>{const a=Math.atan2(rh,d/2),l=hyp(d/2+.55,rh+.4);for(const s of[1,-1]){const zc=s*(d/4+.27),yc=h+rh/2-.15;L.ard.push([caixa(w+.7,.16,l),em(B,0,yc+.06,zc,s*a),r_(.85,1)]);}L.ard.push([caixa(w+.8,.22,.34),em(B,0,h+rh+.06,0),.75]);};
   const dentro=[];
-  const casa=c=>{const B=base(c.u,c.v,H0,ang(c.du,c.dv)),w=c.w,d=c.d,h=c.h,rh=d*.34,t=r_(.72,.92),pg=c.tipo==='selos'?1.3:.75;
+  const casa=c=>{const B=base(c.u,c.v,H0,ang(c.du,c.dv)),w=c.w,d=c.d,h=c.h,rh=d*.34,t=r_(.72,.92),pg=c.tipo==='basilica'?1.3:.75;
     if(c.aberta){for(const sx of[-1,1])L.ped.push([corpo(.3,d,h,rh),em(B,sx*(w/2-.15),0,0),t]);
       L.ped.push([caixa(w-.6,h,.3),em(B,0,h/2,-d/2+.15),t]);
       for(const sx of[-1,1]){const l=w/2-pg-.3;L.ped.push([caixa(l,h,.3),em(B,sx*(pg+l/2),h/2,d/2-.15),t]);}
@@ -96,13 +96,13 @@
     if(!c.aberta)L.mad.push([caixa(1.3,2.4,.14),em(B,pv,1.2,d/2+.04),r_(.35,.55)]);
     L.ped.push([caixa(2*pg+.5,.3,.34),em(B,pv,c.aberta?2.75:2.55,d/2+.1),t*1.1]);
     for(const jx of[-w/2+1.4,w/2-1.4])if(Math.abs(jx-pv)>1.7){L.jan.push([caixa(.9,1.2,.08),em(B,jx,1.8,d/2+.03),1]);L.ped.push([caixa(1.15,.16,.3),em(B,jx,1.16,d/2+.1),t]);}
-    for(let fl=0;fl<Math.floor((h-4.2)/3);fl++)for(let jx=-w/2+1.5;jx<w/2-1;jx+=2.4){if(c.tipo==='selos'&&fl>0&&Math.abs(jx)<6.2)continue;L.jan.push([caixa(.8,1.25,.08),em(B,jx,5.5+fl*3.1,d/2+.03),1]);L.ped.push([caixa(1.05,.14,.28),em(B,jx,4.85+fl*3.1,d/2+.09),t]);}
+    for(let fl=0;fl<Math.floor((h-4.2)/3);fl++)for(let jx=-w/2+1.5;jx<w/2-1;jx+=2.4){if(c.tipo==='basilica'&&fl>0&&Math.abs(jx)<6.2)continue;L.jan.push([caixa(.8,1.25,.08),em(B,jx,5.5+fl*3.1,d/2+.03),1]);L.ped.push([caixa(1.05,.14,.28),em(B,jx,4.85+fl*3.1,d/2+.09),t]);}
     /* letreiro de ofício pendurado em ferro, de lado para a rua */
     if(!c.aberta&&c.tipo!=='armazem'&&R()<.55){L.fer.push([caixa(.05,.05,1),em(B,pv+1.1,3.4,d/2+.5),1]);L.mad.push([caixa(.06,.6,.8),em(B,pv+1.1,3,d/2+.7),r_(.3,.6)]);}
     if(c.tipo==='armazem'){L.mad.push([caixa(3.6,3.8,.16),em(B,0,1.9,d/2+.05),.4]);L.fer.push([caixa(.06,.06,1.4),em(B,0,8.2,d/2+.7),1],[new THREE.CylinderGeometry(.18,.18,.3,10),em(B,0,7.6,d/2+1.3,0,0,Math.PI/2),1]);}
     return B;};
   for(const c of CASAS)casa(c);
-  /* a fachada da Casa dos Selos: sete discos de bronze sobre a porta; o sétimo é pedra lisa */
+  /* a fachada da Basílica de Aurelia: sete discos de bronze sobre a porta; o sétimo é pedra lisa */
   {const c=SELO,B=base(c.u,c.v,H0,ang(c.du,c.dv)),d=c.d;
    for(let k=0;k<7;k++){const x=(k-3)*1.5,ge=new THREE.CylinderGeometry(.55,.55,.12,20);(k<6?L.bro:L.ped).push([ge,em(B,x,8.6,d/2+.08,Math.PI/2),k<6?1:.95]);}
    L.ped.push([caixa(11.5,.3,.5),em(B,0,7.75,d/2+.15),1],[caixa(11.5,.3,.5),em(B,0,9.45,d/2+.15),1]);
@@ -136,11 +136,11 @@
       L.bro.push([new THREE.LatheGeometry([[.03,1.3],[.4,1.25],[.6,1.0],[.68,.5],[.85,.1],[1.0,0],[.9,-.02],[.6,.3],[0,1.2]].map(p=>new THREE.Vector2(p[0],p[1])),18),em(B,0,t.h-3.3,0),1]);}
     else{for(let k=0;k<4;k++){const a=k*Math.PI/2;for(let j=-1;j<=1;j++)L.fer.push([caixa(.05,1.2,.05),em(B,Math.sin(a)*(l/2+.08)+Math.cos(a)*j*.18,t.h*.5,Math.cos(a)*(l/2+.08)-Math.sin(a)*j*.18,0,a,0),1]);}}}
   /* ================= JUNTAR ================= */
-  for(const[k,m]of[['ped',pedM],['ard',ardM],['piso',pisoM],['mad',madF],['fer',ferM],['jan',janM],['bro',bronzeM],['pano',panoM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'selos');scene.remove(o);o.userData.keep=true;raiz.add(o);}
+  for(const[k,m]of[['ped',pedM],['ard',ardM],['piso',pisoM],['mad',madF],['fer',ferM],['jan',janM],['bro',bronzeM],['pano',panoM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'aurelia');scene.remove(o);o.userData.keep=true;raiz.add(o);}
   const luzD=new THREE.PointLight(0xffb060,0,16,1.6);raiz.add(luzD);
   /* ================= O CÂMBIO ================= */
   {const c=CASAS.find(q=>q.id==='cambio'),[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
-   {addInteract('vila',x,z,3.2,'Comprar 5 créditos de Sete Selos',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
+   {addInteract('vila',x,z,3.2,'Comprar 5 créditos de Aurelia',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
      addInteract('vila',x,z,3.2,'Vender os créditos',()=>flashPrompt(sis.trocarMoeda('credito',player.moedas.credito||0,false)),{cond:()=>S.dentro===c&&(player.moedas.credito||0)>0});}}
   /* ================= O PORTÃO À NOITE ================= */
   {const[x,z]=mundo(M.u0-2.5,0);
@@ -159,6 +159,6 @@
     const hi=Math.floor(h);if(horaV<0)horaV=hi;if(hi!==horaV){horaV=hi;if(d<900)toca(hi%12||12);}
     for(let i=sino.length-1;i>=0;i--){sino[i]-=dt;if(sino[i]<=0){sino.splice(i,1);const f=Math.max(.06,1-d/900);bellTone(146,2.6,.32*f);}}};
   /* ================= GUARDAR ================= */
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),seteSelos:{divida:S.divida||0}});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);S.divida=+(d&&d.seteSelos&&d.seteSelos.divida)||0;};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),aurelia:{divida:S.divida||0}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);S.divida=+(d&&d.aurelia&&d.aurelia.divida)||0;};
 }

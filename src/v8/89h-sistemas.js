@@ -10,13 +10,13 @@ sistemas:{
 
   /* ================= 1. PRAÇAS: SOBRA, FALTA, ESTAÇÃO, REPUTAÇÃO =================
      Cada cidade tem o que produz (sobra: barato) e o que lhe falta (caro).
-     Ferrugal, Sete Selos, Derradeira e Ukhumar ainda não existem no chão:
+     Ferrugal, Aurelia, Derradeira e Ukhumar ainda não existem no chão:
      a tabela já vale como regra e entra em vigor quando a cidade existir. */
   const PRACAS={
-    vila:{nome:'Vila da Neblina',sobra:/^(g:)?(pele|pena|osso|melDeSino|resina)/,falta:/^(g:)?(sal|peixe|ferro|gema)/,base:1},
+    vila:{nome:'Aldermere',sobra:/^(g:)?(pele|pena|osso|melDeSino|resina)/,falta:/^(g:)?(sal|peixe|ferro|gema)/,base:1},
     salmoura:{nome:'Salmoura',sobra:/^(g:)?(peixe|sal|salsaAgua|palida)/,falta:/^(g:)?(ferro|madeira|grao|pele)/,base:1.02},
     ferrugal:{nome:'Ferrugal',sobra:/^(g:)?(ferro|carvao|pedra)/,falta:/^(g:)?(peixe|sal|grao|melDeSino)/,base:1.05},
-    seteSelos:{nome:'Sete Selos',sobra:/^(g:)?(tecido|vinho|gema|especiaria)/,falta:/^(g:)?(residuo|sinoPartido)/,base:1.12},
+    aurelia:{nome:'Aurelia',sobra:/^(g:)?(tecido|vinho|gema|especiaria)/,falta:/^(g:)?(residuo|sinoPartido)/,base:1.12},
     derradeira:{nome:'Derradeira',sobra:/^(g:)?(osso|pena|residuo)/,falta:/^(g:)?(sal|ferro|grao|remedio|peixe)/,base:1.18},
     ukhumar:{nome:'Ukhumar',sobra:/^(g:)?(pedra|pigmento|palida)/,falta:/^(g:)?(peixe|grao|madeira)/,base:1.08}};
   const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},degelo:{peixe:.9,sal:.9},cinzas:{erva:1.1}};
@@ -43,10 +43,10 @@ sistemas:{
   const pracaAtual=()=>player.pos.z>1900?'salmoura':'vila';
 
   /* ================= 2. MOEDAS LOCAIS =================
-     Alma em Derradeira, crédito em Sete Selos, presente em Ukhumar.
+     Alma em Derradeira, crédito em Aurelia, presente em Ukhumar.
      Cobre continua a moeda da vila e de Salmoura. Câmbio com ágio, no save. */
   player.moedas=player.moedas||{alma:0,credito:0,presente:0};
-  const MOEDAS={alma:{nome:'almas',cidade:'derradeira',cobre:9.5},credito:{nome:'créditos de Sete Selos',cidade:'seteSelos',cobre:14},presente:{nome:'presentes de Ukhumar',cidade:'ukhumar',cobre:22}};
+  const MOEDAS={alma:{nome:'almas',cidade:'derradeira',cobre:9.5},credito:{nome:'créditos de Aurelia',cidade:'aurelia',cobre:14},presente:{nome:'presentes de Ukhumar',cidade:'ukhumar',cobre:22}};
   const cambio=(moeda,comprar)=>{const c=MOEDAS[moeda].cobre;return comprar?Math.ceil(c*1.1):Math.floor(c*.9);};
   const trocarMoeda=(moeda,n,comprar)=>{n=Math.max(0,Math.floor(n));if(!n||!MOEDAS[moeda])return'Nada a trocar.';
     const taxa=cambio(moeda,comprar);
@@ -70,7 +70,7 @@ sistemas:{
     {de:'vila',para:'salmoura',horas:7,base:9,ativo:true},
     {de:'salmoura',para:'vila',horas:8,base:9,ativo:true},
     {de:'salmoura',para:'derradeira',horas:11,base:16,ativo:false},
-    {de:'salmoura',para:'seteSelos',horas:14,base:24,ativo:false}];
+    {de:'salmoura',para:'aurelia',horas:14,base:24,ativo:false}];
   const mare=()=>{const h=dayCycle.hour;return h>=5&&h<9?'subindo':h>=15&&h<19?'descendo':'parada';};
   const barcoAqui=lado=>mare()!=='parada'&&((gameDay%2===0)===(lado==='vila'));
   const freteBarco=r=>r.base+Math.ceil((typeof carryWeight==='function'?carryWeight():0)*.6);
@@ -95,7 +95,7 @@ sistemas:{
      de casa à noite ou na névoa fechada recolhe mais cedo, e cada cidade tem
      sua hora de medo. Regra pura, sem mexer em modelo. */
   const MEDO={vila:{recolhe:20.5,nevoa:18.5},salmoura:{recolhe:21,nevoa:19},ferrugal:{recolhe:21.5,nevoa:19.5},
-    seteSelos:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18}};
+    aurelia:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18}};
   const nevoaFechada=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105||weather.cur.storm>.5;
   const horaRecolher=cidade=>{const m=MEDO[cidade]||MEDO.vila;return nevoaFechada()?m.nevoa:m.recolhe;};
   const deveRecolher=(cidade,hora)=>{const r=horaRecolher(cidade);return hora>=r||hora<4.5;};
@@ -103,7 +103,7 @@ sistemas:{
      (que a rotina relê a cada segundo), senão a rotina desfaz o recolher logo em seguida.
      Depois da hora de medo, ou na névoa fechada, vale a agenda da noite de cada um:
      quem é da ronda ou da taverna continua no seu posto da noite. */
-  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'seteSelos':v.der?'derradeira':v.ukh?'ukhumar':'vila';
+  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'aurelia':v.der?'derradeira':v.ukh?'ukhumar':'vila';
   const _vsN=villagerSchedule;villagerSchedule=function(v){const h=dayCycle.hour;
     if(v.isKid||v.salKid||h<12||h>=23.5||!deveRecolher(cidadeDe(v),h))return _vsN(v);
     const s=_vsN(v);if(!s||s.mode==='recolhido')return s;

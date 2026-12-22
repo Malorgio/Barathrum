@@ -59,12 +59,12 @@ Construções genéricas que nenhum módulo novo trocou ainda, da mais visível 
 | Torre caída (52,-88) | dois cilindros | Carrick Castle, Hotărani | casa-torre retangular partida |
 | Ruínas NE, O e SE (iguais) | colunata de cilindros | Coole Castle, Carrick | três ruínas diferentes: casa-torre, capela, pátio murado |
 | Aldeia queimada (38,84) | 4 paredes em L iguais | Stang End, Medieval_ Building | cascas de casas de *cruck* queimadas |
-| Stonerange (92,30) e círculo menor (-38,-58) | caixas iguais | (menires) | pedras talhadas uma a uma |
+| Círculo Ancestral (92,30) e círculo menor (-38,-58) | caixas iguais | (menires) | pedras talhadas uma a uma |
 | Entrada da mina (-31,18) | dois postes e uma viga | — | boca escorada com madeirame |
 | Cemitério do bosque (-56,30) | cerca e lápides de caixa | — | lápides e cruzes esculpidas, muro baixo |
 | Ruínas soltas da vila (10) | caixas e colunas | — | trocar por restos de casa e muro |
-| Ferrugal e Sete Selos: casas | o mesmo prisma em todas | Medieval_ Building, Carrick | variar planta, andares e balanço |
-| Sete Selos: torres de ardósia | caixa com cone de 4 lados | Hotărani, St Palladius | torre quadrada de quatro andares |
+| Ferrugal e Aurelia: casas | o mesmo prisma em todas | Medieval_ Building, Carrick | variar planta, andares e balanço |
+| Aurelia: torres de ardósia | caixa com cone de 4 lados | Hotărani, St Palladius | torre quadrada de quatro andares |
 | Moinho (15,-15) | casa comum | — | roda d'água ou velas |
 | Mirante (62,-8), ponte do rio (10,122), ponte partida (8,104) | caixas e cilindros | — | modelo próprio |
 
@@ -84,7 +84,7 @@ Construções genéricas que nenhum módulo novo trocou ainda, da mais visível 
 | Procedural Helmet Test 7 | ghostnoface | CC BY 4.0 | sim | 2,3 mil | pode entrar com crédito |
 | Viking axe and shield | alixor22 | CC BY 4.0 | sim | 16,4 mil | pode entrar com crédito |
 
-## Pedras para o Círculo Ancestral (antigo Stonerange)
+## Pedras para o Círculo Ancestral
 
 O "Stonehenge" de matousekfoto (235 mil faces) não pode ser baixado (vendido na Fab): serve só de referência de forma. Fotogrametrias livres baixadas para os menires:
 

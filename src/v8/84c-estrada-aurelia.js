@@ -1,11 +1,11 @@
-/* ---------- V8.84c — A ESTRADA DE SETE SELOS ----------
+/* ---------- V8.84c — A ESTRADA DE AURELIA ----------
    O mesmo molde da estrada de Ferrugal (84b): células de 107,5 m em volta de quem anda,
    malha de longe, fita, marcos, sinos de curva, os dois abrigos e o Marco do Selo no Passo.
    A conta da terra está em 16d. Depois do Passo o vale vira pasto: pouca mata, muito capim. */
 {
   const {mix,ss,clamp,fbm,hash2,rnd}=V8,NO=V8.nordeste,CL=107.5,X0=-215,Z0=-215,em=NO.em,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z);
   const F=NO.F;
-  /* no vale de Sete Selos não há fuligem; há pasto, que tira a mata da metade de baixo */
+  /* no vale de Aurelia não há fuligem; há pasto, que tira a mata da metade de baixo */
   const fuligem=()=>0,pasto=(x,z)=>ss(700,1400,NO.valeEm(x,z)[1]*4);
   const R_={t:0,c:0,g:0};
   function pele(x,z,h){const d=em(x,z)[0],fu=fuligem(x,z);
@@ -15,7 +15,7 @@
   const conta=(a,b)=>{const x0=X0+a*CL,z0=Z0+b*CL,x1=x0+CL,z1=z0+CL;if(x0>=-215&&x1<=215&&z0>=-215&&z1<=215)return false;
     for(const[x,z]of[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[(x0+x1)/2,(z0+z1)/2]])if(NO.noNE(x,z))return true;return false;};
   function* chao(ix,iz,n){const st=CL/n,x0=X0+ix*CL,z0=Z0+iz*CL,H=new Float32Array((n+3)*(n+3)),W=n+3;
-    for(let j=-1;j<=n+1;j++){for(let i=-1;i<=n+1;i++){const x=x0+i*st,z=z0+j*st,d=em(x,z)[0];H[(j+1)*W+i+1]=groundH(x,z)-.16*ss(5.2,3.6,d)+(V8.selosVis?V8.selosVis(x,z):0);}if(j%2)yield;}
+    for(let j=-1;j<=n+1;j++){for(let i=-1;i<=n+1;i++){const x=x0+i*st,z=z0+j*st,d=em(x,z)[0];H[(j+1)*W+i+1]=groundH(x,z)-.16*ss(5.2,3.6,d)+(V8.aureliaVis?V8.aureliaVis(x,z):0);}if(j%2)yield;}
     const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};
     for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const k=(j+1)*W+i+1,x=x0+i*st,z=z0+j*st,nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),h=H[k],p=pele(x,z,h),sl=1-1/l;
         g.v(x,h,z,nx/l,1/l,nz/l);g.x.aMix.a.push(pedraK(sl),clamp(ss(165,230,h+(V8.noise(x*.03,z*.03)-.5)*40),0,1),Math.max(fuligem(x,z)*.7,V8.ilha.cinza(x,z)));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
@@ -28,7 +28,7 @@
   const Q=new THREE.Quaternion(),E_=new THREE.Euler();
   const mtx=(x,z,s,ry,sy=1,dy=0,rx=0)=>new THREE.Matrix4().compose(V(x,groundH(x,z)+dy,z),Q.setFromEuler(E_.set(rx,ry,0)).clone(),V(s,s*sy,s));
   const inst=(geo,mat,ms,tag,sombra)=>{const m=new THREE.InstancedMesh(geo,mat,ms.length);ms.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;m.userData.tag=tag;m.computeBoundingSphere();return m;};
-  const livreP=(x,z)=>{if(!V8.ilha.livre(x,z))return false;for(const a of V8.abrigosNE)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosNE)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoSelo.x-x,V8.marcoSelo.z-z)<5)return false;if(V8.selosLivre&&!V8.selosLivre(x,z))return false;return true;};
+  const livreP=(x,z)=>{if(!V8.ilha.livre(x,z))return false;for(const a of V8.abrigosNE)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosNE)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoSelo.x-x,V8.marcoSelo.z-z)<5)return false;if(V8.aureliaLivre&&!V8.aureliaLivre(x,z))return false;return true;};
   function* verde(ix,iz){const x0=X0+ix*CL,z0=Z0+iz*CL,r=rnd((ix+90)*613+iz*131+7),pin=[[],[]],mor=[[],[]],ped=[],mio=[],obs=[],st=7.2,n=Math.floor(CL/st);
     for(let j=0;j<n;j++){for(let i=0;i<n;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,a=r(),b=r(),c=r(),d=em(x,z)[0];if(d<5.4||!NO.noNE(x,z)||!livreP(x,z))continue;if(Math.abs(x)<215&&Math.abs(z)<215)continue;
         const h=groundH(x,z),gx=groundH(x+1.5,z)-groundH(x-1.5,z),gz=groundH(x,z+1.5)-groundH(x,z-1.5),sl=hyp(gx,gz)/3,fu=fuligem(x,z);
@@ -56,7 +56,7 @@
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
   const jan=V8.janela.value;
   /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
-  const ME='84c-estrada-selos';
+  const ME='84c-estrada-aurelia';
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
@@ -67,12 +67,12 @@
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new THREE.DataTexture(h,GN,GN,THREE.RedFormat,THREE.HalfFloatType),P_=new THREE.DataTexture(s,GN,GN,THREE.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=THREE.LinearFilter;}return{h,s,H,P:P_};});
   let gi=0,gx=1e9,gz=1e9,gG=null;const gU=V8.grassU;
   function* capim(x1,z1){const q=gj[gi^1];for(let j=0;j<GN;j++){for(let i=0;i<GN;i++){const x=x1+((i+.5)/GN-.5)*GW,z=z1+((j+.5)/GN-.5)*GW,k=j*GN+i,h=groundH(x,z);q.h[k]=THREE.DataUtils.toHalfFloat(h);
-        let g;if(Math.abs(x)<215&&Math.abs(z)<215&&hyp(x,z)<190)g=V8.splatAt(x,z)[2];else g=pele(x,z,h).g;if(V8.semCapim&&V8.semCapim(x,z)||V8.selosLivre&&!V8.selosLivre(x,z))g=0;q.s[k*4+2]=g*255;q.s[k*4+3]=255;}if(j%4===3)yield;}
+        let g;if(Math.abs(x)<215&&Math.abs(z)<215&&hyp(x,z)<190)g=V8.splatAt(x,z)[2];else g=pele(x,z,h).g;if(V8.semCapim&&V8.semCapim(x,z)||V8.aureliaLivre&&!V8.aureliaLivre(x,z))g=0;q.s[k*4+2]=g*255;q.s[k*4+3]=255;}if(j%4===3)yield;}
     q.H.needsUpdate=q.P.needsUpdate=true;gi^=1;gx=x1;gz=z1;gU.hT.value=q.H;gU.sp.value=q.P;gU.gJ.value.set(x1,z1,GW);gU.gM.value=80;}
   let gOn=false;
   function tCapim(){const p=player.pos,on=NO.noNE(p.x,p.z)&&hyp(p.x,p.z)>165;if(!on){if(gOn){gOn=false;gG=null;gx=1e9;gU.hT.value=gU.padrao[0];gU.sp.value=gU.padrao[1];gU.gJ.value.set(0,0,WORLD);gU.gM.value=9;}return;}
     if(!gG&&hyp(p.x-gx,p.z-gz)>20)gG=capim(p.x,p.z);if(gG){const t0=performance.now();while(performance.now()-t0<(gOn?1.2:14))if(gG.next().done){gG=null;gOn=true;break;}}}
-  /* ---- de longe: uma malha só, do outro lado dos Dentes até a serra atrás de Sete Selos ---- */
+  /* ---- de longe: uma malha só, do outro lado dos Dentes até a serra atrás de Aurelia ---- */
   {const g=new V8Geo(),NX=135,NZ=118,st=24,x0=-300,z0=-2750,R=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=x0+i*st,z=z0+j*st,r=hyp(x,z);R.push(r);
       const h=r>196?groundH(x,z):0,vv=NO.valeEm(x,z),w=NO.meia(vv[1]*4),mt=ss(w*.4,w+60,vv[0])*ss(w+330,w+120,vv[0])*ss(190,130,h)*(1-.85*pasto(x,z)),pa=ss(w*.9,w*.4,vv[0])*NO.setor(NO.rumo(x,z)),fu=fuligem(x,z);
       const sn=ss(150,250,h+(V8.noise(x*.03,z*.03)-.5)*80),rr=.72+fbm(x*.02,z*.02,3)*.5,gg=r>196?Math.hypot(groundH(x+12,z)-groundH(x-12,z),groundH(x,z+12)-groundH(x,z-12))/24:0,sl=Math.max(ss(60,180,h),ss(.45,.9,gg));
@@ -124,8 +124,8 @@
   const FR=['Quem sobe deve o caminho. Quem desce já pagou.','Conta os passos. Lá embaixo alguém conta por você.','Duas torres. Se só vê uma, volta.'];
   V8.sinosNE.forEach((q,i)=>{addInteract('vila',q.x,q.z,2.7,'Tocar o sino da curva',()=>{V8.tocaSino(q.x,q.z,1.1);let n=0;for(const e of enemies)if(!e.dead&&e.zone==='vila'&&!e.boss&&hyp(e.pos.x-q.x,e.pos.z-q.z)<70){e.state='retreat';n++;}showDialogue('Riscado no esteio','«'+FR[i]+'» Faltam '+passos(q.m)+' passos até Ferrugal.');if(n)flashPrompt('O que andava perto se afasta do som.');});});
   V8.abrigosNE.forEach(q=>addInteract('vila',q.x,q.z,3.2,'Descansar — '+q.n,()=>restAt(q.x,q.z,q.n.replace(/^O /,'o '))));
-  const novos=[...V8.abrigosNE.map((q,i)=>({id:'abrigoNE'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'passoSelo',name:'o Passo do Selo',x:V8.marcoSelo.x,z:V8.marcoSelo.z,r:40},{id:'seteSelos',name:'Sete Selos',x:F.x,z:F.z,r:130}];
-  PLACES.push(...novos);for(const p of novos){V8.lugarTipo[p.id]=p.id==='seteSelos'?'torre':'fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}
+  const novos=[...V8.abrigosNE.map((q,i)=>({id:'abrigoNE'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'passoSelo',name:'o Passo do Selo',x:V8.marcoSelo.x,z:V8.marcoSelo.z,r:40},{id:'aurelia',name:'Aurelia',x:F.x,z:F.z,r:130}];
+  PLACES.push(...novos);for(const p of novos){V8.lugarTipo[p.id]=p.id==='aurelia'?'torre':'fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}
   /* ---- perigo com lugar e motivo ---- */
   const hz=(id,name,sub,m,off,r,L)=>{const q=V8.ladoNE(m,off);HOSTILE_ZONES.push({id,name,sub,cx:q.x,cz:q.z,r,active:false,pending:[],specs:L.map(([k,a,b])=>{const p=V8.ladoNE(m+a,b);return[k,p.x,p.z];})});};
   hz('neGarganta','A Garganta','o eco conta os passos',NO.iA*2+420,24,30,[['condenado',-10,20],['condenado',12,30]]);

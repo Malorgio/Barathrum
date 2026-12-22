@@ -1,5 +1,5 @@
 /* ---------- V8.29 — A IGREJA DE ST. CUTHBERT (fase 4: massa e silhueta) ----------
-   No lugar da capela de caixa e da fachada da Catedral Sitiada, a igreja inteira:
+   No lugar da capela de caixa e da fachada da catedral antiga, a igreja inteira:
    torre sineira sobre o portal, nave alta com naves laterais e arcobotantes, transepto,
    coro e abside, que atravessa o anel de sinos e vira parte da defesa contra a névoa.
    Esta fase decide só forma, tamanho e lugar. Pedra entalhada, vitral, portal, sino e interior
@@ -334,7 +334,7 @@
     if(mex){pos.x=u;pos.z=Z0-v;}};
   const _cbI=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cbI&&_cbI(x,y,z))return true;const u=x,v=Z0-z;if(Math.abs(u)>16||v<-3||v>53)return false;
     if(dentroI(player.pos.x,Z0-player.pos.z))return!dentroI(u,v)||y>FL+12.6;return distC(x,z)<-.2&&y<FL+HN+6;};
-  /* o que era da Catedral Sitiada e da capela velha, e a descida à cripta que vem para a escada */
+  /* o que era da catedral antiga e da capela velha, e a descida à cripta que vem para a escada */
   for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(it.zone!=='vila'||distC(it.x,it.z)>2.5)continue;if(/cripta/i.test(it.label)){it.x=X((ESC.u0+ESC.u1)/2);it.z=Zv(ESC.v0+.6);it.r=1.8;it.label='Descer à cripta';continue;}
     if(/catedral|vitral|barricad|capela/i.test(it.label))interactables.splice(i,1);}
   /* velas votivas: três bandejas de areia ao pé dos degraus do presbitério, onde a Benzedeira manda acender */

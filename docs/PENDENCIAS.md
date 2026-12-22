@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 21/12/2026, depois de juntar a Vila da Neblina por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
+Última revisão: 21/12/2026, depois de juntar a Aldermere por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
 
 ## Já feito nesta versão (V8)
 
@@ -29,7 +29,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Chefe da capela: a mulher que todos chamam de acidente (`88f-acidente.js`). Testada no Mac em 21/12: acorda à noite, as fases 2 e 3 entram, ler um nome tira 6 tábuas e as velas apagam. Sair faz ela afundar, voltar acorda de novo, e a vitória fica no save. 40 FPS na luta
 - [ ] Farol mais forte de muito longe à noite (depende da paleta de cor)
 
-## Vila da Neblina
+## Aldermere
 
 - [x] Interiores das casas novas: 15 abrem (o armazém da caravana fica fechado, é portão de carroça)
 - [x] Casas novas 20% maiores na planta e no pé-direito
@@ -44,10 +44,10 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Ferrugal: gente e rotina dos turnos
 - [x] Ferrugal: Casa do Turno e cantina por dentro, a galeria e o Turno Perdido
 - [x] Ferrugal: o "pé a 41 cm" no m1050 era leitura falsa: o raio pegava a malha do vale, que ali é descartada no shader; o pé fica a 2–3 cm da estrada
-- [x] Sete Selos: estrada e chão (Garganta, Passo do Selo, Vale do Pasto)
-- [x] Sete Selos: a cidade murada (portão que fecha, praça, arcadas, Casa dos Selos, torres, câmbio)
-- [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
-- [x] Sete Selos: a Casa dos Selos por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
+- [x] Aurelia: estrada e chão (Garganta, Passo do Selo, Vale do Pasto)
+- [x] Aurelia: a cidade murada (portão que fecha, praça, arcadas, Basílica de Aurelia, torres, câmbio)
+- [x] Aurelia: a gente (dez moradores, guarda da noite, devedor no banco de fora)
+- [x] Aurelia: a Basílica de Aurelia por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
 - [x] Derradeira: estrada pela Fenda e pela Charneca, a cidade no morro, a gente da missa, a cripta dos sineiros e o Ambrósio (receber ou deitar)
 - [x] Ukhumar: estrada pela Boca do Vento e pela Terra das Pedras em Pé, a mesa dos rostos, a gente do retrato, a quinta cabeça e o rosto sem dono (dar o rosto ou quebrar)
 
@@ -63,8 +63,17 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] Preço de cada praça por sobra, falta, estação e reputação, para todas as cidades (regra em 89h; cidades que ainda não existem entram como tabela; sem teste no Mac)
 - [x] Caravana da estrada velha, entre a vila e Salmoura: horário em ciclo de três dias, frete de 37 cobres, 5 h de atraso na tempestade, 9 h de viagem, recusa sem dinheiro, assalto em 9% das viagens. Testada no Mac em 21/12. As outras cidades ainda não têm caravana
-- [x] Barco subindo os rios entre a lagoa da vila e Salmoura, com maré, horário e frete (89h; rotas para Derradeira e Sete Selos na tabela, esperando as cidades; sem teste no Mac)
-- [x] Moedas locais: alma em Derradeira, crédito em Sete Selos, presente em Ukhumar, com câmbio e save (89h). Testadas no Mac em 21/12: o câmbio aparece nas três cidades e 1 presente custa 25 cobres
+- [x] Barco subindo os rios entre a lagoa da vila e Salmoura, com maré, horário e frete (89h; rotas para Derradeira e Aurelia na tabela, esperando as cidades; sem teste no Mac)
+- [x] Moedas locais: alma em Derradeira, crédito em Aurelia, presente em Ukhumar, com câmbio e save (89h). Testadas no Mac em 21/12: o câmbio aparece nas três cidades e 1 presente custa 25 cobres
+
+## Nomes, telas e som (22/12/2026)
+
+- [x] Nomes oficiais das cidades no jogo, no mapa, nos saves e nos documentos (`NOMES.md`)
+- [x] Auditoria das telas, fase 1: 35 fichas com foto (`AUDITORIA-TELAS.md`)
+- [x] Mapa sonoro, fase 1 (`MAPA-SONORO.md`)
+- [ ] Aprovação de Felipe para as fichas das telas e para o mapa sonoro
+- [ ] Telas, fase 2: carregamento, título e passagem entre lugares
+- [ ] Som, fase 2: travessia de prova, com vídeo e áudio
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)
 
@@ -161,7 +170,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Testes e auditorias (fase 10)
 
 - [ ] 30 FPS sustentados na praça da vila ao meio-dia (hoje entre 28 e 31)
-- [ ] FPS medido no Mac em 21/12, janela na frente, meio-dia e qualidade m1: vila 21, Ukhumar praça 47,5, chegada 47,7, Boca do Vento 24,9, Pedras em Pé 32,3, Derradeira 25,1, Sete Selos 27. A vila ficou abaixo dos 28–31 de antes; repetir com a máquina fria
+- [ ] FPS medido no Mac em 21/12, janela na frente, meio-dia e qualidade m1: vila 21, Ukhumar praça 47,5, chegada 47,7, Boca do Vento 24,9, Pedras em Pé 32,3, Derradeira 25,1, Aurelia 27. A vila ficou abaixo dos 28–31 de antes; repetir com a máquina fria
 - [ ] Sessão longa com a máquina quente
 - [x] Controle (gamepad): completo, incluindo mapa, diário, bestiário e cinto por Select + direcional (89h; sem teste no Mac)
 - [x] Toque: joystick, botões, arrastar para olhar e toque duplo para rolar (89h; sem teste no aparelho)

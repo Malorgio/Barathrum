@@ -1,4 +1,4 @@
-/* ==== CÍRCULO ANCESTRAL (antes "Stonerange") ====
+/* ==== CÍRCULO ANCESTRAL ====
    As pedras são fotogrametrias reais, reduzidas para o M1 (de ~1,2 a 2 mil triângulos; versões de ~400 para o anel de fora):
    "Menhirs" por DragonJojo, "Men Marz Menhir" por Loïc Norgeot, "Menhir of Béisenerbierg" por Sascha Schmitz — todos CC BY 4.0, Sketchfab.
    A disposição (anel de pilares com lintéis corridos, ferradura de trílitos, pedra de altar deitada) segue a forma geral dos círculos de sarsen;

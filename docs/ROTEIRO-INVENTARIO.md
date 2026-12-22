@@ -57,7 +57,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.1693.2` | 1693 | os mortos não foram consultados | revisto, mantido |
 | `game-source.1694.1` | 1694 | Mina Abandonada | revisto, mantido |
 | `game-source.1694.2` | 1694 | o sino ainda toca lá embaixo | revisto, mantido |
-| `game-source.1695.1` | 1695 | Catedral Sitiada | revisto, mantido |
+| `game-source.1695.1` | 1695 | Igreja de St. Cuthbert | revisto, mantido |
 | `game-source.1695.2` | 1695 | a fé virou barricada | revisto, mantido |
 | `game-source.1696.1` | 1696 | Masmorra do Castelo | revisto, mantido |
 | `game-source.1696.2` | 1696 | celas de quem tentou sair | revisto, mantido |
@@ -385,7 +385,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.2752.1` | 2752 | Subir à boca da mina | revisto, mantido |
 | `game-source.2802.1` | 2802 | Descer à cripta da capela | revisto, mantido |
 | `game-source.2813.1` | 2813 | Entrar na mina abandonada | revisto, mantido |
-| `game-source.3043.1` | 3043 | A Catedral Sitiada | revisto, mantido |
+| `game-source.3043.1` | 3043 | Igreja de St. Cuthbert | revisto, mantido |
 | `game-source.3043.2` | 3043 | a névoa fecha atrás de você | revisto, mantido |
 | `game-source.3045.1` | 3045 | O Bosque Morto | revisto, mantido |
 | `game-source.3045.2` | 3045 | a névoa fecha atrás de você | revisto, mantido |
@@ -1864,7 +1864,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.9419.2` | 9419 | Sua Cabana | revisto, mantido |
 | `game-source.9420.1` | 9420 | Cripta da Capela | revisto, mantido |
 | `game-source.9420.2` | 9420 | Mina Abandonada | revisto, mantido |
-| `game-source.9420.3` | 9420 | A Catedral Sitiada | revisto, mantido |
+| `game-source.9420.3` | 9420 | Igreja de St. Cuthbert | revisto, mantido |
 | `game-source.9421.1` | 9421 | Masmorra do Castelo | revisto, mantido |
 | `game-source.9421.2` | 9421 | Prisão da Montanha | revisto, mantido |
 | `game-source.9421.3` | 9421 | Casa da Vila | revisto, mantido |
@@ -4707,12 +4707,12 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `85b-salmoura-gente.57.4` | 57 | Minério | revisto, mantido |
 | `85b-salmoura-gente.57.5` | 57 | Erva | revisto, mantido |
 | `85b-salmoura-gente.58.1` | 58 | Salmoura | revisto, mantido |
-| `85b-salmoura-gente.58.2` | 58 | Vila da Neblina | revisto, mantido |
+| `85b-salmoura-gente.58.2` | 58 | Aldermere | revisto, mantido |
 | `85b-salmoura-gente.59.1` | 59 | custa  | revisto, mantido |
 | `85b-salmoura-gente.59.2` | 59 |  dias) | revisto, mantido |
 | `85b-salmoura-gente.59.3` | 59 |  dia) | revisto, mantido |
 | `85b-salmoura-gente.61.1` | 61 | Salmoura | revisto, mantido |
-| `85b-salmoura-gente.61.2` | 61 | Vila da Neblina | revisto, mantido |
+| `85b-salmoura-gente.61.2` | 61 | Aldermere | revisto, mantido |
 | `85b-salmoura-gente.64.1` | 64 | Ninguém rema este barco. | revisto, mantido |
 | `85b-salmoura-gente.64.2` | 64 | Tempestade não. Nem por prata. | revisto, mantido |
 | `85b-salmoura-gente.64.3` | 64 | Com névoa a água fica comprida. Espera abrir. | revisto, mantido |
@@ -5106,7 +5106,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 |---|---:|---|---|
 | `89-vila.46.1` | 46 | A Catedral | revisto, mantido |
 | `89-vila.46.2` | 46 | Ferrugal | revisto, mantido |
-| `89-vila.46.3` | 46 | Sete Selos | revisto, mantido |
+| `89-vila.46.3` | 46 | Aurelia | revisto, mantido |
 | `89-vila.46.4` | 46 | Derradeira | revisto, mantido |
 | `89-vila.46.5` | 46 | Salmoura | revisto, mantido |
 | `89-vila.46.6` | 46 | Ukhumar | revisto, mantido |
@@ -5402,10 +5402,10 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 
 | ID | Linha | Texto atual | Destino |
 |---|---:|---|---|
-| `89h-sistemas.16.1` | 16 | Vila da Neblina | revisto, mantido |
+| `89h-sistemas.16.1` | 16 | Aldermere | revisto, mantido |
 | `89h-sistemas.17.1` | 17 | Salmoura | revisto, mantido |
 | `89h-sistemas.18.1` | 18 | Ferrugal | revisto, mantido |
-| `89h-sistemas.19.1` | 19 | Sete Selos | revisto, mantido |
+| `89h-sistemas.19.1` | 19 | Aurelia | revisto, mantido |
 | `89h-sistemas.20.1` | 20 | Derradeira | revisto, mantido |
 | `89h-sistemas.21.1` | 21 | Ukhumar | revisto, mantido |
 | `89h-sistemas.30.1` | 30 | aqui sobra | revisto, mantido |
@@ -5416,7 +5416,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `89h-sistemas.35.2` | 35 | : sobra | revisto, mantido |
 | `89h-sistemas.37.1` | 37 | sua fama chegou antes | revisto, mantido |
 | `89h-sistemas.38.1` | 38 | preço de conhecido | revisto, mantido |
-| `89h-sistemas.49.1` | 49 | créditos de Sete Selos | revisto, mantido |
+| `89h-sistemas.49.1` | 49 | créditos de Aurelia | revisto, mantido |
 | `89h-sistemas.49.2` | 49 | presentes de Ukhumar | revisto, mantido |
 | `89h-sistemas.51.1` | 51 | Nada a trocar. | revisto, mantido |
 | `89h-sistemas.53.1` | 53 | Faltam cobres: são  | revisto, mantido |
