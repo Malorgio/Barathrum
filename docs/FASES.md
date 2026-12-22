@@ -26,6 +26,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
 | Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
+| Lago da Revelação | 2, lago jogável; a 1 está pronta em prévia | `LAGO-DA-REVELACAO.md`, branch `lago/revelacao` |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
@@ -220,6 +221,10 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 As oito fases estão por fazer. Começa depois da modelagem da ilha e das cidades; a fase 1, só documento, pode ser adiantada.
 
-## 15. Desempenho, por último
+## 15. Lago da Revelação ([LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md))
+
+Tela de início e lugar onde o afogado acorda. Fase 1, concept em 16:9, pronta em prévia. Por fazer: 2. lago jogável; 3. hora e clima; 4. tutorial sem texto; 5. auditoria e encaixe no jogo.
+
+## 16. Desempenho, por último
 
 Meta: 30 FPS sustentados no MacBook Air M1. Nada da ilha, das nuvens ou das cidades novas foi medido com a máquina livre. Medir com uma cópia só do jogo, janela na frente e máquina fria; depois, sessão longa com ela quente.
