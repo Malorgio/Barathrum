@@ -121,6 +121,17 @@ Só na prévia de Derradeira (`previas/derradeira/fase2/fotos/`), ainda fora do 
 - [clay_roof_tiles_03](https://polyhaven.com/a/clay_roof_tiles_03)
 - [brown_mud_03](https://polyhaven.com/a/brown_mud_03)
 
+## Texturas da prévia de Aldermere (Rua do Sal)
+
+Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com), licença CC0. Nenhum download novo: são cópias das que o projeto já tinha.
+- [rough_plaster_brick_04](https://polyhaven.com/a/rough_plaster_brick_04)
+- [damaged_plaster](https://polyhaven.com/a/damaged_plaster)
+- [weathered_brown_planks](https://polyhaven.com/a/weathered_brown_planks)
+- [castle_brick_02_red](https://polyhaven.com/a/castle_brick_02_red)
+- [sandstone_blocks_05](https://polyhaven.com/a/sandstone_blocks_05)
+- [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
+- [brown_mud_leaves_01](https://polyhaven.com/a/brown_mud_leaves_01)
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.
