@@ -69,7 +69,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
    - **Fotos a refazer:** mina, cripta e masmorra (ângulos fracos); os interiores ainda são os antigos.
    - **Visual antigo que ficou:** criação e classe ainda têm caixas; entram na fase 4.
    - **Frase proibida** ("eles não nos prendem…"): fora das telas e das duas falas da abertura, por ordem de Felipe em 22/12. Resta o título "Eles nos devolvem" de um texto do jogo (`game-source.html`, perto da linha 6204), o `README.md` e o `ROTEIRO.md`: só mexer se ele pedir.
-2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
+2. **Telas, fase 3 (HUD): no jogo desde 22/12.** Fotos em `previas/telas-fase3/`. Losango com arma em cima, escudo à esquerda, munição à direita e cinto embaixo; a tocha é uma coisa do cinto (sexto espaço) e a tecla dela continua. Fio de gasto na arma e na tocha, barra fina da armadura abaixo do fôlego, almas em cima à direita, cobres só na mochila e no mercado, estado em ícone com a palavra por 2 s, barra do chefe fina. Fila única em `89za-fila.js`: fala, aviso, lugar, dica, objetivo, um texto por vez; o convite de interação não é mais apagado por aviso. A conta do dado saiu da luta. Falta: ver numa luta de chefe de verdade, controle, tutorial do começo, ícone no aviso de item recebido e desgaste do escudo (o jogo não tem esse dado). A seguir, fase 4: mochila, mapa, diálogo e as outras telas.
 3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:
    1. Monte a prévia numa pasta vazia: `python3 previas/ilha-fase2/remenda.py` e depois `python3 previas/ilha-fase2/monta.py <pasta>` (a pasta é apagada antes).
    2. Fotografe a garganta do Degelo (−2900, −1300), o vau (1240, 906), a gruta (1652, 1513) e os biomas: brejo (−2520, 2200), cinza (5650, −2700), areia (5940, 2900), gelo (720, −2600). Olhe se a borda reta entre o chão de perto e o de longe sumiu, a partir de (3700, −2430).
@@ -84,7 +84,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
-11. **Título de lugar:** depois de dois teleportes seguidos, o nome novo aparece por cima do antigo.
+11. **Título de lugar:** resolvido em 22/12 pela fila única (dois lugares seguidos, só o segundo aparece).
 12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
 
 ## Branches antigas

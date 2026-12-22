@@ -81,7 +81,29 @@
   #bossBar .bar{height:14px!important;padding:2px!important;box-sizing:border-box!important;background:linear-gradient(#0b0908,#120e0d) content-box,linear-gradient(#a7b2b7,#5c6b74 45%,#38434a) border-box!important;box-shadow:0 0 0 1px #060504,0 2px 5px rgba(0,0,0,.85),inset 0 1px 0 rgba(234,226,210,.35)!important;border:0!important}
   #bossBar #bossHp{background:linear-gradient(rgba(234,226,210,.28),transparent 50%),linear-gradient(#a8352c,#7a1d1f 50%,#43100f)!important}
   #bossName{font:500 16px Cinzel,serif!important;letter-spacing:.06em!important;text-transform:none!important;color:#ece4d1!important;text-shadow:0 1px 3px #000!important}
-  #v8ouve{bottom:31%!important}
+  #v8ouve{bottom:36%!important}
+  /* ---- fase 3: medidas em proporção da tela; arma em cima, escudo à esquerda, munição à direita, cinto embaixo ---- */
+  #hx{--u:calc(var(--v8esc,1)*1vh);font-size:calc(var(--u)*1.6)}
+  #hx .vit{left:3vw;top:4.4vh}#hx .b{margin:0 0 calc(var(--u)*.55)}#hx .hp{height:calc(var(--u)*.62)}#hx .st{height:calc(var(--u)*.46)}#hx .to,#hx .arm{height:calc(var(--u)*.3)}
+  #hx .arm i{background:#a98755}#hx .arm.meio i{background:#d0963a}#hx .arm.fim i{background:#a8322a}
+  #hx .est{gap:calc(var(--u)*.9);margin-top:calc(var(--u)*.7);height:calc(var(--u)*2.4)}#hx .est svg{width:calc(var(--u)*2);height:calc(var(--u)*2)}#hx .est span{font-size:calc(var(--u)*1.7);gap:0}#hx .est em{padding-left:0}#hx .est span.novo em{padding-left:.4em}
+  #hx .cruz{--c:calc(var(--u)*5.2);--p:calc(var(--u)*6.5);left:calc(3vw + var(--u)*2.6);bottom:8.6vh;width:calc(var(--c) + var(--p));height:calc(var(--c) + var(--p))}
+  #hx .sl{width:var(--c);height:var(--c);background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.45)}
+  #hx .sl.d{left:var(--p)}#hx .sl.e{top:var(--p)}#hx .sl.b{left:var(--p);top:var(--p)}
+  #hx .sl img{width:88%;height:88%;filter:brightness(1.35) drop-shadow(0 1px 2px rgba(0,0,0,.7))}#hx .sl svg{width:46%;height:46%}#hx .sl em{font-size:calc(var(--u)*1.55)}#hx .sl kbd{font-size:calc(var(--u)*1.12);color:#b9ad92}
+  #hx .sl.c kbd{top:-1%}#hx .sl.e kbd{left:-1%}#hx .sl.d kbd{right:-1%}#hx .sl.b kbd{bottom:-1%}
+  #hx .sl.nada{background:rgba(8,7,6,.2);box-shadow:inset 0 0 0 1px rgba(226,212,178,.16)}#hx .sl.nada .in{display:none}
+  /* gasto de cada coisa: fio na beira de baixo do losango */
+  #hx .sl .du{position:absolute;left:0;right:0;bottom:calc(var(--u)*-.62);height:max(2px,calc(var(--u)*.24));background:rgba(8,7,6,.7)}#hx .sl .du i{position:absolute;inset:0;transform-origin:0 50%;background:#a98755}#hx .sl .du.meio i{background:#d0963a}#hx .sl .du.fim i{background:#b8382c}
+  #hx .prox{left:calc(3vw - var(--u)*.2);bottom:6.6vh;width:calc(var(--u)*2.2);height:calc(var(--u)*2.2)}#hx .prox img{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2)}
+  #hx .nome{left:3vw;width:calc(var(--u)*16.9);bottom:3.2vh}#hx .nome .it{font-size:calc(var(--u)*1.75)}#hx .nome .it small{font-size:calc(var(--u)*1.4)}
+  #hx .alm{right:3vw;top:3.9vh;bottom:auto;padding:0;background:none}#hx .alm b{font-size:calc(var(--u)*2.5)}#hx .alm small{display:none}
+  #hx .obj2{right:3vw;top:8.4vh;max-width:36vh}#hx .obj2 small{display:none}#hx .obj2 p{font-size:calc(var(--u)*1.85)}
+  #prompt,body #prompt{background:none!important;padding:0 0 .7vh!important;bottom:23vh!important}
+  #prompt::after{content:'';position:absolute;left:-3vh;right:-3vh;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(226,208,172,.5),transparent)}
+  #bossBar,body #bossBar{width:40vw!important;bottom:13vh!important;text-align:left!important}
+  #bossBar .bar{height:max(5px,.62vh)!important;padding:0!important;background:rgba(10,9,8,.6)!important;box-shadow:0 0 0 1px rgba(0,0,0,.8)!important}#bossBar #bossHp{background:#9c2f26!important}
+  #bossName{font:400 2vh/1 Cinzel,serif!important;text-align:left!important;margin:0 0 .9vh!important}
   `;document.head.appendChild(css);
 
   const NS='http://www.w3.org/2000/svg';
@@ -122,17 +144,17 @@
     crav(92,6)+crav(178,92)+crav(92,178)+crav(6,92)+
     '<g transform="translate(92 92)"><path d="M0 -7 7 0 0 7 -7 0Z" fill="url(#hxB)" stroke="#060504"/><path d="M0 -4.2 4.2 0 0 4.2 -4.2 0Z" fill="#973029"/><path d="M0 -4.2 -4.2 0 0 0Z" fill="#d09a90"/></g></svg>';
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec"><div class="b hp"><u></u><i></i></div><div class="b st"><u></u><i></i></div><div class="b to off"><i></i></div><div class="est"></div></div>'+
+  hx.innerHTML='<div class="vit rec"><div class="b hp"><u></u><i></i></div><div class="b st"><u></u><i></i></div><div class="b arm"><i></i></div><div class="b to off"><i></i></div><div class="est"></div></div>'+
     '<div class="bus"><div class="lin"></div><div class="r"></div><div class="obj"></div></div><div class="busD"><span class="dist"></span><span class="tp"></span></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="prox"><div class="in"></div></div>'+
     '<div class="nome"><div class="it"></div><div class="ar"></div></div>'+
     '<div class="alm"><b><svg viewBox=\"0 0 40 40\"><defs><radialGradient id=\"hxL\" cx=\".45\" cy=\".4\" r=\".6\"><stop offset=\"0\" stop-color=\"#f6f1e6\"/><stop offset=\".5\" stop-color=\"#b9c2c7\"/><stop offset=\"1\" stop-color=\"#4b555b\"/></radialGradient></defs><circle cx=\"20\" cy=\"20\" r=\"18.5\" fill=\"#070606\" stroke=\"url(#hxA)\" stroke-width=\"3\" filter=\"url(#hxF)\"/><g filter=\"url(#hxF)\"><path d=\"M26.5 12.5c-3.2-3.4-9.8-3.2-12.6 1.2-2.7 4.4-.3 10 4.6 10.4 4 .3 6.2-3.6 4-6.2-1.7-2-5.1-1-4.6 1.3\" fill=\"none\" stroke=\"url(#hxL)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M10.5 25.5c3.4 4.8 11 6.2 16 2.2\" fill=\"none\" stroke=\"url(#hxL)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/></g></svg><span>0</span></b><span class="fio"></span><small></small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),est:$('.est'),rosa:$('.bus .r'),obj:$('.bus .obj'),dist:$('.busD .dist'),tp:$('.busD .tp'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b span'),als:$('.alm small')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),rosa:$('.bus .r'),obj:$('.bus .obj'),dist:$('.busD .dist'),tp:$('.busD .tp'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b span'),als:$('.alm small')};
   const SL={c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')};
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
-  const hp=barra(B.hp),st=barra(B.st),to=barra(B.to);
+  const hp=barra(B.hp),st=barra(B.st),to=barra(B.to),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
   const larg=(o,w)=>{w=Math.round(w);if(o.w!==w){o.el.style.width=w+'px';o.w=w;}};
   const enche=(o,f,dt)=>{f=Math.max(0,Math.min(1,f));if(f<o.f-.002)o.t=.6;o.f=f;o.v.style.transform='scaleX('+f.toFixed(4)+')';
     if(!o.r)return;if(o.rv<f)o.rv=f;else if((o.t-=dt)<=0)o.rv=Math.max(f,o.rv-dt*.45);o.r.style.transform='scaleX('+o.rv.toFixed(4)+')';};
@@ -142,7 +164,7 @@
   {let h='';for(let k=-1;k<=1;k++)for(let a=0;a<360;a+=15){const x=(a+k*360)*PX;h+=NOMES[a]!=null?'<b class="'+(a%90?'':'c')+'" style="left:'+x+'px">'+NOMES[a]+'</b>':'<i style="left:'+x+'px"></i>';}B.rosa.innerHTML=h;}
   const tec=id=>V8.tecla?(V8.tecla(id)||'').replace(/^Seta /,'').replace(/^Clique do meio$/,'M3'):'';
   const slot=(el,k)=>{if(el.k===k.key)return;el.k=k.key;
-    el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>';
+    el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>'+(k.du!=null?'<div class="du'+(k.du<.25?' fim':k.du<.5?' meio':'')+'"><i style="transform:scaleX('+k.du+')"></i></div>':'');
     el.classList.toggle('vz',!!k.vz);el.classList.toggle('aceso',!!k.aceso);};
   const ESC={pequeno:'Escudo pequeno',broquel:'Broquel',grande:'Escudo grande',torre:'Pavês'};
   let almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0,tpAnt='',tpT=0,yaw0=0;
@@ -150,15 +172,16 @@
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
-    larg(hp,Math.min(460,150+p.maxHp*1.7));larg(st,Math.min(420,130+p.maxSt*1.5));
+    const U=innerHeight/900*(settings.uiScale||1);larg(hp,U*Math.min(460,150+p.maxHp*1.7));larg(st,U*Math.min(420,130+p.maxSt*1.5));
+    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,U*170);enche(arm,af,dt);gasto(B.am,af);
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
-    const acesa=p.torchOn||p.weapon==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,200);enche(to,(p.torch||0)/240,dt);}
+    const acesa=p.torchOn||p.weapon==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,innerHeight*.2);enche(to,(p.torch||0)/240,dt);}
     /* estados: pictograma sempre, palavra só quando acabou de aparecer */
     const L=[];if(p.wet>40)L.push('molhado');if(p.cold>60)L.push('gelando');if(p.bleed>0)L.push('sangrando');if(p.hunger<25)L.push('faminto');if(p.thirst<25)L.push('sede');if(V8.agachado)L.push('furtivo');
     const now=performance.now();for(const k of L)if(!estados.has(k))estados.set(k,now);for(const k of[...estados.keys()])if(!L.includes(k))estados.delete(k);
-    const chave=L.map(k=>k+(now-estados.get(k)<3500?'+':'')).join();if(chave!==estAnt){estAnt=chave;
-      B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<3500?'novo':'')+'">'+svg(k)+'<em>'+({sede:'com sede'}[k]||k)+'</em></span>').join('');}
+    const chave=L.map(k=>k+(now-estados.get(k)<2000?'+':'')).join();if(chave!==estAnt){estAnt=chave;
+      B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2000?'novo':'')+'">'+svg(k)+'<em>'+({sede:'com sede'}[k]||k)+'</em></span>').join('');}
     /* fora de luta e inteiro, as barras se recolhem */
     const luta=(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead)||p.atkT>0||p.blocking||(V8.perigo&&V8.perigo>0);
     if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;B.vit.classList.toggle('fora',calmoT>5);
@@ -172,18 +195,17 @@
     /* o tempo só aparece quando muda */
     const wx=document.getElementById('solarWx'),tpx=(wx&&wx.textContent)||'';if(tpx!==tpAnt){tpAnt=tpx;tpT=6;B.tp.textContent=tpx;}tpT-=dt;B.tp.classList.toggle('ve',tpT>0);
     /* objetivo: acende quando muda, esmaece depois */
-    const qt=document.getElementById('questTxt'),ot=(qt&&qt.textContent||'').trim();if(ot!==objAnt){objAnt=ot;objT=9;B.obp.textContent=ot;}objT-=dt;B.ob.classList.toggle('vazio',!ot);B.ob.classList.toggle('calmo',objT<=0);
-    /* cruz: ↑ munição · ← escudo · → arma · ↓ cinto */
+    const qt=document.getElementById('questTxt'),ot=(qt&&qt.textContent||'').trim();if(ot!==objAnt){objAnt=ot;objT=5;B.obp.textContent=ot;}/* o objetivo é o último da fila: espera a tela calar */const vez=!V8.fila||V8.fila.livre;if(vez)objT-=dt;B.ob.classList.toggle('vazio',!ot);B.ob.classList.toggle('calmo',objT<=0||!vez);
+    /* losango: ↑ arma · ← escudo · → munição · ↓ cinto (a tocha é uma coisa do cinto) */
     const w=WEAPONS[p.weapon]||{},am=w.ammo?(p[w.ammo]|0):null;
-    slot(SL.c,w.ammo?{key:'c'+w.ammo+am+tec('municao'),ic:'vazio',img:w.ammo==='bolts'?'c:bolts':w.ammo==='arrows'?'c:arrows':'c:stones',n:am,vz:am===0,kbd:tec('municao')}:
-      {key:'t'+(p.torchOn?1:0)+Math.ceil((p.torch||0)/24)+tec('tocha'),ic:'tocha',img:'w:tochaArma',n:p.torch>0?Math.ceil(p.torch/24):null,vz:!(p.torch>0),aceso:!!p.torchOn,kbd:tec('tocha')});
+    SL.d.classList.toggle('nada',!w.ammo);if(w.ammo)slot(SL.d,{key:'c'+w.ammo+am+tec('municao'),ic:'vazio',img:w.ammo==='bolts'?'c:bolts':w.ammo==='arrows'?'c:arrows':'c:stones',n:am,vz:am===0,kbd:tec('municao')});
     const sh=p.shieldType||'pequeno';slot(SL.e,{key:'e'+sh+tec('escudo'),ic:'vazio',img:'s:'+sh,kbd:tec('escudo')});
     const du=typeof durability!=='undefined'&&durability[p.weapon]!=null&&typeof weaponMaxDur==='function'?Math.max(0,Math.min(1,durability[p.weapon]/weaponMaxDur(p.weapon))).toFixed(2):null;
-    slot(SL.d,{key:'d'+p.weapon+tec('arma'),ic:'vazio',img:'w:'+p.weapon,kbd:tec('arma')});
+    slot(SL.c,{key:'d'+p.weapon+du+tec('arma'),ic:'vazio',img:'w:'+p.weapon,kbd:tec('arma'),du});
     const CT=V8.cinto,ci=CT&&CT[V8.cintoI|0];
-    if(ci){const n=ci.n(),nome=typeof ci.nome==='function'?ci.nome():ci.nome;slot(SL.b,{key:'b'+(ci.k||ci.id)+n+tec('usar'),ic:'vazio',img:ci.k,n,vz:n<=0,kbd:tec('usar')});
+    if(ci){const n=ci.n(),nome=typeof ci.nome==='function'?ci.nome():ci.nome;const toc=ci.k==='w:tochaArma';slot(SL.b,{key:'b'+(ci.k||ci.id)+n+tec('usar')+(toc&&p.torchOn?1:0),ic:'vazio',img:ci.k,n:toc?null:n,vz:n<=0,aceso:toc&&p.torchOn,kbd:tec('usar'),du:toc?Math.min(1,(p.torch||0)/240).toFixed(2):null});
       const px=CT[((V8.cintoI|0)+1)%CT.length],pk=px&&px!==ci?px.k:'';const PX_=document.querySelector('#hx .prox .in');if(PX_.k!==pk){PX_.k=pk;PX_.innerHTML=pk&&V8.img?V8.img(pk):'';}
-      const t=nome+'<small>×'+n+'</small>';if(B.it.t!==t)B.it.innerHTML=B.it.t=t;}
+      const t=nome+(toc?'':'<small>×'+n+'</small>');if(B.it.t!==t)B.it.innerHTML=B.it.t=t;}
     /* o nome da arma aparece ao trocar, depois some */
     const an=(w.name||'')+(ESC[sh]?' · '+ESC[sh]:'');if(an!==armaAnt){armaAnt=an;armaT=5;B.ar.textContent=an;}armaT-=dt;B.ar.classList.toggle('calmo',armaT<=0&&!luta);
     /* almas */

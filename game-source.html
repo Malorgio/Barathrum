@@ -1804,7 +1804,7 @@ function showDialogue(name,text){
   document.getElementById('dialogue').style.opacity=1;dlgTimer=4.2;
 }
 function showLocation(zone){
-  const z=ZONES[zone];if(!z)return;
+  const z=ZONES[zone];if(!z)return;if(typeof V8!=='undefined'&&V8.fila)return V8.fila.lugar(z.name,z.sub);
   document.getElementById('locName').textContent=z.name;
   document.getElementById('locSub').textContent=z.sub;
   document.getElementById('loc').style.opacity=1;locTimer=3.4;
@@ -3102,9 +3102,7 @@ function activateZone(hz,force){
     !(kind==='ogroMaior'&&defeatedZoneBosses.has('ogroMaior'))&&
     !(kind==='tentacularMaior'&&defeatedZoneBosses.has('tentacularMaior')));
   if(!force){
-    document.getElementById('locName').textContent=hz.name;
-    document.getElementById('locSub').textContent=hz.sub;
-    document.getElementById('loc').style.opacity=1;locTimer=3.4;
+    if(typeof V8!=='undefined'&&V8.fila)V8.fila.lugar(hz.name,hz.sub);
     bellTone(73,2.6,0.22);fogBump=1;
     const bossLines={covil:'Quem conta meu ouro sem permissão, vira parte do monte.',
       castelo:'O castelo caiu. A guarda, não.',
@@ -4530,7 +4528,7 @@ function tryRest(){
   if(player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<3.4)
     restAt(0,0,'a fogueira da vila');}
 function flashPromptOnce(key,msg){if(!survWarn[key]){survWarn[key]=true;flashPrompt(msg);}}
-function flashPrompt(t){const el=document.getElementById('prompt');el.textContent=t;el.style.opacity=1;promptTimer=2.4;}
+function flashPrompt(t){if(typeof V8!=='undefined'&&V8.fila)return V8.fila.aviso(t);const el=document.getElementById('prompt');el.textContent=t;el.style.opacity=1;promptTimer=2.4;}
 /* dica que só aparece na primeira vez, guardada no aparelho */
 function dicaUmaVez(k,t){try{const s=JSON.parse(localStorage.getItem('barathrum.dicas')||'{}');if(s[k])return;s[k]=1;localStorage.setItem('barathrum.dicas',JSON.stringify(s));}catch(e){}flashPrompt(t);}
 
@@ -5640,7 +5638,7 @@ function updateOnboarding(dt){
 /* ---------- números de dano / fases de chefe ---------- */
 const dmgNums=[];
 function spawnDmgNum(e,dmg,crit,back,label){
-  if(!settings.dmgNum)return;
+  if(!settings.dmgNum||!dmg)return;label='';/* só o dano; a conta do dado não vai à tela */
   const el=document.createElement('div');
   el.className='dmgNum'+(crit?' crit':'')+(back?' back':'');
   el.textContent=label?dmg+'  ·  '+label:dmg;
@@ -9434,7 +9432,8 @@ function updateArea(dt){
   const a=currentArea();
   if(a.id!==player.area&&areaCooldown<=0&&started){
     player.area=a.id;areaCooldown=6;
-    if(player.zone==='vila'){
+    if(player.zone==='vila'&&typeof V8!=='undefined'&&V8.fila)V8.fila.lugar(a.name,'');
+    else if(player.zone==='vila'){
       let at=document.getElementById('areaTitle');
       if(!at){at=document.createElement('div');at.id='areaTitle';
         at.style.cssText='position:fixed;left:0;right:0;top:18%;text-align:center;'+

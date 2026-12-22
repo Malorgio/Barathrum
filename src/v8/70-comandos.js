@@ -44,6 +44,7 @@
   const pula=()=>{if(player.rollT>0||player.atkT>0||player.healT>0||V8.pulo>0||player.swimming||V8.carga||V8.px.peso>.3)return;const c=8*ARMORS[player.armor].stam;if(player.st<c)return flashPrompt('Sem fôlego.');player.st-=c;pv=4.9*(encumbrance()>1?.8:1)*(ARMORS[player.armor].weight==='pesado'?.88:1);pulando=true;V8.pulo=.01;V8.agachado=false;V8.som('asas',player.pos.x,player.pos.z,{v:.10,rate:.7});};
   /* o cinto: até seis coisas à mão */
   const CT=V8.cinto=[{id:'curativo',n:()=>player.bandage+player.herb,nome:()=>player.bandage>0?'Curativo':'Erva',usa:()=>tryHeal()},{id:'comida',n:()=>player.food,nome:'Pão',usa:()=>V8.faz('comendo',1.7,()=>consume('food'))},{id:'agua',n:()=>player.water,nome:'Cantil',usa:()=>V8.faz('bebendo',1.3,()=>consume('water'))},{id:'assado',n:()=>player.kit.carneAssada+player.kit.sopa+player.kit.racao,nome:'Refeição',usa:()=>V8.faz('comendo',2.1,()=>eatKit())},{id:'remedio',n:()=>player.kit.remedio,nome:'Remédio',usa:()=>V8.faz('tomando remédio',1.8,()=>useRemedio())}];V8.cintoI=0;
+  V8.usaTocha=()=>R.tocha();
   const roda=d=>{for(let k=1;k<=CT.length;k++){const i=(V8.cintoI+d*k+CT.length*9)%CT.length;if(CT[i].n()>0||k===CT.length){V8.cintoI=i;break;}}V8.cintoT=3;if(V8.pintaCinto)V8.pintaCinto();};
   const R={pular:pula,rolar:()=>rola(null),agachar:()=>{if(cfg.segura.agachar)V8.agachado=true;else V8.agachado=!V8.agachado;},
    atacar:()=>{if(V8.fazendo&&V8.fazendo())return;atkDown=performance.now();pressT=atkDown;player.charging=true;},
