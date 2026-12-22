@@ -1,6 +1,6 @@
 """Gera index.html e mac/app/index.html (código) e mac/app/dados/*.js (texturas, modelos, sons) a partir de
 game-source.html + src/telas + src/v8/*.js + assets/ + three.module.js."""
-import base64, glob, json, os, re
+import base64, glob, json, os, re, shutil
 
 html = open('game-source.html', encoding='utf8').read()
 three = open('three.module.js', encoding='utf8').read()
@@ -60,6 +60,9 @@ for p in glob.glob('mac/app/dados/*.js'):
 for n, t in dados.items():
     p = 'mac/app/dados/' + n + '.js'
     if not os.path.exists(p) or open(p, encoding='utf8').read() != t: open(p, 'w', encoding='utf8').write(t)
+# O laço do lago (carregamento e título) é um arquivo de vídeo solto: toca enquanto o jogo monta, sem pesar no HTML.
+if not os.path.exists('mac/app/dados/lago.mp4') or open('mac/app/dados/lago.mp4', 'rb').read() != open('assets/telas/lago.mp4', 'rb').read():
+    shutil.copyfile('assets/telas/lago.mp4', 'mac/app/dados/lago.mp4')
 # O index.html da raiz usa a mesma pasta de dados, para não guardar tudo em dobro.
 for out, base in (('index.html', 'mac/app/dados/'), ('mac/app/index.html', 'dados/')):
     open(out, 'w', encoding='utf8').write(html.replace('@DADOS@', base))

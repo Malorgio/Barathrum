@@ -73,7 +73,9 @@
   const VIVOS=new Set();
   const toca=(k,nome,o={})=>{if(!CL[nome])return;const a=k.an||(k.an={w:0});Object.assign(a,{nome,t:o.t||0,loop:o.loop??/_Loop$/.test(nome),depois:o.depois||null,alvo:o.peso??1,vel:o.vel||1,entra:o.entra||.25,fim:o.fim||null,bracos:o.bracos??true});VIVOS.add(k);};
   const solta=(k,dur=.35)=>{if(k.an){k.an.alvo=0;k.an.entra=dur;}};
-  V8.anima={toca,solta,clipes:CL,ativo:k=>!!(k.an&&k.an.w>.01),nome:k=>k.an&&k.an.w>.01?k.an.nome:null};
+  /* uma pose só, num corpo só, sem o resto do mundo andar: é o que o retrato da criação usa */
+  const posa=(k,nome,t)=>{if(!CL[nome]||!k.m8)return;const an=k.an;k.an={nome,w:0};amostra(CL[nome],t,true);aplica(k,1);k.an=an;};
+  V8.anima={posa,toca,solta,clipes:CL,ativo:k=>!!(k.an&&k.an.w>.01),nome:k=>k.an&&k.an.w>.01?k.an.nome:null};
 
   const _p=V8.poseAll;
   V8.poseAll=function(dt){_p(dt);if(!(dt>0))return;dt=Math.min(dt,.05);

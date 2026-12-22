@@ -1,5 +1,5 @@
 /* ---------- TÍTULO, TELAS DO TÍTULO E PASSAGEM (telas, fase 2; prévia aprovada em 22/12/2026) ----------
-   Uma cena só: a foto do carregamento (src/telas/carga.html) continua atrás do título, e o nome e o
+   Uma cena só: o lago do carregamento (src/telas/carga.html) continua atrás do título, e o nome e o
    menu surgem. Sem caixa: o foco é uma faixa de luz. A tela velha (#title) continua no documento, escondida: os
    botões dela ainda guardam o save, a criação e o começo do jogo, e o menu novo aperta esses botões. */
 {
@@ -8,14 +8,13 @@
   body #title{display:none!important}
   #tt{position:fixed;inset:0;z-index:20;font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;-webkit-font-smoothing:antialiased;cursor:default;visibility:hidden;opacity:0;overflow:hidden;user-select:none;-webkit-user-select:none}
   body.v8tit #tt{visibility:visible;opacity:1}body.v8cria #tt{visibility:hidden}body.v8cria #tt *{visibility:hidden!important}
-  #tt .som{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,5,8,.66),rgba(6,5,8,.34) 34%,transparent 58%),linear-gradient(0deg,rgba(5,4,5,.55),transparent 30%);opacity:0;transition:opacity 1.6s}body.v8tit #tt .som{opacity:1}
   #tt .nome{position:absolute;left:7vw;top:13vh;margin:0 0 0 -.05em;font:400 7.4vw/1 Cinzel,serif;letter-spacing:.02em;opacity:0;transition:opacity 1.8s .3s;color:transparent;
     background:linear-gradient(180deg,#f4f0e6 12%,#cfd1cd 32%,#8d959a 49%,#5a6167 53%,#b9b3a4 60%,#96907f 78%,#5d574c 92%);-webkit-background-clip:text;background-clip:text;
     filter:drop-shadow(0 .1vh 0 rgba(0,0,0,.9)) drop-shadow(0 .5vh .5vh rgba(0,0,0,.55)) drop-shadow(0 0 5vh rgba(10,8,12,.55))}
   #tt[data-t=titulo] .nome{opacity:1}
   #tt .menu{position:absolute;left:7vw;bottom:9vh;width:min(27vw,52vh);opacity:0;visibility:hidden;transition:opacity 1.2s 1s,visibility 0s 1s}#tt[data-t=titulo] .menu{opacity:1;visibility:visible}
   #tt.ja .nome,#tt.ja .menu{transition-duration:.45s;transition-delay:0s}
-  #tt .i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:#aaa08e;text-align:left;font:400 2.75vh/1 Alegreya,serif;padding:1.35vh 0;cursor:pointer;outline:0;text-shadow:0 .15vh .5vh #000,0 0 1.6vh rgba(0,0,0,.7);transition:color .18s}
+  #tt .i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:#cbc2b0;text-align:left;font:400 2.75vh/1 Alegreya,serif;padding:1.35vh 0;cursor:pointer;outline:0;text-shadow:0 .1vh .3vh #000,0 0 .9vh rgba(0,0,0,.85),0 0 2vh rgba(0,0,0,.6);transition:color .18s}
   #tt .i::before{content:'';position:absolute;inset:0 -3vw 0 -5vw;pointer-events:none;background:linear-gradient(90deg,transparent,var(--luz) 24%,rgba(236,205,150,.09) 62%,transparent);opacity:0;transition:opacity .22s;z-index:-1}
   #tt .i::after{content:'';position:absolute;left:-5vw;right:-3vw;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--fio) 26%,transparent 88%);opacity:0;transition:opacity .22s}
   #tt .i.f{color:#fff6e2}#tt .i.f::before,#tt .i.f::after{opacity:1}
@@ -45,7 +44,7 @@
   `;document.head.appendChild(css);
 
   /* ================= A TELA ================= */
-  const TT=document.createElement('div');TT.id='tt';TT.innerHTML='<div class="som"></div><h1 class="nome">BARATHRUM</h1><nav class="menu" aria-label="Menu principal"></nav>'+
+  const TT=document.createElement('div');TT.id='tt';TT.innerHTML='<h1 class="nome">BARATHRUM</h1><nav class="menu" aria-label="Menu principal"></nav>'+
     '<section class="tela comandos"><h1 class="h">Comandos</h1><div class="cols"></div><div class="pe"><b>Esc</b> volta</div></section>'+
     '<section class="tela config"><h1 class="h">Configurações</h1><div class="op"></div><div class="pe"><b>↑ ↓</b> escolhe &nbsp; <b>← →</b> muda &nbsp; <b>Esc</b> volta<i role="status"></i></div></section>'+
     '<section class="tela creditos"><h1 class="h">Quem fez</h1><div class="rolo"><div class="cr"></div></div><div class="pe"><b>Esc</b> volta</div></section>';
@@ -100,7 +99,7 @@
   V8.padTitulo=(s,volta)=>{if(!naTela())return false;if(volta){if(tela!=='titulo')abre('titulo');return true;}if(s[1]){if(tela==='creditos')cy+=s[1]*innerHeight*.08;else foca(qual()+s[1]);}else{const i=itens[qual()];if(i&&i._muda)i._muda(s[0]);}return true;};
 
   /* ================= A CENA ATRÁS =================
-     É a foto do carregamento (#cg, em src/telas/carga.html), com a chama viva por cima. O mundo não anda nem é desenhado
+     É o laço do lago (#cg, em src/telas/carga.html). O mundo não anda nem é desenhado
      enquanto o título está na tela: a vila do jogo ainda é a antiga, e assim ela não aparece aqui. */
   const cena=()=>!started&&!V8.foto&&__carga.fase==='pronto'&&!velho.classList.contains('hidden');
   const _us=updateSystems;updateSystems=function(dt){if(!cena())_us(dt);};const _rr=renderer.render;let volta=0;renderer.render=function(sc,c){if(c===camera&&cena())return;_rr.call(renderer,sc,c);if(volta&&c===camera&&!--volta)__carga.apaga();};
