@@ -37,7 +37,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ferrugal | o trecho da fase 2; sem anões (decidido em 22/12, ver `RECRIACAO.md`); galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
 | Derradeira | começar a fase 3 (a fase 2, poço e estalagem, está em prévia); portão com postigo destrancado; padre que chegou depois | `DERRADEIRA-FORTIFICADA.md` (seção "Estado para continuar"), `DERRADEIRA-FASE2.md`, `previas/derradeira/` |
-| Salmoura | planta e clima; farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
+| Salmoura | a fase 4 (interiores, maré, noite e som); baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | planta; o lugar, entre três; como o barco chega a Salmoura; rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik/` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
@@ -87,7 +87,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
    - **Peso:** de 5,8 para 3,4 milhões de vértices; pacote de 30 MB em `mac/app/dados/aurelia.js`, carregado só perto da cidade. Vista mais pesada: a via vista do portão, 1,58 milhão de triângulos e 580 desenhos.
    - **Conferido:** 15 lugares e 10 moradas alcançáveis a pé; rotas dos dez moradores; estrada, escadas, nave, claustro e bairros andados; portão que fecha às 22h30 e abre para quem assina a dívida; câmbio; porão de ida e volta e a água voltando à fonte; personagem novo, salvar e Continuar dentro da cidade.
    - **Falta:** FPS com o Mac livre (em 22/12, com outras sessões ocupando o Mac: 35 a 42 ms por quadro com a cidade e 30 a 35 sem ela em 1920×1080, ou seja, 24 a 28 FPS; a cidade custa 5 a 7 ms, o mesmo que Ukhumar); casas sem interior; `ferramentas/assados` precisa ser refeito se o relevo da ilha mudar; o musgo alaranjado da estrada na chegada; a fonte, que na prévia aprovada tem seis bicas correndo e no jogo está toda seca até o fim da missão; refazer o teste da luta do porão.
-   Depois dela: as outras cinco têm só trecho pronto e pedem a fase 3 antes. Salmoura está sendo feita em prévia na sessão do lago (`salmoura/canal-do-sino`); os arredores das sete cidades, em sessão própria (`arredores/mapa`).
+   Depois dela: as outras cinco têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas (as falas já citam a fonte nova).
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
