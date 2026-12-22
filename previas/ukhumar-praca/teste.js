@@ -1,0 +1,12 @@
+/* Testes da praça: colisão contra a geometria real e tempo de quadro. Uso: (await import('/previas/ukhumar-praca/teste.js')).colisao(P) */
+export const colisao=P=>{const{THREE,chao}=P,pa=.25,K=(i,j)=>i+','+j,V=new Map(),F=[[Math.round(-42/pa),Math.round(3/pa)]];V.set(K(...F[0]),chao(-42,3));
+  while(F.length){const[i,j]=F.pop(),y=V.get(K(i,j));for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const k=K(i+a,j+b);if(V.has(k))continue;const h=chao((i+a)*pa,(j+b)*pa);if(h===null||h===undefined||Math.abs(h-y)>.5)continue;V.set(k,h);F.push([i+a,j+b]);}}
+  const chega=(x,z)=>V.has(K(Math.round(x/pa),Math.round(z/pa))),R={celulas:V.size,sim:{},nao:{}};
+  for(const[n,x,z]of[['mercado oeste',-26,-18.5],['mercado leste',20,-18.5],['escribas',-14.5,18.5],['oferendas',10,17.5],['via norte',0,-4.5],['via sul',0,4.5],['ponte1',-14,0],['ponte2',4,0],['ponte3',20,0],['rua norte',0,-9.5],['rua sul',0,9.5],['lateral norte',43.5,-26],['lateral sul',43.5,26],['terraço 1',72,9],['terraço 2',80,-7],['topo do zigurate',87,0]])R.sim[n]=chega(x,z);
+  for(const[n,x,z]of[['agua',-5,0],['agua2',12,1],['guarda-corpo',0,6.7],['muro',52,8],['fora oeste',-50,0],['fachada',0,-26]])R.nao[n]=chega(x,z);
+  /* o piso calculado bate com o que se vê? */
+  P.tudo();const A=[...V.keys()],rc=new THREE.Raycaster(),M=[];P.cena.traverse(o=>{if(o.isInstancedMesh)o.boundingSphere=null;if(o.isMesh&&o.visible&&!/pano|queda|agua/.test(o.name)&&!(o.material.transparent))M.push(o);});const E=[];let n=0;const t=performance.now();
+  for(let s=0;s<A.length&&performance.now()-t<45000;s+=Math.max(1,A.length/700|0)){const[i,j]=A[(s*7919)%A.length].split(',').map(Number),x=i*pa+.03,z=j*pa+.02,y=V.get(K(i,j));rc.set(new THREE.Vector3(x,y+1.6,z),new THREE.Vector3(0,-1,0));rc.far=4;const h=rc.intersectObjects(M,false)[0];n++;const d=h?h.point.y-y:-9;if(Math.abs(d)>.16)E.push([+x.toFixed(1),+z.toFixed(1),+y.toFixed(2),+d.toFixed(2),h?h.object.name.slice(0,14):'vazio']);}
+  R.amostras=n;R.fora=E.length;R.lista=E.slice(0,45);return R;};
+export const tempo=(P,V,seg=2.2)=>{const g=P.ren.getContext(),b=new Uint8Array(4),O={};for(const n in V){const r=P.vista(...V[n]),T=[];let t0=performance.now();while(performance.now()-t0<seg*1000){const a=performance.now();P.quadro(a/1000);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,b);T.push(performance.now()-a);}T.sort((x,y)=>x-y);O[n]=[+T[T.length>>1].toFixed(1),+T[T.length*.95|0].toFixed(1),r.tri/1e3|0,r.des,T.length];}
+  return{O,perdido:g.isContextLost(),mem:P.ren.info.memory,tam:[P.ren.domElement.width,P.ren.domElement.height]};};

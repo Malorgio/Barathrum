@@ -107,3 +107,52 @@ Memória estimada: 271 MB de texturas, mais a sombra de 4096 e a captura da águ
 - As pessoas são moradores atuais do jogo, em pose fixa, só para escala.
 - Guardião em alto-relevo sobre bloco: o modelo tem um lado só, e o verso é pedra lisa.
 - Sem som, sem noite e sem rotina. A água reflete uma captura fixa da cena.
+
+# Fase 3: a praça completa (prévia, fora do jogo)
+
+Abre em `previas/ukhumar-praca/index.html` (usa as texturas e os modelos de `previas/ukhumar-portao/` e o pacote `assets/ukhumar.bin`; precisa ser servida a partir da raiz do projeto).
+
+## O que há
+
+- Via rebaixada inteira, de x −26 a 30, com três pontes, descida nas duas pontas e bocas do canal.
+- Mercado no terraço norte (+0,9 m): 15 bancas de seis tipos em duas filas, com panos de sombra no corredor.
+- Escribas (+1,5 m): pergolado, mesas e estantes de tabuletas cuneiformes. Oferendas (+2,4 m): altar em degraus coberto e braseiros.
+- Quatro fachadas de jardim suspenso, em três alturas; portão da fase 2 com muralha até |z| 38; duas ruas laterais que terminam em porta fechada; casario a poente.
+- Zigurate com três lances de escada, dois terraços e o topo, todos alcançáveis a pé.
+
+## O que mudou em relação à planta
+
+- Escadas dos terraços de 1,5 e 2,4 m: degrau de 20 × 28 cm. Com o degrau da planta, a escada das oferendas terminava contra o guarda-corpo e ninguém subia.
+- Lances 2 e 3 do zigurate mais curtos, para abrir patamar em cada terraço.
+- As colunas de papiro pintadas saíram: liam como Egito e eram vivas demais.
+
+## Texturas
+
+Nenhum download novo. Temperos, sacaria e lona que vinham só com cor lisa receberam textura fotográfica com relevo. O material do limo deixou de parecer camuflagem.
+
+## Colisão, testada
+
+Busca em grade de 0,25 m a partir da entrada poente (68 mil pontos): alcança mercado, escribas, oferendas, os dois lados da via, as três pontes, as ruas laterais, os terraços e o topo do zigurate. Não alcança água, guarda-corpo, muros, fachadas nem o lado de fora. Em 705 pontos sorteados, o piso calculado foi comparado com a geometria: 12 diferem mais de 16 cm. Sete são o arredondamento dos degraus do zigurate (até 34 cm), três são pessoas, que ainda não têm colisão, e dois são pano ou base de tenda.
+
+## Custo
+
+Triângulos e desenhos contados; **tempo de quadro e FPS não medidos**, por ordem do Felipe em 22/12/2026 (ambiente primeiro).
+
+| Vista | Triângulos | Desenhos |
+|---|---|---|
+| Praça | 769 mil | 255 |
+| Praça, do mercado | 772 mil | 260 |
+| Terraço do zigurate | 800 mil | 218 |
+| Via | 696 mil | 242 |
+| Mercado | 702 mil | 252 |
+| Escribas | 637 mil | 225 |
+| Oferendas | 388 mil | 197 |
+| Portão | 250 mil | 125 |
+
+Antes dos três níveis de detalhe por peça, a pior vista tinha 1,2 milhão. O teto proposto para a praça, 600 mil e 150 desenhos, **ainda não foi atingido**.
+
+## Ainda provisório
+
+- Pessoas em pose fixa, só para escala. Sem som, noite nem rotina.
+- As lojas em arco sob os jardins têm fundo escuro, sem interior.
+- Em volta da cidade há só chão liso: falta encostar no terreno da ilha.
