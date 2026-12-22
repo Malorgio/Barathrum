@@ -39,6 +39,8 @@ Os testes dessas partes estão em `ferramentas/`. Os scripts têm caminhos de um
 - Fase 5: auditoria e FPS na travessia do gelo às dunas.
 - Mapa da Província (`src/v8/89n-mapa.js`): é desenho de Felipe; propor, não trocar.
 
+- Quando a planta nova de Ferrugal for aprovada (`cidades/ferrugal-montes`, 193d24b), o chão dela pede: esporões de rocha em v ±60 a ±150, estrada terminando em u -34 na altura da praça e `V8.ferrugalPlano` com a planta nova. As medidas `atual.json` e `longe.json` dela são do lugar antigo.
+
 ## Espera Felipe
 
 - Aprovar a costa e o relevo em 3D (depois das fotos).
