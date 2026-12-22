@@ -3,7 +3,7 @@
 Nome novo por ordem de Felipe, 22/12/2026, repassada pela sessão principal. O prédio é a **Basílica de Aurelia**; os sete selos de bronze continuam dentro dela.
 Pastas, branch e nome deste arquivo ainda usam o nome antigo.
 
-**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 aprovada; fase 4 pronta, aguardando aprovação. Nada disto entrou no jogo.**
+**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 aprovada no mesmo dia, na segunda versão; fase 3 aprovada; fase 4 aprovada no mesmo dia. Nada disto entrou no jogo.**
 O código de estúdio está em `previas/sete-selos-roma/concept/` e o trecho jogável em `previas/sete-selos-roma/trecho/`.
 
 A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do
@@ -223,7 +223,7 @@ Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFER
 1. Concept e planta: **aprovada em 22/12/2026**.
 2. Um trecho da via triunfal em teste separado, com FPS medido: **segunda versão aprovada em 22/12/2026**.
 3. Fórum e escadarias: **aprovada em 22/12/2026**.
-4. Cidade: arquitetura, vegetação, água e luz do lugar: **pronta na prévia, aguardando aprovação**.
+4. Cidade: arquitetura, vegetação, água e luz do lugar: **aprovada em 22/12/2026**.
 5. Depois do mundo modelado: gente, rotinas, medição de FPS e auditoria.
 
 Cada fase só começa com a anterior aprovada.

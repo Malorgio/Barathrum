@@ -51,7 +51,9 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Sete Selos em Roma, fase 1: concept e planta, aprovados em 22/12 (`SETE-SELOS-ROMA.md`)
 - [x] Sete Selos em Roma, fase 2: trecho da via, segunda versão, aprovada em 22/12
 - [x] Aurelia (antiga Sete Selos), fase 3: fórum completo na prévia, aprovada em 22/12
-- [ ] Aurelia, fase 4: a cidade inteira na prévia, aguardando a aprovação de Felipe
+- [x] Aurelia, fase 4: a cidade inteira na prévia, aprovada em 22/12
+- [ ] Aurelia: reduzir o peso da cidade (374 MB de texturas, até 1,6 milhão de triângulos por vista no chão)
+- [ ] Aurelia: levar a cidade para o jogo na Planície da Cinza, quando o chão e a estrada da ilha estiverem prontos (`V8.nordeste.F`, `UX`, `UZ`)
 - [ ] Aurelia: reescrever as falas que citam o chafariz seco (agora seis bicas correm e a sétima é seca)
 - [x] Derradeira: estrada pela Fenda e pela Charneca, a cidade no morro, a gente da missa, a cripta dos sineiros e o Ambrósio (receber ou deitar)
 - [x] Ukhumar: estrada pela Boca do Vento e pela Terra das Pedras em Pé, a mesa dos rostos, a gente do retrato, a quinta cabeça e o rosto sem dono (dar o rosto ou quebrar)
