@@ -235,9 +235,11 @@ Obstáculos com menos de 50 cm de altura que não estão na lista de peças aind
 
 ### Testes
 
-`ferramentas/colisao-cidade.js`, em `trecho/?cena=cidade#teste`: inunda a cidade a partir da estrada em células de 30 cm, confere 34 lugares que devem ser alcançados e 16 que não devem, compara o piso da colisão com o desenhado, verifica a troca de detalhe em cinco vistas e solta um robô em 15 pontos. Resultado em 22/12/2026, no código final: 111.291 células (10.016 m²), nenhum lugar inacessível, nenhum invadido; 642 m de robô sem célula ocupada nem salto; nenhuma quadra com duas versões ou vazia. Em 191 células (0,2%), quase todas em beiras, o piso desenhado não coincide com o da colisão: 154 sem piso no ponto exato e as outras com até 1,1 m de diferença. Fica para a auditoria da fase 5.
+`ferramentas/colisao-cidade.js`, em `trecho/?cena=cidade#teste`: inunda a cidade a partir da estrada em células de 30 cm, confere 34 lugares que devem ser alcançados e 16 que não devem, compara o piso da colisão com o desenhado, verifica a troca de detalhe em cinco vistas e solta um robô em 15 pontos. Resultado em 22/12/2026, no código final: 111.293 células (10.016 m²), nenhum lugar inacessível, nenhum invadido; 642 m de robô sem célula ocupada nem salto; nenhuma quadra com duas versões ou vazia. Em 191 células (0,2%), quase todas em beiras, o piso desenhado não coincide com o da colisão: 154 sem piso no ponto exato e as outras com até 1,1 m de diferença. Fica para a auditoria da fase 5.
 
 O primeiro teste achou a mina, a Escada da Levada e o mercado sul inacessíveis, e trechos em que se andaria sobre a água. Tudo isso foi corrigido.
+
+Da lista de defeitos que a sessão principal deixou em `cidades/ferrugal-fase3`, foram corrigidos os rostos, a fresta na entrada do pátio, a banca sobre o canal, o pé da Escada do Turno, a neve no alto da Escadaria da Muralha, o relógio e as câmeras. As cenas `trecho`, `portal` e `mina` foram abertas de novo depois das mudanças, sem erro.
 
 ### Ainda provisório na fase 3
 
