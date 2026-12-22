@@ -9,10 +9,10 @@
   let trava=null;
   const css=document.createElement('style');css.textContent=`
   #v8frase{position:fixed;left:0;right:0;top:44%;z-index:40;text-align:center;padding:22px 0 24px;pointer-events:none;opacity:0;transition:opacity 1.4s ease;
-    background:linear-gradient(90deg,transparent,rgba(4,3,3,.62) 24%,rgba(4,3,3,.62) 76%,transparent)}
+    background:none}
   #v8frase.ve{opacity:1}
   body.v8frase #areaTitle,body.v8frase #loc{opacity:0!important;visibility:hidden!important}
-  #v8frase b{display:block;font:400 clamp(26px,3.2vw,44px) Cinzel,serif;letter-spacing:.2em;color:#e6dcc8;text-shadow:0 2px 6px #000;font-weight:400}
+  #v8frase b{display:block;font:400 clamp(26px,3.2vw,44px) Cinzel,serif;letter-spacing:.2em;color:#f0e7d4;text-shadow:0 0 3px #000,0 2px 8px #000,0 0 26px rgba(0,0,0,.85);font-weight:400}
   #v8frase i{display:block;width:min(420px,40vw);height:1px;margin:14px auto 0;background:linear-gradient(90deg,transparent,rgba(151,48,41,.85),transparent)}
   `;document.head.appendChild(css);
   const fr=document.createElement('div');fr.id='v8frase';fr.innerHTML='<b></b><i></i>';document.body.appendChild(fr);

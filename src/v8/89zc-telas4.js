@@ -13,7 +13,8 @@
   body .v8lista .v8i{height:5.4vh!important;min-height:44px;grid-template-columns:4.6vh 1fr auto!important}body .v8lista .v8i img{width:4.6vh!important;height:4.6vh!important}
   body .v8lista .v8i .nm{font-size:var(--l2)!important}body .v8lista .v8i .nm u,body .v8lista .v8i .q{font-size:var(--l1)!important}
   body .v8lista .v8i:hover,body .v8lista .v8i:focus-visible,body .v8lista .v8i.sel{background:var(--foco)!important}body .v8lista .v8i.sel::before,body .v8lista .v8i:focus-visible::before{background:none!important}
-  body .v8lista .v8co{height:calc(100dvh - 40vh)!important;max-height:none!important;grid-template-columns:5.4vh 1fr 5.4vh!important}body .v8lista .v8co .v8s{width:5.4vh!important;height:5.4vh!important;font-size:max(10px,1.15vh)!important}
+  body .v8lista .v8co{height:calc(100dvh - 40vh)!important;max-height:none!important;grid-template-columns:9.4vh 1fr 9.4vh!important}body .v8lista .v8co .v8s{width:9.4vh!important;height:5.4vh!important;font:400 max(12px,1.55vh)/1.1 Alegreya,serif!important;color:#a99d88!important}
+  body .v8lista .v8co~div:not(.v8re) .v8s:not(#v8fi *),body .v8lista .v8co+div .v8s{width:9.4vh!important;height:4.6vh!important;font:400 max(12px,1.55vh)/1.1 Alegreya,serif!important;color:#a99d88!important}
   body .v8lista .v8re{font-size:var(--l1)!important}
   body .v8lista #v8gr,body .v8lista .v8fi{max-height:calc(100dvh - 25vh)!important}
   body .v8lista .v8fi{font-size:var(--l1)!important}body .v8lista .v8fi h3{font-size:3vh!important}body .v8lista .v8fi .v8fx{width:15vh!important;height:15vh!important}
@@ -55,7 +56,7 @@
   /* diário: coluna de leitura no meio */
   body #journal{justify-content:center!important;background:linear-gradient(90deg,rgba(6,5,4,.62),rgba(6,5,4,.88) 28%,rgba(6,5,4,.88) 72%,rgba(6,5,4,.62))!important}body #journalBox{width:min(46vw,900px)!important;min-width:560px;margin:0 auto!important}body #journalList :is(p,article){font-size:2.3vh!important;line-height:1.5!important}body #journalList :is(h3,h4){font:var(--cap)!important;letter-spacing:.2em!important;text-transform:uppercase;color:#a99a7e!important;margin:3vh 0 1vh!important}
   /* bestiário */
-  body #bestBox{width:84vw!important}body #v8bl button{font-size:var(--l2)!important}body #v8bl button small{font-size:var(--l0)!important}body #v8bl button.n{display:none!important}body #v8bl h5.vz{display:none!important}body #v8bf{font-size:var(--l1)!important}#v8bl .nada{font:italic 400 var(--l2)/1.4 Alegreya,serif;color:#a99d88;padding:8px 6px}
+  body #bestBox{width:84vw!important}body #v8bl button{font-size:var(--l2)!important}body #v8bl button small{font-size:var(--l0)!important}body #v8bl button.n{display:none!important}body #v8bl h5.vz{display:none!important}body #bestGrid.v8{grid-template-columns:21vw 1fr!important;gap:3vw!important}body #v8bf{font-size:var(--l1)!important;display:grid!important;grid-template-columns:42vh minmax(0,1fr)!important;gap:0 3vw!important;align-items:start}body #v8bf img{width:42vh!important;height:auto!important;max-width:none!important}body #v8bf h3{font:400 3.4vh/1.1 Cinzel,serif!important}body #v8bf :is(dt,.g){font-size:var(--l0)!important}body #v8bf :is(dd,q){font-size:var(--l1)!important}body #bestBox #v8bl h5{font:var(--cap)!important;letter-spacing:.2em!important;text-transform:uppercase;color:#a99a7e!important}#v8bl .nada{font:italic 400 var(--l2)/1.4 Alegreya,serif;color:#a99d88;padding:8px 6px}
   /* receitas e baú */
   body #recipesBox{width:88vw!important;margin:0 auto!important}body #recipes{justify-content:center!important}#recipesBox .rg{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;align-items:start}#recipesBox .rl{max-height:66vh;overflow:auto;scrollbar-width:thin}
   body #recipesBox .rl .eqBtn{display:flex!important;justify-content:space-between;width:100%!important;font-size:var(--l2)!important;padding:1.1vh 1vw!important;min-height:0!important;opacity:1!important}#recipesBox .rl .eqBtn.falta{color:#8d8373!important}#recipesBox .rl .eqBtn span{font-size:var(--l1);color:#a99d88}body #recipesBox .rl .eqBtn.on::before{opacity:1!important}
@@ -80,9 +81,10 @@
   /* fogueira: o menu começa sempre na mesma altura; custo na coluna da direita */
   body #bonfireBox{height:64vh!important;margin-bottom:5vh!important;width:min(34vw,640px)!important;min-width:460px}body #bonfireBox .bfBtn{display:flex!important;align-items:baseline;justify-content:space-between;width:100%!important;font-size:2.3vh!important}body #bonfireBox .bfBtn .cost{margin-left:auto!important;text-align:right;font-size:var(--l1)!important}
   /* morte e devolução: a mesma família, entre dois filetes */
-  body #death .logo{font:400 7vh/1.1 Cinzel,serif!important;letter-spacing:.06em!important}
+  body #death .logo{background:none!important;font:400 7vh/1.1 Cinzel,serif!important;letter-spacing:.06em!important}
   body :is(#death,#capture) .fil{width:min(64vw,1100px);height:1px;background:linear-gradient(90deg,transparent,rgba(226,208,172,.8) 25%,rgba(226,208,172,.8) 75%,transparent);margin:3vh auto}
   body #death .sub,body #capture .sub{font:italic 400 2.5vh/1.3 Alegreya,serif!important;letter-spacing:.02em!important;text-transform:none!important;color:#cbbfa8!important;margin:1vh 0!important}
+  body:has(#capture:not(.hidden)) :is(#fila,#lugar,#hx,#prompt,#dialogue){opacity:0!important;visibility:hidden!important;transition:none!important}
   body #capture{background:radial-gradient(ellipse 90% 60% at 50% 50%,#17120e,#070505 80%)!important}body #capture .logo{font:400 5vh/1.1 Cinzel,serif;color:#d8ccb4}
   `;document.head.appendChild(css);
   /* "1. [Carisma] Pedir desconto" → "Pedir desconto (carisma)" */

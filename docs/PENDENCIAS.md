@@ -80,7 +80,11 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Mapa sonoro, fase 1 (`MAPA-SONORO.md`)
 - [x] Fichas das telas aprovadas por Felipe (22/12)
 - [ ] Aprovação de Felipe para o mapa sonoro
-- [ ] Telas, fase 2: carregamento, título e passagem entre lugares (prévia aprovada em 22/12; falta entrar no jogo)
+- [x] Telas, fase 2: carregamento, título e passagem entre lugares (no jogo desde 22/12)
+- [x] Telas, fase 3: HUD (22/12)
+- [x] Telas, fase 4: mochila, mapas, diálogo, criação, origem e as outras telas (22/12)
+- [ ] Telas, fase 5: limpeza das HUDs antigas
+- [ ] Câmera da morte não pode parar dentro de parede
 - [ ] Som, fase 2: travessia de prova, com vídeo e áudio
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)
