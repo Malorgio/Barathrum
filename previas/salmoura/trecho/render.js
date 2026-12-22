@@ -12,10 +12,11 @@ const CEU=`  float hh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);
 `;
 /* água: espelho plano, quebrado pela marola; a cada quadro a marola é sorteada de novo, e a soma borra o reflexo */
 export const AG={tR:{value:null},mR:{value:new T.Matrix4()},cam:{value:V(0,0,0)},sol:{value:V(0,1,0)},cS:{value:V(1,1,1)},cA:{value:V(1,1,1)},cB:{value:V(1,1,1)},sd:{value:0},cL:{value:V(1,1,1)}};
-export const aguaMat=(cor,ond,fundo,jan)=>new T.ShaderMaterial({uniforms:{...AG,cor:{value:V(...cor)},ond:{value:ond},tF:{value:fundo},jF:{value:new T.Vector4(...jan)}},side:T.DoubleSide,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`varying vec3 P;uniform sampler2D tR;uniform mat4 mR;uniform vec3 cam,sol,cS,cA,cB,cor,cL;uniform float sd,ond;uniform sampler2D tF;uniform vec4 jF;
+/* n: lado da grade do fundo; nivel: altura do espelho; nataK: quanta nata boia */
+export const aguaMat=(cor,ond,fundo,jan,n=256,nivel=0,nataK=1)=>new T.ShaderMaterial({uniforms:{...AG,cor:{value:V(...cor)},ond:{value:ond},tF:{value:fundo},jF:{value:new T.Vector4(...jan)}},side:T.DoubleSide,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`varying vec3 P;uniform sampler2D tR;uniform mat4 mR;uniform vec3 cam,sol,cS,cA,cB,cor,cL;uniform float sd,ond;uniform sampler2D tF;uniform vec4 jF;
   ${CEU}
-  float fu(vec2 p){vec2 q=(p-jF.xy)/jF.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return -2.;vec2 t=q*256.-.5,f=fract(t);t=floor(t);
-   #define FF(a,b) texelFetch(tF,ivec2(clamp(t+vec2(a,b),0.,255.)),0).r
+  float fu(vec2 p){vec2 q=(p-jF.xy)/jF.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return -2.;vec2 t=q*${n}.-.5,f=fract(t);t=floor(t);
+   #define FF(a,b) texelFetch(tF,ivec2(clamp(t+vec2(a,b),0.,${n-1}.)),0).r
    return mix(mix(FF(0,0),FF(1,0),f.x),mix(FF(0,1),FF(1,1),f.x),f.y);}
   float al(vec2 p){return n2(p*vec2(1.7,2.3))*.5+n2(p*vec2(4.1,3.3)+7.)*.27+n2(p*9.3+3.)*.13+n2(p*21.)*.05;}
   void main(){vec3 d=normalize(P-cam);float D=length(P-cam);vec2 p=P.xz;float ab=smoothstep(135.,175.,p.y)+smoothstep(95.,130.,p.x);float cal=smoothstep(.30,.68,fb(p*.09+4.));float A=ond*mix(.035,.105,cal)*(1.+1.6*ab);A*=1./(1.+D*.012);
@@ -24,10 +25,10 @@ export const aguaMat=(cor,ond,fundo,jan)=>new T.ShaderMaterial({uniforms:{...AG,
    vec3 r=reflect(d,n);r.y=abs(r.y)+.002;vec3 Q=P+r*mix(5.,26.,smoothstep(5.,90.,D));vec4 q=mR*vec4(Q,1.);vec2 u=q.xy/q.w*.5+.5;u=clamp(u,.001,.999);vec4 t=texture2D(tR,u);vec3 s=ceu(r);float g=pow(max(dot(r,sol),0.),900.);vec3 R=mix(s+cS*g*6.*(1.-t.a),min(t.rgb,vec3(8.)),t.a);
    float F=.022+.978*pow(1.-max(dot(-d,n),0.),5.);F*=.94;
    /* quanto de água o olho atravessa até o lodo */
-   float hf=max(-fu(p),0.),cam_=hf/max(-d.y,.12)*.75+hf*.6;vec3 Tr=exp(-cam_*vec3(1.7,2.3,3.6));float tr_=dot(Tr,vec3(.4,.4,.2));
+   float hf=max(${nivel.toFixed(3)}-fu(p),0.),cam_=hf/max(-d.y,.12)*.75+hf*.6;vec3 Tr=exp(-cam_*vec3(1.7,2.3,3.6));float tr_=dot(Tr,vec3(.4,.4,.2));
    vec3 luz=(cA+cB)*(.75+.5*fb(p*.35));vec3 b=cor*luz*(1.-tr_);
    /* nata e palha miúda: junta na beira e nos remansos, em fios */
-   float fio=n2(p*vec2(9.,9.)+3.*fb(p*1.3)),rem=smoothstep(.56,.74,fb(p*vec2(.45,.4)+9.)),bei=smoothstep(.42,.04,hf);float nata=(rem*.65+bei*.8)*smoothstep(.52,.72,fio)*smoothstep(.35,.6,n2(p*31.));
+   float fio=n2(p*vec2(9.,9.)+3.*fb(p*1.3)),rem=smoothstep(.56,.74,fb(p*vec2(.45,.4)+9.)),bei=smoothstep(.42,.04,hf);float nata=(rem*.65+bei*.8)*smoothstep(.52,.72,fio)*smoothstep(.35,.6,n2(p*31.))*${nataK.toFixed(2)};
    float a=1.-(1.-F)*tr_;vec3 o=mix(b,R*1.,F)+0.;o=b*(1.-F)+R*F;o=mix(o,luz*vec3(.085,.080,.050),nata*.55);a=mix(a,1.,nata*.55);
    gl_FragColor=vec4(o,a);}`});
 export function estudio(W,H){
