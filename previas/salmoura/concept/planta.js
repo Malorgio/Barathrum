@@ -38,17 +38,17 @@ const fim=(id,s)=>{const p=PONTES.find(q=>q.id===id);return[p.u+p.d[0]*(p.l/2-.3
 /* ================= RUAS DE TÁBUA (u, v, h) ================= */
 const nivel=(L,H)=>L.map((p,i)=>{const t=i/(L.length-1)*(H.length-1),k=Math.min(H.length-2,Math.floor(t)),f=t-k;return[p[0],p[1],mix(H[k],H[k+1],f*f*(3-2*f))];});
 const beira=(c,a,b,lado,d,H)=>{a=KS(c,a);b=KS(c,b);const L=CANAIS[c].L,n=L.length-1,w=CANAIS[c].w;return nivel(desloca(L,lado*(w/2+d)).slice(Math.round(a*n),Math.round(b*n)+1),H);};
-/* a Rua das Tábuas cruza a boca do Beco das Velas: o pontilhão nasce no cruzamento e no rumo da rua */
-const TABUAS=beira('sino',.05,.40,-1,1.9,[1.35,1.7,1.45,1.35,1.05,1.45]);
-{let m=1e9,k=0;TABUAS.forEach((p,i)=>{const d=perto(CANAIS.becoO.L,p[0],p[1]).d;if(d<m){m=d;k=i;}});const a=TABUAS[k-1],b=TABUAS[k+1],l=hyp(b[0]-a[0],b[1]-a[1]);PONTES.push({id:'becoO1',nome:'Pontilhão da Rua',c:'becoO',u:TABUAS[k][0],v:TABUAS[k][1],d:[(b[0]-a[0])/l,(b[1]-a[1])/l],l:7.6,w:3.2,h0:1.35,h1:1.35,hc:1.95});}
-const antes=TABUAS.findIndex(p=>naPonte(PONTES.at(-1),p[0],p[1],.02)!==null),depois=TABUAS.findLastIndex(p=>naPonte(PONTES.at(-1),p[0],p[1],.02)!==null);
-const T1=TABUAS.slice(0,antes+1).map((p,i,L)=>[p[0],p[1],i>L.length-3?1.35:p[2]]),T2=TABUAS.slice(depois).map((p,i)=>[p[0],p[1],i<2?1.35:p[2]]);
+/* onde uma rua cruza a boca de um beco, o pontilhão nasce no cruzamento e no rumo da rua; a rua vira dois pedaços */
+const TABUAS=beira('sino',.05,.40,-1,1.9,[1.35,1.7,1.45,1.35,1.05,1.45]),BEIRAN=beira('redes',.06,.90,1,1.5,[1.35,1.6,1.35,1.35,1.05,1.45,1.6,1.2]);
+const parte=(R,id,nome,c,l,w)=>{let m=1e9,k=0;R.forEach((p,i)=>{const d=perto(CANAIS[c].L,p[0],p[1]).d;if(d<m){m=d;k=i;}});const a=R[k-1],b=R[k+1],n=hyp(b[0]-a[0],b[1]-a[1]),p={id,nome,c,u:R[k][0],v:R[k][1],d:[(b[0]-a[0])/n,(b[1]-a[1])/n],l,w,h0:1.35,h1:1.35,hc:1.95};PONTES.push(p);const S=q=>((q[0]-p.u)*p.d[0]+(q[1]-p.v)*p.d[1])/(l/2),g=Math.round(6/1.5),f=(q,i,j)=>[q[0],q[1],mix(1.35,q[2],Math.min(1,Math.abs(i-j)/g))];
+ const i0=R.findIndex((q,i)=>i<k&&S(q)>-.98&&hyp(q[0]-p.u,q[1]-p.v)<l),i1=R.findLastIndex((q,i)=>i>k&&S(q)<.98&&hyp(q[0]-p.u,q[1]-p.v)<l);return[R.slice(0,i0+1).map((q,i)=>f(q,i,i0)),R.slice(i1).map((q,i)=>f(q,i,0))];};
+const[T1,T2]=parte(TABUAS,'becoO1','Pontilhão da Rua','becoO',7.6,3.2),[B1,B2]=parte(BEIRAN,'becoL2','Pontilhão da Beira','becoL',7.4,2.4);
 export const RUAS=[
  {id:'rampa',w:3.6,L:[[.3,-7,.36],[.3,-1,1.05],[1.2,5,1.35]]},
  {id:'tabuas',nome:'Rua das Tábuas',w:3.2,L:[[1.2,5,1.35],[5.2,9,1.35],...T1]},{id:'tabuas2',w:3.2,L:T2},
  {id:'redesN',nome:'Rua das Redes',w:2.8,L:beira('sino',.06,.215,1,1.7,[1.35,1.35,1.75,1.35])},
  {id:'redesS',w:2.8,L:[...beira('sino',.27,.43,1,1.7,[1.35,1.7,1.35,1.45])]},
- {id:'beiraN',nome:'Beira do Peixe Seco',w:2.4,L:beira('redes',.06,.90,1,1.5,[1.35,1.6,1.3,1.05,1.45,1.6,1.2])},
+ {id:'beiraN',nome:'Beira do Peixe Seco',w:2.4,L:B1},{id:'beiraN2',w:2.4,L:B2},
  {id:'beiraS',w:2.4,L:beira('redes',.06,.97,-1,1.5,[1.35,1.05,1.5,1.3,1.6,1.2,.7])},
  {id:'fora',nome:'Passadiço de Fora',w:2.0,L:nivel(curva([fim('becoL1',-1),[36.8,33],[36.3,37],[35.5,43.5]]),[1.35,1.6,1.35])},
  {id:'fora2',w:2.0,L:nivel(curva([fim('becoL1',1),[47,28],[52,30],[59,36],[62,44],[61,53.5]]),[1.35,1.7,1.35,1.1,1.4])},
@@ -56,9 +56,9 @@ export const RUAS=[
  {id:'sal2',w:2.6,L:nivel(curva([[-74,14.5],[-85,11.5],[-96,8],[-105.5,7]]),[1.7,1.6,1.1,.80])},
  {id:'miolo',nome:'Travessa das Velas',w:2.2,L:nivel(curva([[-31,10],[-30.5,17],fim('becoO2',-1)]),[1.32,1.7,1.35])},
  {id:'miolo2',w:2.6,L:nivel(curva([fim('becoO2',1),[-32.5,40],[-33,50]]),[1.35,1.7,2.15])},
- {id:'cais',nome:'Cais do Sal',w:5.2,L:beira('sal',.455,.80,-1,2.7,[1.05,1.05,1.05,1.05])},
+ {id:'cais',nome:'Cais do Sal',w:5.2,L:beira('sal',.50,.80,-1,2.7,[1.05,1.05,1.05,1.05])},
  {id:'cais2',w:2.4,L:nivel(curva([fim('becoO3',1),[-52,63],[-46.5,63]]),[1.05,1.2,1.45])},
- {id:'liga1',w:3,L:[[...fim('becoO3',-1),1.05],[-66.5,62,1.05]]},
+ {id:'liga1',w:3,L:[[...fim('becoO3',-1),1.05],[-65.6,57.7,1.05]]},
  {id:'liga2',w:2.6,L:[[...fim('capela',1),1.35],[-1.2,65.8,1.45]]},
  {id:'liga4',w:3.2,L:[[...fim('balsa',-1),1.45],[-31.4,76.5,1.45]]},
  {id:'liga3',w:2.6,L:[[...fim('balsa',1),1.35],[-29.5,93.5,1.35]]},
@@ -68,7 +68,7 @@ export const RUAS=[
 /* ligações curtas entre ponte e rua: largas, niveladas pelo ponto da ponte */
 /* ================= PLATAFORMAS (polígono, altura) ================= */
 export const PLATS=[
- {id:'lota',nome:'Lota: o peixe chega',h:N.lota,P:[[-16.6,58],[-20.5,58],[-21,80.5],[-44,76],[-46.5,79.2],[-33,83.6],[-18,82.8]].map(p=>p)},
+ {id:'lota',nome:'Lota: o peixe chega',h:N.lota,P:[[-16.6,58],[-20.5,58],[-21,80.5],[-44,76],[-43.8,77.4],[-33.2,83.2],[-18,82.8]].map(p=>p)},
  {id:'mercado',nome:'Mercado',h:N.mercado,P:[[-14.8,52.5],[-26,50],[-46,55],[-49.5,63],[-45,73.4],[-31,79.6],[-20.6,79.6],[-20,58.5]]},
  {id:'balanca',nome:'Balança do Sal',h:N.balanca,P:[[-27,46.5],[-44,50.5],[-46.8,57],[-41,64.4],[-29.5,62.5],[-26,54]]},
  {id:'capela',nome:'Ilhota da Capela',h:N.capela,P:[[1.5,67.6],[6.5,69.2],[10,76],[9.2,85],[3.5,90.5],[-2.6,89.5],[-5.6,82],[-5.4,74],[-2.4,69]]},
@@ -87,11 +87,11 @@ export const ESC=[
 const F=(id,tipo,rua,s,lado,w,d,h,and,tel,g=0)=>({id,tipo,rua,s,lado,w,d,h,and,tel,g});
 const LISTA=[
  F('barcos','barcos','redesN',.62,1,10.4,7.6,6.1,2,'telha',.03),F('credora','credora','sal',.60,1,9.4,7.4,6.0,2,'telha',-.03),F('rede','rede','redesS',.30,1,8.0,6.6,3.4,1,'junco',.05),F('estaleiro','estaleiro','beiraS',.80,-1,10.2,7.8,4.2,1,'junco',-.04),
- F('salCasa','sal','sal2',.42,-1,8.8,6.8,3.5,1,'junco',.05),F('fumo','fumo','beiraN',.44,1,8.4,6.8,3.6,1,'junco',-.05),F('torto','torto','miolo',.55,1,7.8,6.6,5.9,2,'telha',.09),F('velas','velas','miolo2',.38,1,7.6,6.6,5.8,2,'junco',-.04),
- F('mastro','mastro','tabuas',.60,-1,7.6,6.4,3.4,1,'junco',.03),F('caldo','caldo','tabuas2',.42,-1,8.6,6.8,3.5,1,'telha',-.05),F('criancas','criancas','beiraN',.62,1,7.8,6.4,3.4,1,'telha',.06),F('alga','alga','fora2',.6,1,7.4,6.4,3.3,1,'junco',-.06),
+ F('salCasa','sal','sal2',.42,-1,8.8,6.8,3.5,1,'junco',.05),F('fumo','fumo','beiraN2',.14,1,8.4,6.8,3.6,1,'junco',-.05),F('torto','torto','miolo',.55,1,7.8,6.6,5.9,2,'telha',.09),F('velas','velas','miolo2',.38,1,7.6,6.6,5.8,2,'junco',-.04),
+ F('mastro','mastro','tabuas',.60,-1,7.6,6.4,3.4,1,'junco',.03),F('caldo','caldo','tabuas2',.42,-1,8.6,6.8,3.5,1,'telha',-.05),F('criancas','criancas','beiraN2',.42,1,7.8,6.4,3.4,1,'telha',.06),F('alga','alga','fora2',.6,1,7.4,6.4,3.3,1,'junco',-.06),
  F('botas','botas','beiraS',.48,-1,7.4,6.2,3.3,1,'junco',.06),F('passagem','passagem','sal',.24,1,8.2,6.6,3.5,1,'junco',-.03),F('alagada','alagada','afogados',.55,1,7.4,6.2,3.2,1,'junco',.10),F('vazia','vazia','sal',.80,-1,7.6,6.4,3.4,1,'telha',-.07)];
 /* trechos de frente contínua onde cabem as casas novas: [rua, lado, s0, s1] */
-const FRENTES=[['redesN',1,.02,.98],['redesS',1,.02,.98],['tabuas',-1,.2,.98],['tabuas2',-1,.02,.9],['sal',1,.06,.98],['sal',-1,.08,.98],['beiraN',1,.12,.98],['beiraS',-1,.02,.95],['fora2',-1,.05,.95],['fora2',1,.05,.95],['miolo2',1,.05,.8],['miolo2',-1,.05,.8],['miolo',1,.1,.9],['miolo',-1,.1,.9],['sino',-1,.15,.85],['sino',1,.15,.85],['sal2',1,.1,.7],['afogados',1,.1,.9]];
+const FRENTES=[['redesN',1,.02,.98],['redesS',1,.02,.98],['tabuas',-1,.2,.98],['tabuas2',-1,.02,.9],['sal',1,.06,.98],['sal',-1,.08,.98],['beiraN',1,.05,.98],['beiraN2',1,.02,.98],['beiraS',-1,.02,.95],['fora2',-1,.05,.95],['fora2',1,.05,.95],['miolo2',1,.05,.8],['miolo2',-1,.05,.8],['miolo',1,.1,.9],['miolo',-1,.1,.9],['sino',-1,.10,.62],['sal2',1,.1,.7],['afogados',1,.1,.9]];
 export const rua=id=>RUAS.find(r=>r.id===id);
 const noTrecho=(L,s)=>{let T=0;const S=[0];for(let i=1;i<L.length;i++)S.push(T+=hyp(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const q=s*T;let i=1;while(i<L.length-1&&S[i]<q)i++;const t=(q-S[i-1])/(S[i]-S[i-1]||1),a=L[i-1],b=L[i],l=hyp(b[0]-a[0],b[1]-a[1])||1;return{p:[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)],t:[(b[0]-a[0])/l,(b[1]-a[1])/l],T};};
 export const comprimento=L=>noTrecho(L,0).T;
