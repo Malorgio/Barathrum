@@ -34,7 +34,8 @@ partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sor
 names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', '\n'.join(t for _, t in partes))))
 pedaco = lambda n, t: '<script type="text/plain" data-p="' + n + '">' + t.replace('THREE.', 'T3.') + '</script>\n'
 peso = open('src/telas/tempos.json', encoding='utf8').read().strip()
-inline = '<script>\n' + v8 + '</script>\n<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
+ukn = {p.split('/')[-1][:-4]: ('data:image/jpeg;base64,' if p.endswith('.jpg') else '') + base64.b64encode(open(p, 'rb').read()).decode() for p in sorted(glob.glob('assets/ukhumar-nova/*.*'))}
+inline = '<script type="text/plain" id="ukn">' + json.dumps(ukn) + '</script>\n<script>\n' + v8 + '</script>\n<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'
 html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)

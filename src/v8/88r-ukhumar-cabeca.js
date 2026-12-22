@@ -5,7 +5,7 @@
    Ele quer um rosto. Quem entra escolhe: dar o seu (a cabeça fica pronta com ele, e você
    nunca mais se olha no lago) ou quebrar o rosto sem dono. Zona própria, como a cripta. */
 {
-  const C=V8.ukhumar,{QUINTA,mundo,ang}=C,NOME='O Rosto Sem Dono',ID='semDono';
+  const C=V8.ukhumar,{mundo,ang,solta,LUG}=C,BOCA=solta(...LUG.sala),NOME='O Rosto Sem Dono',ID='semDono';
   const Z='cabeca',cx=1350,cz=-256,fy=-16,W=18,D=18,HH=9;
   ZONES[Z]={name:'Dentro da Quinta Cabeça',sub:'aqui ninguém tem rosto ainda',fy,cx,cz};wallsByZone[Z]=[];
   {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy:_f(zone,x,z);};}
@@ -29,9 +29,9 @@
   lorePlaque(Z,cx+5,cz-8.4,'Riscado fundo na pedra, letra de criança: «Quem não é lembrado vira ninguém. Ninguém quer ser alguém.» Por cima, na letra da Ixa: «Não fui eu que talhei esta sala.»');
   /* ================= ENTRAR E SAIR ================= */
   const A=C.cabeca={fase:0,e:null,mais:[],fim:0,deu:0,entrou:0,cd:0};
-  {const[x,z]=mundo(QUINTA.boca.u,QUINTA.boca.v);
-   addInteract('vila',x,z,2.6,'Entrar pela boca da quinta cabeça',()=>{if(!A.entrou){A.entrou=1;flashPrompt('A boca é baixa. Lá dentro o vento não entra, e a pedra está morna.');}teleport(Z,cx,cz-D/2+2.6,0);});}
-  addInteract(Z,cx,cz-D/2+1.8,2.4,'Sair pela boca',()=>{if(A.fase>0)return flashPrompt('A boca está fechada por rostos que não estavam lá.');const[x,z]=mundo(QUINTA.boca.u-2.6,QUINTA.boca.v);teleport('vila',x,z,ang(-1,0));});
+  {const[x,z]=mundo(...BOCA);
+   addInteract('vila',x,z,2.6,'Entrar no arco sob os jardins',()=>{if(!A.entrou){A.entrou=1;flashPrompt('A boca é baixa. Lá dentro o vento não entra, e a pedra está morna.');}teleport(Z,cx,cz-D/2+2.6,0);});}
+  addInteract(Z,cx,cz-D/2+1.8,2.4,'Sair pela boca',()=>{if(A.fase>0)return flashPrompt('A boca está fechada por rostos que não estavam lá.');const[x,z]=mundo(...solta(BOCA[0],BOCA[1]-2));teleport('vila',x,z,ang(0,-1));});
   /* ================= ELE ================= */
   const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
   const some=m=>{tira(A.e);A.mais.forEach(tira);A.e=null;A.mais=[];A.fase=0;A.cd=15;deitado.visible=!A.fim&&!A.deu;const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};

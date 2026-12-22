@@ -4,9 +4,8 @@
    lago, de costas para ele, e cumprimentam o dia com o gesto das duas mãos. Recolhem às
    nove da noite. Mesmo formato de 88n; o caminho é uma grade sobre a mesa. */
 {
-  const G=V8.GENTE,E=V8.corpoDe,C=V8.ukhumar,{mundo,local,LAGO,CABECAS,QUINTA,OFICINA,PRESENTES,RM}=C,hyp=Math.hypot;
-  const fechadas=C.CASAS.filter(c=>!c.aberta&&c.porta);
-  const casa=id=>C.CASAS.find(c=>c.id===id)||fechadas[(+id.slice(1)*7)%fechadas.length];
+  const G=V8.GENTE,E=V8.corpoDe,C=V8.ukhumar,{mundo,local,RM,LUG,RUA,solta}=C,hyp=Math.hypot;
+  const LAR={oficina:0,c1:1,c2:2,presentes:3,c3:4,c4:5};
   const N={
   ixa:{casa:'oficina',n:'Ixa Mão-de-Pó',a:'a Escultora',c:'a mulher de pó vermelho até os cotovelos',i:61,f:1,m:'a oficina',o:'decide de quem é o próximo rosto, e talha',r:{kenu:'ensina, e não elogia',tumaq:'confia a ele as cabeças prontas'},j:'Olha o seu rosto como quem mede pedra.',h:'Talhou metade dos rostos da cidade. O dela não está em nenhum.',v:{fem:1,dress:1,c1:0x7a3a22,hairLen:.5},
    t:'Bonito queixo. Não se assuste: aqui isso é elogio e é ameaça.',d:['Cada casa é alguém que foi. A gente mora dentro de quem amou.','A quinta cabeça tem um olho só. Falta o rosto de quem não tem ninguém para lembrar dele.'],u:'De noite eu não talho. Pedra de noite mostra o rosto errado.',w:'Vento forte é bom: tira o pó dos olhos das cabeças.',g:[10,'Talhei um rosto que ninguém encomendou. Amanheceu na oficina, adiantado, sem nome.',null],k:['A quinta cabeça está oca por dentro. Ninguém cavou. Lá dentro tem um rosto deitado, pronto, sem dono. Entra-se pela boca.'],s:null},
@@ -24,25 +23,24 @@
    t:'Não olhe o nariz daquela casa. Fui eu.',d:['A Ixa diz que pedra não perdoa. Mas ela esquece rápido.','O andaime da quinta cabeça é meu. Não suba de noite.'],u:'De noite eu treino nariz em barro. Ninguém vê.',w:'Vento faz o cinzel escorregar. Mais um nariz torto.',g:[11,'Ontem o andaime amanheceu mais alto. Eu não subi.',null],k:['Lá dentro da quinta cabeça tem cinzel que não é nosso. Ferro preto, de antes da névoa.'],s:null},
   yaru:{casa:'c2',n:'Yaru Risca-Chão',a:'o Menino dos Rostos',c:'o menino de graveto na mão',i:9,m:'a praça',o:'risca rostos no chão de pedra',r:{tumaq:'sobe no pescoço da cabeça norte',kenu:'risca os blocos dele'},j:'Desenha o seu rosto no chão enquanto você fala.',h:'Nasceu em Ukhumar. Já tem um rosto riscado em cada laje da praça.',v:{fem:0,dress:0,c1:0xa06a3a},kid:1,
    t:'Fica parado. Pronto: agora você mora aqui no chão.',d:['A Wila não pode se olhar. Eu desenho ela para ela.','O vento apaga os riscos. Eu faço de novo.'],u:'De noite eu não risco. Mamãe diz que o desenho acorda.',w:'Hoje o vento apagou o seu. Faço outro.',g:[9,'Risquei um rosto que eu não conheço. Ele estava no chão de manhã, mais fundo.',null],k:['O rosto sem dono é igual ao que eu risquei. Eu vi pela boca da quinta cabeça.'],s:null}};
-  const porta={};for(const c of C.CASAS)if(c.porta){const p={x:c.porta.x,z:c.porta.z,c:{gente:[],ukh:1}};V8.rotina.portas.push(p);porta[c.id]=p;}
-  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(u,v);return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,porta[c.id].x,porta[c.id].z,'recolhido'];
-  /* o nascer do sol: todos em volta do lago, de costas para ele, olhando a cidade */
-  const sol=k=>{const a=k/8*Math.PI*2+.2;return P(5.9,Math.cos(a)*(LAGO.r+2.4),Math.sin(a)*(LAGO.r+2.4),'posto',Math.cos(a),Math.sin(a));};
-  const pe=(q,o=1)=>{const a=q.a;return[Math.cos(a)*(RM-14-q.l*.62-o-1),Math.sin(a)*(RM-14-q.l*.62-o-1)];};
-  const OF=OFICINA,PR=PRESENTES,fr=(c,o)=>[c.u+c.du*(c.d/2+o),c.v+c.dv*(c.d/2+o)],ca=k=>[Math.cos(CABECAS[k].a),Math.sin(CABECAS[k].a)];
+  const porta={};for(const k in LAR){const[x,z]=mundo(...solta(...RUA[LAR[k]])),p={x,z,c:{gente:[],ukh:1}};V8.rotina.portas.push(p);porta[k]=p;}
+  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'];
+  /* o nascer do sol: todos nos passeios do canal, de costas para a água */
+  const sol=k=>{const s=k%2?1:-1;return P(5.9,-20+(k>>1)*12,s*4.4,'posto',0,s);};
+  const OF=LUG.oficina,PR=LUG.presentes;
   const ESCALA={
-   ixa:c=>[sol(0),P(7,OF.u,OF.v,'trabalho',OF.du,OF.dv),P(12.5,...fr(OF,4),'posto',OF.du,OF.dv),P(14,OF.u,OF.v,'trabalho',OF.du,OF.dv),D(21,c)],
-   tumaq:c=>[sol(1),P(7,...pe(CABECAS[0]),'trabalho',...ca(0)),P(11,...pe(CABECAS[1]),'trabalho',...ca(1)),P(14,...pe(CABECAS[2]),'trabalho',...ca(2)),P(17.5,...pe(CABECAS[3]),'trabalho',...ca(3)),D(20.8,c)],
-   nayra:c=>[sol(2),P(7.2,-14,12,'trabalho',1,0),P(12,-16,-14,'trabalho',0,1),D(20.5,c)],
-   achu:c=>[sol(3),P(7,PR.u,PR.v,'trabalho',PR.du,PR.dv),D(21,c)],
-   wila:c=>[sol(4),P(7.4,LAGO.r+5,4,'posto',1,0),P(11,-LAGO.r-6,-3,'posto',-1,0),P(15,LAGO.r+5,4,'posto',1,0),D(20.4,c)],
-   sumi:c=>[sol(5),P(7.6,-30,20,'posto',0,1),P(10,20,-30,'posto',0,-1),P(13,-50,-4,'posto',-1,0),P(16,30,22,'posto',0,1),D(20,c)],
-   kenu:c=>[sol(6),P(7.1,OF.u+1.5,OF.v-1,'trabalho',OF.du,OF.dv),P(12,QUINTA.u-QUINTA.l/2-4,3,'trabalho',1,0),P(15,OF.u+1.5,OF.v-1,'trabalho',OF.du,OF.dv),D(21,c)],
-   yaru:c=>[sol(7),P(7.5,-8,-16,'posto',0,-1),P(10.5,...pe(CABECAS[3],3),'posto',1,0),P(13,12,14,'posto',1,0),P(16,-20,6,'posto',-1,0),D(19.5,c)]};
-  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ukhumar) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+   ixa:c=>[sol(0),P(7,OF[0],OF[1],'trabalho',0,-1),P(12.5,-18,9,'posto',0,-1),P(14,OF[0],OF[1],'trabalho',0,-1),D(21,c)],
+   tumaq:c=>[sol(1),P(7,41,-3,'trabalho',-1,0),P(11,41,3,'trabalho',-1,0),P(14,30,9,'trabalho',-1,0),P(17.5,-40,-5,'trabalho',1,0),D(20.8,c)],
+   nayra:c=>[sol(2),P(7.2,-22,-18.5,'trabalho',0,1),P(12,10,-18.5,'trabalho',0,1),D(20.5,c)],
+   achu:c=>[sol(3),P(7,PR[0],PR[1],'trabalho',0,1),D(21,c)],
+   wila:c=>[sol(4),P(7.4,-6,4.6,'posto',0,-1),P(11,12,-4.6,'posto',0,1),P(15,-6,4.6,'posto',0,-1),D(20.4,c)],
+   sumi:c=>[sol(5),P(7.6,-41,4,'posto',1,0),P(10,-10,-9.6,'posto',0,-1),P(13,17,16,'posto',0,1),P(16,-41,4,'posto',1,0),D(20,c)],
+   kenu:c=>[sol(6),P(7.1,OF[0]+4,OF[1]+1,'trabalho',0,-1),P(12,30,16,'trabalho',0,1),P(15,OF[0]+4,OF[1]+1,'trabalho',0,-1),D(21,c)],
+   yaru:c=>[sol(7),P(7.5,-30,9.4,'posto',1,0),P(10.5,-2,-9.4,'posto',0,-1),P(13,24,9.4,'posto',-1,0),P(16,-38,0,'posto',1,0),D(19.5,c)]};
+  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ukhumar) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+    if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.x,0,c.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
   /* ================= CAMINHO: GRADE SOBRE A MESA ================= */
-  const CL=.8,Uo=-RM-34,Vo=-RM-2,NU=Math.ceil((RM+2-Uo)/CL),NV=Math.ceil((RM+2-Vo)/CL);let livre=null;/* a mesa e a rua da Chegada */
+  const CL=.5,Uo=-96,Vo=-44,NU=416,NV=178;let livre=null;/* a mesa e a rua da Chegada */
   const idx=(u,v)=>{const a=Math.round((u-Uo)/CL),b=Math.round((v-Vo)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>Uo+(i%NU)*CL,cv=i=>Vo+(i/NU|0)*CL;
   const mapa=()=>{livre=new Uint8Array(NU*NV);const p=new THREE.Vector3();for(let i=0;i<livre.length;i++){const u=cu(i),v=cv(i);const[x,z]=mundo(u,v);p.set(x,0,z);V8.ukhumarBate(p,.36);if(hyp(p.x-x,p.z-z)>.02)continue;livre[i]=1;}};
   const perto=(u,v)=>{const i=idx(u,v);if(i<0)return-1;if(livre[i])return i;let b=-1,bd=1e9;for(let a=-6;a<=6;a++)for(let c=-6;c<=6;c++){const j=i+a+c*NU;if(j>=0&&j<livre.length&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;b=j;}}return b;};
