@@ -2,7 +2,7 @@
 
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
-Última revisão: 21/12/2026, depois de juntar a Aldermere por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
+Última revisão: 22/12/2026, na junção de tudo na `main` (comece por [CONTINUAR.md](CONTINUAR.md)). A anterior: 21/12/2026, depois de juntar a Aldermere por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
 
 ## Já feito nesta versão (V8)
 
@@ -51,15 +51,6 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Aurelia em Roma, fase 1: concept e planta, aprovados em 22/12 (`SETE-SELOS-ROMA.md`)
 - [x] Aurelia em Roma, fase 2: trecho da via, segunda versão, aprovada em 22/12
 - [x] Aurelia, fase 3: fórum completo na prévia, aprovada em 22/12
-- [ ] Aurelia, fase 4: a cidade inteira na prévia, aguardando a aprovação de Felipe
-
-- [x] Sete Selos: estrada e chão (Garganta, Passo do Selo, Vale do Pasto)
-- [x] Sete Selos: a cidade murada (portão que fecha, praça, arcadas, Casa dos Selos, torres, câmbio)
-- [x] Sete Selos: a gente (dez moradores, guarda da noite, devedor no banco de fora)
-- [x] Sete Selos: a Casa dos Selos por dentro, o porão dos contratos e o Sétimo Selo (assinar ou quebrar)
-- [x] Sete Selos em Roma, fase 1: concept e planta, aprovados em 22/12 (`SETE-SELOS-ROMA.md`)
-- [x] Sete Selos em Roma, fase 2: trecho da via, segunda versão, aprovada em 22/12
-- [x] Aurelia (antiga Sete Selos), fase 3: fórum completo na prévia, aprovada em 22/12
 - [x] Aurelia, fase 4: a cidade inteira na prévia, aprovada em 22/12
 - [ ] Aurelia: reduzir o peso da cidade (374 MB de texturas, até 1,6 milhão de triângulos por vista no chão)
 - [ ] Aurelia: levar a cidade para o jogo na Planície da Cinza, quando o chão e a estrada da ilha estiverem prontos (`V8.nordeste.F`, `UX`, `UZ`)

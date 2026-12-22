@@ -30,7 +30,6 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 |---|---|---|
 | Mapa da ilha | qual dos dois planos de cidades vale | `previas/ilha-mapa/` |
 | Aldermere | planta e visual, para abrir a fase 2 | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/` |
-| Aurelia | a cidade inteira (fase 4) | `SETE-SELOS-ROMA.md`, `previas/sete-selos-roma/` |
 | Ferrugal | planta e volumes; anões próprios; galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
 | Derradeira | porta aberta ou portão; o padre | `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
@@ -45,7 +44,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
 3. **Mapa da ilha:** aplicar o plano escolhido (rios com leito, rampas das estradas, curva no trecho do brejo).
 4. **Cidades:** seguir a fase aberta de cada uma e só depois encostar no terreno novo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
-5. **Aurelia:** reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
+5. **Aurelia** (fase 4 aprovada em 22/12): reduzir o peso (374 MB de texturas, até 1,6 milhão de triângulos por vista) e levar para o jogo na Planície da Cinza, quando o chão da ilha estiver pronto. Reescrever as falas que citam o chafariz seco. Trocar o nome da pasta `previas/sete-selos-roma` quando ninguém mais estiver trabalhando nela.
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
 8. **Gente e rotinas** nas terras e cidades novas.
