@@ -61,6 +61,8 @@
     const fr=c.du<0?'-u':c.du>0?'+u':c.dv<0?'-v':'+v';
     for(const q of lados){if(q[4]!==fr){L.push(q.slice(0,4));continue;}if(fr[1]==='u'){L.push([q[0],q[1],q[2],c.v-pg],[q[0],q[1],c.v+pg,q[3]]);}else L.push([q[0],c.u-pg,q[2],q[3]],[c.u+pg,q[1],q[2],q[3]]);}
     return L;};
+  /* as casas de quem mora aqui abrem (móveis e morador em 88s); o morador acha a casa pelo começo do id, que não muda */
+  for(const id of['ra-1','ra1','rc-1','rc1','rf-1','rf1']){const c=CASAS.find(q=>q.id.startsWith(id));if(c&&!c.aberta){c.aberta=1;c.morada=1;}}
   for(const c of CASAS){if(c.aberta)for(const q of paredes(c))cx_(...q);else cx_(c.u-c.hu,c.u+c.hu,c.v-c.hv,c.v+c.hv);}
   /* arcadas: parede do fundo e os pilares da frente */
   for(const a of ARC){const vb=a.vf+a.s*4.2;cx_(a.u0,a.u1,Math.min(vb,vb+a.s*(a.d-4.2)),Math.max(vb,vb+a.s*(a.d-4.2)));cx_(a.u0-.4,a.u0+.4,Math.min(a.vf,vb),Math.max(a.vf,vb));cx_(a.u1-.4,a.u1+.4,Math.min(a.vf,vb),Math.max(a.vf,vb));

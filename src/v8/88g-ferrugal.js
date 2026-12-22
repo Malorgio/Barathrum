@@ -74,7 +74,8 @@
       for(let x=-w/2+1.5;x<w/2-1;x+=2.2)L.mad.push([caixa(.22,.26,d-.6),em(B,x,h-.13,0),.45]);}
     else L.ped.push([corpo(w,d,h,rh),B,t]);telhado(B,w,d,h,rh);
     /* soco de pedra mais escura no pé, onde bate a lama */
-    L.ped.push([caixa(w+.12,.7,d+.12),em(B,0,.3,0),t*.7]);
+    if(c.aberta){/* casa que abre: o soco vira faixa em volta, senão enche o chão por dentro até 65 cm */for(const sx of[-1,1])L.ped.push([caixa(.36,.7,d+.12),em(B,sx*(w/2-.12),.3,0),t*.7]);L.ped.push([caixa(w+.12,.7,.36),em(B,0,.3,-d/2+.12),t*.7]);for(const sx of[-1,1]){const l=(w+.12)/2-.65;L.ped.push([caixa(l,.7,.36),em(B,sx*(.65+l/2),.3,d/2-.12),t*.7]);}}
+    else L.ped.push([caixa(w+.12,.7,d+.12),em(B,0,.3,0),t*.7]);
     /* chaminé */
     const chx=(R()<.5?-1:1)*(w/2-1.1),cht=h+rh+1.4;L.ped.push([caixa(1,cht-h+1,1),em(B,chx,h-1+(cht-h+1)/2,-d*.18),t*.8]);L.ped.push([caixa(1.2,.2,1.2),em(B,chx,cht+.1,-d*.18),.5]);
     fumos.push([B,chx,cht+.3,-d*.18,c.id==='forja'?2:1]);

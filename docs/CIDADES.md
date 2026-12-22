@@ -53,7 +53,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
 | 3. Ferrugal | estrada e exterior prontos |
 | 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | prontas |
-| 8. Interiores, gente, rotina, noite | 0% nas cidades; regras prontas na vila |
+| 8. Interiores, gente, rotina, noite | casas de morador abertas nas quatro cidades (19), além dos prédios da história; noite e névoa por cidade |
 | 9. Economia e caravana | caravana da estrada velha entre a vila e Salmoura no código (`85d-caravana.js`), sem teste no jogo |
 | 10. Auditoria, travessia, desempenho | 0% |
 
@@ -132,6 +132,26 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
     - Depois da hora de medo, recolhidos: vila 29 de 39 (o resto tem papel de noite), Ferrugal 10 de 10, Derradeira 8 de 8, Ukhumar 8 de 8, Sete Selos 8 de 10 (fica a guarda da noite). Em Salmoura quase todos já recolhem antes, pela própria agenda.
     - Com névoa fechada, Derradeira e Ukhumar recolhem 8 de 8 na hora da névoa, contra 0 com céu limpo.
     - Ao vivo na vila, às 18h36: 2 adultos em casa com céu limpo; 25 em casa e 7 a caminho com névoa. Console sem erros.
+
+## As casas de quem mora, nas cidades (21/12/2026)
+
+- **19 casas abrem** (`88s-cidades-dentro.js`): 6 em Ferrugal, 6 em Sete Selos, 3 em Derradeira e 4 em Ukhumar. São as casas dos moradores, além dos prédios da história que já abriam (Casa do Turno, cantina, câmbio, Casa dos Selos, Casa de Receber, sineiro, oficina e casa dos presentes).
+  - **Marcação:** cada casa é marcada em `16c`, `16e`, `16g` e `16i`. A parede com vão e a luz de dentro vêm do construtor de cada cidade.
+  - **Ukhumar:** as quatro casas ganharam o id que o morador procura (`c1` a `c4`), porque antes ele achava a casa pela lista das fechadas.
+- **Dentro:** cama no canto do fundo, mesa com banco, baú e prateleira com potes. Os móveis seguram o passo, e a câmera não sai pelas paredes nem pelo teto.
+- **Quem mora:** quem a rotina recolheu aparece em casa quando você entra (na cama ou à mesa) e some de novo quando você sai.
+- **Quatro defeitos achados no caminho:**
+  - **Cortina de Salmoura:** a cortina preta da estrada de Salmoura (`84`) esperava por células que ela nunca constrói, as de Ukhumar e as de fora da faixa dela. Por isso, quem chegasse a Ukhumar ficava com a tela preta para sempre. Agora ela espera só pelas próprias células.
+  - **Soco de Ferrugal:** nas casas abertas de Ferrugal, o soco de pedra era um bloco maciço que enchia o chão por dentro até 65 cm, inclusive na Casa do Turno e na cantina. Agora é uma faixa em volta.
+  - **Janela da malha de longe:** as cinco estradas dividem a mesma janela que esconde a malha de longe perto do jogador, e a estrada que ficava sem células zerava a janela das outras. Agora só zera a janela quem a definiu por último.
+  - **Células falsas:** com o jogador fora da área dela, cada estrada ainda planejava células em volta de (10⁶, 10⁶) e a de Ukhumar as construía, levando a janela para lá. Com isso, a malha de longe atravessava Ferrugal, inclusive as casas. Agora a estrada não planeja nada fora da própria área.
+- **Testado no app copiado:**
+  - nas 19 casas: entrar pela porta, pé no piso, a cama segura o passo, o morador recolhido aparece às 23h;
+  - rotas da porta de cada morador até a praça e de volta: 72 de 72;
+  - nas cinco estradas, nas quatro cidades, em Salmoura e na vila: a cortina abre e a janela é da estrada certa;
+  - console sem erros.
+- **Fica para depois:** as casas das cidades não têm porta nem tranca, e conversar com o morador dentro de casa ainda não funciona. O FPS não foi medido.
+- **Prévias:** `previas/80-ferrugal-casa-por-dentro.jpg`, `81-sete-selos-casa-por-dentro.jpg`, `82-derradeira-casa-por-dentro.jpg` e `83-ukhumar-casa-por-dentro.jpg`.
 
 ## Terra arada
 
