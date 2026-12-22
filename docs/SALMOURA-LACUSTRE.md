@@ -1,6 +1,6 @@
 # Salmoura, a do Sal: cidade lacustre
 
-Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) pronta para ele avaliar: ver [Fase 2](#fase-2-o-trecho-do-canal-do-sino).
+Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) aprovada em 22/12/2026. Fase 3 (a cidade inteira) pronta para ele avaliar: ver [Fase 3](#fase-3-a-cidade-inteira).
 
 Prévia fora do jogo, em `previas/salmoura/`. Nada disto está na cidade.
 
@@ -128,7 +128,7 @@ Nenhum modelo foi baixado na fase 1. As texturas de tábua alcatroada, junco, te
 
 ## Decisões do Felipe
 
-1. Aprovar o trecho da fase 2 para abrir a fase 3.
+1. Aprovar a cidade da fase 3 para abrir a fase 4 (interiores, maré, noite e som).
 2. Farol baixo, como no texto, ou alto, como na imagem de noite.
 3. Duas capelas (a nova e a dos Afogados, que guarda a missão) ou uma só.
 
@@ -165,14 +165,59 @@ Contagem só do que a câmera vê, sem sombra nem reflexo. Não é medição de 
 
 **Fica para depois:** as casas são só fachada, sem interior; a Capela dos Afogados aparece ao fundo como volume; mercado, armazéns, salinas e farol não estão no trecho; não há gente nem som. A colisão ainda precisa ser ligada ao código do jogo.
 
+## Fase 3: a cidade inteira
+
+Página em `previas/salmoura/cidade/`, fotos em `previas/salmoura/cidade/imagens/`. Usa a planta aprovada na fase 1 e as peças aprovadas na fase 2; nada foi posto no jogo.
+
+**O que entrou**
+
+- **Mercado e lota:** plataformas de tábua em três alturas, doze bancas (peixe no gelo, caranguejo, sal, rede e louça de barro), varais, peixe em caixas e guindaste.
+- **Balança do Sal:** a balança pública, sacas, montes de sal, braseiro e o mastro das contas.
+- **Cais do Sal:** três armazéns de 11 por 13 a 16 m, com base de cantaria, porta alta, viga de içar, rampa, trilho e vagonete; dois guindastes de roda.
+- **Salinas:** 39 tanques com dique de lodo, prancha, crosta de sal, salmoura em três tons, montes, canaleta e ferramentas.
+- **Capela e ilhota:** laje e muro de pedra, capela de madeira alcatroada com agulha e sino, quadro dos afogados, velas e âncoras.
+- **Farol de sino, baixo:** 13,6 m, base de pedra em talude, galeria, sino de névoa e lanterna.
+- **Capela dos Afogados:** no lugar de hoje, inclinada e com água na porta.
+- **Resto:** as 40 casas, os cinco canais, as dez pontes, 40 barcos, terreno com lodo e junco, redes sobre os becos.
+
+**Mudou em relação à planta e ao trecho**
+
+- Três ligações de tábua novas, porque o teste a pé achou vãos: fim da Rua do Sal até a salina, boca do Cais do Sal e topo da escada do cais. Medidas em `cidade/ligas.js`.
+- Três barcos amarrados do trecho foram deslocados: um tapava a boca do Beco d’Água e outro a do Canal das Redes.
+- Degrau fundo agora leva quantas tábuas couberem; saca de sal redesenhada; telha com menos faces.
+
+**Colisão, em protótipo fora do jogo** (`cidade/testa_cidade.mjs`, resultado em `cidade/dados/colisao.txt`)
+
+- **A pé, desde a estrada:** 40 de 40 portas e varandas, 12 de 12 bancas, os três armazéns, a capela e o farol, 39 de 39 tanques, seis de seis escadas de água e as dez pontes.
+- **Corrida contra tudo:** 6.000 corridas, sem furo.
+- **De barco:** há passagem contínua, sem encostar, pelos cinco canais com os 40 barcos no lugar (canoa nos três estreitos, barco de pesca no Sino e no do Sal). Barco solto 525 vezes, sem furo.
+- **Pé contra o que se vê:** 1.987 de 2.000 pontos a menos de 9 cm da peça desenhada. Nos 13 restantes: sete caem em emenda ou tábua que falta, sem peça logo abaixo do ponto, e seis são beira de laje com cerca de 10 cm de desnível.
+
+**Contagem por vista** (só o que a câmera vê, sem sombra nem reflexo; não é FPS)
+
+| Vista | Triângulos | Desenhos | Teto proposto |
+|---|---|---|---|
+| Mercado | 484 mil | 150 | 500 mil / 150 |
+| Lota | 481 mil | 171 | 500 mil / 150, passou nos desenhos |
+| Cais do Sal | 507 mil | 135 | 450 mil / 140, passou |
+| Beco das Velas | 550 mil | 144 | 450 mil / 140, passou |
+| Rua do Sal | 548 mil | 136 | 450 mil / 140, passou |
+| Canal das Redes | 404 mil | 114 | 450 mil / 140 |
+| Salinas | 196 mil | 74 | 250 mil / 70, passou nos desenhos |
+| Farol | 221 mil | 103 | 300 mil / 90, passou nos desenhos |
+
+O que mais pesa onde passou é telhado e parede das casas vistas de perto; o corte fica para a fase de FPS, com medição no M1.
+
+**Fica para depois:** portas fechadas (interiores são da fase 4); sem gente e sem som; o junco some a 110 m, o que aparece nas vistas altas; colisão e baixio ainda não ligados ao jogo.
+
 ## Próximas fases, na ordem nova
 
 Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas e rotinas depois.
 
 | Fase | Entra | Fica para depois |
 |---|---|---|
-| 2 (feita, falta aprovar) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
-| 3 | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
+| 2 (aprovada) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
+| 3 (feita, falta aprovar) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
 | 4 | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
 
@@ -186,8 +231,8 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Para continuar em outra conta
 
-- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, com vistas e testes.
-- **Espera o Felipe:** aprovar a fase 2 para abrir a fase 3; farol baixo ou alto; duas capelas ou uma.
-- **Falta:** fases 3 a 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, aprovada; fase 3, cidade inteira, com vistas e testes.
+- **Espera o Felipe:** aprovar a fase 3 para abrir a fase 4; farol baixo ou alto; duas capelas ou uma.
+- **Falta:** fases 4 e 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.

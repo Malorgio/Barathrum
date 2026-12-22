@@ -1,0 +1,24 @@
+       8457 m² alcançados a pé desde a estrada
+ok    portas de casa: 40 de 40
+ok    varanda, diante da porta: 40 de 40
+ok    porta dos armazéns, capela e farol: 5 de 5
+ok    frente de cada banca do mercado: 12 de 12
+ok    plataformas: 5 de 5
+ok    escadas até a água: 6 de 6
+ok    tanques da salina, pelo dique: 39 de 39
+ok    ruas sem trecho entupido: 23 ruas
+ok    crista de cada ponte: 10 de 10 
+TUDO PASSOU (24 s)
+ok    corrida contra barreira a 30 quadros/s: 3000 corridas, 0 furos; paradas: beira 28497, peça 8724, guarda-corpo 1142, queda 1290, obra 2906, parede 1911, alto 1497
+ok    corrida contra barreira a 8 quadros/s (engasgo): 3000 corridas, 0 furos; paradas: beira 7995, peça 2649, parede 486, guarda-corpo 354, alto 559, obra 725, queda 326
+TUDO PASSOU (37 s)
+ok    barco de pesca por todo o Canal do Sino: 161 m, sem encostar
+ok    barco de pesca por todo o Canal do Sal: 126 m, sem encostar
+ok    canoa por todo o Canal das Redes: 92 m, sem encostar
+ok    canoa por todo o Beco d’Água: 50 m, sem encostar
+ok    canoa por todo o Beco das Velas: 86 m, sem encostar
+ok    barco solto nos cinco canais: 525 saídas, 0 furos; paradas: casco 20879, margem 64499, ponte baixa 370
+ok    barcos amarrados sem se atravessar: 40 barcos
+TUDO PASSOU (21 s)
+ok    câmera do barco sob as dez pontes: 2293 posições, 0 dentro de algo ; braço mais curto 0.9 m; maior salto 4.4 m por 15 cm
+TUDO PASSOU (11 s)
