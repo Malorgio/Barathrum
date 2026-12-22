@@ -237,8 +237,39 @@
    for(let q=0;q<40;q++){const x=X+r_(-3.5,3.5),z=Z0+r_(14.5,22);pedra(LE,x,groundH(x,z)+.12,z,r_(.4,1),r_(.3,.5),r_(.4,1),.85,R()*6);}
   }
 
+  /* ===== leste (62,-8): o mirante do Vigia =====
+     antes: um cilindro liso com tampa, degraus de caixa e uma cruz de varetas. Agora: um baluarte
+     redondo de pedra com talude, ameias roídas, a escada encostada subindo do oeste e, em cima,
+     a coluna do facho com o cesto de ferro vazio. Daqui se vigiava o vale. */
+  {const X=62,Z=-8,R0=7;
+   for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x-X,p.z-Z)>14)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
+     if((t==='CylinderGeometry'&&([7.5,6.4,.4].some(v=>Math.abs(q.radiusTop-v)<.01)))||(t==='BoxGeometry'&&((Math.abs(q.width-3.1)<.01&&Math.abs(q.depth-1.5)<.01)||(Math.abs(q.width-1.7)<.01&&Math.abs(q.depth-.42)<.01)||(Math.abs(q.width-.16)<.01&&Math.abs(q.height-2)<.01)||(Math.abs(q.width-1.3)<.01&&Math.abs(q.height-.16)<.01))))scene.remove(o);}
+   for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(Math.abs(o.r-8.6)<.01&&hyp(o.x-X,o.z-Z)<.1)obstacles.splice(i,1);}
+   limpa(X,Z,9.5);
+   const Y=groundH(X,Z)+4.5,N=12;
+   for(let k=0;k<N;k++){const a0=k/N*6.283,a1=(k+1)/N*6.283,qu=k===4||k===5;
+     /* o corpo com a parede de cima: ameias onde ainda estão, quebra a leste */
+     muro(X+Math.cos(a0)*R0,Z+Math.sin(a0)*R0,X+Math.cos(a1)*R0,Z+Math.sin(a1)*R0,{esp:1.3,topo:s=>{const[x,z]=[mix(X+Math.cos(a0)*R0,X+Math.cos(a1)*R0,s/3.62),mix(Z+Math.sin(a0)*R0,Z+Math.sin(a1)*R0,s/3.62)];const g=groundH(x,z);
+       let t=Y-g+(qu?-.2-1.4*ruido(s*.6+k,3):((s+k*1.1)%1.9<1?1.05:.4));return Math.max(.4,t);},sd:100+k});
+     /* talude na base */
+     const r1=R0+.8;muro(X+Math.cos(a0)*r1,Z+Math.sin(a0)*r1,X+Math.cos(a1)*r1,Z+Math.sin(a1)*r1,{esp:1.1,topo:s=>.9+.5*ruido(s+k,5),sd:120+k});}
+   /* o piso de cima, de lajes */
+   for(let u=-6;u<=6;u+=.9)for(let v=-6;v<=6;v+=.8){if(hyp(u,v)>6.1)continue;const x=X+u+r_(-.06,.06),z=Z+v+r_(-.06,.06);pedra(LP,x,Y-.08,z,r_(.8,.92),.22,r_(.7,.8),.9,r_(-.04,.04));}
+   /* a escada encostada, do oeste: cada degrau com o seu calço até o chão */
+   {const x0=51.6,z0=-1.6,dx=X-x0,dz=Z-z0,L=hyp(dx,dz),ux=dx/L,uz=dz/L,ry=Math.atan2(dx,dz)-Math.PI/2,n=10;
+    for(let i=0;i<n;i++){const d=i*(L-R0-.4)/n,x=x0+ux*d,z=z0+uz*d,g=groundH(x,z),top=g+(Y-g)*(i+1)/n;
+      for(let y=g-.2;y<top-.02;y+=.46)pedra(LP,x,Math.min(y+.23,top-.23),z,1.05,.46,2.3,1-.06*(y>top-.5?0:1),ry);obstacles.push({x,z,r:1.1});}}
+   /* a coluna do facho e o cesto de ferro, vazio e torto */
+   {const cx=X+2.2,cz=Z+2,ry=.3;for(let j=0;j<6;j++)pedra(LP,cx,Y+.25+j*.46,cz,.62-.02*j,.46,.62-.02*j,1.02,ry+j*.2);
+    const top=Y+.02+6*.46,ferro=new THREE.CylinderGeometry(.03,.03,1,5),V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+    for(let k=0;k<7;k++){const a=k/7*6.283,b=V3(cx+Math.cos(a)*.22,top,cz+Math.sin(a)*.22),t=V3(cx+Math.cos(a)*.48,top+.72+.06*Math.sin(k),cz+Math.sin(a)*.48);LP.push([ferro,V8.oficina.eixo(b,t,V3(0,1,0)).multiply(new THREE.Matrix4().makeScale(1,b.distanceTo(t),1)),.12]);}
+    LP.push([new THREE.TorusGeometry(.48,.03,4,14),M4(cx,top+.72,cz,Math.PI/2+.08,0,.05),.12]);obstacles.push({x:cx,z:cz,r:.5});}
+   /* cinza e pedras caídas da quebra, ao pé do muro leste */
+   for(let q=0;q<26;q++){const a=r_(1.9,3.3),d=r_(8,10.5),x=X+Math.cos(a)*d,z=Z+Math.sin(a)*d;pedra(LE,x,groundH(x,z)+.12,z,r_(.4,1),r_(.3,.5),r_(.4,1),.85,R()*6);}
+   obstacles.push({x:X,z:Z,r:R0+.7});}
+
   /* as estradas espalham penedos depois do carregamento: quando terminam, os que caíram dentro das ruínas saem */
-  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[8,108,17]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
+  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[8,108,17],[62,-8,10]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
    const M=new THREE.Matrix4(),p=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0),visto=new WeakMap();
    const varre=()=>scene.traverse(m=>{if(!m.isInstancedMesh||m.userData.tag!=='rocha'||visto.get(m)===m.count)return;visto.set(m,m.count);let mud=false;
      for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);p.setFromMatrixPosition(M).applyMatrix4(m.matrixWorld);if(SIT.some(([x,z,r])=>hyp(p.x-x,p.z-z)<r+1.5)){m.setMatrixAt(i,Z);mud=true;for(let k=obstacles.length-1;k>=0;k--){const o=obstacles[k];if(!o.casa&&hyp(o.x-p.x,o.z-p.z)<.4)obstacles.splice(k,1);}}}
