@@ -26,7 +26,10 @@ export const canal=(X,Z)=>{let m=1e9,y=0;for(let i=0;i<CANAL.length-1;i++){const
 /* níveis andáveis ao longo de X: nenhum terraço é plano nem reto */
 export const y1=X=>N.t1+1.3*Math.sin(X/33+1)+.5*Math.sin(X/11),y2=X=>N.t2+1.5*Math.sin(X/41+2.4)+.4*Math.sin(X/13),y3=X=>N.t3+1.4*Math.sin(X/37)+.5*Math.sin(X/15+1),yr=X=>N.rua+.45*Math.sin(X/19)+.25*Math.sin(X/7.3+1);
 /* faixas: distância q da beira da água para dentro */
+/* escadas de pedra entre terraços: X, recuo de baixo, recuo de cima, meia largura */
+export const ESC=[[-36,20.6,30.6,1.3],[25,20.6,30.6,1.3],[63,20.6,30.6,1.3],[-3,47.6,55.4,1.05],[47,47.6,55.4,1.05],[93,47.6,55.4,1.05],[-28,70.2,77.6,1.05],[36,70.2,77.6,1.05],[70,70.2,77.6,1.05]];
 export const F={rua:[0,10],arm:[10,24],m1:[25,30],t1:[30,50],m2:[50,55],t2:[55,72],m3:[72,78],t3:[78,97],pe:[97,112]};
+export const caisY=X=>N.cais+.10*Math.sin(X*.11)+.04;/* piso do tabuado */
 export const onda=X=>3.4*Math.sin(X/27+2)+1.8*Math.sin(X/12.5);
 const cidadeY=(X,q)=>{const o=onda(X),u=q-o*ss(16,30,q);let h=yr(X)+ss(9,14,q)*.5;h=mix(h,y1(X),ss(25,29.5,u));h=mix(h,y2(X),ss(50,54.5,u));h=mix(h,y3(X),ss(72,76.5,u));return h+ss(95,113,u)*7;};
 export const SERRA={topo:262};export const crista=X=>SERRA.topo+16*Math.sin(X/70+1)+9*Math.sin(X/23);
@@ -51,8 +54,14 @@ export function alt(X,Z){
   let c=X>138?mix(c0,mix(N.estaleiro+Math.max(0,q-3)*.075,N.entrada+ (q-46)*.12,ss(30,46,q)),ss(138,152,X)):c0;
   const sobe=wall(q-pe,crista(X)-20+n1*40,56);c=q>pe-10?Math.max(c,(cidadeY(X,Math.min(q,pe)))+sobe*ss(pe-10,pe+4,q)):c;
   h=mix(h,c,Math.min(1,kc*ss(0,1.2,q)));}
+ /* cada escada entre terraços corre num corte aberto no barranco; sem ele o terreno cobria os degraus */
+ if(q>17&&q<92&&l<0)for(const[X0,u0,u1]of ESC){const dx=Math.abs(X-X0);if(dx<2.3){const u=q-onda(X)*ss(16,30,q);if(u>u0-.5&&u<u1+.5){const f=v=>cidadeY(X0,v+onda(X0)*ss(16,30,v)),t=clamp((u-u0)/(u1-u0),0,1);h=mix(h,Math.min(h,mix(f(u0),f(u1),t)-.10),ss(2.3,1.5,dx));}}}
+ /* a rua chega rente ao tabuado: sem lombo na beira, sem rua mais alta que o cais (achado na fase 2) */
+ {const qk=beira(X)-Z;if(l<0&&X>-84&&X<136&&qk>-3&&qk<9){const k=ss(-84,-77,X)*ss(136,130.5,X),m=caisY(X)-.12,a=qk<1.6?Math.min(h,m-.06):mix(m,h,ss(1.6,9,qk));h=mix(h,a,k);}}
  /* o rochedo da stave: ponta da curva, corpo de pedra que entra na água */
  {const dx=X-STAVE.x,dz=(Z-STAVE.z)*.92,a=Math.atan2(dz,dx),R=STAVE.r+2.4*Math.sin(a*3+1)+1.6*Math.sin(a*5),e=Math.hypot(dx,dz)-R;if(e<30){const y=e<=0?STAVE.y+.25*Math.sin(X*.4)*Math.cos(Z*.35):STAVE.y-wall(e*1.55,STAVE.y+2,34);if(e<=0)h=y;else if(y>h)h=y;}}
+ /* a escada de madeira da stave encosta na rocha: por fora dela o pé do rochedo é cortado, senão os degraus ficam enterrados */
+ {const dx=X-STAVE.x,dz=Z-STAVE.z,d=Math.hypot(dx,dz);if(d<44&&d>14){const a=Math.atan2(dz,dx),t=(a-SUB.a0)/(SUB.a1-SUB.a0),k=ss(-.34,-.18,t)*ss(.93,.88,t);if(k>0){const s=subida(clamp(t,0,1)),e=d-s[4];if(e>-2.6)h=mix(h,Math.min(h,s[1]-.14-clamp((e-1.2)*.25,0,.2)),k*ss(-2.6,-1.5,e));}}}
  /* leito do canal da cachoeira */
  if(X>95&&X<140&&Z<2&&Z>-103){const[cd,cy]=canal(X,Z);h=mix(cy-.75,h,ss(1.1,2.1,cd));}
  /* a estrada desce do planalto pela cabeceira */
@@ -63,3 +72,13 @@ export const EST=[[196,-48,15.2],[232,-38,21],[262,-26,27.5],[294,-14,34],[308,-
 export const estrada=(X,Z)=>{let m=1e9,y=0;for(let i=0;i<EST.length-1;i++){const a=EST[i],b=EST[i+1],ux=b[0]-a[0],uz=b[1]-a[1],q=clamp(((X-a[0])*ux+(Z-a[1])*uz)/(ux*ux+uz*uz),0,1),d=Math.hypot(X-a[0]-ux*q,Z-a[1]-uz*q);if(d<m){m=d;y=mix(a[2],b[2],q);}}return[m,y];};
 /* o sol do jogo (game-source.html, sampleDay), girado para os eixos da cidade */
 export const sol=h=>{const a=(h-5.7)/13*Math.PI,x=Math.cos(a),y=Math.max(Math.sin(a),-.35)*1.25,z=-.38,l=Math.hypot(x,y,z);return[K*(x+z)/l,y/l,K*(z-x)/l];};
+/* ---- caminhos usados pelo desenho e pela colisão ---- */
+export const zu=(X,u)=>beira(X)-u-onda(X)*ss(16,30,u),ang=X=>-Math.atan((beira(X+6)-beira(X-6))/12);
+/* rampa de carga do cais ao primeiro terraço: t 0..1 -> [X,y,Z] */
+export const RAMPA={X0:-113,u0:24.8,X1:-74,u1:31,m:1.7};
+let _r;export const rampa=t=>{const R=RAMPA;_r||(_r=[alt(R.X0,zu(R.X0,R.u0))+.05,alt(R.X1,zu(R.X1,R.u1))+.1]);const X=mix(R.X0,R.X1,t);return[X,mix(_r[0],_r[1],ss(0,1,t)*.35+t*.65),zu(X,mix(R.u0,R.u1,t))];};
+/* escada de madeira que contorna o rochedo até a stave: t 0..1 -> [X,y,Z,ângulo,raio] */
+export const SUB={a0:-.36,a1:1.0,m:1.3,y:21.28};
+export const subida=t=>{const c=STAVE,a=mix(SUB.a0,SUB.a1,t),R=c.r+3.4+Math.sin(a*3+1)*2.4+1.6*Math.sin(a*5)-ss(.86,1,t)*6;return[c.x+Math.cos(a)*R,mix(SUB.y,c.y+.1,Math.min(1,t/.9)),c.z+Math.sin(a)*R,a,R];};
+export const canalPontos=()=>{const C=CANAL,pp=[];for(let i=0;i<C.length-1;i++){const l=Math.hypot(C[i+1][0]-C[i][0],C[i+1][1]-C[i][1]),n=Math.ceil(l/.7);for(let k=0;k<n;k++){const t=k/n;pp.push([0,1,2].map(q=>mix(C[i][q],C[i+1][q],t)));}}pp.push(C[C.length-1]);return pp;};
+export const pontes=()=>{const pp=canalPontos();return[6,33,57.5,80.5].map(u=>{let bz=0,bx=0,m=9;for(let i=0;i<pp.length;i++){const e=Math.abs(pp[i][1]-(u===6?beira(pp[i][0])-6:zu(pp[i][0],u)));if(e<m){m=e;bz=pp[i][1];bx=pp[i][0];}}return[bx,Math.max(alt(bx-2.6,bz),alt(bx+2.6,bz))+.12,bz];});};

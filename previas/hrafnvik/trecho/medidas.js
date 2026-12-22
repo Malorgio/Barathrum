@@ -2,11 +2,8 @@
    Eixos de planta.js: X ao longo do fiorde, Z+ para a água, y sobre a água. */
 import*as P from'../concept/planta.js';
 export const LIM={x0:-42,x1:4,uFim:47},CAIS={x0:-44,x1:6,dentro:-1.5,fora:6.6},PIER={X:-6,L:23,m:1.8,y:2.0},ESCADA={X:-36,u0:20.6,u1:30.6,m:1.3};
-export const{beira,onda,N,ss,mix,clamp}=P;
-/* a planta da fase 1 deixava um lombo de terra na beira e a rua até 0,8 m acima do cais. Aqui a rua chega rente ao tabuado */
-export const alt=(X,Z)=>{const h=P.alt(X,Z),q=beira(X)-Z;if(X<-58||X>20||q<-3||q>9)return h;const k=ss(-58,-50,X)*ss(20,13,X),m=caisY(X)-.12,a=q<1.6?Math.min(h,m-.06):mix(m,h,ss(1.6,9,q));return mix(h,a,k);};
+export const{alt,caisY,beira,onda,N,ss,mix,clamp}=P;
 export const ang=X=>-Math.atan((beira(X+6)-beira(X-6))/12),zu=(X,u)=>beira(X)-u-onda(X)*ss(16,30,u),recuo=(X,Z)=>{const q=beira(X)-Z;return q-onda(X)*ss(16,30,q);};
-export const caisY=X=>N.cais+.10*Math.sin(X*.11)+.04;
 /* armazéns: térreo na frente, sótão atrás, escada entre os dois. Nenhum ponto tem dois pisos */
 export const H1=3.5,HE=6.6,BAL=.75,ZL=-1.4,ESC_X=1.9,ESC_M=.58,ESC_Z=5.1,PISO=.12;
 export const ARM=[{X:-21.5,W:8.2,D:12.4,lado:1,pedra:1,turfa:0,abre:[2.0,2.0]},{X:-11,W:9.6,D:12.4,lado:-1,pedra:0,turfa:1,abre:[2.0,.0]}];
