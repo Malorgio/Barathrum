@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Ukhumar babilônica · planta e cortes</title><style>body{margin:0;background:#1a150f}svg{width:100%}</style><div id=a></div><div id=b></div>
+<script type="module">
+const A=await(await fetch('planta-atual.json')).json();const K='#d9c7a3',C2='#8f7f63',AZ='#5f7f9c',VM='#b0533a';
+const t=(x,y,s,z=1,a='middle',c=K,w=400)=>`<text x="${x}" y="${y}" font-size="${z}" text-anchor="${a}" fill="${c}" font-weight="${w}" font-family="Georgia">${s}</text>`;
+const re=(x0,x1,y0,y1,f,s='none',w=.25,e='')=>`<rect x="${Math.min(x0,x1)}" y="${Math.min(y0,y1)}" width="${Math.abs(x1-x0)}" height="${Math.abs(y1-y0)}" fill="${f}" stroke="${s}" stroke-width="${w}" ${e}/>`;
+const li=(x0,y0,x1,y1,c=K,w=.2,e='')=>`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${c}" stroke-width="${w}" ${e}/>`;
+const cota=(x0,x1,y,s,z=2)=>li(x0,y,x1,y)+li(x0,y-.8,x0,y+.8)+li(x1,y-.8,x1,y+.8)+t((x0+x1)/2,y-.8,s,z);
+/* planta: u para a direita; esquerda de quem chega = em cima. A prévia usa x = u + 10 */
+let g='';const X=x=>x-10;
+g+=`<circle cx="0" cy="0" r="112" fill="#2a2218" stroke="none"/><circle cx="0" cy="0" r="106" fill="none" stroke="#a48a60" stroke-width="3"/>`;for(let i=0;i<28;i++){const a=i/28*6.283+.112;g+=`<circle cx="${106*Math.cos(a)}" cy="${106*Math.sin(a)}" r="2.6" fill="#a48a60"/>`;}
+for(const w of A.vias)g+=`<polyline points="${w.p?'':''}${(w[2]||[]).map(p=>p[0]+','+(-p[1])).join(' ')}" fill="none" stroke="#4a3d2a" stroke-width="${(w[1]||2)*1.4}" stroke-linejoin="round"/>`;
+const zona=(u,v,r)=>(u+r>-58&&u-r<37&&Math.abs(v)-r<39.5)||(u+r>37&&u-r<98&&Math.abs(v)-r<27)||(u-r<-56&&Math.abs(v)-r<14);let sai=0;
+for(const[u,v,du,dv,hx,hz]of A.todas){const r=Math.hypot(hx,hz)*.8,f=zona(u,v,r);if(f)sai++;const an=Math.atan2(-dv,du)*57.3+90;g+=`<rect x="${-hx}" y="${-hz}" width="${2*hx}" height="${2*hz}" transform="translate(${u},${-v}) rotate(${an})" fill="${f?'none':'#6d5b40'}" stroke="${f?VM:'#97815c'}" stroke-width=".4" ${f?'stroke-dasharray="1.2 1"':''}/>`;}
+for(const s of[-1,1]){g+=re(X(-36),X(37),s*24.5,s*38.5,'#4d5236','#8c9460');for(const o of[29.1,32.9])g+=li(X(-36),s*o,X(37),s*o,'#8c9460',.3);}
+g+=re(-106,X(-37),-3,3,'#6b5a3e');g+=re(X(-46),X(46),-12,12,'#7a684a','#a48a60');
+g+=re(X(-35),X(36),-26,-12.1,'#94724a',K);g+=re(X(-35),X(.6),12.1,26,'#a5855a',K);g+=re(X(1.4),X(36),12.1,26,'#b59a6e',K);
+g+=re(X(-37),X(41),-6.3,6.3,'#3b3225',K);g+=re(X(-25.5),X(29.5),-1.8,1.8,'#1d3a40',AZ);for(const x of[-14,4,20])g+=re(X(x-1.4),X(x+1.4),-2.8,2.8,'#cdb98f');
+for(const[a,b]of[[-37,-32.8],[-30.2,-26],[30,34.2],[36.8,41]])for(let i=0;i<=8;i++)g+=li(X(a+(b-a)*i/8),-6.3,X(a+(b-a)*i/8),6.3,'#a48a60',.2);
+for(const[x,s,n]of[[-22,-1,2.2],[2,-1,2.2],[24,-1,2.2],[-18,1,3.6],[17,1,5.8]])for(let i=0;i<5;i++)g+=li(X(x-2.1),s*(12.1-n*i/5),X(x+2.1),s*(12.1-n*i/5),K,.25);
+g+=re(X(47),X(50.6),-38,38,'#a48a60');for(const s of[-1,1]){g+=re(X(46),X(52),s*4.2,s*12.6,AZ,K);g+=re(X(39.8),X(45.6),s*6.5,s*11.5,'#d9c7a3');}
+for(const[x,w,d,c]of[[84,42,46,'#83683f'],[87.4,29,32,'#9b7d50'],[89.6,18,20,'#b89a68'],[91,8,8.6,AZ]])g+=re(X(x-w/2),X(x+w/2),-d/2,d/2,c,K);g+=re(X(52),X(81),-2.9,2.9,'#d9c7a3','#6b5a3e');for(const s of[-1,1])g+=re(X(60.5),X(63.4),s*6,s*22.4,'#d9c7a3','#6b5a3e');
+const eti=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#17120c" stroke="${K}" stroke-width=".3"/>`+t(x,y+1,n,2.9);
+[[-97,0,1],[X(-50),0,2],[X(-5),4.4,3],[X(0),-19,4],[X(-16),19,5],[X(18),19,6],[X(-10),-34,7],[X(-10),34,7],[X(49),0,8],[X(91),0,9],[0,-64,10],[0,63,11]].forEach(q=>g+=eti(...q));
+g+=`<circle cx="0" cy="-64" r="12" fill="none" stroke="${K}" stroke-width=".3" stroke-dasharray="1 1"/>`;
+g+=cota(X(-46),X(46),-43,'92 m',3)+cota(X(63),X(105),-29,'42 m',3)+li(X(-50),-12,X(-50),12)+t(X(-51),-13.5,'24 m',3)+t(X(58),-24.5,'46 m',3)+li(X(61.8),-23,X(61.8),23);
+const L=['1  Portão da cidade (fica)','2  Rua das casas de pátio (4–5 m, sombreada)','3  Via processional rebaixada, −3,0 m, canal e 3 pontes','4  Mercado, +0,9 m','5  Escribas e selos, +1,5 m','6  Oferendas, +2,4 m','7  Jardins suspensos: três alturas, ~5,7 / 10,3 / 14,5 m','8  Portão de esmalte (15,4 m) e guardiões','9  Zigurate: 11 + 8,5 + 7 m e santuário','10  Templo (hoje; recebe a mesma pele)','11  Jardim murado (hoje; recebe o oásis)'];
+L.forEach((s,i)=>g+=t(122,-78+i*7.2,s,3.7,'start'));g+=re(122,127,10,14,'#6d5b40','#97815c',.4)+t(130,13.4,`casa que fica: ${A.todas.length-sai} de ${A.todas.length}`,3.7,'start')+re(122,127,18,22,'none',VM,.4,'stroke-dasharray="1.2 1"')+t(130,21.4,`casa que sai ou muda de lugar: ${sai}`,3.7,'start')+cota(122,142,38,'20 m',3.4);
+g+=t(-112,-112,'Ukhumar babilônica · planta da proposta',6.5,'start')+t(-112,-105.5,'quem chega vem da esquerda',3.4,'start',C2);window.sai=sai;
+a.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -122 334 238" width="1670" height="1190"><rect x="-120" y="-122" width="334" height="238" fill="#17120c"/>${g}</svg>`;
+/* cortes, y para cima */
+let c='';const Y=y=>-y;const solo=(P,f='#5d4c33')=>`<polygon points="${P.map(p=>p[0]+','+Y(p[1])).join(' ')}" fill="${f}" stroke="${K}" stroke-width=".12"/>`;
+c+=t(-40,-24,'Corte transversal pela via (olhando para o portão)',1.7,'start');
+c+=solo([[-40,-6],[-40,0],[-26,0],[-26,.9],[-12.1,.9],[-12.1,0],[-6.4,0],[-6.4,-3],[-1.8,-3],[-1.8,-4.2],[1.8,-4.2],[1.8,-3],[6.4,-3],[6.4,0],[12.1,0],[12.1,1.5],[26,1.5],[26,0],[40,0],[40,-6]]);
+c+=re(-1.8,1.8,Y(-3.42),Y(-4.2),'#2c5963');c+=`<path d="M-2.6 ${Y(-3)} Q0 ${Y(-2.3)} 2.6 ${Y(-3)}" fill="none" stroke="${K}" stroke-width=".3"/>`;
+for(const[s,hp]of[[-1,.9],[1,1.5]]){const H=5.4+hp*.3;[[24.5,38.5,hp,H],[29.1,38.5,H,H+4.6],[32.9,38.5,H+4.6,H+8.8]].forEach(([a0,a1,y0,y1])=>c+=re(s*a0,s*a1,Y(y0),Y(y1),'#7d6440',K,.12));[[24.6,H],[29.2,H+4.6],[33,H+8.8]].forEach(([z,y])=>{c+=re(s*z,s*(z+2),Y(y),Y(y+.8),'#66743a');c+=`<path d="M${s*z} ${Y(y+.4)} q${-s*.3} 1.3 0 2.6" stroke="#66743a" stroke-width=".4" fill="none"/>`;});c+=re(s*24.6,s*30,Y(hp),Y(hp+3.4),'#2a2013');c+=t(s*39.2,Y(H+.2),`+${H.toFixed(1).replace('.',',')}`,1.1,s<0?'end':'start')+t(s*39.2,Y(H+4.8),`+${(H+4.6).toFixed(1).replace('.',',')}`,1.1,s<0?'end':'start')+t(s*39.2,Y(H+9),`+${(H+8.8).toFixed(1).replace('.',',')}`,1.1,s<0?'end':'start');}
+c+=`<path d="M-21 ${Y(3.9)} Q-18.5 ${Y(3)} -16 ${Y(3.5)}" stroke="${VM}" stroke-width=".25" fill="none"/>`+li(-21,Y(.9),-21,Y(4))+li(-16,Y(.9),-16,Y(3.6))+re(14.2,19,Y(4.9),Y(5.2),'#4a3320')+li(14.4,Y(1.5),14.4,Y(5),K,.45)+li(18.8,Y(1.5),18.8,Y(5),K,.45);
+const h=(x,y)=>`<circle cx="${x}" cy="${Y(y+1.75)}" r=".17" fill="#fff"/><path d="M${x} ${Y(y+1.55)} V${Y(y+.8)} M${x-.18} ${Y(y)} L${x} ${Y(y+.8)} L${x+.18} ${Y(y)} M${x-.25} ${Y(y+1)} L${x} ${Y(y+1.45)} L${x+.25} ${Y(y+1)}" stroke="#fff" stroke-width=".1" fill="none"/>`;c+=h(4.2,-3)+h(-9,0)+h(-19,.9)+h(16.5,1.5)+h(-4.4,-3);
+c+=cota(-6.4,6.4,6.6,'12,8 m',1.2)+cota(-1.8,1.8,8.6,'3,6 m',1.2)+cota(6.4,12.1,6.6,'5,7 m',1.2)+cota(12.1,24.5,6.6,'12,4 m',1.2)+t(-18.5,-5.6,'mercado +0,9',1.1)+t(17,-6,'escribas +1,5',1.1)+t(17,-7.4,'(oferendas +2,4)',1.0,'middle',C2)+t(-9.2,-.6-1.7,'rua 0',1.1)+t(9.2,-2.3,'rua 0',1.1)+t(4.3,-.1,'−3,0',1.1);
+/* longitudinal */
+let l='';l+=solo([[-60,-6],[-60,0],[-37,0],[-32.8,-1.5],[-30.2,-1.5],[-26,-3],[30,-3],[34.2,-1.5],[36.8,-1.5],[41,0],[110,0],[110,-6]]);l+=re(-25,29,Y(-3.4),Y(-4.2),'#2c5963');for(const x of[-14,4,20])l+=`<path d="M${x-1.4} ${Y(-3)} h2.8 v-.5 h-2.8z" fill="${K}"/>`;for(let i=0;i<15;i++)l+=re(-26+i*3.733+.4,-26+i*3.733+3.3,Y(-2.6),Y(-.65),AZ);
+l+=re(46,52,0,Y(15.4),AZ,K,.15)+re(47,50.6,0,Y(5.6),'#17120c')+re(39.8,45.6,0,Y(1.36),'#5d4c33',K,.12)+re(41,45,Y(1.36),Y(7),'#b59a6e',K,.12);
+l+=solo([[63,0],[63.8,11],[104.2,11],[105,0]],'#83683f')+solo([[72.9,11],[73.5,19.5],[101.3,19.5],[101.9,11]],'#9b7d50')+solo([[80.6,19.5],[81.1,26.5],[98.1,26.5],[98.6,19.5]],'#b89a68')+re(87.4,95,Y(26.5),Y(32.4),AZ,K,.15);l+=`<path d="M52 0 L63.8 ${Y(11)} M64.8 ${Y(11)} L73.8 ${Y(19.5)} M74.3 ${Y(19.5)} L81.2 ${Y(26.5)}" stroke="${K}" stroke-width=".5"/><path d="M91 ${Y(34)} q2 -3 5 -4 q4 -2 6 -5" stroke="#8f8578" stroke-width=".9" fill="none" opacity=".6"/>`;
+for(const x of[-40,-8,10,43,57])l+=h(x,x===-8||x===10?-3:0);
+l+=t(-60,-38,'Corte longitudinal pelo eixo',1.9,'start')+cota(-37,-26,4,'11 m',1.3)+li(-26,4,30,4)+li(-26,3.2,-26,4.8)+li(30,3.2,30,4.8)+t(2,-1.6,'via rebaixada 56 m',1.3)+cota(30,41,4,'11 m',1.3)+cota(63,105,4,'42 m',1.3)+t(49,Y(16.4),'+15,4',1.3)+t(62.3,Y(11.2),'+11',1.3,'end')+t(72.4,Y(19.8),'+19,5',1.3,'end')+t(80.1,Y(26.8),'+26,5',1.3,'end')+t(97.5,Y(32.4),'+32,4',1.3,'start');
+b.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 92" width="1760" height="920"><rect width="176" height="92" fill="#17120c"/><g transform="translate(88,33) scale(1.18)">${c}</g><g transform="translate(62,83)">${l}</g></svg>`;
+window.foto=async(id,n)=>{const s=document.querySelector('#'+id+' svg'),i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.outerHTML);await i.decode();const k=document.createElement('canvas');k.width=+s.getAttribute('width');k.height=+s.getAttribute('height');k.getContext('2d').drawImage(i,0,0);await fetch('/'+n+'.jpg',{method:'POST',body:k.toDataURL('image/jpeg',.93)});return n;};window.ok=1;
+</script>

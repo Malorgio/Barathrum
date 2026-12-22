@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Ukhumar babilônica · fase 1</title><style>body{margin:0;background:#15110d;color:#cdb;font:14px Georgia}canvas{width:100%;display:block}</style>
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>window.__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>window.__e.push(String(e.reason&&e.reason.stack||e.reason));
+const P=await import('./praca.js');const V={praca:[[-46.5,4.6,3.2],[10,2.2,-1.5],62,[-6,0,0],58],via:[[-23,-1.25,-4.9],[4,-1.5,4.2],62,[-6,0,0],34],portao:[[31,1.9,1.6],[46,6.6,-.3],70,[42,0,0],34],zigurate:[[48,17,-24],[84,15,1],64,[78,0,0],50],mercado:[[-24.2,2.6,-12.9],[-12,2.0,-17.4],62,[-14,0,-10],34],oferendas:[[6.6,4.3,13],[19,3.4,18],64,[12,0,10],34],rua:[[-77.5,1.75,-1.1],[-62,2.7,-1.4],66,[-68,0,0],30],alto:[[-62,44,38],[22,0,-2],50,[14,0,0],88]};
+window.V=V;window.P=P;window.foto=async(n,v)=>{const a=v||V[n],r=P.vista(...a);await fetch('/'+n+'.jpg',{method:'POST',body:P.ren.domElement.toDataURL('image/jpeg',.9)});return n+' '+JSON.stringify(r);};
+const t0=performance.now();await P.monta();window.__pronto=(performance.now()-t0)|0;P.vista(...V.praca);
+</script>
