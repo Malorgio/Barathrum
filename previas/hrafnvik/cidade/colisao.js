@@ -99,14 +99,14 @@ export function vedado(X,Z){const d=Z-beira(X);if(X<LIM.x0||X>LIM.x1||d>LIM.mar)
  /* o rochedo da stave é a pique: só se sobe pela escada de madeira */
  {const dx=X-STAVE.x,dz=(Z-STAVE.z)*.92,A=Math.atan2(dz,dx),e=Math.hypot(dx,dz)-STAVE.r-2.4*Math.sin(A*3+1)-1.6*Math.sin(A*5);if(e>-.5&&e<4.8&&naSubida(X,Z)===null){const s=P.subida(0);if(Math.hypot(X-s[0],Z-s[2])>4||alt(X,Z)>s[1]+1.2)return true;}}
  if(naPonte(X,Z)!==null)return false;if(noCanal(X,Z))return true;
- if(u>24&&u<78&&Math.hypot(X-STAVE.x,Z-STAVE.z)>33)for(const[a,b,x0,x1]of MUROS)if(u>a&&u<b&&X>x0-.6&&X<x1){for(const e of ESCADAS)if(Math.abs(X-e.X)<e.m-.12&&Z<e.z0+.6&&Z>e.z1-.6)return false;if(a<30){if(X<-73.5&&naRampa(X,Z)!==null)return false;for(const m of ARM)if(Math.abs(X-m.X)<2&&ponte(m,M.para(m,X,Z)))return false;}return true;}
+ if(u>24&&u<78&&Math.hypot(X-STAVE.x,Z-STAVE.z)>33)for(const[a,b,x0,x1]of MUROS)if(u>a&&u<b&&X>x0-.6&&X<x1){for(const e of ESCADAS)if(Math.abs(X-e.X)<e.m-.12&&Z<e.z0+.6&&Z>e.z1-.6)return false;if(a<30){if(X<-73.5&&naRampa(X,Z)!==null)return false;for(const m of ARM)if(Math.abs(X-m.X)<6){const l=M.para(m,X,Z);if(ponte(m,l)||Math.abs(l[0])<m.W/2&&Math.abs(l[1])<m.D/2+.1)return false;}}return true;}
  return false;}
 const DIR=[...Array(8)].map((_,i)=>[Math.cos(i*Math.PI/4),Math.sin(i*Math.PI/4)]);
 const aperto=(X,Z,h,r)=>{for(const[a,b]of DIR){const x=X+a*r*.75,z=Z+b*r*.75;if(piso(x,z)-h>1||vedado(x,z))return true;}return false;};
 /* borda do navio: por dentro, só se sai pela prancha */
 const amurada=(X0,Z0,X1,Z1)=>{const a=!!dentroN(X0,Z0),b=!!dentroN(X1,Z1);return a!==b&&!(naPrancha(X0,Z0)||naPrancha(X1,Z1));};
 /* barranco: mais de 50 graus em meio metro não se sobe nem se desce */
-const INC=.62;const barranco=(X0,Z0,X1,Z1,b)=>{const dx=X1-X0,dz=Z1-Z0,l=Math.hypot(dx,dz);if(l<1e-4)return false;const p=piso(X1+dx/l*.5,Z1+dz/l*.5);if(p<-1)return false;return p-b>INC&&alt(X1,Z1)>=b-.02?true:b-p>INC&&b-p<9&&alt(X1,Z1)>=b-.02&&Z1<beira(X1)-1.6;};
+const INC=.62;const barranco=(X0,Z0,X1,Z1,b)=>{const dx=X1-X0,dz=Z1-Z0,l=Math.hypot(dx,dz);if(l<1e-4)return false;if(naEscada(X1,Z1)!==null||naEscada(X1+dx/l*.5,Z1+dz/l*.5)!==null)return false;const p=piso(X1+dx/l*.5,Z1+dz/l*.5);if(p<-1)return false;return p-b>INC&&alt(X1,Z1)>=b-.02?true:b-p>INC&&b-p<9&&alt(X1,Z1)>=b-.02&&Z1<beira(X1)-1.6;};
 export function pode(X0,Z0,X1,Z1,r=.4){if(vedado(X1,Z1)||amurada(X0,Z0,X1,Z1))return false;const a=piso(X0,Z0),b=piso(X1,Z1),agua=a<-1;
  if(b<-1&&dentroC(X1,Z1)&&!(agua&&dentroC(X0,Z0)))return false;
  if(b-a>(agua?DAGUA-NADO:SOBE))return false;if(a-b>DESCE&&!(b<-1))return false;

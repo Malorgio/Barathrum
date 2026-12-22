@@ -1,4 +1,4 @@
-# Hrafnvik, a dos Corvos: concept, planta e trecho do cais
+# Hrafnvik, a dos Corvos: concept, planta, trecho do cais e cidade
 
 Proposta para aprovação, 22-12-2026. Nada daqui está no jogo. A cena, os desenhos e os dados ficam em `previas/hrafnvik/`; as medidas saem de `concept/planta.js`, que lê o terreno atual da ilha.
 
@@ -155,7 +155,7 @@ Contagem com reflexo e com o passe de profundidade, que desenha tudo duas vezes.
 
 **Os desenhos passam do teto proposto.** Sem o passe de profundidade seriam no máximo 316 na vista, sem contar o reflexo.
 
-**Desempenho ainda não está comprovado.** Medido neste M1 com cópias do jogo de outras sessões usando a placa. Só 3 de 35 rodadas foram limpas: 40 a 44 ms por quadro em 1600×900, perto de 23 a 25 quadros por segundo. Depois disso o antisserrilhado caiu de 4 para 2 amostras, o que no melhor caso poupou 12 ms, mas não houve nova rodada limpa. Com a placa disputada, a página interativa marcou de 6 a 12 quadros por segundo, e até a cena vazia ficou entre 9 e 25. O peso está no cálculo dos materiais por ponto da tela, não na geometria. **Medir de novo com a máquina livre antes da fase 3.**
+**Medição limpa (22/12/2026, 19:16):** M1, 1600×900, 130 de 130 rodadas com a placa livre. Mediana por quadro: rua 18,9 ms, navio 20,4, saída do armazém 15,7, terraço 19,5, noite 19,2. Isso dá de 49 a 64 quadros por segundo na prévia, sem o resto do jogo.
 
 ### Limites
 
@@ -163,6 +163,59 @@ Contagem com reflexo e com o passe de profundidade, que desenha tudo duas vezes.
 - Paredões ao fundo são folhas da prévia, lisas de perto. A madeira alcatroada, a telha e a turfa são variações das texturas do jogo, não fotos próprias.
 - Lampiões não fazem sombra, e a luz vaza um pouco pelas frestas das tábuas.
 
+## Fase 3: a cidade inteira (22/12/2026)
+
+O Felipe aprovou a fase 3. A cidade está em `previas/hrafnvik/cidade/`, **fora do jogo**: 11 armazéns com térreo e sótão, 4 píeres, 4 navios, 14 casas e o salão do jarl nos três terraços, 9 escadas, a rampa de carga, a stave no rochedo, o estaleiro, a cachoeira com moinho e pontes, a entrada com as pedras de runa.
+
+**Abrir:** o mesmo servidor da fase 2 e `http://localhost:8080/previas/hrafnvik/cidade/`. Os comandos são os mesmos.
+
+**Ainda não existe:** interior das casas, do salão e da stave (as portas não abrem), gente que se mexe, som e a noite de Boca. É a fase 4.
+
+### Erros da planta corrigidos
+
+- A rua ficava acima do cais; agora corre rente ao tabuado.
+- As escadas dos terraços estavam enterradas em até 1,1 m, e a da stave em até 7 m de rocha.
+- Dava para escalar o rochedo da stave pela pedra. Agora só pela escada.
+
+### Colisão
+
+`colisao.js` lê a mesma lista de medidas do desenho e o próprio chão desenhado (`chao.bin`).
+
+| Teste | Resultado |
+|---|---|
+| Alcance, com a escada da stave e sem ela | Passou: chega a tudo; sem a escada, a stave fica fora de alcance |
+| Trajetos em linha reta (escadas, armazéns da porta ao terraço, portas das casas, rampa, stave) | Passou: 37 de 37 |
+| Passeio ao acaso, 6 partes | Passou: ninguém preso, ninguém dentro de obstáculo |
+| Raios contra o desenho, 3.184 pontos | 3.160 certos, 0 flutuando, 0 atravessando, 24 com o pé dentro de pedra ou barranco |
+
+Os 24 têm de 20 a 80 cm (um chega a 1,06 m). Quase todos ficam na borda da rampa e da subida da stave, onde a rocha avança sobre a madeira.
+
+Em rodadas anteriores os raios acharam pontos sem piso onde falta uma tábua, no cais e num píer: vãos de 31 cm, propositais, sobre os quais se passa.
+
+### Custo por quadro
+
+| 1600×900, M1, só a prévia | ms por quadro | quadros por segundo |
+|---|---|---|
+| Da água, a cidade toda | 28,7 | 35 |
+| Rua do cais | 25,7 | 39 |
+| Primeiro terraço | 25,7 | 39 |
+
+**Provisório.** São medianas de 6 quadros por vista, às 19:33 de 22/12, com carga de processador entre 3 e 4 e sem verificar se a placa estava livre. Depois disso o capim aumentou. A repetição, às 19:42, pegou o processador disputado por outras sessões (carga 8): 38 a 41 ms nas mesmas vistas e na noite, 21 na stave, 27 dentro do armazém. Quando a sombra é refeita, a cada 8 m andados, o quadro desenha até 50% mais triângulos, e esse tranco não foi medido.
+
+Contagem na vista mais pesada: 1,44 milhão de triângulos e 1.291 desenhos (2,16 milhões e 1.994 com a sombra). **Os desenhos passam muito do teto de 400 proposto na fase 1**, e falta somar o resto do jogo.
+
+O que baixou o custo: a rocha só calcula o ruído que aparece, a sombra usa 5 leituras e só vai a 17 na borda, cada ponto olha 2 armazéns e não 11, e talha, gente e cordame têm versão leve a 24 e a 55 m.
+
+### Limites
+
+- Paredões lisos de perto; árvores da margem oeste são folhas recortadas.
+- Quem atravessa os terraços ainda vê o capim ralear perto dos 40 m.
+- Lampiões não fazem sombra.
+
+### O que Hrafnvik exige do terreno
+
+Canal, bancada, serra e estrada de `concept/planta.js`, agora com o corte das escadas (`ESC`) e o recorte em volta da subida da stave.
+
 ## Próximo passo
 
-A fase 3 é a cidade inteira nesse padrão. Ela só começa com a aprovação do Felipe.
+A fase 4 é o interior das casas, a gente e a noite de Boca. Só começa com a aprovação do Felipe.
