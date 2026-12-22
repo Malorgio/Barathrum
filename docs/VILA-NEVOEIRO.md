@@ -106,3 +106,49 @@ Nada foi baixado nesta fase; não há crédito novo.
 ## Provisório na prévia
 
 Texturas pintadas por código, com repetição visível nos muros; materiais do poço e da forja trocados pelos da prévia; estátuas, gárgulas, teixo e vitral sem acabamento; moradores em pose fixa, só para escala; sem colisão. As imagens foram geradas num visor WebKit próprio, porque o WebGL do navegador do aplicativo estava desligado.
+
+# Fase 2: trecho da Rua do Sal
+
+Prévia isolada em `previas/vila-nevoeiro/rua/index.html`, fora do jogo. Vai da boca da praça até 46 m rua adentro, com a boca do Beco do Coveiro. A rua varia de 4,6 a 2,8 m de largura. Anda-se com W A S D.
+
+![Igreja ao fundo](../previas/vila-nevoeiro/rua/igreja.jpg)
+
+## O que há nela
+
+- **Materiais em foto CC0** (Poly Haven), sem download novo: cópias das que o projeto já tinha, listadas em `docs/CREDITOS.md`. São 7 materiais e 6,5 MB. Sujeira com causa: respingo no pé da parede, escorrido, musgo do lado sem sol, reboco caído que mostra o tijolo.
+- **Madeira lavrada:** cada viga treme, tem quina quebrada e pega outra tábua da foto.
+- **Calçada pedra a pedra**, valeta de água, poças; vidro de losango com cada pedaço inclinado de um jeito.
+- **Portal antigo:** dois esteios e uma verga de antes da vila, com as casas encostadas neles.
+- **Luz do céu e dos lampiões calculada uma vez**, na montagem. Por quadro, só o sol.
+
+## Mudou na planta
+
+As casas em (3,3; 41,2) e (8,2; 30,5) caem de 3 para 2 andares. Com isso, o maior trecho da Rua do Sal sem ver a igreja cai de 23 para 12 m, e ela aparece em 57% da rua (antes, 47%).
+
+## Colisão
+
+Sai da própria malha: grade de 10 cm com tudo o que está entre 0,36 e 1,78 m do chão, engordada em 30 cm.
+
+- 173 de 173 pontos do eixo passam.
+- 200 caminhantes ao acaso, 120 mil passos, nenhum dentro de parede.
+- A prova achou dois vãos por onde se saía da rua. Os dois ganharam portão de quintal.
+- A borda do trecho é um limite invisível; no jogo a rua continua ali.
+
+## Desempenho: FPS não confirmado
+
+MacBook Air M1, 1600×900, com 2 ou 3 cópias do jogo de outras sessões usando a placa. Passeio de ida e volta, contexto conferido:
+
+| medida | FPS médio | quadro mediano |
+|---|---|---|
+| antes de aliviar (2 passeios) | 12 e 14 | 62 e 54 ms |
+| depois (3 passeios, mesma versão) | 32, 10 e 10 | 23, 82 e 78 ms |
+
+A mesma versão variou três vezes conforme os outros programas: **estes números não provam nem 30 FPS nem a falta deles, e não provam o ganho.** Falta medir com a placa livre.
+
+- Triângulos: 451 a 765 mil por vista, máximo de 776 mil no passeio. **Passa do teto proposto de 700 mil** quando se olha para a igreja. Desenhos: 46 a 226, dentro de 300.
+- O peso está em pintar pixel, não em triângulo: com um quarto dos pixels, o quadro mais rápido caiu de 122 para 35 ms.
+- Passada prévia de profundidade: testada, sem ganho claro, não adotada.
+
+## Provisório
+
+Igreja, praça e casas distantes são fundo simplificado (fase 3). Sem gente nem som. Topo da lenha com foto esticada; emenda visível na quina de um muro, perto do portal. Os interiores não abrem.
