@@ -224,7 +224,7 @@ Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFER
 2. Um trecho da via triunfal em teste separado, com FPS medido: **segunda versão aprovada em 22/12/2026**.
 3. Fórum e escadarias: **aprovada em 22/12/2026**.
 4. Cidade: arquitetura, vegetação, água e luz do lugar: **aprovada em 22/12/2026**.
-5. Depois do mundo modelado: gente, rotinas, medição de FPS e auditoria.
+5. Gente, rotinas, medição de FPS e auditoria: **em andamento, com a cidade no jogo desde 22/12/2026**. O que falta está em `FASES.md`.
 
 Cada fase só começa com a anterior aprovada.
 

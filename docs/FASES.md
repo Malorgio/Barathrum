@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte | medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Aurelia | no jogo desde 22/12 | medir FPS com o Mac livre |
+| Aurelia | 5, em andamento; no jogo desde 22/12 | FPS com o Mac livre, bicas da fonte, auditoria visual |
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
@@ -84,9 +84,13 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | 1 a 4 | Planta, via triunfal, fórum e cidade inteira | Aprovadas em 22/12 |
 | Peso | Pacote assado de 30 MB; 3,4 milhões de vértices no total | Feito em 22/12; falta medir FPS com o Mac livre |
 | No jogo | Planície da Cinza, perto de (4500, −2700); encontro do muro com o chão, colisão, moradores e missão | **No jogo desde 22/12** |
-| 5 | Gente, rotinas, noite, FPS e auditoria | Por fazer |
+| 5 | Gente, rotinas, noite, FPS e auditoria | **Em andamento.** Feito: dez moradores com rotina, portão à noite, janelas acesas, câmbio, porão de ida e volta, save. Falta o resto, abaixo |
 
-As falas que citam o chafariz seco precisam mudar: agora seis bicas correm e a sétima é seca.
+Falta na fase 5:
+- **FPS:** de 24 a 28 medidos com o Mac ocupado por outras sessões; a meta é 30. Medir de novo com ele livre.
+- **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
+- **Luta do porão:** refazer o teste com a planta nova.
+- **Auditoria visual:** musgo alaranjado na estrada da chegada; casas sem interior.
 
 ### Ferrugal, a da Forja
 [FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · nada no jogo
