@@ -1,6 +1,6 @@
-"""Gera index.html e mac/app/index.html (arquivo único) a partir de
+"""Gera index.html e mac/app/index.html (código) e mac/app/dados/*.js (texturas, modelos, sons) a partir de
 game-source.html + src/telas + src/v8/*.js + assets/ + three.module.js."""
-import base64, glob, json, re
+import base64, glob, json, os, re
 
 html = open('game-source.html', encoding='utf8').read()
 three = open('three.module.js', encoding='utf8').read()
@@ -18,11 +18,18 @@ objetos = base64.b64encode(open('assets/objetos.bin', 'rb').read()).decode()
 ukh = base64.b64encode(open('assets/ukhumar.bin', 'rb').read()).decode()
 ilha = {p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode() for p in sorted(glob.glob('assets/ilha/*.jpg'))}
 ilham = base64.b64encode(open('assets/ilha.bin', 'rb').read()).decode()
-v8 = 'const ILHA_MAPA="' + base64.b64encode(open('assets/ilha/mapa.bin','rb').read()).decode() + '";\n' + 'const ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
-v8 += 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_UKH="' + ukh + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
+b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
+# Os dados pesados ficam fora do HTML, em mac/app/dados/*.js: <script src> abre em file://, no app e no navegador.
+# Os que o jogo usa sempre entram antes dele; os de cidade, só quando alguém chega perto (__pacote, em carga.html).
+dados = {}
+dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
+dados['corpos'] = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ';\n'
+m = re.search(r'<script>(window\.__V6_AUDIO=.*?)</script>\s*', html, re.S)
+dados['sons'] = m.group(1).strip().rstrip(';') + ';\nObject.assign(window.__V6_AUDIO,' + json.dumps(snd) + ');\n'
+html = html[:m.start()] + html[m.end():]
 
 jpg = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
-v8 += 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
+dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
     'chama': [jpg(p) for p in sorted(glob.glob('assets/telas/chama*.jpg'))],
     'fotos': {p.split('/')[-1][:-4]: jpg(p) for p in sorted(glob.glob('assets/telas/lugares/*.jpg'))}}, ensure_ascii=False) + ';\n'
 
@@ -34,14 +41,26 @@ partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sor
 names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', '\n'.join(t for _, t in partes))))
 pedaco = lambda n, t: '<script type="text/plain" data-p="' + n + '">' + t.replace('THREE.', 'T3.') + '</script>\n'
 peso = open('src/telas/tempos.json', encoding='utf8').read().strip()
-ukn = {p.split('/')[-1][:-4]: ('data:image/jpeg;base64,' if p.endswith('.jpg') else '') + base64.b64encode(open(p, 'rb').read()).decode() for p in sorted(glob.glob('assets/ukhumar-nova/*.*'))}
-inline = '<script type="text/plain" id="ukn">' + json.dumps(ukn) + '</script>\n<script>\n' + v8 + '</script>\n<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
+pacote = lambda nome, d: '(window.__PAC=window.__PAC||{})["' + nome + '"]=' + json.dumps(d) + ';\n'
+arquivos = lambda pasta: {p.split('/')[-1][:-4]: ('data:image/jpeg;base64,' if p.endswith('.jpg') else '') + b64(p) for p in sorted(glob.glob(pasta + '/*.*'))}
+sempre = list(dados)
+dados['ukhumar'] = pacote('ukhumar', {**arquivos('assets/ukhumar-nova'), 'gente_da_terra': ukh})
+dados['aurelia'] = pacote('aurelia', arquivos('assets/aurelia-nova'))
+inline = ''.join('<script src="@DADOS@' + n + '.js" onerror="window.__falta=\'' + n + '\'"></script>\n' for n in sempre)
+inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'
 html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)
 html = html[:m.start()] + inline + html[m.end():]
 carga = re.sub(r'\{\{(\w+)\}\}', lambda k: jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
 html = html.replace('<body>', '<body>\n' + carga, 1)
-for out in ('index.html', 'mac/app/index.html'):
-    open(out, 'w', encoding='utf8').write(html)
-print('index.html + mac/app/index.html:', len(html) // 1024, 'KB')
+os.makedirs('mac/app/dados', exist_ok=True)
+for p in glob.glob('mac/app/dados/*.js'):
+    if p.split('/')[-1][:-3] not in dados: os.remove(p)
+for n, t in dados.items():
+    p = 'mac/app/dados/' + n + '.js'
+    if not os.path.exists(p) or open(p, encoding='utf8').read() != t: open(p, 'w', encoding='utf8').write(t)
+# O index.html da raiz usa a mesma pasta de dados, para não guardar tudo em dobro.
+for out, base in (('index.html', 'mac/app/dados/'), ('mac/app/index.html', 'dados/')):
+    open(out, 'w', encoding='utf8').write(html.replace('@DADOS@', base))
+print('html:', len(html) // 1024, 'KB; dados:', ', '.join(n + ' ' + str(len(t) // 1024) + ' KB' for n, t in dados.items()))

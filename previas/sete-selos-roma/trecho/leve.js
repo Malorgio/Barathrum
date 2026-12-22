@@ -43,7 +43,7 @@ const folha=m=>{m.onBeforeCompile=s=>{s.uniforms.tV=VENTO;s.vertexShader=s.verte
   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vS;varying vec3 vQ;').replace('#include <normal_fragment_begin>',T.ShaderChunk.normal_fragment_begin.replace('gl_FrontFacing ? 1.0 : - 1.0','1.0')).replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb*=.86+.28*sin(floor(vQ.x*.11)*3.1+floor(vQ.z*.13)*5.3);').replace('#include <opaque_fragment>','outgoingLight+=diffuseColor.rgb*vec3(.34,.27,.13)*.55;\n#include <opaque_fragment>');};m.customProgramCacheKey=()=>'folha';return m;};
 const cacheM={};const matLeve=k=>cacheM[k]||(cacheM[k]=(()=>{const D=MATS[k],m=new T.MeshStandardMaterial({roughness:D.r,metalness:(D.m||0)*.7,side:k==='pano'||k==='madeira'?T.DoubleSide:T.FrontSide});m.name=k;return gancho(m,k);})());
 /* ================= FUNDIR ================= */
-const cel=[22,26];
+export const cel=[22,26],CORTE={mundo:2.6,peca:3.4};
 /* níveis: a = miúdo (some a ~50 m), b = pequeno (~95 m), p/l = modelo de perto e de longe, vazio = sempre */
 export const VENTO={value:0};
 export function funde(L,corta,longe,zona){if(longe)L=L.flatMap(q=>longe.has(q.g)?[{...q,nv:'p'},...longe.get(q.g).map(x=>({...q,g:x.g,mt:x.m||q.mt,nv:'l'}))]:[q]);/* peça de duas faces ganha o avesso de verdade: o material comum só desenha a frente */
@@ -57,14 +57,14 @@ export function funde(L,corta,longe,zona){if(longe)L=L.flatMap(q=>longe.has(q.g)
    let t=[1,1,1];if(proc){if(nome==='telha'){const k=.8+.4*r;t=r>.955?[1.5,1.35,1.2]:r<.09?[.55,.62,.72]:[k,k,k];}else if(nome==='reboco'){const k=.85+.3*r;t=[cor[0]/.36*k,cor[1]/.27*k,cor[2]/.17*k];}else if(nome==='pano'||nome==='opaco')t=cor.map(x=>x*1.25);else if(!MUNDO[nome]){const k=.84+.32*r;t=[k,k,k];}}
    const mapa=new Map(),rec=(i,ax,fn)=>{const key=i*4+ax;let j=mapa.get(key);if(j!==undefined)return j;j=b.P.length/3;mapa.set(key,j);v.fromBufferAttribute(pg,i);const l=[v.x*s[0],v.y*s[1],v.z*s[2]];v.applyMatrix4(M);n.fromBufferAttribute(ng,i).applyMatrix3(nm).normalize();b.P.push(v.x,v.y,v.z);b.N.push(n.x,n.y,n.z);
      let uu,vv;if(!proc){uu=ug?ug.getX(i):0;vv=ug?ug.getY(i):0;const tm=q.mt.map;if(tm&&tm.flipY){}}else if(uvm){uu=ug.getX(i)/S;vv=ug.getY(i)/S;}
-      else if(nome==='degrau'){uu=(v.z+r*40)/S;vv=(l[0]+l[1])/S;}
+      else if(nome==='degrau'){uu=(v.z+r*40%(2*S))/S;vv=(l[0]+l[1])/S;}
       else if(MUNDO[nome]){if(ax===1){uu=v.x/S;vv=v.z/S;}else{uu=(v.x*-fn[2]+v.z*fn[0])/S;vv=v.y/S;}}
-      else{const o=ax===0?[1,2]:ax===1?[0,2]:[0,1];if(ax===0&&dim[2]>dim[1])o.reverse();else if(ax!==0&&dim[o[1]]>dim[o[0]])o.reverse();if(nome==='telha')o.reverse();uu=(l[o[0]]+r*37)/S;vv=(l[o[1]]+r*53)/S;}
+      else{const o=ax===0?[1,2]:ax===1?[0,2]:[0,1];if(ax===0&&dim[2]>dim[1])o.reverse();else if(ax!==0&&dim[o[1]]>dim[o[0]])o.reverse();if(nome==='telha')o.reverse();uu=(l[o[0]]+r*37%(2*S))/S;vv=(l[o[1]]+r*53%(2*S))/S;}
      b.U.push(uu,vv);if(cg&&nome==='opaco')b.C.push(cg.getX(i)*1.25,cg.getY(i)*1.25,cg.getZ(i)*1.25);else if(nome==='calcada'&&cg){const k=1+.55*cg.getX(i);b.C.push(k,k,k);}else if(nome==='terra'&&cg){const k=cg.getX(i);b.C.push(1+.3*k,1+.1*k,1+.15*k);}else b.C.push(...t);return j;};
    const a=V(0,0,0),c=V(0,0,0),d=V(0,0,0),e1=V(0,0,0),e2=V(0,0,0),ln=V(0,0,0),gros=!agua&&(MUNDO[nome]||q.mt.map||nome==='marmore'||nome==='pedra'||nome==='degrau');
    for(let k=0;k<nt;k++){const i0=ix?ix[k*3]:k*3,i1=ix?ix[k*3+1]:k*3+1,i2=ix?ix[k*3+2]:k*3+2;a.fromBufferAttribute(pg,i0).applyMatrix4(M);c.fromBufferAttribute(pg,i1).applyMatrix4(M);d.fromBufferAttribute(pg,i2).applyMatrix4(M);if(corta&&corta(nome,a,c,d))continue;e1.subVectors(c,a);e2.subVectors(d,a);ln.crossVectors(e1,e2);const ar=ln.length();if(ar<1e-9)continue;ln.divideScalar(ar);
      let ax=0,fn=[ln.x,ln.y,ln.z];if(proc&&!uvm){if(MUNDO[nome]){ax=Math.abs(ln.y)>.75?1:0;const h=Math.hypot(ln.x,ln.z)||1;fn=[ln.x/h,0,ln.z/h];}else{/* eixo na peça, não no mundo */e1.set(pg.getX(i1)-pg.getX(i0),pg.getY(i1)-pg.getY(i0),pg.getZ(i1)-pg.getZ(i0)).multiply(d.set(...s));e2.set(pg.getX(i2)-pg.getX(i0),pg.getY(i2)-pg.getY(i0),pg.getZ(i2)-pg.getZ(i0)).multiply(d);e1.cross(e2);const x=Math.abs(e1.x),y=Math.abs(e1.y),z=Math.abs(e1.z);ax=y>=x&&y>=z?1:x>z?0:2;}}
-     const j=[rec(i0,ax,fn),rec(i1,ax,fn),rec(i2,ax,fn)];const det=M.determinant()<0;if(det)j.reverse();if(gros)reparte(b,j,nome==='monte'||nome==='terra'?999:MUNDO[nome]||q.mt.map?2.6:3.4);else b.X.push(...j);}});}
+     const j=[rec(i0,ax,fn),rec(i1,ax,fn),rec(i2,ax,fn)];const det=M.determinant()<0;if(det)j.reverse();if(gros)reparte(b,j,nome==='monte'||nome==='terra'?999:MUNDO[nome]||q.mt.map?CORTE.mundo:CORTE.peca);else b.X.push(...j);}});}
  return[...B.values()].filter(b=>b.X.length);}
 /* triângulo grande vira vários: a luz por vértice precisa de vértice */
 function reparte(b,j,mx){const p=[j],P=b.P;while(p.length){const t=p.pop();let m=0,w=0;for(let k=0;k<3;k++){const a=t[k]*3,c=t[(k+1)%3]*3,d=Math.hypot(P[a]-P[c],P[a+1]-P[c+1],P[a+2]-P[c+2]);if(d>m){m=d;w=k;}}if(m<=mx){b.X.push(...t);continue;}const i=t[w],o=t[(w+1)%3],z=t[(w+2)%3],n=P.length/3;const E=b.E||(b.E=new Map()),ke=i<o?i+'_'+o:o+'_'+i;let h=E.get(ke);if(h===undefined){h=n;E.set(ke,h);for(const[A,s]of[[P,3],[b.N,3],[b.U,2],[b.C,3]])for(let q=0;q<s;q++)A.push((A[i*s+q]+A[o*s+q])/2);}p.push([i,h,z],[h,o,z]);}}

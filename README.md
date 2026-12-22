@@ -10,8 +10,8 @@ medo e superstição — nenhum feitiço.
 
 ## Jogar
 
-Abra `index.html` no navegador (arquivo único, Three.js embutido, sem servidor
-e sem internet). Funciona em desktop e celular.
+Baixe o repositório inteiro e abra `index.html` no navegador (sem servidor e sem internet).
+Texturas, modelos e sons ficam em `mac/app/dados/`: o `index.html` sozinho, sem essa pasta, não abre o jogo. Funciona em desktop e celular.
 
 O progresso salva sozinho no navegador (localStorage): ao reabrir, a tela
 inicial mostra **Continuar**; **Novo jogo** apaga o save (pede confirmação no
@@ -82,7 +82,7 @@ placa) trocam proteção por agilidade de golpe, rolamento e stamina.
 ## Desenvolvimento
 
 `game-source.html` é a fonte; `build.py` embute o Three.js e gera o
-`index.html` único:
+`index.html` (código) e `mac/app/dados/*.js` (texturas, modelos e sons):
 
 ```sh
 python3 build.py

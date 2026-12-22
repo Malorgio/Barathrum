@@ -5,8 +5,9 @@ export const LUZES=[];const tocha=(x,y,z,f=1)=>LUZES.push([x,y,z,f]);
 const plano=(x0,x1,z0,z1,y,m)=>{const g=new T.PlaneGeometry(1,1);g.rotateX(-PI/2);poe(g,m,tr((x0+x1)/2,y,(z0+z1)/2,0,x1-x0,1,z1-z0));};
 export const quadroV=(x,y,z,w,h,ry,tex)=>{poe(new T.PlaneGeometry(1,1),mat('marmore',{map:tex}),tr(x,y,z,ry,w,h,1));};
 /* ================= TERRENO ================= */
-export function terreno(H15,op={}){const n=121,st=15,ht=(u,v)=>{const a=K.clamp(u/st+60,0,n-1.001),b=K.clamp(v/st+60,0,n-1.001),i=a|0,j=b|0,f=a-i,g=b-j;return mix(mix(H15[j*n+i],H15[j*n+i+1],f),mix(H15[(j+1)*n+i],H15[(j+1)*n+i+1],f),g);};
+export function terreno(H15,op={}){const n=121,st=15,ht=op.ht||((u,v)=>{const a=K.clamp(u/st+60,0,n-1.001),b=K.clamp(v/st+60,0,n-1.001),i=a|0,j=b|0,f=a-i,g=b-j;return mix(mix(H15[j*n+i],H15[j*n+i+1],f),mix(H15[(j+1)*n+i],H15[(j+1)*n+i+1],f),g);});
   const alt=(u,v)=>{if(P.dentro(u,v)){let h=lado(u);if(u>T1.u0-1&&u<27&&v>T1.v0-.5&&v<T1.v1+.5)h=1.5;if(u>-76&&u<-14&&Math.abs(v-vc(u))<6.3)h=Math.min(h,hv(u-2))-.35;if(u>25&&u<57&&v>T2.v0&&v<T2.v1)h=2;if(u>55.8&&u<151&&v>T3.v0&&v<T3.v1)h=3;return h-.06;}
+    if(op.ht)return ht(u,v);
     const d=P.dMuro(u,v),h0=lado(u)-.1,est=ss(9,3.5,Math.abs(v-(u<-75?(-7.4*ss(-78,-100,u)+(u+75)*.088*ss(-78,-100,u)):0)))*(u<-74?1:0);let h=mix(h0,ht(u,v),ss(2,46,d));if(u<-74)h=mix(h,0,Math.max(est,ss(-88,-76,u)*ss(60,30,Math.abs(v))));return h+(K.mix(0,.25,ss(3,20,d))*(Math.sin(u*.31+v*.17)*.5+Math.sin(v*.23-u*.11)*.5))*(1-est);};
   const malha=(u0,u1,v0,v1,s,f)=>{const a=Math.round((u1-u0)/s),b=Math.round((v1-v0)/s),pos=[],I=[],C=[];for(let j=0;j<=b;j++)for(let i=0;i<=a;i++){const u=u0+i*s,v=v0+j*s;pos.push(u,f(u,v),v);C.push(P.dentro(u,v)?1:0,0,0);}for(let j=0;j<b;j++)for(let i=0;i<a;i++){const q=j*(a+1)+i;I.push(q,q+a+1,q+1,q+1,q+a+1,q+a+2);}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('aC',new T.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();return g;};
   poe(malha(-250,270,-200,200,2,alt),'terra',tr(0,0,0));
@@ -195,7 +196,7 @@ export function agua_(alt,op={}){const{u,p,h}=AQ,z0=-31,n=Math.round((82-31)/p)+
     for(let i=0;i<n;i++){const x=-l/2+.6+(i+.5)*q;poe(caixa(1,1,1),'tijolo',tr(x,3.1,.02,0,q-.65,3.3,.06));cxM(tr(0,0,0),'breu',x-.62,x+.62,1.4,3.4,.03,.06);arco(tr(x,3.4,.1),.62,.24,.2,11,'pedra');poe(cilindro(.62,.62,.02,20,-PI/2,PI),'breu',tr(x,3.4,.05,0,1,1,1,-PI/2));
       const lq=AC.leao;if(lq)for(const p of lq.pt)poe(p.g,p.m,tr(x,1.55,.26,0,1.05/lq.h,1.05/lq.h,1.05/lq.h));if(i!==n-1&&!op.seca){jato(x,2.0,.55,1.5);MANCHAS.push([X-1.6,y+1.1,m+x*1,1.3,1]);}}
     cx('marmore',-l/2-.1,l/2+.1,5.65,6.1,-.2,.95);for(let i=0;i<l*3;i++)poe(caixa(.14,.14,.2),'marmore',tr(-l/2+(i+.5)/3,5.6,.9));cx('bloco',-l/2+.3,l/2-.3,6.1,7.7,-.4,.5);cx('marmore',-l/2,l/2,7.7,7.95,-.5,.75);quadroV(0,0,0,.001,.001,0,F.lapide('·',.2,.2));});
-  quadroV(X-1.51,y+6.9,m,l-1.2,1.35,-PI/2,F.lapide('AQVA · SEPTEM · SIGILLORVM|'+(op.seca?'QVOD · DEBETVR · NON · FLVIT':'SEX · FLVVNT · SEPTIMA · DEBET'),l-1.2,1.35,{fs:.5}));
+  quadroV(X-1.51,y+6.9,m,l-1.2,1.35,-PI/2,F.lapide('AQVA · SEPTEM · SIGILLORVM|'+(op.seca||op.placa?'QVOD · DEBETVR · NON · FLVIT':'SEX · FLVVNT · SEPTIMA · DEBET'),l-1.2,1.35,{fs:.5}));
   cx('bloco',X,AQ.u+1,y,N.t2+.02,v0,v1);cx('tijolo',AQ.u-1.6,AQ.u+1.6,N.t2,hs+4.4,-31,-27.6);cx('tijolo',X-.2,AQ.u+1,N.t2,y+7.4,m-6.2,m-3.6);
   /* tanque */
   {const x0=X-5.6,x1=X-1.8;for(const[a,b,c,d]of[[x0,x0+.5,v0-.2,v1+.2],[x0,x1,v0-.2,v0+.3],[x0,x1,v1-.3,v1+.2]]){cx('bloco',a,b,y-.2,y+.62,c,d);cx('marmore',a-.1,b+.1,y+.62,y+.76,c-.1,d+.1);}cx('basalto',x0,x1,y,y+.06,v0,v1);if(!op.seca)cx('agua',x0+.3,x1+.4,y+.4,y+.52,v0+.2,v1-.2);MANCHAS.push([x0,y+.1,m,2.6,1]);}}
