@@ -49,7 +49,13 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
 8. **Gente e rotinas** nas terras e cidades novas.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
-10. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
+10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
+11. **Título de lugar:** depois de dois teleportes seguidos, o nome novo aparece por cima do antigo.
+12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
+
+## Branches antigas
+
+Não precisam ser juntadas: `botanica/*`, `economia/caravana`, `salmoura/criancas`, `chefe-capela` e `casas-por-dentro` já chegaram à `main` por outros commits. `v8/corpo-luz-territorio` tem dois commits a mais (comandos no estilo Skyrim e souls) que não foram conferidos um a um.
 
 ## O que não foi conferido
 

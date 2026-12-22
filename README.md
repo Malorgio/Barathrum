@@ -1,5 +1,7 @@
 # BARATHRUM
 
+> Vai continuar o projeto? Comece por [docs/CONTINUAR.md](docs/CONTINUAR.md).
+
 RPG 3D dark fantasy de navegador. Uma vila medieval rural, sem magia, cercada
 por entidades na névoa que raptam quem tenta sair. O misticismo é crença,
 medo e superstição — nenhum feitiço.
