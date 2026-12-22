@@ -8,7 +8,7 @@ Pedido de Felipe, 22/12/2026: redesenhar o lago onde o afogado acorda e fazer de
 |---|---|---|
 | 1 | Concept da tela de início em 16:9: lago, título e menu na mesma imagem | Pronta na prévia em 22/12: `imagens/tela-de-inicio.jpg` |
 | 2 | Lago jogável: margem, água, ruína, píer e trilha, a pé e em primeira pessoa | Em prévia desde 22/12: anda, colide e foi medida; faltas listadas abaixo |
-| 3 | Hora e clima: madrugada, dia, entardecer, noite, tempestade e névoa, em vídeo com som | Por fazer |
+| 3 | Hora e clima: madrugada, dia, entardecer, noite, tempestade e névoa, em vídeo com som | Em prévia desde 22/12, sem chuva, trovão e pinheiro gravados |
 | 4 | O afogado acorda: tutorial sem texto | Por fazer |
 | 5 | Auditoria com veto e encaixe no jogo | Por fazer |
 
@@ -45,11 +45,28 @@ Abra a prévia com `?modo=andar`, ou escolha Novo jogo no menu. W A S D anda, Sh
 
 ## Fase 3: hora e clima
 
-- Madrugada, meio-dia legível, entardecer com a lamparina da ruína, noite de constelação com uma estrela na água que não está no céu, tempestade com onda na pedra e trovão atrasado, névoa que encurta a vista.
-- Gelo fino na borda em manhã de inverno.
-- Perturbação alta: algo se move longe na água, uma vez.
-- Som em camadas. Já há no repositório margem, vento, corvo, sino de igreja e madeira; conferir quais servem. O que faltar só se baixa com o sim de Felipe.
-- Garça, lontra e peixe subindo; CC BY ou CC0.
+Em prévia. `clima.js` tem a tabela de sete horas (madrugada, dia, entardecer, noite, tempestade, névoa e manhã de inverno) e passa de uma para outra devagar. `som.js` tem as camadas. Na prévia, H muda a hora, P chama a perturbação e `?hora=noite` abre numa hora.
+
+- **Noite:** o Afogado, constelação do `CEUS.md`, desenhado sobre o vale, de braços erguidos. O pé que falta no céu só aparece no reflexo da água.
+- **Tempestade:** três vagas que correm para a praia, espuma, água que bate na pedra, chuva, pingo na água, chão molhado, relâmpago. O corvo some.
+- **Perturbação:** um rastro largo passa longe, 26 segundos, uma vez, e os bichos calam. Nada explica.
+- **Entardecer:** inseto sobre a água e lamparina mais forte na ruína. **Inverno:** gelo fino e rachado na beira, geada.
+- **Peixe** que salta e deixa anel, fora da tempestade e do gelo.
+- **Som:** só gravação CC0 que já estava em `assets/sons`. Água, vento, pedra, corvo, coruja, sino e píer têm lugar no espaço. O laço é escondido por duas leituras em pontos sorteados que se cruzam. Nível medido no vídeo: noite perto de -38 dB, madrugada -31, tempestade até -13.
+
+FPS no M1, 1920×1080, bateria, câmera parada, 4,5 s por ponto:
+
+| Onde | FPS médio |
+|---|---|
+| Título, nas sete horas | 48 a 53 |
+| Píer, madrugada e névoa | 55 |
+| Margem alta, noite | 48 |
+| Praia, tempestade | 41 |
+| Margem esquerda, dia | 40 |
+
+Não se sabe se a outra sessão media ao mesmo tempo nessa rodada. O ponto baixo da praia (-4,6; -4,6) ficou **sem medida válida**: deu de 13 a 47 com o jogo de teste da outra sessão ligado junto. Repetir com o Mac livre.
+
+**Falta:** gravação de chuva, trovão e vento em pinheiro (hoje a tempestade tem relâmpago mudo; só se baixa com o sim de Felipe); linha reta na água rasa da praia durante a tempestade; ouvir com fone, porque o som só foi medido, não escutado; garça e lontra (CC BY ou CC0).
 
 ## Fase 4: o afogado acorda
 

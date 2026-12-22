@@ -86,7 +86,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
 11. **Título de lugar:** depois de dois teleportes seguidos, o nome novo aparece por cima do antigo.
 12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
-13. **Lago da Revelação ([LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md)), pedido em 22/12:** será a tela de início, no lugar da foto da praça. Branch `lago/revelacao`. Fases 1 e 2 em prévia (`previas/lago-da-revelacao/`, `?modo=andar` para caminhar); a próxima é a 3, hora e clima. Nada no jogo ainda.
+13. **Lago da Revelação ([LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md)), pedido em 22/12:** será a tela de início, no lugar da foto da praça. Branch `lago/revelacao`. Fases 1, 2 e 3 em prévia (`previas/lago-da-revelacao/`, `?modo=andar` para caminhar, H muda a hora); faltam as gravações de chuva, trovão e pinheiro, e a próxima é a 4, tutorial sem texto. Nada no jogo ainda.
 
 ## Branches antigas
 
