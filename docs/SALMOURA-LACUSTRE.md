@@ -1,6 +1,6 @@
 # Salmoura, a do Sal: cidade lacustre
 
-Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) aprovada em 22/12/2026. Fase 3 (a cidade inteira) pronta para ele avaliar: ver [Fase 3](#fase-3-a-cidade-inteira).
+Fase 1 (planta e clima) aprovada pelo Felipe em 22/12/2026. Fase 2 (trecho do Canal do Sino) aprovada em 22/12/2026. Fase 3 (a cidade inteira) aprovada em 22/12/2026; fase 4 (interiores, maré, noite e som) em obra. Ver [Fase 3](#fase-3-a-cidade-inteira).
 
 Prévia fora do jogo, em `previas/salmoura/`. Nada disto está na cidade.
 
@@ -128,7 +128,7 @@ Nenhum modelo foi baixado na fase 1. As texturas de tábua alcatroada, junco, te
 
 ## Decisões do Felipe
 
-1. Aprovar a cidade da fase 3 para abrir a fase 4 (interiores, maré, noite e som).
+1. Fase 3 aprovada em 22/12/2026; fase 4 aberta.
 2. Farol baixo, como no texto, ou alto, como na imagem de noite.
 3. Duas capelas (a nova e a dos Afogados, que guarda a missão) ou uma só.
 
@@ -217,8 +217,8 @@ Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas 
 | Fase | Entra | Fica para depois |
 |---|---|---|
 | 2 (aprovada) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
-| 3 (feita, falta aprovar) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
-| 4 | Interiores, maré, noite e som do lugar | gente |
+| 3 (aprovada) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
+| 4 (em obra) | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
 
 Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A Salmoura do jogo só é trocada quando isso estiver pronto, para nenhuma missão ficar sem dono.
@@ -231,8 +231,8 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Para continuar em outra conta
 
-- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, aprovada; fase 3, cidade inteira, com vistas e testes.
-- **Espera o Felipe:** aprovar a fase 3 para abrir a fase 4; farol baixo ou alto; duas capelas ou uma.
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, aprovada; fase 3, cidade inteira, aprovada.
+- **Espera o Felipe:** avaliar a fase 4 quando ficar pronta; farol baixo ou alto; duas capelas ou uma.
 - **Falta:** fases 4 e 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.
