@@ -2,6 +2,8 @@
 import*as P from'../../previas/salmoura/concept/planta.js';import*as C from'../../previas/salmoura/concept/camadas.js';
 const R={},S=.4,U0=-130,V0=-10,NX=Math.round(230/S),NZ=Math.round(165/S),id=(i,j)=>j*NX+i,uu=i=>U0+i*S,vv=j=>V0+j*S;
 console.log('casas',P.CASAS.length,'antigas',P.CASAS.filter(c=>c.antiga).length,'avisos',P.AVISOS);
+/* 0. nenhuma obra em cima de outra, nem dentro de canal */
+{const O=[...P.CASAS,...P.ARMAZENS.map(a=>({...a,id:'armazém '+a.id})),{...P.CAPELA,id:'capela'},{...P.AFOGADA,id:'afogada'},{...P.FAROL,w:7.4,d:7.4,id:'farol'}],r=[];for(let i=0;i<O.length;i++){for(let j=i+1;j<O.length;j++)if(P.sobrepoe(P.cantos(O[i]),P.cantos(O[j])))r.push(O[i].id+' × '+O[j].id);for(const p of P.cantos(O[i]))for(const k in P.CANAIS)if(P.perto(P.CANAIS[k].L,...p).d<P.CANAIS[k].w/2)r.push(O[i].id+' no '+k);}console.log('obras sobrepostas',r);}
 /* 1. a pé: corpo de 0,45 m de raio, degrau de até 0,35 m por passo de 0,4 m */
 const H=new Float32Array(NX*NZ).fill(NaN);for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const h=C.piso(uu(i),vv(j));if(h!==null)H[id(i,j)]=h;}
 const ob=[...P.CASAS,...P.ARMAZENS,P.CAPELA].map(c=>({...c,s:Math.sin(c.ry),k:Math.cos(c.ry)})),bate=(u,v)=>ob.some(c=>{const x=u-c.u,y=v-c.v;return Math.abs(x*c.k-y*c.s)<c.w/2+.3&&Math.abs(x*c.s+y*c.k)<c.d/2+.3;});

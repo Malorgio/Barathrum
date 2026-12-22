@@ -11,13 +11,14 @@ export const perto=(L,u,v)=>{let m=1e9,o=null;for(let i=1;i<L.length;i++){const 
 export const N={agua:0,mare:.25,lota:.70,cais:1.05,rua:1.35,mercado:1.45,balanca:2.15,casa:1.95,armazem:2.35,capela:1.80,farol:1.55,dique:.75,tanque:.28};
 /* ================= CANAIS: eixo, largura de água, fundo ================= */
 export const CANAIS={
- sino:{nome:'Canal do Sino',w:7.4,fundo:-3,L:curva([[12.5,7],[13,14],[11,26],[4,42],[-6.5,56],[-12.5,72],[-11.5,90],[-17,108],[-27,126],[-34,152]])},
+ sino:{nome:'Canal do Sino',w:7.4,fundo:-3,L:curva([[8.6,-3.6],[11.2,1.5],[13,8],[13,14],[11,26],[4,42],[-6.5,56],[-12.5,72],[-11.5,90],[-17,108],[-27,126],[-34,152]])},
  redes:{nome:'Canal das Redes',w:4.8,fundo:-2.6,L:curva([[3.6,42.6],[20,50],[38,47.5],[56,54],[72,68],[84,88]])},
  sal:{nome:'Canal do Sal',w:5.6,fundo:-2.6,L:curva([[-11.8,86],[-30,87],[-47,79],[-62,66],[-78,54],[-95,42],[-108,27],[-113,12]])},
  becoL:{nome:'Beco d’Água',w:3.4,fundo:-2,L:curva([[13,13],[27,13],[39,21],[42,34],[38.5,47.5]])},
  becoO:{nome:'Beco das Velas',w:3.4,fundo:-2,L:curva([[8,34],[-9,29.5],[-27,27],[-45,33],[-55,44],[-59,56],[-60.5,67]])}};
 /* ================= PONTES: centro, rumo, vão, largura, crista e topo livre ================= */
-const eixo=(c,k)=>{const L=CANAIS[c].L,i=cl(Math.round(k*(L.length-1)),1,L.length-2),a=L[i-1],b=L[i+1],l=hyp(b[0]-a[0],b[1]-a[1]);return{u:L[i][0],v:L[i][1],t:[(b[0]-a[0])/l,(b[1]-a[1])/l]};};
+/* a bacia da chegada foi somada depois: k continua contando do ponto antigo */export const KS=(c,k)=>c==='sino'?(k*156+11.6)/167.6:k;
+const eixo=(c,k)=>{k=KS(c,k);const L=CANAIS[c].L,i=cl(Math.round(k*(L.length-1)),1,L.length-2),a=L[i-1],b=L[i+1],l=hyp(b[0]-a[0],b[1]-a[1]);return{u:L[i][0],v:L[i][1],t:[(b[0]-a[0])/l,(b[1]-a[1])/l]};};
 const ponte=(id,nome,c,k,l,w,h0,hc,o={})=>{const e=eixo(c,k);return{id,nome,c,u:e.u,v:e.v,d:[e.t[1],-e.t[0]],l,w,h0,hc,h1:o.h1??h0,...o};};
 export const PONTES=[
  ponte('chegada','Ponte da Chegada','sino',.115,13.2,2.8,1.35,2.85),
@@ -36,7 +37,7 @@ export const hPonte=(p,s)=>{const e=mix(p.h1,p.h0,(s+1)/2);return e+(p.hc-(p.h0+
 const fim=(id,s)=>{const p=PONTES.find(q=>q.id===id);return[p.u+p.d[0]*(p.l/2-.35)*s,p.v+p.d[1]*(p.l/2-.35)*s];};
 /* ================= RUAS DE TÁBUA (u, v, h) ================= */
 const nivel=(L,H)=>L.map((p,i)=>{const t=i/(L.length-1)*(H.length-1),k=Math.min(H.length-2,Math.floor(t)),f=t-k;return[p[0],p[1],mix(H[k],H[k+1],f*f*(3-2*f))];});
-const beira=(c,a,b,lado,d,H)=>{const L=CANAIS[c].L,n=L.length-1,w=CANAIS[c].w;return nivel(desloca(L,lado*(w/2+d)).slice(Math.round(a*n),Math.round(b*n)+1),H);};
+const beira=(c,a,b,lado,d,H)=>{a=KS(c,a);b=KS(c,b);const L=CANAIS[c].L,n=L.length-1,w=CANAIS[c].w;return nivel(desloca(L,lado*(w/2+d)).slice(Math.round(a*n),Math.round(b*n)+1),H);};
 /* a Rua das Tábuas cruza a boca do Beco das Velas: o pontilhão nasce no cruzamento e no rumo da rua */
 const TABUAS=beira('sino',.05,.40,-1,1.9,[1.35,1.7,1.45,1.35,1.05,1.45]);
 {let m=1e9,k=0;TABUAS.forEach((p,i)=>{const d=perto(CANAIS.becoO.L,p[0],p[1]).d;if(d<m){m=d;k=i;}});const a=TABUAS[k-1],b=TABUAS[k+1],l=hyp(b[0]-a[0],b[1]-a[1]);PONTES.push({id:'becoO1',nome:'Pontilhão da Rua',c:'becoO',u:TABUAS[k][0],v:TABUAS[k][1],d:[(b[0]-a[0])/l,(b[1]-a[1])/l],l:7.6,w:3.2,h0:1.35,h1:1.35,hc:1.95});}
@@ -97,11 +98,11 @@ export const comprimento=L=>noTrecho(L,0).T;
 const assenta=c=>{const r=rua(c.rua),e=noTrecho(r.L,c.s),n=[e.t[1]*c.lado,-e.t[0]*c.lado],q=r.w/2+c.d/2+1.15;/* varanda de 1,15 m entre a rua e a parede */
  const u=e.p[0]+n[0]*q,v=e.p[1]+n[1]*q,ry=Math.atan2(-n[0],-n[1])+c.g,h=Math.max(N.casa,e.p[2]+.45);return{...c,u,v,ry,piso:+h.toFixed(2),pr:e.p[2],porta:[e.p[0]+n[0]*(r.w/2+.5),e.p[1]+n[1]*(r.w/2+.5)]};};
 export const cantos=(c,m=0)=>{const s=Math.sin(c.ry),k=Math.cos(c.ry),w=c.w/2+m,d=c.d/2+m;return[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,z])=>[c.u+x*k+z*s,c.v-x*s+z*k]);};
-const sobrepoe=(A,B)=>{for(const[P,Q]of[[A,B],[B,A]])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],n=[b[1]-a[1],a[0]-b[0]],f=p=>p[0]*n[0]+p[1]*n[1],p=P.map(f),q=Q.map(f);if(Math.max(...p)<=Math.min(...q)||Math.max(...q)<=Math.min(...p))return false;}return true;};
+export const sobrepoe=(A,B)=>{for(const[P,Q]of[[A,B],[B,A]])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],n=[b[1]-a[1],a[0]-b[0]],f=p=>p[0]*n[0]+p[1]*n[1],p=P.map(f),q=Q.map(f);if(Math.max(...p)<=Math.min(...q)||Math.max(...q)<=Math.min(...p))return false;}return true;};
 export const noPol=(P,u,v)=>{let d=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>v)!==(b[1]>v)&&u<(b[0]-a[0])*(v-a[1])/(b[1]-a[1])+a[0])d=!d;}return d;};
 /* armazéns: fundo para o beco, porta alta para o cais */
 const arm=(id,k,w,d)=>{const L=CANAIS.sal.L,n=L.length-1,i=Math.round(k*n),a=L[i-1],b=L[i+1],l=hyp(b[0]-a[0],b[1]-a[1]),nn=[-(b[1]-a[1])/l*1,(b[0]-a[0])/l].map(q=>-q),s=(nn[1]<0?1:-1),m=[nn[0]*s,nn[1]*s],q=CANAIS.sal.w/2+5.4+3.4+d/2;return{id,u:L[i][0]+m[0]*q,v:L[i][1]+m[1]*q,ry:Math.atan2(-m[0],-m[1]),w,d,h:5.4,piso:N.armazem};};
-export const ARMAZENS=[arm('A',.545,11.6,15.5),arm('B',.655,12.2,17),arm('C',.775,11.4,15)];
+export const ARMAZENS=[arm('A',0.545,11.0,15),arm('B',0.660,11.4,16),arm('C',0.800,10.8,13)];
 export const CAPELA={u:2.2,v:81.6,ry:Math.atan2(-.30,-1),w:6.6,d:9.2,h:3.9,piso:N.capela};
 export const AFOGADA={u:-76,v:75.5,ry:Math.atan2(7,-12),w:6.4,d:10};
 export const FAROL={u:-43.6,v:129.6,ry:.12,base:7.4,h1:5.2,h2:8.2,topo:13.6};
@@ -109,7 +110,7 @@ export const MASTRO={u:-37.2,v:55.6};
 export const GUINDASTES=[{u:-70.3,v:56.6,ry:2.4,h:8.2,l:6.4},{u:-91.5,v:40.2,ry:2.2,h:7.4,l:5.6},{u:-19.6,v:81.3,ry:.6,h:5.6,l:4.2}];
 const BLOQ=[...ARMAZENS,CAPELA,AFOGADA].map(a=>cantos(a,.8));
 const livre=c=>{const Q=cantos(c,.35),pts=[];for(let i=0;i<4;i++)for(let k=0;k<5;k++){const a=Q[i],b=Q[(i+1)%4];pts.push([mix(a[0],b[0],k/5),mix(a[1],b[1],k/5)]);}pts.push([c.u,c.v]);
- for(const p of pts){for(const k in CANAIS){const q=CANAIS[k];if(perto(q.L,...p).d<q.w/2+.35)return'canal '+k;}for(const r of RUAS)if(r.id!=='rampa'&&perto(r.L,...p).d<r.w/2+(r.id===c.rua?.15:.05))return'rua '+r.id;for(const g of PONTES)if(naPonte(g,...p,.12)!==null)return'ponte '+g.id;for(const f of PLATS)if(noPol(f.P,...p))return'plat '+f.id;if(p[1]<-7)return'margem';}
+ for(const p of pts){for(const k in CANAIS){const q=CANAIS[k];if(perto(q.L,...p).d<q.w/2+.35)return'canal '+k;}for(const r of RUAS)if(r.id!=='rampa'&&perto(r.L,...p).d<r.w/2+(r.id===c.rua?.15:.05))return'rua '+r.id;for(const g of PONTES)if(naPonte(g,...p,.12)!==null)return'ponte '+g.id;for(const f of PLATS)if(noPol(f.P,...p))return'plat '+f.id;if(p[1]<-7)return'margem';if(p[1]<2.5&&p[0]>-15&&p[0]<11)return'mirante';}
  for(const b of BLOQ)if(sobrepoe(Q,b))return'obra';return null;};
 export const AVISOS=[];export const CASAS=[];
 for(const f of LISTA){let ok=null;for(let k=0;k<60&&!ok;k++){const ds=(k%2?1:-1)*Math.ceil(k/2)*.012,c=assenta({...f,s:cl(f.s+ds,.02,.98)}),m=livre(c)||(CASAS.some(o=>sobrepoe(cantos(o,.45),cantos(c,.45)))?'casa':null);if(!m)ok=c;else if(!k)f.m=m;}if(ok)CASAS.push({...ok,antiga:1});else AVISOS.push(f.id+' não coube: '+f.m);}
@@ -122,4 +123,6 @@ export const SAL={tq:[],dique:.55};
 SAL.area=SAL.tq.reduce((a,t)=>{let s=0;for(let i=0;i<4;i++){const p=t.P[i],q=t.P[(i+1)%4];s+=p[0]*q[1]-q[0]*p[1];}return a+Math.abs(s)/2;},0);
 /* ================= BAIXIO: o lodo que segura as estacas ================= */
 const ss=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);};
-export const baixio=(u,v,h0)=>{/* h0: fundo de hoje sobre a água */const dentro=ss(-128,-112,u)*ss(104,88,u)*ss(150,128,v+Math.max(0,Math.abs(u+10)-60)*.5)*ss(-4,6,v);let h=mix(h0,-2+.35*Math.sin(u*.13)*Math.sin(v*.11+1),dentro*(h0<-2?1:0));for(const k in CANAIS){const c=CANAIS[k],d=perto(c.L,u,v).d;if(d<c.w/2+3)h=Math.min(h,mix(c.fundo,h,ss(c.w/2-.6,c.w/2+2.4,d)));}return h;};
+export const baixio=(u,v,h0)=>{/* h0: fundo de hoje sobre a água */const dentro=ss(-128,-112,u)*ss(104,88,u)*ss(150,128,v+Math.max(0,Math.abs(u+10)-60)*.5)*ss(-4,6,v);let h=mix(h0,-2+.35*Math.sin(u*.13)*Math.sin(v*.11+1),dentro*(h0<-2?1:0));/* bancos de lodo com junco entre os canais: é por eles que o canal se lê como rua */
+ const lo=.5+.28*Math.sin(u*.17+1.3)*Math.sin(v*.15+.4)+.22*Math.sin(u*.07-v*.09+2.1);h=mix(h,.16+.10*Math.sin(u*.9)*Math.sin(v*.8),dentro*ss(.27,.36,lo-.30*Math.max(ss(27,17,hyp(u+31,v-66)),ss(19,12,hyp(u-2,v-79)),ss(24,14,hyp(u+44,v-130))))*ss(122,100,v));
+ for(const k in CANAIS){const c=CANAIS[k],d=perto(c.L,u,v).d;if(d<c.w/2+3)h=Math.min(h,mix(c.fundo,h,ss(c.w/2-.4,c.w/2+.9,d)));}return h;};
