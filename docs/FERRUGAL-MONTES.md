@@ -6,8 +6,9 @@
 |---|---|
 | Pronto e aprovado | Fase 1: planta, alturas e volumes |
 | Pronto e aprovado | Fase 2: trecho dos Ferreiros, portal e boca da mina |
-| Pronto, **espera a aprovação do Felipe** | Fase 3: cidade completa, em `trecho/?cena=cidade` |
-| Falta | Fase 4: interiores, gente, turnos e noite de lamparina. Fase 5: auditoria e desempenho no M1. Também os sons gravados, medir de novo o relevo do lugar novo e a entrada no jogo |
+| Pronto e aprovado | Fase 3: cidade completa, em `trecho/?cena=cidade` |
+| Em andamento | Fase 4: interiores primeiro; gente e turnos esperam a ordem de terminar a ilha e as cidades |
+| Falta | Fase 5: auditoria e desempenho no M1. Também os sons gravados, medir de novo o relevo do lugar novo e a entrada no jogo |
 | Decidido | Ferrugal é cidade humana de mineiros e ferreiros, sem anões (`docs/RECRIACAO.md`, 22/12/2026). Onde as fases 1 e 2 dizem anão, vale esta decisão |
 
 Nada disto está no jogo. Cada fase só começa depois que o Felipe aprova a prévia da anterior.
