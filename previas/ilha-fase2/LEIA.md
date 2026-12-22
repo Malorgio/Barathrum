@@ -4,6 +4,18 @@
 
 `ilha-de-cima.jpg` é o chão calculado pelo próprio jogo com a prévia montada.
 
+## Fases da ilha (22/12/2026)
+
+| Fase | Estado | Falta |
+|---|---|---|
+| 1. Mapa desenhado | aprovada, plano B | nada |
+| 2. Costa e relevo | costa e relevo aprovados em prévia; rios feitos depois, em conferência | fotos dos rios; OK de Felipe para o Rio do Maciço acabar na gruta; reduzir os cortes de Ferrugal e Ukhumar; pôr no jogo |
+| 3. Biomas e entornos | em andamento: cor do chão escrita | conferir por foto; vegetação própria de cada bioma; entorno das cidades |
+| 4. Estradas e travessia | não começou | estradas entre cidades, ponte da Caldeira, trilhas da orla |
+| 5. Auditoria com veto | não começou | tudo, com a medida de 30 FPS no MacBook Air M1 |
+
+Nada das fases 2 e 3 está no jogo: `src/v8` e `index.html` não mudaram.
+
 ## Como montar
 
 1. `python3 previas/ilha-fase2/remenda.py` gera em `v8/` os módulos trocados, a partir de `src/v8`. Se um trecho de `src/v8` mudou, ele para e diz qual.
