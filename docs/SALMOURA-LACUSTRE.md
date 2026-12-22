@@ -196,6 +196,8 @@ Canal e ponte passam do teto; farol passa só em desenhos. Enxugar fica para a e
 
 ## Fase 4: por dentro, maré, noite e som (22/12/2026, só prévia)
 
+Aprovada pelo Felipe em 22/12/2026, como está no commit `a23f49d`.
+
 Arquivos em `previas/salmoura/cidade/`: `dentro.js`, `som.js`, `andar.js` e `mede_som.html`.
 
 **As 16 casas com dono abrem.** Cada uma mostra o que já dizia no jogo:
@@ -247,7 +249,7 @@ Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas 
 |---|---|---|
 | 2 (feita) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
 | 3 (feita, em prévia) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
-| 4 (feita, em prévia) | Interiores, maré, noite e som do lugar | gente |
+| 4 (aprovada, em prévia) | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
 
 Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A Salmoura do jogo só é trocada quando isso estiver pronto, para nenhuma missão ficar sem dono.

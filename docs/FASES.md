@@ -134,7 +134,7 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 | 1 | Canais, palafitas, mercado, salinas, farol | Feita, aprovada |
 | 2 | Canal do Sino: passarela, ponte, casa e barco | Feita em `previas/salmoura/trecho/` |
 | 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Feita em `previas/salmoura/cidade/` |
-| 4 | Interiores, maré, noite, névoa e som; gente fica para depois | Feita em `previas/salmoura/cidade/`; faltam gravações de barco, remo, corda, guindaste e mercado |
+| 4 | Interiores, maré, noite, névoa e som; gente fica para depois | Feita, aprovada em 22/12, em `previas/salmoura/cidade/`; faltam gravações de barco, remo, corda, guindaste e mercado |
 | 5 | Auditoria | Por fazer |
 
 Seguiu o recomendado, Felipe pode mudar: farol baixo, de sino, e duas capelas.
