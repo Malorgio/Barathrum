@@ -176,10 +176,13 @@ Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFER
 1. Concept e planta: **aprovada em 22/12/2026**.
 2. Um trecho da via triunfal em teste separado, com FPS medido: **pronta, aguardando aprovação**.
 3. Fórum e escadarias.
-4. Cidade, gente e noite.
-5. Auditoria.
+4. Cidade: arquitetura, vegetação, água e luz do lugar.
+5. Depois do mundo modelado: gente, rotinas, medição de FPS e auditoria.
 
 Cada fase só começa com a anterior aprovada.
+
+**Ordem de trabalho (22/12/2026, repassada pela sessão principal):** modelagem, texturas e ambiente primeiro. Nas fases 3 e 4 entram
+materiais fotográficos, níveis de detalhe e teste de colisão; não se mede FPS nem se declara desempenho.
 
 ## Refazer as pranchas
 
