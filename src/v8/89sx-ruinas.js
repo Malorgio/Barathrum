@@ -147,5 +147,77 @@
    for(let q=0;q<5;q++){const x=r_(-62.5,-58.5),z=Z+r_(-2.4,2.4);pedra(LP,x,groundH(x,z)+.3,z,r_(1.2,1.6),.46,r_(.8,1.5),1,R()*6);obstacles.push({x,z,r:.7});}
   }
 
+  /* ===== oeste (-92,8): o mosteiro (ref. de forma: igreja de Montcortès, St Palladius) =====
+     antes: quatro caixas e um poste com cruz. Agora: a igreja sem telhado com a empena oeste inteira
+     e o campanário de dois sinos vazios no alto, a ala dos monges ao sul, o cemitério dos irmãos ao norte. */
+  {const T=sitio(-94,0,0),Ln=16,W=8;
+   for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x+92,p.z-8)>14)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
+     if((t==='BoxGeometry'&&(Math.abs(q.depth-.8)<.01||(Math.abs(q.width-.14)<.01&&Math.abs(q.height-1.8)<.01)))||(t==='CylinderGeometry'&&Math.abs(q.radiusTop-.5)<.01&&Math.abs(q.radiusBottom-.7)<.01))scene.remove(o);}
+   limpa(-94,0,11);limpa(-87,11,7);limpa(-95,-9,5);
+   const P=[T(-Ln/2,-W/2),T(Ln/2,-W/2),T(Ln/2,W/2),T(-Ln/2,W/2)];
+   /* empena oeste: porta, janela, e o campanário vazado de dois vãos no alto */
+   muro(...P[3],...P[0],{esp:1.1,topo:s=>{const m=W/2,k=1-Math.abs(s-m)/m;return Math.abs(s-m)<1.8?10.6:Math.max(1,4.6+k*3.6);},vaos:[[W/2-.9,W/2+.9,0,2.5],[W/2-.4,W/2+.4,4.2,5.6],[W/2-1.2,W/2-.4,8,8.8],[W/2+.4,W/2+1.2,8,8.8]],arco:true,sd:41});
+   /* norte alto até a metade, sul baixo com janelas, cabeceira quadrada desmoronada */
+   muro(...P[0],...P[1],{esp:1,topo:s=>Math.max(.5,4.8*(.7+.3*ruido(s*.25+2,3))*(1-.8*ss(Ln*.5,Ln*.8,s))),vaos:[[3.4,4.4,1.8,3.4],[8,9,1.8,3.4]],arco:true,sd:43});
+   muro(...P[3],...P[2],{esp:1,topo:s=>Math.max(.5,3*(.5+.5*ruido(s*.3+4,5))),vaos:[[3.4,4.4,1.6,3],[8,9,1.6,3]],arco:true,sd:45});
+   muro(...P[1],...P[2],{esp:1,topo:s=>Math.max(.4,1.5+1.6*ruido(s*.4,6)),vaos:[[W/2-.6,W/2+.6,1.4,3.6]],arco:true,sd:47});
+   /* o arco triunfal ainda de pé a dois terços da nave */
+   {const[a,b]=[T(Ln*.18,-W/2+.6),T(Ln*.18,W/2-.6)];muro(...a,...b,{esp:.8,topo:s=>s<1.3||s>W-2.5?5.4:5.4,vaos:[[1.3,W-2.5,0,3.6]],arco:true,sd:49});}
+   /* altar caído, bancos de pedra ao longo dos muros, entulho */
+   {const[x,z]=T(Ln/2-1.6,0);pedra(LP,x,groundH(x,z)+.45,z,1.1,.9,2.2,1.12,0);obstacles.push({x,z,r:1.2});}
+   for(const f of[-1,1])for(let u=-6;u<4;u+=1.1){const[x,z]=T(u,f*(W/2-.85));pedra(LE,x,groundH(x,z)+.22,z,1,.44,.5,.95,0);}
+   for(let q=0;q<30;q++){const[x,z]=T(r_(-7,9),r_(-3,3));pedra(LE,x,groundH(x,z)+.1,z,r_(.4,1),r_(.25,.5),r_(.4,.9),.8,R()*6);}
+   /* a ala dos monges ao sul: celas com paredes até o peito e a lareira do refeitório */
+   {const Q=[T(4,5.2),T(10,5.2),T(10,17),T(4,17)];
+    muro(...Q[0],...Q[1],{esp:.9,topo:s=>Math.max(.4,2.2*(.5+.5*ruido(s*.3+8,7))),sd:51});
+    muro(...Q[1],...Q[2],{esp:.9,topo:s=>Math.abs(s-7)<.9?6.2:Math.max(.4,2*(.45+.55*ruido(s*.3+9,8))),vaos:[[6.3,7.7,0,1.3]],arco:true,sd:53});
+    muro(...Q[2],...Q[3],{esp:.9,topo:s=>Math.max(.3,1.4*(.4+.6*ruido(s*.4+2,9))),sd:55});
+    muro(...Q[3],...Q[0],{esp:.9,topo:s=>Math.max(.3,1.8*(.4+.6*ruido(s*.3+6,2))),vaos:[[3,4.2,0,2.2],[8,9.2,0,2.2]],arco:false,sd:57});
+    for(const v of[9,13])muro(...T(4.4,v),...T(9.6,v),{esp:.55,hf:.36,topo:s=>Math.max(.3,1.2*(.4+.6*ruido(s*.5+v,3))),sd:59+v});}
+   /* o cemitério dos irmãos: lápides tortas, uma cruz de pedra ainda de pé */
+   for(let k=0;k<11;k++){const[x,z]=T(-7+k%6*1.7+r_(-.2,.2),-W/2-3.2-(k/6|0)*2.1);const g=groundH(x,z),h=r_(.6,1.05);
+     LP.push([V8.oficina.bloco[R()*5|0],M4(x,g+h/2-.1,z,r_(-.18,.12),r_(-.15,.15),r_(-.14,.14),.62,h,.16),r_(.85,1.05)]);pedra(LE,x,g+.03,z+.65,.55,.1,1.1,.8,0);}
+   {const[x,z]=T(-1,-W/2-6.2),g=groundH(x,z);pedra(LP,x,g+.2,z,.8,.4,.8,1,0);pedra(LP,x,g+1.45,z,.26,2.1,.26,1.08,0);pedra(LP,x,g+2.05,z,1.05,.24,.24,1.08,0);obstacles.push({x,z,r:.5});}
+  }
+
+  /* ===== sul (38,84): a aldeia queimada =====
+     antes: quatro pares de tábuas e estacas. Agora: quatro casas de pedra baixa e madeira, que arderam:
+     sobram as soleiras, as chaminés de pé enegrecidas, os esteios carbonizados, as vigas caídas e cinza. */
+  {for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x-38,p.z-84)>16)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
+     if((t==='BoxGeometry'&&((q.width===6&&q.depth===.5)||(q.width===.5&&q.depth===5)))||(t==='CylinderGeometry'&&Math.abs(q.radiusTop-.09)<.01))scene.remove(o);}
+   limpa(38,84,14);
+   const tora=new THREE.CylinderGeometry(.13,.15,1,7);
+   const carvao=(a,b,r=1)=>{const v=new THREE.Vector3();LP.push([tora,V8.oficina.eixo(a,b,Math.abs(b.y-a.y)>a.distanceTo(b)*.8?v.set(1,0,0):v.set(0,1,0)).multiply(new THREE.Matrix4().makeScale(r,a.distanceTo(b),r)),r_(.16,.26)]);};
+   const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+   for(const[hx,hz,ang,est]of[[30,76,.2,0],[45,77,-.4,1],[29,91,.5,2],[47,92,-.1,3]]){const T=sitio(hx,hz,ang),Lh=7,Wh=5;
+     const P=[T(-Lh/2,-Wh/2),T(Lh/2,-Wh/2),T(Lh/2,Wh/2),T(-Lh/2,Wh/2)];
+     /* soleiras de pedra até o joelho, a porta virada para a praça */
+     muro(...P[0],...P[1],{esp:.65,hf:.36,topo:s=>Math.max(.3,.9*(.5+.5*ruido(s*.4+est,est+1))),sd:70+est});
+     muro(...P[2],...P[3],{esp:.65,hf:.36,topo:s=>Math.max(.3,.9*(.5+.5*ruido(s*.4+est+3,est+2))),vaos:[[3,4.1,0,2]],sd:74+est});
+     muro(...P[3],...P[0],{esp:.65,hf:.36,topo:s=>.8,sd:78+est});
+     /* a chaminé da ponta leste: de pé, quatro metros e meio, a boca negra */
+     {const[x,z]=T(Lh/2-.2,0),g=groundH(x,z),hc=est===2?2.2:4.6;for(let j=0;j*.4<hc;j++){const w=j*.4>2.2?.9:1.6;pedra(LP,x,g-.1+j*.4+.2,z,.75,.4,w,j*.4<1.7?.42:.62,-ang+1.57);}
+      muro(...T(Lh/2,-Wh/2),...T(Lh/2,Wh/2),{esp:.65,hf:.36,topo:s=>Math.abs(s-Wh/2)<.9?.2:Math.max(.3,1.1*(.5+.5*ruido(s,est))),sd:82+est});obstacles.push({x,z,r:.9});}
+     /* esteios carbonizados: uns de pé, outros quebrados, as vigas do telhado no chão */
+     for(const[u,v]of[[-Lh/2+.4,-Wh/2+.35],[-Lh/2+.4,Wh/2-.35],[0,-Wh/2+.35],[0,Wh/2-.35],[Lh/2-.9,-Wh/2+.35],[Lh/2-.9,Wh/2-.35]]){if(R()<.3)continue;const[x,z]=T(u,v),g=groundH(x,z),h=R()<.5?r_(2.2,3):r_(.6,1.4);
+       carvao(V3(x,g-.2,z),V3(x+r_(-.15,.15),g+h,z+r_(-.15,.15)),r_(.9,1.2));obstacles.push({x,z,r:.3});}
+     for(let k=0;k<4;k++){const[x,z]=T(r_(-3,3),r_(-1.8,1.8)),a=R()*6.28,l=r_(2.4,4.2),g=groundH(x,z);carvao(V3(x-Math.cos(a)*l/2,g+.12+r_(0,.5),z-Math.sin(a)*l/2),V3(x+Math.cos(a)*l/2,g+.1,z+Math.sin(a)*l/2),r_(.9,1.3));}
+     if(est===1){/* a cumeeira ainda apoiada, torta, num esteio */const[a1,a2]=[T(-Lh/2+.4,0),T(Lh/2-.6,0)];carvao(V3(a1[0],groundH(...a1)+.2,a1[1]),V3(a2[0],groundH(...a2)+3.2,a2[1]),1.3);const[x,z]=T(Lh/2-.6,0);carvao(V3(x,groundH(x,z)-.2,z),V3(x,groundH(x,z)+3.2,z),1.2);}
+     /* cinza: lajes escuras rasas e brasas apagadas */
+     for(let k=0;k<14;k++){const[x,z]=T(r_(-3,3),r_(-2,2));pedra(LE,x,groundH(x,z)+.02,z,r_(.5,1.1),.06,r_(.4,.9),.28,R()*6);}
+     for(let k=0;k<8;k++){const[x,z]=T(r_(-4,4),r_(-3,3));pedra(LE,x,groundH(x,z)+.1,z,r_(.3,.6),r_(.2,.35),r_(.3,.6),.5,R()*6);}}
+   /* o poço da praça, com a corda queimada e o balde de lado */
+   {const x=38,z=84,g=groundH(x,z);for(let k=0;k<7;k++){const a=k/7*6.283;pedra(LP,x+Math.cos(a)*.95,g+.32,z+Math.sin(a)*.95,.9,.7,.36,.9,-a-Math.PI/2);}obstacles.push({x,z,r:1.3});
+    carvao(V3(x-1.1,g-.1,z),V3(x-1.1,g+2,z));carvao(V3(x+1.1,g-.1,z),V3(x+.9,g+1.2,z+.2));}
+  }
+
+  /* as estradas espalham penedos depois do carregamento: quando terminam, os que caíram dentro das ruínas saem */
+  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
+   const M=new THREE.Matrix4(),p=new THREE.Vector3(),Z=new THREE.Matrix4().makeScale(0,0,0),visto=new WeakMap();
+   const varre=()=>scene.traverse(m=>{if(!m.isInstancedMesh||m.userData.tag!=='rocha'||visto.get(m)===m.count)return;visto.set(m,m.count);let mud=false;
+     for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);p.setFromMatrixPosition(M).applyMatrix4(m.matrixWorld);if(SIT.some(([x,z,r])=>hyp(p.x-x,p.z-z)<r+1.5)){m.setMatrixAt(i,Z);mud=true;for(let k=obstacles.length-1;k>=0;k--){const o=obstacles[k];if(!o.casa&&hyp(o.x-p.x,o.z-p.z)<.4)obstacles.splice(k,1);}}}
+     if(mud){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere&&m.computeBoundingSphere();}});
+   let n=0;const iv=setInterval(()=>{varre();if(++n>20)clearInterval(iv);},1500);}
+
   V8.junta(LP,V8.rockM,'ruinas');V8.junta(LE,V8.rockM,'ruinas');
 }
