@@ -77,7 +77,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.1703.2` | 1703 | aqui esperam os servidos ao dragão | revisto, mantido |
 | `game-source.1762.1` | 1762 | Ler o que foi gravado | revisto, mantido |
 | `game-source.1762.2` | 1762 | Gravado na pedra | revisto, mantido |
-| `game-source.1815.1` | 1815 | Eles não nos prendem. Eles nos devolvem. | revisto, mantido |
+| `game-source.1815.1` | 1815 | Eles não nos prendem. Eles nos devolvem. | removido em 22/12 |
 | `game-source.1816.1` | 1816 | Casa apagada é casa entregue. Acende a vela. | revisto, mantido |
 | `game-source.1817.1` | 1817 | Se bater na pedra, não espera resposta. | revisto, mantido |
 | `game-source.1818.1` | 1818 | O Bispo ainda espera a congregação. | revisto, mantido |
@@ -1054,7 +1054,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.5880.1` | 5880 | Vela acesa, porta fechada. É o que temos. | Parte 7 |
 | `game-source.6061.1` | 6061 | Ninguém lembra o ano em que a névoa desceu. Na quarta manhã, a estrada que ligava a vila ao mundo simplesmente não estava mais lá. | revisto, mantido |
 | `game-source.6063.1` | 6063 | Os primeiros que tentaram sair voltaram. Acordaram junto à fogueira, sem nada — e sem uma palavra sobre o que viram. | revisto, mantido |
-| `game-source.6065.1` | 6065 | O padre escreveu uma única frase no livro da capela: eles não nos prendem. Eles nos devolvem. | revisto, mantido |
+| `game-source.6065.1` | 6065 | O padre escreveu uma única frase no livro da capela. Quem leu não quis repetir. | trocado em 22/12 |
 | `game-source.6067.1` | 6067 | Então o povo fez o que povo sem instrução faz para sobreviver: acreditou. Sinos nas cercas, símbolo gravado na porta, vela acesa em toda janela. | revisto, mantido |
 | `game-source.6069.1` | 6069 | Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo, a catedral sitiada. | revisto, mantido |
 | `game-source.6071.1` | 6071 | E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento contando ouro na montanha. | revisto, mantido |
@@ -1844,7 +1844,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.9168.1` | 9168 | Recuperou a munição. | revisto, mantido |
 | `game-source.9337.1` | 9337 | Ninguém lembra o ano em que a névoa desceu. Na quarta manhã, a estrada não estava mais lá. Só o silêncio, parado sobre o vale como uma tampa de pedra. | revisto, mantido |
 | `game-source.9339.1` | 9339 | Os primeiros que tentaram sair… voltaram. Acordaram junto à fogueira, sem nada nas mãos. E sem uma palavra sobre o que viram lá fora. | revisto, mantido |
-| `game-source.9341.1` | 9341 | O padre escreveu uma única frase no livro da capela. Uma só. Eles não nos prendem. Eles nos devolvem. | revisto, mantido |
+| `game-source.9341.1` | 9341 | O padre escreveu uma única frase no livro da capela. Uma só. Quem leu não quis repetir. | trocado em 22/12 |
 | `game-source.9343.1` | 9343 | Então o povo fez o que o medo manda: acreditou. Sinos nas cercas. Símbolo gravado na porta. Vela acesa em toda janela, toda noite, sem exceção. | revisto, mantido |
 | `game-source.9345.1` | 9345 | Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo… e a catedral sitiada. | revisto, mantido |
 | `game-source.9347.1` | 9347 | E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento, contando ouro e sinos fundidos na montanha. | revisto, mantido |

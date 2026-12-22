@@ -51,7 +51,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
    - **Falta conferir:** controle, mouse, Guardar e Trazer, passagem para as outras cidades e masmorras, FPS na tela de título.
    - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
    - **Visual antigo que ficou:** as telas de criação e de classe ainda têm caixas; entram na fase 4.
-   - **Frase proibida** ("eles não nos prendem…"): saiu das telas, mas ainda está em duas falas de `game-source.html` (perto das linhas 6060 e 9340). Perguntar a Felipe se sai delas também.
+   - **Frase proibida** ("eles não nos prendem…"): fora das telas e das duas falas da abertura, por ordem de Felipe em 22/12. Resta o título "Eles nos devolvem" de um texto do jogo (`game-source.html`, perto da linha 6204), o `README.md` e o `ROTEIRO.md`: só mexer se ele pedir.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
 3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:
    1. Monte a prévia numa pasta vazia: `python3 previas/ilha-fase2/remenda.py` e depois `python3 previas/ilha-fase2/monta.py <pasta>` (a pasta é apagada antes).
