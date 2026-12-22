@@ -25,6 +25,8 @@ const leve=(g,cel)=>{const p=g.attributes.position,n=g.attributes.normal,u=g.att
  for(let i=0;i<N;i+=3){const a=de[X?X[i]:i],b=de[X?X[i+1]:i+1],c=de[X?X[i+2]:i+2];if(a===b||b===c||a===c)continue;const m=Math.min(a,b,c),k=a===m?a+','+b+','+c:b===m?b+','+c+','+a:c+','+a+','+b;if(vt.has(k))continue;vt.add(k);I.push(a,b,c);}
  const h=new T.BufferGeometry();h.setAttribute('position',new T.Float32BufferAttribute(P,3));h.setAttribute('normal',new T.Float32BufferAttribute(Q,3));h.setAttribute('uv',new T.Float32BufferAttribute(U,2));if(ac)h.setAttribute('aC',new T.Float32BufferAttribute(pC,3));h.setIndex(I);return h;};
 const _lv=new Map(),leveDe=(g,cel)=>{const k=g.uuid+cel.toPrecision(2);if(!_lv.has(k))_lv.set(k,leve(g,cel));return _lv.get(k);};
+/* interior: um conjunto por casa, ligado e desligado inteiro */
+export function grupo(f){f();const o=[];for(const q of L.values()){const m=malhaDe(q.g,q.mt,q.m.map((_,i)=>[q,i]));m.castShadow=false;if(q.mt.name==='veu')m.layers.set(1);o.push(m);}L.clear();return o;}
 export function fecha(){etiqueta();junta1();const B=new Map(),B2=new Map();
  for(const q of L.values()){const t=q.g.userData.t;q.m.forEach((m,i)=>{const e=m.elements;if(!t){const k='x'+q.g.uuid+q.mt.uuid+(q.mt.name==='veu'?'':Math.floor(e[12]/20)+','+Math.floor(e[14]/20));if(!B.has(k))B.set(k,{t:null,q,its:[]});B.get(k).its.push([q,i]);return;}
    const k=t+q.mt.uuid+Math.floor(e[12]/16)+','+Math.floor(e[14]/16)+','+Math.floor(e[13]/16);const cl=corLonge[q.mt.name],f=(cl?({viga:'v',tora:'v'}[t]||t):t+q.mt.uuid)+Math.floor(e[12]/44)+','+Math.floor(e[14]/44);if(!B2.has(f))B2.set(f,{t,q,cl:!!cl,its:[]});B2.get(f).its.push([q,i]);const kk=k+f;if(!B.has(kk))B.set(kk,{t,q,its:[],f:B2.get(f)});B.get(kk).its.push([q,i]);});}

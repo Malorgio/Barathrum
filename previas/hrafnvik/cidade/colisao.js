@@ -29,10 +29,12 @@ export function monta(){M.prepara();SOL.length=COISAS.length=ARV.length=POVO.len
   for(const s of[-1,1])g_(sx+s*(ESC_M+.03),(ZL+ESC_Z)/2,.04,(ESC_Z-ZL)/2,-9,yl+1);for(const[p,q]of[[-w,sx-ESC_M-.03],[sx+ESC_M+.03,w]])if(q-p>.1)g_((p+q)/2,ZL+.02,(q-p)/2,.04,yl-.5,yl+2);
   {const zt=M.para(a,a.X,M.zu(a.X,31.3))[1]-.3,z0=-z1-.25;for(const s of[-1,1])g_(s,(z0+zt)/2,.05,(z0-zt)/2,yl-.6,yl+2);}
   a.abre.forEach((g,i)=>{const s=i?1:-1;if(g<.5)m(s*.75,z1+.12,.75,.07);else{const[x,z]=[s*1.5+s*Math.cos(Math.PI-g)*.75,z1+.12+Math.sin(g)*.75];const[X,Z]=M.de(a,x,z);caixa(X,Z,.75,.07,a.a+s*g);}});}
- for(const c of CASAS){caixa(c.X,c.Z,c.L/2+.4,c.W/2+.38,c.a);const l=(x,z,mx,mz)=>{const[X,Z]=M.de(c,x,z);caixa(X,Z,mx,mz,c.a);},zp=c.wz(c.porta)+1.55;for(const s of[-1,1]){const[X,Z]=M.de(c,c.porta+s*(c.lp/2+.55),zp);circ(X,Z,.13);}
+ for(const c of CASAS){const E=c.L/2;for(const s of[-1,1])caixa(...M.de(c,s*(E+.06),0),.34,c.wz(E)+.45,c.a);for(const s of[-1,1]){const T=s>0?[[-E,c.porta-c.lp/2],[c.porta+c.lp/2,E]]:[[-E,E]];for(const[a,b]of T){const n=Math.max(1,Math.round((b-a)/2.6));for(let k=0;k<n;k++){const x=mix(a,b,(k+.5)/n);caixa(...M.de(c,x,s*(c.wz(x)+.1)),(b-a)/n/2,.33,c.a);}}}
+  for(const[t,x,z,g,mx,mz]of M.moveis(c,CASAS.indexOf(c)))if(mx){const[X,Z]=M.de(c,x,z);if(t==='esteio')circ(X,Z,mx);else caixa(X,Z,mx,mz,c.a+g);}
+  const l=(x,z,mx,mz)=>{const[X,Z]=M.de(c,x,z);caixa(X,Z,mx,mz,c.a);},zp=c.wz(c.porta)+1.55;for(const s of[-1,1]){const[X,Z]=M.de(c,c.porta+s*(c.lp/2+.55),zp);circ(X,Z,.13);}
   l(c.porta+4.1,c.wz(c.porta+3.4)+.6,.95,.42);{const[X,Z]=M.de(c,c.porta-1.7,c.wz(c.porta)+.6);circ(X,Z,.42);}
   /* folha de porta entreaberta e pé das escoras */
-  {const[X,Z]=M.de(c,c.porta-c.lp/2+Math.cos(1)*c.lp/2,c.wz(c.porta)+.12+Math.sin(1)*c.lp/2);caixa(X,Z,c.lp/2,.05,c.a-1);}
+  {let[X,Z]=M.de(c,c.porta-c.lp/2+.06,c.wz(c.porta)+.12-c.lp/2);c.fA=caixa(X,Z,.05,c.lp/2,c.a);[X,Z]=M.de(c,c.porta,c.wz(c.porta)+.12);c.fF=caixa(X,Z,c.lp/2,.08,c.a);porta(c,1);}
   const ne=Math.round(c.L/2.5);for(const s of[-1,1])for(let i=0;i<=ne;i++){const x=mix(-c.L/2+.3,c.L/2-.3,i/ne);if(s>0&&Math.abs(x-c.porta)<2.2)continue;const[X,Z]=M.de(c,x,s*(c.wz(x)+1.0));circ(X,Z,.24);}
   if(c.jarl)for(const x of[-c.L/2+2.2,-c.L/2+9.8]){let[X,Z]=M.de(c,x,c.W/2+2.4);circ(X,Z,.5);[X,Z]=M.de(c,x+(x<-10?-1.2:1.2),c.W/2+4.4);circ(X,Z,.16);}}
  for(const n of NAVIOS)for(const d of[-1.4,0,1.4])caixa(n.X,n.Z+d*n.k,.42*n.k,.7*n.k,0,-1,3);
@@ -43,7 +45,7 @@ export function monta(){M.prepara();SOL.length=COISAS.length=ARV.length=POVO.len
  /* pedras de ladeira das escadas */for(const e of ESCADAS)for(const s of[-1,1])trilho(e.X+s*(e.m+.3),(e.z0+e.z1)/2,.24,(e.z0-e.z1)/2,0,-9,99);
  for(const e of ESCADAS)if(e.n===1)corr(e.X-2,e.z0,e.X-2,e.z1,-9,99);
  /* stave: corpo, sacrário, parapeito da galeria, alpendre */
- {const l=(x,z,mx,mz,f)=>{const[X,Z]=M.de(SV,x,z);(f?trilho:caixa)(X,Z,mx,mz,SV.a);},c=(x,z,r)=>{const[X,Z]=M.de(SV,x,z);circ(X,Z,r);};l(0,0,7.1,5.1);l(-9.4,0,2.5,3.2);for(const s of[-1,1]){l(0,s*6.8,9,.08,1);l(9,s*4.2,.08,2.6,1);c(11.7,s*1.45,.18);c(11.3,s*3.4,.5);}l(-9,0,.08,6.8,1);
+ {const l=(x,z,mx,mz,f)=>{const[X,Z]=M.de(SV,x,z);(f?trilho:caixa)(X,Z,mx,mz,SV.a);},c=(x,z,r)=>{const[X,Z]=M.de(SV,x,z);circ(X,Z,r);};for(const s of[-1,1]){l(0,s*5,7.2,.2);l(7,s*2.98,.2,2.05);}l(-7,0,.2,5.1);for(const[t,x,z,g,mx,mz]of M.MOB_STAVE)if(mx){const[X,Z]=M.de(SV,x,z);if(t==='coluna')circ(X,Z,mx);else caixa(X,Z,mx,mz,SV.a);}l(-9.4,0,2.5,3.2);for(const s of[-1,1]){l(0,s*6.8,9,.08,1);l(9,s*4.2,.08,2.6,1);c(11.7,s*1.45,.18);c(11.3,s*3.4,.5);}l(-9,0,.08,6.8,1);
   const C=STAVE;for(const[a,d,q]of[[2.5,17,5.2],[2.95,18,4.6],[3.4,17.5,5.4],[-2.3,17.5,4.8],[-1.75,17.5,5.4],[-1.2,17,4.6],[1.9,17.6,4.4]])caixa(C.x+Math.cos(a)*d,C.z+Math.sin(a)*d,q/2+.1,1,a);for(const[a,d]of[[1.6,17.5],[1.3,18.7],[-.75,18]])circ(C.x+Math.cos(a)*d,C.z+Math.sin(a)*d,1);}
  /* estaleiro */
  {const X=M.EST_X,zq=(x,q)=>beira(x)-q,z=zq(X,19);caixa(X,z,4.05,7.3);caixa(X,z,2.6,12.6);const g=zq(X+7.6,15);for(const[a,b]of[[2.3,-2.6],[2.3,2.8],[-2.2,0]])circ(X+7.6+a*.85,g+b*.85,.45);caixa(X+9.2,g,.8,1.5);
@@ -69,6 +71,8 @@ export function monta(){M.prepara();SOL.length=COISAS.length=ARV.length=POVO.len
  for(let i=0;i<5000&&ARV.length<44;i++){const x=mix(-124,212,R()),z=mix(-126,-34,R()),u=recuo(x,z),q=beira(x)-z;if(q<33||x>137&&q<40)continue;if([33,57.5,80.5].some(t=>Math.abs(u-t)<4.6)||x>140&&z>-64)continue;const g=Math.hypot(alt(x+1.2,z)-alt(x-1.2,z),alt(x,z+1.2)-alt(x,z-1.2))/2.4;if(g>.8)continue;if(Math.hypot(x-STAVE.x,z-STAVE.z)<30)continue;if(CASAS.some(c=>{const[a,b]=M.para(c,x,z);return Math.abs(a)<c.L/2+3&&Math.abs(b)<c.W/2+3.6;}))continue;if(ESCADAS.some(e=>Math.abs(x-e.X)<3.5&&z<e.z0+4&&z>e.z1-4)||CANAL_P.some(p=>Math.hypot(x-p[0],z-p[1])<4)||M.NAUS.some(n=>Math.hypot(x-n[0],z-n[1])<n[2]/2+2)||ARV.some(a=>Math.hypot(x-a[0],z-a[1])<4))continue;ARV.push([x,z,alt(x,z),mix(6,13,R()),R()*6.28]);circ(x,z,.32);}
  M.GENTE.forEach(([X,q,r,u],i)=>{const Z=u?M.zu(X,q):zq(X,q),y=piso(X,Z);if(livre(X,Z,y,.4)&&y>-1){POVO.push([i,X,Z,r,y]);circ(X,Z,.36,y-1,y+4);}});
 }
+/* porta: aberta (1) encosta por dentro; fechada (0) tapa o vão */
+export const porta=(c,v)=>{c.fA.y1=v?999:-99;c.fF.y1=v?-99:999;};
 function galpao(x,z,W,D,a){const f={X:x,Z:z,a};for(let i=0;i<=5;i++)for(const s of[-1,1]){const[X,Z]=M.de(f,s*W/2,-D/2+i*D/5);circ(X,Z,.22);}if(W>8.2){const[X,Z]=M.de(f,0,1.5);caixa(X,Z,.95,2.9,a);}}
 const noNavio=(X,Z)=>{for(const n of NAVIOS)if(Math.abs(X-n.X)<3.4&&Math.abs(Z-n.Z)<11)return n;return null;};
 const dentroN=(X,Z)=>{const n=noNavio(X,Z);return n&&Math.abs(X-n.X)<M.convesM(n,Z-n.Z)?n:null;},dentroC=(X,Z)=>{const n=noNavio(X,Z);return!!n&&Math.abs(X-n.X)<M.casco(n,Z-n.Z);};
@@ -91,7 +95,7 @@ export function piso(X,Z){const b=beira(X),d=Z-b,h=alt(X,Z);
  v=naEscada(X,Z);if(v!==null)return Math.max(h,v);
  if(X<-60){v=naRampa(X,Z);if(v!==null)return Math.max(h,v);v=naSubida(X,Z);if(v!==null)return Math.max(h,v);
   if(Math.hypot(X-SV.X,Z-SV.Z)<16){const[x,z]=M.para(SV,X,Z);if(Math.abs(x)<9&&Math.abs(z)<6.8)return SV.y+.22;if(x>=9&&x<9.9&&Math.abs(z)<1.6)return Math.max(h,mix(SV.y+.22,h,(x-9)/.9));}}
- if(d<-30)for(const c of CASAS){if(Math.abs(X-c.X)>18||Math.abs(Z-c.Z)>14)continue;const[x,z]=M.para(c,X,Z),e=Math.abs(x-c.porta),w=c.wz(c.porta);if(e<(c.lp+.8)/2&&z>w-.2){if(z<c.zp)return Math.max(h,c.y+.09);if(z<c.zp+c.n*.32)return Math.max(h,mix(c.y+.09,c.yc,(z-c.zp)/(c.n*.32)));}}
+ if(d<-30)for(const c of CASAS){if(Math.abs(X-c.X)>18||Math.abs(Z-c.Z)>14)continue;const[x,z]=M.para(c,X,Z),e=Math.abs(x-c.porta),w=c.wz(c.porta);{const W=c.wz(x);if(Math.abs(x)<c.L/2&&Math.abs(z)<W+.02){if(c.jarl&&Math.abs(x-14.2)<1.35&&Math.abs(z)<1.7)return Math.max(h,c.y+.27);return Math.max(h,c.y+(Math.abs(z)>W-(c.jarl?1.6:M.PLAT)&&!M.naPorta(c,x,z)?M.PLAT_Y:M.CHAO));}}if(e<(c.lp+.8)/2&&z>w-.2){if(z<c.zp)return Math.max(h,c.y+.09);if(z<c.zp+c.n*.32)return Math.max(h,mix(c.y+.09,c.yc,(z-c.zp)/(c.n*.32)));}}
  return Math.max(h,NADO);}
 /* onde ninguém entra: fora da cidade, faixa dos muros de arrimo e leito do canal */
 const noCanal=(X,Z)=>{if(X<104||X>132||Z<-100||Z>beira(X)-1.4)return false;for(let i=0;i<CANAL_P.length;i+=1){const p=CANAL_P[i];if(Math.abs(Z-p[1])<1.5&&Math.hypot(X-p[0],Z-p[1])<1.55)return true;}return false;};

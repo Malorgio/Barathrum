@@ -30,3 +30,23 @@ export const para=(a,X,Z)=>{const c=Math.cos(a.a),s=Math.sin(a.a),x=X-a.X,z=Z-a.
 export const SV={X:STAVE.x,Z:STAVE.z,a:-.42,y:STAVE.y+.15};
 /* pedra i (t 0..1) do contorno de um barco de pedra: [X,Z,altura] */
 export const nau=(x,z,l,ry,f)=>{const a=f*6.283,t=Math.cos(a),zz=Math.sin(a)>=0?1:-1,lx=t*l/2,lz=zz*l*.15*Math.pow(1-t*t,.8),c=Math.cos(ry),s=Math.sin(ry);return[x+lx*c+lz*s,z-lx*s+lz*c,.75+1.5*Math.pow(Math.abs(t),6)];};
+
+/* ================= INTERIORES: a mesma lista desenha e colide. [tipo, x, z, giro, meia largura, meio fundo] no eixo da casa; meia largura 0 = não colide ================= */
+export const OFICIO=['pescador','tecelã','carpinteiro','cozinheira','escudeiro'];
+export const PLAT=1.25,PLAT_Y=.47,CHAO=.09;
+export const heDe=c=>c.jarl?3.9:2.75,topoDe=c=>c.jarl?12.2:2.75+c.W*.62;
+export const teto=(c,x,z)=>{const H=topoDe(c)-.75*Math.pow(2*x/c.L,2),w=c.wz(x)+.85;return H+(heDe(c)-.62-H)*Math.abs(z)/w;};
+export const naPorta=(c,x,z,f=.75)=>z>0&&Math.abs(x-c.porta)<c.lp/2+f;
+export function moveis(c,i){const M=[],s=-Math.sign(c.porta),E=c.L/2,p=(t,x,z,g=0,mx=0,mz=0)=>M.push([t,x,z,g,mx,mz]),pl=c.jarl?1.6:PLAT;
+ const n=Math.round((c.L-3)/(c.jarl?3.3:2.9));for(let k=0;k<=n;k++){const x=-E+1.5+k*(c.L-3)/n;for(const q of[-1,1]){const z=q*(c.wz(x)-pl-.14);if(!naPorta(c,x,z,.35))p('esteio',x,z,0,.13,.13);}}
+ if(c.jarl){p('lareira',1,0,0,5,.62);for(const q of[-1,1]){p('mesa',2.2,q*2.75,0,4.3,.42);}p('trono',14.2,0,-Math.PI/2,.75,.75);p('barril',-15.2,-2.6,0,.4,.4);p('barril',-15.3,-1.6,0,.4,.4);p('barril',-15.2,1.2,0,.4,.4);p('caixote',-13.9,-3.1,.2,.32,.6);p('castical',13.6,1.7);p('castical',13.6,-1.7);for(const x of[-7,0,7,12])for(const q of[-1,1])p('escudo',x+1.4,q*5.1,q>0?Math.PI:0);for(const x of[-3.5,3.5,10])for(const q of[-1,1])p('pano',x+1.4,q*5.0,q>0?Math.PI:0);p('corvo',14.9,0);return M;}
+ const t=i%5,hx=s*c.L*.10;p('lareira',hx,0,0,1.25,.48);p('panela',hx+.2,0);p('banco',hx-s*1.75,.15,.6,.22,.22);p('banco',hx+s*1.9,-.4,2,.22,.22);
+ /* fundo da casa: cama, baú e o ofício */const f=s*(E-1.1);p('cama',s*(E-1.3),-(c.wz(E-1.3)-.68),0,1.0,.5);p('cama',s*(E-3.6),-(c.wz(E-3.6)-.68),0,1.0,.5);p('bau',s*(E-.75),.1,Math.PI/2,.3,.5);p('prateleira',s*(E-.25),1.5,-s*Math.PI/2);
+ const g=-s*(E-.8);p('barril',g,-.9,0,.4,.4);p('barril',g,.05,0,.4,.4);p('balde',g-s*-.85,-.2,0,.2,.2);p('caixote',g+s*.1,1.2,Math.PI/2*0,.28,.58);
+ const wx=s*(E-3.3);if(t===1){p('tear',wx,1.15,0,.85,.2);p('roca',wx-s*1.9,.9,.8,.35,.35);p('cesto',wx-s*1.2,1.35);p('pano',s*(E-5),-(c.wz(E-5)-.14),0);}
+ else if(t===2){p('bancada',wx,.95,0,1.1,.36);p('tabuas',0,-(c.wz(0)-.6),0);p('caixote',wx-s*2.1,.9,.3,.32,.6);}
+ else if(t===3){p('mesa',wx,.95,0,1.05,.4);p('ervas',hx,0);p('pote',wx+.5,.95);p('cesto',wx-s*1.6,1.2);}
+ else if(t===4){p('bancada',wx,.95,0,1.1,.36);for(const d of[-4,-1.5,1,3.5])p('escudo',d,-(c.wz(d)-.16),0);}
+ else{p('rede',wx,1.1,0,1.1,.2);p('peixes',hx+s*2.6,0);p('cesto',wx-s*1.8,1.2);}
+ return M;}
+export const MOB_STAVE=(()=>{const M=[];for(const x of[-4.9,-2.45,0,2.45,4.9])for(const z of[-3.1,3.1])M.push(['coluna',x,z,0,.22,.22]);for(const x of[-2.6,-.9,.8,2.5])for(const q of[-1,1])M.push(['assento',x,q*1.75,0,.2,.95]);M.push(['altar',-5.3,0,Math.PI/2,.5,1.0],['castical',-5.1,.75],['castical',-5.1,-.75],['ave',-6.2,0],['vela',-4.4,2],['vela',-4.4,-2],['vela',5.6,3.9],['vela',5.6,-3.9],['pano',-6.75,3,Math.PI/2],['pano',-6.75,-3,Math.PI/2]);return M;})();
