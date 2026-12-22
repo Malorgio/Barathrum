@@ -221,3 +221,26 @@ Pedido do Felipe em 22/12/2026: primeiro modelagem, texturas e ambiente; depois 
 1. **Aprovar a planta e os volumes** para a fase 2.
 2. **Borin, Dwalin e Thrain** vivem hoje na Vila da Neblina, com loja e missões. Ferrugal não tem nenhum anão no código. Proposta: eles ficam na vila e Ferrugal recebe anões próprios (Gorm, Hilda Escora e Mestre Gundar já estão no roteiro). A "Ferraria da rua" fica reservada.
 3. **Galeria do Turno Perdido** desce da laje para dentro da mina.
+
+## Fase 3: cidade completa, parada em prévia (22/12/2026)
+
+**Parada por ordem de Felipe para dar lugar aos arredores.** Ramo `cidades/ferrugal-fase3`. Nada disto está no jogo.
+
+- **Como abrir:** `python3 previas/ferrugal/servidor.py . 8861`, na raiz, e `http://127.0.0.1:8861/previas/ferrugal/trecho/?cena=cidade`. Imagens em `previas/ferrugal/cidade/`.
+- **Onde está:** `previas/ferrugal/trecho/obras.js` (tudo o que é novo) e `rocha.js` (estátuas).
+- **Montado:** fundição com três fornos, casa da guilda, igreja fortificada com torre, muralhas dos terraços, todas as escadas, rampa do trilho, levada, rodas, pilão, hastes, as seis casas que faltavam, mercado e pátio.
+- **Portal:** virou a porta da mina velha, a do Turno Perdido. Os guardas anões saíram; no lugar, um mineiro com lâmpada acesa e um ferreiro. Cinco lâmpadas na soleira lembram os cinco do turno.
+- **Peso:** 4,59 milhões de triângulos na vista geral. A meta da fase 1 é 300 a 600 mil por vista, então falta cozinhar em níveis de detalhe antes do jogo.
+
+**Defeitos vistos nas imagens, por corrigir:**
+- Rostos das estátuas parecem caveira: órbitas fundas demais.
+- Fresta escura entre a neve e o calçamento, na entrada do pátio.
+- Uma banca (`[41.4,14.0]`) fica em cima do canal do mercado.
+- Escada do Turno: pé com canto aberto, sem patamar.
+- Placas de neve soltas no alto da Escadaria da Muralha.
+- Relógio da torre sem ponteiro visível de longe.
+- Câmeras `mineiro`, `pilao` e `telhados` ficaram dentro de parede ou coladas no muro; o pilão nunca foi visto pronto.
+
+**Não testado:** andar pela cidade, colisão, FPS. O trecho antigo (`trecho/` sem `?cena`) não foi aberto de novo depois das mudanças.
+
+**Atenção:** o ramo `cidades/ferrugal-montes` de outra conversa tem outra versão começada desta mesma fase (muros, escadas, levada, hastes). Escolher uma antes de seguir.

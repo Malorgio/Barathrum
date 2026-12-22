@@ -88,7 +88,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 
 Falta na fase 5:
 - **FPS:** de 24 a 28 medidos com o Mac ocupado por outras sessões; a meta é 30. Medir de novo com ele livre.
-- **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
+- **Fonte:** feita em 22/12, sem teste no jogo: seis bicas correm desde o começo e a sétima só depois da missão.
 - **Luta do porão:** refazer o teste com a planta nova.
 - **Auditoria visual:** musgo alaranjado na estrada da chegada; casas sem interior.
 
@@ -99,7 +99,7 @@ Falta na fase 5:
 |---|---|---|
 | 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
 | 2 | Rua das oficinas, portal e boca da mina com material final | **Espera Felipe.** Portal e mina sem modo de caminhar |
-| 3 | Três terraços, fundições, mercado, guilda, igreja | Por fazer |
+| 3 | Três terraços, fundições, mercado, guilda, igreja | **Montada em prévia e parada** (22/12, por ordem de Felipe). Defeitos listados em FERRUGAL-MONTES.md; ramo `cidades/ferrugal-fase3` |
 | 4 | Mina, oficinas, gente, turnos, noite | Por fazer |
 | 5 | Auditoria | Por fazer |
 
