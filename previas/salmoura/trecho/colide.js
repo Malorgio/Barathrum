@@ -16,11 +16,11 @@ const varanda=(u,v)=>{let h=null;for(const c of CASAS){if(Math.abs(u-c.u)+Math.a
 const TQ=new Map(),PT=.14;{const bota=(o,p,m)=>{const us=p.map(q=>q[0]),vs=p.map(q=>q[1]);for(let i=Math.floor((Math.min(...us)-m)/4);i<=Math.floor((Math.max(...us)+m)/4);i++)for(let j=Math.floor((Math.min(...vs)-m)/4);j<=Math.floor((Math.max(...vs)+m)/4);j++){const k=i*4096+j;(TQ.get(k)||TQ.set(k,new Set()).get(k)).add(o);}};
  for(const r of P.RUAS){const o={t:0,r};for(let i=1;i<r.L.length;i++)bota(o,[r.L[i-1],r.L[i]],r.w/2+.2);}for(const p of P.PLATS)bota({t:1,p},p.P,.2);for(const p of P.PONTES)bota({t:2,p},[-1,1].map(s=>[p.u+s*p.d[0]*p.l/2,p.v+s*p.d[1]*p.l/2]),p.w/2+.3);for(const e of ESCADAS)bota({t:3,e,n:e.n},[e.a,e.b],e.w/2+.3);}
 const alem=(L,u,v)=>{const f=(a,b)=>((u-a[0])*(a[0]-b[0])+(v-a[1])*(a[1]-b[1]))/hyp(a[0]-b[0],a[1]-b[1]);const n=L.length;return[f(L[0],L[1]),f(L[n-1],L[n-2])];};
-export function chao(u,v){const S=TQ.get(Math.floor(u/4)*4096+Math.floor(v/4));if(!S)return null;let h=null,e=null,ru=null;for(const o of S){let y=null;
-  if(o.t===0){const L=o.r.L,q=P.perto(L,u,v);if(q&&q.d<=o.r.w/2){const[a,b]=alem(L,u,v);if(!(q.i<=1e-6&&a>PT||q.i>=L.length-1-1e-6&&b>PT)){y=q.h;ru=Math.max(ru??-9,y);}}}
+export function chao(u,v){const S=TQ.get(Math.floor(u/4)*4096+Math.floor(v/4));if(!S)return null;let h=null,e=null;for(const o of S){let y=null;
+  if(o.t===0){const L=o.r.L,q=P.perto(L,u,v);if(q&&q.d<=o.r.w/2){const[a,b]=alem(L,u,v);if(!(q.i<=1e-6&&a>PT||q.i>=L.length-1-1e-6&&b>PT))y=q.h;}}
   else if(o.t===1){if(P.noPol(o.p.P,u,v))y=o.p.h;}else if(o.t===2){const s=P.naPonte(o.p,u,v);if(s!==null)y=P.hPonte(o.p,s);}
   else{const{a,b,w}=o.e,x=b[0]-a[0],z=b[1]-a[1],l=hyp(x,z),t=((u-a[0])*x+(v-a[1])*z)/(l*l);if(t>=-.02&&t<=1.02&&Math.abs((u-a[0])*z-(v-a[1])*x)/l<=w/2)y=a[2]+(cl(Math.floor(t*o.n),0,o.n-1)+1)*(b[2]-a[2])/o.n,e=e===null?y:Math.max(e,y),y=null;}
-  if(y!==null&&(h===null||y>h))h=y;}/* a escada corta a plataforma, mas a tábua da rua passa por cima dela */return e!==null?(ru===null?e:Math.max(e,ru)):h;}
+  if(y!==null&&(h===null||y>h))h=y;}/* a escada tem recorte próprio na rua e na plataforma */return e!==null?e:h;}
 /* piso da camada tábua, ou null onde não se pisa */
 export function piso(u,v){const a=chao(u,v),b=varanda(u,v);let h=a===null?b:b===null?a:Math.max(a,b);if(h===null&&v<-3){const t=relevo(u,v);if(t>.12)h=t;}return h;}
 /* o que barra um corpo de raio r em pé na altura h */
