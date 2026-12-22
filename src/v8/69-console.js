@@ -40,7 +40,7 @@
 
   /* ---- lugares ---- */
   const lugares=()=>{const L=[];const add=(id,n,x,z)=>{if(isFinite(x)&&isFinite(z))L.push({id:sem(id||n),n,x,z});};
-    add('vila','a praça da vila',0,7);if(typeof LAGOA!=='undefined')add('lagoa','a lagoa da abertura',LAGOA.px,LAGOA.pz0-3);
+    add('vila','a praça da vila',0,7);for(const[id,n,b,s]of[['praia','a praia do sul',187,30],['costa-norte','a costa do norte, ao pé da cordilheira',2,14],['costa-leste','a costa do leste',93,14],['costa-oeste','a costa do oeste',269,14],['mar-sul','o mar, 300 m ao sul',187,-300],['mar-fim','onde o mar acaba',187,-900]]){const q=V8.ilha.ponto(b,s);add(id,n,q[0],q[1]);}for(const[id,R]of[['ferrugal',V8.noroeste],['selos',V8.nordeste],['derradeira',V8.oeste],['ukhumar',V8.sudeste]])add('chegada-'+id,'a chegada de '+id,R.PX[R.N-150],R.PZ[R.N-150]);if(typeof LAGOA!=='undefined')add('lagoa','a lagoa da abertura',LAGOA.px,LAGOA.pz0-3);
     for(const p of(typeof PLACES!=='undefined'?PLACES:[]))add(p.id,p.name,p.x,p.z);
     for(const p of(typeof PORTOES!=='undefined'?PORTOES:[]))add('portao-'+p.id,'portão '+p.id,p.x+Math.sin(p.ry)*4,p.z+Math.cos(p.ry)*4);
     for(const b of(typeof BONFIRES!=='undefined'?BONFIRES:[]))add('fogueira-'+sem(b.name).replace(/\s+/g,'-'),b.name,b.x+1.5,b.z+1.5);return L;};
@@ -54,7 +54,7 @@
       V8.pintaCinto&&V8.pintaCinto();}},
     teleport:{d:'leva a um lugar ou a x z',u:'teleport <lugar> | teleport <x> <z>',f:a=>{if(!a.length){diz('Uso: teleport <lugar> ou teleport <x> <z>. "lugares" lista os nomes.','e');return;}
       let x,z,n;if(a.length>=2&&a.every(v=>isFinite(+v))){x=+a[0];z=+a[1];n=x+' '+z;}else{const q=sem(a.join(' ')),L=lugares(),p=L.find(l=>l.id===q)||L.find(l=>l.id.includes(q)||sem(l.n).includes(q));if(!p){diz('Nenhum lugar com "'+a.join(' ')+'".','e');return;}x=p.x;z=p.z;n=p.n;}
-      if(Math.hypot(x,z)>190){const k=190/Math.hypot(x,z);x*=k;z*=k;}fecha();teleport('vila',x,z,camYaw,true);diz('→ '+n);}},
+      {const s=V8.ilha.costa(x,z);if(s<-990){const v=V8.ilha.paraTerra(x,z),k=-990-s;x+=v[0]*k;z+=v[1]*k;}}/* a ilha inteira e o mar até 1 km */fecha();teleport('vila',x,z,camYaw,true);diz('→ '+n);}},
     god:{d:'liga ou desliga a imortalidade',f:a=>{S.god=a[0]==='0'||a[0]==='off'?false:a[0]==='1'||a[0]==='on'?true:!S.god;diz('god '+(S.god?'ligado':'desligado'));marca();}},
     fly:{d:'voo livre: WASD, Espaço sobe, C desce, Shift acelera',f:a=>{S.fly=a[0]==='0'||a[0]==='off'?false:a[0]==='1'||a[0]==='on'?true:!S.fly;if(!S.fly){S.alt=0;V8.pulo=0;}else S.alt=Math.max(S.alt,V8.pulo||0);diz('fly '+(S.fly?'ligado':'desligado'));marca();}},
     hora:{d:'muda a hora do dia',u:'hora <0-24>',f:a=>{const h=+a[0];if(!isFinite(h)){diz('Uso: hora 14','e');return;}setDayHour(((h%24)+24)%24);diz('hora '+h);}},

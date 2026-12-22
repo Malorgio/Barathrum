@@ -42,6 +42,16 @@ A auditoria da fase 1 vai conferir e medir cada item acima.
 9. Som real das águas por corpo d'água, hora, clima e profundidade.
 10. Auditorias, travessia completa e desempenho no M1.
 
+## O mar da ilha (22/12/2026)
+
+`16j-ilha.js` faz a conta e `84f-costa.js` desenha. Nível do mar: −6, o mesmo do lago de Salmoura.
+
+- A onda do shader e a que levanta o corpo são a mesma conta (`onda`); quem nada boia nela.
+- Fundo: no seixo do sul desce devagar; no resto do litoral, mais depressa. Até 1,35 m de água se anda; depois se nada.
+- Limite: a partir de 760 m da costa vem um aviso, de 850 m em diante uma corrente empurra para a terra mais próxima e a névoa engrossa. Nadando contra ela o jogador para perto de 960 m.
+- Som: quatro gravações CC0 do Freesound (praia, rochedo, maraberto, gaivota), cada uma no seu lugar e com o vento.
+- Falta: mergulho, maré, fôlego e barco (fases 3, 4 e 8).
+
 ## Publicação
 
 Decidido em 20/12/2026: cada etapa das águas, depois de testada, vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida, como nas outras frentes. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.

@@ -72,6 +72,10 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | rola | [Turtle Dove](https://freesound.org/people/naturenotesuk/sounds/543501/) | naturenotesuk |
 | fonte | [Fountain Babbling](https://freesound.org/people/CheatinSloth/sounds/738777/) | CheatinSloth |
 | bazar | [Khan El Khalili bazaar .wav](https://freesound.org/people/3bagbrew/sounds/511005/) | 3bagbrew |
+| praia | [BGSaSc Ocean Large Waves Pebble Beach Stones Rumble.wav](https://freesound.org/people/Profispiesser/sounds/543819/) | Profispiesser |
+| rochedo | [Waves_Crashing_Rocks_IT.wav](https://freesound.org/people/uniuniversal/sounds/620213/) | uniuniversal |
+| maraberto | [Sea waves on the rocks - Open sea](https://freesound.org/people/HarmonicMess/sounds/838666/) | HarmonicMess |
+| gaivota | [Sea_Seagulls on cliff.wav](https://freesound.org/people/KaleidacousticsAudio/sounds/630433/) | KaleidacousticsAudio |
 
 ## Texturas
 

@@ -102,6 +102,16 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] 9. Som do céu gravado por clima, hora e lugar
 - [ ] 10. Auditorias, ciclo completo e desempenho no M1
 
+## A ilha (`MAPA-COLOSSAL.md`, seção 11)
+
+- [x] Contorno desenhado, orla contínua, baía de seixo ao sul, cordilheira ao norte, ilhas de fora (22/12)
+- [x] Mar até 1 km da costa, com corrente e névoa no fim; som gravado de praia, rochedo, mar aberto e gaivota (22/12)
+- [ ] Felipe aprovar o contorno e as fotos (prévias 85 a 95)
+- [ ] Nomes: a ilha, a baía, o mar de dentro, o braço, a cauda, a ria, as três ilhas de fora
+- [ ] Mapa da Província (`89n-mapa.js`) ainda não mostra a costa
+- [ ] Gente, ruína, bicho e motivo de ir nas terras novas: hoje há relevo, bosque e pedra
+- [ ] Barco no mar (hoje só se nada, perto de 2,7 m/s)
+
 ## Montanhas e horizonte (`HORIZONTE.md`)
 
 - [x] Fase 1: auditoria com fotos, fichas e defeitos (falta medir FPS com uma cópia só do jogo)

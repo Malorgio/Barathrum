@@ -513,5 +513,37 @@
   "url": "https://freesound.org/people/3bagbrew/sounds/511005/",
   "lic": "publicdomain/zero",
   "dur": "326.5"
+ },
+ "praia": {
+  "id": 543819,
+  "titulo": "BGSaSc Ocean Large Waves Pebble Beach Stones Rumble.wav",
+  "autor": "Profispiesser",
+  "url": "https://freesound.org/people/Profispiesser/sounds/543819/",
+  "lic": "publicdomain/zero",
+  "dur": "85.64"
+ },
+ "rochedo": {
+  "id": 620213,
+  "titulo": "Waves_Crashing_Rocks_IT.wav",
+  "autor": "uniuniversal",
+  "url": "https://freesound.org/people/uniuniversal/sounds/620213/",
+  "lic": "publicdomain/zero",
+  "dur": "212.5"
+ },
+ "maraberto": {
+  "id": 838666,
+  "titulo": "Sea waves on the rocks - Open sea",
+  "autor": "HarmonicMess",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/838666/",
+  "lic": "publicdomain/zero",
+  "dur": "184.07"
+ },
+ "gaivota": {
+  "id": 630433,
+  "titulo": "Sea_Seagulls on cliff.wav",
+  "autor": "KaleidacousticsAudio",
+  "url": "https://freesound.org/people/KaleidacousticsAudio/sounds/630433/",
+  "lic": "publicdomain/zero",
+  "dur": "70.21"
  }
 }

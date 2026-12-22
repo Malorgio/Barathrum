@@ -181,3 +181,37 @@ Robô correndo cada estrada da vila até a cidade, com a sobrevivência ligada (
 - **FPS:** a janela do teste não ficou na frente o tempo todo, e o Mac estava dividido com outra cópia do jogo. Por isso os números (média de 31 a 40 por estrada) não valem como medição do M1. A medida de FPS da travessia fica com a sessão que mede com a máquina fria.
 - **Não testado:** salvar e voltar no meio da estrada.
 
+
+## 11. A ilha (22/12/2026)
+
+Barathrum virou uma ilha de uns 15 por 14 km. O contorno é uma lista de pontos em `16j-ilha.js` (`CTL`), no sentido do relógio: para mudar a forma, muda-se a lista.
+
+| Medida | Valor |
+|---|---|
+| Terra | 122 km² |
+| Orla andada de ponta a ponta (terra grande) | 80 km, sem trecho íngreme |
+| Terras novas em que se anda (inclinação menor que 0,6) | 98% |
+| Mar além da costa | até 1 km |
+
+- **Norte:** um braço de montanha sobe pelo oeste e dobra para o nascente, fechando um mar de dentro. A cordilheira segue nele e reaparece atrás de Sete Selos.
+- **Sul:** baía de seixo em meia-lua, entre a perna do sudoeste e a cauda.
+- **Sudeste:** cauda comprida, com uma ilha na ponta. **Leste:** a costa recua, com outra ilha em frente. **Sudoeste:** uma ria e a terceira ilha.
+- **Cidades e estradas** ficaram onde estavam. O chão novo entra entre 430 e 1.100 m de cada cidade (`tn`).
+- **Mudou perto de cidade:** em Derradeira, atrás do cemitério (z > 150), havia um degrau de 55 m; agora a mesa continua.
+- **Cinco trilhas** novas saem das estradas, antes de cada cidade, e chegam à orla.
+- O terreno de longe é feito em quadros de 448 m, conforme se chega.
+
+**FPS (22/12, MacBook Air M1, na bateria, 1440 × 765, resolução automática entre 0,67 e 1,1, com outras sessões rodando no Mac).** Média de 5 s olhando em volta, em várias rodadas:
+
+| Lugar | Antes da ilha | Com a ilha |
+|---|---|---|
+| Vila | 27 a 28 | 24 a 28 |
+| Ukhumar | 39 a 55 | 25 a 49 |
+| Salmoura | 33 a 36 | 32 a 37 |
+| Praia do sul | não existia | 31 a 46 |
+| Bosque do oeste | não existia | 44 a 45 |
+| Mar de dentro | não existia | 36 a 40 |
+
+Ficaram fora três rodadas com o Mac sobrecarregado ou a janela coberta (8 a 21 FPS, nas duas versões). A faixa larga é do Mac ocupado; vale repetir com ele livre e na tomada. A vila já não chegava a 30 antes da ilha.
+
+**Save:** a posição era cortada em x ±1.600 e z −600 a 2.700, então salvar nas cidades distantes devolvia o jogador em outro lugar. Corrigido e testado no mar, em Derradeira e na cordilheira.

@@ -63,7 +63,8 @@
     if(!longe&&V8.ready)junta();
     const w=weather.cur,k=ss(.003,.014,w.fog||0),ch=ss(.2,1,w.rainAmt||0)*.35;
     const alvo=Math.max(k,ch);U.nev.value+=(alvo-U.nev.value)*Math.min(1,dt*.6);
-    const nv=U.nev.value;if(nv<.01){if(longe)for(const e of longe)if(e.m.color.equals(e.ult)){e.m.color.copy(e.orig);e.ult.set(-1,-1,-1);}return;}
+    /* na costa e nas terras abertas o vento varre a bruma fina; a névoa fechada continua fechada */
+    const nv=U.nev.value*(1-V8.ilha.limpo(player.pos.x,player.pos.z));if(nv<.01){if(longe)for(const e of longe)if(e.m.color.equals(e.ult)){e.m.color.copy(e.orig);e.ult.set(-1,-1,-1);}return;}
     /* não passa do que a névoa da fronteira já faz; só engrossa onde o ar estava limpo */
     const f=scene.fog;f.density=Math.max(f.density,mix(f.density,.024,nv*.9));
     scene.background.copy(f.color);
