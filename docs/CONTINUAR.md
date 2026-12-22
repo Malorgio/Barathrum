@@ -35,7 +35,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
 | Derradeira | porta aberta ou portão; o padre | `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | planta e clima; farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
-| Hrafnvik | planta e concept, ainda em andamento | `previas/hrafnvik/concept/` |
+| Hrafnvik | planta e concept; o lugar, entre três opções | `HRAFNVIK.md`, `previas/hrafnvik/` |
 | Telas | logo metálico em Cinzel, ou Uncial Antiqua sem degradê, ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 

@@ -20,8 +20,8 @@ export const fio=(X,Z)=>{let m=1e9,l=0,t=0;for(let i=0;i<FN.length-1;i++){const 
 export const N={cais:2.1,rua:2.6,t1:8.6,t2:15.4,t3:22.4,stave:34,estaleiro:1.2,entrada:15};
 /* recuo do cais: a rua acompanha a curva da água */
 const BT=[];export const beira=X=>{const u=clamp(X+160,0,419.9),i=u|0;const f=k=>{if(BT[k]===undefined){const x=k-160;let a=70-(x>150?(x-150)*.42:0),b=a-75;for(let e=0;e<18;e++){const c=(a+b)/2;fio(x,c)[0]>0?b=c:a=c;}BT[k]=(a+b)/2;}return BT[k];};return mix(f(i),f(i+1),u-i);};
-export const STAVE={x:-96,z:-58,r:23,y:N.stave},QUEDA={x:127,z:-116,y:128},JARL={x:12,z:-85};
-export const CANAL=[[127,-113,24.5],[126,-98,23.0],[123,-90,20.0],[121,-77,15.9],[118,-66,14.6],[116,-54,9.4],[113,-42,8.0],[111,-30,3.4],[109,-14,2.2],[108,1,1.2]];
+export const STAVE={x:-96,z:-58,r:23,y:N.stave},QUEDA={x:127,z:-96,y:215},JARL={x:12,z:-85};
+export const CANAL=[[127,-97,23.4],[125.5,-84,21.5],[124,-71,21.0],[122.5,-63.5,13.9],[121,-50,13.3],[119.5,-42.5,6.5],[116,-28,6.2],[114.5,-22,6.0],[113.5,-17,2.5],[112,-5,1.9],[109.5,1,1.1]];
 export const canal=(X,Z)=>{let m=1e9,y=0;for(let i=0;i<CANAL.length-1;i++){const a=CANAL[i],b=CANAL[i+1],ux=b[0]-a[0],uz=b[1]-a[1],q=clamp(((X-a[0])*ux+(Z-a[1])*uz)/(ux*ux+uz*uz),0,1),d=Math.hypot(X-a[0]-ux*q,Z-a[1]-uz*q);if(d<m){m=d;y=mix(a[2],b[2],q);}}return[m,y];};
 /* níveis andáveis ao longo de X: nenhum terraço é plano nem reto */
 export const y1=X=>N.t1+1.3*Math.sin(X/33+1)+.5*Math.sin(X/11),y2=X=>N.t2+1.5*Math.sin(X/41+2.4)+.4*Math.sin(X/13),y3=X=>N.t3+1.4*Math.sin(X/37)+.5*Math.sin(X/15+1),yr=X=>N.rua+.45*Math.sin(X/19)+.25*Math.sin(X/7.3+1);
@@ -37,8 +37,10 @@ export function alt(X,Z){
  if(d<=0&&t>.02){const f=-Math.min(38,1.2+Math.pow(-d,1.15)*1.15)-n2*2;return Math.min(b,mix(f,b,ss(.10,.02,t)));}
  /* parede do fiorde: pé a pique, degrau de rocha, topo do planalto de hoje */
  const wall=(e,top,W)=>{const u=clamp((e+n1*22+n2*7)/W,0,1),fr=u*5+n1*1.4,de=(Math.floor(fr)+ss(.25,.85,fr-Math.floor(fr))-n1*1.4)/5;return Math.max(.4,mix(u,clamp(de,0,1),.62)*top);};
+ /* recuo da parede a oeste da cidade: abre a vista da stave para quem passa a Boca */
+ const rec=l<0?66*ss(-292,-215,X)*ss(-60,-120,X):0,prat=rec?Math.max(0,.9+d*.10+n2*3+n1*4):0;
  let h=b;const W0=l<0?46:52,lim=ss(.03,.12,t);
- if(d<150)h=mix(b,Math.min(wall(d,Math.max(b,60),W0),Math.max(b,3)),lim*ss(150,90,d));
+ if(d<150){let w=wall(Math.max(0,d-rec),Math.max(b,60),W0);if(rec)w=mix(Math.max(.5,prat),w,ss(rec*.8,rec+3,d));h=mix(b,Math.min(w,Math.max(b,3)),lim*ss(150,90,d));}
  /* a lâmina de rocha atrás da cidade: o que hoje tem 100 a 130 m sobe para 170 a 200 */
  const q=-(Z)+beira(X);
  const kx=ss(-190,-150,X)*ss(330,250,X);
@@ -52,7 +54,7 @@ export function alt(X,Z){
  /* o rochedo da stave: ponta da curva, corpo de pedra que entra na água */
  {const dx=X-STAVE.x,dz=(Z-STAVE.z)*.92,a=Math.atan2(dz,dx),R=STAVE.r+2.4*Math.sin(a*3+1)+1.6*Math.sin(a*5),e=Math.hypot(dx,dz)-R;if(e<30){const y=e<=0?STAVE.y+.25*Math.sin(X*.4)*Math.cos(Z*.35):STAVE.y-wall(e*1.55,STAVE.y+2,34);if(e<=0)h=y;else if(y>h)h=y;}}
  /* leito do canal da cachoeira */
- if(X>95&&X<140&&Z<2&&Z>-118){const[cd,cy]=canal(X,Z);h=mix(cy-.75,h,ss(1.1,2.1,cd));}
+ if(X>95&&X<140&&Z<2&&Z>-103){const[cd,cy]=canal(X,Z);h=mix(cy-.75,h,ss(1.1,2.1,cd));}
  /* a estrada desce do planalto pela cabeceira */
  {const[ed,ey]=estrada(X,Z);if(ed<26)h=mix(ey,h,ss(2.6,24,ed));}
  return h;}

@@ -171,6 +171,7 @@ Jardins, oásis, templo e bazar (22-12-2026):
 | [Hanging Ancient Pottery Set](https://sketchfab.com/3d-models/b2dece16dffa404cac37184d72ca0ce3) | Glowbox 3D | CC BY 4.0 | potes pendurados |
 | [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin | CC BY 4.0 | potes de cerâmica |
 
+<<<<<<< HEAD
 ## Ambiente da ilha
 
 Tudo do [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`).
@@ -192,3 +193,13 @@ Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
 | [Roman, Bronze Statue](https://sketchfab.com/3d-models/561e6081e19c4442883b8777540e5205) | TheHuntMuseum | CC0 | estátua de bronze |
 | [Roman Legionary Avatar, Second Life 3D scan](https://sketchfab.com/3d-models/57a6472aa744458db5d77f1ff8d7712c) | mcnabbot | CC BY 4.0 | guarda, só para escala na prancha |
 | [Indoor_plants_lemon_tree](https://sketchfab.com/3d-models/a96026fd56264898b682dcf36843d77b) | yasongeeee | CC BY 4.0 | laranjeiras em vaso do átrio |
+=======
+### Hrafnvik (CC BY 4.0, via Sketchfab; só na prévia)
+
+| Peça | Modelo | Autoria | Licença | Uso |
+|---|---|---|---|---|
+| navio | [Viking longship](https://sketchfab.com/3d-models/3d649f8373514860b69ff6f874c0efb5) | greg-l (massive-graphisme) | CC BY 4.0 | 49.406 faces, 22,0 MB; navios do cais, sem a vela |
+| corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
+| abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
+| pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
+>>>>>>> cidades/hrafnvik

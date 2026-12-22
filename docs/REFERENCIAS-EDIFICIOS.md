@@ -164,3 +164,14 @@ Baixados do Sketchfab com download liberado, 88,9 MB no total. Reduzidos por `fe
 | bronze | [Roman, Bronze Statue](https://sketchfab.com/3d-models/561e6081e19c4442883b8777540e5205) | TheHuntMuseum | CC0 | 7,2 MB | 180.000 → 9.000 | estátua de bronze |
 | centuriao | [Roman Legionary Avatar, Second Life 3D scan](https://sketchfab.com/3d-models/57a6472aa744458db5d77f1ff8d7712c) | mcnabbot | CC BY 4.0 | 16,4 MB | 301.358 → 18.540 | guarda, só para escala na prancha |
 | laranjeira | [Indoor_plants_lemon_tree](https://sketchfab.com/3d-models/a96026fd56264898b682dcf36843d77b) | yasongeeee | CC BY 4.0 | 1,1 MB | 28.120 → 9.013 | laranjeiras em vaso do átrio |
+
+## Hrafnvik: fase 1 (22-12-2026)
+
+Baixados em GLB de 1K e reduzidos para `previas/hrafnvik/concept/dados/modelos.bin`. Ainda fora do jogo.
+
+| Peça | Modelo | Autoria | Licença | Uso |
+|---|---|---|---|---|
+| navio | [Viking longship](https://sketchfab.com/3d-models/3d649f8373514860b69ff6f874c0efb5) | greg-l (massive-graphisme) | CC BY 4.0 | 49.406 faces, 22,0 MB; navios do cais, sem a vela |
+| corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
+| abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
+| pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
