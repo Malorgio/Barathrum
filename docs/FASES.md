@@ -24,7 +24,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
 | Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
-| Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
+| Hrafnvik | 4, interiores, gente e Boca (em prévia, na branch `cidades/hrafnvik`) | Felipe aprovar a fase 5, auditoria: medir no M1 e reduzir desenhos |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
@@ -148,11 +148,11 @@ Perguntas: farol baixo ou alto? Uma capela ou duas?
 
 | Fase | O que entra | Estado |
 |---|---|---|
-| 1 | Cais em níveis, casas longas, igreja de madeira, estaleiro, a Boca | **Espera Felipe:** planta e lugar, entre três. A sessão recomenda o A, em (1640, −3100) |
-| 2 | Trecho do cais com colisão, em `previas/hrafnvik/trecho/` | **Espera Felipe.** Desempenho baixo: 23 a 25 FPS nas 3 medidas com a placa livre, até 731 desenhos contra o teto de 400. Reduzir e medir antes de ampliar |
-| 3 | Terraços, mercado, cachoeira, sombra da montanha | Por fazer |
-| 4 | Casa do jarl, igreja, estaleiro, gente, noite de Boca fechada | Por fazer |
-| 5 | Auditoria | Por fazer |
+| 1 | Cais em níveis, casas longas, igreja de madeira, estaleiro, a Boca | Aprovada; lugar A, em (1640, −3100) |
+| 2 | Trecho do cais com colisão, em `previas/hrafnvik/trecho/` | Aprovado |
+| 3 | Cidade inteira, em `previas/hrafnvik/cidade/` | Aprovada |
+| 4 | Interiores das 14 casas, do salão e da stave; 29 pessoas com rotina; noite de Boca | Pronta em prévia, na branch `cidades/hrafnvik`. Desempenho não medido; faltam os sons do sino de madeira, martelo, machado e fogo |
+| 5 | Auditoria: medir no M1 com a máquina livre, reduzir desenhos (teto de 400), rever tudo | **Espera Felipe** |
 
 Perguntas: como o barco chega a Salmoura, já que o lago não liga ao mar (arrastado sobre toras, ou por canal)? Entra uma rampa de carroça entre o primeiro e o segundo terraço? Faltam fotos de madeira alcatroada, telha gasta, turfa e rocha de fiorde.
 
