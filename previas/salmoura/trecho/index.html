@@ -9,22 +9,27 @@ const DIA={sol:V(-.80,.40,.30).normalize(),corSol:[1,.80,.58],fSol:3.7,ceuAlto:[
 const LESTE={...DIA,sol:V(.78,.42,.10).normalize()},BRUMA={...DIA,sol:V(.60,.20,.62).normalize(),corSol:[1,.72,.48],fSol:3.0,nevoa:.004,nevoaBaixa:.050,alturaN:2.0,feixe:1.7,ambF:.80,expo:2.1};
 const NOITE={...DIA,noite:1,sol:V(.55,.55,-.45).normalize(),corSol:[.50,.62,.85],fSol:.34,ceuAlto:[.010,.016,.028],ceuBaixo:[.040,.052,.066],fCeu:1,ambN:[.075,.09,.11],corB:[.02,.025,.03],bounce:.05,nevoa:.0022,nevoaBaixa:.020,alturaN:3.4,expo:2.6,luz:15,ambF:.62};
 window.VISTAS={
- chegada:{c:()=>cam([1.2,2.7,-6.2],[9.6,2.5,24],66),o:{...DIA,foco:V(5,3,16),raio:44}},
- ponte:{c:()=>cam([14.2,1.15,4.4],[12.2,2.3,20],70),o:{...LESTE,foco:V(12,3,16),raio:32}},
- passarela:{c:()=>cam([6.0,1.37+1.7,11.2],[14.6,2.5,19.5],72),o:{...LESTE,foco:V(12,3,16),raio:30}},
- crista:{c:()=>cam([12.6,2.85+1.72,15.2],[7.0,1.6,40],70),o:{...DIA,foco:V(10,3,30),raio:36}},
- casa:{c:()=>cam([10.4,2.1,17.2],[21.4,4.4,22.6],74),o:{...DIA,foco:V(19,4,22),raio:22}},
+ chegada:{c:()=>cam([1.2,2.9,-5.4],[9.6,2.7,24],64),o:{...DIA,foco:V(5,3,16),raio:44}},
+ canal:{c:()=>cam([14.2,1.15,4.4],[12.2,2.3,20],70),o:{...LESTE,foco:V(12,3,16),raio:36}},
+ ponte:{c:()=>cam([14.6,1.05,17.6],[9.6,2.5,28.6],74),o:{...DIA,foco:V(11,3,25),raio:26}},
+ passarela:{c:()=>cam([5.2,3.1,17.4],[13.4,2.3,27.4],74),o:{...DIA,foco:V(11,3,24),raio:28}},
+ crista:{c:()=>cam([11.2,2.85+1.72,26.4],[12.2,1.6,4],72),o:{...DIA,foco:V(12,3,16),raio:36}},
+ casa:{c:()=>cam([10.6,4.45,26.6],[18.6,4.5,34.4],70),o:{...DIA,foco:V(18,4,32),raio:22}},
  barco:{c:()=>cam([9.7,1.55,8.6],[13.2,.55,12.6],58),o:{...DIA,foco:V(12,1,12),raio:18}},
- margem:{c:()=>cam([13.4,.95,24.6],[8.0,.25,29.4],60),o:{...DIA,foco:V(10,1,27),raio:18}},
- telhado:{c:()=>cam([13.0,5.6,22.0],[22.5,6.6,30],56),o:{...DIA,foco:V(20,5,28),raio:24}},
+ sob:{c:()=>cam([12.3,1.30,22.2],[8.8,1.5,34],76),o:{...LESTE,foco:V(11,2,27),raio:22}},
+ margem:{c:()=>cam([11.2,.85,17.6],[15.7,.45,22.6],64),o:{...DIA,foco:V(14,1,21),raio:14}},
+ palha:{c:()=>cam([10.4,6.4,11.2],[.6,5.4,18.8],62),o:{...DIA,foco:V(2,4,18),raio:20}},
  bruma:{c:()=>cam([13.4,1.3,3.4],[11.4,2.3,26],66),o:{...BRUMA,foco:V(11,3,20),raio:44}},
- noite:{c:()=>cam([12.4,1.5,4.2],[11.6,2.4,24],68),o:{...NOITE,foco:V(11,3,20),raio:40}},
+ noite:{c:()=>cam([14.4,1.35,15.6],[9.8,2.5,28.6],74),o:{...NOITE,foco:V(11,3,24),raio:30}},
  alto:{c:()=>cam([34,24,-16],[10,0,24],50),o:{...LESTE,foco:V(12,0,24),raio:70,nevoaBaixa:.003}}};
+/* o mesmo lugar em dois níveis, na distância em que um troca pelo outro */
+window.niveis=async(N_=24)=>{const c=new OffscreenCanvas(W*2,H*2),x=c.getContext('2d');const o={...DIA,foco:V(19,3,33),raio:30,luz:1.3},q=[[[7.2,3.6,24.5],20,0,'peça a peça, a 16 m'],[[7.2,3.6,24.5],20,1,'nível médio, a 16 m'],[[-28,6,8],9,1,'nível médio, a 55 m'],[[-28,6,8],9,2,'nível longe, a 55 m']];for(let i=0;i<4;i++){const[p,f,nv,t]=q[i],k=cam(p,[20,4.6,35],i<2?48:15);O.noite(0);K.monta(k,{nivel:nv});await E.foto(k,N_,o);x.drawImage(E.cv,(i%2)*W,(i>>1)*H);x.font='600 '+Math.round(H*.035)+'px sans-serif';x.fillStyle='rgba(0,0,0,.6)';x.fillRect((i%2)*W,(i>>1)*H,W*.36,H*.065);x.fillStyle='#eee';x.fillText(t,(i%2)*W+H*.02,(i>>1)*H+H*.045);}await fetch('/salva?n=niveis.jpg',{method:'POST',body:await c.convertToBlob({type:'image/jpeg',quality:.9})});return'niveis';};
 window.monta=(n,op)=>{const c=typeof n==='string'?VISTAS[n].c():n;return K.monta(c,op);};
 window.foto=async(n,N_=64,ex={})=>{const v=VISTAS[n],o={...v.o,...ex},c=ex.cam?cam(...ex.cam):v.c(),d=c.getWorldDirection(V(0,0,0));O.noite(o.noite);const m=K.monta(c,{nivel:ex.nivel});
  const L=O.LUZES.map(l=>{const q=V(l[0]-c.position.x,l[1]-c.position.y,l[2]-c.position.z),D=q.length();return[D*(q.dot(d)<-3?5:1)/Math.sqrt(l[3]),l];}).sort((a,b)=>a[0]-b[0]).slice(0,8);rs.forEach((l,i)=>{const q=L[i];if(!q){l.intensity=0;return;}l.position.set(q[1][0],q[1][1]-.05,q[1][2]);l.intensity=(o.luz||2.6)*q[1][3];});
  const t=performance.now();await E.foto(c,N_,o);const b=await E.salva((ex.nome||n)+'.jpg');return{n:ex.nome||n,obj:m.objetos,tri:m.tri,des:m.desenhos,s:(performance.now()-t)/1000|0,b};};
-window.tabela=(n,op)=>{const m=monta(n,op),t={};for(const o of K.OBJ){if(o.nv==null)continue;}const c=VISTAS[n].c();for(const o of K.OBJ){const d=c.position.distanceTo(o.p)-o.raio,v=o.op.fixo?0:d<K.LIM[0]?0:d<K.LIM[1]?1:2,k=o.nome.split(' ')[0]+v;t[k]=t[k]||[0,0];t[k][0]++;t[k][1]+=K.conta(o,v);}return{m,t};};
+window.tabela=(n,op)=>{const m=monta(n,op),t={};for(const o of K.OBJ){if(o.nv==null)continue;}const c=VISTAS[n].c();for(const o of K.OBJ){const d=c.position.distanceTo(o.p)-o.raio,v=o.op.fixo?0:K.nivel(o,d),k=o.nome.split(' ')[0]+v;t[k]=t[k]||[0,0];t[k][0]++;t[k][1]+=K.conta(o,v);}return{m,t};};
+await fetch('/salva?n=solidos.json',{method:'POST',body:JSON.stringify({solidos:O.SOLIDOS,vagas:O.VAGAS,portas:O.PORTAS})}).catch(()=>{});
 window.PRONTO=(performance.now()-t0)/1000;window.NJ=nj;
-if(Q.get('f')){const r=[],ex=JSON.parse(Q.get('ex')||'{}');for(const n of Q.get('f').split(','))try{r.push(await foto(n,+(Q.get('n')||64),{...ex,...(Q.get('suf')?{nome:n+Q.get('suf')}:{})}));}catch(e){r.push(n+': '+e+' '+(e.stack||'').slice(0,300));}window.FIM=r;}
+if(Q.get('f')){const r=[];if(Q.get('niv'))r.push(await niveis(+Q.get('niv')));const ex=JSON.parse(Q.get('ex')||'{}');for(const n of Q.get('f').split(','))try{r.push(await foto(n,+(Q.get('n')||64),{...ex,...(Q.get('suf')?{nome:n+Q.get('suf')}:{})}));}catch(e){r.push(n+': '+e+' '+(e.stack||'').slice(0,300));}window.FIM=r;}
 </script>
