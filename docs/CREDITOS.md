@@ -121,6 +121,7 @@ Só na prévia de Derradeira (`previas/derradeira/fase2/fotos/`), ainda fora do 
 - [clay_roof_tiles_03](https://polyhaven.com/a/clay_roof_tiles_03)
 - [brown_mud_03](https://polyhaven.com/a/brown_mud_03)
 
+
 ## Texturas da prévia de Aldermere (Rua do Sal)
 
 Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com), licença CC0. Nenhum download novo: são cópias das que o projeto já tinha.

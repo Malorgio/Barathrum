@@ -2,11 +2,13 @@
    A luz do céu e a dos lampiões é calculada uma vez, por vértice, com oclusão, e não custa nada por quadro. */
 import {THREE,M,R,ss,fazMateriais} from '../base.js';
 const RUI=`varying vec3 vMun;varying vec3 vNm;varying vec4 vE;
-float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
-float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
+uniform sampler2D tRu;
+/* ruído 3D lido de uma textura de 256: uma leitura no lugar de oito contas */
+float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 a=texture2D(tRu,(i.xy+vec2(37.,17.)*i.z+f.xy+.5)/256.).rg;return mix(a.x,a.y,f.z);}`;
+const RU=(()=>{const N=256,v=new Uint8Array(N*N),d=new Uint8Array(N*N*4);let q=90127;for(let i=0;i<v.length;i++){q=(Math.imul(q,1664525)+1013904223)>>>0;v[i]=q>>>24;}for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=(y*N+x)*4;d[k]=v[y*N+x];d[k+1]=v[((y+17)%N)*N+(x+37)%N];d[k+3]=255;}const t=new THREE.DataTexture(d,N,N);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;})();
 /* o: sat (0 cinza..1 foto), musgo, escorre, pe (respingo), molha (brilho da chuva), t2 (segunda foto por manchas) */
 export const veste=(m,o={})=>{const q={sat:1,musgo:.5,escorre:.5,pe:.5,molha:.3,corte:.6,mundo:0,deitado:0,lampiao:1,brilho:0,...o};m.vertexColors=true;m.userData.f=1;
-  m.onBeforeCompile=s=>{if(q.t2){s.uniforms.t2={value:q.t2.map};s.uniforms.t2n={value:q.t2.normalMap};}
+  m.onBeforeCompile=s=>{s.uniforms.tRu={value:RU};if(q.t2){s.uniforms.t2={value:q.t2.map};s.uniforms.t2n={value:q.t2.normalMap};}
    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aE;varying vec4 vE;varying vec3 vMun;varying vec3 vNm;').replace('#include <begin_vertex>',`#include <begin_vertex>
     vE=aE;vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;
     #ifdef USE_INSTANCING
