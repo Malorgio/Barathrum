@@ -45,10 +45,16 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 ## TODO, na ordem
 
 1. **Telas, fase 2: no jogo desde 22/12, já com as cidades redesenhadas.** Por ordem de Felipe, a vila antiga saiu da abertura.
-   - **Como é agora:** carregamento, título e criação usam a mesma foto da praça nova de Aldermere (prévia `previas/vila-nevoeiro`), em quatro forças de fogo, com a chama animada por cima. As passagens usam as prévias novas de Aurelia, Ferrugal, Derradeira, Ukhumar e Salmoura.
+   - **Como é agora:** carregamento, título e criação usam o Lago da Revelação em movimento (na branch `interface/abertura-lago`, espera o sim de Felipe para a `main`; na `main` ainda é a foto da praça). As passagens usam as prévias novas de Aurelia, Ferrugal, Derradeira, Ukhumar e Salmoura.
+   - **Lago na abertura (22/12, branch `interface/abertura-lago`):** fotos em `previas/abertura-lago/`.
+     - Havia vídeo pronto (82 s, fora do repositório). Virou um laço de 59,5 s, com seis horas e climas que se fundem, sem relâmpago e sem som: `assets/telas/lago.mp4`, 23 MB. Como refazer: `ferramentas/lago/LEIA.md`.
+     - Vídeo, e não a cena viva, porque toca enquanto o código monta e não disputa a placa com o preparo do jogo. O arquivo fica solto em `mac/app/dados/lago.mp4`; o HTML caiu de 9,0 para 4,8 MB. A foto `lago.jpg` aparece primeiro e fica se o vídeo faltar ou se o Mac pedir menos movimento. A tela clareia conforme o jogo monta.
+     - Criação e origem refeitas a pedido de Felipe (`89ma-criacao.js`): sem painel escuro, nome como título, uma linha por escolha, câmera que se aproxima do rosto, corpo saindo da névoa em contraluz e sem arma, atributos em uma frase. O corpo em si ainda é o antigo; troca na recriação.
+     - Conferido em cópia isolada, em 1920×1080 e 2880×1800: título nas várias horas, configurações, criação por teclado, Esc, origem e entrada no afogamento, sem erro. O vídeo é solto quando o jogo começa.
+     - Menu a 47 quadros por segundo durante o preparo, com o Mac ocupado por outras conversas: não é medida limpa. O menu apareceu em 25 a 38 s, contra 35 s da versão anterior na mesma hora; só com o Mac livre dá para dizer se abriu mais rápido.
+     - Falta: Continuar com save, controle, mouse, som do lago no título (o vídeo está mudo) e medir com o Mac livre.
    - **Atenção:** só as imagens são novas. Ao começar a jogar, o mundo 3D ainda é o antigo, até cada redesenho entrar no jogo.
    - **Onde está:** `src/telas/carga.html` (carregamento e foto de fundo), `src/v8/89k-titulo.js` (título, menus, passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
-   - **Refazer a foto:** na prévia, câmera `[0,1.75,8.6]` olhando para `[-10,11.5,-20]`, abertura 72, sem gente, fim de tarde; a fogueira cai em 66,8% da largura e 86,9% da altura, e a chama em `#cg .fg` depende disso.
    - **Conferido em cópia isolada:** menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar, classe e entrada; passagem para Aurelia com a foto nova. Antes da troca das fotos: Continuar com save, passagem para Ferrugal e para dentro e fora da cabana.
    - **Falta resolver, tempo de abertura:** com o Mac em uso, o menu apareceu em 41 a 43 s (com ele livre, versões anteriores abriram em 15 a 19 s). O primeiro quadro do mundo também trava de 17 a 29 s depois de "Novo jogo", com a foto na tela. Em medidas seguidas, a montagem em pedaços saiu mais lenta que a do jogo antigo (`307b87d`). Medir as duas com o Mac livre, na tomada e com a janela em primeiro plano; se confirmar, investigar a montagem em `<script>` separados e preparar geometria e texturas aos poucos durante o título.
    - **Abertura mais rápida (22/12, tarde).** Janela de teste em cópia separada, Mac sem outro uso pesado, uma medida de cada:
@@ -91,7 +97,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 5. **Aurelia, retoques:** interiores das casas (as falas já citam a fonte nova).
 6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
-   - **Lago da Revelação como tela de início (pedido em 22/12):** está em outra conversa, na branch `lago/revelacao`, como prévia. Vai trocar a foto da praça no título.
+   - **Lago da Revelação como tela de início (pedido em 22/12):** a cena 3D segue como prévia na branch `lago/revelacao`; o vídeo dela já é o fundo da abertura na branch `interface/abertura-lago` (item 1).
 8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
