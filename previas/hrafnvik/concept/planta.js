@@ -27,7 +27,7 @@ export const canal=(X,Z)=>{let m=1e9,y=0;for(let i=0;i<CANAL.length-1;i++){const
 export const y1=X=>N.t1+1.3*Math.sin(X/33+1)+.5*Math.sin(X/11),y2=X=>N.t2+1.5*Math.sin(X/41+2.4)+.4*Math.sin(X/13),y3=X=>N.t3+1.4*Math.sin(X/37)+.5*Math.sin(X/15+1),yr=X=>N.rua+.45*Math.sin(X/19)+.25*Math.sin(X/7.3+1);
 /* faixas: distância q da beira da água para dentro */
 export const F={rua:[0,10],arm:[10,24],m1:[25,30],t1:[30,50],m2:[50,55],t2:[55,72],m3:[72,78],t3:[78,97],pe:[97,112]};
-const onda=X=>3.4*Math.sin(X/27+2)+1.8*Math.sin(X/12.5);
+export const onda=X=>3.4*Math.sin(X/27+2)+1.8*Math.sin(X/12.5);
 const cidadeY=(X,q)=>{const o=onda(X),u=q-o*ss(16,30,q);let h=yr(X)+ss(9,14,q)*.5;h=mix(h,y1(X),ss(25,29.5,u));h=mix(h,y2(X),ss(50,54.5,u));h=mix(h,y3(X),ss(72,76.5,u));return h+ss(95,113,u)*7;};
 export const SERRA={topo:262};export const crista=X=>SERRA.topo+16*Math.sin(X/70+1)+9*Math.sin(X/23);
 export function alt(X,Z){
