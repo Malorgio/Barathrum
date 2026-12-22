@@ -42,6 +42,12 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
+## Arredores das cidades (branch `arredores/mapa`, fora da `main`)
+
+- **Fase 1, pronta e esperando a aprovação de Felipe:** mapa dos arredores das sete cidades em `previas/arredores-mapa/` e fichas em [ARREDORES.md](ARREDORES.md).
+- **Fase 2, começada e ainda sem imagem:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`. Terreno e plantas escritos, não testados. O que falta está no `LEIA.md` de lá.
+- **A decidir:** a «maré do lago» de Salmoura e o desvio do aqueduto de Aurelia para cima da Vinha de Baixo.
+
 ## TODO, na ordem
 
 1. **Telas, fase 2: no jogo desde 22/12, já com as cidades redesenhadas.** Por ordem de Felipe, a vila antiga saiu da abertura.

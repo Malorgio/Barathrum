@@ -231,3 +231,10 @@ Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
 | corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
+
+## Arredores de Aurelia (prévia, ainda fora do jogo)
+
+Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
+
+- [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`): burned_ground_01, farm_soil, stony_dirt_path, withered_grass, stacked_stone_wall, jolcham_oak_bark_01.
+- [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
