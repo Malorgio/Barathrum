@@ -84,6 +84,18 @@ Todas de [Poly Haven](https://polyhaven.com), licença CC0:
 - [forrest_ground_01](https://polyhaven.com/a/forrest_ground_01)
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 
+Prévia de Salmoura, a do Sal (`previas/salmoura/trecho/tex/`), também de Poly Haven, CC0. Baixadas em 22/12/2026 em 2K (27 arquivos, 60,0 MB) e reduzidas para 1K e 512 px (8 MB). Ainda fora do jogo:
+
+- [riet_01](https://polyhaven.com/a/riet_01), Rob Tuytel: palha velha de telhado
+- [reed_roof_03](https://polyhaven.com/a/reed_roof_03), Rob Tuytel: palha nova, nos remendos
+- [roof_tiles_14](https://polyhaven.com/a/roof_tiles_14), Rob Tuytel: telha
+- [dark_wooden_planks](https://polyhaven.com/a/dark_wooden_planks), Amal Kumar: parede alcatroada
+- [wood_planks_grey](https://polyhaven.com/a/wood_planks_grey), Rob Tuytel: piso das ruas e pontes
+- [rough_wood](https://polyhaven.com/a/rough_wood), Rob Tuytel: vigas, estacas e cascos
+- [moss_wood](https://polyhaven.com/a/moss_wood), Rob Tuytel: alga na linha da água
+- [seaworn_stone_tiles](https://polyhaven.com/a/seaworn_stone_tiles), Dimitrios Savva: cantaria do cais e chaminés
+- [brown_mud_03](https://polyhaven.com/a/brown_mud_03), Rob Tuytel: lodo
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.
