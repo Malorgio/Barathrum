@@ -117,6 +117,67 @@ Cena sozinha, 1600 × 900, Apple M1, mediana de 9 quadros, contexto íntegro. A 
 - Os paredões perto da mina estão escuros e com textura esticada em alguns pontos.
 - Interiores, colisão, som, rotina e animação não existem na prévia. A névoa e a fumaça são simples.
 
+## Fase 2: trecho de prova, portal e boca da mina
+
+Nome oficial, por ordem do Felipe em 22/12/2026: **Ferrugal, a da Forja**. A prévia fica em `previas/ferrugal/trecho/` e continua fora do jogo. A gente, as rotinas e a medição de FPS ficam para depois; nenhum desempenho é declarado aqui.
+
+Para abrir, com o servidor da fase 1 no ar:
+
+- `http://127.0.0.1:8861/previas/ferrugal/trecho/`: trecho dos Ferreiros, para caminhar. WASD anda, arrastar olha, Shift corre, N troca dia e noite, H troca a altura entre humano e anão, V passa pelas vistas.
+- `…/trecho/?cena=portal` e `…/trecho/?cena=mina`: portal dos anões e boca da mina, em vista parada.
+
+| Parte | O que foi modelado |
+|---|---|
+| Rua dos Ferreiros | Degraus em pedras separadas, com pisada gasta e dobra fechada; guardas em ressaltos; neve só nas beiras |
+| Cascata e levada | Seis poços com vertedouro, lençol de queda, espuma e vapor; canal de pedra no pátio e no mercado; calha de madeira com comporta, vazamento e gelo |
+| Roda do martelo | Ø 7,6 m, 36 cubos, coroas de cambas em duas camadas, eixo com cintas; move engrenagem, eixo de cames e martelo |
+| Casa do martelo | Galpão aberto de 12 × 12 m com tesouras, forja, bigorna e trabalho à vista |
+| Oficinas | Arco de aduelas, enxaimel lavrado, telhado de ardósia peça a peça, forja ou rebolo dentro |
+| Muralha do mercado | Fiadas irregulares, contrafortes, drenos com gelo |
+| Portal | Pórtico talhado com runas, medalhão, quatro arquivoltas e folhas de carvalho ferrado; dois guardas de 17 m esculpidos de novo |
+| Boca da mina | Três ordens de aduelas, frontão, contrafortes, grade, cambotas, trilho e sino do turno |
+| Paredões | Rocha em volume, com estratos inclinados e juntas; saiu a textura esticada |
+
+Cada peça de detalhe tem versão de perto e de longe, trocada por quadra de 16 m.
+
+### Materiais
+
+Treze conjuntos do [Poly Haven](https://polyhaven.com), todos CC0, com cor, relevo e rugosidade. O download somou 26 MB, mais 5,7 MB de miniaturas para a escolha; no repositório ficaram 15 MB em 1024 px.
+
+| Uso | Conjunto |
+|---|---|
+| Pedra lavrada e esculturas | `rock_boulder_dry` |
+| Paredão | `dark_rock_02` |
+| Alvenaria | `castle_wall_varriation` |
+| Reboco | `worn_mossy_plasterwall` |
+| Vigas e tábuas | `old_planks_02`, `weathered_brown_planks` |
+| Ardósia de perto e de longe | `rock_surface`, `roof_slates_03` |
+| Calçamento e lama | `cobblestone_floor_08`, `brown_mud_rocks_01` |
+| Neve | `snow_02` |
+| Ferro e tijolo | `rust_coarse_01`, `medieval_red_brick` |
+
+Fuligem, musgo, umidade, poça e neve entram por cima, conforme o lugar. O bronze usa a foto do ferro com outra cor. Quando o material entrar no jogo, os créditos vão para `CREDITOS.md` e `REFERENCIAS-EDIFICIOS.md`.
+
+### Colisão do trecho
+
+A colisão é lida da própria geometria: cubos de 25 cm, entre 50 cm e 1,75 m acima do piso, mais as peças baixas e o martelo em movimento. Resultado em 22/12/2026, com passo de 30 cm:
+
+- **Alcança** 2.066 m²: rua inteira, as duas oficinas por dentro, casa do martelo até o fundo, calçada da roda, escada do moinho, ponte, outro lado da levada e mercado.
+- **Não atravessa** cascata, levada, poço da roda, muros nem bigorna.
+- **Robô de teclas:** 367 m em rumos sorteados, nenhuma parada dentro de obstáculo e nenhum salto de altura.
+- **Piso desenhado contra piso da colisão:** 39 de 22.958 pontos diferem mais de 15 cm. Pelas posições, são juntas entre pedras e tábuas e as bordas da ponte.
+- **Níveis de detalhe:** em três vistas, nenhuma quadra mostra as duas versões ao mesmo tempo.
+
+Obstáculos com menos de 50 cm de altura que não estão na lista de peças ainda deixam o pé passar.
+
+### Ainda provisório na fase 2
+
+- As pessoas são moradores atuais, parados, só para escala.
+- Igreja, guilda e fundição aparecem no fundo como volume; a arquitetura delas é da fase 3.
+- Portal e mina ainda não têm modo de caminhar nem teste de colisão.
+- Salões, galeria da mina e andares de cima são da fase 4.
+- Não há som.
+
 ## Ordem das próximas fases
 
 Pedido do Felipe em 22/12/2026: primeiro modelagem, texturas e ambiente; depois FPS, pessoas e rotinas.
