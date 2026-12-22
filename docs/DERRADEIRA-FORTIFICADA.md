@@ -85,7 +85,7 @@ Está pesado demais para o jogo: cada telha é uma peça e não há nível de de
 | Igreja fortificada | 600 mil | 150 |
 | Cemitério | 350 mil | 90 |
 
-A fase 2 confirma ou corrige esses números no M1, com um trecho da rua.
+Medido na fase 2: ver [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md).
 
 ## Modelos e texturas
 
@@ -107,6 +107,28 @@ A fase 2 confirma ou corrige esses números no M1, com um trecho da rua.
 
 1. **Porta aberta ou portão?** Hoje a história diz que a cidade não tem muralha e recebe todo devolvido. Proposta: o portão existe, mas o postigo fica destrancado, com a lamparina de Custódia. A Casa de Receber passa para junto dele.
 2. **Padre.** Hoje dizem "não temos padre; tivemos, voltou errado". O pedido traz um padre que comanda a defesa. Proposta: ele chegou depois, e a cidade ainda não confia nele.
+
+## Estado para continuar (22/12/2026)
+
+**Pronto, só em prévia; nada está no jogo**
+- Fase 1: planta, cortes, volumes e medidas. `previas/derradeira/relevo.js` é a fonte das medidas.
+- Fase 2: trecho do poço e da estalagem com material final, nível de detalhe e zonas, de dia e de noite. Código em `previas/derradeira/fase2/`, medidas em [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md).
+
+**Espera aprovação do Felipe**
+- Começar a fase 3.
+- As duas decisões acima: portão com postigo destrancado e o padre.
+
+**Falta**
+- Fase 3: cidade completa no jogo, com colisão total, estrada, terreno e limites. Usar a posição da ilha nova (`V8.oeste.F`, `UX`, `UZ`) e medir de novo corte, aterro, estrada e costa.
+- Cortar desenhos por quadro: passam do teto no portão, na rua, no pátio e no cemitério.
+- Achar a causa do contorno serrilhado intermitente e conferir a troca de detalhe andando.
+- Reduzir as 7 fotos novas para 512 px antes de levá-las ao jogo.
+- Modelos e sons listados em "Modelos e texturas".
+- Fase 4: interior, rotina e noite. Fase 5: auditoria.
+
+**Como abrir e medir**
+- Prévia: `python3 -m http.server 8795 --bind 127.0.0.1` na raiz do repositório e abrir `/previas/derradeira/fase2/index.html`.
+- `previas/derradeira/ferramentas/` guarda os roteiros de foto, medição e conferência do relevo. Os caminhos apontam para uma pasta temporária e precisam ser trocados. `roda.sh` depende de uma cópia isolada do executável do jogo, que não está no repositório.
 
 ## Ainda provisório
 
