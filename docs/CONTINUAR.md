@@ -48,9 +48,10 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
    - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, Comandos, Configurações, Quem fez e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
    - **Já visto funcionando a 1920×1080:** carregamento vira título na mesma cena; menu, Comandos, Configurações e Quem fez pelo teclado, com Esc voltando. A passagem até Ferrugal levou 8 s e chegou com o chão pronto e o jogo solto.
    - **Tempo de abertura, conferido:** 15,4 a 19,1 s com a máquina livre (antes 17,6 s). Os 81 s de antes eram a máquina ocupada.
+   - **Continuar e passagem curta, conferidos:** Continuar mostra o lugar e o dia e volta ao save; entrar e sair da cabana leva 1,9 s cada, com o jogo solto no fim.
    - **Novo jogo, conferido:** criação, Voltar com Esc, classe e entrada na abertura, sem erro. O Voltar da criação deixava a tela sem menu; consertado em `89ma-criacao.js`.
    - **Corrigido, mas sem foto depois do conserto:** filtro e desfoque da cena nos submenus, e o nome da qualidade "para o M1", que aparecia "undefined".
-   - **Não testado:** Continuar com save, Guardar e Trazer, controle, passagem entrando e saindo de casa até o fim, 2880×1800 e FPS.
+   - **Não testado:** Guardar e Trazer, controle, 2880×1800 e FPS.
    - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
    - **Frase proibida** ("eles não nos prendem…"): saiu das telas nesse ramo, mas ainda está em duas falas de `game-source.html` (perto das linhas 6062 e 9341). Perguntar a Felipe se sai delas também.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
