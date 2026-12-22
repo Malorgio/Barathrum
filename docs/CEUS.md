@@ -65,6 +65,32 @@ Folha de contato: `previas/92-auditoria-ceu.jpg`, com 12 vistas da praça da vil
 
 **Fora do céu, visto nas fotos:** uma casa antiga de tijolo na praça fica vermelho-saturado com o filtro de cor de dia. É assunto da paleta, não do céu.
 
+## Fase 3: nuvem com corpo (22/12/2026)
+
+Módulo `src/v8/89x-nuvens.js`. Prévias: `previas/93-ceu-nuvens-por-clima.jpg` e `previas/94-ceu-sombra-de-nuvem.jpg`.
+
+O céu agora sai dos números contínuos do tempo (`weather.cur`: escuridão, chuva, neve, tempestade, névoa, vento e céu limpo), e não do nome do clima. Quando o tempo muda devagar, a nuvem muda junto, sem trocar de foto.
+
+- **Quatro camadas, cada uma com sua velocidade:** cirro alto em riscos, que pega a cor da hora com o sol baixo; escama média, com um lado claro em cada célula; cúmulo baixo, com o lado do sol aceso e a base escura; e o lençol que fecha o céu, ondulando devagar.
+- **Chuva:** escurece o lençol e traz pedaços baixos e escuros correndo por baixo dele.
+- **Tempestade:** ergue massas pesadas e deixa uma fresta clara rasgada no horizonte.
+- **Neve e névoa:** a neve clareia o lençol; a névoa o empalidece.
+- **Ar grosso:** com o céu fechado, a névoa do tempo fica perto do horizonte e, no alto, manda a nuvem.
+- **Relâmpago:** o clarão que o jogo já dispara acende a nuvem por dentro, mais forte do lado em que cai.
+- **Sombra de nuvem:** anda no chão com o vento, só quando o sol aparece entre os cúmulos. É injetada na luz direcional de todo material com névoa, e escurece até uns 25% sob a nuvem em calmaria.
+
+**Resultado nas fotos (meio-dia na praça, olhando a 30 graus):** calmaria azul com cúmulos; vento com riscos; chuva cinza-médio; tempestade em ardósia escura com massas; névoa lavada; neve cinza-claro. Os seis climas se distinguem, o que resolve o defeito mais alto da auditoria.
+
+**Custo:** o shader do céu lê umas 15 amostras de ruído por pixel do céu (antes eram 8), e cada material com névoa ganha duas leituras de ruído na luz do sol. Não há malha nova nem desenho novo. O FPS não foi medido.
+
+**Testado no app copiado:** os seis climas fotografados; sombra com e sem, na mesma vista; console sem erros.
+
+**Ainda falta:**
+- volume de verdade (a nuvem continua pintada no domo);
+- a sombra seguir exatamente a nuvem que se vê no céu (hoje usa o mesmo vento, mas não a mesma forma);
+- a chuva com mais textura;
+- estação e bioma.
+
 ## Publicação
 
 Segue a mesma regra decidida para as águas em 20/12/2026: cada etapa testada vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.
