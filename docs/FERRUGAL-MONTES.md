@@ -1,5 +1,27 @@
 # Ferrugal dos Montes Metalíferos: proposta da fase 1
 
+## Para continuar daqui (22/12/2026)
+
+| Situação | O quê |
+|---|---|
+| Pronto e aprovado | Fase 1: planta, alturas e volumes |
+| Pronto, **espera aprovação do Felipe** | Fase 2: trecho dos Ferreiros, portal com os guardas e boca da mina |
+| Falta | Fase 3, cidade completa; fase 4, interiores, gente, turnos e noite; fase 5, auditoria e FPS no M1. Também a colisão do portal e da mina, os sons gravados e a entrada no jogo |
+| Decisões abertas | As do fim deste documento, sobre os anões e a Galeria do Turno Perdido |
+
+Nada disto está no jogo. Cada fase só começa depois que o Felipe aprova a prévia da anterior.
+
+**Mudança de lugar:** outra sessão avisou que, na ilha nova (plano B, 15 × 10 km), a praça de baixo passa de (-1885, -1595) para cerca de (-4250, -2700). A prévia usa só coordenadas da cidade (`u`, `v`), mas `atual.json` e `longe.json` guardam o relevo do lugar antigo. Quando o chão novo existir, é preciso medir os dois de novo e repetir os testes; paredões, cortes e volumes podem mudar.
+
+**Ferramentas:** ficam em `previas/ferrugal/ferramentas/`.
+
+- `terreno.js`, `longe.js` e `gente.js` medem o jogo e gravam os três arquivos `.json`. O servidor precisa abrir a página do jogo.
+- `alcance.js` e `conflitos.js` conferem a planta. `colisao.js` roda em `trecho/#foto`, e `robo-e-detalhe.js` em `trecho/#teste`.
+- `main.js` executa qualquer um deles em janela oculta, com perfil isolado. Rode um por vez. Esta cópia ainda não foi executada: a que eu usei tinha caminhos desta máquina.
+- `python3 -I baixa.py PASTA` baixa de novo as 13 texturas. As versões em uso já estão em `trecho/tex/`.
+- Imagens: na página da prévia, `await foto('nome')` no console grava `t-nome.jpg` em `previas/ferrugal/`.
+
+
 Prévia fora do jogo, em `previas/ferrugal/`. Nada disto está na cidade. `relevo.js` guarda todas as medidas; `planta.html` desenha planta e cortes a partir dele, e `index.html` monta a cena. Para abrir: `python3 previas/ferrugal/servidor.py . 8861` e `http://127.0.0.1:8861/previas/ferrugal/`.
 
 Medidas em metros. `u` sobe a encosta, `v` vai para a direita de quem sobe. Altura 0 é a praça de hoje (52 m no mundo).

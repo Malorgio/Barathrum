@@ -1,0 +1,1 @@
+(async()=>{const Q=await import('/previas/ferrugal/relevo.js'),j=async f=>(await fetch('/previas/ferrugal/'+f)).json();Q.carrega(await j('atual.json'),await j('longe.json'));const a=Q.alcance();return JSON.stringify({conf:Q.conflitos(),ofA:a.ve(6,2.2),ofB:a.ve(17,2.4),portal:a.ve(100,-4),n:a.n})})()

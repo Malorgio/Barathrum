@@ -1,0 +1,8 @@
+(async()=>{for(let i=0;i<300&&!(typeof V8!=='undefined'&&V8.ferrugal&&V8.ferrugal.gente&&V8.corpoDe.borin&&V8.corpoDe.borin.body||(V8.corpoDe.borin&&V8.corpoDe.borin.g));i++)await new Promise(r=>setTimeout(r,200));
+await new Promise(r=>setTimeout(r,2500));const out=[],p=new T3.Vector3(),q=new T3.Vector3();
+for(const id of['borin','dwalin','thrain','brigida','teodoro','jacinto','dulce','celina','agostinho','nicolau','saturnino','fagulha']){const v=V8.corpoDe[id],g=v.g;if(!g)continue;g.position.set(0,0,0);g.rotation.set(0,0,0);g.updateMatrixWorld(true);const P=[],C=[],I=[];let my=1e9,My=-1e9,mx=0;
+ g.traverse(o=>{if(!o.isMesh||!o.geometry.attributes.position)return;let vis=true;for(let k=o;k;k=k.parent)if(!k.visible&&k!==g)vis=false;if(!vis)return;const ge=o.geometry,a=ge.attributes.position,co=ge.attributes.color,b=P.length/3,mc=o.material.color||{r:1,g:1,b:1};if(o.isSkinnedMesh)o.skeleton.update();
+  for(let i=0;i<a.count;i++){if(o.isSkinnedMesh)o.getVertexPosition(i,p);else p.fromBufferAttribute(a,i);p.applyMatrix4(o.matrixWorld);P.push(Math.round(p.x*1000),Math.round(p.y*1000),Math.round(p.z*1000));my=Math.min(my,p.y);My=Math.max(My,p.y);if(o.isSkinnedMesh)mx=Math.max(mx,Math.abs(p.x));for(const h of['X','Y','Z'])C.push(Math.round(255*Math.pow(Math.max(0,Math.min(1,(co?co['get'+h](i):1)*(h==='X'?mc.r:h==='Y'?mc.g:mc.b))),1/2.2)));}
+  if(ge.index)for(const i of ge.index.array)I.push(b+i);else for(let i=0;i<a.count;i++)I.push(b+i);});
+ out.push({id,h:+(My-my).toFixed(3),mi:Math.round(my*1000),lx:+mx.toFixed(2),P,C,I});}
+await fetch('/gente.json',{method:'POST',body:JSON.stringify(out)});return out.map(o=>[o.id,o.h,o.lx,o.I.length/3])})()
