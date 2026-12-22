@@ -38,7 +38,7 @@ MacBook M1, 1440×900 com nitidez 1,25, na tomada, carga do sistema perto de 1,9
 ## Decisões
 
 - Aurelia fica na Planície da Cinza: vinha em cova de cinza vulcânica, com meia-lua de pedra contra o vento.
-- O aqueduto vira para o lado da estrada ao sair da cidade; na prévia da cidade ele vira para o outro. **Falta aprovar.**
+- O aqueduto vira para o lado da estrada ao sair da cidade; aprovado por Felipe em 22/12/2026. Na prévia da cidade ele ainda vira para o outro e precisa ser mudado.
 - `lugar.js` é a fonte única das alturas; `campo.js` faz chão e plantas; `obra.js`, as construções; `gente.js`, as pessoas.
 
 ## Para abrir

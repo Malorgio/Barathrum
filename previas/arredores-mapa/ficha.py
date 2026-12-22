@@ -40,7 +40,7 @@ o.append('''
 | Rio de Aldermere | No jogo é um plano de água curto, com ponte partida | O rio inteiro e o moinho são proposta |
 | Fiorde de Hrafnvik | Não está no relevo da ilha | Planta de `HRAFNVIK.md`, lugar A |
 | Norte de Derradeira | `DERRADEIRA-FORTIFICADA.md` diz que v cresce «para a esquerda (norte)», mas quem vai para oeste tem o norte à direita | O norte; o cemitério fica ao sul |
-| Aqueduto de Aurelia | Na prévia da cidade ele sai e vira para longe da estrada | Na proposta vira para o lado da estrada e passa sobre a Vinha de Baixo |
+| Aqueduto de Aurelia | Na prévia da cidade ele sai e vira para longe da estrada | Vira para o lado da estrada e passa sobre a Vinha de Baixo. **Aprovado por Felipe em 22/12/2026** |
 | Gente com nome | As pessoas do jogo serão recriadas | Só família e ofício, sem nome próprio |
 ''')
 open('docs/ARREDORES.md','w').write('\n'.join(o))

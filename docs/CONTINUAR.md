@@ -47,7 +47,8 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 - **Fase 1, aprovada por Felipe em 22/12/2026:** mapa dos arredores das sete cidades em `previas/arredores-mapa/` e fichas em [ARREDORES.md](ARREDORES.md).
 - **Fase 2, primeira prova aprovada por Felipe em 22/12/2026:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`, com fotos, medidas e defeitos conhecidos no `LEIA.md` de lá. Nada foi para o jogo.
 - **Próximo passo:** levar a vinha ao jogo, em cópia e com perfil separado. Antes: dividir as fotos com a cidade (hoje 325 MB de textura), aliviar o quadro que refaz a sombra (30 a 34 ms) e corrigir os defeitos do `LEIA.md`. Depois, medir dentro do jogo.
-- **Ainda sem resposta expressa de Felipe:** o aqueduto virar para o lado da estrada (recomendado) e a «maré do lago» de Salmoura. A aprovação foi do mapa e da prova, que já mostram as duas.
+- **Decidido por Felipe em 22/12/2026:** o aqueduto de Aurelia vira para o lado da estrada e passa sobre a Vinha de Baixo. Falta mudar a saída dele na cidade (`agua_` em `previas/sete-selos-roma/concept/cidade.js`), que ainda curva para o outro lado; o caminho certo é `AQ` em `previas/arredores-aurelia/lugar.js`.
+- **Ainda sem resposta de Felipe:** a «maré do lago» de Salmoura.
 
 ## TODO, na ordem
 
