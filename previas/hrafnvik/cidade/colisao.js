@@ -69,7 +69,7 @@ export function monta(){M.prepara();SOL.length=COISAS.length=ARV.length=POVO.len
  for(let X=-68;X<130;X+=19){if(perto(X,[108],3)||perto(X,PIERES.map(p=>p.X),2.2))X+=3;coisa('lampada',X,zq(X,-6.1));}for(const[X,u]of M.LAMP)coisa('lampada',X,M.zu(X,u));for(const[X,q]of M.BRAS)coisa('braseiro',X,zq(X,q));
  /* abetos entre as casas e nas beiras, fora de caminho, de porta e de barranco */
  for(let i=0;i<5000&&ARV.length<44;i++){const x=mix(-124,212,R()),z=mix(-126,-34,R()),u=recuo(x,z),q=beira(x)-z;if(q<33||x>137&&q<40)continue;if([33,57.5,80.5].some(t=>Math.abs(u-t)<4.6)||x>140&&z>-64)continue;const g=Math.hypot(alt(x+1.2,z)-alt(x-1.2,z),alt(x,z+1.2)-alt(x,z-1.2))/2.4;if(g>.8)continue;if(Math.hypot(x-STAVE.x,z-STAVE.z)<30)continue;if(CASAS.some(c=>{const[a,b]=M.para(c,x,z);return Math.abs(a)<c.L/2+3&&Math.abs(b)<c.W/2+3.6;}))continue;if(ESCADAS.some(e=>Math.abs(x-e.X)<3.5&&z<e.z0+4&&z>e.z1-4)||CANAL_P.some(p=>Math.hypot(x-p[0],z-p[1])<4)||M.NAUS.some(n=>Math.hypot(x-n[0],z-n[1])<n[2]/2+2)||ARV.some(a=>Math.hypot(x-a[0],z-a[1])<4))continue;ARV.push([x,z,alt(x,z),mix(6,13,R()),R()*6.28]);circ(x,z,.32);}
- M.GENTE.forEach(([X,q,r,u],i)=>{const Z=u?M.zu(X,q):zq(X,q),y=piso(X,Z);if(livre(X,Z,y,.4)&&y>-1){POVO.push([i,X,Z,r,y]);circ(X,Z,.36,y-1,y+4);}});
+ M.GENTE.forEach(([X,q,r,u],i)=>{const Z=u?M.zu(X,q):zq(X,q),y=piso(X,Z);if(livre(X,Z,y,.4)&&y>-1){POVO.push([i,X,Z,r,y]);}});
 }
 /* porta: aberta (1) encosta por dentro; fechada (0) tapa o vão */
 export const porta=(c,v)=>{c.fA.y1=v?999:-99;c.fF.y1=v?-99:999;};
