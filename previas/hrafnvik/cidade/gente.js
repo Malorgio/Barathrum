@@ -44,9 +44,9 @@ function assenta(v,k){const l=R.LUGAR[v.em],s=v.rota?null:l;let x,z,y,ry=v.ry,an
  else{x=l.x;z=l.z;ry=l.r;y=Q.piso(x,z);if(l.a===2&&l.s){x=l.s[0];z=l.s[1];y=l.s[2]+.10-.98;se=1;}else if(l.a===1)tr=1;}
  v.alvo=[x,y,z];const q=1-Math.exp(-k*9),qy=1-Math.exp(-k*12);v.x=mix(v.x,x,k>=1?1:q);v.z=mix(v.z,z,k>=1?1:q);v.y=mix(v.y,y,k>=1?1:qy);let d=(ry-v.ry)%(2*PI);if(d>PI)d-=2*PI;if(d<-PI)d+=2*PI;v.ry+=d*(k>=1?1:1-Math.exp(-k*7));const e=k>=1?1:1-Math.exp(-k*5);v.and=mix(v.and,an,e);v.sen=mix(v.sen,se,e);v.tra=mix(v.tra,tr,e);}
 export function passo(dt,eu){EST.t+=dt;const boca=EST.h==='boca',medo=boca&&EST.t<R_SINO;for(const v of VIVOS){v.vel=v.v*(boca&&!medo?2.1:1);v.para=false;
-  if(v.rota){/* quem ouve os corvos calarem para onde está; no sino, corre para casa */if(medo)v.para=true;else if(eu){const dx=eu.x-v.x,dz=eu.z-v.z,d=Math.hypot(dx,dz);if(d<1.5&&Math.abs(eu.y-v.y)<2&&dx*Math.sin(v.ry)+dz*Math.cos(v.ry)>.2){v.lado=mix(v.lado,.5,dt*3);if(d<.95)v.para=true;}else v.lado=mix(v.lado,0,dt);
+  if(v.rota){/* quem ouve os corvos calarem para onde está; no sino, corre para casa */if(medo)v.para=v.volta=true;else if(v.volta){v.volta=false;if(boca&&v.rota.b!==v.p.boca[0]&&(v.rota.a===v.p.boca[0]||v.s<v.rota.L/2)){const s0=v.rota.L-v.s;v.rota=rota(v.rota.b,v.rota.a);v.s=s0;}}else if(eu){const dx=eu.x-v.x,dz=eu.z-v.z,d=Math.hypot(dx,dz);if(d<1.5&&Math.abs(eu.y-v.y)<2&&dx*Math.sin(v.ry)+dz*Math.cos(v.ry)>.2){v.lado=mix(v.lado,.5,dt*3);if(d<.95)v.para=true;}else v.lado=mix(v.lado,0,dt);
     for(const o of VIVOS)if(o!==v&&Math.abs(o.x-v.x)<1.4&&Math.abs(o.z-v.z)<1.4&&Math.abs(o.y-v.y)<1){const f=(o.x-v.x)*Math.sin(v.ry)+(o.z-v.z)*Math.cos(v.ry);if(f>0)v.lado=mix(v.lado,.42,dt*4);}}
-   if(!v.para){v.s+=v.vel*dt;v.fase+=v.vel*dt*PI/.74;}if(v.s>=v.rota.L){v.em=v.rota.b;v.rota=null;v.esp=8+((v.i*37+EST.t*3|0)%26);}}
+   if(!v.para){v.s+=v.vel*dt;v.fase+=v.vel*dt*PI/.74;}if(v.s>=v.rota.L){v.em=v.rota.b;v.rota=null;v.esp=boca?.3:8+((v.i*37+EST.t*3|0)%26);}}
   else{const l=R.LUGAR[v.em];v.fase+=dt*(l.a===1?3.2:.9);v.esp-=dt;if(v.esp<=0&&!medo){const L=lista(v),at=L.indexOf(v.em);if(at>=0&&L.length===1){v.esp=20;continue;}const b=L[(at+1)%L.length],r=rota(v.em,b);if(r){v.rota=r;v.s=0;}v.esp=9;}}
   if(eu)assenta(v,dt);}
  if(eu)portas(eu);}

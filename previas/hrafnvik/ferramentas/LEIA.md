@@ -32,3 +32,8 @@ Fase 3, sobre `cidade/`:
 - Pedir à sessão da ilha: canal, bancada, serra e estrada de `concept/planta.js`.
 - Decisões abertas: levar barcos a Salmoura (arrasto sobre toras ou canal) e rampa de carroça entre o primeiro e o segundo terraço.
 - Faltam sons (cachoeira, estaleiro, cordas, remo, sino de madeira) e texturas (madeira alcatroada, telha gasta, turfa, rocha de fiorde).
+
+## Fase 4
+- `tira.sh nome vistas`: fotografa vistas e monta uma folha. `recorta.sh`: amplia um pedaço.
+- `rotas.sh`: refaz e confere `cidade/rotas.json` (3 partes ao mesmo tempo, cerca de 20 s).
+- `vive.js`: corre as quatro horas dentro da página e confere rotina e portas; passar como 5º argumento do `ci.sh`.

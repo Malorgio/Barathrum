@@ -216,6 +216,29 @@ O que baixou o custo: a rocha só calcula o ruído que aparece, a sombra usa 5 l
 
 Canal, bancada, serra e estrada de `concept/planta.js`, agora com o corte das escadas (`ESC`) e o recorte em volta da subida da stave.
 
+## Fase 4: interiores, gente e a noite de Boca (22/12/2026, em prévia)
+
+Aprovada por Felipe em 22/12/2026. Continua fora do jogo. Página: `previas/hrafnvik/cidade/index.html`, com servidor na raiz do repositório. H troca a hora (dia, tarde, noite, Boca), E abre e fecha porta.
+
+- **Casas (14) e salão:** o lado de dentro ocupa o próprio volume da casa, sem corte nem carga. Estrado dos dois lados, lareira comprida, esteios, camas, baú, prateleira. Cinco ofícios se revezam: pescador, tecelã, carpinteiro, cozinheira, escudeiro. As plantas repetem a mesma ordem e mudam no ofício e nas medidas.
+- **Stave:** nave alta sobre colunas, bancos, altar de pedra, ave de madeira, velas.
+- **Colisão:** paredes, vão da porta, esteios, móveis e o degrau do estrado. Porta fechada barra. A mesma lista (`moveis` em `medidas.js`) desenha e colide.
+- **Gente (29):** cada pessoa tem casa e lugares por hora; anda, trabalha e senta. `ferramentas/rotas.sh` calcula os 202 caminhos com a colisão do jogador. Refazer sempre que casas, móveis ou obstáculos mudarem.
+- **Passo:** calculado no desenho, porque as figuras do jogo não têm esqueleto. São 10 figuras repetidas entre 29 pessoas.
+- **Boca:** os corvos calam em 6 s, o mar perde o agudo e quem está na rua para. Aos 26 s vem o aviso escrito, todos correm para casa e as portas fecham. A névoa se fecha em 60 s.
+
+### Conferido
+- Testes `anda`, `mapa`, `trava`, `passeio0` a `passeio5`: passaram, já com paredes, móveis e portas.
+- 202 caminhos, 17 km: nenhum bate em obstáculo.
+- Rotina corrida pelas quatro horas (`ferramentas/vive.js`): ninguém fora do lugar, nenhuma porta fechada atravessada, ninguém anda antes do aviso. Na Boca o último entra em casa aos 161 s.
+
+### Não conferido ou em falta
+- **Desempenho não medido.** Em duas tentativas nenhuma rodada pegou a placa de vídeo livre (outra sessão a usava); os números foram descartados. Os da fase 3 não valem para esta. O passo "reduzir desenhos" só teve um corte: dentro de casa o reflexo da água não é desenhado. A cidade segue acima do teto de 400 desenhos.
+- **Sons:** não ouvidos por ninguém ainda. Faltam gravações do sino de madeira, martelo, machado e fogo; estão mudos. Candidato ao sino: "Semantron at Mount Athos" (vas_mous, CC0, Freesound 669805), a baixar só com autorização.
+- Gente não projeta a sombra do sol, só uma mancha no chão. O que cada um diz ainda não existe.
+
 ## Próximo passo
 
-A fase 4 é o interior das casas, a gente e a noite de Boca. Só começa com a aprovação do Felipe.
+Fase 5, auditoria, só com a aprovação de Felipe: medir no M1 com a máquina livre, baixar os desenhos e rever tudo.
+
+Decisões abertas: barcos a Salmoura (toras ou canal), rampa de carroça entre T1 e T2, baixar o sino e os outros sons.

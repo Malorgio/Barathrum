@@ -1,0 +1,5 @@
+const g=rr.getContext(),px=new Uint8Array(4);const um=()=>{const t=performance.now();desenha(1);g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return performance.now()-t;};
+const vz=()=>{K.raiz.visible=false;refl(false);let a=[];for(let i=0;i<4;i++)a.push(um());K.raiz.visible=true;refl(true);return Math.max(...a.slice(1));};
+const vs=['rua','lar','boca'],out={},bom={};for(const v of vs){out[v]=[];bom[v]=[];}const T0=performance.now();let rod=0,ok=0;
+while(performance.now()-T0<20e3){for(const v of vs){arma(v);um();const a=vz();um();const L=[];for(let i=0;i<4;i++)L.push(um());const b=vz();rod++;out[v].push(...L);if(a<9&&b<9){ok++;bom[v].push(...L);}}await new Promise(z=>setTimeout(z,30));}
+const m=a=>{a.sort((x,y)=>x-y);return a.length?[a.length,+a[a.length>>1].toFixed(1),+a[a.length*.95|0].toFixed(1),+a[0].toFixed(1)]:0;};console.log('RODADAS',rod,'limpas',ok);for(const v of vs)console.log('CALMO',v,'limpas[n,mediana,p95,min]',JSON.stringify(m(bom[v])),'todas',JSON.stringify(m(out[v])));
