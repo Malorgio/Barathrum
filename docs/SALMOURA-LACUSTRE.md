@@ -95,7 +95,7 @@ Conta de raio contra casas e armazéns, sem barco nem junco.
 
 ## Desempenho: proposta, ainda sem medição
 
-A cena do concept tem cerca de 8,3 milhões de triângulos e 150 a 200 desenhos por vista, sem contar sombra nem reflexo (nas salinas, 4,5 milhões e 82). Não serve para o jogo: cada telha e cada tábua é peça solta, sem nível de detalhe. As fotos somam 48 quadros cada, com luz de estúdio.
+A cena do concept tem cerca de 8,3 milhões de triângulos e 150 a 250 desenhos por vista, sem contar sombra nem reflexo (nas salinas, 4,5 milhões e 82). Não serve para o jogo: cada telha e cada tábua é peça solta, sem nível de detalhe. As fotos somam 48 quadros cada, com luz de estúdio.
 
 | Vista | Teto proposto de triângulos | Teto proposto de desenhos |
 |---|---|---|
@@ -122,6 +122,7 @@ Nenhum modelo foi baixado nesta fase.
 - Gente do jogo em pose fixa, só para escala.
 - Sem som, colisão, maré ou interior. A capela só tem o fundo e as velas.
 - As 24 casas novas não têm morador nem interior.
+- Cascos e cargas dos barcos são volumes: na canoa do beco, o cesto ainda passa um pouco da borda.
 
 ## Decisões do Felipe
 
