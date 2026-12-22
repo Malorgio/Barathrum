@@ -73,7 +73,7 @@
     const ord=[acha('Volume'),acha('Qualidade'),['Sensibilidade da câmera','',()=>settings.sens,v=>applySettings({sens:v}),.4,1.8,.05,v=>Math.round(v*100)+' em 100'],['Inverter o eixo vertical','',()=>settings.invertY?1:0,v=>applySettings({invertY:!!v}),0,1,1],acha('Números de dano')];
     for(const a of L)if(!ord.includes(a))ord.push(a);
     for(const[n,,le,por,mi,ma,st,txt]of ord){const cont=(ma-mi)/st>5,f=txt||sn;const pinta=e=>{const v=+le();e.querySelector('.v').innerHTML=(cont?'<span class="tr"><i style="width:'+(v-mi)/(ma-mi)*100+'%"></i></span>':'')+'<u>'+f(v)+'</u>';};
-      const poe=(e,v)=>{por(+Math.min(ma,Math.max(mi,v)).toFixed(4));persistSettings();V8.cmdGrava&&V8.cmdGrava();V8.aplicaHud();pinta(e);};
+      const poe=(e,v)=>{por(+Math.min(ma,Math.max(mi,v)).toFixed(4));persistSettings();V8.cmdGrava&&V8.cmdGrava();V8.aplicaHud();pinta(e);descongela();};
       const e=botao(op,'<span>'+n+'</span><span class="v"></span>',(e,ev)=>{const t=ev.target.closest&&ev.target.closest('.tr');if(t&&ev.clientX){const r=t.getBoundingClientRect();poe(e,mi+Math.round((ev.clientX-r.left)/r.width*(ma-mi)/st)*st);}else if(!cont)poe(e,le()>=ma?mi:+le()+st);});
       e._muda=d=>poe(e,cont?+le()+d*st*(st<.1&&ma-mi<=1?1:st===1?1:1):+le()+d*st>ma?mi:+le()+d*st<mi?ma:+le()+d*st);pinta(e);itens.push(e);}
     const diz=()=>setTimeout(()=>{est.textContent=$('saveMsg').textContent;},60);
@@ -87,7 +87,8 @@
   q('.rolo').addEventListener('wheel',e=>{cy+=e.deltaY;},{passive:true});
 
   /* nas telas por cima, a cena para de ser desenhada: fica o último quadro, escurecido */
-  let congela=0;const _rr=renderer.render;renderer.render=function(sc,c){if(congela&&c===camera&&performance.now()>congela)return;_rr.call(renderer,sc,c);};
+  let congela=0;const descongela=()=>{if(congela)congela=performance.now()+500;};addEventListener('resize',descongela);/* tela ou qualidade mudou: redesenha */
+  const _rr=renderer.render;renderer.render=function(sc,c){if(congela&&c===camera&&performance.now()>congela)return;_rr.call(renderer,sc,c);};
   function abre(t){tela=TT.dataset.t=t;const sub=t!=='titulo';document.body.classList.toggle('v8sub',sub);congela=sub?performance.now()+400:0;if(t!=='titulo')TT.classList.add('ja');
     if(t==='titulo'){menu();foca(ultimo);}else if(t==='comandos'){itens=[];comandos();}else if(t==='config'){config();foca(0);}else{itens=[];cy=0;if(!roda){roda=1;ct=performance.now();requestAnimationFrame(rola);}}}
   V8.telaTitulo={abre,get tela(){return tela;}};

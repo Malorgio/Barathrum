@@ -44,16 +44,13 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## TODO, na ordem
 
-1. **Telas, fase 2: código escrito, teste incompleto.** Está no ramo `telas/fase2-no-jogo` (commit `63ad931`), **fora da `main` de propósito**. Prévia aprovada por Felipe em 22/12. Junte a `main` nesse ramo, rode `python3 build.py`, teste e só então leve para a `main`.
-   - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, Comandos, Configurações, Quem fez e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
-   - **Já visto funcionando a 1920×1080:** carregamento vira título na mesma cena; menu, Comandos, Configurações e Quem fez pelo teclado, com Esc voltando. A passagem até Ferrugal levou 8 s e chegou com o chão pronto e o jogo solto.
-   - **Tempo de abertura, conferido:** 15,4 a 19,1 s com a máquina livre (antes 17,6 s). Os 81 s de antes eram a máquina ocupada.
-   - **Continuar e passagem curta, conferidos:** Continuar mostra o lugar e o dia e volta ao save; entrar e sair da cabana leva 1,9 s cada, com o jogo solto no fim.
-   - **Novo jogo, conferido:** criação, Voltar com Esc, classe e entrada na abertura, sem erro. O Voltar da criação deixava a tela sem menu; consertado em `89ma-criacao.js`.
-   - **Corrigido, mas sem foto depois do conserto:** filtro e desfoque da cena nos submenus, e o nome da qualidade "para o M1", que aparecia "undefined".
-   - **Não testado:** Guardar e Trazer, controle, 2880×1800 e FPS.
+1. **Telas, fase 2: no jogo desde 22/12.** Carregamento, título, Comandos, Configurações, Quem fez e passagem entre lugares, conforme a prévia que Felipe aprovou.
+   - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, menus e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
+   - **Conferido em cópia isolada:** abertura em 15 a 19 s com a máquina livre (antes 17,6 s); menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar e classe; Continuar com save; passagem para Ferrugal (8 s) e para dentro e fora da cabana (1,9 s).
+   - **Falta conferir:** controle, mouse, Guardar e Trazer, passagem para as outras cidades e masmorras, FPS na tela de título.
    - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
-   - **Frase proibida** ("eles não nos prendem…"): saiu das telas nesse ramo, mas ainda está em duas falas de `game-source.html` (perto das linhas 6062 e 9341). Perguntar a Felipe se sai delas também.
+   - **Visual antigo que ficou:** as telas de criação e de classe ainda têm caixas; entram na fase 4.
+   - **Frase proibida** ("eles não nos prendem…"): saiu das telas, mas ainda está em duas falas de `game-source.html` (perto das linhas 6060 e 9340). Perguntar a Felipe se sai delas também.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
 3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:
    1. Monte a prévia numa pasta vazia: `python3 previas/ilha-fase2/remenda.py` e depois `python3 previas/ilha-fase2/monta.py <pasta>` (a pasta é apagada antes).
