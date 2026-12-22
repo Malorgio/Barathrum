@@ -10,7 +10,7 @@ const _e=new THREE.Euler(),_q=new THREE.Quaternion(),_p=V3(),_s=V3(1,1,1);
 export const mt=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(_p.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz,'YXZ')),_s);
 
 /* ================= MATERIAIS ================= metros por repetição da foto */
-export const ESC={pedra:2.0,rocha:9,talha:3.6,alven:2.6,reboco:3.2,viga:1.5,tabua:1.9,ardosia:1.3,telhado:3,chao:2.5,terra:2.4,neve:3,ferro:1.1,tijolo:2.2,bronze:1.1,carvao:.8,escoria:1.2,vidro:1,brasa:1,vela:1,preto:1,gelo:1,pano:1.2,agua:1,queda:1};
+export const ESC={pedra:2.0,rocha:9,talha:3.6,alven:2.6,reboco:3.2,viga:1.5,tabua:1.9,ardosia:1.3,telhado:3,chao:2.5,terra:2.4,neve:3,ferro:1.1,tijolo:2.2,bronze:1.1,lona:1.4,tinto:1.4,carvao:.8,escoria:1.2,vidro:1,brasa:1,vela:1,preto:1,gelo:1,pano:1.2,agua:1,queda:1};
 export const RUI=`float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
 const NEVOA=`{float dd=length(vM-cameraPosition),bx=exp(-max(vM.y+3.,0.)/14.)*(.35+smoothstep(-20.,60.,vM.z));float ff=1.-exp(-dd*uDens*(1.+bx*1.5));gl_FragColor.rgb=mix(gl_FragColor.rgb,uNev,ff*ff*.35+ff*.65);}`;
@@ -68,6 +68,8 @@ export const carrega=async()=>{const L=new THREE.TextureLoader(),k=['pedra','roc
   st('carvao','rocha',{ganho:.42,sat:0,tinta:[.95,.98,1.05],rug:[0,.7],musgo:0,suj:0,neve:.3},1.4);
   st('escoria','rocha',{ganho:1.1,sat:.8,tinta:[1.25,.92,.74],rug:[.1,.95],musgo:0,suj:0,neve:.6},1.4);
   st('pano','reboco',{ganho:.42,sat:.7,tinta:[1.02,.90,.74],rug:[.6,1],musgo:0,suj:.6,neve:.3},.5,{side:THREE.DoubleSide});
+  st('lona','reboco',{ganho:.62,sat:.5,tinta:[1.04,.95,.78],rug:[.7,1],musgo:0,suj:.5,neve:.5},.5,{side:THREE.DoubleSide});
+  st('tinto','reboco',{ganho:.55,sat:.2,tinta:[1.05,.25,.17],rug:[.7,1],musgo:0,suj:.5,neve:.3},.5,{side:THREE.DoubleSide});
   M.gelo=new THREE.MeshPhysicalMaterial({color:0xbfd2dc,roughness:.12,transparent:true,opacity:.62,envMapIntensity:1.6});M.agua=agua('a');M.queda=agua('q',{queda:1});for(const q in M)if(!['agua','queda','vidro','gelo'].includes(q))M[q].shadowSide=THREE.DoubleSide;
   M.brasa=lisa('brasa','float q=mn(vM*5.1+vec3(0.,uT*.25,0.));diffuseColor.rgb=mix(vec3(.10,.012,.003),vec3(5.2,1.5,.22),smoothstep(.30,.80,q*.8+.25*mn(vM*17.+uT*.4)))*(vA.x*2.);');
   M.vela=lisa('vela','diffuseColor.rgb=vec3(4.4,2.0,.60)*(.75+.25*mn(vec3(uT*7.,vM.x,vM.z)));');M.preto=lisa('preto','diffuseColor.rgb=vec3(.004);');

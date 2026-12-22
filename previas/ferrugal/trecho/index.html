@@ -17,12 +17,31 @@ const V={
  'portal-noite':[[75,-3.2,29.9],[98,-4,41.5],66,[94,-4,38],34,1],
  mina:[[15.5,-51.6,6.3],[38,-56.0,10.2],66,[32,-55,7],30],
  'mina-perto':[[29.5,-58.6,6.3],[39,-54.6,8.6],66,[36,-55,7],18],
+ geral:[[-104,-58,40],[46,-3,22],44,[34,0,14],112],
+ chegada:[[-52,3,3.6],[30,2,17],62,[4,0,8],70],
+ patio:[[-29,-8,1.9],[14,-24,8],66,[0,-18,4],48],
+ fundicao:[[-10.5,-15,1.95],[14,-26,5.2],66,[8,-24,4],32],
+ forno:[[4.6,-20.5,2.7],[17,-27,4.4],72,[12,-24,4],20],
+ pilao:[[-20,24,2],[-8,33,2.2],66,[-9,32,1],26],
+ subida:[[4,-40,3.4],[30,-52,10],68,[24,-52,8],34],
+ mercado:[[46.4,1.6,14.8],[52,-30,18.6],68,[48,-14,14],40],
+ 'mercado-sul':[[39,8.5,14.8],[56,40,19],68,[50,30,16],36],
+ rodaalta:[[44,38.6,14.9],[57,46.4,19.5],70,[54,44,16],26],
+ guilda:[[64,3,29.8],[82,-22,37.5],72,[78,-16,32],42],
+ igreja:[[65.4,5,29.8],[82,28,43],74,[80,24,36],48],
+ adro:[[79,9,29.9],[86,24,37],72,[84,20,33],30],
+ telhados:[[63.4,-3,30],[2,-10,5],66,[20,-8,10],64],
+ velha:[[73,-3.2,29.9],[98,-4,40.5],66,[94,-4,38],34],
+ estatua:[[85.5,3.2,33.2],[96,9.6,39.0],56,[95,8,38],20],
+ 'geral-noite':[[-104,-58,40],[46,-3,22],44,[34,0,14],112,1],
+ 'mercado-noite':[[46.4,1.6,14.8],[52,-30,18.6],68,[48,-14,14],40,1],
+ 'velha-noite':[[73,-3.2,29.9],[98,-4,40.5],66,[94,-4,38],34,1],
  noite:[[-15,8.6,2.1],[17,9.6,8.2],62,[12,8,5],40,1],
  'rua-noite':[[-3.4,4.6,1.95],[24,7.6,9.6],62,[14,8,5],34,1]};
 window.V=V;window.P=P;window.foto=async(n,v)=>{const r=P.vista(v||V[n]);await fetch('/t-'+n+'.jpg',{method:'POST',body:P.pega().ren.domElement.toDataURL('image/jpeg',.92)});return n+' '+JSON.stringify(r);};
-const t0=performance.now(),CEN=new URLSearchParams(location.search).get('cena')||'trecho',tri=await P.monta(CEN);window.__etapas=P.ETAPAS;P.vista(V[CEN==='trecho'?'conjunto':CEN]);window.__pecas=JSON.stringify(tri);window.__pronto=(performance.now()-t0)|0;
+const t0=performance.now(),CEN=new URLSearchParams(location.search).get('cena')||'trecho',tri=await P.monta(CEN);window.__etapas=P.ETAPAS;P.vista(V[CEN==='trecho'?'conjunto':CEN==='cidade'?'geral':CEN]);window.__pecas=JSON.stringify(tri);window.__pronto=(performance.now()-t0)|0;
 /* caminhar: WASD anda, setas ou arrastar olham, Shift corre, N noite, H altura de anão, V troca de vista. A cena só redesenha com a página em foco. */
-if(CEN==='trecho'&&!location.hash.includes('foto')){const{ren,cam}=P.pega(),K={},p={u:-15,v:8.6,y:0,g:0,i:.12,h:1.68};let noite=0,ant=0,vv=0;const nomes=Object.keys(V).filter(n=>!/portal|guarda|mina/.test(n));let solto=0;
+if((CEN==='trecho'||CEN==='cidade')&&!location.hash.includes('foto')){const{ren,cam}=P.pega(),K={},p={u:-15,v:8.6,y:0,g:0,i:.12,h:1.68};let noite=0,ant=0,vv=0;const nomes=Object.keys(V).filter(n=>!/portal|guarda|mina/.test(n));let solto=0;
  addEventListener('keydown',e=>{K[e.code]=1;if(e.code==='KeyN'){noite=1-noite;P.hora(noite);}if(e.code==='KeyH')p.h=p.h>1.5?1.33:1.68;if(e.code==='KeyV'){P.vista(V[nomes[vv++%nomes.length]]);solto=1;}if(/Key[WASD]|Arrow/.test(e.code)){if(solto){P.hora(noite);solto=0;}e.preventDefault();}});addEventListener('keyup',e=>K[e.code]=0);addEventListener('pointermove',e=>{if(e.buttons){p.g-=e.movementX*.004;p.i=Math.max(-1.2,Math.min(1.2,p.i-e.movementY*.004));}});
  const passo=dt=>{p.g+=((K.ArrowLeft?1:0)-(K.ArrowRight?1:0))*1.8*dt;p.i=Math.max(-1.2,Math.min(1.2,p.i+((K.ArrowUp?1:0)-(K.ArrowDown?1:0))*1.2*dt));const f=(K.KeyW?1:0)-(K.KeyS?1:0),l=(K.KeyD?1:0)-(K.KeyA?1:0),n=Math.hypot(f,l);if(n){const s=(K.ShiftLeft?6:3)*dt/n,du=(f*Math.cos(p.g)+l*Math.sin(p.g))*s,dv=(-f*Math.sin(p.g)+l*Math.cos(p.g))*s;for(const[a,b]of[[du,dv],[du,0],[0,dv]]){const y=P.livre(p.u+a,p.v+b,p.y);if(y!==null){p.u+=a;p.v+=b;p.y=y;break;}}}};
  window.anda={p,K,passo};const laco=t=>{requestAnimationFrame(laco);if(document.hidden)return;const dt=Math.min(.05,(t-ant)/1000);ant=t;passo(dt);P.tique(t/1000);if(!solto){const y=cam.position.y-p.h;cam.position.set(p.v,(Math.abs(y-p.y)<1?y+(p.y-y)*Math.min(1,dt*12):p.y)+p.h,-p.u);cam.rotation.set(p.i,p.g,0,'YXZ');cam.updateMatrixWorld();P.foca(p.v,p.y+3,-p.u,36);}P.quadro();};if(!location.hash.includes('teste'))requestAnimationFrame(laco);}
