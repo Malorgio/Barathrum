@@ -49,7 +49,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
     const f=edt(1),d=edt(0);SD=new Float32Array(n);for(let k=0;k<n;k++)SD[k]=(B[k]?.5-d[k]:f[k]-.5)*CL;};
   const sd=(x,z)=>{if(!SD)campo();const a=(x-X0)/CL,b=(z-Z0)/CL,i=a|0,j=b|0;if(a<1||b<1||i>=NX-2||j>=NZ-2)return 9;const u=a-i,v=b-j,k=j*NX+i;return(SD[k]*(1-u)+SD[k+1]*u)*(1-v)+(SD[k+NX]*(1-u)+SD[k+NX+1]*u)*v;};
   V8.ukhumarBate=(pos,r)=>{if(r2(pos.x,pos.z)>130*130)return;let[x,z]=local(pos.x,pos.z),m=0;const q=Math.min(r,.42);
-    for(let k=0;k<4;k++){const d=sd(x,z);if(d>=q)break;const e=.2,gx=sd(x+e,z)-sd(x-e,z),gz=sd(x,z+e)-sd(x,z-e),l=hyp(gx,gz);if(l<1e-4)break;x+=gx/l*(q-d);z+=gz/l*(q-d);m=1;}
+    for(let k=0;k<4;k++){const d=sd(x,z);if(d>=q)break;const e=.2;let gx=sd(x+e,z)-sd(x-e,z),gz=sd(x,z+e)-sd(x,z-e),l=hyp(gx,gz);if(l<.02){gx=0;gz=l=1;}/* bem no meio do canal ou de um muro: sai para um lado */x+=gx/l*(q-d);z+=gz/l*(q-d);m=1;}
     if(m){const w=mundo(x,z);pos.x=w[0];pos.z=w[1];}};
   /* ponto livre mais perto: ninguém nasce dentro de parede */
   const solta=(x,z,q=.6)=>{if(sd(x,z)>=q)return[x,z];for(let r=.25;r<9;r+=.25)for(let a=0;a<6.28;a+=.4){const p=x+Math.cos(a)*r,s=z+Math.sin(a)*r;if(chao(p,s)!==null&&sd(p,s)>=q)return[p,s];}return[x,z];};

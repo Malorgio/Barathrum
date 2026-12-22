@@ -156,3 +156,7 @@ Antes dos três níveis de detalhe por peça, a pior vista tinha 1,2 milhão. O 
 - Pessoas em pose fixa, só para escala. Sem som, noite nem rotina.
 - As lojas em arco sob os jardins têm fundo escuro, sem interior.
 - Em volta da cidade há só chão liso: falta encostar no terreno da ilha.
+
+# No jogo (22/12/2026)
+
+A praça foi portada para o terreno da ilha. Estado, medidas e pendências em `CONTINUAR.md`, item das cidades. Fotos em `previas/ukhumar-no-jogo/`.
