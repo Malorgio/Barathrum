@@ -52,7 +52,8 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
      - Criação e origem refeitas a pedido de Felipe (`89ma-criacao.js`): sem painel escuro, nome como título, uma linha por escolha, câmera que se aproxima do rosto, corpo saindo da névoa em contraluz e sem arma, atributos em uma frase. O corpo em si ainda é o antigo; troca na recriação.
      - Conferido em cópia isolada, em 1920×1080 e 2880×1800: título nas várias horas, configurações, criação por teclado, Esc, origem e entrada no afogamento, sem erro. O vídeo é solto quando o jogo começa.
      - Menu a 47 quadros por segundo durante o preparo, com o Mac ocupado por outras conversas: não é medida limpa. O menu apareceu em 25 a 38 s, contra 35 s da versão anterior na mesma hora; só com o Mac livre dá para dizer se abriu mais rápido.
-     - Falta: Continuar com save, controle, mouse, som do lago no título (o vídeo está mudo) e medir com o Mac livre.
+     - Continuar com save: conferido, volta ao mesmo lugar (`8-continuar.jpg`).
+     - Falta: controle, mouse, som do lago no título (o vídeo está mudo) e medir com o Mac livre.
    - **Atenção:** só as imagens são novas. Ao começar a jogar, o mundo 3D ainda é o antigo, até cada redesenho entrar no jogo.
    - **Onde está:** `src/telas/carga.html` (carregamento e foto de fundo), `src/v8/89k-titulo.js` (título, menus, passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
    - **Conferido em cópia isolada:** menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar, classe e entrada; passagem para Aurelia com a foto nova. Antes da troca das fotos: Continuar com save, passagem para Ferrugal e para dentro e fora da cabana.

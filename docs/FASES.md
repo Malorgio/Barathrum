@@ -42,7 +42,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
-| 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Pronta na branch `interface/abertura-lago` em 22/12, espera o sim de Felipe para a `main`; falta Continuar com save, controle e medida com o Mac livre |
+| 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Pronta na branch `interface/abertura-lago` em 22/12, espera o sim de Felipe para a `main`; falta controle, mouse e medida com o Mac livre |
 
 O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos do código: `#title` e `#loading` em `game-source.html`, `teleport()`, `82-tela.js` (ajustes, save), `89k-titulo.js`, `89ma-criacao.js`. O jogo é um bloco só de código que trava a página enquanto monta: para a fogueira acender aos poucos, o carregamento precisa ser dividido em pedaços.
 
