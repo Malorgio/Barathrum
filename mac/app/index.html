@@ -62665,7 +62665,7 @@ const RUINS=[
  {id:'circuloMenor',name:'o círculo de pedras menores',x:-39,z:-78,r:22,guard:['agarrador',-34,-73],
   lore:{t:'Pedras que ouvem',x:'Antes da capela havia o círculo. As pedras menores não marcam estação nenhuma — marcam nomes. Quem encosta a orelha ouve o próprio nome, dito com a voz de quem já foi devolvido.'},
   loot:'besta'},
- {id:'pontePartida',name:'a ponte partida',x:8,z:104,r:24,guard:['condenado',12,100],
+ {id:'pontePartida',name:'a ponte partida',x:-14,z:121,r:24,guard:['condenado',-10,110],
   lore:{t:'A ponte do Rei Afogado',x:'A ponte caiu no meio, e o rio ficou com a outra metade. Do lado de lá, dizem, ainda há estrada. Ninguém atravessou para confirmar — a água devolve quem tenta, como a névoa.'},
   loot:'espada'}];
 for(const ru of RUINS){
@@ -76168,31 +76168,46 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
     carvao(V3(x-1.1,g-.1,z),V3(x-1.1,g+2,z));carvao(V3(x+1.1,g-.1,z),V3(x+.9,g+1.2,z+.2));}
   }
 
-  /* ===== sul (8,104): a ponte partida =====
-     antes: quatro tábuas de pedra descendo e dois postes. Agora: a ponte de pedra que descia para a
-     várzea: o encontro sólido no alto, um arco inteiro, o tabuleiro que acaba no ar sobre o declive,
-     um pilar sozinho adiante com o arranque do arco seguinte, e o tabuleiro caído no chão. */
-  {for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x-8,p.z-104)>13)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
-     if(t==='BoxGeometry'&&((Math.abs(q.width-4.6)<.01&&Math.abs(q.height-.7)<.01)||(Math.abs(q.width-.5)<.01&&Math.abs(q.height-2.6)<.01)))scene.remove(o);}
-   limpa(8,108,11);
-   const X=8,Z0=98,Ln=20,DY=.75,Wd=3.5,G=s=>groundH(X,Z0+s),fim=s=>s<14.6?1:s<15.8?1-ss(14.6,15.8,s)*(.7+.3*ruido(s*3,2)):0;
-   for(const f of[-1,1]){const x=X+f*Wd/2;let b0=1e9;for(let s=0;s<=Ln;s+=.8)b0=Math.min(b0,groundH(x,Z0+s));b0-=.35;
-     muro(x,Z0,x,Z0+Ln,{esp:.75,topo:s=>{const t=(DY+.7-groundH(x,Z0+s))*fim(s);return t>0?Math.max(.25,t-(f>0&&s>12?.6*ruido(s,4):0)):(s>17.8&&s<19.6?Math.max(.3,2.4+.8*ruido(s,9)+(groundH(x,Z0+s)<-3?1:0)):.3);},
-       vaos:[[9.6,13.2,0,DY-.45-1.45-b0]],arco:true,sd:90+f});}
-   /* o miolo do encontro: cheio até o tabuleiro */
-   muro(X,Z0,X,Z0+9.4,{esp:Wd-.75,topo:s=>Math.max(.3,DY-G(s)),sd:93});
-   /* a abóbada do arco: aduelas de lado a lado entre os dois muros */
-   {const sm=11.4,r=1.8;let b0=1e9;for(let s=0;s<=Ln;s+=.8)b0=Math.min(b0,G(s));b0-=.35;const yc=DY-.45-1.45-.36+.18;
-    for(let k=0;k<=10;k++){const a=Math.PI*k/10,s=sm-Math.cos(a)*r,y=yc+Math.sin(a)*r;LP.push([V8.oficina.bloco[R()*5|0],M4(X,y,Z0+s,Math.PI/2-a,0,0,Wd-.7,.34,.5),r_(.95,1.08)]);}}
-   /* o tabuleiro: lajes de pedra entre os parapeitos, até onde a ponte vai */
-   for(let s=.3;s<15.2;s+=r_(.7,.95)){if(s>14.2&&R()<.5)continue;const z=Z0+s;pedra(LP,X+r_(-.1,.1),DY-.05,z,Wd-.8,.22,r_(.7,.95),.95,0);}
-   /* o pilar adiante, sozinho, com o arranque do arco que não chegou */
-   {const s=18.7,z=Z0+s,g=G(s),h=DY-.45-1.45-g;for(let j=0;j*.46<h;j++)pedra(LP,X,g-.2+j*.46+.23,z,Wd+.5,.46,1.5,1+.04*(j%2),0);
-    for(let k=0;k<3;k++){const a=Math.PI*k/10,r=1.8;LP.push([V8.oficina.bloco[R()*5|0],M4(X,g+h+.18+Math.sin(a)*r*.0+k*.38,z-.75-k*.32,Math.PI/2-a-.3*k,0,0,Wd+.3,.36,.55),1.02]);}obstacles.push({x:X,z,r:1.4});}
-   /* o que caiu: pedaços do tabuleiro tortos no declive, blocos e lajes */
-   for(const[dx,s,w,l,rx,ry]of[[-.6,16.3,3.2,2.1,.35,.2],[1.1,17.4,2.6,1.6,-.4,-.3],[-.3,20.6,3.4,2.4,.18,.5]]){const x=X+dx,z=Z0+s,g=groundH(x,z);LP.push([V8.oficina.bloco[R()*5|0],M4(x,g+.35,z,rx,ry,r_(-.2,.2),w,.55,l),.9]);obstacles.push({x,z,r:1.3});}
-   for(let q=0;q<40;q++){const x=X+r_(-3.5,3.5),z=Z0+r_(14.5,22);pedra(LE,x,groundH(x,z)+.12,z,r_(.4,1),r_(.3,.5),r_(.4,1),.85,R()*6);}
-  }
+  /* ===== as pontes do Rio Frio (z 122) =====
+     ponte(o): ponte de pedra ao longo de z, centrada em x=o.X, de o.Z0 a o.Z0+o.L. deck(s) é a altura do tabuleiro;
+     vaos são os arcos [s0,s1]; fica(s) diz onde a ponte ainda está de pé (1 inteira, 0 caída, entre os dois: roída). */
+  const ponte=o=>{const{X,Z0,L,W=3.8,deck,vaos=[],fica=()=>1,sd=0}=o,G=s=>groundH(X,Z0+s);
+    let b0=1e9;for(let s=0;s<=L;s+=.5)b0=Math.min(b0,G(s));b0-=.35;
+    const V=vaos.map(([a,b])=>{const m=(a+b)/2,hw=(b-a)/2;return[a,b,0,deck(m)-.62-.8*hw-b0];});
+    const n0=obstacles.length;
+    muro(X,Z0,X,Z0+L,{esp:W,hf:.44,sd,arco:true,vaos:V,topo:s=>{const f=fica(s);if(f<=0)return .25;const t=(deck(s)-.12-G(s));return Math.max(.3,f>=1?t:t*f-ruido(s*2,sd)*1.2);}});
+    /* o muro do meio não pode travar quem anda em cima nem quem passa embaixo dos arcos */
+    obstacles.splice(n0);
+    /* lajes do tabuleiro e parapeitos, onde a ponte está inteira */
+    for(let s=.2;s<L;s+=r_(.75,.9)){const f=fica(s);if(f<1)continue;const z=Z0+s,y=deck(s);pedra(LP,X,y-.1,z,W-.75,.22,r_(.75,.9),.95,0);
+      for(const sx of[-1,1]){pedra(LP,X+sx*(W/2-.2),y+.17,z,.42,.36,r_(.95,1.1),1.02,Math.PI/2+r_(-.03,.03));const s2=s+.42,f2=fica(s2);if(f2>=1&&s2<L)pedra(LP,X+sx*(W/2-.2),deck(s2)+.5,Z0+s2,.4,.32,r_(.9,1.05),1.06,Math.PI/2+r_(-.03,.03));}}
+    for(const sx of[-1,1])for(let s=.4;s<L;s+=.9)if(fica(s)>=1&&G(s)<deck(s)-.4)obstacles.push({x:X+sx*(W/2-.1),z:Z0+s,r:.32});
+    return{b0,G};};
+
+  /* a ponte do vale (x 10): inteira, o caminho de verdade. Antes eram treze lajes rentes à água e o
+     jogador passava pelo fundo do rio. Agora sobe em lombo por três arcos e o tabuleiro segura o passo. */
+  {const X=10,Z0=108.5,L=26.5;
+   for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x-X,p.z-122)>10)continue;const q=o.geometry.parameters||{};
+     if(o.geometry.type==='BoxGeometry'&&((Math.abs(q.width-4.2)<.01&&Math.abs(q.depth-1.3)<.01)||(Math.abs(q.width-.5)<.01&&Math.abs(q.depth-16)<.01)))scene.remove(o);}
+   limpa(X,122,5);
+   const yA=groundH(X,Z0)+.05,yB=groundH(X,Z0+L)+.05,deck=s=>mix(yA,yB,s/L)+2.1*Math.sin(Math.PI*Math.min(1,Math.max(0,s/L)));
+   ponte({X,Z0,L,deck,vaos:[[3.2,6.8],[8.2,13.6],[15,20.4],[21.8,24.4]],sd:191});
+   V8.ponteVale={X,Z0,L,deck};
+   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(Math.abs(x-X)>1.65||z<Z0||z>Z0+L)return h;return Math.max(h,deck(z-Z0)+.02);};
+   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&Math.abs(x-X)<1.7&&z>Z0&&z<Z0+L)return{name:'ponte de pedra',speed:1,stam:1,noise:1.35};return _ta(zn,x,z);};}
+
+  /* a ponte partida (x -14): a do Rei Afogado. Caiu no meio; o rio ficou com a outra metade.
+     Das duas margens sai um pedaço com um arco inteiro e meio arco no ar; no meio da água sobra o pilar. */
+  {const X=-14,Z0=104.5,L=35;
+   for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(hyp(p.x-X,p.z-121)>14)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
+     if(t==='BoxGeometry'&&((Math.abs(q.width-4.6)<.01&&Math.abs(q.depth-3.4)<.01)||(Math.abs(q.width-4.6)<.01&&Math.abs(q.depth-4)<.01)||(Math.abs(q.width-.5)<.01&&Math.abs(q.depth-.5)<.01)))scene.remove(o);}
+   limpa(X,121,15);
+   const deck=s=>.2+1.1*Math.sin(Math.PI*Math.min(1,Math.max(0,s/L)));
+   const fica=s=>s<13.2?1:s<14.6?1-ss(13.2,14.6,s):s>21.8?1:s>20.4?ss(20.4,21.8,s):(s>16.9&&s<18.5?.42:0);
+   ponte({X,Z0,L,deck,fica,vaos:[[4.6,10],[11.6,17],[18.4,23.8],[25.4,30.8]],sd:197});
+   /* o que o rio levou: blocos e lajes no leito e nas margens */
+   for(let q=0;q<46;q++){const x=X+r_(-4,4),z=Z0+r_(13,22.5);pedra(LE,x,groundH(x,z)+.15,z,r_(.5,1.2),r_(.35,.55),r_(.5,1.2),.8,R()*6);}
+   for(const[dx,s,w,l,rx,ry]of[[-1.2,15.6,3.2,2,.45,.3],[1.4,19.6,2.8,1.7,-.5,-.2]]){const x=X+dx,z=Z0+s;LP.push([V8.oficina.bloco[R()*5|0],M4(x,groundH(x,z)+.4,z,rx,ry,r_(-.2,.2),w,.6,l),.85]);}}
 
   /* ===== leste (62,-8): o mirante do Vigia =====
      antes: um cilindro liso com tampa, degraus de caixa e uma cruz de varetas. Agora: um baluarte
@@ -76262,7 +76277,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
    V8.junta(LW,V8.oficina.madF,'ruinas');}
 
   /* as estradas espalham penedos depois do carregamento: quando terminam, os que caíram dentro das ruínas saem */
-  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[8,108,17],[62,-8,10],[-56,30,12]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
+  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[-14,121,16],[10,121,8],[62,-8,10],[-56,30,12]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
    const M=new T3.Matrix4(),p=new T3.Vector3(),Z=new T3.Matrix4().makeScale(0,0,0),visto=new WeakMap();
    const varre=()=>scene.traverse(m=>{if(!m.isInstancedMesh||m.userData.tag!=='rocha'||visto.get(m)===m.count)return;visto.set(m,m.count);let mud=false;
      for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);p.setFromMatrixPosition(M).applyMatrix4(m.matrixWorld);if(SIT.some(([x,z,r])=>hyp(p.x-x,p.z-z)<r+1.5)){m.setMatrixAt(i,Z);mud=true;for(let k=obstacles.length-1;k>=0;k--){const o=obstacles[k];if(!o.casa&&hyp(o.x-p.x,o.z-p.z)<.4)obstacles.splice(k,1);}}}
