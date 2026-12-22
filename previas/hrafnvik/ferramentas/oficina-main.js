@@ -1,0 +1,10 @@
+/* oficina isolada: abre uma página local, roda um roteiro e grava as imagens que a página devolve */
+const{app,BrowserWindow}=require('electron'),fs=require('fs'),path=require('path'),http=require('http');
+const Q=JSON.parse(fs.readFileSync(process.env.HV_Q,'utf8'));app.setPath('userData',Q.perfil);app.commandLine.appendSwitch('disable-backgrounding-occluded-windows');app.commandLine.appendSwitch('disable-renderer-backgrounding');app.dock&&app.dock.hide();
+const T={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript','.json':'application/json','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
+const srv=http.createServer((q,r)=>{const u=decodeURIComponent(q.url.split('?')[0]);if(q.method==='POST'){const L=[];q.on('data',d=>L.push(d));q.on('end',()=>{const n=path.basename(new URL(q.url,'http://x').searchParams.get('n'));fs.writeFileSync(path.join(Q.saida,n),Buffer.concat(L));r.end('ok');});return;}
+ let f=null;for(const[a,b]of Object.entries(Q.raizes))if(u.startsWith(a)){f=path.join(b,path.normalize(u.slice(a.length)));break;}
+ if(!f||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.statusCode=404;return r.end();}r.setHeader('content-type',T[path.extname(f)]||'application/octet-stream');fs.createReadStream(f).pipe(r);});
+app.whenReady().then(()=>srv.listen(0,'127.0.0.1',async()=>{const w=new BrowserWindow({width:Q.w||1600,height:Q.h||900,show:false,webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,backgroundThrottling:false}});
+ w.webContents.on('console-message',(e,l,m)=>console.log('['+l+']',m));w.webContents.on('render-process-gone',(e,d)=>{console.log('CAIU',JSON.stringify(d));app.exit(3);});setTimeout(()=>{console.log('TEMPO ESGOTADO');app.exit(4);},(Q.limite||110)*1000);
+ try{await w.loadURL('http://127.0.0.1:'+srv.address().port+Q.url);if(Q.js){const v=await w.webContents.executeJavaScript(Q.js);console.log('R',JSON.stringify(v));}if(Q.foto){await new Promise(z=>setTimeout(z,Q.espera||600));fs.writeFileSync(Q.foto,(await w.webContents.capturePage()).toPNG());}}catch(e){console.log('ERRO',e&&e.message||e);app.exit(2);}app.exit(0);}));

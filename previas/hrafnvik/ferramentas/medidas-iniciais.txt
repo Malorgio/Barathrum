@@ -1,0 +1,13 @@
+corte m3 18431187 area 245168 min -224 aterro m3 5263151 area 85472 max 221
+estrada zigue-zague m 576 rampa máx 0.241
+X -420 largura (corte em Z) 202 fundo -38 parede oposta até 140 m 102 parede da cidade até 140 m 0
+X -365 largura (corte em Z) 104 fundo -38 parede oposta até 140 m 110 parede da cidade até 140 m 3
+X -325 largura (corte em Z) 75 fundo -38 parede oposta até 140 m 92 parede da cidade até 140 m 23
+X -270 largura (corte em Z) 83 fundo -38 parede oposta até 140 m 76 parede da cidade até 140 m 43
+X -205 largura (corte em Z) 94 fundo -38 parede oposta até 140 m 74 parede da cidade até 140 m 44
+X -130 largura (corte em Z) 102 fundo -39 parede oposta até 140 m 81 parede da cidade até 140 m 157
+X -40 largura (corte em Z) 113 fundo -38 parede oposta até 140 m 84 parede da cidade até 140 m 170
+X 60 largura (corte em Z) 115 fundo -39 parede oposta até 140 m 131 parede da cidade até 140 m 136
+X 140 largura (corte em Z) 104 fundo -38 parede oposta até 140 m 175 parede da cidade até 140 m 178
+X 205 largura (corte em Z) 82 fundo -38 parede oposta até 140 m 198 parede da cidade até 140 m 247
+X 250 largura (corte em Z) 53 fundo -38 parede oposta até 140 m 219 parede da cidade até 140 m 166
