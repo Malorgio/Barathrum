@@ -1,4 +1,4 @@
-# Mapa colossal: auditoria, mapa-mestre e cinco cidades
+# Mapa colossal: auditoria, mapa-mestre e as cidades da província
 
 Desenho em `previas/10-mapa-mestre.jpg`; com os cinco biomas, em `previas/19-mapa-cinco-biomas.jpg`. No jogo existem a estrada de Salmoura e a própria cidade, ainda sem interiores. Contém revelações da história.
 
@@ -15,7 +15,7 @@ Desenho em `previas/10-mapa-mestre.jpg`; com os cinco biomas, em `previas/19-map
 | Covil do dragão | 163 m |
 | Floresta densa | 133 m |
 | Vale do rio | 129 m |
-| Stonerange | 97 m |
+| Círculo Ancestral | 97 m |
 | Lago | 52 m |
 | Catedral | 52 m |
 | Chão | uma peça só, 430 × 430 m |
@@ -45,7 +45,7 @@ O anel de sinos da vila é um acordo entre seis. Cada cidade fez o seu.
 |---|---|---|---|
 | Vila a Salmoura, sul | 2,6 km | 10 min | 20 h |
 | Vila a Ferrugal, noroeste | 2,6 km | 10 min | 20 h |
-| Vila a Sete Selos, leste | 3,3 km | 13 min | 1 dia e 2 h |
+| Vila a Aurelia, leste | 3,3 km | 13 min | 1 dia e 2 h |
 | Vila a Derradeira, oeste | 4,0 km | 16 min | 1 dia e 7 h |
 | Vila a Ukhumar, sudeste | 4,2 km | 16 min | 1 dia e 8 h |
 
@@ -61,9 +61,9 @@ Com noite, fome, peso e abrigo, ida e volta custa de dois a quatro dias do jogo.
 | Mata do Meio | dourado sujo | ladrões cobram passagem; pagar é opção |
 | Terra das Pedras em Pé | sombra longa, sem vento | a bússola não serve; as pedras apontam |
 
-## 4. As cinco cidades
+## 4. As cidades da província
 
-### Sete Selos, a do comércio
+### Aurelia, a Imperial
 - **Fundação:** sete credores compraram o sino maior e o próprio contrato com a névoa.
 - **De longe:** duas torres de ardósia. **De perto:** arcadas, canaleta seca, guarda de capa igual.
 - **Som:** sino de hora certa e moeda. **Fé:** a palavra assinada. **Governo:** sete selos, um sempre vago.
@@ -71,7 +71,7 @@ Com noite, fome, peso e abrigo, ida e volta custa de dois a quatro dias do jogo.
 - **Preço do acordo:** quem não paga a dívida é posto do lado de fora à noite.
 - **Vê a vila como** fornecedor barato e parente pobre.
 
-### Ukhumar, a dos rostos
+### Ukhumar, a do Zigurate
 - **Fundação:** povo que chegou antes da névoa, seguindo as pedras.
 - **De longe:** quatro cabeças de pedra vermelha maiores que torres. **De perto:** cada casa é um rosto, e cada rosto é de alguém que foi.
 - **Som:** vento em boca de pedra; nenhum sino. **Fé:** a névoa esquece quem tem retrato. **Governo:** quem esculpe os mortos.
@@ -79,21 +79,21 @@ Com noite, fome, peso e abrigo, ida e volta custa de dois a quatro dias do jogo.
 - **Preço do acordo:** um rosto por estação, talhado em vida. O retratado não pode mais se olhar na água.
 - **Comércio:** gesto, presente, depois preço. Paga alto por fragmento antigo.
 
-### Ferrugal, a da forja
+### Ferrugal, a da Forja
 - **Fundação:** mineiros que bateram na pedra e ouviram baterem de volta, como na mina da vila. Aqui responderam.
 - **De longe:** fumaça e brasa na encosta. **De perto:** escada, trilho, elevador de carga, muro de contenção.
 - **Som:** martelo em turno. **Fé:** a batida. **Governo:** o turno, com anões e viúvas de desabamento.
 - **Sobra:** aço, carvão, conserto. **Falta:** comida, madeira, remédio.
 - **Preço do acordo:** a forja não apaga; o turno que a deixou morrer não subiu.
 
-### Salmoura, a do lago
+### Salmoura, a do Sal
 - **Fundação:** barqueiros que não voltaram para casa quando a estrada sumiu.
 - **De longe:** farol amarelo na névoa. **De perto:** palafita, rede, casco, fumaça de peixe.
 - **Som:** água sob tábua. **Fé:** capela dos afogados, com nomes riscados. **Governo:** quem tem mais barcos, e a credora dele.
 - **Sobra:** peixe, sal, óleo, transporte. **Falta:** madeira, ferro, grão.
 - **Preço do acordo:** uma pessoa por ano. Todos dizem que foi acidente.
 
-### Derradeira, a da fronteira
+### Derradeira, a da Fronteira
 - **Fundação:** a última parada dos que tentaram sair juntos.
 - **De longe:** igreja maior que a cidade. **De perto:** casa de madeira dentro de casa de pedra sem teto.
 - **Som:** sino rachado. **Fé:** receber. **Governo:** quem está de pé na missa.
@@ -103,8 +103,8 @@ Com noite, fome, peso e abrigo, ida e volta custa de dois a quatro dias do jogo.
 ## 5. Economia entre praças
 
 - O preço nasce de sobra, falta, estação, clima, estoque e reputação de cada praça, sobre o mercado que já existe na vila.
-- Plano que precisa dar certo: peixe defumado de Salmoura para Ferrugal, aço de Ferrugal para Sete Selos. O peso, a validade e a estrada são o custo.
-- Cobre vale em todo lugar. Alma vale mais em Derradeira. Crédito só em Sete Selos. Ukhumar aceita presente antes de moeda.
+- Plano que precisa dar certo: peixe defumado de Salmoura para Ferrugal, aço de Ferrugal para Aurelia. O peso, a validade e a estrada são o custo.
+- Cobre vale em todo lugar. Alma vale mais em Derradeira. Crédito só em Aurelia. Ukhumar aceita presente antes de moeda.
 - Caravana e barco têm horário, frete, atraso e assalto. São a única viagem rápida, e o tempo passa.
 - O diário guarda o preço visto com a data, e ele envelhece.
 
@@ -114,7 +114,7 @@ Com noite, fome, peso e abrigo, ida e volta custa de dois a quatro dias do jogo.
 |---|---|---|
 | Ferrugal | galeria que respondeu | o Turno Perdido |
 | Salmoura | capela submersa | a mulher que todos chamam de acidente |
-| Sete Selos | porão dos contratos | o Sétimo Selo |
+| Aurelia | porão dos contratos | o Sétimo Selo |
 | Ukhumar | cabeça inacabada | o rosto sem dono |
 | Derradeira | cemitério maior que a praça | o sineiro que voltou duas vezes |
 
@@ -140,7 +140,7 @@ São metas, ainda não medições.
 2. Terreno em células e a estrada de Salmoura, medida de ponta a ponta.
 3. Salmoura completa: a mais próxima e a que prova água, barco e comércio.
 4. Ferrugal, e com ela o comércio entre três praças.
-5. Sete Selos, Derradeira e Ukhumar, uma por vez.
+5. Aurelia, Derradeira e Ukhumar, uma por vez.
 6. Crises, caravanas, boatos e conteúdo entre cidades.
 7. Travessia das cinco estradas com sobrevivência ligada.
 
@@ -172,7 +172,7 @@ Robô correndo cada estrada da vila até a cidade, com a sobrevivência ligada (
 |---|---|---|---|---|---|
 | Salmoura (sul) | 2,6 km | 10 min 31 s | sim | 0 | 0 |
 | Ferrugal (noroeste) | 2,9 km | 11 min 45 s | sim | 0 | 0 |
-| Sete Selos (nordeste) | 3,0 km | 12 min 18 s | sim | 1, na entrada da cidade | 0 |
+| Aurelia (nordeste) | 3,0 km | 12 min 18 s | sim | 1, na entrada da cidade | 0 |
 | Derradeira (oeste) | 3,3 km | 13 min 5 s | sim | 0 | 0 |
 | Ukhumar (sudeste) | 3,2 km | 13 min 17 s até 98%; o trecho final, de 85% ao fim, em 2 min 1 s | sim | 0 | 0 |
 
@@ -182,3 +182,37 @@ Robô correndo cada estrada da vila até a cidade, com a sobrevivência ligada (
 - **Hora da travessia:** a corrida começou às 9h no papel, mas o save de teste estava preso na fase "estrada" da abertura, que segura a hora no fim da madrugada. As cinco estradas foram percorridas no escuro.
 - **Salvar e voltar (21/12/2026):** testado no meio das cinco estradas e dentro das casas de Ukhumar e Derradeira, salvando, reabrindo o app e usando "Continuar". Achou um defeito: o save limitava a posição ao mapa antigo (x ±1600, z −600 a 2700), e quem salvava no meio das estradas de Ferrugal, Sete Selos e Derradeira, ou dentro de Ferrugal, Sete Selos, Derradeira e Ukhumar, voltava em outro lugar. O limite agora cobre o mapa inteiro (x ±3800, z −2200 a 3300), também para o ponto de renascer. Depois da correção, todos voltam no ponto salvo, no piso, com a tela aberta e o console sem erros.
 
+
+## 11. A ilha (22/12/2026)
+
+Barathrum virou uma ilha de uns 15 por 14 km. O contorno é uma lista de pontos em `16j-ilha.js` (`CTL`), no sentido do relógio: para mudar a forma, muda-se a lista.
+
+| Medida | Valor |
+|---|---|
+| Terra | 122 km² |
+| Orla andada de ponta a ponta (terra grande) | 80 km, sem trecho íngreme |
+| Terras novas em que se anda (inclinação menor que 0,6) | 98% |
+| Mar além da costa | até 1 km |
+
+- **Norte:** um braço de montanha sobe pelo oeste e dobra para o nascente, fechando um mar de dentro. A cordilheira segue nele e reaparece atrás de Aurelia.
+- **Sul:** baía de seixo em meia-lua, entre a perna do sudoeste e a cauda.
+- **Sudeste:** cauda comprida, com uma ilha na ponta. **Leste:** a costa recua, com outra ilha em frente. **Sudoeste:** uma ria e a terceira ilha.
+- **Cidades e estradas** ficaram onde estavam. O chão novo entra entre 430 e 1.100 m de cada cidade (`tn`).
+- **Mudou perto de cidade:** em Derradeira, atrás do cemitério (z > 150), havia um degrau de 55 m; agora a mesa continua.
+- **Cinco trilhas** novas saem das estradas, antes de cada cidade, e chegam à orla.
+- O terreno de longe é feito em quadros de 448 m, conforme se chega.
+
+**FPS (22/12, MacBook Air M1, na bateria, 1440 × 765, resolução automática entre 0,67 e 1,1, com outras sessões rodando no Mac).** Média de 5 s olhando em volta, em várias rodadas:
+
+| Lugar | Antes da ilha | Com a ilha |
+|---|---|---|
+| Vila | 27 a 28 | 24 a 28 |
+| Ukhumar | 39 a 55 | 25 a 49 |
+| Salmoura | 33 a 36 | 32 a 37 |
+| Praia do sul | não existia | 31 a 46 |
+| Bosque do oeste | não existia | 44 a 45 |
+| Mar de dentro | não existia | 36 a 40 |
+
+Ficaram fora três rodadas com o Mac sobrecarregado ou a janela coberta (8 a 21 FPS, nas duas versões). A faixa larga é do Mac ocupado; vale repetir com ele livre e na tomada. A vila já não chegava a 30 antes da ilha.
+
+**Save:** a posição era cortada em x ±1.600 e z −600 a 2.700, então salvar nas cidades distantes devolvia o jogador em outro lugar. Corrigido e testado no mar, em Derradeira e na cordilheira.

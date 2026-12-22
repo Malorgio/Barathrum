@@ -55,7 +55,7 @@ completa está em `barathrum-historia.md` (documento do projeto).
   o Guardião da Cripta e a chave do sacristão. Atalho de volta à capela.
 - **Mina Abandonada** — boca da mina a oeste. Fosso, sino-armadilha, o Capataz
   Cego. Atalho pelo poço de ventilação.
-- **Catedral Sitiada** — ao norte, barricada e cercada pelas entidades.
+- **Igreja de St. Cuthbert** — ao norte, barricada e cercada pelas entidades.
   Porta principal (chave) ou brecha no vitral. Bancos virados, vitrais
   quebrados, ondas do cerco, torre do sino, ligação com a cripta e o
   **Bispo Oco** no altar.
@@ -92,7 +92,7 @@ Protótipo indie com geometria procedural — atmosfera acima de modelo.
 
 Além da vila segura: **castelo em ruínas** explorável com masmorra de celas e o
 Carcereiro-Mor, **vale com rio e ponte**, **floresta densa** onde a luz importa,
-**montanhas nevadas** de frio extremo, **Stonerange** (círculo druídico: oferenda
+**montanhas nevadas** de frio extremo, **Círculo Ancestral** (círculo druídico: oferenda
 por cura/bênção; de noite, zona hostil) e o covil de **Orbelkampaxis, o
 Avarento** — dragão lendário sobre o tesouro roubado, que aceita tributo uma
 vez e fica furioso se pegarem do monte. Fogueiras secundárias viram ponto de
@@ -164,7 +164,7 @@ escolhas com benzedeira, sineiro, velho do poço, Borin e a druida.
   tempestade; velas fortes à noite e fracas de dia; crianças recolhem,
   galinhas dormem, corvos só de dia.
 - **Perigo maior à noite**: entidades avançam, inimigos detectam e atacam
-  melhor, tentaculares ganham bônus, Stonerange só é hostil à noite; de dia
+  melhor, tentaculares ganham bônus, o Círculo Ancestral só é hostil à noite; de dia
   a luz ajuda o seu acerto e o frio alivia ao meio-dia. O clima conversa com
   a hora (névoa no amanhecer/entardecer, "noite fechada" vira calmaria às 7h).
 - **Indoors sem vazamento**: casas, cripta, mina, catedral, masmorra e covil
@@ -257,7 +257,7 @@ marcação NoAI; o espírito foi recriado com geometria própria e texturas CC0.
 
 - **Missões encadeadas por NPC** (2 etapas cada, com escolha de recompensa:
   cobrar em cobres ou ajudar e ganhar carma): taverneiro, Padre Anselmo,
-  coveiro, pescador, benzedeira, druida de Stonerange e Borin. Interaja em
+  coveiro, pescador, benzedeira, druida do Círculo Ancestral e Borin. Interaja em
   "Trabalho — [nome]"; o objetivo aparece no HUD ("o que pesa").
 - **Eventos do mundo**: sino que toca sozinho, neblina espessa, caravana
   (estoque cheio e preço caindo por um dia), funeral no cemitério (participar
@@ -327,7 +327,7 @@ som real, escala, luz, NPC vivo, clima e hora — nada que quebre a imersão.
   projétil, recuperação de flechas/virotes, som real de corda e impacto.
   Mangual, alabarda e facão do caçador com modelo e loot nas ruínas.
 - **Áreas estilo Neverwinter Nights 1**: vila/praça, bosque/cemitério,
-  lago, campos, montanha, ruínas, castelo, vale, Stonerange, floresta e
+  lago, campos, montanha, ruínas, castelo, vale, Círculo Ancestral, floresta e
   interiores; postes com sino marcam acessos, transição mostra o nome do
   lugar, save guarda área e posição.
 - **Mapas desenhados**: **M** alterna regional (área atual detalhada, ruas
@@ -392,7 +392,7 @@ e performance Apple M1), adaptada com honestidade ao Three.js/web.
   Portal do Sul. Fascínio pelo inalcançável, escala que humilha.
 - Identidade por território: planície de cinza com capim seco
   instanciado, bosque verde-negro, lago frio, encosta da montanha,
-  Stonerange, pátio da catedral. Árvores de cinza, agulhas de pedra,
+  Círculo Ancestral, pátio da catedral. Árvores de cinza, agulhas de pedra,
   afloramentos — silêncio, vazio e distância como composição.
 - Vistas compostas: arcos de saída emolduram catedral/vale/planície/
   bosque; Claustro arruinado e Mirante do Vigia com lore; gargantas

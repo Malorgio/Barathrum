@@ -8,7 +8,7 @@
   const mata=(x,z,s)=>ss(330,640,s)*ss(1330,1120,s)*ss(.36,.60,fbm(x*.013+3,z*.013+5,3)+.12);
   const R_={t:0,c:0,g:0};
   function pele(x,z){const o=em(x,z),d=o[0],s=o[1]*2,le=S.lago(x,z),mt=mata(x,z,s);
-    R_.t=ss(3.6,1.9,d)*.95;R_.c=0;R_.g=clamp((.22+.78*ss(.28,.56,V8.noise(x*.055+9,z*.055)*.62+V8.noise(x*.19,z*.19+4)*.38))*(1-mt*.5),0,1)*ss(2.5,4.8,d)*ss(1.02,1.10,le);return R_;}
+    R_.t=ss(3.6,1.9,d)*.95;R_.c=0;R_.g=clamp((.22+.78*ss(.28,.56,V8.noise(x*.055+9,z*.055)*.62+V8.noise(x*.19,z*.19+4)*.38))*(1-mt*.5),0,1)*ss(2.5,4.8,d)*ss(1.02,1.10,le);return V8.ilha.pele(R_,x,z);}
   const pedraK=(sl,h)=>clamp(sl*3.4-.12,0,1);
   /* ---- uma célula de chão ---- */
   function* chao(ix,iz,n){const st=CL/n,x0=X0+ix*CL,z0=Z0+iz*CL,H=new Float32Array((n+3)*(n+3)),W=n+3;
@@ -16,7 +16,7 @@
     const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};
     for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const k=(j+1)*W+i+1,x=x0+i*st,z=z0+j*st,nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),h=H[k],p=pele(x,z),sl=1-1/l;
         g.v(x,h,z,nx/l,1/l,nz/l);const o=em(x,z),s=o[1]*2;
-        g.x.aMix.a.push(pedraK(sl,h),clamp(ss(95,150,h),0,1),Math.max(ss(1.24,1.0,S.lago(x,z))*.9,ss(1380,1650,s)*.45));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
+        g.x.aMix.a.push(pedraK(sl,h),clamp(ss(95,150,h),0,1),Math.max(ss(1.24,1.0,S.lago(x,z))*.9,ss(1380,1650,s)*.45,V8.ilha.cinza(x,z)));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;g.q(a,a+n+1,a+n+2,a+1);}
     /* saia: fecha a fresta entre células de resolução diferente */
     const bor=(f,vira)=>{let pv=-1;for(let i=0;i<=n;i++){const a=f(i),b=g.v(g.p[a*3],g.p[a*3+1]-7,g.p[a*3+2],g.n[a*3],g.n[a*3+1],g.n[a*3+2]);for(const q of[g.x.aMix.a,g.x.aSp.a])q.push(q[a*3],q[a*3+1],q[a*3+2]);if(i){const c=f(i-1);vira?g.q(c,a,b,pv):g.q(c,pv,b,a);}pv=b;}};
@@ -27,11 +27,11 @@
   const Q=new THREE.Quaternion(),E_=new THREE.Euler();
   const mtx=(x,z,s,ry,sy=1,dy=0,rx=0)=>new THREE.Matrix4().compose(V(x,groundH(x,z)+dy,z),Q.setFromEuler(E_.set(rx,ry,0)).clone(),V(s,s*sy,s));
   const inst=(geo,mat,ms,tag,sombra)=>{const m=new THREE.InstancedMesh(geo,mat,ms.length);ms.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;m.userData.tag=tag;m.computeBoundingSphere();return m;};
-  const livreP=(x,z)=>{for(const a of V8.abrigos)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosSul)if(hyp(a.x-x,a.z-z)<4)return false;return true;};
+  const livreP=(x,z)=>{if(!V8.ilha.livre(x,z))return false;for(const a of V8.abrigos)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosSul)if(hyp(a.x-x,a.z-z)<4)return false;return true;};
   function* verde(ix,iz){const x0=X0+ix*CL,z0=Z0+iz*CL,r=rnd((ix+40)*811+iz*97+3),pin=[[],[]],mor=[[],[]],ped=[],mio=[],obs=[],st=7.2,n=Math.floor(CL/st);
-    for(let j=0;j<n;j++){for(let i=0;i<n;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,a=r(),b=r(),c=r(),o=em(x,z),d=o[0],s=o[1]*2;if(d<5.4||d>S.larg(s)+150||S.lago(x,z)<1.09||!livreP(x,z))continue;
+    for(let j=0;j<n;j++){for(let i=0;i<n;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,a=r(),b=r(),c=r(),o=em(x,z),d=o[0],s=o[1]*2;if(d<5.4||d>S.larg(s)+150&&V8.ilha.costa(x,z)>420&&V8.ilha.tn(x,z)<.3||S.lago(x,z)<1.09||!livreP(x,z))continue;
         const gx=groundH(x+1.5,z)-groundH(x-1.5,z),gz=groundH(x,z+1.5)-groundH(x,z-1.5),sl=hyp(gx,gz)/3;
-        const m=mata(x,z,s),pp=(m*.52+ss(60,400,s)*ss(520,380,s)*.16)*ss(6,13,d),pm=.035+ss(1250,1500,s)*ss(2150,1800,s)*.07;
+        const m=mata(x,z,s),pp=(m*.52+ss(60,400,s)*ss(520,380,s)*.16)*ss(6,13,d)+V8.ilha.bosque(x,z)*.42,pm=.035+ss(1250,1500,s)*ss(2150,1800,s)*.07;
         if(sl<.85&&a<pp){const k=.72+b*.62;pin[c<.5?0:1].push(mtx(x,z,k,b*40,.9+c*.3));obs.push({x,z,r:.42*k});}
         else if(sl<.7&&a<pp+pm){const k=.7+b*.5;mor[c<.5?0:1].push(mtx(x,z,k,b*40));obs.push({x,z,r:.4*k});}
         else if(a>.965-sl*.05){const k=.5+b*b*2.3;ped.push(mtx(x,z,k,b*40,.7+c*.4,-.12*k,c));if(k>.7)obs.push({x,z,r:k*.86});}
@@ -48,7 +48,7 @@
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
     if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
       V8.solidosLonge.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
-  const LX0=-12,LX1=11,LZ1=26;
+  const LX0=-78,LX1=80,LZ1=78;/* a ilha inteira ao sul de z 215 (16j) */
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;if(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL))continue;/* esta é da estrada de Ukhumar (84e) */const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
@@ -75,7 +75,7 @@
   /* ---- de longe: uma malha só, até as serras do outro lado do lago ---- */
   {const g=new V8Geo(),NX=108,NZ=120,st=24;for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=-1505+i*st,z=215+j*st,h=groundH(x,z),o=em(x,z),m=o[0]<S.larg(o[1]*2)+150?mata(x,z,o[1]*2):0,w=clamp(ss(1.25,1.0,S.lago(x,z)),0,1),sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80),r=.72+fbm(x*.02,z*.02,3)*.5;
       const sl=ss(18,60,h),c=[mix(mix(.092,.040,m),.108,sl)*r,mix(mix(.086,.050,m),.110,sl)*r,mix(mix(.052,.034,m),.114,sl)*r].map((v,k)=>mix(v,[.62,.66,.72][k],sn)*(1-w*.45));g.v(x,h-1.2,z,0,1,0,0,0,c);}
-   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;g.q(a,a+NX+1,a+NX+2,a+1);}
+   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i;if([a,a+1,a+NX+1,a+NX+2].every(k=>V8.ilha.longeMeu(-1505+(k%(NX+1))*st,215+(k/(NX+1)|0)*st)))continue;/* o litoral é de 84f */g.q(a,a+NX+1,a+NX+2,a+1);}
    const m=V8.longeM=new THREE.Mesh(g.build(true),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='serra';raiz.add(m);}
   /* ---- a água do lago ---- */
   {const c=document.createElement('canvas');c.width=c.height=8;const g=new THREE.CircleGeometry(1,72);g.rotateX(-Math.PI/2);const n=V8.waterN.clone();n.repeat.set(230,90);n.needsUpdate=true;
@@ -140,7 +140,7 @@
   V8.tirados=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(o.z>138&&o.z<230&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tirados++;}}
   const av={};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
-    const perto=p.z>20&&p.z<3100;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
+    const perto=p.z>20&&p.z<8500;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
     if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
     /* quem chega de repente (save, descanso) espera o chão existir */
     /* só espera pela célula que esta estrada constrói: as de Ukhumar (84e) e as de fora da faixa nunca chegam, e a cortina ficava fechada para sempre */const minha=b>=0&&b<=LZ1&&a>=LX0&&a<=LX1&&!(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL));const c=p.z>Z0-4&&minha?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:p.z>Z0-120?3:1.6);tCapim();

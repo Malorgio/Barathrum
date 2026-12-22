@@ -55,10 +55,10 @@ Lugar de cada um em `previas/19-mapa-cinco-biomas.jpg`.
 | Bioma | Onde e por quê | Cobra | Dá | Quem compra |
 |---|---|---|---|---|
 | Pântano | no Brejo dos Devolvidos, onde o rio do oeste perde força | febre e direção | erva, veneno, turfa | benzedeira, Salmoura |
-| Pradarias | ao sul de Sete Selos, entre o rio e a serra | distância e exposição | grão, gado, cavalo | Sete Selos, vila, Derradeira |
+| Pradarias | ao sul de Aurelia, entre o rio e a serra | distância e exposição | grão, gado, cavalo | Aurelia, vila, Derradeira |
 | Deserto rochoso | na Terra das Pedras em Pé; a serra do leste segura a chuva | água e sombra | pedra, pigmento, metal | Ukhumar, Ferrugal |
-| Deserto de sal | braço seco do lago, entre Salmoura e Ukhumar | sede e olhos | sal, salitre, relíquia | Salmoura, Sete Selos |
-| Montanha vulcânica | a leste de Ferrugal; explica a forja que não apaga e a Planície da Cinza | calor e ar | enxofre, obsidiana | Ferrugal, Sete Selos |
+| Deserto de sal | braço seco do lago, entre Salmoura e Ukhumar | sede e olhos | sal, salitre, relíquia | Salmoura, Aurelia |
+| Montanha vulcânica | a leste de Ferrugal; explica a forja que não apaga e a Planície da Cinza | calor e ar | enxofre, obsidiana | Ferrugal, Aurelia |
 
 **O que muda no plano:** três já ocupam regiões previstas; pradaria e sal são novas. Cada um só começa quando a estrada que leva até ele existir. A ordem que sugiro é pântano, sal, vulcão, pradarias e deserto rochoso, porque pântano e sal ficam perto da estrada de Salmoura, que já está pronta.
 
@@ -66,7 +66,7 @@ Lugar de cada um em `previas/19-mapa-cinco-biomas.jpg`.
 
 | O que existe | Como é hoje |
 |---|---|
-| Zonas hostis | nascem quando se entra no raio, a qualquer hora; só Stonerange depende da noite |
+| Zonas hostis | nascem quando se entra no raio, a qualquer hora; só o Círculo Ancestral depende da noite |
 | Criaturas da névoa | aparecem também ao meio-dia de céu limpo |
 | Ladrões hostis | não existem; há um bando de gente com nome nas ruínas do nordeste |
 | Animais | 13 grupos com território, fome e reposição por dias: já funciona como ecologia |

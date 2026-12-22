@@ -57,7 +57,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.1693.2` | 1693 | os mortos não foram consultados | revisto, mantido |
 | `game-source.1694.1` | 1694 | Mina Abandonada | revisto, mantido |
 | `game-source.1694.2` | 1694 | o sino ainda toca lá embaixo | revisto, mantido |
-| `game-source.1695.1` | 1695 | Catedral Sitiada | revisto, mantido |
+| `game-source.1695.1` | 1695 | Igreja de St. Cuthbert | revisto, mantido |
 | `game-source.1695.2` | 1695 | a fé virou barricada | revisto, mantido |
 | `game-source.1696.1` | 1696 | Masmorra do Castelo | revisto, mantido |
 | `game-source.1696.2` | 1696 | celas de quem tentou sair | revisto, mantido |
@@ -241,15 +241,15 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.2485.1` | 2485 | Não cospe na forja. Cospe na névoa, se tiver coragem. | revisto, mantido |
 | `game-source.2486.1` | 2486 | Armadura pesada, passo lento, vivo no fim. Escolhe. | revisto, mantido |
 | `game-source.2487.1` | 2487 | O Bispo não pagou a última encomenda. Cem anos de juros. | Parte 9 |
-| `game-source.2519.1` | 2519 | fogueira ritual de Stonerange | revisto, mantido |
+| `game-source.2519.1` | 2519 | fogueira ritual do Círculo Ancestral | revisto, mantido |
 | `game-source.2521.1` | 2521 | Colher erva rara | revisto, mantido |
 | `game-source.2522.1` | 2522 | +2 ervas raras | revisto, mantido |
 | `game-source.2523.1` | 2523 | Fazer oferenda (1 erva ou 1 comida) | revisto, mantido |
-| `game-source.2525.1` | 2525 | Stonerange | revisto, mantido |
+| `game-source.2525.1` | 2525 | Círculo Ancestral | revisto, mantido |
 | `game-source.2525.2` | 2525 | A pedra não aceita mão vazia. | revisto, mantido |
 | `game-source.2529.1` | 2529 | A Druida | Parte 7 |
 | `game-source.2529.2` | 2529 | A pedra aceitou. O frio vai te poupar por um tempo. E escuta: a floresta tem saída pelo rio. | Parte 7 |
-| `game-source.2530.1` | 2530 | Bênção de Stonerange · rotas conhecidas | revisto, mantido |
+| `game-source.2530.1` | 2530 | Bênção do Círculo Ancestral · rotas conhecidas | revisto, mantido |
 | `game-source.2537.1` | 2537 | Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. Tu vais perguntar o quê? | Parte 9 |
 | `game-source.2538.1` | 2538 | O que é a névoa? | revisto, mantido |
 | `game-source.2538.2` | 2538 | O tempo vai virar? | revisto, mantido |
@@ -326,7 +326,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.2590.1` | 2590 | Então trabalha. E não cospe na forja. | revisto, mantido |
 | `game-source.2591.1` | 2591 | Até logo. | revisto, mantido |
 | `game-source.2592.1` | 2592 | A forja não espera. Nem eu. | revisto, mantido |
-| `game-source.2594.1` | 2594 | A pedra te ouviu chegar antes de mim. Stonerange é mais velha que a vila, que a catedral, que o medo. O que procuras? | revisto, mantido |
+| `game-source.2594.1` | 2594 | A pedra te ouviu chegar antes de mim. O Círculo Ancestral é mais velho que a vila, que a catedral, que o medo. O que procuras? | revisto, mantido |
 | `game-source.2595.1` | 2595 | O que é este lugar? | revisto, mantido |
 | `game-source.2595.2` | 2595 | O tempo vai virar? | revisto, mantido |
 | `game-source.2595.3` | 2595 | A névoa tem fim? | revisto, mantido |
@@ -357,7 +357,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.2620.2` | 2620 | O Sineiro | revisto, mantido |
 | `game-source.2620.3` | 2620 | O Velho do Poço | revisto, mantido |
 | `game-source.2621.1` | 2621 | Borin, o Ferreiro | revisto, mantido |
-| `game-source.2621.2` | 2621 | A Druida de Stonerange | revisto, mantido |
+| `game-source.2621.2` | 2621 | A Druida do Círculo Ancestral | revisto, mantido |
 | `game-source.2621.3` | 2621 | Ferreiro anão | revisto, mantido |
 | `game-source.2628.1` | 2628 | Ir embora | revisto, mantido |
 | `game-source.2674.1` | 2674 | “CELAS DE QUEM TENTOU SAIR. A CHAVE ENFERRUJOU JUNTO.” | revisto, mantido |
@@ -385,7 +385,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.2752.1` | 2752 | Subir à boca da mina | revisto, mantido |
 | `game-source.2802.1` | 2802 | Descer à cripta da capela | revisto, mantido |
 | `game-source.2813.1` | 2813 | Entrar na mina abandonada | revisto, mantido |
-| `game-source.3043.1` | 3043 | A Catedral Sitiada | revisto, mantido |
+| `game-source.3043.1` | 3043 | Igreja de St. Cuthbert | revisto, mantido |
 | `game-source.3043.2` | 3043 | a névoa fecha atrás de você | revisto, mantido |
 | `game-source.3045.1` | 3045 | O Bosque Morto | revisto, mantido |
 | `game-source.3045.2` | 3045 | a névoa fecha atrás de você | revisto, mantido |
@@ -409,7 +409,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.3067.2` | 3067 | a névoa fecha atrás de você | revisto, mantido |
 | `game-source.3069.1` | 3069 | Orbelkampaxis, o Avarento | revisto, mantido |
 | `game-source.3069.2` | 3069 | ele conta o ouro. Ele conta você. | revisto, mantido |
-| `game-source.3071.1` | 3071 | Stonerange | revisto, mantido |
+| `game-source.3071.1` | 3071 | Círculo Ancestral | revisto, mantido |
 | `game-source.3071.2` | 3071 | de noite, o círculo é deles | revisto, mantido |
 | `game-source.3073.1` | 3073 | A Borda da Névoa | revisto, mantido |
 | `game-source.3073.2` | 3073 | a névoa fecha atrás de você | revisto, mantido |
@@ -462,7 +462,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.3152.2` | 3152 | o caçador | Parte 5 (chefes e condenados) |
 | `game-source.3152.3` | 3152 | Entrou na floresta com arco e sem luz. A floresta ficou com os dois. | Parte 5 (chefes e condenados) |
 | `game-source.3153.1` | 3153 | Eulália | Parte 5 (chefes e condenados) |
-| `game-source.3153.2` | 3153 | a que ofertou em Stonerange | Parte 5 (chefes e condenados) |
+| `game-source.3153.2` | 3153 | a que ofertou no Círculo Ancestral | Parte 5 (chefes e condenados) |
 | `game-source.3153.3` | 3153 | Ofertou o próprio nome à pedra. A pedra aceitou. | Parte 5 (chefes e condenados) |
 | `game-source.3154.1` | 3154 | Gaspar | Parte 5 (chefes e condenados) |
 | `game-source.3154.2` | 3154 | o do badalo | Parte 5 (chefes e condenados) |
@@ -496,7 +496,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.3163.3` | 3163 | Não é mão. Mas pega como mão, e é isso que importa. | Parte 5 (chefes e condenados) |
 | `game-source.3164.1` | 3164 | O Que Escuta a Pedra | Parte 5 (chefes e condenados) |
 | `game-source.3164.2` | 3164 | nome do povo | Parte 5 (chefes e condenados) |
-| `game-source.3164.3` | 3164 | Vem a Stonerange de noite ouvir o que a pedra não diz. | Parte 5 (chefes e condenados) |
+| `game-source.3164.3` | 3164 | Vem ao Círculo Ancestral de noite ouvir o que a pedra não diz. | Parte 5 (chefes e condenados) |
 | `game-source.3165.1` | 3165 | O Que Puxa | Parte 5 (chefes e condenados) |
 | `game-source.3165.2` | 3165 | nome do povo | Parte 5 (chefes e condenados) |
 | `game-source.3165.3` | 3165 | Quem ele puxa, a névoa recebe. Quem volta, volta sem nome. | Parte 5 (chefes e condenados) |
@@ -578,7 +578,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.3274.1` | 3274 | Ouviu? O sino tocou sozinho de novo. Corre pra dentro dos sinos. | Parte 7 (moradores sem nome) |
 | `game-source.3275.1` | 3275 | O dragão conta o ouro de noite. Dá pra ouvir da montanha. | Parte 7 (moradores sem nome) |
 | `game-source.3276.1` | 3276 | Anão cobra alma, mas entrega fio. Justo é justo. | Parte 7 (moradores sem nome) |
-| `game-source.3277.1` | 3277 | Stonerange de noite não é lugar de gente. De dia, quase. | Parte 7 (moradores sem nome) |
+| `game-source.3277.1` | 3277 | Círculo Ancestral de noite não é lugar de gente. De dia, quase. | Parte 7 (moradores sem nome) |
 | `game-source.3278.1` | 3278 | A druida fala com pedra. A pedra responde mais que o padre. | Parte 7 (moradores sem nome) |
 | `game-source.3279.1` | 3279 | Ogros desceram das colinas quando a estrada sumiu. | Parte 7 (moradores sem nome) |
 | `game-source.3280.1` | 3280 | Se ver olho demais no escuro, não conta quantos. Corre. | Parte 7 (moradores sem nome) |
@@ -604,7 +604,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.3438.1` | 3438 | Borin, o Ferreiro | revisto, mantido |
 | `game-source.3439.1` | 3439 | Dwalin, o Ajudante | revisto, mantido |
 | `game-source.3440.1` | 3440 | Thrain, o Velho | revisto, mantido |
-| `game-source.3441.1` | 3441 | A Druida de Stonerange | revisto, mantido |
+| `game-source.3441.1` | 3441 | A Druida do Círculo Ancestral | revisto, mantido |
 | `game-source.3451.1` | 3451 | Leve a erva amarga à benzedeira. | revisto, mantido |
 | `game-source.3451.2` | 3451 | Colha erva amarga na plantação a oeste. | revisto, mantido |
 | `game-source.3452.1` | 3452 | Leve o badalo ao sineiro. | revisto, mantido |
@@ -715,7 +715,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.3605.1` | 3605 | calçamento de pedra | revisto, mantido |
 | `game-source.3607.1` | 3607 | neve da montanha | revisto, mantido |
 | `game-source.3608.1` | 3608 | floresta densa | revisto, mantido |
-| `game-source.3609.1` | 3609 | Stonerange | revisto, mantido |
+| `game-source.3609.1` | 3609 | Círculo Ancestral | revisto, mantido |
 | `game-source.3611.1` | 3611 | rio do vale | revisto, mantido |
 | `game-source.3612.1` | 3612 | terra da vila | revisto, mantido |
 | `game-source.3615.1` | 3615 | névoa densa | revisto, mantido |
@@ -1076,7 +1076,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.6152.3` | 6152 | arco, rolamento, paciência | revisto, mantido |
 | `game-source.6153.1` | 6153 | O maior dos que desceram. Esmaga o chão onde você estava — role antes. | revisto, mantido |
 | `game-source.6154.1` | 6154 | O de Fora | revisto, mantido |
-| `game-source.6154.2` | 6154 | zonas fundas, Stonerange à noite | revisto, mantido |
+| `game-source.6154.2` | 6154 | zonas fundas, o Círculo Ancestral à noite | revisto, mantido |
 | `game-source.6154.3` | 6154 | luz, fogo, distância | revisto, mantido |
 | `game-source.6155.1` | 6155 | Formas alienígenas de tentáculo e olho demais. O povo deu nome porque sem nome era pior. | revisto, mantido |
 | `game-source.6156.1` | 6156 | O Que Puxa | revisto, mantido |
@@ -1133,7 +1133,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.6211.2` | 6211 | O dragão juntou ouro, sinos fundidos e o que a vila perdeu. Ele aceita tributo uma vez. Tocar no monte sem pagar é outra história. | revisto, mantido |
 | `game-source.6212.1` | 6212 | Os anões da forja | revisto, mantido |
 | `game-source.6212.2` | 6212 | Vieram pela mina, ficaram pela névoa. Anão não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra. | revisto, mantido |
-| `game-source.6213.1` | 6213 | Stonerange | revisto, mantido |
+| `game-source.6213.1` | 6213 | Círculo Ancestral | revisto, mantido |
 | `game-source.6213.2` | 6213 | O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente. | revisto, mantido |
 | `game-source.6214.1` | 6214 | As batidas da mina | revisto, mantido |
 | `game-source.6214.2` | 6214 | Os mineiros abandonaram a mina depois que algo bateu de volta, de dentro da pedra, no mesmo ritmo. O Capataz Cego ainda conta os turnos lá embaixo. | revisto, mantido |
@@ -1153,7 +1153,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.6248.2` | 6248 | O Sineiro | revisto, mantido |
 | `game-source.6248.3` | 6248 | O Velho do Poço | revisto, mantido |
 | `game-source.6249.1` | 6249 | Borin, o Ferreiro | revisto, mantido |
-| `game-source.6249.2` | 6249 | A Druida de Stonerange | revisto, mantido |
+| `game-source.6249.2` | 6249 | A Druida do Círculo Ancestral | revisto, mantido |
 | `game-source.6255.1` | 6255 | A Viúva | revisto, mantido |
 | `game-source.6256.1` | 6256 | Entra, estranho. Vela acesa, boca calada — mas tu pode sentar. | revisto, mantido |
 | `game-source.6257.1` | 6257 | +1 curativo · +1 comida | revisto, mantido |
@@ -1182,7 +1182,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.6362.1` | 6362 | Ler o livro da capela | revisto, mantido |
 | `game-source.6363.1` | 6363 | Ler o aviso da mina | revisto, mantido |
 | `game-source.6364.1` | 6364 | Ouvir a forja | revisto, mantido |
-| `game-source.6365.1` | 6365 | Tocar a pedra de Stonerange | revisto, mantido |
+| `game-source.6365.1` | 6365 | Tocar a pedra do Círculo Ancestral | revisto, mantido |
 | `game-source.6366.1` | 6366 | Olhar para o covil | revisto, mantido |
 | `game-source.6367.1` | 6367 | Ler a porta da catedral | revisto, mantido |
 | `game-source.6368.1` | 6368 | Ler o brasão caído | revisto, mantido |
@@ -1295,7 +1295,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.7219.1` | 7219 | Bruxo | revisto, mantido |
 | `game-source.7219.2` | 7219 | Inteligência. Lore, doenças e entidades sem ilusão. O povo desconfia. | revisto, mantido |
 | `game-source.7221.1` | 7221 | Druida | revisto, mantido |
-| `game-source.7221.2` | 7221 | Percepção e Resistência. Bosque, colheita e Stonerange. | revisto, mantido |
+| `game-source.7221.2` | 7221 | Percepção e Resistência. Bosque, colheita e o Círculo Ancestral. | revisto, mantido |
 | `game-source.7230.1` | 7230 | Classe:  | revisto, mantido |
 | `game-source.7259.1` | 7259 |  Carma  | revisto, mantido |
 | `game-source.7270.1` | 7270 | Febre da névoa | revisto, mantido |
@@ -1385,7 +1385,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.7500.1` | 7500 | praça do mercado | revisto, mantido |
 | `game-source.7500.2` | 7500 | poço | revisto, mantido |
 | `game-source.7501.1` | 7501 | lago sinistro | revisto, mantido |
-| `game-source.7501.2` | 7501 | Stonerange | revisto, mantido |
+| `game-source.7501.2` | 7501 | Círculo Ancestral | revisto, mantido |
 | `game-source.7501.3` | 7501 | campos do sul | revisto, mantido |
 | `game-source.7511.1` | 7511 | O Comerciante da Névoa | revisto, mantido |
 | `game-source.7516.1` | 7516 | EVENTO: o Comerciante da Névoa chegou —  | revisto, mantido |
@@ -1547,14 +1547,14 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.7960.2` | 7960 | Chá amargo, reza curta, mão firme. +3 curativos e um respeito novo. | revisto, mantido |
 | `game-source.7961.1` | 7961 | Cobrar pelo frasco | revisto, mantido |
 | `game-source.7961.2` | 7961 | Ela cheira, prova uma gota, aprova. Paga como quem compra silêncio. | revisto, mantido |
-| `game-source.7962.1` | 7962 | A Druida de Stonerange | revisto, mantido |
+| `game-source.7962.1` | 7962 | A Druida do Círculo Ancestral | revisto, mantido |
 | `game-source.7963.1` | 7963 | A pedra pede fruto, não ouro. Traz 3 frutos do bosque e o círculo te reconhece. | revisto, mantido |
 | `game-source.7965.1` | 7965 | Leve 3 frutos do bosque à druida. | revisto, mantido |
 | `game-source.7966.1` | 7966 | Ofertar ao círculo | revisto, mantido |
 | `game-source.7966.2` | 7966 | A pedra aceita. O frio vai te poupar por um tempo. | revisto, mantido |
 | `game-source.7967.1` | 7967 | Trocar por ervas | revisto, mantido |
 | `game-source.7967.2` | 7967 | Ela troca sem pesar. A pedra não liga pra comércio. +4 ervas. | revisto, mantido |
-| `game-source.7968.1` | 7968 | Um dos de tentáculo ronda o círculo de noite. Mata 1 e Stonerange volta a ser só pedra e vento. | revisto, mantido |
+| `game-source.7968.1` | 7968 | Um dos de tentáculo ronda o círculo de noite. Mata 1 e o Círculo Ancestral volta a ser só pedra e vento. | revisto, mantido |
 | `game-source.7969.1` | 7969 | Mate 1 tentacular. | revisto, mantido |
 | `game-source.7970.1` | 7970 | Pedir a bênção da pedra | revisto, mantido |
 | `game-source.7970.2` | 7970 | Mão na pedra fria, corpo quente de novo. O círculo te guarda. | revisto, mantido |
@@ -1858,13 +1858,13 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `game-source.9414.1` | 9414 | Montanhas Nevadas | revisto, mantido |
 | `game-source.9415.1` | 9415 | Ruínas do Vale | revisto, mantido |
 | `game-source.9416.1` | 9416 | Castelo em Ruínas | revisto, mantido |
-| `game-source.9417.1` | 9417 | Stonerange | revisto, mantido |
+| `game-source.9417.1` | 9417 | Círculo Ancestral | revisto, mantido |
 | `game-source.9418.1` | 9418 | Floresta Escura | revisto, mantido |
 | `game-source.9419.1` | 9419 | Taverna do Sino Partido | revisto, mantido |
 | `game-source.9419.2` | 9419 | Sua Cabana | revisto, mantido |
 | `game-source.9420.1` | 9420 | Cripta da Capela | revisto, mantido |
 | `game-source.9420.2` | 9420 | Mina Abandonada | revisto, mantido |
-| `game-source.9420.3` | 9420 | A Catedral Sitiada | revisto, mantido |
+| `game-source.9420.3` | 9420 | Igreja de St. Cuthbert | revisto, mantido |
 | `game-source.9421.1` | 9421 | Masmorra do Castelo | revisto, mantido |
 | `game-source.9421.2` | 9421 | Prisão da Montanha | revisto, mantido |
 | `game-source.9421.3` | 9421 | Casa da Vila | revisto, mantido |
@@ -2113,7 +2113,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `12-ar.61.2` | 61 | Poder que caiu e ainda cobra. | revisto, mantido |
 | `12-ar.62.1` | 62 | Adro da catedral | revisto, mantido |
 | `12-ar.62.2` | 62 | Céu de chumbo. A fé virou barricada. | revisto, mantido |
-| `12-ar.63.1` | 63 | Stonerange | revisto, mantido |
+| `12-ar.63.1` | 63 | Círculo Ancestral | revisto, mantido |
 | `12-ar.63.2` | 63 | Preço mais velho que o pacto. | revisto, mantido |
 | `12-ar.64.1` | 64 | Estrada morta | revisto, mantido |
 | `12-ar.64.2` | 64 | Gente que escolheu o risco. | revisto, mantido |
@@ -2272,7 +2272,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `35-elenco.21.1` | 21 | Ymra | Parte 5, ficha vila.ymra |
 | `35-elenco.21.2` | 21 | a das Pedras | Parte 5, ficha vila.ymra |
 | `35-elenco.21.3` | 21 | a mulher de manto verde, entre as pedras | Parte 5, ficha vila.ymra |
-| `35-elenco.21.4` | 21 | Stonerange | Parte 5, ficha vila.ymra |
+| `35-elenco.21.4` | 21 | Círculo Ancestral | Parte 5, ficha vila.ymra |
 | `35-elenco.21.5` | 21 | trocam ervas sem se ver, na mesma pedra | Parte 5, ficha vila.ymra |
 | `35-elenco.21.6` | 21 | sabe o que ele cobra | Parte 5, ficha vila.ymra |
 | `35-elenco.21.7` | 21 | Espera o vento terminar antes de responder. | Parte 5, ficha vila.ymra |
@@ -3583,7 +3583,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `63-saber.12.7` | 12 | Resíduo da névoa | revisto, mantido |
 | `63-saber.12.8` | 12 | "Nove. Ele tinha nove. Depois eu tinha oito dedos." | revisto, mantido |
 | `63-saber.13.1` | 13 | O Que Puxa | revisto, mantido |
-| `63-saber.13.2` | 13 | Bordas do escuro, Stonerange à noite | revisto, mantido |
+| `63-saber.13.2` | 13 | Bordas do escuro, o Círculo Ancestral à noite | revisto, mantido |
 | `63-saber.13.3` | 13 | À espreita, sempre na beira. | revisto, mantido |
 | `63-saber.13.4` | 13 | Toque que Devolve: um braço que laça e arrasta para fora do anel. | revisto, mantido |
 | `63-saber.13.5` | 13 | Golpeie o braço, role, ou acenda a tocha. De perto, ele é lento. | revisto, mantido |
@@ -4707,12 +4707,12 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `85b-salmoura-gente.57.4` | 57 | Minério | revisto, mantido |
 | `85b-salmoura-gente.57.5` | 57 | Erva | revisto, mantido |
 | `85b-salmoura-gente.58.1` | 58 | Salmoura | revisto, mantido |
-| `85b-salmoura-gente.58.2` | 58 | Vila da Neblina | revisto, mantido |
+| `85b-salmoura-gente.58.2` | 58 | Aldermere | revisto, mantido |
 | `85b-salmoura-gente.59.1` | 59 | custa  | revisto, mantido |
 | `85b-salmoura-gente.59.2` | 59 |  dias) | revisto, mantido |
 | `85b-salmoura-gente.59.3` | 59 |  dia) | revisto, mantido |
 | `85b-salmoura-gente.61.1` | 61 | Salmoura | revisto, mantido |
-| `85b-salmoura-gente.61.2` | 61 | Vila da Neblina | revisto, mantido |
+| `85b-salmoura-gente.61.2` | 61 | Aldermere | revisto, mantido |
 | `85b-salmoura-gente.64.1` | 64 | Ninguém rema este barco. | revisto, mantido |
 | `85b-salmoura-gente.64.2` | 64 | Tempestade não. Nem por prata. | revisto, mantido |
 | `85b-salmoura-gente.64.3` | 64 | Com névoa a água fica comprida. Espera abrir. | revisto, mantido |
@@ -5106,7 +5106,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 |---|---:|---|---|
 | `89-vila.46.1` | 46 | A Catedral | revisto, mantido |
 | `89-vila.46.2` | 46 | Ferrugal | revisto, mantido |
-| `89-vila.46.3` | 46 | Sete Selos | revisto, mantido |
+| `89-vila.46.3` | 46 | Aurelia | revisto, mantido |
 | `89-vila.46.4` | 46 | Derradeira | revisto, mantido |
 | `89-vila.46.5` | 46 | Salmoura | revisto, mantido |
 | `89-vila.46.6` | 46 | Ukhumar | revisto, mantido |
@@ -5148,7 +5148,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `89c-flora.22.2` | 22 | Raiz cinzenta e dura que racha a pedra da encosta. Dá fôlego. Cobra do coração. | revisto, mantido |
 | `89c-flora.23.1` | 23 | Resina de pinho | revisto, mantido |
 | `89c-flora.23.2` | 23 | Lágrima âmbar no tronco do pinho. Cola, acende e perfuma. | revisto, mantido |
-| `89c-flora.24.1` | 24 | Pálida de Stonerange | revisto, mantido |
+| `89c-flora.24.1` | 24 | Pálida do Círculo Ancestral | revisto, mantido |
 | `89c-flora.24.2` | 24 | Flor sem cor, quase transparente, entre as pedras do círculo. Só três por estação. Dizem que quem a usa vê na névoa, e que a névoa vê de volta. | revisto, mantido |
 | `89c-flora.24.3` | 24 | entre as pedras | revisto, mantido |
 | `89c-flora.83.1` | 83 | Devagar. A mão ainda está suja da última. | revisto, mantido |
@@ -5402,10 +5402,10 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 
 | ID | Linha | Texto atual | Destino |
 |---|---:|---|---|
-| `89h-sistemas.16.1` | 16 | Vila da Neblina | revisto, mantido |
+| `89h-sistemas.16.1` | 16 | Aldermere | revisto, mantido |
 | `89h-sistemas.17.1` | 17 | Salmoura | revisto, mantido |
 | `89h-sistemas.18.1` | 18 | Ferrugal | revisto, mantido |
-| `89h-sistemas.19.1` | 19 | Sete Selos | revisto, mantido |
+| `89h-sistemas.19.1` | 19 | Aurelia | revisto, mantido |
 | `89h-sistemas.20.1` | 20 | Derradeira | revisto, mantido |
 | `89h-sistemas.21.1` | 21 | Ukhumar | revisto, mantido |
 | `89h-sistemas.30.1` | 30 | aqui sobra | revisto, mantido |
@@ -5416,7 +5416,7 @@ A busca pega textos entre aspas com letras; alguns nomes internos podem ter entr
 | `89h-sistemas.35.2` | 35 | : sobra | revisto, mantido |
 | `89h-sistemas.37.1` | 37 | sua fama chegou antes | revisto, mantido |
 | `89h-sistemas.38.1` | 38 | preço de conhecido | revisto, mantido |
-| `89h-sistemas.49.1` | 49 | créditos de Sete Selos | revisto, mantido |
+| `89h-sistemas.49.1` | 49 | créditos de Aurelia | revisto, mantido |
 | `89h-sistemas.49.2` | 49 | presentes de Ukhumar | revisto, mantido |
 | `89h-sistemas.51.1` | 51 | Nada a trocar. | revisto, mantido |
 | `89h-sistemas.53.1` | 53 | Faltam cobres: são  | revisto, mantido |

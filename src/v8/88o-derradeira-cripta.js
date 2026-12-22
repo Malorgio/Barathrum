@@ -4,7 +4,7 @@
    segunda não entrou na cidade, subiu direto para o campanário. De dia ele desce e espera.
    A cidade jurou abrir a porta para todo devolvido, e por isso não pode decidir por ele.
    Quem vem de fora decide: recebê-lo (levar a corda para a igreja e deixá-lo tocar a nota
-   certa uma última vez) ou deitá-lo de vez. Zona própria, como o porão de Sete Selos. */
+   certa uma última vez) ou deitá-lo de vez. Zona própria, como o porão de Aurelia. */
 {
   const C=V8.derradeira,{H0,TORRE,IG,mundo,local,ang}=C,NOME='Ambrósio, o Sineiro que Voltou Duas Vezes',ID='ambrosio';
   const Z='criptaSino',cx=1280,cz=-256,fy=-16,W=12,D=30,HH=7;

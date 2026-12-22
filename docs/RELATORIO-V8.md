@@ -65,7 +65,7 @@ A meta de 30 FPS sustentados é cumprida na média em todos os lugares medidos. 
 - **Não testado:** controle (gamepad), toque e a travessia completa entre cidades.
 - **Modelos simples:** as plantas e parte dos móveis são de poucas partes; os ogros e o dragão ainda usam o modelo antigo.
 - **Rotina:** alguns moradores da vila ainda travam ou reaparecem num dia inteiro (23 casos na última medição).
-- **Cidades:** Ferrugal, Sete Selos, Derradeira e Ukhumar ainda não existem no chão.
+- **Cidades:** Ferrugal, Aurelia, Derradeira e Ukhumar ainda não existem no chão.
 - **Segredos:** `ELENCO.md` e `MAPA-COLOSSAL.md` contam segredos da história e estão públicos no repositório.
 
 ## Créditos e licenças
@@ -81,7 +81,7 @@ Todos os sons e texturas são CC0 ou de licença confirmada, com autoria em `CRE
 
 1. Botânica, fase 6: os preparos (secar, ferver, moer, misturar).
 2. Ferrugal e as outras cidades.
-3. Vila da Neblina: as casas antigas que ainda entram por tela de outra zona.
+3. Aldermere: as casas antigas que ainda entram por tela de outra zona.
 4. O resto da interface: ícones, criação de personagem, mochila, mapa e diálogo.
 5. Águas e céus, cada um em dez fases, começando pela auditoria.
 6. Gente e economia (fases 8 e 9), cor e auditorias finais.

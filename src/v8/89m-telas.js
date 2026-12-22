@@ -79,3 +79,6 @@
     const algo=ab.length>0;document.body.classList.toggle('v8tela',algo);document.body.classList.toggle('v8fala',ab.some(t=>t.id==='dlgTree'));};
   setInterval(ve,120);V8.telas={T,ve};
 }
+/* o nome de quem fala sobe junto quando a fala passa de duas linhas (antes o texto cobria o nome) */
+{const _oc=openChoice;openChoice=function(...a){_oc(...a);const n=document.getElementById('dlgTreeName'),t=document.getElementById('dlgTreeText');if(!n||!t)return;
+  const acerta=()=>{const b=parseFloat(getComputedStyle(t).bottom)||40;n.style.setProperty('bottom',Math.max(96,b+t.offsetHeight+12)+'px','important');};acerta();requestAnimationFrame(acerta);};}

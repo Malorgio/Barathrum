@@ -11,7 +11,7 @@
   const R_={t:0,c:0,g:0};
   function pele(x,z,h){const d=em(x,z)[0],fu=fuligem(x,z);
     const des=ss(1000,1700,hyp(x,z));/* a terra vermelha: chão de trilha e quase nada de capim */
-    R_.t=Math.max(ss(3.6,1.9,d)*.95,des*(.7+.25*V8.noise(x*.04,z*.04)));R_.c=0;R_.g=(1-des*.92)*clamp((.22+.78*ss(.28,.56,V8.noise(x*.055+9,z*.055)*.62+V8.noise(x*.19,z*.19+4)*.38))*(1-fu*.75),0,1)*ss(2.5,4.8,d)*ss(170,120,h);return R_;}
+    R_.t=Math.max(ss(3.6,1.9,d)*.95,des*(.7+.25*V8.noise(x*.04,z*.04)));R_.c=0;R_.g=(1-des*.92)*clamp((.22+.78*ss(.28,.56,V8.noise(x*.055+9,z*.055)*.62+V8.noise(x*.19,z*.19+4)*.38))*(1-fu*.75),0,1)*ss(2.5,4.8,d)*ss(170,120,h);return V8.ilha.pele(R_,x,z);}
   const pedraK=sl=>clamp(sl*3.4-.12,0,1);
   /* uma célula fica de fora quando cai inteira dentro do quadrado da vila ou longe do noroeste */
   const conta=(a,b)=>{const x0=X0+a*CL,z0=Z0+b*CL,x1=x0+CL,z1=z0+CL;if(x0>=-215&&x1<=215&&z0>=-215&&z1<=215)return false;if(z0>=215&&x1<=1076)return!!NO.noU((x0+x1)/2,(z0+z1)/2);/* no chão de Salmoura (84), a célula é de quem tem o centro */
@@ -20,7 +20,7 @@
     for(let j=-1;j<=n+1;j++){for(let i=-1;i<=n+1;i++){const x=x0+i*st,z=z0+j*st,d=em(x,z)[0];H[(j+1)*W+i+1]=groundH(x,z)-.16*ss(5.2,3.6,d)+(V8.ukhumarVis?V8.ukhumarVis(x,z):0);}if(j%2)yield;}
     const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};
     for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const k=(j+1)*W+i+1,x=x0+i*st,z=z0+j*st,nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),h=H[k],p=pele(x,z,h),sl=1-1/l;
-        g.v(x,h,z,nx/l,1/l,nz/l);g.x.aMix.a.push(pedraK(sl),clamp(ss(165,230,h+(V8.noise(x*.03,z*.03)-.5)*40),0,1),fuligem(x,z)*.7);g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
+        g.v(x,h,z,nx/l,1/l,nz/l);g.x.aMix.a.push(pedraK(sl),clamp(ss(165,230,h+(V8.noise(x*.03,z*.03)-.5)*40),0,1),Math.max(fuligem(x,z)*.7,V8.ilha.cinza(x,z)));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;g.q(a,a+n+1,a+n+2,a+1);}
     const bor=(f,vira)=>{let pv=-1;for(let i=0;i<=n;i++){const a=f(i),b=g.v(g.p[a*3],g.p[a*3+1]-7,g.p[a*3+2],g.n[a*3],g.n[a*3+1],g.n[a*3+2]);for(const q of[g.x.aMix.a,g.x.aSp.a])q.push(q[a*3],q[a*3+1],q[a*3+2]);if(i){const c=f(i-1);vira?g.q(c,a,b,pv):g.q(c,pv,b,a);}pv=b;}};
     bor(i=>i,1);bor(i=>n*(n+1)+i,0);bor(j=>j*(n+1),0);bor(j=>j*(n+1)+n,1);yield;
@@ -30,12 +30,12 @@
   const Q=new THREE.Quaternion(),E_=new THREE.Euler();
   const mtx=(x,z,s,ry,sy=1,dy=0,rx=0)=>new THREE.Matrix4().compose(V(x,groundH(x,z)+dy,z),Q.setFromEuler(E_.set(rx,ry,0)).clone(),V(s,s*sy,s));
   const inst=(geo,mat,ms,tag,sombra)=>{const m=new THREE.InstancedMesh(geo,mat,ms.length);ms.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;m.userData.tag=tag;m.computeBoundingSphere();return m;};
-  const livreP=(x,z)=>{for(const a of V8.abrigosU)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosU)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoRosto.x-x,V8.marcoRosto.z-z)<5)return false;if(V8.ukhumarLivre&&!V8.ukhumarLivre(x,z))return false;return true;};
+  const livreP=(x,z)=>{if(!V8.ilha.livre(x,z))return false;for(const a of V8.abrigosU)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosU)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoRosto.x-x,V8.marcoRosto.z-z)<5)return false;if(V8.ukhumarLivre&&!V8.ukhumarLivre(x,z))return false;return true;};
   function* verde(ix,iz){const x0=X0+ix*CL,z0=Z0+iz*CL,r=rnd((ix+90)*613+iz*131+7),pin=[[],[]],mor=[[],[]],ped=[],mio=[],obs=[],st=7.2,n=Math.floor(CL/st);
     for(let j=0;j<n;j++){for(let i=0;i<n;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,a=r(),b=r(),c=r(),d=em(x,z)[0];if(d<5.4||!NO.noU(x,z)||!livreP(x,z))continue;if(Math.abs(x)<215&&Math.abs(z)<215)continue;
         const h=groundH(x,z),gx=groundH(x+1.5,z)-groundH(x-1.5,z),gz=groundH(x,z+1.5)-groundH(x,z-1.5),sl=hyp(gx,gz)/3,fu=fuligem(x,z);
         const vv=NO.valeEm(x,z),w=NO.meia(vv[1]*4),mt=ss(w*.4,w+60,vv[0])*ss(w+330,w+120,vv[0])*ss(190,130,h)*(.55+.6*fbm(x*.012+3,z*.012+5,3))*(1-.85*pasto(x,z));
-        const pp=mt*.62*(1-fu*.8)*ss(6,13,d),pm=.06;
+        const pp=mt*.62*(1-fu*.8)*ss(6,13,d)*(1-V8.ilha.tn(x,z))+V8.ilha.bosque(x,z)*.42,pm=.06;
         if(sl<.85&&a<pp){const k=.72+b*.62;pin[c<.5?0:1].push(mtx(x,z,k,b*40,.9+c*.3));obs.push({x,z,r:.42*k});}
         else if(sl<.7&&a<pp+pm){const k=.7+b*.5;mor[c<.5?0:1].push(mtx(x,z,k,b*40));obs.push({x,z,r:.4*k});}
         else if(a>.955-sl*.06){const k=.5+b*b*2.3;ped.push(mtx(x,z,k,b*40,.7+c*.4,-.12*k,c));if(k>.7)obs.push({x,z,r:k*.86});}
@@ -80,7 +80,7 @@
       const sn=ss(150,250,h+(V8.noise(x*.03,z*.03)-.5)*80),rr=.72+fbm(x*.02,z*.02,3)*.5,gg=r>196?Math.hypot(groundH(x+12,z)-groundH(x-12,z),groundH(x,z+12)-groundH(x,z-12))/24:0,sl=Math.max(ss(60,180,h),ss(.45,.9,gg));
       let c=[mix(mix(.092,.040,mt),.108,sl)*rr,mix(mix(.086,.050,mt),.110,sl)*rr,mix(mix(.052,.034,mt),.114,sl)*rr];{const ver=ss(700,1400,hyp(x,z));c=c.map((v,k)=>v*mix(1,[1.55,.92,.68][k],ver));}/* a terra vermelha */c=c.map((v,k)=>mix(v,[.092,.100,.052][k]*rr,pa*.6));c=c.map(v=>v*(1-fu*.45));c=c.map((v,k)=>mix(v,[.62,.66,.72][k],sn));
       g.v(x,h-1.2,z,0,1,0,0,0,c);}
-   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=[a,a+1,a+NX+1,a+NX+2];if(b.every(k=>R[k]<1030))continue;if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0;return!NO.noU(x0+i*st,z0+j*st);}))continue;if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0,x=x0+i*st,z=z0+j*st;return x<=1087&&z>=215;}))continue;/* ali desenha a malha de Salmoura (84) */g.q(a,a+NX+1,a+NX+2,a+1);}
+   for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=[a,a+1,a+NX+1,a+NX+2];if(b.every(k=>R[k]<1030))continue;if(b.every(k=>V8.ilha.longeMeu(x0+(k%(NX+1))*st,z0+(k/(NX+1)|0)*st)))continue;/* o litoral é de 84f */if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0;return!NO.noU(x0+i*st,z0+j*st);}))continue;if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0,x=x0+i*st,z=z0+j*st;return x<=1087&&z>=215;}))continue;/* ali desenha a malha de Salmoura (84) */g.q(a,a+NX+1,a+NX+2,a+1);}
    const m=V8.longeU=new THREE.Mesh(g.build(true),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='serra';raiz.add(m);}
   /* ---- a fita da estrada ---- */
   const LG=[-4.2,-2.9,-2.0,-1.2,-.72,-.24,.24,.72,1.2,2.0,2.9,4.2];

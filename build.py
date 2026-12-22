@@ -1,5 +1,5 @@
 """Gera index.html e mac/app/index.html (arquivo único) a partir de
-game-source.html + src/v8/*.js + assets/textures + three.module.js."""
+game-source.html + src/v8/*.js + assets/textures + assets/ilha + three.module.js."""
 import base64, glob, json, re
 
 html = open('game-source.html', encoding='utf8').read()
@@ -15,7 +15,11 @@ for p in sorted(glob.glob('assets/sons/*.m4a')):
     snd[p.split('/')[-1][:-4]] = base64.b64encode(open(p, 'rb').read()).decode()
 gente = base64.b64encode(open('assets/gente.bin', 'rb').read()).decode()
 objetos = base64.b64encode(open('assets/objetos.bin', 'rb').read()).decode()
-v8 = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
+ukh = base64.b64encode(open('assets/ukhumar.bin', 'rb').read()).decode()
+ilha = {p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode() for p in sorted(glob.glob('assets/ilha/*.jpg'))}
+ilham = base64.b64encode(open('assets/ilha.bin', 'rb').read()).decode()
+v8 = 'const ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
+v8 += 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_UKH="' + ukh + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
 v8 += '\n'.join(open(p, encoding='utf8').read() for p in sorted(glob.glob('src/v8/*.js')))
 
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)

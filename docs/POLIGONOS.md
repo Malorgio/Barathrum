@@ -16,7 +16,7 @@
 | Taverna | 84 | 36 | 41 |
 | Castelo | 76 | 34 | 33 |
 | Montanha | 74 | 7 | 51 |
-| Stonerange | 60 | 19 | 39 |
+| Círculo Ancestral | 60 | 19 | 39 |
 | Cada casa por dentro (4) | 46 a 48 | 36 a 37 | 13 a 14 |
 
 São 6.904 peças ativas, e 3.189 (46%) são caixas puras. A vila concentra 68% do total.
@@ -33,7 +33,7 @@ Orçamento de hoje: cerca de 1,1 milhão de triângulos e 400 a 530 chamadas de 
 | Crítico | Masmorras, cripta e mina | paredes de caixa com textura de tábua | alvenaria e rocha próprias |
 | Alto | Bancas e poço | postes grossos em caixa, toldo reto, poço em placas | remodelar e fundir |
 | Alto | Torre do castelo | cilindro facetado com manchas | fiadas de pedra, ameias, ruína |
-| Alto | Stonerange e túmulos | megálito e lápide em caixa | pedra erodida, inclinada, com musgo |
+| Alto | Círculo Ancestral e túmulos | megálito e lápide em caixa | pedra erodida, inclinada, com musgo |
 | Alto | Fachada da capela | tábua com veio de pedra azulada | alvenaria e portal |
 | Alto | Ogro | corpo em blocos lisos | corpo novo |
 | Médio | Trigo e couve | espiga em losango chapado | talo e espiga em cartão com recorte |

@@ -2,7 +2,7 @@
 
 ## Sons
 
-58 gravações reais do Freesound, todas em domínio público (CC0 1.0). Cortadas e convertidas para AAC.
+64 gravações reais do Freesound, todas em domínio público (CC0 1.0). Cortadas e convertidas para AAC.
 
 Os arquivos foram escolhidos por título, descrição e forma de onda; falta a escuta de uma pessoa.
 
@@ -66,6 +66,16 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | tabua2 | [2022-02-06 wood creak 4.wav](https://freesound.org/people/sit_walk/sounds/618082/) | sit_walk |
 | torce | [wringing wet cloth onto paving.WAV](https://freesound.org/people/phonoflora/sounds/518474/) | phonoflora |
 | tosse | [Man Coughing](https://freesound.org/people/ckvoiceover/sounds/401334/) | ckvoiceover |
+| ventodeserto | [Chergui wind in Agadir](https://freesound.org/people/clement.bernardeau/sounds/718973/) | clement.bernardeau |
+| rajadadeserto | [S41-20 Gusty desert wind.wav](https://freesound.org/people/craigsmith/sounds/675710/) | craigsmith |
+| areia | [dust storm.m4a](https://freesound.org/people/samwd/sounds/627055/) | samwd |
+| rola | [Turtle Dove](https://freesound.org/people/naturenotesuk/sounds/543501/) | naturenotesuk |
+| fonte | [Fountain Babbling](https://freesound.org/people/CheatinSloth/sounds/738777/) | CheatinSloth |
+| bazar | [Khan El Khalili bazaar .wav](https://freesound.org/people/3bagbrew/sounds/511005/) | 3bagbrew |
+| praia | [BGSaSc Ocean Large Waves Pebble Beach Stones Rumble.wav](https://freesound.org/people/Profispiesser/sounds/543819/) | Profispiesser |
+| rochedo | [Waves_Crashing_Rocks_IT.wav](https://freesound.org/people/uniuniversal/sounds/620213/) | uniuniversal |
+| maraberto | [Sea waves on the rocks - Open sea](https://freesound.org/people/HarmonicMess/sounds/838666/) | HarmonicMess |
+| gaivota | [Sea_Seagulls on cliff.wav](https://freesound.org/people/KaleidacousticsAudio/sounds/630433/) | KaleidacousticsAudio |
 
 ## Texturas
 
@@ -112,3 +122,44 @@ Pedra dos megalitos (`megalito_diff`): feita a partir de `tx_rm_grayrock_01`, do
 Clipes da [Universal Animation Library](https://quaternius.com), de Quaternius, licença CC0. Vieram no arquivo `arp-body_retargeted.blend` que Felipe mandou, já passados para um rig Auto-Rig Pro; os nomes das 127 ações batem com os da biblioteca. As ferramentas de `ferramentas/anima/` leem o .blend sem Blender, avaliam os controles quadro a quadro e guardam só as posições das juntas em `src/v8/89q-anima-dados.js`. Usamos 13 clipes: os de ficar parado, sentar no chão, agachar, ajoelhar, beber, mexer em algo e apanhar do chão.
 
 Não usamos a malha nem as texturas desse .blend: o corpo veste texturas de Morrowind (Bethesda). Os mods de Morrowind que vieram junto (Animation Overhaul, Sturdy Steed, DN 1st Person, Just Face It, Robert's Bodies) não dão permissão de reuso ou derivam de material da Bethesda; serviram só de referência.
+
+### Ukhumar (CC BY 4.0, via Sketchfab)
+- "Lamassu" — shahriyarshahrabi
+- "Winged Lion statue" — jordanfletcher
+- "Ishtar Gate" — 7assanhadi
+- "Ziggurat" — giulien
+- "Small Clay Pottery" — wolfgar74
+- "Pottery" — ehsan.avard
+
+Modelos reduzidos e retexturizados para o jogo. Detalhes em REFERENCIAS-EDIFICIOS.md.
+
+Jardins, oásis, templo e bazar (22-12-2026):
+
+| Modelo | Autor | Licença | Uso |
+|---|---|---|---|
+| [Date Palm](https://sketchfab.com/3d-models/11acf710e6c149daa8d6fb8cdc5d087f) | evolveduk | CC BY 4.0 | tamareiras da avenida, do oásis e das pracinhas |
+| [Cypress tree](https://sketchfab.com/3d-models/249d8cb553a8469e9d645713f8e96ed1) | ElectroNick | CC BY 4.0 | ciprestes nos eixos do jardim |
+| [Reeds low poly](https://sketchfab.com/3d-models/a8923e7b4fd44c2c9ba7f006fb952626) | daniel.2U | CC BY 4.0 | juncos na margem do oásis |
+| [Egyptian papyrus column](https://sketchfab.com/3d-models/8c28ce11d21848239482a8eec8854f4b) | MasterMek | CC BY 4.0 | colunas papiriformes do templo |
+| [Tent Arab](https://sketchfab.com/3d-models/f3bb254a2fbe449e9450fe999a538d0a) | omarme37 | CC BY 4.0 | tendas do bazar (chá e cobre) |
+| [Medieval tent](https://sketchfab.com/3d-models/62f298ff9a46473085bd9342f8276e51) | rakutin | CC BY 4.0 | tendas de lona do bazar |
+| [Medieval Market Stall](https://sketchfab.com/3d-models/b5d87398b87a4e7ab8959da2c6a47056) | AspectStudios | CC BY 4.0 | bancas de fruta do bazar |
+| [Spice Market](https://sketchfab.com/3d-models/4bf878e7c95c4de48c98b1ee58087ec6) | zeroual.elmehdi | CC BY 4.0 | montes de especiarias |
+| [Old Persian Carpet_14_MB](https://sketchfab.com/3d-models/08fee343183d4287a9ac8269ec4e97c5) | Mehdi Shahsavan | CC BY 4.0 | tapetes dos vendedores |
+| [Wicker Basket Pack](https://sketchfab.com/3d-models/0783e48c8c71463582f4e0a4535aef9a) | koss2712 | CC BY 4.0 | cestos de vime |
+| [Ornate Islamic Arabian lantern lamp Hanging 2](https://sketchfab.com/3d-models/35ccc83ccc514982848a4f7f7adbc00c) | Kemo graphics | CC BY 4.0 | lanternas das tendas |
+| [Scanned Brass Teapot](https://sketchfab.com/3d-models/405337ef57d8406598393200f975bf33) | 3Digify | CC BY 4.0 | bules de latão |
+| [Dallah - Arabian Coffee pot](https://sketchfab.com/3d-models/1aa080b38eb142688b14e49dc8701ae0) | CGDELUXE | CC BY 4.0 | cafeteiras |
+| [Fruit Crate](https://sketchfab.com/3d-models/d7380a8bbd8442728d4e9d0aebbdd773) | bilgehan.korkmaz | CC BY 4.0 | caixotes |
+| [Grain Sack](https://sketchfab.com/3d-models/9f4cc3c241b641f0aac43e1ffe497559) | dalroron | CC BY 4.0 | sacos de grão |
+| [Straw_ Bag](https://sketchfab.com/3d-models/e241d70f0c9048b98ae351c1be54c0cf) | KOREA HERITAGE SERVICE [KHS] | CC BY 4.0 | sacos de palha |
+| [Hanging Ancient Pottery Set](https://sketchfab.com/3d-models/b2dece16dffa404cac37184d72ca0ce3) | Glowbox 3D | CC BY 4.0 | potes pendurados |
+| [Antique Ceramic Pottery](https://sketchfab.com/3d-models/662fb3735bfa48dc90e51c7ac36baae7) | conkin | CC BY 4.0 | potes de cerâmica |
+
+## Ambiente da ilha
+
+Tudo do [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`).
+
+- Chão e parede: coast_sand_rocks_02, leafy_grass, withered_grass, forest_leaves_02, rock_face_03, aerial_rocks_02, snow_02, forest_ground_04, old_stone_wall, castle_wall_slates.
+- Ramo e casca: fir_tree_01 (só as fotos; a árvore é modelada aqui).
+- Escaneados: namaqualand_cliff_01, namaqualand_boulder_02, boulder_01, rock_face_01, rock_moss_set_01, dead_tree_trunk_02, tree_stump_01, fern_02. Malha reduzida por `ferramentas/ilha_modelos.py`.

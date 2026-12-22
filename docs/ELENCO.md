@@ -12,7 +12,7 @@ No jogo o nome só aparece depois que a pessoa se apresenta. Antes disso vale a 
 | **Borin**, o Ferreiro | o anão de barba trançada, na forja | ferreiro | forja | Veio da serra quando a mina fechou por dentro. Trouxe a bigorna nas costas. |
 | **Dwalin**, o Ajudante | o anão moço que carrega carvão | ajudante da forja | forja | Nasceu do lado de cá. Nunca viu a serra por dentro e mente que viu. |
 | **Thrain**, o Velho | o anão de barba branca, sentado | guarda os nomes | forja | Fechou a mina com as próprias mãos. Sabe de cor quem ficou. |
-| **Ymra**, a das Pedras | a mulher de manto verde, entre as pedras | druida | Stonerange | Nasceu na vila com outro nome. O nome está debaixo da terceira pedra. |
+| **Ymra**, a das Pedras | a mulher de manto verde, entre as pedras | druida | Círculo Ancestral | Nasceu na vila com outro nome. O nome está debaixo da terceira pedra. |
 | **Nuno Curtume**, o Cheiroso | o homem que cheira a couro molhado | curtidor e caçador | curtume, a oeste | Caçou com Firmino até o dia do urso. Voltou com o urso e sem o irmão. |
 | **Mestra Iria**, a Parteira | a mulher de avental manchado | parteira e cirurgiã | casa do lado leste | Trouxe ao mundo quase toda criança da vila. Uma nasceu sem sombra. Ela anotou. |
 | **Gaspar Mó**, o Calado | o homem coberto de farinha que não responde | moleiro | casa do moleiro | Entrou na névoa atrás do irmão e voltou dez dias depois, seco, num dia de chuva. |

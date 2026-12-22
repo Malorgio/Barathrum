@@ -1,5 +1,5 @@
-/* ---------- V8.16d — O NORDESTE: CHÃO E TRAÇADO DA ESTRADA DE SETE SELOS ----------
-   A rua de Sete Selos sai do portão nordeste, sobe em zigue-zague a Garganta dos Credores,
+/* ---------- V8.16d — O NORDESTE: CHÃO E TRAÇADO DA ESTRADA DE AURELIA ----------
+   A rua de Aurelia sai do portão nordeste, sobe em zigue-zague a Garganta dos Credores,
    corta a crista no Passo do Selo e desce um vale que se abre em pasto até a planície onde
    ficam as duas torres de ardósia. Mesmo molde do noroeste (16b): aqui só as contas; o que
    se vê e se toca fica em 84c. A estrada fica a oeste da faixa dos interiores (x 240 a 1140,
@@ -34,7 +34,7 @@
   const zig=[];{let t=0;for(let i=0;i<span.length;i++){const D=TL*span[i]/sp,l0=ALVO[i],l1=ALVO[i+1],L=hyp(D,l1-l0),n=Math.max(2,Math.round(L/2));
       for(let k=i?1:0;k<=n;k++){const u=k/n;zig.push(doEixo(t+D*u,l0+(l1-l0)*u));}t+=D;
       if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
-  /* ---- o Vale do Pasto: do Passo a Sete Selos ---- */
+  /* ---- o Vale do Pasto: do Passo a Aurelia ---- */
   const F={x:2000,z:-1680};/* praça dos Selos */
   const UX=.848/Math.hypot(.848,.53),UZ=-.53/Math.hypot(.848,.53);/* rumo do vale, de quem chega */
   const VALE=spline([[K.x-27,K.z+42],[K.x,K.z],[620,-860],[900,-1040],[1200,-1220],[1500,-1400],[1760,-1560],[F.x,F.z],[F.x+UX*200,F.z+UZ*200],[F.x+UX*520,F.z+UZ*520]],4);
@@ -82,7 +82,7 @@
     /* a rampa do Colo, escavada no flanco */
     const [t,l]=eixo(x,z);if(t>-80&&t<AL+90&&l>LO-RV-110&&l<LE+RV+110){const hr=rampa(t);
       const w=ss(LO-RV-90,LO-RV-14,l)*ss(LE+RV+90,LE+RV+14,l)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,hr,w);}
-    if(V8.cidadeNE&&!cru)h=V8.cidadeNE(x,z,h);/* Sete Selos: a planície da cidade (16e) */
+    if(V8.cidadeNE&&!cru)h=V8.cidadeNE(x,z,h);/* Aurelia: a planície da cidade (16e) */
     return h;};
   let hA=12;const rampa=t=>mix(hA,HK,clamp(t/AL,0,1))+(t>AL?-(t-AL)*.06:0)+(fbm(t*.04,3.3,2)-.5)*1.2;
   hA=_gl(A.x,A.z);
@@ -117,17 +117,17 @@
     if(dentro&&D>34&&d0<230)return _col(pos,r,zone);
     if(d0<230)for(const o of obstacles){const dx=pos.x-o.x,dz=pos.z-o.z,d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
     for(const L of solidos.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z;if(dx>4||dx<-4||dz>4||dz<-4)continue;const d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
-    if(V8.selosBate)V8.selosBate(pos,r);
-    if(D>9&&!(V8.selosPlano&&V8.selosPlano(pos.x,pos.z))){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
+    if(V8.aureliaBate)V8.aureliaBate(pos,r);
+    if(D>9&&!(V8.aureliaPlano&&V8.aureliaPlano(pos.x,pos.z))){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
-    /* o fim do mundo do nordeste: além de Sete Selos a serra fecha */
+    /* o fim do mundo do nordeste: além de Aurelia a serra fecha */
     const xm=F.x+600,zm=F.z-560;if(pos.x>xm)pos.x=xm;if(pos.z<zm)pos.z=zm;};
   /* o aperto da névoa: na estrada para de crescer, como ao sul */
   const _dv=V8.distVila;V8.distVila=(x,z)=>{if(!noNE(x,z))return _dv(x,z);const d=hyp(x,z),e=E.perto(x,z)[0];if(d<185&&e>30)return _dv(x,z);
-    const a=ss(150,215,d);const L=V8.abrigosNE&&V8.abrigosNE.some(q=>hyp(q.x-x,q.z-z)<16),urb=V8.emSelos&&V8.emSelos(x,z);
+    const a=ss(150,215,d);const L=V8.abrigosNE&&V8.abrigosNE.some(q=>hyp(q.x-x,q.z-z)<16),urb=V8.emAurelia&&V8.emAurelia(x,z);
     return mix(_dv(x,z),urb?40:L?50:104+34*ss(14,90,e)+(dayCycle.isNight?16*ss(5,30,e):0),a);};
 }
-/* abrigos e sinos da estrada de Sete Selos; 79 acende os fogos dos abrigos */
+/* abrigos e sinos da estrada de Aurelia; 79 acende os fogos dos abrigos */
 {const N=V8.nordeste,lado=N.lado,mK=N.iK*2;
  V8.abrigosNE=[['O Abrigo do Passo',mK+34,-11],['O Abrigo do Pasto',Math.round(N.LEN*.72),11]].map(([n,m,o])=>({n,o,...lado(m,o)}));
  V8.sinosNE=[N.iA*2+330,mK+620,N.LEN-560].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));

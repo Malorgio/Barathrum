@@ -465,5 +465,85 @@
   "lic": "publicdomain/zero",
   "dur": "61.354",
   "uso": "laço de 30 s, sem emenda: o silêncio da nave"
+ },
+ "ventodeserto": {
+  "id": 718973,
+  "titulo": "Chergui wind in Agadir",
+  "autor": "clement.bernardeau",
+  "url": "https://freesound.org/people/clement.bernardeau/sounds/718973/",
+  "lic": "publicdomain/zero",
+  "dur": "145.43"
+ },
+ "rajadadeserto": {
+  "id": 675710,
+  "titulo": "S41-20 Gusty desert wind.wav",
+  "autor": "craigsmith",
+  "url": "https://freesound.org/people/craigsmith/sounds/675710/",
+  "lic": "publicdomain/zero",
+  "dur": "21.562"
+ },
+ "areia": {
+  "id": 627055,
+  "titulo": "dust storm.m4a",
+  "autor": "samwd",
+  "url": "https://freesound.org/people/samwd/sounds/627055/",
+  "lic": "publicdomain/zero",
+  "dur": "133.654"
+ },
+ "rola": {
+  "id": 543501,
+  "titulo": "Turtle Dove",
+  "autor": "naturenotesuk",
+  "url": "https://freesound.org/people/naturenotesuk/sounds/543501/",
+  "lic": "publicdomain/zero",
+  "dur": "222.848"
+ },
+ "fonte": {
+  "id": 738777,
+  "titulo": "Fountain Babbling",
+  "autor": "CheatinSloth",
+  "url": "https://freesound.org/people/CheatinSloth/sounds/738777/",
+  "lic": "publicdomain/zero",
+  "dur": "28.7898"
+ },
+ "bazar": {
+  "id": 511005,
+  "titulo": "Khan El Khalili bazaar .wav",
+  "autor": "3bagbrew",
+  "url": "https://freesound.org/people/3bagbrew/sounds/511005/",
+  "lic": "publicdomain/zero",
+  "dur": "326.5"
+ },
+ "praia": {
+  "id": 543819,
+  "titulo": "BGSaSc Ocean Large Waves Pebble Beach Stones Rumble.wav",
+  "autor": "Profispiesser",
+  "url": "https://freesound.org/people/Profispiesser/sounds/543819/",
+  "lic": "publicdomain/zero",
+  "dur": "85.64"
+ },
+ "rochedo": {
+  "id": 620213,
+  "titulo": "Waves_Crashing_Rocks_IT.wav",
+  "autor": "uniuniversal",
+  "url": "https://freesound.org/people/uniuniversal/sounds/620213/",
+  "lic": "publicdomain/zero",
+  "dur": "212.5"
+ },
+ "maraberto": {
+  "id": 838666,
+  "titulo": "Sea waves on the rocks - Open sea",
+  "autor": "HarmonicMess",
+  "url": "https://freesound.org/people/HarmonicMess/sounds/838666/",
+  "lic": "publicdomain/zero",
+  "dur": "184.07"
+ },
+ "gaivota": {
+  "id": 630433,
+  "titulo": "Sea_Seagulls on cliff.wav",
+  "autor": "KaleidacousticsAudio",
+  "url": "https://freesound.org/people/KaleidacousticsAudio/sounds/630433/",
+  "lic": "publicdomain/zero",
+  "dur": "70.21"
  }
 }

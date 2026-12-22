@@ -1,4 +1,4 @@
-# Cinco cidades e nova vila
+# As cidades da província e Aldermere
 
 20/12/2026. As fases 1 e 2 e Salmoura estão no jogo; em Salmoura, a capela e as dezesseis casas têm interior. Planta: `previas/27-planta-vila-da-neblina.jpg`.
 
@@ -10,7 +10,7 @@ A arte conceitual e a planta baixa citadas no pedido não chegaram a esta conver
 |---|---|---|
 | Salmoura, sul, 2,6 km | pronta; inclinação típica 1%, a pior 17% | pronto; margem rasa de uns 25 m de largura, depois cai a 11 m de fundo |
 | Ferrugal, noroeste, 2,9 km | pronta | pronta: terraços, gente, interiores, galeria e chefe |
-| Sete Selos, nordeste, 3,0 km | pronta | pronta: cidade murada, gente, Casa dos Selos por dentro, porão e chefe |
+| Aurelia, nordeste, 3,0 km | pronta | pronta: cidade murada, gente, Basílica de Aurelia por dentro, porão e chefe |
 | Derradeira, oeste, 3,3 km | pronta | Fenda, Charneca, a cidade no morro, a gente, a cripta e o Ambrósio |
 | Ukhumar, sudeste, 3,2 km | pronta | Boca do Vento, Terra das Pedras em Pé, a mesa dos rostos, a gente, a quinta cabeça e o rosto sem dono |
 
@@ -52,7 +52,7 @@ Nomes e ofícios de moradores já existentes foram mantidos. Moradia de quem hoj
 | 2. Nova vila: praça, ruas, borda e casas | 100% por fora; 15 das 16 casas novas por dentro |
 | 6. Salmoura | 98%: cidade, catorze moradores (duas crianças), bancas, barco, capela e as dezesseis casas por dentro; falta o farol forte de longe e a chefe da capela |
 | 3. Ferrugal | estrada e exterior prontos |
-| 4, 5 e 7. Sete Selos, Derradeira, Ukhumar | prontas |
+| 4, 5 e 7. Aurelia, Derradeira, Ukhumar | prontas |
 | 8. Interiores, gente, rotina, noite | casas de morador abertas nas quatro cidades (19), além dos prédios da história; noite e névoa por cidade |
 | 9. Economia e caravana | caravana da estrada velha entre a vila e Salmoura no código (`85d-caravana.js`), sem teste no jogo |
 | 10. Auditoria, travessia, desempenho | 0% |
@@ -115,7 +115,7 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
 - Posto que caiu dentro de uma casa aumentada (o do Brás, dentro da padaria) vai para fora da parede mais próxima.
 - **Observação de um dia inteiro (21/12/2026):** uma janela de 25 s por hora, das 5h às 23h, com o jogador na vila.
   - **Antes da correção:** 49 rotas falhas. Quase todas vinham de apelidos repetidos entre as cidades.
-  - **Apelidos repetidos:** a vila e as cidades gravam no mesmo `V8.GENTE` e no mesmo `V8.corpoDe`. Por isso, Inês, Cosme e Berta de Derradeira, e Vasco e Tobias de Sete Selos, sobrescreviam os homônimos da vila, e Lino de Derradeira sobrescrevia o de Salmoura. O morador da vila ganhava a agenda e a descrição do outro: a Inês da vila tentava andar até Derradeira, e o taverneiro aparecia como "o homem que dorme do lado de fora".
+  - **Apelidos repetidos:** a vila e as cidades gravam no mesmo `V8.GENTE` e no mesmo `V8.corpoDe`. Por isso, Inês, Cosme e Berta de Derradeira, e Vasco e Tobias de Aurelia, sobrescreviam os homônimos da vila, e Lino de Derradeira sobrescrevia o de Salmoura. O morador da vila ganhava a agenda e a descrição do outro: a Inês da vila tentava andar até Derradeira, e o taverneiro aparecia como "o homem que dorme do lado de fora".
     - Os moradores das cidades ganharam apelidos únicos: `inespe`, `cosmepa`, `bertalinha`, `linocruz`, `vascocapa` e `tobiasselo`.
     - Cada cidade avisa no console se um apelido repetir no futuro.
   - **Portão do curral:** o mapa de passagem contava o portão fechado como parede, então Jeremias, dentro do curral, não achava rota para fora.
@@ -129,13 +129,13 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
     - A cidade era decidida pela praça onde o jogador estava, que só distinguia Salmoura e vila. Agora é a cidade do próprio morador.
     - A regra trocava o destino a cada 2 s e a rotina desfazia a troca 1 s depois. Agora a regra fica dentro da agenda, que a rotina relê.
   - **Testado no app copiado:**
-    - Depois da hora de medo, recolhidos: vila 29 de 39 (o resto tem papel de noite), Ferrugal 10 de 10, Derradeira 8 de 8, Ukhumar 8 de 8, Sete Selos 8 de 10 (fica a guarda da noite). Em Salmoura quase todos já recolhem antes, pela própria agenda.
+    - Depois da hora de medo, recolhidos: vila 29 de 39 (o resto tem papel de noite), Ferrugal 10 de 10, Derradeira 8 de 8, Ukhumar 8 de 8, Aurelia 8 de 10 (fica a guarda da noite). Em Salmoura quase todos já recolhem antes, pela própria agenda.
     - Com névoa fechada, Derradeira e Ukhumar recolhem 8 de 8 na hora da névoa, contra 0 com céu limpo.
     - Ao vivo na vila, às 18h36: 2 adultos em casa com céu limpo; 25 em casa e 7 a caminho com névoa. Console sem erros.
 
 ## As casas de quem mora, nas cidades (21/12/2026)
 
-- **19 casas abrem** (`88s-cidades-dentro.js`): 6 em Ferrugal, 6 em Sete Selos, 3 em Derradeira e 4 em Ukhumar. São as casas dos moradores, além dos prédios da história que já abriam (Casa do Turno, cantina, câmbio, Casa dos Selos, Casa de Receber, sineiro, oficina e casa dos presentes).
+- **19 casas abrem** (`88s-cidades-dentro.js`): 6 em Ferrugal, 6 em Aurelia, 3 em Derradeira e 4 em Ukhumar. São as casas dos moradores, além dos prédios da história que já abriam (Casa do Turno, cantina, câmbio, Basílica de Aurelia, Casa de Receber, sineiro, oficina e casa dos presentes).
   - **Marcação:** cada casa é marcada em `16c`, `16e`, `16g` e `16i`. A parede com vão e a luz de dentro vêm do construtor de cada cidade.
   - **Ukhumar:** as quatro casas ganharam o id que o morador procura (`c1` a `c4`), porque antes ele achava a casa pela lista das fechadas.
 - **Dentro:** cama no canto do fundo, mesa com banco, baú e prateleira com potes. Os móveis seguram o passo, e a câmera não sai pelas paredes nem pelo teto.
@@ -261,9 +261,9 @@ O Turno Perdido:
 - Vencido o turno, "Riscar o quinto" no quadro da câmara fecha a fila, rende o Giz de osso e muda o que Celina, Agostinho e Brígida lembram.
 - O estado fica no save: chefe vencido, quadro riscado e grade aberta.
 
-## Sete Selos
+## Aurelia
 
-### Estrada e chão (fase 1, `16d-nordeste.js` e `84c-estrada-selos.js`)
+### Estrada e chão (fase 1, `16d-nordeste.js` e `84c-estrada-aurelia.js`)
 
 O mesmo molde de Ferrugal, espelhado para o nordeste.
 
@@ -280,13 +280,13 @@ Medido no Mac, com o robô a 6,5 m/s:
 
 | Estrada | Média | Pior 10 s | Mediana |
 |---|---|---|---|
-| Sete Selos | 37,1 | 26,5 | 35,6 |
+| Aurelia | 37,1 | 26,5 | 35,6 |
 | Ferrugal | 33 | 23,1 | 31,9 |
 | Salmoura | 37,5 | 24,3 | — |
 
 O pé fica a 3 cm da fita da estrada em seis pontos, do m300 ao m2900. O único degrau, de 33% logo depois do Passo, foi alisado em 120 m.
 
-### A cidade (fase 2, `16e-selos.js` e `88j-selos.js`)
+### A cidade (fase 2, `16e-aurelia.js` e `88j-aurelia.js`)
 
 Cidade de planície, murada, num chão plano a 80 m.
 
@@ -298,12 +298,12 @@ Cidade de planície, murada, num chão plano a 80 m.
   - O chafariz seco, com sete canaletas e sete bicas de bronze.
   - Seis bancas.
   - Arcadas dos dois lados, com lojas no fundo.
-- **Casa dos Selos:** três andares e seis discos de bronze sobre a porta. O sétimo é de pedra lisa.
+- **Basílica de Aurelia:** três andares e seis discos de bronze sobre a porta. O sétimo é de pedra lisa.
 - **Torres de ardósia:**
   - Torre do Sino (30 m): o relógio só tem ponteiro de hora, e o sino bate as horas cheias, ouvido até 900 m.
   - Torre do Cofre (27 m): janelas gradeadas.
-- **Armazéns:** três, atrás da Casa dos Selos.
-- **Casas que abrem:** a Casa dos Selos e a casa de câmbio da rua, onde se compram e vendem créditos de Sete Selos (89h).
+- **Armazéns:** três, atrás da Basílica de Aurelia.
+- **Casas que abrem:** a Basílica de Aurelia e a casa de câmbio da rua, onde se compram e vendem créditos de Aurelia (89h).
 - **Ao todo:** cerca de 60 casas.
 - **Estrada:** a fita acaba na porta; dentro, o chão é o lajeado.
 
@@ -313,15 +313,15 @@ Testes no app copiado:
 - O portão barra às 23h e abre depois de bater.
 - O piso da praça fica na mesma altura do pé.
 
-FPS medido na mesma sessão, com o Mac mais ocupado que nas medições de antes: Sete Selos 30 a 34 (portão, rua, praça, arcada) e Ferrugal 31 a 37. Esconder a cidade inteira não muda o número: o peso é a vila e a mata vistas de longe.
+FPS medido na mesma sessão, com o Mac mais ocupado que nas medições de antes: Aurelia 30 a 34 (portão, rua, praça, arcada) e Ferrugal 31 a 37. Esconder a cidade inteira não muda o número: o peso é a vila e a mata vistas de longe.
 
-### A gente (fase 3, `88k-selos-gente.js`)
+### A gente (fase 3, `88k-aurelia-gente.js`)
 
 Dez moradores, no mesmo formato do elenco da vila.
 
 | Morador | Papel e lugar |
 |---|---|
-| Eufêmia | a Primeira Cadeira, na Casa dos Selos |
+| Eufêmia | a Primeira Cadeira, na Basílica de Aurelia |
 | Vasco | o Capitão da Guarda, no portão |
 | Bartolomeu | o Sineiro, na Torre do Sino |
 | Honório | o Guardião do Cofre, na Torre do Cofre |
@@ -339,9 +339,9 @@ Dez moradores, no mesmo formato do elenco da vila.
 
 Teste no app copiado: às 9h36 os dez estão nos postos. Às 23h12 oito estão em casa e os dois da noite estão do lado de fora.
 
-### Por dentro, o porão e o Sétimo Selo (fase 4, `88l-selos-porao.js`)
+### Por dentro, o porão e o Sétimo Selo (fase 4, `88l-aurelia-porao.js`)
 
-**A Casa dos Selos por dentro.** A mesa dos sete tem seis cadeiras e a do sétimo, na cabeceira, coberta de pano cinza. No fundo fica a porta com a sétima fechadura, que tem cera no lugar da chave.
+**A Basílica de Aurelia por dentro.** A mesa dos sete tem seis cadeiras e a do sétimo, na cabeceira, coberta de pano cinza. No fundo fica a porta com a sétima fechadura, que tem cera no lugar da chave.
 
 **O porão.** É uma zona própria, como a cripta e a masmorra: 16 m abaixo do chão, em x 1210, z −256, ao lado dos outros interiores. Tem:
 
@@ -364,16 +364,16 @@ O estado fica no save: se desceu, se venceu e se assinou.
 
 Teste no app copiado, todo o caminho:
 
-1. Entrar na Casa dos Selos e descer.
+1. Entrar na Basílica de Aurelia e descer.
 2. No porão, a parede segura.
 3. Quebrar o selo: três inimigos.
 4. Na metade da vida do chefe, cinco inimigos.
 5. Vencido o chefe, nenhum inimigo.
-6. Subir de volta para dentro da Casa dos Selos.
+6. Subir de volta para dentro da Basílica de Aurelia.
 
 ## Derradeira
 
-Derradeira é a última parada dos que tentaram sair juntos. Fica num morro baixo na beira da névoa da fronteira e não tem muralha. Mantém o mesmo molde de Sete Selos: as contas da estrada ficam em `16f-oeste.js` e o que se vê em `84d-estrada-derradeira.js`; a planta da cidade fica em `16g-derradeira.js` e a obra em `88m-derradeira.js`.
+Derradeira é a última parada dos que tentaram sair juntos. Fica num morro baixo na beira da névoa da fronteira e não tem muralha. Mantém o mesmo molde de Aurelia: as contas da estrada ficam em `16f-oeste.js` e o que se vê em `84d-estrada-derradeira.js`; a planta da cidade fica em `16g-derradeira.js` e a obra em `88m-derradeira.js`.
 
 ### Onde fica
 
@@ -475,7 +475,7 @@ O povo que chegou antes da névoa, seguindo as pedras. A cidade fica numa mesa b
 
 A cunha vai de 86° a 160°.
 
-- **Lado do nordeste:** o setor de Sete Selos (16d) acaba na linha z 40, que corta entre 91° e 96°, e não em 98°. Por isso Ukhumar começa em 86°, sem fresta.
+- **Lado do nordeste:** o setor de Aurelia (16d) acaba na linha z 40, que corta entre 91° e 96°, e não em 98°. Por isso Ukhumar começa em 86°, sem fresta.
 - **Lado de Salmoura:** ao sul de z 186 a base é o chão de Salmoura (15).
 - **Chão perto da estrada:** no chão de Salmoura (z > 215, x < 1075), cada célula fica com a estrada que tem o centro dela (84 e 84e). Antes, as duas desenhavam e o calçamento da Boca aparecia em três faixas.
 - **Chão de longe:** a malha de longe de Ukhumar não desenha onde a de Salmoura já desenha.
@@ -545,14 +545,14 @@ O resultado fica no save.
 
 ### Câmbio
 
-O câmbio de Sete Selos, de Derradeira e de Ukhumar agora pega o sistema de moedas (89h) na hora do uso. Antes, as cidades carregavam antes do 89h, e o botão de trocar não aparecia.
+O câmbio de Aurelia, de Derradeira e de Ukhumar agora pega o sistema de moedas (89h) na hora do uso. Antes, as cidades carregavam antes do 89h, e o botão de trocar não aparecia.
 
 ### Testes no app copiado
 
 - **Estrada e cidade:** carregam com 3.188 m de estrada, 44 casas e 8 moradores. A rampa máxima é 0,285, e o chão encontra a mesa sem degrau.
 - **Colisões:** a casa fechada segura o jogador a 5,05 m do centro (a meia profundidade dela é 4,5 m), e o lago também segura.
 - **Casa dos presentes:** o gesto libera a compra, que dá 1 presente por 25 cobres.
-- **O câmbio** aparece em Sete Selos e em Derradeira.
+- **O câmbio** aparece em Aurelia e em Derradeira.
 - **Moradores:** às 9h30 os oito estão no posto; às 22h30 os oito estão recolhidos.
 - **Quinta cabeça:**
   - entrar funciona;
@@ -560,6 +560,6 @@ O câmbio de Sete Selos, de Derradeira e de Ukhumar agora pega o sistema de moed
   - quando ele morre, sobra 0, e a saída funciona;
   - dar o rosto também funciona, e o save registra.
 - **Console:** sem erros.
-- **FPS:** a medida comparou as cidades entre si, com o app atrás de outras janelas. Ukhumar mediu de 12,5 a 14,7, Sete Selos 12,5, Derradeira 11,8 e a vila 8,6. Falta medir com a janela na frente.
+- **FPS:** a medida comparou as cidades entre si, com o app atrás de outras janelas. Ukhumar mediu de 12,5 a 14,7, Aurelia 12,5, Derradeira 11,8 e a vila 8,6. Falta medir com a janela na frente.
 
 Prévias: 73 (Boca do Vento), 74 (Terra das Pedras em Pé), 75 (praça e lago).

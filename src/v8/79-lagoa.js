@@ -108,18 +108,44 @@
    mad.push([...entre(V(-70,F0(-70,155)+.2,155),V(-62.5,F0(-64,158)+3.2,159.4),.26,.16,8),.35]);for(let i=0;i<6;i++){const x=-55.4+i*.75,z=146.4+i*.5,y=F0(x,z);for(const s of[-1,1])mad.push([...entre(V(x,y-.1,z),V(x+s*.55,y+1.0-i*.08,z+s*1.0),.08,.05,5),.35]);}mad.push([...entre(V(-56.2,F0(-56,146),145.8),V(-51,F0(-51,149),149.4),.12,.09,6),.35]);}
 
   /* ================= O LUME DA MARGEM: alguém esteve aqui ================= */
-  const px0=hx,pz0=hz;{const y=hy;for(let i=0;i<9;i++){const a=i*.698;pedra.push([V8.boulder,M4(px0+Math.cos(a)*.72,y+.06,pz0+Math.sin(a)*.72,R()*3,R()*3,0,.20+R()*.06,.17,.19),.6+R()*.3]);}
+  const px0=hx,pz0=hz;{const y=hy;for(let i=0;i<13;i++){const a=i*.4833+R()*.08;pedra.push([V8.boulder,M4(px0+Math.cos(a)*1.0,y+.08,pz0+Math.sin(a)*1.0,R()*3,R()*3,0,.27+R()*.07,.21,.25),.6+R()*.3]);}
    for(let i=0;i<7;i++){const a=i*.9;mad.push([...entre(V(px0+Math.cos(a)*.52,y+.05,pz0+Math.sin(a)*.52),V(px0-Math.cos(a)*.05,y+.36,pz0-Math.sin(a)*.05),.06,.045,6),.14]);}
    for(let i=0;i<3;i++){const a=i*2.094+.5;mad.push([...entre(V(px0+Math.cos(a)*.95,y,pz0+Math.sin(a)*.95),V(px0+Math.cos(a)*.03,y+1.75,pz0+Math.sin(a)*.03),.035,.028,6),.5]);}ferro.push([...entre(V(px0,y+1.68,pz0),V(px0,y+1.06,pz0),.010,.010,4),1]);}
   const panela=junta([[new THREE.SphereGeometry(.27,18,10,0,6.3,1.25,1.9),M4(px0,hy+.88,pz0),.5],[new THREE.TorusGeometry(.255,.022,6,20),M4(px0,hy+.96,pz0,Math.PI/2),.5],[new THREE.CircleGeometry(.24,18),M4(px0,hy+.90,pz0,-Math.PI/2),.35]],ferroM,'lagoa');
   /* manta, roupa no varal, trouxa, tocha: cada um é um objeto próprio */
   const dobra=(w,h,sx,sy,f)=>{const g=new THREE.PlaneGeometry(w,h,sx,sy),p=g.attributes.position;for(let i=0;i<p.count;i++)f(p,i);g.computeVertexNormals();return g;};
-  const mx=px0+1.7,mz=pz0-.9;pano.push([dobra(1.7,.95,18,10,(p,i)=>{const x=p.getX(i),y=p.getY(i);p.setZ(i,.05+V8.fbm(x*2.6+3,y*3+1,3)*.16*(1-Math.abs(x)));}),M4(mx,groundH(mx,mz)+.02,mz,-Math.PI/2,0,.4),.30]);
-  mad.push([...entre(V(mx-1.0,groundH(mx,mz)+.17,mz+1.15),V(mx+.9,groundH(mx,mz)+.17,mz+.75),.19,.17,9),.42]);
-  const vx=px0-1.9,vz=pz0-1.4,vy=groundH(vx,vz);mad.push([...entre(V(vx-.85,vy-.2,vz),V(vx-.8,vy+1.75,vz+.05),.05,.04,6),.5],[...entre(V(vx+.85,vy-.2,vz-.1),V(vx+.8,vy+1.7,vz-.05),.05,.04,6),.5]);corda.push([...entre(V(vx-.82,vy+1.66,vz+.05),V(vx+.82,vy+1.62,vz-.05),.012,.012,4),1]);
+  /* ---- o acampamento do Seu Tomé: abrigo de lona a leste, tronco ao sul, varal perto da água, lenha, lampião na estrada ---- */
+  const gy=(x,z)=>groundH(x,z),CAMP=V8.acampa={abrigo:[px0+3.6,pz0+.2],tronco:[px0,pz0-2.35],tome:[px0+.15,pz0-1.75]};
+  {/* abrigo: dois esteios com forquilha, cumeeira, lona caída até o chão atrás, estacas */
+   const[ax,az]=CAMP.abrigo,fx=ax-1.05,bx=ax+1.15,z0=az-1.75,z1=az+1.75,yA=Math.max(gy(fx,z0),gy(fx,z1)),H=2.05;
+   for(const z of[z0,z1]){mad.push([...entre(V(fx,gy(fx,z)-.3,z),V(fx+.02,yA+H+.18,z),.075,.06,7),.5]);for(const s of[-1,1])mad.push([...entre(V(fx,yA+H-.05,z),V(fx+s*.13,yA+H+.28,z),.035,.03,5),.5]);}
+   mad.push([...entre(V(fx-.02,yA+H+.02,z0-.45),V(fx-.02,yA+H+.02,z1+.45),.07,.065,8),.45]);
+   const yb=gy(bx,az),c=V((fx+bx)/2,(yA+H+yb+.06)/2,az),up=V(fx-bx,yA+H-yb-.06,0),L=up.length();up.normalize();const ax3=V(0,0,1),nz=new THREE.Vector3().crossVectors(ax3,up).normalize();
+   const lona=dobra(3.9,L+.15,22,12,(p,i)=>{const x=p.getX(i),y=p.getY(i),q=1-(2*y/L)**2;p.setZ(i,-.13*q*(1-.25*Math.abs(x)/1.95)+V8.fbm(x*2.2+1,y*2.6+3,3)*.07+(Math.abs(x)>1.8?.04:0));});
+   pano.push([lona,new THREE.Matrix4().makeBasis(ax3,up,nz).setPosition(c),.34]);
+   for(const z of[z0-.2,az,z1+.2]){mad.push([...entre(V(bx+.25,gy(bx,z)-.25,z),V(bx+.08,gy(bx,z)+.32,z),.03,.025,5),.45]);corda.push([...entre(V(bx+.05,gy(bx,z)+.08,z),V(bx+.22,gy(bx,z)+.3,z),.008,.008,4),1]);}
+   /* cama: palha, manta dobrada, rolo de cobertor */
+   const cx=ax+.15;pano.push([dobra(1.05,2.3,10,18,(p,i)=>{const x=p.getX(i),y=p.getY(i);p.setZ(i,.06+V8.fbm(x*3+5,y*2.2,3)*.08*(1-Math.abs(x)));}),M4(cx,gy(cx,az)+.04,az,-Math.PI/2,0,0),.5]);
+   mad.push([...entre(V(cx-.45,gy(cx,az)+.17,az-1.0),V(cx+.45,gy(cx,az)+.17,az-1.05),.17,.16,10),.34]);
+   obstacles.push({x:fx,z:z0,r:.25},{x:fx,z:z1,r:.25},{x:bx-.3,z:az,r:.9},{x:ax,z:z0+.5,r:.4},{x:ax,z:z1-.5,r:.4});}
+  {/* tronco de sentar, ao sul do fogo, e outro tombado a oeste */
+   const[tx0,tz0]=CAMP.tronco;mad.push([...entre(V(tx0-1.35,gy(tx0-1.35,tz0)+.2,tz0+.06),V(tx0+1.35,gy(tx0+1.35,tz0)+.2,tz0-.06),.25,.22,11),.4]);obstacles.push({x:tx0-.8,z:tz0,r:.45},{x:tx0+.8,z:tz0,r:.45});
+   const wx=px0-2.5,wz=pz0+.9;mad.push([...entre(V(wx-.2,gy(wx,wz-1.1)+.18,wz-1.1),V(wx+.15,gy(wx,wz+1.0)+.18,wz+1.0),.2,.18,10),.36]);obstacles.push({x:wx,z:wz,r:.6});
+   /* bengala do velho, encostada no tronco */
+   mad.push([...entre(V(tx0+1.1,gy(tx0+1.1,tz0)+.02,tz0+.35),V(tx0+1.32,gy(tx0+1.32,tz0)+1.02,tz0-.05),.025,.022,6),.65]);}
+  {/* lenha empilhada e o cepo com o machado */
+   const lx=px0+3.9,lz=pz0-2.7;for(let j=0;j<3;j++)for(let i=0;i<4-j;i++){const z=lz-.6+i*.4+j*.2,y=gy(lx,lz)+.13+j*.23;mad.push([...entre(V(lx-.55,y,z),V(lx+.55,y,z+(R()-.5)*.06),.11,.1,7),.3+R()*.2]);}
+   const sx=px0+2.2,sz=pz0-3.4;mad.push([...entre(V(sx,gy(sx,sz)-.1,sz),V(sx,gy(sx,sz)+.42,sz),.3,.27,10),.45]);mad.push([...entre(V(sx+.02,gy(sx,sz)+.4,sz),V(sx+.35,gy(sx,sz)+1.0,sz+.15),.03,.025,6),.6]);ferro.push([tab,M4(sx+.05,gy(sx,sz)+.46,sz+.02,0,.4,-.5,.04,.16,.2),.7]);
+   obstacles.push({x:lx,z:lz,r:.8},{x:sx,z:sz,r:.35});}
+  {/* lampião num esteio, na beira da estrada: é ele que se vê do píer */
+   const lx=px0-3.1,lz=pz0-5.2,ly=gy(lx,lz);mad.push([...entre(V(lx,ly-.3,lz),V(lx,ly+2.3,lz),.07,.055,7),.5],[...entre(V(lx,ly+2.15,lz),V(lx+.55,ly+2.15,lz),.035,.035,5),.5]);
+   ferro.push([...entre(V(lx+.5,ly+2.12,lz),V(lx+.5,ly+1.92,lz),.008,.008,4),1],[new THREE.CylinderGeometry(.07,.1,.24,6,1,true),M4(lx+.5,ly+1.78,lz),.6],[new THREE.ConeGeometry(.11,.1,6),M4(lx+.5,ly+1.94,lz),.6]);
+   luzes.push(V8.fogo(lx+.5,ly+1.68,lz,.11,4,10));obstacles.push({x:lx,z:lz,r:.2});}
+  const mx=CAMP.abrigo[0]+.15,mz=CAMP.abrigo[1];
+  const vx=px0+2.6,vz=pz0+4.4,vy=groundH(vx,vz);mad.push([...entre(V(vx-.85,vy-.2,vz),V(vx-.8,vy+1.75,vz+.05),.05,.04,6),.5],[...entre(V(vx+.85,vy-.2,vz-.1),V(vx+.8,vy+1.7,vz-.05),.05,.04,6),.5]);corda.push([...entre(V(vx-.82,vy+1.66,vz+.05),V(vx+.82,vy+1.62,vz-.05),.012,.012,4),1]);obstacles.push({x:vx-.82,z:vz,r:.15},{x:vx+.82,z:vz,r:.15});
   const ob=V8.lagoaObj={};
   const roupaM=panoM;ob.roupa=junta([[dobra(.74,1.0,14,14,(p,i)=>{const x=p.getX(i),y=p.getY(i);p.setX(i,x*(y>.22?1.25:.82+.1*(-y)));p.setZ(i,Math.sin(x*19)*.03*(.6-y)+.03);}),M4(vx-.12,vy+1.12,vz),.42],[dobra(.40,.9,10,12,(p,i)=>{const x=p.getX(i),y=p.getY(i);p.setZ(i,Math.sin(x*26)*.025*(.6-y));}),M4(vx+.55,vy+1.18,vz-.03),.26]],roupaM,'lagoa');
-  const tx=px0+.2,tz=pz0+2.1,ty=groundH(tx,tz);ob.trouxa=junta([[new THREE.SphereGeometry(.30,18,12),M4(tx,ty+.20,tz,0,0,0,1.15,.78,1),.30],[new THREE.TorusGeometry(.08,.035,6,12),M4(tx,ty+.45,tz,Math.PI/2),.24],[new THREE.ConeGeometry(.12,.2,9),M4(tx+.08,ty+.54,tz,.3,0,-.6),.30],[new THREE.ConeGeometry(.11,.18,9),M4(tx-.08,ty+.53,tz,-.2,0,.7),.30]],panoM,'lagoa');
+  const tx=mx-.05,tz=mz+.55,ty=groundH(tx,tz)+.08;ob.trouxa=junta([[new THREE.SphereGeometry(.30,18,12),M4(tx,ty+.20,tz,0,0,0,1.15,.78,1),.30],[new THREE.TorusGeometry(.08,.035,6,12),M4(tx,ty+.45,tz,Math.PI/2),.24],[new THREE.ConeGeometry(.12,.2,9),M4(tx+.08,ty+.54,tz,.3,0,-.6),.30],[new THREE.ConeGeometry(.11,.18,9),M4(tx-.08,ty+.53,tz,-.2,0,.7),.30]],panoM,'lagoa');
   const qx=LAGOA.px-1.0,qz=114.2,qy=deckY;ob.tocha=junta([[...entre(V(qx,qy-.2,qz),V(qx+.16,qy+1.12,qz+.05),.035,.04,7),.45],[new THREE.SphereGeometry(.085,10,8),M4(qx+.17,qy+1.15,qz+.05,0,0,0,1,1.35,1),.16]],madM,'lagoa');
   mad.push([tab,M4(qx-.12,qy+.35,qz,0,0,0,.16,1.1,.16),.45]);
   V8.lagoaOnde={roupa:[vx,vz],trouxa:[tx,tz],tocha:[qx,qz],panela:[px0,pz0]};
@@ -127,7 +153,7 @@
   /* ================= ESTRADA ESTREITA ================= */
   const E=V8.estrada,ESP=[];
   {const tr=[[],[],[],[],[],[],[]],pos=(q,s)=>{const i=clamp(q*130|0,1,129),a=E.pts[i],b=E.pts[i+1],dx=b.x-a.x,dz=b.z-a.z,l=hyp(dx,dz);return[a.x-dz/l*s,a.z+dx/l*s];};
-   const planta=(x,z,s,k,r=.5)=>{if(lagoaRaio(x,z)<LAGOA.r+3.2||E.em(x,z)[0]<2.5||hyp(x-px0,z-pz0)<4.2||hyp(x-vx,z-vz)<2||ESP.some(e=>hyp(e[0]-x,e[1]-z)<1.9))return;ESP.push([x,z]);tr[k].push([x,z,s]);obstacles.push({x,z,r:r*s});};
+   const planta=(x,z,s,k,r=.5)=>{if(lagoaRaio(x,z)<LAGOA.r+3.2||E.em(x,z)[0]<2.5||hyp(x-px0-1.2,z-pz0)<8.6||hyp(x-vx,z-vz)<2||ESP.some(e=>hyp(e[0]-x,e[1]-z)<1.9))return;ESP.push([x,z]);tr[k].push([x,z,s]);obstacles.push({x,z,r:r*s});};
    for(let i=0;i<104;i++){const q=.03+R()*.60,s=(R()<.5?-1:1)*(2.7+R()*R()*13),[x,z]=pos(q,s);if(x>-44&&z<74)continue;planta(x,z,.72+R()*.6,R()<.72?4+(R()*3|0):R()*4|0);}
    for(let i=0;i<86;i++){const a=R()*6.28,d=LAGOA.r+4+R()*R()*20,x=LAGOA.x+Math.cos(a)*d,z=LAGOA.z+Math.sin(a)*d;if(Math.abs(x+60)<4&&z<114)continue;planta(x,z,.75+R()*.7,R()<.66?4+(R()*3|0):R()*4|0);}
    const B=V8.bosque;for(let k=0;k<4;k++)if(tr[k].length)B.bySector(tr[k],b=>B.inst(B.dead[k].g,B.barkM,b.map(([s])=>B.spotM(s[0],s[1],s[2]*.95,R()*6.28))));for(let k=0;k<3;k++)if(tr[4+k].length)B.bySector(tr[4+k],b=>{const ms=b.map(([s])=>B.spotM(s[0],s[1],s[2],R()*6.28,.9+R()*.3));B.inst(B.pines[k].t,B.barkM,ms);B.inst(B.pines[k].f,B.pineM,ms);});
@@ -157,7 +183,7 @@
   BONFIRES.push({x:px0,z:pz0,name:'o lume da lagoa'});
   PLACES.push({id:'lagoa',name:'a lagoa da revelação',x:LAGOA.x,z:LAGOA.z-6,r:40});
   AREAS.unshift({id:'lagoa',name:'Lagoa da Revelação',x0:-100,x1:-30,z0:106,z1:182});
-  Object.assign(LORE,{lagoa:{t:'A trouxa com o meu nó',x:'Um nó de três voltas, do jeito que só eu dou. Dentro, um sino de criança sem badalo. Alguém me trouxe até aqui, acendeu o lume e foi embora antes que eu subisse.'},alminha:{t:'Nomes na beira da estrada',x:'Riscaram os nomes em fila, do mais velho ao mais novo. O último ainda tem pó de pedra dentro da letra. Faltam dois para acabar a laje.'}});
+  Object.assign(LORE,{lagoa:{t:'A trouxa com o meu nó',x:'Um nó de três voltas, do jeito que só eu dou. Dentro, um sino de criança sem badalo. O Seu Tomé jura que só achou a trouxa na beira. Ele conta tudo pela metade.'},alminha:{t:'Nomes na beira da estrada',x:'Riscaram os nomes em fila, do mais velho ao mais novo. O último ainda tem pó de pedra dentro da letra. Faltam dois para acabar a laje.'}});
   let tL=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const dz=hyp(player.pos.x-LAGOA.x,player.pos.z-LAGOA.z),on=player.zone==='vila'&&dz<150;V8.lagoa.visible=on;V8.chamas.visible=player.zone==='vila';tL+=dt;
     if(!on)return;const S=V8.S,w=weather.cur,ch=Math.max(.35,1-w.rainAmt*.5);AU.nev.value.copy(scene.fog.color);AU.dens.value=scene.fog.density;AU.ceu.value.copy(S.top).multiplyScalar(1.2);AU.hor.value.copy(S.hor);AU.lua.value.copy(dayCycle.sunElev>-.04?dayCycle.sunDir:dayCycle.moonDir);AU.luaC.value.copy(S.dir).multiplyScalar((1-ss(.35,1,V8.cover))*(dayCycle.sunElev>-.04?1.6:.5));AU.est.value=starMat.opacity;AU.fk.value=ch*mix(.35,1,dayCycle.darkness);
     luzes.forEach((l,i)=>l.intensity=l.userData.b*ch*(1+.12*Math.sin(t*(9+i)+i)+.08*Math.sin(t*(21+i*3))));

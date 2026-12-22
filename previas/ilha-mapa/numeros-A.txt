@@ -1,0 +1,47 @@
+plano A
+km [15, 9.99]
+terra_km2 95.1
+costa_principal_km 99.4
+costa_total_km 146.9
+ilhas_maiores 4
+ilhotas 50
+costa_lisa {'janelas': 1540, 'lisas': 5, 'pior_m': 42, 'onde': [-31, -4400]}
+parte {'gelo': 18.6, 'pinho': 15, 'mata': 5.5, 'capim': 11.9, 'seco': 12.5, 'cinza': 11.8, 'brejo': 15.2, 'areia': 9.5}
+vizinhos {'gelo-pinho': 758, 'pinho-seco': 292, 'cinza-seco': 379, 'capim-pinho': 429, 'capim-cinza': 126, 'brejo-capim': 299, 'capim-mata': 460, 'capim-seco': 112, 'mata-pinho': 16, 'mata-seco': 138, 'brejo-mata': 26, 'areia-seco': 314}
+troca_dura 6.2
+clima
+   gelo {'graus': -0.3, 'umidade': 0.55, 'altura': 181, 'agua_no_chao': 57}
+   pinho {'graus': 3, 'umidade': 0.43, 'altura': 147, 'agua_no_chao': 33}
+   mata {'graus': 7.2, 'umidade': 0.33, 'altura': 164, 'agua_no_chao': 19}
+   capim {'graus': 10, 'umidade': 0.47, 'altura': 68, 'agua_no_chao': 24}
+   seco {'graus': 6.8, 'umidade': 0.24, 'altura': 124, 'agua_no_chao': 14}
+   cinza {'graus': 4.9, 'umidade': 0.38, 'altura': 66, 'agua_no_chao': 26}
+   brejo {'graus': 11.3, 'umidade': 0.79, 'altura': 41, 'agua_no_chao': 37}
+   areia {'graus': 12.5, 'umidade': 0.12, 'altura': 52, 'agua_no_chao': 5}
+cidades
+   Aldermere {'mar_m': 3351, 'arredor': {'pinho': 42, 'capim': 35, 'mata': 14, 'gelo': 8}}
+   Ferrugal {'mar_m': 1795, 'arredor': {'pinho': 68, 'gelo': 31}}
+   Aurelia {'mar_m': 1664, 'arredor': {'gelo': 5, 'pinho': 29, 'seco': 42, 'cinza': 24}}
+   Derradeira {'mar_m': 1720, 'arredor': {'capim': 49, 'brejo': 26, 'pinho': 15, 'mata': 10}}
+   Salmoura {'mar_m': 1319, 'arredor': {'capim': 93, 'mata': 7}}
+   Ukhumar {'mar_m': 1439, 'arredor': {'seco': 41, 'areia': 59}}
+   Hrafnvik {'mar_m': 356, 'arredor': {'gelo': 49, 'pinho': 17, 'mar': 34}}
+estradas
+   Aldermere a Salmoura {'km': 2.6, 'min': 10, 'no_mar': 0, 'rampa': 0.14, 'reto_m': 120, 'passa': 'capim'}
+   Aldermere a Ferrugal {'km': 2.9, 'min': 11, 'no_mar': 0, 'rampa': 0.3, 'reto_m': 119, 'passa': 'capim>pinho>gelo>pinho'}
+   Aldermere a Aurelia {'km': 2.9, 'min': 11, 'no_mar': 0, 'rampa': 0.27, 'reto_m': 719, 'passa': 'capim>pinho>seco'}
+   Aldermere a Derradeira {'km': 3.3, 'min': 13, 'no_mar': 0, 'rampa': 0.18, 'reto_m': 631, 'passa': 'capim>pinho>capim>mata>capim>mata>capim'}
+   Aldermere a Ukhumar {'km': 3.2, 'min': 12, 'no_mar': 0, 'rampa': 0.22, 'reto_m': 329, 'passa': 'capim>mata>seco>areia'}
+   Aurelia a Hrafnvik (nova) {'km': 5, 'min': 19, 'no_mar': 0, 'rampa': 0.42, 'reto_m': 156, 'passa': 'seco>cinza>seco>pinho>gelo'}
+   Aurelia a Ukhumar (nova) {'km': 6.9, 'min': 27, 'no_mar': 0, 'rampa': 0.82, 'reto_m': 338, 'passa': 'seco>cinza>seco>mata>seco>areia'}
+   Salmoura a Ukhumar (nova) {'km': 4.1, 'min': 16, 'no_mar': 0, 'rampa': 0.8, 'reto_m': 289, 'passa': 'capim>mata>capim>seco>areia'}
+   Derradeira a Ferrugal (nova) {'km': 2.7, 'min': 10, 'no_mar': 0, 'rampa': 0.59, 'reto_m': 356, 'passa': 'capim>pinho'}
+   Derradeira a Salmoura, pelo brejo (nova) {'km': 5.1, 'min': 20, 'no_mar': 0, 'rampa': 0.78, 'reto_m': 842, 'passa': 'capim>mata>capim>brejo>capim'}
+trilhas
+   trilha do gelo {'km': 12.1, 'min': 47, 'no_mar': 0, 'rampa': 1.92, 'reto_m': 498, 'passa': 'pinho>gelo'}
+   trilha da baía de seixo {'km': 2.4, 'min': 9, 'no_mar': 0, 'rampa': 0.87, 'reto_m': 336, 'passa': 'capim'}
+   trilha do farol {'km': 4.9, 'min': 19, 'no_mar': 0, 'rampa': 0.54, 'reto_m': 407, 'passa': 'areia'}
+   estrada da ponte {'km': 4.3, 'min': 16, 'no_mar': 0, 'rampa': 0.42, 'reto_m': 107, 'passa': 'seco>cinza'}
+   subida da caldeira {'km': 0.7, 'min': 3, 'no_mar': 0, 'rampa': 0.7, 'reto_m': 87, 'passa': 'cinza'}
+ruinas_no_mar []
+chao_de_hoje {'pontos': 1862, 'mudam': 12, 'maior_m': 14}

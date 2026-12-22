@@ -71,7 +71,7 @@ class V8Geo{
     blob(g,0,0,10,1);blob(g,3,4,18,1);blob(g,9.5,8,5,1);blob(g,25,-7,8,0.9);blob(g,0,-34,9,0.8);blob(g,135,-100,26,0.8);blob(g,92,30,13,0.6);
     blob(g,-104,-82,8,0.7);blob(g,16,140,7,0.8);blob(g,-96,78,7,0.8);});
   /* a pedra nasce cheia na praça e vai rareando até o portão: só as três ruas largas chegam lá */
-  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|selos/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
+  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|aurelia/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
      for(let i=1;i<L.length;i++){d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);if(!noAnel(L[i][0],L[i][1]))break;const a=.95*V8.ss(lim,lim*.55,d);if(a<.04)break;
        g.globalAlpha=a;g.lineWidth=r.w*(.80+V8.fbm(L[i][0]*.23,L[i][1]*.23,3)*.40)*K;g.beginPath();g.moveTo(X(L[i-1][0]),X(L[i-1][1]));g.lineTo(X(L[i][0]),X(L[i][1]));g.stroke();}}
     g.globalAlpha=.96;g.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.28318,q=.93+V8.fbm(Math.cos(a)*2+5,Math.sin(a)*2+5,3)*.16;g.lineTo(X(PRACA.x+Math.cos(a)*PRACA.rx*q),X(PRACA.z+Math.sin(a)*PRACA.rz*q));}g.fill();g.globalAlpha=1;
@@ -106,6 +106,18 @@ class V8Geo{
     const fx=u-i,fz=v-j,k=j*S1+i,h00=H[k],h10=H[k+1],h01=H[k+S1],h11=H[k+S1+1];
     return fz>=fx?h00+fz*(h01-h00)+fx*(h11-h01):h00+fx*(h10-h00)+fz*(h11-h10);};
   {const _gl=groundH;groundH=function(x,z){const h=V8.chaoVisto(x,z);return h===null?_gl(x,z):h;};V8.groundLiso=_gl;}
+  /* leito de seixo: pedras roladas de tamanho desigual, cada uma recortada da foto da rocha (rock_wall_08).
+     Desenhado uma vez, repete sem emenda; as pedras soltas de verdade vêm por cima, em 84f */
+  {const S=512,cv=document.createElement('canvas');cv.width=cv.height=S;const t=V8.seixoT=new THREE.CanvasTexture(cv);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=aniso;
+   const g=cv.getContext('2d');g.fillStyle='#6b6963';g.fillRect(0,0,S,S);
+   const im=new Image();im.onload=()=>{const a=document.createElement('canvas');a.width=a.height=S;const q=a.getContext('2d');q.drawImage(im,0,0,S,S);const F=q.getImageData(0,0,S,S).data,O=g.createImageData(S,S),D=O.data,r=V8.rnd(808);
+     for(let i=0;i<S*S;i++){const li=(F[i*4]+F[i*4+1]+F[i*4+2])/3*.36+14;D[i*4]=li*1.02;D[i*4+1]=li;D[i*4+2]=li*.95;D[i*4+3]=255;}
+     /* da miúda para a graúda, uma pousada na outra, com a sombra do contato embaixo */
+     const LV=[[2600,3.5,6],[900,6,10.5],[230,10,17],[34,17,27]];for(const[n,r0,r1]of LV)for(let z=0;z<n;z++){const R=r0+(r1-r0)*r()*r(),e=.62+r()*.33,an=r()*3.14,co=Math.cos(an),si=Math.sin(an),cx=r()*S,cy=r()*S,ex=2+r()*.7,ox=r()*S|0,oy=r()*S|0,tn=r(),v=.70+r()*.44,w1=r()*6.28,w2=r()*6.28,T=tn>.965?[1.5,1.47,1.40]:tn>.84?[1.10,.99,.88]:tn>.5?[.93,.98,1.03]:[1,.99,.96],B=Math.ceil(R*1.32);
+       for(let y=-B;y<=B;y++)for(let x=-B;x<=B;x++){const A=Math.abs(x*co+y*si)/R,C=Math.abs(y*co-x*si)/(R*e),th=Math.atan2(y,x),d=Math.pow(Math.pow(A,ex)+Math.pow(C,ex),1/ex)*(1+.045*Math.sin(th*2+w1)+.03*Math.sin(th*3+w2));if(d>1.24)continue;
+         const X=((cx+x|0)+S)%S,Y=((cy+y|0)+S)%S,i=(Y*S+X)*4;if(d>1){const k=.52+.48*(d-1)/.24;D[i]*=k;D[i+1]*=k;D[i+2]*=k;continue;}
+         const n4=(((Y+oy)%S)*S+(X+ox)%S)*4,li=(F[n4]+F[n4+1]+F[n4+2])/3,K=v*(.60+.50*Math.sqrt(1-d*d*.92)-(x*.7+y)/R*.10);for(let c=0;c<3;c++)D[i+c]=Math.min(255,(li*.62+52)*T[c]*K);}}
+     g.putImageData(O,0,0);t.needsUpdate=true;};im.src=V8_TEX.rock_wall_08_diff;}
   const tMat=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});
   const tU={sp:{value:splat},mD:{value:TX.mudD},mN:{value:TX.mudN},gD:{value:TX.gD},cD:{value:TX.cobD},cN:{value:TX.cobN},
     rD:{value:TX.rockD},rN:{value:TX.rockN},nz:{value:V8.noiseTex},uWet:{value:0}};
@@ -152,7 +164,8 @@ class V8Geo{
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=tR;')
     .replace('#include <normal_fragment_maps>',`vec3 wn=normalize(vWN);vec3 tt=normalize(vec3(1.0,0.0,0.0)-wn*wn.x);vec3 bb=cross(wn,tt);
       normal=normalize((viewMatrix*vec4(normalize(tt*tN.x+bb*tN.y+wn*tN.z),0.0)).xyz);`);
-    if(longe){sh.vertexShader=sh.vertexShader.replace('attribute vec3 aMix;','attribute vec3 aMix;attribute vec3 aSp;varying vec3 vSp;').replace('vMix=aMix;','vMix=aMix;vSp=aSp;');
+    if(longe){sh.uniforms.sx={value:V8.seixoT};sh.fragmentShader=sh.fragmentShader.replace('uniform float uWet;vec3 tN;','uniform float uWet;uniform sampler2D sx;vec3 tN;').replace('float flatK=smoothstep(0.965',`float bW=smoothstep(1.02,1.75,vMix.z+(n2-0.5)*0.5)*(1.0-rW*0.8);if(bW>0.0){vec3 s1=textureGrad(sx,w*0.42,gx*0.42,gy*0.42).rgb,s2=textureGrad(sx,mat2(0.8,0.6,-0.6,0.8)*w*0.27+0.31,mat2(0.8,0.6,-0.6,0.8)*gx*0.27,mat2(0.8,0.6,-0.6,0.8)*gy*0.27).rgb;vec3 sc=mix(s1,s2,smoothstep(0.35,0.65,n1))*(0.72+n2*0.55);float mo=1.0-smoothstep(0.05,0.75,vWP.y+6.0+(n2-0.5)*0.35);sc*=mix(1.0,0.46,mo);col=mix(col,sc,bW);pW*=1.0-bW;}\n      float flatK=smoothstep(0.965`);
+      sh.vertexShader=sh.vertexShader.replace('attribute vec3 aMix;','attribute vec3 aMix;attribute vec3 aSp;varying vec3 vSp;').replace('vMix=aMix;','vMix=aMix;vSp=aSp;');
       sh.fragmentShader=sh.fragmentShader.replace('varying vec3 vMix;','varying vec3 vMix;varying vec3 vSp;').replace(/vec4 s=texture2D\(sp,[^;]*;/,'vec4 s=vec4(vSp,1.0);');}};
   tMat.onBeforeCompile=chao(0);tMat.customProgramCacheKey=()=>'v8chao';
   {const m=V8.chaoLonge=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});m.userData.v8a=true;m.onBeforeCompile=chao(1);m.customProgramCacheKey=()=>'v8chaoL';}
@@ -426,7 +439,8 @@ class V8Geo{
      sh.uniforms.tR={value:V8.TX.rockD};sh.uniforms.nzS={value:V8.noiseTex};
      sh.vertexShader='attribute float aNeve;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNeve=aNeve;vWp=position;vWn=normal;vDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
      sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',SERRA_DET).replace('#include <normal_fragment_maps>',SERRA_REL).replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};return m;},m=faz(0);V8.serraMat=faz;
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);
+     /* centroid: no contorno do morro a distância não pode ser medida fora do triângulo (dava pontilhado claro) */for(const k of['vertexShader','fragmentShader'])sh[k]=sh[k].replace(/varying (float|vec2|vec3) (vNeve|vWp|vWn|vDs|vHh|vXz);/g,'centroid varying $1 $2;');};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 
   /* ---- partículas no ar: ponto macio, nunca quadrado na cara da câmera ---- */

@@ -97,7 +97,7 @@
   /* o chão que se pisa: alturaNO, e perto da estrada o leito dela */
   const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaNO(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
   /* onde o noroeste vale: no setor, além de 170 m da fogueira; dentro do anel só perto da estrada */
-  const noNO=(x,z)=>{if(x>40||z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(b<275&&b>5)return 0;return 1;};
+  const noNO=(x,z)=>{if(z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(x>40&&(r<1060||b>5))return 0;/* além dos Dentes, a cunha de 0° a 5° não era de ninguém */if(b<275&&b>5)return 0;return 1;};
   groundH=function(x,z){if(!noNO(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
       const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}

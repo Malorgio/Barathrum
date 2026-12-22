@@ -1,5 +1,5 @@
 /* ---------- V8.88s — AS CASAS DE QUEM MORA, POR DENTRO, NAS CIDADES ----------
-   Ferrugal, Sete Selos, Derradeira e Ukhumar abriam só os prédios da história. Agora a casa de cada
+   Ferrugal, Aurelia, Derradeira e Ukhumar abriam só os prédios da história. Agora a casa de cada
    morador também abre (marcada em 16c, 16e, 16g e 16i; parede com vão em 88g, 88j, 88m e 88p, que
    também acendem a luz de dentro). Aqui: cama, mesa e banco, baú e prateleira, que seguram
    o passo, e quem mora ali aparece em casa quando a rotina recolheu e você entra, e conversa.
@@ -7,7 +7,7 @@
 {
   const hyp=Math.hypot,pano=new THREE.MeshStandardMaterial({color:0x5a4c3c,map:texCloth,roughness:1}),barroM=new THREE.MeshStandardMaterial({color:0x7a5a42,roughness:.95}),ferroM=new THREE.MeshStandardMaterial({color:0x2c2a28,roughness:.6,metalness:.5});
   const Q=[];V8.cidadesDentro=Q;let aqui=null;V8.casaCidadeAqui=()=>aqui;
-  for(const[fl,C]of[['fer',V8.ferrugal],['sel',V8.selos],['der',V8.derradeira],['ukh',V8.ukhumar]]){if(!C)continue;
+  for(const[fl,C]of[['fer',V8.ferrugal],['sel',V8.aurelia],['der',V8.derradeira],['ukh',V8.ukhumar]]){if(!C)continue;
     const L={m:[],d:[],p:[],b:[]};
     for(const c of C.CASAS){if(!c.morada||!c.porta)continue;
       const[cx,cz]=C.mundo(c.u,c.v);let fx=c.porta.x-cx,fz=c.porta.z-cz;const l=hyp(fx,fz);fx/=l;fz/=l;const rx=fz,rz=-fx,ry=Math.atan2(fx,fz);

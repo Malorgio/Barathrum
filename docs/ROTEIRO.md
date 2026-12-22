@@ -56,7 +56,7 @@ Esta parte é para quem escreve, não para o jogador. Aqui a verdade é dita int
 | O afogado é coisa da névoa disfarçada. [R] | Ele é o acidente deste ano de Salmoura. Coisa gasta não é mais do monte, e por isso ele passa. [M] | Salmoura, Ato II |
 | A névoa desceu há cem anos. [R] | Fica em aberto, por decisão de 21/12/2026. As quarenta e seis tábuas do mastro e a idade do Seu Tomé apontam para 46 anos; a história e a catedral falam em cem. O jogo mostra os dois números e não explica. | As tábuas da Perpétua, a idade do Seu Tomé, a placa da catedral |
 | O acordo é antigo, do tempo da tataravó. [R] | O acordo foi feito na câmara sob o poço, antes dos sinos, e é renovado a cada geração por quem benze. A Quitéria renovou e assinou pelo nome de outra pessoa: o do afogado. [R + M + N] | O Cobrador, no sopé da montanha |
-| Cada cidade fez o seu acordo. [R] | Os seis acordos são cópias de um só, o da vila. Todos pagam a mesma coisa com nomes diferentes. [M] | O contrato de Sete Selos, a cabeça de Ukhumar |
+| Cada cidade fez o seu acordo. [R] | Os seis acordos são cópias de um só, o da vila. Todos pagam a mesma coisa com nomes diferentes. [M] | O contrato de Aurelia, a cabeça de Ukhumar |
 
 ## A ordem dos acontecimentos
 
@@ -71,7 +71,7 @@ Ninguém no jogo conta isto em ordem. A tabela serve para que nenhuma fala contr
 | Os primeiros devolvidos | Voltam sem roupa, sem comida e sem ferramenta. O moleiro nunca mais fala; a filha do ferreiro ri quando ouve sino. O Padre Tadeu escreve: "Eles não nos prendem. Eles nos devolvem." | [R; nome N] |
 | O pacto dos sinos | Brígida manda fundir sinos, gravar o símbolo nas portas e acender vela em toda janela. | [R; nome N] |
 | O mesmo inverno, em Salmoura | A primeira do acordo é dada ao lago. A cidade passa a perder uma pessoa por ano e a chamar isso de acidente. | [R] |
-| Depois | O Padre Tadeu tenta sair com um grupo; param na fronteira e fundam Derradeira. Os credores compram o contrato de Sete Selos. Ferrugal deixa a forja apagar uma vez e perde o turno de Mestre Gundar. A mina da vila é fechada por dentro pelo Thrain. | [R + N] |
+| Depois | O Padre Tadeu tenta sair com um grupo; param na fronteira e fundam Derradeira. Os credores compram o contrato de Aurelia. Ferrugal deixa a forja apagar uma vez e perde o turno de Mestre Gundar. A mina da vila é fechada por dentro pelo Thrain. | [R + N] |
 | Noite de vento | O Bispo Ulrico tranca a catedral por dentro. O banquete de cem lugares. O Baltasar foge. | [R; nome N] |
 | Dezenove invernos atrás | O marido da Dona Amélia sai para buscar lenha. | [R] |
 | Anos recentes | O Capitão Heitor sai para fechar o portão norte. A Beatriz some na noite dos treze toques. O Padre Anselmo chega para uma missa e fica. A Leocádia chega a Salmoura com um caderno em branco. | [R] |
@@ -100,7 +100,7 @@ O moleiro que nunca mais falou e a filha do ferreiro que ria quando ouvia sino [
 Dada ao lago no ano em que a estrada sumiu, com as quarenta e seis tábuas nas costas [R]. O quadro vazio da capela é o lugar do nome dela, que nunca foi escrito [M].
 
 ### Os Sete Credores
-Compraram o sino maior e o contrato de Sete Selos [R]. Os nomes estão nos selos: Aurélio Prata, Bernardo Lacre, Cândida Ourives, Firmo Penhor, Heloísa Dízima, Joaquim Fiança e o sétimo, sem data de morte [N]. A Leocádia ocupava o sétimo selo e foi embora com uma cópia do livro [S].
+Compraram o sino maior e o contrato de Aurelia [R]. Os nomes estão nos selos: Aurélio Prata, Bernardo Lacre, Cândida Ourives, Firmo Penhor, Heloísa Dízima, Joaquim Fiança e o sétimo, sem data de morte [N]. A Leocádia ocupava o sétimo selo e foi embora com uma cópia do livro [S].
 
 ### Mestre Gundar
 Chefe do turno que deixou a forja de Ferrugal apagar uma vez. O turno não subiu [R para o turno; nome N]. É o primeiro nome da lista do Thrain e o único que não responde.
@@ -124,7 +124,7 @@ Conta ouro e sinos fundidos [R]. Aceita tributo uma vez e se enfurece se pegarem
 | A cripta | O Guardião e o badalo; os pregos compridos que alguém tira por dentro | [R] |
 | A mina da vila | A batida que responde, a mesma de Ferrugal | [R + M] |
 | A catedral | O Bispo Oco, o banquete, o livro do primeiro padre | [R + M] |
-| Stonerange | A terceira pedra, com o nome antigo da Ymra | [R] |
+| Círculo Ancestral | A terceira pedra, com o nome antigo da Ymra | [R] |
 | A terra arada | Sulcos retos que, vistos da Viúva, formam uma lista de nomes | [R + S] |
 | O Covil | Pedra morna, neve que não para no ombro, o monte | [R + M] |
 | O Circo do Sino | A geleira que canta no degelo; o cervo branco | [R + S] |
@@ -190,7 +190,7 @@ O ato mostra que cada cidade fez o seu acordo com a névoa [R], e que todos paga
 | Cidade | O que o afogado descobre ali [N] | Lugar e chefe [R] | Escolha do acordo |
 | --- | --- | --- | --- |
 | Ferrugal | A batida que responde na mina da vila e na galeria de Ferrugal é a mesma. Quem bate do outro lado está contando o que é seu. | Galeria que respondeu; o Turno Perdido | Deixar a forja apagar (o turno preso sobe, Ferrugal perde o aço) ou mantê-la |
-| Sete Selos | O contrato de Sete Selos é cópia de um mais velho. Uma linha diz “o que é guardado não sai”. Falta a assinatura do original. | Porão dos contratos; o Sétimo Selo | Rasgar a dívida dos que dormem fora ou cobrá-la |
+| Aurelia | O contrato de Aurelia é cópia de um mais velho. Uma linha diz “o que é guardado não sai”. Falta a assinatura do original. | Porão dos contratos; o Sétimo Selo | Rasgar a dívida dos que dormem fora ou cobrá-la |
 | Ukhumar | A cabeça inacabada é o rosto de quem assinou o acordo da vila. Não tem rosto porque o nome foi levado. | Cabeça inacabada; o rosto sem dono | Dar ao rosto o nome que faltava, ou deixá-lo vazio |
 | Derradeira | O sineiro que voltou duas vezes prova que a regra quebra: na segunda volta, a névoa leva o nome. “Quem insiste, volta sem nome” [R]. | Cemitério maior que a praça; o sineiro que voltou duas vezes | Fechar a porta aos que voltaram errados ou mantê-la aberta |
 
@@ -236,7 +236,7 @@ As cinco escolhas que mudavam o resto da história foram decididas em 21 de deze
 1. **O Velho é o Seu Tomé**, o velho do poço [R]. Ele bebeu a água preta e sabe quando vai chover, e o poço dele leva à câmara do Ato III.
 2. **Quem afogou o herói foi Salmoura.** Ele era o acidente deste ano [N], o que liga a abertura à capela.
 3. **A vila prometeu o vale ao dragão.** Orbelkampaxis guarda o vale como monte [N], e é por isso que a névoa devolve, que o afogado passa e que o lampião tem o olho dele.
-4. **Salmoura vem primeiro**, e Ferrugal, Sete Selos, Ukhumar e Derradeira ficam em ordem livre.
+4. **Salmoura vem primeiro**, e Ferrugal, Aurelia, Ukhumar e Derradeira ficam em ordem livre.
 5. **Os quatro finais ficam.** “Quem sai, volta sem nada” é o mais próximo do tom do jogo.
 
 Duas coisas do jogo mudam quando a main quest entrar no código: a fala da trouxa na lagoa, que hoje dá a entender que o lume foi da Quitéria e passa a ser do Seu Tomé, e a regra “o acordo entre seis”, que passa a ser cópia de um acordo só.
@@ -249,7 +249,7 @@ São 25 side quests e 22 eventos globais, todos presos a moradores e segredos qu
 
 ### Decisões tomadas
 
-1. **Tamanho:** quatro side quests em Salmoura e em Derradeira, três em Ferrugal, Sete Selos e Ukhumar, e oito na vila e na estrada. Começa por Salmoura, que já está construída.
+1. **Tamanho:** quatro side quests em Salmoura e em Derradeira, três em Ferrugal, Aurelia e Ukhumar, e oito na vila e na estrada. Começa por Salmoura, que já está construída.
 2. **O acidente do ano continua acontecendo:** enquanto o acordo de Salmoura durar, a cada ano do jogo (24 dias) um morador de Salmoura com nome morre “por acidente”. Nunca leva quem está no meio de uma quest com você.
 3. **Quebrar Ukhumar faz o vale esquecer nomes:** os moradores voltam a ser só a descrição “à primeira vista” até se apresentarem de novo. Usa um sistema que o jogo já tem.
 4. **Side quests amaciam o preço dos acordos:** abastecer Ferrugal de peixe, por exemplo, faz a cidade sobreviver sem a forja. Dá peso ao comércio entre praças.
@@ -274,12 +274,12 @@ São os “famosos” do vale: ninguém vivo os conheceu direito, mas todo mundo
 | --- | --- | --- |
 | Brígida dos Sinos [R + nome N] | A benzedeira que mandou fundir os sinos e acender as velas, tataravó da Quitéria | Vila, Ukhumar, câmara sob o poço |
 | Padre Tadeu [R + nome N] | O padre que escreveu “Eles não nos prendem. Eles nos devolvem.” | Capela da vila, Derradeira |
-| Bispo Ulrico, o Oco [R + nome N] | Construiu a catedral; ainda espera a congregação | Catedral, ladrões, Sete Selos |
+| Bispo Ulrico, o Oco [R + nome N] | Construiu a catedral; ainda espera a congregação | Catedral, ladrões, Aurelia |
 | Os primeiros devolvidos [R] | O moleiro que nunca mais falou e a filha do ferreiro que ria de sino | Moinho, forja, Derradeira |
 | A primeira do acordo [R] | A afogada do ano em que a estrada sumiu; o nome nunca foi escrito | Salmoura |
-| Os Sete Credores [R + nomes N] | Compraram o sino maior e o contrato de Sete Selos; um selo sempre vago | Sete Selos, Salmoura |
+| Os Sete Credores [R + nomes N] | Compraram o sino maior e o contrato de Aurelia; um selo sempre vago | Aurelia, Salmoura |
 | Mestre Gundar [N] | Chefe do turno que deixou a forja de Ferrugal apagar e não subiu | Ferrugal, forja da vila |
-| O Primeiro Rosto [N] | O escultor que talhou o primeiro rosto de Ukhumar, o próprio | Ukhumar, Stonerange |
+| O Primeiro Rosto [N] | O escultor que talhou o primeiro rosto de Ukhumar, o próprio | Ukhumar, o Círculo Ancestral |
 | Capitão Heitor [R] | Saiu para fechar o portão norte; o portão estava fechado por fora | Vila, Derradeira |
 | Orbelkampaxis [R] | O Avarento; o vale é o monte dele [M] | Em toda parte, como marca de posse |
 
@@ -353,33 +353,33 @@ Cidade ainda não construída no jogo. As quests partem dos anões e do ferreiro
 - **Escolha:** devolver a bigorna (a vila fica só com o Martim, o preço do ferro sobe e a rivalidade dos dois [R] acaba em favor dele) ou guardá-la (Ferrugal desconfia de você até o fim).
 - **Junto:** o Dwalin, que mente que viu a serra por dentro [R], pede para ir. Lá a mentira aparece, e ele pode ficar como aprendiz do turno [N].
 
-### Sete Selos
+### Aurelia
 
 Cidade ainda não construída no jogo. As três quests ligam a cidade do crédito a gente que já existe em Salmoura, na vila e entre os ladrões; quem mora lá é marcado [N].
 
 #### O sétimo selo
 
-**Quem:** Leocádia [R] e os credores de Sete Selos [N]. A Leocádia chegou a Salmoura com um caderno em branco [R]. Em Sete Selos, um selo está sempre vago [R]. O escrivão reconhece a letra de uma página do caderno: é a de quem ocupava o sétimo selo e foi embora [N].
+**Quem:** Leocádia [R] e os credores de Aurelia [N]. A Leocádia chegou a Salmoura com um caderno em branco [R]. Em Aurelia, um selo está sempre vago [R]. O escrivão reconhece a letra de uma página do caderno: é a de quem ocupava o sétimo selo e foi embora [N].
 
 - **Item:** *Meio selo de cera.* “Sete selos fecham o contrato da cidade. Um está sempre vago. Esta é a metade que saiu com quem saiu.”
 - **Figura:** os Sete Credores, cujos nomes estão nos selos da sala de contratos; seis com data de morte, um sem [N].
-- **Escolha:** dizer onde ela está (Sete Selos manda cobrar, e as dívidas de Salmoura passam para eles) ou queimar a página.
+- **Escolha:** dizer onde ela está (Aurelia manda cobrar, e as dívidas de Salmoura passam para eles) ou queimar a página.
 - **Para a main:** com as duas metades do selo, o Sétimo Selo luta incompleto [N].
 
 #### Os que dormem fora
 
 **Quem:** uma família posta do lado de fora à noite por dívida, como manda o acordo [R]. Dá para passar a noite com eles mantendo o lampião e o sino da arcada acesos, ou pagar a dívida com crédito, a moeda da cidade que já é regra no jogo [R].
 
-- **Item:** *Recibo de uma noite.* “Sete Selos dá recibo até de noite passada ao relento, assinado por quem sobreviveu. Os recibos dos outros ficam em branco e são guardados do mesmo jeito.”
+- **Item:** *Recibo de uma noite.* “Aurelia dá recibo até de noite passada ao relento, assinado por quem sobreviveu. Os recibos dos outros ficam em branco e são guardados do mesmo jeito.”
 - **Para a main:** cada família salva pesa na escolha de rasgar ou cobrar a dívida [M], e quem sobreviveu aparece no epílogo.
 
 #### O sino vendido três vezes
 
-**Quem:** Duarte, Lia e Cosme Fagulha [R]. O Duarte vendeu o mesmo sino três vezes ao mesmo dono [R]. Os gêmeos chegaram à vila num cesto com um sino pequeno dentro, que sumiu [R]; a Lia guarda esse sino escondido, e ele só toca perto do Cosme [R]. O cesto tinha dois sinos, um por gêmeo [N]. O do Cosme é o que o Duarte vendeu três vezes a um credor de Sete Selos [N].
+**Quem:** Duarte, Lia e Cosme Fagulha [R]. O Duarte vendeu o mesmo sino três vezes ao mesmo dono [R]. Os gêmeos chegaram à vila num cesto com um sino pequeno dentro, que sumiu [R]; a Lia guarda esse sino escondido, e ele só toca perto do Cosme [R]. O cesto tinha dois sinos, um por gêmeo [N]. O do Cosme é o que o Duarte vendeu três vezes a um credor de Aurelia [N].
 
-- **Item:** *Sino de cesto.* “Pequeno, com o selo de uma casa de Sete Selos raspado por dentro. Vendido três vezes ao mesmo homem. Ele pagou as três.”
+- **Item:** *Sino de cesto.* “Pequeno, com o selo de uma casa de Aurelia raspado por dentro. Vendido três vezes ao mesmo homem. Ele pagou as três.”
 - **Escolha:** devolver o sino ao Cosme (os dois sinos tocam juntos, e os gêmeos descobrem de onde vieram) ou vendê-lo de volta ao credor.
-- **No epílogo:** o Cosme, que aposta que sai do vale antes dos vinte [R], vai para Sete Selos no final em que a estrada volta.
+- **No epílogo:** o Cosme, que aposta que sai do vale antes dos vinte [R], vai para Aurelia no final em que a estrada volta.
 
 ### Ukhumar
 
@@ -389,7 +389,7 @@ Cidade ainda não construída no jogo. Moradores novos [N]: o velho Oru, que esc
 
 **Quem:** Ymra e Bento Forno-Frio [R]. A Ymra nasceu na vila com outro nome, que está debaixo da terceira pedra [R]. A filha do Bento saiu para as pedras há vinte anos, e ele ainda assa um pão a mais [R]. São a mesma pessoa, e só o elenco sabe disso [R].
 
-- **Tarefa:** cavar sob a terceira pedra de Stonerange, que já existe no jogo, e depois achar em Ukhumar um rosto de moça com as mãos marcadas de forno [N]. Ela deu o rosto para passar pelas pedras e voltou com outro nome.
+- **Tarefa:** cavar sob a terceira pedra do Círculo Ancestral, que já existe no jogo, e depois achar em Ukhumar um rosto de moça com as mãos marcadas de forno [N]. Ela deu o rosto para passar pelas pedras e voltou com outro nome.
 - **Item:** *Plaquinha de chumbo.* “Letra de criança, enterrada com cuidado de adulto. Em Ukhumar, quem troca de nome enterra o velho onde possa voltar a buscá-lo.”
 - **Escolha:** contar ao Bento, contar só à Ymra, ou deixar a placa onde estava.
 - **No epílogo:** o arco da Ymra já termina com o Bento levando pão quente às pedras [R]; a quest dá a esse fim um caminho jogável e o rosto em Ukhumar [N].
@@ -404,7 +404,7 @@ Cidade ainda não construída no jogo. Moradores novos [N]: o velho Oru, que esc
 
 #### Os fragmentos do Primeiro Rosto
 
-**Quem:** Ama do Pigmento [N]. Ukhumar paga alto por fragmento antigo [R]. Há cinco espalhados: um em Stonerange, um na terra arada, um na câmara sob o poço, um no Brejo dos Devolvidos e um no Vale Afogado [lugares R, fragmentos N].
+**Quem:** Ama do Pigmento [N]. Ukhumar paga alto por fragmento antigo [R]. Há cinco espalhados: um no Círculo Ancestral, um na terra arada, um na câmara sob o poço, um no Brejo dos Devolvidos e um no Vale Afogado [lugares R, fragmentos N].
 
 - **Item:** *Fragmento de rosto antigo*, cinco peças. Cada descrição conta um pedaço do Primeiro Rosto, o escultor que chegou seguindo as pedras antes da névoa [R] e talhou o próprio rosto primeiro [N]. A quinta diz: “O segundo rosto que ele talhou foi de uma mulher da vila, com sinos no pescoço.”
 - **Figura:** Brígida dos Sinos aparece aqui pela primeira vez, sem nome, só pelos sinos.
@@ -552,7 +552,7 @@ Cada escolha da main quest muda o vale de um jeito que o jogador vê na rua, sem
 | Tábua sem nome na capela [R] | “Joana Cesta pergunta se é verdade que você escreveu ‘ninguém’ numa tábua de Salmoura.” | O boato que o jogo já espalha [R] chega à vila e muda confiança e preço de conhecido. |
 | Acordo de Salmoura quebrado | “Dinis Anzol puxou a rede vazia três dias seguidos e foi pedir trabalho ao Bento.” | Sem peixe por uma estação [M]: preço do peixe sobe em todas as praças e o caldo da Domitila para. O acidente do ano deixa de acontecer. |
 | Acordo de Ferrugal quebrado | “Martim Brasa recusou fazer pregos de caixão. Disse que o ferro está caro demais para enterrar.” | Sem aço [M]: ferramentas gastam mais rápido e o ferro sobe. Com a cantina abastecida, Ferrugal sobrevive. |
-| Acordo de Sete Selos quebrado | “Leocádia fechou o caderno e não abriu a porta para ninguém.” | Sem crédito [M]: a caravana perde o seguro e o assalto fica mais provável [R para o assalto]. |
+| Acordo de Aurelia quebrado | “Leocádia fechou o caderno e não abriu a porta para ninguém.” | Sem crédito [M]: a caravana perde o seguro e o assalto fica mais provável [R para o assalto]. |
 | Acordo de Ukhumar quebrado | “Elias Badalo chamou a Nina de ‘menina’ e pediu desculpa sem saber por quê.” | Rostos esquecidos [M]: moradores voltam a aparecer só pela descrição “à primeira vista” até se apresentarem de novo [R para o sistema; escolha 3]. |
 | Porta de Derradeira fechada | “Brás saiu do alpendre da capela pela primeira vez em três anos e ficou olhando a estrada do oeste.” | Os voltados errados vagam pelas estradas à noite. Mantida aberta, alguns chegam à vila e pedem pouso. |
 | Três acordos quebrados | “A sombra passou sobre a praça ao meio-dia. Ninguém olhou para cima.” | O dragão voa sobre a vila uma vez. A chama do lampião fica mais acesa [M], e a névoa recua alguns metros em cada estrada. |
@@ -586,7 +586,7 @@ O epílogo de cada final [M] é montado com uma linha por quest terminada. A mes
 | O nome debaixo da terceira pedra | O Bento vai às pedras com dois pães | A Ymra fica com o nome velho | O Bento continua assando um a mais | A Ymra esquece o nome de novo |
 | A chave gasta por fora | A Inês tira o luto | O Heitor continua fechando portas | O Quim para de beber | O Quim fecha o portão certo, tarde demais |
 | A cadeira sem pó | O marido senta na cadeira da Amélia | A cadeira fica sem pó para sempre | A cadeira junta pó pela primeira vez | A Amélia guarda a cadeira para você |
-| O sino vendido três vezes | O Cosme parte para Sete Selos | A Lia toca o sino na forja | O sino fica com o credor | O sino volta ao cesto |
+| O sino vendido três vezes | O Cosme parte para Aurelia | A Lia toca o sino na forja | O sino fica com o credor | O sino volta ao cesto |
 
 As outras quests entram do mesmo jeito; a tabela completa vai para o roteiro em Markdown, junto com a história de cada morador.
 
@@ -613,7 +613,7 @@ O dragão sobrevoa uma cidade de vez em quando e fala do alto, como quem confere
 | `voz:orbelkampaxis.sobrevoo.salmoura` | Dia 24 de cada ano, com o acordo de Salmoura de pé | "O lago pagou de novo. [pausa] Eu nunca pedi o lago. Eles é que decidiram que o lago era meu." | Salmoura inventou o próprio preço; o acidente não é exigência do dragão |
 | `voz:orbelkampaxis.sobrevoo.salmoura.quebrado` | Acordo de Salmoura quebrado | "Uma tábua a menos no mastro. [pausa] Não faz falta. Eu nunca contei tábuas." | O acordo de Salmoura não protegia ninguém; o preço de quebrá-lo é só o peixe |
 | `voz:orbelkampaxis.sobrevoo.ferrugal` | A forja de Ferrugal apaga | "Fumaça a menos na encosta. [pausa] O ferro continua lá dentro. Ferro não sai do monte por esfriar." | Ferrugal pode viver sem a forja se tiver comida |
-| `voz:orbelkampaxis.sobrevoo.seteselos` | O contrato de Sete Selos rasgado | "Papel. Selo. Assinatura. [pausa] Eles acham que eu leio. Eu só peso." | O contrato era uma cópia sem valor para ele |
+| `voz:orbelkampaxis.sobrevoo.seteselos` | O contrato de Aurelia rasgado | "Papel. Selo. Assinatura. [pausa] Eles acham que eu leio. Eu só peso." | O contrato era uma cópia sem valor para ele |
 | `voz:orbelkampaxis.sobrevoo.ukhumar` | A cabeça inacabada recebe um nome | "Ah. [pausa] Esse rosto eu conheço. Ela também sabia contar." | Liga a cabeça inacabada a Brígida dos Sinos sem dizer o nome |
 | `voz:orbelkampaxis.sobrevoo.derradeira` | A porta de Derradeira fechada | "Fecharam a porta para os que voltaram errado. [pausa] Para onde acham que eles vão, senão para mim?" | Os voltados errados que vagam vão para o monte |
 | `voz:orbelkampaxis.sobrevoo.item` | O jogador carrega um item do monte, comprado do Comerciante da Névoa | "Isso que você carrega tem o meu cheiro. [pausa] Pode ficar com ele por enquanto. Por enquanto." | O Comerciante vende o que sai do monte; o dragão sabe onde cada coisa está |
@@ -781,7 +781,7 @@ Antes de se apresentar, ninguém tem nome na tela: aparece a descrição "à pri
 | vila.thrain.arco.2 | arco | Hoje bateram três vezes e pararam. Bati de volta. Agora chega. | k, mantida |
 
 ### Ymra, a das Pedras
-`vila.ymra` · 44 anos · druida · Stonerange · à primeira vista: "a mulher de manto verde, entre as pedras"
+`vila.ymra` · 44 anos · druida · Círculo Ancestral · à primeira vista: "a mulher de manto verde, entre as pedras"
 
 - **Voz:** espera o vento terminar antes de responder [R]. Precisa, sem misticismo de feira: fala de pedra, chuva e bicho como quem conhece.
 - **Quer:** o nome antigo de volta, sem perder o novo.
@@ -1053,7 +1053,7 @@ Antes de se apresentar, ninguém tem nome na tela: aparece a descrição "à pri
 - **Voz:** pergunta três coisas de cada vez e já sabe duas [R].
 - **Quer:** fazer uma lâmina que não quebra, e que o mestre saiba que foi ela.
 - **Esconde:** o sino do cesto está com ela e só toca perto do Cosme [R].
-- **História:** chegou com o irmão gêmeo num cesto, com um sino pequeno dentro [R]. O cesto tinha dois sinos; o do Cosme foi vendido três vezes pelo Duarte a um credor de Sete Selos [S].
+- **História:** chegou com o irmão gêmeo num cesto, com um sino pequeno dentro [R]. O cesto tinha dois sinos; o do Cosme foi vendido três vezes pelo Duarte a um credor de Aurelia [S].
 - **Laços:** Martim, mestre; Dwalin, que ensina escondido; Cosme, gêmeo [R].
 - **Na história:** quest "O sino vendido três vezes" [S].
 - **Apresentação** `voz:vila.lia.apresentacao`: "Essa lâmina é sua? Quem temperou? [pausa] Por que está torta?"
@@ -1079,7 +1079,7 @@ Antes de se apresentar, ninguém tem nome na tela: aparece a descrição "à pri
 - **Esconde:** chegou até a curva da estrada três vezes, e a curva deu na curva [R].
 - **História:** aposta que sai e já perdeu três vezes [R]. Assobia com o Nico sem saber quem é [R].
 - **Laços:** Lia, gêmea; Dwalin; Nina, que ele deixa ganhar [R]; Nico, o assobio do outro lado [R].
-- **Na história:** segue o afogado pela névoa no fim do Ato I e volta sem nada [S]; vai para Sete Selos no final em que a estrada volta [S].
+- **Na história:** segue o afogado pela névoa no fim do Ato I e volta sem nada [S]; vai para Aurelia no final em que a estrada volta [S].
 - **Apresentação** `voz:vila.cosme.apresentacao`: (um assobio curto de três notas) "Apostei em você. [pausa] Não morre até sexta."
 - **Notas de voz:** rapaz de 16 anos, voz leve e confiante, meio sorriso; o assobio vem antes da fala.
 
@@ -1801,7 +1801,7 @@ Antes de se apresentar, ninguém tem nome na tela: aparece a descrição "à pri
 - **Voz:** começa toda frase pelo meio [R].
 - **Quer:** uma loja com porta e placa.
 - **Esconde:** o badalo da capela passou pela mão dele, e de manhã tinha ido embora andando [R].
-- **História:** vendeu o mesmo sino três vezes ao mesmo dono [R]; era o sino do cesto do Cosme, e o dono é um credor de Sete Selos [S]. Recusou comprar do Comerciante da Névoa uma vez [R].
+- **História:** vendeu o mesmo sino três vezes ao mesmo dono [R]; era o sino do cesto do Cosme, e o dono é um credor de Aurelia [S]. Recusou comprar do Comerciante da Névoa uma vez [R].
 - **Laços:** Marta; Catarina; o Comerciante [R].
 - **Na história:** quest "O sino vendido três vezes" [S]; a pista do badalo no Ato I [R + M].
 - **Apresentação** `voz:vila.duarte.apresentacao`: "…e não me conta de onde veio. [pausa] Sério. Não conta."
@@ -1813,7 +1813,7 @@ Antes de se apresentar, ninguém tem nome na tela: aparece a descrição "à pri
 | vila.duarte.dia.1 | dia | ...porque dono é quem está segurando. | d, mantida |
 | vila.duarte.dia.2 | dia | ...e a Marta manda lembranças. Ela diz que não manda. | d, mantida |
 | vila.duarte.dia.3 | dia | ...oitenta por cento do preço, se você não fizer essa cara. | d, mantida |
-| vila.duarte.dia.4 | dia | ...um sino pequeno, de cesto. Vendi três vezes ao mesmo homem de Sete Selos. Ele pagou as três sem reclamar. Isso me incomoda. | d, nova: abre a quest [S] |
+| vila.duarte.dia.4 | dia | ...um sino pequeno, de cesto. Vendi três vezes ao mesmo homem de Aurelia. Ele pagou as três sem reclamar. Isso me incomoda. | d, nova: abre a quest [S] |
 | vila.duarte.noite | noite | ...de noite é mais barato. Por razões. | u, mantida |
 | vila.duarte.frio | frio | ...molhado desconta. | w, mantida |
 | vila.duarte.segredo | segredo | ...o badalo da capela passou por aqui. Comprei. De manhã tinha ido embora andando. | g, mantida |
@@ -1903,7 +1903,7 @@ Doze moradores e cinco crianças, todos já no jogo [R], de `src/v8/35b-salmoura
 
 - **Voz:** escreve enquanto você fala, e escreve mais do que você falou [R].
 - **Quer:** que o caderno feche, um dia, sem nenhuma dívida aberta.
-- **Esconde:** há uma folha do caderno que não é a letra dela, com um nome por ano; o próximo já está escrito e a tinta não seca [R]. Ocupava o sétimo selo de Sete Selos e foi embora com uma cópia do livro [S].
+- **Esconde:** há uma folha do caderno que não é a letra dela, com um nome por ano; o próximo já está escrito e a tinta não seca [R]. Ocupava o sétimo selo de Aurelia e foi embora com uma cópia do livro [S].
 - **História:** chegou com um caderno em branco; em doze anos a cidade inteira coube nele [R]. Perdoou a dívida da Perpétua porque o nome da filha dela estava na folha antes do acidente, e não avisou [R]. Trocou cartas com o Cobrador uma vez [R].
 - **Laços:** Belmiro, Cobrador, Perpétua [R].
 - **Na história:** a folha em outra letra, Ato II [M]; quests "A noite sem farol" e "O sétimo selo" [S].
@@ -1914,7 +1914,7 @@ Doze moradores e cinco crianças, todos já no jogo [R], de `src/v8/35b-salmoura
 |---|---|---|---|
 | salmoura.leocadia.chegada | chegada | Nome completo. É só para o caso de você voltar devendo. | t, mantida |
 | salmoura.leocadia.dia.1 | dia | Dívida boa é a que ninguém paga. Essa segura a pessoa. | d, mantida |
-| salmoura.leocadia.dia.2 | dia | Aprendi a contar numa cidade em que cada contrato tem sete selos. Aqui basta um caderno. | d, reescrita: "compro o que pesa pouco e conta muito" era enfeite; esta aponta para Sete Selos [S] |
+| salmoura.leocadia.dia.2 | dia | Aprendi a contar numa cidade em que cada contrato tem sete selos. Aqui basta um caderno. | d, reescrita: "compro o que pesa pouco e conta muito" era enfeite; esta aponta para Aurelia [S] |
 | salmoura.leocadia.dia.3 | dia | Não cobro juro de viúva. Cobro do barco. | d, mantida |
 | salmoura.leocadia.noite | noite | De noite eu leio o caderno. Dorme-se bem, sabendo. | u, mantida |
 | salmoura.leocadia.frio | frio | Papel não gosta de chuva. Fala depressa. | w, mantida |
@@ -2332,7 +2332,7 @@ Gente nova [N], criada para as quests aprovadas [S]. Sotaque: anões com os erre
 | ferrugal.gorm.noite | noite | Turno da noite. Se ouvir bater na pedra, não responde. Quem responde sou eu. |
 | ferrugal.gorm.segredo | segredo | Eu estava de folga na noite em que a forja apagou. O mestre Gundar me mandou dormir. Eu dormi. |
 
-## Sete Selos (cidade ainda não construída)
+## Aurelia (cidade ainda não construída)
 
 Gente nova [N]. Sotaque: fala polida, frases completas, vocabulário de contrato ("cláusula", "prazo", "devido").
 
@@ -2667,7 +2667,7 @@ Cada quest começa como um fio solto na boca de alguém e só se fecha quando o 
   - > "Eles precisam dela." → `q.bigorna.borin.2` BORIN: E eu precisava de um pai. Cada um com a sua falta.
   - > "Fica com ela." → `q.bigorna.borin.3` BORIN: Fico. E você fica sem entrar em Ferrugal pela porta da frente.
 
-## Sete Selos
+## Aurelia
 
 ### O sétimo selo
 **Fio:** Leocádia diz que aprendeu a contar numa cidade de sete selos → Tibúrcio reconhece a letra → Leocádia.
@@ -2675,7 +2675,7 @@ Cada quest começa como um fio solto na boca de alguém e só se fecha quando o 
 - `q.selo.tiburcio.1` TIBÚRCIO: Essa letra. Onde o senhor conseguiu essa página?
   - > "Num caderno de Salmoura." → `q.selo.tiburcio.2` TIBÚRCIO: Então ela está viva. E endividada com ninguém, imagino. Tem ideia do que levou daqui?
   - > (mente) "Achei na estrada." → `q.selo.tiburcio.3` TIBÚRCIO: Ninguém acha nada na estrada há quarenta anos. Mas anoto a sua resposta.
-- `q.selo.leocadia.1` LEOCÁDIA: Você foi a Sete Selos. Está escrito na sua bota. [pausa] O que o escrivão disse?
+- `q.selo.leocadia.1` LEOCÁDIA: Você foi a Aurelia. Está escrito na sua bota. [pausa] O que o escrivão disse?
   - > "Que você levou uma cópia do livro." → `q.selo.leocadia.2` LEOCÁDIA: Levei a cópia. O original nunca foi deles. Não foi de ninguém que assinou.
 
 ### Os que dormem fora
@@ -2684,7 +2684,7 @@ Cada quest começa como um fio solto na boca de alguém e só se fecha quando o 
   - > "Pago a dívida." → `q.fora.adao.3` ADÃO: Com crédito daqui? Então paga a eles, não a mim. Eu não quero ver o número.
 
 ### O sino vendido três vezes
-**Fio:** Lia fala dos dois buracos no cesto → Duarte conta as três vendas → Fiança, em Sete Selos.
+**Fio:** Lia fala dos dois buracos no cesto → Duarte conta as três vendas → Fiança, em Aurelia.
 
 - `q.sino.lia.1` LIA: O cesto tinha dois buracos de corda. Eu tenho um sino. Cadê o outro?
 - `q.sino.duarte.1` DUARTE: ...um sino pequeno, de cesto. Vendi três vezes ao mesmo homem. Ele pagou as três. Isso me incomoda.
@@ -2760,7 +2760,7 @@ Cada quest começa como um fio solto na boca de alguém e só se fecha quando o 
 - `q.filhote.nuno.1` NUNO: Lobo de orelha cortada? Esse não ataca a vila. Ataca quem tira a comida dele.
 
 ### As cartas da Zulmira
-- `q.cartas.zulmira.1` ZULMIRA: Tem carta para Ferrugal, para Sete Selos e para um homem em Derradeira que já morreu. Qual você leva?
+- `q.cartas.zulmira.1` ZULMIRA: Tem carta para Ferrugal, para Aurelia e para um homem em Derradeira que já morreu. Qual você leva?
 - `q.cartas.mateus.1` MATEUS: Se a Zulmira te der carta, não lê. [pausa] A não ser que seja a minha.
 
 ### O cardápio do bispo
@@ -2860,7 +2860,7 @@ Hoje os moradores sem nome sorteiam vinte frases soltas [R, linhas 3265–3284].
 | povo.boato.10 | Ouviu? O sino tocou sozinho de novo. Corre pra dentro dos sinos. | A filha do ferreiro ouve sino que ninguém toca. O pai tapa a janela. |
 | povo.boato.11 | O dragão conta o ouro de noite. Dá pra ouvir da montanha. | Neve não para no ombro do Covil. O Seu Tomé diz que alguém respira embaixo. |
 | povo.boato.12 | Anão cobra alma, mas entrega fio. Justo é justo. | O Borin cobra caro e faz cara de roubo. Mas a lâmina dele não quebra. |
-| povo.boato.13 | Stonerange de noite não é lugar de gente. De dia, quase. | A mulher das pedras troca erva com a benzedeira sem as duas se verem. |
+| povo.boato.13 | O Círculo Ancestral de noite não é lugar de gente. De dia, quase. | A mulher das pedras troca erva com a benzedeira sem as duas se verem. |
 | povo.boato.14 | A druida fala com pedra. A pedra responde mais que o padre. | O padeiro assa um pão a mais desde que a filha foi para as pedras. |
 | povo.boato.15 | Ogros desceram das colinas quando a estrada sumiu. | O Quim subiu até o abrigo do Colo da Forja uma vez. Diz que o fôlego acaba antes da estrada. |
 | povo.boato.16 | Se ver olho demais no escuro, não conta quantos. Corre. | O Firmino diz que lobo testa três vezes. Na terceira não é teste. |
@@ -3004,7 +3004,7 @@ Já corrigidas nas fichas da Parte 5:
 {"id": "voz:orbelkampaxis.sobrevoo.salmoura", "personagem": "Orbelkampaxis", "texto": "O lago pagou de novo. [pausa] Eu nunca pedi o lago. Eles é que decidiram que o lago era meu.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "Dia 24 de cada ano, com o acordo de Salmoura de pé"}
 {"id": "voz:orbelkampaxis.sobrevoo.salmoura.quebrado", "personagem": "Orbelkampaxis", "texto": "Uma tábua a menos no mastro. [pausa] Não faz falta. Eu nunca contei tábuas.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "Acordo de Salmoura quebrado"}
 {"id": "voz:orbelkampaxis.sobrevoo.ferrugal", "personagem": "Orbelkampaxis", "texto": "Fumaça a menos na encosta. [pausa] O ferro continua lá dentro. Ferro não sai do monte por esfriar.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "A forja de Ferrugal apaga"}
-{"id": "voz:orbelkampaxis.sobrevoo.seteselos", "personagem": "Orbelkampaxis", "texto": "Papel. Selo. Assinatura. [pausa] Eles acham que eu leio. Eu só peso.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "O contrato de Sete Selos rasgado"}
+{"id": "voz:orbelkampaxis.sobrevoo.seteselos", "personagem": "Orbelkampaxis", "texto": "Papel. Selo. Assinatura. [pausa] Eles acham que eu leio. Eu só peso.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "O contrato de Aurelia rasgado"}
 {"id": "voz:orbelkampaxis.sobrevoo.ukhumar", "personagem": "Orbelkampaxis", "texto": "Ah. [pausa] Esse rosto eu conheço. Ela também sabia contar.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "A cabeça inacabada recebe um nome"}
 {"id": "voz:orbelkampaxis.sobrevoo.derradeira", "personagem": "Orbelkampaxis", "texto": "Fecharam a porta para os que voltaram errado. [pausa] Para onde acham que eles vão, senão para mim?", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "A porta de Derradeira fechada"}
 {"id": "voz:orbelkampaxis.sobrevoo.item", "personagem": "Orbelkampaxis", "texto": "Isso que você carrega tem o meu cheiro. [pausa] Pode ficar com ele por enquanto. Por enquanto.", "notas": "Referência: a voz do ancião de Carmesim. Muito grave, velho, respiração longa antes de falar; calmo e cordial; ritmo lento; eco de montanha. Pronúncia: Orbelkampaxis (or-bel-KAM-pa-xis).", "quando": "O jogador carrega um item do monte, comprado do Comerciante da Névoa"}

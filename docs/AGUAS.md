@@ -42,6 +42,7 @@ A auditoria da fase 1 vai conferir e medir cada item acima.
 9. Som real das águas por corpo d'água, hora, clima e profundidade.
 10. Auditorias, travessia completa e desempenho no M1.
 
+<<<<<<< HEAD
 ## Fase 1: auditoria (21/12/2026)
 
 Folha de contato: `previas/91-auditoria-aguas.jpg` (Lagoa de dia, ao entardecer e à noite com névoa; lago da vila; Salmoura de dia e de noite). Medido no app copiado, com câmera fixa renderizada pelo próprio script.
@@ -54,7 +55,7 @@ Folha de contato: `previas/91-auditoria-aguas.jpg` (Lagoa de dia, ao entardecer 
 | Lago da vila (34, 40) | disco de 13 m de raio | padrão: cor #0f1a1e, rugosidade 0,10, relevo de onda, opacidade 0,93 | 30 triângulos |
 | Rio do vale (z ≈ 122) | plano de 300 x 15 m | o mesmo do lago da vila | 2 triângulos |
 | Lago de Salmoura (`84-estrada`) | plano de 2.576 x 941 m | padrão: cor #10191b, rugosidade 0,14, relevo de onda | 72 triângulos |
-| Tanques de Sete Selos | 4 bacias | cinza #545b5f, metal 0,3, sem relevo | 68 triângulos |
+| Tanques de Aurelia | 4 bacias | cinza #545b5f, metal 0,3, sem relevo | 68 triângulos |
 | Poças da vila (`89w-lama`, fase 5 do kit) | 27 poças | reflexo, relevo que corre com o vento e encrespa com a chuva | parte de 22 mil |
 
 Tudo somado: uns 4,4 mil triângulos e 8 desenhos. O FPS não foi medido: a janela de teste fica atrás das outras e o Mac não desenha a 60 quadros.
@@ -70,6 +71,17 @@ Tudo somado: uns 4,4 mil triângulos e 8 desenhos. O FPS não foi medido: a jane
 5. **Ainda não existem:** mar, maré, brejo, cachoeira, criatura aquática, pesca jogável, mergulho para coleta, fôlego na tela e som por corpo d'água.
 
 **A conferir na fase 2:** o efeito submerso fora da Lagoa. Ele só liga quando o olho do jogador está dentro do raio da Lagoa; no lago da vila e no rio, a câmera debaixo d'água vê o céu de cima.
+=======
+## O mar da ilha (22/12/2026)
+
+`16j-ilha.js` faz a conta e `84f-costa.js` desenha. Nível do mar: −6, o mesmo do lago de Salmoura.
+
+- A onda do shader e a que levanta o corpo são a mesma conta (`onda`); quem nada boia nela.
+- Fundo: no seixo do sul desce devagar; no resto do litoral, mais depressa. Até 1,35 m de água se anda; depois se nada.
+- Limite: a partir de 760 m da costa vem um aviso, de 850 m em diante uma corrente empurra para a terra mais próxima e a névoa engrossa. Nadando contra ela o jogador para perto de 960 m.
+- Som: quatro gravações CC0 do Freesound (praia, rochedo, maraberto, gaivota), cada uma no seu lugar e com o vento.
+- Falta: mergulho, maré, fôlego e barco (fases 3, 4 e 8).
+>>>>>>> ambiente/edificios
 
 ## Publicação
 
