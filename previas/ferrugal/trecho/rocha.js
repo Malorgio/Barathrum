@@ -1,4 +1,4 @@
-/* Ferrugal, fase 2: obra na rocha. Porta da mina velha, onde o quinto turno se perdeu, com o mineiro e o ferreiro, e boca da mina nova. Medidas de ../relevo.js. */
+/* Ferrugal, fase 2: obra na rocha. Porta da mina velha, onde o quinto turno se perdeu, com o mineiro e a ferreira, e boca da mina nova. Medidas de ../relevo.js. */
 import {THREE,M,V3,mt,vn,fb,ss,mix,clamp,PI,hyp,R,r_,semente,volume,Obra} from './kit.js';
 import {Q,O,B,LZ,mv,muro,parapeito,chao,trilho,vagonete,monte,poste,cena,FUMO_} from './trecho.js';
 import {lanterna,barril} from './casa.js';
@@ -18,8 +18,14 @@ const corpo=(x,y,z,avental)=>{const ax=abs(x);let d=min(cx(x,y-.35,z-.5,3.7,.35,
   if(avental){/* avental de couro, com peitilho e barra queimada */d=min(d,max(ax-1.30-.045*(8-y),3.1+.18*tri(x*.9)-y,y-8.6,abs(z-1.30-(8.5-y)*.105)-.17),max(ax-1.12,8.3-y,y-12.2,abs(z-1.30)-.15,(ax+y-12.75)*.707));for(const q of[4.6,6.2])d=min(d,max(abs(ax-.55)-.42,abs(y-q-1.4)-.03-.4*(q>5?1:0),abs(z-1.50-(8.5-y)*.105)-.10));}
   /* cinto, fivela e bolsa */d=min(d,tronco(x,y,z,8.15,8.72,1.80,1.30,1.80,1.30,.9),max(ax-.36,abs(y-8.43)-.38,z-1.56,-z),max(abs(x+1.35)-.42,abs(y-7.55)-.62,abs(z-1.35)-.34));
   /* peito e costas; caimento do pano sobre o cinto */d=min(d,tronco(x,y,z,8.5,13.1,1.72,1.18,2.25,1.24,.85)+.09*tri(x*.8+y*.12)*ss(11.5,9,y),tronco(x,y,z,12.9,14.0,2.25,1.24,.80,.80,.6));return min(d,G.br(ax,y,z));};
-/* rosto: testa, órbita funda, nariz em cunha, maçã, boca cerrada */
-const rosto=(x,y,z)=>{const ax=abs(x);let h=max(ax-.92+max(0,14.9-y)*.42,y-16.4,14.0-y,z-1.18+.20*ax,(ax*.8+z-1.62)*.78,-1.1-z);h=max(h,-max(abs(ax-.43)-.27,abs(y-15.47)-.15,.82-z));h=min(h,max(abs(ax-.43)*.5+abs(y-15.45)-.13,z-.93,-z));h=min(h,G.nar(x,y,z),G.sob(ax,y,z),max(abs(ax-.60)-.20,abs(y-15.05)-.13,(abs(ax-.6)+abs(y-15.05)-.25)*.707,z-1.10,-z));if(abs(y-14.60)<.035&&ax<.36)h=max(h,z-1.02);return h;};
+/* rosto: volumes que se fundem. testa, arcada, órbita, olho com pálpebra, maçã, nariz com asas, lábios, queixo. m = 1 mulher */
+const el=(x,y,z,a,b,c)=>{const k=hyp(x/a,y/b,z/c),g=hyp(x/(a*a),y/(b*b),z/(c*c));return g<1e-4?-min(a,b,c):k*(k-1)/g;},une=(a,b,k)=>{const h=max(k-abs(a-b),0)/k;return min(a,b)-h*h*k*.25;},cava=(a,b,k)=>-une(-a,b,k);
+const rosto=(x,y,z,m=0)=>{const ax=abs(x);if(y<12.6||y>17.6||ax>1.9||z>2.4)return max(ax-.95,y-16.6,13.9-y,abs(z)-1.15);let h=el(x,y-15.42,z+.02,.98,1.36,1.12);h=une(h,el(x,y-14.72,z-.34,m?.66:.74,.80,.76),.35);h=une(h,el(x,y-14.13,z-.90,m?.20:.30,.19,.24),.26);
+  h=une(h,el(ax-.40,y-15.79-.06*ax,z-.96,.40,m?.09:.13,.17),.16);h=cava(h,el(ax-.40,y-15.50,z-1.20,.29,.175,.27),.14);h=une(h,el(ax-.56,y-15.04,z-.76,.32,.27,.28),.26);
+  h=min(h,el(ax-.395,y-15.48,z-.80,.235,.165,.215));if(y>15.50)h=min(h,el(ax-.395,y-15.49,z-.80,.265,.195,.250));else if(y<15.40)h=une(h,el(ax-.395,y-15.47,z-.79,.25,.185,.23),.05);
+  h=une(h,G.nar(x,y,z)+.05,.14);h=une(h,el(x,y-15.0,z-1.38,.16,.14,.17),.10);h=une(h,el(ax-.16,y-14.98,z-1.22,.11,.10,.13),.07);
+  /* sulco que desce da asa do nariz e boca cerrada */h=une(h,el(x,y-14.66,z-1.02,.36,.075,.15),.09);h=une(h,el(x,y-14.52,z-1.00,.29,.08,.15),.08);h=cava(h,el(x,y-14.595,z-1.20,.40,.018,.16),.05);h=cava(h,el(x,y-14.39,z-1.20,.24,.05,.13),.10);
+  /* orelha e pescoço */h=min(h,max(el(ax-.99,y-15.25,z+.05,.13,.33,.21),-.7-z));h=une(h,max(hyp(x,z+.1)-(m?.56:.66),12.9-y,y-14.7),.2);return h;};
 const mao=(x,y,z,a=.46,b=.40,c=.44)=>{let m=cha(x,y,z,a,b,c,.18);if(z>.05)m+=.07*ss(.35,0,tri(y*2.9));return m;};
 /* o mineiro: capuz de bico, picareta na esquerda, lâmpada erguida na direita (a lâmpada é de ferro e arde) */
 export const mineiro=(x,y,z)=>{const ax=abs(x);if(y>18.1||y<-.5)return max(corpo(x,min(y,14),z),y-17.8,-.5-y);let d=corpo(x,y,z);
@@ -27,10 +33,11 @@ export const mineiro=(x,y,z)=>{const ax=abs(x);if(y>18.1||y<-.5)return max(corpo
   /* capuz: aba grossa em volta do rosto, bico caído para trás */{const q=clamp((y-13.7)/3.2,0,1),e=Math.sqrt(max(0,1-Math.pow(max(0,q-.25)/.78,2.2)));let c=max(ax-1.34*e-.05,abs(z-.02)-1.42*e-.05,(ax+abs(z)-2.05*e-.1)*.707,13.6-y,y-17.0)*.86;const ab=max(ax*1.08+max(0,y-15.6)*.62-.93,14.15-y,y-16.55,.25-z);c=max(c,-ab);const bo=max(ax*1.08+max(0,y-15.6)*.62-1.17,14.0-y,y-16.85,abs(z-1.28)-.22);c=min(c,max(bo,-ab));d=min(d,c,pris([0,16.5,-.4],[0,16.0,-2.1],.70,.16,[1,0,0])(x,y,z));}
   d=min(d,max(rosto(x,y,z+.18),-.6-z));
   /* braço da picareta e braço da lâmpada */d=min(d,x>0?min(G.anL(x,y,z),mao(x-2.45,y-8.65,z-2.12)):min(G.anP(-x,y,z),mao(x+2.12,y-11.12,z-2.95)));if(x>0)d=min(d,G.cabo(x,y,z),G.pic1(x,y,z),G.pic2(x,y,z),cha(x-2.45,y-10.75,z-2.15,.42,.42,.36,.14));return d*.92;};
-/* o ferreiro: barba curta, touca de couro, malho ao ombro e lâmina recém-forjada apontada ao chão */
-export const ferreiro=(x,y,z)=>{const ax=abs(x);if(y>18.1||y<-.5)return max(corpo(x,min(y,14),z,1),y-17.8,-.5-y);let d=corpo(x,y,z,1);
-  d=min(d,rosto(x,y,z),max(ax-.62,abs(z+.05)-.62,13.4-y,y-14.6));
-  /* barba em planos, bigode */d=min(d,max(ax-.80+max(0,14.7-y)*.40,13.55-y,y-14.86,z-1.32+.22*ax,-z+.2)+.05*tri(x*2.2),max(ax-.52,abs(y-14.76+ax*.22)-.10,z-1.36,-z));if(abs(y-14.60)<.03&&ax<.3)d=max(d,z-1.24);
+/* a ferreira: touca de couro, trança pelo ombro, malho e lâmina recém-forjada apontada ao chão */
+export const ferreira=(x,y,z)=>{const ax=abs(x);if(y>18.1||y<-.5)return max(corpo(x,min(y,14),z,1),y-17.8,-.5-y);let d=corpo(x,y,z,1);
+  d=min(d,rosto(x,y,z,1));
+  /* trança: gomos alternados, do lado da nuca até o peito */if(x<0&&y>10.6&&y<15.6)for(let k=0;k<11;k++){const t=k/10,X=-(.92+.42*Math.sin(t*2.2)),Y_=15.0-t*3.9,Z_=-.25+1.95*ss(0,.55,t)-.12*t,g=k%2?.07:-.07,q=k===10?.12:.25-.05*t;d=min(d,el(x-X-g,y-Y_,z-Z_,q,.27,q*.9));}
+  /* cabelo puxado para trás, sob a touca */d=min(d,max(el(x,y-15.35,z+.22,1.06,1.30,1.16),z-.42+.35*max(0,15.6-y),14.5-y));
   /* touca com aba dobrada */{const q=clamp((y-15.9)/1.25,0,1),e=Math.sqrt(max(0,1-q*q*.9));d=min(d,max(ax-1.10*e,abs(z)-1.26*e,(ax+abs(z)-1.80*e)*.707,15.85-y,y-17.1)*.86,tronco(x,y,z,15.85,16.25,1.20,1.36,1.17,1.32,.55));}
   /* mangas arregaçadas */d=min(d,max(G.br(ax,y,z)-.10,abs(y-10.7)-.28));d=min(d,G.anC(ax,y,z));
   /* malho e mãos */d=min(d,G.ham(x,y,z));{const c=.872,s=.490,X=(x+2.62),Yy=(y-14.7),p=X*c+Yy*s,q=-X*s+Yy*c;d=min(d,cha(p,q,z-.60,1.30,.58,.62,.20),max(abs(abs(p)-1.05)-.10,abs(q)-.64,abs(z-.60)-.68));}
@@ -52,7 +59,7 @@ const braseiro=(u,v,y,f=1)=>{O.com(B(u,v,y),()=>{for(let g=0;g<4;g++)for(let k=0
 const escadaria=(id)=>{const s=Q.SUBIDAS.find(q=>q.id===id),D=s.len/s.n;for(let k=0;k<s.n;k++){const[u,v]=s.em((k+.5)*D),y=s.y0+(k+1)*s.e;O.com(mv(v,y-.2,-u+D/2),()=>{let x=-s.l/2;while(x<s.l/2-.05){let w=min(r_(1.2,2.4),s.l/2-x);if(s.l/2-x-w<.5)w=s.l/2-x;O.com(mv(x+w/2,0,0),()=>O.silhar(w,.4,D+.15,{topo:1,so:1,bojo:.012,nv:ss(.55,1,abs(x+w/2)/(s.l/2)),mo:.25,tom:r_(.8,1.08)}));x+=w;}});}return s;};
 export const portal={luz:[-38,26,-122],cortes:cortePortal,gente:[['jacinto',93.0,-7.6,29.62,.35,1,.90],['teodoro',87.0,3.4,28.02,2.6,1,.90]],faz:cid=>{const F=mt(S.v,S.y,-S.u0);
   if(!cid)chao(['guilda','portal'],[62,97,-40,34],0);escadaria('portE');
-  talha(moldura,[-11.2,-1.2,-3.6],[11.2,25,2.5],.115,F);for(const q of[-1,1])for(const[a,b,st]of[[[-4.4,-.6,-3.4],[4.4,11.2,4.7],.09],[[-4.4,11.0,-2.6],[4.4,18.2,3.2],.062]])talha((x,y,z)=>(q<0?mineiro(-x,y,z):ferreiro(x,y,z))+(vn(x*2.3+z,y*2.3,31)-.5)*.03,a,b,st,mt(S.v+q*14.6,S.y-1.6,-S.u0-1.3),{tom:1.04});
+  talha(moldura,[-11.2,-1.2,-3.6],[11.2,25,2.5],.115,F);for(const q of[-1,1])for(const[a,b,st]of[[[-4.4,-.6,-3.4],[4.4,11.2,4.7],.09],[[-4.4,11.0,-2.6],[4.4,18.2,3.2],.062]])talha((x,y,z)=>(q<0?mineiro(-x,y,z):ferreira(x,y,z))+(vn(x*2.3+z,y*2.3,31)-.5)*.03,a,b,st,mt(S.v+q*14.6,S.y-1.6,-S.u0-1.3),{tom:1.04});
   /* a lâmpada do mineiro: ferro, vela acesa, corrente curta */O.com(mt(S.v-14.6+2.12,S.y-1.6+10.5,-S.u0-1.3+3.0),()=>{for(const a of[-1,1])for(const b of[-1,1])O.caixa('ferro',a*.40,-1.0,b*.40,.10,1.5,.10,{nv:.2,b:0});for(const h of[-.25,-1.78])O.caixa('ferro',0,h,0,1.05,.12,1.05,{nv:.3,b:.02});O.torno('ferro',0,-.2,0,[[.60,0],[.22,.38],[.10,.5],[0,.5]],8,{nv:.4});O.anel('ferro',.24,.07,.07,14,{nv:0});O.torno('vela',0,-1.7,0,[[.2,0],[.2,.5],[.27,.75],[.13,1.05],[0,1.25]],10,{nv:0});});LZ.push([S.v-14.6+2.12,S.y-1.6+9.6,-S.u0-1.3+3.9,2.6]);
   /* galeria escura, piso e folhas de carvalho ferrado, entreabertas */O.com(F,()=>{for(const q of[-1,1])O.com(mt(q*wa,0,-2.9,0,q*.30,0),()=>{for(let k=0;k<6;k++){const x=-q*(.29+k*.565),t=ha-max(0,wa*.80-abs(q*wa+x)*1.0-.0)*0-(k<1?2.2:k<2?1.6:k<3?1.0:k<4?.45:.1);O.viga([x,.06,0],[x,t,0],.55,.24,{tom:r_(.55,.8),nv:0,mo:.2});}for(const y of[1.0,3.4,5.8,7.9]){O.caixa('ferro',-q*1.68,y,.14,3.3,.30,.05,{nv:0});for(let k=0;k<9;k++)O.esfera('ferro',-q*(.2+k*.37),y,.18,.065,{nu:7,nv:4,am:0});}O.com(mt(-q*2.95,4.6,.22),()=>O.anel('bronze',.34,.09,.07,18,{nv:0}));});
     O.grade('chao',12,18,(s,t)=>[mix(-wa-.6,wa+.6,s),.03,mix(1,-12.5,t)],(s,t)=>[s*8,t*13.5],{nv:0,mo:.25});O.quad('preto',[-wa-1,-.5,-12.4],[wa+1,-.5,-12.4],[wa+1,ha+1,-12.4],[-wa-1,ha+1,-12.4]);for(const q of[-1,1])lanterna(O,q*2.2,3.4,-7.2,LZ,2.2);

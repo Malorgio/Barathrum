@@ -5,9 +5,10 @@
 | Situação | O quê |
 |---|---|
 | Pronto e aprovado | Fase 1: planta, alturas e volumes |
-| Pronto, **espera aprovação do Felipe** | Fase 2: trecho dos Ferreiros, portal com os guardas e boca da mina |
-| Falta | Fase 3, cidade completa; fase 4, interiores, gente, turnos e noite; fase 5, auditoria e FPS no M1. Também a colisão do portal e da mina, os sons gravados e a entrada no jogo |
-| Decisões abertas | As do fim deste documento, sobre os anões e a Galeria do Turno Perdido |
+| Pronto e aprovado | Fase 2: trecho dos Ferreiros, portal e boca da mina |
+| Pronto, **espera a aprovação do Felipe** | Fase 3: cidade completa, em `trecho/?cena=cidade` |
+| Falta | Fase 4: interiores, gente, turnos e noite de lamparina. Fase 5: auditoria e desempenho no M1. Também os sons gravados, medir de novo o relevo do lugar novo e a entrada no jogo |
+| Decidido | Ferrugal é cidade humana de mineiros e ferreiros, sem anões (`docs/RECRIACAO.md`, 22/12/2026). Onde as fases 1 e 2 dizem anão, vale esta decisão |
 
 Nada disto está no jogo. Cada fase só começa depois que o Felipe aprova a prévia da anterior.
 
@@ -138,7 +139,7 @@ Cena sozinha, 1600 × 900, Apple M1, mediana de 9 quadros, contexto íntegro. A 
 
 **Servem do jogo:** os moradores, `cobblestone_floor_04` e `rock_wall_08` (Poly Haven, CC0), `madeira_diff` e `megalito_diff` (origem em `CREDITOS.md`). Da prévia de Ukhumar vieram `pedra-c` e `basalto-c`, feitas de fotos CC0 do [ambientCG](https://ambientcg.com). Nada foi baixado nesta fase.
 
-**Faltam:** ardósia, reboco com fuligem, ferro e bronze em foto; anões de verdade para os guardas do portal; roda, vagonete, foles, martelo e pilão com acabamento; sino; ferramentas de ofício; sons gravados de roda, martelo, fole e sino.
+**Faltam:** ardósia, reboco com fuligem, ferro e bronze em foto; roda, vagonete, foles, martelo e pilão com acabamento; sino; ferramentas de ofício; sons gravados de roda, martelo, fole e sino.
 
 ## Ainda provisório
 
@@ -153,7 +154,7 @@ Nome oficial, por ordem do Felipe em 22/12/2026: **Ferrugal, a da Forja**. A pr�
 
 Para abrir, com o servidor da fase 1 no ar:
 
-- `http://127.0.0.1:8861/previas/ferrugal/trecho/`: trecho dos Ferreiros, para caminhar. WASD anda, arrastar olha, Shift corre, N troca dia e noite, H troca a altura entre humano e anão, V passa pelas vistas.
+- `http://127.0.0.1:8861/previas/ferrugal/trecho/`: trecho dos Ferreiros, para caminhar. WASD anda, arrastar olha, Shift corre, N troca dia e noite, V passa pelas vistas.
 - `…/trecho/?cena=portal` e `…/trecho/?cena=mina`: portal dos anões e boca da mina, em vista parada.
 
 | Parte | O que foi modelado |
@@ -208,16 +209,54 @@ Obstáculos com menos de 50 cm de altura que não estão na lista de peças aind
 - Salões, galeria da mina e andares de cima são da fase 4.
 - Não há som.
 
+## Fase 3: a cidade completa
+
+**Para ver:** `python3 previas/ferrugal/servidor.py . 8861` e `http://127.0.0.1:8861/previas/ferrugal/trecho/?cena=cidade`. WASD anda, arrastar olha, Shift corre, N troca dia e noite, V passa pelas vistas. Imagens em `previas/ferrugal/f3/`.
+
+**De onde veio:** a sessão principal montou a primeira versão da cidade (`c138dec` e o que veio logo depois: `trecho/obras.js` e os guardas). O Felipe decidiu que a fase continuava na sessão de Ferrugal, que partiu dessa base.
+
+| Parte | O que há |
+|---|---|
+| Fundição | três vãos em arco, três fornos de cuba (dois acesos), canais de corrida, foles, grua com cadinho, lanternim e três chaminés cintadas |
+| Mercado | 14 bancas de seis ofícios, chafariz, dois níveis, casamatas em arco sob a Escadaria da Muralha, roda alta, tanque e hastes que levam a força aos foles |
+| Guilda | casa em dois andares sobre arcada, torrinha, Bloco do Primeiro Veio, mural, pátio de trabalho |
+| Igreja | nave com ameias e contrafortes, torre com sinos e relógio, cemitério, adro murado |
+| Mina velha | portal da fase 2, agora com **um mineiro e uma ferreira humanos** no lugar dos anões, com rosto esculpido em malha mais fina, e cinco lâmpadas na soleira |
+| Pátio | trilhos com a rampa da mina, guindaste de roda, pilão e lavagem de minério, balança, carroças, trenós, lingotes, escoras |
+
+**Sombra, fumaça e noite:** cada chaminé solta uma pluma contínua, mais escura nas da fundição, e a fuligem marca telhados e chão a sotavento. A luz das lanternas, fogos e janelas é calculada uma vez por superfície, com sombra, e aparece a qualquer distância; perto da câmera, sete luzes vivas completam.
+
+### Mudanças na planta
+
+- O terraço da guilda avança até o topo da Escada do Adro, que terminava na rocha.
+- A Escada do Turno ganhou patamar no pé.
+- O adro começa em `u` = 66,2, e não 68: sem isso a torre fechava o caminho para o cemitério.
+- O canto do pátio vai até `v` = 51, com muro em volta da boca do esgoto.
+
+### Testes
+
+`ferramentas/colisao-cidade.js`, em `trecho/?cena=cidade#teste`: inunda a cidade a partir da estrada em células de 30 cm, confere 34 lugares que devem ser alcançados e 16 que não devem, compara o piso da colisão com o desenhado, verifica a troca de detalhe em cinco vistas e solta um robô em 15 pontos. Resultado em 22/12/2026, no código final: 111.291 células (10.016 m²), nenhum lugar inacessível, nenhum invadido; 642 m de robô sem célula ocupada nem salto; nenhuma quadra com duas versões ou vazia. Em 191 células (0,2%), quase todas em beiras, o piso desenhado não coincide com o da colisão: 154 sem piso no ponto exato e as outras com até 1,1 m de diferença. Fica para a auditoria da fase 5.
+
+O primeiro teste achou a mina, a Escada da Levada e o mercado sul inacessíveis, e trechos em que se andaria sobre a água. Tudo isso foi corrigido.
+
+### Ainda provisório na fase 3
+
+- **Desempenho não medido.** A vista geral desenha cerca de 4,3 milhões de triângulos, contando a sombra. Isso é informação, não aprovação: reduzir fica para a fase 5.
+- O relevo em volta ainda é o do lugar antigo da ilha.
+- As portas não abrem. Só se entra na fundição e nas oficinas abertas.
+- As pessoas são modelos antigos, postas só para dar escala.
+- Faltam os sons.
+
 ## Ordem das próximas fases
 
 Pedido do Felipe em 22/12/2026: primeiro modelagem, texturas e ambiente; depois FPS, pessoas e rotinas.
 
 - **Fase 2, depois de aprovada:** arquitetura, materiais em foto (ardósia, reboco com fuligem, ferro, bronze, pedra) e ambiente (rocha, neve, água, fumaça, luz), ainda em prévia. Entram também as estátuas do portal e os paredões da mina.
 - **Continuam valendo:** níveis de detalhe e teste de colisão.
-- **Ficam para depois:** medição de FPS, moradores, anões e rotinas. Até lá, nenhum desempenho é declarado.
+- **Ficam para depois:** medição de FPS, moradores e rotinas. Até lá, nenhum desempenho é declarado.
 
 ## Decisões do Felipe
 
 1. **Aprovar a planta e os volumes** para a fase 2.
-2. **Borin, Dwalin e Thrain** vivem hoje na Vila da Neblina, com loja e missões. Ferrugal não tem nenhum anão no código. Proposta: eles ficam na vila e Ferrugal recebe anões próprios (Gorm, Hilda Escora e Mestre Gundar já estão no roteiro). A "Ferraria da rua" fica reservada.
+2. **Sem anões em Ferrugal** (22/12/2026): a cidade é humana, de mineiros e ferreiros. Borin, Dwalin e Thrain não vêm para cá.
 3. **Galeria do Turno Perdido** desce da laje para dentro da mina.
