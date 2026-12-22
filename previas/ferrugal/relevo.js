@@ -26,15 +26,15 @@ const ret=(u0,u1,v0,v1)=>[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
 export const NIVEIS=[
  {id:'patio',nome:'Pátio de minério',y:Y.patio,p:[[-34,-46],[-30,-58],[2,-64],[25,-64],[25,58],[4,62],[-24,58],[-34,40]]},
  {id:'fund',nome:'Fundição',y:Y.fund,p:ret(1,25,-39,-11)},
- {id:'prat',nome:'Plataforma da mina',y:Y.prat,p:[[10,-64],[38,-64],[38,-47],[13,-47],[13,-43.9],[10,-43.9]]},
+ {id:'prat',nome:'Plataforma da mina',y:Y.prat,p:[[10,-64],[38,-64],[38,-47],[10,-47]]},
  {id:'padA',nome:'Oficina baixa',y:Y.padA,p:ret(3,12.2,-9.6,4.6)},
  {id:'padB',nome:'Oficina alta',y:Y.padB,p:ret(12.2,25,-9.6,5.3)},
  {id:'moinho',nome:'Casa do martelo',y:Y.moinho,p:ret(4,25,16.6,30)},
  {id:'merc',nome:'Mercado e oficinas',y:Y.merc,p:[[27,-47],[27,-11],[22,-11],[22,3.2],[25,3.2],[25,30],[20,30],[20,45],[25,45],[25,62],[62,62],[62,-47]]},
  {id:'mercA',nome:'Mercado alto',y:Y.mercA,p:[[50,-47],[50,-20],[53,-20],[53,12],[62,12],[62,-47]]},
- {id:'guilda',nome:'Terraço da guilda',y:Y.guilda,p:[[62,-47],[62,-8],[60,-8],[60,12],[62,12],[62,54],[63,54],[63,58.4],[67,58.4],[67,53.7],[98,50],[98,-44]]},
+ {id:'guilda',nome:'Terraço da guilda',y:Y.guilda,p:[[62,-47],[62,-8],[60,-8],[60,12],[62,12],[62,58.4],[67,58.4],[67,53.4],[98,50],[98,-44]]},
  {id:'adro',nome:'Adro da igreja',y:Y.adro,p:[[68,14],[98,14],[98,39],[68,39]]},
- {id:'portal',nome:'Soleira do portal',y:Y.portal,p:ret(91,112,-15,7)}];
+ {id:'portal',nome:'Soleira da mina velha',y:Y.portal,p:ret(91,112,-15,7)}];
 export const dentro=(P,u,v)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>v)!==(e>v)&&u<(d-a)*(v-b)/(e-b)+a)c=!c;}return c;};
 export const distPol=(P,u,v)=>{let m=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j],x=d-a,y=e-b,t=clamp(((u-a)*x+(v-b)*y)/(x*x+y*y||1),0,1);m=Math.min(m,hyp(u-a-x*t,v-b-y*t));}return m;};
 
@@ -92,7 +92,7 @@ const tunel=(u,v)=>[MINA,SALAO].find(t=>u>=t.u0-.5&&u<=t.u1&&Math.abs(v-t.v)<=t.
 export const CASAS=[
  /* Rua dos Ferreiros, lado esquerdo e direito */
  {id:'ofA',nome:'Oficina da afiadora',u:7.5,v:-3.8,w:8.6,d:9.2,g:90,y:Y.padA,of:'afiar',mor:'Lurdes'},
- {id:'ofB',nome:'Ferraria da rua',u:17.1,v:-3.4,w:9.2,d:9.6,g:90,y:Y.padB,of:'forja',mor:'Borin (se vier)'},
+ {id:'ofB',nome:'Ferraria da rua',u:17.1,v:-3.4,w:9.2,d:9.6,g:90,y:Y.padB,of:'forja',mor:'vaga'},
  {id:'ofC',nome:'Casa do carvoeiro',u:36,v:-2.6,w:9.6,d:10,g:90,y:Y.merc,of:'carvao',mor:'Jacinto'},
  {id:'ofD',nome:'Casa da viúva Celina',u:32,v:21.4,w:10,d:9.2,g:180,y:Y.merc,of:'couro',mor:'Celina'},
  /* mercado: fundos sobre o muro, oficina aberta para a praça */
