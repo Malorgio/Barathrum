@@ -1,0 +1,39 @@
+<!DOCTYPE html><meta charset=utf8><title>Salmoura lacustre: concept</title>
+<body style="margin:0;background:#111;color:#ccc;font:13px sans-serif"><script type=module>
+import*as K from'./kit.js';import{estudio,LUZ}from'./render.js';import*as C from'./cidade.js';import*as P from'./planta.js';import*as M from'./camadas.js';
+const{T,V}=K,Q=new URLSearchParams(location.search),W=+(Q.get('w')||1920),H=+(Q.get('h')||1080);Object.assign(window,{K,P,T,C,M});const t0=performance.now(),PI=Math.PI;
+await C.dados();C.tudo();C.varais();const nj=C.junco();
+/* gente nas ruas, em pé no piso de verdade */
+const g=(i,u,v,r)=>{const y=M.piso(u,v);if(y!==null)C.pessoa(i,u,y,v,r);else console.warn('sem piso',u,v);};
+[[.6,3.6,.2],[5.6,9.6,2.6],[6.3,10.2,-.8],[6,14,.4],[17.2,18.6,-1.4],[12,25.2,1.6],[-1.6,37.5,.6],[-7.6,48.4,.5],[9.2,41.6,2.4],[24,45.0,1.4],[30.6,52,-1],[52,56.6,.9],[-20,7.2,-1.5],[-38,11.6,1.4],[-32.4,38,3],[-29.8,16.4,.2],
+ [-21.3,57.4,PI],[-20.2,53.3,0],[-22,66.9,-1.4],[-21.6,69.4,-1.7],[-25.5,68,1.5],[-28.3,70.6,-1.4],[-25.6,63.2,1.6],[-25.5,72.4,1.5],[-31.2,69.8,1.4],[-37.4,69.0,.2],[-38.6,72.6,2.9],[-33.6,56.2,-1.2],[-37.6,58.2,1.9],[-31,57.6,-1.2],[-39.6,64.8,2.8],[-17.9,71.4,-1.5],[-18.8,77,.4],[-26.8,60.6,.8],[-28.3,61.4,-2],
+ [-.6,75.4,0],[1.2,73.4,.3],[4.6,74.0,-.5],[-67,60.2,.9],[-73.5,54.6,-2],[-83,46.6,.7],[-89.4,41.8,-2.2],[-61.6,61.0,2.5],[-38.6,123.8,.3],[-32.2,106,2.8]].forEach(([u,v,r],i)=>g([1,3,7,8,0,5,2,4][i%8],u,v,r));
+K.fecha();const E=estudio(W,H);C.aguas(E);document.body.append(E.cv);E.cv.style.width='100%';window.E=E;
+const rs=[];for(let i=0;i<12;i++){const l=new T.PointLight(0xffa05c,0,24,1.8);E.cena.add(l);rs.push(l);}
+const cam=(p,a,fov)=>{const c=new T.PerspectiveCamera(fov,W/H,.12,2600);c.position.set(...p);c.lookAt(...a);c.updateMatrixWorld();return c;};
+/* luz de manhã no brejo: sol baixo e frio de lado, céu de leite, névoa colada na água */
+const DIA={sol:V(-.80,.40,.30).normalize(),corSol:[1,.80,.58],fSol:3.7,ceuAlto:[.24,.30,.37],ceuBaixo:[.60,.60,.56],fCeu:1.12,corB:[.30,.29,.24],ambN:[.44,.46,.46],bounce:.10,nevoa:.0011,nevoaBaixa:.011,alturaN:2.4,ambF:.86,feixe:1.2,expo:2.1,luz:1.3};
+const LESTE={...DIA,sol:V(.78,.42,.10).normalize()};
+const NOITE={...DIA,noite:1,sol:V(.55,.55,-.45).normalize(),corSol:[.50,.62,.85],fSol:.34,ceuAlto:[.010,.016,.028],ceuBaixo:[.040,.052,.066],fCeu:1,ambN:[.075,.09,.11],corB:[.02,.025,.03],bounce:.05,nevoa:.0022,nevoaBaixa:.020,alturaN:3.4,expo:2.6,luz:15,ambF:.62};
+const F=P.FAROL;
+window.VISTAS={
+ chegada:{c:()=>cam([1.2,.75+1.95,-6.2],[9.6,2.5,24],66),o:{...DIA,foco:V(4,4,26),raio:62}},
+ canal:{c:()=>cam([10.9,2.85+1.95,24.6],[-5.2,2.6,58],62),o:{...LESTE,foco:V(-2,4,46),raio:56}},
+ barco:{c:()=>cam([9.6,1.35,30.6],[-6.4,3.2,58],66),o:{...LESTE,foco:V(-2,4,50),raio:52}},
+ ponte:{c:()=>cam([12.7,1.25,17.4],[9.0,2.0,32],72),o:{...LESTE,foco:V(8,4,32),raio:48}},
+ mercado:{c:()=>cam([-27.2,P.N.mercado+1.95,78.6],[-26.4,2.9,60],70),o:{...DIA,foco:V(-28,4,66),raio:36}},
+ lota:{c:()=>cam([-9.6,2.6,88.6],[-26,3.6,66],60),o:{...LESTE,foco:V(-26,4,68),raio:44}},
+ armazens:{c:()=>cam([-52.5,2.05,75.6],[-80,5.4,42],62),o:{...DIA,sol:V(.52,.46,.62).normalize(),foco:V(-72,5,48),raio:52}},
+ salinas:{c:()=>cam([-114,3.1,9.6],[-140,-.4,-9],64),o:{...DIA,sol:V(-.62,.36,.55).normalize(),foco:V(-130,1,-2),raio:52}},
+ farol:{c:()=>cam([-20.5,1.8,150],[-34,6.4,122],62),o:{...DIA,sol:V(.66,.42,.55).normalize(),foco:V(-36,6,118),raio:52}},
+ capela:{c:()=>cam([-2.6,3.55,64.2],[2.6,5.8,82],70),o:{...LESTE,sol:V(.35,.45,-.70).normalize(),foco:V(1,6,78),raio:40}},
+ beco:{c:()=>cam([-19.5,1.35,26.9],[-46,2.6,34],66),o:{...LESTE,sol:V(.60,.62,-.30).normalize(),foco:V(-34,4,30),raio:38}},
+ aerea:{c:()=>cam([26,56,-52],[-28,-5,54],54),o:{...LESTE,sol:V(.62,.44,-.10).normalize(),foco:V(-25,0,55),raio:175,nevoa:.0004,nevoaBaixa:.0012,alturaN:3,expo:2.7}},
+ noite:{c:()=>cam([9.6,1.5,30.6],[-6.4,3.4,58],66),o:{...NOITE,foco:V(-2,4,50),raio:60}},
+ alto:{c:()=>cam([-24,150,58],[-24,0,57.9],64),o:{...LESTE,foco:V(-24,0,55),raio:175,nevoa:0.0001,nevoaBaixa:0}}};
+window.foto=async(n,N_=64,extra={})=>{const v=VISTAS[n],o={...v.o,...extra},c=extra.cam?cam(...extra.cam):v.c(),d=c.getWorldDirection(V(0,0,0));C.noite(o.noite);
+ const L=C.LUZES.map(l=>{const q=V(l[0]-c.position.x,l[1]-c.position.y,l[2]-c.position.z),D=q.length();return[D*(q.dot(d)<-3?5:1)/Math.sqrt(l[3]),l];}).sort((a,b)=>a[0]-b[0]).slice(0,12);rs.forEach((l,i)=>{const q=L[i];if(!q){l.intensity=0;return;}l.position.set(q[1][0],q[1][1]-.05,q[1][2]);l.intensity=(o.luz||2.6)*q[1][3];});
+ const t=performance.now(),i=await E.foto(c,N_,o),cr=E.conta(c),b=await E.salva((extra.nome||n)+'.jpg');return{n,comSombra:i,cru:cr,s:(performance.now()-t)/1000|0,b};};
+window.PRONTO=(performance.now()-t0)/1000;window.NJ=nj;
+if(Q.get('f')){const r=[];for(const n of Q.get('f').split(','))try{r.push(await foto(n,+(Q.get('n')||64)));}catch(e){r.push(n+': '+e);}window.FIM=r;}
+</script>

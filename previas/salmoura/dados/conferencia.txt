@@ -1,0 +1,71 @@
+casas 40 antigas 16 avisos []
+obras sobrepostas []
+portas sem caminho []
+plataforma lota 145 m² alcançado 100%
+plataforma mercado 688 m² alcançado 100%
+plataforma balanca 250 m² alcançado 100%
+plataforma capela 188 m² alcançado 100%
+plataforma farol 176 m² alcançado 100%
+rua rampa 12 m alcançada 100%
+rua tabuas 28 m alcançada 100%
+rua tabuas2 30 m alcançada 100%
+rua redesN 26 m alcançada 100%
+rua redesS 23 m alcançada 100%
+rua beiraN 28 m alcançada 100%
+rua beiraN2 54 m alcançada 100%
+rua beiraS 92 m alcançada 100%
+rua fora 17 m alcançada 100%
+rua fora2 36 m alcançada 100%
+rua sal 76 m alcançada 100%
+rua sal2 33 m alcançada 100%
+rua miolo 16 m alcançada 100%
+rua miolo2 19 m alcançada 100%
+rua cais 39 m alcançada 100%
+rua cais2 10 m alcançada 100%
+rua liga1 4 m alcançada 100%
+rua liga2 3 m alcançada 100%
+rua liga4 4 m alcançada 100%
+rua liga3 7 m alcançada 100%
+rua sino 32 m alcançada 100%
+rua afogados 46 m alcançada 100%
+rua afunda 6 m alcançada 100%
+área andável 2660 m²; por faixa de 25 cm {
+  '0.00': '0%',
+  '0.25': '0%',
+  '0.50': '5%',
+  '0.75': '3%',
+  '1.00': '15%',
+  '1.25': '36%',
+  '1.50': '19%',
+  '1.75': '10%',
+  '2.00': '10%',
+  '2.25': '0%',
+  '2.50': '1%',
+  '2.75': '1%'
+}
+barco de pesca sem mastro, barqueiro em pé → sino 100%, redes 10%, sal 100%, becoL 61%, becoO 13%
+canoa de carga, remador sentado → sino 100%, redes 100%, sal 100%, becoL 100%, becoO 100%
+canoa, barqueiro em pé → sino 100%, redes 10%, sal 100%, becoL 61%, becoO 13%
+balsa do sal → sino 100%, redes 10%, sal 100%, becoL 8%, becoO 8%
+barco com mastro → sino 57%, redes 0%, sal 16%, becoL 0%, becoO 0%
+chegada  canal 7.4 crista 2.85 livre no meio 2.51 na beira 2.04 faixa em pé 5.4 m rampa máx 24° | mesmo ponto: a pé 2.85 barco 0
+capela   canal 7.4 crista 2.85 livre no meio 2.51 na beira 2.05 faixa em pé 5.7 m rampa máx 23° | mesmo ponto: a pé 2.85 barco 0
+balsa    canal 5.6 crista 2.82 livre no meio 2.48 na beira 2.18 faixa em pé 5.0 m rampa máx 24° | mesmo ponto: a pé 2.82 barco 0
+redeA    canal 4.8 crista 2.1 livre no meio 1.76 na beira 1.56 faixa em pé 0.0 m rampa máx 18° | mesmo ponto: a pé 2.10 barco 0
+redeB    canal 4.8 crista 2.1 livre no meio 1.76 na beira 1.54 faixa em pé 0.0 m rampa máx 19° | mesmo ponto: a pé 2.10 barco 0
+becoL1   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.47 faixa em pé 0.0 m rampa máx 19° | mesmo ponto: a pé 1.95 barco 0
+becoO2   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.47 faixa em pé 0.0 m rampa máx 19° | mesmo ponto: a pé 1.95 barco 0
+becoO3   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.43 faixa em pé 0.0 m rampa máx 25° | mesmo ponto: a pé 1.95 barco 0
+becoO1   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.49 faixa em pé 0.0 m rampa máx 17° | mesmo ponto: a pé 1.95 barco 0
+becoL2   canal 3.4 crista 1.95 livre no meio 1.61 na beira 1.48 faixa em pé 0.0 m rampa máx 18° | mesmo ponto: a pé 1.95 barco 0
+piso 1.49 µs; água 2.04 µs por pergunta 
+salinas 39 tanques 1891 m²; canais Canal do Sino 167 m, Canal das Redes 100 m, Canal do Sal 134 m, Beco d’Água 56 m, Beco das Velas 94 m
+tábua sobre água navegável fora de ponte, em 1793 pontos: [ 'sal -79,52' ]
+de chegada, a pé                vê: nenhum marco
+de crista da Ponte da Chegada   vê: luz do farol (10,5), agulha da capela (15)
+de barco, bacia                 vê: luz do farol (10,5), agulha da capela (15)
+de barco, meio do canal         vê: luz do farol (10,5), agulha da capela (15), guindaste do cais (8)
+de barco, junto à lota          vê: luz do farol (10,5), agulha da capela (15), guindaste do cais (8)
+de barco, saída                 vê: luz do farol (10,5), agulha da capela (15)
+de mercado, centro              vê: agulha da capela (15), guindaste do cais (8)
+de balança                      vê: agulha da capela (15), guindaste do cais (8)
