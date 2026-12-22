@@ -57,7 +57,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
   /* lugares de gente e de missão */
   const LUG={presentes:[-8,-20],oficina:[-28,18],agua:[9,2.6],sala:[25.5,23],portao:[41,0],oferenda:[17,12.95],praca:[-41,2]};
   const RUA=[-52,-57,-62,-67,-72,-77].map((x,i)=>[x,curva(x)+(i%2?1.2:-1.2)]);
-  {const p=(x,z,dy,h,l,a)=>{const w=mundo(x,z);V8.fogosLonge.push([w[0],H0+dy,w[1],h,l,a]);};p(44,-5.3,1.7,.4,15,13);p(44,5.3,1.7,.4,15,13);p(94.4,0,34,2.6,40,30);}
+  {const p=(x,z,dy,h,l,a)=>{const w=mundo(x,z);V8.fogosLonge.push([w[0],H0+dy,w[1],h,l,a]);};/* só a luz: a chama é da obra */for(const[x,z,y]of[[-37,-6.95,3.3],[-37,6.95,3.3],[44,-5.3,2.2],[44,5.3,2.2],[17,14.2,4.6]])p(x,z,y,.01,30,19);p(94.4,0,37,.01,60,40);}
   Object.assign(V8.BIOMAS.ukhumar,{x:F.x,z:F.z,r:460});
   V8.ukhumar={F,H0,UX,UZ,mundo,local,ang,RM,CASAS:[],chao,pe,sd,solta,LUG,RUA,curva};
 }

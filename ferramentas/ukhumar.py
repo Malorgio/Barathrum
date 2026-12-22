@@ -52,15 +52,15 @@ B=t(B,"vNormalMapUv=q;vRoughnessMapUv=q;","vNormalMapUv=q;")
 # água
 P=t(P,"new THREE.WebGLCubeRenderTarget(512","new THREE.WebGLCubeRenderTarget(256")
 P=t(P,"cc.position.copy(c);cena.add(cc);cc.updateMatrixWorld(true);cc.update(ren,cena);cena.remove(cc);","cc.position.copy(raiz.localToWorld(c.clone()));cc.updateMatrixWorld(true);cc.update(ren,scene);")
-P=t(P,"uniforms:{t:uT,r:uR,","uniforms:{t:uT,r:uR,dia:uDia,o_:uOlho,g_:{value:new THREE.Matrix3().setFromMatrix4(raiz.matrixWorld)},")
+P=t(P,"uniforms:{t:uT,r:uR,","uniforms:{t:uT,r:uR,dia:uDia,fd:uFd,fc:{value:scene.fog.color},o_:uOlho,g_:{value:new THREE.Matrix3().setFromMatrix4(raiz.matrixWorld)},")
 P=t(P,"varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}","varying vec3 w;uniform vec3 p_;void main(){w=position+p_;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}")
 P=t(P,"s:{value:SOL}}","s:{value:SOL},p_:{value:new THREE.Vector3((XA+XB)/2,Y0-.42,0)}}")
-P=t(P,"uniform vec3 c,a,b,s;","uniform vec3 c,a,b,s,o_;uniform float dia;uniform mat3 g_;")
+P=t(P,"uniform vec3 c,a,b,s;","uniform vec3 c,a,b,s,o_;uniform float dia,fd;uniform vec3 fc;uniform mat3 g_;")
 P=t(P,"normalize(w-cameraPosition);float D=length(w-cameraPosition)","normalize(w-o_);float D=length(w-o_)")
 P=t(P,"textureCube(e,L,1.).rgb;","textureCube(e,g_*L,1.).rgb*.42;")
-P=t(P,"gl_FragColor=vec4(col,.97);","gl_FragColor=vec4(col*dia,.97);")
-P=t(P,"const uT={value:0};","const uT={value:0},uDia={value:1},uOlho={value:new THREE.Vector3()};")
+P=t(P,"gl_FragColor=vec4(col,.97);","gl_FragColor=vec4(mix(fc,col*dia,exp(-fd*fd*D*D)),.97);")
+P=t(P,"const uT={value:0};","const uT={value:0},uDia={value:1},uFd={value:0},uOlho={value:new THREE.Vector3()};")
 imp="const {"+",".join(sorted(set(nomes)))+"}=base;\n"
 cab=open('ferramentas/ukhumar-cabeca.js').read();fim=open('ferramentas/ukhumar-regras.js').read()
-out=cab+"  const obra=async()=>{\n  const base=(()=>{\n"+B+"\nreturn{"+",".join(sorted(set(nomes)))+"};})();\n  "+imp+P+"\n  await monta();\n  return{uT,uDia,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};\n"+fim
+out=cab+"  const obra=async()=>{\n  const base=(()=>{\n"+B+"\nreturn{"+",".join(sorted(set(nomes)))+"};})();\n  "+imp+P+"\n  await monta();\n  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};\n"+fim
 open('src/v8/88p-ukhumar.js','w').write(out);print(len(out))

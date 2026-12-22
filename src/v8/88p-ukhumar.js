@@ -367,7 +367,7 @@ const LANCES=[],PATAMAR=[];const zigurate=(XC)=>{const T=[[42,46,11],[29,32,8.5]
 /* ======================= LUZ, CÉU, FOGO, NÉVOA ======================= */
 const SOL=new THREE.Vector3(-.74,.40,-.54).normalize();
 const fogoTx=(cor)=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const a=g.createRadialGradient(64,64,0,64,64,64);cor.forEach(([t,k])=>a.addColorStop(t,k));g.fillStyle=a;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;};
-const uT={value:0},uDia={value:1},uOlho={value:new THREE.Vector3()};
+const uT={value:0},uDia={value:1},uFd={value:0},uOlho={value:new THREE.Vector3()};
 const fogos=()=>{const a=fogoTx([[0,'rgba(255,220,150,1)'],[.25,'rgba(255,150,50,.75)'],[.6,'rgba(200,60,10,.22)'],[1,'rgba(0,0,0,0)']]),halo=new THREE.SpriteMaterial({map:a,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.16});
   /* chama: língua recortada por ruído que sobe, sempre de frente para quem olha */
   const g=new THREE.PlaneGeometry(1,1);g.translate(0,.5,0);const mm=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:uT,r:uR},vertexShader:'varying vec2 u;varying float f;void main(){u=uv;vec4 c=modelViewMatrix*instanceMatrix*vec4(0.,0.,0.,1.);f=fract(instanceMatrix[3].x*3.7+instanceMatrix[3].z*1.3);float s=length(instanceMatrix[0].xyz);c.xy+=vec2(position.x*.95,position.y*1.05)*s;gl_Position=projectionMatrix*c;}',fragmentShader:'varying vec2 u;varying float f;uniform float t;uniform sampler2D r;void main(){vec2 p=u;float T=t*.55+f*9.;float n=texture2D(r,vec2(p.x*.33+f,p.y*.22-T*.55)).r,m=texture2D(r,vec2(p.x*.75-f,p.y*.5-T*.95)).g;float y=p.y;p.x+=(n-.5)*.9*y+(m-.5)*.25*y;float w=mix(.34,.02,pow(y,.6))*(.7+.6*m);float d=1.-smoothstep(w*.35,w,abs(p.x-.5));float a=d*smoothstep(0.,.07,y)*(1.-smoothstep(.45,1.,y+(m-.5)*.75));a=smoothstep(.08,.75,a);vec3 c=mix(vec3(.55,.07,.006),vec3(.72,.30,.06),smoothstep(.15,.95,a*(1.2-y)));c=mix(c,vec3(.06,.05,.16),smoothstep(.16,0.,y)*.6);gl_FragColor=vec4(c*a*.85,a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'});
@@ -377,14 +377,14 @@ const fogos=()=>{const a=fogoTx([[0,'rgba(255,220,150,1)'],[.25,'rgba(255,150,50
 const LUZ=[],NEVOA=[];
 /* água: reflexo real do lugar (cubo tirado uma vez no meio do canal, corrigido para a caixa da via), fundo turvo, onda miúda */
 let agua;const fazAgua=()=>{const rt=new THREE.WebGLCubeRenderTarget(256,{type:THREE.HalfFloatType,generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter}),cc=new THREE.CubeCamera(.3,300,rt),c=new THREE.Vector3((XA+XB)/2,Y0+.3,0);cc.position.copy(raiz.localToWorld(c.clone()));cc.updateMatrixWorld(true);cc.update(ren,scene);
-  const m=new THREE.ShaderMaterial({transparent:true,fog:false,uniforms:{t:uT,r:uR,dia:uDia,o_:uOlho,g_:{value:new THREE.Matrix3().setFromMatrix4(raiz.matrixWorld)},e:{value:rt.texture},c:{value:c},a:{value:new THREE.Vector3(XA,Y0-1,-6.2)},b:{value:new THREE.Vector3(XB+6,26,6.2)},s:{value:SOL},p_:{value:new THREE.Vector3((XA+XB)/2,Y0-.42,0)}},vertexShader:'varying vec3 w;uniform vec3 p_;void main(){w=position+p_;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-   fragmentShader:`varying vec3 w;uniform float t;uniform sampler2D r;uniform samplerCube e;uniform vec3 c,a,b,s,o_;uniform float dia;uniform mat3 g_;
+  const m=new THREE.ShaderMaterial({transparent:true,fog:false,uniforms:{t:uT,r:uR,dia:uDia,fd:uFd,fc:{value:scene.fog.color},o_:uOlho,g_:{value:new THREE.Matrix3().setFromMatrix4(raiz.matrixWorld)},e:{value:rt.texture},c:{value:c},a:{value:new THREE.Vector3(XA,Y0-1,-6.2)},b:{value:new THREE.Vector3(XB+6,26,6.2)},s:{value:SOL},p_:{value:new THREE.Vector3((XA+XB)/2,Y0-.42,0)}},vertexShader:'varying vec3 w;uniform vec3 p_;void main(){w=position+p_;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+   fragmentShader:`varying vec3 w;uniform float t;uniform sampler2D r;uniform samplerCube e;uniform vec3 c,a,b,s,o_;uniform float dia,fd;uniform vec3 fc;uniform mat3 g_;
    float h(vec2 p){return texture2D(r,p*.23+vec2(t*.010,0.)).r+.55*texture2D(r,p*.61-vec2(t*.018,t*.006)).g+.25*texture2D(r,p*1.7+vec2(0.,t*.03)).b;}
    void main(){vec3 V=normalize(w-o_);float D=length(w-o_),k=.034/(1.+D*.04),o=.03;vec2 p=w.xz;float q=h(p);vec3 n=normalize(vec3((q-h(p+vec2(o,0.)))*k/o,1.,(q-h(p+vec2(0.,o)))*k/o));
     vec3 R=reflect(V,n);R.y=abs(R.y)+.01;vec3 A=(b-w)/R,B=(a-w)/R,M=max(A,B);float d=min(min(M.x,M.y),M.z);vec3 L=w+R*d-c;vec3 rf=textureCube(e,g_*L,1.).rgb*.42;
     float f=.05+.95*pow(1.-max(dot(-V,n),0.),5.);float bd=smoothstep(1.35,1.8,abs(w.z)),li=texture2D(r,p*.4+3.).r;vec3 fu=mix(vec3(.006,.012,.011),vec3(.020,.028,.016),bd*.8+li*.25);
     vec3 col=mix(fu,rf,clamp(f*1.15,0.,.92));col=mix(col,vec3(.016,.021,.011)*(.6+li),smoothstep(.62,.86,li*.7+bd*.55)*.6);
-    gl_FragColor=vec4(col*dia,.97);
+    gl_FragColor=vec4(mix(fc,col*dia,exp(-fd*fd*D*D)),.97);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
    }`});
@@ -420,14 +420,14 @@ const monta=async()=>{ren=renderer;cam=camera;
 const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,.3,.36]};
 
   await monta();
-  return{uT,uDia,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};
+  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};
   /* ================= MONTAR AO CHEGAR PERTO ================= */
   let O=null,fase=0;K.obra=raiz;
   K.monta=async()=>{if(fase)return K.pronta;fase=1;K.pronta=(async()=>{const t0=performance.now(),el=document.getElementById('ukn');ATIVO=JSON.parse(el.textContent);el.remove();
       const q=await obra();ATIVO=null;
       raiz.traverse(o=>{o.userData.keep=true;if(o.material)o.material.userData.v8a=true;});
       try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}
-      raiz.visible=true;O=q;K.dados=q.dados;K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
+      raiz.visible=true;O=q;K.dados=q.dados;K.fogos=q.FOGOS.map(f=>f.map(v=>+v.toFixed(2)));K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
   /* ================= PRESENTE ANTES DE PREÇO ================= */
   const {LUG}=K,em=(n,r,f,o)=>{const[x,z]=mundo(LUG[n][0],LUG[n][1]);f(x,z,r,o);};
   em('presentes',2.4,(x,z,r)=>{const sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
@@ -454,7 +454,7 @@ const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-K.F.x,p.z-K.F.z),on=player.zone==='vila'&&d<1500;
     if(on&&d<900&&!fase)K.monta();
     raiz.visible=on&&!!O;try{sons(on&&d<420,p);}catch(e){}if(!on)return;tt+=dt;
-    if(O){O.uT.value=tt;O.uDia.value=Math.max(.05,1-(dayCycle.darkness||0));camera.updateMatrixWorld();raiz.worldToLocal(O.uOlho.value.setFromMatrixPosition(camera.matrixWorld));
+    if(O){O.uT.value=tt;O.uFd.value=scene.fog.density;O.uDia.value=Math.max(.05,1-(dayCycle.darkness||0));camera.updateMatrixWorld();raiz.worldToLocal(O.uOlho.value.setFromMatrixPosition(camera.matrixWorld));
       if(up.distanceTo(camera.position)>.6||uq.angleTo(camera.quaternion)>.05){up.copy(camera.position);uq.copy(camera.quaternion);O.atualizaLod(camera);ordena();}}
     vento-=dt;if(vento<=0){vento=12+Math.random()*16;if(d<360){const a=Math.PI+(Math.random()-.5)*1.2;V8.som('rajadadeserto',p.x+Math.cos(a)*25,p.z+Math.sin(a)*25,{v:.5,ref:20,max:80});}}};
   /* ================= GUARDAR ================= */
