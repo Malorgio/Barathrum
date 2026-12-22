@@ -115,7 +115,7 @@ Prévia de Salmoura, a do Sal (`previas/salmoura/trecho/tex/`), também de Poly 
 - [seaworn_stone_tiles](https://polyhaven.com/a/seaworn_stone_tiles), Dimitrios Savva: cantaria do cais e chaminés
 - [brown_mud_03](https://polyhaven.com/a/brown_mud_03), Rob Tuytel: lodo
 
-Só na prévia de Derradeira (`previas/derradeira/fase2/fotos/`), ainda fora do jogo, também Poly Haven, CC0:
+Em Derradeira (`assets/derradeira-nova/`, e na prévia em `previas/derradeira/fase2/fotos/`), também Poly Haven, CC0:
 
 - [rough_plaster_broken](https://polyhaven.com/a/rough_plaster_broken)
 - [clay_roof_tiles_03](https://polyhaven.com/a/clay_roof_tiles_03)

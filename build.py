@@ -46,6 +46,7 @@ arquivos = lambda pasta: {p.split('/')[-1][:-4]: ('data:image/jpeg;base64,' if p
 sempre = list(dados)
 dados['ukhumar'] = pacote('ukhumar', {**arquivos('assets/ukhumar-nova'), 'gente_da_terra': ukh})
 dados['aurelia'] = pacote('aurelia', arquivos('assets/aurelia-nova'))
+dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
 inline = ''.join('<script src="@DADOS@' + n + '.js" onerror="window.__falta=\'' + n + '\'"></script>\n' for n in sempre)
 inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'

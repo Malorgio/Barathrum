@@ -22,7 +22,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Aurelia | 5, em andamento; no jogo desde 22/12 | FPS com o Mac livre, bicas da fonte, auditoria visual |
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
-| Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
+| Derradeira | 3, cidade completa no jogo (branch `cidades/derradeira-fortificada`, sem push) | Felipe aprovar a fase 3 e mandar publicar |
 | Salmoura | 2, Canal do Sino | Felipe aprovar planta e clima; terminar o trecho |
 | Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
@@ -118,13 +118,13 @@ Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeri
 O mapa da província ainda desenha Ukhumar com rostos. Pessoas da prévia não têm colisão.
 
 ### Derradeira, a da Fronteira
-[DERRADEIRA-FORTIFICADA.md](DERRADEIRA-FORTIFICADA.md), [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md) · `previas/derradeira/` · nada no jogo
+[DERRADEIRA-FORTIFICADA.md](DERRADEIRA-FORTIFICADA.md), [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md), [DERRADEIRA-FASE3.md](DERRADEIRA-FASE3.md) · `previas/derradeira/` · no jogo, só no branch `cidades/derradeira-fortificada`
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Rua em declive, igreja fortificada, cemitério, paliçada, portão | Pronta |
-| 2 | Poço e estalagem com material final, dia e noite | **Espera Felipe** |
-| 3 | Cidade completa, colisão, estrada, terreno, perto de (−6950, 420) | Por fazer. Baixar os desenhos no portão, na rua, no pátio e no cemitério; achar a causa do contorno serrilhado |
+| 2 | Poço e estalagem com material final, dia e noite | Aprovada |
+| 3 | Cidade completa, colisão, estrada, terreno, perto de (−6950, 420) | Pronta no branch. **Espera Felipe** |
 | 4 | Igreja-refúgio, estalagem, gente, sino, noite de portão fechado | Por fazer |
 | 5 | Auditoria | Por fazer |
 

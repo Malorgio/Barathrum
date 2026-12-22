@@ -36,7 +36,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Ferrugal | o trecho da fase 2; sem anões (decidido em 22/12, ver `RECRIACAO.md`); galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
-| Derradeira | começar a fase 3 (a fase 2, poço e estalagem, está em prévia); portão com postigo destrancado; padre que chegou depois | `DERRADEIRA-FORTIFICADA.md` (seção "Estado para continuar"), `DERRADEIRA-FASE2.md`, `previas/derradeira/` |
+| Derradeira | aprovar a fase 3 (cidade no jogo, só no branch `cidades/derradeira-fortificada`), publicar, começar a fase 4 | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | planta e clima; farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
 | Hrafnvik | planta; o lugar, entre três; como o barco chega a Salmoura; rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik/` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
