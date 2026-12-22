@@ -1,6 +1,7 @@
 /* Chão desenhado pedra a pedra num quadro único por piso: nada se repete. Medidas em metros. */
 import {T,rnd,mix} from './kit.js';
-export function quadro(w,h,ppm,f,semente=1){const c=document.createElement('canvas');c.width=Math.min(8192,Math.round(w*ppm));c.height=Math.min(8192,Math.round(h*ppm));const g=c.getContext('2d'),R=rnd(semente);g.scale(c.width/w,c.height/h);f(g,w,h,R);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true;return t;}
+export const TETO={px:0};/* limite de pontos por imagem; o trecho jogável usa 9 milhões */
+export function quadro(w,h,ppm,f,semente=1){if(TETO.px)ppm=Math.min(ppm,Math.sqrt(TETO.px/(w*h)));const c=document.createElement('canvas');c.width=Math.min(8192,Math.round(w*ppm));c.height=Math.min(8192,Math.round(h*ppm));const g=c.getContext('2d'),R=rnd(semente);g.scale(c.width/w,c.height/h);f(g,w,h,R);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;t.generateMipmaps=true;return t;}
 const PAL={claro:[[186,176,152],[170,160,138],[198,188,166],[158,150,130]],escuro:[[62,64,60],[50,54,54],[74,72,66]],porf:[[104,62,57],[116,72,65],[92,54,51]],verde:[[78,98,82],[92,112,94]],giallo:[[168,130,72],[150,114,64]],barro:[[132,74,50],[118,66,46]],lajes:[[150,140,118],[136,127,107],[164,153,130],[126,119,102],[142,130,106]]};
 const cor=(R,k,a=1)=>{const p=PAL[k][R()*PAL[k].length|0],q=.86+R()*.24;return`rgba(${p.map(x=>x*q|0)},${a})`;};
 /* uma peça: cor própria, veio, junta aberta; às vezes falta, às vezes o remendo é de barro */

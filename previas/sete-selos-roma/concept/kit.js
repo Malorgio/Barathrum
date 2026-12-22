@@ -6,7 +6,7 @@ export const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t
 export const V=(x,y,z)=>new T.Vector3(x,y,z),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};
 const R=rnd(7707);export const r_=(a=0,b=1)=>a+(b-a)*R();
 /* ================= MATERIAIS ================= */
-const GL=`
+export const GL=`
 float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
@@ -15,7 +15,7 @@ float fb(vec3 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+17.;a*
 vec4 fiada(vec2 q,float l,float a,float j,float var){float r=floor(q.y/a);float o=h1(vec2(r,3.7))*l;float x=(q.x+o)/l;float c=floor(x),fx=fract(x);
   float w=var*(h1(vec2(c,r))-.5),w2=var*(h1(vec2(c+1.,r))-.5);float dl=(fx-w)*l,dr=(1.+w2-fx)*l;if(dl<0.){c-=1.;dl=-dl;}else if(dr<0.){c+=1.;dr=-dr;}
   float dy=min(fract(q.y/a),1.-fract(q.y/a))*a;float d=min(min(abs(dl),abs(dr)),dy);return vec4(c,r,smoothstep(j*.35,j*.85,d),d);}`;
-const MATS={
+export const MATS={
  /* tijolo romano: fino, junta larga, fiada mestra a cada metro e meio, remendo de outra época */
  tijolo:{r:.94,g:`vec2 q=SQ;float rem=step(.585,fb(vec3(floor(q/vec2(1.3,.86)),3.)*.31+5.));vec4 f=fiada(q+rem*3.,mix(.30,.24,rem),mix(.078,.095,rem),.03,.35);float me=step(mod(q.y,1.56),.078);
    float k=h1(f.xy+7.);vec3 b=mix(vec3(.40,.17,.095),vec3(.56,.30,.17),k);b=mix(b,vec3(.60,.40,.24),step(.86,k));b=mix(b,vec3(.17,.09,.075),step(.93,h1(f.yx+2.)));b=mix(b,vec3(.47,.29,.19)*(.8+.4*k),rem);b=mix(b,vec3(.57,.36,.22),me*.6);
@@ -78,25 +78,27 @@ export function mat(k,op={}){const id=k+JSON.stringify(op);if(_m[id])return _m[i
  m.customProgramCacheKey=()=>id.replace(/"map".*/,'map');return _m[id]=m;}
 /* ================= JUNTAR: peça igual vira instância ================= */
 export const raiz=new T.Group();
+/* leve: o trecho jogável troca a telha longe do beiral por capa comprida; o concept não usa */export const MODO={leve:false,serve:null};
+export const pega=()=>{const a=[...L.values()];L.clear();return a;};
 const L=new Map(),M4=T.Matrix4,Q=new T.Quaternion(),E_=new T.Euler();
 export const tr=(x,y,z,ry=0,sx=1,sy=1,sz=1,rx=0,rz=0)=>new M4().compose(V(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')).clone(),V(sx,sy,sz));
 let pai=null;export const sob=(m,f)=>{const a=pai;pai=a?a.clone().multiply(m):m;f();pai=a;};
-export function poe(g,mk,m,cor=null,r=null){if(pai)m=pai.clone().multiply(m);const mt=typeof mk==='string'?mat(mk):mk,k=g.uuid+mt.uuid;let q=L.get(k);if(!q)L.set(k,q={g,mt,m:[],r:[],c:[]});q.m.push(m);q.r.push(r??r_());if(cor)q.c.push(...cor);else q.c.push(1,1,1);}
+export function poe(g,mk,m,cor=null,r=null){if(pai)m=pai.clone().multiply(m);if(MODO.serve&&!MODO.serve(g,m))return;const mt=typeof mk==='string'?mat(mk):mk,k=g.uuid+mt.uuid;let q=L.get(k);if(!q)L.set(k,q={g,mt,m:[],r:[],c:[]});q.m.push(m);q.r.push(r??r_());if(cor)q.c.push(...cor);else q.c.push(1,1,1);}
 export function fecha(){fechaManchas();for(const q of L.values()){const g=q.g.clone();if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));const o=new T.InstancedMesh(g,q.mt,q.m.length);q.m.forEach((m,i)=>o.setMatrixAt(i,m));g.setAttribute('aR',new T.InstancedBufferAttribute(new Float32Array(q.r),1));if(!g.attributes.aC)g.setAttribute('aC',new T.InstancedBufferAttribute(new Float32Array(q.c),3));
-   o.computeBoundingSphere();o.castShadow=q.mt.name!=='agua';o.receiveShadow=true;o.userData.n=q.m.length;raiz.add(o);}L.clear();}
+   o.computeBoundingSphere();o.castShadow=q.mt.name!=='agua'&&q.mt.name!=='jato';o.receiveShadow=true;o.userData.n=q.m.length;raiz.add(o);}L.clear();}
 /* ================= PEÇAS ================= */
 const _g={},memo=(k,f)=>_g[k]||(_g[k]=f());
 const junta=gs=>{let P=[],N=[],U=[],I=[],b=0;for(const g0 of gs){const g=g0,p=g.attributes.position,n=g.attributes.normal,u=g.attributes.uv;for(let i=0;i<p.count;i++){P.push(p.getX(i),p.getY(i),p.getZ(i));N.push(n.getX(i),n.getY(i),n.getZ(i));U.push(u?u.getX(i):0,u?u.getY(i):0);}if(g.index)for(const i of g.index.array)I.push(b+i);else for(let i=0;i<p.count;i++)I.push(b+i);b+=p.count;}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));g.setAttribute('uv',new T.Float32BufferAttribute(U,2));g.setIndex(I);return g;};
 /* bloco de canto quebrado: chanfro irregular, 44 triângulos, em caixa unitária de medida real */
-export const bloco=(w,h,d,ch=.015)=>memo('b'+[w,h,d,ch].map(q=>q.toFixed(3)),()=>{const s=new T.Shape(),x=w/2-ch,y=h/2-ch;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.lineTo(w/2,-y);s.lineTo(w/2,y);s.lineTo(x,h/2);s.lineTo(-x,h/2);s.lineTo(-w/2,y);s.lineTo(-w/2,-y);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d-2*ch,bevelEnabled:true,bevelThickness:ch,bevelSize:ch,bevelOffset:-ch,bevelSegments:1,curveSegments:1});g.translate(0,0,-(d-2*ch)/2);return g;});
+export const bloco=(w,h,d,ch=.015)=>MODO.leve&&Math.min(w,h,d)<.3?caixa(w,h,d):memo('b'+[w,h,d,ch].map(q=>q.toFixed(3)),()=>{const s=new T.Shape(),x=w/2-ch,y=h/2-ch;s.moveTo(-x,-h/2);s.lineTo(x,-h/2);s.lineTo(w/2,-y);s.lineTo(w/2,y);s.lineTo(x,h/2);s.lineTo(-x,h/2);s.lineTo(-w/2,y);s.lineTo(-w/2,-y);s.closePath();const g=new T.ExtrudeGeometry(s,{depth:d-2*ch,bevelEnabled:true,bevelThickness:ch,bevelSize:ch,bevelOffset:-ch,bevelSegments:1,curveSegments:1});g.translate(0,0,-(d-2*ch)/2);return g;});
 export const caixa=(w,h,d)=>memo('c'+[w,h,d].map(q=>q.toFixed(3)),()=>new T.BoxGeometry(w,h,d));
 export const cx=(mk,x0,x1,y0,y1,z0,z1,cor,r)=>poe(caixa(1,1,1),mk,tr((x0+x1)/2,(y0+y1)/2,(z0+z1)/2,0,x1-x0,y1-y0,z1-z0),cor,r);
 const torno=(pts,n=24)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(p[0],p[1])),n);
 /* coluna: plinto, base ática (dois toros e a escócia), fuste com êntase e astrágalo */
 const base_=(r)=>memo('ba'+r.toFixed(3),()=>{const p=[];const arc=(cx_,cy,ra,a0,a1,n)=>{for(let i=0;i<=n;i++){const a=mix(a0,a1,i/n);p.push([cx_+Math.cos(a)*ra,cy+Math.sin(a)*ra]);}};
-  p.push([0,.24*r]);p.push([1.18*r,.24*r]);arc(1.18*r,.42*r,.18*r,-Math.PI/2,Math.PI/2,7);p.push([1.16*r,.64*r]);for(let i=0;i<=5;i++){const t=i/5;p.push([mix(1.14,1.08,t)*r-Math.sin(t*Math.PI)*.10*r,mix(.66,.86,t)*r]);}arc(1.08*r,.97*r,.11*r,-Math.PI/2,Math.PI/2,6);p.push([1.04*r,1.12*r]);p.push([1.0*r,1.2*r]);
-  const b=new T.BoxGeometry(2.72*r,.26*r,2.72*r);b.translate(0,.13*r,0);return junta([torno(p,28),b]);});
+  p.push([0,.24*r]);p.push([1.18*r,.24*r]);arc(1.18*r,.42*r,.18*r,-Math.PI/2,Math.PI/2,MODO.leve?4:7);p.push([1.16*r,.64*r]);for(let i=0,k=MODO.leve?2:5;i<=k;i++){const t=i/k;p.push([mix(1.14,1.08,t)*r-Math.sin(t*Math.PI)*.10*r,mix(.66,.86,t)*r]);}arc(1.08*r,.97*r,.11*r,-Math.PI/2,Math.PI/2,MODO.leve?3:6);p.push([1.04*r,1.12*r]);p.push([1.0*r,1.2*r]);
+  const b=new T.BoxGeometry(2.72*r,.26*r,2.72*r);b.translate(0,.13*r,0);return junta([torno(p,MODO.leve?18:28),b]);});
 const fuste=(r,h,can)=>memo('fu'+[r,h,can],()=>{const n=can?96:26,m=9,P=[],N=[],U=[],I=[];const ra=t=>r*(1-.155*Math.pow(clamp((t-.3)/.7,0,1),1.75))*(t<.025?1.05:t>.985?1.06:t>.965?1.0:1);const ts=[0,.012,.026,.16,.32,.48,.64,.8,.95,.966,.978,.986,1];
   for(const t of ts)for(let i=0;i<=n;i++){const a=i/n*Math.PI*2;let k=1;if(can&&t>.02&&t<.96){const f=(i%4)/4;k=1-.075*Math.sin(f*Math.PI);}const q=ra(t)*k;P.push(Math.cos(a)*q,t*h,Math.sin(a)*q);U.push(a*r,t*h);}
   for(let j=0;j<ts.length-1;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i,b=a+n+1;I.push(a,b,a+1,b,b+1,a+1);}
@@ -116,14 +118,16 @@ export function parede(m,w,h,d,vaos,mk){const s=new T.Shape();s.moveTo(-w/2,0);s
   const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false,curveSegments:1});g.translate(0,0,-d/2);poe(g,mk,m,parede.cor,parede.r);}
 /* telhado de duas ou uma água, telha a telha: canal chato e capa, cumeeira e beiral com antefixo.
    m: origem no meio do beiral; x ao longo da cumeeira, z sobe a água, inclinação em rad */
-const capa=memo('capa',()=>{const g=new T.CylinderGeometry(.085,.105,.5,7,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);return g;}),canal=memo('canal',()=>{const g=junta([new T.BoxGeometry(.40,.028,.5),(()=>{const b=new T.BoxGeometry(.03,.05,.5);b.translate(-.185,.03,0);return b;})(),(()=>{const b=new T.BoxGeometry(.03,.05,.5);b.translate(.185,.03,0);return b;})()]);return g;}),cume=memo('cume',()=>{const g=new T.CylinderGeometry(.16,.18,.6,9,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);g.rotateY(Math.PI/2);return g;});
+const capa=memo('capa',()=>{const g=new T.CylinderGeometry(.085,.105,.5,7,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);return g;}),capaL=memo('capaL',()=>{const g=new T.CylinderGeometry(.095,.095,1,5,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);return g;}),canalL=memo('canalL',()=>{const g=new T.PlaneGeometry(.40,.5);g.rotateX(-Math.PI/2);return g;}),capaB=memo('capaB',()=>{const g=new T.CylinderGeometry(.085,.105,.5,4,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);return g;}),canal=memo('canal',()=>{const g=junta([new T.BoxGeometry(.40,.028,.5),(()=>{const b=new T.BoxGeometry(.03,.05,.5);b.translate(-.185,.03,0);return b;})(),(()=>{const b=new T.BoxGeometry(.03,.05,.5);b.translate(.185,.03,0);return b;})()]);return g;}),cume=memo('cume',()=>{const g=new T.CylinderGeometry(.16,.18,.6,9,1,true,-Math.PI/2,Math.PI);g.rotateX(-Math.PI/2);g.rotateY(Math.PI/2);return g;});
 export function agua(m,w,l,inc,op={}){const nx=Math.max(1,Math.round(w/.42)),px=w/nx,nl=Math.max(1,Math.round(l/.43)),pl=l/nl;sob(m.clone().multiply(tr(0,0,0,0,1,1,1,-inc)),()=>{poe(caixa(1,1,1),'madeira',tr(0,-.09,l/2,0,w,.09,l));
-   for(let i=0;i<nx;i++)for(let j=0;j<nl;j++){const x=-w/2+(i+.5)*px,z=(j+.5)*pl,q=r_();poe(canal,'telha',tr(x,.02+r_(0,.012),z,r_(-.012,.012),px/.42,1,1,-.05),null,q);if(i)poe(capa,'telha',tr(x-px/2,.055+r_(0,.012),z,r_(-.03,.03),1,1,1,-.05));}
+   if(MODO.leve&&nl>2){poe(caixa(1,1,1),'telha',tr(0,.01,(l+2*pl)/2,0,w,.03,l-2*pl),null,.5);for(let i=1;i<nx;i++)poe(capaL,'telha',tr(-w/2+i*px,.05,(l+2*pl)/2,0,1,1,l-2*pl));}
+   for(let i=0;i<nx;i++)for(let j=0;j<(MODO.leve?Math.min(2,nl):nl);j++){const x=-w/2+(i+.5)*px,z=(j+.5)*pl,q=r_();poe(MODO.leve?canalL:canal,'telha',tr(x,.02+r_(0,.012),z,r_(-.012,.012),px/.42,1,1,-.05),null,q);if(i)poe(MODO.leve?capaB:capa,'telha',tr(x-px/2,.055+r_(0,.012),z,r_(-.03,.03),1,1,1,-.05));}
    if(op.calha!==0){poe(memo('calha',()=>{const g=new T.CylinderGeometry(.11,.11,1,8,1,true,-Math.PI/2,Math.PI);g.rotateZ(Math.PI/2);g.rotateX(Math.PI/2);return g;}),mat('telha',{dupla:1}),tr(0,-.02,-.12,0,w,1,1),null,.2);}});}
 export function telhado2(cx_,y,cz,w,d,ry,inc,op={}){const b=op.beiral??.55,l=(d/2+b)/Math.cos(inc),hy=(d/2)*Math.tan(inc);sob(tr(cx_,y,cz,ry),()=>{agua(tr(0,-b*Math.tan(inc),-d/2-b),w+(op.oit??.5),l,inc,op);agua(tr(0,-b*Math.tan(inc),d/2+b,Math.PI),w+(op.oit??.5),l,inc,op);const n=Math.round((w+.5)/.52);for(let i=0;i<n;i++)poe(cume,'telha',tr(-(w+.5)/2+(i+.5)*(w+.5)/n,hy+.07,0,r_(-.02,.02)));});return hy;}
 /* balaustrada: pedestal, balaústre torneado e corrimão polido */
 const bal=memo('bal',()=>torno([[.07,0],[.085,.03],[.06,.07],[.045,.12],[.075,.22],[.088,.31],[.07,.4],[.042,.52],[.05,.58],[.075,.61],[.075,.66]],10));
-export function balaustrada(x0,z0,y0,x1,z1,y1,op={}){const l=Math.hypot(x1-x0,z1-z0),ry=-Math.atan2(z1-z0,x1-x0),n=Math.max(1,Math.round(l/.3)),inc=Math.atan2(y1-y0,l);for(let i=0;i<n;i++){const t=(i+.5)/n;if(r_()<.02)continue;poe(bal,'marmore',tr(mix(x0,x1,t),mix(y0,y1,t)+.17,mix(z0,z1,t)));}
+const balL=memo('balL',()=>torno([[.08,0],[.05,.11],[.088,.31],[.042,.53],[.075,.66]],8));
+export function balaustrada(x0,z0,y0,x1,z1,y1,op={}){const l=Math.hypot(x1-x0,z1-z0),ry=-Math.atan2(z1-z0,x1-x0),n=Math.max(1,Math.round(l/.3)),inc=Math.atan2(y1-y0,l);for(let i=0;i<n;i++){const t=(i+.5)/n;if(r_()<.02)continue;poe(MODO.leve?balL:bal,'marmore',tr(mix(x0,x1,t),mix(y0,y1,t)+.17,mix(z0,z1,t)));}
   const s=l/Math.cos(inc);poe(caixa(1,.17,.3),'pedra',tr((x0+x1)/2,(y0+y1)/2+.085,(z0+z1)/2,ry,s,1,1,0,inc));poe(bloco(1,.15,.36),'marmore',tr((x0+x1)/2,(y0+y1)/2+.9,(z0+z1)/2,ry,s,1,1,0,inc));if(op.p!==0)for(const[x,y,z]of[[x0,y0,z0],[x1,y1,z1]])pedestal(x,y,z,.5,1.08);}
 export function pedestal(x,y,z,w,h,ry=0,mk='marmore'){poe(bloco(w*1.22,.12,w*1.22),mk,tr(x,y+.06,z,ry));poe(bloco(w,h-.22,w),mk,tr(x,y+.12+(h-.22)/2,z,ry));poe(bloco(w*1.26,.1,w*1.26),mk,tr(x,y+h-.05,z,ry));}
 /* escada: degrau de blocos, gasto no meio por onde se passa. Sobe em +x a partir de x0; largura em z */

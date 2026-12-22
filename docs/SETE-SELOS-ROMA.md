@@ -1,7 +1,7 @@
-# Sete Selos em Roma: concept e planta (fase 1)
+# Sete Selos em Roma
 
-**Situação: aguardando a aprovação de Felipe. Nada disto entrou no jogo.** Só há pranchas, código de estúdio em
-`previas/sete-selos-roma/concept/` e este documento.
+**Situação: fase 1 aprovada por Felipe em 22/12/2026; fase 2 pronta, aguardando aprovação. Nada disto entrou no jogo.**
+O código de estúdio está em `previas/sete-selos-roma/concept/` e o trecho jogável em `previas/sete-selos-roma/trecho/`.
 
 A ideia numa frase: uma cidade que cresceu em torno de um contrato, em três degraus de poder. Quem chega sobe do
 mercado aos escribas e dos escribas aos selos, com a cúpula à vista desde a estrada.
@@ -120,14 +120,61 @@ Como chegar lá:
 A última medição de Sete Selos no Mac deu **27 FPS**, já abaixo do alvo de 30. A fase 2 existe para medir um trecho antes de construir o resto.
 Se a via não chegar a 30 com a janela visível e o jogo recém-aberto, o orçamento cai.
 
+## Fase 2: o trecho em tempo real
+
+`previas/sete-selos-roma/trecho/`: do meio da via ao arrimo do terceiro terraço, para andar com teclado e mouse. Tem pórtico,
+mosaico, fonte, duas escadarias, casas e gente. A basílica e o resto da cidade ficam de fora, por isso o fundo aparece vazio.
+
+### Medido
+
+Mac M1 de 16 GB, 22/12/2026, janela visível, 1800 × 1125 pontos, processo novo; dois processos, pior valor de cada vista.
+O app Claude estava aberto. "Custo" é o tempo real de um quadro, sem o teto de 60 da tela; a última coluna refaz a sombra em todo quadro.
+
+| Vista | Triângulos | Desenhos | Custo | Custo com sombra |
+|---|---:|---:|---:|---:|
+| Via | 624 mil | 211 | 9,3 ms | 11,0 ms |
+| Pórtico | 448 mil | 132 | 8,7 ms | 9,6 ms |
+| Mosaico | 469 mil | 139 | 7,9 ms | 9,5 ms |
+| Fonte | 300 mil | 81 | 6,0 ms | 9,1 ms |
+| Escadaria | 387 mil | 115 | 8,0 ms | 9,4 ms |
+| Do terraço 2 para a via | 543 mil | 191 | 9,0 ms | 9,7 ms |
+
+- **60 FPS** na via e no terraço 2, com a sombra refeita a cada quadro.
+- Memória: 263 MB de texturas e 46 MB de malha.
+- Montagem ao abrir: cerca de 4 s.
+
+**O que isso não prova:** o jogo soma céu, clima, bichos, falas e interface. Um quadro de 30 FPS tem 33 ms, e a cidade de hoje
+já gasta uns 37. O FPS dentro do jogo só se sabe na fase 3. A via também passou da estimativa: 624 mil triângulos contra 260 mil.
+A conta de cima inclui gente e morro, que a estimativa deixava de fora. Medido, o tempo ficou bom mesmo assim.
+
+### Como ficou leve
+
+- Cada material vira uma textura, assada na placa ao abrir; o concept calculava a pedra ponto a ponto em todo quadro.
+- As peças são fundidas por material e quarteirão.
+- A luz do céu é calculada uma vez, por vértice. Por isso o pórtico escurece para dentro sem custo por quadro.
+- Capitéis e estátuas têm versões menores; a telha solta fica só nas duas fiadas do beiral.
+- Os pisos têm no máximo 9 milhões de pontos por imagem.
+
+### O que falta para o jogo
+
+- Ligar a luz por vértice ao sol, ao clima e à noite do jogo; aqui a hora é fixa.
+- Trocar as chamas simples pelo fogo do jogo.
+- Baixar a memória de textura antes de somar o resto da cidade.
+- Fazer versão simples das casas de fundo.
+
+### Para andar
+
+Servir a raiz do repositório e abrir `previas/sete-selos-roma/trecho/index.html`. W A S D anda, Shift corre.
+`?seca=1` mostra a fonte toda seca.
+
 ## Modelos baixados
 
 Nove modelos do Sketchfab, CC BY 4.0 ou CC0. Nomes, autores e tamanhos em `REFERENCIAS-EDIFICIOS.md`. Todo o resto foi modelado por código.
 
 ## Fases
 
-1. **Concept e planta** (esta, aguardando aprovação).
-2. Um trecho da via triunfal em teste separado, com FPS medido.
+1. Concept e planta: **aprovada em 22/12/2026**.
+2. Um trecho da via triunfal em teste separado, com FPS medido: **pronta, aguardando aprovação**.
 3. Fórum e escadarias.
 4. Cidade, gente e noite.
 5. Auditoria.
