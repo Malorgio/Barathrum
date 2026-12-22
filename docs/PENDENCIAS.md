@@ -73,7 +73,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] Mochila
 - [ ] Mapa
 - [ ] Diálogo
-- [ ] Foto de conferência das telas de receitas e baú
+- [x] Foto de conferência das telas de receitas e baú (21/12; prévias 85 e 86)
 - [ ] Modelos melhores dos objetos que a tela mostra de perto (adaga, martelo, garrafa)
 
 ## Águas: mar, lago, lagoa e arredores (`AGUAS.md`)
@@ -156,7 +156,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Controle (gamepad): completo, incluindo mapa, diário, bestiário e cinto por Select + direcional (89h; sem teste no Mac)
 - [x] Toque: joystick, botões, arrastar para olhar e toque duplo para rolar (89h; sem teste no aparelho)
 - [x] Travessia completa entre cidades: as cinco estradas percorridas de ponta a ponta por robô, sem bloqueio, depois de corrigir a água invisível do rio na estrada de Ukhumar (21/12; resultado em `docs/MAPA-COLOSSAL.md` §10)
-- [ ] FPS da travessia com a máquina fria e a janela na frente; salvar e voltar no meio da estrada
+- [x] Salvar e voltar no meio das cinco estradas e dentro das casas das cidades (21/12, depois de corrigir o limite do save)
+- [ ] FPS da travessia com a máquina fria e a janela na frente
 
 ## Repositório
 

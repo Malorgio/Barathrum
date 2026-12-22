@@ -82,7 +82,7 @@ Auditoria feita no jogo rodando, janela de 1280 × 765 pontos (2560 × 1530 pixe
 | 2. Regras visuais | 70%: as de cima continuam valendo |
 | 3 e 4. HUD, chefe e morte | 100% no jogo; falta testar com controle e toque |
 | Fogueira, diário, caminhos, personagem, bestiário | nova moldura no jogo; teclado testado |
-| Receitas e baú | mesma moldura, sem foto de conferência |
+| Receitas e baú | mesma moldura; conferidas em 21/12 (`previas/85-tela-receitas.jpg`, `previas/86-tela-bau.jpg`) |
 | Criação, classe, mochila, mapa, diálogo e ícones | 0% nesta segunda rodada |
 
 ## Comandos Skyrim + souls (junto à HUD souls do Felipe)
