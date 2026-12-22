@@ -57913,13 +57913,13 @@ function applySave(d){
   if(d.quests){quests.qherb=!!d.quests.qherb;quests.clapper=!!d.quests.clapper;}
   if(d.chain)for(const k of['sinoCastelo','minerio','oferendaNoite'])
     chain[k]=svInt(d.chain[k],chain[k],0,99);
-  if(d.respawn)respawnPoint={x:svNum(d.respawn.x,0,-600,600),
-    z:svNum(d.respawn.z,7,-600,600),yaw:svNum(d.respawn.yaw,Math.PI,-7,7)};
+  if(d.respawn)respawnPoint={x:svNum(d.respawn.x,0,-3800,3800),
+    z:svNum(d.respawn.z,7,-2200,3300),yaw:svNum(d.respawn.yaw,Math.PI,-7,7)};
   if(d.dragon){dragonState.negotiated=!!d.dragon.negotiated;
     dragonState.furious=!!d.dragon.furious;
     dragonState.paidUntil=t+svNum(d.dragon.paidLeft,0,0,3600);}
   player.zone=p.zone;
-  player.pos.set(svNum(p.x,0,-1600,1600),0,svNum(p.z,7,-600,2700));
+  player.pos.set(svNum(p.x,0,-3800,3800),0,svNum(p.z,7,-2200,3300)); // o mapa com as cinco estradas e as cidades (antes ±1600 × −600..2700 cortava Ferrugal, Sete Selos, Derradeira e Ukhumar)
   player.vel.set(0,0,0);
   player.yaw=svNum(p.yaw,Math.PI,-7,7);
   camYaw=svNum(p.camYaw,player.yaw,-7,7);
