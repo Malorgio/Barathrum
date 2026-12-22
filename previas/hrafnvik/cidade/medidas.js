@@ -6,7 +6,7 @@ export const recuo=(X,Z)=>{const q=beira(X)-Z;return q-onda(X)*ss(16,30,q);};
 export const PIERES=[-42,-6,32,70].map(X=>({X,L:23,m:1.8,y:2.0}));
 /* escadas de pedra entre terraços: X, recuo de baixo e de cima, meia largura */
 export const ESCADAS=P.ESC.map(([X,u0,u1,m])=>({X,u0,u1,m,n:u0<30?1:u0<60?2:3}));
-export const MUROS=[[24.1,30.3,-74,137],[49.1,55.1,-66,137],[71.1,77.1,-66,112]];
+export const MUROS=[[24.1,30.3,-74,137],[49.1,55.1,-66,137],[71.1,77.1,-66,136]];
 export const H1=3.5,HE=6.6,BAL=.75,ZL=-1.4,ESC_X=1.9,ESC_M=.58,ESC_Z=5.1,PISO=.12;
 /* X, largura, turfa, pedra, lado da escada, folhas da porta */
 export const ARM=[[-61,8.4,1,1,1,2,2],[-50.8,9.2,0,0,-1,2,0],[-21.5,8.2,0,1,1,2,2],[-11,9.6,1,0,-1,2,0],[0,8.4,0,0,1,1.7,2],[10.4,9,1,1,-1,2,1.6],[38.6,9.4,0,0,1,0,2],[49.4,8.4,1,1,-1,2,2],[77,8.6,1,0,1,2,1.8],[87.4,9.6,0,1,-1,1.6,2],[98,8.2,0,0,1,2,0]].map(([X,W,turfa,pedra,lado,p,q])=>({X,W,D:12.4,turfa,pedra,lado,abre:[p,q]}));
