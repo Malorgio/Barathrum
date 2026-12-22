@@ -1,8 +1,8 @@
-# Vila do Nevoeiro · fase 1 (concept e planta)
+# Aldermere, A Vila do Nevoeiro · fase 1 (concept e planta)
 
 Proposta para aprovação. **Nada daqui está no jogo.** A prévia fica em `previas/vila-nevoeiro/`: `index.html` (cena), `planta.html` (planta e cortes) e `planta.js` (todas as medidas; cena, desenho e contas leem daqui).
 
-Nome: no jogo o lugar se chama **Vila da Neblina**; o pedido diz **Vila do Nevoeiro**. Nada foi renomeado. É decisão do Felipe.
+Nome oficial, por ordem do Felipe em 22/12/2026: **Aldermere, A Vila do Nevoeiro**. Aldermere vai no mapa e no letreiro; "Vila do Nevoeiro" e "a vila" são o nome popular. Barathrum é a província, e a igreja é a **Igreja de St. Cuthbert** ("catedral", neste documento, descreve o porte do prédio, não o nome). A troca no jogo está na branch local `nomes/cidades-e-som` (`docs/NOMES.md`), não nesta.
 
 ![Planta](../previas/vila-nevoeiro/planta.jpg)
 ![Cortes](../previas/vila-nevoeiro/cortes.jpg)
