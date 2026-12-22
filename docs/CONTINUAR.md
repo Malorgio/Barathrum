@@ -44,13 +44,16 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## TODO, na ordem
 
-1. **Telas, fase 2: no jogo desde 22/12.** Carregamento, título, Comandos, Configurações, Quem fez e passagem entre lugares, conforme a prévia que Felipe aprovou.
-   - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, menus e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
-   - **Conferido em cópia isolada:** menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar e classe; Continuar com save; passagem para Ferrugal (8 s) e para dentro e fora da cabana (1,9 s).
-   - **Abertura, medida com ressalva:** de 15 a 65 s na mesma versão, conforme o estado do Mac. Em medidas seguidas: montagem de 31 s no jogo novo; 27 s até o "pronto" no antigo. O antigo dizia "pronto" antes, mas passava mais de 13 s travando no título; o novo faz esse aquecimento atrás da fogueira, com limite de 4 s (encurtado depois das medidas). Falta repetir as duas versões com o Mac frio e livre. Os módulos mais pesados estão em `__carga.tempos`; `20-territorio.js` é o maior.
-   - **Falta conferir:** controle, mouse, Guardar e Trazer, passagem para as outras cidades e masmorras, FPS na tela de título.
-   - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
-   - **Visual antigo que ficou:** as telas de criação e de classe ainda têm caixas; entram na fase 4.
+1. **Telas, fase 2: no jogo desde 22/12, já com as cidades redesenhadas.** Por ordem de Felipe, a vila antiga saiu da abertura.
+   - **Como é agora:** carregamento, título e criação usam a mesma foto da praça nova de Aldermere (prévia `previas/vila-nevoeiro`), em quatro forças de fogo, com a chama animada por cima. As passagens usam as prévias novas de Aurelia, Ferrugal, Derradeira, Ukhumar e Salmoura.
+   - **Atenção:** só as imagens são novas. Ao começar a jogar, o mundo 3D ainda é o antigo, até cada redesenho entrar no jogo.
+   - **Onde está:** `src/telas/carga.html` (carregamento e foto de fundo), `src/v8/89k-titulo.js` (título, menus, passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
+   - **Refazer a foto:** na prévia, câmera `[0,1.75,8.6]` olhando para `[-10,11.5,-20]`, abertura 72, sem gente, fim de tarde; a fogueira cai em 66,8% da largura e 86,9% da altura, e a chama em `#cg .fg` depende disso.
+   - **Conferido em cópia isolada:** menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar, classe e entrada; passagem para Aurelia com a foto nova. Antes da troca das fotos: Continuar com save, passagem para Ferrugal e para dentro e fora da cabana.
+   - **Falta resolver, tempo de abertura:** com o Mac em uso, o menu apareceu em 41 a 43 s (com ele livre, versões anteriores abriram em 15 a 19 s). O primeiro quadro do mundo também trava de 17 a 29 s depois de "Novo jogo", com a foto na tela. Em medidas seguidas, a montagem em pedaços saiu mais lenta que a do jogo antigo (`307b87d`). Medir as duas com o Mac livre, na tomada e com a janela em primeiro plano; se confirmar, investigar a montagem em `<script>` separados e preparar geometria e texturas aos poucos durante o título.
+   - **Falta conferir:** controle, mouse, Guardar e Trazer, Continuar com a foto nova, as outras passagens, FPS.
+   - **Fotos a refazer:** mina, cripta e masmorra (ângulos fracos); os interiores ainda são os antigos.
+   - **Visual antigo que ficou:** criação e classe ainda têm caixas; entram na fase 4.
    - **Frase proibida** ("eles não nos prendem…"): fora das telas e das duas falas da abertura, por ordem de Felipe em 22/12. Resta o título "Eles nos devolvem" de um texto do jogo (`game-source.html`, perto da linha 6204), o `README.md` e o `ROTEIRO.md`: só mexer se ele pedir.
 2. **Telas, fase 3:** HUD na ordem nova, fila única de mensagens, e tirar da tela a conta de dados da luta ("1+6=7 vs CA 12").
 3. **Ilha** (relevo aprovado; rios e cor dos biomas escritos em 22/12, sem conferir por foto). Continue assim:

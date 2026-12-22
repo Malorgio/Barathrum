@@ -1,15 +1,17 @@
 <style>
-/* TELA DE CARREGAMENTO (fase 2 das telas): a praça ao anoitecer; a fogueira acende conforme o jogo monta. Sem barra, sem número, sem menu. */
+/* TELA DE CARREGAMENTO (fase 2 das telas): a praça nova de Aldermere ao anoitecer (fotografada da prévia aprovada em previas/vila-nevoeiro); a fogueira acende conforme o jogo monta. Sem barra, sem número, sem menu. */
 #cg{position:fixed;inset:0;z-index:90;background:#050404;overflow:hidden;transition:opacity 1.4s;cursor:default}#cg.some{opacity:0;pointer-events:none}
 #cg .q{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,160vh);aspect-ratio:16/10;filter:saturate(.82) contrast(1.10) brightness(.94)}
 #cg .q>img{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 2.2s linear}
-#cg .fg{position:absolute;left:68.055%;top:47.777%;width:19.444%;height:42.222%;opacity:0;transition:opacity 1.6s;-webkit-mask:radial-gradient(ellipse 46% 48% at 50% 58%,#000 55%,transparent);mask:radial-gradient(ellipse 46% 48% at 50% 58%,#000 55%,transparent)}
+#cg .fg{position:absolute;left:61.7%;top:65.1%;width:10.23%;height:22%;opacity:0;mix-blend-mode:screen;transform-origin:50% 95.8%;transform:scale(.6,.35);transition:opacity 1.6s,transform 2.2s;-webkit-mask:linear-gradient(#000 72%,rgba(0,0,0,.5) 86%,transparent 96%);mask:linear-gradient(#000 72%,rgba(0,0,0,.5) 86%,transparent 96%)}
 #cg .fg img{position:absolute;inset:0;width:100%;height:100%}#cg .fg img+img{animation:cgfogo 1.15s ease-in-out infinite}#cg .fg img:nth-child(3){animation-duration:.83s;animation-delay:-.3s}#cg .fg img:nth-child(4){animation-duration:1.37s;animation-delay:-.7s}#cg .fg img:nth-child(5){animation-duration:.97s;animation-delay:-.5s}
+/* a mesma foto continua atrás do título e da criação: carregamento e título são uma cena só */
+#cg.fundo{z-index:1;pointer-events:none}#cg.fundo .q{transition:filter .5s}body.v8sub #cg.fundo .q{filter:saturate(.55) contrast(1.02) brightness(.36) blur(.5vh)}body.v8cria #cg.fundo .q{filter:saturate(.6) brightness(.42)}
 @keyframes cgfogo{0%,100%{opacity:0}50%{opacity:1}}
 #cg p{position:absolute;left:7vw;bottom:9vh;max-width:60vw;font:400 2.4vh/1.4 Alegreya,serif;color:#e6ddcb;text-shadow:0 .2vh 1vh #000;opacity:0}
 @media (prefers-reduced-motion:reduce){#cg .fg img+img{animation:none;opacity:0}}
 </style>
-<div id="cg" role="status" aria-label="Carregando"><div class="q"><img src="{{cena0}}" onload="this.style.opacity=1"><img src="{{cena1}}"><img src="{{cena2}}"><img src="{{cena3}}"><div class="fg"><img src="{{fogo0}}"><img src="{{fogo1}}"><img src="{{fogo2}}"><img src="{{fogo3}}"><img src="{{fogo4}}"></div></div><p></p></div>
+<div id="cg" role="status" aria-label="Carregando"><div class="q"><img src="{{cena0}}" onload="this.style.opacity=1"><img src="{{cena1}}"><img src="{{cena2}}"><img src="{{cena3}}"><div class="fg"><img src="{{chama00}}"><img src="{{chama04}}"><img src="{{chama08}}"><img src="{{chama12}}"><img src="{{chama16}}"></div></div><p></p></div>
 <script>
 /* Enquanto o jogo monta: nenhuma tecla chega a ele, e relógio e quadro que ele pedir só correm no fim, como acontecia quando o código era um bloco só. */
 window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTimeout.bind(W),si=W.setInterval.bind(W),ct=W.clearTimeout.bind(W),ci=W.clearInterval.bind(W),caf=W.cancelAnimationFrame.bind(W);
@@ -22,18 +24,21 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
   const ims=document.querySelectorAll('#cg .q>img');
   const C={fase:'monta',k:0,tempos:[],fim:[],t:{espera:0},
     /* 0 apagada … 1 alta; as transições seguem sozinhas enquanto o código roda */
-    fogo(k){C.k=k;ims[1].style.opacity=ss(.02,.34,k);ims[2].style.opacity=ss(.34,.68,k);ims[3].style.opacity=ss(.68,1,k);$('#cg .fg').style.opacity=ss(.8,1,k);},
+    fogo(k){C.k=k;ims[1].style.opacity=ss(.02,.34,k);ims[2].style.opacity=ss(.34,.68,k);ims[3].style.opacity=ss(.68,1,k);const f=$('#cg .fg').style;f.opacity=ss(.05,.3,k);f.transform='scale('+(.6+.4*k)+','+(.35+.65*k)+')';},
     /* espera a tela pintar; com a janela escondida o quadro não vem, então o relógio também serve */
     pinta:()=>new Promise(r=>{let f=0;const v=()=>{if(!f){f=1;r();}};raf(()=>st(v,0));st(v,120);}),
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
+    apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>e.remove(),1600);},
     async monta(peso){let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
       for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}
         const x=document.createElement('script'),t0=performance.now();x.textContent=e.textContent+'\n//# sourceURL=barathrum/'+e.dataset.p;e.remove();document.head.appendChild(x);x.remove();C.tempos.push([e.dataset.p,Math.round(performance.now()-t0)]);s+=p;if(deu)return C.erro(e.dataset.p+': '+deu);}
       W.removeEventListener('error',er);solto=true;for(const[id,f]of fila)real.set(id,f());fila.clear();C.fase='aquece';C.t.monta=performance.now()|0;C.fogo(.93);
+      /* com título: a foto cobre o mundo, então o menu entra já e os materiais se preparam por trás (89k-titulo). Sem título (modo de teste): espera os primeiros quadros */
+      if(!C.direto){C.fogo(1);C.fase='pronto';for(const f of C.fim)f();if(C.fundo){$('#cg').classList.add('fundo');return;}C.fase='aquece';}
       /* os primeiros quadros preparam os materiais: só então a cena viva aparece */
       const quadros=()=>{try{return renderer.info.render.frame;}catch(e){return 0;}},q0=quadros(),t1=performance.now();let leve=0,ant=t1;
       while(performance.now()-t1<4000){await C.pinta();const a=performance.now();leve=a-ant<120?leve+1:0;ant=a;C.fogo(Math.min(1,.93+.07*(quadros()-q0)/12));if(quadros()-q0>12&&(leve>5||a-t1>2500))break;}
-      C.t.aquece=performance.now()-t1|0;C.fogo(1);await new Promise(r=>st(r,C.direto?0:500));C.fase='pronto';for(const f of C.fim)f();$('#cg').classList.add('some');st(()=>$('#cg').remove(),1600);}};
+      C.t.aquece=performance.now()-t1|0;C.fogo(1);await new Promise(r=>st(r,C.direto?0:500));C.fase='pronto';for(const f of C.fim)f();C.apaga();}};
   return C;})();
 </script>

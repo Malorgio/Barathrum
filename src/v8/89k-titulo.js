@@ -1,5 +1,5 @@
 /* ---------- TÍTULO, TELAS DO TÍTULO E PASSAGEM (telas, fase 2; prévia aprovada em 22/12/2026) ----------
-   Uma cena só: a foto do carregamento (src/telas/carga.html) vira a praça viva, com a mesma câmera, e o nome e o
+   Uma cena só: a foto do carregamento (src/telas/carga.html) continua atrás do título, e o nome e o
    menu surgem. Sem caixa: o foco é uma faixa de luz. A tela velha (#title) continua no documento, escondida: os
    botões dela ainda guardam o save, a criação e o começo do jogo, e o menu novo aperta esses botões. */
 {
@@ -8,7 +8,6 @@
   body #title{display:none!important}
   #tt{position:fixed;inset:0;z-index:20;font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;-webkit-font-smoothing:antialiased;cursor:default;visibility:hidden;opacity:0;overflow:hidden;user-select:none;-webkit-user-select:none}
   body.v8tit #tt{visibility:visible;opacity:1}body.v8cria #tt{visibility:hidden}body.v8cria #tt *{visibility:hidden!important}
-  body.v8tit #c{filter:saturate(.82) contrast(1.10) brightness(.94)!important}body.v8tit.v8sub #c{filter:saturate(.55) contrast(1.02) brightness(.36) blur(.5vh)!important}
   #tt .som{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,5,8,.66),rgba(6,5,8,.34) 34%,transparent 58%),linear-gradient(0deg,rgba(5,4,5,.55),transparent 30%);opacity:0;transition:opacity 1.6s}body.v8tit #tt .som{opacity:1}
   #tt .nome{position:absolute;left:7vw;top:13vh;margin:0 0 0 -.05em;font:400 7.4vw/1 Cinzel,serif;letter-spacing:.02em;opacity:0;transition:opacity 1.8s .3s;color:transparent;
     background:linear-gradient(180deg,#f4f0e6 12%,#cfd1cd 32%,#8d959a 49%,#5a6167 53%,#b9b3a4 60%,#96907f 78%,#5d574c 92%);-webkit-background-clip:text;background-clip:text;
@@ -73,7 +72,7 @@
     const ord=[acha('Volume'),acha('Qualidade'),['Sensibilidade da câmera','',()=>settings.sens,v=>applySettings({sens:v}),.4,1.8,.05,v=>Math.round(v*100)+' em 100'],['Inverter o eixo vertical','',()=>settings.invertY?1:0,v=>applySettings({invertY:!!v}),0,1,1],acha('Números de dano')];
     for(const a of L)if(!ord.includes(a))ord.push(a);
     for(const[n,,le,por,mi,ma,st,txt]of ord){const cont=(ma-mi)/st>5,f=txt||sn;const pinta=e=>{const v=+le();e.querySelector('.v').innerHTML=(cont?'<span class="tr"><i style="width:'+(v-mi)/(ma-mi)*100+'%"></i></span>':'')+'<u>'+f(v)+'</u>';};
-      const poe=(e,v)=>{por(+Math.min(ma,Math.max(mi,v)).toFixed(4));persistSettings();V8.cmdGrava&&V8.cmdGrava();V8.aplicaHud();pinta(e);descongela();};
+      const poe=(e,v)=>{por(+Math.min(ma,Math.max(mi,v)).toFixed(4));persistSettings();V8.cmdGrava&&V8.cmdGrava();V8.aplicaHud();pinta(e);};
       const e=botao(op,'<span>'+n+'</span><span class="v"></span>',(e,ev)=>{const t=ev.target.closest&&ev.target.closest('.tr');if(t&&ev.clientX){const r=t.getBoundingClientRect();poe(e,mi+Math.round((ev.clientX-r.left)/r.width*(ma-mi)/st)*st);}else if(!cont)poe(e,le()>=ma?mi:+le()+st);});
       e._muda=d=>poe(e,cont?+le()+d*st*(st<.1&&ma-mi<=1?1:st===1?1:1):+le()+d*st>ma?mi:+le()+d*st<mi?ma:+le()+d*st);pinta(e);itens.push(e);}
     const diz=()=>setTimeout(()=>{est.textContent=$('saveMsg').textContent;},60);
@@ -86,10 +85,7 @@
   let cy=0,ct=0,roda=0;const rola=t=>{if(tela!=='creditos'){roda=0;return;}const dt=Math.min(.05,(t-ct)/1000);ct=t;const e=q('.cr'),H=e.parentNode.clientHeight;cy+=dt*innerHeight*.045;if(cy>e.offsetHeight-H*.3)cy=-H*.6;if(cy<-H*.6)cy=-H*.6;e.style.transform='translateY('+-cy+'px)';requestAnimationFrame(rola);};
   q('.rolo').addEventListener('wheel',e=>{cy+=e.deltaY;},{passive:true});
 
-  /* nas telas por cima, a cena para de ser desenhada: fica o último quadro, escurecido */
-  let congela=0;const descongela=()=>{if(congela)congela=performance.now()+500;};addEventListener('resize',descongela);/* tela ou qualidade mudou: redesenha */
-  const _rr=renderer.render;renderer.render=function(sc,c){if(congela&&c===camera&&performance.now()>congela)return;_rr.call(renderer,sc,c);};
-  function abre(t){tela=TT.dataset.t=t;const sub=t!=='titulo';document.body.classList.toggle('v8sub',sub);congela=sub?performance.now()+400:0;if(t!=='titulo')TT.classList.add('ja');
+  function abre(t){tela=TT.dataset.t=t;const sub=t!=='titulo';document.body.classList.toggle('v8sub',sub);if(t!=='titulo')TT.classList.add('ja');
     if(t==='titulo'){menu();foca(ultimo);}else if(t==='comandos'){itens=[];comandos();}else if(t==='config'){config();foca(0);}else{itens=[];cy=0;if(!roda){roda=1;ct=performance.now();requestAnimationFrame(rola);}}}
   V8.telaTitulo={abre,get tela(){return tela;}};
 
@@ -103,20 +99,15 @@
   /* controle: setas e A já chegam pelo foco; aqui, o que é próprio desta tela */
   V8.padTitulo=(s,volta)=>{if(!naTela())return false;if(volta){if(tela!=='titulo')abre('titulo');return true;}if(s[1]){if(tela==='creditos')cy+=s[1]*innerHeight*.08;else foca(qual()+s[1]);}else{const i=itens[qual()];if(i&&i._muda)i._muda(s[0]);}return true;};
 
-  /* ================= A CENA VIVA ATRÁS ================= */
-  const OLHO=[-5,1.25,16,-11.2,12,-28],hora0=dayCycle.hour,LIMPO=WEATHERS.find(w=>w.kind==='limpo');let vivo=false,devolvido=false,fov0=camera.fov;
-  const cena=()=>!started&&!V8.foto&&!velho.classList.contains('hidden');
-  function arma(){if(vivo)return;vivo=true;setDayHour(19.35);}
-  /* o quadro da foto é 16:10 cobrindo a tela; a câmera abre ou fecha para mostrar o mesmo pedaço */
-  function olho(){const a=innerWidth/innerHeight,f=2*Math.atan(Math.tan(29*Math.PI/180)*Math.min(1,1.6/a))*180/Math.PI;if(Math.abs(camera.fov-f)>.01||camera.aspect!==a){camera.fov=f;camera.aspect=a;camera.updateProjectionMatrix();}camera.position.set(OLHO[0],OLHO[1],OLHO[2]);camera.lookAt(OLHO[3],OLHO[4],OLHO[5]);camera.updateMatrixWorld();P.g.visible=false;}
-  const _us=updateSystems;updateSystems=function(dt){if(!cena()){_us(dt);return;}if(congela&&performance.now()>congela)return;arma();if(Math.abs(dayCycle.hour-19.35)>.04)setDayHour(19.35);olho();_us(dt);olho();vazia();};
-  /* a praça do título é vazia: gente e bicho voltam quando o jogo começa */
-  const some=new Set(),vazia=()=>{for(const L of[villagers,V8dom,enemies])for(const v of L)if(v.g&&v.g.visible){v.g.visible=false;some.add(v.g);}};
-  const _ff=V8.forcaFogo;V8.forcaFogo=f=>vivo&&!devolvido&&f===V8.fogueiras[0]?1:_ff(f);
-  /* antes de o jogo começar, tudo volta ao que era: hora, lente e corpo */
-  const devolve=()=>{if(!vivo||devolvido)return;devolvido=true;congela=0;setDayHour(hora0);camera.fov=fov0;camera.updateProjectionMatrix();P.g.visible=true;for(const g of some)g.visible=true;some.clear();};
+  /* ================= A CENA ATRÁS =================
+     É a foto do carregamento (#cg, em src/telas/carga.html), com a chama viva por cima. O mundo não anda nem é desenhado
+     enquanto o título está na tela: a vila do jogo ainda é a antiga, e assim ela não aparece aqui. */
+  const cena=()=>!started&&!V8.foto&&__carga.fase==='pronto'&&!velho.classList.contains('hidden');
+  const _us=updateSystems;updateSystems=function(dt){if(!cena())_us(dt);};const _rr=renderer.render;let volta=0;renderer.render=function(sc,c){if(c===camera&&cena())return;_rr.call(renderer,sc,c);if(volta&&c===camera&&!--volta)__carga.apaga();};
+  /* a foto só sai depois de três quadros do mundo prontos: nada aparece pela metade */const devolve=()=>{if(!volta)volta=3;};
+  __carga.fim.push(()=>{setTimeout(()=>{if(!__carga.fundo||started)return;const t=performance.now();__carga.prep=0;const p=renderer.compileAsync&&renderer.compileAsync(scene,camera);if(p)p.then(()=>{__carga.prep=performance.now()-t|0;});},2500);});
   const _as=applySave;applySave=function(...a){devolve();return _as(...a);};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
-  const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');congela=0;}};
+  const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on)__carga.fundo=true;if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
   /* a criação fechou sem começar: o foco volta para o menu */
   {let era=false;new MutationObserver(()=>{const c=document.body.classList.contains('v8cria');if(era&&!c&&naTela())setTimeout(()=>{if(naTela()){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},30);era=c;}).observe(document.body,{attributes:true,attributeFilter:['class']});}
