@@ -7,7 +7,8 @@
 | Pronto e aprovado | Fase 1: planta, alturas e volumes |
 | Pronto e aprovado | Fase 2: trecho dos Ferreiros, portal e boca da mina |
 | Pronto e aprovado | Fase 3: cidade completa, em `trecho/?cena=cidade` |
-| Em andamento | Fase 4: interiores primeiro; gente e turnos esperam a ordem de terminar a ilha e as cidades |
+| Pronto em prévia, **espera a aprovação do Felipe** | Fase 4, interiores: `trecho/?cena=fundo` (mina) e `trecho/?cena=salas` |
+| Falta da fase 4 | Gente e turnos: esperam a ordem de terminar a ilha e as cidades |
 | Falta | Fase 5: auditoria e desempenho no M1. Também os sons gravados, medir de novo o relevo do lugar novo e a entrada no jogo |
 | Decidido | Ferrugal é cidade humana de mineiros e ferreiros, sem anões (`docs/RECRIACAO.md`, 22/12/2026). Onde as fases 1 e 2 dizem anão, vale esta decisão |
 
@@ -249,6 +250,40 @@ Da lista de defeitos que a sessão principal deixou em `cidades/ferrugal-fase3`,
 - As portas não abrem. Só se entra na fundição e nas oficinas abertas.
 - As pessoas são modelos antigos, postas só para dar escala.
 - Faltam os sons.
+
+## Fase 4: interiores
+
+**Para ver:** o mesmo servidor da fase 3, com `trecho/?cena=fundo` e `trecho/?cena=salas`. As teclas são as mesmas. Imagens em `previas/ferrugal/f4/`.
+
+Cada interior é zona própria, com origem na porta. No mapa fica só a boca ou a fachada.
+
+| Lugar | O que há | Código |
+|---|---|---|
+| Galeria | porta de ar, escoras, pranchas, trilho e esgoto coberto | `fundo.js` |
+| Sala do turno | mesa, fogão, quadro e cabides de lâmpadas com **cinco ganchos vazios** | `fundo.js` |
+| Câmara da roda | roda de 9,4 m movida pela levada, varas de bomba e passadiço sobre o poço | `fundo.js` |
+| Salão do veio | 38 × 31 m, três pilares deixados na rocha, andaimes de três níveis, veio de quartzo e minério, poço com tonel, nicho com duas lamparinas | `fundo.js` |
+| Galeria do Turno Perdido | grade com corrente, ramal de 30 m e câmara de 22 × 22 m com cinco bigornas, cinco lâmpadas apagadas e o quadro com a sétima fila aberta | `fundo.js` |
+| Igreja | abóbada de nervuras em rede, coro com órgão, retábulo do ofício, cinco lápides (uma lisa) | `salas.js` |
+| Casa da guilda | mesa do conselho, lareira, maquete da serra, balança, estandartes e livros | `salas.js` |
+| Cantina | fogão, mesa comprida e a mesa posta com cinco tigelas | `salas.js` |
+| Casa do Turno | quadro, livro de ponto, corda do sino, estufa e capas | `salas.js` |
+
+A ferraria, a oficina da afiadora, a casa do martelo e a fundição já eram abertas desde as fases 2 e 3.
+
+### Testes (22/12/2026)
+
+- `ferramentas/colisao-mina.js`: 1.010 m² andáveis até a grade e 472 m² depois dela. Nenhum lugar inacessível; poço, rocha e ramal trancado não são invadidos; 1.376 m de robô sem entrar na rocha.
+- `ferramentas/colisao-salas.js`: igreja 98 m², guilda 140, cantina 41, Casa do Turno 55. Nada inacessível nem invadido.
+- Mina: 711 mil triângulos no total, sem níveis de detalhe. As quatro salas juntas: 152 mil. **Desempenho não medido.**
+
+### Ainda provisório na fase 4
+
+- As portas da cidade ainda não levam a estes interiores; a ligação é feita na entrada no jogo.
+- Não se sobe nos andaimes nem no coro.
+- A grade não abre na prévia, e o chefe e os dados salvos continuam no código atual do jogo.
+- Os andares de cima das casas e as outras casas ficam fechados.
+- Faltam gente, turnos e sons.
 
 ## Ordem das próximas fases
 

@@ -5,7 +5,7 @@ import {vn,fb,ss,mix,clamp} from '../relevo.js';
 export {THREE,vn,fb,ss,mix,clamp};
 let sem=4721;export const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;},r_=(a,b)=>a+(b-a)*R(),semente=n=>{sem=n>>>0;};
 export const V3=(x,y,z)=>new THREE.Vector3(x,y,z),PI=Math.PI,hyp=Math.hypot;
-export const U={t:{value:0},noite:{value:0},nev:{value:new THREE.Color(0x8f9ba8)},dens:{value:.0030},fogo:{value:1}};
+export const U={t:{value:0},noite:{value:0},nev:{value:new THREE.Color(0x8f9ba8)},dens:{value:.0030},fogo:{value:1},rel:{value:0}};
 const _e=new THREE.Euler(),_q=new THREE.Quaternion(),_p=V3(),_s=V3(1,1,1);
 export const mt=(x,y,z,rx=0,ry=0,rz=0)=>new THREE.Matrix4().compose(_p.set(x,y,z),_q.setFromEuler(_e.set(rx,ry,rz,'YXZ')),_s);
 
@@ -18,15 +18,15 @@ export const M={},T={};
 /* fontes de fuligem: x, z, alcance; o vento leva para +x e −z */
 export const FULI=[[-3.4,-17.1,9],[27,-19.5,8],[-3.8,-7.5,6],[-34,-19,10],[-25,-20,10],[-16.4,-19,10]];
 const veste=(m,k,o={})=>{const{ganho=1,sat=1,tinta=[1,1,1],rug=[0,1],musgo=.4,suj=1,tri=0,neve=1,metal=0,con=1,med=.4}=o,f=x=>x.toFixed(3);
-  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uT:U.t,uNoite:U.noite,uNev:U.nev,uDens:U.dens,tNC:{value:T['neve-c']},tNN:{value:T['neve-n']},tA:{value:T[(k==='talha'?'pedra':k)+'-a']},tTC:{value:T['terra-c']},tTN:{value:T['terra-n']}});
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uT:U.t,uNoite:U.noite,uNev:U.nev,uDens:U.dens,tNC:{value:T['neve-c']},tNN:{value:T['neve-n']},tA:{value:T[(k==='talha'?'pedra':k)+'-a']},tTC:{value:T['terra-c']},tTN:{value:T['terra-n']},uRel:U.rel});
    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aA;attribute vec2 aL;varying vec2 vL;varying vec4 vA;varying vec3 vM,vN0;').replace('#include <begin_vertex>','#include <begin_vertex>\nvA=aA;vL=aL;vM=(modelMatrix*vec4(transformed,1.)).xyz;vN0=mat3(modelMatrix)*objectNormal;');
    s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-varying vec2 vL;varying vec4 vA;varying vec3 vM,vN0;uniform float uT,uNoite,uDens;uniform vec3 uNev;uniform sampler2D tNC,tNN,tA,tTC,tTN;float gNe=0.,gMo=0.,gPo=0.,gTe=0.,gAo=1.;\n${RUI}
+varying vec2 vL;varying vec4 vA;varying vec3 vM,vN0;uniform float uT,uNoite,uDens,uRel;uniform vec3 uNev;uniform sampler2D tNC,tNN,tA,tTC,tTN;float gNe=0.,gMo=0.,gPo=0.,gTe=0.,gAo=1.;\n${RUI}
 float fuli(vec3 p){float o=0.;${FULI.map(([x,z,r])=>`{vec2 a=vec2(p.x-(${f(x)})-1.5,p.z-(${f(z)})+1.5);o+=exp(-dot(a,a)/${f(r*r)});}`).join('')}return min(1.,o)*(.45+.7*mn(p*.4));}
 ${tri?`vec3 tri3(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+texture2D(t,p.xz).rgb*w.y+texture2D(t,p.xy).rgb*w.z;}`:''}`)
    .replace('#include <map_fragment>',`vec3 nw=normalize(vN0);
     ${tri?`vec3 w3=pow(abs(nw),vec3(5.));w3/=w3.x+w3.y+w3.z;vec3 pt=vM/${f(ESC[k])};pt.y+=.12*mn(vM*.13);vec3 cc=mix(tri3(map,pt,w3),tri3(map,pt*.29+.4,w3),.42);vec3 ar=tri3(tA,pt,w3);`:`vec3 cc=texture2D(map,vMapUv).rgb,ar=texture2D(tA,vMapUv).rgb;`}
-    float lu=dot(cc,vec3(.3,.55,.15));cc=mix(vec3(${f(med)}),mix(vec3(lu),cc,${f(sat)}),${f(con)})*${f(ganho)}*vec3(${tinta.map(f)})*(vA.x*2.);
+    float lu=dot(cc,vec3(.3,.55,.15));cc=mix(vec3(${f(med)}),mix(vec3(lu),cc,${f(sat)}),${f(con)}${k==='reboco'?'*(1.-.62*step(.5,uRel))':''})*${f(ganho)}*vec3(${tinta.map(f)})*(vA.x*2.);
     float n1=mn(vM*.31),n2=mn(vM*1.7+7.),n3=mn(vM*vec3(1.15,.13,1.15)),la=1.-abs(nw.y);cc*=mix(.80,1.16,n1);
     float su=${f(suj)};cc*=1.-la*.28*su*smoothstep(.5,.85,n3);float fu=clamp(fuli(vM),0.,1.)*su;cc=mix(cc,cc*vec3(.36,.345,.34),clamp(fu*(.5+.7*n2),0.,.92));
     ${k==='chao'?`{float hc=ar.r*.6+lu*.5,te=smoothstep(.0,.22,vA.z*1.25+.35*n2-.15*n1-hc*.55);vec3 tc=texture2D(tTC,vMapUv*.9).rgb*vec3(.44,.42,.42);cc=mix(cc,tc,te);gTe=te;}`:''}
@@ -38,7 +38,7 @@ ${tri?`vec3 tri3(sampler2D t,vec3 p,vec3 w){return texture2D(t,p.zy).rgb*w.x+tex
    .replace('#include <metalnessmap_fragment>',`float metalnessFactor=${f(metal)}*(1.-gNe);`)
    .replace('#include <normal_fragment_maps>',(tri?`{vec3 ax=texture2D(normalMap,pt.zy).rgb*2.-1.,ay=texture2D(normalMap,pt.xz).rgb*2.-1.,az=texture2D(normalMap,pt.xy).rgb*2.-1.;float kn=.55+.6*mn(vM*.35);vec3 g=kn*vec3(0.,ax.y,ax.x*sign(nw.x)*1.)*w3.x+vec3(ay.x,0.,-ay.y)*w3.y+vec3(az.x,az.y,0.)*w3.z;normal=normalize(normal+(viewMatrix*vec4(g*1.3,0.)).xyz);}`:`{vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;${k==='chao'?`mapN=mix(mapN,texture2D(tTN,vMapUv*.9).xyz*2.-1.,gTe);`:''}mapN.xy*=normalScale*(1.-gPo*.97);normal=normalize(tbn*mapN);}`)+
      `if(gNe>.01){vec3 q=texture2D(tNN,vM.xz*.33).xyz*2.-1.;vec3 b=normalize(mix(nw,vec3(0,1,0),.25)+vec3(q.x,0.,-q.y)*.45);normal=normalize(mix(normal,(viewMatrix*vec4(b,0.)).xyz,gNe));}`)
-   .replace('#include <aomap_fragment>',`reflectedLight.indirectDiffuse*=gAo;reflectedLight.indirectSpecular*=gAo*gAo;reflectedLight.directDiffuse*=mix(1.,gAo,.35);reflectedLight.directSpecular*=mix(1.,gAo,.6);{float tr=.90+.10*sin(uT*7.+vM.x*.7+vM.z*.4);reflectedLight.indirectDiffuse+=diffuseColor.rgb*(vec3(1.,.56,.24)*vL.x*mix(.4,11.,uNoite)+vec3(1.,.52,.20)*vL.y*tr*mix(1.2,10.,uNoite))*mix(1.,gAo,.5);}`)
+   .replace('#include <aomap_fragment>',`reflectedLight.indirectDiffuse*=gAo;reflectedLight.indirectSpecular*=gAo*gAo;reflectedLight.directDiffuse*=mix(1.,gAo,.35);reflectedLight.directSpecular*=mix(1.,gAo,.6);{float tr=.90+.10*sin(uT*7.+vM.x*.7+vM.z*.4),rl=uRel>0.?clamp(1.+uRel*dot(normal-normalize((viewMatrix*vec4(vN0,0.)).xyz),(viewMatrix*vec4(.35,.75,.45,0.)).xyz),.22,1.9):1.;reflectedLight.indirectDiffuse+=rl*diffuseColor.rgb*(vec3(1.,.56,.24)*vL.x*mix(.4,11.,uNoite)+vec3(1.,.52,.20)*vL.y*tr*mix(1.2,10.,uNoite))*mix(1.,gAo,.5);}`)
    .replace('#include <fog_fragment>',NEVOA);};
   m.customProgramCacheKey=()=>k+JSON.stringify(o);return m;};
 const lisa=(k,frag,p={})=>{const m=new THREE.MeshBasicMaterial(p);m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uT:U.t,uNoite:U.noite,uNev:U.nev,uDens:U.dens});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aA;varying vec4 vA;varying vec3 vM;varying vec2 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvA=aA;vQ=uv;vM=(modelMatrix*vec4(transformed,1.)).xyz;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vA;varying vec3 vM;varying vec2 vQ;uniform float uT,uNoite,uDens;uniform vec3 uNev;\n'+RUI).replace('#include <color_fragment>',frag).replace('#include <fog_fragment>',NEVOA);};m.customProgramCacheKey=()=>k;return m;};
