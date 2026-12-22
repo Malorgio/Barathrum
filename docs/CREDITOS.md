@@ -238,3 +238,7 @@ Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
 
 - [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`): burned_ground_01, farm_soil, stony_dirt_path, withered_grass, stacked_stone_wall, jolcham_oak_bark_01.
 - [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
+
+## Arredores de Aldermere
+
+Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: thatch_roof_angled, leafy_grass, farm_furrows, ganges_river_pebbles, grass_path_2, bark_willow (`casca`), tree_small_02 (`ramo`) e grass_medium_01 (`capim`).

@@ -1,33 +1,39 @@
-# Arredores de Aldermere: primeiro pedaço
+# Arredores de Aldermere
 
-Prévia 3D fora do jogo, **em construção e ainda não aprovada**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha; lotes e rio de `previas/arredores-mapa/arredores.json`.
+Prévia 3D fora do jogo, **feita de novo em 22/12/2026 e ainda não aprovada por Felipe**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha; lotes, rio e lugares de `previas/arredores-mapa/arredores.json`; casas, igreja e materiais da vila aprovada (`previas/vila-nevoeiro/`).
 
-**Tem:** trigal e cevada com vento (121.750 touceiras), rio, moinho com roda que gira, celeiro, ponte velha, vila em volumes.
+## O que há
 
-## Medidas
+Os 14 lugares da ficha estão montados:
 
-MacBook Air M1, 1440×900 com nitidez 1,25, só a prévia, sem o jogo. Mediana de 20 quadros, sem contar o quadro que refaz a sombra.
+- **Lavoura:** trigal com parte já ceifada, medas e carroça; cevada; pomar com 79 macieiras; horta com cerca de vime.
+- **Rio:** moinho com roda que gira, celeiro, forno comunal, ponte partida que se atravessa por tábuas, margem dos sapos com junco, trapiche e canoa.
+- **Criação:** pasto cercado, curral, vacas, ovelhas, montes de feno e ossos pendurados na cerca do fundo.
+- **O que inquieta:** árvore com altar e fitas, espantalhos com roupa de morto, cemitério com mausoléu, lampião sozinho no trigo alto, acampamento de caça.
+- **Gente:** 64 pessoas, entre trabalho parado no lugar e caminhada pelas estradas.
 
-| Vista | ms | Triângulos | Desenhos |
-|---|---|---|---|
-| trigal | 9,3 | 243.318 | 193 |
-| moinho | 10,4 | 194.594 | 41 |
-| ponte | 11,9 | 228.782 | 131 |
-| alto | 10,5 | 315.478 | 353 |
+Arquivos: `lugar.js` (alturas, rio, estradas, lotes), `campo.js` (chão, plantas, água), `obra.js` (construções, bichos, gente), `index.html` (luz, vistas, andar).
 
-## Interface
+## Contagem
 
-W A S D anda, Shift corre, mouse olha, L abre a lista dos 14 lugares e salta para o escolhido; o nome aparece ao chegar, com aviso no que está por construir. Centro livre, sem caixa. Conferido por código: caminho do trigal ao moinho e ao celeiro, parada nas paredes e os 14 saltos.
+Abre em cerca de 7 s depois de carregada a página. De 0,3 a 2,4 milhões de triângulos e de 65 a 689 desenhos por vista, a 1200×750. **FPS não medido.** As medidas antigas valiam para o esboço e saíram daqui.
+
+## Defeitos conhecidos
+
+- O capim ainda mostra manchas nas ladeiras vistas de cima.
+- As árvores ao longe são placas; de lado e contra a luz ficam claras demais.
+- Os canteiros da horta parecem troncos riscados.
+- O rio, ao descer a serra a oeste, vira uma faixa branca lisa.
+- As pessoas são as mesmas de Aurelia, com roupa que não é da vila.
+- Vacas e ovelhas são modeladas aqui e paradas; de perto são simples.
 
 ## Falta
 
-- Gente ceifando, moleiro, viajantes: hoje não há ninguém, e produção sem gente é veto.
-- Estrada, pomar, horta, curral e feno, forno, árvore com altar, espantalhos com roupa de morto, ossos na cerca, cemitério, caçadores, margem dos sapos.
-- Rio sem correnteza nem margem; céu liso; chão com repetição; vila sem textura.
-- Colisão só no moinho e no celeiro; a ponte ainda não se atravessa por cima.
-- Interface sem conferência em imagem: falta ver o nome do lugar e a lista na tela, e medir andando.
-- Som, noite e medida dentro do jogo.
+- Andar por toda a prévia e conferir colisão, nome do lugar e lista na tela.
+- Som, noite e clima.
+- Medir FPS no M1 e cortar peças onde passar do limite.
+- Pôr no jogo.
 
 ## Para abrir
 
-`python3 previas/arredores-aurelia/servidor.py 8893 /tmp/fotos` na raiz. No console: `await foto('trigal')`, `await custo('trigal')`.
+`python3 previas/arredores-aurelia/servidor.py 8893 /tmp/fotos` na raiz e `http://127.0.0.1:8893/previas/arredores-aldermere/`. W A S D anda, Shift corre, mouse olha, L abre a lista. No console: `await foto('trigal')`, `await custo('trigal')`.

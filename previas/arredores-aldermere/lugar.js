@@ -39,6 +39,7 @@ export const seara=(x,z,liso)=>{const t=lote(x,z);if(t!==1&&t!==2)return 0;const
 /* ---- a altura do chão ---- */
 const EDI=[[MOINHO.x,MOINHO.z-3.4,6.5,5.2,6,0],[-66,146,11,6,6,0],[-47,153,4,4,5,0],[42,-72,9,9,6,0]];for(const e of EDI)e[5]=base(e[0],e[1]);EDI[0][5]=doRio(92,122)[1]+1.55;
 const chao0=(x,z)=>{const v=1-ss(.70,1,Math.max(Math.abs(x)/88,Math.abs(z+10)/86));let h=base(x,z)+.16*Math.sin(x*.13)*Math.cos(z*.11)+.35*(fbm(x*.03+4,z*.03,3)-.5);if(v>0)h=mix(h,P.chao(x,z),v);return h;};
+for(const e of EDI.slice(1))e[5]=chao0(e[0],e[1]);
 export const alt=(x,z)=>{let h=chao0(x,z);if(x<X0+2||x>X0+W-3||z<Z0+2||z>Z0+H-3)return h;for(const[a,b,w,d,m,y]of EDI)h=mix(y,h,ss(0,m,hy(Math.max(Math.abs(x-a)-w,0),Math.max(Math.abs(z-b)-d,0))));
   const[d,y]=doRio(x,z);if(d<26){const l=d+1.6*(ruido(x*.16,z*.16)-.5);h=mix(y-1.35,Math.max(h,y+.35),ss(4.2,15.5,l));}
   const t=trilha(x,z);if(t<1.2)h-=.09*ss(1.2,-.4,t);return h;};

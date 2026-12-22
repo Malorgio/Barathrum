@@ -64,6 +64,8 @@ Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das c
 Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. cidade completa; 4. interior, gente, rotina e noite; 5. auditoria. A cidade velha só sai do jogo quando a nova estiver pronta, para nenhuma missão ficar sem dono.
 
 ### Aldermere, a Vila do Nevoeiro
+
+**Arredores:** os 14 lugares estão em prévia desde 22/12/2026 (`previas/arredores-aldermere/`, branch `arredores/aldermere`). Falta Felipe aprovar, medir FPS e pôr no jogo.
 [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md) · `previas/vila-nevoeiro/` · nada no jogo
 
 | Fase | O que entra | Estado |
