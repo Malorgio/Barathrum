@@ -7,7 +7,7 @@ Pedido de Felipe, 22/12/2026: redesenhar o lago onde o afogado acorda e fazer de
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Concept da tela de início em 16:9: lago, título e menu na mesma imagem | Pronta na prévia em 22/12: `imagens/tela-de-inicio.jpg` |
-| 2 | Lago jogável: margem, água, ruína, píer e trilha, a pé e em primeira pessoa | Por fazer |
+| 2 | Lago jogável: margem, água, ruína, píer e trilha, a pé e em primeira pessoa | Em prévia desde 22/12: anda, colide e foi medida; faltas listadas abaixo |
 | 3 | Hora e clima: madrugada, dia, entardecer, noite, tempestade e névoa, em vídeo com som | Por fazer |
 | 4 | O afogado acorda: tutorial sem texto | Por fazer |
 | 5 | Auditoria com veto e encaixe no jogo | Por fazer |
@@ -20,16 +20,28 @@ O que se move: câmera em deriva quase imperceptível, onda, névoa, nuvem, a lu
 
 **Medido** em 22/12 no MacBook Air M1, 1920×1080, na bateria, janela visível, máquina sem outra cópia do jogo: **59 FPS** de média em 600 quadros (95% dos quadros em até 17,4 ms); custo de 19,3 ms por quadro com a placa esvaziada a cada quadro. 106 desenhos e 1,98 milhão de triângulos por quadro, contando o reflexo. É a prévia sozinha: dentro do jogo o custo será outro. Não foi medida sessão longa com a máquina quente.
 
-**Falta na fase 1:** o menu da prévia só troca o foco; o som entra na fase 3; as copas do carvalho e da encosta não têm folha caída nem casca de perto.
+**Falta na fase 1:** no menu da prévia só Novo jogo funciona, e leva ao modo de andar; o som entra na fase 3; as copas do carvalho e da encosta não têm folha caída nem casca de perto.
 
 ## Fase 2: lago jogável
 
-- Chão fino onde se anda: praia, píer, trilha até o promontório e ruína por dentro. Piso e colisão em arquivo sem gráficos, como em `previas/hrafnvik/trecho/colisao.js`.
-- Primeira e terceira pessoa. O corpo realista é o do jogo; na prévia, a terceira pessoa entra com marcador se o corpo não puder ser usado fora dele.
-- Ruína com fogueira de contemplação: espada cravada e fagulha azul.
-- Enseada escondida, raiz exposta, marca do nível antigo da água, limo, prego, corda desfiada, rede com peixe seco, pegada na lama.
-- Trilha para Aldermere do lado esquerdo, marcada por pedra e poste.
-- Prova: caminhar da praia à ruína, ao píer e à trilha sem atravessar nem prender; fotos em primeira pessoa; FPS em cada ponto.
+Abra a prévia com `?modo=andar`, ou escolha Novo jogo no menu. W A S D anda, Shift corre, mouse olha (clique antes), E acende a fogueira, F mostra os números.
+
+**O que há:** praia de cascalho; píer andável; trilha de 170 m pela margem direita até a ruína; pátio com a fogueira de contemplação (espada cravada, fagulha azul que cresce quando acesa); torre com porta, aberta por dentro; trilha de 87 m que sobe para o lado de Aldermere, com poste e pedra de marco; pegadas da água ao píer; rede com peixe seco; marca do nível antigo da água nas pedras. A vista se acostuma ao escuro de costas para a claridade e debaixo da mata.
+
+**Provado** em 22/12, com o piso e a colisão da prévia (603 obstáculos): praia à ruína, pátio, dentro da torre, trilha da vila e píer, todos até o fim. As trilhas foram percorridas nos dois sentidos só no terreno, sem obstáculos (`prova.mjs`). Rampa máxima de 30%.
+
+**Medido** no M1, 1920×1080, na bateria, janela visível, câmera parada, 5 s por ponto:
+
+| Ponto | FPS médio | 95% dos quadros até | Desenhos | Triângulos |
+|---|---|---|---|---|
+| Praia | 53,2 | 33,3 ms | 328 | 3,1 milhões |
+| Píer | 60 | 17,5 ms | 343 | 2,9 milhões |
+| Trilha da ruína | 48,8 | 33,6 ms | 187 | 1,9 milhão |
+| Pátio | 45,6 | 33,9 ms | 161 | 2,7 milhões |
+| Ruína, olhando a praia | 43,6 | 34,0 ms | 132 | 2,8 milhões |
+| Trilha da vila | 56,6 | 32,5 ms | 23 | 1,0 milhão |
+
+**Falta:** FPS andando e com a máquina quente; terceira pessoa, que depende do corpo do jogo; enseada escondida, raiz exposta, prego e corda desfiada de perto; carvalho com folha na encosta; barco virado ainda simples de perto. Triângulos ainda altos para somar ao mundo do jogo: reduzir antes do encaixe.
 
 ## Fase 3: hora e clima
 
@@ -46,7 +58,7 @@ Levantar, andar, olhar o lago, seguir a luz, acender o fogo, beber sem adoecer, 
 ## Fase 5: auditoria e encaixe
 
 - Veto para margem lisa, água de plástico, ruína genérica, menu com painel e som em volta que se percebe.
-- **Só começa** quando o trabalho de tempo de abertura em `00-base`, `10-luz`, `20-territorio` e `79-lagoa` estiver na `main`.
+- O trabalho de tempo de abertura entrou na `main` em 22/12 (ab43750) e já está nesta branch. O título agora prepara os materiais do jogo atrás da foto (`ensaio`, em `src/v8/89k-titulo.js`): se o lago for cena viva no título, esse preparo precisa continuar funcionando.
 - A tela de início troca a foto da praça de Aldermere, por ordem de Felipe. O carregamento usa uma foto do lago, e o lago vivo assume quando estiver pronto. Continuar mostra o nome do lugar do save; Novo jogo escurece e acorda na praia.
 
 ## Decisões abertas
