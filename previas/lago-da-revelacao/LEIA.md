@@ -13,7 +13,7 @@ Abra `http://localhost:8791/previas/lago-da-revelacao/index.html`. Setas e mouse
 - `luz.js`: céu, névoa, água, lençóis de névoa, cascalho e ruído assados em textura.
 - `cena.js`: chão, mata, pedras, ruína, píer, barco, pedra de nome, carvalho, cachoeira, corvos.
 - `clima.js`: horas, climas, chuva, peixe, constelação e perturbação.
-- `som.js`: som gravado em camadas.
+- `som.js`: som gravado em camadas; `sons/`: chuva, trovão e pinheiro, só da prévia até o encaixe.
 - `imagens/`: fotos em 1920×1080.
 
 Usa só arquivos que já estavam no repositório: texturas, pedras e sons de `assets/`, e pinheiro, abeto e corvo de `previas/hrafnvik/concept/dados/modelos.bin`, com crédito em `docs/CREDITOS.md`.

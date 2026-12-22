@@ -8,7 +8,7 @@ Pedido de Felipe, 22/12/2026: redesenhar o lago onde o afogado acorda e fazer de
 |---|---|---|
 | 1 | Concept da tela de início em 16:9: lago, título e menu na mesma imagem | Pronta na prévia em 22/12: `imagens/tela-de-inicio.jpg` |
 | 2 | Lago jogável: margem, água, ruína, píer e trilha, a pé e em primeira pessoa | Em prévia desde 22/12: anda, colide e foi medida; faltas listadas abaixo |
-| 3 | Hora e clima: madrugada, dia, entardecer, noite, tempestade e névoa, em vídeo com som | Em prévia desde 22/12, sem chuva, trovão e pinheiro gravados |
+| 3 | Hora e clima: madrugada, dia, entardecer, noite, tempestade e névoa, em vídeo com som | Em prévia desde 22/12 |
 | 4 | O afogado acorda: tutorial sem texto | Por fazer |
 | 5 | Auditoria com veto e encaixe no jogo | Por fazer |
 
@@ -52,7 +52,8 @@ Em prévia. `clima.js` tem a tabela de sete horas (madrugada, dia, entardecer, n
 - **Perturbação:** um rastro largo passa longe, 26 segundos, uma vez, e os bichos calam. Nada explica.
 - **Entardecer:** inseto sobre a água e lamparina mais forte na ruína. **Inverno:** gelo fino e rachado na beira, geada.
 - **Peixe** que salta e deixa anel, fora da tempestade e do gelo.
-- **Som:** só gravação CC0 que já estava em `assets/sons`. Água, vento, pedra, corvo, coruja, sino e píer têm lugar no espaço. O laço é escondido por duas leituras em pontos sorteados que se cruzam. Nível medido no vídeo: noite perto de -38 dB, madrugada -31, tempestade até -13.
+- **Som:** só gravação CC0. Água, vento, pinheiro, pedra, corvo, coruja, sino e píer têm lugar no espaço. O laço é escondido por duas leituras em pontos sorteados que se cruzam. Em 22/12, com o sim de Felipe, vieram chuva, vento em pinheiro e quatro trovões do Freesound (`previas/lago-da-revelacao/sons`, 0,9 MB; créditos em `CREDITOS.md`). O trovão chega atrasado pela distância: perto estala, longe só rola. **No encaixe**, mover para `assets/sons`: o `build.py` embute no jogo tudo que há lá, por isso ainda não estão.
+- **Água:** a turfa escurece pelo caminho da luz, não só pela profundidade; de lado, fica negra em meio metro. Isso apagou a linha reta que aparecia na água rasa.
 
 FPS no M1, 1920×1080, bateria, câmera parada, 4,5 s por ponto:
 
@@ -66,7 +67,7 @@ FPS no M1, 1920×1080, bateria, câmera parada, 4,5 s por ponto:
 
 Não se sabe se a outra sessão media ao mesmo tempo nessa rodada. O ponto baixo da praia (-4,6; -4,6) ficou **sem medida válida**: deu de 13 a 47 com o jogo de teste da outra sessão ligado junto. Repetir com o Mac livre.
 
-**Falta:** gravação de chuva, trovão e vento em pinheiro (hoje a tempestade tem relâmpago mudo; só se baixa com o sim de Felipe); linha reta na água rasa da praia durante a tempestade; ouvir com fone, porque o som só foi medido, não escutado; garça e lontra (CC BY ou CC0).
+**Falta:** ouvir com fone, porque o som só foi medido, não escutado; garça e lontra (CC BY ou CC0).
 
 ## Fase 4: o afogado acorda
 

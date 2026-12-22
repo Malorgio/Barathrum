@@ -45,12 +45,12 @@ export const agua=(g,onda)=>{const m=new T.ShaderMaterial(VST({transparent:true,
   vec3 N=normalize(vec3(n.x,1.,n.y));
   vec3 r=reflect(d,N);r.y=abs(r.y)+.004;vec4 c=vPV*vec4(p+vec3(N.x,0.,N.z)*min(D*.9+3.,70.)*1.25,1.);vec2 u=c.xy/c.w*.5+.5;vec4 e=texture2D(tR,clamp(u,.002,.998));vec3 R=mix(ceu(normalize(r)),e.rgb,e.a);
   float f=.02+.98*pow(1.-max(dot(-d,N),0.),5.);R*=mix(.58,.96,smoothstep(20.,160.,D));if(est>.01)R+=vec3(1.,.93,.82)*ponto(normalize(r),ex)*est*1.6;/* a estrela que só existe na água */
-  vec3 turfa=vec3(.0062,.0058,.0046);float o=1.-exp(-max(vF,0.)*3.4);/* o fundo some depressa */
+  vec3 turfa=vec3(.0062,.0058,.0046);float o=1.-exp(-max(vF,0.)*3.4*mix(3.2,1.,smoothstep(.10,.75,-d.y)));/* olhando de lado, a luz atravessa mais água *//* o fundo some depressa */
   float l=p.x*.35+fb_(q*.7)*5.;float lam=sin(t*.55+l*.6)*.035+.05;float esp=smoothstep(.028,.0,abs(vF-lam))*smoothstep(.45,.7,vn_(q*9.+t*.2))*.5+smoothstep(.016,.0,abs(vF-lam*.35-.012))*.25;
   float a=clamp(mix(o,1.,f)+esp,0.,1.);vec3 k=(turfa*o*(1.-f)+R*f)/max(mix(o,1.,f),.001);k=mix(k,cH*.62,clamp(esp,0.,1.));
   {float cr=0.,br=0.;if(amp>.05){float z=smoothstep(.05,.25,amp);cr=smoothstep(.42,.95,vH/amp)*smoothstep(.40,.66,fb_(q*1.9+t*.25))*smoothstep(150.,40.,D)*z*.75;vec2 w=q+vec2(fb_(q*.8+t*.10),fb_(q*.8+7.-t*.08))*1.1;float re=smoothstep(.055,.0,abs(fb_(w*2.1)-.5))*.75+smoothstep(.035,.0,abs(fb_(w*4.7+3.)-.5))*.45;br=smoothstep(.95,.05,vF)*(re*smoothstep(.30,.60,fb_(q*.5-t*.10))+smoothstep(.10,.0,abs(vF-.05))*.5)*z*.75;cr*=.45+re;}cr=max(cr,br);k=mix(k,cH*.95+cZ*.2,cr);a=max(a,cr);}
   if(ge>0.){float ra=smoothstep(.035,.0,abs(fb_(q*.9+3.)-.5))*.5+smoothstep(.02,.0,abs(fb_(q*2.3)-.52))*.25;vec3 g=mix(R*.55+cH*.20,cH*.95,clamp(ra+fb_(q*5.)*.35,0.,1.));k=mix(k,g,ge*.82);a=max(a,ge*.72);}
-  gl_FragColor=vec4(nevoa(k,p),a*smoothstep(-.004,.012,vF));}`}));const o=new T.Mesh(g,m);o.frustumCulled=false;o.renderOrder=2;return o;};
+  a=mix(a,1.,smoothstep(.30,.75,vF-vH));/* fecha antes de a malha do fundo acabar, senão o céu vaza por baixo */gl_FragColor=vec4(nevoa(k,p),a*smoothstep(-.004,.012,vF));}`}));const o=new T.Mesh(g,m);o.frustumCulled=false;o.renderOrder=2;return o;};
 /* lençóis de névoa: poucas folhas largas de pé, uma atrás da outra, que andam devagar */
 export const lencois=L=>{const P=[],Q=[],I=[];L.forEach(([x,z,w,h,s],i)=>{const b=P.length/3;P.push(x-w/2,-.2,z,x+w/2,-.2,z,x+w/2,h,z,x-w/2,h,z);for(const[a,c]of[[0,0],[1,0],[1,1],[0,1]])Q.push(a,c,i*7.3,s);I.push(b,b+1,b+2,b,b+2,b+3);});
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('q',new T.Float32BufferAttribute(Q,4));g.setIndex(I);

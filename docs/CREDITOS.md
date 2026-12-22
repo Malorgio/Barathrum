@@ -231,3 +231,14 @@ Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
 | corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
+
+### Lago da Revelação (Freesound, CC0 1.0; só na prévia, em `previas/lago-da-revelacao/sons`)
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| chuva | [180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac](https://freesound.org/people/TRP/sounds/572429/) | TRP |
+| pinho | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP |
+| trovao | [230405 Thunder DRY rolling crash big cracks distortion mic overload, roof, EM272s, Toronto 7am](https://freesound.org/people/TRP/sounds/717844/) | TRP |
+| trovao2 | [Rolling thunder muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574384/) | TRP |
+| trovao3 | [Rolling thunder low muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574385/) | TRP |
+| trovao4 | [THUN_RGleeson_Weather dry thunder distant_STE004](https://freesound.org/people/roisin.gleeson/sounds/844680/) | roisin.gleeson |
