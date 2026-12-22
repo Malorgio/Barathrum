@@ -76209,6 +76209,36 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
    for(let q=0;q<46;q++){const x=X+r_(-4,4),z=Z0+r_(13,22.5);pedra(LE,x,groundH(x,z)+.15,z,r_(.5,1.2),r_(.35,.55),r_(.5,1.2),.8,R()*6);}
    for(const[dx,s,w,l,rx,ry]of[[-1.2,15.6,3.2,2,.45,.3],[1.4,19.6,2.8,1.7,-.5,-.2]]){const x=X+dx,z=Z0+s;LP.push([V8.oficina.bloco[R()*5|0],M4(x,groundH(x,z)+.4,z,rx,ry,r_(-.2,.2),w,.6,l),.85]);}}
 
+  /* ===== a passarela da lagoa (POND, 34,40) =====
+     antes: vinte e uma caixas de tábua e o jogador passava 70 cm abaixo delas, pelo fundo.
+     Agora: tábuas soltas e desiguais sobre três longarinas, estacas redondas aos pares, corrimão do
+     lado norte (quebrado num trecho), um patamar de pesca no meio e o piso que segura o passo. */
+  {const PX=POND.x,PZ=POND.z,wy=groundH(PX,PZ)+.32,Y=wy+.42,X0=PX-14.6,X1=PX+14.6,LW=[],{pau}=V8.oficina,V3=(x,y,z)=>new T3.Vector3(x,y,z);
+   for(const o of[...scene.children]){if(!o.isMesh||o.userData.keep)continue;const p=o.position;if(Math.abs(p.z-PZ)>1.3||Math.abs(p.x-PX)>15)continue;const t=o.geometry.type,q=o.geometry.parameters||{};
+     if(t==='BoxGeometry'&&((Math.abs(q.width-1.32)<.01&&Math.abs(q.depth-2.3)<.01)||(Math.abs(q.width-28.6)<.01)||(Math.abs(q.width-.22)<.01&&Math.abs(q.depth-.22)<.01)))scene.remove(o);}
+   const topo=x=>Math.max(Y,groundH(x,PZ)+.12);/* nas margens a tábua assenta na terra */
+   /* longarinas */
+   for(const dz of[-.85,0,.85])for(let x=X0;x<X1-.1;x+=4.9){const x2=Math.min(X1,x+5.1);pau(LW,V3(x,topo(x)-.17,PZ+dz),V3(x2,topo(x2)-.17,PZ+dz),.16,.2,.55);}
+   /* tábuas: largura e altura desiguais, umas tortas, duas faltando onde dá para pisar na viga */
+   for(let x=X0+.1;x<X1;){const w=r_(.22,.3);x+=w/2;const y=topo(x)+r_(-.015,.015);if(!(Math.abs(x-PX+6.3)<.3&&R()<.9))pau(LW,V3(x,y-.03,PZ-1.1+r_(0,.06)),V3(x+r_(-.05,.05),y-.03+r_(-.02,.02),PZ+1.1-r_(0,.08)),w-.02,.06,r_(.55,.8),{lado:V3(1,0,0)});x+=w/2+.012;}
+   /* estacas aos pares e o corrimão ao norte */
+   const est=[];for(let x=X0+1.4;x<X1-1;x+=2.8){est.push(x);for(const dz of[-1.15,1.15]){const g=groundH(x,PZ+dz),top=dz<0?Y+1.0:topo(x)-.1;if(top-g<.15)continue;pau(LW,V3(x,g-.35,PZ+dz),V3(x,top,PZ+dz),.15,.15,.5,{ch:.07});}}
+   for(let i=0;i+1<est.length;i++){if(i===5)continue;const a=est[i],b=est[i+1],sag=i===6?-.35:0;pau(LW,V3(a,Y+.95,PZ-1.15),V3(b,Y+.95+sag,PZ-1.15),.09,.09,.6);}
+   {const a=est[5],b=est[6];pau(LW,V3(a,Y+.95,PZ-1.15),V3(a+1.1,Y+.62,PZ-1.25),.09,.09,.6);pau(LW,V3(b-.4,wy+.02,PZ-1.6),V3(b-1.7,wy+.05,PZ-2.3),.09,.09,.45);}/* o pedaço caído boia */
+   /* o patamar de pesca, ao sul no meio, com o banquinho e a estaca de amarrar */
+   const PL={x0:PX-1.2,x1:PX+1.2,z0:PZ+1.1,z1:PZ+3.3};
+   for(let z=PL.z0+.14;z<PL.z1;z+=.27)pau(LW,V3(PL.x0,Y-.03,z),V3(PL.x1,Y-.03,z),.25,.06,r_(.55,.75),{lado:V3(0,0,1)});
+   for(const x of[PL.x0+.1,PL.x1-.1])pau(LW,V3(x,Y-.17,PL.z0),V3(x,Y-.17,PL.z1),.16,.2,.5);
+   for(const[x,z]of[[PL.x0+.1,PL.z1-.1],[PL.x1-.1,PL.z1-.1]])pau(LW,V3(x,groundH(x,z)-.35,z),V3(x,x>PX?Y+.7:Y-.1,z),.15,.15,.5,{ch:.07});
+   pau(LW,V3(PX-.5,Y+.02,PZ+2.6),V3(PX+.3,Y+.02,PZ+2.6),.3,.06,.7);for(const x of[PX-.4,PX+.2])pau(LW,V3(x,Y-.02,PZ+2.6),V3(x,Y+.38,PZ+2.6),.07,.07,.6);
+   V8.junta(LW,V8.oficina.madF,'ruinas');
+   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(x>X0&&x<X1&&Math.abs(z-PZ)<1.12)return Math.max(h,topo(x)+.0);if(x>PL.x0&&x<PL.x1&&z>PL.z0&&z<PL.z1)return Math.max(h,Y);return h;};
+   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&x>PL.x0&&x<PL.x1&&z>PL.z0&&z<PL.z1)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};return _ta(zn,x,z);};
+   /* nada pode fechar a faixa da passarela (um penedo de 2,6 m tapava a ponta oeste) */
+   for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(o.casa)continue;const dz=Math.max(0,Math.abs(o.z-PZ)-1.1),dx=Math.max(0,X0-1.5-o.x,o.x-X1-1.5);if(hyp(dx,dz)<o.r)obstacles.splice(i,1);}
+   limpa(X0-.5,PZ,2.2);limpa(X1+.5,PZ,2.2);
+   for(const x of est)obstacles.push({x,z:PZ-1.3,r:.25});}
+
   /* ===== leste (62,-8): o mirante do Vigia =====
      antes: um cilindro liso com tampa, degraus de caixa e uma cruz de varetas. Agora: um baluarte
      redondo de pedra com talude, ameias roídas, a escada encostada subindo do oeste e, em cima,
@@ -76277,7 +76307,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
    V8.junta(LW,V8.oficina.madF,'ruinas');}
 
   /* as estradas espalham penedos depois do carregamento: quando terminam, os que caíram dentro das ruínas saem */
-  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[-14,121,16],[10,121,8],[62,-8,10],[-56,30,12]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
+  {const SIT=[[66,-64,10.5],[-72,-40,10.5],[74,52,10.5],[-44,-60,11],[-94,2,17],[-87,11,8],[38,84,14],[-95,-9,5],[-14,121,16],[10,121,8],[62,-8,10],[-56,30,12],[19,40,2.5],[49,40,2.5]];for(let x=-84;x<=-48;x+=4)SIT.push([x,-78,3.4]);
    const M=new T3.Matrix4(),p=new T3.Vector3(),Z=new T3.Matrix4().makeScale(0,0,0),visto=new WeakMap();
    const varre=()=>scene.traverse(m=>{if(!m.isInstancedMesh||m.userData.tag!=='rocha'||visto.get(m)===m.count)return;visto.set(m,m.count);let mud=false;
      for(let i=0;i<m.count;i++){m.getMatrixAt(i,M);p.setFromMatrixPosition(M).applyMatrix4(m.matrixWorld);if(SIT.some(([x,z,r])=>hyp(p.x-x,p.z-z)<r+1.5)){m.setMatrixAt(i,Z);mud=true;for(let k=obstacles.length-1;k>=0;k--){const o=obstacles[k];if(!o.casa&&hyp(o.x-p.x,o.z-p.z)<.4)obstacles.splice(k,1);}}}
