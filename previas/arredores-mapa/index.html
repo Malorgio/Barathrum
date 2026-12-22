@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang=pt-BR><meta charset=utf8><title>Barathrum: arredores das cidades</title><link rel=stylesheet href="../../docs/estudos/fontes.css"><style>body{margin:0;background:#2a2119}canvas{display:block;width:100%;margin:0 0 10px}</style>
+<script src="../ilha-mapa/dados.js"></script><script src="../ilha-mapa/geo.js"></script><script src="base.js"></script><script src="prancha.js"></script><script>
+/* ?so=Nome desenha uma; ?grava manda as fotos para o servidor local (servidor.py) */
+(async()=>{const Q=new URLSearchParams(location.search),A=await(await fetch('arredores.json')).json();for(const f of['600 40px Cinzel','500 20px Alegreya','italic 500 20px Alegreya','400 20px "Alegreya Sans"','700 20px "Alegreya Sans"'])await document.fonts.load(f);const M=GEO(DADOS,'B');
+const vai=async(n,c)=>{document.body.append(c);if(Q.has('grava'))await fetch('/?n='+n+'.jpg',{method:'POST',body:await new Promise(k=>c.toBlob(k,'image/jpeg',.9))});await new Promise(k=>setTimeout(k,30));};
+const so=Q.get('so');if(!so||so==='ilha')await vai('0-ilha',await ILHA(M,A));let i=1;for(const C of A){if(!so||so===C.n)await vai(i+'-'+C.n.toLowerCase(),PRANCHA(M,C));i++;}window.FIM=1;document.title='pronto';})().catch(e=>{window.ERRO=e.stack;console.error(e);});
+</script></html>
