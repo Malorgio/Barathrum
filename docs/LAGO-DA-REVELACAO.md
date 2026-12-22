@@ -67,7 +67,9 @@ FPS no M1, 1920×1080, bateria, câmera parada, 4,5 s por ponto:
 
 Não se sabe se a outra sessão media ao mesmo tempo nessa rodada. O ponto baixo da praia (-4,6; -4,6) ficou **sem medida válida**: deu de 13 a 47 com o jogo de teste da outra sessão ligado junto. Repetir com o Mac livre.
 
-**Falta:** regravar o vídeo com os sons novos (o Mac estava dividido com outra medição e saiu a 10 quadros por segundo); ouvir com fone, porque o som só foi medido, não escutado; garça e lontra (CC BY ou CC0).
+**Vídeo:** refeito em 22/12 com chuva, trovão e pinheiro, 82 s em 1080p, montado quadro a quadro com o som gravado à parte; não serve de medida de FPS. Fica fora do repositório.
+
+**Falta:** ouvir com fone, porque o som só foi medido, não escutado; garça e lontra (CC BY ou CC0).
 
 ## Fase 4: o afogado acorda
 
@@ -87,7 +89,11 @@ Em prévia (`despertar.js`; `?modo=andar&cena=despertar`, ou Novo jogo no menu).
 
 **Prova (22/12):** um robô com teclas de verdade jogou do acordar à estrada em 4 min 12 s de jogo (a noite no fogo leva 64 s). Também passaram: não tocar em nada, acender sem lenha, beber do lago, sentar sem beber, e Novo jogo pelo menu em tempo real.
 
-**Falta:** corpo e terceira pessoa (vêm do jogo); som de fogo queimando e de passo, que não há gravado aqui e precisa do sim de Felipe; o nome é um sussurro coletivo, não o nome de quem joga; contar ou calar é da vila (`ouviuNome` já fica guardado); salvar no meio; FPS com o Mac livre; alguém que nunca viu jogar sem ajuda, que é a prova que vale.
+**Som de fogo e passo (22/12):** gravações CC0 do Freesound, em `sons/`. O estalo da fogueira segue a chama. São oito passos e quatro de corrida no cascalho, sem repetir o mesmo em seguida; na terra saem abafados, na tábua range a madeira, na água respinga. Medido em tempo real: o fogo aceso sobe o som do pátio cerca de 8 dB.
+
+**FPS:** sem número válido. As duas medições andando rodaram junto com o jogo de teste de outra sessão, na bateria.
+
+**Falta:** corpo e terceira pessoa (vêm do jogo); ouvir fogo e passo com fone; o nome é um sussurro coletivo, não o nome de quem joga; contar ou calar é da vila (`ouviuNome` já fica guardado); salvar no meio; FPS com o Mac livre; alguém que nunca viu jogar sem ajuda, que é a prova que vale.
 
 ## Fase 5: auditoria e encaixe
 

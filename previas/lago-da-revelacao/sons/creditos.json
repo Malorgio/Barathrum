@@ -46,5 +46,21 @@
   "url": "https://freesound.org/people/roisin.gleeson/sounds/844680/",
   "lic": "publicdomain/zero",
   "dur": "38.2083"
+ },
+ "fogo": {
+  "id": 681366,
+  "titulo": "Campfire (Position 1)",
+  "autor": "SKrafft",
+  "url": "https://freesound.org/people/SKrafft/sounds/681366/",
+  "lic": "publicdomain/zero",
+  "dur": "83.6213"
+ },
+ "passo": {
+  "id": 556002,
+  "titulo": "Footsteps_Mountain_Boots_Gravel_Mono.wav",
+  "autor": "Nox_Sound",
+  "url": "https://freesound.org/people/Nox_Sound/sounds/556002/",
+  "lic": "publicdomain/zero",
+  "dur": "53.9771"
  }
 }

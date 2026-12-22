@@ -1,14 +1,14 @@
 /* Som do lago em camadas, só gravação (assets/sons, créditos em docs/CREDITOS.md). Cada camada tem lugar no mundo, volume por hora e passagem longa.
    O laço não se ouve: duas leituras da mesma gravação, em pontos sorteados, que se cruzam por seis segundos. */
-const DIR=new URL('../../assets/sons/',import.meta.url).href,AQUI=new URL('sons/',import.meta.url).href,NOVO=/^(chuva1|pinho1|trovao\d)$/;
+const DIR=new URL('../../assets/sons/',import.meta.url).href,AQUI=new URL('sons/',import.meta.url).href,NOVO=/^(chuva1|pinho1|fogo1|(trovao|passo|corre)\d)$/;
 /* fundo: arquivo, corte de agudo (Hz), lugar [x,y,z] ou nada, alcance em metros */
-const FUNDO={agua:['margem',9000,'beira',7],vaga:['praia1',5200,'beira',12],rocha:['rochedo1',3800,[22,1,-62],26],vento:['ventodeserto1',900],chuva:['chuva1',12000],pinho:['pinho1',7000,[26,12,-34],38],quieto:['naveSilencio',700]};
-const N={agua:0,vaga:0,rocha:0,vento:0,chuva:0,pinho:0,quieto:0,corvo:0,coruja:0,sino:0,tabua:0,rajada:0};
+const FUNDO={agua:['margem',9000,'beira',7],vaga:['praia1',5200,'beira',12],rocha:['rochedo1',3800,[22,1,-62],26],vento:['ventodeserto1',900],chuva:['chuva1',12000],pinho:['pinho1',7000,[26,12,-34],38],fogo:['fogo1',13000,[0,-50,0],2.4],quieto:['naveSilencio',700]};
+const N={agua:0,vaga:0,rocha:0,vento:0,chuva:0,pinho:0,fogo:0,quieto:0,corvo:0,coruja:0,sino:0,tabua:0,rajada:0};
 /* volume de cada camada por hora */
 export const MESA={madrugada:{agua:.50,vento:.04,pinho:.14,quieto:.10,corvo:.5,sino:.5,tabua:.5},dia:{agua:.55,vento:.13,pinho:.34,corvo:.8,tabua:.6},tarde:{agua:.45,vento:.05,pinho:.20,quieto:.05,corvo:.6,sino:.4,tabua:.5},
  noite:{agua:.17,vento:.015,pinho:.05,quieto:.07,coruja:.6,tabua:.5},tempestade:{agua:.35,vaga:1.5,rocha:1.3,vento:.55,pinho:1.1,chuva:1,tabua:1,rajada:.9},nevoa:{agua:.26,vento:.02,quieto:.16,corvo:.25,sino:.7,tabua:.7},inverno:{agua:.10,vento:.12,pinho:.16,quieto:.14,corvo:.35,tabua:.4}};
 for(const k in MESA)MESA[k]={...N,...MESA[k]};
-const FALA=['coracao1','coracao2','tosse1','tosse2','folego1','golfada1','golfada2','gargarejo1','morde1','sussurro1','galho1','apaga1','asas1','torce1'];
+const FALA=['coracao1','coracao2','tosse1','tosse2','folego1','golfada1','golfada2','gargarejo1','morde1','sussurro1','galho1','apaga1','asas1','torce1','splash2','fogo1',...[1,2,3,4,5,6,7,8].map(i=>'passo'+i),...[1,2,3,4].map(i=>'corre'+i)];
 export async function som({cam,hora,beira,ac=new AudioContext()}){
  const saida=ac.createGain(),lim=ac.createDynamicsCompressor(),abafa=ac.createBiquadFilter();abafa.type='lowpass';abafa.frequency.value=16000;saida.gain.value=0;lim.threshold.value=-9;lim.knee.value=6;lim.ratio.value=14;lim.attack.value=.004;lim.release.value=.3;abafa.connect(saida);saida.connect(lim);lim.connect(ac.destination);
  const B={},abre=async n=>B[n]??=await ac.decodeAudioData(await(await fetch((NOVO.test(n)?AQUI:DIR)+n+'.m4a')).arrayBuffer());
@@ -20,12 +20,15 @@ export async function som({cam,hora,beira,ac=new AudioContext()}){
  /* uma leitura: começa num ponto sorteado, entra e sai devagar */
  const le=(c,t)=>{const s=ac.createBufferSource(),e=ac.createGain(),L=c.b.duration,x=Math.min(X,L*.3),d=Math.min(L-.1,18+Math.random()*16);s.buffer=c.b;s.playbackRate.value=.97+Math.random()*.06;const cv=v=>Float32Array.from({length:33},(_,i)=>Math.sin((v?i:32-i)/32*Math.PI/2));e.gain.setValueCurveAtTime(cv(1),t,x);e.gain.setValueCurveAtTime(cv(0),t+d-x-.05,x);s.connect(e);e.connect(c.f);s.start(t,Math.random()*Math.max(0,L-d*1.05),d);c.prox=t+d-x-.05;};
  const toca=(n,p,v,al=8,vel=1,hz=0)=>{const s=ac.createBufferSource(),g=ac.createGain(),o=lugar(p,al);s.buffer=B[n];s.playbackRate.value=vel*(.96+Math.random()*.08);g.gain.value=v;s.connect(g);if(hz){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=hz;g.connect(f);f.connect(o);}else g.connect(o);o.connect(abafa);s.start();log.push([+ac.currentTime.toFixed(1),n]);if(log.length>60)log.shift();};
- const log=[],de=(...a)=>a[Math.random()*a.length|0],esp={corvo:5,coruja:9,sino:24,tabua:4,rajada:3},ritmo={corvo:[14,26],coruja:[18,30],sino:[70,80],tabua:[7,15],rajada:[12,14]},V={...N};let cala=0;
+ let ult='';const log=[],de=(...a)=>a[Math.random()*a.length|0],esp={corvo:5,coruja:9,sino:24,tabua:4,rajada:3},ritmo={corvo:[14,26],coruja:[18,30],sino:[70,80],tabua:[7,15],rajada:[12,14]},V={...N};let cala=0;
  const faz={corvo:v=>toca(de('corvo1','corvo2','corvo1','corvos1'),de([11.5,3,-24],[29,18,-76],[-34,14,-52]),v,9),coruja:v=>toca(de('coruja1','coruja2'),de([-30,9,-30],[34,10,-14]),v,12),sino:v=>toca(de('sinoIgreja1','sinoIgreja2'),[60,12,150],v*.5,40,.86,900),tabua:v=>toca(de('tabua1','tabua2','tabua1','torce1'),[10+Math.random()*2,.8,-12-Math.random()*12],v*.5,5,.85),rajada:v=>toca('rajadadeserto1',[-20+Math.random()*40,14,-30],v,26)};
  const api={ac,saida,lim,F,V,log,toca,evento(q,x,z){/* trovão: chega atrasado pela distância; perto estala, longe só rola */if(q==='trovao'){const m=-z,p=m<950;toca(p?'trovao1':de('trovao2','trovao3','trovao4'),[m*.04-30,24,-60],p?1.5:1.15,60,p?1:.88,p?6500:Math.max(700,2600-m));}if(q==='peixe')toca('splash1',[x,0,z],.30,6,1.5,3200);if(q==='perturba'){cala=26;toca('submerso',[-20,0,-60],.38,30,.6,260);}},
+  poe(n,p){const o=F[n].pn;[o.positionX.value,o.positionY.value,o.positionZ.value]=p;},
+  /* passo: nunca o mesmo duas vezes seguidas; o chão decide o som */
+  pisa(x,y,z,onde,corre){let n;do n=corre?'corre'+(1+Math.random()*4|0):'passo'+(1+Math.random()*8|0);while(n===ult);ult=n;const p=[x,y+.1,z];if(onde==='agua')toca('splash2',p,.13,3,1.5+Math.random()*.3,3800);else if(onde==='tabua'){if(Math.random()<.5)toca(de('tabua1','tabua2'),p,.16,3,.9+Math.random()*.2);}else toca(n,p,(corre?.42:.28)*(onde==='terra'?.6:1),3,1,onde==='terra'?1500:0);},
   cala(s){cala=Math.max(cala,s);},eu(n,v=.5,vel=1,hz=0){const p=cam.position;toca(n,[p.x,p.y-.1,p.z],v,3,vel,hz);},
   anda(dt){const t=ac.currentTime,p=cam.position,l=ac.listener,q=cam.matrixWorld.elements;if(l.positionX){l.positionX.value=p.x;l.positionY.value=p.y;l.positionZ.value=p.z;l.forwardX.value=-q[8];l.forwardY.value=-q[9];l.forwardZ.value=-q[10];l.upX.value=0;l.upY.value=1;l.upZ.value=0;}
-   const M=MESA[hora()],k=1-Math.exp(-dt/3.2);cala=Math.max(0,cala-dt);for(const n in V)V[n]+=(M[n]-V[n])*k;/* algo passou: os bichos calam */
+   const M=MESA[hora()],k=1-Math.exp(-dt/3.2);cala=Math.max(0,cala-dt);for(const n in V)V[n]+=(M[n]-V[n])*k;V.fogo=api.fogo||0;/* algo passou: os bichos calam */
    for(const n in F){const c=F[n];if(t>=c.prox-.25&&(V[n]>.004||M[n]>0))le(c,Math.max(t,c.prox));c.g.gain.setTargetAtTime(c.al*V[n]*(n==='quieto'||!cala?1:.55),t,.4);if(c.beira){const b=beira(p);c.pn.positionX.setTargetAtTime(b[0],t,.3);c.pn.positionY.value=0;c.pn.positionZ.setTargetAtTime(b[1],t,.3);}}
    for(const n in esp){if(cala&&n!=='tabua')continue;if((esp[n]-=dt)<0){const[a,b]=ritmo[n];esp[n]=a+Math.random()*b;if(V[n]>.08)faz[n](V[n]);}}
    abafa.frequency.setTargetAtTime(api.corte||(hora()==='nevoa'?2400:16000),t,api.corte?.25:2.5);},

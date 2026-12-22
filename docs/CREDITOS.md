@@ -242,3 +242,5 @@ Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
 | trovao2 | [Rolling thunder muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574384/) | TRP |
 | trovao3 | [Rolling thunder low muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574385/) | TRP |
 | trovao4 | [THUN_RGleeson_Weather dry thunder distant_STE004](https://freesound.org/people/roisin.gleeson/sounds/844680/) | roisin.gleeson |
+| fogo | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
+| passo e corre | [Footsteps_Mountain_Boots_Gravel_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/556002/) | Nox_Sound |
