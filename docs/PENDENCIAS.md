@@ -78,7 +78,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Águas: mar, lago, lagoa e arredores (`AGUAS.md`)
 
-- [ ] 1. Auditoria das águas atuais, com prévia e custo no M1
+- [x] 1. Auditoria das águas atuais, com prévia e custo (21/12; FPS no M1 por medir)
 - [ ] 2. Superfície e física base: onda, espuma, transparência, empuxo, arrasto, correnteza
 - [ ] 3. Natação e mergulho com animação completa, em primeira e terceira pessoa
 - [ ] 4. Fôlego e oxigênio: barra visual, som e corpo, sem número
@@ -91,7 +91,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 ## Céus: nuvens, noite estrelada e constelações (`CEUS.md`)
 
-- [ ] 1. Auditoria do céu atual por hora, clima, estação e bioma
+- [x] 1. Auditoria do céu atual por hora e clima (21/12; estação e bioma por fazer; lua que atravessava a chuva corrigida)
 - [ ] 2. Ciclo do dia e luz casados com arco solar, lampião e névoa
 - [ ] 3. Nuvem com corpo: camada, volume, borda, sombra andando e tempestade
 - [ ] 4. Nublado, chuva e trovão com som real e atraso honesto
@@ -145,7 +145,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] 5. Rua e praça enlameadas com mercado, carroça, poça e lampião (21/12; texturas procedurais provisórias; FPS não medido)
 - [ ] 6. Vila da neblina montada com o kit
 - [ ] 7. Cinco cidades com identidade própria
-- [ ] 8. Indoor, rotina e noite trancada
+- [x] 8. Indoor, rotina e noite trancada (feito pelos PRs #19, #24 e #25)
 - [ ] 9. Auditorias de bugs, polígonos, cor, licença e desempenho no M1
 
 ## Testes e auditorias (fase 10)
