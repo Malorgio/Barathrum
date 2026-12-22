@@ -20,11 +20,12 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | FPS com o Mac livre, bicas da fonte, auditoria visual |
-| Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
+| Ferrugal | 4, interiores, em prévia na branch `cidades/ferrugal-montes` | Felipe aprovar a fase 4 |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
-| Derradeira | 2, poço e estalagem | Felipe liberar a fase 3 e responder duas perguntas |
+| Derradeira | 3, em andamento na branch `cidades/derradeira-fortificada` | terminar a fase 3 e mostrar a Felipe |
 | Salmoura | 4, interiores, maré, noite e som, em prévia no branch `cidades/salmoura-lacustre` | Felipe aprovar a fase 4 e o download de quatro gravações |
-| Hrafnvik | 2, trecho do cais | Felipe escolher o lugar e aprovar o trecho; depois reduzir o peso |
+| Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
+| Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 

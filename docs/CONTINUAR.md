@@ -8,7 +8,7 @@ Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia
 
 ## Como começar
 
-1. Clone o repositório. Tudo está na `main`: o trabalho de cada cidade foi juntado em 22/12.
+1. Clone o repositório. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
 2. `python3 build.py` monta `index.html` e `mac/app/index.html` a partir de `game-source.html`, `src/v8/*.js` (em ordem alfabética) e `assets/`. Nunca edite os dois `index.html` à mão; em conflito de merge, refaça com o `build.py`.
 3. Para ver e fotografar o jogo sem tocar no app instalado: `ferramentas/foto/LEIA.md`.
 4. As prévias das cidades são páginas em `previas/`, fora do jogo. Abra por um servidor local (`python3 -m http.server`), não por duplo clique.
@@ -34,13 +34,31 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Ferrugal | o trecho da fase 2; sem anões (decidido em 22/12, ver `RECRIACAO.md`); galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
+| Ferrugal | a fase 4, interiores; sem anões (ver `RECRIACAO.md`) | branch `cidades/ferrugal-montes`: `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
-| Derradeira | começar a fase 3 (a fase 2, poço e estalagem, está em prévia); portão com postigo destrancado; padre que chegou depois | `DERRADEIRA-FORTIFICADA.md` (seção "Estado para continuar"), `DERRADEIRA-FASE2.md`, `previas/derradeira/` |
+| Derradeira | nada ainda: a fase 3 estava em andamento às 20h20 de 22/12 | branch `cidades/derradeira-fortificada` (último commit põe a cidade no jogo, só na branch): `DERRADEIRA-FORTIFICADA.md` |
 | Salmoura | a fase 4 (interiores, maré, noite e som); baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
-| Hrafnvik | planta; o lugar, entre três; como o barco chega a Salmoura; rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik/` |
+| Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
+| Abertura | o lago como tela principal | branch `interface/abertura-lago` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
+
+## Onde está cada frente (22/12, 20h20)
+
+A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram juntadas. Para continuar uma frente, entre na branch dela e leia o documento de lá.
+
+| Frente | Branch | Estado |
+|---|---|---|
+| Abertura com o lago | `interface/abertura-lago` | pronta, espera Felipe |
+| Ferrugal | `cidades/ferrugal-montes` | fase 4 em prévia, espera Felipe; FPS não medido |
+| Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
+| Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
+| Salmoura | `cidades/salmoura-lacustre` | fase 4 em prévia, espera Felipe; passa do teto de triângulos |
+| Derradeira | `cidades/derradeira-fortificada` | fase 3 em andamento |
+| Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
+| Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
+
+**Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
 
 ## TODO, na ordem
 
