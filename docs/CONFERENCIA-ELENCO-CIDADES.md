@@ -8,9 +8,9 @@ As quatro cidades foram construídas depois do roteiro (`docs/ROTEIRO.md`, seç�
 |---|---|---|---|
 | Ferrugal | Hilda Escora, a da Cantina (`ferrugal.hilda`) | Dulce Panela-Funda, a Cantineira | casa |
 | Ferrugal | Gorm Turno-Longo, chefe do turno, anão de 190 anos (`ferrugal.gorm`) | Agostinho Quatro-Riscos, o Mestre do Turno, humano de 61 anos | casa no papel; no código Ferrugal não tem nenhum anão, e o Gorm é anão de 190 anos |
-| Sete Selos | Tibúrcio Lacre, o Escrivão (`seteselos.tiburcio`) | — | falta |
-| Sete Selos | Os Vimeiro, família que dorme sob a arcada (`seteselos.vimeiro`) | Tobias Sem-Selo, "o homem que dorme do lado de fora" | parcial: no código é um homem só |
-| Sete Selos | Joaquim Fiança, o Credor do Sino, velho de luvas (`seteselos.fianca`) | Eufêmia Balança, "a senhora de luvas que nunca tira" | parcial: gênero diferente |
+| Aurelia | Tibúrcio Lacre, o Escrivão (`seteselos.tiburcio`) | — | falta |
+| Aurelia | Os Vimeiro, família que dorme sob a arcada (`seteselos.vimeiro`) | Tobias Sem-Selo, "o homem que dorme do lado de fora" | parcial: no código é um homem só |
+| Aurelia | Joaquim Fiança, o Credor do Sino, velho de luvas (`seteselos.fianca`) | Eufêmia Balança, "a senhora de luvas que nunca tira" | parcial: gênero diferente |
 | Ukhumar | Oru, o que Esculpe os Mortos, 74 anos (`ukhumar.oru`) | Ixa Mão-de-Pó, a Escultora | parcial: gênero diferente |
 | Ukhumar | Ilen, a Aprendiz, 19 anos (`ukhumar.ilen`) | Kenu Talha-Torto, o Aprendiz | parcial: gênero diferente |
 | Ukhumar | Ama do Pigmento (`ukhumar.ama`) | Nayra Ocre, a do Pigmento | casa |

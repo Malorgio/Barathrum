@@ -706,7 +706,7 @@ body.playing #compass{opacity:1}
 <div id="special"><div id="specialBox"></div></div>
 <div id="market"><div id="marketBox"></div></div>
 <div id="chest"><div id="chestBox"></div></div>
-<div id="loading"><div class="sym">◆</div><h2 id="loadName">A Vila</h2>
+<div id="loading"><div class="sym">◆</div><h2 id="loadName">Aldermere</h2>
 <p id="loadTip"></p><div class="barLoad"><i></i></div></div>
 <div id="journal"><div id="journalBox"><h2>Fragmentos</h2><div id="journalList"></div>
 <button class="eqBtn" id="journalClose" style="text-align:center;margin-top:18px">FECHAR — L</button></div></div>
@@ -54077,7 +54077,7 @@ const PRACA={x:3,z:4,rx:14.2,rz:14.8};
 const RUAS=[['norte',4.2,[[3,-9],[1.2,-18],[0,-31]]],
   ['catedral',2.8,[[1,-25],[9,-30],[17,-38],[21,-49],[28,-62],[52,-80]]],
   ['ferrugal',3.6,[[-10,-1.6],[-19,-2.4],[-26,-4.6],[-32,-11],[-42,-17.5],[-53,-25],[-64,-39.5],[-74,-47]]],
-  ['selos',3.8,[[13,-3],[20,-2.2],[28,-1.2],[34,-8],[38,-18],[43,-28],[48.8,-38],[55,-50],[67,-68]]],
+  ['aurelia',3.8,[[13,-3],[20,-2.2],[28,-1.2],[34,-8],[38,-18],[43,-28],[48.8,-38],[55,-50],[67,-68]]],
   ['derradeira',3.4,[[-10,9],[-21,10.4],[-31,9.8],[-42,10],[-52,9],[-64,12],[-76,12]]],
   ['salmoura',4.2,[[4,18],[6.4,28],[5.6,39],[4,52],[3,66],[-8,84]]],
   ['ukhumar',3.6,[[17,8.5],[25,10],[36,10.5],[46,13],[54,21],[64,30],[80,40]]],
@@ -54734,10 +54734,10 @@ function spawnEnemies(){
 
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
-  vila:{name:'A Vila',sub:'ninguém sai',fy:null},
+  vila:{name:'Aldermere',sub:'A Vila do Nevoeiro',fy:null},
   cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
-  catedral:{name:'Catedral Sitiada',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
+  catedral:{name:'Igreja de St. Cuthbert',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
   masmorra:{name:'Masmorra do Castelo',sub:'celas de quem tentou sair',fy:-16,cx:480,cz:-256},
   casa0:{name:'Casa da Viúva',sub:'vela acesa, boca calada',fy:-16,cx:720,cz:-256},
   casa1:{name:'Casa do Moleiro',sub:'ele nunca mais falou',fy:-16,cx:790,cz:-256},
@@ -55539,7 +55539,7 @@ function makeDwarf(x,z,o={}){
 }
 let borin=null;
 let hammerTimer=0,hammerN=0;
-/* ---- STONERANGE: círculo druídico ---- */
+/* ---- CÍRCULO ANCESTRAL: círculo druídico ---- */
 const STONE={x:92,z:30};
 let druidRef=null;
 {
@@ -55795,7 +55795,7 @@ let bellTrapArmed=true;
 /* saídas das dungeons */
 addInteract('cripta',240,-231.5,3,'Subir a St. Cuthbert',()=>teleport('vila',10.5,-60.2,0));
 addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29,19.5,Math.PI/2));
-/* ---- exterior: catedral sitiada ao norte ---- */
+/* ---- exterior: a igreja ao norte ---- */
 {
   const y=groundH(0,-52);
   box(20,13,3,0,-52,0,stone);obstacles.push({x:0,z:-52,r:9});
@@ -56085,7 +56085,7 @@ function makeTentacleRig(big){
 /* ---- zonas hostis: ao cruzar, eles aparecem. Ao voltar, recuam na névoa. ---- */
 const defeatedZoneBosses=new Set();
 const HOSTILE_ZONES=[
-  {id:'catedralFora',name:'A Catedral Sitiada',sub:'a névoa fecha atrás de você',cx:0,cz:-52,r:21,
+  {id:'catedralFora',name:'Igreja de St. Cuthbert',sub:'a névoa fecha atrás de você',cx:0,cz:-52,r:21,
    specs:[['condenado',-7,-44],['condenado',7,-44],['condenado',0,-47]]},
   {id:'bosque',name:'O Bosque Morto',sub:'a névoa fecha atrás de você',cx:68,cz:-8,r:30,
    specs:[['condenado',58,-16],['condenado',74,2],['condenado',64,-24],['tentacular',76,-18]]},
@@ -56113,7 +56113,7 @@ const HOSTILE_ZONES=[
    specs:[['condenado',2,138],['reiAfogado',26,140],['agarrador',-14,132]]},
   {id:'covil',name:'Orbelkampaxis, o Avarento',sub:'ele conta o ouro. Ele conta você.',cx:-152,cz:-58,r:40,
    specs:[['dragao',-152,-62]]},
-  {id:'stonerange',name:'Círculo Ancestral',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
+  {id:'circulo',name:'Círculo Ancestral',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
    specs:[['tentacular',84,22],['agarrador',100,38]]},
   {id:'nevoaSul',name:'A Borda da Névoa',sub:'a névoa fecha atrás de você',cx:-58,cz:62,r:26,
    specs:[['agarrador',-64,56],['tentacularMaior',-60,68]]},
@@ -56157,7 +56157,7 @@ function activateZone(hz,force){
       castelo:'O castelo caiu. A guarda, não.',
       montanha:'O vento aqui em cima tem dono.',
       floresta:'A floresta ouviu você chegar. Ela sempre ouve.',
-      stonerange:'De noite, o círculo é deles.'};
+      circulo:'De noite, o círculo é deles.'};
     if(bossLines[hz.id])setTimeout(()=>showDialogue(hz.name,bossLines[hz.id]),1400);
   }
 }
@@ -56171,7 +56171,7 @@ function updateZones(dt){
   const safe=inSafe(player.pos.x,player.pos.z);
   for(const hz of HOSTILE_ZONES){
     const d=Math.hypot(player.pos.x-hz.cx,player.pos.z-hz.cz);
-    if(safe||d>hz.r+16||(hz.id==='stonerange'&&!dayCycle.isNight))deactivateZone(hz);
+    if(safe||d>hz.r+16||(hz.id==='circulo'&&!dayCycle.isNight))deactivateZone(hz);
     else if(d<hz.r)activateZone(hz);
     if(hz.active&&hz.pending.length){
       hz.pending=hz.pending.filter(([kind,x,z])=>{
@@ -57211,7 +57211,7 @@ const PLACES=[
   {id:'poco',name:'o poço',x:9.5,z:8,r:16},
   {id:'capela',name:'a capela',x:0,z:-40,r:24},
   {id:'cripta',name:'a cripta',x:10.5,z:-62,r:15},
-  {id:'catedral',name:'a catedral sitiada',x:0,z:-52,r:26},
+  {id:'catedral',name:'a Igreja de St. Cuthbert',x:0,z:-52,r:26},
   {id:'mina',name:'a boca da mina',x:-31,z:18.6,r:20},
   {id:'plantacao',name:'a plantação',x:-23,z:11,r:22},
   {id:'lago',name:'o lago',x:34,z:40,r:26},
@@ -57228,7 +57228,7 @@ const PLACES=[
   {id:'montanha',name:'as montanhas nevadas',x:-126,z:-104,r:52},
   {id:'vale',name:'o vale do rio',x:16,z:128,r:44},
   {id:'covil',name:'o covil de Orbelkampaxis',x:-152,z:-58,r:40},
-  {id:'stonerange',name:'STONERANGE',x:92,z:30,r:36},
+  {id:'circulo',name:'o Círculo Ancestral',x:92,z:30,r:36},
 ];
 const knownPlaces=new Set(['fogueira','poco']);
 let mapOpen=false;
@@ -57871,11 +57871,17 @@ function saveGame(){
     localStorage.setItem(SAVE_KEY,JSON.stringify(data));return true;
   }catch(e){return false;}
 }
+/* nomes antigos em saves de antes de 22/12/2026: a cidade virou Aurelia, a vila Aldermere, o círculo perdeu o nome inglês */
+function nomesNovos(d){
+  const t=JSON.stringify(d);if(!/seteSelos|Sete Selos|Vila da Neblina|stonerange/i.test(t))return d;
+  return JSON.parse(t.replace(/seteSelosPorao/g,'aureliaPorao').replace(/seteSelos/g,'aurelia').replace(/Casa dos Selos/g,'Basílica de Aurelia')
+    .replace(/Sete Selos/g,'Aurelia').replace(/Vila da Neblina/g,'Aldermere').replace(/stonerange/g,'circulo'));
+}
 function readSave(){
   if(SAVE_DISABLED)return null;
   try{
     const raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;
-    const d=JSON.parse(raw);
+    const d=nomesNovos(JSON.parse(raw));
     if(!d||d.v!==1||!d.player||typeof d.player!=='object'||!ZONES[d.player.zone]||
        !Number.isFinite(d.player.x)||!Number.isFinite(d.player.z))
       throw new Error('save inválido');
@@ -58039,7 +58045,7 @@ function validateSaveData(d){   // puro: não toca no localStorage
   if(!save.player||typeof save.player!=='object'||!ZONES[save.player.zone]||
      !Number.isFinite(save.player.x)||!Number.isFinite(save.player.z))
     return {erro:'Save corrompido: faltam dados do personagem. Seu save atual não foi alterado.'};
-  return {save};
+  return {save:nomesNovos(save)};
 }
 function exportSave(){
   resetPendingImport();newGameArmed=false;refreshTitleSaveUI();
@@ -59104,7 +59110,7 @@ const NARR_LINES=[
    cam:[-9,5,-18],look:[0,4,-40]},
   {txt:'Então o povo fez o que povo sem instrução faz para sobreviver: acreditou. Sinos nas cercas, símbolo gravado na porta, vela acesa em toda janela.',
    cam:[-19,4.5,-6],look:[-14,2.4,-12]},
-  {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo, a catedral sitiada.',
+  {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo, a Igreja de St. Cuthbert.',
    cam:[10,7,-24],look:[0,6,-52]},
   {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento contando ouro na montanha.',
    cam:[-52,9,44],look:[-104,14,-60]},
@@ -59203,7 +59209,7 @@ const BESTIARY={
     lore:'Conta os turnos dos mineiros mortos, batendo na pedra no mesmo ritmo.'},
   carcereiro:{name:'O Carcereiro-Mor',where:'masmorra do castelo',weak:'arco, postura',dice:'2d8',sil:'M5 2 h10 l2 6 -2 11 h-10 l-2 -11 Z M7 12 h6',
     lore:'Tranca celas vazias há um século. A chave dele abre bocas.'},
-  bispo:{name:'O Bispo Oco',where:'catedral sitiada',weak:'luz, sino, postura',dice:'2d6+2',sil:'M10 1 L13 6 L12 19 L8 19 L7 6 Z M10 6 v6 M7 9 h6',
+  bispo:{name:'O Bispo Oco',where:'Igreja de St. Cuthbert',weak:'luz, sino, postura',dice:'2d6+2',sil:'M10 1 L13 6 L12 19 L8 19 L7 6 Z M10 6 v6 M7 9 h6',
     lore:'Esperando a congregação há cem anos. Falta um fiel. Talvez sejas tu.'},
   reiAfogado:{name:'O Rei Afogado',where:'vale do rio',weak:'arco, margem seca',dice:'2d8',sil:'M4 6 L7 2 L10 6 L13 2 L16 6 L15 12 L5 12 Z M4 16 Q7 14 10 16 Q13 18 16 16',
     lore:'O vale tinha um rei. O rio tem o rei agora.'}};
@@ -59248,7 +59254,7 @@ const LORE={
   bispo:{t:'O Bispo Oco',x:'A catedral foi sitiada numa noite de vento e nunca mais abriu por dentro. Dizem que o Bispo ainda está no altar, esperando uma congregação que fugiu há cem anos.'},
   dragao:{t:'Orbelkampaxis, o Avarento',x:'O dragão juntou ouro, sinos fundidos e o que a vila perdeu. Ele aceita tributo uma vez. Tocar no monte sem pagar é outra história.'},
   anoes:{t:'Os anões da forja',x:'Vieram pela mina, ficaram pela névoa. Anão não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra.'},
-  stonerange:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
+  circulo:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
   mina:{t:'As batidas da mina',x:'Os mineiros abandonaram a mina depois que algo bateu de volta, de dentro da pedra, no mesmo ritmo. O Capataz Cego ainda conta os turnos lá embaixo.'},
   moleiro:{t:'O moleiro que calou',x:'Ele foi um dos primeiros a tentar sair. Voltou sem nada e nunca mais falou. A família põe um prato a mais na mesa, por costume ou por medo.'},
   filha:{t:'A filha do ferreiro',x:'Ela também tentou sair. Voltou rindo. Ri até hoje quando ouve sino — um riso curto, errado, que faz a vila inteira calar.'},
@@ -59284,7 +59290,7 @@ const _talkLore=talkVillager;
 talkVillager=function(v){
   _talkLore(v);
   const byName={'A Benzedeira':'sinos','O Sineiro':'vela','O Velho do Poço':'poco',
-    'Borin, o Ferreiro':'anoes','A Druida do Círculo Ancestral':'stonerange'};
+    'Borin, o Ferreiro':'anoes','A Druida do Círculo Ancestral':'circulo'};
   if(byName[v.name])setTimeout(()=>grantLore(byName[v.name]),600);
 };
 
@@ -59400,7 +59406,7 @@ for(const [x,z,label,id] of [
   [2,-31,'Ler o livro da capela','devolvem'],
   [-29,16,'Ler o aviso da mina','mina'],
   [20,-3,'Ouvir a forja','anoes'],
-  [88,26,'Tocar a pedra do Círculo Ancestral','stonerange'],
+  [88,26,'Tocar a pedra do Círculo Ancestral','circulo'],
   [-140,-48,'Olhar para o covil','dragao'],
   [4,-47,'Ler a porta da catedral','bispo'],
   [128,-84,'Ler o brasão caído','castelo'],
@@ -60258,7 +60264,7 @@ const CLASSES={
   bruxo:{name:'Bruxo',desc:'Inteligência. Lore, doenças e entidades sem ilusão. O povo desconfia.',
     bonus:{I:2,P:1},gear:()=>{player.herb+=3;player.bandage+=1;player.trust-=1;}},
   druida:{name:'Druida',desc:'Percepção e Resistência. Bosque, colheita e o Círculo Ancestral.',
-    bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('stonerange');}},
+    bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('circulo');}},
 };
 /* zona de verdade ou casa da vila que faz as vezes dela (taverna e cabana abrem no lugar: src/v8/88fb) */
 function naZona(z){return player.zone===z||(typeof V8!=='undefined'&&V8.dentroDe===z);}
@@ -61505,7 +61511,7 @@ const wrapAngle=a=>{while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;r
 const COMPASS_POIS=[
  ['vila','⌂',0,4],['taverna','♨',31,24],['igreja','†',0,-40],['mercado','⚖',8,14],
  ['cemiterio','✚',-56,30],['lago','≋',34,40],['cabana','⌂',-8,27],['fogueira','✦',0,0],
- ['ferreiro','⚒',25,-6],['catedral','♜',0,-52],['stonerange','◍',92,30],['castelo','♜',135,-100]];
+ ['ferreiro','⚒',25,-6],['catedral','♜',0,-52],['circulo','◍',92,30],['castelo','♜',135,-100]];
 function compassTarget(){
   let qt=null;try{qt=questTarget();}catch(e){}
   if(qt){
@@ -62383,7 +62389,7 @@ NARR_LINES.splice(0,NARR_LINES.length,
   cam:[-9,5,-18],look:[0,4,-40]},
  {txt:'Então o povo fez o que o medo manda: acreditou. Sinos nas cercas. Símbolo gravado na porta. Vela acesa em toda janela, toda noite, sem exceção.',
   cam:[-19,4.5,-6],look:[-14,2.4,-12]},
- {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo… e a catedral sitiada.',
+ {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo… e a Igreja de St. Cuthbert.',
   cam:[10,7,-24],look:[0,6,-52]},
  {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento, contando ouro e sinos fundidos na montanha.',
   cam:[-52,9,44],look:[-104,14,-60]},
@@ -62447,7 +62453,7 @@ updateVillagers=function(dt){_updateVillagers6(dt);
   }};
 /* ---- áreas estilo Neverwinter Nights ---- */
 const AREAS=[
- {id:'vila',name:'A Vila dos Sinos',x0:-52,x1:52,z0:-62,z1:48},
+ {id:'vila',name:'Aldermere',x0:-52,x1:52,z0:-62,z1:48},
  {id:'bosque',name:'Bosque Morto e Cemitério',x0:-96,x1:110,z0:-46,z1:56,skip:'vila'},
  {id:'lago',name:'O Lago Sinistro',x0:8,x1:78,z0:22,z1:86},
  {id:'campos',name:'Campos e Pradarias',x0:-110,x1:60,z0:34,z1:104},
@@ -62455,10 +62461,10 @@ const AREAS=[
  {id:'montanha',name:'Montanhas Nevadas',x0:-190,x1:-70,z0:-170,z1:-30},
  {id:'ruinas',name:'Ruínas do Vale',x0:36,x1:130,z0:-110,z1:-30},
  {id:'castelo',name:'Castelo em Ruínas',x0:96,x1:190,z0:-150,z1:-50},
- {id:'stonerange',name:'Círculo Ancestral',x0:60,x1:130,z0:2,z1:70},
+ {id:'circulo',name:'Círculo Ancestral',x0:60,x1:130,z0:2,z1:70},
  {id:'floresta',name:'Floresta Escura',x0:-180,x1:-70,z0:20,z1:130}];
 const AREA_INDOOR={taverna:'Taverna do Sino Partido',cabana:'Sua Cabana',
- cripta:'Cripta da Capela',mina:'Mina Abandonada',catedral:'A Catedral Sitiada',
+ cripta:'Cripta da Capela',mina:'Mina Abandonada',catedral:'Igreja de St. Cuthbert',
  masmorra:'Masmorra do Castelo',prisao:'Prisão da Montanha',casa:'Casa da Vila'};
 function currentArea(){
   if(player.zone!=='vila')return{id:player.zone,name:AREA_INDOOR[player.zone]||player.zone};
@@ -64338,14 +64344,14 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
      player.yaw=Math.PI;camYaw=Math.PI;player.torchOn=true;}
    if(shot==='mapa'){PLACES.forEach(pl=>knownPlaces.add(pl.id));toggleMap(true);}
    if(shot==='arredores'){player.pos.set(-6,0,58);player.yaw=Math.PI;camYaw=Math.PI;}
-   if(shot==='dragao'||shot==='stonerange'||shot==='anoes'||shot==='castelo'||shot==='montanha'){
-     const spots2={dragao:[-143,-49],stonerange:[80,18],anoes:[19,-1],castelo:[122,-76],montanha:[-104,-76]};
+   if(shot==='dragao'||shot==='circulo'||shot==='anoes'||shot==='castelo'||shot==='montanha'){
+     const spots2={dragao:[-143,-49],circulo:[80,18],anoes:[19,-1],castelo:[122,-76],montanha:[-104,-76]};
      const [sx,sz]=spots2[shot];player.pos.set(sx,0,sz);
-     const look={dragao:[-152,-62],stonerange:[92,30],anoes:[25,-6],castelo:[135,-100],montanha:[-132,-112]}[shot];
+     const look={dragao:[-152,-62],circulo:[92,30],anoes:[25,-6],castelo:[135,-100],montanha:[-132,-112]}[shot];
      player.yaw=Math.atan2(look[0]-sx,look[1]-sz);camYaw=player.yaw;
      if(shot==='dragao'){const hz=HOSTILE_ZONES.find(z=>z.id==='covil');
        activateZone(hz,true);hz.pending.forEach(([k,x,z])=>zoneEnemySpec(k,x,z,hz));hz.pending=[];}
-     if(shot==='stonerange')knownPlaces.add('stonerange');
+     if(shot==='circulo')knownPlaces.add('circulo');
      player.torchOn=true;setWeather(WEATHERS.find(w=>w.kind==='calma'));}
    if(shot==='tentaculos'||shot==='ogro'){
      const hz=HOSTILE_ZONES.find(z=>z.id===(shot==='ogro'?'campos':'ruinasO'));
@@ -65711,8 +65717,8 @@ const V8={
   V8.ferrugal={GAL,naGal,grade:false,H0,T,PRACA,LAJE,ESC,RAMPA,TRV,TR,EL,naGaiola,CASAS,SEG,mundo,local,UX,UZ,VX,VZ,F,terr};
 }
 
-/* ---------- V8.16d — O NORDESTE: CHÃO E TRAÇADO DA ESTRADA DE SETE SELOS ----------
-   A rua de Sete Selos sai do portão nordeste, sobe em zigue-zague a Garganta dos Credores,
+/* ---------- V8.16d — O NORDESTE: CHÃO E TRAÇADO DA ESTRADA DE AURELIA ----------
+   A rua de Aurelia sai do portão nordeste, sobe em zigue-zague a Garganta dos Credores,
    corta a crista no Passo do Selo e desce um vale que se abre em pasto até a planície onde
    ficam as duas torres de ardósia. Mesmo molde do noroeste (16b): aqui só as contas; o que
    se vê e se toca fica em 84c. A estrada fica a oeste da faixa dos interiores (x 240 a 1140,
@@ -65747,7 +65753,7 @@ const V8={
   const zig=[];{let t=0;for(let i=0;i<span.length;i++){const D=TL*span[i]/sp,l0=ALVO[i],l1=ALVO[i+1],L=hyp(D,l1-l0),n=Math.max(2,Math.round(L/2));
       for(let k=i?1:0;k<=n;k++){const u=k/n;zig.push(doEixo(t+D*u,l0+(l1-l0)*u));}t+=D;
       if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
-  /* ---- o Vale do Pasto: do Passo a Sete Selos ---- */
+  /* ---- o Vale do Pasto: do Passo a Aurelia ---- */
   const F={x:2000,z:-1680};/* praça dos Selos */
   const UX=.848/Math.hypot(.848,.53),UZ=-.53/Math.hypot(.848,.53);/* rumo do vale, de quem chega */
   const VALE=spline([[K.x-27,K.z+42],[K.x,K.z],[620,-860],[900,-1040],[1200,-1220],[1500,-1400],[1760,-1560],[F.x,F.z],[F.x+UX*200,F.z+UZ*200],[F.x+UX*520,F.z+UZ*520]],4);
@@ -65795,7 +65801,7 @@ const V8={
     /* a rampa do Colo, escavada no flanco */
     const [t,l]=eixo(x,z);if(t>-80&&t<AL+90&&l>LO-RV-110&&l<LE+RV+110){const hr=rampa(t);
       const w=ss(LO-RV-90,LO-RV-14,l)*ss(LE+RV+90,LE+RV+14,l)*ss(-70,8,t)*ss(AL+80,AL+5,t);if(w>0)h=mix(h,hr,w);}
-    if(V8.cidadeNE&&!cru)h=V8.cidadeNE(x,z,h);/* Sete Selos: a planície da cidade (16e) */
+    if(V8.cidadeNE&&!cru)h=V8.cidadeNE(x,z,h);/* Aurelia: a planície da cidade (16e) */
     return h;};
   let hA=12;const rampa=t=>mix(hA,HK,clamp(t/AL,0,1))+(t>AL?-(t-AL)*.06:0)+(fbm(t*.04,3.3,2)-.5)*1.2;
   hA=_gl(A.x,A.z);
@@ -65830,27 +65836,27 @@ const V8={
     if(dentro&&D>34&&d0<230)return _col(pos,r,zone);
     if(d0<230)for(const o of obstacles){const dx=pos.x-o.x,dz=pos.z-o.z,d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
     for(const L of solidos.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z;if(dx>4||dx<-4||dz>4||dz<-4)continue;const d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
-    if(V8.selosBate)V8.selosBate(pos,r);
-    if(D>9&&!(V8.selosPlano&&V8.selosPlano(pos.x,pos.z))){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
+    if(V8.aureliaBate)V8.aureliaBate(pos,r);
+    if(D>9&&!(V8.aureliaPlano&&V8.aureliaPlano(pos.x,pos.z))){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
-    /* o fim do mundo do nordeste: além de Sete Selos a serra fecha */
+    /* o fim do mundo do nordeste: além de Aurelia a serra fecha */
     const xm=F.x+600,zm=F.z-560;if(pos.x>xm)pos.x=xm;if(pos.z<zm)pos.z=zm;};
   /* o aperto da névoa: na estrada para de crescer, como ao sul */
   const _dv=V8.distVila;V8.distVila=(x,z)=>{if(!noNE(x,z))return _dv(x,z);const d=hyp(x,z),e=E.perto(x,z)[0];if(d<185&&e>30)return _dv(x,z);
-    const a=ss(150,215,d);const L=V8.abrigosNE&&V8.abrigosNE.some(q=>hyp(q.x-x,q.z-z)<16),urb=V8.emSelos&&V8.emSelos(x,z);
+    const a=ss(150,215,d);const L=V8.abrigosNE&&V8.abrigosNE.some(q=>hyp(q.x-x,q.z-z)<16),urb=V8.emAurelia&&V8.emAurelia(x,z);
     return mix(_dv(x,z),urb?40:L?50:104+34*ss(14,90,e)+(dayCycle.isNight?16*ss(5,30,e):0),a);};
 }
-/* abrigos e sinos da estrada de Sete Selos; 79 acende os fogos dos abrigos */
+/* abrigos e sinos da estrada de Aurelia; 79 acende os fogos dos abrigos */
 {const N=V8.nordeste,lado=N.lado,mK=N.iK*2;
  V8.abrigosNE=[['O Abrigo do Passo',mK+34,-11],['O Abrigo do Pasto',Math.round(N.LEN*.72),11]].map(([n,m,o])=>({n,o,...lado(m,o)}));
  V8.sinosNE=[N.iA*2+330,mK+620,N.LEN-560].map((m,i)=>({...lado(m,i%2?-4.6:4.6),i}));
  V8.marcoSelo=lado(mK,6.2);
  V8.fogosLonge.push(...V8.abrigosNE.map(a=>[a.x,groundH(a.x,a.z)+.14,a.z,.8,24,22]));}
 
-/* ---------- V8.25a — SETE SELOS: A PLANTA ----------
+/* ---------- V8.25a — AURELIA: A PLANTA ----------
    Cidade de planície, murada, com um portão só: o dos Credores, de frente para quem chega.
    A rua dos Credores leva da porta à Praça dos Selos, com a canaleta seca no meio; a praça
-   tem arcadas dos dois lados e, no fundo, a Casa dos Selos entre as duas torres de ardósia.
+   tem arcadas dos dois lados e, no fundo, a Basílica de Aurelia entre as duas torres de ardósia.
    Atrás dela, os armazéns. u segue o vale (de quem chega para dentro), v vai à esquerda.
    Aqui moram as contas: chão plano, lotes, o que segura o passo. A obra está em 88j. */
 {
@@ -65872,10 +65878,10 @@ const V8={
   for(const s of[-1,1]){let u=M.u0+4;while(u<-30){const w=r_(8,11);if(u+w>-29)break;const d=r_(8,10);lote({id:'rf'+s+'_'+CASAS.length,u:u+w/2,v:s*(30+d/2),w:w-.3,d,h:r_(6.5,9),du:0,dv:-s});u+=w+r_(0,2);}}
   /* fila do anel, atrás das arcadas e dos armazéns, de frente para a muralha */
   for(const s of[-1,1]){let u=-26;while(u<70){const w=r_(8,10.5);if(u+w>71)break;const d=r_(8,9.5);lote({id:'ra'+s+'_'+CASAS.length,u:u+w/2,v:s*(43+d/2),w:w-.3,d,h:r_(7,9.5),du:0,dv:s});u+=w;}}
-  /* armazéns atrás da Casa dos Selos: grandes, de frente para a praça dos fundos */
+  /* armazéns atrás da Basílica de Aurelia: grandes, de frente para a praça dos fundos */
   for(const[v,w]of[[-24,16],[0,18],[24,16]])lote({id:'armazem'+(v<0?'S':v>0?'N':'M'),tipo:'armazem',u:61,v,w,d:16,h:9.5,du:-1,dv:0});
-  /* a Casa dos Selos: três andares, a fachada para a praça, a porta no meio */
-  const SELO=lote({id:'selos',tipo:'selos',aberta:1,u:32,v:0,w:20,d:18,h:12.5,du:-1,dv:0});
+  /* a Basílica de Aurelia: três andares, a fachada para a praça, a porta no meio */
+  const SELO=lote({id:'basilica',tipo:'basilica',aberta:1,u:32,v:0,w:20,d:18,h:12.5,du:-1,dv:0});
   /* ---- arcadas: térreo aberto, dois andares em cima; a frente olha a praça ---- */
   const ARC=[-1,1].map(s=>({s,u0:-24,u1:21,vf:s*24,d:9,ha:4.4,h:11,passo:4.5}));
   /* ---- torres de ardósia: a do Sino (hora certa) e a do Cofre ---- */
@@ -65892,11 +65898,11 @@ const V8={
   const fora=(u,v)=>Math.max(u-M.u1-4,M.u0-4-u,Math.abs(v)-M.v1-4);
   V8.cidadeNE=(x,z,h)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>230*230)return h;const[u,v]=local(x,z),e=fora(u,v);return e<=0?H0:mix(H0,h,ss(0,46,e));};
   /* as células de chão ficam 30 cm abaixo do lajeado */
-  V8.selosVis=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>130*130)return 0;const[u,v]=local(x,z);return u>M.u0-1&&u<M.u1+1&&Math.abs(v)<M.v1+1?-.3:0;};
+  V8.aureliaVis=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>130*130)return 0;const[u,v]=local(x,z);return u>M.u0-1&&u<M.u1+1&&Math.abs(v)<M.v1+1?-.3:0;};
   const dentroM=(u,v,m=0)=>u>M.u0-m&&u<M.u1+m&&Math.abs(v)<M.v1+m;
-  V8.emSelos=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz<140*140;};
-  V8.selosLivre=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>130*130)return true;const[u,v]=local(x,z);return!dentroM(u,v,6)&&hyp(u-BANCO.u,v-BANCO.v)>5&&!(u>M.u0-16&&Math.abs(v)<7.5);};
-  V8.selosPlano=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>140*140)return false;const[u,v]=local(x,z);return fora(u,v)<4;};
+  V8.emAurelia=(x,z)=>{const dx=x-F.x,dz=z-F.z;return dx*dx+dz*dz<140*140;};
+  V8.aureliaLivre=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>130*130)return true;const[u,v]=local(x,z);return!dentroM(u,v,6)&&hyp(u-BANCO.u,v-BANCO.v)>5&&!(u>M.u0-16&&Math.abs(v)<7.5);};
+  V8.aureliaPlano=(x,z)=>{const dx=x-F.x,dz=z-F.z;if(dx*dx+dz*dz>140*140)return false;const[u,v]=local(x,z);return fora(u,v)<4;};
   {const _nl=V8.nevoaLonge;V8.nevoaLonge=(x,z)=>(_nl?_nl(x,z):1)*(1-.8*ss(560,260,hyp(x-F.x,z-F.z)));}
   /* ---- o que segura o passo: caixas e círculos no plano (u,v) ---- */
   const CX=[],CI=[];/* caixa: [u0,u1,v0,v1]; círculo: [u,v,r] */
@@ -65905,7 +65911,7 @@ const V8={
   {const e=M.e/2;cx_(M.u0-e,M.u0+e,M.v0-e,-PORTA.v);cx_(M.u0-e,M.u0+e,PORTA.v,M.v1+e);cx_(M.u1-e,M.u1+e,M.v0-e,M.v1+e);cx_(M.u0-e,M.u1+e,M.v0-e,M.v0+e);cx_(M.u0-e,M.u1+e,M.v1-e,M.v1+e);}
   for(const t of[...GUARITAS,...CANTOS,...TORRES])cx_(t.u-t.l/2,t.u+t.l/2,t.v-t.l/2,t.v+t.l/2);
   /* casas: fechadas são um bloco; as que abrem têm parede de 30 cm e porta na frente */
-  const paredes=c=>{const a=.3,u0=c.u-c.hu,u1=c.u+c.hu,v0=c.v-c.hv,v1=c.v+c.hv,pg=c.tipo==='selos'?1.3:.75,L=[];
+  const paredes=c=>{const a=.3,u0=c.u-c.hu,u1=c.u+c.hu,v0=c.v-c.hv,v1=c.v+c.hv,pg=c.tipo==='basilica'?1.3:.75,L=[];
     const lados=[[u0,u0+a,v0,v1,'-u'],[u1-a,u1,v0,v1,'+u'],[u0,u1,v0,v0+a,'-v'],[u0,u1,v1-a,v1,'+v']];
     const fr=c.du<0?'-u':c.du>0?'+u':c.dv<0?'-v':'+v';
     for(const q of lados){if(q[4]!==fr){L.push(q.slice(0,4));continue;}if(fr[1]==='u'){L.push([q[0],q[1],q[2],c.v-pg],[q[0],q[1],c.v+pg,q[3]]);}else L.push([q[0],c.u-pg,q[2],q[3]],[c.u+pg,q[1],q[2],q[3]]);}
@@ -65919,7 +65925,7 @@ const V8={
   CI.push([CHAF.u,CHAF.v,CHAF.r]);
   /* o portão fecha das dez e meia da noite às cinco e meia */
   const G={fechado:false,abre:0};
-  V8.selosBate=(pos,r)=>{const dx=pos.x-F.x,dz=pos.z-F.z;if(dx*dx+dz*dz>125*125)return;let[u,v]=local(pos.x,pos.z),mex=false;
+  V8.aureliaBate=(pos,r)=>{const dx=pos.x-F.x,dz=pos.z-F.z;if(dx*dx+dz*dz>125*125)return;let[u,v]=local(pos.x,pos.z),mex=false;
     const L=G.fechado&&G.abre<=0?[...CX,[M.u0-.5,M.u0+.5,-PORTA.v,PORTA.v]]:CX;
     for(const b of L){if(u<b[0]-r||u>b[1]+r||v<b[2]-r||v>b[3]+r)continue;const p=[u-(b[0]-r),(b[1]+r)-u,v-(b[2]-r),(b[3]+r)-v],m=Math.min(...p);
       if(m===p[0])u=b[0]-r;else if(m===p[1])u=b[1]+r;else if(m===p[2])v=b[2]-r;else v=b[3]+r;mex=true;}
@@ -65929,7 +65935,7 @@ const V8={
   {const p=(u,v,dy,h,l,a)=>{const[x,z]=mundo(u,v);V8.fogosLonge.push([x,H0+dy,z,h,l,a]);};
    p(M.u0-2.2,-PORTA.v-1.2,2.6,.55,18,16);p(M.u0-2.2,PORTA.v+1.2,2.6,.55,18,16);p(BANCO.u+1.6,BANCO.v+1.4,3,.3,10,8);
    for(const[u,v]of[[-20,-20],[-20,20],[17,-20],[17,20]])p(u,v,3.4,.35,14,12);}
-  V8.selos={F,H0,UX,UZ,VX,VZ,mundo,local,ang,M,PORTA,CASAS,ARC,TORRES,GUARITAS,CANTOS,CHAF,BANCO,SELO,G,dentroM,CX,CI};
+  V8.aurelia={F,H0,UX,UZ,VX,VZ,mundo,local,ang,M,PORTA,CASAS,ARC,TORRES,GUARITAS,CANTOS,CHAF,BANCO,SELO,G,dentroM,CX,CI};
 }
 
 /* ---------- V8.16f — O OESTE: CHÃO E TRAÇADO DA ESTRADA DE DERRADEIRA ----------
@@ -66413,7 +66419,7 @@ const V8={
   /* ---- o contorno, desenhado ponto a ponto [x, z] no sentido do relógio; a primeira volta é a terra
      grande, as outras são as ilhas de fora, do outro lado de um estreito ---- */
   const CTL=[[
-    /* a costa do nordeste, atrás de Sete Selos */[3200,-4150],[4200,-4550],[5600,-4350],[6500,-3450],[6350,-2500],[5500,-1950],
+    /* a costa do nordeste, atrás de Aurelia */[3200,-4150],[4200,-4550],[5600,-4350],[6500,-3450],[6350,-2500],[5500,-1950],
     /* o leste recua, com uma entrada de mar */[4750,-1350],[4350,-450],[3700,150],[4150,750],
     /* a cauda do sudeste */[5000,1450],[5900,2150],[6900,2750],[7650,3600],[7950,4500],[7450,4950],[6800,4500],[6000,4000],[5250,3900],[4550,4250],[4350,4950],[3850,5250],[3350,4850],
     /* a baía de seixo, em meia-lua */[2900,4350],[2100,4120],[1200,4250],[300,4250],[-500,4100],[-1300,4200],[-2000,4700],
@@ -66444,7 +66450,7 @@ const V8={
   const ilhota=(x,z)=>{let m=-99;for(const q of ILH){const dx=x-q.x,dz=z-q.z;if(dx>220||dx<-220||dz>220||dz<-220)continue;const d=hyp(dx,dz)*(1+.35*(noise(x*.045+q.x,z*.045)-.5)),u=d/q.r;
       /* pedra a pique em cima, pé que chega raso: dá para subir por algum lado */
       const h=u<1?MAR+1.2+(q.h-1.2)*Math.pow(1-u,q.h>25?.6:.85)*(.7+.6*noise(x*.09+4,z*.09)):MAR+1.2-(d-q.r)*.32;if(h>m)m=h;}return m;};
-  /* ---- a cordilheira do norte: crista atrás de Ferrugal e de Sete Selos, de mar a mar ---- */
+  /* ---- a cordilheira do norte: crista atrás de Ferrugal e de Aurelia, de mar a mar ---- */
   const CID4=[V8.noroeste.F,V8.nordeste.F,V8.oeste.F,V8.sudeste.F],CID=[V8.noroeste.F,V8.nordeste.F];
   /* a espinha da cordilheira: o braço inteiro e, do outro lado do mar de dentro, o ombro do nordeste */
   const ESP=[[[-6100,-2300],[-6250,-3500],[-5450,-4650],[-4250,-5450],[-2700,-5950],[-1000,-6150],[600,-5900],[1700,-5650]],[[2700,-3550],[3600,-3500],[4600,-3650],[5500,-3300],[5700,-2700]]];
@@ -66465,7 +66471,7 @@ const V8={
   /* ---- as trilhas: das estradas até a orla (traçado achado por menor esforço no próprio relevo) ---- */
   const TRI=[
     /* ferrugal */[[-1543,-1351,62.5],[-1561,-1327,63.6],[-1580,-1303,64.9],[-1598,-1280,66.6],[-1617,-1256,69.2],[-1636,-1233,73],[-1656,-1211,78.5],[-1677,-1189,85.8],[-1699,-1169,93.6],[-1722,-1151,101.4],[-1749,-1136,109.2],[-1777,-1128,117],[-1807,-1125,124.8],[-1837,-1124,132.6],[-1867,-1123,140.4],[-1897,-1121,148.2],[-1927,-1116,156],[-1956,-1112,163.8],[-1986,-1110,171.6],[-2016,-1111,179.4],[-2046,-1116,187.2],[-2075,-1121,195],[-2105,-1127,202.8],[-2134,-1131,210.6],[-2164,-1133,218.4],[-2194,-1129,226.2],[-2222,-1121,234],[-2247,-1104,241.8],[-2271,-1086,249.6],[-2294,-1067,257.4],[-2320,-1052,260.4],[-2348,-1041,258.5],[-2377,-1036,255],[-2407,-1035,250],[-2437,-1037,244],[-2467,-1039,237.7],[-2497,-1042,231.7],[-2527,-1043,226.3],[-2557,-1042,221.6],[-2586,-1039,217.4],[-2616,-1034,213.4],[-2645,-1028,209.6],[-2674,-1020,205.8],[-2703,-1011,202.4],[-2731,-1001,199.2],[-2759,-990,196.5],[-2787,-979,194.1],[-2814,-967,191.8],[-2842,-955,189.2],[-2869,-942,186.3],[-2897,-931,182.9],[-2925,-919,179.3],[-2953,-910,175.6],[-2982,-901,172.1],[-3011,-894,168.8],[-3040,-889,165.8],[-3070,-887,162.9],[-3100,-886,160.1],[-3130,-888,157.4],[-3160,-892,154.7],[-3189,-897,152.1],[-3219,-902,149.6],[-3248,-909,147.2],[-3277,-915,144.9],[-3306,-924,143],[-3335,-933,141.5],[-3363,-943,140.2],[-3391,-954,139.2],[-3418,-967,138],[-3445,-979,136.6],[-3472,-992,134.7],[-3499,-1005,132.3],[-3527,-1018,129.3],[-3554,-1031,125.7],[-3581,-1043,121.8],[-3609,-1055,117.8],[-3636,-1067,113.8],[-3664,-1079,110.3],[-3691,-1092,107.2],[-3718,-1105,104.8],[-3743,-1121,102.8],[-3768,-1137,101],[-3792,-1156,99.1],[-3814,-1176,96.9],[-3834,-1198,94.4],[-3855,-1220,91.8],[-3874,-1243,89.1],[-3895,-1265,86.5],[-3916,-1285,84],[-3940,-1304,81.7],[-3964,-1321,79.5],[-3991,-1334,77.5],[-4019,-1345,75.6],[-4049,-1351,74],[-4078,-1356,72.4],[-4108,-1358,71],[-4138,-1359,69.6],[-4168,-1360,68.2],[-4198,-1359,66.9],[-4228,-1359,65.9],[-4258,-1358,65.3],[-4288,-1356,65.4],[-4318,-1353,66.2],[-4348,-1350,67.6],[-4377,-1347,69.4],[-4407,-1344,71.2],[-4437,-1345,72.7],[-4467,-1346,73.5],[-4497,-1350,73.7],[-4527,-1355,73.4],[-4556,-1362,73],[-4585,-1370,72.8],[-4614,-1378,72.7],[-4642,-1387,72.9],[-4671,-1395,73.2],[-4700,-1403,73.5],[-4729,-1410,73.5],[-4759,-1416,73.4],[-4788,-1420,73],[-4818,-1422,72.4],[-4848,-1423,71.4],[-4878,-1423,70.1],[-4908,-1420,68.4],[-4938,-1417,66],[-4967,-1409,62.7],[-4995,-1399,58.4],[-5020,-1383,52.8],[-5044,-1365,45.9],[-5063,-1342,38.1],[-5079,-1317,30.3],[-5092,-1290,22.5],[-5099,-1261,15],[-5104,-1231,8.9],[-5104,-1201,4],[-5104,-1168,-3.7]],
-    /* selos */[[1630,-1479,81.9],[1657,-1466,82.5],[1684,-1453,83],[1711,-1440,83.6],[1737,-1427,84.1],[1764,-1414,84.7],[1791,-1400,85.3],[1818,-1387,85.8],[1845,-1373,86.4],[1872,-1360,87],[1899,-1347,87.7],[1926,-1333,88.3],[1952,-1320,89.1],[1979,-1307,90],[2007,-1294,91.2],[2034,-1283,92.7],[2062,-1271,94.5],[2090,-1261,96.9],[2119,-1252,99.8],[2148,-1245,103.3],[2177,-1240,107.3],[2207,-1234,111.7],[2237,-1230,116.5],[2266,-1225,121.4],[2296,-1219,126.3],[2325,-1213,131],[2354,-1204,135.5],[2382,-1195,139.7],[2410,-1183,143.6],[2437,-1171,147.1],[2464,-1158,150.3],[2491,-1144,153],[2517,-1130,155.4],[2543,-1115,157.8],[2569,-1100,160.2],[2594,-1083,162.9],[2619,-1067,166],[2642,-1048,169.1],[2665,-1028,172],[2686,-1006,174.4],[2705,-984,175.9],[2723,-960,176.4],[2741,-935,176.2],[2758,-911,175.2],[2776,-886,173.7],[2794,-863,171.7],[2814,-840,169.2],[2835,-819,166.2],[2858,-799,162.7],[2881,-780,158.8],[2904,-761,154.5],[2927,-742,149.8],[2949,-721,144.7],[2970,-700,139.1],[2991,-679,133],[3012,-658,126.4],[3035,-638,119.5],[3060,-621,112.8],[3087,-611,106.6],[3116,-604,101],[3146,-604,96.1],[3176,-607,91.5],[3206,-611,87.2],[3236,-614,82.8],[3266,-618,78.4],[3295,-621,73.8],[3325,-622,69.2],[3355,-623,64.4],[3385,-622,59.6],[3415,-620,54.7],[3445,-615,49.9],[3474,-608,45.6],[3501,-596,42],[3528,-582,39.3],[3551,-563,37.7],[3574,-543,37],[3594,-521,37],[3613,-498,37.3],[3632,-475,37.8],[3651,-452,38.1],[3671,-429,38.2],[3691,-407,38],[3713,-386,37.3],[3735,-366,36.3],[3758,-347,34.7],[3782,-328,32.6],[3805,-310,29.9],[3828,-291,26.8],[3852,-272,23.2],[3874,-252,19.3],[3897,-232,15.2],[3920,-213,11.1],[3943,-195,7.1],[3967,-177,3.2],[3992,-160,-0.5],[4016,-144,-4]],
+    /* aurelia */[[1630,-1479,81.9],[1657,-1466,82.5],[1684,-1453,83],[1711,-1440,83.6],[1737,-1427,84.1],[1764,-1414,84.7],[1791,-1400,85.3],[1818,-1387,85.8],[1845,-1373,86.4],[1872,-1360,87],[1899,-1347,87.7],[1926,-1333,88.3],[1952,-1320,89.1],[1979,-1307,90],[2007,-1294,91.2],[2034,-1283,92.7],[2062,-1271,94.5],[2090,-1261,96.9],[2119,-1252,99.8],[2148,-1245,103.3],[2177,-1240,107.3],[2207,-1234,111.7],[2237,-1230,116.5],[2266,-1225,121.4],[2296,-1219,126.3],[2325,-1213,131],[2354,-1204,135.5],[2382,-1195,139.7],[2410,-1183,143.6],[2437,-1171,147.1],[2464,-1158,150.3],[2491,-1144,153],[2517,-1130,155.4],[2543,-1115,157.8],[2569,-1100,160.2],[2594,-1083,162.9],[2619,-1067,166],[2642,-1048,169.1],[2665,-1028,172],[2686,-1006,174.4],[2705,-984,175.9],[2723,-960,176.4],[2741,-935,176.2],[2758,-911,175.2],[2776,-886,173.7],[2794,-863,171.7],[2814,-840,169.2],[2835,-819,166.2],[2858,-799,162.7],[2881,-780,158.8],[2904,-761,154.5],[2927,-742,149.8],[2949,-721,144.7],[2970,-700,139.1],[2991,-679,133],[3012,-658,126.4],[3035,-638,119.5],[3060,-621,112.8],[3087,-611,106.6],[3116,-604,101],[3146,-604,96.1],[3176,-607,91.5],[3206,-611,87.2],[3236,-614,82.8],[3266,-618,78.4],[3295,-621,73.8],[3325,-622,69.2],[3355,-623,64.4],[3385,-622,59.6],[3415,-620,54.7],[3445,-615,49.9],[3474,-608,45.6],[3501,-596,42],[3528,-582,39.3],[3551,-563,37.7],[3574,-543,37],[3594,-521,37],[3613,-498,37.3],[3632,-475,37.8],[3651,-452,38.1],[3671,-429,38.2],[3691,-407,38],[3713,-386,37.3],[3735,-366,36.3],[3758,-347,34.7],[3782,-328,32.6],[3805,-310,29.9],[3828,-291,26.8],[3852,-272,23.2],[3874,-252,19.3],[3897,-232,15.2],[3920,-213,11.1],[3943,-195,7.1],[3967,-177,3.2],[3992,-160,-0.5],[4016,-144,-4]],
     /* derradeira */[[-2929,62,50.1],[-2944,88,51],[-2959,114,51.9],[-2975,139,52.9],[-2992,164,54.1],[-3010,187,55.6],[-3030,210,57.7],[-3050,232,60.3],[-3073,252,63.6],[-3095,272,67.4],[-3119,290,71.4],[-3144,307,75.2],[-3169,324,78.6],[-3194,340,81],[-3219,356,82.4],[-3246,369,82.7],[-3274,382,81.9],[-3302,392,80.3],[-3330,401,78.2],[-3359,409,75.9],[-3388,416,73.7],[-3418,422,71.6],[-3447,427,69.8],[-3477,433,68.3],[-3506,438,67.1],[-3536,443,65.9],[-3565,448,64.6],[-3595,453,63.1],[-3625,458,61.1],[-3654,464,59],[-3683,470,57],[-3712,478,55.6],[-3741,487,54.8],[-3769,497,54.7],[-3796,510,55],[-3823,523,55.7],[-3850,537,56.4],[-3876,552,56.9],[-3902,566,57.3],[-3928,581,57.2],[-3954,596,56.7],[-3980,612,55.5],[-4005,627,53.7],[-4031,644,51.4],[-4056,659,48.9],[-4082,674,46.6],[-4109,687,44.7],[-4137,698,43.4],[-4166,706,42.6],[-4195,711,42.2],[-4225,715,42.1],[-4255,718,42],[-4285,719,42.1],[-4315,720,42.1],[-4345,720,42.1],[-4375,720,42],[-4405,720,41.9],[-4435,720,41.7],[-4465,720,41.7],[-4495,720,41.7],[-4525,720,41.8],[-4555,720,42],[-4585,720,42.3],[-4615,720,42.6],[-4645,720,42.8],[-4675,720,43],[-4705,720,43.3],[-4735,720,43.7],[-4765,720,44.4],[-4795,720,45.4],[-4825,720,46.6],[-4855,719,48.1],[-4885,718,49.6],[-4915,715,50.8],[-4944,710,51.5],[-4974,704,51.7],[-5002,695,51.1],[-5031,685,50],[-5058,674,48.5],[-5086,661,46.9],[-5112,648,45.2],[-5139,633,43.5],[-5165,618,42],[-5190,602,40.6],[-5215,586,39.2],[-5239,568,37.8],[-5263,550,36.3],[-5287,531,34.8],[-5309,512,33.2],[-5332,492,31.5],[-5353,471,29.8],[-5375,450,28.1],[-5397,430,26.4],[-5419,409,24.5],[-5441,388,22.2],[-5461,366,19.5],[-5478,342,16.1],[-5494,316,12.2],[-5504,289,7.9],[-5513,260,3.5],[-5520,208,-5.4]],
     /* ukhumar */[[2231,1717,38.2],[2250,1693,39.2],[2269,1670,40.5],[2289,1648,42.3],[2310,1626,44.7],[2332,1606,48.1],[2357,1589,52.8],[2383,1575,58.7],[2411,1563,65.9],[2439,1554,73.7],[2468,1546,81.5],[2496,1534,89.3],[2521,1519,97.1],[2545,1500,104.9],[2565,1479,112.7],[2586,1457,119.6],[2608,1436,124.7],[2631,1417,129.1],[2655,1399,132.7],[2681,1384,135],[2707,1369,136.1],[2733,1354,135.9],[2758,1339,134.7],[2782,1321,132.8],[2805,1301,130.2],[2826,1279,127],[2846,1257,123.1],[2865,1234,118.5],[2884,1211,113.5],[2903,1188,108.2],[2922,1164,102.7],[2941,1141,97],[2960,1118,91.3],[2980,1096,85.6],[3002,1075,80.1],[3026,1057,75],[3051,1042,70.3],[3079,1029,66.1],[3107,1019,62.4],[3136,1011,58.9],[3165,1004,55.5],[3194,997,52.2],[3223,991,48.9],[3253,986,46],[3283,983,43.6],[3313,981,42.1],[3343,981,41.7],[3373,981,42.2],[3403,982,43.6],[3433,981,45.4],[3463,980,47.2],[3492,977,48.7],[3522,973,49.8],[3552,967,50.5],[3581,960,50.9],[3610,952,51],[3639,945,50.9],[3668,936,50.5],[3696,928,49.6],[3724,916,48.1],[3752,905,46.3],[3779,892,44.1],[3806,878,41.9],[3832,865,39.8],[3859,851,37.7],[3886,839,35.8],[3914,826,33.8],[3942,815,31.8],[3970,805,29.7],[3999,797,27.5],[4028,790,24.9],[4058,788,22],[4088,787,18.4],[4117,791,14.4],[4147,796,10],[4175,805,5.5],[4208,816,-3.6]],
     /* salmoura */[[-121,1855,-1.3],[-147,1870,-2.1],[-173,1885,-2.8],[-199,1900,-3.5],[-225,1915,-4.1],[-251,1930,-4.7],[-277,1945,-5.3],[-303,1961,-5.8],[-329,1975,-6.1],[-355,1990,-6.1],[-381,2005,-5.9],[-408,2019,-5.2],[-434,2033,-4.2],[-461,2046,-3.1],[-488,2060,-1.9],[-515,2073,-0.8],[-542,2087,0.2],[-569,2100,1.3],[-596,2113,2.8],[-623,2126,4.8],[-650,2138,7.6],[-678,2150,11],[-706,2160,14.9],[-734,2169,18.9],[-763,2177,22.8],[-793,2183,26.2],[-822,2188,29.2],[-852,2192,31.9],[-882,2196,34.6],[-911,2200,37.2],[-941,2205,39.6],[-970,2212,41.5],[-1000,2218,42.4],[-1028,2227,42.2],[-1057,2235,40.8],[-1086,2245,38.6],[-1114,2254,36],[-1143,2263,33.6],[-1172,2271,31.6],[-1201,2278,30.2],[-1230,2285,29.3],[-1259,2291,28.9],[-1289,2297,28.7],[-1318,2303,28.6],[-1348,2309,28.5],[-1377,2315,28.1],[-1406,2322,27.6],[-1435,2330,27.1],[-1464,2338,26.7],[-1492,2349,26.8],[-1519,2361,27.4],[-1545,2377,28.5],[-1570,2393,29.9],[-1592,2413,31.7],[-1614,2434,33.6],[-1632,2458,35.5],[-1650,2482,37.5],[-1665,2508,39.2],[-1678,2535,40.5],[-1689,2563,41.1],[-1698,2591,40.7],[-1704,2621,39.6],[-1708,2650,38.1],[-1710,2680,36.5],[-1711,2710,35.3],[-1712,2740,34.6],[-1712,2770,34.2],[-1712,2800,34],[-1712,2830,33.8],[-1712,2860,33.8],[-1712,2890,34],[-1712,2920,34.4],[-1712,2950,35.1],[-1712,2980,36],[-1712,3010,37],[-1712,3040,38],[-1711,3070,39.1],[-1710,3100,40.1],[-1708,3130,40.8],[-1705,3160,41.3],[-1700,3189,41.3],[-1695,3219,41],[-1688,3248,40.4],[-1682,3277,39.9],[-1676,3307,39.7],[-1670,3336,40.3],[-1668,3366,41.9],[-1666,3396,44.4],[-1667,3426,47.7],[-1669,3456,51.6],[-1672,3486,55.5],[-1674,3516,59.3],[-1673,3546,62.7],[-1670,3575,65.4],[-1664,3605,67.2],[-1655,3633,67.9],[-1645,3662,67.7],[-1633,3689,66.5],[-1621,3716,64.6],[-1608,3744,62.2],[-1595,3771,59.4],[-1583,3798,56.3],[-1571,3826,52.8],[-1559,3853,48.9],[-1548,3881,44.3],[-1538,3910,38.9],[-1530,3938,32.9],[-1522,3967,26.6],[-1513,3996,20.3],[-1505,4025,14.5],[-1494,4053,9.6],[-1484,4081,5.6],[-1471,4108,2.6],[-1459,4136,0.3],[-1446,4163,-1.6],[-1424,4208,-4.6]]
@@ -66624,7 +66630,7 @@ class V8Geo{
     blob(g,0,0,10,1);blob(g,3,4,18,1);blob(g,9.5,8,5,1);blob(g,25,-7,8,0.9);blob(g,0,-34,9,0.8);blob(g,135,-100,26,0.8);blob(g,92,30,13,0.6);
     blob(g,-104,-82,8,0.7);blob(g,16,140,7,0.8);blob(g,-96,78,7,0.8);});
   /* a pedra nasce cheia na praça e vai rareando até o portão: só as três ruas largas chegam lá */
-  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|selos/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
+  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|aurelia/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
      for(let i=1;i<L.length;i++){d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);if(!noAnel(L[i][0],L[i][1]))break;const a=.95*V8.ss(lim,lim*.55,d);if(a<.04)break;
        g.globalAlpha=a;g.lineWidth=r.w*(.80+V8.fbm(L[i][0]*.23,L[i][1]*.23,3)*.40)*K;g.beginPath();g.moveTo(X(L[i-1][0]),X(L[i-1][1]));g.lineTo(X(L[i][0]),X(L[i][1]));g.stroke();}}
     g.globalAlpha=.96;g.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.28318,q=.93+V8.fbm(Math.cos(a)*2+5,Math.sin(a)*2+5,3)*.16;g.lineTo(X(PRACA.x+Math.cos(a)*PRACA.rx*q),X(PRACA.z+Math.sin(a)*PRACA.rz*q));}g.fill();g.globalAlpha=1;
@@ -67275,7 +67281,7 @@ class V8Geo{
   thrain:{q:5,n:'Thrain',a:'o Velho',c:'o anão de barba branca, sentado',i:268,m:'forja',o:'guarda os nomes',r:{borin:'filho; não admite',tome:'jogam dama sem tabuleiro'},j:'Responde em nomes de mortos quando está cansado.',h:'Fechou a mina com as próprias mãos. Sabe de cor quem ficou.',v:{old:1},
    t:'Outro de pé. Bom. Poucos ficam.',d:['Nome dito não apaga. Diz o teu de vez em quando.','A névoa devolve uma vez. Uma. Quem volta pela segunda, volta sem o nome.','Meu filho bate forte demais. O ferro não fez nada.'],u:'Eles batem de noite. Do lado de lá. Devagar, agora.',w:'Frio conserva. Pergunta pros da mina.',g:[15,'Do quarenta e dois eu não falo. Contei quarenta e um. Um saiu comigo. Não era dos nossos.','lore:anoes'],k:['Gundar, Balin, Dori. Três por noite, pra não gastar.','Hoje bateram três vezes e pararam. Bati de volta. Agora chega.'],s:'boato',z:[[7,24.6,-9.4,'posto'],[18,24,-7,'posto'],[20,26,-10,'recolhido']]},
   ymra:{q:6,n:'Ymra',a:'a das Pedras',c:'a mulher de manto verde, entre as pedras',i:44,f:1,m:'Círculo Ancestral',o:'druida',r:{quiteria:'trocam ervas sem se ver, na mesma pedra',cobrador:'sabe o que ele cobra'},j:'Espera o vento terminar antes de responder.',h:'Nasceu na vila com outro nome. O nome está debaixo da terceira pedra.',v:{hood:1,cloak:1,dress:1,c1:0x2e3a2a},
-   t:'Você veio pela pedra torta. Quem conhece vem pela outra.',d:['A Serra da Cinza segura a chuva. Do outro lado, só cinza.','As pedras contam diferente dos sinos. Uma das duas mente.','Colhe com a mão esquerda. A direita já fez muita coisa.','O lobo não é mau. É pontual.'],u:'Fica dentro do círculo. Fora dele, hoje, não há dentro.',w:'Neve é a única honesta. Mostra por onde passaram.',g:[15,'A névoa não veio de fora. Saiu. Alguém abriu a boca no lugar errado.','lore:stonerange'],k:['Já fui filha do padeiro. Ele me dá bom-dia sem saber.','Ele soube hoje. Trouxe pão até aqui. Estava quente ainda.'],s:'bencao',z:[[0,88.6,33.8,'posto']]},
+   t:'Você veio pela pedra torta. Quem conhece vem pela outra.',d:['A Serra da Cinza segura a chuva. Do outro lado, só cinza.','As pedras contam diferente dos sinos. Uma das duas mente.','Colhe com a mão esquerda. A direita já fez muita coisa.','O lobo não é mau. É pontual.'],u:'Fica dentro do círculo. Fora dele, hoje, não há dentro.',w:'Neve é a única honesta. Mostra por onde passaram.',g:[15,'A névoa não veio de fora. Saiu. Alguém abriu a boca no lugar errado.','lore:circulo'],k:['Já fui filha do padeiro. Ele me dá bom-dia sem saber.','Ele soube hoje. Trouxe pão até aqui. Estava quente ainda.'],s:'bencao',z:[[0,88.6,33.8,'posto']]},
   nuno:{q:7,n:'Nuno Curtume',a:'o Cheiroso',c:'o homem que cheira a couro molhado',i:39,m:'curtume, a oeste',o:'curtidor e caçador',r:{jeremias:'compra pele e acusa lobo de menos',firmino:'aprendeu a atirar com ele'},j:'Seco. Elogia bicho, não gente.',h:'Caçou com Firmino até o dia do urso. Voltou com o urso e sem o irmão.',v:{fem:0,dress:0,c1:0x3a2c20,apron:1,beard:.06,hat:'couro',apronC:1},
    t:'Não respira fundo e a gente se entende.',d:['Um golpe só, no pescoço. Pele furada é pano de chão.','Vento nas costas é bicho na frente avisado.','Urso ferido não foge. Lembra disso.'],u:'Guardei as peles. De noite vem coisa cheirar.',w:'Tempo bom pra pele. Ruim pro resto.',g:[12,'Meu irmão não morreu do urso. Morreu do meu tiro. O urso só estava lá.',null],k:['O Firmino sabe. Nunca disse. Também nunca mais caçou comigo.','Fui à taverna e falei em voz alta. Ele pagou a cerveja. Só isso.'],s:'loja:curtidor',z:[[7,-14,-9,'trabalho'],[12,-2,13.4,'mercado'],[13.5,-14,-9,'trabalho'],[18,-5,4,'fogueira'],[20.5,39.5,-13.9,'recolhido']]},
   iria:{q:8,n:'Mestra Iria',a:'a Parteira',c:'a mulher de avental manchado',i:48,f:1,m:'casa do lado leste',o:'parteira e cirurgiã',r:{quiteria:'mestra; discorda dela em silêncio',berta:'fez o parto de ninguém falar'},j:'Olha a ferida antes do rosto.',h:'Trouxe ao mundo quase toda criança da vila. Uma nasceu sem sombra. Ela anotou.',v:{fem:1,dress:1,apron:1,scarf:1,c1:0x4a4450,belly:0},
@@ -67355,7 +67361,7 @@ class V8Geo{
   baltasar:{x:60,z0:-36,n:'Baltasar Panela',a:'o Cozinheiro',c:'o homem gordo que mexe um caldeirão',i:53,m:'ruínas a nordeste',o:'cozinheiro dos ladrões',r:{bento:'foi aprendiz dele',catarina:'tem medo de salgar errado'},j:'Chora cortando cebola. Diz que é a cebola.',h:'Cozinhava para o bispo. Fugiu na noite em que pediram um prato para muitos que já não comiam.',v:{fem:0,dress:0,belly:1,apron:1,girth:1.2,c1:0x5a4434,cap:1,beard:.09,hat:0},
    t:'Prova isto. Depois me diz o que falta. Sempre falta uma coisa.',d:['Segredo da sopa é osso. Segredo do osso, não pergunta.','O Bento ainda assa um a mais? Que saudade do pão de ontem.','Na cozinha do bispo tinha uma porta que dava na nave. Ninguém usava. Eu usei uma vez, para fugir.'],u:'Fogo baixo. Panela tampada. Boca também.',w:'Caldo gordo. Come de pé, é mais rápido.',g:[13,'O banquete do bispo tinha cem lugares. Servi todos. Só eu tinha sombra.',null],k:['Escrevi a receita do pão do Bento. Ficou faltando uma coisa. Não sei qual.','Era esperar. Mandei um pra ele. Mandou dois de volta.'],s:'sopa',z:[[0,60,-36,'trabalho']]},
   duarte:{x:63,z0:-41,n:'Duarte',a:'Sem-Pergunta',c:'o homem que olha suas mãos',i:44,m:'ruínas a nordeste',o:'receptador',r:{marta:'compra gema dele',catarina:'desconfia que ela desconfia'},j:'Começa toda frase pelo meio.',h:'Vendeu o mesmo sino três vezes. Ao mesmo dono.',v:{fem:0,dress:0,cloak:1,c1:0x3a3440,hat:'couro',beard:.03,belly:.4},
-   t:'...e não me conta de onde veio. Sério. Não conta.',d:['...porque dono é quem está segurando.','...e a Marta manda lembranças. Ela diz que não manda.','...oitenta por cento do preço, se você não fizer essa cara.','...um sino pequeno, de cesto. Vendi três vezes ao mesmo homem de Sete Selos. Ele pagou as três sem reclamar. Isso me incomoda.'],u:'...de noite é mais barato. Por razões.',w:'...molhado desconta.',g:[12,'...o badalo da capela passou por aqui. Comprei. De manhã tinha ido embora andando.',null],k:['...pensei em loja. Com porta. Com placa.','...pus a placa. Catarina leu em voz alta. Corrigiu a vírgula.'],s:'loja:receptador',z:[[0,63,-41,'posto']]},
+   t:'...e não me conta de onde veio. Sério. Não conta.',d:['...porque dono é quem está segurando.','...e a Marta manda lembranças. Ela diz que não manda.','...oitenta por cento do preço, se você não fizer essa cara.','...um sino pequeno, de cesto. Vendi três vezes ao mesmo homem de Aurelia. Ele pagou as três sem reclamar. Isso me incomoda.'],u:'...de noite é mais barato. Por razões.',w:'...molhado desconta.',g:[12,'...o badalo da capela passou por aqui. Comprei. De manhã tinha ido embora andando.',null],k:['...pensei em loja. Com porta. Com placa.','...pus a placa. Catarina leu em voz alta. Corrigiu a vírgula.'],s:'loja:receptador',z:[[0,63,-41,'posto']]},
   cobrador:{x:-72,z0:-52,n:'O Cobrador',a:'do Pacto',c:'o eremita que escreve no ar',i:0,m:'sopé da montanha',o:'cobra o que foi prometido',r:{ymra:'ela sabe o que ele cobra',quiteria:'assinou por outra pessoa'},j:'Cordial. Lê cláusulas de memória.',h:'A vila prometeu algo em troca dos sinos. Ninguém lembra o quê. Ele lembra.',v:{fem:0,dress:1,old:1,hood:1,cloak:1,c1:0x24211f,beard:.26,gaunt:1.2,shawl:0},
    t:'Você não está na lista. Interessante. Espere, deixe-me olhar de novo.',d:['Não cobro de quem não deve. É uma conversa curta com quase ninguém.','Cláusula quarta: o que foi gasto não se conta duas vezes. Você foi gasto. Parabéns.','Atraso não é recusa. Eu espero bem.'],u:'A esta hora eu não estou aqui. Volte e eu estarei.',w:'Inverno é juro.',g:[17,'Prometeram um nome por ano. Pararam de mandar. Então os nomes passaram a ir sozinhos.',null],k:['Quitéria pediu prazo. Dou prazo. Gosto dela. Não conte.','Rasguei uma folha. Uma. Ninguém vai sentir falta de uma dívida.'],s:'caminho',z:[[0,-72,-52,'posto']]},
   nevoa:{q:'O Comerciante da Névoa',n:'O Comerciante da Névoa',a:'sem nome que se saiba',c:'o homem que chegou com a névoa',i:0,m:'nenhuma',o:'comerciante',r:{duarte:'recusou comprar dele uma vez',cobrador:'cumprimentam-se de longe'},j:'Sabe o preço antes da pergunta.',h:'Monta a banca onde a névoa abre. Nunca foi visto chegando.',v:{hood:1,c1:0x3a2c44,fem:0,dress:0,cloak:1},
@@ -68982,7 +68988,7 @@ const V8dom=[];
 
   /* ---- lugares ---- */
   const lugares=()=>{const L=[];const add=(id,n,x,z)=>{if(isFinite(x)&&isFinite(z))L.push({id:sem(id||n),n,x,z});};
-    add('vila','a praça da vila',0,7);for(const[id,n,b,s]of[['praia','a praia do sul',187,30],['costa-norte','a costa do norte, ao pé da cordilheira',2,14],['costa-leste','a costa do leste',93,14],['costa-oeste','a costa do oeste',269,14],['mar-sul','o mar, 300 m ao sul',187,-300],['mar-fim','onde o mar acaba',187,-900]]){const q=V8.ilha.ponto(b,s);add(id,n,q[0],q[1]);}for(const[id,R]of[['ferrugal',V8.noroeste],['selos',V8.nordeste],['derradeira',V8.oeste],['ukhumar',V8.sudeste]])add('chegada-'+id,'a chegada de '+id,R.PX[R.N-150],R.PZ[R.N-150]);if(typeof LAGOA!=='undefined')add('lagoa','a lagoa da abertura',LAGOA.px,LAGOA.pz0-3);
+    for(const id of['aldermere','vila'])add(id,'a praça de Aldermere',0,7);for(const[id,n,b,s]of[['praia','a praia do sul',187,30],['costa-norte','a costa do norte, ao pé da cordilheira',2,14],['costa-leste','a costa do leste',93,14],['costa-oeste','a costa do oeste',269,14],['mar-sul','o mar, 300 m ao sul',187,-300],['mar-fim','onde o mar acaba',187,-900]]){const q=V8.ilha.ponto(b,s);add(id,n,q[0],q[1]);}for(const[id,R]of[['ferrugal',V8.noroeste],['aurelia',V8.nordeste],['derradeira',V8.oeste],['ukhumar',V8.sudeste]])add('chegada-'+id,'a chegada de '+id,R.PX[R.N-150],R.PZ[R.N-150]);if(typeof LAGOA!=='undefined')add('lagoa','a lagoa da abertura',LAGOA.px,LAGOA.pz0-3);
     for(const p of(typeof PLACES!=='undefined'?PLACES:[]))add(p.id,p.name,p.x,p.z);
     for(const p of(typeof PORTOES!=='undefined'?PORTOES:[]))add('portao-'+p.id,'portão '+p.id,p.x+Math.sin(p.ry)*4,p.z+Math.cos(p.ry)*4);
     for(const b of(typeof BONFIRES!=='undefined'?BONFIRES:[]))add('fogueira-'+sem(b.name).replace(/\s+/g,'-'),b.name,b.x+1.5,b.z+1.5);return L;};
@@ -70293,7 +70299,7 @@ const V8dom=[];
   /* ================= BÚSSOLA, SOL E TEMPO ================= */
   const cv=q('canvas'),g=cv.getContext('2d'),W=560,H=86;let dpr=0,ultB=9,ultK='',busO=-1,viraT=3,fonte=false;document.fonts.load('17px Cinzel').then(()=>{fonte=true;ultK='';});
   const P2=s=>new Path2D(s),PD={fogo:P2('M0-11C5-5 7-2 7 3A7 7 0 0 1-7 3C-7 0-5-2-4-4-2-2-2 0-1 0 1-3-1-7 0-11Z'),igreja:P2('M-9 10V0L0-8 9 0V10M0-8V-15M-3-12H3M-3 10V5A3 3 0 0 1 3 5V10'),casa:P2('M-10 2L0-7 10 2M-7 0V10H7V0'),taverna:P2('M-7-6H4V10H-7ZM4-2H8V5H4M-3-10Q-1-8-3-6M1-10Q3-8 1-6'),balanca:P2('M0-9V10M-5 10H5M-9-6H9M-9-6L-12 2H-6ZM9-6L6 2H12Z'),cruz:P2('M0-9V10M-5-4H5M-8 10H8'),agua:P2('M-10-2Q-5-7 0-2T10-2M-10 5Q-5 0 0 5T10 5'),bigorna:P2('M-10-5H8Q6 0 2 1V6H6V10H-6V6H-2V1Q-8 1-10-5Z'),torre:P2('M-7 10V-6H-9V-11H-5V-8H-2V-11H2V-8H5V-11H9V-6H7V10Z'),pedras:P2('M-10 10L-9-6-4-7-3 10M3 10L4-9 9-8 10 10M-9-6L9-8'),arvore:P2('M0 10V2M0-11L7 2H-7ZM-5 2'),pico:P2('M-11 9L-2-9 3 0 6-4 12 9M-5-3L-2-1 1-4'),sino:P2('M0-9C7-9 6 2 9 8H-9C-6 2-7-9 0-9ZM0-9V-13M-2 11H2')};
-  const TIPO={fogueira:'fogo',poco:'agua',capela:'igreja',igreja:'igreja',cripta:'cruz',catedral:'torre',mina:'pico',plantacao:'casa',lago:'agua',celeiro:'casa',ferreiro:'bigorna',bosque:'arvore',campos:'casa',castelo:'torre',floresta:'arvore',montanha:'pico',vale:'agua',covil:'pico',stonerange:'pedras',taverna:'taverna',mercado:'balanca',cemiterio:'cruz',cabana:'casa',vila:null};V8.lugarTipo=TIPO;
+  const TIPO={fogueira:'fogo',poco:'agua',capela:'igreja',igreja:'igreja',cripta:'cruz',catedral:'torre',mina:'pico',plantacao:'casa',lago:'agua',celeiro:'casa',ferreiro:'bigorna',bosque:'arvore',campos:'casa',castelo:'torre',floresta:'arvore',montanha:'pico',vale:'agua',covil:'pico',circulo:'pedras',taverna:'taverna',mercado:'balanca',cemiterio:'cruz',cabana:'casa',vila:null};V8.lugarTipo=TIPO;
   const lug=[...COMPASS_POIS.map(([id,,x,z])=>({id,x,z})),...PLACES.filter(p=>!COMPASS_POIS.some(c=>c[0]===p.id))];V8.lugaresBussola=lug;
   const som='#0a0706';
   function bussola(dt){
@@ -70758,14 +70764,14 @@ const V8dom=[];
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:perto?3:1.6);tCapim();};
 }
 
-/* ---------- V8.84c — A ESTRADA DE SETE SELOS ----------
+/* ---------- V8.84c — A ESTRADA DE AURELIA ----------
    O mesmo molde da estrada de Ferrugal (84b): células de 107,5 m em volta de quem anda,
    malha de longe, fita, marcos, sinos de curva, os dois abrigos e o Marco do Selo no Passo.
    A conta da terra está em 16d. Depois do Passo o vale vira pasto: pouca mata, muito capim. */
 {
   const {mix,ss,clamp,fbm,hash2,rnd}=V8,NO=V8.nordeste,CL=107.5,X0=-215,Z0=-215,em=NO.em,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z);
   const F=NO.F;
-  /* no vale de Sete Selos não há fuligem; há pasto, que tira a mata da metade de baixo */
+  /* no vale de Aurelia não há fuligem; há pasto, que tira a mata da metade de baixo */
   const fuligem=()=>0,pasto=(x,z)=>ss(700,1400,NO.valeEm(x,z)[1]*4);
   const R_={t:0,c:0,g:0};
   function pele(x,z,h){const d=em(x,z)[0],fu=fuligem(x,z);
@@ -70775,7 +70781,7 @@ const V8dom=[];
   const conta=(a,b)=>{const x0=X0+a*CL,z0=Z0+b*CL,x1=x0+CL,z1=z0+CL;if(x0>=-215&&x1<=215&&z0>=-215&&z1<=215)return false;
     for(const[x,z]of[[x0,z0],[x1,z0],[x0,z1],[x1,z1],[(x0+x1)/2,(z0+z1)/2]])if(NO.noNE(x,z))return true;return false;};
   function* chao(ix,iz,n){const st=CL/n,x0=X0+ix*CL,z0=Z0+iz*CL,H=new Float32Array((n+3)*(n+3)),W=n+3;
-    for(let j=-1;j<=n+1;j++){for(let i=-1;i<=n+1;i++){const x=x0+i*st,z=z0+j*st,d=em(x,z)[0];H[(j+1)*W+i+1]=groundH(x,z)-.16*ss(5.2,3.6,d)+(V8.selosVis?V8.selosVis(x,z):0);}if(j%2)yield;}
+    for(let j=-1;j<=n+1;j++){for(let i=-1;i<=n+1;i++){const x=x0+i*st,z=z0+j*st,d=em(x,z)[0];H[(j+1)*W+i+1]=groundH(x,z)-.16*ss(5.2,3.6,d)+(V8.aureliaVis?V8.aureliaVis(x,z):0);}if(j%2)yield;}
     const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};
     for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const k=(j+1)*W+i+1,x=x0+i*st,z=z0+j*st,nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),h=H[k],p=pele(x,z,h),sl=1-1/l;
         g.v(x,h,z,nx/l,1/l,nz/l);g.x.aMix.a.push(pedraK(sl),clamp(ss(165,230,h+(V8.noise(x*.03,z*.03)-.5)*40),0,1),Math.max(fuligem(x,z)*.7,V8.ilha.cinza(x,z)));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
@@ -70788,7 +70794,7 @@ const V8dom=[];
   const Q=new T3.Quaternion(),E_=new T3.Euler();
   const mtx=(x,z,s,ry,sy=1,dy=0,rx=0)=>new T3.Matrix4().compose(V(x,groundH(x,z)+dy,z),Q.setFromEuler(E_.set(rx,ry,0)).clone(),V(s,s*sy,s));
   const inst=(geo,mat,ms,tag,sombra)=>{const m=new T3.InstancedMesh(geo,mat,ms.length);ms.forEach((q,i)=>m.setMatrixAt(i,q));m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;m.userData.tag=tag;m.computeBoundingSphere();return m;};
-  const livreP=(x,z)=>{if(!V8.ilha.livre(x,z))return false;for(const a of V8.abrigosNE)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosNE)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoSelo.x-x,V8.marcoSelo.z-z)<5)return false;if(V8.selosLivre&&!V8.selosLivre(x,z))return false;return true;};
+  const livreP=(x,z)=>{if(!V8.ilha.livre(x,z))return false;for(const a of V8.abrigosNE)if(hyp(a.x-x,a.z-z)<9)return false;for(const a of V8.sinosNE)if(hyp(a.x-x,a.z-z)<4)return false;if(hyp(V8.marcoSelo.x-x,V8.marcoSelo.z-z)<5)return false;if(V8.aureliaLivre&&!V8.aureliaLivre(x,z))return false;return true;};
   function* verde(ix,iz){const x0=X0+ix*CL,z0=Z0+iz*CL,r=rnd((ix+90)*613+iz*131+7),pin=[[],[]],mor=[[],[]],ped=[],mio=[],obs=[],st=7.2,n=Math.floor(CL/st);
     for(let j=0;j<n;j++){for(let i=0;i<n;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,a=r(),b=r(),c=r(),d=em(x,z)[0];if(d<5.4||!NO.noNE(x,z)||!livreP(x,z))continue;if(Math.abs(x)<215&&Math.abs(z)<215)continue;
         const h=groundH(x,z),gx=groundH(x+1.5,z)-groundH(x-1.5,z),gz=groundH(x,z+1.5)-groundH(x,z-1.5),sl=hyp(gx,gz)/3,fu=fuligem(x,z);
@@ -70816,7 +70822,7 @@ const V8dom=[];
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
   const jan=V8.janela.value;
   /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
-  const ME='84c-estrada-selos';
+  const ME='84c-estrada-aurelia';
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
@@ -70827,12 +70833,12 @@ const V8dom=[];
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
   let gi=0,gx=1e9,gz=1e9,gG=null;const gU=V8.grassU;
   function* capim(x1,z1){const q=gj[gi^1];for(let j=0;j<GN;j++){for(let i=0;i<GN;i++){const x=x1+((i+.5)/GN-.5)*GW,z=z1+((j+.5)/GN-.5)*GW,k=j*GN+i,h=groundH(x,z);q.h[k]=T3.DataUtils.toHalfFloat(h);
-        let g;if(Math.abs(x)<215&&Math.abs(z)<215&&hyp(x,z)<190)g=V8.splatAt(x,z)[2];else g=pele(x,z,h).g;if(V8.semCapim&&V8.semCapim(x,z)||V8.selosLivre&&!V8.selosLivre(x,z))g=0;q.s[k*4+2]=g*255;q.s[k*4+3]=255;}if(j%4===3)yield;}
+        let g;if(Math.abs(x)<215&&Math.abs(z)<215&&hyp(x,z)<190)g=V8.splatAt(x,z)[2];else g=pele(x,z,h).g;if(V8.semCapim&&V8.semCapim(x,z)||V8.aureliaLivre&&!V8.aureliaLivre(x,z))g=0;q.s[k*4+2]=g*255;q.s[k*4+3]=255;}if(j%4===3)yield;}
     q.H.needsUpdate=q.P.needsUpdate=true;gi^=1;gx=x1;gz=z1;gU.hT.value=q.H;gU.sp.value=q.P;gU.gJ.value.set(x1,z1,GW);gU.gM.value=80;}
   let gOn=false;
   function tCapim(){const p=player.pos,on=NO.noNE(p.x,p.z)&&hyp(p.x,p.z)>165;if(!on){if(gOn){gOn=false;gG=null;gx=1e9;gU.hT.value=gU.padrao[0];gU.sp.value=gU.padrao[1];gU.gJ.value.set(0,0,WORLD);gU.gM.value=9;}return;}
     if(!gG&&hyp(p.x-gx,p.z-gz)>20)gG=capim(p.x,p.z);if(gG){const t0=performance.now();while(performance.now()-t0<(gOn?1.2:14))if(gG.next().done){gG=null;gOn=true;break;}}}
-  /* ---- de longe: uma malha só, do outro lado dos Dentes até a serra atrás de Sete Selos ---- */
+  /* ---- de longe: uma malha só, do outro lado dos Dentes até a serra atrás de Aurelia ---- */
   {const g=new V8Geo(),NX=135,NZ=118,st=24,x0=-300,z0=-2750,R=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=x0+i*st,z=z0+j*st,r=hyp(x,z);R.push(r);
       const h=r>196?groundH(x,z):0,vv=NO.valeEm(x,z),w=NO.meia(vv[1]*4),mt=ss(w*.4,w+60,vv[0])*ss(w+330,w+120,vv[0])*ss(190,130,h)*(1-.85*pasto(x,z)),pa=ss(w*.9,w*.4,vv[0])*NO.setor(NO.rumo(x,z)),fu=fuligem(x,z);
       const sn=ss(150,250,h+(V8.noise(x*.03,z*.03)-.5)*80),rr=.72+fbm(x*.02,z*.02,3)*.5,gg=r>196?Math.hypot(groundH(x+12,z)-groundH(x-12,z),groundH(x,z+12)-groundH(x,z-12))/24:0,sl=Math.max(ss(60,180,h),ss(.45,.9,gg));
@@ -70884,8 +70890,8 @@ const V8dom=[];
   const FR=['Quem sobe deve o caminho. Quem desce já pagou.','Conta os passos. Lá embaixo alguém conta por você.','Duas torres. Se só vê uma, volta.'];
   V8.sinosNE.forEach((q,i)=>{addInteract('vila',q.x,q.z,2.7,'Tocar o sino da curva',()=>{V8.tocaSino(q.x,q.z,1.1);let n=0;for(const e of enemies)if(!e.dead&&e.zone==='vila'&&!e.boss&&hyp(e.pos.x-q.x,e.pos.z-q.z)<70){e.state='retreat';n++;}showDialogue('Riscado no esteio','«'+FR[i]+'» Faltam '+passos(q.m)+' passos até Ferrugal.');if(n)flashPrompt('O que andava perto se afasta do som.');});});
   V8.abrigosNE.forEach(q=>addInteract('vila',q.x,q.z,3.2,'Descansar — '+q.n,()=>restAt(q.x,q.z,q.n.replace(/^O /,'o '))));
-  const novos=[...V8.abrigosNE.map((q,i)=>({id:'abrigoNE'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'passoSelo',name:'o Passo do Selo',x:V8.marcoSelo.x,z:V8.marcoSelo.z,r:40},{id:'seteSelos',name:'Sete Selos',x:F.x,z:F.z,r:130}];
-  PLACES.push(...novos);for(const p of novos){V8.lugarTipo[p.id]=p.id==='seteSelos'?'torre':'fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}
+  const novos=[...V8.abrigosNE.map((q,i)=>({id:'abrigoNE'+i,name:q.n.replace(/^O /,'o '),x:q.x,z:q.z,r:16})),{id:'passoSelo',name:'o Passo do Selo',x:V8.marcoSelo.x,z:V8.marcoSelo.z,r:40},{id:'aurelia',name:'Aurelia',x:F.x,z:F.z,r:130}];
+  PLACES.push(...novos);for(const p of novos){V8.lugarTipo[p.id]=p.id==='aurelia'?'torre':'fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}
   /* ---- perigo com lugar e motivo ---- */
   const hz=(id,name,sub,m,off,r,L)=>{const q=V8.ladoNE(m,off);HOSTILE_ZONES.push({id,name,sub,cx:q.x,cz:q.z,r,active:false,pending:[],specs:L.map(([k,a,b])=>{const p=V8.ladoNE(m+a,b);return[k,p.x,p.z];})});};
   hz('neGarganta','A Garganta','o eco conta os passos',NO.iA*2+420,24,30,[['condenado',-10,20],['condenado',12,30]]);
@@ -71430,10 +71436,10 @@ const V8dom=[];
    leocadia:['Leocádia Conta-Certa','Compro o que pesa pouco e conta muito.',k=>/gema|peixeRaro|residuo|sinoPartido|presa|pena|minerio/.test(k)||/^[wap]:/.test(k),[['p:sacola',1],['p:alforje',1],['k:racao',3],['m:bolts',10],['w:adaga',1]],620,[8,18],sobra]});
   /* o diário guarda o preço visto, com a data: ele envelhece */
   const VI=V8.precosVistos={},NOMES={peixe:'Peixe',sal:'Sal',lenha:'Lenha',minerio:'Minério',ervaMercado:'Erva'};
-  const _al=V8.abreLoja;V8.abreLoja=id=>{_al(id);if(!marketOpen||!LO[id])return;const q=V8.GENTE[id]&&V8.GENTE[id].sal?'Salmoura':'Vila da Neblina',o=VI[q]={d:gameDay,p:{...(VI[q]||{}).p}};for(const k in NOMES){const key='g:'+k,vende=LO[id][3]&&LO[id][3].some(e=>(Array.isArray(e)?e[0]:e)===key),quer=LO[id][2](key);if(vende)o.p[k]=[V8.precoL(id,key,false).p,0,gameDay];else if(quer)o.p[k]=[V8.precoL(id,key,true).p,1,gameDay];}};
+  const _al=V8.abreLoja;V8.abreLoja=id=>{_al(id);if(!marketOpen||!LO[id])return;const q=V8.GENTE[id]&&V8.GENTE[id].sal?'Salmoura':'Aldermere',o=VI[q]={d:gameDay,p:{...(VI[q]||{}).p}};for(const k in NOMES){const key='g:'+k,vende=LO[id][3]&&LO[id][3].some(e=>(Array.isArray(e)?e[0]:e)===key),quer=LO[id][2](key);if(vende)o.p[k]=[V8.precoL(id,key,false).p,0,gameDay];else if(quer)o.p[k]=[V8.precoL(id,key,true).p,1,gameDay];}};
   const _pg=V8.paginaGente;V8.paginaGente=()=>{const L=Object.keys(VI).filter(q=>Object.keys(VI[q].p).length);return _pg()+(L.length?'<section class="v8gente"><h3>Preços que vi</h3>'+L.map(q=>'<article><b>'+q+'</b><p class="m">'+Object.keys(VI[q].p).map(k=>{const[p,c,d]=VI[q].p[k],a=gameDay-d;return NOMES[k]+', '+(c?'pagam ':'custa ')+p+(a?' (há '+a+(a>1?' dias)':' dia)'):'');}).join('. ')+'.</p></article>').join('')+'</section>':'');};
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),precosVistos:JSON.parse(JSON.stringify(VI))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);for(const q in VI)delete VI[q];for(const q of['Salmoura','Vila da Neblina']){const s=d.precosVistos&&d.precosVistos[q];if(!s||typeof s.p!=='object')continue;const o=VI[q]={d:+s.d||0,p:{}};for(const k in NOMES){const e=s.p[k];if(Array.isArray(e)&&e.every(n=>Number.isFinite(+n)))o.p[k]=[+e[0],e[1]?1:0,+e[2]];}}for(const v of GS){v.gelo=false;v.dentro=false;v.rt=null;v.sc=null;}};
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);for(const q in VI)delete VI[q];for(const q of['Salmoura','Aldermere']){const s=d.precosVistos&&d.precosVistos[q];if(!s||typeof s.p!=='object')continue;const o=VI[q]={d:+s.d||0,p:{}};for(const k in NOMES){const e=s.p[k];if(Array.isArray(e)&&e.every(n=>Number.isFinite(+n)))o.p[k]=[+e[0],e[1]?1:0,+e[2]];}}for(const v of GS){v.gelo=false;v.dentro=false;v.rt=null;v.sc=null;}};
   /* ================= A TRAVESSIA ================= */
   const LG={x:-60,z:125.6},CS={x:OX+6,z:2289},FRETE=30,HORAS=5;
   const pode=()=>E.otavio.dead?'Ninguém rema este barco.':weather.cur.storm>.4?'Tempestade não. Nem por prata.':weather.kind==='nevoa'&&weather.cur.fog>.0105?'Com névoa a água fica comprida. Espera abrir.':player.coins<FRETE?'São '+FRETE+' cobres. Conta outra vez, eu espero.':V8.carga?'Isso aí não entra no meu barco.':null;
@@ -73229,13 +73235,13 @@ const V8dom=[];
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.turnoPerdido||{};A.fim=+q.fim||0;A.riscou=q.riscou?1:0;C.grade=!!q.grade;if(A.fase)some(null);};
 }
 
-/* ---------- V8.25b — SETE SELOS: A OBRA ----------
+/* ---------- V8.25b — AURELIA: A OBRA ----------
    Calcário claro, ardósia nos telhados, ferro só onde guarda dinheiro. A muralha tem um
    portão, que fecha às dez e meia; quem fica de fora dorme no banco dos devedores. A praça
-   tem arcadas, o chafariz seco e sete canaletas que não levam água a lugar nenhum. A Casa dos
-   Selos fica entre a Torre do Sino, que bate a hora certa, e a Torre do Cofre. Planta em 16e. */
+   tem arcadas, o chafariz seco e sete canaletas que não levam água a lugar nenhum. A Basílica
+   de Aurelia fica entre a Torre do Sino, que bate a hora certa, e a Torre do Cofre. Planta em 16e. */
 {
-  const {ss,clamp,mix}=V8,S=V8.selos,{H0,M,PORTA,CASAS,ARC,TORRES,GUARITAS,CANTOS,CHAF,BANCO,SELO,G,mundo,local,ang,UX,UZ}=S,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z),R=V8.rnd(9113),r_=(a,b)=>a+(b-a)*R();
+  const {ss,clamp,mix}=V8,S=V8.aurelia,{H0,M,PORTA,CASAS,ARC,TORRES,GUARITAS,CANTOS,CHAF,BANCO,SELO,G,mundo,local,ang,UX,UZ}=S,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z),R=V8.rnd(9113),r_=(a,b)=>a+(b-a)*R();
   const {tela}=V8.oficina,madF=V8.oficina.madF;
   const raiz=new T3.Group();raiz.userData.keep=true;scene.add(raiz);
   /* ================= MATÉRIA ================= */
@@ -73312,7 +73318,7 @@ const V8dom=[];
   const corpo=(w,d,h,rh)=>{const s=new T3.Shape([new T3.Vector2(-d/2,0),new T3.Vector2(d/2,0),new T3.Vector2(d/2,h),new T3.Vector2(0,h+rh),new T3.Vector2(-d/2,h)]);const g=new T3.ExtrudeGeometry(s,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(-Math.PI/2);const uv=g.attributes.uv,gr=g.groups[1];if(gr)for(let i=gr.start;i<gr.start+gr.count;i++){const a=uv.getX(i),b=uv.getY(i);uv.setXY(i,b,a);}return g;};
   const telhado=(B,w,d,h,rh)=>{const a=Math.atan2(rh,d/2),l=hyp(d/2+.55,rh+.4);for(const s of[1,-1]){const zc=s*(d/4+.27),yc=h+rh/2-.15;L.ard.push([caixa(w+.7,.16,l),em(B,0,yc+.06,zc,s*a),r_(.85,1)]);}L.ard.push([caixa(w+.8,.22,.34),em(B,0,h+rh+.06,0),.75]);};
   const dentro=[];
-  const casa=c=>{const B=base(c.u,c.v,H0,ang(c.du,c.dv)),w=c.w,d=c.d,h=c.h,rh=d*.34,t=r_(.72,.92),pg=c.tipo==='selos'?1.3:.75;
+  const casa=c=>{const B=base(c.u,c.v,H0,ang(c.du,c.dv)),w=c.w,d=c.d,h=c.h,rh=d*.34,t=r_(.72,.92),pg=c.tipo==='basilica'?1.3:.75;
     if(c.aberta){for(const sx of[-1,1])L.ped.push([corpo(.3,d,h,rh),em(B,sx*(w/2-.15),0,0),t]);
       L.ped.push([caixa(w-.6,h,.3),em(B,0,h/2,-d/2+.15),t]);
       for(const sx of[-1,1]){const l=w/2-pg-.3;L.ped.push([caixa(l,h,.3),em(B,sx*(pg+l/2),h/2,d/2-.15),t]);}
@@ -73327,13 +73333,13 @@ const V8dom=[];
     if(!c.aberta)L.mad.push([caixa(1.3,2.4,.14),em(B,pv,1.2,d/2+.04),r_(.35,.55)]);
     L.ped.push([caixa(2*pg+.5,.3,.34),em(B,pv,c.aberta?2.75:2.55,d/2+.1),t*1.1]);
     for(const jx of[-w/2+1.4,w/2-1.4])if(Math.abs(jx-pv)>1.7){L.jan.push([caixa(.9,1.2,.08),em(B,jx,1.8,d/2+.03),1]);L.ped.push([caixa(1.15,.16,.3),em(B,jx,1.16,d/2+.1),t]);}
-    for(let fl=0;fl<Math.floor((h-4.2)/3);fl++)for(let jx=-w/2+1.5;jx<w/2-1;jx+=2.4){if(c.tipo==='selos'&&fl>0&&Math.abs(jx)<6.2)continue;L.jan.push([caixa(.8,1.25,.08),em(B,jx,5.5+fl*3.1,d/2+.03),1]);L.ped.push([caixa(1.05,.14,.28),em(B,jx,4.85+fl*3.1,d/2+.09),t]);}
+    for(let fl=0;fl<Math.floor((h-4.2)/3);fl++)for(let jx=-w/2+1.5;jx<w/2-1;jx+=2.4){if(c.tipo==='basilica'&&fl>0&&Math.abs(jx)<6.2)continue;L.jan.push([caixa(.8,1.25,.08),em(B,jx,5.5+fl*3.1,d/2+.03),1]);L.ped.push([caixa(1.05,.14,.28),em(B,jx,4.85+fl*3.1,d/2+.09),t]);}
     /* letreiro de ofício pendurado em ferro, de lado para a rua */
     if(!c.aberta&&c.tipo!=='armazem'&&R()<.55){L.fer.push([caixa(.05,.05,1),em(B,pv+1.1,3.4,d/2+.5),1]);L.mad.push([caixa(.06,.6,.8),em(B,pv+1.1,3,d/2+.7),r_(.3,.6)]);}
     if(c.tipo==='armazem'){L.mad.push([caixa(3.6,3.8,.16),em(B,0,1.9,d/2+.05),.4]);L.fer.push([caixa(.06,.06,1.4),em(B,0,8.2,d/2+.7),1],[new T3.CylinderGeometry(.18,.18,.3,10),em(B,0,7.6,d/2+1.3,0,0,Math.PI/2),1]);}
     return B;};
   for(const c of CASAS)casa(c);
-  /* a fachada da Casa dos Selos: sete discos de bronze sobre a porta; o sétimo é pedra lisa */
+  /* a fachada da Basílica de Aurelia: sete discos de bronze sobre a porta; o sétimo é pedra lisa */
   {const c=SELO,B=base(c.u,c.v,H0,ang(c.du,c.dv)),d=c.d;
    for(let k=0;k<7;k++){const x=(k-3)*1.5,ge=new T3.CylinderGeometry(.55,.55,.12,20);(k<6?L.bro:L.ped).push([ge,em(B,x,8.6,d/2+.08,Math.PI/2),k<6?1:.95]);}
    L.ped.push([caixa(11.5,.3,.5),em(B,0,7.75,d/2+.15),1],[caixa(11.5,.3,.5),em(B,0,9.45,d/2+.15),1]);
@@ -73367,11 +73373,11 @@ const V8dom=[];
       L.bro.push([new T3.LatheGeometry([[.03,1.3],[.4,1.25],[.6,1.0],[.68,.5],[.85,.1],[1.0,0],[.9,-.02],[.6,.3],[0,1.2]].map(p=>new T3.Vector2(p[0],p[1])),18),em(B,0,t.h-3.3,0),1]);}
     else{for(let k=0;k<4;k++){const a=k*Math.PI/2;for(let j=-1;j<=1;j++)L.fer.push([caixa(.05,1.2,.05),em(B,Math.sin(a)*(l/2+.08)+Math.cos(a)*j*.18,t.h*.5,Math.cos(a)*(l/2+.08)-Math.sin(a)*j*.18,0,a,0),1]);}}}
   /* ================= JUNTAR ================= */
-  for(const[k,m]of[['ped',pedM],['ard',ardM],['piso',pisoM],['mad',madF],['fer',ferM],['jan',janM],['bro',bronzeM],['pano',panoM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'selos');scene.remove(o);o.userData.keep=true;raiz.add(o);}
+  for(const[k,m]of[['ped',pedM],['ard',ardM],['piso',pisoM],['mad',madF],['fer',ferM],['jan',janM],['bro',bronzeM],['pano',panoM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'aurelia');scene.remove(o);o.userData.keep=true;raiz.add(o);}
   const luzD=new T3.PointLight(0xffb060,0,16,1.6);raiz.add(luzD);
   /* ================= O CÂMBIO ================= */
   {const c=CASAS.find(q=>q.id==='cambio'),[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
-   {addInteract('vila',x,z,3.2,'Comprar 5 créditos de Sete Selos',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
+   {addInteract('vila',x,z,3.2,'Comprar 5 créditos de Aurelia',()=>flashPrompt(sis.trocarMoeda('credito',5,true)),{cond:()=>S.dentro===c});
      addInteract('vila',x,z,3.2,'Vender os créditos',()=>flashPrompt(sis.trocarMoeda('credito',player.moedas.credito||0,false)),{cond:()=>S.dentro===c&&(player.moedas.credito||0)>0});}}
   /* ================= O PORTÃO À NOITE ================= */
   {const[x,z]=mundo(M.u0-2.5,0);
@@ -73390,28 +73396,28 @@ const V8dom=[];
     const hi=Math.floor(h);if(horaV<0)horaV=hi;if(hi!==horaV){horaV=hi;if(d<900)toca(hi%12||12);}
     for(let i=sino.length-1;i>=0;i--){sino[i]-=dt;if(sino[i]<=0){sino.splice(i,1);const f=Math.max(.06,1-d/900);bellTone(146,2.6,.32*f);}}};
   /* ================= GUARDAR ================= */
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),seteSelos:{divida:S.divida||0}});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);S.divida=+(d&&d.seteSelos&&d.seteSelos.divida)||0;};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),aurelia:{divida:S.divida||0}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);S.divida=+(d&&d.aurelia&&d.aurelia.divida)||0;};
 }
 
-/* ---------- V8.25c — SETE SELOS: A GENTE E A HORA CERTA ----------
+/* ---------- V8.25c — AURELIA: A GENTE E A HORA CERTA ----------
    Aqui manda o relógio da torre e o livro da guarda. A praça abre às sete e fecha às
    oito da noite; a guarda troca às dez e meia, quando o portão fecha. Quem deve dorme no
    banco de fora. Mesmo formato do elenco da vila (35b); o caminho é uma grade sobre a cidade. */
 {
-  const G=V8.GENTE,E=V8.corpoDe,C=V8.selos,{mundo,local,M,BANCO,SELO}=C,hyp=Math.hypot;
+  const G=V8.GENTE,E=V8.corpoDe,C=V8.aurelia,{mundo,local,M,BANCO,SELO}=C,hyp=Math.hypot;
   const casa=id=>C.CASAS.find(c=>c.id===id)||C.CASAS.find(c=>c.id.startsWith(id));
   const N={
-  eufemia:{casa:'ra1',n:'Eufêmia Balança',a:'a Primeira Cadeira',c:'a senhora de luvas que nunca tira',i:63,f:1,m:'Casa dos Selos',o:'preside a mesa dos sete, que tem seis',r:{honorio:'confia a chave a ele e as contas a ninguém',vascocapa:'paga a capa dele'},j:'Fala em percentuais, mesmo de tempo e de gente.',h:'A balança é do bisavô dela, que assinou o primeiro contrato da cidade com tinta e cera.',v:{fem:1,dress:1,cloak:1,c1:0x3a3a44,hairLen:.25},
-   t:'Seja bem-vindo a Sete Selos. Tudo aqui tem preço; inclusive o bem-vindo.',d:['Seis selos decidem. O sétimo apenas existe. É o mais caro dos sete.','A vila nos vende barato. Nós revendemos caro. Chama-se civilização.','Não empresto. A cidade empresta. Eu só assino.'],u:'De noite a mesa fica posta para sete. É costume. Costumes também se pagam.',w:'Chuva? O chafariz continua seco. É contrato, não clima.',g:[11,'A cadeira do sétimo não é vazia. É reservada. Há diferença, e ela está escrita no porão.',null],k:['O sétimo selo comprou a água da cidade e a pagou com a névoa. Nós herdamos a dívida e o lucro. Não desça para ler. Ler é aceitar.'],s:null},
+  eufemia:{casa:'ra1',n:'Eufêmia Balança',a:'a Primeira Cadeira',c:'a senhora de luvas que nunca tira',i:63,f:1,m:'Basílica de Aurelia',o:'preside a mesa dos sete, que tem seis',r:{honorio:'confia a chave a ele e as contas a ninguém',vascocapa:'paga a capa dele'},j:'Fala em percentuais, mesmo de tempo e de gente.',h:'A balança é do bisavô dela, que assinou o primeiro contrato da cidade com tinta e cera.',v:{fem:1,dress:1,cloak:1,c1:0x3a3a44,hairLen:.25},
+   t:'Seja bem-vindo a Aurelia. Tudo aqui tem preço; inclusive o bem-vindo.',d:['Seis selos decidem. O sétimo apenas existe. É o mais caro dos sete.','A vila nos vende barato. Nós revendemos caro. Chama-se civilização.','Não empresto. A cidade empresta. Eu só assino.'],u:'De noite a mesa fica posta para sete. É costume. Costumes também se pagam.',w:'Chuva? O chafariz continua seco. É contrato, não clima.',g:[11,'A cadeira do sétimo não é vazia. É reservada. Há diferença, e ela está escrita no porão.',null],k:['O sétimo selo comprou a água da cidade e a pagou com a névoa. Nós herdamos a dívida e o lucro. Não desça para ler. Ler é aceitar.'],s:null},
   vascocapa:{casa:'rc1',n:'Vasco Capa-Cinza',a:'o Capitão da Guarda',c:'o homem da capa igual à de todos',i:45,m:'o portão dos Credores',o:'abre e fecha o portão e anota quem entra',r:{eufemia:'recebe dela e responde ao livro',tobiasselo:'o primeiro nome que ele anotou'},j:'Repete o seu nome em voz alta, como se já estivesse escrevendo.',h:'Entrou na guarda para pagar a dívida do pai. A dívida acabou há doze anos; ele ficou.',v:{fem:0,dress:0,cloak:1,c1:0x55585e,beard:.3,hat:'couro'},
    t:'Nome? Não precisa dizer. Eu escrevo do mesmo jeito.',d:['O portão fecha às dez e meia. Depois, quem entra assina.','Capa igual para todo mundo. Assim ninguém sabe qual de nós deixou você entrar.','Lá fora, no banco, não é castigo. É fila.'],u:'De noite o livro pesa mais que a lança.',w:'Chuva molha a tinta. Eu escrevo de novo, mais escuro.',g:[11,'Algumas noites o livro amanhece com nomes que eu não escrevi. Letra antiga, cera em cima.',null],k:['Os nomes que aparecem sozinhos são os que o porão chamou. Na semana seguinte a pessoa some do banco de fora.'],s:null},
   bartolomeu:{casa:'ra-1',n:'Bartolomeu Hora-Certa',a:'o Sineiro',c:'o velho que anda contando passos',i:68,m:'Torre do Sino',o:'acerta o relógio e bate as horas',r:{eufemia:'o único que ela não apressa'},j:'Responde a qualquer pergunta com a hora.',h:'Tirou o ponteiro de minutos do relógio aos trinta anos. Disse que a cidade não precisava saber tanto.',v:{fem:0,dress:0,cloak:1,c1:0x2e2c2a,beard:.8},
-   t:'São quase. Sempre são quase.',d:['O sino só bate hora cheia. Meia hora é coisa de quem deve.','Se o sino atrasar, os juros atrasam. Nunca atrasou.'],u:'De noite subo e escuto. Lá de baixo vem outro relógio, um tique a menos.',w:'Com chuva o bronze fala mais grave. Ninguém nota, só eu.',g:[12,'Debaixo da Casa dos Selos tem um relógio que conta para trás. Eu escuto pela pedra do chafariz.',null],k:['Quando ele chegar a zero, a dívida vence. Faltam muitos anos, mas nunca são tantos quanto parecem.'],s:null},
+   t:'São quase. Sempre são quase.',d:['O sino só bate hora cheia. Meia hora é coisa de quem deve.','Se o sino atrasar, os juros atrasam. Nunca atrasou.'],u:'De noite subo e escuto. Lá de baixo vem outro relógio, um tique a menos.',w:'Com chuva o bronze fala mais grave. Ninguém nota, só eu.',g:[12,'Debaixo da Basílica de Aurelia tem um relógio que conta para trás. Eu escuto pela pedra do chafariz.',null],k:['Quando ele chegar a zero, a dívida vence. Faltam muitos anos, mas nunca são tantos quanto parecem.'],s:null},
   honorio:{casa:'ra1',n:'Honório Chave',a:'o Guardião do Cofre',c:'o homem com seis chaves no pescoço',i:51,m:'Torre do Cofre',o:'guarda o cofre da cidade',r:{eufemia:'deve a ela o posto e o silêncio'},j:'Conta as chaves com a mão sem olhar.',h:'Foi ladrão em Salmoura. Aqui o fizeram guarda: é mais barato.',v:{fem:0,dress:0,c1:0x3c3426,beard:.2,belly:.3},
    t:'Não pergunte o que tem no cofre. Pergunte o que falta.',d:['Seis chaves, seis cadeiras. A sétima fechadura não tem chave. Tem cera.','O cofre está cheio de papel. Papel vale mais que ouro aqui.'],u:'De noite o cofre estala. É a cera esfriando. Ou esquentando.',w:'Chuva não entra na torre. O medo entra.',g:[11,'A sétima fechadura não é do cofre. É da porta do porão, atrás do quadro da mesa.',null],k:['A cera do selo vazio é quente ao toque. Toda manhã. Ninguém acende nada lá embaixo.'],s:null},
   genoveva:{casa:'cambio',n:'Genoveva Ágio',a:'a Cambista',c:'a mulher da balança de prata',i:39,f:1,m:'a casa de câmbio da rua',o:'troca cobre por crédito e crédito por cobre',r:{rufino:'cobra dele o fiado de três invernos'},j:'Morde cada moeda, até as que conhece.',h:'Aprendeu a contar antes de falar. Diz que foi para não ser enganada na primeira palavra.',v:{fem:1,dress:1,c1:0x4a3a50,hairLen:.2},
-   t:'Crédito vale catorze de cobre. Comprado, vale quinze. Vendido, doze. A diferença sou eu.',d:['O crédito de Sete Selos vale em qualquer lugar que tenha medo de nós.','Cobre é metal. Crédito é promessa. Promessa pesa menos e rende mais.'],u:'De noite eu conto o que entrou. Sempre falta um crédito. Sempre o mesmo.',w:'Chuva? A praça esvazia e eu fecho mais cedo. Juros não molham.',g:[10,'Um crédito por noite some do caixa. No livro, ao lado, alguém escreve «pago ao sétimo».',null],k:['Faço a conta desde menina. O sétimo já recebeu mais do que a cidade inteira vale.'],s:null},
+   t:'Crédito vale catorze de cobre. Comprado, vale quinze. Vendido, doze. A diferença sou eu.',d:['O crédito de Aurelia vale em qualquer lugar que tenha medo de nós.','Cobre é metal. Crédito é promessa. Promessa pesa menos e rende mais.'],u:'De noite eu conto o que entrou. Sempre falta um crédito. Sempre o mesmo.',w:'Chuva? A praça esvazia e eu fecho mais cedo. Juros não molham.',g:[10,'Um crédito por noite some do caixa. No livro, ao lado, alguém escreve «pago ao sétimo».',null],k:['Faço a conta desde menina. O sétimo já recebeu mais do que a cidade inteira vale.'],s:null},
   rufino:{casa:'rc-1',n:'Rufino Fiado',a:'o Tecelão',c:'o homem de mangas de três cores',i:44,m:'a banca de panos da praça',o:'vende tecido tingido a crédito',r:{genoveva:'deve a ela o que nunca vai pagar',clarisse:'divide a banca e a sombra'},j:'Mede tudo em palmos, até as conversas.',h:'Tinge com as cores dos seis selos. O sétimo pano, cinza, ninguém compra.',v:{fem:0,dress:0,c1:0x6a2a20,beard:.3},
    t:'Tecido bom não se paga. Se deve. É mais elegante.',d:['Pele e lã, só da vila. Daqui sai pano, não ovelha.','O cinza é da guarda. Ou de quem vai entrar para ela.'],u:'De noite dobro os panos e conto os palmos. Sempre sobra um.',w:'Chuva desbota o pano barato. O meu não. O meu desbota com o tempo.',g:[11,'Vendi um pano cinza a um homem que pagou em moeda antiga, com cera em vez de cunho.',null],k:['A cera tinha um círculo liso. O sétimo. Desde então o pano cinza volta para a banca sozinho, dobrado.'],s:null},
   clarisse:{casa:'rc1',n:'Clarisse Vidro',a:'a Vidreira',c:'a moça que olha você através de um copo',i:29,f:1,m:'a banca de vidros da praça',o:'sopra e vende vidro',r:{rufino:'aguenta a falação dele pela sombra da banca'},j:'Põe tudo contra a luz antes de responder.',h:'Veio de Ferrugal por causa do fogo. Ficou aqui por causa do preço.',v:{fem:1,dress:0,c1:0x2a4a5a,hairLen:.15},
@@ -73436,12 +73442,12 @@ const V8dom=[];
    anselmo:c=>[P(8,0,26.3,'trabalho',0,-1),P(12.4,-22,8,'posto',0,-1),P(14,0,26.3,'trabalho',0,-1),D(19,c)],
    tobiasselo:c=>[P(5.8,-52,1.1,'posto',1,0),P(10,-30,-1.1,'posto',-1,0),P(14,-62,1.1,'posto',1,0),P(21.2,BANCO.u,BANCO.v-1.2,'trabalho',0,1)],/* a noite é no banco de fora */
    iris:c=>[P(7.5,-4,-7,'posto',0,1),P(9,20,20,'posto',-1,0),P(10.5,-60,5,'posto',0,-1),P(12,30,-2,'posto',-1,0),P(14.5,-14,22,'posto',0,-1),D(18.5,c)]};
-  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Sete Selos) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.sel=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Aurelia) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.sel=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
     if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.sel=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
   /* ================= CAMINHO: GRADE SOBRE A CIDADE ================= */
   const CL=.8,Uo=M.u0-24,Vo=M.v0-2,NU=Math.ceil((M.u1+2-Uo)/CL),NV=Math.ceil((M.v1-M.v0+4)/CL);let livre=null;
   const idx=(u,v)=>{const a=Math.round((u-Uo)/CL),b=Math.round((v-Vo)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>Uo+(i%NU)*CL,cv=i=>Vo+(i/NU|0)*CL;
-  const mapa=()=>{livre=new Uint8Array(NU*NV);const p=new T3.Vector3(),g=C.G.fechado;C.G.fechado=false;for(let i=0;i<livre.length;i++){const u=cu(i),v=cv(i);if(u<M.u0&&Math.abs(v)>12)continue;const[x,z]=mundo(u,v);p.set(x,0,z);V8.selosBate(p,.36);if(hyp(p.x-x,p.z-z)>.02)continue;livre[i]=1;}C.G.fechado=g;};
+  const mapa=()=>{livre=new Uint8Array(NU*NV);const p=new T3.Vector3(),g=C.G.fechado;C.G.fechado=false;for(let i=0;i<livre.length;i++){const u=cu(i),v=cv(i);if(u<M.u0&&Math.abs(v)>12)continue;const[x,z]=mundo(u,v);p.set(x,0,z);V8.aureliaBate(p,.36);if(hyp(p.x-x,p.z-z)>.02)continue;livre[i]=1;}C.G.fechado=g;};
   const perto=(u,v)=>{const i=idx(u,v);if(i<0)return-1;if(livre[i])return i;let b=-1,bd=1e9;for(let a=-6;a<=6;a++)for(let c=-6;c<=6;c++){const j=i+a+c*NU;if(j>=0&&j<livre.length&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;b=j;}}return b;};
   const reto=(a,b)=>{const u0=cu(a),v0=cv(a),u1=cu(b),v1=cv(b),n=Math.ceil(hyp(u1-u0,v1-v0)/.3);for(let i=1;i<=n;i++){const j=idx(u0+(u1-u0)*i/n,v0+(v1-v0)*i/n);if(j<0||!livre[j])return false;}return true;};
   V8.rotaSel=(x0,z0,x1,z1)=>{if(!livre)mapa();const[a0,b0]=local(x0,z0),[a1,b1]=local(x1,z1),s=perto(a0,b0),f=perto(a1,b1);if(s<0||f<0)return null;
@@ -73456,18 +73462,18 @@ const V8dom=[];
   C.gente=Object.keys(E).filter(id=>E[id].sel).map(id=>E[id]);
 }
 
-/* ---------- V8.25d — SETE SELOS: O PORÃO DOS CONTRATOS ----------
+/* ---------- V8.25d — AURELIA: O PORÃO DOS CONTRATOS ----------
    Atrás da mesa dos sete, uma porta com a sétima fechadura, que não tem chave: tem cera.
    Embaixo, as estantes dos contratos da cidade, o relógio que conta para trás e a mesa
    de baixo, com a cadeira do sétimo. O contrato maior pede uma assinatura no lugar dele.
    Quem assina herda a cadeira e a dívida; quem quebra o selo acorda quem a guarda.
    O porão é zona própria, 16 m abaixo do chão, como a cripta e a masmorra. */
 {
-  const S=V8.selos,{H0,SELO,mundo,local,ang,CHAF,M}=S,hyp=Math.hypot,NOME='O Sétimo Selo',ID='setimoSelo';
+  const S=V8.aurelia,{H0,SELO,mundo,local,ang,CHAF,M}=S,hyp=Math.hypot,NOME='O Sétimo Selo',ID='setimoSelo';
   const Z='porao',cx=1210,cz=-256,fy=-16,W=26,D=18,HH=5.6;
   ZONES[Z]={name:'O Porão dos Contratos',sub:'ler é aceitar',fy,cx,cz};wallsByZone[Z]=[];
   {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy:_f(zone,x,z);};}
-  /* ================= A CASA DOS SELOS POR DENTRO ================= */
+  /* ================= A BASÍLICA DE AURELIA POR DENTRO ================= */
   const madM=woodD,panoM=new T3.MeshStandardMaterial({color:0x5a5c62,roughness:1});
   const cera=new T3.MeshStandardMaterial({color:0x7a1612,roughness:.35,emissive:0x2a0402,emissiveIntensity:.4});
   const papel=new T3.MeshStandardMaterial({color:0xcfc6ad,roughness:.95});
@@ -73498,9 +73504,9 @@ const V8dom=[];
   torchAt(Z,cx-8,cz-D/2+1.2);torchAt(Z,cx+2,cz+D/2-1.2);torchAt(Z,cx+9,cz-D/2+1.2);candleCluster(Z,cx+6.3,cz+1.4,5);
   lorePlaque(Z,cx-10.5,cz+3,'Gravado na pedra: «Os sete compram da névoa a água da cidade. Seis pagam em moeda. O sétimo paga em nome. Quando faltar o nome, paga a cidade.»');
   /* ================= DESCER E SUBIR ================= */
-  const dentroSelos=()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>SELO.u+SELO.hu-3&&u<SELO.u+SELO.hu&&Math.abs(v)<2.4;};
+  const dentroBasilica=()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>SELO.u+SELO.hu-3&&u<SELO.u+SELO.hu&&Math.abs(v)<2.4;};
   {const[x,z]=mundo(SELO.u+SELO.hu-1.3,0);addInteract('vila',x,z,2.2,'Quebrar a cera e descer ao porão',()=>{if(!A.desceu){A.desceu=1;flashPrompt('A cera está morna. Cede sob o polegar, como se esperasse.');}teleport(Z,cx-W/2+3.2,cz-2.8,Math.PI/2);},{cond:()=>S.dentro===SELO});}
-  addInteract(Z,cx-W/2+2.2,cz-3.6,2.4,'Subir para a Casa dos Selos',()=>{if(A.fase>0)return flashPrompt('Eles cobram antes de você chegar na escada.');const[x,z]=mundo(SELO.u+SELO.hu-2.4,1.5);teleport('vila',x,z,ang(-1,0));});
+  addInteract(Z,cx-W/2+2.2,cz-3.6,2.4,'Subir para a Basílica de Aurelia',()=>{if(A.fase>0)return flashPrompt('Eles cobram antes de você chegar na escada.');const[x,z]=mundo(SELO.u+SELO.hu-2.4,1.5);teleport('vila',x,z,ang(-1,0));});
   /* ================= ESTADO ================= */
   const A=S.porao={fase:0,e:null,mais:[],fim:0,assinou:0,desceu:0,cd:0};
   const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
@@ -73518,14 +73524,14 @@ const V8dom=[];
   const fim=()=>{const e=A.e;A.e=null;A.fase=0;A.fim=gameDay||1;A.mais.forEach(tira);A.mais=[];if(e)setTimeout(()=>tira(e),2500);agua.visible=true;selo.visible=false;
     setTimeout(()=>showDialogue(NOME,'A capa cai vazia sobre a cadeira da cabeceira. Dentro dela só tem cera, que escorre pela mesa e apaga as letras do contrato, uma por uma, de baixo para cima. Lá em cima, longe, alguma coisa corre pela pedra: água, nas sete canaletas.'),1200);
     V8.lembra&&V8.lembra('eufemia','o sétimo selo foi quebrado e a cidade não tem mais seguro',4);V8.lembra&&V8.lembra('tobiasselo','a água voltou e a dívida sumiu do livro',4);V8.lembra&&V8.lembra('iris','a sétima canaleta agora leva água',3);
-    V8.espalha&&V8.espalha('Em Sete Selos, o chafariz seco voltou a correr.','Dizem que alguém desceu no porão dos contratos e quebrou o sétimo selo. A água voltou; os juros, ninguém sabe.');};
+    V8.espalha&&V8.espalha('Em Aurelia, o chafariz seco voltou a correr.','Dizem que alguém desceu no porão dos contratos e quebrou o sétimo selo. A água voltou; os juros, ninguém sabe.');};
   const acorda=()=>{A.fase=1;selo.material.emissiveIntensity=1.4;
     A.e=devedor(cx+8,cz,{hp:900,dmg:26,speed:2.1,souls:3200,boss:true,bossId:ID,name:NOME,scale:1.35,armor:0x6a1410,cloth:0x2a0806,onDeath:fim});
     A.mais=[devedor(cx-2,cz-6),devedor(cx-2,cz+6)];
     showDialogue(NOME,'O selo da parede racha ao meio e a cera escorre até o chão. Da cadeira da cabeceira levanta-se alguém que não estava lá: capa vermelha, rosto liso como um disco sem sinal. Das estantes saem dois de capa cinza, com a dívida escrita nas mãos.');bellTone(70,3,.4);camShake=Math.max(camShake,.4);};
   addInteract(Z,cx+4.6,cz,2.2,'Ler o contrato da cidade',()=>showDialogue('O contrato da cidade','Sete parágrafos. Seis assinados com cunho de bronze. No sétimo: «O signatário abaixo assume a cadeira, o lucro e a dívida, e responde pela água da cidade perante a névoa.» A linha da assinatura está em branco, e a pena ao lado está molhada.'),{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   addInteract(Z,cx+5.2,cz+.8,2.2,'Assinar no lugar do sétimo',()=>{A.assinou=gameDay||1;player.moedas&&(player.moedas.credito=(player.moedas.credito||0)+40);typeof addKarma==='function'&&addKarma(-10,'Assinou no lugar do sétimo.');
-    showDialogue('A assinatura','A tinta afunda no papel como em água. A cera da parede amolece e assume um sinal novo: o seu. Lá em cima, as seis cadeiras sabem antes de você subir. Quarenta créditos de Sete Selos aparecem na sua bolsa. O chafariz continua seco.');
+    showDialogue('A assinatura','A tinta afunda no papel como em água. A cera da parede amolece e assume um sinal novo: o seu. Lá em cima, as seis cadeiras sabem antes de você subir. Quarenta créditos de Aurelia aparecem na sua bolsa. O chafariz continua seco.');
     V8.lembra&&V8.lembra('eufemia','assinou no lugar do sétimo',5);V8.lembra&&V8.lembra('tobiasselo','agora o sétimo tem nome',3);},{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   addInteract(Z,cx+W/2-1.6,cz,2.6,'Quebrar o sétimo selo',()=>{if(A.cd>0)return flashPrompt('A cera ainda está mole. Espere esfriar.');acorda();},{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   /* ================= TEMPO ================= */
@@ -73535,8 +73541,8 @@ const V8dom=[];
     if(A.fase>0){if(player.dead||player.zone!==Z){some(player.dead?null:'Atrás de você, a cera fecha de novo a fechadura.');selo.material.emissiveIntensity=.4;return;}
       const e=A.e;if(e&&A.fase===1&&e.hp/e.maxHp<=.5){A.fase=2;A.mais.push(devedor(cx-8,cz-4),devedor(cx-8,cz+4));showDialogue(NOME,'Ele bate com o punho na mesa, sete vezes. Das estantes descem mais dois, de capa igual, e você reconhece um deles: dorme no banco de fora.');camShake=Math.max(camShake,.4);}}};
   /* ================= GUARDAR ================= */
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),seteSelosPorao:{fim:A.fim,assinou:A.assinou,desceu:A.desceu}});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.seteSelosPorao||{};A.fim=+q.fim||0;A.assinou=+q.assinou||0;A.desceu=+q.desceu||0;agua.visible=!!A.fim;selo.visible=!A.fim;if(A.fase)some(null);};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),aureliaPorao:{fim:A.fim,assinou:A.assinou,desceu:A.desceu}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.aureliaPorao||{};A.fim=+q.fim||0;A.assinou=+q.assinou||0;A.desceu=+q.desceu||0;agua.visible=!!A.fim;selo.visible=!A.fim;if(A.fase)some(null);};
 }
 
 /* ---------- V8.26b — DERRADEIRA: A OBRA ----------
@@ -73734,7 +73740,7 @@ const V8dom=[];
    segunda não entrou na cidade, subiu direto para o campanário. De dia ele desce e espera.
    A cidade jurou abrir a porta para todo devolvido, e por isso não pode decidir por ele.
    Quem vem de fora decide: recebê-lo (levar a corda para a igreja e deixá-lo tocar a nota
-   certa uma última vez) ou deitá-lo de vez. Zona própria, como o porão de Sete Selos. */
+   certa uma última vez) ou deitá-lo de vez. Zona própria, como o porão de Aurelia. */
 {
   const C=V8.derradeira,{H0,TORRE,IG,mundo,local,ang}=C,NOME='Ambrósio, o Sineiro que Voltou Duas Vezes',ID='ambrosio';
   const Z='criptaSino',cx=1280,cz=-256,fy=-16,W=12,D=30,HH=7;
@@ -74303,7 +74309,7 @@ const V8dom=[];
 }
 
 /* ---------- V8.88s — AS CASAS DE QUEM MORA, POR DENTRO, NAS CIDADES ----------
-   Ferrugal, Sete Selos, Derradeira e Ukhumar abriam só os prédios da história. Agora a casa de cada
+   Ferrugal, Aurelia, Derradeira e Ukhumar abriam só os prédios da história. Agora a casa de cada
    morador também abre (marcada em 16c, 16e, 16g e 16i; parede com vão em 88g, 88j, 88m e 88p, que
    também acendem a luz de dentro). Aqui: cama, mesa e banco, baú e prateleira, que seguram
    o passo, e quem mora ali aparece em casa quando a rotina recolheu e você entra, e conversa.
@@ -74311,7 +74317,7 @@ const V8dom=[];
 {
   const hyp=Math.hypot,pano=new T3.MeshStandardMaterial({color:0x5a4c3c,map:texCloth,roughness:1}),barroM=new T3.MeshStandardMaterial({color:0x7a5a42,roughness:.95}),ferroM=new T3.MeshStandardMaterial({color:0x2c2a28,roughness:.6,metalness:.5});
   const Q=[];V8.cidadesDentro=Q;let aqui=null;V8.casaCidadeAqui=()=>aqui;
-  for(const[fl,C]of[['fer',V8.ferrugal],['sel',V8.selos],['der',V8.derradeira],['ukh',V8.ukhumar]]){if(!C)continue;
+  for(const[fl,C]of[['fer',V8.ferrugal],['sel',V8.aurelia],['der',V8.derradeira],['ukh',V8.ukhumar]]){if(!C)continue;
     const L={m:[],d:[],p:[],b:[]};
     for(const c of C.CASAS){if(!c.morada||!c.porta)continue;
       const[cx,cz]=C.mundo(c.u,c.v);let fx=c.porta.x-cx,fz=c.porta.z-cz;const l=hyp(fx,fz);fx/=l;fz/=l;const rx=fz,rz=-fx,ry=Math.atan2(fx,fz);
@@ -74468,7 +74474,7 @@ const V8dom=[];
   const noMuro=(x,z)=>MUROS.some(P=>P.some((p,i)=>i&&seg(x,z,...P[i-1],...p)<1.1))||TORRES.some(t=>hyp(t[0]-x,t[1]-z)<t[2]+1.2);
 
   /* ================= SEIS PORTÕES, SEIS JEITOS ================= */
-  const NOME={catedral:'A Catedral',ferrugal:'Ferrugal',selos:'Sete Selos',derradeira:'Derradeira',salmoura:'Salmoura',ukhumar:'Ukhumar'},ids=Object.keys(NOME);
+  const NOME={catedral:'St. Cuthbert',ferrugal:'Ferrugal',aurelia:'Aurelia',derradeira:'Derradeira',salmoura:'Salmoura',ukhumar:'Ukhumar'},ids=Object.keys(NOME);
   const placaT=tela(512,768,()=>{}),pinta=()=>{const g=placaT.image.getContext('2d');g.fillStyle='#6b5a43';g.fillRect(0,0,512,768);for(let i=0;i<900;i++){g.fillStyle=`rgba(${R()<.5?'30,22,14':'150,130,100'},${R()*.16})`;g.fillRect(R()*512,R()*768,60+R()*200,1+R()*2);}
     g.textAlign='center';g.textBaseline='middle';ids.forEach((k,i)=>{const y=i*128+66;g.font='400 66px Cinzel, "Alegreya SC", serif';g.lineWidth=5;g.strokeStyle='rgba(190,165,125,.35)';g.strokeText(NOME[k],256,y+2);g.fillStyle='#1b120b';g.fillText(NOME[k],256,y);});placaT.needsUpdate=true;};
   placaT.colorSpace=T3.SRGBColorSpace;pinta();if(document.fonts&&document.fonts.load)document.fonts.load('400 66px Cinzel').then(pinta,()=>{});
@@ -74484,7 +74490,7 @@ const V8dom=[];
     const pende=(a,y,s)=>{const p=pe(a,0,y),l=.26;em(p.x,p.z,ferF).push([new T3.CylinderGeometry(.012,.012,l,5),M4(p.x,y-l/2,p.z),.5]);sino(p.x,y-l,p.z,s);};
     if(g.id==='salmoura'){const topo=Math.max(h_(...P(-H)),h_(...P(H)))+3.1,ate=a=>pilar(a,topo-h_(...P(a)),1.15),t=Math.min(ate(-H),ate(H));viga(-H-.5,H+.5,t+.14,t+.14,.30,.32,-.28);viga(-H-.5,H+.5,t+.14,t+.14,.30,.32,.28);for(let a=-H;a<=H+.01;a+=H/2)pau(mad,pe(a,-1.0,t+.34),pe(a,1.0,t+.34),.16,.14,.8,{lado});
       for(const s of[-1,1])for(let i=0;i<5;i++)pau(mad,pe(-H-.7,s*(.98-i*.22),t+.42+i*.15),pe(H+.7,s*(.98-i*.22),t+.42+i*.15+r_(-.02,.02)),.27,.045,r_(.5,.8),{lado:V(fx*s,-.68,fz*s).normalize(),n:5});pende(0,t,2.3);for(const s of[-1,1]){const p=pe(s*(H-.62),0,t-.55);lampiao(p.x,p.y,p.z,g.ry);}}
-    else if(g.id==='selos'){const t=pilar(H,3.5,1.1);pilar(-H,1.5,1.1);viga(H+.4,-H*.1,t+.14,t+.02);pau(mad,pe(-H+.3,.1,h_(...P(-H))+1.2),pe(-H*.05-.2,.5,h_(g.x,g.z)+3.0),.26,.28,.7,{lado:V(0,1,0),e:.025});pende(H*.35,t,1.7);const p=pe(H-.62,0,t-.5);lampiao(p.x,p.y,p.z,g.ry);}
+    else if(g.id==='aurelia'){const t=pilar(H,3.5,1.1);pilar(-H,1.5,1.1);viga(H+.4,-H*.1,t+.14,t+.02);pau(mad,pe(-H+.3,.1,h_(...P(-H))+1.2),pe(-H*.05-.2,.5,h_(g.x,g.z)+3.0),.26,.28,.7,{lado:V(0,1,0),e:.025});pende(H*.35,t,1.7);const p=pe(H-.62,0,t-.5);lampiao(p.x,p.y,p.z,g.ry);}
     else if(g.id==='ferrugal'){poste(-H,3.5,.36);poste(H,3.5,.36);viga(-H-.55,H+.55,y0+3.42,y0+3.36,.30,.34);for(const s of[-1,1]){pau(mad,pe(s*H,0,y0+2.5),pe(s*(H-.95),0,y0+3.3),.17,.15,.8,{lado:V(0,1,0)});const p=pe(s*H,0,0);for(const y of[.9,1.9,2.9])em(p.x,p.z,ferF).push([new T3.BoxGeometry(.42,.07,.42),M4(p.x,y0+y,p.z,0,g.ry),.7]);
         for(let i=0;i<11;i++){const u=i/10,a=s*mix(H-.2,.45,u),c=pe(a,.0,y0+3.2-.9*Math.sin(u*3.1416)*.8);em(c.x,c.z,ferF).push([new T3.TorusGeometry(.055,.014,5,10),M4(c.x,c.y,c.z,0,g.ry+(i%2)*1.57,.6),.6]);}}pende(0,y0+3.26,1.5);const p=pe(H-.5,0,y0+3.05);lampiao(p.x,p.y,p.z,g.ry);}
     else if(g.id==='derradeira'){poste(-H,3.1,.28);poste(H,2.9,.28);viga(-H-.7,H+.5,y0+3.05,y0+2.85,.24,.26);for(let i=0;i<6;i++)pende(mix(-H+.45,H-.45,i/5),y0+2.95-.1*i/5-(i%2)*.16,r_(.6,1.05));const p=pe(-H+.5,0,y0+2.8);lampiao(p.x,p.y,p.z,g.ry);}
@@ -74779,7 +74785,7 @@ herbario:{
 }
 
 /* ---------- V8.29 — A IGREJA DE ST. CUTHBERT (fase 4: massa e silhueta) ----------
-   No lugar da capela de caixa e da fachada da Catedral Sitiada, a igreja inteira:
+   No lugar da capela de caixa e da fachada da catedral antiga, a igreja inteira:
    torre sineira sobre o portal, nave alta com naves laterais e arcobotantes, transepto,
    coro e abside, que atravessa o anel de sinos e vira parte da defesa contra a névoa.
    Esta fase decide só forma, tamanho e lugar. Pedra entalhada, vitral, portal, sino e interior
@@ -75114,7 +75120,7 @@ herbario:{
     if(mex){pos.x=u;pos.z=Z0-v;}};
   const _cbI=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cbI&&_cbI(x,y,z))return true;const u=x,v=Z0-z;if(Math.abs(u)>16||v<-3||v>53)return false;
     if(dentroI(player.pos.x,Z0-player.pos.z))return!dentroI(u,v)||y>FL+12.6;return distC(x,z)<-.2&&y<FL+HN+6;};
-  /* o que era da Catedral Sitiada e da capela velha, e a descida à cripta que vem para a escada */
+  /* o que era da catedral antiga e da capela velha, e a descida à cripta que vem para a escada */
   for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(it.zone!=='vila'||distC(it.x,it.z)>2.5)continue;if(/cripta/i.test(it.label)){it.x=X((ESC.u0+ESC.u1)/2);it.z=Zv(ESC.v0+.6);it.r=1.8;it.label='Descer à cripta';continue;}
     if(/catedral|vitral|barricad|capela/i.test(it.label))interactables.splice(i,1);}
   /* velas votivas: três bandejas de areia ao pé dos degraus do presbitério, onde a Benzedeira manda acender */
@@ -75415,13 +75421,13 @@ sistemas:{
 
   /* ================= 1. PRAÇAS: SOBRA, FALTA, ESTAÇÃO, REPUTAÇÃO =================
      Cada cidade tem o que produz (sobra: barato) e o que lhe falta (caro).
-     Ferrugal, Sete Selos, Derradeira e Ukhumar ainda não existem no chão:
+     Ferrugal, Aurelia, Derradeira e Ukhumar ainda não existem no chão:
      a tabela já vale como regra e entra em vigor quando a cidade existir. */
   const PRACAS={
-    vila:{nome:'Vila da Neblina',sobra:/^(g:)?(pele|pena|osso|melDeSino|resina)/,falta:/^(g:)?(sal|peixe|ferro|gema)/,base:1},
+    vila:{nome:'Aldermere',sobra:/^(g:)?(pele|pena|osso|melDeSino|resina)/,falta:/^(g:)?(sal|peixe|ferro|gema)/,base:1},
     salmoura:{nome:'Salmoura',sobra:/^(g:)?(peixe|sal|salsaAgua|palida)/,falta:/^(g:)?(ferro|madeira|grao|pele)/,base:1.02},
     ferrugal:{nome:'Ferrugal',sobra:/^(g:)?(ferro|carvao|pedra)/,falta:/^(g:)?(peixe|sal|grao|melDeSino)/,base:1.05},
-    seteSelos:{nome:'Sete Selos',sobra:/^(g:)?(tecido|vinho|gema|especiaria)/,falta:/^(g:)?(residuo|sinoPartido)/,base:1.12},
+    aurelia:{nome:'Aurelia',sobra:/^(g:)?(tecido|vinho|gema|especiaria)/,falta:/^(g:)?(residuo|sinoPartido)/,base:1.12},
     derradeira:{nome:'Derradeira',sobra:/^(g:)?(osso|pena|residuo)/,falta:/^(g:)?(sal|ferro|grao|remedio|peixe)/,base:1.18},
     ukhumar:{nome:'Ukhumar',sobra:/^(g:)?(pedra|pigmento|palida)/,falta:/^(g:)?(peixe|grao|madeira)/,base:1.08}};
   const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},degelo:{peixe:.9,sal:.9},cinzas:{erva:1.1}};
@@ -75448,10 +75454,10 @@ sistemas:{
   const pracaAtual=()=>player.pos.z>1900?'salmoura':'vila';
 
   /* ================= 2. MOEDAS LOCAIS =================
-     Alma em Derradeira, crédito em Sete Selos, presente em Ukhumar.
+     Alma em Derradeira, crédito em Aurelia, presente em Ukhumar.
      Cobre continua a moeda da vila e de Salmoura. Câmbio com ágio, no save. */
   player.moedas=player.moedas||{alma:0,credito:0,presente:0};
-  const MOEDAS={alma:{nome:'almas',cidade:'derradeira',cobre:9.5},credito:{nome:'créditos de Sete Selos',cidade:'seteSelos',cobre:14},presente:{nome:'presentes de Ukhumar',cidade:'ukhumar',cobre:22}};
+  const MOEDAS={alma:{nome:'almas',cidade:'derradeira',cobre:9.5},credito:{nome:'créditos de Aurelia',cidade:'aurelia',cobre:14},presente:{nome:'presentes de Ukhumar',cidade:'ukhumar',cobre:22}};
   const cambio=(moeda,comprar)=>{const c=MOEDAS[moeda].cobre;return comprar?Math.ceil(c*1.1):Math.floor(c*.9);};
   const trocarMoeda=(moeda,n,comprar)=>{n=Math.max(0,Math.floor(n));if(!n||!MOEDAS[moeda])return'Nada a trocar.';
     const taxa=cambio(moeda,comprar);
@@ -75475,7 +75481,7 @@ sistemas:{
     {de:'vila',para:'salmoura',horas:7,base:9,ativo:true},
     {de:'salmoura',para:'vila',horas:8,base:9,ativo:true},
     {de:'salmoura',para:'derradeira',horas:11,base:16,ativo:false},
-    {de:'salmoura',para:'seteSelos',horas:14,base:24,ativo:false}];
+    {de:'salmoura',para:'aurelia',horas:14,base:24,ativo:false}];
   const mare=()=>{const h=dayCycle.hour;return h>=5&&h<9?'subindo':h>=15&&h<19?'descendo':'parada';};
   const barcoAqui=lado=>mare()!=='parada'&&((gameDay%2===0)===(lado==='vila'));
   const freteBarco=r=>r.base+Math.ceil((typeof carryWeight==='function'?carryWeight():0)*.6);
@@ -75500,7 +75506,7 @@ sistemas:{
      de casa à noite ou na névoa fechada recolhe mais cedo, e cada cidade tem
      sua hora de medo. Regra pura, sem mexer em modelo. */
   const MEDO={vila:{recolhe:20.5,nevoa:18.5},salmoura:{recolhe:21,nevoa:19},ferrugal:{recolhe:21.5,nevoa:19.5},
-    seteSelos:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18}};
+    aurelia:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18}};
   const nevoaFechada=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105||weather.cur.storm>.5;
   const horaRecolher=cidade=>{const m=MEDO[cidade]||MEDO.vila;return nevoaFechada()?m.nevoa:m.recolhe;};
   const deveRecolher=(cidade,hora)=>{const r=horaRecolher(cidade);return hora>=r||hora<4.5;};
@@ -75508,7 +75514,7 @@ sistemas:{
      (que a rotina relê a cada segundo), senão a rotina desfaz o recolher logo em seguida.
      Depois da hora de medo, ou na névoa fechada, vale a agenda da noite de cada um:
      quem é da ronda ou da taverna continua no seu posto da noite. */
-  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'seteSelos':v.der?'derradeira':v.ukh?'ukhumar':'vila';
+  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'aurelia':v.der?'derradeira':v.ukh?'ukhumar':'vila';
   const _vsN=villagerSchedule;villagerSchedule=function(v){const h=dayCycle.hour;
     if(v.isKid||v.salKid||h<12||h>=23.5||!deveRecolher(cidadeDe(v),h))return _vsN(v);
     const s=_vsN(v);if(!s||s.mode==='recolhido')return s;
@@ -76343,7 +76349,7 @@ sistemas:{
 
 /* ---------- O PRÓLOGO À BEIRA DO LUME: O SEU TOMÉ ----------
    O roteiro (docs/ROTEIRO.md, Prólogo) pede que o Velho — o Seu Tomé, do poço — seja quem acendeu
-   o lume, deixou o caldo e leva o afogado a Barathrum. Até aqui o acampamento ficava vazio.
+   o lume, deixou o caldo e leva o afogado a Aldermere. Até aqui o acampamento ficava vazio.
    Agora ele está sentado no tronco, de costas para a estrada, mexendo o fogo. Quando o afogado
    chega perto, fala sem levantar; a conversa apresenta o vale, a vila, os sinos e a névoa, e
    termina mandando seguir a estrada. Na vila, ele já está no poço: "sempre chego antes".
@@ -76364,7 +76370,7 @@ sistemas:{
     const L={
       oi:'Respira primeiro. A água devolve, mas não devolve o fôlego junto.\n\nSenta. O tronco aguenta dois, e o fogo é de quem chegar.',
       quem:'Tomé. Tomo conta do poço, lá em cima. Ninguém me pergunta o nome lá, então aproveita.\n\nFui eu que acendi o lume. Eu sabia que noite era. Todo ano eu sei.',
-      onde:'No fundo do vale, na Lagoa da Revelação. É o nome que o padre deu. O povo chama de lagoa e pronto.\n\nA estrada sobe até Barathrum, a vila dos sinos. Lá em cima tem pão, cama e gente que vai olhar torto para você. Não leva a mal: olham torto para mim faz quarenta anos.',
+      onde:'No fundo do vale, na Lagoa da Revelação. É o nome que o padre deu. O povo chama de lagoa e pronto.\n\nA estrada sobe até Aldermere, a vila dos sinos. Lá em cima tem pão, cama e gente que vai olhar torto para você. Não leva a mal: olham torto para mim faz quarenta anos.',
       sinos:'Escuta. Ouviu? Enquanto der para ouvir os sinos, você está perto de casa.\n\nDentro do anel dos sinos ninguém entra. Fora dele anda a névoa. Ela não mata quem tenta sair. Devolve. Igual a lagoa devolveu você.\n\nSe contar um sino a mais, não é nosso. Aí corre.',
       amarra:'Isso eu conto pela metade. Ninguém se amarra sozinho pelos dois pulsos, pela cintura e pelo pé. Amarraram você para ficar lá embaixo.\n\nA outra metade custa caro. Pergunta na vila quem riscou um nome numa tábua este ano. Pergunta baixinho.',
       vai:'Seca essa roupa no fogo, come do caldo enquanto está quente e desata a sua trouxa. O nó é seu; eu não mexi.\n\nDepois segue a estrada e a luz das velas. Eu fico mais um pouco com o fogo.\n\nNão se preocupa comigo. Eu sempre chego antes.'};
@@ -76402,9 +76408,9 @@ for(const x of[W/3,2*W/3]){const G=g.createLinearGradient(x-26,0,x+26,0);G.addCo
 const ln=(p,w,col=INK,fill,wob=1.4)=>{g.beginPath();p.forEach(([x,y],i)=>{const a=x+r(-wob,wob),b=y+r(-wob,wob);i?g.lineTo(a,b):g.moveTo(a,b)});if(fill){g.fillStyle=fill;g.fill()}g.strokeStyle=col;g.lineWidth=w;g.lineJoin=g.lineCap='round';g.stroke()};
 const cur=(P,n=26)=>{const o=[];for(let i=0;i<P.length-1;i++){const a=P[i-1]||P[i],b=P[i],d=P[i+1],e=P[i+2]||d;for(let k=0;k<n;k++){const t=k/n,f=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-e[j])*t*t+(3*b[j]-a[j]-3*d[j]+e[j])*t*t*t);o.push([f(0),f(1)])}}o.push(P[P.length-1]);return o};
 const km=P=>P.map(([x,z])=>[X(x),Y(z)]);
-const ROADS={Ferrugal:[[-.17,-.05],[-.55,-.35],[-.7,-.85],[-1.25,-1.0],[-1.35,-1.4],[-1.9,-1.6]],Selos:[[.18,-.03],[.7,-.3],[1.2,.05],[1.75,-.25],[2.2,-.75],[3,-.7]],Ukhumar:[[.15,.1],[.6,.5],[.7,1.05],[1.4,1.2],[1.75,1.85],[2.5,1.8],[2.9,2.4]],Salmoura:[[0,.2],[-.3,.6],[.05,1.05],[-.35,1.5],[-.1,1.95],[-.3,2.2]],Derradeira:[[-.18,.04],[-.75,.3],[-1.2,0],[-1.8,.35],[-2.3,.2],[-2.75,.75],[-3.6,.9]]};
+const ROADS={Ferrugal:[[-.17,-.05],[-.55,-.35],[-.7,-.85],[-1.25,-1.0],[-1.35,-1.4],[-1.9,-1.6]],Aurelia:[[.18,-.03],[.7,-.3],[1.2,.05],[1.75,-.25],[2.2,-.75],[3,-.7]],Ukhumar:[[.15,.1],[.6,.5],[.7,1.05],[1.4,1.2],[1.75,1.85],[2.5,1.8],[2.9,2.4]],Salmoura:[[0,.2],[-.3,.6],[.05,1.05],[-.35,1.5],[-.1,1.95],[-.3,2.2]],Derradeira:[[-.18,.04],[-.75,.3],[-1.2,0],[-1.8,.35],[-2.3,.2],[-2.75,.75],[-3.6,.9]]};
 const LEN={};for(const k in ROADS){ROADS[k]=cur(ROADS[k]);let L=0;ROADS[k].forEach((p,i,a)=>{if(i)L+=Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1])});LEN[k]=L}
-const C={Ferrugal:[-1.9,-1.6],Selos:[3,-.7],Ukhumar:[2.9,2.4],Salmoura:[-.3,2.28],Derradeira:[-3.6,.9],Vila:[0,0]};
+const C={Ferrugal:[-1.9,-1.6],Aurelia:[3,-.7],Ukhumar:[2.9,2.4],Salmoura:[-.3,2.28],Derradeira:[-3.6,.9],Vila:[0,0]};
 const all=Object.values(ROADS).flat();const dR=(x,z)=>Math.min(...all.map(p=>Math.hypot(p[0]-x,p[1]-z)));const dC=(x,z)=>Math.min(...Object.values(C).map(p=>Math.hypot(p[0]-x,(p[1]-z)*1.15)));
 /* agua */
 const lago=cur([[-1.5,2.35],[-1.2,2.05],[-.7,2.3],[-.2,2.42],[.3,2.28],[.75,2.45],[.9,2.8],[.3,3.02],[-.7,3.0],[-1.4,2.8],[-1.5,2.35]]);ln(km(lago),4,INK,'rgba(74,92,92,.42)',1);
@@ -76427,7 +76433,7 @@ const lim=(x,y,q)=>{const G=g.createRadialGradient(x,y,q*.3,x,y,q);G.addColorSto
 const P='#d3bd95',casa=(x,y,w,h,t=.6)=>{ln([[x,y],[x,y-h],[x+w/2,y-h-w*t],[x+w,y-h],[x+w,y],[x,y]],2.4,INK,P,.8);ln([[x,y-h],[x+w,y-h]],1.6,INK,null,.6)},tor=(x,y,w,h,t)=>{ln([[x,y],[x,y-h],[x+w,y-h],[x+w,y],[x,y]],2.6,INK,P,.7);t==='c'?ln([[x-3,y-h],[x+w/2,y-h-w*1.5],[x+w+3,y-h],[x-3,y-h]],2.6,INK,'#6b5238',.7):ln([[x-3,y-h],[x-3,y-h-7],[x+w/3,y-h-7],[x+w/3,y-h],[x+w*2/3,y-h],[x+w*2/3,y-h-7],[x+w+3,y-h-7],[x+w+3,y-h]],2.4,INK,P,.5)};
 let x,y;
 [x,y]=km([C.Vila])[0];lim(x,y,105);casa(x-62,y+16,30,15);casa(x+30,y+14,32,15);casa(x-44,y+42,28,14);casa(x+16,y+44,30,15);tor(x-11,y+4,22,38,'c');ln([[x,y-67],[x,y-87]],2.4);ln([[x-7,y-80],[x+7,y-80]],2.4);for(let i=0;i<20;i++){const a=i/20*6.283;g.beginPath();g.arc(x+Math.cos(a)*96,y+6+Math.sin(a)*66,4,0,7);g.fillStyle='#8a3a22';g.fill()}
-[x,y]=km([C.Selos])[0];lim(x,y,150);tor(x-24,y-14,30,84,'c');tor(x+16,y-12,22,56,'c');casa(x-74,y-4,38,30,.8);casa(x+44,y-4,40,28,.8);ln([[x-104,y+40],[x-104,y+4],[x+104,y+4],[x+104,y+40],[x-104,y+40]],3,INK,P,.8);for(let i=0;i<7;i++){const a=x-80+i*26.5;g.beginPath();g.moveTo(a-8,y+40);g.lineTo(a-8,y+24);g.arc(a,y+24,8,Math.PI,0);g.lineTo(a+8,y+40);g.fillStyle='rgba(60,38,20,.55)';g.fill();g.lineWidth=1.8;g.strokeStyle=INK;g.stroke()}tor(x-120,y+42,26,52);tor(x+94,y+42,26,52);
+[x,y]=km([C.Aurelia])[0];lim(x,y,150);tor(x-24,y-14,30,84,'c');tor(x+16,y-12,22,56,'c');casa(x-74,y-4,38,30,.8);casa(x+44,y-4,40,28,.8);ln([[x-104,y+40],[x-104,y+4],[x+104,y+4],[x+104,y+40],[x-104,y+40]],3,INK,P,.8);for(let i=0;i<7;i++){const a=x-80+i*26.5;g.beginPath();g.moveTo(a-8,y+40);g.lineTo(a-8,y+24);g.arc(a,y+24,8,Math.PI,0);g.lineTo(a+8,y+40);g.fillStyle='rgba(60,38,20,.55)';g.fill();g.lineWidth=1.8;g.strokeStyle=INK;g.stroke()}tor(x-120,y+42,26,52);tor(x+94,y+42,26,52);
 [x,y]=km([C.Ukhumar])[0];lim(x,y,150);for(const[d,h,w]of[[-92,58,40],[-38,112,60],[34,78,46],[86,48,34]]){const a=x+d,b=y+36;ln([[a-w/2,b],[a-w*.52,b-h*.55],[a-w*.3,b-h*.95],[a,b-h],[a+w*.3,b-h*.95],[a+w*.52,b-h*.55],[a+w/2,b],[a-w/2,b]],2.8,INK,'#b98e6a',1);ln([[a-w*.3,b-h*.62],[a-w*.1,b-h*.6]],3.4);ln([[a+w*.1,b-h*.6],[a+w*.3,b-h*.62]],3.4);ln([[a,b-h*.64],[a-w*.06,b-h*.4],[a+w*.07,b-h*.38]],2);ln([[a-w*.16,b-h*.24],[a+w*.16,b-h*.24]],2.2);ln([[a-w*.6,b-h*.82],[a,b-h*1.14],[a+w*.6,b-h*.82]],2.6)}
 [x,y]=km([C.Ferrugal])[0];lim(x,y,140);for(const[d,e]of[[-80,36],[-40,38],[4,36],[48,38],[-58,8],[-14,8],[32,8],[-34,-20],[10,-20]])casa(x+d,y+e,36,17,.45);for(const[d,e,h]of[[-62,-6,52],[22,-32,58],[62,12,50]]){tor(x+d,y+e,12,h,' ');g.globalAlpha=.6;ln(cur([[x+d+6,y+e-h-8],[x+d+20,y+e-h-26],[x+d+12,y+e-h-44],[x+d+34,y+e-h-62]],8),2,INK,null,1);g.globalAlpha=1}
 [x,y]=km([C.Salmoura])[0];lim(x,y,130);for(const[d,e]of[[-96,10],[-56,16],[-14,12],[30,16],[70,10]]){casa(x+d,y+e,34,16,.6);for(const k of[4,17,30])ln([[x+d+k,y+e],[x+d+k,y+e+20]],2.2)}ln([[x-110,y+18],[x+112,y+18]],2.2);tor(x+112,y+16,14,70,'c');for(const d of[-60,40]){ln([[x+d-20,y+48],[x+d-12,y+58],[x+d+14,y+58],[x+d+22,y+48],[x+d-20,y+48]],2.2,INK,P,.6);ln([[x+d,y+48],[x+d,y+30]],2)}
@@ -76438,8 +76444,14 @@ const ru=(x,z)=>{const a=X(x),b=Y(z);ln([[a-26,b],[a-26,b-32],[a-14,b-24],[a-12,
 /* nomes */
 const tx=(t,x,z,f,o=1,al='center',sp='0px')=>{g.font=f;g.textAlign=al;g.letterSpacing=sp;g.globalAlpha=o;g.lineWidth=9;g.strokeStyle='rgba(206,183,142,.82)';g.lineJoin='round';g.strokeText(t,X(x),Y(z));g.fillStyle='#2a1b12';g.fillText(t,X(x),Y(z));g.globalAlpha=1};
 const N='400 44px Cinzel',M='italic 31px Alegreya',L='italic 400 36px Alegreya';
-tx('Barathrum',0,.47,'400 46px Cinzel');tx('Sete Selos',3,-.4,N);tx('a do comércio',3,-.26,M);tx('Ukhumar',2.9,2.72,N);tx('a dos rostos',2.9,2.86,M);tx('Ferrugal',-1.9,-1.28,N);tx('a da forja',-1.9,-1.14,M);tx('Salmoura',-.3,2.68,N);tx('a do lago',-.3,2.82,M);tx('Derradeira',-3.6,1.4,N);tx('a da fronteira',-3.6,1.54,M);
+tx('Aldermere',0,.47,'400 46px Cinzel');tx('a Vila do Nevoeiro',0,.61,M);tx('Aurelia',3,-.4,N);tx('a Imperial',3,-.26,M);tx('Ukhumar',2.9,2.72,N);tx('a do Zigurate',2.9,2.86,M);tx('Ferrugal',-1.9,-1.28,N);tx('a da Forja',-1.9,-1.14,M);tx('Salmoura',-.3,2.68,N);tx('a do Sal',-.3,2.82,M);tx('Derradeira',-3.6,1.4,N);tx('a da Fronteira',-3.6,1.54,M);
 tx('Dentes Brancos',.45,-1.72,L,.85,'center','4px');tx('Mata sem Fundo',-2.75,.02,L,.85,'center','3px');tx('Planície da Cinza',2.1,-1.25,L,.85,'center','4px');tx('Brejo dos Devolvidos',-1.85,1.98,L,.85,'center','2px');tx('Terra das Pedras em Pé',3.3,1.42,L,.85,'center','2px');tx('Vale Afogado',.45,1.75,L,.85,'center','2px');tx('Círculo Ancestral',.98,.2,'italic 28px Alegreya',.9);tx('Mata do Meio',1.95,.82,L,.85);
+/* Hrafnvik, porto dos fiordes: desenhada por cima, sem mexer no sorteio do resto do mapa */
+{const s0=s,[x,y]=km([[1.62,-1.95]])[0];lim(x,y,130);casa(x-84,y+20,40,13,.95);casa(x+42,y+18,40,13,.95);
+ln([[x-17,y+22],[x-17,y-6],[x-24,y-6],[x,y-34],[x+24,y-6],[x+17,y-6],[x+17,y+22],[x-17,y+22]],2.6,INK,P,.7);ln([[x-11,y-24],[x-11,y-38],[x-17,y-38],[x,y-62],[x+17,y-38],[x+11,y-38],[x+11,y-24]],2.6,INK,P,.7);ln([[x,y-62],[x,y-82]],2.4);
+ln([[x-104,y+36],[x+104,y+36]],2.2);ln(cur([[x-40,y+34],[x-30,y+50],[x,y+56],[x+30,y+50],[x+42,y+32]],8),2.6,INK,P,.6);ln([[x+1,y+54],[x+1,y+22]],2);
+for(const[d,e]of[[-46,-66],[-30,-78],[40,-72]])ln([[x+d-8,y+e-4],[x+d,y+e],[x+d+8,y+e-5]],2,INK,null,.4);s=s0;}
+tx('Hrafnvik',1.62,-1.60,N);tx('a dos Corvos',1.62,-1.46,M);
 /* a nevoa: o que ninguem desenhou */
 for(let i=0;i<520;i++){const e=Math.floor(r(0,4)),u=R(),d=Math.pow(R(),2)*150;const a=e===0?u*W:e===1?u*W:e===2?d:W-d,b=e===0?d*.7:e===1?H-d*.7:u*H,q=r(70,170),G=g.createRadialGradient(a,b,0,a,b,q);G.addColorStop(0,'rgba(196,186,166,.17)');G.addColorStop(1,'rgba(196,186,166,0)');g.fillStyle=G;g.fillRect(a-q,b-q,2*q,2*q)}
 /* rosa, escala, titulo */
@@ -77086,7 +77098,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
   V8.junta(LP,V8.rockM,'ruinas');V8.junta(LE,V8.rockM,'ruinas');
 }
 
-/* ==== CÍRCULO ANCESTRAL (antes "Stonerange") ====
+/* ==== CÍRCULO ANCESTRAL ====
    As pedras são fotogrametrias reais, reduzidas para o M1 (de ~1,2 a 2 mil triângulos; versões de ~400 para o anel de fora):
    "Menhirs" por DragonJojo, "Men Marz Menhir" por Loïc Norgeot, "Menhir of Béisenerbierg" por Sascha Schmitz — todos CC BY 4.0, Sketchfab.
    A disposição (anel de pilares com lintéis corridos, ferradura de trílitos, pedra de altar deitada) segue a forma geral dos círculos de sarsen;

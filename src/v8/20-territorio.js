@@ -71,7 +71,7 @@ class V8Geo{
     blob(g,0,0,10,1);blob(g,3,4,18,1);blob(g,9.5,8,5,1);blob(g,25,-7,8,0.9);blob(g,0,-34,9,0.8);blob(g,135,-100,26,0.8);blob(g,92,30,13,0.6);
     blob(g,-104,-82,8,0.7);blob(g,16,140,7,0.8);blob(g,-96,78,7,0.8);});
   /* a pedra nasce cheia na praça e vai rareando até o portão: só as três ruas largas chegam lá */
-  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|selos/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
+  const cob=layer(g=>{g.filter='blur(1.4px)';for(const r of RUAS){const L=r.pts,gr=/norte|salmoura|aurelia/.test(r.id),lim=r.id==='norte'?1e9:gr?46:/ferrugal|ukhumar|derradeira/.test(r.id)?30:0;let d=0;if(!lim)continue;
      for(let i=1;i<L.length;i++){d+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);if(!noAnel(L[i][0],L[i][1]))break;const a=.95*V8.ss(lim,lim*.55,d);if(a<.04)break;
        g.globalAlpha=a;g.lineWidth=r.w*(.80+V8.fbm(L[i][0]*.23,L[i][1]*.23,3)*.40)*K;g.beginPath();g.moveTo(X(L[i-1][0]),X(L[i-1][1]));g.lineTo(X(L[i][0]),X(L[i][1]));g.stroke();}}
     g.globalAlpha=.96;g.beginPath();for(let i=0;i<=72;i++){const a=i/72*6.28318,q=.93+V8.fbm(Math.cos(a)*2+5,Math.sin(a)*2+5,3)*.16;g.lineTo(X(PRACA.x+Math.cos(a)*PRACA.rx*q),X(PRACA.z+Math.sin(a)*PRACA.rz*q));}g.fill();g.globalAlpha=1;

@@ -43,7 +43,7 @@
   const noMuro=(x,z)=>MUROS.some(P=>P.some((p,i)=>i&&seg(x,z,...P[i-1],...p)<1.1))||TORRES.some(t=>hyp(t[0]-x,t[1]-z)<t[2]+1.2);
 
   /* ================= SEIS PORTÕES, SEIS JEITOS ================= */
-  const NOME={catedral:'A Catedral',ferrugal:'Ferrugal',selos:'Sete Selos',derradeira:'Derradeira',salmoura:'Salmoura',ukhumar:'Ukhumar'},ids=Object.keys(NOME);
+  const NOME={catedral:'St. Cuthbert',ferrugal:'Ferrugal',aurelia:'Aurelia',derradeira:'Derradeira',salmoura:'Salmoura',ukhumar:'Ukhumar'},ids=Object.keys(NOME);
   const placaT=tela(512,768,()=>{}),pinta=()=>{const g=placaT.image.getContext('2d');g.fillStyle='#6b5a43';g.fillRect(0,0,512,768);for(let i=0;i<900;i++){g.fillStyle=`rgba(${R()<.5?'30,22,14':'150,130,100'},${R()*.16})`;g.fillRect(R()*512,R()*768,60+R()*200,1+R()*2);}
     g.textAlign='center';g.textBaseline='middle';ids.forEach((k,i)=>{const y=i*128+66;g.font='400 66px Cinzel, "Alegreya SC", serif';g.lineWidth=5;g.strokeStyle='rgba(190,165,125,.35)';g.strokeText(NOME[k],256,y+2);g.fillStyle='#1b120b';g.fillText(NOME[k],256,y);});placaT.needsUpdate=true;};
   placaT.colorSpace=THREE.SRGBColorSpace;pinta();if(document.fonts&&document.fonts.load)document.fonts.load('400 66px Cinzel').then(pinta,()=>{});
@@ -59,7 +59,7 @@
     const pende=(a,y,s)=>{const p=pe(a,0,y),l=.26;em(p.x,p.z,ferF).push([new THREE.CylinderGeometry(.012,.012,l,5),M4(p.x,y-l/2,p.z),.5]);sino(p.x,y-l,p.z,s);};
     if(g.id==='salmoura'){const topo=Math.max(h_(...P(-H)),h_(...P(H)))+3.1,ate=a=>pilar(a,topo-h_(...P(a)),1.15),t=Math.min(ate(-H),ate(H));viga(-H-.5,H+.5,t+.14,t+.14,.30,.32,-.28);viga(-H-.5,H+.5,t+.14,t+.14,.30,.32,.28);for(let a=-H;a<=H+.01;a+=H/2)pau(mad,pe(a,-1.0,t+.34),pe(a,1.0,t+.34),.16,.14,.8,{lado});
       for(const s of[-1,1])for(let i=0;i<5;i++)pau(mad,pe(-H-.7,s*(.98-i*.22),t+.42+i*.15),pe(H+.7,s*(.98-i*.22),t+.42+i*.15+r_(-.02,.02)),.27,.045,r_(.5,.8),{lado:V(fx*s,-.68,fz*s).normalize(),n:5});pende(0,t,2.3);for(const s of[-1,1]){const p=pe(s*(H-.62),0,t-.55);lampiao(p.x,p.y,p.z,g.ry);}}
-    else if(g.id==='selos'){const t=pilar(H,3.5,1.1);pilar(-H,1.5,1.1);viga(H+.4,-H*.1,t+.14,t+.02);pau(mad,pe(-H+.3,.1,h_(...P(-H))+1.2),pe(-H*.05-.2,.5,h_(g.x,g.z)+3.0),.26,.28,.7,{lado:V(0,1,0),e:.025});pende(H*.35,t,1.7);const p=pe(H-.62,0,t-.5);lampiao(p.x,p.y,p.z,g.ry);}
+    else if(g.id==='aurelia'){const t=pilar(H,3.5,1.1);pilar(-H,1.5,1.1);viga(H+.4,-H*.1,t+.14,t+.02);pau(mad,pe(-H+.3,.1,h_(...P(-H))+1.2),pe(-H*.05-.2,.5,h_(g.x,g.z)+3.0),.26,.28,.7,{lado:V(0,1,0),e:.025});pende(H*.35,t,1.7);const p=pe(H-.62,0,t-.5);lampiao(p.x,p.y,p.z,g.ry);}
     else if(g.id==='ferrugal'){poste(-H,3.5,.36);poste(H,3.5,.36);viga(-H-.55,H+.55,y0+3.42,y0+3.36,.30,.34);for(const s of[-1,1]){pau(mad,pe(s*H,0,y0+2.5),pe(s*(H-.95),0,y0+3.3),.17,.15,.8,{lado:V(0,1,0)});const p=pe(s*H,0,0);for(const y of[.9,1.9,2.9])em(p.x,p.z,ferF).push([new THREE.BoxGeometry(.42,.07,.42),M4(p.x,y0+y,p.z,0,g.ry),.7]);
         for(let i=0;i<11;i++){const u=i/10,a=s*mix(H-.2,.45,u),c=pe(a,.0,y0+3.2-.9*Math.sin(u*3.1416)*.8);em(c.x,c.z,ferF).push([new THREE.TorusGeometry(.055,.014,5,10),M4(c.x,c.y,c.z,0,g.ry+(i%2)*1.57,.6),.6]);}}pende(0,y0+3.26,1.5);const p=pe(H-.5,0,y0+3.05);lampiao(p.x,p.y,p.z,g.ry);}
     else if(g.id==='derradeira'){poste(-H,3.1,.28);poste(H,2.9,.28);viga(-H-.7,H+.5,y0+3.05,y0+2.85,.24,.26);for(let i=0;i<6;i++)pende(mix(-H+.45,H-.45,i/5),y0+2.95-.1*i/5-(i%2)*.16,r_(.6,1.05));const p=pe(-H+.5,0,y0+2.8);lampiao(p.x,p.y,p.z,g.ry);}

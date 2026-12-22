@@ -706,7 +706,7 @@ body.playing #compass{opacity:1}
 <div id="special"><div id="specialBox"></div></div>
 <div id="market"><div id="marketBox"></div></div>
 <div id="chest"><div id="chestBox"></div></div>
-<div id="loading"><div class="sym">◆</div><h2 id="loadName">A Vila</h2>
+<div id="loading"><div class="sym">◆</div><h2 id="loadName">Aldermere</h2>
 <p id="loadTip"></p><div class="barLoad"><i></i></div></div>
 <div id="journal"><div id="journalBox"><h2>Fragmentos</h2><div id="journalList"></div>
 <button class="eqBtn" id="journalClose" style="text-align:center;margin-top:18px">FECHAR — L</button></div></div>
@@ -1032,7 +1032,7 @@ const PRACA={x:3,z:4,rx:14.2,rz:14.8};
 const RUAS=[['norte',4.2,[[3,-9],[1.2,-18],[0,-31]]],
   ['catedral',2.8,[[1,-25],[9,-30],[17,-38],[21,-49],[28,-62],[52,-80]]],
   ['ferrugal',3.6,[[-10,-1.6],[-19,-2.4],[-26,-4.6],[-32,-11],[-42,-17.5],[-53,-25],[-64,-39.5],[-74,-47]]],
-  ['selos',3.8,[[13,-3],[20,-2.2],[28,-1.2],[34,-8],[38,-18],[43,-28],[48.8,-38],[55,-50],[67,-68]]],
+  ['aurelia',3.8,[[13,-3],[20,-2.2],[28,-1.2],[34,-8],[38,-18],[43,-28],[48.8,-38],[55,-50],[67,-68]]],
   ['derradeira',3.4,[[-10,9],[-21,10.4],[-31,9.8],[-42,10],[-52,9],[-64,12],[-76,12]]],
   ['salmoura',4.2,[[4,18],[6.4,28],[5.6,39],[4,52],[3,66],[-8,84]]],
   ['ukhumar',3.6,[[17,8.5],[25,10],[36,10.5],[46,13],[54,21],[64,30],[80,40]]],
@@ -1689,10 +1689,10 @@ function spawnEnemies(){
 
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
-  vila:{name:'A Vila',sub:'ninguém sai',fy:null},
+  vila:{name:'Aldermere',sub:'A Vila do Nevoeiro',fy:null},
   cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
-  catedral:{name:'Catedral Sitiada',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
+  catedral:{name:'Igreja de St. Cuthbert',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
   masmorra:{name:'Masmorra do Castelo',sub:'celas de quem tentou sair',fy:-16,cx:480,cz:-256},
   casa0:{name:'Casa da Viúva',sub:'vela acesa, boca calada',fy:-16,cx:720,cz:-256},
   casa1:{name:'Casa do Moleiro',sub:'ele nunca mais falou',fy:-16,cx:790,cz:-256},
@@ -2494,7 +2494,7 @@ function makeDwarf(x,z,o={}){
 }
 let borin=null;
 let hammerTimer=0,hammerN=0;
-/* ---- STONERANGE: círculo druídico ---- */
+/* ---- CÍRCULO ANCESTRAL: círculo druídico ---- */
 const STONE={x:92,z:30};
 let druidRef=null;
 {
@@ -2750,7 +2750,7 @@ let bellTrapArmed=true;
 /* saídas das dungeons */
 addInteract('cripta',240,-231.5,3,'Subir a St. Cuthbert',()=>teleport('vila',10.5,-60.2,0));
 addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29,19.5,Math.PI/2));
-/* ---- exterior: catedral sitiada ao norte ---- */
+/* ---- exterior: a igreja ao norte ---- */
 {
   const y=groundH(0,-52);
   box(20,13,3,0,-52,0,stone);obstacles.push({x:0,z:-52,r:9});
@@ -3040,7 +3040,7 @@ function makeTentacleRig(big){
 /* ---- zonas hostis: ao cruzar, eles aparecem. Ao voltar, recuam na névoa. ---- */
 const defeatedZoneBosses=new Set();
 const HOSTILE_ZONES=[
-  {id:'catedralFora',name:'A Catedral Sitiada',sub:'a névoa fecha atrás de você',cx:0,cz:-52,r:21,
+  {id:'catedralFora',name:'Igreja de St. Cuthbert',sub:'a névoa fecha atrás de você',cx:0,cz:-52,r:21,
    specs:[['condenado',-7,-44],['condenado',7,-44],['condenado',0,-47]]},
   {id:'bosque',name:'O Bosque Morto',sub:'a névoa fecha atrás de você',cx:68,cz:-8,r:30,
    specs:[['condenado',58,-16],['condenado',74,2],['condenado',64,-24],['tentacular',76,-18]]},
@@ -3068,7 +3068,7 @@ const HOSTILE_ZONES=[
    specs:[['condenado',2,138],['reiAfogado',26,140],['agarrador',-14,132]]},
   {id:'covil',name:'Orbelkampaxis, o Avarento',sub:'ele conta o ouro. Ele conta você.',cx:-152,cz:-58,r:40,
    specs:[['dragao',-152,-62]]},
-  {id:'stonerange',name:'Círculo Ancestral',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
+  {id:'circulo',name:'Círculo Ancestral',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
    specs:[['tentacular',84,22],['agarrador',100,38]]},
   {id:'nevoaSul',name:'A Borda da Névoa',sub:'a névoa fecha atrás de você',cx:-58,cz:62,r:26,
    specs:[['agarrador',-64,56],['tentacularMaior',-60,68]]},
@@ -3112,7 +3112,7 @@ function activateZone(hz,force){
       castelo:'O castelo caiu. A guarda, não.',
       montanha:'O vento aqui em cima tem dono.',
       floresta:'A floresta ouviu você chegar. Ela sempre ouve.',
-      stonerange:'De noite, o círculo é deles.'};
+      circulo:'De noite, o círculo é deles.'};
     if(bossLines[hz.id])setTimeout(()=>showDialogue(hz.name,bossLines[hz.id]),1400);
   }
 }
@@ -3126,7 +3126,7 @@ function updateZones(dt){
   const safe=inSafe(player.pos.x,player.pos.z);
   for(const hz of HOSTILE_ZONES){
     const d=Math.hypot(player.pos.x-hz.cx,player.pos.z-hz.cz);
-    if(safe||d>hz.r+16||(hz.id==='stonerange'&&!dayCycle.isNight))deactivateZone(hz);
+    if(safe||d>hz.r+16||(hz.id==='circulo'&&!dayCycle.isNight))deactivateZone(hz);
     else if(d<hz.r)activateZone(hz);
     if(hz.active&&hz.pending.length){
       hz.pending=hz.pending.filter(([kind,x,z])=>{
@@ -4166,7 +4166,7 @@ const PLACES=[
   {id:'poco',name:'o poço',x:9.5,z:8,r:16},
   {id:'capela',name:'a capela',x:0,z:-40,r:24},
   {id:'cripta',name:'a cripta',x:10.5,z:-62,r:15},
-  {id:'catedral',name:'a catedral sitiada',x:0,z:-52,r:26},
+  {id:'catedral',name:'a Igreja de St. Cuthbert',x:0,z:-52,r:26},
   {id:'mina',name:'a boca da mina',x:-31,z:18.6,r:20},
   {id:'plantacao',name:'a plantação',x:-23,z:11,r:22},
   {id:'lago',name:'o lago',x:34,z:40,r:26},
@@ -4183,7 +4183,7 @@ const PLACES=[
   {id:'montanha',name:'as montanhas nevadas',x:-126,z:-104,r:52},
   {id:'vale',name:'o vale do rio',x:16,z:128,r:44},
   {id:'covil',name:'o covil de Orbelkampaxis',x:-152,z:-58,r:40},
-  {id:'stonerange',name:'STONERANGE',x:92,z:30,r:36},
+  {id:'circulo',name:'o Círculo Ancestral',x:92,z:30,r:36},
 ];
 const knownPlaces=new Set(['fogueira','poco']);
 let mapOpen=false;
@@ -4826,11 +4826,17 @@ function saveGame(){
     localStorage.setItem(SAVE_KEY,JSON.stringify(data));return true;
   }catch(e){return false;}
 }
+/* nomes antigos em saves de antes de 22/12/2026: a cidade virou Aurelia, a vila Aldermere, o círculo perdeu o nome inglês */
+function nomesNovos(d){
+  const t=JSON.stringify(d);if(!/seteSelos|Sete Selos|Vila da Neblina|stonerange/i.test(t))return d;
+  return JSON.parse(t.replace(/seteSelosPorao/g,'aureliaPorao').replace(/seteSelos/g,'aurelia').replace(/Casa dos Selos/g,'Basílica de Aurelia')
+    .replace(/Sete Selos/g,'Aurelia').replace(/Vila da Neblina/g,'Aldermere').replace(/stonerange/g,'circulo'));
+}
 function readSave(){
   if(SAVE_DISABLED)return null;
   try{
     const raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;
-    const d=JSON.parse(raw);
+    const d=nomesNovos(JSON.parse(raw));
     if(!d||d.v!==1||!d.player||typeof d.player!=='object'||!ZONES[d.player.zone]||
        !Number.isFinite(d.player.x)||!Number.isFinite(d.player.z))
       throw new Error('save inválido');
@@ -4994,7 +5000,7 @@ function validateSaveData(d){   // puro: não toca no localStorage
   if(!save.player||typeof save.player!=='object'||!ZONES[save.player.zone]||
      !Number.isFinite(save.player.x)||!Number.isFinite(save.player.z))
     return {erro:'Save corrompido: faltam dados do personagem. Seu save atual não foi alterado.'};
-  return {save};
+  return {save:nomesNovos(save)};
 }
 function exportSave(){
   resetPendingImport();newGameArmed=false;refreshTitleSaveUI();
@@ -6059,7 +6065,7 @@ const NARR_LINES=[
    cam:[-9,5,-18],look:[0,4,-40]},
   {txt:'Então o povo fez o que povo sem instrução faz para sobreviver: acreditou. Sinos nas cercas, símbolo gravado na porta, vela acesa em toda janela.',
    cam:[-19,4.5,-6],look:[-14,2.4,-12]},
-  {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo, a catedral sitiada.',
+  {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo, a Igreja de St. Cuthbert.',
    cam:[10,7,-24],look:[0,6,-52]},
   {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento contando ouro na montanha.',
    cam:[-52,9,44],look:[-104,14,-60]},
@@ -6158,7 +6164,7 @@ const BESTIARY={
     lore:'Conta os turnos dos mineiros mortos, batendo na pedra no mesmo ritmo.'},
   carcereiro:{name:'O Carcereiro-Mor',where:'masmorra do castelo',weak:'arco, postura',dice:'2d8',sil:'M5 2 h10 l2 6 -2 11 h-10 l-2 -11 Z M7 12 h6',
     lore:'Tranca celas vazias há um século. A chave dele abre bocas.'},
-  bispo:{name:'O Bispo Oco',where:'catedral sitiada',weak:'luz, sino, postura',dice:'2d6+2',sil:'M10 1 L13 6 L12 19 L8 19 L7 6 Z M10 6 v6 M7 9 h6',
+  bispo:{name:'O Bispo Oco',where:'Igreja de St. Cuthbert',weak:'luz, sino, postura',dice:'2d6+2',sil:'M10 1 L13 6 L12 19 L8 19 L7 6 Z M10 6 v6 M7 9 h6',
     lore:'Esperando a congregação há cem anos. Falta um fiel. Talvez sejas tu.'},
   reiAfogado:{name:'O Rei Afogado',where:'vale do rio',weak:'arco, margem seca',dice:'2d8',sil:'M4 6 L7 2 L10 6 L13 2 L16 6 L15 12 L5 12 Z M4 16 Q7 14 10 16 Q13 18 16 16',
     lore:'O vale tinha um rei. O rio tem o rei agora.'}};
@@ -6203,7 +6209,7 @@ const LORE={
   bispo:{t:'O Bispo Oco',x:'A catedral foi sitiada numa noite de vento e nunca mais abriu por dentro. Dizem que o Bispo ainda está no altar, esperando uma congregação que fugiu há cem anos.'},
   dragao:{t:'Orbelkampaxis, o Avarento',x:'O dragão juntou ouro, sinos fundidos e o que a vila perdeu. Ele aceita tributo uma vez. Tocar no monte sem pagar é outra história.'},
   anoes:{t:'Os anões da forja',x:'Vieram pela mina, ficaram pela névoa. Anão não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra.'},
-  stonerange:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
+  circulo:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
   mina:{t:'As batidas da mina',x:'Os mineiros abandonaram a mina depois que algo bateu de volta, de dentro da pedra, no mesmo ritmo. O Capataz Cego ainda conta os turnos lá embaixo.'},
   moleiro:{t:'O moleiro que calou',x:'Ele foi um dos primeiros a tentar sair. Voltou sem nada e nunca mais falou. A família põe um prato a mais na mesa, por costume ou por medo.'},
   filha:{t:'A filha do ferreiro',x:'Ela também tentou sair. Voltou rindo. Ri até hoje quando ouve sino — um riso curto, errado, que faz a vila inteira calar.'},
@@ -6239,7 +6245,7 @@ const _talkLore=talkVillager;
 talkVillager=function(v){
   _talkLore(v);
   const byName={'A Benzedeira':'sinos','O Sineiro':'vela','O Velho do Poço':'poco',
-    'Borin, o Ferreiro':'anoes','A Druida do Círculo Ancestral':'stonerange'};
+    'Borin, o Ferreiro':'anoes','A Druida do Círculo Ancestral':'circulo'};
   if(byName[v.name])setTimeout(()=>grantLore(byName[v.name]),600);
 };
 
@@ -6355,7 +6361,7 @@ for(const [x,z,label,id] of [
   [2,-31,'Ler o livro da capela','devolvem'],
   [-29,16,'Ler o aviso da mina','mina'],
   [20,-3,'Ouvir a forja','anoes'],
-  [88,26,'Tocar a pedra do Círculo Ancestral','stonerange'],
+  [88,26,'Tocar a pedra do Círculo Ancestral','circulo'],
   [-140,-48,'Olhar para o covil','dragao'],
   [4,-47,'Ler a porta da catedral','bispo'],
   [128,-84,'Ler o brasão caído','castelo'],
@@ -7213,7 +7219,7 @@ const CLASSES={
   bruxo:{name:'Bruxo',desc:'Inteligência. Lore, doenças e entidades sem ilusão. O povo desconfia.',
     bonus:{I:2,P:1},gear:()=>{player.herb+=3;player.bandage+=1;player.trust-=1;}},
   druida:{name:'Druida',desc:'Percepção e Resistência. Bosque, colheita e o Círculo Ancestral.',
-    bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('stonerange');}},
+    bonus:{P:1,E:2},gear:()=>{gainWeapon('bordao');player.herb+=4;knownPlaces.add('circulo');}},
 };
 /* zona de verdade ou casa da vila que faz as vezes dela (taverna e cabana abrem no lugar: src/v8/88fb) */
 function naZona(z){return player.zone===z||(typeof V8!=='undefined'&&V8.dentroDe===z);}
@@ -8460,7 +8466,7 @@ const wrapAngle=a=>{while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;r
 const COMPASS_POIS=[
  ['vila','⌂',0,4],['taverna','♨',31,24],['igreja','†',0,-40],['mercado','⚖',8,14],
  ['cemiterio','✚',-56,30],['lago','≋',34,40],['cabana','⌂',-8,27],['fogueira','✦',0,0],
- ['ferreiro','⚒',25,-6],['catedral','♜',0,-52],['stonerange','◍',92,30],['castelo','♜',135,-100]];
+ ['ferreiro','⚒',25,-6],['catedral','♜',0,-52],['circulo','◍',92,30],['castelo','♜',135,-100]];
 function compassTarget(){
   let qt=null;try{qt=questTarget();}catch(e){}
   if(qt){
@@ -9338,7 +9344,7 @@ NARR_LINES.splice(0,NARR_LINES.length,
   cam:[-9,5,-18],look:[0,4,-40]},
  {txt:'Então o povo fez o que o medo manda: acreditou. Sinos nas cercas. Símbolo gravado na porta. Vela acesa em toda janela, toda noite, sem exceção.',
   cam:[-19,4.5,-6],look:[-14,2.4,-12]},
- {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo… e a catedral sitiada.',
+ {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo… e a Igreja de St. Cuthbert.',
   cam:[10,7,-24],look:[0,6,-52]},
  {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento, contando ouro e sinos fundidos na montanha.',
   cam:[-52,9,44],look:[-104,14,-60]},
@@ -9402,7 +9408,7 @@ updateVillagers=function(dt){_updateVillagers6(dt);
   }};
 /* ---- áreas estilo Neverwinter Nights ---- */
 const AREAS=[
- {id:'vila',name:'A Vila dos Sinos',x0:-52,x1:52,z0:-62,z1:48},
+ {id:'vila',name:'Aldermere',x0:-52,x1:52,z0:-62,z1:48},
  {id:'bosque',name:'Bosque Morto e Cemitério',x0:-96,x1:110,z0:-46,z1:56,skip:'vila'},
  {id:'lago',name:'O Lago Sinistro',x0:8,x1:78,z0:22,z1:86},
  {id:'campos',name:'Campos e Pradarias',x0:-110,x1:60,z0:34,z1:104},
@@ -9410,10 +9416,10 @@ const AREAS=[
  {id:'montanha',name:'Montanhas Nevadas',x0:-190,x1:-70,z0:-170,z1:-30},
  {id:'ruinas',name:'Ruínas do Vale',x0:36,x1:130,z0:-110,z1:-30},
  {id:'castelo',name:'Castelo em Ruínas',x0:96,x1:190,z0:-150,z1:-50},
- {id:'stonerange',name:'Círculo Ancestral',x0:60,x1:130,z0:2,z1:70},
+ {id:'circulo',name:'Círculo Ancestral',x0:60,x1:130,z0:2,z1:70},
  {id:'floresta',name:'Floresta Escura',x0:-180,x1:-70,z0:20,z1:130}];
 const AREA_INDOOR={taverna:'Taverna do Sino Partido',cabana:'Sua Cabana',
- cripta:'Cripta da Capela',mina:'Mina Abandonada',catedral:'A Catedral Sitiada',
+ cripta:'Cripta da Capela',mina:'Mina Abandonada',catedral:'Igreja de St. Cuthbert',
  masmorra:'Masmorra do Castelo',prisao:'Prisão da Montanha',casa:'Casa da Vila'};
 function currentArea(){
   if(player.zone!=='vila')return{id:player.zone,name:AREA_INDOOR[player.zone]||player.zone};
@@ -11293,14 +11299,14 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
      player.yaw=Math.PI;camYaw=Math.PI;player.torchOn=true;}
    if(shot==='mapa'){PLACES.forEach(pl=>knownPlaces.add(pl.id));toggleMap(true);}
    if(shot==='arredores'){player.pos.set(-6,0,58);player.yaw=Math.PI;camYaw=Math.PI;}
-   if(shot==='dragao'||shot==='stonerange'||shot==='anoes'||shot==='castelo'||shot==='montanha'){
-     const spots2={dragao:[-143,-49],stonerange:[80,18],anoes:[19,-1],castelo:[122,-76],montanha:[-104,-76]};
+   if(shot==='dragao'||shot==='circulo'||shot==='anoes'||shot==='castelo'||shot==='montanha'){
+     const spots2={dragao:[-143,-49],circulo:[80,18],anoes:[19,-1],castelo:[122,-76],montanha:[-104,-76]};
      const [sx,sz]=spots2[shot];player.pos.set(sx,0,sz);
-     const look={dragao:[-152,-62],stonerange:[92,30],anoes:[25,-6],castelo:[135,-100],montanha:[-132,-112]}[shot];
+     const look={dragao:[-152,-62],circulo:[92,30],anoes:[25,-6],castelo:[135,-100],montanha:[-132,-112]}[shot];
      player.yaw=Math.atan2(look[0]-sx,look[1]-sz);camYaw=player.yaw;
      if(shot==='dragao'){const hz=HOSTILE_ZONES.find(z=>z.id==='covil');
        activateZone(hz,true);hz.pending.forEach(([k,x,z])=>zoneEnemySpec(k,x,z,hz));hz.pending=[];}
-     if(shot==='stonerange')knownPlaces.add('stonerange');
+     if(shot==='circulo')knownPlaces.add('circulo');
      player.torchOn=true;setWeather(WEATHERS.find(w=>w.kind==='calma'));}
    if(shot==='tentaculos'||shot==='ogro'){
      const hz=HOSTILE_ZONES.find(z=>z.id===(shot==='ogro'?'campos':'ruinasO'));
