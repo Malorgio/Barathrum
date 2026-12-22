@@ -58,18 +58,21 @@
       else if(t==='p'){for(let i=0;i<8;i++){const a=i/8*6.283,q=x+Math.cos(a)*h,w=y+Math.sin(a)*h*.45;ln([[q-3,w],[q-2.5,w-h*.5],[q+3,w-h*.46],[q+3.6,w],[q-3,w]],1.6,INK,'#b7a27d',.7);}}
       else ln([[x-h*.6,y],[x-h*.6,y-h*.7],[x-h*.3,y-h*.5],[x-h*.25,y],[x+h*.1,y],[x+h*.1,y-h*.45],[x+h*.3,y-h*.8],[x+h*.55,y-h*.7],[x+h*.55,y]],1.9,INK,P,.7);}
     /* nomes: cada um procura um canto livre, e o que se afasta puxa um fio até a coisa */
-    const oc=[[0,0,CW,96],[CW-190,CH-210,CW,CH]];const livre=q=>q[0]>18&&q[2]<CW-18&&q[1]>12&&q[3]<CH-14&&!oc.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]);
+    const oc=[[0,0,CW,96],[CW-190,CH-210,CW,CH]];/* desenho também ocupa lugar: nome não passa por cima de igreja, castelo, água nem da praça onde fica a seta */
+    {const m=Math.max(30,14*sc),f=Math.max(40,12*sc),ov=(x,y,a,b)=>oc.push([x-a,y-b,x+a,y+b]);oc.push([X(0)-m*.55,Y(-47)-m*1.55,X(0)+m*.55,Y(-47)]);oc.push([X(135)-f*.5,Y(-96)-f*.9,X(135)+f*.6,Y(-96)]);
+     if(longe){ov(X(PRACA.x),Y(PRACA.z),PRACA.rx*sc,PRACA.rz*sc);ov(X(34),Y(40),13*sc,10.5*sc);ov(X(LAGOA.x),Y(LAGOA.z),LAGOA.r*sc,LAGOA.r*.94*sc);}}
+    const livre=q=>q[0]>18&&q[2]<CW-18&&q[1]>12&&q[3]<CH-14&&!oc.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]);
     const nome=(t,x,y,f,al,sp='0px')=>{g.font=f;g.letterSpacing=sp;g.textAlign='center';const w=g.measureText(t).width/2+5,h=parseFloat(/(\d+)px/.exec(f)[1]);
       for(const d of[1,1.9,3,4.4])for(const[a,b]of[[0,h*.9],[0,-h*.75],[1,.3*h],[-1,.3*h],[.8,h],[-.8,h],[.8,-h*.8],[-.8,-h*.8]]){const px=x+a*(w+12)*(a%1?1:1)*(d>1?.6+d*.4:1),py=y+b*d+(b>0?0:0),q=[px-w,py-h*.8,px+w,py+h*.28];if(!livre(q))continue;oc.push(q);
-        if(d>1.8){g.globalAlpha=.55;ln([[x,y],[Math.max(q[0],Math.min(q[2],x)),b>0?q[1]:q[3]]],1.1,INK,null,.3);}g.globalAlpha=al;g.lineJoin='round';g.lineWidth=6;g.strokeStyle='rgba(206,183,142,.86)';g.strokeText(t,px,py);g.fillStyle='#2a1b12';g.fillText(t,px,py);g.globalAlpha=1;g.letterSpacing='0px';return;}
+        if(d>1.8&&!/Cinzel|400 25px/.test(f)){g.globalAlpha=.55;ln([[x,y],[Math.max(q[0],Math.min(q[2],x)),b>0?q[1]:q[3]]],1.1,INK,null,.3);}g.globalAlpha=al;g.lineJoin='round';g.lineWidth=6;g.strokeStyle='rgba(206,183,142,.86)';g.strokeText(t,px,py);g.fillStyle='#2a1b12';g.fillText(t,px,py);g.globalAlpha=1;g.letterSpacing='0px';return;}
       g.letterSpacing='0px';};
     const pto=(x,y,k=5)=>{g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle='#d9c59c';g.fillRect(-k-1.6,-k-1.6,2*k+3.2,2*k+3.2);g.fillStyle='#5c1420';g.fillRect(-k,-k,2*k,2*k);g.restore();};
     /* no vale, a vila é um nome só, e lugar que repete o nome da região não se escreve duas vezes */
     const Vl=AREAS.find(a=>a.id==='vila'),chao=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),reg=AREAS.map(a=>chao(a.name));
-    const L=PLACES.filter(p=>knownPlaces.has(p.id)&&!(longe&&(p.x>Vl.x0&&p.x<Vl.x1&&p.z>Vl.z0&&p.z<Vl.z1||reg.includes(chao(p.name.replace(/^(a|o|as|os) /,'')))))&&!(p.id==='igreja'&&(knownPlaces.has('catedral')||knownPlaces.has('capela')))&&!(p.id==='capela'&&knownPlaces.has('catedral'))).map(p=>({t:p.name.replace(/^(a|o|as|os) /,''),x:X(p.x),y:Y(p.z)})).filter(p=>p.x>40&&p.x<CW-40&&p.y>100&&p.y<CH-40);
+    const L=PLACES.filter(p=>knownPlaces.has(p.id)&&!(longe&&(p.x>Vl.x0&&p.x<Vl.x1&&p.z>Vl.z0&&p.z<Vl.z1||reg.some(q=>q.startsWith(chao(p.name.replace(/^(a|o|as|os) /,''))))))&&!(p.id==='igreja'&&(knownPlaces.has('catedral')||knownPlaces.has('capela')))&&!(p.id==='capela'&&knownPlaces.has('catedral'))).map(p=>({t:p.name.replace(/^(a|o|as|os) /,''),x:X(p.x),y:Y(p.z)})).filter(p=>p.x>40&&p.x<CW-40&&p.y>100&&p.y<CH-40);
     for(const p of L){pto(p.x,p.y,longe?4:5);oc.push([p.x-9,p.y-9,p.x+9,p.y+9]);}
     if(longe)nome(Vl.name,X(0),Y(2),'400 30px Cinzel',1);
-    if(longe)for(const a of AREAS)if(a.id!=='vila')nome(a.name,X(a.id==='bosque'?84:(a.x0+a.x1)/2),Y(a.id==='bosque'?-40:(a.z0+a.z1)/2),'italic 400 25px Alegreya',.78,'2px');
+    if(longe)for(const a of AREAS)if(a.id!=='vila')nome(a.name,X(a.id==='bosque'?84:(a.x0+a.x1)/2),Y(a.id==='bosque'?-40:(a.z0+a.z1)/2),'italic 400 25px Alegreya',.92,'2px');
     for(const p of L)nome(p.t,p.x,p.y,longe?'italic 600 20px Alegreya':'italic 600 27px Alegreya',1);
     if(v.id==='vila')for(const[t,x,z]of[['a benzedeira',-6.5,-25.5],['o sineiro',6.2,-26.5],['o padre',2.6,-24.6]]){pto(X(x),Y(z),3);nome(t,X(x),Y(z),'italic 400 22px Alegreya',.85);}
     /* rosa e título, como no da província */

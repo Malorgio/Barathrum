@@ -21,14 +21,14 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
   const solta=(id,c)=>{if(!(id<0)){c(id);return;}if(fila.delete(id))return;if(real.has(id))c(real.get(id));};
   W.clearTimeout=id=>solta(id,ct);W.clearInterval=id=>solta(id,ci);W.cancelAnimationFrame=id=>solta(id,caf);
   const trava=e=>{if(C.fase!=='pronto'&&!e.metaKey){e.stopImmediatePropagation();if(e.cancelable&&e.type!=='wheel')e.preventDefault();}};for(const t of['keydown','keyup','pointerdown','pointerup','mousedown','mouseup','click','contextmenu'])W.addEventListener(t,trava,true);
-  const ims=document.querySelectorAll('#cg .q>img');
+  document.body.classList.add('v8entra');const ims=document.querySelectorAll('#cg .q>img');
   const C={fase:'monta',k:0,tempos:[],fim:[],t:{espera:0},
     /* 0 apagada … 1 alta; as transições seguem sozinhas enquanto o código roda */
     fogo(k){C.k=k;ims[1].style.opacity=ss(.02,.34,k);ims[2].style.opacity=ss(.34,.68,k);ims[3].style.opacity=ss(.68,1,k);const f=$('#cg .fg').style;f.opacity=ss(.05,.3,k);f.transform='scale('+(.6+.4*k)+','+(.35+.65*k)+')';},
     /* espera a tela pintar; com a janela escondida o quadro não vem, então o relógio também serve */
     pinta:()=>new Promise(r=>{let f=0;const v=()=>{if(!f){f=1;r();}};raf(()=>st(v,0));st(v,120);}),
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
-    apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>e.remove(),1600);},
+    apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>{e.remove();document.body.classList.remove('v8entra');},1500);},
     async monta(peso){/* ligar o áudio do Mac pela primeira vez pode levar segundos: melhor aqui do que no Novo jogo */{const t=performance.now();try{W.__som=new (W.AudioContext||W.webkitAudioContext)();}catch(e){}C.t.som=performance.now()-t|0;}let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
       for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}

@@ -16,7 +16,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12 | fase 6, repetir a auditoria; falta testar controle de verdade e luta de chefe |
+| Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte | medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
 | Ilha | 2 e 3: relevo aprovado; rios e cor dos biomas em prévia | conferir por foto; Felipe decidir o fim do Rio do Maciço |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 1 a 4 aprovadas | reduzir o peso |
@@ -41,7 +41,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 3 | HUD: ordem nova do losango, estado abaixo das barras, uma fila só de mensagens, conta de dados da luta fora da tela | No jogo desde 22/12; falta conferir em luta de chefe e com controle |
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
-| 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Por fazer |
+| 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 
 O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos do código: `#title` e `#loading` em `game-source.html`, `teleport()`, `82-tela.js` (ajustes, save), `89k-titulo.js`, `89ma-criacao.js`. O jogo é um bloco só de código que trava a página enquanto monta: para a fogueira acender aos poucos, o carregamento precisa ser dividido em pedaços.
 

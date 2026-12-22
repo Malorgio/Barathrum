@@ -8,6 +8,28 @@ As fotos são do jogo rodando, em 1920×1080 e 2880×1800, em `previas/auditoria
 
 Severidade: crítica quebra a identidade ou vaza sobre o jogo; alta é elemento desatualizado visível; média é tratamento inconsistente; baixa é resíduo fora do jogo ou detalhe.
 
+## Segunda auditoria (fase 6, 22/12/2026)
+
+As fichas abaixo contam como era antes. Refeitas em foto no jogo de hoje: 01, 02, 04, 05, 10, 16, 17, 18, 20 a 22, 24 a 30 e a entrada no jogo. Os defeitos anotados nelas não aparecem mais. O logo metálico fica, por ser pedido seu.
+
+| Achado novo | Situação |
+|---|---|
+| Mapa do vale: nomes por cima do castelo, da água e da seta do jogador; "bosque morto" escrito duas vezes | corrigido |
+| Caminhos: as colunas fora do foco quase não se liam | corrigido |
+| Fogueira: "0 almas" solto longe de "Reparar" quando nada está gasto | corrigido: diz que nada está gasto |
+| Entrada no jogo: HUD vazia e aviso de roupa por cima da foto que some | corrigido |
+| Receita de conserto ainda fala em "preço de anão" | sai na recriação total |
+
+Não refeitas nesta rodada: 03, 06, 07, 08, 09, 11 a 15, 19, 23, 31 (viagem entre cidades) e 32 a 35. As de criação, origem, bestiário, morte e devolução foram fotografadas na fase 4, no mesmo dia. Só o tamanho 1920×1080 foi visto.
+
+### Desempenho
+
+Medido na praça, às 11 h, imagem em 1600×900, com o Mac na bateria entre 20% e 13%: os números absolutos valem pouco.
+
+- A lógica do jogo custa 1 a 2 ms por quadro. O desenho custa de 10 a 21 ms de processador e o resto é a placa. Resolução pela metade ajuda pouco: o peso está na quantidade de triângulos e na sombra.
+- **Feito (`src/v8/89zd-leve.js`):** 50 malhas do tamanho da vila viraram 253 pedaços que a câmera pode ignorar, e a posição de quem está parado não é mais recalculada. Triângulos por quadro: de 2,42 para 1,86 milhões, em média de quatro direções. Alternando os dois modos na mesma partida, o quadro caiu de 33,2 para 31,4 ms. A imagem é a mesma. `?inteiro` na página volta ao modo antigo, para comparar.
+- **Falta para os 30 firmes:** corpos dos moradores (330 mil triângulos com a sombra), serra ao longe (113 mil), troncos (159 mil com a sombra) e a sombra em si. Pedem versões leves ao longe, com prévia.
+
 ## Decisões que são suas
 
 1. **Logo.** O metálico em Cinzel foi pedido seu. A regra nova pede Uncial Antiqua sem degradê ou o ornamental. Qual vale?

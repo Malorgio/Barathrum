@@ -5369,7 +5369,7 @@ function openBonfire(){
   list.innerHTML=
     btn('✦','Descansar','Recupera vida e fôlego. O tempo passa — e eles voltam.','',0)+
     btn('◆','Melhorar','Vida, fôlego ou dano, pagos em almas.','',0)+
-    btn('⚒','Reparar','Armas e armaduras de volta ao fio.',''+repairCost()+' almas',0)+
+    btn('⚒','Reparar',repairCost()?'Armas e armaduras de volta ao fio.':'Nada gasto. O fio ainda corta.',repairCost()?repairCost()+' almas':'',0)+
     btn('♨','Cozinhar e comer','Comida '+player.food+' · erva '+player.herb+'. Barriga cheia, dor menor.','',0)+
     btn('➤','Sair','De volta à névoa.','',0);
   const acts={

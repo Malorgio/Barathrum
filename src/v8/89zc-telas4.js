@@ -48,7 +48,7 @@
   #specialBox dl{display:grid;grid-template-columns:9.5em 1fr;gap:.9vh 1vw;margin:2.4vh 0 0;font:400 var(--l1)/1.3 Alegreya,serif;color:#a99d88}#specialBox dd{margin:0;color:#e2d8c3}
   /* caminhos: um de cada vez, os vizinhos apagados */
   body #skillBox{width:90vw!important}body #skCols{display:flex!important;gap:2.4vw!important}
-  body #skCols .skCol{flex:1 1 0;opacity:.3;transition:flex .3s,opacity .3s;cursor:pointer}body #skCols .skCol.at{flex:2.3 1 0;opacity:1}
+  body #skCols .skCol{flex:1 1 0;opacity:.66;transition:flex .3s,opacity .3s;cursor:pointer}body #skCols .skCol.at{flex:2.3 1 0;opacity:1}
   body #skCols h3{font:var(--cap)!important;letter-spacing:.14em!important;text-transform:uppercase!important}body #skCols .skCol.at h3{font-size:2.3vh!important;color:#efe6d3!important}
   body #skCols .skCol:not(.at) small{display:none!important}body #skCols .skCol.at .skNode{padding-bottom:4.6vh!important}body #skCols .skCol.at .skNode b{font-size:2.6vh!important}body #skCols .skNode b{font-size:var(--l1)!important}
   body #skCols .skCol.at .skNode small{font-size:var(--l1)!important}

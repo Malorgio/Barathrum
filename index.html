@@ -521,14 +521,14 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
   const solta=(id,c)=>{if(!(id<0)){c(id);return;}if(fila.delete(id))return;if(real.has(id))c(real.get(id));};
   W.clearTimeout=id=>solta(id,ct);W.clearInterval=id=>solta(id,ci);W.cancelAnimationFrame=id=>solta(id,caf);
   const trava=e=>{if(C.fase!=='pronto'&&!e.metaKey){e.stopImmediatePropagation();if(e.cancelable&&e.type!=='wheel')e.preventDefault();}};for(const t of['keydown','keyup','pointerdown','pointerup','mousedown','mouseup','click','contextmenu'])W.addEventListener(t,trava,true);
-  const ims=document.querySelectorAll('#cg .q>img');
+  document.body.classList.add('v8entra');const ims=document.querySelectorAll('#cg .q>img');
   const C={fase:'monta',k:0,tempos:[],fim:[],t:{espera:0},
     /* 0 apagada … 1 alta; as transições seguem sozinhas enquanto o código roda */
     fogo(k){C.k=k;ims[1].style.opacity=ss(.02,.34,k);ims[2].style.opacity=ss(.34,.68,k);ims[3].style.opacity=ss(.68,1,k);const f=$('#cg .fg').style;f.opacity=ss(.05,.3,k);f.transform='scale('+(.6+.4*k)+','+(.35+.65*k)+')';},
     /* espera a tela pintar; com a janela escondida o quadro não vem, então o relógio também serve */
     pinta:()=>new Promise(r=>{let f=0;const v=()=>{if(!f){f=1;r();}};raf(()=>st(v,0));st(v,120);}),
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
-    apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>e.remove(),1600);},
+    apaga(){const e=$('#cg');if(!e||e.classList.contains('some'))return;e.classList.add('some');st(()=>{e.remove();document.body.classList.remove('v8entra');},1500);},
     async monta(peso){/* ligar o áudio do Mac pela primeira vez pode levar segundos: melhor aqui do que no Novo jogo */{const t=performance.now();try{W.__som=new (W.AudioContext||W.webkitAudioContext)();}catch(e){}C.t.som=performance.now()-t|0;}let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
       for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}
@@ -58469,7 +58469,7 @@ function openBonfire(){
   list.innerHTML=
     btn('✦','Descansar','Recupera vida e fôlego. O tempo passa — e eles voltam.','',0)+
     btn('◆','Melhorar','Vida, fôlego ou dano, pagos em almas.','',0)+
-    btn('⚒','Reparar','Armas e armaduras de volta ao fio.',''+repairCost()+' almas',0)+
+    btn('⚒','Reparar',repairCost()?'Armas e armaduras de volta ao fio.':'Nada gasto. O fio ainda corta.',repairCost()?repairCost()+' almas':'',0)+
     btn('♨','Cozinhar e comer','Comida '+player.food+' · erva '+player.herb+'. Barriga cheia, dor menor.','',0)+
     btn('➤','Sair','De volta à névoa.','',0);
   const acts={
@@ -75256,6 +75256,7 @@ sistemas:{
   #souls,#quest{display:none!important}
   #hx{position:fixed;inset:0;z-index:7;pointer-events:none;color:#e9e1cf;font:400 15px/1.3 Alegreya,serif;text-shadow:0 1px 2px rgba(0,0,0,.9);opacity:0;transition:opacity .4s}
   body.playing #hx{opacity:var(--v8op,1)}body.v8pag #hx,body.dlg #hx{opacity:0}
+  /* a passagem do título para o jogo é limpa: a HUD só entra quando a foto acabou de sair */body.v8entra :is(#hx,#prompt,#fila,#lugar){opacity:0!important}
   #hx .rec{transition:opacity .8s}#hx .rec.fora{opacity:0}
   body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx .b{background:#000;box-shadow:0 0 0 2px #000}body.v8con #hx :is(.nome .it,.alm b,.obj2 p,.est){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
   /* vitais */
@@ -77924,18 +77925,21 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
       else if(t==='p'){for(let i=0;i<8;i++){const a=i/8*6.283,q=x+Math.cos(a)*h,w=y+Math.sin(a)*h*.45;ln([[q-3,w],[q-2.5,w-h*.5],[q+3,w-h*.46],[q+3.6,w],[q-3,w]],1.6,INK,'#b7a27d',.7);}}
       else ln([[x-h*.6,y],[x-h*.6,y-h*.7],[x-h*.3,y-h*.5],[x-h*.25,y],[x+h*.1,y],[x+h*.1,y-h*.45],[x+h*.3,y-h*.8],[x+h*.55,y-h*.7],[x+h*.55,y]],1.9,INK,P,.7);}
     /* nomes: cada um procura um canto livre, e o que se afasta puxa um fio até a coisa */
-    const oc=[[0,0,CW,96],[CW-190,CH-210,CW,CH]];const livre=q=>q[0]>18&&q[2]<CW-18&&q[1]>12&&q[3]<CH-14&&!oc.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]);
+    const oc=[[0,0,CW,96],[CW-190,CH-210,CW,CH]];/* desenho também ocupa lugar: nome não passa por cima de igreja, castelo, água nem da praça onde fica a seta */
+    {const m=Math.max(30,14*sc),f=Math.max(40,12*sc),ov=(x,y,a,b)=>oc.push([x-a,y-b,x+a,y+b]);oc.push([X(0)-m*.55,Y(-47)-m*1.55,X(0)+m*.55,Y(-47)]);oc.push([X(135)-f*.5,Y(-96)-f*.9,X(135)+f*.6,Y(-96)]);
+     if(longe){ov(X(PRACA.x),Y(PRACA.z),PRACA.rx*sc,PRACA.rz*sc);ov(X(34),Y(40),13*sc,10.5*sc);ov(X(LAGOA.x),Y(LAGOA.z),LAGOA.r*sc,LAGOA.r*.94*sc);}}
+    const livre=q=>q[0]>18&&q[2]<CW-18&&q[1]>12&&q[3]<CH-14&&!oc.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]);
     const nome=(t,x,y,f,al,sp='0px')=>{g.font=f;g.letterSpacing=sp;g.textAlign='center';const w=g.measureText(t).width/2+5,h=parseFloat(/(\d+)px/.exec(f)[1]);
       for(const d of[1,1.9,3,4.4])for(const[a,b]of[[0,h*.9],[0,-h*.75],[1,.3*h],[-1,.3*h],[.8,h],[-.8,h],[.8,-h*.8],[-.8,-h*.8]]){const px=x+a*(w+12)*(a%1?1:1)*(d>1?.6+d*.4:1),py=y+b*d+(b>0?0:0),q=[px-w,py-h*.8,px+w,py+h*.28];if(!livre(q))continue;oc.push(q);
-        if(d>1.8){g.globalAlpha=.55;ln([[x,y],[Math.max(q[0],Math.min(q[2],x)),b>0?q[1]:q[3]]],1.1,INK,null,.3);}g.globalAlpha=al;g.lineJoin='round';g.lineWidth=6;g.strokeStyle='rgba(206,183,142,.86)';g.strokeText(t,px,py);g.fillStyle='#2a1b12';g.fillText(t,px,py);g.globalAlpha=1;g.letterSpacing='0px';return;}
+        if(d>1.8&&!/Cinzel|400 25px/.test(f)){g.globalAlpha=.55;ln([[x,y],[Math.max(q[0],Math.min(q[2],x)),b>0?q[1]:q[3]]],1.1,INK,null,.3);}g.globalAlpha=al;g.lineJoin='round';g.lineWidth=6;g.strokeStyle='rgba(206,183,142,.86)';g.strokeText(t,px,py);g.fillStyle='#2a1b12';g.fillText(t,px,py);g.globalAlpha=1;g.letterSpacing='0px';return;}
       g.letterSpacing='0px';};
     const pto=(x,y,k=5)=>{g.save();g.translate(x,y);g.rotate(Math.PI/4);g.fillStyle='#d9c59c';g.fillRect(-k-1.6,-k-1.6,2*k+3.2,2*k+3.2);g.fillStyle='#5c1420';g.fillRect(-k,-k,2*k,2*k);g.restore();};
     /* no vale, a vila é um nome só, e lugar que repete o nome da região não se escreve duas vezes */
     const Vl=AREAS.find(a=>a.id==='vila'),chao=t=>t.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''),reg=AREAS.map(a=>chao(a.name));
-    const L=PLACES.filter(p=>knownPlaces.has(p.id)&&!(longe&&(p.x>Vl.x0&&p.x<Vl.x1&&p.z>Vl.z0&&p.z<Vl.z1||reg.includes(chao(p.name.replace(/^(a|o|as|os) /,'')))))&&!(p.id==='igreja'&&(knownPlaces.has('catedral')||knownPlaces.has('capela')))&&!(p.id==='capela'&&knownPlaces.has('catedral'))).map(p=>({t:p.name.replace(/^(a|o|as|os) /,''),x:X(p.x),y:Y(p.z)})).filter(p=>p.x>40&&p.x<CW-40&&p.y>100&&p.y<CH-40);
+    const L=PLACES.filter(p=>knownPlaces.has(p.id)&&!(longe&&(p.x>Vl.x0&&p.x<Vl.x1&&p.z>Vl.z0&&p.z<Vl.z1||reg.some(q=>q.startsWith(chao(p.name.replace(/^(a|o|as|os) /,''))))))&&!(p.id==='igreja'&&(knownPlaces.has('catedral')||knownPlaces.has('capela')))&&!(p.id==='capela'&&knownPlaces.has('catedral'))).map(p=>({t:p.name.replace(/^(a|o|as|os) /,''),x:X(p.x),y:Y(p.z)})).filter(p=>p.x>40&&p.x<CW-40&&p.y>100&&p.y<CH-40);
     for(const p of L){pto(p.x,p.y,longe?4:5);oc.push([p.x-9,p.y-9,p.x+9,p.y+9]);}
     if(longe)nome(Vl.name,X(0),Y(2),'400 30px Cinzel',1);
-    if(longe)for(const a of AREAS)if(a.id!=='vila')nome(a.name,X(a.id==='bosque'?84:(a.x0+a.x1)/2),Y(a.id==='bosque'?-40:(a.z0+a.z1)/2),'italic 400 25px Alegreya',.78,'2px');
+    if(longe)for(const a of AREAS)if(a.id!=='vila')nome(a.name,X(a.id==='bosque'?84:(a.x0+a.x1)/2),Y(a.id==='bosque'?-40:(a.z0+a.z1)/2),'italic 400 25px Alegreya',.92,'2px');
     for(const p of L)nome(p.t,p.x,p.y,longe?'italic 600 20px Alegreya':'italic 600 27px Alegreya',1);
     if(v.id==='vila')for(const[t,x,z]of[['a benzedeira',-6.5,-25.5],['o sineiro',6.2,-26.5],['o padre',2.6,-24.6]]){pto(X(x),Y(z),3);nome(t,X(x),Y(z),'italic 400 22px Alegreya',.85);}
     /* rosa e título, como no da província */
@@ -78009,7 +78013,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
   #specialBox dl{display:grid;grid-template-columns:9.5em 1fr;gap:.9vh 1vw;margin:2.4vh 0 0;font:400 var(--l1)/1.3 Alegreya,serif;color:#a99d88}#specialBox dd{margin:0;color:#e2d8c3}
   /* caminhos: um de cada vez, os vizinhos apagados */
   body #skillBox{width:90vw!important}body #skCols{display:flex!important;gap:2.4vw!important}
-  body #skCols .skCol{flex:1 1 0;opacity:.3;transition:flex .3s,opacity .3s;cursor:pointer}body #skCols .skCol.at{flex:2.3 1 0;opacity:1}
+  body #skCols .skCol{flex:1 1 0;opacity:.66;transition:flex .3s,opacity .3s;cursor:pointer}body #skCols .skCol.at{flex:2.3 1 0;opacity:1}
   body #skCols h3{font:var(--cap)!important;letter-spacing:.14em!important;text-transform:uppercase!important}body #skCols .skCol.at h3{font-size:2.3vh!important;color:#efe6d3!important}
   body #skCols .skCol:not(.at) small{display:none!important}body #skCols .skCol.at .skNode{padding-bottom:4.6vh!important}body #skCols .skCol.at .skNode b{font-size:2.6vh!important}body #skCols .skNode b{font-size:var(--l1)!important}
   body #skCols .skCol.at .skNode small{font-size:var(--l1)!important}
@@ -78091,6 +78095,46 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
   /* morte e devolução */
   {const d=$('death'),c=$('capture'),fil=()=>nov('div','fil');if(d){d.insertBefore(fil(),d.firstElementChild);d.appendChild(fil());}
    if(c){const t=nov('div','logo');t.textContent='De volta';c.insertBefore(t,c.firstElementChild);c.insertBefore(fil(),t);c.appendChild(fil());}}
+}
+</script>
+<script type="text/plain" data-p="89zd-leve">/* ============================================================================
+   LEVE: o mesmo quadro com menos trabalho. Nada aqui muda a imagem.
+   1. As malhas fundidas (30-lotes) têm o tamanho da vila: sem corte, tudo era desenhado mesmo atrás da câmera.
+      Cada malha grande vira pedaços que repartem os mesmos vértices, e a câmera e a sombra só desenham os que alcançam.
+   2. A cada quadro o three recalculava a matriz de uns 8 mil objetos, quase todos parados. Agora só a de quem mudou.
+   ============================================================================ */
+{
+  /* ---- 1. pedaços ---- */
+  const MIN=12000,ALVO=9000,LADO=14;
+  const reparte=o=>{const g=o.geometry,P=g.attributes.position,I=g.index.array,n=I.length/3,cx=new Float32Array(n),cz=new Float32Array(n),ord=new Uint32Array(n);
+    for(let t=0;t<n;t++){const a=I[t*3],b=I[t*3+1],c=I[t*3+2];cx[t]=(P.getX(a)+P.getX(b)+P.getX(c))/3;cz[t]=(P.getZ(a)+P.getZ(b)+P.getZ(c))/3;ord[t]=t;}
+    const F=[],corta=(i,f)=>{let x0=1/0,x1=-1/0,z0=1/0,z1=-1/0;for(let k=i;k<f;k++){const t=ord[k];if(cx[t]<x0)x0=cx[t];if(cx[t]>x1)x1=cx[t];if(cz[t]<z0)z0=cz[t];if(cz[t]>z1)z1=cz[t];}
+      const dx=x1-x0,dz=z1-z0;if(f-i<=ALVO||Math.max(dx,dz)<LADO){F.push([i,f]);return;}
+      const e=dx>dz?cx:cz,m=dx>dz?(x0+x1)/2:(z0+z1)/2;let a=i,b=f-1;while(a<=b){if(e[ord[a]]<m)a++;else{const q=ord[a];ord[a]=ord[b];ord[b]=q;b--;}}
+      if(a===i||a===f){F.push([i,f]);return;}corta(i,a);corta(a,f);};corta(0,n);
+    if(F.length<2)return 0;
+    /* a ordem dos triângulos muda, os vértices não: todos os pedaços usam o mesmo índice */
+    const N=new I.constructor(I.length);for(let k=0;k<n;k++){const t=ord[k]*3;N[k*3]=I[t];N[k*3+1]=I[t+1];N[k*3+2]=I[t+2];}I.set(N);g.index.needsUpdate=true;
+    const v=new T3.Vector3(),de=k=>({configurable:true,get:()=>o[k],set:x=>{o[k]=x;}});
+    for(const[i,f]of F){const q=new T3.BufferGeometry();for(const k in g.attributes)q.setAttribute(k,g.attributes[k]);q.setIndex(g.index);q.setDrawRange(i*3,(f-i)*3);
+      const bx=new T3.Box3();for(let k=i*3;k<f*3;k++)bx.expandByPoint(v.fromBufferAttribute(P,I[k]));q.boundingBox=bx;q.boundingSphere=bx.getBoundingSphere(new T3.Sphere());q.boundingSphere.radius+=1;
+      const m=new T3.Mesh(q,o.material);for(const k of['material','castShadow','receiveShadow','renderOrder','customDepthMaterial','customDistanceMaterial'])Object.defineProperty(m,k,de(k));
+      m.matrixAutoUpdate=false;m.userData.keep=true;m.userData.tag='pedaco';m.raycast=()=>{};o.add(m);}
+    o.layers.mask=0;o.updateWorldMatrix(true,true);return F.length;};
+  V8.reparte=()=>{const t=performance.now(),L=[];scene.traverse(o=>{const g=o.geometry,m=o.material;if(!o.isMesh||o.isSkinnedMesh||o.isInstancedMesh||!g||!g.index||!o.frustumCulled||o.layers.mask!==1||Array.isArray(m)||m.type!=='MeshStandardMaterial'||m.transparent)return;
+      if(o.userData.tag==='pedaco'||g.groups.length||g.drawRange.count!==1/0||g.morphAttributes.position||!g.attributes.position.array||g.index.count/3<MIN)return;L.push(o);});
+    let p=0;const feitas=new Set();for(const o of L){if(feitas.has(o.geometry))continue;feitas.add(o.geometry);p+=reparte(o);}V8.pedacos=[L.length,p,performance.now()-t|0];};
+  if(!/[?&]inteiro/.test(location.search))__carga.fim.unshift(V8.reparte);
+
+  /* ---- 2. matriz só de quem mudou ---- */
+  if(!/[?&]inteiro/.test(location.search)){const O=T3.Object3D.prototype;
+    O.updateMatrixWorld=function(force){
+      if(this.matrixAutoUpdate){const p=this.position,q=this.quaternion,s=this.scale;let u=this._u;
+        if(!u||u[0]!==p.x||u[1]!==p.y||u[2]!==p.z||u[3]!==q.x||u[4]!==q.y||u[5]!==q.z||u[6]!==q.w||u[7]!==s.x||u[8]!==s.y||u[9]!==s.z||this._up!==this.parent){
+          if(!u)u=this._u=new Float64Array(10);u[0]=p.x;u[1]=p.y;u[2]=p.z;u[3]=q.x;u[4]=q.y;u[5]=q.z;u[6]=q.w;u[7]=s.x;u[8]=s.y;u[9]=s.z;this._up=this.parent;this.updateMatrix();}}
+      if(this.matrixWorldNeedsUpdate||force){if(this.parent===null)this.matrixWorld.copy(this.matrix);else this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix);this.matrixWorldNeedsUpdate=false;force=true;}
+      const c=this.children;for(let i=0,l=c.length;i<l;i++){const f=c[i];if(f.matrixWorldAutoUpdate===true||force===true)f.updateMatrixWorld(force);}
+    };}
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */
