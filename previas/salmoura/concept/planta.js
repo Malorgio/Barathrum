@@ -98,7 +98,7 @@ export const rua=id=>RUAS.find(r=>r.id===id);
 const noTrecho=(L,s)=>{let T=0;const S=[0];for(let i=1;i<L.length;i++)S.push(T+=hyp(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]));const q=s*T;let i=1;while(i<L.length-1&&S[i]<q)i++;const t=(q-S[i-1])/(S[i]-S[i-1]||1),a=L[i-1],b=L[i],l=hyp(b[0]-a[0],b[1]-a[1])||1;return{p:[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)],t:[(b[0]-a[0])/l,(b[1]-a[1])/l],T};};
 export const comprimento=L=>noTrecho(L,0).T;
 const assenta=c=>{const r=rua(c.rua),e=noTrecho(r.L,c.s),n=[e.t[1]*c.lado,-e.t[0]*c.lado],q=r.w/2+c.d/2+1.15;/* varanda de 1,15 m entre a rua e a parede */
- const u=e.p[0]+n[0]*q,v=e.p[1]+n[1]*q,ry=Math.atan2(-n[0],-n[1])+c.g,h=Math.max(N.casa,e.p[2]+.45);return{...c,u,v,ry,piso:+h.toFixed(2),pr:e.p[2],porta:[e.p[0]+n[0]*(r.w/2+.5),e.p[1]+n[1]*(r.w/2+.5)]};};
+ const u=e.p[0]+n[0]*q,v=e.p[1]+n[1]*q,ry=Math.atan2(-n[0],-n[1])+c.g,h=c.id==='alagada'?e.p[2]+.04:Math.max(N.casa,e.p[2]+.45);/* a Casa Alagada desceu com a rua: a maré entra pelo fundo */return{...c,u,v,ry,piso:+h.toFixed(2),pr:e.p[2],porta:[e.p[0]+n[0]*(r.w/2+.5),e.p[1]+n[1]*(r.w/2+.5)]};};
 export const cantos=(c,m=0)=>{const s=Math.sin(c.ry),k=Math.cos(c.ry),w=c.w/2+m,d=c.d/2+m;return[[-w,-d],[w,-d],[w,d],[-w,d]].map(([x,z])=>[c.u+x*k+z*s,c.v-x*s+z*k]);};
 export const sobrepoe=(A,B)=>{for(const[P,Q]of[[A,B],[B,A]])for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],n=[b[1]-a[1],a[0]-b[0]],f=p=>p[0]*n[0]+p[1]*n[1],p=P.map(f),q=Q.map(f);if(Math.max(...p)<=Math.min(...q)||Math.max(...q)<=Math.min(...p))return false;}return true;};
 export const noPol=(P,u,v)=>{let d=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>v)!==(b[1]>v)&&u<(b[0]-a[0])*(v-a[1])/(b[1]-a[1])+a[0])d=!d;}return d;};

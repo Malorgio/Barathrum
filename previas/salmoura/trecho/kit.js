@@ -14,11 +14,12 @@ float fb(vec3 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=p*2.03+17.;a*
 float lum(vec3 c){return dot(c,vec3(.30,.59,.11));}`;
 /* t: fotos que o material lê; g: a conta. Entra c,H,rg,mt e, para o relevo de foto, UVT (coordenada contínua), NT (normal lida) e NK (força) */
 export const MATS={};
+/* maré: altura da água agora, em metros. Só o que boia (op.boia) sobe com ela */export const MU={value:0};
 /* preenchido por fotos.js: textura por nome e média linear de cada foto */
 export const TEX={},MED={};
 const _m={};
 export function mat(k,op={}){const id=k+JSON.stringify(op);if(_m[id])return _m[id];const D=MATS[k];if(!D)throw Error('material '+k);const m=new T.MeshStandardMaterial({roughness:D.r??.9,metalness:D.m||0,side:op.dupla||D.dupla?T.DoubleSide:T.FrontSide});m.name=k;
- m.onBeforeCompile=s=>{let dec='';for(const t of D.t||[]){s.uniforms['t_'+t]={value:TEX[t]};dec+=`uniform sampler2D t_${t};`;const n=t.replace(/_[cnr]$/,'');if(!dec.includes('m_'+n+';')){s.uniforms['m_'+n]={value:MED[n]};dec+=`uniform vec3 m_${n};`;}}
+ m.onBeforeCompile=s=>{s.uniforms.uMare=MU;let dec='uniform float uMare;';for(const t of D.t||[]){s.uniforms['t_'+t]={value:TEX[t]};dec+=`uniform sampler2D t_${t};`;const n=t.replace(/_[cnr]$/,'');if(!dec.includes('m_'+n+';')){s.uniforms['m_'+n]={value:MED[n]};dec+=`uniform vec3 m_${n};`;}}
   s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
    varying vec3 vP,vNW,vL,vC,vO,vNO,vS;varying float vR,vB;varying vec2 vU;attribute float aR;attribute vec3 aC;`).replace('#include <begin_vertex>',`#include <begin_vertex>
    mat4 W=modelMatrix;
@@ -47,17 +48,17 @@ export function poe(g,mk,m,cor=null,r=null){if(pai)m=pai.clone().multiply(m);con
 let ns=1;export function objeto(nome,x,y,z,raio,f,op={}){const o={nome,p:V(x,y,z),raio,n:[],op},s=ns++*17+5;for(let nv=0;nv<3;nv++){if(op.fixo&&nv){o.n[nv]=o.n[0];continue;}NV.v=nv;semente(s);L=new Map();f(nv);o.n[nv]=[...L.values()];}NV.v=0;OBJ.push(o);return o;}
 const trisG=g=>(g.index?g.index.count:g.attributes.position.count)/3;
 export const conta=(o,nv)=>o.n[nv].reduce((a,q)=>a+trisG(q.g)*q.m.length,0);
-const SEMS=['agua','rede','vidro','chama'];
+const sobe=m=>{const a=m.clone();a.elements[13]+=MU.value;return a;};const SEMS=['agua','rede','vidro','chama'];
 /* peça de forma única (parede, água de palha, faixa de piso): vai para uma malha só por material, já no mundo */
 function assa(j){let nv=0,ni=0;for(const q of j.l){nv+=q.g.attributes.position.count*q.m.length;ni+=(q.g.index?q.g.index.count:q.g.attributes.position.count)*q.m.length;}const P=new Float32Array(nv*3),N=new Float32Array(nv*3),U=new Float32Array(nv*2),R_=new Float32Array(nv),C=new Float32Array(nv*3),I=new Uint32Array(ni),v=V(0,0,0),n3=new T.Matrix3();let b=0,ii=0;
- for(const q of j.l)q.m.forEach((m,k)=>{const g=q.g.attributes,n=g.position.count;n3.getNormalMatrix(m);for(let i=0;i<n;i++){v.fromBufferAttribute(g.position,i).applyMatrix4(m).toArray(P,(b+i)*3);v.fromBufferAttribute(g.normal,i).applyMatrix3(n3).normalize().toArray(N,(b+i)*3);U[(b+i)*2]=g.uv.getX(i);U[(b+i)*2+1]=g.uv.getY(i);R_[b+i]=q.r[k];for(let c=0;c<3;c++)C[(b+i)*3+c]=q.c[k*3+c];}if(q.g.index)for(const i of q.g.index.array)I[ii++]=b+i;else for(let i=0;i<n;i++)I[ii++]=b+i;b+=n;});
+ for(const q of j.l)q.m.forEach((m,k)=>{if(q.b)m=sobe(m);const g=q.g.attributes,n=g.position.count;n3.getNormalMatrix(m);for(let i=0;i<n;i++){v.fromBufferAttribute(g.position,i).applyMatrix4(m).toArray(P,(b+i)*3);v.fromBufferAttribute(g.normal,i).applyMatrix3(n3).normalize().toArray(N,(b+i)*3);U[(b+i)*2]=g.uv.getX(i);U[(b+i)*2+1]=g.uv.getY(i);R_[b+i]=q.r[k];for(let c=0;c<3;c++)C[(b+i)*3+c]=q.c[k*3+c];}if(q.g.index)for(const i of q.g.index.array)I[ii++]=b+i;else for(let i=0;i<n;i++)I[ii++]=b+i;b+=n;});
  const g=new T.BufferGeometry();for(const[k,a,s]of[['position',P,3],['normal',N,3],['uv',U,2],['aR',R_,1],['aC',C,3]])g.setAttribute(k,new T.BufferAttribute(a,s));g.setIndex(new T.BufferAttribute(I,1));const o=new T.Mesh(g,j.mt);o.dispose=()=>{};o.frustumCulled=false;o.castShadow=!SEMS.includes(j.mt.name);o.receiveShadow=true;raiz.add(o);}
 /* o junco é o que mais pesa: troca de nível mais cedo que as casas */
 export const nivel=(o,d)=>{const f=o.op.f||1;return d<LIM[0]*f?0:d<LIM[1]*f?1:2;};
 /* escolhe o nível de cada objeto pela distância e junta tudo o que é igual num desenho só */
 export function monta(cam,op={}){for(const o of [...raiz.children]){raiz.remove(o);o.dispose();o.geometry.dispose();}const fr=new T.Frustum();if(op.corta){cam.updateMatrixWorld();fr.setFromProjectionMatrix(new M4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));}
- const J=new Map(),cont=[0,0,0];let tri=0;for(const o of OBJ){const d=cam.position.distanceTo(o.p)-o.raio;let n=op.nivel??nivel(o,d);if(o.op.ate&&d>o.op.ate)continue;if(op.corta&&!o.op.fixo&&!fr.intersectsSphere(new T.Sphere(o.p,o.raio+3)))continue;cont[n]++;tri+=conta(o,n);o.nv=n;for(const q of o.n[n]){const uk=q.g.unica?'u'+q.mt.uuid:q.k;let j=J.get(uk);if(!j)J.set(uk,j={g:q.g,mt:q.mt,l:[],n:0,u:q.g.unica});j.l.push(q);j.n+=q.m.length;}}
- for(const j of J.values()){if(j.u){assa(j);continue;}const g=j.g.clone();if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));const o=new T.InstancedMesh(g,j.mt,j.n),r=new Float32Array(j.n),c=new Float32Array(j.n*3);let i=0;for(const q of j.l){for(let k=0;k<q.m.length;k++,i++){o.setMatrixAt(i,q.m[k]);r[i]=q.r[k];c[i*3]=q.c[k*3];c[i*3+1]=q.c[k*3+1];c[i*3+2]=q.c[k*3+2];}}
+ const J=new Map(),cont=[0,0,0];let tri=0;for(const o of OBJ){const d=cam.position.distanceTo(o.p)-o.raio;let n=op.nivel??nivel(o,d);if(o.op.ate&&d>o.op.ate)continue;if(op.corta&&!o.op.fixo&&!fr.intersectsSphere(new T.Sphere(o.p,o.raio+3)))continue;cont[n]++;tri+=conta(o,n);o.nv=n;for(const q of o.n[n]){q.b=o.op.boia;const uk=q.g.unica?'u'+q.mt.uuid:q.k;let j=J.get(uk);if(!j)J.set(uk,j={g:q.g,mt:q.mt,l:[],n:0,u:q.g.unica});j.l.push(q);j.n+=q.m.length;}}
+ for(const j of J.values()){if(j.u){assa(j);continue;}const g=j.g.clone();if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));const o=new T.InstancedMesh(g,j.mt,j.n),r=new Float32Array(j.n),c=new Float32Array(j.n*3);let i=0;for(const q of j.l){for(let k=0;k<q.m.length;k++,i++){o.setMatrixAt(i,q.b?sobe(q.m[k]):q.m[k]);r[i]=q.r[k];c[i*3]=q.c[k*3];c[i*3+1]=q.c[k*3+1];c[i*3+2]=q.c[k*3+2];}}
   g.setAttribute('aR',new T.InstancedBufferAttribute(r,1));if(!g.attributes.aC)g.setAttribute('aC',new T.InstancedBufferAttribute(c,3));o.frustumCulled=false;o.castShadow=!SEMS.includes(j.mt.name);o.receiveShadow=true;raiz.add(o);}
  return{objetos:cont,tri,desenhos:J.size};}
 /* ================= PEÇAS ================= */

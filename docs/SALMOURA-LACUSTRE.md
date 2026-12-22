@@ -192,7 +192,52 @@ Prévia em `previas/salmoura/cidade/`, com 13 fotos em `imagens/`. Usa as peças
 
 Canal e ponte passam do teto; farol passa só em desenhos. Enxugar fica para a etapa de FPS.
 
-**Falta:** interiores, maré, noite andada e som (fase 4); auditoria (fase 5); gente e rotinas depois.
+**Faltava ao fim da fase 3:** interiores, maré, noite andada e som, feitos na fase 4.
+
+## Fase 4: por dentro, maré, noite e som (22/12/2026, só prévia)
+
+Arquivos em `previas/salmoura/cidade/`: `dentro.js`, `som.js`, `andar.js` e `mede_som.html`.
+
+**As 16 casas com dono abrem.** Cada uma mostra o que já dizia no jogo:
+
+| Casa | O que se vê |
+|---|---|
+| Barcos | catorze casquinhos na mesa, um emborcado, nove marcados; o pote de palhas |
+| Credora | livro, balança, arca de ferro, cama atrás da cortina |
+| Rede | rede descendo da viga para o cesto; botas molhadas ao pé da cama |
+| Estaleiro | o décimo quinto casco: quilha e cavernas, sem uma tábua |
+| Sal | tacho raso sobre pedra, sacos, gamela e raspador |
+| Fumo | braseiro baixo com peixe pendurado |
+| Torta | bancada e prumo, que cai reto |
+| Velas | tina de sebo, varal de pavios, a vela grossa sem nome |
+| Mastro | tábuas aplainadas com nome a giz, caixa de pregos de cobre |
+| Caldo | panela no fogo, dez tigelas e uma pequena |
+| Crianças | duas camas curtas, catorze barquinhos no chão e mais um, riscos no batente |
+| Alga | baú com alga presa na tampa |
+| Botas | mesa para dois, botas viradas para fora |
+| Passagem | duas camas limpas, roupa em pregos com nome, o último vazio |
+| Alagada | assoalho que cede para o fundo; cama sobre tijolos; o lago entra com a maré |
+| Vazia | mesa posta debaixo do pó, banco tombado |
+
+O armazém do meio também abre: montes de sal, sacos e trilho. As 24 casas novas seguem fechadas, porque ainda não têm morador. Nas casas de dois pisos, a escada existe, mas o sobrado não.
+
+**A Casa Alagada desceu** de 1,95 m para 1,02 m, junto da rua dela. Na altura antiga o lago não chegaria ao assoalho.
+
+**Maré de ±0,25 m.** Os barcos sobem e descem com a água; estaca, alga e cais ficam. Canoa e barco de pesca passam por todos os canais nas três alturas.
+
+**Som.** Só gravações que já tínhamos: água, lago, vento, tábua, gaivota, gato, corrente, coruja, sino e o fogo do lago. A rua fica abafada dentro de casa e o fogo só se ouve dentro. O sino de névoa é o sino da igreja tocado grave e lento, a partir do farol. Barco rangendo, remo, corda, guindaste e voz de mercado não têm gravação e ficam mudos.
+
+**Passeio a pé:** `cidade/index.html?andar=1`. WASD anda, H troca a hora, M a maré, N o som. A luz é mais simples que a das fotos.
+
+**Conferido:**
+
+- Colisão a pé: 16 casas abertas alcançadas até a mesa e a cama, armazém por dentro, 40 portas; 6.000 corridas sem atravessar nada.
+- Água: 21 travessias de canal nas três marés, todas completas. Câmera sob as dez pontes sem entrar no tabuado.
+- O trecho da fase 2 continua passando nos testes dele.
+- Som medido fora do tempo real em seis percursos: pico de 0,95, sem estouro. No passeio, o fogo só entra dentro da casa.
+- Passeio em 800 × 450: 16 quadros por segundo na rua e 22 na Casa do Caldo, uma medida só. É número da prévia, não do jogo, e está abaixo da meta de 30.
+
+Fotos 14 a 25 em `cidade/imagens/`.
 
 ## Próximas fases, na ordem nova
 
@@ -202,7 +247,7 @@ Ordem do Felipe em 22/12: primeiro modelagem, texturas e ambiente; FPS, pessoas 
 |---|---|---|
 | 2 (feita) | Trecho isolado do Canal do Sino: passarela, Ponte da Chegada, uma casa e um barco. Texturas fotográficas finais (tábua alcatroada, junco, telha, pedra com alga e sal), água do canal, névoa e luz; níveis de detalhe; colisão testada na tábua, sob a ponte e na margem | FPS |
 | 3 (feita, em prévia) | Cidade inteira em arquitetura e materiais: canais, mercado, armazéns, salinas, capela e farol, sobre o baixio | moradores e rotinas |
-| 4 | Interiores, maré, noite e som do lugar | gente |
+| 4 (feita, em prévia) | Interiores, maré, noite e som do lugar | gente |
 | 5 | Auditoria de imagem e colisão | |
 
 Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A Salmoura do jogo só é trocada quando isso estiver pronto, para nenhuma missão ficar sem dono.
@@ -215,8 +260,8 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 
 ## Para continuar em outra conta
 
-- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino; fase 3, cidade inteira em `previas/salmoura/cidade/`, com vistas e testes. Branch `salmoura/canal-do-sino`.
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino; fase 3, cidade inteira em `previas/salmoura/cidade/`, com vistas e testes; fase 4, interiores, maré, noite e som, na mesma pasta. Branch `salmoura/canal-do-sino`.
 - **Seguiu o recomendado, Felipe pode mudar:** farol baixo, de sino; duas capelas.
-- **Falta:** fases 4 e 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
+- **Falta:** fase 5; sobrado e moradores das casas novas; gravações de som que não temos; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.

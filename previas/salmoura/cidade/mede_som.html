@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf8><title>Salmoura: medida do som</title><script type=module>
+/* toca lugares e um percurso fora do tempo real; nada 3D. Saída: pico e altura por segundo, em dB */
+import{mede}from'./som.js';import*as X from'../trecho/colide.js';import*as P from'../concept/planta.js';import*as C from'../concept/camadas.js';window.PRONTO=1;
+const L=await(await fetch('dados/solidos-cidade.json')).json(),be=(u,v)=>{for(let r=.5;r<26;r+=r<4?.7:2)for(let i=0;i<12;i++){const a=i*Math.PI/6,x=u+Math.cos(a)*r,y=v+Math.sin(a)*r;if(C.agua(x,y).folga>.1)return[x,y,r];}return null;};
+const pt=(u,v,casa,fogo)=>()=>({p:[u,3.6,v],d:[0,0,1],casa,fogo,agua:be(u,v)}),c=P.CASAS.find(c=>c.id==='caldo'),r=[];
+/* da rua para dentro da Casa do Caldo: a rua abafa, o fogo entra */const porta=t=>{const k=t<14?0:Math.min(1,(t-14)/5),z=6-k*7,s=Math.sin(c.ry),q=Math.cos(c.ry);const u=c.u+z*s,v=c.v+z*q;return{p:[u,c.piso+1.6,v],d:[-s,0,-q],casa:z<3.3?'caldo':null,fogo:z<3.3?[c.u,c.piso+.6,c.v,1]:null,agua:be(u,v)};};
+const T=[['canal, dia',pt(-3.2,47.5),'dia'],['mercado, dia',pt(-27,72),'dia'],['canal, noite',pt(-3.2,47.5),'noite'],['farol, névoa',pt(-30,138),'bruma'],['entra no Caldo, dia',porta,'dia'],['entra no Caldo, noite',porta,'noite']];
+window.FIM=await Promise.all(T.map(async([n,f,h])=>({n,...await mede(f,h,30)}))).catch(e=>['erro '+e+(e.stack||'')]);</script>

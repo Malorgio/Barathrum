@@ -231,3 +231,11 @@ Aurelia romana, só nas pranchas de concept por enquanto (22-12-2026):
 | corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
+
+### Salmoura, a do Sal (Freesound, CC0 1.0; só na prévia, em `previas/salmoura/cidade/sons`)
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| fogo | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
+
+É a mesma gravação da prévia do lago. Os outros sons de Salmoura já estavam em `assets/sons`, com crédito em `assets/sons/creditos.json`.
