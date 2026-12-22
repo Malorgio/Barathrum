@@ -26,7 +26,7 @@ const ret=(u0,u1,v0,v1)=>[[u0,v0],[u1,v0],[u1,v1],[u0,v1]];
 export const NIVEIS=[
  {id:'patio',nome:'Pátio de minério',y:Y.patio,p:[[-34,-46],[-30,-58],[2,-64],[25,-64],[25,58],[4,62],[-24,58],[-34,40]]},
  {id:'fund',nome:'Fundição',y:Y.fund,p:ret(1,25,-39,-11)},
- {id:'prat',nome:'Plataforma da mina',y:Y.prat,p:[[10,-64],[38,-64],[38,-47],[10,-47]]},
+ {id:'prat',nome:'Plataforma da mina',y:Y.prat,p:[[10,-64],[38,-64],[38,-47],[13,-47],[13,-43.9],[10,-43.9]]},
  {id:'padA',nome:'Oficina baixa',y:Y.padA,p:ret(3,12.2,-9.6,4.6)},
  {id:'padB',nome:'Oficina alta',y:Y.padB,p:ret(12.2,25,-9.6,5.3)},
  {id:'moinho',nome:'Casa do martelo',y:Y.moinho,p:ret(4,25,16.6,30)},
