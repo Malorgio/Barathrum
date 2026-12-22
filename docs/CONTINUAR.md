@@ -44,9 +44,10 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## Arredores das cidades (branch `arredores/mapa`, fora da `main`)
 
-- **Fase 1, pronta e esperando a aprovação de Felipe:** mapa dos arredores das sete cidades em `previas/arredores-mapa/` e fichas em [ARREDORES.md](ARREDORES.md).
-- **Fase 2, primeira prova pronta e esperando a aprovação de Felipe:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`, com fotos, medidas e defeitos conhecidos no `LEIA.md` de lá. Nada foi para o jogo.
-- **A decidir:** a «maré do lago» de Salmoura e o desvio do aqueduto de Aurelia para cima da Vinha de Baixo.
+- **Fase 1, aprovada por Felipe em 22/12/2026:** mapa dos arredores das sete cidades em `previas/arredores-mapa/` e fichas em [ARREDORES.md](ARREDORES.md).
+- **Fase 2, primeira prova aprovada por Felipe em 22/12/2026:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`, com fotos, medidas e defeitos conhecidos no `LEIA.md` de lá. Nada foi para o jogo.
+- **Próximo passo:** levar a vinha ao jogo, em cópia e com perfil separado. Antes: dividir as fotos com a cidade (hoje 325 MB de textura), aliviar o quadro que refaz a sombra (30 a 34 ms) e corrigir os defeitos do `LEIA.md`. Depois, medir dentro do jogo.
+- **Ainda sem resposta expressa de Felipe:** o aqueduto virar para o lado da estrada (recomendado) e a «maré do lago» de Salmoura. A aprovação foi do mapa e da prova, que já mostram as duas.
 
 ## TODO, na ordem
 

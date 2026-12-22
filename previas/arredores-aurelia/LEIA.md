@@ -1,6 +1,6 @@
 # Prova da vinha de Aurelia
 
-Prévia 3D em que se anda, fora do jogo: não toca em `src/v8` nem em `build.py`. **Espera a aprovação de Felipe.** Fotos em `fotos/`, 1440×900.
+Prévia 3D em que se anda, fora do jogo: não toca em `src/v8` nem em `build.py`. **Aprovada por Felipe em 22/12/2026.** Ainda não está no jogo. Fotos em `fotos/`, 1440×900.
 
 ## O que tem
 
