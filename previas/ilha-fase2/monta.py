@@ -4,6 +4,7 @@ R = pathlib.Path(__file__).resolve().parent; B = R.parent.parent; D = pathlib.Pa
 shutil.rmtree(D, ignore_errors=True); (D / 'mac/app').mkdir(parents=True); (D / 'src').mkdir()
 for n in ('game-source.html', 'three.module.js', 'assets'): os.symlink(B / n, D / n)
 shutil.copytree(B / 'src/v8', D / 'src/v8')
+os.symlink(B / 'src/telas', D / 'src/telas')
 for p in (R / 'v8').glob('*.js'): shutil.copy(p, D / 'src/v8')
 s = (B / 'build.py').read_text(encoding='utf8'); a = "v8 = 'const ILHA_TEX='"
 assert s.count(a) == 1

@@ -93,7 +93,7 @@
       for(let t=.6;t<L;t+=1.15){if(cai(t))continue;for(const s of[-1,1])o.bloco(-L/2+t,y0+topo+.1,s*.78,1.15,.42,.42,0,0,0,.95,.06);}
       o.entulho(-L/2+5*V_,1.5,4.4,80,1.25);o.entulho(-L/2+6*V_,-1.5,3.6,60,1.1);o.entulho(-L/2+10.7*V_,2,3,34);return 46;};
   /* [nome, obra, onde procurar, raio da procura, vão plano pedido, rumo da frente (null = para o mar)] */
-  const LUG=A.LUG=[['farol',farol,7250,4450,420,12,0],['capela',capela,250,4060,420,11,0],['aldeia',aldeia,-5700,1750,700,30,.3],['torre',torre,-4000,-4250,700,9,.4],['antas',antas,-3150,5250,520,18,.2],['aqueduto',aqueduto,5000,2500,700,36,.6]].map(([n,f,x,z,R,p,ry],k)=>{
+  const LUG=A.LUG=[['farol',farol,6650,3420,420,12,0],['capela',capela,1650,3780,420,11,0],['aldeia',aldeia,-5700,1750,700,30,.3],['torre',torre,-4000,-3950,700,9,.4],['antas',antas,-3000,3980,520,18,.2],['aqueduto',aqueduto,5350,2250,700,36,.6]].map(([n,f,x,z,R,p,ry],k)=>{
     let m=1e9,X=x,Z=z;const r=rnd(k*77+5);for(let i=0;i<220;i++){const a=r()*6.283,d=Math.sqrt(r())*R,u=x+cos(a)*d,w=z+sin(a)*d,s=I.costa(u,w);if(s<I.larg(I.sulK(u,w))+p+14||I.tn(u,w)<.6||I.trilha(u,w)[0]<p+16)continue;const g=groundH(u,w);let e=0;for(let q=0;q<8;q++)e=Math.max(e,Math.abs(groundH(u+cos(q*.785)*p,w+sin(q*.785)*p)-g));e/=p;
       const c=e+(n==='farol'||n==='capela'?s*.0012:0)+(n==='aldeia'||n==='torre'?I.bosque(u,w)*.05:I.bosque(u,w)*.1)-(n==='torre'?Math.min(.12,g*.0012):0);if(c<m){m=c;X=u;Z=w;}}
     A.livres.push({x:X,z:Z,r:{farol:19,capela:22,aldeia:38,torre:28,antas:26,aqueduto:24}[n]});if(n==='aqueduto')for(const s of[-1,1])A.livres.push({x:X+s*cos(ry)*26,z:Z-s*sin(ry)*26,r:22});

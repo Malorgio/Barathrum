@@ -18,7 +18,7 @@ objetos = base64.b64encode(open('assets/objetos.bin', 'rb').read()).decode()
 ukh = base64.b64encode(open('assets/ukhumar.bin', 'rb').read()).decode()
 ilha = {p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode() for p in sorted(glob.glob('assets/ilha/*.jpg'))}
 ilham = base64.b64encode(open('assets/ilha.bin', 'rb').read()).decode()
-v8 = 'const ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
+v8 = 'const ILHA_MAPA="' + base64.b64encode(open('assets/ilha/mapa.bin','rb').read()).decode() + '";\n' + 'const ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
 v8 += 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_UKH="' + ukh + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
 
 jpg = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
