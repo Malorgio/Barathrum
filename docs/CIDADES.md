@@ -150,7 +150,11 @@ A resolução se ajusta sozinha nesses números. **A meta de 30 sustentados aind
   - rotas da porta de cada morador até a praça e de volta: 72 de 72;
   - nas cinco estradas, nas quatro cidades, em Salmoura e na vila: a cortina abre e a janela é da estrada certa;
   - console sem erros.
-- **Fica para depois:** as casas das cidades não têm porta nem tranca, e conversar com o morador dentro de casa ainda não funciona. O FPS não foi medido.
+- **Porta e conversa (21/12/2026):** cada uma das 19 casas ganhou porta de tábua com dobradiça.
+  - **Porta:** abre de dia e fecha e tranca no sino da noite, como na vila. Fechada, segura o passo dos dois lados. De dentro, "Destrancar e sair".
+  - **Conversa:** o morador em casa usa o mesmo mecanismo da vila (`emCasa`), então dá para falar com ele lá dentro.
+  - **Testado no app copiado,** numa casa de cada cidade: de dia entra; à noite a porta segura quem está fora; dentro, a conversa acha o morador e "Destrancar e sair" leva para fora. Console sem erros. Prévia: `previas/84-sete-selos-porta-de-dia.jpg`.
+- O FPS não foi medido.
 - **Prévias:** `previas/80-ferrugal-casa-por-dentro.jpg`, `81-sete-selos-casa-por-dentro.jpg`, `82-derradeira-casa-por-dentro.jpg` e `83-ukhumar-casa-por-dentro.jpg`.
 
 ## Terra arada

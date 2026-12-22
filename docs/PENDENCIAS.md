@@ -54,7 +54,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Gente, rotina e noite nas cidades (fase 8)
 
 - [x] Interiores visitáveis com quem mora neles: 19 casas de morador abertas nas quatro cidades, com móveis e o morador em casa à noite (21/12)
-- [ ] Casas das cidades: porta com tranca à noite e conversa com o morador dentro de casa
+- [x] Casas das cidades: porta com tranca à noite e conversa com o morador dentro de casa (21/12)
 - [x] Noite e névoa mudando a rotina de cada cidade: hora de medo por cidade, névoa fechada recolhe mais cedo (89h; testado no Mac em 21/12, depois de corrigir: só valia na vila e a rotina desfazia)
 - [ ] Rosto de perto bom o bastante para conversa com câmera próxima
 - [ ] Cabelo em mechas, rosto próprio dos anões, ferramenta por ofício
