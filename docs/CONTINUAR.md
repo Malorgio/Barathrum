@@ -32,7 +32,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Aldermere | planta e visual, para abrir a fase 2 | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/` |
 | Ferrugal | planta e volumes; anões próprios; galeria do Turno Perdido dentro da mina | `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
-| Derradeira | porta aberta ou portão; o padre | `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
+| Derradeira | começar a fase 3 (a fase 2, poço e estalagem, está em prévia); portão com postigo destrancado; padre que chegou depois | `DERRADEIRA-FORTIFICADA.md` (seção "Estado para continuar"), `DERRADEIRA-FASE2.md`, `previas/derradeira/` |
 | Salmoura | planta e clima; farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/` |
 | Hrafnvik | planta e concept; o lugar, entre três opções | `HRAFNVIK.md`, `previas/hrafnvik/` |
 | Telas | a prévia de carregamento, título e passagem (`previas/telas-fase2/`); logo metálico em Cinzel, ou Uncial Antiqua sem degradê, ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
