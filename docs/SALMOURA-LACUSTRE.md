@@ -183,3 +183,11 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 - Estúdio de fotos e parte do kit de peças: concept de Sete Selos, hoje Aurelia, a Imperial (commit `f5f08c9`), com água espelhada e materiais novos.
 - Barril, cesto, balde, banco, jarra, pote e castiçal: Poly Haven, CC0, já creditados em `CREDITOS.md`.
 - Casas, pontes, barcos, guindastes, farol, capela, peixes, redes e junco: feitos para esta prévia.
+
+## Para continuar em outra conta
+
+- **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, com vistas e testes.
+- **Espera o Felipe:** aprovar a fase 2 para abrir a fase 3; farol baixo ou alto; duas capelas ou uma.
+- **Falta:** fases 3 a 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
+- **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
+- **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.
