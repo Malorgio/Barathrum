@@ -20,7 +20,7 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
   W.clearTimeout=id=>solta(id,ct);W.clearInterval=id=>solta(id,ci);W.cancelAnimationFrame=id=>solta(id,caf);
   const trava=e=>{if(C.fase!=='pronto'&&!e.metaKey){e.stopImmediatePropagation();if(e.cancelable&&e.type!=='wheel')e.preventDefault();}};for(const t of['keydown','keyup','pointerdown','pointerup','mousedown','mouseup','click','contextmenu'])W.addEventListener(t,trava,true);
   const ims=document.querySelectorAll('#cg .q>img');
-  const C={fase:'monta',k:0,tempos:[],fim:[],
+  const C={fase:'monta',k:0,tempos:[],fim:[],t:{espera:0},
     /* 0 apagada … 1 alta; as transições seguem sozinhas enquanto o código roda */
     fogo(k){C.k=k;ims[1].style.opacity=ss(.02,.34,k);ims[2].style.opacity=ss(.34,.68,k);ims[3].style.opacity=ss(.68,1,k);$('#cg .fg').style.opacity=ss(.8,1,k);},
     /* espera a tela pintar; com a janela escondida o quadro não vem, então o relógio também serve */
@@ -28,12 +28,12 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
     erro(m){C.fase='erro';$('#cg p').textContent='O jogo não abriu. Feche e abra de novo.';$('#cg p').style.opacity=1;console.error('carga: '+m);},
     async monta(peso){let deu=null;const er=e=>{deu=deu||(e.message||'erro');};W.addEventListener('error',er);await C.pinta();await C.pinta();
       const L=[...document.querySelectorAll('script[data-p]')],w=e=>peso[e.dataset.p]||12;let tot=0,s=0;for(const e of L)tot+=w(e);let ult=performance.now();
-      for(const e of L){const p=w(e);if(performance.now()-ult>60||p>150){C.fogo(.9*(s+p*.5)/tot);await C.pinta();ult=performance.now();}
+      for(const e of L){const p=w(e);if(performance.now()-ult>400||p>600){C.fogo(.9*(s+p*.5)/tot);const e0=performance.now();await C.pinta();ult=performance.now();C.t.espera+=ult-e0|0;}
         const x=document.createElement('script'),t0=performance.now();x.textContent=e.textContent+'\n//# sourceURL=barathrum/'+e.dataset.p;e.remove();document.head.appendChild(x);x.remove();C.tempos.push([e.dataset.p,Math.round(performance.now()-t0)]);s+=p;if(deu)return C.erro(e.dataset.p+': '+deu);}
-      W.removeEventListener('error',er);solto=true;for(const[id,f]of fila)real.set(id,f());fila.clear();C.fase='aquece';C.fogo(.93);
+      W.removeEventListener('error',er);solto=true;for(const[id,f]of fila)real.set(id,f());fila.clear();C.fase='aquece';C.t.monta=performance.now()|0;C.fogo(.93);
       /* os primeiros quadros preparam os materiais: só então a cena viva aparece */
       const quadros=()=>{try{return renderer.info.render.frame;}catch(e){return 0;}},q0=quadros(),t1=performance.now();let leve=0,ant=t1;
-      while(performance.now()-t1<9000){await C.pinta();const a=performance.now();leve=a-ant<120?leve+1:0;ant=a;C.fogo(Math.min(1,.93+.07*(quadros()-q0)/12));if(quadros()-q0>12&&leve>5)break;}
-      C.fogo(1);await new Promise(r=>st(r,C.direto?0:900));C.fase='pronto';for(const f of C.fim)f();$('#cg').classList.add('some');st(()=>$('#cg').remove(),1600);}};
+      while(performance.now()-t1<4000){await C.pinta();const a=performance.now();leve=a-ant<120?leve+1:0;ant=a;C.fogo(Math.min(1,.93+.07*(quadros()-q0)/12));if(quadros()-q0>12&&(leve>5||a-t1>2500))break;}
+      C.t.aquece=performance.now()-t1|0;C.fogo(1);await new Promise(r=>st(r,C.direto?0:500));C.fase='pronto';for(const f of C.fim)f();$('#cg').classList.add('some');st(()=>$('#cg').remove(),1600);}};
   return C;})();
 </script>

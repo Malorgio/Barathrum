@@ -46,7 +46,8 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 1. **Telas, fase 2: no jogo desde 22/12.** Carregamento, título, Comandos, Configurações, Quem fez e passagem entre lugares, conforme a prévia que Felipe aprovou.
    - **Onde está:** `src/telas/carga.html` (carregamento em pedaços), `src/v8/89k-titulo.js` (título, menus e passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
-   - **Conferido em cópia isolada:** abertura em 15 a 19 s com a máquina livre (antes 17,6 s); menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar e classe; Continuar com save; passagem para Ferrugal (8 s) e para dentro e fora da cabana (1,9 s).
+   - **Conferido em cópia isolada:** menus pelo teclado em 1920×1080 e 2880×1800; Novo jogo, criação, Voltar e classe; Continuar com save; passagem para Ferrugal (8 s) e para dentro e fora da cabana (1,9 s).
+   - **Abertura, medida com ressalva:** de 15 a 65 s na mesma versão, conforme o estado do Mac. Em medidas seguidas: montagem de 31 s no jogo novo; 27 s até o "pronto" no antigo. O antigo dizia "pronto" antes, mas passava mais de 13 s travando no título; o novo faz esse aquecimento atrás da fogueira, com limite de 4 s (encurtado depois das medidas). Falta repetir as duas versões com o Mac frio e livre. Os módulos mais pesados estão em `__carga.tempos`; `20-territorio.js` é o maior.
    - **Falta conferir:** controle, mouse, Guardar e Trazer, passagem para as outras cidades e masmorras, FPS na tela de título.
    - **Fotos da passagem a refazer:** Salmoura (escura e com o jogador na foto); Ferrugal, mina, cripta e masmorra (ângulos fracos).
    - **Visual antigo que ficou:** as telas de criação e de classe ainda têm caixas; entram na fase 4.

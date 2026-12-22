@@ -34,7 +34,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Inventário e 35 fichas | Aprovada |
-| 2 | Carregamento, título e passagem entre lugares | Prévia aprovada em 22/12; **levar ao jogo está em obra** |
+| 2 | Carregamento, título e passagem entre lugares | No jogo desde 22/12; falta conferir controle e refazer fotos (`CONTINUAR.md`, item 1) |
 | 3 | HUD: ordem nova do losango, estado abaixo das barras, uma fila só de mensagens, conta de dados da luta fora da tela | Por fazer |
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | Por fazer |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Por fazer |
