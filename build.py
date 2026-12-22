@@ -15,7 +15,8 @@ for p in sorted(glob.glob('assets/sons/*.m4a')):
     snd[p.split('/')[-1][:-4]] = base64.b64encode(open(p, 'rb').read()).decode()
 gente = base64.b64encode(open('assets/gente.bin', 'rb').read()).decode()
 objetos = base64.b64encode(open('assets/objetos.bin', 'rb').read()).decode()
-v8 = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
+ukh = base64.b64encode(open('assets/ukhumar.bin', 'rb').read()).decode()
+v8 = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_UKH="' + ukh + '";\nconst V8_TEX=' + json.dumps(tex) + ';\nObject.assign(window.__V6_AUDIO=window.__V6_AUDIO||{},' + json.dumps(snd) + ');\n'
 v8 += '\n'.join(open(p, encoding='utf8').read() for p in sorted(glob.glob('src/v8/*.js')))
 
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)

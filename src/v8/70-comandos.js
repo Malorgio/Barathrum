@@ -29,6 +29,7 @@
   const prende=()=>{querTrava=true;try{const p=canvas.requestPointerLock&&canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}};
   const solta=()=>{querTrava=false;if(travado())document.exitPointerLock();};
   document.addEventListener('pointerlockchange',()=>{if(!travado()&&querTrava&&jogando()){querTrava=false;pausa(true);}});
+  let semTrava=0;document.addEventListener('pointerlockerror',()=>{semTrava=performance.now();});
 
   /* ================= AÇÕES ================= */
   const dirDe={frente:'KeyW',tras:'KeyS',esquerda:'KeyA',direita:'KeyD'},DIR={frente:[0,1],tras:[0,-1],esquerda:[-1,0],direita:[1,0]};
@@ -65,15 +66,16 @@
       const s={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.code];if(s&&!(document.activeElement&&document.activeElement.type==='range'&&s[1]===0)){e.preventDefault();e.stopImmediatePropagation();if(V8.movendo&&V8.movendo())V8.moveItem(s);else navega(T,s);return;}if(e.code==='Enter'&&V8.movendo&&V8.movendo()){e.preventDefault();e.stopImmediatePropagation();V8.moveItem(null);return;}
       if(/^Digit[1-9]$/.test(e.code)&&T.id==='dlgTree'){const b=T.querySelectorAll('button')[+e.code.slice(5)-1];if(b){e.stopImmediatePropagation();b.click();}return;}
       if(id&&FECHA[id]&&!['dlgTree','v8pausa'].includes(T.id)){e.preventDefault();e.stopImmediatePropagation();fecha(T);R[id]();return;}if(!['Enter','Space','Tab','Backspace','Delete'].includes(e.code))e.stopImmediatePropagation();return;}
-    if(e.metaKey&&e.code!=='MetaLeft')return;e.stopImmediatePropagation();if(/^F\d/.test(e.code)){const x=new KeyboardEvent('keydown',{code:e.code});x.__v8=x.__v72=true;dispatchEvent(x);return;}e.preventDefault();if(id)desce(id,e.repeat);};
+    if(e.metaKey&&e.code!=='MetaLeft')return;e.stopImmediatePropagation();if(/^F\d/.test(e.code)){const x=new KeyboardEvent('keydown',{code:e.code});x.__v8=x.__v72=true;dispatchEvent(x);return;}e.preventDefault();if(!travado()&&!e.repeat&&jogando()&&performance.now()-semTrava>1500)prende();if(id)desce(id,e.repeat);};
   window.addEventListener('keydown',e=>tecla(e,true),true);window.addEventListener('keyup',e=>tecla(e,false),true);
   let fx=null,fy=0,flick=0,flickT=0,mx=0,my=0;
   const olha=(dx,dy)=>{if(lockTarget){flick+=dx;flickT=.22;if(Math.abs(flick)>110){trocaAlvo(Math.sign(flick));flick=0;}camPitch=clamp(camPitch+dy*.0012*cfg.sensY,-.35,1.1);return;}mx+=dx;my+=dy;onboarding.camMoved+=Math.abs(dx)*.004;};
-  window.addEventListener('pointerdown',e=>{if(fora(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();captura('Mouse'+e.button);return;}if(e.pointerType==='touch'||e.target!==canvas||!started)return;e.stopImmediatePropagation();disp='tecla';if(!jogando())return;if(!travado()&&body.requestPointerLock)prende();const id=mapa['Mouse'+e.button];if(id)desce(id);},true);
+  window.addEventListener('pointerdown',e=>{if(fora(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();captura('Mouse'+e.button);return;}if(e.pointerType==='touch'||e.target!==canvas||!started)return;e.stopImmediatePropagation();disp='tecla';if(!jogando())return;if(!travado()&&canvas.requestPointerLock&&performance.now()-semTrava>1500){prende();if(e.button===0)return;}const id=mapa['Mouse'+e.button];if(id)desce(id);},true);
   window.addEventListener('pointerup',e=>{if(fora(e))return;if(e.pointerType==='touch'||!started)return;const id=mapa['Mouse'+e.button];if(id)sobe(id);if(e.target===canvas)e.stopImmediatePropagation();},true);
   /* com um botão já apertado, o segundo botão chega como pointermove */
   window.addEventListener('mousedown',e=>{if(fora(e))return;if(e.target===canvas&&started&&e.buttons!==1<<[0,2,1][e.button]&&jogando()){const id=mapa['Mouse'+e.button];if(id)desce(id);}},true);window.addEventListener('mouseup',e=>{if(fora(e))return;if(started&&e.buttons){const id=mapa['Mouse'+e.button];if(id)sobe(id);}},true);
-  window.addEventListener('pointermove',e=>{if(fora(e))return;if(e.pointerType==='touch'||!started)return;if(e.target===canvas)e.stopImmediatePropagation();if(!jogando()){fx=null;return;}if(travado()){olha(e.movementX,e.movementY);}else{if(fx!==null&&e.target===canvas)olha(e.clientX-fx,e.clientY-fy);fx=e.clientX;fy=e.clientY;}},true);
+  window.addEventListener('pointermove',e=>{if(fora(e))return;if(e.pointerType==='touch'||!started)return;if(e.target===canvas)e.stopImmediatePropagation();if(!jogando()){fx=null;return;}if(travado()){olha(e.movementX,e.movementY);}else{if(fx!==null)olha(e.clientX-fx,e.clientY-fy);fx=e.clientX;fy=e.clientY;}},true);
+  window.addEventListener('mouseout',e=>{if(!e.relatedTarget&&fx!==null){fx=Math.max(0,Math.min(innerWidth-1,e.clientX));}});
   window.addEventListener('wheel',e=>{if(fora(e))return;if(capt){captura(e.deltaY>0?'WheelDown':'WheelUp');return;}if(!jogando()||e.target!==canvas)return;const n=performance.now();if(n-(olha.w||0)<140||Math.abs(e.deltaY)<4)return;olha.w=n;const id=mapa[e.deltaY>0?'WheelDown':'WheelUp'];if(id)desce(id);},{capture:true,passive:true});
 
   /* ---- foco dentro de qualquer tela: por posição, não por ordem no código ---- */
@@ -91,7 +93,7 @@
   /* ================= CÂMERA ================= */
   V8.fp=0;V8.fpOn=false;V8.aponta=false;let dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye=new THREE.Vector3(),tp=new THREE.Vector3(),ta=new THREE.Vector3(),fv=new THREE.Vector3(),q1=new THREE.Vector3();const semFoto=!new URLSearchParams(location.search).has('foto');
   V8.tickCam=function(dt){if(!started||!semFoto||player.dead)return;const ind=player.zone!=='vila';
-    /* suavização contida: atraso de poucos quadros, nunca borracha */const k=cfg.suave>0?1-Math.exp(-dt*(60-cfg.suave*45)):1,tx=mx,ty=my;vx+=(tx-vx)*k;vy+=(ty-vy)*k;mx=my=0;const ac=cfg.acel?Math.min(1.8,.7+hyp(vx,vy)*.02):1,s=.0024*settings.sens*ac*(V8.aponta?.55:1)*(settings.reduceMotion?.8:1);camYaw-=vx*s*cfg.sensX*(cfg.invX?-1:1);camPitch=clamp(camPitch+vy*s*cfg.sensY*(settings.invertY?-1:1),V8.fp>.5?-1.25:-.42,V8.fp>.5?1.2:1.1);
+    /* mouse solto encostado na borda: continua girando, para dar a volta inteira */if(!travado()&&fx!==null&&jogando()&&!lockTarget){const bd=fx<=3?-1:fx>=innerWidth-4?1:0;if(bd)mx+=bd*dt*720;}/* suavização contida: atraso de poucos quadros, nunca borracha */const k=cfg.suave>0?1-Math.exp(-dt*(60-cfg.suave*45)):1,tx=mx,ty=my;vx+=(tx-vx)*k;vy+=(ty-vy)*k;mx=my=0;const ac=cfg.acel?Math.min(1.8,.7+hyp(vx,vy)*.02):1,s=.0024*settings.sens*ac*(V8.aponta?.55:1)*(settings.reduceMotion?.8:1);camYaw-=vx*s*cfg.sensX*(cfg.invX?-1:1);camPitch=clamp(camPitch+vy*s*cfg.sensY*(settings.invertY?-1:1),V8.fp>.5?-1.25:-.42,V8.fp>.5?1.2:1.1);
     V8.fp=clamp(V8.fp+(V8.fpOn?dt:-dt)*3.2,0,1);const f=V8.ss(0,1,V8.fp),y0=P.g.position.y,ag=V8.agacha;apT+=((V8.aponta?1:0)-apT)*Math.min(1,dt*8);
     const al=lockTarget&&!lockTarget.dead?1:0,om=mix(.34,.62,apT)*(1-f);const sn=Math.sin(camYaw),cs=Math.cos(camYaw);ta.set(player.pos.x-cs*om,y0+1.62-ag*.5,player.pos.z+sn*om);const D=(V8.dentro?Math.min(cfg.dist,2.9):ind?Math.min(cfg.dist,player.zone==='catedral'?5.6:3.7):cfg.dist)*mix(1,.52,apT)*(al?1.08:1);
     const cp=Math.cos(camPitch),sp=Math.sin(camPitch);obT-=dt;if(obT<0){obT=.3;ob=ind?(wallsByZone[player.zone]||[]):obstacles.filter(o=>o.r>1.5&&hyp(o.x-player.pos.x,o.z-player.pos.z)<o.r+9);}

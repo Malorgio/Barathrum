@@ -112,3 +112,13 @@ Pedra dos megalitos (`megalito_diff`): feita a partir de `tx_rm_grayrock_01`, do
 Clipes da [Universal Animation Library](https://quaternius.com), de Quaternius, licença CC0. Vieram no arquivo `arp-body_retargeted.blend` que Felipe mandou, já passados para um rig Auto-Rig Pro; os nomes das 127 ações batem com os da biblioteca. As ferramentas de `ferramentas/anima/` leem o .blend sem Blender, avaliam os controles quadro a quadro e guardam só as posições das juntas em `src/v8/89q-anima-dados.js`. Usamos 13 clipes: os de ficar parado, sentar no chão, agachar, ajoelhar, beber, mexer em algo e apanhar do chão.
 
 Não usamos a malha nem as texturas desse .blend: o corpo veste texturas de Morrowind (Bethesda). Os mods de Morrowind que vieram junto (Animation Overhaul, Sturdy Steed, DN 1st Person, Just Face It, Robert's Bodies) não dão permissão de reuso ou derivam de material da Bethesda; serviram só de referência.
+
+### Ukhumar (CC BY 4.0, via Sketchfab)
+- "Lamassu" — shahriyarshahrabi
+- "Winged Lion statue" — jordanfletcher
+- "Ishtar Gate" — 7assanhadi
+- "Ziggurat" — giulien
+- "Small Clay Pottery" — wolfgar74
+- "Pottery" — ehsan.avard
+
+Modelos reduzidos e retexturizados para o jogo. Detalhes em REFERENCIAS-EDIFICIOS.md.

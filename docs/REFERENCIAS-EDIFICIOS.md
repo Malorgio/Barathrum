@@ -100,3 +100,24 @@ O "Stonehenge" de matousekfoto (235 mil faces) não pode ser baixado (vendido na
 Todos em GLB com texturas de 1K (quando havia a opção), fora do repositório até serem reduzidos. Os grandes precisam de redução forte antes de entrar no jogo: Carrick (1,5 mi tri, 70 MB), Carrick térreo (3,7 mi, 150 MB), Holycross (3,5 mi, 142 MB), Coole (847 mil, 36 MB), Can Martorell (295 mil), Strei (285 mil), Hotărani (236 mil).
 
 | Pine Forest & Mountain Environment-Modular Pack | Blenderust | vendido na Fab, sem download no Sketchfab | não | 29 mil, 33 texturas | só referência de forma para pinheiros, rochas e encostas |
+
+## Ukhumar: direção persa e babilônica (21-12-2026)
+
+Pedido do Felipe: cidade de casas de barro caiadas, varais com tecidos, artesanato, tendas, zigurate, portal e leões alados. Cidade refeita sobre planta nova: muralha com portão a oeste, via processional lajeada até a praça e ao zigurate, dois anéis de vielas e oito vielas radiais.
+
+Modelos que entram no jogo (pacote `assets/ukhumar.bin`, gerado por `ferramentas/ukhumar.py`, texturas em JPEG reduzidas):
+
+| Uso | Modelo | Autor | Licença | Triângulos no jogo |
+|---|---|---|---|---|
+| Touros alados do portão | Lamassu | shahriyarshahrabi | CC BY 4.0 | 3,6 mil |
+| Leões alados da praça | Winged Lion statue | jordanfletcher | CC BY 4.0 | 4,5 mil |
+| Portão de Ishtar | Ishtar Gate | 7assanhadi | CC BY 4.0 | 7 mil |
+| Zigurate | Ziggurat | giulien | CC BY 4.0 | 13 mil |
+| Jarros do mercado | Small Clay Pottery | wolfgar74 | CC BY 4.0 | 500 |
+| Cerâmica do mercado | Pottery | ehsan.avard | CC BY 4.0 | 700 |
+
+Baixados e avaliados, mas fora do jogo por ora: Persian Winged Bull (shahriyarshahrabi), Red Sandstone Winged Lion Corbel (jasondovey), Qal'eh Dokhtar (ziguratarchitecturestudio; não reduziu abaixo de 32 mil), Ziggurat (28pigorowa), Ancient Egyptian House concept (anshinowara), Adobe House Structure, door frame e roof (RubaQewar; textura xadrez), Persian Qashqai Rug (mfb64). Todos CC BY 4.0.
+
+Só referência de forma (sem download): Tomb of Artaxerxes II, Sarvestan Palace, Persian Column (Persepolis bull), Ruined House 02.
+
+Casas, muralha, tendas, varais, tapetes e palmeiras são geometria do próprio jogo.
