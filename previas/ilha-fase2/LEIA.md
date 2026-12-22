@@ -21,15 +21,25 @@ Escritos à mão: `v8/16a-mapa.js` e `v8/62b-save-ilha.js`. Os outros em `v8/` s
 - Serra, dunas e planície da cinza no relevo. Serra atrás de Aurelia retirada.
 - Conversão de saves antigos escrita.
 
+## Conferido na cópia de teste
+
+- **Chão das cidades** contra o jogo de hoje, em relação à praça, 625 pontos por cidade: até 100 m da praça, diferença máxima de 9 cm. Mais longe, alguns pontos de encosta mudam: até 9,5 m em Ferrugal, 3,9 m em Derradeira e 4,2 m em Ukhumar; Aurelia, 1 cm.
+- **Quatro estradas novas**: 83 paradas, cerca de 2.300 obstáculos carregados, nenhum no leito. O corpo anda o traçado novo inteiro; só para no portão de Ukhumar, onde para igual no jogo de hoje.
+- **Saves antigos**: a conta foi testada com 12 posições. Quem estava numa cidade que mudou acorda na mesma rua, no lugar novo; quem estava longe acorda no último ponto da estrada antiga que foi mantido. Salmoura e Aldermere não mudam. Falta abrir um save antigo de verdade.
+- **Fotos à altura dos olhos** nas quatro chegadas: `chegada-*.jpg`.
+
 ## Ainda não conferido
 
-- Chão das cidades comparado, ponto a ponto, com o de hoje.
-- Caminhada nas quatro estradas novas à procura de árvore ou pedra no leito.
-- Conversão de saves em uso.
-- Fotos aéreas sem névoa e fotos ao nível do chão.
+- Cidades por dentro e gente nas ruas, no lugar novo.
+- Orla e serra vistas do chão.
+- Um save antigo aberto do começo ao fim.
 - FPS.
 
-Os testes dessas partes estão em `ferramentas/`. Os scripts têm caminhos de uma pasta temporária desta máquina: ajuste a variável `S`. Eles precisam de uma cópia do app de teste que obedece a comandos por arquivo; ela não está no repositório.
+## Defeito visto
+
+- Visto do alto, o chão de perto é claro e o de longe é rocha escura, com borda reta entre os dois. As cores por bioma são da fase 3; a borda precisa sumir junto.
+
+Os testes estão em `ferramentas/`. Os scripts têm caminhos de uma pasta temporária desta máquina: ajuste a variável `S`. Eles precisam de uma cópia do app de teste que obedece a comandos por arquivo; ela não está no repositório.
 
 ## Falta fazer
 
@@ -38,6 +48,8 @@ Os testes dessas partes estão em `ferramentas/`. Os scripts têm caminhos de um
 - Fase 4: estradas entre as cidades, ponte da Caldeira e trilhas da orla. As cinco trilhas de hoje foram retiradas nesta prévia, porque a orla mudou.
 - Fase 5: auditoria e FPS na travessia do gelo às dunas.
 - Mapa da Província (`src/v8/89n-mapa.js`): é desenho de Felipe; propor, não trocar.
+
+- Quando a planta nova de Ferrugal for aprovada (`cidades/ferrugal-montes`, 193d24b), o chão dela pede: esporões de rocha em v ±60 a ±150, estrada terminando em u -34 na altura da praça e `V8.ferrugalPlano` com a planta nova. As medidas `atual.json` e `longe.json` dela são do lugar antigo.
 
 ## Espera Felipe
 

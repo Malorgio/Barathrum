@@ -1,1 +1,0 @@
-(()=>{const o={};for(const[n,R]of[['Ferrugal',V8.noroeste],['Aurelia',V8.nordeste],['Derradeira',V8.oeste],['Ukhumar',V8.sudeste]]){const h0=R.PH[R.N],a=[];for(let v=-120;v<=120;v+=10)for(let u=-120;u<=120;u+=10)a.push(+(groundH(R.F.x+u,R.F.z+v)-h0).toFixed(2));o[n]=a;}return JSON.stringify(o);})()
