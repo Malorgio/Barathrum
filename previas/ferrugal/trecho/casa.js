@@ -44,7 +44,7 @@ export const barril=(O,x,y,z,s=1,o={})=>O.com(mv(x,y,z,r_(0,6)),()=>{const p=[[.
 export const casa=(O,LZ,c,o={})=>{const{w,d}=c,h1=3.9,h2=3.05,j=.6,t=.55,H=w*.60,of=c.of,ax=-w/2+1.05+1.75,ab=3.5,rv=1.45,px=w/2-1.55,ac=o.aceso??1,B=mt(c.v,c.y,-c.u,0,c.g*PI/180,0);
  const tudo=()=>O.com(B,()=>{const pe={nv:.15,tom:o.pt||1};
   /* térreo: vão de oficina em arco, porta em verga de pedra; os arcos são recortados em degraus finos e cobertos pelas aduelas */
-  const V=[[ax-ab/2,ax+ab/2,0,rv],[px-.7,px+.7,0,2.55]];for(let k=0;k<9;k++){const y0=rv+k*ab/2/9,y1=rv+(k+1)*ab/2/9,m=Math.sqrt(Math.max(0,ab*ab/4-(y0-rv)**2))+.02;if(m>.12)V.push([ax-m,ax+m,y0,y1,1]);}
+  const V=[[ax-ab/2,ax+ab/2,0,rv,1],[px-.7,px+.7,0,2.55]];for(let k=0;k<9;k++){const y0=rv+k*ab/2/9,y1=rv+(k+1)*ab/2/9,m=Math.sqrt(Math.max(0,ab*ab/4-(y0-rv)**2))+.02;if(m>.12)V.push([ax-m,ax+m,y0,y1,1]);}
   O.com(mv(0,0,d/2),()=>{O.parede('alven',-w/2,w/2,0,h1,V,t,{...pe,dentro:'reboco',jamba:'pedra',onda:.02});
    if(O.lod!==1){O.arco(ax,rv,.05,ab,.52,.62,15,{nv:.35,so:1});for(const s of[-1,1]){let y=0,k=0;while(y<rv-.05){const q=Math.min(r_(.36,.52),rv-y),l=k%2?.8:.55;O.com(mv(ax+s*(ab/2+l/2),y+q/2,.055),()=>O.silhar(l,q,.6,{tom:r_(.8,1.1),mo:y<.6?.5:.1,nv:.3}));y+=q;k++;}O.com(mv(ax+s*(ab/2+.33),rv+.0,.10),()=>O.caixa('pedra',0,0,-.25,.78,.14,.7,{tom:.95,nv:1,b:.025}));}
     /* porta: moldura, verga com ano, folha de tábua com ferragem */for(const s of[-1,1]){let y=0;while(y<2.5){const q=Math.min(r_(.5,.8),2.55-y);O.com(mv(px+s*.86,y+q/2,.05),()=>O.silhar(.32,q,.5,{tom:r_(.85,1.1),nv:.2,mo:y<.5?.5:0,bojo:.012}));y+=q;}}O.com(mv(px,2.77,.06),()=>O.silhar(2.2,.44,.5,{tom:1,nv:1,bojo:.012,topo:1}));
