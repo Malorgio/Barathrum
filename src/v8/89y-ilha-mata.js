@@ -58,9 +58,9 @@
       .replace('#include <begin_vertex>','vec3 transformed=aP.xyz+vec3(dd.y,0.,-dd.x)*position.x*aP.w*.5+vec3(0.,position.y*aP.w,0.);vR=vec2((position.x+.5+aV.x)/'+NV+'.,position.y);vT=aV.y;').replace('#include <project_vertex>','#include <project_vertex>\nvD=length(mvPosition.xyz);');
     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform sampler2D rt;varying vec2 vR;varying float vD,vT;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 q=texture2D(rt,vR);if(q.a<mix(.42,.22,smoothstep(150.,700.,vD)))discard;diffuseColor.rgb*=q.rgb/max(q.a,.3)*vT;')
       .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')
-      .replace('#include <opaque_fragment>','#include <opaque_fragment>\nfloat af=1.-exp(-max(vD-150.,0.)*uAk);vec3 puro=mix(gl_FragColor.rgb,uHor,af);')
+      .replace('#include <opaque_fragment>','#include <opaque_fragment>\nfloat af=1.-exp(-max(vD-150.,0.)*uAk*.35);gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);')
       /* sobre a malha de perto, a mesma névoa do chão; dali em diante, a do relevo de longe. Sem isso a árvore ficava preta em cima de um chão enevoado */
-      .replace('#include <fog_fragment>','#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puro,smoothstep(230.,340.,vD));');};lm.customProgramCacheKey=()=>'ilha-retrato2';
+      .replace('#include <fog_fragment>','vec3 puro=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puro,smoothstep(230.,340.,vD));');};lm.customProgramCacheKey=()=>'ilha-retrato3';
   const longe=new THREE.Mesh(lg,lm);longe.frustumCulled=false;longe.userData.keep=true;longe.userData.tag='mataLonge';raiz.add(longe);
   /* ================= ONDE NASCE CADA COISA ================= */
   const T=64,QU=new Map(),SOLT=A.livres=[];/* clareiras das ruínas: {x,z,r} */

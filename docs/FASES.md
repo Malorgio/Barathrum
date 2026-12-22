@@ -17,7 +17,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
 | Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte | medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
-| Ilha | 2 e 3: relevo aprovado; rios e cor dos biomas em prévia | conferir por foto; Felipe decidir o fim do Rio do Maciço |
+| Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 1 a 4 aprovadas | reduzir o peso |
 | Ferrugal | 2, rua das oficinas, portal e boca da mina | Felipe aprovar o trecho e responder uma pergunta |
@@ -52,12 +52,12 @@ Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COL
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Mapa, biomas e lugar das cidades | Aprovada: **plano B**, com Ferrugal, Aurelia, Derradeira e Ukhumar em lugar novo |
-| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | Costa e relevo **aprovados em 22/12**, em prévia. Rios escritos e **em obra**: medidos, sem conferir por foto. Falta: medir de novo os cortes das estradas de Ferrugal (74 m) e Ukhumar (58 m), abrir um save antigo de verdade, levar ao jogo |
-| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Em obra:** cor de cinza, brejo, areia e gelo e acerto da borda escritos, sem conferir por foto. Falta a vegetação própria e o entorno das cidades |
+| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | **No jogo desde 22/12.** Falta: andar as estradas no jogo e reduzir os cortes de Ferrugal (74 m) e Ukhumar (58 m) |
+| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Em obra, no jogo:** cor pronta; troncos, tocos, pedra e samambaia por bioma. Falta planta própria de areia e gelo, conferir a borda e o entorno das cidades |
 | 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | Por fazer |
 | 5 | Auditoria e FPS na travessia do gelo às dunas | Por fazer |
 
-Está no jogo hoje a **primeira** versão da ilha, com o ambiente dela. A segunda (plano B) está só na prévia. Também faltam: nomes da ilha, da baía, das três ilhas e das seis ruínas; a costa no mapa da província; barco no mar; gente, bicho e motivo de ir às terras novas.
+Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das cidades. Ainda faltam: nomes da ilha, da baía, das três ilhas e das seis ruínas; a costa no mapa da província; barco no mar; gente, bicho e motivo de ir às terras novas.
 
 ## 3. Cidades
 

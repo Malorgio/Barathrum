@@ -1,6 +1,8 @@
 # Ilha, fase 2: costa e relevo em 3D (22/12/2026)
 
-**INACABADO E FORA DO JOGO.** `src/v8` e `index.html` não têm nada desta pasta. Felipe escolheu o plano B do mapa (`previas/ilha-mapa/`): Ferrugal, Aurelia, Derradeira e Ukhumar mudam de lugar. Falta ele aprovar o resultado em 3D antes de entrar no jogo.
+**ENTROU NO JOGO EM 22/12/2026** (ver `docs/CONTINUAR.md`, item 3). O texto abaixo é o registro da prévia.
+
+**Na época: inacabado e fora do jogo.** `src/v8` e `index.html` não têm nada desta pasta. Felipe escolheu o plano B do mapa (`previas/ilha-mapa/`): Ferrugal, Aurelia, Derradeira e Ukhumar mudam de lugar. Falta ele aprovar o resultado em 3D antes de entrar no jogo.
 
 `ilha-de-cima.jpg` é o chão calculado pelo próprio jogo com a prévia montada.
 
