@@ -44,6 +44,7 @@ let pai=null;export const sob=(m,f)=>{const a=pai;pai=a?a.clone().multiply(m):m;
 const AU=new WeakMap();
 export function poe(g,mk,m,cor=null,r=null){if(pai)m=pai.clone().multiply(m);const mt=typeof mk==='string'?mat(mk):mk,k=g.uuid+mt.uuid;let q=L.get(k);if(!q)L.set(k,q={k,g,mt,m:[],r:[],c:[]});q.m.push(m);q.r.push(r??r_());if(cor)q.c.push(...cor);else q.c.push(1,1,1);}
 /* guarda um objeto nos três níveis. raio: do centro até onde a peça de perto importa */
+/* o que boia sobe e desce com a maré */export const MARE={v:0};const boia=q=>MARE.v?{...q,m:q.m.map(m=>{const n=m.clone();n.elements[13]+=MARE.v;return n;})}:q;
 let ns=1;export function objeto(nome,x,y,z,raio,f,op={}){const o={nome,p:V(x,y,z),raio,n:[],op},s=ns++*17+5;for(let nv=0;nv<3;nv++){if(op.fixo&&nv){o.n[nv]=o.n[0];continue;}NV.v=nv;semente(s);L=new Map();f(nv);o.n[nv]=[...L.values()];}NV.v=0;OBJ.push(o);return o;}
 const trisG=g=>(g.index?g.index.count:g.attributes.position.count)/3;
 export const conta=(o,nv)=>o.n[nv].reduce((a,q)=>a+trisG(q.g)*q.m.length,0);
@@ -56,7 +57,7 @@ function assa(j){let nv=0,ni=0;for(const q of j.l){nv+=q.g.attributes.position.c
 export const nivel=(o,d)=>{const f=o.op.f||1;return d<LIM[0]*f?0:d<LIM[1]*f?1:2;};
 /* escolhe o nível de cada objeto pela distância e junta tudo o que é igual num desenho só */
 export function monta(cam,op={}){for(const o of [...raiz.children]){raiz.remove(o);o.dispose();o.geometry.dispose();}const fr=new T.Frustum();if(op.corta){cam.updateMatrixWorld();fr.setFromProjectionMatrix(new M4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse));}
- const J=new Map(),cont=[0,0,0];let tri=0;for(const o of OBJ){const d=cam.position.distanceTo(o.p)-o.raio;let n=op.nivel??nivel(o,d);if(o.op.ate&&d>o.op.ate)continue;if(op.corta&&!o.op.fixo&&!fr.intersectsSphere(new T.Sphere(o.p,o.raio+3)))continue;cont[n]++;tri+=conta(o,n);o.nv=n;for(const q of o.n[n]){const uk=q.g.unica?'u'+q.mt.uuid:q.k;let j=J.get(uk);if(!j)J.set(uk,j={g:q.g,mt:q.mt,l:[],n:0,u:q.g.unica});j.l.push(q);j.n+=q.m.length;}}
+ const J=new Map(),cont=[0,0,0];let tri=0;for(const o of OBJ){const d=cam.position.distanceTo(o.p)-o.raio;let n=op.nivel??nivel(o,d);if(o.op.ate&&d>o.op.ate)continue;if(op.corta&&!o.op.fixo&&!fr.intersectsSphere(new T.Sphere(o.p,o.raio+3)))continue;cont[n]++;tri+=conta(o,n);o.nv=n;for(const q of o.n[n]){const uk=q.g.unica?'u'+q.mt.uuid:q.k;let j=J.get(uk);if(!j)J.set(uk,j={g:q.g,mt:q.mt,l:[],n:0,u:q.g.unica});j.l.push(o.op.boia?boia(q):q);j.n+=q.m.length;}}
  for(const j of J.values()){if(j.u){assa(j);continue;}const g=j.g.clone();if(!g.attributes.uv)g.setAttribute('uv',new T.BufferAttribute(new Float32Array(g.attributes.position.count*2),2));const o=new T.InstancedMesh(g,j.mt,j.n),r=new Float32Array(j.n),c=new Float32Array(j.n*3);let i=0;for(const q of j.l){for(let k=0;k<q.m.length;k++,i++){o.setMatrixAt(i,q.m[k]);r[i]=q.r[k];c[i*3]=q.c[k*3];c[i*3+1]=q.c[k*3+1];c[i*3+2]=q.c[k*3+2];}}
   g.setAttribute('aR',new T.InstancedBufferAttribute(r,1));if(!g.attributes.aC)g.setAttribute('aC',new T.InstancedBufferAttribute(c,3));o.frustumCulled=false;o.castShadow=!SEMS.includes(j.mt.name);o.receiveShadow=true;raiz.add(o);}
  return{objetos:cont,tri,desenhos:J.size};}

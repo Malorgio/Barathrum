@@ -42,6 +42,8 @@ Object.assign(MATS,{
  viga:{t:[...f3('rough_wood'),'moss_wood_c'],g:PECA+foto('rough_wood','vec2(TV*1.75,LN*.80)',RW,1.1)+`c=mix(vec3(.058,.049,.041)*(.35+.85*ve),vec3(.180,.165,.142)*mix(vec3(ve),pn,.5),smoothstep(.40,.68,fb(vP*.8+RR*4.)+.2*(RR-.5)));rg=.60+.35*pr;H=(ve-1.)*.0018;`+LINHA+TOPO()},
  /* a mesma viga, longe da água: barco, corrimão, moldura */
  vigaS:{t:[...f3('rough_wood')],g:PECA+foto('rough_wood','vec2(TV*1.75,LN*.80)',RW,1.1)+`c=mix(vec3(.058,.049,.041)*(.35+.85*ve),vec3(.180,.165,.142)*mix(vec3(ve),pn,.5),smoothstep(.40,.68,fb(vP*.8+RR*4.)+.2*(RR-.5)));rg=.60+.35*pr;H=(ve-1.)*.0018;`+TOPO()},
+ /* forro de dentro: a mesma tábua sem alcatrão, dourada de fumo */
+ forro:{t:[...f3('rough_wood')],g:PECA+foto('rough_wood','vec2(TV*1.75,LN*.80)',RW,1.1)+`c=mix(vec3(.150,.112,.074)*(.35+.85*ve),vec3(.285,.235,.170)*mix(vec3(ve),pn,.5),smoothstep(.40,.68,fb(vP*.8+RR*4.)+.2*(RR-.5)));rg=.60+.35*pr;H=(ve-1.)*.0018;`+TOPO()},
  estaca:{t:[...f3('rough_wood'),'moss_wood_c'],g:CABO+foto('rough_wood','vec2(TV*1.5,LN*.80)','vec2(TV*1.5+RR*5.3,LN*.80+RR*9.1)',1.3)+`c=mix(vec3(.050,.041,.034)*(.30+.9*ve),vec3(.165,.148,.124)*mix(vec3(ve),pn,.5),smoothstep(.42,.70,fb(vP*.9+RR*4.)))*(.75+.4*RR);rg=.62+.33*pr;H=(ve-1.)*.004;`+LINHA+TOPO('vL.xz')},
  junco:{t:[...f3('riet_01'),'reed_roof_03_c'],g:JUN},
  telhinha:{t:f3('roof_tiles_14'),g:TELHA(`float RR=vR,tx=vO.x,tz=vO.z,junta=0.;`)},

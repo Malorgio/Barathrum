@@ -8,6 +8,11 @@ const COR=`c=mix(vec3(.135,.128,.115),vec3(.265,.248,.218),fract(RR*7.))*mix(vec
   c=mix(c,vec3(.42,.41,.38)*(.7+.3*vn(vP*40.)),smoothstep(.36,.5,w)*smoothstep(.95,.55,w)*smoothstep(.48,.68,fb(vP*5.))*.45);
   c*=1.-.72*junta;H=(ve-1.)*.004-junta*.018;`;
 Object.assign(MATS,{
+ /* reboco de barro e cal da coifa, com fuligem que sobe; couro engraxado */
+ cal:{dupla:1,g:`float ve=.75+.5*fb(vP*5.),tr_=smoothstep(.56,.70,fb(vP*4.+9.)+.15*vn(vP*22.));c=mix(vec3(.27,.245,.205),vec3(.36,.335,.29),fb(vP*2.3))*ve;c=mix(c,vec3(.12,.088,.06)*ve,tr_*.7);float fu=smoothstep(.75,.15,vU.y+.35*(fb(vP*3.)-.5));c*=(1.-.45*fu)*(.86+.28*vn(vP*38.));rg=.97;H=fb(vP*11.)*.010-tr_*.005+vn(vP*46.)*.002;`},
+ /* esteira de junco trançado */
+ esteira:{g:`vec2 q=vU*vec2(38.,38.);float t=mod(floor(q.x)+floor(q.y*.5),2.);vec2 f=fract(vec2(q.x,q.y*.5))-.5;float s=t>.5?abs(f.x):abs(f.y);c=mix(vec3(.115,.095,.062),vec3(.215,.180,.120),fract(sin(dot(floor(vec2(q.x,q.y*.5)),vec2(12.9,78.2)))*437.))*(1.-.75*s)*(.75+.5*fb(vP*4.));H=-s*.006;rg=.95;`},
+ couro:{r:.55,g:`c=vec3(.050,.032,.020)*(.6+.9*fb(vP*14.));rg=.45+.3*fb(vP*9.);H=vn(vP*60.)*.0015;`},
  /* parede de cantaria em painel (médio e longe): as mesmas fiadas, contadas no material */
  caisP:{dupla:1,t:['seaworn_stone_tiles_c','seaworn_stone_tiles_n','seaworn_stone_tiles_r','moss_wood_c'],g:PED('',COR)},
  barro:{g:`float RR=vR,an=sin(vP.y*260.);c=mix(vec3(.150,.082,.050),vec3(.225,.135,.085),fract(RR*7.))*(.70+.5*fb(vP*9.));c=mix(c,vec3(.040,.034,.030),smoothstep(.52,.68,fb(vP*5.+RR*9.))*.8);rg=.72;H=an*.0004+vn(vP*70.)*.0006;`},
