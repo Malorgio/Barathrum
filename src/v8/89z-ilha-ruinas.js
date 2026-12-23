@@ -38,6 +38,7 @@
     entulho(u,w,R,n,g=1){const r=this.r;for(let k=0;k<n;k++){const a=r()*6.283,d=Math.sqrt(r())*R,U=u+cos(a)*d,W=w+sin(a)*d,s=(.28+r()*r()*.75)*g*(1.15-.5*d/R),mo=Math.max(0,1-d/R)*.8*g;this.bloco(U,this.g(U,W)+mo*r()+s*.12,W,s*(1+r()*.7),s*(.6+r()*.4),s*(.7+r()*.5),r()*6.28,(r()-.5)*.9,(r()-.5)*.9,.9);}if(g>=1){const q=this.m(u,w);this.ob.push({x:q[0],z:q[1],r:R*.45});}}
     fim(){const G=new THREE.Group();G.userData.keep=true;this.B.forEach((B,i)=>{if(!B.i.length)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(B.u,2));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));g.setIndex(B.i);g.computeVertexNormals();const m=new THREE.Mesh(g,i<2?muroM[i]:pedM);m.castShadow=m.receiveShadow=true;m.userData.keep=true;m.userData.tag='ruina';G.add(m);});this.B=null;return G;}
   }
+  A.Obra=Obra;
   const meio=(o,p)=>{let s=0;for(const q of p)s+=o.g(q[0],q[1]);return s/p.length;};
   /* ---- 1. o farol: torre redonda aberta de um lado, com o pátio murado ---- */
   const farol=o=>{const y0=meio(o,[[0,0],[5,0],[-5,0],[0,5],[0,-5]]),R=4.7,por=.5,qd=2.5,alt=t=>{const a=t/R,d=cos(a-qd);return 13.5+3.2*noise(a*2,1)-10.8*ss(.15,.95,d)+(noise(a*5+3,2)-.5)*1.6;};
