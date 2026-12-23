@@ -2,7 +2,7 @@
    Todos os ossos têm rotação zero na pose de repouso: a rotação de mundo de um osso é o quanto ele girou desde o repouso. */
 import {THREE,Obra,U,RUI,vn,fb,ss,mix,clamp,T} from '../ferrugal/trecho/kit.js';
 export {THREE,Obra,U,T,vn,fb,ss,mix,clamp};
-import {ESC} from '../ferrugal/trecho/kit.js';Object.assign(ESC,{trave:1.5,couro:1,trapo:1,gusa:1,cinza:1,olho:1,malha:1,capa:1,la:1});
+import {ESC} from '../ferrugal/trecho/kit.js';Object.assign(ESC,{forja:1,osso:1,cabelo:1,aco:1,trave:1.5,couro:1,trapo:1,gusa:1,cinza:1,olho:1,malha:1,capa:1,la:1});
 const H=Math.hypot,min=Math.min,max=Math.max,abs=Math.abs;
 export const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 /* ---- formas ---- */
@@ -84,6 +84,7 @@ vec3 tn3(vec3 p,vec3 w,vec3 nw){vec3 ax=texture2D(tN,p.zy).rgb*2.-1.,ay=texture2
      float rac=abs(mn(vB*6.5+2.)-.5)*2.;rac=min(rac,abs(mn(vB*13.+9.)-.5)*2.6);float qu=smoothstep(.55,.95,ca+.25*(n2-.5));cc=mix(cc,vec3(.020,.017,.016)*(1.+n4),qu);gRu=mix(gRu,.86,qu);gRu=mix(gRu,.42,(1.-so)*.55*(1.-qu)*smoothstep(.35,.7,n1));
      gEm+=vec3(1.,.20,.03)*(smoothstep(.09,.0,rac)*smoothstep(.45,.75,n2)*smoothstep(.55,.8,ca)*smoothstep(.98,.86,ca)*1.6+pow(ca,7.)*.3*(.4+n1))*uCal*(.8+.2*sin(uT*2.3+vB.x*7.));`:''}
     ${modo==='ferro'?`float fe=smoothstep(.42,.75,n1*.5+n2*.35+n4*.2);cc=mix(cc*vec3(.62,.64,.68),cc*vec3(1.30,.72,.42),fe*.75);gRu=mix(.38,.88,fe*.7+.3*n4);gMe=mix(.95,.25,fe);cc=mix(cc,vec3(.012),smoothstep(.45,.9,1.-vC.y)*.5);cc=mix(cc,cc*vec3(.55,.42,.40),ca*.6);gEm+=vec3(1.,.17,.02)*pow(ca,3.2)*uCal*.8*(.6+.6*n2);`:''}
+    ${modo==='forja'?`/* ferro preto de caldeira: crosta de fogo, aresta gasta, juntas em brasa */float cr=smoothstep(.40,.72,n1*.45+n2*.35+n4*.25);cc=mix(cc,cc*vec3(1.55,1.02,.70),cr*.55);gRu=mix(.30,.78,cr*.65+.35*n4);gMe=mix(1.,.55,cr);cc*=mix(.35,1.,smoothstep(.15,.8,vC.y));gEm+=mix(vec3(.85,.055,.004),vec3(1.,.26,.03),ca)*pow(ca,2.)*uCal*(1.7*(1.-smoothstep(.004,.034,abs(n2*.62+n4*.38-.50)))+.10+.22*smoothstep(.6,1.,ca)*n2)*(.45+.75*n2)*(.88+.12*sin(uT*1.9+vB.y*5.));`:''}
     ${modo==='bronze'?`float ve=smoothstep(.45,.78,n1*.55+n3*.35+(1.-vC.y)*.35);cc=mix(cc,vec3(.07,.12,.10)*(.6+n2),ve*.72);gRu=mix(.34,.85,ve);gMe=mix(1.,.2,ve);`:''}
     ${modo==='pano'?`cc*=mix(.62,1.12,n1)*mix(.85,1.1,n2);cc*=mix(1.,.40,smoothstep(.55,.1,vB.y*.8-n1*.35)*${f(sujo)});gRu=max(gRu,.82);cc=mix(cc,vec3(.018,.015,.014),smoothstep(.35,.9,ca));gEm+=vec3(1.,.22,.03)*smoothstep(.70,.84,ca+.2*(n4-.5))*smoothstep(.98,.86,ca)*uCal*1.2;`:''}
     ${modo==='couro'?`cc*=mix(.50,1.25,n1)*mix(.7,1.2,n3);cc=mix(cc,cc*vec3(.45,.43,.42),smoothstep(.4,.8,n2)*${f(sujo)});gRu=mix(.46,.86,n1);`:''}

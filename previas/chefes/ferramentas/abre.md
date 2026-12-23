@@ -43,7 +43,7 @@ Conclusão: arena, missão, save e barra se aproveitam. Corpo, animação, golpe
 - **O além não é explicado.** Só dois dos treze são coisa do além, os mesmos dois das masmorras aprovadas. Nos outros, ninguém no jogo sabe por que são tão grandes, e as falas não respondem. Sino e névoa aparecem como objeto e tempo, nunca como causa.
 - **Seis chefes do interior,** um por bioma, em masmorras já aprovadas. Onde a ficha aprovada põe uma pessoa no comando (contador, herdeiro, sacerdote, sargento, mestra, capitão), ela continua, do tamanho de gente: é a luta do lugar, não chefe colossal.
 - **Apertado de verdade,** pela exceção da regra: Fumeiro, Barco sob o Monte e a primeira fase de Damião e Ambrósio.
-- **Primeiro da fila: Gundar, em Ferrugal.** O salão do veio está no jogo, tem 15 m de altura, foto em tudo e zona própria. As outras sessões ativas não mexem nele. Depois: Ambrósio, Urgal, Dona Funda, Cássio, Hallvard e Damião, conforme cada arena fica pronta.
+- **Primeiro da fila: Gundar, em Ferrugal.** A luta é numa câmara nova, abaixo do salão do veio, modelada só na prévia. As outras sessões ativas não mexem na mina. Depois: Ambrósio, Urgal, Dona Funda, Cássio, Hallvard e Damião, conforme cada arena fica pronta.
 
 ## Regras que valem para os treze
 

@@ -2,13 +2,13 @@
 export const POSES={
  /* em guarda, malho plantado: escala */
  guarda:{bacia:[0,2.28,0],rb:[0,-6,0],lomba:[6,2,0],dorso:[7,2,0],peito:[8,2,0],nuca:[4,0,0],cabeca:[-8,4,0],peE:[.72,0,.30,18],peD:[-.66,0,-.16,-20],
-  malho:{p:[-1.55,2.35,.95],d:[.05,1,-.04],f:[.2,0,1],h:2.55},maoD:{cabo:2.55,polo:[-1,-.3,-.5]},maoE:{p:[1.66,2.35,.45],dedos:[.12,-1,.12],polegar:[-.1,.1,1],polo:[1,-.1,-.6],fecha:[30,38,10]}},
+  malho:{p:[-1.55,2.35,.95],d:[.05,1,-.04],f:[.2,0,1],h:2.30},maoD:{cabo:2.30,polo:[-1,-.3,-.5]},maoE:{p:[1.66,2.35,.45],dedos:[.12,-1,.12],polegar:[-.1,.1,1],polo:[1,-.1,-.6],fecha:[30,38,10]}},
  /* sai do ramal e se levanta: mão no chão, um joelho em terra, só então vira a cabeça */
  levanta:{bacia:[0,1.30,-.30],rb:[36,4,3],lomba:[15,3,2],dorso:[13,4,3],peito:[9,4,4],nuca:[-26,8,0],cabeca:[-34,14,0],peE:[.80,0,.95,14],peD:[-.62,.16,-1.0,-10,52,0,-46],
   malho:{p:[-1.50,2.02,1.75],d:[-.12,1,.10],f:[-.3,0,1],h:2.15},maoD:{cabo:2.15,polo:[-1,.1,-.4]},maoE:{p:[1.40,.13,1.85],dedos:[.25,-.12,1],polegar:[-1,0,.2],polo:[1,.2,-.5],fecha:[10,8,20]},balanco:[4,7]},
  /* Malho de turno, antecipação (1,30 s): o alto do arco, peso todo atrás */
- antecipa:{bacia:[-.12,2.22,-.22],rb:[-6,-20,0],lomba:[-5,-6,-2],dorso:[-6,-6,-3],peito:[-6,-5,-4],nuca:[10,12,0],cabeca:[8,18,0],peE:[.78,0,.72,16],peD:[-.80,0,-.62,-38],
-  malho:{p:[-1.15,5.35,.55],d:[-.22,.86,-.46],f:[0,.4,.9],h:2.25},maoD:{cabo:2.25,polo:[-1,-.1,-.3]},maoE:{cabo:1.05,polo:[.8,-.6,.1]},balanco:[-10,-6],saia:-4},
+ antecipa:{bacia:[-.12,2.20,-.20],rb:[4,-16,0],lomba:[0,-6,-2],dorso:[2,-6,-3],peito:[3,-8,-3],nuca:[2,12,0],cabeca:[-4,16,0],peE:[.78,0,.72,16],peD:[-.80,0,-.62,-38],
+  malho:{p:[-1.75,5.75,.35],d:[-.22,.86,-.46],f:[0,.4,.9],h:2.25},maoD:{cabo:2.25,polo:[-1,-.1,-.3]},maoE:{cabo:1.45,polo:[.6,-.9,.5]},balanco:[-10,-6],saia:-4},
  /* Malho de turno, impacto (0,17 s): sino cravado no chão */
  impacto:{bacia:[-.05,1.80,.10],rb:[22,10,0],lomba:[13,4,0],dorso:[14,3,0],peito:[12,2,0],nuca:[-14,0,0],cabeca:[-22,0,0],peE:[.86,0,.98,14],peD:[-.74,.05,-.86,-24,16,0,-14],
   malho:{p:[-.10,1.12,2.32],d:[.04,-.22,.97],f:[0,-1,-.1],h:2.05},maoD:{cabo:2.05,polo:[-1,.3,-.3]},maoE:{cabo:.95,polo:[1,.3,-.3]},balanco:[24,5]},

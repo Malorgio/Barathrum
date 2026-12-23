@@ -33,7 +33,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 | Frente | O que decidir | Onde ver |
 |---|---|---|
-| Chefes | **a prévia de Gundar (Ferrugal). Aqui a aprovação automática não vale: o pedido dos chefes exige o sim dele antes de implementar** | branch `combate/chefes`: `CHEFES.md`, `previas/chefes/LEIA.md` e as imagens de lá |
+| Chefes | **a segunda prévia de Gundar, o Capataz (Ferrugal), refeita com as mudanças que Felipe pediu em 23/12. Aqui a aprovação automática não vale: o pedido dos chefes exige o sim dele antes de implementar** | branch `combate/chefes`: `CHEFES.md`, `previas/chefes/LEIA.md` e as imagens de lá |
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |

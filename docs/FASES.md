@@ -244,7 +244,7 @@ Branch `combate/chefes`. Prévia e relato do que falta: `previas/chefes/LEIA.md`
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
-| 2 | Prévia de um chefe só: Gundar, a Escora (Ferrugal), modelo, esqueleto e cinco imagens | **Espera Felipe** (aprovação automática não vale aqui) |
-| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; reduzir de 181 para 90 mil triângulos e medir no M1 | Por fazer, depois do sim |
+| 2 | Prévia de um chefe só: Gundar, o Capataz (Ferrugal), modelo, esqueleto e cinco imagens. Refeita em 23/12 a pedido dele: bruto acorrentado, martelo de guerra, armadura-fornalha, câmara esquecida com goteira | **Espera Felipe** (aprovação automática não vale aqui) |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; reduzir de 212 para 90 mil triângulos e medir no M1 | Por fazer, depois do sim |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |

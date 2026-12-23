@@ -43,7 +43,7 @@ Conclusão: arena, missão, save e barra se aproveitam. Corpo, animação, golpe
 - **O além não é explicado.** Só dois dos treze são coisa do além, os mesmos dois das masmorras aprovadas. Nos outros, ninguém no jogo sabe por que são tão grandes, e as falas não respondem. Sino e névoa aparecem como objeto e tempo, nunca como causa.
 - **Seis chefes do interior,** um por bioma, em masmorras já aprovadas. Onde a ficha aprovada põe uma pessoa no comando (contador, herdeiro, sacerdote, sargento, mestra, capitão), ela continua, do tamanho de gente: é a luta do lugar, não chefe colossal.
 - **Apertado de verdade,** pela exceção da regra: Fumeiro, Barco sob o Monte e a primeira fase de Damião e Ambrósio.
-- **Primeiro da fila: Gundar, em Ferrugal.** O salão do veio está no jogo, tem 15 m de altura, foto em tudo e zona própria. As outras sessões ativas não mexem nele. Depois: Ambrósio, Urgal, Dona Funda, Cássio, Hallvard e Damião, conforme cada arena fica pronta.
+- **Primeiro da fila: Gundar, em Ferrugal.** A luta é numa câmara nova, abaixo do salão do veio, modelada só na prévia. As outras sessões ativas não mexem na mina. Depois: Ambrósio, Urgal, Dona Funda, Cássio, Hallvard e Damião, conforme cada arena fica pronta.
 
 ## Regras que valem para os treze
 
@@ -85,7 +85,7 @@ Conclusão: arena, missão, save e barra se aproveitam. Corpo, animação, golpe
 
 | | Chefe | Lugar | Altura de luta | Altura máxima | Vezes o jogador | Arena hoje |
 |---|---|---|---|---|---|---|
-| 1 | Gundar, a Escora | Ferrugal, a da Forja | 4,7 m | 5,6 m | 3,1 | no jogo, com foto |
+| 1 | Gundar, o Capataz | Ferrugal, a da Forja | 5,6 m | 6,7 m | 3,8 | nova, só na prévia |
 | 2 | Damião, o Sineiro Antes do Sineiro | Aldermere, A Vila do Nevoeiro | 4,3 m | 6,1 m | 3,4 | em obra (mosteiro) |
 | 3 | Cássio Varro, a Porta de Aurelia | Aurelia, a Imperial | 4,2 m | 4,4 m | 2,5 | arredores em prévia |
 | 4 | Urgal, o que Desce | Ukhumar, a do Zigurate | 5,2 m | 5,4 m | 3,0 | no jogo |
@@ -101,61 +101,61 @@ Conclusão: arena, missão, save e barra se aproveitam. Corpo, animação, golpe
 
 # As fichas
 
-## 1. Gundar, a Escora
+## 1. Gundar, o Capataz
 
-**Ferrugal, a da Forja** · Mina de Ferrugal, salão do veio (zona `minaferrugal`)
+**Ferrugal, a da Forja** · câmara esquecida, abaixo do salão do veio da mina de Ferrugal (lugar novo; só existe na prévia)
 
-Homem de mina que cresceu torto debaixo de peso: pernas curtas e grossas, costas largas como uma porta de forno, cabeça baixa entre os ombros. Uma trave de escoramento atravessa os ombros, presa com cintas de ferro, e dela pendem cinco lâmpadas apagadas. No peito, a grelha de uma fornalha com brasa de verdade.
+Bruto de mina, mais fera que homem: pele escura e dura, testa baixa, queixo que engole o rosto, presas, garras nos pés e nas mãos. A armadura é uma fornalha: couraça de chapa de caldeira com boca gradeada no peito, brasa de verdade dentro e duas chaminés nas costas. Coleira de cravos, mordaça rebentada, algemas nos quatro membros e correntes partidas pendendo de todas. Nos ombros ainda leva a viga a que o prenderam.
 
 | Medida | Valor |
 |---|---|
-| Altura em postura de luta | 4,7 m, 2,6 vezes o jogador |
-| Altura máxima | 5,6 m, 3,1 vezes o jogador e 2,9 vezes o morador mais alto |
-| Envergadura | 7,0 m de braço a braço; a trave dos ombros tem 4,6 m |
-| Massa aparente | cerca de 3 t, 700 kg em ferro e carvalho |
+| Altura em postura de luta | 5,6 m, 3,1 vezes o jogador |
+| Altura máxima | 6,7 m, 3,8 vezes o jogador e 3,5 vezes o morador mais alto |
+| Envergadura | 8,4 m de braço a braço; a canga dos ombros tem 5,1 m |
+| Massa aparente | cerca de 4,5 t, 1,2 t em ferro e carvalho |
 
-**Com o que já existe.** Substitui o corpo do atual **Turno Perdido** (`turnoPerdido`), que hoje são de três a cinco mineiros com o corpo comum. A missão, o quadro, o giz, a grade e o save ficam. Gundar já existe no roteiro: é o mestre do turno que não subiu e o único nome da lista que não responde. Entra como homem, porque Ferrugal não tem anões.
+**Com o que já existe.** O **Turno Perdido** (`turnoPerdido`) deixa de ser o chefe final da mina e vira o que se encontra antes dele. A missão, o quadro, o giz, a grade e o save ficam. Gundar já existe no roteiro como mestre do turno que não subiu; agora é o capataz.
 
-**História.** A forja de Ferrugal apagou uma vez, no turno dele. Gundar desceu com quatro homens para buscar carvão seco, levando num braseiro a última brasa, para não voltar de mão vazia. A galeria cedeu. Ele pôs a trave nas costas e segurou o teto. Ninguém foi buscar: o quadro ficou aberto e a cidade acendeu fogo novo. Ele continua segurando.
+**História.** Era o capataz: maior que três homens e mais forte que a máquina. Quando a galeria cedeu, segurou o teto com uma viga nas costas e ficou embaixo. Quando o acharam, não reconhecia mais ninguém. Tentaram contê-lo: coleira, mordaça, quatro argolas na rocha. Não bastou. Lacraram a câmara com porta de ferro e a riscaram do mapa. Ele continua lá.
 
-**Território.** Do ramal trancado ao salão do veio. Não ataca quem fica na galeria de entrada. **Sinais antes da luta:** escoras do ramal trocadas por outras grossas demais para um homem carregar; marca de ombro polida na rocha, a quatro metros do chão; a batida de três, pausa, três, que a cidade ouve: é ele batendo cunha; rastro de escória ainda morna no trilho; no quadro da Casa do Turno, a fila que ninguém apaga.
+**Território.** Só a câmara. Não sai: a porta foi fechada por fora. **Sinais antes da luta:** galeria que falta no mapa da Casa do Turno, raspada à faca; porta de ferro amassada de dentro para fora; riscos de garra em quatro e uma conta de dias que para no meio; água morna escorrendo por baixo da porta; a batida de três, pausa, três, que a cidade ouve.
 
 **O que o povo faz.** Agostinho muda de assunto. Brígida diz que a mina nova só fica em pé porque alguém trabalha de noite. Ninguém da cidade encosta nas escoras grossas.
 
-**Arena.** Salão do veio, 38 × 31 m e 15 m de altura, já modelado: três pilares de rocha, andaimes, trilho com vagonetes, poço de extração com tonel, três esteios altos. **Entrada:** A saída para a galeria fecha quando ele arranca o esteio da boca e o quadro cai atrás do jogador. **Apresentação:** A batida para. O ramal range, a grade se dobra para fora e ele sai de quatro, porque a galeria tem 3,5 m. Põe a trave nas costas, se levanta até a trave raspar a rocha, e só então vira a cabeça. 7 s; dá para andar desde o começo.
+**Arena.** Câmara natural alagada, 27 m de vão e 13 m de altura: cinco colunas de rocha, estalactites pingando, espelho de água rasa, quatro argolas com corrente na parede, porta lacrada e uma fenda no teto, única luz de fora. **Entrada:** O jogador desce pela galeria riscada do mapa. A laje da entrada cede atrás dele; a porta de ferro do outro lado continua trancada. **Apresentação:** Só goteira. Uma brasa acende no escuro. Ele está ajoelhado no meio da câmara, preso por quatro correntes. Ergue a cabeça, puxa, e as argolas cedem uma de cada vez. 7 s; dá para andar desde o começo.
 
 | Golpe | Tipo | Distância | Antecipação | Acerto | Recuperação | Total | Alcance | Dano | Fôlego ao bloquear | Punição | Resposta |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Malho de turno | frontal pesado | meio | 1,30 s (39 q) | q 40 a 44 | 1,60 s (48 q) | 3,07 s | 4,6 m | 52% | 60% | 3 golpes | esquiva para o lado do braço livre |
-| Rasteira do sino | varredura | perto | 0,90 s (27 q) | q 28 a 35 | 1,10 s (33 q) | 2,27 s | 4,8 m | 36% | 45% | 2 golpes | recuo, ou esquiva para dentro |
+| Martelo de turno | frontal pesado | meio | 1,30 s (39 q) | q 40 a 44 | 1,60 s (48 q) | 3,07 s | 5,5 m | 52% | 60% | 3 golpes | esquiva para o lado do braço livre |
+| Rasteira do martelo | varredura | perto | 0,90 s (27 q) | q 28 a 35 | 1,10 s (33 q) | 2,27 s | 5,6 m | 36% | 45% | 2 golpes | recuo, ou esquiva para dentro |
 | Cunha | rápido | perto | 0,50 s (15 q) | q 16 a 18 | 0,60 s (18 q) | 1,20 s | 2,9 m | 22% | 25% | 1 golpe | bloqueio |
 | Três, pausa, três | sequência | perto | 0,80 s (24 q) | q 25 a 87 | 1,70 s (51 q) | 4,60 s | 3,8 m | 24% | 28% | 3 golpes | três batidas, pausa de 0,7 s e três; a pausa engana quem corre cedo |
 | Assentar a trave | área ao redor | colado | 1,10 s (33 q) | q 34 a 39 | 1,40 s (42 q) | 2,70 s | 3,6 m | 40% | 50% | 3 golpes | sair de baixo; ele dobra os joelhos antes |
-| Carga da escora | avanço | longe | 1,00 s (30 q) | q 31 a 54 | 1,90 s (57 q) | 3,70 s | 11,0 m | 48% | 70% | 4 golpes | esquiva lateral; se bater num esteio, ele cai |
-| Vagonete | à distância | longe | 1,40 s (42 q) | q 43 a 78 | 1,20 s (36 q) | 3,80 s | 18,0 m | 45% | 70% | 2 golpes | sai do trilho: o vagonete não sai dele |
+| Carga da escora | avanço | longe | 1,00 s (30 q) | q 31 a 54 | 1,90 s (57 q) | 3,70 s | 11,0 m | 48% | 70% | 4 golpes | esquiva lateral; se bater numa coluna, ele cai |
+| Corrente da parede | à distância | longe | 1,40 s (42 q) | q 43 a 60 | 1,20 s (36 q) | 3,20 s | 10,0 m | 42% | 60% | 2 golpes | ele puxa a corrente antes; por baixo dela, ou atrás de uma coluna |
 | Pá de brasa | à distância | meio | 1,00 s (30 q) | q 31 a 40 | 1,10 s (33 q) | 2,45 s | 7,0 m | 28% | 20% | 2 golpes | arco no chão que queima 4 s |
 | Cotovelo de trave | atrás | atrás | 0,60 s (18 q) | q 19 a 23 | 0,90 s (27 q) | 1,67 s | 3,4 m | 30% | 40% | 1 golpe | agachar atrás dele não basta: afastar |
 | Contra a grelha | agarrão | perto | 1,10 s (33 q) | q 34 a 39 | 2,20 s (66 q) | 3,50 s | 3,2 m | 68% | não bloqueia | 4 golpes | mão esquerda aberta e baixa; só esquiva. Uma tocha ou lâmina na mão dele solta antes da brasa |
 
-**Reações:** dano leve 0,4 s, só na região, sem parar o golpe · dano pesado 0,9 s · quebra de postura 1,4 s de queda e 4,5 s no chão · levantar 2,0 s, com empurrão no fim · troca de fase 4,0 s, perigosa e vulnerável · morte 4,5 s.
+**Reações:** dano leve 0,4 s, só na região, sem parar o golpe · dano pesado 1,0 s · quebra de postura 1,5 s de queda e 4,5 s no chão · levantar 2,2 s, com empurrão no fim · troca de fase 4,4 s, perigosa e vulnerável · morte 5,0 s.
 
 | Vida | Fase | O que muda |
 |---|---|---|
-| 100 a 65% | Trabalho | Anda com a trave nas costas e **nunca acerta um pilar**: desvia o golpe. Quem percebe usa o pilar de abrigo. |
-| 65 a 30% | A trave parte | A postura quebra a trave (transição de 4 s em que o pedaço que cai machuca). Sem ela, endireita: passa de 4,7 para 5,6 m, usa as duas mãos e derruba esteios e andaimes. |
-| 30 a 0% | Brasa aberta | A grelha se abre. Ele aviva a brasa com o próprio fôlego, perde o cuidado e acerta os pilares; pedra cai onde a poeira cai antes. Manca da perna direita. |
+| 100 a 65% | Preso ao próprio peso | Luta curvado sob a canga e com pedaços de corrente que limitam o giro do braço esquerdo. O martelo esfria a cada golpe na água. |
+| 65 a 30% | A canga parte | A postura quebra a viga (transição de 4 s em que o pedaço que cai machuca). Endireita: de 5,6 para 6,7 m, usa as duas mãos e esquenta o martelo na própria fornalha; golpe quente na água levanta vapor e tapa a vista. |
+| 30 a 0% | Fornalha aberta | A grelha se abre. Ele acerta as colunas; pedra cai onde a goteira engrossa antes. Manca da perna direita. |
 
-**Pontos fracos.** **Cintas da trave** (fase 1, por trás), **joelho direito**, que já é ruim, e **grelha** depois de aberta. O bloqueio alto do braço esquerdo cobre a cabeça. **Dano por região.** Perna: manca e a carga encurta de 11 para 7 m. Braço do malho: a rasteira perde alcance. Costas: soltam as lâmpadas uma a uma.
+**Pontos fracos.** **Cintas da canga** (fase 1, por trás), **joelho direito** e **boca da fornalha** depois de aberta. A água apaga: atraí-lo para o fundo alagado esfria a brasa e encurta os golpes de fogo. O braço esquerdo cobre a cabeça. **Dano por região.** Perna: manca e a carga encurta de 11 para 7 m. Braço do martelo: a rasteira perde alcance. Costas: as chaminés entortam e a fumaça passa a sair pela frente.
 
-**Golpe crítico.** De joelhos, apoia o malho no chão. O jogador sobe pelo cabo e enfia uma escora entre as barras da grelha.
+**Golpe crítico.** De joelhos, apoia o martelo no chão. O jogador sobe pelo cabo e enfia uma escora entre as barras da grelha.
 
-**Arena depois.** Três esteios, os andaimes, os quadros do ramal e um pilar trincado. Continua assim depois; o caminho de volta é por cima do entulho.
+**Arena depois.** Duas colunas caem, a água sobe um palmo onde o chão racha, as quatro argolas saem da rocha. Continua assim depois.
 
-**Corpo no mundo.** Passo de 1,9 m. Pé plantado com IK; mão esquerda no chão ao levantar; de quatro no ramal. Lama e poça: 4 cm de afundamento e respingo. **Física secundária:** Cinco lâmpadas em corrente curta, ponta de corrente no punho, avental de couro em três tiras.
+**Corpo no mundo.** Passo de 2,2 m. Pé plantado com IK; mão esquerda no chão ao levantar. Água rasa: anel, respingo e 4 cm de afundamento. **Física secundária:** Correntes partidas nos quatro membros, na coleira e na canga; tiras de couro; cabelo.
 
-**Som de leitura.** Fole do peito antes de golpe de brasa; rangido de carvalho antes de tudo que usa a trave; o malho é um sino abafado. Silêncio de 0,6 s antes da carga. **Trilha.** Tambor de mina e golpe de ferro em três, pausa, três; cordas graves presas; coro de homens sem letra só na fase 3. O motivo é a batida que o jogador ouve desde a primeira visita à cidade.
+**Som de leitura.** Goteira e respiração de fole. Corrente arrastando antes de tudo que usa o braço esquerdo; ferro quente chiando na água depois do golpe. Silêncio de 0,6 s antes da carga. **Trilha.** Tambor de mina e golpe de ferro em três, pausa, três; cordas graves presas; coro de homens sem letra só na fase 3. O motivo é a batida que o jogador ouve desde a primeira visita à cidade.
 
-**Morte e carcaça.** Volta para o pilar que trincou, encosta as costas nele e senta. A brasa escurece em 20 s. O corpo fica, segurando. **Recompensa.** O giz e o quinto risco no quadro; aço de carvão antigo para Brígida; passagem livre pela galeria velha; respeito do turno da noite.
+**Morte e carcaça.** Vai até a porta lacrada, encosta a testa nela e senta. A brasa escurece em 20 s. O corpo fica, contra a porta. **Recompensa.** A porta abre por fora depois disso; o nome dele volta ao quadro; aço de carvão antigo para Brígida; respeito do turno da noite.
 
 ## 2. Damião, o Sineiro Antes do Sineiro
 
