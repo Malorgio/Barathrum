@@ -255,3 +255,6 @@ Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [
 
 Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: sand_03, dense_sand, dry_ground_01 e sandy_gravel_02. A terra da horta é a farm_soil da prévia de Aurelia. Plantas, relevos e gente são os da prévia da cidade.
 
+## Arredores de Ferrugal
+
+Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: forrest_ground_01, rocks_ground_02, brown_mud_rocks_01, snow_02, e o ramo e a casca do modelo fir_tree_01. O capim seco e a terra queimada são os da prévia de Aurelia. Materiais de construção, relevo e gente são os da prévia da cidade.

@@ -25,7 +25,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
-| Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
+| Arredores | Aurelia, Aldermere, Ukhumar e Ferrugal em prévia, na branch `arredores/ferrugal` | arredores de Derradeira |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
@@ -103,6 +103,8 @@ Falta na fase 5:
 | 3 | Três terraços, fundições, mercado, guilda, igreja | **No jogo desde 22/12** |
 | 4 | Mina, oficinas, gente, turnos, noite | Mina, moradores e luz da noite no jogo; igreja, guilda, cantina e Casa do Turno abertas; gente dentro delas e turnos por fazer |
 | 5 | Auditoria | Por fazer |
+
+**Arredores:** os 14 lugares estão em prévia desde 23/12/2026 (`previas/arredores-ferrugal/`, branch `arredores/ferrugal`). Falta Felipe aprovar, medir FPS e pôr no jogo.
 
 Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.
 

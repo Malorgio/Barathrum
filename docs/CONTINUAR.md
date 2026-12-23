@@ -60,7 +60,7 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
-| Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
+| Arredores das cidades | 8 | 20% | quatro em prévia, nenhum no jogo |
 | Telas | 5 | 85% | controle de verdade e luta de chefe |
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
@@ -78,6 +78,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
+| Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
 | Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) só subiu em 23/12 e **falta juntar e testar** |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
 | Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 começada pela cripta de Aldermere; fora do jogo |
@@ -86,14 +87,17 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com todas).
 
-**Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
+**Agora:** telas, a pedido de Felipe em 23/12 ([AUDITORIA-TELAS.md](AUDITORIA-TELAS.md)). Os arredores esperam.
+
+**Próximo nos arredores:** Derradeira, depois Salmoura e Hrafnvik. Partir de `arredores/ferrugal`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
 
 ## Arredores das cidades (branch `arredores/mapa`, fora da `main`)
 
 - **Fase 1, aprovada por Felipe em 22/12/2026:** mapa dos arredores das sete cidades em `previas/arredores-mapa/` e fichas em [ARREDORES.md](ARREDORES.md).
 - **Fase 2, primeira prova aprovada por Felipe em 22/12/2026:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`, com fotos, medidas e defeitos conhecidos no `LEIA.md` de lá. Nada foi para o jogo.
 - **Aldermere, aprovada por Felipe em 22/12/2026:** os 14 lugares da ficha, com a vila aprovada ao fundo, em `previas/arredores-aldermere/` (branch `arredores/aldermere`). FPS não medido e nada no jogo. Defeitos e o que falta estão no `LEIA.md` de lá.
-- **Ukhumar, aprovada por Felipe em 22/12/2026:** os 15 lugares da ficha, em `previas/arredores-ukhumar/` (branch `arredores/ukhumar`, que sai de `arredores/aldermere`). FPS não medido, não andada e nada no jogo. Defeitos no `LEIA.md` de lá. Depois dela: arredores de Ferrugal, Derradeira, Salmoura e Hrafnvik.
+- **Ukhumar, aprovada por Felipe em 22/12/2026:** os 15 lugares da ficha, em `previas/arredores-ukhumar/` (branch `arredores/ukhumar`, que sai de `arredores/aldermere`). FPS não medido, não andada e nada no jogo. Defeitos no `LEIA.md` de lá. 
+- **Ferrugal, feita em 23/12/2026:** os 14 lugares da ficha, em `previas/arredores-ferrugal/` (branch `arredores/ferrugal`, que sai de `arredores/ukhumar`). FPS não medido, não andada e nada no jogo. Defeitos no `LEIA.md` de lá. Depois dela: arredores de Derradeira, Salmoura e Hrafnvik.
 - **Interface em conversa própria desde 22/12/2026:** troca da tela de abertura pelo Lago da Revelação (`origin/lago/revelacao`), na branch `interface/abertura-lago`.
 - **Próximo passo:** levar a vinha ao jogo, em cópia e com perfil separado. Antes: dividir as fotos com a cidade (hoje 325 MB de textura), aliviar o quadro que refaz a sombra (30 a 34 ms) e corrigir os defeitos do `LEIA.md`. Depois, medir dentro do jogo.
 - **Decidido por Felipe em 22/12/2026:** o aqueduto de Aurelia vira para o lado da estrada e passa sobre a Vinha de Baixo. Falta mudar a saída dele na cidade (`agua_` em `previas/sete-selos-roma/concept/cidade.js`), que ainda curva para o outro lado; o caminho certo é `AQ` em `previas/arredores-aurelia/lugar.js`.

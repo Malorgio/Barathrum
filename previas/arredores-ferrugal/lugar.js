@@ -42,7 +42,10 @@ export const na=(t,x,z,m=10)=>raio(x,z,Z_[t],m);
 /* ---- lugares da ficha, assentados na encosta de verdade ---- */
 export const LU={taverna:[14,223],ferraria:[30,293],jaula:[29,116],ponte:[PON.x,PON.z],torre:[127,543],caca:[-346,28],carvao:[70,201],forno:[-184,292],lenha:[214,186],escoria:[-190,0],forca:[60,411],tumulos:[112,-156],urso:[-206,-216],turno:[166,-324]};
 /* [x, z, meia largura, meio fundo, beira] */
-const EDI=[[17,223,23,27,12],[27,293,17,16,10],[...LU.jaula,6,6,7],[...LU.torre,10,10,12],[-344,30,15,12,16],[76,200,19,15,12],[-186,292,25,17,18],[213,186,17,14,18],[-194,2,15,17,14],[60,411,6,6,8],[110,-157,15,10,14],[-206,-214,9,9,12],[165,-322,9,9,12]].map(e=>[...e,base(e[0],e[1])+.1]);
+const EDI=[[17,223,23,27,12],[27,293,17,16,10],[...LU.jaula,6,6,7],[...LU.torre,10,10,12],[-344,30,15,12,16],[76,200,19,15,12],[-186,292,25,17,18],[214,186,18,18,18],[-199,1,20,22,13],[60,411,6,6,8],[110,-157,15,10,14],[-206,-214,9,9,12],[165,-322,9,9,12]].map(e=>[...e,base(e[0],e[1])+.1]);
+/* bocas de caverna: de costas para o ponto mais alto a vinte metros, com um outeiro por trás da rocha */
+export const costas=(x,z)=>{let g=0,m=-1e9;for(let k=0;k<48;k++){const a=k/48*2*Math.PI,h=base(x-Math.sin(a)*22,z-Math.cos(a)*22)+.5*base(x-Math.sin(a)*14,z-Math.cos(a)*14);if(h>m){m=h;g=a;}}return g;};
+const BOCAS=[LU.urso,LU.turno].map(([x,z])=>{const g=costas(x,z);return[x,z,Math.sin(g),Math.cos(g)];});
 export const pad=(x,z)=>EDI.find(e=>Math.abs(x-e[0])<e[2]&&Math.abs(z-e[1])<e[3]);
 /* a cidade tem a própria rocha entre u −38…134 e v ±84: aqui o chão mergulha por baixo dela */
 const CID=(x,z)=>Math.max(Math.abs(x)-84,z-38,-134-z);
@@ -50,7 +53,9 @@ export const alt=(x,z)=>{const c=CID(x,z);let h;if(c<46){const r=Q.rocha(-z,x)-.
  if(x<X0+2||x>X0+W-3||z<Z0+2||z>Z0+H-3)return h;
  for(const[a,b,w,d,q,y]of EDI)if(Math.abs(x-a)<w+q&&Math.abs(z-b)<d+q)h=mix(y+.12*(fbm(x*.13,z*.13,2,4)-.5),h,ss(0,q,hy(Math.max(Math.abs(x-a)-w,0),Math.max(Math.abs(z-b)-d,0))));
  if(c>0){const d=ler(DP,x,z);if(d<17&&!pad(x,z)){const y=ler(YP,x,z),e=clamp(3+Math.abs(h-y)*1.05,4,16);h=mix(y,h,ss(0,e,d));}}
- {const[d,y]=doRio(x,z);if(d<30){const m=1.2*fbm(x*.1,z*.1,2,3),al=Math.max(0,h-y);h=mix(y+Math.min(al,.7+m),h,ss(4.4,9+Math.min(15,al*1.1),d));h=mix(y-1.1+.5*m,h,ss(2.9,4.7,d+m-.6));}}
+ {const[d,y]=doRio(x,z);if(d<34){const m=1.2*fbm(x*.1,z*.1,2,3),al=Math.max(0,h-y);h=mix(y+Math.min(al,.7+m),h,ss(4.4,9+Math.min(15,al*1.1),d));h=mix(y-1.1+.5*m,h,ss(2.5,5.8,d+m-.6));}}
+ for(const[a,b,s,c]of BOCAS){const dx=x-a,dz=z-b;if(Math.abs(dx)>36||Math.abs(dz)>36)continue;const p=Math.abs(dx*c-dz*s),f=-(dx*s+dz*c);if(f>4)h+=(8.5*ss(mix(9,12.5,ss(4,2.4,p)),19,f)*ss(18,7,p)+3.6*ss(3.2,8,p)*ss(20,10,p)*ss(5,10,f)*ss(20,13,f))*ss(35,22,f)*(.75+.5*fbm(x*.16,z*.16,3,21));}
+ /* cabeceiras: a margem desce até a altura do tabuleiro */{const u=Math.abs((x-PON.x)*PON.dx+(z-PON.z)*PON.dz),q=Math.abs(-(x-PON.x)*PON.dz+(z-PON.z)*PON.dx);if(u>9&&u<30&&q<16)h=mix(h,PON.y+2.06,ss(30,14,u)*ss(9.5,12.6,u)*ss(16,3.4,q));}
  const t=trilha(x,z);if(t<1)h-=.10*ss(1,-.5,t);return h;};
 /* máscara: lama batida, carvão, escória, agulha de pinheiro */
 const mx=(...a)=>Math.max(...a);export const mascara=()=>{const D=new Uint8Array(W*H*4),pt=(x,z,[a,b],r,s=.5)=>ss(r,r*s,hy(x-a,z-b));for(let j=0;j<H;j++)for(let i=0;i<W;i++){const k=j*W+i,x=X0+i,z=Z0+j;
