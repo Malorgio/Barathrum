@@ -89,7 +89,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 | – Ferrugal | | 80% | turnos, auditoria |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
-| – Salmoura | | 80% | maré, noite, auditoria |
+| – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 65% | no jogo, na `main`; no limite dos 33 ms vazia; sem gente |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
@@ -253,4 +253,9 @@ A cidade aprovada entrou no lugar da antiga. A antiga saiu inteira.
 - **Sons (23/12):** água no píer, corda de amarra e sino de boia tocam no lugar certo e calam longe da cidade; abafam dentro de casa. O remo carrega, mas não foi visto disparando no teste. Níveis ainda não ouvidos por ninguém. Todas as rotas dos moradores passam.
 - **23/12, meio-dia:** lampiões mais fortes e alaranjados; a câmera ignora esteio e balança; os 40 barcos balançam na placa de vídeo; a luta da capela foi testada do começo ao fim (surge, três fases, morre) e a câmera de lá foi baixada para não bater na viga, sem nova foto. Com a `main` nova, na bateria e em uso: 32 ms de dia no canal, 42 às 19h30 na praça (antes 65) e 42 na chegada à noite.
 - **O que pesava:** ruído calculado por pixel (virou tabela 3D) e tábua pintada sobre tábua (agora a profundidade é desenhada antes).
-- **Falta:** a caravana e o barco do rio chegando; maré; remar; repetir os quadros com o Mac livre.
+- **Maré (23/12, noite; `88c3-salmoura-mare.js`):** 25 cm para cima e para baixo, só pela hora: sobe das 5h às 9h, cheia até as 15h, desce até as 19h. É a mesma hora que o barqueiro usa em `89h`. Água do lago, 40 barcos e som do píer acompanham. Testado no jogo às 12h e às 22h: as 40 portas continuam secas; na cheia só a Tábua que Afunda fica debaixo d'água.
+- **Auditoria, primeira passada (23/12, noite):** água do lago refeita (onda em três tamanhos e reflexo de lampião); janela acesa voltou a ser âmbar, com caixilho de longe, e as casas apagadas voltaram a ficar apagadas; de dia a janela dá luz por dentro; a rede deixou de tapar o que está atrás. Fotos em `previas/salmoura/no-jogo/`. As tigelas viradas da Casa do Caldo são de propósito.
+- **Quadro com a água nova, na tomada e com o Mac em uso, 1920×1080:** três pares alternados na chegada, medianas de 39 a 53 ms de dia (água antiga: 38 a 51) e 31 a 36 à noite (antiga: 30 a 34). A diferença some no ruído; o quadro de dia está acima dos 33 ms.
+- **Auditoria, segunda passada (23/12, noite):** casa à noite com luz laranja que cai nos cantos e alcança as pessoas; capela clareada (as velinhas do altar tomavam a vez dos lampiões na lista de seis luzes); salmoura nos tanques, em três tons, que tinha ficado só na prévia. Farol, armazém B por dentro e armazéns por fora vistos, sem defeito. No jogo, 19 de 19 portas passadas a pé (a Capela Afogada não entra nesse teste).
+- **Quadro, 1920×1080, com outra sessão usando o Mac:** salina às 11h, 34 a 37 ms sem a salmoura e 31 a 38 com ela. Casa do Caldo às 21h: 46 a 48 ms numa medida calma; em pares contra a versão anterior, as duas foram de 46 a 97 ms, sem diferença clara. **Casa à noite está acima dos 33 ms e precisa de medida com o Mac livre.**
+- **Falta:** a caravana e o barco do rio chegando; remar; a água da canaleta da salina; aliviar o quadro de dia na chegada e dentro de casa à noite.
