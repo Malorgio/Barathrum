@@ -1,0 +1,31 @@
+# Mapa da ilha com zoom
+
+Pedido de Felipe, 23/12/2026: mapa de relevo com biomas, em HTML, com a posição de cada localidade, no espírito dos mapas de Arma 2 e DayZ. Só o tipo de mapa serviu de referência; nada foi copiado.
+
+**`mapa.html` é um arquivo só (1 MB) e abre com duplo clique.** Fora do jogo. Sem internet, muda só a letra.
+
+- **Mover e aproximar:** arrastar, roda, pinça, duplo clique, setas, + e −.
+- **Curvas de nível:** de 50 em 50 m na ilha inteira até de 2 em 2 m de perto.
+- **Coordenada:** leste e sul em centenas de metros, a partir do canto noroeste (x −8400, z −6200). O rodapé mostra também x, z e altura do jogo.
+- **Régua:** botão da régua, clique nos pontos, duplo clique para fechar.
+- **Link direto:** `mapa.html#ferrugal`, `#vila-do-nevoeiro`, `#farol` e assim por diante.
+
+## De onde vem cada coisa
+
+| Camada | Origem |
+|---|---|
+| Relevo, água, biomas, mata | lidos do jogo a cada 15 m |
+| Estradas, trilhas, rios, abrigos | traçados do jogo |
+| Ruínas | posição final que o jogo escolhe, não a do código |
+| Construções | colisão do jogo a cada 1,5 m; em Salmoura, passarelas e casas |
+| Vila do Nevoeiro e Descida do Ferro, em azul | proposta, `docs/VILA-MOSTEIRO.md` |
+| Hrafnvik | lugar previsto; não está no jogo |
+| Arredores e Masmorras (desligadas ao abrir) | planejados, das branches `arredores/ferrugal` e `masmorras/mapa` |
+
+As árvores desenhadas de perto mostram a densidade da mata, não cada árvore do jogo. As alturas dos cumes vêm da grade de 15 m e podem ficar um pouco abaixo do pico.
+
+## Mexer
+
+Edite `fonte.html` e rode `python3 montar.py`. Os dados estão em `dados.json`; os scripts que os tiraram do jogo estão em `extrair/`, na ordem dos números (1 a 5 rodam dentro do jogo, pelo modo de `ferramentas/foto/LEIA.md`).
+
+O chão é desenhado pela placa de vídeo (WebGL 2). Sem ela, `mapa.html` usa o processador: fica grosso ao mover e afina ao parar. `mapa.html?sem-placa` força esse modo.

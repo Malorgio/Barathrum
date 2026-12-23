@@ -91,6 +91,8 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Lago da Revelação | `lago/revelacao` | fases 1 a 4 em prévia; será a tela de início; fora do jogo |
 | Consertos | `consertos/fonte-camera-chao` | fonte de Aurelia, câmera da morte e chão ao chegar; a fonte espera Felipe |
 
+Mapa da ilha com zoom, relevo, biomas e todos os lugares: `previas/ilha-zoom/mapa.html` (branch `cidades/nevoeiro-mosteiro`; abre com duplo clique, ver o `LEIA.md` da pasta).
+
 Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com todas).
 
 **Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
