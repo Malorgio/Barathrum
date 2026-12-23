@@ -11,7 +11,7 @@ float h3(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p
 float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+17.;a*=.5;}return s;}`;
 /* ganchos do tempo real (trecho/): ruído barato, oclusão, névoa, janela de corte. Vazios, o concept fica igual */
-export const CFG={gl:null,oc:'',fim:'',u:{},janela:null};
+export const CFG={gl:null,tx:'',oc:'',fim:'',u:{},janela:null};
 const TX=`uniform sampler2D tMad,tRoc,tGra,tTer,tPed,tCas;
 vec3 fo(sampler2D t,vec2 u){vec2 w=mat2(.80,.60,-.60,.80)*u*.613+.37;float k=smoothstep(.38,.62,vn(vec3(u*.9,7.)));return mix(texture2D(t,u).rgb,texture2D(t,w).rgb,k);}
 vec3 tri(sampler2D t,vec3 p,vec3 a,float s){a=pow(a,vec3(3.));a/=a.x+a.y+a.z;vec3 c=vec3(0.);if(a.x>.04)c+=a.x*fo(t,p.zy*s);if(a.y>.04)c+=a.y*fo(t,p.xz*s);if(a.z>.04)c+=a.z*fo(t,p.xy*s);return c;}
@@ -39,7 +39,7 @@ export const MATS={
  topo:{r:.9,g:`float d=length(vU-.5);c=mix(vec3(.36,.25,.14),vec3(.20,.13,.07),.5+.5*sin(d*95.+vR*20.))*(.6+.6*fb(vP*3.));H=0.;`},
  escama:{r:.7,g:`float ve=vn(vec3(vL.x*60.,vL.y*3.,vR*40.));c=mix(vec3(.028,.021,.016),vec3(.115,.082,.056),vR*vR)*(.6+.7*ve);c=mix(c,vec3(.15,.14,.125),step(.93,vR)*.7);c*=.6+.8*fb(vP*.8);rg=mix(.45,.85,vR);H=ve*.003;`},
  turfa:{r:1,g:`vec3 f=tri(tGra,vP,abs(vNW),.45);float a=fb(vP*.6);c=mix(vec3(lu(f)),f,.6)*vec3(.42,.47,.26)*(.4+.9*a);c=mix(c,vec3(.085,.055,.032)*(.5+lu(f)*2.),smoothstep(.62,.35,vNW.y));H=lu(f)*.08+a*.05;`},
- capim:{r:1,cor:1,dupla:1,g:`float k=vU.y;float s=fb(vP*.45+5.);c=mix(vec3(.030,.034,.013),mix(vec3(.125,.145,.050),vec3(.25,.195,.095),smoothstep(.40,.66,s+(vR-.5)*.35)),k)*(.7+.6*vR);H=0.;`},
+ capim:{r:1,cor:1,dupla:1,g:`float k=vU.y;float s=fb(vP*.45+5.);c=mix(vec3(.060,.068,.026),mix(vec3(.125,.145,.050),vec3(.25,.195,.095),smoothstep(.40,.66,s+(vR-.5)*.35)),k)*(.7+.6*vR);H=0.;`},
  pano:{r:.97,cor:1,dupla:1,g:`float tr=sin(vU.x*900.)*sin(vU.y*900.);c=vC*(.55+.7*fb(vP*1.3+vR*9.))*(.94+.06*tr);c=mix(c,vec3(lu(c))*1.1,.3*fb(vP*.8+4.));H=fb(vP*3.)*.01;`},
  corda:{r:1,g:`c=vec3(.20,.155,.10)*(.55+.6*vn(vP*vec3(50.)))*(.6+.6*vR);H=0.;`},
  ferro:{r:.62,m:.7,g:`c=vec3(.085,.08,.078)*(.7+.6*fb(vP*6.));c=mix(c,vec3(.20,.10,.055),smoothstep(.52,.7,fb(vP*5.+8.))*.7);H=vn(vP*24.)*.004;`},
@@ -65,13 +65,13 @@ export function mat(k,op={}){const id=k+(op.uv?'uv':'');if(_m[id])return _m[id];
    #endif
    vP=(W*vec4(position,1.)).xyz;vNW=normalize(mat3(W)*normal);vNL=normal;vL=position*vec3(length(W[0].xyz),length(W[1].xyz),length(W[2].xyz));vR=aR;vC=aC;vU=uv;`);
   s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
-   varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;${CFG.gl||GL}${TX}
+   varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;${CFG.gl||GL}${TX}${CFG.tx||''}
    float gH,gR,gM;`).replace('#include <map_fragment>',`vec3 c=vec3(.5);float H=0.,rg=roughness,mt=metalness;{${D.g}}diffuseColor.rgb=max(c,vec3(.0015));gH=H;gR=rg;gM=mt;`).replace('#include <aomap_fragment>',CFG.oc).replace('#include <tonemapping_fragment>',CFG.fim+'\n#include <tonemapping_fragment>').replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
    .replace('#include <normal_fragment_maps>',`{vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);float a=dFdx(gH),b=dFdy(gH);float lim=length(dx)+length(dy);a=clamp(a,-lim*.6,lim*.6);b=clamp(b,-lim*.6,lim*.6);normal=normalize(abs(de)*normal+sign(de)*(a*r1+b*r2));}`);};
  m.customProgramCacheKey=()=>id;return _m[id]=m;}
 /* ---- véu: fumaça, espuma e queda d'água. Cada quadro sorteia quais pontos existem; a soma dos quadros vira transparência e movimento ---- */
 export const SEM={value:0},LV={value:new T.Vector3(.5,.55,.6)};
-export const veu=(k,f)=>_m[k]||(_m[k]=new T.ShaderMaterial({name:'veu',side:T.DoubleSide,uniforms:{s:SEM,lv:LV},vertexShader:`varying vec2 v;varying vec3 p;varying float r;attribute float aR;void main(){v=uv;r=aR;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying vec2 v;varying vec3 p;varying float r;uniform float s;uniform vec3 lv;${GL}void main(){float d;vec3 c;${f}if(d<h1(gl_FragCoord.xy+fract(s)*913.7))discard;gl_FragColor=vec4(c,1.);}`}));
+export const veu=(k,f)=>_m[k]||(_m[k]=new T.ShaderMaterial({name:'veu',side:T.DoubleSide,transparent:!!CFG.gl,depthWrite:!CFG.gl,uniforms:{s:SEM,lv:LV,...CFG.u},vertexShader:`varying vec2 v;varying vec3 p;varying float r;attribute float aR;void main(){v=uv;r=aR;vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);p=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,fragmentShader:`varying vec2 v;varying vec3 p;varying float r;uniform float s;uniform vec3 lv;${CFG.gl||GL}void main(){float d;vec3 c;${f}${CFG.gl?`gl_FragColor=vec4(veste(c,p),clamp(d,0.,1.)*${k==='fumo'?'.30':k==='nevoa'?'.55':'1.'});return;`:''}if(d<h1(gl_FragCoord.xy+fract(s)*913.7))discard;gl_FragColor=vec4(c,1.);}`}));
 export const QUEDA_=()=>veu('queda',`float a=fb(vec3(v.x*9.+r*30.,v.y*.16-s*.35,r*9.)),b=vn(vec3(v.x*38.,v.y*.7-s*1.3,r*20.));float e=smoothstep(0.,.22,v.x)*smoothstep(1.,.78,v.x);d=e*(.25+.75*smoothstep(.36,.62,a*.7+b*.35))*.85;c=lv*(.55+.75*b);`);
 export const NEVOA_=()=>veu('nevoa',`vec2 q=v-.5;float e=smoothstep(.5,.05,length(q));d=e*smoothstep(.32,.8,fb(vec3(v*3.+r*40.,s*.15)))*.95;c=lv*.95;`);
 export const FUMO_=()=>veu('fumo',`float w=.10+.30*v.y;float x=(v.x-.5)+(fb(vec3(v.y*2.6+r*30.,1.,s*.05))-.5)*.55*v.y;float e=smoothstep(w,0.,abs(x));d=e*smoothstep(1.,.35,v.y)*smoothstep(0.,.03,v.y)*(.25+.75*fb(vec3(v.x*5.,v.y*7.+r*20.,s*.12)))*.75;c=lv*.62;`);

@@ -1,0 +1,7 @@
+const g=rr.getContext(),px=new Uint8Array(4);const um=()=>{const t=performance.now();desenha(1);const c=performance.now()-t;g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);return[performance.now()-t,c];};
+const cl=f=>K.raiz.children.filter(f);const sv=cl(o=>o.material.name==='veu'),ar=cl(o=>o.material.name==='arvore'),ch=cl(o=>o.material.name==='chao'),cp_=cl(o=>o.material.name==='capim'),pd=cl(o=>o.material.name==='pedra'),md=cl(o=>/alcatrao|cinza|casca/.test(o.material.name)),ou=cl(o=>!/alcatrao|cinza|casca|pedra|capim|chao|arvore|veu/.test(o.material.name));
+let fora=[];const some=L=>{fora=L;L.forEach(o=>{o.layers.mask0=o.layers.mask;o.layers.mask=0;});};
+const V_={cheio:()=>{},semRefl:()=>refl(false),semPre:()=>pre(false),semVeu:()=>some(sv),semArvore:()=>some(ar),semChao:()=>some(ch),semCapim:()=>some(cp_),semPedra:()=>some(pd),semMadeira:()=>some(md),semOutros:()=>some(ou),semAgua:()=>{agua.visible=false;agua.material.visible=false;},res50:()=>TAM(800,450)};
+const base=()=>{fora.forEach(o=>o.layers.mask=o.layers.mask0);fora=[];refl(true);pre(true);agua.material.visible=true;TAM(1600,900);};
+for(const v of VS){const out={};for(const k in V_)out[k]=[];for(let r=0;r<3;r++)for(const k in V_){base();V_[k]();arma(v);um();um();for(let i=0;i<3;i++)out[k].push(um());await new Promise(z=>setTimeout(z,0));}base();
+const s=[];for(const k in out){const a=out[k].map(x=>x[0]).sort((x,y)=>x-y),c=out[k].map(x=>x[1]).sort((x,y)=>x-y);s.push(k+' '+a[a.length>>1].toFixed(1)+'('+c[c.length>>1].toFixed(0)+')');}console.log('CV',v,s.join(' | '));}
