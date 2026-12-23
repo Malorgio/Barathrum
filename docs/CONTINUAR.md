@@ -34,7 +34,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Vila do Nevoeiro e mosteiro | nada: o ponto no mapa (x −4000, z 320) e a alcunha de Aldermere, "a das Torres", foram aprovados em 23/12; a versão leve da fase 3 está pronta em prévia, falta abrir o relevo e pôr no jogo | branch `cidades/nevoeiro-mosteiro`: `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/` |
+| Vila do Nevoeiro e mosteiro | nada: o ponto no mapa (x −4000, z 320) e a alcunha de Aldermere, "a das Torres", foram aprovados em 23/12; a versão leve da fase 3 está pronta em prévia, pôr no jogo foi autorizado em 23/12 e está por começar, com roteiro em `VILA-MOSTEIRO.md`, "Encaixe no jogo" | branch `cidades/nevoeiro-mosteiro`: `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/` |
 | Começo do jogo no Vale Afogado | nada para o lugar, que é ordem de Felipe (23/12); Seu Tomé espera no largo da vila (decidido em 23/12); em aberto, as primeiras missões e o encontro das duas aberturas | mesma branch: `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |

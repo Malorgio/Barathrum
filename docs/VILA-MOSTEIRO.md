@@ -182,6 +182,18 @@ Lado a lado, cheia em cima e leve embaixo: [chegada](../previas/nevoeiro-mosteir
 
 **Diferenças que ficam:** a meia distância somem venezianas pequenas, e os abetos distantes são mais simples.
 
+## Encaixe no jogo: autorizado em 23/12, por começar
+
+Nada em `src/` ainda. Levantamento feito; seguir o caminho de Ukhumar (`16i`, `88p`), o mais simples, com o pacote no formato de Ferrugal (`88g`).
+
+1. **Planta**, arquivo novo depois de `16f-oeste.js` e antes de `16j-ilha.js`: origem (−4000, 56, 320), a altura `chao` de `previas/nevoeiro-mosteiro/planta.js`, a Descida do Ferro e a Ladeira. Entradas que cada cidade fornece: altura do lugar (como `cidadeNO`, `cidadeU`), `Vis` (o chão da ilha desce sob a cidade), `Plano`, `Livre`, `Bate`, `em...`; e as listas comuns `V8.casasBatem`, `V8.fogosLonge`, `V8.nevoaLonge`.
+2. **Onde ligar:** quem chama as entradas de Ferrugal é `16b-noroeste.js` (linhas 78 a 129) e `84b-estrada-ferrugal.js`; a vila precisa do mesmo no lado oeste (`16f-oeste.js`).
+3. **Descida do Ferro:** no jogo a estrada de Ferrugal passa 300 m ao norte e só encontra a do oeste 500 m a leste. Mudar esse traçado sem mover Ferrugal.
+4. **Colisão:** grade de 20 cm tirada da geometria, como em `previas/ferrugal/trecho/assar.html`. `leve/assar.html` ainda não a grava.
+5. **Obra**, arquivo novo: copiar os materiais de `pecas.js` pelo método de `ferramentas/ferrugal.py`, abrir `nevoeiro.bin` e usar três níveis de detalhe (26 m, 60 m, longe). O jogo só conhece dois. Registrar em `V8.obras` e em `build.py`, junto de `dados['ferrugal']`.
+6. **Limpar o lugar:** abetos, pedras e bichos (`V8.ambiente.livres`).
+7. **Medir** dentro do jogo, com o computador livre, e tirar fotos.
+
 ## Para entrar no jogo, depois do sim
 
 1. Abrir a Descida do Ferro e a Ladeira no traçado da ilha, e o terraço no relevo.

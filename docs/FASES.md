@@ -90,7 +90,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 |---|---|---|
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
-| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Redução feita em prévia, 23/12 (de 29 para 37 quadros por segundo antes dos últimos acertos; confirmar com o computador livre); relevo e encaixe no jogo por fazer |
+| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Redução feita em prévia, 23/12 (de 29 para 37 quadros por segundo antes dos últimos acertos; confirmar com o computador livre); relevo e encaixe no jogo autorizados em 23/12, por começar: roteiro em `VILA-MOSTEIRO.md` |
 | 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
 | 5 | Auditoria | Por fazer |
 
