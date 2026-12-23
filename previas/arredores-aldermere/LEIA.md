@@ -1,33 +1,60 @@
-# Arredores de Aldermere: primeiro pedaço
+# Arredores de Aldermere
 
-Prévia 3D fora do jogo, **em construção e ainda não aprovada**. Fotos em `fotos/`. Relevo do mapa aprovado da ilha; lotes e rio de `previas/arredores-mapa/arredores.json`.
+Prévia 3D em que se anda, fora do jogo: não toca em `src/v8` nem em `build.py`. **Espera a aprovação de Felipe.** Fotos em `fotos/`, 1440×900.
 
-**Tem:** trigal e cevada com vento (121.750 touceiras), rio, moinho com roda que gira, celeiro, ponte velha, vila em volumes.
+## O que tem
 
-## Medidas
-
-MacBook Air M1, 1440×900 com nitidez 1,25, só a prévia, sem o jogo. Mediana de 20 quadros, sem contar o quadro que refaz a sombra.
-
-| Vista | ms | Triângulos | Desenhos |
-|---|---|---|---|
-| trigal | 9,3 | 243.318 | 193 |
-| moinho | 10,4 | 194.594 | 41 |
-| ponte | 11,9 | 228.782 | 131 |
-| alto | 10,5 | 315.478 | 353 |
+Relevo, estradas e lotes do mapa aprovado. Trigal e cevada com vento, três faixas em ceifa, estrada de Salmoura entre muros de pedra, vau, ponte velha partida, moinho com roda que gira, celeiro e forno, horta, pomar, curral e feno, árvore grande com altar e fitas, espantalhos com roupa de morto, ossos na cerca, cemitério com mausoléu, caçadores, poça dos sapos, boca do rio, 1.900 árvores e 63 pessoas, 11 delas viajando pelas estradas.
 
 ## Interface
 
-W A S D anda, Shift corre, mouse olha, L abre a lista dos 14 lugares e salta para o escolhido; o nome aparece ao chegar, com aviso no que está por construir. Centro livre, sem caixa. Conferido por código: caminho do trigal ao moinho e ao celeiro, parada nas paredes e os 14 saltos.
+W A S D anda, Shift corre, mouse olha, L abre a lista dos 15 lugares e salta para o escolhido. O nome aparece ao chegar e some. Centro livre, sem caixa. Vista em imagem (`fotos/tela.jpg`).
 
-## Falta
+## Medidas
 
-- Gente ceifando, moleiro, viajantes: hoje não há ninguém, e produção sem gente é veto.
-- Estrada, pomar, horta, curral e feno, forno, árvore com altar, espantalhos com roupa de morto, ossos na cerca, cemitério, caçadores, margem dos sapos.
-- Rio sem correnteza nem margem; céu liso; chão com repetição; vila sem textura.
-- Colisão só no moinho e no celeiro; a ponte ainda não se atravessa por cima.
-- Interface sem conferência em imagem: falta ver o nome do lugar e a lista na tela, e medir andando.
-- Som, noite e medida dentro do jogo.
+MacBook Air M1, 1440×900 com nitidez 1,25, na bateria, carga do sistema perto de 2,5. Tempo de quadro com a placa obrigada a terminar, mediana de 24. **É a prévia sozinha, sem o jogo em volta.**
+
+| Vista | ms | p95 | Triângulos | Desenhos |
+|---|---|---|---|---|
+| estrada | 14,1 | 16,4 | 675.360 | 286 |
+| ceifa | 18,3 | 20,2 | 798.572 | 343 |
+| trigal | 16,1 | 22,8 | 774.215 | 263 |
+| moinho | 15,6 | 21,3 | 398.756 | 117 |
+| vau | 17,1 | 20,7 | 450.280 | 163 |
+| ponte | 18,3 | 19,5 | 496.087 | 211 |
+| forno | 16,7 | 23 | 569.558 | 251 |
+| arvore | 15,1 | 21,9 | 372.879 | 130 |
+| espantalho | 14,7 | 19,7 | 251.489 | 77 |
+| curral | 13,3 | 16,4 | 255.972 | 45 |
+| ossos | 13,5 | 19,6 | 213.274 | 33 |
+| cemiterio | 13,3 | 17,7 | 249.440 | 40 |
+| cacadores | 14,2 | 18,5 | 307.762 | 53 |
+| pomar | 15,5 | 21,2 | 378.714 | 108 |
+| sapos | 15,9 | 18,5 | 376.136 | 149 |
+| boca | 17 | 22,7 | 267.598 | 114 |
+| alto | 20,8 | 21,7 | 1.250.967 | 501 |
+
+- Quadro que refaz a sombra, um a cada 7 m andados: estrada 23,5 ms, ceifa 34,4 ms, cacadores 24,2 ms, alto 37,4 ms. A meta é 33 ms.
+- Memória calculada: 323 MB de textura e 56 MB de malha.
+- Passo conferido por código: da vila ao vau, pela estrada até a árvore grande, e o salto para os 15 lugares.
+
+## Defeitos conhecidos
+
+- Gente com o corpo dos moradores atuais, duas poses cada, sem foice na mão.
+- Não há bicho: curral e carroças estão sem animal, por falta de modelo com licença.
+- A igreja e as casas da vila são vulto novo, não as do jogo; ao entrar no jogo, valem as de lá.
+- Trigo de longe mostra pontos. Folha da mata é a da parra e fica grande de perto. Macieira sem maçã.
+- Grão da serra liso ao longe e cume pontudo, como na grade do mapa.
+- A ponte não se atravessa por cima. Sem som e sem noite: «Trigo alto à noite» ainda é só o campo.
+
+## Decisão a confirmar
+
+**O rio some numa boca de pedra.** No mapa aprovado ele cruza para oeste, mas ali o relevo sobe 87 m e o vale não tem saída. Aqui ele desce da serra a leste, passa pelo moinho e pelo vau e entra no morro em (-207, 152). O mapa da fase 1 não foi mudado.
+
+## Arquivos
+
+`terra.js`: relevo, rio, caminhos e chão. `vida.js`: plantas, construções e gente. `index.html`: luz, céu, passo e interface. Usa peças de `previas/arredores-aurelia/` e `previas/sete-selos-roma/`.
 
 ## Para abrir
 
-`python3 previas/arredores-aurelia/servidor.py 8893 /tmp/fotos` na raiz. No console: `await foto('trigal')`, `await custo('trigal')`.
+`python3 previas/arredores-aurelia/servidor.py 8893 /tmp/fotos` na raiz e, num navegador com WebGL, `http://localhost:8893/previas/arredores-aldermere/index.html`.

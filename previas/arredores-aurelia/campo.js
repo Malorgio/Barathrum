@@ -6,9 +6,9 @@ export const VENTO={value:0};
 const img=u=>new Promise((ok,e)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>e(new Error('sem '+u));i.src=u;});
 const foto=(u,cor)=>new Promise((ok,e)=>new T.TextureLoader().load(u,t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=6;t.colorSpace=cor?T.SRGBColorSpace:T.NoColorSpace;TEXS.push(t);ok(t);},undefined,()=>e(new Error('sem '+u))));
 export const TEXS=[];const TX={};
-export async function texturas(){const N={cinza:'burned_ground_01',terra:'farm_soil',cascalho:'stony_dirt_path',palha:'withered_grass',muro:'stacked_stone_wall',casca:'jolcham_oak_bark_01'};
- await Promise.all(Object.entries(N).flatMap(([k,f])=>[foto('tex/'+f+'_c.jpg',1).then(t=>TX[k]=t),foto('tex/'+f+'_n.jpg',0).then(t=>TX[k+'N']=t)]));
- const[pc,pa,fc,fa]=await Promise.all(['parra_c','parra_a','folha_c','folha_a'].map(k=>img('tex/'+k+'.jpg')));
+export async function texturas(DIR='tex/'){/* DIR: a pasta das fotos vista da página que chama */const N={cinza:'burned_ground_01',terra:'farm_soil',cascalho:'stony_dirt_path',palha:'withered_grass',muro:'stacked_stone_wall',casca:'jolcham_oak_bark_01'};
+ await Promise.all(Object.entries(N).flatMap(([k,f])=>[foto(DIR+f+'_c.jpg',1).then(t=>TX[k]=t),foto(DIR+f+'_n.jpg',0).then(t=>TX[k+'N']=t)]));
+ const[pc,pa,fc,fa]=await Promise.all(['parra_c','parra_a','folha_c','folha_a'].map(k=>img(DIR+k+'.jpg')));
  /* recorta cada folha da foto: cor de um arquivo, vazio do outro */
  const corta=(c,a,x,y,w,h)=>{const n=768,q=document.createElement('canvas');q.width=w*n;q.height=h*n;const g=q.getContext('2d');g.drawImage(a,-x*n,-y*n,n,n);const A=g.getImageData(0,0,q.width,q.height);g.drawImage(c,-x*n,-y*n,n,n);const C=g.getImageData(0,0,q.width,q.height);for(let i=0;i<C.data.length;i+=4)C.data[i+3]=A.data[i];g.putImageData(C,0,0);return q;};
  const parra=[[0,.02,.31,.29],[.34,.02,.31,.3],[.69,.02,.3,.28],[.05,.35,.26,.3],[.34,.33,.33,.33],[.68,.33,.31,.34],[0,.67,.33,.33],[.39,.68,.26,.28],[.74,.71,.22,.24]].map(q=>corta(pc,pa,...q));
@@ -126,4 +126,4 @@ export const OLIVAS=[];
 function ancia(cena,casca,of){const{u,v}=G.ANCIA,y=G.solo(u,v)-.15,M=[],Q=rnd(8),q=(a,b)=>a+(b-a)*Q(),B=[];/* cinco troncos soldados em volta do oco */for(let k=0;k<6;k++){const a=k*1.047,r=.86;M.push(tubo([[Math.cos(a)*r*1.35,-.3,Math.sin(a)*r*1.35],[Math.cos(a+.35)*r,.8,Math.sin(a+.35)*r],[Math.cos(a+.8)*r*.8,1.8,Math.sin(a+.8)*r*.8],[Math.cos(a+1.25)*r*1.05,2.75,Math.sin(a+1.25)*r*1.05]],.66,.34,14,14,.17,5));const e=[Math.cos(a+1.4)*q(2.4,3.7),q(4,5.6),Math.sin(a+1.4)*q(2.4,3.7)];B.push(e);M.push(tubo([[Math.cos(a+1.25)*r*1.05,2.6,Math.sin(a+1.25)*r*1.05],[e[0]*.6,3.6+q(-.2,.3),e[2]*.6],e],.33,.08,8,8,.12,4));for(let j=0;j<2;j++){const f=[e[0]*q(.7,1.35)+q(-.6,.6),e[1]+q(-.2,1),e[2]*q(.7,1.35)+q(-.6,.6)];B.push(f);M.push(tubo([[e[0]*.6,3.6,e[2]*.6],[(e[0]+f[0])/2,(3.9+f[1])/2,(e[2]+f[2])/2],f],.13,.03,5,6));}}
  const L=[];for(let k=0;k<1500;k++){const b=B[k%B.length],a=k*2.4,h=1-2*((k*.618)%1),s=Math.sqrt(1-h*h),d=[Math.cos(a)*s,h,Math.sin(a)*s],r=q(.4,1.25),w=q(.7,1);L.push([b[0]+d[0]*r,b[1]+d[1]*r*.72,b[2]+d[2]*r,w,w,q(0,6.28),q(-1,.8),d[0]+b[0]*.25,d[1]+.35,d[2]+b[2]*.25]);}
  for(const[g,m]of[[une(M),casca],[cartoes(L),of]]){const o=new T.InstancedMesh(g,m,1);o.setMatrixAt(0,K.tr(u,y,v,.4));o.setColorAt(0,new T.Color(1,1,1));o.frustumCulled=false;o.castShadow=o.receiveShadow=true;o.name='ancia';cena.add(o);}nodoa(u,v,6,.55);nodoa(u,v,2.4,.6);PES.push([u,v,1.75]);}
-export{TX,pedra,une,tubo,move,monta,cartoes};
+export{Tipo,folhaM,TX,pedra,une,tubo,move,monta,cartoes};
