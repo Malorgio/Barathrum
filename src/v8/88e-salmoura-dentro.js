@@ -51,5 +51,5 @@
   /* câmera: dentro, não sai da sala; fora, não atravessa casa, ponte nem tabuado */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;const p=player.pos;if(!S.dentro(x,z)&&!S.dentro(p.x,p.z))return false;const q=INFO.find(q=>q.vis&&q.s.id!=='afogada'&&q.dentro(p.x,p.z,.1));
     if(q){const[u,v]=q.local(x,z);if(v>q.D/2-.2&&Math.abs(u-q.s.px)<q.s.pw/2-.15&&y<q.FL+2.1&&q.aberta)return false;return y>q.FL+q.H-.15||Math.abs(u)>q.W/2-.28||Math.abs(v)>q.D/2-.28;}
-    return K.tapada(x-OX,y-AG,z-OZ,.1);};
+    return K.tapada(x-OX,y-AG,z-OZ,.1,.9);};
 }

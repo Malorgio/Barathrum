@@ -1,6 +1,6 @@
 # Chefes de Barathrum
 
-**Fichas: 23/12/2026.** Gundar foi aprovado por Felipe em 23/12 e está no jogo na branch `combate/chefes`; o que falta nele está em `previas/chefes/LEIA.md`. Os outros doze são só ficha. Cada um depende de prévia própria e do sim de Felipe, um por vez.
+**Fichas: 23/12/2026.** Gundar foi aprovado por Felipe em 23/12 e está no jogo, na `main`, ainda sem a aprovação dele jogando; o que falta nele está em `previas/chefes/LEIA.md`. Os outros doze são só ficha. Cada um depende de prévia própria e do sim de Felipe, um por vez.
 
 Este arquivo é gerado: os dados estão em `previas/chefes/ferramentas/fichas_a.py` e `fichas_b.py`, o texto de abertura em `abre.md`, e `python3 previas/chefes/ferramentas/gerar.py` refaz tudo. Desenho de escala: `previas/chefes/0-escala-todos.jpg`.
 
@@ -43,7 +43,7 @@ Conclusão: arena, missão, save e barra se aproveitam. Corpo, animação, golpe
 - **O além não é explicado.** Só dois dos treze são coisa do além, os mesmos dois das masmorras aprovadas. Nos outros, ninguém no jogo sabe por que são tão grandes, e as falas não respondem. Sino e névoa aparecem como objeto e tempo, nunca como causa.
 - **Seis chefes do interior,** um por bioma, em masmorras já aprovadas. Onde a ficha aprovada põe uma pessoa no comando (contador, herdeiro, sacerdote, sargento, mestra, capitão), ela continua, do tamanho de gente: é a luta do lugar, não chefe colossal.
 - **Apertado de verdade,** pela exceção da regra: Fumeiro, Barco sob o Monte e a primeira fase de Damião e Ambrósio.
-- **Primeiro da fila: Gundar, em Ferrugal.** A luta é numa câmara nova, abaixo do salão do veio, que já está no jogo nesta branch. As outras sessões ativas não mexem na mina. Depois: Ambrósio, Urgal, Dona Funda, Cássio, Hallvard e Damião, conforme cada arena fica pronta.
+- **Primeiro da fila: Gundar, em Ferrugal.** A luta é numa câmara nova, abaixo do salão do veio, que já está no jogo. As outras sessões ativas não mexem na mina. Depois: Ambrósio, Urgal, Dona Funda, Cássio, Hallvard e Damião, conforme cada arena fica pronta.
 
 ## Regras que valem para os treze
 
@@ -85,7 +85,7 @@ Conclusão: arena, missão, save e barra se aproveitam. Corpo, animação, golpe
 
 | | Chefe | Lugar | Altura de luta | Altura máxima | Vezes o jogador | Arena hoje |
 |---|---|---|---|---|---|---|
-| 1 | Gundar, o Capataz | Ferrugal, a da Forja | 5,6 m | 6,7 m | 3,8 | nova, no jogo nesta branch |
+| 1 | Gundar, o Capataz | Ferrugal, a da Forja | 5,6 m | 6,7 m | 3,8 | nova, no jogo |
 | 2 | Damião, o Sineiro Antes do Sineiro | Aldermere, A Vila do Nevoeiro | 4,3 m | 6,1 m | 3,4 | em obra (mosteiro) |
 | 3 | Cássio Varro, a Porta de Aurelia | Aurelia, a Imperial | 4,2 m | 4,4 m | 2,5 | arredores em prévia |
 | 4 | Urgal, o que Desce | Ukhumar, a do Zigurate | 5,2 m | 5,4 m | 3,0 | no jogo |

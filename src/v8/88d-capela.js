@@ -24,7 +24,7 @@
   const dentro=V8.naCapela=(x,z,m=0)=>{const[u,v]=LU(x,z);return Math.abs(u)<W/2-.3+m&&v>-D/2+.3-m&&v<D/2-.1+m;};
   let vis=null;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);const p=player.pos,d=player.zone==='vila'?hyp(p.x-CX,p.z-CZ):1e9,v=d<140;if(v!==vis){vis=v;for(const o of G)o.visible=v;}if(!v)return;const h=dayCycle.hour;pe.visible=h>=20||h<5;};
   /* a câmera fica dentro das paredes quando você está dentro, e fora delas quando está fora */
-  const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;const pi=dentro(player.pos.x,player.pos.z,.6),[u,v]=LU(x,z);if(pi)return y>-3.0||Math.abs(u)>W/2-.32||v<-D/2+.32||v>D/2+.25&&Math.abs(u)>1.0;return Math.abs(u)<W/2+.32&&Math.abs(v)<D/2+.32&&y<-1.2;};
+  const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;const pi=dentro(player.pos.x,player.pos.z,.6),[u,v]=LU(x,z);if(pi)return y>-3.55||Math.abs(u)>W/2-.32||v<-D/2+.32||v>D/2+.25&&Math.abs(u)>1.0;return Math.abs(u)<W/2+.32&&Math.abs(v)<D/2+.32&&y<-1.2;};
   /* ---- o que se lê e o que se escolhe ---- */
   const C=V8.capela={c:0};
   const lerN=s=>showDialogue('Nomes riscados',s<0?'Teodoro Três-Cascos. Graciana Pavio. Lúcia, nove anos. Os riscos são de faca, de prego, de unha. Ao lado de cada nome alguém escreveu a mesma palavra pequena: acidente.':'Mais nomes, mais antigos, alguns por cima de outros. No fim da parede, um quadro riscado em volta de nada. A pedra ali está molhada, e só ali.');

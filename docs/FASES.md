@@ -24,10 +24,10 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
-| Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
+| Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
+| Arredores | Ukhumar no jogo, na `main` desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia e Aldermere em prévia; Ferrugal em prévia, espera Felipe | ouvir o som de Ukhumar; levar os outros ao jogo |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
-| Chefes | 2, prévia de Gundar, na branch `combate/chefes` | Felipe aprovar a prévia; só então implementar, um chefe por vez |
+| Chefes | 3, Gundar no jogo, na `main` | Felipe jogar contra Gundar e dizer se aprova; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
@@ -204,6 +204,16 @@ Feitas: 1. estudo, 5. rua e praça enlameadas, 8. interiores. Por fazer: 2. text
 
 Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada, campos e natureza; masmorra, ruína e megálito; ogro e criaturas da névoa; auditoria antes e depois. A igreja de St. Cuthbert que está no jogo foi aprovada em todas as fases.
 
+## 10b. Armas e itens ([AUDITORIA-ITENS.md](AUDITORIA-ITENS.md))
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Auditoria de tudo o que existe | Feita em 22/12 |
+| 2 | Concept de armas, escudos, roupas, consumíveis, miscelânea e únicos | 30 pranchas em `previas/itens/folhas/`, com a modelagem refeita em 23/12; **espera Felipe** |
+| 3 | Ficha completa, quatro estados de desgaste, versão de cada cidade | Desgaste começado em espada, machado e adaga; o resto por fazer |
+| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Por fazer |
+| 5 | Sons, animações, economia e saque real | Por fazer; depende da recriação total |
+
 ## 11. Gente
 
 **Suspenso em 22/12:** o elenco inteiro será refeito ([RECRIACAO.md](RECRIACAO.md)). Não renomear nem criar moradores do elenco antigo.
@@ -239,12 +249,12 @@ Meta: 30 FPS sustentados no MacBook Air M1. Nada da ilha, das nuvens ou das cida
 
 ## 16. Chefes ([CHEFES.md](CHEFES.md))
 
-Branch `combate/chefes`. Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está no jogo nesta branch, fora da `main`.
+Branch `combate/chefes`. Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` desde 23/12, a pedido de Felipe; juntar não é aprovar, e ele ainda não aprovou o chefe jogando.
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
 | 2 | Prévia de um chefe só: Gundar, o Capataz (Ferrugal), modelo, esqueleto e cinco imagens. Refeita em 23/12 a pedido dele: bruto acorrentado, martelo de guerra, armadura-fornalha, câmara esquecida com goteira | **Aprovada por Felipe em 23/12** |
-| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo nesta branch. Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena; não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, mas 25 às 18h, com a mesma versão e sem causa conhecida; não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |

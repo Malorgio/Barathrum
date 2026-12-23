@@ -17,9 +17,8 @@ body{font:400 2.05vh/1.5 Alegreya,serif;color:var(--osso);-webkit-font-smoothing
 .titulo .som,.sub .som{opacity:1}
 .sub #mundo{filter:saturate(.55) contrast(1.02) brightness(.36) blur(.5vh)}
 /* ---- nome ---- */
-.nome{position:absolute;left:7vw;top:13vh;font:400 7.4vw/1 Cinzel,serif;letter-spacing:.02em;margin-left:-.05em;opacity:0;transition:opacity 1.8s .3s;
-  color:transparent;background:linear-gradient(180deg,#f4f0e6 12%,#cfd1cd 32%,#8d959a 49%,#5a6167 53%,#b9b3a4 60%,#96907f 78%,#5d574c 92%);-webkit-background-clip:text;background-clip:text;
-  filter:drop-shadow(0 .1vh 0 rgba(0,0,0,.9)) drop-shadow(0 .5vh .5vh rgba(0,0,0,.55)) drop-shadow(0 0 5vh rgba(10,8,12,.55))}
+/* logo aprovado em 23/12/2026, no tamanho e no lugar do jogo (src/telas/carga.html) */
+.nome{--lgw:57vw;position:absolute;left:calc(7vw - .0656*var(--lgw));top:calc(13vh - .1067*var(--lgw));width:var(--lgw);line-height:0;opacity:0;transition:opacity 1.8s .3s}.nome img{width:100%;height:auto;display:block}
 .titulo .nome{opacity:1}
 /* ---- lista: o foco é só uma faixa de luz que some nas duas pontas ---- */
 .menu{position:absolute;left:7vw;bottom:9vh;width:min(27vw,52vh);opacity:0;visibility:hidden;transition:opacity 1.2s 1s,visibility 0s 1s}
@@ -60,7 +59,7 @@ body{font:400 2.05vh/1.5 Alegreya,serif;color:var(--osso);-webkit-font-smoothing
 </style>
 <body>
 <div class="cena"><div class="q" id="mundo"><img src="img/cena0.jpg"><img src="img/cena1.jpg"><img src="img/cena2.jpg"><img src="img/cena3.jpg"><canvas id="fg" width="560" height="760"></canvas></div><div class="som"></div></div>
-<h1 class="nome" aria-label="Barathrum">BARATHRUM</h1>
+<h1 class="nome"><img src="../../assets/telas/logo/brasa.png" alt="Barathrum"></h1>
 <nav class="menu" id="menu"></nav>
 <section class="tela" id="comandos"><h1>Comandos</h1><div class="cols" id="cmd"></div><div class="pe"><b>Esc</b> volta</div></section>
 <section class="tela" id="config"><h1>Configurações</h1><div class="op" id="op"></div><div class="pe"><b>↑ ↓</b> escolhe &nbsp; <b>← →</b> muda &nbsp; <b>Esc</b> volta</div></section>

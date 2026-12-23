@@ -1,6 +1,6 @@
 # Prévia dos chefes
 
-A página daqui fica fora do jogo. Gundar foi aprovado por Felipe em 23/12 e já está no jogo na branch `combate/chefes`, em `src/v8/88i3` a `88i6`. Fichas dos treze: `docs/CHEFES.md`.
+A página daqui fica fora do jogo. Gundar foi aprovado por Felipe em 23/12 e já está no jogo e na `main`, em `src/v8/88i3` a `88i6`. A prévia foi aprovada; o chefe no jogo, não: juntar na `main` não é aprovar, falta Felipe jogar. Fichas dos treze: `docs/CHEFES.md`.
 
 **Segunda versão, 23/12/2026, com as mudanças de Felipe:** capataz bruto e acorrentado no lugar do mineiro, martelo de guerra no lugar do malho de sino, fornalha como armadura, câmara esquecida com goteira no lugar do salão do veio, mais alto e mais escuro. A primeira está em `v1/`.
 
@@ -50,7 +50,7 @@ M1 na bateria, janela de 1440×900 com a escala automática do jogo (0,68, ou se
 | Fase 3 | 23,7 ms | 27,7 ms | 42 |
 | Vila, controle | 29,5 ms | 33,6 ms | 34 |
 
-Outra rodada limpa, às 15h30, deu 46 na fase 1 e 37 na fase 3. **A meta de 30 FPS foi atingida nas três fases, nessa resolução.** São trechos de poucos segundos, não uma luta inteira.
+Outra rodada limpa, às 15h30, deu 46 na fase 1 e 37 na fase 3. **A meta de 30 FPS foi atingida nas três fases, nessa resolução e nessa rodada** (às 18h, mais lento: ver o teste do golpe crítico). São trechos de poucos segundos, não uma luta inteira.
 
 Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a vila 8 a 19. Nessas rodadas a fase 3 chegou a ficar abaixo da vila (14 contra 19).
 
@@ -61,12 +61,16 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 | O que | Resultado |
 |---|---|
 | Cena com a tecla E | termina em 3,9 s; tira 250 (1600 → 1350); arma e controle voltam |
-| Morte por ele | com 200 de vida, a escora mata: cai, vai à porta, testa, vira, senta e morre 24 s depois; brasa em zero, 5.200 almas, vitória no save, a escora fica no corpo |
+| Morte por ele | com 200 de vida, a escora mata: cai, vai à porta, testa, vira, senta e morre uns 22 s depois; brasa em zero, 5.200 almas, vitória no save, a escora fica no corpo |
 | Parede à frente | em `quebra`, encostado na parede: a escora não cai, o convite não aparece e E não faz nada, em 57 leituras de 0,96 a 5,6 s |
 | Escora sozinha | parte aos 16 s de jogo depois de cravada, com ele lutando |
 | Pausa no meio | a cena para, e termina normalmente ao voltar |
 | Quadros por segundo na cena | 45, 44 e 40 de média; p95 de 28 a 31 ms; resolução automática entre 981×613 e 1065×666 |
 | Máquina forçada a 13 quadros por segundo | a cena termina em 5,9 s, com o mesmo dano |
+
+**Depois de juntar com a `main`** (17h50): o jogo abre sem erro de JavaScript, o golpe tira 250 e a morte vai até o fim, com ele na fase 3.
+
+**Os 30 FPS não se mantiveram nas rodadas seguintes.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. A queda em relação às 17h32 não tem causa conhecida: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
 
 **O defeito relatado antes não era da cena.** Ao receber uma tecla sem o mouse preso, o jogo pede a captura do mouse. Na janela de teste, sem foco, o pedido falha e `70-comandos.js` abre a pausa. A cena ficava parada em 0,05 s, com o jogo pausado. Foi reproduzido com o roteiro antigo. Nenhum código do golpe mudou. Com a janela em foco e o mouse preso, o caso não foi testado à mão.
 

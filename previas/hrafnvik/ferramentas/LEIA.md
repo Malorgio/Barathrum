@@ -17,11 +17,23 @@ Fase 2, sobre `trecho/`:
 - `tv.sh raiz vistas largura altura [js]`: fotos do trecho em `@HV@/tr`. A primeira compila os materiais e leva de 20 a 50 s.
 - `raios.js` (trocar `+SEM` por um número), `calmo.js`, `var.js`: passar como `[js]` do `tv.sh`. Conferem desenho contra colisão, medem só com a placa livre e comparam o peso de cada parte.
 
+Fase 3, sobre `cidade/`:
+
+- `tc.sh pasta mapa trava passeio0..5`: colisão sem gráficos, em paralelo.
+- `ci.sh raiz vistas largura altura [js]`: fotos e scripts na cidade.
+- `raios-cidade.js` (antes, `const SEM=5;`): desenho contra colisão. `calmo-cidade.js`: mede só com a placa livre; confira também a carga do processador.
+- `cv.js` (antes, `const VS=['rua'];`) e `cs.js`: peso de cada parte. `ct.js`: triângulos e desenhos por material.
+- **Ao medir, olhe a imagem.** Uma vez o tempo caiu pela metade porque a câmera tinha parado de desenhar as casas.
+
 ## Para continuar
 
-- Pronto: fases 1 e 2, em `docs/HRAFNVIK.md`. Nada entrou no jogo.
-- Espera o Felipe: aprovar o trecho e a fase 3 (cidade). Depois, 4 (interiores, gente, noite de Boca) e 5 (auditoria).
-- Primeiro da fase 3: medir com a máquina livre e reduzir desenhos; levar a correção de terreno de `trecho/medidas.js` para `concept/planta.js`.
-- Pedir à sessão da ilha, na fase 3: canal, bancada, serra e estrada de `concept/planta.js`.
+- Pronto: fases 1, 2 e 3, em `docs/HRAFNVIK.md`. Nada entrou no jogo.
+- Espera o Felipe: aprovar a cidade e a fase 4 (interiores, gente, noite de Boca). Depois, 5 (auditoria).
+- Pedir à sessão da ilha: canal, bancada, serra e estrada de `concept/planta.js`.
 - Decisões abertas: levar barcos a Salmoura (arrasto sobre toras ou canal) e rampa de carroça entre o primeiro e o segundo terraço.
 - Faltam sons (cachoeira, estaleiro, cordas, remo, sino de madeira) e texturas (madeira alcatroada, telha gasta, turfa, rocha de fiorde).
+
+## Fase 4
+- `tira.sh nome vistas`: fotografa vistas e monta uma folha. `recorta.sh`: amplia um pedaço.
+- `rotas.sh`: refaz e confere `cidade/rotas.json` (3 partes ao mesmo tempo, cerca de 20 s).
+- `vive.js`: corre as quatro horas dentro da página e confere rotina e portas; passar como 5º argumento do `ci.sh`.
