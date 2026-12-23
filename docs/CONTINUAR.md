@@ -42,6 +42,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
+| Masmorras | o mapa das quinze e a proposta da cripta de Aldermere, fase 1 | branch `masmorras/mapa`: `MASMORRAS.md`, `previas/masmorras/` |
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
 
@@ -79,6 +80,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Derradeira | `cidades/derradeira-fortificada` | juntada em 22/12, noite |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
+| Masmorras | `masmorras/mapa` | fase 1 em prévia, espera Felipe; fora do jogo |
 
 **Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
 

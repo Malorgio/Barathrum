@@ -26,6 +26,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Salmoura | 4, interiores, maré, noite e som, em prévia no branch `cidades/salmoura-lacustre` | Felipe aprovar a fase 4 e o download de quatro gravações |
 | Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
 | Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
+| Masmorras | 1, mapa, fichas e proposta da cripta, em prévia na branch `masmorras/mapa` | Felipe aprovar; depois a fase 2, a cripta de Aldermere |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
@@ -222,6 +223,15 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 ## 14. Recriação total ([RECRIACAO.md](RECRIACAO.md))
 
 As oito fases estão por fazer. Começa depois da modelagem da ilha e das cidades; a fase 1, só documento, pode ser adiantada.
+
+## 16. Masmorras ([MASMORRAS.md](MASMORRAS.md))
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Mapa com quinze masmorras, fichas, planta, corte e concept da cripta | Em prévia na branch `masmorras/mapa`, espera Felipe |
+| 2 | Uma prova por bioma, a começar pela cripta de Aldermere | Não começada; a cripta depende da igreja nova e do mausoléu dos arredores |
+| 3 | Travessia inteira em vídeo | Não começada |
+| 4 | Auditoria com veto | Não começada |
 
 ## 15. Desempenho, por último
 
