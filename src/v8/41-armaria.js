@@ -21,7 +21,7 @@ const A={
  pau:mt('madeira',0x7a5534,0x4e3420,0x2e2016,{r:.68,b:.7}),freixo:mt('madeira',0xa8845a,0x7c5c3a,0x46321f,{r:.66,b:.55}),escura:mt('madeira',0x4a3222,0x2c1e15,0x17110c,{r:.6,b:.7}),cinza:mt('madeira',0x6e6456,0x4c453a,0x2a2620,{r:.9,b:.7,rs:1}),nobre:mt('madeira',0x6c3a22,0x43210f,0x25120a,{r:.36,b:.3,cc:.4}),clara:mt('madeira',0xc4a474,0x9c7a4c,0x6a5032,{r:.7,b:.45}),
  couro:mt('couro',0x6a452a,0x42291a,0x23170f,{r:.62,b:.55}),couroE:mt('couro',0x33231a,0x1e1510,0x4a3a2c,{r:.55,b:.5}),couroC:mt('couro',0x9c7448,0x74512e,0x3e2a1a,{r:.7,b:.5}),cru:mt('couro',0xc0a888,0x9a7e5c,0x6a4c38,{r:.85,b:.7}),
  linho:mt('pano',0xa89c7e,0x8a7e60,0x5e543e,{r:.95,b:.22,f:90}),la:mt('pano',0x585142,0x3f392e,0x2a251d,{r:1,b:.4,f:60,sh:.3}),laE:mt('pano',0x2c2926,0x1e1b19,0x131110,{r:1,b:.35,f:60,sh:.2}),laV:mt('pano',0x4e2019,0x361612,0x1e0f0c,{r:1,b:.35,f:60,sh:.3}),laM:mt('pano',0x523824,0x3a2718,0x23180f,{r:1,b:.4,f:60,sh:.2}),laA:mt('pano',0x28374a,0x1c2632,0x11161c,{r:1,b:.35,f:60,sh:.2}),laG:mt('pano',0x394230,0x292f23,0x191d15,{r:1,b:.35,f:60,sh:.2}),
- corda:mt('madeira',0xa88e60,0x7c6440,0x4c3c26,{r:.95,b:1}),malha:mt('malha',0xb4b4b0,0x5c5852,0x4a3626,{m:.9,r:.38,b:1.6,f:46}),
+ corda:mt('madeira',0xa88e60,0x7c6440,0x4c3c26,{r:.95,b:1}),malha:mt('malha',0x8e8d88,0x5c5852,0x2e2a26,{m:.9,r:.38,b:1.6,f:46}),
  osso:mt('liso',0xd8ccaa,0xb8a67c,0x7a6644,{r:.48,b:.5}),chifre:mt('madeira',0x8a7450,0x3e3022,0x1e1712,{r:.32,b:.3,cc:.4}),marfim:mt('liso',0xe8dfc6,0xd2c39c,0xa28c60,{r:.32,b:.25,cc:.3}),
  pedra:mt('pedra',0x8a877e,0x68655d,0x4a4840,{r:.92,b:1}),pedraE:mt('pedra',0x4c4a47,0x33312f,0x625e56,{r:.85,b:1}),marmore:mt('veio',0xddd8cc,0x7c7870,0,{r:.3,b:.2}),
  barro:mt('liso',0xa4603c,0x7c4428,0x4a2a1c,{r:.85,b:.5}),louca:mt('liso',0xb8a888,0x968464,0x5e4c36,{r:.35,b:.3,cc:.5}),
@@ -177,7 +177,7 @@ const face=(P,cv,a,o={})=>{const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min
 const aro=(P,cv,R,a)=>{const xs=P.map(p=>Math.abs(p[0])),w=Math.max(...xs),ys=P.map(p=>p[1]),y0=Math.min(...ys),y1=Math.max(...ys);return U(P.map(([x,y])=>[x,y,cv*(1-Math.pow(x/w,2)-.35*Math.pow((y-(y0+y1)/2)/((y1-y0)/2),2))]),R,a,{f:1,n:160,k:.35});};
 const circ=(R,n=28)=>rep(n,i=>[R*cos(i*2*PI/n),R*sin(i*2*PI/n)]);
 const tinta=(c,c2)=>mt_(c,c2);function mt_(c,c2){return mt('tinta',c,c2,0x8a6c48,{r:.72,b:.8});}
-const golpes=(n,R,z)=>rep(n,()=>{const a=r(PI*2),d=r(.2,.86)*R,l=r(2,7);return B(l,.32,.3,A.clara,[cos(a)*d,sin(a)*d,z(cos(a)*d,sin(a)*d)],[0,0,r(-.8,.8)],1,.05);});
+const golpes=(n,R,z)=>rep(n,()=>{const a=r(PI*2),d=r(.2,.86)*R,l=r(2,7);return B(l,.13,.14,A.escura,[cos(a)*d,sin(a)*d,z(cos(a)*d,sin(a)*d)],[0,0,r(-.8,.8)],1,.05);});
 const pipa=[[0,-52],[6,-40],[13,-20],[18,0],[20,16],[19,28],[14,38],[7,43],[0,44.5],[-7,43],[-14,38],[-19,28],[-20,16],[-18,0],[-13,-20],[-6,-40]],heater=[[0,-34],[8,-27],[16,-14],[20,2],[21,18],[21,28],[-21,28],[-21,18],[-20,2],[-16,-14],[-8,-27]];
 const escudos=[
  f('Broquel','Aurelia · 32 cm · ferro inteiro, vive no cinto',()=>[L([[15.6,0],[15.8,.8],[13,1.6],[7,2.2],[6,2.6],[5.6,5],[3.6,7.4],[0,8.2]],A.aco,[0,0,0],[PI/2,0,0],1),O(15.6,.6,A.ferro),rep(8,i=>S(.8,A.latao,[cos(i*PI/4)*10.4,sin(i*PI/4)*10.4,2.1]))]),
@@ -199,16 +199,16 @@ const novas=[
 
 /* ================= DE CENTÍMETROS À MÃO ================= */
 const LIVRO={};for(const L_ of[curtas,espadas,machados,impacto,hastes,distancia,municao,lutaFerr,escudos,unicas,novas])for(const e of L_)LIVRO[e.n]=e;
-const EIXO={lamina:[[0,0,1],[0,-1,0],[1,0,0]],arco:[[0,1,0],[0,0,1],[1,0,0]],besta:[[-1,0,0],[0,-1,0],[0,0,1]],escudo:[[0,0,1],[0,1,0],[-1,0,0]]};
-const assa=(nome,ql,eixo='lamina',g=[0,0,0],esc=.01)=>{const E=LIVRO[nome],q0=QL;QL=ql;semente(nome.length*977+nome.charCodeAt(1)*31+3);let R;try{R=G([E.f()]);}finally{QL=q0;}R.updateMatrixWorld(true);
- const p=[],n=[],c=[],c2=[],c3=[],ma=[],ft=[],lp=[],ln=[],uv=[],ix=[],v=new THREE.Vector3(),nm=new THREE.Matrix3(),X_=EIXO[eixo];
- R.traverse(o=>{if(!o.isMesh||!o.userData.a)return;const a=o.userData.a,ge=o.geometry,P_=ge.attributes.position,N_=ge.attributes.normal,L_=ge.attributes.lp,M_=ge.attributes.ln,U_=ge.attributes.uv,K_=a.vertexColors&&ge.attributes.color,b=p.length/3,inv=o.matrixWorld.determinant()<0;nm.getNormalMatrix(o.matrixWorld);
-  for(let i=0;i<P_.count;i++){v.fromBufferAttribute(P_,i).applyMatrix4(o.matrixWorld);const x=(v.x-g[0])*esc,y=(v.y-g[1])*esc,z=(v.z-g[2])*esc;for(let j=0;j<3;j++)p.push(x*X_[0][j]+y*X_[1][j]+z*X_[2][j]);
+const EIXO={lamina:[[0,0,1],[0,-1,0],[1,0,0]],arco:[[0,1,0],[0,0,1],[1,0,0]],besta:[[-1,0,0],[0,-1,0],[0,0,1]],escudo:[[0,0,1],[0,1,0],[-1,0,0]],corpo:[[1,0,0],[0,1,0],[0,0,1]]};
+const assa=(nome,ql,eixo='lamina',g=[0,0,0],esc=.01)=>{const E=typeof nome==='string'?LIVRO[nome]:nome,q0=QL;nome=E.n;QL=ql;semente(nome.length*977+nome.charCodeAt(1)*31+3);let R;try{R=G([E.f()]);}finally{QL=q0;}R.updateMatrixWorld(true);
+ const p=[],n=[],c=[],c2=[],c3=[],ma=[],ft=[],lp=[],ln=[],uv=[],ix=[],si=[],sw=[],v=new THREE.Vector3(),nm=new THREE.Matrix3(),X_=EIXO[eixo];
+ R.traverse(o=>{if(!o.isMesh||!o.userData.a)return;let W_=null;for(let q=o;q&&!W_;q=q.parent)W_=q.userData.w;const a=o.userData.a,ge=o.geometry,P_=ge.attributes.position,N_=ge.attributes.normal,L_=ge.attributes.lp,M_=ge.attributes.ln,U_=ge.attributes.uv,K_=a.vertexColors&&ge.attributes.color,b=p.length/3,inv=o.matrixWorld.determinant()<0;nm.getNormalMatrix(o.matrixWorld);
+  for(let i=0;i<P_.count;i++){v.fromBufferAttribute(P_,i).applyMatrix4(o.matrixWorld);const x=(v.x-g[0])*esc,y=(v.y-g[1])*esc,z=(v.z-g[2])*esc;for(let j=0;j<3;j++)p.push(x*X_[0][j]+y*X_[1][j]+z*X_[2][j]);if(W_){const w=W_(x,y,z).filter(e=>e[1]>.001).sort((a,b)=>b[1]-a[1]).slice(0,4),t=w.reduce((a,e)=>a+e[1],0)||1;for(let j=0;j<4;j++){si.push(w[j]?w[j][0]:0);sw.push(w[j]?w[j][1]/t:0);}}
    v.fromBufferAttribute(N_,i).applyMatrix3(nm).normalize();for(let j=0;j<3;j++)n.push(v.x*X_[0][j]+v.y*X_[1][j]+v.z*X_[2][j]);
    const k=K_?K_.getX(i):1;c.push(a.c.r*k,a.c.g*k,a.c.b*k);c2.push(a.c2.r*k,a.c2.g*k,a.c2.b*k);c3.push(a.c3.r,a.c3.g,a.c3.b);ma.push(a.m,Math.min(1,Math.max(.06,a.r-(k-1)*.35)),a.k+(a.e?20:0),a.b);ft.push(...a.ft);
    lp.push(L_.getX(i),L_.getY(i),L_.getZ(i));ln.push(M_.getX(i),M_.getY(i),M_.getZ(i));uv.push(U_.getX(i),U_.getY(i));}
   const I=ge.index,t=I?I.count:P_.count;for(let i=0;i<t;i+=3){const A_=I?I.getX(i):i,B_=I?I.getX(i+1):i+1,C_=I?I.getX(i+2):i+2;if(A_===B_||B_===C_||A_===C_)continue;inv?ix.push(b+A_,b+C_,b+B_):ix.push(b+A_,b+B_,b+C_);}ge.dispose();});
- const h=new THREE.BufferGeometry(),at=(k,a,s)=>h.setAttribute(k,new THREE.Float32BufferAttribute(a,s));at('position',p,3);at('normal',n,3);at('color',c,3);at('c2',c2,3);at('c3',c3,3);at('ma',ma,4);at('ft',ft,3);at('lp',lp,3);at('ln',ln,3);at('uv',uv,2);h.setIndex(ix);h.computeBoundingSphere();h.computeBoundingBox();return h;};
+ const h=new THREE.BufferGeometry(),at=(k,a,s)=>h.setAttribute(k,new THREE.Float32BufferAttribute(a,s));at('position',p,3);at('normal',n,3);at('color',c,3);at('c2',c2,3);at('c3',c3,3);at('ma',ma,4);at('ft',ft,3);at('lp',lp,3);at('ln',ln,3);at('uv',uv,2);if(si.length){h.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));at('skinWeight',sw,4);}h.setIndex(ix);h.computeBoundingSphere();h.computeBoundingBox();return h;};
 
 /* um material para tudo que sai da armaria */
 const foto=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d',{willReadFrequently:true}),t=new THREE.CanvasTexture(c);x.fillStyle='#808080';x.fillRect(0,0,512,512);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.colorSpace=THREE.NoColorSpace;
@@ -228,10 +228,10 @@ vec3 mat(float k,vec3 p){
  if(k<3.5){float g=fb(vec3(p.x*5.,p.y*.32,p.z*5.)+ns(p*.6)*.8);return vec3(g*.18,smoothstep(.2,.8,g)*.55,smoothstep(.62,.85,ns(vec3(p.x*20.,p.y*.5,p.z*20.)))*.55);}
  if(k<4.5)return vec3(fb(p*1.6)*.14,smoothstep(.35,.65,fb(p*1.2+5.)),smoothstep(.55,.75,fb(p*3.+8.))*.7);
  if(k<5.5){vec2 u=vUu*60.;float q=mix(sin(u.x*6.283)*.5+.5,sin(u.y*6.283)*.5+.5,step(.5,fract((floor(u.x)+floor(u.y))*.5)));return vec3(q*.10+fb(p*1.2)*.4,smoothstep(.3,.65,fb(p*.9+3.)),smoothstep(.6,.75,fb(p*2.2+9.))*.6);}
- if(k<6.5)return vec3(0.,.4,.2);
+ if(k<6.5){vec2 u=vUu*vec2(84.,30.);u.x+=.5*mod(floor(u.y),2.);vec2 f=(fract(u)-.5)*vec2(1.,.92);float h=clamp(1.-abs(length(f)-.36)*5.5,0.,1.);return vec3(h*.9,.55,.75*(1.-h));}
  if(k<7.5)return vec3(fb(p*2.2)*.8+ns(p*11.)*.08,smoothstep(.3,.6,fb(p*1.6)),smoothstep(.62,.66,ns(p*9.))*.6);
  if(k<8.5)return vec3(fb(p*2.4)*.75+ns(p*9.)*.09,smoothstep(.35,.62,fb(p*1.7+1.)),smoothstep(.5,.72,fb(p*3.4+6.)));
- float q=fb(p*1.5+3.);return vec3(fb(p*2.)*.1-smoothstep(.50,.55,q)*.05,smoothstep(.3,.7,fb(p*.8+6.)),smoothstep(.50,.54,q+.05*ns(p*9.)));}`;
+ float q=fb(p*4.2+3.)*.62+fb(p*vec3(9.,1.6,9.)+8.)*.38;return vec3(fb(p*2.)*.1-smoothstep(.60,.64,q)*.05,smoothstep(.3,.7,fb(p*.8+6.)),smoothstep(.60,.66,q)*.9);}`;
 const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,metalness:1,roughness:1,side:THREE.DoubleSide}),u={uT:{value:foto},uGasto:{value:0}};M.userData.v8a=true;M.userData.u=u;
  M.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lp,ln,c2,c3,ft;attribute vec4 ma;varying vec3 vL,vN0,vC2,vC3,vFq;varying vec2 vUu;varying vec4 vMa;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=lp*.15;vN0=ln;vUu=uv;vC2=c2;vC3=c3;vMa=ma;vFq=ft;');
@@ -243,7 +243,8 @@ const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,me
    .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float lg=1.-smoothstep(2.5,7.,-vViewPosition.z*-1.);if(lg>.01){vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P);float H=(mm.x*vMa.w*.32+(fO-.5)*vFq.z*min(1.4,.35+vMa.w))*.045*lg,dx=dFdx(H),dy=dFdy(H);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float dt=dot(sx,R1);vec3 g=sign(dt)*(dx*R1+dy*R2);normal=normalize(abs(dt)*normal-g);}}')
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=luz*vec3(.34,.58,.50)*.55;');};
  M.customProgramCacheKey=()=>'armaria';return M;};
-const comum=material(),dele=material();
+const comum=material(),dele=material();V8.chapaM=material();V8.chapaDele=material();
+V8.banca={m,G,L,C,S,O,X,B,U,W,F,rep,A,mt,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
 
 /* ================= QUEM É QUEM =================
    id: [modelo, pega cm, mão esquerda [de,até] ou 0, modo, família de golpe, eixo] */

@@ -2177,8 +2177,8 @@ function updateLoot(dt){for(let i=lootDrops.length-1;i>=0;i--){const it=lootDrop
 function rollDrop(e){
   if(e.isVillager)return;
   const r=Math.random();
-  const rarePool=[...Object.keys(WEAPONS).filter(id=>!ownedWeapons.has(id)&&!WEAPONS[id].improv),
-                  ...Object.keys(ARMORS).filter(id=>!ownedArmors.has(id))];
+  const rarePool=[...Object.keys(WEAPONS).filter(id=>!ownedWeapons.has(id)&&!WEAPONS[id].improv&&WEAPONS[id].rarity!=='lendario'),
+                  ...Object.keys(ARMORS).filter(id=>!ownedArmors.has(id)&&ARMORS[id].rarity!=='lendario')];
   const giveRare=()=>{if(!rarePool.length){player.souls+=500;soulEl.textContent=player.souls;
       flashPrompt('+500 almas do espólio');return;}
     const id=rarePool[Math.floor(Math.random()*rarePool.length)];
@@ -7301,8 +7301,8 @@ addInteract('vila',-4.5,-30,3.4,'Benzedeira: tratar doença / comprar curativo',
 /* ---- ferreiro: estoque rotativo ---- */
 const smith={stock:[],nextDay:3};
 function rotateSmithStock(announce){
-  const pool=[...Object.keys(WEAPONS).filter(id=>!WEAPONS[id].improv),
-              ...Object.keys(ARMORS)];
+  const pool=[...Object.keys(WEAPONS).filter(id=>!WEAPONS[id].improv&&WEAPONS[id].rarity!=='lendario'),
+              ...Object.keys(ARMORS).filter(id=>ARMORS[id].rarity!=='lendario')];
   smith.stock=[];
   for(let i=0;i<4;i++){
     const id=pool[Math.floor(Math.random()*pool.length)];
@@ -7337,7 +7337,8 @@ function spawnMerchantAt(place){spawnMerchant(MERCHANT_SPOTS.find(x=>x[0]===plac
 function spawnMerchant(forced){
   const spot=forced||MERCHANT_SPOTS[Math.floor(Math.random()*MERCHANT_SPOTS.length)];
   merchant.active=true;merchant.place=spot[0];merchant.untilDay=gameDay+1;
-  merchant.stock=['bispoEspada','dragaoGarra','montanhaLanca','casteloMachado']
+  /* peça única tem dono e não se compra */
+  merchant.stock=['falcione','espadaArmar','seax','besta']
     .filter(id=>WEAPONS[id]&&!ownedWeapons.has(id)).slice(0,3)
     .map(id=>({id,price:Math.ceil(900*weatherPriceMul()*(player.classe==='bruxo'?0.75:1))}));
   if(!merchant.stock.length)merchant.stock=[{id:'besta',price:700}];

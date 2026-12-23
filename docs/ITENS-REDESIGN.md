@@ -23,14 +23,14 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 
 | Etapa | O que entra | Estado |
 |---|---|---|
-| 1 | **Obrigatória antes de tudo:** tabela com todos os itens do jogo: onde está, quem usa, quem vende, estado visual, e o destino (manter, remodelar, trocar, tirar) | Por fazer |
-| 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | Por fazer |
-| 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Por fazer |
-| 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | Por fazer |
+| 1 | **Obrigatória antes de tudo:** tabela com todos os itens do jogo: onde está, quem usa, quem vende, estado visual, e o destino (manter, remodelar, trocar, tirar) | Feita em 23/12: [AUDITORIA-ITENS.md](AUDITORIA-ITENS.md), com 283 objetos em 30 pranchas na branch `itens/concept` |
+| 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | No jogo em 23/12 (branch `roupas/povos`): `41-armaria.js` e `89ra-empunha.js`. Falta: golpe pesado ainda passa baixo e com a mão esquerda solta |
+| 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Seis no jogo em 23/12 (`41b-armadura.js`) |
+| 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | 26 armaduras no jogo em 23/12, cinco novas (lamelar, linotórax, avental do Quinto, colete de cordame, traje da vigília). Falta: peça saqueada folgada e barulhenta |
 | 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Por fazer |
 | 6 | Diversos: ferramenta, casa, escrita, chave, mercadoria, religioso e funerário, pessoal, estranho sem ser mágico | Por fazer |
-| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Por fazer |
-| 8 | Desenhos e inventário: mesma luz e escala, comparar, ampliar, ordenar, buscar, estado no desenho | Por fazer |
+| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Regra no jogo em 23/12: lendários fora das lojas e do saque sorteado. Faltam as fichas |
+| 8 | Desenhos e inventário: mesma luz e escala, comparar, ampliar, ordenar, buscar, estado no desenho | Desenhos de armas, escudos e armaduras vêm do modelo do jogo desde 23/12 (`89lb-icones-armas.js`). Falta o resto |
 | 9 | Som e animação | Por fazer |
 | 10 | Economia: preço que oscila, tabela de preços, encomenda, conserto, item roubado reconhecido, desmonte | Por fazer |
 

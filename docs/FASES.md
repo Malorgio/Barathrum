@@ -215,7 +215,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 | Pedido | Documento | Próximo passo |
 |---|---|---|
 | Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | Aûre no jogo |
-| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela de todos os itens do jogo |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (branch `roupas/povos`); seguem golpe pesado, consumíveis e diversos |
 
 ## 12. Roteiro, botânica e luta
 
