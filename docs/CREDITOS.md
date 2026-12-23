@@ -282,3 +282,21 @@ Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, us
 | trovao4 | [THUN_RGleeson_Weather dry thunder distant_STE004](https://freesound.org/people/roisin.gleeson/sounds/844680/) | roisin.gleeson |
 | fogo | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
 | passo e corre | [Footsteps_Mountain_Boots_Gravel_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/556002/) | Nox_Sound |
+## Arredores de Aurelia (prévia, ainda fora do jogo)
+
+Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
+
+- [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`): burned_ground_01, farm_soil, stony_dirt_path, withered_grass, stacked_stone_wall, jolcham_oak_bark_01.
+- [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
+
+## Arredores de Aldermere
+
+Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: thatch_roof_angled, leafy_grass, farm_furrows, ganges_river_pebbles, grass_path_2, bark_willow (`casca`), tree_small_02 (`ramo`) e grass_medium_01 (`capim`).
+
+## Arredores de Ukhumar
+
+Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: sand_03, dense_sand, dry_ground_01 e sandy_gravel_02. A terra da horta é a farm_soil da prévia de Aurelia. Plantas, relevos e gente são os da prévia da cidade.
+
+## Arredores de Ferrugal
+
+Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: forrest_ground_01, rocks_ground_02, brown_mud_rocks_01, snow_02, e o ramo e a casca do modelo fir_tree_01. O capim seco e a terra queimada são os da prévia de Aurelia. Materiais de construção, relevo e gente são os da prévia da cidade.
