@@ -1,7 +1,20 @@
-"""Servidor local para assar cidades: serve o repositório e grava o que a página manda em ferramentas/assados/.
-Uso: python3 ferramentas/servidor.py [porta], na raiz do repositório. Só atende este computador."""
-import http.server, os, re, sys
+"""Servidor local do repositório: o jogo, as prévias e a gravação das cidades assadas em ferramentas/assados/.
+Uso: python3 ferramentas/servidor.py [porta]. Só atende este computador. Nada fica guardado no navegador (no-store):
+com `python3 -m http.server` os dados pesados ficavam no cache e a tela mostrava versão velha.
+Prévia já trocada pelo que está no jogo abre com uma faixa avisando (previas/substituidas.json)."""
+import http.server, json, os, re, sys
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 class H(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        c, _, q = self.path.partition('?')
+        # a faixa não entra nas páginas de assar nem quando há parâmetros (fotos de prova)
+        if c.startswith('/previas/') and c.endswith(('/', '.html')) and not q and 'assar' not in c:
+            f = '.' + c + ('index.html' if c.endswith('/') else '')
+            v = next((x for x in json.load(open('previas/substituidas.json', encoding='utf8')) if c.startswith('/previas/' + x['pasta'] + '/')), None)
+            if v and '..' not in f and os.path.isfile(f):
+                b = open(f, 'rb').read() + ('<div style="position:fixed;top:0;left:0;right:0;z-index:99999;padding:7px 14px;background:#2a1512;color:#e6d9bd;font:15px Georgia,serif;text-align:center">Prévia antiga: %s <a style="color:#f0b070" href="/previas/">Ver o que é atual</a></div>' % v['aviso']).encode()
+                self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
+        super().do_GET()
     def do_POST(self):
         m = re.fullmatch(r'/salva/([a-z0-9-]+\.(?:bin|json))', self.path)
         if not m: return self.send_error(404)
