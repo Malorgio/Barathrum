@@ -65,7 +65,7 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
 
-## Onde está cada frente (22/12, 23h50)
+## Onde está cada frente (23/12, conferido no GitHub)
 
 A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram juntadas. Para continuar uma frente, entre na branch dela e leia o documento de lá.
 
@@ -76,9 +76,15 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
-| Derradeira | `cidades/derradeira-fortificada` | juntada em 22/12, noite |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
+| Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) só subiu em 23/12 e **falta juntar e testar** |
+| Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
+| Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 começada pela cripta de Aldermere; fora do jogo |
+| Lago da Revelação | `lago/revelacao` | fases 1 a 4 em prévia; será a tela de início; fora do jogo |
+| Consertos | `consertos/fonte-camera-chao` | fonte de Aurelia, câmera da morte e chão ao chegar; a fonte espera Felipe |
+
+Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com todas).
 
 **Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
 
