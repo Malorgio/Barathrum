@@ -1,6 +1,6 @@
 # Hrafnvik, a dos Corvos: concept, planta, trecho do cais e cidade
 
-Proposta para aprovação, 22-12-2026. Nada daqui está no jogo. A cena, os desenhos e os dados ficam em `previas/hrafnvik/`; as medidas saem de `concept/planta.js`, que lê o terreno atual da ilha.
+**No jogo e na `main` desde 23/12/2026;** o que segue é a proposta de 22/12, com o registro do que foi feito no fim. A cena, os desenhos e os dados ficam em `previas/hrafnvik/`; as medidas saem de `concept/planta.js`, que lê o terreno atual da ilha.
 
 Alturas são sobre a água do mar (no código, a água está em y = −6). Personagem: 2,1 m.
 
