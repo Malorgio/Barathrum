@@ -24,7 +24,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
+| Hrafnvik | cidade de pé no jogo e aliviada em 23/12, na branch `cidades/hrafnvik-na-ilha` | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
 | Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
@@ -202,6 +202,16 @@ Feitas: 1. estudo, 5. rua e praça enlameadas, 8. interiores. Por fazer: 2. text
 ## 10. Modelagem ([POLIGONOS.md](POLIGONOS.md), [CATEDRAL-E-LOW-POLY.md](CATEDRAL-E-LOW-POLY.md))
 
 Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada, campos e natureza; masmorra, ruína e megálito; ogro e criaturas da névoa; auditoria antes e depois. A igreja de St. Cuthbert que está no jogo foi aprovada em todas as fases.
+
+## 10b. Armas e itens ([AUDITORIA-ITENS.md](AUDITORIA-ITENS.md))
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Auditoria de tudo o que existe | Feita em 22/12 |
+| 2 | Concept de armas, escudos, roupas, consumíveis, miscelânea e únicos | 30 pranchas em `previas/itens/folhas/`, com a modelagem refeita em 23/12; **espera Felipe** |
+| 3 | Ficha completa, quatro estados de desgaste, versão de cada cidade | Desgaste começado em espada, machado e adaga; o resto por fazer |
+| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Por fazer |
+| 5 | Sons, animações, economia e saque real | Por fazer; depende da recriação total |
 
 ## 11. Gente
 

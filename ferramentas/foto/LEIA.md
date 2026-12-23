@@ -9,3 +9,9 @@ TAM=1920x1080x1 ROTEIRO=$PWD/ferramentas/foto/roteiro-exemplo.json DEST=/tmp/fot
 - `TAM`: largura, altura e densidade (`1440x900x2` dá 2880×1800).
 - `BUSCA`: `cena=x,z` entra direto no jogo sem gravar save; `hora`, `clima`, `foto=x,y,z,ax,ay,az` param a câmera.
 - Cada passo do roteiro tem `js` (o que rodar), `t` (espera em ms), `n` (nome da foto) e `v` (o que imprimir).
+
+## Fila e roteiros de Hrafnvik
+
+- `fila.sh` roda um teste por vez no Mac, para as medidas não se atrapalharem. É a versão do repositório da fila usada em 23/12: só a sintaxe foi conferida, ainda não rodou.
+- Cada teste para sozinho aos 5 minutos. Com `cena=`, o jogo nunca salva: teste de salvar e Continuar roda sem ele.
+- `hrafnvik/`: `hc1` visita com fotos; `hc3` varredura a pé (portas, pieres, saída); `hmc` quadro com e sem o recorte do chão; `hmd` quadro com cada parte desligada, no terraço; `hs1` salva no píer e `hs2` continua (mesmo perfil nos dois).
