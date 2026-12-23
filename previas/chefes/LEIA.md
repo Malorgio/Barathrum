@@ -56,6 +56,11 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 
 ## O que falta ou está abaixo do padrão
 
+- **Golpe crítico: teste interrompido a pedido de Felipe, fica para outra sessão.**
+  - Visto no jogo, chamando a interação por código: subida, cravada (1600 → 1350 de vida), queda do jogador, arma devolvida, nenhum dano no jogador durante a cena, escora ainda presa uns 14 s depois.
+  - **Possível defeito, sem causa conhecida:** na única rodada com a tecla E, a cena abriu, mas uns 30 s depois ainda não tinha terminado nem tirado vida (deveria durar 3,75 s). A máquina estava ocupada, a 14 FPS.
+  - Não provado: a morte dele por esse golpe, a recusa com parede à frente (a tentativa caiu em outro golpe, `trave`, e não vale), a escora partindo sozinha aos 16 s e os FPS da cena com a máquina livre.
+
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
 - **De perto**, o rosto ainda é escultura por fórmula: pele lisa, presas em gomos, cabelo em tiras.
