@@ -3,8 +3,7 @@
    um turno desce para a forja, o outro sobe para casa. Ninguém anda pela laje.
    Mesmo formato do elenco da vila (35b); o caminho é uma grade sobre os terraços. */
 {
-  const G=V8.GENTE,E=V8.corpoDe,C=V8.ferrugal,{mundo,local,T,ESC}=C,hyp=Math.hypot;
-  const casa=id=>C.CASAS.find(c=>c.id===id)||C.CASAS.find(c=>c.id.startsWith(id));
+  const G=V8.GENTE,E=V8.corpoDe,C=V8.ferrugal,{mundo,local,LUG,solta,chao}=C,hyp=Math.hypot;
   const N={
   agostinho:{casa:'turno',n:'Agostinho Quatro-Riscos',a:'o Mestre do Turno',c:'o velho que risca o quadro com giz de osso',i:61,m:'Casa do Turno',o:'escala quem desce para a forja',r:{brigida:'confia nela mais do que no quadro',celina:'deve a ela um nome que não risca'},j:'Conta de quatro em quatro e corta com o quinto, até quando conta moedas.',h:'Herdou o giz do pai. O pai herdou o quadro de alguém que ninguém lembra.',v:{fem:0,dress:0,cloak:1,c1:0x2a2622,beard:.6,belly:.3,hat:'couro'},
    t:'Seu nome não está no quadro. Melhor assim.',d:['Três turnos. Seis, duas, dez. A forja não sabe o que é domingo.','Quem falta ao turno não é castigado. É riscado. É pior.','O sino é meu. A corda é do Saturnino. O som é de todo mundo.'],u:'O turno da noite é o mais calado. O fogo fala por eles.',w:'Chuva não apaga forja. Só entra pela chaminé e chia.',g:[10,'Tem uma fila no fundo do quadro que eu não apago. Cinco nomes. Eu não escrevi. Está lá desde antes de mim.',null],k:['De noite, às vezes, o giz anda. Amanhece um risco a mais na fila de baixo.','Se um dia a fila de baixo fechar o quinto risco, desçam todos. Não subam. Desçam.'],s:null},
@@ -27,27 +26,27 @@
   fagulha:{casa:'casa',n:'Quim Fagulha',a:'o Aprendiz',c:'o menino de orelha queimada',i:11,m:'com a avó, segundo terraço',o:'leva brasa da forja para os braseiros',r:{brigida:'quer ser ela',saturnino:'deixa ele tocar a roda'},j:'Corre a escada inteira de dois em dois.',h:'Nasceu num turno da noite e diz que por isso não tem sono.',v:{fem:0,dress:0,c1:0x4a3a2a},kid:1,
    t:'Tem brasa? Não? Então sai da frente.',d:['Vinte e oito degraus por lance. Eu sei de olho fechado.','Um dia eu desço na gaiola sem o Saturnino ver.'],u:'De noite eu escuto a galeria e bato junto, baixinho.',w:'Com chuva eu levo brasa num caco de panela.',g:[10,'Eu já subi na laje. A grade é nova, mas o cadeado é velho.',null],k:['Lá de dentro me deram bom-dia. No ritmo. Eu respondi.'],s:null}};
   /* ---- as portas das casas entram no mapa de portas da rotina ---- */
-  const porta={};for(const c of C.CASAS)if(c.porta){const p={x:c.porta.x,z:c.porta.z,c:{gente:[],fer:1}};V8.rotina.portas.push(p);porta[c.id]=p;}
-  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(u,v);return[h,x,z,m,Math.atan2(C.UX*au+C.VX*av,C.UZ*au+C.VZ*av)];},D=(h,c)=>[h,porta[c.id].x,porta[c.id].z,'recolhido'];
+  /* a porta de cada um, na rua: as casas da cidade nova são fechadas */
+  const PORTAS={turno:'quadro',forja:'fundicao',fundidor:'fundidor',carvoeiro:'carvoeiro',cantina:'cantina',armazem:'armazem',guincho:'guincho',afiador:'afiadora',viuva:'viuva',casa:'aprendiz'},porta={};
+  for(const k in PORTAS){const[x,z]=mundo(...LUG[PORTAS[k]]),p={x,z,c:{gente:[],fer:1}};V8.rotina.portas.push(p);porta[k]=p;}
+  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av);
   const ESCALA={
-   agostinho:c=>[P(5.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),P(9,-6,-2,'posto',0,1),P(13.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),P(16,-12,-14,'posto',0,1),P(21.5,c.u-c.d/2+1.3,c.v+2.5,'posto',1,0),D(22.3,c)],
-   brigida:c=>[P(5.8,-1.4,-12,'trabalho',1,0),P(13.8,-8,-17,'posto',0,-1),P(15,-1.4,-12,'trabalho',1,0),D(21.8,c)],
-   teodoro:c=>[P(6,-1.4,-17.5,'trabalho',1,.2),P(14.2,-8,-17,'posto',0,-1),D(15.2,c),P(21.8,-1.4,-17.5,'trabalho',1,.2)],/* o turno da noite: a forja não apaga */
-   jacinto:c=>[P(6.5,-2.6,-8.5,'trabalho',1,0),P(13,-4,16,'posto',0,1),P(15,30,24.5,'posto',-1,0),D(20.5,c)],
-   dulce:c=>[P(6,-16.5,-14,'trabalho',-.2,1),D(21.4,c)],
-   nicolau:c=>[P(7,-16.5,14,'trabalho',-.2,-1),P(12.5,-6,8,'posto',0,-1),P(13.5,-16.5,14,'trabalho',-.2,-1),D(19.5,c)],
-   saturnino:c=>[P(6,T[5].u0+2,TRV_+2.5,'trabalho',-1,0),P(12,T[5].u0+6,-6,'posto',1,0),P(14,T[5].u0+2,TRV_+2.5,'trabalho',-1,0),D(20,c)],
-   lurdes:c=>[P(7,c.u-c.d/2-2,c.v,'trabalho',-1,0),P(12,-6,10,'posto',0,-1),P(13.2,c.u-c.d/2-2,c.v,'trabalho',-1,0),D(20.2,c)],
-   celina:c=>[P(7.5,c.u-c.d/2-2,c.v+1,'posto',-1,0),P(11,-11,-2,'posto',1,0),P(13,c.u-c.d/2-2,c.v+1,'posto',-1,0),D(18.5,c)],
-   fagulha:c=>[P(7.2,-1,2.8,'posto',0,1),P(9.5,30,-1,'posto',-1,0),P(12,-1,-6,'posto',1,0),P(15,62,4,'posto',-1,0),D(18,c)]};
-  const TRV_=C.TRV;
-  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ferrugal) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid)v.g.scale.setScalar(.84);/* menino, mas segue o turno como gente grande */v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
-  /* ================= CAMINHO: GRADE SOBRE OS TERRAÇOS ================= */
-  const CL=.8,U0=-24,V0=-46,NU=Math.ceil((106-U0)/CL),NV=Math.ceil(92/CL);let livre=null,alt=null;
+   agostinho:c=>[L(5.5,'quadro','posto',-1,0),L(9,'plataforma','posto',1,-.3),L(13.5,'quadro','posto',-1,0),L(16,'patio','posto',0,1),L(21.5,'quadro','posto',-1,0),D(22.3,c)],
+   brigida:c=>[L(5.8,'fundicao','trabalho',1,-.4),L(13.8,'guilda','posto',1,0),L(15,'fundicao','trabalho',1,-.4),D(21.8,c)],
+   teodoro:c=>[P(6,4.6,4.4,'trabalho',1,.2),L(14.2,'mercado','posto',0,-1),D(15.2,c),L(21.8,'fundicao','trabalho',1,.2)],/* o turno da noite: a fornalha não apaga */
+   jacinto:c=>[P(6.5,12.4,21.4,'trabalho',0,1),L(13,'cantina','posto',0,1),L(15,'carvao','posto',0,1),D(20.5,c)],
+   dulce:c=>[L(6,'cantina','trabalho',0,1),D(21.4,c)],
+   nicolau:c=>[L(7,'armazem','trabalho',0,-1),L(12.5,'cantina','posto',0,1),L(13.5,'armazem','trabalho',0,-1),D(19.5,c)],
+   saturnino:c=>[L(6,'guincho','trabalho',1,0),L(12,'levada','posto',0,-1),L(14,'guincho','trabalho',1,0),D(20,c)],
+   lurdes:c=>[L(7,'afiadora','trabalho',0,-1),L(12,'mercado','posto',0,-1),L(13.2,'afiadora','trabalho',0,-1),D(20.2,c)],
+   celina:c=>[L(7.5,'viuva','posto',1,0),L(11,'adro','posto',1,0),L(13,'viuva','posto',1,0),D(18.5,c)],
+   fagulha:c=>[L(7.2,'rua','posto',0,1),P(9.5,46,-20,'posto',-1,0),L(12,'fundicao','posto',1,0),L(15,'lavagem','posto',0,1),D(18,c)]};
+  for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ferrugal) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+    if(p.kid)v.g.scale.setScalar(.84);/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+  /* ================= CAMINHO: GRADE SOBRE A CIDADE ================= */
+  const CL=.6,U0=-36,V0=-66,NU=Math.ceil((113-U0)/CL),NV=Math.ceil(130/CL);let livre=null,alt=null;
   const idx=(u,v)=>{const a=Math.round((u-U0)/CL),b=Math.round((v-V0)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>U0+(i%NU)*CL,cv=i=>V0+(i/NU|0)*CL;
-  const mapa=()=>{livre=new Uint8Array(NU*NV);alt=new Float32Array(NU*NV);const p=new THREE.Vector3();for(let i=0;i<livre.length;i++){const u=cu(i),v=cv(i),[x,z]=mundo(u,v);alt[i]=groundH(x,z);
-      if(!V8.ferrugalPlano(x,z)&&!(Math.abs(v)<ESC&&u>-20&&u<T[5].u1))continue;if(u>T[5].u1-1.2)continue;p.set(x,0,z);V8.ferrugalBate(p,.36);if(hyp(p.x-x,p.z-z)>.02)continue;livre[i]=1;}};
+  const mapa=()=>{livre=new Uint8Array(NU*NV);alt=new Float32Array(NU*NV);for(let i=0;i<livre.length;i++){const u=cu(i),v=cv(i);if(!C.pe(u,v))continue;alt[i]=chao(u,v);if(C.sd(u,v)>=.36)livre[i]=1;}};
   const passa=(a,b)=>livre[a]&&livre[b]&&Math.abs(alt[a]-alt[b])<.6;
   const perto=(u,v)=>{const i=idx(u,v);if(i<0)return-1;if(livre[i])return i;let b=-1,bd=1e9;for(let a=-6;a<=6;a++)for(let c=-6;c<=6;c++){const j=i+a+c*NU;if(j>=0&&j<livre.length&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;b=j;}}return b;};
   const reto=(a,b)=>{const u0=cu(a),v0=cv(a),u1=cu(b),v1=cv(b),n=Math.ceil(hyp(u1-u0,v1-v0)/.3);let pr=a;for(let i=1;i<=n;i++){const j=idx(u0+(u1-u0)*i/n,v0+(v1-v0)*i/n);if(j<0||!passa(pr,j))return false;pr=j;}return true;};
