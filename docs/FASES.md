@@ -16,7 +16,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte | medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
+| Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte; lago na abertura e criação refeita na branch `interface/abertura-lago` | Felipe aprovar a junção na `main`; medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
@@ -43,6 +43,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
+| 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Pronta na branch `interface/abertura-lago` em 22/12, espera o sim de Felipe para a `main`; falta controle, mouse e medida com o Mac livre |
 
 O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos do código: `#title` e `#loading` em `game-source.html`, `teleport()`, `82-tela.js` (ajustes, save), `89k-titulo.js`, `89ma-criacao.js`. O jogo é um bloco só de código que trava a página enquanto monta: para a fogueira acender aos poucos, o carregamento precisa ser dividido em pedaços.
 
