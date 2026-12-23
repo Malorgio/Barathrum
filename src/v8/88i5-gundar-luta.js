@@ -32,7 +32,7 @@
     const b=player.blocking;player.blocking=false;damagePlayer(d,{trueDmg:true});player.blocking=b;hitStopT=Math.max(hitStopT,.06);camShake=Math.max(camShake,.5);emp={x:dx/q*forca,z:dz/q*forca,t:.38};return true;};
   const seg=(px,pz,a,b)=>{const x=b.x-a.x,z=b.z-a.z,t=clamp(((px-a.x)*x+(pz-a.z)*z)/(x*x+z*z||1),0,1);return[H(px-a.x-x*t,pz-a.z-z*t),mix(a.y,b.y,t)];};
   const formas={cabeca(j){const c=cab(),q=seg(j.x,j.z,ant||c,c);return q[0]<1.35&&c.y<2.7;},cabo(j){const c=cab(),p=loc(an.punho()),q=seg(j.x,j.z,p,c);return(q[0]<.85+(braco>=3?-.25:0)||H(j.x-c.x,j.z-c.z)<1.35)&&q[1]<2.5;},volta(j,c){return H(j.x-an.x,j.z-an.z)<(c.nome==='turno'?3:c.alc||3.8);},corpo(j){return H(j.x-an.x,j.z-an.z)<2.25;},
-    mao(j){const m=mao();return H(j.x-m.x,j.z-m.z)<1.45;},
+    mao(j){/* a mão varre do pé dele até a ponta dos dedos */const m=mao(),q=seg(j.x,j.z,{x:an.x+Math.sin(an.yaw)*1.2,y:0,z:an.z+Math.cos(an.yaw)*1.2},m);return q[0]<1.15;},
     corrente(j){if(!corr)return false;const c=A.cor[4].p;for(let i=6;i<24;i++){if(H(j.x-c[i*3],j.z-c[i*3+2])<.8&&c[i*3+1]<2.3)return!atras(j);}return false;}};
   /* há coluna de pé entre ele e quem joga? */
   const atras=j=>{for(let i=0;i<4;i++){if(A.caidas.includes(i))continue;const q=seg(COL[i][0],COL[i][1],{x:an.x,y:0,z:an.z},{x:j.x,y:0,z:j.z});if(q[0]<COL[i][2])return true;}return false;};
@@ -55,7 +55,7 @@
 
   /* ================= O QUE CADA MOMENTO DO CLIPE FAZ ================= */
   const pancada=(p,f)=>{const m=Math.max(-.02,G.chao(p.x,p.z)),fundo=G.AGUA-G.chao(p.x,p.z)>0,o=[p.x,m+.1,p.z];if(fundo){uAg.uGo.value.set(p.x,p.z,0,0);A.agua(o,130*f|0,{v:10*f+3});A.agua(o,70*f|0,{v:5,sobe:1.6});som('splash',p,{v:.9*f,rate:.62,ref:12});}
-    A.fagulha(o,(an.fase>1?110:60)*f|0,{v:13*f+3});A.po(o,12*f+3|0,{r:1.1,a:.24,s:.6,sy:.6,v:1.6});if(an.fase>1&&fundo){/* ferro quente na água: vapor que tapa a vista */A.po(o,16,{r:1.2,a:.30,s:1.0,sy:1.4,cor:[.26,.27,.28],vida:3.6,v:.9,cresce:.7,vy:.9});som('golfada',p,{v:.5,rate:1.5});}
+    A.fagulha(o,(an.fase>1?110:60)*f|0,{v:13*f+3});A.po(o,12*f+3|0,{r:1.1,a:.24,s:.6,sy:.6,v:1.6});if(an.fase>1&&fundo){/* ferro quente na água: vapor que tapa a vista */A.po(o,9,{r:1.3,a:.17,s:1.0,sy:1.5,cor:[.17,.175,.18],vida:3.6,v:.9,cresce:.7,vy:.9});som('golfada',p,{v:.5,rate:1.5});}
     for(let i=0;i<4*f;i++)A.pedra(p.x+sorte(-.6,.6),m+.2,p.z+sorte(-.6,.6),sorte(.05,.15),[sorte(-3,3),sorte(2,5)*f,sorte(-3,3)]);som('ferroFundo',p,{v:1,rate:.7,ref:16,prio:2});treme(.9*f,p);
     if(an.fase===3)coluna(p.x,p.z,1.9);};
   const coluna=(x,z,r)=>{if(A.caidas.length>=2)return false;for(let i=0;i<4;i++)if(!A.caidas.includes(i)&&H(COL[i][0]-x,COL[i][1]-z)<COL[i][2]+r)return A.derruba(i);return false;};
@@ -87,6 +87,7 @@
   /* o nome volta ao quadro do salão */let escrito=0;const quadro=()=>{if(escrito||!C.mina||!L.morto)return;escrito=1;const{g}=C.mina.quadro.userData;g.save();g.fillStyle='rgba(228,222,206,.86)';g.font='italic 34px Georgia,serif';g.rotate(-.02);g.fillText('Gundar, capataz',86,206);g.restore();C.mina.quadro.needsUpdate=true;};
 
   /* ================= CORPO CONTRA CORPO ================= */
+  /* a câmera não entra nele */A.corpoEm=(x,z)=>!!an&&L.est!=='fora'&&H(x-an.x,z-an.z)<1.5;
   A.empurra=(pos,r)=>{if(!an||L.est==='fora'||preso||!A.corpo.g.visible)return;let x=pos.x-cx,z=pos.z-cz;const sai=(a,b,q)=>{const dx=x-a,dz=z-b,d=H(dx,dz),l=q+r;if(d<l&&d>.001){x=a+dx/d*l;z=b+dz/d*l;}};if(an.clip&&an.clip.nome==='grelha')return;const baixo=L.est==='morto'||L.est==='preso';sai(an.x,an.z,baixo?1.25:.75);if(!baixo){sai(an.pe.E.x,an.pe.E.z,.38);sai(an.pe.D.x,an.pe.D.z,.38);}pos.x=x+cx;pos.z=z+cz;};
 
   /* ================= TEMPO ================= */
@@ -96,7 +97,7 @@
     if(!A.pronta){A.monta();return;}if(!an)return;if(L.est==='fora')arruma();dt=Math.min(dt,.05);if(dt<=0)return;
     const j=jog(),d=dist(),vivo=!player.dead;for(const k in cd)cd[k]-=dt;espera-=dt;let anda=[0,0],vira=an.fase===1?58:74,alvo=vivo?[j.x,1.5,j.z]:null,brasa=.75;
     if(L.est==='preso'){alvo=null;quietoT+=dt;brasa=quietoT>1.6?.34:0;if(quietoT>(L.viu?1.2:3.4)||quietoT>1&&d<7){L.est='entra';an.toca('entrada');if(L.viu)an.t=4.0;}}
-    else if(L.est==='entra'){brasa=mix(.34,.9,ss(0,5,an.t));if(an.t>5.6&&!L.nomeou){L.nomeou=1;V8.fila?V8.fila.lugar('Gundar','o Capataz'):0;}if(an.t>4.4)for(let i=0;i<4;i++)if(A.cor[i].i)faz.argola(i);}
+    else if(L.est==='entra'){if(!an.clip||an.clip.nome!=='entrada')faz.fim('entrada');brasa=mix(.34,.9,ss(0,5,an.t));if(an.t>5.6&&!L.nomeou){L.nomeou=1;V8.fila?V8.fila.lugar('Gundar','o Capataz'):0;}if(an.t>4.4)for(let i=0;i<4;i++)if(A.cor[i].i)faz.argola(i);}
     else if(L.est==='luta')brasa=luta(dt,j,d,vivo,anda);
     else if(L.est==='cai'){alvo=null;brasa=.5;}
     else if(L.est==='anda'){/* vai até a porta */brasa=.42;const tx=PORTA[0],tz=PORTA[1]+1.75,dx=tx-an.x,dz=tz-an.z,q=H(dx,dz);alvo=q>.5?[tx,2,tz]:[PORTA[0],2,PORTA[1]-3];if(q>.22){const v=Math.min(1.25,q*2);if(Math.abs(volta(Math.atan2(dx,dz)-an.yaw))<.8||q<.8)anda=[dx/q*v,dz/q*v];}else if(Math.abs(volta(PI-an.yaw))<.12){L.est='testa';an.toca('testa');}}

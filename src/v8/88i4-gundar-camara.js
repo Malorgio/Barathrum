@@ -12,7 +12,7 @@
   /* parede redonda e colunas; a que caiu vira entulho baixo e deixa passar */
   A.bate=(x,z,r)=>{let b=null;const q=H(x,z),L=A.RAIO-r;if(q>L){x*=L/q;z*=L/q;b='parede';}for(let i=0;i<4;i++){if(A.caidas.includes(i))continue;const c=COL[i],d=H(x-c[0],z-c[1]),l=c[2]*.95+r;if(d<l){const k=l/(d||.01);x=c[0]+(x-c[0])*k;z=c[1]+(z-c[1])*k;b=i;}}return b===null?null:[x,z,b];};
   {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!==Z)return;const q=A.bate(pos.x-cx,pos.z-cz,r);if(q){pos.x=q[0]+cx;pos.z=q[1]+cz;}if(A.empurra)A.empurra(pos,r);};}
-  (V8.camZ=V8.camZ||{})[Z]=(x,z)=>!!A.bate(x-cx,z-cz,.15);(V8.camTeto=V8.camTeto||{})[Z]=()=>7;(V8.camDist=V8.camDist||{})[Z]=6.2;
+  (V8.camZ=V8.camZ||{})[Z]=(x,z)=>!!A.bate(x-cx,z-cz,.15)||!!(A.corpoEm&&A.corpoEm(x-cx,z-cz));(V8.camTeto=V8.camTeto||{})[Z]=()=>7;(V8.camDist=V8.camDist||{})[Z]=6.2;
   const raiz=A.raiz=new THREE.Group();raiz.name='camaragundar';raiz.userData.keep=true;raiz.position.set(cx,fy,cz);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);
   const U=A.U=C.novoU(0);U.rel.value=2.4;U.luz.value=1.1;U.noite.value=1;
 
