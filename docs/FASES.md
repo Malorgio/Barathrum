@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Vila do Nevoeiro e mosteiro | 1 e 2 em prévia, na branch `cidades/nevoeiro-mosteiro` | fase 3: reduzir o peso e medir, para pôr no jogo |
+| Vila do Nevoeiro e mosteiro | 1 e 2, e a versão leve da 3, em prévia, na branch `cidades/nevoeiro-mosteiro` | resto da fase 3: abrir o relevo e pôr no jogo |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
@@ -89,8 +89,8 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
-| 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12; FPS não medido |
-| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Por fazer |
+| 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
+| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Redução feita e medida em prévia, 23/12; relevo e encaixe no jogo por fazer |
 | 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
 | 5 | Auditoria | Por fazer |
 

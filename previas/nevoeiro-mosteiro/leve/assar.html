@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Assar a Vila do Nevoeiro</title>
+<!-- Monta a vila uma vez, reduz e grava o pacote. python3 ferramentas/servidor.py e abrir
+     /previas/nevoeiro-mosteiro/leve/assar.html : grava ferramentas/assados/nevoeiro.bin e nevoeiro.json -->
+<base href="../trecho/"><script type="module">
+window.__e=[];window.onerror=(m,f,l)=>__e.push(m+' '+f+':'+l);window.onunhandledrejection=e=>__e.push(String(e.reason&&e.reason.stack||e.reason));
+const t0=performance.now(),tp={},tique=n=>tp[n]=Math.round(performance.now()-t0),{THREE,ESC}=await import('../../ferrugal/trecho/kit.js');THREE.DefaultLoadingManager.setURLModifier(u=>u.startsWith('tex/')?'../../ferrugal/trecho/'+u:u);
+const {reduz,semMiudo,compacta}=await import('../leve/reduz.js'),{empacota}=await import('../leve/pacote.js'),P=await import('./pecas.js');window.ASSAR=1;const C=await import('./cena.js');await C.monta(320,180);tique('monta');
+const conta=(o,k,n)=>o[k]=(o[k]||0)+n,antes={},depois={},S=[],B3=new Map();
+/* o telhado simples ganha as fiadas desenhadas; a escala da foto muda junto */
+const FIADA={telhado:'ardosiaF',laje:'lajeF'},LONGE={pedra:'pedra',talha:'pedra',lajeF:'lajeF',ardosiaF:'ardosiaF',alven:'alven',rocha:'alven',tijolo:'alven',cant:'cant',cantL:'cant',cal:'cal',ocre:'ocre',reboco:'cal',viga:'viga',tabua:'viga',ferro:'viga',palha:'palha',vidro:'vidro',verde:'verde',lona:'lona',azul:'azul'};
+const troca=(s,k)=>{if(s.mat===k)return s;const f=ESC[s.mat]/ESC[k],u=new Float32Array(s.u.length);for(let i=0;i<u.length;i++)u[i]=s.u[i]*f;return{...s,mat:k,u};};
+const junta=(G,e,s,c,lod)=>{let b=G.get(e);if(!b)G.set(e,b={mat:s.mat,lod,c,p:[],n:[],u:[],A:[],L:[],I:[]});const o=b.p.length/3;for(const k of['p','n','u','A'])for(const v of s[k])b[k].push(v);for(let i=0;i<s.p.length/3*2;i++)b.L.push(s.L?s.L[i]:0);for(const v of s.I)b.I.push(v+o);};
+/* erro aceito em metros: perto (até 26 m), meio (até 60 m), longe */
+const ERRO=[.005,.03,.12],B0=new Map(),B1=new Map();
+for(const m of window.MS){const a=m.geometry.attributes,d=m.userData;let s={mat:d.mat,lod:d.lod,c:d.c,p:a.position.array,n:a.normal.array,u:a.uv.array,A:a.aA.array,L:a.aL?a.aL.array:null,I:m.geometry.index.array};
+ if(d.mat==='solo'||d.lod===undefined)continue;conta(antes,d.lod,s.I.length/3);const l=d.lod,placa=l===0&&(d.mat==='ardosia'||d.mat==='lajeP');if(l!==0&&FIADA[s.mat])s=troca(s,FIADA[s.mat]);const e=s.mat+','+d.c;
+ if(l===2)S.push(reduz(s,ERRO[0],{cor:.02}));if(l===0||l===4)junta(B0,e,placa?s:reduz(s,ERRO[0],{cor:.02}),d.c,0);
+ if(l===1||l===4)junta(B1,e,reduz(semMiudo(s,l===4?.3:.1),ERRO[1],{cor:.08}),d.c,1);
+ if(l!==0){let q=s;if(s.mat==='ardosia')q=troca(s,'ardosiaF');if(s.mat==='lajeP')q=troca(s,'lajeF');const k=LONGE[q.mat];if(k){const bx=Math.floor(d.c[0]/32),bz=Math.floor(d.c[1]/32);junta(B3,k+','+bx+','+bz,troca(semMiudo(q,l===4?1.1:.6),k),[(bx+.5)*32,(bz+.5)*32],3);}}}
+for(const G of[B0,B1])for(const b of G.values())S.push(b);
+tique('reduz');for(const b of B3.values())S.push(reduz(b,b.mat==='viga'?.06:ERRO[2],{cor:.25,vira:.1}));tique('longe');
+const por={};for(const s of S){conta(depois,s.lod,s.I.length/3);const k=s.mat+'/'+s.lod;(por[k]=por[k]||[0,0])[0]+=s.I.length/3;por[k][1]++;}
+const luz=P.LZ.map(l=>l.slice(0,5).map(x=>+(+x||0).toFixed(2))),[f,H]=await empacota(S,{luz,erro:ERRO});tique('pacote');window.PACOTE=f;
+await fetch('/salva/nevoeiro.bin',{method:'POST',body:f}).catch(()=>0);await fetch('/salva/nevoeiro.json',{method:'POST',body:JSON.stringify({luz})}).catch(()=>0);
+window.RESUMO={antes,depois,des:S.length,MB:f.length/1e6,tp,por:Object.entries(por).sort((a,b)=>b[1][0]-a[1][0]).slice(0,40).map(e=>e[0]+' '+(e[1][0]/1e3).toFixed(1)+'k '+e[1][1]).join(' | ')};document.title='pronto';window.PRONTO=1;
+</script>

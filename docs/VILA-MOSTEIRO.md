@@ -145,13 +145,37 @@ Página: `previas/nevoeiro-mosteiro/trecho/index.html` (por servidor local; `?v=
 
 **Não feito:** interiores (as janelas são vidro com luz desenhada), sons, moradores próprios. As pessoas nas fotos são corpos da prévia de Ferrugal, só para escala.
 
-**Peso:** 3,05 milhões de triângulos na versão de perto e 0,46 milhão na de longe, sem a mata. **Os quadros por segundo não foram medidos**; do jeito que está é prévia, não entra no jogo.
+**Peso:** 3,05 milhões de triângulos na versão de perto e 0,46 milhão na de longe, sem a mata. Essa é a versão cheia, que não entra no jogo; a leve está na fase 3.
+
+## Fase 3: a versão leve
+
+Página: `previas/nevoeiro-mosteiro/trecho/index.html?leve`. Pacote pronto: `ferramentas/assados/nevoeiro.bin`, 14,7 MB, no mesmo formato de Ferrugal.
+
+**Como refazer:** `python3 ferramentas/servidor.py` e abrir `/previas/nevoeiro-mosteiro/leve/assar.html`.
+
+| | Cheia | Leve |
+|---|---|---|
+| Obra, versão de perto | 3,05 milhões de triângulos | 1,28 milhão, e só as quadras a menos de 26 m aparecem assim |
+| A meia distância (26 a 60 m) | 0,46 milhão | 0,22 milhão |
+| De longe | não havia | 0,14 milhão, em quadras de 32 m |
+| Tudo na tela, com mata, chão e sombra | 6,5 a 11,7 milhões | 0,8 a 1,3 milhão |
+| Só a vila, sem sombra, por vista | não medido | 88 a 333 mil triângulos e 113 a 366 desenhos, antes dos últimos acertos |
+
+<!--FPS-->
+
+**O que mudou por dentro:**
+- As peças que só aparecem de perto eram criadas em dobro na igreja, nas alas e no mercado. Agora saem uma vez.
+- De longe, o telhado é uma chapa lisa com as fiadas de placa desenhadas no material.
+- O ruído de sujeira e musgo virou textura pronta, e a cena é desenhada de perto para longe.
+- Mata, capim e chão da prévia foram repartidos em quadras. No jogo eles já existem, por outro caminho.
+
+**Diferenças que ficam:** a meia distância somem venezianas pequenas, e os abetos distantes são mais simples.
 
 ## Para entrar no jogo, depois do sim
 
 1. Abrir a Descida do Ferro e a Ladeira no traçado da ilha, e o terraço no relevo.
 2. Tirar abetos, pedras e bichos de cima da vila (`V8.ambiente.livres`).
-3. Reduzir por quadra, como Ferrugal, e medir no M1.
+3. ~~Reduzir por quadra, como Ferrugal, e medir no M1.~~ Feito em prévia; medir de novo dentro do jogo.
 4. Interiores: igreja, scriptorium, biblioteca e salão da estalagem.
 5. Trocar a alcunha de Aldermere na tela (`NOMES.md` diz onde).
 6. Gente e rotinas; livros legíveis; ponto no mapa e texto da província.
