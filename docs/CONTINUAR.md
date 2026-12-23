@@ -1,10 +1,10 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 14h45, para quem assumir o projeto em outra conta do Claude. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 14h45, para a outra conta Pro que já trabalha neste projeto. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 **Primeira mensagem para o Claude da outra conta** (copie e cole):
 
-> Clone https://github.com/Malorgio/Barathrum e leia `docs/CONTINUAR.md`. Siga as regras de Felipe que estão lá. Continue Hrafnvik na branch `cidades/hrafnvik-na-ilha`, pelas formas distantes, e me diga o que espera a minha aprovação.
+> Atualize a cópia do Barathrum que você já tem (`git fetch origin`; se não houver, clone https://github.com/Malorgio/Barathrum) e leia `docs/CONTINUAR.md` da `origin/main`, começando por "Retomar por aqui". Não descarte nada que esteja sem commit na sua cópia. Siga as regras de Felipe que estão lá. Continue Hrafnvik na branch `cidades/hrafnvik-na-ilha`, pelas formas distantes, e me diga o que espera a minha aprovação.
 
 ## Retomar por aqui (23/12, 14h45)
 
@@ -23,7 +23,7 @@ Atualizado em 23/12/2026, 14h45, para quem assumir o projeto em outra conta do C
 
 ## Como começar
 
-1. Clone o repositório. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
+1. Atualize a sua cópia com `git fetch origin` (ou clone, se não houver) e guarde em commit o que estiver aberto antes de trocar de branch. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
 2. `python3 build.py` monta `index.html` e `mac/app/index.html` a partir de `game-source.html`, `src/v8/*.js` (em ordem alfabética) e `assets/`. Nunca edite os dois `index.html` à mão; em conflito de merge, refaça com o `build.py`.
 3. Para ver e fotografar o jogo sem tocar no app instalado: `ferramentas/foto/LEIA.md`.
 4. As prévias das cidades são páginas em `previas/`, fora do jogo. Abra por um servidor local (`python3 -m http.server`), não por duplo clique.
