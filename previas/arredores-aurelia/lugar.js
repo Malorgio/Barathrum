@@ -10,7 +10,7 @@ export const PATIO={u0:-262,u1:-202,v0:14,v1:106,y:2.7};
 export const ADEGA={u0:-206,u1:-184,v:84,b:3.1,rampa:8,f:2.3};/* piso a f metros abaixo do pátio */
 export const TANQUE={u:-216,v:-56,a:15,b:9};
 export const FORCA={u:-428,v:-22},MARCO={u:-306},ANCIA={u:-190,v:12},MAUS={u:-150,v:120},ESTAB={u:-116,v:-34},MERC={u:-112,v:27},GUARITA={u:-330,v:4};
-export const AQ=[[31,-82],[8,-112],[-46,-142],[-120,-160],[-210,-168],[-300,-196],[-420,-262]];
+export{AQF as AQ}from'../sete-selos-roma/concept/planta.js';
 /* caminhos de terra: carroça da vinícola, serviço da vinha e das oliveiras, cruzamento */
 export const TRILHAS=[{l:4.2,p:[[-246,-21],[-240,-8],[-234,14],[-232,40]]},{l:3,p:[[-262,40],[-300,42],[-396,40]]},{l:2.6,p:[[-232,-21],[-222,-46],[-222,-120],[-226,-215]]},{l:2.4,p:[[-202,60],[-186,64],[-150,66],[-96,60]]},{l:4,p:[[-420,-36],[-424,-6],[-440,60],[-470,140]]},{l:3.4,p:[[-420,-38],[-432,-80],[-470,-150]]},{l:2.2,p:[[-150,66],[-150,112]]}];
 export const dPoli=(p,u,v)=>{let m=1e9;for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],x=b[0]-a[0],y=b[1]-a[1],t=clamp(((u-a[0])*x+(v-a[1])*y)/(x*x+y*y),0,1);m=Math.min(m,Math.hypot(u-a[0]-x*t,v-a[1]-y*t));}return m;};

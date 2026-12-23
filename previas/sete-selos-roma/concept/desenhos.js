@@ -35,7 +35,7 @@ const H=new Float32Array(await(await fetch(new URL('dados/terreno.bin',import.me
  o+=ret(ATR.u0,ATR.u1,ATR.v0,ATR.v1,`fill="#ead9b6" stroke="${TINTA}" stroke-width="4"`)+ret(ATR.u0+ATR.g,ATR.u1-ATR.g,ATR.v0+ATR.g,ATR.v1-ATR.g,`fill="#f7efdc" stroke="${TINTA}" stroke-dasharray="3 6" stroke-width="3"`)+`<circle cx="${X((ATR.u0+ATR.u1)/2)}" cy="${Y((ATR.v0+ATR.v1)/2)}" r="${2.3*s}" fill="#7f9aa3" stroke="${TINTA}"/>`;
  for(const t of[SINO,COFRE])o+=ret(t.u-t.l/2,t.u+t.l/2,t.v-t.l/2,t.v+t.l/2,`fill="#8d7a63" stroke="${TINTA}" stroke-width="2"`);
  /* aqueduto e muralha */
- o+=`<path d="M${X(AQ.u)} ${Y(-29)}L${X(AQ.u)} ${Y(-82)}Q${X(AQ.u+4)} ${Y(-93)} ${X(AQ.u+18)} ${Y(-103)}" fill="none" stroke="${FR}" stroke-width="13" opacity=".85"/><path d="M${X(AQ.u)} ${Y(-29)}L${X(AQ.u)} ${Y(-82)}Q${X(AQ.u+4)} ${Y(-93)} ${X(AQ.u+18)} ${Y(-103)}" fill="none" stroke="#bcd0d4" stroke-width="4"/>`;
+ o+=`<path d="M${X(AQ.u)} ${Y(-29)}L${X(AQ.u)} ${Y(-82)}Q${X(AQ.u-3)} ${Y(-93)} ${X(AQ.u-17)} ${Y(-103)}" fill="none" stroke="${FR}" stroke-width="13" opacity=".85"/><path d="M${X(AQ.u)} ${Y(-29)}L${X(AQ.u)} ${Y(-82)}Q${X(AQ.u-3)} ${Y(-93)} ${X(AQ.u-17)} ${Y(-103)}" fill="none" stroke="#bcd0d4" stroke-width="4"/>`;
  o+=pol(MURO,`fill="none" stroke="#5e4636" stroke-width="${2.2*s}" stroke-linejoin="round"`);for(const q of MURO)if(q[0]>-74)o+=ret(q[0]-3,q[0]+3,q[1]-3,q[1]+3,'fill="#5e4636"');
  for(const e of[-1,1])o+=`<circle cx="${X(PORTA.u)}" cy="${Y(PORTA.v-.15+e*PORTA.tv)}" r="${PORTA.tr*s}" fill="#5e4636"/>`;o+=ret(-77,-72,PORTA.v-3.2,PORTA.v+2.9,'fill="#a9a49a"');
  /* a cidade de hoje, por cima */
