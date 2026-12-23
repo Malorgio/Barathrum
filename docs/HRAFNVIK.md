@@ -237,6 +237,16 @@ Aprovada por Felipe em 22/12/2026. Continua fora do jogo. Página: `previas/hraf
 - **Sons:** não ouvidos por ninguém ainda. Faltam gravações do sino de madeira, martelo, machado e fogo; estão mudos. Candidato ao sino: "Semantron at Mount Athos" (vas_mous, CC0, Freesound 669805), a baixar só com autorização.
 - Gente não projeta a sombra do sol, só uma mancha no chão. O que cada um diz ainda não existe.
 
+## Entrada no jogo (23/12/2026, branch `cidades/hrafnvik-na-ilha`)
+
+Fotos em `previas/hrafnvik-no-jogo/`.
+
+- **Manchas no céu:** eram três coisas. Árvore e pedra apareciam antes de a serra distante carregar; a malha distante de 28 m deixava buraco no paredão (agora é quatro vezes mais fina em volta do fiorde); e mato era plantado em parede a pique.
+- **Manchas brancas no chão:** o passo de profundidade desenhava o chão distante e o de perto juntos. O chão saiu desse passo.
+- **Câmera:** fica dentro da casa quando se entra e não atravessa telhado.
+- **Conferido:** varredura a pé por 118.944 pontos, sem porta, interior, armazém, pier ou saída fora de alcance; abertura sem erro.
+- **Não conferido:** quadro com o Mac livre, noite completa, emenda da cidade com a ilha em toda a volta.
+
 ## Próximo passo
 
 Fase 5, auditoria, só com a aprovação de Felipe: medir no M1 com a máquina livre, baixar os desenhos e rever tudo.

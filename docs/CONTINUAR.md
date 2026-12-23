@@ -38,7 +38,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
-| Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
+| Hrafnvik | a cidade está de pé no jogo, na branch; gente, noite de Boca, sons e portas ainda só na prévia; barcos a Salmoura; rampa de carroça | branch `cidades/hrafnvik-na-ilha`: `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
@@ -55,7 +55,7 @@ O jogo inteiro está em torno de **37%**. Sem contar a recriação total, o mund
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 80% | maré, noite, auditoria |
-| – Hrafnvik | | 55% | em prévia, pesada |
+| – Hrafnvik | | 65% | no jogo, em branch; pesada; sem gente |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
@@ -78,7 +78,9 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
-| Hrafnvik | `cidades/hrafnvik-na-ilha` | **entrada no jogo começada em 23/12.** Feito: o fiorde, a bancada e a serra cortados na ilha (`16l`, gerado por `ferramentas/hrafnvik.py`), com mar e nado; a planta bate em 98,8% dos pontos da bancada. Falta: descobrir as manchas que flutuam no céu vistas da boca do fiorde, refazer `chao.bin` com a ilha nova, assar a cidade como em Salmoura (hoje 1.291 desenhos), colisão, interiores, gente, estrada até Aurelia e FPS. A prévia da cidade está na `main` |
+| Hrafnvik | `cidades/hrafnvik-na-ilha` | **cidade de pé no jogo (23/12), fora da `main`.** Feito: fiorde, bancada e serra; cidade assada (`assets/hrafnvik-nova/obra.bin`), colisão, câmera de interior, escadas dos pieres, salvar. Uma varredura a pé chega a todas as portas, interiores, armazéns, pieres e à saída da estrada. **Falta para ir à `main`:** peso (3,4 a 4,2 milhões de triângulos e 330 a 420 desenhos por quadro; 97 a 154 ms medidos com o Mac ocupado, repetir com ele livre). **Depois:** gente e rotina, noite de Boca, portas que abrem, sons, estrada até Aurelia. Refazer: `python3 ferramentas/servidor.py`, abrir `/previas/hrafnvik/cidade/assar.html`, `python3 ferramentas/hrafnvik.py`, `python3 build.py`; `16l`, `88u` e `88v` são gerados |
+| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | conversa própria aberta em 23/12: levar a prévia aprovada para o jogo |
+| Interiores de Aurelia | `cidades/aurelia-interiores` | conversa própria aberta em 23/12 |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |

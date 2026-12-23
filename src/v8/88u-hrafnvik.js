@@ -166,8 +166,9 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   const P=S.P,M=MOD.medidas,Q=MOD.colisao;S.M=M;S.Q=Q;let pronta=false;
   /* os sólidos são postos quando a obra abre: até lá vale o chão da ilha */
   S.solidos=()=>{Q.monta();pronta=true;S.solido=1;};
-  const L_=(x,z)=>P.local(x,z),dentro=(x,z)=>{if(!pronta||Math.abs(x-P.O[0])>330||Math.abs(z-P.O[1])>330)return null;const p=L_(x,z),X=p[0],Z=p[1];if(X<M.LIM.x0+.6||X>M.LIM.x1-.6)return null;const d=Z-Q.beira(X);return d>M.LIM.mar-1||d<-150?null:p;};S.dentro2=dentro;
-  S.piso=(x,z)=>{const p=dentro(x,z);if(!p)return null;const h=Q.piso(p[0],p[1]);return h<-1?null:h+AG;};
+  const L_=(x,z)=>P.local(x,z),dentro=(x,z,ja)=>{if(!pronta&&!ja||Math.abs(x-P.O[0])>330||Math.abs(z-P.O[1])>330)return null;const p=L_(x,z),X=p[0],Z=p[1];if(X<M.LIM.x0+.6||X>M.LIM.x1-.6)return null;const d=Z-Q.beira(X);return d>M.LIM.mar-1||d<-150?null:p;};S.dentro2=dentro;
+  /* o piso vale antes de os sólidos entrarem: quem continua o jogo no pier não acorda na água debaixo dele */
+  S.piso=(x,z)=>{const p=dentro(x,z,1);if(!p)return null;const h=Q.piso(p[0],p[1]);return!(h>=-1)?null:h+AG;};
   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z),d=S.piso(x,z);return d===null?h:Math.max(h,d);};
   const _ta=terrainAt;terrainAt=function(zn,x,z){const t=_ta(zn,x,z);return zn==='vila'&&t.water&&S.piso(x,z)!==null?{...t,water:false,speed:1,hide:false}:t;};
   const _col=collide;collide=function(pos,r,zone='vila'){const p=zone==='vila'?dentro(pos.x,pos.z):null;if(!p){if(pos.hra)pos.hra.em=0;return _col(pos,r,zone);}
