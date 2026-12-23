@@ -6,7 +6,7 @@
       const q=await obra();ATIVO=null;
       raiz.traverse(o=>{o.userData.keep=true;if(o.material)o.material.userData.v8a=true;});
       try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}
-      raiz.visible=true;O=q;K.dados=q.dados;K.fogos=q.FOGOS.map(f=>f.map(v=>+v.toFixed(2)));K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
+      raiz.visible=true;O=K.kit=q;/* os arredores (88p2) usam os mesmos materiais e plantas */K.dados=q.dados;K.fogos=q.FOGOS.map(f=>f.map(v=>+v.toFixed(2)));K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
   /* ================= PRESENTE ANTES DE PREÇO ================= */
   const {LUG}=K,em=(n,r,f,o)=>{const[x,z]=mundo(LUG[n][0],LUG[n][1]);f(x,z,r,o);};
   em('presentes',2.4,(x,z,r)=>{const sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */
