@@ -5,10 +5,10 @@
   const S=V8.salmoura,{OX,OZ,lo,mu}=S,AG=-6,hyp=Math.hypot,{ss,clamp}=V8,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
   V8.salJ=V8.salJ||{value:0};
   const raiz=new THREE.Group();raiz.userData.keep=true;raiz.position.set(OX,AG,OZ);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.grupo=raiz;
-  const NL=6,U={luz:{value:[...Array(NL)].map(()=>new THREE.Vector4(0,-99,0,0))},noite:{value:0},forca:{value:1},t:{value:0}};
+  const NL=6,U={luz:{value:[...Array(NL)].map(()=>new THREE.Vector4(0,-99,0,0))},noite:{value:0},forca:{value:1},t:{value:0},mare:{value:0}};
   /* barco parado balança na placa: cada peça leva o centro e a fase do seu barco (aP); fase zero é obra firme */
-  const boia=s=>{s.uniforms.uT=U.t;s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
-       attribute vec3 aP;uniform float uT;vec3 bal(vec3 w){if(aP.z==0.)return w;float f=aP.z,x=w.x-aP.x,z=w.z-aP.y,a=sin(uT*.9+f)*.020+sin(uT*1.7+f*2.3)*.008,b=sin(uT*.75+f*1.9)*.016;return w+vec3(-w.y*a,x*a+z*b+sin(uT*.62+f*1.7)*.03,-w.y*b);}`).replace('#include <project_vertex>',`vec4 mvPosition=vec4(transformed,1.);
+  const boia=s=>{s.uniforms.uT=U.t;s.uniforms.uMa=U.mare;s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
+       attribute vec3 aP;uniform float uT,uMa;vec3 bal(vec3 w){if(aP.z==0.)return w;float f=aP.z,x=w.x-aP.x,z=w.z-aP.y,a=sin(uT*.9+f)*.020+sin(uT*1.7+f*2.3)*.008,b=sin(uT*.75+f*1.9)*.016;return w+vec3(-w.y*a,x*a+z*b+uMa+sin(uT*.62+f*1.7)*.03,-w.y*b);}`).replace('#include <project_vertex>',`vec4 mvPosition=vec4(transformed,1.);
        #ifdef USE_INSTANCING
        mvPosition=instanceMatrix*mvPosition;
        #endif

@@ -82,7 +82,7 @@
    const m=V8.longeM=new THREE.Mesh(g.build(true),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='serra';raiz.add(m);}
   /* ---- a água do lago ---- */
   {const c=document.createElement('canvas');c.width=c.height=8;const g=new THREE.CircleGeometry(1,72);g.rotateX(-Math.PI/2);const n=V8.waterN.clone();n.repeat.set(230,90);n.needsUpdate=true;
-   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x10191b,roughness:.14,metalness:0,normalMap:n,normalScale:new THREE.Vector2(.22,.22),transparent:true,opacity:.94,envMapIntensity:1.4}));m.material.userData.v8a=true;m.scale.set(S.LAGO.rx*1.12,1,S.LAGO.rz*1.12);m.position.set(S.LAGO.x,S.LAGO.y,S.LAGO.z);m.userData.keep=true;m.userData.flow=n;m.userData.tag='agua';raiz.add(m);(V8.waters=V8.waters||[]).push(m);}
+   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:0x10191b,roughness:.14,metalness:0,normalMap:n,normalScale:new THREE.Vector2(.22,.22),transparent:true,opacity:.94,envMapIntensity:1.4}));m.material.userData.v8a=true;m.scale.set(S.LAGO.rx*1.12,1,S.LAGO.rz*1.12);m.position.set(S.LAGO.x,S.LAGO.y,S.LAGO.z);m.userData.keep=true;m.userData.flow=n;m.userData.tag='agua';V8.lagoSul=m;raiz.add(m);(V8.waters=V8.waters||[]).push(m);}
   /* ---- a fita da estrada ---- */
   const LG=[-4.6,-3.1,-2.1,-1.25,-.75,-.25,.25,.75,1.25,2.1,3.1,4.6];
   {const i0=S.PZ.findIndex(z=>z>165),pas=70;for(let a=i0;a<S.N;a+=pas){const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};const e=Math.min(S.N,a+pas),W=LG.length;
