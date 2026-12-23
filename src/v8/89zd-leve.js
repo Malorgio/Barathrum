@@ -35,5 +35,7 @@
           if(!u)u=this._u=new Float64Array(10);u[0]=p.x;u[1]=p.y;u[2]=p.z;u[3]=q.x;u[4]=q.y;u[5]=q.z;u[6]=q.w;u[7]=s.x;u[8]=s.y;u[9]=s.z;this._up=this.parent;this.updateMatrix();}}
       if(this.matrixWorldNeedsUpdate||force){if(this.parent===null)this.matrixWorld.copy(this.matrix);else this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix);this.matrixWorldNeedsUpdate=false;force=true;}
       const c=this.children;for(let i=0,l=c.length;i<l;i++){const f=c[i];if(f.matrixWorldAutoUpdate===true||force===true)f.updateMatrixWorld(force);}
-    };}
+    };
+    /* lookAt recalcula a matriz por este outro caminho; sem esquecer o que se guardou, objeto que volta à mesma pose (a câmera parada) ficava com a rotação do meio do quadro */
+    const _w=O.updateWorldMatrix;O.updateWorldMatrix=function(a,b){if(this._u)this._u[0]=NaN;_w.call(this,a,b);};}
 }

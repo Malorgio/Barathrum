@@ -119,7 +119,8 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 
 Falta na fase 5:
 - **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
-- **Auditoria visual:** musgo alaranjado na estrada da chegada; casas sem interior.
+- **Auditoria visual:** musgo alaranjado na estrada da chegada.
+- **Interiores:** onze casas no jogo desde 23/12; falta medir o quadro com o Mac livre.
 
 ### Ferrugal, a da Forja
 [FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · no jogo desde 22/12
@@ -286,7 +287,7 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 |---|---|---|
 | 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
 | 2 | Prévia de um chefe só: Gundar, o Capataz (Ferrugal), modelo, esqueleto e cinco imagens. Refeita em 23/12 a pedido dele: bruto acorrentado, martelo de guerra, armadura-fornalha, câmara esquecida com goteira | **Aprovada por Felipe em 23/12** |
-| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, mas 25 às 18h, com a mesma versão e sem causa conhecida; não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasga meio segundo; não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |
 

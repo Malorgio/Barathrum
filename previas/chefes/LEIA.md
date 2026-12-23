@@ -70,7 +70,9 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 
 **Depois de juntar com a `main`** (17h50 e, com as roupas e armas novas, 18h08): o jogo abre sem erro de JavaScript, o golpe tira 250 e a morte vai até o fim, com ele na fase 3.
 
-**Os 30 FPS não se mantiveram nas rodadas seguintes.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. Às 18h08, já com roupas e armas novas, a primeira cena fez 19 e a segunda 36. A queda em relação às 17h32 não tem causa conhecida: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
+**A versão que foi para a `main`** (18h12, com roupas, armas e interiores de Aurelia): sem erro, mesmo dano, morte até o fim. A cena fez 30 na primeira vez depois de abrir o jogo, com um engasgo de 0,56 s, e 43 na segunda, a 1193×745.
+
+**Entre as duas, os 30 FPS não se mantiveram.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. Às 18h08, já com roupas e armas novas, a primeira cena fez 19 e a segunda 36. A queda daquela meia hora foi do Mac, não do jogo, mas a causa não foi achada: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
 
 **O defeito relatado antes não era da cena.** Ao receber uma tecla sem o mouse preso, o jogo pede a captura do mouse. Na janela de teste, sem foco, o pedido falha e `70-comandos.js` abre a pausa. A cena ficava parada em 0,05 s, com o jogo pausado. Foi reproduzido com o roteiro antigo. Nenhum código do golpe mudou. Com a janela em foco e o mouse preso, o caso não foi testado à mão.
 

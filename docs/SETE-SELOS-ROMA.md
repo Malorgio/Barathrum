@@ -195,7 +195,7 @@ Fica para a fase 4: o interior da basílica e do claustro, o chão entre as casa
 Mesma página, `previas/sete-selos-roma/trecho/index.html`, agora da estrada ao muro do fundo. Fotos em `previas/sete-selos-roma/cidade/`.
 
 - **Interiores:** a Basílica de Aurelia tem a porta do meio aberta, com nave, naves laterais, abside e os sete selos lá dentro. O claustro tem entrada pela praça.
-- **Bairros:** muralha com torres e portão, quatro ruas, duas travessas, 74 casas, aqueduto, quatro bicas de rua e o pátio dos fundos com poço. As casas não têm interior.
+- **Bairros:** muralha com torres e portão, quatro ruas, duas travessas, 74 casas, aqueduto, quatro bicas de rua e o pátio dos fundos com poço. Onze casas têm interior no jogo (ver "Interiores das casas"); as outras são só fachada.
 - **Vegetação (`concept/verde.js`):** ciprestes na estrada, oliveiras, pinheiros-mansos, hera, capim, parreiras e vasos. A folha é desenhada por código, sem modelo baixado, e balança ao vento.
 - **Morros:** pasto, manchas de mata e rocha nas encostas íngremes. O relevo é o de antes; o terreno compartilhado não mudou.
 - **Luz:** fim de tarde fixo. O sol entra pelas janelas e pela porta da basílica; a vista se ajusta ao entrar na nave e nas ruas sombreadas.
@@ -213,6 +213,33 @@ Mesma página, `previas/sete-selos-roma/trecho/index.html`, agora da estrada ao 
 ### Para andar
 
 Servir a raiz do repositório e abrir `previas/sete-selos-roma/trecho/index.html`. W A S D anda, Shift corre.
+
+## Interiores das casas
+
+Onze casas de Aurelia abrem: as dez dos moradores e a Taverna dos Fiados. No jogo, na `main`, desde 23/12. Fotos em `previas/aurelia-interiores/`.
+
+| Casa | O que conta quem mora ali |
+| --- | --- |
+| Eufêmia | escritório de balança: mesa comprida, sete mãos de pau na parede, braseiro, cama de dossel |
+| Vasco | casa de soldado, capas e escudo na parede, a cama que ninguém desfaz |
+| Bartolomeu | relógio sem ponteiro de minutos, sinos, ferramentas |
+| Honório | pedra bruta, cinco trancas, painel de fechaduras |
+| Genoveva | câmbio: armário de gavetas, balança de prata, pilhas de catorze, tabela de juros |
+| Rufino | tear, panos tingidos, novelos |
+| Clarisse | forno de vidro aceso, vidros contra a janela |
+| Anselmo | nichos de rolos do chão ao teto, tabelas |
+| Tobias | casa penhorada: quase vazia de propósito, com a marca dos móveis no chão |
+| Íris | sete escaninhos de bilhetes, desenhos de criança na parede |
+| Taverna | mesas, balcão, lareira, a parede das dívidas; abre às dez |
+
+- **Onde está:** `src/v8/88l2-aurelia-lares.js` é a oficina (paredes, móveis, luz, moradores) e `src/v8/88l3-aurelia-moradas.js` são as casas. Zona `laresaurelia`, embaixo da cidade; cada casa se monta na primeira visita, em 0,2 a 2,6 s.
+- **Luz:** a sombra é calculada na montagem, por fogo, vela e janela; o sol da janela acompanha a hora. À noite sobram o fogo e as velas.
+- **Moradores:** trabalham, sentam e dormem em casa conforme a hora; Rufino, Clarisse e Anselmo vão à taverna.
+- **Texturas:** as mesmas da cidade, já registradas em `CREDITOS.md`. Nada novo foi baixado.
+- **Para acrescentar objeto:** bloco "O que se usa todo dia", no fim de `88l3`: `mais('casa', c => { … })`.
+- **Conferido em 23/12, no jogo:** nas onze casas, entrar pela porta da rua, andar por todo o chão livre, chegar a tudo que se usa e sair na mesma porta, sem erro de JS. Dormir, trabalhar e ir à taverna conferidos entre 19 h e 23 h. Salvar dentro da casa da Íris, Continuar e sair funciona. Entrar nas onze casas e salvar foram repetidos com a `main` das 17h45; a caminhada completa e a visita da noite são de antes dela. Com as costas na parede, a câmera fica do lado de dentro; em alguns cantos ela ainda pode encostar num móvel alto ao girar de repente.
+- **Defeito do jogo achado e corrigido (`89zd-leve.js`):** com o jogador e a câmera parados, o quadro saía com a rotação da câmera antiga. Dentro das casas a vista virava para a parede. Causa: a economia de "matriz só de quem mudou" não percebia o `lookAt`. Medido ligado e desligado na mesma sessão: 38,6 e 39,0 ms, sem custo.
+- **Medido no M1, 1920×1080, 11 h, média de 2 s:** Clarisse 22 a 24 ms, taverna 26 a 28 ms, rua ao lado 18 a 22 ms (meta 33). Outra medida, em 2880×1800 e com outros programas pesando no Mac, deu 31 a 82 ms nas casas e 78 a 101 ms na rua: serve só para comparar uma com a outra. Depois de trazer a `main` das 17h45, com o Mac carregado, a versão de antes e a nova empataram: 38 e 36 ms na rua, 36 e 38 ms na taverna. Falta repetir com o Mac livre. As outras nove casas não foram medidas com o Mac livre.
 
 ## Modelos baixados
 
