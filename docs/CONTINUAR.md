@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 17h20. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 17h45. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -17,9 +17,11 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
 1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, tem versão leve pronta e entrada no jogo autorizada em 23/12, por começar: roteiro em [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "Encaixe no jogo". Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
-2. **Hrafnvik:** gente, rotina, noite e portas da prévia para o jogo ([HRAFNVIK.md](HRAFNVIK.md)). Vazia, faz 33 ms de média no M1, no limite da meta.
+2. **Hrafnvik:** gente, rotina, noite e portas da prévia para o jogo, e pôr a cidade na lista de lugares (`PLACES`), porque ainda não há viagem nem marca no mapa para ela ([HRAFNVIK.md](HRAFNVIK.md)). Vazia, faz 33 ms de média no M1, no limite da meta.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
+
+**Conferido na versão única (23/12, 17h45):** as seis cidades novas abrem, carregam por inteiro e não dão erro ([fotos](../previas/versao-unica/seis-cidades.jpg)). Roteiro: `ferramentas/foto/cidades/visita.json`; Hrafnvik, `ferramentas/foto/hrafnvik/hc1.json`. A conferência das 16h20 não valia para Derradeira e Ukhumar: o jogo ignora uma viagem pedida enquanto a passagem anterior está aberta, e o roteiro velho não notava. **Não conferido aqui:** combate, salvar e Continuar, câmera da morte (trazida sem teste no jogo) e FPS com roupas e armaduras. Na chegada a Ferrugal e a Derradeira a câmera encosta na parede e tapa o personagem.
 
 ## Em andamento agora (não pegar)
 

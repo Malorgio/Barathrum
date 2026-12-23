@@ -9,6 +9,7 @@ TAM=1920x1080x1 ROTEIRO=$PWD/ferramentas/foto/roteiro-exemplo.json DEST=/tmp/fot
 - `TAM`: largura, altura e densidade (`1440x900x2` dá 2880×1800).
 - `BUSCA`: `cena=x,z` entra direto no jogo sem gravar save; `hora`, `clima`, `foto=x,y,z,ax,ay,az` param a câmera.
 - **Nunca nascer em `cena=0,9`:** ali está a vila antiga de Aldermere, ainda não trocada. Entradas das cidades novas: Aurelia `4500,-2700`, Ukhumar `4600,2650`, Ferrugal `-4250,-2700`.
+- `cidades/visita.json` visita cinco cidades e prova que o personagem chegou (`chegou`, `a` em metros). Viagem pedida com a passagem anterior aberta é ignorada pelo jogo: sempre conferir a posição.
 - Cada passo do roteiro tem `js` (o que rodar), `t` (espera em ms), `n` (nome da foto) e `v` (o que imprimir).
 
 ## Fila e roteiros de Hrafnvik
