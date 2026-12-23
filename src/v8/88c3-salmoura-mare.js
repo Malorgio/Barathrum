@@ -14,7 +14,7 @@
       for(let y=0;y<n;y++){const c=Math.cos(j*y/n*TAU+f)*A,s=Math.sin(j*y/n*TAU+f)*A;for(let x=0;x<n;x++)H[y*n+x]+=cx[x]*s+sx[x]*c;}}
     let mx=0;const dx=new Float32Array(n*n),dy=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*n+x;dx[k]=H[y*n+(x+1)%n]-H[y*n+(x+n-1)%n];dy[k]=H[(y+1)%n*n+x]-H[(y+n-1)%n*n+x];mx=Math.max(mx,Math.abs(dx[k]),Math.abs(dy[k]));}
     for(let k=0;k<n*n;k++){G[k*4]=127.5+dx[k]/mx*127;G[k*4+1]=127.5+dy[k]/mx*127;G[k*4+2]=255;G[k*4+3]=255;}const t=new THREE.DataTexture(G,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t;};
-  if(V8.lagoSul){const m=V8.lagoSul.material;m.normalMap=onda();const NL=S.U.luz.value.length;m.onBeforeCompile=s=>{s.uniforms.uT=S.U.t;s.uniforms.lz=S.U.luz;s.uniforms.uFo=S.U.forca;s.uniforms.uJ=V8.salJ;
+  if(V8.lagoSul){const m=V8.lagoSul.material;m.normalMap=onda();const NL=S.U.luz.value.length;m.onBeforeCompile=s=>{s.uniforms.uT=S.U.t;s.uniforms.lz=S.U.luz;s.uniforms.uFo=S.U.noite;s.uniforms.uJ=V8.salJ;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWq=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 vWq;uniform float uT,uFo,uJ;uniform vec4 lz[${NL}];vec3 Nq;`)
@@ -22,7 +22,7 @@
       vec2 a=texture2D(normalMap,p*.055+vec2(uT*.006,uT*.004)).xy-.5,b=texture2D(normalMap,mat2(.80,.60,-.60,.80)*p*.17+vec2(-uT*.013,uT*.010)).xy-.5,c=texture2D(normalMap,mat2(.42,-.91,.91,.42)*p*.52+vec2(uT*.026,uT*.031)).xy-.5;
       vec2 q=a*.16+b*.30*j+c*.34*k;Nq=normalize(vec3(q.x,1.,q.y));normal=normalize((viewMatrix*vec4(Nq,0.)).xyz);}`)
      .replace('#include <emissivemap_fragment>',`{vec3 V=normalize(cameraPosition-vWq);float f=pow(1.-max(dot(V,Nq),0.),4.);diffuseColor.rgb=mix(vec3(.020,.026,.021),diffuseColor.rgb,f);diffuseColor.a=mix(.90,.97,f);
-      if(uJ>.5&&uFo>.01){vec3 R=reflect(-V,Nq),W=vWq-vec3(${S.OX.toFixed(1)},${Y0.toFixed(1)},${S.OZ.toFixed(1)}),s=vec3(0.);for(int i=0;i<${NL};i++){vec3 D=lz[i].xyz-W;float r=length(D);s+=lz[i].w*pow(max(dot(R,D/r),0.),260.)*smoothstep(60.,12.,r);}totalEmissiveRadiance+=s*vec3(1.,.44,.13)*uFo*.30*(.25+f);}}`);};
+      if(uJ>.5&&uFo>.01){vec3 R=reflect(-V,Nq),W=vWq-vec3(${S.OX.toFixed(1)},${Y0.toFixed(1)},${S.OZ.toFixed(1)}),s=vec3(0.);for(int i=0;i<${NL};i++){vec3 D=lz[i].xyz-W;float r=length(D);s+=lz[i].w*pow(max(dot(R,D/r),0.),260.)*smoothstep(60.,12.,r);}totalEmissiveRadiance+=s*vec3(1.,.44,.13)*uFo*.85*(.25+f);}}`);};
    m.customProgramCacheKey=()=>'lagoSal';m.needsUpdate=true;}
   poe();const _tw=V8.tickWorld;V8.tickWorld=function(dt){poe();_tw(dt);};
 }
