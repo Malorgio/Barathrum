@@ -27,7 +27,7 @@ varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform samp
         for(int i=0;i<4;i++){if(uC[i].x*wV[i]<.002)continue;vec3 l=uP[i].xyz-vW;float d2=dot(l,l);if(d2>uP[i].w*uP[i].w*9.)continue;l*=inversesqrt(d2);float r2=uP[i].w*uP[i].w;vec3 c=uC[i]*wV[i]*(i==0?mix(.25,1.,sF):1.)*max(0.,1.-d2/(r2*9.))/(1.+4.*d2/r2);so+=c*(max(dot(n,l),0.)*.86+.14*(.5+.5*dot(n,l)));es+=c*max(dot(n,l),0.)*ks*pow(max(dot(n,normalize(l+e)),0.),ex);}
         vec3 q=vec3(0.);if(uSol.z>.02&&uSolC.x>.01&&wC.a>.12){float t=(uJz-vW.z)/uSol.z;vec2 h=vW.xy+uSol.xy*t;float w=.012+.012*t;for(int i=0;i<3;i++){vec2 a=uJ[i].zw-abs(h-uJ[i].xy);float k=smoothstep(-w,w,a.x)*smoothstep(-w,w,a.y);vec2 g=abs(fract((h-uJ[i].xy+uJ[i].zw)/vec2(.23,.26)+.5)-.5)*vec2(.23,.26);k*=mix(.3,1.,smoothstep(.013-w,.013+w,g.x))*mix(.3,1.,smoothstep(.013-w,.013+w,g.y));q+=uSolC*k*max(dot(n,uSol),0.);}q*=smoothstep(.12,.5,wC.a);}
         vec3 al=diffuseColor.rgb*(1.-metalnessFactor*.85),fo=mix(vec3(.05),diffuseColor.rgb*1.6,metalnessFactor);
-        reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*wC.a+al*(so+uDia*wD+q+uAmb*wC.a);reflectedLight.indirectSpecular*=wC.a;reflectedLight.directSpecular+=fo*(es+uDia*wD*(1.-ru)*.5);}`);
+        reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*wC.a*.5+al*(so+uDia*wD+q+uAmb*wC.a);reflectedLight.indirectSpecular*=wC.a;reflectedLight.directSpecular+=fo*(es+uDia*wD*(1.-ru)*.5);}`);
       if(!o.metalness&&k!=='vidro')f=f.replace('#include <lights_fragment_maps>','');/* pedra e pau não pedem reflexo do céu: duas leituras caras a menos */
       if(modo===0)f=f.replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(bt.a*1.05,.25,1.);');
       if(modo===0||modo===2&&tR)f=f.replace('#include <normal_fragment_maps>','{vec3 mn=texture2D(tR,vT).xyz*2.-1.;vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vT),s1=dFdy(vT);vec3 a1=cross(q1,normal),a0=cross(normal,q0);vec3 tt=a1*s0.x+a0*s1.x,bb=a1*s0.y+a0*s1.y;float de=max(dot(tt,tt),dot(bb,bb));float sc=de==0.?0.:inversesqrt(de);normal=normalize(tt*mn.x*sc+bb*mn.y*sc+normal*mn.z);}');
@@ -121,7 +121,7 @@ varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform samp
         const G=new THREE.BufferGeometry();for(const[nome,A,s]of[['position',P,3],['normal',NO,3],['uv',UV,2],['aC',AC,4],['aV',AV,4],['aD',AD,1]])G.setAttribute(nome,new THREE.BufferAttribute(A,s));G.setIndex(new THREE.BufferAttribute(I,1));G.computeBoundingSphere();
         const o=new THREE.Mesh(G,mat(k));o.userData.keep=true;o.receiveShadow=true;o.castShadow=false;o.renderOrder=k==='vidro'?3:k===(c.par||'reboco')||k===(c.piso||'tijolo')?-1:-2;/* móvel antes da parede: o que fica atrás dele não se pinta */(c.B[b]=c.B[b]||(()=>{const q=new THREE.Group();g.add(q);return q;})()).add(o);}
       /* chama, brasa e a luz que alcança gente (a casa já tem a sua assada) */
-      c.luz=Q.luz;for(const f of Q.cham){const a=new THREE.Object3D();a.position.copy(f.p);g.add(a);V8.chama({o:a,dy:0,h:f.h,tipo:f.tipo,fumo:0,brasa:f.tipo===2,exp:.1,so:f.tipo===0,forca:()=>nivel(c,f.quem)});}
+      c.luz=Q.luz;c.alto=Q.occ.filter(o=>o.y+o.b>1.25&&o.b>.18&&o.a*o.d>.012);for(const f of Q.cham){const a=new THREE.Object3D();a.position.copy(f.p);g.add(a);V8.chama({o:a,dy:0,h:f.h,tipo:f.tipo,fumo:0,brasa:f.tipo===2,exp:.1,so:f.tipo===0,forca:()=>nivel(c,f.quem)});}
       if(c.vivo)c.vivo(g,mat);
       raiz.add(g);c.O=g;c.ms=performance.now()-t0;c.nv=nv;
       for(const[x,z,w,d]of Q.col)wallsByZone[Z].push({minX:c.ox+x-w/2,maxX:c.ox+x+w/2,minZ:c.oz+z-d/2,maxZ:c.oz+z+d/2});
@@ -137,12 +137,13 @@ varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform samp
     const p=c.porta||RUA[c.dono],[u,v]=solta(...p),[x,z]=mundo(u,v),du=p[0]-c.c[0],dv=p[1]-c.c[1];c.por={x,z,c:{gente:[],sel:1}};{const[a,b]=mundo(...c.c),[q,r]=mundo(...p),l=hyp(q-a,r-b);c.nx=(q-a)/l;c.nz=(r-b)/l;}
     if(c.porta)V8.rotina.portas.push(c.por);
     const aberta=()=>c.a!==undefined?dayCycle.hour>=c.a&&dayCycle.hour<c.fe:!V8.trancada();
-    addInteract('vila',x,z,1.9,c.entra,()=>{if(transitioning)return;if(!aberta())return flashPrompt(c.fechada||'Trancada desde o sino. Por baixo da porta passa um fio de luz.');V8.som&&V8.som('tabua',x,z,{v:.4,rate:.8,ref:4,legenda:'a porta cede'});alvo=c;ZONES[Z].name=c.nome;ZONES[Z].sub=c.sub;teleport(Z,c.ox+c.px,c.oz+c.D-1.05,PI);});
+    addInteract('vila',x,z,1.9,c.entra,()=>{if(transitioning)return;if(!aberta())return flashPrompt(c.fechada||'Trancada desde o sino. Por baixo da porta passa um fio de luz.');V8.som&&V8.som('tabua',x,z,{v:.4,rate:.8,ref:4,legenda:'a porta cede'});alvo=c;ZONES[Z].name=c.nome;ZONES[Z].sub=c.sub;teleport(Z,c.ox+c.px,c.oz+c.D-1.7,PI);});
     const sair=addInteract(Z,c.ox+c.px,c.oz+c.D-.55,1.15,'Sair para a rua',()=>teleport('vila',x,z,ang(du,dv)));Object.defineProperty(sair,'label',{get:()=>aberta()?'Sair para a rua':'Destrancar e sair'});
     c.ler=(x,z,r,t,f,o)=>addInteract(Z,c.ox+x,c.oz+z,r,t,typeof f==='string'?()=>showDialogue(t.replace(/^(Ler|Ver|Abrir|Olhar|Tocar) /,'').replace(/^./,q=>q.toUpperCase()),f):f,o);if(c.le)c.le(c.ler);return c;}
   V8.obras.push({zona:Z,perto:(x,z)=>{alvo=casaEm(x,z);return!!alvo;},monta:()=>alvo&&monta(alvo),pronta:()=>!!S.erro||!!S.lares.erro||!!(alvo&&alvo.O)});
   {const _as=applySave;applySave=function(...a){alvo=null;return _as(...a);};}
   (V8.camTeto=V8.camTeto||{})[Z]=()=>aqui?aqui.h-.3:3;
+  /* nem no móvel alto: coifa, armário, dossel, tear */(V8.camZ=V8.camZ||{})[Z]=(x,z,y)=>{const c=aqui,L=c&&c.alto;if(!L)return false;for(const o of L){const a=x-c.ox-o.x,b=z-c.oz-o.z;if(Math.abs(a*o.c-b*o.s)<o.a+.14&&Math.abs(a*o.s+b*o.c)<o.d+.14&&(y===undefined||y-fy>o.y-o.b-.1&&y-fy<o.y+o.b+.14))return true;}return false;};
   S.lares={Z,CASAS,casa,monta,casaEm,U,get aqui(){return aqui;},mao:{B,C,T,V,R,PI,em,so,poe,pau,torno,toro,corda,fofo,pano,cortina,OB,bate,chama,luz,hx,oc,uvm}};
   /* ================= QUEM MORA ================= */
   /* onde cada um fica: à mesa ao chegar, no ofício até a hora da cama, e deitado */
@@ -184,7 +185,7 @@ varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform samp
     {const l=c.luz[0],a=LUZ[0];if(l){a.position.set(c.ox+l.p.x,fy+l.p.y+.25,c.oz+l.p.z);a.intensity=15*q0*(l.k/4);}else a.intensity=0;const j=c.jan[0],d=LUZ[1];if(j){d.position.set(c.ox+j.x,fy+j.y,c.oz+(j.tras?-1:1)*(c.D-.5));d.intensity=9*dia*(1-.4*nu);d.color.setHex(0xa9bfd6);}else d.intensity=0;if(dia<.3){/* de noite ela vira o rebote quente do forro, só para quem é de carne */d.position.set(c.ox,fy+c.h-.5,c.oz+c.D*.3);d.color.setHex(0xe89a5c);d.intensity=8*(.35+.65*Math.max(q0,qv));}let m=null,md=1e9;for(let i=1;i<4;i++){const v=c.luz[i];if(!v)continue;const e=hyp(player.pos.x-c.ox-v.p.x,player.pos.z-c.oz-v.p.z);if(e<md){md=e;m=v;}}const v=LUZ[2];if(m){v.position.set(c.ox+m.p.x,fy+m.p.y,c.oz+m.p.z);v.intensity=5*nivel(c,m.quem);}else v.intensity=0;}
     {const l=c.luz[0];if(l&&q0>.3&&!c.semSom&&hyp(player.pos.x-c.ox-l.p.x,player.pos.z-c.oz-l.p.z)<3)player.cold=Math.max(0,player.cold-dt*2.5);}
     if(c.tic)c.tic(dt,tt,c);};
-  const _us=updateSky;updateSky=function(dt){_us(dt);if(player.zone!==Z)return;const d=dayCycle.daylight;hemi.color.setHex(0x8c8478);hemi.groundColor.setHex(0x3a2c20);hemi.intensity=.34+.5*d;scene.fog.color.setHex(0x120d09);scene.background.setHex(0x080605);scene.fog.density=.010;renderer.toneMappingExposure=1.12;};
+  const _us=updateSky;updateSky=function(dt){_us(dt);if(player.zone!==Z)return;const d=dayCycle.daylight;hemi.color.setHex(0x8c8478);hemi.groundColor.setHex(0x3a2c20);hemi.intensity=.8+1.1*d;/* a pedra e o pau usam metade: esta luz é para gente não virar vulto */scene.fog.color.setHex(0x120d09);scene.background.setHex(0x080605);scene.fog.density=.010;renderer.toneMappingExposure=1.12;};
   /* o estalo do fogo, de perto */
   const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!==Z||!aqui||!aqui.luz||!aqui.luz[0]||aqui.semSom)return;const l=aqui.luz[0].p,m=nivel(aqui,aqui.luz[0].quem)*Math.max(0,1-hyp(player.pos.x-aqui.ox-l.x,player.pos.z-aqui.oz-l.z)/9);L.g.gain.setTargetAtTime(m*.34*settings.volume,audioCtx.currentTime,.4);};
 }
