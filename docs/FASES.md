@@ -20,6 +20,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Vila do Nevoeiro e mosteiro | 1 e 2 em prévia, na branch `cidades/nevoeiro-mosteiro` | fase 3: reduzir o peso e medir, para pôr no jogo |
+| Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
@@ -92,6 +93,15 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Por fazer |
 | 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
 | 5 | Auditoria | Por fazer |
+
+### Lagoa da Revelação, começo do jogo
+[COMECO-NO-VALE.md](COMECO-NO-VALE.md) · [LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md) · `previas/lagoa-no-vale/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 a 4 | Lago refeito: abertura, andar, horas, o afogado acorda | em prévia |
+| Lugar | Vale Afogado, trilha até a portaria, luz do mosteiro como guia | em prévia, 23/12 |
+| 5 | Auditoria, redução de peso, FPS e encaixe | depois ou junto da Vila do Nevoeiro |
 
 ### Aurelia, a Imperial
 [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) · `previas/sete-selos-roma/` (a pasta ainda tem o nome antigo) · fotos no jogo em `previas/aurelia-no-jogo/`

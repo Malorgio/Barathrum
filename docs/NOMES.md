@@ -15,6 +15,8 @@ Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São s
 
 **Decidido por Felipe em 23/12/2026:** "Vila do Nevoeiro" deixa de ser alcunha de Aldermere e passa a ser um lugar próprio, a vila do cruzamento, com o mosteiro dos escribas de Cuthbert. Aldermere não sai do lugar e passa a ser "a das Torres". Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
 
+**Lagoa da Revelação:** mantém o nome e muda de lugar, por ordem de Felipe em 23/12/2026: Vale Afogado, x −3690, z 660, começo do jogo. Ver [COMECO-NO-VALE.md](COMECO-NO-VALE.md).
+
 **Falta trocar no jogo** a alcunha antiga de Aldermere, em `game-source.html` (linha 1577) e `src/v8/89k-titulo.js` (linha 133). Fazer junto com a entrada da vila nova.
 
 - **Basílica de Aurelia:** era a Casa dos Selos. Os sete selos das guildas continuam dentro dela: selo é elemento da cidade, não o nome dela.

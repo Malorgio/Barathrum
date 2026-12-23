@@ -27,8 +27,8 @@ Até hoje os dois nomes eram o mesmo lugar: "A Vila do Nevoeiro" era a alcunha d
 
 **Decidido:** são dois lugares.
 
-- **Aldermere** fica onde está, com a planta aprovada, a Rua do Sal, o começo do jogo, os saves e as missões. Nada se move.
-- **Vila do Nevoeiro** passa a ser a vila do cruzamento, relida.
+- **Aldermere** fica onde está, com a planta aprovada, a Rua do Sal, os saves e as missões. O começo do jogo sai de lá: ver [COMECO-NO-VALE.md](COMECO-NO-VALE.md).
+- **Vila do Nevoeiro** passa a ser a vila do cruzamento, relida, e a primeira vila de quem começa o jogo. A Lagoa da Revelação fica logo abaixo do mosteiro.
 - Aldermere passa a ser **a das Torres**: o texto da província já diz que é pelas torres que o povo acha a própria porta.
 - A igreja de St. Cuthbert de Aldermere mantém o nome até Felipe decidir, como igreja filha: os monges do cruzamento rezam lá. A ordem e a igreja principal ficam no mosteiro.
 - Morador nenhum do elenco antigo muda de casa nem de nome.

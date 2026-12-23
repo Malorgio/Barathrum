@@ -255,3 +255,16 @@ Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, us
 ## Logo
 
 `assets/telas/logo/`: os dois logos de Barathrum foram fornecidos e aprovados por Felipe em 23/12/2026.
+
+### Lago da Revelação (Freesound, CC0 1.0; só na prévia, em `previas/lago-da-revelacao/sons`)
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| chuva | [180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac](https://freesound.org/people/TRP/sounds/572429/) | TRP |
+| pinho | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP |
+| trovao | [230405 Thunder DRY rolling crash big cracks distortion mic overload, roof, EM272s, Toronto 7am](https://freesound.org/people/TRP/sounds/717844/) | TRP |
+| trovao2 | [Rolling thunder muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574384/) | TRP |
+| trovao3 | [Rolling thunder low muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574385/) | TRP |
+| trovao4 | [THUN_RGleeson_Weather dry thunder distant_STE004](https://freesound.org/people/roisin.gleeson/sounds/844680/) | roisin.gleeson |
+| fogo | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
+| passo e corre | [Footsteps_Mountain_Boots_Gravel_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/556002/) | Nox_Sound |

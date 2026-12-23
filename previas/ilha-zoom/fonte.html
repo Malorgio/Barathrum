@@ -48,7 +48,7 @@ const D=/*DADOS*/null;
 const $=i=>document.getElementById(i),hyp=Math.hypot,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* ---- LUGARES ---- [id, nome, x, z, tipo, texto]; x = leste, z = sul, em metros do jogo */
 const LUG=[
-['aldermere','Aldermere',0,0,'cidade','A das Torres. Vila de ovelha e cevada em volta de uma igreja maior do que ela. É onde a história começa.'],
+['aldermere','Aldermere',0,0,'cidade','A das Torres. Vila de ovelha e cevada em volta de uma igreja maior do que ela.'],
 ['aurelia','Aurelia',4500,-2700,'cidade','A Imperial. Sete guildas, sete selos, e um aqueduto que traz água para bairros vazios.'],
 ['ferrugal','Ferrugal',-4250,-2700,'cidade','A da Forja. Mina, fundição e casas em degraus na encosta vermelha.'],
 ['ukhumar','Ukhumar',4600,2650,'cidade','A do Zigurate. Contou a água antes de contar os reis.'],
@@ -63,7 +63,7 @@ const LUG=[
 ['antas','As Antas',-3149,3506,'ruina','Três câmaras de pedra grande e a fila de pedras em pé que leva a elas.'],
 ['aqueduto','O Aqueduto',5921,2031,'ruina','Aqueduto quebrado, na terra seca a leste de Ukhumar.'],
 ['circulo-ancestral','Círculo Ancestral',92,30,'marco','Pedras em pé, ao lado de Aldermere.'],
-['lagoa','Lagoa da Revelação',-62,142,'marco','O píer onde se acorda, ao sul de Aldermere.'],
+['lagoa','Lagoa da Revelação',-3690,660,'proposta','Onde a história começa: a praia, o píer e a ruína da tela de abertura, no alto do Vale Afogado. A trilha sobe 385 m até a portaria do mosteiro e desce ao largo da Vila do Nevoeiro. No jogo a lagoa ainda está no lugar antigo, ao sul de Aldermere.'],
 ['ponte','Ponte da Caldeira',4770,-830,'marco','714 m de alvenaria sobre o estreito, em dezoito arcos.'],
 ...D.abrigos.map((a,i)=>['abrigo-'+(i+1),a[0],a[1],a[2],'abrigo','Telhado, banco e uma faca presa à parede por corrente.'])];
 /* planejado, em outras frentes do projeto */
@@ -168,6 +168,7 @@ const pinta=()=>{if(!pronto)return;
  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,Hh);g.lineCap='round';g.lineJoin='round';caixas=[];
  if(L.grade){const p=m<.9?100:m<9?1000:2000;g.setLineDash([]);for(const v of[0,1]){const a=v?wz(0):wx(lado()),b=v?wz(Hh):wx(W);for(let q=Math.ceil(a/p)*p;q<=b;q+=p){const f=q%1000===0;g.strokeStyle=f?'rgba(35,50,60,.34)':'rgba(35,50,60,.16)';g.lineWidth=1;g.beginPath();const s=Math.round(v?Y(q):X(q))+.5;if(v){g.moveTo(lado(),s);g.lineTo(W,s);}else{g.moveTo(s,0);g.lineTo(s,Hh);}g.stroke();}}}
  for(const r of D.rios){linha(r.p);traco('#4f86a3',clamp(9/m,1.6,40));if(m<6){linha(r.p);traco('#a9cfdd',clamp(7/m,.6,36));}}
+ {const l=D.lagoa;g.beginPath();for(const c of l.c){c.forEach((p,i)=>g[i?'lineTo':'moveTo'](X(p[0]),Y(p[1])));g.closePath();}g.fillStyle='#a9cfdd';g.fill('evenodd');traco('#4f86a3',1.4);if(m<4){linha(l.trilha);traco('#fffef4',clamp(4/m,3,14));g.setLineDash([7,5]);linha(l.trilha);traco('#2f6fb0',clamp(2/m,1.6,8));g.setLineDash([]);const u=l.ruina;g.fillStyle='#3b3a36';const q=clamp(9/m,3,26);g.fillRect(X(u[0])-q/2,Y(u[1])-q/2,q,q);}}
  g.fillStyle='#a9cfdd';g.beginPath();g.arc(X(34),Y(40),13/m,0,7);g.fill();if(m<3)traco('#4f86a3',1.2);
  if(L.estradas){const V=D.vila,pr=[[V.ferro,1],[V.ladeira,0]];const lar=clamp(6.5/m,2.2,60);
   for(const t of D.trilhas)if(t.t){linha(t.p);traco('#6d4a2a',clamp(3/m,1.5,20),m>1?[6,4]:[14,8]);}
