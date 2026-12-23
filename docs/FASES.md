@@ -22,7 +22,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, interiores, em prévia na branch `cidades/ferrugal-montes` | Felipe aprovar a fase 4 |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
-| Derradeira | 3, em andamento na branch `cidades/derradeira-fortificada` | terminar a fase 3 e mostrar a Felipe |
+| Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | 4, interiores, maré, noite e som, em prévia no branch `cidades/salmoura-lacustre` | Felipe aprovar a fase 4 e o download de quatro gravações |
 | Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
 | Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
@@ -117,13 +117,13 @@ Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeri
 O mapa da província ainda desenha Ukhumar com rostos. Pessoas da prévia não têm colisão.
 
 ### Derradeira, a da Fronteira
-[DERRADEIRA-FORTIFICADA.md](DERRADEIRA-FORTIFICADA.md), [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md) · `previas/derradeira/` · nada no jogo
+[DERRADEIRA-FORTIFICADA.md](DERRADEIRA-FORTIFICADA.md), [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md), [DERRADEIRA-FASE3.md](DERRADEIRA-FASE3.md) · `previas/derradeira/` · no jogo desde 22/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Rua em declive, igreja fortificada, cemitério, paliçada, portão | Pronta |
-| 2 | Poço e estalagem com material final, dia e noite | **Espera Felipe** |
-| 3 | Cidade completa, colisão, estrada, terreno, perto de (−6950, 420) | Por fazer. Baixar os desenhos no portão, na rua, no pátio e no cemitério; achar a causa do contorno serrilhado |
+| 2 | Poço e estalagem com material final, dia e noite | Aprovada |
+| 3 | Cidade completa, colisão, estrada, terreno, perto de (−6950, 420) | Pronta no branch. **Espera Felipe** |
 | 4 | Igreja-refúgio, estalagem, gente, sino, noite de portão fechado | Por fazer |
 | 5 | Auditoria | Por fazer |
 

@@ -1,130 +1,467 @@
-/* ---------- V8.26b — DERRADEIRA: A OBRA ----------
-   Pedra escura sem teto por fora, tábua clara por dentro. A igreja é a única coisa inteira:
-   nave comprida, telhado de ardósia e a torre do sino rachado, que bate o ângelus às seis, ao
-   meio-dia e às seis da tarde, com duas notas que não combinam. O cemitério desce para a
-   névoa em fileiras: pedra para os que ficaram, cruz de pau para os que voltaram, cruz dupla
-   para os que voltaram duas vezes. Planta em 16g. */
+/* ---------- V8.42b — DERRADEIRA, A DA FRONTEIRA: A OBRA ----------
+   A cidade da prévia, construída aqui pelo mesmo código (previas/derradeira/pecas.js, fase2/leve.js e
+   fase2/vila.js), uma fatia por quadro, quando você chega perto. As fotos vêm no pacote `derradeira`;
+   nada de malha assada. A planta e a colisão estão em 16g.
+   Gerado por ferramentas/derradeira.py a partir de ferramentas/derradeira-obra.js. */
 {
-  const {ss,mix}=V8,D=V8.derradeira,{H0,IG,TORRE,CASAS,RECEBE,SINEIRO,CEM,ADRO,mundo,local,ang,UX,UZ,frente}=D,hyp=Math.hypot,R=V8.rnd(4421),r_=(a,b)=>a+(b-a)*R();
-  const {tela}=V8.oficina,madF=V8.oficina.madF;
-  const raiz=new THREE.Group();raiz.userData.keep=true;scene.add(raiz);
-  /* ================= MATÉRIA ================= */
-  const pedT=tela(512,512,(g,w,h)=>{g.fillStyle='#24221f';g.fillRect(0,0,w,h);const fi=h/7;
-    for(let j=0;j<7;j++){let x=-R()*w*.2;while(x<w){const l=w*r_(.12,.3),k=r_(.6,1),c=[92*k,88*k,80*k].map(q=>q|0);g.fillStyle=`rgb(${c})`;g.fillRect(x+3,j*fi+3,l-6,fi-5);
-        for(let n=0;n<30;n++){g.fillStyle=`rgba(${R()<.6?'30,32,26':'140,150,120'},${R()*.2})`;g.fillRect(x+3+R()*(l-8),j*fi+3+R()*(fi-8),3+R()*8,2+R()*4);}x+=l;}}});
-  pedT.repeat.set(.4,.4);
-  const ardT=tela(256,256,(g,w,h)=>{g.fillStyle='#101214';g.fillRect(0,0,w,h);const fi=h/6;for(let j=0;j<6;j++){let x=(j%2)*w/8-w/8;while(x<w){const l=w/4*r_(.85,1.1),k=r_(.6,1);g.fillStyle=`rgb(${40*k|0},${44*k|0},${50*k|0})`;g.fillRect(x+2,j*fi+1,l-4,fi*1.15);x+=l;}}});
-  ardT.repeat.set(.5,.5);
-  const pedM=new THREE.MeshStandardMaterial({map:pedT,bumpMap:pedT,bumpScale:2.4,roughness:.96,vertexColors:true});pedM.userData.v8a=true;
-  const ardM=new THREE.MeshStandardMaterial({map:ardT,bumpMap:ardT,bumpScale:2,roughness:.85,vertexColors:true,color:0x8a909a});
-  const terT=tela(256,256,(g,w,h)=>{g.fillStyle='#5a4e40';g.fillRect(0,0,w,h);for(let n=0;n<2600;n++){const k=R();g.fillStyle=`rgba(${k<.5?'40,34,28':k<.8?'110,98,80':'70,80,50'},${.15+R()*.3})`;g.fillRect(R()*w,R()*h,1+R()*5,1+R()*3);}
-    for(let n=0;n<40;n++){g.fillStyle='rgba(120,112,100,.6)';g.beginPath();g.arc(R()*w,R()*h,2+R()*5,0,7);g.fill();}});terT.repeat.set(.3,.3);
-  const terraM=new THREE.MeshStandardMaterial({map:terT,bumpMap:terT,bumpScale:1.5,roughness:1,vertexColors:true});terraM.userData.v8a=true;
-  const janM=new THREE.MeshStandardMaterial({color:0x17110c,emissive:0xffa64a,emissiveIntensity:0,roughness:.4});
-  const vitM=new THREE.MeshStandardMaterial({color:0x1a1420,emissive:0xc27a3a,emissiveIntensity:0,roughness:.3});
-  const bronzeM=new THREE.MeshStandardMaterial({color:0x6e5530,roughness:.5,metalness:.8});
-  const pretoM=new THREE.MeshBasicMaterial({color:0x060505});
-  const L={ped:[],ard:[],mad:[],terra:[],jan:[],vit:[],bro:[],preto:[]};
-  const _cx=new Map(),caixa=(w,h,d)=>{const k=[w,h,d].map(q=>q.toFixed(2)).join();let g=_cx.get(k);if(g)return g;g=new THREE.BoxGeometry(w,h,d);const uv=g.attributes.uv,dims=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let f=0;f<6;f++)for(let i=0;i<4;i++){const q=f*4+i;uv.setXY(q,uv.getX(q)*dims[f][0],uv.getY(q)*dims[f][1]);}_cx.set(k,g);return g;};
-  const RY=Math.atan2(-UX,-UZ),E_=new THREE.Euler(0,0,0,'YXZ');
-  const base=(u,v,y,ry=RY)=>{const[x,z]=mundo(u,v);return new THREE.Matrix4().makeRotationY(ry).setPosition(x,y,z);};
-  const em=(B,lx,ly,lz,rx=0,ry=0,rz=0)=>B.clone().multiply(new THREE.Matrix4().makeRotationFromEuler(E_.set(rx,ry,rz)).setPosition(lx,ly,lz));
-  const bu=(u0,u1,v0,v1,y0,y1)=>[caixa(v1-v0,y1-y0,u1-u0),base((u0+u1)/2,(v0+v1)/2,(y0+y1)/2)];
-  /* ================= CHÃO: a rua de terra batida e o adro ================= */
-  L.terra.push([...bu(-100,-10,-5.5,5.5,H0-.5,H0-.06),.8]);
-  L.terra.push([new THREE.CylinderGeometry(ADRO.r,ADRO.r,.4,24),base(ADRO.u,ADRO.v,H0-.26),.85]);
-  L.terra.push([...bu(ADRO.u,IG.u-IG.hu,IG.v-4,IG.v+4,H0-.5,H0-.05),.8]);
-  L.terra.push([...bu(CEM.porta.u-2,CEM.porta.u+2,CEM.v1,ADRO.v-ADRO.r+2,H0-.5,H0-.06),.8]);
-  /* o cruzeiro */
-  {const B=base(ADRO.u,ADRO.v,H0);L.ped.push([caixa(2.6,.6,2.6),em(B,0,.3,0),.7],[caixa(1.8,.6,1.8),em(B,0,.9,0),.75],[caixa(.45,6,.45),em(B,0,4,0),.8],[caixa(2.4,.42,.42),em(B,0,5.6,0),.8]);}
-  /* ================= AS CASCAS ================= */
-  const corpo=(w,d,h,rh)=>{const s=new THREE.Shape([new THREE.Vector2(-d/2,0),new THREE.Vector2(d/2,0),new THREE.Vector2(d/2,h),new THREE.Vector2(0,h+rh),new THREE.Vector2(-d/2,h)]);const g=new THREE.ExtrudeGeometry(s,{depth:w,bevelEnabled:false});g.translate(0,0,-w/2);g.rotateY(-Math.PI/2);return g;};
-  const dentro=[];
-  /* parede de pedra arruinada: segmentos com o topo desigual */
-  const muro=(u0,u1,v0,v1,h)=>{const lu=u1-u0,lv=v1-v0,ao=lu>lv,l=ao?lu:lv,n=Math.max(1,Math.round(l/1.6));
-    for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n,hh=h*r_(.55,1)*(R()<.12?.45:1);
-      if(ao)L.ped.push([...bu(u0+t0*lu,u0+t1*lu,v0,v1,H0-.4,H0+hh),r_(.55,.75)]);else L.ped.push([...bu(u0,u1,v0+t0*lv,v0+t1*lv,H0-.4,H0+hh),r_(.55,.75)]);}};
-  const oca=(c,a,ih,hh,pg,fn)=>{const[iu,iv]=ih,u0=c.u-iu,u1=c.u+iu,v0=c.v-iv,v1=c.v+iv,fr=frente(c);
-    const Ls=[[u0,u0+a,v0,v1,'-u'],[u1-a,u1,v0,v1,'+u'],[u0,u1,v0,v0+a,'-v'],[u0,u1,v1-a,v1,'+v']];
-    for(const q of Ls){if(q[4]!==fr){fn(...q.slice(0,4),hh);continue;}
-      if(fr[1]==='u'){fn(q[0],q[1],q[2],c.v-pg,hh);fn(q[0],q[1],c.v+pg,q[3],hh);}else{fn(q[0],c.u-pg,q[2],q[3],hh);fn(c.u+pg,q[1],q[2],q[3],hh);}}};
-  for(const c of CASAS){
-    {const[x,z]=mundo(c.u+c.du*(c.hu+1.1),c.v+c.dv*(c.hv+1.1));c.porta={x,z};}
-    oca(c,.6,[c.hu,c.hv],c.h,1.1,muro);
-    /* a casa de madeira dentro: mais baixa, telhado de tábua, a porta alinhada com o vão */
-    const[iu,iv]=c.ih,fu=c.du!==0,w=2*(fu?iv:iu),d=2*(fu?iu:iv),h=Math.min(c.h-.8,r_(3,3.6)),rh=d*.3,B=base(c.u,c.v,H0,ang(c.du,c.dv));
-    if(c.aberta){/* oca: quatro tábuas de parede e o telhado; dentro, a luz */
-      oca(c,.2,c.ih,h,.7,(u0,u1,v0,v1,hh)=>L.mad.push([...bu(u0,u1,v0,v1,H0-.1,H0+hh),r_(.75,.95)]));
-      L.mad.push([...bu(c.u-iu,c.u+iu,c.v-iv,c.v+iv,H0+h,H0+h+.12),.6]);dentro.push(c);}
-    else{L.mad.push([corpo(w,d,h,rh),B,r_(.7,.95)]);L.jan.push([caixa(.9,1.1,.06),em(B,w/4,1.7,d/2+.04),1]);}
-    if(!c.aberta)for(const s of[1,-1]){const a=Math.atan2(rh,d/2),l=hyp(d/2+.35,rh+.25);L.mad.push([caixa(w+.4,.1,l),em(B,0,h+rh/2-.05,s*(d/4+.17),s*a),r_(.45,.6)]);}
-    L.preto.push([caixa(1.3,2.2,.08),em(B,0,1.1,d/2+.03),1]);}
-  /* ================= A IGREJA ================= */
-  {const{u,v,hu,hv,h,e,porta}=IG,u0=u-hu,u1=u+hu,v0=v-hv,v1=v+hv;
-   for(const q of[[u1-e,u1,v0,v1],[u0,u1,v0,v0+e],[u0,u1,v1-e,v1],[u0,u0+e,v0,v-porta],[u0,u0+e,v+porta,v1]])L.ped.push([...bu(...q,H0-.6,H0+h),r_(.7,.8)]);
-   L.ped.push([...bu(u0,u0+e,v-porta,v+porta,H0+6.5,H0+h),.75]);
-   /* contrafortes e as janelas altas */
-   for(let k=0;k<7;k++){const uu=u0+6+k*7.5;for(const s of[-1,1]){L.ped.push([...bu(uu-.7,uu+.7,s<0?v0-1.6:v1,s<0?v0:v1+1.6,H0-.6,H0+h*.8),.62]);
-     if(k<6)L.vit.push([...bu(uu+2.6,uu+4.6,s<0?v0-.06:v1-.02,s<0?v0+.02:v1+.06,H0+8,H0+15),1]);}}
-   /* o telhado: duas águas de ardósia; a empena da frente fecha em pedra */
-   const B=base(u,v,H0,ang(-1,0)),rh=hv*.9;
-   for(const s of[-1,1])L.ped.push([corpo(e,2*hv,.01,rh),em(B,0,h-.01,s*(hu-e/2),0,Math.PI/2,0),.72]);
-   {const a=Math.atan2(rh,hv),l=hyp(hv+.8,rh+.5);for(const s of[1,-1])L.ard.push([caixa(l,.3,2*hu+1.4),em(B,s*(hv/2+.35),h+rh/2,0,0,0,-s*a),.9]);L.ard.push([caixa(.5,.4,2*hu+1.6),em(B,0,h+rh+.15,0),.7]);}
-   /* a rosácea sobre a porta e a porta de duas folhas, sempre aberta */
-   L.vit.push([new THREE.CircleGeometry(2.6,20),em(B,0,h-4.5,hu+.03),1]);
-   for(const s of[-1,1])L.mad.push([caixa(.18,6.3,porta),base(u0-porta/2-.1,v+s*(porta+porta/2-.2),H0+3.15),.5]);
-   L.ped.push([...bu(u0+e,u1-e,v0+e,v1-e,H0-.4,H0+.04),.5]);/* o lajedo da nave */
-   /* dentro: bancos em fila, o altar no fundo, sete velas */
-   for(let k=0;k<9;k++)for(const s of[-1,1])L.mad.push([...bu(u0+8+k*4.4,u0+8.5+k*4.4,v+s*1.8,v+s*(hv-2),H0+.4,H0+.5),.55],[...bu(u0+8.9+k*4.4,u0+9.05+k*4.4,v+s*1.8,v+s*(hv-2),H0+.5,H0+1.3),.55]);
-   L.ped.push([...bu(u1-6,u1-3.6,v-3,v+3,H0,H0+1.1),.85],[...bu(u1-7,u1-1.2,v-5,v+5,H0-.2,H0+.25),.7]);
-   for(let k=0;k<7;k++)L.jan.push([caixa(.08,.5,.08),base(u1-4.8,v-2.4+k*.8,H0+1.35),1]);}
-  /* a torre: quadrada, o campanário aberto e a agulha; o sino rachado à vista */
-  let sinoM=null;
-  {const t=TORRE,B=base(t.u,t.v,H0,ang(-1,0)),l=t.l,hb=t.h-12;
-   L.ped.push([caixa(l,hb,l),em(B,0,hb/2-.6,0),.66]);
-   for(const[x,z]of[[-1,-1],[-1,1],[1,-1],[1,1]])L.ped.push([caixa(1.4,6,1.4),em(B,x*(l/2-.7),hb+3,z*(l/2-.7)),.7]);
-   L.ped.push([caixa(l+.6,.8,l+.6),em(B,0,hb+6.4,0),.72]);
-   L.ard.push([new THREE.ConeGeometry(l*.72,t.h-hb-6.4+8,4,1),em(B,0,hb+6.8+(t.h-hb-6.4+8)/2,0,0,Math.PI/4),1]);
-   for(let y=6;y<hb-4;y+=6)L.preto.push([caixa(.6,1.8,.08),em(B,0,y,l/2+.02),1]);
-   sinoM=new THREE.Mesh(new THREE.LatheGeometry([[.03,1.9],[.55,1.85],[.9,1.5],[1.0,.8],[1.25,.15],[1.45,0],[1.3,-.03],[.9,.4],[0,1.8]].map(p=>new THREE.Vector2(p[0],p[1])),20),bronzeM);
-   sinoM.applyMatrix4(em(B,0,hb+1.4,0));raiz.add(sinoM);
-   /* a racha: uma lasca escura de cima a baixo */
-   L.preto.push([caixa(.08,1.6,.06),em(B,.55,hb+2.2,-.85,0,0,.25),1]);}
-  /* ================= O CEMITÉRIO ================= */
-  {const{u0,u1,v0,v1,porta:p}=CEM;
-   for(const q of[[u0,u1,v0-.35,v0+.35],[u0-.35,u0+.35,v0,v1],[u1-.35,u1+.35,v0,v1],[u0,p.u-p.l,v1-.35,v1+.35],[p.u+p.l,u1,v1-.35,v1+.35]])L.ped.push([...bu(...q,H0-1.6,H0+.9),.55]);
-   for(const s of[-1,1])L.ped.push([...bu(p.u+s*p.l-.4,p.u+s*p.l+.4,v1-.4,v1+.4,H0-1.6,H0+2.2),.6]);
-   /* fileiras: as de perto são pedra, as do fundo são pau, e as últimas, cruz dupla */
-   let n=0;for(let v=v1-4;v>v0+2;v-=3.1)for(let u=u0+3;u<u1-2;u+=2.4+r_(0,.8)){if(Math.abs(u-p.u)<2.2&&v>v1-30)continue;if(R()<.12)continue;
-     const t=(v1-v)/(v1-v0),y=H0-1.2*ss(v1+4,v1-4,v),B=base(u,v,y,ang(-1,0)+r_(-.12,.12)),inc=r_(-.1,.1);n++;
-     if(t<.45&&R()<.75){const hh=r_(.7,1.3);L.ped.push([caixa(.9,hh,.22),em(B,0,hh/2-.1,0,inc,0,r_(-.06,.06)),r_(.5,.75)]);}
-     else{const hh=r_(1.1,1.6),dup=t>.75&&R()<.6;L.mad.push([caixa(.12,hh,.12),em(B,0,hh/2-.1,0,inc,0,0),.45],[caixa(.6,.1,.1),em(B,0,hh*.72,0,inc,0,0),.45]);if(dup)L.mad.push([caixa(.45,.1,.1),em(B,0,hh*.52,0,inc,0,0),.45]);}
-     L.terra.push([caixa(.9,.12,1.8),em(B,0,0,.9),.7]);}
-   D.covas=n;}
-  /* ================= JUNTAR ================= */
-  for(const[k,m]of[['ped',pedM],['ard',ardM],['mad',madF],['terra',terraM],['jan',janM],['vit',vitM],['bro',bronzeM],['preto',pretoM]])if(L[k].length){const o=V8.junta(L[k],m,'derradeira');scene.remove(o);o.userData.keep=true;raiz.add(o);}
-  const luzD=new THREE.PointLight(0xffb060,0,14,1.6);raiz.add(luzD);
-  const luzI=new THREE.PointLight(0xffc27a,0,40,1.4);{const[x,z]=mundo(IG.u+IG.hu-6,IG.v);luzI.position.set(x,H0+4,z);}raiz.add(luzI);
-  /* ================= A CASA DE RECEBER ================= */
-  {const c=RECEBE,[x,z]=mundo(c.u,c.v),sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */D.receber=c;
-   addInteract('vila',x,z,3.4,'Pedir curativo',()=>{if(D.curou===(gameDay||1))return flashPrompt('Já curaram você hoje. Amanhã, se voltar.');D.curou=gameDay||1;player.hp=player.maxHp;showDialogue('A Casa de Receber','Lavam a ferida com água de chuva e amarram com pano limpo. Não perguntam de onde você vem, só se é a primeira vez. «Da segunda em diante, a gente anota.»');},{cond:()=>D.dentro===c});
-   {addInteract('vila',x,z,3.4,'Trocar cobre por almas',()=>flashPrompt(sis.trocarMoeda('alma',3,true)),{cond:()=>D.dentro===c});
-     addInteract('vila',x,z,3.4,'Trocar as almas',()=>flashPrompt(sis.trocarMoeda('alma',player.moedas.alma||0,false)),{cond:()=>D.dentro===c&&(player.moedas.alma||0)>0});}}
-  {const[x,z]=mundo(IG.u+IG.hu-5,IG.v);addInteract('vila',x,z,3.2,'Pedir a bênção',()=>{if(D.bencao===(gameDay||1))return flashPrompt('A bênção é uma por dia.');D.bencao=gameDay||1;showDialogue('O altar','Não tem padre. Quem abençoa é quem está de pé, e hoje é você que está. Alguém atrás põe a mão no seu ombro e diz o seu nome, certo, sem nunca ter ouvido.');V8.lembra&&V8.lembra('custodia','recebeu a bênção de pé',1);},{cond:()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>IG.u&&Math.abs(v-IG.v)<IG.hv;}});}
-  {const[x,z]=mundo(ADRO.u,ADRO.v);addInteract('vila',x,z,3.4,'Ler o cruzeiro',()=>showDialogue('O cruzeiro','No pé da cruz: «Saímos juntos. Chegamos aqui. Daqui ninguém passou.» Embaixo, mais recente, a giz: «A porta fica aberta. Para todos.» E alguém sublinhou «todos» duas vezes.'));}
+  const {ss,mix}=V8,D=V8.derradeira,{K,DH,mundo,local,IG,TORRE,CASAS,RECEBE,ADRO}=D,hyp=Math.hypot;
+  const raiz=new THREE.Group();raiz.name='derradeira';raiz.userData.keep=true;raiz.position.set(D.F.x,DH,D.F.z);raiz.rotation.y=Math.atan2(-D.UZ,D.UX);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);D.obra=raiz;
+  const folga=()=>new Promise(r=>setTimeout(r,0));let ATIVO=null;
+  /* ================= PEÇAS (previas/derradeira/pecas.js) ================= */
+  const PC=(()=>{const {ss,mix,noise,fbm}=K;
+let sem=5501;const R=()=>{sem=(sem*16807)%2147483647;return(sem-1)/2147483646;},r_=(a,b)=>a+(b-a)*R();
+const m4=(x,y,z,ry=0,rx=0,rz=0,s=1)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,'YXZ')),typeof s==='number'?new THREE.Vector3(s,s,s):s);
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const geo=(P,U,I)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U||new Array(P.length/3*2).fill(0),2));if(I)g.setIndex(I);g.computeVertexNormals();return g;};
+/* parede com vãos de verdade: contorno, furos {x,y,w,h,arco} e espessura; a face de fora fica em z=0 */
+const parede=(P,furos,esp)=>{const s=new THREE.Shape(P.map(p=>new THREE.Vector2(p[0],p[1])));for(const f of furos){const h=new THREE.Path(),a=f.w/2,k=f.arco??0;h.moveTo(f.x-a,f.y);h.lineTo(f.x+a,f.y);h.lineTo(f.x+a,f.y+f.h-k);if(k>a*1.05){h.quadraticCurveTo(f.x+a*.95,f.y+f.h-k*.3,f.x,f.y+f.h);h.quadraticCurveTo(f.x-a*.95,f.y+f.h-k*.3,f.x-a,f.y+f.h-k);}else if(k>0){for(let i=1;i<8;i++){const t=i/8*Math.PI;h.lineTo(f.x+a*Math.cos(t),f.y+f.h-k+k*Math.sin(t));}h.lineTo(f.x-a,f.y+f.h-k);}else h.lineTo(f.x-a,f.y+f.h);h.closePath();s.holes.push(h);}
+  const g=new THREE.ExtrudeGeometry(s,{depth:esp,bevelEnabled:false,curveSegments:5});g.translate(0,0,-esp);return g;};
+/* tábua de pé, com ponta roída */
+const tabua=(w,h,e=.045,roi=.05)=>{const n=4,P=[],U=[],I=[],ox=R()*5,oy=R()*5;const y=[];for(let i=0;i<=n;i++)y.push(h-R()*roi);const L=[[-w/2,0],[w/2,0]];for(let i=n;i>=0;i--)L.push([-w/2+w*i/n,y[i]]);
+  const s=new THREE.Shape(L.map(p=>new THREE.Vector2(...p))),g=new THREE.ExtrudeGeometry(s,{depth:e,bevelEnabled:false});g.translate(0,0,-e/2);const p=g.attributes.position,u=g.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,ox+(p.getX(i)+p.getZ(i))*1.3,oy+p.getY(i)*.42);return g;};
+/* tronco de paliçada: afina, entorta, ponta talhada em faces */
+const tronco=(h,r,seg=9)=>{const P=[],U=[],I=[],n=6,bx=(R()-.5)*.16,bz=(R()-.5)*.16,ox=R()*4;const ab=[];for(let j=0;j<seg;j++)ab.push(.88+R()*.24);const an=[];for(let i=0;i<=n;i++)an.push([i/n*(h-r*3.4),1-.16*i/n]);an.push([h-r*3.3,.80],[h-r*.5,.20],[h,.02]);
+  for(const[y,k]of an){const t=y/h,cx=bx*Math.sin(t*2.6),cz=bz*Math.sin(t*2.1);for(let j=0;j<=seg;j++){const a=j/seg*6.2832,q=r*k*(k<.85&&y>h-r*3.4?1:ab[j%seg]);P.push(cx+Math.cos(a)*q,y,cz+Math.sin(a)*q);U.push(ox+j/seg*.9,y*.5);}}
+  for(let i=0;i<an.length-1;i++)for(let j=0;j<seg;j++){const p=i*(seg+1)+j;I.push(p,p+seg+1,p+1,p+1,p+seg+1,p+seg+2);}return geo(P,U,I);};
+/* pedra lascada */
+const pedra=(s=1)=>{const g=new THREE.IcosahedronGeometry(1,1),p=g.attributes.position,o=R()*50;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.70+.55*noise(x*1.6+o,y*1.6+z*1.3+o);const q=v=>Math.sign(v)*Math.pow(Math.abs(v),.72);p.setXYZ(i,q(x)*k*s,q(y)*k*s,q(z)*k*s);}g.computeVertexNormals();return g;};
+/* lápides: contorno talhado, face que não é plana, base enterrada */
+/* cunhal: bloco aparelhado, quina gasta */
+const lapide=t=>{const w=.62+R()*.18,h=.95+R()*.35,C=[];const k=8;C.push([-w/2,-.35],[w/2,-.35],[w/2,h*.72]);
+  if(t===0)for(let i=0;i<=k;i++){const a=i/k*Math.PI;C.push([w/2*Math.cos(a),h*.72+h*.28*Math.sin(a)]);}
+  else if(t===1){C.push([w*.36,h*.74],[w*.30,h*.86]);for(let i=1;i<k;i++){const a=i/k*Math.PI;C.push([w*.30*Math.cos(a),h*.84+h*.18*Math.sin(a)]);}C.push([-w*.30,h*.86],[-w*.36,h*.74]);}
+  else if(t===2)C.push([w/2,h*.80],[w*.08,h],[-w*.2,h*.90],[-w/2,h*.83]);
+  else C.push([w*.44,h*.88],[w*.12,h*.70],[-w*.18,h*.76],[-w*.4,h*.52]);/* quebrada */C.push([-w/2,h*(t===3?.5:.72)]);
+  const g=new THREE.ExtrudeGeometry(new THREE.Shape(C.map(p=>new THREE.Vector2(...p))),{depth:.13,bevelEnabled:true,bevelThickness:.025,bevelSize:.022,bevelSegments:1,curveSegments:4});g.translate(0,0,-.065);const p=g.attributes.position,o=R()*30;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),q=noise(x*5+o,y*5)-.5;p.setZ(i,p.getZ(i)*(1+q*.5)+q*.02);p.setX(i,x+q*.03);}g.computeVertexNormals();return g;};
+/* telha plana de ponta arredondada, a "solzi" saxônica: aba, ponta e espessura */
+/* tubo por pontos, para galho e corda */
+const tubo=(A,r0,r1,seg=6)=>{const P=[],U=[],I=[];let L=0;for(let i=0;i<A.length;i++){const d=(A[Math.min(i+1,A.length-1)]).clone().sub(A[Math.max(0,i-1)]).normalize(),x=(Math.abs(d.y)>.9?V(1,0,0):V(0,1,0)).cross(d).normalize(),y=d.clone().cross(x),r=mix(r0,r1,i/(A.length-1));if(i)L+=A[i].distanceTo(A[i-1]);for(let j=0;j<=seg;j++){const a=j/seg*6.2832;P.push(A[i].x+(x.x*Math.cos(a)+y.x*Math.sin(a))*r,A[i].y+(x.y*Math.cos(a)+y.y*Math.sin(a))*r,A[i].z+(x.z*Math.cos(a)+y.z*Math.sin(a))*r);U.push(j/seg*.8,L*.5);}}
+  for(let i=0;i<A.length-1;i++)for(let j=0;j<seg;j++){const p=i*(seg+1)+j;I.push(p,p+1,p+seg+1,p+1,p+seg+2,p+seg+1);}return geo(P,U,I);};
+const arvore=()=>{const G=[];const galho=(o,d,l,r,n)=>{const A=[o.clone()],D=d.clone(),k=n>2?6:4;let p=o.clone();for(let i=0;i<k;i++){D.add(V((R()-.5)*.55,(R()-.42)*.40,(R()-.5)*.55)).normalize();p=p.clone().addScaledVector(D,l/k);A.push(p);if(n>0&&i>=(n>3?2:0)&&R()<(n>2?.95:.8)){const e=D.clone().add(V((R()-.5)*2.2,R()*.5-.05,(R()-.5)*2.2)).normalize();galho(p,e,l*(.50+R()*.26),mix(r,r*.4,i/k)*.60,n-1);}}G.push(tubo(A,r,r*.35,n>2?7:n>1?5:3));};galho(V(0,-.3,0),V((R()-.5)*.3,1,(R()-.5)*.3).normalize(),5.2,.34,4);return G;};
+    return{R,r_,V,geo,m4,noise,fbm,parede,tabua,tronco,pedra,lapide,tubo,arvore};})();
+  /* ================= MATERIAIS, JUNÇÃO E NÍVEL DE DETALHE (fase2/leve.js) ================= */
+  const LV=(()=>{const {R,V,geo,m4,noise}=PC,{base}=K;
+/* Derradeira, fase 2: materiais finais e peças leves. A forma vem de ../pecas.js; aqui mudam material, junção e nível de detalhe. */
+/* ================= FOTOS ================= */
+const TL=new THREE.TextureLoader();
+const foto=(url,cor,vez=0)=>new Promise((ok,nao)=>TL.load(url+(vez?'?'+vez:''),t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(cor)t.colorSpace=THREE.SRGBColorSpace;ok(t);},undefined,()=>vez<6?setTimeout(()=>foto(url,cor,vez+1).then(ok,nao),300):nao(new Error('foto '+url))));
+/* ruído assado: uma leitura de textura no lugar de dezenas de contas por ponto. R: liso, G: três oitavas */
+const ruido=()=>{const n=256,d=new Uint8Array(n*n*4),t=[16,32,64].map((p,k)=>{const a=new Float32Array(p*p);let s=77+k*131;for(let i=0;i<a.length;i++){s=(s*16807)%2147483647;a[i]=s/2147483647;}return(x,y)=>{x*=p;y*=p;const i=Math.floor(x),j=Math.floor(y);let f=x-i,g=y-j;f=f*f*(3-2*f);g=g*g*(3-2*g);const q=(a_,b_)=>a[((b_%p+p)%p)*p+((a_%p+p)%p)];return(q(i,j)*(1-f)+q(i+1,j)*f)*(1-g)+(q(i,j+1)*(1-f)+q(i+1,j+1)*f)*g;};});
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=i/n,y=j/n,k=(j*n+i)*4,a=t[0](x,y);d[k]=a*255;d[k+1]=(a*.5+t[1](x,y)*.28+t[2](x,y)*.22)*255;d[k+3]=255;}
+  const T=new THREE.DataTexture(d,n,n);T.wrapS=T.wrapT=THREE.RepeatWrapping;T.magFilter=THREE.LinearFilter;T.minFilter=THREE.LinearMipmapLinearFilter;T.generateMipmaps=true;T.needsUpdate=true;return T;};
+/* ================= MATERIAIS =================
+   Três materiais fazem quase toda a cidade: parede, misto (madeira, casca, ferro, escuro, vidro, bronze, papel) e telha. aK diz qual é qual, e tudo se junta num desenho só. */
+const M={},T={};
+/* giro da raiz da cidade no jogo; na prévia, nenhum */
+const GIRO={value:new THREE.Matrix3()};
+const CAB=`varying vec3 vMun;varying vec3 vNm;varying float vPe;varying vec3 vSem;varying float vK;uniform sampler2D fR;
+ vec2 nq;vec2 pj(vec3 p){return p.xz*.0625+nq*p.y*.0625;}
+ float mn(vec3 p){return texture2D(fR,pj(p)).r;}float fb(vec3 p){return texture2D(fR,pj(p)).g;}
+ vec2 qq;vec3 nT,nB_,tn;uniform mat3 uG;`;
+const PLANO=`{vec3 an=abs(vNm);vec3 w=vMun+vSem;if(an.y>.72){qq=vec2(w.x,-w.z);nT=vec3(1,0,0);nB_=vec3(0,0,-1);}else if(an.x>an.z){qq=vec2(w.z,w.y);nT=vec3(0,0,1);nB_=vec3(0,1,0);}else{qq=vec2(w.x,w.y);nT=vec3(1,0,0);nB_=vec3(0,1,0);}}`;
+const mat=(o,{sam={},uv=false,sem=0,chave,corpo,emi,relevo=true})=>{const m=new THREE.MeshStandardMaterial({roughness:.95,metalness:0,vertexColors:true,...o});m.defines={...(m.defines||{}),USE_UV:''};
+  m.onBeforeCompile=s=>{s.uniforms.fR={value:T.ruido};s.uniforms.uG=GIRO;for(const k in sam)s.uniforms[k]=sam[k].value!==undefined?sam[k]:{value:sam[k]};
+   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aPe;varying vec3 vMun;varying vec3 vNm;varying float vPe;varying vec3 vSem;varying float vK;').replace('#include <begin_vertex>',`#include <begin_vertex>
+    {vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;vSem=vec3(0.);
+    #ifdef USE_INSTANCING
+     wq=instanceMatrix*wq;{mat3 im=mat3(instanceMatrix);wn=im*(wn/vec3(dot(im[0],im[0]),dot(im[1],im[1]),dot(im[2],im[2])));}vec3 ip=instanceMatrix[3].xyz;vSem=fract(sin(vec3(dot(ip,vec3(12.9,78.2,3.1)),dot(ip,vec3(39.3,11.1,7.7)),dot(ip,vec3(5.3,41.7,19.1))))*437.5)*${sem.toFixed(1)};
+    #endif
+    vMun=wq.xyz;vNm=normalize(wn);vPe=aPe;vK=color.a*8.;vColor=vec4(vColor.rgb*2.55,1.);}`);
+   const decl=Object.keys(sam).map(k=>`uniform ${sam[k].isTexture?'sampler2D':'float'} ${k};`).join('');
+   s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+CAB+decl).replace('#include <color_fragment>','#include <color_fragment>\nfloat rg=roughness,nk=1.;tn=vec3(0.,0.,1.);{vec3 an=abs(vNm);float jj=(texture2D(fR,vec2(vMun.x-(vNm.x*vNm.z<0.?-1.:1.)*vMun.z,vMun.y*1.4)*.045).r-.5)*.4;nq=an.y>.72?vec2(.6,.75):an.x+jj>an.z?vec2(1.,0.):vec2(0.,1.);}/* ruído sem esticar: a altura entra no eixo que a parede não usa */'+(uv?'qq=vUv;':PLANO)+corpo)
+    .replace('#include <roughnessmap_fragment>','float roughnessFactor=clamp(rg,.04,1.);')
+    .replace('#include <emissivemap_fragment>',emi||'')
+    .replace('#include <normal_fragment_maps>',!relevo?'':uv?`{vec3 t=tn;t.xy*=nk;vec3 dx=dFdx(vMun),dy=dFdy(vMun);vec2 ux=dFdx(vUv),uy=dFdy(vUv);vec3 wn=normalize(vNm)*(gl_FrontFacing?1.:-1.);vec3 tt=dx*uy.y-dy*ux.y;tt=length(tt)>1e-9?normalize(tt-wn*dot(tt,wn)):vec3(1,0,0);vec3 bb=cross(wn,tt);if(dot(wn,wn)>.5)normal=normalize(mat3(viewMatrix)*uG*(tt*t.x+bb*t.y+wn*max(t.z,.2)));}`
+      :`{vec3 t=tn;t.xy*=nk;vec3 wn=normalize(vNm);vec3 tt=normalize(nT-wn*dot(nT,wn)),bb=normalize(nB_-wn*dot(nB_,wn));normal=normalize(mat3(viewMatrix)*uG*(tt*t.x+bb*t.y+wn*max(t.z,.2)));}`);};
+  m.customProgramCacheKey=()=>'derradeira_'+chave;return m;};
+const VID={value:.55};
+const fazMateriais=async()=>{T.ruido=ruido();
+  const L={roD:[V8_TEX.rock_wall_08_diff,1],roN:[V8_TEX.rock_wall_08_nor_gl],caD:[V8_TEX.bark_brown_02_diff,1],caN:[V8_TEX.bark_brown_02_nor_gl],maD:[V8_TEX.madeira_diff,1],maN:[V8_TEX.madeira_nor],grD:[V8_TEX.aerial_grass_rock_diff,1],meD:[V8_TEX.megalito_diff,1],reD:[ATIVO.rough_plaster_broken_diff,1],reN:[ATIVO.rough_plaster_broken_nor_gl],teD:[ATIVO.clay_roof_tiles_03_diff,1],teN:[ATIVO.clay_roof_tiles_03_nor_gl],laD:[ATIVO.brown_mud_03_diff,1],laN:[ATIVO.brown_mud_03_nor_gl],laR:[ATIVO.brown_mud_03_rough]};
+  await Promise.all(Object.entries(L).map(async([k,a])=>T[k]=await foto(...a)));
+  /* parede: reboco em foto, caiado; a caiação cai em placas e mostra a alvenaria. aK 0 cal, 1 cal velha, 2 ocre */
+  M.parede=mat({},{sam:{fD:T.roD,fN:T.roN,fP:T.reD,fPN:T.reN},chave:'par',corpo:`
+    float k1=step(.5,vK)*step(vK,1.5),k2=step(1.5,vK);float a=fb(vMun*.34+vec3(2.)),b=fb(vMun*1.7),c=mn(vMun*9.);
+    vec2 q1=qq/2.35,q2=qq.yx*vec2(1.,-1.)/3.9+.37;float tr=smoothstep(.40,.60,fb(vMun*.62+vec3(11.)));vec3 r1=mix(texture2D(fP,q1).rgb,texture2D(fP,q2).rgb,tr);float lp=dot(r1,vec3(.33,.45,.22));
+    vec3 ft=texture2D(fD,qq/2.6).rgb;float lu=dot(ft,vec3(.33,.45,.22));
+    float pe=smoothstep(2.6,.15,vPe+b*1.2);float q=a*.62+b*.28+c*.06+pe*.17+(.22-lp)*.16-mix(mix(.105,.035,k1),.10,k2);float cai=smoothstep(.488,.502,q),bd=smoothstep(.452,.488,q)*(1.-cai);
+    vec3 ped=ft*vec3(.92,.86,.76)*(.72+.5*b);vec3 tij=mix(vec3(.17,.10,.07),vec3(.24,.145,.10),mn(vMun*vec3(4.,11.,4.)));float jt=smoothstep(.0,.12,abs(fract(vMun.y*6.2+.5)-.5)-.06);ped=mix(ped,tij*(.45+1.65*lu)*mix(.6,1.,jt),smoothstep(.60,.64,fb(vMun*.55+vec3(31.)))*.8);
+    vec3 ti=mix(mix(vec3(.50,.475,.415),vec3(.43,.405,.35),k1),vec3(.40,.325,.215),k2);vec3 cr=r1/max(lp,.02);vec3 cl=ti*mix(vec3(1.),cr,.30)*(.40+2.55*lp)*(.74+.52*b);
+    float esc=smoothstep(.50,.78,mn(vMun*vec3(3.1,.16,3.1)+5.))*.40*smoothstep(.46,.66,fb(vMun*vec3(.37,.21,.37)+23.));cl*=1.-esc;cl=mix(cl,cl*vec3(.72,.62,.47),smoothstep(.48,.72,fb(vMun*.8+vec3(17.)))*.55);cl=mix(cl,vec3(.115,.105,.078)*(.4+3.*lp),pe*.66);cl*=1.-.42*bd;
+    diffuseColor.rgb*=mix(cl,ped*mix(1.,.55,pe),cai);rg=mix(.94,.88,cai);tn=mix(texture2D(fPN,q1).xyz,texture2D(fN,qq/2.6).xyz,cai)*2.-1.;nk=mix(1.15*(1.-tr*.7)+bd,1.25,cai);`});
+  M.rocha=mat({},{sam:{fD:T.roD,fN:T.roN,fE:T.meD,fL:T.reN,fM:T.laD,fMN:T.laN},sem:3,chave:'roc',corpo:`float b=fb(vMun*.9),c=fb(vMun*.23+5.);vec3 ft=texture2D(fD,qq/2.1).rgb;float lu=dot(ft,vec3(.33,.45,.22));
+    if(vK<.5){diffuseColor.rgb*=mix(ft,vec3(lu),.25)*vec3(.80,.77,.70)*(.55+.75*b);float mu=smoothstep(.50,.68,c+.25*vNm.y);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.070,.076,.040)*(.5+2.5*lu),mu*.58);nk=1.35;}
+    else if(vK>1.5){/* pedra solta: grão e trinca de foto, sem junta de alvenaria */float l1=dot(texture2D(fM,qq/.95).rgb,vec3(.33,.45,.22)),l2=dot(texture2D(fD,qq/3.4).rgb,vec3(.33,.45,.22)),d=fb(vMun*2.7),t=mn(vMun*.8+11.);float le=l1*.75+l2*.55;diffuseColor.rgb*=mix(vec3(.86,.81,.71),vec3(.74,.66,.55),t)*le*(.45+.85*d);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.070,.076,.040)*(.25+5.*le),smoothstep(.50,.68,c+.25*vNm.y)*.5);nk=1.7;}
+    else{float le=dot(texture2D(fE,qq/1.1).rgb,vec3(.33));float d=fb(vMun*2.1);diffuseColor.rgb*=vec3(.165,.158,.135)*(.45+1.1*le)*(.34+1.1*d);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.19,.185,.13),smoothstep(.50,.80,fb(vMun*5.+3.))*.30);nk=.7;}
+    tn=(vK<.5?texture2D(fN,qq/2.1).xyz:vK>1.5?texture2D(fMN,qq/.95).xyz:texture2D(fL,qq/1.2).xyz)*2.-1.;rg=.90;`});
+  /* misto: 0 madeira, 1 casca, 2 ferro, 3 escuro, 4 vidro aceso, 5 vidro apagado, 6 bronze, 7 papel e pano */
+  M.misto=mat({side:THREE.DoubleSide},{sam:{fD:T.maD,fN:T.maN,fC:T.caD,fCN:T.caN,uV:VID},uv:true,chave:'mis',corpo:`float b=fb(vMun*.7),c=mn(vMun*vec3(5.,.6,5.));
+    if(vK<.5){vec3 ft=texture2D(fD,qq).rgb;float lu=dot(ft,vec3(.33,.45,.22));diffuseColor.rgb*=mix(ft,vec3(lu)*vec3(1.05,.98,.88),.72)*(.42+.62*b)*(.75+.4*c)*mix(.45,1.,smoothstep(.0,.9,vPe+b*.3));rg=.88;nk=1.35;tn=texture2D(fN,qq).xyz*2.-1.;}
+    else if(vK<1.5){vec3 ft=texture2D(fC,qq).rgb;float lu=dot(ft,vec3(.33,.45,.22));diffuseColor.rgb*=mix(ft,vec3(lu)*vec3(1.02,.93,.82),.62)*(.46+.72*b);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.045,.05,.025),smoothstep(.9,.0,vPe)*.55);rg=.93;nk=1.4;tn=texture2D(fCN,qq).xyz*2.-1.;}
+    else if(vK<2.5){float d=fb(vMun*5.);diffuseColor.rgb*=mix(vec3(.035,.033,.032),vec3(.12,.055,.028),smoothstep(.45,.72,d));rg=.55+.3*d;}
+    else if(vK<3.5){diffuseColor.rgb*=vec3(.006,.005,.005);rg=1.;}else if(vK<4.5){diffuseColor.rgb=vec3(.02,.014,.008);rg=.35;}else if(vK<5.5){diffuseColor.rgb*=vec3(.011,.013,.015);rg=.2;}
+    else if(vK<6.5){diffuseColor.rgb*=mix(vec3(.16,.115,.055),vec3(.09,.12,.09),smoothstep(.45,.65,fb(vMun*2.5)));rg=.5;}else{diffuseColor.rgb*=(.55+.7*fb(vMun*3.))*(.7+.5*mn(vMun*60.));}`,
+    emi:'if(vK>3.5&&vK<4.5)totalEmissiveRadiance+=vec3(1.,.40,.10)*uV*.62*(.10+.95*smoothstep(.25,.75,fb(vMun*2.3)))*vColor.rgb;'});
+  M.telha=mat({side:THREE.DoubleSide},{sam:{fD:T.teD,fN:T.teN},uv:true,chave:'tel',corpo:`vec3 ft=texture2D(fD,qq).rgb;float lu=dot(ft,vec3(.33,.45,.22));float b=fb(vMun*1.1),c=fb(vMun*.27+9.),v=mn(vMun*.9+20.);
+    float li=floor((1.006-qq.y)*8.),fu=qq.x*12.-.5*mod(li,2.),ci=floor(fu),fx=abs(fract(fu)-.5);float az=fract(sin(dot(vec2(ci,li),vec2(12.99,78.23)))*4375.5),lon=clamp(1.-fwidth(fu)*1.6,0.,1.);
+    float jt=smoothstep(.40,.49,fx)*lon;vec3 co=mix(ft,vec3(lu),.50+.25*step(.8,az))*mix(1.,.52+.95*az,.35+.65*lon)*(1.-.62*jt)*mix(vec3(.92,.78,.68),vec3(.62,.60,.60),smoothstep(.35,.75,v))*(.50+.72*b);float mu=smoothstep(.50,.70,c*.7+b*.35);co=mix(co,vec3(.060,.066,.034)*(.4+4.*lu),mu*.70);diffuseColor.rgb*=co*1.12;rg=.80+.14*b;tn=texture2D(fN,qq).xyz*2.-1.;nk=1.25;`});
+  /* chão: lama em foto (cor, relevo e aspereza), mato ralo e poça. Cor do vértice: r lama, g poça, b sombra */
+  M.chao=mat({},{sam:{fD:T.laD,fN:T.laN,fA:T.laR,fG:T.grD},chave:'chao',corpo:`if(vK<.99&&vK<.04+.92*(fb(vec3(vMun.x*.7,2.,vMun.z*.7))*.6+fb(vec3(vMun.x*3.1,4.,vMun.z*3.1))*.4))discard;vec3 K=vColor.rgb;float a=fb(vec3(vMun.x*.16,3.,vMun.z*.16)),b=fb(vec3(vMun.x*.9,1.,vMun.z*.9)),c=fb(vec3(vMun.x*3.7,1.,vMun.z*3.7));
+    vec2 q1=vMun.xz/1.3,q2=vMun.zx/2.1+.31;float tr=smoothstep(.38,.62,fb(vec3(vMun.x*.45,7.,vMun.z*.45)));vec3 ft=mix(texture2D(fD,q1).rgb,texture2D(fD,q2).rgb,tr);float ap=mix(texture2D(fA,q1).g,texture2D(fA,q2).g,tr);
+    vec3 gr=mix(texture2D(fG,vMun.xz/3.1).rgb,texture2D(fG,vMun.zx/7.3).rgb,.45);gr=mix(gr,texture2D(fG,vMun.xz/3.1,9.).rgb*(.55+.9*fb(vec3(vMun.x*.031,5.,vMun.z*.031))),smoothstep(.04,.30,length(fwidth(vMun.xz))));gr=mix(gr,vec3(dot(gr,vec3(.33))),.5)*vec3(.60,.585,.42)*(.45+.75*a);
+    vec3 la=mix(ft,vec3(dot(ft,vec3(.33))),.25)*vec3(.60,.55,.49)*(.50+.70*b);float m=smoothstep(.36,.60,K.r+(b-.5)*.55+(c-.5)*.25);vec3 co=mix(gr,la,m);float um=m*K.r;float mo=um*smoothstep(.44,.72,b*.75+c*.25+.13-ap*.16);co*=mix(1.,.58,mo);rg=mix(.96,mix(.88,.46,mo),um);
+    float p=smoothstep(.685,.735,K.g*.45+b*.42+a*.18);float bo=smoothstep(.62,.70,K.g*.45+b*.42+a*.18)*(1.-p);co*=1.-.35*bo;rg=mix(rg,.38,bo);co=mix(co,vec3(.020,.018,.014),p*.86);rg=mix(rg,.07,p);co*=mix(vec3(1.),vec3(1.95,2.02,1.75),smoothstep(.98,.10,vK)*(1.-m));/* na borda, o tom do pasto da ilha */diffuseColor.rgb=co*K.b;tn=texture2D(fN,q1).xyz*2.-1.;tn.y*=-1.;nk=mix(.35,.85,um)*(1.-p*.97)*(1.-tr*.45);`});
+  const st=(o)=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,...o});m.color.multiplyScalar(2.55);return m;};
+  M.agua=st({color:0x0b0c09,roughness:.06,normalMap:T.roN,normalScale:new THREE.Vector2(.03,.03)});M.gente=st({roughness:.92,color:0x9a948c});M.gente.color.multiplyScalar(1/2.55);M.corvo=st({color:0x08080a,roughness:.6,side:THREE.DoubleSide});M.mato=st({roughness:1,side:THREE.DoubleSide});M.chama=st({color:0x120c06,emissive:0xffa040,emissiveIntensity:7});
+  for(const[n,m,k]of[['cal','parede',0],['calVelha','parede',1],['ocre','parede',2],['pedra','rocha',0],['lapide','rocha',1],['seixo','rocha',2],['mad','misto',0],['tronco','misto',1],['ferro','misto',2],['breu','misto',3],['vidro','misto',4],['apagado','misto',5],['bronze','misto',6],['pano','misto',7]])M[n]={de:M[m],k};return M;};
+const real=m=>m.de||m,tipo=m=>m.k||0;
+/* ================= PEÇAS MAIS LEVES ================= */
+const viga=(a,b,w=.18,h=.18,torta=.02)=>{const d=b.clone().sub(a),l=d.length(),n=l>3.4&&torta?2:1,P=[],U=[],I=[],ox=R()*7,oy=R()*7,c=.18,Q=[[-1,-1+c],[-1+c,-1],[1-c,-1],[1,-1+c],[1,1-c],[1-c,1],[-1+c,1],[-1,1-c]];
+  for(let i=0;i<=n;i++){const k=1+(R()-.5)*.1,tx=i&&i<n?(R()-.5)*torta*2:0,ty=i&&i<n?(R()-.5)*torta*2:0;for(let j=0;j<=8;j++){const q=Q[j%8];P.push(q[0]*w/2*k+tx,q[1]*h/2*k+ty,i/n*l);U.push(ox+j/8*(w+h)*1.6,oy+i/n*l*.42);}}
+  for(let i=0;i<n;i++)for(let j=0;j<8;j++){const p=i*9+j;I.push(p,p+1,p+10,p,p+10,p+9);}
+  for(const[o,s]of[[0,-1],[n*9,1]]){const z=P.length/3;for(let j=0;j<8;j++){P.push(P[(o+j)*3],P[(o+j)*3+1],P[(o+j)*3+2]);U.push(ox+Q[j][0]*w,oy+Q[j][1]*h);}for(let j=1;j<7;j++)s<0?I.push(z,z+j+1,z+j):I.push(z,z+j,z+j+1);}
+  const g=geo(P,U,I),f=d.normalize(),up=Math.abs(f.y)>.95?V(1,0,0):V(0,1,0),x=up.clone().cross(f).normalize(),y=f.clone().cross(x);g.applyMatrix4(new THREE.Matrix4().makeBasis(x,y,f).setPosition(a));g.userData.fino=Math.max(w,h);return g;};
+const sup=(g,c)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const v=[p.getX(i),p.getY(i),p.getZ(i)],q=v.map(a=>Math.max(-c,Math.min(c,a))),d=v.map((a,k)=>a-q[k]),l=Math.hypot(...d)||1,r=(1-c)*(1+.25*(noise(v[0]*2.1+9,v[1]*2.3+v[2])-.5));p.setXYZ(i,...q.map((a,k)=>a+d[k]/l*r));}g.computeVertexNormals();return g;};
+const bloco=()=>sup(new THREE.BoxGeometry(2,2,2,2,2,2),.80),blocoL=()=>new THREE.BoxGeometry(1.96,1.96,1.96);
+const pedraL=()=>{const g=new THREE.IcosahedronGeometry(.92,0);g.computeVertexNormals();return g;};
+const troncoL=(h,r)=>{const g=new THREE.CylinderGeometry(r*.84,r,h-r*3.4,5,1,true).toNonIndexed(),c=new THREE.ConeGeometry(r*.84,r*3.4,5,1,true).toNonIndexed();g.translate(0,(h-r*3.4)/2,0);c.translate(0,h-r*1.7,0);return une([g,c]);};
+const une=G=>{const o=G.map(g=>g.index?g.toNonIndexed():g),n=o.reduce((a,g)=>a+g.attributes.position.count,0),g=new THREE.BufferGeometry();for(const[k,q]of[['position',3],['normal',3],['uv',2]]){const a=new Float32Array(n*q);let z=0;for(const e of o){a.set(e.attributes[k].array,z);z+=e.attributes[k].array.length;}g.setAttribute(k,new THREE.BufferAttribute(a,q));}return g;};
+/* ================= JUNTAR, COM NÍVEL DE DETALHE =================
+   Tudo que é grande fica sempre; o que é fino ou miúdo só existe perto. Cada grupo pode ter uma zona, que o some quando algo o tapa. */
+const LG=new Map();const NIV=[];const G={id:'geral',cel:40,zona:null};const grupo=(id,cel=40,zona=null)=>{G.id=id;G.cel=cel;G.zona=zona;};
+const LOD={perto:26,pedra:18,pedraFim:58,sombra:46};
+const bx=new THREE.Box3(),tm=V(0,0,0);
+const poe=(mt,g,m,tom=1,pe=null,nivel=null)=>{g.computeBoundingBox();bx.copy(g.boundingBox);if(m)bx.applyMatrix4(m);bx.getSize(tm);const e=bx.getCenter(V(0,0,0)),s=[tm.x,tm.y,tm.z].sort((a,b)=>b-a),fino=g.userData.fino??1;const pt=nivel??(s[0]<.85||fino<.105||s[1]<.12?1:0);
+  const rm=real(mt),k=[rm.uuid,G.id,pt,Math.floor((e.x+400)/(pt?16:G.cel)),Math.floor((e.z+400)/(pt?20:G.cel))].join('|');if(!LG.has(k))LG.set(k,{mt:rm,pt,zona:G.zona,id:G.id,A:[]});LG.get(k).A.push([g,m,Array.isArray(tom)?tom:[tom,tom,tom],pe,tipo(mt)]);};
+const registra=(me,lo,hi,zona=null)=>{if(me.isInstancedMesh)me.computeBoundingSphere();else me.geometry.computeBoundingSphere();NIV.push({me,s:(me.isInstancedMesh?me.boundingSphere:me.geometry.boundingSphere).clone(),lo,hi,zona});return me;};
+const b8=x=>Math.max(0,Math.min(255,Math.round(x*100)));
+const lotes=()=>{const L=[...LG.values()];LG.clear();return L;};
+const juntaUm=(cena,{mt,pt,zona,id,A})=>{const v=V(0,0,0),nm=new THREE.Matrix3(),I=new THREE.Matrix4();let n=0;const Q=A.map(([g,...r])=>{const q=g.index?g.toNonIndexed():g;n+=q.attributes.position.count;return[q,...r];}),P=new Float32Array(n*3),N=new Int8Array(n*4),U=new Float32Array(n*2),C=new Uint8Array(n*4),E=new Float32Array(n);let o=0;
+   for(const[g,m0,t,pe,k]of Q){const m=m0||I;nm.getNormalMatrix(m);const p=g.attributes.position,q=g.attributes.normal,u=g.attributes.uv,c0=b8(t[0]),c1=b8(t[1]),c2=b8(t[2]),kk=Math.round(k/8*255);for(let i=0;i<p.count;i++,o++){v.fromBufferAttribute(p,i).applyMatrix4(m).toArray(P,o*3);E[o]=pe===null?v.y-base(v.x,-v.z):v.y-pe;v.fromBufferAttribute(q,i).applyMatrix3(nm).normalize();N[o*4]=Math.round(v.x*127);N[o*4+1]=Math.round(v.y*127);N[o*4+2]=Math.round(v.z*127);if(u){U[o*2]=u.getX(i);U[o*2+1]=u.getY(i);}C[o*4]=c0;C[o*4+1]=c1;C[o*4+2]=c2;C[o*4+3]=kk;}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('color',new THREE.BufferAttribute(C,4,true));g.setAttribute('aPe',new THREE.BufferAttribute(E,1));const me=new THREE.Mesh(g,mt);me.name=id;me.castShadow=!pt&&mt!==M.agua;me.receiveShadow=true;cena.add(me);return registra(me,0,pt?LOD.perto:1e9,zona);};
+const junta=cena=>{for(const q of lotes())juntaUm(cena,q);};
+const pronta=(g,k)=>{const n=g.attributes.position.count,c=new Uint8Array(n*4);for(let i=0;i<n;i++){c[i*4]=c[i*4+1]=c[i*4+2]=100;c[i*4+3]=Math.round(k/8*255);}g.setAttribute('color',new THREE.BufferAttribute(c,4,true));if(!g.attributes.aPe){const e=new Float32Array(n);for(let i=0;i<n;i++)e[i]=g.attributes.position.getY(i);g.setAttribute('aPe',new THREE.BufferAttribute(e,1));}return g;};
+/* níveis: [[geometria, de, até]]; o mesmo punhado de cópias troca de forma com a distância */
+const copias=(cena,niveis,mt,A,o={})=>{if(!A.length)return;const cel=o.cel||20,Z=new Map();if(!Array.isArray(niveis))niveis=[[niveis,0,1e9]];for(const a of A){const e=a[0].elements,k=Math.floor((e[12]+400)/cel)+'|'+Math.floor((e[14]+400)/cel);Z.has(k)?Z.get(k).push(a):Z.set(k,[a]);}
+  const c=new THREE.Color();niveis.forEach(([g,lo,hi],q)=>{if(!o.cru)pronta(g,tipo(mt));for(const L of Z.values()){const im=new THREE.InstancedMesh(g,real(mt),L.length);L.forEach(([m,t],i)=>{im.setMatrixAt(i,m);const k=Array.isArray(t)?t:[t??1,t??1,t??1];im.setColorAt(i,c.setRGB(...k));});im.name=o.nome||'cop'+(copias.n=copias.n||new Map(),copias.n.has(A)||copias.n.set(A,copias.n.size),copias.n.get(A))+'.'+q;im.castShadow=o.sombra??true;im.receiveShadow=true;cena.add(im);registra(im,lo,hi,o.zona);}});};
+/* escolhe o que se vê desta câmera; no jogo, roda a cada poucos quadros */
+const escolhe=cam=>{const p=cam.position,u=p.x,v=-p.z;let n=0;for(const q of NIV){const d=Math.max(0,p.distanceTo(q.s.center)-q.s.radius);q.me.visible=d>=q.lo&&d<q.hi&&!(q.zona&&q.zona(u,v,p.y,q.s));n+=q.me.visible;}return n;};
+    return{M,T,GIRO,VID,fazMateriais,viga,bloco,blocoL,pedraL,troncoL,une,LOD,poe,registra,lotes,juntaUm,junta,copias,escolhe,NIV,G,grupo};})();
+  LV.GIRO.value.setFromMatrix4(raiz.matrixWorld);
+  /* ================= A CIDADE (fase2/vila.js) ================= */
+  const VL=(()=>{const {R,r_,V,m4,geo,noise,fbm,parede,tabua,tronco,pedra,lapide,tubo,arvore}=PC,{M,T,fazMateriais,viga,bloco,poe,junta,lotes,juntaUm,copias,grupo,registra,escolhe,LOD,VID,une,blocoL,pedraL,troncoL}=LV;
+/* Derradeira, fase 2: a mesma cidade com material final, peça leve, nível de detalhe e zonas (fora do jogo). */
+const {ss,mix,S,eixo,meia,base,chao}=K,hyp=Math.hypot;
+const dados={};
+/* zonas: o que some quando a câmera está onde aquilo não se vê */
+const naRuaC=(u,v,y)=>u>-172&&u<-46&&Math.abs(v-eixo(u))<8.5&&y<S(u)+5;
+const zCem=(u,v,y)=>naRuaC(u,v,y)||u<=-178&&Math.abs(v-5)<30&&y<56,zDentro=(u,v,y)=>K.el(K.FORA,u,v)>-1.4&&y<78.5,zQuintal=(u,v,y)=>naRuaC(u,v,y),zPal=(u,v,y,s)=>naRuaC(u,v,y)&&s.center.x>-150,zRonda=(u,v,y,s)=>u<-16&&y<80&&s.center.x>52;
+const cena=raiz;
+const P=(u,v,y)=>V(u,y,-v);
+/* quadro local: +z olha para (du,dv) */
+const Q=(u,v,y,du,dv)=>m4(u,y,-v,Math.atan2(du,-dv));
+const em=(B,x,y,z,ry=0,rx=0,rz=0,s=1)=>B.clone().multiply(m4(x,y,z,ry,rx,rz,s));
+const pt=(B,x,y,z)=>V(x,y,z).applyMatrix4(B);
+/* ================= CHÃO ================= */
+const dv=(u,v)=>v-eixo(u);
+const naRua=(u,v)=>ss(meia(u)+.4,meia(u)-1.2,Math.abs(dv(u,v)))*ss(-15,-19,u);
+/* quanto do chão é da cidade: some em mancha no da ilha. Na prévia, tudo */
+const OPC={jogo:1};const posse=(u,v)=>OPC.jogo?1-ss(9,19,K.longe(u,v)):1;
+const corChao=(u,v,o)=>{const a=Math.abs(dv(u,v));let l=naRua(u,v),p=0;if(u<K.PORTAO+2){const d=Math.abs(v-mix(eixo(u),K.eixoEstrada(u),ss(-178,-215,u)));l=Math.max(l,ss(4.6,2.4,d));p=ss(3.6,1,d)*.6;}
+  const w=.18*Math.sin(u*.21)+.12*Math.sin(u*.53+1);p=Math.max(p,naRua(u,v)*(.38+.55*Math.max(Math.exp(-(((a-1.75-w)/.3)**2)),Math.exp(-(((a-3.15-w)/.3)**2)))));
+  const quintal=u>-172&&u<-40&&a<24?.62:0,ee=K.el(K.FORA,u,v),pat=ee<1.5?.52+.2*ss(-6,-10,ee):0;l=Math.max(l,quintal,pat);
+  if(v<K.CEM.v1&&v>K.CEM.v0&&u>K.CEM.u0&&u<K.CEM.u1)l=Math.max(l,.30+.42*ss(1.6,.5,Math.abs(u-K.CEM.porta)));
+  if(Math.abs(u-K.CEM.porta)<3&&v<0&&v>K.CEM.v1)l=Math.max(l,.8);
+  let s=1;for(const q of K.LOTES){const f=q.s>0?q.vf:-q.vf,vv=q.s*v;if(u>q.u0-1.4&&u<q.u1+1.4&&vv>q.s*q.vf-1.3){s=Math.min(s,mix(.62,1,ss(0,1.3,q.s*q.vf-vv)));break;}}
+  if(ee>-1&&ee<4)s*=mix(.65,1,ss(1.2,4,ee));o[0]=l;o[1]=p;o[2]=s;return o;};
+/* a ladeira não entra em casa: debaixo do soalho o chão desenhado fica abaixo dele */const porBaixo=(u,v,h)=>{for(const c of K.CASAS)if(Math.abs(u-c.u)<c.w/2-.12&&Math.abs(v-c.v)<c.d/2+.25)return Math.min(h,c.piso-.3);return h;};
+const malha=(us,fv,nv,fora,lo=0,hi=1e9,zona=null,saia=0)=>{if(saia)us=[us[0],...us,us[us.length-1]];const nu=us.length,Pp=new Float32Array(nu*nv*3),N=new Float32Array(nu*nv*3),C=new Uint8Array(nu*nv*4),I=[],o=[0,0,0],e=.16,UV_=[];for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const k=(j*nu+i)*3,u=us[i],v=fv(u,j);UV_.push([u,v]);Pp[k]=u;Pp[k+1]=porBaixo(u,v,chao(u,v))-(fora&&fora(u,v,2.2)?1.2:0)-(i===0||i===nu-1?saia:0);Pp[k+2]=-v;const a=(chao(u+e,v)-chao(u-e,v))/(2*e),b=(chao(u,v+e)-chao(u,v-e))/(2*e),l=1/Math.hypot(a,1,b);N[k]=-a*l;N[k+1]=l;N[k+2]=b*l;corChao(u,v,o);const c=(j*nu+i)*4;for(let q=0;q<3;q++)C[c+q]=Math.max(0,Math.min(255,Math.round(o[q]*100)));C[c+3]=Math.round(posse(u,v)/8*255);}
+  for(let j=0;j<nv-1;j++)for(let i=0;i<nu-1;i++){const a=j*nu+i,p=UV_[a],q=UV_[a+nu+1];if(fora&&fora(...p,3.2)&&fora(...q,3.2))continue;if(OPC.jogo&&K.longe(...p)>19&&K.longe(...q)>19)continue;I.push(a,a+1,a+nu+1,a,a+nu+1,a+nu);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(Pp,3));g.setAttribute('normal',new THREE.BufferAttribute(N,3));g.setAttribute('color',new THREE.BufferAttribute(C,4,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(nu*nv*2),2));g.setAttribute('aPe',new THREE.BufferAttribute(new Float32Array(nu*nv),1));if(!I.length)return;g.setIndex(I);const m=new THREE.Mesh(g,M.chao);m.name='chao';m.receiveShadow=true;cena.add(m);registra(m,lo,hi,zona);};
+const passo=(a,b,s)=>{const o=[];for(let x=a;x<b+1e-6;x+=s)o.push(Math.min(x,b));return o;};
+const RUA=[-196,-14,-13,21],IGR=[-18,102,-42,50],CMT=[-76,84,-118,-42];
+const dentroDe=(q,u,v,m)=>u>q[0]+m&&u<q[1]-m&&v>q[2]+m&&v<q[3]-m;
+const terreno=()=>{/* a rua acompanha o eixo: malha fina na valeta e no sulco, larga no quintal; de longe, um quinto dos pontos */
+  const colunas=(p,q)=>{const d=[];for(let x=-5.6;x<5.61;x+=p)d.push(x);const L=[];for(let i=0;i<q;i++)L.push(['a',i/q]);for(const x of d)L.push(['d',x]);for(let i=1;i<=q;i++)L.push(['b',i/q]);return[L.length,(u,j)=>{const[c,t]=L[j],e=eixo(u);return c==='d'?e+t:c==='a'?mix(RUA[2],e-5.6,t):mix(e+5.6,RUA[3],t);}];};
+  for(let u=RUA[0];u<RUA[1];u+=26){const z=[u,Math.min(u+26,RUA[1])];for(const[p,q,su,lo,hi]of[[.2,6,.4,0,22],[.56,3,1.3,22,1e9]]){const[n,f]=colunas(p,q);malha(passo(z[0],z[1],su),f,n,null,lo,hi,null,1.4);/* a saia fecha a fresta entre pedaços e níveis */}}
+  const plana=(a,b,c,d,e,fora,z)=>{const w=passo(c,d,e);malha(passo(a,b,e),(u,j)=>w[j],w.length,fora,0,1e9,z);};plana(...IGR,1.2,(u,v)=>dentroDe(RUA,u,v,1.2));plana(...CMT,1.6,null,zCem);OPC.jogo?plana(-200,122,-138,66,2.4,(u,v,m)=>dentroDe(RUA,u,v,m)||dentroDe(IGR,u,v,m)||dentroDe(CMT,u,v,m)):plana(-300,220,-236,236,4,(u,v,m)=>dentroDe(RUA,u,v,m)||dentroDe(IGR,u,v,m)||dentroDe(CMT,u,v,m));
+};
+/* ================= TELHADO ================= */
+/* água de telhado: um plano com a foto, com a barriga do madeirame; de perto, cada fiada ganha espessura, beiço e peça fora do lugar */
+const telhas=(A,B,C,D,o={})=>{const e=o.e||1,cx=B.clone().sub(A),up=D.clone().add(C).sub(A).sub(B).multiplyScalar(.5),L=up.length(),W=cx.length(),bar=o.bar??.09,N=cx.clone().cross(up).normalize(),X=cx.clone().normalize(),n=Math.max(1,Math.round(L/(.325*e))),uo=R(),fo=(R()*8|0)/8,q=(s,t,h)=>A.clone().lerp(B,s).lerp(D.clone().lerp(C,s),t).addScaledVector(N,h-bar*Math.sin(Math.PI*s)*Math.sin(Math.PI*Math.min(1,t+.1))),uv=(p,t)=>[uo+p.clone().sub(A).dot(X)/(2.6*e),fo+t*n/8+.006],tom=.90+R()*.2;
+  {const a=bar&&W>5?4:1,b=bar&&L>3?3:1,P=[],U=[],G_=[],H=[];for(let i=0;i<a;i++)for(let j=0;j<b;j++){const c=[[i/a,j/b],[(i+1)/a,j/b],[(i+1)/a,(j+1)/b],[i/a,(j+1)/b]];for(const k of[0,1,2,0,2,3]){const p=q(...c[k],-.045);P.push(p.x,p.y,p.z);U.push(...uv(p,c[k][1]));}for(const k of[0,2,1,0,3,2]){const p=q(...c[k],-.11);G_.push(p.x,p.y,p.z);H.push(c[k][0]*W*.6,c[k][1]*L*.42);}}poe(M.telha,geo(P,U),null,tom,null,0);poe(M.mad,geo(G_,H),null,.4,null,0);}
+  const pt_=Math.max(1,Math.round(W/9));for(let z=0;z<pt_;z++){const P=[],U=[],s0=z/pt_,s1=(z+1)/pt_;for(let j=0;j<n;j++){const t=j/n,t1=(j+1)/n,w=q(s0,t,0).distanceTo(q(s1,t,0)),k=Math.max(1,Math.round(w/(.433*e)));for(let i=0;i<k;i++){if(R()<.004)continue;const a=s0+(s1-s0)*i/k,b=s0+(s1-s0)*(i+1)/k,h=.030*e+R()*.016+(R()<.02?.03:0),g=(R()<.02?.05:.012)*(R()-.5)*e/L*2,c=[q(a,t+g,h),q(b,t+g,h*(.8+R()*.4)),q(b,t1,.004),q(a,t1,.004)],d=[q(a,t+g,-.02),q(b,t+g,-.02)],u=[uv(c[0],t),uv(c[1],t),uv(c[2],t1),uv(c[3],t1)];
+      for(const m of[0,1,2,0,2,3]){P.push(c[m].x,c[m].y,c[m].z);U.push(...u[m]);}for(const m of[d[0],d[1],c[1],d[0],c[1],c[0]])P.push(m.x,m.y,m.z);const y=u[0][1]-.004;U.push(u[0][0],y,u[1][0],y,u[1][0],y+.004,u[0][0],y,u[1][0],y+.004,u[0][0],y+.004);}}if(P.length)poe(M.telha,geo(P,U),null,tom,null,1);}};
+/* cumeeira: capa de barro, peça a peça */
+const cumeeira=(a,b)=>{const l=a.distanceTo(b),n=Math.max(1,Math.round(l/.42)),d=b.clone().sub(a).normalize(),x=V(0,1,0).cross(d).normalize(),P=[],U=[];for(let i=0;i<n;i++){const p=a.clone().lerp(b,i/n),q=a.clone().lerp(b,(i+1.12)/n),h=.045+R()*.02,uo=R(),vo=(R()*8|0)/8+.03;const c=(o,s,y)=>o.clone().addScaledVector(x,s).add(V(0,y,0));for(const s of[1,-1]){const F=[c(p,0,h+.03),c(p,s*.17,-.09+.03),c(q,s*.16,-.10),c(q,0,h)];if(s<0)F.reverse();for(const m of[0,1,2,0,2,3]){P.push(F[m].x,F[m].y,F[m].z);U.push(uo+[0,.06,.06,0][m],vo+[0,0,.09,.09][m]);}}}poe(M.telha,geo(P,U),null,.95,null,0);};
+/* telhado em pirâmide com beiral quebrado, de n lados */
+const pirâmide=(cx,cy,cz,r,h,n,rot,e=1)=>{const p=(k,rr,y)=>V(cx+Math.cos(rot+k/n*6.2832)*rr,cy+y,cz+Math.sin(rot+k/n*6.2832)*rr);for(let k=0;k<n;k++){telhas(p(k+1,r,-.35),p(k,r,-.35),p(k,r*.74,h*.16),p(k+1,r*.74,h*.16),{e,bar:0});telhas(p(k+1,r*.74,h*.16),p(k,r*.74,h*.16),p(k,.05,h),p(k+1,.05,h),{e,bar:0});}
+  const t=V(cx,cy+h,cz);poe(M.ferro,viga(t.clone().add(V(0,-.3,0)),t.clone().add(V(0,1.7,0)),.07,.07),null,1,null,0);poe(M.ferro,viga(t.clone().add(V(-.32,1.15,0)),t.clone().add(V(.32,1.15,0)),.06,.06),null,1,null,0);};
+/* ================= MIUDEZAS ================= */
+const LAMP=[];const OB=[];let O={};const lamp=(p,f=1)=>LAMP.push([p,f]),obj=(id,B)=>OB.push([id,B]);
+const PED=[[],[],[],[]],pd=(p,sx,sy,sz,t=1,g=0)=>PED[g].push([new THREE.Matrix4().compose(p,new THREE.Quaternion().setFromEuler(new THREE.Euler((R()-.5)*.35,R()*6.28,(R()-.5)*.35)),V(sx,sy,sz)),t*(.75+R()*.45)]);
+const pdR=(p,ry,sx,sy,sz,t=1,g=0)=>PED[g].push([m4(p.x,p.y,p.z,ry+(R()-.5)*(g>2?.01:.16),(R()-.5)*(g>2?.01:.08),(R()-.5)*(g>2?.015:.08),V(sx,sy,sz)),t*(.75+R()*.45)]);
+/* muro de pedra seca, fiada a fiada */
+const muroSeco=(L,h,e,alt)=>{for(let q=0;q<L.length-1;q++){const[a,b]=[L[q],L[q+1]],l=hyp(b[0]-a[0],b[1]-a[1]),ry=Math.atan2(b[1]-a[1],b[0]-a[0]);{const P_=[],U_=[],k=Math.max(1,Math.round(l/4)),nx=-(b[1]-a[1])/l*e*.34,nv=(b[0]-a[0])/l*e*.34;for(let i=0;i<k;i++){const c=[i/k,(i+1)/k].map(t=>[mix(a[0],b[0],t),mix(a[1],b[1],t)]),y=c.map(p=>(alt||chao)(...p)),f=(j,s,h_)=>[c[j][0]+nx*s,y[j]+h_,-(c[j][1]+nv*s)];for(const F of[[f(0,-1,-.3),f(1,-1,-.3),f(1,-1,h*.9),f(0,-1,h*.9)],[f(1,1,-.3),f(0,1,-.3),f(0,1,h*.9),f(1,1,h*.9)],[f(0,-1,h*.9),f(1,-1,h*.9),f(1,1,h*.9),f(0,1,h*.9)]])for(const m of[0,1,2,0,2,3]){P_.push(...F[m]);U_.push(0,0);}}poe(M.pedra,geo(P_,U_),null,.8,null,0);}const nf=Math.round(h/.27);for(let f=0;f<nf;f++){let t=R()*.2;while(t<l){const w=r_(.34,.72),u=mix(a[0],b[0],(t+w/2)/l),v=mix(a[1],b[1],(t+w/2)/l);if(f<nf-1||R()<.86){const y=(alt||chao)(u,v)+f*.27+.06;pdR(P(u,v,y),ry,w*.60,.17,e*(.62-.10*f/nf)*(f===nf-1?1.1:1),f===nf-1?1.05:.9,f%3);}t+=w;}}}};
+const lenha=(B,w,h)=>{for(let y=0;y<h;y+=.15)for(let x=0;x<w;x+=.16){if(R()<.1)continue;const r=.065+R()*.025;poe(M.tronco,new THREE.CylinderGeometry(r,r*1.05,.42+R()*.1,6),em(B,x+(R()-.5)*.04,y+.08,(R()-.5)*.08,R()*6,Math.PI/2),.8+R()*.7);}};
+const roda=(B,r)=>{const g=new THREE.TorusGeometry(r,.055,5,20);poe(M.mad,g,B,.7);poe(M.ferro,new THREE.TorusGeometry(r+.05,.02,4,20),B,1);poe(M.mad,new THREE.CylinderGeometry(.11,.11,.26,8),em(B,0,0,0,0,Math.PI/2),.7);for(let k=0;k<8;k++){const a=k/8*6.283;poe(M.mad,viga(pt(B,0,0,0),pt(B,Math.cos(a)*r,Math.sin(a)*r,0),.055,.055),null,.8);}};
+const carroca=(B,virada)=>{const C=virada?em(B,0,1.05,0,0,0,1.35):B,w=(a,b,q,h)=>poe(M.mad,viga(pt(C,...a),pt(C,...b),q,h),null,.6+R()*.4);for(let k=0;k<6;k++)w([-.6+k*.24,.78,-1.4],[-.6+k*.24,.78,1.4],.22,.05);for(const s of[-1,1]){w([s*.74,.80,-1.5],[s*.74,.80,1.5],.09,.12);w([s*.86,1.22,-1.45],[s*.86,1.22,1.45],.07,.10);for(const z of[-1.3,-.45,.45,1.3])w([s*.72,.75,z],[s*.88,1.35,z],.06,.06);w([s*.45,.72,1.3],[s*.40,.32,3.5],.09,.09);roda(em(C,s*.98,.62,-.25,Math.PI/2),.62);}w([-1.05,.62,-.25],[1.05,.62,-.25],.1,.1);};
+const lampiao=(p,dir)=>{obj('lampiao',m4(p.x,p.y-.46,p.z));lamp(p.clone().add(V(0,-.28,0)));if(dir){const a=p.clone().addScaledVector(dir,-.62);poe(M.ferro,viga(a.clone().add(V(0,.12,0)),p.clone().add(V(0,.12,0)),.045,.045),null);poe(M.ferro,viga(a.clone().add(V(0,-.35,0)),p.clone().addScaledVector(dir,-.12).add(V(0,.10,0)),.03,.03),null);}};
+/* janela saxônica: caixilho recuado, cruzeta, folha de tábua e luz fraca */
+const janela=(B,f,o={})=>{const{x,y,w,h}=f,a=o.acesa;poe(a?M.vidro:M.apagado,new THREE.PlaneGeometry(w,h),em(B,x,y+h/2,-.26),a?[1,.8+R()*.3,.7]:1);const t=.6;for(const s of[-1,1])poe(M.mad,viga(pt(B,x+s*w/2,y,-.12),pt(B,x+s*w/2,y+h,-.12),.10,.16),null,t);poe(M.mad,viga(pt(B,x-w/2-.12,y-.02,-.05),pt(B,x+w/2+.12,y-.02,-.05),.26,.09),null,t);poe(M.mad,viga(pt(B,x-w/2-.10,y+h+.05,-.06),pt(B,x+w/2+.10,y+h+.05,-.06),.22,.16),null,t);
+  poe(M.mad,viga(pt(B,x,y,-.2),pt(B,x,y+h,-.2),.05,.05),null,t);poe(M.mad,viga(pt(B,x-w/2,y+h*.58,-.2),pt(B,x+w/2,y+h*.58,-.2),.05,.05),null,t);
+  if(o.folha!==false)for(const s of[-1,1]){const an=s*(R()<.25?.25:1.9+R()*.8),H=em(B,x+s*(w/2+.03),y,.03,0).multiply(m4(0,0,0,s>0?an-Math.PI:an));for(let k=0;k<2;k++)poe(M.mad,tabua(w*.24,h,.035),em(H,s*0+(.14+k*w*.25),0,0),.5+R()*.35);poe(M.ferro,viga(pt(H,0,h*.8,.03),pt(H,w*.45,h*.8,.03),.045,.02),null);}};
+const chapa=(B,x0,x1,y0,y1,z,t)=>poe(M.mad,geo([x0,y0,z,x1,y0,z,x1,y1,z,x0,y0,z,x1,y1,z,x0,y1,z],[0,0,1,0,1,1,0,0,1,1,0,1]),B,t,null,0);
+const porta=(B,f,o={})=>{chapa(B,f.x-f.w/2,f.x+f.w/2,f.y,f.y+f.h-.03,-.262,(o.t||.62)*.8);const n=Math.round(f.w/.22);for(let i=0;i<n;i++)poe(M.mad,tabua(f.w/n-.012,f.h-(f.arco?0:.02),.06,.02),em(B,f.x-f.w/2+(i+.5)*f.w/n,f.y,-.22),(o.t||.62)*(.8+R()*.4),null,1);for(const y of[.32,f.h*.72]){poe(M.ferro,viga(pt(B,f.x-f.w/2,f.y+y,-.17),pt(B,f.x+f.w*.32,f.y+y,-.17),.07,.025),null);}poe(M.ferro,new THREE.TorusGeometry(.07,.014,4,10),em(B,f.x+f.w*.32,f.y+f.h*.46,-.15));};
+/* ================= CASA ================= */
+/* o cômodo da frente de quem abre a porta: soalho, forro de vigas, tabique e, na Casa de Receber, catres e a mesa do livro */
+const comodo=(l,B,w,h,d)=>{const f=l.f,x0=-w/2+.42,x1=w/2-.42,z0=-.42,z1=-.42-f,n=Math.round((x1-x0)/.27),tet=h-.15;
+  for(let k=0;k<n;k++){const x=mix(x0,x1,(k+.5)/n);poe(M.mad,viga(pt(B,x,-.035,z0+.42),pt(B,x,-.035,z1),(x1-x0)/n-.012,.07,0),null,.55+R()*.35,null,0);poe(M.mad,viga(pt(B,x,tet+.03,z0),pt(B,x,tet+.03,z1),(x1-x0)/n-.004,.05,0),null,.32+R()*.15,null,0);}
+  for(let z=z0-.5;z>z1;z-=1.15)poe(M.mad,viga(pt(B,x0,tet-.10,z),pt(B,x1,tet-.10,z),.18,.20),null,.42,null,0);
+  const m=Math.round((x1-x0)/.24);for(let k=0;k<m;k++)poe(M.mad,tabua((x1-x0)/m-.006,tet,.05,.01),em(B,mix(x0,x1,(k+.5)/m),0,z1),.50+R()*.25,null,0);for(const y of[.12,1.25,2.5])poe(M.mad,viga(pt(B,x0,y,z1+.06),pt(B,x1,y,z1+.06),.08,.12),null,.4,null,0);
+  if(l.tipo!=='receber')return;
+  for(let k=0;k<4;k++){const z=z0-1.7-k*2.0,x=x0+1.1;for(const s of[-1,1]){poe(M.mad,viga(pt(B,x-.95,.42,z+s*.42),pt(B,x+.95,.42,z+s*.42),.09,.10),null,.6);for(const q of[-.88,.88])poe(M.mad,viga(pt(B,x+q,0,z+s*.42),pt(B,x+q,q<0?.95:.5,z+s*.42),.09,.09),null,.55);}poe(M.pano,sacoG(1.8,.13,.80),em(B,x+.02,.50,z),[.50,.46,.38]);poe(M.pano,sacoG(.42,.10,.62),em(B,x-.66,.62,z),[.62,.58,.50]);if(k%2)poe(M.pano,sacoG(1.0,.09,.86),em(B,x+.42,.62,z),[.24,.22,.20]);}
+  const mx=x1-1.05,mz=z0-3.4;for(let k=0;k<4;k++)poe(M.mad,viga(pt(B,mx-.42+k*.28,.80,mz-1.1),pt(B,mx-.42+k*.28,.80,mz+1.1),.27,.06),null,.6);for(const a of[-.4,.4])for(const b of[-.95,.95])poe(M.mad,viga(pt(B,mx+a,0,mz+b),pt(B,mx+a,.78,mz+b),.09,.09),null,.5);
+  /* o livro de quem volta, aberto, e a lamparina que não se apaga */for(const s of[-1,1])poe(M.pano,sacoG(.24,.04,.34),em(B,mx-.02+s*.125,.85,mz+.3,0,0,-s*.12),[.72,.64,.48]);const c=pt(B,mx,.83,mz-.45);obj('castical',m4(c.x,c.y,c.z,1));lamp(c.clone().add(V(0,.24,0)),.6);{const q=pt(B,x1-.45,tet-.5,z0-.5);lampiao(q.clone().add(V(0,.05,0)));}
+  for(let k=0;k<3;k++){poe(M.mad,viga(pt(B,x1-.16,1.35+k*.42,z1+.5),pt(B,x1-.16,1.35+k*.42,z1+3.2),.26,.04),null,.6);for(let i=0;i<7;i++){const q=pt(B,x1-.17,1.375+k*.42,z1+.7+i*.38);if(R()<.75)poe(M.pano,sacoG(.18,.10+R()*.12,.30),em(B,x1-.17,1.42+k*.42,z1+.7+i*.38,R()*.3),[.55+R()*.15,.52,.45]);}}
+  {const q=pt(B,x1-.5,0,z1+.6);obj('balde',m4(q.x,q.y,q.z,1));obj('barril',m4(pt(B,x0+.5,0,z1+.55).x,q.y,pt(B,x0+.5,0,z1+.55).z,2));}};
+/* pano, colchão e saco: volume mole, sem quina */
+const sacoG=(w,h,d)=>{const g=new THREE.BoxGeometry(2,2,2,6,2,4),p=g.attributes.position;for(let i=0;i<p.count;i++){const v=[p.getX(i),p.getY(i),p.getZ(i)],l=Math.pow(Math.abs(v[0])**6+Math.abs(v[1])**2.4+Math.abs(v[2])**6,1/6)||1,k=1+.10*(noise(v[0]*2.2+4,v[2]*2.2+9)-.5);p.setXYZ(i,v[0]/l*w/2,v[1]/l*h/2*k*1.35,v[2]/l*d/2);}g.computeVertexNormals();return g;};
+const casa=(l,ix)=>{const s=l.s,w=l.u1-l.u0,B=Q(l.uc,l.vf,l.piso,0,-s),mat=[M.cal,M.cal,M.ocre,M.calVelha][ix*7%4],h=l.h,rh=l.rh,d=l.d,e=.42,dois=h>5,X=q=>s>0?q:-q;/* X: + = morro acima */
+  const cs=l.tipo==='estalagem',co=1-.42,yc=h+rh*(1-.40);/* empena cortada (meia tacaniça) */
+  const tp=w*.5*.40;const hp=h-.24,F=[[-w/2,-1.3],[w/2,-1.3],[w/2,hp],[tp,yc-.30],[-tp,yc-.30],[-w/2,hp]],ab=l.abre,px=ab?0:X(w*.27),j=[];
+  const pf={x:px,y:.02,w:1.25,h:2.25,arco:.0};const jn=cs?[-w*.36,-w*.17,w*.02].map(X):ab?[X(-w*.27),X(w*.27)]:[X(-w*.22)];for(const x of jn)j.push({x,y:1.05,w:.95,h:1.15});if(dois)for(const x of(cs?[-.34,-.12,.12,.34]:[-.24,.24]))j.push({x:x*w,y:h-2.1,w:.85,h:1.1});const sot=[{x:-w*.09,y:h+rh*.18,w:.42,h:.62,arco:.21},{x:w*.09,y:h+rh*.18,w:.42,h:.62,arco:.21}];
+  poe(mat,parede(F,[pf,...j,...sot],e),B);poe(mat,parede([[-w/2,-1.3],[w/2,-1.3],[w/2,hp],[0,h+rh-.30],[-w/2,hp]],[],e),em(B,0,0,-d,Math.PI));
+  for(const q of[-1,1])poe(mat,parede([[0,-1.3],[d,-1.3],[d,hp],[0,hp]],q===X(1)?[{x:d*.35,y:1.1,w:.85,h:1},{x:d*.7,y:1.1,w:.85,h:1}]:[],e),em(B,q*w/2,0,q>0?0:-d,q*Math.PI/2));
+  /* de pé atrás da parede: escuro, para a janela não atravessar a casa */ab?comodo(l,B,w,h,d):poe(M.breu,new THREE.BoxGeometry(w-2.4,h+rh*.2,d-1.4),em(B,0,h/2,-d/2));for(const q of sot)poe(M.breu,new THREE.PlaneGeometry(q.w+.1,q.h+.1),em(B,q.x,q.y+q.h/2,-.38));
+  if(!ab)porta(B,pf,{t:.55+R()*.3});for(const q of[-1,1])poe(M.mad,viga(pt(B,px+q*.68,-.1,-.05),pt(B,px+q*.68,2.3,-.05),.16,.2),null,.55);poe(M.mad,viga(pt(B,px-.9,2.38,-.04),pt(B,px+.9,2.40,-.04),.24,.2),null,.5);pd(pt(B,px,-.12,.35),.75,.14,.42,1);pd(pt(B,px+.1,-.32,.75),.70,.14,.36,1);
+  const vivo=l.morada||cs||l.tipo==='receber';j.forEach((f,i)=>janela(B,f,{acesa:vivo&&(cs||i===0||R()<.4)||R()<.12}));
+  /* pé de pedra bruta, mais alto morro abaixo */
+  for(let x=-w/2;x<w/2;x+=.42)for(let y=-1.0;y<.5;y+=.26){if(Math.abs(x-px)<.75&&y>-.2)continue;if(y>.2&&R()<.45)continue;pdR(pt(B,x+.2,y,.02),s>0?0:Math.PI,.27,.17,.12,.9,R()*3|0);}
+  /* cunhais e cornija */
+  for(const q of[-1,1])for(let y=.6;y<h-.2;y+=.42)if(R()<.97)pdR(pt(B,q*(w/2-.20-(y*5|0)%2*.08),y,-.07),s>0?0:Math.PI,.23+(y*5|0)%2*.08,.205,.10,1.5,3);
+  poe(M.mad,viga(pt(B,-w/2-.1,h+.02,.05),pt(B,w/2+.1,h-.02,.05),.2,.2),null,.5);if(dois&&!cs)poe(M.mad,viga(pt(B,-w/2,h/2+.1,.02),pt(B,w/2,h/2+.12,.02),.12,.18),null,.5);
+  /* telhado: duas águas e a meia tacaniça da frente; caibro aparente no beiral */
+  const o=.58,f=.62,k=rh/(w/2),A=(x,y,z)=>pt(B,x,y,z),zc=-(rh*.40)/1.5,yt=yc-.12;for(const q of[-1,1]){const a0=A(q*(w/2+o),h-o*k,f),a1=A(q*(w/2+o),h-o*k,-d-.3),r1=A(0,h+rh,-d-.3),r0=A(0,h+rh,zc),t0=A(q*(tp+.15),yt,f);
+     /* água: do beiral até a linha do corte e daí à cumeeira */const e1=A(q*(tp+.15),yt,-d-.3);q>0?telhas(a0,a1,e1,t0):telhas(a1,a0,t0,e1);q>0?telhas(t0,e1,r1,r0,{bar:.02}):telhas(e1,t0,r0,r1,{bar:.02});
+     for(let z=-.3;z>-d;z-=.85)poe(M.mad,viga(A(q*(w/2-.1),h-.16,z),A(q*(w/2+o-.05),h-o*k-.24,z),.10,.12),null,.45);poe(M.mad,viga(A(q*(w/2+o),h-o*k-.07,f-.01),A(q*tp,yt-.08,f-.01),.08,.30),null,.55);}
+  poe(M.mad,viga(A(-tp-.2,yt-.08,f),A(tp+.2,yt-.08,f),.18,.38),null,.5);telhas(A(-tp-.25,yt-.1,f+.12),A(tp+.25,yt-.1,f+.12),A(.05,h+rh,zc),A(-.05,h+rh,zc),{bar:0});cumeeira(A(0,h+rh+.02,zc),A(0,h+rh+.02,-d-.3));
+  /* chaminé de pedra e fumaça */
+  {const c=pt(B,X(-w*.18),h+rh*.5,-d*r_(.42,.6)),hh=rh*.75;for(let y=0;y<hh;y+=.24)for(let a=0;a<4;a++)pdR(V(c.x+[.24,-.24,.24,-.24][a],c.y+y,c.z+[.24,.24,-.24,-.24][a]),0,.30,.15,.30,.95,a%3);if(vivo||R()<.35)FUM.push(V(c.x,c.y+hh+.3,c.z));}
+  /* o portão de carroça: muro alto com arco, coroa de telha, marca da família */
+  const g=l.g1-l.g0;if(g>1){const G=Q((l.g0+l.g1)/2,l.vf-s*.02,S(l.g1),0,-s),H=3.75,vo={x:0,y:-.6,w:Math.min(2.7,g-.75),h:3.55,arco:.85};poe(mat,parede([[-g/2-.02,-1.5],[g/2+.02,-1.5],[g/2+.02,H],[-g/2-.02,H]],[vo],.5),G);for(const q of[-1,1])telhas(...(q>0?[pt(G,-g/2,H-.1,.45),pt(G,g/2,H-.1,.45),pt(G,g/2,H+.42,-.25),pt(G,-g/2,H+.42,-.25)]:[pt(G,g/2,H-.1,-.95),pt(G,-g/2,H-.1,-.95),pt(G,-g/2,H+.42,-.25),pt(G,g/2,H+.42,-.25)]),{bar:0});
+    const ab=R()<.10&&!(s>0&&l.u0<-165)?-1:0,nb=6;/* o primeiro do norte fica fechado: a escada da vigia passa na frente */for(const q of[-1,1]){const HJ=em(G,q*vo.w/2,vo.y,-.28,ab*q*1.15);chapa(HJ,-q*vo.w/2,0,0,vo.h-.55,-.035,.45);for(let i=0;i<nb;i++){const x=-q*(i+.5)*vo.w/2/nb,yy=vo.h-.85+.82*Math.sqrt(Math.max(0,1-((vo.w/2-Math.abs(x))/(vo.w/2))**2));poe(M.mad,tabua(vo.w/2/nb-.012,yy,.06,.02),em(HJ,x,0,0),.42+R()*.4,null,1);}for(const y of[.75,2.25])poe(M.ferro,viga(pt(HJ,0,y,.05),pt(HJ,-q*vo.w*.42,y,.05),.09,.03),null);poe(M.mad,viga(pt(HJ,-q*.1,.8,.06),pt(HJ,-q*vo.w*.46,2.2,.06),.12,.05),null,.5);}
+    /* marca de família, entalhada e escura */const mk=pt(G,0,H-.32,.03),tp_=ix%4,a=(x0,y0,x1,y1)=>poe(M.ferro,viga(pt(G,x0,H-.34+y0,.03),pt(G,x1,H-.34+y1,.03),.045,.03),null,.6);a(0,-.2,0,.2);if(tp_===0){a(-.16,.06,.16,.06);}else if(tp_===1){a(0,.2,.16,.02);a(0,.2,-.16,.02);}else if(tp_===2){a(-.16,-.2,.16,-.02);}else{a(-.14,.14,.14,-.06);a(-.14,-.06,.14,.14);}}
+  /* quintal: cerca do fundo, telheiro e lenha */
+  {const f0=l.vf+s*(l.d+9),c=[];for(let u=l.u0;u<l.g1;u+=.2)if(R()<.9){const v=f0+(R()-.5)*.1;TBq.push([m4(u,chao(u,v)-.15,-v,(R()-.5)*.2,(R()-.5)*.08,(R()-.5)*.09,V(1,.8+R()*.35,1)),.5+R()*.5]);}}
+  if(R()<.55)lenha(em(B,X(w/2+.3)-(s>0?0:1.6),S(l.g0)-l.piso,-2.2),1.5,1.1);
+  if(cs){/* estalagem: alpendre, galeria e a placa do corvo */const zz=2.1,x0=-w/2,x1=w*.12;for(let i=0;i<4;i++){const x=X(mix(x0+.2,x1,i/3)),g0=chao(pt(B,x,0,zz).x,-pt(B,x,0,zz).z)-l.piso;poe(M.mad,viga(pt(B,x,g0-.2,zz),pt(B,x,2.75,zz),.2,.2),null,.6);poe(M.mad,viga(pt(B,x,2.0,zz),pt(B,x+.6,2.7,zz),.12,.12),null,.6);}
+    poe(M.mad,viga(pt(B,X(x0),2.78,zz),pt(B,X(x1+.2),2.74,zz),.22,.22),null,.5);const a=X(x0-.2),b=X(x1+.4),lo=Math.min(a,b),hi=Math.max(a,b);telhas(pt(B,lo,2.65,zz+.45),pt(B,hi,2.65,zz+.45),pt(B,hi,3.75,.02),pt(B,lo,3.75,.02),{bar:.06});
+    const sx=X(w*.40),z0=pt(B,sx,4.35,.05),z1=pt(B,sx,4.35,1.75);poe(M.ferro,viga(z0,z1,.07,.07),null);poe(M.ferro,viga(pt(B,sx,5.1,.05),pt(B,sx,4.4,1.3),.045,.045),null);for(const z of[.55,1.6])poe(M.ferro,viga(pt(B,sx,4.32,z),pt(B,sx,3.15,z),.045,.045),null);poe(M.ferro,viga(pt(B,sx,3.18,.5),pt(B,sx,3.18,1.65),.05,.05),null);CORVO.push([em(B,sx,3.24,1.05,Math.PI/2,0,0,1.75),0]);
+    lampiao(pt(B,X(x1-.2),2.35,zz-.25));poe(M.mad,viga(pt(B,X(-w*.42),.42,1.35),pt(B,X(-w*.12),.42,1.35),.38,.07),null,.8);for(const x of[-.40,-.14])poe(M.mad,viga(pt(B,X(x*w),-.4,1.35),pt(B,X(x*w),.4,1.35),.3,.08),null,.7);obj('barril',em(B,X(w*.2),chao(pt(B,X(w*.2),0,1).x,-pt(B,X(w*.2),0,1).z)-l.piso,.9));}
+  if(l.tipo==='receber'||(l.morada&&ix%2===0)){const p=pt(B,px+X(-1.05),2.15,.55);lampiao(p,V(0,0,-1).applyMatrix3(new THREE.Matrix3().setFromMatrix4(B)).multiplyScalar(-1));}
+  if(R()<.4){const q=pt(B,X(-w*.42),0,.6);obj(R()<.6?'barril':'balde',m4(q.x,chao(q.x,-q.z),q.z,R()*6));}};
+const FUM=[],TB=[],TBq=[],TBr=[],TBd=[],CORVO=[];
+/* ================= A FORTALEZA ================= */
+const anel=(q,g0,g1,passo_)=>{const o=[];let g=g0;while(g<g1){o.push(K.noAnel(q,g));const a=K.noAnel(q,g+1),b=K.noAnel(q,g);g+=passo_/hyp(a[0]-b[0],a[1]-b[1]);}o.push(K.noAnel(q,g1));return o;};
+const normais=A=>A.map((p,i)=>{const a=A[Math.max(0,i-1)],b=A[Math.min(A.length-1,i+1)],l=hyp(b[0]-a[0],b[1]-a[1]);let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];if(n[0]*(p[0]-K.C.u)+n[1]*(p[1]-K.C.v)<0)n=[-n[0],-n[1]];return n;});
+/* varre uma seção [[d para fora, y absoluto]] pelo arco */
+const varre=(A,N,sec,mt,tom=1)=>{const Pp=[];for(let i=0;i<A.length-1;i++)for(let k=0;k<sec.length-1;k++){const q=(j,s)=>[A[j][0]+N[j][0]*s[0],s[1],-(A[j][1]+N[j][1]*s[0])],a=q(i,sec[k]),b=q(i+1,sec[k]),c=q(i+1,sec[k+1]),d=q(i,sec[k+1]);Pp.push(...a,...c,...b,...a,...d,...c);}
+  const g=geo(Pp);const e=g.attributes.normal,p0=g.attributes.position;/* vira se estiver ao contrário */let s=0;for(let i=0;i<e.count;i+=3){const u=p0.getX(i),v=-p0.getZ(i);s+=(e.getX(i)*(u-K.C.u)-e.getZ(i)*(v-K.C.v))*(sec[0][0]>0?1:1);}if(s<0&&sec[0][0]>=sec[sec.length-1][0]){for(let i=0;i<Pp.length;i+=9)for(let k=0;k<3;k++){const t=Pp[i+3+k];Pp[i+3+k]=Pp[i+6+k];Pp[i+6+k]=t;}return poe(mt,geo(Pp),null,tom);}poe(mt,g,null,tom);};
+const ronda=(g0,g1)=>{const A=anel(K.FORA,g0,g1,2.9),N=normais(A),y=K.ZW+K.RONDA,at=(i,d,h)=>P(A[i][0]+N[i][0]*d,A[i][1]+N[i][1]*d,h);
+  varre(A,N,[[1.95,K.ZW-2.5],[1.5,K.ZW+1.6],[1.2,y+.95],[.82,y+.95],[.82,y],[-1.2,y],[-1.25,K.ZW-1]],M.calVelha);
+  const T0=y+2.75;for(let i=0;i<A.length;i++){for(const[d,b]of[[1.02,y+.9],[-1.1,y-.05]])poe(M.mad,viga(at(i,d,b),at(i,d,T0),.17,.17),null,.6);poe(M.mad,viga(at(i,-1.35,T0),at(i,1.55,T0),.16,.2),null,.55);poe(M.mad,viga(at(i,-1.1,y+1.9),at(i,-.4,T0),.10,.10),null,.6);poe(M.mad,viga(at(i,1.2,y+.1),at(i,1.75,T0-.1),.12,.14),null,.55);
+    if(i<A.length-1){const j=i+1;for(const[d,h]of[[1.02,T0+.1],[-1.1,T0+.1],[1.05,y+1.95]])poe(M.mad,viga(at(i,d,h),at(j,d,h),.15,.15),null,.55);const chega=K.angulo(A[i][0]*.5+A[j][0]*.5,A[i][1]*.5+A[j][1]*.5);if(!(chega>K.ESC.g1-1.6&&chega<K.ESC.g2+.6))for(const h of[y+.55,y+1.0])poe(M.mad,viga(at(i,-1.12,h),at(j,-1.12,h),.08,.09),null,.65);
+      /* fecho de tábua para fora, com seteira entre uma e outra */const n=9;for(let k=0;k<7;k++){const z=at(i,-1.2,y+.03).lerp(at(j,-1.2,y+.03),(k+.5)/7);TBr.push([m4(z.x,z.y,z.z,Math.atan2(N[i][0],-N[i][1]),Math.PI/2,0,V(2.05,1.02,1)),.6+R()*.5]);}if(i%2===1&&A[i][0]<0&&A[i][1]>10&&A[i][1]<17){const e=at(i,.8,y+1.7).lerp(at(j,.8,y+1.7),.60);dados.ronda=[e.x,-e.z,e.y];}for(let k=0;k<n;k++){if(k===4||i%2&&k>2&&k<6)continue;const t=(k+.5)/n,a=at(i,1.06,y+.95).lerp(at(j,1.06,y+.95),t);if(R()<.05)continue;TBr.push([m4(a.x,a.y,a.z,Math.atan2(N[i][0],-N[i][1]),0,(R()-.5)*.04,V(1.45,.62+R()*.03,1)),.55+R()*.4]);}
+      telhas(at(j,2.15,T0-.25),at(i,2.15,T0-.25),at(i,0,T0+1.35),at(j,0,T0+1.35),{bar:.05,e:1.12});telhas(at(i,-1.75,T0-.05),at(j,-1.75,T0-.05),at(j,0,T0+1.35),at(i,0,T0+1.35),{bar:.05,e:1.12});
+      if(i%2===0){const c=at(i,1.44,K.ZW+3.2).lerp(at(j,1.44,K.ZW+3.2),.5);poe(M.breu,new THREE.BoxGeometry(.16,1.3,.18),m4(c.x,c.y,c.z,Math.atan2(N[i][0],-N[i][1])));}}}
+  for(let i=0;i<A.length-1;i++)for(let k=0;k<5;k++)if(R()<.7){const c=at(i,1.86-.06*k,K.ZW-.1+k*.3).lerp(at(i+1,1.86-.06*k,K.ZW-.1+k*.3),R());pd(c,.36,.22,.2,.95,k%3);}};
+const torreQ=(u,v,l,h,rt,du,dw,o={})=>{const y=o.y??K.ZW,B=Q(u,v,y,du,dw),mt=o.mt||M.calVelha,ta=.45;for(let k=0;k<4;k++){const F=[[-l/2-ta,-2.5],[l/2+ta,-2.5],[l/2,h],[-l/2,h]],fu=[];if(o.vao&&k%2===0)fu.push(o.vao);for(let yy=(o.vao&&k%2===0?6.2:3.4);yy<h-1.6;yy+=3.6)fu.push({x:(k%2?.6:-.4)*(yy%2>1?1:-1)*.6,y:yy,w:.3,h:1.35});const g=parede(F,fu,.9),p=g.attributes.position;for(let i=0;i<p.count;i++){const t=(p.getY(i)+2.5)/(h+2.5);p.setZ(i,p.getZ(i)+l/2+ta*(1-t));}g.computeVertexNormals();poe(mt,g,em(B,0,0,0,k*Math.PI/2));for(const q of fu)if(q!==o.vao)poe(M.breu,new THREE.PlaneGeometry(q.w+.2,q.h+.2),em(em(B,0,0,0,k*Math.PI/2),q.x,q.y+q.h/2,l/2-.45));
+    for(let yy=-.2;yy<h;yy+=.5)for(const q of[-1,1])if(R()<.97){const t=(yy+2.5)/(h+2.5);pdR(pt(em(B,0,0,0,k*Math.PI/2),q*(l/2+ta*(1-t)-.22),yy,l/2+ta*(1-t)-.09),Math.atan2(du,-dw)+k*Math.PI/2,.30+(yy*2.01|0)%2*.10,.245,.13,1.5,3);}}
+  /* coroa de madeira em balanço e telhado de beiral quebrado */
+  const hc=o.coroa??2.4,l2=l/2+.55;for(let k=0;k<4;k++){const C=em(B,0,h,0,k*Math.PI/2);for(let x=-l2+.25;x<l2;x+=1.05){poe(M.mad,viga(pt(C,x,-.05,l/2-.6),pt(C,x,-.05,l2+.12),.18,.2),null,.5);poe(M.mad,viga(pt(C,x,-1.0,l/2+.02),pt(C,x,-.12,l2),.12,.12),null,.5);poe(M.mad,viga(pt(C,x,0,l2),pt(C,x,hc,l2),.16,.16),null,.55);}poe(M.mad,viga(pt(C,-l2,.12,l2),pt(C,l2,.12,l2),.2,.22),null,.5);poe(M.mad,viga(pt(C,-l2,hc,l2),pt(C,l2,hc,l2),.2,.22),null,.5);for(let x=-l2+.1;x<l2;x+=.235)if(R()<.96)TB.push([em(C,x,.15,l2+.05,0,0,(R()-.5)*.03,V(1.12,.72+R()*.03,1)),.5+R()*.45]);}
+  poe(M.breu,new THREE.BoxGeometry(l+.7,hc-.1,l+.7),em(B,0,h+hc/2,0));const c=pt(B,0,h+hc,0);pirâmide(c.x,c.y,c.z,(l2+.75)*Math.SQRT2,rt,4,-Math.atan2(du,-dw)+Math.PI/4,1.1);return B;};
+const torreR=(u,v,r,h,rt)=>{const y=K.ZW,pf=[[r+.75,-2.5],[r+.35,2],[r,h*.6],[r-.02,h],[r+.32,h+.35],[r+.32,h+1.9],[r-.3,h+1.9]],g=new THREE.LatheGeometry(pf.map(p=>new THREE.Vector2(...p)),26);poe(M.calVelha,g,m4(u,y,-v));for(let k=0;k<9;k++){const a=k/9*6.283,q=k%2?h*.42:h+.75;poe(M.breu,new THREE.BoxGeometry(k%2?.26:.5,k%2?1.2:.65,.3),m4(u+Math.sin(a)*(r+(k%2?.08:.24)),y+q+.4,-v+Math.cos(a)*(r+(k%2?.08:.24)),a));}for(let k=0;k<90;k++){const a=R()*6.283,yy=-.5+R()*R()*h*.8;pdR(V(u+Math.sin(a)*(r+.42-.35*Math.min(1,yy/6)),y+yy,-v+Math.cos(a)*(r+.42-.35*Math.min(1,yy/6))),a,.34,.2,.14,1,R()*3|0);}pirâmide(u,y+h+1.95,-v,r+1.05,rt,10,0,1.05);};
+const grade=(B,w,h)=>{for(let x=-w/2;x<=w/2+.01;x+=.36)poe(M.ferro,viga(pt(B,x,0,0),pt(B,x,h,0),.07,.05,0),null,1,null,0);for(let y=.4;y<h;y+=.42)poe(M.ferro,viga(pt(B,-w/2,y,.04),pt(B,w/2,y,.04),.06,.035,0),null,1,null,0);for(let x=-w/2;x<=w/2+.01;x+=.36)poe(M.ferro,new THREE.ConeGeometry(.06,.24,4),em(B,x,-.1,0,0,Math.PI));};
+/* a escada da ronda: degrau de pedra gasta sobre maciço de alvenaria, guarda de pau do lado de dentro */
+const escada=()=>{const E=K.ESC,y0=K.ZW,n=E.n,at=(g,d,y)=>{const[u,v]=K.noAnel(K.FORA,g),du=u-K.C.u,dv=v-K.C.v,r=hyp(du,dv);const a=K.noAnel(K.FORA,g+.5),b=K.noAnel(K.FORA,g-.5),l=hyp(a[0]-b[0],a[1]-b[1]);let nx=(a[1]-b[1])/l,ny=-(a[0]-b[0])/l;if(nx*du+ny*dv<0){nx=-nx;ny=-ny;}return P(u+nx*d,v+ny*d,y);};
+  const face=(L,mt,tom)=>{const p=[];for(let i=0;i<L.length-1;i++){const[a,b]=L[i],[c,e]=L[i+1];for(const q of[a,c,e,a,e,b])p.push(q.x,q.y,q.z);}poe(mt,geo(p),null,tom);};
+  const L=[],T_=[];for(let k=0;k<=n;k++){const g=mix(E.g0,E.g1,k/n),h=y0+K.RONDA*Math.min(1,(k+1)/n);L.push([at(g,E.d0,y0-1),at(g,E.d0,h-.12)]);}for(const g of[E.g1+.1,E.g2])L.push([at(g,E.d0,y0-1),at(g,E.d0,y0+K.RONDA-.12)]);face(L,M.calVelha,1);face(L.map(q=>[q[1],q[0]]),M.calVelha,1);
+  {const p=[];for(const[a,b,c,d]of[[at(E.g2,E.d0,y0-1),at(E.g2,E.d1-.1,y0-1),at(E.g2,E.d1-.1,y0+K.RONDA-.1),at(E.g2,E.d0,y0+K.RONDA-.1)]])for(const q of[a,b,c,a,c,d,a,c,b,a,d,c])p.push(q.x,q.y,q.z);poe(M.calVelha,geo(p),null,1);}
+  for(let k=0;k<n;k++){const g=mix(E.g0,E.g1,(k+.5)/n),h=y0+K.RONDA*(k+1)/n,a=at(g,E.d0-.05,h-.10),b=at(g,E.d1+.05,h-.10);poe(M.pedra,viga(a,b,.40,.21,0),null,.85+R()*.4,null,0);}
+  {const a=E.g1,b=E.g2,m=9;for(let k=0;k<m;k++){const g=mix(a,b,(k+.5)/m);poe(M.mad,viga(at(g,E.d0-.08,y0+K.RONDA-.03),at(g,E.d1+.1,y0+K.RONDA-.03),.27,.07),null,.6+R()*.3);}}
+  const gs=[E.g0+.3,17,20.5,24,E.g1,E.g2-.1],hh=g=>y0+K.RONDA*Math.max(0,Math.min(1,(g-E.g0)/(E.g1-E.g0)));gs.forEach((g,i)=>{poe(M.mad,viga(at(g,E.d0+.02,hh(g)-.1),at(g,E.d0+.02,hh(g)+1.1),.12,.12),null,.6);if(i)for(const q of[.55,1.05])poe(M.mad,viga(at(gs[i-1],E.d0+.02,hh(gs[i-1])+q),at(g,E.d0+.02,hh(g)+q),.08,.09),null,.65);});for(const q of[.55,1.05])poe(M.mad,viga(at(E.g2-.1,E.d0+.02,y0+K.RONDA+q),at(E.g2-.1,E.d1+.1,y0+K.RONDA+q),.08,.09),null,.65);};
+const fortaleza=()=>{
+  const bu=9;/* graus tomados pela torre da porta */grupo('ronda',90,zRonda);escada();ronda(bu-1,179.5);ronda(-179.5,-bu+1);grupo('torres',300);
+  /* torre da porta: arco de 3,8 × 4,6 m, grade meio descida */
+  {const[u,v]=K.noAnel(K.FORA,0),B=torreQ(u,v,8.6,13.6,8.4,-1,0,{mt:M.cal,vao:{x:0,y:-.4,w:3.8,h:5.0,arco:1.7},coroa:2.6});grade(em(B,0,3.1,3.6),3.8,2.6);for(const s of[-1,1])poe(M.cal,new THREE.BoxGeometry(.5,6,7.4),em(B,s*2.15,2.4,0),.7);poe(M.mad,new THREE.BoxGeometry(4.2,.3,7.6),em(B,0,4.9,0),.35);
+   for(const s of[-1,1]){const q=pt(B,s*2.75,2.9,4.95);lampiao(q,V(-1,0,0));}
+   /* cruz e nicho sobre o arco */poe(M.mad,viga(pt(B,0,6.4,4.72),pt(B,0,8.6,4.62),.16,.12),null,.4);poe(M.mad,viga(pt(B,-.55,7.9,4.66),pt(B,.55,7.9,4.66),.14,.12),null,.4);}
+  for(const[g,t]of[[47,'q'],[-47,'r'],[98,'r'],[-101,'q'],[146,'q'],[-150,'r']]){const[u,v]=K.noAnel(K.FORA,g),du=u-K.C.u,dw=v-K.C.v;t==='r'?torreR(u,v,3.5,10.4,7.4):torreQ(u,v,6.4,10.8,7,du,dw);}
+  /* anel de dentro: mais alto, sem ronda, celeiros encostados */
+  grupo('dentro',60,zDentro);{const y=K.PATIO,pg=K.PDENTRO,db=7,A=anel(K.DENTRO,pg+db,360+pg-db,2.4),N=normais(A);varre(A,N,[[1.5,K.ZW-1.5],[1.05,K.ZW+2],[.8,y+8.2],[0,y+8.8],[-.8,y+8.2],[-.85,y-1.5]],M.cal);for(let i=0;i<A.length;i++)for(let k=0;k<2;k++)if(R()<.9)pd(P(A[i][0]+N[i][0]*(k-.5)*.8,A[i][1]+N[i][1]*(k-.5)*.8,y+8.45),.95,.14,.5,.9,k);
+   {const[u,v]=K.noAnel(K.DENTRO,pg),du=u-K.C.u,dw=v-K.C.v;grupo('torres',300);const B=torreQ(u,v,6.6,11.5,6.4,du,dw,{mt:M.cal,y:K.PATIO-.6,vao:{x:0,y:-.6,w:3,h:4.3,arco:1.3}});grade(em(B,0,3.2,2.6),3,1.6);for(let k=0;k<7;k++){const q=em(B,0,-.06-.19*k,3.51+k*.42);poe(M.pedra,new THREE.BoxGeometry(3.4,.22,.5),q,.9);}lampiao(pt(B,2,2.6,4.0),V(du,0,-dw).normalize());grupo('dentro',60,zDentro);}
+   /* celeiros de refúgio: dois andares de tábua, cada porta é de uma família */
+   const cel=(g0,g1)=>{const C=anel(K.DENTRO,g0,g1,3.3),Nn=normais(C);varre(C,Nn,[[-4.45,K.PATIO+5.3],[-4.45,K.PATIO-.3]],M.breu);varre(C,Nn,[[-4.45,K.PATIO-.3],[-4.45,K.PATIO+5.3]],M.breu);const at=(i,d,h)=>P(C[i][0]+Nn[i][0]*d,C[i][1]+Nn[i][1]*d,h),f=-4.7,h1=2.75,h2=5.3;for(let i=0;i<C.length;i++){poe(M.mad,viga(at(i,f,y-.2),at(i,f,y+h2),.2,.2),null,.55);poe(M.mad,viga(at(i,f-1.15,y-.2),at(i,f-1.15,y+h1+1),.14,.14),null,.6);poe(M.mad,viga(at(i,f,y+h1-.05),at(i,f-1.3,y+h1-.05),.14,.16),null,.55);
+       if(i<C.length-1){const j=i+1;for(const[d,h,q]of[[f,h1,.2],[f,h2,.2],[f-1.15,h1,.14],[f-1.15,h1+1,.1],[f-1.15,h1+.55,.07]])poe(M.mad,viga(at(i,d,y+h),at(j,d,y+h),q,q),null,.55);const a=Math.atan2(-Nn[i][0],Nn[i][1]),n=12;for(const[h,t]of[[0,h1-.1],[h1+.05,h2-h1-.1]])for(let k=0;k<n;k++){const pr=k>=5&&k<8,b=at(i,f+(pr?.10:0),y+h).lerp(at(j,f+(pr?.10:0),y+h),(k+.5)/n);TBd.push([m4(b.x,b.y,b.z,a,0,(R()-.5)*.02,V(1.24,t/2.0*(pr?.82:1),1)),(pr?.36:.62)*(.8+R()*.4)]);}
+         for(let k=0;k<4;k++)poe(M.mad,viga(at(i,f-.2-k*.29,y+h1+.06),at(j,f-.2-k*.29,y+h1+.06),.26,.05),null,.6);
+         telhas(at(i,f-1.75,y+h2-.35),at(j,f-1.75,y+h2-.35),at(j,-.7,y+h2+2.1),at(i,-.7,y+h2+2.1),{bar:.05,e:1.1});
+         if(i%4===2){const e0=at(i,f-1.5,y+h1).lerp(at(j,f-1.5,y+h1),.35),e1=at(i,f-2.6,y).lerp(at(j,f-2.6,y),.35);const tz=at(j,0,0).sub(at(i,0,0)).normalize();for(const s of[-.26,.26])poe(M.mad,viga(e1.clone().addScaledVector(tz,s),e0.clone().addScaledVector(tz,s).add(V(0,.5,0)),.08,.08),null,.7);for(let k=1;k<10;k++){const c=e1.clone().lerp(e0,k/10);poe(M.mad,viga(c.clone().addScaledVector(tz,-.27),c.clone().addScaledVector(tz,.27),.06,.05),null,.8);}}}}
+     lampiao(at(2,f-1.3,y+2.5));};cel(62,168);cel(-168,-52);}
+  /* poço protegido do pátio */poco(28,24,K.PATIO,1);};
+const poco=(u,v,y,gr)=>{const r=1.1;for(let f=0;f<4;f++)for(let k=0;k<13;k++){const a=(k+f%2*.5)/13*6.283;pdR(V(u+Math.cos(a)*r,y+f*.25+.05,-v+Math.sin(a)*r),-a+Math.PI/2,.30,.16,.20,1.05,f%3);}poe(M.breu,new THREE.CircleGeometry(r-.1,18).rotateX(-Math.PI/2),m4(u,y+.35,-v));for(const s of[-1,1]){poe(M.mad,viga(V(u+s*1.35,y-.3,-v),V(u+s*1.35,y+2.6,-v),.18,.18),null,.6);poe(M.mad,viga(V(u+s*1.35,y+1.9,-v),V(u+s*1.35,y+2.5,-v+.75),.1,.1),null,.6);poe(M.mad,viga(V(u+s*1.35,y+1.9,-v),V(u+s*1.35,y+2.5,-v-.75),.1,.1),null,.6);}
+  poe(M.tronco,viga(V(u-1.5,y+1.75,-v),V(u+1.6,y+1.75,-v),.2,.2),null);poe(M.mad,viga(V(u-1.7,y+3.05,-v),V(u+1.7,y+3.05,-v),.14,.14),null,.6);telhas(V(u-1.8,y+2.3,-v+1.15),V(u+1.8,y+2.3,-v+1.15),V(u+1.8,y+3.15,-v),V(u-1.8,y+3.15,-v));telhas(V(u+1.8,y+2.3,-v-1.15),V(u-1.8,y+2.3,-v-1.15),V(u-1.8,y+3.15,-v),V(u+1.8,y+3.15,-v));poe(M.tronco,tubo([V(u,y+1.65,-v),V(u+.02,y+1.0,-v)],.025,.025,5),null);obj('balde',m4(u,y+.68,-v));obj('balde',m4(u+1.7,y+.02,-v+1.1,2));};
+const igreja=()=>{const N=K.NAVE,y=K.PATIO,B=Q(N.u-N.hu,N.v,y,-1,0),w=N.hv*2,d=N.hu*2,h=N.h-3.5,rh=N.rh,A=(a,b,c)=>pt(B,a,b,c);
+  /* fachada: portal ogival em três recuos, rosácea, empena */
+  const pf={x:0,y:-.2,w:4.4,h:6.4,arco:2.6},ro={x:0,y:9.6,w:4.4,h:4.4,arco:2.2};{const F=[[-w/2,-1.5],[w/2,-1.5],[w/2,h],[0,h+rh],[-w/2,h]];const g=parede(F,[pf,{x:0,y:h+3.2,w:.9,h:2.6,arco:.8}],1.2);poe(M.cal,g,B);
+    for(let k=0;k<3;k++){const q=.34*k,C=[];const n=14;for(let i=0;i<=n;i++){const t=i/n;let x,yy;if(t<.32){x=-2.2-q;yy=mix(0,3.8,t/.32);}else if(t>.68){x=2.2+q;yy=mix(3.8,0,(t-.68)/.32);}else{const a=(t-.5)/.18;x=(2.2+q)*Math.sign(a)*Math.pow(Math.abs(a),.62);yy=6.2+q*1.1-Math.pow(Math.abs(a),1.9)*(2.4+q);}C.push(A(x,yy,.05+.16*k));}for(let i=0;i<n;i++)poe(M.pedra,viga(C[i],C[i+1],.30,.34,0),null,1.1);}
+    /* rosácea */poe(M.vidro,new THREE.CircleGeometry(2.0,24),em(B,0,11.6,.03),.5);for(let k=0;k<24;k++){const a=k/24*6.283;pdR(A(Math.cos(a)*2.15,11.6+Math.sin(a)*2.15,.06),-Math.PI/2,.32,.3,.16,1.2,k%3);}for(let k=0;k<4;k++){const a=k/8*6.283;poe(M.pedra,viga(A(Math.cos(a)*2,11.6+Math.sin(a)*2,.1),A(-Math.cos(a)*2,11.6-Math.sin(a)*2,.1),.16,.16,0),null,1.1);}poe(M.pedra,new THREE.TorusGeometry(.9,.09,5,18),em(B,0,11.6,.12),1.1);
+    /* portas abertas e a luz da vela lá dentro */for(const s of[-1,1]){const H=em(B,s*2.2,0,-1.1,s*1.25);for(let i=0;i<7;i++)poe(M.mad,tabua(.30,4.1+1.5*Math.sin((i+.5)/7*1.5),.09),em(H,-s*(i+.5)*.31,0,0),.4+R()*.3);for(const q of[.8,2.6,4.2])poe(M.ferro,viga(pt(H,0,q,.07),pt(H,-s*1.7,q,.07),.12,.03),null);}lamp(A(0,3.6,-4),2.4);}
+  /* flancos: janelas altas, contraforte em dois recuos com capa de telha */
+  for(const s of[-1,1]){const G=em(B,s*w/2,0,s>0?0:-d,s*Math.PI/2),fu=[];for(let k=0;k<6;k++)fu.push({x:8.2+k*8,y:6.2,w:1.9,h:8.6,arco:2.0});poe(M.cal,parede([[0,-1.5],[d,-1.5],[d,h],[0,h]],fu,1.2),G);for(const f of fu){poe(M.vidro,new THREE.PlaneGeometry(f.w+.1,f.h+.1),em(G,f.x,f.y+f.h/2,-.75),.32);poe(M.pedra,viga(pt(G,f.x,f.y,-.5),pt(G,f.x,f.y+f.h,-.5),.18,.2,0),null,1);for(let q=1.6;q<f.h-1.6;q+=1.6)poe(M.ferro,viga(pt(G,f.x-1,f.y+q,-.6),pt(G,f.x+1,f.y+q,-.6),.05,.05),null);poe(M.pedra,viga(pt(G,f.x-1.2,f.y-.1,-.05),pt(G,f.x+1.2,f.y-.1,-.05),.5,.3,0),null,1.1);}
+    for(let k=0;k<7;k++){const x=4.2+k*8;for(const[z,hh,e]of[[0,h*.80,.95],[.9,h*.48,1.0]]){const C=em(G,x,0,z);poe(M.calVelha,parede([[-.75,-1.5],[.75,-1.5],[.68,hh],[-.68,hh]],[],e),em(C,0,0,e));telhas(pt(C,-.9,hh-.35,e+.25),pt(C,.9,hh-.35,e+.25),pt(C,.9,hh+.75,-.02),pt(C,-.9,hh+.75,-.02),{bar:0});}}
+    for(let x=0;x<d;x+=1)poe(M.pedra,viga(pt(G,x,h-.12,.12),pt(G,x+.98,h-.12,.12),.34,.38,0),null,1.1);
+    /* água do telhado */const o=.9,k=rh/(w/2),a=A(s*(w/2+o),h-o*k+.2,.7),b=A(s*(w/2+o),h-o*k+.2,-d-.6),c=A(0,h+rh,-d-.6),e=A(0,h+rh,.7);s>0?telhas(a,b,c,e,{e:1.35,bar:.22}):telhas(b,a,e,c,{e:1.35,bar:.22});}
+  cumeeira(A(0,h+rh+.05,.7),A(0,h+rh+.05,-d-.6));poe(M.cal,parede([[-w/2,-1.5],[w/2,-1.5],[w/2,h],[0,h+rh],[-w/2,h]],[],1.2),em(B,0,0,-d,Math.PI));{const t=A(0,h+rh,.5);poe(M.ferro,viga(t,t.clone().add(V(0,2.4,0)),.12,.12),null);poe(M.ferro,viga(t.clone().add(V(0,1.7,-.6)),t.clone().add(V(0,1.7,.6)),.1,.1),null);}
+  /* abside de cinco lados no fundo */{const c=[[0,8],[4.6,6],[7,2.6],[7,-2.6],[4.6,-6],[0,-8]].map(q=>[72+q[0],N.v+q[1]]),hh=h-3;for(let i=0;i<5;i++){const a=c[i],b=c[i+1],l=hyp(b[0]-a[0],b[1]-a[1]),mu=(a[0]+b[0])/2,mv=(a[1]+b[1])/2,nu=(a[1]-b[1])/l,nv=(b[0]-a[0])/l,G=Q(mu,mv,y,nu,nv);poe(M.cal,parede([[-l/2,-1.5],[l/2,-1.5],[l/2,hh],[-l/2,hh]],l>4?[{x:0,y:6,w:1.6,h:7,arco:1.7}]:[],1),G);if(l>4)poe(M.vidro,new THREE.PlaneGeometry(1.7,7),em(G,0,9.5,-.6),.4);telhas(pt(G,-l/2-.3,hh-.3,.7),pt(G,l/2+.3,hh-.3,.7),V(72,y+hh+8,-N.v+.05),V(72,y+hh+8,-N.v-.05),{e:1.35,bar:0});}}
+  /* a torre do sino rachado: fina, sóbria, campanário de madeira e agulha */
+  {const t=K.TORRE,l=t.l,B2=Q(t.u,t.v,y,-1,0),hf=t.fuste;for(let k=0;k<4;k++){const G=em(B2,0,0,0,k*Math.PI/2),fu=[];for(let q=5;q<hf-4;q+=5.6)if(!(k===0&&q>19&&q<27))fu.push({x:0,y:q,w:.55,h:1.9,arco:.27});const g=parede([[-l/2-.5,-1.8],[l/2+.5,-1.8],[l/2,hf],[-l/2,hf]],fu,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,p.getZ(i)+l/2+.5*(1-(p.getY(i)+1.8)/(hf+1.8)));g.computeVertexNormals();poe(M.cal,g,G);for(const f of fu)poe(M.breu,new THREE.PlaneGeometry(.8,2.2),em(G,f.x,f.y+1,l/2-.3));for(const q of[11.5,22.5,hf-.3])for(let x=-l/2-.1;x<l/2;x+=.78)poe(M.pedra,viga(pt(G,x,q,l/2+.10+.32*(1-q/hf)),pt(G,x+.76,q,l/2+.10+.32*(1-q/hf)),.3,.28,0),null,1.15);
+      for(let q=.2;q<hf;q+=.62)for(const s of[-1,1])if(R()<.97)pdR(pt(G,s*(l/2-.38+.5*(1-q/hf)),q,l/2-.10+.5*(1-q/hf)),k*Math.PI/2,.42+(q*3|0)%2*.1,.305,.14,1.5,3);
+      /* campanário */const hb=6.4,l2=l/2+.75,C=em(B2,0,hf,0,k*Math.PI/2);for(let i=0;i<=4;i++){const x=mix(-l2,l2,i/4);poe(M.mad,viga(pt(C,x,0,l2),pt(C,x,hb,l2),i%2?.2:.3,.28),null,.5);if(i<4)poe(M.mad,viga(pt(C,x+.1,hb-1.5,l2),pt(C,x+l2/4,hb-.1,l2),.14,.14),null,.5);poe(M.mad,viga(pt(C,x*.97,-1.5,l/2),pt(C,x,-.05,l2),.2,.2),null,.5);}for(const q of[.05,hb])poe(M.mad,viga(pt(C,-l2-.1,q,l2),pt(C,l2+.1,q,l2),.32,.34),null,.48);for(let x=-l2+.12;x<l2;x+=.24)TB.push([em(C,x,.1,l2+.06,0,0,(R()-.5)*.03,V(1.15,.82+R()*.04,1)),.45+R()*.4]);
+      if(k===0){/* relógio parado às sete e dez */const Z=l/2+.32,cy=23.6+.7;poe(M.mad,new THREE.CylinderGeometry(1.65,1.65,.16,28).rotateX(Math.PI/2),em(G,0,cy,Z),.30);poe(M.ferro,new THREE.TorusGeometry(1.65,.09,6,30),em(G,0,cy,Z+.05));for(let q=0;q<12;q++){const a=q/12*6.283;poe(M.lapide,viga(pt(G,Math.sin(a)*1.18,cy+Math.cos(a)*1.18,Z+.10),pt(G,Math.sin(a)*1.45,cy+Math.cos(a)*1.45,Z+.10),q%3?.07:.13,.03,0),null,2.4,null,0);}for(const[a,r,w_]of[[3.66+.09,.85,.13],[1.05,1.3,.09]])poe(M.lapide,viga(pt(G,0,cy,Z+.13),pt(G,Math.sin(a)*r,cy+Math.cos(a)*r,Z+.13),w_,.03,0),null,2.4,null,0);}}
+    const sino=new THREE.LatheGeometry([[.05,2.1],[.5,2.05],[.88,1.7],[1.0,.95],[1.22,.25],[1.45,0],[1.32,-.02],[.95,.5],[.2,1.8]].map(p=>new THREE.Vector2(...p)),26);poe(M.bronze,sino,em(B2,0,hf+2.6,0,0,0,.04));poe(M.breu,new THREE.BoxGeometry(.05,1.35,.05),em(B2,.35,hf+3.45,1.03,0,-.18,.2));poe(M.mad,viga(pt(B2,-4,hf+4.95,0),pt(B2,4,hf+4.95,0),.34,.36),null,.5);poe(M.mad,new THREE.BoxGeometry(l+.8,.25,l+.8),em(B2,0,hf+.1,0),.4);
+    const c=pt(B2,0,hf+6.5,0);pirâmide(c.x,c.y,c.z,(l/2+1.35)*Math.SQRT2,t.h-hf-6.5,4,Math.PI/4,1.2);for(let k=0;k<16;k++){const a=k/16*6.283,q=5.2;CORVO.push([m4(t.u+Math.sign(Math.cos(a))*Math.min(q,Math.abs(Math.cos(a))*7)*.93,y+hf+6.35,-t.v+Math.max(-q,Math.min(q,Math.sin(a)*7))*.93,R()*6,0,0,1.25),0]);}}
+  nave(B,w,d,h,A);
+  /* a porta baixa da cripta dos sineiros, no pé da torre */{const t=K.TORRE,G=Q(t.u-t.l/2-.50,t.v,y+.04,-1,0);poe(M.breu,new THREE.PlaneGeometry(1.3,2.0),em(G,0,1.0,.03));for(const s of[-1,1])poe(M.pedra,viga(pt(G,s*.80,-.2,.10),pt(G,s*.80,2.0,.10),.32,.34,0),null,1.1);poe(M.pedra,viga(pt(G,-1.05,2.15,.10),pt(G,1.05,2.15,.10),.38,.36,0),null,1.1);const H=em(G,.62,0,.16,-1.15);for(let k=0;k<5;k++)poe(M.mad,tabua(.24,1.95,.06,.02),em(H,-(k+.5)*.25,0,0),.42+R()*.3);for(const q of[.4,1.5])poe(M.ferro,viga(pt(H,0,q,.05),pt(H,-1.1,q,.05),.08,.03),null);for(let k=0;k<3;k++)poe(M.pedra,viga(pt(G,-.7,-.02-k*.12,.45+k*.3),pt(G,.7,-.02-k*.12,.45+k*.3),.3,.2,0),null,.8);}};
+/* a nave por dentro: laje gasta, bancos, a passagem do meio livre, altar sem padre */
+const nave=(B,w,d,h,A)=>{const y0=K.LAJE-K.PATIO,e=1.2,W=w/2-e;{const P_=[],U_=[];for(let i=0;i<13;i++)for(let j=0;j<27;j++){const a=mix(-W,W,i/13)+.012,b=mix(-W,W,(i+1)/13)-.012,c=-mix(0,d-e,j/27)-.012,g=-mix(0,d-e,(j+1)/27)+.012,q=y0-R()*.02;const F=[[a,q,c],[b,q,c],[b,q,g],[a,q,g]].map(x=>A(...x));for(const m of[0,1,2,0,2,3]){P_.push(F[m].x,F[m].y,F[m].z);U_.push(0,0);}}poe(M.pedra,geo(P_,U_),null,.62,null,0);poe(M.breu,new THREE.PlaneGeometry(w-e*2,d-e).rotateX(-Math.PI/2),em(B,0,y0-.05,-(d-e)/2));}
+  for(let k=0;k<9;k++)for(const s of[-1,1]){const z=-(9+k*3.5),a=s*1.7,b=s*(W-1.6),t=.42+R()*.12;poe(M.mad,viga(A(a,y0+.46,z),A(b,y0+.46,z),.36,.06),null,t);poe(M.mad,viga(A(a,y0+.86,z+.20),A(b,y0+.86,z+.20),.05,.34),null,t);for(const q of[a+s*.15,mix(a,b,.5),b-s*.15])poe(M.mad,viga(A(q,y0-.02,z+.02),A(q,y0+.96,z+.20),.09,.30),null,t*.9);}
+  /* altar: três degraus baixos, mesa de pedra, cruz de pau, velas que alguém repõe */const zf=-(48-0+0);poe(M.pedra,peçaP(10.4,.18,7.2),em(B,0,y0+.09,-51.2),.75);poe(M.pedra,peçaP(9.6,.18,6.4),em(B,0,y0+.27,-51.6),.8);poe(M.pedra,peçaP(3.6,.95,1.2),em(B,0,y0+.83,-51.6),.95);poe(M.pedra,peçaP(4.1,.16,1.5),em(B,0,y0+1.38,-51.6),1.1);
+  poe(M.mad,viga(A(0,y0+.3,-53.6),A(.04,y0+6.4,-53.6),.34,.30),null,.4);poe(M.mad,viga(A(-1.6,y0+4.7,-53.6),A(1.6,y0+4.75,-53.6),.30,.28),null,.4);for(let k=0;k<7;k++){const q=A(-1.5+k*.5,y0+1.46,-51.5+(k%2)*.2);obj('castical',m4(q.x,q.y,q.z,R()*6));if(k%3===0)lamp(q.clone().add(V(0,.24,0)),k===3?1.6:.5);}
+  /* tirantes e pendural: o que segura o telhado se vê de baixo */for(let k=0;k<6;k++){const z=-(4.2+k*8);poe(M.mad,viga(A(-W-.2,h-1.2,z),A(W+.2,h-1.2,z),.38,.42),null,.35,null,0);poe(M.mad,viga(A(0,h-1.2,z),A(0,h+9,z),.30,.30),null,.35,null,0);for(const s of[-1,1])poe(M.mad,viga(A(s*(W-1),h-1.1,z),A(0,h+7,z),.26,.28),null,.35,null,0);}
+  /* lanternas de ferro nas duas filas */for(const z of[-13,-29,-43])for(const s of[-1,1]){const q=A(s*3.4,4.6,z);obj('lampiao',m4(q.x,q.y-.46,q.z));lamp(q.clone().add(V(0,-.28,0)),.8);poe(M.ferro,viga(q,A(s*3.4,h-1.2,z),.03,.03),null);}};
+const peçaP=(w,h,d)=>new THREE.BoxGeometry(w,h,d,Math.max(1,Math.round(w/1.2)),1,Math.max(1,Math.round(d/1.2)));
+/* ================= PALIÇADA, PORTÃO DA NÉVOA E VIGIA ================= */
+const PAU=[[],[],[],[]];
+const palicada=()=>{let q=0;for(const L of K.PAL)for(let i=0;i<L.length-1;i++){const[a,b]=[L[i],L[i+1]],l=hyp(b[0]-a[0],b[1]-a[1]),n=Math.round(l/.33);for(let k=0;k<n;k++){q++;const t=k/n,u=mix(a[0],b[0],t),v=mix(a[1],b[1],t),z=noise(u*.09+3,v*.09);
+     const falha=(q%173>150&&q%173<161);if(falha)continue;if(R()<.03)continue;PAU[R()*4|0].push([m4(u+(R()-.5)*.12,chao(u,v)-.5,-v+(R()-.5)*.12,R()*6,(R()-.5)*.07+(z>.72?.12:0),(R()-.5)*.07,V(1+R()*.25,.86+R()*.26-(z>.75?.16:0),1+R()*.25)),.75+R()*.5]);}
+     const nr=Math.max(1,Math.round(l/6));for(let k=0;k<nr;k++)for(const hh of[1.1,2.6]){const c=(t)=>{const u=mix(a[0],b[0],t),v=mix(a[1],b[1],t);return P(u,v,chao(u,v)+hh);};const nx=-(b[1]-a[1])/l*.24*(L===K.PAL[0]?-1:1),nz=(b[0]-a[0])/l*.24*(L===K.PAL[0]?-1:1);const A=c(k/nr),B=c((k+1)/nr);for(const p of[A,B]){p.x+=nx*-1;p.z+=nz;}poe(M.tronco,viga(A,B,.17,.17),null,.9);}
+     /* os remendos: porta velha pregada e carroça virada */}
+  const rem=(u,v,du,dw,car)=>{const B=Q(u,v,chao(u,v),du,dw);if(car)carroca(em(B,0,0,.2,Math.PI/2),true);else{for(let k=0;k<2;k++){const C=em(B,-.9+k*1.5,-.1,.1+k*.12,(R()-.5)*.15,0,k?.10:-.05);porta(C,{x:0,y:0,w:1.25,h:2.4});}for(const y of[.7,1.8])poe(M.mad,viga(pt(B,-2.2,y,.25),pt(B,2.2,y+.25,.25),.18,.07),null,.7);}};
+  rem(-152,38.6,0,1,false);rem(-86,40.6,0,1,true);rem(-158,-26.6,0,-1,true);rem(-104,-32.6,0,-1,false);};
+const portao=()=>{const u=K.PORTAO,v=eixo(u),y=S(u),B=Q(u,v,y,-1,0),A=(a,b,c)=>pt(B,a,b,c),W=2.55;/* meio vão: 5,1 m */
+  for(const s of[-1,1]){for(const[x,z,h,r]of[[W+.42,0,7.6,.40],[W+1.2,-.35,6.2,.30],[W+1.15,.4,5.7,.27]])poe(M.tronco,tronco(h+1,r,11),em(B,s*x,-1,z,R()*6),.85);for(const hh of[1.2,3.1,4.9])for(let k=0;k<3;k++)poe(M.ferro,new THREE.TorusGeometry(.62,.035,4,14).rotateX(Math.PI/2),em(B,s*(W+.62),hh+k*.08,0,0,0,0,V(1,1,.95)),1.3);
+    poe(M.mad,viga(A(s*(W+.4),2.4,-.4),A(s*(W+.4),.0,-2.6),.24,.24),null,.7);
+    /* folha: duas camadas de prancha, cinta de ferro cravejada, marca de garra e de machado */
+    const ab=s>0?1.25:.95,H=em(B,s*W,.10,0,s*ab),L=W-.04;chapa(H,-s*L,0,0,4.45,-.055,.5);for(let i=0;i<8;i++)poe(M.mad,tabua(L/8-.015,4.55-R()*.12,.10,.12),em(H,-s*(i+.5)*L/8,0,0),.42+R()*.3);for(const q of[.45,2.2,4.0]){poe(M.ferro,viga(pt(H,0,q,.075),pt(H,-s*L,q,.075),.26,.04,0),null,1.2);for(let i=0;i<9;i++)poe(M.ferro,new THREE.SphereGeometry(.04,5,4),em(H,-s*(i+.5)*L/9,q,.11),1.5);poe(M.mad,viga(pt(H,0,q,-.12),pt(H,-s*L,q,-.12),.24,.12),null,.5);}poe(M.mad,viga(pt(H,-s*.1,.5,-.13),pt(H,-s*L*.95,3.9,-.13),.22,.1),null,.5);
+    const cx=-s*L*.52;for(let k=0;k<4;k++)poe(M.breu,viga(pt(H,cx-.34+k*.19,3.25-k*.05,.058),pt(H,cx-.08+k*.19,2.45+k*.05,.058),.045,.02),null,1);if(s<0)for(let k=0;k<4;k++)poe(M.breu,viga(pt(H,cx+.1+k*.2-.25,1.55-k*.14,.058),pt(H,cx+.42+k*.2-.25,1.40-k*.14,.058),.05,.02),null,1);
+    lampiao(A(s*(W+1.0),3.05,.95),V(-1,0,0));}
+  poe(M.tronco,viga(A(-W-1.7,5.35,0),A(W+1.8,5.55,0),.5,.52),null,.8);poe(M.tronco,viga(A(-W-1.2,5.95,.05),A(W+1.3,6.0,.05),.3,.3),null,.8);
+  for(let x=-W+.1;x<W;x+=.42)poe(M.tronco,tronco(1.75+R()*.35,.17,7),em(B,x,5.55,0,R()*6),.8);
+  /* sino pequeno de alarme e crânios de aviso */
+  {const c=A(W+2.15,4.4,.7);poe(M.mad,viga(A(W+1.1,4.95,.1),A(W+2.5,4.95,.8),.14,.14),null,.6);poe(M.bronze,new THREE.LatheGeometry([[.03,.5],[.11,.48],[.16,.38],[.19,.2],[.27,.02],[.24,0],[.12,.36]].map(p=>new THREE.Vector2(...p)),16),m4(c.x,c.y-.02,c.z));poe(M.tronco,tubo([c.clone().add(V(0,.1,0)),c.clone().add(V(.03,-1.3,.02))],.018,.018,4),null);}
+  /* postigo: a portinha por onde a cidade ainda recebe quem volta */
+  {const pg=em(B,-W-2.6,0,.05);for(const s of[-1,1])poe(M.tronco,tronco(4.4,.2,8),em(pg,s*.72,-.7,0),.8);porta(em(pg,0,0,.25),{x:0,y:.05,w:1.15,h:2.15},{t:.7});poe(M.mad,viga(pt(pg,-.9,2.35,0),pt(pg,.9,2.38,0),.26,.24),null,.6);for(let i=-1;i<2;i++)poe(M.tronco,tronco(1.7,.18,7),em(pg,i*.4,2.2,0),.8);}
+  carroca(Q(-168.5,-1.2+eixo(-168.5)*0+1.6,chao(-168.5,1.6),.9,.5),false);};
+const vigia=()=>{const G=K.VIGIA,y=chao(G.u,G.v),l=G.l/2,h=G.h,B=Q(G.u,G.v,y,-1,0),A=(a,b,c)=>pt(B,a,b,c);for(const s of[-1,1])for(const t of[-1,1])poe(M.tronco,viga(A(s*(l+.25),-.6,t*(l+.25)),A(s*l,h+3.1,t*l),.30,.30,.04),null,.85);for(let k=0;k<4;k++){const C=em(B,0,0,0,k*Math.PI/2),c=(a,b,d)=>pt(C,a,b,d);for(const q of[2.6,h-.1,h+3.0])poe(M.tronco,viga(c(-l-.35,q,l+.02),c(l+.35,q,l+.02),.2,.2),null,.8);poe(M.mad,viga(c(-l,.2,l+.1),c(l,2.6,l),.14,.14),null,.7);poe(M.mad,viga(c(l,2.7,l),c(-l,h-.2,l),.14,.14),null,.7);for(const q of[h+.55,h+1.05])poe(M.mad,viga(c(-l-.3,q,l+.35),c(k===1?.1:l+.3,q,l+.35),.09,.1),null,.7);/* o lado 1 fica aberto onde a escada chega */for(let x=-l-.2;x<l+.3;x+=.24)if(R()<.9&&k!==2&&!(k===1&&x>-.05))TB.push([em(C,x,h+.05,l+.42,0,0,(R()-.5)*.05,V(1.1,.52+R()*.05,1)),.5+R()*.4]);
+     /* embaixo é guarita fechada: não se passa por baixo do piso de cima */for(let x=-l;x<l+.1;x+=.24)if(R()<.97)TB.push([em(C,x,-.1,l-.02,0,0,(R()-.5)*.03,V(1.1,1.32+R()*.03,1)),.38+R()*.4]);}
+  for(let x=-l-.4;x<l+.5;x+=.25)poe(M.mad,viga(A(x,h+.05,-l-.5),A(x,h+.05,l+.5),.23,.07),null,.6);const c=A(0,h+3.15,0);pirâmide(c.x,c.y,c.z,(l+1.0)*Math.SQRT2,2.9,4,Math.PI/4,1);
+  /* escada por fora, de tábua gasta, com pisada própria */const n=30;for(let k=0;k<n;k++){const t=k/n,z=-l-9.2+t*8.5;poe(M.mad,viga(A(l+.35,t*h+.12,z),A(l+1.55,t*h+.12,z),.30,.07),null,.7);}for(const x of[l+.35,l+1.55]){poe(M.mad,viga(A(x,-.1,-l-9.4),A(x,h,-l-.6),.1,.3),null,.6);poe(M.mad,viga(A(x,1.0,-l-9.2),A(x,h+1.05,-l-.6),.08,.08),null,.6);for(let k=0;k<6;k++){const t=k/5,z=mix(-l-9.2,-l-.7,t);poe(M.mad,viga(A(x,Math.min(-.3,0),z),A(x,t*h+1.0,z),.13,.13),null,.65);}}
+  for(let z=-l-.75;z<-l+2;z+=.25)poe(M.mad,viga(A(l+.3,h+.05,z),A(l+1.7,h+.05,z),.23,.07),null,.6);for(const q of[h+.55,h+1.05]){poe(M.mad,viga(A(l+1.6,q,-l-.7),A(l+1.6,q,-l+1.95),.09,.1),null,.65);poe(M.mad,viga(A(l+.4,q,-l+2),A(l+1.6,q,-l+2),.09,.1),null,.65);}for(const z of[-l-.6,-l+1.95]){poe(M.mad,viga(A(l+1.6,h-.1,z),A(l+1.6,h+1.15,z),.12,.12),null,.65);poe(M.mad,viga(A(l+1.55,h,z),A(l,h-1.6,z>-l?z:-l),.14,.14),null,.6);}
+  lampiao(A(-l+.35,h+2.55,l-.3));lampiao(A(-l-.55,2.6,l+.2));for(const x of[-1.2,-.8])poe(M.mad,viga(A(x,h+.1,l-.1),A(x+.1,h+3.4,l+.3),.05,.05),null,.8);GEN.push([1,G.u-.6,G.v+.3,y+h+.1,-1,.1]);};
+/* ================= RUA ================= */
+const rua=()=>{for(let u=K.PORTAO-8;u<-23;u+=.44)for(const s of[-1,1]){const v=eixo(u)+s*(K.VAL.l+.16);if(R()<.94)pdR(P(u+R()*.1,v+(R()-.5)*.07,base(u,v)-.10+R()*.04),-Math.atan2(eixo(u+1)-eixo(u-1),2),.27,.20,.23,.95,R()*3|0);if(R()<.5)pdR(P(u,eixo(u)+s*(K.VAL.l-.05),base(u,v)-.42),0,.26,.2,.16,.7,R()*3|0);}
+  /* água suja correndo na valeta */{const A=[],I=[],us=passo(K.PORTAO-9,-23,1);us.forEach((u,i)=>{for(const s of[-1,1])A.push(u,base(u,eixo(u))-.36,-(eixo(u)+s*.55));if(i)I.push(i*2-2,i*2,i*2-1,i*2,i*2+1,i*2-1);});const g=geo(A,A.flatMap((_,i)=>i%3?[]:[A[i]*.4,A[i+2]*.9]),I);const n=g.attributes.normal;let q=0;for(let i=0;i<n.count;i++)q+=n.getY(i);if(q<0){const J=I.slice().reverse();g.setIndex(J);g.computeVertexNormals();}poe(M.agua,g,null);}
+  /* pontes de tábua e pedras de passagem: o piso é o da tábua, ninguém passa por baixo */
+  for(const u of[-164,-152,-139,-127,-114,-100,-91,-78,-66,-54,-43,-32]){const v=eixo(u),y=S(u),n=4+(R()*2|0);for(let k=0;k<n;k++){const uu=u+(k-n/2)*.31;poe(M.mad,viga(P(uu+(R()-.5)*.06,v-1.15-R()*.2,base(uu,v-1.1)+.07),P(uu+(R()-.5)*.1,v+1.15+R()*.2,base(uu,v+1.1)+.08),.28,.065),null,.65+R()*.4);}
+    for(const s of[-1,1])for(let k=1;k<5;k++)if(R()<.85){const vv=v+s*(1.2+k*.68),uu=u+(R()-.5)*.35;PED[R()*3|0].push([m4(uu,chao(uu,vv)+.015,-vv,R()*6,0,0,V(.33+R()*.1,.085,.27+R()*.08)),1.15]);}}
+  /* trilho de tábuas do lado das casas, onde a lama é funda */
+  for(let u=-148;u<-120;u+=.33)if(R()<.88){const v=eixo(u)+3.7;poe(M.mad,viga(P(u,v-.55,chao(u,v)+.08),P(u+(R()-.5)*.1,v+.55,chao(u,v)+.09),.27,.05),null,.6+R()*.4);}
+  poco(K.POCO.u,K.POCO.v,S(K.POCO.u)-.02);
+  /* quadro dos desaparecidos */{const q=K.QUADRO,y=chao(q.u,q.v),B=Q(q.u,q.v+1.1,y,-.55,.84);for(const s of[-1,1])poe(M.mad,viga(pt(B,s*1.35,-.5,0),pt(B,s*1.35,2.75,0),.16,.16),null,.55);for(let k=0;k<6;k++)poe(M.mad,viga(pt(B,-1.3,.95+k*.25,0),pt(B,1.3,.95+k*.25,0),.05,.245),null,.7);telhas(pt(B,-1.75,2.55,.55),pt(B,1.75,2.55,.55),pt(B,1.75,3.0,-.02),pt(B,-1.75,3.0,-.02),{bar:0});telhas(pt(B,1.75,2.55,-.55),pt(B,-1.75,2.55,-.55),pt(B,-1.75,3.0,.02),pt(B,1.75,3.0,.02),{bar:0});
+    for(let k=0;k<17;k++){const x=-1.1+(k%6)*.43+(R()-.5)*.1,yy=1.15+(k/6|0)*.48+(R()-.5)*.08,w=.26+R()*.1,h=.34+R()*.08,C=em(B,x,yy,.045+R()*.01,0,0,(R()-.5)*.22);poe(M.pano,new THREE.PlaneGeometry(w,h),C,[.62,.53,.38]);for(let j=0;j<4;j++)poe(M.breu,new THREE.PlaneGeometry(w*(j?.72:.5),.012+(j?0:.02)),em(C,0,h*.32-j*h*.17,.006));if(k%4===0)poe(M.breu,new THREE.PlaneGeometry(w*1.05,.018),em(C,0,h*.32,.008,0,0,.08),2);}lampiao(pt(B,1.75,2.3,.5));poe(M.mad,viga(pt(B,-1.2,.42,.95),pt(B,.9,.42,1.0),.34,.07),null,.7);for(const x of[-1,.7])poe(M.mad,viga(pt(B,x,-.1,.97),pt(B,x,.4,.97),.28,.08),null,.6);}
+  /* o cruzeiro do largo: sai do adro e desce para a frente da porta */{const c=K.CRUZ,y=base(c.u,c.v),B=Q(c.u,c.v,y,-1,0);for(let k=0;k<3;k++)for(let i=0;i<12;i++){const a=i/12*6.283,r=1.75-k*.48;pdR(pt(B,Math.cos(a)*r*.8,.1+k*.3,Math.sin(a)*r*.8),-a,.44,.2,.4,1.05,k);}poe(M.lapide,viga(pt(B,0,.7,0),pt(B,.05,6.2,0),.42,.40,.03),null,1);poe(M.lapide,viga(pt(B,-1.15,4.9,0),pt(B,1.2,4.95,0),.36,.36,.03),null,1);for(let k=0;k<9;k++)obj('castical',em(B,(R()-.5)*1.7,.98,.6+R()*.5));lamp(pt(B,0,1.3,.9),.7);}
+  carroca(Q(-108.5,eixo(-108.5)-2.9,chao(-108.5,eixo(-108.5)-2.9),.95,.15),false);lenha(Q(-93.5,eixo(-93.5)+6.6,S(-93.5),0,-1),2.6,1.2);
+  for(const[u,s]of[[-150,-1],[-121,1],[-72,1],[-49,-1]]){const v=eixo(u)+s*(meia(u)-.35),y=chao(u,v),t=P(u,v,y);poe(M.mad,viga(t.clone().add(V(0,-.5,0)),t.clone().add(V(0,3.0,0)),.16,.16),null,.6);const e=P(u,v-s*.8,y+2.75);poe(M.mad,viga(t.clone().add(V(0,2.9,0)),e.clone().add(V(0,.15,0)),.1,.1),null,.6);lampiao(e);}};
+/* ================= CEMITÉRIO ================= */
+const cemiterio=()=>{const C=K.CEM,p=C.porta;muroSeco([[C.u0,C.v1],[p-1.7,C.v1]],1.15,.62);muroSeco([[p+1.7,C.v1],[C.u1,C.v1]],1.15,.62);muroSeco([[C.u0,C.v1],[C.u0,C.v0]],1.0,.6);muroSeco([[C.u1,C.v1],[C.u1,C.v0]],1.0,.6);muroSeco([[C.u0,C.v0],[C.u1,C.v0]],.9,.6);
+  /* portão coberto que range */{const y=chao(p,C.v1),B=Q(p,C.v1,y,0,1);for(const s of[-1,1]){poe(M.mad,viga(pt(B,s*1.45,-.4,-.7),pt(B,s*1.45,2.6,-.7),.2,.2),null,.55);poe(M.mad,viga(pt(B,s*1.45,-.4,.7),pt(B,s*1.45,2.6,.7),.2,.2),null,.55);poe(M.mad,viga(pt(B,s*1.45,2.55,-1.0),pt(B,s*1.45,2.55,1.0),.18,.2),null,.5);const H=em(B,s*1.35,.12,0,s*(s>0?1.2:1.0));for(let k=0;k<5;k++)poe(M.mad,tabua(.12,1.25+.12*Math.sin(k),.04),em(H,-s*(.12+k*.25),0,0),.6);for(const q of[.3,.95])poe(M.mad,viga(pt(H,0,q,.03),pt(H,-s*1.28,q,.03),.09,.05),null,.6);}telhas(pt(B,-1.95,2.45,1.35),pt(B,1.95,2.45,1.35),pt(B,1.95,3.65,0),pt(B,-1.95,3.65,0));telhas(pt(B,1.95,2.45,-1.35),pt(B,-1.95,2.45,-1.35),pt(B,-1.95,3.65,0),pt(B,1.95,3.65,0));lampiao(pt(B,0,2.4,1.1));}
+  const LP=[[],[],[],[],[],[],[],[]],CZ=[[],[],[]],TM=[];let n=0;const livre=(u,v)=>!(Math.abs(u-p)<1.5)&&!(Math.abs(v+76)<1.3)&&hyp(u+24,v+58)>4.4;
+  for(let v=C.v1-3;v>C.v0+2;v-=2.9)for(let u=C.u0+2.5;u<C.u1-2;u+=2.1+R()*.9){const vv=v+(R()-.5)*.7;if(!livre(u,vv)||R()<.10)continue;n++;const t=(C.v1-v)/(C.v1-C.v0),y=chao(u,vv),ry=-Math.PI/2+(R()-.5)*.3,i1=(R()-.5)*.28*(1.4-t),i2=(R()-.5)*.2;
+    if(R()<.66-t*.35){const g=R()<.04?3:R()*3|0;LP[g*2+(R()*2|0)].push([m4(u,y,-vv,ry,i1,i2,.86+R()*.45),.8+R()*.5]);}else CZ[t>.72&&R()<.5?2:R()<.8?0:1].push([m4(u,y-.05,-vv,ry,i1*.7,i2,.9+R()*.35),.75+R()*.5]);
+    if(R()<.55)TM.push([m4(u-1.05,y-.03,-vv,ry,0,0,V(.45,.10+R()*.08,.95)),.7]);}
+  const lj=new THREE.BoxGeometry(.66,1.35,.14).translate(0,.4,0);for(let k=0;k<4;k++)copias(cena,[[lapide(k),0,22]],M.lapide,[...LP[k*2],...LP[k*2+1]],{zona:zCem,cel:24});copias(cena,[[lj,22,1e9]],M.lapide,LP.flat(),{zona:zCem,cel:40});
+  const cruzL=(h,w)=>une([new THREE.BoxGeometry(w,h+.3,w*.8).translate(0,h/2-.15,0),new THREE.BoxGeometry(.72,w*.9,w*.7).translate(0,h*.7,0)]);const cruz=(d,h,w)=>{const G=[viga(V(0,-.3,0),V(0,h,0),w,w*.8),viga(V(-.36,h*.70,0),V(.36,h*.70,0),w*.9,w*.7)];if(d)G.push(viga(V(-.26,h*.50,0),V(.26,h*.52,0),w*.9,w*.7));const o=G.map(g=>g.toNonIndexed()),nn=o.reduce((a,g)=>a+g.attributes.position.count,0),g=new THREE.BufferGeometry();for(const[k,q]of[['position',3],['normal',3],['uv',2]]){const a=new Float32Array(nn*q);let z=0;for(const e of o){a.set(e.attributes[k].array,z);z+=e.attributes[k].array.length;}g.setAttribute(k,new THREE.BufferAttribute(a,q));}return g;};
+  const oc={zona:zCem,cel:50};copias(cena,[[cruz(0,1.45,.11),0,22],[cruzL(1.45,.11),22,1e9]],M.mad,CZ[0],oc);copias(cena,[[cruz(0,1.3,.2),0,22],[cruzL(1.3,.2),22,1e9]],M.lapide,CZ[1],oc);copias(cena,[[cruz(1,1.6,.11),0,22],[cruzL(1.6,.11),22,1e9]],M.mad,CZ[2],oc);const mt=new THREE.SphereGeometry(1,9,5,0,6.2832,0,1.6);copias(cena,[[mt,0,50]],M.chao,TM.map(([m])=>[m,[.75,.0,.8]]),{zona:zCem,cel:30,sombra:false});
+  /* a cova fresca */{const u=-24,v=-58,y=chao(u,v);poe(M.breu,new THREE.BoxGeometry(1.0,.06,2.1),m4(u,y+.10,-v,-Math.PI/2),.5);for(let k=0;k<150;k++){const a=R()*6.283,r=R();const q=k<95?[1.9+Math.cos(a)*r*1.0,Math.sin(a)*r*1.4,.75*(1-r*r)]:[Math.cos(a)*1.4*.9,Math.sin(a)*.85*1.0,.10];TERRA.push([m4(u+q[1],y+q[2],-(v+q[0]),R()*6,R(),R(),.13+R()*.15),[.95,.25,.55]]);}
+   const pa=V(u+.5,y+.55,-(v+2.0));poe(M.mad,viga(pa,pa.clone().add(V(.25,1.25,.1)),.045,.045),null,1.2);poe(M.ferro,new THREE.BoxGeometry(.22,.34,.03),m4(pa.x-.03,pa.y-.1,pa.z-.01,0,0,-.2));copias(cena,cruz(0,1.7,.13),M.mad,[[m4(u-1.6,y,-v,-Math.PI/2+.1,0,.05),1.3]],{zona:zCem});obj('balde',m4(u+1.8,y,-(v+.6)));GEN.push([1,u+2.2,v+2.2,null,-1,-.6]);}
+  return n;};
+/* ================= GENTE, CORVO, ÁRVORE, MATO, FUMAÇA ================= */
+const GEN=[],TERRA=[];let GENTE=[];
+/* sombra de contato: mancha macia deitada no chão, para o pé assentar mesmo sob céu fechado */
+const corvoG=(voa)=>{const P_=[],t=(...a)=>P_.push(...a.flat());const b=[[0,.10,.30],[.07,.13,.10],[-.07,.13,.10],[.06,.05,.05],[-.06,.05,.05],[0,.05,-.30],[0,.15,-.05],[0,.17,.24],[0,.12,.38]];t(b[7],b[1],b[2]);t(b[8],b[7],b[1]);t(b[8],b[2],b[7]);t(b[1],b[6],b[2]);t(b[1],b[3],b[5]);t(b[1],b[5],b[6]);t(b[2],b[5],b[4]);t(b[2],b[6],b[5]);t(b[0],b[3],b[1]);t(b[0],b[2],b[4]);t(b[3],b[4],b[5]);t(b[0],b[4],b[3]);if(voa)for(const s of[-1,1]){t([s*.05,.13,.12],[s*.32,.24,.16],[s*.05,.12,-.10]);t([s*.32,.24,.16],[s*.62,.17,.02],[s*.30,.20,-.12]);t([s*.32,.24,.16],[s*.30,.20,-.12],[s*.05,.12,-.10]);}else for(const s of[-1,1])t([s*.08,.14,.12],[s*.10,.08,-.10],[s*.02,.09,-.38]);return geo(P_);};
+const natureza=()=>{const G=[0,1,2].map(()=>arvore()),PO=[[-186,26],[-184,-16],[-201,20],[-207,-8],[-178,52],[-196,44],[-150,56],[-120,62],[-64,58],[-30,62],[10,64],[-60,-60],[62,-58],[72,-96],[-46,-108],[14,-92],[-84,-58],[-94,-84],[-110,-52],[-140,-48],[-226,16],[-232,-10],[118,12],[112,-40],[110,52],[70,66],[-168,-46],[36,-60]];
+  dados.arvores=PO;const A=[[],[],[]];PO.forEach(([u,v],i)=>A[i%3].push([m4(u,chao(u,v)-.1,-v,R()*6,0,0,.85+R()*.7),.6+R()*.4]));for(let k=0;k<3;k++){const grossos=G[k].filter(g=>{g.computeBoundingSphere();return g.boundingSphere.radius>.62;});copias(cena,[[une(G[k]),0,24],[une(grossos),24,1e9]],M.tronco,A[k],{cel:50});}
+  /* tufo de capim seco */const P_=[],C_=[];for(let k=0;k<10;k++){const a=R()*6.283,x=(R()-.5)*.34,z=(R()-.5)*.34,h=.20+R()*.34,w=.010,dx=Math.cos(a)*h*.55,dz=Math.sin(a)*h*.55;P_.push(x-Math.sin(a)*w,-.04,z+Math.cos(a)*w,x+Math.sin(a)*w,-.04,z-Math.cos(a)*w,x+dx,h,z+dz);}
+  const g=geo(P_);{const n=g.attributes.normal;for(let i=0;i<n.count;i++)n.setXYZ(i,0,1,0);}const MT=[];for(let k=0;k<42000;k++){const u=-262+R()*365,v=-122+R()*190,w=naRua(u,v),q=corChao(u,v,[0,0,0]);if(q[0]>.5&&R()>.06||w>.1||K.el(K.FORA,u,v)<2)continue;if(noise(u*.12,v*.12)<.36)continue;const t=.45+R()*.8;MT.push([m4(u,chao(u,v),-v,R()*6,0,0,.7+R()*.9),[.115*t,.108*t,.055*t]]);}copias(cena,[[g,0,30]],M.mato,MT,{sombra:false,cel:18});
+  const vo=corvoG(1),po=corvoG(0);const VO=[];for(let k=0;k<30;k++){const a=R()*6.283,r=5+R()*13;VO.push([m4(K.TORRE.u+Math.cos(a)*r,K.PATIO+31+R()*20,-K.TORRE.v+Math.sin(a)*r,-a+Math.PI*(R()<.8?0:1),(R()-.5)*.3,(R()-.5)*.9,1.7),1]);}for(let k=0;k<9;k++)VO.push([m4(-20+R()*40-24,K.PATIO+R()*9+3,50+R()*50,R()*6,0,(R()-.5)*.8,1.4),1]);copias(cena,vo,M.corvo,VO,{cel:400});for(const[u,v,y]of[[-30,-46,1.3],[-52,-46,1.25],[-20,-53.5,.1],[-29,3,0]])CORVO.push([m4(u,chao(u,v)+y,-v,R()*6,0,0,1.2),0]);copias(cena,[[po,0,90]],M.corvo,CORVO,{cel:120});
+  const ico=pedra(1);copias(cena,[[ico,0,40]],M.chao,TERRA,{zona:zCem,sombra:false});};
+/* fumaça e névoa rasteira: cartões virados para a câmera, todos num desenho só; somem antes de encostar no olho */
+const veuM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{f:{value:1},t:{value:0},cor:{value:new THREE.Color(0xaab2ba)}},vertexShader:'uniform float f,t;attribute vec4 cp;attribute vec2 ca;varying vec2 q;varying float a;void main(){q=position.xy;vec4 m=modelViewMatrix*vec4(cp.xyz+vec3(sin(t*.11+cp.z*.3),0.,cos(t*.09+cp.x*.2))*.5,1.);vec3 cima=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;m.xyz+=vec3(1.,0.,0.)*position.x*cp.w+cima*position.y*ca.x;a=ca.y*f*smoothstep(3.,14.,-m.z);gl_Position=projectionMatrix*m;}',fragmentShader:`varying vec2 q;varying float a;uniform vec3 cor;void main(){float r=length(q);float k=smoothstep(1.,.0,r);gl_FragColor=vec4(cor,a*k*k);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+  }`});
+const veus=()=>{const A=[],C=[];const p=(x,y,z,w,h,a)=>{A.push(x,y,z,w/2);C.push(h/2,a);};for(const f of FUM)for(let k=0;k<9;k++)p(f.x+k*.42+(R()-.5)*.3,f.y+k*.62,f.z+k*.2,.9+k*.5,.9+k*.5,.30*(1-k/10));
+  for(let k=0;k<150;k++){const t=Math.pow(R(),1.5),u=-222+t*128,v=(u<K.PORTAO?5:eixo(u))+(R()-.5)*(u<K.PORTAO?46:7.4),h=1.8+R()*2;p(u,base(u,v)+h*.44+R()*.3,-v,8+R()*8,h,.40*(1-t*.7));}
+  const g=new THREE.InstancedBufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);g.setAttribute('cp',new THREE.InstancedBufferAttribute(new Float32Array(A),4));g.setAttribute('ca',new THREE.InstancedBufferAttribute(new Float32Array(C),2));g.instanceCount=C.length/2;const m=new THREE.Mesh(g,veuM);m.frustumCulled=false;m.renderOrder=5;m.name='veu';cena.add(m);};
+/* ================= A OBRA, PASSO A PASSO: a prévia faz tudo de uma vez; o jogo, um pouco por quadro ================= */
+const passos=()=>{const g=(n,f,cel=40,z=null)=>()=>{grupo(n,cel,z);f();},L=[g('terreno',terreno)];
+  K.LOTES.forEach((l,i)=>L.push(g('casas',()=>casa(l,i))));L.push(g('fortaleza',fortaleza),g('igreja',igreja,300),g('palicada',palicada,100,zPal),g('portao',portao),g('vigia',vigia),g('rua',rua),g('cemiterio',()=>dados.covas=cemiterio(),60,zCem));
+  const ta=tabua(.20,2,.045,.08),tl=new THREE.BoxGeometry(.20,1.95,.045).translate(0,.97,0);
+  for(const[Lx,z,h]of[[TB,null,1e9],[TBq,zQuintal,90],[TBr,zRonda,1e9],[TBd,zDentro,1e9]])L.push(()=>copias(cena,[[ta,0,20],[tl,20,h]],M.mad,Lx,{zona:z,cel:28}));
+  L.push(natureza,()=>copias(cena,[[tronco(4.6,.19,9),0,24],[troncoL(4.6,.19),24,1e9]],M.tronco,PAU.flat(),{zona:zPal,cel:34}));
+  L.push(()=>copias(cena,[[pedra(1),0,LOD.pedra],[pedraL(),LOD.pedra,LOD.pedraFim]],M.seixo,[...PED[0],...PED[1],...PED[2]],{cel:18}),()=>copias(cena,[[bloco(),0,LOD.pedra],[blocoL(),LOD.pedra,150]],M.seixo,PED[3],{cel:40,sombra:false}),
+   ()=>{for(const id of new Set(OB.map(q=>q[0])))for(const p of O[id])copias(cena,[[p.g,0,34]],p.m,OB.filter(q=>q[0]===id).map(q=>[q[1],1]),{cel:46,cru:1});},
+   ()=>copias(cena,new THREE.SphereGeometry(.05,8,6).scale(1,1.7,1),M.chama,LAMP.map(([p])=>[m4(p.x,p.y,p.z),1]),{sombra:false,cel:400}));return L;};
+    return{passos,veus,veuM,LAMP,dados,poeO:o=>{O=o;}};})();
+  /* ================= MONTAR ================= */
+  let pronto=false,fase=0;
+  const obra=async()=>{const T0=performance.now(),et=[];let t0=T0;const respira=async()=>{if(performance.now()-t0>9){await folga();t0=performance.now();}};
+    await LV.fazMateriais();for(const m of Object.values(LV.M))if(m.isMaterial){m.userData.v8a=true;m.envMapIntensity=m===LV.M.agua||m===LV.M.chao?.9:.6;}
+    const O={};for(const id of['barril','balde','lampiao','castical','cesto'])try{O[id]=[];V8.objeto(id).traverse(m=>{if(m.isMesh){m.updateMatrix();O[id].push({g:m.geometry,m:m.material});}});}catch(e){O[id]=[];}VL.poeO(O);
+    D.solta(-20,2);await respira();
+    for(const f of VL.passos()){const a=performance.now();f();et.push(performance.now()-a);await respira();}
+    for(const q of LV.lotes()){LV.juntaUm(raiz,q);await respira();}
+    D.preparaRota&&D.preparaRota();await respira();VL.veus();raiz.traverse(m=>{m.userData.keep=true;if(m!==raiz&&!m.isLight){m.matrixAutoUpdate=false;m.updateMatrixWorld(true);}});
+    D.passosMs=et.map(x=>Math.round(x));D.obraMs=performance.now()-T0;};
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>D.d2(x,z)<460,monta:()=>D.monta(),pronta:()=>pronto||!!D.erro});
+  D.monta=()=>{if(fase)return D.pronta;fase=1;return D.pronta=(async()=>{ATIVO=await __pacote('derradeira');await obra();ATIVO=null;olho.set(1e9,0,0);
+      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;pronto=true;})().catch(e=>{console.error('Derradeira',e);D.erro=String(e&&e.stack||e);});};
+  /* ================= A CASA DE RECEBER, O ALTAR E O QUE SE LÊ ================= */
+  const luzD=new THREE.PointLight(0xffb060,0,13,1.6);raiz.add(luzD);const luzI=new THREE.PointLight(0xffc27a,0,46,1.3);luzI.position.set(IG.u+12,IG.piso+6,-IG.v);raiz.add(luzI);
+  {const[u,v]=[RECEBE.u+1.2,RECEBE.v],[x,z]=mundo(u,v),troca=(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.',la=()=>D.dentro===RECEBE;D.receber=RECEBE;
+   addInteract('vila',x,z,3.4,'Pedir curativo',()=>{if(D.curou===(gameDay||1))return flashPrompt('Já curaram você hoje. Amanhã, se voltar.');D.curou=gameDay||1;player.hp=player.maxHp;showDialogue('A Casa de Receber','Lavam a ferida com água de chuva e amarram com pano limpo. Não perguntam de onde você vem, só se é a primeira vez. «Da segunda em diante, a gente anota.»');},{cond:la});
+   addInteract('vila',x,z,3.4,'Trocar cobre por almas',()=>flashPrompt(troca('alma',3,true)),{cond:la});
+   addInteract('vila',x,z,3.4,'Trocar as almas',()=>flashPrompt(troca('alma',player.moedas.alma||0,false)),{cond:()=>la()&&(player.moedas.alma||0)>0});}
+  {const[x,z]=mundo(IG.u+20.5,IG.v);addInteract('vila',x,z,3.2,'Pedir a bênção',()=>{if(D.bencao===(gameDay||1))return flashPrompt('A bênção é uma por dia.');D.bencao=gameDay||1;showDialogue('O altar','Não tem padre. Quem abençoa é quem está de pé, e hoje é você que está. Alguém atrás põe a mão no seu ombro e diz o seu nome, certo, sem nunca ter ouvido.');V8.lembra&&V8.lembra('custodia','recebeu a bênção de pé',1);},{cond:()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>IG.u&&u<IG.u+IG.hu&&Math.abs(v-IG.v)<IG.hv;}});}
+  {const[x,z]=mundo(ADRO.u,ADRO.v);addInteract('vila',x,z,3.6,'Ler o cruzeiro',()=>showDialogue('O cruzeiro','No pé da cruz: «Saímos juntos. Chegamos aqui. Daqui ninguém passou.» Embaixo, mais recente, a giz: «A porta fica aberta. Para todos.» E alguém sublinhou «todos» duas vezes.'));}
+  {const q=K.QUADRO,[x,z]=mundo(q.u,q.v+1.1);addInteract('vila',x,z,2.8,'Ler o quadro',()=>showDialogue('Os que saíram','Dezessete papéis, um por cima do outro. Nome, idade, o dia em que passou o portão. Alguns têm um risco: voltou. Dois têm dois riscos. No mais novo a letra é de criança e não há nome, só a pergunta: «alguém viu?»'));}
   /* ================= TEMPO ================= */
-  let tt=0,horaV=-1;const sino=[];
+  let tt=0,horaV=-1,un=0,confere=true;const sino=[],olho=new THREE.Vector3(1e9,0,0),lc=new THREE.Vector3(),cv=new THREE.Color();
   const toca=(n,dois)=>{for(let k=0;k<n;k++)sino.push([k*2.2,0],[k*2.2+.35,1]);if(dois)sino.push([n*2.2+3,0],[n*2.2+5.2,0]);};
-  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-D.F.x,p.z-D.F.z),on=player.zone==='vila'&&d<1500;raiz.visible=on;if(!on)return;tt+=dt;
-    const h=dayCycle.hour;
-    {let q=null;const[u,v]=local(p.x,p.z);for(const c of dentro)if(Math.abs(u-c.u)<c.ih[0]-.1&&Math.abs(v-c.v)<c.ih[1]-.1)q=c;D.dentro=q;
-     if(q){const[x,z]=mundo(q.u,q.v);luzD.position.set(x,H0+2.6,z);luzD.intensity=3.6+.3*Math.sin(tt*7);}else luzD.intensity=0;}
-    const esc=ss(.25,.75,dayCycle.darkness);janM.emissiveIntensity=esc*1.4;vitM.emissiveIntensity=.15+esc*1.1;luzI.intensity=1.2+esc*3;
-    if(sinoM)sinoM.rotation.x=Math.sin(tt*2.4)*.12*Math.min(1,sino.length);
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=D.d2(p.x,p.z),on=player.zone==='vila'&&d<1500;if(on&&d<900&&!fase)D.monta();raiz.visible=on&&pronto;if(!on)return;tt+=dt;
+    /* quem guardou o jogo na cidade antiga não acorda dentro de parede nova */if(confere){confere=false;if(d<230){const q=local(p.x,p.z);if(D.sd(...q)<.3){const w=mundo(...D.solta(...q));p.x=w[0];p.z=w[1];}}}
+    const h=dayCycle.hour,esc=ss(.25,.75,dayCycle.darkness||0),[u,v]=local(p.x,p.z);
+    {let q=null;for(const c of CASAS)if(Math.abs(u-c.u)<c.ih[0]-.1&&Math.abs(v-c.v)<c.ih[1]-.05)q=c;D.dentro=q;
+     if(q){luzD.position.set(q.u,q.piso+2.5,-q.v);luzD.intensity=mix(15,8,esc)+.5*Math.sin(tt*7);}else luzD.intensity=0;}
+    const nave=Math.abs(u-IG.u)<IG.hu&&Math.abs(v-IG.v)<IG.hv;D.coberto=(D.coberto||0)+((nave||D.dentro?1:0)-(D.coberto||0))*Math.min(1,dt*2.5);luzI.intensity+=((nave?9+esc*5:0)-luzI.intensity)*Math.min(1,dt*2);
+    if(pronto){camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);D.visiveis=LV.escolhe({position:lc});}
+      LV.VID.value=.35+1.25*esc;LV.M.chama.emissiveIntensity=3+4*esc;
+      /* a névoa do portão: a cor é a do ar desta hora; de manhã e ao cair da tarde ela sobe a rua */
+      const U=VL.veuM.uniforms;if(scene.fog)U.cor.value.copy(cv.copy(scene.fog.color));U.f.value=.55+.45*Math.max(ss(9.5,6.5,h)*ss(3,5,h),ss(15.5,18.5,h),esc*.8);U.t.value=tt;}
     /* o ângelus: seis, doze e dezoito; à meia-noite, ninguém toca, e ele bate duas vezes */
     const hi=Math.floor(h);if(horaV<0)horaV=hi;if(hi!==horaV){horaV=hi;if(d<1100){if(hi===6||hi===12||hi===18)toca(3);else if(hi===0&&!(D.cripta&&(D.cripta.fim||D.cripta.recebeu)))toca(0,true);/* até alguém resolver o Ambrósio (88o) */}}
-    for(let i=sino.length-1;i>=0;i--){sino[i][0]-=dt;if(sino[i][0]<=0){const k=sino[i][1];sino.splice(i,1);const f=Math.max(.06,1-d/1100);bellTone(k?117:110,3,.3*f);}}};
+    for(let i=sino.length-1;i>=0;i--){sino[i][0]-=dt;if(sino[i][0]<=0){const k=sino[i][1];sino.splice(i,1);bellTone(k?117:110,3,.3*Math.max(.06,1-d/1100));}}};
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),derradeira:{curou:D.curou||0,bencao:D.bencao||0}});
-  const _ax=V8.applyExtra;V8.applyExtra=dd=>{_ax(dd);const q=dd&&dd.derradeira||{};D.curou=+q.curou||0;D.bencao=+q.bencao||0;};
+  const _ax=V8.applyExtra;V8.applyExtra=dd=>{_ax(dd);const q=dd&&dd.derradeira||{};D.curou=+q.curou||0;D.bencao=+q.bencao||0;confere=true;};
 }

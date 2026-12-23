@@ -110,6 +110,8 @@ Medido na fase 2: ver [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md).
 
 ## Estado para continuar (22/12/2026)
 
+**Atualização:** a fase 3 está pronta no branch `cidades/derradeira-fortificada`. Ver [DERRADEIRA-FASE3.md](DERRADEIRA-FASE3.md). A lista abaixo é a de antes dela.
+
 **Pronto, só em prévia; nada está no jogo**
 - Fase 1: planta, cortes, volumes e medidas. `previas/derradeira/relevo.js` é a fonte das medidas.
 - Fase 2: trecho do poço e da estalagem com material final, nível de detalhe e zonas, de dia e de noite. Código em `previas/derradeira/fase2/`, medidas em [DERRADEIRA-FASE2.md](DERRADEIRA-FASE2.md).

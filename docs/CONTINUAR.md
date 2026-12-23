@@ -36,7 +36,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Ferrugal | a fase 4, interiores; sem anões (ver `RECRIACAO.md`) | branch `cidades/ferrugal-montes`: `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
 | Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
-| Derradeira | nada ainda: a fase 3 estava em andamento às 20h20 de 22/12 | branch `cidades/derradeira-fortificada` (último commit põe a cidade no jogo, só na branch): `DERRADEIRA-FORTIFICADA.md` |
+| Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | a fase 4 (interiores, maré, noite e som); baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
@@ -54,7 +54,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | fase 4 em prévia, espera Felipe; passa do teto de triângulos |
-| Derradeira | `cidades/derradeira-fortificada` | fase 3 em andamento |
+| Derradeira | `cidades/derradeira-fortificada` | juntada em 22/12, noite |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
 

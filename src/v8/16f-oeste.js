@@ -81,7 +81,7 @@
     for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}}
   const piso=s=>{const i=clamp(Math.floor(s),0,N-1);return mix(PH[i],PH[i+1],s-i);};
   /* o chão que se pisa: alturaW, e perto da estrada o leito dela */
-  const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaW(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
+  const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaW(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,Math.max(ss(2.4,15,d),V8.derradeiraDentro?V8.derradeiraDentro(x,z):0));/* dentro de Derradeira quem manda é o chão da cidade (16g) */return h;};
   /* onde o oeste vale: na cunha; dentro do anel só perto da estrada */
   const noW=(x,z)=>{if(x>-40||z>150&&(x>-1700||x>-3000&&E.perto(x,z)[0]>350))return 0;/* a estrada nova desce para o sul: a cunha vai com ela, e a oeste de -3000 vai até a ponta */const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(b<232||b>=283)return 0;return 1;};
   groundH=function(x,z){if(!noW(x,z))return _gl(x,z);const r=hyp(x,z);
@@ -91,7 +91,7 @@
     return fora(x,z);};
   /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, o passo e o vale */
   V8.dentes=function(x,z){const D=_den(x,z),r=hyp(x,z),b=rumo(x,z);if(setor(b)<=0||r<120)return D;const q=qR(r);
-    const o=E.perto(x,z);let h=alturaW(x,z);if(o[0]<15)h=mix(piso(o[1])-.1,h,ss(2.4,15,o[0]));if(o[0]<26)D.mata=(D.mata||0)*ss(9,26,o[0]);D.h=Math.max(0,h-6*(1-q)-(Math.abs(x)<218&&Math.abs(z)<218?2.2:0));/* dentro do quadrado o chão de base manda: o anel fica por baixo */
+    const o=E.perto(x,z);let h=alturaW(x,z);if(o[0]<15)h=mix(piso(o[1])-.1,h,ss(2.4,15,o[0]));if(V8.derradeiraVis&&x<-6000)h+=1.6*V8.derradeiraVis(x,z);if(o[0]<26)D.mata=(D.mata||0)*ss(9,26,o[0]);D.h=Math.max(0,h-6*(1-q)-(Math.abs(x)<218&&Math.abs(z)<218?2.2:0));/* dentro do quadrado o chão de base manda: o anel fica por baixo */
     const V_=vale(x,z);if(V_.la<V_.w+140&&r>crista(b).r){D.verde=Math.max(D.verde||0,ss(V_.w+60,V_.w*.6,V_.la)*.8);D.mata=Math.max(D.mata||0,ss(V_.w*.5,V_.w+40,V_.la)*ss(V_.w+260,V_.w+90,V_.la)*.9);D.neve*=ss(150,230,h);}
     return D;};
   const lado=(m,off)=>{const i=clamp(Math.round(m/2),0,N-1),dx=PX[i+1]-PX[i],dz=PZ[i+1]-PZ[i],l=hyp(dx,dz)||1;return{x:PX[i]-dz/l*off,z:PZ[i]+dx/l*off,yaw:Math.atan2(dx,dz),m};};
