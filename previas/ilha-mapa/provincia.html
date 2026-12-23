@@ -1,0 +1,19 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Mapa da província</title>
+<style>body{margin:0;background:#1a1410}canvas{width:100%}</style>
+<script src="dados.js"></script><script src="geo.js"></script><script src="desenho.js"></script>
+<script>
+/* O mapa da província do jogo: o traço do mapa aprovado da ilha, só com o que existe no jogo.
+   Abrir por ferramentas/servidor.py; grava ferramentas/assados/provincia.bin (JPEG). do-jogo.json sai de 16a e 16k. */
+(async()=>{const J=await(await fetch('do-jogo.json')).json();
+  /* as letras são as do próprio jogo */
+  const st=document.createElement('style');st.textContent=(await(await fetch('/game-source.html')).text()).split('\n').filter(l=>l.startsWith('@font-face')).join('\n');document.head.appendChild(st);
+  await Promise.all(['600 40px Cinzel','italic 500 40px Alegreya'].map(f=>document.fonts.load(f)));
+  const M=GEO(DADOS,'B');
+  M.E=M.E.filter(q=>!q.nova).map(q=>{const k=Object.keys(J.EST).find(n=>q.n.endsWith(n));return k?{n:q.n,p:q.p.filter(a=>Math.hypot(...a)<Math.hypot(...J.EST[k].M[0])).concat(J.EST[k].M,[J.EST[k].F])}:q;});
+  M.T=[];M.CANAL=null;M.PONTE=null;M.RIOS=J.RIOS;
+  M.RU=[['farol',6650,3420],['capela',1650,3780],['aldeia',-5700,1750],['torre',-4000,-3950],['antas',-3000,3980],['aqueduto',5350,2250]];
+  M.letra={n:1.12,c:54,p:42,o:42};M.semLegenda=1;
+  const c=DESENHA(M,2400/16800,'');document.body.appendChild(c);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.88));document.title='pronto '+b.size;
+  await fetch('/salva/provincia.bin',{method:'POST',body:b});document.title='salvo '+b.size;})().catch(e=>{document.title='erro '+e.message;});
+</script>

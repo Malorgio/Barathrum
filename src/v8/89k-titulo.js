@@ -118,7 +118,7 @@
         const d=performance.now()-a;lote=d<25?Math.min(12,lote+1):d>60?1:lote;}
       else if(V8.rotina.mapeiaUm(12)){renderer.shadowMap.needsUpdate=true;__carga.ensaio=[performance.now()-t0|0,L.length];return;}
       setTimeout(passo,16);};passo();}
-  const _as=applySave;applySave=function(...a){devolve();const r=_as(...a);/* o save acorda dentro de uma cidade que ainda não foi montada: entra pela passagem */if(player.zone==='vila'&&(V8.obras||[]).some(o=>!o.pronta()&&o.perto(player.pos.x,player.pos.z)))teleport('vila',player.pos.x,player.pos.z,player.yaw,true);return r;};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
+  const _as=applySave;applySave=function(...a){devolve();const r=_as(...a);/* o save acorda dentro de uma cidade que ainda não foi montada: entra pela passagem */if((V8.obras||[]).some(o=>(o.zona||'vila')===player.zone&&!o.pronta()&&o.perto(player.pos.x,player.pos.z)))teleport(player.zone,player.pos.x,player.pos.z,player.yaw,true);return r;};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
   const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on)__carga.fundo=true;if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
   /* a criação fechou sem começar: o foco volta para o menu */
@@ -136,7 +136,7 @@
   __carga.fim.push(()=>setTimeout(quadros,3000));
   /* o chão fino do lugar está pronto? cada estrada monta o seu em fila */
   const FILAS=()=>[V8.celulas,V8.celulasNO,V8.celulasNE,V8.celulasW,V8.celulasU];const falta=()=>FILAS().reduce((s,e)=>s+(e?(e.fila||0)+(e.pend?1:0):0),0);
-  const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=zone==='vila'?(V8.obras||[]).filter(o=>!o.pronta()&&o.perto(x,z)):[];
+  const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=(V8.obras||[]).filter(o=>(o.zona||'vila')===zone&&!o.pronta()&&o.perto(x,z));
     const[n,s,f]=destino(zone,x,z),D=V8_TELAS.dicas;let d;do d=Math.random()*D.length|0;while(d===ult);ult=d;pq('.foto').style.backgroundImage=f?'url('+f+')':'none';pq('h1').textContent=n;pq('h2').textContent=s;pq('p').textContent=D[d];pk=.12;chama(0);PS.classList.add('on');
     let pos=0,maior=1,ant=t0,meio=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
       let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?40000:9000))){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}

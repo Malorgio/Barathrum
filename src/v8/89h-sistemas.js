@@ -76,7 +76,7 @@ sistemas:{
   const freteBarco=r=>r.base+Math.ceil((typeof carryWeight==='function'?carryWeight():0)*.6);
   const viajaBarco=r=>{const f=freteBarco(r);if(player.coins<f){showDialogue('O barqueiro','São '+f+' cobres. O rio não fia.');return;}
     player.coins-=f;const atraso=weather.cur.storm>.4?3+Math.floor(R()*4):0;
-    const destino=r.para==='salmoura'?{x:V8.salmoura.OX+.4,z:2204}:{x:-38,z:118};
+    const destino=r.para==='salmoura'?{x:V8.salmoura.OX+4.6,z:2213.2}:{x:-38,z:118};
     teleport('vila',destino.x,destino.z,0);
     setTimeout(()=>{const h=dayCycle.hour+r.horas+atraso;if(h>=24)lastHourSeen=23.9;setDayHour(h%24);
       player.fatigue=Math.min(100,player.fatigue+8);player.hunger=Math.max(0,player.hunger-10);player.thirst=Math.max(0,player.thirst-10);
@@ -87,7 +87,7 @@ sistemas:{
     openChoice('O barco do rio','Maré '+mare()+'. A viagem leva umas '+r.horas+' horas e o frete pesa com a carga: '+freteBarco(r)+' cobres.',
       [['Embarcar, '+freteBarco(r)+' cobres',()=>setTimeout(()=>viajaBarco(r),0)],['Deixar para outra maré',null]]);};
   if(V8.salmoura&&typeof addInteract==='function'){
-    addInteract('vila',V8.salmoura.OX+.2,2199,2.6,'Embarcar no barco do rio',()=>embarcaBarco('salmoura'),{cond:()=>barcoAqui('salmoura')});
+    addInteract('vila',V8.salmoura.OX+5.6,2213.2,2.4,'Embarcar no barco do rio',()=>embarcaBarco('salmoura'),{cond:()=>barcoAqui('salmoura')});
     addInteract('vila',-38,116,3,'Embarcar no barco do rio',()=>embarcaBarco('vila'),{cond:()=>barcoAqui('vila')});}
 
   /* ================= 5+6. ROTINA: ANTI-TRAVA EXTRA E NOITE/NÉVOA =================

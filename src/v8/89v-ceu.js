@@ -64,9 +64,9 @@
     const w=weather.cur,k=ss(.003,.014,w.fog||0),ch=ss(.2,1,w.rainAmt||0)*.35;
     const alvo=Math.max(k,ch);U.nev.value+=(alvo-U.nev.value)*Math.min(1,dt*.6);
     /* na costa e nas terras abertas o vento varre a bruma fina; a névoa fechada continua fechada */
-    const nv=U.nev.value*(1-V8.ilha.limpo(player.pos.x,player.pos.z));if(nv<.01){if(longe)for(const e of longe)if(e.m.color.equals(e.ult)){e.m.color.copy(e.orig);e.ult.set(-1,-1,-1);}return;}
+    const nv=U.nev.value*(1-V8.ilha.limpo(player.pos.x,player.pos.z))*(1-.72*(V8.ferrugal&&V8.ferrugal.peso?V8.ferrugal.peso(player.pos.x,player.pos.z):0));if(nv<.01){if(longe)for(const e of longe)if(e.m.color.equals(e.ult)){e.m.color.copy(e.orig);e.ult.set(-1,-1,-1);}return;}
     /* não passa do que a névoa da fronteira já faz; só engrossa onde o ar estava limpo */
-    const f=scene.fog;f.density=Math.max(f.density,mix(f.density,.024,nv*.9*(1-Math.min(1,((V8.pesos.ukhumar||0)+(V8.pesos.aurelia||0))/2))));
+    const f=scene.fog;f.density=Math.max(f.density,mix(f.density,.024,nv*.9*(1-Math.min(1,((V8.pesos.ukhumar||0)+(V8.pesos.aurelia||0))/2+(V8.derradeira&&V8.derradeira.coberto||0)))));
     scene.background.copy(f.color);
     /* luz de sol difusa no ar grosso: sombra mole, o céu devolve parte */
     celestialLight.intensity*=1-.7*nv;hemi.intensity*=1+.3*nv;

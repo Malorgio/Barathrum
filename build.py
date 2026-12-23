@@ -30,6 +30,7 @@ html = html[:m.start()] + html[m.end():]
 
 jpg = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
+    'provincia': jpg('assets/telas/provincia.jpg'),
     'chama': [jpg(p) for p in sorted(glob.glob('assets/telas/chama*.jpg'))],
     'fotos': {p.split('/')[-1][:-4]: jpg(p) for p in sorted(glob.glob('assets/telas/lugares/*.jpg'))}}, ensure_ascii=False) + ';\n'
 
@@ -46,6 +47,11 @@ arquivos = lambda pasta: {p.split('/')[-1][:-4]: ('data:image/jpeg;base64,' if p
 sempre = list(dados)
 dados['ukhumar'] = pacote('ukhumar', {**arquivos('assets/ukhumar-nova'), 'gente_da_terra': ukh})
 dados['aurelia'] = pacote('aurelia', arquivos('assets/aurelia-nova'))
+dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
+dados['salmoura'] = pacote('salmoura', arquivos('assets/salmoura-nova'))
+dados['ferrugal'] = pacote('ferrugal', arquivos('assets/ferrugal-nova'))
+dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
+dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 inline = ''.join('<script src="@DADOS@' + n + '.js" onerror="window.__falta=\'' + n + '\'"></script>\n' for n in sempre)
 inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'

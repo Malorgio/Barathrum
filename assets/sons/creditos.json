@@ -545,5 +545,33 @@
   "url": "https://freesound.org/people/KaleidacousticsAudio/sounds/630433/",
   "lic": "publicdomain/zero",
   "dur": "70.21"
+ },
+ "pier": {
+  "id": 260263,
+  "titulo": "WavesOnTheShore.wav",
+  "autor": "richardemoore",
+  "url": "https://freesound.org/people/richardemoore/sounds/260263/",
+  "lic": "publicdomain/zero"
+ },
+ "corda": {
+  "id": 145721,
+  "titulo": "Mooring Rope.wav",
+  "autor": "Rmutt",
+  "url": "https://freesound.org/people/Rmutt/sounds/145721/",
+  "lic": "publicdomain/zero"
+ },
+ "remo": {
+  "id": 438846,
+  "titulo": "G54-27-Oars Rowing.wav",
+  "autor": "craigsmith",
+  "url": "https://freesound.org/people/craigsmith/sounds/438846/",
+  "lic": "publicdomain/zero"
+ },
+ "boia": {
+  "id": 675693,
+  "titulo": "S29-19 Bell buoy.wav",
+  "autor": "craigsmith",
+  "url": "https://freesound.org/people/craigsmith/sounds/675693/",
+  "lic": "publicdomain/zero"
  }
 }

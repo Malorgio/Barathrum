@@ -1,81 +1,74 @@
-/* ---------- V8.24e — FERRUGAL: A GALERIA QUE RESPONDEU ----------
-   Atrás da grade da laje, um túnel escorado sobe reto encosta adentro até a câmara
-   onde o quinto turno ficou. Eles ainda batem: três, pausa, três. O que esperam é que
-   alguém risque a saída deles no quadro. Antes, porém, eles defendem o turno. */
+/* ---------- V8.42c — FERRUGAL: A MINA E O TURNO PERDIDO ----------
+   Atrás da grade da plataforma, a galeria escorada desce até a câmara da roda e o salão do veio.
+   No fim do ramal, o quinto turno ainda bate: três, pausa, três. O que esperam é que alguém risque
+   a saída deles no quadro. Antes, porém, eles defendem o turno.
+   A mina é zona própria, sob a encosta, assada da prévia (assar.html?cena=fundo). O campo GRADE é
+   posto por ferramentas/ferrugal.py. */
 {
-  const {clamp}=V8,C=V8.ferrugal,{GAL,LAJE,H0,mundo,local,UX,UZ}=C,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),R=V8.rnd(4405),r_=(a,b)=>a+(b-a)*R();
-  const RY=Math.atan2(-UX,-UZ),Y=H0+GAL.y,NOME='O Turno Perdido',ID='turnoPerdido';
-  const B=(u,v,y,ry=0)=>{const[x,z]=mundo(u,v);return new THREE.Matrix4().makeRotationY(RY+ry).setPosition(x,y,z);};
-  const cx=new Map(),caixa=(w,h,d)=>{const k=w+','+h+','+d;let g=cx.get(k);if(!g)cx.set(k,g=new THREE.BoxGeometry(w,h,d));return g;};
-  const rocha=[],mad=[],fer=[],raiz=new THREE.Group();raiz.userData.keep=true;scene.add(raiz);
-  /* ---- o túnel: rocha dos lados e em cima, cambotas de madeira a cada 2 m ---- */
-  {const L=GAL.u1-GAL.u0,um=(GAL.u0+GAL.u1)/2,m=GAL.m;
-   for(const s of[-1,1])for(let u=GAL.u0;u<GAL.u1;u+=2.5){const hh=3.8+r_(-.2,.3);rocha.push([caixa(2.6,hh,.9+r_(0,.4)),B(u+1.25,GAL.gv+s*(m+.5),Y+hh/2-.2,Math.PI/2),r_(.25,.4)]);}
-   for(let u=GAL.u0;u<GAL.u1;u+=2.5)rocha.push([caixa(2.6,1,2*m+2),B(u+1.25,GAL.gv,Y+3.7+r_(0,.3),Math.PI/2),r_(.22,.32)]);
-   for(let u=GAL.u0+1;u<GAL.u1;u+=2){for(const s of[-1,1])mad.push([caixa(.24,3.1,.24),B(u,GAL.gv+s*(m-.1),Y+1.55),.45]);mad.push([caixa(.26,.26,2*m+.2),B(u,GAL.gv,Y+3.2,Math.PI/2),.42]);}
-   /* os trilhos do vagonete seguem por dentro */for(const s of[-.55,.55])fer.push([caixa(.09,.1,L),B(um,GAL.gv+s,Y+.06),1]);}
-  /* ---- a câmara ---- */
-  {const cu=(GAL.c0+GAL.c1)/2,cv=(GAL.cv0+GAL.cv1)/2,wu=GAL.c1-GAL.c0,wv=GAL.cv1-GAL.cv0,h=7;
-   for(let v=GAL.cv0;v<GAL.cv1;v+=2.4)rocha.push([caixa(2.6,h+1,1.4),B(GAL.c1+.6,v+1.2,Y+h/2),r_(.22,.36)]);
-   for(const[vv,s]of[[GAL.cv0-.6,1],[GAL.cv1+.6,1]])for(let u=GAL.c0;u<GAL.c1+1;u+=2.4)rocha.push([caixa(1.4,h+1,2.6),B(u+1.2,vv,Y+h/2),r_(.22,.36)]);
-   for(let v=GAL.cv0;v<GAL.cv1;v+=2.4)if(Math.abs(v+1.2-GAL.gv)>GAL.m+.6)rocha.push([caixa(1.4,h+1,2.6),B(GAL.c0-.6,v+1.2,Y+h/2,Math.PI/2),r_(.22,.36)]);
-   rocha.push([caixa(wv+3,1.2,wu+3),B(cu,cv,Y+h+.4),.2]);
-   for(let u=GAL.c0+2;u<GAL.c1-1;u+=4)mad.push([caixa(.3,.3,wv),B(u,cv,Y+h-.3,Math.PI/2),.4]);
-   for(const[u,v]of[[GAL.c0+3,GAL.cv0+3],[GAL.c1-3,GAL.cv0+3],[GAL.c0+3,GAL.cv1-3],[GAL.c1-3,GAL.cv1-3]])mad.push([caixa(.36,h,.36),B(u,v,Y+h/2),.4]);
-   /* bigornas velhas e picaretas largadas: cinco lugares de trabalho */
-   for(let k=0;k<5;k++){const u=GAL.c0+5+k*3,v=GAL.cv0+2.2;fer.push([caixa(.5,.6,.5),B(u,v,Y+.3),1],[caixa(1,.22,.36),B(u,v,Y+.71),1]);mad.push([caixa(.06,1,.06),B(u+.7,v+.4,Y+.5,0),.5]);}}
-  /* chão de rocha batida, do túnel e da câmara; e a frente de cantaria na boca */
-  {const um=(GAL.u0+GAL.u1)/2,L=GAL.u1-GAL.u0+1;rocha.push([caixa(2*GAL.m+1.2,.5,L),B(um+.5,GAL.gv,Y-.24),.3]);
-   const cu=(GAL.c0+GAL.c1)/2,cv=(GAL.cv0+GAL.cv1)/2;rocha.push([caixa(GAL.cv1-GAL.cv0+1,.5,GAL.c1-GAL.c0+1),B(cu,cv,Y-.24),.28]);
-   const fu=LAJE.u1+.35,hf=8;for(const[a,b]of[[LAJE.v0-1,GAL.gv-GAL.m-.2],[GAL.gv+GAL.m+.2,LAJE.v1+1]])rocha.push([caixa(b-a,hf,.8),B(fu,(a+b)/2,Y+hf/2-.3),.5]);
-   rocha.push([caixa(2*GAL.m+.4,hf-3.6,.8),B(fu,GAL.gv,Y+3.6+(hf-3.6)/2-.3),.5]);}
-  const jr=V8.junta(rocha,V8.rockM,'galeria');scene.remove(jr);raiz.add(jr);const jm=V8.junta(mad,V8.oficina.madF,'galeria');scene.remove(jm);raiz.add(jm);
-  const ferM=new THREE.MeshStandardMaterial({color:0x2a2622,roughness:.6,metalness:.8});const jf=V8.junta(fer,ferM,'galeria');scene.remove(jf);raiz.add(jf);
-  /* ---- o quadro da câmara: o mesmo da Casa do Turno, com a sétima fila aberta ---- */
+  const {ss}=V8,C=V8.ferrugal,{mundo,LUG,ang}=C,hyp=Math.hypot,NOME='O Turno Perdido',ID='turnoPerdido';
+  const Z='minaferrugal',cx=1500,cz=-150,fy=-60,GRADE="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";
+  ZONES[Z]={name:'A Mina de Ferrugal',sub:'o quinto turno não subiu',fy,cx,cz};wallsByZone[Z]=[];
+  {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy:_f(zone,x,z);};}
+  const lo=(x,z)=>[cz-z,x-cx],mu=(u,v)=>[cx+v,cz-u];/* u entra na serra, v vai para a direita */
+  const CAM={u0:77,u1:99,v0:46,v1:66,u:88,v:56};
+  const campo=C.campoDe(GRADE,580,460,-6,-22);
+  {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!==Z)return;const q=campo.bate(...lo(pos.x,pos.z),r);if(q){const w=mu(...q);pos.x=w[0];pos.z=w[1];}};}
+  /* a câmera não entra na rocha */(V8.camZ=V8.camZ||{})[Z]=(x,z)=>!!campo.bate(...lo(x,z),.22);
+  /* ================= A MINA ================= */
+  const raiz=new THREE.Group();raiz.userData.keep=true;raiz.position.set(cx,fy,cz);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);
+  const U=C.novoU(0);U.rel.value=2.4;U.luz.value=1.1;U.noite.value=1;let O=null,fase=0;
+  const monta=()=>{if(fase)return C.minaPronta;fase=1;return C.minaPronta=(async()=>{await C.monta();const A=await __pacote('ferrugal-mina');if(!C.FT['pedra-c'])throw Error('sem fotos');O=await C.abre(A.obra,C.materiais(U,5.2),raiz);})().catch(e=>{console.error('Mina de Ferrugal',e);fase=0;});};
+  V8.obras.push({zona:Z,perto:()=>true,monta:()=>monta(),pronta:()=>!!O||!!C.erro});/* a passagem espera por ela, também em Continuar */
+  const luzes=[0,1,2].map(()=>{const l=new THREE.PointLight(0xffa858,0,14,1.5);l.userData.keep=true;raiz.add(l);return l;});
+  /* o quadro da câmara: o mesmo da Casa do Turno, com a sétima fila aberta */
   const qT=(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#111312';g.fillRect(0,0,512,256);g.strokeStyle='rgba(225,220,205,.8)';g.lineWidth=2.4;
     for(let k=0;k<5;k++){const x0=80+k*80;for(let j=0;j<4;j++){g.beginPath();g.moveTo(x0+j*11,100);g.lineTo(x0+j*11+2,140);g.stroke();}}const t=new THREE.CanvasTexture(c);t.userData={c,g};return t;})();
-  const quadro=new THREE.Mesh(new THREE.PlaneGeometry(4,2),new THREE.MeshStandardMaterial({map:qT,roughness:.9}));quadro.applyMatrix4(B(GAL.c1-.3,(GAL.cv0+GAL.cv1)/2,Y+2.2));raiz.add(quadro);
-  /* ---- a grade: abre quando a corrente cede ---- */
-  const grade=new THREE.Group();{const gl=[];for(let k=-6;k<=6;k++)gl.push([caixa(.05,3.1,.05),new THREE.Matrix4().makeTranslation(k*.25+1.5,1.55,0),1]);for(const y of[.5,1.6,2.7])gl.push([caixa(3.1,.07,.05),new THREE.Matrix4().makeTranslation(1.5,y,0),1]);const m=V8.junta(gl,ferM,'grade');scene.remove(m);grade.add(m);}
-  {const[x,z]=mundo(LAJE.u1-.75,GAL.gv-1.5);grade.position.set(x,Y,z);grade.rotation.y=RY-Math.PI/2;raiz.add(grade);}
-  /* ---- luz: uma lamparina que só acende quando você está lá dentro ---- */
-  const luz=new THREE.PointLight(0xffa050,0,26,1.5);{const[x,z]=mundo(GAL.c0+4,(GAL.cv0+GAL.cv1)/2);luz.position.set(x,Y+5,z);}raiz.add(luz);
+  const risca=()=>{const{g}=qT.userData;g.beginPath();g.moveTo(74,136);g.lineTo(470,104);g.lineWidth=3;g.stroke();qT.needsUpdate=true;};
+  const QD=[88,64.2];/* onde fica o quadro */
+  {const m=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.6),new THREE.MeshStandardMaterial({map:qT,roughness:.9}));m.position.set(QD[1]+.75,1.9,-QD[0]);m.rotation.y=-Math.PI/2;raiz.add(m);}
+  /* ================= ENTRAR E SAIR ================= */
+  const entra=async()=>{flashPrompt('A grade range. Lá dentro, a corrente de ar puxa a chama para o fundo.');await monta();if(!O||player.dead||player.zone!=='vila')return;const[x,z]=mu(2.4,0);teleport(Z,x,z,Math.PI);};
+  const sai=()=>{const[x,z]=mundo(...LUG.mina);teleport('vila',x,z,ang(-1,0));};
   /* ================= ESTADO ================= */
   const A=C.turno={fase:0,e:null,mais:[],fim:0,riscou:0,cd:0};
-  const naCamara=()=>{const[u,v]=local(player.pos.x,player.pos.z);return u>GAL.c0+1&&u<GAL.c1&&v>GAL.cv0&&v<GAL.cv1&&(C.yJ??0)>Y-3;};
-  const naGaleria=()=>{const[u,v]=local(player.pos.x,player.pos.z);return C.naGal(u,v,.5)&&u>LAJE.u1-.5&&(C.yJ??0)>Y-3;};
+  const naCamara=()=>{if(player.zone!==Z)return false;const[u,v]=lo(player.pos.x,player.pos.z);return u>CAM.u0&&u<CAM.u1&&v>CAM.v0&&v<CAM.v1;};
   const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
   const some=m=>{tira(A.e);A.mais.forEach(tira);A.e=null;A.mais=[];A.fase=0;A.cd=20;const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};
-  const mineiro=(u,v,o={})=>{const[x,z]=mundo(u,v);const e=makeEnemy('vila',x,z,{hp:150,dmg:15,speed:2.4,aggro:40,souls:260,name:'Mineiro do quinto turno',scale:1.02,armor:0x2a2824,cloth:0x2c2a26,...o});e.state='chase';e.alert=3;return e;};
+  const mineiro=(u,v,o={})=>{const[x,z]=mu(u,v);const e=makeEnemy(Z,x,z,{hp:150,dmg:15,speed:2.4,aggro:40,souls:260,name:'Mineiro do quinto turno',scale:1.02,armor:0x2a2824,cloth:0x2c2a26,...o});e.state='chase';e.alert=3;return e;};
   const fim=()=>{const e=A.e;A.e=null;A.fase=0;A.fim=gameDay||1;A.mais.forEach(tira);A.mais=[];if(e)setTimeout(()=>tira(e),2500);
     setTimeout(()=>showDialogue(NOME,'O capataz cai de joelhos com o martelo ainda na mão e bate no chão uma vez só. Os outros param no meio do golpe. Ninguém responde. No quadro, a sétima fila continua com quatro riscos, esperando o quinto.'),1200);
     V8.lembra&&V8.lembra('celina','o quinto turno parou de bater',3);V8.lembra&&V8.lembra('agostinho','o quinto turno parou de bater',2);V8.lembra&&V8.lembra('brigida','a galeria não responde mais',2);
     V8.espalha&&V8.espalha('Em Ferrugal, a galeria velha parou de responder ao martelo.','Dizem que alguém desceu na galeria de Ferrugal e calou o turno que ninguém escalou.');};
-  const acorda=()=>{A.fase=1;const cv=(GAL.cv0+GAL.cv1)/2;
-    A.e=mineiro(GAL.c1-3,cv,{hp:820,dmg:27,speed:2.05,aggro:40,souls:2900,boss:true,bossId:ID,name:NOME,scale:1.3,armor:0x34302a,cloth:0x221f1c,onDeath:fim});
-    A.mais=[mineiro(GAL.c1-4,cv-5),mineiro(GAL.c1-4,cv+5)];
+  const acorda=()=>{A.fase=1;
+    A.e=mineiro(CAM.u,CAM.v1-5,{hp:820,dmg:27,speed:2.05,aggro:40,souls:2900,boss:true,bossId:ID,name:NOME,scale:1.3,armor:0x34302a,cloth:0x221f1c,onDeath:fim});
+    A.mais=[mineiro(CAM.u-5,CAM.v1-6),mineiro(CAM.u+5,CAM.v1-6)];
     showDialogue(NOME,'Cinco lugares de trabalho, cinco bigornas frias. Três vultos se levantam delas no mesmo tempo, sem pressa, como quem ouviu o sino. O maior traz o martelo do capataz e a fila de riscos marcada a giz no braço.');bellTone(55,3,.4);camShake=Math.max(camShake,.4);};
   /* ================= INTERAÇÕES ================= */
-  {const[x,z]=mundo(LAJE.u1-1.6,GAL.gv);
-   addInteract('vila',x,z,2.2,'Quebrar a corrente da grade',()=>{C.grade=true;flashPrompt('O elo novo cede no terceiro golpe. Lá dentro, alguém para de bater.');bellTone(160,.5,.25);},{cond:()=>!C.grade&&(C.yJ??0)>Y-3});
-   addInteract('vila',x,z,2.2,'A galeria que respondeu',()=>showDialogue('A galeria velha','A grade aberta range com a corrente. Lá dentro, longe, o martelo voltou: três, pausa, três. Os trilhos do vagonete entram no escuro e estão brilhando de uso.'),{cond:()=>C.grade&&!A.fim&&(C.yJ??0)>Y-3});}
-  {const[x,z]=mundo(GAL.c1-1.6,(GAL.cv0+GAL.cv1)/2);
-   addInteract('vila',x,z,2.4,'Riscar o quinto',()=>{if(A.fase>0){flashPrompt('Não com eles de pé.');return;}
+  {const[x,z]=mundo(...LUG.mina);
+   addInteract('vila',x,z,2.4,'Quebrar a corrente da grade',()=>{C.grade=true;monta();flashPrompt('O elo novo cede no terceiro golpe. Lá dentro, alguém para de bater.');bellTone(160,.5,.25);},{cond:()=>!C.grade});
+   addInteract('vila',x,z,2.4,'Entrar na mina',entra,{cond:()=>C.grade});}
+  {const[x,z]=mu(.6,0);addInteract(Z,x,z,2,'Sair para a plataforma',()=>{if(A.fase>0)return flashPrompt('O turno está entre você e a saída.');sai();});}
+  {const[x,z]=mu(88,40);addInteract(Z,x,z,2.6,'Ouvir o fundo da galeria',()=>showDialogue('A galeria velha','Mais perto, o martelo não parece um homem só: três, pausa, três, e cada batida vem de um lugar. Os trilhos do vagonete entram no escuro e estão brilhando de uso.'),{cond:()=>!A.fim&&A.fase===0});}
+  {const[x,z]=mu(QD[0],QD[1]-1.4);
+   addInteract(Z,x,z,2.6,'Riscar o quinto',()=>{if(A.fase>0){flashPrompt('Não com eles de pé.');return;}
      if(!A.fim){flashPrompt('O giz está aqui, mas o turno ainda não terminou.');return;}if(A.riscou)return;A.riscou=1;
-     const{g}=qT.userData.c?qT.userData:{g:null};if(g){g.beginPath();g.moveTo(74,136);g.lineTo(470,104);g.lineWidth=3;g.stroke();qT.needsUpdate=true;}
+     risca();
      showDialogue('O quinto risco','Você risca por cima dos quatro, de baixo para cima, como no giz gasto da Casa do Turno. Na galeria, cinco pares de botas andam para a saída sem pisar em nada. Lá fora, o sino do Agostinho bate uma vez fora de hora.');
      flashPrompt('Pegou: Giz de osso.');if(typeof bellTone==='function')bellTone(110,2.6,.3);V8.lembra&&V8.lembra('celina','alguém riscou a saída do turno',4);},{cond:()=>naCamara()});}
   /* ================= TEMPO ================= */
-  let tt=0,bate=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-C.F.x,p.z-C.F.z),on=player.zone==='vila'&&d<400;raiz.visible=on;if(!on){if(A.fase)some(null);return;}tt+=dt;
-    grade.rotation.y+=((RY-Math.PI/2+(C.grade?-1.7:0))-grade.rotation.y)*Math.min(1,dt*1.5);
-    const gal=naGaleria();luz.intensity=gal?5.2+.5*Math.sin(tt*7):0;
-    /* três, pausa, três: o ritmo que a cidade ouve, mais alto perto da laje */
-    if(!A.fim&&A.fase===0&&d<200){bate-=dt;if(bate<=0){const k=Math.floor(tt/.42)%8;bate=.42;if(k<3||k>3&&k<7){const[u]=local(p.x,p.z),f=gal?1:Math.max(.05,1-Math.abs(u-GAL.c0)/170);if(typeof noiseBurst==='function')noiseBurst(.07,900,.05*f);}}}
+  let tt=0,bate=0;const lc=new THREE.Vector3(),CF=()=>hyp(player.pos.x-C.F.x,player.pos.z-C.F.z);
+  /* quem carrega um jogo salvo dentro da mina espera por ela */
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const em=player.zone===Z,d=em?0:player.zone==='vila'?CF():1e9;raiz.visible=em&&!!O;if(em&&!O&&!fase)monta();if(!em&&d>400){if(A.fase)some(null);return;}
+    if(!em&&C.grade&&d<120&&V8.ferrugalPronta&&!fase)monta();tt+=dt;
+    if(raiz.visible){U.t.value=tt;camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));U.cam.value.copy(lc);C.gira(O.G,tt);
+      const L=O.H.luz.map(l=>[l,hyp(l[0]-lc.x,l[2]-lc.z)]).sort((a,b)=>a[1]-b[1]);luzes.forEach((q,i)=>{const l=L[i]&&L[i][0];if(!l)return;q.position.set(l[0],l[1],l[2]);q.distance=6+l[3]*2.6;q.intensity=(l[4]?16:13)*l[3]*(.94+.06*Math.sin(tt*8+l[0]));});}
+    /* três, pausa, três: o ritmo que a cidade ouve, mais alto perto da câmara */
+    if(!A.fim&&A.fase===0&&(em||d<200)){bate-=dt;if(bate<=0){const k=Math.floor(tt/.42)%8;bate=.42;if(k<3||k>3&&k<7){let f=.05;if(em){const[u,v]=lo(player.pos.x,player.pos.z);f=Math.max(.12,1-hyp(u-CAM.u,v-CAM.v)/110);}else f=Math.max(.05,.35-d/400);if(typeof noiseBurst==='function')noiseBurst(.07,900,.05*f);}}}
     if(A.cd>0)A.cd-=dt;
-    if(!A.fim&&A.fase===0&&A.cd<=0&&naCamara()){const[u]=local(p.x,p.z);if(u>GAL.c0+4)acorda();}
-    if(A.fase>0){if(player.dead||!gal){some(player.dead?null:'Atrás de você, as bigornas voltam a bater. O turno não sai da câmara.');return;}
-      const e=A.e;if(e&&A.fase===1&&e.hp/e.maxHp<=.5){A.fase=2;const cv=(GAL.cv0+GAL.cv1)/2;A.mais.push(mineiro(GAL.c0+3,cv-6),mineiro(GAL.c0+3,cv+6));showDialogue(NOME,'O capataz bate o martelo na bigorna: três, pausa, três. Do túnel atrás de você chegam os outros dois do turno. Agora são cinco.');camShake=Math.max(camShake,.4);}}};
+    if(!A.fim&&A.fase===0&&A.cd<=0&&O&&naCamara()){const[,v]=lo(player.pos.x,player.pos.z);if(v>CAM.v0+3)acorda();}
+    if(A.fase>0){if(player.dead||!em){some(player.dead?null:'Atrás de você, as bigornas voltam a bater. O turno não sai da câmara.');return;}
+      const e=A.e;if(e&&A.fase===1&&e.hp/e.maxHp<=.5){A.fase=2;A.mais.push(mineiro(86,46),mineiro(90,46));showDialogue(NOME,'O capataz bate o martelo na bigorna: três, pausa, três. Do túnel atrás de você chegam os outros dois do turno. Agora são cinco.');camShake=Math.max(camShake,.4);}}};
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),turnoPerdido:{fim:A.fim,riscou:A.riscou,grade:C.grade?1:0}});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.turnoPerdido||{};A.fim=+q.fim||0;A.riscou=q.riscou?1:0;C.grade=!!q.grade;if(A.fase)some(null);};
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.turnoPerdido||{};A.fim=+q.fim||0;A.riscou=q.riscou?1:0;C.grade=!!q.grade;if(A.riscou)risca();if(A.fase)some(null);};
 }

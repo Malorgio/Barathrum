@@ -76,6 +76,10 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | rochedo | [Waves_Crashing_Rocks_IT.wav](https://freesound.org/people/uniuniversal/sounds/620213/) | uniuniversal |
 | maraberto | [Sea waves on the rocks - Open sea](https://freesound.org/people/HarmonicMess/sounds/838666/) | HarmonicMess |
 | gaivota | [Sea_Seagulls on cliff.wav](https://freesound.org/people/KaleidacousticsAudio/sounds/630433/) | KaleidacousticsAudio |
+| pier | [WavesOnTheShore.wav](https://freesound.org/people/richardemoore/sounds/260263/) | richardemoore |
+| corda | [Mooring Rope.wav](https://freesound.org/people/Rmutt/sounds/145721/) | Rmutt |
+| remo | [G54-27-Oars Rowing.wav](https://freesound.org/people/craigsmith/sounds/438846/) | craigsmith |
+| boia | [S29-19 Bell buoy.wav](https://freesound.org/people/craigsmith/sounds/675693/) | craigsmith |
 
 ## Texturas
 
@@ -115,7 +119,7 @@ Prévia de Salmoura, a do Sal (`previas/salmoura/trecho/tex/`), também de Poly 
 - [seaworn_stone_tiles](https://polyhaven.com/a/seaworn_stone_tiles), Dimitrios Savva: cantaria do cais e chaminés
 - [brown_mud_03](https://polyhaven.com/a/brown_mud_03), Rob Tuytel: lodo
 
-Só na prévia de Derradeira (`previas/derradeira/fase2/fotos/`), ainda fora do jogo, também Poly Haven, CC0:
+Em Derradeira (`assets/derradeira-nova/`, e na prévia em `previas/derradeira/fase2/fotos/`), também Poly Haven, CC0:
 
 - [rough_plaster_broken](https://polyhaven.com/a/rough_plaster_broken)
 - [clay_roof_tiles_03](https://polyhaven.com/a/clay_roof_tiles_03)
@@ -232,6 +236,10 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
 
+### Ferrugal (CC0, via Poly Haven)
+
+Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, usados na cidade e na mina: `rock_boulder_dry`, `dark_rock_02`, `castle_wall_varriation`, `worn_mossy_plasterwall`, `old_planks_02`, `weathered_brown_planks`, `rock_surface`, `roof_slates_03`, `cobblestone_floor_08`, `brown_mud_rocks_01`, `snow_02`, `rust_coarse_01`, `medieval_red_brick`.
+
 ## Arredores de Aurelia (prévia, ainda fora do jogo)
 
 Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
@@ -246,3 +254,4 @@ Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [
 ## Arredores de Ukhumar
 
 Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: sand_03, dense_sand, dry_ground_01 e sandy_gravel_02. A terra da horta é a farm_soil da prévia de Aurelia. Plantas, relevos e gente são os da prévia da cidade.
+

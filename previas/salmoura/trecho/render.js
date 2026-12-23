@@ -11,11 +11,12 @@ const CEU=`  float hh(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);
   vec3 ceu(vec3 d){float y=max(d.y,0.);vec3 c=mix(cB,cA,pow(y,.42));float s=max(dot(d,sol),0.);c+=cS*(.06*pow(s,5.)+.25*pow(s,60.));vec2 p=d.xz/(y+.16)*1.1;float a=fb(p+vec2(3.,1.)+fb(p*1.6)*.9);float k=smoothstep(.40,.62,a),l=fb(p+vec2(3.,1.)+fb(p*1.6)*.9+vec2(sol.x,sol.z)*.16);vec3 nu=mix(cB*.40+cA*.2,cB*.95+cS*.085,smoothstep(-.03,.10,a-l+.02));return mix(c,nu,k*.85*smoothstep(0.,.10,y));}
 `;
 /* água: espelho plano, quebrado pela marola; a cada quadro a marola é sorteada de novo, e a soma borra o reflexo */
-export const AG={tR:{value:null},mR:{value:new T.Matrix4()},cam:{value:V(0,0,0)},sol:{value:V(0,1,0)},cS:{value:V(1,1,1)},cA:{value:V(1,1,1)},cB:{value:V(1,1,1)},sd:{value:0},cL:{value:V(1,1,1)}};
-export const aguaMat=(cor,ond,fundo,jan)=>new T.ShaderMaterial({uniforms:{...AG,cor:{value:V(...cor)},ond:{value:ond},tF:{value:fundo},jF:{value:new T.Vector4(...jan)}},side:T.DoubleSide,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`varying vec3 P;uniform sampler2D tR;uniform mat4 mR;uniform vec3 cam,sol,cS,cA,cB,cor,cL;uniform float sd,ond;uniform sampler2D tF;uniform vec4 jF;
+export const AG={tR:{value:null},mR:{value:new T.Matrix4()},cam:{value:V(0,0,0)},sol:{value:V(0,1,0)},cS:{value:V(1,1,1)},cA:{value:V(1,1,1)},cB:{value:V(1,1,1)},sd:{value:0},cL:{value:V(1,1,1)},mare:{value:0}};/* mare: altura do espelho do lago agora; o reflexo, o fundo e o recorte seguem este número */
+/* n: lado da grade do fundo; nivel: altura do espelho; nataK: quanta nata boia */
+export const aguaMat=(cor,ond,fundo,jan,n=256,nivel=0,nataK=1,segue=nivel===0)=>new T.ShaderMaterial({uniforms:{...AG,cor:{value:V(...cor)},ond:{value:ond},tF:{value:fundo},jF:{value:new T.Vector4(...jan)}},side:T.DoubleSide,transparent:true,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,vertexShader:'varying vec3 P;void main(){vec4 w=modelMatrix*vec4(position,1.);P=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',fragmentShader:`varying vec3 P;uniform sampler2D tR;uniform mat4 mR;uniform vec3 cam,sol,cS,cA,cB,cor,cL;uniform float sd,ond,mare;uniform sampler2D tF;uniform vec4 jF;
   ${CEU}
-  float fu(vec2 p){vec2 q=(p-jF.xy)/jF.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return -2.;vec2 t=q*256.-.5,f=fract(t);t=floor(t);
-   #define FF(a,b) texelFetch(tF,ivec2(clamp(t+vec2(a,b),0.,255.)),0).r
+  float fu(vec2 p){vec2 q=(p-jF.xy)/jF.zw;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)return -2.;vec2 t=q*${n}.-.5,f=fract(t);t=floor(t);
+   #define FF(a,b) texelFetch(tF,ivec2(clamp(t+vec2(a,b),0.,${n-1}.)),0).r
    return mix(mix(FF(0,0),FF(1,0),f.x),mix(FF(0,1),FF(1,1),f.x),f.y);}
   float al(vec2 p){return n2(p*vec2(1.7,2.3))*.5+n2(p*vec2(4.1,3.3)+7.)*.27+n2(p*9.3+3.)*.13+n2(p*21.)*.05;}
   void main(){vec3 d=normalize(P-cam);float D=length(P-cam);vec2 p=P.xz;float ab=smoothstep(135.,175.,p.y)+smoothstep(95.,130.,p.x);float cal=smoothstep(.30,.68,fb(p*.09+4.));float A=ond*mix(.035,.105,cal)*(1.+1.6*ab);A*=1./(1.+D*.012);
@@ -24,10 +25,10 @@ export const aguaMat=(cor,ond,fundo,jan)=>new T.ShaderMaterial({uniforms:{...AG,
    vec3 r=reflect(d,n);r.y=abs(r.y)+.002;vec3 Q=P+r*mix(5.,26.,smoothstep(5.,90.,D));vec4 q=mR*vec4(Q,1.);vec2 u=q.xy/q.w*.5+.5;u=clamp(u,.001,.999);vec4 t=texture2D(tR,u);vec3 s=ceu(r);float g=pow(max(dot(r,sol),0.),900.);vec3 R=mix(s+cS*g*6.*(1.-t.a),min(t.rgb,vec3(8.)),t.a);
    float F=.022+.978*pow(1.-max(dot(-d,n),0.),5.);F*=.94;
    /* quanto de água o olho atravessa até o lodo */
-   float hf=max(-fu(p),0.),cam_=hf/max(-d.y,.12)*.75+hf*.6;vec3 Tr=exp(-cam_*vec3(1.7,2.3,3.6));float tr_=dot(Tr,vec3(.4,.4,.2));
+   float hf=max(${nivel.toFixed(3)}${segue?'+mare':''}-fu(p),0.),cam_=hf/max(-d.y,.12)*.75+hf*.6;vec3 Tr=exp(-cam_*vec3(1.7,2.3,3.6));float tr_=dot(Tr,vec3(.4,.4,.2));
    vec3 luz=(cA+cB)*(.75+.5*fb(p*.35));vec3 b=cor*luz*(1.-tr_);
    /* nata e palha miúda: junta na beira e nos remansos, em fios */
-   float fio=n2(p*vec2(9.,9.)+3.*fb(p*1.3)),rem=smoothstep(.56,.74,fb(p*vec2(.45,.4)+9.)),bei=smoothstep(.42,.04,hf);float nata=(rem*.65+bei*.8)*smoothstep(.52,.72,fio)*smoothstep(.35,.6,n2(p*31.));
+   float fio=n2(p*vec2(9.,9.)+3.*fb(p*1.3)),rem=smoothstep(.56,.74,fb(p*vec2(.45,.4)+9.)),bei=smoothstep(.42,.04,hf);float nata=(rem*.65+bei*.8)*smoothstep(.52,.72,fio)*smoothstep(.35,.6,n2(p*31.))*${nataK.toFixed(2)};
    float a=1.-(1.-F)*tr_;vec3 o=mix(b,R*1.,F)+0.;o=b*(1.-F)+R*F;o=mix(o,luz*vec3(.085,.080,.050),nata*.55);a=mix(a,1.,nata*.55);
    gl_FragColor=vec4(o,a);}`});
 export function estudio(W,H){
@@ -61,7 +62,7 @@ export function estudio(W,H){
    const u1=(.5+i/g2)%1,u2=(.5+i/(g2*g2))%1,y=mix2(.03,1,u1),f=Math.sqrt(1-y*y),an=u2*6.283,d=V(Math.cos(an)*f,y,Math.sin(an)*f);dir(ceu,d,c0,Z.raio);const k=Math.pow(y,.42);col(ceu,[0,1,2].map(q=>Z.ceuBaixo[q]*(1-k)+Z.ceuAlto[q]*k),Z.direta?0:6.283*Z.fCeu*.62);if(Z.direta){hemi.color.setRGB(...[0,1,2].map(q=>(Z.ceuAlto[q]*.5+Z.ceuBaixo[q]*.5)));hemi.groundColor.setRGB(...Z.corB);hemi.intensity=Z.fCeu*2.3;}
    if(Z.rebate){const L_=Z.rebate,b=L_[i%L_.length],q=k_=>b.a[k_]+(b.b[k_]-b.a[k_])*R();reb.position.set(q(0),q(1),q(2));reb.target.position.copy(reb.position).add(V(...b.d));reb.target.updateMatrixWorld();reb.updateMatrixWorld();col(reb,b.c,b.f*L_.length);}
    AG.cam.value.copy(cam.position);AG.sol.value.copy(Z.sol);AG.cS.value.set(...Z.corSol).multiplyScalar(Z.fSol);AG.cA.value.set(...Z.ceuAlto);AG.cB.value.set(...Z.ceuBaixo);AG.sd.value=R()*100;
-   cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.getWorldDirection(mir);vc.position.set(cam.position.x,-cam.position.y,cam.position.z);vc.up.set(0,1,0);vc.lookAt(cam.position.x+mir.x,-cam.position.y-mir.y,cam.position.z+mir.z);vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);vc.projectionMatrixInverse.copy(cam.projectionMatrixInverse);AG.mR.value.multiplyMatrices(vc.projectionMatrix,vc.matrixWorldInverse);
+   cam.clearViewOffset();cam.updateProjectionMatrix();cam.updateMatrixWorld();cam.getWorldDirection(mir);const mr=AG.mare.value;pl[0].constant=-.01-mr;vc.position.set(cam.position.x,2*mr-cam.position.y,cam.position.z);vc.up.set(0,1,0);vc.lookAt(cam.position.x+mir.x,2*mr-cam.position.y-mir.y,cam.position.z+mir.z);vc.updateMatrixWorld();vc.projectionMatrix.copy(cam.projectionMatrix);vc.projectionMatrixInverse.copy(cam.projectionMatrixInverse);AG.mR.value.multiplyMatrices(vc.projectionMatrix,vc.matrixWorldInverse);
    rr.info.reset();rr.shadowMap.autoUpdate=true;for(const a of aguas)a.visible=false;rr.clippingPlanes=pl;rr.setRenderTarget(RF);rr.setClearColor(0,0);rr.clear();rr.render(cena,vc);rr.clippingPlanes=[];for(const a of aguas)a.visible=true;rr.shadowMap.autoUpdate=false;
    cam.setViewOffset(W,H,R()-.5,R()-.5,W,H);cam.updateMatrixWorld();cam.updateProjectionMatrix();rr.setRenderTarget(A);rr.setClearColor(0,1);rr.clear();rr.render(cena,cam);if(!i)info={tri:rr.info.render.triangles,des:rr.info.render.calls};
    U.tS.value=sol.shadow.map.texture;U.mS.value.copy(sol.shadow.matrix);U.iPV.value.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).invert();U.cam.value.copy(cam.position);U.w.value=1/N;U.sd.value=R()*100;U.sol.value.copy(Z.sol);U.cS.value.set(...Z.corSol).multiplyScalar(Z.fSol);U.cA.value.set(...Z.ceuAlto);U.cB.value.set(...Z.ceuBaixo);U.aN.value.set(...Z.ambN).multiplyScalar(Z.ambF??.9);U.nv.value.set(Z.nevoa,Z.nevoaBaixa,Z.alturaN,Z.baseN);U.dent.value=Z.dentro?1:0;U.fx.value.x=Z.feixe??1;

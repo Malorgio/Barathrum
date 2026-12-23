@@ -6,7 +6,7 @@
    (raio acima de 60 m) ficam, para que a porta aberta mostre o lado de fora. */
 {
   const R=24,_v=new THREE.Vector3();let lista=[],t=0,ativo=false;
-  const monta=()=>{lista=[];const p=player.pos;scene.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine)||!o.visible)return;if(o===P.g)return;
+  const monta=()=>{lista=[];const p=player.pos;scene.traverse(o=>{if(!(o.isMesh||o.isPoints||o.isLine)||!o.visible)return;if(o===P.g||V8.salmoura&&o.parent===V8.salmoura.grupo)return;/* em Salmoura uma malha guarda cópias da cidade toda; ela mesma escolhe o que mostrar */
       const g=o.geometry;if(!g)return;if(!g.boundingSphere)g.computeBoundingSphere();const b=g.boundingSphere;if(!b||b.radius>60)return;
       _v.copy(b.center).applyMatrix4(o.matrixWorld);const r=b.radius*o.matrixWorld.getMaxScaleOnAxis();if(r>60)return;
       if(Math.hypot(_v.x-p.x,_v.z-p.z)-r>R)lista.push(o);});};

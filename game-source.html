@@ -4682,9 +4682,11 @@ function readSave(){
   try{
     const raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;
     const d=nomesNovos(JSON.parse(raw));
-    if(!d||d.v!==1||!d.player||typeof d.player!=='object'||!ZONES[d.player.zone]||
+    if(!d||d.v!==1||!d.player||typeof d.player!=='object'||typeof d.player.zone!=='string'||
        !Number.isFinite(d.player.x)||!Number.isFinite(d.player.z))
       throw new Error('save inválido');
+    /* zona que ainda não foi montada (porão, cripta, mina chegam em src/v8): espera, nunca apaga */
+    if(!ZONES[d.player.zone])return null;
     return d;
   }catch(e){try{localStorage.removeItem(SAVE_KEY);}catch(_){}return null;}
 }

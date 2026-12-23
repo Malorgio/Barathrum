@@ -66,15 +66,16 @@
     mar:      {nome:'Costa e mar',conta:'A ilha acaba aqui. A névoa, não.',x:0,z:0,r:1,c:[0xb4bfc2,0xa98f80,0x232f3c],k:.62,d:.30,h:.003,q:.22,sol:1.05,ceu:1.12,exp:1.02,p:['vento',.18],abafa:0,eco:.10,frio:.35},
     ukhumar:  {nome:'Ukhumar',conta:'Água é lei. O resto é areia.',x:0,z:0,r:1,c:[0xcdb48c,0xc08a58,0x2b2a33],k:.66,d:.34,h:.0008,q:.30,sol:1.14,ceu:1.04,exp:1.02,p:['po',.8],abafa:0,eco:.18},
     aurelia:  {nome:'Aurelia',conta:'Tudo aqui tem preço, até o sol.',x:0,z:0,r:1,c:[0xc6bba2,0xc0875a,0x2a2c38],k:.6,d:.36,h:.0009,q:.30,sol:1.12,ceu:1.04,exp:1.04,p:['po',.6],abafa:0,eco:.24},
+    derradeira:{nome:'Derradeira',conta:'A última porta antes da névoa.',x:0,z:0,r:1,c:[0x98a2aa,0x8a828a,0x222b38],k:.62,d:.42,h:.0021,q:.26,sol:.88,ceu:1.0,exp:1.03,p:['cinza',.22],abafa:.05,eco:.2},
     fundo:    {nome:'Névoa profunda',conta:'O acordo em pessoa.',x:-60,z:64,r:30,c:[0x8d8a80,0x7f7672,0x2d2b31],k:.92,d:3.4,h:.055,q:.12,sol:.22,ceu:1.12,exp:1,p:['sobe',1.2],abafa:1.4,eco:.5,semnome:1}};
   const BL=Object.entries(V8.BIOMAS).filter(([k])=>k!=='vale').map(([id,b])=>(b.id=id,b));V8.BIOMAS.vale.id='vale';
   /* interiores: cor, névoa, altura no chão, partícula */
-  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
+  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],minaferrugal:[0x3a3026,.010,.8,'minerio'],salasferrugal:[0x3a322a,.004,.4,'pedra'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
 
   /* ---- estado com inércia: ninguém cruza uma linha no chão ---- */
   const W={},num=['k','d','h','q','sol','ceu','exp','abafa','eco','frio','som','cedo','muro','semnome','anel'],S={cd:[C(0),C(0),C(0)]};for(const k of num)S[k]=V8.BIOMAS.vale[k]||0;S.cd.forEach((c,i)=>c.setHex(V8.BIOMAS.vale.c[i]));
   V8.bioma=S;V8.pesos=W;const T=num.reduce((o,k)=>(o[k]=0,o),{}),tc=[C(0),C(0),C(0)],x0=C(0),x1=C(0),x2=C(0);let pronto=false,dono='vale',resp=0;
-  V8.misturaBioma=function(dt){const px=player.pos.x,pz=player.pos.z;let s=0,mx=0;dono='vale';for(const b of BL){const d=Math.hypot(px-b.x,pz-b.z);let w=ss(b.r*1.12,b.r*.50,d);if(b.id==='vila')w*=1-ss(-28,-42,pz)*.9;if(b.id==='ukhumar'||b.id==='aurelia')w*=4;if(b.id==='mar')w=V8.ilha.marK(px,pz)*3;W[b.id]=w;s+=w;if(w>mx&&w>.35){mx=w;dono=b.id;}}
+  V8.misturaBioma=function(dt){const px=player.pos.x,pz=player.pos.z;let s=0,mx=0;dono='vale';for(const b of BL){const d=Math.hypot(px-b.x,pz-b.z);let w=ss(b.r*1.12,b.r*.50,d);if(b.id==='vila')w*=1-ss(-28,-42,pz)*.9;if(b.id==='ukhumar'||b.id==='aurelia'||b.id==='derradeira')w*=4;if(b.id==='mar')w=V8.ilha.marK(px,pz)*3;W[b.id]=w;s+=w;if(w>mx&&w>.35){mx=w;dono=b.id;}}
     /* além do mapa a névoa profunda manda */const bd=Math.max(Math.abs(px),Math.abs(pz)),f=ss(158,186,bd)*(V8.nevoaLonge?V8.nevoaLonge(px,pz):1)*(1-.92*V8.ilha.abertoK(px,pz));W.fundo=Math.max(W.fundo,f*2.2);s=0;for(const b of BL)s+=W[b.id];if(f>.5)dono='fundo';
     const r0=Math.max(0,1-s),tot=s+r0;W.vale=r0;for(const k of num)T[k]=0;for(const c of tc)c.setRGB(0,0,0);for(const b of[...BL,V8.BIOMAS.vale]){const w=W[b.id]/tot;if(w<.002)continue;for(const k of num)T[k]+=(b[k]||0)*w;for(let i=0;i<3;i++){x0.setHex(b.c[i]);tc[i].r+=x0.r*w;tc[i].g+=x0.g*w;tc[i].b+=x0.b*w;}}
     const r=pronto?Math.min(1,dt*.85):1;pronto=true;for(const k of num)S[k]+=(T[k]-S[k])*r;for(let i=0;i<3;i++)S.cd[i].lerp(tc[i],r);S.id=dono;return S;};
@@ -110,16 +111,16 @@
     const g=V8.nev.g=(1-.75*V8.ilha.limpo(player.pos.x,player.pos.z))*resp*venta*rec*estN*sg*esc*(1+noite*.45+manha*.9+tarde*.6+w.fog*24+w.rainAmt*.5)*(w.clear>.5?.75:1);
     L.dens=Math.min(.040,L.dens*mix(1,B.d,.9)*mix(1,venta,.4)*rec*(es==='cinzas'?1.2:1));
     /* o mar acaba na névoa, aos poucos (16j) */const fimMar=V8.ilha.fimK(player.pos.x,player.pos.z);L.dens*=mix(1,.24,V8.ilha.limpo(player.pos.x,player.pos.z));if(fimMar>0)L.dens=mix(L.dens,.026,fimMar);
-    /* o ar seco de Ukhumar e o alto de Aurelia: a névoa só passa com clima */const ku=Math.min(1,((W.ukhumar||0)+(W.aurelia||0))/2);if(ku>0)L.dens=mix(L.dens,Math.min(L.dens,.0036+w.fog*.02),ku);const nav=V8.aurelia&&V8.aurelia.coberto||0;L.dens*=1-.7*nav;/* dentro da basílica o ar é de cera, não de névoa */
+    /* o ar seco de Ukhumar e o alto de Aurelia: a névoa só passa com clima */const ku=Math.min(1,((W.ukhumar||0)+(W.aurelia||0))/2);if(ku>0)L.dens=mix(L.dens,Math.min(L.dens,.0036+w.fog*.02),ku);/* a encosta de Ferrugal: fuligem no ar, mas da estrada se vê a guilda */const kf=V8.ferrugal&&V8.ferrugal.peso?V8.ferrugal.peso(player.pos.x,player.pos.z):0;if(kf>0)L.dens=mix(L.dens,Math.min(L.dens,.0034+w.fog*.02),kf);const nav=Math.max(V8.aurelia&&V8.aurelia.coberto||0,V8.derradeira&&V8.derradeira.coberto||0);L.dens*=1-.7*nav;/* dentro da basílica o ar é de cera, não de névoa */
     scene.fog.color.copy(L.fog);scene.fog.density=L.dens;scene.background.copy(L.fog);
     /* névoa baixa: mais clara que o ar de dia, lua nela à noite */
     x2.copy(L.fog).multiplyScalar(mix(1.22,1.06,noite)).lerp(x1,.3);
-    Object.assign(a.uNa.value,{x:B.h*g*(1-.7*ku)*(1-.95*nav),y:B.q,z:fy+.2});a.uNl.value.x=fy;a.uNl.value.y=mix(.85,.5,Math.min(1,w.fog*30));
+    Object.assign(a.uNa.value,{x:B.h*g*(1-.7*ku)*(1-.6*kf)*(1-.95*nav),y:B.q,z:fy+.2});a.uNl.value.x=fy;a.uNl.value.y=mix(.85,.5,Math.min(1,w.fog*30));
     Object.assign(a.uNb.value,{x:x2.r,y:x2.g,z:x2.b,w:ss(60,34,Math.hypot(player.pos.x,player.pos.z+2))*(.10+.85*noite+.45*manha+.5*tarde+w.fog*34)*rec*estN});
     const sd=dayCycle.sunElev>-.04?dayCycle.sunDir:dayCycle.moonDir,si=(dayCycle.sunElev>-.04?.16:.018)*(1-ss(.35,1,V8.cover))*B.sol;Object.assign(a.uNc.value,{x:40,y:sd.x,z:sd.y,w:sd.z});a.uNs.value.x=L.dir.r*si;a.uNs.value.y=L.dir.g*si;a.uNs.value.z=L.dir.b*si;
     bolsoes(dt,{agua:g*(.35+.9*(manha+tarde)+.5*noite),cem:(.35+.55*noite+.25*w.fog*30)*resp*rec*estN,mata:g*.6});
     celestialLight.intensity*=B.sol*cedo;celestialLight.color.copy(L.dir).lerp(x1,.18*B.k);hemi.intensity*=B.ceu*mix(1,cedo,.6)*(1+noite*.55+cre*.22);hemi.color.copy(L.sky).lerp(x1,.28*B.k);renderer.toneMappingExposure=L.exp*B.exp*(1+.34*cre+.85*noite);
-    const U=skyGroup.userData.dome.material.uniforms;U.mid.value.copy(L.mid);U.hor.value.copy(L.fog).lerp(L.hor,.5);V8.aerial.hor.value.copy(U.hor.value);V8.aerial.k.value*=mix(1,Math.min(1.6,B.d),.6)*(1-.72*V8.ilha.abertoK(player.pos.x,player.pos.z))*(1+fimMar*32);
+    const U=skyGroup.userData.dome.material.uniforms;U.mid.value.copy(L.mid);U.hor.value.copy(L.fog).lerp(L.hor,.5);V8.aerial.hor.value.copy(U.hor.value);V8.aerial.k.value*=mix(1,Math.min(1.6,B.d),.6)*(1-.72*V8.ilha.abertoK(player.pos.x,player.pos.z))*(1-.5*kf)*(1+fimMar*32);
     /* vento com rumo: tudo o que voa obedece */const rj=.65+.35*Math.sin(t*.31)+.25*Math.max(0,Math.sin(t*.83+2));V8.vt[0]=(.25+w.wind*1.5)*rj*(B.id==='planicie'?1.6:B.id==='bosque'?.45:1);V8.vt[1]=V8.vt[0]*.28*Math.sin(t*.043);};
 
   /* ================= PARTÍCULA: um volume só em torno da câmera ================= */

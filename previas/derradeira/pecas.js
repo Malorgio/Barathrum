@@ -1,11 +1,9 @@
 /* Derradeira, fase 1: materiais e peças da prévia (fora do jogo). x = u, z = −v, y = altura do jogo. */
 import * as THREE from '../../three.module.js';
-import {base,ss,mix} from './relevo.js';
+import {base,ss,mix,noise,fbm} from './relevo.js';
 export {THREE};
 let sem=5501;export const R=()=>{sem=(sem*16807)%2147483647;return(sem-1)/2147483646;},r_=(a,b)=>a+(b-a)*R();
-const h2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
-export const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return(h2(i,j)*(1-u)+h2(i+1,j)*u)*(1-v)+(h2(i,j+1)*(1-u)+h2(i+1,j+1)*u)*v;};
-export const fbm=(x,y,o=4)=>{let a=.5,s=0,n=0;for(let i=0;i<o;i++){s+=a*noise(x,y);n+=a;x=x*2.03+17.1;y=y*2.03+9.2;a*=.5;}return s/n;};
+export {noise,fbm} from './relevo.js';
 /* ---- névoa com altura: pesa na baixada e afina no alto ---- */
 export const NEV={d:{value:.0042},b:{value:.085},y0:{value:50},cor:{value:new THREE.Color(.42,.47,.52)}};
 THREE.ShaderChunk.fog_pars_vertex='#ifdef USE_FOG\nvarying vec3 vFW;\n#endif';
