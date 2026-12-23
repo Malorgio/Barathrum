@@ -28,12 +28,13 @@
   const CID4=[V8.noroeste.F,V8.nordeste.F,V8.oeste.F,V8.sudeste.F],CID=[V8.noroeste.F,V8.nordeste.F];
   /* onde a neve e a rocha do norte mandam: o bioma do gelo no mapa */
   const cordK=(x,z)=>z>-1500?0:ss(.30,.78,MP.peso('gelo',x,z))*ss(-1500,-2000,z);
-  /* ---- as trilhas: das estradas até a orla (traçado achado por menor esforço no próprio relevo) ---- */
-  const TRI=[/* refeitas na fase 4, sobre a orla nova */].map(p=>{const n=p.length;return{n,X:p.map(a=>a[0]),Z:p.map(a=>a[1]),H:p.map(a=>a[2])};});
+  /* ---- os caminhos: estradas entre cidades e trilhas até a orla. Traçado por menor esforço no próprio relevo, com os pontos de
+     passagem do mapa aprovado (ferramentas/ilha/trilhas.js grava assets/ilha/trilhas.json) ---- */
+  const TRI=ILHA_TRILHAS.map(({nome,larga,p})=>{const n=p.length;return{nome,larga,n,X:p.map(a=>a[0]),Z:p.map(a=>a[1]),H:p.map(a=>a[2])};});
   /* os trechos guardados por quadro de 200 m: longe de trilha a pergunta sai de graça */
   const TG=new Map();TRI.forEach(T=>{for(let i=0;i<T.n-1;i++)for(let b=Math.floor((Math.min(T.Z[i],T.Z[i+1])-90)/200);b<=Math.floor((Math.max(T.Z[i],T.Z[i+1])+90)/200);b++)for(let a=Math.floor((Math.min(T.X[i],T.X[i+1])-90)/200);a<=Math.floor((Math.max(T.X[i],T.X[i+1])+90)/200);a++){const k=(a+60)*200+b+60;TG.has(k)?TG.get(k).push(T,i):TG.set(k,[T,i]);}});
   const oT=[1e9,0,0];/* distância, altura do leito, peso de ponta */
-  const trilha=(x,z)=>{oT[0]=1e9;const L=TG.get((Math.floor(x/200)+60)*200+Math.floor(z/200)+60);if(!L)return oT;for(let q=0;q<L.length;q+=2){const T=L[q],i=L[q+1],ax=T.X[i],az=T.Z[i],ux=T.X[i+1]-ax,uz=T.Z[i+1]-az,t=clamp(((x-ax)*ux+(z-az)*uz)/(ux*ux+uz*uz),0,1),d=hyp(ax+ux*t-x,az+uz*t-z);
+  const trilha=(x,z)=>{oT[0]=1e9;const L=TG.get((Math.floor(x/200)+60)*200+Math.floor(z/200)+60);if(!L)return oT;for(let q=0;q<L.length;q+=2){const T=L[q],i=L[q+1],ax=T.X[i],az=T.Z[i],ux=T.X[i+1]-ax,uz=T.Z[i+1]-az,t=clamp(((x-ax)*ux+(z-az)*uz)/(ux*ux+uz*uz),0,1),d=Math.max(0,hyp(ax+ux*t-x,az+uz*t-z)-T.larga*1.1);/* a estrada é mais larga que a trilha */
         if(d<oT[0]){oT[0]=d;oT[1]=mix(T.H[i],T.H[i+1],t);oT[2]=ss(0,2.2,i+t);}}return oT;};
   /* ---- o chão ---- */
   const _g0=groundH,NO_=V8.noroeste,NE_=V8.nordeste,W_=V8.oeste;
@@ -75,7 +76,10 @@
     /* atrás da praia do sul o morro é baixo; no resto, falésia em degraus */
     const B=mix(170,250,k),q=ss(W,W+B,s),fal=mix(Math.pow(q,.62+.5*noise(x*.012+6,z*.012)),q*q,k);
     h=mix(or,t,q>=1?1:fal);return comTrilha(x,z,h);};
-  const comTrilha=(x,z,h)=>{const o=trilha(x,z);if(o[0]>86)return h;const w=ss(5,78,o[0]);return mix(h,mix(o[1]+(noise(x*.2,z*.2)-.5)*.12,h,w),o[2]);};
+  const comTrilha=(x,z,h)=>{const o=trilha(x,z);if(o[0]>86)return h;const D=o[0],y=o[1],k=ss(2060,2125,hyp(x,z))*ss(7,46,dVelha(x,z));/* na junção manda a estrada que já estava lá */if(k<=0)return h;
+    /* leito plano; depois a encosta: corte mais a pique que aterro, para a obra não abrir uma cratera na serra */
+    const L=y+(noise(x*.2,z*.2)-.5)*.12,e=Math.max(0,D-3.2),t=h>L?Math.min(h,L+e*.75+e*e*.018):Math.max(h,L-e*.55-e*e*.010);return mix(h,mix(t,h,ss(60,86,D)),k);};
+  const dVelha=(x,z)=>{let m=V8.sul.em(x,z)[0];for(const R of[NO_,NE_,W_,V8.sudeste]){const b=R.box;if(b&&(x<b[0]||z<b[1]||x>b[2]||z>b[3]))continue;m=Math.min(m,R.em(x,z)[0]);}return m;};
   groundH=chao;
   /* ---- água funda, rasa, e o corpo que boia ---- */
   const noMar=(x,z)=>{if(x*x+z*z<RMIN*RMIN)return false;return costa(x,z)<14;};
@@ -83,6 +87,7 @@
   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&x*x+z*z>RMIN*RMIN){const s=costa(x,z);if(s<14){const f=MAR-groundH(x,z);
         if(f>1.35)return{name:'mar aberto',speed:1,stam:1,noise:.6,water:true,deep:false,lagoa:true,mar:true,wet:1};
         if(f>.12)return{name:'arrebentação',speed:mix(.9,.6,ss(.1,1.2,f)),stam:1.2,noise:1.1,wet:1,vadeia:true,mar:true};}
+      if(trilha(x,z)[0]<1.6)return{name:'caminho batido',speed:1.03,stam:.95,noise:1};
       if(s<larg(sulK(x,z))+8)return{name:'seixo da orla',speed:.93,stam:1.08,noise:1.3};}
     return _ta(zn,x,z);};
   const _ph=pisoH;pisoH=function(x,z){if(noMar(x,z)){const g=groundH(x,z);return g<MAR-1.62?MAR-1.62:g;}return _ph(x,z);};

@@ -66246,12 +66246,13 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
   const CID4=[V8.noroeste.F,V8.nordeste.F,V8.oeste.F,V8.sudeste.F],CID=[V8.noroeste.F,V8.nordeste.F];
   /* onde a neve e a rocha do norte mandam: o bioma do gelo no mapa */
   const cordK=(x,z)=>z>-1500?0:ss(.30,.78,MP.peso('gelo',x,z))*ss(-1500,-2000,z);
-  /* ---- as trilhas: das estradas até a orla (traçado achado por menor esforço no próprio relevo) ---- */
-  const TRI=[/* refeitas na fase 4, sobre a orla nova */].map(p=>{const n=p.length;return{n,X:p.map(a=>a[0]),Z:p.map(a=>a[1]),H:p.map(a=>a[2])};});
+  /* ---- os caminhos: estradas entre cidades e trilhas até a orla. Traçado por menor esforço no próprio relevo, com os pontos de
+     passagem do mapa aprovado (ferramentas/ilha/trilhas.js grava assets/ilha/trilhas.json) ---- */
+  const TRI=ILHA_TRILHAS.map(({nome,larga,p})=>{const n=p.length;return{nome,larga,n,X:p.map(a=>a[0]),Z:p.map(a=>a[1]),H:p.map(a=>a[2])};});
   /* os trechos guardados por quadro de 200 m: longe de trilha a pergunta sai de graça */
   const TG=new Map();TRI.forEach(T=>{for(let i=0;i<T.n-1;i++)for(let b=Math.floor((Math.min(T.Z[i],T.Z[i+1])-90)/200);b<=Math.floor((Math.max(T.Z[i],T.Z[i+1])+90)/200);b++)for(let a=Math.floor((Math.min(T.X[i],T.X[i+1])-90)/200);a<=Math.floor((Math.max(T.X[i],T.X[i+1])+90)/200);a++){const k=(a+60)*200+b+60;TG.has(k)?TG.get(k).push(T,i):TG.set(k,[T,i]);}});
   const oT=[1e9,0,0];/* distância, altura do leito, peso de ponta */
-  const trilha=(x,z)=>{oT[0]=1e9;const L=TG.get((Math.floor(x/200)+60)*200+Math.floor(z/200)+60);if(!L)return oT;for(let q=0;q<L.length;q+=2){const T=L[q],i=L[q+1],ax=T.X[i],az=T.Z[i],ux=T.X[i+1]-ax,uz=T.Z[i+1]-az,t=clamp(((x-ax)*ux+(z-az)*uz)/(ux*ux+uz*uz),0,1),d=hyp(ax+ux*t-x,az+uz*t-z);
+  const trilha=(x,z)=>{oT[0]=1e9;const L=TG.get((Math.floor(x/200)+60)*200+Math.floor(z/200)+60);if(!L)return oT;for(let q=0;q<L.length;q+=2){const T=L[q],i=L[q+1],ax=T.X[i],az=T.Z[i],ux=T.X[i+1]-ax,uz=T.Z[i+1]-az,t=clamp(((x-ax)*ux+(z-az)*uz)/(ux*ux+uz*uz),0,1),d=Math.max(0,hyp(ax+ux*t-x,az+uz*t-z)-T.larga*1.1);/* a estrada é mais larga que a trilha */
         if(d<oT[0]){oT[0]=d;oT[1]=mix(T.H[i],T.H[i+1],t);oT[2]=ss(0,2.2,i+t);}}return oT;};
   /* ---- o chão ---- */
   const _g0=groundH,NO_=V8.noroeste,NE_=V8.nordeste,W_=V8.oeste;
@@ -66293,7 +66294,10 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
     /* atrás da praia do sul o morro é baixo; no resto, falésia em degraus */
     const B=mix(170,250,k),q=ss(W,W+B,s),fal=mix(Math.pow(q,.62+.5*noise(x*.012+6,z*.012)),q*q,k);
     h=mix(or,t,q>=1?1:fal);return comTrilha(x,z,h);};
-  const comTrilha=(x,z,h)=>{const o=trilha(x,z);if(o[0]>86)return h;const w=ss(5,78,o[0]);return mix(h,mix(o[1]+(noise(x*.2,z*.2)-.5)*.12,h,w),o[2]);};
+  const comTrilha=(x,z,h)=>{const o=trilha(x,z);if(o[0]>86)return h;const D=o[0],y=o[1],k=ss(2060,2125,hyp(x,z))*ss(7,46,dVelha(x,z));/* na junção manda a estrada que já estava lá */if(k<=0)return h;
+    /* leito plano; depois a encosta: corte mais a pique que aterro, para a obra não abrir uma cratera na serra */
+    const L=y+(noise(x*.2,z*.2)-.5)*.12,e=Math.max(0,D-3.2),t=h>L?Math.min(h,L+e*.75+e*e*.018):Math.max(h,L-e*.55-e*e*.010);return mix(h,mix(t,h,ss(60,86,D)),k);};
+  const dVelha=(x,z)=>{let m=V8.sul.em(x,z)[0];for(const R of[NO_,NE_,W_,V8.sudeste]){const b=R.box;if(b&&(x<b[0]||z<b[1]||x>b[2]||z>b[3]))continue;m=Math.min(m,R.em(x,z)[0]);}return m;};
   groundH=chao;
   /* ---- água funda, rasa, e o corpo que boia ---- */
   const noMar=(x,z)=>{if(x*x+z*z<RMIN*RMIN)return false;return costa(x,z)<14;};
@@ -66301,6 +66305,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&x*x+z*z>RMIN*RMIN){const s=costa(x,z);if(s<14){const f=MAR-groundH(x,z);
         if(f>1.35)return{name:'mar aberto',speed:1,stam:1,noise:.6,water:true,deep:false,lagoa:true,mar:true,wet:1};
         if(f>.12)return{name:'arrebentação',speed:mix(.9,.6,ss(.1,1.2,f)),stam:1.2,noise:1.1,wet:1,vadeia:true,mar:true};}
+      if(trilha(x,z)[0]<1.6)return{name:'caminho batido',speed:1.03,stam:.95,noise:1};
       if(s<larg(sulK(x,z))+8)return{name:'seixo da orla',speed:.93,stam:1.08,noise:1.3};}
     return _ta(zn,x,z);};
   const _ph=pisoH;pisoH=function(x,z){if(noMar(x,z)){const g=groundH(x,z);return g<MAR-1.62?MAR-1.62:g;}return _ph(x,z);};
@@ -66346,7 +66351,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
 {
   const {mix,ss,clamp,noise}=V8,hyp=Math.hypot,I=V8.ilha,PASSO=4,ALC=190;
   const DADO=/*RIOS*/[["Rio do Degelo",[[-2340,-2450],[-2370,-2420],[-2400,-2390],[-2430,-2360],[-2463,-2330],[-2500,-2300],[-2540,-2270],[-2577,-2240],[-2610,-2210],[-2640,-2176],[-2670,-2136],[-2696,-2090],[-2716,-2044],[-2726,-2004],[-2730,-1970],[-2733,-1937],[-2741,-1900],[-2753,-1860],[-2771,-1823],[-2793,-1787],[-2817,-1749],[-2839,-1707],[-2857,-1662],[-2872,-1617],[-2887,-1573],[-2899,-1531],[-2907,-1493],[-2910,-1460],[-2910,-1430],[-2910,-1400],[-2907,-1367],[-2900,-1329],[-2894,-1287],[-2897,-1240],[-2910,-1190],[-2923,-1140],[-2925,-1093],[-2916,-1047],[-2899,-999],[-2877,-947],[-2853,-893],[-2831,-840],[-2817,-790],[-2811,-740],[-2813,-694],[-2818,-653],[-2822,-617],[-2827,-576],[-2825,-530],[-2810,-484],[-2779,-443],[-2740,-407],[-2703,-366],[-2670,-320],[-2640,-274],[-2610,-233],[-2580,-197],[-2550,-160],[-2524,-120],[-2504,-83],[-2494,-50],[-2490,-20],[-2490,10],[-2490,40],[-2490,70],[-2490,100],[-2490,130],[-2490,160],[-2490,190],[-2490,220],[-2490,250],[-2490,280],[-2490,310],[-2490,340],[-2493,374],[-2497,414],[-2496,463],[-2487,517],[-2473,566],[-2463,607],[-2457,643],[-2446,684],[-2427,733],[-2403,787],[-2384,836],[-2374,876],[-2370,910],[-2367,943],[-2360,980],[-2350,1020],[-2343,1057],[-2340,1090],[-2340,1120],[-2340,1150],[-2340,1180],[-2340,1210],[-2340,1240],[-2340,1270],[-2340,1300],[-2340,1330],[-2340,1360],[-2340,1390],[-2340,1420],[-2340,1450],[-2340,1480],[-2340,1510]]],["Rio do Maciço",[[1230,610],[1230,640],[1230,670],[1230,700],[1230,730],[1227,763],[1220,800],[1211,840],[1207,880],[1215,920],[1238,960],[1274,997],[1320,1030],[1366,1060],[1406,1090],[1440,1120],[1470,1154],[1500,1194],[1530,1244],[1560,1300],[1587,1357],[1610,1410],[1630,1460],[1650,1510]]]];
-  const EST=[V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste],dE=(x,z)=>{let m=1e9;for(const R of EST){const b=R.box;if(b&&(x<b[0]||z<b[1]||x>b[2]||z>b[3]))continue;m=Math.min(m,R.em(x,z)[0]);}return m;};
+  const EST=[V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste],dE=(x,z)=>{let m=1e9;for(const R of EST){const b=R.box;if(b&&(x<b[0]||z<b[1]||x>b[2]||z>b[3]))continue;m=Math.min(m,R.em(x,z)[0]);}return Math.min(m,I.trilha(x,z)[0]);};/* os caminhos novos também não se cortam */
   const g0=groundH;
   const PR=DADO.map(([nome,p],q)=>{const C=new T3.CatmullRomCurve3(p.filter((_,i)=>i%2===0||i===p.length-1).map(a=>new T3.Vector3(a[0],0,a[1])),false,'centripetal');C.arcLengthDivisions=p.length*20;C.updateArcLengths();
     const L=C.getLength(),n=Math.round(L/PASSO),P=[];for(let i=0;i<=n;i++){const a=C.getPointAt(i/n),t=C.getTangentAt(i/n),o=(noise(i*.045+q*9,3)-.5)*26*ss(0,12,i)*ss(n,n-12,i);P.push([a.x-t.z*o,a.z+t.x*o]);}
@@ -70403,17 +70408,20 @@ const V8dom=[];
     if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
       V8.solidosLonge.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   const LX0=-78,LX1=80,LZ1=78;/* a ilha inteira ao sul de z 215 (16j) */
+  const dona=(a,b)=>b>=0&&b<=LZ1&&a>=LX0&&a<=LX1&&!(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL)||V8.oeste.noW(X0+(a+.5)*CL,Z0+(b+.5)*CL));
+  const JP={};V8.janPoe=(q,...r)=>{r.length?JP[q]=r:delete JP[q];const L=Object.values(JP);L.length?V8.janela.value.set(Math.min(...L.map(a=>a[0])),Math.min(...L.map(a=>a[1])),Math.max(...L.map(a=>a[2])),Math.max(...L.map(a=>a[3]))):V8.janela.value.set(1e6,1e6,1e6,1e6);};
+  /* há terra desta dona nas duas células em volta? */
+  V8.vizinha=(p,f)=>{for(let j=-2;j<=2;j+=2)for(let i=-2;i<=2;i+=2)if(f(p.x+i*107.5,p.z+j*107.5))return true;return false;};
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(b<0||b>LZ1||a<LX0||a>LX1)continue;if(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL)||V8.oeste.noW(X0+(a+.5)*CL,Z0+(b+.5)*CL))continue;/* esta é da estrada de Ukhumar (84e) */const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
-  const jan=V8.janela.value;
-  /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
+  /* a janela é uma só para as cinco estradas: vale a soma do que cada uma montou (V8.janPoe, em 84) */
   const ME='84-estrada';
   function fecha(){/* tudo pronto: só agora a malha de longe some sob as células, e as velhas saem */
     for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
-    if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
-    jan.set(X0+a0*CL,Z0+b0*CL-4,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
+    if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    V8.janPoe(ME,X0+a0*CL,Z0+b0*CL-4,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
   let pend=false;const E={pico:0,fila:0,cel:0};V8.celulas=E;
   function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
     const d=performance.now()-t0;E.pico=Math.max(E.pico,d);E.fila=fila.length+(ger?1:0);E.pend=pend;E.cel=cel.size;}
@@ -70495,9 +70503,9 @@ const V8dom=[];
   const av={};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=p.z>20&&p.z<8500;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&dona(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);V8.janPoe(ME);}}
     /* quem chega de repente (save, descanso) espera o chão existir */
-    /* só espera pela célula que esta estrada constrói: as de Ukhumar (84e) e as de fora da faixa nunca chegam, e a cortina ficava fechada para sempre */const minha=b>=0&&b<=LZ1&&a>=LX0&&a<=LX1&&!(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL)||V8.oeste.noW(X0+(a+.5)*CL,Z0+(b+.5)*CL));const c=p.z>Z0-4&&minha?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:p.z>Z0-120?3:1.6);tCapim();
+    /* só espera pela célula que esta estrada constrói: as de Ukhumar (84e) e as de fora da faixa nunca chegam, e a cortina ficava fechada para sempre */const minha=dona(a,b);const c=p.z>Z0-4&&minha?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:p.z>Z0-120?3:1.6);tCapim();
     /* e a cortina só abre com o chão debaixo: sem isso a malha de longe aparecia lisa por um instante */
     {const f=document.getElementById('fade');if(falta&&f){f.style.opacity=1;av.seg=1;}else if(av.seg&&f&&!transitioning){f.style.opacity=0;av.seg=0;}}
     if(V8.fundoT&&(!av.f||t-av.f>14)){av.f=t;flashPrompt('A água gela até o osso. A nado, ninguém atravessa.');}V8.fundoT=0;};
@@ -70561,12 +70569,11 @@ const V8dom=[];
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
-  const jan=V8.janela.value;
-  /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
+  /* a janela é uma só para as cinco estradas: vale a soma do que cada uma montou (V8.janPoe, em 84) */
   const ME='84b-estrada-ferrugal';
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
-    if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
-    jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
+    if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    V8.janPoe(ME,X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
   let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasNO=EST;
   function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
@@ -70641,8 +70648,8 @@ const V8dom=[];
   /* nada de antes fica no meio da estrada nova */
   V8.tiradosNO=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noNO(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosNO++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
-    const perto=NO.noNO(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    const perto=NO.noNO(p.x,p.z)&&hyp(p.x,p.z)>150;/* na divisa, monta o seu pedaço antes de o jogador passar: sem isso o chão do vizinho era um buraco */const viz=perto||V8.vizinha(p,(x,z)=>NO.noNO(x,z)&&hyp(x,z)>150);const a=viz?Math.floor((p.x-X0)/CL):1e6,b=viz?Math.floor((p.z-Z0)/CL):1e6;
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);V8.janPoe(ME);}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -70702,12 +70709,11 @@ const V8dom=[];
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
-  const jan=V8.janela.value;
-  /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
+  /* a janela é uma só para as cinco estradas: vale a soma do que cada uma montou (V8.janPoe, em 84) */
   const ME='84c-estrada-aurelia';
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
-    if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
-    jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
+    if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    V8.janPoe(ME,X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
   let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasNE=EST;
   function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
@@ -70782,8 +70788,8 @@ const V8dom=[];
   /* nada de antes fica no meio da estrada nova */
   V8.tiradosNE=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noNE(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosNE++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
-    const perto=NO.noNE(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    const perto=NO.noNE(p.x,p.z)&&hyp(p.x,p.z)>150;/* na divisa, monta o seu pedaço antes de o jogador passar: sem isso o chão do vizinho era um buraco */const viz=perto||V8.vizinha(p,(x,z)=>NO.noNE(x,z)&&hyp(x,z)>150);const a=viz?Math.floor((p.x-X0)/CL):1e6,b=viz?Math.floor((p.z-Z0)/CL):1e6;
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);V8.janPoe(ME);}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -70843,12 +70849,11 @@ const V8dom=[];
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
-  const jan=V8.janela.value;
-  /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
+  /* a janela é uma só para as cinco estradas: vale a soma do que cada uma montou (V8.janPoe, em 84) */
   const ME='84d-estrada-derradeira';
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
-    if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
-    jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
+    if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    V8.janPoe(ME,X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
   let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasW=EST;
   function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
@@ -70923,8 +70928,8 @@ const V8dom=[];
   /* nada de antes fica no meio da estrada nova */
   V8.tiradosW=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noW(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosW++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
-    const perto=NO.noW(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    const perto=NO.noW(p.x,p.z)&&hyp(p.x,p.z)>150;/* na divisa, monta o seu pedaço antes de o jogador passar: sem isso o chão do vizinho era um buraco */const viz=perto||V8.vizinha(p,(x,z)=>NO.noW(x,z)&&hyp(x,z)>150);const a=viz?Math.floor((p.x-X0)/CL):1e6,b=viz?Math.floor((p.z-Z0)/CL):1e6;
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);V8.janPoe(ME);}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -70986,12 +70991,11 @@ const V8dom=[];
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
-  const jan=V8.janela.value;
-  /* a janela é uma só para as cinco estradas: só zera quem a definiu por último (antes, a estrada vazia apagava a janela da estrada em uso, e a malha de longe atravessava as cidades) */
+  /* a janela é uma só para as cinco estradas: vale a soma do que cada uma montou (V8.janPoe, em 84) */
   const ME='84e-estrada-ukhumar';
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
-    if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
-    jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
+    if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    V8.janPoe(ME,X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
   let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasU=EST;
   function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
@@ -71066,8 +71070,8 @@ const V8dom=[];
   /* nada de antes fica no meio da estrada nova */
   V8.tiradosU=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noU(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosU++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
-    const perto=NO.noU(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    const perto=NO.noU(p.x,p.z)&&hyp(p.x,p.z)>150;/* na divisa, monta o seu pedaço antes de o jogador passar: sem isso o chão do vizinho era um buraco */const viz=perto||V8.vizinha(p,(x,z)=>NO.noU(x,z)&&hyp(x,z)>150);const a=viz?Math.floor((p.x-X0)/CL):1e6,b=viz?Math.floor((p.z-Z0)/CL):1e6;
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);V8.janPoe(ME);}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
