@@ -78,7 +78,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
-| Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
+| Hrafnvik | `cidades/hrafnvik-na-ilha` | **entrada no jogo começada em 23/12.** Feito: o fiorde, a bancada e a serra cortados na ilha (`16l`, gerado por `ferramentas/hrafnvik.py`), com mar e nado; a planta bate em 98,8% dos pontos da bancada. Falta: descobrir as manchas que flutuam no céu vistas da boca do fiorde, refazer `chao.bin` com a ilha nova, assar a cidade como em Salmoura (hoje 1.291 desenhos), colisão, interiores, gente, estrada até Aurelia e FPS. A prévia da cidade está na `main` |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
@@ -105,6 +105,10 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 - Refazer os dados: `python3 -I ferramentas/corpo.py PASTA_MAKEHUMAN assets/gente.bin PASTA_PELOS`.
 
 **Main quest:** o roteiro está escrito e aprovado em `ROTEIRO.md` (parte 2). Falta torná-la jogável, um ato por vez.
+
+## Prévias: como abrir a versão certa (23/12)
+
+Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previas/`. A página separa o que vale do que já foi substituído, e a prévia antiga abre com uma faixa de aviso (`previas/substituidas.json`: acrescentar a pasta quando algo entra no jogo). **Não usar `python3 -m http.server`:** ele deixa o navegador guardar os dados pesados e mostra versão velha. O painel de navegador do app do Claude está sem WebGL: página 3D não abre nele, só no Safari ou no Chrome.
 
 ## TODO, na ordem
 
