@@ -262,3 +262,7 @@ Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, us
 ## Logo
 
 `assets/telas/logo/`: os dois logos de Barathrum foram fornecidos e aprovados por Felipe em 23/12/2026.
+
+## Texturas das armas, escudos e armaduras
+
+`assets/textures/item_madeira.jpg` e `item_ferro.jpg`: detalhe de matéria montado a partir de fotos CC0 que já estavam no repositório (madeira, basalto, pedra e ferro das cidades, `rough_wood` da Poly Haven e `Fabric087` do ambientCG). Origem anotada em `previas/itens/LEIA.md`, na branch `itens/concept`.
