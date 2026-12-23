@@ -1,0 +1,57 @@
+/* 1. Torre redonda, cemitério e cruz alta, na estrada oeste. Referência: Kilmacduagh (torre torta) e Cruz de Muiredach. */
+import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente,mataLonge}from'../comum.js';
+import{talha,fig,face,lapide,muroSeco,pedras,corvo,escada,porta,arvores,mataAbeto}from'../pecas.js';
+const ALT=28.4,TORTA=.021,raio=y=>mix(2.78,2.24,cl(y/ALT)),PORTA=[2.55,4.6,1.72,.78];/* ângulo, soleira, altura, largura */
+const CAP=[9.5,5.4,-9,9];/* capela: comprimento, largura, centro */
+const cerca=[[-19,-9],[-21,8],[-12,20],[4,22],[18,16],[22,2],[17,-12],[3,-17],[-10,-15]];
+const caminho=(x,z)=>{const c=3.2*Math.sin((z-20)*.07);return Math.abs(x-c-2)-1.1;};
+export default{p:[-2050,360],quem:1,ondas:1.4,sombra:[24,46],
+ luz:{sol:[-.72,.30,.42],cor:[1,.80,.56],forca:3.9,zen:[.17,.22,.30],hor:[.60,.57,.52],nuv:[[.15,.17,.20],[.74,.69,.62]],cobre:.66,bruma:.00075},
+ terra:(x,z,h)=>{const d=hyp(x,z);return h*ss(3,34,d)+ .5*(1-ss(4,24,d))+(fbm(x*.16,z*.16,3)-.5)*.5*ss(3.5,9,d);},
+ async monta(K){
+  const pd=await mat('pedra',{esc:1.7,cor:[.60,.61,.59],sat:.45,liquen:.75,musgo:.18,escorre:.42,rel:1.2}),ps=await mat('rocha',{esc:1.2,cor:[.72,.76,.78],sat:.28,liquen:.8,musgo:.45}),arg=await mat('alven',{esc:2,cor:[.34,.33,.30],sat:.4,musgo:.2}),lz=await mat('pedra',{esc:1.1,cor:[.50,.51,.48],sat:.35,liquen:.9,musgo:.5}),md=await mat('madeira',{esc:1.4,tri:0,cor:[.62,.57,.52]}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.55,.48,.42]}),fe=await mat('ferro',{esc:.8,cor:[.5,.42,.36],metal:.4,rug:.7}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),esc=await mat('lama',{esc:1,cor:[.05,.045,.04]});
+  await K.chao({fotos:{base:'relva',verde:'mata',caminho:'terra'},tons:{base:[.52,.47,.33],verde:[.62,.70,.44]},mascara:(x,z)=>{const d=hyp(x,z);return[Math.max(ss(.7,-.6,z>18?caminho(x,z):9),ss(5.2,3.2,Math.abs(d-1.2))*.8,ss(1.6,.2,hyp(x-PX(5.2),z-PZ(5.2))-1)),0,0,.62-.2*ss(40,90,d)];}});
+  /* a torre */
+  const de=(s,y)=>{const r=raio(y),a=s/r;return{p:[Math.cos(a)*r+y*TORTA,y,Math.sin(a)*r],ry:PI/2-a};},py=K.alt(0,0)-.3,ab=(a,y0,h,w)=>(s,y,l,t)=>{let d=s/raio(y)-a;d=Math.atan2(Math.sin(d),Math.cos(d))*raio(y);return Math.abs(d)<w/2+l*.42&&y+t*.42>y0&&y-t*.42<y0+h;};
+  const vaos=[[...PORTA],[PORTA[0]+1.9,10.2,.85,.34],[PORTA[0]-1.6,14.6,.85,.34],[PORTA[0]+.35,19.0,.95,.36],...[0,1,2,3].map(i=>[i*PI/2+.4,24.6,1.35,.52])].map(v=>[v,ab(...v)]);
+  const dy=o=>(s,y)=>{const q=o(s,y);q.p[1]+=py;return q;};
+  K.parede('tor',pd,{y0:0,y1:ALT,L:y=>2*PI*raio(y),hh:[.24,.46],ll:[.34,.98],esp:.46,junta:.016,red:.12,tor:.055,tom:.17,salto:.03,de:dy(de),pula:(s,y,l,t)=>vaos.some(v=>v[1](s,y,l,t)),sem:12});
+  {const g=new THREE.CylinderGeometry(raio(ALT)-.02,raio(0)-.02,ALT,48,20,true),p=g.attributes.position;g.translate(0,ALT/2,0);for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+p.getY(i)*TORTA);g.computeVertexNormals();K.poe(g,arg,m4(0,py,0));}
+  /* sapata, cornija e o cone de pedra */
+  K.parede('tor',pd,{y0:-.7,y1:.35,L:2*PI*3.02,hh:[.3,.5],ll:[.6,1.2],esp:.6,red:.14,tor:.07,de:(s,y)=>({p:[Math.cos(s/3.02)*3.02,y+py,Math.sin(s/3.02)*3.02],ry:PI/2-s/3.02}),sem:4});
+  K.parede('tor',pd,{y0:ALT,y1:ALT+.22,L:2*PI*2.42,hh:[.2,.24],ll:[.5,.9],esp:.6,de:(s,y)=>({p:[Math.cos(s/2.42)*2.38+y*TORTA,y+py,Math.sin(s/2.42)*2.38],ry:PI/2-s/2.42}),sem:6});
+  const HC=3.9,rc=y=>Math.max(.10,2.42*(1-(y-ALT-.2)/HC));K.parede('tor',pd,{y0:ALT+.2,y1:ALT+HC,L:y=>2*PI*rc(y),hh:[.22,.34],ll:[.35,.8],esp:.42,tom:.15,de:(s,y)=>({p:[Math.cos(s/rc(y))*(rc(y)-.12)+y*TORTA,y+py,Math.sin(s/rc(y))*(rc(y)-.12)],ry:PI/2-s/rc(y),rx:-.50}),pula:(s,y)=>y>ALT+2.9&&noise(s*2,y*2)>.55,sem:8});
+  {const g=new THREE.CylinderGeometry(.05,2.28,HC,40,1);g.translate(ALT*TORTA,ALT+.2+HC/2+py,0);K.poe(g,arg);}
+  for(const[[a,y0,h,w]]of vaos){const r=raio(y0+h/2),em=(d,y,s=0)=>m4(Math.cos(a)*d-Math.sin(a)*s+y*TORTA,y+py,Math.sin(a)*d+Math.cos(a)*s,PI/2-a);K.poe(caixa(w+.1,h+.1,.05),esc,em(r+.0,y0+h/2));const u=w>.6?1.0:.6;for(const s of[-1,1])for(let k=0,y=y0;y<y0+h-.02;k++){const t=Math.min(y0+h-y,u*(.34+R()*.16));const q=.85+R()*.25;K.inst('tor'+(k%6),bloco(70+k,.10,.03),pd,em(r+.02,y+t/2,s*(w/2+.13+(k%2)*.06)*(1-.10*(y-y0)/h)).multiply(m4(0,0,0,0,.30+(k%2)*.14,t-.015,.44)),[q,q,q]);y+=t;}K.inst('tor1',bloco(80,.10,.03),pd,em(r+.07,y0+h+.17).multiply(m4(0,0,0,0,w+.72,.34,.56)),[1,1,1]);K.inst('tor2',bloco(81,.10,.03),pd,em(r+.09,y0-.12).multiply(m4(0,0,0,0,w+.5,.24,.62)),[1.05,1.05,1.05]);}
+  /* porta, escada que se recolhe, corda do sino */
+  const a=PORTA[0],r=raio(5.4),nx=Math.cos(a),nz=Math.sin(a);porta(K,vi,fe,nx*(r+.07)+PORTA[1]*TORTA,py+PORTA[1],nz*(r+.07),PI/2-a,PORTA[3],PORTA[2]);
+  const ex=nx*(r+1.75),ez=nz*(r+1.75);escada(K,md,[ex,K.alt(ex,ez)-.05,ez],[nx*(r+.42)+.1,py+PORTA[1]+.55,nz*(r+.42)]);
+  /* capela sem telhado: duas empenas e paredes baixas */
+  const[cl_,cw,cx,cz]=CAP,cy=K.alt(cx,cz)-.25,gi=.32,C=Math.cos(gi),S=Math.sin(gi),lado=(ox,oz,ry,L,alto,pula)=>K.parede('cap',ps,{y0:0,y1:6.4,L,hh:[.16,.34],ll:[.28,.8],esp:.72,red:.2,tor:.09,tom:.2,salto:.05,gira:.03,sem:31+ox*3|0,pula:(s,y,l,t)=>y>alto(s)||pula?.(s,y,l,t),de:(s,y)=>{const u=s-L/2,X=ox+Math.cos(ry)*u,Z=oz-Math.sin(ry)*u;return{p:[cx+X*C+Z*S,cy+y,cz-X*S+Z*C],ry:ry+gi};}});
+  const q0=s=>2.9+.8*noise(s*.8,2)-1.7*ss(5.2,7.4,s);lado(0,cw/2,0,cl_,q0);lado(0,-cw/2,0,cl_,s=>3.1+.5*noise(s*.7,5));const emp=(s,L)=>3.1+(L/2-Math.abs(s-L/2))*1.12;
+  lado(-cl_/2,0,PI/2,cw+.7,s=>emp(s,cw+.7),(s,y,l)=>Math.abs(s-3.05)<.52+l*.4&&y<2.15);lado(cl_/2,0,PI/2,cw+.7,s=>emp(s,cw+.7)-1.5*ss(3.4,5.4,s),(s,y,l,t)=>Math.abs(s-3.05)<.22+l*.4&&y+t*.4>1.5&&y<3.0);
+  {const L=(u,w)=>[cx+u*C+w*S,cz-u*S+w*C];for(const[u,y,w]of[[-cl_/2,2.32,0]])K.inst('capv',bloco(90,.12,.05),ps,m4(...[L(u,w)[0],cy+y,L(u,w)[1]],PI/2+gi,1.7,.36,.84),[.9,.9,.9]);}
+  pedras(K,ps,70,()=>{const u=r_(-6.5,6.5),w=(R()<.5?-1:1)*(cw/2+R()*R()*3.2);return[cx+u*C+w*S,cz-u*S+w*C];},[.18,.7],3);
+  /* a cruz alta: base, haste com painéis, anel, braços, casinha no topo */
+  const X0=9.4,Z0=6.4,ry=-.62,yb=K.alt(X0,Z0)-.12,em=(x,y,z,r=0,rz=0)=>m4(X0,yb,Z0,ry,1,1,1,0,.018).multiply(m4(x,y,z,r,1,1,1,0,rz)),bl=(l,h,e,k,red=.05)=>{const g=bloco(k,red,.018,10);g.scale(l,h,e);return g;};
+  {const g=new THREE.CylinderGeometry(.74,1.06,.86,4,8);g.rotateY(PI/4);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setY(i,p.getY(i)+(noise(p.getX(i)*4,p.getZ(i)*4)-.5)*.05);g.computeVertexNormals();K.poe(g.toNonIndexed(),lz,em(0,.42,0));}
+  K.poe(bl(1.6,.24,1.6,102),lz,em(0,.05,0));{const g=bl(.80,3.1,.56,101);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*(1-.05*(p.getY(i)+1.5)));g.computeVertexNormals();K.poe(g,lz,em(0,2.36,0));}
+  K.poe(bl(2.14,.56,.50,103),lz,em(0,4.02,0));K.poe(bl(.60,1.5,.50,104),lz,em(0,4.15,0));for(const s of[-1,1])K.poe(bl(.16,.70,.54,105),lz,em(s*1.02,4.02,0));
+  {const t=new THREE.Shape();t.absarc(0,0,.92,0,2*PI);const h=new THREE.Path();h.absarc(0,0,.70,0,2*PI,true);t.holes.push(h);const g=new THREE.ExtrudeGeometry(t,{depth:.30,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2,curveSegments:40});g.translate(0,0,-.15);K.poe(g,lz,em(0,4.02,0));}
+  K.poe(bl(.66,.34,.50,106),lz,em(0,4.98,0));{const g=new THREE.CylinderGeometry(.44,.44,.62,3,1);g.rotateX(PI/2);g.rotateZ(PI);g.scale(1,.62,1);K.poe(g.toNonIndexed(),lz,em(0,5.26,0,0,0));}
+  /* painéis: quem trouxe o sino, a febre, o juramento, a partida */
+  const pn=(w,h,n)=>talha(w,h,.045,(g)=>{g.lineWidth=.035;g.strokeRect(.03,.03,w-.06,h-.06);const s=h*.80;if(n===0)for(const[i,b]of[[.2,[[-.3,-.9],[.2,-.5]]],[.5,[[-.2,-.5],[.2,-.5]]],[.8,[[-.2,-.5],[.3,-.9]]]])fig.homem(g,w*i,h-.08,s,{b});if(n===1){fig.homem(g,w*.25,h-.08,s,{b:[[-.2,-.4],[.42,-.55]]});g.beginPath();g.ellipse(w*.62,h*.70,w*.24,h*.09,0,0,7);g.fill();g.beginPath();g.arc(w*.86,h*.62,.05,0,7);g.fill();fig.lua(g,w*.68,h*.32,.09);}if(n===2){fig.homem(g,w*.3,h-.08,s,{b:[[-.2,-.4],[.33,-.62]]});fig.homem(g,w*.7,h-.08,s,{vira:1,b:[[-.2,-.4],[.33,-.62]]});}if(n===3){fig.cavalo(g,w*.45,h-.10,h*.58);}},190);
+  for(const[f,rz]of[[1,0],[-1,PI]])for(let i=0;i<4;i++)K.poe(pn(.62-.02*i,.62,(i+(f<0?2:0))%4),lz,em(0,1.24+i*.66,f*.285,rz));
+  for(const f of[1,-1])K.poe(talha(.52,.56,.05,(g,w,h)=>{fig.homem(g,w/2,h-.03,.55,{b:[[-.42,-.66],[.42,-.66]]});},200),lz,em(0,4.02,f*.255,f<0?PI:0));for(const f of[1,-1])for(const s of[-1,1])K.poe(talha(.50,.44,.04,(g,w,h)=>{g.lineWidth=.035;for(let i=0;i<3;i++){g.beginPath();g.arc(w*(.25+.25*i),h/2+(i%2?-.06:.06),.10,0,7);g.stroke();}},200),lz,em(s*.60,4.02,f*.255,f<0?PI:0));
+  /* cemitério: fileiras tortas, uma cova aberta esperando, muro caído em dois pontos */
+  semente(77);for(let i=0;i<9;i++)for(let j=0;j<8;j++){const x=-15+i*3.7+r_(-.7,.7),z=-8+j*3.3+r_(-.6,.6);if(hyp(x,z)<6||hyp(x-X0,z-Z0)<2.6||Math.abs(x-cx)<7.2&&Math.abs(z-cz)<5.4||Math.abs(caminho(x,z))<1.6&&z>12||hyp(x-4,z-11.4)<2.6||R()<.30||hyp(x+1,z-2)>21)continue;lapide(K,R()<.6?lz:ps,x,z,1.45+r_(-.22,.22),r_(.55,1.35),r_(.42,.75),r_(.10,.18),R()<.09?1.35:0);}
+  {const x=4,z=11.4,m=esc;K.poe(caixa(1.95,.04,.72),m,m4(x,K.alt(x,z)+.03,z,.12));for(let i=0;i<60;i++){const a=r_(-1.1,1.1),b=.85+R()*.7;const s=r_(.08,.26);K.inst('sei'+(i%5),(K.Gs||(pedras(K,ps,0,()=>0),K.Gs))[i%5],K.mTerra||(K.mTerra=await mat('lama',{esc:1.1,cor:[.45,.38,.32]})),m4(x+a,K.alt(x,z)+.10+(1-Math.abs(b-1.2)*1.6)*.28*R(),z-b,R()*6,s*1.5,s,s*1.4,R(),R()),[1,1,1]);}K.poe(tora(1.35,.021),md,m4(x+1.35,K.alt(x,z)+.62,z-.95,0,1,1,1,.12,.16));K.poe(caixa(.21,.30,.02),fe,m4(x+1.46,K.alt(x,z)+.02,z-1.03,0,1,1,1,.12,.16));}
+  muroSeco(K,ps,cerca.slice(0,3),1.15,.72,{sem:5});muroSeco(K,ps,[[-12,20],[.6,21.8]],1.15,.72,{sem:6,cai:.3});muroSeco(K,ps,[[5.8,21.6],[18,16],[22,2],[17,-12],[3,-17],[-10,-15],[-19,-9]],1.15,.72,{sem:9});
+  pedras(K,ps,170,()=>{const a=R()*6.28,d=27+R()*60;return Math.abs(caminho(Math.cos(a)*d,Math.sin(a)*d))<1.4?0:[Math.cos(a)*d,Math.sin(a)*d];},[.12,.9],15);
+  await arvores(K,[[15,-9,6.2,1,.6],[-16.4,13,5.2,2,.6],[24,14,7,3,.5],[-27,-4,6.5,4,.5],[31,-14,7.4,5,.5]]);
+  semente(40);const mt=[];for(let i=0;i<24;i++){const a=R()*6.28,d=48+R()*70;mt.push([Math.cos(a)*d,Math.sin(a)*d,7+R()*4,i,.25]);}await arvores(K,mt,{gira:0});
+  for(const[x,y,z,r]of[[1.02,py+ALT+.24,2.3,1],[-1.6,py+ALT+.24,1.7,2]])corvo(K,pt,x,y,z,r);corvo(K,pt,X0-.80,yb+4.36,Z0-.57,1);corvo(K,pt,5.4,K.alt(5.4,10.2)+.42,10.2,4);for(let i=0;i<9;i++)corvo(K,pt,r_(-9,9),py+r_(24,38),r_(-7,9),R()*6,1);
+  const lv=(x,z)=>{const d=hyp(x,z);if(d<3.4||hyp(x-X0,z-Z0)<1.05||(hyp(x-4,z-10.9)<1.7))return 0;const u=(x-cx)*C-(z-cz)*S,w=(x-cx)*S+(z-cz)*C;if(Math.abs(Math.abs(u)-cl_/2)<.5&&Math.abs(w)<3.2||Math.abs(Math.abs(w)-cw/2)<.5&&Math.abs(u)<5)return 0;return(z>18?ss(-.1,1,caminho(x,z)):1)*(.35+.65*ss(.25,.6,fbm(x*.11,z*.11,3)))*(hyp(x-1,z-2)<17?.42:1);};
+  mataLonge(K,2600,'nua',95,1700);K.capim({n:26000,r:125,h:.52,sem:5,cores:[[.155,.175,.065],[.34,.30,.145]],onde:(x,z)=>hyp(x,z)>58?.8*ss(.2,.5,fbm(x*.09,z*.09,3)):0});K.capim({n:34000,r:46,h:.44,sem:8,cen:[-50,56],cores:[[.155,.175,.065],[.34,.30,.145]],onde:(x,z)=>hyp(x,z)>58?.9:0});K.capim({n:78000,r:64,h:.40,onde:lv,vara:.12,cores:[[.155,.175,.065],[.34,.30,.145]]});},
+ vistas:{chegada:{de:[6.5,1.72,38],para:[1.0,9.6,2],fov:58,jog:[4.1,30.5,PI-.15]},cruz:{de:[5.0,1.65,12.4],para:[9.0,2.95,6.3],fov:50,jog:[7.35,5.7,1.2]},porta:{de:[-2.2,1.6,9.4],para:[-2.3,3.9,1.4],fov:62,jog:[-4.9,4.0,2.4]},longe:{de:[-58,3.0,64],para:[2,9,0],fov:42,jog:[-51.5,57.5,2.3]}}};
+const PX=d=>Math.cos(PORTA[0])*d,PZ=d=>Math.sin(PORTA[0])*d;

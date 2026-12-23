@@ -68,9 +68,9 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 | Quadros por segundo na cena | 45, 44 e 40 de média; p95 de 28 a 31 ms; resolução automática entre 981×613 e 1065×666 |
 | Máquina forçada a 13 quadros por segundo | a cena termina em 5,9 s, com o mesmo dano |
 
-**Depois de juntar com a `main`** (17h50): o jogo abre sem erro de JavaScript, o golpe tira 250 e a morte vai até o fim, com ele na fase 3.
+**Depois de juntar com a `main`** (17h50 e, com as roupas e armas novas, 18h08): o jogo abre sem erro de JavaScript, o golpe tira 250 e a morte vai até o fim, com ele na fase 3.
 
-**Os 30 FPS não se mantiveram nas rodadas seguintes.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. A queda em relação às 17h32 não tem causa conhecida: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
+**Os 30 FPS não se mantiveram nas rodadas seguintes.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. Às 18h08, já com roupas e armas novas, a primeira cena fez 19 e a segunda 36. A queda em relação às 17h32 não tem causa conhecida: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
 
 **O defeito relatado antes não era da cena.** Ao receber uma tecla sem o mouse preso, o jogo pede a captura do mouse. Na janela de teste, sem foco, o pedido falha e `70-comandos.js` abre a pausa. A cena ficava parada em 0,05 s, com o jogo pausado. Foi reproduzido com o roteiro antigo. Nenhum código do golpe mudou. Com a janela em foco e o mouse preso, o caso não foi testado à mão.
 

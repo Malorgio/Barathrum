@@ -1,0 +1,207 @@
+# Vila do Nevoeiro e mosteiro dos escribas
+
+Pedido de Felipe, 23/12/2026: a vila antiga não sai do jogo; vira encontro de rotas comerciais em outro ponto da ilha, com layout relido e menos procedural. No lugar da catedral, um mosteiro dos monges de Cuthbert, ordem de escribas, com biblioteca.
+
+**Nada disto está no jogo.** O lugar e os nomes foram aprovados por Felipe em 23/12/2026; a construção é prévia. Tudo em `previas/nevoeiro-mosteiro/`.
+
+## O lugar
+
+Jogo x −4000, z 320, a 56 m de altura, no capim do oeste.
+
+![mapa](../previas/nevoeiro-mosteiro/mapa.jpg)
+
+| Rota | Estado | Até a cidade, por estrada |
+|---|---|---|
+| Aldermere (leste) | já existe | 4,1 km |
+| Derradeira (oeste) | já existe | 3,1 km |
+| Salmoura (sul, pelo brejo) | já existe; sai 220 m a oeste do largo | 5,3 km |
+| Ferrugal (norte) | proposta: a Descida do Ferro, 420 m | 3,7 km (hoje, pela junção a leste, cerca de 4,35) |
+
+**Por que ali.** É o único ponto fora das cidades onde três estradas do jogo já quase se tocam, e fica a meio caminho de quatro cidades. Tem um morro ao sul para o mosteiro. Atrás do morro o chão cai uns 35 m até o Vale Afogado: é onde a névoa junta de madrugada sem precisar de explicação.
+
+**O que foi descartado.** Um cruzamento ao norte (3359, −1936), a 1,5 km de Aurelia e na planície de cinza: seria bairro dela. Outro a sudeste (3477, 1642), a 1,5 km de Ukhumar e em terra seca, sem névoa.
+
+## Vila do Nevoeiro e Aldermere
+
+Até hoje os dois nomes eram o mesmo lugar: "A Vila do Nevoeiro" era a alcunha de Aldermere, na origem do mapa.
+
+**Decidido:** são dois lugares.
+
+- **Aldermere** fica onde está, com a planta aprovada, a Rua do Sal, os saves e as missões. O começo do jogo sai de lá: ver [COMECO-NO-VALE.md](COMECO-NO-VALE.md).
+- **Vila do Nevoeiro** passa a ser a vila do cruzamento, relida, e a primeira vila de quem começa o jogo. A Lagoa da Revelação fica logo abaixo do mosteiro.
+- Aldermere passa a ser **a das Torres**: o texto da província já diz que é pelas torres que o povo acha a própria porta.
+- A igreja de St. Cuthbert de Aldermere mantém o nome até Felipe decidir, como igreja filha: os monges do cruzamento rezam lá. A ordem e a igreja principal ficam no mosteiro.
+- Morador nenhum do elenco antigo muda de casa nem de nome.
+
+**Aprovado por Felipe em 23/12/2026:** o ponto no mapa e a alcunha. `NOMES.md` já está atualizado; no jogo, a troca entra junto com a vila.
+
+## A vila
+
+![planta](../previas/nevoeiro-mosteiro/planta.jpg)
+
+23 casas e um mercado coberto, desenhados um a um em `planta.js`. Nenhuma casa repete outra: mudam medida, altura, material, cobertura, vãos e o que está na frente.
+
+**Passar.** Quem vem de Aldermere vê primeiro o mosteiro no morro, sozinho, e só depois a vila. A rua entra pela barreira, passa a cocheira, faz a curva e abre no largo. Sai entre o ferrador e a Casa dos Pesos, passa oficinas e o lavadouro, e termina no Abrigo, que tem telhado, banco e a faca na corrente, como todo abrigo da ilha.
+
+**Comerciar.** O largo não é praça redonda: é o alargamento de um cruzamento, com o mercado coberto no meio e nove bancas. A balança pública tem gravadas as medidas das cidades, e nenhuma combina. Quatro mercadorias se encontram: sal de Salmoura, ferro de Ferrugal, lã e cevada do capim, papel e vela para o mosteiro.
+
+**Ficar uma noite.** Três preços: a Estalagem da Passagem, com pátio, galeria e estábulo; a Casa dos Muleteiros, cama de palha por uma moeda; e a hospedaria do mosteiro, seis camas, paga em trabalho ou em papel.
+
+| Hora | O que muda |
+|---|---|
+| Madrugada | a névoa enche o vale; só o morro e os telhados ficam de fora |
+| Manhã | sobe até o largo e abre por volta das nove; bancas armando |
+| Tarde | ar limpo; do scriptorium se vê até o brejo |
+| Noite | a estalagem é a luz mais forte; no morro, uma vela em cada mesa |
+
+## O mosteiro
+
+![planta do mosteiro](../previas/nevoeiro-mosteiro/mosteiro.jpg)
+
+![corte](../previas/nevoeiro-mosteiro/corte.jpg)
+
+Terraço a 9,2 m acima da rua. Igreja de 46 m, baixa e pesada, de arco redondo: galilé de três arcos, torre de escada redonda, transepto, abside e torre do cruzeiro de 27 m.
+
+| Parte | Uso |
+|---|---|
+| Portaria | arco de carroça e postigo; livro aberto de pedra no frontão, sinal da ordem |
+| Claustro | 28 × 28 m, colunas em par, poço e um teixo |
+| Sala capitular; dormitório em cima | escada direto para a igreja |
+| Refeitório; scriptorium em cima | catorze mesas, uma janela para cada |
+| Torre dos Livros | a biblioteca: redonda, três andares; só se entra pelo scriptorium |
+| Celeiro; hospedaria em cima | porta para fora do claustro: o hóspede não cruza com o silêncio |
+| Cozinha | afastada, por causa do fogo e dos livros |
+| Enfermaria, horta, apiário, pomar, cemitério | o que a casa come, cura e enterra; as cruzes são iguais e o nome fica no livro |
+
+**A ordem.** Copiam o que os viajantes contam. Não corrigem versão nenhuma: quando duas não combinam, copiam as duas e guardam lado a lado. É por isso que a biblioteca fica num cruzamento.
+
+### "Padrão das igrejas de hoje": como foi lido
+
+Foi lido como **o mesmo nível de modelagem e textura das construções novas do projeto** (Aurelia, Salmoura, Derradeira, Ferrugal), e não como arquitetura contemporânea. Pedra em foto, junta, moldura, contraforte, cachorro sob a cornija e telha uma a uma, no vocabulário medieval do jogo. Se a ideia era outra, muda só o exterior.
+
+## Enquadramentos
+
+| | Foto | De onde |
+|---|---|---|
+| A | ![chegada](../previas/nevoeiro-mosteiro/fotos/chegada.jpg) | a chegada de Aldermere, à tarde |
+| B | ![largo](../previas/nevoeiro-mosteiro/fotos/largo.jpg) | o largo de manhã, com o mosteiro por cima dos telhados |
+| C | ![subida](../previas/nevoeiro-mosteiro/fotos/subida.jpg) | a Ladeira dos Escribas |
+| D | ![névoa](../previas/nevoeiro-mosteiro/fotos/nevoa.jpg) | o mosteiro sobre a névoa, de madrugada |
+
+## Os livros
+
+Tema tirado do que já está escrito: **P** = textos da província (`src/v8/89zf-historia.js`), **H** = `barathrum-historia.md`. **N** = novo, para dar voz à ordem. Sem nome próprio, sem explicar o que há na névoa, sem final de história.
+
+| Livro | O que conta | Fonte |
+|---|---|---|
+| Livro dos Que Voltaram | os primeiros que tentaram a estrada e acordaram junto à fogueira, sem as coisas e sem uma palavra | H |
+| Os Três Dias da Água Preta | o inverno em que o rio congelou por dentro; quatro copistas, quatro contas diferentes dos dias | H |
+| A Tábua da Taverna | as contas de Aldermere, copiadas risco por risco por quem não sabe lê-las | P |
+| Das Covas de Reserva | o costume das duas covas antes da geada e da cevada que se planta na que sobra | P |
+| Rol das Torres | quatro gerações de pedreiros e a medida de cada torre de Aldermere | P |
+| O Martelo e o Morto | a ferramenta do morto refeita para a criança, e as brigas de família por ferro | P |
+| Pão da Galeria Velha | registro do desconto por pão sumido, ano a ano; o desconto nunca mudou de valor | P |
+| A Cadeira Coberta | os sete selos de Aurelia, e um inventário que conta sempre sete cadeiras e seis almofadas | P |
+| Da Largura da Via | por que a estrada foi feita para oito em linha, com o desenho da marcha | P |
+| A Água dos Bairros Vazios | o caminho do aqueduto casa por casa, inclusive nas que não têm dono | P |
+| Data, Roupa, Pedido | cópia do livro de entradas de Derradeira, com a coluna em branco copiada em branco | P |
+| Casas de Costas | plantas de Derradeira em que ninguém desenhou o lado oeste | P |
+| A Conta dos Tijolos | as marcas de Ukhumar e a soma da água, conferida três vezes | P |
+| Um Palmo por Dia | manual das varredoras da estrada do deserto | P |
+| Sentenças de Verão | processos sobre a sombra da tamareira, todos curtos | P |
+| Os Riscos da Estaca | as famílias de Salmoura e o assoalho que sobe um palmo | P |
+| Pontes, em Voz Baixa | a contagem dos barqueiros; a última folha foi pedida de volta e não devolvida | P |
+| Sete Mapas da Mesma Ilha | os mapas que discordam, encadernados juntos sem correção | P |
+| Léguas | a tabela dos marcos e a linha que cruza num descampado | P |
+| A Faca do Abrigo | os motivos da corrente, um por fogueira | P |
+| Regra da Casa | "Copie o que ouviu, não o que entendeu"; horas, cera, silêncio, e o que fazer quando duas versões chegam na mesma noite | N |
+| Livro da Portaria | quem entrou e o que veio procurar; o último nome da folha é o do jogador | N |
+
+**Como se lê.** Três ou quatro ficam abertos sobre as mesas; o resto, na estante, abre pelo título. O jogador pode trocar: conta uma viagem na portaria e ganha acesso a um andar da torre. É sugestão para a fase de gente e missões, não está feita.
+
+Amostra, *Regra da Casa*:
+
+> Copie o que ouviu, não o que entendeu. Se o viajante se cala no meio, deixe o espaço do tamanho do silêncio. Se outro chega com a mesma história e ela não é a mesma, abra folha nova. A primeira não se risca.
+
+## Fase 2: o que está modelado
+
+Página: `previas/nevoeiro-mosteiro/trecho/index.html` (por servidor local; `?v=` escolhe a vista). O relevo é o do jogo.
+
+| ![fachada](../previas/nevoeiro-mosteiro/fotos/fachada.jpg) | ![portal](../previas/nevoeiro-mosteiro/fotos/portal.jpg) |
+|---|---|
+| fachada oeste e torre da escada | a galilé |
+| ![norte](../previas/nevoeiro-mosteiro/fotos/norte.jpg) | ![abside](../previas/nevoeiro-mosteiro/fotos/abside.jpg) |
+| nave e braço norte | abside e torre do cruzeiro |
+| ![claustro](../previas/nevoeiro-mosteiro/fotos/claustro.jpg) | ![livros](../previas/nevoeiro-mosteiro/fotos/livros.jpg) |
+| claustro | scriptorium e Torre dos Livros |
+| ![portaria](../previas/nevoeiro-mosteiro/fotos/portaria.jpg) | ![estalagem](../previas/nevoeiro-mosteiro/fotos/estalagem.jpg) |
+| portaria | estalagem e estábulo |
+| ![rua](../previas/nevoeiro-mosteiro/fotos/rua.jpg) | ![noite](../previas/nevoeiro-mosteiro/fotos/noite.jpg) |
+| Rua da Passagem, vindo do oeste | a estalagem à noite |
+
+![geral](../previas/nevoeiro-mosteiro/fotos/geral.jpg)
+
+**Feito:** o exterior inteiro da igreja, das alas e das casas, o largo e a rua, quatro horas do dia.
+
+**Não feito:** interiores (as janelas são vidro com luz desenhada), sons, moradores próprios. As pessoas nas fotos são corpos da prévia de Ferrugal, só para escala.
+
+**Peso:** 3,05 milhões de triângulos na versão de perto e 0,46 milhão na de longe, sem a mata. Essa é a versão cheia, que não entra no jogo; a leve está na fase 3.
+
+## Fase 3: a versão leve
+
+Página: `previas/nevoeiro-mosteiro/trecho/index.html?leve`. Pacote pronto: `ferramentas/assados/nevoeiro.bin`, 14,7 MB, no mesmo formato de Ferrugal.
+
+**Como refazer:** `python3 ferramentas/servidor.py` e abrir `/previas/nevoeiro-mosteiro/leve/assar.html`.
+
+| | Cheia | Leve |
+|---|---|---|
+| Obra, versão de perto | 3,05 milhões de triângulos | 1,28 milhão, e só as quadras a menos de 26 m aparecem assim |
+| A meia distância (26 a 60 m) | 0,46 milhão | 0,22 milhão |
+| De longe | não havia | 0,14 milhão, em quadras de 32 m |
+| Tudo na tela, com mata, chão e sombra | 6,5 a 11,7 milhões | 0,8 a 1,3 milhão |
+| Só a vila, sem sombra, por vista | não medido | 88 a 333 mil triângulos e 113 a 366 desenhos, antes dos últimos acertos |
+
+**Quadros por segundo** no MacBook Air M1, na bateria, a 1600×900, numa caminhada de 22 s da estrada até o mosteiro, com o computador livre:
+
+| | Cheia | Leve, duas corridas |
+|---|---|---|
+| Média | 29,3 | 36,6 e 37,4 |
+| 1% dos quadros mais lentos | 51 ms | 34 ms |
+
+**Falta confirmar:** depois dessa medida entraram a sombra das quadras de longe e os abetos completos até 60 m, que pesam um pouco mais. As corridas seguintes pegaram o computador ocupado por outros programas (a própria versão cheia caiu para 6,5) e foram descartadas. É a prévia, não o jogo: dentro dele a medida tem de ser refeita.
+
+Escondendo só a vila, o quadro fica de 0 a 3 ms mais curto; o resto do tempo é mata, chão, céu e sombra da prévia.
+
+Lado a lado, cheia em cima e leve embaixo: [chegada](../previas/nevoeiro-mosteiro/leve/fotos/chegada.jpg) · [largo](../previas/nevoeiro-mosteiro/leve/fotos/largo.jpg) · [fachada](../previas/nevoeiro-mosteiro/leve/fotos/fachada.jpg) · [claustro](../previas/nevoeiro-mosteiro/leve/fotos/claustro.jpg) · [geral](../previas/nevoeiro-mosteiro/leve/fotos/geral.jpg)
+
+**O que mudou por dentro:**
+- As peças que só aparecem de perto eram criadas em dobro na igreja, nas alas e no mercado. Agora saem uma vez.
+- De longe, o telhado é uma chapa lisa com as fiadas de placa desenhadas no material.
+- O ruído de sujeira e musgo virou textura pronta, e a cena é desenhada de perto para longe.
+- Mata, capim e chão da prévia foram repartidos em quadras. No jogo eles já existem, por outro caminho.
+
+**Diferenças que ficam:** a meia distância somem venezianas pequenas, e os abetos distantes são mais simples.
+
+## Encaixe no jogo: autorizado em 23/12, por começar
+
+Nada em `src/` ainda. Levantamento feito; seguir o caminho de Ukhumar (`16i`, `88p`), o mais simples, com o pacote no formato de Ferrugal (`88g`).
+
+1. **Planta**, arquivo novo depois de `16f-oeste.js` e antes de `16j-ilha.js`: origem (−4000, 56, 320), a altura `chao` de `previas/nevoeiro-mosteiro/planta.js`, a Descida do Ferro e a Ladeira. Entradas que cada cidade fornece: altura do lugar (como `cidadeNO`, `cidadeU`), `Vis` (o chão da ilha desce sob a cidade), `Plano`, `Livre`, `Bate`, `em...`; e as listas comuns `V8.casasBatem`, `V8.fogosLonge`, `V8.nevoaLonge`.
+2. **Onde ligar:** quem chama as entradas de Ferrugal é `16b-noroeste.js` (linhas 78 a 129) e `84b-estrada-ferrugal.js`; a vila precisa do mesmo no lado oeste (`16f-oeste.js`).
+3. **Descida do Ferro:** no jogo a estrada de Ferrugal passa 300 m ao norte e só encontra a do oeste 500 m a leste. Mudar esse traçado sem mover Ferrugal.
+4. **Colisão:** grade de 20 cm tirada da geometria, como em `previas/ferrugal/trecho/assar.html`. `leve/assar.html` ainda não a grava.
+5. **Obra**, arquivo novo: copiar os materiais de `pecas.js` pelo método de `ferramentas/ferrugal.py`, abrir `nevoeiro.bin` e usar três níveis de detalhe (26 m, 60 m, longe). O jogo só conhece dois. Registrar em `V8.obras` e em `build.py`, junto de `dados['ferrugal']`.
+   **Decisão técnica, lendo `16b` e `16f`:** não mexer nos dois. Embrulhar `groundH`, `V8.dentes`, `collide` e `V8.distVila` por fora, no arquivo novo, só num raio em volta de (−4000, 320), que é como cada região já se soma à anterior. Atenção: `collide` do oeste empurra em ladeira com mais de 9 m da estrada, salvo onde `Plano` diz que é chão de cidade; o mosteiro e a Ladeira precisam dessa exceção.
+6. **Limpar o lugar:** abetos, pedras e bichos (`V8.ambiente.livres`).
+7. **Medir** dentro do jogo, com o computador livre, e tirar fotos.
+
+## Para entrar no jogo, depois do sim
+
+1. Abrir a Descida do Ferro e a Ladeira no traçado da ilha, e o terraço no relevo.
+2. Tirar abetos, pedras e bichos de cima da vila (`V8.ambiente.livres`).
+3. ~~Reduzir por quadra, como Ferrugal, e medir no M1.~~ Feito em prévia; medir de novo dentro do jogo.
+4. Interiores: igreja, scriptorium, biblioteca e salão da estalagem.
+5. Trocar a alcunha de Aldermere na tela (`NOMES.md` diz onde).
+6. Gente e rotinas; livros legíveis; ponto no mapa e texto da província.
+
+Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.

@@ -1,0 +1,6 @@
+/* O ruído de sujeira, musgo e névoa era calculado por pixel (oito contas por leitura). Aqui vira uma textura 3D
+   de 32 casas com os mesmos valores: uma leitura no lugar das oito. O desenho se repete a cada 32 casas. */
+const fr=x=>x-Math.floor(x),f32=Math.fround,hh=(x,y,z)=>{const p=[x,y,z].map(v=>f32(f32(fr(f32(v*.3183+.1)))*17));return fr(f32(p[0]*p[1]*p[2]*(p[0]+p[1]+p[2])));};
+let tex;const textura=THREE=>{if(tex)return tex;const n=32,d=new Uint8Array(n*n*n);for(let z=0,k=0;z<n;z++)for(let y=0;y<n;y++)for(let x=0;x<n;x++)d[k++]=hh(x,y,z)*255;tex=new THREE.Data3DTexture(d,n,n,n);tex.format=THREE.RedFormat;tex.wrapS=tex.wrapT=tex.wrapR=THREE.RepeatWrapping;tex.minFilter=tex.magFilter=THREE.LinearFilter;tex.unpackAlignment=1;tex.needsUpdate=true;return tex;};
+const MN=/float mn\(vec3 x\)\{[\s\S]*?f\.z\);\}/;
+export const ruidoLeve=(THREE,mats)=>{let n=0;for(const m of new Set(mats)){if(!m||m.userData.leve)continue;m.userData.leve=1;const an=m.onBeforeCompile;m.onBeforeCompile=(s,r)=>{an.call(m,s,r);if(!MN.test(s.fragmentShader))return;s.uniforms.tMN={value:textura(THREE)};s.fragmentShader=s.fragmentShader.replace(MN,'uniform highp sampler3D tMN;float mn(vec3 x){vec3 i=floor(x),f=x-i;f=f*f*(3.-2.*f);return texture(tMN,(i+f+.5)/32.).r;}');};m.needsUpdate=true;n++;}return n;};

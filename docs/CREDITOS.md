@@ -137,6 +137,10 @@ Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 - [brown_mud_leaves_01](https://polyhaven.com/a/brown_mud_leaves_01)
 
+## Prévia da Vila do Nevoeiro e do mosteiro
+
+`previas/nevoeiro-mosteiro/` não traz textura nova. Reaproveita, por caminho relativo, arquivos já creditados aqui, todos Poly Haven, CC0: os de Ferrugal (`previas/ferrugal/trecho/tex/`), `riet_01` de Salmoura, `sandstone_blocks_05`, `sandstone_blocks_08` e `rough_plaster_brick_04` de Aurelia, e o chão, o ramo e a casca da ilha (`assets/ilha/`). O tecido das bancas e a folha das árvores são desenhados por código. As pessoas são os corpos da prévia de Ferrugal, só para escala.
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Barba, roupa, cor e combinação das expressões são do Barathrum.
@@ -240,6 +244,17 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
 
+### Roupa dos povos (23/12/2026): Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, os outros em prévia
+
+Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/assetpacks.html), usadas pelo molde, com tecido trocado e forma alterada:
+
+- CC0: `viking_tunic` (Rehman Polanski), `wool_pants`, `harem_pants`, `long_full_skirt` e `gloves_medium` (Margaret Toigo, MRT), `monk_robe`, `monk_robe_hood` e `monk_robe_hood_down` (Donitz).
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): `medieval_dress` e `medieval_boots` (punkduck), `knitted_hat_01` e `sherpa_hat` (Mindfront).
+- [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `winter_boots` (punkduck).
+- CC BY: `ladies_apron` (Elvaerwyn).
+
+Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_wool_herringbone`, `brown_leather`, `curly_teddy_natural`.
+
 ### Plantas de areia e de gelo da ilha (CC0, via Poly Haven)
 
 Baixados em 23/12/2026, em 1K (8 MB), reduzidos por `ferramentas/ilha_plantas.py` para `assets/ilha-plantas.bin` (240 KB) e `assets/ilha/*.jpg`: [`wild_rooibos_bush`](https://polyhaven.com/a/wild_rooibos_bush), [`crystalline_iceplant`](https://polyhaven.com/a/crystalline_iceplant) e [`dry_branches_medium_01`](https://polyhaven.com/a/dry_branches_medium_01). O capim de duna, o abeto torto e o tronco seco são gerados pelo jogo (`src/v8/89y-ilha-mata.js`).
@@ -252,6 +267,44 @@ Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, us
 
 Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/chefes/tex/`: `brown_leather` (couro e base da pele), `caban` (feltro) e `hessian_380` (cânhamo). As duas primeiras também vão no jogo, em `assets/gundar/`. Vieram da branch `roupas/povos`. Ferro, madeira e pedra são os de Ferrugal, creditados acima. Os corpos de Gundar e do jogador da prévia foram esculpidos em código, sem modelo de fora.
 
+### Prévias da Europa esquecida
+
+`previas/europa-esquecida/` usa só texturas CC0 que já estavam em `assets/`, creditadas acima. Nada foi baixado. As fotos reais de referência não estão no repositório: `EUROPA-ESQUECIDA.md` traz os links.
+
 ## Logo
 
 `assets/telas/logo/`: os dois logos de Barathrum foram fornecidos e aprovados por Felipe em 23/12/2026.
+
+## Texturas das armas, escudos e armaduras
+
+`assets/textures/item_madeira.jpg` e `item_ferro.jpg`: detalhe de matéria montado a partir de fotos CC0 que já estavam no repositório (madeira, basalto, pedra e ferro das cidades, `rough_wood` da Poly Haven e `Fabric087` do ambientCG). Origem anotada em `previas/itens/LEIA.md`, na branch `itens/concept`.
+### Lago da Revelação (Freesound, CC0 1.0; só na prévia, em `previas/lago-da-revelacao/sons`)
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| chuva | [180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac](https://freesound.org/people/TRP/sounds/572429/) | TRP |
+| pinho | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP |
+| trovao | [230405 Thunder DRY rolling crash big cracks distortion mic overload, roof, EM272s, Toronto 7am](https://freesound.org/people/TRP/sounds/717844/) | TRP |
+| trovao2 | [Rolling thunder muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574384/) | TRP |
+| trovao3 | [Rolling thunder low muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574385/) | TRP |
+| trovao4 | [THUN_RGleeson_Weather dry thunder distant_STE004](https://freesound.org/people/roisin.gleeson/sounds/844680/) | roisin.gleeson |
+| fogo | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
+| passo e corre | [Footsteps_Mountain_Boots_Gravel_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/556002/) | Nox_Sound |
+## Arredores de Aurelia (prévia, ainda fora do jogo)
+
+Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
+
+- [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`): burned_ground_01, farm_soil, stony_dirt_path, withered_grass, stacked_stone_wall, jolcham_oak_bark_01.
+- [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
+
+## Arredores de Aldermere
+
+Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: thatch_roof_angled, leafy_grass, farm_furrows, ganges_river_pebbles, grass_path_2, bark_willow (`casca`), tree_small_02 (`ramo`) e grass_medium_01 (`capim`).
+
+## Arredores de Ukhumar
+
+Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: sand_03, dense_sand, dry_ground_01 e sandy_gravel_02. A terra da horta é a farm_soil da prévia de Aurelia. Plantas, relevos e gente são os da prévia da cidade.
+
+## Arredores de Ferrugal
+
+Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: forrest_ground_01, rocks_ground_02, brown_mud_rocks_01, snow_02, e o ramo e a casca do modelo fir_tree_01. O capim seco e a terra queimada são os da prévia de Aurelia. Materiais de construção, relevo e gente são os da prévia da cidade.

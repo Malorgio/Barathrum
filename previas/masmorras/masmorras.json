@@ -1,0 +1,528 @@
+{
+ "masmorras": [
+  {
+   "n": 1,
+   "id": "cripta",
+   "nome": "Cripta de St. Cuthbert",
+   "bioma": "Mata central",
+   "porte": "grande",
+   "prova": 1,
+   "p": [
+    16,
+    -75
+   ],
+   "lugar": "Aldermere, sob a igreja",
+   "entrada": "Escada do peregrino, no braço leste do transepto",
+   "construiu": "Os primeiros padres de Aldermere. A igreja de hoje foi erguida por cima da deles.",
+   "uso": "Igreja da vila, depois cripta de peregrino, por fim ossário",
+   "abandono": "A vila. No ano da febre desceram mais mortos do que havia nome para gravar, e muraram a porta de baixo. A água do vale subiu depois.",
+   "dono": "O guardião da igreja velha, enterrado com a chave. Dois saqueadores presos desde que a água fechou o caminho deles.",
+   "chefe": "O guardião, na nave da igreja velha: dois pilares da igreja nova furam a abóbada e servem de abrigo. O Bispo Oco fica atrás da grade.",
+   "recompensa": "Badalo do sino, chave do sacristão, livro dos óbitos da febre e a saída pelo mausoléu",
+   "atalho": "Prancha dos mortos: o elevador de caixão volta ao transepto, a poucos passos da entrada",
+   "fuga": "Prancha com o saque pesado; escada oeste, destrancada por dentro; mausoléu, com água na cintura",
+   "sinal": "Laje oca de borda gasta; cordão com ossos na altura do tornozelo; risca de limo que mostra até onde a água sobe",
+   "corpo": "Frio úmido; roupa molhada na galeria; tocha que não passa pela água sem ser erguida",
+   "meta": [
+    138,
+    11.4,
+    30
+   ],
+   "depende": "Nada novo no terreno. Usa o mausoléu já aprovado nos arredores."
+  },
+  {
+   "n": 2,
+   "id": "fumeiro",
+   "nome": "Fumeiro dos Três",
+   "bioma": "Mata central",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    -1700,
+    1050
+   ],
+   "lugar": "Mata do Meio, a oeste de Aldermere",
+   "entrada": "Fenda na encosta, atrás de varais caídos",
+   "construiu": "Três famílias de caçadores, alargando uma fenda da pedra",
+   "uso": "Defumar carne e guardar pele longe do cheiro da vila",
+   "abandono": "Os três sócios. Num inverno sem caça um saiu por ajuda, e os outros dois trancaram a porta.",
+   "dono": "Uma loba velha e a matilha dela",
+   "chefe": "A loba, no salão dos varais: ela usa a fumaça e as duas saídas",
+   "recompensa": "Faca do terceiro sócio, couro que ainda presta e a trilha de caça riscada em casca",
+   "atalho": "Chaminé: sobe-se pelos varais até o alto da encosta e solta-se a corda para a entrada",
+   "fuga": "A mesma chaminé; a loba não sobe",
+   "sinal": "Osso roído em fila, corvo calado, laço armado com chocalho",
+   "corpo": "Fumaça que arde e dá sono se o fogo for aceso",
+   "meta": [
+    120,
+    16,
+    10
+   ],
+   "depende": "Nada."
+  },
+  {
+   "n": 3,
+   "id": "sumidouro",
+   "nome": "O Sumidouro",
+   "bioma": "Mata central",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    1650,
+    1510
+   ],
+   "lugar": "Onde o Rio do Maciço entra na pedra",
+   "entrada": "A boca de gruta que já existe no jogo, pela margem do rio",
+   "construiu": "A água abriu; um moleiro talhou degrau e calha",
+   "uso": "Moinho escondido do imposto",
+   "abandono": "O moleiro. Uma cheia levou a roda e ele na mesma noite.",
+   "dono": "Uns doze devedores fugidos de Aurelia, com criança. Não atacam primeiro.",
+   "chefe": "Não há. Se você foi seguido, o cobrador armado chega depois de você.",
+   "recompensa": "Abrigo, troca justa e um nome para riscar do livro de dívidas do Fórum",
+   "atalho": "Calha do moinho: aberta a comporta, o poço seca e vira passagem de volta à boca",
+   "fuga": "A calha, ou o rio, com o frio que ele cobra",
+   "sinal": "Risca de espuma na parede: é até ali que a água vem quando chove na serra",
+   "corpo": "Água gelada até o joelho; barulho que esconde passo",
+   "meta": [
+    260,
+    14,
+    15
+   ],
+   "depende": "Água que sobe com a chuva, só dentro da gruta."
+  },
+  {
+   "n": 4,
+   "id": "mina",
+   "nome": "Mina do Degelo",
+   "bioma": "Norte gelado",
+   "porte": "grande",
+   "prova": 2,
+   "p": [
+    -2250,
+    -2430
+   ],
+   "lugar": "Serra a leste de Ferrugal, subindo o Rio do Degelo",
+   "entrada": "Boca alta, escorada, num corte da encosta",
+   "construiu": "Mineiros rugais, antes de Ferrugal ter muro",
+   "uso": "Prata: daqui saiu a primeira moeda da ilha",
+   "abandono": "A guilda. Furaram a parede de um lago de gelo, a galeria de baixo encheu num turno e as contas fecharam sem contar os homens.",
+   "dono": "Um contador que reabriu a mina em segredo e cava com gente presa por dívida",
+   "chefe": "O contador e o capataz, na casa da roda: a roda gira, o poço está aberto e a corrente do balde alcança",
+   "recompensa": "Prata bruta, o cunho da primeira moeda e os presos, se você os soltar",
+   "atalho": "Elevador de contrapeso: solto lá embaixo, liga a água à boca",
+   "fuga": "Galeria de esgoto, que sai na nascente do rio 43 m abaixo, com água no peito",
+   "sinal": "Lamparina que baixa é ar ruim; escora que range avisa duas vezes",
+   "corpo": "Frio, ar parado, escuro total e o peso da prata na subida",
+   "meta": [
+    620,
+    43,
+    40
+   ],
+   "depende": "Boca na encosta e saída na nascente. Não é a mina de Ferrugal nem toca no Turno Perdido."
+  },
+  {
+   "n": 5,
+   "id": "forte",
+   "nome": "Forte do Passo Branco",
+   "bioma": "Norte gelado",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    -4000,
+    -3950
+   ],
+   "lugar": "Ruína da torre e muralha, ao pé dos Dentes Brancos",
+   "entrada": "Porta da torre, soterrada de neve até a metade",
+   "construiu": "A guarda da província",
+   "uso": "Cobrar e proteger o passo; embaixo, celas e poço de gelo",
+   "abandono": "A guarnição, depois de três invernos sem soldo",
+   "dono": "Desertores, em dois grupos que não se falam",
+   "chefe": "O último sargento, no poço de gelo: chão que racha e uma escada só",
+   "recompensa": "Manto da guarda, a ordem de retirada que ninguém entregou e a torre de sinal acesa",
+   "atalho": "Grade do fosso, que abre por dentro para a trilha",
+   "fuga": "O fosso, escorregando, com o que couber nos braços",
+   "sinal": "Gelo escuro é fino; pegada que entra e não sai",
+   "corpo": "Frio que tira fôlego; fogo que entrega sua posição",
+   "meta": [
+    180,
+    12,
+    15
+   ],
+   "depende": "Dá uso à ruína que já está no jogo."
+  },
+  {
+   "n": 6,
+   "id": "catacumba",
+   "nome": "Catacumba dos Aûre",
+   "bioma": "Planície da Cinza",
+   "porte": "grande",
+   "prova": 3,
+   "p": [
+    4435,
+    -2494
+   ],
+   "lugar": "Fora da muralha de Aurelia",
+   "entrada": "Mausoléu Aûre, pelo nicho que não tem corpo",
+   "construiu": "A família Aûre, numa pedreira que serviu à muralha",
+   "uso": "Enterrar a casa inteira, geração por geração; a galeria de serviço do aqueduto cruza por dentro",
+   "abandono": "A própria família, quando apareceu gravado o nome de alguém ainda vivo",
+   "dono": "Um ramo deserdado, que guarda os mortos e cobra para abrir a cidade à noite",
+   "chefe": "O herdeiro sem nicho, na sala dos bustos: ele apaga a sua luz e conhece as colunas",
+   "recompensa": "Anel de selo, um contrato que desfaz uma dívida e a entrada noturna em Aurelia",
+   "atalho": "Grade da cisterna: abre por dentro, já dentro da muralha",
+   "fuga": "Galeria do aqueduto, agachado, contra a água",
+   "sinal": "Argamassa fresca num nicho velho; corrente de ar que mexe a chama",
+   "corpo": "Poeira de osso, sede, água limpa só na cisterna",
+   "meta": [
+    380,
+    14,
+    25
+   ],
+   "depende": "Usa o mausoléu previsto nos arredores. A cisterna precisa de lugar dentro da muralha."
+  },
+  {
+   "n": 7,
+   "id": "anfiteatro",
+   "nome": "Porão do Anfiteatro",
+   "bioma": "Planície da Cinza",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    4615,
+    -2613
+   ],
+   "lugar": "Anfiteatro de Aurelia",
+   "entrada": "Porta dos condenados, ou sentença do Fórum",
+   "construiu": "A cidade, junto com a arena",
+   "uso": "Jaula, elevador de fera e corredor de quem ia morrer",
+   "abandono": "Metade foi murada depois de um incêndio que matou bicho e gente atrás da mesma grade",
+   "dono": "O tratador, com as feras que sobraram",
+   "chefe": "A fera do tratador, no corredor das jaulas: cada grade que você fecha muda a luta",
+   "recompensa": "Livro dos condenados, um salvo-conduto e quem ainda espera a vez",
+   "atalho": "Elevador de fera: sobe no meio da areia",
+   "fuga": "A areia, com a arquibancada olhando",
+   "sinal": "Altura do arranhão na porta diz o tamanho do que está atrás",
+   "corpo": "Fumaça velha, cheiro que atrai a fera se você sangra",
+   "meta": [
+    200,
+    9,
+    12
+   ],
+   "depende": "Depende do anfiteatro previsto nos arredores."
+  },
+  {
+   "n": 8,
+   "id": "igreja",
+   "nome": "Igreja de Baixo",
+   "bioma": "Vale Afogado",
+   "porte": "grande",
+   "prova": 4,
+   "p": [
+    -3500,
+    1750
+   ],
+   "lugar": "No meio do vale alagado",
+   "entrada": "De barco ou por tábua, por um rombo no telhado",
+   "construiu": "A aldeia do vale",
+   "uso": "Paróquia; a aldeia inteira cabia nela",
+   "abandono": "Todos, em três horas, na noite em que as comportas abriram. Viveu quem subiu no telhado.",
+   "dono": "Doentes de febre que rezam no madeirame. No altar, uma coisa do além.",
+   "chefe": "A coisa do altar, na nave alagada: anda-se por cima dos bancos, e ela conhece a água",
+   "recompensa": "Prata da igreja, livro da paróquia e a receita que segura a febre",
+   "atalho": "Porta principal: fica debaixo d’água até a Casa das Comportas ser aberta",
+   "fuga": "Cordas do sino até o telhado; depois das comportas, a porta",
+   "sinal": "Os sapos calam. Depois, a chama do gás se inclina para o altar.",
+   "corpo": "Água na cintura, febre, gás que queima, corda molhada",
+   "meta": [
+    240,
+    11,
+    25
+   ],
+   "depende": "Água com altura própria. Diferente da Capela dos Afogados, que é de Salmoura."
+  },
+  {
+   "n": 9,
+   "id": "comportas",
+   "nome": "Casa das Comportas",
+   "bioma": "Vale Afogado",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    -4300,
+    2900
+   ],
+   "lugar": "Borda sul do brejo, perto da ria",
+   "entrada": "Casa de pedra em cima do canal, pela sala das correntes",
+   "construiu": "Engenheiros de fora, pagos pela aldeia do vale",
+   "uso": "Drenar o brejo e manter o vale seco",
+   "abandono": "O guarda das comportas, na noite em que as abriu por ordem escrita",
+   "dono": "O neto do guarda que as abriu. Ele diz a todos que a última comporta emperrou",
+   "chefe": "O neto, na sala das rodas: se a corrente soltar, a água entra para os dois",
+   "recompensa": "A ordem escrita, com o nome de quem mandou, e a água do vale mais baixa",
+   "atalho": "Túnel de descarga: fica seco por poucos minutos depois da manobra",
+   "fuga": "O mesmo túnel até a ria, antes que encha",
+   "sinal": "Corrente esticada, pingo que acelera, ronco no cano",
+   "corpo": "Lodo que prende o pé; braço cansado na roda",
+   "meta": [
+    220,
+    12,
+    15
+   ],
+   "depende": "Muda o nível da água do vale: abre a porta da Igreja de Baixo."
+  },
+  {
+   "n": 10,
+   "id": "templo",
+   "nome": "Templo da Décima Terceira Hora",
+   "bioma": "Deserto de Ukhumar",
+   "porte": "grande",
+   "prova": 5,
+   "p": [
+    4900,
+    2780
+   ],
+   "lugar": "Relógio de sol, a leste da cidade",
+   "entrada": "Laje que só se reconhece pela sombra do relógio no fim da tarde",
+   "construiu": "A cidade que existia antes de Ukhumar",
+   "uso": "Medir o ano e guardar água; o templo cobrava a hora de regar",
+   "abandono": "Os sacerdotes, que se fecharam por dentro quando o poço secou",
+   "dono": "Guardas pagos por um sacerdote do zigurate para ninguém cavar",
+   "chefe": "O sacerdote, na sala do poço seco: espelhos de bronze jogam o sol nos seus olhos ou nos dele",
+   "recompensa": "Tábua da água, que prova quem fechou o canal, e o azul da parede",
+   "atalho": "Canal seco: porta de pedra que corre por dentro e sai junto da muralha",
+   "fuga": "O canal, com areia descendo atrás de você",
+   "sinal": "Fio de areia caindo é teto cansado; parede morna tem sol do outro lado",
+   "corpo": "Calor na entrada, frio no fundo, sede; de noite, o contrário",
+   "meta": [
+    420,
+    18,
+    30
+   ],
+   "depende": "Combina com o relógio e o canal dos arredores. Não é a Sala sob os Jardins."
+  },
+  {
+   "n": 11,
+   "id": "tumulo",
+   "nome": "Túmulo do Medidor de Dunas",
+   "bioma": "Deserto de Ukhumar",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    6300,
+    2600
+   ],
+   "lugar": "Dunas do leste",
+   "entrada": "Poço raso ao lado de um acampamento de saqueadores",
+   "construiu": "Um agrimensor rico, para si mesmo",
+   "uso": "Túmulo com câmaras de areia, que fecham a passagem quando alguém abre a porta errada",
+   "abandono": "Ninguém o abandonou: os operários foram pagos para construir e, depois, para esquecer",
+   "dono": "Saqueadores na boca. Dentro, ninguém.",
+   "chefe": "Não há. O perigo é a areia, e ela obedece a uma regra que se aprende.",
+   "recompensa": "Régua de bronze e o mapa verdadeiro dos poços entre as dunas",
+   "atalho": "Esvaziada a câmara grande, aparece a porta que dá na entrada",
+   "fuga": "Poço de ar, pela corda dos saqueadores",
+   "sinal": "Fio de areia, pedra de cor trocada, pegada que termina",
+   "corpo": "Ar curto, sede, peso da areia nas pernas",
+   "meta": [
+    150,
+    13,
+    12
+   ],
+   "depende": "Areia que sobe e desce como água, só dentro da sala."
+  },
+  {
+   "n": 12,
+   "id": "mare",
+   "nome": "Garganta do Seixo",
+   "bioma": "Lago, costa e fiorde",
+   "porte": "grande",
+   "prova": 6,
+   "p": [
+    1140,
+    3520
+   ],
+   "lugar": "Falésia da Baía de Seixo, ao sul de Salmoura",
+   "entrada": "Boca na rocha, só na maré baixa, por cima de um casco naufragado",
+   "construiu": "O mar; os monges da capela sem teto talharam escada e tanque",
+   "uso": "Viveiro de peixe e embarque da capela",
+   "abandono": "Os monges, no ano em que a tempestade levou o telhado",
+   "dono": "Contrabandistas do sal roubado de Salmoura",
+   "chefe": "A mestra do barco, no salão do casco: a água sobe durante a luta e tira o chão dela e o seu",
+   "recompensa": "Sal, o caderno com o nome dos compradores e uma canoa",
+   "atalho": "Escada dos monges: alçapão que se abre por baixo, no alto da falésia",
+   "fuga": "A escada, se já foi aberta; senão, esperar no patamar seco até a vazante",
+   "sinal": "Craca e limo marcam a altura da cheia; caranguejo sobe antes da água",
+   "corpo": "Hora certa para sair, roupa encharcada, sal que derrete na bolsa",
+   "meta": [
+    300,
+    39,
+    25
+   ],
+   "depende": "O mar do jogo não tem maré. A gruta precisa de uma só dela; a do lago, em prévia, é de 25 cm."
+  },
+  {
+   "n": 13,
+   "id": "barco",
+   "nome": "Barco sob o Monte",
+   "bioma": "Lago, costa e fiorde",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    840,
+    -3640
+   ],
+   "lugar": "Costa gelada, a oeste de Hrafnvik",
+   "entrada": "Corte antigo no lado do mar, tapado com pedra",
+   "construiu": "Famílias hrafir, para um navegador",
+   "uso": "Túmulo: um barco de 23 m inteiro debaixo da terra",
+   "abandono": "Os parentes, que pararam de vir quando se achou lá dentro um segundo corpo, sem nome",
+   "dono": "Ninguém vivo. Uma coisa do além, rara.",
+   "chefe": "Não é obrigatório. Quem lê a pedra e sai não a encontra.",
+   "recompensa": "Broche do navegador, a pedra de rota da costa e um nome para gravar",
+   "atalho": "Tampa de tábua na proa, que cai para dentro da entrada",
+   "fuga": "O corte por onde se entrou, deixando o que pegou",
+   "sinal": "A madeira estala no ritmo de remo; os corvos vão embora",
+   "corpo": "Frio, ar velho, luz que não alcança a popa",
+   "meta": [
+    70,
+    6,
+    8
+   ],
+   "depende": "Espera Hrafnvik e o fiorde, que ainda não estão no jogo."
+  },
+  {
+   "n": 14,
+   "id": "prisao",
+   "nome": "Casa do Nome Riscado",
+   "bioma": "Derradeira e fronteira",
+   "porte": "grande",
+   "prova": 7,
+   "p": [
+    -6500,
+    1240
+   ],
+   "lugar": "Falésia ao sul de Derradeira",
+   "entrada": "Portão de carroça, com o livro de entrada ainda na mesa",
+   "construiu": "A província, no último morro antes do brejo",
+   "uso": "Prender sem julgar: o nome era riscado do livro na chegada",
+   "abandono": "A guarda, numa noite só, com as celas trancadas",
+   "dono": "O capitão, que ficou e ainda distribui ração. Os condenados soltos obedecem por costume.",
+   "chefe": "O capitão, na galeria das celas: ele abre e fecha grade durante a luta",
+   "recompensa": "O livro com os nomes por baixo do risco, que Derradeira espera, e a chave-mestra",
+   "atalho": "Grade do pátio: destranca por dentro e dá no portão",
+   "fuga": "Calha dos mortos, até o mar",
+   "sinal": "Riscos de preso na parede avisam do alçapão; prato cheio é cela ocupada",
+   "corpo": "Fome, vento da falésia, escada comprida com saque nas costas",
+   "meta": [
+    450,
+    52,
+    35
+   ],
+   "depende": "Falésia de 63 m, já no relevo."
+  },
+  {
+   "n": 15,
+   "id": "casa",
+   "nome": "A Casa de Baixo",
+   "bioma": "Derradeira e fronteira",
+   "porte": "menor",
+   "prova": 0,
+   "p": [
+    -6736,
+    682
+   ],
+   "lugar": "Mausoléu sem família, em Derradeira",
+   "entrada": "Laje solta no chão do mausoléu, com vela sempre nova",
+   "construiu": "Uma família de coveiros. O morro desceu e cobriu a casa; o mausoléu está em cima do telhado.",
+   "uso": "Moradia, com galeria até o cemitério para trabalhar no inverno",
+   "abandono": "Os filhos, um por vez",
+   "dono": "A última filha, já velha. É ela quem troca a vela.",
+   "chefe": "Não há. Ela não é inimiga; o susto é seu.",
+   "recompensa": "Nomes que faltam em lápides, uma noite de abrigo e uma pá boa",
+   "atalho": "Galeria até o Cemitério de Fora, com tampa que só abre por baixo",
+   "fuga": "A mesma galeria",
+   "sinal": "Terra fresca, vela nova, prato para dois",
+   "corpo": "Abrigo de verdade: seco, quente e baixo",
+   "meta": [
+    150,
+    6,
+    8
+   ],
+   "depende": "Usa o mausoléu e o cemitério previstos nos arredores."
+  }
+ ],
+ "existentes": [
+  [
+   "Cripta de St. Cuthbert (atual)",
+   [
+    10.5,
+    -62
+   ],
+   "O nº 1 a refaz no mesmo lugar, com as mesmas missões"
+  ],
+  [
+   "Mina Abandonada",
+   [
+    -31,
+    18.6
+   ],
+   "Fica; refazer depois das sete provas"
+  ],
+  [
+   "Masmorra do Castelo",
+   [
+    128,
+    -84
+   ],
+   "Fica; refazer depois das sete provas"
+  ],
+  [
+   "Masmorra da Montanha e covil",
+   [
+    -152,
+    -58
+   ],
+   "Ficam; dependem da história nova"
+  ],
+  [
+   "Mina de Ferrugal, Turno Perdido",
+   [
+    -4250,
+    -2700
+   ],
+   "Fica como está"
+  ],
+  [
+   "Porão dos Contratos, Aurelia",
+   [
+    4500,
+    -2700
+   ],
+   "Fica como está"
+  ],
+  [
+   "Cripta dos Sineiros, Derradeira",
+   [
+    -6950,
+    420
+   ],
+   "Fica como está"
+  ],
+  [
+   "Sala sob os Jardins, Ukhumar",
+   [
+    4600,
+    2650
+   ],
+   "Fica como está"
+  ],
+  [
+   "Capela dos Afogados, Salmoura",
+   [
+    -300,
+    2280
+   ],
+   "Fica; o destino dela é da frente de Salmoura"
+  ]
+ ]
+}
