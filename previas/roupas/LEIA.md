@@ -50,3 +50,13 @@ Escolhas minhas, que o pedido não traz e Felipe pode trocar: luto branco em Ukh
 **Para o próximo povo:** pôr as peças novas em `PECAS` da ferramenta, escrever o traje ao lado de `trajeAlder` e ligar pela cidade em `V8.dressVillager`.
 
 **Falta em Alder:** roupa de festa e troca por ocasião; ombro da túnica ainda largo; hábito aberto demais ao sentar; mão cruzada na frente da saia sai do pano sem antebraço; chapéu de palha e capa ainda são os antigos; as poses de andar e sentar foram conferidas por foto, falta ver em movimento.
+
+**Aûre, 23/12/2026.** Fotos `aure-*.jpg` na mesma pasta. Os dez moradores de Aurelia, um traje para cada um (`AU`, em `39b-roupa.js`).
+
+- Peças novas na ferramenta: faixa drapeada e sandália, feitas aqui; hábito também nas formas femininas. `roupa.bin` foi a 1.117 KB, onze peças.
+- `88k-aurelia-gente.js` veste de novo depois de saber quem é a pessoa: antes, a aparência escrita para cada morador (capa, barba, idade) não chegava ao corpo.
+- Malha cheia (`52-rosto.js`): antes só entrava a menos de 5,8 m. Agora até seis pessoas a 12 m ficam em malha cheia, em todas as cidades (`V8.cheiaMax`); a menos de 5,8 m, sempre.
+
+**Medido no M1, praça de Aldermere, parado, nove moradores postos a 8 m, seis trechos alternados de 3,5 s:** quadro mediano de 33,3 ms com seis em malha cheia e 33,3 ms só com os que já a teriam (o primeiro trecho, sem ela, deu 50 ms, logo após a carga); 95% entre 34 e 49,5 ms contra 34 ms. Em Aurelia, seis em fila: 33,3 ms em malha cheia (95% em 49 a 50) contra 16,9 e 33,1 ms na comum. Não foi medido andando; montar a malha cheia de uma pessoa custa cerca de 35 ms, um engasgo possível quando alguém entra nos 12 m.
+
+**Falta em Aûre:** os defeitos da túnica e do hábito são os mesmos de Alder (ombro largo, sentar); a mão às vezes atravessa a capa do guarda; o cinto da túnica tem borda irregular; a franja de Clarisse cobre um olho; roupa de festa e luto; ver em movimento.

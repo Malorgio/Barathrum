@@ -70,7 +70,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 | Frente | Branch | Estado |
 |---|---|---|
-| Roupa dos povos | `roupas/povos` | sete pranchas em prévia e **Alder vestido no jogo**; **não** juntada, espera a ordem de Felipe |
+| Roupa dos povos | `roupas/povos` | sete pranchas em prévia e **Alder e Aûre vestidos no jogo**; **não** juntada, espera a ordem de Felipe |
 | Telas, fase 8 | `interface/telas-fase8` | na `main` desde 23/12 |
 | **Ilha: estradas, ponte, plantas** | `ilha/estradas` (contém `interface/afogado`) | na `main` desde 23/12 |
 | Afogado e corpos em malha cheia | `interface/afogado` (contém a fase 8 das telas) | na `main` desde 23/12 |
@@ -80,6 +80,8 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
+| Chefes | `combate/chefes` | aberta em outra conversa em 23/12: fichas e prévia do primeiro chefe; nada no jogo sem prévia aprovada |
+| Vila do Nevoeiro e mosteiro | `cidades/nevoeiro-mosteiro` | aberta em outra conversa em 23/12: vila como encontro de rotas, mosteiro de escribas no lugar da catedral |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
@@ -96,7 +98,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 ## Fila de pedidos novos (23/12)
 
 1. **Concluir a ilha: feito em 23/12**, na `main` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
-2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), fase 1 feita em 23/12: as sete pranchas, na branch `roupas/povos`. Fase 2: Alder vestido no jogo em 23/12 (36 moradores). Próximo: Aûre no jogo, pela mesma receita. Receita, medidas e defeitos em `previas/roupas/LEIA.md`.
+2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), fase 1 feita em 23/12: as sete pranchas, na branch `roupas/povos`. Fase 2: Alder vestido no jogo em 23/12 (36 moradores). Aûre vestido em 23/12 (os dez moradores), e malha cheia de corpo e rosto para até seis pessoas a 12 m, em todas as cidades. Próximo: Rugl (Ferrugal) no jogo, pela mesma receita. Receita, medidas e defeitos em `previas/roupas/LEIA.md`.
 3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
 
 **Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.

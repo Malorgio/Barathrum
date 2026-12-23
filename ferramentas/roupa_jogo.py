@@ -25,10 +25,13 @@ PECAS={ # pasta, forma que dá a malha, formas, afastamento, corte (altura em me
  'bota':('punkduck_medieval_boots','HJ',H_+M_+C_,0,None,1,(2000,800,280)),
  'vestido':('punkduck_medieval_dress','MJ',M_+C_,.003,None,0,(3600,1500,560)),
  'avental':('elvs_ladies_apron','MJ',H_+M_,.006,lambda x,y,z:y<.775,0,(2200,900,320)),
- 'habito':('donitz_monk_robe','HJ',H_,0,None,0,(4200,1700,640)),
+ 'habito':('donitz_monk_robe','HJ',H_+M_,0,None,0,(4200,1700,640)),
  'capuz':('donitz_monk_robe_hood','MJ',H_+M_+C_,0,None,0,(2400,1000,380)),
  'capuzBaixo':('donitz_monk_robe_hood_down','HJ',H_+M_,0,None,0,(2400,1000,380)),
- 'gorro':('mindfront_knitted_hat_01','HJ',H_+C_,.006,None,0,(440,300,150))}
+ 'gorro':('mindfront_knitted_hat_01','HJ',H_+C_,.006,None,0,(440,300,150)),
+ # feitas aqui, sobre o corpo e a roupa
+ 'faixa':(None,'HJ',H_+M_,0,None,0,(3000,1100,360)),
+ 'sandalia':(None,'HJ',H_+M_+C_,.0045,None,1,(1400,620,240))}
 MG={'tunica':.80,'habito':.78}
 def avmexe(x,y,z):return(x*(1+(1-y)*.5),max(.545,1-(1-y)*2.3),z+((1-y)*.22 if z>0 else 0)) if y<1 else (x,y,z)
 def zona(n,uv,p):
@@ -85,16 +88,94 @@ def anel(P,T,ar,mx):
         for p in(a,b,c,mulv(add(a,b),.5),mulv(add(b,c),.5),mulv(add(c,a),.5),mulv(add(add(a,b),c),1/3)):
             k=(int(p[1]/.02),int((math.atan2(p[0],p[2]+.015)/math.tau%1)*48));r=math.hypot(p[0],p[2]+.015);g[k]=(max if mx else min)(g.get(k,r),r)
     return g
-def faz(n):
-    d,b0,fs,fora,corta,pernas,niv=PECAS[n];A,sc,uv,F=abre(n);pw=pesos(A);B0=FORMAS[b0];c0=alt(B0)[0]
-    r0=cru(A,sc,B0);pr=[(p[0]*.1,(p[1]-c0)*.1,p[2]*.1) for p in r0]
-    T=[];TU=[]
-    for f in F:
-        for i in range(1,len(f)-1):
-            t=(f[0],f[i],f[i+1])
-            if len({c[0] for c in t})<3 or corta and (all if n=='avental' else any)(corta(*pr[c[0]]) for c in t):continue
-            T.append(tuple(c[0] for c in t));TU.append(tuple(c[1] for c in t))
-    ar=[max(pw['ba','L'][i]+pw['aa','L'][i],pw['ba','R'][i]+pw['aa','R'][i]) for i in range(len(A))]
+def assenta(p,g,h,teto,folga=.010,lim=.14):
+    """afasta a peça da que está por baixo, por altura e rumo, sem amassar as duas faces"""
+    e={k:min(lim,max(0,g.get(k,0)+folga-r)) for k,r in h.items()}
+    e={k:max([v]+[e.get((k[0]+i,(k[1]+j)%48),0) for i in(-1,0,1) for j in(-1,0,1)]) for k,v in e.items()};p=list(p)
+    for i,a in enumerate(p):
+        if a[1]>teto:continue
+        y=a[1]/.02-.5;w=(math.atan2(a[0],a[2]+.015)/math.tau%1)*48-.5;s=t=0
+        for dy in(0,1):
+            for dw in(0,1):
+                v=e.get((math.floor(y)+dy,(math.floor(w)+dw)%48))
+                if v is not None:k=abs(1-dy-(y%1))*abs(1-dw-(w%1));s+=v*k;t+=k
+        if t:v=s/t;l=math.hypot(a[0],a[2]+.015) or 1;p[i]=(a[0]*(1+v/l),a[1],a[2]+(a[2]+.015)*v/l)
+    return p
+def grade(nu,nv,o=0):
+    T=[]
+    for j in range(nv):
+        for i in range(nu):a=o+j*(nu+1)+i;b=a+nu+1;T+=[(a,a+1,b+1),(a,b+1,b)]
+    return T
+def faz_faixa(n):
+    """pano drapeado do ombro esquerdo ao quadril direito, com a ponta caída nas costas"""
+    fs=PECAS[n][2];NU,NV,CU,CV=110,14,12,22;T=grade(NU,NV);m=(NU+1)*(NV+1);T+=grade(CU,CV,m);om,qd,larg=(.135,1.462),(-.205,.985),.20
+    c=((om[0]+qd[0])/2,(om[1]+qd[1])/2);u=((om[0]-qd[0])/2,(om[1]-qd[1])/2);l=math.hypot(*u);nn=(-u[1]/l,u[0]/l);uv=[];pos={}
+    dob=lambda t,v:.0055*math.sin(v*34+math.sin(t*2)*1.6)+.0035*math.sin(v*61+t*3)
+    for j in range(NV+1):
+        for i in range(NU+1):uv.append((i/NU*1.35,j/NV*larg))
+    for j in range(CV+1):
+        for i in range(CU+1):uv.append((3+i/CU*.2,j/CV*.8))
+    for f in fs:
+        P=FORMAS[f];k=(alt(P)[1]-alt(P)[0])/(alt(B)[1]-alt(B)[0])*ESC*10;p=[]
+        for j in range(NV+1):
+            for i in range(NU+1):
+                t=i/NU*math.tau;v=j/NV;q=(v-.5)*larg*(.62+.38*abs(math.sin(t)));z=math.sin(t)*.158+(.012 if math.sin(t)>0 else -.02)
+                p.append(((c[0]+u[0]*math.cos(t)*1.03-nn[0]*q)*k,(c[1]+u[1]*math.cos(t)*1.03-nn[1]*q)*k,z*k))
+        for j in range(CV+1):
+            for i in range(CU+1):
+                a,v=i/CU,j/CV;w=.013*math.sin(a*25+v*2)*(.4+v);p.append(((.135+(a-.5)*(.13+.09*v))*k,(1.485-v*.80)*k,(-.105-.085*min(1,v*5)-w)*k))
+        g={};top={}
+        for un in(('habito',) if f in H_ else('habito','vestido')):
+            Au,su,_,Fu=abre(un);wu=pesos(Au);Tu=[(q[0][0],q[i][0],q[i+1][0]) for q in Fu for i in range(1,len(q)-1)];au=[max(wu['ba',s][i]+wu['aa',s][i] for s in 'LR') for i in range(len(Au))]
+            pu=pose(cru(Au,su,P),wu,P,0,MG.get(un,1));nu=norm(pu,Tu);pu=[add(a,mulv(b,PECAS[un][3]*ESC*10)) for a,b in zip(pu,nu)]
+            for q,r in anel(pu,Tu,au,1).items():g[q]=max(g.get(q,0),r)
+            for a in pu:
+                if a[1]>1.30*k:q=(round(a[0]/.025),round(a[2]/.025));top[q]=max(top.get(q,0),a[1])
+        p=assenta(p,g,anel(p,T,[0]*len(p),0),1.44*k,.014,.16);o=[]
+        # quanto subir para passar por cima do ombro, alisado para não criar ponta
+        sb=[]
+        for a in p:x,z=round(a[0]/.025),round(a[2]/.025);y=max(top.get((x+d,z+e),0) for d in(-1,0,1) for e in(-1,0,1));sb.append(max(0,min(.09,y+.014-a[1])) if a[1]>1.34*k else 0)
+        vz={}
+        for t in T:
+            for i in t:vz.setdefault(i,set()).update(t)
+        for _ in range(5):sb=[.35*sb[i]+.65*max(sum(sb[j] for j in vz[i])/len(vz[i]),sb[i]*.8) for i in range(len(p))]
+        for i,a in enumerate(p):
+            a=(a[0],a[1]+sb[i],a[2])
+            if i<m:q=dob(i%(NU+1)/NU*math.tau,i//(NU+1)/NV);h=math.hypot(a[0],a[2]+.015) or 1;a=(a[0]*(1+q/h),a[1]+(q if a[1]>1.40*k else 0),a[2]+(a[2]+.015)*q/h)
+            o.append(a)
+        pos[f]=o
+    IL=[0 if t[0]<m else 1 for t in T];UV={(i,q):uv[i] for t,q in zip(T,IL) for i in t}
+    return fecha(n,pos,[T,T,uv,IL,[0]*len(T),UV,{i:{0} for t in T for i in t}],[0]*m+[0]*((CU+1)*(CV+1)),[1]*len(uv))
+def faz_sandalia(n):
+    """tiras e sola cortadas do próprio pé, um pouco para fora dele"""
+    _,b0,fs,fora,_,_,_=PECAS[n];fc=[t for t in tris([f for f in F['body'] if all(reg(i) in('pe','canela') for i in f)])];ix=sorted({i for t in fc for i in t});I={i:k for k,i in enumerate(ix)};fc=[tuple(I[i] for i in t) for t in fc]
+    pw={k:[min(1,d.get(i,0)) for i in ix] for k,d in PS.items()};ps={}
+    for f in fs:p=pose([FORMAS[f][i] for i in ix],pw,FORMAS[f],1);N=norm(p,fc);ps[f]=[add(a,mulv(b,fora)) for a,b in zip(p,N)]
+    p=ps[b0];lx=abs(jt(FORMAS[b0],'upperleg01.L____head')[0])*ESC;X=lambda a:abs(a[0])-lx
+    FX=[[lambda a:.016-a[1]],[lambda a:a[2]-.090,lambda a:.118-a[2]],[lambda a:a[2]-.036,lambda a:.060-a[2]],[lambda a:a[1]-.122,lambda a:.142-a[1]],[lambda a:a[2]+.022,lambda a:-.002-a[2],lambda a:.142-a[1]],
+        [lambda a:X(a)+.009,lambda a:.009-X(a),lambda a:a[2],lambda a:.118-a[2],lambda a:a[1]-.03,lambda a:.142-a[1]]]
+    V_={};L=[];T=[]
+    def pt(w):
+        k=tuple(sorted((i,round(x,4)) for i,x in w.items() if x>1e-4))
+        if k not in V_:V_[k]=len(L);L.append(k)
+        return V_[k]
+    cc=lambda w,q:tuple(sum(q[i][e]*x for i,x in w.items()) for e in range(3))
+    for fx in FX:
+        for t in fc:
+            po=[{i:1.} for i in t]
+            for h in fx:
+                o=[]
+                for a,b in zip(po,po[1:]+po[:1]):
+                    ha,hb=h(cc(a,p)),h(cc(b,p))
+                    if ha>=0:o.append(a)
+                    if ha*hb<0:q=ha/(ha-hb);o.append({i:a.get(i,0)*(1-q)+b.get(i,0)*q for i in{*a,*b}})
+                po=o
+                if len(po)<3:break
+            if len(po)<3:continue
+            v=[pt(w) for w in po];T+=[(v[0],v[i],v[i+1]) for i in range(1,len(v)-1) if len({v[0],v[i],v[i+1]})==3]
+    pos={f:[cc(dict(k),q) for k in L] for f,q in ps.items()};uv=[(a[0]+a[1],a[2]) for a in pos[b0]];UV={(i,0):c for i,c in enumerate(uv)}
+    return fecha(n,pos,[T,T,uv,[0]*len(T),[0]*len(T),UV,{i:{0} for t in T for i in t}],[0]*len(L),[1]*len(L))
+def ilhas(n,T,TU,uv,pr):
     # ilhas da foto e zonas de cor: cada triângulo guarda a sua
     pai={}
     def raiz(x):
@@ -107,6 +188,40 @@ def faz(n):
     zv={}
     for t,z in zip(T,Z):
         for i in t:zv.setdefault(i,set()).add(z)
+    return IL,Z,UV,zv
+def fende(T,TU,uv,pr,y,extra):
+    """corta os triângulos na altura y: a barra e o cinto ficam com borda reta"""
+    M={};MU={};oT=[];oU=[]
+    def novo(i,j,a,b):
+        k=(min(i,j),max(i,j));q=(y-pr[k[0]][1])/(pr[k[1]][1]-pr[k[0]][1])
+        if k not in M:M[k]=len(pr);pr.append(tuple(pr[k[0]][e]*(1-q)+pr[k[1]][e]*q for e in range(3)));extra.append((*k,q))
+        if i>j:a,b=b,a
+        u=(M[k],a,b)
+        if u not in MU:MU[u]=len(uv);uv.append(tuple(uv[a][e]*(1-q)+uv[b][e]*q for e in(0,1)))
+        return M[k],MU[u]
+    for t,tu in zip(T,TU):
+        s=[pr[i][1]>y for i in t]
+        if s[0]==s[1]==s[2]:oT.append(t);oU.append(tu);continue
+        for lado in(True,False):
+            o=[]
+            for e in range(3):
+                f=(e+1)%3
+                if s[e]==lado:o.append((t[e],tu[e]))
+                if s[e]!=s[f]:o.append(novo(t[e],t[f],tu[e],tu[f]))
+            for e in range(1,len(o)-1):oT.append((o[0][0],o[e][0],o[e+1][0]));oU.append((o[0][1],o[e][1],o[e+1][1]))
+    return oT,oU
+def faz(n):
+    if n=='faixa':return faz_faixa(n)
+    if n=='sandalia':return faz_sandalia(n)
+    d,b0,fs,fora,corta,pernas,niv=PECAS[n];A,sc,uv,F=abre(n);pw=pesos(A);B0=FORMAS[b0];c0=alt(B0)[0]
+    r0=cru(A,sc,B0);pr=[(p[0]*.1,(p[1]-c0)*.1,p[2]*.1) for p in r0]
+    T=[];TU=[]
+    for f in F:
+        for i in range(1,len(f)-1):
+            t=(f[0],f[i],f[i+1])
+            if len({c[0] for c in t})<3 or corta and (all if n=='avental' else any)(corta(*pr[c[0]]) for c in t):continue
+            T.append(tuple(c[0] for c in t));TU.append(tuple(c[1] for c in t))
+    ar=[max(pw['ba','L'][i]+pw['aa','L'][i],pw['ba','R'][i]+pw['aa','R'][i]) for i in range(len(A))]
     pos={}
     for f in sorted(fs,key=lambda f:f!=b0):
         P=FORMAS[f];r=r0 if f==b0 else cru(A,sc,P);p=pose(r,pw,P,pernas,MG.get(n,1));N=norm(p,T);p=[add(a,mulv(m,fora*ESC*10)) for a,m in zip(p,N)]
@@ -121,23 +236,24 @@ def faz(n):
             Au,su,_,Fu=abre(un);wu=pesos(Au);Tu=[(f[0][0],f[i][0],f[i+1][0]) for f in Fu for i in range(1,len(f)-1)];au=[max(wu['ba',s][i]+wu['aa',s][i] for s in 'LR') for i in range(len(Au))]
             for f in fx:
                 pu=pose(cru(Au,su,FORMAS[f]),wu,FORMAS[f],0,MG.get(un,1));nu=norm(pu,Tu);pu=[add(a,mulv(m,PECAS[un][3]*ESC*10)) for a,m in zip(pu,nu)];g=anel(pu,Tu,au,1);p=pos[f];h=anel(p,T,[0]*len(p),0)
-                e={k:min(.14,max(0,g.get(k,0)+.010-r)) for k,r in h.items()}
-                e={k:max([v]+[e.get((k[0]+i,(k[1]+j)%48),0) for i in(-1,0,1) for j in(-1,0,1)]) for k,v in e.items()}
-                for i,a in enumerate(p):
-                    if a[1]>(1.42 if fx is H_ else 1.30)*ESC*10:continue
-                    y=a[1]/.02-.5;w=(math.atan2(a[0],a[2]+.015)/math.tau%1)*48-.5;s=t=0
-                    for dy in(0,1):
-                        for dw in(0,1):
-                            v=e.get((math.floor(y)+dy,(math.floor(w)+dw)%48))
-                            if v is not None:k=abs(1-dy-(y%1))*abs(1-dw-(w%1));s+=v*k;t+=k
-                    if t:v=s/t;l=math.hypot(a[0],a[2]+.015) or 1;p[i]=(a[0]*(1+v/l),a[1],a[2]+(a[2]+.015)*v/l)
+                pos[f]=assenta(p,g,h,(1.42 if fx is H_ else 1.30)*ESC*10)
+    lad=[pw['ba','L'][i]+pw['aa','L'][i]>=pw['ba','R'][i]+pw['aa','R'][i] for i in range(len(A))]
+    if n=='tunica':
+        ex=[]
+        for y in(.745,.782,.948,1.0):T,TU=fende(T,TU,uv,pr,y,ex)
+        for i,j,q in ex:
+            for p in pos.values():p.append(tuple(p[i][e]*(1-q)+p[j][e]*q for e in range(3)))
+            ar.append(ar[i]*(1-q)+ar[j]*q);lad.append(lad[i])
+    return fecha(n,pos,[T,TU,uv,*ilhas(n,T,TU,uv,pr)],ar,lad)
+def fecha(n,pos,ilh,ar,lad):
+    _,b0,fs,_,_,_,niv=PECAS[n];B0=FORMAS[b0];T,TU,uv,IL,Z,UV,zv=ilh
     p=pos[b0];N=norm(p,T);viz={}
     for t in T:
         for i in t:viz.setdefault(i,set()).update(t)
     S_=p
     for _ in range(3):S_=[mulv(tuple(sum(S_[j][e] for j in viz[i]) for e in range(3)),1/len(viz[i])) if i in viz else S_[i] for i in range(len(p))]
     cav=[dot(sub(S_[i],p[i]),N[i]) for i in range(len(p))]
-    ps={i:8 if len(z)>1 else 2.2 if ar[i]>.3 else 1 for i,z in zv.items()}
+    ps={i:(80 if n=='tunica' else 8) if len(z)>1 else 2.2 if ar[i]>.3 else 1 for i,z in zv.items()}
     LV=reduz(T,[x for x in niv if x<len(T)] or [len(T)-2],ps,{i:mulv(p[i],1/ESC) for i in viz})
     # escala da trama: quatro voltas por metro, pela mediana da peça
     e=[]
@@ -151,7 +267,7 @@ def faz(n):
             k=t[0]
             for i in t[1:]:o.append(M.setdefault((i,IL[k],Z[k]),len(M)))
         tr[x]=o
-    V_=list(M);esq=[1 if pw['ba','L'][i]+pw['aa','L'][i]>=pw['ba','R'][i]+pw['aa','R'][i] else -1 for i,_,_ in V_]
+    V_=list(M);esq=[1 if lad[i] else -1 for i,_,_ in V_]
     if jt(B0,'upperarm01.L____head')[0]<0:esq=[-x for x in esq]
     assert len(tr)==3,(n,list(tr))
     print(n,len(T),{k:len(t)//3 for k,t in tr.items()},'vertices',len(V_),flush=True)

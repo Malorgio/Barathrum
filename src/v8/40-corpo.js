@@ -165,7 +165,7 @@
     const cheia=(Q,put,flip,ok)=>{const M=new Map(),V1=new Map(),T=Q.t,U=Q.u,uv=Q.uv;for(let i=0;i<T.length;i+=3){if(ok&&!(ok(T[i])&&ok(T[i+1])&&ok(T[i+2])))continue;for(const q of flip?[0,2,1]:[0,1,2]){const v=T[i+q],u=U[i+q],k=v*8192+u;let n=M.get(k);
         if(n===undefined){n=put(v);M.set(k,n);b.ft[n*2]=uv[u*2]/65535;b.ft[n*2+1]=uv[u*2+1]/65535;const a=V1.get(v);if(a===undefined)V1.set(v,n);else b.weld.push([a,n]);}b.i.push(n);}}};
     const SP=[0.52,0,8];
-    const foot=(s,c,S,o={})=>{if(CH_&&sp.bare&&!o.lam){const F=s<0?B.ankleL:B.ankleR,P=hu.pes,A=s<0?B.kneeL:B.kneeR;cheia(V8.H.cheia.pe,v=>{const y=P[v*3+1]*dw,k=ss(0.10,0.17,y);return b.v(s*lx+P[v*3]*dw*s,y,P[v*3+2]*dw,0,0,mul(c,0.62+0.38*ss(0,0.05,y)),SP,[[F,1-k],[A,k]]);},s<0);return;}
+    const foot=(s,c,S,o={})=>{if(CH_&&sp.bare&&!o.lam){const F=s<0?B.ankleL:B.ankleR,P=hu.pes,A=s<0?B.kneeL:B.kneeR;cheia(V8.H.cheia.pe,v=>{const y=P[v*3+1]*dw,k=ss(0.10,0.17,y);return b.v(s*lx+P[v*3]*dw*s,y,P[v*3+2]*dw,0,0,mul(c,0.62+0.38*ss(0,0.05,y)),SP,[[F,1-k],[A,k]]);},s<0,sp.traje&&(v=>P[v*3+1]*dw<.21));return;}
       if(hu&&sp.bare&&!o.lam){const F=s<0?B.ankleL:B.ankleR,P=hu.pes,A=s<0?B.kneeL:B.kneeR;malha(V8.H.pe(sp.player?520:260),v=>{const x=P[v*3]*dw*s,y=P[v*3+1]*dw,z=P[v*3+2]*dw;const k=ss(0.10,0.17,y),d=0.62+0.38*ss(0,0.07,y);
         const n=b.v(s*lx+x,y,z,x*3,z*3+y*3,mul(c,d),S,[[F,1-k],[A,k]]);return n;},s<0);return;}const F=s<0?B.ankleL:B.ankleR,k=dw*(o.k||1),R=[[-0.085,0.045,0.026,0.050],[-0.07,0.055,0.042,0.058],[-0.02,0.058,0.046,0.068],[0.05,0.058,0.050,0.060],[0.12,0.046,0.058,0.046],[0.18,0.036,0.054,0.036],[0.225+(o.toe||0)*0.5,0.028,0.038,0.026],[0.245+(o.toe||0),0.022,0.010,0.012]].map((f,i)=>({x:s*(lx+0.006),y:f[1]*k,z:f[0]*k,rx:f[2]*k,rz:Math.min(f[3],f[1])*k,c:mul(c,i%2&&o.lam?0.7:0.86),s:S,w:[[F,1]]}));
       b.tube(R,SG(12),{axis:'z',f:(a,q,R)=>[Math.cos(a)<-0.3?1:1]});b.tube(R.map(f=>({...f,rx:f.rx*1.05,rz:0.011,y:0.011,c:mul(C_.couroE,0.5)})),SG(12),{axis:'z'});};
@@ -342,9 +342,10 @@
     const veste=(n,cor,S,o={})=>{const Q=V8.roupa.peca(n),P=V8.roupa.pos(n,hu.W),T=Q.t[CH_?0:sp.lo>1?2:1],M=new Map(),axm=hu.m.arm[0],ff=o.fora||0;
       for(let i=0;i<T.length;i++){const v=T[i];let q=M.get(v);if(q===undefined){let x=P[v*3],y=P[v*3+1],z=P[v*3+2];const a=Math.abs(Q.a[v])/127,s=a>.02?Math.sign(Q.a[v]):Math.sign(x)||1,nx=Q.n[v*3]/127,ny=Q.n[v*3+1]/127,nz=Q.n[v*3+2]/127;
           x+=nx*ff;y=Math.max(.002,y+ny*ff);z+=nz*ff;if(o.cab===2){const h=ss(yN+.06,yN+.16,y);y+=.016*h;z-=.016*h;}
+          if(o.longa&&y<yH+.02){const d=yH+.02-y;y-=d*(o.longa-1);x*=1+d*.35;z*=1+d*.35;}
           if(!o.cab){x+=s*(ax-axm)*a+x*(wd-1)*(1-a)*ss(yT,yS,y)*(1-ss(yS+0.04,yN,y));if(bel&&a<.6&&!o.perna){const be=bel*Math.exp(-Math.pow((y-(yW+0.06))/0.15,2))*(1-a);x*=1+be*.25;z=z*(1+be*.45)+be*.045;}}
           const zo=Q.z[v],cv=clamp(1-(Q.c[v]-128)/128*.55,.55,1.18),mud=o.lama?mix(1-o.lama*2.2,1,ss(0,.42,y)):1,k=cv*mud*(.90+.16*fbm(x*7+3,y*6+z*7,3)),cc=zo&&o.z&&o.z[zo]||cor,Sv=zo===2&&o.z&&o.z[2]?S_.couro:S;
-          let w;if(o.perna){const l=ss(-.03,.03,x);w=l>.98||l<.02||y<yL-.16?legW(x<0?-1:1,y):[...legW(1,y).map(e=>[e[0],e[1]*l]),...legW(-1,y).map(e=>[e[0],e[1]*(1-l)])];}
+          let w;if(o.perna===2){const l=ss(.10,.17,y);w=[[x<0?B.ankleL:B.ankleR,1-l],[x<0?B.kneeL:B.kneeR,l]];}else if(o.perna){const l=ss(-.03,.03,x);w=l>.98||l<.02||y<yL-.16?legW(x<0?-1:1,y):[...legW(1,y).map(e=>[e[0],e[1]*l]),...legW(-1,y).map(e=>[e[0],e[1]*(1-l)])];}
           else if(o.cab){const h=o.cab===1?1:ss(yN-.05,yN+.09,y);w=[[B.head,h],[B.torso,(1-h)*(1-a)],[s<0?B.armL:B.armR,(1-h)*a]];}
           else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yK){const q=.66*ss(yK,yA,y);t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[x>0?B.kneeR:B.kneeL,(t[1][1]+t[2][1])*q]];}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;}
           if(w.length>4)w=w.slice().sort((p,q)=>q[1]-p[1]);
@@ -352,7 +353,7 @@
     /* ---- pernas e botas: sempre ---- */
     const heavyLeg=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada'].includes(A);
     if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste('calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3});
-      veste('bota',C_.couro,S_.couro,{perna:1,lama:t.lama});}
+      if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});veste('sandalia',C_.couro,S_.couro,{perna:2});}else veste('bota',C_.couro,S_.couro,{perna:1,lama:t.lama});}
     else for(const s of[-1,1]){legT(s,yL+0.05,CH_&&sp.bare?yA+0.17:yA+0.03,heavyLeg?0.006:0.014,sp.trouser||c2,S_.pano,{n:15,flare:0,wr:heavyLeg?0.015:0.05});
       if(A==='completa')foot(s,C_.aco,S_.aco,{lam:1,toe:0.05,k:1.06});
       else{foot(s,sp.bare?skin:C_.couroE,sp.bare?S_.pele:S_.couro,{});if(!sp.bare)legT(s,yK-(sp.boot??0.17),yA+0.0,0.020,C_.couroE,S_.couro,{n:6,lip:1,wr:0.05,mud:1});
@@ -363,7 +364,7 @@
       if(TJ);else if(!sp.rolled)sleeve(s,yS+0.10,yWr+0.02,A?0.008:0.018,c1,S_.pano,{n:14,wr:A?0.02:0.055,flare:sp.wideSleeve?0.05:0.004});
       else{if(!CH_)sleeve(s,yE+0.03,yWr-(hu?0.022:-0.01),0.0,skin,S_.pele,{n:10,wr:0});sleeve(s,yS+0.10,yE-0.03,0.020,c1,S_.pano,{n:10,wr:0.06});sleeve(s,yE+0.015,yE-0.05,0.030,mul(c1,0.8),S_.pano,{n:4,wr:0.12});}}
     const hem=sp.dress?yA+0.06:sp.hem??(heavyLeg?yL-0.12:yL-0.26);
-    if(TJ){const t=TJ;coat(yT+0.13,yS+0.092,0.002,mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,S_.pano,{curta:t.corpo==='tunica',lama:t.corpo==='tunica'?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',lama:t.lama*.6});}
+    if(TJ){const t=TJ;coat(yT+0.13,yS+0.092,0.002,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,S_.pano,{curta:t.corpo==='tunica',longa:t.longa,lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});}
     else coat(hem,yS+0.092,heavyLeg?0.004:A?0.010:0.018,c1,S_.pano,{n:sp.dress?22:17,seg:30,flare:sp.dress?0.22:heavyLeg?0.02:0.17,fold:sp.dress?0.12:A?0.02:0.08,dy:(a,q)=>sp.rag&&q<0.02?-hash2(Math.round(a*14),sp.seed*9)*0.10:0});
     if(sp.apron&&!TJ)coat(yL-0.32,yS-0.10,0.044,sp.apronC||C_.linho,S_.pano,{a0:-0.82,a1:0.82,n:18,seg:16,flare:sp.dress?0.23:0.18,fold:sp.dress?0.12:0.08});
     if(sp.vest){coat(yL-0.10,yS+0.06,0.036,c3,sp.vestS||S_.couro,{a0:0.30,a1:TAU-0.30,seg:30,n:16,fold:0.08,flare:0.19});}
@@ -460,7 +461,8 @@
     if(a==='comerciante')Object.assign(sp,{apron:1,scarf:1,hat:0});
     if(v.look&&!o.dwarf){const{archetype,c1:h1,apronC,...lk}=v.look;Object.assign(sp,lk);if(h1!==undefined){sp.c1=toneOf(h1);sp.c2=lerpC(mul(sp.c1,0.55),[0.06,0.05,0.04],0.4);}if(apronC)sp.apronC=C_.couro;}
     if(sp.kid){sp.girth=0.95;sp.belly=0;sp.beard=0;sp.cloak=0;sp.old=0;}
-    if(V8.trajeAlder&&!sp.dwarf&&!sp.armor&&!sp.pecas&&!sp.helm&&Math.hypot(v.home.x,v.home.z)<260)sp.traje=V8.trajeAlder(sp,v);
+    if(v.sel&&V8.trajeAure)sp.traje=V8.trajeAure(sp,v);
+    else if(V8.trajeAlder&&!sp.dwarf&&!sp.armor&&!sp.pecas&&!sp.helm&&Math.hypot(v.home.x,v.home.z)<260)sp.traje=V8.trajeAlder(sp,v);
     V8.dress(k,sp,[k.tool]);if(k.tool){k.tool.visible=!sp.kid;k.tool.scale.set(.62,.80,.62);k.tool.position.set(-0.020,-0.088,0.014);k.tool.rotation.x=-0.72;}k.joints=null;k.owner=v;return v;};
   V8.dressKnight=function(k){const o=k.spec||{},s=Math.abs(Math.sin((k.g.id||1)*12.9)),r=rnd(Math.floor(s*1e6)+3),boss=o.bossId;
     const glow=[1.9,1.25,0.42],c1=toneOf(o.clothHex??0x1d1b17),sp={seed:s,c1,c2:mul(c1,0.6),deadSkin:1,gaunt:1.3,girth:0.86+r()*0.22,wide:1+r()*0.06,glow,rag:1,old:0.8,bald:r()<0.5,hairLen:0.12,hood:r()<0.5,

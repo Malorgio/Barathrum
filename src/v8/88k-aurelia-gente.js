@@ -39,7 +39,7 @@
    tobiasselo:c=>[P(5.8,-52,-2.2,'posto',1,0),P(10,-34,-5,'posto',-1,0),P(14,-62,1.1,'posto',1,0),L(21.2,'banco','trabalho',-1,0)],/* a noite é no banco de fora */
    iris:c=>[P(7.5,0,-4,'posto',0,1),P(9,44,14,'posto',-1,0),P(10.5,-60,3,'posto',0,-1),P(12,70,-3,'posto',-1,0),P(14.5,6,20,'posto',0,-1),D(18.5,c)]};
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Aurelia) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.sel=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.x,0,c.z);v.p=id;v.sel=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+    if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.x,0,c.z);v.p=id;v.sel=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* o corpo nasce em makeVillager, antes de se saber quem é: veste de novo, agora com a aparência dele */}
   /* ================= CAMINHO: GRADE SOBRE A CIDADE ================= */
   const CL=.6,Uo=-104,Vo=-82,NU=Math.ceil(264/CL),NV=Math.ceil(164/CL);let livre=null;
   const idx=(u,v)=>{const a=Math.round((u-Uo)/CL),b=Math.round((v-Vo)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>Uo+(i%NU)*CL,cv=i=>Vo+(i/NU|0)*CL;
