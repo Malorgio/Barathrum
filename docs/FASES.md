@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte | medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Aurelia | 5, em andamento; no jogo desde 22/12 | FPS com o Mac livre, bicas da fonte, auditoria visual |
+| Aurelia | 5, em andamento; no jogo desde 22/12 | FPS com o Mac livre, luta do porão, auditoria visual |
 | Ferrugal | 4, interiores, em prévia na branch `cidades/ferrugal-montes` | Felipe aprovar a fase 4 |
 | Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
 | Derradeira | 3, em andamento na branch `cidades/derradeira-fortificada` | terminar a fase 3 e mostrar a Felipe |
@@ -89,7 +89,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 
 Falta na fase 5:
 - **FPS:** de 24 a 28 medidos com o Mac ocupado por outras sessões; a meta é 30. Medir de novo com ele livre.
-- **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
+- **Fonte: feita em 22/12.** Seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
 - **Luta do porão:** refazer o teste com a planta nova.
 - **Auditoria visual:** musgo alaranjado na estrada da chegada; casas sem interior.
 
@@ -217,7 +217,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 ## 13. Defeitos conhecidos
 
-- Chão preto ao chegar de viagem rápida em Ferrugal (item 10 de [CONTINUAR.md](CONTINUAR.md), com causa provável e conserto).
+- Chão preto ao chegar de viagem rápida: consertado em 22/12, falta conferir no Mac (item 10 de [CONTINUAR.md](CONTINUAR.md)).
 - Nome de lugar por cima do anterior depois de duas viagens rápidas seguidas.
 - `icon.png` antigo dentro do app instalado.
 

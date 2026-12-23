@@ -417,6 +417,13 @@ class V8Geo{
        g.v(x,h,z,0,1,0,0,0,c);}}
    for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new THREE.Vector4(1e6,1e6,1e6,1e6)};
+   /* depois de um salto (viagem rápida), a janela abre na célula do jogador e cresce, lado a lado, só sobre células já prontas:
+      antes ela esperava a fila inteira, e até lá a malha de longe cobria a praça */
+   V8.janCresce=(cel,cx,cz)=>{const ok=(a,b)=>{const c=cel.get(a+','+b);return!!(c&&c.m);};if(!ok(cx,cz))return null;let a0=cx,a1=cx,b0=cz,b1=cz,m=true;const col=a=>{for(let b=b0;b<=b1;b++)if(!ok(a,b))return false;return true;},lin=b=>{for(let a=a0;a<=a1;a++)if(!ok(a,b))return false;return true;};
+     while(m){m=false;if(col(a0-1)){a0--;m=true;}if(col(a1+1)){a1++;m=true;}if(lin(b0-1)){b0--;m=true;}if(lin(b1+1)){b1++;m=true;}}
+     /* nunca encolhe enquanto o recorte de antes ainda serve: o chão não pisca */
+     const u=cel.rec;if(u&&cx>=u[0]&&cx<=u[1]&&cz>=u[2]&&cz<=u[3]&&(u[1]-u[0]+1)*(u[3]-u[2]+1)>=(a1-a0+1)*(b1-b0+1)){let v=true;for(let b=u[2];b<=u[3]&&v;b++)for(let a=u[0];a<=u[1]&&v;a++)v=ok(a,b);if(v)return u;}
+     return cel.rec=[a0,a1,b0,b1];};
    /* fase 4: rocha em três projeções (perto lê a pedra, longe some no ar), estrato e neve por pixel:
       a neve só pega onde a encosta deita, e a borda dela segue o ruído, não o polígono */
    const SERRA_DET=`#include <color_fragment>

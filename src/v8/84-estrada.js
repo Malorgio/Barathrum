@@ -60,8 +60,9 @@
     for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL-4,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
-  let pend=false;const E={pico:0,fila:0,cel:0};V8.celulas=E;
-  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+  let pend=false,salto=false;const E={pico:0,fila:0,cel:0};V8.celulas=E;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=salto=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    if(salto&&V8.janDono===ME){const j=V8.janCresce(cel,cx,cz);if(j)jan.set(X0+j[0]*CL,Z0+j[2]*CL-4,X0+(j[1]+1)*CL,Z0+(j[3]+1)*CL);}
     const d=performance.now()-t0;E.pico=Math.max(E.pico,d);E.fila=fila.length+(ger?1:0);E.pend=pend;E.cel=cel.size;}
   /* ---- capim: uma janela de 160 m que anda junto ---- */
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new THREE.DataTexture(h,GN,GN,THREE.RedFormat,THREE.HalfFloatType),P_=new THREE.DataTexture(s,GN,GN,THREE.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=THREE.LinearFilter;}return{h,s,H,P:P_};});
@@ -141,7 +142,7 @@
   const av={};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=p.z>20&&p.z<8500;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;salto=true;}}
     /* quem chega de repente (save, descanso) espera o chão existir */
     /* só espera pela célula que esta estrada constrói: as de Ukhumar (84e) e as de fora da faixa nunca chegam, e a cortina ficava fechada para sempre */const minha=b>=0&&b<=LZ1&&a>=LX0&&a<=LX1&&!(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL)||V8.oeste.noW(X0+(a+.5)*CL,Z0+(b+.5)*CL));const c=p.z>Z0-4&&minha?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:p.z>Z0-120?3:1.6);tCapim();
     /* e a cortina só abre com o chão debaixo: sem isso a malha de longe aparecia lisa por um instante */

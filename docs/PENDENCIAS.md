@@ -54,7 +54,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Aurelia, fase 4: a cidade inteira na prévia, aprovada em 22/12
 - [ ] Aurelia: reduzir o peso da cidade (374 MB de texturas, até 1,6 milhão de triângulos por vista no chão)
 - [ ] Aurelia: levar a cidade para o jogo na Planície da Cinza, quando o chão e a estrada da ilha estiverem prontos (`V8.nordeste.F`, `UX`, `UZ`)
-- [ ] Aurelia: reescrever as falas que citam o chafariz seco (agora seis bicas correm e a sétima é seca)
+- [x] Aurelia: seis bicas correm, a sétima só depois do porão, e as falas dizem isso (22/12)
 - [x] Derradeira: estrada pela Fenda e pela Charneca, a cidade no morro, a gente da missa, a cripta dos sineiros e o Ambrósio (receber ou deitar)
 - [x] Ukhumar: estrada pela Boca do Vento e pela Terra das Pedras em Pé, a mesa dos rostos, a gente do retrato, a quinta cabeça e o rosto sem dono (dar o rosto ou quebrar)
 
@@ -86,7 +86,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [x] Telas, fase 5: limpeza das HUDs antigas (22/12)
 - [ ] Telas, fase 6: repetir a auditoria e medir o desempenho (em parte: falta medir na tomada e refazer as fichas listadas em `AUDITORIA-TELAS.md`)
 - [ ] Desempenho: versões leves ao longe para moradores, serra e troncos, e sombra mais barata
-- [ ] Câmera da morte não pode parar dentro de parede
+- [x] Câmera da morte não para dentro de parede (22/12; medida em 8 ângulos junto da casa em (12, 14))
 - [ ] Som, fase 2: travessia de prova, com vídeo e áudio
 
 ## Interface fiel a Demon's Souls (`INTERFACE.md`)

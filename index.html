@@ -53700,7 +53700,7 @@ if ( typeof window !== 'undefined' ) {
 }
 
 
-const T3={ACESFilmicToneMapping,AdditiveBlending,AmbientLight,BackSide,Bone,Box3,BoxGeometry,BufferAttribute,BufferGeometry,CanvasTexture,CatmullRomCurve3,CircleGeometry,ClampToEdgeWrapping,Clock,Color,ConeGeometry,CubeCamera,CustomBlending,CylinderGeometry,DataArrayTexture,DataTexture,DataUtils,DirectionalLight,DodecahedronGeometry,DoubleSide,DynamicDrawUsage,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FloatType,FogExp2,FrontSide,Frustum,Group,HalfFloatType,HemisphereLight,IcosahedronGeometry,InstancedBufferAttribute,InstancedBufferGeometry,InstancedMesh,LatheGeometry,Layers,LinearFilter,LinearMipmapLinearFilter,MathUtils,Matrix3,Matrix4,Mesh,MeshBasicMaterial,MeshLambertMaterial,MeshPhysicalMaterial,MeshStandardMaterial,MirroredRepeatWrapping,NearestFilter,NoBlending,NoColorSpace,NoToneMapping,NormalBlending,Object3D,OctahedronGeometry,OneFactor,OneMinusSrcAlphaFactor,OrthographicCamera,PCFSoftShadowMap,PMREMGenerator,Path,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,RGBAFormat,RGFormat,Raycaster,RedFormat,RepeatWrapping,RingGeometry,SRGBColorSpace,Scene,ShaderChunk,ShaderLib,ShaderMaterial,Shape,ShapeGeometry,Skeleton,SkinnedMesh,Sphere,SphereGeometry,SplineCurve,Sprite,SpriteMaterial,TetrahedronGeometry,Texture,TextureLoader,TorusGeometry,TubeGeometry,Uint16BufferAttribute,Vector2,Vector3,Vector4,WebGLCubeRenderTarget,WebGLRenderTarget,WebGLRenderer};
+const T3={ACESFilmicToneMapping,AdditiveBlending,AmbientLight,BackSide,Bone,Box3,BoxGeometry,BufferAttribute,BufferGeometry,CanvasTexture,CatmullRomCurve3,CircleGeometry,ClampToEdgeWrapping,Clock,Color,ConeGeometry,CubeCamera,CustomBlending,CylinderGeometry,DataArrayTexture,DataTexture,DataUtils,DirectionalLight,DodecahedronGeometry,DoubleSide,DynamicDrawUsage,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FloatType,FogExp2,FrontSide,Frustum,Group,HalfFloatType,HemisphereLight,IcosahedronGeometry,InstancedBufferAttribute,InstancedBufferGeometry,InstancedMesh,LatheGeometry,Layers,LinearFilter,LinearMipmapLinearFilter,MathUtils,Matrix3,Matrix4,Mesh,MeshBasicMaterial,MeshLambertMaterial,MeshPhysicalMaterial,MeshStandardMaterial,MirroredRepeatWrapping,NearestFilter,NoBlending,NoColorSpace,NoToneMapping,NormalBlending,Object3D,OctahedronGeometry,OneFactor,OneMinusSrcAlphaFactor,OrthographicCamera,PCFSoftShadowMap,PMREMGenerator,Path,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,QuadraticBezierCurve3,Quaternion,RGBAFormat,RGFormat,Raycaster,RedFormat,RepeatWrapping,RingGeometry,SRGBColorSpace,Scene,ShaderChunk,ShaderLib,ShaderMaterial,Shape,ShapeGeometry,Skeleton,SkinnedMesh,Sphere,SphereGeometry,SplineCurve,Sprite,SpriteMaterial,TetrahedronGeometry,Texture,TextureLoader,TorusGeometry,TubeGeometry,Uint16BufferAttribute,Vector2,Vector3,Vector4,WebGLCubeRenderTarget,WebGLRenderTarget,WebGLRenderer};
 </script>
 <script type="text/plain" data-p="base">
 
@@ -66658,6 +66658,13 @@ class V8Geo{
        g.v(x,h,z,0,1,0,0,0,c);}}
    for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new T3.Vector4(1e6,1e6,1e6,1e6)};
+   /* depois de um salto (viagem rápida), a janela abre na célula do jogador e cresce, lado a lado, só sobre células já prontas:
+      antes ela esperava a fila inteira, e até lá a malha de longe cobria a praça */
+   V8.janCresce=(cel,cx,cz)=>{const ok=(a,b)=>{const c=cel.get(a+','+b);return!!(c&&c.m);};if(!ok(cx,cz))return null;let a0=cx,a1=cx,b0=cz,b1=cz,m=true;const col=a=>{for(let b=b0;b<=b1;b++)if(!ok(a,b))return false;return true;},lin=b=>{for(let a=a0;a<=a1;a++)if(!ok(a,b))return false;return true;};
+     while(m){m=false;if(col(a0-1)){a0--;m=true;}if(col(a1+1)){a1++;m=true;}if(lin(b0-1)){b0--;m=true;}if(lin(b1+1)){b1++;m=true;}}
+     /* nunca encolhe enquanto o recorte de antes ainda serve: o chão não pisca */
+     const u=cel.rec;if(u&&cx>=u[0]&&cx<=u[1]&&cz>=u[2]&&cz<=u[3]&&(u[1]-u[0]+1)*(u[3]-u[2]+1)>=(a1-a0+1)*(b1-b0+1)){let v=true;for(let b=u[2];b<=u[3]&&v;b++)for(let a=u[0];a<=u[1]&&v;a++)v=ok(a,b);if(v)return u;}
+     return cel.rec=[a0,a1,b0,b1];};
    /* fase 4: rocha em três projeções (perto lê a pedra, longe some no ar), estrato e neve por pixel:
       a neve só pega onde a encosta deita, e a borda dela segue o ruído, não o polígono */
    const SERRA_DET=`#include <color_fragment>
@@ -68839,16 +68846,16 @@ const V8dom=[];
 
   /* ================= CÂMERA ================= */
   V8.fp=0;V8.fpOn=false;V8.aponta=false;let dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye=new T3.Vector3(),tp=new T3.Vector3(),ta=new T3.Vector3(),fv=new T3.Vector3(),q1=new T3.Vector3();const semFoto=!new URLSearchParams(location.search).has('foto');
-  V8.tickCam=function(dt){if(!started||!semFoto||player.dead)return;const ind=player.zone!=='vila';
-    /* mouse solto encostado na borda: continua girando, para dar a volta inteira */if(!travado()&&fx!==null&&jogando()&&!lockTarget){const bd=fx<=3?-1:fx>=innerWidth-4?1:0;if(bd)mx+=bd*dt*720;}/* suavização contida: atraso de poucos quadros, nunca borracha */const k=cfg.suave>0?1-Math.exp(-dt*(60-cfg.suave*45)):1,tx=mx,ty=my;vx+=(tx-vx)*k;vy+=(ty-vy)*k;mx=my=0;const ac=cfg.acel?Math.min(1.8,.7+hyp(vx,vy)*.02):1,s=.0024*settings.sens*ac*(V8.aponta?.55:1)*(settings.reduceMotion?.8:1);camYaw-=vx*s*cfg.sensX*(cfg.invX?-1:1);camPitch=clamp(camPitch+vy*s*cfg.sensY*(settings.invertY?-1:1),V8.fp>.5?-1.25:-.42,V8.fp>.5?1.2:1.1);
-    V8.fp=clamp(V8.fp+(V8.fpOn?dt:-dt)*3.2,0,1);const f=V8.ss(0,1,V8.fp),y0=P.g.position.y,ag=V8.agacha;apT+=((V8.aponta?1:0)-apT)*Math.min(1,dt*8);
+  V8.tickCam=function(dt){if(!started||!semFoto)return;const ind=player.zone!=='vila',mt=player.dead;/* morto: a mesma câmera, com a mesma colisão, mas parada e por fora do corpo; antes ela ficava com a conta antiga, que atravessava parede */if(mt)mx=my=vx=vy=0;
+    /* mouse solto encostado na borda: continua girando, para dar a volta inteira */if(!mt&&!travado()&&fx!==null&&jogando()&&!lockTarget){const bd=fx<=3?-1:fx>=innerWidth-4?1:0;if(bd)mx+=bd*dt*720;}/* suavização contida: atraso de poucos quadros, nunca borracha */const k=cfg.suave>0?1-Math.exp(-dt*(60-cfg.suave*45)):1,tx=mx,ty=my;vx+=(tx-vx)*k;vy+=(ty-vy)*k;mx=my=0;const ac=cfg.acel?Math.min(1.8,.7+hyp(vx,vy)*.02):1,s=.0024*settings.sens*ac*(V8.aponta?.55:1)*(settings.reduceMotion?.8:1);camYaw-=vx*s*cfg.sensX*(cfg.invX?-1:1);camPitch=clamp(camPitch+vy*s*cfg.sensY*(settings.invertY?-1:1),V8.fp>.5?-1.25:-.42,V8.fp>.5?1.2:1.1);
+    V8.fp=clamp(V8.fp+(V8.fpOn&&!mt?dt:-dt)*3.2,0,1);const f=V8.ss(0,1,V8.fp),y0=P.g.position.y,ag=V8.agacha;apT+=((V8.aponta?1:0)-apT)*Math.min(1,dt*8);
     const al=lockTarget&&!lockTarget.dead?1:0,om=mix(.34,.62,apT)*(1-f);const sn=Math.sin(camYaw),cs=Math.cos(camYaw);ta.set(player.pos.x-cs*om,y0+1.62-ag*.5,player.pos.z+sn*om);const D=(V8.dentro?Math.min(cfg.dist,2.9):ind?Math.min(cfg.dist,player.zone==='catedral'?5.6:3.7):cfg.dist)*mix(1,.52,apT)*(al?1.08:1);
     const cp=Math.cos(camPitch),sp=Math.sin(camPitch);obT-=dt;if(obT<0){obT=.3;ob=ind?(wallsByZone[player.zone]||[]):obstacles.filter(o=>o.r>1.5&&hyp(o.x-player.pos.x,o.z-player.pos.z)<o.r+9);}
     let ok=D;const teto=ind?floorYAt(player.zone,player.pos.x,player.pos.z)+(player.zone==='catedral'?9:player.zone.startsWith('casa')||player.zone==='cabana'?2.9:player.zone==='taverna'?3.6:4.8):1e9;for(let i=1;i<=14;i++){const q=D*i/14,x=ta.x-sn*cp*q,z=ta.z-cs*cp*q,y=ta.y+sp*q;let bate=y<(ind?floorYAt(player.zone,x,z):groundH(x,z))+.28||y>teto;if(!bate)bate=ind?ob.some(w=>x>w.minX-.22&&x<w.maxX+.22&&z>w.minZ-.22&&z<w.maxZ+.22&&(w.maxX-w.minX+w.maxZ-w.minZ>4)):ob.some(o=>!o.casa&&hyp(x-o.x,z-o.z)<o.r*.95&&y<groundH(o.x,o.z)+(o.r>2.6?6:2.4))||!!(V8.casasBatem&&V8.casasBatem(x,y,z))||!!(V8.casaBate&&V8.casaBate(x,y,z));if(bate){ok=Math.max(.7,q-D/14);break;}}
     dz=ok<dz?mix(dz,ok,Math.min(1,dt*22)):mix(dz,ok,Math.min(1,dt*3.2));const tr=camShake*.35*(settings.reduceMotion?.15:1);tp.set(ta.x-sn*cp*dz+(Math.random()-.5)*tr,ta.y+sp*dz+(Math.random()-.5)*tr,ta.z-cs*cp*dz+(Math.random()-.5)*tr);
     if(f>0){P.head.getWorldPosition(eye);eye.x+=sn*.16;eye.z+=cs*.16;eye.y+=.07;camera.position.lerpVectors(tp,eye,f);}else camera.position.copy(tp);
     fv.set(sn*cp,-sp,cs*cp);camera.position.y=Math.max(camera.position.y,(ind?floorYAt(player.zone,camera.position.x,camera.position.z):pisoH(camera.position.x,camera.position.z))+.22);q1.copy(camera.position).add(fv);camera.lookAt(q1);
-    P.head.scale.setScalar(f>.72?.001:1);P.g.visible=f>.5||dz>.95;if(P.helm)P.helm.visible=f<.72;if(camera.near!==(f>.5?.06:.1)){camera.near=f>.5?.06:.1;camera.updateProjectionMatrix();}
+    P.head.scale.setScalar(f>.72?.001:1);if(!mt)P.g.visible=f>.5||dz>.95;if(P.helm)P.helm.visible=f<.72;if(camera.near!==(f>.5?.06:.1)){camera.near=f>.5?.06:.1;camera.updateProjectionMatrix();}
     const v=hyp(player.vel.x,player.vel.z),fo=cfg.fov+(f>.5?8:0)+(v>5.6&&!settings.reduceMotion?4:0)-apT*13;if(Math.abs(camera.fov-fo)>.05){camera.fov+=(fo-camera.fov)*Math.min(1,dt*6);camera.updateProjectionMatrix();}camera.updateMatrixWorld();
     if(al){const e=lockTarget;pino.visible=true;pino.position.set(e.pos.x,floorYAt(e.zone,e.pos.x,e.pos.z)+(e.especie==='sinos'?3.6:e.boss?2.2:e.animal?.75:1.3)+(e.alt||0),e.pos.z);if(visada(e)&&hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<27)cegoT=0;else if((cegoT+=dt)>1.4){lockTarget=null;cegoT=0;}}else pino.visible=false;};
   const _sh=V8.tickShadow;let ltC=performance.now();V8.tickShadow=()=>{const n=performance.now();V8.tickCam(Math.min(.05,(n-ltC)/1000));ltC=n;_sh();};
@@ -70136,8 +70143,9 @@ const V8dom=[];
     for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL-4,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
-  let pend=false;const E={pico:0,fila:0,cel:0};V8.celulas=E;
-  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+  let pend=false,salto=false;const E={pico:0,fila:0,cel:0};V8.celulas=E;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=salto=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    if(salto&&V8.janDono===ME){const j=V8.janCresce(cel,cx,cz);if(j)jan.set(X0+j[0]*CL,Z0+j[2]*CL-4,X0+(j[1]+1)*CL,Z0+(j[3]+1)*CL);}
     const d=performance.now()-t0;E.pico=Math.max(E.pico,d);E.fila=fila.length+(ger?1:0);E.pend=pend;E.cel=cel.size;}
   /* ---- capim: uma janela de 160 m que anda junto ---- */
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
@@ -70217,7 +70225,7 @@ const V8dom=[];
   const av={};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=p.z>20&&p.z<8500;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(b>=0&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;salto=true;}}
     /* quem chega de repente (save, descanso) espera o chão existir */
     /* só espera pela célula que esta estrada constrói: as de Ukhumar (84e) e as de fora da faixa nunca chegam, e a cortina ficava fechada para sempre */const minha=b>=0&&b<=LZ1&&a>=LX0&&a<=LX1&&!(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL)||V8.oeste.noW(X0+(a+.5)*CL,Z0+(b+.5)*CL));const c=p.z>Z0-4&&minha?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:p.z>Z0-120?3:1.6);tCapim();
     /* e a cortina só abre com o chão debaixo: sem isso a malha de longe aparecia lisa por um instante */
@@ -70289,8 +70297,9 @@ const V8dom=[];
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
-  let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasNO=EST;
-  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+  let pend=false,salto=false;const EST={pico:0,fila:0,cel:0};V8.celulasNO=EST;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=salto=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    if(salto&&V8.janDono===ME){const j=V8.janCresce(cel,cx,cz);if(j)jan.set(X0+j[0]*CL,Z0+j[2]*CL,X0+(j[1]+1)*CL,Z0+(j[3]+1)*CL);}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
   /* ---- capim: a mesma janela de 160 m da estrada do sul ---- */
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
@@ -70364,7 +70373,7 @@ const V8dom=[];
   V8.tiradosNO=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noNO(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosNO++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=NO.noNO(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;salto=true;}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -70430,8 +70439,9 @@ const V8dom=[];
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
-  let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasNE=EST;
-  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+  let pend=false,salto=false;const EST={pico:0,fila:0,cel:0};V8.celulasNE=EST;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=salto=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    if(salto&&V8.janDono===ME){const j=V8.janCresce(cel,cx,cz);if(j)jan.set(X0+j[0]*CL,Z0+j[2]*CL,X0+(j[1]+1)*CL,Z0+(j[3]+1)*CL);}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
   /* ---- capim: a mesma janela de 160 m da estrada do sul ---- */
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
@@ -70505,7 +70515,7 @@ const V8dom=[];
   V8.tiradosNE=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noNE(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosNE++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=NO.noNE(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;salto=true;}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -70571,8 +70581,9 @@ const V8dom=[];
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
-  let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasW=EST;
-  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+  let pend=false,salto=false;const EST={pico:0,fila:0,cel:0};V8.celulasW=EST;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=salto=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    if(salto&&V8.janDono===ME){const j=V8.janCresce(cel,cx,cz);if(j)jan.set(X0+j[0]*CL,Z0+j[2]*CL,X0+(j[1]+1)*CL,Z0+(j[3]+1)*CL);}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
   /* ---- capim: a mesma janela de 160 m da estrada do sul ---- */
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
@@ -70646,7 +70657,7 @@ const V8dom=[];
   V8.tiradosW=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noW(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosW++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=NO.noW(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;salto=true;}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -70714,8 +70725,9 @@ const V8dom=[];
   function fecha(){for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
     if(!cel.size){if(V8.janDono===ME)jan.set(1e6,1e6,1e6,1e6);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     jan.set(X0+a0*CL,Z0+b0*CL,X0+(a1+1)*CL,Z0+(b1+1)*CL);V8.janDono=ME;}
-  let pend=false;const EST={pico:0,fila:0,cel:0};V8.celulasU=EST;
-  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+  let pend=false,salto=false;const EST={pico:0,fila:0,cel:0};V8.celulasU=EST;
+  function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=salto=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}
+    if(salto&&V8.janDono===ME){const j=V8.janCresce(cel,cx,cz);if(j)jan.set(X0+j[0]*CL,Z0+j[2]*CL,X0+(j[1]+1)*CL,Z0+(j[3]+1)*CL);}
     const d=performance.now()-t0;EST.pico=Math.max(EST.pico,d);EST.fila=fila.length+(ger?1:0);EST.pend=pend;EST.cel=cel.size;}
   /* ---- capim: a mesma janela de 160 m da estrada do sul ---- */
   const GN=96,GW=160,gj=[0,1].map(()=>{const h=new Uint16Array(GN*GN),s=new Uint8Array(GN*GN*4),H=new T3.DataTexture(h,GN,GN,T3.RedFormat,T3.HalfFloatType),P_=new T3.DataTexture(s,GN,GN,T3.RGBAFormat);for(const t of[H,P_]){t.minFilter=t.magFilter=T3.LinearFilter;}return{h,s,H,P:P_};});
@@ -70789,7 +70801,7 @@ const V8dom=[];
   V8.tiradosU=0;for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(NO.noU(o.x,o.z)&&hyp(o.x,o.z)>80&&em(o.x,o.z)[0]<o.r+1.3){obstacles.splice(i,1);V8.tiradosU++;}}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila';raiz.visible=on;if(!on)return;
     const perto=NO.noU(p.x,p.z)&&hyp(p.x,p.z)>150;const a=perto?Math.floor((p.x-X0)/CL):1e6,b=perto?Math.floor((p.z-Z0)/CL):1e6;
-    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;}}
+    if(a!==cx||b!==cz){cx=a;cz=b;plano();pend=true;const c=cel.get(key(a,b));if(perto&&conta(a,b)&&!(c&&c.m)){for(const k of[...cel.keys()])apaga(k);jan.set(1e6,1e6,1e6,1e6);V8.janDono=ME;salto=true;}}
     const c=perto&&conta(a,b)?cel.get(key(a,b)):1,falta=c!==1&&!(c&&c.m);anda(falta?60:V8.montaChao?40:perto?3:1.6);tCapim();};
 }
 </script>
@@ -72862,7 +72874,7 @@ const V8dom=[];
    quando você chega perto: 74 casas, via, fórum, basílica, claustro, muralha e aqueduto.
    Gerado por ferramentas/aurelia.py a partir de ferramentas/aurelia-obra.js. A planta está em 16e. */
 {
-  const {ss,mix}=V8,S=V8.aurelia,{H0,mundo,local,ang,G,LUG,PORTA,BAS,ATR,N}=S,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z);
+  const {ss,mix}=V8,S=V8.aurelia,{H0,mundo,local,ang,G,LUG,PORTA,BAS,ATR,NINFEU,N}=S,hyp=Math.hypot,V=(x,y,z)=>new T3.Vector3(x,y,z);
   const raiz=new T3.Group();raiz.name='aurelia';raiz.userData.keep=true;raiz.position.set(S.F.x,H0,S.F.z);raiz.rotation.y=Math.atan2(-S.UZ,S.UX);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.obra=raiz;
   const folga=()=>new Promise(r=>setTimeout(r,0));let ATIVO=null;
   const VENTO={value:0},uDia={value:1};
@@ -73021,7 +73033,7 @@ const V8dom=[];
     return{L};}
   /* perto: miúdo até 48 m, pequeno até 80, estátua e capitel de perto até 40; dentro da nave e do claustro só para quem está lá ou à porta */
   const nivel=(L,c)=>{const nave=c.x>57&&c.x<153&&Math.abs(c.z-BAS.v)<34&&c.y<24,cla=c.y>20||c.x>70&&c.x<130&&c.z>-1&&c.z<50;
-    for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=!!S.fonteCorre;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
+    for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=hyp(NINFEU.u-c.x,(NINFEU.v0+NINFEU.v1)/2-c.z)<160;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
       if(v&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(c));}};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-S.F.x,z-S.F.z)<420,monta:()=>S.monta(),pronta:()=>!!V8.aureliaPronta||!!S.erro});
   S.monta=()=>{if(fase)return S.pronta;fase=1;return S.pronta=(async()=>{const t0=performance.now();ATIVO=await __pacote('aurelia');const q=await obra();ATIVO=null;try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;O=q;S.ms=performance.now()-t0;V8.aureliaPronta=1;})().catch(e=>{console.error('Aurelia',e);S.erro=String(e&&e.stack||e);});};
@@ -73032,6 +73044,10 @@ const V8dom=[];
   {const troca=(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.',dia=()=>dayCycle.hour>=7.5&&dayCycle.hour<19.5;
    em('cambio',2.6,'Comprar 5 créditos de Aurelia',()=>flashPrompt(troca('credito',5,true)),{cond:dia});
    em('cambio',2.6,'Vender os créditos',()=>flashPrompt(troca('credito',player.moedas.credito||0,false)),{cond:()=>dia()&&(player.moedas.credito||0)>0});}
+  /* ================= A SÉTIMA BICA: seis correm desde sempre; esta só depois do porão ================= */
+  const setima=new T3.Group();setima.name='setima';setima.userData.keep=true;setima.visible=false;raiz.add(setima);
+  {const X=NINFEU.u-1,l=NINFEU.v1-NINFEU.v0,v=NINFEU.v0+.6+6.5*(l-1.2)/7,y=N.t1,ag=new T3.MeshStandardMaterial({color:0xb9c4c2,roughness:.12,transparent:true,opacity:.30,depthWrite:false});ag.userData.v8a=true;
+   for(const[a,b,c]of[[-.03,.05,-.05],[.01,-.04,.04],[.03,.02,.01]]){const m=new T3.Mesh(new T3.TubeGeometry(new T3.QuadraticBezierCurve3(V(X-.55,y+2,v+a),V(X-1.48,y+2.02,v),V(X-1.75-c,y+.52,v+b)),12,.035,6),ag);m.userData.keep=true;m.receiveShadow=true;setima.add(m);}}
   /* ================= O PORTÃO À NOITE: a grade desce ================= */
   const grade=new T3.Group();grade.userData.keep=true;{const fe=new T3.MeshStandardMaterial({color:0x1a1715,roughness:.7,metalness:.5});fe.userData.v8a=true;const ra=PORTA.v-.15,ad=(w,h,d,x,y,z)=>{const m=new T3.Mesh(new T3.BoxGeometry(w,h,d),fe);m.position.set(x,y,z);m.castShadow=true;grade.add(m);};
    for(let i=0;i<11;i++)ad(.075,3.75,.075,PORTA.u-1.75,1.9,-ra+.25+i*(2*ra-.5)/10);for(let k=0;k<6;k++)ad(.08,.07,2*ra-.1,PORTA.u-1.75,.45+k*.62,0);grade.position.y=3.8;grade.visible=false;raiz.add(grade);}
@@ -73043,8 +73059,8 @@ const V8dom=[];
   const luz=new T3.PointLight(0xffa860,0,38,1.3);raiz.add(luz);
   let tt=0,horaV=-1,un=0;const sino=[],olho=V(1e9,0,0),oq=new T3.Quaternion(),lc=V(0,0,0);
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-S.F.x,p.z-S.F.z),on=player.zone==='vila'&&d<1500;if(on&&d<900&&!fase)S.monta();
-    raiz.visible=on&&!!O;const[u,v]=local(p.x,p.z);
-    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300&&S.fonteCorre?.34*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
+    raiz.visible=on&&!!O;setima.visible=!!S.fonteCorre;const[u,v]=local(p.x,p.z);
+    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300?(S.fonteCorre?.36:.32)*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
     if(!on)return;tt+=dt;VENTO.value=tt;uDia.value=Math.max(.04,1-(dayCycle.darkness||0));uNoite.value=ss(.3,.75,dayCycle.darkness||0)*(dayCycle.hour>1&&dayCycle.hour<5?.45:1);
     const h=dayCycle.hour;G.fechado=h>=22.5||h<5.5;if(G.abre>0)G.abre-=dt;{const alvo=G.fechado&&G.abre<=0?0:3.8;grade.position.y+=(alvo-grade.position.y)*Math.min(1,dt*1.6);grade.visible=grade.position.y<3.7;}
     if(O){camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);nivel(O.L,lc);}}
@@ -73065,7 +73081,7 @@ const V8dom=[];
   const G=V8.GENTE,E=V8.corpoDe,C=V8.aurelia,{mundo,local,LUG,RUA,PORTA,solta}=C,hyp=Math.hypot;
   const N={
   eufemia:{casa:'eufemia',n:'Eufêmia Balança',a:'a Primeira Cadeira',c:'a senhora de luvas que nunca tira',i:63,f:1,m:'Basílica de Aurelia',o:'preside a mesa dos sete, que tem seis',r:{honorio:'confia a chave a ele e as contas a ninguém',vascocapa:'paga a capa dele'},j:'Fala em percentuais, mesmo de tempo e de gente.',h:'A balança é do bisavô dela, que assinou o primeiro contrato da cidade com tinta e cera.',v:{fem:1,dress:1,cloak:1,c1:0x3a3a44,hairLen:.25},
-   t:'Seja bem-vindo a Aurelia. Tudo aqui tem preço; inclusive o bem-vindo.',d:['Seis selos decidem. O sétimo apenas existe. É o mais caro dos sete.','A vila nos vende barato. Nós revendemos caro. Chama-se civilização.','Não empresto. A cidade empresta. Eu só assino.'],u:'De noite a mesa fica posta para sete. É costume. Costumes também se pagam.',w:'Chuva? A fonte continua seca. É contrato, não clima.',g:[11,'A cadeira do sétimo não é vazia. É reservada. Há diferença, e ela está escrita no porão.',null],k:['O sétimo selo comprou a água da cidade e a pagou com a névoa. Nós herdamos a dívida e o lucro. Não desça para ler. Ler é aceitar.'],s:null},
+   t:'Seja bem-vindo a Aurelia. Tudo aqui tem preço; inclusive o bem-vindo.',d:['Seis selos decidem. O sétimo apenas existe. É o mais caro dos sete.','A vila nos vende barato. Nós revendemos caro. Chama-se civilização.','Não empresto. A cidade empresta. Eu só assino.'],u:'De noite a mesa fica posta para sete. É costume. Costumes também se pagam.',w:'Pode chover o ano inteiro: a sétima bica continua seca. É contrato, não clima.',g:[11,'A cadeira do sétimo não é vazia. É reservada. Há diferença, e ela está escrita no porão.',null],k:['O sétimo selo comprou a água da cidade e a pagou com a névoa. Nós herdamos a dívida e o lucro. Não desça para ler. Ler é aceitar.'],s:null},
   vascocapa:{casa:'vasco',n:'Vasco Capa-Cinza',a:'o Capitão da Guarda',c:'o homem da capa igual à de todos',i:45,m:'o portão dos Credores',o:'abre e fecha o portão e anota quem entra',r:{eufemia:'recebe dela e responde ao livro',tobiasselo:'o primeiro nome que ele anotou'},j:'Repete o seu nome em voz alta, como se já estivesse escrevendo.',h:'Entrou na guarda para pagar a dívida do pai. A dívida acabou há doze anos; ele ficou.',v:{fem:0,dress:0,cloak:1,c1:0x55585e,beard:.3,hat:'couro'},
    t:'Nome? Não precisa dizer. Eu escrevo do mesmo jeito.',d:['O portão fecha às dez e meia. Depois, quem entra assina.','Capa igual para todo mundo. Assim ninguém sabe qual de nós deixou você entrar.','Lá fora, no banco, não é castigo. É fila.'],u:'De noite o livro pesa mais que a lança.',w:'Chuva molha a tinta. Eu escrevo de novo, mais escuro.',g:[11,'Algumas noites o livro amanhece com nomes que eu não escrevi. Letra antiga, cera em cima.',null],k:['Os nomes que aparecem sozinhos são os que o porão chamou. Na semana seguinte a pessoa some do banco de fora.'],s:null},
   bartolomeu:{casa:'bartolomeu',n:'Bartolomeu Hora-Certa',a:'o Sineiro',c:'o velho que anda contando passos',i:68,m:'Torre do Sino',o:'acerta o relógio e bate as horas',r:{eufemia:'o único que ela não apressa'},j:'Responde a qualquer pergunta com a hora.',h:'Tirou o ponteiro de minutos do relógio aos trinta anos. Disse que a cidade não precisava saber tanto.',v:{fem:0,dress:0,cloak:1,c1:0x2e2c2a,beard:.8},
@@ -73080,10 +73096,10 @@ const V8dom=[];
    t:'Cuidado. O que você quebrar, você assina.',d:['Vidro precisa de calor e areia. Calor vem de Ferrugal, areia vem do sal. Aqui só se vende.','Copo vazio vale mais que cheio. Quem compra cheio paga o que não bebe.'],u:'De noite o vidro da torre do cofre brilha, e não tem lampião lá.',w:'Com chuva o vidro canta na banca.',g:[10,'Fiz uma lente para a Primeira Cadeira ler os contratos do porão. Ela me pagou para esquecer as letras.',null],k:['Não esqueci. Dizia: «quem assinar abaixo assume a cadeira e a dívida». O espaço da assinatura estava em branco.'],s:null},
   anselmo:{casa:'anselmo',n:'Anselmo Seguro',a:'o Segurador',c:'o homem de tabelas debaixo do braço',i:55,m:'o arquivo dos escribas',o:'vende seguro de estrada e de carga',r:{vascocapa:'os dois vivem da mesma estrada'},j:'Calcula a sua chance de morrer enquanto você fala.',h:'Segurou a caravana de Salmoura que sumiu no colo. Pagou. Ninguém nunca soube com que dinheiro.',v:{fem:0,dress:0,cloak:1,c1:0x3a3020,belly:.5},
    t:'A estrada é perigosa. Por isso é lucrativa. Para mim.',d:['Seguro de vida não existe aqui. Existe seguro de dívida: os herdeiros não pagam.','Na Garganta, um em cada quarenta não chega. Cobro um em trinta.'],u:'De noite eu refaço as tabelas. Os números da névoa mudaram.',w:'Chuva sobe o prêmio. Chuva com névoa, eu nem vendo.',g:[11,'A cidade inteira está segurada. Contra a névoa. O segurador é o sétimo.',null],k:['A apólice está no porão. Se o sétimo for quebrado, a cidade fica sem seguro. Ou sem dívida. A cláusula é ambígua.'],s:null},
-  tobiasselo:{casa:'tobias',n:'Tobias Sem-Selo',a:'o Devedor',c:'o homem que dorme do lado de fora',i:47,m:'o banco dos devedores',o:'varre o tanque seco da fonte por uma moeda',r:{vascocapa:'anotado por ele há doze anos',genoveva:'deve a ela o nome'},j:'Agradece antes de você dar alguma coisa.',h:'Pegou crédito para o enterro da mãe. Os juros enterraram ele junto, devagar.',v:{fem:0,dress:0,c1:0x3a3632,beard:.6},
-   t:'Uma moeda na fonte? Ela não dá água, mas guarda poeira.',d:['Dormir lá fora não é ruim. A névoa não cobra juros. Ainda.','O banco é de pedra. Pelo menos não é de papel.'],u:'De noite a gente se conta no banco. Às vezes a conta não fecha para menos. Fecha para mais.',w:'Chuva lá fora é só chuva. Dentro da muralha é desperdício.',g:[9,'O banco de fora tem um morador que ninguém anotou. Senta na ponta, de capa cinza, e some antes do sino das cinco.',null],k:['Ele me disse que o porão aceita qualquer dívida em pagamento. Só pede a assinatura no lugar do sétimo.'],s:null},
+  tobiasselo:{casa:'tobias',n:'Tobias Sem-Selo',a:'o Devedor',c:'o homem que dorme do lado de fora',i:47,m:'o banco dos devedores',o:'limpa o tanque da fonte por uma moeda',r:{vascocapa:'anotado por ele há doze anos',genoveva:'deve a ela o nome'},j:'Agradece antes de você dar alguma coisa.',h:'Pegou crédito para o enterro da mãe. Os juros enterraram ele junto, devagar.',v:{fem:0,dress:0,c1:0x3a3632,beard:.6},
+   t:'Uma moeda na fonte? Jogue debaixo da sétima bica. As outras seis já têm dono.',d:['Dormir lá fora não é ruim. A névoa não cobra juros. Ainda.','O banco é de pedra. Pelo menos não é de papel.'],u:'De noite a gente se conta no banco. Às vezes a conta não fecha para menos. Fecha para mais.',w:'Chuva lá fora é só chuva. Dentro da muralha é desperdício.',g:[9,'O banco de fora tem um morador que ninguém anotou. Senta na ponta, de capa cinza, e some antes do sino das cinco.',null],k:['Ele me disse que o porão aceita qualquer dívida em pagamento. Só pede a assinatura no lugar do sétimo.'],s:null},
   iris:{casa:'iris',n:'Íris Recado',a:'a Mensageira',c:'a menina de bolsa maior que ela',i:12,f:1,m:'com a Primeira Cadeira',o:'leva bilhetes entre as seis casas',r:{eufemia:'é afilhada dela',tobiasselo:'leva pão para ele escondido'},j:'Corre a praça em linha reta e para em cada boca da fonte.',h:'Sabe de cor as sete bocas da fonte, mas só existem seis casas para entregar.',v:{fem:1,dress:1,c1:0x7a5a2a,hairLen:.3},kid:1,
-   t:'Tem bilhete? Custa um cobre. Resposta custa dois.',d:['A sétima boca da fonte não tem cano atrás. Eu já enfiei o braço. Termina na pedra.','O sino bate e todo mundo olha para o relógio. Eu olho para quem não olha.'],u:'De noite eu não entrego. Bilhete de noite é dívida.',w:'Com chuva a fonte continua seca. É estranho, né?',g:[10,'Uma vez deixei um bilhete na cadeira do sétimo. De manhã tinha resposta, com cera.',null],k:['A resposta dizia: «Desça e assine, ou desça e quebre. Subir de volta não está no contrato.»'],s:null}};
+   t:'Tem bilhete? Custa um cobre. Resposta custa dois.',d:['A sétima boca da fonte não tem cano atrás. Eu já enfiei o braço. Termina na pedra.','O sino bate e todo mundo olha para o relógio. Eu olho para quem não olha.'],u:'De noite eu não entrego. Bilhete de noite é dívida.',w:'Com chuva as seis bicas engrossam. A sétima, nem uma gota. É estranho, né?',g:[10,'Uma vez deixei um bilhete na cadeira do sétimo. De manhã tinha resposta, com cera.',null],k:['A resposta dizia: «Desça e assine, ou desça e quebre. Subir de volta não está no contrato.»'],s:null}};
   const porta={};for(const k in RUA){const[x,z]=mundo(...solta(...RUA[k])),p={x,z,c:{gente:[],sel:1}};V8.rotina.portas.push(p);porta[k]=p;}
   const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av);
   const ESCALA={
@@ -73158,16 +73174,16 @@ const V8dom=[];
   const devedor=(x,z,o={})=>{const e=makeEnemy(Z,x,z,{hp:160,dmg:16,speed:2.3,aggro:40,souls:280,name:'Devedor de capa cinza',scale:1,armor:0x55585e,cloth:0x3a3c40,hood:true,...o});e.state='chase';e.alert=3;return e;};
   /* ================= O FIM: QUEBRADO OU ASSINADO ================= */
   const fim=()=>{const e=A.e;A.e=null;A.fase=0;A.fim=gameDay||1;A.mais.forEach(tira);A.mais=[];if(e)setTimeout(()=>tira(e),2500);S.fonteCorre=true;selo.visible=false;
-    setTimeout(()=>showDialogue(NOME,'A capa cai vazia sobre a cadeira da cabeceira. Dentro dela só tem cera, que escorre pela mesa e apaga as letras do contrato, uma por uma, de baixo para cima. Lá em cima, longe, alguma coisa corre pela pedra: água, nas bocas da fonte.'),1200);
-    V8.lembra&&V8.lembra('eufemia','o sétimo selo foi quebrado e a cidade não tem mais seguro',4);V8.lembra&&V8.lembra('tobiasselo','a água voltou e a dívida sumiu do livro',4);V8.lembra&&V8.lembra('iris','a sétima boca da fonte agora dá água',3);
-    V8.espalha&&V8.espalha('Em Aurelia, a fonte seca voltou a correr.','Dizem que alguém desceu no porão dos contratos e quebrou o sétimo selo. A água voltou; os juros, ninguém sabe.');};
+    setTimeout(()=>showDialogue(NOME,'A capa cai vazia sobre a cadeira da cabeceira. Dentro dela só tem cera, que escorre pela mesa e apaga as letras do contrato, uma por uma, de baixo para cima. Lá em cima, longe, alguma coisa corre pela pedra: água, na sétima boca da fonte.'),1200);
+    V8.lembra&&V8.lembra('eufemia','o sétimo selo foi quebrado e a cidade não tem mais seguro',4);V8.lembra&&V8.lembra('tobiasselo','a sétima bica correu e a dívida sumiu do livro',4);V8.lembra&&V8.lembra('iris','a sétima boca da fonte agora dá água',3);
+    V8.espalha&&V8.espalha('Em Aurelia, a sétima bica da fonte voltou a correr.','Dizem que alguém desceu no porão dos contratos e quebrou o sétimo selo. A sétima água voltou; os juros, ninguém sabe.');};
   const acorda=()=>{A.fase=1;selo.material.emissiveIntensity=1.4;
     A.e=devedor(cx+8,cz,{hp:900,dmg:26,speed:2.1,souls:3200,boss:true,bossId:ID,name:NOME,scale:1.35,armor:0x6a1410,cloth:0x2a0806,onDeath:fim});
     A.mais=[devedor(cx-2,cz-6),devedor(cx-2,cz+6)];
     showDialogue(NOME,'O selo da parede racha ao meio e a cera escorre até o chão. Da cadeira da cabeceira levanta-se alguém que não estava lá: capa vermelha, rosto liso como um disco sem sinal. Das estantes saem dois de capa cinza, com a dívida escrita nas mãos.');bellTone(70,3,.4);camShake=Math.max(camShake,.4);};
   addInteract(Z,cx+4.6,cz,2.2,'Ler o contrato da cidade',()=>showDialogue('O contrato da cidade','Sete parágrafos. Seis assinados com cunho de bronze. No sétimo: «O signatário abaixo assume a cadeira, o lucro e a dívida, e responde pela água da cidade perante a névoa.» A linha da assinatura está em branco, e a pena ao lado está molhada.'),{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   addInteract(Z,cx+5.2,cz+.8,2.2,'Assinar no lugar do sétimo',()=>{A.assinou=gameDay||1;player.moedas&&(player.moedas.credito=(player.moedas.credito||0)+40);typeof addKarma==='function'&&addKarma(-10,'Assinou no lugar do sétimo.');
-    showDialogue('A assinatura','A tinta afunda no papel como em água. A cera da parede amolece e assume um sinal novo: o seu. Lá em cima, as seis cadeiras sabem antes de você subir. Quarenta créditos de Aurelia aparecem na sua bolsa. A fonte continua seca.');
+    showDialogue('A assinatura','A tinta afunda no papel como em água. A cera da parede amolece e assume um sinal novo: o seu. Lá em cima, as seis cadeiras sabem antes de você subir. Quarenta créditos de Aurelia aparecem na sua bolsa. A sétima bica continua seca.');
     V8.lembra&&V8.lembra('eufemia','assinou no lugar do sétimo',5);V8.lembra&&V8.lembra('tobiasselo','agora o sétimo tem nome',3);},{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   addInteract(Z,cx+W/2-1.6,cz,2.6,'Quebrar o sétimo selo',()=>{if(A.cd>0)return flashPrompt('A cera ainda está mole. Espere esfriar.');acorda();},{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   /* ================= TEMPO ================= */

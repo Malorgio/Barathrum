@@ -3,7 +3,7 @@
    quando você chega perto: 74 casas, via, fórum, basílica, claustro, muralha e aqueduto.
    Gerado por ferramentas/aurelia.py a partir de ferramentas/aurelia-obra.js. A planta está em 16e. */
 {
-  const {ss,mix}=V8,S=V8.aurelia,{H0,mundo,local,ang,G,LUG,PORTA,BAS,ATR,N}=S,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z);
+  const {ss,mix}=V8,S=V8.aurelia,{H0,mundo,local,ang,G,LUG,PORTA,BAS,ATR,NINFEU,N}=S,hyp=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z);
   const raiz=new THREE.Group();raiz.name='aurelia';raiz.userData.keep=true;raiz.position.set(S.F.x,H0,S.F.z);raiz.rotation.y=Math.atan2(-S.UZ,S.UX);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.obra=raiz;
   const folga=()=>new Promise(r=>setTimeout(r,0));let ATIVO=null;
   const VENTO={value:0},uDia={value:1};
@@ -162,7 +162,7 @@
     return{L};}
   /* perto: miúdo até 48 m, pequeno até 80, estátua e capitel de perto até 40; dentro da nave e do claustro só para quem está lá ou à porta */
   const nivel=(L,c)=>{const nave=c.x>57&&c.x<153&&Math.abs(c.z-BAS.v)<34&&c.y<24,cla=c.y>20||c.x>70&&c.x<130&&c.z>-1&&c.z<50;
-    for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=!!S.fonteCorre;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
+    for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=hyp(NINFEU.u-c.x,(NINFEU.v0+NINFEU.v1)/2-c.z)<160;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
       if(v&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(c));}};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-S.F.x,z-S.F.z)<420,monta:()=>S.monta(),pronta:()=>!!V8.aureliaPronta||!!S.erro});
   S.monta=()=>{if(fase)return S.pronta;fase=1;return S.pronta=(async()=>{const t0=performance.now();ATIVO=await __pacote('aurelia');const q=await obra();ATIVO=null;try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;O=q;S.ms=performance.now()-t0;V8.aureliaPronta=1;})().catch(e=>{console.error('Aurelia',e);S.erro=String(e&&e.stack||e);});};
@@ -173,6 +173,10 @@
   {const troca=(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.',dia=()=>dayCycle.hour>=7.5&&dayCycle.hour<19.5;
    em('cambio',2.6,'Comprar 5 créditos de Aurelia',()=>flashPrompt(troca('credito',5,true)),{cond:dia});
    em('cambio',2.6,'Vender os créditos',()=>flashPrompt(troca('credito',player.moedas.credito||0,false)),{cond:()=>dia()&&(player.moedas.credito||0)>0});}
+  /* ================= A SÉTIMA BICA: seis correm desde sempre; esta só depois do porão ================= */
+  const setima=new THREE.Group();setima.name='setima';setima.userData.keep=true;setima.visible=false;raiz.add(setima);
+  {const X=NINFEU.u-1,l=NINFEU.v1-NINFEU.v0,v=NINFEU.v0+.6+6.5*(l-1.2)/7,y=N.t1,ag=new THREE.MeshStandardMaterial({color:0xb9c4c2,roughness:.12,transparent:true,opacity:.30,depthWrite:false});ag.userData.v8a=true;
+   for(const[a,b,c]of[[-.03,.05,-.05],[.01,-.04,.04],[.03,.02,.01]]){const m=new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(V(X-.55,y+2,v+a),V(X-1.48,y+2.02,v),V(X-1.75-c,y+.52,v+b)),12,.035,6),ag);m.userData.keep=true;m.receiveShadow=true;setima.add(m);}}
   /* ================= O PORTÃO À NOITE: a grade desce ================= */
   const grade=new THREE.Group();grade.userData.keep=true;{const fe=new THREE.MeshStandardMaterial({color:0x1a1715,roughness:.7,metalness:.5});fe.userData.v8a=true;const ra=PORTA.v-.15,ad=(w,h,d,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),fe);m.position.set(x,y,z);m.castShadow=true;grade.add(m);};
    for(let i=0;i<11;i++)ad(.075,3.75,.075,PORTA.u-1.75,1.9,-ra+.25+i*(2*ra-.5)/10);for(let k=0;k<6;k++)ad(.08,.07,2*ra-.1,PORTA.u-1.75,.45+k*.62,0);grade.position.y=3.8;grade.visible=false;raiz.add(grade);}
@@ -184,8 +188,8 @@
   const luz=new THREE.PointLight(0xffa860,0,38,1.3);raiz.add(luz);
   let tt=0,horaV=-1,un=0;const sino=[],olho=V(1e9,0,0),oq=new THREE.Quaternion(),lc=V(0,0,0);
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-S.F.x,p.z-S.F.z),on=player.zone==='vila'&&d<1500;if(on&&d<900&&!fase)S.monta();
-    raiz.visible=on&&!!O;const[u,v]=local(p.x,p.z);
-    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300&&S.fonteCorre?.34*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
+    raiz.visible=on&&!!O;setima.visible=!!S.fonteCorre;const[u,v]=local(p.x,p.z);
+    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300?(S.fonteCorre?.36:.32)*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
     if(!on)return;tt+=dt;VENTO.value=tt;uDia.value=Math.max(.04,1-(dayCycle.darkness||0));uNoite.value=ss(.3,.75,dayCycle.darkness||0)*(dayCycle.hour>1&&dayCycle.hour<5?.45:1);
     const h=dayCycle.hour;G.fechado=h>=22.5||h<5.5;if(G.abre>0)G.abre-=dt;{const alvo=G.fechado&&G.abre<=0?0:3.8;grade.position.y+=(alvo-grade.position.y)*Math.min(1,dt*1.6);grade.visible=grade.position.y<3.7;}
     if(O){camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);nivel(O.L,lc);}}

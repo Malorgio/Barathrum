@@ -39,16 +39,16 @@
   const devedor=(x,z,o={})=>{const e=makeEnemy(Z,x,z,{hp:160,dmg:16,speed:2.3,aggro:40,souls:280,name:'Devedor de capa cinza',scale:1,armor:0x55585e,cloth:0x3a3c40,hood:true,...o});e.state='chase';e.alert=3;return e;};
   /* ================= O FIM: QUEBRADO OU ASSINADO ================= */
   const fim=()=>{const e=A.e;A.e=null;A.fase=0;A.fim=gameDay||1;A.mais.forEach(tira);A.mais=[];if(e)setTimeout(()=>tira(e),2500);S.fonteCorre=true;selo.visible=false;
-    setTimeout(()=>showDialogue(NOME,'A capa cai vazia sobre a cadeira da cabeceira. Dentro dela só tem cera, que escorre pela mesa e apaga as letras do contrato, uma por uma, de baixo para cima. Lá em cima, longe, alguma coisa corre pela pedra: água, nas bocas da fonte.'),1200);
-    V8.lembra&&V8.lembra('eufemia','o sétimo selo foi quebrado e a cidade não tem mais seguro',4);V8.lembra&&V8.lembra('tobiasselo','a água voltou e a dívida sumiu do livro',4);V8.lembra&&V8.lembra('iris','a sétima boca da fonte agora dá água',3);
-    V8.espalha&&V8.espalha('Em Aurelia, a fonte seca voltou a correr.','Dizem que alguém desceu no porão dos contratos e quebrou o sétimo selo. A água voltou; os juros, ninguém sabe.');};
+    setTimeout(()=>showDialogue(NOME,'A capa cai vazia sobre a cadeira da cabeceira. Dentro dela só tem cera, que escorre pela mesa e apaga as letras do contrato, uma por uma, de baixo para cima. Lá em cima, longe, alguma coisa corre pela pedra: água, na sétima boca da fonte.'),1200);
+    V8.lembra&&V8.lembra('eufemia','o sétimo selo foi quebrado e a cidade não tem mais seguro',4);V8.lembra&&V8.lembra('tobiasselo','a sétima bica correu e a dívida sumiu do livro',4);V8.lembra&&V8.lembra('iris','a sétima boca da fonte agora dá água',3);
+    V8.espalha&&V8.espalha('Em Aurelia, a sétima bica da fonte voltou a correr.','Dizem que alguém desceu no porão dos contratos e quebrou o sétimo selo. A sétima água voltou; os juros, ninguém sabe.');};
   const acorda=()=>{A.fase=1;selo.material.emissiveIntensity=1.4;
     A.e=devedor(cx+8,cz,{hp:900,dmg:26,speed:2.1,souls:3200,boss:true,bossId:ID,name:NOME,scale:1.35,armor:0x6a1410,cloth:0x2a0806,onDeath:fim});
     A.mais=[devedor(cx-2,cz-6),devedor(cx-2,cz+6)];
     showDialogue(NOME,'O selo da parede racha ao meio e a cera escorre até o chão. Da cadeira da cabeceira levanta-se alguém que não estava lá: capa vermelha, rosto liso como um disco sem sinal. Das estantes saem dois de capa cinza, com a dívida escrita nas mãos.');bellTone(70,3,.4);camShake=Math.max(camShake,.4);};
   addInteract(Z,cx+4.6,cz,2.2,'Ler o contrato da cidade',()=>showDialogue('O contrato da cidade','Sete parágrafos. Seis assinados com cunho de bronze. No sétimo: «O signatário abaixo assume a cadeira, o lucro e a dívida, e responde pela água da cidade perante a névoa.» A linha da assinatura está em branco, e a pena ao lado está molhada.'),{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   addInteract(Z,cx+5.2,cz+.8,2.2,'Assinar no lugar do sétimo',()=>{A.assinou=gameDay||1;player.moedas&&(player.moedas.credito=(player.moedas.credito||0)+40);typeof addKarma==='function'&&addKarma(-10,'Assinou no lugar do sétimo.');
-    showDialogue('A assinatura','A tinta afunda no papel como em água. A cera da parede amolece e assume um sinal novo: o seu. Lá em cima, as seis cadeiras sabem antes de você subir. Quarenta créditos de Aurelia aparecem na sua bolsa. A fonte continua seca.');
+    showDialogue('A assinatura','A tinta afunda no papel como em água. A cera da parede amolece e assume um sinal novo: o seu. Lá em cima, as seis cadeiras sabem antes de você subir. Quarenta créditos de Aurelia aparecem na sua bolsa. A sétima bica continua seca.');
     V8.lembra&&V8.lembra('eufemia','assinou no lugar do sétimo',5);V8.lembra&&V8.lembra('tobiasselo','agora o sétimo tem nome',3);},{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   addInteract(Z,cx+W/2-1.6,cz,2.6,'Quebrar o sétimo selo',()=>{if(A.cd>0)return flashPrompt('A cera ainda está mole. Espere esfriar.');acorda();},{cond:()=>!A.fim&&!A.assinou&&A.fase===0});
   /* ================= TEMPO ================= */
