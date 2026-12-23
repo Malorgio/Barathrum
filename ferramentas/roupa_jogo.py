@@ -33,6 +33,7 @@ PECAS={ # pasta, forma que dá a malha, formas, afastamento, corte (altura em me
  'botaPele':('punkduck_winter_boots','HJ',H_+M_+C_,.004,None,1,(2200,900,320)),
  # feitas aqui, sobre o corpo e a roupa
  'faixa':(None,'HJ',H_+M_,0,None,0,(3000,1100,360)),
+ 'rede':(None,'HJ',H_+M_,0,None,0,(960,960,480)),
  'sandalia':(None,'HJ',H_+M_+C_,.0045,None,1,(1400,620,240))}
 MG={'tunica':.80,'habito':.78}
 def avmexe(x,y,z):return(x*(1+(1-y)*.5),max(.545,1-(1-y)*2.3),z+((1-y)*.22 if z>0 else 0)) if y<1 else (x,y,z)
@@ -147,6 +148,24 @@ def faz_faixa(n):
             if i<m:q=dob(i%(NU+1)/NU*math.tau,i//(NU+1)/NV);h=math.hypot(a[0],a[2]+.015) or 1;a=(a[0]*(1+q/h),a[1]+(q if a[1]>1.40*k else 0),a[2]+(a[2]+.015)*q/h)
             o.append(a)
         pos[f]=o
+    if n=='rede':
+        # malha de pesca: cada fio é uma tira estreita, sobre o mesmo pano da faixa
+        GA,GV,f=44,6,.0026;V=[];T=[]
+        for i in range(GA):
+            for j in range(GV):
+                for a,b in(((i,j),(i+1,j+1)),((i,j+1),(i+1,j))):
+                    s=1 if b[1]>a[1] else -1;du=f/1.35*.7;dv=f/larg*.7*s;k=len(V)
+                    for q in(a,b):
+                        for w in(-1,1):V.append((q[0]/GA-du*w,min(1,max(0,q[1]/GV+dv*w))))
+                    T+=[(k,k+1,k+3),(k,k+3,k+2)]
+        for q,o in pos.items():
+            r=[]
+            for u,v in V:
+                x=(u%1)*NU;y=v*NV;i=min(NU-1,int(x));j=min(NV-1,int(y));x-=i;y-=j;e=j*(NU+1)+i;c4=(o[e],o[e+1],o[e+NU+1],o[e+NU+2]);p4=((1-x)*(1-y),x*(1-y),(1-x)*y,x*y)
+                a=tuple(sum(w*c[z] for w,c in zip(p4,c4)) for z in range(3));h=math.hypot(a[0],a[2]+.015) or 1;r.append((a[0]*(1+.004/h),a[1]+.003,a[2]+(a[2]+.015)*.004/h))
+            pos[q]=r
+        uv=[(u*1.35,v*larg) for u,v in V];Te=[(i,*t) for i,t in enumerate(T)];Tl=[t for t in Te if (t[0]//4)%2==0]
+        return fecha(n,pos,[T,T,uv,[0]*len(T),[0]*len(T),{(i,0):c for i,c in enumerate(uv)},{i:{0} for t in T for i in t}],[0]*len(V),[1]*len(V),LV={962:Te,961:Te,480:Tl})
     IL=[0 if t[0]<m else 1 for t in T];UV={(i,q):uv[i] for t,q in zip(T,IL) for i in t}
     return fecha(n,pos,[T,T,uv,IL,[0]*len(T),UV,{i:{0} for t in T for i in t}],[0]*m+[0]*((CU+1)*(CV+1)),[1]*len(uv))
 def faz_sandalia(n):
@@ -214,7 +233,7 @@ def fende(T,TU,uv,pr,y,extra):
             for e in range(1,len(o)-1):oT.append((o[0][0],o[e][0],o[e+1][0]));oU.append((o[0][1],o[e][1],o[e+1][1]))
     return oT,oU
 def faz(n):
-    if n=='faixa':return faz_faixa(n)
+    if n in('faixa','rede'):return faz_faixa(n)
     if n=='sandalia':return faz_sandalia(n)
     d,b0,fs,fora,corta,pernas,niv=PECAS[n];A,sc,uv,F=abre(n);pw=pesos(A);B0=FORMAS[b0];c0=alt(B0)[0]
     r0=cru(A,sc,B0);pr=[(p[0]*.1,(p[1]-c0)*.1,p[2]*.1) for p in r0]
@@ -248,7 +267,7 @@ def faz(n):
             for p in pos.values():p.append(tuple(p[i][e]*(1-q)+p[j][e]*q for e in range(3)))
             ar.append(ar[i]*(1-q)+ar[j]*q);lad.append(lad[i])
     return fecha(n,pos,[T,TU,uv,*ilhas(n,T,TU,uv,pr)],ar,lad,linha if n in('tunica','botaPele') else {})
-def fecha(n,pos,ilh,ar,lad,linha={}):
+def fecha(n,pos,ilh,ar,lad,linha={},LV=None):
     _,b0,fs,_,_,_,niv=PECAS[n];B0=FORMAS[b0];T,TU,uv,IL,Z,UV,zv=ilh
     p=pos[b0];N=norm(p,T);viz={}
     for t in T:
@@ -257,7 +276,7 @@ def fecha(n,pos,ilh,ar,lad,linha={}):
     for _ in range(3):S_=[mulv(tuple(sum(S_[j][e] for j in viz[i]) for e in range(3)),1/len(viz[i])) if i in viz else S_[i] for i in range(len(p))]
     cav=[dot(sub(S_[i],p[i]),N[i]) for i in range(len(p))]
     ps={i:8 if len(z)>1 else 2.2 if ar[i]>.3 else 1 for i,z in zv.items()}
-    LV=reduz(T,[x for x in niv if x<len(T)] or [len(T)-2],ps,{i:mulv(p[i],1/ESC) for i in viz},linha=linha)
+    LV=LV or reduz(T,[x for x in niv if x<len(T)] or [len(T)-2],ps,{i:mulv(p[i],1/ESC) for i in viz},linha=linha)
     # escala da trama: quatro voltas por metro, pela mediana da peça
     e=[]
     for t,tu in zip(T,TU):

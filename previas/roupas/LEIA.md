@@ -81,3 +81,14 @@ Escolhas minhas, que o pedido não traz e Felipe pode trocar: luto branco em Ukh
 **Medido no M1, na areia junto da cidade, parado, seis em fila, trechos alternados de 3,5 s:** malha comum 17,6 e 33,0 ms; cheia 33,2 e 33,2 ms; 95% em 34 ms. O Mac estava ocupado (carga 12 a 13). Não é a rua principal: medir lá, andando e com o Mac livre.
 
 **Falta em Ukhùr:** pontinhos da camisa no ombro das meninas; a calça de Kenu passa da túnica no passo largo; a mão às vezes atravessa o vestido; as pessoas foram fotografadas na areia, não na rua; faltam a roupa de festa (manto anil, conta de Lumen) e a de luto (branco cru); ver em movimento.
+
+**Salmoura, 23/12/2026.** Fotos `salmoura-*.jpg`. Os dezessete moradores, cinco deles crianças, um traje para cada um (`SM`, em `39b-roupa.js`).
+
+- Peça nova: `rede`, malha de pesca com fio de verdade (1.056 triângulos, sem recorte por transparência, que pesaria em todos os corpos). Só Zeferino e Rosalva usam.
+- Remendo: sai do material do corpo (`40-corpo.js`), em qualquer pano com `remendo:1`: retalho torto, de duas cores, com ponto de costura.
+- Sal: crosta clara que sobe da barra (`sal`, de 0 a 1). Marisa não tem nem um grão, porque nunca está molhada de dia.
+- `roupa.bin`: 1.546 KB, catorze peças.
+
+**Medido no M1, na praça do fogo, parado, seis em fila, trechos alternados de 3,5 s (mediana, 95%, quadros), comum, cheia, comum, cheia:** [66.7,199.2,37]; [66.3,299.9,26]; [67.5,199.1,35]; [67,183.7,34]. Com o Mac dividido com outras conversas.
+
+**Falta em Salmoura:** a rede passa um pouco do ombro esquerdo; a mão às vezes atravessa o avental; o vestido mostra a camisa na cava; roupa de festa; capa de luto com sal; ver em movimento.
