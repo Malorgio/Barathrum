@@ -1,0 +1,11 @@
+{"antes":800,"passos":[
+{"js":"window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(10.5);window.__w=ms=>new Promise(r=>setTimeout(r,ms));window.__poe=(x,z,yaw)=>{player.pos.x=-4000+x;player.pos.z=320+z;if(yaw!==undefined){player.yaw=yaw;camYaw=yaw;}};","t":300},
+{"js":"const p=PLACES.find(q=>q.id==='nevoeiro'),t0=performance.now();while(Math.hypot(player.pos.x-p.x,player.pos.z-p.z)>60&&performance.now()-t0<45000){teleport('vila',p.x,p.z,0,true);await __w(400);}while((transitioning||!V8.nevoeiroPronta)&&performance.now()-t0<60000&&!V8.nevoeiro.erro)await __w(300);await __w(6000);window.__t=performance.now()-t0|0;","t":300,"n":"nv-chega","v":"return [__t,V8.nevoeiro.ms|0,V8.nevoeiro.erro,V8.nevoeiroPronta,player.pos.x|0,player.pos.y,player.pos.z|0,__er.slice(0,4)]"},
+{"js":"const N=V8.nevoeiro,o=[];for(const[x,z]of[[0,-40],[-100,3],[64,-96],[-60,-130],[-20,-352],[90,170],[10,30],[-150,16],[150,-100]]){const c=N.P.cru(x,z),j=N.alt(x,z);o.push([x,z,+c.toFixed(1),+j.toFixed(1),+(V8.ilha.antes(-4000+x,320+z)-56).toFixed(1)]);}window.__o=o;","t":20,"v":"return [JSON.stringify(__o),JSON.stringify([...V8.abrigosW,...V8.sinosW,...HOSTILE_ZONES.filter(h=>h.id[0]==='w').map(h=>({n:h.id,x:h.cx,z:h.cz}))].map(q=>[q.n||'sino',q.x+4000|0,q.z-320|0]))]"},
+{"js":"__poe(2,-34,.4);await __w(2500)","t":200,"n":"nv-largo"},
+{"js":"__poe(-60,-14,1.9);await __w(2500)","t":200,"n":"nv-rua"},
+{"js":"__poe(90,-124,-.6);await __w(3000)","t":200,"n":"nv-chegada"},
+{"js":"__poe(13,20,.3);await __w(3000)","t":200,"n":"nv-ladeira"},
+{"js":"__poe(52,117,.4);await __w(3000)","t":200,"n":"nv-portaria"},
+{"js":"__poe(58,148,.9);await __w(3000)","t":200,"n":"nv-igreja","v":"return [__er.slice(0,4),renderer.info.render.triangles,renderer.info.render.calls]"}
+]}

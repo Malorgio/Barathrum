@@ -1,0 +1,12 @@
+{"antes":800,"passos":[
+{"js":"window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(9.3);window.__w=ms=>new Promise(r=>setTimeout(r,ms));window.__poe=(x,z,yaw,p)=>{player.pos.x=-4000+x;player.pos.z=320+z;player.yaw=yaw;camYaw=yaw;if(p!==undefined)camPitch=p;};window.__olha=(x,z,ax,az)=>__poe(x,z,Math.atan2(ax-x,az-z));const t0=performance.now();while((transitioning||!V8.nevoeiroPronta)&&performance.now()-t0<40000&&!V8.nevoeiro.erro)await __w(200);window.__t=performance.now()-t0|0;","t":2500,"v":"return [__t,V8.nevoeiro.ms|0,V8.nevoeiro.erro,V8.bioma&&weather.cur.id]"},
+{"js":"__olha(2.2,-33.6,21,6);await __w(1800)","t":100,"n":"nw-largo"},
+{"js":"__olha(101,-139,62,20);await __w(1800)","t":100,"n":"nw-chegada"},
+{"js":"__olha(15.6,34,62,128);await __w(1500)","t":100,"n":"nw-subida"},
+{"js":"__olha(-84,2,-30,-28);await __w(1500)","t":100,"n":"nw-rua"},
+{"js":"__olha(-14,-28,-2,-60);await __w(1500)","t":100,"n":"nw-estalagem"},
+{"js":"__olha(56,138,72,160);await __w(1500)","t":100,"n":"nw-fachada"},
+{"js":"__olha(133,176,108,158);await __w(1500)","t":100,"n":"nw-abside"},
+{"js":"__olha(-24,-330,-40,-240);await __w(2200)","t":100,"n":"nw-descida"},
+{"js":"setDayHour(21.5);__olha(12.5,-37,-6,-58);await __w(2500)","t":100,"n":"nw-noite","v":"return [__er.slice(0,4),renderer.info.render.triangles,renderer.info.render.calls]"}
+]}

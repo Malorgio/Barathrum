@@ -127,10 +127,10 @@
 
   /* ================= PASSAGEM ================= */
   const PS=document.createElement('div');PS.id='pas';PS.innerHTML='<div class="foto"></div><div class="som"></div><h1></h1><h2></h2><div class="lz"></div><canvas width="320" height="430"></canvas><p></p>';document.body.appendChild(PS);const pq=s=>PS.querySelector(s);
-  const CID=[['Ferrugal','a da Forja','ferrugal',()=>V8.noroeste.F],['Aurelia','a Imperial','aurelia',()=>V8.nordeste.F],['Derradeira','a da Fronteira','derradeira',()=>V8.oeste.F],['Ukhumar','a do Zigurate','ukhumar',()=>V8.sudeste.F],['Salmoura','a do Sal','salmoura',()=>({x:-300,z:2230})]];
+  const CID=[['Ferrugal','a da Forja','ferrugal',()=>V8.noroeste.F],['Aurelia','a Imperial','aurelia',()=>V8.nordeste.F],['Derradeira','a da Fronteira','derradeira',()=>V8.oeste.F],['Ukhumar','a do Zigurate','ukhumar',()=>V8.sudeste.F],['Salmoura','a do Sal','salmoura',()=>({x:-300,z:2230})],['Vila do Nevoeiro','a do Cruzamento','nevoeiro',()=>({x:-3980,z:350})]];
   function destino(zone,x,z){const F=V8_TELAS.fotos;if(zone!=='vila'){const Z=ZONES[zone]||{};const c=/^(casa|taverna|cabana)/.test(zone)?'casa':zone;return[Z.name||'Barathrum',Z.sub||'',F[c]||F.cripta||F.aldermere];}
-    let b=null,m=420;for(const[n,s,f,p]of CID){const o=p(),d=Math.hypot((o.x??o.X??o[0])-x,(o.z??o.Z??o[1])-z);if(d<m){m=d;b=[n,s,F[f]];}}
-    if(b)return b;if(Math.hypot(x,z)<170)return['Aldermere','a Vila do Nevoeiro',F.aldermere];return['A província','longe de casa',F.estrada||F.aldermere];}
+    let b=null,m=420;for(const[n,s,f,p]of CID){const o=p(),d=Math.hypot((o.x??o.X??o[0])-x,(o.z??o.Z??o[1])-z);if(d<m){m=d;b=[n,s,F[f]||F.estrada];}}
+    if(b)return b;if(Math.hypot(x,z)<170)return['Aldermere','a das Torres',F.aldermere];return['A província','longe de casa',F.estrada||F.aldermere];}
   V8.destino=destino;
   let CH=null,pk=0,cf=0,on=false,ult=-1;const quadros=()=>CH||(CH=V8_TELAS.chama.map(s=>{const i=new Image();i.src=s;return i;}));
   function chama(dt){const g=pq('canvas').getContext('2d'),N=CH.length*2-2,im=i=>CH[(i%=N)<CH.length?i:N-i];cf=(cf+dt*11)%N;const i=cf|0,f=cf-i,h=.34+.66*pk,w=.62+.38*pk;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#000';g.fillRect(0,0,320,430);g.setTransform(w,0,0,h,160*(1-w),412*(1-h));if(im(i).complete)g.drawImage(im(i),0,0);g.globalAlpha=f;if(im(i+1).complete)g.drawImage(im(i+1),0,0);}

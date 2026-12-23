@@ -1,0 +1,14 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(10);window.__w=ms=>new Promise(r=>setTimeout(r,ms));const t0=performance.now();while((transitioning||!V8.nevoeiroPronta)&&performance.now()-t0<40000)await __w(200);await __w(6000);window.__q=s=>new Promise(r=>{const a=performance.now();let n=0;const f=()=>{n++;const d=performance.now()-a;d<s?requestAnimationFrame(f):r(+(d/n).toFixed(1));};requestAnimationFrame(f);});",
+"t": 100
+},
+{
+"js": "const N=V8.nevoeiro,o=[];for(const[n,x,z,ax,az]of[['largo',2,-34,21,6],['chegada',101,-139,62,20],['subida',15,34,62,128],['rua',-84,2,-30,-28],['fachada',56,146,80,160],['volta',56,146,0,-20]]){player.pos.x=-4000+x;player.pos.z=320+z;camYaw=player.yaw=Math.atan2(ax-x,az-z);await __w(1300);const a=await __q(1500),i=renderer.info.render,t=i.triangles,c=i.calls;scene.remove(N.obra);await __w(400);const b=await __q(1200);scene.add(N.obra);await __w(400);const a2=await __q(1200);o.push([n,a,a2,'sem',b]);}window.__o=o;",
+"t": 20,
+"v": "return JSON.stringify([__o,innerWidth,devicePixelRatio,__er.slice(0,3)])"
+}
+]
+}

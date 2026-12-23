@@ -42,9 +42,9 @@ i, j = m.index('const veste='), m.index('const carrega=async'); antes, corpo, fi
 k = fim.index('  const st='); fotos, usa = fim[:k], fim[k:]
 fotos = t(t(fotos, 'const carrega=async()=>{', 'const fotos=async A=>{if(T.pronto)return;T.pronto=1;'), "'tex/'+a+'-'+b+'.jpg'", "A[a+'-'+b]") + '};\n'
 usa = usa.rstrip(); assert usa.endswith('};'); usa = usa[:-2]
-usa = re.sub(r"customProgramCacheKey=\(\)=>k\+q", "customProgramCacheKey=()=>'ferrugal'+eR+k+q", usa)
-corpo = t(corpo, 'customProgramCacheKey=()=>k+JSON', "customProgramCacheKey=()=>'ferrugal'+eR+k+JSON"); corpo = t(corpo, "customProgramCacheKey=()=>k;", "customProgramCacheKey=()=>'ferrugal'+eR+k;"); corpo = t(corpo, "()=>'ag'+k", "()=>'ferrugal-ag'+k")
-m = antes + "const novoU=(giro=giroR)=>({t:{value:0},noite:{value:0},dens:{value:0},luz:{value:.5},rel:{value:0},cam:{value:new THREE.Vector3()},giro:{value:new THREE.Matrix4().makeRotationY(giro)}});\n" + fotos + 'const materiais=(U,eR=9)=>{const M={},ESC={...ESC0,rocha:eR};\n' + corpo + usa + '\n  for(const q in M){M[q].userData.v8a=true;M[q].name=q;}return M;};'
+usa = re.sub(r"customProgramCacheKey=\(\)=>k\+q", "customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k+q", usa)
+corpo = t(corpo, 'customProgramCacheKey=()=>k+JSON', "customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k+JSON"); corpo = t(corpo, "customProgramCacheKey=()=>k;", "customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k;"); corpo = t(corpo, "()=>'ag'+k", "()=>'ferrugal-ag'+k")
+m = antes + "const novoU=(giro=giroR)=>({t:{value:0},noite:{value:0},dens:{value:0},luz:{value:.5},rel:{value:0},cam:{value:new THREE.Vector3()},giro:{value:new THREE.Matrix4().makeRotationY(giro)}});\n" + fotos + 'const materiais=(U,eR=9,FL=FULI)=>{const M={},ESC={...ESC0,rocha:eR};\n' + t(corpo, '${FULI.map(', '${FL.map(') + usa + '\n  for(const q in M){M[q].userData.v8a=true;M[q].name=q;}return M;};'
 # ---------- fumaça, vapor, gotas, faíscas ----------
 P = le('previas/ferrugal/trecho/trecho.js'); a = P[P.index("const ar=(cen="):P.index('/* ================= LUZ, CÉU')]
 a = t(a, "const ar=(cen='trecho')=>{const cid=cen==='trecho'||cen==='cidade';", 'const V3=(x,y,z)=>new THREE.Vector3(x,y,z),SOL=V3(-.66,.50,.56).normalize();\n' + re.search(r'const POCO=\[.*?\]\];', P).group(0) + "\nconst ar=(H,U,cena)=>{const cid=1,LZ=H.luz,F=H.fumo;")

@@ -1,0 +1,50 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));const w=ms=>new Promise(r=>setTimeout(r,ms)),t0=performance.now();while(!V8.nevoeiroPronta&&performance.now()-t0<40000)await w(200);for(let e=renderer.domElement;e&&e!==document.body;e=e.parentElement)for(const k of e.parentElement.children)if(k!==e)k.style.setProperty('visibility','hidden','important');window.__f=async(d,p,h)=>{setDayHour(h);{const l=Math.hypot(p[0]-d[0],p[2]-d[2]);player.pos.x=-4000+d[0]-(p[0]-d[0])/l*9;player.pos.z=320+d[2]-(p[2]-d[2])/l*9;}const N=V8.nevoeiro,y=d[1]>20?56+d[1]:56+N.alt(d[0],d[2])+d[1];[-4000+d[0],y,320+d[2],-4000+p[0],56+p[1],320+p[2]].forEach((v,i)=>V8.foto[i]=v);await w(2600);};",
+"t": 200
+},
+{
+"js": "await __f([2.2, 1.7, -33.6],[21, 5.4, 6],8.6)",
+"t": 60,
+"n": "nf-largo"
+},
+{
+"js": "await __f([15.6, 1.9, 34],[62, 13, 128],8.6)",
+"t": 60,
+"n": "nf-subida"
+},
+{
+"js": "await __f([45, 1.7, 101],[62, 15.5, 132],16.5)",
+"t": 60,
+"n": "nf-portaria"
+},
+{
+"js": "await __f([52, 2.2, 136],[72, 17.5, 160],16.5)",
+"t": 60,
+"n": "nf-fachada"
+},
+{
+"js": "await __f([-84, 1.7, 2],[-30, 5, -28],9)",
+"t": 60,
+"n": "nf-rua"
+},
+{
+"js": "await __f([-60, 48, -120],[30, 2, 50],16.5)",
+"t": 60,
+"n": "nf-geral"
+},
+{
+"js": "await __f([-6, 1.6, 8],[24, 7, -26],16.5)",
+"t": 60,
+"n": "nf-cruz"
+},
+{
+"js": "await __f([12.5, 1.7, -37],[-6, 3.6, -58],21)",
+"t": 60,
+"n": "nf-noite",
+"v": "return __er.slice(0,3)"
+}
+]
+}

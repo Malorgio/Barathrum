@@ -2,7 +2,7 @@
 
 Pedido de Felipe, 23/12/2026: a vila antiga não sai do jogo; vira encontro de rotas comerciais em outro ponto da ilha, com layout relido e menos procedural. No lugar da catedral, um mosteiro dos monges de Cuthbert, ordem de escribas, com biblioteca.
 
-**Nada disto está no jogo.** O lugar e os nomes foram aprovados por Felipe em 23/12/2026; a construção é prévia. Tudo em `previas/nevoeiro-mosteiro/`.
+**Está no jogo desde 23/12/2026:** o exterior da vila e do mosteiro, com relevo, chão, estradas, colisão, luz de noite e tela de chegada ([fotos do jogo](../previas/nevoeiro-mosteiro/no-jogo/)). Faltam interiores, gente e livros legíveis. Ver "No jogo".
 
 ## O lugar
 
@@ -15,7 +15,7 @@ Jogo x −4000, z 320, a 56 m de altura, no capim do oeste.
 | Aldermere (leste) | já existe | 4,1 km |
 | Derradeira (oeste) | já existe | 3,1 km |
 | Salmoura (sul, pelo brejo) | já existe; sai 220 m a oeste do largo | 5,3 km |
-| Ferrugal (norte) | proposta: a Descida do Ferro, 420 m | 3,7 km (hoje, pela junção a leste, cerca de 4,35) |
+| Ferrugal (norte) | no jogo desde 23/12: a Descida do Ferro, 420 m. A junção antiga, a leste, continua | 3,7 km (pela junção a leste, cerca de 4,35) |
 
 **Por que ali.** É o único ponto fora das cidades onde três estradas do jogo já quase se tocam, e fica a meio caminho de quatro cidades. Tem um morro ao sul para o mosteiro. Atrás do morro o chão cai uns 35 m até o Vale Afogado: é onde a névoa junta de madrugada sem precisar de explicação.
 
@@ -182,26 +182,31 @@ Lado a lado, cheia em cima e leve embaixo: [chegada](../previas/nevoeiro-mosteir
 
 **Diferenças que ficam:** a meia distância somem venezianas pequenas, e os abetos distantes são mais simples.
 
-## Encaixe no jogo: autorizado em 23/12, por começar
+## No jogo
 
-Nada em `src/` ainda. Levantamento feito; seguir o caminho de Ukhumar (`16i`, `88p`), o mais simples, com o pacote no formato de Ferrugal (`88g`).
+| ![largo](../previas/nevoeiro-mosteiro/no-jogo/largo.jpg) | ![portaria](../previas/nevoeiro-mosteiro/no-jogo/portaria.jpg) |
+|---|---|
+| ![fachada](../previas/nevoeiro-mosteiro/no-jogo/fachada.jpg) | ![rua](../previas/nevoeiro-mosteiro/no-jogo/rua.jpg) |
 
-1. **Planta**, arquivo novo depois de `16f-oeste.js` e antes de `16j-ilha.js`: origem (−4000, 56, 320), a altura `chao` de `previas/nevoeiro-mosteiro/planta.js`, a Descida do Ferro e a Ladeira. Entradas que cada cidade fornece: altura do lugar (como `cidadeNO`, `cidadeU`), `Vis` (o chão da ilha desce sob a cidade), `Plano`, `Livre`, `Bate`, `em...`; e as listas comuns `V8.casasBatem`, `V8.fogosLonge`, `V8.nevoaLonge`.
-2. **Onde ligar:** quem chama as entradas de Ferrugal é `16b-noroeste.js` (linhas 78 a 129) e `84b-estrada-ferrugal.js`; a vila precisa do mesmo no lado oeste (`16f-oeste.js`).
-3. **Descida do Ferro:** no jogo a estrada de Ferrugal passa 300 m ao norte e só encontra a do oeste 500 m a leste. Mudar esse traçado sem mover Ferrugal.
-4. **Colisão:** grade de 20 cm tirada da geometria, como em `previas/ferrugal/trecho/assar.html`. `leve/assar.html` ainda não a grava.
-5. **Obra**, arquivo novo: copiar os materiais de `pecas.js` pelo método de `ferramentas/ferrugal.py`, abrir `nevoeiro.bin` e usar três níveis de detalhe (26 m, 60 m, longe). O jogo só conhece dois. Registrar em `V8.obras` e em `build.py`, junto de `dados['ferrugal']`.
-   **Decisão técnica, lendo `16b` e `16f`:** não mexer nos dois. Embrulhar `groundH`, `V8.dentes`, `collide` e `V8.distVila` por fora, no arquivo novo, só num raio em volta de (−4000, 320), que é como cada região já se soma à anterior. Atenção: `collide` do oeste empurra em ladeira com mais de 9 m da estrada, salvo onde `Plano` diz que é chão de cidade; o mosteiro e a Ladeira precisam dessa exceção.
-6. **Limpar o lugar:** abetos, pedras e bichos (`V8.ambiente.livres`).
-7. **Medir** dentro do jogo, com o computador livre, e tirar fotos.
+**De onde sai cada coisa.** Nunca editar à mão os arquivos gerados.
 
-## Para entrar no jogo, depois do sim
+| Arquivo | O que é |
+|---|---|
+| `ferramentas/nevoeiro-planta.js` | molde da planta: relevo, estradas, o que é chão da vila, colisão, luzes ao longe. Gera `src/v8/16n-nevoeiro.js` |
+| `ferramentas/nevoeiro-obra.js` | molde da obra: materiais, chão, três níveis de detalhe (26 m, 60 m, longe), árvores. Gera `src/v8/88w-nevoeiro.js` |
+| `ferramentas/nevoeiro.py` | junta os dois moldes com as peças da prévia e copia os dados para `assets/nevoeiro-nova/` |
+| `previas/nevoeiro-mosteiro/leve/assar.html` | assa a geometria, o chão (sombra e luz dos lampiões) e a grade de colisão de 20 cm |
 
-1. Abrir a Descida do Ferro e a Ladeira no traçado da ilha, e o terraço no relevo.
-2. Tirar abetos, pedras e bichos de cima da vila (`V8.ambiente.livres`).
-3. ~~Reduzir por quadra, como Ferrugal, e medir no M1.~~ Feito em prévia; medir de novo dentro do jogo.
-4. Interiores: igreja, scriptorium, biblioteca e salão da estalagem.
-5. Trocar a alcunha de Aldermere na tela (`NOMES.md` diz onde).
-6. Gente e rotinas; livros legíveis; ponto no mapa e texto da província.
+**Mudou uma peça da vila?** 1. `python3 ferramentas/servidor.py 8791` e abrir `/previas/nevoeiro-mosteiro/leve/assar.html` até o título dizer "pronto". 2. `python3 ferramentas/nevoeiro.py`. 3. `python3 build.py`.
+
+As fotos de textura de Ferrugal passaram a um pacote separado, `ferrugal-fotos`, que as duas cidades usam.
+
+**Conferido em 23/12, noite**, em cópia separada do jogo (roteiros em `ferramentas/foto/nevoeiro/`):
+
+- Abre e carrega em 7 a 9 s, sem erro de JavaScript; salvar e Continuar voltam ao mesmo ponto, no adro do mosteiro. As outras cidades (Aurelia, Ukhumar, Ferrugal, Derradeira, Salmoura) continuam abrindo.
+- Seis percursos simulados com a colisão do jogo, todos livres: a estrada de ponta a ponta, a Descida do Ferro, a Ladeira até a igreja, a estalagem, o cemitério e o pomar. Maior degrau no chão: 18 cm, na entrada do mosteiro. A carroça coberta fica no meio do traçado, no largo, e passa-se por fora dela.
+- Quadro no MacBook Air M1, janela de 1440×900, seis pontos, parado: 16,7 ms na densidade 1 (o teto da tela); 17 a 23 ms na densidade 2, contra 17 a 18 ms sem a vila. Meta: 33 ms. Uma corrida em cada densidade, sem gente nem bichos em volta; repetir quando houver moradores.
+
+**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); interiores de igreja, scriptorium, biblioteca e estalagem; gente e rotinas; livros legíveis; ponto no mapa da província e placas; som.
 
 Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.

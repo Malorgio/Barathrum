@@ -1,0 +1,30 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(11);window.__w=ms=>new Promise(r=>setTimeout(r,ms));window.__olha=(x,z,ax,az)=>{player.pos.x=-4000+x;player.pos.z=320+z;camYaw=player.yaw=Math.atan2(ax-x,az-z);};const t0=performance.now();while((transitioning||!V8.nevoeiroPronta)&&performance.now()-t0<40000&&!V8.nevoeiro.erro)await __w(200);",
+"t": 2000,
+"v": "return [V8.nevoeiro.ms|0,V8.nevoeiro.erro]"
+},
+{
+"js": "const N=V8.nevoeiro,P=N.P,R={estrada:[[162,-256],[132,-198],[96,-131],[64,-96],[27,-65],[-13,-39],[-25,-37],[-37,-28],[-55,-16],[-99,3],[-146,15],[-192,25],[-238,39],[-284,54]],ferro:P.FERRO,ladeira:[...P.LADEIRA.filter(q=>q[1]<118),[58.6,121.5],[59,125],[61.8,130],[63.5,134],[66,146],[64,157]],estalagem:[[-8,-30],[-14,-47]],cemiterio:[[66,146],[100,132],[138,142]],pomar:[[138,142],[156,165],[146,195],[112,205]]},o={};for(const k in R){const L=R[k];let p={x:L[0][0]-4000,z:L[0][1]+320},pior=0,on=null,deg=0,y=pisoH(p.x,p.z),pres=0;for(let i=1;i<L.length;i++){const X=L[i][0]-4000,Z=L[i][1]+320;let v=0;for(;v<6000;v++){const dx=X-p.x,dz=Z-p.z,l=Math.hypot(dx,dz);if(l<.5)break;const a={x:p.x,z:p.z};p.x+=dx/l*.08;p.z+=dz/l*.08;collide(p,.35,'vila');const y2=pisoH(p.x,p.z);if(Math.abs(y2-y)>deg){deg=Math.abs(y2-y);on=[p.x+4000|0,p.z-320|0];}y=y2;if(Math.hypot(p.x-a.x,p.z-a.z)<.004){pres=[p.x+4000|0,p.z-320|0];break;}}if(v>=6000)pres=[p.x+4000|0,p.z-320|0,'volta'];if(pres)break;}o[k]=[pres||'livre',+deg.toFixed(2),on];}window.__o=o;",
+"t": 20,
+"v": "return JSON.stringify(__o)"
+},
+{
+"js": "/* da câmera: em nove pontos, a menor distância dela ao corpo girando a volta inteira */const o=[];for(const[x,z]of[[2,-34],[-20,-10],[22,20],[-30,-50],[55,118],[58,150],[133,176]]){player.pos.x=-4000+x;player.pos.z=320+z;await __w(300);let m=9;for(let i=0;i<8;i++){camYaw=i*.785;await __w(160);m=Math.min(m,camera.position.distanceTo(P.g.position));}o.push([x,z,+m.toFixed(1)]);}window.__c=o;",
+"t": 20,
+"v": "return JSON.stringify(__c)"
+},
+{
+"js": "__olha(-6,-46,-10,-62);await __w(1500)",
+"t": 100,
+"n": "nx-arco"
+},
+{
+"js": "0",
+"t": 10,
+"v": "return [__er.slice(0,4)]"
+}
+]
+}

@@ -21,7 +21,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
 | Aldermere | 2, Rua do Sal; **no jogo ainda é a vila antiga** | Felipe aprovar o trecho; depois a vila inteira |
-| Vila do Nevoeiro e mosteiro | 1 e 2, e a versão leve da 3, em prévia, na `main` | resto da fase 3: abrir o relevo e pôr no jogo |
+| Vila do Nevoeiro e mosteiro | 1 a 3: exterior no jogo desde 23/12 | fase 4: interiores, livros, gente e noite |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
@@ -88,13 +88,13 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
 
 ### Vila do Nevoeiro e mosteiro dos escribas
-[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · nada no jogo
+[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · exterior no jogo desde 23/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
-| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Redução feita em prévia, 23/12 (de 29 para 37 quadros por segundo antes dos últimos acertos; confirmar com o computador livre); relevo e encaixe no jogo autorizados em 23/12, por começar: roteiro em `VILA-MOSTEIRO.md` |
+| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | **Feita em 23/12, no jogo.** Medidas e arquivos em `VILA-MOSTEIRO.md`, "No jogo" |
 | 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
 | 5 | Auditoria | Por fazer |
 

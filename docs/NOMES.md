@@ -11,7 +11,7 @@ Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São s
 | Derradeira | a da Fronteira | — |
 | Salmoura | a do Sal | a do lago |
 | Hrafnvik | a dos Corvos | cidade nova |
-| Vila do Nevoeiro | — | lugar novo, no cruzamento (x −4000, z 320) |
+| Vila do Nevoeiro | a do Cruzamento | lugar novo, no cruzamento (x −4000, z 320); no jogo desde 23/12 |
 
 **Decidido por Felipe em 23/12/2026:** "Vila do Nevoeiro" deixa de ser alcunha de Aldermere e passa a ser um lugar próprio, a vila do cruzamento, com o mosteiro dos escribas de Cuthbert. Aldermere não sai do lugar e passa a ser "a das Torres". Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
 
