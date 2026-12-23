@@ -13,11 +13,14 @@ CH.chao(chao);LD.etiqueta();B.monta();const fora=[...L.values()];L.clear();
 const OBJ=[];const it=(q,i)=>[q,i];
 const caixaDe=its=>{const b=new T.Box3(),v=V(0,0,0);for(const[q,i]of its){const g=q.g;if(!g.boundingSphere)g.computeBoundingSphere();v.copy(g.boundingSphere.center).applyMatrix4(q.m[i]);const r=g.boundingSphere.radius*q.m[i].getMaxScaleOnAxis();b.expandByPoint(v.clone().addScalar(r));b.expandByPoint(v.addScalar(-r));}const s=b.getBoundingSphere(new T.Sphere());return s;};
 const porForma=its=>{const m=new Map();for(const x of its){const k=x[0].g.uuid+x[0].mt.uuid;if(!m.has(k))m.set(k,[]);m.get(k).push(x);}return[...m.values()].map(l=>[l[0][0].g,l[0][0].mt,l]);};
-const CE=new Map();for(const q of fora){const t=q.g.userData.t;q.m.forEach((m,i)=>{const e=m.elements,S=16,k=(t?'t':'x')+Math.floor(e[12]/S)+','+Math.floor(e[14]/S)+(q.mt.name==='veu'?'v':'');if(!CE.has(k))CE.set(k,[]);CE.get(k).push(it(q,i));});}
+const CE=new Map();for(const q of fora){const t=q.g.userData.t;q.m.forEach((m,i)=>{const e=m.elements,cp=t==='tufo',S=cp?8:16,k=(cp?'c':t?'t':'x')+Math.floor(e[12]/S)+','+Math.floor(e[14]/S)+(q.mt.name==='veu'?'v':'');if(!CE.has(k))CE.set(k,[]);CE.get(k).push(it(q,i));});}
+/* capim em blocos de 8 m, para só o que está perto levar as nove folhas; longe fica um tufo em três, mais largo, até sumir */
+const tufoLonge=K.memo('tuLonge',()=>{const g=K.tufo(0).clone(),p=g.attributes.position;g.setIndex([...g.index.array].slice(0,18));for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*1.7,p.getY(i)*1.08,p.getZ(i)*1.7);return g;});
 const lv=new Map(),leveDe=(g,c)=>{const k=g.uuid+c.toPrecision(2);if(!lv.has(k))lv.set(k,LD.leve(g,c));return lv.get(k);};
 for(const[k,its]of CE){const s=caixaDe(its),n=[[],[],[]];
  if(k.endsWith('v')){OBJ.push({nome:'veu',p:s.center,r:s.radius,op:{fixo:1},n:[porForma(its),0,0]});continue;}
  n[0]=porForma(its);
+ if(k[0]==='c'){const mt=its[0][0].mt;n[1].push([LD.T_.tufo[0](),mt,its]);n[2].push([tufoLonge,mt,its.filter((_,i)=>i%3===0)]);OBJ.push({nome:'capim',p:s.center,r:s.radius,op:{f:.6,ate:42},n});continue;}
  if(k[0]==='t'){const m=new Map();for(const x of its){const a=x[0].g.userData.t+'|'+x[0].mt.uuid;if(!m.has(a))m.set(a,[]);m.get(a).push(x);}
   for(const l of m.values()){const q=l[0][0],[a,b]=LD.T_[q.g.userData.t],cl=Z.corLonge[q.mt.name];n[1].push([a(),q.mt,l]);if(b){const g=LD.grossas(l);n[2].push(cl?[b(),K.mat('longe'),g,cl]:[b(),q.mt,g]);}}}
  else for(const[g,mt,l]of n[0]){const tr=(g.index?g.index.count:g.attributes.position.count)/3,es=l[0][0].m[l[0][1]].getMaxScaleOnAxis();let a=g,b=g;if(tr>400&&mt.name!=='brilho'&&!g.groups.length&&!(mt.alphaTest>0)){const x=leveDe(g,.07/es),y=leveDe(g,.17/es);if(x.index.count/3<tr*.75)a=b=x;if(y.index.count<x.index.count*.75&&y.index.count>30)b=y;}
@@ -31,7 +34,9 @@ const parte=g=>{const p=g.attributes.position,c=g.attributes.aC,I=g.index,n=I?I.
 for(const b of CH.BL){if(b.k===2||b.k===1&&(b.c.x+b.r<-168||b.c.x-b.r>272||b.c.z+b.r<-204||b.c.z-b.r>36))continue;const f=(m,saia)=>{const g=m.geometry,c=g.attributes.aC;if(b.k)for(let i=0;i<c.count;i++)c.setZ(i,b.k===1?3:1);return(m.material.name==='chao'?parte(g).map((h,i)=>h&&[h,i?m.material:miolo(m.material)]).filter(Boolean):[[g,m.material]]).map(([h,q])=>[h,q,[[{g:h,mt:q,m:[new T.Matrix4()],r:[0],c:[1,1,1]},0]]]);};OBJ.push({nome:b.k===1?'fundo':'chão',p:b.c,r:b.r,op:{f:b.k===0||b.k===5?4:9},n:[f(b.p),b.l?f(b.l):0,b.l?1:0]});}
 /* abetos plantados entre as casas; os da encosta ficam com a mata da ilha */
 {const m=new Map();for(const[k,x,y,z,h,ry]of AR.L){if(k!=='abeto'||x<-126||x>214||z<-128||P.fio(x,z)[1]>0)continue;const q=K.AC[k],s=h/(q.B.max.y-q.B.min.y),M4=new T.Matrix4().compose(V(x,y-.3,z),new T.Quaternion().setFromEuler(new T.Euler(0,ry,0)),V(s,s,s)),c=Math.floor(x/32)+','+Math.floor(z/32);if(!m.has(c))m.set(c,[]);m.get(c).push(M4);}
- for(const l of m.values()){const n=K.AC.abeto.pt.map(p=>{p.m.color.setRGB(.42,.50,.42);p.m.alphaTest=.4;p.m.transparent=false;p.m.side=T.DoubleSide;const q={g:p.g,mt:p.m,m:l,r:l.map(()=>.5),c:l.flatMap(()=>[1,1,1])};return[p.g,p.m,l.map((_,i)=>[q,i])];}),s=caixaDe(n[0][2]);OBJ.push({nome:'abeto',p:s.center,r:s.radius,op:{},n:[n,0,0]});}}
+ for(const l of m.values()){const n=K.AC.abeto.pt.map(p=>{p.m.color.setRGB(.42,.50,.42);p.m.alphaTest=.4;p.m.transparent=false;p.m.side=T.DoubleSide;const q={g:p.g,mt:p.m,m:l,r:l.map(()=>.5),c:l.flatMap(()=>[1,1,1])};return[p.g,p.m,l.map((_,i)=>[q,i])];}),s=caixaDe(n[0][2]);/* o tronco tem 5,8 mil triângulos: de meia distância em diante vai a versão leve */
+  const tr=(c)=>n.map(([g,m,its])=>{if(m.alphaTest>0&&!/bark/.test(m.name))return[g,m,its];const x=leveDe(g,c/its[0][0].m[0].getMaxScaleOnAxis());return x.index.count<(g.index?g.index.count:g.attributes.position.count)*.75?[x,m,its]:[g,m,its];});
+  OBJ.push({nome:'abeto',p:s.center,r:s.radius,op:{},n:[n,tr(.10),tr(.24)]});}}
 /* interiores: um objeto por casa, só perto; folha de porta aberta */
 const LI=[];const G_=[];LD.GANCHO.f=q=>{G_.push(q);return[{matrix:new T.Matrix4(),matrixWorld:new T.Matrix4()}];};IN.monta();
 const pega=(q,ex)=>q.flatMap(x=>{if(ex)x.m=x.m.map(m=>ex.clone().multiply(m));return x.m.map((_,i)=>[x,i]);});

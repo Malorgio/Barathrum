@@ -29,7 +29,9 @@
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }`});m.userData.v8a=true;return m;};
-  const mat=(q,H)=>{if(q.veu)return veu(q,H);const D=H.F[q.n],m=new THREE.MeshStandardMaterial({roughness:D.r??.9,metalness:D.m||0,side:q.n==='chao'?THREE.DoubleSide:q.lado});m.name=q.n;m.userData.mio=q.mio;if(q.n==='brilho'){m.emissive.setRGB(1,.36,.085);m.emissiveIntensity=1.9;m.userData.ei=1.9;}
+  /* quem não tem altura (longe, capim, corda, osso) não paga a conta do relevo: ela daria zero em todo pixel */
+  const semRelevo=g=>/H=0\.;/.test(g)&&!/[^a-zA-Z]H=(?!0\.;)/.test(g);
+  const mat=(q,H)=>{if(q.veu)return veu(q,H);const D=H.F[q.n],plano=semRelevo(D.g),m=new THREE.MeshStandardMaterial({roughness:D.r??.9,metalness:D.m||0,side:q.n==='chao'?THREE.DoubleSide:q.lado});m.name=q.n;m.userData.mio=q.mio;if(q.n==='brilho'){m.emissive.setRGB(1,.36,.085);m.emissiveIntensity=1.9;m.userData.ei=1.9;}
     m.defines={...m.defines,UVM:q.uv?1:0};
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,TX,{tN:U.tN,lz:U.luz,uFo:U.forca});
       s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
@@ -43,7 +45,7 @@
        varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;${LAMP}${GLB}${H.TX}
        float gH,gR,gM;`).replace('#include <map_fragment>',`${q.n==='chao'&&!q.mio?'/* a borda do chão da cidade se desmancha no chão da ilha */if(vC.z<.5){float bo=min(min(vP.x+168.,272.-vP.x),min(vP.z+204.,36.-vP.z));if(bo<13.&&vn(vec3(vP.xz*2.1,3.))*.6+h1(floor(vP.xz*9.))*.4>bo/13.)discard;}else if(vC.z>2.&&(vP.x<-158.||vP.x>262.||vP.z<-194.||vP.z>26.))discard;':''}
        vec3 c=vec3(.5);float H=0.,rg=roughness,mt=metalness;{${D.g}}diffuseColor.rgb=max(c,vec3(.0015));gH=H;gR=clamp(rg,.05,1.);gM=mt;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
-       .replace('#include <normal_fragment_maps>',`{vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);float a=dFdx(gH),b=dFdy(gH);float lim=length(dx)+length(dy);a=clamp(a,-lim*.6,lim*.6);b=clamp(b,-lim*.6,lim*.6);normal=normalize(abs(de)*normal+sign(de)*(a*r1+b*r2));}`)
+       .replace('#include <normal_fragment_maps>',plano?'':`{vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);float a=dFdx(gH),b=dFdy(gH);float lim=length(dx)+length(dy);a=clamp(a,-lim*.6,lim*.6);b=clamp(b,-lim*.6,lim*.6);normal=normalize(abs(de)*normal+sign(de)*(a*r1+b*r2));}`)
        .replace('#include <emissivemap_fragment>',SOMA);};
     m.customProgramCacheKey=()=>'hra'+q.n+q.lado+(q.uv||0)+(q.mio||0);return m;};
   const direto=async(q,im)=>{const f=async(i,s)=>{if(!(i>=0))return null;const t=new THREE.Texture(await createImageBitmap(im[i],{imageOrientation:q.fl?'flipY':'none'}));t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(s)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t;};
