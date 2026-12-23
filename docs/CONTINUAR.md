@@ -83,7 +83,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
-| Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) só subiu em 23/12 e **falta juntar e testar** |
+| Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) juntado em 23/12; falta testar a chegada |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
 | Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 começada pela cripta de Aldermere; fora do jogo |
 | Lago da Revelação | `lago/revelacao` | fases 1 a 4 em prévia; será a tela de início; fora do jogo |
@@ -208,5 +208,6 @@ A cidade aprovada entrou no lugar da antiga. A antiga saiu inteira.
 - **Testado:** as 40 portas e as 20 salas se alcançam a pé; as leituras das salas ficam ao alcance; salvar dentro da casa dos barcos e continuar volta ao mesmo ponto; nenhum erro no console. O pacote abre em 3 a 14 s.
 - **Quadro no M1, na bateria, 1920×1080:** 28 a 37 ms em nove pontos, de dia e às 21h30 (27 a 35 FPS). Numa segunda medida, com o Safari aberto e outra sessão testando, a chegada à noite deu 60 e 96 ms, contra 32 antes. **Repetir com o Mac livre**, e medir o entardecer (19h30), que só foi medido com o Safari aberto.
 - **Sons (23/12):** água no píer, corda de amarra e sino de boia tocam no lugar certo e calam longe da cidade; abafam dentro de casa. O remo carrega, mas não foi visto disparando no teste. Níveis ainda não ouvidos por ninguém. Todas as rotas dos moradores passam.
+- **23/12, meio-dia:** lampiões mais fortes e alaranjados; a câmera ignora esteio e balança; os 40 barcos balançam na placa de vídeo; a luta da capela foi testada do começo ao fim (surge, três fases, morre) e a câmera de lá foi baixada para não bater na viga, sem nova foto. Com a `main` nova, na bateria e em uso: 32 ms de dia no canal, 42 às 19h30 na praça (antes 65) e 42 na chegada à noite.
 - **O que pesava:** ruído calculado por pixel (virou tabela 3D) e tábua pintada sobre tábua (agora a profundidade é desenhada antes).
-- **Falta:** a luta da Capela dos Afogados na planta nova; a caravana e o barco do rio chegando; maré e barcos balançando; remar; a câmera, que encosta em esteio e balança na praça.
+- **Falta:** a caravana e o barco do rio chegando; maré; remar; repetir os quadros com o Mac livre.
