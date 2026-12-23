@@ -18,6 +18,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 |---|---|---|
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
+| Chefes | Gundar em andamento, nas branches `combate/chefes` e `combate/chefes-copia-2312` | Felipe aprovar a prévia; um chefe por vez |
+| Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo; na branch `roupas/povos` | vestir Derradeira; Hrafir espera Hrafnvik entrar |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
@@ -210,7 +212,7 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 | 1 | Auditoria de tudo o que existe | Feita em 22/12 |
 | 2 | Concept de armas, escudos, roupas, consumíveis, miscelânea e únicos | 30 pranchas em `previas/itens/folhas/`, com a modelagem refeita em 23/12; **espera Felipe** |
 | 3 | Ficha completa, quatro estados de desgaste, versão de cada cidade | Desgaste começado em espada, machado e adaga; o resto por fazer |
-| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Por fazer |
+| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Armas, escudos e armaduras no jogo em 23/12, na branch `roupas/povos`, com o retrato da mochila; falta medir no M1 e os consumíveis |
 | 5 | Sons, animações, economia e saque real | Por fazer; depende da recriação total |
 
 ## 11. Gente
@@ -223,8 +225,8 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 | Pedido | Documento | Próximo passo |
 |---|---|---|
-| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | prancha de Alder: trabalho, festa e luto |
-| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela de todos os itens do jogo |
+| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | Aûre no jogo |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (branch `roupas/povos`), com o golpe de duas mãos refeito; seguem consumíveis e diversos |
 
 ## 12. Roteiro, botânica e luta
 

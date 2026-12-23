@@ -105,7 +105,7 @@ def curv(it):
 c2,c8=curv(2),curv(9)
 CAV={i:max(-1,min(1,c2[i]*16+c8[i]*5)) for i in VZ}
 # ---------- reducao por colapso: o vertice que fica e um vertice original ----------
-def reduz(T,alvos,peso,S=B,trava=()):
+def reduz(T,alvos,peso,S=B,trava=(),linha={}):
     T=[t for t in T if len(set(t))==3];Q={};vt={}
     def qadd(i,n,d,w):
         q=Q.setdefault(i,[0]*10);a,b,c=n
@@ -125,7 +125,7 @@ def reduz(T,alvos,peso,S=B,trava=()):
     vivo=[True]*len(T);ver={i:0 for i in vt};h=[]
     def custo(a,b):
         # a some, b fica
-        if a in trava or(a in borda and b not in borda):return None
+        if a in trava or(a in borda and b not in borda)or a in linha and linha.get(b)!=linha[a]:return None
         q=[x+y for x,y in zip(Q[a],Q[b])];L=ln(sub(S[a],S[b]));return(max(0,err(q,S[b]))+1e-7*L)*peso.get(a,1)+L*L*2e-5*peso.get(a,1)
     def poe(i,j):
         for a,b in((i,j),(j,i)):

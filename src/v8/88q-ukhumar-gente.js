@@ -38,7 +38,7 @@
    kenu:c=>[sol(6),P(7.1,OF[0]+4,OF[1]+1,'trabalho',0,-1),P(12,25,16,'trabalho',-1,0),P(15,OF[0]+4,OF[1]+1,'trabalho',0,-1),D(21,c)],
    yaru:c=>[sol(7),P(7.5,-30,9.4,'posto',1,0),P(10.5,-2,-9.4,'posto',0,-1),P(13,24,9.4,'posto',-1,0),P(16,-38,0,'posto',1,0),D(19.5,c)]};
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ukhumar) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.ukh=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid)v.g.scale.setScalar(.84);v.home.set(c.x,0,c.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}v.home.set(c.x,0,c.z);v.p=id;v.ukh=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
   /* ================= CAMINHO: GRADE SOBRE A MESA ================= */
   const CL=.5,Uo=-96,Vo=-44,NU=416,NV=178;let livre=null;/* a mesa e a rua da Chegada */
   const idx=(u,v)=>{const a=Math.round((u-Uo)/CL),b=Math.round((v-Vo)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>Uo+(i%NU)*CL,cv=i=>Vo+(i/NU|0)*CL;

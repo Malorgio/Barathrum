@@ -48,6 +48,8 @@
     for(const s of['l','r']){const arm=s==='l'?k.armL:k.armR,el=s==='l'?J.elbowL:J.elbowR,wr=s==='l'?J.wristL:J.wristR;if(!arm||!el)continue;
       const d=V().copy(p['cot'+s]).sub(p['omb'+s]),f=V().copy(p['pun'+s]).sub(p['cot'+s]),h=V().copy(p['mao'+s]).sub(p['pun'+s]);
       const qt=emG(k.torso,QA),qi=QB.copy(qt).invert();d.applyQuaternion(qi);f.applyQuaternion(qi);
+      /* saia larga: o braço que pende abre um pouco, para a mão não afundar no pano */
+      if(k.spec8&&k.spec8.traje&&k.spec8.traje.corpo!=='tunica'&&d.y<0){const g=s==='l'?-1:1;d.x+=g*.055;d.z+=.03;f.x+=g*.075;f.z+=.13;}
       pendura(_q2,d,f,true);mistura(arm,_q2,w);arm.updateMatrixWorld(true);
       const qa=emG(arm,QA);const b=dobra(qa,V().copy(p['pun'+s]).sub(p['cot'+s]));_e.set(Math.min(0,b),0,0);_q2.setFromEuler(_e);mistura(el,_q2,w);
       if(wr){el.updateMatrixWorld(true);const qe=emG(el,QA);const c=dobra(qe,h);_e.set(Math.max(-.9,Math.min(.9,c)),0,0);_q2.setFromEuler(_e);mistura(wr,_q2,w*.7);}}

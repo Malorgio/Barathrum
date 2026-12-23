@@ -94,8 +94,8 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 | Frente | Branch | Estado |
 |---|---|---|
+| Roupa dos povos | `roupas/povos` | sete pranchas em prévia e **Alder, Aûre, Rugl, Ukhùr e Salmoura vestidos no jogo**; **não** juntada, espera a ordem de Felipe |
 | Telas, fase 8 | `interface/telas-fase8` | na `main` desde 23/12 |
-| Roupa dos povos | `roupas/povos` | fase 1 feita: sete pranchas, em prévia; **não** juntada |
 | **Ilha: estradas, ponte, plantas** | `ilha/estradas` (contém `interface/afogado`) | na `main` desde 23/12 |
 | Afogado e corpos em malha cheia | `interface/afogado` (contém a fase 8 das telas) | na `main` desde 23/12 |
 | Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | juntada na `main` em 23/12 |
@@ -106,6 +106,8 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | os quinze lugares no jogo, na branch; **não** juntada; ver "Retomar por aqui" |
 | Interiores de Aurelia | `cidades/aurelia-interiores` | conversa própria aberta em 23/12 |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
+| Chefes | `combate/chefes` | aberta em outra conversa em 23/12: fichas e prévia do primeiro chefe; nada no jogo sem prévia aprovada |
+| Vila do Nevoeiro e mosteiro | `cidades/nevoeiro-mosteiro` | aberta em outra conversa em 23/12: vila como encontro de rotas, mosteiro de escribas no lugar da catedral |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
@@ -123,8 +125,8 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 ## Fila de pedidos novos (23/12)
 
 1. **Concluir a ilha: feito em 23/12**, na `main` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
-2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
-3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md). Auditoria dos 149 itens, 30 pranchas (`previas/itens/`) e fichas de armas e escudos prontas; vieram da branch `itens/concept`, que ficou sem ser juntada. **Não juntar aquela branch inteira:** ela traz o conserto da fonte de Aurelia, que Felipe mandou deixar para depois. Próximo: ficha das roupas, dos consumíveis e dos diversos.
+2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), fase 1 feita em 23/12: as sete pranchas, na branch `roupas/povos`. Fase 2: Alder vestido no jogo em 23/12 (36 moradores). Aûre vestido em 23/12 (os dez moradores), e malha cheia de corpo e rosto para até seis pessoas a 12 m, em todas as cidades. Rugl vestido em 23/12 (os dez de Ferrugal), com ombro, barra e manga corrigidos para todos. Ukhùr vestido em 23/12 (os oito de Ukhumar); crianças com corpo de criança e idade do elenco no rosto. Salmoura vestida em 23/12 (dezessete, com rede, remendo e sal). Próximo povo: Derradeira. **Antes dela, por ordem de Felipe em 23/12: itens** (curadoria de `itens/concept`, ajuste aos corpos e animações novos, mais armas e armaduras). Hrafir espera: Hrafnvik ainda não está no jogo. Medir Ferrugal com o Mac livre. Receita, medidas e defeitos em `previas/roupas/LEIA.md`.
+3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md). Auditoria dos 149 itens, 30 pranchas (`previas/itens/`) e fichas de armas e escudos prontas. **Não juntar a branch `itens/concept` inteira:** ela traz o conserto da fonte de Aurelia, que Felipe mandou deixar para depois. Em 23/12, na branch `roupas/povos`: armas, seis escudos, aljava, ferramentas dos moradores e 26 armaduras (cinco novas) nos corpos novos; o inimigo pode largar a arma que usava; lendários fora de loja e sorteio; desenhos da mochila tirados do modelo. Fotos em `previas/itens/no-jogo/`. Golpe de duas mãos refeito em 23/12 (`89ra-empunha.js`, tabela `GOLPE`: um de cima e um de volta), no protagonista e no inimigo; visto em fotos paradas, não jogado. **A branch `roupas/povos` ainda não está na `main`: juntar só com ordem de Felipe.** **Estado das outras frentes em 23/12, 12h:** Vila do Nevoeiro e mosteiro na branch `cidades/nevoeiro-mosteiro` (roteiro em `docs/VILA-MOSTEIRO.md` da branch; o próximo é o relevo; nada no código do jogo ainda); chefes na branch `combate/chefes`, com o Gundar que entra no jogo ainda em andamento e guardado em `combate/chefes-copia-2312` (cópia de segurança não conferida; vale a `combate/chefes` se ela estiver mais nova). **Falta, nesta ordem:** malha da nuca dos elmos mais escura, trapos iniciais do protagonista, consumíveis e diversos (pranchas 15 a 28), FPS com a placa completa (33 mil triângulos no protagonista, não medido). Depois dos itens: roupa de Derradeira, Hrafnvik, missão principal um ato por vez.
 
 **Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.
 - Medido no M1 com outra cópia do jogo aberta, em 2880×1800: seis moradores cheios por perto, 22,9 ms por quadro (mediana); os mesmos na malha antiga, 21,4 ms.
