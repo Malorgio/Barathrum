@@ -1,14 +1,36 @@
 # Continuar daqui
 
-Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 14h45, para a outra conta Pro que já trabalha neste projeto. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
-**Primeira mensagem para o Claude da outra conta** (copie e cole):
+**Se Felipe escreveu só "leia os md e continue", é isto que se faz:**
 
-> Clone https://github.com/Malorgio/Barathrum, leia `docs/CONTINUAR.md` e depois `docs/FASES.md`. Siga as regras de Felipe que estão lá. Me diga em que ponto está cada frente e o que espera a minha aprovação, e continue pelas telas, fase 2.
+1. `git fetch origin` e ler este arquivo na versão da `origin/main` (`git show origin/main:docs/CONTINUAR.md`), porque a cópia local pode estar velha. Não descartar nada que esteja sem commit: guardar em commit antes de trocar de branch.
+2. Dizer a ele, em poucas linhas, o que espera a aprovação dele.
+3. Trabalhar nesta ordem, com aprovação automática da opção recomendada e prévia mostrada a cada etapa:
+   1. **Hrafnvik** (`cidades/hrafnvik-na-ilha`): aliviar as formas distantes, depois o capim, e medir de novo.
+   2. **Interiores de Aurelia:** comparar `cidades/aurelia-interiores` com `copia/aurelia-interiores-aberto`, testar e terminar.
+   3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): conferir o que foi feito e testar junto com a branch de Hrafnvik.
+   4. **Fichas de itens** que faltam: roupas, consumíveis e diversos.
+4. Sem ordem dele: não juntar cidades na `main`, não mexer na fonte de Aurelia, não atualizar o app instalado.
+
+## Retomar por aqui (23/12, 14h45)
+
+1. **Hrafnvik, desempenho** (`cidades/hrafnvik-na-ilha`, leia `docs/HRAFNVIK.md` de lá). A cidade está de pé no jogo. Na medida mais limpa, 92 ms por quadro na rua do cais e 77 no segundo terraço; a meta é 33. Já resolvidos: recorte por pixel do chão, rocha da ilha dentro da cidade, Continuar no píer. **Próximo: aliviar o material `longe` (cerca de 300 mil triângulos, fora do passo de profundidade) e depois o capim.** Mesmo sem a cidade a cena custou 117 ms com o Mac ocupado, contra 170 inteira: há peso comum ao jogo para investigar.
+2. **Câmera nas paredes:** só naquela branch, `77-rotina.js` volta a respeitar as paredes de Ukhumar, Aurelia, Ferrugal e Derradeira. Conferido em Aurelia e Ukhumar. A `main` ainda tem o defeito.
+3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): os quinze lugares estão no jogo, na branch. A conversa que fez relata trilhas, colisão, salvar e Continuar sem erro, e a horta em 74 a 87 ms (62 a 71 sem os arredores). Treze lugares mudaram de posição em relação à prévia aprovada. Faltam som, interiores e conferência de quem for juntar. O teto de 120 s da passagem está na branch de Hrafnvik; as duas ainda não foram testadas juntas.
+4. **Interiores de Aurelia** (`cidades/aurelia-interiores`): em andamento em 23/12. O que estava em aberto às 14h50, **sem teste**, está copiado em `copia/aurelia-interiores-aberto`; se a branch principal tiver commit mais novo, vale ela.
+5. **Europa esquecida** (`lugares/europa-esquecida`): primeira leva em prévia, **espera a aprovação de Felipe**.
+6. **Itens:** faltam as fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
+
+**Conflitos ao juntar com a `main`** (simulados em 23/12, antes desta atualização): Hrafnvik, arredores de Ukhumar, Aurelia e Europa entravam limpas; `masmorras/mapa`, `roupas/povos`, `lago/revelacao` e `arredores/mapa` conflitam só em documentos. Agora este arquivo também pode conflitar: valha o da `main`. Juntar na `main` só com a ordem de Felipe.
+
+**O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, Lago da Revelação, recriação total), que não podem ir para o repositório público; e a cópia dos saves. Peça esses arquivos a ele.
+
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
 
 ## Como começar
 
-1. Clone o repositório. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
+1. Atualize a sua cópia com `git fetch origin` (ou clone, se não houver) e guarde em commit o que estiver aberto antes de trocar de branch. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
 2. `python3 build.py` monta `index.html` e `mac/app/index.html` a partir de `game-source.html`, `src/v8/*.js` (em ordem alfabética) e `assets/`. Nunca edite os dois `index.html` à mão; em conflito de merge, refaça com o `build.py`.
 3. Para ver e fotografar o jogo sem tocar no app instalado: `ferramentas/foto/LEIA.md`.
 4. As prévias das cidades são páginas em `previas/`, fora do jogo. Abra por um servidor local (`python3 -m http.server`), não por duplo clique.
@@ -38,7 +60,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
-| Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
+| Hrafnvik | a cidade está de pé no jogo, na branch; gente, noite de Boca, sons e portas ainda só na prévia; barcos a Salmoura; rampa de carroça | branch `cidades/hrafnvik-na-ilha`: `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
@@ -55,7 +77,7 @@ O jogo inteiro está em torno de **37%**. Sem contar a recriação total, o mund
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 80% | maré, noite, auditoria |
-| – Hrafnvik | | 55% | em prévia, pesada |
+| – Hrafnvik | | 65% | no jogo, em branch; pesada; sem gente |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
@@ -78,16 +100,19 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
-| Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
+| Hrafnvik | `cidades/hrafnvik-na-ilha` | **cidade de pé no jogo (23/12), fora da `main`.** Feito: fiorde, bancada e serra; cidade assada (`assets/hrafnvik-nova/obra.bin`), colisão, câmera de interior, escadas dos pieres, salvar. Uma varredura a pé chega a todas as portas, interiores, armazéns, pieres e à saída da estrada. **Falta para ir à `main`:** peso (3,4 a 4,2 milhões de triângulos e 330 a 420 desenhos por quadro; 77 a 92 ms por quadro em 23/12, com uma cópia do jogo aberta; a meta é 33; o chão já foi aliviado, ver `HRAFNVIK.md`). **Depois:** gente e rotina, noite de Boca, portas que abrem, sons, estrada até Aurelia. Refazer: `python3 ferramentas/servidor.py`, abrir `/previas/hrafnvik/cidade/assar.html`, `python3 ferramentas/hrafnvik.py`, `python3 build.py`; `16l`, `88u` e `88v` são gerados |
+| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | os quinze lugares no jogo, na branch; **não** juntada; ver "Retomar por aqui" |
+| Interiores de Aurelia | `cidades/aurelia-interiores` | conversa própria aberta em 23/12 |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Chefes | `combate/chefes` | aberta em outra conversa em 23/12: fichas e prévia do primeiro chefe; nada no jogo sem prévia aprovada |
 | Vila do Nevoeiro e mosteiro | `cidades/nevoeiro-mosteiro` | aberta em outra conversa em 23/12: vila como encontro de rotas, mosteiro de escribas no lugar da catedral |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
-| Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) só subiu em 23/12 e **falta juntar e testar** |
+| Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) juntado em 23/12; falta testar a chegada |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
 | Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 começada pela cripta de Aldermere; fora do jogo |
+| Europa esquecida | `lugares/europa-esquecida` | primeira leva em prévia; espera Felipe; fora do jogo |
 | Lago da Revelação | `lago/revelacao` | fases 1 a 4 em prévia; será a tela de início; fora do jogo |
 | Consertos | `consertos/fonte-camera-chao` | fonte de Aurelia, câmera da morte e chão ao chegar; a fonte espera Felipe |
 
@@ -99,7 +124,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 
 1. **Concluir a ilha: feito em 23/12**, na `main` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
 2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), fase 1 feita em 23/12: as sete pranchas, na branch `roupas/povos`. Fase 2: Alder vestido no jogo em 23/12 (36 moradores). Aûre vestido em 23/12 (os dez moradores), e malha cheia de corpo e rosto para até seis pessoas a 12 m, em todas as cidades. Rugl vestido em 23/12 (os dez de Ferrugal), com ombro, barra e manga corrigidos para todos. Ukhùr vestido em 23/12 (os oito de Ukhumar); crianças com corpo de criança e idade do elenco no rosto. Salmoura vestida em 23/12 (dezessete, com rede, remendo e sal). Próximo povo: Derradeira. **Antes dela, por ordem de Felipe em 23/12: itens** (curadoria de `itens/concept`, ajuste aos corpos e animações novos, mais armas e armaduras). Hrafir espera: Hrafnvik ainda não está no jogo. Medir Ferrugal com o Mac livre. Receita, medidas e defeitos em `previas/roupas/LEIA.md`.
-3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md). Em 23/12, na branch `roupas/povos`: armas, seis escudos, aljava, ferramentas dos moradores e 26 armaduras (cinco novas) nos corpos novos; o inimigo pode largar a arma que usava; lendários fora de loja e sorteio; desenhos da mochila tirados do modelo. Fotos em `previas/itens/no-jogo/`. Golpe de duas mãos refeito em 23/12 (`89ra-empunha.js`, tabela `GOLPE`: um de cima e um de volta), no protagonista e no inimigo; visto em fotos paradas, não jogado. **A branch `roupas/povos` ainda não está na `main`: juntar só com ordem de Felipe.** **Estado das outras frentes em 23/12, 12h:** Vila do Nevoeiro e mosteiro na branch `cidades/nevoeiro-mosteiro` (roteiro em `docs/VILA-MOSTEIRO.md` da branch; o próximo é o relevo; nada no código do jogo ainda); chefes na branch `combate/chefes`, com o Gundar que entra no jogo ainda em andamento e guardado em `combate/chefes-copia-2312` (cópia de segurança não conferida; vale a `combate/chefes` se ela estiver mais nova). **Falta, nesta ordem:** malha da nuca dos elmos mais escura, trapos iniciais do protagonista, consumíveis e diversos (pranchas 15 a 28), FPS com a placa completa (33 mil triângulos no protagonista, não medido). Depois dos itens: roupa de Derradeira, Hrafnvik, missão principal um ato por vez.
+3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md). Auditoria dos 149 itens, 30 pranchas (`previas/itens/`) e fichas de armas e escudos prontas. **Não juntar a branch `itens/concept` inteira:** ela traz o conserto da fonte de Aurelia, que Felipe mandou deixar para depois. Em 23/12, na branch `roupas/povos`: armas, seis escudos, aljava, ferramentas dos moradores e 26 armaduras (cinco novas) nos corpos novos; o inimigo pode largar a arma que usava; lendários fora de loja e sorteio; desenhos da mochila tirados do modelo. Fotos em `previas/itens/no-jogo/`. Golpe de duas mãos refeito em 23/12 (`89ra-empunha.js`, tabela `GOLPE`: um de cima e um de volta), no protagonista e no inimigo; visto em fotos paradas, não jogado. **A branch `roupas/povos` ainda não está na `main`: juntar só com ordem de Felipe.** **Estado das outras frentes em 23/12, 12h:** Vila do Nevoeiro e mosteiro na branch `cidades/nevoeiro-mosteiro` (roteiro em `docs/VILA-MOSTEIRO.md` da branch; o próximo é o relevo; nada no código do jogo ainda); chefes na branch `combate/chefes`, com o Gundar que entra no jogo ainda em andamento e guardado em `combate/chefes-copia-2312` (cópia de segurança não conferida; vale a `combate/chefes` se ela estiver mais nova). **Falta, nesta ordem:** malha da nuca dos elmos mais escura, trapos iniciais do protagonista, consumíveis e diversos (pranchas 15 a 28), FPS com a placa completa (33 mil triângulos no protagonista, não medido). Depois dos itens: roupa de Derradeira, Hrafnvik, missão principal um ato por vez.
 
 **Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.
 - Medido no M1 com outra cópia do jogo aberta, em 2880×1800: seis moradores cheios por perto, 22,9 ms por quadro (mediana); os mesmos na malha antiga, 21,4 ms.
@@ -107,6 +132,10 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 - Refazer os dados: `python3 -I ferramentas/corpo.py PASTA_MAKEHUMAN assets/gente.bin PASTA_PELOS`.
 
 **Main quest:** o roteiro está escrito e aprovado em `ROTEIRO.md` (parte 2). Falta torná-la jogável, um ato por vez.
+
+## Prévias: como abrir a versão certa (23/12)
+
+Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previas/`. A página separa o que vale do que já foi substituído, e a prévia antiga abre com uma faixa de aviso (`previas/substituidas.json`: acrescentar a pasta quando algo entra no jogo). **Não usar `python3 -m http.server`:** ele deixa o navegador guardar os dados pesados e mostra versão velha. O painel de navegador do app do Claude está sem WebGL: página 3D não abre nele, só no Safari ou no Chrome.
 
 ## TODO, na ordem
 
@@ -119,6 +148,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
      - Conferido em cópia isolada, em 1920×1080 e 2880×1800: título nas várias horas, configurações, criação por teclado, Esc, origem e entrada no afogamento, sem erro. O vídeo é solto quando o jogo começa.
      - Menu a 47 quadros por segundo durante o preparo, com o Mac ocupado por outras conversas: não é medida limpa. O menu apareceu em 25 a 38 s, contra 35 s da versão anterior na mesma hora; só com o Mac livre dá para dizer se abriu mais rápido.
      - Continuar com save: conferido, volta ao mesmo lugar (`8-continuar.jpg`).
+     - Prévias com o logo antigo, corrigidas em 23/12: a página `previas/telas-fase2/` e as fotos de `previas/abertura-lago/` usam o logo de ferro e brasa. Branch cortada antes de 23/12 mostra o logo antigo ao abrir o jogo inteiro: trazer a `main` antes de mostrar. A página do lago, na branch `lago/revelacao`, ainda tem o nome antigo.
      - Falta: controle, mouse, som do lago no título (o vídeo está mudo) e medir com o Mac livre.
    - **Atenção:** só as imagens são novas. Ao começar a jogar, o mundo 3D ainda é o antigo, até cada redesenho entrar no jogo.
    - **Onde está:** `src/telas/carga.html` (carregamento e foto de fundo), `src/v8/89k-titulo.js` (título, menus, passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
@@ -209,5 +239,6 @@ A cidade aprovada entrou no lugar da antiga. A antiga saiu inteira.
 - **Testado:** as 40 portas e as 20 salas se alcançam a pé; as leituras das salas ficam ao alcance; salvar dentro da casa dos barcos e continuar volta ao mesmo ponto; nenhum erro no console. O pacote abre em 3 a 14 s.
 - **Quadro no M1, na bateria, 1920×1080:** 28 a 37 ms em nove pontos, de dia e às 21h30 (27 a 35 FPS). Numa segunda medida, com o Safari aberto e outra sessão testando, a chegada à noite deu 60 e 96 ms, contra 32 antes. **Repetir com o Mac livre**, e medir o entardecer (19h30), que só foi medido com o Safari aberto.
 - **Sons (23/12):** água no píer, corda de amarra e sino de boia tocam no lugar certo e calam longe da cidade; abafam dentro de casa. O remo carrega, mas não foi visto disparando no teste. Níveis ainda não ouvidos por ninguém. Todas as rotas dos moradores passam.
+- **23/12, meio-dia:** lampiões mais fortes e alaranjados; a câmera ignora esteio e balança; os 40 barcos balançam na placa de vídeo; a luta da capela foi testada do começo ao fim (surge, três fases, morre) e a câmera de lá foi baixada para não bater na viga, sem nova foto. Com a `main` nova, na bateria e em uso: 32 ms de dia no canal, 42 às 19h30 na praça (antes 65) e 42 na chegada à noite.
 - **O que pesava:** ruído calculado por pixel (virou tabela 3D) e tábua pintada sobre tábua (agora a profundidade é desenhada antes).
-- **Falta:** a luta da Capela dos Afogados na planta nova; a caravana e o barco do rio chegando; maré e barcos balançando; remar; a câmera, que encosta em esteio e balança na praça.
+- **Falta:** a caravana e o barco do rio chegando; maré; remar; repetir os quadros com o Mac livre.

@@ -1,0 +1,142 @@
+"""Fichas de armas e escudos. Edite aqui e rode: python3 ferramentas/fichas_armas.py
+Grava previas/itens/fichas-armas.json (para o jogo ler depois) e docs/ITENS-ARMAS.md."""
+import json
+# nome | kg | golpe s | alcance m | corte ou choque contra pano, malha, placa (0 a 5) | ruído 0 a 3 | golpes até quebrar | prata | quem conserta | quem larga | por que existe
+T = {
+'Lâminas curtas': '''
+Adaga de cinto|.35|.30|1.9|3,1,0|0|260|14|ferreiro|qualquer morador armado|a lâmina de todos; é a medida das outras
+Adaga de misericórdia|.4|.34|1.9|2,3,3|0|200|38|armeiro|guarda da Derradeira|única curta que entra em placa, só com o inimigo caído ou preso
+Punhal de caça|.3|.30|1.8|3,1,0|0|240|18|ferreiro|caçador|esfola sem estragar o couro
+Faca de esfolar|.2|.28|1.6|2,0,0|0|220|10|ferreiro|caçador de Hrafnvik|rende uma pele a mais; má de briga
+Faca de cozinha|.25|.28|1.7|2,0,0|0|120|4|ferreiro|dono de casa acuado|está em toda cozinha, sem dono que reclame
+Estilete|.2|.26|1.7|2,2,1|0|140|44|armeiro|cobrador de Aurelia|passa em revista: não aparece no corpo
+Adaga cerimonial de Lumen|.45|.32|1.9|3,1,0|0|300|não se vende|ninguém|ninguém|brilha na mão e denuncia; prova de linhagem, não vantagem
+Seax|.5|.36|2.0|4,1,0|0|300|26|ferreiro|gente de Hrafnvik|faca de trabalho que também é arma de guerra
+Facão de mato|.7|.42|2.1|4,1,0|1|280|16|ferreiro|mateiro, mineiro|abre trilha no mato fechado''',
+'Espadas': '''
+Espada curta de milícia|.95|.42|2.2|4,1,0|1|300|30|ferreiro|milícia de Aldermere|a do começo; barata e sem graça
+Espada de armar|1.2|.46|2.55|4,2,1|1|420|90|armeiro|soldado de Ferrugal|aço Rugl numerado: roubada, é reconhecida
+Espada longa|1.5|.54|2.8|5,2,2|1|400|140|armeiro|cavaleiro|uma ou duas mãos
+Montante|2.8|.74|3.3|5,3,2|2|380|210|armeiro|guarda-costas|abre roda contra vários; não cabe em corredor
+Sabre de cavalaria leve|1.0|.42|2.6|5,1,0|1|320|80|armeiro|cavaleiro de Ukhumar|a melhor de cima do cavalo
+Falcione|1.4|.52|2.4|5,2,1|1|380|46|ferreiro|salteador, açougueiro|peso de machado para quem só sabe cortar
+Espada de execução|1.9|.68|2.6|5,1,0|1|260|não se vende|armeiro|carrasco da Derradeira|sem ponta; quem a leva é evitado
+Espada de treino|.8|.42|2.3|1,0,1|2|180|5|carpinteiro|recruta|treina sem matar
+Espada quebrada|.6|.34|1.8|3,1,0|1|80|3|ferreiro, como sucata|morto antigo|refeita, vira espada curta''',
+'Machados': '''
+Machadinha de lenha|.8|.46|2.0|4,1,1|1|300|9|ferreiro|lenhador|racha lenha e porta fraca
+Machado de guerra|1.4|.60|2.4|5,2,2|1|360|58|ferreiro|soldado de Ferrugal|a barba puxa o escudo
+Machado de duas mãos|2.9|.80|2.9|5,3,4|2|340|120|armeiro|carcereiro|o corte que passa placa
+Machado dinamarquês|1.9|.70|3.1|5,3,2|2|260|96|ferreiro de Hrafnvik|guerreiro de Hrafnvik|alcance de haste e folha fina, que lasca
+Machado de arremesso|.6|.50|14|4,1,1|1|60|16|ferreiro|guerreiro de Hrafnvik|busca-se de volta
+Enxó de carpinteiro|.9|.48|2.0|3,2,1|1|240|12|ferreiro|carpinteiro|o fio deitado passa pelo aparo''',
+'Maças e impacto': '''
+Clava|1.3|.56|2.2|2,2,2|1|140|2|ninguém; faz-se outra|foragido|custa um galho
+Porrete cravejado|1.2|.54|2.1|3,2,1|1|110|4|carpinteiro|salteador|prego solta e fica na ferida
+Maça de flange|1.5|.62|2.3|3,4,4|1|460|72|ferreiro|soldado de Ferrugal|resposta comum à armadura
+Maça de guerra|1.7|.64|2.3|3,4,4|1|440|130|armeiro|capitão de Aurelia|mesma função da de flange; quem a leva manda
+Martelo de guerra|1.8|.68|2.4|2,4,5|2|440|110|armeiro|soldado de Ferrugal|o melhor contra placa, ruim contra pano
+Martelo de ferreiro|1.6|.66|2.0|2,3,3|2|400|14|o próprio ferreiro|ferreiro|conserta na bigorna; arma por acaso
+Mangual|1.6|.72|2.6|3,3,2|2|220|12|carpinteiro|camponês|contorna o escudo e pode voltar em quem erra
+Estrela da manhã|1.6|.64|2.3|4,3,3|1|340|84|armeiro|mercenário|fura e amassa, pior nos dois
+Picareta de guerra|1.5|.66|2.3|2,4,5|2|320|52|ferreiro|mineiro de Ferrugal|fura placa e às vezes fica presa
+Cajado ferrado|1.4|.48|2.9|2,2,1|1|260|8|ferreiro|andarilho|ajuda na subida; passa por bengala''',
+'Hastes': '''
+Lança de caça|1.7|.52|3.2|4,2,1|1|240|20|ferreiro|caçador|a travessa segura a fera longe
+Lança de guerra|2.0|.54|3.7|4,3,1|1|260|34|ferreiro|soldado de Aurelia|a haste comum de fila
+Pique|4.2|.95|6.0|4,3,1|2|200|28|carpinteiro|milícia da Derradeira|só em grupo; sozinho, atrapalha
+Alabarda|2.9|.76|3.3|5,3,3|2|320|100|armeiro|guarda de portão|corta, estoca e puxa do cavalo
+Glaive|2.4|.66|3.4|5,2,1|1|280|88|armeiro|guarda de Ukhumar|varre melhor que a alabarda, não fura placa
+Voulge|2.7|.74|3.1|5,2,2|2|300|40|ferreiro|milícia de Ferrugal|alabarda de quem não pode pagar uma
+Foice de guerra|2.2|.68|3.3|5,1,0|1|200|12|ferreiro|camponês em revolta|foice virada no fogo
+Forcado de feno|1.6|.56|3.1|3,1,0|1|140|5|ferreiro|camponês|está em todo celeiro
+Arpão de Salmoura|1.9|.58|3.0|4,2,1|1|220|18|ferreiro|pescador|prende e a corda puxa; pesca grande
+Bordão de peregrino|1.1|.44|2.8|1,1,1|0|200|3|carpinteiro|peregrino|o mais quieto dos longos; ninguém desconfia''',
+'Distância': '''
+Arco curto de caça|.6|.60|38|4,1,0|0|260|24|arqueiro|caçador|usa-se agachado
+Arco longo|1.0|.85|70|5,3,1|0|240|60|arqueiro|arqueiro da Derradeira|pede força; não se usa agachado
+Arco composto de Ukhumar|.8|.62|55|5,2,1|0|220|150|só em Ukhumar|cavaleiro de Ukhumar|do cavalo; a chuva o estraga
+Besta leve|2.6|1.2|45|4,3,1|1|280|75|armeiro|guarda de caravana|arma-se com a mão; fica pronta no colo
+Besta pesada|5.0|1.9|60|5,4,3|2|300|130|armeiro|besteiro de Aurelia|força sem treino; recarga longa e parada
+Funda de pastor|.1|.55|30|2,1,1|0|120|1|ninguém; trança-se outra|pastor|munição no chão
+Dardo|.8|.48|18|3,2,0|0|40|6|ferreiro|guerreiro de Hrafnvik|levam-se três
+Faca de arremesso|.2|.34|11|2,0,0|0|40|5|ferreiro|salteador|distrai mais do que mata
+Pedra de rio|.4|.36|15|1,1,0|1|sem fim|0|ninguém|ninguém|barulho em outro lugar chama guarda''',
+'Ferramentas que viram arma': '''
+Foice de colheita|.5|.42|2.0|3,0,0|0|140|5|ferreiro|camponês|colhe erva e trigo
+Enxada|1.7|.60|2.7|3,1,1|1|160|6|ferreiro|camponês|abre horta e cova rasa
+Pá de coveiro|1.8|.56|2.6|2,2,1|2|200|8|ferreiro|coveiro da Derradeira|enterra; levar uma levanta perguntas
+Tesoura de tosquia|.4|.34|1.6|2,0,0|1|100|6|ferreiro|pastor|tira lã
+Gancho de açougueiro|.4|.36|1.7|3,0,0|0|160|5|ferreiro|açougueiro|pendura a caça para limpar
+Remo|2.4|.74|3.1|1,2,1|1|120|7|carpinteiro|barqueiro|sem ele o barco não anda
+Banco de taverna|3.0|.80|1.8|2,2,1|3|3|2|carpinteiro|bêbado|quebra em três golpes; também apara''',
+'Improviso, já no jogo': '''
+Garrafa quebrada|.3|.28|1.6|3,0,0|1|6|0|ninguém|bêbado|falta prancha
+Corrente de poço|3.2|.64|3.1|2,3,2|3|180|7|ferreiro|preso, carcereiro|a abertura depende dela; falta prancha
+Tocha de pinho|.8|.44|2.2|1,0,0|0|12|1|ninguém; faz-se outra|vigia|queima, ilumina e afasta bicho''',
+}
+# nome | kg | cobre (0 a 5) | apara flecha | ruído | golpes até quebrar | prata | marca | quem larga | por que existe
+E_ = '''
+Broquel|1.1|1|não|1|420|36|sem brasão|cobrador, duelista|desvia em vez de cobrir; cabe no cinto
+Redondo com umbo|3.4|3|parte|2|160|28|corvo da casa|guerreiro de Hrafnvik|tábua racha, troca-se a tábua; boia
+Escudo de pipa|4.2|4|sim|2|220|60|sino da igreja fortificada|guarda da Derradeira|cobre a perna, bom a cavalo
+Escudo de aquecedor|2.8|3|parte|2|260|64|balança das guildas|soldado de Aurelia|meio-termo: corre-se com ele
+Pavês de besteiro|7.5|5|sim|3|300|70|cor da companhia|besteiro de Aurelia|finca no chão; andando, cansa
+Tampa de barril|1.8|2|não|2|60|2|queimada da taverna|bêbado, salteador|escudo de quem não tem escudo'''
+# nome | kg cada | muda no tiro | volta inteira, em 10 | prata por 10 | quem faz
+M_ = '''
+Flecha de caça|.05|a do arco|7|2|arqueiro
+Flecha de guerra|.06|mais 1 contra malha, menos 1 contra pano|4|5|ferreiro de Ferrugal
+Flecha incendiária|.09|queima palha, pano e breu; perde um terço do alcance|0|9|Aurelia
+Virote|.08|o da besta|5|4|armeiro
+Virote pesado|.12|mais 1 contra placa; só na besta pesada|3|9|ferreiro de Ferrugal
+Balas de funda|.05|mais 1 contra pano, voa 10 m a mais que pedra|3|3|ferreiro de Ferrugal'''
+le = lambda t: [l.split('|') for l in t.strip().split('\n')]
+num = lambda s: float(s) if s.replace('.', '', 1).isdigit() else s
+br = lambda s: (lambda f: s if isinstance(f, str) else ('%g' % f).replace('.', ','))(num(s))
+J, md, n = [], [], 0
+for cat, t in T.items():
+    md += [f'## {cat}', '', '| Arma | kg | Golpe | Alcance | Pano, malha, placa | Ruído | Dura | Prata | Conserta | Quem larga | Por que existe |', '|---|---|---|---|---|---|---|---|---|---|---|']
+    for l in le(t):
+        assert len(l) == 11, l
+        no, kg, g, al, ef, ru, du, pr, co, la, pq = l; n += 1
+        J.append(dict(nome=no, categoria=cat, kg=num(kg), golpe=num(g), alcance=num(al), contra=dict(zip(('pano', 'malha', 'placa'), map(int, ef.split(',')))), ruido=int(ru), dura=num(du), prata=num(pr), conserta=co, larga=la, motivo=pq))
+        md.append(f"| {no} | {br(kg)} | {br(g)} s | {br(al)} m | {ef.replace(',', ' · ')} | {ru} | {br(du)} | {br(pr)} | {co} | {la} | {pq} |")
+    md.append('')
+md += ['## Escudos', '', '| Escudo | kg | Cobre | Segura flecha | Ruído | Dura | Prata | Marca | Quem larga | Por que existe |', '|---|---|---|---|---|---|---|---|---|---|']
+S = []
+for l in le(E_):
+    assert len(l) == 10, l
+    no, kg, cb, fl, ru, du, pr, ma, la, pq = l
+    S.append(dict(nome=no, kg=num(kg), cobre=int(cb), flecha=fl, ruido=int(ru), dura=num(du), prata=num(pr), marca=ma, larga=la, motivo=pq))
+    md.append(f"| {no} | {br(kg)} | {cb} | {fl} | {ru} | {br(du)} | {br(pr)} | {ma} | {la} | {pq} |")
+md += ['', '## Munição e porte', '', '| Munição | kg | O que muda | Volta inteira, em 10 | Prata por 10 | Quem faz |', '|---|---|---|---|---|---|']
+Mu = []
+for l in le(M_):
+    no, kg, mu, vo, pr, fa = l
+    Mu.append(dict(nome=no, kg=num(kg), muda=mu, volta=int(vo), prata10=num(pr), faz=fa)); md.append(f"| {no} | {br(kg)} | {mu} | {vo} | {pr} | {fa} |")
+md += ['', '**Aljava:** 0,7 kg, 24 flechas, 10 de prata. **Estojo de virotes:** 0,9 kg, 18 virotes, 14 de prata; a chuva não entra. Sem um dos dois, leva-se só o que cabe na mão: 5.']
+nomes = [q['nome'] for q in J + S]; assert len(set(nomes)) == len(nomes)
+topo = f'''# Fichas de armas e escudos
+
+23/12/2026. {n} armas e {len(S)} escudos. Gerado por `ferramentas/fichas_armas.py`: edite lá, não aqui. Os mesmos números saem em `previas/itens/fichas-armas.json`.
+
+**São números de projeto, ainda não jogados.** Nada disto está no jogo; o equilíbrio só se fecha em luta. Os desenhos estão em `previas/itens/folhas/` (01 a 09).
+
+## Como ler
+
+- **Golpe:** segundos do começo ao fim. **Alcance:** corpo a corpo, da mão à ponta com o passo; distância, onde ainda acerta.
+- **Pano, malha, placa:** de 0 (não fere) a 5 (derruba). Nenhuma arma tem 5 nas três: é o que obriga a escolher.
+- **Ruído:** 0 calado, 1 pano e couro, 2 metal que bate, 3 acorda a rua. Vale ao andar e ao guardar.
+- **Dura:** golpes até quebrar. Os quatro estados visuais trocam em 75%, 45% e 15%; abaixo de 45% perde um ponto contra malha e placa.
+- **Prata:** régua adotada aqui: um pão preto custa 1, um dia de trabalho braçal paga 4. O preço é o da cidade de origem; fora dela, soma-se o caminho. Vendendo, recebe-se cerca de um terço, menos o desgaste.
+- **Quem larga:** o morto larga o que usava, no estado em que estava. Não há sorteio.
+- **Conserta:** ferreiro há em toda cidade; armeiro, só em Aurelia e Ferrugal.
+
+'''
+open('docs/ITENS-ARMAS.md', 'w', encoding='utf8').write(topo + '\n'.join(md) + '\n')
+json.dump(dict(armas=J, escudos=S, municao=Mu), open('previas/itens/fichas-armas.json', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
+print(n, 'armas,', len(S), 'escudos')
+for q in J:
+    c = q['contra']
+    if min(c.values()) >= 5 or sum(c.values()) > 12: print('forte demais:', q['nome'], c)
