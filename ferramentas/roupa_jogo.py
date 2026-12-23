@@ -29,6 +29,7 @@ PECAS={ # pasta, forma que dá a malha, formas, afastamento, corte (altura em me
  'capuz':('donitz_monk_robe_hood','MJ',H_+M_+C_,0,None,0,(2400,1000,380)),
  'capuzBaixo':('donitz_monk_robe_hood_down','HJ',H_+M_,0,None,0,(2400,1000,380)),
  'gorro':('mindfront_knitted_hat_01','HJ',H_+C_,.006,None,0,(440,300,150)),
+ 'botaPele':('punkduck_winter_boots','HJ',H_+M_+C_,.004,None,1,(2200,900,320)),
  # feitas aqui, sobre o corpo e a roupa
  'faixa':(None,'HJ',H_+M_,0,None,0,(3000,1100,360)),
  'sandalia':(None,'HJ',H_+M_+C_,.0045,None,1,(1400,620,240))}
@@ -41,6 +42,7 @@ def zona(n,uv,p):
         if .948<y<1.0 and abs(x)<.235:return 2
         if .745<y<.782:return 3
     if n=='vestido' and v>.95:return 3
+    if n=='botaPele' and y>.318:return 4
     return 0
 def cru(A,sc,P):
     k=[abs(P[sc[e][0]][e]-P[sc[e][1]][e])/sc[e][2] if e in sc else 1 for e in range(3)]
@@ -238,14 +240,14 @@ def faz(n):
                 pu=pose(cru(Au,su,FORMAS[f]),wu,FORMAS[f],0,MG.get(un,1));nu=norm(pu,Tu);pu=[add(a,mulv(m,PECAS[un][3]*ESC*10)) for a,m in zip(pu,nu)];g=anel(pu,Tu,au,1);p=pos[f];h=anel(p,T,[0]*len(p),0)
                 pos[f]=assenta(p,g,h,(1.42 if fx is H_ else 1.30)*ESC*10)
     lad=[pw['ba','L'][i]+pw['aa','L'][i]>=pw['ba','R'][i]+pw['aa','R'][i] for i in range(len(A))]
-    if n=='tunica':
-        ex=[]
-        for y in(.745,.782,.948,1.0):T,TU=fende(T,TU,uv,pr,y,ex)
+    if n in('tunica','botaPele'):
+        ex=[];linha={}
+        for y in(.745,.782,.948,1.0) if n=='tunica' else(.318,):k=len(pr);T,TU=fende(T,TU,uv,pr,y,ex);linha.update({i:y for i in range(k,len(pr))})
         for i,j,q in ex:
             for p in pos.values():p.append(tuple(p[i][e]*(1-q)+p[j][e]*q for e in range(3)))
             ar.append(ar[i]*(1-q)+ar[j]*q);lad.append(lad[i])
-    return fecha(n,pos,[T,TU,uv,*ilhas(n,T,TU,uv,pr)],ar,lad)
-def fecha(n,pos,ilh,ar,lad):
+    return fecha(n,pos,[T,TU,uv,*ilhas(n,T,TU,uv,pr)],ar,lad,linha if n in('tunica','botaPele') else {})
+def fecha(n,pos,ilh,ar,lad,linha={}):
     _,b0,fs,_,_,_,niv=PECAS[n];B0=FORMAS[b0];T,TU,uv,IL,Z,UV,zv=ilh
     p=pos[b0];N=norm(p,T);viz={}
     for t in T:
@@ -253,8 +255,8 @@ def fecha(n,pos,ilh,ar,lad):
     S_=p
     for _ in range(3):S_=[mulv(tuple(sum(S_[j][e] for j in viz[i]) for e in range(3)),1/len(viz[i])) if i in viz else S_[i] for i in range(len(p))]
     cav=[dot(sub(S_[i],p[i]),N[i]) for i in range(len(p))]
-    ps={i:(80 if n=='tunica' else 8) if len(z)>1 else 2.2 if ar[i]>.3 else 1 for i,z in zv.items()}
-    LV=reduz(T,[x for x in niv if x<len(T)] or [len(T)-2],ps,{i:mulv(p[i],1/ESC) for i in viz})
+    ps={i:8 if len(z)>1 else 2.2 if ar[i]>.3 else 1 for i,z in zv.items()}
+    LV=reduz(T,[x for x in niv if x<len(T)] or [len(T)-2],ps,{i:mulv(p[i],1/ESC) for i in viz},linha=linha)
     # escala da trama: quatro voltas por metro, pela mediana da peça
     e=[]
     for t,tu in zip(T,TU):

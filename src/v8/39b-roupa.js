@@ -13,7 +13,7 @@
 
   /* ---- Alder: lã, linho e cânhamo ---- */
   const LA={parda:[.092,.062,.040],cinza:[.105,.098,.086],musgo:[.050,.054,.032],ruiva:[.115,.040,.024],azul:[.034,.046,.062],linho:[.44,.40,.31],crua:[.36,.315,.235],preta:[.016,.015,.016],fumo:[.034,.031,.031],
-    vinho:[.090,.018,.024],oliva:[.066,.064,.034],pedra:[.40,.365,.30],carvao:[.022,.021,.022],ocre:[.170,.100,.045]};
+    vinho:[.090,.018,.024],oliva:[.066,.064,.034],pedra:[.40,.365,.30],carvao:[.022,.021,.022],ocre:[.170,.100,.045],ferro:[.060,.056,.054],oleada:[.075,.058,.036]};
   const mix3=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
   V8.trajeAlder=function(sp,v){const n=v.name||'',r=V8.rnd(Math.floor((sp.seed||.5)*7e5)+5),tom=['parda','cinza','musgo','ruiva','azul'],pega=()=>tom[Math.floor(r()*5)],luto=/Viúva|Padre/.test(n),fem=!!sp.fem;
     const c=luto?LA.preta:mix3(sp.c1,LA[pega()],.6),T={cor:c,corpo:/Padre/.test(n)?'habito':fem?'vestido':'tunica',manga:mix3(LA.crua,LA.cinza,r()*.6),calca:mix3(LA.cinza,LA.fumo,r()),lama:.12+r()*.18};
@@ -33,7 +33,21 @@
     anselmo:{corpo:'habito',cor:'pedra',faixa:'vinho',sand:1},                       // manto de fórum
     tobiasselo:{corpo:'tunica',cor:'pedra',manga:'pedra',calca:'pedra',longa:1.3,suja:.5,sand:1},
     iris:{corpo:'vestido',cor:'ocre',sand:1}};
-  V8.trajeAure=function(sp,v){const a=AU[v.p];if(!a)return null;const c=n=>n&&LA[n],T={povo:'aure',corpo:a.corpo,cor:mix3(LA[a.cor],[.10,.09,.075],a.suja||0),manga:c(a.manga)||LA.pedra,calca:mix3(c(a.calca)||LA.pedra,[.10,.09,.075],a.suja||0),
-      camisa:LA.pedra,lama:a.suja?.24:.06,fita:a.fita,faixa:c(a.faixa),longa:a.longa,avental:a.avental,sand:a.sand,cabeca:a.cabeca,cabC:LA[a.cor]};
-    sp.rolled=0;sp.vest=0;sp.shawl=0;sp.apron=0;sp.scarf=0;sp.hood=0;sp.cap=0;if(!a.capa){sp.cloak=0;sp.hat=0;}sp.bare=a.sand?1:0;if(sp.beard)sp.beard=.012+sp.beard*.13;return T;};
+  /* ---- Rugl: feltro grosso, couro e bota de pelo, contra o frio e a fagulha ---- */
+  const BORDA=[.36,.30,.19],RU={
+    agostinho:{corpo:'tunica',cor:'ferro',manga:'ferro',calca:'fumo',longa:1.35,capa:1},     // o Mestre do Turno, de escuro e chapéu
+    brigida:{corpo:'vestido',cor:'ruiva',avental:'couro',luva:1,lama:.2},
+    teodoro:{corpo:'tunica',cor:'ferro',manga:'ferro',calca:'ferro',avental:'couro',luva:1,cabeca:'gorro',cab:'parda',lama:.3},
+    jacinto:{corpo:'tunica',cor:'carvao',manga:'fumo',calca:'carvao',luva:1,cabeca:'gorro',cab:'preta',lama:.32}, // fuligem até nos olhos
+    dulce:{corpo:'vestido',cor:'ocre',avental:'canhamo',cabeca:'capuz',cab:'crua',lama:.12},
+    nicolau:{corpo:'tunica',cor:'ocre',manga:'crua',calca:'fumo',fita:BORDA,capa:1,longa:1.2}, // troca com quem passa: anda de roupa boa
+    saturnino:{corpo:'tunica',cor:'oleada',manga:'cinza',calca:'ferro',luva:1,cabeca:'gorro',cab:'cinza',lama:.2,capa:1},
+    lurdes:{corpo:'vestido',cor:'cinza',avental:'couro',lama:.15},                             // sem luva: testa o fio na unha
+    celina:{corpo:'habito',cor:'carvao',cabeca:'capuz',cab:'fumo',lama:.1},                    // onze anos de luto
+    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25}};
+  const SUJO=[.10,.09,.075],monta=(sp,a,p)=>{const c=n=>n&&LA[n],T={povo:p.povo,corpo:a.corpo,cor:mix3(LA[a.cor],SUJO,a.suja||0),manga:c(a.manga)||LA[p.pano],calca:mix3(c(a.calca)||LA[p.pano],SUJO,a.suja||0),
+      camisa:LA[p.pano],lama:a.lama??(a.suja?.24:.06),fita:a.fita,faixa:c(a.faixa),longa:a.longa,avental:a.avental,sand:a.sand,pele:p.pele,luva:a.luva,cabeca:a.cabeca,cabC:LA[a.cab||a.cor]};
+    sp.rolled=0;sp.vest=0;sp.shawl=0;sp.apron=0;sp.scarf=0;sp.hood=0;sp.cap=0;if(!a.capa){sp.cloak=0;sp.hat=0;}sp.bare=a.sand?1:0;if(sp.beard)sp.beard=.012+sp.beard*.13;if(a.cabeca==='capuz'){sp.hairLen=.03;sp.bun=0;}/* cabelo preso sob o capuz */return T;};
+  V8.trajeAure=(sp,v)=>AU[v.p]?monta(sp,AU[v.p],{povo:'aure',pano:'pedra'}):null;
+  V8.trajeRugl=(sp,v)=>RU[v.p]?monta(sp,RU[v.p],{povo:'rugl',pano:'cinza',pele:1}):null;
 }

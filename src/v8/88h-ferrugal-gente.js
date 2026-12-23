@@ -42,7 +42,7 @@
    celina:c=>[L(7.5,'viuva','posto',1,0),L(11,'adro','posto',1,0),L(13,'viuva','posto',1,0),D(18.5,c)],
    fagulha:c=>[L(7.2,'rua','posto',0,1),P(9.5,46,-20,'posto',-1,0),L(12,'fundicao','posto',1,0),L(15,'lavagem','posto',0,1),D(18,c)]};
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ferrugal) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid)v.g.scale.setScalar(.84);/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+    if(p.kid)v.g.scale.setScalar(.84);/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
   /* ================= CAMINHO: GRADE SOBRE A CIDADE ================= */
   const CL=.6,U0=-36,V0=-66,NU=Math.ceil((113-U0)/CL),NV=Math.ceil(130/CL);let livre=null,alt=null;
   const idx=(u,v)=>{const a=Math.round((u-U0)/CL),b=Math.round((v-V0)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>U0+(i%NU)*CL,cv=i=>V0+(i/NU|0)*CL;

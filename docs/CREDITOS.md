@@ -240,7 +240,7 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
 
-### Roupa dos povos (23/12/2026): Alder e Aûre no jogo, os outros em prévia
+### Roupa dos povos (23/12/2026): Alder, Aûre e Rugl no jogo, os outros em prévia
 
 Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/assetpacks.html), usadas pelo molde, com tecido trocado e forma alterada:
 

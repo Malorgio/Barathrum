@@ -60,3 +60,13 @@ Escolhas minhas, que o pedido não traz e Felipe pode trocar: luto branco em Ukh
 **Medido no M1, praça de Aldermere, parado, nove moradores postos a 8 m, seis trechos alternados de 3,5 s:** quadro mediano de 33,3 ms com seis em malha cheia e 33,3 ms só com os que já a teriam (o primeiro trecho, sem ela, deu 50 ms, logo após a carga); 95% entre 34 e 49,5 ms contra 34 ms. Em Aurelia, seis em fila: 33,3 ms em malha cheia (95% em 49 a 50) contra 16,9 e 33,1 ms na comum. Não foi medido andando; montar a malha cheia de uma pessoa custa cerca de 35 ms, um engasgo possível quando alguém entra nos 12 m.
 
 **Falta em Aûre:** os defeitos da túnica e do hábito são os mesmos de Alder (ombro largo, sentar); a mão às vezes atravessa a capa do guarda; o cinto da túnica tem borda irregular; a franja de Clarisse cobre um olho; roupa de festa e luto; ver em movimento.
+
+**Rugl, 23/12/2026.** Fotos `rugl-*.jpg`. Os dez moradores de Ferrugal, um traje para cada um (`RU`, em `39b-roupa.js`; `monta` agora serve a todos os povos).
+
+- Peça nova: bota de pelo (`botaPele`), com a gola de pele separada por cor; sob saia, só a parte de baixo. A luva é a mão do próprio corpo, em couro. `roupa.bin`: 1.257 KB, doze peças.
+- `88h-ferrugal-gente.js` veste de novo depois de saber quem é a pessoa, como em Aurelia.
+- Correções que valem para todos os povos: ombro da túnica e do hábito baixado e recolhido; barra e cinto com borda reta (o redutor não tira mais vértice da linha de corte: `linha`, em `corpo.py`); a camisa cobre o antebraço dentro da manga larga, e a mão não aparece mais solta; cabelo preso sob o capuz; capa menos larga.
+
+**Medido no M1, diante da forja, parado, seis em fila, quatro trechos alternados de 3,5 s, duas rodadas:** malha comum e cheia deram o mesmo (33 a 34 ms na primeira, 49 a 50 ms na segunda; 95% entre 67 e 83 ms). A máquina estava ocupada com outros programas, com carga de 10 a 25, então o número absoluto não vale: medir Ferrugal de novo com o Mac livre.
+
+**Falta em Rugl:** manchas claras pequenas na cava do hábito de Celina; a mão às vezes atravessa avental e capa; roupa de festa, de banho e de taverna; ver em movimento.
