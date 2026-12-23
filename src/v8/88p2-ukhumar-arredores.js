@@ -71,7 +71,7 @@
     for(let i=0;i<1100;i++){const a=R()*6.28,r=r_(12,30);if(R()<ss(34,13,r)){const x=ox+Math.cos(a)*r,z=oz+Math.sin(a)*r;if(AR.trilha(x,z)>.5)B.push([x,z,r_(.7,1.5)]);}}cop(lam(40,.42,.22,.018,.6,G),B,false);yield;
     /* lavoura do zigurate: cebola e cevada em tabuleiro, com rego entre um e outro */const C1=[],C2=[];let t=0;for(let z=HO.z0+1;z<HO.z1-6;z+=8.4,t++){const cv=t%3===1;for(let b=.9;b<7.2;b+=cv?.42:.55)for(let x=HO.x0+1.4;x<HO.x1-1;x+=cv?.42:.4){if(R()<.07)continue;const X=x+r_(-.06,.06),Z=z+b+r_(-.05,.05);(cv?C2:C1).push([X,Z,r_(.75,1.2)]);}yield;}
     cop(lam(9,.44,.06,.022,.32,[[.16,.25,.10],[.21,.30,.12]]),C1,false);yield;cop(lam(20,.86,.13,.015,.34,[[.50,.40,.17],[.42,.36,.14],[.32,.33,.10]]),C2,false);yield;
-    /* tamareiras e junco: no mesmo sorteio de detalhe da cidade */const P=[],J=[],inv=new THREE.Matrix4().copy(K.obra.matrixWorld).invert().multiply(raiz.matrixWorld),lv=(x,z)=>!(AR.caixas(x,z)||[]).some(b=>x>b[0]-1.1&&x<b[1]+1.1&&z>b[2]-1.1&&z<b[3]+1.1);
+    /* tamareiras e junco: no mesmo sorteio de detalhe da cidade */const P=[],J=[],inv=new THREE.Matrix4().copy(K.obra.matrixWorld).invert().multiply(raiz.matrixWorld),lv=(x,z)=>!(Math.abs(x+559)<5.1&&Math.abs(z+410)<5.1)&&!(AR.caixas(x,z)||[]).some(b=>x>b[0]-1.1&&x<b[1]+1.1&&z>b[2]-1.1&&z<b[3]+1.1);
     const pe=(x,z,s)=>{if(P.some(q=>hyp(q[2]-x,q[3]-z)<2.8)||AR.trilha(x,z)<.9||!lv(x,z))return;const k=r_(.72,.92);P.push([inv.clone().multiply(mt(x,alt(x,z)-.15,z,R()*6.28,s,r_(-.09,.09),r_(-.09,.09))),[k,k*1.02,k*.82],x,z]);if(s>.6)AR.poeCaixas([[x-.22,x+.22,z-.22,z+.22]]);};
     for(let i=0;i<900&&P.length<62;i++){const a=R()*6.28,r=mix(15.5,48,Math.pow(R(),1.4));pe(ox+Math.cos(a)*r,oz+Math.sin(a)*r/1.12,r_(.7,1.5));}for(let i=2;i<AR.CANAL.length;i+=3)for(const e of[-1,1]){const a=AR.CANAL[i],b=AR.CANAL[Math.min(i+1,AR.CANAL.length-1)],l=hyp(b.x-a.x,b.z-a.z)||1,x=a.x-(b.z-a.z)/l*e*5.4,z=a.z+(b.x-a.x)/l*e*5.4;if(R()<.6&&AR.naHorta(x,z)>2)pe(x,z,r_(.75,1.25));}
     for(let z=HO.z0+8.7;z<HO.z1;z+=16.8)for(const x of[-192,-176,-160])pe(x+r_(-1,1),z,r_(.8,1.1));AR.P=P;
@@ -90,11 +90,11 @@
   /* ================= NÍVEL POR DISTÂNCIA ================= */
   let AGUA=[],PLAN=[],ger=null,alvo=null;const fila=[],FT=Object.values(AR.FINA).map(r=>({r,x:(r[0]+r[2])/2,z:(r[1]+r[3])/2,m:null,q:0})),PERTO=46,LONGE=340,VERT=205;
   const dC=(p,x,z)=>hyp(p.o[0]+1000-x,p.o[2]-z)-p.r,dR=(r,x,z)=>hyp(Math.max(r[0]-x,x-r[2],0),Math.max(r[1]-z,z-r[3],0)),sai=o=>{o.traverse(q=>q.geometry&&q.geometry.dispose());o.parent&&o.parent.remove(o);};
-  const pede=(x,z)=>{for(const p of H.P){const d=dC(p,x,z);p.d=d;p.q=p.q||[0,0];if(d<LONGE+50&&!p.m[1]&&!p.q[1]){p.q[1]=1;fila.push(['l',p,1]);}if(d<PERTO+30&&!p.m[0]&&!p.q[0]){p.q[0]=1;fila.push(['l',p,0]);}if(d>PERTO+130&&p.m[0]){sai(p.m[0]);p.m[0]=null;}if(d>LONGE+160&&p.m[1]){sai(p.m[1]);p.m[1]=null;}}
+  const pede=(x,z)=>{for(const p of H.P){const d=dC(p,x,z);p.d=d;p.q=p.q||[0,0];if(p.so!==0&&d<LONGE+50&&!p.m[1]&&!p.q[1]){p.q[1]=1;fila.push(['l',p,1]);}if(p.so!==1&&d<PERTO+30&&!p.m[0]&&!p.q[0]){p.q[0]=1;fila.push(['l',p,0]);}if(d>PERTO+130&&p.m[0]){sai(p.m[0]);p.m[0]=null;}if(d>LONGE+160&&p.m[1]){sai(p.m[1]);p.m[1]=null;}}
     for(const f of FT){const d=dR(f.r,x,z);f.d=d;if(d<VERT+40&&!f.m&&!f.q){f.q=1;fila.push(['t',f]);}if(d>VERT+190&&f.m){sai(f.m);f.m=null;}}if(fila.length>1)fila.sort((a,b)=>(a[0]==='p'?200:a[1].d)-(b[0]==='p'?200:b[1].d));};
   /* a malha fina só vale onde a comum já desceu, dentro da janela que esconde a de longe */
   const J=()=>V8.janela&&V8.janela.value,dentro=r=>{const j=J();return!!j&&F.x+r[0]>=j.x&&F.x+r[2]<=j.z&&F.z+r[1]>=j.y&&F.z+r[3]<=j.w;};
-  const mostra=(x,z)=>{D.tri=0;for(const p of H.P){const d=p.d=dC(p,x,z);p.nv=d<PERTO+(p.nv===0?5:0)&&p.m[0]?0:d<LONGE?1:2;for(let k=0;k<2;k++)if(p.m[k]){p.m[k].visible=p.nv===k;if(p.nv===k)D.tri+=p.m[k].userData.tri;}}
+  const mostra=(x,z)=>{D.tri=0;for(const p of H.P){const d=p.d=dC(p,x,z);p.nv=d<PERTO+(p.nv===0?5:0)&&p.m[0]?0:d<LONGE?1:2;if(p.par&&H.P.find(q=>q.n===p.par).nv===0)p.nv=2;for(let k=0;k<2;k++)if(p.m[k]){p.m[k].visible=p.nv===k;if(p.nv===k)D.tri+=p.m[k].userData.tri;}}
     for(const f of FT)if(f.m)f.m.visible=dR(f.r,x,z)<VERT&&dentro(f.r);for(const[o,a,b,r]of AGUA)o.visible=hyp(a-x,b-z)-r<260;for(const[o,a,b,r,L]of PLAN){const d=hyp(a-x,b-z)-r;o.visible=d<(L?1:105);if(L){L[0].visible=d>=1&&d<24;L[1].visible=d>=24&&d<105;}}};
   const passo=ms=>{const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const q=fila.shift();if(!q)break;alvo=q;ger=q[0]==='l'?junta(q[1],q[2]):q[0]==='t'?terra(q[1].r):plantas();}const r=ger.next();if(!r.done)continue;ger=null;if(alvo[0]==='l'){const[,p,k]=alvo;p.q[k]=0;p.m[k]=r.value;r.value.visible=false;raiz.add(r.value);r.value.updateMatrixWorld(true);}else if(alvo[0]==='t'){alvo[1].q=0;alvo[1].m=r.value;}else PLAN=r.value;}D.pico=Math.max(D.pico,performance.now()-t0);D.fila=fila.length+(ger?1:0);};AR.passo=passo;
   const perto=async()=>{pede(player.pos.x-F.x,player.pos.z-F.z);while(fila.length||ger){passo(30);await respira();}mostra(player.pos.x-F.x,player.pos.z-F.z);D.pico=0;};
@@ -103,7 +103,7 @@
   let un=0,ux=1e9,uz=1e9;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const x=player.pos.x-F.x,z=player.pos.z-F.z,on=player.zone==='vila'&&x>-1250&&x<800&&z>-1050&&z<780;if(on&&!fase&&K.kit)AR.monta();if(!H||!V8.arredUPronta){raiz.visible=false;return;}if(raiz.visible!==on){raiz.visible=on;if(!on)for(const f of FT)if(f.m)f.m.visible=false;}if(!on)return;
     uV.value+=dt;un-=dt;if(un<=0){un=.3;if(hyp(x-ux,z-uz)>6){ux=x;uz=z;pede(x,z);}mostra(x,z);}if(fila.length||ger)passo(V8.montaChao?14:2);};
   /* a câmera para nas paredes largas, até a altura de cada uma */
-  {const cb=V8.casasBatem;V8.casasBatem=(X,Y,Z)=>{const l=AR.caixas(X-F.x,Z-F.z);if(l){const x=X-F.x,z=Z-F.z;for(const b of l)if(b[4]!==undefined&&Y<b[4]+.1&&x>b[0]&&x<b[1]&&z>b[2]&&z<b[3])return true;}return!!(cb&&cb(X,Y,Z));};}
+  {const cb=V8.casasBatem;V8.casasBatem=(X,Y,Z)=>{const l=AR.caixas(X-F.x,Z-F.z);if(l){const x=X-F.x,z=Z-F.z;for(const b of l)if(b[4]!==undefined&&Y<b[4]+.1&&x>b[0]&&x<b[1]&&z>b[2]&&z<b[3])return true;}return AR.salaBate(X-F.x,Z-F.z,Y)||!!(cb&&cb(X,Y,Z));};}
   /* ================= A GENTE DE FORA DOS MUROS =================
      Posto fixo, sem recolher: quem vive ali dorme ali. O corpo congela de longe por V8.geloUkh. */
   const G=V8.GENTE,E=V8.corpoDe,g_=(x,z,yaw,n,a,c,i,o,j,t,d,u,w,v,k)=>({x,z,yaw,p:{n,a,c,i,f:v.fem||0,m:'fora dos muros de Ukhumar',o,r:{},j,h:o[0].toUpperCase()+o.slice(1)+'.',v,t,d,u,w,g:k||null,k:[],s:null}});
@@ -139,6 +139,15 @@
   le(206.4,-25,3.2,'Olhar o corte','Ukhumar de Baixo','Soleiras, ralo, a quina de um forno. As ruas batem com as da cidade de hoje, um andar abaixo.');
   le(22,236.4,3,'Ler os nomes','Os Nomes','Centenas, em mãos diferentes. Ao lado de alguns, a data. Alguns nomes foram gravados antes da morte.');
   le(171.4,165,3,'Olhar a porta','A porta da duna','Uma porta em pé na areia, sem parede. A duna atrás dela já andou contra o vento. A soleira está varrida.');
+  /* por dentro */
+  {const D=(n,a,b,r,q,nome,t)=>{const[x,z]=AR.salaMundo(AR.SALAS.find(s=>s.n===n),a,b);le(x,z,r,q,nome,t);};
+   D('casa',2.6,-.6,1.5,'Olhar os jarros','A casa do poço','Sete jarros cheios, tampados e amarrados. Lá fora dizem a quem chega que hoje não há água para vender.');
+   D('casa',2.1,-1.5,1.3,'Olhar os riscos','A casa do poço','Riscos na parede, um por estação, cada um mais baixo. Os mesmos da pedra do poço. Aqui há três a mais, abaixo do chão da última marca, já riscados.');
+   D('tumba',0,-3.6,1.5,'Olhar a arca de pedra','O mausoléu de Ukhur','Vazia. A areia do fundo guarda a forma de alguém deitado. A forma é mais funda nos calcanhares, como quem fez força para se levantar.');
+   D('tumba',-.4,-1.7,1.3,'Olhar a tampa','O mausoléu de Ukhur','Basalto, em dois pedaços, virada para cima. Do lado que ficava por dentro há marcas de dedo, quatro a quatro.');
+   D('tumba',1.7,-2.3,1.1,'Olhar a lamparina','O mausoléu de Ukhur','Azeite de hoje. Ao lado, três tigelas limpas, para quem não vem há muito tempo. Alguém ainda espera que ele volte com sede.');}
+  le(232.4,-28.6,1.9,'Olhar a mesa','A casa de baixo','Quatro lugares. Nos pratos, um pó cinza que já foi comida. Ninguém afastou o banco: levantaram, ou nunca se sentaram.');
+  le(246.2,-25,2.4,'Olhar o arco fechado','Ukhumar de Baixo','É o mesmo arco do portão da cidade de hoje. Está fechado com tijolo novo. A massa tem marca de mão, e as mãos estavam deste lado.');
   /* entram no mapa e na bússola quando alguém passa por eles */
   const PO=[['ukhOasis','o oásis do poço',L_.oasis,34],['ukhCova','a cova do pigmento',L_.cova,46],['ukhHorta','as hortas do canal',L_.horta,44],['ukhJaulas','as jaulas',L_.jaula,20],['ukhOsso','o osso grande',L_.osso,30],['ukhBaixo','Ukhumar de Baixo',L_.fosso,42],['ukhTemplo','o templo raspado',L_.templo,22],['ukhNomes','os Nomes',L_.nomes,30]].map(([id,name,[x,z],r])=>({id,name,x:F.x+x,z:F.z+z,r}));
   PLACES.push(...PO);for(const p of PO){V8.lugarTipo[p.id]='fogo';V8.lugaresBussola.push({id:p.id,x:p.x,z:p.z});}

@@ -6,4 +6,4 @@ const base=(X,Z)=>{const a=clamp((X-3840)/2.5,0,NX-1.01),b=clamp((Z-1990)/2.5,0,
 const V8={ss,mix,clamp,fogosLonge:[],ukhumar:{F},ilha:{livre:()=>true,pele:R=>R}};
 new Function('V8','groundH','terrainAt','collide','pisoH',PLANTA)(V8,base,()=>null,()=>{},base);
 const A=V8.arredU;export{ss,mix,clamp};
-export const {LU,FO,HO,NIVEL,CANAL,SECO,doCanal,doSeco,trilha,alt}=A,YCOVA=A.NIVEL.cova;
+export const {SALAS,LU,FO,HO,NIVEL,CANAL,SECO,doCanal,doSeco,trilha,alt}=A,YCOVA=A.NIVEL.cova;

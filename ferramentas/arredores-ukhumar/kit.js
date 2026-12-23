@@ -42,4 +42,12 @@ const mesa=(x,y,z,ry,w=2,d=.9)=>{const B=m4(x,y,z,ry),q=(g,a,b,c,t)=>poe(M.madei
 const monte=(x,y,z,cor,r=.26)=>{poe(M.madeira,torno([[.02,0],[r*.8,.02],[r,.2],[r*1.06,.22],[r*.94,.2]],14),m4(x,y,z),[1.5,1.25,.85]);for(let i=0;i<14;i++){const a=R()*6.3,q=Math.sqrt(R())*r*.78;ins('fr',()=>new THREE.IcosahedronGeometry(.06,1),M.lisa,m4(x+Math.cos(a)*q,y+.2+(1-q/r)*.1,z+Math.sin(a)*q,a,0,0,r_(.8,1.25)),cor.map(c=>c*r_(.8,1.2)));}};
 const modelo=(n,m,t)=>MODELOS.push([n,m,cor(t??1)]);
 const braseiro=(x,y,z,s=1)=>{modelo('braseiro',m4(x,y,z,R()*6,0,0,s));FOGOS.push([x,y+1.32*s,z,s]);};
-export{THREE,R,r_,M,tom,m4,poe,ins,colhe,bloco,talude,torno,coluna,degrau,arcos,aduelas,ameias,escada,toldo,vaso,mesa,monte,modelo,braseiro,CORES};
+/* casca de talude sem miolo: f = vãos da face da frente [x0,x1,y0,y1], topo = faixas de cima [x0,x1,z0,z1] (medidas da peça, do centro) */
+const casca=(w,h,d,inc,f=[],topo=[])=>{const P=[],q=(a,b,c,e)=>P.push(...a,...b,...c,...a,...c,...e),y0=-h/2,y1=h/2,X=y=>w/2-inc*(y-y0),Z=y=>d/2-inc*(y-y0);
+  const xs=[...new Set([-w/2,w/2,...f.flatMap(v=>[v[0],v[1]])])].sort((a,b)=>a-b),ys=[...new Set([y0,y1,...f.flatMap(v=>[Math.max(y0,v[2]),Math.min(y1,v[3])])])].sort((a,b)=>a-b),pr=(x,y)=>[Math.abs(x)===w/2?Math.sign(x)*X(y):x,y,Z(y)];
+  for(let i=0;i<xs.length-1;i++)for(let j=0;j<ys.length-1;j++){const x=(xs[i]+xs[i+1])/2,y=(ys[j]+ys[j+1])/2;if(f.some(v=>x>v[0]&&x<v[1]&&y>v[2]&&y<v[3]))continue;q(pr(xs[i],ys[j]),pr(xs[i+1],ys[j]),pr(xs[i+1],ys[j+1]),pr(xs[i],ys[j+1]));}
+  q([X(y0),y0,-Z(y0)],[-X(y0),y0,-Z(y0)],[-X(y1),y1,-Z(y1)],[X(y1),y1,-Z(y1)]);q([X(y0),y0,Z(y0)],[X(y0),y0,-Z(y0)],[X(y1),y1,-Z(y1)],[X(y1),y1,Z(y1)]);q([-X(y0),y0,-Z(y0)],[-X(y0),y0,Z(y0)],[-X(y1),y1,Z(y1)],[-X(y1),y1,-Z(y1)]);
+  for(const[a,b,c,e]of topo)q([a,y1,e],[b,y1,e],[b,y1,c],[a,y1,c]);return geo(P);};
+/* o sorteio é um só para todos os lugares: peça nova guarda e devolve o ponto, para não mexer no que já foi aprovado */
+const semente=v=>{if(v!==undefined)sem=v;return sem;};
+export{casca,semente,THREE,R,r_,M,tom,m4,poe,ins,colhe,bloco,talude,torno,coluna,degrau,arcos,aduelas,ameias,escada,toldo,vaso,mesa,monte,modelo,braseiro,CORES};
