@@ -343,6 +343,7 @@
       for(let i=0;i<T.length;i++){if(o.acima&&i%3===0&&P[T[i]*3+1]<o.acima&&P[T[i+1]*3+1]<o.acima&&P[T[i+2]*3+1]<o.acima){i+=2;continue;}if(o.abaixo&&i%3===0&&Math.max(P[T[i]*3+1],P[T[i+1]*3+1],P[T[i+2]*3+1])>o.abaixo){i+=2;continue;}const v=T[i];let q=M.get(v);if(q===undefined){let x=P[v*3],y=P[v*3+1],z=P[v*3+2];const a=Math.abs(Q.a[v])/127,s=a>.02?Math.sign(Q.a[v]):Math.sign(x)||1,nx=Q.n[v*3]/127,ny=Q.n[v*3+1]/127,nz=Q.n[v*3+2]/127;
           x+=nx*ff;y=Math.max(.002,y+ny*ff);z+=nz*ff;if(o.cab===2){const h=ss(yN+.06,yN+.16,y);y+=.016*h;z-=.016*h;}
           if(o.fina&&y<.46){const f=1-.40*ss(.46,.35,y),c=(x<0?-1:1)*lx;x=c+(x-c)*f;z=-.012+(z+.012)*f;}/* a calça entra no cano */
+          if(o.larga&&y>.50){const f=1-.24*ss(.50,.70,y);x*=f;z=-.01+(z+.01)*f;}/* o pano largo recolhe sob a túnica */
           if(o.longa&&y<yH+.02){const d=yH+.02-y;y-=d*(o.longa-1);x*=1+d*.35;z*=1+d*.35;}
           /* a manga nasceu de braço aberto: baixa e recolhe o ombro */
           if(o.ombro){const l=ss(.10,.22,Math.abs(x))*ss(yS-.20,yS-.02,y);y-=.030*l;x-=s*.020*l;}
@@ -355,7 +356,7 @@
           q=b.v(x,y,z,Q.uv[v*2]*Q.uk,Q.uv[v*2+1]*Q.uk,mul(cc,k),Sv,w);b.nf.push([q,nx,ny,nz]);M.set(v,q);}b.i.push(q);}};
     /* ---- pernas e botas: sempre ---- */
     const heavyLeg=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada'].includes(A);
-    if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste('calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,acima:t.pele?.24:0,fina:t.pele});
+    if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste(t.bufante?'bufante':'calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,acima:t.pele?.24:0,fina:t.pele,larga:t.bufante});
       if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});veste('sandalia',C_.couro,S_.couro,{perna:2});}else if(t.pele)veste('botaPele',mul(C_.couro,.5),S_.couro,{perna:1,lama:t.lama,fora:saia?0:.005,abaixo:saia?.2:0,z:{4:[.150,.115,.080]}});else veste('bota',C_.couro,S_.couro,{perna:1,lama:t.lama});}
     else for(const s of[-1,1]){legT(s,yL+0.05,CH_&&sp.bare?yA+0.17:yA+0.03,heavyLeg?0.006:0.014,sp.trouser||c2,S_.pano,{n:15,flare:0,wr:heavyLeg?0.015:0.05});
       if(A==='completa')foot(s,C_.aco,S_.aco,{lam:1,toe:0.05,k:1.06});
@@ -364,11 +365,11 @@
     /* ---- tronco e braços ---- */
     const glove=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada','malha'].includes(A);
     for(const s of[-1,1]){hand(s,glove?(A==='malha'?C_.couro:C_.acoE):TJ&&TJ.luva?C_.couroE:skin,glove?(A==='malha'?S_.couro:S_.ferro):TJ&&TJ.luva?S_.couro:S_.pele);
-      if(TJ){if(TJ.corpo!=='tunica')sleeve(s,yE+0.06,yWr+0.015,0.004,TJ.camisa||mul(C_.linho,1.25),S_.pano,{n:9,wr:0.03,flare:0.002});}/* a camisa cobre o antebraço dentro da manga larga */
+      if(TJ){if(TJ.corpo!=='tunica')sleeve(s,yE+0.06,yWr+0.015,0.004,TJ.corpo==='habito'?TJ.cor:TJ.camisa||mul(C_.linho,1.25),S_.pano,{n:9,wr:0.03,flare:0.002});}/* a camisa cobre o antebraço dentro da manga larga */
       else if(!sp.rolled)sleeve(s,yS+0.10,yWr+0.02,A?0.008:0.018,c1,S_.pano,{n:14,wr:A?0.02:0.055,flare:sp.wideSleeve?0.05:0.004});
       else{if(!CH_)sleeve(s,yE+0.03,yWr-(hu?0.022:-0.01),0.0,skin,S_.pele,{n:10,wr:0});sleeve(s,yS+0.10,yE-0.03,0.020,c1,S_.pano,{n:10,wr:0.06});sleeve(s,yE+0.015,yE-0.05,0.030,mul(c1,0.8),S_.pano,{n:4,wr:0.12});}}
     const hem=sp.dress?yA+0.06:sp.hem??(heavyLeg?yL-0.12:yL-0.26);
-    if(TJ){const t=TJ;coat(t.corpo==='vestido'?yT+0.13:yS+0.012,yS+0.092,0.002,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,S_.pano,{curta:t.corpo==='tunica',longa:t.longa,ombro:t.corpo!=='vestido',lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});}
+    if(TJ){const t=TJ;coat(t.corpo==='vestido'?yT+0.13:yS+0.012,yS+0.092,t.corpo==='vestido'?0.002:-0.012,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,S_.pano,{curta:t.corpo==='tunica',longa:t.longa,ombro:t.corpo!=='vestido',lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});}
     else coat(hem,yS+0.092,heavyLeg?0.004:A?0.010:0.018,c1,S_.pano,{n:sp.dress?22:17,seg:30,flare:sp.dress?0.22:heavyLeg?0.02:0.17,fold:sp.dress?0.12:A?0.02:0.08,dy:(a,q)=>sp.rag&&q<0.02?-hash2(Math.round(a*14),sp.seed*9)*0.10:0});
     if(sp.apron&&!TJ)coat(yL-0.32,yS-0.10,0.044,sp.apronC||C_.linho,S_.pano,{a0:-0.82,a1:0.82,n:18,seg:16,flare:sp.dress?0.23:0.18,fold:sp.dress?0.12:0.08});
     if(sp.vest){coat(yL-0.10,yS+0.06,0.036,c3,sp.vestS||S_.couro,{a0:0.30,a1:TAU-0.30,seg:30,n:16,fold:0.08,flare:0.19});}
@@ -413,6 +414,10 @@
     /* ---- cabeça vestida ---- */
     const covered=['completa'].includes(A)||sp.helm==='grande'||sp.helm==='bacinete'||sp.helm==='celada',worn=covered||['malha','camisaMalha','talas','escamas','bandas','meiaArmadura','placa','armaduraBispo','placaEnferrujada','acolchoada','couroBatido'].includes(A)||sp.helm;
     if(sp.helm){if(sp.helm==='coifa')coif();else helmet(sp.helm,steel,stS);}
+    /* venda de linho sobre os olhos */
+    if(TJ&&TJ.venda&&hu){const y=yHd+hu.olho[1]*hk,rx=RX+.009,rz=RZ+.012;b.tube([-1,-.8,.8,1].map((q,i)=>({y:y+q*.024,z:hc[2],rx:rx+(i%3?.003:-.004),rz:rz+(i%3?.003:-.004),c:mul(TJ.venda,i%3?1:.7),s:S_.pano,w:wH})),SG(26));}
+    /* conta de Lumen: metal raro, claro mesmo na sombra */
+    if(TJ&&TJ.conta){const y=yS-.030,q=torsoAt(y),z=q.z+q.rz+.052;b.ball([0,y,z-.004],[.017,.017,.007],{dir:[0,0,1],sa:14,sb:4,c:C_.bronze,s:S_.ferro,w:wTor(y)});b.ball([0,y,z+.004],[.0095,.0095,.008],{sa:12,sb:8,c:[1.5,1.62,1.55],s:[.25,0,CH.pele],w:wTor(y)});}
     if(TJ&&TJ.cabeca)veste(TJ.cabeca,TJ.cabC,S_.pano,{cab:TJ.cabeca==='gorro'?1:2,fora:TJ.cabeca==='gorro'?.004:.013});else if(sp.hood)hood(sp.hoodC||mul(c1,0.8),S_.la);else if(!worn){if(sp.hat)hat(sp.hat==='palha'?C_.palha:C_.couroE,sp.hat==='palha'?S_.pano:S_.couro,sp.hat==='palha'?{}:{brim:0.19});else if(sp.cap)cap(sp.capC||C_.couro,S_.couro);else if(sp.scarf)scarf(sp.scarfC||c2,S_.pano);}
     if(hu&&(sp.hood||sp.scarf)&&!worn&&!sp.deadSkin)hairShell(fem?0.03:0.012,{vol:0,layers:1});
     if(!sp.hood&&!sp.scarf&&!worn){if(sp.bald&&sp.player);else if(sp.bald)hairShell(0.02,{rec:1,layers:1,vol:0.2});else if(CH_&&!sp.hat&&!sp.cap&&!sp.horns&&!sp.mitre){pelo(CORTE(sp.hairLen??(fem?0.16:r()*0.10)),mul(hairC,1.25),{solto:1});}else{hairShell(sp.hairLen??(fem?0.16:r()*0.10),{vol:sp.hat||sp.cap?0:1});if(sp.bun)b.ball([0,hc[1]+0.06*K,hc[2]-0.150*K],[0.050,0.046,0.044],{sa:12,sb:7,f:(a,q)=>1+0.10*Math.sin(a*3+q*9),cf:q=>mul(hairC,0.6+0.5*q),s:S_.cabelo,w:wH});}}
@@ -453,7 +458,7 @@
     const c1=toneOf(o.cloth??[0x4a4034,0x5a4a38,0x3e4450,0x54443a][Math.floor(r()*4)]),old=/Velho|Padre|Benzedeira|Druida|Viúva/.test(n)?0.9:r()*0.6;
     const sp={seed:s,lo:1,dwarf:!!o.dwarf,fem,old,c1,c2:lerpC(mul(c1,0.55),[0.06,0.05,0.04],0.4),girth:0.92+r()*0.26,belly:/Taverneiro|Moleiro|Comerciante/.test(n)?1.0:r()<0.3?r()*0.8:0,wide:fem?0.88:0.95+r()*0.12,
       dress:fem&&!o.dwarf,apron:/Taverneiro|Feirante|Ferreiro/.test(n)||o.apron||r()<0.28,vest:!fem&&r()<0.5,rolled:!fem&&r()<0.45,shawl:fem&&r()<0.6,hood:!!o.hood,cloak:!!o.cloak||(!o.named&&r()<0.18),
-      hairLen:fem?0.10+r()*0.16:r()*0.10,bun:fem&&r()<0.6,kid:v.isKid};
+      hairLen:fem?0.10+r()*0.16:r()*0.10,bun:fem&&r()<0.6,kid:v.isKid||v.menino};
     if(/Ferreiro|Forj/.test(n)){sp.apronC=C_.couro;sp.girth=1.18;sp.wide=1.1;}
     if(o.dwarf){sp.beard=0.30;sp.braids=1;sp.cap=1;sp.girth=1.12;sp.hairLen=0.06;sp.vest=1;sp.vestS=S_.pelo;}
     else if(!fem&&!sp.kid){if(o.beard)sp.beard=0.20;else if(r()<0.6)sp.beard=0.02+r()*r()*0.14;if(old>0.5&&r()<0.5)sp.bald=1;}
@@ -465,7 +470,8 @@
     if(a==='comerciante')Object.assign(sp,{apron:1,scarf:1,hat:0});
     if(v.look&&!o.dwarf){const{archetype,c1:h1,apronC,...lk}=v.look;Object.assign(sp,lk);if(h1!==undefined){sp.c1=toneOf(h1);sp.c2=lerpC(mul(sp.c1,0.55),[0.06,0.05,0.04],0.4);}if(apronC)sp.apronC=C_.couro;}
     if(sp.kid){sp.girth=0.95;sp.belly=0;sp.beard=0;sp.cloak=0;sp.old=0;}
-    if(v.fer&&V8.trajeRugl)sp.traje=V8.trajeRugl(sp,v);
+    if(v.ukh&&V8.trajeUkhur)sp.traje=V8.trajeUkhur(sp,v);
+    else if(v.fer&&V8.trajeRugl)sp.traje=V8.trajeRugl(sp,v);
     else if(v.sel&&V8.trajeAure)sp.traje=V8.trajeAure(sp,v);
     else if(V8.trajeAlder&&!sp.dwarf&&!sp.armor&&!sp.pecas&&!sp.helm&&Math.hypot(v.home.x,v.home.z)<260)sp.traje=V8.trajeAlder(sp,v);
     V8.dress(k,sp,[k.tool]);if(k.tool){k.tool.visible=!sp.kid;k.tool.scale.set(.62,.80,.62);k.tool.position.set(-0.020,-0.088,0.014);k.tool.rotation.x=-0.72;}k.joints=null;k.owner=v;return v;};

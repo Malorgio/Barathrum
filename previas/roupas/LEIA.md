@@ -70,3 +70,14 @@ Escolhas minhas, que o pedido não traz e Felipe pode trocar: luto branco em Ukh
 **Medido no M1, diante da forja, parado, seis em fila, quatro trechos alternados de 3,5 s, duas rodadas:** malha comum e cheia deram o mesmo (33 a 34 ms na primeira, 49 a 50 ms na segunda; 95% entre 67 e 83 ms). A máquina estava ocupada com outros programas, com carga de 10 a 25, então o número absoluto não vale: medir Ferrugal de novo com o Mac livre.
 
 **Falta em Rugl:** manchas claras pequenas na cava do hábito de Celina; a mão às vezes atravessa avental e capa; roupa de festa, de banho e de taverna; ver em movimento.
+
+**Ukhùr, 23/12/2026.** Fotos `ukhur-*.jpg`. Os oito moradores de Ukhumar, um traje para cada um (`UK`, em `39b-roupa.js`).
+
+- Peça nova: calça larga (`bufante`, `harem_pants`, CC0). Feitas no corpo: venda de linho de Wila e a conta de Lumen de Ixa, a única da cidade. `roupa.bin`: 1.398 KB, treze peças.
+- **Crianças:** em Aurelia, Ferrugal, Ukhumar e Derradeira elas eram um adulto encolhido, até com barba. Agora usam o corpo de criança (`v.menino`). Menina veste túnica comprida, não o vestido de adulta (também em Aldermere). As peças ganharam a forma de menina (`CF`): sem ela, o jogo usava a de homem adulto. Foto `criancas.jpg`.
+- **Idade:** a idade escrita no elenco chega ao rosto e ao cabelo nas três cidades vestidas (`monta`).
+- A camisa não fura mais o hábito nem o ombro da túnica.
+
+**Medido no M1, na areia junto da cidade, parado, seis em fila, trechos alternados de 3,5 s:** malha comum 17,6 e 33,0 ms; cheia 33,2 e 33,2 ms; 95% em 34 ms. O Mac estava ocupado (carga 12 a 13). Não é a rua principal: medir lá, andando e com o Mac livre.
+
+**Falta em Ukhùr:** pontinhos da camisa no ombro das meninas; a calça de Kenu passa da túnica no passo largo; a mão às vezes atravessa o vestido; as pessoas foram fotografadas na areia, não na rua; faltam a roupa de festa (manto anil, conta de Lumen) e a de luto (branco cru); ver em movimento.

@@ -17,7 +17,7 @@ for b,L in W.items():
         if b.startswith(p):
             d=PS.setdefault((n,b[-1]),{})
             for i,x in L:d[i]=d.get(i,0)+x
-H_=('HJ','HJf','HJg','HJm','HV');M_=('MJ','MJg','MJm','MV');C_=('CM',)
+H_=('HJ','HJf','HJg','HJm','HV');M_=('MJ','MJg','MJm','MV');C_=('CM','CF')
 CORTE=lambda f:f
 PECAS={ # pasta, forma que dá a malha, formas, afastamento, corte (altura em metros da prancha), pernas?, níveis
  'tunica':('rehmanpolanski_viking_tunic','HJ',H_+C_,.0045,None,0,(3000,1300,480)),
@@ -29,6 +29,7 @@ PECAS={ # pasta, forma que dá a malha, formas, afastamento, corte (altura em me
  'capuz':('donitz_monk_robe_hood','MJ',H_+M_+C_,0,None,0,(2400,1000,380)),
  'capuzBaixo':('donitz_monk_robe_hood_down','HJ',H_+M_,0,None,0,(2400,1000,380)),
  'gorro':('mindfront_knitted_hat_01','HJ',H_+C_,.006,None,0,(440,300,150)),
+ 'bufante':('toigo_harem_pants','HJ',H_+C_,.003,lambda x,y,z:y>.98,1,(2000,800,300)),
  'botaPele':('punkduck_winter_boots','HJ',H_+M_+C_,.004,None,1,(2200,900,320)),
  # feitas aqui, sobre o corpo e a roupa
  'faixa':(None,'HJ',H_+M_,0,None,0,(3000,1100,360)),
