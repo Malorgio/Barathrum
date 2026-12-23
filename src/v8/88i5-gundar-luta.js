@@ -15,7 +15,7 @@
   const poeE=()=>{const e=L.e;if(!e)return;/* o ponto que se acerta é a perna ou o tronco mais perto, não o centro do corpo */const j=jog(),d=H(j.x-an.x,j.z-an.z)||1,k=Math.min(1.15,d*.6);e.pos.set(an.x+(j.x-an.x)/d*k+cx,0,an.z+(j.z-an.z)/d*k+cz);e.yaw=an.yaw;};
   A.aoMontar=()=>{an=A.anima=new G.Anima(A.corpo);A.corpo.g.visible=false;arruma();};
   const zera=()=>{espera=.8;ult='';rep=0;cd={};bateu={};pern=braco=costas=0;preso=0;brasas=[];pingos=[];pingoT=4;emp=null;qb=0;corr=null;A.colo=0;ant=null;};
-  const arruma=()=>{if(!an)return;zera();A.limpaSoltos();A.corpo.g.visible=true;Object.assign(an,{fase:1,furia:0,manca:0,grade:0,semTrave:0,clip:null,kp:null,vx:0,vz:0});
+  const arruma=()=>{if(!an)return;zera();L.soltaEscora&&L.soltaEscora(0);A.limpaSoltos();A.corpo.g.visible=true;Object.assign(an,{fase:1,furia:0,manca:0,grade:0,semTrave:0,clip:null,kp:null,vx:0,vz:0});
     A.caidas.splice(0).forEach(i=>A.derruba(i,true));
     if(L.morto){an.fase=3;an.semTrave=1;an.grade=128;an.poe(SENTA[0],SENTA[1],0);an.toca('senta');for(let i=0;i<60;i++)an.passo(.05,{});an.y=chaoEm(an.x,an.z);A.brasa=brasaA=0;L.est='morto';tira();}
     else{an.poe(-.3,-1,0);an.toca('preso');for(let i=0;i<30;i++)an.passo(.05,{});A.brasa=brasaA=0;L.est='preso';quietoT=0;prende4();tira();L.e=cria();enemies.push(L.e);poeE();}};
@@ -27,7 +27,7 @@
   const prende4=()=>{for(let i=0;i<4;i++){const a=V(...ARG[ARGO[i]]),b=pontoP(i),c=A.estica(i,a,b,a.distanceTo(b)*1.035,.3);c.i=a;c.f=b;c.puxa=null;}};
 
   /* ================= ACERTAR QUEM JOGA ================= dano e fôlego em % do máximo, como na ficha */
-  const fere=(pct,fol,{bloq=1,forca=5,de=null}={})=>{if(player.dead||player.rollT>0||L.est==='morto')return false;let d=player.maxHp*pct/100;const j=jog(),o=de||an,dx=j.x-o.x,dz=j.z-o.z,q=H(dx,dz)||1,fr=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.5;parryT=0;/* não se apara quatro toneladas */
+  const fere=(pct,fol,{bloq=1,forca=5,de=null}={})=>{if(player.dead||player.rollT>0||L.est==='morto'||L.crit)return false;let d=player.maxHp*pct/100;const j=jog(),o=de||an,dx=j.x-o.x,dz=j.z-o.z,q=H(dx,dz)||1,fr=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.5;parryT=0;/* não se apara quatro toneladas */
     if(bloq&&player.blocking&&player.st>0&&fr){player.st-=player.maxSt*fol/100;V8.som('metal',player.pos.x,player.pos.z,{v:.9,rate:.8,ref:9});A.fagulha([j.x-dx/q*.5,1.4,j.z-dz/q*.5],22,{v:5});hitStopT=Math.max(hitStopT,.05);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.9;d*=.5;}else d*=.22;}
     const b=player.blocking;player.blocking=false;damagePlayer(d,{trueDmg:true});player.blocking=b;hitStopT=Math.max(hitStopT,.06);camShake=Math.max(camShake,.5);emp={x:dx/q*forca,z:dz/q*forca,t:.38};return true;};
   const seg=(px,pz,a,b)=>{const x=b.x-a.x,z=b.z-a.z,t=clamp(((px-a.x)*x+(pz-a.z)*z)/(x*x+z*z||1),0,1);return[H(px-a.x-x*t,pz-a.z-z*t),mix(a.y,b.y,t)];};
@@ -47,7 +47,7 @@
 
   /* ================= ESCOLHER O GOLPE ================= */
   const toca=(n,v=1)=>{rep=n===ult?rep+1:0;ult=n;bateu={};ant=null;cd[n]=CLIPES[n].dur+{turno:7.5,rasteira:6.5,cunha:3.2,cotovelo:4,carga:9,carga_curta:7,corrente:11,pa:9,grelha:13,tres:9,trave:7}[n]||CLIPES[n].dur+1.5;return an.toca(n,v);};
-  const escolhe=()=>{const d=dist(),a=Math.abs(ang()),f=an.fase,W={},w=(n,p)=>{if(!(cd[n]>0)&&!(n===ult&&rep>=1)&&p>0)W[n]=p;};
+  const escolhe=()=>{const d=dist(),a=Math.abs(ang()),f=an.fase,W={},w=(n,p)=>{if(!(cd[n]>0)&&!(n===ult&&rep>=1)&&p>0&&!(L.fincada&&(n==='grelha'||n==='pa')))W[n]=p;};/* com a escora entre as barras ele não alcança a brasa */
     if(a>2.0){if(d<4)w('cotovelo',5);if(d<3.6&&f===1)w('trave',2);}
     else{if(d<3){w('cunha',4);w('trave',f===1?2.5:0);w('grelha',f>1?2.6:1.2);w('cotovelo',a>1.3?3:0);}if(d<5.4){w('tres',f===1?1.6:2.4);w('grelha',f>1?1.6:.8);}if(d>1.8&&d<5.9){w('rasteira',3);w('turno',3.2);}
       if(a<.9){if(d>4.6&&d<8.2)w('pa',an.fase===1?1.2:2.4);if(d>6.4)w(pern>=5?'carga_curta':'carga',3);if(d>6.5&&d<11&&!atras(jog()))w('corrente',2.2);}}
@@ -72,10 +72,10 @@
     atira(){const a=an.yaw;fereG(17);preso=0;A.colo=0;emp={x:Math.sin(a)*13,z:Math.cos(a)*13,t:.55};player.hurtT=.8;som('queda',an,{v:.9});},
     range(){som('torce',an,{v:1,rate:.6,ref:14});},parte(){an.fase=2;an.semTrave=1;const s=Math.sin(an.yaw),c=Math.cos(an.yaw);for(const k of[-1,1]){A.pedra(an.x+c*k*1.6,5.2,an.z-s*k*1.6,1,[c*k*4.5+s,2.4,-s*k*4.5+c],{viga:[2.6,.52,.48],giro:an.yaw+.2*k});for(let i=0;i<9;i++)A.pedra(an.x+sorte(-.5,.5),5.2,an.z+sorte(-.5,.5),1,[sorte(-6,6),sorte(1,5),sorte(-6,6)],{lasca:[sorte(.25,.8),.07,.05]});}som('galho',an,{v:1,rate:.5,ref:18,prio:2});som('rasga',an,{v:.8,rate:.6});treme(.9,an);},
     urro(){som('urso',an,{v:1,rate:.55,ref:20,prio:3});som('rosnado',an,{v:1,rate:.5,ref:16});treme(.5,an);const o=loc(an.forno());A.sobe(o.toArray(),50,4);},esquenta(){const c=cab();A.fagulha(c.toArray(),70,{v:4,vida:1});som('golfada',an,{v:.6,rate:.7});},
-    grelha(){an.fase=3;an.grade=1;an.manca=1;som('ferroFundo',an,{v:1,rate:.55,ref:18,prio:2});const o=loc(an.forno());A.fagulha(o.toArray(),200,{v:10,dir:[Math.sin(an.yaw)*.6,.1,Math.cos(an.yaw)*.6]});},
+    apoia(){som('ferroFundo',cab(),{v:.8,rate:.6,ref:12});treme(.3,an);},grelha(){L.soltaEscora&&L.soltaEscora(1);an.fase=3;an.grade=1;an.manca=1;som('ferroFundo',an,{v:1,rate:.55,ref:18,prio:2});const o=loc(an.forno());A.fagulha(o.toArray(),200,{v:10,dir:[Math.sin(an.yaw)*.6,.1,Math.cos(an.yaw)*.6]});},
     forca(){som('correnteTensa',an,{v:1,rate:.7,ref:14,prio:2});},argola(i){const c=A.cor[i],p=c.i;if(!p)return;A.po([p.x*.96,p.y,p.z*.96],10,{r:.4,a:.35,s:.6});for(let k=0;k<6;k++)A.pedra(p.x*.95,p.y,p.z*.95,sorte(.08,.22),[-p.x*sorte(.1,.35),1,-p.z*sorte(.1,.35)]);c.i=null;som('rola',p,{v:1,rate:.7,ref:14});som('correnteSolta',p,{v:1,rate:.8,ref:14});treme(.45,p);setTimeout(()=>{c.f=null;},1500);},
     encosta(){som('ferroFundo',an,{v:.5,rate:.5,ref:14});},passo(q){const fundo=G.AGUA-G.chao(q.x,q.z)>0;if(fundo){A.agua([q.x,.03,q.z],26*q.f|0,{v:2.6*q.f});som('splash',q,{v:.42*q.f,rate:.6,ref:8});}som('queda',q,{v:.45*q.f,rate:.55,ref:9});treme(.13*q.f,q);if(Math.random()<.4)som('corrente',q,{v:.28,rate:.85,ref:7});},
-    fim(n){espera=an.fase===1?sorte(.5,1.1):an.fase===2?sorte(.3,.75):sorte(.2,.6);if(n==='quebra'){qb=0;if(L.e)L.e.posture=420;}if(n==='entrada'){L.est='luta';L.viu=1;L.e.state='chase';L.e.alert=3;}if(n==='cede')L.est='anda';}};
+    fim(n){espera=an.fase===1?sorte(.5,1.1):an.fase===2?sorte(.3,.75):sorte(.2,.6);if(n==='quebra'||n==='critico'){qb=0;if(L.e)L.e.posture=420;}if(n==='entrada'){L.est='luta';L.viu=1;L.e.state='chase';L.e.alert=3;}if(n==='cede')L.est='anda';}};
   const fereG=p=>{const b=player.rollT;player.rollT=0;fere(p,0,{bloq:0,forca:0});player.rollT=b;emp=null;};
 
   /* ================= FASES E FIM ================= */
@@ -88,7 +88,7 @@
 
   /* ================= CORPO CONTRA CORPO ================= */
   /* a câmera não entra nele */A.corpoEm=(x,z)=>!!an&&L.est!=='fora'&&H(x-an.x,z-an.z)<1.5;
-  A.empurra=(pos,r)=>{if(!an||L.est==='fora'||preso||!A.corpo.g.visible)return;let x=pos.x-cx,z=pos.z-cz;const sai=(a,b,q)=>{const dx=x-a,dz=z-b,d=H(dx,dz),l=q+r;if(d<l&&d>.001){x=a+dx/d*l;z=b+dz/d*l;}};if(an.clip&&an.clip.nome==='grelha')return;const baixo=L.est==='morto'||L.est==='preso';sai(an.x,an.z,baixo?1.25:.75);if(!baixo){sai(an.pe.E.x,an.pe.E.z,.38);sai(an.pe.D.x,an.pe.D.z,.38);}pos.x=x+cx;pos.z=z+cz;};
+  A.empurra=(pos,r)=>{if(!an||L.est==='fora'||preso||L.crit||!A.corpo.g.visible)return;let x=pos.x-cx,z=pos.z-cz;const sai=(a,b,q)=>{const dx=x-a,dz=z-b,d=H(dx,dz),l=q+r;if(d<l&&d>.001){x=a+dx/d*l;z=b+dz/d*l;}};if(an.clip&&an.clip.nome==='grelha')return;const baixo=L.est==='morto'||L.est==='preso';sai(an.x,an.z,baixo?1.25:.75);if(!baixo){sai(an.pe.E.x,an.pe.E.z,.38);sai(an.pe.D.x,an.pe.D.z,.38);}pos.x=x+cx;pos.z=z+cz;};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);
@@ -118,12 +118,12 @@
   let acaba0=0;
   const luta=(dt,j,d,vivo,anda)=>{const e=L.e;if(!e)return .7;const f=an.fase,h=e.hp/e.maxHp,livre=!an.ocupado();
     if(e.postureBroken>0&&!qb&&!/^(fase|prende)/.test(ult)){qb=1;solta();toca('quebra');som('rosnado',an,{v:1,rate:.5});}if(qb)e.posture=420;
-    if(an.clip&&an.clip.nome!=='quebra'&&qb&&e.postureBroken<=0)qb=0;
+    if(an.clip&&!/^(quebra|critico)$/.test(an.clip.nome)&&qb&&e.postureBroken<=0)qb=0;
     /* mudar de fase espera o golpe acabar, menos o agarrão */if(!preso&&!qb&&(livre||an.t>an.clip.dur*.72)){if(f===1&&h<=.65){solta();toca('fase2');return 1.2;}if(f===2&&h<=.30){solta();toca('fase3');return 1.8;}}
     if(vivo&&livre){const g=espera<=0?escolhe():null;if(g)toca(g,f===3?1.06:1);
       else{const j0=Math.atan2(j.x-an.x,j.z-an.z),v=[0,1.5,2.05,2.0][f]*(an.manca?.86:1);if(d>(espera<-.4?2.5:4.0)){anda[0]=Math.sin(j0)*v;anda[1]=Math.cos(j0)*v;}else if(d<2.1&&espera>.2){anda[0]=-Math.sin(j0)*.7;anda[1]=-Math.cos(j0)*.7;}
         else{/* mede: roda devagar para o lado do martelo */if(!lado||Math.random()<dt*.3)lado=Math.random()<.5?-1:1;anda[0]=Math.cos(j0)*lado*.7;anda[1]=-Math.sin(j0)*lado*.7;}}}
-    return[0,.8,1.25,1.9][an.fase];};
+    return[0,.8,1.25,1.9][an.fase]*(L.fincada?.5:1);};
   /* na mão dele: quem ainda consegue golpear antes da brasa se solta */
   const agarrado=dt=>{if(!preso)return;preso+=dt;const m=mao();if(!an.clip||an.clip.nome!=='prende'||player.dead){preso=0;A.colo=0;return;}player.vel.set(0,0,0);player.pos.x=m.x+cx;player.pos.z=m.z+cz;A.colo+=(Math.max(0,m.y-1.1)-G.chao(m.x,m.z)*0-A.colo)*Math.min(1,dt*9);
     if(player.atkT>0&&an.t<.85&&an.t>.12){preso=0;A.colo=0;an.toca('solta_cedo');const a=an.yaw;emp={x:Math.sin(a)*5,z:Math.cos(a)*5,t:.35};som('rosnado',an,{v:1,rate:.6});A.fagulha(m.toArray(),30,{v:5});}};
@@ -146,5 +146,5 @@
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),gundar:{morto:L.morto,aco:L.aco,entregue:L.entregue,viu:L.viu,caidas:[...A.caidas]}});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.gundar||{};L.morto=+q.morto||0;L.aco=q.aco?1:0;L.entregue=q.entregue?1:0;L.viu=q.viu?1:0;A.caidas.length=0;if(Array.isArray(q.caidas))A.caidas.push(...q.caidas.filter(i=>i>=0&&i<4).slice(0,2));L.est='fora';tira();if(L.morto)mT=99;};
-  /* para os testes */L.an=()=>an;L.toca=toca;L.fere=fere;L.faz=faz;L.vai=()=>{L.nomeou=0;teleport(Z,cx+.2,cz+8.4,PI);};
+  /* para os testes */L.an=()=>an;L.quebrado=()=>qb;L.morre=()=>morre();L.toca=toca;L.fere=fere;L.faz=faz;L.vai=()=>{L.nomeou=0;teleport(Z,cx+.2,cz+8.4,PI);};
 }

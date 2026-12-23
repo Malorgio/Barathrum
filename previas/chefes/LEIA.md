@@ -1,6 +1,6 @@
 # Prévia dos chefes
 
-A página daqui fica fora do jogo. Gundar foi aprovado por Felipe em 23/12 e já está no jogo na branch `combate/chefes`, em `src/v8/88i3` a `88i5`. Fichas dos treze: `docs/CHEFES.md`.
+A página daqui fica fora do jogo. Gundar foi aprovado por Felipe em 23/12 e já está no jogo na branch `combate/chefes`, em `src/v8/88i3` a `88i6`. Fichas dos treze: `docs/CHEFES.md`.
 
 **Segunda versão, 23/12/2026, com as mudanças de Felipe:** capataz bruto e acorrentado no lugar do mineiro, martelo de guerra no lugar do malho de sino, fornalha como armadura, câmara esquecida com goteira no lugar do salão do veio, mais alto e mais escuro. A primeira está em `v1/`.
 
@@ -34,6 +34,7 @@ Abra `http://localhost:8791/previas/chefes/index.html`; teclas 1 a 5 trocam a ce
 
 - **Onde:** Ferrugal, salão da mina. Terminado o Turno Perdido, abre-se "Descer pela galeria raspada do mapa".
 - **Luta:** 1.600 de vida; fase 2 a 65% (perde a canga), fase 3 a 30% (abre a fornalha, manca, caem pedras e até duas colunas). Agarrão que se escapa golpeando cedo. Carga contra coluna derruba os dois.
+- **Golpe crítico:** com a postura quebrada, uma escora cai à frente dele. Interagir nela faz o jogador pegá-la, subir pelo bloco e pelo cabo do martelo e fincá-la na grelha (250 de dano, mais o bônus de fio). Ele se ergue com o jogador pendurado e o joga longe; nada fere nesse intervalo. A escora fica 16 s: a fornalha perde força e ele não usa a pá nem o agarrão. Não se repete enquanto ela estiver lá, nem com parede logo à frente dele. Código em `88i6`.
 - **Morte:** vai à porta, testa a força, vira, senta e a brasa apaga em 20 s. A carcaça fica, também depois de carregar o save.
 - **Recompensa:** aço antigo da fornalha, que Brígida usa para melhorar o fio da arma.
 - **Refazer os arquivos:** `python3 ferramentas/gundar.py` e depois `python3 build.py`. A câmara é assada por `assar-camara.html`.
@@ -55,7 +56,6 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 
 ## O que falta ou está abaixo do padrão
 
-- **Golpe crítico não existe.** A ficha pede subir pelo cabo do martelo; hoje, com a postura quebrada, só se bate mais.
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
 - **De perto**, o rosto ainda é escultura por fórmula: pele lisa, presas em gomos, cabelo em tiras.
