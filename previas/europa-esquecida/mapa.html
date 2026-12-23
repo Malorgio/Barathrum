@@ -1,11 +1,13 @@
 <!DOCTYPE html><meta charset=utf-8><title>Europa esquecida: mapa de trabalho</title><style>body{margin:0;background:#1a1410}canvas{width:100%;display:block}</style>
-<script src=../ilha-mapa/dados.js></script><script src=../ilha-mapa/geo.js></script><script src=../ilha-mapa/desenho.js></script>
+<script src=../ilha-mapa/dados.js></script><script src=../ilha-mapa/geo.js></script>
 <script type=module>
 /* Mapa de TRABALHO: não é o do jogador. Costa, relevo, rios e estradas são os do jogo; traço de previas/ilha-mapa. mapa() grava as duas folhas. */
 const INK='#3a281b',OSSO='#f1e3c2',COR={1:'#7d2418',2:'#8a6424',3:'#5b5a4a'},E=.27,u=E/.19,X=x=>(x+8400)*E,Y=z=>(z+6350)*E;
 const selo=(g,x,y,r,n,l)=>{g.save();g.shadowColor='rgba(30,15,5,.55)';g.shadowBlur=r*.35;g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=COR[l];g.fill();g.restore();g.lineWidth=r*.10;g.strokeStyle=OSSO;g.stroke();g.fillStyle=OSSO;g.font='600 '+r*(n.length>2?.86:1.05)+'px Cinzel';g.textAlign='center';g.textBaseline='middle';g.fillText(n,x,y+r*.06);g.textBaseline='alphabetic';};
 const halo=(g,t,x,y,cor,e)=>{g.lineJoin='round';g.lineWidth=e;g.strokeStyle='rgba(238,220,180,.9)';g.strokeText(t,x,y);g.fillStyle=cor;g.fillText(t,x,y);};
 const J=await(await fetch('../ilha-mapa/do-jogo.json')).json(),D=await(await fetch('lugares.json')).json(),st=document.createElement('style');st.textContent=(await(await fetch('/game-source.html')).text()).split('\n').filter(l=>l.startsWith('@font-face')).join('\n');document.head.append(st);await Promise.all(['600 40px Cinzel','italic 500 40px Alegreya','500 40px Alegreya','400 40px "Alegreya Sans"'].map(f=>document.fonts.load(f)));
+/* os nomes de região saem de cima das marcas */
+let dz=await(await fetch('../ilha-mapa/desenho.js')).text();for(const[n,x,z]of[['Dentes Brancos',-2350,-4950],['Mata sem Fundo',-3300,-2080],['Planície da Cinza',4350,-1650],['Terra das Pedras em Pé',2250,1650]])dz=dz.replace(new RegExp("(\\['"+n+"',)[^\\]]*?(,\\d+,0\\])"),'$1'+x+','+z+'$2');(0,eval)(dz);
 const M=GEO(DADOS,'B');M.E=M.E.filter(q=>!q.nova).map(q=>{const k=Object.keys(J.EST).find(n=>q.n.endsWith(n));return k?{n:q.n,p:q.p.filter(a=>Math.hypot(...a)<Math.hypot(...J.EST[k].M[0])).concat(J.EST[k].M,[J.EST[k].F])}:q;});M.T=[];M.CANAL=null;M.PONTE=null;M.RIOS=J.RIOS;M.semLegenda=1;M.letra={n:.95,c:44,p:30,o:30};M.RU=D.lugares.map(d=>['',...d.p]);
 const c=DESENHA(M,E,'mapa de trabalho: lugares propostos'),g=c.getContext('2d'),cid={Aldermere:[0,0],Ferrugal:[-4250,-2700],Aurelia:[4500,-2700],Derradeira:[-6950,420],Salmoura:[-300,2280],Ukhumar:[4600,2650],Hrafnvik:[1560,-3130]},cx=[];
 const r=17*u;for(const p of Object.values(cid))cx.push([X(p[0])-85*u,Y(p[1])-46*u,170*u,100*u]);

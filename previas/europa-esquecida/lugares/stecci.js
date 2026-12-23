@@ -10,7 +10,7 @@ export default{p:[2130,-290],quem:2,ondas:1.2,sombra:[22,44],
   await K.chao({fotos:{base:'relva',verde:'mata',caminho:'terra',pedra:'rocha'},tons:{base:[.56,.50,.33],verde:[.60,.66,.40],pedra:[.62,.62,.57]},mascara:(x,z)=>{const d=hyp(x,z);return[ss(.6,-.5,trilha(x,z)),0,ss(.60,.78,fbm(x*.09+5,z*.09,3))*.8,.58];}});
   /* cada pedra: [x,z,ry,forma,l,h,p,tomba] */
   const P=[],por=(x,z,ry,f,l,h,p,des={},rz=0,rx=0)=>{const y=K.alt(x,z)-.10,agua=f===2?h*.34:f===1?.05:0,B=m4(x,y,z,ry,1,1,1,rx+(R()-.5)*.05,rz+(R()-.5)*.06),abre=f===0?.04:.15,k=P.length+3;P.push([x,z,Math.max(l,p)]);
-   K.poe(tumulo(k,l,h,p,agua,abre),cal,B,[1,1,1].map(()=>r0));if(f&&f!==0)K.poe(tumulo(k+90,l+.62,.24,p+.55,0,.02),cal,B.clone().multiply(m4(0,-.17,0)),[.92,.92,.9]);
+   K.poe(tumulo(k,l,h,p,agua,abre),cal,B,[1,1,1].map(()=>r0));if(f&&f!==0)K.poe(tumulo(k+90,l+.62,.75,p+.55,0,.02),cal,B.clone().multiply(m4(0,-.68,0)),[.92,.92,.9]);
    for(const[lado,d]of Object.entries(des)){const L=lado==='f'||lado==='t',w=(L?l:p)*(1-abre*.55)-.10,al=d.h||h-.30,prof=L?p:l,a=Math.atan(abre*prof/2/h),giro={f:0,t:PI,d:PI/2,e:-PI/2}[lado],yc=.24+al/2,rec=prof/2*(1-abre*(1-yc/h))+.012;K.poe(talha(w,al,.062,d.f,150),d.m||cal,B.clone().multiply(m4(0,yc,0,giro)).multiply(m4(0,0,rec,0,1,1,1,a)),[r0*1.03,r0*1.03,r0*1.02]);}};
   let r0=1;semente(19);
   const moldura=(g,w,h)=>{g.lineWidth=.05;g.strokeRect(.05,.05,w-.1,h-.1);};

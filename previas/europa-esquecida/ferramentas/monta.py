@@ -7,6 +7,7 @@ for l in open(D+'ferramentas/fichas.txt'):
   f=dict(zip(K,[a.strip() for a in l.rstrip('\n').split('|')]));assert len(f)==13 and all(f.values()),l
   x,z=P[f['id']];f['p']=[x,z];f['leva']=int(f['leva']);f['refs']=[r.strip() for r in f['refs'].split(';')]
   f['altura']=round(alt(x,z));f['costa']=round(costa(x,z));f['bioma']=bio(x,z)
+  if f['id'] in('3','30'):f['altura']={'3':-2,'30':-6}[f['id']] # margem do lago de Salmoura: 15-longe.js manda, nao mapa.bin
   e,d=min(((n,seg(q,x,z)) for n,q in EST.items()),key=lambda t:t[1]);f['estrada']=[e,round(d)]
   c=min(C,key=lambda n:math.hypot(x-C[n][0],z-C[n][1]));f['perto']=[c,round(math.hypot(x-C[c][0],z-C[c][1]))]
   v=min(EX,key=lambda q:math.hypot(x-q[1][0],z-q[1][1]));f['vizinho']=[v[0],round(math.hypot(x-v[1][0],z-v[1][1]))];L.append(f)
