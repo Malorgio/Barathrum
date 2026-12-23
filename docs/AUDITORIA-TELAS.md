@@ -29,6 +29,7 @@ Branch `interface/telas-fase7`, fotos em `previas/telas-fase7/`. Fotografadas no
 | Achado | Situação |
 |---|---|
 | Logos aprovados por Felipe em 23/12 | no lugar: branco no carregamento e em "Quem fez", brasa no título |
+| Brasa do logo animada na cor da cena, sobre o logo branco vetorizado (pedido de 23/12) | feito: `previas/telas-fase7/logo-brasa.mp4`; espera Felipe |
 | Afogamento: "O peito pede ar" escrito em cima da tecla "puxar" | corrigido: sobe |
 | Afogamento: "Lugar conhecido: a lagoa" aparecia no preto | corrigido: cala até o fim da abertura |
 | Dica do começo sobre faixa escura | corrigido: só texto |

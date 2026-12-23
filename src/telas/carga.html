@@ -9,8 +9,8 @@
 #cg.fundo{z-index:1;pointer-events:none}#cg.fundo .nt{transition:opacity .5s}body.v8sub #cg.fundo .nt{opacity:.62!important}body.v8cria #cg.fundo .nt{opacity:.30!important}
 #cg p{position:absolute;left:7vw;bottom:9vh;max-width:60vw;font:400 2.4vh/1.4 Alegreya,serif;color:#e6ddcb;text-shadow:0 .2vh 1vh #000;opacity:0}
 /* o nome em branco enquanto monta; no título ele pega brasa no mesmo lugar (89k-titulo) */
-#cg .lg{position:absolute;left:3.5vw;top:calc(12.5vh - 5.8vw);width:53vw;height:auto;opacity:0;animation:cgLg 1.6s .25s forwards;filter:drop-shadow(0 .2vh .9vh rgba(0,0,0,.7));transition:visibility 0s 1.9s}@keyframes cgLg{to{opacity:.86}}
-#cg.fundo .lg{animation:cgLgS 1.9s .5s both;visibility:hidden}@keyframes cgLgS{from{opacity:.86}to{opacity:0}}
+#cg .lg{position:absolute;left:3.5vw;top:calc(12.5vh - 5.8vw);width:53vw;height:auto;opacity:0;animation:cgLg 1.6s .25s forwards;filter:drop-shadow(0 .2vh .9vh rgba(0,0,0,.7));transition:visibility 0s 1.1s}@keyframes cgLg{to{opacity:.86}}
+#cg.fundo .lg{animation:cgLgS .6s .45s both;visibility:hidden}@keyframes cgLgS{from{opacity:.86}to{opacity:0}}
 </style>
 <div id="cg" role="status" aria-label="Carregando"><div class="q"><img src="{{lago}}" alt=""><video src="@DADOS@lago.mp4" muted loop playsinline disablepictureinpicture preload="auto"></video></div><div class="nt"></div><img class="lg" alt="Barathrum" src="{{logo}}"><p></p></div>
 <script>
