@@ -245,6 +245,9 @@ Fotos em `previas/hrafnvik-no-jogo/`.
 - **Manchas brancas no chão:** o passo de profundidade desenhava o chão distante e o de perto juntos. O chão saiu desse passo.
 - **Câmera:** fica dentro da casa quando se entra e não atravessa telhado.
 - **Conferido:** varredura a pé por 118.944 pontos, sem porta, interior, armazém, pier ou saída fora de alcance; abertura sem erro.
+- **Salvar no pier e Continuar:** a passagem abria aos 40 s com a cidade pela metade, e a personagem acordava na água. O teto passou a 2 minutos (`89k-titulo.js`); refeito, acorda em pé no pier.
+- **Peso, o que se sabe:** o custo é de pintura por pixel. Com metade da resolução o quadro cai a menos da metade; tirar a sombra não ajuda; descartar o que está fora da vista tirou só 6% dos triângulos e dava tranco de 18 ms ao girar, por isso foi desfeito. Sem o chão, o quadro fica 20 a 37% mais rápido: o material `chao` calculava grama, terra, calçada e rocha em todo pixel. Agora calcula só o que aparece (`concept/kit.js`). A imagem ficou igual, mas **o ganho não ficou provado**: refeita a medida, o chão ainda responde por parte grande do quadro (no terraço, sem ele o tempo cai a cerca de metade). Próximo passo: assar a cor do chão em textura, em vez de calcular por pixel. Medidas feitas com outras cópias do jogo abertas: valem para comparar, não como FPS.
+- **Defeito aberto:** uma rocha grande da ilha, que carrega tarde, cai dentro da cidade, no segundo terraço (vista `c-t2`, perto de X 28 a 64 na planta).
 - **Não conferido:** quadro com o Mac livre, noite completa, emenda da cidade com a ilha em toda a volta.
 
 ## Próximo passo

@@ -13,7 +13,7 @@ float fb(vec3 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+17.;a*
 /* ganchos do tempo real (trecho/): ruído barato, oclusão, névoa, janela de corte. Vazios, o concept fica igual */
 export const CFG={gl:null,tx:'',oc:'',fim:'',u:{},janela:null};
 export const VEUS={};export const TX=`uniform sampler2D tMad,tRoc,tGra,tTer,tPed,tCas;
-vec3 fo(sampler2D t,vec2 u){vec2 w=mat2(.80,.60,-.60,.80)*u*.613+.37;float k=smoothstep(.38,.62,vn(vec3(u*.9,7.)));return mix(texture2D(t,u).rgb,texture2D(t,w).rgb,k);}
+vec3 fo(sampler2D t,vec2 u){vec2 w=mat2(.80,.60,-.60,.80)*u*.613+.37;float k=smoothstep(.38,.62,vn(vec3(u*.9,7.)));return k<.01?texture2D(t,u).rgb:k>.99?texture2D(t,w).rgb:mix(texture2D(t,u).rgb,texture2D(t,w).rgb,k);}
 vec3 tri(sampler2D t,vec3 p,vec3 a,float s){a=pow(a,vec3(3.));a/=a.x+a.y+a.z;vec3 c=vec3(0.);if(a.x>.04)c+=a.x*fo(t,p.zy*s);if(a.y>.04)c+=a.y*fo(t,p.xz*s);if(a.z>.04)c+=a.z*fo(t,p.xy*s);return c;}
 float lu(vec3 c){return dot(c,vec3(.33));}
 /* rocha de fiorde: gnaisse em bandas deitadas, fenda em pé, escorrido de água */
@@ -23,11 +23,13 @@ vec3 rocha(vec3 p,vec3 n,out float H,out float mol){vec3 a=abs(n);float r=lu(tri
 const MAD=(claro,escuro,ex='')=>`vec2 mu=UVM==1?vU:(abs(vNL.y)>.7?vL.zx:(abs(vNL.z)>.7?vL.yx:vL.zy*4.));vec2 q=vec2(mu.x*1.7+vR*7.3,mu.y*.52+vR*13.7);vec3 f=texture2D(tMad,q).rgb;float g=lu(f)*6.4;float fi=vn(vec3(mu.x*70.,mu.y*2.2,vR*50.));
  c=mix(${escuro},${claro},clamp(g*.62*(.55+.8*vR)+.12*(fi-.5),0.,1.));c*=.72+.5*fb(vP*1.7);H=g*.006+fi*.0016;${ex}`;
 export const MATS={
- chao:{r:.96,cor:1,g:`float sl=vNW.y;float a=fb(vP*.05),b=fb(vP*.33),d=fb(vP*1.9);vec3 gr=fo(tGra,vP.xz*.23);gr=mix(vec3(lu(gr)),gr,.62)*vec3(.46,.50,.30);gr=mix(gr,vec3(.17,.125,.062)*(.5+2.2*lu(gr)*2.),smoothstep(.42,.64,a)*.75);gr*=.5+.95*b;
-   vec3 te=fo(tTer,vP.xz*.36);te=mix(vec3(lu(te)),te,.45)*vec3(.62,.54,.44)*(.6+.8*b);
-   float Hr,mo;vec3 ro=rocha(vP,vNW,Hr,mo);float s=smoothstep(.87,.72,sl+.16*(b-.5));
-   c=mix(gr,te,smoothstep(.30,.70,vC.y+(d-.5)*.7));H=d*.03;rg=.98;
-   vec3 pe=fo(tPed,vP.xz*.34);float lp=lu(pe);pe=mix(vec3(lp),pe,.35)*vec3(.40,.405,.41)*(.55+.8*b);float kp=smoothstep(.35,.65,vC.x+(d-.5)*.5);c=mix(c,pe,kp);H=mix(H,lp*.05,kp);
+ /* cada pixel só calcula o que mostra: os pesos vêm antes das fotos */
+ chao:{r:.96,cor:1,g:`float sl=vNW.y;float a=fb(vP*.05),b=fb(vP*.33),d=fb(vP*1.9);float ty=smoothstep(.30,.70,vC.y+(d-.5)*.7),kp=smoothstep(.35,.65,vC.x+(d-.5)*.5),s=smoothstep(.87,.72,sl+.16*(b-.5));vec3 gr=vec3(0.),te=vec3(0.),pe=vec3(0.),ro=vec3(0.);float Hr=0.,mo=0.,lp=0.;bool so=s<.995,mt_=so&&kp<.995;
+   if(mt_&&ty<.995){gr=fo(tGra,vP.xz*.23);gr=mix(vec3(lu(gr)),gr,.62)*vec3(.46,.50,.30);gr=mix(gr,vec3(.17,.125,.062)*(.5+2.2*lu(gr)*2.),smoothstep(.42,.64,a)*.75);gr*=.5+.95*b;}
+   if(mt_&&ty>.005){te=fo(tTer,vP.xz*.36);te=mix(vec3(lu(te)),te,.45)*vec3(.62,.54,.44)*(.6+.8*b);}
+   if(s>.005)ro=rocha(vP,vNW,Hr,mo);
+   c=mix(gr,te,ty);H=d*.03;rg=.98;
+   if(so&&kp>.005){pe=fo(tPed,vP.xz*.34);lp=lu(pe);pe=mix(vec3(lp),pe,.35)*vec3(.40,.405,.41)*(.55+.8*b);}c=mix(c,pe,kp);H=mix(H,lp*.05,kp);
    float po=smoothstep(.56,.66,fb(vP*.42+31.))*max(kp,smoothstep(.4,.8,vC.y));c*=1.-.45*po;rg=mix(mix(.95,.72,kp),.34,po);
    c=mix(c,ro,s);H=mix(H,Hr,s);rg=mix(rg,mix(.86,.34,mo),s);
    float ma=smoothstep(1.5,.2,vP.y);c*=1.-.68*ma;c=mix(c,vec3(.035,.042,.018),ma*.5*smoothstep(.4,.6,d));rg=mix(rg,.62,ma);`},
