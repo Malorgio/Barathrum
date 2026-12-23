@@ -1,6 +1,6 @@
 # Estradas e relevo: fase 1, o mapa
 
-**Espera a aprovação de Felipe. Nada disto está no jogo.** Imagens em `previas/estradas-mapa/`: `ilha.jpg`, `planicie.jpg` e `perfis.jpg`.
+**Mapa aprovado por Felipe em 23/12/2026, com o traçado novo de Aurelia. Nada disto está no jogo.** Imagens em `previas/estradas-mapa/`: `ilha.jpg`, `planicie.jpg` e `perfis.jpg`.
 
 ## As três idades
 
