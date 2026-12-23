@@ -79,7 +79,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
-| Chefes | `combate/chefes` | fichas dos treze; Gundar e a Câmara Esquecida no jogo (`src/v8/88i3` a `88i6`), fora da `main`; golpe crítico com teste por terminar (ver `previas/chefes/LEIA.md`) |
+| Chefes | `combate/chefes` | fichas dos treze; Gundar e a Câmara Esquecida no jogo (`src/v8/88i3` a `88i6`), fora da `main`; golpe crítico provado em 23/12 (medidas e o que não foi provado em `previas/chefes/LEIA.md`) |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |

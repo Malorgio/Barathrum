@@ -54,12 +54,25 @@ Outra rodada limpa, às 15h30, deu 46 na fase 1 e 37 na fase 3. **A meta de 30 F
 
 Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a vila 8 a 19. Nessas rodadas a fase 3 chegou a ficar abaixo da vila (14 contra 19).
 
-## O que falta ou está abaixo do padrão
+## Golpe crítico: teste em jogo
 
-- **Golpe crítico: teste interrompido a pedido de Felipe, fica para outra sessão.**
-  - Visto no jogo, chamando a interação por código: subida, cravada (1600 → 1350 de vida), queda do jogador, arma devolvida, nenhum dano no jogador durante a cena, escora ainda presa uns 14 s depois.
-  - **Possível defeito, sem causa conhecida:** na única rodada com a tecla E, a cena abriu, mas uns 30 s depois ainda não tinha terminado nem tirado vida (deveria durar 3,75 s). A máquina estava ocupada, a 14 FPS.
-  - Não provado: a morte dele por esse golpe, a recusa com parede à frente (a tentativa caiu em outro golpe, `trave`, e não vale), a escora partindo sozinha aos 16 s e os FPS da cena com a máquina livre.
+23/12, 17h29 a 17h41, no M1, um jogo por vez, carga da máquina entre 2 e 4, modo imortal ligado. A postura foi quebrada pelo roteiro (`postureBroken`), não por golpes; a tecla E foi simulada.
+
+| O que | Resultado |
+|---|---|
+| Cena com a tecla E | termina em 3,9 s; tira 250 (1600 → 1350); arma e controle voltam |
+| Morte por ele | com 200 de vida, a escora mata: cai, vai à porta, testa, vira, senta e morre 24 s depois; brasa em zero, 5.200 almas, vitória no save, a escora fica no corpo |
+| Parede à frente | em `quebra`, encostado na parede: a escora não cai, o convite não aparece e E não faz nada, em 57 leituras de 0,96 a 5,6 s |
+| Escora sozinha | parte aos 16 s de jogo depois de cravada, com ele lutando |
+| Pausa no meio | a cena para, e termina normalmente ao voltar |
+| Quadros por segundo na cena | 45, 44 e 40 de média; p95 de 28 a 31 ms; resolução automática entre 981×613 e 1065×666 |
+| Máquina forçada a 13 quadros por segundo | a cena termina em 5,9 s, com o mesmo dano |
+
+**O defeito relatado antes não era da cena.** Ao receber uma tecla sem o mouse preso, o jogo pede a captura do mouse. Na janela de teste, sem foco, o pedido falha e `70-comandos.js` abre a pausa. A cena ficava parada em 0,05 s, com o jogo pausado. Foi reproduzido com o roteiro antigo. Nenhum código do golpe mudou. Com a janela em foco e o mouse preso, o caso não foi testado à mão.
+
+**Não provado:** o golpe com uma pessoa jogando, nas fases 2 e 3, e a postura quebrada só por golpes. As fotos 5 a 8 de `no-jogo/` são destas rodadas; o "GOD" no canto é o modo de teste. Na carcaça, a escora fica clara demais depois que a brasa apaga.
+
+## O que falta ou está abaixo do padrão
 
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
