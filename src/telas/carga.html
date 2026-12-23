@@ -8,11 +8,14 @@
 /* o mesmo lago continua atrás do título e da criação: carregamento e título são uma cena só */
 #cg.fundo{z-index:1;pointer-events:none}#cg.fundo .nt{transition:opacity .5s}body.v8sub #cg.fundo .nt{opacity:.62!important}body.v8cria #cg.fundo .nt{opacity:.30!important}
 #cg p{position:absolute;left:7vw;bottom:9vh;max-width:60vw;font:400 2.4vh/1.4 Alegreya,serif;color:#e6ddcb;text-shadow:0 .2vh 1vh #000;opacity:0}
-/* o nome em ferro frio enquanto monta; no título a brasa acende nele, no mesmo lugar (89ka-brasa). O branco é só dos menus internos */
-#cg .lg{position:absolute;left:3.5vw;top:calc(12.5vh - 5.8vw);width:53vw;height:auto;opacity:0;animation:cgLg 1.6s .25s forwards;filter:grayscale(1) brightness(.72) drop-shadow(0 .2vh .9vh rgba(0,0,0,.7));transition:visibility 0s 1.1s}@keyframes cgLg{to{opacity:.86}}
+/* o nome já entra em ferro, sem brasa: o filtro lê só o azul e o verde da imagem, onde o laranja quase não existe, e o molde em curvas corta as fagulhas.
+   No título ele segue no mesmo lugar, na luz do lago, e a brasa desperta (89ka-brasa). O logo branco não aparece em tela nenhuma.
+   Tamanho e lugar do logo, para as duas telas: largura da moldura; a letra começa em 7vw, na linha do menu, e a 13vh do alto */
+:root{--lgw:57vw;--lgx:calc(7vw - .0656*var(--lgw));--lgy:calc(13vh - .1067*var(--lgw))}
+#cg .lg{position:absolute;left:var(--lgx);top:var(--lgy);width:var(--lgw);height:auto;opacity:0;animation:cgLg 1.6s .25s forwards;filter:url(#cgFerro);-webkit-mask:url("{{molde}}") center/100% 100%;mask:url("{{molde}}") center/100% 100%;transition:visibility 0s 1.1s}@keyframes cgLg{to{opacity:.86}}
 #cg.fundo .lg{animation:cgLgS .6s .45s both;visibility:hidden}@keyframes cgLgS{from{opacity:.86}to{opacity:0}}
 </style>
-<div id="cg" role="status" aria-label="Carregando"><div class="q"><img src="{{lago}}" alt=""><video src="@DADOS@lago.mp4" muted loop playsinline disablepictureinpicture preload="auto"></video></div><div class="nt"></div><img class="lg" alt="Barathrum" src="{{logo}}"><p></p></div>
+<div id="cg" role="status" aria-label="Carregando"><div class="q"><img src="{{lago}}" alt=""><video src="@DADOS@lago.mp4" muted loop playsinline disablepictureinpicture preload="auto"></video></div><div class="nt"></div><svg width="0" height="0" style="position:absolute"><filter id="cgFerro" color-interpolation-filters="sRGB"><feColorMatrix values="0 .33 .97 0 .01  0 .34 1 0 .012  0 .345 1.02 0 .015  0 0 0 1 0"/></filter></svg><img class="lg" alt="Barathrum" src="{{logo}}"><p></p></div>
 <script>
 /* Enquanto o jogo monta: nenhuma tecla chega a ele, e relógio e quadro que ele pedir só correm no fim, como acontecia quando o código era um bloco só. */
 window.__pacote=n=>new Promise((ok,ruim)=>{const pega=()=>{const p=(window.__PAC||{})[n];if(p){delete window.__PAC[n];ok(p);}else ruim(new Error('pacote '+n));};const e=document.createElement('script');e.src='@DADOS@'+n+'.js';e.onload=()=>{e.remove();pega();};e.onerror=()=>{e.remove();ruim(new Error('falta dados/'+n+'.js'));};document.head.appendChild(e);});

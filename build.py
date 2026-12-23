@@ -61,7 +61,7 @@ inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + 
 html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)
 html = html[:m.start()] + inline + html[m.end():]
-carga = re.sub(r'\{\{(\w+)\}\}', lambda k: png('assets/telas/logo/brasa.png') if k.group(1) == 'logo' else jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
+carga = re.sub(r'\{\{(\w+)\}\}', lambda k: png('assets/telas/logo/brasa.png') if k.group(1) == 'logo' else svg('assets/telas/logo/branco.svg') if k.group(1) == 'molde' else jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
 html = html.replace('<body>', '<body>\n' + carga, 1)
 os.makedirs('mac/app/dados', exist_ok=True)
 for p in glob.glob('mac/app/dados/*.js'):

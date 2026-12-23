@@ -3,20 +3,17 @@
    menu surgem. Sem caixa: o foco é uma faixa de luz. A tela velha (#title) continua no documento, escondida: os
    botões dela ainda guardam o save, a criação e o começo do jogo, e o menu novo aperta esses botões. */
 {
-  /* o ferro com brasa já veio na tela de carregamento: usa a mesma imagem, sem guardar duas */{const l=document.querySelector('#cg .lg');if(l)V8_TELAS.logoBrasa=l.src;}
+  /* a imagem do logo já veio na tela de carregamento: usa a mesma, sem guardar duas */{const l=document.querySelector('#cg .lg');if(l)V8_TELAS.logoBrasa=l.src;}
   const $=id=>document.getElementById(id),css=document.createElement('style');css.textContent=`
   :root{--fio:rgba(226,208,172,.42);--luz:rgba(236,205,150,.20)}
   body #title{display:none!important}
   #tt{position:fixed;inset:0;z-index:20;font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;-webkit-font-smoothing:antialiased;cursor:default;visibility:hidden;opacity:0;overflow:hidden;user-select:none;-webkit-user-select:none}
   body.v8tit #tt{visibility:visible;opacity:1}body.v8cria #tt{visibility:hidden}body.v8cria #tt *{visibility:hidden!important}
-  /* logo aprovado em 23/12/2026: ferro com brasa. Mesma moldura do ferro frio do carregamento (carga.html), para um virar o outro sem pular */
-  #tt .nome{position:absolute;left:3.5vw;top:calc(12.5vh - 5.8vw);width:53vw;margin:0;line-height:0;opacity:0;transition:opacity 2.2s .3s}#tt .nome img{position:relative;width:100%;height:auto;display:block;filter:brightness(1.28) contrast(1.06) drop-shadow(0 .1vh .25vh rgba(0,0,0,.9)) drop-shadow(0 .4vh 1.4vh rgba(0,0,0,.7))}
+  /* logo aprovado em 23/12/2026: ferro com brasa. Mesma moldura do ferro do carregamento (carga.html), para um continuar o outro sem pular */
+  #tt .nome{position:absolute;left:var(--lgx);top:var(--lgy);width:var(--lgw);margin:0;line-height:0;opacity:0;transition:opacity 2.2s .3s}#tt .nome img{position:relative;width:100%;height:auto;display:block;filter:brightness(1.28) contrast(1.06) drop-shadow(0 .1vh .25vh rgba(0,0,0,.9)) drop-shadow(0 .4vh 1.4vh rgba(0,0,0,.7))}
   /* sombra larga e mole no céu, para o ferro não sumir quando o dia clareia */
   #tt .nome::before{content:'';position:absolute;inset:-22% -14% -26% -10%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(6,5,7,.72),rgba(6,5,7,.46) 46%,transparent)}
-  #tt .cr h2.lg{margin:2vh 0 1vh;line-height:0}#tt .cr h2.lg img{height:13vh;width:auto;margin:-3vh 0 -1vh -3vh}
   #tt[data-t=titulo] .nome{opacity:1}
-  /* o logo branco é dos menus internos: pequeno, no alto à direita. Em Quem fez ele abre a lista */
-  #tt .comandos::after,#tt .config::after,body #v8pausa::after{content:'';position:absolute;right:-2.4vh;top:-5.6vh;width:38vh;aspect-ratio:1144/330;background:url("${V8_TELAS.logoBranco}") center/contain no-repeat;opacity:.82;pointer-events:none;filter:drop-shadow(0 .15vh .5vh rgba(0,0,0,.6))}body #v8pausa::after{right:calc(7vw - 2.4vh);top:5.4vh}body #v8pausa[data-sub]::after{top:1.4vh}
   #tt .menu{position:absolute;left:7vw;bottom:9vh;width:min(27vw,52vh);opacity:0;visibility:hidden;transition:opacity 1.2s 1s,visibility 0s 1s}#tt[data-t=titulo] .menu{opacity:1;visibility:visible}
   #tt.ja .nome,#tt.ja .menu{transition-duration:.45s;transition-delay:0s}
   #tt .i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:#cbc2b0;text-align:left;font:400 2.75vh/1 Alegreya,serif;padding:1.35vh 0;cursor:pointer;outline:0;text-shadow:0 .1vh .3vh #000,0 0 .9vh rgba(0,0,0,.85),0 0 2vh rgba(0,0,0,.6);transition:color .18s}
@@ -85,7 +82,7 @@
   new MutationObserver(()=>{if(tela==='config')est.textContent=$('saveMsg').textContent;}).observe($('saveMsg'),{childList:true,characterData:true,subtree:true});
 
   {const C=V8_TELAS.creditos,s=(t,L)=>'<h2>'+t+'</h2>'+L.map(c=>'<span>'+c[0].replace(/</g,'&lt;')+'</span><span>'+c[1]+'</span><span>'+c[2]+'</span>').join('');
-   q('.cr').innerHTML='<h2 class="lg"><img alt="Barathrum" src="'+V8_TELAS.logoBranco+'"></h2><p>Direção, mundo e história: Felipe.<br>Construção: Sascha Vykos.</p>'+s('Modelos',C.filter(c=>c[3]!=='Sons'))+s('Sons gravados',C.filter(c=>c[3]==='Sons'))+'<h2>Texturas</h2><p>Fotografias do Poly Haven e do ambientCG, em domínio público (CC0).</p><h2>Licenças</h2><p>CC BY 4.0: creativecommons.org/licenses/by/4.0. Os modelos foram reduzidos e adaptados para o jogo.<br>CC0 1.0: creativecommons.org/publicdomain/zero/1.0.</p>';}
+   q('.cr').innerHTML='<p>Direção, mundo e história: Felipe.<br>Construção: Sascha Vykos.</p>'+s('Modelos',C.filter(c=>c[3]!=='Sons'))+s('Sons gravados',C.filter(c=>c[3]==='Sons'))+'<h2>Texturas</h2><p>Fotografias do Poly Haven e do ambientCG, em domínio público (CC0).</p><h2>Licenças</h2><p>CC BY 4.0: creativecommons.org/licenses/by/4.0. Os modelos foram reduzidos e adaptados para o jogo.<br>CC0 1.0: creativecommons.org/publicdomain/zero/1.0.</p>';}
   let cy=0,ct=0,roda=0;const rola=t=>{if(tela!=='creditos'){roda=0;return;}const dt=Math.min(.05,(t-ct)/1000);ct=t;const e=q('.cr'),H=e.parentNode.clientHeight;cy+=dt*innerHeight*.045;if(cy>e.offsetHeight-H*.3)cy=-H*.6;if(cy<-H*.6)cy=-H*.6;e.style.transform='translateY('+-cy+'px)';requestAnimationFrame(rola);};
   q('.rolo').addEventListener('wheel',e=>{cy+=e.deltaY;},{passive:true});
 

@@ -28,8 +28,8 @@ Branch `interface/telas-fase7`, fotos em `previas/telas-fase7/`. Fotografadas no
 
 | Achado | Situação |
 |---|---|
-| Logos aprovados por Felipe em 23/12 | no lugar: brasa no carregamento (ferro frio) e no título; branco só nos menus internos |
-| Brasa do logo animada na cor da cena, sobre o logo branco vetorizado (pedido de 23/12) | ajustado a pedido dele: brasa mais forte, fagulhas e fumaça visíveis, ferro mais claro, sem o branco na entrada. `previas/telas-fase7/logo-brasa.mp4`; espera Felipe |
+| Logos aprovados por Felipe em 23/12 | no lugar: ferro no carregamento, brasa no título; o branco não aparece em tela nenhuma |
+| Brasa do logo animada na cor da cena, sobre o logo branco vetorizado (pedido de 23/12) | ajustada três vezes a pedido dele: entra em ferro, na luz e na cor do lago; a brasa desperta depois, com fogo baixo, fagulhas e fumaça. `previas/telas-fase7/logo-brasa.mp4`; espera Felipe |
 | Afogamento: "O peito pede ar" escrito em cima da tecla "puxar" | corrigido: sobe |
 | Afogamento: "Lugar conhecido: a lagoa" aparecia no preto | corrigido: cala até o fim da abertura |
 | Dica do começo sobre faixa escura | corrigido: só texto |

@@ -18,8 +18,8 @@ Em 23/12/2026: 3 pontos diferem mais de meio pixel; a diferença somada nas bord
 
 ## Onde cada um aparece
 
-- `branco.svg`: só nos menus internos (Comandos, Configurações, "Quem fez" e pausa), por pedido de Felipe em 23/12/2026. No título ele não aparece; serve apenas de recorte das letras.
-- `brasa.png`: carregamento, em ferro frio e sem cor; textura do ferro e das rachas no título; imagem parada se faltar WebGL ou se o sistema pedir menos movimento. O ferro continua na resolução do original.
+- `branco.svg`: não aparece em tela nenhuma (decisão de Felipe em 23/12/2026). Serve só de molde das letras.
+- `brasa.png`: carregamento, em ferro sem brasa (filtro em `src/telas/carga.html`); textura do ferro e das rachas no título; imagem parada se faltar WebGL ou se o sistema pedir menos movimento. O ferro continua na resolução do original.
 - `branco.png`: só saída do recorte, o jogo não usa.
 
-A animação está em `src/v8/89ka-brasa.js`. As cores do céu vêm de `cores.swift lago.mp4`: se o vídeo do lago mudar, rodar de novo e trocar a lista `CENAS`.
+Tamanho e lugar: `--lgw`, `--lgx` e `--lgy`, no começo de `src/telas/carga.html`. A animação está em `src/v8/89ka-brasa.js`. As cores do céu vêm de `cores.swift lago.mp4`: se o vídeo do lago mudar, rodar de novo e trocar a lista `CENAS`.
