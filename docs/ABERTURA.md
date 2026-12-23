@@ -1,5 +1,7 @@
 # Abertura: o afogamento, a lagoa e a estrada
 
+**Vai mudar de lugar** (Felipe, 23/12/2026): a lagoa passa para o Vale Afogado e a estrada, para a Vila do Nevoeiro. Plano em [COMECO-NO-VALE.md](COMECO-NO-VALE.md). O que segue descreve o jogo de hoje.
+
 Código: `src/v8/79-lagoa.js` (lugar) e `src/v8/80-abertura.js` (roteiro).
 
 ## Roteiro e tempos

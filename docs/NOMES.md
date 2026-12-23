@@ -1,16 +1,23 @@
 # Nomes oficiais
 
-Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São seis cidades e a vila.
+Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São sete cidades e a Vila do Nevoeiro.
 
 | Nome | Alcunha | Era |
 |---|---|---|
-| Aldermere | A Vila do Nevoeiro | A Vila, Vila da Neblina, A Vila dos Sinos, Barathrum |
+| Aldermere | a das Torres | A Vila do Nevoeiro, A Vila, Vila da Neblina, A Vila dos Sinos, Barathrum |
 | Aurelia | a Imperial | Sete Selos, a do comércio |
 | Ferrugal | a da Forja | — |
 | Ukhumar | a do Zigurate | a dos rostos |
 | Derradeira | a da Fronteira | — |
 | Salmoura | a do Sal | a do lago |
 | Hrafnvik | a dos Corvos | cidade nova |
+| Vila do Nevoeiro | — | lugar novo, no cruzamento (x −4000, z 320) |
+
+**Decidido por Felipe em 23/12/2026:** "Vila do Nevoeiro" deixa de ser alcunha de Aldermere e passa a ser um lugar próprio, a vila do cruzamento, com o mosteiro dos escribas de Cuthbert. Aldermere não sai do lugar e passa a ser "a das Torres". Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
+
+**Lagoa da Revelação:** mantém o nome e muda de lugar, por ordem de Felipe em 23/12/2026: Vale Afogado, x −3690, z 660, começo do jogo. Ver [COMECO-NO-VALE.md](COMECO-NO-VALE.md).
+
+**Falta trocar no jogo** a alcunha antiga de Aldermere, em `game-source.html` (linha 1577) e `src/v8/89k-titulo.js` (linha 133). Fazer junto com a entrada da vila nova.
 
 - **Basílica de Aurelia:** era a Casa dos Selos. Os sete selos das guildas continuam dentro dela: selo é elemento da cidade, não o nome dela.
 - **Círculo Ancestral:** era Stonerange. **Igreja de St. Cuthbert:** era Catedral Sitiada.

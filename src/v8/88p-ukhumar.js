@@ -313,7 +313,7 @@ const QU=[];const casario=()=>{const casa=(x0,x1,z0,z1,h,f)=>{const y=0;const pe
     for(let k=0;k<8;k++)poe(M.pau,bloco(.39,4.5,.14,.02),m4(43.4-1.4+k*.4,2.2,z+s*.1),tom(.75,1.2));for(const y of[.8,2.3,3.6])poe(M.bronze,bloco(3.2,.2,.2,.03),m4(43.4,y,z+s*.02),tom());}
   const ch=new THREE.CircleGeometry(400,48);ch.rotateX(-PI/2);
   /* o chão de terra não cobre a via rebaixada */
-  const f=new THREE.Shape();f.absarc(0,0,420,0,PI*2);const o=new THREE.Path();o.moveTo(-38,-8);o.lineTo(42,-8);o.lineTo(42,8);o.lineTo(-38,8);f.holes.push(o);const g=new THREE.ShapeGeometry(f,40);g.rotateX(-PI/2);poe(M.terra,g,m4(0,-.2,0),[1.25,1.15,1.0]);};
+  const f=new THREE.Shape();f.absarc(28,0,117,0,PI*2);const o=new THREE.Path();o.moveTo(-38,-8);o.lineTo(42,-8);o.lineTo(42,8);o.lineTo(-38,8);f.holes.push(o);const g=new THREE.ShapeGeometry(f,40);g.rotateX(-PI/2);poe(M.terra,g,m4(0,-.2,0),[1.25,1.15,1.0]);};
 /* ======================= PORTÃO ======================= */
 const portao=(X)=>{const face=(z,y,o=0)=>m4(X-o,y,z,-PI/2);
   const torre=(z,w,h)=>{cx(M.basalto,X-.3,X+6.3,-.2,1.5,z-w/2-.3,z+w/2+.3,.14);poe(M.esmalte,talude(6,h-1.5,w,.008),m4(X+3,1.5+(h-1.5)/2,z),1);
@@ -420,7 +420,7 @@ const monta=async()=>{ren=renderer;cam=camera;
 const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,.3,.36]};
 
   await monta();
-  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};
+  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,PC,comNiveis,ralo,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};
   /* ================= MONTAR AO CHEGAR PERTO ================= */
   let O=null,fase=0;K.obra=raiz;
   /* quem chega de passagem ou continua um save aqui perto espera a cidade pronta (89k-titulo) */
@@ -429,7 +429,7 @@ const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,
       const q=await obra();ATIVO=null;
       raiz.traverse(o=>{o.userData.keep=true;if(o.material)o.material.userData.v8a=true;});
       try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}
-      raiz.visible=true;O=q;K.dados=q.dados;K.fogos=q.FOGOS.map(f=>f.map(v=>+v.toFixed(2)));K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
+      raiz.visible=true;O=K.kit=q;/* os arredores (88p2) usam os mesmos materiais e plantas */K.dados=q.dados;K.fogos=q.FOGOS.map(f=>f.map(v=>+v.toFixed(2)));K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
   /* ================= PRESENTE ANTES DE PREÇO ================= */
   const {LUG}=K,em=(n,r,f,o)=>{const[x,z]=mundo(LUG[n][0],LUG[n][1]);f(x,z,r,o);};
   em('presentes',2.4,(x,z,r)=>{const sis={trocarMoeda:(...q)=>V8.sis?V8.sis.trocarMoeda(...q):'O câmbio ainda não abriu.'};/* 89h carrega depois: pega na hora */

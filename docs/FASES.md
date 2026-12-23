@@ -1,6 +1,6 @@
 # Todas as fases que faltam
 
-22/12/2026. Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
+Atualizado em 23/12/2026, 17h20. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
 
 **Como ler o estado**
 - **Aprovada:** Felipe aprovou.
@@ -18,15 +18,21 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 |---|---|---|
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
-| Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual, juntar os interiores (prontos na branch) |
+| Chefes | Gundar em teste, na branch `combate/chefes` | Felipe aprovar; um chefe por vez |
+| Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
+| Aldermere | 2, Rua do Sal; **no jogo ainda é a vila antiga** | Felipe aprovar o trecho; depois a vila inteira |
+| Vila do Nevoeiro e mosteiro | 1 e 2, e a versão leve da 3, em prévia, na `main` | resto da fase 3: abrir o relevo e pôr no jogo |
+| Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
+| Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual; interiores prontos na branch `cidades/aurelia-interiores` |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
-| Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
+| Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia, Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
+| Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
+| Lago da Revelação | 1 a 4 em prévia; próxima, 5, auditoria e encaixe | `LAGO-DA-REVELACAO.md`, `previas/lago-da-revelacao/` |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
@@ -50,6 +56,8 @@ O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos d
 
 ## 2. A ilha
 
+Mapa com zoom, fora do jogo: `previas/ilha-zoom/mapa.html`, feito em 23/12. Refazer os dados quando o relevo ou as estradas mudarem.
+
 Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COLOSSAL.md](MAPA-COLOSSAL.md).
 
 | Fase | O que entra | Estado |
@@ -66,7 +74,7 @@ Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das c
 
 Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. cidade completa; 4. interior, gente, rotina e noite; 5. auditoria. A cidade velha só sai do jogo quando a nova estiver pronta, para nenhuma missão ficar sem dono.
 
-### Aldermere, a Vila do Nevoeiro
+### Aldermere, a das Torres
 [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md) · `previas/vila-nevoeiro/` · nada no jogo
 
 | Fase | O que entra | Estado |
@@ -78,6 +86,26 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 | 5 | Auditoria | Por fazer |
 
 Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
+
+### Vila do Nevoeiro e mosteiro dos escribas
+[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
+| 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
+| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Redução feita em prévia, 23/12 (de 29 para 37 quadros por segundo antes dos últimos acertos; confirmar com o computador livre); relevo e encaixe no jogo autorizados em 23/12, por começar: roteiro em `VILA-MOSTEIRO.md` |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+### Lagoa da Revelação, começo do jogo
+[COMECO-NO-VALE.md](COMECO-NO-VALE.md) · [LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md) · `previas/lagoa-no-vale/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 a 4 | Lago refeito: abertura, andar, horas, o afogado acorda | em prévia |
+| Lugar | Vale Afogado, trilha até a portaria, luz do mosteiro como guia; Seu Tomé espera no largo (decidido em 23/12) | em prévia, 23/12 |
+| 5 | Auditoria, redução de peso, FPS e encaixe | depois ou junto da Vila do Nevoeiro |
 
 ### Aurelia, a Imperial
 [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) · `previas/sete-selos-roma/` (a pasta ainda tem o nome antigo) · fotos no jogo em `previas/aurelia-no-jogo/`
@@ -92,7 +120,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 Falta na fase 5:
 - **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
 - **Auditoria visual:** musgo alaranjado na estrada da chegada.
-- **Interiores:** onze casas prontas e testadas em 23/12 na branch `cidades/aurelia-interiores`; falta a ordem de Felipe para juntar na `main`.
+- **Interiores:** onze casas prontas e testadas em 23/12, na branch `cidades/aurelia-interiores`.
 
 ### Ferrugal, a da Forja
 [FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · no jogo desde 22/12
@@ -211,7 +239,7 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 | 1 | Auditoria de tudo o que existe | Feita em 22/12 |
 | 2 | Concept de armas, escudos, roupas, consumíveis, miscelânea e únicos | 30 pranchas em `previas/itens/folhas/`, com a modelagem refeita em 23/12; **espera Felipe** |
 | 3 | Ficha completa, quatro estados de desgaste, versão de cada cidade | Desgaste começado em espada, machado e adaga; o resto por fazer |
-| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Por fazer |
+| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Armas, escudos e armaduras no jogo em 23/12, na `main`, com o retrato da mochila; falta medir no M1 e os consumíveis |
 | 5 | Sons, animações, economia e saque real | Por fazer; depende da recriação total |
 
 ## 11. Gente
@@ -224,8 +252,8 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 | Pedido | Documento | Próximo passo |
 |---|---|---|
-| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | prancha de Alder: trabalho, festa e luto |
-| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela de todos os itens do jogo |
+| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | Aûre no jogo |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; seguem consumíveis e diversos |
 
 ## 12. Roteiro, botânica e luta
 
@@ -243,6 +271,19 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 As oito fases estão por fazer. Começa depois da modelagem da ilha e das cidades; a fase 1, só documento, pode ser adiantada.
 
-## 15. Desempenho, por último
+## 15. Lago da Revelação ([LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md))
+
+Tela de início e lugar onde o afogado acorda. Em prévia: 1. concept em 16:9; 2. lago jogável; 3. hora e clima com som; 4. o afogado acorda, sem texto. Por fazer: 5. auditoria e encaixe no jogo.
+
+## 16. Desempenho, por último
 
 Meta: 30 FPS sustentados no MacBook Air M1. Nada da ilha, das nuvens ou das cidades novas foi medido com a máquina livre. Medir com uma cópia só do jogo, janela na frente e máquina fria; depois, sessão longa com ela quente.
+
+## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Mapa com quinze masmorras, fichas, planta, corte e concept da cripta | Aprovada em 23/12 |
+| 2 | Uma prova por bioma, a começar pela cripta de Aldermere | Começada em 23/12, ainda sem modelo; depende da igreja nova e do mausoléu dos arredores |
+| 3 | Travessia inteira em vídeo | Não começada |
+| 4 | Auditoria com veto | Não começada |

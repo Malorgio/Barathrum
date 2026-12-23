@@ -48,7 +48,7 @@
     k.torso.position.y=m.torso+br*0.0035*(1+w);
     if(!o.atk&&!o.roll&&!o.hurt){
       k.torso.rotation.set(S.lean*0.40+br*0.012*(1-mv*0.5)+(o.stoop||0),-c1*(0.09+run*0.10)*mv*S.dz,-k.hips.rotation.z*0.45);
-      const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz,out=0.075+w*0.06+(dwarf?0.10:0);
+      const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz,tj=k.spec8&&k.spec8.traje,out=0.075+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:0.03:0);
       if(o.cold){k.armL.rotation.set(-0.62,0.35,0.30);k.armR.rotation.set(-0.62,-0.35,-0.30);J.elbowL.rotation.set(-1.75,0,0.35);J.elbowR.rotation.set(-1.75,0,-0.35);}
       else{
         k.armL.rotation.set(lag*sw+0.04-run*0.10,0,-out-run*0.08);J.elbowL.rotation.set(-(0.20+run*1.15)-Math.max(0,-lag)*0.35*mv+br*0.01,0,0.05+run*0.18);

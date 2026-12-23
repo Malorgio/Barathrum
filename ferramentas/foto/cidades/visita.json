@@ -1,0 +1,39 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(11.5);window.__vai=async id=>{const w=ms=>new Promise(r=>setTimeout(r,ms)),p=PLACES.find(q=>q.id===id),t0=performance.now(),d=()=>Math.hypot(player.pos.x-p.x,player.pos.z-p.z),T=()=>performance.now()-t0|0;/* a viagem é ignorada enquanto a passagem anterior está aberta: insiste até chegar */while(d()>60&&T()<45000){teleport('vila',p.x,p.z,0,true);await w(400);}const tc=T(),e=()=>{const q=document.getElementById('pas');return q&&getComputedStyle(q).display!=='none'&&+getComputedStyle(q).opacity>.02&&getComputedStyle(q).visibility!=='hidden';};while((transitioning||e())&&T()<60000)await w(200);const tp=T();await w(1200);const D=[];for(let i=0;i<6;i++){camYaw=i*Math.PI/3;await w(200);D.push(+camera.position.distanceTo(P.g.position).toFixed(1));}window.__c={id,chegou:d()<60,a:d()|0,tc,tp,obras:(V8.obras||[]).filter(o=>(o.zona||'vila')==='vila'&&o.perto(p.x,p.z)).map(o=>+!!o.pronta()).join(''),cam:D.join(' ')};};",
+"t": 600
+},
+{
+"js": "await __vai('derradeira')",
+"t": 60,
+"n": "v-derradeira",
+"v": "return [__c,__er.slice(0,3)]"
+},
+{
+"js": "await __vai('ukhumar')",
+"t": 60,
+"n": "v-ukhumar",
+"v": "return [__c,__er.slice(0,3)]"
+},
+{
+"js": "await __vai('ferrugal')",
+"t": 60,
+"n": "v-ferrugal",
+"v": "return [__c,__er.slice(0,3)]"
+},
+{
+"js": "await __vai('salmouraCais')",
+"t": 60,
+"n": "v-salmouraCais",
+"v": "return [__c,__er.slice(0,3)]"
+},
+{
+"js": "await __vai('aurelia')",
+"t": 60,
+"n": "v-aurelia",
+"v": "return [__c,__er.slice(0,3)]"
+}
+]
+}

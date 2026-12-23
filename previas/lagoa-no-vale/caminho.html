@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang=pt-BR><meta charset=utf8><title>Da lagoa à vila: planta e perfil</title><style>body{margin:0;background:#e4ddcc}canvas{display:block;width:100%;height:auto}</style>
+<canvas id=c width=1800 height=1400></canvas>
+<script type=module>
+/* planta do caminho, tirada das mesmas contas que desenham a cena */
+import*as M from'./mundo.js';import*as Q from'../nevoeiro-mosteiro/planta.js';
+const c=document.getElementById('c'),g=c.getContext('2d'),X0=-4190,Z0=185,E=1.5,MX=40,MY=96,W=1720,A=980,sx=x=>MX+(x-X0)*E,sy=z=>MY+(z-Z0)*E,H=(x,z)=>M.alt(...M.doMapa(x,z)),tinta='#2b2620';
+g.fillStyle='#e4ddcc';g.fillRect(0,0,1800,1400);
+{const e=2,w=W/e,h=A/e,im=g.createImageData(w,h),F=new Float32Array((w+1)*(h+1));for(let j=0;j<=h;j++)for(let i=0;i<=w;i++)F[j*(w+1)+i]=H(X0+i*e/E,Z0+j*e/E);
+ for(let j=0;j<h;j++)for(let i=0;i<w;i++){const k=j*(w+1)+i,a=F[k],b=F[k+1],d=F[k+w+1],l=Math.min(1.25,Math.max(.6,1+(a-b+a-d)*-.16)),t=Math.min(1,Math.max(0,a/60));let q=[205-t*8+(1-t)*-22,198-t*4-(1-t)*4,170+t*8-(1-t)*24].map(v=>v*l);const[lx,lz]=M.doMapa(X0+i*e/E,Z0+j*e/E);if(a<.05)q=a>-2?[126,146,150]:[92,116,126];else for(const[p,f]of[[5,.93],[25,.74]])if([b,d].some(v=>Math.floor((a+21)/p)!==Math.floor((v+21)/p)))q=q.map(v=>v*f);const o=(j*w+i)*4;im.data.set([...q,255],o);}
+ const n=document.createElement('canvas');n.width=w;n.height=h;n.getContext('2d').putImageData(im,0,0);g.drawImage(n,MX,MY,W,A);}
+g.save();g.beginPath();g.rect(MX,MY,W,A);g.clip();
+const lin=(L,cor,l,tr=[])=>{g.beginPath();L.forEach((p,i)=>g[i?'lineTo':'moveTo'](sx(p[0]),sy(p[1])));g.setLineDash(tr);g.lineWidth=l;g.strokeStyle=cor;g.stroke();g.setLineDash([]);},V=L=>L.map(([x,z])=>[x-4000,z+320]),LM=L=>L.map(p=>M.noMapa(p[0],p[1]));
+for(const L of[Q.ESTRADA,Q.SALMOURA,Q.FERRO]){lin(V(L),'#5d4a33',7);lin(V(L),'#d9c9a4',4);}
+const poli=(P,f)=>{g.beginPath();P.forEach((p,i)=>g[i?'lineTo':'moveTo'](sx(p[0]),sy(p[1])));g.closePath();g.fillStyle=f;g.fill();};
+for(const k of[...Q.CASAS,Q.MERCADO])poli(V(Q.cantos(k.c,k.w,k.d,k.g)),'#4b3a2c');
+{const I=Q.IGREJA,r=(a0,a1,b0,b1)=>poli(V([[a0,b0],[a1,b0],[a1,b1],[a0,b1]].map(p=>Q.doM(...p))),'#4b3a2c');r(I.a0,I.a1+5,-I.lado,I.lado);r(3.2,12.5,-I.trans,I.trans);const K=Q.CLAUSTRO.r;r(K[0]-7,K[0],K[2],K[3]);r(K[1],K[1]+7,K[2],K[3]);r(K[0]-7,K[1]+7,K[3],K[3]+7);lin([...V(Q.CERCA),V(Q.CERCA)[0]],'#4b3a2c',2);const b=V([Q.doM(...Q.BIBLIOTECA.c)])[0];g.beginPath();g.arc(sx(b[0]),sy(b[1]),10,0,7);g.fill();}
+lin(LM(M.T_VILA),'#f3e9cf',8);lin(LM(M.T_VILA),'#a33a22',5);lin(V(Q.LADEIRA),'#f3e9cf',8);lin(V(Q.LADEIRA),'#a33a22',5,[10,6]);lin(LM(M.T_RUINA),'#a33a22',3,[4,5]);
+{const L=M.noMapa(-6,0),T=V([Q.doM(...Q.BIBLIOTECA.c)])[0];lin([L,T],'rgba(214,140,30,.95)',2.5,[2,7]);}
+/* píer e ruína */{const S=Math.sin(-.30),C=Math.cos(-.30),p=t=>M.noMapa(6.6-t*S,-4.2-t*C);lin([p(-1.7),p(21)],tinta,5);const r=M.noMapa(M.PROM.x,M.PROM.z);g.fillStyle=tinta;g.fillRect(sx(r[0])-8,sy(r[1])-6,16,12);}
+g.restore();g.strokeStyle=tinta;g.lineWidth=2;g.strokeRect(MX,MY,W,A);
+const txt=(s,x,y,t=22,al='left',cor=tinta,b='')=>{g.font=`${b} ${t}px Georgia`;g.textAlign=al;g.lineWidth=5;g.strokeStyle='rgba(240,233,216,.85)';g.lineJoin='round';g.strokeText(s,x,y);g.fillStyle=cor;g.fillText(s,x,y);};
+txt('Da lagoa à vila',MX,58,40,'left',tinta,'bold');txt('Relevo do jogo. Curvas a cada 5 m; as fortes, a cada 25 m.',MX+350,58,22);
+const ro=(s,x,z,dx,dy,al='left',t=24)=>{const a=sx(x),b=sy(z);g.beginPath();g.moveTo(a,b);g.lineTo(a+dx,b+dy);g.lineWidth=1.5;g.strokeStyle=tinta;g.stroke();s.split('|').forEach((l,i)=>txt(l,a+dx+(al==='left'?6:al==='right'?-6:0),b+dy+7+i*26,i?20:t,al,tinta,i?'':'bold'));};
+ro('Largo da Vila do Nevoeiro|estalagem, mercado e poço',-3997,300,90,-40);ro('Mosteiro dos escribas',-3925,500,-70,40,'right');ro('Torre dos Livros|a luz que se vê da praia',-3903,536,-50,60,'right');
+ro('Praia e píer',-3692,664,-30,60,'right');{const r=M.noMapa(M.PROM.x,M.PROM.z);ro('Ruína e fogueira',r[0],r[1],40,60);}ro('Portaria',-3944,440,-60,0,'right');ro('Primeira curva: vê-se o lago',-3737,592,70,-60);
+txt('Lagoa da Revelação',sx(-3330),sy(640),32,'center','#20333b','italic');txt('Vale Afogado',sx(-3560),MY+A-22,28,'center','#4d5b45','italic');
+txt('para Salmoura',sx(-4120),MY+A-18,20);txt('para Aldermere',sx(-3850),MY+24,20);txt('para Derradeira',MX+10,sy(395),20);
+/* norte e escala */g.beginPath();g.moveTo(MX+W-50,MY+20);g.lineTo(MX+W-40,MY+50);g.lineTo(MX+W-60,MY+50);g.fillStyle=tinta;g.fill();txt('N',MX+W-50,MY+76,22,'center',tinta,'bold');g.fillRect(MX+W-250,MY+34,100*E,6);txt('100 m',MX+W-250+50*E,MY+66,20,'center');
+/* perfil */const P=[...M.T_VILA.map(p=>[p[0],p[1]]),...M.LADEIRA],D=[0];for(let i=1;i<P.length;i++)D.push(D[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const tot=D.at(-1),py=1350,px=d=>MX+60+d/tot*(W-90),pv=h=>py-h*3.6,HH=P.map((p,i)=>i<M.T_VILA.length?M.T_VILA[i][2]:M.alt(...p)),dP=D[M.T_VILA.length-1];
+g.beginPath();g.moveTo(px(0),py);HH.forEach((h,i)=>g.lineTo(px(D[i]),pv(h)));g.lineTo(px(tot),py);g.fillStyle='#c3b48f';g.fill();g.beginPath();HH.forEach((h,i)=>g[i?'lineTo':'moveTo'](px(D[i]),pv(h)));g.strokeStyle='#a33a22';g.lineWidth=4;g.stroke();
+txt('praia, 0 m',px(0),py+30,20);txt(`portaria, ${Math.round(dP)} m`,px(dP),py+30,20,'center');txt(`largo, ${Math.round(tot)} m`,px(tot),py+30,20,'right');txt(`sobe ${Math.round(Math.max(...HH)-HH[0])} m; rampa máxima de 18%`,px(20),pv(46),24,'left',tinta,'bold');for(const d of[dP]){g.beginPath();g.moveTo(px(d),py);g.lineTo(px(d),pv(HH[M.T_VILA.length-1]));g.lineWidth=1.5;g.strokeStyle=tinta;g.stroke();}
+window.PRONTO=1;window.INFO={tot,dP,sobe:Math.max(...HH)-HH[0],fim:HH.at(-1)};
+</script>

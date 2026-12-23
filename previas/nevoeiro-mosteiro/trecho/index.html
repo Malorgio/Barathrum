@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>Vila do Nevoeiro · trecho</title><style>body{margin:0;background:#0d0f12;overflow:hidden}canvas{width:100vw;height:auto;display:block}</style>
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>window.__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>window.__e.push(String(e.reason&&e.reason.stack||e.reason));const ce=console.error;console.error=(...a)=>{window.__e.push(a.join(' ').slice(0,1200));ce(...a);};
+const {THREE}=await import('../../ferrugal/trecho/kit.js');THREE.DefaultLoadingManager.setURLModifier(u=>u.startsWith('tex/')?'../../ferrugal/trecho/'+u:u);
+const C=await import('./cena.js');window.C=C;const q=new URLSearchParams(location.search);window.INFO=await C.monta(+(q.get('w')||1600),+(q.get('h')||900),q.get('so')?.split(','));window.INFO.v=C.vista(C.VISTAS[q.get('v')||'largo']);window.PRONTO=1;
+</script>

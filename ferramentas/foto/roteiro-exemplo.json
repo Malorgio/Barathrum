@@ -1,5 +1,5 @@
 {"antes":1500,"passos":[
-{"n":"m1-praca","js":"window.__er=window.__er||[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');showLocation('vila');return [typeof V8.ilha,!!V8.aurelia,Object.keys(realAudio.buffers).length]","t":2500},
+{"n":"m1-chegada","js":"window.__er=window.__er||[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');return [typeof V8.ilha,!!V8.aurelia,Object.keys(realAudio.buffers).length]","t":2500},
 {"n":"m2-aurelia","js":"V8.console.roda('teleport aurelia')","t":5000,"v":"return [player.pos.x|0,player.pos.z|0]"},
 {"n":"m3-ukhumar","js":"V8.console.roda('teleport ukhumar')","t":5000,"v":"return [player.pos.x|0,player.pos.z|0]"},
 {"n":"m4-ferrugal","js":"V8.console.roda('teleport ferrugal')","t":5000,"v":"return [player.pos.x|0,player.pos.z|0]"},

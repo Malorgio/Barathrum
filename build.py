@@ -23,7 +23,7 @@ b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 # Os que o jogo usa sempre entram antes dele; os de cidade, só quando alguém chega perto (__pacote, em carga.html).
 dados = {}
 dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '",ILHA_PLT="' + b64('assets/ilha-plantas.bin') + '",ILHA_TRILHAS=' + open('assets/ilha/trilhas.json', encoding='utf-8').read().strip() + ';\n'
-dados['corpos'] = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ',V8_PELE=' + json.dumps({p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + b64(p) for p in sorted(glob.glob('assets/gente/*.jpg'))}) + ';\n'
+dados['corpos'] = 'const V8_ROUPA="' + b64('assets/roupa.bin') + '";\nconst V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ',V8_PELE=' + json.dumps({p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + b64(p) for p in sorted(glob.glob('assets/gente/*.jpg'))}) + ';\n'
 m = re.search(r'<script>(window\.__V6_AUDIO=.*?)</script>\s*', html, re.S)
 dados['sons'] = m.group(1).strip().rstrip(';') + ';\nObject.assign(window.__V6_AUDIO,' + json.dumps(snd) + ');\n'
 html = html[:m.start()] + html[m.end():]
@@ -49,6 +49,7 @@ pacote = lambda nome, d: '(window.__PAC=window.__PAC||{})["' + nome + '"]=' + js
 arquivos = lambda pasta: {p.split('/')[-1][:-4]: ('data:image/jpeg;base64,' if p.endswith('.jpg') else '') + b64(p) for p in sorted(glob.glob(pasta + '/*.*'))}
 sempre = list(dados)
 dados['ukhumar'] = pacote('ukhumar', {**arquivos('assets/ukhumar-nova'), 'gente_da_terra': ukh})
+dados['ukharred'] = pacote('ukharred', arquivos('assets/ukhumar-arredores'))
 dados['aurelia'] = pacote('aurelia', arquivos('assets/aurelia-nova'))
 dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
 dados['salmoura'] = pacote('salmoura', arquivos('assets/salmoura-nova'))

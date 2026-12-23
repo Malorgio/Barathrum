@@ -29,6 +29,8 @@ P=t(P,"const pessoa=(k,x,y,z,ry)=>{","const pessoa=(k,x,y,z,ry)=>{return;/* os m
 for f in ["rua();","fachada(-36,-.4,-1,.9);","fachada(-36,.4,1,1.5);","portao(49.4);","zigurate(87.4);","vida();","casario();"]:
     i=P.index("  via();");P=P[:i]+t(P[i:],f,"await folga();"+f)
 P=t(P,"  junta(cena);","  await junta(cena);")
+# o disco de terra da prévia tinha 420 m e tampava o vale mais baixo em volta: no jogo fica do tamanho da mesa
+P=t(P,"f.absarc(0,0,420,0,PI*2)","f.absarc(28,0,117,0,PI*2)")
 i=P.index("cena.fog=new THREE.FogExp2");j=P.index("const CAB=")
 P=P[:i]+"\n  cena.updateMatrixWorld(true);atualizaLod(cam,true);fazAgua();};\n"+P[j:]
 i=P.index("const ult=");P=P[:i]
@@ -62,5 +64,5 @@ P=t(P,"gl_FragColor=vec4(col,.97);","gl_FragColor=vec4(mix(fc,col*dia,exp(-fd*fd
 P=t(P,"const uT={value:0};","const uT={value:0},uDia={value:1},uFd={value:0},uOlho={value:new THREE.Vector3()};")
 imp="const {"+",".join(sorted(set(nomes)))+"}=base;\n"
 cab=open('ferramentas/ukhumar-cabeca.js').read();fim=open('ferramentas/ukhumar-regras.js').read()
-out=cab+"  const obra=async()=>{\n  const base=(()=>{\n"+B+"\nreturn{"+",".join(sorted(set(nomes)))+"};})();\n  "+imp+P+"\n  await monta();\n  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};\n"+fim
+out=cab+"  const obra=async()=>{\n  const base=(()=>{\n"+B+"\nreturn{"+",".join(sorted(set(nomes)))+"};})();\n  "+imp+P+"\n  await monta();\n  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,PC,comNiveis,ralo,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};\n"+fim
 open('src/v8/88p-ukhumar.js','w').write(out);print(len(out))
