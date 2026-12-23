@@ -63,8 +63,13 @@
       return c;}`;
   /* ---- perto ---- */
   {const m=V8.chaoLonge,o=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{o(sh,r);Object.assign(sh.uniforms,U);let f=sh.fragmentShader;const a='float flatK=smoothstep(0.965';if(f.split(a).length!==2)throw new Error('chão de perto: gancho mudou');
-    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace(a,`{vec4 M=texture(mk,w/${LT}.+.5);if(M.r>.004){float n3=texture2D(nz,w*.0031).r;vec3 e=ilhaCor(vWP,normalize(vWN),M,n1,n2,n3,distance(vWP,cameraPosition));
-        pW*=mix(1.,smoothstep(.10,.40,s.r+(n2-.5)*.2),smoothstep(0.,.5,M.r));float k=smoothstep(.0,.55,M.r)*(1.-smoothstep(1.02,1.75,vMix.z+(n2-.5)*.5)*(1.-rW*.8))*(1.-pW*.92);col=mix(col,e,k);nm.xy=mix(nm.xy,ilN,k);nm.z=mix(nm.z,.8,k);cW*=1.-k;}}
+    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace(a,`{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
+        /* a estrada das terras novas é terra batida com cascalho, na cor do bioma, e não barro com folha */
+        {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);
+          vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
+        M.r=max(M.r,arK);/* a areia vai até o pé da cidade */
+        if(M.r>.004){float n3=texture2D(nz,w*.0031).r;vec3 e=ilhaCor(vWP,normalize(vWN),M,n1,n2,n3,distance(vWP,cameraPosition));
+        pW*=mix(1.,smoothstep(.10,.40,s.r+(n2-.5)*.2),smoothstep(0.,.5,M.r));float k=smoothstep(.0,.55,M.r)*(1.-smoothstep(1.02,1.75,vMix.z+(n2-.5)*.5)*(1.-rW*.8)*(1.-arK))*(1.-pW*.92);col=mix(col,e,k);nm.xy=mix(nm.xy,ilN,k);nm.z=mix(nm.z,.8,k);cW*=1.-k;}}
       `+a);sh.fragmentShader=f;};m.customProgramCacheKey=()=>'v8chaoL-ilha';m.needsUpdate=true;}
   /* ---- longe ---- */
   {const LG=V8.longeCosta,ad=LG.add;let feito=null;LG.add=function(o){const m=o.material;if(m&&m!==feito){feito=m;const oo=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{oo(sh,r);Object.assign(sh.uniforms,U);
@@ -77,6 +82,6 @@
         vec3 px=mix(vec3(.118,.112,.102),vec3(.052,.050,.047),1.-smoothstep(-6.,-5.1,y))*(.7+n2*.6);
         e=mix(e,px,sx);float ck=max(smoothstep(0.,.55,M.r),smoothstep(.30,.12,1.-normalize(vWn).y)*step(4.2e6,dot(vWp.xz,vWp.xz)));e*=mix(1.45,1.,smoothstep(0.,.55,M.r));diffuseColor.rgb=mix(diffuseColor.rgb,e,ck);ilN*=ck;}`).replace('normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);','normal=normalize(normal+(viewMatrix*vec4(bp+vec3(ilN.x,0.,ilN.y)*.7*fdR,0.0)).xyz);');};m.customProgramCacheKey=()=>'v8serra-ilha';m.needsUpdate=true;}return ad.call(this,o);};}
   /* capim vivo não nasce no paredão, no cascalho nem na neve da terra nova */
-  {const o=I.pele;I.pele=(R,x,z)=>{const s=I.costa(x,z);if(s>90&&I.trilha(x,z)[0]>8)R.t*=1-ss(.1,.6,I.tn(x,z));/* a terra nua do deserto antigo não invade a terra nova */o(R,x,z);if(R.g>.05&&I.tn(x,z)>.3){R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y,b=groundH(x,z+1.5)-y,sl=Math.hypot(a,b)/1.5;R.g*=ss(.62,.38,sl)*(1-I.bosque(x,z)*.8);if(I.cordK(x,z)>.3)R.g*=ss(105,60,y);}return R;};}
+  {const o=I.pele;I.pele=(R,x,z)=>{const s=I.costa(x,z);if(s>90&&I.trilha(x,z)[0]>8)R.t*=1-ss(.1,.6,I.tn(x,z));/* a terra nua do deserto antigo não invade a terra nova */o(R,x,z);if(R.g>.05&&x*x+z*z>4.2e6)R.g*=1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z));if(R.g>.05&&I.tn(x,z)>.3){R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y,b=groundH(x,z+1.5)-y,sl=Math.hypot(a,b)/1.5;R.g*=ss(.62,.38,sl)*(1-I.bosque(x,z)*.8);if(I.cordK(x,z)>.3)R.g*=ss(105,60,y);}return R;};}
   V8.ambiente={U,pronto,mk};
 }

@@ -30,6 +30,7 @@ html = html[:m.start()] + html[m.end():]
 
 jpg = lambda p: 'data:image/jpeg;base64,' + base64.b64encode(open(p, 'rb').read()).decode()
 dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
+    'provincia': jpg('assets/telas/provincia.jpg'),
     'chama': [jpg(p) for p in sorted(glob.glob('assets/telas/chama*.jpg'))],
     'fotos': {p.split('/')[-1][:-4]: jpg(p) for p in sorted(glob.glob('assets/telas/lugares/*.jpg'))}}, ensure_ascii=False) + ';\n'
 
