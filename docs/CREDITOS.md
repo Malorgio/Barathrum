@@ -248,6 +248,10 @@ Baixados em 23/12/2026, em 1K (8 MB), reduzidos por `ferramentas/ilha_plantas.py
 
 Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, usados na cidade e na mina: `rock_boulder_dry`, `dark_rock_02`, `castle_wall_varriation`, `worn_mossy_plasterwall`, `old_planks_02`, `weathered_brown_planks`, `rock_surface`, `roof_slates_03`, `cobblestone_floor_08`, `brown_mud_rocks_01`, `snow_02`, `rust_coarse_01`, `medieval_red_brick`.
 
+### Prévia dos chefes (CC0, via Poly Haven)
+
+Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/chefes/tex/`: `brown_leather` (couro e base da pele), `caban` (feltro) e `hessian_380` (cânhamo). Vieram da branch `roupas/povos`. Ferro, madeira e pedra são os de Ferrugal, creditados acima. Os corpos de Gundar e do jogador da prévia foram esculpidos em código, sem modelo de fora.
+
 ## Logo
 
 `assets/telas/logo/`: os dois logos de Barathrum foram fornecidos e aprovados por Felipe em 23/12/2026.

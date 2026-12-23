@@ -27,6 +27,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
 | Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
+| Chefes | 2, prévia de Gundar, na branch `combate/chefes` | Felipe aprovar a prévia; só então implementar, um chefe por vez |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
@@ -235,3 +236,15 @@ As oito fases estão por fazer. Começa depois da modelagem da ilha e das cidade
 ## 15. Desempenho, por último
 
 Meta: 30 FPS sustentados no MacBook Air M1. Nada da ilha, das nuvens ou das cidades novas foi medido com a máquina livre. Medir com uma cópia só do jogo, janela na frente e máquina fria; depois, sessão longa com ela quente.
+
+## 16. Chefes ([CHEFES.md](CHEFES.md))
+
+Branch `combate/chefes`. Prévia e relato do que falta: `previas/chefes/LEIA.md`. Nada está no jogo.
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
+| 2 | Prévia de um chefe só: Gundar, a Escora (Ferrugal), modelo, esqueleto e cinco imagens | **Espera Felipe** (aprovação automática não vale aqui) |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; reduzir de 181 para 90 mil triângulos e medir no M1 | Por fazer, depois do sim |
+| 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
+| 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |

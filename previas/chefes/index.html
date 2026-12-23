@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Gundar, a Escora · prévia</title><base href="../ferrugal/trecho/"><style>body{margin:0;background:#0b0908;overflow:hidden}canvas{width:100vw;height:auto;display:block}</style>
+<script type="module">
+/* Teclas 1 a 5 trocam a cena. ?w=2880&h=1800 muda o tamanho. */
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));const ce=console.error;console.error=(...a)=>{__e.push(a.join(' ').slice(0,1500));ce(...a);};
+const q=new URLSearchParams(location.search),C=await import('../../chefes/cena.js');window.C=C;window.info=await C.monta(+q.get('w')||1440,+q.get('h')||900);const N=Object.keys(C.VISTAS);let a=N[0],t0=performance.now();onkeydown=e=>{const i=+e.key;if(N[i-1])a=N[i-1];};
+if(!q.has('foto')){const f=()=>{C.vista(a,(performance.now()-t0)/1000);requestAnimationFrame(f);};f();}window.pronto=1;
+</script>
