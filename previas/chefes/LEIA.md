@@ -40,15 +40,18 @@ Abra `http://localhost:8791/previas/chefes/index.html`; teclas 1 a 5 trocam a ce
 
 ## Desempenho medido
 
-M1, janela de 1440×900 com a escala automática do jogo (0,6 a 0,68).
+M1 na bateria, janela de 1440×900 com a escala automática do jogo (0,68, ou seja, 981×613), nenhum outro jogo aberto (trava de `ferramentas/foto/fila.sh`), carga da máquina 2,8. 23/12, 15h33, 99 quadros por cena, modo imortal ligado.
 
-| Quando | Cena | Quadros por segundo |
-|---|---|---|
-| 23/12, meio-dia, carga baixa | fase 1 | 41 (24,2 ms; p95 29,2) |
-| 23/12, 15h, com o jogo de outra sessão aberto na mesma máquina | fases 1, 2 e 3 | 17, 18 e 14 |
-| 23/12, 15h20, idem, mais disputada | fases 1, 2 e 3; vila como controle | 8, 11 e 12; vila 8 |
+| Cena | Média | p95 | Quadros por segundo |
+|---|---|---|---|
+| Fase 1 | 23,5 ms | 29,4 ms | 43 |
+| Fase 2 | 24,1 ms | 28,1 ms | 42 |
+| Fase 3 | 23,7 ms | 27,7 ms | 42 |
+| Vila, controle | 29,5 ms | 33,6 ms | 34 |
 
-**A meta de 30 FPS só foi provada na fase 1.** As fases 2 e 3 ainda não têm medição com a máquina livre. Na rodada com controle, a câmara não ficou abaixo da vila: a queda foi da máquina, não da luta. Repetir com nenhum outro jogo aberto.
+Outra rodada limpa, às 15h30, deu 46 na fase 1 e 37 na fase 3. **A meta de 30 FPS foi atingida nas três fases, nessa resolução.** São trechos de poucos segundos, não uma luta inteira.
+
+Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a vila 8 a 19. Nessas rodadas a fase 3 chegou a ficar abaixo da vila (14 contra 19).
 
 ## O que falta ou está abaixo do padrão
 
