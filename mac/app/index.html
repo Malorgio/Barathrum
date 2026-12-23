@@ -73717,6 +73717,8 @@ varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform samp
   V8.obras.push({zona:Z,perto:(x,z)=>{alvo=casaEm(x,z);return!!alvo;},monta:()=>alvo&&monta(alvo),pronta:()=>!!S.erro||!!S.lares.erro||!!(alvo&&alvo.O)});
   {const _as=applySave;applySave=function(...a){alvo=null;return _as(...a);};}
   (V8.camTeto=V8.camTeto||{})[Z]=()=>aqui?aqui.h-.3:3;
+  /* costas na parede: a câmera guarda 0,7 m do corpo e passaria do reboco; aqui ela fica do lado de dentro */
+  {const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!==Z||!aqui)return;const p=camera.position,a=aqui.X-.14,b=aqui.D-.14,x=clamp(p.x,aqui.ox-a,aqui.ox+a),z=clamp(p.z,aqui.oz-b,aqui.oz+b);if(x!==p.x||z!==p.z){p.x=x;p.z=z;camera.updateMatrixWorld();}};}
   /* nem no móvel alto: coifa, armário, dossel, tear */(V8.camZ=V8.camZ||{})[Z]=(x,z,y)=>{const c=aqui,L=c&&c.alto;if(!L)return false;for(const o of L){const a=x-c.ox-o.x,b=z-c.oz-o.z;if(Math.abs(a*o.c-b*o.s)<o.a+.14&&Math.abs(a*o.s+b*o.c)<o.d+.14&&(y===undefined||y-fy>o.y-o.b-.1&&y-fy<o.y+o.b+.14))return true;}return false;};
   S.lares={Z,CASAS,casa,monta,casaEm,U,get aqui(){return aqui;},mao:{B,C,T,V,R,PI,em,so,poe,pau,torno,toro,corda,fofo,pano,cortina,OB,bate,chama,luz,hx,oc,uvm}};
   /* ================= QUEM MORA ================= */
