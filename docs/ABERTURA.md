@@ -17,6 +17,14 @@ Tempos de uma partida sem erro, jogada pelo robô de teste.
 | 44 s | Emersão e nome do lugar | andar |
 | depois | Píer, fogo, trouxa, caldo, roupa, tocha, estrada, vila | interagir, tocha |
 
+## A luta com o ferro (refeita em 23/12)
+
+- **Ferro:** `src/v8/79z-ferros.js`. Algema com dobradiça, rebites e argola; elos soltos que pendem, esticam e se partem. O pedaço quebrado fica preso à algema.
+- **Corpo:** mãos, pés e pele em malha cheia, com o pulso em carne viva.
+- **Gestos:** as duas mãos puxam a corrente; a esquerda bate com a pedra; as duas empurram a cintura; o corpo dobra e as mãos torcem a canela; braçada larga na subida. Errar causa engasgo.
+- **Tempos, teclas e saves:** iguais aos de antes.
+- **Cuidado:** na etapa do tornozelo, a posição da perna só vale depois de `P.g.updateMatrixWorld(true)`; antes disso é a de quem está de pé.
+
 ## Regras
 
 - Errar custa ar e escurece a visão. Nunca mata e nunca recarrega. O ar para em 6%.

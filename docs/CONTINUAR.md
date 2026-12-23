@@ -15,9 +15,9 @@ Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia
 
 ## Regras de Felipe
 
-- **Aprovação automática (ordem de Felipe, 22/12, tarde; vale mais que as regras abaixo onde houver diferença):** executar sempre a opção recomendada, sem parar para pedir o sim, inclusive nas prévias que esperavam por ele. A prévia continua sendo feita e mostrada. Com 5% da sessão restantes, enviar tudo ao GitHub; com 1%, atualizar este arquivo e o `FASES.md`. O app instalado continua fora disso.
+- **Aprovação automática (ordem de Felipe, 22/12, tarde; vale mais que as regras abaixo onde houver diferença):** executar sempre a opção recomendada, sem parar para pedir o sim, inclusive nas prévias que esperavam por ele. A prévia continua sendo feita e mostrada. **Corrigido por ele em 23/12: a passagem é aos 98% usados da sessão, não mais aos 95%.** Aos 98%, enviar tudo ao GitHub e atualizar este arquivo e o `FASES.md`. O app instalado continua fora disso.
 - Responder em português. Felipe dirige e aprova; **nada entra no jogo sem prévia aprovada**, fase por fase.
-- Enviar ao GitHub e juntar na `main` só com a ordem dele, com uma exceção que ele deixou como padrão em 22/12: **quando faltarem 5% da sessão de 5 horas**, cada sessão envia ao GitHub o que tem pronto e atualiza este arquivo e o `FASES.md` para a outra conta. Vale para código, prévias e documentos; não autoriza pôr prévia não aprovada dentro do jogo. No Claude do Mac, o uso se lê com `get_usage`; não há aviso automático, então confira entre uma etapa e outra.
+- Enviar ao GitHub e juntar na `main` só com a ordem dele, com uma exceção que ele deixou como padrão em 22/12: **aos 98% usados da sessão de 5 horas**, cada sessão envia ao GitHub o que tem pronto e atualiza este arquivo e o `FASES.md` para a outra conta. Vale para código, prévias e documentos; não autoriza pôr prévia não aprovada dentro do jogo. No Claude do Mac, o uso se lê com `get_usage`; não há aviso automático, então confira entre uma etapa e outra.
 - Nunca mexer em `/Applications/Barathrum.app` nem nos saves. Testar em cópia, com perfil separado.
 - Alvo: MacBook Air M1 a 30 FPS. Não dizer "otimizado" sem medir.
 - Texturas em foto CC0 ou pintura de qualidade, com licença registrada. Modelos do Sketchfab só CC BY ou CC0, com crédito em `CREDITOS.md` e `REFERENCIAS-EDIFICIOS.md`. Felipe deu permissão permanente para buscar e baixar lá sem perguntar caso a caso, relatando arquivo e tamanho; quem entra na conta do Sketchfab é ele. Prefira o GLB com textura de 1024. Depois de uns 16 pedidos seguidos o site bloqueia por um tempo.
@@ -71,6 +71,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Frente | Branch | Estado |
 |---|---|---|
 | Telas, fase 8 | `interface/telas-fase8` | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
+| Afogado e corpos em malha cheia | `interface/afogado` (contém a fase 8 das telas) | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
 | Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | juntada na `main` em 23/12 |
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
@@ -89,6 +90,19 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com todas).
 
 **Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
+
+## Fila de pedidos novos (23/12)
+
+1. **Concluir a ilha** (em andamento, na mesma branch): estradas entre cidades, trilhas da orla, ponte da Caldeira, plantas de areia e de gelo.
+2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
+3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
+
+**Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.
+- Medido no M1 com outra cópia do jogo aberta, em 2880×1800: seis moradores cheios por perto, 22,9 ms por quadro (mediana); os mesmos na malha antiga, 21,4 ms.
+- **Falta:** montar um corpo cheio leva de 24 a 74 ms de uma vez, o que dá um tranco ao chegar perto; dividir em fatias. Sob capuz, a linha do cabelo sai recortada. Não conferidos: montar a cavalo, sentar, outras armaduras, retrato do inventário e da criação.
+- Refazer os dados: `python3 -I ferramentas/corpo.py PASTA_MAKEHUMAN assets/gente.bin PASTA_PELOS`.
+
+**Main quest:** o roteiro está escrito e aprovado em `ROTEIRO.md` (parte 2). Falta torná-la jogável, um ato por vez.
 
 ## TODO, na ordem
 

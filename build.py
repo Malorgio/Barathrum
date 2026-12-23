@@ -23,7 +23,7 @@ b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 # Os que o jogo usa sempre entram antes dele; os de cidade, só quando alguém chega perto (__pacote, em carga.html).
 dados = {}
 dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '";\n'
-dados['corpos'] = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ';\n'
+dados['corpos'] = 'const V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ',V8_PELE=' + json.dumps({p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + b64(p) for p in sorted(glob.glob('assets/gente/*.jpg'))}) + ';\n'
 m = re.search(r'<script>(window\.__V6_AUDIO=.*?)</script>\s*', html, re.S)
 dados['sons'] = m.group(1).strip().rstrip(';') + ';\nObject.assign(window.__V6_AUDIO,' + json.dumps(snd) + ');\n'
 html = html[:m.start()] + html[m.end():]

@@ -20,11 +20,14 @@
     if(p.cold>60)return['frio',.8];let d=99;for(const e of enemies)if(!e.dead&&e.zone===p.zone)d=Math.min(d,Math.hypot(e.pos.x-p.pos.x,e.pos.z-p.pos.z));if(d<11)return['raiva',.4];return['',0];};
   const HUMOR={medo:'medo',triste:'triste',raiva:'raiva',alegre:'alegre'};
   /* de longe, corpo leve e sem sombra própria; a versão leve nasce uma por vez */
-  let leT=0;const leve=(k,d)=>{const b=k.body;if(!b||!k.gF||k.spec8.player)return;b.castShadow=d<(b.castShadow?21:19);const L=d>(k.ll?10.5:12.5);if(L&&!k.gL){if(leT>0)return;leT=3;k.gL=V8.buildBody(k.m8,{...k.spec8,lo:2});}if(L!==!!k.ll){k.ll=L;b.geometry=L?k.gL:k.gF;}};
+  let leT=0;const leve=(k,d)=>{const b=k.body;if(!b||!k.gF||k.spec8.player)return;b.castShadow=d<(b.castShadow?21:19);const L=d>(k.ll?10.5:12.5);if(L&&!k.gL){if(leT>0)return;leT=3;k.gL=V8.buildBody(k.m8,{...k.spec8,lo:2});}if(L!==!!k.ll){k.ll=L;b.geometry=L?k.gL:k.gF;}
+    /* a dois passos, malha cheia: rosto, mãos e cabelo sem redução; longe, ela é desfeita */
+    if(!k.spec8.hum)return;const C=!L&&d<(b.geometry===k.gC?7:5.8);if(C&&!k.gC){if(leT>0)return;leT=6;const t0=performance.now();k.gC=V8.buildBody(k.m8,{...k.spec8,lo:0,cheia:1});V8.cheiaMs=performance.now()-t0;}
+    if(!L){const g=C?k.gC:k.gF;if(b.geometry!==g)b.geometry=g;}if(k.gC&&d>16){k.gC.dispose();k.gC=null;}};
   const _p=V8.poseAll;V8.poseAll=function(dt){_p(dt);if(!(dt>0))return;const D=Math.min(dt,.05);ownT-=D;leT--;
     if(!own||ownT<=0){ownT=1;own=new Map();for(const e of enemies)if(e.k)own.set(e.k,[e,1]);for(const v of villagers)own.set(v.k,[v,0]);}
     const px=player.pos.x,pz=player.pos.z,w=player.weapon,arm=WEAPONS[w],sw=P.sword&&P.sword.visible!==false;
-    rosto(P,{exp:V8.expDe(),dir:sw?1:.12,esq:P.shield&&P.shield.visible||arm&&arm.type==='ranged'&&player.atkT>0?1:.12},D);
+    rosto(P,{exp:V8.expDe(),dir:V8.maos?V8.maos[1]:sw?1:.12,esq:V8.maos?V8.maos[0]:P.shield&&P.shield.visible||arm&&arm.type==='ranged'&&player.atkT>0?1:.12},D);
     for(const k of V8.bodies){if(k===P||!k.ex)continue;const g=k.g;if(!g.parent||!g.visible)continue;const dx=px-g.position.x,dz=pz-g.position.z,d=Math.hypot(dx,dz);leve(k,d);if(d>16){if(k.ro&&!k.ro.fora){k.ro.fora=1;k.ex.uExW.value.set(0,0,0,0);k.ex.uPu.value.set(0,k.tool||k.sword?1:0);}else if(!k.ro){k.ex.uPu.value.set(0,k.tool||k.sword?1:0);}continue;}if(k.ro)k.ro.fora=0;
       const[o,ini]=own.get(k)||[k.owner||{},0];if(o.dead)continue;let ex=['',0];const fa=!ini&&V8.falando===o;
       if(o.hurtT>0)ex=['dor',1];else if(o.atkT>0)ex=ini?['grito',.9]:['raiva',.9];else if(ini)ex=['raiva',.55];else if(o.scared||o.fleeing||o.fear>.5)ex=['medo',.9];else if(k.spec8&&k.spec8.humor)ex=[k.spec8.humor,.55];else if(weather.cur.rainAmt>.25&&player.zone==='vila')ex=['frio',.5];else ex=[['','triste','cansaco','desprezo',''][Math.floor(((k.spec8&&k.spec8.seed)||0)*97)%5],.35];

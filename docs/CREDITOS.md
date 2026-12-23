@@ -139,7 +139,11 @@ Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com
 
 ## Corpo, rosto e expressões
 
-Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.
+Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Barba, roupa, cor e combinação das expressões são do Barathrum.
+
+Desde 23/12/2026, também do MakeHuman, em CC0 1.0: a malha inteira de cabeça, mão e pé; as peles fotográficas `assets/gente/pele-homem.jpg` e `pele-mulher.jpg`; os cabelos, sobrancelhas e cílios (`pelo-luz.jpg` e `pelo-corte.jpg`, reunidos numa folha só).
+
+Ferrugem das algemas e correntes: [ambientCG Rust004](https://ambientcg.com/view?id=Rust004), CC0 1.0 (`assets/textures/ferrugem*.jpg`, 512 px).
 
 ## Objetos da casa da viúva
 

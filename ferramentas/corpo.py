@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Converte o corpo humano do MakeHuman (CC0) para o formato do Barathrum.
-   uso: python3 -I corpo.py PASTA_MAKEHUMAN_DATA saida.bin
+   uso: python3 -I corpo.py PASTA_MAKEHUMAN_DATA saida.bin PASTA_PELOS (obj e mhclo de cabelo, sobrancelha e cilio)
    Saida: cabeca, mao e pe reduzidos (mesmos vertices em todos os niveis),
    formas (idade, sexo, peso), tracos de rosto, expressoes e mapas de raio
    do tronco, braco e perna, que vestem a roupa do jogo."""
@@ -18,13 +18,16 @@ def align(a,b):
     if s<1e-7:return lambda v:v
     ax=mulv(ax,1/s);return lambda v:rot(v,ax,an)
 # ---------- leitura ----------
-V=[];F={};g=''
+V=[];F={};g='';VT=[];FT={}
 for l in open(D+'/3dobjs/base.obj'):
     t=l.split()
     if not t:continue
     if t[0]=='v':V.append(tuple(map(float,t[1:4])))
+    elif t[0]=='vt':VT.append((float(t[1]),float(t[2])))
     elif t[0]=='g':g=t[1]
-    elif t[0]=='f':F.setdefault(g,[]).append([int(q.split('/')[0])-1 for q in t[1:]])
+    elif t[0]=='f':
+        q=[x.split('/') for x in t[1:]];F.setdefault(g,[]).append([int(x[0])-1 for x in q])
+        if g=='body':FT[tuple(int(x[0])-1 for x in q)]=[int(x[1])-1 for x in q]
 def alvo(p):
     r={}
     for l in open(D+'/targets/'+p+'.target'):
@@ -78,6 +81,13 @@ def tris(fs):
     for f in fs:
         o.append((f[0],f[1],f[2]))
         if len(f)==4 and f[3]!=f[0]:o.append((f[0],f[2],f[3]))
+    return o
+def trisUV(fs):
+    """mesmos triangulos de tris(), com o vertice de textura de cada canto"""
+    o=[]
+    for f in fs:
+        u=FT[tuple(f)];o.append((u[0],u[1],u[2]))
+        if len(f)==4 and f[3]!=f[0]:o.append((u[0],u[2],u[3]))
     return o
 def normais(S,T):
     N={}
@@ -173,11 +183,14 @@ dent=tris(F['helper-upper-teeth'])+tris(F['helper-lower-teeth'])
 # ---------- mao e pe (esquerdos; o direito e espelho) ----------
 mao=[f for f in F['body'] if all(B[i][0]>0 for i in f) and sum(reg(i)=='mao' for i in f)>=2 and all(reg(i) in('mao','ante') for i in f)]
 pe=[f for f in F['body'] if all(B[i][0]>0 for i in f) and sum(reg(i)=='pe' for i in f)>=2 and all(reg(i) in('pe','canela') for i in f)]
+# malha cheia: cabeca, braco inteiro e perna ate o joelho, sem reducao
+maoC=[f for f in F['body'] if all(B[i][0]>0 and reg(i) in('mao','ante','arm') for i in f)]
+peC=[f for f in F['body'] if all(B[i][0]>0 and reg(i) in('pe','canela') for i in f)]
 pm={i:(2.2 if 'finger' in DOM[i][1] else 1) for f in mao for i in f}
 LM=reduz(tris(mao),[820,420],pm);LP=reduz(tris(pe),[520,260],{});print('mao',len(tris(mao)),{k:len(t) for k,t in LM.items()},'pe',len(tris(pe)),{k:len(t) for k,t in LP.items()})
 def pose_mao(S,curl,pol):
     """dobra os dedos pelos ossos do MakeHuman e poe a mao pendurada: -y dedos, +z polegar"""
-    P={i:S[i] for f in mao for i in f};wr=jt(S,'wrist.L____head')
+    P={i:S[i] for f in mao+maoC for i in f};wr=jt(S,'wrist.L____head')
     k1=jt(S,'finger2-1.L____head');k4=jt(S,'finger5-1.L____head');k3=jt(S,'finger3-1.L____head')
     lat=nrm(sub(k1,k4));dr=nrm(sub(k3,wr));pal=nrm(cross(lat,dr))      # normal da palma
     th=jt(S,'finger1-2.L____head')
@@ -208,17 +221,53 @@ def pose_mao(S,curl,pol):
         o[i]=acc
     # base da mao: y para cima (oposto aos dedos), z polegar, x palma para dentro
     ey=mulv(dr,-1);ez=nrm(sub(lat,mulv(ey,dot(lat,ey))));ex=cross(ey,ez)
-    return{i:mulv((dot(sub(p,wr),ex),dot(sub(p,wr),ey),dot(sub(p,wr),ez)),ESC) for i,p in o.items()}
+    L={i:(dot(sub(p,wr),ex),dot(sub(p,wr),ey),dot(sub(p,wr),ez)) for i,p in o.items()};loc=lambda p:(dot(sub(p,wr),ex),dot(sub(p,wr),ey),dot(sub(p,wr),ez))
+    # antebraco e braco ficam a prumo sobre o pulso, cada um com o seu osso
+    el=loc(jt(S,'lowerarm01.L____head'));om=loc(jt(S,'upperarm01.L____head'));r1=align(el,(0,1,0));e1=(0,ln(el),0);r2=align(sub(om,el),(0,1,0));q={}
+    for i,p in L.items():
+        a,b=PB['ante'].get(i,0),PB['arm'].get(i,0);h=max(0,1-a-b);x=mulv(p,h)
+        if a:x=add(x,mulv(r1(p),a))
+        if b:x=add(x,mulv(add(r2(sub(p,el)),e1),b))
+        q[i]=mulv(x,ESC)
+    return q
+PB={'ante':{},'arm':{},'canela':{}}
+for b,L in W.items():
+    k='ante' if b.startswith('lowerarm') else 'arm' if b.startswith(('upperarm','clav','shoul','spine','breast')) else 'canela' if b.startswith(('lowerleg','upperleg')) else ''
+    if k and not b.endswith('.R'):
+        for i,x in L:PB[k][i]=min(1,PB[k].get(i,0)+x)
 def pose_pe(S):
-    P={i:S[i] for f in pe for i in f};a=jt(S,'foot.L____head');t=jt(S,'toe2-1.L____head');d=sub(t,a);an=-math.atan2(d[0],d[2]);ch=alt(S)[0]
+    P={i:S[i] for f in pe+peC for i in f};jo=jt(S,'lowerleg01.L____head');a=jt(S,'foot.L____head');t=jt(S,'toe2-1.L____head');d=sub(t,a);an=-math.atan2(d[0],d[2]);ch=alt(S)[0]
     o={}
     for i,p in P.items():
-        q=rot(sub(p,a),(0,1,0),an);o[i]=mulv((q[0],p[1]-ch,q[2]),ESC)
+        q=rot(sub(p,a),(0,1,0),an);k=PB['canela'].get(i,0)
+        if k:q=add(mulv(q,1-k),mulv(align(rot(sub(jo,a),(0,1,0),an),(0,1,0))(q),k))
+        o[i]=mulv((q[0],q[1]+a[1]-ch,q[2]),ESC)
     return o
 # ---------- conjunto de vertices ----------
-ids=sorted({i for T in LC.values() for t in T for i in t}|{i for t in dent for i in t});IX={i:k for k,i in enumerate(ids)}
-im=sorted({i for T in LM.values() for t in T for i in t});IM={i:k for k,i in enumerate(im)}
-ip=sorted({i for T in LP.values() for t in T for i in t});IP={i:k for k,i in enumerate(ip)}
+TC,TCu=tris(cab),trisUV(cab);TMC,TMu=tris(maoC),trisUV(maoC);TPC,TPu=tris(peC),trisUV(peC)
+# cabelo, sobrancelha e cilio: cada vertice preso a tres da pessoa, com afastamento
+PELOS={}
+PP=sys.argv[3]
+for n in('short01','short02','short03','short04','long01','bob01','braid01','ponytail01','eyebrow001','eyebrow009','eyelashes01'):
+    vt=[];fs=[];L=[];on=0
+    for l in open(f'{PP}/{n}.obj',errors='replace'):
+        t=l.split()
+        if t and t[0]=='vt':vt.append((float(t[1]),float(t[2])))
+        elif t and t[0]=='f':
+            q=[tuple(int(x)-1 for x in c.split('/')[:2]) for c in t[1:]]
+            for k in range(1,len(q)-1):fs.append((q[0],q[k],q[k+1]))
+    for l in open(f'{PP}/{n}.mhclo',errors='replace'):
+        t=l.split()
+        if t[:1]==['verts']:on=1;continue
+        if on:
+            if not t or not t[0].isdigit():
+                if L:break
+                continue
+            L.append(([int(x) for x in t[:3]],[float(x) for x in t[3:6]],[float(x) for x in t[6:9]]) if len(t)>3 else ([int(t[0])]*3,[1,0,0],[0,0,0]))
+    PELOS[n]=(vt,fs,L)
+ids=sorted({i for T in LC.values() for t in T for i in t}|{i for t in dent for i in t}|{i for t in TC for i in t}|{i for _,_,L in PELOS.values() for r,_,_ in L for i in r});IX={i:k for k,i in enumerate(ids)}
+im=sorted({i for T in LM.values() for t in T for i in t}|{i for t in TMC for i in t});IM={i:k for k,i in enumerate(im)}
+ip=sorted({i for T in LP.values() for t in T for i in t}|{i for t in TPC for i in t});IP={i:k for k,i in enumerate(ip)}
 print('vertices: cabeca',len(ids),'mao',len(im),'pe',len(ip))
 def locCab(S):
     h=jt(S,'head____head');return[mulv(sub(S[i],h),ESC) for i in ids]
@@ -237,6 +286,15 @@ for n,T in sorted(LC.items(),reverse=True):bloco(f'tri{n}','H',[IX[i] for t in T
 bloco('dente','H',[IX[i] for t in dent for i in t])
 for n,T in sorted(LM.items(),reverse=True):bloco(f'mao{n}','H',[IM[i] for t in T for i in t])
 for n,T in sorted(LP.items(),reverse=True):bloco(f'pe{n}','H',[IP[i] for t in T for i in t])
+for n,T,U,I in(('tri',TC,TCu,IX),('mao',TMC,TMu,IM),('pe',TPC,TPu,IP)):
+    us=sorted({u for t in U for u in t});iu={u:k for k,u in enumerate(us)};bloco(n+'C','H',[I[i] for t in T for i in t]);bloco(n+'Cu','H',[iu[u] for t in U for u in t])
+    bloco(n+'uv','H',[max(0,min(65535,round(x*65535))) for u in us for x in VT[u]]);print('cheia',n,len(T))
+for n,(vt,fs,L) in PELOS.items():
+    M={}
+    for f in fs:
+        for c in f:M.setdefault(c,len(M))
+    C=sorted(M,key=M.get);bloco('p:'+n,'H',[M[c] for f in fs for c in f]);bloco('p:uv:'+n,'H',[max(0,min(65535,round(x*65535))) for c in C for x in vt[c[1]]])
+    bloco('p:r:'+n,'H',[IX[i] for c in C for i in L[c[0]][0]]);bloco('p:w:'+n,'h',[max(-32767,min(32767,round(x*8191))) for c in C for x in L[c[0]][1]]);vet('p:o:'+n,[mulv(L[c[0]][2],ESC) for c in C]);print('pelo',n,len(C),len(fs))
 bloco('cav','b',[round(CAV.get(i,0)*127) for i in ids])
 # peso pescoco/tronco por vertice
 def pw(i,pref):

@@ -209,6 +209,13 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 
 Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferramenta por ofício; rotina nas terras e cidades novas. Conferência de elenco ([CONFERENCIA-ELENCO-CIDADES.md](CONFERENCIA-ELENCO-CIDADES.md)): renomear 4 moradores, ajustar 5, criar Tibúrcio, Homem da Roda, Homem da Lenha e Capitão Heitor. Espera Felipe, porque muda falas.
 
+**Feito em 23/12, na branch `interface/afogado`:** corpo, rosto, mãos e cabelo em malha cheia, no jogador e em quem está perto; cena do afogado refeita.
+
+| Pedido | Documento | Próximo passo |
+|---|---|---|
+| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | prancha de Alder: trabalho, festa e luto |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela de todos os itens do jogo |
+
 ## 12. Roteiro, botânica e luta
 
 - Eventos e missões que estão em [ROTEIRO.md](ROTEIRO.md) e não no código: gelo, cesta, sobrevoos do dragão.
