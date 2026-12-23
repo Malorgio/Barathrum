@@ -40,7 +40,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
-| Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
+| Telas | juntar `interface/telas-fase7` na `main` | `AUDITORIA-TELAS.md`, `previas/telas-fase7/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
@@ -61,7 +61,7 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
 | Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
-| Telas | 5 | 85% | controle de verdade e luta de chefe |
+| Telas | 5 | 90% | controle de verdade, devolução jogando, 2880×1800 |
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
 
@@ -71,13 +71,15 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 | Frente | Branch | Estado |
 |---|---|---|
-| Abertura com o lago | `interface/abertura-lago` | pronta, espera Felipe |
+| Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | logos aprovados no lugar, seis defeitos corrigidos; falta juntar na `main` |
+| Abertura com o lago | `interface/abertura-lago` | já está dentro da `interface/telas-fase7` |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
+| Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
 | Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) só subiu em 23/12 e **falta juntar e testar** |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
 | Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 começada pela cripta de Aldermere; fora do jogo |
@@ -124,6 +126,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
    **Fase 4 (mochila, mapa, diálogo e as outras telas): no jogo desde 22/12.** Fotos em `previas/telas-fase4/`. `89zb-mapa-gravado.js` desenha a vila e o vale no traço da província, com o relevo do chão e as casas de verdade; clicar no papel marca o lugar certo (antes a conta errava na vila). `89zc-telas4.js` tem a régua comum: letra mínima de 1,9% da altura, foco em faixa de luz, grupos em capitais, sem caixa. Personagem em três grupos com sobrevivência em barra; caminhos um de cada vez; receitas com lista e detalhe; baú com dois lados; bestiário só com o que se conhece; sim ou não em palavra; comandos e configurações em vidro escuro. Conferido: teclas, controle simulado, mouse, save da versão anterior. Restos fechados em 22/12: criação e origem (`89ma-criacao.js`) em lista com setas finas, corpo à direita, atributos em barra, sem caixa, e agora com controle; gravura do bestiário maior; letra dos espaços do corpo; morte e devolução disparadas com o jogo aberto, sem aviso nem HUD por cima. A página Melhorar já estava em lista, sem botão de mais e menos: nada a trocar. FPS na praça, parado, comparado com a versão anterior no mesmo dia: iguais (28 a 36; a máquina estava ocupada). Falta: controle de verdade, morte por inimigo e devolução pela névoa jogando (foram disparadas por comando), e a câmera da morte, que pode parar dentro de uma parede (vista ao morrer junto da casa em (12, 14)). 
    **Fase 5 (limpeza): feita em 22/12.** Saíram as quatro HUDs velhas: a da base (globo, barras, bússola, relógio solar), a de `82-tela.js`, o cinto de `72` e `89i-interface-souls.js` inteiro. A HUD é uma só, `89j-hud.js`; `#quest` e `#souls` ficaram escondidos porque ela lê o objetivo e as almas dali. Página com menos 240 elementos; FPS igual (25 a 30 nas duas versões, máquina ocupada). Consertos que apareceram no caminho: a HUD não cobre mais o afogamento da abertura; "Quanto aparece", "Força" e "Contraste alto" voltaram a valer; teclas 1 a 6 usam o cinto direto (estavam mudas). Prévias vencidas em `previas/arquivo/`, com lista. Falta: conferir a HUD nos trechos do nado e da margem, luta de chefe e controle de verdade. 
    **Fase 6 (auditoria repetida e desempenho): feita em parte em 22/12.** Resultado no começo de `AUDITORIA-TELAS.md`. Quatro defeitos novos corrigidos; quadro 5% mais leve, medido na bateria. Falta: medir com o Mac na tomada e livre, refazer as fichas listadas lá e aliviar moradores, serra, troncos e sombra.
+   **Fase 7 (logos e luta de chefe): feita em 23/12, na branch `interface/telas-fase7`.** Os dois logos aprovados por Felipe estão em `assets/telas/logo/` (como se refazem: `ferramentas/logo/LEIA.md`). O branco aparece no carregamento e vira o de brasa no título, no mesmo lugar. Achados e o que falta em `AUDITORIA-TELAS.md`. O app instalado não foi tocado.
 3. **Ilha: o plano B está no jogo desde 22/12** (relevo, rios, cor dos biomas e as quatro cidades no lugar novo, ainda com os prédios antigos). Agora se edita direto em `src/v8` (`16a`, `16j`, `16k`, `84*`, `89x` a `89z`) e `assets/ilha/mapa.bin`; o `remenda.py` da prévia não vale mais. Fotos em `previas/ilha-no-jogo/`. O Rio do Maciço acaba na gruta (recomendada, aprovação automática). Save antigo: quem estava numa cidade acorda na mesma rua, no lugar novo.
    Consertado na entrada: relevo grosso que atravessava a gruta; árvores de longe pretas ou flutuando na névoa; abeto na cinza e na areia; troncos, tocos e samambaia conforme o bioma.
    **Falta:** andar as quatro estradas dentro do jogo (só andadas na prévia); rampa de 0,95 medida na estrada de Ferrugal junto à vila, em (−118, −215), sem saber se é antiga; cortes fundos de Ferrugal e Ukhumar; borda do chão a partir de (3700, −2430), escondida pela névoa na foto; névoa muito fechada nas chegadas; costa no mapa da província; FPS e tempo de carregar.

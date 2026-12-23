@@ -8409,7 +8409,7 @@ function skillAvail(id){for(const t in SKILL_TREES){
 const _gainXp6=gainXp;
 gainXp=function(n){const before=player.level;_gainXp6(n);
   if(player.level>before){player.skillPoints+=(player.level-before);
-    flashPrompt('Ponto de skill — tecla K.');}};
+    flashPrompt('Ponto de habilidade: tecla K.');}};
 {
   document.body.insertAdjacentHTML('beforeend',
    '<div id="skillTree"><div id="skillBox"><h2>Caminhos</h2>'+

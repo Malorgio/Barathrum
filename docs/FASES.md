@@ -16,7 +16,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2, 3 (HUD), 4 e 5 (limpeza) feitas em 22/12; 6 em parte; lago na abertura e criação refeita na branch `interface/abertura-lago` | Felipe aprovar a junção na `main`; medir na tomada e aliviar moradores, serra, troncos e sombra; falta testar controle de verdade e luta de chefe |
+| Telas | 2 a 5 e 7 feitas; 6 em parte. A 7 (logos aprovados, luta de chefe) está em `interface/telas-fase7` | juntar na `main`; controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |

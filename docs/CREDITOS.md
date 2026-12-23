@@ -239,3 +239,7 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 ### Ferrugal (CC0, via Poly Haven)
 
 Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, usados na cidade e na mina: `rock_boulder_dry`, `dark_rock_02`, `castle_wall_varriation`, `worn_mossy_plasterwall`, `old_planks_02`, `weathered_brown_planks`, `rock_surface`, `roof_slates_03`, `cobblestone_floor_08`, `brown_mud_rocks_01`, `snow_02`, `rust_coarse_01`, `medieval_red_brick`.
+
+## Logo
+
+`assets/telas/logo/`: os dois logos de Barathrum foram fornecidos e aprovados por Felipe em 23/12/2026.

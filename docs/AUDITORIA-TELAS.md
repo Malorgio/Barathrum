@@ -22,6 +22,21 @@ As fichas abaixo contam como era antes. Refeitas em foto no jogo de hoje: 01, 02
 
 Não refeitas nesta rodada: 03, 06, 07, 08, 09, 11 a 15, 19, 23, 31 (viagem entre cidades) e 32 a 35. As de criação, origem, bestiário, morte e devolução foram fotografadas na fase 4, no mesmo dia. Só o tamanho 1920×1080 foi visto.
 
+### Fase 7 (23/12/2026)
+
+Branch `interface/telas-fase7`, fotos em `previas/telas-fase7/`. Fotografadas no jogo: 03, 06, 07, 08, 09, 11 a 15, 19, 23, 31 (só a entrada na cripta), 34 e 35, em 1920×1080. A luta foi com o Guardião da Cripta, com golpes e morte dados por comando.
+
+| Achado | Situação |
+|---|---|
+| Logos aprovados por Felipe em 23/12 | no lugar: branco no carregamento e em "Quem fez", brasa no título |
+| Afogamento: "O peito pede ar" escrito em cima da tecla "puxar" | corrigido: sobe |
+| Afogamento: "Lugar conhecido: a lagoa" aparecia no preto | corrigido: cala até o fim da abertura |
+| Dica do começo sobre faixa escura | corrigido: só texto |
+| Luta de chefe: a fala dele no meio da tela, com o nome repetido | corrigido: logo acima da barra, sem o nome |
+| "Ponto de skill" | corrigido: "Ponto de habilidade" |
+
+Falta: controle de verdade, devolução pela névoa jogando, viagem entre cidades com a foto nova, 2880×1800 e bestiário com criatura conhecida.
+
 ### Desempenho
 
 Medido na praça, às 11 h, imagem em 1600×900, com o Mac na bateria entre 20% e 13%: os números absolutos valem pouco.
@@ -32,7 +47,7 @@ Medido na praça, às 11 h, imagem em 1600×900, com o Mac na bateria entre 20% 
 
 ## Decisões que são suas
 
-1. **Logo.** O metálico em Cinzel foi pedido seu. A regra nova pede Uncial Antiqua sem degradê ou o ornamental. Qual vale?
+1. **Logo.** Decidido em 23/12/2026: valem os dois que Felipe mandou, o branco e o de brasa (`assets/telas/logo/`).
 2. **Losango do HUD.** A ordem muda para arma em cima, escudo à esquerda, munição à direita e item embaixo. A tocha, que hoje fica em cima, passa para o espaço de item?
 
 ## Ordem proposta
