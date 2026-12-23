@@ -80,5 +80,6 @@ const pontes=()=>{const pp=canalPontos();return[6,33,57.5,80.5].map(u=>{let bz=0
   {const c=I.chaoDe;I.chaoDe=(x,z,st,longe)=>{const h=c(x,z,st);if(!longe||!perto(x,z))return h;const[X,Z]=P.local(x,z);return X>-160&&X<264&&Z>-196&&Z<28?h-14:h;};}
   /* no paredão a pique nada se segura: mato e pedra ali ficavam no ar quando vistos de longe */
   const pique=(x,z)=>H.dentro(x,z)&&Math.hypot(groundH(x+3,z)-groundH(x-3,z),groundH(x,z+3)-groundH(x,z-3))>5.4;
+  I.cidade=(x,z)=>H.cidade(x,z,5);
   {const l=I.livre,b=I.bosque;I.livre=(x,z)=>!H.cidade(x,z,2)&&!pique(x,z)&&l(x,z);I.bosque=(x,z)=>H.cidade(x,z,1)||pique(x,z)?0:b(x,z);}
 }

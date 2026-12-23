@@ -54,6 +54,7 @@ T = r"""/* ---------- V8.16l — O FIORDE DE HRAFNVIK ----------
   {const c=I.chaoDe;I.chaoDe=(x,z,st,longe)=>{const h=c(x,z,st);if(!longe||!perto(x,z))return h;const[X,Z]=P.local(x,z);return X>-160&&X<264&&Z>-196&&Z<28?h-14:h;};}
   /* no paredão a pique nada se segura: mato e pedra ali ficavam no ar quando vistos de longe */
   const pique=(x,z)=>H.dentro(x,z)&&Math.hypot(groundH(x+3,z)-groundH(x-3,z),groundH(x,z+3)-groundH(x,z-3))>5.4;
+  I.cidade=(x,z)=>H.cidade(x,z,5);
   {const l=I.livre,b=I.bosque;I.livre=(x,z)=>!H.cidade(x,z,2)&&!pique(x,z)&&l(x,z);I.bosque=(x,z)=>H.cidade(x,z,1)||pique(x,z)?0:b(x,z);}
 }
 """
@@ -74,7 +75,7 @@ for a, b in (("__pacote('salmoura')", "__pacote('hrafnvik')"), ("V8.salmouraPron
     assert abre.count(a) == 1, (a, abre.count(a)); abre = abre.replace(a, b)
 halo = [l for l in o.split('\n') if l.startswith('  let HA=null;const halo=')]; dire = entre('  const direto=async', '  /* ================= ABRIR O PACOTE'); assert len(halo) == 1
 # o que se pisa é o que se vê: os triângulos do chão da cidade
-pisa = """  const chaoPisa=(p,ix,G,M,H)=>{for(const e of H.O){if(e.n!=='chão'||e.o.f!==4)continue;const[g]=e.L[0][0],q=G[g],t=new Float32Array(q.I*3);for(let j=0;j<q.I;j++)for(let d=0;d<3;d++)t[j*3+d]=p[(q.v+ix[q.i+j])*3+d];S.Q.usaTri(t);}};
+pisa = """  const chaoPisa=(p,ix,G,M,H)=>{for(const e of H.O){if(e.n!=='chão'||e.o.f!==4)continue;for(const[g]of e.L[0]){const q=G[g],t=new Float32Array(q.I*3);for(let j=0;j<q.I;j++)for(let d=0;d<3;d++)t[j*3+d]=p[(q.v+ix[q.i+j])*3+d];S.Q.usaTri(t);}}};
 """
 for k, v in (('/*DIRETO*/', dire + pisa), ('/*ABRIR*/', abre), ('/*HALO*/', halo[0])):
     assert m.count(k) == 1, k; m = m.replace(k, v)

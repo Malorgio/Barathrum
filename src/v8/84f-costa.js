@@ -100,7 +100,7 @@
   const mt=(x,y,z,s,sy,r)=>new THREE.Matrix4().compose(V(x,y,z),Q.setFromEuler(EU.set((r()-.5)*.5,r()*6.28,(r()-.5)*.5)).clone(),V(s,s*sy,s));
   const perto_=(a,b)=>{const cx=(a+.5)*TQ,cz=(b+.5)*TQ,s=I.costa(cx,cz);return s<170&&s>-130||I.ILH.some(q=>hyp(q.x-cx,q.z-cz)<q.r+90);};
   const fazPedra=(a,b)=>{const r=rnd((a+90)*733+(b+90)*131+5),L=[],ob=[],x0=a*TQ,z0=b*TQ,ks=I.sulK(x0+TQ/2,z0+TQ/2);
-    for(let i=0;i<mix(64,20,ks);i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks),q=r();if(s<-34||s>W+34||I.trilha(x,z)[0]<6)continue;
+    for(let i=0;i<mix(64,20,ks);i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks),q=r();if(s<-34||s>W+34||I.trilha(x,z)[0]<6||I.cidade&&I.cidade(x,z))continue;
       /* rochedo se junta: grupos de pedra, com vão para passar entre eles */if(noise(x*.045+3,z*.045)<mix(.50,.66,ks))continue;
       const k=.45+q*q*q*mix(3.4,1.5,ks),y=groundH(x,z);{const t=.85+r()*.35;L.push([mt(x,y-.22*k,z,k,.7+r()*.4,r),[1.35*t,1.52*t,1.72*t]]);}if(k>.65)ob.push({x,z,r:k*.84});}
     return{m:L.length?inst(V8.boulder,V8.rockM,L,true,true):null,ob};};

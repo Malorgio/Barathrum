@@ -247,7 +247,8 @@ Fotos em `previas/hrafnvik-no-jogo/`.
 - **Conferido:** varredura a pé por 118.944 pontos, sem porta, interior, armazém, pier ou saída fora de alcance; abertura sem erro.
 - **Salvar no pier e Continuar:** a passagem abria aos 40 s com a cidade pela metade, e a personagem acordava na água. O teto passou a 2 minutos (`89k-titulo.js`); refeito, acorda em pé no pier.
 - **Peso, o que se sabe:** o custo é de pintura por pixel. Com metade da resolução o quadro cai a menos da metade; tirar a sombra não ajuda; descartar o que está fora da vista tirou só 6% dos triângulos e dava tranco de 18 ms ao girar, por isso foi desfeito. Sem o chão, o quadro fica 20 a 37% mais rápido: o material `chao` calculava grama, terra, calçada e rocha em todo pixel. Agora calcula só o que aparece (`concept/kit.js`). A imagem ficou igual, mas **o ganho não ficou provado**: refeita a medida, o chão ainda responde por parte grande do quadro (no terraço, sem ele o tempo cai a cerca de metade). Próximo passo: assar a cor do chão em textura, em vez de calcular por pixel. Medidas feitas com outras cópias do jogo abertas: valem para comparar, não como FPS.
-- **Defeito aberto:** uma rocha grande da ilha, que carrega tarde, cai dentro da cidade, no segundo terraço (vista `c-t2`, perto de X 28 a 64 na planta).
+- **Chão sem recorte no miolo:** o `discard` do material do chão obrigava a placa a pintar também o que estava escondido. Ficou só na borda; o miolo é separado ao assar. Medido na mesma rodada, uma cópia do jogo aberta, mediana de cinco voltas: rua do cais de 126 para 92 ms, segundo terraço de 115 para 77 ms. Sem chão nenhum: 74 e 72 ms. **Ainda longe dos 33 ms**: o que falta aliviar agora é o resto da cidade e o entorno.
+- **Rocha dentro da cidade:** resolvida. A pedra da costa (`84f`) e a da mata (`89y`) agora perguntam `I.cidade` antes de cair.
 - **Não conferido:** quadro com o Mac livre, noite completa, emenda da cidade com a ilha em toda a volta.
 
 ## Próximo passo

@@ -29,7 +29,7 @@
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }`});m.userData.v8a=true;return m;};
-  const mat=(q,H)=>{if(q.veu)return veu(q,H);const D=H.F[q.n],m=new THREE.MeshStandardMaterial({roughness:D.r??.9,metalness:D.m||0,side:q.n==='chao'?THREE.DoubleSide:q.lado});m.name=q.n;if(q.n==='brilho'){m.emissive.setRGB(1,.36,.085);m.emissiveIntensity=1.9;m.userData.ei=1.9;}
+  const mat=(q,H)=>{if(q.veu)return veu(q,H);const D=H.F[q.n],m=new THREE.MeshStandardMaterial({roughness:D.r??.9,metalness:D.m||0,side:q.n==='chao'?THREE.DoubleSide:q.lado});m.name=q.n;m.userData.mio=q.mio;if(q.n==='brilho'){m.emissive.setRGB(1,.36,.085);m.emissiveIntensity=1.9;m.userData.ei=1.9;}
     m.defines={...m.defines,UVM:q.uv?1:0};
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,TX,{tN:U.tN,lz:U.luz,uFo:U.forca});
       s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
@@ -41,14 +41,14 @@
        vP=(W*vec4(position,1.)).xyz;vNW=normalize(mat3(W)*normal);vNL=normal;vL=position*vec3(length(W[0].xyz),length(W[1].xyz),length(W[2].xyz));vR=aR;vC=aC;vU=uv;${q.n==='chao'?'transformed.y+=.05;':''}`);
       s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
        varying vec3 vP,vNW,vNL,vL,vC;varying float vR;varying vec2 vU;${LAMP}${GLB}${H.TX}
-       float gH,gR,gM;`).replace('#include <map_fragment>',`${q.n==='chao'?'/* a borda do chão da cidade se desmancha no chão da ilha */if(vC.z<.5){float bo=min(min(vP.x+168.,272.-vP.x),min(vP.z+204.,36.-vP.z));if(bo<13.&&vn(vec3(vP.xz*2.1,3.))*.6+h1(floor(vP.xz*9.))*.4>bo/13.)discard;}else if(vC.z>2.&&(vP.x<-158.||vP.x>262.||vP.z<-194.||vP.z>26.))discard;':''}
+       float gH,gR,gM;`).replace('#include <map_fragment>',`${q.n==='chao'&&!q.mio?'/* a borda do chão da cidade se desmancha no chão da ilha */if(vC.z<.5){float bo=min(min(vP.x+168.,272.-vP.x),min(vP.z+204.,36.-vP.z));if(bo<13.&&vn(vec3(vP.xz*2.1,3.))*.6+h1(floor(vP.xz*9.))*.4>bo/13.)discard;}else if(vC.z>2.&&(vP.x<-158.||vP.x>262.||vP.z<-194.||vP.z>26.))discard;':''}
        vec3 c=vec3(.5);float H=0.,rg=roughness,mt=metalness;{${D.g}}diffuseColor.rgb=max(c,vec3(.0015));gH=H;gR=clamp(rg,.05,1.);gM=mt;`).replace('#include <roughnessmap_fragment>','float roughnessFactor=gR;').replace('#include <metalnessmap_fragment>','float metalnessFactor=gM;')
        .replace('#include <normal_fragment_maps>',`{vec3 dx=dFdx(vViewPosition),dy=dFdy(vViewPosition);vec3 r1=cross(dy,normal),r2=cross(normal,dx);float de=dot(dx,r1);float a=dFdx(gH),b=dFdy(gH);float lim=length(dx)+length(dy);a=clamp(a,-lim*.6,lim*.6);b=clamp(b,-lim*.6,lim*.6);normal=normalize(abs(de)*normal+sign(de)*(a*r1+b*r2));}`)
        .replace('#include <emissivemap_fragment>',SOMA);};
-    m.customProgramCacheKey=()=>'hra'+q.n+q.lado+(q.uv||0);return m;};
+    m.customProgramCacheKey=()=>'hra'+q.n+q.lado+(q.uv||0)+(q.mio||0);return m;};
   const direto=async(q,im)=>{const f=async(i,s)=>{if(!(i>=0))return null;const t=new THREE.Texture(await createImageBitmap(im[i],{imageOrientation:q.fl?'flipY':'none'}));t.flipY=false;t.wrapS=t.wrapT=THREE.RepeatWrapping;if(s)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t;};
     const m=new THREE.MeshStandardMaterial({map:await f(q.map,1),normalMap:await f(q.nor),roughness:q.ro,metalness:q.me,opacity:q.op,transparent:q.tr,alphaTest:q.at||0,side:q.lado,depthWrite:q.dw!==false});m.onBeforeCompile=boia;m.name=q.n;m.color.fromArray(q.cor);if(q.em)m.emissive.fromArray(q.em);m.emissiveIntensity=q.ei;m.userData.ei=q.ei;return m;};
-  const chaoPisa=(p,ix,G,M,H)=>{for(const e of H.O){if(e.n!=='chão'||e.o.f!==4)continue;const[g]=e.L[0][0],q=G[g],t=new Float32Array(q.I*3);for(let j=0;j<q.I;j++)for(let d=0;d<3;d++)t[j*3+d]=p[(q.v+ix[q.i+j])*3+d];S.Q.usaTri(t);}};
+  const chaoPisa=(p,ix,G,M,H)=>{for(const e of H.O){if(e.n!=='chão'||e.o.f!==4)continue;for(const[g]of e.L[0]){const q=G[g],t=new Float32Array(q.I*3);for(let j=0;j<q.I;j++)for(let d=0;d<3;d++)t[j*3+d]=p[(q.v+ix[q.i+j])*3+d];S.Q.usaTri(t);}}};
 
   /* ================= ABRIR O PACOTE ================= */
   const respira=()=>new Promise(r=>setTimeout(r,0));
