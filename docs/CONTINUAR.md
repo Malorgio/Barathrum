@@ -2,9 +2,16 @@
 
 Atualizado em 23/12/2026, 14h45, para a outra conta Pro que já trabalha neste projeto. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
-**Primeira mensagem para o Claude da outra conta** (copie e cole):
+**Se Felipe escreveu só "leia os md e continue", é isto que se faz:**
 
-> Atualize a cópia do Barathrum que você já tem (`git fetch origin`; se não houver, clone https://github.com/Malorgio/Barathrum) e leia `docs/CONTINUAR.md` da `origin/main`, começando por "Retomar por aqui". Não descarte nada que esteja sem commit na sua cópia. Siga as regras de Felipe que estão lá. Continue Hrafnvik na branch `cidades/hrafnvik-na-ilha`, pelas formas distantes, e me diga o que espera a minha aprovação.
+1. `git fetch origin` e ler este arquivo na versão da `origin/main` (`git show origin/main:docs/CONTINUAR.md`), porque a cópia local pode estar velha. Não descartar nada que esteja sem commit: guardar em commit antes de trocar de branch.
+2. Dizer a ele, em poucas linhas, o que espera a aprovação dele.
+3. Trabalhar nesta ordem, com aprovação automática da opção recomendada e prévia mostrada a cada etapa:
+   1. **Hrafnvik** (`cidades/hrafnvik-na-ilha`): aliviar as formas distantes, depois o capim, e medir de novo.
+   2. **Interiores de Aurelia:** comparar `cidades/aurelia-interiores` com `copia/aurelia-interiores-aberto`, testar e terminar.
+   3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): conferir o que foi feito e testar junto com a branch de Hrafnvik.
+   4. **Fichas de itens** que faltam: roupas, consumíveis e diversos.
+4. Sem ordem dele: não juntar cidades na `main`, não mexer na fonte de Aurelia, não atualizar o app instalado.
 
 ## Retomar por aqui (23/12, 14h45)
 
