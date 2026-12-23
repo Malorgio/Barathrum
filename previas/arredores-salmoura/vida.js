@@ -21,13 +21,14 @@ const cerca=(P,falha=()=>false)=>{for(let i=1;i<P.length;i++){const a=P[i-1],b=P
 const meda=(x,z,s=1)=>{poe(memo('meda',()=>torno([[0,3.1],[.18,2.95],[.75,2.3],[1.25,1.4],[1.35,.6],[1.2,0]].reverse(),13)),palha(),tr(x,alt(x,z)-.06,z,r_(0,6),s,s*r_(.9,1.1),s));cil('madeira',x,alt(x,z)+3*s,z,.05,.9*s,5);nodoa(x,z,2.1*s,.6);PES.push([x,z,1.3*s]);};
 const feixe=(x,z)=>{const y=alt(x,z);for(let k=0;k<4;k++){const a=k*1.57+r_(-.2,.2);poe(memo('feixe',()=>torno([[0,0],[.2,0],[.11,.52],[.13,.6],[.3,1.12],[.1,1.2],[0,1.2]],8)),palha(),tr(x+Math.cos(a)*.24,y-.02,z+Math.sin(a)*.24,-a,1,1,1,0,.22));}nodoa(x,z,.8,.5);PES.push([x,z,.5]);};
 
+const inc=(x,z)=>Math.hypot(alt(x+6,z)-alt(x-6,z),alt(x,z+6)-alt(x,z-6))/12;
 const hsx=(a,b)=>{const q=Math.sin(a*12.9+b*78.2)*43758.5;return q-Math.floor(q);};
 export function arvores(cena){const TX=C.TX,casca=new T.MeshStandardMaterial({map:TX.casca,normalMap:TX.cascaN,roughness:.95,color:0xa8988a}),fo=folha(TX.parra,.085,0xa3ab92),sa=folha(TX.oliva,.085,0xbcc4a2);
  const tp=(n,o,m,sm=58)=>{const p=[0,1,2].map(i=>arvore(i,260,o)),l=[0,1,2].map(i=>arvore(i,54,o)),lo=[0,1,2].map(i=>arvore(i,16,{...o,fo:o.fo*1.75}));return new C.Tipo(n,[[38,p.map(q=>[[q.f,m],[q.m,casca]])],[130,l.map(q=>[[q.f,m],[q.m,casca,0]])],[1e9,lo.map(q=>[[q.f,m,0],[q.m,casca,0]])]],o.R*1.7,o.H*.6,sm);};
  const mata=tp('mata',{H:10,R:3.4,r:.4,fo:1.2},fo),salg=tp('salgueiro',{H:6,R:2.7,r:.32,fo:1.05},sa),W=[1,1,1];let n=0;const planta=(t,x,z,s)=>{t.poe(x,alt(x,z)-.1,z,r_(0,6.28),s,s*r_(.88,1.12),W.map(()=>r_(.8,1.1)),n++%3);if(Math.abs(x)<590&&z>-330&&z<250)nodoa(x,z,t.alt*.75*s,.45);PES.push([x,z,.45]);};
  const livre=(x,z,f)=>G.noLago(x,z)<-9&&G.dCam(x,z)>f&&Math.hypot(x,z+30)>95&&!G.naSalina(x,z,16)&&G.perto(G.CANAL,x,z)>11&&!LUGS.some(c=>Math.hypot(c[0]-x,c[1]-z)<c[2]);
  for(let i=0;i<4000&&n<46;i++){const x=r_(-560,560),z=r_(-210,20);if(livre(x,z,6)&&alt(x,z)<4)planta(salg,x,z,r_(.65,1.15));}
- for(let i=0,k=0;i<60000&&k<1100;i++){const x=r_(-1000,1000),z=r_(-1050,900),h=alt(x,z);if(h<9&&R()>.03||!livre(x,z,8)||.5+.5*Math.sin(x*.012+Math.sin(z*.011)*1.6)*Math.cos(z*.010)<.44||h>110)continue;planta(mata,x,z,r_(.7,1.35));k++;}
+ for(let i=0,k=0;i<90000&&k<2300;i++){const x=r_(-1000,1000),z=r_(-1050,900),h=alt(x,z);if(h<9&&R()>.03||!livre(x,z,8)||.5+.5*Math.sin(x*.012+Math.sin(z*.011)*1.6)*Math.cos(z*.010)<.38||h>135||inc(x,z)>.62)continue;planta(mata,x,z,r_(.7,1.35));k++;}
  /* junco: margem inteira em moitas; no lote das cesteiras, denso e com ruas cortadas */
  const g=C.cartoes([0,1,2].map(k=>[0,.95,0,1.0,2.0,k*PI/3,0,0,1,0])),J=new C.Tipo('junco',[[95,[[[g,folha(TX.capim,.06),0]]],4200]],1,.9),Z=G.A.zonas.find(q=>q[0]==='junco')[1];let k=0;const bota=(x,z)=>{const q=r_(.7,1.2);J.poe(x,alt(x,z)-.12,z,r_(0,6),q,q*r_(.85,1.3),[.86,.84,.52].map(v=>v*r_(.8,1.1)));k++;};
  for(let x=262;x<545;x+=1.35)for(let z=-34;z<46;z+=1.35){const a=x+r_(-.5,.5),b=z+r_(-.5,.5),h=alt(a,b);if(!dentro(a,b,Z)||h<-1||G.dCam(a,b)<2.5||corte(a,b)||LUGS.some(c=>Math.hypot(c[0]-a,c[1]-b)<c[2]*.8))continue;bota(a,b);}

@@ -6,6 +6,10 @@ Prévia 3D em que se anda, fora do jogo: não toca em `src/v8` nem em `build.py`
 
 Margem, estradas e lotes do mapa aprovado. Salina com 54 tanques entre taipas, sal raspado em montes, armazém e balança, canal com estacas, dique de pedra, secadores de peixe e redes, junco com ruas de corte, estaleiro com casco no berço, casa-barco, estábulo, torre de sinal, mausoléu, altar dos afogados, trilha de sal furado e cais. 89 pessoas e 14 barcos que boiam.
 
+## Serras
+
+Mesmo relevo do mapa, com cristas e ravinas acima de 9 m de altura, rocha nas encostas íngremes, mato nas suaves e mata até 135 m.
+
 ## Maré do lago
 
 O lago não tem saída para o mar: o nível sobe e desce por vento e nascente, uns 78 cm, num ciclo de 5 minutos (tempo de prévia, a acertar no jogo). Com a água alta o Caminho da manhã some sob uns 30 cm e só as estacas o marcam. Ainda se passa a vau, devagar; quem sai do dique não passa. Carregadores só cruzam com a água baixa.
@@ -16,42 +20,42 @@ W A S D anda, Shift corre, mouse olha, L abre os 15 lugares. O nome aparece ao c
 
 ## Medidas
 
-MacBook Air M1, 1440×900 com nitidez 1,25, na bateria, carga do sistema perto de 5. Tempo de quadro com a placa obrigada a terminar, mediana de 24. **É a prévia sozinha, sem o jogo em volta.**
+MacBook Air M1, 1440×900 com nitidez 1,25, na bateria, carga do sistema perto de 2. Tempo de quadro com a placa obrigada a terminar, mediana de 24. **É a prévia sozinha, sem o jogo em volta.**
 
 | Vista | ms | p95 | Triângulos | Desenhos |
 |---|---|---|---|---|
-| salina | 13,3 | 15,4 | 415.045 | 73 |
-| raspa | 15,3 | 19,8 | 926.539 | 267 |
-| montes | 13,4 | 15,5 | 467.478 | 82 |
-| secador | 14 | 16,3 | 563.282 | 88 |
-| redes | 15,7 | 21,5 | 435.519 | 78 |
-| junco | 8,9 | 14,1 | 247.169 | 40 |
-| estaleiro | 11,5 | 13,8 | 348.081 | 57 |
-| dique | 11,5 | 12,8 | 310.639 | 81 |
-| diqueCheio | 11,8 | 13,1 | 289.909 | 80 |
-| canal | 12,4 | 13,2 | 537.714 | 132 |
-| casabarco | 12,2 | 14,6 | 858.695 | 195 |
-| mula | 11,5 | 13,8 | 281.738 | 41 |
-| torre | 11,9 | 13,8 | 399.807 | 83 |
-| mausoleu | 13,1 | 20,3 | 157.308 | 28 |
-| altar | 12,8 | 16,7 | 234.741 | 37 |
-| naodevolve | 13,9 | 18,1 | 187.683 | 24 |
-| sal | 13,6 | 18,5 | 145.376 | 29 |
-| cais | 15,1 | 20,2 | 314.816 | 65 |
-| cidade | 17,3 | 19,9 | 722.795 | 186 |
-| estrada | 14,4 | 19,3 | 446.236 | 144 |
-| alto | 16,1 | 19,1 | 703.412 | 227 |
+| salina | 12,5 | 16,9 | 482.755 | 73 |
+| raspa | 13,8 | 18,7 | 1.028.815 | 267 |
+| montes | 14,5 | 20,4 | 650.738 | 88 |
+| secador | 15,1 | 17 | 659.528 | 89 |
+| redes | 15,8 | 20,5 | 547.551 | 78 |
+| junco | 13,4 | 16,1 | 347.603 | 40 |
+| estaleiro | 14,4 | 16,8 | 505.837 | 59 |
+| dique | 13,8 | 17,1 | 406.891 | 81 |
+| diqueCheio | 14,8 | 16,7 | 386.161 | 80 |
+| canal | 16 | 17,5 | 638.994 | 134 |
+| casabarco | 16,2 | 19 | 1.074.771 | 197 |
+| mula | 13,5 | 16,4 | 394.022 | 41 |
+| torre | 14,7 | 16,2 | 559.407 | 81 |
+| mausoleu | 13,5 | 15,4 | 237.824 | 33 |
+| altar | 13,3 | 14,6 | 340.733 | 37 |
+| naodevolve | 12,4 | 13,9 | 294.963 | 24 |
+| sal | 13,9 | 17,1 | 219.604 | 33 |
+| cais | 13,8 | 15,5 | 376.496 | 65 |
+| cidade | 17,8 | 18,9 | 848.075 | 186 |
+| estrada | 14,6 | 19,5 | 508.156 | 144 |
+| alto | 16,1 | 17,1 | 797.972 | 227 |
 
-- Quadro que refaz a sombra: salina 18,9 ms, cais 22,7 ms, estrada 18,7 ms, alto 29,8 ms. A meta é 33 ms.
-- Memória calculada: 327 MB de textura e 71 MB de malha.
-- Passo conferido por código: estrada, dique inteiro na água baixa e na alta, cais, passarelas e o salto para os 15 lugares.
+- Quadro que refaz a sombra: salina 19,5 ms, cais 23,5 ms, estrada 20,4 ms, alto 31,8 ms. A meta é 33 ms; a vista do alto fica rente a ela.
+- Memória calculada: 327 MB de textura e 74 MB de malha.
+- Passo conferido por código depois das serras novas: os 14 caminhos, com desvio de uma quina de casa no cais e de um monte de sal no armazém, e o salto para os 15 lugares. O dique na água alta foi conferido antes das serras, que não mexem nele.
 
 ## Defeitos conhecidos
 
 - Gente com o corpo dos moradores atuais, duas poses, sem ferramenta na mão.
 - Sem mula, ave nem outro bicho: falta modelo com licença.
 - As casas da cidade são vulto; ao entrar no jogo valem as de lá.
-- O lago não reflete margem nem barco. Serra lisa ao longe, com cume pontudo.
+- O lago não reflete margem nem barco. A mata da encosta distante é tinta no chão, com árvore de verdade só mais perto.
 - Tanque em contraluz fica chapado. A trilha do sal e o mausoléu ficam em encosta íngreme, como no mapa.
 - Sem som e sem noite.
 
