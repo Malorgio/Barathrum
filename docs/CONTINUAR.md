@@ -117,6 +117,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
      - Conferido em cópia isolada, em 1920×1080 e 2880×1800: título nas várias horas, configurações, criação por teclado, Esc, origem e entrada no afogamento, sem erro. O vídeo é solto quando o jogo começa.
      - Menu a 47 quadros por segundo durante o preparo, com o Mac ocupado por outras conversas: não é medida limpa. O menu apareceu em 25 a 38 s, contra 35 s da versão anterior na mesma hora; só com o Mac livre dá para dizer se abriu mais rápido.
      - Continuar com save: conferido, volta ao mesmo lugar (`8-continuar.jpg`).
+     - Prévias com o logo antigo, corrigidas em 23/12: a página `previas/telas-fase2/` e as fotos de `previas/abertura-lago/` usam o logo de ferro e brasa. Branch cortada antes de 23/12 mostra o logo antigo ao abrir o jogo inteiro: trazer a `main` antes de mostrar. A página do lago, na branch `lago/revelacao`, ainda tem o nome antigo.
      - Falta: controle, mouse, som do lago no título (o vídeo está mudo) e medir com o Mac livre.
    - **Atenção:** só as imagens são novas. Ao começar a jogar, o mundo 3D ainda é o antigo, até cada redesenho entrar no jogo.
    - **Onde está:** `src/telas/carga.html` (carregamento e foto de fundo), `src/v8/89k-titulo.js` (título, menus, passagem), `assets/telas/` (fotos, textos, créditos), `build.py`.
