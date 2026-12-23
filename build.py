@@ -50,6 +50,7 @@ dados['aurelia'] = pacote('aurelia', arquivos('assets/aurelia-nova'))
 dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
 dados['ferrugal'] = pacote('ferrugal', arquivos('assets/ferrugal-nova'))
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
+dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 inline = ''.join('<script src="@DADOS@' + n + '.js" onerror="window.__falta=\'' + n + '\'"></script>\n' for n in sempre)
 inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'

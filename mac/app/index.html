@@ -64889,7 +64889,7 @@ const V8={
     fundo:    {nome:'Névoa profunda',conta:'O acordo em pessoa.',x:-60,z:64,r:30,c:[0x8d8a80,0x7f7672,0x2d2b31],k:.92,d:3.4,h:.055,q:.12,sol:.22,ceu:1.12,exp:1,p:['sobe',1.2],abafa:1.4,eco:.5,semnome:1}};
   const BL=Object.entries(V8.BIOMAS).filter(([k])=>k!=='vale').map(([id,b])=>(b.id=id,b));V8.BIOMAS.vale.id='vale';
   /* interiores: cor, névoa, altura no chão, partícula */
-  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],minaferrugal:[0x3a3026,.010,.8,'minerio'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
+  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],minaferrugal:[0x3a3026,.010,.8,'minerio'],salasferrugal:[0x3a322a,.004,.4,'pedra'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
 
   /* ---- estado com inércia: ninguém cruza uma linha no chão ---- */
   const W={},num=['k','d','h','q','sol','ceu','exp','abafa','eco','frio','som','cedo','muro','semnome','anel'],S={cd:[C(0),C(0),C(0)]};for(const k of num)S[k]=V8.BIOMAS.vale[k]||0;S.cd.forEach((c,i)=>c.setHex(V8.BIOMAS.vale.c[i]));
@@ -68979,7 +68979,7 @@ const V8dom=[];
     V8.fp=clamp(V8.fp+(V8.fpOn?dt:-dt)*3.2,0,1);const f=V8.ss(0,1,V8.fp),y0=P.g.position.y,ag=V8.agacha;apT+=((V8.aponta?1:0)-apT)*Math.min(1,dt*8);
     const al=lockTarget&&!lockTarget.dead?1:0,om=mix(.34,.62,apT)*(1-f);const sn=Math.sin(camYaw),cs=Math.cos(camYaw);ta.set(player.pos.x-cs*om,y0+1.62-ag*.5,player.pos.z+sn*om);const D=(V8.dentro?Math.min(cfg.dist,2.9):ind?Math.min(cfg.dist,player.zone==='catedral'?5.6:3.7):cfg.dist)*mix(1,.52,apT)*(al?1.08:1);
     const cp=Math.cos(camPitch),sp=Math.sin(camPitch);obT-=dt;if(obT<0){obT=.3;ob=ind?(wallsByZone[player.zone]||[]):obstacles.filter(o=>o.r>1.5&&hyp(o.x-player.pos.x,o.z-player.pos.z)<o.r+9);}
-    let ok=D;const teto=ind?floorYAt(player.zone,player.pos.x,player.pos.z)+(player.zone==='catedral'?9:player.zone.startsWith('casa')||player.zone==='cabana'?2.9:player.zone==='taverna'?3.6:4.8):1e9;for(let i=1;i<=14;i++){const q=D*i/14,x=ta.x-sn*cp*q,z=ta.z-cs*cp*q,y=ta.y+sp*q;let bate=y<(ind?floorYAt(player.zone,x,z):groundH(x,z))+.28||y>teto;if(!bate)bate=ind?ob.some(w=>x>w.minX-.22&&x<w.maxX+.22&&z>w.minZ-.22&&z<w.maxZ+.22&&(w.maxX-w.minX+w.maxZ-w.minZ>4)):ob.some(o=>!o.casa&&hyp(x-o.x,z-o.z)<o.r*.95&&y<groundH(o.x,o.z)+(o.r>2.6?6:2.4))||!!(V8.casasBatem&&V8.casasBatem(x,y,z))||!!(V8.casaBate&&V8.casaBate(x,y,z));if(bate){ok=Math.max(.7,q-D/14);break;}}
+    let ok=D;const teto=ind?floorYAt(player.zone,player.pos.x,player.pos.z)+(player.zone==='catedral'?9:player.zone.startsWith('casa')||player.zone==='cabana'?2.9:player.zone==='taverna'?3.6:V8.camTeto&&V8.camTeto[player.zone]?V8.camTeto[player.zone]():4.8):1e9;for(let i=1;i<=14;i++){const q=D*i/14,x=ta.x-sn*cp*q,z=ta.z-cs*cp*q,y=ta.y+sp*q;let bate=y<(ind?floorYAt(player.zone,x,z):groundH(x,z))+.28||y>teto;if(!bate&&ind&&V8.camZ&&V8.camZ[player.zone])bate=V8.camZ[player.zone](x,z);if(!bate)bate=ind?ob.some(w=>x>w.minX-.22&&x<w.maxX+.22&&z>w.minZ-.22&&z<w.maxZ+.22&&(w.maxX-w.minX+w.maxZ-w.minZ>4)):ob.some(o=>!o.casa&&hyp(x-o.x,z-o.z)<o.r*.95&&y<groundH(o.x,o.z)+(o.r>2.6?6:2.4))||!!(V8.casasBatem&&V8.casasBatem(x,y,z))||!!(V8.casaBate&&V8.casaBate(x,y,z));if(bate){ok=Math.max(.7,q-D/14);break;}}
     dz=ok<dz?mix(dz,ok,Math.min(1,dt*22)):mix(dz,ok,Math.min(1,dt*3.2));const tr=camShake*.35*(settings.reduceMotion?.15:1);tp.set(ta.x-sn*cp*dz+(Math.random()-.5)*tr,ta.y+sp*dz+(Math.random()-.5)*tr,ta.z-cs*cp*dz+(Math.random()-.5)*tr);
     if(f>0){P.head.getWorldPosition(eye);eye.x+=sn*.16;eye.z+=cs*.16;eye.y+=.07;camera.position.lerpVectors(tp,eye,f);}else camera.position.copy(tp);
     fv.set(sn*cp,-sp,cs*cp);camera.position.y=Math.max(camera.position.y,(ind?floorYAt(player.zone,camera.position.x,camera.position.z):pisoH(camera.position.x,camera.position.z))+.22);q1.copy(camera.position).add(fv);camera.lookAt(q1);
@@ -72774,8 +72774,6 @@ const V8dom=[];
       if(o.visible&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(p));}};
   /* ================= LUGARES ================= */
   const em=(n,r,t,f,o)=>{const[x,z]=mundo(...LUG[n]);addInteract('vila',x,z,r,t,f,o);};
-  em('quadro',2.4,'Ler o quadro dos turnos',()=>showDialogue('O quadro dos turnos','Seis filas cheias de riscos de giz, de quatro em quatro, cortados pelo quinto: os turnos que desceram e voltaram. A sétima fila, embaixo, está cercada de vermelho. Tem quatro riscos e nenhum corte. Ao lado, cinco nomes que ninguém apaga, e a letra não é do Agostinho. O giz no parapeito está gasto de um lado só, como se alguém riscasse de baixo para cima.'));
-  em('cantina',2.6,'As cinco tigelas',()=>showDialogue('As cinco tigelas','Cinco tigelas no balcão da cantina, separadas das outras. Estão limpas e ainda mornas, de boca para cima. No fundo de cada uma alguém riscou quatro traços com a ponta da faca, sem o quinto.'));
   em('portal',3,'Ouvir atrás do portal',()=>showDialogue('A mina velha','A porta está fechada por fora, com barras novas em ferro velho. Do outro lado não vem som nenhum. É isso que incomoda: em Ferrugal, até a pedra bate.'));
   /* ================= TEMPO ================= */
   let tt=0,un=0;const olho=new T3.Vector3(1e9,0,0),lc=new T3.Vector3();
@@ -72861,17 +72859,19 @@ const V8dom=[];
    posto por ferramentas/ferrugal.py. */
 {
   const {ss}=V8,C=V8.ferrugal,{mundo,LUG,ang}=C,hyp=Math.hypot,NOME='O Turno Perdido',ID='turnoPerdido';
-  const Z='minaferrugal',cx=1500,cz=-150,fy=-60,GRADE="";
+  const Z='minaferrugal',cx=1500,cz=-150,fy=-60,GRADE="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";
   ZONES[Z]={name:'A Mina de Ferrugal',sub:'o quinto turno não subiu',fy,cx,cz};wallsByZone[Z]=[];
   {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy:_f(zone,x,z);};}
   const lo=(x,z)=>[cz-z,x-cx],mu=(u,v)=>[cx+v,cz-u];/* u entra na serra, v vai para a direita */
   const CAM={u0:77,u1:99,v0:46,v1:66,u:88,v:56};
   const campo=C.campoDe(GRADE,580,460,-6,-22);
   {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!==Z)return;const q=campo.bate(...lo(pos.x,pos.z),r);if(q){const w=mu(...q);pos.x=w[0];pos.z=w[1];}};}
+  /* a câmera não entra na rocha */(V8.camZ=V8.camZ||{})[Z]=(x,z)=>!!campo.bate(...lo(x,z),.22);
   /* ================= A MINA ================= */
   const raiz=new T3.Group();raiz.userData.keep=true;raiz.position.set(cx,fy,cz);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);
   const U=C.novoU(0);U.rel.value=2.4;U.luz.value=1.1;U.noite.value=1;let O=null,fase=0;
   const monta=()=>{if(fase)return C.minaPronta;fase=1;return C.minaPronta=(async()=>{await C.monta();const A=await __pacote('ferrugal-mina');if(!C.FT['pedra-c'])throw Error('sem fotos');O=await C.abre(A.obra,C.materiais(U,5.2),raiz);})().catch(e=>{console.error('Mina de Ferrugal',e);fase=0;});};
+  V8.obras.push({zona:Z,perto:()=>true,monta:()=>monta(),pronta:()=>!!O||!!C.erro});/* a passagem espera por ela, também em Continuar */
   const luzes=[0,1,2].map(()=>{const l=new T3.PointLight(0xffa858,0,14,1.5);l.userData.keep=true;raiz.add(l);return l;});
   /* o quadro da câmara: o mesmo da Casa do Turno, com a sétima fila aberta */
   const qT=(()=>{const c=document.createElement('canvas');c.width=512;c.height=256;const g=c.getContext('2d');g.fillStyle='#111312';g.fillRect(0,0,512,256);g.strokeStyle='rgba(225,220,205,.8)';g.lineWidth=2.4;
@@ -72924,6 +72924,61 @@ const V8dom=[];
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),turnoPerdido:{fim:A.fim,riscou:A.riscou,grade:C.grade?1:0}});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.turnoPerdido||{};A.fim=+q.fim||0;A.riscou=q.riscou?1:0;C.grade=!!q.grade;if(A.riscou)risca();if(A.fase)some(null);};
+}
+</script>
+<script type="text/plain" data-p="88i2-ferrugal-salas">/* ---------- V8.42d — FERRUGAL: AS QUATRO SALAS ----------
+   Igreja, casa da guilda, cantina e Casa do Turno, abertas pela porta da rua. Zona própria sob a
+   encosta, assada da prévia (assar.html?cena=salas). O campo GRADE é posto por ferramentas/ferrugal.py. */
+{
+  const C=V8.ferrugal,{mundo,LUG,ang}=C,hyp=Math.hypot,Z='salasferrugal',cx=1500,cz=-420,fy=-60,GRADE="AP1CAhYC9AECFgL0AQIWAvQBAhYC6AEBCgcSAjkTEBcFEQUDVwIICBICOBwDHAQLDgJWAwYKEAM4HAMcBAoPAlYXCAc3HgEGAgYCBQMGAQcBAxADVRkECTceAgUDBQMEBAUCBgICEANVJjceAgUDBQMGAgUCBgIDDwNVJjceAQYCBgIHAQYBBwEGBAEGBVUmNx4BBgIGAgcBBgEHAQYBBAYFVSY3HgIFAwUDBgIFAgYCBQMFAgZVEgQQNx4CBQMFAwYCBQIGAgUDDVUQCAo7DwINAQYCBgIHAQYBBwEGAQ9VEAgKOw8CDQEGAgYCBwEGAQcBBgEPVQ8KCTsPAg0CBQMFAwYCBQIGAgUDDVUPCgk7HgIFAwUDBgIFAgYCBQMOVA8KCjoeAQYCBgIHAQYBBwEGARBUDwoNNx4BBgIGAgcBBgEHAQYBEFQPCg03HgIFAwUDBgIFAgYCBQMOVA8KDTceAQYCBgIHAQYBBwEGARBUDwoNNx4CBQMFBAUCBQMFAgUDDlQPCg02IAEOAwwDDQIOVA8KDTZeVA8KDTZeVA8KDTZeVA8KDTZeVA8KDTZeVA8KDTZeVA8KDTZeVA8KDTZeVA8KDTYgAQ4DDAMNAg5UDwoIPB4CBQMFBAUCBQMFAgUDDlQPCgg8HgEGAgYCBwEGAQcBBgEQVA8KBz0eAgUDBQMGAgUCBgIFAw5UDwoHPR4BBgIGAgcBBgEHAQYBEFQPCgc9HgEGAgYCBwEGAQcBBgEQVA8KBz0eAgUDBQMGAgUCBgIFAw5UDwoHPQ8CDQIFAwUDBgIFAgYCBQMNVQ8KCDsQAg0BBgIGAgcBBgEHAQYBD1UPCgc8EAINAQYCBgIHAQYBBwEGAQ9VDwoHPB8CBQMFAwYCBQIGAgUDDVUPCgc8HwIFAwUDBgIFAgYCBQMGAQZVDwoHPR4BBgIGAgcBBgEHAQYBBwUDVQYBCAoHPR4BBgIGAgcBBgEHAQYBBQcDVQQFBgoHPR4CBQMFAwYCBQIGAgUDAwcDVQQFBwgIPR4CBQMFAwYCBQIGAgUDAwcDVQQFBwgIPR4BBgIGAgcBBgEHAQYBBwUDVQQFCQQKPhwDHAQbVgQFFz8ZBRwFGVcEBRc/GQUcBRlXBAUY7QEEBRjtAQQFHOkBBAUd6AEEBR3oAQQFHeSxAQQRCAIE5wEqDQPUASsMA9QBLAICAgICBNQBOtQBOtQBOtQBOtQBOtQBOtQBOtQBOtQBOtQBOmQqRjpkKkY6ZCpGOmQNBBlGOmQMBhhGOmQMBhMCA0Y6ZAwGEwIDRjpkDAUZRhMFAQQDAxdkKkYTBQEEAwMXZCpGFAMDAwMCGGQqRhUBBAIEAhhkKkY6ZCpGEhMVZCpGEhMVZCpGEhMVZClHDQMCExVkKUcMBQETFWQRAgYCDkcMGRVkEQIGAg5HDAYoZBECBgIORwgBAwYoZBECBgIORwgDAQYoYxICBgIORwgDAQYoYxICBgIORwgBAwYlAQJjEgIGAg5HDAYjaBICBgIORwwGImkSAgYCDkcIAQMGImoRAgYCDkcIAwEGIWsRAgYCDkcIAwEGImoRAgYCDkcIAQMGImoRAgYCDkcMBiNpEQIGAg5HCAEDBiJqEQIGAg5HCAEDBiJqKUcHBAEGImoqRgcEAQYiaipGCAEDBiJqIgIGRgwGImogBwNGDAYjaSAHA0YIAQMGImofBwRGCAMBBiJqHwcERggDAQYhax8HBEUNBiJqHwcERQ0GImofBgVGDAYjaSAEBkYIAQMGJWcqRggDAQYoZAcEAQQBAgEBAQISRggDAQYoZAUUEUYIAQMGKGQFFBFGDAYo1AEMGRXUAQwFARMV1AENAwITFdQBEhMV1AESExXUARITFdQBOtQBFQEEAgQCGNQBFAMDAwMCGNQBEwUBBAMDF9QBEwUBBAMDF9QBOtQBOtQBOtMBO9MBO9MBLAYJ0wEoDgXTASgPBNMBJxED1AElEgPTASYSA9QBJRID1AElEgPUASYRA9QBJw8E1AEoDAbUASsGCdQBOtQBOtQBOvke";
+  /* cada sala tem origem em (v0, -u0); d = lado de dentro da porta, y = para onde se olha ao entrar, s = rumo ao sair */
+  const SALAS={
+    igreja:{v0:0,u0:0,c:[-4.8,4.8,-13,9.5],d:[0,7.6],y:Math.PI,l:'adro',n:'Igreja dos Ofícios',sub:'a pedra que os mineiros deixaram em pé',e:'Entrar na igreja',a:0,f:24},
+    guilda:{v0:32,u0:0,c:[-9.5,9.5,-6,6],d:[-7.8,0],y:Math.PI/2,l:'guilda',n:'Casa da Guilda',sub:'doze cadeiras, uma balança',e:'Entrar na casa da guilda',a:7,f:21,x:'A guilda recebe das sete da manhã às nove da noite. A tranca é de ferro da casa.'},
+    cantina:{v0:0,u0:30,c:[-5.9,5.9,-3.9,3.9],d:[0,2.6],y:Math.PI,l:'cantina',n:'A Cantina',sub:'caldo para três turnos',e:'Entrar na cantina',a:5,f:24,x:'A cantina abre às cinco, com o primeiro turno.'},
+    turno:{v0:30,u0:30,c:[-4.9,4.9,-4.4,4.4],d:[0,3],y:Math.PI,l:'quadro',n:'Casa do Turno',sub:'quem desce, risca',e:'Entrar na Casa do Turno',a:0,f:24}};
+  ZONES[Z]={name:'Ferrugal, portas adentro',sub:'',fy,cx,cz};wallsByZone[Z]=[];
+  {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy:_f(zone,x,z);};}
+  const lo=(x,z)=>[cz-z,x-cx],mu=(u,v)=>[cx+v,cz-u],em=(s,x,z)=>mu(s.u0-z,s.v0+x);
+  const sala=()=>{const[u,v]=lo(player.pos.x,player.pos.z);for(const k in SALAS){const s=SALAS[k],x=v-s.v0,z=s.u0-u;if(x>s.c[0]-.6&&x<s.c[1]+.6&&z>s.c[2]-.6&&z<s.c[3]+.6)return k;}return null;};
+  const campo=C.campoDe(GRADE,270,280,-12,-12);
+  {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!==Z)return;const q=campo.bate(...lo(pos.x,pos.z),r);if(q){const w=mu(...q);pos.x=w[0];pos.z=w[1];}};}
+  /* a câmera fica entre as paredes e abaixo do forro da sala em que se está */
+  (V8.camZ=V8.camZ||{})[Z]=(x,z)=>{const k=sala();if(!k)return false;const s=SALAS[k],a=x-cx-s.v0,b=z-cz+s.u0;return a<s.c[0]+.35||a>s.c[1]-.35||b<s.c[2]+.35||b>s.c[3]-.35;};
+  (V8.camTeto=V8.camTeto||{})[Z]=()=>({igreja:7,guilda:4.3,cantina:2.9,turno:3.1})[sala()]||2.9;
+  /* ================= A OBRA ================= */
+  const raiz=new T3.Group();raiz.userData.keep=true;raiz.position.set(cx,fy,cz);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);
+  const U=C.novoU(0);U.rel.value=2;U.luz.value=1.5;U.noite.value=1;let O=null,fase=0;
+  const monta=()=>{if(fase)return C.salasPronta;fase=1;return C.salasPronta=(async()=>{await C.monta();const A=await __pacote('ferrugal-salas');if(!C.FT['pedra-c'])throw Error('sem fotos');O=await C.abre(A.obra,C.materiais(U,5.2),raiz);})().catch(e=>{console.error('Salas de Ferrugal',e);fase=0;});};
+  V8.obras.push({zona:Z,perto:()=>true,monta:()=>monta(),pronta:()=>!!O||!!C.erro});/* a passagem espera por ela, também em Continuar */
+  const luzes=[0,1,2].map(()=>{const l=new T3.PointLight(0xffb06a,0,12,1.5);l.userData.keep=true;raiz.add(l);return l;});
+  C.salas={SALAS,Z,sala,em,monta,campo,get obra(){return O;}};
+  /* ================= PORTAS ================= */
+  for(const k in SALAS){const s=SALAS[k],aberta=()=>{const h=dayCycle.hour;return h>=s.a&&h<s.f;};
+    const[x,z]=mundo(...LUG[s.l]);
+    addInteract('vila',x,z,2.6,s.e,async()=>{if(!aberta())return flashPrompt(s.x);await monta();if(!O||player.dead||player.zone!=='vila'||transitioning)return;ZONES[Z].name=s.n;ZONES[Z].sub=s.sub;const[a,b]=em(s,...s.d);teleport(Z,a,b,s.y);});
+    const[a,b]=em(s,...s.d);addInteract(Z,a,b,1.7,'Sair para a rua',()=>{const[u,v]=LUG[s.l],w=mundo(u,v);teleport('vila',w[0],w[1],ang(-1,0));});}
+  const ler=(k,x,z,r,t,f)=>{const[a,b]=em(SALAS[k],x,z);addInteract(Z,a,b,r,t,typeof f==='string'?()=>showDialogue(t.replace(/^(Ler|Ver|Abrir|Olhar|Puxar) /,'').replace(/^./,c=>c.toUpperCase()),f):f);};
+  const riscou=()=>C.turno&&C.turno.riscou;
+  /* ================= O QUE HÁ PARA LER ================= */
+  ler('igreja',2.7,-7.2,2,'Ler as lápides',()=>showDialogue('As lápides',riscou()?'Quatro nomes riscados e uma pedra lisa. Hoje há pó de giz no chão, embaixo da lisa, e ninguém varreu.':'Cinco pedras na parede. Quatro têm nome, e cada nome foi riscado com ferro, com cuidado, até sobrar só o sulco. A quinta está lisa. Não gastou: nunca foi escrita.'));
+  ler('igreja',0,-7.6,1.8,'Olhar o retábulo','Não há santo no meio. Há um veio de metal descendo a montanha, e nas alas a picareta e o malho cruzados. O veio desce mais do que a montanha. O entalhador continuou pela moldura.');
+  ler('guilda',5.6,-2.2,2.4,'Ver a maquete da serra','A serra em madeira, cortada ao meio para mostrar a galeria. Cada ano ganhou um pino de bronze. Os pinos param há onze anos, mas o buraco do pino seguinte já está furado.');
+  ler('guilda',2.4,1.1,1.8,'Olhar a balança','Os pratos estão vazios e não estão no mesmo nível. Um conselheiro deixou escrito embaixo: “não ajustar, foi conferida”.');
+  ler('guilda',-8,-3.4,2,'Abrir o livro de saídas','Data, turno, quantos desceram, quantos subiram. As duas colunas batem em todas as páginas. Numa delas o papel foi raspado, e o número por baixo ainda se lê contra a luz: cinco, zero.');
+  ler('cantina',3.2,1.5,1.8,'Olhar as cinco tigelas',()=>showDialogue('As cinco tigelas',riscou()?'As cinco tigelas estão viradas para baixo, secas. Alguém lavou as colheres. É a primeira vez em onze anos.':'Cinco lugares postos na mesa pequena, longe dos outros. O caldo está morno e ninguém o serviu agora. No fundo de cada tigela alguém riscou quatro traços com a ponta da faca, sem o quinto.'));
+  ler('turno',0,-3.2,2.2,'Ler o quadro dos turnos',()=>showDialogue('O quadro dos turnos',riscou()?'Seis filas de riscos, de quatro em quatro, cortados pelo quinto. A sétima, embaixo, continua com quatro. Mas o giz do parapeito está inteiro outra vez.':'Seis filas cheias de riscos de giz, de quatro em quatro, cortados pelo quinto: os turnos que desceram e voltaram. A sétima fila, embaixo, está separada das outras. Tem quatro riscos e nenhum corte. O giz no parapeito está gasto de um lado só, como se alguém riscasse de baixo para cima.'));
+  ler('turno',2.7,-1.7,1.7,'Abrir o livro de ponto','A mesma letra tremida em todas as linhas: entrou, saiu, entrou, saiu. Há onze anos, cinco nomes entram toda noite às dez. Na coluna da saída, o Agostinho escreveu “de folga”.');
+  ler('turno',-3.2,-2.7,1.5,'Puxar a corda do sino',()=>{if(typeof bellTone==='function')bellTone(110,2.2,.25);flashPrompt('O sino bate lá em cima. Na rua, alguém para para contar.');});
+  /* ================= TEMPO ================= */
+  let tt=0,ult=null;const lc=new T3.Vector3();
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const dentro=player.zone===Z;raiz.visible=dentro&&!!O;
+    if(dentro&&!O&&!fase)monta();/* quem carrega um jogo salvo aqui dentro */
+    if(!dentro){ult=null;if(!fase&&V8.ferrugalPronta&&player.zone==='vila'&&hyp(player.pos.x-C.F.x,player.pos.z-C.F.z)<90)monta();return;}
+    if(!O)return;tt+=dt;const k=sala();if(k&&k!==ult){ult=k;ZONES[Z].name=SALAS[k].n;ZONES[Z].sub=SALAS[k].sub;}
+    U.t.value=tt;camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));U.cam.value.copy(lc);
+    const px=player.pos.x-cx,pz=player.pos.z-cz,L=O.H.luz.map(l=>[l,hyp(l[0]-px,l[2]-pz)]).sort((a,b)=>a[1]-b[1]).filter(l=>l[0][3]>.6);
+    luzes.forEach((q,i)=>{const l=L[i]&&L[i][0];if(!l){q.intensity=0;return;}q.position.set(l[0],l[1],l[2]);q.distance=6+l[3]*2.6;q.intensity=10*l[3]*(.95+.05*Math.sin(tt*7+l[0]*3));});};
 }
 </script>
 <script type="text/plain" data-p="88j-aurelia">/* ---------- V8.41b — AURELIA, A IMPERIAL: A OBRA ----------
@@ -76024,7 +76079,7 @@ sistemas:{
         const d=performance.now()-a;lote=d<25?Math.min(12,lote+1):d>60?1:lote;}
       else if(V8.rotina.mapeiaUm(12)){renderer.shadowMap.needsUpdate=true;__carga.ensaio=[performance.now()-t0|0,L.length];return;}
       setTimeout(passo,16);};passo();}
-  const _as=applySave;applySave=function(...a){devolve();const r=_as(...a);/* o save acorda dentro de uma cidade que ainda não foi montada: entra pela passagem */if(player.zone==='vila'&&(V8.obras||[]).some(o=>!o.pronta()&&o.perto(player.pos.x,player.pos.z)))teleport('vila',player.pos.x,player.pos.z,player.yaw,true);return r;};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
+  const _as=applySave;applySave=function(...a){devolve();const r=_as(...a);/* o save acorda dentro de uma cidade que ainda não foi montada: entra pela passagem */if((V8.obras||[]).some(o=>(o.zona||'vila')===player.zone&&!o.pronta()&&o.perto(player.pos.x,player.pos.z)))teleport(player.zone,player.pos.x,player.pos.z,player.yaw,true);return r;};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
   const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on)__carga.fundo=true;if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
   /* a criação fechou sem começar: o foco volta para o menu */
@@ -76042,7 +76097,7 @@ sistemas:{
   __carga.fim.push(()=>setTimeout(quadros,3000));
   /* o chão fino do lugar está pronto? cada estrada monta o seu em fila */
   const FILAS=()=>[V8.celulas,V8.celulasNO,V8.celulasNE,V8.celulasW,V8.celulasU];const falta=()=>FILAS().reduce((s,e)=>s+(e?(e.fila||0)+(e.pend?1:0):0),0);
-  const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=zone==='vila'?(V8.obras||[]).filter(o=>!o.pronta()&&o.perto(x,z)):[];
+  const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=(V8.obras||[]).filter(o=>(o.zona||'vila')===zone&&!o.pronta()&&o.perto(x,z));
     const[n,s,f]=destino(zone,x,z),D=V8_TELAS.dicas;let d;do d=Math.random()*D.length|0;while(d===ult);ult=d;pq('.foto').style.backgroundImage=f?'url('+f+')':'none';pq('h1').textContent=n;pq('h2').textContent=s;pq('p').textContent=D[d];pk=.12;chama(0);PS.classList.add('on');
     let pos=0,maior=1,ant=t0,meio=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
       let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?40000:9000))){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}

@@ -20,7 +20,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
-| Ferrugal | 3, cidade e mina no jogo desde 22/12 | fase 4: interiores, turnos e noite |
+| Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | 4, interiores, maré, noite e som, em prévia no branch `cidades/salmoura-lacustre` | Felipe aprovar a fase 4 e o download de quatro gravações |
@@ -99,7 +99,7 @@ Falta na fase 5:
 | 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
 | 2 | Rua das oficinas, portal e boca da mina com material final | Feita, aprovação automática |
 | 3 | Três terraços, fundições, mercado, guilda, igreja | **No jogo desde 22/12** |
-| 4 | Mina, oficinas, gente, turnos, noite | Mina, moradores e luz da noite no jogo; interiores e turnos por fazer |
+| 4 | Mina, oficinas, gente, turnos, noite | Mina, moradores e luz da noite no jogo; igreja, guilda, cantina e Casa do Turno abertas; gente dentro delas e turnos por fazer |
 | 5 | Auditoria | Por fazer |
 
 Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.

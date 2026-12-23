@@ -41,8 +41,6 @@
       if(o.visible&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(p));}};
   /* ================= LUGARES ================= */
   const em=(n,r,t,f,o)=>{const[x,z]=mundo(...LUG[n]);addInteract('vila',x,z,r,t,f,o);};
-  em('quadro',2.4,'Ler o quadro dos turnos',()=>showDialogue('O quadro dos turnos','Seis filas cheias de riscos de giz, de quatro em quatro, cortados pelo quinto: os turnos que desceram e voltaram. A sétima fila, embaixo, está cercada de vermelho. Tem quatro riscos e nenhum corte. Ao lado, cinco nomes que ninguém apaga, e a letra não é do Agostinho. O giz no parapeito está gasto de um lado só, como se alguém riscasse de baixo para cima.'));
-  em('cantina',2.6,'As cinco tigelas',()=>showDialogue('As cinco tigelas','Cinco tigelas no balcão da cantina, separadas das outras. Estão limpas e ainda mornas, de boca para cima. No fundo de cada uma alguém riscou quatro traços com a ponta da faca, sem o quinto.'));
   em('portal',3,'Ouvir atrás do portal',()=>showDialogue('A mina velha','A porta está fechada por fora, com barras novas em ferro velho. Do outro lado não vem som nenhum. É isso que incomoda: em Ferrugal, até a pedra bate.'));
   /* ================= TEMPO ================= */
   let tt=0,un=0;const olho=new THREE.Vector3(1e9,0,0),lc=new THREE.Vector3();

@@ -34,7 +34,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Ferrugal | nada: a cidade e a mina estão no jogo; os interiores são o próximo passo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
+| Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | a fase 4 (interiores, maré, noite e som); baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
@@ -42,6 +42,28 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
+
+## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
+
+O jogo inteiro está em torno de **33%**. Sem contar a recriação total, o mundo está em **48%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
+
+| Frente | Peso | Pronto | O que segura |
+|---|---|---|---|
+| Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
+| Cidades | 25 | 62% | a média das sete |
+| – Aurelia | | 85% | interiores, fonte, auditoria |
+| – Ferrugal | | 80% | turnos, auditoria |
+| – Ukhumar | | 65% | interiores, noite |
+| – Derradeira | | 60% | fase 4 |
+| – Salmoura | | 60% | tudo em prévia, fora do jogo |
+| – Hrafnvik | | 55% | em prévia, pesada |
+| – Aldermere | | 30% | só a Rua do Sal |
+| Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
+| Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
+| Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
+| Telas | 5 | 85% | controle de verdade e luta de chefe |
+| Montanhas | 5 | 30% | rocha, neve e degelo |
+| Som | 5 | 10% | só o mapa sonoro |
 
 ## Onde está cada frente (22/12, 23h50)
 
@@ -108,10 +130,11 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
    - **Falta:** casas sem interior; `ferramentas/assados` precisa ser refeito se o relevo da ilha mudar; o musgo alaranjado da estrada na chegada; a fonte, que na prévia aprovada tem seis bicas correndo e no jogo está toda seca até o fim da missão.
    **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. Falta a fase 4.
    **Ferrugal, a da Forja: no jogo desde 22/12, noite.** Cidade inteira e a mina, com a missão do Turno Perdido. Fotos em `previas/ferrugal-no-jogo/`.
-   - **Como se refaz:** `python3 ferramentas/servidor.py`, abrir `/previas/ferrugal/trecho/assar.html` (e `?cena=fundo` para a mina), depois `python3 ferramentas/ferrugal.py` e `python3 build.py`. `16c` e `88g` são gerados: editar `ferramentas/ferrugal*.{py,js}`. Refazer se o relevo da ilha mudar.
+   - **Como se refaz:** `python3 ferramentas/servidor.py`, abrir `/previas/ferrugal/trecho/assar.html` (`?cena=fundo` para a mina, `?cena=salas` para os interiores), depois `python3 ferramentas/ferrugal.py` e `python3 build.py`. `16c` e `88g` são gerados: editar `ferramentas/ferrugal*.{py,js}`. Refazer se o relevo da ilha mudar.
    - **Medido no M1, na bateria, 11h, 1920×1080:** 21 a 28 ms por quadro em seis pontos (36 a 47 FPS); sem a cidade, 21 ms. A cidade carrega em 7 s. Noite e mina sem FPS medido.
    - **Conferido:** 25 lugares alcançáveis a pé; rota dos moradores; mina, luta em duas fases e o quinto risco; salvar dentro da mina e continuar.
-   - **Falta:** interiores (`salas.js` da prévia já tem igreja, guilda, cantina e Casa do Turno); toldo do mercado muito preto à noite; pedra solta junto à estrada na chegada.
+   - **Salas (`88i2-ferrugal-salas.js`):** igreja, casa da guilda, cantina e Casa do Turno abrem pela rua, com horário e coisas para ler. 19 a 23 ms por quadro. Todas as leituras alcançáveis a pé; salvar na cantina e continuar funciona.
+   - **Falta:** gente dentro das salas; oficinas e casas fechadas; toldo do mercado muito preto por baixo à noite; auditoria.
    Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas (as falas já citam a fonte nova).
 6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.

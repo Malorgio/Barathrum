@@ -1,9 +1,9 @@
 <!DOCTYPE html><meta charset=utf8><title>Assar Ferrugal</title>
 <!-- Monta a cidade uma vez, contra o relevo da ilha, e manda para ferramentas/servidor.py o pacote que o jogo carrega.
-     atual-ilha.json e longe-ilha.json: o chão da ilha sem a cidade, tirado do jogo. ?cena=fundo assa a mina velha. -->
+     atual-ilha.json e longe-ilha.json: o chão da ilha sem a cidade, tirado do jogo. ?cena=fundo assa a mina velha; ?cena=salas, os quatro interiores. -->
 <script type=module>
 window.ILHA=1;window.LOG=[];addEventListener('error',e=>LOG.push(e.message));addEventListener('unhandledrejection',e=>{LOG.push(String(e.reason&&e.reason.stack||e.reason));window.PRONTO=1;});
-const CEN=new URLSearchParams(location.search).get('cena')||'cidade',NOME=CEN==='cidade'?'ferrugal':'ferrugal-mina',P=await import('./trecho.js'),T=P.THREE,t0=performance.now();
+const CEN=new URLSearchParams(location.search).get('cena')||'cidade',NOME={cidade:'ferrugal',fundo:'ferrugal-mina',salas:'ferrugal-salas'}[CEN],P=await import('./trecho.js'),T=P.THREE,t0=performance.now();
 await P.monta(CEN,320,180);const Q=P.Q,tempo={monta:Math.round(performance.now()-t0)};
 /* ---------- juntar: o que não troca de detalhe vai em quadras de 32 m; a rocha também ---------- */
 const giro=new Map();P.GIRA.forEach(([g],i)=>giro.set(g,i));const S=[],G=new Map(),CQ=32,sem=new Set(['preto']);
@@ -31,7 +31,7 @@ const GZ=new Uint8Array(await new Response(new Blob([geo]).stream().pipeThrough(
 const H={V:VT,I:IT,B,gira:P.GIRA.map(([g,w,f,k])=>({p:g.position.toArray().map(x=>+x.toFixed(3)),w,f,k:k||''})),luz:P.LZ.map(l=>l.slice(0,5).map(x=>+(+x||0).toFixed(2))),fumo:(window.FUMACA||[]).map(l=>l.map(x=>+(+x).toFixed(2))),gz:GZ.length};
 const manda=(n,b)=>fetch('/salva/'+n,{method:'POST',body:b}),hj=new TextEncoder().encode(JSON.stringify(H)),cb=new Uint8Array(4);new DataView(cb.buffer).setUint32(0,hj.length,true);await manda(NOME+'.bin',new Blob([cb,hj,GZ]));
 /* ---------- colisão: célula de 20 cm ---------- */
-const CE=.2,R=CEN==='cidade'?{u0:-42,v0:-70,w:780,h:680}:{u0:-6,v0:-22,w:580,h:460},GR=new Uint8Array(R.w*R.h);
+const CE=.2,R=CEN==='cidade'?{u0:-42,v0:-70,w:780,h:680}:CEN==='salas'?{u0:-12,v0:-12,w:270,h:280}:{u0:-6,v0:-22,w:580,h:460},GR=new Uint8Array(R.w*R.h);
 if(CEN==='cidade'){const TD=['patio','prat','merc','guilda'].map(k=>Q.NIVEIS.find(n=>n.id===k).p);for(let j=0;j<R.h;j++)for(let i=0;i<R.w;i++){const u=R.u0+(i+.5)*CE,v=R.v0+(j+.5)*CE;let c;
   if(Q.nivel(u,v)||Q.subida(u,v)||u>49&&(Math.abs(v+4)<3||Math.abs(v+55.5)<2.4))c=P.solido(u,v);else{let d=99;for(const p of TD)d=Math.min(d,Q.distPol(p,u,v));c=u<-28&&Math.abs(v-6.5)<9?(u>-36?P.ocupa(u,v):0):d<2.4?1:0;}GR[j*R.w+i]=c?1:0;}}
 else{const AL=new Int16Array(R.w*R.h);for(let j=0;j<R.h;j++)for(let i=0;i<R.w;i++){const u=R.u0+(i+.5)*CE,v=R.v0+(j+.5)*CE,k=j*R.w+i;AL[k]=Math.round((P.chaoY(u,v)||0)*100);GR[k]=P.solido(u,v)?1:0;}for(let k=AL.length-1;k>0;k--)AL[k]-=AL[k-1];const z=new Uint8Array(await new Response(new Blob([AL.buffer]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());await manda(NOME+'-chao.bin',z);window.CHAO=z.length;}

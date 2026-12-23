@@ -56,10 +56,11 @@ a = t(a, 'uniform float t,n;varying vec2 vQ;varying vec3 vK;varying float vS;', 
 o = le('ferramentas/ferrugal-obra.js'); o = t(o, '/*MATERIAIS*/', rec(m)); o = t(o, '/*AR*/', rec(a))
 open('src/v8/88g-ferrugal.js', 'w', encoding='utf8').write(o)
 # ---------- pacotes ----------
-for d, b in (('ferrugal-nova', 'ferrugal'), ('ferrugal-mina', 'ferrugal-mina')):
+for d, b in (('ferrugal-nova', 'ferrugal'), ('ferrugal-mina', 'ferrugal-mina'), ('ferrugal-salas', 'ferrugal-salas')):
     os.makedirs('assets/' + d, exist_ok=True); shutil.copy('ferramentas/assados/' + b + '.bin', 'assets/' + d + '/obra.bin')
 for f in glob.glob('previas/ferrugal/trecho/tex/*.jpg'): shutil.copy(f, 'assets/ferrugal-nova/')
-G = le('src/v8/88i-ferrugal-galeria.js'); g = b64('ferramentas/assados/ferrugal-mina-grade.bin')
-G2 = re.sub(r'const GRADE="[^"]*"', 'const GRADE="' + g + '"', G)
-if G2 != G: open('src/v8/88i-ferrugal-galeria.js', 'w', encoding='utf8').write(G2)
+for q, b in (('88i-ferrugal-galeria', 'mina'), ('88i2-ferrugal-salas', 'salas')):
+    q = 'src/v8/' + q + '.js'; G = le(q); g = b64('ferramentas/assados/ferrugal-' + b + '-grade.bin')
+    G2 = re.sub(r'GRADE="[^"]*"', 'GRADE="' + g + '"', G)
+    if G2 != G: open(q, 'w', encoding='utf8').write(G2)
 print('16c', len(s) // 1024, 'KB; 88g', len(o) // 1024, 'KB; luzes', len(luz))
