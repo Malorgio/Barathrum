@@ -1,6 +1,6 @@
 # Arredores de Aldermere
 
-Prévia 3D em que se anda, fora do jogo: não toca em `src/v8` nem em `build.py`. **Espera a aprovação de Felipe.** Fotos em `fotos/`, 1440×900.
+Prévia 3D em que se anda, fora do jogo: não toca em `src/v8` nem em `build.py`. **Aprovada por Felipe em 22/12/2026.** Ainda não está no jogo. Fotos em `fotos/`, 1440×900.
 
 ## O que tem
 
@@ -47,7 +47,7 @@ MacBook Air M1, 1440×900 com nitidez 1,25, na bateria, carga do sistema perto d
 - Grão da serra liso ao longe e cume pontudo, como na grade do mapa.
 - A ponte não se atravessa por cima. Sem som e sem noite: «Trigo alto à noite» ainda é só o campo.
 
-## Decisão a confirmar
+## Decisão aprovada em 22/12/2026
 
 **O rio some numa boca de pedra.** No mapa aprovado ele cruza para oeste, mas ali o relevo sobe 87 m e o vale não tem saída. Aqui ele desce da serra a leste, passa pelo moinho e pelo vau e entra no morro em (-207, 152). O mapa da fase 1 não foi mudado.
 
