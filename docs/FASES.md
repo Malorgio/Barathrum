@@ -21,6 +21,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Chefes | Gundar em andamento, nas branches `combate/chefes` e `combate/chefes-copia-2312` | Felipe aprovar a prévia; um chefe por vez |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo; na branch `roupas/povos` | vestir Derradeira; Hrafir espera Hrafnvik entrar |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
+| Vila do Nevoeiro e mosteiro | 1 e 2, e a versão leve da 3, em prévia, na branch `cidades/nevoeiro-mosteiro` | resto da fase 3: abrir o relevo e pôr no jogo |
+| Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
@@ -52,6 +54,8 @@ O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos d
 
 ## 2. A ilha
 
+Mapa com zoom, fora do jogo: `previas/ilha-zoom/mapa.html`, feito em 23/12. Refazer os dados quando o relevo ou as estradas mudarem.
+
 Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COLOSSAL.md](MAPA-COLOSSAL.md).
 
 | Fase | O que entra | Estado |
@@ -68,7 +72,7 @@ Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das c
 
 Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. cidade completa; 4. interior, gente, rotina e noite; 5. auditoria. A cidade velha só sai do jogo quando a nova estiver pronta, para nenhuma missão ficar sem dono.
 
-### Aldermere, a Vila do Nevoeiro
+### Aldermere, a das Torres
 [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md) · `previas/vila-nevoeiro/` · nada no jogo
 
 | Fase | O que entra | Estado |
@@ -80,6 +84,26 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 | 5 | Auditoria | Por fazer |
 
 Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
+
+### Vila do Nevoeiro e mosteiro dos escribas
+[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · branch `cidades/nevoeiro-mosteiro` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
+| 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
+| 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Redução feita em prévia, 23/12 (de 29 para 37 quadros por segundo antes dos últimos acertos; confirmar com o computador livre); relevo e encaixe no jogo autorizados em 23/12, por começar: roteiro em `VILA-MOSTEIRO.md` |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
+| 5 | Auditoria | Por fazer |
+
+### Lagoa da Revelação, começo do jogo
+[COMECO-NO-VALE.md](COMECO-NO-VALE.md) · [LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md) · `previas/lagoa-no-vale/` · nada no jogo
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 a 4 | Lago refeito: abertura, andar, horas, o afogado acorda | em prévia |
+| Lugar | Vale Afogado, trilha até a portaria, luz do mosteiro como guia; Seu Tomé espera no largo (decidido em 23/12) | em prévia, 23/12 |
+| 5 | Auditoria, redução de peso, FPS e encaixe | depois ou junto da Vila do Nevoeiro |
 
 ### Aurelia, a Imperial
 [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) · `previas/sete-selos-roma/` (a pasta ainda tem o nome antigo) · fotos no jogo em `previas/aurelia-no-jogo/`

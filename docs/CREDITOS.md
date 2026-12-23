@@ -137,6 +137,10 @@ Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 - [brown_mud_leaves_01](https://polyhaven.com/a/brown_mud_leaves_01)
 
+## Prévia da Vila do Nevoeiro e do mosteiro
+
+`previas/nevoeiro-mosteiro/` não traz textura nova. Reaproveita, por caminho relativo, arquivos já creditados aqui, todos Poly Haven, CC0: os de Ferrugal (`previas/ferrugal/trecho/tex/`), `riet_01` de Salmoura, `sandstone_blocks_05`, `sandstone_blocks_08` e `rough_plaster_brick_04` de Aurelia, e o chão, o ramo e a casca da ilha (`assets/ilha/`). O tecido das bancas e a folha das árvores são desenhados por código. As pessoas são os corpos da prévia de Ferrugal, só para escala.
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Barba, roupa, cor e combinação das expressões são do Barathrum.
@@ -266,3 +270,15 @@ Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, us
 ## Texturas das armas, escudos e armaduras
 
 `assets/textures/item_madeira.jpg` e `item_ferro.jpg`: detalhe de matéria montado a partir de fotos CC0 que já estavam no repositório (madeira, basalto, pedra e ferro das cidades, `rough_wood` da Poly Haven e `Fabric087` do ambientCG). Origem anotada em `previas/itens/LEIA.md`, na branch `itens/concept`.
+### Lago da Revelação (Freesound, CC0 1.0; só na prévia, em `previas/lago-da-revelacao/sons`)
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| chuva | [180723 Rain, on water lake, modulating light to med, cottage ONTARIO.flac](https://freesound.org/people/TRP/sounds/572429/) | TRP |
+| pinho | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP |
+| trovao | [230405 Thunder DRY rolling crash big cracks distortion mic overload, roof, EM272s, Toronto 7am](https://freesound.org/people/TRP/sounds/717844/) | TRP |
+| trovao2 | [Rolling thunder muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574384/) | TRP |
+| trovao3 | [Rolling thunder low muffled ms 77mel 190903.flac](https://freesound.org/people/TRP/sounds/574385/) | TRP |
+| trovao4 | [THUN_RGleeson_Weather dry thunder distant_STE004](https://freesound.org/people/roisin.gleeson/sounds/844680/) | roisin.gleeson |
+| fogo | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
+| passo e corre | [Footsteps_Mountain_Boots_Gravel_Mono.wav](https://freesound.org/people/Nox_Sound/sounds/556002/) | Nox_Sound |

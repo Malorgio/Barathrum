@@ -1,5 +1,7 @@
 # Aldermere, A Vila do Nevoeiro · fase 1 (concept e planta)
 
+> 23/12/2026: por decisão de Felipe, a Vila do Nevoeiro é um lugar à parte, no cruzamento das estradas, e Aldermere passa a ser "a das Torres". A planta de Aldermere continua como está neste documento; onde ele diz "Vila do Nevoeiro", leia Aldermere. Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
+
 Proposta para aprovação. **Nada daqui está no jogo.** A prévia fica em `previas/vila-nevoeiro/`: `index.html` (cena), `planta.html` (planta e cortes) e `planta.js` (todas as medidas; cena, desenho e contas leem daqui).
 
 Nome oficial, por ordem do Felipe em 22/12/2026: **Aldermere, A Vila do Nevoeiro**. Aldermere vai no mapa e no letreiro; "Vila do Nevoeiro" e "a vila" são o nome popular. Barathrum é a província, e a igreja é a **Igreja de St. Cuthbert** ("catedral", neste documento, descreve o porte do prédio, não o nome). A troca no jogo está na branch local `nomes/cidades-e-som` (`docs/NOMES.md`), não nesta.
