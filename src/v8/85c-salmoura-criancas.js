@@ -6,7 +6,7 @@
   const G=V8.GENTE,S=V8.salmoura,OX=S.OX;
   /* casa de cada uma, pelo índice em S.casas (o mesmo da rotina): fumeiro do Severo, Domitila, velas da Ifigênia */
   const CASA={dico:1,tilde:13,ivo:10};
-  const LUGAR=[[OX+1.6,2250.5],[OX+8.2,2268],[OX+6.6,2284],[OX-4,2242.2],[OX+10.4,2245],[OX+5.4,2258.5],[OX+5.9,2290]];
+  const LUGAR=[[-34,60],[-19,68],[4,74],[-33,77],[-40,64],[-3,85],[-45,67]].map(([u,v])=>{const p=S.pisa(u,v);return[OX+p[0],S.OZ+p[1]];});
   const VEZ={dico:0,tilde:2,ivo:4};
   const _vs=villagerSchedule;villagerSchedule=function(v){if(!v.salKid)return _vs(v);
     const h=dayCycle.hour,nevoa=weather.kind==='nevoa'&&weather.cur.fog>.0105,q=S.portas[CASA[v.p]];

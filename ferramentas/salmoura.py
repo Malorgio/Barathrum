@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Leva a Salmoura aprovada (previas/salmoura) para o jogo.
 Antes: python3 ferramentas/servidor.py e abrir /previas/salmoura/cidade/assar.html, que grava ferramentas/assados/salmoura*.
-Gera src/v8/85-salmoura.js (planta e colisão). A obra (88c) é o passo seguinte. Nunca editar os gerados à mão."""
+Gera src/v8/85-salmoura.js (planta e colisão) e src/v8/88c-salmoura.js (obra). Nunca editar os gerados à mão."""
 import json, os, re, shutil
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 le = lambda p: open(p, encoding='utf8').read()
@@ -51,8 +51,8 @@ def curto(o):
 mol = le('ferramentas/salmoura-planta.js')
 for k, v in (('/*MODULOS*/', corpo), ('/*SOLIDOS*/', json.dumps(curto(sol), ensure_ascii=False, separators=(',', ':')))):
     assert mol.count(k) == 1, k; mol = mol.replace(k, v)
-os.makedirs('ferramentas/saida', exist_ok=True)
-open('ferramentas/saida/85-salmoura.js', 'w', encoding='utf8').write(mol)
+shutil.copy('ferramentas/salmoura-obra.js', 'src/v8/88c-salmoura.js')
+open('src/v8/85-salmoura.js', 'w', encoding='utf8').write(mol)
 os.makedirs('assets/salmoura-nova', exist_ok=True); shutil.copy('ferramentas/assados/salmoura.bin', 'assets/salmoura-nova/obra.bin')
 for f in os.listdir(B + 'trecho/tex'):
     if f.endswith('.jpg'): shutil.copy(B + 'trecho/tex/' + f, 'assets/salmoura-nova/')

@@ -8,7 +8,7 @@
 {
   const S=V8.salmoura,C=V8.capela;
   if(S&&S.capela&&C&&V8.naCapela){
-  const{x:CX,z:CZ,ry}=S.capela,cs=Math.cos(ry),sn=Math.sin(ry),hyp=Math.hypot,R=Math.random,W=6.4,D=10,YC=-5.68,AG=V8.sul.LAGO.y;
+  const{x:CX,z:CZ,ry}=S.capela,cs=Math.cos(ry),sn=Math.sin(ry),hyp=Math.hypot,R=Math.random,W=6.4,D=10,YC=-5.58,AG=V8.sul.LAGO.y;
   const L=(u,v)=>[CX+u*cs+v*sn,CZ-u*sn+v*cs],LU=(x,z)=>{const dx=x-CX,dz=z-CZ;return[dx*cs-dz*sn,dx*sn+dz*cs];};
   const NOME='A que chamam de Acidente',ID='acidente',TAB=46;
   const NOMES=['Teodoro Três-Cascos','Graciana Pavio','Lúcia, nove anos','Amâncio da Rede','Joaquina Sal','Firmo','Rita Linha-Curta','Clemente','Antônia Fumaça','Nuno do Remo','Zélia','Bartolomeu, que sabia nadar','Isaura','Matias Torto','Celeste','Josué'];
@@ -24,7 +24,7 @@
 
   /* ---- as velas: um abafador de pano molhado cobre a que ela apaga ---- */
   const abM=new THREE.MeshStandardMaterial({color:0x1a1d1b,roughness:.95});
-  const abaf=[-.55,-.36,-.18,0,.2,.38,.56].map((u,i)=>{const[x,z]=L(u,-4.45+(i%2?.08:-.06)),m=new THREE.Mesh(new THREE.ConeGeometry(.045,.3,7),abM);m.position.set(x,YC+1.17+.14,z);m.visible=false;scene.add(m);return m;});
+  const abaf=[-.55,-.36,-.18,0,.2,.38,.56].map((u,i)=>{const[x,z]=L(u,-3.7+(i%2?.08:-.06)),m=new THREE.Mesh(new THREE.ConeGeometry(.045,.3,7),abM);m.position.set(x,YC+.32+.14,z);m.visible=false;scene.add(m);return m;});
   const poeVelas=()=>{for(let i=0;i<7;i++)abaf[i].visible=!A.velas[i]&&i!==3;};
   const apaga=()=>{const l=[];for(let i=0;i<7;i++)if(A.velas[i]&&i!==3)l.push(i);if(!l.length)return;A.velas[l[(R()*l.length)|0]]=0;poeVelas();const n=6-apagadas();flashPrompt(n?'Uma vela apagou. Restam '+n+'.':'A última vela apagou.');};
   const reacende=()=>{for(let i=0;i<7;i++)if(i!==3)A.velas[i]=1;poeVelas();bellTone(196,1.2,.12);flashPrompt('As velas acendem de novo na sua chama. Ela perde o passo.');if(A.e)A.e.st.lento=2.5;};
@@ -101,8 +101,8 @@
   const le=()=>{const e=A.e;if(!e||A.fase!==2||A.nomeCool>0)return;A.nomeCool=7;A.lidos++;const n=NOMES[(A.lidos*7)%NOMES.length];
     tiraTabuas(6);e.st.m='para';e.st.tm=2.6;e.hitDone=true;damageEnemy(e,Math.round(e.maxHp*.07),0);
     showDialogue('Você lê em voz alta','“'+n+'.” Uma tábua solta das costas dela e boia. Ela para, como quem ouviu chamar e não sabe de onde.');};
-  for(const s of[-1,1]){const[x,z]=L(s*2.05,1.0);addInteract('vila',x,z,1.5,'Ler um nome em voz alta',le,{cond:()=>!!A.e&&A.fase===2&&A.nomeCool<=0});}
-  {const[x,z]=L(0,-3.85);addInteract('vila',x,z,1.4,'Reacender as velas',reacende,{cond:()=>!!A.e&&apagadas()>0&&V8.tocha&&V8.tocha()});}
+  for(const s of[-1,1]){const[x,z]=L(s*1.4,1.0);addInteract('vila',x,z,1.4,'Ler um nome em voz alta',le,{cond:()=>!!A.e&&A.fase===2&&A.nomeCool<=0});}
+  {const[x,z]=L(0,-2.2);addInteract('vila',x,z,1.3,'Reacender as velas',reacende,{cond:()=>!!A.e&&apagadas()>0&&V8.tocha&&V8.tocha()});}
 
   /* ---- quando ela sobe ---- */
   let acc=0,dica=0;const _us=updateSystems;updateSystems=function(dt){_us(dt);while(lixo.length){const e=lixo.pop(),i=enemies.indexOf(e);if(i>=0)enemies.splice(i,1);}

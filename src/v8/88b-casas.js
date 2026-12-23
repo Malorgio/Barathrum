@@ -16,7 +16,7 @@
   const JAN=[0,1,2].map(()=>{const m=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true});m.userData.v8a=true;return m;}),vidro=k=>{const g=new THREE.PlaneGeometry(.60,.74,4,5),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i)/.3,y=p.getY(i)/.37,f=Math.exp(-(x*x*.8+(y+.45)*(y+.45)*1.1)),m=.18+1.0*f;c.push(m,m*mix(.36,.56,f),m*mix(.07,.20,f));}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g;};
   {const t0=V8.tickPoderes,APAGA=[21.3,23,99];V8.janelas=JAN;V8.tickPoderes=function(dt){t0(dt);if(player.zone!=='vila')return;const h=dayCycle.hour,n=performance.now()*.001;JAN.forEach((m,k)=>{const no=ss(16.6,18.6,h)+ss(7.2,5.8,h),sono=k<2?(h>12?ss(APAGA[k]+.15,APAGA[k],h):ss(4.6+k*.3,5.1+k*.3,h)):1,tr=.93+.05*Math.sin(n*7.3+k*2)+.02*Math.sin(n*17+k);m.color.setScalar(.055+clamp(no,0,1)*sono*.44*tr);});};}
   const SOMB=[];V8.casaConta={};
-  CASAS.concat(V8.salmoura.casas).forEach((c0,ix)=>{YF=c0.y??null;
+  CASAS.forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
     const[of,PIS,BASE,TETO]=c0.id&&!c0.antiga?[c0.id,...NOVA[c0.id]]:VELHA[CX+'_'+CZ]||['casa',1,'cal','palha'],morta=of==='morta',tom=TOM[ix%TOM.length];V8.casaConta[of]=(V8.casaConta[of]||0)+1;
     const mundo=(x,z)=>[CX+x*co+z*si,CZ-x*si+z*co];let FL=-99,MN=99;for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const h=h_(...mundo((i/6-.5)*W,(j/6-.5)*D));FL=Math.max(FL,h);MN=Math.min(MN,h);}if(YF===null){const[a,b]=mundo(-W/4,D/2+.6);FL=Math.max(h_(a,b)+.24,FL-.50);}if(YF!==null)FL=YF; /* em Salmoura a casa segue no nível dela (c.y); só o que fica fora pisa a tábua */c0.FL=FL;
