@@ -24,7 +24,7 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 | Etapa | O que entra | Estado |
 |---|---|---|
 | 1 | **Obrigatória antes de tudo:** tabela com todos os itens do jogo: onde está, quem usa, quem vende, estado visual, e o destino (manter, remodelar, trocar, tirar) | Feita em 23/12: [AUDITORIA-ITENS.md](AUDITORIA-ITENS.md), com 283 objetos em 30 pranchas na branch `itens/concept` |
-| 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | No jogo em 23/12 (branch `roupas/povos`): `41-armaria.js` e `89ra-empunha.js`. Falta: golpe pesado ainda passa baixo e com a mão esquerda solta |
+| 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | No jogo em 23/12 (branch `roupas/povos`): `41-armaria.js` e `89ra-empunha.js`. Golpe de duas mãos refeito em 23/12: sobe ao ombro, passa pela frente, as duas mãos no cabo; o do inimigo chega junto com o dano |
 | 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Seis no jogo em 23/12 (`41b-armadura.js`) |
 | 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | 26 armaduras no jogo em 23/12, cinco novas (lamelar, linotórax, avental do Quinto, colete de cordame, traje da vigília). Falta: peça saqueada folgada e barulhenta |
 | 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Por fazer |

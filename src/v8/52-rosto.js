@@ -33,7 +33,7 @@
       if(o.hurtT>0)ex=['dor',1];else if(o.atkT>0)ex=ini?['grito',.9]:['raiva',.9];else if(ini)ex=['raiva',.55];else if(o.scared||o.fleeing||o.fear>.5)ex=['medo',.9];else if(k.spec8&&k.spec8.humor)ex=[k.spec8.humor,.55];else if(weather.cur.rainAmt>.25&&player.zone==='vila')ex=['frio',.5];else ex=[['','triste','cansaco','desprezo',''][Math.floor(((k.spec8&&k.spec8.seed)||0)*97)%5],.35];
       if(fa&&V8.falaExp)ex=V8.falaExp;
       let a=Math.atan2(dx,dz)-g.rotation.y;a-=6.2831853*Math.round(a/6.2831853);const ol=Math.abs(a)<1.1&&(ini||fa?d<7:o.olhaT>0&&d<9);
-      rosto(k,{exp:ex,fala:fa&&V8.falaT>0,olha:ol,olhaX:ol?clamp(a*1.1,-.8,.8):0,dir:k.tool||k.sword?1:.1,esq:k.shield&&k.shield.visible?1:.1},D);}
+      rosto(k,{exp:ex,fala:fa&&V8.falaT>0,olha:ol,olhaX:ol?clamp(a*1.1,-.8,.8):0,dir:k.tool||k.sword?1:.1,esq:k.shield&&k.shield.visible||k.em&&Math.max(k.em.duas||0,k.em.arco||0)>.3?1:.1},D);}
     if(V8.falaT>0)V8.falaT-=D;};
   /* quem fala mexe a boca pelo tempo da frase */
   const _sd=showDialogue;showDialogue=function(n,t){_sd(n,t);const q=String(t||''),v=villagers.find(v=>v.name===n)||villagers.filter(v=>v.k&&v.k.g.visible).sort((a,b)=>a.k.g.position.distanceToSquared(player.pos)-b.k.g.position.distanceToSquared(player.pos))[0];V8.falando=v;V8.falaT=clamp(q.length*.055,1,9);};
