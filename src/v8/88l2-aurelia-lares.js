@@ -21,7 +21,7 @@
       s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aC,aV;attribute float aD;varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;').replace('#include <begin_vertex>','#include <begin_vertex>\nwC=aC;wV=aV;wD=aD;vW=(modelMatrix*vec4(position,1.)).xyz;vT=uv;');
       let f=s.fragmentShader.replace('#include <common>',`#include <common>
 varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform sampler2D tB,tR,tN;uniform vec4 uP[4],uJ[3];uniform vec3 uC[4],uDia,uAmb,uSol,uSolC;uniform float uJz;`)
-       .replace('#include <map_fragment>',modo===3?'diffuseColor.rgb*=wC.rgb;':`vec4 bt=texture2D(tB,vT);${modo===2?'diffuseColor.rgb*=bt.rgb*wC.rgb;':'diffuseColor.rgb*=bt.rgb*bt.rgb*wC.rgb;'}{float g=texture2D(tN,vW.xz*.11+vW.y*.09).r;diffuseColor.rgb*=.74+.5*g;diffuseColor.rgb*=mix(vec3(.62,.56,.5),vec3(1.),smoothstep(.15,.75,wC.a));}`)
+       .replace('#include <map_fragment>',modo===3?'diffuseColor.rgb*=wC.rgb;':`vec4 bt=texture2D(tB,vT);${modo===2?'diffuseColor.rgb*=bt.rgb*wC.rgb;':'diffuseColor.rgb*=bt.rgb*bt.rgb*wC.rgb;'}{float g=texture2D(tN,vW.xz*.11+vW.y*.09).r;diffuseColor.rgb*=.85+.3*g;diffuseColor.rgb*=mix(vec3(.62,.56,.5),vec3(1.),smoothstep(.15,.75,wC.a));}`)
        .replace('#include <lights_fragment_begin>',THREE.ShaderChunk.lights_fragment_begin.replace('IncidentLight directLight;','IncidentLight directLight;float sF=1.,c0=0.;').replace('getPointLightInfo( pointLight, geometryPosition, directLight );','getPointLightInfo( pointLight, geometryPosition, directLight );c0=directLight.color.r;').replace(/(\n\s*)(if\(directLight[^\n]*?\))?RE_Direct\( directLight/,(q,a,b)=>a+'if(abs(fract(pointLight.distance*10.)-.37)<.03){if(c0>.0001)sF=min(sF,directLight.color.r/c0);directLight.color=vec3(0.);}'+a+(b||'')+'RE_Direct( directLight'))
        .replace('#include <aomap_fragment>',`{vec3 n=inverseTransformDirection(normal,viewMatrix),e=normalize(cameraPosition-vW),so=vec3(0.),es=vec3(0.);float ru=max(roughnessFactor,.08),ex=2./(ru*ru*ru*ru)-1.;ex=clamp(ex,2.,300.);float ks=(ex+2.)*.06;
         for(int i=0;i<4;i++){vec3 l=uP[i].xyz-vW;float d2=dot(l,l);l*=inversesqrt(d2);float r2=uP[i].w*uP[i].w;vec3 c=uC[i]*wV[i]*(i==0?mix(.25,1.,sF):1.)*max(0.,1.-d2/(r2*9.))/(1.+4.*d2/r2);so+=c*(max(dot(n,l),0.)*.86+.14*(.5+.5*dot(n,l)));es+=c*max(dot(n,l),0.)*ks*pow(max(dot(n,normalize(l+e)),0.),ex);}
@@ -97,7 +97,7 @@ varying vec4 wC,wV;varying float wD;varying vec3 vW;varying vec2 vT;uniform samp
       if(Math.abs(dx)<1e-6){if(Math.abs(x0)>o.a)continue;}else{const t=(-o.a-x0)/dx,u=(o.a-x0)/dx;a=Math.max(a,Math.min(t,u));b=Math.min(b,Math.max(t,u));if(a>=b)continue;}
       if(Math.abs(dy)<1e-6){if(Math.abs(y0)>o.b)continue;}else{const t=(-o.b-y0)/dy,u=(o.b-y0)/dy;a=Math.max(a,Math.min(t,u));b=Math.min(b,Math.max(t,u));if(a>=b)continue;}
       if(Math.abs(dz)<1e-6){if(Math.abs(z0)>o.d)continue;}else{const t=(-o.d-z0)/dz,u=(o.d-z0)/dz;a=Math.max(a,Math.min(t,u));b=Math.min(b,Math.max(t,u));if(a>=b)continue;}
-      return a;}return-1;};
+      if(a<=0)continue;/* nasce dentro da própria caixa */return a;}return-1;};
   const HEM=[];for(let i=0;i<10;i++){const r=Math.sqrt((i+.5)/10),a=i*2.39996;HEM.push([r*Math.cos(a),r*Math.sin(a),Math.sqrt(1-r*r)]);}
   const JT=[[.09,.05,.03],[-.1,.02,-.05],[.02,-.07,.1],[-.02,.12,-.08]];
   function clareia(c,p,n,out){const O=K.occ,ox=p.x+n.x*.03,oy=p.y+n.y*.03,oz=p.z+n.z*.03;

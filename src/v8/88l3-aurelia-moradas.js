@@ -15,7 +15,7 @@
   const cama=(x,z,o={})=>em(x,0,z,o.ry||0,()=>{const w=o.w||1.15,l=o.l||2.25,y=.5,m=o.cor||.62;for(const a of[-1,1]){for(const b of[-1,1])B('madeira',.09,b<0?(o.cab||1.15):.68,.09,a*(w/2+.02),0,b*(l/2+.02),m*.9,{seg:1});B('madeira',.05,.2,l-.05,a*(w/2+.02),.24,0,m);}
     for(let i=0;i<4;i++)B('madeira',w-.03,.15,.035,0,.42+i*.165,-l/2-.02,m*(.9+.06*i),{oc:false,seg:1});B('madeira',w,.24,.04,0,.36,l/2+.02,m);
     fofo('pano',w,.24,l-.04,0,.31,0,gasto(o.palha||0x9c8c6c),{e:.22,n:24});if(!o.nua)fofo('pano',w*.72,.17,.42,0,.52,-l/2+.27,gasto(0xb8ae98),{e:.5,oc:false});
-    if(!o.nua){const c=gasto(o.manta||0x5a4a3c,1.7);if(o.sempre)manta(w,l,y+.105,c,0,o);else{so('acorda',()=>manta(w,l,y+.105,c,0,o));so('dorme',()=>manta(w,l,y+.105,c,1,o));}}bate(0,0,w+.12,l+.12);});
+    if(!o.nua){const c=gasto(o.manta||0x5a4a3c,2.3);if(o.sempre)manta(w,l,y+.105,c,0,o);else{so('acorda',()=>manta(w,l,y+.105,c,0,o));so('dorme',()=>manta(w,l,y+.105,c,1,o));}}bate(0,0,w+.12,l+.12);});
   const arca=(x,z,ry=0,w=1,cor=.6,o={})=>em(x,0,z,ry,()=>{const d=.52,h=.46;B('madeira',w,h,d,0,.04,0,cor,{seg:.25});if(o.aberta)B('madeira',w+.03,.06,d+.03,0,h+.26,-d/2-.14,cor*1.05,{rx:-1.15,seg:.25});else{B('madeira',w+.04,.1,d+.04,0,h+.04,0,cor*1.08,{seg:.25});}
     for(const a of o.ferro?[-.36,0,.36]:[-.34,.34]){B('ferro',.05,h+.02,.015,a*w,.04,d/2+.005,.9,{oc:false,seg:1});if(!o.aberta)B('ferro',.05,.015,d+.06,a*w,h+.14,0,.9,{oc:false,seg:1});}B('ferro',.13,.14,.03,0,h-.1,d/2+.012,1,{oc:false});bate(0,0,w,d);});
   const prat=(x,y,z,w,ry=0,cor=.65,d=.26)=>em(x,y,z,ry,()=>{B('madeira',w,.04,d,0,0,d/2,cor,{seg:.3});for(const a of[-1,1])pau('madeira',[a*(w/2-.12),-.2,.02],[a*(w/2-.12),0,d-.04],.018,cor*.8);});
@@ -45,7 +45,7 @@
   const capa=(x,y,z,ry,cor,h=1.25,w=.52)=>{gancho(x,y,z,ry);em(x,y,z,ry,()=>{const q=R()*6;pano((s,t)=>{const l=.09+(w/2-.09)*Math.min(1,Math.pow(t*1.5,.7)),a=(s-.5)*2;return[a*l,-t*h+.02,.07+.075*(1-a*a)+.03*Math.sin(s*19+q)*t];},20,10,cor,{L:[w*1.6,h]});});};
   const tapete=(x,z,w,d,cor,ry=0,faixa)=>em(x,0,z,ry,()=>{const f=(W,D,y,c)=>pano((s,t)=>[(s-.5)*W+.012*Math.sin(t*11),y+.004*Math.sin(s*9+t*7),(t-.5)*D+.012*Math.sin(s*9)],Math.round(W/.25),Math.round(D/.25),c,{L:[W,D]});f(w,d,.014,cor);if(faixa){f(w*.86,d*.8,.019,faixa);f(w*.8,d*.72,.024,cor);}});
   const saco=(x,z,s=1,cor=0x7c6a4c)=>{fofo('pano',.42*s,.55*s,.38*s,x,0,z,gasto(cor),{e:.7});C('pano',.05*s,.09*s,.12*s,x,.5*s,z,gasto(cor),{n:9,oc:false});bate(x,z,.36*s,.36*s);};
-  const mancha=(x,z,w,d,cor,ry=0)=>poe('opaco',new THREE.PlaneGeometry(w,d,3,3),T(x,.006,z,-H,ry),cor);
+  const mancha=(x,z,w,d,cor,ry=0,k='opaco')=>{const g=new THREE.CircleGeometry(.5,18),p=g.attributes.position,q=R()*6;for(let i=1;i<p.count;i++){const a=Math.atan2(p.getY(i),p.getX(i)),r=1+.16*Math.sin(a*3+q)+.11*Math.sin(a*5-q*2);p.setXY(i,p.getX(i)*r,p.getY(i)*r);}poe(k,g,T(x,.006,z,-H,ry,0,[w,d,1]),cor);};
   const quadro=(x,y,z,w,h,ry,cor,m=.55)=>em(x,y,z,ry,()=>{poe('opaco',new THREE.PlaneGeometry(w,h),T(0,0,.022),cor);for(const s of[-1,1]){B('madeira',.04,h+.08,.035,s*(w/2+.02),-h/2-.04,.018,m,{oc:false,seg:1});B('madeira',w,.04,.035,0,s*(h/2+.02)-.02,.018,m,{oc:false,seg:1});}});
   const chave=(x,y,z,s=1,cor=1,k='ferro')=>{toro(k,.02*s,.005*s,x,y-.02*s,z,cor,{n:10,m:5});pau(k,[x,y-.04*s,z],[x,y-.14*s,z],.0045*s,cor,.0045*s,5);B(k,.022*s,.024*s,.006*s,x+.012*s,y-.138*s,z,cor,{oc:false});};
   const moedas=(x,y,z,n,cor=[2.4,2.5,2.7])=>C('ferro',.017,.017,n*.0045,x+(R()-.5)*.004,y,z+(R()-.5)*.004,cor,{n:10,oc:false});
@@ -72,16 +72,16 @@
     ler(3.6,2.1,1.5,'Tocar a balança','Bronze velho, de antes dela. Um prato está mais baixo, com um pingo de cera seco no fundo. O outro foi polido até quase furar, e não pesa nada.');}});
 
   /* ================= 2. VASCO CAPA-CINZA ================= */
-  casa({id:'vasco',dono:'vasco',c:[-24.46,11.79],w:7.6,d:6.6,h:3.2,px:.2,nome:'A Casa do Capitão',sub:'uma cama feita há muito tempo',entra:'Entrar na casa das capas',par:'reboco',cor:[1.35,1.38,1.42],piso:'bloco',pisoCor:.6,
+  casa({id:'vasco',dono:'vasco',c:[-24.46,11.79],w:7.6,d:6.6,h:3.2,px:.2,nome:'A Casa do Capitão',sub:'uma cama feita há muito tempo',entra:'Entrar na casa das capas',par:'reboco',cor:[1.4,1.62,2.0],piso:'bloco',pisoCor:.6,
    jan:[{x:-2.2,y:1.8,w:.9,h:1.1,ferro:1},{x:2.45,y:1.8,w:.9,h:1.1,ferro:1}],meio:[.2,.6],
    lugar:{mesa:[2.2,1.2,0],obra:[1.2,-1.0,H],pe:[-1.7,-1.6,-H],cama:[-2.85,-.75,0,.72]},
    f(){cama(-2.85,-2.05,{w:1.0,l:2.2,manta:0x55585e,cor:.7,sempre:1,cab:.95});/* o pó da coberta não tem dobra de corpo */
     quadro(-2.85,1.95,-3.28,.34,.46,0,[.55,.47,.32]);em(-2.85,1.95,-3.25,0,()=>{for(let i=0;i<8;i++)poe('opaco',new THREE.PlaneGeometry(.18+.06*R(),.007),T(0,.16-i*.034,0),.05);poe('cera',new THREE.CircleGeometry(.03,14),T(.08,-.17,.002),1.1);});gancho(-2.45,1.98,-3.28);chave(-2.45,1.97,-3.205,1.3,.8);
-    /* cinco capas iguais e um gancho vazio */B('madeira',2.6,.12,.04,-3.77,1.86,.4,.6,{ry:H,oc:false});for(let i=0;i<6;i++){const z=1.45-i*.44;if(i===2)gancho(-3.75,1.9,z,H);else capa(-3.75,1.9,z,H,gasto(0x55585e,.9+.1*(i%2)),1.32,.44);}
+    /* cinco capas iguais e um gancho vazio */B('madeira',2.6,.12,.04,-3.77,1.86,.4,.6,{ry:H,oc:false});for(let i=0;i<6;i++){const z=1.45-i*.44;if(i===2)gancho(-3.75,1.9,z,H);else capa(-3.75,1.9,z,H,gasto(0x55585e,1.9+.25*(i%2)),1.32,.44);}
     for(let i=0;i<5;i++)for(const s of[-1,1])em(-3.45,0,1.45-i*.52+s*.07,H,()=>{fofo('pano',.1,.1,.27,0,0,.03,gasto(0x2c241c),{e:.6,oc:false});C('pano',.05,.055,.26,0,.07,-.06,gasto(0x2c241c),{n:10,oc:false});});
     /* mesa do livro: doze tinteiros secos */mesa(2.35,-1.0,.85,2.3,0,.68);livro(2.35,.82,-.75,{aberto:1,ry:-H});for(let i=0;i<12;i++){const z=-2.0+i*.075;torno('chumbo',[[.001,0],[.026,0],[.03,.03],[.015,.045],[.013,.05]],2.66,.82,z,i===11?.35:.9,{n:9});}pena(2.62,.82,-.7);for(let i=0;i<4;i++)livro(2.3+i*.01,.82+i*.075,-1.65,{ry:.1*i-H,cor:gasto(0x3c3a3a)});candeia(2.1,.82,-.2,2.6,'sempre');luz(2.1,1.05,-.2,VELA,1.7,1.6,'sempre');cadeira(1.6,-.85,H,.62);
     lareira(.35,-3.28,0,{w:1.25,teto:3.2,fria:1});lenha(1.55,-2.9,0,11);
-    /* a cadeira da janela, que olha para o portão */cadeira(-2.2,2.35,0,.7);mancha(-2.2,2.45,.75,.8,[.16,.13,.11]);
+    /* a cadeira da janela, que olha para o portão */cadeira(-2.2,2.35,0,.7);mancha(-2.2,2.4,1.0,.9,.74,0,'bloco');
     em(3.55,0,2.0,-H,()=>{B('madeira',1.3,.07,.12,0,1.25,.05,.6,{oc:false});B('madeira',1.3,.1,.2,0,0,.08,.6);for(let i=0;i<4;i++){const x=-.48+i*.32;pau('madeira',[x,.08,.1],[x+.02,2.15,.06],.017,.75);torno('ferro',[[.001,.0],[.016,.0],[.02,.08],[.035,.12],[.001,.34]],x+.02,2.12,.06,1.6,{n:6});}bate(0,.1,1.3,.25);});
     anfora(3.3,-2.85,.95,.9);OB('vassoura',-3.45,.14,2.75,.4,1.1,{rx:-.12});},
    le(ler){ler(-2.0,-2.4,1.5,'Ver a cama','A coberta está esticada como em quartel, com pó por igual. O travesseiro não tem marca de cabeça. Embaixo, um par de chinelos ainda amarrado um no outro, da loja.');
@@ -101,7 +101,7 @@
     /* o ponteiro sobre a cabeceira e o cano de escuta */pau('ferro',[3.65,1.35,-3.24],[3.65,2.35,-3.24],.017,.9,.007,6);torno('ferro',[[.001,0],[.05,.05],[.001,.17]],3.65,2.3,-3.24,.9,{n:4});C('ferro',.045,.045,.02,3.65,1.34,-3.24,.9,{rx:H,n:14,oc:false});gancho(3.65,1.45,-3.28);
     corda('bronze',[[2.72,-.02,-3.05],[2.72,.5,-3.05],[2.72,1.0,-3.05],[2.76,1.18,-3.0],[2.88,1.2,-2.92]],.03,.9,18);poe('bronze',L.mao.uvm(new THREE.CylinderGeometry(.13,.03,.2,18,1,true),.8,.2),T(2.97,1.2,-2.86,0,0,-1.2),.95,{});toro('bronze',.13,.008,3.06,1.235,-2.86,.95,{ry:H,n:18});B('pedra',.34,.05,.3,2.72,0,-3.05,.7);
     lareira(-4.5,-.9,H,{w:1.2,teto:3.3,panela:1});luz(-3.75,.75,-.9,LARANJA,4.4,2.6,'fogo');lenha(-4.05,.5,H,8);mesa(.35,-.75,.8,.8,0,.75);prato(.4,.82,-.7,.12);copo(.12,.82,-.95);pao(.55,.82,-.95);cadeira(1.05,-.75,-H+PI,.65);
-    /* o caminho dele: tábuas gastas da cama à janela */for(let i=0;i<7;i++)for(const s of[-1,1])poe('opaco',new THREE.CircleGeometry(.09,12),T(2.55-i*.42+(s>0?.2:0),.005,-1.0+i*.42+s*.1,-H,0,0,[.8,1.5,1]),[.34,.27,.2]);corda('pano',[[1.45,3.1,-3.1],[1.45,2.2,-3.12],[1.47,1.5,-3.1],[1.45,1.2,-3.1]],.017,gasto(0x9a8a68),12);fofo('pano',.08,.13,.08,1.45,1.1,-3.1,gasto(0x9a8a68),{oc:false});},
+    /* o caminho dele: tábuas gastas da cama à janela */for(let i=0;i<7;i++)for(const s of[-1,1])mancha(2.55-i*.42+(s>0?.2:0),-1.0+i*.42+s*.1,.3,.34,.95,.7,'madeira');corda('pano',[[1.45,3.1,-3.1],[1.45,2.2,-3.12],[1.47,1.5,-3.1],[1.45,1.2,-3.1]],.017,gasto(0x9a8a68),12);fofo('pano',.08,.13,.08,1.45,1.1,-3.1,gasto(0x9a8a68),{oc:false});},
    vivo(g,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(.035,.3,.012).translate(0,.13,0),new THREE.MeshStandardMaterial({color:0x14110e,roughness:.6}));m.position.set(-1.1,2.045,-2.95+.35);m.userData.keep=true;g.add(m);this.pont=m;const p=new THREE.Group();p.position.set(-1.1,1.32,-2.62);const me=new THREE.MeshStandardMaterial({color:0x6a4a22,roughness:.45,metalness:.6});for(const[G,y]of[[new THREE.CylinderGeometry(.007,.007,.95,6),-.47],[new THREE.CylinderGeometry(.1,.1,.03,20).rotateX(H),-.95]]){const q=new THREE.Mesh(G,me);q.position.y=y;q.userData.keep=true;p.add(q);}g.add(p);this.pend=p;},
    tic(dt,t){this.pont.rotation.z=-(dayCycle.hour%12)/12*2*PI;const s=Math.sin(t*PI);this.pend.rotation.z=s*.11;const k=s>0;if(k!==this.lado){this.lado=k;V8.som&&V8.som('tabua',this.ox-1.1,this.oz-2.9,{v:.10,rate:k?2.6:2.3,ref:2.5,max:12});}},
    le(ler){ler(-1.1,-2.4,1.5,'Ver o mostrador','O ponteiro das horas anda. No eixo ficou o encaixe de outro, vazio e limado. Embaixo, na madeira, trinta e oito riscos fundos e nenhum atrasado.');
@@ -114,7 +114,7 @@
    lugar:{mesa:[.3,.2,H],obra:[1.55,1.05,0],pe:[1.35,-1.0,H],cama:[2.55,-.45,0,.72]},
    f(){for(let i=0;i<4;i++)pau('ferro',[1.7-.3+i*.2,1.6,2.84],[1.7-.3+i*.2,2.5,2.84],.016,1);
     cama(2.55,-1.6,{w:1.1,l:2.2,manta:0x4a4430,cor:.55});/* o cofre dele serve de cabeceira de lado */
-    /* parede de chaves */B('madeira',3.4,1.5,.05,-.95,1.15,-2.77,.48,{seg:.3});for(let j=0;j<5;j++)for(let i=0;i<22;i++){if(R()<.12)continue;const x=-2.55+i*.15,y=2.55-j*.27;pau('ferro',[x,y,-2.75],[x,y+.008,-2.70],.004,.9,.004,4);chave(x,y,-2.71,.85+R()*.5,.7+R()*.9,R()<.25?'bronze':'ferro');}
+    /* parede de chaves */B('madeira',3.4,1.5,.05,-.95,1.15,-2.77,.48,{seg:.3});for(let j=0;j<5;j++)for(let i=0;i<22;i++){if(R()<.12)continue;const x=-2.55+i*.15,y=2.55-j*.27;pau('ferro',[x,y,-2.75],[x,y+.008,-2.70],.004,.9,.004,4);chave(x,y,-2.71,1.0+R()*.6,2.2+R()*2.4,R()<.25?'bronze':'ferro');}
     /* os sete ganchos */B('madeira',1.25,.16,.045,2.55,1.72,-2.77,.62,{oc:false});for(let i=0;i<7;i++){const x=2.05+i*.166;gancho(x,1.8,-2.75);if(i<6)so('dorme',()=>chave(x,1.8,-2.67,1.7,1.5,'bronze'));else{fofo('cera',.07,.09,.05,x,1.76,-2.68,1,{e:.9,oc:false});pau('cera',[x,1.77,-2.68],[x+.004,1.66,-2.675],.012,1,.004,6);}}
     /* bancada de treino: cadeados abertos e um couro de gazuas */mesa(1.75,2.2,3.0,.72,0,.62,.88);for(let i=0;i<6;i++){const x=.6+i*.33;B(i%2?'bronze':'ferro',.12+.02*(i%3),.14,.06,x,.88,2.3,1,{ry:.3*(i%3-1),oc:false});toro(i%2?'bronze':'ferro',.045,.01,x+.02,1.03,2.3,1,{arco:PI*1.1,rz:-.5,n:10});}pano((s,t)=>[1.35+s*.6,.888+.004*Math.sin(s*9),1.92+t*.24],8,3,gasto(0x3c2a1c));for(let i=0;i<9;i++)pau('ferro',[1.42+i*.058,.9,1.96],[1.42+i*.058+(R()-.5)*.01,.9,2.13],.004,1.8,.0025,4);candeia(2.75,.88,2.2,PI,'vela');luz(2.6,1.15,2.15,VELA,1.8,1.7,'vela');OB('banco',.9,0,1.5,.3,1.1);bate(.9,1.5,.4,.4);
     /* o cofre aberto, vazio e polido */em(3.35,0,.55,-H,()=>{B('ferro',1.0,.75,.62,0,0,0,.8,{seg:.25});for(const a of[-.38,0,.38])B('ferro',.07,.78,.66,a,0,0,1.2,{oc:false,seg:.3});for(let i=0;i<4;i++)for(const a of[-.38,0,.38])C('bronze',.018,.012,.02,a,.12+i*.18,.335,1,{rx:H,n:8,oc:false});B('ferro',1.02,.06,.64,0,.92,-.42,1,{rx:-1.2});B('opaco',.86,.01,.48,0,.752,0,.03,{oc:false});bate(0,0,1.02,.7);});
@@ -125,7 +125,7 @@
     ler(3.0,.55,1.5,'Olhar dentro do cofre','Nada. Está vazio, encerado e com a fechadura desmontada. Por dentro da tampa alguém riscou, a prego, quanto tempo levou: uma coluna de números que diminui.');}});
 
   /* ================= 5. GENOVEVA ÁGIO ================= */
-  casa({id:'genoveva',dono:'genoveva',c:[46.46,46.58],w:9.4,d:5.6,h:3.4,px:3.3,nome:'A Casa do Câmbio',sub:'pilhas de catorze',entra:'Entrar na casa da balança de prata',par:'reboco',cor:[1.3,1.1,.8],dado:[1.15,[.42,.36,.52]],piso:'marmore',pisoCor:[.75,.66,.55],
+  casa({id:'genoveva',dono:'genoveva',c:[46.46,46.58],w:9.4,d:5.6,h:3.4,px:3.3,nome:'A Casa do Câmbio',sub:'pilhas de catorze',entra:'Entrar na casa da balança de prata',par:'reboco',cor:[1.55,1.08,.75],dado:[1.15,[.42,.36,.52]],piso:'marmore',pisoCor:[.75,.66,.55],
    jan:[{x:-2.4,y:1.9,w:1.05,h:1.2,ferro:1},{x:.7,y:1.9,w:1.05,h:1.2,ferro:1}],meio:[1.9,.95],
    lugar:{mesa:[1.75,-1.0,PI],obra:[-1.0,-.15,0],pe:[-2.75,-1.1,-H],cama:[-3.95,-.45,0,.72]},
    f(){const rx=gasto(0x4a3a50);tapete(-1.0,.35,3.2,2.0,rx,0,gasto(0x8a7040));
@@ -163,7 +163,7 @@
     ler(-2.2,1.05,1.5,'Olhar as tinas','Vermelho, ocre, azul. A do canto está cheia de água limpa e tem o fundo tingido de cinza. Ninguém pôs tinta ali.');}});
 
   /* ================= 7. CLARISSE VIDRO ================= */
-  const VID=[[.55,.75,.62],[.42,.62,.75],[.8,.62,.35],[.6,.4,.42],[.7,.75,.72]];
+  const VID=[[.22,.42,.28],[.14,.28,.42],[.5,.3,.09],[.34,.12,.13],[.42,.47,.44]];
   const frasco=(x,y,z,s,i,t=0)=>torno('vidro',[[[.001,0],[.05,0],[.055,.1],[.05,.14],[.015,.18],[.013,.25],[.02,.255]],[[.001,0],[.035,0],[.01,.02],[.008,.08],[.04,.12],[.048,.19],[.044,.2]],[[.001,0],[.03,0],[.08,.07],[.075,.13],[.02,.18],[.03,.23]]][t%3],x,y,z,VID[i%5],{s,n:16,leve:1});
   casa({id:'clarisse',dono:'clarisse',c:[-12.92,51.41],w:7.4,d:7.3,h:3.7,px:-1.9,nome:'A Casa do Forno',sub:'vidro contra a luz',entra:'Entrar na casa do vidro',par:'tijolo',cor:[.8,.72,.66],piso:'bloco',pisoCor:.5,
    jan:[{x:.2,y:1.95,w:1.0,h:1.45,nua:1},{x:2.1,y:1.95,w:1.3,h:1.45,nua:1}],meio:[-1.6,1.1],
@@ -183,7 +183,7 @@
     ler(-.2,-2.7,1.4,'Ver os cacos','Três tinas de vidro quebrado, separado por cor. Só o cinza não tem tina. Está no chão, atrás, varrido para onde não se vê.');}});
 
   /* ================= 8. ANSELMO SEGURO ================= */
-  casa({id:'anselmo',dono:'anselmo',c:[16.58,-52.79],w:8.6,d:5.8,h:3.4,px:2.7,nome:'A Casa das Apólices',sub:'quarenta carroças de pau',entra:'Entrar na casa das tabelas',par:'reboco',cor:[1.15,1.08,.9],dado:[1.1,VERDE],piso:'madeira',pisoCor:.6,
+  casa({id:'anselmo',dono:'anselmo',c:[16.58,-52.79],w:8.6,d:5.8,h:3.4,px:2.7,nome:'A Casa das Apólices',sub:'quarenta carroças de pau',entra:'Entrar na casa das tabelas',par:'reboco',cor:[1.1,1.25,1.1],dado:[1.1,VERDE],piso:'madeira',pisoCor:.6,
    jan:[{x:-2.6,y:1.9,w:1.0,h:1.2},{x:.2,y:1.9,w:1.0,h:1.2}],meio:[1.7,.75],
    lugar:{mesa:[2.0,-.75,PI],obra:[-1.35,.95,PI],pe:[2.3,-1.2,H],cama:[3.55,-.6,0,.72]},
    f(){/* nichos de rolos, do chão ao teto */em(-2.3,0,-2.68,0,()=>{for(let i=0;i<=8;i++)B('madeira',.03,2.9,.34,-1.76+i*.44,.1,0,.5,{oc:false,seg:.5});for(let j=0;j<=8;j++)B('madeira',3.55,.03,.34,0,.1+j*.36,0,.52,{oc:false,seg:.4});B('madeira',3.55,2.95,.02,0,.1,-.17,.3,{oc:false});L.mao.oc(3.55,2.9,.34,T(0,1.55,-.03));for(let j=0;j<8;j++)for(let i=0;i<8;i++){const n=(i===5&&j===3)?0:2+R()*5|0;for(let q=0;q<n;q++){const x=-1.68+i*.44+.055+(q%4)*.085,y=.16+j*.36+(q>3?.075:0);C('opaco',.033,.033,.3,x,y-.12,.02+R()*.03,[.58+R()*.12,.5+R()*.1,.34],{rx:H,n:8,oc:false});if(R()<.4)poe('cera',new THREE.CircleGeometry(.012,8),T(x,y+.03,.2),1.2);}}bate(0,0,3.6,.4);});
@@ -214,7 +214,7 @@
     ler(-.9,2.9,1.0,'Ver o embrulho','Pão de hoje, num pano, com um laço de fita que só uma criança dá. Embaixo há outra marca de umidade, do pão de ontem.');}});
 
   /* ================= 10. ÍRIS RECADO ================= */
-  casa({id:'iris',dono:'iris',c:[55.91,-45.95],w:9.0,d:6.6,h:3.3,px:3.0,nome:'A Casa dos Bilhetes',sub:'sete escaninhos, seis com nome',entra:'Entrar na casa dos bilhetes',par:'reboco',cor:[1.4,1.2,.85],dado:[.95,OCRE],piso:'madeira',pisoCor:.85,
+  casa({id:'iris',dono:'iris',c:[55.91,-45.95],w:9.0,d:6.6,h:3.3,px:3.0,nome:'A Casa dos Bilhetes',sub:'sete escaninhos, seis com nome',entra:'Entrar na casa dos bilhetes',par:'reboco',cor:[1.75,1.3,.75],dado:[.95,OCRE],piso:'madeira',pisoCor:.85,
    jan:[{x:-2.7,y:1.75,w:1.0,h:1.15},{x:.0,y:1.75,w:1.0,h:1.15}],meio:[1.8,.8],
    lugar:{mesa:[.7,.35,-H],obra:[-1.45,-1.75,PI],pe:[2.35,-1.7,H],cama:[3.6,-1.05,0,.68]},
    f(){/* os escaninhos */em(-1.45,0,-3.05,0,()=>{B('madeira',2.5,.08,.42,0,.72,0,.75);for(const a of[-1,1])B('madeira',.08,.72,.4,a*1.15,0,0,.65);bate(0,0,2.5,.45);B('madeira',2.45,.62,.02,0,.86,-.18,.45,{oc:false});for(let i=0;i<=7;i++)B('madeira',.03,.62,.36,-1.21+i*.346,.8,0,.72,{oc:false});for(const y of[.8,1.4])B('madeira',2.45,.03,.36,0,y,0,.75,{oc:false});L.mao.oc(2.45,.6,.2,T(0,1.12,-.12));
