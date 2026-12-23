@@ -20,6 +20,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 2. **Hrafnvik:** gente, rotina, noite e portas da prévia para o jogo, e pôr a cidade na lista de lugares (`PLACES`), porque ainda não há viagem nem marca no mapa para ela ([HRAFNVIK.md](HRAFNVIK.md)). Vazia, faz 33 ms de média no M1, no limite da meta.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
+5. **Arredores de Ukhumar:** no jogo desde 23/12, os quinze lugares, com som e dois interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)). Falta ouvir o som e acertar volumes; treze lugares mudaram de posição em relação à prévia aprovada.
 
 **Conferido na versão única (23/12, 17h45):** as seis cidades novas abrem, carregam por inteiro e não dão erro ([fotos](../previas/versao-unica/seis-cidades.jpg)). Roteiro: `ferramentas/foto/cidades/visita.json`; Hrafnvik, `ferramentas/foto/hrafnvik/hc1.json`. A conferência das 16h20 não valia para Derradeira e Ukhumar: o jogo ignora uma viagem pedida enquanto a passagem anterior está aberta, e o roteiro velho não notava. **Não conferido aqui:** combate, salvar e Continuar, câmera da morte (trazida sem teste no jogo) e FPS com roupas e armaduras. Na chegada a Ferrugal e a Derradeira a câmera encosta na parede e tapa o personagem.
 
@@ -28,7 +29,6 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 | Frente | Branch de trabalho | Estado em 23/12, 17h |
 |---|---|---|
 | Interiores de Aurelia | `cidades/aurelia-interiores` | conversa aberta; vai enviar à `main` quando o teste passar |
-| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | os quinze lugares no jogo, som e interiores em teste; vai enviar à `main` |
 | Gundar, primeiro chefe | `combate/chefes` | golpe crítico em teste; vai à `main`, mas **ainda espera a aprovação de Felipe** |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
@@ -95,7 +95,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 60% | natação, noite estrelada, bíblia de cor; armas, escudos, armaduras e mãos já no jogo |
-| Arredores das cidades | 8 | 25% | cinco em prévia, nenhum na `main` jogável ainda; Ukhumar em teste |
+| Arredores das cidades | 8 | 30% | Ukhumar no jogo; Aurelia, Aldermere, Ferrugal e Salmoura em prévia |
 | Telas | 5 | 95% | controle de verdade, desempenho |
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
@@ -109,7 +109,7 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 | Ilha, estradas, ponte da Caldeira | Vila do Nevoeiro e mosteiro (`previas/nevoeiro-mosteiro/`) |
 | Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, só a Rua do Sal (`previas/vila-nevoeiro/`); **no jogo é a antiga** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |
-| Roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ukhumar, Ferrugal e Salmoura (`previas/arredores-*/`) |
+| Arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
 | Corpos e rostos em malha cheia | Travessia Aldermere a Aurelia (`previas/travessia-aurelia/`), masmorras (`previas/masmorras/`), Europa esquecida (`previas/europa-esquecida/`) |
 
 Aldermere tem duas prévias de arredores: `previas/arredores-aldermere/`, com os 14 lugares, e `previas/arredores-aldermere-rio/`, com o rio que some na boca de pedra. As duas foram aprovadas em 22/12; ao pôr no jogo, juntar o rio à primeira.

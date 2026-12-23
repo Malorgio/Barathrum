@@ -29,7 +29,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
-| Arredores | Aurelia, Aldermere, Ukhumar, Ferrugal e Salmoura em prévia, na `main`; Ukhumar no jogo em teste (`arredores/ukhumar-no-jogo`) | arredores de Derradeira e Hrafnvik |
+| Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia, Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Lago da Revelação | 1 a 4 em prévia; próxima, 5, auditoria e encaixe | `LAGO-DA-REVELACAO.md`, `previas/lago-da-revelacao/` |
