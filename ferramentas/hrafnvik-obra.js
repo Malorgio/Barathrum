@@ -3,7 +3,7 @@
    Eixos da planta: X ao longo do fiorde, Z+ para a água, altura contada da água (y = −6). */
 {
   const S=V8.hrafnvik,PL_=S.P,AG=-6,hyp=Math.hypot,{ss,clamp}=V8,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
-  const raiz=new THREE.Group();raiz.userData.keep=true;raiz.position.set(PL_.O[0],AG,PL_.O[1]);raiz.rotation.y=-Math.PI/4;raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.grupo=raiz;
+  const raiz=new THREE.Group();raiz.userData.keep=true;raiz.position.set(PL_.O[0],AG,PL_.O[1]);raiz.rotation.y=-Math.PI/4;raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.grupo=raiz;S.tex=()=>[TX,U.tN];
   const NL=6,U={luz:{value:[...Array(NL)].map(()=>new THREE.Vector4(0,-99,0,0))},noite:{value:0},forca:{value:1},t:{value:0},tN:{value:null},ceu:{value:new THREE.Color(.5,.55,.6)}};
   const boia=()=>{};
   const TX={},LIM=[9,36],SOMBRA=new Set(['alcatrao','cinza','escama','turfa','pedra','casca','pinho']);let O=null,fase=0;S.U=U;
