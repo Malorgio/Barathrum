@@ -71,6 +71,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Frente | Branch | Estado |
 |---|---|---|
 | Telas, fase 8 | `interface/telas-fase8` | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
+| Roupa dos povos | `roupas/povos` (contém `ilha/estradas`) | fase 1, só Alder; em prévia, fora do jogo |
 | **Ilha: estradas, ponte, plantas** | `ilha/estradas` (contém `interface/afogado`) | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
 | Afogado e corpos em malha cheia | `interface/afogado` (contém a fase 8 das telas) | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
 | Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | juntada na `main` em 23/12 |
@@ -95,7 +96,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 ## Fila de pedidos novos (23/12)
 
 1. **Concluir a ilha: feito em 23/12**, na branch `ilha/estradas` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
-2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
+2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), prancha de Alder feita em 23/12 na branch `roupas/povos` (contém `ilha/estradas`). Próxima: a prancha de Aûre. Receita em `previas/roupas/alder/LEIA.md`.
 3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
 
 **Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.

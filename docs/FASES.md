@@ -18,6 +18,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 |---|---|---|
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. A 7 está na `main`; a 8 está na branch `interface/telas-fase8`, à espera da ordem de juntar | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte, na branch `ilha/estradas`, à espera da ordem de juntar | medir andando; nomes, barco e vida nas terras novas |
+| Roupa dos povos | 1, pranchas; Alder feita, na branch `roupas/povos` | prancha de Aûre, depois Rugl, Ukhùr, Hrafir, Salmoura e Derradeira |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |

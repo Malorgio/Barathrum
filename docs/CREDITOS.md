@@ -240,6 +240,16 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
 
+### Roupa dos povos, em prévia (23/12/2026)
+
+Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/assetpacks.html), usadas pelo molde, com tecido trocado e forma alterada:
+
+- CC0: `viking_tunic` (Rehman Polanski), `wool_pants` (Margaret Toigo), `monk_robe`, `monk_robe_hood` e `monk_robe_hood_down` (Donitz).
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): `medieval_dress` e `medieval_boots` (punkduck), `knitted_hat_01` (Mindfront).
+- CC BY: `ladies_apron` (Elvaerwyn).
+
+Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_wool_herringbone`, `brown_leather`.
+
 ### Plantas de areia e de gelo da ilha (CC0, via Poly Haven)
 
 Baixados em 23/12/2026, em 1K (8 MB), reduzidos por `ferramentas/ilha_plantas.py` para `assets/ilha-plantas.bin` (240 KB) e `assets/ilha/*.jpg`: [`wild_rooibos_bush`](https://polyhaven.com/a/wild_rooibos_bush), [`crystalline_iceplant`](https://polyhaven.com/a/crystalline_iceplant) e [`dry_branches_medium_01`](https://polyhaven.com/a/dry_branches_medium_01). O capim de duna, o abeto torto e o tronco seco são gerados pelo jogo (`src/v8/89y-ilha-mata.js`).
