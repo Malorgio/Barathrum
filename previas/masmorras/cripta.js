@@ -1,4 +1,4 @@
-/* A CRIPTA DE ST. CUTHBERT, FASE 1: todas as medidas. Planta, corte e concept leem daqui.
+/* A CRIPTA DE ST. CUTHBERT, FASE 1: todas as medidas. Planta e corte leem daqui; o concept (ferramentas/concept.metal) copia estes números.
    Mundo: x leste, z sul (norte = -z), metros, como no jogo. Alturas no y do jogo (a água do mar está em -6).
    Encaixe: igreja da planta aprovada (previas/vila-nevoeiro/planta.js, piso 2,4) e mausoléu aprovado nos arredores (45,6; -75). */
 export const PISO=2.4,MAUS={x:45.6,z:-75,y:-3.1,l:4.6};
