@@ -25,7 +25,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
-| Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
+| Arredores | Ukhumar no jogo, na branch `arredores/ukhumar-no-jogo`, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia e Aldermere em prévia; Ferrugal em prévia, espera Felipe | juntar Ukhumar na `main`, com ordem de Felipe; levar os outros ao jogo |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 

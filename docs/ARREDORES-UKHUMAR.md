@@ -37,4 +37,6 @@ Metros a partir do centro da cidade: leste (+) ou oeste (−), depois sul (+) ou
 
 São dezesseis linhas porque a horta e a comporta dela, um lugar só na ficha, aparecem separadas. Mudaram treze; ficaram a horta e a fila.
 
-@@TESTES@@
+## Testes
+
+Em andamento em 23/12: Continuar, corrida pelas trilhas, som e tempo de quadro. Já passaram: fotos dos quinze lugares de dia, seis à noite, salas, chegada por teleporte e salvar dentro do mausoléu, Hrafnvik aberta na mesma partida; nenhum erro de JavaScript.
