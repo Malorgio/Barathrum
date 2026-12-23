@@ -57,4 +57,4 @@ MacBook Air M1, 1440×900 com nitidez 1,25, na bateria, carga do sistema perto d
 
 ## Para abrir
 
-`python3 previas/arredores-aurelia/servidor.py 8893 /tmp/fotos` na raiz e, num navegador com WebGL, `http://localhost:8893/previas/arredores-aldermere/index.html`.
+`python3 previas/arredores-aurelia/servidor.py 8893 /tmp/fotos` na raiz e, num navegador com WebGL, `http://localhost:8893/previas/arredores-aldermere-rio/index.html`.

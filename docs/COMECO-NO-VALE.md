@@ -2,7 +2,7 @@
 
 Pedido de Felipe, 23/12/2026: a Lagoa da Revelação não leva mais a Aldermere. Ela fica na região do Vale Afogado, é o começo do jogo e leva à Vila do Nevoeiro, com a modelagem refeita da tela de abertura (lago, píer, ruína).
 
-**Nada disto está no jogo.** Prévia em `previas/lagoa-no-vale/`, branch `cidades/nevoeiro-mosteiro`. No jogo, a lagoa ainda é a antiga, ao sul de Aldermere.
+**Nada disto está no jogo.** Prévia em `previas/lagoa-no-vale/`. No jogo, a lagoa ainda é a antiga, ao sul de Aldermere.
 
 ## O lugar
 

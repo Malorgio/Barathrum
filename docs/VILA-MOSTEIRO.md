@@ -2,7 +2,7 @@
 
 Pedido de Felipe, 23/12/2026: a vila antiga não sai do jogo; vira encontro de rotas comerciais em outro ponto da ilha, com layout relido e menos procedural. No lugar da catedral, um mosteiro dos monges de Cuthbert, ordem de escribas, com biblioteca.
 
-**Nada disto está no jogo.** O lugar e os nomes foram aprovados por Felipe em 23/12/2026; a construção é prévia, na branch `cidades/nevoeiro-mosteiro`. Tudo em `previas/nevoeiro-mosteiro/`.
+**Nada disto está no jogo.** O lugar e os nomes foram aprovados por Felipe em 23/12/2026; a construção é prévia. Tudo em `previas/nevoeiro-mosteiro/`.
 
 ## O lugar
 

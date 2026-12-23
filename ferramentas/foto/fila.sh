@@ -1,6 +1,6 @@
 #!/bin/zsh
 # uma cópia do jogo por vez neste Mac: espera a vez, roda o roteiro, solta
-# uso: APP=/caminho/Teste.app/Contents/MacOS/Barathrum zsh fila.sh perfil pagina roteiro.json pasta-das-fotos ["cena=0,9&hora=11"]
+# uso: APP=/caminho/Teste.app/Contents/MacOS/Barathrum zsh fila.sh perfil pagina roteiro.json pasta-das-fotos ["cena=4500,-2700&hora=11"]
 T=/tmp/barathrum-teste; D=${0:A:h}
 OK=; for i in {1..240}; do mkdir $T 2>/dev/null && { OK=1; break; }; [ -n "$(find $T -maxdepth 0 -mmin +3 2>/dev/null)" ] && ! pgrep -f "Teste.app/Contents/MacOS/Barathrum|electron.*ferramentas/foto" >/dev/null && { [ -f $T ] && [ ! -s $T ] && rm $T || rmdir $T; }; sleep 2; done
 [ -z "$OK" ] && { echo ">> SEM VEZ"; exit 1; }
