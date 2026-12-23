@@ -40,7 +40,14 @@ Abra `http://localhost:8791/previas/chefes/index.html`; teclas 1 a 5 trocam a ce
 
 ## Desempenho medido
 
-@@FPS@@
+M1, janela de 1440×900 com a escala automática do jogo (0,6 a 0,68).
+
+| Quando | Cena | Quadros por segundo |
+|---|---|---|
+| 23/12, meio-dia, carga baixa | fase 1 | 41 (24,2 ms; p95 29,2) |
+| 23/12, 15h, com o jogo de outra sessão aberto na mesma máquina | fases 1, 2 e 3 | 17, 18 e 14 |
+
+**A meta de 30 FPS só foi provada na fase 1.** As fases 2 e 3 ainda não têm medição com a máquina livre.
 
 ## O que falta ou está abaixo do padrão
 

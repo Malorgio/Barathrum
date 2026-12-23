@@ -136,7 +136,7 @@
 
   /* ================= CHEGAR E SAIR ================= a boca fica na parede do fundo do salão do veio, depois que o turno se cala */
   let onde=null;const bocaPronta=()=>{const M=C.mina;if(onde)return;let u=M.CAM.u;const v=M.CAM.v+1.5;while(u<M.CAM.u1+4&&!M.campo.bate(u,v,.12))u+=.1;onde=[u,v];const[x,z]=M.mu(u-.10,v);A.boca.position.set(v,0,-(u-.10));M.raiz.add(A.boca);/* o clarão da fornalha sobe pela galeria enquanto ele vive */A.claro=new THREE.PointLight(0xff7434,0,7,1.6);A.claro.position.set(.1,.9,.55);A.boca.add(A.claro);A.boca.updateMatrixWorld(true);A.monta();
-    A.boca.visible=true;addInteract(M.Z,...M.mu(u-1.5,v),2.4,'Descer pela galeria raspada do mapa',async()=>{flashPrompt('As tábuas foram arrancadas de dentro para fora. A água que escorre é morna.');await A.monta();if(!A.pronta||player.dead||player.zone!==M.Z)return;L.nomeou=0;teleport(Z,cx+.2,cz+9.6,PI);setTimeout(()=>{if(!A.dentro()||L.morto)return;V8.som('rochedo',cx,cz+12,{v:1,rate:.75,ref:14,prio:2});camShake=Math.max(camShake,.6);A.po([0,1,11.2],26,{r:1.6,a:.35,s:1.1,sy:2.5,v:.8,vida:4});flashPrompt('A laje da entrada cede atrás de você.');},1900);},{cond:()=>!!C.turno.fim});};
+    A.boca.visible=true;addInteract(M.Z,...M.mu(u-1.5,v),2.4,'Descer pela galeria raspada do mapa',async()=>{flashPrompt('As tábuas foram arrancadas de dentro para fora. A água que escorre é morna.');await A.monta();if(!A.pronta||player.dead||player.zone!==M.Z)return;L.nomeou=0;teleport(Z,cx+.2,cz+8.4,PI);setTimeout(()=>{if(!A.dentro()||L.morto)return;V8.som('rochedo',cx,cz+12,{v:1,rate:.75,ref:14,prio:2});camShake=Math.max(camShake,.6);A.po([0,1,11.2],26,{r:1.6,a:.35,s:1.1,sy:2.5,v:.8,vida:4});flashPrompt('A laje da entrada cede atrás de você.');},1900);},{cond:()=>!!C.turno.fim});};
   L.bocaPronta=bocaPronta;L.onde=()=>onde;
   addInteract(Z,cx+PORTA[0]-2.2,cz+PORTA[1]+1.6,2.6,'Passar pela porta de ferro',()=>{const M=C.mina;teleport(M.Z,...M.mu(M.CAM.u+1,M.CAM.v+1.5),0);},{cond:()=>L.morto&&L.est==='morto'});
   addInteract(Z,cx+PORTA[0]-2.2,cz+PORTA[1]+1.6,2.6,'Empurrar a porta de ferro',()=>flashPrompt('Trancada por fora. A chapa está abaulada na altura do seu dobro.'),{cond:()=>!L.morto});
@@ -146,5 +146,5 @@
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),gundar:{morto:L.morto,aco:L.aco,entregue:L.entregue,viu:L.viu,caidas:[...A.caidas]}});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.gundar||{};L.morto=+q.morto||0;L.aco=q.aco?1:0;L.entregue=q.entregue?1:0;L.viu=q.viu?1:0;A.caidas.length=0;if(Array.isArray(q.caidas))A.caidas.push(...q.caidas.filter(i=>i>=0&&i<4).slice(0,2));L.est='fora';tira();if(L.morto)mT=99;};
-  /* para os testes */L.an=()=>an;L.toca=toca;L.fere=fere;L.faz=faz;L.vai=()=>{L.nomeou=0;teleport(Z,cx+.2,cz+9.6,PI);};
+  /* para os testes */L.an=()=>an;L.toca=toca;L.fere=fere;L.faz=faz;L.vai=()=>{L.nomeou=0;teleport(Z,cx+.2,cz+8.4,PI);};
 }
