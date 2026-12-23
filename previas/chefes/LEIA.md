@@ -83,6 +83,7 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
 - **De perto**, o rosto ainda é escultura por fórmula: pele lisa, presas em gomos, cabelo em tiras.
+- **Câmera, conferida na `main` em 23/12, 18h13:** em 165 leituras na luta, 55 com o jogador de costas para a parede e 42 depois de morto, ela não entrou na parede nem em Gundar. A morte foi provocada por código, num ponto só, não por um golpe dele. Com a parede atrás, ela fica a 0,9 m, por cima: nem o jogador nem o corpo caído aparecem no quadro.
 - **Câmera:** na carga contra a parede ela fica perto demais e a cabeça dele sai do quadro quando o jogador cola nas pernas.
 
 ## Para decidir
