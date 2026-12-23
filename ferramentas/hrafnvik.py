@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Gera src/v8/16l-hrafnvik.js (o corte do fiorde e os níveis da cidade) a partir de previas/hrafnvik/concept/planta.js.
-Não editar 16l à mão: mudar a planta ou este arquivo e rodar `python3 ferramentas/hrafnvik.py && python3 build.py`."""
-import re, os
+"""Leva Hrafnvik para o jogo. Gera src/v8/16l (corte do fiorde e níveis), 88u (piso e colisão) e 88v (obra), a partir de previas/hrafnvik.
+Antes, se a cidade mudou: python3 ferramentas/hrafnvik-chao.py; python3 ferramentas/servidor.py 8765 e abrir /previas/hrafnvik/cidade/assar.html.
+Não editar os gerados à mão: mudar a planta ou este arquivo e rodar `python3 ferramentas/hrafnvik.py && python3 build.py`."""
+import re, os, shutil
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 s = open('previas/hrafnvik/concept/planta.js', encoding='utf8').read()
 # o chão de baixo passa a ser o do jogo, não a cópia da prévia
@@ -48,8 +49,35 @@ T = r"""/* ---------- V8.16l — O FIORDE DE HRAFNVIK ----------
   groundH=(x,z)=>{if(!perto(x,z))return g0(x,z);const[X,Z]=P.local(x,z);return den(X,Z)?alt(X,Z)+AG:g0(x,z);};
   /* a cidade: nada nasce na bancada, na água nem na estrada */
   H.cidade=(x,z,m=0)=>{if(!perto(x,z))return false;const[X,Z]=P.local(x,z);if(!den(X,Z))return false;const q=P.beira(X)-Z;return P.fio(X,Z)[0]<3+m||X>-155-m&&X<238+m&&q>-1&&q<116+m||P.estrada(X,Z)[0]<5+m;};
-  {const l=I.livre,b=I.bosque;I.livre=(x,z)=>!H.cidade(x,z,2)&&l(x,z);I.bosque=(x,z)=>H.cidade(x,z,1)?0:b(x,z);}
+  V8.hraJ=V8.hraJ||{value:0};
+  /* a malha de longe passa por baixo do chão da cidade, que tem o seu próprio nível de longe */
+  {const c=I.chaoDe;I.chaoDe=(x,z,st,longe)=>{const h=c(x,z,st);if(!longe||!perto(x,z))return h;const[X,Z]=P.local(x,z);return X>-160&&X<264&&Z>-196&&Z<28?h-14:h;};}
+  /* no paredão a pique nada se segura: mato e pedra ali ficavam no ar quando vistos de longe */
+  const pique=(x,z)=>H.dentro(x,z)&&Math.hypot(groundH(x+3,z)-groundH(x-3,z),groundH(x,z+3)-groundH(x,z-3))>5.4;
+  {const l=I.livre,b=I.bosque;I.livre=(x,z)=>!H.cidade(x,z,2)&&!pique(x,z)&&l(x,z);I.bosque=(x,z)=>H.cidade(x,z,1)||pique(x,z)?0:b(x,z);}
 }
 """
 open('src/v8/16l-hrafnvik.js', 'w', encoding='utf8').write(T.replace('@PLANTA@', s.strip()).replace('@NOMES@', ','.join(dict.fromkeys(nomes))))
 print('16l:', os.path.getsize('src/v8/16l-hrafnvik.js') // 1024, 'KB;', len(set(nomes)), 'nomes')
+
+exec(re.search(r"def serie\(s, i\):.*?(?=plan = )", open('ferramentas/salmoura.py', encoding='utf8').read(), re.S)[0].replace("B + arq", "'previas/hrafnvik/' + arq").replace("def serie", "def serie2").replace("serie(s, m", "serie2(s, m"))
+le = lambda p: open(p, encoding='utf8').read()
+mol = le('ferramentas/hrafnvik-planta.js'); k = '/*MODULOS*/'; assert mol.count(k) == 1
+open('src/v8/88u-hrafnvik.js', 'w', encoding='utf8').write(mol.replace(k, modulo('medidas', 'cidade/medidas.js', re.search(r'export const\{([^}]*)\}=P;', le('previas/hrafnvik/cidade/medidas.js'))[1].split(',')) + modulo('colisao', 'cidade/colisao.js')))
+# abrir o pacote e trocar os níveis: o mesmo código de Salmoura
+o = le('ferramentas/salmoura-obra.js'); m = le('ferramentas/hrafnvik-obra.js')
+def entre(a, b):
+    i = o.index(a); return o[i:o.index(b, i)]
+abre = entre('  /* ================= ABRIR O PACOTE', '  S.nivel=')
+for a, b in (("__pacote('salmoura')", "__pacote('hrafnvik')"), ("V8.salmouraPronta", "V8.hrafnvikPronta"), ("console.error('Salmoura'", "console.error('Hrafnvik'"), ("m.name==='brejo'", "m.isShaderMaterial||m.name==='longe'||m.name==='chao'"), ("m.name='salPre'", "m.name='hraPre'"),
+             ("S.mapa&&S.mapa();", "chaoPisa(p,ix,G,M,H);S.solidos();S.escadinhas();"), ("try{raiz.visible=true;", "try{raiz.visible=true;raiz.updateMatrixWorld(true);")):
+    assert abre.count(a) == 1, (a, abre.count(a)); abre = abre.replace(a, b)
+halo = [l for l in o.split('\n') if l.startswith('  let HA=null;const halo=')]; dire = entre('  const direto=async', '  /* ================= ABRIR O PACOTE'); assert len(halo) == 1
+# o que se pisa é o que se vê: os triângulos do chão da cidade
+pisa = """  const chaoPisa=(p,ix,G,M,H)=>{for(const e of H.O){if(e.n!=='chão'||e.o.f!==4)continue;const[g]=e.L[0][0],q=G[g],t=new Float32Array(q.I*3);for(let j=0;j<q.I;j++)for(let d=0;d<3;d++)t[j*3+d]=p[(q.v+ix[q.i+j])*3+d];S.Q.usaTri(t);}};
+"""
+for k, v in (('/*DIRETO*/', dire + pisa), ('/*ABRIR*/', abre), ('/*HALO*/', halo[0])):
+    assert m.count(k) == 1, k; m = m.replace(k, v)
+open('src/v8/88v-hrafnvik-obra.js', 'w', encoding='utf8').write(m)
+os.makedirs('assets/hrafnvik-nova', exist_ok=True); shutil.copy('ferramentas/assados/hrafnvik.bin', 'assets/hrafnvik-nova/obra.bin')
+print('88u, 88v;', os.path.getsize('assets/hrafnvik-nova/obra.bin') // 1024, 'KB de obra')

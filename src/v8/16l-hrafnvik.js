@@ -75,5 +75,10 @@ const pontes=()=>{const pp=canalPontos();return[6,33,57.5,80.5].map(u=>{let bz=0
   groundH=(x,z)=>{if(!perto(x,z))return g0(x,z);const[X,Z]=P.local(x,z);return den(X,Z)?alt(X,Z)+AG:g0(x,z);};
   /* a cidade: nada nasce na bancada, na água nem na estrada */
   H.cidade=(x,z,m=0)=>{if(!perto(x,z))return false;const[X,Z]=P.local(x,z);if(!den(X,Z))return false;const q=P.beira(X)-Z;return P.fio(X,Z)[0]<3+m||X>-155-m&&X<238+m&&q>-1&&q<116+m||P.estrada(X,Z)[0]<5+m;};
-  {const l=I.livre,b=I.bosque;I.livre=(x,z)=>!H.cidade(x,z,2)&&l(x,z);I.bosque=(x,z)=>H.cidade(x,z,1)?0:b(x,z);}
+  V8.hraJ=V8.hraJ||{value:0};
+  /* a malha de longe passa por baixo do chão da cidade, que tem o seu próprio nível de longe */
+  {const c=I.chaoDe;I.chaoDe=(x,z,st,longe)=>{const h=c(x,z,st);if(!longe||!perto(x,z))return h;const[X,Z]=P.local(x,z);return X>-160&&X<264&&Z>-196&&Z<28?h-14:h;};}
+  /* no paredão a pique nada se segura: mato e pedra ali ficavam no ar quando vistos de longe */
+  const pique=(x,z)=>H.dentro(x,z)&&Math.hypot(groundH(x+3,z)-groundH(x-3,z),groundH(x,z+3)-groundH(x,z-3))>5.4;
+  {const l=I.livre,b=I.bosque;I.livre=(x,z)=>!H.cidade(x,z,2)&&!pique(x,z)&&l(x,z);I.bosque=(x,z)=>H.cidade(x,z,1)||pique(x,z)?0:b(x,z);}
 }

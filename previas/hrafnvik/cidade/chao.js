@@ -1,5 +1,5 @@
 /* Chão calculado (concept/dados/chao.bin) em blocos com dois níveis: 1 m perto, 4 m longe, com saia que fecha a emenda */
-import*as K from'../concept/kit.js';const{T,V,raiz,mat}=K;const BL=[];
+import*as K from'../concept/kit.js';const{T,V,raiz,mat}=K;export const BL=[];
 const DIM=[[441,241],[281,221],[81,81],[281,130],[226,56],[170,26]];
 export function chao(bin){let o0=0;DIM.forEach(([W,H],k)=>{const D=bin.subarray(o0,o0+=W*H*5),A=new Float32Array(W*H*3),I=[];for(let i=0;i<W*H;i++)for(let q=0;q<3;q++)A[i*3+q]=D[i*5+q];const vira=k===3;
   for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const a=j*W+i;vira?I.push(a,a+1,a+W,a+1,a+W+1,a+W):I.push(a,a+W,a+1,a+1,a+W,a+W+1);}
