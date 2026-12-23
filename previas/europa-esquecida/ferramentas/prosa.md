@@ -29,7 +29,7 @@ Contra os sete critérios de reprovação: 1 cartão-postal; 2 aldeia genérica;
 | Igreja do Machado (13) | 1, 2, 4 (cruzes com nome, oficina) e 5 | O vão entre os dois telhados está preto demais. 3 não se aplica: é igreja em uso |
 | Estrada de Tábua (6) | 1, 2, 3, 4 e 5 (água, corte, perigo). Comparada com a foto de Corlea | A borda da vala parece tábua, e não turfa; o corpo está escuro |
 | Kulla dos Dremi (20) | 1, 2 (horta, pilão, varanda) e 5 | 3 não se aplica: é casa habitada |
-| Aldeia dos Celeiros Altos (33) | 1, 4 e 5 (comida guardada, eira, medas) | **2, em parte:** as três casas usam a mesma parede e o mesmo telhado; os celeiros variam |
+| Aldeia dos Celeiros Altos (33) | 1, 2 (celeiros variados; casa de cal gasta, de pedra nua e de pedra amarelada), 3 (nome riscado), 4 e 5 (comida guardada, eira, medas) | Os telhados das quatro casas ainda são iguais |
 | Capela do Barco Virado (3) | 1, 2, 3 (a pedra que falta no alto), 4 (remos no lugar de lápide, rodízio de vela) e 5. Comparada com a foto de Gallarus | A pedra que falta quase não se nota; as fiadas são mais regulares que as de Gallarus |
 | Povoado da Estaca Baixa (30) | 1, 2 (nove casas com tamanho, telhado, parede e porta diferentes; uma abandonada), 3, 4 e 5 (peixe, rede, canoa) | A marca do dono ao lado da porta está escura e mal se lê |
 | Casa da Fumaça Baixa (9) | 1, 2, 4 e 5 (ovelha, turfa seca, peixe, roupa) | 3 não se aplica: é casa habitada. A fumaça quase não se vê, e é ela que dá nome ao lugar |
