@@ -16,7 +16,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
-1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12** (exterior e mosteiro); faltam interiores, livros e gente ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo"). Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
+1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
 2. **Hrafnvik:** gente, rotina, noite e portas da prévia para o jogo, e pôr a cidade na lista de lugares (`PLACES`), porque ainda não há viagem nem marca no mapa para ela ([HRAFNVIK.md](HRAFNVIK.md)). Vazia, faz 33 ms de média no M1, no limite da meta.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
@@ -63,7 +63,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada). **No jogo ainda é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Vila do Nevoeiro e mosteiro | nada: o exterior está no jogo desde 23/12; a próxima fase são os interiores e os livros | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
+| Vila do Nevoeiro e mosteiro | nada: exterior, interiores e livros estão no jogo desde 23/12; falta gente, rotina e som | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
 | Começo no Vale Afogado | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Chefes | **jogar contra Gundar, que já está na `main`, e dizer se aprova o chefe no jogo (juntar não foi aprovar); autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
 | Europa esquecida | aprovar, corrigir ou cortar cada prévia da primeira leva; nada entra no jogo antes disso | `EUROPA-ESQUECIDA.md`, `previas/europa-esquecida/` |
@@ -106,7 +106,7 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 | No jogo | Só em prévia |
 |---|---|
 | Gundar e a Câmara Esquecida (`src/v8/88i3` a `88i6`), **na `main` desde 23/12, a pedido de Felipe. Juntar não é aprovar: ele ainda não aprovou o chefe jogando.** Golpe crítico provado; o que falta está em `previas/chefes/LEIA.md` | Os outros doze chefes: só ficha (`CHEFES.md`) |
-| Ilha, estradas, ponte da Caldeira; exterior da Vila do Nevoeiro e do mosteiro | Interiores da Vila do Nevoeiro: ainda nem em prévia |
+| Ilha, estradas, ponte da Caldeira; Vila do Nevoeiro e mosteiro, com igreja, scriptorium, Torre dos Livros, estalagem e os 22 livros | |
 | Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, só a Rua do Sal (`previas/vila-nevoeiro/`); **no jogo é a antiga** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |
 | Interiores de Aurelia; arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |

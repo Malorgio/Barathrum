@@ -65,4 +65,6 @@ A = 'assets/nevoeiro-nova/'; os.makedirs(A, exist_ok=True)
 for a, x in (('nevoeiro', 'obra'), ('nevoeiro-chao', 'chao'), ('nevoeiro-grade', 'grade')): shutil.copy('ferramentas/assados/' + a + '.bin', A + x + '.bin')
 for n, x in (('palha', 'previas/salmoura/trecho/tex/riet_01'), ('cant', 'previas/sete-selos-roma/trecho/tex/sandstone_blocks_05'), ('liso', 'previas/sete-selos-roma/trecho/tex/sandstone_blocks_08')):
     for k in 'cnr': shutil.copy(x + '_' + k + '.jpg', A + n + '-' + k + '.jpg')
+os.makedirs('assets/nevoeiro-salas', exist_ok=True)
+for a, x in (('nevoeiro-salas', 'obra'), ('nevoeiro-salas-grade', 'grade')): shutil.copy('ferramentas/assados/' + a + '.bin', 'assets/nevoeiro-salas/' + x + '.bin')
 print('16n', len(s) // 1024, 'KB; 88w', len(o) // 1024, 'KB')

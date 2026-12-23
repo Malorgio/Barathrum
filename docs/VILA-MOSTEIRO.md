@@ -207,6 +207,35 @@ As fotos de textura de Ferrugal passaram a um pacote separado, `ferrugal-fotos`,
 - Seis percursos simulados com a colisão do jogo, todos livres: a estrada de ponta a ponta, a Descida do Ferro, a Ladeira até a igreja, a estalagem, o cemitério e o pomar. Maior degrau no chão: 18 cm, na entrada do mosteiro. A carroça coberta fica no meio do traçado, no largo, e passa-se por fora dela.
 - Quadro no MacBook Air M1, janela de 1440×900, seis pontos, parado: 16,7 ms na densidade 1 (o teto da tela); 17 a 23 ms na densidade 2, contra 17 a 18 ms sem a vila. Meta: 33 ms. Uma corrida em cada densidade, sem gente nem bichos em volta; repetir quando houver moradores.
 
-**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); interiores de igreja, scriptorium, biblioteca e estalagem; gente e rotinas; livros legíveis; ponto no mapa da província e placas; som.
+**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); gente e rotinas; ponto no mapa da província e placas; som.
 
 Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.
+
+## Portas adentro
+
+No jogo desde 23/12. Felipe pediu "Interiores e livros"; pôr no jogo não é aprovação do desenho.
+
+| ![nave](../previas/nevoeiro-mosteiro/interiores/nave.jpg) | ![altar](../previas/nevoeiro-mosteiro/interiores/altar.jpg) |
+|---|---|
+| ![noite](../previas/nevoeiro-mosteiro/interiores/noite.jpg) | ![scriptorium](../previas/nevoeiro-mosteiro/interiores/script.jpg) |
+| ![torre](../previas/nevoeiro-mosteiro/interiores/torre0.jpg) | ![galeria](../previas/nevoeiro-mosteiro/interiores/torre2.jpg) |
+| ![salão](../previas/nevoeiro-mosteiro/interiores/salao.jpg) | ![quarto](../previas/nevoeiro-mosteiro/interiores/quarto.jpg) |
+
+**Por onde se anda.** Portal oeste → igreja → escada da noite, no braço sul → scriptorium → Torre dos Livros, com caracol que se sobe andando e duas galerias. Na vila: porta da frente da estalagem → salão → escada → quarto.
+
+**O que se faz.** Ler os 22 livros: quatro abertos nas mesas do scriptorium, um na estante do coro da igreja, dezesseis nas estantes da torre, por região, e o da portaria do lado de fora, junto à porta. O da portaria se escreve na hora: a última linha é de quem abre, e muda com quantos livros já leu. Na estalagem: sopa (4 de prata miúda), chave (12) e uma noite de sono, que salva o jogo.
+
+**Leitura.** Faixa escura à esquerda, sem caixa, com o lugar atrás. Setas, A/D ou E viram a folha; Esc fecha. Um livro da estante volta para a estante. O que já foi lido fica no jogo salvo.
+
+| Arquivo | O que é |
+|---|---|
+| `src/v8/88w1-livros.js` | os textos e a tela de leitura. `V8.livro(id)` abre um; `V8.estante(título,[ids])` mostra as lombadas |
+| `src/v8/88w2-nevoeiro-salas.js` | portas, colisão, andares da torre, câmera, luz pela hora, cama e sopa |
+| `previas/nevoeiro-mosteiro/salas/salas.js` | a modelagem das cinco salas |
+| `previas/nevoeiro-mosteiro/salas/assar.html` | assa geometria, luz e colisão |
+
+**Mudou uma sala?** Servidor na porta 8791, abrir `/previas/nevoeiro-mosteiro/salas/assar.html` até "pronto", `python3 ferramentas/nevoeiro.py`, `python3 build.py`.
+
+**A luz** vem assada em dois canais: fogo, fixo, e dia, que muda de cor e força com a hora. Só a sala em que se está é desenhada.
+
+MEDIDAS
