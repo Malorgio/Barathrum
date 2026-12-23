@@ -81,10 +81,9 @@
     return O;}
   /* ================= ABRIR O PACOTE ================= */
   const respira=()=>new Promise(r=>setTimeout(r,0));
-  AR.monta=()=>{if(fase)return AR.pronta;fase=1;const t0=performance.now();return AR.pronta=(async()=>{await K.monta();D.cidade=performance.now()-t0;if(!K.kit)throw new Error('a cidade não abriu');kit=K.kit;const s=atob((await __pacote('ukharred')).obra),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await respira();
+  AR.monta=()=>{if(fase)return AR.pronta;fase=1;const t0=performance.now();return AR.pronta=(async()=>{/* o pacote abre enquanto a cidade se monta: a passagem tem teto de 40 s */const abre=async()=>{const s=atob((await __pacote('ukharred')).obra),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await respira();
       const n=new DataView(u.buffer).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(u.subarray(4,4+n))),z=new Uint8Array(await new Response(new Blob([u.subarray(4+n)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-      const t={};let q=0;for(const[k,b]of h.T){const Ty={V:Float32Array,N:Int8Array,U:Float32Array,I:Uint32Array,B:Float32Array,C:Float32Array}[k],w=Ty.BYTES_PER_ELEMENT,m=b/w,o=new Uint8Array(b);for(let y=0;y<w;y++){const a=q+y*m;for(let i=0;i<m;i++)o[i*w+y]=z[a+i];}q+=b;t[k]=new Ty(o.buffer);await respira();}
-      H=h;T=t;AR.poeCaixas(h.barra);for(const p of h.P)p.m=[null,null];AGUA=agua();fila.push(['p']);raiz.visible=true;await perto();D.ms=performance.now()-t0;V8.arredUPronta=1;})().catch(e=>{console.error('Ukhumar, arredores',e);AR.erro=String(e&&e.stack||e);});};
+      const t={};let q=0;for(const[k,b]of h.T){const Ty={V:Float32Array,N:Int8Array,U:Float32Array,I:Uint32Array,B:Float32Array,C:Float32Array}[k],w=Ty.BYTES_PER_ELEMENT,m=b/w,o=new Uint8Array(b);for(let y=0;y<w;y++){const a=q+y*m;for(let i=0;i<m;i++)o[i*w+y]=z[a+i];}q+=b;t[k]=new Ty(o.buffer);await respira();}return[h,t];},pac=abre();pac.catch(()=>0);await K.monta();D.cidade=performance.now()-t0;if(!K.kit)throw new Error('a cidade não abriu');kit=K.kit;const[h,t]=await pac;H=h;T=t;AR.poeCaixas(h.barra);for(const p of h.P)p.m=[null,null];AGUA=agua();fila.push(['p']);raiz.visible=true;await perto();D.ms=performance.now()-t0;V8.arredUPronta=1;})().catch(e=>{console.error('Ukhumar, arredores',e);AR.erro=String(e&&e.stack||e);});};
   /* ================= NÍVEL POR DISTÂNCIA ================= */
   let AGUA=[],PLAN=[],ger=null,alvo=null;const fila=[],FT=Object.values(AR.FINA).map(r=>({r,x:(r[0]+r[2])/2,z:(r[1]+r[3])/2,m:null,q:0})),PERTO=46,LONGE=340,VERT=205;
   const dC=(p,x,z)=>hyp(p.o[0]+1000-x,p.o[2]-z)-p.r,dR=(r,x,z)=>hyp(Math.max(r[0]-x,x-r[2],0),Math.max(r[1]-z,z-r[3],0)),sai=o=>{o.traverse(q=>q.geometry&&q.geometry.dispose());o.parent&&o.parent.remove(o);};
@@ -100,6 +99,8 @@
   V8.obras.push({perto:(x,z)=>AR.perto(x-F.x,z-F.z),monta:()=>AR.monta(),pronta:()=>!!V8.arredUPronta||!!AR.erro});AR.perto=(x,z)=>x>-830&&x<370&&z>-620&&z<340;
   let un=0,ux=1e9,uz=1e9;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const x=player.pos.x-F.x,z=player.pos.z-F.z,on=player.zone==='vila'&&x>-1250&&x<800&&z>-1050&&z<780;if(on&&!fase&&K.kit)AR.monta();if(!H||!V8.arredUPronta){raiz.visible=false;return;}if(raiz.visible!==on){raiz.visible=on;if(!on)for(const f of FT)if(f.m)f.m.visible=false;}if(!on)return;
     uV.value+=dt;un-=dt;if(un<=0){un=.3;if(hyp(x-ux,z-uz)>6){ux=x;uz=z;pede(x,z);}mostra(x,z);}if(fila.length||ger)passo(V8.montaChao?14:2);};
+  /* a câmera para nas paredes largas, até a altura de cada uma */
+  {const cb=V8.casasBatem;V8.casasBatem=(X,Y,Z)=>{const l=AR.caixas(X-F.x,Z-F.z);if(l){const x=X-F.x,z=Z-F.z;for(const b of l)if(b[4]!==undefined&&Y<b[4]+.1&&x>b[0]&&x<b[1]&&z>b[2]&&z<b[3])return true;}return!!(cb&&cb(X,Y,Z));};}
   /* ================= A GENTE DE FORA DOS MUROS =================
      Posto fixo, sem recolher: quem vive ali dorme ali. O corpo congela de longe por V8.geloUkh. */
   const G=V8.GENTE,E=V8.corpoDe,g_=(x,z,yaw,n,a,c,i,o,j,t,d,u,w,v,k)=>({x,z,yaw,p:{n,a,c,i,f:v.fem||0,m:'fora dos muros de Ukhumar',o,r:{},j,h:o[0].toUpperCase()+o.slice(1)+'.',v,t,d,u,w,g:k||null,k:[],s:null}});
