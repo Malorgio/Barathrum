@@ -11,6 +11,8 @@ export const E1={u:18.1,v:3,l:20,n:7,pis:.42,pat:2},E2={u:46,v:-10,l:18,n:10,pis
 export const BAS={v:-10,u0:79,vaos:11,p:4.4,a:6.2,b:12.2,cru:13,ap:5.6};BAS.u1=BAS.u0+BAS.vaos*BAS.p;BAS.u2=BAS.u1+BAS.cru;
 export const ATR={u0:83,u1:119,v0:5,v1:39,g:4.2},SINO={u:80,v:-28.5,l:6.4,h:31},COFRE={u:131,v:22,l:9,h:19},NINFEU={u:26,v0:-29,v1:-9},TEATRO={u:26,v:23.5,r:8.6};
 export const AQ={u:31.5,v0:-9,v1:-82,h:12.4,p:5.2};
+/* fora da muralha o aqueduto vira para o lado da estrada e passa sobre a Vinha de Baixo (aprovado em 22/12/2026) */
+export const AQF=[[31,-82],[8,-112],[-46,-142],[-120,-160],[-210,-168],[-300,-196],[-420,-262]];
 export const hv=u=>{let h=0;for(const g of VIA.grupos){const k=Math.max(0,Math.min(VIA.n,Math.ceil((u-g)/VIA.pis)));h+=k*VIA.esp;}return h;};
 export const lado=u=>u<-18?mix(0,2.4,ss(-68,-18,u)):2.4+(N.t3-2.4)*ss(14,84,u);
 export const dentro=(u,v,P=MURO)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>v)!==(b[1]>v)&&u<(b[0]-a[0])*(v-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};

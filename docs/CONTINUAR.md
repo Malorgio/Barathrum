@@ -48,7 +48,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 - **Fase 2, primeira prova aprovada por Felipe em 22/12/2026:** vinha, olivais e vinícola de Aurelia em `previas/arredores-aurelia/`, com fotos, medidas e defeitos conhecidos no `LEIA.md` de lá. Nada foi para o jogo.
 - **Aldermere, prova aprovada por Felipe em 22/12/2026, com o rio sumindo na boca de pedra:** trigal em ceifa, estrada, vau, moinho, árvore com altar e os outros lugares do mapa, com gente e interface, em `previas/arredores-aldermere/`. Medidas e defeitos no `LEIA.md` de lá. Falta levar a boca do rio ao mapa da fase 1. Nada foi para o jogo.
 - **Próximo passo:** levar a vinha ao jogo, em cópia e com perfil separado. Antes: dividir as fotos com a cidade (hoje 325 MB de textura), aliviar o quadro que refaz a sombra (30 a 34 ms) e corrigir os defeitos do `LEIA.md`. Depois, medir dentro do jogo.
-- **Decidido por Felipe em 22/12/2026:** o aqueduto de Aurelia vira para o lado da estrada e passa sobre a Vinha de Baixo. Falta mudar a saída dele na cidade (`agua_` em `previas/sete-selos-roma/concept/cidade.js`), que ainda curva para o outro lado; o caminho certo é `AQ` em `previas/arredores-aurelia/lugar.js`.
+- **Decidido por Felipe em 22/12/2026:** o aqueduto de Aurelia vira para o lado da estrada e passa sobre a Vinha de Baixo. Feito em 22/12 também na prévia da cidade (`previas/sete-selos-roma/`): as duas leem o mesmo caminho, `AQF` em `concept/planta.js`. As fotos antigas `aerea.jpg` e `planta.jpg` da cidade ainda mostram a curva velha.
 - **Ainda sem resposta de Felipe:** a «maré do lago» de Salmoura.
 
 ## TODO, na ordem
