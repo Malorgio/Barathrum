@@ -1,6 +1,6 @@
 # Arredores de Ukhumar, no jogo
 
-Branch `arredores/ukhumar-no-jogo`, com a `main` de 23/12 (Hrafnvik) dentro. **Não** está na `main`: espera ordem de Felipe.
+Na `main` desde 23/12, a pedido de Felipe (regra nova: todas as frentes trabalham na `main`). A branch de origem é `arredores/ukhumar-no-jogo`.
 
 ## Onde fica cada coisa
 
@@ -44,6 +44,8 @@ São dezesseis linhas porque a horta e a comporta dela, um lugar só na ficha, a
 - **Chegada:** teleporte até o mausoléu em 25,6 s, com o Mac ocupado (teto de 120 s).
 - **Salvar e Continuar:** salvo dentro do mausoléu; o Continuar volta ao mesmo ponto, em 43 s com o Mac ocupado. O save aparece no título como "A estrada, longe de tudo", porque a marca de Ukhumar só vai até 140 m do centro.
 - **Colisão, sem tela** (`conferir.js`): 13 trilhas, rampa máxima 0,69, nenhum empurrão, 609 caixas, as duas salas se atravessam a pé e nenhuma parede fura.
+- **A pé:** as treze trilhas corridas até o fim com a colisão do jogo, a 7 m/s, sem prender. A 1280×720, média de 17 a 19 ms por quadro correndo.
+- **Som:** as 15 gravações usadas carregam; vento, areia, água, margem, rola e silêncio do mausoléu sobem no lugar certo; sons soltos tocam; eco de 1,1 no mausoléu. Conferido por contador, com a cópia muda: **ninguém ouviu ainda**, falta acertar volume de ouvido.
 
 ## Tempo de quadro
 
@@ -55,7 +57,7 @@ São dezesseis linhas porque a horta e a comporta dela, um lugar só na ficha, a
 | Fosso | 21,9 ms | 22,1 ms | 22,3 ms |
 | Oásis | 24,0 ms | 24,1 ms | 23,0 ms |
 
-Abaixo da meta de 33 ms. Na horta, tirar a lavoura não muda nada (22,6), nem trocar o material dela (22,8) ou tirar a sombra (23,0). O que pesa é o chão, comum à ilha: sem ele, 18,2 ms. Os 74 a 87 ms de antes não valem mais: a suspeita é de Mac ocupado, porque nada foi aliviado na lavoura desde então. Não foi medido andando nem em luta.
+Abaixo da meta de 33 ms. Na horta, tirar a lavoura não muda nada (22,6), nem trocar o material dela (22,8) ou tirar a sombra (23,0). O que pesa é o chão, comum à ilha: sem ele, 18,2 ms. Os 74 a 87 ms de antes não valem mais: a suspeita é de Mac ocupado, porque nada foi aliviado na lavoura desde então. Não foi medido em luta nem de noite.
 
 ## O que se corrigiu nesta passagem
 
@@ -63,3 +65,9 @@ Abaixo da meta de 33 ms. Na horta, tirar a lavoura não muda nada (22,6), nem tr
 - Fio de estrada solto no céu, visto de cinco lugares: a fita some além de 420 m enquanto se está nos arredores.
 - Bocas de pigmento soltas no meio do degrau: agora entram no pé da encosta, com o escuro escondido.
 - Jarros na frente da porta da casa do poço; montes de areia que entravam na câmara do mausoléu.
+
+## Falta
+
+- Ouvir o som e acertar os volumes.
+- Felipe ver as posições novas dos treze lugares.
+- O save feito longe do centro ainda diz "A estrada, longe de tudo".

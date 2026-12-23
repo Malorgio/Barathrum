@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 16h10, para a outra conta Pro que já trabalha neste projeto. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 17h39, para a outra conta Pro que já trabalha neste projeto. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 **Se Felipe escreveu só "leia os md e continue", é isto que se faz:**
 
@@ -9,17 +9,17 @@ Atualizado em 23/12/2026, 16h10, para a outra conta Pro que já trabalha neste p
 3. Trabalhar nesta ordem, com aprovação automática da opção recomendada e prévia mostrada a cada etapa:
    1. **Hrafnvik**: na `main` desde 23/12, já aliviada; falta trazer gente, rotina, noite e portas da prévia.
    2. **Interiores de Aurelia:** comparar `cidades/aurelia-interiores` com `copia/aurelia-interiores-aberto`, testar e terminar.
-   3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): conferidos com Hrafnvik, com som e interiores; ler [ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md). Falta a ordem de Felipe para juntar.
+   3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): conferidos com Hrafnvik, com som e interiores; na `main` desde 23/12; ler [ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md). Falta ouvir o som e acertar volumes.
    4. **Fichas de itens** que faltam: roupas, consumíveis e diversos.
 4. Sem ordem dele: não juntar cidades na `main`, não mexer na fonte de Aurelia, não atualizar o app instalado.
 
 ## Retomar por aqui (23/12, 16h30)
 
-**Em andamento em conversas próprias desde 23/12, 16h20; não refazer:** interiores de Aurelia (`cidades/aurelia-interiores`), arredores de Ukhumar (`arredores/ukhumar-no-jogo`) e chefes (`combate/chefes`). Antes de pegar uma dessas frentes, `git fetch` e ver a data do último commit da branch.
+**Em andamento em conversas próprias desde 23/12, 16h20; não refazer:** interiores de Aurelia (`cidades/aurelia-interiores`) e chefes (`combate/chefes`). Antes de pegar uma dessas frentes, `git fetch` e ver a data do último commit da branch.
 
 1. **Hrafnvik, na `main` desde 23/12** ([HRAFNVIK.md](HRAFNVIK.md)). Desempenho feito: capim, troncos e formas distantes aliviados. Com o Mac livre e a cidade vazia, a média caiu de 38 para 33 ms por quadro (meta 33). Os 92 e 77 ms de antes foram medidos com outra cópia do jogo aberta e não valem. Assar o chão não compensa (5% no máximo). **Próximo:** trazer gente, rotina, noite e portas da prévia para o jogo e medir com elas; depois, o peso comum ao jogo (54% do desenho).
 2. **Câmera nas paredes:** o conserto de `77-rotina.js` entrou na `main` com Hrafnvik: a câmera volta a respeitar as paredes de Ukhumar, Aurelia, Ferrugal e Derradeira. Conferido de perto em Aurelia e Ukhumar.
-3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): os quinze lugares estão no jogo, na branch, já com a `main` de 23/12 e Hrafnvik dentro. Casa do poço e mausoléu abertos por dentro, som próprio, ar seco no lugar da névoa azul. Treze lugares mudaram de posição em relação à prévia aprovada: a lista, os testes e as medidas estão em [ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md). Espera ordem para juntar.
+3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): **na `main` desde 23/12.** Os quinze lugares foram conferidos em foto, a pé e com Hrafnvik junto. Casa do poço e mausoléu abertos por dentro, som próprio, ar seco no lugar da névoa azul. Treze lugares mudaram de posição em relação à prévia aprovada: a lista, os testes e as medidas estão em [ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md). Falta ouvir o som.
 4. **Interiores de Aurelia** (`cidades/aurelia-interiores`): em andamento em 23/12. O que estava em aberto às 14h50, **sem teste**, está copiado em `copia/aurelia-interiores-aberto`; se a branch principal tiver commit mais novo, vale ela.
 5. **Europa esquecida** (`lugares/europa-esquecida`): primeira leva em prévia, **espera a aprovação de Felipe**.
 6. **Itens:** armas, seis escudos e 26 armaduras já estão **no jogo** na branch `roupas/povos` (que tem a `main` de 23/12 dentro; espera ordem para juntar). Não refazer. Faltam as fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
@@ -106,7 +106,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Interiores de Aurelia | `cidades/aurelia-interiores` | conversa própria aberta em 23/12 |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
-| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | **no jogo, nesta branch; falta juntar na `main`.** Planta em `16m`, obra e gente em `88p2`, som em `88p3`, assada por `ferramentas/arredores-ukhumar.py`. Tudo em [ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md). Fotos em `previas/arredores-ukhumar-no-jogo/` |
+| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | **na `main` desde 23/12.** Planta em `16m`, obra e gente em `88p2`, som em `88p3`, assada por `ferramentas/arredores-ukhumar.py`. Tudo em [ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md). Fotos em `previas/arredores-ukhumar-no-jogo/` |
 | Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
 | Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) juntado em 23/12; falta testar a chegada |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
