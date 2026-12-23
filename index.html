@@ -65345,7 +65345,8 @@ const V8={
   const PH=new Float32Array(N+1);
   {const R=new Float32Array(N+1);for(let i=0;i<=N;i++){const x=PX[i],z=PZ[i];
       if(i<=iA)R[i]=mix(_gl(x,z),hA,ss(iA-40,iA,i));else if(i<=iK){const [t]=eixo(x,z);R[i]=rampa(t);}else{const o=V.perto(x,z);R[i]=(o[1]*4>EZ.tS?fundo(o[1]*4):Math.min(HK,fundo(o[1]*4)));}}
-    for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}}
+    for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}
+    /* na sela a rampa e o vale não chegavam na mesma altura: degrau de 1,5 m em 2 m de estrada */const Q=PH.slice(),J=30;for(let i=Math.max(1,iK-J);i<=Math.min(N-1,iK+J);i++){const w=Math.min(12,J-Math.abs(i-iK));let s=0,c=0;for(let k=-w;k<=w;k++){s+=Q[clamp(i+k,0,N)];c++;}PH[i]=s/c;}}
   const piso=s=>{const i=clamp(Math.floor(s),0,N-1);return mix(PH[i],PH[i+1],s-i);};
   /* o chão que se pisa: alturaNO, e perto da estrada o leito dela */
   const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaNO(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
@@ -65353,7 +65354,7 @@ const V8={
   const noNO=(x,z)=>{if(z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(x>40&&(r<1060||b>5))return 0;/* além dos Dentes, a cunha de 0° a 5° não era de ninguém */if(b<275&&b>5)return 0;return 1;};
   groundH=function(x,z){if(!noNO(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
-      const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
+      const k=Math.max(ss(40,16,o[0])*ss(120,134,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
     if(setor(rumo(x,z))<=0&&r<1050)return _gl(x,z);
     return fora(x,z);};
   /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, a sela e o vale */
@@ -66565,7 +66566,9 @@ class V8Geo{
     for(let j=0;j<=cs;j++)for(let i=0;i<=cs;i++){
       const I=ci*cs+i,J=cj*cs+j,x=I*step-HALF,z=J*step-HALF,h=H[J*S1+I];
       const nx=(hAt(I-1,J)-hAt(I+1,J))/(2*step),nz=(hAt(I,J-1)-hAt(I,J+1))/(2*step),l=Math.hypot(nx,1,nz);
-      g.v(x,h,z,nx/l,1/l,nz/l);
+      /* sob a fita das estradas o chão da vila desce um pouco: rentes, os dois brigavam e a neve aparecia listrada no calçamento */
+      let dR=9;if(x*x+z*z>84*84)for(const R of[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste])if(R)dR=Math.min(dR,R.em(x,z)[0]);
+      g.v(x,h-.17*V8.ss(4.4,2.9,dR),z,nx/l,1/l,nz/l);
       const slope=1-1/l,md=Math.hypot(x+132,z+112);
       const rock=V8.clamp(slope*3.6+V8.ss(178,206,Math.hypot(x,z))*0.7*(z>120?V8.ss(16,80,V8.sul.d(x,z)):1),0,1);
       const snow=V8.clamp(V8.ss(7,15,h)*V8.ss(96,62,md)+V8.ss(60,30,Math.hypot(x+126,z+104))*0.6,0,1);
@@ -66824,11 +66827,13 @@ class V8Geo{
       float b0=texture2D(nzS,qb).r,bx=texture2D(nzS,qb+vec2(tx,0.0)).r,bz=texture2D(nzS,qb+vec2(0.0,tx)).r;
       vec3 bp=(vec3(a0-ax,0.0,a0-az)*30.0+vec3(b0-bx,0.0,b0-bz)*14.0)*fdR;
       normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);}`;
-   const faz=longe=>{const m=new T3.MeshLambertMaterial({vertexColors:true,fog:false,side:T3.DoubleSide});m.customProgramCacheKey=()=>'v8serra'+longe;
+   const faz=longe=>{const m=new T3.MeshLambertMaterial({vertexColors:true,fog:true,side:T3.DoubleSide});m.customProgramCacheKey=()=>'v8serra2'+longe;
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
      sh.uniforms.tR={value:V8.TX.rockD};sh.uniforms.nzS={value:V8.noiseTex};
-     sh.vertexShader='attribute float aNeve;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNeve=aNeve;vWp=position;vWn=normal;vDs=length(mvPosition.xyz);vHh=position.y;vXz=position.xz;');sh.uniforms.jan=V8.janela;
-     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',SERRA_DET).replace('#include <normal_fragment_maps>',SERRA_REL).replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
+     sh.vertexShader='attribute float aNeve;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNeve=aNeve;vWp=position;vWn=normal;\n#ifdef USE_INSTANCING\nvWp=(instanceMatrix*vec4(position,1.0)).xyz;\n#endif\nvDs=length(mvPosition.xyz);vHh=vWp.y;vXz=vWp.xz;');sh.uniforms.jan=V8.janela;
+     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',SERRA_DET).replace('#include <normal_fragment_maps>',SERRA_REL)
+      /* até onde vai a malha de perto, a mesma névoa do chão; dali em diante, só o véu do relevo. Sem isso, o morro e a mata a menos de 150 m ficavam pretos em cima de um chão enevoado */
+      .replace('#include <fog_fragment>','vec3 puroS=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puroS,smoothstep(230.0,340.0,vDs));').replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);
      /* centroid: no contorno do morro a distância não pode ser medida fora do triângulo (dava pontilhado claro) */for(const k of['vertexShader','fragmentShader'])sh[k]=sh[k].replace(/varying (float|vec2|vec3) (vNeve|vWp|vWn|vDs|vHh|vXz);/g,'centroid varying $1 $2;');};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new T3.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
@@ -78251,7 +78256,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
         if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;}
         float gr=dot(e,vec3(.333));e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);e*=.82+.36*n1;
         c=mix(c,e,rk);ilN=mix(ilN,bb*1.3,rk);}
-      float hn=mix(p.y-70.,p.y,cd)+smoothstep(.35,.95,Q.a)*95.+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30);
+      float hn=mix(p.y-70.,p.y,cd)+smoothstep(.35,.95,Q.a)*95.+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)));/* na cinza da caldeira a neve não para */
       if(nv>0.){vec3 e=ilP(6,w,1./9.,gx,gy,n1)*vec3(.58,.62,.69);c=mix(c,e,nv);ilN=mix(ilN,ilB(6,w/9.,gx/9.,gy/9.)*.6,nv);ilR=mix(ilR,.75,nv);}
       return c;}`;
   /* ---- perto ---- */

@@ -17,7 +17,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. A 7 está na `main`; a 8 está na branch `interface/telas-fase8`, à espera da ordem de juntar | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
-| Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
+| Ilha | 2 a 4 feitas; 5 em parte, na branch `ilha/estradas`, à espera da ordem de juntar | medir andando; nomes, barco e vida nas terras novas |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
@@ -55,10 +55,10 @@ Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COL
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Mapa, biomas e lugar das cidades | Aprovada: **plano B**, com Ferrugal, Aurelia, Derradeira e Ukhumar em lugar novo |
-| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | **No jogo desde 22/12.** Falta: andar as estradas no jogo e reduzir os cortes de Ferrugal (74 m) e Ukhumar (58 m) |
-| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Em obra, no jogo:** cor pronta; troncos, tocos, pedra e samambaia por bioma. Falta planta própria de areia e gelo, conferir a borda e o entorno das cidades |
-| 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | Por fazer |
-| 5 | Auditoria e FPS na travessia do gelo às dunas | Por fazer |
+| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | **No jogo desde 22/12.** Estradas percorridas em 23/12; os cortes de Ferrugal e Ukhumar ficaram como garganta |
+| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Feita em 23/12:** cor, plantas próprias de areia e gelo, borda conferida em (3700, −2430). O entorno das cidades segue em `ARREDORES.md` |
+| 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | **Feita em 23/12.** Falta só Aurelia–Hrafnvik, que espera Hrafnvik entrar |
+| 5 | Auditoria e FPS na travessia do gelo às dunas | **Em parte:** percurso por programa e medida parado em cinco lugares (16,6 a 23,7 ms). Falta medir andando e em sessão longa |
 
 Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das cidades. Ainda faltam: nomes da ilha, da baía, das três ilhas e das seis ruínas; a costa no mapa da província; barco no mar; gente, bicho e motivo de ir às terras novas.
 

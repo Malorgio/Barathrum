@@ -44,7 +44,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
 
-O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mundo está em **49%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
+O jogo inteiro está em torno de **37%**. Sem contar a recriação total, o mundo está em **49%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
 
 | Frente | Peso | Pronto | O que segura |
 |---|---|---|---|
@@ -57,7 +57,7 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | – Salmoura | | 80% | maré, noite, auditoria |
 | – Hrafnvik | | 55% | em prévia, pesada |
 | – Aldermere | | 30% | só a Rua do Sal |
-| Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
+| Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
 | Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
 | Telas | 5 | 95% | controle de verdade, desempenho |
@@ -71,6 +71,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Frente | Branch | Estado |
 |---|---|---|
 | Telas, fase 8 | `interface/telas-fase8` | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
+| **Ilha: estradas, ponte, plantas** | `ilha/estradas` (contém `interface/afogado`) | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
 | Afogado e corpos em malha cheia | `interface/afogado` (contém a fase 8 das telas) | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
 | Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | juntada na `main` em 23/12 |
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
@@ -93,7 +94,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 
 ## Fila de pedidos novos (23/12)
 
-1. **Concluir a ilha** (em andamento, na mesma branch): estradas entre cidades, trilhas da orla, ponte da Caldeira, plantas de areia e de gelo.
+1. **Concluir a ilha: feito em 23/12**, na branch `ilha/estradas` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
 2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
 3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
 
@@ -144,7 +145,15 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
    **Fase 8 (2880×1800, devolução e viagem): feita em 23/12**, na branch `interface/telas-fase8`, ainda fora da `main`. A devolução pela névoa agora acontece (`src/v8/89ze-devolvido.js`), a gravura do bestiário cabe inteira e a passagem da província tem foto própria. Ajustada a pedido dele: quatro parágrafos de história por cidade (`89zf-historia.js`), morte legível, devolução com névoa e texto novo. Regra dos textos: sem nome de pessoa, sem explicar o além, nada dos finais. Só falta o controle de verdade, que depende de Felipe, e medir o desempenho.
 3. **Ilha: o plano B está no jogo desde 22/12** (relevo, rios, cor dos biomas e as quatro cidades no lugar novo, ainda com os prédios antigos). Agora se edita direto em `src/v8` (`16a`, `16j`, `16k`, `84*`, `89x` a `89z`) e `assets/ilha/mapa.bin`; o `remenda.py` da prévia não vale mais. Fotos em `previas/ilha-no-jogo/`. O Rio do Maciço acaba na gruta (recomendada, aprovação automática). Save antigo: quem estava numa cidade acorda na mesma rua, no lugar novo.
    Consertado na entrada: relevo grosso que atravessava a gruta; árvores de longe pretas ou flutuando na névoa; abeto na cinza e na areia; troncos, tocos e samambaia conforme o bioma.
-   **Falta:** andar as quatro estradas dentro do jogo (só andadas na prévia); rampa de 0,95 medida na estrada de Ferrugal junto à vila, em (−118, −215), sem saber se é antiga; cortes fundos de Ferrugal e Ukhumar; borda do chão a partir de (3700, −2430), escondida pela névoa na foto; névoa muito fechada nas chegadas; costa no mapa da província; FPS e tempo de carregar.
+   **Feito em 23/12 (branch `ilha/estradas`):**
+   - Quatro estradas entre cidades (Ferrugal a Derradeira, Derradeira a Salmoura, Aurelia a Ukhumar, Salmoura a Ukhumar) e cinco trilhas (gelo, baía de seixo, farol, estrada da ponte, subida da caldeira): 35 km em `assets/ilha/trilhas.json`. Traçadas por `ferramentas/ilha/trilhas.js`. **Para retraçar, esvazie antes o `trilhas.json` e refaça o jogo**; senão o traçador lê o chão já escavado.
+   - Placas nas pontas (`88t-placas-ilha.js`).
+   - Ponte da Caldeira (`89zc-ponte-caldeira.js`): 714 m, dezoito arcos, casa de porta em ruína. O jogo só conhece x e z, então `V8.ponteCaldeira.baixo` guarda se o jogador está em cima ou nadando embaixo.
+   - Areia: capim de duna, arbusto seco, planta rasteira e galhos. Gelo: abeto torto pelo vento, tronco seco, pedra e galho com neve (`89y-ilha-mata.js`, `ferramentas/ilha_plantas.py`).
+   - Consertos: chão faltando nas divisas entre as cinco estradas antigas (a janela agora é a soma, `V8.janPoe`); mata e morro pretos a menos de 150 m; neve listrada no calçamento junto à vila; degraus da estrada de Ferrugal no pé da montanha e no Colo da Forja; neve na caldeira do vulcão.
+   - As catorze estradas foram percorridas por programa, com os objetos carregados: nenhuma dentro d'água, nenhum trecho bloqueado fora da vila; três encostos de até 0,8 m em pedra ou parede junto à vila. Rampa máxima nas novas: 0,20 nas estradas e 0,44 nas trilhas. Nas antigas sobra uma rampa de 0,63 na de Ferrugal, em (−87, −63), dentro da vila.
+   - Medido em 23/12 com uma cópia só do jogo, 2880×1800, máquina fria, resolução interna de 1,11 (o jogo ajusta sozinho), 5 s parado em cada lugar, mediana por quadro: ponte 16,6 ms, dunas 16,7, gelo 16,6, brejo 16,7, vila 23,7. Falta medir andando, sessão longa e tempo de carregar.
+   **Falta:** costa e estradas novas no mapa da província; nomes; barco; gente e bicho nas terras novas; a estrada Aurelia–Hrafnvik, quando Hrafnvik entrar. Os cortes de Ferrugal (74 m) e Ukhumar (58 m) ficaram: hoje se leem como garganta de serra.
 4. **Cidades (foco pedido por Felipe em 22/12):** trocar os prédios antigos pelos das prévias aprovadas, uma cidade por vez, no terreno que já está no jogo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
    **Ordem de Felipe em 22/12: esquecer as cidades antigas.** Não ler, não consertar e não reaproveitar os prédios delas; saem conforme cada nova entra. Conferido no mesmo dia: não há versão mais nova das cidades em outra branch nem em outra conversa; as prévias da `main` são as últimas.
    **Ukhumar, a do Zigurate: no jogo desde 22/12.** Planta em `src/v8/16i-ukhumar.js`, obra em `88p-ukhumar.js`, assets em `assets/ukhumar-nova/`. A cidade antiga saiu inteira do código. Fotos em `previas/ukhumar-no-jogo/`.
