@@ -156,3 +156,13 @@ Não precisam ser juntadas: `botanica/*`, `economia/caravana`, `salmoura/crianca
 - FPS e tempo de carregar com a ilha nova.
 - Nuvens com corpo (vieram do PR 29) dentro da ilha nova.
 - A luta inteira, a abertura do afogamento e as missões depois da troca de nomes.
+
+## Em obra: Salmoura nova no jogo (começada em 23/12, 0h30)
+
+Felipe aprovou a fase 4. O branch já foi juntado aqui. Caminho escolhido, o mesmo de Ferrugal:
+
+1. **Planta e colisão:** `previas/salmoura/{concept/planta,concept/camadas,trecho/guarda,cidade/ligas,cidade/salina,trecho/colide}.js` viram um arquivo gerado no lugar de `src/v8/85-salmoura.js`, com `S.piso`, `S.casas`, `S.farol`, `S.capela`. Coordenadas: x = u − 300, z = v + 2200, altura = h − 6.
+2. **Terreno:** baixio de lodo só sob a cidade (u −128 a 104, v −4 a 150).
+3. **Obra:** assar os três níveis de `K.OBJ` em quadras, um pacote `dados/salmoura.js` carregado de perto.
+4. **Gente e missões:** as 16 casas mantêm dono e porta; Otávio vai para a escada do farol; barco do rio, para a bacia da chegada; a Capela dos Afogados fica onde está.
+5. Só tirar `88c`/`88e` antigos quando 1 a 4 estiverem de pé.
