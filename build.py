@@ -33,7 +33,7 @@ svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').re
 png = lambda p: 'data:image/png;base64,' + b64(p)
 dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
     'provincia': jpg('assets/telas/provincia.jpg'),
-    'logoBrasa': png('assets/telas/logo/brasa.png'), 'logoBranco': svg('assets/telas/logo/branco.svg'),
+    'logoBranco': svg('assets/telas/logo/branco.svg'),
     'chama': [jpg(p) for p in sorted(glob.glob('assets/telas/chama*.jpg'))],
     'fotos': {p.split('/')[-1][:-4]: jpg(p) for p in sorted(glob.glob('assets/telas/lugares/*.jpg'))}}, ensure_ascii=False) + ';\n'
 
@@ -61,7 +61,7 @@ inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + 
 html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)
 html = html[:m.start()] + inline + html[m.end():]
-carga = re.sub(r'\{\{(\w+)\}\}', lambda k: svg('assets/telas/logo/branco.svg') if k.group(1) == 'logo' else jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
+carga = re.sub(r'\{\{(\w+)\}\}', lambda k: png('assets/telas/logo/brasa.png') if k.group(1) == 'logo' else jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
 html = html.replace('<body>', '<body>\n' + carga, 1)
 os.makedirs('mac/app/dados', exist_ok=True)
 for p in glob.glob('mac/app/dados/*.js'):
