@@ -161,7 +161,18 @@ Página: `previas/nevoeiro-mosteiro/trecho/index.html?leve`. Pacote pronto: `fer
 | Tudo na tela, com mata, chão e sombra | 6,5 a 11,7 milhões | 0,8 a 1,3 milhão |
 | Só a vila, sem sombra, por vista | não medido | 88 a 333 mil triângulos e 113 a 366 desenhos, antes dos últimos acertos |
 
-<!--FPS-->
+**Quadros por segundo** no MacBook Air M1, na bateria, a 1600×900, numa caminhada de 22 s da estrada até o mosteiro, com o computador livre:
+
+| | Cheia | Leve, duas corridas |
+|---|---|---|
+| Média | 29,3 | 36,6 e 37,4 |
+| 1% dos quadros mais lentos | 51 ms | 34 ms |
+
+**Falta confirmar:** depois dessa medida entraram a sombra das quadras de longe e os abetos completos até 60 m, que pesam um pouco mais. As corridas seguintes pegaram o computador ocupado por outros programas (a própria versão cheia caiu para 6,5) e foram descartadas. É a prévia, não o jogo: dentro dele a medida tem de ser refeita.
+
+Escondendo só a vila, o quadro fica de 0 a 3 ms mais curto; o resto do tempo é mata, chão, céu e sombra da prévia.
+
+Lado a lado, cheia em cima e leve embaixo: [chegada](../previas/nevoeiro-mosteiro/leve/fotos/chegada.jpg) · [largo](../previas/nevoeiro-mosteiro/leve/fotos/largo.jpg) · [fachada](../previas/nevoeiro-mosteiro/leve/fotos/fachada.jpg) · [claustro](../previas/nevoeiro-mosteiro/leve/fotos/claustro.jpg) · [geral](../previas/nevoeiro-mosteiro/leve/fotos/geral.jpg)
 
 **O que mudou por dentro:**
 - As peças que só aparecem de perto eram criadas em dobro na igreja, nas alas e no mercado. Agora saem uma vez.
