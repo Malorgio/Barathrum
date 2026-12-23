@@ -100,7 +100,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 a 4 | Lago refeito: abertura, andar, horas, o afogado acorda | em prévia |
-| Lugar | Vale Afogado, trilha até a portaria, luz do mosteiro como guia | em prévia, 23/12 |
+| Lugar | Vale Afogado, trilha até a portaria, luz do mosteiro como guia; Seu Tomé espera no largo (decidido em 23/12) | em prévia, 23/12 |
 | 5 | Auditoria, redução de peso, FPS e encaixe | depois ou junto da Vila do Nevoeiro |
 
 ### Aurelia, a Imperial

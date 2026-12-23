@@ -67,10 +67,13 @@ Sobe 42 m, com rampa máxima de 18%. A pé, da praia à portaria: 2 min 46 s.
 
 **Ordem:** a Vila do Nevoeiro precisa entrar antes ou junto; sem ela a trilha não leva a lugar nenhum.
 
+## Decidido
+
+**Seu Tomé espera no largo da Vila do Nevoeiro** (Felipe, 23/12/2026). Ele continua morando em Aldermere, a uns 4 km. O lume, o caldo e a trouxa na praia continuam sendo dele. Do largo, leva a Aldermere quem quiser; quem não quiser vai a pé. No encaixe, `89mb-tome-lagoa.js` e o fim de `80-abertura.js` mudam por isso.
+
 ## Decisões abertas
 
 | Ponto | Recomendado |
 |---|---|
-| Seu Tomé acende o lume e volta para buscar o afogado, mas mora em Aldermere, a uns 4 km | Mantém o lume, o caldo e a trouxa. Ele espera no largo da vila e leva quem quiser a Aldermere; quem não quiser vai a pé |
 | As primeiras missões estão em Aldermere | Ficam lá. A vila dá cama, comida, trabalho pequeno e o motivo de seguir a estrada |
 | A abertura do jogo (correntes, subida) e o tutorial sem texto se encontram na praia | Usar os dois: as correntes até emergir, o tutorial dali em diante |
