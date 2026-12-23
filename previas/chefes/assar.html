@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>Assar Gundar</title><base href="../ferrugal/trecho/">
+<!-- Monta o corpo inteiro uma vez, simplifica em duas versões e manda para ferramentas/assados/gundar.bin. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const {gundar}=await import('../../chefes/gundar.js');const {simplifica,empacota}=await import('../../chefes/simples.js');
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},t0=performance.now(),G=gundar({});
+/* rosto e mãos guardam forma; pano e costas cedem primeiro */const peso=(x,y,z)=>1+9*ss(.75,.35,Math.hypot(x,y-4.95,z-.65))+3*ss(.9,.5,Math.hypot(Math.abs(x)-2.8,y-2.75,z));
+const PERTO={pele:30000,pano:3600,ferro:15500,forja:19500,cabelo:2600,couro:3200,trave:900,osso:2600,brasa:1500},LONGE={pele:5200,pano:900,ferro:2600,forja:4200,cabelo:500,couro:900,trave:200,osso:300,brasa:350},L=[],tri={};
+for(const m of G.malhas){const g=m.geometry,a=g.attributes,b={P:a.position.array,N:a.normal.array,S:a.skinIndex.array,W:a.skinWeight.array,C:a.aC.array,I:g.index.array},n=b.I.length/3,p=simplifica(b,PERTO[m.name]??n,{peso,borda:m.name!=='cabelo'}),l=simplifica(p,LONGE[m.name]??n*.25,{peso:(x,y,z)=>1+3*ss(.75,.35,Math.hypot(x,y-4.95,z-.65)),ang:.05,borda:m.name!=='cabelo'});L.push({m:m.name,l:0,b:p},{m:m.name,l:1,b:l});tri[m.name]=[n,p.I.length/3,l.I.length/3];}
+const B=await empacota(L);await fetch('/assado/gundar.bin',{method:'POST',body:B});const so=k=>Object.values(tri).reduce((s,t)=>s+t[k],0);window.R={tri,tot:[so(0),so(1),so(2)],kb:B.size/1024|0,ms:performance.now()-t0|0};window.pronto=1;
+</script>

@@ -1,0 +1,37 @@
+/* Peso do corpo: simplificação por erro (quádricas; a aresta some para um dos vértices, então peso de osso, cor e normal não são inventados),
+   e o arquivo do corpo pronto: uma versão de perto e uma de longe. */
+const H=Math.hypot;
+/* b: {P,N,S,W,C,I} de um material; alvo em triângulos; peso(x,y,z): importância do lugar (rosto e mãos pesam mais) */
+export function simplifica(b,alvo,{peso=()=>1,erro=1e9,ang=.25,borda=1}={}){const P0=b.P,N0=b.N,I=b.I,n0=P0.length/3,key=new Map(),P=[],id=new Int32Array(n0);
+  for(let i=0;i<n0;i++){const k=Math.round(P0[i*3]*5e3)+','+Math.round(P0[i*3+1]*5e3)+','+Math.round(P0[i*3+2]*5e3);let j=key.get(k);if(j===undefined){j=P.length/3;key.set(k,j);P.push(P0[i*3],P0[i*3+1],P0[i*3+2]);}id[i]=j;}
+  const nv=P.length/3,T=[],W=[];for(let i=0;i<I.length;i+=3){const a=id[I[i]],c=id[I[i+1]],d=id[I[i+2]];if(a!==c&&c!==d&&a!==d){T.push([a,c,d]);W.push([I[i],I[i+1],I[i+2]]);}}
+  const Q=new Float64Array(nv*10),adj=Array.from({length:nv},()=>new Set()),viva=new Uint8Array(T.length).fill(1),trava=new Uint8Array(nv),um=new Int32Array(nv);for(let i=0;i<n0;i++)um[id[i]]=i;
+  const nor=(a,b,c)=>{const ux=P[b*3]-P[a*3],uy=P[b*3+1]-P[a*3+1],uz=P[b*3+2]-P[a*3+2],vx=P[c*3]-P[a*3],vy=P[c*3+1]-P[a*3+1],vz=P[c*3+2]-P[a*3+2];return[uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx];};
+  const add=(v,a,b,c,d,w)=>{const q=v*10,L=[a*a,a*b,a*c,a*d,b*b,b*c,b*d,c*c,c*d,d*d];for(let k=0;k<10;k++)Q[q+k]+=L[k]*w;};
+  const ed=new Map(),ek=(x,y)=>x<y?x*nv+y:y*nv+x;T.forEach((t,i)=>{const n=nor(...t),l=H(...n)||1e-12,a=n[0]/l,b_=n[1]/l,c=n[2]/l,o=t[0]*3,d=-(a*P[o]+b_*P[o+1]+c*P[o+2]),w=l*peso(P[o],P[o+1],P[o+2]);for(const v of t){adj[v].add(i);add(v,a,b_,c,d,w);}for(let k=0;k<3;k++){const e=ek(t[k],t[(k+1)%3]);ed.set(e,(ed.get(e)||0)+1);}});
+  if(borda)for(const[e,q]of ed)if(q===1){trava[Math.floor(e/nv)]=1;trava[e%nv]=1;}/* borda entre materiais não se move: não abre fresta */
+  const dif=(u,v)=>{const a=um[u],c=um[v];let s=0;for(let k=0;k<3;k++){const q=b.C[a*4+k]-b.C[c*4+k];s+=q*q*(k===2?1:.15);}const d=1-(N0[a*3]*N0[c*3]+N0[a*3+1]*N0[c*3+1]+N0[a*3+2]*N0[c*3+2]);return s+d*.35;};
+  const custo=(u,v)=>{const x=P[v*3],y=P[v*3+1],z=P[v*3+2];let s=0;const q=k=>Q[u*10+k]+Q[v*10+k];s=q(0)*x*x+2*q(1)*x*y+2*q(2)*x*z+2*q(3)*x+q(4)*y*y+2*q(5)*y*z+2*q(6)*y+q(7)*z*z+2*q(8)*z+q(9);const dx=x-P[u*3],dy=y-P[u*3+1],dz=z-P[u*3+2],l2=dx*dx+dy*dy+dz*dz;return Math.max(0,s)+l2*l2*dif(u,v)*.02+1e-9*l2;};
+  const Hp=[],push=e=>{let i=Hp.length;Hp.push(e);while(i){const p=(i-1)>>1;if(Hp[p][0]<=e[0])break;Hp[i]=Hp[p];i=p;}Hp[i]=e;},pop=()=>{const r=Hp[0],e=Hp.pop();if(Hp.length){let i=0;for(;;){let c=2*i+1;if(c>=Hp.length)break;if(c+1<Hp.length&&Hp[c+1][0]<Hp[c][0])c++;if(Hp[c][0]>=e[0])break;Hp[i]=Hp[c];i=c;}Hp[i]=e;}return r;};
+  const ver=new Uint32Array(nv),viz=u=>{const s=new Set();for(const t of adj[u])for(const v of T[t])if(v!==u)s.add(v);return s;},poe=(u,v)=>{if(!trava[u])push([custo(u,v),u,v,ver[u],ver[v]]);};
+  for(const e of ed.keys()){const x=Math.floor(e/nv),y=e%nv;poe(x,y);poe(y,x);}
+  let n=T.length;while(n>alvo&&Hp.length){const[c0,u,v,a,b_]=pop();if(ver[u]!==a||ver[v]!==b_||!adj[u].size||!adj[v].size)continue;if(c0>erro)break;
+    const cai=[],vs=new Set();for(const t of adj[u])if(T[t].includes(v))cai.push(t);for(const t of adj[v])vs.add(W[t][T[t].indexOf(v)]);
+    let ok=cai.length>0&&cai.length<3;const troca=new Map();
+    if(ok)for(const t of adj[u]){if(cai.includes(t))continue;const k=T[t].indexOf(u),w=W[t][k],o=nor(...T[t]),q=T[t].slice();q[k]=v;const m=nor(...q),lo=H(...o),lm=H(...m);if(lm<1e-12||(o[0]*m[0]+o[1]*m[1]+o[2]*m[2])<ang*lo*lm){ok=false;break;}
+      if(!troca.has(w)){let bw=-1,bd=-2;for(const z of vs){const d=N0[z*3]*N0[w*3]+N0[z*3+1]*N0[w*3+1]+N0[z*3+2]*N0[w*3+2];if(d>bd){bd=d;bw=z;}}if(bd<.35){ok=false;break;}troca.set(w,bw);}}
+    if(!ok)continue;for(const t of cai){viva[t]=0;n--;for(const q of T[t])adj[q].delete(t);}
+    for(const t of adj[u]){const k=T[t].indexOf(u);W[t][k]=troca.get(W[t][k]);T[t][k]=v;adj[v].add(t);}adj[u].clear();for(let k=0;k<10;k++)Q[v*10+k]+=Q[u*10+k];ver[u]++;ver[v]++;for(const x of viz(v)){poe(v,x);poe(x,v);}}
+  const R=new Map(),o={P:[],N:[],S:[],W:[],C:[],I:[]};T.forEach((t,i)=>{if(!viva[i])return;for(const w of W[i]){let j=R.get(w);if(j===undefined){j=R.size;R.set(w,j);for(let k=0;k<3;k++){o.P.push(P0[w*3+k]);o.N.push(N0[w*3+k]);}for(let k=0;k<4;k++){o.S.push(b.S[w*4+k]);o.W.push(b.W[w*4+k]);o.C.push(b.C[w*4+k]);}}o.I.push(j);}});return o;}
+/* ---- arquivo ---- [tamanho do cabeçalho][json][gzip dos planos] */
+const planos=(A,c)=>{const b=new Uint8Array(A.buffer),w=A.BYTES_PER_ELEMENT,n=A.length/c,o=new Uint8Array(b.length);let q=0;for(let k=0;k<c;k++)for(let y=0;y<w;y++)for(let i=0;i<n;i++)o[q++]=b[(i*c+k)*w+y];return o;};
+const desplana=(b,A,c)=>{const o=new Uint8Array(A.buffer),w=A.BYTES_PER_ELEMENT,n=A.length/c;let q=0;for(let k=0;k<c;k++)for(let y=0;y<w;y++)for(let i=0;i<n;i++)o[(i*c+k)*w+y]=b[q++];return A;};
+export async function empacota(L){let V=0,N=0;for(const l of L){V+=l.b.P.length/3;N+=l.b.I.length;}const pP=new Uint16Array(V*3),pN=new Int8Array(V*3),pS=new Uint8Array(V*4),pW=new Uint8Array(V*4),pC=new Uint8Array(V*4),pI=new Int32Array(N),B=[];let v=0,i0=0;
+  for(const{m,l,b}of L){const n=b.P.length/3,o=[1e9,1e9,1e9],x=[-1e9,-1e9,-1e9];for(let i=0;i<b.P.length;i++){o[i%3]=Math.min(o[i%3],b.P[i]);x[i%3]=Math.max(x[i%3],b.P[i]);}const s=Math.max(...x.map((q,k)=>q-o[k]))/65535;
+    for(let i=0;i<n*3;i++){pP[v*3+i]=Math.round((b.P[i]-o[i%3])/s);pN[v*3+i]=Math.round(b.N[i]*127);}for(let i=0;i<n;i++){let r=255;for(let k=3;k>=0;k--){pS[(v+i)*4+k]=b.S[i*4+k];const w=k?Math.round(b.W[i*4+k]*255):r;pW[(v+i)*4+k]=w;r-=w;}for(let k=0;k<4;k++)pC[(v+i)*4+k]=Math.max(0,Math.min(255,Math.round(b.C[i*4+k]*(k?255:110))));}
+    let a=0;for(let i=0;i<b.I.length;i++){const d=b.I[i]-a;pI[i0+i]=(d<<1)^(d>>31);a=b.I[i];}B.push({m,l,V:n,I:b.I.length,o:o.map(q=>+q.toFixed(5)),s});v+=n;i0+=b.I.length;}
+  const pt=[planos(pP,3),planos(pN,3),planos(pS,4),planos(pW,4),planos(pC,4),planos(pI,1)],g=new Uint8Array(pt.reduce((s,p)=>s+p.length,0));let q=0;for(const p of pt){g.set(p,q);q+=p.length;}
+  const z=new Uint8Array(await new Response(new Blob([g]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),h=new TextEncoder().encode(JSON.stringify({V,I:N,B})),c=new Uint8Array(4);new DataView(c.buffer).setUint32(0,h.length,true);return new Blob([c,h,z]);}
+export async function desempacota(b){const n=new DataView(b.buffer,b.byteOffset).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),g=new Uint8Array(await new Response(new Blob([b.subarray(4+n)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),{V,I}=h;let q=0;const le=(A,c)=>{const r=desplana(g.subarray(q,q+A.byteLength),A,c);q+=A.byteLength;return r;};
+  const pP=le(new Uint16Array(V*3),3),pN=le(new Int8Array(V*3),3),pS=le(new Uint8Array(V*4),4),pW=le(new Uint8Array(V*4),4),pC=le(new Uint8Array(V*4),4),pI=le(new Int32Array(I),1);let v=0,i0=0;
+  return h.B.map(e=>{const P=new Float32Array(e.V*3),C=new Float32Array(e.V*4),X=e.V>65535?new Uint32Array(e.I):new Uint16Array(e.I);for(let i=0;i<P.length;i++)P[i]=e.o[i%3]+pP[v*3+i]*e.s;for(let i=0;i<C.length;i++)C[i]=pC[v*4+i]/(i%4?255:110);let a=0;for(let i=0;i<e.I;i++){const z=pI[i0+i];a+=(z>>>1)^-(z&1);X[i]=a;}const r={m:e.m,l:e.l,P,C,I:X,N:pN.slice(v*3,(v+e.V)*3),S:pS.slice(v*4,(v+e.V)*4),W:pW.slice(v*4,(v+e.V)*4)};v+=e.V;i0+=e.I;return r;});}
