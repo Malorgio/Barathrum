@@ -37,7 +37,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
-| Salmoura | a fase 4 (interiores, maré, noite e som); baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
+| Salmoura | baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
@@ -45,17 +45,17 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
 
-O jogo inteiro está em torno de **33%**. Sem contar a recriação total, o mundo está em **48%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
+O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mundo está em **49%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
 
 | Frente | Peso | Pronto | O que segura |
 |---|---|---|---|
 | Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
-| Cidades | 25 | 62% | a média das sete |
+| Cidades | 25 | 65% | a média das sete |
 | – Aurelia | | 85% | interiores, fonte, auditoria |
 | – Ferrugal | | 80% | turnos, auditoria |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
-| – Salmoura | | 60% | tudo em prévia, fora do jogo |
+| – Salmoura | | 80% | maré, sons, auditoria |
 | – Hrafnvik | | 55% | em prévia, pesada |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
@@ -75,7 +75,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
-| Salmoura | `cidades/salmoura-lacustre` | fase 4 em prévia, espera Felipe; passa do teto de triângulos |
+| Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Derradeira | `cidades/derradeira-fortificada` | juntada em 22/12, noite |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
@@ -157,12 +157,13 @@ Não precisam ser juntadas: `botanica/*`, `economia/caravana`, `salmoura/crianca
 - Nuvens com corpo (vieram do PR 29) dentro da ilha nova.
 - A luta inteira, a abertura do afogamento e as missões depois da troca de nomes.
 
-## Em obra: Salmoura nova no jogo (começada em 23/12, 0h30)
+## Salmoura nova no jogo (23/12)
 
-Felipe aprovou a fase 4. O branch já foi juntado aqui. Caminho escolhido, o mesmo de Ferrugal:
+A cidade aprovada entrou no lugar da antiga. A antiga saiu inteira.
 
-1. **Planta e colisão:** `previas/salmoura/{concept/planta,concept/camadas,trecho/guarda,cidade/ligas,cidade/salina,trecho/colide}.js` viram um arquivo gerado no lugar de `src/v8/85-salmoura.js`, com `S.piso`, `S.casas`, `S.farol`, `S.capela`. Coordenadas: x = u − 300, z = v + 2200, altura = h − 6.
-2. **Terreno:** baixio de lodo só sob a cidade (u −128 a 104, v −4 a 150).
-3. **Obra:** assar os três níveis de `K.OBJ` em quadras, um pacote `dados/salmoura.js` carregado de perto.
-4. **Gente e missões:** as 16 casas mantêm dono e porta; Otávio vai para a escada do farol; barco do rio, para a bacia da chegada; a Capela dos Afogados fica onde está.
-5. Só tirar `88c`/`88e` antigos quando 1 a 4 estiverem de pé.
+- **Como se gera:** `python3 ferramentas/servidor.py 8796`, abrir `/previas/salmoura/cidade/assar.html`, depois `python3 ferramentas/salmoura.py` e `python3 build.py`. `85-salmoura.js` e `88c-salmoura.js` são gerados; editar `ferramentas/salmoura-planta.js` e `ferramentas/salmoura-obra.js`.
+- **Coordenadas:** x = u − 300, z = v + 2200, altura = h − 6.
+- **Testado:** as 40 portas e as 20 salas se alcançam a pé; as leituras das salas ficam ao alcance; salvar dentro da casa dos barcos e continuar volta ao mesmo ponto; nenhum erro no console. O pacote abre em 3 a 14 s.
+- **Quadro no M1, na bateria, 1920×1080:** 28 a 37 ms em nove pontos, de dia e às 21h30 (27 a 35 FPS). Numa segunda medida, com o Safari aberto e outra sessão testando, a chegada à noite deu 60 e 96 ms, contra 32 antes. **Repetir com o Mac livre**, e medir o entardecer (19h30), que só foi medido com o Safari aberto.
+- **O que pesava:** ruído calculado por pixel (virou tabela 3D) e tábua pintada sobre tábua (agora a profundidade é desenhada antes).
+- **Falta:** rota da Benedita às 13h e às 15h, corrigida e não testada de novo; a luta da Capela dos Afogados na planta nova; a caravana e o barco do rio chegando; maré e barcos balançando; remar; os quatro sons (39,9 MB, esperam o sim de Felipe); a câmera, que encosta em esteio e balança na praça.

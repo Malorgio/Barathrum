@@ -23,7 +23,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
-| Salmoura | 4, interiores, maré, noite e som, em prévia no branch `cidades/salmoura-lacustre` | Felipe aprovar a fase 4 e o download de quatro gravações |
+| Salmoura | no jogo; faltam maré, sons e auditoria | Felipe aprovar o download de quatro gravações |
 | Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
 | Arredores | Aurelia, Aldermere e Ukhumar em prévia, na branch `arredores/ukhumar` | arredores de Ferrugal |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
@@ -130,14 +130,14 @@ O mapa da província ainda desenha Ukhumar com rostos. Pessoas da prévia não t
 Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a cidade ainda não confia nele?
 
 ### Salmoura, a do Sal
-[SALMOURA-LACUSTRE.md](SALMOURA-LACUSTRE.md) · `previas/salmoura/` · nada no jogo
+[SALMOURA-LACUSTRE.md](SALMOURA-LACUSTRE.md) · `previas/salmoura/` · **no jogo desde 23/12**
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Canais, palafitas, mercado, salinas, farol | Aprovada em 22/12 |
 | 2 | Canal do Sino: passarela, ponte, casa e barco | Aprovada em 22/12 |
 | 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Aprovada em 22/12; branch `cidades/salmoura-lacustre` |
-| 4 | Interiores, maré, noite e som do lugar (gente fica para depois) | **Espera Felipe.** Montada e testada, no mesmo branch; peso acima do teto, FPS não medido |
+| 4 | Interiores, maré, noite e som do lugar (gente fica para depois) | Aprovada em 22/12 e no jogo em 23/12; 28 a 37 ms por quadro; faltam maré e sons |
 | 5 | Auditoria | Por fazer |
 
 Perguntas: farol baixo ou alto? Uma capela ou duas?
