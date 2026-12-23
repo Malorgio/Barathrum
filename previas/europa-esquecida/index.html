@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang=pt-BR><meta charset=utf-8><title>Europa esquecida: prévia</title><style>body{margin:0;background:#15120f;overflow:hidden}canvas{display:block;width:100vw;height:auto}</style>
+<script>window.ERROS=[];addEventListener('error',e=>ERROS.push(e.message+' '+(e.filename||'').split('/').pop()+':'+e.lineno));addEventListener('unhandledrejection',e=>ERROS.push(String(e.reason?.stack||e.reason).slice(0,600)));</script>
+<script type=module>
+/* ?l=torre abre um lugar; &v=perto escolhe a vista; teclas 1 a 9 trocam. W A S D anda, setas olham. foto(vista) grava pelo servidor.py */
+import{Cena,palco,V,VENTO,cl}from'./comum.js';
+const Q=new URLSearchParams(location.search),l=Q.get('l')||'torre',M=(await import('./lugares/'+l+'.js')).default,T0=performance.now();
+const K=new Cena(M);await K.chaoBruto();await K.gente();await M.monta(K);K.junta();const S=await palco(K,Q),{cam,des}=S;VENTO.value=12;let jog=null;const vs=typeof M.vistas==='function'?M.vistas(K):M.vistas;
+const y=p=>p[3]!==undefined?p[1]:K.alt(p[0],p[2])+p[1];
+const vai=window.vai=n=>{const v=vs[n];if(jog)K.c.remove(jog);jog=v.jog?K.pessoa(M.quem??1,v.jog[0],v.jog[1],v.jog[2],1.8,v.jog[3]):null;cam.fov=v.fov||50;cam.updateProjectionMatrix();cam.position.set(v.de[0],y(v.de),v.de[2]);cam.lookAt(v.para[0],y(v.para),v.para[2]);return des();};
+window.foto=async n=>{const c=vai(n);const b=await new Promise(k=>S.rr.domElement.toBlob(k,'image/jpeg',.88));await fetch('/salva/fotos/'+l+'-'+n+'.jpg',{method:'POST',body:b});return[n,...c];};
+window.todas=async()=>{const o=[];for(const n in vs)o.push(await foto(n));return o;};
+const nomes=Object.keys(vs);let yaw=0,pit=0;const tec={};addEventListener('keydown',e=>{tec[e.code]=1;const i=+e.key;if(i&&nomes[i-1]){vai(nomes[i-1]);}});addEventListener('keyup',e=>tec[e.code]=0);
+vai(Q.get('v')||nomes[0]);window.INFO={ms:Math.round(performance.now()-T0),vistas:nomes,y0:K.y0};
+if(Q.has('anda')){const d=cam.getWorldDirection(V());yaw=Math.atan2(d.z,d.x);let a=performance.now();S.rr.setAnimationLoop(t=>{const dt=Math.min(.05,(t-a)/1000);a=t;VENTO.value+=dt;const f=(tec.KeyW?1:0)-(tec.KeyS?1:0),r=(tec.KeyD?1:0)-(tec.KeyA?1:0),v=(tec.ShiftLeft?6:2.6)*dt;yaw+=((tec.ArrowRight?1:0)-(tec.ArrowLeft?1:0))*dt*1.4;pit=cl(pit+((tec.ArrowUp?1:0)-(tec.ArrowDown?1:0))*dt,-1.2,1.2);const c=Math.cos(yaw),s=Math.sin(yaw);cam.position.x+=(c*f-s*r)*v;cam.position.z+=(s*f+c*r)*v;cam.position.y=K.alt(cam.position.x,cam.position.z)+1.7;cam.lookAt(cam.position.x+c*Math.cos(pit),cam.position.y+Math.sin(pit),cam.position.z+s*Math.cos(pit));des();});}
+window.PRONTO=1;
+</script></html>

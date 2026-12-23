@@ -263,6 +263,10 @@ Baixados em 23/12/2026, em 1K (8 MB), reduzidos por `ferramentas/ilha_plantas.py
 
 Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, usados na cidade e na mina: `rock_boulder_dry`, `dark_rock_02`, `castle_wall_varriation`, `worn_mossy_plasterwall`, `old_planks_02`, `weathered_brown_planks`, `rock_surface`, `roof_slates_03`, `cobblestone_floor_08`, `brown_mud_rocks_01`, `snow_02`, `rust_coarse_01`, `medieval_red_brick`.
 
+### Prévias da Europa esquecida
+
+`previas/europa-esquecida/` usa só texturas CC0 que já estavam em `assets/`, creditadas acima. Nada foi baixado. As fotos reais de referência não estão no repositório: `EUROPA-ESQUECIDA.md` traz os links.
+
 ## Logo
 
 `assets/telas/logo/`: os dois logos de Barathrum foram fornecidos e aprovados por Felipe em 23/12/2026.

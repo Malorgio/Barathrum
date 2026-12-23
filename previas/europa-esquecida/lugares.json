@@ -1,0 +1,1772 @@
+{
+ "lugares": [
+  {
+   "id": "1a",
+   "item": "1",
+   "leva": 1,
+   "nome": "Torre do Sino Torto",
+   "regiao": "Centro",
+   "refs": [
+    "Irish round tower",
+    "Kilmacduagh monastery",
+    "Muiredach's High Cross"
+   ],
+   "material": "Pedra cinza em fiadas, cal gasta, cruz talhada em peça única",
+   "dono": "Uma sineira velha e o sobrinho coveiro",
+   "uso": "Sino de aviso, refúgio de porta alta, enterro de quem morre na estrada",
+   "perigo": "Quem sobe a escada primeiro pode recolhê-la; saqueador sabe disso",
+   "historia": "A torre inclina desde o ano da febre: cavaram covas demais de um lado só. A cruz conta quem trouxe o sino, a febre, o juramento e a partida",
+   "recompensa": "Noite segura no alto, vista da estrada, trabalho de cova pago em pão",
+   "cidade": "Aldermere: o toque daqui é o primeiro que a vila ouve quando algo vem do oeste",
+   "p": [
+    -2050,
+    360
+   ],
+   "altura": 104,
+   "costa": 1300,
+   "bioma": "mata100",
+   "estrada": [
+    "Aldermere a Derradeira",
+    140
+   ],
+   "perto": [
+    "Aldermere",
+    2081
+   ],
+   "vizinho": [
+    "Fumeiro dos Três",
+    774
+   ]
+  },
+  {
+   "id": "1b",
+   "item": "1",
+   "leva": 2,
+   "nome": "Torre Partida",
+   "regiao": "Oeste",
+   "refs": [
+    "Irish round tower"
+   ],
+   "material": "A mesma pedra, quebrada a um terço, hera e ninho",
+   "dono": "Ninguém; um foragido dorme no toco",
+   "uso": "Marco de estrada e abrigo ruim",
+   "perigo": "Pedra solta por dentro, e o foragido",
+   "historia": "Derrubaram a torre para calar o sino, e o sino ficou debaixo dela",
+   "recompensa": "Bronze do sino, se cavar; o nome do foragido vale dinheiro",
+   "cidade": "Derradeira: levou daqui pedra para remendar a paliçada",
+   "p": [
+    -5660,
+    240
+   ],
+   "altura": 13,
+   "costa": 334,
+   "bioma": "capim100",
+   "estrada": [
+    "Aldermere a Derradeira",
+    419
+   ],
+   "perto": [
+    "Derradeira",
+    1302
+   ],
+   "vizinho": [
+    "A Casa de Baixo",
+    1163
+   ]
+  },
+  {
+   "id": "1c",
+   "item": "1",
+   "leva": 3,
+   "nome": "Torre dos Corvos",
+   "regiao": "Norte",
+   "refs": [
+    "Irish round tower"
+   ],
+   "material": "Pedra escura, gelo na junta, dejeto branco de ave",
+   "dono": "Os corvos; um vigia de Hrafnvik sobe uma vez por mês",
+   "uso": "Marco para o barco que perdeu a Boca",
+   "perigo": "Escada de gelo e vento; corvo que ataca quem mexe em ninho",
+   "historia": "Foi erguida por gente que tinha sino e medo do mar. Só o medo ficou",
+   "recompensa": "Objetos que os corvos juntam: anel, chave, moeda",
+   "cidade": "Hrafnvik: conta os corvos daqui para saber do inverno",
+   "p": [
+    -780,
+    -4960
+   ],
+   "altura": 235,
+   "costa": 310,
+   "bioma": "gelo100",
+   "estrada": [
+    "trilha do gelo",
+    192
+   ],
+   "perto": [
+    "Hrafnvik",
+    2971
+   ],
+   "vizinho": [
+    "Barco sob o Monte",
+    2090
+   ]
+  },
+  {
+   "id": "2",
+   "item": "2",
+   "leva": 3,
+   "nome": "Celas da Ilhota",
+   "regiao": "Norte",
+   "refs": [
+    "Skellig Michael",
+    "Clochán"
+   ],
+   "material": "Pedra seca em colmeia, sem argamassa, cisterna de chuva",
+   "dono": "Três eremitas exilados; eram sete",
+   "uso": "Voto de silêncio, copiar nomes de afogados",
+   "perigo": "Sem fogo fácil, sal na água, degrau que o mar lambe; doença",
+   "historia": "Cada cela vazia tem a porta murada por fora, com o dono dentro, a pedido dele",
+   "recompensa": "A lista dos afogados, que muda uma história em Salmoura e em Hrafnvik",
+   "cidade": "Hrafnvik: um barco leva pão a cada lua, quando a Boca deixa",
+   "p": [
+    700,
+    -4000
+   ],
+   "altura": 6,
+   "costa": 62,
+   "bioma": "pinho99",
+   "estrada": [
+    "trilha do gelo",
+    700
+   ],
+   "perto": [
+    "Hrafnvik",
+    1223
+   ],
+   "vizinho": [
+    "Barco sob o Monte",
+    386
+   ]
+  },
+  {
+   "id": "3",
+   "item": "3",
+   "leva": 1,
+   "nome": "Capela do Barco Virado",
+   "regiao": "Sul",
+   "refs": [
+    "Gallarus Oratory"
+   ],
+   "material": "Pedra parda cortada, sem telha: a parede fecha em cima como casco",
+   "dono": "Famílias de pescador, em rodízio de vela",
+   "uso": "Enterrar e rezar por quem o lago não devolveu, sem padre",
+   "perigo": "Teto baixo, uma saída só; quem chora ali é vigiado por ladrão de barco",
+   "historia": "Cada pedra foi trazida por um barco. A de cima falta: é do barco que não voltou",
+   "recompensa": "Ex-voto de madeira, abrigo seco, o nome de quem paga para esquecer",
+   "cidade": "Salmoura: é a capela dos pobres da cidade, longe da Capela dos Afogados",
+   "p": [
+    410,
+    3010
+   ],
+   "altura": -2,
+   "costa": 286,
+   "bioma": "capim100",
+   "estrada": [
+    "Salmoura a Ukhumar",
+    739
+   ],
+   "perto": [
+    "Salmoura",
+    1018
+   ],
+   "vizinho": [
+    "Garganta do Seixo",
+    891
+   ]
+  },
+  {
+   "id": "4a",
+   "item": "4",
+   "leva": 2,
+   "nome": "Anel dos Garran",
+   "regiao": "Oeste",
+   "refs": [
+    "Ringfort"
+   ],
+   "material": "Barranco de terra, muro de pedra seca, estaca, casa de barro e palha",
+   "dono": "A família Garran, onze pessoas armadas",
+   "uso": "Criar gado; à noite tudo entra no anel",
+   "perigo": "Cachorro, lança e desconfiança; lobo do lado de fora",
+   "historia": "O avô fechou o portão a um vizinho na noite da febre. O vizinho está enterrado na soleira",
+   "recompensa": "Leite, couro, cama no curral se trabalhar um dia",
+   "cidade": "Ferrugal: compra ali ferradura e faca, e paga em couro. Derradeira fica com a carne, mas eles não dormem lá",
+   "p": [
+    -3500,
+    -370
+   ],
+   "altura": 187,
+   "costa": 1300,
+   "bioma": "capim96",
+   "estrada": [
+    "Ferrugal a Derradeira",
+    320
+   ],
+   "perto": [
+    "Ferrugal",
+    2448
+   ],
+   "vizinho": [
+    "Carvalho dos Enforcados",
+    671
+   ]
+  },
+  {
+   "id": "4b",
+   "item": "4",
+   "leva": 2,
+   "nome": "Ilha dos Banidos",
+   "regiao": "Oeste",
+   "refs": [
+    "Crannog"
+   ],
+   "material": "Ilha de pedra, turfa e estaca; passarela com vão de propósito",
+   "dono": "Uma família marcada por doença",
+   "uso": "Esconder quem a cidade não quer; guardar saco de contrabandista",
+   "perigo": "Tábua falsa na passarela, febre, água funda",
+   "historia": "A doença passou há dez anos. Eles não contaram a ninguém, porque sozinhos vivem melhor",
+   "recompensa": "Remédio de verdade, guarda de objeto, rota do brejo",
+   "cidade": "Salmoura: o sal roubado passa uma noite aqui",
+   "p": [
+    -3000,
+    2250
+   ],
+   "altura": 41,
+   "costa": 646,
+   "bioma": "brejo100",
+   "estrada": [
+    "Derradeira a Salmoura, pelo brejo",
+    523
+   ],
+   "perto": [
+    "Salmoura",
+    2700
+   ],
+   "vizinho": [
+    "Igreja de Baixo",
+    707
+   ]
+  },
+  {
+   "id": "5",
+   "item": "5",
+   "leva": 2,
+   "nome": "A Laje",
+   "regiao": "Oeste",
+   "refs": [
+    "The Burren",
+    "Poulnabrone dolmen",
+    "Holy well",
+    "Clootie well"
+   ],
+   "material": "Calcário rachado, erva na fenda, pano amarrado em espinheiro",
+   "dono": "Uma ervateira que cobra em prata",
+   "uso": "Colher erva rara, água de poço escondido, promessa",
+   "perigo": "Tornozelo na fenda, nenhum lugar para se esconder, sede",
+   "historia": "O túmulo de portal é mais velho que a estrada. O poço enche na seca e esvazia na chuva",
+   "recompensa": "Erva que só nasce aqui, água limpa, moeda deixada, se tiver coragem",
+   "cidade": "Aldermere: a gente da vila traz pão no primeiro dia frio. De Derradeira vêm os coveiros lavar as mãos",
+   "p": [
+    -3000,
+    420
+   ],
+   "altura": 82,
+   "costa": 1300,
+   "bioma": "capim85 mata15",
+   "estrada": [
+    "Aldermere a Derradeira",
+    260
+   ],
+   "perto": [
+    "Aldermere",
+    3029
+   ],
+   "vizinho": [
+    "Carvalho dos Enforcados",
+    428
+   ]
+  },
+  {
+   "id": "6",
+   "item": "6",
+   "leva": 1,
+   "nome": "Estrada de Tábua",
+   "regiao": "Oeste",
+   "refs": [
+    "Corlea Trackway",
+    "Bog body"
+   ],
+   "material": "Prancha de carvalho rachado sobre trilho de bétula, turfa, água preta",
+   "dono": "Dois cortadores de turfa que trocam tábua por passagem",
+   "uso": "Única travessia seca do brejo; corte de turfa",
+   "perigo": "Tábua podre; fora dela se afunda; em cima dela se é visto",
+   "historia": "A turfa abriu e mostrou um homem com corda no pescoço e roupa inteira. É gente antiga, e a corda é nova demais",
+   "recompensa": "Turfa, broche do morto, ou a paz de tornar a cobri-lo",
+   "cidade": "Derradeira: a turfa vai para lá; o corpo, se alguém pagar a cova",
+   "p": [
+    -4000,
+    890
+   ],
+   "altura": 42,
+   "costa": 1300,
+   "bioma": "brejo52 capim48",
+   "estrada": [
+    "Derradeira a Salmoura, pelo brejo",
+    22
+   ],
+   "perto": [
+    "Derradeira",
+    2987
+   ],
+   "vizinho": [
+    "Carvalho dos Enforcados",
+    839
+   ]
+  },
+  {
+   "id": "7",
+   "item": "7",
+   "leva": 3,
+   "nome": "Cruz das Três Estradas",
+   "regiao": "Oeste",
+   "refs": [
+    "High cross",
+    "Muiredach's High Cross"
+   ],
+   "material": "Pedra talhada, gasta do lado do vento",
+   "dono": "A província, no papel; na prática, quem jura",
+   "uso": "Juramento, troca de refém, duelo",
+   "perigo": "Emboscada: é o único ponto por onde todos passam",
+   "historia": "Três faces contam três povos fazendo as pazes. A quarta está lisa",
+   "recompensa": "Ouvir um juramento e poder vendê-lo; salvo-conduto",
+   "cidade": "Derradeira: condenado que chega à cruz tem um dia de vantagem",
+   "p": [
+    -4280,
+    360
+   ],
+   "altura": 63,
+   "costa": 1112,
+   "bioma": "capim100",
+   "estrada": [
+    "Derradeira a Salmoura, pelo brejo",
+    12
+   ],
+   "perto": [
+    "Derradeira",
+    2671
+   ],
+   "vizinho": [
+    "Carvalho dos Enforcados",
+    873
+   ]
+  },
+  {
+   "id": "8",
+   "item": "8",
+   "leva": 3,
+   "nome": "Torre Sem Porta",
+   "regiao": "Norte",
+   "refs": [
+    "Broch",
+    "Broch of Mousa"
+   ],
+   "material": "Pedra seca em parede dupla, escada dentro da parede",
+   "dono": "Uma loba, ou uma família de Hrafnvik, conforme o inverno",
+   "uso": "Abrigo de costa, defumar peixe",
+   "perigo": "Entrada de meio metro de altura; escada no escuro",
+   "historia": "É mais velha que Hrafnvik. Quem fez sabia de quem fugia, e não deixou escrito",
+   "recompensa": "Topo com vista da Boca, agulha de osso, peixe seco",
+   "cidade": "Hrafnvik: dizem que as primeiras pedras do cais saíram daqui",
+   "p": [
+    2370,
+    -4000
+   ],
+   "altura": 6,
+   "costa": 60,
+   "bioma": "pinho100",
+   "estrada": [
+    "trilha do gelo",
+    999
+   ],
+   "perto": [
+    "Hrafnvik",
+    1189
+   ],
+   "vizinho": [
+    "Barco sob o Monte",
+    1572
+   ]
+  },
+  {
+   "id": "9",
+   "item": "9",
+   "leva": 1,
+   "nome": "Casa da Fumaça Baixa",
+   "regiao": "Norte",
+   "refs": [
+    "Icelandic turf house",
+    "Blackhouse"
+   ],
+   "material": "Pedra embaixo, turfa em fiada, madeira de naufrágio, capim no telhado",
+   "dono": "Uma viúva hrafir, dois filhos e quatro ovelhas",
+   "uso": "Dormir, secar roupa, comer; ovelha na outra metade",
+   "perigo": "Fumaça que dá sono, neve que tranca a porta, comida contada",
+   "historia": "O marido saiu para contar as ovelhas. Eram cinco",
+   "recompensa": "Calor, sopa, roupa seca; cobra-se comida, trabalho ou favor",
+   "cidade": "Hrafnvik: última casa antes do gelo; manda lã, recebe peixe",
+   "p": [
+    480,
+    -2380
+   ],
+   "altura": 285,
+   "costa": 1162,
+   "bioma": "gelo100",
+   "estrada": [
+    "Aldermere a Aurelia",
+    1380
+   ],
+   "perto": [
+    "Hrafnvik",
+    1315
+   ],
+   "vizinho": [
+    "Barco sob o Monte",
+    1310
+   ]
+  },
+  {
+   "id": "10",
+   "item": "10",
+   "leva": 3,
+   "nome": "Pedra do Espelho",
+   "regiao": "Norte",
+   "refs": [
+    "Pictish stone"
+   ],
+   "material": "Laje de arenito gravada: bicho, espelho, meia-lua",
+   "dono": "Ninguém. Os pastores não encostam",
+   "uso": "Marco de caminho que ninguém mais faz",
+   "perigo": "Nevasca; gente que raspa pedra para vender",
+   "historia": "O bicho gravado não existe na ilha. O espelho está virado para o mar",
+   "recompensa": "Desenho para o caderno, que combina com outros dois",
+   "cidade": "Ferrugal: um mestre de guilda paga pelo decalque, e não diz por quê",
+   "p": [
+    -1500,
+    -3460
+   ],
+   "altura": 13,
+   "costa": 260,
+   "bioma": "pinho64 capim36",
+   "estrada": [
+    "trilha do gelo",
+    1060
+   ],
+   "perto": [
+    "Ferrugal",
+    2853
+   ],
+   "vizinho": [
+    "Mina do Degelo",
+    1274
+   ]
+  },
+  {
+   "id": "11",
+   "item": "11",
+   "leva": 2,
+   "nome": "Pátio dos Mortos",
+   "regiao": "Sul",
+   "refs": [
+    "Parish close"
+   ],
+   "material": "Granito escuro, ossuário de nichos, calvário de muitas figuras",
+   "dono": "O pároco e a irmandade do enterro",
+   "uso": "Enterrar, desenterrar depois de sete anos, guardar o crânio com nome",
+   "perigo": "Medo de peste: em ano ruim fecham o arco com você dentro",
+   "historia": "Faltou lugar para os mortos antes de faltar para os vivos. A vila mudou as casas, não as covas",
+   "recompensa": "Trabalho para coveiro; um crânio com nome errado, a corrigir",
+   "cidade": "Salmoura: cede a cal que cobre os corpos e cobra por saco. De Aldermere vêm os mortos sem família",
+   "p": [
+    -350,
+    1350
+   ],
+   "altura": 12,
+   "costa": 1300,
+   "bioma": "capim60 mata40",
+   "estrada": [
+    "Aldermere a Salmoura",
+    79
+   ],
+   "perto": [
+    "Salmoura",
+    931
+   ],
+   "vizinho": [
+    "Fumeiro dos Três",
+    1383
+   ]
+  },
+  {
+   "id": "12",
+   "item": "12",
+   "leva": 3,
+   "nome": "As Filas e o Corredor",
+   "regiao": "Interior",
+   "refs": [
+    "Carnac stones",
+    "Newgrange"
+   ],
+   "material": "Pedra bruta em fila; câmara de laje sob monte de terra",
+   "dono": "Ninguém. Um pastor conta as pedras uma vez por ano",
+   "uso": "Calendário: num amanhecer do inverno a luz chega ao fundo",
+   "perigo": "Noite de gelo; ninguém dorme ali, e quem dormiu não explica",
+   "historia": "A conta do pastor sobe uma pedra a cada geração",
+   "recompensa": "Saber o dia certo; pigmento antigo na câmara",
+   "cidade": "Hrafnvik: os velhos marcam o ano por aqui, e não admitem",
+   "p": [
+    1750,
+    -1750
+   ],
+   "altura": 91,
+   "costa": 1300,
+   "bioma": "seco53 pinho47",
+   "estrada": [
+    "Aldermere a Aurelia",
+    680
+   ],
+   "perto": [
+    "Hrafnvik",
+    1393
+   ],
+   "vizinho": [
+    "Torre do Frio",
+    848
+   ]
+  },
+  {
+   "id": "13",
+   "item": "13",
+   "leva": 1,
+   "nome": "Igreja do Machado",
+   "regiao": "Noroeste",
+   "refs": [
+    "Wooden churches of Maramureș",
+    "Merry Cemetery"
+   ],
+   "material": "Tora de carvalho escura, telha de madeira rachada, torre em agulha, cruz pintada",
+   "dono": "Carpinteiros rugais, uma irmandade de sete",
+   "uso": "Missa, sino pequeno, escola de encaixe sem prego",
+   "perigo": "Fogo: uma vela esquecida acaba com ela. Lobo no cemitério",
+   "historia": "Proibiram pedra ao povo da mata. Fizeram em madeira a torre mais alta do vale",
+   "recompensa": "Aprender encaixe, conserto de cabo e escudo, abrigo",
+   "cidade": "Ferrugal: não usa um prego de lá, e a guilda tomou como ofensa",
+   "p": [
+    -4570,
+    -1590
+   ],
+   "altura": 57,
+   "costa": 558,
+   "bioma": "pinho100",
+   "estrada": [
+    "Ferrugal a Derradeira",
+    349
+   ],
+   "perto": [
+    "Ferrugal",
+    1155
+   ],
+   "vizinho": [
+    "Torre dos Lenhadores",
+    366
+   ]
+  },
+  {
+   "id": "14",
+   "item": "14",
+   "leva": 2,
+   "nome": "Parede do Juízo",
+   "regiao": "Nordeste",
+   "refs": [
+    "Voroneț Monastery",
+    "Churches of Moldavia"
+   ],
+   "material": "Cal com pintura por fora: azul que resta, ocre, lado da chuva apagado",
+   "dono": "Duas irmãs pintoras e o que resta de um mosteiro",
+   "uso": "Ensinar quem não lê; parada de peregrino",
+   "perigo": "Andaime podre; cobrador que quer raspar um rosto",
+   "historia": "Uma família de Aurelia aparece entre os condenados. Já pagaram três vezes para cobrir",
+   "recompensa": "Azul, retrato, o nome por baixo da cal",
+   "cidade": "Aurelia: a cidade paga a cal e reclama da pintura",
+   "p": [
+    3250,
+    -1300
+   ],
+   "altura": 12,
+   "costa": 1263,
+   "bioma": "cinza100",
+   "estrada": [
+    "Aldermere a Aurelia",
+    54
+   ],
+   "perto": [
+    "Aurelia",
+    1877
+   ],
+   "vizinho": [
+    "Arco Partido",
+    581
+   ]
+  },
+  {
+   "id": "15",
+   "item": "15",
+   "leva": 3,
+   "nome": "Igreja das Colunas Emprestadas",
+   "regiao": "Nordeste",
+   "refs": [
+    "Densuș Church"
+   ],
+   "material": "Coluna, lápide e degrau imperiais, empilhados sem ordem; torre grande demais",
+   "dono": "Uma aldeia de quarenta pessoas",
+   "uso": "Missa, abrigo de estrada, pedreira disfarçada",
+   "perigo": "Parede que se move; ladrão de mármore",
+   "historia": "Há um nome imperial de cabeça para baixo na porta. Ninguém sabe ler, e todos sabem que está errado",
+   "recompensa": "Inscrição que prova uma posse de terra em Aurelia",
+   "cidade": "Ukhumar e Aurelia: as duas dizem que a pedra é delas",
+   "p": [
+    3650,
+    150
+   ],
+   "altura": 10,
+   "costa": 446,
+   "bioma": "seco100",
+   "estrada": [
+    "Aurelia a Ukhumar",
+    58
+   ],
+   "perto": [
+    "Ukhumar",
+    2674
+   ],
+   "vizinho": [
+    "A Mesa",
+    1034
+   ]
+  },
+  {
+   "id": "16",
+   "item": "16",
+   "leva": 2,
+   "nome": "Salina do Fundo",
+   "regiao": "Sul",
+   "refs": [
+    "Salina Turda",
+    "Wieliczka Salt Mine"
+   ],
+   "material": "Galeria de sal cinza, escada de tora, capela cavada, lago parado",
+   "dono": "A Balança do Sal arrenda; um capataz manda",
+   "uso": "Sal de pedra, quando a salina de fora falha na chuva",
+   "perigo": "Tosse, vista queimada, teto que estala; contrabando armado",
+   "historia": "O sal conserva: o turno de sessenta anos atrás ainda está sentado na galeria de baixo",
+   "recompensa": "Sal, pagamento por turno, saída secreta para o lago",
+   "cidade": "Salmoura: concorre com as famílias dos tanques, que gostariam de vê-la inundada",
+   "p": [
+    920,
+    2150
+   ],
+   "altura": 241,
+   "costa": 1286,
+   "bioma": "mata80 capim14",
+   "estrada": [
+    "Salmoura a Ukhumar",
+    231
+   ],
+   "perto": [
+    "Salmoura",
+    1227
+   ],
+   "vizinho": [
+    "O Sumidouro",
+    971
+   ]
+  },
+  {
+   "id": "17",
+   "item": "17",
+   "leva": 3,
+   "nome": "Aldeia dos Treze Ferrolhos",
+   "regiao": "Oeste",
+   "refs": [
+    "Villages with fortified churches in Transylvania",
+    "Biertan fortified church",
+    "Viscri fortified church",
+    "Prejmer fortified church"
+   ],
+   "material": "Reboco gasto sobre pedra, muro em anel, porta de carvalho com treze línguas de ferro",
+   "dono": "Vinte e duas famílias, uma chave por família",
+   "uso": "Guardar grão e toucinho numerado; fechar todos dentro",
+   "perigo": "Precisa de treze pessoas para abrir. Já faltou uma",
+   "historia": "A décima terceira chave é de uma família que foi embora, e a porta continua a pedir por ela",
+   "recompensa": "Toucinho, quarto de cerco para uma noite, a chave perdida como tarefa",
+   "cidade": "Derradeira: é o que ela era antes de ser cidade; não gosta da comparação",
+   "p": [
+    -4940,
+    60
+   ],
+   "altura": 122,
+   "costa": 329,
+   "bioma": "capim100",
+   "estrada": [
+    "Aldermere a Derradeira",
+    493
+   ],
+   "perto": [
+    "Derradeira",
+    2042
+   ],
+   "vizinho": [
+    "Torre dos Lenhadores",
+    1326
+   ]
+  },
+  {
+   "id": "18",
+   "item": "18",
+   "leva": 2,
+   "nome": "Degraus do Desertor",
+   "regiao": "Noroeste",
+   "refs": [
+    "Poenari Castle",
+    "Rupea Citadel"
+   ],
+   "material": "Pedra e tijolo quebrados em crista, escada longa",
+   "dono": "Cinco desertores e um que ainda monta guarda",
+   "uso": "Vigiar a estrada de Ferrugal, cobrar passagem",
+   "perigo": "A subida cansa e expõe; pedra rolada de cima",
+   "historia": "Os cinco esperam perdão. O sexto espera ordem",
+   "recompensa": "Vista do vale inteiro, soldo velho, carta de perdão a entregar",
+   "cidade": "Ferrugal: sabe que estão lá e prefere não gastar gente",
+   "p": [
+    -2860,
+    -1470
+   ],
+   "altura": 212,
+   "costa": 1300,
+   "bioma": "pinho100",
+   "estrada": [
+    "Aldermere a Ferrugal",
+    131
+   ],
+   "perto": [
+    "Ferrugal",
+    1856
+   ],
+   "vizinho": [
+    "Torre da Sentinela",
+    384
+   ]
+  },
+  {
+   "id": "19",
+   "item": "19",
+   "leva": 1,
+   "nome": "Campo dos Sem-Povo",
+   "regiao": "Nordeste",
+   "refs": [
+    "Stećak",
+    "Radimlja"
+   ],
+   "material": "Bloco de calcário de até dez toneladas, talhado: mão erguida, roda de dança, cervo, sol",
+   "dono": "Ninguém. Um pastor deixa as ovelhas aparar o capim",
+   "uso": "Pasto, promessa, parada de quem atravessa a serra",
+   "perigo": "Céu aberto, raio, e lobo que usa as pedras como você usaria",
+   "historia": "Um povo inteiro enterrado, e nenhuma casa dele em toda a ilha",
+   "recompensa": "Moldes das figuras; uma pedra está virada para o lado errado",
+   "cidade": "Aldermere: o pastor é de lá e vende a lã na vila. Em Aurelia alguém paga por figura cortada, e cortar tem consequência",
+   "p": [
+    2130,
+    -290
+   ],
+   "altura": 313,
+   "costa": 1300,
+   "bioma": "seco64 cinza36",
+   "estrada": [
+    "Aldermere a Aurelia",
+    793
+   ],
+   "perto": [
+    "Aldermere",
+    2150
+   ],
+   "vizinho": [
+    "Arco Partido",
+    1166
+   ]
+  },
+  {
+   "id": "20",
+   "item": "20",
+   "leva": 1,
+   "nome": "Kulla dos Dremi",
+   "regiao": "Noroeste",
+   "refs": [
+    "Tower houses in the Balkans"
+   ],
+   "material": "Pedra cinza, janela de palmo, varanda de madeira só no alto, telhado de laje",
+   "dono": "A família Dremi, em dívida de sangue há três gerações",
+   "uso": "Morar, criar cabra, receber hóspede: o hóspede é sagrado",
+   "perigo": "Sair antes da hora quebra a proteção. O outro lado espera na curva",
+   "historia": "Os homens da casa não saem de dia há dois anos. As mulheres lavram e carregam a água",
+   "recompensa": "Cama, comida, apadrinhar a trégua, ou vender a hora em que alguém sai",
+   "cidade": "Ferrugal: a guilda compra a lã dos dois lados e não se mete",
+   "p": [
+    -1840,
+    -2910
+   ],
+   "altura": 98,
+   "costa": 599,
+   "bioma": "pinho99",
+   "estrada": [
+    "trilha do gelo",
+    1460
+   ],
+   "perto": [
+    "Ferrugal",
+    2419
+   ],
+   "vizinho": [
+    "Mina do Degelo",
+    631
+   ]
+  },
+  {
+   "id": "21",
+   "item": "21",
+   "leva": 2,
+   "nome": "Celas do Vale da Sede",
+   "regiao": "Sudeste",
+   "refs": [
+    "Rock-hewn Churches of Ivanovo"
+   ],
+   "material": "Arenito cavado, afresco no teto, escada de mão",
+   "dono": "Dois eremitas e um ladrão que virou eremita",
+   "uso": "Rezar, guardar água que pinga, esconder viajante",
+   "perigo": "Queda; a escada é recolhida ao anoitecer",
+   "historia": "A pintura do teto continua numa sala que desabou para fora",
+   "recompensa": "Água, silêncio, um rosto pintado que alguém procura",
+   "cidade": "Ukhumar: o zigurate quer saber quem pintou aquele azul",
+   "p": [
+    2410,
+    2890
+   ],
+   "altura": 112,
+   "costa": 478,
+   "bioma": "areia68 seco32",
+   "estrada": [
+    "Salmoura a Ukhumar",
+    46
+   ],
+   "perto": [
+    "Ukhumar",
+    2203
+   ],
+   "vizinho": [
+    "Vela da Baía",
+    745
+   ]
+  },
+  {
+   "id": "22",
+   "item": "22",
+   "leva": 2,
+   "nome": "O Cavaleiro",
+   "regiao": "Interior",
+   "refs": [
+    "Madara Rider"
+   ],
+   "material": "Relevo talhado no paredão, gasto de chuva",
+   "dono": "Ninguém",
+   "uso": "Marco visível da estrada; ninguém acampa embaixo",
+   "perigo": "Pedra que cai; bando que usa a trilha de cima",
+   "historia": "Cavalo, leão e um homem sem rosto. O rosto não gastou: foi tirado",
+   "recompensa": "Trilha de cima, com vista; inscrição que não se lê",
+   "cidade": "Aldermere: criança é levada para vê-lo uma vez, e volta calada",
+   "p": [
+    1120,
+    1230
+   ],
+   "altura": 173,
+   "costa": 1300,
+   "bioma": "mata100",
+   "estrada": [
+    "Aldermere a Ukhumar",
+    326
+   ],
+   "perto": [
+    "Aldermere",
+    1664
+   ],
+   "vizinho": [
+    "O Sumidouro",
+    599
+   ]
+  },
+  {
+   "id": "23",
+   "item": "23",
+   "leva": 3,
+   "nome": "Aldeia da Cisterna",
+   "regiao": "Sul",
+   "refs": [
+    "Hum, Croatia",
+    "Motovun"
+   ],
+   "material": "Pedra clara, rua de pedra, torre de sino e uma cisterna",
+   "dono": "Dezessete pessoas e um conselho",
+   "uso": "Azeite, vinho pouco, pousada",
+   "perigo": "Água contada por balde; rixa que a visita desperta",
+   "historia": "Cabe toda dentro do muro. Ninguém nasceu ali em onze anos",
+   "recompensa": "Azeite, voto no conselho, sino para tocar",
+   "cidade": "Salmoura: troca azeite por sal e discute o peso",
+   "p": [
+    1970,
+    2110
+   ],
+   "altura": 159,
+   "costa": 1300,
+   "bioma": "seco100",
+   "estrada": [
+    "Salmoura a Ukhumar",
+    498
+   ],
+   "perto": [
+    "Salmoura",
+    2276
+   ],
+   "vizinho": [
+    "O Sumidouro",
+    680
+   ]
+  },
+  {
+   "id": "24",
+   "item": "24",
+   "leva": 3,
+   "nome": "Encosta das Janelas",
+   "regiao": "Sul",
+   "refs": [
+    "Berat",
+    "Gjirokastër"
+   ],
+   "material": "Cal, madeira escura, laje no telhado, janela sobre janela",
+   "dono": "Pescadores que subiram quando a água levou a rua de baixo",
+   "uso": "Morar, vigiar o lago, carregar água com burro",
+   "perigo": "Rua em escada, vizinho que ouve tudo; quem deve é visto",
+   "historia": "Contam as luzes da frente toda noite. Uma janela acende numa casa vazia",
+   "recompensa": "Rumor certo, quarto com vista do lago",
+   "cidade": "Salmoura: ver a encosta acesa é como o barco acha o canal",
+   "p": [
+    -1100,
+    1950
+   ],
+   "altura": 296,
+   "costa": 1300,
+   "bioma": "capim97",
+   "estrada": [
+    "Derradeira a Salmoura, pelo brejo",
+    227
+   ],
+   "perto": [
+    "Salmoura",
+    865
+   ],
+   "vizinho": [
+    "Fumeiro dos Três",
+    1082
+   ]
+  },
+  {
+   "id": "25",
+   "item": "25",
+   "leva": 2,
+   "nome": "Mosteiro da Horta Fria",
+   "regiao": "Interior",
+   "refs": [
+    "Studenica Monastery",
+    "Dečani Monastery"
+   ],
+   "material": "Pedra e tijolo em faixa, muro baixo, refeitório, horta",
+   "dono": "Um abade e catorze irmãos",
+   "uso": "Remédio, cópia de livro, cama; cobra silêncio, trabalho e confissão",
+   "perigo": "A confissão é anotada. Neve fecha a porta",
+   "historia": "Um dos livros copiados é a lista de quem já confessou, e o quê",
+   "recompensa": "Cura, livro, comida de inverno",
+   "cidade": "Aldermere: manda doente; recebe remédio e segredo",
+   "p": [
+    -1350,
+    -1800
+   ],
+   "altura": 238,
+   "costa": 1300,
+   "bioma": "gelo100",
+   "estrada": [
+    "Aldermere a Ferrugal",
+    759
+   ],
+   "perto": [
+    "Aldermere",
+    2250
+   ],
+   "vizinho": [
+    "Mina do Degelo",
+    1099
+   ]
+  },
+  {
+   "id": "26",
+   "item": "26",
+   "leva": 2,
+   "nome": "Cidade Cavada",
+   "regiao": "Sudeste",
+   "refs": [
+    "Vardzia"
+   ],
+   "material": "Arenito aberto em andares, túnel, adega, igreja no fundo",
+   "dono": "Fugidos de Ukhumar, monges e um bando, em andares diferentes",
+   "uso": "Refúgio, adega fria, passagem",
+   "perigo": "Queda de vinte metros; túnel que muda de dono à noite",
+   "historia": "Metade da frente caiu num tremor. Hoje se vê o quarto de todos",
+   "recompensa": "Água funda, saída secreta, aliança com um dos três",
+   "cidade": "Ukhumar: metade dos que moram aqui fugiu de lá",
+   "p": [
+    3300,
+    1900
+   ],
+   "altura": 207,
+   "costa": 1300,
+   "bioma": "areia100",
+   "estrada": [
+    "Aldermere a Ukhumar",
+    292
+   ],
+   "perto": [
+    "Ukhumar",
+    1501
+   ],
+   "vizinho": [
+    "A Mesa",
+    766
+   ]
+  },
+  {
+   "id": "27",
+   "item": "27",
+   "leva": 2,
+   "nome": "As Cinco Torres",
+   "regiao": "Norte",
+   "refs": [
+    "Svan towers"
+   ],
+   "material": "Pedra escura, torre por família, neve no beiral",
+   "dono": "Cinco famílias; uma torre está fechada",
+   "uso": "Guardar grão, arma e morto até o degelo",
+   "perigo": "Avalanche; inverno que prende quem chegou tarde",
+   "historia": "Quem morre no inverno espera no alto da torre. A quinta família nunca desceu os seus",
+   "recompensa": "Grão, corda, caminho do passo",
+   "cidade": "Hrafnvik: aldeia de cima e cidade de baixo trocam peixe por queijo",
+   "p": [
+    1220,
+    -2180
+   ],
+   "altura": 226,
+   "costa": 1300,
+   "bioma": "gelo80 pinho20",
+   "estrada": [
+    "Aldermere a Aurelia",
+    1045
+   ],
+   "perto": [
+    "Hrafnvik",
+    1009
+   ],
+   "vizinho": [
+    "Torre do Frio",
+    1160
+   ]
+  },
+  {
+   "id": "28",
+   "item": "28",
+   "leva": 3,
+   "nome": "Morro da Estaca",
+   "regiao": "Sul",
+   "refs": [
+    "Kernavė",
+    "Hillfort"
+   ],
+   "material": "Terra batida, rampa, estaca podre",
+   "dono": "Caçadores, na estação; saqueadores, no resto",
+   "uso": "Acampar alto, vigiar o brejo",
+   "perigo": "Terra que escorrega, estaca que cede",
+   "historia": "Há uma estrada debaixo d’água até o brejo. Só o morro sabe onde ela começa",
+   "recompensa": "A estrada de baixo d’água; vista longa",
+   "cidade": "Salmoura: caçadores vendem lá, saqueadores também",
+   "p": [
+    -1800,
+    1700
+   ],
+   "altura": 97,
+   "costa": 1300,
+   "bioma": "capim100",
+   "estrada": [
+    "Derradeira a Salmoura, pelo brejo",
+    625
+   ],
+   "perto": [
+    "Salmoura",
+    1608
+   ],
+   "vizinho": [
+    "Fumeiro dos Três",
+    658
+   ]
+  },
+  {
+   "id": "29",
+   "item": "29",
+   "leva": 2,
+   "nome": "Aldeia da Tora",
+   "regiao": "Centro",
+   "refs": [
+    "Vlkolínec",
+    "Wooden churches of Southern Lesser Poland"
+   ],
+   "material": "Tora com barro na junta, telha de madeira, sino de incêndio",
+   "dono": "Lenhadores com concessão",
+   "uso": "Tora, tábua, resina",
+   "perigo": "Fogo: o sino toca para ele antes de tocar para ataque",
+   "historia": "A casa do meio nunca foi refeita. Ali começou, e ali mora quem começou",
+   "recompensa": "Madeira, cabo, trabalho de serra",
+   "cidade": "Aldermere: vende tábua para a vila e pega trigo",
+   "p": [
+    -1800,
+    -760
+   ],
+   "altura": 324,
+   "costa": 1300,
+   "bioma": "pinho97",
+   "estrada": [
+    "Aldermere a Ferrugal",
+    352
+   ],
+   "perto": [
+    "Aldermere",
+    1954
+   ],
+   "vizinho": [
+    "Torre da Sentinela",
+    895
+   ]
+  },
+  {
+   "id": "30",
+   "item": "30",
+   "leva": 1,
+   "nome": "Povoado da Estaca Baixa",
+   "regiao": "Sul",
+   "refs": [
+    "Biskupin"
+   ],
+   "material": "Tora e junco sobre a lama, rua de tronco, casa em fileira",
+   "dono": "Nove famílias de pesca",
+   "uso": "Peixe, junco, reparo de rede",
+   "perigo": "Madeira que apodrece em doze anos; lama; ladrão de canoa",
+   "historia": "São os que não couberam em Salmoura. A rua dá a volta e termina onde começa, para ninguém ser o último",
+   "recompensa": "Peixe, canoa emprestada, cama úmida",
+   "cidade": "Salmoura: come o peixe daqui e chama o povo de lama",
+   "p": [
+    -1410,
+    2560
+   ],
+   "altura": -6,
+   "costa": 1007,
+   "bioma": "capim100",
+   "estrada": [
+    "Derradeira a Salmoura, pelo brejo",
+    254
+   ],
+   "perto": [
+    "Salmoura",
+    1145
+   ],
+   "vizinho": [
+    "Fumeiro dos Três",
+    1538
+   ]
+  },
+  {
+   "id": "31",
+   "item": "31",
+   "leva": 1,
+   "nome": "O Anel Vazio",
+   "regiao": "Norte",
+   "refs": [
+    "Viking ring fortress",
+    "Trelleborg (Slagelse)"
+   ],
+   "material": "Barranco de terra em círculo perfeito, quatro portas, marca de casas no chão",
+   "dono": "Ninguém. Um cavalo sem dono pasta dentro",
+   "uso": "Abrigo de vento; ler as marcas",
+   "perigo": "Névoa: as quatro portas são iguais, e sai-se pela errada",
+   "historia": "Coube um exército. Não há osso, nem cinza, nem ferro: foram embora em ordem",
+   "recompensa": "Pregos de barco, caminho para a costa",
+   "cidade": "Hrafnvik: ninguém de lá diz que foram os seus",
+   "p": [
+    2440,
+    -3040
+   ],
+   "altura": 256,
+   "costa": 377,
+   "bioma": "gelo56 pinho44",
+   "estrada": [
+    "Aldermere a Aurelia",
+    1284
+   ],
+   "perto": [
+    "Hrafnvik",
+    885
+   ],
+   "vizinho": [
+    "Torre do Frio",
+    716
+   ]
+  },
+  {
+   "id": "32",
+   "item": "32",
+   "leva": 3,
+   "nome": "Pavilhão do Rei Nenhum",
+   "regiao": "Centro",
+   "refs": [
+    "Santa María del Naranco",
+    "San Miguel de Lillo"
+   ],
+   "material": "Arenito dourado, arco alto, sala de cima aberta nas duas pontas",
+   "dono": "Ninguém; um pastor guarda feno embaixo",
+   "uso": "Mirante e abrigo de vento",
+   "perigo": "Piso de cima cansado; quem acampa é visto de longe",
+   "historia": "Tem trono de pedra e não tem porta de palácio. Fizeram para olhar, e não se sabe o quê",
+   "recompensa": "Vista das duas estradas, medalhão talhado",
+   "cidade": "Aldermere: a vila diz que é de Aurelia, e Aurelia diz que é da vila",
+   "p": [
+    1340,
+    -570
+   ],
+   "altura": 343,
+   "costa": 1300,
+   "bioma": "pinho80 seco20",
+   "estrada": [
+    "Aldermere a Aurelia",
+    500
+   ],
+   "perto": [
+    "Aldermere",
+    1456
+   ],
+   "vizinho": [
+    "Torre do Passo Sul",
+    951
+   ]
+  },
+  {
+   "id": "33",
+   "item": "33",
+   "leva": 1,
+   "nome": "Aldeia dos Celeiros Altos",
+   "regiao": "Centro",
+   "refs": [
+    "Hórreo",
+    "Calvary (monument)"
+   ],
+   "material": "Granito, pilar com roda de pedra contra rato, ripa, telha; cruz de encruzilhada",
+   "dono": "Seis famílias de lavoura",
+   "uso": "Guardar milho-miúdo e centeio fora da umidade",
+   "perigo": "Roubar celeiro é crime de fome: não se julga, resolve-se",
+   "historia": "Cada celeiro tem uma cruz na ponta. Numa delas riscaram o nome do dono, e o grão continua lá",
+   "recompensa": "Pão, semente, trabalho de debulha",
+   "cidade": "Aldermere: guarda aqui o que não cabe no celeiro da vila",
+   "p": [
+    -1110,
+    100
+   ],
+   "altura": 83,
+   "costa": 1300,
+   "bioma": "capim85",
+   "estrada": [
+    "Aldermere a Derradeira",
+    21
+   ],
+   "perto": [
+    "Aldermere",
+    1114
+   ],
+   "vizinho": [
+    "Fumeiro dos Três",
+    1118
+   ]
+  },
+  {
+   "id": "34",
+   "item": "34",
+   "leva": 3,
+   "nome": "Aldeia Debaixo da Pedra",
+   "regiao": "Nordeste",
+   "refs": [
+    "Monsanto (Idanha-a-Nova)"
+   ],
+   "material": "Bloco de granito maior que a casa, parede só onde falta pedra",
+   "dono": "Oito famílias de cabreiro",
+   "uso": "Queijo, sombra, passagem de serra",
+   "perigo": "Sede; pedra que se move um dedo por ano",
+   "historia": "A pedra da casa do meio desceu numa noite. Medem com um palito, e o palito está partido",
+   "recompensa": "Sombra, queijo, atalho entre blocos",
+   "cidade": "Aldermere: desce uma vez por mês com queijo",
+   "p": [
+    2350,
+    600
+   ],
+   "altura": 205,
+   "costa": 1300,
+   "bioma": "seco99",
+   "estrada": [
+    "Aldermere a Ukhumar",
+    709
+   ],
+   "perto": [
+    "Aldermere",
+    2425
+   ],
+   "vizinho": [
+    "Menir Grande",
+    699
+   ]
+  },
+  {
+   "id": "35",
+   "item": "35",
+   "leva": 3,
+   "nome": "Ermida dos Dois Lados",
+   "regiao": "Sudeste",
+   "refs": [
+    "San Baudelio de Berlanga"
+   ],
+   "material": "Arenito, arco em ferradura, uma coluna que abre como palmeira",
+   "dono": "Um casal de povos diferentes",
+   "uso": "Rezar nas duas línguas, dar água",
+   "perigo": "Os dois lados desconfiam; já puseram fogo na porta",
+   "historia": "A porta tem duas fechaduras. Cada povo guardou uma chave, e o casal guarda as duas",
+   "recompensa": "Água, tradução, salvo-conduto entre Aurelia e Ukhumar",
+   "cidade": "Ukhumar: peregrino passa sem dizer o nome",
+   "p": [
+    2960,
+    2770
+   ],
+   "altura": 124,
+   "costa": 769,
+   "bioma": "areia100",
+   "estrada": [
+    "Salmoura a Ukhumar",
+    137
+   ],
+   "perto": [
+    "Ukhumar",
+    1644
+   ],
+   "vizinho": [
+    "Vela da Baía",
+    1296
+   ]
+  },
+  {
+   "id": "36",
+   "item": "36",
+   "leva": 2,
+   "nome": "Igreja do Gado Fora",
+   "regiao": "Nordeste",
+   "refs": [
+    "Thiérache"
+   ],
+   "material": "Tijolo e pedra, torre redonda no canto, fresta",
+   "dono": "A aldeia, quando corre para dentro",
+   "uso": "Missa e cerco; no andar de cima, forno e cama",
+   "perigo": "Planície sem esconderijo; o gado fica fora, e o ladrão sabe",
+   "historia": "Na última vez deixaram um homem com o gado. Ele bateu até de manhã",
+   "recompensa": "Abrigo de cerco, pão, a tarefa de achar o nome dele",
+   "cidade": "Hrafnvik: a gente de lá desce para trocar peixe seco por boi no dia da missa. Aurelia cobra o imposto e não defende",
+   "p": [
+    2060,
+    -1230
+   ],
+   "altura": 104,
+   "costa": 1300,
+   "bioma": "seco67 cinza33",
+   "estrada": [
+    "Aldermere a Aurelia",
+    144
+   ],
+   "perto": [
+    "Hrafnvik",
+    1965
+   ],
+   "vizinho": [
+    "Arco Partido",
+    616
+   ]
+  },
+  {
+   "id": "37",
+   "item": "37",
+   "leva": 2,
+   "nome": "Praça do Imposto",
+   "regiao": "Nordeste",
+   "refs": [
+    "Bastide"
+   ],
+   "material": "Pedra clara, rua em grade, praça com arcada",
+   "dono": "Um cobrador de Aurelia e duas famílias inimigas",
+   "uso": "Feira de oito em oito dias: vinho, mula, ferro",
+   "perigo": "Peso falso, faca entre bancas",
+   "historia": "A grade tem quarenta lotes e vinte casas. A cidade grande cobra pelos quarenta",
+   "recompensa": "Troca justa em dia certo, contrato, rumor",
+   "cidade": "Aurelia: parada obrigatória; o imposto daqui paga o azeite de lá",
+   "p": [
+    3280,
+    -2220
+   ],
+   "altura": 8,
+   "costa": 1300,
+   "bioma": "cinza100",
+   "estrada": [
+    "Aldermere a Aurelia",
+    137
+   ],
+   "perto": [
+    "Aurelia",
+    1311
+   ],
+   "vizinho": [
+    "Torre do Frio",
+    915
+   ]
+  },
+  {
+   "id": "38",
+   "item": "38",
+   "leva": 2,
+   "nome": "Aldeia que Cai",
+   "regiao": "Sudeste",
+   "refs": [
+    "Civita di Bagnoregio",
+    "Pitigliano"
+   ],
+   "material": "Tufo cortado, casa meio cavada, adega em baixo",
+   "dono": "Trinta pessoas, os que não saíram",
+   "uso": "Vinho de adega fria, cisterna funda",
+   "perigo": "A borda perde uma casa por inverno",
+   "historia": "Sorteiam quem muda para dentro. Há um que pede para ficar na borda",
+   "recompensa": "Adega, água, objeto que a queda descobre",
+   "cidade": "Ukhumar: compra o vinho e não manda pedreiro",
+   "p": [
+    3900,
+    900
+   ],
+   "altura": 45,
+   "costa": 510,
+   "bioma": "seco98",
+   "estrada": [
+    "Aurelia a Ukhumar",
+    62
+   ],
+   "perto": [
+    "Ukhumar",
+    1885
+   ],
+   "vizinho": [
+    "A Mesa",
+    440
+   ]
+  },
+  {
+   "id": "39",
+   "item": "39",
+   "leva": 2,
+   "nome": "Fazenda dos Cones",
+   "regiao": "Sudeste",
+   "refs": [
+    "Trullo"
+   ],
+   "material": "Pedra seca em cone, cal, muro de oliveira",
+   "dono": "Uma família arrendatária",
+   "uso": "Azeite, amêndoa, sombra, água de cisterna",
+   "perigo": "Sede, víbora no muro, fiscal",
+   "historia": "Sem argamassa de propósito: tira-se uma pedra e a casa deixa de existir antes do fiscal chegar",
+   "recompensa": "Azeite, água, esconderijo",
+   "cidade": "Ukhumar: cobra por casa em pé",
+   "p": [
+    5600,
+    3120
+   ],
+   "altura": 34,
+   "costa": 308,
+   "bioma": "areia100",
+   "estrada": [
+    "trilha do farol",
+    283
+   ],
+   "perto": [
+    "Ukhumar",
+    1105
+   ],
+   "vizinho": [
+    "Templo da Décima Terceira Hora",
+    778
+   ]
+  },
+  {
+   "id": "40",
+   "item": "40",
+   "leva": 3,
+   "nome": "A Rocha do Império",
+   "regiao": "Sudeste",
+   "refs": [
+    "Monemvasia",
+    "Mani Peninsula"
+   ],
+   "material": "Pedra parda, muro sobre a rocha, uma passagem só, torre de rixa",
+   "dono": "Um comandante sem império e doze famílias",
+   "uso": "Vigiar a costa, cobrar barco",
+   "perigo": "Passagem estreita sobre o mar; vento; as torres atiram entre si",
+   "historia": "Nunca souberam oficialmente que o império acabou. Alguém sabe, e não disse",
+   "recompensa": "Selo imperial que ainda vale em Aurelia, passagem de barco",
+   "cidade": "Ukhumar: vende água a ela por ouro velho",
+   "p": [
+    6870,
+    3400
+   ],
+   "altura": 41,
+   "costa": 140,
+   "bioma": "areia100",
+   "estrada": [
+    "trilha do farol",
+    177
+   ],
+   "perto": [
+    "Ukhumar",
+    2391
+   ],
+   "vizinho": [
+    "Túmulo do Medidor de Dunas",
+    982
+   ]
+  }
+ ],
+ "existem": [
+  [
+   "Cripta de St. Cuthbert",
+   [
+    16,
+    -75
+   ]
+  ],
+  [
+   "Fumeiro dos Três",
+   [
+    -1700,
+    1050
+   ]
+  ],
+  [
+   "O Sumidouro",
+   [
+    1650,
+    1510
+   ]
+  ],
+  [
+   "Mina do Degelo",
+   [
+    -2250,
+    -2430
+   ]
+  ],
+  [
+   "Forte do Passo Branco",
+   [
+    -4000,
+    -3950
+   ]
+  ],
+  [
+   "Catacumba dos Aûre",
+   [
+    4435,
+    -2494
+   ]
+  ],
+  [
+   "Porão do Anfiteatro",
+   [
+    4615,
+    -2613
+   ]
+  ],
+  [
+   "Igreja de Baixo",
+   [
+    -3500,
+    1750
+   ]
+  ],
+  [
+   "Casa das Comportas",
+   [
+    -4300,
+    2900
+   ]
+  ],
+  [
+   "Templo da Décima Terceira Hora",
+   [
+    4900,
+    2780
+   ]
+  ],
+  [
+   "Túmulo do Medidor de Dunas",
+   [
+    6300,
+    2600
+   ]
+  ],
+  [
+   "Garganta do Seixo",
+   [
+    1140,
+    3520
+   ]
+  ],
+  [
+   "Barco sob o Monte",
+   [
+    840,
+    -3640
+   ]
+  ],
+  [
+   "Casa do Nome Riscado",
+   [
+    -6500,
+    1240
+   ]
+  ],
+  [
+   "A Casa de Baixo",
+   [
+    -6736,
+    682
+   ]
+  ],
+  [
+   "Torre da Sentinela",
+   [
+    -2521,
+    -1290
+   ]
+  ],
+  [
+   "Carvalho dos Enforcados",
+   [
+    -3409,
+    295
+   ]
+  ],
+  [
+   "Torre do Passo Sul",
+   [
+    960,
+    302
+   ]
+  ],
+  [
+   "Capela do Passo",
+   [
+    329,
+    -830
+   ]
+  ],
+  [
+   "Vela da Baía",
+   [
+    1754,
+    3244
+   ]
+  ],
+  [
+   "Forno Velho",
+   [
+    -3324,
+    -2465
+   ]
+  ],
+  [
+   "Menir Grande",
+   [
+    2462,
+    1290
+   ]
+  ],
+  [
+   "Torre dos Lenhadores",
+   [
+    -4635,
+    -1230
+   ]
+  ],
+  [
+   "Torre do Frio",
+   [
+    2371,
+    -2327
+   ]
+  ],
+  [
+   "Arco Partido",
+   [
+    2669,
+    -1324
+   ]
+  ],
+  [
+   "O Dente",
+   [
+    4230,
+    -1330
+   ]
+  ],
+  [
+   "A Mesa",
+   [
+    3560,
+    1180
+   ]
+  ]
+ ]
+}

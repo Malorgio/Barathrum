@@ -61,6 +61,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
+| Europa esquecida | aprovar, corrigir ou cortar cada prévia da primeira leva de lugares entre as cidades; nada entra no jogo antes disso | branch `lugares/europa-esquecida`: `EUROPA-ESQUECIDA.md`, `previas/europa-esquecida/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a cidade está no jogo, na `main`; gente, noite de Boca, sons e portas ainda só na prévia; barcos a Salmoura; rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
