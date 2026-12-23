@@ -34,8 +34,8 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Ferrugal | a fase 4, interiores; sem anões (ver `RECRIACAO.md`) | branch `cidades/ferrugal-montes`: `FERRUGAL-MONTES.md`, `previas/ferrugal/` |
-| Ukhumar | a praça completa, para entrar no mundo | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-praca/` |
+| Ferrugal | nada: a cidade e a mina estão no jogo; os interiores são o próximo passo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
+| Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | a fase 4 (interiores, maré, noite e som); baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
@@ -43,14 +43,14 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
-## Onde está cada frente (22/12, 20h20)
+## Onde está cada frente (22/12, 23h50)
 
 A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram juntadas. Para continuar uma frente, entre na branch dela e leia o documento de lá.
 
 | Frente | Branch | Estado |
 |---|---|---|
 | Abertura com o lago | `interface/abertura-lago` | pronta, espera Felipe |
-| Ferrugal | `cidades/ferrugal-montes` | fase 4 em prévia, espera Felipe; FPS não medido |
+| Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | fase 4 em prévia, espera Felipe; passa do teto de triângulos |
@@ -98,7 +98,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
    - `88p` é gerado por `ferramentas/ukhumar.py` a partir da prévia; mudar a prévia ou `ferramentas/ukhumar-*.js` e gerar de novo, nunca editar `88p` à mão.
    - Medido no M1, na tomada, 1920×1080, da entrada da praça: 25 ms por quadro frio e 29 a 30 ms quente (33 a 34 FPS); sem a cidade, 20 a 23 ms quente. O que pesava era a fuligem calculada por ponto (de 41,5 para 16 ms ao tirar); agora é por vértice.
    - Testado: estrada até o portão, via, mercado, oferendas e subida do zigurate a pé; rotas dos oito moradores; jogo novo; save antigo; salvar na cidade e continuar.
-   - Falta: musgo verde e abetos na areia em volta; casas da rua ainda não abrem (as quatro moradas e a oficina de antes não têm interior); falas ainda citam as cabeças e a quinta cabeça, e a sala dela agora entra pelo arco sob os jardins; outras vistas sem FPS medido.
+   - Feito em 22/12, noite: areia limpa, sem musgo nem abeto; falas sem as cabeças. Falta: casas da rua ainda não abrem (as quatro moradas e a oficina de antes não têm interior); outras vistas sem FPS medido.
    - Dados fora do HTML desde 22/12: o HTML tem 9 MB e `mac/app/dados/` guarda ilha, corpos, sons, telas e um arquivo por cidade. O de cidade só entra quando alguém chega perto (`__pacote`), e a tela de passagem espera a cidade ficar pronta (`V8.obras`), também em Continuar: 15 s medidos, com o Mac ocupado. O `index.html` da raiz usa a mesma pasta. O app instalado precisa receber `dados/` junto com o `index.html`.
    **Aurelia, a Imperial: no jogo desde 22/12.** A cidade romana inteira (74 casas, via, fórum, basílica, claustro, muralha, aqueduto) no lugar da antiga, que saiu do código. Fotos em `previas/aurelia-no-jogo/`.
    - **Como se refaz:** `python3 ferramentas/servidor.py`, abrir `/previas/sete-selos-roma/assar/index.html` (assa a prévia contra o relevo da ilha e grava `ferramentas/assados/`), depois `python3 ferramentas/aurelia.py` e `python3 build.py`. `16e` e `88j` são gerados: editar `ferramentas/aurelia-*.js`.
@@ -106,9 +106,16 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
    - **Conferido:** 15 lugares e 10 moradas alcançáveis a pé; rotas dos dez moradores; estrada, escadas, nave, claustro e bairros andados; portão que fecha às 22h30 e abre para quem assina a dívida; câmbio; porão de ida e volta e a água voltando à fonte; personagem novo, salvar e Continuar dentro da cidade. Luta do porão até o fim (22/12, noite).
    - **Medido no M1 com o Mac livre, na bateria, 1920×1080:** 16 a 18 ms por quadro em cinco pontos (o teto da tela, perto de 60 FPS), 20 a 21 ms nos piores; carrega em 3,8 s; o jogo abre em 9,3 s.
    - **Falta:** casas sem interior; `ferramentas/assados` precisa ser refeito se o relevo da ilha mudar; o musgo alaranjado da estrada na chegada; a fonte, que na prévia aprovada tem seis bicas correndo e no jogo está toda seca até o fim da missão.
-   Depois dela: as outras cinco têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
+   **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. Falta a fase 4.
+   **Ferrugal, a da Forja: no jogo desde 22/12, noite.** Cidade inteira e a mina, com a missão do Turno Perdido. Fotos em `previas/ferrugal-no-jogo/`.
+   - **Como se refaz:** `python3 ferramentas/servidor.py`, abrir `/previas/ferrugal/trecho/assar.html` (e `?cena=fundo` para a mina), depois `python3 ferramentas/ferrugal.py` e `python3 build.py`. `16c` e `88g` são gerados: editar `ferramentas/ferrugal*.{py,js}`. Refazer se o relevo da ilha mudar.
+   - **Medido no M1, na bateria, 11h, 1920×1080:** 21 a 28 ms por quadro em seis pontos (36 a 47 FPS); sem a cidade, 21 ms. A cidade carrega em 7 s. Noite e mina sem FPS medido.
+   - **Conferido:** 25 lugares alcançáveis a pé; rota dos moradores; mina, luta em duas fases e o quinto risco; salvar dentro da mina e continuar.
+   - **Falta:** interiores (`salas.js` da prévia já tem igreja, guilda, cantina e Casa do Turno); toldo do mercado muito preto à noite; pedra solta junto à estrada na chegada.
+   Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas (as falas já citam a fonte nova).
-6. **Mapa da província:** Ukhumar ainda é desenhada com rostos; a costa da ilha não aparece.
+6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.
+   - **Save em porão, cripta ou mina:** a leitura antiga apagava o save quando a zona ainda não estava montada na abertura. Consertado em `readSave()`: agora espera e não apaga. O app instalado, de 21/12, ainda tem a leitura antiga.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
    - **Lago da Revelação como tela de início (pedido em 22/12):** está em outra conversa, na branch `lago/revelacao`, como prévia. Vai trocar a foto da praça no título.
 8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.

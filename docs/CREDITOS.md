@@ -231,3 +231,7 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 | corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
+
+### Ferrugal (CC0, via Poly Haven)
+
+Treze conjuntos de textura do [Poly Haven](https://polyhaven.com), todos CC0, usados na cidade e na mina: `rock_boulder_dry`, `dark_rock_02`, `castle_wall_varriation`, `worn_mossy_plasterwall`, `old_planks_02`, `weathered_brown_planks`, `rock_surface`, `roof_slates_03`, `cobblestone_floor_08`, `brown_mud_rocks_01`, `snow_02`, `rust_coarse_01`, `medieval_red_brick`.

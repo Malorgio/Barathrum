@@ -20,8 +20,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
-| Ferrugal | 4, interiores, em prévia na branch `cidades/ferrugal-montes` | Felipe aprovar a fase 4 |
-| Ukhumar | 3, praça completa | Felipe aprovar a entrada no mundo |
+| Ferrugal | 3, cidade e mina no jogo desde 22/12 | fase 4: interiores, turnos e noite |
+| Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | 4, interiores, maré, noite e som, em prévia no branch `cidades/salmoura-lacustre` | Felipe aprovar a fase 4 e o download de quatro gravações |
 | Hrafnvik | 4, interiores, gente e noite, em prévia na branch `cidades/hrafnvik` | Felipe aprovar a fase 4 e os sons; depois medir e reduzir o peso |
@@ -92,14 +92,14 @@ Falta na fase 5:
 - **Auditoria visual:** musgo alaranjado na estrada da chegada; casas sem interior.
 
 ### Ferrugal, a da Forja
-[FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · nada no jogo
+[FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · no jogo desde 22/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
-| 2 | Rua das oficinas, portal e boca da mina com material final | **Espera Felipe.** Portal e mina sem modo de caminhar |
-| 3 | Três terraços, fundições, mercado, guilda, igreja | Por fazer |
-| 4 | Mina, oficinas, gente, turnos, noite | Por fazer |
+| 2 | Rua das oficinas, portal e boca da mina com material final | Feita, aprovação automática |
+| 3 | Três terraços, fundições, mercado, guilda, igreja | **No jogo desde 22/12** |
+| 4 | Mina, oficinas, gente, turnos, noite | Mina, moradores e luz da noite no jogo; interiores e turnos por fazer |
 | 5 | Auditoria | Por fazer |
 
 Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.

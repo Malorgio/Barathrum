@@ -57777,9 +57777,11 @@ function readSave(){
   try{
     const raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;
     const d=nomesNovos(JSON.parse(raw));
-    if(!d||d.v!==1||!d.player||typeof d.player!=='object'||!ZONES[d.player.zone]||
+    if(!d||d.v!==1||!d.player||typeof d.player!=='object'||typeof d.player.zone!=='string'||
        !Number.isFinite(d.player.x)||!Number.isFinite(d.player.z))
       throw new Error('save inválido');
+    /* zona que ainda não foi montada (porão, cripta, mina chegam em src/v8): espera, nunca apaga */
+    if(!ZONES[d.player.zone])return null;
     return d;
   }catch(e){try{localStorage.removeItem(SAVE_KEY);}catch(_){}return null;}
 }
@@ -76555,7 +76557,7 @@ sistemas:{
     g.font='italic 600 24px Alegreya,Georgia,serif';g.lineWidth=7;g.lineJoin='round';g.strokeStyle='rgba(226,206,160,.9)';g.textAlign=dir?'left':'right';const tx=x+(dir?26:-26);g.strokeText('você está aqui',tx,y+7);g.fillStyle='#5c1420';g.fillText('você está aqui',tx,y+7);
     dica();};
   const _tm=toggleMap;
-  toggleMap=function(f){if(f===undefined&&mapOpen){_tm(false);return;}if(f===undefined||f===true){_tm(true);mapMode='regional';drawMap();return;}_tm(f);};
+  toggleMap=function(f){if(f===undefined&&mapOpen){_tm(false);return;}if(f===undefined||f===true){_tm(true);/* fora do vale, abre na província */if(player.zone==='vila')fora=[player.pos.x,player.pos.z];mapMode=fora&&Math.hypot(...fora)>700?'provincia':'regional';drawMap();return;}_tm(f);};
   const nivel=d=>{const i=(NIV.indexOf(mapMode)+d+NIV.length)%NIV.length;mapMode=NIV[i];drawMap();if(V8.som)try{V8.som('pagina',player.pos.x,player.pos.z,{v:.2});}catch(e){}};
   addEventListener('keydown',e=>{if(!mapOpen||e.repeat)return;if(e.code==='KeyQ'||e.code==='ArrowLeft'){nivel(-1);e.preventDefault();e.stopImmediatePropagation();}
     else if(e.code==='KeyE'||e.code==='ArrowRight'){nivel(1);e.preventDefault();e.stopImmediatePropagation();}},true);
