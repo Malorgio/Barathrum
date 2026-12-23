@@ -191,6 +191,7 @@ Nada em `src/` ainda. Levantamento feito; seguir o caminho de Ukhumar (`16i`, `8
 3. **Descida do Ferro:** no jogo a estrada de Ferrugal passa 300 m ao norte e só encontra a do oeste 500 m a leste. Mudar esse traçado sem mover Ferrugal.
 4. **Colisão:** grade de 20 cm tirada da geometria, como em `previas/ferrugal/trecho/assar.html`. `leve/assar.html` ainda não a grava.
 5. **Obra**, arquivo novo: copiar os materiais de `pecas.js` pelo método de `ferramentas/ferrugal.py`, abrir `nevoeiro.bin` e usar três níveis de detalhe (26 m, 60 m, longe). O jogo só conhece dois. Registrar em `V8.obras` e em `build.py`, junto de `dados['ferrugal']`.
+   **Decisão técnica, lendo `16b` e `16f`:** não mexer nos dois. Embrulhar `groundH`, `V8.dentes`, `collide` e `V8.distVila` por fora, no arquivo novo, só num raio em volta de (−4000, 320), que é como cada região já se soma à anterior. Atenção: `collide` do oeste empurra em ladeira com mais de 9 m da estrada, salvo onde `Plano` diz que é chão de cidade; o mosteiro e a Ladeira precisam dessa exceção.
 6. **Limpar o lugar:** abetos, pedras e bichos (`V8.ambiente.livres`).
 7. **Medir** dentro do jogo, com o computador livre, e tirar fotos.
 
