@@ -49,12 +49,33 @@ Rodadas numa cópia isolada do executável, com perfil próprio.
 | Curativo, câmbio, bênção, cruzeiro, quadro, cripta | Funcionam |
 | Porta trancada à noite, sair de casa | Funciona |
 | Guardar e carregar curativo e bênção | Funciona, ida e volta dos dados |
+| "Continuar" com save real, em perfil isolado | Volta ao mesmo ponto da nave, com bênção, curativo e almas |
 
-**Não provado:** "Continuar" pelo menu com um save real, o sino tocando na hora certa (o código roda, ninguém ouviu) e uma partida jogada à mão.
+**Não provado:** o som do sino na hora certa (ninguém ouviu), a missão da cripta até o fim (só a descida) e uma partida jogada à mão.
+
+Fotos do jogo em `previas/derradeira/fase3/`.
 
 ## Desempenho
 
-<!--MEDIDA-->
+Apple M1, 16 GB, 22/12/2026, às 11 h do jogo. Janela de 1440 × 900, resolução interna travada em 1600 × 850, contexto gráfico válido, nenhuma outra sessão usando a placa (conferido a cada 2 s).
+
+| Lugar | FPS | 95% dos quadros até | Pior quadro | Desenhos | Triângulos |
+|---|---|---|---|---|---|
+| Chegada | 34 | 51,9 ms | 72 ms | 185 | 838 mil |
+| Rua, parado | 43 | 32,1 ms | 281 ms | 300 | 965 mil |
+| Rua, andando | 42 | 33,0 ms | 336 ms | 220 | 769 mil |
+| Largo | 56 | 21,1 ms | 23 ms | 257 | 814 mil |
+| Pátio | 61 | 19,0 ms | 137 ms | 198 | 733 mil |
+| Cemitério | 48 | 32,1 ms | 51 ms | 208 | 699 mil |
+| Nave | 60 | 20,8 ms | 26 ms | 179 | 725 mil |
+| Aldermere, praça (referência, mesma rodada) | 26 | 53,1 ms | 85 ms | 533 | 1,5 mi |
+
+- Outra rodada limpa, antes de aquecer as peças, deu (chegada 38, rua 33, andando 29,5, largo 39, pátio 55, cemitério 44, nave 54). O piso visto em rodada limpa foi 29,5.
+- A noite não foi medida.
+- Os picos de cerca de 300 ms na rua são de uma fogueira do próprio jogo compilada na primeira vez. O teste entra direto na cidade e pula a tela de título, que em princípio já a prepara; não medi pela entrada normal.
+- O ajuste automático de resolução do jogo também custa uma pausa de cerca de 300 ms quando troca de tamanho. É anterior a esta cidade.
+- A montagem leva 2,3 s quando se chega já dentro da cidade (na tela de passagem) e de 7 a 15 s em fatias finas quando se chega pela estrada. As 1.028 peças passam uma vez pela placa antes de aparecer. A malha ocupa 55 MB.
+- Os desenhos por quadro seguem acima do teto proposto na fase 1; aqui eles incluem o jogo inteiro.
 
 ## Ainda falta
 
