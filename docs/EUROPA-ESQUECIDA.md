@@ -66,11 +66,24 @@ Na margem do lago de Salmoura (3 e 30) o jogo não usa o relevo gravado, e sim a
 
 Contra os sete critérios de reprovação: 1 cartão-postal; 2 aldeia genérica; 3 ruína sem camada; 4 igreja, torre ou cemitério sem povo; 5 paisagem sem sobrevivência; 6 parque temático; 7 entrar no jogo sem prévia aprovada. O julgamento é de quem fez; o de Felipe é o que vale. O critério 6 passa para todos por distância: cada lugar está num vale próprio. O 7 passa porque nada foi implementado.
 
-{{AVALIACAO}}
+| Lugar | Passa | Não passa ou fica devendo |
+|---|---|---|
+| Torre do Sino Torto (1a) | 1, 2, 3, 4 (muro, nave caída, covas, escada) e 5 (abrigo na estrada). Comparada com a foto de Kilmacduagh: fiada, porta alta e inclinação conferem | O sino mal se vê |
+| Campo dos Sem-Povo (19) | 1, 2, 3 (figura cortada para vender, lasca nova), 4 e 5 (rebanho). Comparada com a foto de Radimlja | De longe, duas lajes de base aparecem sobre o chão em vez de enterradas |
+| Igreja do Machado (13) | 1, 2, 4 (cruzes com nome, oficina) e 5 | O vão entre os dois telhados está preto demais. 3 não se aplica: é igreja em uso |
+| Estrada de Tábua (6) | 1, 2, 3, 4 e 5 (água, corte, perigo). Comparada com a foto de Corlea | A borda da vala parece tábua, e não turfa; o corpo está escuro |
+| Kulla dos Dremi (20) | 1, 2 (horta, pilão, varanda) e 5 | 3 não se aplica: é casa habitada |
+| Aldeia dos Celeiros Altos (33) | 1, 4 e 5 (comida guardada, eira, medas) | **2, em parte:** as três casas usam a mesma parede e o mesmo telhado; os celeiros variam |
+| Capela do Barco Virado (3) | 1, 2, 3 (a pedra que falta no alto), 4 (remos no lugar de lápide, rodízio de vela) e 5. Comparada com a foto de Gallarus | A pedra que falta quase não se nota; as fiadas são mais regulares que as de Gallarus |
+| Povoado da Estaca Baixa (30) | 1, 2 (nove casas com tamanho, telhado, parede e porta diferentes; uma abandonada), 3, 4 e 5 (peixe, rede, canoa) | A marca do dono ao lado da porta está escura e mal se lê |
+| Casa da Fumaça Baixa (9) | 1, 2, 4 e 5 (ovelha, turfa seca, peixe, roupa) | 3 não se aplica: é casa habitada. A fumaça quase não se vê, e é ela que dá nome ao lugar |
+| O Anel Vazio (31) | 1, 3 (marca das casas, porta queimada) e 5 (abrigo de vento) | As casas marcadas no chão têm cerca de 20 m; em Trelleborg tinham 29,4 m. De dentro, lê-se mais como campo do que como fortaleza |
+
+As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e comparadas. **As de Maramureș, kulla, hórreo, casa de turfa, crannog e Trelleborg não carregaram**: esses seis seguiram só o texto e as medidas das páginas lidas. Falta comparar material e luz deles com foto.
 
 ### O que não foi testado, em nenhum lugar
 
-- **FPS.** Não foi medido. As prévias desenham de 6 a 13 milhões de triângulos por quadro, sombra incluída, porque cada pedra é uma peça. Isso é demais para o alvo de 30 FPS no MacBook Air M1: para o jogo, cada lugar precisa de versão leve e medição.
+- **FPS.** Não foi medido. As prévias desenham de 4 a 13 milhões de triângulos por quadro, sombra incluída, porque cada pedra é uma peça. Isso é demais para o alvo de 30 FPS no MacBook Air M1: para o jogo, cada lugar precisa de versão leve e medição.
 - Andar, colisão, noite, chuva, som, diálogo e missão.
 - Interiores: nenhum foi modelado.
 - As pessoas são os moradores de malha simples de outra prévia, só para dar escala.

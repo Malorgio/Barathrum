@@ -30,9 +30,9 @@ Contra os sete critérios de reprovação: 1 cartão-postal; 2 aldeia genérica;
 | Estrada de Tábua (6) | 1, 2, 3, 4 e 5 (água, corte, perigo). Comparada com a foto de Corlea | A borda da vala parece tábua, e não turfa; o corpo está escuro |
 | Kulla dos Dremi (20) | 1, 2 (horta, pilão, varanda) e 5 | 3 não se aplica: é casa habitada |
 | Aldeia dos Celeiros Altos (33) | 1, 4 e 5 (comida guardada, eira, medas) | **2, em parte:** as três casas usam a mesma parede e o mesmo telhado; os celeiros variam |
-| Capela do Barco Virado (3) | {{ORATORIO}} | |
-| Povoado da Estaca Baixa (30) | 1, 4 e 5 (peixe, rede, canoa) | **2, em parte:** as casas são o mesmo modelo com tamanho diferente. O pedido quer casa com marca de dono |
-| Casa da Fumaça Baixa (9) | 1, 2, 4 e 5 (ovelha, turfa seca, peixe, roupa) | {{CASATURFA}} |
+| Capela do Barco Virado (3) | 1, 2, 3 (a pedra que falta no alto), 4 (remos no lugar de lápide, rodízio de vela) e 5. Comparada com a foto de Gallarus | A pedra que falta quase não se nota; as fiadas são mais regulares que as de Gallarus |
+| Povoado da Estaca Baixa (30) | 1, 2 (nove casas com tamanho, telhado, parede e porta diferentes; uma abandonada), 3, 4 e 5 (peixe, rede, canoa) | A marca do dono ao lado da porta está escura e mal se lê |
+| Casa da Fumaça Baixa (9) | 1, 2, 4 e 5 (ovelha, turfa seca, peixe, roupa) | 3 não se aplica: é casa habitada. A fumaça quase não se vê, e é ela que dá nome ao lugar |
 | O Anel Vazio (31) | 1, 3 (marca das casas, porta queimada) e 5 (abrigo de vento) | As casas marcadas no chão têm cerca de 20 m; em Trelleborg tinham 29,4 m. De dentro, lê-se mais como campo do que como fortaleza |
 
 As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e comparadas. **As de Maramureș, kulla, hórreo, casa de turfa, crannog e Trelleborg não carregaram**: esses seis seguiram só o texto e as medidas das páginas lidas. Falta comparar material e luz deles com foto.
