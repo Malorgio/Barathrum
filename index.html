@@ -57709,7 +57709,7 @@ function die(){
     const kind=player.bandage>0?'bandage':player.food>0?'food':'herb';
     player[kind]--;
     const names={bandage:'curativo',food:'comida',herb:'erva'};
-    dropLoot(dzone,dx,dz,names[kind]+' perdido na morte',()=>{
+    dropLoot(dzone,dx,dz,'o que deixou ao morrer: '+names[kind],()=>{
       player[kind]++;flashPrompt('Recuperou: '+names[kind]+'.');},0xe8e2d2,900);
     if(sub)sub.textContent='Ficou '+({bandage:'um curativo',food:'comida',herb:'erva'})[kind]+' onde você caiu. Dá para voltar e buscar.';
   }else{
@@ -68761,14 +68761,14 @@ const V8dom=[];
   const _ou=V8.ouve,QUEM=[[/uivo/,'lobo'],[/javali|grunhido/,'javali'],[/urso|respiração funda/,'urso'],[/conta baixinho|Os olhos param/,'contaOlhos'],[/nariz|O braço recua/,'puxa'],[/metal rangendo|chama o seu|chama encolhe/,'sinos'],[/madeira que geme/,'raiz'],[/fôlego de cão|sentiu o seu/,'cao']],RESP={'Os olhos param':'Desvie o olhar.','O braço recua':'Saia da linha.','Alguém chama':'Não responda.','A chama encolhe':'T reacende.','O ar engrossa':'Saia do círculo.','Ele sentiu':'Estanque o sangue.'};
   V8.ouve=(x,...a)=>{for(const[r,k]of QUEM)if(r.test(x)){const g=grau(k);if(g>=3)for(const q in RESP)if(x.startsWith(q)){x=x.replace(/ ?Não encare\./,'')+' '+RESP[q];break;}if(g>=2&&!/lobo|uivo|urso|javali/.test(x))x=F[k][0]+': '+x;break;}_ou(x,...a);};
   /* gravura: o próprio modelo, luz lateral, hachurado em tinta */
-  const grav={};let cena=null;const RT=256;
+  const grav={};let cena=null;const RT=640,E=RT/256;
   function modelo(k){const g0=()=>new T3.Group(),g=g0();if(V8.NEV[k]&&k!=='cao'){const f=V8.fiend(k);V8.poseFiend(f,0,.5,{olha:1});g.add(f.g);return[g,f.D.H,1.15];}if(k==='corvo'||V8.eco&&['lobo','javali','urso','cervo','coelho','cao'].includes(k)){const R=V8.beast(k==='cao'?'caoNevoa':k,{});g.add(R.g);const H=R.D.H||.3;return[g,H*1.75,k==='corvo'?2.2:1.35];}
     const r=k==='dragao'?makeDragonRig():k.startsWith('ogro')||k==='reiAfogado'?makeOgreRig(k!=='ogro'):makeKnight(k==='bispo'?0x6a5c40:0x3f3d38,0x1d1b17,0xffd98a,{bossId:['guardiao','capataz','carcereiro','bispo'].includes(k)?k:null});scene.remove(r.g);g.add(r.g);return[g,k==='dragao'?9:k.startsWith('ogro')||k==='reiAfogado'?3.6:2.1,1.05];}
   function gravura(k,mk){if(grav[k])return grav[k];if(!cena){cena=new T3.Scene();cena.overrideMaterial=new T3.MeshLambertMaterial({color:0xffffff,side:T3.DoubleSide});const a=new T3.DirectionalLight(0xffffff,3.4);a.position.set(-3,4,3);cena.add(a,new T3.AmbientLight(0xffffff,.28));cena.userData.c=new T3.PerspectiveCamera(26,1,.05,80);cena.userData.t=new T3.WebGLRenderTarget(RT,RT);}
     const[g,H,f]=(mk||modelo)(k),c=cena.userData.c,T=cena.userData.t,bx=k!=='dragao';cena.add(g);g.rotation.y=mk?.5:V8.NEV[k]&&k!=='cao'||!['lobo','javali','urso','cervo','coelho','cao','corvo'].includes(k)?.45:-1.15;const D=H*2.35*f;c.position.set(0,H*.62,D);c.lookAt(0,H*.5,0);c.updateMatrixWorld();g.traverse(o=>{o.frustumCulled=false;});
-    const px=new Uint8Array(RT*RT*4),cc=renderer.getClearColor(new T3.Color()).getHex(),ca=renderer.getClearAlpha(),sa=renderer.shadowMap.enabled;renderer.setRenderTarget(T);renderer.setClearColor(0,0);renderer.clear();renderer.render(cena,c);renderer.readRenderTargetPixels(T,0,0,RT,RT,px);renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);cena.remove(g);
+    const px=new Uint8Array(RT*RT*4);/* corpo maior que a conta: afasta até caber, depois enquadra o que apareceu */const caixa=()=>{let a=RT,b=RT,d=-1,e=-1;for(let y=0;y<RT;y+=2)for(let x=0;x<RT;x+=2)if(px[(y*RT+x)*4+3]>20){if(x<a)a=x;if(x>d)d=x;if(y<b)b=y;if(y>e)e=y;}return[a,b,d,e];};const cc=renderer.getClearColor(new T3.Color()).getHex(),ca=renderer.getClearAlpha(),sa=renderer.shadowMap.enabled;renderer.setRenderTarget(T);renderer.setClearColor(0,0);const tira=()=>{renderer.clear();renderer.render(cena,c);renderer.readRenderTargetPixels(T,0,0,RT,RT,px);return caixa();},corta=q=>q[0]<4||q[1]<4||q[2]>RT-5||q[3]>RT-5;let q0=tira();if(corta(q0)){for(let i=0;i<6&&corta(q0);i++){c.position.multiplyScalar(1.25);c.lookAt(0,H*.5,0);c.updateMatrixWorld();q0=tira();}const s=Math.min(RT,Math.max(q0[2]-q0[0],q0[3]-q0[1])*1.08),x0=(q0[0]+q0[2]-s)/2,y0=RT-(q0[1]+q0[3]+s)/2;c.setViewOffset(RT,RT,x0,y0,s,s);tira();c.clearViewOffset();}renderer.setRenderTarget(null);renderer.setClearColor(cc,ca);cena.remove(g);
     const cv=document.createElement('canvas');cv.width=cv.height=RT;const q=cv.getContext('2d'),im=q.createImageData(RT,RT);const A=(x,y)=>px[((RT-1-y)*RT+x)*4+3],Lm=(x,y)=>px[((RT-1-y)*RT+x)*4]/255;
-    for(let y=1;y<RT-1;y++)for(let x=1;x<RT-1;x++){const i=(y*RT+x)*4,a=A(x,y);let v=0;if(a>20){const l=Lm(x,y)+(V8.hash2(x,y)-.5)*.10,b=(A(x-1,y)<20||A(x+1,y)<20||A(x,y-1)<20||A(x,y+1)<20)||Math.abs(Lm(x+1,y)-Lm(x-1,y))+Math.abs(Lm(x,y+1)-Lm(x,y-1))>.34;const w=Math.sin((x+y)*1.25+Math.sin(y*.11)*.6),z=Math.sin((x-y)*1.25);v=b?1:Math.max(l<.62&&w>.35-(.62-l)*1.7?.8:0,l<.30&&z>.15?.85:0,.10);}im.data[i]=206;im.data[i+1]=190;im.data[i+2]=158;im.data[i+3]=v*255;}
+    for(let y=2;y<RT-2;y++)for(let x=2;x<RT-2;x++){const i=(y*RT+x)*4,a=A(x,y);let v=0;if(a>20){const l=Lm(x,y)+(V8.hash2(x,y)-.5)*.10,b=(A(x-2,y)<20||A(x+2,y)<20||A(x,y-2)<20||A(x,y+2)<20)||Math.abs(Lm(x+2,y)-Lm(x-2,y))+Math.abs(Lm(x,y+2)-Lm(x,y-2))>.34;const w=Math.sin((x+y)/E*1.7+Math.sin(y/E*.11)*.6),z=Math.sin((x-y)/E*1.7);v=b?1:Math.max(l<.62&&w>.35-(.62-l)*1.7?.8:0,l<.30&&z>.15?.85:0,.10);}im.data[i]=206;im.data[i+1]=190;im.data[i+2]=158;im.data[i+3]=v*255;}
     q.putImageData(im,0,0);return grav[k]=cv.toDataURL();}
   V8.gravura=gravura;
   const s=document.createElement('style');s.textContent=`
@@ -71074,7 +71074,7 @@ const V8dom=[];
     quadros();
     /* a corrente que devolve: começa mansa a 850 m e, a 1 km, vence qualquer braçada */
     if(s<-850&&!(V8.trapaca&&V8.trapaca.fly)){const k=Math.pow(clamp((-s-850)/150,0,1.15),1.4)*3.4*dt,v=I.paraTerra(p.x,p.z);p.x+=v[0]*k;p.z+=v[1]*k;}
-    if(s<-760){if((aviso-=dt)<=0){aviso=38;flashPrompt(s<-850?'A corrente vira. O mar está te devolvendo.':'A névoa fecha na frente. Para lá, a ilha some.');}}else aviso=Math.min(aviso,4);};
+    if(s<-760){if((aviso-=dt)<=0){aviso=38;if(s>-850)flashPrompt('A névoa fecha na frente. Para lá, a ilha some.');}}else aviso=Math.min(aviso,4);};
   /* a câmera não afunda na onda */
   const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!=='vila'||V8.foto)return;const c=camera.position;if(c.x*c.x+c.z*c.z<4e6||!I.noMar(c.x,c.z))return;const y=onda(c.x,c.z)+.42;if(c.y<y){c.y=y;camera.updateMatrixWorld();}};
 }
@@ -75971,7 +75971,7 @@ sistemas:{
     const du=typeof durability!=='undefined'&&durability[p.weapon]!=null&&typeof weaponMaxDur==='function'?Math.max(0,Math.min(1,durability[p.weapon]/weaponMaxDur(p.weapon))).toFixed(2):null;
     slot(SL.c,{key:'d'+p.weapon+du+tec('arma'),ic:'vazio',img:'w:'+p.weapon,kbd:tec('arma'),du});
     const CT=V8.cinto,ci=CT&&CT[V8.cintoI|0];
-    if(ci){const n=ci.n(),nome=typeof ci.nome==='function'?ci.nome():ci.nome;const toc=ci.k==='w:tochaArma';slot(SL.b,{key:'b'+(ci.k||ci.id)+n+tec('usar')+(toc&&p.torchOn?1:0),ic:'vazio',img:ci.k,n:toc?null:n,vz:n<=0,aceso:toc&&p.torchOn,kbd:tec('usar'),du:toc?Math.min(1,(p.torch||0)/240).toFixed(2):null});
+    if(ci){const n=ci.n(),nome=typeof ci.nome==='function'?ci.nome():ci.nome;const toc=ci.k==='w:tochaArma';slot(SL.b,{key:'b'+(ci.k||ci.id)+n+tec('usar')+(toc&&p.torchOn?1:0),ic:'vazio',img:ci.k,n:null/* a quantidade já está no nome, embaixo */,vz:n<=0,aceso:toc&&p.torchOn,kbd:tec('usar'),du:toc?Math.min(1,(p.torch||0)/240).toFixed(2):null});
       const px=CT[((V8.cintoI|0)+1)%CT.length],pk=px&&px!==ci?px.k:'';const PX_=document.querySelector('#hx .prox .in');if(PX_.k!==pk){PX_.k=pk;PX_.innerHTML=pk&&V8.img?V8.img(pk):'';}
       const t=nome+(toc?'':'<small>×'+n+'</small>');if(B.it.t!==t)B.it.innerHTML=B.it.t=t;}
     /* o nome da arma aparece ao trocar, depois some */
@@ -76122,7 +76122,7 @@ sistemas:{
   __carga.fim.push(()=>setTimeout(quadros,3000));
   /* o chão fino do lugar está pronto? cada estrada monta o seu em fila */
   const FILAS=()=>[V8.celulas,V8.celulasNO,V8.celulasNE,V8.celulasW,V8.celulasU];const falta=()=>FILAS().reduce((s,e)=>s+(e?(e.fila||0)+(e.pend?1:0):0),0);
-  const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=(V8.obras||[]).filter(o=>(o.zona||'vila')===zone&&!o.pronta()&&o.perto(x,z));
+  V8.faltaChao=falta;const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=(V8.obras||[]).filter(o=>(o.zona||'vila')===zone&&!o.pronta()&&o.perto(x,z));
     const[n,s,f]=destino(zone,x,z),D=V8_TELAS.dicas;let d;do d=Math.random()*D.length|0;while(d===ult);ult=d;pq('.foto').style.backgroundImage=f?'url('+f+')':'none';pq('h1').textContent=n;pq('h2').textContent=s;pq('p').textContent=D[d];pk=.12;chama(0);PS.classList.add('on');
     let pos=0,maior=1,ant=t0,meio=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
       let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?40000:9000))){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
@@ -78747,6 +78747,37 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
       if(this.matrixWorldNeedsUpdate||force){if(this.parent===null)this.matrixWorld.copy(this.matrix);else this.matrixWorld.multiplyMatrices(this.parent.matrixWorld,this.matrix);this.matrixWorldNeedsUpdate=false;force=true;}
       const c=this.children;for(let i=0,l=c.length;i<l;i++){const f=c[i];if(f.matrixWorldAutoUpdate===true||force===true)f.updateMatrixWorld(force);}
     };}
+}
+</script>
+<script type="text/plain" data-p="89ze-devolvido">/* ---------- DEVOLVIDO (telas, fase 8) ----------
+   A tela "De volta" existia e nada a chamava. Agora quem insiste em sair da ilha a nado é devolvido:
+   passa dos 870 m da costa, o mar avisa; seis segundos além dos 900 m, contra a corrente, e a névoa fecha.
+   A perda é a que a função já previa (as almas). A tela só abre quando o chão da vila está pronto. */
+{
+  const S=V8.trapaca||{},espera=ms=>new Promise(r=>setTimeout(r,ms));let fora=0,avisou=false;
+  capture=async function(){
+    if(capturing||player.dead)return;capturing=true;fora=0;avisou=false;dryThud();
+    const el=document.getElementById('capture'),t0=performance.now(),era=!!V8.pausa;el.classList.remove('hidden');
+    await espera(650);
+    try{
+      V8.pausa=true;V8.montaChao=1;player.souls=0;soulEl.textContent='0';
+      player.zone='vila';player.pos.set(0,0,7);player.yaw=camYaw=Math.PI;player.area=currentArea().id;
+      player.hp=player.maxHp;player.st=player.maxSt;player.pain=20;player.bleed=0;player.wet=0;spawnEnemies();spawnZoneEnemies();
+      /* o chão fino da vila monta por trás da tela */
+      while(performance.now()-t0<3200||(V8.faltaChao&&V8.faltaChao()>0&&performance.now()-t0<9000))await espera(100);
+    }finally{V8.montaChao=0;V8.pausa=era;el.classList.add('hidden');capturing=false;}
+    flashPrompt('Você acorda junto à fogueira.');saveGame();
+  };
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos;
+    if(!started||capturing||player.dead||player.zone!=='vila'||S.fly||S.god||V8.cena||p.x*p.x+p.z*p.z<2.2e6){fora=0;return;}
+    const s=V8.ilha.costa(p.x,p.z);if(s>-820){avisou=false;fora=0;return;}
+    if(s<-870&&!avisou){avisou=true;flashPrompt('A corrente vira. O mar está te devolvendo.');}
+    if(s<-900){if((fora+=dt)>6)capture();}else fora=Math.max(0,fora-dt);};
+  V8.devolvido={get fora(){return fora;}};
+  /* longe do vale, o lugar é a cidade em que se está; entre elas, nenhum nome aparece */
+  const _ca=currentArea;currentArea=function(){const p=player.pos;if(player.zone!=='vila'||p.x*p.x+p.z*p.z<176400)return _ca();const d=V8.destino(player.zone,p.x,p.z);return d[0]==='A província'?{id:'fora',name:''}:{id:'cidade-'+d[0],name:d[0]};};
+  /* a tela de passagem já disse o nome: o lugar não se anuncia de novo */
+  const _ua=updateArea;updateArea=function(dt){const P=document.getElementById('pas');if(P&&P.classList.contains('on')){player.area=currentArea().id;return;}_ua(dt);};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */

@@ -4608,7 +4608,7 @@ function die(){
     const kind=player.bandage>0?'bandage':player.food>0?'food':'herb';
     player[kind]--;
     const names={bandage:'curativo',food:'comida',herb:'erva'};
-    dropLoot(dzone,dx,dz,names[kind]+' perdido na morte',()=>{
+    dropLoot(dzone,dx,dz,'o que deixou ao morrer: '+names[kind],()=>{
       player[kind]++;flashPrompt('Recuperou: '+names[kind]+'.');},0xe8e2d2,900);
     if(sub)sub.textContent='Ficou '+({bandage:'um curativo',food:'comida',herb:'erva'})[kind]+' onde você caiu. Dá para voltar e buscar.';
   }else{

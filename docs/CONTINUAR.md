@@ -39,7 +39,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
-| Telas | controle de verdade, devolução jogando, viagem entre cidades, 2880×1800 | `AUDITORIA-TELAS.md`, `previas/telas-fase7/` |
+| Telas | juntar a fase 8 na `main`; testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
@@ -60,7 +60,7 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
 | Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
-| Telas | 5 | 90% | controle de verdade, devolução jogando, 2880×1800 |
+| Telas | 5 | 95% | controle de verdade, desempenho |
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
 
@@ -70,6 +70,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 | Frente | Branch | Estado |
 |---|---|---|
+| Telas, fase 8 | `interface/telas-fase8` | pronta em 23/12; **não** juntada, espera a ordem de Felipe |
 | Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | juntada na `main` em 23/12 |
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
@@ -126,6 +127,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
    **Fase 5 (limpeza): feita em 22/12.** Saíram as quatro HUDs velhas: a da base (globo, barras, bússola, relógio solar), a de `82-tela.js`, o cinto de `72` e `89i-interface-souls.js` inteiro. A HUD é uma só, `89j-hud.js`; `#quest` e `#souls` ficaram escondidos porque ela lê o objetivo e as almas dali. Página com menos 240 elementos; FPS igual (25 a 30 nas duas versões, máquina ocupada). Consertos que apareceram no caminho: a HUD não cobre mais o afogamento da abertura; "Quanto aparece", "Força" e "Contraste alto" voltaram a valer; teclas 1 a 6 usam o cinto direto (estavam mudas). Prévias vencidas em `previas/arquivo/`, com lista. Falta: conferir a HUD nos trechos do nado e da margem, luta de chefe e controle de verdade. 
    **Fase 6 (auditoria repetida e desempenho): feita em parte em 22/12.** Resultado no começo de `AUDITORIA-TELAS.md`. Quatro defeitos novos corrigidos; quadro 5% mais leve, medido na bateria. Falta: medir com o Mac na tomada e livre, refazer as fichas listadas lá e aliviar moradores, serra, troncos e sombra.
    **Fase 7 (logos e luta de chefe): feita em 23/12 e juntada na `main`.** Os dois logos aprovados por Felipe estão em `assets/telas/logo/` (como se refazem: `ferramentas/logo/LEIA.md`). O branco foi vetorizado (`branco.svg`) e recorta a brasa animada do título (`src/v8/89ka-brasa.js`). Decisões de Felipe: sem branco, ferro na cor do ambiente. A brasa desperta depois do ferro; tudo aprovado por ele em 23/12; amostra em `previas/telas-fase7/logo-brasa.mp4`. O logo já entra em ferro no carregamento e no título, só com a luz e a cor do lago; a brasa desperta depois. O branco não aparece em tela nenhuma (serve de molde das letras). Achados e o que falta em `AUDITORIA-TELAS.md`. O app instalado não foi tocado.
+   **Fase 8 (2880×1800, devolução e viagem): feita em 23/12**, na branch `interface/telas-fase8`, ainda fora da `main`. A devolução pela névoa agora acontece (`src/v8/89ze-devolvido.js`), a gravura do bestiário cabe inteira e a passagem da província tem foto própria. Só falta o controle de verdade, que depende de Felipe, e medir o desempenho.
 3. **Ilha: o plano B está no jogo desde 22/12** (relevo, rios, cor dos biomas e as quatro cidades no lugar novo, ainda com os prédios antigos). Agora se edita direto em `src/v8` (`16a`, `16j`, `16k`, `84*`, `89x` a `89z`) e `assets/ilha/mapa.bin`; o `remenda.py` da prévia não vale mais. Fotos em `previas/ilha-no-jogo/`. O Rio do Maciço acaba na gruta (recomendada, aprovação automática). Save antigo: quem estava numa cidade acorda na mesma rua, no lugar novo.
    Consertado na entrada: relevo grosso que atravessava a gruta; árvores de longe pretas ou flutuando na névoa; abeto na cinza e na areia; troncos, tocos e samambaia conforme o bioma.
    **Falta:** andar as quatro estradas dentro do jogo (só andadas na prévia); rampa de 0,95 medida na estrada de Ferrugal junto à vila, em (−118, −215), sem saber se é antiga; cortes fundos de Ferrugal e Ukhumar; borda do chão a partir de (3700, −2430), escondida pela névoa na foto; névoa muito fechada nas chegadas; costa no mapa da província; FPS e tempo de carregar.
