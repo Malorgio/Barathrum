@@ -29,7 +29,7 @@
   const OB=[];for(const[a,b,w,d,q,y]of PAT)OB.push([a-w-q,b-d-q,a+w+q,b+d+q,(x,z,h)=>mix(y,h,ss(0,q,fora(x,z,a,b,w,d)))]);
   {const[a,b]=LU.oasis;OB.push([a-78,b-70,a+78,b+70,(x,z,h)=>{const o=hyp(x-a,(z-b)*1.12);if(o>=78)return h;h=mix(YO+.9*ss(10,34,o)*(.6+.4*rui(x*.12,z*.12)),h,ss(34,78,o));return o<17?mix(YO-2.1,h,ss(4.5,14.5,o+2*rui(x*.2,z*.2))):h;}]);}
   OB.push([HO.x0-9,HO.z0-9,HO.x1+9,HO.z1+9,(x,z,h)=>mix(YH,h,ss(0,9,naHorta(x,z)))]);
-  {/* cova: degraus de quem cava, com uma rampa para subir a carga */const[a,b]=LU.cova;OB.push([a-62,b-52,a+62,b+52,(x,z,h)=>{const o=oCova(x,z);if(o>=58)return h;const Y=YC+1.6;h=mix(YC+1.6*ss(58,46,o),h,ss(44,58,o));const k=(44-o)/7.2;if(k>0){const i=Math.floor(k),f=k-i;h=Y-Math.min(5,i+ss(0,.26,f))*2.15;}
+  {/* cova: degraus de quem cava, com uma rampa para subir a carga */const[a,b]=LU.cova;OB.push([a-62,b-52,a+62,b+52,(x,z,h)=>{const o=oCova(x,z);if(o>=58)return h;const Y=YC+1.6;h=mix(YC+1.6*ss(58,46,o),h,ss(44,58,o));const k=(44-o)/7.2;if(k>0){const i=Math.floor(k),f=k-i;h=Y-Math.min(5,i+ss(0,.44,f))*2.15;}
     const u=x-a,v=(z-b)*1.25,t=u*RC[0]+v*RC[1],l=Math.abs(-u*RC[1]+v*RC[0]);if(t>4&&t<50&&l<4.6)h=mix(Y-10.75*(1-clamp((t-8)/38,0,1)),h,Math.max(ss(2.4,4.6,l),ss(47,50,t),ss(8,4,t)));return h;}]);}
   {const B=(C,m)=>[Math.min(...C.map(p=>p.x))-m,Math.min(...C.map(p=>p.z))-m,Math.max(...C.map(p=>p.x))+m,Math.max(...C.map(p=>p.z))+m];
    OB.push([...B(AR.CANAL,16),(x,z,h)=>{const[d,y]=doCanal(x,z);if(d>=16)return h;h=mix(y+1.05,h,ss(5,16,d));return mix(y-.55,h,ss(2.2,3.3,d));}]);
@@ -48,7 +48,7 @@
   AR.FOGO=[[-648,-331.6,.9,24,22],[-92.8,165.8,.75,22,20],[-690,-479.4,.9,24,22]];for(const[x,z,h,l,a]of AR.FOGO)V8.fogosLonge.push([F.x+x,AR.alt(x,z)+.14,F.z+z,h,l,a]);
   {const b=-12.4,x=LU.templo[0]+b*TP.s,z=LU.templo[1]+b*TP.c;V8.fogosLonge.push([F.x+x,61.5+1.05+1.05,F.z+z,.5,13,18]);}
   /* ---- malha fina onde a terra foi cavada: [x0, z0, x1, z1, passo]. A malha comum desce por baixo ---- */
-  AR.FINA={canal:[-368,4,-188,74,.8],rego:[-226,-80,-188,4,.8],seco:[136,-101,292,-55,.8],fosso:[168,-55,268,5,.8],cova:[-456,-225,-314,-105,1.15],oasis:[-622,-450,-558,-390,.8]};
+  AR.FINA={canal:[-368,4,-188,74,.8],rego:[-226,-80,-188,4,.8],seco:[136,-101,292,-55,.8],fosso:[168,-55,268,5,.8],cova:[-456,-225,-314,-105,.8],oasis:[-622,-450,-558,-390,.8]};
   const FN=Object.values(AR.FINA),_v=V8.ukhumarVis;V8.ukhumarVis=(X,Z)=>{const x=X-F.x,z=Z-F.z;let v=_v?_v(X,Z):0;if(x>X0&&x<X1&&z>Z0&&z<Z1)for(const r of FN){/* o rego e o canal se tocam: lá não há beira */const a=r===FN[0]&&x>-226&&x<-188?1e3:z-r[1],b=r===FN[1]?1e3:r[3]-z,i=Math.min(x-r[0],r[2]-x,a,b);if(i>0&&z>r[1]&&z<r[3])v=Math.min(v,i>9?-6:-.35*ss(0,3,i));}return v;};
   /* ---- nada nasce dentro de obra, de rego ou de caminho ---- */
   const RU=AR.RU=[146,-104,292,132];

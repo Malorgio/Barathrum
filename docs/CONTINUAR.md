@@ -59,7 +59,7 @@ O jogo inteiro está em torno de **37%**. Sem contar a recriação total, o mund
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
-| Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
+| Arredores das cidades | 8 | 15% | Ukhumar no jogo (branch própria), dois em prévia |
 | Telas | 5 | 95% | controle de verdade, desempenho |
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
@@ -81,7 +81,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Hrafnvik | `cidades/hrafnvik-na-ilha` | **entrada no jogo começada em 23/12.** Feito: o fiorde, a bancada e a serra cortados na ilha (`16l`, gerado por `ferramentas/hrafnvik.py`), com mar e nado; a planta bate em 98,8% dos pontos da bancada. Falta: descobrir as manchas que flutuam no céu vistas da boca do fiorde, refazer `chao.bin` com a ilha nova, assar a cidade como em Salmoura (hoje 1.291 desenhos), colisão, interiores, gente, estrada até Aurelia e FPS. A prévia da cidade está na `main` |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
-| Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
+| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | **no jogo, nesta branch, desde 23/12; falta juntar na `main`.** Planta em `16m`, obra e gente em `88p2`, assada por `ferramentas/arredores-ukhumar.py` (ver `ferramentas/arredores-ukhumar/LEIA.md`). Treze dos quinze lugares mudaram de posição, porque a ilha nova pôs serra onde estavam; as posições da prévia não valem mais. Falta: som próprio, interiores e FPS com o Mac livre. Fotos em `previas/arredores-ukhumar-no-jogo/` |
 | Arredores de Ferrugal | `arredores/ferrugal` (contém as de Aldermere e Ukhumar) | prévia feita em 23/12, os 14 lugares; espera Felipe; fora do jogo |
 | Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) juntado em 23/12; falta testar a chegada |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
