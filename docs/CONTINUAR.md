@@ -15,9 +15,9 @@ Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia
 
 ## Regras de Felipe
 
-- **Aprovação automática (ordem de Felipe, 22/12, tarde; vale mais que as regras abaixo onde houver diferença):** executar sempre a opção recomendada, sem parar para pedir o sim, inclusive nas prévias que esperavam por ele. A prévia continua sendo feita e mostrada. Com 5% da sessão restantes, enviar tudo ao GitHub; com 1%, atualizar este arquivo e o `FASES.md`. O app instalado continua fora disso.
+- **Aprovação automática (ordem de Felipe, 22/12, tarde; vale mais que as regras abaixo onde houver diferença):** executar sempre a opção recomendada, sem parar para pedir o sim, inclusive nas prévias que esperavam por ele. A prévia continua sendo feita e mostrada. **Corrigido por ele em 23/12: a passagem é aos 98% usados da sessão, não mais aos 95%.** Aos 98%, enviar tudo ao GitHub e atualizar este arquivo e o `FASES.md`. O app instalado continua fora disso.
 - Responder em português. Felipe dirige e aprova; **nada entra no jogo sem prévia aprovada**, fase por fase.
-- Enviar ao GitHub e juntar na `main` só com a ordem dele, com uma exceção que ele deixou como padrão em 22/12: **quando faltarem 5% da sessão de 5 horas**, cada sessão envia ao GitHub o que tem pronto e atualiza este arquivo e o `FASES.md` para a outra conta. Vale para código, prévias e documentos; não autoriza pôr prévia não aprovada dentro do jogo. No Claude do Mac, o uso se lê com `get_usage`; não há aviso automático, então confira entre uma etapa e outra.
+- Enviar ao GitHub e juntar na `main` só com a ordem dele, com uma exceção que ele deixou como padrão em 22/12: **aos 98% usados da sessão de 5 horas**, cada sessão envia ao GitHub o que tem pronto e atualiza este arquivo e o `FASES.md` para a outra conta. Vale para código, prévias e documentos; não autoriza pôr prévia não aprovada dentro do jogo. No Claude do Mac, o uso se lê com `get_usage`; não há aviso automático, então confira entre uma etapa e outra.
 - Nunca mexer em `/Applications/Barathrum.app` nem nos saves. Testar em cópia, com perfil separado.
 - Alvo: MacBook Air M1 a 30 FPS. Não dizer "otimizado" sem medir.
 - Texturas em foto CC0 ou pintura de qualidade, com licença registrada. Modelos do Sketchfab só CC BY ou CC0, com crédito em `CREDITOS.md` e `REFERENCIAS-EDIFICIOS.md`. Felipe deu permissão permanente para buscar e baixar lá sem perguntar caso a caso, relatando arquivo e tamanho; quem entra na conta do Sketchfab é ele. Prefira o GLB com textura de 1024. Depois de uns 16 pedidos seguidos o site bloqueia por um tempo.
@@ -39,12 +39,12 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
-| Telas | controle de verdade, devolução jogando, viagem entre cidades, 2880×1800 | `AUDITORIA-TELAS.md`, `previas/telas-fase7/` |
+| Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
 
-O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mundo está em **49%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
+O jogo inteiro está em torno de **37%**. Sem contar a recriação total, o mundo está em **49%**. É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
 
 | Frente | Peso | Pronto | O que segura |
 |---|---|---|---|
@@ -57,10 +57,10 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | – Salmoura | | 80% | maré, noite, auditoria |
 | – Hrafnvik | | 55% | em prévia, pesada |
 | – Aldermere | | 30% | só a Rua do Sal |
-| Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
+| Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
 | Arredores das cidades | 8 | 15% | três em prévia, nenhum no jogo |
-| Telas | 5 | 90% | controle de verdade, devolução jogando, 2880×1800 |
+| Telas | 5 | 95% | controle de verdade, desempenho |
 | Montanhas | 5 | 30% | rocha, neve e degelo |
 | Som | 5 | 10% | só o mapa sonoro |
 
@@ -70,6 +70,10 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 | Frente | Branch | Estado |
 |---|---|---|
+| Telas, fase 8 | `interface/telas-fase8` | na `main` desde 23/12 |
+| Roupa dos povos | `roupas/povos` | fase 1 feita: sete pranchas, em prévia; **não** juntada |
+| **Ilha: estradas, ponte, plantas** | `ilha/estradas` (contém `interface/afogado`) | na `main` desde 23/12 |
+| Afogado e corpos em malha cheia | `interface/afogado` (contém a fase 8 das telas) | na `main` desde 23/12 |
 | Telas, fase 7 | `interface/telas-fase7` (contém a abertura com o lago) | juntada na `main` em 23/12 |
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
@@ -88,6 +92,19 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com todas).
 
 **Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
+
+## Fila de pedidos novos (23/12)
+
+1. **Concluir a ilha: feito em 23/12**, na `main` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
+2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
+3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
+
+**Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.
+- Medido no M1 com outra cópia do jogo aberta, em 2880×1800: seis moradores cheios por perto, 22,9 ms por quadro (mediana); os mesmos na malha antiga, 21,4 ms.
+- **Falta:** montar um corpo cheio leva de 24 a 74 ms de uma vez, o que dá um tranco ao chegar perto; dividir em fatias. Sob capuz, a linha do cabelo sai recortada. Não conferidos: montar a cavalo, sentar, outras armaduras, retrato do inventário e da criação.
+- Refazer os dados: `python3 -I ferramentas/corpo.py PASTA_MAKEHUMAN assets/gente.bin PASTA_PELOS`.
+
+**Main quest:** o roteiro está escrito e aprovado em `ROTEIRO.md` (parte 2). Falta torná-la jogável, um ato por vez.
 
 ## TODO, na ordem
 
@@ -126,9 +143,18 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
    **Fase 5 (limpeza): feita em 22/12.** Saíram as quatro HUDs velhas: a da base (globo, barras, bússola, relógio solar), a de `82-tela.js`, o cinto de `72` e `89i-interface-souls.js` inteiro. A HUD é uma só, `89j-hud.js`; `#quest` e `#souls` ficaram escondidos porque ela lê o objetivo e as almas dali. Página com menos 240 elementos; FPS igual (25 a 30 nas duas versões, máquina ocupada). Consertos que apareceram no caminho: a HUD não cobre mais o afogamento da abertura; "Quanto aparece", "Força" e "Contraste alto" voltaram a valer; teclas 1 a 6 usam o cinto direto (estavam mudas). Prévias vencidas em `previas/arquivo/`, com lista. Falta: conferir a HUD nos trechos do nado e da margem, luta de chefe e controle de verdade. 
    **Fase 6 (auditoria repetida e desempenho): feita em parte em 22/12.** Resultado no começo de `AUDITORIA-TELAS.md`. Quatro defeitos novos corrigidos; quadro 5% mais leve, medido na bateria. Falta: medir com o Mac na tomada e livre, refazer as fichas listadas lá e aliviar moradores, serra, troncos e sombra.
    **Fase 7 (logos e luta de chefe): feita em 23/12 e juntada na `main`.** Os dois logos aprovados por Felipe estão em `assets/telas/logo/` (como se refazem: `ferramentas/logo/LEIA.md`). O branco foi vetorizado (`branco.svg`) e recorta a brasa animada do título (`src/v8/89ka-brasa.js`). Decisões de Felipe: sem branco, ferro na cor do ambiente. A brasa desperta depois do ferro; tudo aprovado por ele em 23/12; amostra em `previas/telas-fase7/logo-brasa.mp4`. O logo já entra em ferro no carregamento e no título, só com a luz e a cor do lago; a brasa desperta depois. O branco não aparece em tela nenhuma (serve de molde das letras). Achados e o que falta em `AUDITORIA-TELAS.md`. O app instalado não foi tocado.
+   **Fase 8 (2880×1800, devolução e viagem): feita em 23/12**, na `main` desde 23/12. A devolução pela névoa agora acontece (`src/v8/89ze-devolvido.js`), a gravura do bestiário cabe inteira e a passagem da província tem foto própria. Ajustada a pedido dele: quatro parágrafos de história por cidade (`89zf-historia.js`), morte legível, devolução com névoa e texto novo. Regra dos textos: sem nome de pessoa, sem explicar o além, nada dos finais. Só falta o controle de verdade, que depende de Felipe, e medir o desempenho.
 3. **Ilha: o plano B está no jogo desde 22/12** (relevo, rios, cor dos biomas e as quatro cidades no lugar novo, ainda com os prédios antigos). Agora se edita direto em `src/v8` (`16a`, `16j`, `16k`, `84*`, `89x` a `89z`) e `assets/ilha/mapa.bin`; o `remenda.py` da prévia não vale mais. Fotos em `previas/ilha-no-jogo/`. O Rio do Maciço acaba na gruta (recomendada, aprovação automática). Save antigo: quem estava numa cidade acorda na mesma rua, no lugar novo.
    Consertado na entrada: relevo grosso que atravessava a gruta; árvores de longe pretas ou flutuando na névoa; abeto na cinza e na areia; troncos, tocos e samambaia conforme o bioma.
-   **Falta:** andar as quatro estradas dentro do jogo (só andadas na prévia); rampa de 0,95 medida na estrada de Ferrugal junto à vila, em (−118, −215), sem saber se é antiga; cortes fundos de Ferrugal e Ukhumar; borda do chão a partir de (3700, −2430), escondida pela névoa na foto; névoa muito fechada nas chegadas; costa no mapa da província; FPS e tempo de carregar.
+   **Feito em 23/12 (na `main`):**
+   - Quatro estradas entre cidades (Ferrugal a Derradeira, Derradeira a Salmoura, Aurelia a Ukhumar, Salmoura a Ukhumar) e cinco trilhas (gelo, baía de seixo, farol, estrada da ponte, subida da caldeira): 35 km em `assets/ilha/trilhas.json`. Traçadas por `ferramentas/ilha/trilhas.js`. **Para retraçar, esvazie antes o `trilhas.json` e refaça o jogo**; senão o traçador lê o chão já escavado.
+   - Placas nas pontas (`88t-placas-ilha.js`).
+   - Ponte da Caldeira (`89zc-ponte-caldeira.js`): 714 m, dezoito arcos, casa de porta em ruína. O jogo só conhece x e z, então `V8.ponteCaldeira.baixo` guarda se o jogador está em cima ou nadando embaixo.
+   - Areia: capim de duna, arbusto seco, planta rasteira e galhos. Gelo: abeto torto pelo vento, tronco seco, pedra e galho com neve (`89y-ilha-mata.js`, `ferramentas/ilha_plantas.py`).
+   - Consertos: chão faltando nas divisas entre as cinco estradas antigas (a janela agora é a soma, `V8.janPoe`); mata e morro pretos a menos de 150 m; neve listrada no calçamento junto à vila; degraus da estrada de Ferrugal no pé da montanha e no Colo da Forja; neve na caldeira do vulcão.
+   - As catorze estradas foram percorridas por programa, com os objetos carregados: nenhuma dentro d'água, nenhum trecho bloqueado fora da vila; três encostos de até 0,8 m em pedra ou parede junto à vila. Rampa máxima nas novas: 0,20 nas estradas e 0,44 nas trilhas. Nas antigas sobra uma rampa de 0,63 na de Ferrugal, em (−87, −63), dentro da vila.
+   - Medido em 23/12 com uma cópia só do jogo, 2880×1800, máquina fria, resolução interna de 1,11 (o jogo ajusta sozinho), 5 s parado em cada lugar, mediana por quadro: ponte 16,6 ms, dunas 16,7, gelo 16,6, brejo 16,7, vila 23,7. Falta medir andando, sessão longa e tempo de carregar.
+   **Falta:** costa e estradas novas no mapa da província; nomes; barco; gente e bicho nas terras novas; a estrada Aurelia–Hrafnvik, quando Hrafnvik entrar. Os cortes de Ferrugal (74 m) e Ukhumar (58 m) ficaram: hoje se leem como garganta de serra.
 4. **Cidades (foco pedido por Felipe em 22/12):** trocar os prédios antigos pelos das prévias aprovadas, uma cidade por vez, no terreno que já está no jogo. Lugares combinados com a ilha: Aurelia perto de (4500, −2700), Derradeira perto de (−6950, 420). Usar `V8.nordeste.F`, `V8.oeste.F` e equivalentes, nunca coordenada fixa.
    **Ordem de Felipe em 22/12: esquecer as cidades antigas.** Não ler, não consertar e não reaproveitar os prédios delas; saem conforme cada nova entra. Conferido no mesmo dia: não há versão mais nova das cidades em outra branch nem em outra conversa; as prévias da `main` são as últimas.
    **Ukhumar, a do Zigurate: no jogo desde 22/12.** Planta em `src/v8/16i-ukhumar.js`, obra em `88p-ukhumar.js`, assets em `assets/ukhumar-nova/`. A cidade antiga saiu inteira do código. Fotos em `previas/ukhumar-no-jogo/`.

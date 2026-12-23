@@ -83,7 +83,8 @@
   const PH=new Float32Array(N+1);
   {const R=new Float32Array(N+1);for(let i=0;i<=N;i++){const x=PX[i],z=PZ[i];
       if(i<=iA)R[i]=mix(_gl(x,z),hA,ss(iA-40,iA,i));else if(i<=iK){const [t]=eixo(x,z);R[i]=rampa(t);}else{const o=V.perto(x,z);R[i]=(o[1]*4>EZ.tS?fundo(o[1]*4):Math.min(HK,fundo(o[1]*4)));}}
-    for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}}
+    for(let i=0;i<=N;i++){let s=0,c=0;const w=Math.min(i<iK&&i>iA?3:10,i,N-i);for(let k=-w;k<=w;k++){s+=R[i+k];c++;}PH[i]=s/c;}
+    /* na sela a rampa e o vale não chegavam na mesma altura: degrau de 1,5 m em 2 m de estrada */const Q=PH.slice(),J=30;for(let i=Math.max(1,iK-J);i<=Math.min(N-1,iK+J);i++){const w=Math.min(12,J-Math.abs(i-iK));let s=0,c=0;for(let k=-w;k<=w;k++){s+=Q[clamp(i+k,0,N)];c++;}PH[i]=s/c;}}
   const piso=s=>{const i=clamp(Math.floor(s),0,N-1);return mix(PH[i],PH[i+1],s-i);};
   /* o chão que se pisa: alturaNO, e perto da estrada o leito dela */
   const fora=(x,z)=>{const o=E.perto(x,z),d=o[0],s=o[1];let h=hyp(x,z)<196?_gl(x,z):alturaNO(x,z);if(d<15)h=mix(piso(s)-.10*ss(2.2,.6,d),h,ss(2.4,15,d));return h;};
@@ -91,7 +92,7 @@
   const noNO=(x,z)=>{if(z>40)return 0;const r=hyp(x,z);if(r<120)return 0;const b=rumo(x,z);if(x>40&&(r<1060||b>5))return 0;/* além dos Dentes, a cunha de 0° a 5° não era de ninguém */if(b<275&&b>5)return 0;return 1;};
   groundH=function(x,z){if(!noNO(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
-      const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
+      const k=Math.max(ss(40,16,o[0])*ss(120,134,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
     if(setor(rumo(x,z))<=0&&r<1050)return _gl(x,z);
     return fora(x,z);};
   /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, a sela e o vale */

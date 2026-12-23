@@ -139,7 +139,11 @@ Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com
 
 ## Corpo, rosto e expressões
 
-Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Cabelo, barba, roupa, cor e combinação das expressões são do Barathrum.
+Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Barba, roupa, cor e combinação das expressões são do Barathrum.
+
+Desde 23/12/2026, também do MakeHuman, em CC0 1.0: a malha inteira de cabeça, mão e pé; as peles fotográficas `assets/gente/pele-homem.jpg` e `pele-mulher.jpg`; os cabelos, sobrancelhas e cílios (`pelo-luz.jpg` e `pelo-corte.jpg`, reunidos numa folha só).
+
+Ferrugem das algemas e correntes: [ambientCG Rust004](https://ambientcg.com/view?id=Rust004), CC0 1.0 (`assets/textures/ferrugem*.jpg`, 512 px).
 
 ## Objetos da casa da viúva
 
@@ -235,6 +239,10 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 | corvo | [Low Poly Crow](https://sketchfab.com/3d-models/2e24c954890d4616adc990ba2fdf6c62) | ClintonAbbott.Art | CC BY 4.0 | 6.272 faces, 2,4 MB; corvos |
 | abeto | [Spruce](https://sketchfab.com/3d-models/a50a5df3164246a5af97992cec33a143) | evolveduk | CC BY 4.0 | 7.822 faces, 5,4 MB; árvores |
 | pinheiro | [Pine Tree [Game-ready]](https://sketchfab.com/3d-models/dc3fbd9205cf4027a4455d1f415e0478) | Wenedi | CC BY 4.0 | 1.650 faces, 5,2 MB; árvores |
+
+### Plantas de areia e de gelo da ilha (CC0, via Poly Haven)
+
+Baixados em 23/12/2026, em 1K (8 MB), reduzidos por `ferramentas/ilha_plantas.py` para `assets/ilha-plantas.bin` (240 KB) e `assets/ilha/*.jpg`: [`wild_rooibos_bush`](https://polyhaven.com/a/wild_rooibos_bush), [`crystalline_iceplant`](https://polyhaven.com/a/crystalline_iceplant) e [`dry_branches_medium_01`](https://polyhaven.com/a/dry_branches_medium_01). O capim de duna, o abeto torto e o tronco seco são gerados pelo jogo (`src/v8/89y-ilha-mata.js`).
 
 ### Ferrugal (CC0, via Poly Haven)
 

@@ -38,12 +38,34 @@
   /* moita rasteira: os mesmos ramos, deitados em volta do pé */
   const moita=(()=>{const g=abeto(57,1.5,3,7,2).f,p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*2.1,p.getY(i)*.62,p.getZ(i)*2.1);return g;})();
   /* ================= ESCANEADOS ================= */
-  const MD={};{const s=atob(ILHA_MOD),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const n=new DataView(b.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),o=4+n,mt={};
+  const MD={};for(const fonte of[ILHA_MOD,ILHA_PLT]){const s=atob(fonte),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const n=new DataView(b.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),o=4+n,mt={};
     for(const h of H){const g=new THREE.BufferGeometry(),B=b.buffer;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(B.slice(o+h.p,o+h.p+h.nv*12)),3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B.slice(o+h.n,o+h.n+h.nv*3)),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(B.slice(o+h.u,o+h.u+h.nv*8)),2));g.setIndex(new THREE.BufferAttribute(new Uint16Array(B.slice(o+h.i,o+h.i+h.ni*2)),1));
-      const flip=t=>{t.flipY=false;return t;},fe=h.m==='fern_02';
-      if(!mt[h.m])mt[h.m]=std({vertexColors:false,map:flip(tex(h.m+'-c',1)),normalMap:flip(tex(h.m+'-n')),...(fe?{alphaMap:flip(tex(h.m+'-a')),alphaTest:.4,side:THREE.DoubleSide,color:0x9aa57e}:{side:h.m==='namaqualand_cliff_01'||h.m==='rock_face_01'?THREE.DoubleSide:THREE.FrontSide,color:({namaqualand_cliff_01:0xd0dce6,namaqualand_boulder_02:0xdcecff,boulder_01:0xb8c8d8,rock_face_01:0x9ca4aa,rock_moss_set_01:0xc4ccd0})[h.m]||0xc8c6be})});
+      const flip=t=>{t.flipY=false;return t;},fe=h.m==='fern_02'||h.m==='wild_rooibos_bush';
+      if(!mt[h.m])mt[h.m]=std({vertexColors:false,map:flip(tex(h.m+'-c',1)),normalMap:flip(tex(h.m+'-n')),...(fe?{alphaMap:flip(tex(h.m+'-a')),alphaTest:h.m==='fern_02'?.4:.28,side:THREE.DoubleSide,color:h.m==='fern_02'?0x9aa57e:0xf0dca8}:{side:h.m==='namaqualand_cliff_01'||h.m==='rock_face_01'?THREE.DoubleSide:THREE.FrontSide,color:({namaqualand_cliff_01:0xd0dce6,namaqualand_boulder_02:0xdcecff,boulder_01:0xb8c8d8,rock_face_01:0x9ca4aa,rock_moss_set_01:0xc4ccd0,wild_rooibos_bush:0xc9bd98,crystalline_iceplant:0xb8c49a,dry_branches_medium_01:0xd8d2c6})[h.m]||0xc8c6be})});
+      if(h.m==='wild_rooibos_bush'&&!mt[h.m].userData.sol){const m=mt[h.m];m.userData.sol=1;m.color.multiplyScalar(2.1);/* a foto tem fundo preto: sem dividir pelo recorte, a borda da folha escurece o arbusto todo */
+        m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <alphamap_fragment>','#include <alphamap_fragment>\n{vec2 q=vAlphaMapUv*1024.;float l=.5*log2(max(1.,max(dot(dFdx(q),dFdx(q)),dot(dFdy(q),dFdy(q)))));diffuseColor.rgb/=max(diffuseColor.a,.25);diffuseColor.a*=1.+l*.6;}');};m.customProgramCacheKey=()=>'ilha-arbusto';}
       MD[h.id]={g,m:mt[h.m],d:h.d};}}
   A.MD=MD;
+  /* ================= AREIA E GELO =================
+     Capim de duna em lâmina curva; no gelo, abeto anão torto pelo vento do mar do norte, tronco seco de pé e neve no alto da pedra e do galho. */
+  const juntaG=L=>{const o={p:[],n:[],u:[],c:[],i:[]};for(const g of L){const b=o.p.length/3,a=g.attributes;for(const[k,q]of[['p','position'],['n','normal'],['u','uv'],['c','color']])for(const v of a[q].array)o[k].push(v);for(const i of g.index.array)o.i.push(i+b);}
+    const g=new THREE.BufferGeometry();for(const[k,q,n]of[['p','position',3],['n','normal',3],['u','uv',2],['c','color',3]])g.setAttribute(q,new THREE.Float32BufferAttribute(o[k],n));g.setIndex(o.i);return g;};
+  const dunaG=(sd,N,h)=>{const r=rnd(sd),o={p:[],n:[],u:[],c:[],i:[]};for(let k=0;k<N;k++){const a=r()*6.283,q=Math.sqrt(r())*.16,x=Math.cos(a)*q,z=Math.sin(a)*q,b=a+(r()-.5)*1.3,dx=Math.cos(b),dz=Math.sin(b),H=h*(.55+r()*.55),cu=(.18+r()*.62)*H,w=.011+r()*.008,v=.78+r()*.4,se=r()<.3?1:0,o0=o.p.length/3;
+      for(let j=0;j<=3;j++){const t=j/3,y=H*(t-.22*t*t*t*cu/H*1.6),d=cu*t*t,l=w*(1-t*.93);for(const s of[-1,1]){o.p.push(x+dx*d-dz*l*s,y,z+dz*d+dx*l*s);o.n.push(dx*.25-dz*s*.3,.85,dz*.25+dx*s*.3);o.u.push(s,t);const g=mix(.42,1,Math.sqrt(t))*v;o.c.push(g*mix(.50,se?.86:.72,t),g*mix(.42,se?.66:.62,t),g*mix(.18,se?.34:.27,t));}}
+      for(let j=0;j<3;j++){const e=o0+j*2;o.i.push(e,e+1,e+2,e+1,e+3,e+2);}}
+    const g=new THREE.BufferGeometry();for(const[k,q,n]of[['p','position',3],['n','normal',3],['u','uv',2],['c','color',3]])g.setAttribute(q,new THREE.Float32BufferAttribute(o[k],n));g.setIndex(o.i);return g;};
+  const dunaM=std({side:THREE.DoubleSide,roughness:.9});dunaM.onBeforeCompile=sh=>{sh.uniforms.uTime=V8.uTime;sh.uniforms.uWind=V8.uWind;sh.vertexShader='uniform float uTime,uWind;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+     #ifdef USE_INSTANCING
+     {vec3 ip=instanceMatrix[3].xyz;float k=position.y*position.y;transformed.x+=k*(.10*uWind+(.05+.09*uWind)*sin(uTime*2.1+ip.x*.31+ip.z*.17));transformed.z+=k*(.04+.06*uWind)*sin(uTime*1.6+ip.z*.4);}
+     #endif`);sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};dunaM.customProgramCacheKey=()=>'ilha-duna';
+  const comNeve=(m,lim)=>{const n=m.clone();n.userData.v8a=true;n.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float up=dot(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz)),l=dot(diffuseColor.rgb,vec3(.33));float k=smoothstep('+lim+',up+(l-.2)*.5);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.78,.83),k);roughnessFactor=mix(roughnessFactor,.72,k);}');};n.customProgramCacheKey=()=>'ilha-neve'+lim;return n;};
+  const ramoNeve=ramoM.clone();ramoNeve.userData.v8a=true;ramoNeve.onBeforeCompile=sh=>{ramoM.onBeforeCompile(sh);sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb*.8,vec3(.70,.75,.80),smoothstep(.70,1.02,vColor.r+l*.5)*.72);}');};ramoNeve.customProgramCacheKey=()=>'ilha-ramo-neve';
+  /* o vento vem de um lado só: a copa foge para +x e o lado do vento fica ralo */
+  const vento=(g,h)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=Math.max(0,p.getY(i)),t=y/h;p.setXYZ(i,(x<0?x*.38:x*1.35)+t*t*h*.30,p.getY(i)*(1-.10*t),p.getZ(i)*.85);}return g;};
+  const TORTO=[[41,4.2,9,6],[87,2.8,7,6]].map(([s,h,n,p])=>{const a=abeto(s,h,n,p,1);return{t:vento(a.t,h),f:vento(a.f,h),h};});
+  const secoG=(sd,h)=>{const r=rnd(sd),L=[abeto(sd,h,1,0,2).t],w=(g,s)=>{const c=[];for(let i=0;i<g.attributes.position.count;i++)c.push(s,s,s);g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g;};
+    for(let k=0;k<11;k++){const y=h*(.24+.66*k/11+r()*.05),l=h*(.05+.11*r())*(1.15-y/h),a=r()*6.283,g=w(new THREE.CylinderGeometry(.008,.034*(1.3-y/h),l,4,1),.8);g.translate(0,l/2,0);g.rotateZ(-1.15-r()*.7);g.rotateY(a);const t=y/h;g.translate(0,y,0);L.push(g);}return juntaG(L);};
+  const SECO=[secoG(13,6.5),secoG(29,4.4)],cascaGelo=comNeve(cascaM,'.55,.9'),pedraGelo=k=>comNeve(MD[k].m,'.42,.72');
   /* ================= RETRATO DE LONGE ================= */
   const RH=512,RW=256,NV=ESPEC.length,rt=new THREE.WebGLRenderTarget(RW*NV,RH,{generateMipmaps:true,minFilter:THREE.LinearMipmapLinearFilter});
   const retrato=()=>{const ce=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,0,.1,60),mF=new THREE.MeshBasicMaterial({...ramoT,alphaTest:.4,side:THREE.DoubleSide,vertexColors:true,color:0x9fb08a,toneMapped:false}),mT=new THREE.MeshBasicMaterial({map:cascaM.map,vertexColors:true,color:0xb9ada0,toneMapped:false});
@@ -69,7 +91,11 @@
   const cria=(id,al,max,...pares)=>{ESP[id]={al,max,n:0,M:pares.map(([g,m,s])=>{const o=new THREE.InstancedMesh(g,m,max);o.count=0;o.frustumCulled=false;o.castShadow=!!s;o.receiveShadow=true;o.userData.keep=true;o.userData.tag=id.startsWith('ab')?'folhas':'rocha';o.instanceMatrix.setUsage(THREE.DynamicDrawUsage);raiz.add(o);return o;})};};
   ESPEC.forEach((e,i)=>{cria('ab'+i,[0,1],420,[e.a.t,cascaM,1],[e.a.f,ramoM,1]);cria('am'+i,[2,2],700,[e.b.t,cascaM,0],[e.b.f,ramoM,0]);});
   cria('moita',[0,2],900,[moita,ramoM,0]);cria('fern_02_a',[0,1],260,[MD.fern_02_a.g,MD.fern_02_a.m,0]);cria('fern_02_d',[0,1],260,[MD.fern_02_d.g,MD.fern_02_d.m,0]);
-  for(const k in MD)if(!k.startsWith('fern')){const gr=k==='drone_rock_01'||k==='rock_face_01';cria(k,[0,gr?5:2],gr?150:140,[MD[k].g,MD[k].m,1]);}
+  for(const k in MD)if(!k.startsWith('fern')){const gr=k==='drone_rock_01'||k==='rock_face_01';const pl=/rooibos|iceplant|dry_br/.test(k);cria(k,[0,gr?5:pl?1:2],gr?150:/rooib/.test(k)?56:pl?170:140,[MD[k].g,MD[k].m,pl?0:1]);}
+  cria('duna0',[0,1],1300,[dunaG(5,30,.95),dunaM,0]);cria('duna1',[0,1],1300,[dunaG(9,24,.70),dunaM,0]);cria('duna2',[2,3],1800,[dunaG(11,11,.95),dunaM,0]);
+  TORTO.forEach((e,i)=>cria('torto'+i,[0,2],260,[e.t,cascaGelo,1],[e.f,ramoNeve,1]));SECO.forEach((g,i)=>cria('seco'+i,[0,3],90,[g,cascaGelo,1]));
+  for(const k of['boulder_01','boulder_02','rock_moss_set_01_rock02','rock_moss_set_01_rock05'])cria('n:'+k,[0,3],110,[MD[k].g,pedraGelo(k),1]);
+  {const m=comNeve(MD.dry_branches_medium_01_a.m,'.25,.6');cria('n:galho',[0,1],420,[MD.dry_branches_medium_01_a.g,m,0]);}
   const Q=new THREE.Quaternion(),E_=new THREE.Euler(),M_=new THREE.Matrix4(),P_=V(0,0,0),S_=V(1,1,1);
   function gera(a,b){const r=rnd((a+400)*977+(b+400)*331+17),x0=a*T,z0=b*T,q={a,b,k:{},arv:[],ob:[]};
     if(I.tn(x0+T/2,z0+T/2)<.02&&I.costa(x0+T/2,z0+T/2)>420&&I.cordK(x0+T/2,z0+T/2)<=0)return q;if(I.costa(x0+T/2,z0+T/2)<-60)return q;
@@ -85,6 +111,17 @@
       const bo=I.bosque(x,z),[y,gx,gz]=inc(x,z),sl=hyp(gx,gz),cd=I.cordK(x,z),pz=V8.relevo.peso,ar=pz('areia',x,z),ci=pz('cinza',x,z),br=pz('brejo',x,z);
       /* cada bioma com o que é dele: cinza, tronco queimado e toco; areia, pedra e moita rala; brejo, samambaia, toco e tronco podre, pouca árvore */
       if(ci>.35){if(sl<.6&&c<.030){const es=.7+d*.7;if(e<.45)poe('dead_tree_trunk_02',x,y-.25,z,es,es,f*6.28,0,(d-.5)*.3,.6);else poe('tree_stump_01',x,y-.2,z,es,es*(1+f*.9),f*6.28,0,0,.5);}else if(c>.972){const es=.5+d*d*d*3;poe(e<.6?'boulder_02':'boulder_01',x,y-.25*es,z,es,es*(.8+f*.5),f*6.28,0,0,es>.65?.85*es:0);}continue;}
+      if(ar>.35&&sl<.75){const mo=noise(x*.030+13,z*.030+2)*.65+noise(x*.11,z*.11+6)*.35;
+        if(c<.62&&mo>.45){const n=1+(mo>.49)*2+(mo>.55)*2;for(let t=0;t<n;t++){const X=x+(r()-.5)*4.2,Z=z+(r()-.5)*4.2,es=.75+r()*.65,g=r()*6.28,yy=groundH(X,Z)-.05,qual=r()<.55?'duna0':'duna1';poe(qual,X,yy,Z,es,es*(.8+r()*.4),g);if(r()<.42)poe('duna2',X,yy,Z,es*1.5,es,g);}}
+        else if(c<.65){const es=1.1+d*1.0;poe(e<.55?'wild_rooibos_bush_c':'wild_rooibos_bush_d',x,y-.04,z,es,es*(.85+f*.3),f*6.28);}
+        else if(c<.76&&mo<.45)for(let t=0;t<4;t++){const X=x+(r()-.5)*1.7,Z=z+(r()-.5)*1.7,es=1.6+r()*1.5;poe(r()<.5?'crystalline_iceplant_a_LOD0':'crystalline_iceplant_c_LOD0',X,groundH(X,Z)-.015,Z,es,es,r()*6.28,Math.atan(gz)*.6,-Math.atan(gx)*.6);}
+        else if(c<.775)poe('dry_branches_medium_01_a',x,y+.02,z,1.1+d,1.1+d,f*6.28);
+        else if(c>.978){const es=.4+d*d*1.9;poe(e<.6?'boulder_02':'boulder_01',x,y-.3*es,z,es,es*(.7+f*.4),f*6.28,0,0,es>.65?.85*es:0);}continue;}
+      const ge=pz('gelo',x,z);if(ge>.45&&sl<.95){const mo=noise(x*.016+4,z*.016+8);
+        if(c<.075&&mo>.46&&y<330){const v=e<.6?0:1,es=.65+d*.75;poe('torto'+v,x,y-.12,z,es,es*(.85+f*.3),.5+(f-.5)*.7,0,0,.25*es);q.arv.push([x,y-.2,z,es*TORTO[v].h/ESPEC[v].h,v,.55+f*.3]);}
+        else if(c<.088&&y<380){const es=.7+d*.6;poe(e<.5?'seco0':'seco1',x,y-.15,z,es,es,f*6.28,0,(d-.5)*.22,.22);}
+        else if(c<.20&&mo>.40)for(let t=0;t<3;t++){const X=x+(r()-.5)*1.6,Z=z+(r()-.5)*1.6,es=.55+r()*.6;poe('n:galho',X,groundH(X,Z)-.12,Z,es,es,r()*6.28,-.9-r()*.5);}
+        else if(c>.955){const es=.5+d*d*2.6;poe(e<.3?'n:boulder_02':e<.55?'n:boulder_01':e<.8?'n:rock_moss_set_01_rock02':'n:rock_moss_set_01_rock05',x,y-.28*es,z,es,es*(.75+f*.5),f*6.28,0,0,es>.65?.85*es:0);}continue;}
       if(br>.35&&sl<.5&&c>.08&&c<.34&&noise(x*.03+9,z*.03)>.42){if(c<.30)poe(e<.5?'fern_02_a':'fern_02_d',x,y-.05,z,.9+d*1.2,.9+d*1.1,f*6.28);else if(e<.35)poe('tree_stump_01',x,y-.3,z,.7+d*.6,.7+d,f*6.28,0,0,.5);else if(e<.5)poe('dead_tree_trunk_02',x,y-.3,z,.8+d*.7,.8+d*.6,f*6.28,0,0,.6);continue;}
       if(sl<.8&&!(cd>.2&&y>125)&&c<bo*.62+(sl<.5?.012*(1-ss(.1,.35,ar))*(1-.7*ss(.2,.6,br)):0)){const v=e<.45?0:e<.8?1:2,es=(.62+d*.62)*(bo<.1?.85:1);q.arv.push([x,y-.15,z,es,v,f]);q.ob.push({x,z,r:.38*es});poe('ab'+v,x,y-.15,z,es,es*(.92+f*.2),f*40);poe('am'+v,x,y-.15,z,es,es*(.92+f*.2),f*40);continue;}
       if(bo>.25&&sl<.8){if(c>.93){const es=.45+d*d*1.1;poe(musgo[e*6|0],x,y-.32*es,z,es,es,f*6.28,0,0,es>.6?1.1*es:0);}else if(c>.918)poe('dead_tree_trunk_02',x,y-.12,z,.8+d*.6,.8+d*.6,f*6.28,0,Math.atan(gx*Math.cos(f*6.28)-gz*Math.sin(f*6.28))*.8,.6);else if(c>.90)poe('tree_stump_01',x,y-.24,z,.7+d*.6,.7+d*.8,f*6.28,0,0,.5);

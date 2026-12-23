@@ -32,7 +32,7 @@
   const crista=s=>2*Math.pow((s+1)*.5,1.6)-.87;
   const onda=(x,z)=>{const s=I.costa(x,z),f=Math.max(0,I.fundura(x,z)),T=V8.uTime.value;let h=0;for(const o of ON)h+=o[3]*crista(Math.sin(o[0]*x+o[1]*z-o[2]*T));
     h*=ss(.4,5,f)*(.75+.6*ss(-60,-500,s));h+=.30*crista(Math.sin(KP*s-WP*T))*ss(.15,1.1,f)*ss(-95,-20,s);return MAR+h*forca;};
-  V8.nadoY=(x,z,nv)=>{if(!I.noMar(x,z))return null;const g=groundH(x,z);return Math.max(g,onda(x,z)-1.62+nv*.5);};
+  V8.nadoY=(x,z,nv)=>{if(!I.noMar(x,z))return null;const g=groundH(x,z);return Math.max(g,onda(x,z)-1.62+nv*.86/* inclinado para nadar, a cabeça continua fora da onda */);};
   I.onda=onda;
   /* ================= A FOLHA DO MAR ================= */
   /* s da costa numa textura de 20 m por ponto: diz ao shader onde quebra a onda e quanto há de fundo */
@@ -137,7 +137,7 @@
     quadros();
     /* a corrente que devolve: começa mansa a 850 m e, a 1 km, vence qualquer braçada */
     if(s<-850&&!(V8.trapaca&&V8.trapaca.fly)){const k=Math.pow(clamp((-s-850)/150,0,1.15),1.4)*3.4*dt,v=I.paraTerra(p.x,p.z);p.x+=v[0]*k;p.z+=v[1]*k;}
-    if(s<-760){if((aviso-=dt)<=0){aviso=38;flashPrompt(s<-850?'A corrente vira. O mar está te devolvendo.':'A névoa fecha na frente. Para lá, a ilha some.');}}else aviso=Math.min(aviso,4);};
+    if(s<-760){if((aviso-=dt)<=0){aviso=38;if(s>-850)flashPrompt('A névoa fecha na frente. Para lá, a ilha some.');}}else aviso=Math.min(aviso,4);};
   /* a câmera não afunda na onda */
   const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!=='vila'||V8.foto)return;const c=camera.position;if(c.x*c.x+c.z*c.z<4e6||!I.noMar(c.x,c.z))return;const y=onda(c.x,c.z)+.42;if(c.y<y){c.y=y;camera.updateMatrixWorld();}};
 }

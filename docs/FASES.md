@@ -16,8 +16,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2 a 5 e 7 feitas; 6 em parte. A 7 (logos aprovados, brasa, luta de chefe) está na `main` desde 23/12 | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
-| Ilha | 2 no jogo desde 22/12; 3 em parte | andar as estradas, vegetação própria e entorno das cidades, FPS |
+| Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
+| Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
@@ -44,6 +44,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
+| 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
 
 O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos do código: `#title` e `#loading` em `game-source.html`, `teleport()`, `82-tela.js` (ajustes, save), `89k-titulo.js`, `89ma-criacao.js`. O jogo é um bloco só de código que trava a página enquanto monta: para a fogueira acender aos poucos, o carregamento precisa ser dividido em pedaços.
 
@@ -54,10 +55,10 @@ Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COL
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Mapa, biomas e lugar das cidades | Aprovada: **plano B**, com Ferrugal, Aurelia, Derradeira e Ukhumar em lugar novo |
-| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | **No jogo desde 22/12.** Falta: andar as estradas no jogo e reduzir os cortes de Ferrugal (74 m) e Ukhumar (58 m) |
-| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Em obra, no jogo:** cor pronta; troncos, tocos, pedra e samambaia por bioma. Falta planta própria de areia e gelo, conferir a borda e o entorno das cidades |
-| 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | Por fazer |
-| 5 | Auditoria e FPS na travessia do gelo às dunas | Por fazer |
+| 2 | Costa e relevo em 3D, estradas novas, conversão de saves, rios | **No jogo desde 22/12.** Estradas percorridas em 23/12; os cortes de Ferrugal e Ukhumar ficaram como garganta |
+| 3 | Cor e vegetação de cada bioma: neve, cinza, areia, brejo. Sumir com a borda reta entre o chão de perto e o de longe | **Feita em 23/12:** cor, plantas próprias de areia e gelo, borda conferida em (3700, −2430). O entorno das cidades segue em `ARREDORES.md` |
+| 4 | Estradas entre as cidades, ponte da Caldeira, trilhas da orla | **Feita em 23/12.** Falta só Aurelia–Hrafnvik, que espera Hrafnvik entrar |
+| 5 | Auditoria e FPS na travessia do gelo às dunas | **Em parte:** percurso por programa e medida parado em cinco lugares (16,6 a 23,7 ms). Falta medir andando e em sessão longa |
 
 Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das cidades. Ainda faltam: nomes da ilha, da baía, das três ilhas e das seis ruínas; a costa no mapa da província; barco no mar; gente, bicho e motivo de ir às terras novas.
 
@@ -207,6 +208,13 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 **Suspenso em 22/12:** o elenco inteiro será refeito ([RECRIACAO.md](RECRIACAO.md)). Não renomear nem criar moradores do elenco antigo.
 
 Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferramenta por ofício; rotina nas terras e cidades novas. Conferência de elenco ([CONFERENCIA-ELENCO-CIDADES.md](CONFERENCIA-ELENCO-CIDADES.md)): renomear 4 moradores, ajustar 5, criar Tibúrcio, Homem da Roda, Homem da Lenha e Capitão Heitor. Espera Felipe, porque muda falas.
+
+**Feito em 23/12, na `main`:** corpo, rosto, mãos e cabelo em malha cheia, no jogador e em quem está perto; cena do afogado refeita.
+
+| Pedido | Documento | Próximo passo |
+|---|---|---|
+| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | prancha de Alder: trabalho, festa e luto |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela de todos os itens do jogo |
 
 ## 12. Roteiro, botânica e luta
 

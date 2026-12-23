@@ -16,20 +16,30 @@
   const limpa=(t,w,volta)=>{const o=new Float32Array(t);for(let r=0;r<t.length/w;r++)for(let i=0;i<w;i++){const at=j=>t[r*w+(volta?(j+w)%w:clamp(j,0,w-1))],a=[at(i-2),at(i-1),at(i+1),at(i+2)].sort((x,y)=>x-y),m=(a[1]+a[2])/2,v=t[r*w+i];if(v>m*1.22||v<m*0.80)o[r*w+i]=m;}return o;};
   const TB={};for(const k in H.med)TB[k]={lv:cr('lv:'+k),tr:limpa(limpa(cr('tr:'+k),17),17),br:limpa(limpa(cr('br:'+k),16,1),16,1),pn:limpa(limpa(cr('pn:'+k),16,1),16,1),cs:limpa(limpa(cr('cs:'+k),17),17)};
   V8.H={NC,NM,NP,NEX:H.ex.length,ex:Object.fromEntries(H.ex.map((n,i)=>[n,i])),base,cav,wPes,wTor,tracos:H.tracos,tri:n=>cr('tri'+n),dente:cr('dente'),mao:n=>cr('mao'+n),pe:n=>cr('pe'+n)};
+  /* malha cheia, sem redução: triângulos, canto da foto e coordenada da foto */
+  {const c=n=>({t:cr(n+'C'),u:cr(n+'Cu'),uv:cr(n+'uv')});V8.H.cheia={cab:c('tri'),mao:c('mao'),pe:c('pe')};
+   const M=new Map(),ORD=['short01','short02','short03','short04','long01','bob01','braid01','ponytail01'],FIO=['eyebrow001','eyebrow009','eyelashes01'];
+   V8.H.pelo=n=>{let q=M.get(n);if(!q){const i=ORD.indexOf(n),f=FIO.indexOf(n),x=i<0?f*768:i%4*768,y=i<0?1536:(i>>2)*768,h=i<0?256:768,uv=cr('p:uv:'+n),F=new Float32Array(uv.length);
+      for(let k=0;k<uv.length;k+=2){F[k]=(x+2+uv[k]/65535*764)/3072;F[k+1]=(y+2+(1-uv[k+1]/65535)*(h-4))/1792;}M.set(n,q={t:cr('p:'+n),r:cr('p:r:'+n),w:cr('p:w:'+n),o:vet('p:o:'+n),uv:F});}return q;};
+   const foto=n=>{const t=new THREE.Texture(),i=new Image();i.onload=()=>{t.image=i;t.needsUpdate=true;};i.src=V8_PELE[n];t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;};
+   V8.H.pele={h:foto('pele-homem'),m:foto('pele-mulher'),hm:new THREE.Vector3(.549,.286,.172),mm:new THREE.Vector3(.544,.306,.198)};
+   /* fios: claridade em R, recorte em G; os dois vêm de fotos em cinza */
+   const W=3072,A=1792,D=new Uint8Array(W*A*2).fill(110),T=V8.H.fios=new THREE.DataTexture(D,W,A,THREE.RGFormat);T.minFilter=THREE.LinearMipmapLinearFilter;T.magFilter=THREE.LinearFilter;T.generateMipmaps=true;T.anisotropy=8;T.needsUpdate=true;
+   ['pelo-luz','pelo-corte'].forEach((n,q)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=W;c.height=A;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);const p=g.getImageData(0,0,W,A).data;for(let k=0;k<W*A;k++)D[k*2+q]=p[k*4];T.needsUpdate=true;};i.src=V8_PELE[n];});}
 
   /* ---- textura de expressões: linha e = posição, linha e+N = normal ---- */
   const WT=NC+NM,NE=H.ex.length,ht=NE*2,tx=new Float32Array(WT*ht*4);
   const nor=(P,T,o)=>{const N=o||new Float32Array(P.length);for(let i=0;i<T.length;i+=3){const a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const q of[a,b,c]){N[q]+=x;N[q+1]+=y;N[q+2]+=z;}}
     for(let i=0;i<N.length;i+=3){const l=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l;}return N;};
-  {const T=cr('tri4600'),N0=nor(base,T);H.ex.forEach((n,e)=>{const P=new Float32Array(base);soma(P,'e:'+n,1);const N=nor(P,T);for(let i=0;i<NC;i++)for(let a=0;a<3;a++){tx[(e*WT+i)*4+a]=P[i*3+a]-base[i*3+a];tx[((e+NE)*WT+i)*4+a]=N[i*3+a]-N0[i*3+a];}});
-   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('mao820'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
+  {const T=cr('triC'),N0=nor(base,T);H.ex.forEach((n,e)=>{const P=new Float32Array(base);soma(P,'e:'+n,1);const N=nor(P,T);for(let i=0;i<NC;i++)for(let a=0;a<3;a++){tx[(e*WT+i)*4+a]=P[i*3+a]-base[i*3+a];tx[((e+NE)*WT+i)*4+a]=N[i*3+a]-N0[i*3+a];}});
+   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
   const exT=new THREE.DataTexture(tx,WT,ht,THREE.RGBAFormat,THREE.FloatType);exT.minFilter=exT.magFilter=THREE.NearestFilter;exT.generateMipmaps=false;exT.needsUpdate=true;
   V8.H.GLSL=`attribute float aId;uniform sampler2D uExT;uniform vec4 uExI,uExW;uniform vec2 uPu,uOl;uniform float uExK;
     void v8rosto(out vec3 dp,out vec3 dn){dp=vec3(0.0);dn=vec3(0.0);if(aId<0.5)return;float id=aId-1.0,sx=1.0;
-      if(id>=8000.0){dp.xy=uOl*(id-8000.0)*0.01;return;}
+      if(id>=20000.0){dp.xy=uOl*(id-20000.0)*0.01;return;}
       if(id>=${NC}.0){float g=uPu.y;if(id>=${NC+NM}.0){id-=${NM}.0;sx=-1.0;g=uPu.x;}if(g<0.01)return;dp=texelFetch(uExT,ivec2(int(id),0),0).xyz*g;dn=texelFetch(uExT,ivec2(int(id),${NE}),0).xyz*g;dp.x*=sx;dn.x*=sx;dp*=uExK;return;}
       for(int i=0;i<4;i++){float w=uExW[i];if(w>0.004){int r=int(uExI[i]+0.5);dp+=texelFetch(uExT,ivec2(int(id),r),0).xyz*w;dn+=texelFetch(uExT,ivec2(int(id),r+${NE}),0).xyz*w;}}dp*=uExK;}`;
-  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1}});
+  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
 
   /* ---- regiões do rosto, lidas uma vez na forma base ---- */
   const ol=H.med.HJ.olho,reg=new Uint8Array(NC),RG=V8.H.RG={lab:1,sob:2,pal:3,bar:4,dente:5,ore:6};
@@ -58,5 +68,6 @@
       const A=H.tracos.filter(n=>n.startsWith('asym'));for(let i=0;i<4;i++)t(A[Math.floor(r()*A.length)],(r()-.5)*1.1);}
     if(sp.gaunt&&!kid){t('head-fat-decr',Math.min(1,sp.gaunt*.6));T['cheek-inner-decr']=(T['cheek-inner-decr']||0)+sp.gaunt*.35;}
     for(const n in T)if(BL['t:'+n])soma(cab,'t:'+n,T[n]);
+    soma(cab,'e:pisca',sp.kid?-.24:-.42);   // olho desperto: a forma de base vem de pálpebra pesada
     return{m,cab,mao,pes,lv,tr,br,pn,cs,olho:m.olho,cas:m.cas,W};};
 }

@@ -36,7 +36,31 @@ Branch `interface/telas-fase7`, fotos em `previas/telas-fase7/`. Fotografadas no
 | Luta de chefe: a fala dele no meio da tela, com o nome repetido | corrigido: logo acima da barra, sem o nome |
 | "Ponto de skill" | corrigido: "Ponto de habilidade" |
 
-Falta: controle de verdade, devolução pela névoa jogando, viagem entre cidades com a foto nova, 2880×1800 e bestiário com criatura conhecida.
+O que a fase 7 deixou em aberto foi visto na fase 8, menos o controle de verdade.
+
+### Fase 8 (23/12/2026)
+
+Branch `interface/telas-fase8`, fotos em 2880×1800 em `previas/telas-fase8/` (resumo: `00-resumo.jpg`). Fotografadas no jogo: criação, origem, abertura, HUD, diálogo, mochila, três mapas, personagem, Caminhos, diário, bestiário, receitas, mercado, baú, item, pausa, ajustes, fogueira, devolução, morte, acordar e a passagem para cinco cidades e para a província. Todas se leem.
+
+| Achado | Situação |
+|---|---|
+| A tela "De volta" existia e nada no jogo a chamava | corrigido em `89ze-devolvido.js`: a 870 m da costa vem o aviso; oito segundos além dos 900 m e a névoa devolve à fogueira, sem as almas. Testado nadando a partir de 890 m, duas vezes. Não vale com o `god` ou o `fly` ligados |
+| Bestiário: ogros, Rei Afogado e dragão cortados na gravura | corrigido: a gravura se ajusta ao corpo; traço de 640 px no lugar de 256 |
+| Passagem para "A província" mostrava a catedral de Aldermere | corrigido: o píer do lago, quadro do vídeo da abertura |
+| Chegada a Salmoura anunciava "O Vale de Barathrum" | corrigido: longe do vale vale o nome da cidade, e a passagem não o repete |
+| HUD: a quantidade aparecia duas vezes, uma por cima do ícone | corrigido: só ao lado do nome |
+| "Pegar comida perdido na morte" | corrigido: "Pegar o que deixou ao morrer: comida" |
+
+**Ajustes pedidos por Felipe em 23/12:**
+
+- **Passagem:** no lugar da alcunha, um parágrafo de história. São quatro por lugar (cinco cidades, Aldermere e a província, 28 textos) em `89zf-historia.js`, sorteados sem repetir antes de acabar. Texto ainda não lido segura a tela pelo tempo da leitura; "seguir" passa antes. Letra menor a pedido dele. Interior e cripta continuam com a dica.
+- **Morte:** faixa escura atrás da letra e vermelho mais claro.
+- **Devolução:** a névoa clareia a tela por oito segundos enquanto a pessoa insiste, e se desfaz se ela volta. "De volta / eles te devolveram" saiu; agora "O mar não te quis / você acorda onde a fogueira ainda arde", sobre o lago.
+- **Nado no mar:** a cabeça ficava 16 cm abaixo da onda; corrigido em `84f-costa.js`.
+
+Observado, sem mexer: o aviso de água gelada apareceu uma vez numa encosta da província e não se repetiu.
+
+Falta: controle de verdade (depende de Felipe) e o desempenho com o Mac na tomada.
 
 ### Desempenho
 

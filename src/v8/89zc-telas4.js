@@ -81,7 +81,9 @@
   /* fogueira: o menu começa sempre na mesma altura; custo na coluna da direita */
   body #bonfireBox{height:64vh!important;margin-bottom:5vh!important;width:min(34vw,640px)!important;min-width:460px}body #bonfireBox .bfBtn{display:flex!important;align-items:baseline;justify-content:space-between;width:100%!important;font-size:2.3vh!important}body #bonfireBox .bfBtn .cost{margin-left:auto!important;text-align:right;font-size:var(--l1)!important}
   /* morte e devolução: a mesma família, entre dois filetes */
-  body #death .logo{background:none!important;font:400 7vh/1.1 Cinzel,serif!important;letter-spacing:.06em!important}
+  body #death .logo{background:none!important;font:400 7.6vh/1.1 Cinzel,serif!important;letter-spacing:.06em!important;color:#d9584a!important;-webkit-text-stroke:.09vh #d9584a;text-shadow:0 0 .5vh rgba(0,0,0,.95),0 .3vh 2vh rgba(0,0,0,.9)!important}
+  /* faixa escura atrás da letra: a fogueira não come mais o título */
+  body #death{background:linear-gradient(180deg,rgba(5,3,3,.42),rgba(5,3,3,.90) 34%,rgba(5,3,3,.92) 58%,rgba(5,3,3,.50))!important}
   body :is(#death,#capture) .fil{width:min(64vw,1100px);height:1px;background:linear-gradient(90deg,transparent,rgba(226,208,172,.8) 25%,rgba(226,208,172,.8) 75%,transparent);margin:3vh auto}
   body #death .sub,body #capture .sub{font:italic 400 2.5vh/1.3 Alegreya,serif!important;letter-spacing:.02em!important;text-transform:none!important;color:#cbbfa8!important;margin:1vh 0!important}
   body:has(#capture:not(.hidden)) :is(#fila,#lugar,#hx,#prompt,#dialogue){opacity:0!important;visibility:hidden!important;transition:none!important}
@@ -129,5 +131,5 @@
     const bf=$('v8bf');if(!vis){if(!l.querySelector('.nada'))l.appendChild(nov('div','nada','Você ainda não conhece nenhuma criatura. Observe de longe, ouça, sobreviva.'));if(bf)bf.style.visibility='hidden';}else{if(bf)bf.style.visibility='';const on=l.querySelector('button.on');if(!on||on.classList.contains('n')){const p=l.querySelector('button:not(.n)');if(p)p.click();}}};
   /* morte e devolução */
   {const d=$('death'),c=$('capture'),fil=()=>nov('div','fil');if(d){d.insertBefore(fil(),d.firstElementChild);d.appendChild(fil());}
-   if(c){const t=nov('div','logo');t.textContent='De volta';c.insertBefore(t,c.firstElementChild);c.insertBefore(fil(),t);c.appendChild(fil());}}
+   if(c){const t=nov('div','logo');t.textContent='O mar não te quis';c.insertBefore(t,c.firstElementChild);c.insertBefore(fil(),t);c.appendChild(fil());}}
 }
