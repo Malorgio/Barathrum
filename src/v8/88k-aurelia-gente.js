@@ -27,15 +27,17 @@
    t:'Tem bilhete? Custa um cobre. Resposta custa dois.',d:['A sétima boca da fonte não tem cano atrás. Eu já enfiei o braço. Termina na pedra.','O sino bate e todo mundo olha para o relógio. Eu olho para quem não olha.'],u:'De noite eu não entrego. Bilhete de noite é dívida.',w:'Com chuva a fonte continua seca. É estranho, né?',g:[10,'Uma vez deixei um bilhete na cadeira do sétimo. De manhã tinha resposta, com cera.',null],k:['A resposta dizia: «Desça e assine, ou desça e quebre. Subir de volta não está no contrato.»'],s:null}};
   const porta={};for(const k in RUA){const[x,z]=mundo(...solta(...RUA[k])),p={x,z,c:{gente:[],sel:1}};V8.rotina.portas.push(p);porta[k]=p;}
   const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av);
+  /* do fim da tarde ao sino, três deles param na Taverna dos Fiados (88l3) antes de casa */
+  const TAV={};{const[x,z]=mundo(...solta(-52.52,3));TAV.x=x;TAV.z=z;}
   const ESCALA={
    eufemia:c=>[L(7,'conselho','trabalho',-1,0),P(12,64,-6,'posto',-1,0),L(13.5,'conselho','trabalho',-1,0),D(20,c)],
    vascocapa:c=>[L(6,'portao','trabalho',-1,0),P(14,-12,-4,'posto',-1,0),L(15,'portao','trabalho',-1,0),P(22.3,PORTA.u-5,-4.6,'trabalho',-1,0)],/* a guarda da noite fica do lado de fora */
    bartolomeu:c=>[L(6.5,'sino','trabalho',-1,0),P(11,62,2,'posto',-1,0),L(12.5,'sino','trabalho',-1,0),D(21,c)],
    honorio:c=>[L(7,'cofre','trabalho',-1,0),P(13,76,2,'posto',-1,0),L(14,'cofre','trabalho',-1,0),D(21.5,c)],
    genoveva:c=>[L(7.5,'cambio','trabalho',-1,0),D(19.5,c)],
-   rufino:c=>[L(7.2,'panos','trabalho',0,1),P(12.5,2,-4,'posto',0,1),L(13.5,'panos','trabalho',0,1),D(20,c)],
-   clarisse:c=>[L(7.4,'vidros','trabalho',0,-1),P(12,-2,4,'posto',0,-1),L(13.2,'vidros','trabalho',0,-1),D(19.8,c)],
-   anselmo:c=>[L(8,'arquivo','trabalho',0,-1),P(12.4,10,-2,'posto',-1,0),L(14,'arquivo','trabalho',0,-1),D(19,c)],
+   rufino:c=>[L(7.2,'panos','trabalho',0,1),P(12.5,2,-4,'posto',0,1),L(13.5,'panos','trabalho',0,1),D(18.6,TAV),D(20.6,c)],
+   clarisse:c=>[L(7.4,'vidros','trabalho',0,-1),P(12,-2,4,'posto',0,-1),L(13.2,'vidros','trabalho',0,-1),D(18.9,TAV),D(20.4,c)],
+   anselmo:c=>[L(8,'arquivo','trabalho',0,-1),P(12.4,10,-2,'posto',-1,0),L(14,'arquivo','trabalho',0,-1),D(18.3,TAV),D(20.8,c)],
    tobiasselo:c=>[P(5.8,-52,-2.2,'posto',1,0),P(10,-34,-5,'posto',-1,0),P(14,-62,1.1,'posto',1,0),L(21.2,'banco','trabalho',-1,0)],/* a noite é no banco de fora */
    iris:c=>[P(7.5,0,-4,'posto',0,1),P(9,44,14,'posto',-1,0),P(10.5,-60,3,'posto',0,-1),P(12,70,-3,'posto',-1,0),P(14.5,6,20,'posto',0,-1),D(18.5,c)]};
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Aurelia) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.sel=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
