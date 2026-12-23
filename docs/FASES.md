@@ -27,7 +27,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
-| Salmoura | no jogo, com maré; auditoria começada | farol baixo ou alto; uma capela ou duas |
+| Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia, Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
@@ -169,7 +169,7 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 | 2 | Canal do Sino: passarela, ponte, casa e barco | Aprovada em 22/12 |
 | 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Aprovada em 22/12; branch `cidades/salmoura-lacustre` |
 | 4 | Interiores, maré, noite e som do lugar (gente fica para depois) | Aprovada em 22/12 e no jogo em 23/12; 28 a 37 ms por quadro; sons e maré ligados em 23/12 |
-| 5 | Auditoria | Primeira passada em 23/12: água, janelas e rede; faltam salina, farol, armazéns e interior à noite |
+| 5 | Auditoria | Imagem e colisão feitas em 23/12; falta medir e aliviar o quadro com o Mac livre |
 
 Perguntas: farol baixo ou alto? Uma capela ou duas?
 

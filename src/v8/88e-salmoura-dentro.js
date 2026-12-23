@@ -45,8 +45,8 @@
       if(q.porta){q.aberta=!V8.trancada();q.porta.visible=!q.aberta&&d<90;q.trava.u=q.aberta?1e5:q.trava.U;q.trava.v=q.aberta?1e5:q.trava.V;}if(!q.vis)continue;
       const D=DONO[q.c.tipo],v_=D&&V8.corpoDe[D[0]],po=S.portas&&S.portas[S.casas.indexOf(q.c)];
       if(v_&&!v_.dead){const em=ali&&v_.dentro&&po&&po.c.gente.includes(v_);if(em&&!v_.emCasa){const[x,z]=q.mundo(D[1],D[2]);v_.emCasa=[x,q.FL+.02,z,q.s.ry+D[3]];v_.pos.x=x;v_.pos.z=z;}else if(!em&&v_.emCasa){v_.emCasa=null;v_.pos.x=po.x;v_.pos.z=po.z;}}}
-    const no=perto&&perto.dentro(p.x,p.z,.3),l=perto&&S.lampadas&&S.lampadas.find(l=>l[4]===perto.s.id);
-    if(l){luz.position.set(l[0]+OX,l[1]+AG+.15,l[2]+OZ);const h=dayCycle.hour,dk=V8.ss(5.8,8,h)*V8.ss(19.6,17.4,h);luz.intensity=(no?V8.mix(4.2,1.8,dk):.5)*(.93+.07*Math.sin(performance.now()*.011));}else luz.intensity=0;
+    const no=perto&&perto.dentro(p.x,p.z,.3),l=perto&&S.lampadas&&S.lampadas.filter(l=>l[4]===perto.s.id).sort((a,b)=>b[3]/(4+hyp(b[0]+OX-p.x,b[2]+OZ-p.z))-a[3]/(4+hyp(a[0]+OX-p.x,a[2]+OZ-p.z)))[0];
+    if(l){/* a chama alcança as pessoas do outro lado da sala, não só a parede dela */luz.distance=16;luz.position.set(l[0]+OX,l[1]+AG+.35,l[2]+OZ);const h=dayCycle.hour,dk=V8.ss(5.8,8,h)*V8.ss(19.6,17.4,h);luz.intensity=(no?V8.mix(15,1.8,dk):.5)*(.93+.07*Math.sin(performance.now()*.011));}else luz.intensity=0;
     const lj=V8.luzJanela;if(lj&&no&&perto.s.casa){const[x,z]=perto.mundo(perto.W/4,perto.D/2-.5),h=dayCycle.hour;lj.position.set(x,perto.FL+1.9,z);lj.intensity=6*V8.ss(5.8,8,h)*V8.ss(19.6,17.4,h);}};
   /* câmera: dentro, não sai da sala; fora, não atravessa casa, ponte nem tabuado */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;const p=player.pos;if(!S.dentro(x,z)&&!S.dentro(p.x,p.z))return false;const q=INFO.find(q=>q.vis&&q.s.id!=='afogada'&&q.dentro(p.x,p.z,.1));

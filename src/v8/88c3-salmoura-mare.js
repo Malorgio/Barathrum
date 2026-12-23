@@ -14,7 +14,7 @@
       for(let y=0;y<n;y++){const c=Math.cos(j*y/n*TAU+f)*A,s=Math.sin(j*y/n*TAU+f)*A;for(let x=0;x<n;x++)H[y*n+x]+=cx[x]*s+sx[x]*c;}}
     let mx=0;const dx=new Float32Array(n*n),dy=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const k=y*n+x;dx[k]=H[y*n+(x+1)%n]-H[y*n+(x+n-1)%n];dy[k]=H[(y+1)%n*n+x]-H[(y+n-1)%n*n+x];mx=Math.max(mx,Math.abs(dx[k]),Math.abs(dy[k]));}
     for(let k=0;k<n*n;k++){G[k*4]=127.5+dx[k]/mx*127;G[k*4+1]=127.5+dy[k]/mx*127;G[k*4+2]=255;G[k*4+3]=255;}const t=new THREE.DataTexture(G,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.needsUpdate=true;return t;};
-  if(V8.lagoSul){const m=V8.lagoSul.material;m.normalMap=onda();const NL=S.U.luz.value.length;m.onBeforeCompile=s=>{s.uniforms.uT=S.U.t;s.uniforms.lz=S.U.luz;s.uniforms.uFo=S.U.noite;s.uniforms.uJ=V8.salJ;
+  if(V8.lagoSul){const m=V8.lagoSul.material;const on=m.normalMap=onda();const NL=S.U.luz.value.length;m.onBeforeCompile=s=>{s.uniforms.uT=S.U.t;s.uniforms.lz=S.U.luz;s.uniforms.uFo=S.U.noite;s.uniforms.uJ=V8.salJ;
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWq=(modelMatrix*vec4(position,1.)).xyz;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 vWq;uniform float uT,uFo,uJ;uniform vec4 lz[${NL}];vec3 Nq;`)
@@ -23,6 +23,15 @@
       vec2 q=a*.16+b*.30*j+c*.34*k;Nq=normalize(vec3(q.x,1.,q.y));normal=normalize((viewMatrix*vec4(Nq,0.)).xyz);}`)
      .replace('#include <emissivemap_fragment>',`{vec3 V=normalize(cameraPosition-vWq);float f=pow(1.-max(dot(V,Nq),0.),4.);diffuseColor.rgb=mix(vec3(.020,.026,.021),diffuseColor.rgb,f);diffuseColor.a=mix(.90,.97,f);
       if(uJ>.5&&uFo>.01){vec3 R=reflect(-V,Nq),W=vWq-vec3(${S.OX.toFixed(1)},${Y0.toFixed(1)},${S.OZ.toFixed(1)}),s=vec3(0.);for(int i=0;i<${NL};i++){vec3 D=lz[i].xyz-W;float r=length(D);s+=lz[i].w*pow(max(dot(R,D/r),0.),260.)*smoothstep(60.,12.,r);}totalEmissiveRadiance+=s*vec3(1.,.44,.13)*uFo*.85*(.25+f);}}`);};
-   m.customProgramCacheKey=()=>'lagoSal';m.needsUpdate=true;}
+   m.customProgramCacheKey=()=>'lagoSal';m.needsUpdate=true;
+   /* salmoura dos tanques: três tons, do ralo ao quase sal, 7 cm sobre a crosta. Não segue a maré: o dique segura. Um desenho só. */
+   const P=[],C=[],TOM=[[.040,.044,.026],[.075,.050,.030],[.115,.060,.046]];for(const q of S.P.SAL.tq){if(q.morto)continue;const t=TOM[Math.min(2,(q.i*.32+q.j*.22)|0)];for(const i of[0,2,1,0,3,2]){P.push(q.P[i][0],q.h+.075,q.P[i][1]);C.push(...t);}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((_,i)=>i%3===1?1:0),3));
+   const w=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.10,transparent:true,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:1.5});w.userData.v8a=true;
+   w.onBeforeCompile=s=>{s.uniforms.uT=S.U.t;s.uniforms.nOn={value:on};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWq=(modelMatrix*vec4(position,1.)).xyz;');
+     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;uniform float uT;uniform sampler2D nOn;vec3 Nq;')
+      .replace('#include <normal_fragment_maps>','{vec2 p=vWq.xz,q=(texture2D(nOn,p*.21+uT*.008).xy-.5)*.05+(texture2D(nOn,p.yx*.6-uT*.012).xy-.5)*.05*exp(-length(vViewPosition)*.04);Nq=normalize(vec3(q.x,1.,q.y));normal=normalize((viewMatrix*vec4(Nq,0.)).xyz);}')
+      .replace('#include <emissivemap_fragment>','{float f=pow(1.-max(dot(normalize(cameraPosition-vWq),Nq),0.),3.);diffuseColor.a=mix(.42,.95,f);}');};w.customProgramCacheKey=()=>'tanqueSal';
+   const o=new THREE.Mesh(g,w);o.name='salmouraTanques';o.renderOrder=2;o.receiveShadow=true;o.userData.keep=true;S.grupo.add(o);o.updateMatrixWorld(true);S.tanques=o;}
   poe();const _tw=V8.tickWorld;V8.tickWorld=function(dt){poe();_tw(dt);};
 }
