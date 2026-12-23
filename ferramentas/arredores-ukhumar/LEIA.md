@@ -11,3 +11,7 @@
   Se a ilha mudar em volta de Ukhumar, grave de novo com `V8.arredU.antes(x, z)` no jogo.
 - `conferir.js`: `jsc -m ferramentas/arredores-ukhumar/conferir.js`. Percorre as trilhas com a colisão de verdade e
   acusa rampa forte, caixa no caminho e morador preso. Leva menos de um segundo.
+- **Salas:** `AR.SALAS` (em `16m`) é a única planta da casa do poço e do mausoléu; a obra, a colisão e a câmera leem dela.
+- **`so` e `par`** (fim de `obra.js`): `so: 0` só existe de perto, `so: 1` só de longe; `par` é o de perto que o substitui.
+- **Sorteio:** `R()` é um só para todos. Peça trocada no meio tem de gastar o mesmo número de sorteios; peça nova entra no fim.
+- `conferir.js` também entra nas duas salas e empurra todas as paredes.

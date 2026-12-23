@@ -74823,7 +74823,10 @@ const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,
   const perto=async()=>{pede(player.pos.x-F.x,player.pos.z-F.z);while(fila.length||ger){passo(30);await respira();}mostra(player.pos.x-F.x,player.pos.z-F.z);D.pico=0;};
   /* quem chega de passagem ou continua um save espera os lugares daqui */
   V8.obras.push({perto:(x,z)=>AR.perto(x-F.x,z-F.z),monta:()=>AR.monta(),pronta:()=>!!V8.arredUPronta||!!AR.erro});AR.perto=(x,z)=>x>-830&&x<370&&z>-620&&z<340;
-  let un=0,ux=1e9,uz=1e9;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const x=player.pos.x-F.x,z=player.pos.z-F.z,on=player.zone==='vila'&&x>-1250&&x<800&&z>-1050&&z<780;if(on&&!fase&&K.kit)AR.monta();if(!H||!V8.arredUPronta){raiz.visible=false;return;}if(raiz.visible!==on){raiz.visible=on;if(!on)for(const f of FT)if(f.m)f.m.visible=false;}if(!on)return;
+  /* a fita das estradas não leva a névoa da serra: longe, sobrava um fio solto no céu. Daqui, só a menos de 420 m */
+  let FI=null,fu=0;const fv=new T3.Vector3(),fita=(on,x,z,dt)=>{if(!on){if(FI){for(const o of FI)o.visible=true;FI=null;}return;}if((fu-=dt)>0)return;fu=.5;if(!FI){FI=[];scene.traverse(o=>{if(o.isMesh&&o.userData.tag==='estrada'){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();FI.push(o);}});}
+    for(const o of FI){const b=o.geometry.boundingSphere;fv.copy(b.center).applyMatrix4(o.matrixWorld);o.visible=hyp(fv.x-F.x-x,fv.z-F.z-z)-b.radius<420;}};
+  let un=0,ux=1e9,uz=1e9;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const x=player.pos.x-F.x,z=player.pos.z-F.z,on=player.zone==='vila'&&x>-1250&&x<800&&z>-1050&&z<780;if(on&&!fase&&K.kit)AR.monta();fita(on,x,z,dt);if(!H||!V8.arredUPronta){raiz.visible=false;return;}if(raiz.visible!==on){raiz.visible=on;if(!on)for(const f of FT)if(f.m)f.m.visible=false;}if(!on)return;
     uV.value+=dt;un-=dt;if(un<=0){un=.3;if(hyp(x-ux,z-uz)>6){ux=x;uz=z;pede(x,z);}mostra(x,z);}if(fila.length||ger)passo(V8.montaChao?14:2);};
   /* a câmera para nas paredes largas, até a altura de cada uma */
   {const cb=V8.casasBatem;V8.casasBatem=(X,Y,Z)=>{const l=AR.caixas(X-F.x,Z-F.z);if(l){const x=X-F.x,z=Z-F.z;for(const b of l)if(b[4]!==undefined&&Y<b[4]+.1&&x>b[0]&&x<b[1]&&z>b[2]&&z<b[3])return true;}return AR.salaBate(X-F.x,Z-F.z,Y)||!!(cb&&cb(X,Y,Z));};}
