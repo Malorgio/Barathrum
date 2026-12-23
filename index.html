@@ -654,7 +654,7 @@ window.__carga=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.set
 <div class="overlay hidden" id="death"><div class="logo">A névoa te levou</div>
 <div class="sub">e a fogueira te espera, como espera todos</div></div>
 <div class="overlay hidden" id="capture" style="background:#000;transition:opacity .18s">
-  <div class="sub" style="color:#6e675a">eles te devolveram</div>
+  <div class="sub" style="color:#6e675a">você acorda onde a fogueira ainda arde</div>
 </div>
 
 <script src="mac/app/dados/ilha.js" onerror="window.__falta='ilha'"></script>
@@ -70969,7 +70969,7 @@ const V8dom=[];
   const crista=s=>2*Math.pow((s+1)*.5,1.6)-.87;
   const onda=(x,z)=>{const s=I.costa(x,z),f=Math.max(0,I.fundura(x,z)),T=V8.uTime.value;let h=0;for(const o of ON)h+=o[3]*crista(Math.sin(o[0]*x+o[1]*z-o[2]*T));
     h*=ss(.4,5,f)*(.75+.6*ss(-60,-500,s));h+=.30*crista(Math.sin(KP*s-WP*T))*ss(.15,1.1,f)*ss(-95,-20,s);return MAR+h*forca;};
-  V8.nadoY=(x,z,nv)=>{if(!I.noMar(x,z))return null;const g=groundH(x,z);return Math.max(g,onda(x,z)-1.62+nv*.5);};
+  V8.nadoY=(x,z,nv)=>{if(!I.noMar(x,z))return null;const g=groundH(x,z);return Math.max(g,onda(x,z)-1.62+nv*.86/* inclinado para nadar, a cabeça continua fora da onda */);};
   I.onda=onda;
   /* ================= A FOLHA DO MAR ================= */
   /* s da costa numa textura de 20 m por ponto: diz ao shader onde quebra a onda e quanto há de fundo */
@@ -76123,9 +76123,9 @@ sistemas:{
   /* o chão fino do lugar está pronto? cada estrada monta o seu em fila */
   const FILAS=()=>[V8.celulas,V8.celulasNO,V8.celulasNE,V8.celulasW,V8.celulasU];const falta=()=>FILAS().reduce((s,e)=>s+(e?(e.fila||0)+(e.pend?1:0):0),0);
   V8.faltaChao=falta;const _tp=teleport;teleport=function(zone,x,z,yaw=Math.PI,quiet=false){if(transitioning||on)return;const era=!!V8.pausa,t0=performance.now();on=true;quadros();const ob=(V8.obras||[]).filter(o=>(o.zona||'vila')===zone&&!o.pronta()&&o.perto(x,z));
-    const[n,s,f]=destino(zone,x,z),D=V8_TELAS.dicas;let d;do d=Math.random()*D.length|0;while(d===ult);ult=d;pq('.foto').style.backgroundImage=f?'url('+f+')':'none';pq('h1').textContent=n;pq('h2').textContent=s;pq('p').textContent=D[d];pk=.12;chama(0);PS.classList.add('on');
+    const[n,s,f]=destino(zone,x,z),D=V8_TELAS.dicas;let d;do d=Math.random()*D.length|0;while(d===ult);ult=d;pq('.foto').style.backgroundImage=f?'url('+f+')':'none';pq('h1').textContent=n;pq('h2').textContent=s;pq('p').textContent=D[d];if(V8.lePassagem)V8.lePassagem(zone==='vila'?n:'');pk=.12;chama(0);PS.classList.add('on');
     let pos=0,maior=1,ant=t0,meio=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
-      let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?40000:9000))){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
+      let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?40000:9000))&&!(V8.lendo&&V8.lendo())){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
       pk+=(Math.max(.12,Math.min(1,.12+.88*alvo))-pk)*Math.min(1,dt*4);chama(dt);requestAnimationFrame(passo);};requestAnimationFrame(passo);
     _tp(zone,x,z,yaw,true);};
 }
@@ -78473,7 +78473,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     document.body.classList.toggle('v8msg',fala||!!at||luNo);
     /* o chefe já tem o nome na barra: a fala dele não repete */{const b=fala&&document.querySelector('#dialogue b'),n=document.getElementById('bossName');document.body.classList.toggle('v8eco',!!(b&&n&&document.body.classList.contains('v8chefe')&&b.textContent.trim()===n.textContent.trim()));}};
   /* quem pergunta se há texto na tela: o objetivo, que é o último da fila */
-  V8.fila={aviso,lugar,tick,get livre(){return !at&&!Q.length&&!luNo&&!lug&&!(dlgTimer>0)&&!onboarding.active;},get estado(){return{at,q:[...Q],lugar:luNo?LE.querySelector('b').textContent:null};}};
+  V8.fila={aviso,lugar,tick,limpa(){Q.length=0;if(at)t=0;},get livre(){return !at&&!Q.length&&!luNo&&!lug&&!(dlgTimer>0)&&!onboarding.active;},get estado(){return{at,q:[...Q],lugar:luNo?LE.querySelector('b').textContent:null};}};
   let u=performance.now();const anda=()=>{const n=performance.now();if(started&&!V8.pausa)tick(Math.min(.1,(n-u)/1000));u=n;requestAnimationFrame(anda);};requestAnimationFrame(anda);
 }
 </script>
@@ -78658,7 +78658,9 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
   /* fogueira: o menu começa sempre na mesma altura; custo na coluna da direita */
   body #bonfireBox{height:64vh!important;margin-bottom:5vh!important;width:min(34vw,640px)!important;min-width:460px}body #bonfireBox .bfBtn{display:flex!important;align-items:baseline;justify-content:space-between;width:100%!important;font-size:2.3vh!important}body #bonfireBox .bfBtn .cost{margin-left:auto!important;text-align:right;font-size:var(--l1)!important}
   /* morte e devolução: a mesma família, entre dois filetes */
-  body #death .logo{background:none!important;font:400 7vh/1.1 Cinzel,serif!important;letter-spacing:.06em!important}
+  body #death .logo{background:none!important;font:400 7.6vh/1.1 Cinzel,serif!important;letter-spacing:.06em!important;color:#d9584a!important;-webkit-text-stroke:.09vh #d9584a;text-shadow:0 0 .5vh rgba(0,0,0,.95),0 .3vh 2vh rgba(0,0,0,.9)!important}
+  /* faixa escura atrás da letra: a fogueira não come mais o título */
+  body #death{background:linear-gradient(180deg,rgba(5,3,3,.42),rgba(5,3,3,.90) 34%,rgba(5,3,3,.92) 58%,rgba(5,3,3,.50))!important}
   body :is(#death,#capture) .fil{width:min(64vw,1100px);height:1px;background:linear-gradient(90deg,transparent,rgba(226,208,172,.8) 25%,rgba(226,208,172,.8) 75%,transparent);margin:3vh auto}
   body #death .sub,body #capture .sub{font:italic 400 2.5vh/1.3 Alegreya,serif!important;letter-spacing:.02em!important;text-transform:none!important;color:#cbbfa8!important;margin:1vh 0!important}
   body:has(#capture:not(.hidden)) :is(#fila,#lugar,#hx,#prompt,#dialogue){opacity:0!important;visibility:hidden!important;transition:none!important}
@@ -78706,7 +78708,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     const bf=$('v8bf');if(!vis){if(!l.querySelector('.nada'))l.appendChild(nov('div','nada','Você ainda não conhece nenhuma criatura. Observe de longe, ouça, sobreviva.'));if(bf)bf.style.visibility='hidden';}else{if(bf)bf.style.visibility='';const on=l.querySelector('button.on');if(!on||on.classList.contains('n')){const p=l.querySelector('button:not(.n)');if(p)p.click();}}};
   /* morte e devolução */
   {const d=$('death'),c=$('capture'),fil=()=>nov('div','fil');if(d){d.insertBefore(fil(),d.firstElementChild);d.appendChild(fil());}
-   if(c){const t=nov('div','logo');t.textContent='De volta';c.insertBefore(t,c.firstElementChild);c.insertBefore(fil(),t);c.appendChild(fil());}}
+   if(c){const t=nov('div','logo');t.textContent='O mar não te quis';c.insertBefore(t,c.firstElementChild);c.insertBefore(fil(),t);c.appendChild(fil());}}
 }
 </script>
 <script type="text/plain" data-p="89zd-leve">/* ============================================================================
@@ -78750,34 +78752,101 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
 }
 </script>
 <script type="text/plain" data-p="89ze-devolvido">/* ---------- DEVOLVIDO (telas, fase 8) ----------
-   A tela "De volta" existia e nada a chamava. Agora quem insiste em sair da ilha a nado é devolvido:
-   passa dos 870 m da costa, o mar avisa; seis segundos além dos 900 m, contra a corrente, e a névoa fecha.
+   A tela da devolução existia e nada a chamava. Agora quem insiste em sair da ilha a nado é devolvido:
+   passa dos 870 m da costa, o mar avisa; além dos 900 m, contra a corrente, a névoa clareia a tela por oito segundos
+   até fechar. Quem vira a tempo sai dela.
    A perda é a que a função já previa (as almas). A tela só abre quando o chão da vila está pronto. */
 {
-  const S=V8.trapaca||{},espera=ms=>new Promise(r=>setTimeout(r,ms));let fora=0,avisou=false;
+  const S=V8.trapaca||{},espera=ms=>new Promise(r=>setTimeout(r,ms));let fora=0,avisou=false,veu=0;const TEMPO=8;
+  const NV=document.createElement('div');NV.id='nevoaF';document.body.appendChild(NV);
+  {const c=document.createElement('style');c.textContent=`#nevoaF{position:fixed;inset:0;z-index:5;pointer-events:none;opacity:0;background:radial-gradient(ellipse 75% 62% at 50% 56%,rgba(168,172,172,.72),#a3a8a9 88%)}
+  body #capture{background:linear-gradient(180deg,rgba(8,9,11,.60),rgba(8,9,11,.42) 45%,rgba(8,9,11,.78)),url(${V8_TELAS.fotos.estrada}) center/cover!important}body #capture:not(.hidden){animation:devolve 1.5s ease-out backwards}@keyframes devolve{from{opacity:0}to{opacity:1}}
+  body #capture .logo{font-size:7.6vh!important;letter-spacing:.06em!important;text-indent:.06em!important;color:#efe6d4!important;text-shadow:0 0 .5vh rgba(0,0,0,.9),0 .3vh 2vh rgba(0,0,0,.85)}body #capture .sub{color:#ddd2bc!important;text-shadow:0 .2vh 1vh #000}body.v8cal #capture:not(.hidden){animation:none}`;document.head.appendChild(c);}
+  const poe=v=>{veu=v;NV.style.opacity=v.toFixed(3);};
   capture=async function(){
-    if(capturing||player.dead)return;capturing=true;fora=0;avisou=false;dryThud();
+    if(capturing||player.dead)return;capturing=true;fora=0;avisou=false;poe(1);dryThud();
     const el=document.getElementById('capture'),t0=performance.now(),era=!!V8.pausa;el.classList.remove('hidden');
-    await espera(650);
+    await espera(1600);
     try{
       V8.pausa=true;V8.montaChao=1;player.souls=0;soulEl.textContent='0';
       player.zone='vila';player.pos.set(0,0,7);player.yaw=camYaw=Math.PI;player.area=currentArea().id;
       player.hp=player.maxHp;player.st=player.maxSt;player.pain=20;player.bleed=0;player.wet=0;spawnEnemies();spawnZoneEnemies();
       /* o chão fino da vila monta por trás da tela */
-      while(performance.now()-t0<3200||(V8.faltaChao&&V8.faltaChao()>0&&performance.now()-t0<9000))await espera(100);
+      while(performance.now()-t0<4600||(V8.faltaChao&&V8.faltaChao()>0&&performance.now()-t0<9000))await espera(100);
     }finally{V8.montaChao=0;V8.pausa=era;el.classList.add('hidden');capturing=false;}
-    flashPrompt('Você acorda junto à fogueira.');saveGame();
+    /* acorda saindo da névoa */
+    V8.fila.limpa();flashPrompt('Você acorda junto à fogueira.');saveGame();
   };
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos;
-    if(!started||capturing||player.dead||player.zone!=='vila'||S.fly||S.god||V8.cena||p.x*p.x+p.z*p.z<2.2e6){fora=0;return;}
-    const s=V8.ilha.costa(p.x,p.z);if(s>-820){avisou=false;fora=0;return;}
+    if(!started||capturing||player.dead||player.zone!=='vila'||S.fly||S.god||V8.cena||p.x*p.x+p.z*p.z<2.2e6){fora=0;if(veu>0&&!capturing)poe(Math.max(0,veu-dt*.55));return;}
+    const s=V8.ilha.costa(p.x,p.z);if(s>-820){avisou=false;fora=0;if(veu>0)poe(Math.max(0,veu-dt*.4));return;}
     if(s<-870&&!avisou){avisou=true;flashPrompt('A corrente vira. O mar está te devolvendo.');}
-    if(s<-900){if((fora+=dt)>6)capture();}else fora=Math.max(0,fora-dt);};
+    if(s<-900){if((fora+=dt)>TEMPO)return capture();}else fora=Math.max(0,fora-dt*1.5);
+    poe(Math.pow(Math.min(1,fora/TEMPO),1.35));};
   V8.devolvido={get fora(){return fora;}};
   /* longe do vale, o lugar é a cidade em que se está; entre elas, nenhum nome aparece */
   const _ca=currentArea;currentArea=function(){const p=player.pos;if(player.zone!=='vila'||p.x*p.x+p.z*p.z<176400)return _ca();const d=V8.destino(player.zone,p.x,p.z);return d[0]==='A província'?{id:'fora',name:''}:{id:'cidade-'+d[0],name:d[0]};};
   /* a tela de passagem já disse o nome: o lugar não se anuncia de novo */
   const _ua=updateArea;updateArea=function(dt){const P=document.getElementById('pas');if(P&&P.classList.contains('on')){player.area=currentArea().id;return;}_ua(dt);};
+}
+</script>
+<script type="text/plain" data-p="89zf-historia">/* ---------- A HISTÓRIA DE CADA LUGAR (telas, fase 8, pedido de Felipe em 23/12) ----------
+   Na passagem, no lugar da alcunha, um parágrafo sobre a cidade. Cada lugar tem quatro
+   e a passagem os percorre em ordem sorteada, sem repetir antes de acabar. Regras do texto (docs/RECRIACAO.md):
+   sem nome de pessoa, sem explicar o além, sem sino nem névoa como causa das coisas, e nada dos finais.
+   Texto ainda não lido desde que o jogo abriu: a tela espera a leitura; uma tecla segue antes. */
+{
+  const H=V8.historia={
+    Aldermere:[
+      'Aldermere vivia de ovelha e cevada até o ano em que resolveu ter uma igreja maior do que a vila. As pedras levaram quatro gerações para subir, e as casas foram se espremendo em volta para poupar caminho aos pedreiros. De manhã a névoa cobre as ruas e só as torres ficam de fora. É por elas que o povo acha a própria porta.',
+      'No inverno, Aldermere fecha as contas do ano na taverna. Quem deve lenha paga em pão, quem deve pão paga em dias de cerca, e o taverneiro risca tudo numa tábua que ninguém de fora sabe ler. Já tentaram trocar a tábua por um livro. O livro sumiu na primeira semana, e a vila inteira ajudou a procurar no lugar errado.',
+      'A Rua do Sal tem esse nome porque os carroceiros de Salmoura descarregavam ali, e o que caía dos sacos branqueava as pedras. Hoje passam menos carroças. As mulheres mais velhas ainda varrem a soleira para dentro, e não para a rua, do tempo em que jogar sal fora era jogar dinheiro.',
+      'O coveiro de Aldermere cava duas covas de reserva antes da primeira geada, porque depois a terra não abre. Não se pergunta para quem são. Na primavera, se sobrou alguma, ele planta cevada em cima. A vila bebe essa cerveja numa noite só, de pé, e não faz brinde.'],
+    Ferrugal:[
+      'A encosta já escorria vermelha quando os primeiros mineiros chegaram, e eles tomaram a ferrugem por promessa. Cada família abriu o seu poço. Com os anos os poços se encontraram, e hoje um vizinho visita o outro sem ver o céu. A fundição nunca mais esfriou. Quem nasce aqui dorme com o martelo batendo e acorda quando ele para.',
+      'Em Ferrugal, a primeira ferramenta de uma criança é feita da última ferramenta de um morto. O ferreiro derrete a cabeça da picareta e devolve um martelo pequeno, com o cabo ainda por gastar. Quando duas famílias brigam, é comum pedirem o ferro de volta. Quase nunca se consegue dizer de quem ele era.',
+      'O turno da noite desce com pão a mais no bolso. A sobra fica numa prateleira de pedra, na galeria velha, e de manhã não está lá. Os capatazes culpam os ratos e descontam do salário. Os mineiros pagam o desconto sem reclamar e, na noite seguinte, levam o pão outra vez.',
+      'A levada que move os martelos desce do degelo e chega vermelha às últimas casas. Lava-se roupa em cima, bebe-se no meio, e embaixo ficam os que chegaram por último. Um lençol branco na janela quer dizer que a família subiu a rua. Há quem o pendure antes da mudança, para apressar a sorte.'],
+    Aurelia:[
+      'Aurelia foi erguida por um império que já não existe e continua a cobrar os impostos dele. Sete guildas guardam os sete selos sem os quais não se vende um figo, não se casa e não se enterra ninguém. Na Basílica, uma das sete cadeiras está coberta de pano cinza há mais tempo do que os registros admitem. Os contratos continuam saindo com sete selos.',
+      'A via calçada de Aurelia é mais larga do que qualquer carroça da ilha. Foi medida para legiões que marchavam em linha de oito, e a última passou há tanto tempo que as oliveiras cresceram onde os soldados descansavam. Os cobradores continuam a multar quem anda pelo meio. O meio, dizem, está reservado.',
+      'Um contrato em Aurelia custa a cera, o escrivão, a testemunha e a sombra da arcada onde se assina. Os pobres fecham negócio ao sol, com aperto de mão, e a guilda não reconhece nenhum. Vale notar que são os contratos da arcada que enchem o tribunal.',
+      'O aqueduto traz água das montanhas para uma cidade quatro vezes maior do que esta. O que sobra corre por bairros vazios, enche tanques de casas sem dono e volta para a terra. À noite, com a rua quieta, ouve-se a água nesses quintais. Os guardas fazem a ronda por fora.'],
+    Derradeira:[
+      'No mapa mais velho da província, a tinta acaba aqui. Os padres cercaram a igreja de muralha, com poço e celeiros dentro, à espera de um inimigo que nunca descreveram. Não veio exército nenhum. Veio gente, a pé, uma pessoa de cada vez, do lado onde não há estrada. A cidade deixa o postigo destrancado e uma lamparina acesa, e de manhã conta quantos são.',
+      'O livro de entradas de Derradeira tem três colunas: a data, a roupa e a primeira coisa que a pessoa pediu. Quase todos pedem água. Alguns pedem que se feche a porta. Numa página do inverno passado, a mesma letra anotou a mesma roupa em quatro dias seguidos, e na terceira coluna não escreveu nada.',
+      'As casas de Derradeira dão as costas para o oeste. Desse lado não há janela, só parede grossa e a lenha empilhada até o beiral. Quando um pedreiro de fora abriu uma, para aproveitar o pôr do sol, os vizinhos não discutiram com ele. Trouxeram pedra e argamassa e ajudaram a fechar.',
+      'Na ladeira até a igreja há um poço, uma estalagem e um quadro de avisos. O quadro serve para os que procuram alguém. Os papéis mais antigos já não se leem, mas ninguém os tira; prega-se o novo por cima. Pela grossura do maço, o carpinteiro calcula que terá de trocar os pregos no outono.'],
+    Ukhumar:[
+      'Ukhumar contou a água antes de contar os reis. Cada tijolo do zigurate traz a marca de quem o assentou e a medida de água que recebeu por ele, e os escribas ainda conferem a soma. No alto, o santuário amanhece com o óleo gasto e o pavio aparado. Nenhuma tabuinha diz de quem é o turno da noite.',
+      'Dizem em Ukhumar que o deserto tem boa memória e má caligrafia. O vento apaga a estrada toda noite, e de manhã saem as varredoras, que a refazem pelas estacas. O ofício passa de mãe para filha. Um palmo de erro por dia, avisam elas às aprendizes, e em um ano a cidade fica em outro lugar.',
+      'Quem compra uma tamareira em Ukhumar compra também a sombra dela, que é vendida à parte e por hora. Na hora do meio-dia há brigas de vizinho por uma folha. Os juízes ouvem as partes de pé, no sol, e por isso as sentenças de verão são curtas.',
+      'Os jardins do zigurate bebem antes do povo. A regra está gravada no canal, na pedra mais baixa, onde só se lê quando a água falta. Nas três vezes em que alguém a leu, os escribas mandaram abrir as comportas para a rua. Depois aumentaram o preço das tâmaras por sete anos.'],
+    Salmoura:[
+      'Os primeiros salineiros fincaram estacas na água porque em terra se pagava imposto por palmo de chão. O fisco levou vinte anos para arranjar um barco; a essa altura já havia ruas. Tudo aqui passa pela Balança do Sal: o peixe, o dote, a dívida. Os afogados também passam, antes da capela, e o peso deles é anotado no mesmo livro.',
+      'Em Salmoura não se diz que o nível da água subiu; diz-se que a cidade desceu. Cada casa tem na estaca da frente os riscos dos avós, e os de baixo já não se veem. Quando some mais um, a família levanta o assoalho um palmo, convida os vizinhos e serve peixe. É festa, mas ninguém canta.',
+      'A mão de um salineiro se reconhece no escuro: não tem impressão nos dedos. O sal come primeiro a pele, depois a corda, depois o casco do barco. Por isso as testemunhas daqui não assinam com o polegar. Dão a palavra diante da balança vazia, com os pratos ainda a se mexer.',
+      'Os barqueiros do canal remam em pé e cumprimentam as pontes, uma por uma, com dois dedos na aba do chapéu. O costume vem de quando havia sempre alguém em cima para responder. Nas noites de cerração eles cumprimentam mais devagar. Alguns contam as pontes, e não gostam de falar da soma.'],
+    'A província':[
+      'Entre uma cidade e outra há um dia ou dois de estrada, alguns abrigos e muita terra que ninguém reclama. Os carroceiros viajam em dupla e deixam lenha seca para quem vier depois, sem saber quem será. É o costume mais antigo da ilha, e o único que todas as cidades cumprem.',
+      'O mapa de Barathrum muda conforme quem o desenha. O de Aurelia tem estradas que nunca foram abertas; o de Ferrugal só marca o que se pode escavar; o de Salmoura deixa a terra em branco. Os carroceiros não usam nenhum. Perguntam o caminho ao último que voltou e reparam se ele responde depressa.',
+      'Nos abrigos da estrada há sempre três coisas: um telhado, um banco e uma faca presa à parede por corrente. O telhado é da província e o banco é de quem o fez. A faca é para cortar pão. A corrente foi posta depois, e o motivo varia conforme a fogueira em que se pergunta.',
+      'Marcos de pedra contam as léguas a partir de um ponto que ninguém achou. Os de sul e os de norte concordam entre si, e as linhas se cruzam num descampado sem casa, sem ruína e sem nome. Os pastores levam o rebanho até a beira dali. O capim é bom. Os bichos é que não entram.']};
+  const PS=document.getElementById('pas'),q=s=>PS.querySelector(s),css=document.createElement('style');css.textContent=`
+  #pas.hist p{display:none}
+  #pas.hist h2{width:min(46vw,84vh);font:400 2.35vh/1.55 Alegreya,serif;color:#e9e0ce;padding-top:2.6vh;text-shadow:0 .2vh .9vh #000,0 0 .3vh rgba(0,0,0,.8);text-wrap:pretty}
+  #pas.hist .som{background:linear-gradient(90deg,rgba(5,4,5,.86),rgba(5,4,5,.68) 44%,rgba(5,4,5,.12) 74%,transparent),linear-gradient(0deg,rgba(5,4,5,.60),transparent 34%)}
+  #pas .segue{position:absolute;left:7vw;bottom:9.4vh;font:400 2.2vh/1 Alegreya,serif;color:#cfc3aa;opacity:0;transition:opacity .5s;text-shadow:0 .2vh .8vh #000}#pas .segue.ve{opacity:1}`;document.head.appendChild(css);
+  const sg=document.createElement('div');sg.className='segue';PS.appendChild(sg);
+  const vistas=new Set(),monte={},ultimo={};let ate=0,pulou=false;
+  V8.lePassagem=nome=>{let t='';const L=H[nome];if(L){let m=monte[nome];if(!m||!m.length){m=monte[nome]=L.map((_,i)=>i);for(let i=m.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[m[i],m[j]]=[m[j],m[i]];}if(m[m.length-1]===ultimo[nome])m.reverse();}t=L[ultimo[nome]=m.pop()];}
+    PS.classList.toggle('hist',!!t);sg.classList.remove('ve');pulou=false;ate=0;
+    if(t){q('h2').innerHTML=t.replace(/[\wÀ-ÿ]+-[\wÀ-ÿ]+/g,'<span style="white-space:nowrap">$&</span>');if(!vistas.has(t)){vistas.add(t);ate=performance.now()+t.split(' ').length/3.8*1000;}}};
+  /* a passagem pergunta aqui antes de abrir, já com o lugar pronto */
+  V8.lendo=()=>{if(pulou||performance.now()>=ate)return false;if(!sg.classList.contains('ve')){sg.innerHTML=document.body.classList.contains('touch')?'Toque para seguir':'<span class="v8t">'+V8.tecla('interagir')+'</span> seguir';sg.classList.add('ve');}
+    const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);if(g&&g.buttons[0]&&g.buttons[0].pressed)pulou=true;return !pulou;};
+  const pula=e=>{if(!sg.classList.contains('ve')||!PS.classList.contains('on')||e.repeat||pulou)return;pulou=true;e.preventDefault();e.stopImmediatePropagation();};
+  addEventListener('keydown',pula,true);PS.addEventListener('pointerdown',pula,true);
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */

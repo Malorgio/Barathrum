@@ -32,7 +32,7 @@
   const crista=s=>2*Math.pow((s+1)*.5,1.6)-.87;
   const onda=(x,z)=>{const s=I.costa(x,z),f=Math.max(0,I.fundura(x,z)),T=V8.uTime.value;let h=0;for(const o of ON)h+=o[3]*crista(Math.sin(o[0]*x+o[1]*z-o[2]*T));
     h*=ss(.4,5,f)*(.75+.6*ss(-60,-500,s));h+=.30*crista(Math.sin(KP*s-WP*T))*ss(.15,1.1,f)*ss(-95,-20,s);return MAR+h*forca;};
-  V8.nadoY=(x,z,nv)=>{if(!I.noMar(x,z))return null;const g=groundH(x,z);return Math.max(g,onda(x,z)-1.62+nv*.5);};
+  V8.nadoY=(x,z,nv)=>{if(!I.noMar(x,z))return null;const g=groundH(x,z);return Math.max(g,onda(x,z)-1.62+nv*.86/* inclinado para nadar, a cabeça continua fora da onda */);};
   I.onda=onda;
   /* ================= A FOLHA DO MAR ================= */
   /* s da costa numa textura de 20 m por ponto: diz ao shader onde quebra a onda e quanto há de fundo */

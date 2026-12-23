@@ -44,14 +44,21 @@ Branch `interface/telas-fase8`, fotos em 2880×1800 em `previas/telas-fase8/` (r
 
 | Achado | Situação |
 |---|---|
-| A tela "De volta" existia e nada no jogo a chamava | corrigido em `89ze-devolvido.js`: a 870 m da costa vem o aviso; seis segundos além dos 900 m e a névoa devolve à fogueira, sem as almas. Testado nadando a partir de 890 m, duas vezes (a tela veio em 9,7 s). Não vale com o `god` ou o `fly` ligados |
+| A tela "De volta" existia e nada no jogo a chamava | corrigido em `89ze-devolvido.js`: a 870 m da costa vem o aviso; oito segundos além dos 900 m e a névoa devolve à fogueira, sem as almas. Testado nadando a partir de 890 m, duas vezes. Não vale com o `god` ou o `fly` ligados |
 | Bestiário: ogros, Rei Afogado e dragão cortados na gravura | corrigido: a gravura se ajusta ao corpo; traço de 640 px no lugar de 256 |
 | Passagem para "A província" mostrava a catedral de Aldermere | corrigido: o píer do lago, quadro do vídeo da abertura |
 | Chegada a Salmoura anunciava "O Vale de Barathrum" | corrigido: longe do vale vale o nome da cidade, e a passagem não o repete |
 | HUD: a quantidade aparecia duas vezes, uma por cima do ícone | corrigido: só ao lado do nome |
 | "Pegar comida perdido na morte" | corrigido: "Pegar o que deixou ao morrer: comida" |
 
-Observado, sem mexer: na morte, o título vermelho fica fraco quando cai em cima da fogueira (tela aprovada). O aviso de água gelada apareceu uma vez numa encosta da província e não se repetiu.
+**Ajustes pedidos por Felipe em 23/12:**
+
+- **Passagem:** no lugar da alcunha, um parágrafo de história. São quatro por lugar (cinco cidades, Aldermere e a província, 28 textos) em `89zf-historia.js`, sorteados sem repetir antes de acabar. Texto ainda não lido segura a tela pelo tempo da leitura; "seguir" passa antes. Letra menor a pedido dele. Interior e cripta continuam com a dica.
+- **Morte:** faixa escura atrás da letra e vermelho mais claro.
+- **Devolução:** a névoa clareia a tela por oito segundos enquanto a pessoa insiste, e se desfaz se ela volta. "De volta / eles te devolveram" saiu; agora "O mar não te quis / você acorda onde a fogueira ainda arde", sobre o lago.
+- **Nado no mar:** a cabeça ficava 16 cm abaixo da onda; corrigido em `84f-costa.js`.
+
+Observado, sem mexer: o aviso de água gelada apareceu uma vez numa encosta da província e não se repetiu.
 
 Falta: controle de verdade (depende de Felipe) e o desempenho com o Mac na tomada.
 
