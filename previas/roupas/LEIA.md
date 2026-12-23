@@ -1,6 +1,6 @@
 # Roupa dos povos: pranchas
 
-Fase 1, feita em 23/12/2026. Sete pranchas (`alder.jpg`, `aure.jpg`, `rugl.jpg`, `ukhur.jpg`, `hrafir.jpg`, `salmoura.jpg`, `derradeira.jpg`): trabalho, festa e luto, homem e mulher, frente e costas, com detalhe à direita. Fora do jogo.
+Fase 1, feita em 23/12/2026. Sete pranchas (`alder.jpg`, `aure.jpg`, `rugl.jpg`, `ukhur.jpg`, `hrafir.jpg`, `salmoura.jpg`, `derradeira.jpg`): trabalho, festa e luto, homem e mulher, frente e costas, com detalhe à direita. As pranchas são estudo; o que já está no jogo aparece na fase 2, abaixo.
 
 | Povo | Trabalho | Festa | Luto |
 |---|---|---|---|
@@ -35,3 +35,18 @@ Escolhas minhas, que o pedido não traz e Felipe pode trocar: luto branco em Ukh
 - Ferramenta de ofício, bolso, botão de osso, costura à vista.
 - Defeitos: avental de forja do homem sem alça; bota de pelo com recorte da calça na frente; barra da túnica comprida arredondada demais; capa larga, com dobra tímida; manga do vestido larga para trabalho; calça de Aûre com dois furinhos atrás do tornozelo.
 - Antes do jogo: reduzir o avental (27 mil faces) e o hábito; cobrir a marca do autor na sola da bota; pesos de osso para andar, sentar e montar (fase 3); medir no M1.
+
+## Fase 2: no jogo
+
+**Alder, 23/12/2026.** Fotos em `previas/roupas/no-jogo/`. Os 36 moradores de Aldermere usam as peças; inimigos, jogador, guardas de armadura e as outras cidades continuam com a roupa anterior.
+
+- `ferramentas/roupa_jogo.py` gera `assets/roupa.bin` (861 KB, nove peças, cerca de 10 s): `python3 -I ferramentas/roupa_jogo.py MAKEHUMAN/data PECAS assets/roupa.bin`. Cada peça é ajustada às formas do corpo do jogo (jovem, forte, gordo, magro, velho, criança), posta na pose de descanso e reduzida em três níveis.
+- `src/v8/39b-roupa.js` lê o arquivo, soma as formas da pessoa e escolhe o traje de Alder (`V8.trajeAlder`): cor de cada morador puxada para a paleta, avental por ofício, capuz, coifa ou gorro, preto para viúva e padre.
+- `veste`, em `src/v8/40-corpo.js`, põe a peça na malha do corpo e a prende aos ossos. Não há malha a mais para desenhar.
+- `50-andar.js` e `89r-anima.js`: quem usa saia ou hábito abre um pouco o braço.
+
+**Medido no M1, praça às 11 h, parado, 2880×1800, uma vez cada:** quadro mediano de 16,8 ms na `main` e 16,7 ms com a roupa; 95% em 33,4 e 33,6 ms. Triângulos por pessoa: 11,0 mil antes e depois; de perto, 41 mil e 40 mil. Montar um corpo passou de 8 para 10,5 ms, e de perto de 31 para 35 ms.
+
+**Para o próximo povo:** pôr as peças novas em `PECAS` da ferramenta, escrever o traje ao lado de `trajeAlder` e ligar pela cidade em `V8.dressVillager`.
+
+**Falta em Alder:** roupa de festa e troca por ocasião; ombro da túnica ainda largo; hábito aberto demais ao sentar; mão cruzada na frente da saia sai do pano sem antebraço; chapéu de palha e capa ainda são os antigos; as poses de andar e sentar foram conferidas por foto, falta ver em movimento.

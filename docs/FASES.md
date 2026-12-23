@@ -18,7 +18,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 |---|---|---|
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
-| Roupa dos povos | 1 feita (sete pranchas), na branch `roupas/povos` | vestir Alder no jogo |
+| Roupa dos povos | 1 feita (sete pranchas); 2 com Alder no jogo; na branch `roupas/povos` | vestir Aûre no jogo |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
@@ -214,7 +214,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 | Pedido | Documento | Próximo passo |
 |---|---|---|
-| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | prancha de Alder: trabalho, festa e luto |
+| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | Aûre no jogo |
 | Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela de todos os itens do jogo |
 
 ## 12. Roteiro, botânica e luta
