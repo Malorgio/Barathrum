@@ -1,7 +1,7 @@
 # Dados dos chefes das sete cidades. Golpe: (nome, tipo, faixa, antecipação s, ativo s, recuperação s, alcance m, dano %, fôlego %, defesa)
 # dano e fôlego em % da barra cheia do jogador no nível do lugar, com armadura média.
 CIDADES=[
-dict(id='gundar',nome='Gundar',alc='o Capataz',lugar='Ferrugal, a da Forja',onde='câmara esquecida, abaixo do salão do veio da mina de Ferrugal (lugar novo; só existe na prévia)',prova=1,
+dict(id='gundar',nome='Gundar',alc='o Capataz',lugar='Ferrugal, a da Forja',onde='câmara esquecida, abaixo do salão do veio da mina de Ferrugal (lugar novo, zona `camaragundar`)',prova=1,
  alt=5.6,pe=6.7,env='8,4 m de braço a braço; a canga dos ombros tem 5,1 m',massa='cerca de 4,5 t, 1,2 t em ferro e carvalho',
  forma='Bruto de mina, mais fera que homem: pele escura e dura, testa baixa, queixo que engole o rosto, presas, garras nos pés e nas mãos. A armadura é uma fornalha: couraça de chapa de caldeira com boca gradeada no peito, brasa de verdade dentro e duas chaminés nas costas. Coleira de cravos, mordaça rebentada, algemas nos quatro membros e correntes partidas pendendo de todas. Nos ombros ainda leva a viga a que o prenderam.',
  liga='O **Turno Perdido** (`turnoPerdido`) deixa de ser o chefe final da mina e vira o que se encontra antes dele. A missão, o quadro, o giz, a grade e o save ficam. Gundar já existe no roteiro como mestre do turno que não subiu; agora é o capataz.',

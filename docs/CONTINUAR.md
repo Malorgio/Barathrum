@@ -33,7 +33,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 | Frente | O que decidir | Onde ver |
 |---|---|---|
-| Chefes | **a segunda prévia de Gundar, o Capataz (Ferrugal), refeita com as mudanças que Felipe pediu em 23/12. Aqui a aprovação automática não vale: o pedido dos chefes exige o sim dele antes de implementar** | branch `combate/chefes`: `CHEFES.md`, `previas/chefes/LEIA.md` e as imagens de lá |
+| Chefes | **jogar contra Gundar na branch e dizer se entra na `main`; autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | branch `combate/chefes`: `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
@@ -79,7 +79,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
-| Chefes | `combate/chefes` | fichas dos treze e prévia de Gundar; nada no jogo, espera Felipe |
+| Chefes | `combate/chefes` | fichas dos treze; Gundar e a Câmara Esquecida no jogo (`src/v8/88i3` a `88i5`), fora da `main` |
 | Hrafnvik | `cidades/hrafnvik` | fase 4 em prévia, espera Felipe; passa do teto de desenhos |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |

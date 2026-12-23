@@ -34,7 +34,7 @@ assert not faltam,faltam
 for b in CIDADES+[x for x in ILHA if 'comp' not in x and x['id']!='remador']: assert b['pe']/JOG>=2.2,b['id']
 corpo=open(os.path.join(A,'abre.md')).read()
 corpo+='\n## Os treze\n\n| | Chefe | Lugar | Altura de luta | Altura máxima | Vezes o jogador | Arena hoje |\n|---|---|---|---|---|---|---|\n'
-AR={'gundar':'nova, só na prévia','damiao':'em obra (mosteiro)','cassio':'arredores em prévia','urgal':'no jogo','ambrosio':'cripta no jogo; pátio no jogo','funda':'no jogo; falta maré','hallvard':'cidade em prévia','viuva':'só ficha','padroeiro':'só ficha','rufo':'só ficha','galhada':'ruína no jogo','quilha':'só ficha','remador':'só ficha'}
+AR={'gundar':'nova, no jogo nesta branch','damiao':'em obra (mosteiro)','cassio':'arredores em prévia','urgal':'no jogo','ambrosio':'cripta no jogo; pátio no jogo','funda':'no jogo; falta maré','hallvard':'cidade em prévia','viuva':'só ficha','padroeiro':'só ficha','rufo':'só ficha','galhada':'ruína no jogo','quilha':'só ficha','remador':'só ficha'}
 for i,b in enumerate(T,1): corpo+=f"| {i} | {b['nome']}, {b['alc']} | {b['lugar']} | {v(b['alt'])} m | {v(b['pe'])} m | {v(b['pe']/JOG)} | {AR[b['id']]} |\n"
 corpo+='\n# As fichas\n'+''.join(ficha(i,b) for i,b in enumerate(T,1))
 open(os.path.join(RAIZ,'docs','CHEFES.md'),'w').write(corpo)

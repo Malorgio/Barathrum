@@ -4,7 +4,7 @@
   "nome": "Gundar",
   "alc": "o Capataz",
   "lugar": "Ferrugal, a da Forja",
-  "onde": "câmara esquecida, abaixo do salão do veio da mina de Ferrugal (lugar novo; só existe na prévia)",
+  "onde": "câmara esquecida, abaixo do salão do veio da mina de Ferrugal (lugar novo, zona `camaragundar`)",
   "prova": 1,
   "alt": 5.6,
   "pe": 6.7,

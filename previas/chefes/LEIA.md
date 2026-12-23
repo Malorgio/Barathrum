@@ -1,6 +1,6 @@
 # Prévia dos chefes
 
-Fora do jogo. Nada aqui é carregado pelo `build.py`. Fichas dos treze: `docs/CHEFES.md`.
+A página daqui fica fora do jogo. Gundar foi aprovado por Felipe em 23/12 e já está no jogo na branch `combate/chefes`, em `src/v8/88i3` a `88i5`. Fichas dos treze: `docs/CHEFES.md`.
 
 **Segunda versão, 23/12/2026, com as mudanças de Felipe:** capataz bruto e acorrentado no lugar do mineiro, martelo de guerra no lugar do malho de sino, fornalha como armadura, câmara esquecida com goteira no lugar do salão do veio, mais alto e mais escuro. A primeira está em `v1/`.
 
@@ -13,7 +13,7 @@ Fora do jogo. Nada aqui é carregado pelo `build.py`. Fichas dos treze: `docs/CH
 | `4-impacto.jpg` | o martelo quente crava na água, 0,17 s depois |
 | `5-fase-final.jpg` | fase 3: sem a canga, 6,7 m, fornalha aberta |
 
-As cinco são render em tempo real a 2880×1800, sem retoque.
+As cinco são render em tempo real a 2880×1800, sem retoque. As de `no-jogo/` saíram do jogo montado, com o jogador do jogo.
 
 ## Ver andando
 
@@ -30,18 +30,25 @@ Abra `http://localhost:8791/previas/chefes/index.html`; teclas 1 a 5 trocam a ce
 - `camara.js`: a câmara: rocha, estalactite, porta, correntes, água com reflexo, goteiras.
 - `poses.js`: poses-chave. `cena.js`: luz, fagulha, vapor, entulho e câmeras.
 
-## O que está abaixo do padrão
+## No jogo
 
-- **São cinco poses, não animação.** Sem transição, passo, reação, queda ou morte. Correntes e couro não balançam.
-- **Desempenho não atinge a meta.** M1, 1440×900, 14 quadros por cena, com outras sessões pesando (carga 21 a 23): 45 ms na antecipação, 48 no impacto, 51 na fase final, ou 20 a 22 FPS. Falta repetir com a máquina livre. A água desenha a cena duas vezes.
-- **Gundar tem 212 mil triângulos; a meta é 90 mil.** Subiu com correntes, cravos e couraça.
+- **Onde:** Ferrugal, salão da mina. Terminado o Turno Perdido, abre-se "Descer pela galeria raspada do mapa".
+- **Luta:** 1.600 de vida; fase 2 a 65% (perde a canga), fase 3 a 30% (abre a fornalha, manca, caem pedras e até duas colunas). Agarrão que se escapa golpeando cedo. Carga contra coluna derruba os dois.
+- **Morte:** vai à porta, testa a força, vira, senta e a brasa apaga em 20 s. A carcaça fica, também depois de carregar o save.
+- **Recompensa:** aço antigo da fornalha, que Brígida usa para melhorar o fio da arma.
+- **Refazer os arquivos:** `python3 ferramentas/gundar.py` e depois `python3 build.py`. A câmara é assada por `assar-camara.html`.
+
+## Desempenho medido
+
+@@FPS@@
+
+## O que falta ou está abaixo do padrão
+
+- **Golpe crítico não existe.** A ficha pede subir pelo cabo do martelo; hoje, com a postura quebrada, só se bate mais.
+- **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
+- **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
 - **De perto**, o rosto ainda é escultura por fórmula: pele lisa, presas em gomos, cabelo em tiras.
-- **Couro da cintura** é liso e claro demais sob a luz fria; falta rasgo, costura e sujeira.
-- **Fissuras do martelo** são desenho no material, não rachadura no ferro.
-- **Impacto:** a água que sobe se confunde com a fagulha; o chão marca pouco.
-- **Fase final:** há pedra caindo, mas as colunas seguem inteiras.
-- **A câmara não existe no jogo.** Falta ligá-la à mina, com caminho, colisão e save.
-- Sem barra de vida, nome na tela, som ou música nas imagens. Goteira precisa de gravação licenciada, ainda não pedida.
+- **Câmera:** na carga contra a parede ela fica perto demais e a cabeça dele sai do quadro quando o jogador cola nas pernas.
 
 ## Para decidir
 
