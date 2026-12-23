@@ -12,7 +12,8 @@
   /* 1 na praia de seixo do fundo da baía do sul; 0 no resto do litoral */
   const sulK=(x,z)=>z<2900?0:ss(2900,3250,z)*ss(-1500,-1000,x)*ss(2900,2400,x)*ss(5200,4700,z);
   const RMIN=2050;
-  const costa=(x,z)=>{if(x*x+z*z<RMIN*RMIN)return 1200;const d=sdf(x,z);if(d>1230)return 1200;if(d<-1750)return d;const k=sulK(x,z);
+  /* o fiorde de Hrafnvik (16l) é mar que entra na terra */const costa=(x,z)=>{const s=costaMapa(x,z),I=V8.ilha;if(!I||!I.fiorde)return s;const f=I.fiorde(x,z);return f<s?f:s;};
+  const costaMapa=(x,z)=>{if(x*x+z*z<RMIN*RMIN)return 1200;const d=sdf(x,z);if(d>1230)return 1200;if(d<-1750)return d;const k=sulK(x,z);
     /* o mapa dá a costa a cada 30 m; aqui só o dente miúdo da pedra */
     return Math.min(1200,d+(noise(x*.031,z*.031)-.5)*mix(24,9,k)+(noise(x*.11+5,z*.11)-.5)*mix(7,2,k));};
   /* rumo (de qualquer ponto) para a terra mais próxima: [x, z] de tamanho 1 */

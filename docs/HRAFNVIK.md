@@ -237,6 +237,25 @@ Aprovada por Felipe em 22/12/2026. Continua fora do jogo. Página: `previas/hraf
 - **Sons:** não ouvidos por ninguém ainda. Faltam gravações do sino de madeira, martelo, machado e fogo; estão mudos. Candidato ao sino: "Semantron at Mount Athos" (vas_mous, CC0, Freesound 669805), a baixar só com autorização.
 - Gente não projeta a sombra do sol, só uma mancha no chão. O que cada um diz ainda não existe.
 
+## Entrada no jogo (23/12/2026, branch `cidades/hrafnvik-na-ilha`)
+
+Fotos em `previas/hrafnvik-no-jogo/`.
+
+- **Manchas no céu:** eram três coisas. Árvore e pedra apareciam antes de a serra distante carregar; a malha distante de 28 m deixava buraco no paredão (agora é quatro vezes mais fina em volta do fiorde); e mato era plantado em parede a pique.
+- **Manchas brancas no chão:** o passo de profundidade desenhava o chão distante e o de perto juntos. O chão saiu desse passo.
+- **Câmera:** fica dentro da casa quando se entra e não atravessa telhado.
+- **Conferido:** varredura a pé por 118.944 pontos, sem porta, interior, armazém, pier ou saída fora de alcance; abertura sem erro.
+- **Salvar no pier e Continuar:** a passagem abria aos 40 s com a cidade pela metade, e a personagem acordava na água. O teto passou a 2 minutos (`89k-titulo.js`); refeito, acorda em pé no pier.
+- **Peso, o que se sabe:** o custo é de pintura por pixel. Com metade da resolução o quadro cai a menos da metade; tirar a sombra não ajuda; descartar o que está fora da vista tirou só 6% dos triângulos e dava tranco de 18 ms ao girar, por isso foi desfeito. Sem o chão, o quadro fica 20 a 37% mais rápido: o material `chao` calculava grama, terra, calçada e rocha em todo pixel. Agora calcula só o que aparece (`concept/kit.js`). A imagem ficou igual, mas **o ganho não ficou provado**: refeita a medida, o chão ainda responde por parte grande do quadro (no terraço, sem ele o tempo cai a cerca de metade). Próximo passo: assar a cor do chão em textura, em vez de calcular por pixel. Medidas feitas com outras cópias do jogo abertas: valem para comparar, não como FPS.
+- **Chão sem recorte no miolo:** o `discard` do material do chão obrigava a placa a pintar também o que estava escondido. Ficou só na borda; o miolo é separado ao assar. Medido na mesma rodada, uma cópia do jogo aberta, mediana de cinco voltas: rua do cais de 126 para 92 ms, segundo terraço de 115 para 77 ms. Sem chão nenhum: 74 e 72 ms. **Ainda longe dos 33 ms.**
+- **O que pesa depois do chão** (segundo terraço, 14h20 de 23/12, Mac ocupado, média de quatro voltas; vale para comparar): cena inteira 170 ms; sem a cidade 117; sem o material `longe` (formas distantes) 131; sem `capim` 138; sem véus 148; sem pedra 150; sem turfa 154; sem madeira, sombra ou paisagem em volta, 153 a 162, dentro da oscilação; metade da resolução 112. O passo de profundidade ajuda: sem ele, 175. A resolução interna já estava no piso (0,6). **Próximo:** `longe` fica fora do passo de profundidade e tem 300 mil triângulos, e o capim é pintado em camadas; começar por esses dois.
+- **Medido com o Mac livre, 23/12 às 15h45** (janela de 1920×1080, resolução interna no piso de 0,6, ou 1152×648; personagem parada, sem gente na cidade, média de quadros em 2 s, versões alternadas): rua do cais, de 37 para 34 ms; segundo terraço, de 38 para 33 ms; segundo terraço, outro lado, de 39 para 31 ms; olhando para o muro, de 37 para 33 ms. Com a cidade ainda vazia, está no limite dos 33 ms; gente, noite e luta vão pesar por cima.
+- **O que mudou:** capim em blocos de 8 m (antes 16), com três níveis e sumiço aos 42 m; tronco dos abetos com versão leve (de 344 mil para 97 mil triângulos ao longe); materiais sem relevo não pagam mais a conta do relevo. Fotos lado a lado em `previas/hrafnvik-no-jogo/capim-antes-depois.jpg`.
+- **O que não compensa, já medido em pares:** assar o chão em textura (no máximo 5%), sombra com menos leituras ao longe (nada), tirar o material `longe` (2%), pôr `longe` no passo de profundidade (nada), tirar os abetos (2%). O passo de profundidade fica: sem ele o quadro piora mais de 20%. A cidade inteira é cerca de 46% do desenho; o resto do jogo, 54%.
+- **Como medir sem se enganar:** os números de 92, 77 e 170 ms acima foram feitos com outra cópia do jogo aberta e não valem como tempo. A placa baixa o ritmo nas pausas, e a mesma cena medida logo depois de outra sai até 30% mais rápida. Usar `ferramentas/foto/hrafnvik/pares.json` (razão em pares, com controle `nada`, que deve dar perto de 1) e `quadro.json` (média do quadro inteiro), sempre com uma cópia do jogo por vez (`fila.sh`).
+- **Rocha dentro da cidade:** resolvida. A pedra da costa (`84f`) e a da mata (`89y`) agora perguntam `I.cidade` antes de cair.
+- **Não conferido:** quadro à noite e com gente, noite completa, emenda da cidade com a ilha em toda a volta.
+
 ## Próximo passo
 
 Fase 5, auditoria, só com a aprovação de Felipe: medir no M1 com a máquina livre, baixar os desenhos e rever tudo.

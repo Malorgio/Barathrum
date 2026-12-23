@@ -1,14 +1,36 @@
 # Continuar daqui
 
-Escrito em 22/12/2026 para quem assumir o projeto em outra conta do Claude. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 15h50, para a outra conta Pro que já trabalha neste projeto. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
-**Primeira mensagem para o Claude da outra conta** (copie e cole):
+**Se Felipe escreveu só "leia os md e continue", é isto que se faz:**
 
-> Clone https://github.com/Malorgio/Barathrum, leia `docs/CONTINUAR.md` e depois `docs/FASES.md`. Siga as regras de Felipe que estão lá. Me diga em que ponto está cada frente e o que espera a minha aprovação, e continue pelas telas, fase 2.
+1. `git fetch origin` e ler este arquivo na versão da `origin/main` (`git show origin/main:docs/CONTINUAR.md`), porque a cópia local pode estar velha. Não descartar nada que esteja sem commit: guardar em commit antes de trocar de branch.
+2. Dizer a ele, em poucas linhas, o que espera a aprovação dele.
+3. Trabalhar nesta ordem, com aprovação automática da opção recomendada e prévia mostrada a cada etapa:
+   1. **Hrafnvik** (`cidades/hrafnvik-na-ilha`): desempenho feito em 23/12; falta trazer gente, rotina, noite e portas da prévia.
+   2. **Interiores de Aurelia:** comparar `cidades/aurelia-interiores` com `copia/aurelia-interiores-aberto`, testar e terminar.
+   3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): conferir o que foi feito e testar junto com a branch de Hrafnvik.
+   4. **Fichas de itens** que faltam: roupas, consumíveis e diversos.
+4. Sem ordem dele: não juntar cidades na `main`, não mexer na fonte de Aurelia, não atualizar o app instalado.
+
+## Retomar por aqui (23/12, 14h45)
+
+1. **Hrafnvik, desempenho** (`cidades/hrafnvik-na-ilha`, leia `docs/HRAFNVIK.md` de lá). **Feito em 23/12, 15h50:** capim, troncos e formas distantes aliviados. Com o Mac livre e a cidade vazia, a média caiu de 38 para 33 ms por quadro (meta 33). Os 92 e 77 ms de antes foram medidos com outra cópia do jogo aberta e não valem. Assar o chão não compensa (5% no máximo). **Próximo:** trazer gente, rotina, noite e portas da prévia para o jogo e medir com elas; depois, o peso comum ao jogo (54% do desenho).
+2. **Câmera nas paredes:** só naquela branch, `77-rotina.js` volta a respeitar as paredes de Ukhumar, Aurelia, Ferrugal e Derradeira. Conferido em Aurelia e Ukhumar. A `main` ainda tem o defeito.
+3. **Arredores de Ukhumar** (`arredores/ukhumar-no-jogo`): os quinze lugares estão no jogo, na branch. A conversa que fez relata trilhas, colisão, salvar e Continuar sem erro, e a horta em 74 a 87 ms (62 a 71 sem os arredores). Treze lugares mudaram de posição em relação à prévia aprovada. Faltam som, interiores e conferência de quem for juntar. O teto de 120 s da passagem está na branch de Hrafnvik; as duas ainda não foram testadas juntas.
+4. **Interiores de Aurelia** (`cidades/aurelia-interiores`): em andamento em 23/12. O que estava em aberto às 14h50, **sem teste**, está copiado em `copia/aurelia-interiores-aberto`; se a branch principal tiver commit mais novo, vale ela.
+5. **Europa esquecida** (`lugares/europa-esquecida`): primeira leva em prévia, **espera a aprovação de Felipe**.
+6. **Itens:** armas, seis escudos e 26 armaduras já estão **no jogo** na branch `roupas/povos` (que tem a `main` de 23/12 dentro; espera ordem para juntar). Não refazer. Faltam as fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
+
+**Conflitos ao juntar com a `main`** (simulados em 23/12, antes desta atualização): Hrafnvik, arredores de Ukhumar, Aurelia e Europa entravam limpas; `masmorras/mapa`, `roupas/povos`, `lago/revelacao` e `arredores/mapa` conflitam só em documentos. Agora este arquivo também pode conflitar: valha o da `main`. Juntar na `main` só com a ordem de Felipe.
+
+**O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, Lago da Revelação, recriação total), que não podem ir para o repositório público; e a cópia dos saves. Peça esses arquivos a ele.
+
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
 
 ## Como começar
 
-1. Clone o repositório. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
+1. Atualize a sua cópia com `git fetch origin` (ou clone, se não houver) e guarde em commit o que estiver aberto antes de trocar de branch. A `main` tem o jogo; o trabalho mais novo das cidades está em branches, na tabela "Onde está cada frente".
 2. `python3 build.py` monta `index.html` e `mac/app/index.html` a partir de `game-source.html`, `src/v8/*.js` (em ordem alfabética) e `assets/`. Nunca edite os dois `index.html` à mão; em conflito de merge, refaça com o `build.py`.
 3. Para ver e fotografar o jogo sem tocar no app instalado: `ferramentas/foto/LEIA.md`.
 4. As prévias das cidades são páginas em `previas/`, fora do jogo. Abra por um servidor local (`python3 -m http.server`), não por duplo clique.
@@ -38,7 +60,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
-| Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
+| Hrafnvik | a cidade está de pé no jogo, na branch; gente, noite de Boca, sons e portas ainda só na prévia; barcos a Salmoura; rampa de carroça | branch `cidades/hrafnvik-na-ilha`: `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
@@ -55,7 +77,7 @@ O jogo inteiro está em torno de **37%**. Sem contar a recriação total, o mund
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 80% | maré, noite, auditoria |
-| – Hrafnvik | | 55% | em prévia, pesada |
+| – Hrafnvik | | 65% | no jogo, em branch; no limite dos 33 ms vazia; sem gente |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 50% | natação, noite estrelada, bíblia de cor, armas e mãos |
@@ -78,7 +100,9 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Abertura com o lago | `interface/abertura-lago` | juntada na `main` em 23/12, com a fase 7 das telas |
 | Ferrugal | `cidades/ferrugal-montes` | juntada em 22/12, noite; cidade e mina no jogo |
 | Ferrugal, versão paralela encerrada | `cidades/ferrugal-fase3` | só consulta; não juntar |
-| Hrafnvik | `cidades/hrafnvik-na-ilha` | **entrada no jogo começada em 23/12.** Feito: o fiorde, a bancada e a serra cortados na ilha (`16l`, gerado por `ferramentas/hrafnvik.py`), com mar e nado; a planta bate em 98,8% dos pontos da bancada. Falta: descobrir as manchas que flutuam no céu vistas da boca do fiorde, refazer `chao.bin` com a ilha nova, assar a cidade como em Salmoura (hoje 1.291 desenhos), colisão, interiores, gente, estrada até Aurelia e FPS. A prévia da cidade está na `main` |
+| Hrafnvik | `cidades/hrafnvik-na-ilha` | **cidade de pé no jogo (23/12), fora da `main`.** Feito: fiorde, bancada e serra; cidade assada (`assets/hrafnvik-nova/obra.bin`), colisão, câmera de interior, escadas dos pieres, salvar. Uma varredura a pé chega a todas as portas, interiores, armazéns, pieres e à saída da estrada. **Falta para ir à `main`:** peso (3,4 a 4,2 milhões de triângulos e 330 a 420 desenhos por quadro; 77 a 92 ms por quadro em 23/12, com uma cópia do jogo aberta; a meta é 33; o chão já foi aliviado, ver `HRAFNVIK.md`). **Depois:** gente e rotina, noite de Boca, portas que abrem, sons, estrada até Aurelia. Refazer: `python3 ferramentas/servidor.py`, abrir `/previas/hrafnvik/cidade/assar.html`, `python3 ferramentas/hrafnvik.py`, `python3 build.py`; `16l`, `88u` e `88v` são gerados |
+| Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | os quinze lugares no jogo, na branch; **não** juntada; ver "Retomar por aqui" |
+| Interiores de Aurelia | `cidades/aurelia-interiores` | conversa própria aberta em 23/12 |
 | Salmoura | `cidades/salmoura-lacustre` | no jogo desde 23/12; branch já juntado |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar-no-jogo` | **no jogo, nesta branch, desde 23/12; falta juntar na `main`.** Planta em `16m`, obra e gente em `88p2`, assada por `ferramentas/arredores-ukhumar.py` (ver `ferramentas/arredores-ukhumar/LEIA.md`). Treze dos quinze lugares mudaram de posição, porque a ilha nova pôs serra onde estavam; as posições da prévia não valem mais. Quadro medido em 23/12, só um jogo aberto, 1152×648 desenhados, na horta (o ponto mais pesado): mediana de 74 e 87 ms com os arredores, 71 e 62 ms sem; quase toda a diferença é da lavoura. Longe dos 33 ms da meta mesmo sem eles, então a maior parte está fora dos arredores. Falta: som próprio, interiores e o Continuar com o teto de 120 s da branch de Hrafnvik. Fotos em `previas/arredores-ukhumar-no-jogo/` |
@@ -86,6 +110,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Derradeira | `cidades/derradeira-fortificada` | a cidade foi juntada em 22/12; o último commit (`4059849`, peças aquecidas antes de aparecer) juntado em 23/12; falta testar a chegada |
 | Arredores, mapa e estrada Aldermere–Aurelia | `arredores/mapa` | mapa aprovado; travessia de 8,5 km em rascunho 3D: não segura 30 FPS na mata, só percorrida de 100 a 1.700 m, paredão perto dos 1.500 m, sem vídeo; fora do jogo |
 | Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 começada pela cripta de Aldermere; fora do jogo |
+| Europa esquecida | `lugares/europa-esquecida` | primeira leva em prévia; espera Felipe; fora do jogo |
 | Lago da Revelação | `lago/revelacao` | fases 1 a 4 em prévia; será a tela de início; fora do jogo |
 | Consertos | `consertos/fonte-camera-chao` | fonte de Aurelia, câmera da morte e chão ao chegar; a fonte espera Felipe |
 
@@ -97,7 +122,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 
 1. **Concluir a ilha: feito em 23/12**, na `main` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
 2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
-3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
+3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md). Auditoria dos 149 itens, 30 pranchas (`previas/itens/`) e fichas de armas e escudos prontas; vieram da branch `itens/concept`, que ficou sem ser juntada. **Não juntar aquela branch inteira:** ela traz o conserto da fonte de Aurelia, que Felipe mandou deixar para depois. Próximo: ficha das roupas, dos consumíveis e dos diversos.
 
 **Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.
 - Medido no M1 com outra cópia do jogo aberta, em 2880×1800: seis moradores cheios por perto, 22,9 ms por quadro (mediana); os mesmos na malha antiga, 21,4 ms.

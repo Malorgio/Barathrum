@@ -1,0 +1,66 @@
+<!DOCTYPE html><meta charset=utf8><title>Assar Hrafnvik</title>
+<!-- Monta a cidade uma vez e manda para ferramentas/servidor.py o pacote que o jogo carrega (ferramentas/hrafnvik.py).
+     Mesmo formato de Salmoura: cada forma uma vez, e por objeto, em três níveis, a lista de cópias (matriz, sorteio, cor). Não precisa de placa de vídeo. -->
+<script type=module>
+window.LOG=[];addEventListener('error',e=>LOG.push(e.message));addEventListener('unhandledrejection',e=>{LOG.push(String(e.reason&&e.reason.stack||e.reason));window.PRONTO=1;});
+import*as K from'../concept/kit.js';import*as C from'../concept/cidade.js';import*as P from'../concept/planta.js';import*as M from'./medidas.js';import*as Q from'./colisao.js';import*as B from'./pecas.js';import*as LD from'./lod.js';import*as Z from'./luz.js';import*as CH from'./chao.js';import*as AR from'./arvores.js';import*as IN from'./interior.js';
+const{T,V,L}=K,D='../concept/dados/',t0=performance.now(),f32=async n=>new Float32Array(await(await fetch(D+n)).arrayBuffer());
+const[pe,lo,chao]=await Promise.all([f32('perto.bin'),f32('longe.bin'),f32('chao.bin'),K.acervo(D+'modelos.bin')]);P.usa(pe,lo);Q.usaChao(chao);M.prepara();Z.prepara();await IN.objetos('../../../assets/objetos.bin');
+for(const p of K.AC.navio.pt)p.m.color.setRGB(...({ldhull:[.50,.42,.36],quillandcarvings:[.42,.34,.28],ropes:[.5,.45,.4]}[p.mat]||(/shield/.test(p.mat)?[.40,.36,.33]:[.48,.42,.36])));
+{const m=new K.M4();K.gira('corvo',m.makeScale(1/37,1/37,1/37));K.gira('corvo',new K.M4().makeTranslation(0,-K.AC.corvo.B.min.y,0));K.gira('abeto',new K.M4());K.gira('pinheiro',new K.M4());for(const p of K.AC.corvo.pt)p.m.color.setRGB(.35,.36,.4);}
+CH.chao(chao);LD.etiqueta();B.monta();const fora=[...L.values()];L.clear();
+/* objetos: {n nome, p centro, r raio, o opções, n0..2 listas de [geometria, material, itens [q,i], cor longe]} */
+const OBJ=[];const it=(q,i)=>[q,i];
+const caixaDe=its=>{const b=new T.Box3(),v=V(0,0,0);for(const[q,i]of its){const g=q.g;if(!g.boundingSphere)g.computeBoundingSphere();v.copy(g.boundingSphere.center).applyMatrix4(q.m[i]);const r=g.boundingSphere.radius*q.m[i].getMaxScaleOnAxis();b.expandByPoint(v.clone().addScalar(r));b.expandByPoint(v.addScalar(-r));}const s=b.getBoundingSphere(new T.Sphere());return s;};
+const porForma=its=>{const m=new Map();for(const x of its){const k=x[0].g.uuid+x[0].mt.uuid;if(!m.has(k))m.set(k,[]);m.get(k).push(x);}return[...m.values()].map(l=>[l[0][0].g,l[0][0].mt,l]);};
+const CE=new Map();for(const q of fora){const t=q.g.userData.t;q.m.forEach((m,i)=>{const e=m.elements,cp=t==='tufo',S=cp?8:16,k=(cp?'c':t?'t':'x')+Math.floor(e[12]/S)+','+Math.floor(e[14]/S)+(q.mt.name==='veu'?'v':'');if(!CE.has(k))CE.set(k,[]);CE.get(k).push(it(q,i));});}
+/* capim em blocos de 8 m, para só o que está perto levar as nove folhas; longe fica um tufo em três, mais largo, até sumir */
+const tufoLonge=K.memo('tuLonge',()=>{const g=K.tufo(0).clone(),p=g.attributes.position;g.setIndex([...g.index.array].slice(0,18));for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*1.7,p.getY(i)*1.08,p.getZ(i)*1.7);return g;});
+const lv=new Map(),leveDe=(g,c)=>{const k=g.uuid+c.toPrecision(2);if(!lv.has(k))lv.set(k,LD.leve(g,c));return lv.get(k);};
+for(const[k,its]of CE){const s=caixaDe(its),n=[[],[],[]];
+ if(k.endsWith('v')){OBJ.push({nome:'veu',p:s.center,r:s.radius,op:{fixo:1},n:[porForma(its),0,0]});continue;}
+ n[0]=porForma(its);
+ if(k[0]==='c'){const mt=its[0][0].mt;n[1].push([LD.T_.tufo[0](),mt,its]);n[2].push([tufoLonge,mt,its.filter((_,i)=>i%3===0)]);OBJ.push({nome:'capim',p:s.center,r:s.radius,op:{f:.6,ate:42},n});continue;}
+ if(k[0]==='t'){const m=new Map();for(const x of its){const a=x[0].g.userData.t+'|'+x[0].mt.uuid;if(!m.has(a))m.set(a,[]);m.get(a).push(x);}
+  for(const l of m.values()){const q=l[0][0],[a,b]=LD.T_[q.g.userData.t],cl=Z.corLonge[q.mt.name];n[1].push([a(),q.mt,l]);if(b){const g=LD.grossas(l);n[2].push(cl?[b(),K.mat('longe'),g,cl]:[b(),q.mt,g]);}}}
+ else for(const[g,mt,l]of n[0]){const tr=(g.index?g.index.count:g.attributes.position.count)/3,es=l[0][0].m[l[0][1]].getMaxScaleOnAxis();let a=g,b=g;if(tr>400&&mt.name!=='brilho'&&!g.groups.length&&!(mt.alphaTest>0)){const x=leveDe(g,.07/es),y=leveDe(g,.17/es);if(x.index.count/3<tr*.75)a=b=x;if(y.index.count<x.index.count*.75&&y.index.count>30)b=y;}
+  if(!g.boundingSphere)g.computeBoundingSphere();n[1].push([a,mt,l]);if(g.boundingSphere.radius*es>.45)n[2].push([b,mt,l]);}
+ OBJ.push({nome:k[0]==='t'?'peças':'talha',p:s.center,r:s.radius,op:{},n});}
+/* chão em blocos: 1 m perto, 4 m longe; rocha em folhas. O terceiro canal diz se o bloco é folha (não se desmancha na borda) */
+/* a grade de 4 m vai 14 m por baixo da cidade: tapa as frestas entre o terreno e as folhas de rocha *//* o recorte por pixel (discard) custa caro na placa: só a borda fica com ele, o miolo vai noutro material */
+const MIO=new Map(),miolo=m=>{let q=MIO.get(m);if(!q){MIO.set(m,q=m.clone());q.name=m.name;q.userData={miolo:1};}return q;};
+const parte=g=>{const p=g.attributes.position,c=g.attributes.aC,I=g.index,n=I?I.count:p.count,L=[[],[]];for(let t=0;t<n;t+=3){let bo=0,fo=[0,0,0,0];for(let j=0;j<3;j++){const v=I?I.getX(t+j):t+j,x=p.getX(v),z=p.getZ(v),b=c.getZ(v);if(b<.5){if(x<-154||x>258||z<-190||z>22)bo=1;}else if(b>2){const f=[x<-158,x>262,z<-194,z>26];f.forEach((q,i)=>{if(q){bo=1;fo[i]++;}});}}if(fo.some(q=>q===3))continue;for(let j=0;j<3;j++)L[bo].push(I?I.getX(t+j):t+j);}
+ return L.map(l=>{if(!l.length)return null;const mp=new Map(),vs=[],ix=l.map(v=>{let k=mp.get(v);if(k===undefined){mp.set(v,k=vs.length);vs.push(v);}return k;}),h=new T.BufferGeometry();for(const k in g.attributes){const a=g.attributes[k],w=a.itemSize,o=new Float32Array(vs.length*w);vs.forEach((v,i)=>{for(let d=0;d<w;d++)o[i*w+d]=a.getComponent(v,d);});h.setAttribute(k,new T.BufferAttribute(o,w));}h.setIndex(new T.BufferAttribute(new Uint32Array(ix),1));return h;});};
+for(const b of CH.BL){if(b.k===2||b.k===1&&(b.c.x+b.r<-168||b.c.x-b.r>272||b.c.z+b.r<-204||b.c.z-b.r>36))continue;const f=(m,saia)=>{const g=m.geometry,c=g.attributes.aC;if(b.k)for(let i=0;i<c.count;i++)c.setZ(i,b.k===1?3:1);return(m.material.name==='chao'?parte(g).map((h,i)=>h&&[h,i?m.material:miolo(m.material)]).filter(Boolean):[[g,m.material]]).map(([h,q])=>[h,q,[[{g:h,mt:q,m:[new T.Matrix4()],r:[0],c:[1,1,1]},0]]]);};OBJ.push({nome:b.k===1?'fundo':'chão',p:b.c,r:b.r,op:{f:b.k===0||b.k===5?4:9},n:[f(b.p),b.l?f(b.l):0,b.l?1:0]});}
+/* abetos plantados entre as casas; os da encosta ficam com a mata da ilha */
+{const m=new Map();for(const[k,x,y,z,h,ry]of AR.L){if(k!=='abeto'||x<-126||x>214||z<-128||P.fio(x,z)[1]>0)continue;const q=K.AC[k],s=h/(q.B.max.y-q.B.min.y),M4=new T.Matrix4().compose(V(x,y-.3,z),new T.Quaternion().setFromEuler(new T.Euler(0,ry,0)),V(s,s,s)),c=Math.floor(x/32)+','+Math.floor(z/32);if(!m.has(c))m.set(c,[]);m.get(c).push(M4);}
+ for(const l of m.values()){const n=K.AC.abeto.pt.map(p=>{p.m.color.setRGB(.42,.50,.42);p.m.alphaTest=.4;p.m.transparent=false;p.m.side=T.DoubleSide;const q={g:p.g,mt:p.m,m:l,r:l.map(()=>.5),c:l.flatMap(()=>[1,1,1])};return[p.g,p.m,l.map((_,i)=>[q,i])];}),s=caixaDe(n[0][2]);/* o tronco tem 5,8 mil triângulos: de meia distância em diante vai a versão leve */
+  const tr=(c)=>n.map(([g,m,its])=>{if(m.alphaTest>0&&!/bark/.test(m.name))return[g,m,its];const x=leveDe(g,c/its[0][0].m[0].getMaxScaleOnAxis());return x.index.count<(g.index?g.index.count:g.attributes.position.count)*.75?[x,m,its]:[g,m,its];});
+  OBJ.push({nome:'abeto',p:s.center,r:s.radius,op:{},n:[n,tr(.10),tr(.24)]});}}
+/* interiores: um objeto por casa, só perto; folha de porta aberta */
+const LI=[];const G_=[];LD.GANCHO.f=q=>{G_.push(q);return[{matrix:new T.Matrix4(),matrixWorld:new T.Matrix4()}];};IN.monta();
+const pega=(q,ex)=>q.flatMap(x=>{if(ex)x.m=x.m.map(m=>ex.clone().multiply(m));return x.m.map((_,i)=>[x,i]);});
+M.CASAS.forEach((c,i)=>{const a=pega(G_[i*2]),s=caixaDe(a),[X,Zz]=M.de(c,c.porta-c.lp/2,c.wz(c.porta)+.12);OBJ.push({nome:'dentro',p:s.center,r:s.radius,op:{ate:9,fixo:1},n:[porForma(a),0,0]});
+ const f=pega(G_[i*2+1],new T.Matrix4().makeTranslation(X,c.y,Zz).multiply(new T.Matrix4().makeRotationY(c.a+1.5)));{const s=caixaDe(f);OBJ.push({nome:'folha',p:s.center,r:s.radius,op:{ate:70,fixo:1},n:[porForma(f),0,0]});}});
+{const a=pega(G_[M.CASAS.length*2]),s=caixaDe(a);OBJ.push({nome:'dentro',p:s.center,r:s.radius,op:{ate:9,fixo:1},n:[porForma(a),0,0]});}
+IN.CASAS_.forEach(h=>h.l.forEach(l=>LI.push([l[0],l[1],l[2],l[3],'casa'])));
+/* ================= PACOTE ================= */
+const uso=new Map();for(const o of OBJ)for(const n of o.n)if(typeof n==='object')for(const[g,,l]of n)uso.set(g,(uso.get(g)||0)+l.length);
+const GE=new Map(),ME=new Map(),gs=[],ms=[],img=[];const gi=g=>{let i=GE.get(g);if(i===undefined){GE.set(g,i=gs.length);gs.push(g);}return i;};
+const foto=async(t,q,w=512)=>{if(!t||!t.image)return -1;const i=t.image,k=Math.min(1,w/Math.max(i.width,i.height)),c=new OffscreenCanvas(Math.round(i.width*k),Math.round(i.height*k));c.getContext('2d').drawImage(i,0,0,c.width,c.height);img.push(new Uint8Array(await(await c.convertToBlob({type:q?'image/png':'image/jpeg',quality:.86})).arrayBuffer()));return img.length-1;};
+const veuNome=new Map();for(const k in K.VEUS)veuNome.set(K.veu(k,''),k);
+const mi=async m=>{let i=ME.get(m);if(i!==undefined)return i;ME.set(m,i=ms.length);const d={n:m.name,lado:m.side};ms.push(d);if(veuNome.has(m)){d.k=1;d.veu=veuNome.get(m);}else if(K.MATS[m.name]&&!m.map){d.k=1;d.uv=m.defines&&m.defines.UVM?1:0;if(m.userData.miolo)d.mio=1;}else{const c=x=>x&&x.toArray().map(v=>+v.toFixed(4));Object.assign(d,{tipo:m.type,cor:c(m.color),em:c(m.emissive),ei:m.emissiveIntensity,ro:m.roughness,me:m.metalness,op:m.opacity,tr:m.transparent,at:m.alphaTest,dw:m.depthWrite,map:await foto(m.map,m.alphaTest>0),nor:await foto(m.normalMap,0,256),fl:m.map?m.map.flipY:0});}return i;};
+const objs=[],MA=[],RR=[],CC=[],MOLA={};
+for(const o of OBJ){const e={n:o.nome,p:o.p.toArray().map(v=>+v.toFixed(3)),r:+o.r.toFixed(2),o:o.op,L:[]};for(const n of o.n){if(typeof n==='number'){e.L.push(n);continue;}const l=[];for(const[g,mt,its,cl]of n){if(!its.length)continue;l.push([gi(g),await mi(mt),MA.length,its.length]);const tri=(g.index?g.index.count:g.attributes.position.count)/3*its.length,kk=o.nome+' '+e.L.length;MOLA[kk]=(MOLA[kk]||0)+tri;for(const[q,i]of its){MA.push(q.m[i].elements);RR.push(q.r[i]);if(cl)CC.push(...cl(q.r[i]));else CC.push(q.c[i*3],q.c[i*3+1],q.c[i*3+2]);}}e.L.push(l);}objs.push(e);}
+const partes=[];const poe=a=>{const b=new Uint8Array(a.buffer,a.byteOffset,a.byteLength),w=a.BYTES_PER_ELEMENT,n=a.length,o=new Uint8Array(b.length);let q=0;for(let y=0;y<w;y++)for(let i=0;i<n;i++)o[q++]=b[i*w+y];partes.push(o);};
+let VT=0,IT=0;const G=[];for(const g of gs){const a=g.attributes,n=a.position.count,I=g.index?g.index.count:0;G.push({V:n,I,c:a.aC?1:0,u:uso.get(g)===1||uso.get(g)<=24&&uso.get(g)*n<=60000?1:0,uv:a.uv?1:0});VT+=n;IT+=I;}
+const p=new Float32Array(VT*3),nn=new Int8Array(VT*3),u=new Float32Array(VT*2),c=new Float32Array(G.reduce((s,g)=>s+(g.c?g.V*3:0),0)),ix=new Uint32Array(IT);{let v=0,i=0,k=0;gs.forEach((g,j)=>{const a=g.attributes,q=G[j];if(!a.normal)g.computeVertexNormals();for(let e=0;e<q.V;e++){for(let d=0;d<3;d++){p[(v+e)*3+d]=Math.round(a.position.getComponent(e,d)*4096)/4096;nn[(v+e)*3+d]=Math.round(g.attributes.normal.getComponent(e,d)*127);if(q.c)c[k++]=Math.round(a.aC.getComponent(e,d)*255)/255;}if(q.uv){u[(v+e)*2]=Math.round(a.uv.getX(e)*4096)/4096;u[(v+e)*2+1]=Math.round(a.uv.getY(e)*4096)/4096;}}if(q.I)ix.set(g.index.array,i);v+=q.V;i+=q.I;});}
+const N=MA.length,m=new Float32Array(N*12),r=new Uint8Array(N),cc=new Uint8Array(N*3);let cmax=0;for(const x of CC)cmax=Math.max(cmax,x);const pl=[0,1,2,4,5,6,8,9,10,12,13,14];for(let i=0;i<N;i++){for(let d=0;d<12;d++){const x=MA[i][pl[d]];m[d*N+i]=d>8?Math.round(x*1024)/1024:Math.round(x*16384)/16384;}r[i]=Math.round(Math.min(1,Math.max(0,RR[i]))*255);for(let d=0;d<3;d++)cc[i*3+d]=Math.round(CC[i*3+d]/cmax*255);}
+[p,nn,u,c,ix,m,r,cc].forEach(poe);const bruto=new Uint8Array(partes.reduce((s,x)=>s+x.length,0));{let q=0;for(const x of partes){bruto.set(x,q);q+=x.length;}}
+const GZ=new Uint8Array(await new Response(new Blob([bruto]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+const FM={};for(const q of ms)if(q.k&&!q.veu){const d=K.MATS[q.n];FM[q.n]={r:d.r,m:d.m||0,d:d.dupla?1:0,t:[],g:d.g};}
+const H={F:FM,TX:K.TX+K.CFG.tx,VEUS:K.VEUS,V:VT,I:IT,C:c.length,N,cmax,G:G.map(g=>[g.V,g.I,g.c,g.u,g.uv]),M:ms,O:objs,img:img.map(x=>x.length),luz:C.LUZES.map(l=>l.map(x=>+(+x).toFixed(2))).concat(LI),gz:GZ.length};
+const hj=new TextEncoder().encode(JSON.stringify(H)),cb=new Uint8Array(4);new DataView(cb.buffer).setUint32(0,hj.length,true);
+await fetch('/salva/hrafnvik.bin',{method:'POST',body:new Blob([cb,hj,GZ,...img])});
+window.RESUMO={N,V:VT,geos:gs.length,uni:G.filter(g=>g.u).length,mats:ms.map(q=>q.n+(q.veu||'')+(q.k?'':'!')).join(','),objs:objs.length,imgKB:img.reduce((s,x)=>s+x.length,0)>>10,brutoMB:+(bruto.length/1e6).toFixed(1),gzMB:+(GZ.length/1e6).toFixed(2),cabKB:hj.length>>10,cmax,luz:H.luz.length,tri:Object.fromEntries(Object.entries(MOLA).map(([k,v])=>[k,Math.round(v)])),s:+((performance.now()-t0)/1000).toFixed(1),err:LOG};window.PRONTO=1;
+</script>
