@@ -1,6 +1,6 @@
 # Masmorras, fase 1
 
-Proposta. Nada daqui entra no jogo antes do sim de Felipe. Texto e regras em `docs/MASMORRAS.md`.
+Aprovada por Felipe em 23/12/2026; a fase 2 constrói a cripta, ainda em prévia. Nada daqui está no jogo. Texto e regras em `docs/MASMORRAS.md`.
 
 - `masmorras.json`: as quinze fichas e os lugares que já existem. É a fonte; depois de mudar, rode `python3 previas/masmorras/ferramentas/documento.py`.
 - `cripta.js`: todas as medidas da cripta. Planta e corte leem daqui; `mede()` dá caminho, desnível e degraus.

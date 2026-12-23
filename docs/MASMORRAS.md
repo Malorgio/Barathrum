@@ -1,6 +1,6 @@
 # As masmorras da ilha
 
-**Fase 1, em prévia (22/12/2026). Espera Felipe. Nada daqui está no jogo.**
+**Fase 1 aprovada por Felipe em 23/12/2026. Fase 2 começada: a cripta de Aldermere em 3D, em prévia. Nada daqui está no jogo.**
 
 Imagens em `previas/masmorras/`: `1-mapa.jpg`, `2-quadro.jpg`, `3-cripta-planta.jpg`, `4-cripta-corte.jpg`, `5-cripta-concept.jpg`. Como refazer: `previas/masmorras/LEIA.md`.
 
@@ -329,9 +329,17 @@ O concept é uma imagem parada, calculada raio a raio com estas medidas. Não é
 
 | Fase | O que entra | Estado |
 |---|---|---|
-| 1 | Mapa, fichas, planta, corte e concept da cripta | Em prévia, espera Felipe |
-| 2 | Uma prova por bioma, nesta ordem: cripta, mina, catacumba, igreja afogada, templo, gruta de maré, prisão | Não começada |
+| 1 | Mapa, fichas, planta, corte e concept da cripta | Aprovada em 23/12 |
+| 2 | Uma prova por bioma, nesta ordem: cripta, mina, catacumba, igreja afogada, templo, gruta de maré, prisão | Cripta começada em 23/12, ainda sem modelo; as outras não começadas |
 | 3 | Travessia inteira em vídeo | Não começada |
 | 4 | Auditoria com veto | Não começada |
+
+### Fase 2, a cripta: o que falta
+
+1. Modelar em `previas/masmorras/cripta/`, com as medidas de `previas/masmorras/cripta.js`. A base a reaproveitar é a do trecho de Ferrugal: `previas/ferrugal/trecho/kit.js` (pedra, madeira, ferro) e `fundo.js` (zona fechada, colisão, lamparinas).
+2. Texturas, água da galeria, luz com dono e escuro onde não há dono.
+3. Andar com colisão, os três atalhos e a água na cintura.
+4. Conferir a pé, fotografar e medir FPS no M1.
+5. Prévia aprovada por Felipe antes de qualquer coisa entrar no jogo.
 
 Alvo de desempenho da fase 2: 30 FPS firmes no MacBook Air M1, medidos. Nada foi medido ainda.

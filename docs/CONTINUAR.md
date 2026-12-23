@@ -42,7 +42,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
-| Masmorras | o mapa das quinze e a proposta da cripta de Aldermere, fase 1 | branch `masmorras/mapa`: `MASMORRAS.md`, `previas/masmorras/` |
+| Masmorras | nada agora: fase 1 aprovada em 23/12; a próxima decisão é a prévia 3D da cripta | branch `masmorras/mapa`: `MASMORRAS.md`, `previas/masmorras/` |
 
 ## Quanto falta para o jogo pronto (estimativa de 22/12, 23h59)
 
@@ -80,7 +80,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 | Derradeira | `cidades/derradeira-fortificada` | juntada em 22/12, noite |
 | Arredores de Aldermere | `arredores/aldermere` | prévia aprovada em 22/12; fora do jogo |
 | Arredores de Ukhumar | `arredores/ukhumar` (contém a de Aldermere) | prévia aprovada em 22/12; fora do jogo |
-| Masmorras | `masmorras/mapa` | fase 1 em prévia, espera Felipe; fora do jogo |
+| Masmorras | `masmorras/mapa` | fase 1 aprovada em 23/12; fase 2 (cripta em 3D) começada, em prévia; fora do jogo |
 
 **Próximo nos arredores:** Ferrugal, depois Derradeira, Salmoura e Hrafnvik. Partir de `arredores/ukhumar`; fichas em `docs/ARREDORES.md` e `previas/arredores-mapa/arredores.json`, e o modo de fazer em `previas/arredores-ukhumar/LEIA.md`.
 
@@ -148,9 +148,9 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
 11. **Título de lugar:** resolvido em 22/12 pela fila única (dois lugares seguidos, só o segundo aparece).
 12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
-13. **Masmorras ([MASMORRAS.md](MASMORRAS.md)), branch `masmorras/mapa`:** a fase 1 é só prévia e **para aqui até o sim de Felipe**, mesmo com a aprovação automática das outras frentes.
+13. **Masmorras ([MASMORRAS.md](MASMORRAS.md)), branch `masmorras/mapa`:** fase 1 **aprovada por Felipe em 23/12**; a fase 2 começou pela cripta de Aldermere. A lista do que falta está em `MASMORRAS.md`, "Fase 2, a cripta".
    - **Feito:** quinze masmorras no relevo que o jogo lê, ficha de cada uma, planta, corte e concept da cripta de Aldermere. Tudo em `previas/masmorras/`; como refazer, no `LEIA.md` de lá.
-   - **Depois do sim, fase 2:** construir a cripta em prévia, a partir de `previas/masmorras/cripta.js`. Ela se encaixa na igreja nova e no mausoléu dos arredores, que ainda não estão no jogo.
+   - **Fase 2, em andamento:** construir a cripta em prévia, a partir de `previas/masmorras/cripta.js`. Ela se encaixa na igreja nova e no mausoléu dos arredores, que ainda não estão no jogo.
    - **Conferir na fase 2:** a folga de 0,6 m entre a abóbada velha e a cripta alta, e o FPS no M1. Nada foi medido.
    - **Decisões que vêm depois:** maré só da gruta (12), água com nível próprio (3, 8 e 9) e o lugar da cisterna dentro de Aurelia (6).
 
