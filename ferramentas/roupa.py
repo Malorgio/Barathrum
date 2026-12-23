@@ -2,7 +2,7 @@
 Uso: python3 -I ferramentas/roupa.py DATA_DO_MAKEHUMAN PASTA_DAS_PECAS PASTA_PELOS SAIDA"""
 import glob,json,os,re,struct,subprocess,sys
 D,R,C,O=sys.argv[1:5];os.makedirs(O+'/tex',exist_ok=True)
-PECAS={'tunica':'rehmanpolanski_viking_tunic','calcaLa':'toigo_wool_pants','bota':'punkduck_medieval_boots','vestido':'punkduck_medieval_dress','avental':'elvs_ladies_apron','habito':'donitz_monk_robe','capuz':'donitz_monk_robe_hood','capuzBaixo':'donitz_monk_robe_hood_down','gorro':'mindfront_knitted_hat_01'}
+PECAS={'tunica':'rehmanpolanski_viking_tunic','calcaLa':'toigo_wool_pants','bota':'punkduck_medieval_boots','vestido':'punkduck_medieval_dress','avental':'elvs_ladies_apron','habito':'donitz_monk_robe','capuz':'donitz_monk_robe_hood','capuzBaixo':'donitz_monk_robe_hood_down','gorro':'mindfront_knitted_hat_01','saia':'toigo_long_full_skirt','bufante':'toigo_harem_pants','luva':'toigo_gloves_medium','gorroPele':'mindfront_sherpa_hat','botaPele':'punkduck_winter_boots'}
 V=[];VT=[];G={}
 g=''
 for l in open(D+'/3dobjs/base.obj'):
@@ -87,12 +87,13 @@ TX={}
 for k,d in PECAS.items():
     cl=glob.glob(f'{R}/{d}/*.mhclo')[0];A,sc,dl,ob=mhclo(cl);n,uv,F=obj(f'{R}/{d}/{ob}');assert n==len(A),(k,n,len(A))
     t=dict(re.findall(r'^(diffuseTexture|normalmapTexture)\s+(\S+)',open(glob.glob(f'{R}/{d}/*.mhmat')[0]).read(),re.M));tx={}
-    for a,b in(('diffuseTexture','c'),('normalmapTexture','n')):
+    for a,b in(('diffuseTexture','c'),):
+        if k not in('bota','vestido','botaPele','gorroPele'):continue
         if a in t and os.path.exists(f'{R}/{d}/{os.path.basename(t[a])}'):
             rec=k in('avental','touca','blusa');fo='png' if rec and b=='c' else 'jpeg';s=f'{k}-{b}.{"png" if fo=="png" else "jpg"}';subprocess.run(['sips','-Z','1024','-s','format',fo,f'{R}/{d}/{os.path.basename(t[a])}','--out',f'{O}/tex/{s}'],check=True,capture_output=True);tx[b]=s
     for s in 'hm':malha(f'{k}:{s}',veste(A,sc,CORPO[s]),uv,F,{'esc':sorted(dl) if s=='h' else [],'tx':tx})
     print(k,n,len(F),tx,len(dl))
-for k in('short02','eyebrow001'):
+for k in('short02','ponytail01','eyebrow001'):
     q=glob.glob(f'{C}/**/{k}.mhclo',recursive=True)
     if q:
         A,sc,dl,ob=mhclo(q[0]);n,uv,F=obj(os.path.dirname(q[0])+'/'+ob)

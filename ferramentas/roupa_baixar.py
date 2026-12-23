@@ -11,7 +11,7 @@ class R(io.RawIOBase):
     def readinto(s,b):
         if s.p>=s.n:return 0
         e=min(s.n,s.p+len(b))-1;d=u.urlopen(u.Request(s.url,headers={'User-Agent':'asset-fetch/1.0','Range':f'bytes={s.p}-{e}'}),timeout=60);assert d.status==206;d=d.read();b[:len(d)]=d;s.p+=len(d);s.tot+=len(d);return len(d)
-L={'suits02/suits02_cc0':['viking_tunic','monk_robe','monk_robe_hood','monk_robe_hood_down'],'dress03/dress03_cc-by':['punkduck_medieval_dress'],'dress02/dress02_cc-by':['elvs_ladies_apron'],'shoes03/shoes03_ccby':['punkduck_medieval_boots'],'pants01/pants01_cc0':['toigo_wool_pants'],'hats03/hats03_cc-by':['mindfront_knitted_hat_01']}
+L={'suits02/suits02_cc0':['viking_tunic','monk_robe','monk_robe_hood','monk_robe_hood_down'],'dress03/dress03_cc-by':['punkduck_medieval_dress'],'dress02/dress02_cc-by':['elvs_ladies_apron'],'shoes03/shoes03_ccby':['punkduck_medieval_boots','punkduck_winter_boots'],'pants01/pants01_cc0':['toigo_wool_pants','toigo_harem_pants'],'hats03/hats03_cc-by':['mindfront_knitted_hat_01','mindfront_sherpa_hat'],'skirts01/skirts01_cc0':['toigo_long_full_skirt'],'gloves01/gloves01_cc0':['toigo_gloves_medium']}
 def f(k):
     r=R(B+k+'.zip');z=zipfile.ZipFile(io.BufferedReader(r,1<<20));o=[]
     for i in z.infolist():

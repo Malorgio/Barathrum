@@ -244,11 +244,12 @@ Aurelia romana, no jogo desde 22-12-2026 (o guarda, só na prancha):
 
 Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/assetpacks.html), usadas pelo molde, com tecido trocado e forma alterada:
 
-- CC0: `viking_tunic` (Rehman Polanski), `wool_pants` (Margaret Toigo), `monk_robe`, `monk_robe_hood` e `monk_robe_hood_down` (Donitz).
-- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): `medieval_dress` e `medieval_boots` (punkduck), `knitted_hat_01` (Mindfront).
+- CC0: `viking_tunic` (Rehman Polanski), `wool_pants`, `harem_pants`, `long_full_skirt` e `gloves_medium` (Margaret Toigo, MRT), `monk_robe`, `monk_robe_hood` e `monk_robe_hood_down` (Donitz).
+- [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): `medieval_dress` e `medieval_boots` (punkduck), `knitted_hat_01` e `sherpa_hat` (Mindfront).
+- [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `winter_boots` (punkduck).
 - CC BY: `ladies_apron` (Elvaerwyn).
 
-Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_wool_herringbone`, `brown_leather`.
+Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_wool_herringbone`, `brown_leather`, `curly_teddy_natural`.
 
 ### Plantas de areia e de gelo da ilha (CC0, via Poly Haven)
 
