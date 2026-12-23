@@ -12,6 +12,8 @@ Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São s
 | Salmoura | a do Sal | a do lago |
 | Hrafnvik | a dos Corvos | cidade nova |
 
+**Proposta de 23/12, à espera de Felipe:** "Vila do Nevoeiro" deixa de ser alcunha de Aldermere e passa a ser um lugar próprio, a vila do cruzamento, com o mosteiro dos escribas de Cuthbert. Aldermere não sai do lugar e ganharia a alcunha "a das Torres". Até ele decidir, vale a tabela acima. Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
+
 - **Basílica de Aurelia:** era a Casa dos Selos. Os sete selos das guildas continuam dentro dela: selo é elemento da cidade, não o nome dela.
 - **Círculo Ancestral:** era Stonerange. **Igreja de St. Cuthbert:** era Catedral Sitiada.
 - "A vila", em minúscula e na fala do povo, continua: é nome popular.

@@ -137,6 +137,10 @@ Em `previas/vila-nevoeiro/rua/tex/`, todas de [Poly Haven](https://polyhaven.com
 - [rock_wall_08](https://polyhaven.com/a/rock_wall_08)
 - [brown_mud_leaves_01](https://polyhaven.com/a/brown_mud_leaves_01)
 
+## Prévia da Vila do Nevoeiro e do mosteiro
+
+`previas/nevoeiro-mosteiro/` não traz textura nova. Reaproveita, por caminho relativo, arquivos já creditados aqui, todos Poly Haven, CC0: os de Ferrugal (`previas/ferrugal/trecho/tex/`), `riet_01` de Salmoura, `sandstone_blocks_05`, `sandstone_blocks_08` e `rough_plaster_brick_04` de Aurelia, e o chão, o ramo e a casca da ilha (`assets/ilha/`). O tecido das bancas e a folha das árvores são desenhados por código. As pessoas são os corpos da prévia de Ferrugal, só para escala.
+
 ## Corpo, rosto e expressões
 
 Base humana, formas de idade, sexo e peso, traços de rosto e unidades de expressão do [MakeHuman](https://github.com/makehumancommunity/makehuman), liberadas em CC0 1.0 (`LICENSE.ASSETS.md` do repositório). Reduzidas e convertidas por `ferramentas/corpo.py`. Barba, roupa, cor e combinação das expressões são do Barathrum.

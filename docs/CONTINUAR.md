@@ -34,6 +34,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada) | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
+| Vila do Nevoeiro e mosteiro | o ponto no mapa (x −4000, z 320) e a alcunha nova de Aldermere, recomendada "a das Torres" | branch `cidades/nevoeiro-mosteiro`: `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
@@ -70,6 +71,7 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 
 | Frente | Branch | Estado |
 |---|---|---|
+| Vila do Nevoeiro e mosteiro | `cidades/nevoeiro-mosteiro` | fases 1 e 2 em prévia, 23/12; **não** juntada; fora do jogo; FPS não medido |
 | Telas, fase 8 | `interface/telas-fase8` | na `main` desde 23/12 |
 | Roupa dos povos | `roupas/povos` | fase 1 feita: sete pranchas, em prévia; **não** juntada |
 | **Ilha: estradas, ponte, plantas** | `ilha/estradas` (contém `interface/afogado`) | na `main` desde 23/12 |
