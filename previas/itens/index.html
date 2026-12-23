@@ -2,11 +2,11 @@
 @font-face{font-family:Cinzel;src:url(fontes/cinzel.woff2)}@font-face{font-family:Alegreya;src:url(fontes/alegreya.woff2)}
 body{margin:0;background:#2a2621}#p{width:1600px;box-sizing:border-box;padding:56px 56px 44px;background:radial-gradient(ellipse at 40% 20%,#5d564b 0,#474139 45%,#312c26 100%);color:#e6dcc6;font-family:Alegreya,serif}
 h1{font:400 44px/1 Cinzel,serif;letter-spacing:.06em;margin:0}h2{font:400 21px/1.35 Alegreya;color:#b9ab8d;margin:10px 0 30px}
-#g{display:grid;gap:26px 22px}.c{display:flex;flex-direction:column;justify-content:flex-end}.c img{width:100%;display:block}.c b{font:400 21px/1.15 Cinzel;letter-spacing:.02em;margin-top:8px;color:#efe6d2}.c span{font-size:17.5px;line-height:1.25;color:#bdb095;margin-top:4px;min-height:44px}</style>
+#g{display:grid;gap:26px 22px}.c{display:flex;flex-direction:column;justify-content:flex-end}.c img{width:100%;display:block;-webkit-mask-image:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000),linear-gradient(#0000,#000 6%,#000 94%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}.c b{font:400 21px/1.15 Cinzel;letter-spacing:.02em;margin-top:8px;color:#efe6d2}.c span{font-size:17.5px;line-height:1.25;color:#bdb095;margin-top:4px;min-height:44px}</style>
 <div id=p><h1></h1><h2></h2><div id=g></div></div>
 <script type=module>
-import {retrato} from './motor.js';import {FOLHAS} from './folhas.js';
-const q=new URLSearchParams(location.search),F=FOLHAS[q.get('f')||'01'],$=s=>document.querySelector(s);$('h1').textContent=F.t;$('h2').textContent=F.s;$('#g').style.gridTemplateColumns=`repeat(${F.c},1fr)`;const w=Math.floor((1488-22*(F.c-1))/F.c),h=Math.round(w*F.a);const er=[];
-for(const it of F.i){const d=document.createElement('div');d.className='c';let u='';try{u=retrato(it,w,h);}catch(e){er.push(it.n+': '+e.message);}d.innerHTML=`<img src="${u}"><b></b><span></span>`;d.children[1].textContent=it.n;d.children[2].textContent=it.d;$('#g').append(d);await new Promise(r=>setTimeout(r,0));}
+import {retrato,fotosProntas,amostras} from './motor.js';import {FOLHAS} from './folhas.js';
+const q=new URLSearchParams(location.search),F=FOLHAS[q.get('f')||'01'],$=s=>document.querySelector(s);$('h1').textContent=F.t;$('h2').textContent=F.s;$('#g').style.gridTemplateColumns=`repeat(${F.c},1fr)`;const w=Math.floor((1488-22*(F.c-1))/F.c),h=Math.round(w*F.a);const er=[];await fotosProntas;if(q.has('n'))amostras(+q.get('n'));let so=(q.get('so')||'').split(',').filter(Boolean);
+for(const it of F.i){if(so.length&&!so.some(x=>it.n.includes(x)))continue;const d=document.createElement('div');d.className='c';let u='';try{u=retrato(it,w,h);}catch(e){er.push(it.n+': '+e.message);}d.innerHTML=`<img src="${u}"><b></b><span></span>`;d.children[1].textContent=it.n;d.children[2].textContent=it.d;$('#g').append(d);await new Promise(r=>setTimeout(r,0));}
 await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)));window.pronto=er;
 </script>

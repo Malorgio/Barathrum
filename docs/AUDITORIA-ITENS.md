@@ -4,7 +4,7 @@
 
 **149 itens no jogo hoje:** 11 a manter, 101 a remodelar, 21 a substituir e 16 a remover. Fora da conta: três objetos de missão (chave do sacristão, erva amarga, badalo).
 
-**Concept:** 283 objetos em 29 pranchas, em `previas/itens/folhas/`. Nada disso entrou no jogo.
+**Concept:** 283 objetos em 30 pranchas, em `previas/itens/folhas/`. Nada disso entrou no jogo.
 
 ## O que a auditoria achou
 
@@ -202,8 +202,8 @@ Hoje não são itens: trocam por tecla, de graça, sem peso nem desgaste. Têm d
 
 ## O que as pranchas ainda não têm
 
-- Os quatro estados de desgaste de cada item, a versão de cada cidade e a vista em primeira pessoa.
+- Os quatro estados de desgaste dos demais itens (prontos para espada, machado e adaga, na prancha 30), a versão de cada cidade e a vista em primeira pessoa.
 - Ficha completa: peso, ruído, preço, quem compra e quem repara.
 - Prancha própria para garrafa quebrada, corrente, gorjal, gorro, cachecol, peles, mochila, alforje e cogumelo.
 - **Custo no M1: não medido.** As peças da prancha são de alta resolução e não servem ao jogo como estão; cada uma precisa de versão reduzida e textura assada.
-- Sons: nenhum baixado. O material das pranchas é calculado por ponto; no jogo, entra textura em foto CC0, como manda a regra.
+- Sons: nenhum baixado. O detalhe das matérias vem de foto CC0; a cor de base e a trama da malha são calculadas, e no jogo entram assadas em textura.
