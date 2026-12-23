@@ -1,0 +1,39 @@
+       9021 m² alcançados a pé desde a estrada
+ok    portas de casa: 40 de 40
+ok    varanda, diante da porta: 40 de 40
+ok    porta dos armazéns, capela e farol: 5 de 5
+ok    frente de cada banca do mercado: 12 de 12
+ok    plataformas: 5 de 5
+ok    escadas até a água: 6 de 6
+ok    tanques da salina, pelo dique: 39 de 39
+ok    ruas sem trecho entupido: 23 ruas
+ok    crista de cada ponte: 10 de 10 
+TUDO PASSOU (29 s)
+ok    corrida contra barreira a 30 quadros/s: 3000 corridas, 0 furos; paradas: peça 9434, beira 26330, obra 7290, parede 4300, queda 1094, alto 1949, guarda-corpo 1336
+ok    corrida contra barreira a 8 quadros/s (engasgo): 3000 corridas, 0 furos; paradas: beira 7216, peça 2552, alto 653, queda 259, parede 1021, obra 1829, guarda-corpo 280
+TUDO PASSOU (52 s)
+8 investidas, 0 saídas
+TUDO PASSOU (16 s)
+ok    barco de pesca por todo o Canal do Sino: 161 m, sem encostar
+ok    barco de pesca por todo o Canal do Sal: 126 m, sem encostar
+ok    canoa por todo o Canal das Redes: 92 m, sem encostar
+ok    canoa por todo o Beco d’Água: 50 m, sem encostar
+ok    canoa por todo o Beco das Velas: 86 m, sem encostar
+ok    barco solto nos cinco canais: 525 saídas, 0 furos; paradas: casco 20879, margem 64499, ponte baixa 370
+ok    barcos amarrados sem se atravessar: 40 barcos
+TUDO PASSOU (15 s)
+ma a 2.85 m
+ok    barco solto contra margem, casco e ponte: 260 saídas, 0 furos; paradas: casco 18006, margem 30032
+TUDO PASSOU (10 s)
+ok    câmera do barco sob as dez pontes: 2293 posições, 0 dentro de algo ; braço mais curto 0.9 m; maior salto 4.4 m por 15 cm
+TUDO PASSOU (8 s)
+or 15 cm (o jogo tem de amaciar)
+TUDO PASSOU (5 s)
+ok    entrar e alcançar o chão livre: 20 de 20 lugares, 536 m²
+ok    câmera dentro de casa: 1200 posições, 0 dentro de parede ou teto ; braço mais curto 0.0 m
+ok    passar correndo pela porta: 19 de 19
+TUDO PASSOU (44 s)
+ok    cheia: nenhuma tábua de andar debaixo d’água: 519.2 m² molham, só degrau de escada, beira de terra e a Tábua que Afunda
+ok    cheia de 25 cm: os cinco canais: passam, sentado, sem encostar em ponte nem fundo
+ok    vazante de 25 cm: os cinco canais: passam, sentado, sem encostar em ponte nem fundo
+TUDO PASSOU (47 s)
