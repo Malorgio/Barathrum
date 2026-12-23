@@ -37,6 +37,29 @@ Metros a partir do centro da cidade: leste (+) ou oeste (−), depois sul (+) ou
 
 São dezesseis linhas porque a horta e a comporta dela, um lugar só na ficha, aparecem separadas. Mudaram treze; ficaram a horta e a fila.
 
-## Testes
+## Testes de 23/12
 
-Em andamento em 23/12: Continuar, corrida pelas trilhas, som e tempo de quadro. Já passaram: fotos dos quinze lugares de dia, seis à noite, salas, chegada por teleporte e salvar dentro do mausoléu, Hrafnvik aberta na mesma partida; nenhum erro de JavaScript.
+- **Foto:** os quinze lugares de dia, seis de noite, a casa do poço e o mausoléu por dentro. Nenhum erro de JavaScript em nenhuma partida.
+- **Hrafnvik junto:** aberta na mesma partida, por teleporte, sem erro.
+- **Chegada:** teleporte até o mausoléu em 25,6 s, com o Mac ocupado (teto de 120 s).
+- **Salvar e Continuar:** salvo dentro do mausoléu; o Continuar volta ao mesmo ponto, em 43 s com o Mac ocupado. O save aparece no título como "A estrada, longe de tudo", porque a marca de Ukhumar só vai até 140 m do centro.
+- **Colisão, sem tela** (`conferir.js`): 13 trilhas, rampa máxima 0,69, nenhum empurrão, 609 caixas, as duas salas se atravessam a pé e nenhuma parede fura.
+
+## Tempo de quadro
+
+23/12, 17h, M1, uma cópia do jogo aberta, janela de 1920×1080 desenhada a 1152×648 (resolução travada em 0,6), personagem parada. Média de quadros em 1,6 s, versões alternadas; `nada` é o controle.
+
+| Lugar | Inteiro | Controle | Sem os arredores |
+|---|---|---|---|
+| Horta (o mais pesado) | 22,6 ms | 22,7 ms | 21,1 ms |
+| Fosso | 21,9 ms | 22,1 ms | 22,3 ms |
+| Oásis | 24,0 ms | 24,1 ms | 23,0 ms |
+
+Abaixo da meta de 33 ms. Na horta, tirar a lavoura não muda nada (22,6), nem trocar o material dela (22,8) ou tirar a sombra (23,0). O que pesa é o chão, comum à ilha: sem ele, 18,2 ms. Os 74 a 87 ms de antes não valem mais: a suspeita é de Mac ocupado, porque nada foi aliviado na lavoura desde então. Não foi medido andando nem em luta.
+
+## O que se corrigiu nesta passagem
+
+- Névoa azul do vale sobre o oásis, as jaulas, os saqueadores e a ossada: agora vale o ar seco do deserto.
+- Fio de estrada solto no céu, visto de cinco lugares: a fita some além de 420 m enquanto se está nos arredores.
+- Bocas de pigmento soltas no meio do degrau: agora entram no pé da encosta, com o escuro escondido.
+- Jarros na frente da porta da casa do poço; montes de areia que entravam na câmara do mausoléu.

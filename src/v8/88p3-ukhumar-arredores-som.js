@@ -21,8 +21,9 @@
     ['tabua',221,-36,34,20,0,{v:.28,rate:.8}],/* o guindaste do fosso */
     ['queda',236,-20,40,60,70,{v:.14,rate:.95,ref:7}],
     ['baleia',LU.porta[0]+6,LU.porta[1]+8,70,75,34,{v:.2,rate:.42,ref:16,max:90,legenda:'a areia canta, de baixo'}]].map(q=>({q,t:3+A()*12}));
-  {const e=V8.ecoNave;V8.ecoNave=()=>{if(player.zone==='vila'){const s=AR.sala(player.pos.x-F.x,player.pos.z-F.z);if(s&&s.n==='tumba')return 1.1;}return e?e():0;};}
-  let ac=0,cv=9;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((ac+=dt)<.25)return;const q=ac;ac=0;const p=player.pos,x=p.x-F.x,z=p.z-F.z,on=player.zone==='vila'&&V8.arredUPronta&&AR.perto(x,z);
+  /* o eco do mausoléu entra com o jogo já montado: 89d (a igreja) vem depois na ordem dos nomes e troca esta marca */
+  let igreja=null;const eco=()=>{if(player.zone==='vila'){const s=AR.sala(player.pos.x-F.x,player.pos.z-F.z);if(s&&s.n==='tumba')return 1.1;}return igreja?igreja():0;};
+  let ac=0,cv=9;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((ac+=dt)<.25)return;const q=ac;ac=0;if(V8.ecoNave!==eco){igreja=V8.ecoNave;V8.ecoNave=eco;}const p=player.pos,x=p.x-F.x,z=p.z-F.z,on=player.zone==='vila'&&V8.arredUPronta&&AR.perto(x,z);
     if(!on){for(const n in LA)laco(n,0);return;}
     const s=AR.sala(x,z),d=s?(s.n==='tumba'?.12:.35):1,o=hyp(x-LU.oasis[0],z-LU.oasis[1]),r=hyp(x-28,z),borda=ss(0,60,Math.min(x+830,370-x,z+620,340-z)),c=AR.doCanal(x,z)[0],boca=AR.CANAL[0],b=hyp(x-boca.x,z-boca.z),g=hyp(x-LU.comporta[0],z-LU.comporta[1]);
     laco('ventodeserto',.30*vento()*ss(190,370,r)*borda*d);laco('areia',.15*vento()*ss(230,310,r)*borda*d);
