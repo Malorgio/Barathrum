@@ -227,7 +227,7 @@ Montada e testada em 22/12/2026, à espera do Felipe. Nada foi posto no jogo. Fo
 - Chamas ainda claras demais; ruído no céu das fotos noturnas com névoa.
 - O teste de pé contra tábua desenhada (`flutua`) não foi repetido com os interiores.
 
-**Gravações que faltam** (todas CC0 no Freesound; nada baixado, precisa do sim do Felipe): [WavesOnTheShore, água no píer](https://freesound.org/people/richardemoore/sounds/260263/) 7,6 MB; [Mooring Rope](https://freesound.org/people/Rmutt/sounds/145721/) 11,7 MB; [Oars Rowing](https://freesound.org/people/craigsmith/sounds/438846/) 8,2 MB; [Bell buoy](https://freesound.org/people/craigsmith/sounds/675693/) 12,4 MB. Total: 39,9 MB. O original exige conta. Continuam sem candidato escolhido: fogo de lareira, roda de guindaste, vozes de mercado e de mesa.
+**Gravações novas** (todas CC0 no Freesound; Felipe liberou em 23/12; veio a versão MP3 pública de 128 kbps, 6 MB no total, porque o original exige conta; recorte em `ferramentas/sons_salmoura.py`, no jogo por `src/v8/88c2-salmoura-som.js`): [WavesOnTheShore, água no píer](https://freesound.org/people/richardemoore/sounds/260263/) 7,6 MB; [Mooring Rope](https://freesound.org/people/Rmutt/sounds/145721/) 11,7 MB; [Oars Rowing](https://freesound.org/people/craigsmith/sounds/438846/) 8,2 MB; [Bell buoy](https://freesound.org/people/craigsmith/sounds/675693/) 12,4 MB. Total: 39,9 MB. O original exige conta. Continuam sem candidato escolhido: fogo de lareira, roda de guindaste, vozes de mercado e de mesa.
 
 ## Próximas fases, na ordem nova
 
@@ -251,7 +251,7 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 ## Para continuar em outra conta
 
 - **Pronto:** fase 1, aprovada pelo Felipe; fase 2, trecho do Canal do Sino, aprovada; fase 3, cidade inteira, aprovada; fase 4, interiores, maré, noite e som, em prévia.
-- **Espera o Felipe:** aprovar a fase 4; liberar o download de quatro gravações; farol baixo ou alto; duas capelas ou uma.
+- **Espera o Felipe:** farol baixo ou alto; duas capelas ou uma.
 - **Falta:** fase 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.

@@ -37,7 +37,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
-| Salmoura | baixar quatro gravações CC0, 39,9 MB; farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
+| Salmoura | farol baixo ou alto; uma capela ou duas | branch `cidades/salmoura-lacustre`: `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | a fase 4 (interiores, 29 pessoas, noite de Boca); baixar o sino de madeira e outros três sons; barcos a Salmoura sobre toras ou por canal; rampa de carroça | branch `cidades/hrafnvik`: `HRAFNVIK.md`, `previas/hrafnvik/cidade/` |
 | Abertura | o lago como tela principal | branch `interface/abertura-lago` |
 | Telas | logo metálico em Cinzel (vale até ele mudar), Uncial Antiqua sem degradê ou ornamental; tocha no espaço de item | `AUDITORIA-TELAS.md` |
@@ -55,7 +55,7 @@ O jogo inteiro está em torno de **34%**. Sem contar a recriação total, o mund
 | – Ferrugal | | 80% | turnos, auditoria |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
-| – Salmoura | | 80% | maré, sons, auditoria |
+| – Salmoura | | 80% | maré, noite, auditoria |
 | – Hrafnvik | | 55% | em prévia, pesada |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 50% | estradas, plantas próprias, auditoria |
@@ -165,5 +165,6 @@ A cidade aprovada entrou no lugar da antiga. A antiga saiu inteira.
 - **Coordenadas:** x = u − 300, z = v + 2200, altura = h − 6.
 - **Testado:** as 40 portas e as 20 salas se alcançam a pé; as leituras das salas ficam ao alcance; salvar dentro da casa dos barcos e continuar volta ao mesmo ponto; nenhum erro no console. O pacote abre em 3 a 14 s.
 - **Quadro no M1, na bateria, 1920×1080:** 28 a 37 ms em nove pontos, de dia e às 21h30 (27 a 35 FPS). Numa segunda medida, com o Safari aberto e outra sessão testando, a chegada à noite deu 60 e 96 ms, contra 32 antes. **Repetir com o Mac livre**, e medir o entardecer (19h30), que só foi medido com o Safari aberto.
+- **Sons (23/12):** água no píer, corda de amarra e sino de boia tocam no lugar certo e calam longe da cidade; abafam dentro de casa. O remo carrega, mas não foi visto disparando no teste. Níveis ainda não ouvidos por ninguém. Todas as rotas dos moradores passam.
 - **O que pesava:** ruído calculado por pixel (virou tabela 3D) e tábua pintada sobre tábua (agora a profundidade é desenhada antes).
-- **Falta:** rota da Benedita às 13h e às 15h, corrigida e não testada de novo; a luta da Capela dos Afogados na planta nova; a caravana e o barco do rio chegando; maré e barcos balançando; remar; os quatro sons (39,9 MB, esperam o sim de Felipe); a câmera, que encosta em esteio e balança na praça.
+- **Falta:** a luta da Capela dos Afogados na planta nova; a caravana e o barco do rio chegando; maré e barcos balançando; remar; a câmera, que encosta em esteio e balança na praça.

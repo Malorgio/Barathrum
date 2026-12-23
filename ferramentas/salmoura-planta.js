@@ -6,7 +6,7 @@
 /*MODULOS*/
   const P=MOD.planta,K=MOD.colide,AG=P.AGUA,hyp=Math.hypot,mix=V8.mix,clamp=V8.clamp,OX=P.OX,OZ=P.OZ;
   const lo=(x,z)=>[x-OX,z-OZ],mu=(u,v)=>[u+OX,v+OZ],SOL=/*SOLIDOS*/;
-  const S=V8.salmoura={OX,OZ,DY:AG+P.N.rua,P,K,MOD,lo,mu,tab:[],casas:[],barra:[],circ:[],blocos:SOL.blocos,fogo:{u:-44.5,v:66},portas:SOL.portas,salas:SOL.salas};
+  const S=V8.salmoura={OX,OZ,DY:AG+P.N.rua,P,K,MOD,lo,mu,tab:[],casas:[],barra:[],circ:[],blocos:SOL.blocos,vagas:SOL.vagas,fogo:{u:-44.5,v:66},portas:SOL.portas,salas:SOL.salas};
   /* ---- terreno: baixio de lodo sob a cidade e a salina rasa a oeste ---- */
   const _gh=groundH,na=(x,z)=>x>OX-210&&x<OX+110&&z>OZ-46&&z<OZ+156,sal=(u,v)=>u<-108&&u>-206&&v>-27&&v<20;
   const chaoU=(u,v,h0)=>{let h=P.baixio(u,v,h0);if(sal(u,v)){const t=clamp(Math.min(u+206,-108-u)/6,0,1)*clamp(Math.min(v+27,20-v)/6,0,1);h=mix(h,P.SAL.tq.some(q=>P.noPol(q.P,u,v))?.12:.44,t);}return h;};

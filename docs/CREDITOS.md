@@ -76,6 +76,10 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | rochedo | [Waves_Crashing_Rocks_IT.wav](https://freesound.org/people/uniuniversal/sounds/620213/) | uniuniversal |
 | maraberto | [Sea waves on the rocks - Open sea](https://freesound.org/people/HarmonicMess/sounds/838666/) | HarmonicMess |
 | gaivota | [Sea_Seagulls on cliff.wav](https://freesound.org/people/KaleidacousticsAudio/sounds/630433/) | KaleidacousticsAudio |
+| pier | [WavesOnTheShore.wav](https://freesound.org/people/richardemoore/sounds/260263/) | richardemoore |
+| corda | [Mooring Rope.wav](https://freesound.org/people/Rmutt/sounds/145721/) | Rmutt |
+| remo | [G54-27-Oars Rowing.wav](https://freesound.org/people/craigsmith/sounds/438846/) | craigsmith |
+| boia | [S29-19 Bell buoy.wav](https://freesound.org/people/craigsmith/sounds/675693/) | craigsmith |
 
 ## Texturas
 
