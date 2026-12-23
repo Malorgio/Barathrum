@@ -195,7 +195,7 @@ Fica para a fase 4: o interior da basílica e do claustro, o chão entre as casa
 Mesma página, `previas/sete-selos-roma/trecho/index.html`, agora da estrada ao muro do fundo. Fotos em `previas/sete-selos-roma/cidade/`.
 
 - **Interiores:** a Basílica de Aurelia tem a porta do meio aberta, com nave, naves laterais, abside e os sete selos lá dentro. O claustro tem entrada pela praça.
-- **Bairros:** muralha com torres e portão, quatro ruas, duas travessas, 74 casas, aqueduto, quatro bicas de rua e o pátio dos fundos com poço. As casas não têm interior.
+- **Bairros:** muralha com torres e portão, quatro ruas, duas travessas, 74 casas, aqueduto, quatro bicas de rua e o pátio dos fundos com poço. Onze casas têm interior no jogo (ver "Interiores das casas"); as outras são só fachada.
 - **Vegetação (`concept/verde.js`):** ciprestes na estrada, oliveiras, pinheiros-mansos, hera, capim, parreiras e vasos. A folha é desenhada por código, sem modelo baixado, e balança ao vento.
 - **Morros:** pasto, manchas de mata e rocha nas encostas íngremes. O relevo é o de antes; o terreno compartilhado não mudou.
 - **Luz:** fim de tarde fixo. O sol entra pelas janelas e pela porta da basílica; a vista se ajusta ao entrar na nave e nas ruas sombreadas.
@@ -213,6 +213,31 @@ Mesma página, `previas/sete-selos-roma/trecho/index.html`, agora da estrada ao 
 ### Para andar
 
 Servir a raiz do repositório e abrir `previas/sete-selos-roma/trecho/index.html`. W A S D anda, Shift corre.
+
+## Interiores das casas
+
+Onze casas de Aurelia abrem: as dez dos moradores e a Taverna dos Fiados. Estão **na branch `cidades/aurelia-interiores`, fora da `main`**. Fotos em `previas/aurelia-interiores/`.
+
+| Casa | O que conta quem mora ali |
+| --- | --- |
+| Eufêmia | escritório de balança: mesa comprida, sete mãos de pau na parede, braseiro, cama de dossel |
+| Vasco | casa de soldado, capas e escudo na parede, a cama que ninguém desfaz |
+| Bartolomeu | relógio sem ponteiro de minutos, sinos, ferramentas |
+| Honório | pedra bruta, cinco trancas, painel de fechaduras |
+| Genoveva | câmbio: armário de gavetas, balança de prata, pilhas de catorze, tabela de juros |
+| Rufino | tear, panos tingidos, novelos |
+| Clarisse | forno de vidro aceso, vidros contra a janela |
+| Anselmo | nichos de rolos do chão ao teto, tabelas |
+| Tobias | casa penhorada: quase vazia de propósito, com a marca dos móveis no chão |
+| Íris | sete escaninhos de bilhetes, desenhos de criança na parede |
+| Taverna | mesas, balcão, lareira, a parede das dívidas; abre às dez |
+
+- **Onde está:** `src/v8/88l2-aurelia-lares.js` é a oficina (paredes, móveis, luz, moradores) e `src/v8/88l3-aurelia-moradas.js` são as casas. Zona `laresaurelia`, embaixo da cidade; cada casa se monta na primeira visita, em 0,2 a 2,6 s.
+- **Luz:** a sombra é calculada na montagem, por fogo, vela e janela; o sol da janela acompanha a hora. À noite sobram o fogo e as velas.
+- **Moradores:** trabalham, sentam e dormem em casa conforme a hora; Rufino, Clarisse e Anselmo vão à taverna.
+- **Texturas:** as mesmas da cidade, já registradas em `CREDITOS.md`. Nada novo foi baixado.
+- **Para acrescentar objeto:** bloco "O que se usa todo dia", no fim de `88l3`: `mais('casa', c => { … })`.
+<!--TESTES-->
 
 ## Modelos baixados
 

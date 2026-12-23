@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
+| Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual, juntar os interiores (prontos na branch) |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
@@ -91,7 +91,8 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 
 Falta na fase 5:
 - **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
-- **Auditoria visual:** musgo alaranjado na estrada da chegada; casas sem interior.
+- **Auditoria visual:** musgo alaranjado na estrada da chegada.
+- **Interiores:** onze casas prontas e testadas em 23/12 na branch `cidades/aurelia-interiores`; falta a ordem de Felipe para juntar na `main`.
 
 ### Ferrugal, a da Forja
 [FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · no jogo desde 22/12
