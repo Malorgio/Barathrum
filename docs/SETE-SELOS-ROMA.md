@@ -216,7 +216,7 @@ Servir a raiz do repositório e abrir `previas/sete-selos-roma/trecho/index.html
 
 ## Interiores das casas
 
-Onze casas de Aurelia abrem: as dez dos moradores e a Taverna dos Fiados. Estão **na branch `cidades/aurelia-interiores`, fora da `main`**. Fotos em `previas/aurelia-interiores/`.
+Onze casas de Aurelia abrem: as dez dos moradores e a Taverna dos Fiados. No jogo, na `main`, desde 23/12. Fotos em `previas/aurelia-interiores/`.
 
 | Casa | O que conta quem mora ali |
 | --- | --- |

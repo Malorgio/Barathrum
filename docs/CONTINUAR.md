@@ -28,7 +28,6 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 | Frente | Branch de trabalho | Estado em 23/12, 17h |
 |---|---|---|
-| Interiores de Aurelia | `cidades/aurelia-interiores` | onze casas prontas e testadas em 23/12, com a `main` de 17h45 dentro; falta só Felipe confirmar a entrada na `main`. Fotos em `previas/aurelia-interiores/`, estado em [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md) |
 | Gundar, primeiro chefe | `combate/chefes` | golpe crítico em teste; vai à `main`, mas **ainda espera a aprovação de Felipe** |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
@@ -86,7 +85,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 |---|---|---|---|
 | Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
 | Cidades | 25 | 65% | a média das sete |
-| – Aurelia | | 90% | fonte, auditoria; interiores prontos na branch |
+| – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 80% | turnos, auditoria |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
@@ -109,7 +108,7 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 | Ilha, estradas, ponte da Caldeira | Vila do Nevoeiro e mosteiro (`previas/nevoeiro-mosteiro/`) |
 | Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, só a Rua do Sal (`previas/vila-nevoeiro/`); **no jogo é a antiga** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |
-| Arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
+| Interiores de Aurelia; arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
 | Corpos e rostos em malha cheia | Travessia Aldermere a Aurelia (`previas/travessia-aurelia/`), masmorras (`previas/masmorras/`), Europa esquecida (`previas/europa-esquecida/`) |
 
 Aldermere tem duas prévias de arredores: `previas/arredores-aldermere/`, com os 14 lugares, e `previas/arredores-aldermere-rio/`, com o rio que some na boca de pedra. As duas foram aprovadas em 22/12; ao pôr no jogo, juntar o rio à primeira.
@@ -214,7 +213,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    - **Peso:** de 5,8 para 3,4 milhões de vértices; pacote de 30 MB em `mac/app/dados/aurelia.js`, carregado só perto da cidade. Vista mais pesada: a via vista do portão, 1,58 milhão de triângulos e 580 desenhos.
    - **Conferido:** 15 lugares e 10 moradas alcançáveis a pé; rotas dos dez moradores; estrada, escadas, nave, claustro e bairros andados; portão que fecha às 22h30 e abre para quem assina a dívida; câmbio; porão de ida e volta e a água voltando à fonte; personagem novo, salvar e Continuar dentro da cidade. Luta do porão até o fim (22/12, noite).
    - **Medido no M1 com o Mac livre, na bateria, 1920×1080:** 16 a 18 ms por quadro em cinco pontos (o teto da tela, perto de 60 FPS), 20 a 21 ms nos piores; carrega em 3,8 s; o jogo abre em 9,3 s.
-   - **Interiores:** onze casas prontas na branch `cidades/aurelia-interiores`.
+   - **Interiores:** onze casas abertas, no jogo desde 23/12. Fotos em `previas/aurelia-interiores/`, estado e medidas em [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md). Falta medir o quadro com o Mac livre.
    - **Falta:** `ferramentas/assados` precisa ser refeito se o relevo da ilha mudar; o musgo alaranjado da estrada na chegada; a fonte, que na prévia aprovada tem seis bicas correndo e no jogo está toda seca até o fim da missão.
    **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. Falta a fase 4.
    **Ferrugal, a da Forja: no jogo desde 22/12, noite.** Cidade inteira e a mina, com a missão do Turno Perdido. Fotos em `previas/ferrugal-no-jogo/`.
@@ -224,7 +223,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    - **Salas (`88i2-ferrugal-salas.js`):** igreja, casa da guilda, cantina e Casa do Turno abrem pela rua, com horário e coisas para ler. 19 a 23 ms por quadro. Todas as leituras alcançáveis a pé; salvar na cantina e continuar funciona.
    - **Falta:** gente dentro das salas; oficinas e casas fechadas; toldo do mercado muito preto por baixo à noite; auditoria.
    Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
-5. **Aurelia, retoques:** interiores das casas prontos na branch `cidades/aurelia-interiores` (as falas já citam a fonte nova).
+5. **Aurelia, retoques:** interiores das casas no jogo desde 23/12; falta medir o quadro com o Mac livre (as falas já citam a fonte nova).
 6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.
    - **Save em porão, cripta ou mina:** a leitura antiga apagava o save quando a zona ainda não estava montada na abertura. Consertado em `readSave()`: agora espera e não apaga. O app instalado, de 21/12, ainda tem a leitura antiga.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.

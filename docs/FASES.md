@@ -23,7 +23,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Aldermere | 2, Rua do Sal; **no jogo ainda é a vila antiga** | Felipe aprovar o trecho; depois a vila inteira |
 | Vila do Nevoeiro e mosteiro | 1 e 2, e a versão leve da 3, em prévia, na `main` | resto da fase 3: abrir o relevo e pôr no jogo |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
-| Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual; interiores prontos na branch `cidades/aurelia-interiores` |
+| Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
@@ -120,7 +120,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 Falta na fase 5:
 - **Fonte:** na prévia aprovada, seis bicas correm e a sétima é seca. No jogo, a fonte inteira está seca até o fim da missão do porão, e as falas dizem isso. Voltar ao que foi aprovado: seis correndo desde o começo, a sétima só depois da missão, e as falas de acordo.
 - **Auditoria visual:** musgo alaranjado na estrada da chegada.
-- **Interiores:** onze casas prontas e testadas em 23/12, na branch `cidades/aurelia-interiores`.
+- **Interiores:** onze casas no jogo desde 23/12; falta medir o quadro com o Mac livre.
 
 ### Ferrugal, a da Forja
 [FERRUGAL-MONTES.md](FERRUGAL-MONTES.md) · `previas/ferrugal/` · no jogo desde 22/12
