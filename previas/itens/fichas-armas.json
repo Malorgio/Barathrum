@@ -1,0 +1,1262 @@
+{
+ "armas": [
+  {
+   "nome": "Adaga de cinto",
+   "categoria": "Lâminas curtas",
+   "kg": 0.35,
+   "golpe": 0.3,
+   "alcance": 1.9,
+   "contra": {
+    "pano": 3,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 260.0,
+   "prata": 14.0,
+   "conserta": "ferreiro",
+   "larga": "qualquer morador armado",
+   "motivo": "a lâmina de todos; é a medida das outras"
+  },
+  {
+   "nome": "Adaga de misericórdia",
+   "categoria": "Lâminas curtas",
+   "kg": 0.4,
+   "golpe": 0.34,
+   "alcance": 1.9,
+   "contra": {
+    "pano": 2,
+    "malha": 3,
+    "placa": 3
+   },
+   "ruido": 0,
+   "dura": 200.0,
+   "prata": 38.0,
+   "conserta": "armeiro",
+   "larga": "guarda da Derradeira",
+   "motivo": "única curta que entra em placa, só com o inimigo caído ou preso"
+  },
+  {
+   "nome": "Punhal de caça",
+   "categoria": "Lâminas curtas",
+   "kg": 0.3,
+   "golpe": 0.3,
+   "alcance": 1.8,
+   "contra": {
+    "pano": 3,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 240.0,
+   "prata": 18.0,
+   "conserta": "ferreiro",
+   "larga": "caçador",
+   "motivo": "esfola sem estragar o couro"
+  },
+  {
+   "nome": "Faca de esfolar",
+   "categoria": "Lâminas curtas",
+   "kg": 0.2,
+   "golpe": 0.28,
+   "alcance": 1.6,
+   "contra": {
+    "pano": 2,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 220.0,
+   "prata": 10.0,
+   "conserta": "ferreiro",
+   "larga": "caçador de Hrafnvik",
+   "motivo": "rende uma pele a mais; má de briga"
+  },
+  {
+   "nome": "Faca de cozinha",
+   "categoria": "Lâminas curtas",
+   "kg": 0.25,
+   "golpe": 0.28,
+   "alcance": 1.7,
+   "contra": {
+    "pano": 2,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 120.0,
+   "prata": 4.0,
+   "conserta": "ferreiro",
+   "larga": "dono de casa acuado",
+   "motivo": "está em toda cozinha, sem dono que reclame"
+  },
+  {
+   "nome": "Estilete",
+   "categoria": "Lâminas curtas",
+   "kg": 0.2,
+   "golpe": 0.26,
+   "alcance": 1.7,
+   "contra": {
+    "pano": 2,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 0,
+   "dura": 140.0,
+   "prata": 44.0,
+   "conserta": "armeiro",
+   "larga": "cobrador de Aurelia",
+   "motivo": "passa em revista: não aparece no corpo"
+  },
+  {
+   "nome": "Adaga cerimonial de Lumen",
+   "categoria": "Lâminas curtas",
+   "kg": 0.45,
+   "golpe": 0.32,
+   "alcance": 1.9,
+   "contra": {
+    "pano": 3,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 300.0,
+   "prata": "não se vende",
+   "conserta": "ninguém",
+   "larga": "ninguém",
+   "motivo": "brilha na mão e denuncia; prova de linhagem, não vantagem"
+  },
+  {
+   "nome": "Seax",
+   "categoria": "Lâminas curtas",
+   "kg": 0.5,
+   "golpe": 0.36,
+   "alcance": 2.0,
+   "contra": {
+    "pano": 4,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 300.0,
+   "prata": 26.0,
+   "conserta": "ferreiro",
+   "larga": "gente de Hrafnvik",
+   "motivo": "faca de trabalho que também é arma de guerra"
+  },
+  {
+   "nome": "Facão de mato",
+   "categoria": "Lâminas curtas",
+   "kg": 0.7,
+   "golpe": 0.42,
+   "alcance": 2.1,
+   "contra": {
+    "pano": 4,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 280.0,
+   "prata": 16.0,
+   "conserta": "ferreiro",
+   "larga": "mateiro, mineiro",
+   "motivo": "abre trilha no mato fechado"
+  },
+  {
+   "nome": "Espada curta de milícia",
+   "categoria": "Espadas",
+   "kg": 0.95,
+   "golpe": 0.42,
+   "alcance": 2.2,
+   "contra": {
+    "pano": 4,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 300.0,
+   "prata": 30.0,
+   "conserta": "ferreiro",
+   "larga": "milícia de Aldermere",
+   "motivo": "a do começo; barata e sem graça"
+  },
+  {
+   "nome": "Espada de armar",
+   "categoria": "Espadas",
+   "kg": 1.2,
+   "golpe": 0.46,
+   "alcance": 2.55,
+   "contra": {
+    "pano": 4,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 420.0,
+   "prata": 90.0,
+   "conserta": "armeiro",
+   "larga": "soldado de Ferrugal",
+   "motivo": "aço Rugl numerado: roubada, é reconhecida"
+  },
+  {
+   "nome": "Espada longa",
+   "categoria": "Espadas",
+   "kg": 1.5,
+   "golpe": 0.54,
+   "alcance": 2.8,
+   "contra": {
+    "pano": 5,
+    "malha": 2,
+    "placa": 2
+   },
+   "ruido": 1,
+   "dura": 400.0,
+   "prata": 140.0,
+   "conserta": "armeiro",
+   "larga": "cavaleiro",
+   "motivo": "uma ou duas mãos"
+  },
+  {
+   "nome": "Montante",
+   "categoria": "Espadas",
+   "kg": 2.8,
+   "golpe": 0.74,
+   "alcance": 3.3,
+   "contra": {
+    "pano": 5,
+    "malha": 3,
+    "placa": 2
+   },
+   "ruido": 2,
+   "dura": 380.0,
+   "prata": 210.0,
+   "conserta": "armeiro",
+   "larga": "guarda-costas",
+   "motivo": "abre roda contra vários; não cabe em corredor"
+  },
+  {
+   "nome": "Sabre de cavalaria leve",
+   "categoria": "Espadas",
+   "kg": 1.0,
+   "golpe": 0.42,
+   "alcance": 2.6,
+   "contra": {
+    "pano": 5,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 320.0,
+   "prata": 80.0,
+   "conserta": "armeiro",
+   "larga": "cavaleiro de Ukhumar",
+   "motivo": "a melhor de cima do cavalo"
+  },
+  {
+   "nome": "Falcione",
+   "categoria": "Espadas",
+   "kg": 1.4,
+   "golpe": 0.52,
+   "alcance": 2.4,
+   "contra": {
+    "pano": 5,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 380.0,
+   "prata": 46.0,
+   "conserta": "ferreiro",
+   "larga": "salteador, açougueiro",
+   "motivo": "peso de machado para quem só sabe cortar"
+  },
+  {
+   "nome": "Espada de execução",
+   "categoria": "Espadas",
+   "kg": 1.9,
+   "golpe": 0.68,
+   "alcance": 2.6,
+   "contra": {
+    "pano": 5,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 260.0,
+   "prata": "não se vende",
+   "conserta": "armeiro",
+   "larga": "carrasco da Derradeira",
+   "motivo": "sem ponta; quem a leva é evitado"
+  },
+  {
+   "nome": "Espada de treino",
+   "categoria": "Espadas",
+   "kg": 0.8,
+   "golpe": 0.42,
+   "alcance": 2.3,
+   "contra": {
+    "pano": 1,
+    "malha": 0,
+    "placa": 1
+   },
+   "ruido": 2,
+   "dura": 180.0,
+   "prata": 5.0,
+   "conserta": "carpinteiro",
+   "larga": "recruta",
+   "motivo": "treina sem matar"
+  },
+  {
+   "nome": "Espada quebrada",
+   "categoria": "Espadas",
+   "kg": 0.6,
+   "golpe": 0.34,
+   "alcance": 1.8,
+   "contra": {
+    "pano": 3,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 80.0,
+   "prata": 3.0,
+   "conserta": "ferreiro, como sucata",
+   "larga": "morto antigo",
+   "motivo": "refeita, vira espada curta"
+  },
+  {
+   "nome": "Machadinha de lenha",
+   "categoria": "Machados",
+   "kg": 0.8,
+   "golpe": 0.46,
+   "alcance": 2.0,
+   "contra": {
+    "pano": 4,
+    "malha": 1,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 300.0,
+   "prata": 9.0,
+   "conserta": "ferreiro",
+   "larga": "lenhador",
+   "motivo": "racha lenha e porta fraca"
+  },
+  {
+   "nome": "Machado de guerra",
+   "categoria": "Machados",
+   "kg": 1.4,
+   "golpe": 0.6,
+   "alcance": 2.4,
+   "contra": {
+    "pano": 5,
+    "malha": 2,
+    "placa": 2
+   },
+   "ruido": 1,
+   "dura": 360.0,
+   "prata": 58.0,
+   "conserta": "ferreiro",
+   "larga": "soldado de Ferrugal",
+   "motivo": "a barba puxa o escudo"
+  },
+  {
+   "nome": "Machado de duas mãos",
+   "categoria": "Machados",
+   "kg": 2.9,
+   "golpe": 0.8,
+   "alcance": 2.9,
+   "contra": {
+    "pano": 5,
+    "malha": 3,
+    "placa": 4
+   },
+   "ruido": 2,
+   "dura": 340.0,
+   "prata": 120.0,
+   "conserta": "armeiro",
+   "larga": "carcereiro",
+   "motivo": "o corte que passa placa"
+  },
+  {
+   "nome": "Machado dinamarquês",
+   "categoria": "Machados",
+   "kg": 1.9,
+   "golpe": 0.7,
+   "alcance": 3.1,
+   "contra": {
+    "pano": 5,
+    "malha": 3,
+    "placa": 2
+   },
+   "ruido": 2,
+   "dura": 260.0,
+   "prata": 96.0,
+   "conserta": "ferreiro de Hrafnvik",
+   "larga": "guerreiro de Hrafnvik",
+   "motivo": "alcance de haste e folha fina, que lasca"
+  },
+  {
+   "nome": "Machado de arremesso",
+   "categoria": "Machados",
+   "kg": 0.6,
+   "golpe": 0.5,
+   "alcance": 14.0,
+   "contra": {
+    "pano": 4,
+    "malha": 1,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 60.0,
+   "prata": 16.0,
+   "conserta": "ferreiro",
+   "larga": "guerreiro de Hrafnvik",
+   "motivo": "busca-se de volta"
+  },
+  {
+   "nome": "Enxó de carpinteiro",
+   "categoria": "Machados",
+   "kg": 0.9,
+   "golpe": 0.48,
+   "alcance": 2.0,
+   "contra": {
+    "pano": 3,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 240.0,
+   "prata": 12.0,
+   "conserta": "ferreiro",
+   "larga": "carpinteiro",
+   "motivo": "o fio deitado passa pelo aparo"
+  },
+  {
+   "nome": "Clava",
+   "categoria": "Maças e impacto",
+   "kg": 1.3,
+   "golpe": 0.56,
+   "alcance": 2.2,
+   "contra": {
+    "pano": 2,
+    "malha": 2,
+    "placa": 2
+   },
+   "ruido": 1,
+   "dura": 140.0,
+   "prata": 2.0,
+   "conserta": "ninguém; faz-se outra",
+   "larga": "foragido",
+   "motivo": "custa um galho"
+  },
+  {
+   "nome": "Porrete cravejado",
+   "categoria": "Maças e impacto",
+   "kg": 1.2,
+   "golpe": 0.54,
+   "alcance": 2.1,
+   "contra": {
+    "pano": 3,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 110.0,
+   "prata": 4.0,
+   "conserta": "carpinteiro",
+   "larga": "salteador",
+   "motivo": "prego solta e fica na ferida"
+  },
+  {
+   "nome": "Maça de flange",
+   "categoria": "Maças e impacto",
+   "kg": 1.5,
+   "golpe": 0.62,
+   "alcance": 2.3,
+   "contra": {
+    "pano": 3,
+    "malha": 4,
+    "placa": 4
+   },
+   "ruido": 1,
+   "dura": 460.0,
+   "prata": 72.0,
+   "conserta": "ferreiro",
+   "larga": "soldado de Ferrugal",
+   "motivo": "resposta comum à armadura"
+  },
+  {
+   "nome": "Maça de guerra",
+   "categoria": "Maças e impacto",
+   "kg": 1.7,
+   "golpe": 0.64,
+   "alcance": 2.3,
+   "contra": {
+    "pano": 3,
+    "malha": 4,
+    "placa": 4
+   },
+   "ruido": 1,
+   "dura": 440.0,
+   "prata": 130.0,
+   "conserta": "armeiro",
+   "larga": "capitão de Aurelia",
+   "motivo": "mesma função da de flange; quem a leva manda"
+  },
+  {
+   "nome": "Martelo de guerra",
+   "categoria": "Maças e impacto",
+   "kg": 1.8,
+   "golpe": 0.68,
+   "alcance": 2.4,
+   "contra": {
+    "pano": 2,
+    "malha": 4,
+    "placa": 5
+   },
+   "ruido": 2,
+   "dura": 440.0,
+   "prata": 110.0,
+   "conserta": "armeiro",
+   "larga": "soldado de Ferrugal",
+   "motivo": "o melhor contra placa, ruim contra pano"
+  },
+  {
+   "nome": "Martelo de ferreiro",
+   "categoria": "Maças e impacto",
+   "kg": 1.6,
+   "golpe": 0.66,
+   "alcance": 2.0,
+   "contra": {
+    "pano": 2,
+    "malha": 3,
+    "placa": 3
+   },
+   "ruido": 2,
+   "dura": 400.0,
+   "prata": 14.0,
+   "conserta": "o próprio ferreiro",
+   "larga": "ferreiro",
+   "motivo": "conserta na bigorna; arma por acaso"
+  },
+  {
+   "nome": "Mangual",
+   "categoria": "Maças e impacto",
+   "kg": 1.6,
+   "golpe": 0.72,
+   "alcance": 2.6,
+   "contra": {
+    "pano": 3,
+    "malha": 3,
+    "placa": 2
+   },
+   "ruido": 2,
+   "dura": 220.0,
+   "prata": 12.0,
+   "conserta": "carpinteiro",
+   "larga": "camponês",
+   "motivo": "contorna o escudo e pode voltar em quem erra"
+  },
+  {
+   "nome": "Estrela da manhã",
+   "categoria": "Maças e impacto",
+   "kg": 1.6,
+   "golpe": 0.64,
+   "alcance": 2.3,
+   "contra": {
+    "pano": 4,
+    "malha": 3,
+    "placa": 3
+   },
+   "ruido": 1,
+   "dura": 340.0,
+   "prata": 84.0,
+   "conserta": "armeiro",
+   "larga": "mercenário",
+   "motivo": "fura e amassa, pior nos dois"
+  },
+  {
+   "nome": "Picareta de guerra",
+   "categoria": "Maças e impacto",
+   "kg": 1.5,
+   "golpe": 0.66,
+   "alcance": 2.3,
+   "contra": {
+    "pano": 2,
+    "malha": 4,
+    "placa": 5
+   },
+   "ruido": 2,
+   "dura": 320.0,
+   "prata": 52.0,
+   "conserta": "ferreiro",
+   "larga": "mineiro de Ferrugal",
+   "motivo": "fura placa e às vezes fica presa"
+  },
+  {
+   "nome": "Cajado ferrado",
+   "categoria": "Maças e impacto",
+   "kg": 1.4,
+   "golpe": 0.48,
+   "alcance": 2.9,
+   "contra": {
+    "pano": 2,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 260.0,
+   "prata": 8.0,
+   "conserta": "ferreiro",
+   "larga": "andarilho",
+   "motivo": "ajuda na subida; passa por bengala"
+  },
+  {
+   "nome": "Lança de caça",
+   "categoria": "Hastes",
+   "kg": 1.7,
+   "golpe": 0.52,
+   "alcance": 3.2,
+   "contra": {
+    "pano": 4,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 240.0,
+   "prata": 20.0,
+   "conserta": "ferreiro",
+   "larga": "caçador",
+   "motivo": "a travessa segura a fera longe"
+  },
+  {
+   "nome": "Lança de guerra",
+   "categoria": "Hastes",
+   "kg": 2.0,
+   "golpe": 0.54,
+   "alcance": 3.7,
+   "contra": {
+    "pano": 4,
+    "malha": 3,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 260.0,
+   "prata": 34.0,
+   "conserta": "ferreiro",
+   "larga": "soldado de Aurelia",
+   "motivo": "a haste comum de fila"
+  },
+  {
+   "nome": "Pique",
+   "categoria": "Hastes",
+   "kg": 4.2,
+   "golpe": 0.95,
+   "alcance": 6.0,
+   "contra": {
+    "pano": 4,
+    "malha": 3,
+    "placa": 1
+   },
+   "ruido": 2,
+   "dura": 200.0,
+   "prata": 28.0,
+   "conserta": "carpinteiro",
+   "larga": "milícia da Derradeira",
+   "motivo": "só em grupo; sozinho, atrapalha"
+  },
+  {
+   "nome": "Alabarda",
+   "categoria": "Hastes",
+   "kg": 2.9,
+   "golpe": 0.76,
+   "alcance": 3.3,
+   "contra": {
+    "pano": 5,
+    "malha": 3,
+    "placa": 3
+   },
+   "ruido": 2,
+   "dura": 320.0,
+   "prata": 100.0,
+   "conserta": "armeiro",
+   "larga": "guarda de portão",
+   "motivo": "corta, estoca e puxa do cavalo"
+  },
+  {
+   "nome": "Glaive",
+   "categoria": "Hastes",
+   "kg": 2.4,
+   "golpe": 0.66,
+   "alcance": 3.4,
+   "contra": {
+    "pano": 5,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 280.0,
+   "prata": 88.0,
+   "conserta": "armeiro",
+   "larga": "guarda de Ukhumar",
+   "motivo": "varre melhor que a alabarda, não fura placa"
+  },
+  {
+   "nome": "Voulge",
+   "categoria": "Hastes",
+   "kg": 2.7,
+   "golpe": 0.74,
+   "alcance": 3.1,
+   "contra": {
+    "pano": 5,
+    "malha": 2,
+    "placa": 2
+   },
+   "ruido": 2,
+   "dura": 300.0,
+   "prata": 40.0,
+   "conserta": "ferreiro",
+   "larga": "milícia de Ferrugal",
+   "motivo": "alabarda de quem não pode pagar uma"
+  },
+  {
+   "nome": "Foice de guerra",
+   "categoria": "Hastes",
+   "kg": 2.2,
+   "golpe": 0.68,
+   "alcance": 3.3,
+   "contra": {
+    "pano": 5,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 200.0,
+   "prata": 12.0,
+   "conserta": "ferreiro",
+   "larga": "camponês em revolta",
+   "motivo": "foice virada no fogo"
+  },
+  {
+   "nome": "Forcado de feno",
+   "categoria": "Hastes",
+   "kg": 1.6,
+   "golpe": 0.56,
+   "alcance": 3.1,
+   "contra": {
+    "pano": 3,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 140.0,
+   "prata": 5.0,
+   "conserta": "ferreiro",
+   "larga": "camponês",
+   "motivo": "está em todo celeiro"
+  },
+  {
+   "nome": "Arpão de Salmoura",
+   "categoria": "Hastes",
+   "kg": 1.9,
+   "golpe": 0.58,
+   "alcance": 3.0,
+   "contra": {
+    "pano": 4,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 220.0,
+   "prata": 18.0,
+   "conserta": "ferreiro",
+   "larga": "pescador",
+   "motivo": "prende e a corda puxa; pesca grande"
+  },
+  {
+   "nome": "Bordão de peregrino",
+   "categoria": "Hastes",
+   "kg": 1.1,
+   "golpe": 0.44,
+   "alcance": 2.8,
+   "contra": {
+    "pano": 1,
+    "malha": 1,
+    "placa": 1
+   },
+   "ruido": 0,
+   "dura": 200.0,
+   "prata": 3.0,
+   "conserta": "carpinteiro",
+   "larga": "peregrino",
+   "motivo": "o mais quieto dos longos; ninguém desconfia"
+  },
+  {
+   "nome": "Arco curto de caça",
+   "categoria": "Distância",
+   "kg": 0.6,
+   "golpe": 0.6,
+   "alcance": 38.0,
+   "contra": {
+    "pano": 4,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 260.0,
+   "prata": 24.0,
+   "conserta": "arqueiro",
+   "larga": "caçador",
+   "motivo": "usa-se agachado"
+  },
+  {
+   "nome": "Arco longo",
+   "categoria": "Distância",
+   "kg": 1.0,
+   "golpe": 0.85,
+   "alcance": 70.0,
+   "contra": {
+    "pano": 5,
+    "malha": 3,
+    "placa": 1
+   },
+   "ruido": 0,
+   "dura": 240.0,
+   "prata": 60.0,
+   "conserta": "arqueiro",
+   "larga": "arqueiro da Derradeira",
+   "motivo": "pede força; não se usa agachado"
+  },
+  {
+   "nome": "Arco composto de Ukhumar",
+   "categoria": "Distância",
+   "kg": 0.8,
+   "golpe": 0.62,
+   "alcance": 55.0,
+   "contra": {
+    "pano": 5,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 0,
+   "dura": 220.0,
+   "prata": 150.0,
+   "conserta": "só em Ukhumar",
+   "larga": "cavaleiro de Ukhumar",
+   "motivo": "do cavalo; a chuva o estraga"
+  },
+  {
+   "nome": "Besta leve",
+   "categoria": "Distância",
+   "kg": 2.6,
+   "golpe": 1.2,
+   "alcance": 45.0,
+   "contra": {
+    "pano": 4,
+    "malha": 3,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 280.0,
+   "prata": 75.0,
+   "conserta": "armeiro",
+   "larga": "guarda de caravana",
+   "motivo": "arma-se com a mão; fica pronta no colo"
+  },
+  {
+   "nome": "Besta pesada",
+   "categoria": "Distância",
+   "kg": 5.0,
+   "golpe": 1.9,
+   "alcance": 60.0,
+   "contra": {
+    "pano": 5,
+    "malha": 4,
+    "placa": 3
+   },
+   "ruido": 2,
+   "dura": 300.0,
+   "prata": 130.0,
+   "conserta": "armeiro",
+   "larga": "besteiro de Aurelia",
+   "motivo": "força sem treino; recarga longa e parada"
+  },
+  {
+   "nome": "Funda de pastor",
+   "categoria": "Distância",
+   "kg": 0.1,
+   "golpe": 0.55,
+   "alcance": 30.0,
+   "contra": {
+    "pano": 2,
+    "malha": 1,
+    "placa": 1
+   },
+   "ruido": 0,
+   "dura": 120.0,
+   "prata": 1.0,
+   "conserta": "ninguém; trança-se outra",
+   "larga": "pastor",
+   "motivo": "munição no chão"
+  },
+  {
+   "nome": "Dardo",
+   "categoria": "Distância",
+   "kg": 0.8,
+   "golpe": 0.48,
+   "alcance": 18.0,
+   "contra": {
+    "pano": 3,
+    "malha": 2,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 40.0,
+   "prata": 6.0,
+   "conserta": "ferreiro",
+   "larga": "guerreiro de Hrafnvik",
+   "motivo": "levam-se três"
+  },
+  {
+   "nome": "Faca de arremesso",
+   "categoria": "Distância",
+   "kg": 0.2,
+   "golpe": 0.34,
+   "alcance": 11.0,
+   "contra": {
+    "pano": 2,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 40.0,
+   "prata": 5.0,
+   "conserta": "ferreiro",
+   "larga": "salteador",
+   "motivo": "distrai mais do que mata"
+  },
+  {
+   "nome": "Pedra de rio",
+   "categoria": "Distância",
+   "kg": 0.4,
+   "golpe": 0.36,
+   "alcance": 15.0,
+   "contra": {
+    "pano": 1,
+    "malha": 1,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": "sem fim",
+   "prata": 0.0,
+   "conserta": "ninguém",
+   "larga": "ninguém",
+   "motivo": "barulho em outro lugar chama guarda"
+  },
+  {
+   "nome": "Foice de colheita",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 0.5,
+   "golpe": 0.42,
+   "alcance": 2.0,
+   "contra": {
+    "pano": 3,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 140.0,
+   "prata": 5.0,
+   "conserta": "ferreiro",
+   "larga": "camponês",
+   "motivo": "colhe erva e trigo"
+  },
+  {
+   "nome": "Enxada",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 1.7,
+   "golpe": 0.6,
+   "alcance": 2.7,
+   "contra": {
+    "pano": 3,
+    "malha": 1,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 160.0,
+   "prata": 6.0,
+   "conserta": "ferreiro",
+   "larga": "camponês",
+   "motivo": "abre horta e cova rasa"
+  },
+  {
+   "nome": "Pá de coveiro",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 1.8,
+   "golpe": 0.56,
+   "alcance": 2.6,
+   "contra": {
+    "pano": 2,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 2,
+   "dura": 200.0,
+   "prata": 8.0,
+   "conserta": "ferreiro",
+   "larga": "coveiro da Derradeira",
+   "motivo": "enterra; levar uma levanta perguntas"
+  },
+  {
+   "nome": "Tesoura de tosquia",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 0.4,
+   "golpe": 0.34,
+   "alcance": 1.6,
+   "contra": {
+    "pano": 2,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 100.0,
+   "prata": 6.0,
+   "conserta": "ferreiro",
+   "larga": "pastor",
+   "motivo": "tira lã"
+  },
+  {
+   "nome": "Gancho de açougueiro",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 0.4,
+   "golpe": 0.36,
+   "alcance": 1.7,
+   "contra": {
+    "pano": 3,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 160.0,
+   "prata": 5.0,
+   "conserta": "ferreiro",
+   "larga": "açougueiro",
+   "motivo": "pendura a caça para limpar"
+  },
+  {
+   "nome": "Remo",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 2.4,
+   "golpe": 0.74,
+   "alcance": 3.1,
+   "contra": {
+    "pano": 1,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 1,
+   "dura": 120.0,
+   "prata": 7.0,
+   "conserta": "carpinteiro",
+   "larga": "barqueiro",
+   "motivo": "sem ele o barco não anda"
+  },
+  {
+   "nome": "Banco de taverna",
+   "categoria": "Ferramentas que viram arma",
+   "kg": 3.0,
+   "golpe": 0.8,
+   "alcance": 1.8,
+   "contra": {
+    "pano": 2,
+    "malha": 2,
+    "placa": 1
+   },
+   "ruido": 3,
+   "dura": 3.0,
+   "prata": 2.0,
+   "conserta": "carpinteiro",
+   "larga": "bêbado",
+   "motivo": "quebra em três golpes; também apara"
+  },
+  {
+   "nome": "Garrafa quebrada",
+   "categoria": "Improviso, já no jogo",
+   "kg": 0.3,
+   "golpe": 0.28,
+   "alcance": 1.6,
+   "contra": {
+    "pano": 3,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 1,
+   "dura": 6.0,
+   "prata": 0.0,
+   "conserta": "ninguém",
+   "larga": "bêbado",
+   "motivo": "falta prancha"
+  },
+  {
+   "nome": "Corrente de poço",
+   "categoria": "Improviso, já no jogo",
+   "kg": 3.2,
+   "golpe": 0.64,
+   "alcance": 3.1,
+   "contra": {
+    "pano": 2,
+    "malha": 3,
+    "placa": 2
+   },
+   "ruido": 3,
+   "dura": 180.0,
+   "prata": 7.0,
+   "conserta": "ferreiro",
+   "larga": "preso, carcereiro",
+   "motivo": "a abertura depende dela; falta prancha"
+  },
+  {
+   "nome": "Tocha de pinho",
+   "categoria": "Improviso, já no jogo",
+   "kg": 0.8,
+   "golpe": 0.44,
+   "alcance": 2.2,
+   "contra": {
+    "pano": 1,
+    "malha": 0,
+    "placa": 0
+   },
+   "ruido": 0,
+   "dura": 12.0,
+   "prata": 1.0,
+   "conserta": "ninguém; faz-se outra",
+   "larga": "vigia",
+   "motivo": "queima, ilumina e afasta bicho"
+  }
+ ],
+ "escudos": [
+  {
+   "nome": "Broquel",
+   "kg": 1.1,
+   "cobre": 1,
+   "flecha": "não",
+   "ruido": 1,
+   "dura": 420.0,
+   "prata": 36.0,
+   "marca": "sem brasão",
+   "larga": "cobrador, duelista",
+   "motivo": "desvia em vez de cobrir; cabe no cinto"
+  },
+  {
+   "nome": "Redondo com umbo",
+   "kg": 3.4,
+   "cobre": 3,
+   "flecha": "parte",
+   "ruido": 2,
+   "dura": 160.0,
+   "prata": 28.0,
+   "marca": "corvo da casa",
+   "larga": "guerreiro de Hrafnvik",
+   "motivo": "tábua racha, troca-se a tábua; boia"
+  },
+  {
+   "nome": "Escudo de pipa",
+   "kg": 4.2,
+   "cobre": 4,
+   "flecha": "sim",
+   "ruido": 2,
+   "dura": 220.0,
+   "prata": 60.0,
+   "marca": "sino da igreja fortificada",
+   "larga": "guarda da Derradeira",
+   "motivo": "cobre a perna, bom a cavalo"
+  },
+  {
+   "nome": "Escudo de aquecedor",
+   "kg": 2.8,
+   "cobre": 3,
+   "flecha": "parte",
+   "ruido": 2,
+   "dura": 260.0,
+   "prata": 64.0,
+   "marca": "balança das guildas",
+   "larga": "soldado de Aurelia",
+   "motivo": "meio-termo: corre-se com ele"
+  },
+  {
+   "nome": "Pavês de besteiro",
+   "kg": 7.5,
+   "cobre": 5,
+   "flecha": "sim",
+   "ruido": 3,
+   "dura": 300.0,
+   "prata": 70.0,
+   "marca": "cor da companhia",
+   "larga": "besteiro de Aurelia",
+   "motivo": "finca no chão; andando, cansa"
+  },
+  {
+   "nome": "Tampa de barril",
+   "kg": 1.8,
+   "cobre": 2,
+   "flecha": "não",
+   "ruido": 2,
+   "dura": 60.0,
+   "prata": 2.0,
+   "marca": "queimada da taverna",
+   "larga": "bêbado, salteador",
+   "motivo": "escudo de quem não tem escudo"
+  }
+ ],
+ "municao": [
+  {
+   "nome": "Flecha de caça",
+   "kg": 0.05,
+   "muda": "a do arco",
+   "volta": 7,
+   "prata10": 2.0,
+   "faz": "arqueiro"
+  },
+  {
+   "nome": "Flecha de guerra",
+   "kg": 0.06,
+   "muda": "mais 1 contra malha, menos 1 contra pano",
+   "volta": 4,
+   "prata10": 5.0,
+   "faz": "ferreiro de Ferrugal"
+  },
+  {
+   "nome": "Flecha incendiária",
+   "kg": 0.09,
+   "muda": "queima palha, pano e breu; perde um terço do alcance",
+   "volta": 0,
+   "prata10": 9.0,
+   "faz": "Aurelia"
+  },
+  {
+   "nome": "Virote",
+   "kg": 0.08,
+   "muda": "o da besta",
+   "volta": 5,
+   "prata10": 4.0,
+   "faz": "armeiro"
+  },
+  {
+   "nome": "Virote pesado",
+   "kg": 0.12,
+   "muda": "mais 1 contra placa; só na besta pesada",
+   "volta": 3,
+   "prata10": 9.0,
+   "faz": "ferreiro de Ferrugal"
+  },
+  {
+   "nome": "Balas de funda",
+   "kg": 0.05,
+   "muda": "mais 1 contra pano, voa 10 m a mais que pedra",
+   "volta": 3,
+   "prata10": 3.0,
+   "faz": "ferreiro de Ferrugal"
+  }
+ ]
+}

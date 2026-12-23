@@ -23,13 +23,13 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 
 | Etapa | O que entra | Estado |
 |---|---|---|
-| 1 | **Obrigatória antes de tudo:** tabela com todos os itens do jogo: onde está, quem usa, quem vende, estado visual, e o destino (manter, remodelar, trocar, tirar) | Por fazer |
-| 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | Por fazer |
-| 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Por fazer |
-| 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | Por fazer |
-| 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Por fazer |
-| 6 | Diversos: ferramenta, casa, escrita, chave, mercadoria, religioso e funerário, pessoal, estranho sem ser mágico | Por fazer |
-| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Por fazer |
+| 1 | **Obrigatória antes de tudo:** tabela com todos os itens do jogo: onde está, quem usa, quem vende, estado visual, e o destino (manter, remodelar, trocar, tirar) | **Feita:** [AUDITORIA-ITENS.md](AUDITORIA-ITENS.md), 149 itens |
+| 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | Pranchas 01 a 08 e fichas em [ITENS-ARMAS.md](ITENS-ARMAS.md); falta o modelo leve e entrar no jogo |
+| 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Prancha 09 e fichas; hoje escudo nem é item, falta virar objeto |
+| 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | Pranchas 10 a 14; falta a ficha e o manto de pele |
+| 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Pranchas 15 a 19; falta a ficha |
+| 6 | Diversos: ferramenta, casa, escrita, chave, mercadoria, religioso e funerário, pessoal, estranho sem ser mágico | Pranchas 20 a 28; falta a ficha |
+| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Prancha 29; falta a ficha |
 | 8 | Desenhos e inventário: mesma luz e escala, comparar, ampliar, ordenar, buscar, estado no desenho | Por fazer |
 | 9 | Som e animação | Por fazer |
 | 10 | Economia: preço que oscila, tabela de preços, encomenda, conserto, item roubado reconhecido, desmonte | Por fazer |

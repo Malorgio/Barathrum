@@ -97,7 +97,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 
 1. **Concluir a ilha: feito em 23/12**, na `main` (detalhes no item 3 de baixo). O próximo da fila é a roupa.
 2. **Roupa dos povos:** [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md), começando pela prancha de Alder.
-3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md), começando pela tabela de todos os itens.
+3. **Armas e itens:** [ITENS-REDESIGN.md](ITENS-REDESIGN.md). Auditoria dos 149 itens, 30 pranchas (`previas/itens/`) e fichas de armas e escudos prontas; vieram da branch `itens/concept`, que ficou sem ser juntada. **Não juntar aquela branch inteira:** ela traz o conserto da fonte de Aurelia, que Felipe mandou deixar para depois. Próximo: ficha das roupas, dos consumíveis e dos diversos.
 
 **Corpos em malha cheia (23/12):** jogador sempre; moradores e inimigos humanos a menos de 5,8 m, e desfeitos além de 16 m (`52-rosto.js`). Cada corpo cheio tem cerca de 35 mil triângulos.
 - Medido no M1 com outra cópia do jogo aberta, em 2880×1800: seis moradores cheios por perto, 22,9 ms por quadro (mediana); os mesmos na malha antiga, 21,4 ms.
