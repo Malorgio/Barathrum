@@ -30,7 +30,7 @@
   const entra=async()=>{flashPrompt('A grade range. Lá dentro, a corrente de ar puxa a chama para o fundo.');await monta();if(!O||player.dead||player.zone!=='vila')return;const[x,z]=mu(2.4,0);teleport(Z,x,z,Math.PI);};
   const sai=()=>{const[x,z]=mundo(...LUG.mina);teleport('vila',x,z,ang(-1,0));};
   /* ================= ESTADO ================= */
-  const A=C.turno={fase:0,e:null,mais:[],fim:0,riscou:0,cd:0};
+  const A=C.turno={fase:0,e:null,mais:[],fim:0,riscou:0,cd:0};Object.assign(C,{mina:{Z,mu,lo,campo,raiz,monta,quadro:qT,CAM,fy,cx,cz},minaU:U});/* a câmara de Gundar (88i4) sai daqui */
   const naCamara=()=>{if(player.zone!==Z)return false;const[u,v]=lo(player.pos.x,player.pos.z);return u>CAM.u0&&u<CAM.u1&&v>CAM.v0&&v<CAM.v1;};
   const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
   const some=m=>{tira(A.e);A.mais.forEach(tira);A.e=null;A.mais=[];A.fase=0;A.cd=20;const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};
