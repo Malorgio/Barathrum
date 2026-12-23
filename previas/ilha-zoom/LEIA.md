@@ -18,7 +18,7 @@ Pedido de Felipe, 23/12/2026: mapa de relevo com biomas, em HTML, com a posiçã
 | Estradas, trilhas, rios, abrigos | traçados do jogo |
 | Ruínas | posição final que o jogo escolhe, não a do código |
 | Construções | colisão do jogo a cada 1,5 m; em Salmoura, passarelas e casas |
-| Vila do Nevoeiro e Descida do Ferro, em azul | proposta, `docs/VILA-MOSTEIRO.md` |
+| Vila do Nevoeiro e Descida do Ferro, em azul | lugar aprovado, ainda fora do jogo; `docs/VILA-MOSTEIRO.md` |
 | Hrafnvik | lugar previsto; não está no jogo |
 | Arredores e Masmorras (desligadas ao abrir) | planejados, das branches `arredores/ferrugal` e `masmorras/mapa` |
 

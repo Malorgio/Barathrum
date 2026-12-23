@@ -2,7 +2,7 @@
 
 Pedido de Felipe, 23/12/2026: a vila antiga não sai do jogo; vira encontro de rotas comerciais em outro ponto da ilha, com layout relido e menos procedural. No lugar da catedral, um mosteiro dos monges de Cuthbert, ordem de escribas, com biblioteca.
 
-**Nada disto está no jogo.** É proposta e prévia, na branch `cidades/nevoeiro-mosteiro`. Tudo em `previas/nevoeiro-mosteiro/`.
+**Nada disto está no jogo.** O lugar e os nomes foram aprovados por Felipe em 23/12/2026; a construção é prévia, na branch `cidades/nevoeiro-mosteiro`. Tudo em `previas/nevoeiro-mosteiro/`.
 
 ## O lugar
 
@@ -23,17 +23,17 @@ Jogo x −4000, z 320, a 56 m de altura, no capim do oeste.
 
 ## Vila do Nevoeiro e Aldermere
 
-Até hoje os dois nomes eram o mesmo lugar: `NOMES.md` dá "A Vila do Nevoeiro" como alcunha de Aldermere, na origem do mapa.
+Até hoje os dois nomes eram o mesmo lugar: "A Vila do Nevoeiro" era a alcunha de Aldermere, na origem do mapa.
 
-**Proposta:** passam a ser dois lugares.
+**Decidido:** são dois lugares.
 
 - **Aldermere** fica onde está, com a planta aprovada, a Rua do Sal, o começo do jogo, os saves e as missões. Nada se move.
 - **Vila do Nevoeiro** passa a ser a vila do cruzamento, relida.
-- Aldermere precisa de outra alcunha. Recomendo **a das Torres**: o texto da província já diz que é pelas torres que o povo acha a própria porta.
+- Aldermere passa a ser **a das Torres**: o texto da província já diz que é pelas torres que o povo acha a própria porta.
 - A igreja de St. Cuthbert de Aldermere mantém o nome até Felipe decidir, como igreja filha: os monges do cruzamento rezam lá. A ordem e a igreja principal ficam no mosteiro.
 - Morador nenhum do elenco antigo muda de casa nem de nome.
 
-**O que espera Felipe:** o ponto no mapa e a alcunha de Aldermere. Até lá, `NOMES.md` só registra a proposta.
+**Aprovado por Felipe em 23/12/2026:** o ponto no mapa e a alcunha. `NOMES.md` já está atualizado; no jogo, a troca entra junto com a vila.
 
 ## A vila
 
@@ -153,6 +153,7 @@ Página: `previas/nevoeiro-mosteiro/trecho/index.html` (por servidor local; `?v=
 2. Tirar abetos, pedras e bichos de cima da vila (`V8.ambiente.livres`).
 3. Reduzir por quadra, como Ferrugal, e medir no M1.
 4. Interiores: igreja, scriptorium, biblioteca e salão da estalagem.
-5. Gente e rotinas; livros legíveis; ponto no mapa e texto da província.
+5. Trocar a alcunha de Aldermere na tela (`NOMES.md` diz onde).
+6. Gente e rotinas; livros legíveis; ponto no mapa e texto da província.
 
 Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.

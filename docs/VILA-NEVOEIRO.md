@@ -1,6 +1,6 @@
 # Aldermere, A Vila do Nevoeiro · fase 1 (concept e planta)
 
-> 23/12/2026: por pedido de Felipe, há proposta de a Vila do Nevoeiro ser um lugar à parte, no cruzamento das estradas. Aldermere continua como está neste documento. Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
+> 23/12/2026: por decisão de Felipe, a Vila do Nevoeiro é um lugar à parte, no cruzamento das estradas, e Aldermere passa a ser "a das Torres". A planta de Aldermere continua como está neste documento; onde ele diz "Vila do Nevoeiro", leia Aldermere. Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
 
 Proposta para aprovação. **Nada daqui está no jogo.** A prévia fica em `previas/vila-nevoeiro/`: `index.html` (cena), `planta.html` (planta e cortes) e `planta.js` (todas as medidas; cena, desenho e contas leem daqui).
 

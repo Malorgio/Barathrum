@@ -48,14 +48,14 @@ const D=/*DADOS*/null;
 const $=i=>document.getElementById(i),hyp=Math.hypot,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 /* ---- LUGARES ---- [id, nome, x, z, tipo, texto]; x = leste, z = sul, em metros do jogo */
 const LUG=[
-['aldermere','Aldermere',0,0,'cidade','Vila de ovelha e cevada em volta de uma igreja maior do que ela. É onde a história começa.'],
+['aldermere','Aldermere',0,0,'cidade','A das Torres. Vila de ovelha e cevada em volta de uma igreja maior do que ela. É onde a história começa.'],
 ['aurelia','Aurelia',4500,-2700,'cidade','A Imperial. Sete guildas, sete selos, e um aqueduto que traz água para bairros vazios.'],
 ['ferrugal','Ferrugal',-4250,-2700,'cidade','A da Forja. Mina, fundição e casas em degraus na encosta vermelha.'],
 ['ukhumar','Ukhumar',4600,2650,'cidade','A do Zigurate. Contou a água antes de contar os reis.'],
 ['derradeira','Derradeira',-6950,420,'cidade','A da Fronteira. As casas dão as costas para o oeste.'],
 ['salmoura','Salmoura',-300,2280,'cidade','A do Sal. Ruas sobre estacas, na margem norte do lago.'],
 ['hrafnvik','Hrafnvik',1640,-3100,'prevista','A dos Corvos. Em prévia, ainda não está no jogo.'],
-['vila-do-nevoeiro','Vila do Nevoeiro',-4000,320,'proposta','Proposta: vila de passagem no encontro das estradas de Aldermere, Derradeira, Salmoura e Ferrugal, com o mosteiro dos escribas de Cuthbert no morro ao sul.'],
+['vila-do-nevoeiro','Vila do Nevoeiro',-4000,320,'proposta','Vila de passagem no encontro das estradas de Aldermere, Derradeira, Salmoura e Ferrugal, com o mosteiro dos escribas de Cuthbert no morro ao sul. Lugar aprovado, ainda não está no jogo.'],
 ['farol','O Farol',6646,3829,'ruina','Ruína na ponta sudeste, no fim da trilha que sai de Ukhumar.'],
 ['capela','A Capela',1892,3837,'ruina','Capela em ruína sobre o mar, com cemitério virado para a água.'],
 ['aldeia','A Aldeia',-5181,2027,'ruina','Aldeia abandonada na beira do Vale Afogado.'],
@@ -72,7 +72,7 @@ MASM.forEach((m,i)=>LUG.push(['masmorra-'+(i+1),m[0],m[1],m[2],'masmorra','Masmo
 D.arr.forEach((c,i)=>c.l.forEach((l,k)=>LUG.push(['arredor-'+(i+1)+'-'+(k+1),l[0],l[1],l[2],'arredor','Arredores de '+c.n+', planejado: '+l[3]+'.'])));
 const REG=[['Dentes Brancos',-1300,-4950,30],['Mata sem Fundo',-3500,-1750,24],['Mata do Meio',-1650,900,22],['Planície da Cinza',4100,-1750,24],['Vale Afogado',-3300,1500,22],['Brejo dos Devolvidos',-4500,2700,24],['Terra das Pedras em Pé',3150,2300,22],['Dunas',6500,1750,22],['Ilha da Caldeira',6250,-250,22]],
 MARES=[['Baía de Hrafnvik',-300,-3960,22],['Baía de Seixo',650,4150,22],['Lago de Salmoura',-300,2700,17]];
-const TIPO={cidade:'Cidade',prevista:'Cidade prevista',proposta:'Proposta',ruina:'Ruína',marco:'Marco',abrigo:'Abrigo',masmorra:'Masmorra planejada',arredor:'Arredores, planejado'};
+const TIPO={cidade:'Cidade',prevista:'Cidade prevista',proposta:'Vila prevista',ruina:'Ruína',marco:'Marco',abrigo:'Abrigo',masmorra:'Masmorra planejada',arredor:'Arredores, planejado'};
 const CAM=[['curvas','Curvas',1],['mata','Mata',1],['estradas','Estradas',1],['grade','Grade',1],['nomes','Regiões',1],['planta','Construções',1],['arredor','Arredores',0],['masmorra','Masmorras',0]],L={};
 $('camadas').innerHTML=CAM.map(([k,n,v])=>`<label><input type="checkbox" id="c-${k}" ${v?'checked':''}>${n}</label>`).join('');
 for(const[k,,v]of CAM){L[k]=!!v;$('c-'+k).addEventListener('change',e=>{L[k]=e.target.checked;pede();});}
@@ -213,7 +213,7 @@ $('mais').onclick=()=>zoom(.6);$('menos').onclick=()=>zoom(1.67);$('toda').oncli
 $('abre').onclick=()=>{const a=$('lado').classList.toggle('aberta');$('abre').setAttribute('aria-expanded',a);};
 /* ---- LISTA ---- */
 const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const lista=()=>{const q=limpa($('busca').value.trim()),G=[['Cidades',['cidade','prevista']],['Proposta',['proposta']],['Ruínas',['ruina']],['Marcos',['marco']],['Abrigos',['abrigo']],['Masmorras planejadas',['masmorra']],['Arredores planejados',['arredor']]],N=$('lista');N.textContent='';
+const lista=()=>{const q=limpa($('busca').value.trim()),G=[['Cidades',['cidade','prevista']],['Vila prevista',['proposta']],['Ruínas',['ruina']],['Marcos',['marco']],['Abrigos',['abrigo']],['Masmorras planejadas',['masmorra']],['Arredores planejados',['arredor']]],N=$('lista');N.textContent='';
  for(const[t,k]of G){const l=LUG.filter(p=>k.includes(p[4])&&(q?limpa(p[1]).includes(q):!['masmorra','arredor'].includes(p[4])));if(!l.length)continue;const h=document.createElement('h2');h.textContent=t;N.append(h);for(const p of l){const b=document.createElement('button'),a=document.createElement('span'),c=document.createElement('span');a.textContent=p[1];c.textContent=ref(p[2]+8400)+' '+ref(p[3]+6200);b.dataset.i=p[0];b.append(a,c);b.onclick=()=>vai(p);N.append(b);}}
  if(!N.children.length){const h=document.createElement('h2');h.textContent='Nenhum lugar com esse nome';N.append(h);}};
 $('busca').addEventListener('input',lista);$('busca').addEventListener('keydown',e=>{if(e.key==='Enter')$('lista').querySelector('button')?.click();});

@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Aldermere | 2, Rua do Sal | Felipe aprovar o trecho |
-| Vila do Nevoeiro e mosteiro | 1 e 2 em prévia, na branch `cidades/nevoeiro-mosteiro` | Felipe confirmar o ponto no mapa e a alcunha de Aldermere |
+| Vila do Nevoeiro e mosteiro | 1 e 2 em prévia, na branch `cidades/nevoeiro-mosteiro` | fase 3: reduzir o peso e medir, para pôr no jogo |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
@@ -69,7 +69,7 @@ Está no jogo a segunda versão da ilha (plano B), com os prédios antigos das c
 
 Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. cidade completa; 4. interior, gente, rotina e noite; 5. auditoria. A cidade velha só sai do jogo quando a nova estiver pronta, para nenhuma missão ficar sem dono.
 
-### Aldermere, a Vila do Nevoeiro
+### Aldermere, a das Torres
 [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md) · `previas/vila-nevoeiro/` · nada no jogo
 
 | Fase | O que entra | Estado |
@@ -87,7 +87,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 
 | Fase | O que entra | Estado |
 |---|---|---|
-| 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | Feita em 23/12. **Espera Felipe:** o ponto no mapa e a alcunha nova de Aldermere |
+| 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12; FPS não medido |
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | Por fazer |
 | 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
