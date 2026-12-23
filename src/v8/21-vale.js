@@ -60,14 +60,15 @@
   /* ---- material: triplanar, sem esticar textura em parede ---- */
   const capim=new THREE.TextureLoader().load(V8_TEX['aerial_grass_rock_diff']);capim.wrapS=capim.wrapT=THREE.RepeatWrapping;capim.colorSpace=THREE.SRGBColorSpace;capim.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   const chaoM=new THREE.MeshLambertMaterial({fog:false});chaoM.customProgramCacheKey=()=>'v8vale';
-  chaoM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{salJ:V8.salJ=V8.salJ||{value:0},jan:V8.janela,uHor:V8.aerial.hor,uAk:V8.aerial.k,tRoc:{value:TX.rockD},tCap:{value:capim},tMat:{value:TX.gD}});
+  chaoM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{salJ:V8.salJ=V8.salJ||{value:0},hraJ:V8.hraJ=V8.hraJ||{value:0},jan:V8.janela,uHor:V8.aerial.hor,uAk:V8.aerial.k,tRoc:{value:TX.rockD},tCap:{value:capim},tMat:{value:TX.gD}});
     sh.vertexShader='attribute vec4 aMix;attribute vec3 aCor;attribute float aBorda;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+sh.vertexShader
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vCor=aCor;vBorda=aBorda;vWp=position;vWn=normal;')
       .replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);');
-    sh.fragmentShader='uniform float salJ;uniform vec4 jan;uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
+    sh.fragmentShader='uniform float salJ,hraJ;uniform vec4 jan;uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
       'vec3 tri(sampler2D s,vec3 p,vec3 w){return texture2D(s,p.zy).rgb*w.x+texture2D(s,p.xz).rgb*w.y+texture2D(s,p.xy).rgb*w.z;}\n'+sh.fragmentShader
       .replace('#include <map_fragment>',`
         if(salJ>.5&&vWp.x>-509.6&&vWp.x<-190.4&&vWp.z<2379.6&&(vWp.z>2198.4||vWp.x<-404.4&&vWp.z>2157.4))discard;/* sob Salmoura o lodo é o da própria obra */
+        if(hraJ>.5){vec2 q=vWp.xz-vec2(1640.,-3100.),h=vec2(q.x+q.y,q.y-q.x)*.70710678;if(h.x>-155.&&h.x<259.&&h.y>-191.&&h.y<23.)discard;}/* sob Hrafnvik, idem */
         if(vWp.x>jan.x&&vWp.x<jan.z&&vWp.z>jan.y&&vWp.z<jan.w)discard;/* onde o chão de perto já está montado (estrada de Ferrugal), esta malha cede */
         vec3 n=normalize(vWn),bw=pow(abs(n),vec3(4.0));bw/=dot(bw,vec3(1.0));
         float mac=texture2D(tCap,vWp.xz/520.0).g*1.6+0.35;            /* mancha grande: quebra a repetição */

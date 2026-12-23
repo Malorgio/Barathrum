@@ -10,8 +10,8 @@
   {const st=28,NQ=16,TL=st*NQ,ret=(x,z,a,b,c,d)=>x>a&&x<b&&z>c&&z<d;
    const dono=(x,z)=>ret(x,z,-3200,40,-2950,-118)&&!V8.oeste.noW(x,z)||ret(x,z,-300,2940,-2750,82)||ret(x,z,-4300,-1060,-480,144)&&V8.oeste.noW(x,z)||ret(x,z,100,3508,-300,3108)&&V8.sudeste.noU(x,z)&&!(x<=1087&&z>=215)||ret(x,z,-1505,1087,215,3095);
    const LG=V8.longeCosta=new THREE.Group();LG.userData.keep=true;raiz.add(LG);const QL=new Map(),mat=V8.serraMat(1);mat.side=THREE.FrontSide;let fila=[],ger=null,ox=1e9,oz=1e9;
-   function* faz(a,b){const X=a*TL,Z=b*TL,W=NQ+3,H=new Float32Array(W*W);
-     for(let j=0;j<W;j++){for(let i=0;i<W;i++)H[j*W+i]=I.chaoDe(X+(i-1)*st,Z+(j-1)*st,st);if(j%3===2)yield;}
+   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820,NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
+     for(let j=0;j<W;j++){for(let i=0;i<W;i++)H[j*W+i]=I.chaoDe(X+(i-1)*st,Z+(j-1)*st,st,1);if(j%3===2)yield;}
      const g=new V8Geo();g.x.aNeve={a:[],n:1};const meu=[];
      for(let j=0;j<=NQ;j++){for(let i=0;i<=NQ;i++){const x=X+i*st,z=Z+j*st,k=(j+1)*W+i+1,h=H[k],s=I.costa(x,z),nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),gg=hyp(nx,nz),rr=.72+fbm(x*.02,z*.02,3)*.5;
        const pe=ss(.42,.85,gg),nor=I.cordK(x,z),alto=nor>0?0:ss(150,250,h+(noise(x*.03,z*.03)-.5)*80),or=s<420?Math.min(1,I.cinza(x,z)):0,ma=I.bosque(x,z)*(1-pe),tw=I.tn(x,z),seco=tw*I.secoK(x,z),cl=1+tw*.85*(1-ma)*(1-pe);
@@ -100,7 +100,7 @@
   const mt=(x,y,z,s,sy,r)=>new THREE.Matrix4().compose(V(x,y,z),Q.setFromEuler(EU.set((r()-.5)*.5,r()*6.28,(r()-.5)*.5)).clone(),V(s,s*sy,s));
   const perto_=(a,b)=>{const cx=(a+.5)*TQ,cz=(b+.5)*TQ,s=I.costa(cx,cz);return s<170&&s>-130||I.ILH.some(q=>hyp(q.x-cx,q.z-cz)<q.r+90);};
   const fazPedra=(a,b)=>{const r=rnd((a+90)*733+(b+90)*131+5),L=[],ob=[],x0=a*TQ,z0=b*TQ,ks=I.sulK(x0+TQ/2,z0+TQ/2);
-    for(let i=0;i<mix(64,20,ks);i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks),q=r();if(s<-34||s>W+34||I.trilha(x,z)[0]<6)continue;
+    for(let i=0;i<mix(64,20,ks);i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks),q=r();if(s<-34||s>W+34||I.trilha(x,z)[0]<6||I.cidade&&I.cidade(x,z))continue;
       /* rochedo se junta: grupos de pedra, com vão para passar entre eles */if(noise(x*.045+3,z*.045)<mix(.50,.66,ks))continue;
       const k=.45+q*q*q*mix(3.4,1.5,ks),y=groundH(x,z);{const t=.85+r()*.35;L.push([mt(x,y-.22*k,z,k,.7+r()*.4,r),[1.35*t,1.52*t,1.72*t]]);}if(k>.65)ob.push({x,z,r:k*.84});}
     return{m:L.length?inst(V8.boulder,V8.rockM,L,true,true):null,ob};};

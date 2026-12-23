@@ -8,10 +8,10 @@ const cx=()=>memo('cx1',()=>new T.BoxGeometry(.97,.94,.94)),
  ton1=()=>memo('tn1',()=>K.torno([[0,0],[.28,0],[.37,.48],[.28,.96],[0,.9]],8)),aro1=()=>memo('ar1',()=>new T.TorusGeometry(1,.035,3,9).rotateX(Math.PI/2)),rol1=()=>memo('ro1',()=>K.torno([[.27,0],[.39,.05],[.39,.38],[.29,.42],[.27,.05]],10)),
  pei1=()=>memo('px1',()=>K.malha([-.1,0,0,.1,0,0,-.1,-.68,0,.1,-.68,0],[0,2,1,1,2,3]));
 /* tipo -> [meio, longe]; null = some */
-const T_={viga:[cx,cx],tora:[tora1,cx],pedra:[ped1,ped1],escama:[esc1,esc1],tufo:[tuf1,null],tonel:[ton1,ton1],aro:[aro1,null],rolo:[rol1,null],peixe:[pei1,null]};
-const etiqueta=()=>{for(let i=0;i<9;i++)K.pedra_(i).userData.t='pedra';for(let i=0;i<5;i++)K.tufo(i).userData.t='tufo';for(const n of['escama','tonel','aro','rolo','peixe'])memo(n,()=>new T.BufferGeometry()).userData.t=n;};
+export const T_={viga:[cx,cx],tora:[tora1,cx],pedra:[ped1,ped1],escama:[esc1,esc1],tufo:[tuf1,null],tonel:[ton1,ton1],aro:[aro1,null],rolo:[rol1,null],peixe:[pei1,null]};
+export const etiqueta=()=>{for(let i=0;i<9;i++)K.pedra_(i).userData.t='pedra';for(let i=0;i<5;i++)K.tufo(i).userData.t='tufo';for(const n of['escama','tonel','aro','rolo','peixe'])memo(n,()=>new T.BufferGeometry()).userData.t=n;};
 /* a 44 m, vara com menos de 9 cm ou peça com menos de 35 cm não ocupa dois pontos da tela */
-const grossas=its=>{const r=its.filter(([q,i])=>{const e=q.m[i].elements,a=[Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10])].sort((x,y)=>x-y);return a[1]>.09&&a[2]>.35;});return r.length?r:its.slice(0,1);};
+export const grossas=its=>{const r=its.filter(([q,i])=>{const e=q.m[i].elements,a=[Math.hypot(e[0],e[1],e[2]),Math.hypot(e[4],e[5],e[6]),Math.hypot(e[8],e[9],e[10])].sort((x,y)=>x-y);return a[1]>.09&&a[2]>.35;});return r.length?r:its.slice(0,1);};
 export const D1=13,D2=44;const NOS=[],GR=[],SO=[];export const conta={};
 const malhaDe=(g,mt,its,q0)=>{const h=g.clone();if(!h.attributes.uv)h.setAttribute('uv',new T.BufferAttribute(new Float32Array(h.attributes.position.count*2),2));const o=new T.InstancedMesh(h,mt,its.length),r=new Float32Array(its.length),c=new Float32Array(its.length*3);its.forEach(([q,i],j)=>{o.setMatrixAt(j,q.m[i]);r[j]=q.r[i];if(q0){const k=corLonge[q.mt.name](q.r[i]);c.set(k,j*3);return;}c[j*3]=q.c[i*3];c[j*3+1]=q.c[i*3+1];c[j*3+2]=q.c[i*3+2];});h.setAttribute('aR',new T.InstancedBufferAttribute(r,1));if(!h.attributes.aC)h.setAttribute('aC',new T.InstancedBufferAttribute(c,3));o.computeBoundingSphere();o.castShadow=!['veu','brilho','capim','corda','peixe'].includes(mt.name);o.receiveShadow=true;o.matrixAutoUpdate=false;raiz.add(o);return o;};
 /* malhas únicas de telhado e forro viram uma só por quarteirão */
@@ -26,7 +26,8 @@ export const leve=(g,cel)=>{const p=g.attributes.position,n=g.attributes.normal,
  const h=new T.BufferGeometry();h.setAttribute('position',new T.Float32BufferAttribute(P,3));h.setAttribute('normal',new T.Float32BufferAttribute(Q,3));h.setAttribute('uv',new T.Float32BufferAttribute(U,2));if(ac)h.setAttribute('aC',new T.Float32BufferAttribute(pC,3));h.setIndex(I);return h;};
 const _lv=new Map(),leveDe=(g,cel)=>{const k=g.uuid+cel.toPrecision(2);if(!_lv.has(k))_lv.set(k,leve(g,cel));return _lv.get(k);};
 /* interior: um conjunto por casa, ligado e desligado inteiro */
-export function grupo(f){f();const o=[];for(const q of L.values()){const m=malhaDe(q.g,q.mt,q.m.map((_,i)=>[q,i]));m.castShadow=false;if(q.mt.name==='veu')m.layers.set(1);o.push(m);}L.clear();return o;}
+/* quem assa a cidade para o jogo recebe as peças em vez das malhas */export const GANCHO={f:null};
+export function grupo(f){f();if(GANCHO.f){const q=[...L.values()];L.clear();return GANCHO.f(q);}const o=[];for(const q of L.values()){const m=malhaDe(q.g,q.mt,q.m.map((_,i)=>[q,i]));m.castShadow=false;if(q.mt.name==='veu')m.layers.set(1);o.push(m);}L.clear();return o;}
 export function fecha(){etiqueta();junta1();const B=new Map(),B2=new Map();
  for(const q of L.values()){const t=q.g.userData.t;q.m.forEach((m,i)=>{const e=m.elements;if(!t){const k='x'+q.g.uuid+q.mt.uuid+(q.mt.name==='veu'?'':Math.floor(e[12]/20)+','+Math.floor(e[14]/20));if(!B.has(k))B.set(k,{t:null,q,its:[]});B.get(k).its.push([q,i]);return;}
    const k=t+q.mt.uuid+Math.floor(e[12]/16)+','+Math.floor(e[14]/16)+','+Math.floor(e[13]/16);const cl=corLonge[q.mt.name],f=(cl?({viga:'v',tora:'v'}[t]||t):t+q.mt.uuid)+Math.floor(e[12]/44)+','+Math.floor(e[14]/44);if(!B2.has(f))B2.set(f,{t,q,cl:!!cl,its:[]});B2.get(f).its.push([q,i]);const kk=k+f;if(!B.has(kk))B.set(kk,{t,q,its:[],f:B2.get(f)});B.get(kk).its.push([q,i]);});}
