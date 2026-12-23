@@ -46,8 +46,9 @@ M1, janela de 1440×900 com a escala automática do jogo (0,6 a 0,68).
 |---|---|---|
 | 23/12, meio-dia, carga baixa | fase 1 | 41 (24,2 ms; p95 29,2) |
 | 23/12, 15h, com o jogo de outra sessão aberto na mesma máquina | fases 1, 2 e 3 | 17, 18 e 14 |
+| 23/12, 15h20, idem, mais disputada | fases 1, 2 e 3; vila como controle | 8, 11 e 12; vila 8 |
 
-**A meta de 30 FPS só foi provada na fase 1.** As fases 2 e 3 ainda não têm medição com a máquina livre.
+**A meta de 30 FPS só foi provada na fase 1.** As fases 2 e 3 ainda não têm medição com a máquina livre. Na rodada com controle, a câmara não ficou abaixo da vila: a queda foi da máquina, não da luta. Repetir com nenhum outro jogo aberto.
 
 ## O que falta ou está abaixo do padrão
 
