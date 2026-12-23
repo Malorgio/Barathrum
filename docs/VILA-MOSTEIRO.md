@@ -225,6 +225,8 @@ No jogo desde 23/12. Felipe pediu "Interiores e livros"; pôr no jogo não é ap
 
 **O que se faz.** Ler os 22 livros: quatro abertos nas mesas do scriptorium, um na estante do coro da igreja, dezesseis nas estantes da torre, por região, e o da portaria do lado de fora, junto à porta. O da portaria se escreve na hora: a última linha é de quem abre, e muda com quantos livros já leu. Na estalagem: sopa (4 de prata miúda), chave (12) e uma noite de sono, que salva o jogo.
 
+![leitura](../previas/nevoeiro-mosteiro/interiores/livro.jpg)
+
 **Leitura.** Faixa escura à esquerda, sem caixa, com o lugar atrás. Setas, A/D ou E viram a folha; Esc fecha. Um livro da estante volta para a estante. O que já foi lido fica no jogo salvo.
 
 | Arquivo | O que é |
@@ -238,4 +240,17 @@ No jogo desde 23/12. Felipe pediu "Interiores e livros"; pôr no jogo não é ap
 
 **A luz** vem assada em dois canais: fogo, fixo, e dia, que muda de cor e força com a hora. Só a sala em que se está é desenhada.
 
-MEDIDAS
+**Conferido em 23/12, noite**, em cópia separada (roteiros em `ferramentas/foto/nevoeiro/`), sem erro de JavaScript:
+
+- Estalagem inteira: entrar, sopa, chave, subir, dormir das 22 h até de manhã, descer, sair para o largo.
+- Igreja: entrar, andar pela nave, cruzeiro, braço sul e nave baixa, sair para o adro.
+- Livro da Portaria abre do lado de fora.
+- Quadro, janela de 1440×900 na densidade 1, com outra cópia do jogo aberta em parte da medida: igreja 32,6 ms, scriptorium 16,7, torre 16,9, salão 18,0. Meta: 33. A igreja está no limite.
+
+**Ainda não conferido** (os testes estavam na fila quando isto foi enviado):
+
+- subir e descer o caracol da torre andando, e as duas galerias (`sa2.json`);
+- virar as folhas pelas teclas, depois do conserto que passou o livro à frente dos outros comandos, e abrir a estante (`sa2.json`);
+- salvar dentro das salas e Continuar, com a lista de livros lidos (`si1.json`, depois `si2.json`);
+- a claridade nova das salas (exposição 1,9), que só foi vista antes de aumentar; as fotos acima são sem o escurecimento de borda do jogo;
+- quadro da igreja com o Mac livre; controle.

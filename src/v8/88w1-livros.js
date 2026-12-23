@@ -123,10 +123,12 @@
     const b=[];if(k)b.push(['Folha anterior',()=>vira(-1)]);b.push([fim?(lista?'Devolver à estante':'Fechar o livro'):'Virar a folha',()=>vira(1)],['folha '+(k+1)+' de '+P.length]);if(!fim)b.push(['Fechar',()=>lista?estante(...lista):fecha()]);E.appendChild(pe(...b));E.querySelectorAll('.p button')[k?1:0].focus({preventScroll:true});};
   const estante=(t,ids,sub)=>{id=null;lista=[t,ids,sub];const c=cab(t,sub||'as lombadas ao alcance da mão'),l=document.createElement('div');l.className='l';for(const q of ids){const b=document.createElement('button');b.textContent=L[q][0];const s=document.createElement('small');s.textContent=L[q][1]+(V8.lidos.has(q)?' · lido':'');b.appendChild(s);b.onclick=()=>{id=q;k=0;mostra();};l.appendChild(b);}c.appendChild(l);E.appendChild(pe(['Afastar-se da estante',fecha]));abre();(l.querySelector('button')).focus({preventScroll:true});};
   V8.livro=q=>{lista=null;id=q;k=0;abre();mostra();};V8.estante=estante;V8.fechaLivro=fecha;
-  addEventListener('keydown',e=>{if(!E.classList.contains('open')||V8.pausa)return;const c=e.code;e.stopImmediatePropagation();
-    if(['Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','KeyE','KeyA','KeyD','KeyW','KeyS','Tab','Backspace'].includes(c))e.preventDefault();if(e.repeat||performance.now()-desde<220)return;
-    if(c==='Escape'||c==='Backspace')return id&&lista?estante(...lista):fecha();
-    if(id){if(['ArrowRight','Space','Enter','KeyE','KeyD'].includes(c))vira(1);else if(['ArrowLeft','KeyA'].includes(c))vira(-1);return;}
-    const B=[...E.querySelectorAll('button')],i=B.indexOf(document.activeElement);if(['ArrowDown','KeyS','Tab'].includes(c))B[(i+1)%B.length].focus();else if(['ArrowUp','KeyW'].includes(c))B[(i+B.length-1)%B.length].focus();else if(['Enter','Space','KeyE'].includes(c)&&i>=0)B[i].click();},true);
+  V8.volta=()=>id&&lista?estante(...lista):fecha();
+  /* chamada por 70-comandos antes de qualquer outra tecla; true = a tecla era do livro */
+  V8.teclaLivro=e=>{if(!E.classList.contains('open')||V8.pausa)return false;if(e.metaKey||e.ctrlKey||/^F\d/.test(e.code))return false;const c=e.code;e.stopImmediatePropagation();
+    if(['Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','KeyE','KeyA','KeyD','KeyW','KeyS','Tab','Backspace'].includes(c))e.preventDefault();if(e.repeat||performance.now()-desde<220)return true;
+    if(c==='Escape'||c==='Backspace'){V8.volta();return true;}
+    if(id){if(['ArrowRight','Space','Enter','KeyE','KeyD'].includes(c))vira(1);else if(['ArrowLeft','KeyA'].includes(c))vira(-1);return true;}
+    const B=[...E.querySelectorAll('button')],i=B.indexOf(document.activeElement);if(['ArrowDown','KeyS','Tab'].includes(c))B[(i+1)%B.length].focus();else if(['ArrowUp','KeyW'].includes(c))B[(i+B.length-1)%B.length].focus();else if(['Enter','Space','KeyE'].includes(c)&&i>=0)B[i].click();return true;};
   setTimeout(()=>V8.telas&&V8.telas.T.push({id:'v8livro',ab:e=>e.classList.contains('open'),fe:fecha,nv:2,el:E,era:false}),0);
 }

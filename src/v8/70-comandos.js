@@ -63,7 +63,7 @@
   /* 1 a 6 usam direto o espaço do cinto; tecla que tiver outro comando fica com ele */
   const cintoN=i=>{const c=CT[i];if(!c)return;V8.cintoI=i;V8.cintoT=3;if(c.n()>0){if(!(V8.fazendo&&V8.fazendo()))c.usa();}else flashPrompt('Nada nesse espaço do cinto.');};
   let capt=null;const digita=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||'')&&e.target.type!=='range'&&e.target.type!=='checkbox';
-  const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
+  const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(baixo&&!capt&&V8.teclaLivro&&V8.teclaLivro(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
     if(!started||player.dead)return;if(narration.active)return;
     const T=tela();if(T){/* na tela: setas navegam, a mesma tecla fecha, Esc fecha */
       if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();fecha(T);return;}if(id&&FECHA[id]&&T.id===FECHA[id][0]||id==='ajuda'&&T.id==='v8pausa'){e.preventDefault();e.stopImmediatePropagation();fecha(T);return;}
@@ -84,7 +84,7 @@
 
   /* ---- foco dentro de qualquer tela: por posição, não por ordem no código ---- */
   function navega(T,[sx,sy]){const L=[...T.querySelectorAll('button,input,select,[tabindex="0"],.slot,.invItem')].filter(b=>b.offsetWidth>0&&!b.disabled);if(!L.length)return;const a=document.activeElement;if(!L.includes(a)){L[0].focus();return;}const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;let b=null,bs=1e9;for(const q of L){if(q===a)continue;const s=q.getBoundingClientRect(),dx=s.left+s.width/2-x,dy=s.top+s.height/2-y,f=dx*sx+dy*sy,l=Math.abs(dx*sy)+Math.abs(dy*sx);if(f<4)continue;const k=f+l*2.4;if(k<bs){bs=k;b=q;}}if(b){b.focus();b.scrollIntoView({block:'nearest'});}}V8.navega=navega;
-  function fecha(T){if(T.id==='v8pausa'){if(T.dataset.sub){pausa(true);return;}pausa(false);return;}if(T.id==='dlgTree'){closeDialogueTree();return;}for(const k in FECHA)if(T.id===FECHA[k][0]){FECHA[k][1]();return;}const b=T.querySelector('[id$="Close"],.panelBack');if(b)b.click();else T.classList.remove('open');}
+  function fecha(T){if(T.id==='v8livro')return V8.volta();if(T.id==='v8pausa'){if(T.dataset.sub){pausa(true);return;}pausa(false);return;}if(T.id==='dlgTree'){closeDialogueTree();return;}for(const k in FECHA)if(T.id===FECHA[k][0]){FECHA[k][1]();return;}const b=T.querySelector('[id$="Close"],.panelBack');if(b)b.click();else T.classList.remove('open');}
 
   /* ================= TRAVA NO ALVO ================= */
   const visada=e=>{const dx=e.pos.x-player.pos.x,dz=e.pos.z-player.pos.z,d=hyp(dx,dz);if(player.zone!=='vila'){for(let i=1;i<10;i++){const x=player.pos.x+dx*i/10,z=player.pos.z+dz*i/10;if((wallsByZone[player.zone]||[]).some(w=>x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ&&w.maxX-w.minX+w.maxZ-w.minZ>5))return false;}return true;}

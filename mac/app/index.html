@@ -69950,7 +69950,7 @@ const V8dom=[];
   /* 1 a 6 usam direto o espaço do cinto; tecla que tiver outro comando fica com ele */
   const cintoN=i=>{const c=CT[i];if(!c)return;V8.cintoI=i;V8.cintoT=3;if(c.n()>0){if(!(V8.fazendo&&V8.fazendo()))c.usa();}else flashPrompt('Nada nesse espaço do cinto.');};
   let capt=null;const digita=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||'')&&e.target.type!=='range'&&e.target.type!=='checkbox';
-  const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
+  const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(baixo&&!capt&&V8.teclaLivro&&V8.teclaLivro(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
     if(!started||player.dead)return;if(narration.active)return;
     const T=tela();if(T){/* na tela: setas navegam, a mesma tecla fecha, Esc fecha */
       if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();fecha(T);return;}if(id&&FECHA[id]&&T.id===FECHA[id][0]||id==='ajuda'&&T.id==='v8pausa'){e.preventDefault();e.stopImmediatePropagation();fecha(T);return;}
@@ -69971,7 +69971,7 @@ const V8dom=[];
 
   /* ---- foco dentro de qualquer tela: por posição, não por ordem no código ---- */
   function navega(T,[sx,sy]){const L=[...T.querySelectorAll('button,input,select,[tabindex="0"],.slot,.invItem')].filter(b=>b.offsetWidth>0&&!b.disabled);if(!L.length)return;const a=document.activeElement;if(!L.includes(a)){L[0].focus();return;}const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;let b=null,bs=1e9;for(const q of L){if(q===a)continue;const s=q.getBoundingClientRect(),dx=s.left+s.width/2-x,dy=s.top+s.height/2-y,f=dx*sx+dy*sy,l=Math.abs(dx*sy)+Math.abs(dy*sx);if(f<4)continue;const k=f+l*2.4;if(k<bs){bs=k;b=q;}}if(b){b.focus();b.scrollIntoView({block:'nearest'});}}V8.navega=navega;
-  function fecha(T){if(T.id==='v8pausa'){if(T.dataset.sub){pausa(true);return;}pausa(false);return;}if(T.id==='dlgTree'){closeDialogueTree();return;}for(const k in FECHA)if(T.id===FECHA[k][0]){FECHA[k][1]();return;}const b=T.querySelector('[id$="Close"],.panelBack');if(b)b.click();else T.classList.remove('open');}
+  function fecha(T){if(T.id==='v8livro')return V8.volta();if(T.id==='v8pausa'){if(T.dataset.sub){pausa(true);return;}pausa(false);return;}if(T.id==='dlgTree'){closeDialogueTree();return;}for(const k in FECHA)if(T.id===FECHA[k][0]){FECHA[k][1]();return;}const b=T.querySelector('[id$="Close"],.panelBack');if(b)b.click();else T.classList.remove('open');}
 
   /* ================= TRAVA NO ALVO ================= */
   const visada=e=>{const dx=e.pos.x-player.pos.x,dz=e.pos.z-player.pos.z,d=hyp(dx,dz);if(player.zone!=='vila'){for(let i=1;i<10;i++){const x=player.pos.x+dx*i/10,z=player.pos.z+dz*i/10;if((wallsByZone[player.zone]||[]).some(w=>x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ&&w.maxX-w.minX+w.maxZ-w.minZ>5))return false;}return true;}
@@ -77622,11 +77622,13 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
     const b=[];if(k)b.push(['Folha anterior',()=>vira(-1)]);b.push([fim?(lista?'Devolver à estante':'Fechar o livro'):'Virar a folha',()=>vira(1)],['folha '+(k+1)+' de '+P.length]);if(!fim)b.push(['Fechar',()=>lista?estante(...lista):fecha()]);E.appendChild(pe(...b));E.querySelectorAll('.p button')[k?1:0].focus({preventScroll:true});};
   const estante=(t,ids,sub)=>{id=null;lista=[t,ids,sub];const c=cab(t,sub||'as lombadas ao alcance da mão'),l=document.createElement('div');l.className='l';for(const q of ids){const b=document.createElement('button');b.textContent=L[q][0];const s=document.createElement('small');s.textContent=L[q][1]+(V8.lidos.has(q)?' · lido':'');b.appendChild(s);b.onclick=()=>{id=q;k=0;mostra();};l.appendChild(b);}c.appendChild(l);E.appendChild(pe(['Afastar-se da estante',fecha]));abre();(l.querySelector('button')).focus({preventScroll:true});};
   V8.livro=q=>{lista=null;id=q;k=0;abre();mostra();};V8.estante=estante;V8.fechaLivro=fecha;
-  addEventListener('keydown',e=>{if(!E.classList.contains('open')||V8.pausa)return;const c=e.code;e.stopImmediatePropagation();
-    if(['Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','KeyE','KeyA','KeyD','KeyW','KeyS','Tab','Backspace'].includes(c))e.preventDefault();if(e.repeat||performance.now()-desde<220)return;
-    if(c==='Escape'||c==='Backspace')return id&&lista?estante(...lista):fecha();
-    if(id){if(['ArrowRight','Space','Enter','KeyE','KeyD'].includes(c))vira(1);else if(['ArrowLeft','KeyA'].includes(c))vira(-1);return;}
-    const B=[...E.querySelectorAll('button')],i=B.indexOf(document.activeElement);if(['ArrowDown','KeyS','Tab'].includes(c))B[(i+1)%B.length].focus();else if(['ArrowUp','KeyW'].includes(c))B[(i+B.length-1)%B.length].focus();else if(['Enter','Space','KeyE'].includes(c)&&i>=0)B[i].click();},true);
+  V8.volta=()=>id&&lista?estante(...lista):fecha();
+  /* chamada por 70-comandos antes de qualquer outra tecla; true = a tecla era do livro */
+  V8.teclaLivro=e=>{if(!E.classList.contains('open')||V8.pausa)return false;if(e.metaKey||e.ctrlKey||/^F\d/.test(e.code))return false;const c=e.code;e.stopImmediatePropagation();
+    if(['Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','KeyE','KeyA','KeyD','KeyW','KeyS','Tab','Backspace'].includes(c))e.preventDefault();if(e.repeat||performance.now()-desde<220)return true;
+    if(c==='Escape'||c==='Backspace'){V8.volta();return true;}
+    if(id){if(['ArrowRight','Space','Enter','KeyE','KeyD'].includes(c))vira(1);else if(['ArrowLeft','KeyA'].includes(c))vira(-1);return true;}
+    const B=[...E.querySelectorAll('button')],i=B.indexOf(document.activeElement);if(['ArrowDown','KeyS','Tab'].includes(c))B[(i+1)%B.length].focus();else if(['ArrowUp','KeyW'].includes(c))B[(i+B.length-1)%B.length].focus();else if(['Enter','Space','KeyE'].includes(c)&&i>=0)B[i].click();return true;};
   setTimeout(()=>V8.telas&&V8.telas.T.push({id:'v8livro',ab:e=>e.classList.contains('open'),fe:fecha,nv:2,el:E,era:false}),0);
 }
 </script>
@@ -77707,7 +77709,7 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   {const _p=V8.paraSave;V8.paraSave=(...a)=>({..._p(...a),quarto:pago});const _a=applySave;applySave=function(d){_a(d);pago=d&&d.v8&&d.v8.quarto?1:0;};}
   /* ================= TEMPO ================= */
   let tt=0,ult=null;const lc=new T3.Vector3(),C3=(a,b,k)=>[0,1,2].map(i=>mix(a[i],b[i],k));
-  {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const d=dayCycle.daylight||0,k=sala(),e=k==='igreja'?1:k==='salao'||k==='quarto'?.8:.9;hemi.color.setHex(0x8b93a0);hemi.groundColor.setHex(0x33291f);hemi.intensity=(.26+.30*d)*e;scene.fog.color.setHex(0x0f0e0e);scene.background.setHex(0x060606);scene.fog.density=.005;renderer.toneMappingExposure=1.35;};}
+  {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const d=dayCycle.daylight||0,k=sala(),e=k==='igreja'?1:k==='salao'||k==='quarto'?.8:.9;hemi.color.setHex(0x8b93a0);hemi.groundColor.setHex(0x33291f);hemi.intensity=(.36+.44*d)*e;scene.fog.color.setHex(0x0f0e0e);scene.background.setHex(0x060606);scene.fog.density=.005;renderer.toneMappingExposure=1.9;};}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const dentro=player.zone===Z;raiz.visible=dentro&&!!O;if(dentro&&!O&&!fase&&!erro)monta();
     if(!dentro){ult=null;if(!fase&&!erro&&V8.nevoeiroPronta&&player.zone==='vila'&&hyp(player.pos.x-N.O[0]-20,player.pos.z-N.O[2]-30)<170)monta();return;}
     if(!O)return;tt+=dt;const k=sala();if(k&&k!==ult){ult=k;ZONES[Z].name=S[k].n;ZONES[Z].sub=S[k].sub;/* só a sala em que se está vai para a placa de vídeo */for(const o of O.L){const c=o.geometry.boundingBox;const q=S[k].o,b=S[k].c;o.visible=c.max.x>q[0]+b[0]-.7&&c.min.x<q[0]+b[1]+.7&&c.max.z>q[1]+b[2]-.7&&c.min.z<q[1]+b[3]+.7;}}
