@@ -148,6 +148,11 @@ A `main` **não** tem tudo: estas branches estão no GitHub e ainda não foram j
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. O terreno grosso cobre a praça até a fila de células finas acabar (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`; as outras estradas usam o mesmo código). Leitura do código, ainda sem prova por medição. Conserto sugerido: abrir a janela `V8.janela` assim que a célula do jogador ficar pronta e aumentá-la conforme as vizinhas terminam. Conferir com a máquina livre.
 11. **Título de lugar:** resolvido em 22/12 pela fila única (dois lugares seguidos, só o segundo aparece).
 12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
+13. **Masmorras ([MASMORRAS.md](MASMORRAS.md)), branch `masmorras/mapa`:** a fase 1 é só prévia e **para aqui até o sim de Felipe**, mesmo com a aprovação automática das outras frentes.
+   - **Feito:** quinze masmorras no relevo que o jogo lê, ficha de cada uma, planta, corte e concept da cripta de Aldermere. Tudo em `previas/masmorras/`; como refazer, no `LEIA.md` de lá.
+   - **Depois do sim, fase 2:** construir a cripta em prévia, a partir de `previas/masmorras/cripta.js`. Ela se encaixa na igreja nova e no mausoléu dos arredores, que ainda não estão no jogo.
+   - **Conferir na fase 2:** a folga de 0,6 m entre a abóbada velha e a cripta alta, e o FPS no M1. Nada foi medido.
+   - **Decisões que vêm depois:** maré só da gruta (12), água com nível próprio (3, 8 e 9) e o lugar da cisterna dentro de Aurelia (6).
 
 ## Branches antigas
 
