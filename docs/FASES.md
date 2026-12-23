@@ -95,7 +95,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | **Feita em 23/12, no jogo.** Medidas e arquivos em `VILA-MOSTEIRO.md`, "No jogo" |
-| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Falta gente e rotina |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Falta conferir torre, teclas do livro e salvar lá dentro; depois, gente e rotina |
 | 5 | Auditoria | Por fazer |
 
 ### Lagoa da Revelação, começo do jogo

@@ -58,7 +58,7 @@
   it('scriptorium',12.6,0,1.5,'Entrar na Torre dos Livros',()=>vai('torre'));it('torre',0,4.4,1.3,'Voltar ao scriptorium',()=>vai('scriptorium',[11.4,0],-PI/2),{cond:()=>!T.k&&!T.esc});
   /* ================= O QUE SE LÊ ================= */
   const abre=(k,x,z,r,id)=>it(k,x,z,r,'Ler: '+V8.livros[id][0],()=>V8.livro(id));
-  abre('scriptorium',-6.9,0,1.5,'regra');abre('scriptorium',-3.7,0,1.5,'agua');abre('scriptorium',3.7,0,1.5,'mapas');abre('scriptorium',6.9,0,1.5,'data');abre('igreja',0,-10.9,1.7,'voltaram');
+  abre('scriptorium',-6.9,0,1.5,'regra');abre('scriptorium',-3.7,0,1.5,'agua');abre('scriptorium',3.7,0,1.5,'mapas');abre('scriptorium',6.9,0,1.5,'data');abre('igreja',0,-10.9,2.6,'voltaram');
   /* estantes: [andar, face de doze em doze a partir da porta, nome, livros] */
   for(const[a,f,n,ids]of[[0,2,'Aldermere',['tabua','covas','torres']],[0,10,'Ferrugal',['martelo','pao']],[1,2,'Aurelia',['cadeira','via','bairros']],[1,10,'Derradeira',['costas']],[1,5,'Ukhumar',['tijolos','palmo','verao']],[2,3,'Salmoura',['riscos','pontes']],[2,9,'As estradas',['leguas','faca']]]){const g=PI/2+f*PI/6;it('torre',Math.cos(g)*4.2,Math.sin(g)*4.2,1.25,'Procurar na estante: '+n,()=>V8.estante(n,ids,'estante de '+(n==='As estradas'?'viagem':n)+(a?', '+(a>1?'segunda':'primeira')+' galeria':', térreo')),{cond:()=>T.k===a&&!T.esc});}
   {const c={c:[58.5,127],d:7,g:212},/* a portaria da planta */g=c.g*PI/180,z=c.d/2+.9,x=2.9,p=[c.c[0]+x*Math.cos(g)+z*Math.sin(g),c.c[1]-x*Math.sin(g)+z*Math.cos(g)];addInteract('vila',N.O[0]+p[0],N.O[2]+p[1],2.2,'Ler: Livro da Portaria',()=>V8.livro('portaria'));N.salas.portaria=p;}

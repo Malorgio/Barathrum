@@ -16,7 +16,7 @@
 "n": "te-livro"
 },
 {
-"js": "tec('ArrowRight');await w(500);tec('KeyE');await w(500);reg('folha',document.querySelector('#v8livro .p i').textContent);reg('aberta',V8.tela()&&V8.tela().id);tec('Escape');await w(400);reg('fechou',!document.querySelector('#v8livro').classList.contains('open')&&!V8.pausa);reg('lidos',V8.lidos.size);anda(0,-6);anda(12.2,-4.1);reg('sobe',await usa('Subir ao scriptorium',0));await passa();reg('scr',pos());reg('corredor',anda(0,1.7));reg('mesa',anda(6.9,1.4));await w(500);",
+"js": "tec('ArrowRight');await w(500);tec('KeyE');await w(500);reg('folha',(document.querySelector('#v8livro .p i')||{}).textContent||'nada');reg('aberta',V8.tela()&&V8.tela().id);tec('Escape');await w(400);reg('fechou',!document.querySelector('#v8livro').classList.contains('open')&&!V8.pausa);reg('lidos',V8.lidos.size);anda(0,-6);anda(12.2,-4.1);reg('sobe',await usa('Subir ao scriptorium',0));await passa();reg('scr',pos());reg('corredor',anda(0,1.7));reg('mesa',anda(6.9,1.4));await w(500);",
 "t": 60,
 "n": "te-script"
 },
