@@ -263,7 +263,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 ## 13. Defeitos conhecidos
 
-- Chão preto ao chegar de viagem rápida em Ferrugal (item 10 de [CONTINUAR.md](CONTINUAR.md), com causa provável e conserto).
+- Chão preto ao chegar de viagem rápida em Ferrugal: não se repetiu na medida de 23/12 (item 10 de [CONTINUAR.md](CONTINUAR.md)).
 - Nome de lugar por cima do anterior depois de duas viagens rápidas seguidas.
 - `icon.png` antigo dentro do app instalado.
 

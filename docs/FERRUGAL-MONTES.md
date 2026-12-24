@@ -289,6 +289,12 @@ Código: `src/v8/88h-ferrugal-gente.js` (quem é, horário) e `src/v8/89zg-ferru
 
 Antes e depois do turno os dois riscam o quadro e sentam na Casa do Turno, e depois comem na cantina. Os dez moradores antigos também passam pelas salas: Dulce na cantina o dia todo, Celina e Saturnino na igreja, Brígida, Agostinho e Nicolau na guilda.
 
+**Conferido em cópia isolada (23/12):** 88 trajetos de rua entre postos, todos com caminho; ocupação das quatro salas em 19 horas do dia; a troca das duas da tarde vista por dentro; volta para a rua; nenhum erro. Cantina com seis pessoas, 1920×1080, M1 com outras sessões abertas: 26 ms por quadro, contra 20 ms sem gente. Fotos `gente-*.jpg` em `previas/ferrugal-no-jogo/`.
+
+**Não conferido:** salvar numa sala com gente e continuar; conversa com quem está sentado; um dia inteiro sem pular horas.
+
+**Para a auditoria:** calçamento molhado da praça quase preto (visto da chegada, 13h); lareira da guilda sem chama; saia e capa de quem senta.
+
 ### Ainda provisório na fase 4
 
 - Não se sobe nos andaimes nem no coro.

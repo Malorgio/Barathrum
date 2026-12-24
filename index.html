@@ -82255,7 +82255,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
   const DEN=new Map();let atual=null,novo=true,rT=0;
   const larga=v=>{DEN.delete(v);if(v.k&&v.k.tool)v.k.tool.visible=true;v.emCasa=null;v.sentaFer=0;const p=v.porta||C.portaDe[atual||'turno'];v.pos.set(p.x,0,p.z);v.g.visible=false;v.rt=null;if(v.mv)v.mv.t=0;};
   const vaga=(k,v)=>{const oc=[...DEN.values()].map(q=>q.P[q.P.length-1]);return LUGARES[k].find(a=>!oc.includes(a))||LUGARES[k][LUGARES[k].length-1];};
-  const plano=(k,v)=>{const p=PROPRIO[k][v.p];if(p)return p;const a=vaga(k,v);return k==='turno'?[[...DEN.values()].some(q=>q.P[0]===RISCA)?RISCA2:RISCA,a]:[a];};
+  const plano=(k,v)=>{const p=PROPRIO[k][v.p];if(p)return p;const a=vaga(k,v);return k==='turno'?[[...DEN.values()].some(q=>q.P[0]===RISCA&&!q.i&&!q.vai)?RISCA2:RISCA,a]:[a];};
   const chegou=(v,k)=>{const P=plano(k,v),q={k,P,i:0,rot:null,vai:0,t:0,ph:Math.random()*9};
     if(novo){q.i=riscando(P[0])?1:Math.floor(Math.random()*P.length);const a=P[q.i];q.x=a[0];q.z=a[1];q.yaw=a[2];q.rot=[];q.t=(a[4]||999)*Math.random();}
     else{q.x=SALAS[k].d[0];q.z=SALAS[k].d[1];q.yaw=SALAS[k].y;}q.a=P[q.i];v.sentaFer=novo&&q.a[3]?1:0;DEN.set(v,q);};
@@ -82265,6 +82265,8 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     const s=SALAS[k],[ox,oz]=em(s,0,0);
     if((rT-=dt)<=0){rT=.5;for(const v of C.gente){if(v.dead)continue;const q=DEN.get(v),e=naSala(v,k);if(e&&!q){/* um por vez pela porta */if(novo||![...DEN.values()].some(o=>hyp(o.x-s.d[0],o.z-s.d[1])<1.1))chegou(v,k);}else if(q&&!!q.vai===e){q.vai=e?0:1;q.rot=null;}}novo=false;}
     for(const[v,q]of[...DEN]){if(v.dead){larga(v);continue;}
+      /* dois para o mesmo ponto do quadro: o segundo vai para o ponto livre */
+      if(!q.i&&!q.vai&&riscando(q.P[0])){const usa=r=>{for(const[w,o]of DEN)if(w!==v&&!o.i&&!o.vai&&o.P[0]===r)return w;return null;},w=usa(q.P[0]),u=q.P[0]===RISCA?RISCA2:RISCA;if(w&&v.p>w.p&&!usa(u)){q.P=[u,q.P[1]];q.rot=null;}}
       const conversa=V8.conversando===v&&dlgOpen;let a=q.P[q.i],an=false,alvo=a[2];
       if(q.vai)a=[s.d[0],s.d[1],0,0];
       else if(!q.rot||!q.rot.length){if(q.rot&&!conversa&&(q.t+=dt)>(a[4]||999)&&q.P.length>1){/* quem só veio riscar risca uma vez e senta */if(!(riscando(q.P[0])&&q.i===1)){q.i=(q.i+1)%q.P.length;q.t=0;q.rot=null;a=q.P[q.i];}}}
