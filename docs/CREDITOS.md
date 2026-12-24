@@ -81,6 +81,27 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | remo | [G54-27-Oars Rowing.wav](https://freesound.org/people/craigsmith/sounds/438846/) | craigsmith |
 | boia | [S29-19 Bell buoy.wav](https://freesound.org/people/craigsmith/sounds/675693/) | craigsmith |
 
+### Ferrugal (Freesound, CC0 1.0)
+
+13 gravações baixadas em 23/12/2026 com autorização do Felipe (8,3 MB em MP3), cortadas por `ferramentas/ferrugal-sons.py` em 24 arquivos (0,9 MB). A `fornalha` é um corte da fogueira que já estava na prévia do Lago da Revelação. Escolhidas por título e forma de onda; falta a escuta de uma pessoa.
+
+| No jogo | Gravação | Autoria |
+|---|---|---|
+| rodaPerto | [Water Wheel.mp3](https://freesound.org/people/blackatomproductions/sounds/566463/) | blackatomproductions |
+| rodaLonge | [water wheel mill in the forest 3](https://freesound.org/people/rozhkovkirill/sounds/724850/) | rozhkovkirill |
+| gotaMina | [underground mine dripping.wav](https://freesound.org/people/poots/sounds/627789/) | poots |
+| vozesCantina | [Tavern_Greece_indoor.wav](https://freesound.org/people/denkmal/sounds/539811/) | denkmal |
+| bigorna | [repetitive anvil hammering.wav](https://freesound.org/people/vestibule-door/sounds/669696/) | vestibule-door |
+| marteloAgua | [S24-22 Blacksmith hitting anvil with hammer; two versions.wav](https://freesound.org/people/craigsmith/sounds/675468/) | craigsmith |
+| fole | [20180327_Bellows.wav](https://freesound.org/people/cabled_mess/sounds/567083/) | cabled_mess |
+| vagonete | [minecart.wav](https://freesound.org/people/wmquincy101/sounds/351382/) | wmquincy101 |
+| paCarvao | [Shoveling coal.wav](https://freesound.org/people/jokallset/sounds/395876/) | jokallset |
+| picareta | [Mining with Pick Axe in a group](https://freesound.org/people/MiraclesHappen/sounds/457585/) | MiraclesHappen |
+| amolar | [Sound of someone sharping his metal knife on a grindstone](https://freesound.org/people/florianreichelt/sounds/423443/) | florianreichelt |
+| sinoTurno | [Large bell ringing](https://freesound.org/people/flarn2006/sounds/147913/) | flarn2006 |
+| sineta | [BELLHand_Ringing Small Hand Bell_HvD_OwSFX](https://freesound.org/people/Hano_van_Dalen/sounds/767307/) | Hano_van_Dalen |
+| fornalha | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
+
 ## Texturas
 
 Todas de [Poly Haven](https://polyhaven.com), licença CC0:

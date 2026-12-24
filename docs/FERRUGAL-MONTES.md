@@ -10,7 +10,8 @@
 | **Aprovado por Felipe em 23/12/2026** | Fase 4, interiores: `trecho/?cena=fundo` (mina) e `trecho/?cena=salas`. No jogo desde 22/12 |
 | No jogo desde 23/12 | Fase 4, gente nas salas e três turnos (ver "Gente e turnos") |
 | Feito em 23/12 | Fase 5, auditoria (ver "Fase 5") |
-| Falta | Sons gravados; chuva e neve forte sem quadro medido |
+| Feito em 23/12 | Sons gravados (ver "Sons"); falta o Felipe ouvir |
+| Falta | Chuva e neve forte sem quadro medido |
 | Decidido | Ferrugal é cidade humana de mineiros e ferreiros, sem anões (`docs/RECRIACAO.md`, 22/12/2026). Onde as fases 1 e 2 dizem anão, vale esta decisão |
 
 A cidade, a mina e as quatro salas estão no jogo desde 22/12. O estado vivo está em [CONTINUAR.md](CONTINUAR.md).
@@ -319,7 +320,25 @@ Roteiros em `ferramentas/foto/ferrugal/`. `auditoria.json` põe a cidade inteira
 
 **Salvar na cantina com seis pessoas e continuar:** funciona; todos voltam aos lugares.
 
-**Continua simples ou por fazer:** não se sobe nos andaimes nem no coro; casas particulares fechadas; som próprio.
+**Continua simples ou por fazer:** não se sobe nos andaimes nem no coro; casas particulares fechadas.
+
+## Sons (23/12/2026)
+
+`src/v8/88i8-ferrugal-som.js`; gravações e autores em [CREDITOS.md](CREDITOS.md). Nada é sintetizado.
+
+| Som | Quando e onde |
+|---|---|
+| Martelo d'água | no quadro em que a cabeça cai, a cada 2,7 s |
+| Foles da fundição | sempre: quem os toca é a roda |
+| Roda, levada, lavagem, fornos, braseiros | laço que cresce ao chegar perto |
+| Bigorna, pá, pedra de amolar, picareta, vagonete, corrente do guincho | só enquanto a pessoa daquele ofício está no posto, trabalhando |
+| Sino da troca | três batidas às 6h, 14h e 22h; nas salas chega abafado. Substitui o tom sintetizado que havia em `88h` |
+| Sineta da Casa do Turno | um quarto de hora antes de cada troca |
+| Conversa da cantina | conforme quantos estão lá dentro; vaza pela porta |
+| Gotas | dentro da mina |
+
+Em noite de névoa ou temporal a cidade se tranca, e os ofícios calam com ela (regra geral do jogo). No portal da mina velha não há som, de propósito: a história diz isso. Volumes acertados por conta, não de ouvido. Quadro no mercado, a versão com sons contra a anterior, uma logo após a outra: 27 a 31 ms contra 28 a 33.
+Conferência: `ferramentas/foto/ferrugal/sons.json`.
 
 ## Ordem das próximas fases
 

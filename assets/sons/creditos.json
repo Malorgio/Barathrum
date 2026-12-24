@@ -573,5 +573,269 @@
   "autor": "craigsmith",
   "url": "https://freesound.org/people/craigsmith/sounds/675693/",
   "lic": "publicdomain/zero"
+ },
+ "rodaPerto1": {
+  "id": 566463,
+  "titulo": "Water Wheel.mp3",
+  "autor": "blackatomproductions",
+  "url": "https://freesound.org/people/blackatomproductions/sounds/566463/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   6,
+   10
+  ]
+ },
+ "rodaLonge1": {
+  "id": 724850,
+  "titulo": "water wheel mill in the forest 3",
+  "autor": "rozhkovkirill",
+  "url": "https://freesound.org/people/rozhkovkirill/sounds/724850/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   20,
+   10
+  ]
+ },
+ "gotaMina1": {
+  "id": 627789,
+  "titulo": "underground mine dripping.wav",
+  "autor": "poots",
+  "url": "https://freesound.org/people/poots/sounds/627789/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   14,
+   13
+  ]
+ },
+ "vozesCantina1": {
+  "id": 539811,
+  "titulo": "Tavern_Greece_indoor.wav",
+  "autor": "denkmal",
+  "url": "https://freesound.org/people/denkmal/sounds/539811/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   14,
+   15
+  ]
+ },
+ "bigorna1": {
+  "id": 669696,
+  "titulo": "repetitive anvil hammering.wav",
+  "autor": "vestibule-door",
+  "url": "https://freesound.org/people/vestibule-door/sounds/669696/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   2.71,
+   2.05
+  ]
+ },
+ "bigorna2": {
+  "id": 669696,
+  "titulo": "repetitive anvil hammering.wav",
+  "autor": "vestibule-door",
+  "url": "https://freesound.org/people/vestibule-door/sounds/669696/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   6.07,
+   2.15
+  ]
+ },
+ "bigorna3": {
+  "id": 669696,
+  "titulo": "repetitive anvil hammering.wav",
+  "autor": "vestibule-door",
+  "url": "https://freesound.org/people/vestibule-door/sounds/669696/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   7.73,
+   1.65
+  ]
+ },
+ "marteloAgua1": {
+  "id": 675468,
+  "titulo": "S24-22 Blacksmith hitting anvil with hammer; two versions.wav",
+  "autor": "craigsmith",
+  "url": "https://freesound.org/people/craigsmith/sounds/675468/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   0.31,
+   1.1
+  ]
+ },
+ "marteloAgua2": {
+  "id": 675468,
+  "titulo": "S24-22 Blacksmith hitting anvil with hammer; two versions.wav",
+  "autor": "craigsmith",
+  "url": "https://freesound.org/people/craigsmith/sounds/675468/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   6.21,
+   1.5
+  ]
+ },
+ "fole1": {
+  "id": 567083,
+  "titulo": "20180327_Bellows.wav",
+  "autor": "cabled_mess",
+  "url": "https://freesound.org/people/cabled_mess/sounds/567083/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   1.25,
+   1.0
+  ]
+ },
+ "fole2": {
+  "id": 567083,
+  "titulo": "20180327_Bellows.wav",
+  "autor": "cabled_mess",
+  "url": "https://freesound.org/people/cabled_mess/sounds/567083/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   3.45,
+   0.95
+  ]
+ },
+ "fole3": {
+  "id": 567083,
+  "titulo": "20180327_Bellows.wav",
+  "autor": "cabled_mess",
+  "url": "https://freesound.org/people/cabled_mess/sounds/567083/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   8.75,
+   1.0
+  ]
+ },
+ "vagonete1": {
+  "id": 351382,
+  "titulo": "minecart.wav",
+  "autor": "wmquincy101",
+  "url": "https://freesound.org/people/wmquincy101/sounds/351382/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   1,
+   5.5
+  ]
+ },
+ "vagonete2": {
+  "id": 351382,
+  "titulo": "minecart.wav",
+  "autor": "wmquincy101",
+  "url": "https://freesound.org/people/wmquincy101/sounds/351382/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   9.5,
+   5.5
+  ]
+ },
+ "paCarvao1": {
+  "id": 395876,
+  "titulo": "Shoveling coal.wav",
+  "autor": "jokallset",
+  "url": "https://freesound.org/people/jokallset/sounds/395876/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   17.3,
+   1.6
+  ]
+ },
+ "paCarvao2": {
+  "id": 395876,
+  "titulo": "Shoveling coal.wav",
+  "autor": "jokallset",
+  "url": "https://freesound.org/people/jokallset/sounds/395876/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   20.1,
+   1.5
+  ]
+ },
+ "paCarvao3": {
+  "id": 395876,
+  "titulo": "Shoveling coal.wav",
+  "autor": "jokallset",
+  "url": "https://freesound.org/people/jokallset/sounds/395876/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   11.14,
+   1.3
+  ]
+ },
+ "picareta1": {
+  "id": 457585,
+  "titulo": "Mining with Pick Axe in a group",
+  "autor": "MiraclesHappen",
+  "url": "https://freesound.org/people/MiraclesHappen/sounds/457585/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   0.26,
+   4.8
+  ]
+ },
+ "picareta2": {
+  "id": 457585,
+  "titulo": "Mining with Pick Axe in a group",
+  "autor": "MiraclesHappen",
+  "url": "https://freesound.org/people/MiraclesHappen/sounds/457585/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   12.1,
+   5.2
+  ]
+ },
+ "amolar1": {
+  "id": 423443,
+  "titulo": "Sound of someone sharping his metal knife on a grindstone",
+  "autor": "florianreichelt",
+  "url": "https://freesound.org/people/florianreichelt/sounds/423443/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   0.7,
+   2.7
+  ]
+ },
+ "amolar2": {
+  "id": 423443,
+  "titulo": "Sound of someone sharping his metal knife on a grindstone",
+  "autor": "florianreichelt",
+  "url": "https://freesound.org/people/florianreichelt/sounds/423443/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   3.85,
+   2.8
+  ]
+ },
+ "sinoTurno1": {
+  "id": 147913,
+  "titulo": "Large bell ringing",
+  "autor": "flarn2006",
+  "url": "https://freesound.org/people/flarn2006/sounds/147913/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   13.63,
+   8.5
+  ]
+ },
+ "sineta1": {
+  "id": 767307,
+  "titulo": "BELLHand_Ringing Small Hand Bell_HvD_OwSFX",
+  "autor": "Hano_van_Dalen",
+  "url": "https://freesound.org/people/Hano_van_Dalen/sounds/767307/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   0.48,
+   1.9
+  ]
+ },
+ "fornalha1": {
+  "id": 681366,
+  "titulo": "Campfire (Position 1)",
+  "autor": "SKrafft",
+  "url": "https://freesound.org/people/SKrafft/sounds/681366/",
+  "lic": "publicdomain/zero",
+  "corte": [
+   4,
+   11
+  ]
  }
 }

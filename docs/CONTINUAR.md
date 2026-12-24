@@ -86,7 +86,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 | Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
 | Cidades | 25 | 65% | a média das sete |
 | – Aurelia | | 90% | fonte, auditoria |
-| – Ferrugal | | 95% | sons |
+| – Ferrugal | | 98% | o Felipe ouvir os sons |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 92% | quadro, remar |
@@ -224,7 +224,8 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    - **Salas (`88i2-ferrugal-salas.js`):** igreja, casa da guilda, cantina e Casa do Turno abrem pela rua, com horário e coisas para ler. 19 a 23 ms por quadro. Todas as leituras alcançáveis a pé; salvar na cantina e continuar funciona.
    - **Interiores aprovados por Felipe em 23/12.** Gente nas salas e três turnos desde 23/12: `88h` diz a hora, `89zg-ferrugal-dentro.js` mostra dentro ([FERRUGAL-MONTES.md](FERRUGAL-MONTES.md), "Gente e turnos").
    - **Auditoria feita em 23/12** ([FERRUGAL-MONTES.md](FERRUGAL-MONTES.md), "Fase 5"; roteiros em `ferramentas/foto/ferrugal/`). Na tomada, com o Mac livre: 21 a 34 ms na rua, 16,6 ms nas salas. O pátio da chegada fica no limite dos 30 FPS.
-   - **Falta:** sons; casas particulares fechadas; toldo do mercado muito preto por baixo à noite.
+   - **Sons no jogo** (`88i8-ferrugal-som.js`): 13 gravações CC0; falta alguém ouvir e acertar volumes.
+   - **Falta:** casas particulares fechadas; toldo do mercado muito preto por baixo à noite.
    Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas no jogo desde 23/12; falta medir o quadro com o Mac livre (as falas já citam a fonte nova).
 6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.

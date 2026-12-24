@@ -24,7 +24,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
-| Ferrugal | 5 feita: auditoria em 23/12. 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | sons; olhar o pátio, no limite dos 30 FPS |
+| Ferrugal | 5 feita: auditoria e sons em 23/12. 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | ouvir os sons; olhar o pátio, no limite dos 30 FPS |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |

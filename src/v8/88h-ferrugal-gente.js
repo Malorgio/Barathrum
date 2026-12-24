@@ -84,8 +84,5 @@
     if(v.gelo){v.gelo=false;v.dentro=false;const s=villagerSchedule(v);v.pos.set(s.x,0,s.z);collide(v.pos,.36,'vila');v.sc=null;v.rt=null;if(v.mv){v.mv.t=0;v.mv.esp=0;}}
     const m=v.mv;if(m&&v.sc&&(v.schedMode==='posto'||v.schedMode==='trabalho')){const a=olha(v);if(a!==undefined){m.base=a;m.bx=v.sc.x;}}return false;};
   C.gente=Object.keys(E).filter(id=>E[id].fer).map(id=>E[id]);
-  /* ================= O SINO DO TURNO ================= */
-  let hA=null,toq=0,tq=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const h=dayCycle.hour;
-    if(hA!==null)for(const t of[6,14,22])if(hA<t&&h>=t&&h-hA<1){const d=hyp(player.pos.x-C.F.x,player.pos.z-C.F.z);if(player.zone==='vila'&&d<600){toq=3;tq=0;}}
-    hA=h;if(toq>0){tq-=dt;if(tq<=0){toq--;tq=1.6;if(typeof bellTone==='function')bellTone(110,2.4,.22*Math.max(.15,1-hyp(player.pos.x-C.F.x,player.pos.z-C.F.z)/600));}}};
+  /* o sino do turno é gravação e mora em 88i8 */
 }
