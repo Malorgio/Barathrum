@@ -12,18 +12,20 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Aprovada por Felipe em 24/12/2026: `r5-heraldica`.** O mesmo ferro passa à marca de ferreiro, em `r6-estudio-marca`, que espera o sim.
 
+**Sétima rodada, 24/12/2026. Vale esta.** O estúdio passa a se chamar **Malorgio Games**, com o logo enviado por Felipe (`malorgio-games.webp`). A heráldica aprovada é o próprio arquivo enviado (`heraldica-aprovada.jpg`), em ferro frio e olho claro. Os dois entram sem mudança de cor, forma ou proporção, sobre preto puro com fagulhas de forja atrás, sem névoa. Quadros: `r7-malorgio-games` e `r7-heraldica`; página: `cartela.html?peca=games` ou `heraldica`. As versões em ferro e brasa (`r3` a `r6`) saem.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Som | Quadro |
 |---|---|---|---|
 | 0,0 a 1,2 s | Preto absoluto | Silêncio | `1-preto` |
-| 1,2 s | Primeira martelada: o nome acende na barra de ferro, em brasa viva, e a luz começa a subir | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r6-estudio-marca` |
-| 1,2 a 3,6 s | O nome esfria; a barra aparece devagar. O nome não se move | Corda grave entra como pedra arrastada | |
-| 3,6 s | Segunda martelada: nome completo e legível | Segundo tambor, mais longe; metal distante, uma vez | |
+| 1,2 s | Primeira martelada: as fagulhas saltam e o logo Malorgio Games surge do preto | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r7-malorgio-games` |
+| 1,2 a 3,6 s | As fagulhas caem e apagam; brasas soltas sobem pela tela. O logo não se move | Corda grave entra como pedra arrastada | |
+| 3,6 s | Segunda martelada, menor: novas fagulhas | Segundo tambor, mais longe; metal distante, uma vez | |
 | 5,7 a 6,6 s | Tudo volta ao preto | A cauda morre; silêncio | |
-| 6,6 a 9,3 s | Névoa sobre preto; a lamparina de ferro sai dela | Tambores em camadas a partir de 7,8 s, corda em repetição curta | |
-| 9,4 s | O olho abre e a brasa corre pelo ferro | Primeira nota do tema | `r5-heraldica` |
-| 10,6 / 11,8 s | A lamparina parada, só o fogo respira | Segunda e terceira notas; um sino grave responde | |
+| 6,6 a 9,3 s | A lamparina surge do preto, com o olho ainda apagado | Tambores em camadas a partir de 7,8 s, corda em repetição curta | |
+| 9,4 s | O olho acende e as fagulhas saltam da base | Primeira nota do tema | `r7-heraldica` |
+| 10,6 / 11,8 s | A lamparina parada; só as fagulhas se movem | Segunda e terceira notas; um sino grave responde | |
 | 13,3 a 14,8 s | A pedra escurece e a névoa do lago aparece por trás | O tambor recua | |
 | 14,8 s | O lago, vivo: névoa, água, fogueira, corvo no píer | O tema abre: corda, metal grave, coro baixo; vento do lago por baixo | |
 | 16,0 s | O nome Barathrum, em ferro, na metade alta; a brasa acorda devagar | Tambor | |
@@ -68,7 +70,7 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 
 ## Filme de prova
 
-24 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. Fica em `filme/`, sem entrar no commit. Usa a marca de ferreiro, a heráldica aprovada e a abertura da praia.
+24 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. Fica em `filme/`, sem entrar no commit. Usa o logo Malorgio Games, a heráldica aprovada e a abertura da praia.
 
 O som do filme usa só gravações que já estavam no repositório, creditadas em `docs/CREDITOS.md`: martelo e bigorna (675468, 669696), sino de igreja (329324), sala de igreja (697579), metal na água (675196), água de lago (592579), trovão, vento em pinheiro, fogo, corvo e tábua. O eco é efeito aplicado sobre elas.
 
@@ -104,4 +106,4 @@ Há quadros parados e um filme montado quadro a quadro. Fluidez **não medida**.
 
 ## Refazer
 
-`python3 previas/lago-da-revelacao/servidor.py 8797`, na raiz, e abrir `previas/introducao/quadro.html?peca=heraldica` (ou `marca`, `porta`, `lamparina`) e `abertura.html?cam=hoje&menu=linha` num navegador com WebGL.
+`python3 previas/lago-da-revelacao/servidor.py 8797`, na raiz, e abrir `previas/introducao/cartela.html?peca=games` (ou `heraldica`; desenha por `window.instante(segundos)`) e `abertura.html?cam=hoje&menu=linha` num navegador com WebGL.
