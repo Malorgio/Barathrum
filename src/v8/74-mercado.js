@@ -6,7 +6,7 @@
   const dia=()=>gameDay,A=k=>k.split(':')[0],B=k=>k.split(':')[1],cat=k=>IT[k]?IT[k][2]:A(k)==='w'?'armas':'vestes';
   const nomeDe=V8.nomeDe=k=>{const b=B(k);return A(k)==='w'?WEAPONS[b].name:A(k)==='a'?ARMORS[b].name:A(k)==='p'?PE[b][0]:IT[k][1];};
   const rarDe=k=>A(k)==='w'?WEAPONS[B(k)].rarity:A(k)==='a'?ARMORS[B(k)].rarity||'comum':A(k)==='p'?PE[B(k)][6]:'comum';
-  const ferro=['coifa','nasal','celada','gorjal','ombFerro','cotovel','bracFerro','joelheiras'];
+  const ferro=['coifa','nasal','celada','gorjal','ombFerro','cotovel','bracFerro','joelheiras'];V8.pecasFerro=ferro;
   /* dono, fala, o que compra, estoque [coisa, quanto costuma ter], bolso em cobres, hora em que abre e fecha */
   const LO=V8.LOJAS={
    feirante:['Marta da Praça','Olha com os olhos. A mão custa.',k=>A(k)==='g'&&!/residuo|sinoPartido/.test(k)||k==='k:pelo',['g:peixe','g:ervaMercado','g:cogumelo','g:fruto','g:lenha','g:sal','g:gordura',['c:water',4],['p:palha',1],['p:cachecol',1],['p:gorro',1],['p:luvasLa',1],['p:sacola',1]],260,[7,19]],

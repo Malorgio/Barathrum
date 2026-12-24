@@ -118,7 +118,7 @@ topo = f'''# Fichas de roupas e armaduras
 
 24/12/2026. {len(J)} peças. Gerado por `ferramentas/fichas_roupas.py`: edite lá, não aqui. Os mesmos números saem em `previas/itens/fichas-roupas.json`. A régua é a de [ITENS-ARMAS.md](ITENS-ARMAS.md): um pão preto custa 1 de prata, um dia de trabalho paga 4.
 
-**São números de projeto, ainda não jogados.** As armaduras que já estão no jogo seguem com os números antigos, por conjunto inteiro; a troca por camadas ainda não foi feita. Os desenhos estão em `previas/itens/folhas/` (10 a 14).
+**As camadas estão no jogo desde 24/12**, com regras mais simples que as desta ficha: [ITENS-REDESIGN.md](ITENS-REDESIGN.md#roupas-em-camadas-no-jogo). O equilíbrio ainda não foi jogado. Os desenhos estão em `previas/itens/folhas/` (10 a 14).
 
 ## Como ler
 

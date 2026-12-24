@@ -36,6 +36,26 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 
 Cada cidade tem identidade própria nos itens; há também mercadoria importada e falsificada.
 
+## Diversos no jogo
+
+24/12. Código em `src/v8/89le-diversos.js`; desenhos e fichas entram por `ferramentas/coisas_no_jogo.py`. 95 dos 100: 88 novos e 7 que o jogo já tinha e ganharam o desenho da prancha (minério, osso, pena, dente, pedras, sal, armadilha).
+
+- **Com uso:** ler livro, diário, carta e lista; mapa à mão marca um lugar; tesoura corta linho em curativos; incenso esconde o cheiro por umas horas; vela votiva e rosário, uma vez por dia; pente baixa um pouco o preço por um dia; gazuas ajudam no arrombamento; balança com pesos melhora a troca; anzol traz mais peixe raro.
+- **O resto é mercadoria:** tem peso, preço, desenho e comprador certo. A ficha mostra "Faz" só no que faz.
+- **De onde vêm:** bancas de Aldermere e Salmoura, casa arrombada (com dono) e bolso de inimigo humano (16%).
+- **Falta:** moeda de prata (é o próprio dinheiro), prata falsa, chave de ferro, chave de cofre e contrato de guilda, que pedem missão ou porta própria. Martelo, serrote, plaina e as outras ferramentas ainda não constroem nada.
+
+## Roupas em camadas no jogo
+
+24/12. Código em `src/v8/89lf-camadas.js`. 24 peças novas e cinco encaixes novos: sob o elmo, camisa, túnica, acolchoado e joia. Fotos em `previas/itens/no-jogo/roupas-*.jpg`.
+
+- **Metal pede acolchoado:** sem ele a armadura protege 30% menos e correr cansa mais. Elmo sem coifa também protege menos.
+- **Barulho:** vale a peça mais ruidosa; o inimigo ouve de mais longe ou de mais perto. **Água:** capa encerada segura a chuva; peça encharcada esquenta metade.
+- **Tirada de morto:** vem folgada, gasta e mais barulhenta, até o ferreiro consertar.
+- **Save antigo** com armadura de metal ganha gibão de armar e coifa, para ninguém ficar mais fraco de um dia para o outro.
+- **Ainda não é como a ficha:** a armadura do tronco continua inteira, com os números antigos; calor demais em Ukhumar não cansa; peça molhada não pesa mais; uniforme não é reconhecido. No corpo, camisa, gibão, calça de lã, grevas de couro, sandálias e joias ainda não aparecem.
+- **Testado:** vestir, ficha, bancas, save e volta, save antigo, faro, furto, preço e ajuste, sem erro no console. **Não testado:** luta, partida longa, equilíbrio e tempo de quadro.
+
 ## Consumíveis no jogo
 
 24/12. Código em `src/v8/89ld-consumiveis.js`; os desenhos das pranchas entram por `ferramentas/coisas_no_jogo.py`, que gera `src/v8/41c-coisas.js` (não editar à mão). Fotos em `previas/itens/no-jogo/consumiveis-*.jpg`.
