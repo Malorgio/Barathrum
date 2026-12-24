@@ -90,7 +90,7 @@ if(/[?&]aldermere=nova/.test(location.search)){
   {const g0=groundH;groundH=(x,z)=>{if(!HC||!na(x,z))return g0(x,z);const k=ss(4,-2,D(x,z));return k<=0?g0(x,z):k>=1?alt(x,z):alt(x,z)*k+g0(x,z)*(1-k);};}
   const sd=AL.sd=(x,z)=>{if(!SD||!na(x,z))return 1.2;const a=(x-GX)/CE-.5,b=(z-GZ)/CE-.5,i=a|0,j=b|0,f=a-i,g=b-j,k=j*GW+i;return((SD[k]*(1-f)+SD[k+1]*f)*(1-g)+(SD[k+GW]*(1-f)+SD[k+GW+1]*f)*g-128)/100;};
   /* dentro da casa manda o interior de sempre (88f): parede, móvel, piso e porta */
-  const emCasa=(x,z,f)=>V8.casas.some(c=>{if(!c.id||!c.aberta)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);return abs(a*co-b*si)<c.w/2+f&&abs(a*si+b*co)<c.d/2+f;});AL.emCasa=emCasa;
+  const emCasa=(x,z,f)=>V8.casas.some(c=>{if(!c.id||!c.aberta)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);const u=a*co-b*si,v=a*si+b*co;return abs(u)<c.w/2+f&&abs(v)<c.d/2+f||abs(u+c.w/4)<.62&&v>0&&v<c.d/2+1.5;/* e o vão da porta até a rua */});AL.emCasa=emCasa;
   const bate=(pos,r)=>{let x=pos.x,z=pos.z,m=0;const q=Math.min(r,.40);for(let k=0;k<5;k++){const d=sd(x,z);if(d>=q)break;const e=.2;let a=sd(x+e,z)-sd(x-e,z),b=sd(x,z+e)-sd(x,z-e),l=hyp(a,b);if(l<.02){a=0;b=l=1;}x+=a/l*(q-d);z+=b/l*(q-d);m=1;}if(m){pos.x=x;pos.z=z;}};
   {const c=collide;collide=function(pos,r,zone='vila'){if(zone==='vila'&&SD&&D(pos.x,pos.z)<1&&!emCasa(pos.x,pos.z,.05))return bate(pos,r);c(pos,r,zone);};}
   {const p=pisoH;pisoH=(x,z)=>PS&&na(x,z)&&D(x,z)<1&&!emCasa(x,z,.05)?groundH(x,z)+PS[cel(x,z)]/100:p(x,z);}

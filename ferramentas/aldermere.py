@@ -24,6 +24,9 @@ open('src/v8/15c-aldermere-casas.js', 'w', encoding='utf8').write('''/* --------
 if(/[?&]aldermere=nova/.test(location.search)){
   for(const[n,ax,az,x,z,ry,w,d,y]of ''' + C + '''){const c=CASAS.find(q=>abs2(q.x-ax)&&abs2(q.z-az));function abs2(v){return Math.abs(v)<.01;}if(!c){console.warn('Aldermere: casa sem par',n);continue;}
     const v=CASAS_NOVAS.find(q=>q[1]===c.x&&q[2]===c.z);if(v){v[1]=x;v[2]=z;v[3]=ry;v[4]=w;v[5]=d;}Object.assign(c,{x,z,ry,w,d,h:Math.min(c.h,2.85),FLn:y,movida:[ax,az]});}
+  /* cerca, árvore e pedra da vila antiga não seguram o passo nem aparecem na nova */
+  const dentro=(x,z)=>Math.hypot(x,z)<61||Math.abs(x)<24&&z<-31&&z>-107;for(let i=CERCAS.length-1;i>=0;i--)if(dentro(CERCAS[i][0],CERCAS[i][1]))CERCAS.splice(i,1);
+  for(let i=obstacles.length-1;i>=0;i--)if(dentro(obstacles[i].x,obstacles[i].z))obstacles.splice(i,1);if(tree.list)tree.list=tree.list.filter(t=>!dentro(t[0],t[1]));
 }
 ''')
 open('src/v8/88b1-aldermere-piso.js', 'w', encoding='utf8').write('''/* GERADO por ferramentas/aldermere.py: o piso das casas mudadas é o da cidade nova, não o da encosta antiga. */
