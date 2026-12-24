@@ -1,0 +1,39 @@
+<!doctype html><meta charset="utf-8"><title>Assar Aldermere</title>
+<!-- Monta a cidade uma vez, separa em quadras de 16 m, reduz em três níveis e grava o pacote.
+     python3 ferramentas/servidor.py 8791 e abrir /previas/vila-nevoeiro/cidade/assar.html : grava ferramentas/assados/aldermere.bin e .json
+     Canais: A = luz do céu, lampião, altura sobre o chão, vermelho; L = verde, azul (cor da peça, já pela metade) -->
+<body><script type="module">
+window.PRONTO=1;window.__e=[];window.__p=[];window.onerror=(m,f,l)=>__e.push(m+' '+f+':'+l);window.onunhandledrejection=e=>__e.push(String(e.reason&&e.reason.stack||e.reason));
+const t0=performance.now(),tique=n=>__p.push([n,performance.now()-t0|0]),folga=()=>new Promise(r=>setTimeout(r,0));
+const {THREE,M,FILTRO}=await import('../base.js'),C=await import('./cena.js'),{reduz,semMiudo}=await import('../../nevoeiro-mosteiro/leve/reduz.js'),{empacota}=await import('../../nevoeiro-mosteiro/leve/pacote.js');
+FILTRO.guarda=true;await C.monta(()=>{});tique('monta');window.C=C;
+const NOME=new Map();for(const k in M)if(M[k]&&M[k].isMaterial&&!NOME.has(M[k]))NOME.set(M[k],k);
+const FORA=new Set(['gente']),Q=new Map(),fora={},antes={};let T=0;
+const balde=(mat,x,z)=>{const c=[(Math.floor(x/16)+.5)*16,(Math.floor(z/16)+.5)*16],k=mat+','+c;let b=Q.get(k);if(!b)Q.set(k,b={mat,c,l:[]});return b;};
+const im=new THREE.Matrix4();
+C.cena.traverse(o=>{if(!o.isMesh)return;const mat=NOME.get(o.material),p=o.geometry.attributes.position,I=o.geometry.index,nt=(I?I.count:p.count)/3;if(!mat||FORA.has(mat)){fora[mat||o.material.type]=(fora[mat||o.material.type]||0)+nt*(o.count||1);return;}antes[mat]=(antes[mat]||0)+nt*(o.isInstancedMesh?o.count:1);
+ if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,im);im.premultiply(o.matrixWorld);balde(mat,im.elements[12],im.elements[14]).l.push([o,i,null]);}return;}
+ const m=o.matrixWorld,v=new THREE.Vector3(),w=new THREE.Vector3(),G=new Map();for(let t=0;t<nt;t++){v.set(0,0,0);for(let k=0;k<3;k++)v.add(w.fromBufferAttribute(p,I?I.getX(t*3+k):t*3+k));v.multiplyScalar(1/3).applyMatrix4(m);const b=balde(mat,v.x,v.z);let a=G.get(b);if(!a)G.set(b,a=[]);a.push(t);}for(const[b,a]of G)b.l.push([o,-1,a]);});
+tique('separa');
+/* junta a quadra num só conjunto, soldando vértice igual */
+const solda=b=>{const s={mat:b.mat,lod:0,c:b.c,p:[],n:[],u:[],A:[],L:[],I:[]},K=new Map(),v=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3(),m=new THREE.Matrix4(),cl=new THREE.Color(1,1,1);
+ for(const[o,i,tr]of b.l){const g=o.geometry,p=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv,CO=g.attributes.color,E=g.attributes.aE,X=g.index,nt=tr?tr.length:(X?X.count:p.count)/3;m.copy(o.matrixWorld);cl.setRGB(1,1,1);if(i>=0){o.getMatrixAt(i,im);m.multiply(im);if(o.instanceColor)o.getColorAt(i,cl);}nm.getNormalMatrix(m);const vira=m.determinant()<0;
+  for(let t=0;t<nt;t++)for(let q=0;q<3;q++){const kk=vira?2-q:q,a=(tr?tr[t]:t)*3+kk,j=X?X.getX(a):a;v.fromBufferAttribute(p,j).applyMatrix4(m);n.fromBufferAttribute(N,j).applyMatrix3(nm).normalize();const u=U?U.getX(j):0,w=U?U.getY(j):0,e=E?(i>=0?i:j):0,cor=[CO?CO.getX(j)*cl.r:cl.r,CO?CO.getY(j)*cl.g:cl.g,CO?CO.getZ(j)*cl.b:cl.b].map(x=>Math.min(255,Math.round(x*255))),A=[E?E.getX(e)*255|0:255,E?E.getY(e)*255|0:0,E?E.getZ(e)*255|0:0,cor[0]];
+   const k=(v.x*400|0)+','+(v.y*400|0)+','+(v.z*400|0)+','+(n.x*12|0)+','+(n.y*12|0)+','+(n.z*12|0)+','+(u*200|0)+','+(w*200|0)+','+(cor[0]>>4);let r=K.get(k);if(r===undefined){r=s.p.length/3;K.set(k,r);s.p.push(v.x,v.y,v.z);s.n.push(n.x*127,n.y*127,n.z*127);s.u.push(u,w);s.A.push(...A);s.L.push(cor[1],cor[2]);}s.I.push(r);}}
+ return s;};
+/* erro aceito, em metros: perto, meio, longe */
+const ERRO=[.006,.035,.14],OUT=[],LG=new Map(),dep=[0,0,0,0];let feito=0;
+const junta=(s,k,c)=>{let b=LG.get(k);if(!b)LG.set(k,b={mat:s.mat,lod:3,c,p:[],n:[],u:[],A:[],L:[],I:[]});const o=b.p.length/3;for(const a of['p','n','u','A','L'])for(const v of s[a])b[a].push(v);for(const v of s.I)b.I.push(v+o);};
+const poe=s=>{if(!s.I.length)return;dep[s.lod]+=s.I.length/3;OUT.push(s);};
+const plano=new Set(['agua','folha','vitral','vitralD','vidroU','vidroEU','chama','brasa','cera']);
+for(const b of Q.values()){const s=solda(b),pl=plano.has(b.mat);const a=pl?s:reduz(s,ERRO[0],{cor:.04}),m=pl?s:reduz(semMiudo(a,.1),ERRO[1],{cor:.12}),l=pl?semMiudo(s,.4):reduz(semMiudo(m,.6),ERRO[2],{cor:.3,vira:.1});
+ poe({...a,lod:0});poe({...m,lod:1});if(l.I.length)junta(l,b.mat+','+Math.floor(b.c[0]/32)+','+Math.floor(b.c[1]/32),[(Math.floor(b.c[0]/32)+.5)*32,(Math.floor(b.c[1]/32)+.5)*32]);if(!(++feito%20)){tique('quadra '+feito+' de '+Q.size);await folga();}}
+for(const b of LG.values())poe(b);tique('reduz');
+const[f]=await empacota(OUT,{erro:ERRO});await fetch('/salva/aldermere.bin',{method:'POST',body:f});await fetch('/salva/aldermere.json',{method:'POST',body:JSON.stringify({luz:(C.LUZES||[]).map(l=>l.map(x=>+(+x||0).toFixed(2)))})});tique('pacote');
+const por=(l,x,z,r)=>OUT.filter(o=>o.lod===l&&Math.hypot(Math.max(0,Math.abs(o.c[0]-x)-(l===3?16:8)),Math.max(0,Math.abs(o.c[1]-z)-(l===3?16:8)))<=r);
+/* prova: reabre o pacote, põe no lugar da cena e fotografa com os níveis que o jogo usaria */
+const{abre}=await import('../../nevoeiro-mosteiro/leve/pacote.js'),{L}=await abre(f,THREE,M);for(const o of[...C.cena.children])if(o.isMesh&&(NOME.has(o.material)))C.cena.remove(o);
+for(const o of L){const g=o.geometry,a=g.attributes.aA.array,l=g.attributes.aL.array,n=a.length/4,E=new Uint8Array(n*4),K=new Uint8Array(n*3);for(let i=0;i<n;i++){E[i*4]=a[i*4];E[i*4+1]=a[i*4+1];E[i*4+2]=a[i*4+2];E[i*4+3]=255;K[i*3]=a[i*4+3];K[i*3+1]=l[i*2];K[i*3+2]=l[i*2+1];}g.setAttribute('aE',new THREE.BufferAttribute(E,4,true));g.setAttribute('color',new THREE.BufferAttribute(K,3,true));g.deleteAttribute('aA');g.deleteAttribute('aL');C.cena.add(o);}
+window.NIVEL=(x,z)=>{const d=(c,r)=>Math.hypot(Math.max(0,Math.abs(x-c[0])-r),Math.max(0,Math.abs(z-c[1])-r));for(const o of L){const u=o.userData,lg=d([(Math.floor(u.c[0]/32)+.5)*32,(Math.floor(u.c[1]/32)+.5)*32],16)>50;o.visible=u.lod===3?lg:!lg&&(u.lod===0)===(d(u.c,8)<18);}};tique('prova');
+window.RESUMO={antes,fora,perto:dep[0],meio:dep[1],longe:dep[3],pecas:OUT.length,MB:+(f.length/1e6).toFixed(1)};window.FIM=1;
+</script>
