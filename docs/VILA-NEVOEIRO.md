@@ -215,12 +215,28 @@ Para refazer: assar (acima), `python3 ferramentas/aldermere.py` (gera `src/v8/89
 | Vila antiga some do desenho | por etiqueta: casas, vilaDentro, vila, stCuthbert, trigo, couve, arada, lama |
 | Chão, degrau e parede | grade de 20 cm e alturas de 1 m, do mesmo assado |
 
-Praça no jogo: 1,40 milhão de triângulos e 630 desenhos. A cidade leva 8 s para montar. Fotos em quatro pontos, com o personagem em pé no calçamento; **não andei pela cidade, nem entrei na igreja, nem medi FPS**.
+### A praça da catedral (24/12)
+
+Pedido de Felipe: **a catedral fica de frente para uma praça majestosa, sem obstáculo visual diante dela.** Vale sobre o que este documento diz antes.
+
+![A praça no jogo](vila-nevoeiro-cidade/praca-no-jogo.jpg)
+![Na prévia](vila-nevoeiro-cidade/praca-da-catedral.jpg)
+
+- A praça vai do poço ao adro, com cerca de 35 m de largura diante da fachada. A Rua do Sino saiu; o que havia entre as duas mudou de lugar (o sobrado está no lado leste, a padaria na Rua da Vela).
+- Diante da igreja o chão é plano (cota 0,55). A cruz do mercado, as barracas e os lampiões foram para as bordas; no meio só ficam a fogueira e o poço, que não saem do lugar.
+- Beco da Encosta, Beco da Parteira e Estrada da Ruína agora saem da praça.
+
+### Conferido no jogo
+
+- **Caminhos (24/12 antes da praça nova):** da praça se chega, com a largura do corpo, às seis saídas, ao cemitério, ao adro e ao altar, sem tela preta. A folha direita do portal fica aberta. Repetir com a planta nova.
+- **Casas:** interior, morador e porta mudam com a casa (`src/v8/15c-aldermere-casas.js`, gerado). De 20, entra-se em 17. Barram: taverna (algo diante da porta), coveiro e aprendizes (porta virada para um muro).
+- A casa da viúva tem módulo próprio e continua a antiga.
+- Dentro do jogo: 1,7 a 2,0 milhões de triângulos e 720 a 870 desenhos na praça (antes da troca, a vila antiga dava 1,7 milhão perto do poço). **FPS não medido.**
 
 **Falta, nesta ordem:**
 
-1. Luz: calçamento e paredes escuros no jogo; cantarias claras demais; faixas pretas onde não há pedra.
-2. Portas que abrem e interiores: `88f-vila-dentro.js`, `88fa`, `88fb` e `15b` seguem a casa; mudar a posição na lista de casas (`CASAS`, `CASAS_NOVAS`) e abrir o vão no assado.
-3. Seis moradores dentro de parede, 68 interações, `questTarget()`, avisos de lugar (ainda dizem "sua cabana" e "a plantação" nos pontos antigos).
-4. Cripta e velas da igreja nova; entrar andando.
-5. Percurso a pé, saves, FPS; tirar o parâmetro e juntar na `main`.
+1. As três portas que barram; a folha da porta sai preta de perto.
+2. Calçamento: topo da pedra escuro e junta clara demais, parece grade.
+3. Interações fixas, `questTarget()` e avisos de lugar ("sua cabana", "a plantação", "junto à capela") ainda nos pontos antigos.
+4. Cripta e velas da igreja nova; casa da viúva no estilo da cidade.
+5. Percurso com o controle, saves, FPS; tirar o parâmetro e juntar na `main`.
