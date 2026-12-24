@@ -135,12 +135,16 @@ Desenho próprio, base em arnês de campanha do século XV. Peso total estimado:
 
 Mortos que andam. Lentos, vazios de vontade, presos ao lugar onde afundaram.
 
+No jogo desde 24/12, num charco do Vale Afogado: Esfarrapado (vida 75, postura 28), Ossada (45 e 15) e Soldado (110 e 45). Detalhes em `previas/inimigos/vazio/LEIA.md`.
+
 | Variante | Altura | Massa | Vida | Postura | Anda / investe | Dano |
 |---|---|---|---|---|---|---|
 | De armadura, escudo quebrado | 1,72 m | 85 kg | 110 | 45 | 0,8 / 2,2 m/s | 14 |
 | Afogado inchado | 1,75 m | 120 kg | 140 | 60 | 0,6 / 1,6 m/s | 16 |
 | Esquelético | 1,70 m | 30 kg | 45 | 15 | 1,0 / 2,8 m/s | 10 |
 | Preso em raiz | 1,2 m acima da lama | — | 80 | — | não anda | 12 |
+
+**Corpos da prévia:** Soldado é o de armadura, Ossada é o esquelético; Esfarrapado, de pele e osso, ainda não tem números próprios. O inchado e o preso em raiz não têm corpo na versão atual.
 
 **Visão** 7 m, turva; **audição** 14 m: o som da lama os chama. **Rotina:** andam em volta do lugar onde morreram; de dia, parados com água na cintura. **Território:** 25 m, só no charco.
 
@@ -277,8 +281,8 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 | Ordem | Peça | Por quê |
 |---|---|---|
 | 1 | Cavaleiro Errante | tem mais referência e define o peso dos outros |
-| 2 | Vazio de armadura | tutorial; reaproveita peças enferrujadas |
-| 3 | Escudeiro e lanceiro | primeira dupla: prova a formação |
+| 2 | Vazio de armadura, em três corpos (Esfarrapado, Ossada, Soldado) | tutorial; reaproveita peças enferrujadas; vem em bando |
+| 3 | Escudeiro e lanceiro | primeira dupla: prova a formação (prévia e luta aprovadas; no jogo e na `main` desde 24/12) |
 | 4 | Caçador | prova a distância |
 | 5 | Assassinos | prova o bando |
 | 6 | Mercenários | prova preço e limite |

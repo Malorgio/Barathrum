@@ -53,6 +53,26 @@ camadas:{
     const a=V8.camada.agua(),chuva=!(player.terrain&&player.terrain.water)&&player.wet>m0;if(chuva&&a>=2)player.wet=m0+(player.wet-m0)*(a>2?.12:.35);
     if(cru()){if(Math.hypot(player.vel.x,player.vel.z)>5)player.st=Math.max(0,player.st-dt*1.1);if(!avisou){avisou=1;fe('O metal come a pele. Falta acolchoado por baixo.');}}else avisou=0;
     for(const id in FOL)if((V8.gasto[id]??60)>=59){delete FOL[id];fe(PE[id][0]+': ajustada no seu corpo.');}};
+  /* roupa molhada pesa: lã e linho bebem até 60% do próprio peso, o encerado não */
+  const encharca=()=>{const w=(player.wet||0)/100;if(w<.05)return 0;let kg=0;for(const id of uso())if((AR[id]?AR[id][0]:0)<2)kg+=PE[id][2]*.6;if(!META(player.armor))kg+=1.2;return kg*w;};
+  {const o=carryWeight;carryWeight=function(){return Math.round((o()+encharca())*10)/10;};}
+  /* sol do deserto e da cinza: roupa quente demais cobra água e fôlego. Sombra, chuva, noite e roupa leve aliviam */
+  const solForte=()=>{if(player.zone!=='vila'||!V8.relevo)return 0;const h=dayCycle.hour,alto=Math.max(0,Math.min(1,(h-8.5)/2,(18-h)/2));if(!alto||(player.terrain&&player.terrain.shelter))return 0;
+    const q=n=>V8.relevo.peso(n,player.pos.x,player.pos.z)||0;return alto*Math.min(1,q('areia')+q('seco')*.4+q('cinza')*.35)*(1-Math.min(1,weather.cur.rainAmt*3))*(player.wet>30?.4:1);};
+  const abafa=()=>Math.max(0,ARMORS[player.armor].warm+V8.bon('warm')+(META(player.armor)?.35:0)-.55);
+  let tS=0,solA=0,calA=0;const _uc=updateSurvival;updateSurvival=function(dt){_uc(dt);if(!started||player.dead)return;if((tS-=dt)<0){tS=.5;solA=solForte();}
+    const c=V8.camada.sol=Math.min(1,solA*abafa());if(c>.08){player.thirst=Math.max(0,player.thirst-dt*.16*c);if(Math.hypot(player.vel.x,player.vel.z)>5)player.st=Math.max(0,player.st-dt*2.2*c);}
+    if(c>.3&&!calA){calA=1;fe('O sol entra na roupa e não sai. Tire uma camada, ou beba.');}else if(c<.1)calA=0;};
+  V8.camada.encharca=encharca;V8.camada.abafa=abafa;
+  /* roupa de outro povo é notada por quem está perto. É só reação: preço e guarda não mudam */
+  const POVO=v=>v.sal||v.salKid?'sal':v.fer?'fer':v.sel?'aur':v.der?'der':v.ukh?'ukh':v.hra?'hra':'ald',PELO=/^(golaPele|capaPele|botasPele)$/;
+  const repara=(id,q)=>q==='aur'&&id==='colarDentes'?'vê os dentes no seu pescoço e puxa a criança para perto.':q==='hra'&&id==='colarDentes'?'conta os dentes do seu colar e abre passagem.':q==='hra'&&id==='sandalias'?'olha os seus pés na sandália e balança a cabeça.':
+    q==='ukh'&&PELO.test(id)?'olha a pele no seu corpo e aponta para o sol.':q==='aur'&&PELO.test(id)?'torce o nariz para a pele que você veste.':id==='mascara'?'vê o bico da máscara e procura quem morreu.':id==='elmoF'?'não acha os seus olhos no elmo e recua um passo.':
+    id==='veu'?'baixa a voz ao ver o véu de luto.':q==='der'&&id==='capaNevoa'?'confunde a sua capa com a de outro e olha duas vezes.':'';
+  const visto={};let tR=2,ult=-1e9;const _ur=updateSurvival;updateSurvival=function(dt){_ur(dt);if(!started||player.dead||player.zone!=='vila'||(tR-=dt)>0)return;tR=.8;const t=performance.now();if(t-ult<45e3)return;
+    const W=uso();if(!W.length)return;for(const v of villagers){if(!v.pos||!v.g||!v.g.visible||v.hostile)continue;const dx=v.pos.x-player.pos.x,dz=v.pos.z-player.pos.z;if(dx*dx+dz*dz>16)continue;const q=POVO(v);
+      for(const id of W){const k=q+id,l=repara(id,q);if(!l||visto[k]&&t-visto[k]<12e5)continue;visto[k]=ult=t;fe((v.named&&v.name?v.name.split(',')[0]:'Alguém')+' '+l);return;}}};
+  V8.camada.repara=repara;
   /* quem faz barulho é ouvido de mais longe; calado, de mais perto */
   const _fa=V8.faro;V8.faro=(b,e)=>_fa(b,e)*[.94,1,1.1,1.22][V8.camada.ruido()]*(V8.eq.costas==='capaNevoa'&&!cobre('costas')?.88:1);
   if(V8.cheiro){const c=V8.cheiro;V8.cheiro=()=>c()*(V8.eq.cabeca==='mascara'&&!cobre('cabeca')?.6:1);}

@@ -23,7 +23,7 @@
   const Q=[];let at=null,t=0,lug=null,luT=0,luNo=false,esp=0;
   /* a conta do dado fica fora da tela: "1+6=7 vs CA 12" não é coisa que se veja num golpe */
   const semConta=x=>x.replace(/\s*[—·-]\s*\d+[+-]-?\d+=-?\d+ vs CA[^·]*(·.*)?$/,'').replace(/\s+\d+[+-]-?\d+=-?\d+.*$/,'').trim();
-  const aviso=x=>{x=semConta(String(x));if(/^Lugar conhecido/.test(x)&&V8.abertura&&V8.abertura.on)return;/* quem se afoga não anota o mapa */if(!x||/^\+\d+ almas$/.test(x))return;/* as almas já contam sozinhas no canto */
+  const aviso=x=>{x=semConta(String(x));if(!x||/^\+\d+ almas$/.test(x))return;/* as almas já contam sozinhas no canto */
     if(/^(Ele|.+) errou$|^Errou$|^Errou feio$|^O tiro errou$/.test(x))x+='.';
     if(at===x){t=Math.max(t,1.6);return;}if(Q.includes(x))return;Q.push(x);if(Q.length>3)Q.shift();};
   const lugar=(n,s)=>{if(!n||lug&&lug[0]===n)return;lug=[n,s||''];esp=0;/* só o último lugar interessa: dois teleportes seguidos não empilham nomes */if(luNo){luT=Math.min(luT,.15);}};

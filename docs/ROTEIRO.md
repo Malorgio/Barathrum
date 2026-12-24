@@ -118,7 +118,7 @@ Conta ouro e sinos fundidos [R]. Aceita tributo uma vez e se enfurece se pegarem
 
 | Lugar | O que guarda | Origem |
 |---|---|---|
-| A lagoa da abertura | A tábua com o nome riscado, a trouxa com o sino da Beatriz, o lume do Seu Tomé | [R + M] |
+| A lagoa da abertura (⚠️ fora do jogo desde 24/12; lugar e textos a readequar, `COMECO-NO-VALE.md`) | A tábua com o nome riscado, a trouxa com o sino da Beatriz, o lume do Seu Tomé | [R + M] |
 | A laje de nomes na estrada | Nomes riscados em fila; "faltam dois para acabar a laje" | [R] |
 | A câmara sob o poço | Onde o acordo foi feito; as duas sombras na parede; o degrau a onze palmos abaixo da água | [R + M + S] |
 | A cripta | O Guardião e o badalo; os pregos compridos que alguém tira por dentro | [R] |

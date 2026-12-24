@@ -71,7 +71,7 @@
     
     const PASSO=1/120,max=Math.max,min=Math.min,mix=(a,b,t)=>a+(b-a)*t;
     class Capa{
-      constructor(TX,{alt=1.12,larg=1.10,topo=.74,NX=30,NY=34,osso='peito',pin,nome='capa',tinta=[1.0,.42,.36],ganho=.17,ba=.35,furos=[[.17,.86,.030],[-.24,.62,.036],[.33,.55,.022]],atrito=.045}={}){Object.assign(this,{alt,NX,NY,osso,atrito});const n=(NX+1)*(NY+1);this.P=new Float64Array(n*3);this.Q=new Float64Array(n*3);this.L=[];this.larg=larg;
+      constructor(TX,{alt=1.12,larg=1.10,topo=.74,NX=30,NY=34,osso='peito',pin,nome='capa',tinta=[1.0,.42,.36],ganho=.17,ba=.35,furos=[[.17,.86,.030],[-.24,.62,.036],[.33,.55,.022]],atrito=.045,tras=0}={}){Object.assign(this,{alt,NX,NY,osso,atrito,tras});const n=(NX+1)*(NY+1);this.P=new Float64Array(n*3);this.Q=new Float64Array(n*3);this.L=[];this.larg=larg;
         const w=j=>mix(topo,larg,Math.pow(j/NY,.8)),id=(i,j)=>j*(NX+1)+i,B=new Float32Array(n*3),I=[];this.rep=[];
         for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const k=id(i,j)*3;B[k]=(i/NX-.5)*w(j);B[k+1]=.35+alt*(1-j/NY);B[k+2]=0;if(i<NX&&j<NY)I.push(id(i,j),id(i,j+1),id(i+1,j+1),id(i,j),id(i+1,j+1),id(i+1,j));}
         const li=(a,b,r)=>{const x=B[a*3]-B[b*3],y=B[a*3+1]-B[b*3+1];this.L.push([a,b,Math.hypot(x,y),r]);};for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){if(i<NX)li(id(i,j),id(i+1,j),1);if(j<NY)li(id(i,j),id(i,j+1),1);if(i<NX&&j<NY){li(id(i,j),id(i+1,j+1),.5);li(id(i+1,j),id(i,j+1),.5);}if(i<NX-1)li(id(i,j),id(i+2,j),.16);if(j<NY-1)li(id(i,j),id(i,j+2),.12);}
@@ -85,7 +85,7 @@
       prende(C){const q=C.rotDe(this.osso),o=C.def[this.osso][1],p=C.pos[this.osso],M=this.quadro?this.quadro(C):C.g.matrixWorld,s=C.g.scale.x;this.W=this.pin.map(v=>v.clone().sub(V(...o)).applyQuaternion(q).add(p).applyMatrix4(M));
         const w=(b,v)=>C.pos[b].clone().add(v?V(...v).applyQuaternion(C.rotDe(b)):V(0,0,0)).applyMatrix4(M),K=[];K.push([w('lomba',[0,-.02,-.01]),w('lomba',[0,.10,-.01]),.150*s],[w('peito',[-.075,.02,-.010]),w('peito',[-.065,.15,-.012]),.140*s],[w('peito',[.075,.02,-.010]),w('peito',[.065,.15,-.012]),.140*s],[w('bacia',[-.07,.0,0]),w('bacia',[.07,.0,0]),.165*s+(this.folga||0)]);
         for(const n of'ED')K.push([w('braco'+n),w('ante'+n),.082*s],[w('ante'+n),w('mao'+n),.066*s],[w('coxa'+n),w('canela'+n),(this.osso==='bacia'?.158:.132)*s+(this.folga||0)*1.6],[w('canela'+n),w('pe'+n),.080*s],[w('pe'+n,[0,-.03,-.04]),w('pe'+n,[0,-.05,.13]),.062*s]);if(this.folga){/* pano grosso: a aba de trás, entre as pernas, também segura a capa */const a=w('bacia',[0,-.05,-.13]),b=w('canelaE').add(w('canelaD')).multiplyScalar(.5),t=w('bacia',[0,0,-1]).sub(w('bacia',[0,0,0]));t.y=0;t.normalize();K.push([a,b.addScaledVector(t,.15*s),.13*s]);}this.K=K;return this;}
-      poe(C){const{NX,NY}=this;this.s=C.g.scale.x;this.prende(C);const s=C.g.scale.x,q=C.g.quaternion.clone().multiply(C.rotDe(this.osso));q.x=q.z=0;q.normalize();const tr=V(0,0,this.osso==='bacia'&&this.pin[0].z>0?1:-1).applyQuaternion(q);for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const k=(j*(NX+1)+i)*3,w=this.W[i],d=j/NY;this.P[k]=this.Q[k]=w.x+tr.x*(.04+.10*d)+(w.x-this.W[NX>>1].x)*d*.5;this.P[k+1]=this.Q[k+1]=max((this.solo||0)+.02,w.y-d*this.alt*s);this.P[k+2]=this.Q[k+2]=w.z+tr.z*(.04+.10*d)+(w.z-this.W[NX>>1].z)*d*.5;}for(let i=0;i<220;i++)this.passo(PASSO);this.escreve();}
+      poe(C){const{NX,NY}=this;this.s=C.g.scale.x;this.prende(C);const s=C.g.scale.x,q=C.g.quaternion.clone().multiply(C.rotDe(this.osso));q.x=q.z=0;q.normalize();const tr=V(0,0,this.osso==='bacia'&&this.pin[0].z>0?1:-1).applyQuaternion(q);for(let j=0;j<=NY;j++)for(let i=0;i<=NX;i++){const k=(j*(NX+1)+i)*3,w=this.W[i],d=j/NY;this.P[k]=this.Q[k]=w.x+tr.x*(.04+.10*d+this.tras*d)+(w.x-this.W[NX>>1].x)*d*.5;this.P[k+1]=this.Q[k+1]=max((this.solo||0)+.02,w.y-d*this.alt*s);this.P[k+2]=this.Q[k+2]=w.z+tr.z*(.04+.10*d+this.tras*d)+(w.z-this.W[NX>>1].z)*d*.5;}for(let i=0;i<220;i++)this.passo(PASSO);this.escreve();}
       passo(dt){const{NX,NY,atrito}=this,P=this.P,Q=this.Q,n=P.length/3,N=NX+1;this.t+=dt;const am=Math.pow(atrito,dt),vt=.55+.45*Math.sin(this.t*.9)+.3*Math.sin(this.t*2.3),solo=(this.solo||0)+.012,VOLTAS=this.voltas||7;
         for(let i=N;i<n;i++){const k=i*3,x=P[k],y=P[k+1],z=P[k+2];const vx=(x-Q[k])*am,vy=(y-Q[k+1])*am,vz=(z-Q[k+2])*am;Q[k]=x;Q[k+1]=y;Q[k+2]=z;const f=.5+.5*Math.sin(this.t*3.1+x*5+y*4);P[k]=x+vx+dt*dt*(1.1*vt*f);P[k+1]=y+vy-9.8*dt*dt;P[k+2]=z+vz-dt*dt*(.7*vt*f);}
         for(let it=0;it<VOLTAS;it++){for(let i=0;i<N;i++){const w=this.W[i];P[i*3]=w.x;P[i*3+1]=w.y;P[i*3+2]=w.z;}
@@ -111,12 +111,11 @@
     const PARADO={bacia:[.015,.945,0],rb:[0,-4,1],lomba:[1,1,-1],peito:[2,1,0],nuca:[-1,2,0],cabeca:[4,4,0],vis:[0],
       peE:[.13,0,.06,14,0],peD:[-.13,0,-.05,-20,0],joelhoE:[0,0,0],joelhoD:[0,0,0],
       maoD:[-.38,.93,.10],lam:[-.16,-.93,.34],poloD:[-.8,-.3,-.6],maoE:[.37,.90,.10],face:[1,.05,.25],poloE:[.8,-.3,-.7]};
-    const CAN=Object.keys(GUARDA);
     /* chaves herdam da anterior: só se escreve o que muda */
     const mov=(base,ks)=>{let a=base;return ks.map(([t,d])=>{a={...a,...d};return[t,a];});};
     /* curva sem passar do ponto (cúbica monótona), canal por canal */
     const inclina=(K,i,c,j)=>{const n=K.length-1;if(i===0||i===n)return 0;const h0=K[i][0]-K[i-1][0],h1=K[i+1][0]-K[i][0],d0=(K[i][1][c][j]-K[i-1][1][c][j])/h0,d1=(K[i+1][1][c][j]-K[i][1][c][j])/h1;return d0*d1<=0?0:(h0+h1)*3/((2*h1+h0)/d0+(h1+2*h0)/d1);};
-    const amostra=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1],h=b-a,u=clamp((t-a)/h,0,1),u2=u*u,u3=u2*u,o={};for(const c of CAN)o[c]=A[c].map((v,j)=>(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*inclina(K,i,c,j)+(3*u2-2*u3)*B[c][j]+(u3-u2)*h*inclina(K,i+1,c,j));return o;};
+    const amostra=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1],h=b-a,u=clamp((t-a)/h,0,1),u2=u*u,u3=u2*u,o={};for(const c in A)o[c]=A[c].map((v,j)=>(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*inclina(K,i,c,j)+(3*u2-2*u3)*B[c][j]+(u3-u2)*h*inclina(K,i+1,c,j));return o;};
     const z=(p,d)=>[p[0],p[1],p[2]+d,...p.slice(3)],soma=(p,d)=>p.map((v,i)=>v+(d[i]||0));
     
     /* ---- golpes ---- */
@@ -226,6 +225,6 @@
       queda:{n:'Derrubado e levantar',dur:5.5,k:queda,golpe:.08,desloca:-.72,ref:['sVWERhTaOmY',22]},
       morte:{n:'Morte',dur:5.4,k:morte,golpe:.08,solta:{escudo:2.34,espada:3.02},ref:null}};
     const pose=(m,t)=>{const o=MOV[m];return o.f?o.f(t):amostra(o.k,min(t,o.k.at(-1)[0]));};
-    return{GUARDA,PARADO,MOV,pose,passo,respira,soma,amostra};})();
+    return{GUARDA,PARADO,MOV,pose,passo,respira,soma,amostra,mov,DE};})();
   V8.cavaleiro={...S1,...S2,...S3,...S4,Corpo,V,eul,mix,clamp,ss,desempacota:G0.desempacota,relogio:G0.U.t};
 }

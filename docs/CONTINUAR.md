@@ -18,11 +18,13 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, já foi remodelada: cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), com a Rua do Sal já no acabamento final (`rua/`). **Não refazer: partir dessa prévia**, levar o acabamento da rua ao resto e pôr no lugar da antiga ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
 2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Felipe aprovou nomes e falas em 23/12. As portas abrem e fecham. Decidido por ele: barcos até Salmoura por canal e rampa de carroça entre os dois primeiros terraços; faltam as prévias das duas, e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
-3. **Roupas:** os sete povos estão vestidos no jogo desde 24/12. Próximo: a fase 3, prova no corpo em movimento: andar, sentar, montar, chuva ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
-4. **Itens:** fichas de armas, roupas, consumíveis e diversos prontas em 24/12. No jogo desde 24/12: 48 dos 63 consumíveis, 95 dos 100 diversos e as roupas em camadas. Próximo: as cinco fichas dos itens únicos; jogar para acertar preço, peso e calor ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
+3. **Roupas:** os sete povos estão vestidos no jogo desde 24/12. Fase 3 feita em 24/12, menos montar, que espera o cavalo. Fase 4, auditoria com veto, quase fechada em 24/12: seis defeitos corrigidos. Próximo: medir os quadros por segundo em Hrafnvik, com os dez moradores de roupa nova; depois montar e nadar ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md#auditoria)).
+4. **Itens:** fichas de armas, roupas, consumíveis e diversos prontas em 24/12. No jogo desde 24/12: 48 dos 63 consumíveis, 95 dos 100 diversos e as roupas em camadas. Fichas dos cinco itens únicos prontas em 24/12 ([ITENS-UNICOS.md](ITENS-UNICOS.md)): quatro no jogo; a adaga espera um túmulo. Escudo virou item em 24/12. Próximo: jogar para acertar preço, peso e calor ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
 5. **Arredores de Ukhumar:** no jogo desde 23/12, os quinze lugares, com som e dois interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)). Falta ouvir o som e acertar volumes; treze lugares mudaram de posição em relação à prévia aprovada.
 
 **Conferido na versão única (23/12, 17h45):** as seis cidades novas abrem, carregam por inteiro e não dão erro ([fotos](../previas/versao-unica/seis-cidades.jpg)). Roteiro: `ferramentas/foto/cidades/visita.json`; Hrafnvik, `ferramentas/foto/hrafnvik/hc1.json`. A conferência das 16h20 não valia para Derradeira e Ukhumar: o jogo ignora uma viagem pedida enquanto a passagem anterior está aberta, e o roteiro velho não notava. **Não conferido aqui:** combate, salvar e Continuar, câmera da morte (trazida sem teste no jogo) e FPS com roupas e armaduras. Na chegada a Ferrugal e a Derradeira a câmera encosta na parede e tapa o personagem.
+
+**Congelamento ao carregar cidades (24/12):** resolvido em boa parte na Vila do Nevoeiro (`V8.aquece`, `src/v8/87-fotos.js`): o quadro em que ela aparece caiu de 430 a 878 ms para 99 a 161 ms. Ferrugal e Aurelia têm o mesmo problema de texturas; Ukhumar, Salmoura e Hrafnvik travam mais, e quase tudo não é textura. Nenhuma foi mudada. Medidas em [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "O congelamento ao aparecer".
 
 ## Em andamento agora (não pegar)
 
@@ -30,7 +32,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 |---|---|---|
 | Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
 | Hrafnvik: rampa de carroça, canal até Salmoura e sons | `cidades/hrafnvik` | parada até a cota semanal renovar, em 27/12; o que está pronto já está na `main`. O traçado da rampa está medido no `HRAFNVIK.md`. Sino de madeira autorizado por Felipe em 23/12 (Freesound 669805, CC0); os outros sons, ainda não |
-| Inimigos, combate, armaduras e cavalo | `inimigos/estudo` | estudo dos quatro vídeos aprovado por Felipe em 24/12, com desenho próprio; o Cavaleiro Errante teve a prévia aprovada em 24/12 e está no jogo e na `main` desde 24/12, com o sim dele (`previas/inimigos/LEIA.md`); Felipe ainda não disse se aprova a luta jogando. No mesmo dia ele mandou enviar tudo: vai ao GitHub **nesta branch**. Na `main` e no jogo, só com o sim dele a cada prévia |
+| Inimigos, combate, armaduras e cavalo | `inimigos/estudo` | estudo dos quatro vídeos aprovado por Felipe em 24/12, com desenho próprio; o Cavaleiro Errante teve a prévia aprovada em 24/12 e está no jogo e na `main` desde 24/12, com o sim dele (`previas/inimigos/LEIA.md`); Felipe aprovou a luta no jogo em 24/12. O segundo, **Vazios do charco** (três corpos, a pedido dele), foi refeito com anatomia de verdade depois que ele recusou a primeira versão; a segunda foi aprovada em 24/12 e está no jogo e na `main` desde 24/12, com o sim dele, num charco do Vale Afogado (`previas/inimigos/vazio/LEIA.md`); ele aprovou a luta em 24/12. O terceiro, **Escudeiro e lanceiro**, teve a prévia aprovada em 24/12 e está no jogo e na `main` desde 24/12, com o sim dele, num posto da estrada de Salmoura; ele aprovou a luta em 24/12 (`previas/inimigos/destacamento/LEIA.md`). No mesmo dia ele mandou enviar tudo: vai ao GitHub **nesta branch**. Na `main` e no jogo, só com o sim dele a cada prévia |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
 
@@ -76,7 +78,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 |---|---|---|
 | Aldermere | nada: a remodelação está feita em prévia e a ordem de aprovação automática de 22/12 libera a fase 3. **No jogo, só com `?aldermere=nova`; sem ele é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Vila do Nevoeiro e mosteiro | nada: exterior, interiores e livros estão no jogo desde 23/12; falta gente, rotina e som | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
-| Começo no Vale Afogado | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
+| Começo no Vale Afogado (**exige readequar geografia e textos**; lagoa e abertura antigas fora do jogo desde 24/12, Novo jogo começa na praça) | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Chefes | **jogar contra Gundar, que já está na `main`, e dizer se aprova o chefe no jogo (juntar não foi aprovar); autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
 | Europa esquecida | aprovar, corrigir ou cortar cada prévia da primeira leva; nada entra no jogo antes disso | `EUROPA-ESQUECIDA.md`, `previas/europa-esquecida/` |
 | Arredores de Ferrugal e de Salmoura | as duas prévias | `previas/arredores-ferrugal/`, `previas/arredores-salmoura/` |
@@ -144,7 +146,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 
 **Masmorras** ([MASMORRAS.md](MASMORRAS.md)): quinze no mapa, com ficha; fase 2 começada pela cripta de Aldermere, a partir de `previas/masmorras/cripta.js`.
 
-**Mapa da ilha com zoom**, relevo, biomas e todos os lugares: `previas/ilha-zoom/mapa.html`.
+**Mapa da ilha com zoom**, relevo, biomas e todos os lugares: `previas/ilha-zoom/mapa.html`. Atualizado em 24/12 com 214 lugares, separando o que está no jogo do que é previsto.
 
 ## Fila de pedidos novos (23/12)
 
@@ -194,7 +196,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
      - áudio ligado durante o carregamento (`carga.html`); corpo do inventário copiado sem malhas e fotos dentro de `userData` (`game-source.html`); reflexo de ambiente do jogo já no título, para o preparo servir (`10-luz`: eram 41 materiais refeitos).
    - **Trava do "Novo jogo" resolvida (22/12):** de 4,9 s para 0,4 s, com e sem cache. O título desenha um exemplo de cada material atrás da foto e faz o mapa de caminhos dos moradores em fatias (`ensaio`, em `89k-titulo`; `mapeiaUm`, em `77-rotina`). Leva uns 5 s, a partir de 2,5 s de menu, com trava máxima de 0,24 s na primeira abertura e 0,05 s nas seguintes. Quem entrar antes disso ainda pega parte da trava. O mapa é igual ao de antes.
    - **Conferido em 22/12:** salvar, fechar, abrir e Continuar voltam ao mesmo ponto; mochila e personagem abrem sem erro. Faltam controle, mouse, Guardar e Trazer, e save da versão de 21/12.
-   - **App instalado no Mac de Felipe:** segue na versão de 21/12, 18:22; em 22/12 ele mandou pular a atualização. Só trocar com nova ordem dele. Antes, conferir que um save feito naquela versão abre na nova: a tentativa falhou ao carregar a cópia de teste, então isso ainda não foi provado.
+   - **App instalado no Mac de Felipe:** atualizado em 24/12, com a ordem dele, para a `main` em `98a3c42`. Provado antes, em cópia: um save de 21/12 abre na versão nova, no mesmo lugar e com os mesmos itens. Nova troca só com nova ordem.
    - **Falta conferir:** controle, mouse, Guardar e Trazer, Continuar com a foto nova, as outras passagens, FPS.
    - **Fotos a refazer:** mina, cripta e masmorra (ângulos fracos); os interiores ainda são os antigos.
    - **Frase proibida** ("eles não nos prendem…"): fora das telas e das duas falas da abertura, por ordem de Felipe em 22/12. Resta o título "Eles nos devolvem" de um texto do jogo (`game-source.html`, perto da linha 6204), o `README.md` e o `ROTEIRO.md`: só mexer se ele pedir.
@@ -243,14 +245,14 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas no jogo desde 23/12; falta medir o quadro com o Mac livre (as falas já citam a fonte nova).
 6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.
-   - **Save em porão, cripta ou mina:** a leitura antiga apagava o save quando a zona ainda não estava montada na abertura. Consertado em `readSave()`: agora espera e não apaga. O app instalado, de 21/12, ainda tem a leitura antiga.
+   - **Save em porão, cripta ou mina:** a leitura antiga apagava o save quando a zona ainda não estava montada na abertura. Consertado em `readSave()`: agora espera e não apaga. O app instalado já tem a leitura nova desde 24/12.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
    - **Lago da Revelação como tela de início (pedido em 22/12):** a cena 3D segue como prévia em `previas/lago-da-revelacao/`; o vídeo dela já é o fundo da abertura, na `main` (item 1).
 8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. **Não se repetiu em 23/12:** na viagem de Aurelia a Ferrugal, medida a cada 0,2 s, o chão fino ficou 1 s por montar, sempre atrás da tela de passagem, e já estava pronto 14 s antes de ela abrir. Se voltar, a causa provável é a janela só abrir quando a fila de células acaba (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`, código igual nas outras estradas).
 11. **Título de lugar:** resolvido em 22/12 pela fila única (dois lugares seguidos, só o segundo aparece).
-12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
+12. **App instalado:** na versão de 24/12 (`98a3c42`), sem o `icon.png` antigo. Reconstruir só com a ordem de Felipe.
 13. **Lago da Revelação ([LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md)), pedido em 22/12:** será a tela de início, no lugar da foto da praça. Na `main`. Fases 1 a 4 em prévia (`previas/lago-da-revelacao/`, `?modo=andar` para caminhar, H muda a hora); a próxima é a 5, auditoria e encaixe. Nada no jogo ainda.
 
 ## O que não foi conferido

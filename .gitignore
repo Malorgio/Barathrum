@@ -5,3 +5,7 @@ __pycache__/
 # Aldermere em montagem: sai de ferramentas/aldermere.py e build.py
 assets/aldermere-nova/
 mac/app/dados/aldermere.js
+
+# Vazios: cru da oficina, refeito por ferramentas/vazio.py
+previas/inimigos/vazio/bruto/
+previas/inimigos/destacamento/bruto/

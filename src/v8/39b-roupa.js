@@ -9,15 +9,17 @@
   const peca=n=>fx[n]||(fx[n]={t:[0,1,2].map(i=>cr(n+':t'+i)),n:cr(n+':n'),uv:cr(n+":uv"),uk:BL[n+":uv"].k/32767*1.7,a:cr(n+':a'),c:cr(n+':c'),z:cr(n+':z')});
   /* a forma que a peça não tem cai na mais próxima do mesmo corpo */
   const forma=(n,k)=>cr(n+':'+k)?k:[k[0]==='C'?'CM':k[0]+'J','HJ','MJ'].find(q=>BL[n+':'+q]);
-  V8.roupa={tem:n=>!!BL[n+':n'],peca,pos(n,W){let o=null;for(const k in W){if(!W[k])continue;const f=forma(n,k),a=cr(n+':'+f),q=BL[n+':'+f].k/32767*W[k];o=o||new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]+=a[i]*q;}return o;}};
+  V8.roupa={tem:n=>!!BL[n+':n'],peca,deHomem:n=>!!BL[n+':HJ']&&!BL[n+':MJ'],pos(n,W){let o=null;for(const k in W){if(!W[k])continue;const f=forma(n,k),a=cr(n+':'+f),q=BL[n+':'+f].k/32767*W[k];o=o||new Float32Array(a.length);for(let i=0;i<a.length;i++)o[i]+=a[i]*q;}return o;}};
 
   /* ---- Alder: lã, linho e cânhamo ---- */
   const LA={parda:[.092,.062,.040],cinza:[.105,.098,.086],musgo:[.050,.054,.032],ruiva:[.115,.040,.024],azul:[.034,.046,.062],linho:[.44,.40,.31],crua:[.36,.315,.235],preta:[.016,.015,.016],fumo:[.034,.031,.031],
     vinho:[.090,.018,.024],oliva:[.066,.064,.034],pedra:[.40,.365,.30],carvao:[.022,.021,.022],mar:[.070,.088,.092],nevoa:[.155,.165,.165],ocre:[.170,.100,.045],ferro:[.060,.056,.054],anil:[.030,.044,.080],oleada:[.075,.058,.036]};
   const mix3=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
   V8.trajeAlder=function(sp,v){const n=v.name||'',r=V8.rnd(Math.floor((sp.seed||.5)*7e5)+5),tom=['parda','cinza','musgo','ruiva','azul'],pega=()=>tom[Math.floor(r()*5)],luto=/Viúva|Padre/.test(n),fem=!!sp.fem;
-    const c=luto?LA.preta:mix3(sp.c1,LA[pega()],.6),T={cor:c,corpo:/Padre/.test(n)?'habito':fem&&!sp.kid?'vestido':'tunica',longa:fem&&sp.kid?1.7:0,/* menina: túnica comprida, no corpo de criança */manga:mix3(LA.crua,LA.cinza,r()*.6),calca:mix3(LA.cinza,LA.fumo,r()),lama:.12+r()*.18};
-    if(sp.apron&&!sp.kid&&T.corpo!=='habito')T.avental=/Ferreiro|Forj/.test(n)?'couro':'canhamo';
+    const c=luto?LA.preta:mix3(sp.c1,LA[pega()],.84),T={cor:c,corpo:/Padre/.test(n)?'habito':fem&&!sp.kid?'vestido':'tunica',longa:fem&&sp.kid?1.7:0,/* menina: túnica comprida, no corpo de criança */manga:mix3(LA.crua,LA.cinza,r()*.6),calca:mix3(LA.cinza,LA.fumo,r()),lama:.12+r()*.18};
+    /* auditoria de 24/12: dois homens saíam iguais. Comprimento, calça e avental mudam de um para outro */
+    const u=V8.rnd(Math.floor((sp.seed||.5)*3e5)+91);if(T.corpo==='tunica'&&!sp.kid){T.longa=1.02+u()*.36;T.calca=mix3(LA[['parda','fumo','musgo','cinza'][Math.floor(u()*4)]],LA.fumo,.25+u()*.3);}
+    /* o avental é do ofício: couro na forja e no curtume, cânhamo no forno e no moinho, nenhum no resto do elenco */if((v.look?v.look.apron:sp.apron)&&!sp.kid&&T.corpo!=='habito')T.avental=sp.apronC||/Ferreiro|Forj/.test(n)?'couro':'canhamo';
     if(sp.hood)T.cabeca='capuz',T.cabC=mix3(c,LA.fumo,.35);else if(fem&&sp.scarf)T.cabeca='capuz',T.cabC=luto?LA.fumo:mix3(LA.linho,LA.crua,r());else if(!fem&&sp.cap)T.cabeca='gorro',T.cabC=LA[pega()];else if(T.corpo==='habito')T.cabeca='capuzBaixo',T.cabC=c;
     if(!luto&&!T.avental&&r()<.3)T.fita=[.24,.18,.09];sp.rolled=0;sp.vest=0;sp.shawl=0;return T;};
 
@@ -92,6 +94,18 @@
     joaquim:{corpo:'habito',cor:'nevoa',cabeca:'capuz',cab:'cinza',lama:.4},         // voltou duas vezes: já veste a névoa
     matilde:{corpo:'vestido',cor:'carvao',cabeca:'capuz',cab:'fumo',capa:'nevoa',lama:.12,remendo:1},
     linocruz:{corpo:'tunica',cor:'musgo',manga:'crua',calca:'parda',longa:1.2,lama:.5,remendo:1}};       // túnica herdada, comprida demais
+  /* ---- Hrafir: lã pesada, pele e capa com óleo de peixe; bota de barco, luva e gorro ---- */
+  const HR={
+    hrjarl:{corpo:'tunica',cor:'anil',manga:'crua',calca:'fumo',longa:1.35,fita:BORDA,capa:'ruiva',gola:1},                 // a única capa tingida da cidade
+    hringunn:{corpo:'tunica',cor:'parda',manga:'cinza',calca:'ferro',longa:1.3,avental:'couro',luva:1,lama:.15},            // breu e serragem
+    hrketil:{corpo:'tunica',cor:'cinza',manga:'crua',calca:'parda',longa:1.1,suja:.3,lama:.2},                              // túnica que já foi de outro
+    hrrunolf:{corpo:'habito',cor:'carvao',cabeca:'capuz',cab:'preta',capa:'fumo',gola:1,lama:.1},                           // guarda o luto dos corvos
+    hrbera:{corpo:'vestido',cor:'fumo',avental:'canhamo',cabeca:'capuz',cab:'cinza',lama:.08},                              // o filho não voltou: escuro sob o cânhamo
+    hrtorild:{corpo:'tunica',cor:'musgo',manga:'parda',calca:'ferro',longa:1.25,luva:1,gola:1,lama:.35},
+    hrsnorri:{corpo:'tunica',cor:'mar',manga:'cinza',calca:'fumo',longa:1.15,luva:1,capa:'oleada',cabeca:'gorro',cab:'parda',sal:.5,rede:1},
+    hrastrid:{corpo:'vestido',cor:'mar',avental:'couro',sal:.45},
+    hreinar:{corpo:'tunica',cor:'ocre',manga:'cinza',calca:'fumo',longa:1.4,fita:BORDA,cabeca:'gorro',cab:'cinza'},          // não molha a bota: conta
+    hrliv:{corpo:'tunica',cor:'cinza',manga:'crua',calca:'ferro',longa:1.7,gola:1}};
   const SUJO=[.10,.09,.075],monta=(sp,a,p,v)=>{const id=(V8.GENTE[v.p]||{}).i;if(id&&!sp.kid)sp.old=Math.min(1,Math.max(0,(id-32)/36));/* a idade escrita no elenco chega ao rosto e ao cabelo */const c=n=>n&&LA[n],T={povo:p.povo,corpo:a.corpo,cor:mix3(LA[a.cor],SUJO,a.suja||0),manga:c(a.manga)||LA[p.pano],calca:mix3(c(a.calca)||LA[p.pano],SUJO,a.suja||0),
       camisa:LA[p.pano],lama:a.lama??(a.suja?.24:.06),fita:a.fita,faixa:c(a.faixa),longa:a.longa,avental:a.avental,sand:a.sand,pele:p.pele,luva:a.luva,bufante:a.bufante,conta:a.conta,sal:a.sal||0,remendo:a.remendo,rede:a.rede,venda:a.venda&&LA.crua,cabeca:a.cabeca,cabC:LA[a.cab||a.cor]};
     sp.rolled=0;sp.vest=0;sp.shawl=0;sp.apron=0;sp.scarf=0;sp.hood=0;sp.cap=0;if(!a.capa){sp.cloak=0;sp.hat=0;}sp.bare=a.sand?1:0;if(sp.beard)sp.beard=.012+sp.beard*.13;if(a.cabeca==='capuz'){sp.hairLen=.03;sp.bun=0;}/* cabelo preso sob o capuz */return T;};
@@ -99,5 +113,6 @@
   V8.trajeRugl=(sp,v)=>RU[v.p]?monta(sp,RU[v.p],{povo:'rugl',pano:'cinza',pele:1},v):null;
   V8.trajeUkhur=(sp,v)=>UK[v.p]?monta(sp,UK[v.p],{povo:'ukhur',pano:'crua'},v):null;
   V8.trajeDer=(sp,v)=>{const a=DE[v.p];if(!a)return null;const T=monta(sp,a,{povo:'derradeira',pano:'cinza'},v);T.couro=[.030,.022,.016];/* bota velha, preta de barro: a clara parecia pé descalço */if(a.capa&&!sp.kid){sp.cloak=1;sp.cloakC=LA[a.capa];sp.cloakL=1.08;}return T;};
+  V8.trajeHra=(sp,v)=>{const a=HR[v.p];if(!a)return null;const T=monta(sp,a,{povo:'hrafir',pano:'cinza',pele:1},v);sp.furCollar=a.gola?1:0;if(a.capa){sp.cloak=1;sp.cloakC=LA[a.capa];sp.cloakL=a.capa==='oleada'?.95:1.08;}return T;};
   V8.trajeSal=(sp,v)=>SM[v.p]?monta(sp,SM[v.p],{povo:'salmoura',pano:'cinza'},v):null;
 }

@@ -221,6 +221,8 @@ Versão final, medida em 24/12 às 14h30, em três pares seguidos, um teste por 
 
 No terceiro par o Mac já estava mais lento. **O que continua acima de 150 ms:** logo depois da chegada, antes da etapa mudada, há quadros de 163 a 191 ms, que também existem na versão de antes (165 a 245 ms) e não foram investigados. Com o Mac sobrecarregado, mais cedo no mesmo dia, o quadro da vila teve mediana de 454 ms, contra 1259 ms antes, e uma de 11 medidas deu 6129 ms, sem causa conhecida; não se repetiu às 14h30.
 
+**Depois de juntar a `main` das 14h45** (Vazios, Escudeiro, roupas), duas medidas do quadro da vila deram 274 e 213 ms, com o Mac mais lento (quadro mediano de 42 a 45 ms, contra 23 e 31 nas duas mais rápidas da tabela) e sem par com a versão de antes. Repetir com o Mac livre.
+
 O que sobra no quadro da vila é o primeiro desenho da geometria (1665 envios, sem textura). Repartir por peças ou por material foi testado e piorou: vários quadros seguidos de 100 a 340 ms. A preparação leva cerca de 3 a 5 s, com a vila ainda escondida. As fotos de antes e depois batem.
 
 **Outras cidades, medidas no jogo sem mudança; nada foi mudado nelas:**

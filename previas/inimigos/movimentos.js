@@ -8,12 +8,11 @@ export const GUARDA={bacia:[0,.885,-.02],rb:[3,-30,0],lomba:[4,2,0],peito:[5,2,0
 export const PARADO={bacia:[.015,.945,0],rb:[0,-4,1],lomba:[1,1,-1],peito:[2,1,0],nuca:[-1,2,0],cabeca:[4,4,0],vis:[0],
   peE:[.13,0,.06,14,0],peD:[-.13,0,-.05,-20,0],joelhoE:[0,0,0],joelhoD:[0,0,0],
   maoD:[-.38,.93,.10],lam:[-.16,-.93,.34],poloD:[-.8,-.3,-.6],maoE:[.37,.90,.10],face:[1,.05,.25],poloE:[.8,-.3,-.7]};
-const CAN=Object.keys(GUARDA);
 /* chaves herdam da anterior: só se escreve o que muda */
-const mov=(base,ks)=>{let a=base;return ks.map(([t,d])=>{a={...a,...d};return[t,a];});};
+export const mov=(base,ks)=>{let a=base;return ks.map(([t,d])=>{a={...a,...d};return[t,a];});};
 /* curva sem passar do ponto (cúbica monótona), canal por canal */
 const inclina=(K,i,c,j)=>{const n=K.length-1;if(i===0||i===n)return 0;const h0=K[i][0]-K[i-1][0],h1=K[i+1][0]-K[i][0],d0=(K[i][1][c][j]-K[i-1][1][c][j])/h0,d1=(K[i+1][1][c][j]-K[i][1][c][j])/h1;return d0*d1<=0?0:(h0+h1)*3/((2*h1+h0)/d0+(h1+2*h0)/d1);};
-export const amostra=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1],h=b-a,u=clamp((t-a)/h,0,1),u2=u*u,u3=u2*u,o={};for(const c of CAN)o[c]=A[c].map((v,j)=>(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*inclina(K,i,c,j)+(3*u2-2*u3)*B[c][j]+(u3-u2)*h*inclina(K,i+1,c,j));return o;};
+export const amostra=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1],h=b-a,u=clamp((t-a)/h,0,1),u2=u*u,u3=u2*u,o={};for(const c in A)o[c]=A[c].map((v,j)=>(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*inclina(K,i,c,j)+(3*u2-2*u3)*B[c][j]+(u3-u2)*h*inclina(K,i+1,c,j));return o;};
 const z=(p,d)=>[p[0],p[1],p[2]+d,...p.slice(3)],soma=(p,d)=>p.map((v,i)=>v+(d[i]||0));
 
 /* ---- golpes ---- */
@@ -22,7 +21,7 @@ const G=GUARDA,PD2=[-.17,0,.42,-24,0],PE2=[.17,0,.95,6,0];
 const ARMA1={bacia:[-.045,.870,-.07],rb:[1,-46,-2],lomba:[-1,-7,-2],peito:[-2,-9,-3],nuca:[0,24,2],cabeca:[-4,24,0],maoD:[-.36,1.63,-.20],lam:[-.18,.50,-.85],poloD:[-1,.25,-.3],maoE:[.32,1.18,.36],face:[.55,.05,.85]};
 const cruza=(d)=>({maoD:[-.02,1.30,.56+d],lam:[-.05,.42,.90],poloD:[-.9,-.2,-.1]});
 const FIM1=(d)=>({bacia:[.03,.815,.16+d],rb:[13,16,2],lomba:[8,7,2],peito:[9,8,2],nuca:[-12,-14,0],cabeca:[-12,-14,0],maoD:[.25,.92,.50+d],lam:[.42,-.38,.82],poloD:[-.8,-.3,-.2],maoE:[.46,1.10,.16+d],face:[1,.1,.35],poloE:[.9,-.4,-.5]});
-const DE=(p,d)=>{const q={};for(const c of['bacia','peE','peD','maoD','maoE'])if(p[c])q[c]=z(p[c],d);return{...p,...q};};
+export const DE=(p,d)=>{const q={};for(const c of['bacia','peE','peD','maoD','maoE'])if(p[c])q[c]=z(p[c],d);return{...p,...q};};
 const corte=mov(G,[[0,{}],[.17,{bacia:[-.02,.872,-.05]}],[.40,ARMA1],[.48,{...ARMA1,bacia:[-.03,.865,-.03],maoD:[-.34,1.67,-.10],lam:[-.15,.90,-.42],peD:[-.17,.05,-.18,-44,8]}],[.512,{maoD:[-.24,1.60,.20],lam:[-.12,.96,.26],peD:[-.17,.07,-.04,-40,8]}],
   [.545,{bacia:[0,.845,.07],rb:[8,-14,0],lomba:[4,0,0],peito:[4,-2,0],nuca:[-6,6,0],cabeca:[-10,8,0],peD:[-.17,.08,.14,-32,4],...cruza(.02)}],
   [.61,{...FIM1(.10),peD:PD2}],[.72,{bacia:[.03,.795,.27],maoD:[.33,.80,.42],lam:[.80,-.52,.30]}],[.88,{}],
@@ -76,12 +75,12 @@ const morte=mov(G,[[0,{}],[.08,{}],[.17,{rb:[4,-24,-5],lomba:[10,0,-4],peito:[12
   [3.45,{bacia:[.01,.44,.17],rb:[42,-5,0],lomba:[8,0,0],peito:[8,0,0],maoD:[-.36,.46,.38],maoE:[.38,.46,.30],peE:[.165,.06,-.48,12,74],peD:[-.17,.06,-.49,-16,74]}],[3.64,{...BRUCOS,bacia:[.02,.20,.38],rb:[80,-6,3],nuca:[4,12,0],cabeca:[14,20,0],maoD:[-.40,.12,1.0]}],[3.70,{...BRUCOS,cabeca:[6,30,4]}],[3.79,{bacia:[.02,.205,.40],rb:[83,-6,3],nuca:[-14,16,4]}],[3.92,BRUCOS],[5.4,BRUCOS]]);
 
 /* ---- andar ---- os pés pousam em lugares fixos do chão; a bacia passa por cima */
-const passo=(v,cic,o={})=>t=>{const L=v*cic,ap=o.apoio||.62,al=o.alt||.085,f=t/cic,p={...PARADO,...(o.base||{})},pe=(fa,x,g)=>{const u=f+fa,n=Math.floor(u),r=u-n;/* apoio de r=0 a ap */const zn=(n-fa)*L+L*(ap*.5)-0;if(r<ap){const a=r/ap;return[x,0,L*(n-fa+ap/2),g,o.re?20*ss(.25,0,a):-14*ss(.10,0,a)+34*ss(.68,1,a)];}const q=(r-ap)/(1-ap),e=ss(0,1,q);return[x,al*sin(PI*q)**.8*(1-.35*q),mix(zn,zn+L,e),g,o.re?20*ss(.2,.9,q):mix(34,-14,ss(0,.75,q))];};
+export const passo=(v,cic,o={})=>t=>{const L=v*cic,ap=o.apoio||.62,al=o.alt||.085,f=t/cic,p={...PARADO,...(o.base||{})},pe=(fa,x,g)=>{const u=f+fa,n=Math.floor(u),r=u-n;/* apoio de r=0 a ap */const zn=(n-fa)*L+L*(ap*.5)-0;if(r<ap){const a=r/ap;return[x,0,L*(n-fa+ap/2),g,o.re?20*ss(.25,0,a):-14*ss(.10,0,a)+34*ss(.68,1,a)];}const q=(r-ap)/(1-ap),e=ss(0,1,q);return[x,al*sin(PI*q)**.8*(1-.35*q),mix(zn,zn+L,e),g,o.re?20*ss(.2,.9,q):mix(34,-14,ss(0,.75,q))];};
   const a=f*2*PI,zb=v*t+L*.0,pE=pe(0,.095,6),pD=pe(.5,-.095,-6),c=cos(a-ap*PI),s=sin(a-ap*PI*.5);
   p.peE=pE;p.peD=pD;p.bacia=[.036*cos(a-ap*PI*1.0),(o.y||.925)-.022*cos(2*a-.6),zb+.02];p.rb=[o.inc||2,-7*c,3.4*cos(a-ap*PI)];p.lomba=[1,3*c,-1.4*cos(a-ap*PI)];p.peito=[2,8*c,-1];p.nuca=[-1,-2*c,0];p.cabeca=[1,-2*c,0];
   p.maoD=[-.37,.93+.01*c,zb+.07+(o.bal||.15)*c];p.lam=[-.14,-.90,.42-.10*c];p.maoE=[.35,.94,zb+.10-(o.bal||.15)*.6*c];p.face=[1,.05,.20];
   if(o.guarda){const g=DE(GUARDA,zb);p.maoD=soma(g.maoD,[0,.01*c,.03*c]);p.lam=g.lam;p.maoE=soma(g.maoE,[0,.012*c,-.02*c]);p.face=g.face;p.poloE=g.poloE;p.poloD=g.poloD;p.rb=[4,-20-5*c,1.5*c];p.lomba=[4,3+2*c,0];p.peito=[5,3+3*c,0];p.nuca=[-4,8,0];p.cabeca=[-5,8,0];}return p;};
-const respira=(p,t,k=1)=>{const a=sin(t*2*PI/3.6),b=sin(t*2*PI/7.2+1);return{...p,bacia:soma(p.bacia,[.004*b*k,-.003*a*k]),lomba:soma(p.lomba,[-.6*a*k]),peito:soma(p.peito,[-1.3*a*k,0,.3*b]),cabeca:soma(p.cabeca,[.8*a*k,1.5*b]),maoD:soma(p.maoD,[-.003*a,.006*a*k]),maoE:soma(p.maoE,[.003*a,.006*a*k])};};
+export const respira=(p,t,k=1)=>{const a=sin(t*2*PI/3.6),b=sin(t*2*PI/7.2+1);return{...p,bacia:soma(p.bacia,[.004*b*k,-.003*a*k]),lomba:soma(p.lomba,[-.6*a*k]),peito:soma(p.peito,[-1.3*a*k,0,.3*b]),cabeca:soma(p.cabeca,[.8*a*k,1.5*b]),maoD:soma(p.maoD,[-.003*a,.006*a*k]),maoE:soma(p.maoE,[.003*a,.006*a*k])};};
 /* vira 90 graus com três passos; o quadril chega antes do escudo */
 const girar=t=>{const D=PI/180,rot=(p,g)=>{const c=cos(g*D),s=sin(g*D);return[p[0]*c+p[2]*s,p[1],-p[0]*s+p[2]*c,...p.slice(3)];},st=[[.10,.42,'E'],[.42,.82,'D'],[.82,1.15,'E']],aF={E:[0,50,90],D:[0,90]};
   const gE=t<.42?50*ss(.10,.42,t):50+40*ss(.82,1.15,t),gD=90*ss(.42,.82,t),y=90*ss(.12,1.15,t),up=(a,b)=>.055*sin(PI*clamp((t-a)/(b-a),0,1)),yv=90*ss(.0,1.0,t),p={...GUARDA};
