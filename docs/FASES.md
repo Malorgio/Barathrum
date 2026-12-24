@@ -1,6 +1,6 @@
 # Todas as fases que faltam
 
-Atualizado em 23/12/2026, 17h20. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
+Atualizado em 23/12/2026, 23h10. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
 
 **Como ler o estado**
 - **Aprovada:** Felipe aprovou.
@@ -18,7 +18,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 |---|---|---|
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
-| Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; sons e trilha; os outros doze, um por vez, cada um com prévia |
+| Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
 | Aldermere | 2, Rua do Sal; **no jogo ainda é a vila antiga** | Felipe aprovar o trecho; depois a vila inteira |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
@@ -28,7 +28,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia do canal até Salmoura e da rampa de carroça; sons |
+| Hrafnvik | 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia, Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |

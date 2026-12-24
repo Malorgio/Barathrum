@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 21h20. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 23h10. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -26,11 +26,15 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 ## Em andamento agora (não pegar)
 
-| Frente | Branch de trabalho | Estado em 23/12, 17h |
+| Frente | Branch de trabalho | Estado em 23/12, 23h |
 |---|---|---|
 | Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
+| Sons de Ferrugal | `cidades/ferrugal-montes` | em andamento em 23/12, 23h; ver se já chegou à `main` antes de pegar |
+| Hrafnvik: rampa de carroça, canal até Salmoura e sons | `cidades/hrafnvik` | parada até a cota semanal renovar, em 27/12; o que está pronto já está na `main`. O traçado da rampa está medido no `HRAFNVIK.md`. Sino de madeira autorizado por Felipe em 23/12 (Freesound 669805, CC0); os outros sons, ainda não |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
+
+**Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; fora dela só ficam os sons de Ferrugal, em andamento, e os cinco branches de "Branches que ficaram de fora". As cópias antigas do Mac estão até 530 commits atrás da `main` e não têm nada próprio: não trabalhar nelas. Não foram atualizadas porque o disco tinha 2,8 GB livres.
 
 **Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
 
@@ -77,14 +81,14 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
-## Quanto falta para o jogo pronto (estimativa de 23/12, 17h20)
+## Quanto falta para o jogo pronto (estimativa de 23/12, 23h)
 
-O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mundo está em **57%** (39 de 68 pontos; os 49% que estavam aqui eram conta errada: os números de 22/12 davam 55%). É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
+O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mundo está em **61%** (41,6 de 68 pontos; às 17h20 eram 39). É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
 
 | Frente | Peso | Pronto | O que segura |
 |---|---|---|---|
 | Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
-| Cidades | 25 | 65% | a média das sete |
+| Cidades | 25 | 74% | a média das sete; a Vila do Nevoeiro nova não entra nesta conta |
 | – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 95% | sons |
 | – Ukhumar | | 65% | interiores, noite |
@@ -120,7 +124,7 @@ Aldermere tem duas prévias de arredores: `previas/arredores-aldermere/`, com os
 |---|---|
 | `consertos/fonte-camera-chao`, `itens/concept`, `cidades/ferrugal-fase3` | trazem mudança na fonte de Aurelia, parada por ordem de Felipe. Da primeira já veio a câmera da morte; o resto dos itens já estava na `main`. O conserto do chão ao chegar de viagem rápida foi escrito antes da janela nova (`V8.janPoe`) e precisa ser refeito |
 | `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto` | cópias de segurança, substituídas pelas branches em andamento |
-| `cidades/hrafnvik`, `salmoura/*`, `botanica/*`, `economia/caravana`, `v8/corpo-luz-territorio` | versões velhas ou paralelas; encerradas na `main` sem trazer nada (a caravana, a botânica e a chefe da capela já estavam) |
+| `salmoura/*`, `botanica/*`, `economia/caravana`, `v8/corpo-luz-territorio` | versões velhas ou paralelas; encerradas na `main` sem trazer nada (a caravana, a botânica e a chefe da capela já estavam) |
 
 Nenhuma branch foi apagada. Não começar trabalho a partir delas.
 
