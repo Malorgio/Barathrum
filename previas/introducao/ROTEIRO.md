@@ -71,6 +71,14 @@ A variação de uma passada para outra é maior que a diferença entre as versõ
 
 Conferido: primeira vez, pular, menu, Comandos, Configurações, Quem fez, criação, Novo jogo, salvar, voltar ao título, Continuar e Sair.
 
+## Rodada 14, em prévia (24/12/2026): logo frio nítido e heráldica nova
+
+**Espera o sim de Felipe. Nada no jogo.**
+
+- **Logo frio** (`metal-r14.js`, `barathrum.html?cam=hoje&menu=linha&nitido`): desenhado na hora, na resolução da tela, com o ferro de 23/12 (`89ka-brasa.js`, antes de `1f50806`). A brasa é a aprovada. Causas da perda: vídeo comprimido, arte de cerca de 1.010 px mostrada em 1.843, e ferro mais escuro que o antigo. Comparação: `imagens/r14-logo-antes-depois.jpg`.
+- **Heráldica** (`heraldica-nova.html`, `heraldica-nova.webp`): arquivo de Felipe sem alteração, 100% dos pontos iguais na conferência. Falta decidir o lugar.
+- **Falta, se aprovado:** vídeo do lago e da introdução sem logo, emenda sem pulo, luz do lago por tabela (a página aberta do disco não lê o vídeo) e medida de fluidez.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Música |
