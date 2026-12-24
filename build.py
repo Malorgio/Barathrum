@@ -67,7 +67,8 @@ dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
-dados['intro'] = 'window.__INTRO=' + json.dumps({p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))}) + ';\n'
+dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
+    'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'
 inline = '<script>window.__DADOS=' + json.dumps(sempre) + '</script>\n'
 inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'
@@ -75,6 +76,7 @@ html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)
 html = html[:m.start()] + inline + html[m.end():]
 carga = re.sub(r'\{\{([\w-]+)\}\}', lambda k: jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
+carga = carga.replace('/*@LOGO@*/', open('src/telas/logo.js', encoding='utf8').read())
 carga = carga.replace('/*@INTRO@*/', open('src/telas/intro.js', encoding='utf8').read())
 html = html.replace('<body>', '<body>\n' + carga, 1)
 os.makedirs('mac/app/dados', exist_ok=True)
