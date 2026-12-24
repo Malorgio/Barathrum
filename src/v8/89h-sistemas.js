@@ -95,7 +95,7 @@ sistemas:{
      de casa à noite ou na névoa fechada recolhe mais cedo, e cada cidade tem
      sua hora de medo. Regra pura, sem mexer em modelo. */
   const MEDO={vila:{recolhe:20.5,nevoa:18.5},salmoura:{recolhe:21,nevoa:19},ferrugal:{recolhe:21.5,nevoa:19.5},
-    aurelia:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18}};
+    aurelia:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18},hrafnvik:{recolhe:20,nevoa:17.5}};
   const nevoaFechada=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105||weather.cur.storm>.5;
   const horaRecolher=cidade=>{const m=MEDO[cidade]||MEDO.vila;return nevoaFechada()?m.nevoa:m.recolhe;};
   const deveRecolher=(cidade,hora)=>{const r=horaRecolher(cidade);return hora>=r||hora<4.5;};
@@ -103,7 +103,7 @@ sistemas:{
      (que a rotina relê a cada segundo), senão a rotina desfaz o recolher logo em seguida.
      Depois da hora de medo, ou na névoa fechada, vale a agenda da noite de cada um:
      quem é da ronda ou da taverna continua no seu posto da noite. */
-  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'aurelia':v.der?'derradeira':v.ukh?'ukhumar':'vila';
+  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'aurelia':v.der?'derradeira':v.ukh?'ukhumar':v.hra?'hrafnvik':'vila';
   const _vsN=villagerSchedule;villagerSchedule=function(v){const h=dayCycle.hour;
     if(v.isKid||v.salKid||h<12||h>=23.5||!deveRecolher(cidadeDe(v),h))return _vsN(v);
     const s=_vsN(v);if(!s||s.mode==='recolhido')return s;

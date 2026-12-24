@@ -174,15 +174,15 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 Perguntas: farol baixo ou alto? Uma capela ou duas?
 
 ### Hrafnvik, a dos Corvos
-[HRAFNVIK.md](HRAFNVIK.md) · `previas/hrafnvik/` · cidade nova, nada no jogo
+[HRAFNVIK.md](HRAFNVIK.md) · `previas/hrafnvik/`, `previas/hrafnvik-no-jogo/` · no jogo desde 23/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
-| 1 | Cais em níveis, casas longas, igreja de madeira, estaleiro, a Boca | **Espera Felipe:** planta e lugar, entre três. A sessão recomenda o A, em (1640, −3100) |
-| 2 | Trecho do cais com colisão, em `previas/hrafnvik/trecho/` | **Espera Felipe.** Desempenho baixo: 23 a 25 FPS nas 3 medidas com a placa livre, até 731 desenhos contra o teto de 400. Reduzir e medir antes de ampliar |
-| 3 | Terraços, mercado, cachoeira, sombra da montanha | Por fazer |
-| 4 | Casa do jarl, igreja, estaleiro, gente, noite de Boca fechada | Por fazer |
-| 5 | Auditoria | Por fazer |
+| 1 | Planta e lugar: A, em (1640, −3100) | Aprovada |
+| 2 | Trecho do cais | Aprovado |
+| 3 | A cidade inteira | Aprovada; no jogo desde 23/12 |
+| 4 | Interiores, gente e noite de Boca, em prévia | Aprovada; interiores no jogo |
+| 5 | Auditoria, já com a gente no jogo | Em andamento no branch `cidades/hrafnvik`: dez moradores, corvos e Boca, ainda fora da `main`; falta medir e rever |
 
 Perguntas: como o barco chega a Salmoura, já que o lago não liga ao mar (arrastado sobre toras, ou por canal)? Entra uma rampa de carroça entre o primeiro e o segundo terraço? Faltam fotos de madeira alcatroada, telha gasta, turfa e rocha de fiorde.
 
