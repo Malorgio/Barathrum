@@ -75,6 +75,9 @@ consumiveis:{
   const boas={};for(const k in NM)if(CO.LV[NM[k]])boas[k]=NM[k];else console.warn('sem desenho: '+NM[k]);V8.coisas.de=boas;
   const _mo=V8.modelo,feito={};V8.modelo=k=>{if(!boas[k])return _mo(k);if(!feito[k]){const g=new THREE.Group();g.add(CO.malha(boas[k],.22));feito[k]=g;}return feito[k];};
   if(V8.estudio){const F=V8.estudio.FAB;for(const k in boas)F[k]=g=>{const o=CO.malha(boas[k],.55);o.geometry=o.geometry.clone();o.castShadow=false;g.add(o);};}
+  /* o curativo de linho (e a erva, que usa o mesmo gesto): estanca na hora, fecha em cerca de um minuto */
+  V8.curativo=()=>{C.cura=Math.max(C.cura,34);};
+  const _th=tryHeal;tryHeal=function(){if(started&&!player.dead&&player.healT<=0&&player.bleed<=0&&C.cura>=17&&player.hp<player.maxHp)return fe('O pano ainda está trabalhando. Dá tempo a ele.');return _th();};
   /* ---- usar ---- */
   const _ue=V8.usoExtra;V8.usoExtra=k=>{const id=k.startsWith('k:con_')&&k.slice(6),d=id&&D[id];if(!d)return _ue?_ue(k):null;const kk='con_'+id;
     return[d[6],it=>{if(conta(kk)<=0)return;const verbo={Comer:'comendo',Beber:'bebendo',Tomar:'tomando',Costurar:'costurando',Amolar:'amolando',Acender:'acendendo'}[d[6]]||'usando',est=(it&&it.est)||(d[2]?['fresco','passado','podre'].find(q=>V8.soma(k,q)>0):'')||'';

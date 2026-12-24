@@ -6255,8 +6255,8 @@ function frame(){
 
   if(started&&!player.dead){
     if(player.healT>0){player.healT-=dt;
-      player.hp=Math.min(player.maxHp,player.hp+dt*(34/player.healDur));
-      if(player.healT<=0){player.healT=0;player.bleed=0;
+      if(!(window.__v8&&window.__v8.consumo))player.hp=Math.min(player.maxHp,player.hp+dt*(34/player.healDur));/* com 89ld a ferida fecha aos poucos */
+      if(player.healT<=0){player.healT=0;player.bleed=0;if(window.__v8&&window.__v8.curativo)window.__v8.curativo();
         player.pain=Math.max(0,player.pain-42);flashPrompt('A dor recua.');}}
     const md=moveDir();
     player.reloadT=Math.max(0,player.reloadT-dt);

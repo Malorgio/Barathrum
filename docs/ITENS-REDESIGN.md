@@ -44,7 +44,7 @@ Cada cidade tem identidade própria nos itens; há também mercadoria importada 
 - **Quem vende:** as bancas que existem hoje, em Aldermere e Salmoura, mais o receptador e o comerciante da névoa. As outras cidades ainda não têm banca.
 - **Quem larga:** um em cada quatro inimigos humanos, conforme o ofício.
 - **Testado:** os 39 usados um a um, save e volta iguais, bancas, mochila, ficha e chão, sem erro no console. **Não testado:** partida longa, equilíbrio de preço e tempo de quadro.
-- **Continua como era:** o curativo de linho ainda cura rápido no combate. Mudar isso muda a luta, e espera Felipe.
+- **Curativo de linho e erva:** Felipe decidiu em 24/12 que fecham aos poucos. O gesto estanca e alivia a dor na hora; a mesma quantidade de vida de antes (34) volta em cerca de um minuto. Falta sentir isso numa luta de verdade.
 
 | Falta | Por quê |
 |---|---|
