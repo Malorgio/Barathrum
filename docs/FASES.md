@@ -20,7 +20,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
-| Aldermere | 2 feita; fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`); **no jogo ainda é a vila antiga** | abre no jogo em teste (branch `cidades/aldermere-no-jogo`, `?aldermere=nova`); praça da catedral feita, as 20 casas abrem, calçamento e missões acertados; faltam boca da mina, cripta e FPS; moradores, interações e missões mudam de lugar |
+| Aldermere | 2 feita; fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`); **no jogo ainda é a vila antiga** | abre no jogo em teste (branch `cidades/aldermere-no-jogo`, `?aldermere=nova`); praça da catedral feita, as 20 casas abrem, calçamento e missões acertados; boca da mina aberta; faltam cripta e FPS; moradores, interações e missões mudam de lugar |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |

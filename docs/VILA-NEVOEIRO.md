@@ -231,12 +231,12 @@ Pedido de Felipe: **a catedral fica de frente para uma praça majestosa, sem obs
 - **Caminhos (com a praça nova):** da praça se chega, com a largura do corpo, às seis saídas, à forja, ao cemitério, ao adro, ao altar e ao transepto.
 - **Casas:** as 20 abrem, com interior e morador (`src/v8/15c-aldermere-casas.js`, gerado). As cinco sem nome da vila antiga, que seguiam invisíveis e tapavam duas portas, viraram casas fechadas da cidade nova.
 - **Pedra escura, achada a causa:** `leve/pacote.js` arredondava a normal 127 para 128, que em 8 bits é -128; toda face reta para cima, leste ou sul ficava virada ao contrário. Corrigido e assado de novo. **O mosteiro da Vila do Nevoeiro usa a mesma receita: precisa ser assado de novo** (`previas/nevoeiro-mosteiro/leve/assar.html` e `salas/assar.html`) e ter a luz revista.
+- **Boca da mina:** o muro do Beco do Coveiro abre cerca de 4 m, com um lampião; da praça são 70 m andando ([foto](vila-nevoeiro-cidade/boca-da-mina.jpg)). A entrada voltou para a própria boca.
 - **Pontos fixos:** o que era da porta de uma casa foi com ela; o que caiu dentro de parede foi para o chão livre mais próximo (`AL.pontos` em `ferramentas/aldermere-obra.js`). `questTarget()` segue a casa vazia.
 - Praça: 1,7 a 2,0 milhões de triângulos, 720 a 830 desenhos. **FPS não medido.**
 
 **Falta, nesta ordem:**
 
-1. A boca da mina ficou cercada: o ponto de entrada está a 5 m dela. Abrir passagem na planta.
-2. Ver de perto plantas e objetos que mudaram de lugar, a folha das portas e o capim que nasce na praça.
-3. Cripta e velas da igreja nova; casa da viúva no estilo da cidade; avisos de lugar.
-4. Percurso com o controle, saves, FPS; tirar o parâmetro e juntar na `main`.
+1. Ver de perto plantas e objetos que mudaram de lugar, a folha das portas e o capim que nasce na praça e no pátio da mina.
+2. Cripta e velas da igreja nova; casa da viúva no estilo da cidade; avisos de lugar.
+3. Percurso com o controle, saves, FPS; tirar o parâmetro e juntar na `main`.
