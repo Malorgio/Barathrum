@@ -346,7 +346,14 @@
     /* armadura da forja (41b): a parte mole é roupa modelada, a dura é chapa medida sobre ela */
     const FJ=hu&&V8.roupa&&V8.batechapa?1:0,AR_=FJ&&sp.armor&&V8.ARMADURAS[sp.armor]||null,TA=AR_?AR_.traje({sp,C_,S_,c1,c2,mul,lerpC,col}):null,A=AR_?'':sp.armor||'',TJ=!A&&hu&&V8.roupa&&(TA||sp.traje)||null;
     /* peça de pano modelada: soma as formas da pessoa e prende cada ponto aos ossos dela */
+    const homem=()=>V8.H.homem||(V8.H.homem=V8.H.pessoa({seed:.5,girth:1,mus:0}).m);
     const veste=(n,cor,S,o={})=>{const Q=V8.roupa.peca(n),P=V8.roupa.pos(n,hu.W),T=Q.t[CH_?0:sp.lo>1?2:1],M=new Map(),axm=hu.m.arm[0],ff=o.fora||0;
+      /* túnica, calça e gorro só existem na forma do homem: na mulher, cada altura vai para a junta dela */
+      if(fem&&!sp.kid&&V8.roupa.deHomem(n)){const H0=homem(),alt=q=>{const h=q.hips,t=h+q.waist+q.torso,s=t+q.arm[1],k=h+q.leg[1]+q.knee;return{t:[0,k+q.ankle,k,h,h+q.waist,t,s,t+q.neck,t+q.neck+q.head],b:[s+q.elbow+q.wrist,s+q.elbow,s]};},A0=alt(H0),A1=alt(hu.m),
+          mapa=(X,Y,y)=>{if(y<=X[0])return Y[0]+y-X[0];for(let i=1;i<X.length;i++)if(y<=X[i])return mix(Y[i-1],Y[i],(y-X[i-1])/(X[i]-X[i-1]||1));return Y[Y.length-1]+y-X[X.length-1];},da=hu.m.arm[0]-H0.arm[0],kx=mix(1,hu.m.arm[0]/H0.arm[0],.7),dl=hu.m.leg[0]-H0.leg[0];
+        for(let v=0;v<P.length/3;v++){const a=Math.abs(Q.a[v])/127,sg=a>.02?Math.sign(Q.a[v]):Math.sign(P[v*3])||1,y=P[v*3+1],pn=ss(H0.hips-.02,H0.hips-.22,y),x=P[v*3],xt=mix(x*(o.cab?1:kx),x+sg*dl,pn);
+          P[v*3]=mix(xt,x+sg*da,a);P[v*3+1]=mix(mapa(A0.t,A1.t,y),mapa(A0.b,A1.b,y),a);
+          if(n==='tunica'&&P[v*3+2]>0){const q=(P[v*3+1]-(A1.t[5]+.055))/.105;P[v*3+2]+=.008*Math.exp(-q*q)*(1-a);}}}
       /* sal: crosta clara que sobe da barra */let y0=9;if(o.sal){for(let i=1;i<P.length;i+=3)if(P[i]<y0)y0=P[i];if(o.longa&&y0<yH)y0=yH+.02-(yH+.02-y0)*o.longa;}const rs=(sp.seed??.5)*37;
       for(let i=0;i<T.length;i++){if(o.acima&&i%3===0&&P[T[i]*3+1]<o.acima&&P[T[i+1]*3+1]<o.acima&&P[T[i+2]*3+1]<o.acima){i+=2;continue;}if(o.abaixo&&i%3===0&&Math.max(P[T[i]*3+1],P[T[i+1]*3+1],P[T[i+2]*3+1])>o.abaixo){i+=2;continue;}const v=T[i];let q=M.get(v);if(q===undefined){let x=P[v*3],y=P[v*3+1],z=P[v*3+2];const a=Math.abs(Q.a[v])/127,s=a>.02?Math.sign(Q.a[v]):Math.sign(x)||1,nx=Q.n[v*3]/127,ny=Q.n[v*3+1]/127,nz=Q.n[v*3+2]/127;
           x+=nx*ff;y=Math.max(.002,y+ny*ff);z+=nz*ff;if(o.cab===2){const h=ss(yN+.06,yN+.16,y);y+=.016*h;z-=.016*h;}
@@ -374,11 +381,11 @@
     /* ---- tronco e braços ---- */
     const glove=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada','malha'].includes(A);
     for(const s of[-1,1]){hand(s,glove?(A==='malha'?C_.couro:C_.acoE):TJ&&TJ.luva?C_.couroE:skin,glove?(A==='malha'?S_.couro:S_.ferro):TJ&&TJ.luva?S_.couro:S_.pele);
-      if(TJ){if(TJ.corpo!=='tunica')sleeve(s,yE+0.06,yWr+0.015,0.004,TJ.corpo==='habito'?TJ.cor:TJ.camisa||mul(C_.linho,1.25),S_.pano,{n:9,wr:0.03,flare:0.002});}/* a camisa cobre o antebraço dentro da manga larga */
+      if(TJ){if(TJ.corpo!=='tunica'){const n0=b.n;sleeve(s,yE+0.19,yWr+0.015,0.004,TJ.corpo==='habito'?TJ.cor:TJ.camisa||mul(C_.linho,1.25),S_.pano,{n:12,wr:0.03,flare:0.002});for(let q=n0;q<b.n;q++)if(b.p[q*3+1]>yE-.05)b.ft[q*2]=-9;}}/* a camisa cobre o antebraço dentro da manga larga; do cotovelo para cima, o vestido ganha dela */
       else if(!sp.rolled)sleeve(s,yS+0.10,yWr+0.02,A?0.008:0.018,c1,S_.pano,{n:14,wr:A?0.02:0.055,flare:sp.wideSleeve?0.05:0.004});
       else{if(!CH_)sleeve(s,yE+0.03,yWr-(hu?0.022:-0.01),0.0,skin,S_.pele,{n:10,wr:0});sleeve(s,yS+0.10,yE-0.03,0.020,c1,S_.pano,{n:10,wr:0.06});sleeve(s,yE+0.015,yE-0.05,0.030,mul(c1,0.8),S_.pano,{n:4,wr:0.12});}}
     const hem=sp.dress?yA+0.06:sp.hem??(heavyLeg?yL-0.12:yL-0.26);
-    if(TJ){const t=TJ;coat(t.corpo==='vestido'?yT+0.13:yS+0.012,yS+0.092,t.corpo==='vestido'?0.002:-0.012,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,t.S||S_.pano,{fora:t.fora||0,zs:t.zs||(t.S?{1:t.S}:null),curta:t.corpo==='tunica',longa:t.longa,ombro:t.corpo!=='vestido',sal:t.sal,remendo:t.remendo,lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',fora:t.corpo==='tunica'?0:.010,remendo:t.remendo&&t.avental!=='couro',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});if(t.rede)veste('rede',[.30,.245,.155],S_.pano,{});}
+    if(TJ){const t=TJ;coat(t.corpo==='vestido'?yT+0.13:yS+0.012,yS+0.092,t.corpo==='vestido'?0.002:-0.012,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,t.S||S_.pano,{fora:t.fora||0,zs:t.zs||(t.S?{1:t.S}:null),curta:t.corpo==='tunica',longa:t.longa,ombro:t.corpo!=='vestido',sal:t.sal,remendo:t.remendo,lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',fora:t.corpo==='tunica'?(fem?.022:0):.010,remendo:t.remendo&&t.avental!=='couro',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});if(t.rede)veste('rede',[.30,.245,.155],S_.pano,{});}
     else coat(hem,yS+0.092,heavyLeg?0.004:A?0.010:0.018,c1,S_.pano,{n:sp.dress?22:17,seg:30,flare:sp.dress?0.22:heavyLeg?0.02:0.17,fold:sp.dress?0.12:A?0.02:0.08,dy:(a,q)=>sp.rag&&q<0.02?-hash2(Math.round(a*14),sp.seed*9)*0.10:0});
     if(sp.apron&&!TJ)coat(yL-0.32,yS-0.10,0.044,sp.apronC||C_.linho,S_.pano,{a0:-0.82,a1:0.82,n:18,seg:16,flare:sp.dress?0.23:0.18,fold:sp.dress?0.12:0.08});
     if(sp.vest){coat(yL-0.10,yS+0.06,0.036,c3,sp.vestS||S_.couro,{a0:0.30,a1:TAU-0.30,seg:30,n:16,fold:0.08,flare:0.19});}
@@ -498,6 +505,7 @@
     if(v.sal&&V8.trajeSal)sp.traje=V8.trajeSal(sp,v);
     else if(v.der&&V8.trajeDer)sp.traje=V8.trajeDer(sp,v);
     else if(v.ukh&&V8.trajeUkhur)sp.traje=V8.trajeUkhur(sp,v);
+    else if(v.hra&&V8.trajeHra)sp.traje=V8.trajeHra(sp,v);
     else if(v.fer&&V8.trajeRugl)sp.traje=V8.trajeRugl(sp,v);
     else if(v.sel&&V8.trajeAure)sp.traje=V8.trajeAure(sp,v);
     else if(V8.trajeAlder&&!sp.dwarf&&!sp.armor&&!sp.pecas&&!sp.helm&&Math.hypot(v.home.x,v.home.z)<260)sp.traje=V8.trajeAlder(sp,v);

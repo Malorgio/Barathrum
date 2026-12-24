@@ -63,6 +63,8 @@ Ainda se vê:
 | Saia ao andar enrugava no joelho | Corrigido: o pano passa de uma perna à outra em 32 cm, e a canela a menos de 10 cm fica atrás dele. Sobra ruga leve |
 | Homens de Aldermere iguais | Corrigido: comprimento e calça variam; o avental é do ofício (couro no curtume e na forja, cânhamo no forno e no moinho, nenhum no lenhador) |
 | Ninguém estranhava roupa de fora | Feito: quem está a 4 m comenta. Só reação, sem mexer em preço nem guarda. Vista no jogo só a frase da máscara de coveiro |
-| Manga ao correr abre no cotovelo, nos vestidos | **Reprovado**, próximo item |
+| Manga ao correr abre no cotovelo, nos vestidos | Corrigido: a camisa sobe por dentro da manga, e o vestido fica por cima |
+| Hrafnvik ainda no corpo antigo, com roupa pintada | Corrigido: os dez moradores vestem a prancha, cada um pelo ofício e pela história (`trajeHra`, em `src/v8/39b-roupa.js`). O "sete no jogo" da fase 2 só vale a partir daqui |
+| Túnica e calça de homem em corpo de mulher (Ingunn, Torild, Justa, Isaura): o ombro cobria o rosto | Corrigido: a peça sem forma feminina se ajusta às medidas de quem veste |
 | Mulher de saia sentada no chão mostra a canela | Não ocorre: só o jogador e Tomé usam essa pose |
-| Hrafnvik, montar e nadar | Por auditar |
+| Montar, nadar e peso no M1 | Por auditar. Medida de 24/12 em Hrafnvik, dez moradores juntos, **sem veredito** (bateria em 19%, Mac carregado): roupa nova 85,5 a 102,4 ms por quadro, antiga 75,9 a 87,2; 656 triângulos a mais em 2,83 milhões e um desenho a mais. Repetir na tomada: `ferramentas/foto/roupas/peso-hrafnvik.json` |

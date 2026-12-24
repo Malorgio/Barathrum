@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 4, Caçador dos Bosques
 
-**Prévia e luta aprovadas por Felipe em 24/12/2026. Está no jogo só na branch `inimigos/estudo`; a `main` espera outro sim dele.** É o primeiro inimigo que luta de longe. Desenho próprio.
+**Prévia e luta aprovadas por Felipe em 24/12/2026. Está no jogo e na `main` desde 24/12, com o sim dele.** É o primeiro inimigo que luta de longe. Desenho próprio.
 
 ## Abrir
 
