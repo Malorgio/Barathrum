@@ -67,7 +67,7 @@ O Vazio nunca divide vale com patrulha: soldado queima charco.
 
 | Medida | Valor | Medida | Valor |
 |---|---|---|---|
-| Altura | 1,86 m, 1,90 m com elmo | Vida | 240 |
+| Altura | 1,86 m, 1,92 m com elmo | Vida | 240 |
 | Massa | 82 kg, mais 34 kg de ferro | Postura | 100 |
 | Anda / avança / corre | 1,3 / 2,1 / 4,2 m/s | Dano por golpe | 14 a 34% |
 | Visão | 24 m à frente, 110°; viseira baixa: 80° | Audição | fraca: 9 m |
@@ -103,11 +103,11 @@ Desenho próprio, base em arnês de campanha do século XV. Peso total estimado:
 
 | Golpe | Origem | Aviso | Ativo | Recuperação | Alcance | Dano | Fôlego | Resposta |
 |---|---|---|---|---|---|---|---|---|
-| Corte de cima | V1, golpe A | 0,48 | 0,13 | 0,60 | 2,3 m | 20 | 14 | esquiva, bloqueio; **dá para aparar** |
-| Três tempos: 1º | V1, golpe A | 0,48 | 0,13 | 0,27 | 2,3 m | 16 | 12 | bloqueio; dá para aparar |
-| Três tempos: 2º | V4 | 0,45 | 0,14 | 0,25 | 2,4 m | 16 | 12 | bloqueio |
-| Três tempos: 3º, **atrasado** | V1, golpe B | 1,10 | 0,14 | 0,85 | 2,5 m | 26 | 22 | esperar: quem rola cedo apanha |
-| Vertical pesado | V1, golpe B | 1,30 | 0,14 | 1,10 | 2,5 m | 34 | 35 | passo lateral; não dá para aparar |
+| Corte de cima | V1, golpe A | 0,54 | 0,23 | 0,74 | 2,3 m | 20 | 14 | esquiva, bloqueio; **dá para aparar** |
+| Três tempos: 1º | V1, golpe A | 0,54 | 0,23 | 0,32 | 2,3 m | 16 | 12 | bloqueio; dá para aparar |
+| Três tempos: 2º | V4 | 0,45 | 0,25 | 0,30 | 2,4 m | 16 | 12 | bloqueio |
+| Três tempos: 3º, **atrasado** | V1, golpe B | 1,18 | 0,26 | 1,08 | 2,5 m | 26 | 22 | esperar: quem rola cedo apanha |
+| Vertical pesado | V1, golpe B | 1,38 | 0,24 | 1,35 | 2,5 m | 34 | 35 | passo lateral; não dá para aparar |
 | Avanço com escudo | próprio | 0,60 | 0,45 | 0,80 | 2,5 m (corpo anda 1,5 m) | 14, derruba sem guarda | 30 | sair do eixo |
 | Chute | próprio | 0,45 | 0,10 | 0,60 | 1,3 m | 6, abre a guarda | 25 | recuar; castiga escudo parado |
 | Pomo | próprio | 0,45 | 0,08 | 0,50 | 1,0 m | 9, tonteia 0,6 s | 10 | não colar nele |
@@ -118,7 +118,7 @@ Desenho próprio, base em arnês de campanha do século XV. Peso total estimado:
 
 **Por vida.** Abaixo de 50% larga o escudo rachado e usa a espada com as duas mãos: aviso 0,1 s mais curto, mas sem bloqueio. Abaixo de 15% apoia a espada no chão uma vez: **poupar é possível**, e ele vira contato na estrada.
 
-**Reações.** Leve 0,35 s, só a região · pesada 0,7 s, um passo atrás · postura quebrada 2,2 s · caído 1,1 s e levantar 1,3 s, mão no joelho · morte 2,4 s: joelho, escudo cai, corpo tomba de lado; a capa assenta 0,9 s depois (V1).
+**Reações.** Leve 0,35 s, só a região · pesada 0,7 s, um passo atrás · postura quebrada 2,2 s · derrubado 5,4 s: dois passos perdidos, senta, bate as costas, vira, fica de quatro e sobe apoiado na espada · morte 3,9 s: joelho, tenta subir, não consegue, solta escudo e espada, tomba de bruços; a capa assenta depois (V1).
 
 **Não chama ajuda. Não foge.** **Saque:** espada, escudo, uma peça da armadura (a que não foi quebrada), 8 a 20 de prata, uma carta ou lembrança de quem ele procura.
 
