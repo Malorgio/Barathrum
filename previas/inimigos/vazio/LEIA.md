@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 2, Vazios do charco
 
-**Prévia aprovada por Felipe em 24/12.** Está no jogo só na branch `inimigos/estudo`; a `main` espera um sim separado. Desenho próprio. Felipe pediu três corpos diferentes, porque este inimigo vem em bando.
+**Prévia aprovada por Felipe em 24/12.** Está no jogo só na branch `inimigos/estudo`; Felipe aprovou a luta em 24/12, e a `main` espera um sim separado. Desenho próprio. Felipe pediu três corpos diferentes, porque este inimigo vem em bando.
 
 ## Abrir
 
@@ -58,6 +58,8 @@ Prévia aprovada por Felipe em 24/12. Na `main`, só com um sim separado.
 - **Código:** `88y3-vazios-corpo.js` é gerado; `16p-charco.js` (chão), `88y4-charco.js` (água, junco, cerca) e `88y5-vazios-luta.js` são escritos à mão. Para refazer: servidor no ar, abrir `assar.html`, `python3 ferramentas/vazios.py`, `python3 build.py`.
 - **Testado em tempo acelerado, sem erros:** os cinco golpes limpos, bloqueados, esquivados e de longe; espera, fogo, fuga, queda, morte, gravar e carregar. O Cavaleiro continua funcionando.
 - **FPS inconclusivo e abaixo do alvo de 30:** outro Barathrum estava aberto na máquina, o que pode explicar parte da queda. Quatro trechos com o bando em cima e quatro sem ele, 1280×720: de dia, 22 com e 24 sem; à noite, 20 com e 25 sem. Na mesma hora, o posto do Cavaleiro, que antes dava 40, dava de 16 a 39. Medir de novo com a máquina livre.
+- **Segunda medida, 24/12, 10h30, máquina menos ocupada, de dia:** antes de a Vila do Nevoeiro carregar, 34 com o bando e 39 sem (fora um trecho com o tranco abaixo); com a vila carregada, 24 com e 29 sem.
+- **Tranco de 0,6 a 1,75 s, uma vez:** não vem dos Vazios. A Vila do Nevoeiro se carrega a menos de 800 m e sobe umas 70 imagens de uma vez (`88w-nevoeiro.js`).
 - **Fotos:** `../fotos/jogo-vazios-bando.jpg`, `jogo-vazios-luta.jpg`, `jogo-vazios-soldado.jpg`.
 
 Ao levar ao jogo apareceu um erro da prévia: faltava o osso do braço do Soldado, entre a manga e o braçal. Corrigido nos dois.
