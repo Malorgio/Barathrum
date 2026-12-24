@@ -50,5 +50,6 @@ Corrigido:
 
 Ainda se vê:
 
+- **Andando de vestido:** uns pontinhos da canela ainda furam a saia.
 - **Mulher sentada no chão:** a canela passa na frente da saia, em vez de a saia cobrir o joelho.
 - **Não provado:** montar, nadar, criança em movimento, e Hrafnvik, que não estava carregada na prova.

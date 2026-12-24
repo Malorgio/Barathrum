@@ -144,7 +144,7 @@ Plantas baixas das sete cidades: `previas/plantas-baixas/` (imagens e um PDF com
 
 **Masmorras** ([MASMORRAS.md](MASMORRAS.md)): quinze no mapa, com ficha; fase 2 começada pela cripta de Aldermere, a partir de `previas/masmorras/cripta.js`.
 
-**Mapa da ilha com zoom**, relevo, biomas e todos os lugares: `previas/ilha-zoom/mapa.html`.
+**Mapa da ilha com zoom**, relevo, biomas e todos os lugares: `previas/ilha-zoom/mapa.html`. Atualizado em 24/12 com 214 lugares, separando o que está no jogo do que é previsto.
 
 ## Fila de pedidos novos (23/12)
 
