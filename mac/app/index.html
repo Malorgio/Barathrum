@@ -72749,7 +72749,7 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
 </script>
 <script type="text/plain" data-p="87-fotos">/* ---------- V8.87 — A OBRA SOBE AOS POUCOS ----------
    compileAsync prepara todos os materiais de uma vez, o que prende o jogo; e não envia as texturas, que então sobem todas à placa
-   no primeiro quadro em que a cidade aparece, o que o congela. V8.aquece faz as duas coisas quadro a quadro: chamar no lugar do
+   no primeiro quadro em que a cidade aparece, o que o congela. V8.aquece faz as duas coisas, e envia a geometria, quadro a quadro: chamar no lugar do
    compileAsync, com tudo já na raiz, e antes de raiz.visible=true. */
 {
   const quadro=()=>new Promise(r=>{const t=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(t);r();});});/* com a janela escondida não há quadro: o relógio garante o fim */
@@ -72761,10 +72761,22 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const exemplares=raiz=>{const V=new Map();raiz.traverse(o=>{if(!o.material)return;const a=o.geometry&&o.geometry.attributes||{},k=[o.isInstancedMesh?1:0,o.instanceColor?1:0,o.isSkinnedMesh?1:0,a.color?a.color.itemSize:0,a.tangent?1:0].join();
       for(const m of[].concat(o.material)){const c=m.uuid+k;if(!V.has(c))V.set(c,o);}});return new Set(V.values());};
   V8.aquece=async raiz=>{const t0=performance.now();let n=0;for(const o of exemplares(raiz)){await quadro();try{renderer.compile(o,camera,scene);}catch(e){}n++;}
-    await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz)];};
+    await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz),...await V8.sobeMalhas(raiz)];};
   /* no máximo duas por quadro; a segunda só se a primeira foi leve */
   V8.sobeFotos=async raiz=>{const L=fotosDe(raiz),t0=performance.now();let pior=0;
     for(let i=0;i<L.length;){await quadro();const a=performance.now();let d=0;for(let n=0;n<2&&i<L.length&&d<6;n++){try{renderer.initTexture(L[i]);}catch(e){console.warn('foto',e);}i++;d=performance.now()-a;}pior=Math.max(pior,d);}
+    return[L.length,performance.now()-t0|0,+pior.toFixed(1)];};
+  /* a geometria sobe sem ser desenhada: malhas de empréstimo, com a faixa de desenho zerada, num alvo de um pixel. O detalhe de
+     perto (lod 0) fica de fora, para não encher a memória com a cidade inteira; ele sobe quando alguém chega, como antes */
+  V8.sobeMalhas=async raiz=>{const t0=performance.now(),L=[],vistas=new Set();raiz.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh||o.userData.lod===0)return;const k=o.isInstancedMesh?o:o.geometry;if(!vistas.has(k)){vistas.add(k);L.push(o);}});
+    const cena=new T3.Scene(),cam=new T3.PerspectiveCamera(),mat=new T3.MeshBasicMaterial(),alvo=new T3.WebGLRenderTarget(1,1);let pior=0;
+    try{for(let i=0;i<L.length;){await quadro();const a=performance.now();let d=0;
+        while(i<L.length&&d<5){const F=[];for(let n=0;n<4&&i<L.length;n++,i++){const o=L[i],g=o.geometry,m=o.isInstancedMesh?new T3.InstancedMesh(g,mat,0):new T3.Mesh(g,mat);if(o.isInstancedMesh){m.instanceMatrix=o.instanceMatrix;m.instanceColor=o.instanceColor;}
+            m.frustumCulled=false;F.push([g,g.drawRange.start,g.drawRange.count]);cena.add(m);}
+          const antes=renderer.getRenderTarget();for(const[g]of F)g.setDrawRange(0,0);
+          try{renderer.setRenderTarget(alvo);V8.renderCru.call(renderer,cena,cam);}finally{renderer.setRenderTarget(antes);for(const[g,s,c]of F)g.setDrawRange(s,c);cena.clear();}
+          d=performance.now()-a;}pior=Math.max(pior,d);}
+    }catch(e){console.warn('malhas',e);}finally{mat.dispose();alvo.dispose();}
     return[L.length,performance.now()-t0|0,+pior.toFixed(1)];};
   /* Mostrar a obra de uma vez é de propósito (medido em 24/12/2026): a placa prepara os materiais do primeiro desenho em paralelo.
      Em fatias de peças, ou um material por quadro, vários quadros seguidos travam e a soma piora. */
@@ -73935,7 +73947,7 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-C.F.x,z-C.F.z)<430,monta:()=>C.monta(),pronta:()=>!!V8.ferrugalPronta||!!C.erro});
   C.monta=()=>{if(fase)return C.pronta;fase=1;return C.pronta=(async()=>{const t0=performance.now(),[A,F]=await Promise.all([__pacote('ferrugal'),__pacote('ferrugal-fotos')]);await fotos(F);const M=materiais(U);const q=await abre(A.obra,M,raiz);q.ar=new T3.Group();raiz.add(q.ar);ar(q.H,U,q.ar);
       for(const o of q.L)if(o.userData.lod===0)o.visible=false;/* sem isto o aquecimento desenharia as duas versões */
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;O=q;C.ms=performance.now()-t0;V8.ferrugalPronta=1;})().catch(e=>{console.error('Ferrugal',e);C.erro=String(e&&e.stack||e);});};
+      C.aqueceMs=await V8.aquece(raiz);raiz.visible=true;O=q;C.ms=performance.now()-t0;V8.ferrugalPronta=1;})().catch(e=>{console.error('Ferrugal',e);C.erro=String(e&&e.stack||e);});};
   /* de perto a peça inteira, de longe a simples; com folga para não piscar */
   const detalhe=(L,p)=>{for(const o of L){const d=o.userData;if(d.lod<2){const r=hyp(Math.max(0,Math.abs(p.x-d.c[0])-8),Math.max(0,Math.abs(p.z-d.c[1])-8));d.on=d.on?r<27:r<24;o.visible=d.lod===0?d.on:!d.on;}
       if(o.visible&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(p));}};
@@ -75117,7 +75129,7 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
     for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=!!S.fonteCorre;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
       if(v&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(c));}};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-S.F.x,z-S.F.z)<420,monta:()=>S.monta(),pronta:()=>!!V8.aureliaPronta||!!S.erro});
-  S.monta=()=>{if(fase)return S.pronta;fase=1;return S.pronta=(async()=>{const t0=performance.now();ATIVO=await __pacote('aurelia');const q=await obra();ATIVO=null;try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;O=q;S.ms=performance.now()-t0;V8.aureliaPronta=1;})().catch(e=>{console.error('Aurelia',e);S.erro=String(e&&e.stack||e);});};
+  S.monta=()=>{if(fase)return S.pronta;fase=1;return S.pronta=(async()=>{const t0=performance.now();ATIVO=await __pacote('aurelia');const q=await obra();ATIVO=null;S.aqueceMs=await V8.aquece(raiz);raiz.visible=true;O=q;S.ms=performance.now()-t0;V8.aureliaPronta=1;})().catch(e=>{console.error('Aurelia',e);S.erro=String(e&&e.stack||e);});};
   /* ================= LUGARES ================= */
   const em=(n,r,t,f,o)=>{const[x,z]=mundo(...LUG[n]);addInteract('vila',x,z,r,t,f,o);};
   em('banco',3,'Ler a tábua dos devedores',()=>showDialogue('A tábua dos devedores','Nomes a giz, cada um com um número ao lado. Os riscados pagaram. Os outros dormem aqui, do lado de fora, até pagar ou até a névoa cobrar antes. Embaixo, pintado e não a giz: «A cidade não fecha a porta para ninguém. Fecha às dez e meia.»'));
