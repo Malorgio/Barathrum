@@ -69,18 +69,17 @@ if(/[?&]aldermere=nova/.test(location.search)){
       M.megalito=mat(cim,[.92,.95,.92],{sat:.35,musgo:1,escorre:.6,pe:.8,molha:.6,mundo:2.6},{n:2.6});
       M.madeira=mat(tab,[1.12,1.02,.90],{sat:.55,musgo:.22,escorre:.5,pe:.5,molha:.3},{n:1.5});M.madW=M.madeira;
       M.terra=mat(lam,[.62,.62,.62],{sat:.45,musgo:.55,escorre:0,pe:0,molha:.8,mundo:2.7},{n:1.6});
-      M.pedraRua=mat(cim,[1.12,1.10,1.05],{sat:.5,musgo:.34,escorre:0,pe:0,molha:1.15,mundo:1.1,deitado:1,brilho:.35},{n:1.5});
+      M.pedraRua=mat(cim,[1.12,1.10,1.05],{sat:.5,musgo:.34,escorre:0,pe:0,molha:.3,mundo:1.1,deitado:1,brilho:.35},{n:1.5});
       M.telha=mat(cim,[1.5,1.5,1.5],{sat:.35,musgo:.8,escorre:.2,pe:0,molha:.55,mundo:.9},{n:1.5});
       M.tijolo=mat(tij,[.62,.55,.50],{sat:.55,musgo:.5,escorre:.9,pe:0,molha:.3},{n:1.4});
       M.chumbo=mat(cim,[.8,.86,.94],{sat:.1,musgo:.2,escorre:1,pe:0,molha:.8,mundo:2},{n:.6});
       M.ferro=veste(new THREE.MeshStandardMaterial({color:0x2a2622,metalness:.55,roughness:.62}),{musgo:0,escorre:.3,pe:.2,molha:.2});M.bronze=veste(new THREE.MeshStandardMaterial({color:0x6a5836,metalness:.7,roughness:.5}),{musgo:.35,escorre:.8,pe:0,molha:.1});M.breu=veste(new THREE.MeshStandardMaterial({color:0x0a0908,roughness:1}),{musgo:0,pe:0,molha:0});
     /* peças sem foto: a cor já vem no vértice */
     const liso=(cor,o={},r=.8)=>veste(new THREE.MeshStandardMaterial({color:cor,roughness:r,...o.m}),{musgo:0,escorre:0,pe:0,molha:0,...o.o});
-    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:THREE.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x0a0c0b,{m:{envMapIntensity:.2}},.2);
+    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:THREE.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x3d4346,{m:{envMapIntensity:.6}},.28);
     M.vidroU=liso(0x4a3a28,{m:{emissive:0xff9a48,emissiveIntensity:.35,side:THREE.DoubleSide}},.2);M.vidroEU=liso(0x39423f,{m:{side:THREE.DoubleSide}},.2);M.vitral=M.vidroEU;M.vitralD=liso(0x3a4660,{m:{emissive:0x2a3a55,emissiveIntensity:.3,side:THREE.DoubleSide}},.3);M.chama=new THREE.MeshBasicMaterial({color:0xffb050});M.brasa=new THREE.MeshBasicMaterial({color:0xff6a20});
-    Object.assign(M.terra,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
     {const b=M.terra.onBeforeCompile;M.terra.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('void main() {','void main() {\nif(min(length(vMun.xz)-62.,max(abs(vMun.x)-24.,abs(vMun.z+69.)-38.))>-3.*mn(vMun*.7))discard;');};M.terra.customProgramCacheKey=()=>'ald-terra';}
-    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:11,pedraRua:5.6,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3};
+    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3};
     for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
   /* ---- chão, degrau e parede, do mesmo assado ---- */
   const CE=.2,GX=-64,GZ=-112,GW=620,GH=910;let SD=null,PS=null,TP=null,HC=null;
@@ -91,8 +90,9 @@ if(/[?&]aldermere=nova/.test(location.search)){
   const sd=AL.sd=(x,z)=>{if(!SD||!na(x,z))return 1.2;const a=(x-GX)/CE-.5,b=(z-GZ)/CE-.5,i=a|0,j=b|0,f=a-i,g=b-j,k=j*GW+i;return((SD[k]*(1-f)+SD[k+1]*f)*(1-g)+(SD[k+GW]*(1-f)+SD[k+GW+1]*f)*g-128)/100;};
   /* dentro da casa manda o interior de sempre (88f): parede, móvel, piso e porta */
   const emCasa=(x,z,f)=>V8.casas.some(c=>{if(!c.id||!c.aberta)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);const u=a*co-b*si,v=a*si+b*co;return abs(u)<c.w/2+f&&abs(v)<c.d/2+f||abs(u+c.w/4)<.62&&v>0&&v<c.d/2+1.5;/* e o vão da porta até a rua */});AL.emCasa=emCasa;
+  const naSoleira=(x,z)=>V8.casas.some(c=>{if(!c.movida)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry),v=a*si+b*co-c.d/2;return abs(a*co-b*si+c.w/4)<.8&&v>.45&&v<1.7;});
   const bate=(pos,r)=>{let x=pos.x,z=pos.z,m=0;const q=Math.min(r,.40);for(let k=0;k<5;k++){const d=sd(x,z);if(d>=q)break;const e=.2;let a=sd(x+e,z)-sd(x-e,z),b=sd(x,z+e)-sd(x,z-e),l=hyp(a,b);if(l<.02){a=0;b=l=1;}x+=a/l*(q-d);z+=b/l*(q-d);m=1;}if(m){pos.x=x;pos.z=z;}};
-  {const c=collide;collide=function(pos,r,zone='vila'){if(zone==='vila'&&SD&&D(pos.x,pos.z)<1&&!emCasa(pos.x,pos.z,.05))return bate(pos,r);c(pos,r,zone);};}
+  {const c=collide;collide=function(pos,r,zone='vila'){if(zone==='vila'&&SD&&D(pos.x,pos.z)<1){if(naSoleira(pos.x,pos.z))return;if(!emCasa(pos.x,pos.z,.05))return bate(pos,r);}c(pos,r,zone);};}
   {const p=pisoH;pisoH=(x,z)=>PS&&na(x,z)&&D(x,z)<1&&!emCasa(x,z,.05)?groundH(x,z)+PS[cel(x,z)]/100:p(x,z);}
   {const c=V8.casasBatem;V8.casasBatem=(x,y,z)=>PS&&D(x,z)<1&&!emCasa(x,z,.05)?na(x,z)&&sd(x,z)<-.05&&y<groundH(x,z)+TP[cel(x,z)]*.5+.15:!!(c&&c(x,y,z));}
   {const c=V8.semCapim;V8.semCapim=(x,z)=>!!HC&&D(x,z)<0||!!(c&&c(x,z));}

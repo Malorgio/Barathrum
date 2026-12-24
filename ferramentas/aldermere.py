@@ -12,12 +12,14 @@ v = f[f.index('const RUI=`'):f.index('const carrega=')]
 v = t(v, 'export const veste', 'const veste')
 v = t(v, 'attribute vec4 aE;', 'attribute vec4 aA;attribute vec2 aL;'); v = t(v, 'vE=aE;', 'vE=aA;vColor=vec3(aA.w,aL);'); v = t(v, "const chave='f'", "const chave='ald'")
 m = f[f.index('  const mat=(t,c,o'):f.index("  for(const k of['pano'")] + f[f.index('  M.ferro=veste'):f.index('  return M;')]
+m = t(m, 'molha:1.15', 'molha:.3')  # no jogo o topo da pedra ficava preto e só a quina aparecia
 o = le('ferramentas/aldermere-obra.js')
 o = t(o, '/*VESTE*/', rec(v, 2)); o = t(o, '/*MATERIAIS*/', rec(m, 4)); o = t(o, 'THR=T3,', '')
 open('src/v8/89zh-aldermere.js', 'w', encoding='utf8').write(o)
 A = 'assets/aldermere-nova/'; os.makedirs(A, exist_ok=True); [shutil.copy('ferramentas/assados/aldermere' + a + '.bin', A + b + '.bin') for a, b in (('', 'obra'), ('-grade', 'grade'), ('-chao', 'chao'))]
 for p in glob.glob('previas/vila-nevoeiro/rua/tex/*.jpg'): shutil.copy(p, A)
-C = json.dumps(json.load(open('ferramentas/assados/aldermere.json'))['casas'], separators=(',', ':'), ensure_ascii=False)
+J = json.load(open('ferramentas/assados/aldermere.json'))
+C = json.dumps(J['casas'] + J['fechadas'], separators=(',', ':'), ensure_ascii=False)
 open('src/v8/15c-aldermere-casas.js', 'w', encoding='utf8').write('''/* ---------- V8.15c — AS CASAS DE ALDERMERE NO LUGAR NOVO ---------- GERADO por ferramentas/aldermere.py
    Só com ?aldermere=nova. Interior, morador e porta nascem da posição da casa: mudando aqui, cedo, tudo vai junto.
    [nome, x e z de antes, x, z, giro, largura, fundo, piso] */
