@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang=pt-BR><meta charset=utf8><title>Introdução, abertura e menu</title><link rel=stylesheet href=../lago-da-revelacao/fontes.css>
+<style>
+/* A abertura de hoje, com o nome no centro da metade alta e o menu no centro da metade baixa. A cena é a prévia do lago, viva; só a câmera mudou. */
+:root{--lgw:62vw}body{margin:0;background:#000;overflow:hidden}iframe{position:fixed;inset:0;width:100vw;height:100vh;border:0;pointer-events:none}
+#tt{position:fixed;inset:0;z-index:2;font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+#tt .nome{position:absolute;left:calc(50vw - .5015*var(--lgw));top:calc(20.5vh - .167*var(--lgw));width:var(--lgw);margin:0;line-height:0}#tt .nome img{width:100%;display:block;visibility:hidden}
+#tt .nome::before{content:'';position:absolute;inset:-22% -12% -26%}
+.menu{position:absolute;left:50%;transform:translateX(-50%);bottom:4.6vh;width:34vh;text-align:center}
+.i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:#b9b0a0;font:400 2.75vh/1 Alegreya,serif;padding:1.18vh 0;cursor:pointer;outline:0;white-space:nowrap;text-shadow:0 .1vh .3vh #000,0 0 .9vh rgba(0,0,0,.85),0 0 2vh rgba(0,0,0,.6);transition:color .18s}
+.i::before{content:'';position:absolute;inset:0 -9vh;z-index:-1;background:radial-gradient(ellipse 50% 90% at 50% 100%,rgba(74,16,8,.62),rgba(52,12,8,.26) 52%,transparent 100%);opacity:0;transition:opacity .22s}
+.i::after{content:'';position:absolute;left:-7vh;right:-7vh;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(206,66,36,.85) 50%,transparent);opacity:0;transition:opacity .22s}
+.i.f{color:#fff3dc}.i.f::before,.i.f::after{opacity:1}.i small{display:block;font:italic 400 1.85vh/1 Alegreya,serif;color:#b7ab95;margin-top:.7vh}
+</style><iframe id=lago src="../lago-da-revelacao/index.html?pr=2"></iframe>
+<div id=tt data-t=titulo><h1 class=nome><img alt=Barathrum src=../../assets/telas/logo/brasa.png></h1><nav class=menu aria-label="Menu principal"><button class="i f">Continuar<small>Aldermere, dia 12</small></button><button class=i>Novo jogo</button><button class=i>Comandos</button><button class=i>Configurações</button><button class=i>Quem fez</button><button class=i>Sair</button></nav></div>
+<script>
+/* o logo é o do jogo, com a animação do jogo (src/v8/89ka-brasa.js), sem mudar uma linha dela */
+var V8={},V8_TELAS={logoBrasa:'../../assets/telas/logo/brasa.png',logoBranco:'../../assets/telas/logo/branco.svg'},started=false,__carga={fim:[]};document.body.classList.add('v8tit');
+const CAM=[3.8,2.42,-.4, -.1,5.5,-30],I=[...document.querySelectorAll('.i')],foca=n=>{n=(n+I.length)%I.length;I.forEach((e,j)=>e.classList.toggle('f',j===n));};I.forEach((e,j)=>e.onpointermove=()=>foca(j));
+addEventListener('keydown',e=>{const n=I.findIndex(e=>e.classList.contains('f'));if(e.code==='ArrowDown')foca(n+1);if(e.code==='ArrowUp')foca(n-1);});
+const L=document.getElementById('lago');L.onload=()=>{const w=L.contentWindow,d=L.contentDocument,s=d.createElement('style');s.textContent='#tt{display:none!important}';d.head.appendChild(s);
+  /* a fogueira de contemplação, acesa na beira do pátio da ruína: 11 m à frente do lugar dela na prévia do lago, para se ver da praia */const m=d.createElement('script');m.type='module';m.textContent=`import*as T from'../../three.module.js';import*as C from'./cena.js';const x=25,y=8.72,z=-68.4;
+   const l=new T.PointLight(0xff8436,150,24,1.7);l.position.set(x,y+1.1,z+.6);C.raiz.add(l);const tx=await Promise.all([0,4,8,12].map(i=>new T.TextureLoader().loadAsync('../../assets/telas/chama'+String(i).padStart(2,'0')+'.jpg')));
+   const m=new T.SpriteMaterial({map:tx[0],blending:T.AdditiveBlending,depthWrite:false,transparent:true,color:new T.Color(3.4,2.2,1.3)}),s=new T.Sprite(m);s.scale.set(1.5,2.0,1);s.position.set(x,y+.95,z);s.layers.set(1);C.raiz.add(s);
+   window.FOGO_=[l,s];let k=0;setInterval(()=>{k++;m.map=tx[k%4];l.intensity=95*(.84+.1*Math.sin(k*1.9)+.06*Math.sin(k*3.7));},95);window.LAGO=1;`;d.body.appendChild(m);
+  const e=document.createElement('script');e.src='../../src/v8/89ka-brasa.js';e.onload=()=>__carga.fim.forEach(f=>f());document.body.appendChild(e);
+  const v=setInterval(()=>{if(w.livre===null)w.livre=CAM;/* a cena zera a câmera quando acaba de montar */if(w.LAGO&&w.livre&&V8.brasa&&V8.brasa.quadro){clearInterval(v);window.PRONTO=1;}},100);};
+</script>
