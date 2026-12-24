@@ -53,6 +53,17 @@ camadas:{
     const a=V8.camada.agua(),chuva=!(player.terrain&&player.terrain.water)&&player.wet>m0;if(chuva&&a>=2)player.wet=m0+(player.wet-m0)*(a>2?.12:.35);
     if(cru()){if(Math.hypot(player.vel.x,player.vel.z)>5)player.st=Math.max(0,player.st-dt*1.1);if(!avisou){avisou=1;fe('O metal come a pele. Falta acolchoado por baixo.');}}else avisou=0;
     for(const id in FOL)if((V8.gasto[id]??60)>=59){delete FOL[id];fe(PE[id][0]+': ajustada no seu corpo.');}};
+  /* roupa molhada pesa: lã e linho bebem até 60% do próprio peso, o encerado não */
+  const encharca=()=>{const w=(player.wet||0)/100;if(w<.05)return 0;let kg=0;for(const id of uso())if((AR[id]?AR[id][0]:0)<2)kg+=PE[id][2]*.6;if(!META(player.armor))kg+=1.2;return kg*w;};
+  {const o=carryWeight;carryWeight=function(){return Math.round((o()+encharca())*10)/10;};}
+  /* sol do deserto e da cinza: roupa quente demais cobra água e fôlego. Sombra, chuva, noite e roupa leve aliviam */
+  const solForte=()=>{if(player.zone!=='vila'||!V8.relevo)return 0;const h=dayCycle.hour,alto=Math.max(0,Math.min(1,(h-8.5)/2,(18-h)/2));if(!alto||(player.terrain&&player.terrain.shelter))return 0;
+    const q=n=>V8.relevo.peso(n,player.pos.x,player.pos.z)||0;return alto*Math.min(1,q('areia')+q('seco')*.4+q('cinza')*.35)*(1-Math.min(1,weather.cur.rainAmt*3))*(player.wet>30?.4:1);};
+  const abafa=()=>Math.max(0,ARMORS[player.armor].warm+V8.bon('warm')+(META(player.armor)?.35:0)-.55);
+  let tS=0,solA=0,calA=0;const _uc=updateSurvival;updateSurvival=function(dt){_uc(dt);if(!started||player.dead)return;if((tS-=dt)<0){tS=.5;solA=solForte();}
+    const c=V8.camada.sol=Math.min(1,solA*abafa());if(c>.08){player.thirst=Math.max(0,player.thirst-dt*.16*c);if(Math.hypot(player.vel.x,player.vel.z)>5)player.st=Math.max(0,player.st-dt*2.2*c);}
+    if(c>.3&&!calA){calA=1;fe('O sol entra na roupa e não sai. Tire uma camada, ou beba.');}else if(c<.1)calA=0;};
+  V8.camada.encharca=encharca;V8.camada.abafa=abafa;
   /* quem faz barulho é ouvido de mais longe; calado, de mais perto */
   const _fa=V8.faro;V8.faro=(b,e)=>_fa(b,e)*[.94,1,1.1,1.22][V8.camada.ruido()]*(V8.eq.costas==='capaNevoa'&&!cobre('costas')?.88:1);
   if(V8.cheiro){const c=V8.cheiro;V8.cheiro=()=>c()*(V8.eq.cabeca==='mascara'&&!cobre('cabeca')?.6:1);}
