@@ -282,7 +282,7 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 |---|---|---|
 | 1 | Cavaleiro Errante | tem mais referência e define o peso dos outros |
 | 2 | Vazio de armadura, em três corpos (Esfarrapado, Ossada, Soldado) | tutorial; reaproveita peças enferrujadas; vem em bando |
-| 3 | Escudeiro e lanceiro | primeira dupla: prova a formação |
+| 3 | Escudeiro e lanceiro | primeira dupla: prova a formação (prévia em `previas/inimigos/destacamento/`, espera o sim) |
 | 4 | Caçador | prova a distância |
 | 5 | Assassinos | prova o bando |
 | 6 | Mercenários | prova preço e limite |
