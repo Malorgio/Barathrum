@@ -108,13 +108,13 @@ Desenho próprio, base em arnês de campanha do século XV. Peso total estimado:
 | Três tempos: 2º | V4 | 0,45 | 0,14 | 0,25 | 2,4 m | 16 | 12 | bloqueio |
 | Três tempos: 3º, **atrasado** | V1, golpe B | 1,10 | 0,14 | 0,85 | 2,5 m | 26 | 22 | esperar: quem rola cedo apanha |
 | Vertical pesado | V1, golpe B | 1,30 | 0,14 | 1,10 | 2,5 m | 34 | 35 | passo lateral; não dá para aparar |
-| Avanço com escudo | próprio | 0,60 | 0,45 | 0,80 | 4,0 m | 14, derruba sem guarda | 30 | sair do eixo |
+| Avanço com escudo | próprio | 0,60 | 0,45 | 0,80 | 2,5 m (corpo anda 1,5 m) | 14, derruba sem guarda | 30 | sair do eixo |
 | Chute | próprio | 0,45 | 0,10 | 0,60 | 1,3 m | 6, abre a guarda | 25 | recuar; castiga escudo parado |
 | Pomo | próprio | 0,45 | 0,08 | 0,50 | 1,0 m | 9, tonteia 0,6 s | 10 | não colar nele |
 | Aparar e responder | próprio | guarda baixa por 0,7 | 0,30 | 0,60 | 1,8 m | 30 | — | não atacar quando ele baixa o escudo de propósito |
 | Recuo com escudo | próprio | — | — | 1,5 a 3 | — | — | — | pressionar: ele não recupera fôlego apanhando |
 
-**Tática.** Mede a distância em círculo por 2 a 3 s, com o escudo alto (V4). Colado: pomo ou chute. A 2 m: três tempos. A 4 m: escudo. Longe: espera. O pesado só vem se o jogador ficar parado.
+**Tática.** Mede a distância em círculo por 2 a 3 s, com o escudo alto (V4). Colado: pomo ou chute. A 2 m: três tempos. A 2,5 m: escudo. Longe: espera. O pesado só vem se o jogador ficar parado.
 
 **Por vida.** Abaixo de 50% larga o escudo rachado e usa a espada com as duas mãos: aviso 0,1 s mais curto, mas sem bloqueio. Abaixo de 15% apoia a espada no chão uma vez: **poupar é possível**, e ele vira contato na estrada.
 
