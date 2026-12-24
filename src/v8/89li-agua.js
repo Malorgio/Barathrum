@@ -9,7 +9,7 @@ agua:{
   const bebe=n=>{player.thirst=Math.min(100,player.thirst+n);},mal=c=>{if(R()<MAL[c]){contractDisease('pantano');return true;}return false;};
   /* que água há sob os pés: null, 1 ou 2. O mar é sal */
   const aqui=()=>{if(player.zone!=='vila')return null;const p=player.pos,t=terrainAt('vila',p.x,p.z);if(!t||t.mar||t.deep||!(t.vadeia||t.water))return null;return t.name==='charco'?2:1;};
-  const enche=(c,fala)=>{const f=cabe()-player.water;if(f<=0)return fe('Não cabe mais um gole.');V8.faz('enchendo',1.2+.4*f,()=>{const n=cabe()-player.water;if(n<=0)return;const antes=player.water;player.water=cabe();if(c>0||antes===0)crua=antes>0?Math.max(crua,c):c;fe(fala||(c>1?'Água de charco. Escura até no gole.':'Água crua. O fogo a deixaria boa.'));V8.som&&V8.som('agua',player.pos.x,player.pos.z,{v:.25});});};
+  const enche=(c,fala)=>{const f=cabe()-player.water;if(f<=0)return fe('Não cabe mais um gole.');if(V8.agua.gelo&&V8.agua.gelo.duro&&player.water>0)return fe('O cantil é um bloco de gelo. Fogo primeiro.');V8.faz('enchendo',1.2+.4*f,()=>{const n=cabe()-player.water;if(n<=0)return;const antes=player.water;player.water=cabe();if(c>0||antes===0)crua=antes>0?Math.max(crua,c):c;fe(fala||(c>1?'Água de charco. Escura até no gole.':'Água crua. O fogo a deixaria boa.'));V8.som&&V8.som('agua',player.pos.x,player.pos.z,{v:.25});});};
   /* beber da vasilha */
   const _co=consume;consume=function(k){if(k!=='water')return _co(k);if(!started||player.dead||V8.fazendo())return;if(player.water<=0)return fe('Vazio. Rio, poço ou taverna.');const c=crua;_co(k);if(c&&mal(c))return;if(c)fe('Bebeu. Tem gosto de pedra e folha.');if(player.water<=0)crua=0;};
   /* beber direto, com a mão ou a caneca */

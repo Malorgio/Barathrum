@@ -19,11 +19,20 @@
   const dica=()=>{const h=document.getElementById('mapHint');if(!h)return;const t=V8.tecla?V8.tecla('mapa'):'M';
     const s='<kbd>Q</kbd>'+NIV.map(n=>'<b class="'+(n===mapMode?'on':'')+'">'+NOME[n]+'</b>').join('·')+'<kbd>E</kbd><span style="margin-left:26px"><kbd>'+t+'</kbd>fecha</span>';
     if(h.innerHTML!==s)h.innerHTML=s;document.getElementById('map').dataset.n=mapMode;};
+  /* a vila do cruzamento nasceu depois do desenho do mapa: a mesma tinta, por cima da estrada de Derradeira */
+  const nevoeiro=g=>{const k=1600/16800,x=(-4000+8400)*k,y=(320+6350)*k,T='#3a2618';g.save();g.translate(x,y);g.lineWidth=1.3;g.lineJoin='round';g.strokeStyle=T;
+    const casa=(a,b,w,h,t)=>{g.fillStyle='#e6d2a4';g.fillRect(a,b-h,w,h);g.strokeRect(a,b-h,w,h);g.beginPath();g.moveTo(a-2,b-h);g.lineTo(a+w*.22,b-h-6);g.lineTo(a+w*.78,b-h-6);g.lineTo(a+w+2,b-h);g.closePath();g.fillStyle=t;g.fill();g.stroke();};
+    /* o mosteiro no morro: nave, torre do cruzeiro e a Torre dos Livros */
+    casa(4,-12,26,9,'#5f6670');g.fillStyle='#d9c596';g.fillRect(13,-36,8,18);g.strokeRect(13,-36,8,18);g.beginPath();g.moveTo(11,-36);g.lineTo(17,-46);g.lineTo(23,-36);g.closePath();g.fillStyle='#5f6670';g.fill();g.stroke();
+    g.fillStyle='#d9c596';g.fillRect(31,-30,7,18);g.strokeRect(31,-30,7,18);g.beginPath();g.moveTo(29,-30);g.lineTo(34.5,-39);g.lineTo(40,-30);g.closePath();g.fillStyle='#5f6670';g.fill();g.stroke();
+    casa(-30,0,13,7,'#8d4a34');casa(-13,3,12,7,'#7b6a4a');casa(4,1,13,7,'#8d4a34');casa(-22,-10,11,6,'#7b6a4a');
+    g.font='600 19px Cinzel,serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(222,206,158,.9)';g.fillStyle='#2e1d12';g.strokeText('VILA DO NEVOEIRO',0,26);g.fillText('VILA DO NEVOEIRO',0,26);g.restore();};
   const _dm=drawMap;
   drawMap=function(){const cv=document.getElementById('mapCv');
     if(mapMode!=='provincia'){if(cv.width!==900){cv.width=900;cv.height=900;}_dm();dica();return;}
     if(cv.width!==1600||cv.height!==1200){cv.width=1600;cv.height=1200;}
     const g=cv.getContext('2d');g.fillStyle='#c8b08a';g.fillRect(0,0,1600,1200);if(prov.complete&&prov.naturalWidth)g.drawImage(prov,0,0,1600,1200);
+    nevoeiro(g);
     /* você está aqui, no lugar de verdade */
     if(player.zone==='vila')fora=[player.pos.x,player.pos.z];const o=fora||[0,0],k=1600/16800,t=performance.now()/1000;
     const x=Math.max(30,Math.min(1570,(o[0]+8400)*k)),y=Math.max(30,Math.min(1170,(o[1]+6350)*k)),dir=x<240;
