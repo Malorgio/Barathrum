@@ -1,5 +1,5 @@
 /* ---------- VILA DO NEVOEIRO: A GENTE ----------
-   Dez pessoas num cruzamento: oito que vivem de quem passa e dois monges que escrevem o que os outros contam.
+   Onze pessoas num cruzamento: nove que vivem de quem passa e dois monges que escrevem o que os outros contam.
    Mesmo formato de 88n. O caminho é a grade de colisão da obra, a 40 cm. Recolhem às oito e meia; com névoa, às sete. */
 nevoeiroGente:{
   const G=V8.GENTE,E=V8.corpoDe,S=V8.nevoeiro;if(!S||!S.P){console.warn('gente sem vila');break nevoeiroGente;}
