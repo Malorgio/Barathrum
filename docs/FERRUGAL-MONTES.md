@@ -308,14 +308,14 @@ Roteiros em `ferramentas/foto/ferrugal/`. `auditoria.json` põe a cidade inteira
 | O que se procurou | Achado | Situação |
 |---|---|---|
 | Objeto flutuando | 23 suspeitas. Reais: oito lanternas sem corrente, as vigas dos foles fora do eixo das hastes, cadinho solto da grua | Corrigidos na prévia e assados de novo. Sobram 13 avisos: vistos de perto o sino, o estandarte, três braseiros e a lanterna da galeria, que encostam (folga de centímetros); não vistos dois lampiões atrás do portal fechado, peças do martelo e um lampião da lavagem |
-| Corpo atravessa | 6 m²: escoras e tapume da galeria da plataforma, escoras da casa do martelo | Fechados (`ferramentas/assados/ferrugal-escoras.json`, somado à grade por `ferrugal.py`). Os 88 trajetos dos moradores e os 24 lugares continuam alcançáveis |
+| Corpo atravessa | 6 m²: escoras e tapume da galeria da plataforma, escoras da casa do martelo | De 158 células sobram 7, seis delas em u 108,7, atrás do portal fechado (`ferramentas/assados/ferrugal-escoras.json`, somado à grade por `ferrugal.py`). Os 88 trajetos dos moradores e os 24 lugares continuam alcançáveis |
 | Parede invisível | 2.500 células sem parede: poço da roda, canais, calha da lavagem e grade da mina | São guardas de propósito |
 | Pé sem chão | nenhum lugar | |
 | Chão quase preto | calçamento, poça e fuligem escuros demais no céu do jogo | Clareados em `ferrugal.py`; a prévia não mudou |
 | Muro com topo de terra | limo forte demais | Reduzido à metade |
 | Fogo apagado | lareira da guilda e fogão da cantina só com brasa | Chama acesa, só com você na sala |
 
-**Quadro no M1, na tomada, uma cópia do jogo por vez, 1920×1080 (médio / pior 5%):** pátio 34 / 44 ms, mercado 28 / 33, guilda (terraço) 30 / 33, adro 25 / 29, rua 26 / 30, plataforma 24 / 30, quadro 22 / 26, mina (boca) 21 / 23; de noite, pátio 27 / 30 e mercado 25 / 28. Salas com gente: 16,6 ms, no teto da tela. O pátio, logo ao chegar, fica no limite dos 30 FPS.
+**Quadro no M1, na tomada, uma cópia do jogo por vez, 1920×1080 (médio / pior 5%):** pátio 34 / 44 ms, mercado 28 / 33, guilda (terraço) 30 / 33, adro 25 / 29, rua 26 / 30, plataforma 24 / 30, quadro 22 / 26, mina (boca) 21 / 23; de noite, pátio 27 / 30 e mercado 25 / 28. Salas com gente: 16,6 ms, no teto da tela. O pátio repetido depois de juntar a main deu 28 / 31, e a cantina 19 / 33: o pátio, logo ao chegar, fica no limite dos 30 FPS.
 
 **Salvar na cantina com seis pessoas e continuar:** funciona; todos voltam aos lugares.
 
