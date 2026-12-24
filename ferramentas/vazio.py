@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Prepara os corpos do Vazio: lê o MakeHuman (CC0) e as roupas da comunidade, põe tudo na pose de repouso do esqueleto do jogo
 e grava um arquivo cru que previas/inimigos/vazio/montar.html transforma em corpo pronto.
-uso (guardas do Destacamento): o mesmo, com a palavra guardas no lugar de PASTA_DOS_OSSOS
+uso (guardas do Destacamento; Caçador): o mesmo, com a palavra guardas, ou cacador, no lugar de PASTA_DOS_OSSOS
 uso: python3 -I ferramentas/vazio.py MAKEHUMAN/data PASTA_DAS_PECAS SAIDA.bin PASTA_DOS_OSSOS
    PASTA_DOS_OSSOS: ossos.json {arquivo:[nome,...]} e obj/*.obj do BodyParts3D 4.0 (CC BY 4.0)"""
 import json,math,re,struct,sys,glob,os
 D,R,OUT,BP=sys.argv[1:5]
-GUARDA=BP=='guardas'  # os dois do Destacamento: gente viva, sem ossos à mostra, as duas mãos fechadas
+GUARDA=BP in('guardas','cacador')  # os dois do Destacamento e o Caçador: gente viva, sem ossos à mostra, as duas mãos fechadas
 q2=math.sqrt(.5)
 V=[];VT=[];G={};g=''
 for l in open(D+'/3dobjs/base.obj'):
@@ -35,6 +35,8 @@ if GUARDA:
           ('head/head-square',.65),('head/head-scale-horiz-incr',.35),('nose/nose-hump-incr',.7),('nose/nose-point-width-incr',.6),('nose/nose-flaring-incr',.4),('chin/chin-width-incr',.6),('chin/chin-prominent-incr',.35),('mouth/mouth-angles-down',.5),('eyebrows/eyebrows-trans-down',.55),('neck/neck-scale-horiz-incr',.5)]+par('cheek/%s-cheek-bones-incr',.4)+par('eyes/%s-eye-bag-incr',.6),
         'lanceiro':[(M+'caucasian-male-young',1),(M+'universal-male-young-averagemuscle-minweight',1),
           ('head/head-oval',.5),('head/head-rectangular',.4),('nose/nose-curve-convex',.5),('nose/nose-point-down',.35),('nose/nose-point-width-decr',.4),('chin/chin-triangle',.35),('chin/chin-height-incr',.3),('forehead/forehead-temple-decr',.3)]+par('cheek/%s-cheek-inner-decr',.5)+par('cheek/%s-cheek-volume-decr',.6)}
+    if BP=='cacador':FORMAS={'cacador':[(M+'caucasian-male-old',.62),(M+'caucasian-male-young',.38),(M+'universal-male-old-averagemuscle-minweight',.5),(M+'universal-male-young-averagemuscle-minweight',.5),
+          ('head/head-rectangular',.55),('head/head-oval',.25),('nose/nose-hump-incr',.45),('nose/nose-scale-vert-incr',.45),('nose/nose-point-down',.3),('chin/chin-height-incr',.35),('chin/chin-prominent-incr',.3),('mouth/mouth-scale-vert-decr',.4),('eyebrows/eyebrows-trans-down',.45),('forehead/forehead-temple-decr',.4)]+par('cheek/%s-cheek-bones-incr',.65)+par('cheek/%s-cheek-volume-decr',.75)+par('eyes/%s-eye-bag-incr',.7)+par('eyes/%s-eye-eyefold-down',.4)}
     for f in FORMAS:FORMAS[f]=[x for x in FORMAS[f] if os.path.exists(f'{D}/targets/{x[0]}.target') or print('falta',x[0])]
 def nosso(b):
     s={'L':'E','R':'D'}.get(b[-1],'') if b[-2:-1]=='.' else ''
@@ -171,7 +173,8 @@ def mhclo(p):
     return A,sc,ob
 PECAS={'tunica':'rehmanpolanski_viking_tunic','bota':'punkduck_medieval_boots','capuz':'donitz_monk_robe_hood','capuzBaixo':'donitz_monk_robe_hood_down','saia':'toigo_long_full_skirt','calca':'toigo_wool_pants'}
 QUER={'velho':['tunica','capuzBaixo','calca'],'soldado':['tunica','bota','capuz','capuzBaixo','calca','saia']}
-if GUARDA:QUER={'escudeiro':['tunica','bota','capuz','calca'],'lanceiro':['tunica','bota','capuz','capuzBaixo','calca','saia']}
+if BP=='cacador':QUER={'cacador':['tunica','bota','capuz','capuzBaixo','calca']}
+elif GUARDA:QUER={'escudeiro':['tunica','bota','capuz','calca'],'lanceiro':['tunica','bota','capuz','capuzBaixo','calca','saia']}
 for fn,L in FORMAS.items():
     P=forma(L);um,Q=fazer(P,marcos_mh(P))
     if fn=='velho' or GUARDA:
