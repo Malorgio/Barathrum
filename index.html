@@ -57429,7 +57429,7 @@ function updateSurvHud(dt){
 
 /* ---------- input ---------- */
 const keys={};let started=false;
-addEventListener('keydown',e=>{keys[e.code]=true;
+addEventListener('keydown',e=>{if(!started)return;/* no título e na criação, tecla não é comando */keys[e.code]=true;
   if(e.code==='Space'){e.preventDefault();tryRoll();}
   if(e.code==='KeyJ'&&!e.repeat){pressT=performance.now();player.charging=true;}
   if(e.code==='KeyK')tryAttack(true,0.75);
@@ -70365,6 +70365,8 @@ const V8dom=[];
   /* 1 a 6 usam direto o espaço do cinto; tecla que tiver outro comando fica com ele */
   const cintoN=i=>{const c=CT[i];if(!c)return;V8.cintoI=i;V8.cintoT=3;if(c.n()>0){if(!(V8.fazendo&&V8.fazendo()))c.usa();}else flashPrompt('Nada nesse espaço do cinto.');};
   let capt=null;const digita=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||'')&&e.target.type!=='range'&&e.target.type!=='checkbox';
+  /* quem escreve num campo só escreve: letra, número, espaço e apagar não chegam aos comandos antigos, que escutam na janela. Esc, Enter, Tab e setas passam */
+  for(const t of['keydown','keyup'])document.addEventListener(t,e=>{if(digita(e)&&(e.key.length===1||['Dead','Process','Backspace','Delete'].includes(e.key)))e.stopPropagation();});
   const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(baixo&&!capt&&V8.teclaLivro&&V8.teclaLivro(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
     if(!started||player.dead)return;if(narration.active)return;
     const T=tela();if(T){/* na tela: setas navegam, a mesma tecla fecha, Esc fecha */

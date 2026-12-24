@@ -167,7 +167,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
 
 1. **Telas, fase 2: no jogo desde 22/12, já com as cidades redesenhadas.** Por ordem de Felipe, a vila antiga saiu da abertura.
    - **Introdução (na `main` desde 24/12, com a ordem de Felipe):** Malorgio Games, logo na forja e lago tocam enquanto o jogo monta (`src/telas/intro.js`). O lago segue em laço atrás do título e da criação, com o logo já dentro do vídeo, o menu em linha e música. O laço de seis climas e a brasa viva do logo saíram. Como funciona, medidas e o que falta: `previas/introducao/ROTEIRO.md`. Falta: controle e mouse na mão, ouvir no jogo, medir com o Mac livre.
-   - **Defeito anterior a isso, em aberto:** na criação, digitar "i" no nome abre a mochila por cima.
+   - **Teclas ao escrever, corrigido em 24/12:** no nome da criação e na busca da mochila, letras, números e espaço chegavam aos comandos antigos: "i" abria a mochila, "m" o mapa, e "i", "e" ou espaço podiam sumir do texto. Agora quem escreve num campo só escreve (`70-comandos.js`), e tecla nenhuma vira comando antes de a partida começar (`game-source.html`).
    - **Até 24/12:** carregamento, título e criação usavam o laço de seis climas do Lago da Revelação. As passagens usam as prévias novas de Aurelia, Ferrugal, Derradeira, Ukhumar e Salmoura.
    - **Lago na abertura (22/12, branch `interface/abertura-lago`):** fotos em `previas/abertura-lago/`.
      - Havia vídeo pronto (82 s, fora do repositório). Virou um laço de 59,5 s, com seis horas e climas que se fundem, sem relâmpago e sem som: `assets/telas/lago.mp4`, 23 MB. Como refazer: `ferramentas/lago/LEIA.md`.

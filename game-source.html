@@ -4266,7 +4266,7 @@ function updateSurvHud(dt){
 
 /* ---------- input ---------- */
 const keys={};let started=false;
-addEventListener('keydown',e=>{keys[e.code]=true;
+addEventListener('keydown',e=>{if(!started)return;/* no título e na criação, tecla não é comando */keys[e.code]=true;
   if(e.code==='Space'){e.preventDefault();tryRoll();}
   if(e.code==='KeyJ'&&!e.repeat){pressT=performance.now();player.charging=true;}
   if(e.code==='KeyK')tryAttack(true,0.75);
