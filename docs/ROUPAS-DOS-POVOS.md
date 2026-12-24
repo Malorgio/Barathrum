@@ -34,6 +34,6 @@ O pedido escreve "Taurelia"; o nome oficial em [NOMES.md](NOMES.md) é Aurelia. 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Prancha de curadoria: cada povo em trabalho, festa e luto, frente e costas. Alder primeiro, como prova | **Feita em 23/12**, os sete (`previas/roupas/`, na `main`) |
-| 2 | Um povo por vez: Alder, Aûre, Rugl, Ukhùr, Hrafir, Salmoura e Derradeira | **Alder, Aûre, Rugl, Ukhùr e Salmoura feitos em 23/12** (na `main`); próximo: Derradeira; Hrafir espera Hrafnvik entrar no jogo |
+| 2 | Um povo por vez: Alder, Aûre, Rugl, Ukhùr, Hrafir, Salmoura e Derradeira | **Os sete no jogo** (na `main`): cinco em 23/12, Hrafnvik na fase 5 da cidade, Derradeira em 24/12 |
 | 3 | Prova no corpo: andar, sentar, montar, chuva, primeira pessoa | Por fazer |
 | 4 | Auditoria com direito a veto | Por fazer |

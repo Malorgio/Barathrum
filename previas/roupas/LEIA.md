@@ -92,3 +92,13 @@ Escolhas minhas, que o pedido não traz e Felipe pode trocar: luto branco em Ukh
 **Medido no M1, na praça do fogo, parado, seis em fila, trechos alternados de 3,5 s (mediana, 95%, quadros), comum, cheia, comum, cheia:** [66.7,199.2,37]; [66.3,299.9,26]; [67.5,199.1,35]; [67,183.7,34]. Com o Mac dividido com outras conversas.
 
 **Falta em Salmoura:** a rede passa um pouco do ombro esquerdo; a mão às vezes atravessa o avental; o vestido mostra a camisa na cava; roupa de festa; capa de luto com sal; ver em movimento.
+
+**Derradeira, 24/12/2026.** Fotos `derradeira-*.jpg`. Os oito moradores, um traje para cada um (`DE`, em `39b-roupa.js`). Nenhuma peça nova: `roupa.bin` não mudou.
+
+- Capa de névoa em Inês e Matilde (`capa`, com cor e comprimento próprios). Só sobre vestido: por cima do hábito, a manga atravessa.
+- Joaquim, que voltou duas vezes, veste hábito da cor da névoa. Berta, a costureira, é a única com cor. Inês não tem remendo à mostra.
+- Bota escura (`couro` no traje): a de couro claro parecia pé descalço. Vale conferir nos outros povos.
+- `88n-derradeira-gente.js` veste de novo depois de saber quem é a pessoa, como nas outras cidades.
+- Roteiro das fotos: `ferramentas/foto/cidades/roupa-derradeira.json`, com `cena=-6950,420&hora=11&foto=-6900,40,428,-6890,38,428`. Depois delas, os oito voltam à rotina, sem erro.
+
+**Falta em Derradeira:** quadro não medido; adulto parado segura enxada fora do ofício, como já fazia antes; festa e luto por ocasião; sentar e andar não conferidos de perto.

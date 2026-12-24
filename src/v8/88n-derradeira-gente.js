@@ -37,7 +37,7 @@
    matilde:c=>[missa(0),P(8.5,QUADRO.u-.8,QUADRO.v+2.6,'posto',0,-1),P(13,ADRO.u+1.5,ADRO.v+3),P(16,QUADRO.u-.8,QUADRO.v+2.6,'posto',0,-1),D(18.7,c)],
    linocruz:c=>[missa(6),cova(8.3,CEM.porta-3,CEM.v1-8),cova(11,CEM.porta+24,CEM.v1-30),rua(13.5,R_.u-2,-3),cova(15,CEM.porta-12,CEM.v1-30),D(18,c)]};
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Derradeira) sobrescreve outro morador');const p=G[id]=N[id],c=casa(p.casa);if(!c||!c.porta)continue;p.der=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.der=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;}
+    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}v.home.set(c.porta.x,0,c.porta.z);v.p=id;v.der=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
   /* ================= CAMINHO: A MESMA GRADE DO PASSO, A 25 CM (porta e ponte estreitas cabem) ================= */
   const CL=.25,Uo=-186,Vo=CEM.v0+1,NU=Math.ceil((102-Uo)/CL),NV=Math.ceil((50-Vo)/CL);let livre=null;
   const idx=(u,v)=>{const a=Math.round((u-Uo)/CL),b=Math.round((v-Vo)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>Uo+(i%NU)*CL,cv=i=>Vo+(i/NU|0)*CL;

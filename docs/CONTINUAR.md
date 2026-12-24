@@ -18,7 +18,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, já foi remodelada: cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), com a Rua do Sal já no acabamento final (`rua/`). **Não refazer: partir dessa prévia**, levar o acabamento da rua ao resto e pôr no lugar da antiga ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
 2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Felipe aprovou nomes e falas em 23/12. As portas abrem e fecham. Decidido por ele: barcos até Salmoura por canal e rampa de carroça entre os dois primeiros terraços; faltam as prévias das duas, e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
-3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
+3. **Roupas:** os sete povos estão vestidos no jogo desde 24/12. Próximo: a fase 3, prova no corpo em movimento: andar, sentar, montar, chuva ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
 5. **Arredores de Ukhumar:** no jogo desde 23/12, os quinze lugares, com som e dois interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)). Falta ouvir o som e acertar volumes; treze lugares mudaram de posição em relação à prévia aprovada.
 
@@ -30,7 +30,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 |---|---|---|
 | Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
 | Hrafnvik: rampa de carroça, canal até Salmoura e sons | `cidades/hrafnvik` | parada até a cota semanal renovar, em 27/12; o que está pronto já está na `main`. O traçado da rampa está medido no `HRAFNVIK.md`. Sino de madeira autorizado por Felipe em 23/12 (Freesound 669805, CC0); os outros sons, ainda não |
-| Roupa de Derradeira | `main` direto | começada em 24/12, 0h30, na conta que fez Hrafnvik |
+| Inimigos, combate, armaduras e cavalo | `inimigos/estudo`, só no Mac | aberta em 24/12, a pedido de Felipe. Começa pelo estudo de quatro vídeos. **Exceção à regra de enviar sempre: ele mandou não pôr nada dela no GitHub sem ordem**, e cada prévia espera o sim dele |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
 
@@ -121,7 +121,7 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 | Ilha, estradas, ponte da Caldeira; Vila do Nevoeiro e mosteiro, com igreja, scriptorium, Torre dos Livros, estalagem e os 22 livros | |
 | Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, cidade inteira no acabamento final (`previas/vila-nevoeiro/cidade/`); **no jogo só com `?aldermere=nova`** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |
-| Interiores de Aurelia; arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
+| Interiores de Aurelia; arredores de Ukhumar; roupas dos sete povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
 | Corpos e rostos em malha cheia | Travessia Aldermere a Aurelia (`previas/travessia-aurelia/`), masmorras (`previas/masmorras/`), Europa esquecida (`previas/europa-esquecida/`) |
 
 Aldermere tem duas prévias de arredores: `previas/arredores-aldermere/`, com os 14 lugares, e `previas/arredores-aldermere-rio/`, com o rio que some na boca de pedra. As duas foram aprovadas em 22/12; ao pôr no jogo, juntar o rio à primeira.
