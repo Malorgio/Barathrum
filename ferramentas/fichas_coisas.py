@@ -211,13 +211,13 @@ mc, C = monta(T, '| Item | kg | Dura (dias) | O que faz | O que cobra | Prata | 
 mv, V = monta(D_, '| Item | kg | Prata | Para que serve | Quem compra | Roubado, quem reconhece |', ['kg', 'prata', 'serve', 'compra', 'reconhece'], 6)
 for nome, J, D in (('consumíveis', C, desenhos({'comida', 'bebida', 'medicina', 'luz', 'manut'}, 'consumo')), ('diversos', V, desenhos({'ferramentas', 'casa', 'escrita', 'chaves', 'valor', 'oficio', 'religioso', 'pessoal', 'estranho'}, 'coisas'))):
     N = {q['nome'] for q in J}; print(len(J), nome, '| desenhados', len(D), '| sem ficha:', sorted(D - N), '| sem desenho:', sorted(N - D))
-aviso = '**São números de projeto, ainda não jogados.** Nada disto está no jogo.'
+aviso = '**95 dos 100 estão no jogo desde 24/12** (88 novos e 7 que já existiam). O que entrou e o que falta: [ITENS-REDESIGN.md](ITENS-REDESIGN.md#diversos-no-jogo). O equilíbrio ainda não foi jogado.'
 regua = 'A régua é a de [ITENS-ARMAS.md](ITENS-ARMAS.md): um pão preto custa 1 de prata, um dia de trabalho paga 4; vendendo, recebe-se cerca de um terço.'
 open('docs/ITENS-CONSUMIVEIS.md', 'w', encoding='utf8').write(f'''# Fichas de consumíveis
 
 24/12/2026. {len(C)} itens, das pranchas 15 a 19. Gerado por `ferramentas/fichas_coisas.py`: edite lá, não aqui. Os mesmos números saem em `previas/itens/fichas-coisas.json`. {regua}
 
-{aviso}
+**48 dos 63 estão no jogo desde 24/12.** O que entrou, o que falta e por quê: [ITENS-REDESIGN.md](ITENS-REDESIGN.md#consumíveis-no-jogo). O equilíbrio ainda não foi jogado.
 
 ## Como ler
 

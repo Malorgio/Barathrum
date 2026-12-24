@@ -2,7 +2,7 @@
    e o arquivo do corpo pronto: uma versão de perto e uma de longe. */
 const H=Math.hypot;
 /* b: {P,N,S,W,C,I} de um material; alvo em triângulos; peso(x,y,z): importância do lugar (rosto e mãos pesam mais) */
-export function simplifica(b,alvo,{peso=()=>1,erro=1e9,ang=.25,borda=1}={}){const P0=b.P,N0=b.N,I=b.I,n0=P0.length/3,key=new Map(),P=[],id=new Int32Array(n0);
+export function simplifica(b,alvo,{peso=()=>1,erro=1e9,ang=.25,borda=1,extra=null}={}){const P0=b.P,N0=b.N,I=b.I,n0=P0.length/3,key=new Map(),P=[],id=new Int32Array(n0);
   for(let i=0;i<n0;i++){const k=Math.round(P0[i*3]*5e3)+','+Math.round(P0[i*3+1]*5e3)+','+Math.round(P0[i*3+2]*5e3);let j=key.get(k);if(j===undefined){j=P.length/3;key.set(k,j);P.push(P0[i*3],P0[i*3+1],P0[i*3+2]);}id[i]=j;}
   const nv=P.length/3,T=[],W=[];for(let i=0;i<I.length;i+=3){const a=id[I[i]],c=id[I[i+1]],d=id[I[i+2]];if(a!==c&&c!==d&&a!==d){T.push([a,c,d]);W.push([I[i],I[i+1],I[i+2]]);}}
   const Q=new Float64Array(nv*10),adj=Array.from({length:nv},()=>new Set()),viva=new Uint8Array(T.length).fill(1),trava=new Uint8Array(nv),um=new Int32Array(nv);for(let i=0;i<n0;i++)um[id[i]]=i;
@@ -11,7 +11,7 @@ export function simplifica(b,alvo,{peso=()=>1,erro=1e9,ang=.25,borda=1}={}){cons
   const ed=new Map(),ek=(x,y)=>x<y?x*nv+y:y*nv+x;T.forEach((t,i)=>{const n=nor(...t),l=H(...n)||1e-12,a=n[0]/l,b_=n[1]/l,c=n[2]/l,o=t[0]*3,d=-(a*P[o]+b_*P[o+1]+c*P[o+2]),w=l*peso(P[o],P[o+1],P[o+2]);for(const v of t){adj[v].add(i);add(v,a,b_,c,d,w);}for(let k=0;k<3;k++){const e=ek(t[k],t[(k+1)%3]);ed.set(e,(ed.get(e)||0)+1);}});
   if(borda)for(const[e,q]of ed)if(q===1){trava[Math.floor(e/nv)]=1;trava[e%nv]=1;}/* borda entre materiais não se move: não abre fresta */
   const dif=(u,v)=>{const a=um[u],c=um[v];let s=0;for(let k=0;k<3;k++){const q=b.C[a*4+k]-b.C[c*4+k];s+=q*q*(k===2?1:.15);}const d=1-(N0[a*3]*N0[c*3]+N0[a*3+1]*N0[c*3+1]+N0[a*3+2]*N0[c*3+2]);return s+d*.35;};
-  const custo=(u,v)=>{const x=P[v*3],y=P[v*3+1],z=P[v*3+2];let s=0;const q=k=>Q[u*10+k]+Q[v*10+k];s=q(0)*x*x+2*q(1)*x*y+2*q(2)*x*z+2*q(3)*x+q(4)*y*y+2*q(5)*y*z+2*q(6)*y+q(7)*z*z+2*q(8)*z+q(9);const dx=x-P[u*3],dy=y-P[u*3+1],dz=z-P[u*3+2],l2=dx*dx+dy*dy+dz*dz;return Math.max(0,s)+l2*l2*dif(u,v)*.02+1e-9*l2;};
+  const custo=(u,v)=>{const x=P[v*3],y=P[v*3+1],z=P[v*3+2];let s=0;const q=k=>Q[u*10+k]+Q[v*10+k];s=q(0)*x*x+2*q(1)*x*y+2*q(2)*x*z+2*q(3)*x+q(4)*y*y+2*q(5)*y*z+2*q(6)*y+q(7)*z*z+2*q(8)*z+q(9);const dx=x-P[u*3],dy=y-P[u*3+1],dz=z-P[u*3+2],l2=dx*dx+dy*dy+dz*dz;return Math.max(0,s)+l2*l2*dif(u,v)*.02+1e-9*l2+(extra?extra(um[u],um[v])*l2:0);};
   const Hp=[],push=e=>{let i=Hp.length;Hp.push(e);while(i){const p=(i-1)>>1;if(Hp[p][0]<=e[0])break;Hp[i]=Hp[p];i=p;}Hp[i]=e;},pop=()=>{const r=Hp[0],e=Hp.pop();if(Hp.length){let i=0;for(;;){let c=2*i+1;if(c>=Hp.length)break;if(c+1<Hp.length&&Hp[c+1][0]<Hp[c][0])c++;if(Hp[c][0]>=e[0])break;Hp[i]=Hp[c];i=c;}Hp[i]=e;}return r;};
   const ver=new Uint32Array(nv),viz=u=>{const s=new Set();for(const t of adj[u])for(const v of T[t])if(v!==u)s.add(v);return s;},poe=(u,v)=>{if(!trava[u])push([custo(u,v),u,v,ver[u],ver[v]]);};
   for(const e of ed.keys()){const x=Math.floor(e/nv),y=e%nv;poe(x,y);poe(y,x);}

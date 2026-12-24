@@ -27,7 +27,7 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 | 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | No jogo em 23/12 (na `main`): `41-armaria.js` e `89ra-empunha.js`. Golpe de duas mãos refeito em 23/12: sobe ao ombro, passa pela frente, as duas mãos no cabo; o do inimigo chega junto com o dano. Fichas em [ITENS-ARMAS.md](ITENS-ARMAS.md) |
 | 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Seis no jogo em 23/12 (`41b-armadura.js`). Falta o escudo virar item |
 | 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | 26 armaduras no jogo em 23/12, cinco novas (lamelar, linotórax, avental do Quinto, colete de cordame, traje da vigília). Fichas de 60 peças em [ITENS-ROUPAS.md](ITENS-ROUPAS.md) (24/12). Falta: camadas no jogo; peça saqueada folgada e barulhenta |
-| 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Pranchas 15 a 19 e 63 fichas em [ITENS-CONSUMIVEIS.md](ITENS-CONSUMIVEIS.md) (24/12). Falta entrar no jogo |
+| 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Pranchas 15 a 19 e 63 fichas em [ITENS-CONSUMIVEIS.md](ITENS-CONSUMIVEIS.md). **48 no jogo em 24/12** (39 novos, 9 que já existiam e ganharam o desenho). Faltam 15, com o motivo, [abaixo](#consumíveis-no-jogo) |
 | 6 | Diversos: ferramenta, casa, escrita, chave, mercadoria, religioso e funerário, pessoal, estranho sem ser mágico | Pranchas 20 a 28 e 100 fichas em [ITENS-DIVERSOS.md](ITENS-DIVERSOS.md) (24/12). Falta entrar no jogo |
 | 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Regra no jogo em 23/12: lendários fora das lojas e do saque sorteado. Faltam as fichas |
 | 8 | Desenhos e inventário: mesma luz e escala, comparar, ampliar, ordenar, buscar, estado no desenho | Desenhos de armas, escudos e armaduras vêm do modelo do jogo desde 23/12 (`89lb-icones-armas.js`). Falta o resto |
@@ -35,3 +35,42 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 | 10 | Economia: preço que oscila, tabela de preços, encomenda, conserto, item roubado reconhecido, desmonte | Por fazer |
 
 Cada cidade tem identidade própria nos itens; há também mercadoria importada e falsificada.
+
+## Diversos no jogo
+
+24/12. Código em `src/v8/89le-diversos.js`; desenhos e fichas entram por `ferramentas/coisas_no_jogo.py`. 95 dos 100: 88 novos e 7 que o jogo já tinha e ganharam o desenho da prancha (minério, osso, pena, dente, pedras, sal, armadilha).
+
+- **Com uso:** ler livro, diário, carta e lista; mapa à mão marca um lugar; tesoura corta linho em curativos; incenso esconde o cheiro por umas horas; vela votiva e rosário, uma vez por dia; pente baixa um pouco o preço por um dia; gazuas ajudam no arrombamento; balança com pesos melhora a troca; anzol traz mais peixe raro.
+- **O resto é mercadoria:** tem peso, preço, desenho e comprador certo. A ficha mostra "Faz" só no que faz.
+- **De onde vêm:** bancas de Aldermere e Salmoura, casa arrombada (com dono) e bolso de inimigo humano (16%).
+- **Falta:** moeda de prata (é o próprio dinheiro), prata falsa, chave de ferro, chave de cofre e contrato de guilda, que pedem missão ou porta própria. Martelo, serrote, plaina e as outras ferramentas ainda não constroem nada.
+
+## Roupas em camadas no jogo
+
+24/12. Código em `src/v8/89lf-camadas.js`. 24 peças novas e cinco encaixes novos: sob o elmo, camisa, túnica, acolchoado e joia. Fotos em `previas/itens/no-jogo/roupas-*.jpg`.
+
+- **Metal pede acolchoado:** sem ele a armadura protege 30% menos e correr cansa mais. Elmo sem coifa também protege menos.
+- **Barulho:** vale a peça mais ruidosa; o inimigo ouve de mais longe ou de mais perto. **Água:** capa encerada segura a chuva; peça encharcada esquenta metade.
+- **Tirada de morto:** vem folgada, gasta e mais barulhenta, até o ferreiro consertar.
+- **Save antigo** com armadura de metal ganha gibão de armar e coifa, para ninguém ficar mais fraco de um dia para o outro.
+- **Ainda não é como a ficha:** a armadura do tronco continua inteira, com os números antigos; calor demais em Ukhumar não cansa; peça molhada não pesa mais; uniforme não é reconhecido. No corpo, camisa, gibão, calça de lã, grevas de couro, sandálias e joias ainda não aparecem.
+- **Testado:** vestir, ficha, bancas, save e volta, save antigo, faro, furto, preço e ajuste, sem erro no console. **Não testado:** luta, partida longa, equilíbrio e tempo de quadro.
+
+## Consumíveis no jogo
+
+24/12. Código em `src/v8/89ld-consumiveis.js`; os desenhos das pranchas entram por `ferramentas/coisas_no_jogo.py`, que gera `src/v8/41c-coisas.js` (não editar à mão). Fotos em `previas/itens/no-jogo/consumiveis-*.jpg`.
+
+- **Como funciona:** comida e bebida mexem em fome, sede, frio e sono; álcool balança a vista; remédio estanca ou limpa, e a ferida fecha aos poucos; vela, lamparina e lanterna iluminam de verdade; pedra, linha, remendo e cola consertam até três quartos. Valor em cobres: prata da ficha vezes 4.
+- **Quem vende:** as bancas que existem hoje, em Aldermere e Salmoura, mais o receptador e o comerciante da névoa. As outras cidades ainda não têm banca.
+- **Quem larga:** um em cada quatro inimigos humanos, conforme o ofício.
+- **Testado:** os 39 usados um a um, save e volta iguais, bancas, mochila, ficha e chão, sem erro no console. **Não testado:** partida longa, equilíbrio de preço e tempo de quadro.
+- **Curativo de linho e erva:** Felipe decidiu em 24/12 que fecham aos poucos. O gesto estanca e alivia a dor na hora; a mesma quantidade de vida de antes (34) volta em cerca de um minuto. Falta sentir isso numa luta de verdade.
+
+| Falta | Por quê |
+|---|---|
+| Água em odre, água de rio, caneca de estanho | pedem recipiente que esvazia e volta a encher |
+| Tala de madeira | o corpo ainda não quebra osso |
+| Antídoto amargo | o jogador ainda não é envenenado; o remédio atual cobre as doenças |
+| Veneno de rato, vinho de Aurelia | só servem com gente que lembra e aceita presente |
+| Isqueiro, caixa de fogo, carvão, lenha molhada | dependem de acender e alimentar fogo com material |
+| Pregos, corda, arame, cera | dependem de construir, descer e vedar |
