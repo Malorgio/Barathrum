@@ -1,0 +1,1599 @@
+{
+ "consumiveis": [
+  {
+   "nome": "Pão preto",
+   "kg": 0.6,
+   "dias": 7.0,
+   "faz": "meia fome",
+   "cobra": "depois de 5 dias, só molhado na sopa",
+   "prata": 1.0,
+   "vende": "padeiro de Aldermere",
+   "larga": "qualquer morador",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Pão branco",
+   "kg": 0.4,
+   "dias": 3.0,
+   "faz": "meia fome",
+   "cobra": "quem come à vista passa por rico",
+   "prata": 3.0,
+   "vende": "padeiro de Aurelia",
+   "larga": "mercador",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Queijo curado",
+   "kg": 0.5,
+   "dias": 40.0,
+   "faz": "meia fome",
+   "cobra": "dá sede",
+   "prata": 5.0,
+   "vende": "feirante da Derradeira",
+   "larga": "soldado",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Queijo fresco",
+   "kg": 0.4,
+   "dias": 2.0,
+   "faz": "um terço da fome",
+   "cobra": "azeda depressa no calor",
+   "prata": 2.0,
+   "vende": "feirante",
+   "larga": "camponês",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Carne seca",
+   "kg": 0.3,
+   "dias": 60.0,
+   "faz": "meia fome, comida andando",
+   "cobra": "dá sede",
+   "prata": 6.0,
+   "vende": "caçador de Hrafnvik",
+   "larga": "caçador",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Peixe salgado",
+   "kg": 0.4,
+   "dias": 45.0,
+   "faz": "meia fome",
+   "cobra": "dá muita sede sem molho",
+   "prata": 3.0,
+   "vende": "peixeiro de Salmoura",
+   "larga": "pescador",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Linguiça defumada",
+   "kg": 0.4,
+   "dias": 20.0,
+   "faz": "meia fome e gordura contra frio",
+   "cobra": "o cheiro chama cão",
+   "prata": 5.0,
+   "vende": "açougueiro de Ferrugal",
+   "larga": "mineiro",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Toucinho",
+   "kg": 0.5,
+   "dias": 30.0,
+   "faz": "gordura contra frio; também unta couro",
+   "cobra": "cru, meio a meio de passar mal",
+   "prata": 4.0,
+   "vende": "açougueiro",
+   "larga": "camponês",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Ovos",
+   "kg": 0.25,
+   "dias": 8.0,
+   "faz": "um terço da fome",
+   "cobra": "quebram na queda",
+   "prata": 2.0,
+   "vende": "feirante",
+   "larga": "camponês",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Maçã",
+   "kg": 0.2,
+   "dias": 14.0,
+   "faz": "um quarto da fome e um gole",
+   "cobra": "passada, fermenta",
+   "prata": 1.0,
+   "vende": "feirante",
+   "larga": "menino",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Pera",
+   "kg": 0.2,
+   "dias": 5.0,
+   "faz": "um quarto da fome e um gole",
+   "cobra": "amassa na mochila",
+   "prata": 1.0,
+   "vende": "feirante de Aurelia",
+   "larga": "criado",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Nozes",
+   "kg": 0.3,
+   "dias": 120.0,
+   "faz": "um terço da fome",
+   "cobra": "quebrar faz ruído 1",
+   "prata": 3.0,
+   "vende": "feirante; mata",
+   "larga": "mateiro",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Mel em favo",
+   "kg": 0.4,
+   "dias": "-",
+   "faz": "um terço da fome; fecha ferida com pano",
+   "cobra": "o cheiro chama urso",
+   "prata": 12.0,
+   "vende": "Círculo Ancestral",
+   "larga": "mateiro",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Sopa em tigela",
+   "kg": 0.7,
+   "dias": 1.0,
+   "faz": "dois terços da fome e calor",
+   "cobra": "come-se parado, um minuto",
+   "prata": 2.0,
+   "vende": "taverna; panela própria",
+   "larga": "ninguém",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Ensopado de taverna",
+   "kg": 0.8,
+   "dias": 1.0,
+   "faz": "fome inteira e calor",
+   "cobra": "sentado; ouve-se conversa enquanto isso",
+   "prata": 4.0,
+   "vende": "taverneiro",
+   "larga": "ninguém",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Ração de viagem",
+   "kg": 0.5,
+   "dias": 90.0,
+   "faz": "dois terços da fome",
+   "cobra": "três dias só dela e o fôlego cai",
+   "prata": 6.0,
+   "vende": "padeiro de Aurelia",
+   "larga": "soldado, guarda de caravana",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Carne crua",
+   "kg": 1.1,
+   "dias": 2.0,
+   "faz": "assada, dois terços da fome",
+   "cobra": "crua, passa-se mal; fera sente de longe",
+   "prata": 4.0,
+   "vende": "açougueiro; caça",
+   "larga": "caçador",
+   "categoria": "Comida"
+  },
+  {
+   "nome": "Água em odre",
+   "kg": 1.6,
+   "dias": 6.0,
+   "faz": "quatro goles",
+   "cobra": "na serra congela e racha",
+   "prata": 4.0,
+   "vende": "pastor; o odre volta a encher",
+   "larga": "andarilho",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Água de rio",
+   "kg": 0.5,
+   "dias": 2.0,
+   "faz": "um gole",
+   "cobra": "sem ferver, uma em cada quatro faz mal",
+   "prata": "não se vende",
+   "vende": "rio, lago",
+   "larga": "ninguém",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Cerveja fraca",
+   "kg": 0.6,
+   "dias": 10.0,
+   "faz": "um gole e um pouco de fome",
+   "cobra": "quatro e a mão treme",
+   "prata": 1.0,
+   "vende": "taverneiro",
+   "larga": "camponês",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Cerveja forte",
+   "kg": 0.6,
+   "dias": 30.0,
+   "faz": "calor e meio gole",
+   "cobra": "duas e a mira abre",
+   "prata": 2.0,
+   "vende": "taverna de Ferrugal",
+   "larga": "mineiro",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Vinho aguado",
+   "kg": 0.6,
+   "dias": 15.0,
+   "faz": "um gole",
+   "cobra": "não limpa ferida",
+   "prata": 2.0,
+   "vende": "taverneiro",
+   "larga": "soldado",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Vinho de Aurelia",
+   "kg": 1.1,
+   "dias": "-",
+   "faz": "presente que abre porta",
+   "cobra": "aberto, dura 3 dias",
+   "prata": 22.0,
+   "vende": "mercador de Aurelia",
+   "larga": "mercador",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Hidromel",
+   "kg": 0.8,
+   "dias": "-",
+   "faz": "calor e coragem por uma hora",
+   "cobra": "depois, sono",
+   "prata": 6.0,
+   "vende": "taverna de Hrafnvik",
+   "larga": "guerreiro de Hrafnvik",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Aguardente",
+   "kg": 0.7,
+   "dias": "-",
+   "faz": "calor na hora",
+   "cobra": "tira sede de quem já tem; embriaga",
+   "prata": 5.0,
+   "vende": "taverna de Ferrugal",
+   "larga": "mineiro",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Leite",
+   "kg": 1.0,
+   "dias": 1.0,
+   "faz": "meio gole e um quarto da fome",
+   "cobra": "azeda no mesmo dia",
+   "prata": 1.0,
+   "vende": "curral",
+   "larga": "camponês",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Chá de ervas",
+   "kg": 0.5,
+   "dias": 1.0,
+   "faz": "calor e sono bom",
+   "cobra": "bebe-se quente e parado",
+   "prata": 2.0,
+   "vende": "benzedeira",
+   "larga": "ninguém",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Cantil de couro",
+   "kg": 0.3,
+   "dias": "-",
+   "faz": "leva três goles",
+   "cobra": "cheio, 1,2 kg; furado, vaza até remendar",
+   "prata": 9.0,
+   "vende": "curtidor",
+   "larga": "milícia",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Caneca de estanho",
+   "kg": 0.25,
+   "dias": "-",
+   "faz": "toma-se do barril sem comprar vasilha",
+   "cobra": "bate no cinto: ruído 1",
+   "prata": 4.0,
+   "vende": "feirante",
+   "larga": "taverneiro",
+   "categoria": "Bebida e recipientes"
+  },
+  {
+   "nome": "Curativo de linho",
+   "kg": 0.1,
+   "dias": "-",
+   "faz": "estanca",
+   "cobra": "sujo, infecciona",
+   "prata": 3.0,
+   "vende": "costureira; faz-se de camisa",
+   "larga": "qualquer morador",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Curativo com mel",
+   "kg": 0.15,
+   "dias": 60.0,
+   "faz": "estanca e não infecciona",
+   "cobra": "atrai mosca e abelha",
+   "prata": 9.0,
+   "vende": "benzedeira",
+   "larga": "milícia",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Tala de madeira",
+   "kg": 0.5,
+   "dias": "-",
+   "faz": "anda-se com osso quebrado, devagar",
+   "cobra": "três dias sem correr",
+   "prata": 4.0,
+   "vende": "barbeiro",
+   "larga": "andarilho",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Agulha e fio de sutura",
+   "kg": 0.05,
+   "dias": "-",
+   "faz": "fecha corte fundo",
+   "cobra": "dói: precisa de lugar quieto e mão firme",
+   "prata": 10.0,
+   "vende": "barbeiro",
+   "larga": "milícia",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Ervas dos biomas",
+   "kg": 0.1,
+   "dias": 9.0,
+   "faz": "cada uma um uso, conforme a planta",
+   "cobra": "a errada envenena",
+   "prata": 2.0,
+   "vende": "benzedeira; colhe-se",
+   "larga": "benzedeira",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Unguento de banha",
+   "kg": 0.2,
+   "dias": 90.0,
+   "faz": "queimadura e frieira",
+   "cobra": "unta a mão: arma escorrega por um minuto",
+   "prata": 7.0,
+   "vende": "benzedeira",
+   "larga": "artesão",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Cataplasma",
+   "kg": 0.3,
+   "dias": 1.0,
+   "faz": "baixa inchaço e infecção em uma noite",
+   "cobra": "só parado, quente",
+   "prata": 3.0,
+   "vende": "benzedeira",
+   "larga": "mateiro",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Vinagre",
+   "kg": 0.6,
+   "dias": "-",
+   "faz": "limpa ferida; conserva comida",
+   "cobra": "arde e denuncia",
+   "prata": 3.0,
+   "vende": "taverneiro",
+   "larga": "cozinheiro",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Aguardente de limpeza",
+   "kg": 0.5,
+   "dias": "-",
+   "faz": "limpa ferida melhor que vinagre",
+   "cobra": "dói; quem bebe, passa mal",
+   "prata": 8.0,
+   "vende": "barbeiro",
+   "larga": "barbeiro",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Ópio de papoula",
+   "kg": 0.05,
+   "dias": "-",
+   "faz": "tira a dor por meio dia",
+   "cobra": "vista pesada; na quinta vez, o corpo pede",
+   "prata": 30.0,
+   "vende": "mercador de Ukhumar",
+   "larga": "mercador, viciado",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Veneno de caça",
+   "kg": 0.1,
+   "dias": 40.0,
+   "faz": "três golpes que cansam o ferido",
+   "cobra": "na mão sem luva, cansa quem usa",
+   "prata": 18.0,
+   "vende": "mateiro; não se vende à vista",
+   "larga": "caçador",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Veneno de rato",
+   "kg": 0.2,
+   "dias": "-",
+   "faz": "mata rato; em comida, mata gente",
+   "cobra": "quem compra é lembrado pelo vendedor",
+   "prata": 4.0,
+   "vende": "feirante",
+   "larga": "dono de casa",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Antídoto amargo",
+   "kg": 0.15,
+   "dias": 120.0,
+   "faz": "corta veneno em curso",
+   "cobra": "dois dias de fôlego curto",
+   "prata": 16.0,
+   "vende": "benzedeira",
+   "larga": "herbolário",
+   "categoria": "Medicina"
+  },
+  {
+   "nome": "Tocha de pinho",
+   "kg": 0.8,
+   "dias": "-",
+   "faz": "10 minutos de luz larga",
+   "cobra": "estala: ruído 1; apaga na chuva",
+   "prata": 2.0,
+   "vende": "mateiro; faz-se",
+   "larga": "mateiro",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Tocha de pano e sebo",
+   "kg": 0.7,
+   "dias": "-",
+   "faz": "7 minutos de luz",
+   "cobra": "fumaça: em sala fechada, tosse",
+   "prata": 1.0,
+   "vende": "faz-se de camisa e sebo",
+   "larga": "camponês",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Vela de sebo",
+   "kg": 0.1,
+   "dias": "-",
+   "faz": "25 minutos, luz de mesa",
+   "cobra": "cheira; rato come",
+   "prata": 1.0,
+   "vende": "feirante",
+   "larga": "morador",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Vela de cera",
+   "kg": 0.12,
+   "dias": "-",
+   "faz": "40 minutos, luz limpa e parada",
+   "cobra": "cara para queimar à toa",
+   "prata": 4.0,
+   "vende": "igreja da Derradeira",
+   "larga": "sacristão",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Lamparina a óleo",
+   "kg": 0.6,
+   "dias": "-",
+   "faz": "1 hora por carga",
+   "cobra": "virada, derrama e pega fogo",
+   "prata": 14.0,
+   "vende": "oleiro de Ukhumar",
+   "larga": "morador de Ukhumar",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Lanterna furta-fogo",
+   "kg": 1.2,
+   "dias": "-",
+   "faz": "1 hora; fecha-se a luz sem apagar",
+   "cobra": "guarda de Aurelia pergunta para que serve",
+   "prata": 48.0,
+   "vende": "latoeiro de Aurelia",
+   "larga": "contrabandista",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Isqueiro de sílex",
+   "kg": 0.1,
+   "dias": "-",
+   "faz": "acende seco em poucos golpes",
+   "cobra": "molhado, não pega",
+   "prata": 3.0,
+   "vende": "ferreiro",
+   "larga": "qualquer andarilho",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Caixa de fogo",
+   "kg": 0.3,
+   "dias": 1.0,
+   "faz": "acende até com vento",
+   "cobra": "a brasa precisa de cuidado todo dia",
+   "prata": 7.0,
+   "vende": "latoeiro de Aldermere",
+   "larga": "carreteiro",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Carvão",
+   "kg": 1.0,
+   "dias": "-",
+   "faz": "fogo quente e sem fumaça",
+   "cobra": "suja a mão e a roupa",
+   "prata": 3.0,
+   "vende": "carvoeiro de Ferrugal",
+   "larga": "ferreiro",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Lenha seca",
+   "kg": 2.6,
+   "dias": "-",
+   "faz": "uma hora de fogueira",
+   "cobra": "pesa; na chuva vira lenha molhada",
+   "prata": 2.0,
+   "vende": "lenhador",
+   "larga": "lenhador",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Lenha molhada",
+   "kg": 3.4,
+   "dias": "-",
+   "faz": "seca em meio dia perto do fogo",
+   "cobra": "acesa, só fumaça, vista de longe",
+   "prata": "não se vende",
+   "vende": "mata",
+   "larga": "ninguém",
+   "categoria": "Fogo e luz"
+  },
+  {
+   "nome": "Pedra de amolar",
+   "kg": 0.7,
+   "dias": "-",
+   "faz": "devolve o fio até 75%; dura 20 vezes",
+   "cobra": "não conserta lasca; ruído 1",
+   "prata": 6.0,
+   "vende": "ferreiro",
+   "larga": "soldado",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Óleo de arma",
+   "kg": 0.2,
+   "dias": "-",
+   "faz": "trava a ferrugem por 10 dias",
+   "cobra": "na mão, escorrega",
+   "prata": 5.0,
+   "vende": "ferreiro de Ferrugal",
+   "larga": "soldado",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Graxa de couro",
+   "kg": 0.3,
+   "dias": "-",
+   "faz": "bota e gibão voltam a aguentar água",
+   "cobra": "mancha pano",
+   "prata": 3.0,
+   "vende": "curtidor",
+   "larga": "carreteiro",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Agulha e linha",
+   "kg": 0.05,
+   "dias": "-",
+   "faz": "conserta pano até 75%",
+   "cobra": "precisa de luz e de mão sem luva",
+   "prata": 2.0,
+   "vende": "costureira",
+   "larga": "morador",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Remendo de tecido",
+   "kg": 0.1,
+   "dias": "-",
+   "faz": "tapa rasgo que a linha não fecha",
+   "cobra": "fica à vista: roupa vale metade",
+   "prata": 1.0,
+   "vende": "costureira; faz-se de roupa velha",
+   "larga": "costureira",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Pregos",
+   "kg": 0.3,
+   "dias": "-",
+   "faz": "porta, caixa, escudo de tábua",
+   "cobra": "bater é ruído 3",
+   "prata": 4.0,
+   "vende": "ferreiro",
+   "larga": "carpinteiro",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Corda",
+   "kg": 2.0,
+   "dias": "-",
+   "faz": "10 m: desce, amarra, puxa",
+   "cobra": "molhada, o nó cede devagar",
+   "prata": 9.0,
+   "vende": "cordoeiro de Salmoura",
+   "larga": "pescador",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Arame",
+   "kg": 0.4,
+   "dias": "-",
+   "faz": "laço, cerca, conserto de malha",
+   "cobra": "corta a mão sem luva",
+   "prata": 6.0,
+   "vende": "ferreiro",
+   "larga": "mineiro",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Cola de peixe",
+   "kg": 0.2,
+   "dias": 30.0,
+   "faz": "cabo, flecha e escudo até 75%",
+   "cobra": "fede; leva uma noite para secar",
+   "prata": 4.0,
+   "vende": "peixeiro de Salmoura",
+   "larga": "carpinteiro",
+   "categoria": "Manutenção"
+  },
+  {
+   "nome": "Cera",
+   "kg": 0.3,
+   "dias": "-",
+   "faz": "veda bota, corda de arco e carta",
+   "cobra": "perto do fogo, derrete",
+   "prata": 6.0,
+   "vende": "Círculo Ancestral",
+   "larga": "sacristão",
+   "categoria": "Manutenção"
+  }
+ ],
+ "diversos": [
+  {
+   "nome": "Martelo",
+   "kg": 0.8,
+   "prata": 6.0,
+   "serve": "prega tábua e porta; conserta escudo",
+   "compra": "ferreiro",
+   "reconhece": "dono, pela marca do cabo",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Serrote",
+   "kg": 0.7,
+   "prata": 14.0,
+   "serve": "corta tábua e grade de madeira, com ruído 2",
+   "compra": "carpinteiro",
+   "reconhece": "ninguém",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Formão",
+   "kg": 0.3,
+   "prata": 9.0,
+   "serve": "solta dobradiça sem quebrar a porta",
+   "compra": "carpinteiro",
+   "reconhece": "carpinteiro de Aurelia",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Plaina",
+   "kg": 1.4,
+   "prata": 18.0,
+   "serve": "só trabalho de carpinteiro; bom presente",
+   "compra": "carpinteiro",
+   "reconhece": "dono, pelo ferro",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Ancinho",
+   "kg": 1.5,
+   "prata": 4.0,
+   "serve": "serviço de feno pago por dia",
+   "compra": "camponês",
+   "reconhece": "ninguém",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Tesoura",
+   "kg": 0.3,
+   "prata": 12.0,
+   "serve": "corta pano em curativo sem perda",
+   "compra": "costureira",
+   "reconhece": "dono, pelo som",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Anzol e linha",
+   "kg": 0.05,
+   "prata": 2.0,
+   "serve": "pesca de margem",
+   "compra": "pescador",
+   "reconhece": "ninguém",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Rede de pesca",
+   "kg": 3.5,
+   "prata": 28.0,
+   "serve": "pesca de barco: dez vezes o anzol",
+   "compra": "pescador",
+   "reconhece": "toda Salmoura: cada família tem o seu nó",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Armadilha de caça",
+   "kg": 1.6,
+   "prata": 20.0,
+   "serve": "prende bicho, e pé de gente",
+   "compra": "mateiro",
+   "reconhece": "quem a armou",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Alicate",
+   "kg": 0.5,
+   "prata": 11.0,
+   "serve": "tira prego, flecha e dente",
+   "compra": "ferreiro",
+   "reconhece": "ninguém",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Lima",
+   "kg": 0.2,
+   "prata": 8.0,
+   "serve": "corta grade fina em uma noite, ruído 1",
+   "compra": "ferreiro",
+   "reconhece": "ninguém",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Balança de mercado",
+   "kg": 2.2,
+   "prata": 60.0,
+   "serve": "mostra o peso certo: vendedor não engana",
+   "compra": "mercador",
+   "reconhece": "guilda de Aurelia, pela aferição",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Pesos de chumbo",
+   "kg": 1.8,
+   "prata": 10.0,
+   "serve": "sem eles a balança não serve; o oco prova fraude",
+   "compra": "mercador",
+   "reconhece": "guilda de Aurelia",
+   "categoria": "Ferramentas"
+  },
+  {
+   "nome": "Tigela",
+   "kg": 0.3,
+   "prata": 1.0,
+   "serve": "come-se sopa sem taverna",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Prato de madeira",
+   "kg": 0.3,
+   "prata": 1.0,
+   "serve": "mesa posta: come-se junto",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Prato de estanho",
+   "kg": 0.5,
+   "prata": 6.0,
+   "serve": "derrete em remendo de caneca e fivela",
+   "compra": "latoeiro",
+   "reconhece": "dono, pela marca",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Copo de chifre",
+   "kg": 0.15,
+   "prata": 4.0,
+   "serve": "bebe-se em Hrafnvik como convidado",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Colher de osso",
+   "kg": 0.03,
+   "prata": 1.0,
+   "serve": "come-se quente sem perder tempo",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Faca de mesa",
+   "kg": 0.1,
+   "prata": 2.0,
+   "serve": "corta comida; não é arma",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Panela de ferro",
+   "kg": 3.2,
+   "prata": 16.0,
+   "serve": "sopa e água fervida em qualquer fogo",
+   "compra": "feirante",
+   "reconhece": "dona da casa",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Frigideira",
+   "kg": 1.8,
+   "prata": 10.0,
+   "serve": "carne e ovo no fogo; bate como porrete",
+   "compra": "feirante",
+   "reconhece": "dona da casa",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Chaleira",
+   "kg": 1.1,
+   "prata": 13.0,
+   "serve": "ferve água e chá depressa; apita, ruído 2",
+   "compra": "feirante",
+   "reconhece": "dona da casa",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Vassoura",
+   "kg": 0.9,
+   "prata": 2.0,
+   "serve": "serviço de casa por pouso",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Balde",
+   "kg": 1.4,
+   "prata": 4.0,
+   "serve": "água para o fogo, o banho e o bicho",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Barril",
+   "kg": 18.0,
+   "prata": 9.0,
+   "serve": "guarda; cabe uma pessoa agachada",
+   "compra": "taverneiro",
+   "reconhece": "dono, pelo ferro em brasa",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Saco de grão",
+   "kg": 12.0,
+   "prata": 8.0,
+   "serve": "farinha no moinho; a pé, cansa",
+   "compra": "moleiro",
+   "reconhece": "moleiro, pelo carimbo",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Cesta de vime",
+   "kg": 0.7,
+   "prata": 3.0,
+   "serve": "colheita sem amassar",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Cadeira entalhada",
+   "kg": 6.0,
+   "prata": 30.0,
+   "serve": "mobília de casa própria",
+   "compra": "mercador",
+   "reconhece": "família da Derradeira",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Banco",
+   "kg": 4.0,
+   "prata": 4.0,
+   "serve": "mobília; segura porta",
+   "compra": "taverneiro",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Cama de palha",
+   "kg": 7.0,
+   "prata": 6.0,
+   "serve": "dorme-se pior que em cama, melhor que no chão",
+   "compra": "ninguém",
+   "reconhece": "ninguém",
+   "categoria": "Casa e mesa"
+  },
+  {
+   "nome": "Livro encadernado",
+   "kg": 1.6,
+   "prata": 45.0,
+   "serve": "lê-se; conta parte da história de um lugar",
+   "compra": "mercador de Aurelia",
+   "reconhece": "dono, pelo nome na guarda",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Livro de contas",
+   "kg": 1.2,
+   "prata": 5.0,
+   "serve": "prova dívida e fraude; o devedor paga para sumir com ele",
+   "compra": "cobrador",
+   "reconhece": "dono, na hora",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Carta selada",
+   "kg": 0.03,
+   "prata": 1.0,
+   "serve": "entrega paga; aberta, sabe-se o que não devia",
+   "compra": "destinatário",
+   "reconhece": "quem a mandou, pelo selo",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Mapa à mão",
+   "kg": 0.05,
+   "prata": 12.0,
+   "serve": "marca lugares no mapa, com erro de verdade",
+   "compra": "andarilho",
+   "reconhece": "ninguém",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Diário de viagem",
+   "kg": 0.4,
+   "prata": 3.0,
+   "serve": "pista de um desaparecido",
+   "compra": "parente do dono",
+   "reconhece": "parente do dono",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Lista de dívidas",
+   "kg": 0.05,
+   "prata": 1.0,
+   "serve": "diz quem deve a quem na vila",
+   "compra": "taverneiro",
+   "reconhece": "taverneiro",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Salvo-conduto",
+   "kg": 0.03,
+   "prata": 35.0,
+   "serve": "passa portão sem revista; vale para um nome só",
+   "compra": "contrabandista",
+   "reconhece": "guarda, se o nome não bater",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Contrato de guilda",
+   "kg": 0.05,
+   "prata": "não se vende",
+   "serve": "serviço pago com prazo e multa",
+   "compra": "ninguém",
+   "reconhece": "guilda",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Pena e tinteiro",
+   "kg": 0.3,
+   "prata": 9.0,
+   "serve": "anota no mapa e escreve carta",
+   "compra": "escriba",
+   "reconhece": "ninguém",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Pergaminho em branco",
+   "kg": 0.05,
+   "prata": 8.0,
+   "serve": "sem ele não se copia mapa nem carta",
+   "compra": "escriba",
+   "reconhece": "ninguém",
+   "categoria": "Escrita e papel"
+  },
+  {
+   "nome": "Chave de ferro",
+   "kg": 0.35,
+   "prata": "não se vende",
+   "serve": "abre uma porta conhecida",
+   "compra": "ninguém",
+   "reconhece": "dono da porta",
+   "categoria": "Chaves"
+  },
+  {
+   "nome": "Chave de cofre",
+   "kg": 0.15,
+   "prata": "não se vende",
+   "serve": "só abre junto da outra metade",
+   "compra": "receptador",
+   "reconhece": "dono do cofre",
+   "categoria": "Chaves"
+  },
+  {
+   "nome": "Chave enferrujada",
+   "kg": 0.1,
+   "prata": 1.0,
+   "serve": "quebra na segunda volta; a porta se procura",
+   "compra": "ferreiro",
+   "reconhece": "ninguém",
+   "categoria": "Chaves"
+  },
+  {
+   "nome": "Gazuas",
+   "kg": 0.2,
+   "prata": 40.0,
+   "serve": "abre fechadura simples no escuro, ruído 1",
+   "compra": "receptador",
+   "reconhece": "guarda: tê-las já é culpa",
+   "categoria": "Chaves"
+  },
+  {
+   "nome": "Cadeado",
+   "kg": 0.8,
+   "prata": 15.0,
+   "serve": "tranca baú e porta próprios",
+   "compra": "ferreiro",
+   "reconhece": "ferreiro, pelo número",
+   "categoria": "Chaves"
+  },
+  {
+   "nome": "Ferrolho",
+   "kg": 1.1,
+   "prata": 7.0,
+   "serve": "tranca por dentro onde se dorme",
+   "compra": "ferreiro",
+   "reconhece": "ninguém",
+   "categoria": "Chaves"
+  },
+  {
+   "nome": "Moedas de prata",
+   "kg": 0.006,
+   "prata": 1.0,
+   "serve": "dinheiro; de 20 em diante, tilinta: ruído 1",
+   "compra": "todos",
+   "reconhece": "ninguém",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Prata falsa",
+   "kg": 0.005,
+   "prata": 0.0,
+   "serve": "passa com quem tem pressa; descoberta, fecha a loja",
+   "compra": "receptador",
+   "reconhece": "mercador, pelo som",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Pepita",
+   "kg": 0.02,
+   "prata": 50.0,
+   "serve": "vale por peso, sem dono",
+   "compra": "ourives",
+   "reconhece": "ninguém",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Barra de ferro",
+   "kg": 5.0,
+   "prata": 24.0,
+   "serve": "matéria de ferreiro",
+   "compra": "ferreiro",
+   "reconhece": "forja de Ferrugal, pelo número",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Lingote de prata",
+   "kg": 1.0,
+   "prata": 160.0,
+   "serve": "guarda valor em pouco lugar",
+   "compra": "ourives",
+   "reconhece": "guilda de Aurelia, pelos sinetes",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Sal em bloco",
+   "kg": 2.0,
+   "prata": 10.0,
+   "serve": "salga dez peças de carne",
+   "compra": "açougueiro",
+   "reconhece": "ninguém",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Especiaria",
+   "kg": 0.1,
+   "prata": 36.0,
+   "serve": "presente e comércio; esconde comida passada",
+   "compra": "cozinheiro de casa rica",
+   "reconhece": "ninguém",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Tecido enrolado",
+   "kg": 4.0,
+   "prata": 55.0,
+   "serve": "matéria de costureira",
+   "compra": "costureira",
+   "reconhece": "mercador, pela tinta",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Couro curtido",
+   "kg": 3.0,
+   "prata": 30.0,
+   "serve": "matéria de curtidor e sapateiro",
+   "compra": "curtidor",
+   "reconhece": "ninguém",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Marfim",
+   "kg": 1.5,
+   "prata": 120.0,
+   "serve": "valor grande, comprador raro",
+   "compra": "ourives",
+   "reconhece": "caravana",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Âmbar",
+   "kg": 0.05,
+   "prata": 40.0,
+   "serve": "joia; esfregado, puxa palha",
+   "compra": "ourives",
+   "reconhece": "ninguém",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Pérola de Salmoura",
+   "kg": 0.005,
+   "prata": 90.0,
+   "serve": "valor que cabe na boca",
+   "compra": "ourives",
+   "reconhece": "mergulhador, se for a grande",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Pedras preciosas",
+   "kg": 0.01,
+   "prata": 85.0,
+   "serve": "bruta vale um terço; lapidada, o preço cheio",
+   "compra": "ourives",
+   "reconhece": "dono, se lapidada",
+   "categoria": "Valor e comércio"
+  },
+  {
+   "nome": "Minério de ferro",
+   "kg": 4.0,
+   "prata": 5.0,
+   "serve": "fundido, dá uma barra a cada três",
+   "compra": "ferreiro",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Carvão vegetal",
+   "kg": 3.0,
+   "prata": 4.0,
+   "serve": "forja e cozinha sem fumaça",
+   "compra": "ferreiro",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Madeira nobre",
+   "kg": 9.0,
+   "prata": 34.0,
+   "serve": "móvel e cabo de arma fina",
+   "compra": "carpinteiro",
+   "reconhece": "serraria, pela marca",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Tábua",
+   "kg": 5.0,
+   "prata": 5.0,
+   "serve": "conserto de porta, barco e escudo",
+   "compra": "carpinteiro",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Couro cru",
+   "kg": 5.0,
+   "prata": 9.0,
+   "serve": "curtido, dobra de preço; em 3 dias, apodrece",
+   "compra": "curtidor",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Osso",
+   "kg": 0.6,
+   "prata": 1.0,
+   "serve": "agulha, cabo, cola",
+   "compra": "artesão",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Chifre",
+   "kg": 0.5,
+   "prata": 3.0,
+   "serve": "copo, pente e buzina",
+   "compra": "artesão",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Dente de fera",
+   "kg": 0.05,
+   "prata": 4.0,
+   "serve": "prova de caça paga por cabeça",
+   "compra": "caçador",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Pena",
+   "kg": 0.01,
+   "prata": 1.0,
+   "serve": "flecha e escrita",
+   "compra": "arqueiro",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Lã fiada",
+   "kg": 0.4,
+   "prata": 6.0,
+   "serve": "roupa e remendo quente",
+   "compra": "costureira",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Linho",
+   "kg": 0.8,
+   "prata": 8.0,
+   "serve": "camisa, curativo e corda fina",
+   "compra": "costureira",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Vidro",
+   "kg": 1.0,
+   "prata": 20.0,
+   "serve": "janela e frasco; o caco corta",
+   "compra": "vidreiro",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Cerâmica",
+   "kg": 1.3,
+   "prata": 9.0,
+   "serve": "guarda óleo e grão; quebra na queda, ruído 2",
+   "compra": "feirante",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Resina e alcatrão",
+   "kg": 0.7,
+   "prata": 5.0,
+   "serve": "tocha, barco e bota; pega fogo fácil",
+   "compra": "carpinteiro de barco",
+   "reconhece": "ninguém",
+   "categoria": "Materiais de ofício"
+  },
+  {
+   "nome": "Rosário de madeira",
+   "kg": 0.05,
+   "prata": 3.0,
+   "serve": "a Derradeira recebe melhor quem reza",
+   "compra": "devoto",
+   "reconhece": "família do morto",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Ícone pintado",
+   "kg": 1.1,
+   "prata": 26.0,
+   "serve": "devolvido à capela, abre a sacristia",
+   "compra": "sacristão",
+   "reconhece": "capela",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Vela votiva",
+   "kg": 0.1,
+   "prata": 2.0,
+   "serve": "acesa por um morto, a família dele agradece",
+   "compra": "sacristão",
+   "reconhece": "ninguém",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Incenso",
+   "kg": 0.1,
+   "prata": 15.0,
+   "serve": "cobre cheiro de cova e de quem se esconde",
+   "compra": "sacristão",
+   "reconhece": "ninguém",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Sino de mão",
+   "kg": 0.6,
+   "prata": 18.0,
+   "serve": "chama ajuda e chama perigo: ruído 3",
+   "compra": "coveiro",
+   "reconhece": "coveiro",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Mortalha",
+   "kg": 0.9,
+   "prata": 10.0,
+   "serve": "enterra-se um corpo como se deve",
+   "compra": "coveiro",
+   "reconhece": "família, pelo nome bordado",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Urna funerária",
+   "kg": 3.0,
+   "prata": 22.0,
+   "serve": "leva cinza a quem a espera",
+   "compra": "ninguém",
+   "reconhece": "família do morto",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Relicário",
+   "kg": 0.8,
+   "prata": 45.0,
+   "serve": "devolvido, vale mais que vendido",
+   "compra": "receptador",
+   "reconhece": "a casa inteira, em Hrafnvik",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Moeda para o morto",
+   "kg": 0.006,
+   "prata": 0.0,
+   "serve": "posta no olho do morto; na loja, não passa",
+   "compra": "ninguém",
+   "reconhece": "coveiro",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Pá pequena de cova",
+   "kg": 0.6,
+   "prata": 5.0,
+   "serve": "enterra pequeno e desenterra escondido",
+   "compra": "coveiro",
+   "reconhece": "coveiro",
+   "categoria": "Religioso e funerário"
+  },
+  {
+   "nome": "Pente de osso",
+   "kg": 0.04,
+   "prata": 3.0,
+   "serve": "aparência em ordem: casa rica abre a porta",
+   "compra": "feirante",
+   "reconhece": "dona",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Espelho de bronze",
+   "kg": 0.5,
+   "prata": 24.0,
+   "serve": "vê-se depois da esquina",
+   "compra": "dama",
+   "reconhece": "dona",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Navalha",
+   "kg": 0.1,
+   "prata": 9.0,
+   "serve": "corta barba, corda e bolsa",
+   "compra": "barbeiro",
+   "reconhece": "barbeiro",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Tesourinha",
+   "kg": 0.05,
+   "prata": 11.0,
+   "serve": "costura fina e linha de sutura",
+   "compra": "costureira",
+   "reconhece": "dona: foi presente",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Brinquedo de madeira",
+   "kg": 0.4,
+   "prata": 2.0,
+   "serve": "devolvido, uma criança passa a contar o que vê",
+   "compra": "ninguém",
+   "reconhece": "criança",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Boneca de pano",
+   "kg": 0.2,
+   "prata": 1.0,
+   "serve": "pista de quem fugiu com pressa",
+   "compra": "ninguém",
+   "reconhece": "criança",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Carta de amor",
+   "kg": 0.02,
+   "prata": 0.0,
+   "serve": "segredo que se guarda, entrega ou cobra",
+   "compra": "quem a escreveu",
+   "reconhece": "quem a escreveu",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Medalhão com cabelo",
+   "kg": 0.05,
+   "prata": 30.0,
+   "serve": "prova de parentesco",
+   "compra": "ourives",
+   "reconhece": "a família",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Dado viciado",
+   "kg": 0.01,
+   "prata": 4.0,
+   "serve": "ganha na taverna até alguém notar",
+   "compra": "jogador",
+   "reconhece": "jogador que já perdeu",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Baralho gasto",
+   "kg": 0.1,
+   "prata": 3.0,
+   "serve": "passa a noite e solta conversa",
+   "compra": "taverneiro",
+   "reconhece": "ninguém",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Flauta de osso",
+   "kg": 0.08,
+   "prata": 7.0,
+   "serve": "toca-se por pouso em Hrafnvik",
+   "compra": "músico",
+   "reconhece": "ninguém",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Alaúde desafinado",
+   "kg": 1.3,
+   "prata": 35.0,
+   "serve": "toca-se por prata, depois de afinar",
+   "compra": "músico",
+   "reconhece": "músico",
+   "categoria": "Pessoal"
+  },
+  {
+   "nome": "Fóssil",
+   "kg": 1.4,
+   "prata": 12.0,
+   "serve": "um estudioso de Aurelia paga por pista do lugar",
+   "compra": "estudioso",
+   "reconhece": "ninguém",
+   "categoria": "Estranho"
+  },
+  {
+   "nome": "Pedra que canta",
+   "kg": 0.9,
+   "prata": 6.0,
+   "serve": "ao vento, dá nota: mostra de onde ele vem",
+   "compra": "estudioso",
+   "reconhece": "ninguém",
+   "categoria": "Estranho"
+  },
+  {
+   "nome": "Osso grande demais",
+   "kg": 6.0,
+   "prata": 15.0,
+   "serve": "prova de que há algo no mar",
+   "compra": "estudioso",
+   "reconhece": "gente de Hrafnvik, que não gosta",
+   "categoria": "Estranho"
+  },
+  {
+   "nome": "Fragmento que não aquece",
+   "kg": 0.3,
+   "prata": 40.0,
+   "serve": "nenhum ofício o trabalha; ninguém sabe por quê",
+   "compra": "estudioso",
+   "reconhece": "ninguém",
+   "categoria": "Estranho"
+  },
+  {
+   "nome": "Concha de outro mar",
+   "kg": 0.2,
+   "prata": 9.0,
+   "serve": "prova de que ali houve água",
+   "compra": "estudioso",
+   "reconhece": "ninguém",
+   "categoria": "Estranho"
+  }
+ ]
+}
