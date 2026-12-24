@@ -1,0 +1,42 @@
+/* O metal do logo Barathrum, do frio ao incandescente. A forma vem dos arquivos do jogo (branco.svg e brasa.png). calor 0: ferro frio; 1: em brasa viva. O lago entra como luz: o quadro dele, desfocado, é o que o ferro reflete, e a fogueira ilumina as letras do lado dela. */
+const VS=`#version 300 es
+in vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`,FS=`#version 300 es
+precision highp float;out vec4 o;uniform sampler2D F,V,E;uniform vec2 R,C,G;uniform float K,T,Q,A,L,B;/* tela; centro e escala do logo; tempo; calor; opacidade; quanto do lago; pancada */
+float h(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453);}float n(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}float fb(vec2 q){return n(q)*.52+n(q*2.03+7.1)*.27+n(q*4.1+3.7)*.14+n(q*8.3+1.3)*.07;}
+vec4 fe(vec2 u){return all(greaterThan(u,vec2(0.)))&&all(lessThan(u,vec2(1.)))?texture(F,u):vec4(0.);}
+float re(vec2 u){vec3 c=textureLod(F,u,1.).rgb;return dot(c,vec3(0.,.25,.77));}float ma(vec2 u,float l){return all(greaterThan(u,vec2(0.)))&&all(lessThan(u,vec2(1.)))?textureLod(V,u,l).r:0.;}
+/* cor do aço pelo calor: cereja, laranja, amarelo, quase branco */
+vec3 aco(float k){vec3 c=vec3(.10,.004,0.)*smoothstep(.16,.36,k);c=mix(c,vec3(.52,.030,.003),smoothstep(.30,.52,k));c=mix(c,vec3(1.25,.17,.012),smoothstep(.50,.74,k));c=mix(c,vec3(2.0,.44,.035),smoothstep(.72,.96,k));c=mix(c,vec3(3.2,1.30,.22),smoothstep(.96,1.22,k));c=mix(c,vec3(4.4,2.9,1.1),smoothstep(1.20,1.42,k));return c;}
+vec3 ac(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+void main(){vec2 s=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),u=(s-C)/K/vec2(1.,.28846)+.5,p=vec2(u.x*3.467,u.y);vec2 sv=s/R;float m=ma(u,0.);
+ float q=fe(u).a>0.?clamp(((texture(F,u).r-texture(F,u).b)-.14)*1.5,0.,1.)*m:0.;
+ /* calor em cada ponto: começa nas rachas e embaixo, sobe pelas letras, mancha como aço de forja */
+ float man=fb(p*vec2(2.1,2.7)+vec2(0.,-T*.05)),loc=Q*1.28-.34*(1.-q)*(1.-Q*.75)-.40*(1.-u.y)*(1.-Q*.72)+(man-.5)*(.42+.26*Q)-.02;loc*=smoothstep(0.,.10,Q);
+ float vivo=.5+.5*sin(T*1.3+p.x*2.1+4.*n(vec2(p.x*.9,T*.2)));loc+=(.05*vivo+.30*q)*smoothstep(.1,.6,Q)+B*.16*(.4+.6*u.y);
+ vec3 r=vec3(0.);float al=0.;
+ if(m>.002){float l=re(u),e=.0016;vec2 gr=vec2(re(u+vec2(e,0.))-re(u-vec2(e,0.)),re(u+vec2(0.,e*3.467))-re(u-vec2(0.,e*3.467)));vec3 N=normalize(vec3(-gr*2.6,1.));
+  /* ferro frio: o relevo do original. No preto, só a luz da forja; no lago, a luz do lago */
+  vec3 forja=vec3(1.,.96,.92)*(.80+.25*N.y)+vec3(1.,.38,.10)*B*1.5*max(0.,.35+N.y);
+  /* refração: cada letra puxa um pedaço do lago conforme a inclinação do ferro, com as cores levemente separadas */
+  vec2 de=vec2(N.x*.26,N.y*.46),eo=vec2(sv.x,sv.y*.75+.12);vec3 env=vec3(textureLod(E,clamp(eo+de*.86,.01,.99),2.6).r,textureLod(E,clamp(eo+de,.01,.99),2.6).g,textureLod(E,clamp(eo+de*1.14,.01,.99),2.6).b);env=pow(env,vec3(2.2));vec3 am=textureLod(E,vec2(sv.x,.36),5.).rgb;am=pow(am,vec3(2.2));
+  /* a água devolve luz tremida nas faces de baixo */
+  vec3 ag2=pow(textureLod(E,vec2(clamp(sv.x+N.x*.1,.01,.99),.60),3.).rgb,vec3(2.2));float ca=pow(1.-abs(2.*fb(vec2(p.x*4.2+T*.13,p.y*2.6-T*.24))-1.),6.)+.6*pow(1.-abs(2.*fb(vec2(p.x*7.-T*.10,p.y*4.4-T*.31)+9.)-1.),7.);
+  float baixo=smoothstep(-.10,.55,N.y+.35*(u.y-.35));
+  vec3 ls=(am*2.4*(.55-.45*N.y)+env*vec3(5.6,6.4,7.4)*smoothstep(.10,.75,l)+env*env*26.*pow(l,2.)+ag2*vec3(4.2,5.6,6.2)*ca*baixo);
+  vec2 d=(G-s)/R.y;float dg=length(d),tr=.82+.13*sin(T*9.1)+.05*sin(T*23.7);vec3 fg=vec3(1.,.36,.09)*tr*max(0.,.30+dot(N.xy,normalize(d))*1.5)*exp(-dg*2.6)*4.2;
+  float cl=pow(l,1.55);vec3 metal=cl*mix(forja,ls+fg,L)*1.15;
+  /* carepa: crosta escura que racha quando o aço esquenta */
+  float cr=smoothstep(.50,.66,fb(p*vec2(9.,11.)+3.))*(1.-smoothstep(1.05,1.35,loc))*.72;float bri=.16+1.55*pow(l,1.35)+.50*q;vec3 em=aco(loc)*bri*(1.-cr);
+  float borda=1.-smoothstep(.55,.98,ma(u,2.4));em*=1.-.45*borda;/* a borda esfria primeiro */
+  /* o que o lago devolve continua por cima do brilho: céu frio nos chanfros de cima, fogueira do lado dela */
+  float cima=smoothstep(.02,.45,-N.y),lum=smoothstep(.12,.75,l);r=metal*(1.-smoothstep(.45,1.05,loc)*.60)+em*(1.-L*.42*cima)+L*lum*(env*(.5+7.5*cima)+am*1.1*cima+fg*.50);r=ac(r*1.05);al=m;}
+ /* clarão no ar e luz do logo na água */
+ float b1=ma(u,4.2),b2=ma((u-.5)*.86+.5,6.4)+ma((u-.5)*.62+.5,7.2)*.6,qh=smoothstep(.28,1.05,Q+B*.25);vec3 ha=aco(.50+.30*Q)*(b1*.30+b2*.20)*qh*(1.-m)*(.86+.14*vivo);ha.g*=1.25;
+ float ag=smoothstep(.575,.66,sv.y)*(1.-smoothstep(.76,.87,sv.y)),lx=exp(-pow((sv.x-C.x/R.x)*3.4,2.)),pe=(sv.y-.55)*3.,ond=smoothstep(.52,.86,n(vec2(sv.x*90./(.5+pe)+sin(T*.6+sv.y*60.)*.6,sv.y*520./(.6+pe)-T*1.1)));vec3 agua=vec3(1.,.34,.07)*ag*lx*(ond*.85+.12)*qh*L*.11;
+ r=r*al+ha+agua*(1.-al);al=max(al,clamp(dot(ha,vec3(.62)),0.,.72));r+=(h(s+fract(T)*61.)-.5)*.006*step(.01,al);o=vec4(max(r,0.)*A,al*A);}`;
+const img=async u=>{const i=new Image();i.src=u;await i.decode();return i;};
+export async function metal(cv){const gl=cv.getContext('webgl2',{alpha:true,premultipliedAlpha:true,antialias:false,preserveDrawingBuffer:true}),pr=gl.createProgram();for(const[k,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(o));gl.attachShader(pr,o);}gl.linkProgram(pr);gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
+ const T='../../assets/telas/logo/',a=await img(T+'brasa.png'),b=await img(T+'branco.svg'),tx=[],poe=(i,n,c)=>{gl.activeTexture(gl.TEXTURE0+i);if(!tx[i]){tx[i]=gl.createTexture();gl.uniform1i(gl.getUniformLocation(pr,n),i);}gl.bindTexture(gl.TEXTURE_2D,tx[i]);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);for(const w of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,w,gl.CLAMP_TO_EDGE);};
+ const tela=(w,h,i,fundo)=>{const c=new OffscreenCanvas(w,h),g=c.getContext('2d');if(fundo){g.fillStyle='#000';g.fillRect(0,0,w,h);}g.imageSmoothingQuality='high';g.drawImage(i,0,0,w,h);return c;};poe(0,'F',tela(2288,660,a));poe(1,'V',tela(2288,660,b,1));const lago=new OffscreenCanvas(256,160),lg=lago.getContext('2d');lg.fillRect(0,0,256,160);poe(2,'E',lago);
+ const U=n=>gl.getUniformLocation(pr,n);return{ambiente(c){lg.drawImage(c,0,0,256,160);poe(2,'E',lago);},desenha({cx,cy,larg,t,calor,op=1,lago=0,golpe=0,fogo=[.795,.49]}){const w=cv.width,h=cv.height;gl.viewport(0,0,w,h);gl.uniform2f(U('R'),w,h);gl.uniform2f(U('C'),cx,cy);gl.uniform2f(U('G'),fogo[0]*w,fogo[1]*h);for(const[k,v]of Object.entries({K:larg,T:t,Q:calor,A:op,L:lago,B:golpe}))gl.uniform1f(U(k),v);gl.drawArrays(gl.TRIANGLES,0,3);}};}

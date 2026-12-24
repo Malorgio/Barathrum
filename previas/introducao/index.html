@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang=pt-BR><meta charset=utf8><meta name=viewport content="width=device-width,viewport-fit=cover"><title>Barathrum: introdução completa</title><link rel=stylesheet href=../lago-da-revelacao/fontes.css>
+<style>
+/* Prévia da introdução inteira, fora do jogo. O logo já vem dentro dos vídeos; o menu é vivo. */
+html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default}body{font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}
+video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;object-position:50% 20%;opacity:0}video.v{opacity:1}#lago{transition:opacity .5s linear}
+#po{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}iframe{position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:4;background:#000}
+.menu{position:fixed;z-index:3;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s;text-align:center}.menu.v{opacity:1;visibility:visible;transition:opacity 1s}.menu.ja{transition:opacity .35s}
+.i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:#b9b0a0;font:400 2.75vh/1 Alegreya,serif;padding:1.18vh 0;cursor:pointer;outline:0;white-space:nowrap;text-shadow:0 .1vh .3vh #000,0 0 .9vh rgba(0,0,0,.85),0 0 2vh rgba(0,0,0,.6);transition:color .18s}
+.i::before{content:'';position:absolute;inset:0 -9vh;z-index:-1;background:radial-gradient(ellipse 50% 90% at 50% 100%,rgba(74,16,8,.62),rgba(52,12,8,.26) 52%,transparent 100%);opacity:0;transition:opacity .22s}
+.i::after{content:'';position:absolute;left:-7vh;right:-7vh;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(206,66,36,.85) 50%,transparent);opacity:0;transition:opacity .22s}
+.i.f{color:#fff3dc}.i.f::before,.i.f::after{opacity:1}.i small{display:block;font:italic 400 1.85vh/1 Alegreya,serif;color:#b7ab95;margin-top:.7vh}
+/* sem linha acesa: o foco volta a ser a faixa de luz aprovada, e a letra cresce */
+.i{font-size:3.5vh;color:#d6cdbc;text-shadow:0 .1vh .5vh #000,0 0 1.6vh rgba(0,0,0,.8)}.i::before{background:linear-gradient(90deg,transparent,rgba(236,205,150,.22) 50%,transparent)}.i::after{background:linear-gradient(90deg,transparent,rgba(226,208,172,.45) 50%,transparent)}.i small{font-size:1.9vh}
+.linha .menu{display:flex;width:auto;left:7vw;right:7vw;transform:none;bottom:7vh;justify-content:space-between;align-items:flex-start}.linha .i{width:auto;padding:1.3vh 1.2vw}.linha .i::before,.linha .i::after{left:-1.4vw;right:-1.4vw}
+.linha .i::before{background:radial-gradient(ellipse 50% 60% at 50% 55%,rgba(236,205,150,.26),transparent)}
+
+.linha .menu{position:fixed}.i.ap::before{opacity:.35!important}
+/* a mesa de prova: não faz parte da introdução */
+#mesa{position:fixed;inset:0;z-index:6;display:grid;place-content:center;justify-items:center;gap:1.1vh;transition:opacity .4s}#mesa.fora{opacity:0;pointer-events:none}#mesa p{margin:0 0 2.4vh;color:#a99f8c;font-style:italic;text-align:center}#mesa .i{width:auto;padding:1.1vh 3vw;font-size:3vh}
+@media (max-height:500px){.i{font-size:max(3.5vh,15px)}.i small{font-size:max(1.9vh,10px)}.linha .menu{left:4vw;right:4vw}}
+@media (prefers-reduced-motion:reduce){.menu,.menu.v{transition:none}}
+</style><body class=linha>
+<video id=lago muted loop playsinline preload=auto src=filme/pronto/lago.mp4></video><video id=intro muted playsinline preload=auto src=filme/pronto/intro.mp4></video>
+<nav class=menu id=menu aria-label="Menu principal"><button class="i f" data-a=continuar>Continuar<small>Aldermere, dia 12</small></button><button class=i data-a=novo>Novo jogo</button><button class=i data-a=tela>Comandos</button><button class=i data-a=tela>Configurações</button><button class=i data-a=tela>Quem fez</button><button class=i data-a=sair>Sair</button></nav>
+<canvas id=po width=384 height=240></canvas>
+<div id=mesa><p>Prévia da introdução. Esta tela não faz parte do jogo.<br>Esc volta para cá.</p><button class="i f" data-m=inteira data-j=0>Primeira vez</button><button class=i data-m=inteira data-j=1>Já vista: qualquer tecla pula</button><button class=i data-m=tambor data-j=1>Só tambor</button><button class=i data-m=muda data-j=1>Sem música</button></div>
+<script>
+const $=i=>document.getElementById(i),intro=$('intro'),lago=$('lago'),menu=$('menu'),mesa=$('mesa'),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+/* tempos em segundos. O laço da música recomeça num ponto em que as duas voltas são idênticas */
+const T={menu:17.2,ambiente:37.2,lA:48,lB:105.6,agua:13.2};
+let E='mesa',modo='inteira',vista=false,inicio=0;/* mesa, intro, menu, saindo, fora */
+/* ---------- som: tudo gravado ---------- */
+let zero=0,ac=null,mus,agua,ui,fonte=null,ganho=null,camas=[];const B={},ARQ={inteira:'filme/pronto/musica.m4a',tambor:'filme/pronto/tambor.m4a',margem:'../../assets/sons/margem.m4a',vento:'../lago-da-revelacao/sons/pinho1.m4a',tabua:'../../assets/sons/tabua1.m4a',pedra:'filme/pronto/pedra.wav',abafado:'filme/pronto/abafado.wav',final:'filme/pronto/final.wav'};
+const som=async()=>{if(ac)return;ac=new AudioContext({latencyHint:'interactive'});const g=v=>{const x=ac.createGain();x.gain.value=v;x.connect(ac.destination);return x;};mus=g(1);agua=g(0);ui=g(1);await Promise.all(Object.entries(ARQ).map(async([k,u])=>{const r=await fetch(u);if(!r.ok)throw new Error(u);B[k]=await ac.decodeAudioData(await r.arrayBuffer());}));};
+const bip=(k,v,{r=1,lp=0,d=0}={})=>{if(!ac)return;const b=ac.createBufferSource(),e=ac.createGain();b.buffer=B[k];b.playbackRate.value=r*(.985+.03*Math.random());e.gain.value=v;let u=b;if(lp){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;b.connect(f);u=f;}u.connect(e).connect(ui);b.start();if(d){e.gain.setTargetAtTime(0,ac.currentTime+d,.05);b.stop(ac.currentTime+d+.4);}};
+const UI={foco:()=>bip('pedra',.10,{r:.86,lp:2600,d:.09}),confirma:()=>bip('abafado',.42,{r:.92}),volta:()=>bip('tabua',.22,{r:.8,lp:1800}),trava:()=>bip('pedra',.13,{r:.5,lp:900,d:.16}),fim:()=>bip('final',.75,{r:.86})};
+/* a música é um arquivo só: marcha, chegada e laço. Pular troca para o trecho do lago sem cortar */
+const toca=(de,entra)=>{if(fonte){const f=fonte,g=ganho;g.gain.setTargetAtTime(0,ac.currentTime,.22);f.stop(ac.currentTime+1.6);}fonte=ganho=null;if(modo==='muda')return;const b=ac.createBufferSource(),g=ac.createGain();b.buffer=B[modo];b.loop=true;b.loopStart=T.lA;b.loopEnd=T.lB;g.gain.value=entra?0:1;if(entra)g.gain.linearRampToValueAtTime(1,ac.currentTime+entra);b.connect(g).connect(mus);b.start(0,de);fonte=b;ganho=g;zero=ac.currentTime-de;};
+const ar=(v,s)=>{agua.gain.cancelScheduledValues(ac.currentTime);agua.gain.setTargetAtTime(v,ac.currentTime,s);};
+const cama=()=>{if(camas.length)return;for(const[k,v,x]of[['margem',.30,1.2],['vento',.16,3]]){/* cada gravação cruza com ela mesma */const L=B[k].duration-x,um=t=>{const b=ac.createBufferSource(),g=ac.createGain();b.buffer=B[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+x);g.gain.setValueAtTime(v,t+L);g.gain.linearRampToValueAtTime(0,t+L+x);b.connect(g).connect(agua);b.start(t);return t+L;};let p=um(ac.currentTime+.02);camas.push(setInterval(()=>{if(p-ac.currentTime<2)p=um(p);},500));}};
+const cala=s=>{if(fonte){ganho.gain.cancelScheduledValues(ac.currentTime);ganho.gain.setTargetAtTime(0,ac.currentTime,s);const f=fonte;fonte=null;setTimeout(()=>{try{f.stop();}catch(e){}},s*6000);}ar(0,s);};
+/* ---------- fade de pedra: a sombra entra pelas fendas da rocha ---------- */
+const po=$('po'),pg=po.getContext('2d'),PI=pg.createImageData(384,240);let rocha=null;{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=384;c.height=240;const g=c.getContext('2d',{willReadFrequently:true});g.filter='blur(.6px)';g.drawImage(i,0,0,i.width,i.height*.625,0,0,384,240);const d=g.getImageData(0,0,384,240).data,h=[];for(let k=0;k<d.length;k+=4)h.push(d[k]*.3+d[k+1]*.59+d[k+2]*.11);const o=[...h].sort((a,b)=>a-b),a=o[o.length*.03|0],z=o[o.length*.97|0];rocha=Float32Array.from(h,v=>Math.min(1,Math.max(0,(v-a)/(z-a))));};i.src='../../assets/textures/rock_wall_08_diff.jpg';}
+let sombra=0;const pinta=k=>{sombra=k;const d=PI.data;for(let i=0;i<92160;i++){const r=rocha?rocha[i]:.5;d[i*4+3]=255*Math.min(1,Math.max(0,(k*1.55-r)/.55));}pg.putImageData(PI,0,0);};
+const pedra=(para,ms)=>new Promise(f=>{const de=sombra,t0=performance.now();(function q(){const x=Math.min(1,(performance.now()-t0)/ms);pinta(de+(para-de)*(x*x*(3-2*x)));x<1?requestAnimationFrame(q):f();})();});
+/* ---------- a sequência ---------- */
+const pronto=v=>new Promise(r=>v.readyState>=3?r():v.addEventListener('canplay',r,{once:true}));let vez=0;
+async function comeca(m,j){const n=++vez;modo=m;vista=j;E='abrindo';mesa.classList.add('fora');try{await som();await ac.resume();}catch(e){window.ERRO=e.message;console.error('som: '+e.message);}
+ intro.currentTime=0;lago.currentTime=0;await Promise.all([pronto(intro),pronto(lago)]);if(n!==vez)return;intro.className='v';lago.className='';menu.classList.remove('v','ja');foca(0,true);pinta(0);await intro.play();if(n!==vez)return;/* o som entra no instante exato do vídeo */if(ac&&B[modo]||modo==='muda')toca(intro.currentTime,0);inicio=performance.now();E='intro';confere(n);}
+function confere(n){if(n!==vez||E!=='intro')return;const t=intro.currentTime;if(t>=T.agua&&!camas.length){cama();ar(1,2.2);}if(t>=T.menu)menu.classList.add('v');requestAnimationFrame(()=>confere(n));}
+intro.addEventListener('ended',async()=>{if(E!=='intro')return;E='menu';await lago.play();lago.style.transition='none';lago.className='v';lago.requestVideoFrameCallback(()=>{intro.className='';lago.style.transition='';});if(!localStorage.introVista)localStorage.introVista=1;});
+/* pular: o lago cobre em meio segundo, um tambor marca a passagem e a música cruza para o laço */
+async function pula(){if(E!=='intro')return;E='menu';UI.fim();toca(T.ambiente+2.4,1.4);cama();ar(1,.8);lago.style.zIndex=1;await lago.play();lago.className='v';menu.classList.add('ja','v');setTimeout(()=>{intro.pause();intro.className='';lago.style.zIndex='';},560);}
+const NOME={continuar:'../lago-da-revelacao/index.html?modo=andar',novo:'../lago-da-revelacao/index.html?modo=andar&cena=despertar'};
+async function sai(a){E='saindo';UI.fim();menu.classList.remove('v');menu.classList.add('ja');cala(.45);await pedra(1,1400);intro.pause();lago.pause();if(a==='sair'){E='fora';setTimeout(volta,900);return;}const f=document.createElement('iframe');f.src=NOME[a];f.id='jogo';f.allow='autoplay; fullscreen';document.body.append(f);await new Promise(r=>f.onload=r);let k=0;while(!f.contentWindow.PRONTO&&k++<250)await new Promise(r=>setTimeout(r,100));f.focus();f.contentWindow.focus();if(f.contentWindow.ligaSom)f.contentWindow.ligaSom().catch(()=>{});f.contentWindow.addEventListener('keydown',e=>{if(e.code==='Escape')volta();});E='fora';await pedra(0,1600);}
+function volta(){vez++;const f=$('jogo');if(f)f.remove();E='mesa';if(ac)cala(.15);camas.forEach(clearInterval);camas=[];intro.pause();lago.pause();intro.className=lago.className='';menu.classList.remove('v');pinta(0);mesa.classList.remove('fora');}
+/* ---------- foco ---------- */
+const lista=()=>[...(E==='mesa'?mesa:menu).querySelectorAll('.i')],atual=()=>lista().findIndex(e=>e.classList.contains('f'));
+function foca(n,quieto){const L=lista();n=(n+L.length)%L.length;if(L[n].classList.contains('f')){return;}L.forEach((e,j)=>e.classList.toggle('f',j===n));if(!quieto&&E!=='mesa')UI.foco();}
+const aceita=()=>E==='menu'||E==='intro'&&menu.classList.contains('v');
+function escolhe(e){if(E==='mesa'){comeca(e.dataset.m,e.dataset.j==='1');return;}if(!aceita())return;const a=e.dataset.a;if(a==='tela'){/* no jogo abre a tela que já existe */UI.confirma();e.classList.add('ap');setTimeout(()=>e.classList.remove('ap'),160);return;}sai(a);}
+let mx=null,my=0,moveu=false;addEventListener('pointermove',v=>{moveu=mx!==null&&Math.abs(v.screenX-mx)+Math.abs(v.screenY-my)>0;mx=v.screenX;my=v.screenY;},true);
+document.querySelectorAll('.i').forEach(e=>{e.tabIndex=-1;e.onpointermove=v=>{if(!moveu)return;/* mouse parado não rouba o foco */const L=lista(),n=L.indexOf(e);if(n>=0&&(E==='mesa'||aceita()))foca(n);};e.onclick=()=>{if(E==='mesa'||aceita())escolhe(e);};});
+function tecla(c){if(E==='saindo'||E==='abrindo'||E==='fora')return;if(c==='Escape'){if(E!=='mesa'){UI.volta();volta();}return;}
+ if(E==='intro'&&!menu.classList.contains('v')){if(vista)pula();return;}
+ if(['ArrowRight','ArrowDown','Tab'].includes(c))foca(atual()+1);else if(['ArrowLeft','ArrowUp'].includes(c))foca(atual()-1);else if(['Enter','NumpadEnter','Space'].includes(c))escolhe(lista()[atual()]);}
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();tecla(e.code);});addEventListener('pointerdown',()=>{if(E==='intro'&&vista&&!menu.classList.contains('v'))pula();});
+/* controle: direcional e alavanca movem, botão de baixo confirma, o da direita volta; qualquer um pula */
+let pa={};setInterval(()=>{const g=[...navigator.getGamepads()].find(Boolean);if(!g)return;const b=i=>g.buttons[i]&&g.buttons[i].pressed,x=g.axes[0]||0,y=g.axes[1]||0,n={ArrowLeft:b(14)||b(12)||x<-.6||y<-.6,ArrowRight:b(15)||b(13)||x>.6||y>.6,Enter:b(0)||b(9),Escape:b(1)};for(const k in n)if(n[k]&&!pa[k])tecla(k);pa=n;},33);
+document.addEventListener('visibilitychange',()=>{if(ac&&(E==='menu'||E==='intro'))document.hidden?ac.suspend():ac.resume();if(E==='intro')document.hidden?intro.pause():intro.play();});
+window.INTRO={estado:()=>({E,modo,t:+intro.currentTime.toFixed(2),lt:+lago.currentTime.toFixed(2),menu:menu.classList.contains('v'),foco:(lista()[atual()]||{}).textContent,som:ac&&ac.state,desvio:ac?Math.round((ac.currentTime-zero-intro.currentTime)*1000):null}),comeca,tecla};window.PRONTO=1;
+</script>

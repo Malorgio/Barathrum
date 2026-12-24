@@ -135,7 +135,7 @@ Desenho próprio, base em arnês de campanha do século XV. Peso total estimado:
 
 Mortos que andam. Lentos, vazios de vontade, presos ao lugar onde afundaram.
 
-No jogo só na branch `inimigos/estudo`, num charco do Vale Afogado (24/12): Esfarrapado (vida 75, postura 28), Ossada (45 e 15) e Soldado (110 e 45). Detalhes em `previas/inimigos/vazio/LEIA.md`.
+No jogo desde 24/12, num charco do Vale Afogado: Esfarrapado (vida 75, postura 28), Ossada (45 e 15) e Soldado (110 e 45). Detalhes em `previas/inimigos/vazio/LEIA.md`.
 
 | Variante | Altura | Massa | Vida | Postura | Anda / investe | Dano |
 |---|---|---|---|---|---|---|

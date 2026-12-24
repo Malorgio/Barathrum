@@ -102,6 +102,18 @@ Os arquivos foram escolhidos por título, descrição e forma de onda; falta a e
 | sineta | [BELLHand_Ringing Small Hand Bell_HvD_OwSFX](https://freesound.org/people/Hano_van_Dalen/sounds/767307/) | Hano_van_Dalen |
 | fornalha | [Campfire (Position 1)](https://freesound.org/people/SKrafft/sounds/681366/) | SKrafft |
 
+## Introdução e tela de título
+
+Em `assets/telas/intro/`. Música composta para o jogo e montada nota a nota com gravações; nenhum timbre é sintetizado.
+
+| No jogo | Gravação | Autoria | Licença |
+|---|---|---|---|
+| musica, abafado, final | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE): cordas, metais, tímpano, bumbo, tambores, caixa, pratos e gongo | Versilian Studios e Sam Gossner | CC0 1.0 |
+| vento | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP | CC0 1.0 |
+| agua, tabua, pedra | os mesmos `margem`, `tabua` e `picareta` da tabela de sons; a pedra é um golpe só | ver acima | CC0 1.0 |
+
+O logo Malorgio Games foi fornecido por Felipe em 24/12/2026 e está dentro do vídeo `assets/telas/intro.mp4`, sem alteração.
+
 ## Texturas
 
 Todas de [Poly Haven](https://polyhaven.com), licença CC0:

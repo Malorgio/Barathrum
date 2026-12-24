@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 2, Vazios do charco
 
-**Prévia aprovada por Felipe em 24/12.** Está no jogo só na branch `inimigos/estudo`; Felipe aprovou a luta em 24/12, e a `main` espera um sim separado. Desenho próprio. Felipe pediu três corpos diferentes, porque este inimigo vem em bando.
+**Prévia aprovada por Felipe em 24/12.** Felipe aprovou a luta e mandou levar à `main` no mesmo dia. Desenho próprio. Felipe pediu três corpos diferentes, porque este inimigo vem em bando.
 
 ## Abrir
 
@@ -45,9 +45,9 @@ O Mac estava ocupado com tarefas do próprio sistema e com pouca bateria; por is
 
 **Refazer os corpos:** `ferramentas/vazio.py` lê o MakeHuman, as roupas e os ossos do BodyParts3D e grava `vazio/bruto/mh.bin` (fora do git); depois `montar.html` encolhe a pele até o osso, solta o pano e grava em `pronto/`. Fontes e licenças em `docs/CREDITOS.md`.
 
-## No jogo (só na branch `inimigos/estudo`, 24/12)
+## No jogo (na `main` desde 24/12)
 
-Prévia aprovada por Felipe em 24/12. Na `main`, só com um sim separado.
+Prévia aprovada por Felipe em 24/12.
 
 - **Onde:** um charco de uns 20 m no Vale Afogado, a 45 m da estrada de Derradeira a Salmoura pelo brejo (x −3980, z 930), longe da Lagoa da Revelação e da Vila do Nevoeiro. Para abrir direto: `index.html?cena=-3980,939,3.14&auto&hora=11` (com `cena`, nada é salvo).
 - **Como agem:** o Esfarrapado espera deitado na água; a Ossada e o Soldado vagam. Veem a 7 m e ouvem até 14 m, mais longe se quem joga corre ou pisa na água. O barulho da briga acorda os outros. Só o fogo os segura, a 4 m. Não passam de 25 m do charco. A lama tira 40% do passo.
