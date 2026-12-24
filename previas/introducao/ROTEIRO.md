@@ -73,17 +73,17 @@ Conferido: primeira vez, pular, menu, Comandos, Configurações, Quem fez, cria�
 
 ## Rodada 15, em prévia (24/12/2026): logo vivo na sequência inteira
 
-**Logo frio nítido aprovado por Felipe em 24/12.** A prévia em movimento espera o sim dele. Nada no jogo.
+**Logo frio nítido aprovado por Felipe em 24/12.** Felipe viu a prévia em movimento e escolheu **sem a heráldica**. No jogo desde 24/12, na branch: `src/telas/logo.js`.
 
 - **Vídeos sem logo:** `filme/r15/` (fora do commit), mesmos tempos e câmera. O logo é desenhado por cima (`logo-vivo.js` + `metal-r14.js`), do tamanho do vídeo na tela, com o mesmo corte.
 - **Luz do lago:** `luz-do-lago.jpg`, 62 miniaturas, uma por segundo. Serve ao jogo, que não pode ler o vídeo.
 - **Pular:** o logo quente se apaga onde está e volta frio no lugar do menu.
-- **Heráldica, opcional** (`cartela-dupla.html`): entra na segunda martelada, aos 3,6 s. Duração e música não mudam; Malorgio Games fica 2,4 s em vez de 4,8 s. **Falta Felipe decidir.**
+- **Heráldica, opcional** (`cartela-dupla.html`): entra na segunda martelada, aos 3,6 s. Duração e música não mudam; Malorgio Games fica 2,4 s em vez de 4,8 s. **Recusada por Felipe em 24/12; fica só na prévia.**
 - **Custo do logo:** 5,8 ms quente e 4,0 ms frio por quadro, em 2560×1600.
 
 ## Rodada 14, em prévia (24/12/2026): logo frio nítido e heráldica nova
 
-**Espera o sim de Felipe. Nada no jogo.**
+**Logo aprovado; heráldica fora da introdução (rodada 15).**
 
 - **Logo frio** (`metal-r14.js`, `barathrum.html?cam=hoje&menu=linha&nitido`): desenhado na hora, na resolução da tela, com o ferro de 23/12 (`89ka-brasa.js`, antes de `1f50806`). A brasa é a aprovada. Causas da perda: vídeo comprimido, arte de cerca de 1.010 px mostrada em 1.843, e ferro mais escuro que o antigo. Comparação: `imagens/r14-logo-antes-depois.jpg`.
 - **Heráldica** (`heraldica-nova.html`, `heraldica-nova.webp`): arquivo de Felipe sem alteração, 100% dos pontos iguais na conferência. Falta decidir o lugar.
