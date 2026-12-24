@@ -14,14 +14,15 @@ agua:{
   const _co=consume;consume=function(k){if(k!=='water')return _co(k);if(!started||player.dead||V8.fazendo())return;if(player.water<=0)return fe('Vazio. Rio, poço ou taverna.');const c=crua;_co(k);if(c&&mal(c))return;if(c)fe('Bebeu. Tem gosto de pedra e folha.');if(player.water<=0)crua=0;};
   /* beber direto, com a mão ou a caneca */
   const direto=(c)=>V8.faz('bebendo',(player.kit[CAN]||0)>0?1:1.8,()=>{bebe(55);if(!(c&&mal(c)))fe(c?'Bebeu da corrente. Fria até o dente.':'Água funda. Limpa.');});
-  const poco=()=>{if(player.water>=cabe())return player.thirst>=95?fe('Cheio. E você sem sede.'):direto(0);
-    if(crua&&player.water>0){player.water=0;fe('Você derrama a água crua antes.');}enche(0,'Água do poço. Fria demais.');};
-  {const w=interactables.find(i=>i.label==='Encher o cantil no poço');if(w)w.fn=poco;else console.warn('poço da vila sem dono');}
-  const D=V8.derradeira;if(D&&D.K&&D.mundo&&D.K.POCO){const[x,z]=D.mundo(D.K.POCO.u,D.K.POCO.v);addInteract('vila',x,z,2.8,'Tirar água do poço',poco);}else console.warn('poço de Derradeira sem lugar');
+  const poco=f=>{const fala=typeof f==='string'?f:'Água do poço. Fria demais.';if(player.water>=cabe())return player.thirst>=95?fe('Cheio. E você sem sede.'):direto(0);
+    if(crua&&player.water>0){player.water=0;fe('Você derrama a água crua antes.');}enche(0,fala);};
+  {const w=interactables.find(i=>i.label==='Encher o cantil no poço');if(w)w.fn=()=>poco();else console.warn('poço da vila sem dono');}
+  const D=V8.derradeira;if(D&&D.K&&D.mundo&&D.K.POCO){const[x,z]=D.mundo(D.K.POCO.u,D.K.POCO.v);addInteract('vila',x,z,2.8,'Tirar água do poço',()=>poco());}else console.warn('poço de Derradeira sem lugar');
   /* a corrente e o fogo oferecem quando não há outra coisa mais perto */
   const I1={label:'',fn:null},perto=()=>V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,-1.5);
   const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b||!started||player.dead||V8.fazendo())return b;
     if(crua&&player.water>0&&perto()){I1.label='Ferver a água';I1.fn=()=>V8.faz('fervendo a água',(player.kit[CAN]||0)>0?3:6,()=>{if(!perto())return fe('O fogo ficou para trás.');crua=0;fe((player.kit[CAN]||0)>0?'Ferveu na caneca, gole por gole.':'Pedra quente dentro do couro, até borbulhar. Agora presta.');});return I1;}
+    for(const f of V8.agua.fontes){const q=f();if(q)return q;}
     const c=aqui();if(!c)return b;const cheio=player.water>=cabe();if(cheio&&player.thirst>=95)return b;
     I1.label=cheio?'Beber da água':c>1?'Encher com água do charco':'Encher de água';I1.fn=cheio?()=>direto(c):()=>enche(c);return I1;};
   /* comprar não passa do que as vasilhas levam */
@@ -33,5 +34,5 @@ agua:{
   if(LO)for(const[id,k,n]of[['curtidor',ODRE,2],['feirante',ODRE,1],['feirante',CAN,2],['taverneiro',CAN,1]])if(LO[id]&&LO[id][3])LO[id][3].push(['k:'+k,n]);
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),aguaCrua:crua});
   const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);crua=v&&(v.aguaCrua===1||v.aguaCrua===2)?v.aguaCrua:0;V8.agua.odres=player.kit[ODRE]||0;};
-  V8.agua={odres:0,cabe,aqui,poco,enche,crua:v=>v===undefined?crua:(crua=v)};
+  V8.agua={odres:0,fontes:[],bebeDireto:direto,cabe,aqui,poco,enche,crua:v=>v===undefined?crua:(crua=v)};
 }
