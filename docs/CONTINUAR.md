@@ -34,7 +34,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
 
-**Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; fora dela só ficam os sons de Ferrugal, em andamento, e os cinco branches de "Branches que ficaram de fora". As cópias antigas do Mac estão até 530 commits atrás da `main` e não têm nada próprio: não trabalhar nelas. Não foram atualizadas porque o disco tinha 2,8 GB livres.
+**Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; fora dela só ficam os sons de Ferrugal, em andamento, e os cinco branches de "Branches que ficaram de fora". Treze cópias antigas do Mac foram apagadas por ordem de Felipe em 23/12, depois de conferido que todo commit delas está na `main`. Para voltar a uma daquelas frentes, criar cópia nova a partir da `origin/main`.
 
 **Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
 
