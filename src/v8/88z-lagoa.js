@@ -1,0 +1,44 @@
+/* ---------- V8.88z — LAGOA DA REVELAÇÃO: O QUE SE VÊ ----------
+   Água do lago, riacho e poças, junco em pedaços de 24 m que somem ao longe, e a laje da estrada do sal. O chão está em 16r.
+   Píer, ruína e barco entram depois, assados da prévia. Só com ?lagoa=nova. */
+if(V8.lagoa2){
+  const L=V8.lagoa2,{ss,mix,noise}=V8,hyp=Math.hypot,PI=Math.PI,raiz=new THREE.Group();raiz.name='lagoa';raiz.userData.keep=true;scene.add(raiz);
+  let feita=false;const perto=[];
+  const geo=(P,I,N)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);if(N)g.computeVertexNormals();else g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((_,i)=>i%3===1?1:0),3));return g;};
+  const poe=(g,m,o={})=>{const h=new THREE.Mesh(g,m);h.userData.keep=true;h.receiveShadow=true;h.renderOrder=o.ordem||0;h.castShadow=!!o.sombra;raiz.add(h);return h;};
+  const RU='float lh(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5);}float ln_(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(lh(i),lh(i+vec2(1,0)),f.x),mix(lh(i+vec2(0,1)),lh(i+1.),f.x),f.y);}';
+  /* água: escura, com o céu por cima; lentilha só na parada. vL é local, para a conta não perder precisão longe da origem */
+  const agua=(nome,le,op,on)=>{const m=new THREE.MeshStandardMaterial({color:nome==='lago'?0x0d1416:0x14130b,roughness:.09,metalness:0,envMapIntensity:1.15,transparent:true,opacity:op,depthWrite:false,side:THREE.FrontSide});m.userData.v8a=true;
+    m.onBeforeCompile=s=>{s.uniforms.uTc=V8.uTime;s.uniforms.uVe=V8.uWind;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vL;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=position.xz;');
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vL;uniform float uTc,uVe;vec2 lG;float lE;'+RU)
+       .replace('#include <map_fragment>',`{vec2 q=vL;float d=length(vViewPosition),k=${on.toFixed(2)}*(.5+uVe)*mix(1.,.25,smoothstep(20.,160.,d));lG=vec2(ln_(q*.9+uTc*.35)-.5,ln_(q*.9+9.-uTc*.31)-.5)*k+vec2(ln_(q*3.7+uTc*.7)-.5,ln_(q*3.7+4.-uTc*.6)-.5)*k*.5;lE=0.;
+        ${le?`float ma=ln_(q*.75+3.)*.55+ln_(q*2.4)*.30+ln_(q*6.)*.15,c=ln_(q*70.);lE=smoothstep(.565,.625,ma+.05*(c-.5))*smoothstep(.30,.48,c+smoothstep(.58,.70,ma)*.35)*mix(1.,.6,smoothstep(12.,40.,d));diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.030,.040,.013),vec3(.075,.086,.030),ln_(q*48.+2.)),lE);diffuseColor.a=mix(diffuseColor.a,1.,lE);`:''}}`)
+       .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.80,lE);').replace('#include <normal_fragment_maps>','normal=normalize(normal+(viewMatrix*vec4(-lG.x,0.,-lG.y,0.)).xyz*mix(1.,.3,lE));');};m.customProgramCacheKey=()=>'lagoa-'+nome;return m;};
+  /* a face da água olha para o céu: virada para baixo ela refletia o claro do horizonte */
+  const cima=g=>{const p=g.attributes.position,i=g.index.array;for(let k=0;k<i.length;k+=3){const a=i[k],b=i[k+1],c=i[k+2],n=(p.getZ(b)-p.getZ(a))*(p.getX(c)-p.getX(a))-(p.getX(b)-p.getX(a))*(p.getZ(c)-p.getZ(a));if(n<0){i[k+1]=c;i[k+2]=b;}}return g;};
+  const mundo=(x,z)=>[z*-1,x];/* local do lago -> eixos do mapa, com a origem na praia */
+  const monta=function*(){
+    raiz.position.set(L.X,L.Y,L.Z);
+    {/* lago: só as células que têm água */const G=L.grade,P=[],I=[],e=6;for(let j=0;j<G.nz-1;j+=e){for(let i=0;i<G.nx-1;i+=e){let m=0;for(let b=0;b<=e&&!m;b++)for(let a=0;a<=e;a++){const k=Math.min(G.nz-1,j+b)*G.nx+Math.min(G.nx-1,i+a);if(L.H[k]<12&&L.W[k]>100){m=1;break;}}if(!m||G.z0+j*G.st>16)continue;const o=P.length/3;for(const[a,b]of[[0,0],[e,0],[e,e],[0,e]]){const[X,Z]=mundo(G.x0+(i+a)*G.st,G.z0+(j+b)*G.st);P.push(X,0,Z);}I.push(o,o+1,o+2,o,o+2,o+3);}if(j%60===0)yield;}
+      poe(cima(geo(P,I)),agua('lago',0,.93,.075),{ordem:1});}
+    const parada=agua('poca',1,.84,.06),corre=agua('riacho',0,.72,.16);
+    for(const q of L.PO){const g=new THREE.CircleGeometry(q[2]*1.42,40).rotateX(-PI/2),[X,Z]=mundo(q[0],q[1]);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)+X,q[3],p.getZ(i)+Z);poe(g,parada,{ordem:2});}
+    {const R=L.RI,P=[],I=[];R.forEach((p,i)=>{const a=R[Math.max(0,i-1)],b=R[Math.min(R.length-1,i+1)],l=hyp(b[0]-a[0],b[1]-a[1])||1;for(const s of[1,-1]){const[X,Z]=mundo(p[0]-(b[1]-a[1])/l*2.3*s,p[1]+(b[0]-a[0])/l*2.3*s);P.push(X,L.NV[i]-.03,Z);}if(i<R.length-1&&L.molhado(p[0],p[1])>.93){const o=i*2;I.push(o,o+1,o+3,o,o+3,o+2);}});poe(cima(geo(P,I)),corre,{ordem:2});}yield;
+    /* junco: perto a touceira inteira, a 40 m a metade das folhas, a 95 m nada */
+    const touca=(nb,ns)=>{const r=V8.rnd(78),P=[],C=[],I=[];for(let b=0;b<nb;b++){const a=r()*6.28,u=(r()-.5)*.22,v=(r()-.5)*.22,h=.6+r()*.75,c=.10+r()*.30,o=P.length/3;for(let k=0;k<=ns;k++){const t=k/ns,w=(ns<4?.020:.011)*(1-t*.9),x=u+Math.cos(a)*c*t*t,z=v+Math.sin(a)*c*t*t,y=h*t*(1-.12*t),q=.30+.9*t;P.push(x-Math.sin(a)*w,y,z+Math.cos(a)*w,x+Math.sin(a)*w,y,z-Math.cos(a)*w);C.push(q,q,q*.8,q,q,q*.8);if(k<ns){const e=o+k*2;I.push(e,e+1,e+3,e,e+3,e+2);}}}const g=geo(P,I);g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));return g;};
+    const GP=touca(9,4),GL=touca(5,2),mj=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});mj.userData.v8a=true;mj.onBeforeCompile=s=>{s.uniforms.uTc=V8.uTime;s.uniforms.uVe=V8.uWind;s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nuniform float uTc,uVe;').replace('#include <beginnormal_vertex>','vec3 objectNormal=vec3(0.,1.,0.);').replace('#include <begin_vertex>','vec3 transformed=position;transformed.x+=(.04+.12*uVe)*position.y*position.y*sin(uTc*1.2+instanceMatrix[3].x*.35+instanceMatrix[3].z*.22);');};mj.customProgramCacheKey=()=>'lagoa-junco';
+    const CEL=new Map(),r=V8.rnd(78),Q=new THREE.Quaternion(),Y=new THREE.Vector3(0,1,0),c=new THREE.Color();
+    const planta=(x,z,e)=>{const X=L.X-z,Z=L.Z+x,t=L.trilha(x,z);if(t&&t[0]<1.3||V8.ilha.trilha(X,Z)[0]<2.6||hyp(x-L.LAJE[0],z-L.LAJE[1])<5)return;const y=groundH(X,Z)-L.Y-.05,k=Math.floor(-z/24)+','+Math.floor(x/24);if(!CEL.has(k))CEL.set(k,[]);CEL.get(k).push([-z,y,x,r()*6.3,e,noise(x*.5+50,z*.5+90)]);};
+    for(const A of L.PO){for(let k=0,n=0;k<3000&&n<A[2]*30;k++){const a=r()*6.283,d=A[2]*(.35+r()*1.3),x=A[0]+Math.cos(a)*d,z=A[1]+Math.sin(a)*d,b=L.beira(A,x,z);if(b<.55||b>1.5||noise(x*.42+4,z*.42+80)<.46||b<.85&&r()<.6)continue;n++;planta(x,z,(.7+r()*.8)*(b>1.2?.7:1));}yield;}
+    for(let k=0,n=0;k<30000&&n<5200;k++){const p=L.RI[r()*L.RI.length|0],a=r()*6.283,d=1.6+Math.pow(r(),1.4)*26,x=p[0]+Math.cos(a)*d,z=p[1]+Math.sin(a)*d;if(L.molhado(x,z)<1.08||noise(x*.16+2,z*.16+70)*.6+noise(x*.6,z*.6+70)*.4<.36+d*.007)continue;const h=L.rio(x,z);if(h&&h[0]<1.2)continue;n++;planta(x,z,.30+r()*.35);if(k%1500===0)yield;}
+    for(const A of CEL.values()){let sx=0,sz=0,sy=0;for(const a of A){sx+=a[0];sy+=a[1];sz+=a[2];}sx/=A.length;sy/=A.length;sz/=A.length;const M=A.map(a=>new THREE.Matrix4().compose(new THREE.Vector3(a[0]-sx,a[1]-sy,a[2]-sz),Q.setFromAxisAngle(Y,a[3]).clone(),new THREE.Vector3(1.2,a[4],1.2)));
+      const faz=G=>{const h=new THREE.InstancedMesh(G,mj,A.length);M.forEach((m,i)=>{h.setMatrixAt(i,m);h.setColorAt(i,A[i][5]>.5?c.setRGB(.155,.135,.060):c.setRGB(.085,.100,.040));});h.position.set(sx,sy,sz);h.computeBoundingSphere();h.receiveShadow=true;h.visible=false;h.userData.keep=true;raiz.add(h);return h;};perto.push({x:L.X+sx,z:L.Z+sz,a:faz(GP),b:faz(GL)});}yield;
+    /* a laje: pedras chatas do próprio jogo, encostadas, com duas de apoio embaixo */
+    {const[x,z,,a]=L.LAJE,X=L.X-z,Z=L.Z+x,y=groundH(X,Z),A=[],E=new THREE.Euler();const por=(l,h,c,ox,oy,oz,g)=>A.push(new THREE.Matrix4().compose(new THREE.Vector3(ox,oy,oz),Q.setFromEuler(E.set(0,g,0)).clone(),new THREE.Vector3(l,h,c)));
+      const b=V8.boulder;if(!b.boundingBox)b.computeBoundingBox();const t=b.boundingBox.getSize(new THREE.Vector3());for(let i=0;i<4;i++)por(3.9/t.x,.42/t.y,1.32/t.z,(noise(i*3,7)-.5)*.3,-.02+.03*(i%2),-1.65+i*1.08,(noise(i*5,2)-.5)*.16);for(const s of[-1,1])por(.9/t.x,1.3/t.y,4.4/t.z,s*1.6,-.62,0,0);
+      const h=new THREE.InstancedMesh(b,V8.rockM,A.length);A.forEach((m,i)=>h.setMatrixAt(i,m));h.position.set(X-L.X,y-L.Y,Z-L.Z);h.rotation.y=a+PI/2;h.computeBoundingSphere();h.castShadow=h.receiveShadow=true;h.userData.keep=true;raiz.add(h);L.laje=h;}
+    feita=true;L.pronta=true;};
+  let obra=null;const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;
+    if(!feita){obra=obra||monta();const t=performance.now();while(performance.now()-t<5)if(obra.next().done)break;return;}
+    for(const q of perto){const e=hyp(camera.position.x-q.x,camera.position.z-q.z);q.a.visible=e<40;q.b.visible=e>=40&&e<95;}};
+}

@@ -1,6 +1,6 @@
 # O vale da Lagoa: lago, charco e vila num lugar só (prévia)
 
-Fora do jogo. Responde à exigência de Felipe de 24/12/2026: a lagoa recriada para a abertura fica aos pés da Vila do Nevoeiro nova, na margem da região do charco. **Espera o sim dele.**
+Fora do jogo. Responde à exigência de Felipe de 24/12/2026: a lagoa recriada para a abertura fica aos pés da Vila do Nevoeiro nova, na margem da região do charco. **Lugar e aparência aprovados por Felipe em 24/12/2026.** O encaixe no jogo ainda será mostrado a ele.
 
 ```bash
 python3 previas/lago-da-revelacao/servidor.py 8791
@@ -20,7 +20,7 @@ python3 previas/lago-da-revelacao/servidor.py 8791
 
 ## Falta
 
-- O sim de Felipe para o lugar.
+- Laje mais visível e chão menos pelado longe da água.
 - FPS: não medido. A cena passa de 3 milhões de triângulos por quadro; reduzir antes do encaixe.
 - No jogo: cavar o lago, o riacho e as poças; conferir mata, bichos e Vazios nesse trecho.
 - Textos da missão: tabela em `docs/COMECO-NO-VALE.md`.
