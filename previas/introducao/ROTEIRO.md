@@ -2,22 +2,24 @@
 
 Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros em 2560×1600, a tela do MacBook Air M1, em `imagens/`.
 
+**Segunda rodada, 24/12/2026.** Felipe pediu: estúdio do zero; lamparina com o olho do dragão entalhada no material do logo, em fundo preto com névoa; nome queimando em brasa; câmera, nome e menu novos; ouvir som. Quadros novos com `r2-`. Os `3a`, `3b`, `4a`, `4b` e `5` são da primeira rodada e não valem mais.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Som | Quadro |
 |---|---|---|---|
 | 0,0 a 1,2 s | Preto absoluto | Silêncio | `1-preto` |
-| 1,2 s | A luz entra rasante pela esquerda, na batida | Primeiro tambor, sozinho, com cauda de vale | `2-luz-entra` |
-| 1,2 a 4,2 s | A luz anda pela parede e acha as letras; cinza cai no feixe. O nome não se move | Corda grave entra como pedra arrastada | |
-| 4,2 s | Nome completo legível; a brasa acende só nas rachas | Segundo tambor, mais longe; metal distante, uma vez | `3a` ou `3b` |
-| 4,2 a 7,0 s | O nome fica | A cauda morre; silêncio | |
-| 7,0 a 7,8 s | A luz passa e a parede volta ao preto | Silêncio | |
-| 7,8 s | A heráldica surge do escuro, na batida | Tambores em camadas, caixa de pele, corda em repetição curta | `4a` ou `4b` |
-| 9,8 / 10,8 / 11,8 s | O brasão parado, só o fogo dele respira | As três notas do tema; um sino grave responde | |
+| 1,2 s | Primeira martelada: o nome acende na barra de ferro, em brasa viva, e a luz começa a subir | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r2-estudio-marca` |
+| 1,2 a 3,6 s | O nome esfria; a barra aparece devagar. O nome não se move | Corda grave entra como pedra arrastada | |
+| 3,6 s | Segunda martelada: nome completo e legível | Segundo tambor, mais longe; metal distante, uma vez | |
+| 5,7 a 6,6 s | Tudo volta ao preto | A cauda morre; silêncio | |
+| 6,6 a 9,3 s | Névoa sobre preto; a lamparina de ferro sai dela | Tambores em camadas a partir de 7,8 s, corda em repetição curta | |
+| 9,4 s | O olho abre e a brasa corre pelo ferro | Primeira nota do tema | `r2-heraldica-lamparina` |
+| 10,6 / 11,8 s | A lamparina parada, só o fogo respira | Segunda e terceira notas; um sino grave responde | |
 | 13,3 a 14,8 s | A pedra escurece e a névoa do lago aparece por trás | O tambor recua | |
 | 14,8 s | O lago, vivo: névoa, água, fogueira, corvo no píer | O tema abre: corda, metal grave, coro baixo; vento do lago por baixo | |
 | 16,0 s | O nome Barathrum, em ferro, na metade alta; a brasa acorda devagar | Tambor | |
-| 17,5 s | O menu, na metade baixa. Já responde | A música desce para o laço baixo | `5-abertura-e-menu` |
+| 17,5 s | O menu, na metade baixa. Já responde | A música desce para o laço baixo | `r2-abertura-pier` ou `r2-abertura-praia` |
 | Depois | Laço de alguns minutos, sem repetir o ponto alto | Tema espaçado, corvo ou sino longe | |
 | Escolha | A tela escurece como pedra, em 1,2 s | Tambor final, abafado | |
 
@@ -45,12 +47,25 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 | Completa (heráldica e abertura) | Corda e metal grave nas três notas, coro baixo sustentando o ré |
 | Quebrada (morte) | As duas primeiras notas, lentas; a terceira não vem |
 
-## Imagens: o que existe e o que é proposta
+## Imagens da segunda rodada
 
-- **Logo do estúdio:** nenhum arquivo foi encontrado no repositório, no histórico dele nem no Mac. `3a` (ferro cravado, letra desenhada para esta prévia) e `3b` (talhado na pedra, letra Cinzel, licença OFL) são propostas.
-- **Heráldica:** não há arquivo aprovado com esse nome. `4a` usa o ícone aprovado do jogo, `assets/icone/original.webp`, inteiro, sem mudar cor nem proporção; só a beira da parede some no escuro. `4b` é símbolo novo: escudo, espada, montanha e olho.
-- **Logo do jogo:** o arquivo e a animação atuais, sem alteração; muda só o lugar.
-- **Lago:** a cena da prévia aprovada, com outra câmera. A fogueira foi acesa na beira do pátio, 11 m à frente do lugar dela na prévia, para se ver da praia. No jogo isso pede gravar o vídeo do lago de novo.
+- **Estúdio, `r2-estudio-marca`:** marca de ferreiro. O nome nasce de duas marteladas numa barra de ferro, em brasa, e esfria. Letra própria, só de golpes retos.
+- **Estúdio, `r2-estudio-porta`:** porta de fortaleza. O nome é vazado na cinta de ferro e a luz do fogo de dentro passa por ele. Mesma letra.
+- **Heráldica, `r2-heraldica-lamparina`:** redesenho em ferro rachado do símbolo do ícone aprovado, a pedido de Felipe. O arquivo do ícone não mudou. A referência de abertura serve só de estrutura: símbolo sobre preto e névoa.
+- **Nome Barathrum:** mesmos arquivos e mesma letra. A animação do jogo já era a versão mais nova; a cor e a força da brasa subiram só na prévia, para chegar ao arquivo original (`original-brasa.jpg`). No jogo, isso muda números em `src/v8/89ka-brasa.js`.
+- **Abertura A, `r2-abertura-praia`:** a vista de hoje, virada um pouco à esquerda para a torre sair de trás do nome; menu em linha, embaixo.
+- **Abertura B, `r2-abertura-pier`:** da ponta do píer; menu em coluna sobre a água. O foco volta a ser a faixa de luz aprovada.
+- As duas pedem gravar de novo o vídeo do lago.
+
+## Filme de prova
+
+24 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. Fica em `filme/`, sem entrar no commit. Usa a marca de ferreiro, a lamparina e a abertura B.
+
+O som do filme usa só gravações que já estavam no repositório, creditadas em `docs/CREDITOS.md`: martelo e bigorna (675468, 669696), sino de igreja (329324), sala de igreja (697579), metal na água (675196), água de lago (592579), trovão, vento em pinheiro, fogo, corvo e tábua. O eco é efeito aplicado sobre elas.
+
+- **A batida grave é provisória:** martelo de ferreiro em rotação baixa. Não é tambor.
+- **O tema** toca no sino, aos 9,4, 10,6 e 11,8 s. Não há corda, metal nem coro.
+- A mistura foi medida, não escutada por uma pessoa.
 
 ## Som: o que há e o que falta
 
@@ -76,7 +91,7 @@ Quem fez esta prévia não grava instrumento. Som calculado não será apresenta
 
 ## Desempenho
 
-Só há quadros parados. Fluidez **não medida**. Um quadro do relevo em 2560×1600 levou cerca de 0,28 s para desenhar: mais um motivo para ir como vídeo.
+Há quadros parados e um filme montado quadro a quadro. Fluidez **não medida**. Um quadro do relevo em 2560×1600 levou cerca de 0,28 s para desenhar: mais um motivo para ir como vídeo.
 
 ## Refazer
 

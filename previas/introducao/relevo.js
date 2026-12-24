@@ -3,10 +3,10 @@
 import{escreve}from'./letras.js';
 const R='../../assets/';
 function edt1(f,d,v,z,n,o,p){let k=0;v[0]=0;z[0]=-1e20;z[1]=1e20;for(let q=1;q<n;q++){let s;do{const r=v[k];s=(f[o+q*p]-f[o+r*p]+q*q-r*r)/(q-r)/2;}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=1e20;}k=0;for(let q=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k];d[q]=f[o+r*p]+(q-r)*(q-r);}for(let q=0;q<n;q++)f[o+q*p]=d[q];}
-function dist(a,W,H){/* a: cobertura 0–255; devolve distância com sinal, dentro positivo */const N=W*H,F=new Float64Array(N),D=new Float64Array(N),m=Math.max(W,H),d=new Float64Array(m),v=new Int32Array(m),z=new Float64Array(m+1);
+export function dist(a,W,H){/* a: cobertura 0–255; devolve distância com sinal, dentro positivo */const N=W*H,F=new Float64Array(N),D=new Float64Array(N),m=Math.max(W,H),d=new Float64Array(m),v=new Int32Array(m),z=new Float64Array(m+1);
   for(let i=0;i<N;i++){const c=a[i]/255;F[i]=c>=1?0:c<=0?1e20:Math.max(0,.5-c)**2;D[i]=c>=1?1e20:c<=0?0:Math.max(0,c-.5)**2;}
   for(const g of[F,D]){for(let x=0;x<W;x++)edt1(g,d,v,z,H,x,W);for(let y=0;y<H;y++)edt1(g,d,v,z,W,y*W,1);}const o=new Float32Array(N);for(let i=0;i<N;i++)o[i]=Math.sqrt(D[i])-Math.sqrt(F[i]);return o;}
-const img=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>n(new Error(u));i.src=u;});
+export const img=u=>new Promise((s,n)=>{const i=new Image();i.onload=()=>s(i);i.onerror=()=>n(new Error(u));i.src=u;});
 
 /* ---- formas: cada camada é um desenho preto e branco ---- */
 export const FORMAS={
