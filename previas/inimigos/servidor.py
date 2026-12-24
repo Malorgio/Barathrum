@@ -11,7 +11,7 @@ class S(http.server.SimpleHTTPRequestHandler):
         if a and n < 20_000_000:  # corpo leve e texturas prontas, que ferramentas/cavaleiro.py leva para assets/cavaleiro
             d = os.path.join(RAIZ, 'ferramentas', 'assados', 'cavaleiro'); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, a[1]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok'); return
-        v = re.fullmatch(r'/assado/(vazio|destacamento|cacador)/([a-z0-9-]+\.(?:bin|jpg))', s.path)
+        v = re.fullmatch(r'/assado/(vazio|destacamento|cacador|emboscada)/([a-z0-9-]+\.(?:bin|jpg))', s.path)
         if v and n < 40_000_000:  # corpos prontos dos Vazios e do Destacamento
             d = os.path.join(AQUI, v[1], 'pronto'); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, v[2]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok'); return

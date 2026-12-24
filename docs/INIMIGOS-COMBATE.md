@@ -284,7 +284,7 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 | 2 | Vazio de armadura, em três corpos (Esfarrapado, Ossada, Soldado) | tutorial; reaproveita peças enferrujadas; vem em bando |
 | 3 | Escudeiro e lanceiro | primeira dupla: prova a formação (prévia e luta aprovadas; no jogo e na `main` desde 24/12) |
 | 4 | Caçador | prova a distância (prévia de 24/12, em `previas/inimigos/cacador/`; prévia e luta aprovadas; no jogo e na `main` desde 24/12) |
-| 5 | Assassinos | prova o bando |
+| 5 | Assassinos | prova o bando (prévia de 24/12, em `previas/inimigos/emboscada/`; espera Felipe) |
 | 6 | Mercenários | prova preço e limite |
 | 7 | O que Anda na Névoa | primeira criatura, com estudo próprio |
 | 8 | Cavalo | maior de todos |
