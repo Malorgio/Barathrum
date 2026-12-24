@@ -104,7 +104,7 @@ O que sobra na primeira cena não tem programa novo nenhum: o pior quadro é qua
 
 **Morte do jogador por golpe dele**, modo imortal desligado, perfil de teste, vida posta em 12: três vezes, por `tres`, `turno` e `prende`, cada uma com um golpe só. O golpe foi escolhido por ele. O corpo ficou no quadro.
 
-**Conferido na versão que foi para a `main`** (21h13, com Salmoura e os interiores da Vila do Nevoeiro): abre sem erro, golpe crítico tira 250, câmera fora da parede e jogador no quadro nas posições lidas, luta a 41 e 45 FPS. Numa rodada dois minutos antes a luta deu 27 FPS, medida logo na entrada.
+**Conferido na versão que foi para a `main`** (21h13, com Salmoura e os interiores da Vila do Nevoeiro): abre sem erro, golpe crítico tira 250, câmera fora da parede e jogador no quadro nas posições lidas, luta a 41 e 45 FPS. Repetido às 21h18, já com o último ajuste da Vila do Nevoeiro: 43 FPS. Numa rodada dois minutos antes a luta deu 27 FPS, medida logo na entrada.
 
 Fotos em `no-jogo/`: `9-camera-parede-antes.jpg`, `10-camera-parede-depois.jpg` (mesma posição), `11-camera-morte-antes.jpg`, `12-camera-morte-depois.jpg` (posições diferentes). Não provado: uma pessoa jogando com a câmera nova, controle, primeira pessoa e mira de arco na câmara.
 

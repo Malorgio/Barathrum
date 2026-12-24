@@ -1,0 +1,20 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));window.w=ms=>new Promise(r=>setTimeout(r,ms));const Q=V8.nevoeiro.salas;if(!Q)return;const t0=performance.now();while(!V8.nevoeiroPronta&&performance.now()-t0<40000)await w(200);await Q.monta();setDayHour(11);window.tec=c=>{document.body.dispatchEvent(new KeyboardEvent('keydown',{code:c,key:c,bubbles:true}));document.body.dispatchEvent(new KeyboardEvent('keyup',{code:c,key:c,bubbles:true}));};window.usa=async(l,de)=>{const i=interactables.find(i=>i.label.startsWith(l)&&i.zone===player.zone&&(i.zone!=='vila'||Math.hypot(i.x+3980,i.z-350)<400)&&(!i.cond||i.cond()));if(!i)return l+': sem ponto';if(de){player.pos.x=i.x;player.pos.z=i.z;collide(player.pos,.55,player.zone);}const d=Math.hypot(player.pos.x-i.x,player.pos.z-i.z);if(d>i.r)return l+': longe '+d.toFixed(2);await calma();window.de_=player.zone===Q.Z?Q.sala():player.zone;i.fn();return 0;};window.calma=async()=>{const t=performance.now();while((transitioning||V8.abertura&&V8.abertura.on||document.getElementById('pas').classList.contains('on'))&&performance.now()-t<15000){tec('KeyE');await w(150);}await w(300);};window.passa=async()=>{const t=performance.now(),k=()=>player.zone===Q.Z?Q.sala():player.zone;while(k()===window.de_&&performance.now()-t<12000){if(document.getElementById('pas').classList.contains('on'))tec('KeyE');await w(120);}await calma();};await calma();window.R_=[];window.reg=(n,x)=>R_.push(n+':'+(typeof x==='string'?x:JSON.stringify(x)));window.pos=()=>{const k=Q.sala();if(player.zone!==Q.Z)return[player.zone,+(player.pos.x+4000).toFixed(1),+(player.pos.z-320).toFixed(1)];const a=Q.em(k,0,0);return[k,+(player.pos.x-a[0]).toFixed(2),+(player.pos.z-a[1]).toFixed(2),+(floorYAt(player.zone,player.pos.x,player.pos.z)+60).toFixed(2)];};window.anda=(x,z,n=400)=>{const k=Q.sala(),a=Q.em(k,x,z);let m=0;for(let i=0;i<n;i++){const dx=a[0]-player.pos.x,dz=a[1]-player.pos.z,l=Math.hypot(dx,dz);if(l<.12)return 0;const X=player.pos.x,Y=player.pos.z;player.pos.x+=dx/l*.09;player.pos.z+=dz/l*.09;collide(player.pos,.55,player.zone);if(Math.hypot(player.pos.x-X,player.pos.z-Y)<.004&&++m>12)break;}return pos();};",
+"t": 100
+},
+{
+"js": "reg('igreja',await usa('Entrar na igreja',1));await passa();anda(0,-8.9);player.yaw=camYaw=Math.PI;await w(500);{const v=[];let a=performance.now();await new Promise(r=>{const f=()=>{const b=performance.now();v.push(b-a);a=b;v.length<240?requestAnimationFrame(f):r();};requestAnimationFrame(f);});v.sort((x,y)=>x-y);reg('quadro',[+(v.reduce((x,y)=>x+y)/v.length).toFixed(1),+v[228].toFixed(1)]);}reg('livro',await usa('Ler: Livro dos Que',0));await w(600);const F=()=>(document.querySelector('#v8livro .p i')||{}).textContent;tec('ArrowRight');await w(500);reg('seta',F());tec('KeyE');await w(500);reg('E',F());",
+"t": 60,
+"n": "sl-livro"
+},
+{
+"js": "const F=()=>document.querySelector('#v8livro').classList.contains('open');tec('KeyE');await w(500);reg('fechou no fim',!F());reg('lidos',[...V8.lidos]);tec('KeyE');await w(500);reg('reabre com E',F());tec('Escape');await w(400);reg('esc',!F()&&!V8.pausa);",
+"t": 60,
+"n": "sl-fim",
+"v": "return R_.concat(__er.slice(0,3))"
+}
+]
+}
