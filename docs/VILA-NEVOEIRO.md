@@ -16,7 +16,7 @@ Tudo aqui é prévia, em `previas/vila-nevoeiro/`. **Nada está no jogo.**
 | fase | estado |
 |---|---|
 | 1. Concept e planta | pronta e aprovada pelo Felipe |
-| 2. Trecho da Rua do Sal com materiais em foto | pronta na prévia; **espera a aprovação do Felipe** |
+| 2. Trecho da Rua do Sal com materiais em foto | pronta na prévia; liberada pela aprovação automática de 22/12 |
 | 3. Praça e catedral | não começou; depende da aprovação da fase 2 |
 | 4. Interior, gente, sino e noite | não começou |
 | 5. Auditoria | não começou |

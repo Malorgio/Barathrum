@@ -80,7 +80,7 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Ruas sinuosas, praça de mercado, catedral de St. Cuthbert | Aprovada |
-| 2 | Trecho da Rua do Sal com materiais em foto | **Espera Felipe.** Falta: medir FPS; de 776 para 700 mil triângulos; emenda de um muro; foto esticada na lenha |
+| 2 | Cidade inteira em prévia e trecho da Rua do Sal com materiais em foto | Feita; liberada pela aprovação automática de 22/12. Falta: medir FPS; de 776 para 700 mil triângulos; emenda de um muro; foto esticada na lenha |
 | 3 | Praça e catedral, com o poço e a forja já aprovados | Por fazer |
 | 4 | Nave, cemitério, taverna, gente, sino, noite de névoa | Por fazer |
 | 5 | Auditoria | Por fazer |
