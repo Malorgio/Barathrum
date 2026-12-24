@@ -35,8 +35,9 @@ float fb(vec2 q){return n(q)*.5+n(q*2.03+7.1)*.27+n(q*4.1+3.7)*.15+n(q*8.3+1.3)*
 vec4 sd(vec2 p){return texture(S,p/rec+.5);}
 float racha(vec2 p){float a=abs(fb(p*.016+5.)-.5),b=abs(fb(p*.031+15.)-.5);return smoothstep(.011,.002,a)*smoothstep(.50,.60,fb(p*.008+1.7))+.6*smoothstep(.007,.001,b)*smoothstep(.60,.68,fb(p*.011+8.));}
 /* metal quente em volta da racha: morre com a distância, sem mancha solta */float quente(vec2 p){float a=abs(fb(p*.016+5.)-.5),b=abs(fb(p*.022+31.)-.5);return exp(-min(a,b)*34.);}
-/* fratura reta de ferro fundido: borda de célula, distância em palco */float fenda(vec2 p){p+=(vec2(n(p*.045),n(p*.045+9.))-.5)*13.;vec2 q=p/62.,i=floor(q),f=q-i,mg,mr;float d=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),o=vec2(h1(i+g),h1(i+g+31.7)),z=g+o-f;float e=dot(z,z);if(e<d){d=e;mr=z;mg=g;}}d=9.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 g=mg+vec2(x,y),o=vec2(h1(i+g),h1(i+g+31.7)),z=g+o-f;if(dot(mr-z,mr-z)>1e-4)d=min(d,dot(.5*(mr+z),normalize(z-mr)));}return d*62.;}
+/* fratura reta de ferro fundido: borda de célula, distância em palco */float fenda(vec2 p){p+=(vec2(n(p*.045),n(p*.045+9.))-.5)*7.+(vec2(n(p*.3),n(p*.3+4.))-.5)*2.4;vec2 q=p/92.,i=floor(q),f=q-i,mg,mr;float d=9.;for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){vec2 g=vec2(x,y),o=vec2(h1(i+g),h1(i+g+31.7)),z=g+o-f;float e=dot(z,z);if(e<d){d=e;mr=z;mg=g;}}d=9.;for(int y=-2;y<=2;y++)for(int x=-2;x<=2;x++){vec2 g=mg+vec2(x,y),o=vec2(h1(i+g),h1(i+g+31.7)),z=g+o-f;if(dot(mr-z,mr-z)>1e-4)d=min(d,dot(.5*(mr+z),normalize(z-mr)));}return d*92.;}
 float pin(vec2 p){vec3 c=texture(IM,vec2(p.x/1203.2+.5,p.y/1203.2+.52832)).rgb;return dot(c,vec3(.3,.5,.2));}
+float pinb(vec2 p,float l){vec3 c=textureLod(IM,vec2(p.x/1203.2+.5,p.y/1203.2+.52832),l).rgb;return dot(c,vec3(.3,.5,.2));}
 float alt(vec2 p,bool fino){vec4 s=sd(p);if(modo==3){if(s.r<0.)return -60.;return min(s.r,7.)*1.2+pin(p)*16.+(fino?(fb(p*.085)-.5)*1.6+(n(p*.33)-.5)*.7-3.*smoothstep(2.6,.4,fenda(p))*smoothstep(.10,.2,pin(p)):0.);}float g=fino?(fb(p*.085)-.5)*1.8+(n(p*.33)-.5)*.6:0.;
  if(modo==0){float h=-60.;if(s.b>0.)h=4.;if(s.r+g*.3>0.)h=max(h,min(s.r+g*.3,9.)*1.25);float d=s.g+g*.35;if(d>0.)h=max(h,24.+min(d,9.)*1.5+g-(fino?racha(p)*4.:0.));return h;}
  if(modo==1){float d=s.r+(fb(p*.03)-.5)*9.+g;if(d<0.)return -60.;float h=min(d,16.)*1.1+(fb(p*.011)-.5)*16.+g*1.4-(fino?racha(p*.8)*2.5:0.);float e=s.g+g*.2;h+=3.5*exp(-abs(e+3.)*.3)*step(e,0.);h-=clamp(e*2.4,0.,20.);return h;}
@@ -71,16 +72,20 @@ void main(){vec2 p=v;vec4 s=sd(p);float e=max(px*.8,.5);float h=alt(p,true);vec3
     vec3 fo=fogo(corpo*(.35+1.35*lab)*vida*.98);fo=mix(fo,vec3(.020,.0008,.0010),pup);fo+=vec3(.75,.012,.012)*exp(-abs(lg+1.5)*.42)*smoothstep(1.15,.7,abs(py))*.9;
     float vd=fb(p*vec2(.02,.03)+9.);r+=fo*B;r+=vec3(1.,.24,.04)*B*vida*(.020+.13*vd*vd)*exp(-R*.0075);r+=vec3(.5,.45,.38)*I*.02*smoothstep(.012,.0,abs(fb(p*.014+21.)-.5));}
   }
-  if(modo==3){/* o claro-escuro do desenho manda; o ferro do logo entra por cima, e a brasa mora nas rachas e nos vãos de baixo */
-   vec2 u=p-olho;float R=length(u),m=pin(p),ml=pow(m,2.2),met=smoothstep(.09,.24,m),vao=1.-smoothstep(.05,.13,m);float dl=clamp(1.15-length(p-L.xy*vec2(.45,.55))/1050.,.25,1.1);
-   float y=smoothstep(-40.,400.,p.y),oi=exp(-R*.0105),mancha=.45+.8*smoothstep(.36,.58,fb(p*.012+vec2(0.,-t*.03)));
-   /* rachas: poucas e escuras em cima, muitas e acesas embaixo, como nas letras */
-   float fd=fenda(p),onde=mix(smoothstep(.56,.62,fb(p*.012+4.)),smoothstep(.30,.42,fb(p*.012+4.)),y),rc=smoothstep(2.4,.5,fd)*onde,ca=exp(-fd*.115)*onde;
-   float grao=.30+1.25*pow(f*.5+f2*.5,1.3)+.5*(fb(p*.05)-.4);vec3 fe=vec3(1.,.87,.79)*pow(m,2.05)*.66*max(grao+.9*(fb(p*.21+3.)-.47)+.35*(n(p*.75)-.5),.08)*(1.-.88*rc*met)*dl*I;r=fe+r*vec3(1.,.88,.80)*.20*met;
-   r+=vec3(1.,.22,.035)*B*vida*(ml*2.6+.008)*(oi*1.4+y*y*.75);
-   float hot=(y*1.35+.30*smoothstep(240.,70.,R))*mancha;r+=fogo(min((rc*1.35+ca*.72)*hot,1.12)*met*vida)*B;
-   float lb=fb(vec2(p.x*.018,p.y*.012+t*.30));r+=fogo(vao*(.05+.95*lb*lb*1.6)*(oi*.8+y*.95)*vida*smoothstep(3.,14.,s.r))*B*.42;
-   float dentro=smoothstep(-1.5,1.5,s.g);if(dentro>0.){float an=atan(u.y,u.x),lab=fb(vec2(an*2.2,length(u)*.05-t*.35));vec3 fo=fogo(smoothstep(.12,1.0,m)*(.40+.95*lab)*vida*1.08);r=mix(r,fo*B+vec3(ml)*.10*I*(1.-min(B,1.)),dentro);}
+  if(modo==3){/* regras lidas em original-brasa.jpg: ferro cinza de grão miúdo, quina fina clara, face de sombra cinza-escura, vão preto; brasa só em poucas rachas retas, onde elas chegam à borda, e um fio vermelho na borda de baixo e da direita */
+   vec2 u=p-olho;float R=length(u),m0=pin(p),mb=pinb(p,2.2),m=mix(mb,m0,.45),met=smoothstep(.10,.20,m0*.6+mb*.4);float dl=clamp(1.18-length(p-L.xy*vec2(.45,.55))/1250.,.45,1.1);
+   float y=smoothstep(-60.,390.,p.y);
+   float d=mix(.045,.23,smoothstep(.10,.25,m));d=mix(d,.47,smoothstep(.24,.48,m));d=mix(d,.55,smoothstep(.50,.80,m));d+=.40*smoothstep(.05,.22,m0-mb);
+   float gr=(n(p*.62)-.5)*.42+(n(p*1.15+7.)-.5)*.40+(fb(p*.055)-.47)*.95+(f2-.45)*.40;d*=max(1.+gr,.25);d*=dl;
+   float fd=fenda(p),zona=smoothstep(.47,.55,fb(p*.0085+vec2(2.3,6.1))),rc=smoothstep(2.1,.7,fd)*zona*met;d*=1.-.88*rc;
+   r=vec3(1.,.935,.885)*pow(max(d,0.),2.2)*1.05*I;
+   float bo=met*(1.-smoothstep(.09,.20,pinb(p+vec2(6.,4.),1.)*step(0.,sd(p+vec2(6.,4.)).r))),mancha=smoothstep(.40,.60,fb(p*.014+vec2(3.,-t*.02)));
+   float br=smoothstep(.50,.64,fb(p*.011+vec2(8.,1.-t*.015)));
+   r+=vec3(1.,.13,.022)*B*vida*pow(max(d,.12),1.4)*(y*y*(.25+1.1*mancha)+.9*exp(-R*.017));
+   r+=fogo(bo*(.14+.72*br*y)*smoothstep(.12,.7,y)*vida)*B*.95;
+   r+=fogo((rc*1.75+exp(-fd*.16)*zona*met*.85*(.4+br))*smoothstep(.22,.75,y)*vida)*B;
+   r+=vec3(1.,.13,.02)*(1.-met)*B*vida*(.030*exp(-R*.011)+.035*y*y*mancha)*step(4.,s.r);
+   float dentro=smoothstep(-1.5,1.5,s.g);if(dentro>0.){float an=atan(u.y,u.x),lab=fb(vec2(an*2.2,length(u)*.05-t*.35));vec3 fo=fogo(smoothstep(.12,1.0,m0)*(.42+1.05*lab)*vida*1.1);r=mix(r,fo*B+vec3(pow(m0,2.2))*.10*I*(1.-min(B,1.)),dentro);}
   }
   if(modo==1){r*=vec3(1.18,1.03,.95)*(1.+.8*(fb(p*.21+3.)-.47)+.3*(n(p*.75)-.5));float g=s.g+(n(p*.3)-.5)*1.2;/* a marca sai do martelo em brasa e esfria do meio da chapa para dentro do sulco */
    float fundo=smoothstep(0.,7.,g),frio=fb(p*.018)*.5+fb(p*.05)*.5;float cal=fundo*(Q*1.25+B*.60*smoothstep(.40,.62,frio+.04*sin(t*.8)))*(.65+.6*smoothstep(1.,11.,g))*(p.y>70.?1.9:1.)*vida;r=mix(r,r*.35,fundo*.8)+fogo(cal);
