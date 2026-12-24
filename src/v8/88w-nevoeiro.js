@@ -72,7 +72,7 @@
   N.monta=()=>{if(fase)return N.pronta;fase=1;return N.pronta=(async()=>{const t0=performance.now(),[A,F]=await Promise.all([__pacote('nevoeiro'),__pacote('ferrugal-fotos')]);
       N.grade(await desgz(A.grade));await FE.fotos(F);await materiais(A);const q=await FE.abre(A.obra,M,raiz);for(const o of q.L){const l=o.userData.lod;if(l!==1&&l!==2)o.visible=false;o.castShadow=o.castShadow||l===1;if(l===3)o.castShadow=false;}
       await chao(await desgz(A.chao));arvores();const ms=[];raiz.traverse(o=>o.isMesh&&ms.push(o.material));ruidoLeve(ms);for(const m in M)M[m].userData.v8a=true;
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}O=q;raiz.visible=true;detalhe(lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position));N.ms=performance.now()-t0;V8.nevoeiroPronta=1;})().catch(e=>{console.error('Nevoeiro',e);N.erro=String(e&&e.stack||e);});};
+      N.aqueceMs=await V8.aquece(raiz);O=q;raiz.visible=true;detalhe(lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position));N.ms=performance.now()-t0;V8.nevoeiroPronta=1;})().catch(e=>{console.error('Nevoeiro',e);N.erro=String(e&&e.stack||e);});};
   /* três níveis por quadra: placa por placa até 26 m, simples até 60 m, bloco de 32 m daí em diante */
   const DET=N.DET={perto:26,meio:60},dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
   const detalhe=p=>{for(const[ts,c,r]of CHAO){const d=dq(p,c,r),k=d<30?0:d<110?1:2;ts.forEach((o,i)=>o.visible=i===min(k,ts.length-1));}
