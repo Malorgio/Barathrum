@@ -277,7 +277,7 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 | Ordem | Peça | Por quê |
 |---|---|---|
 | 1 | Cavaleiro Errante | tem mais referência e define o peso dos outros |
-| 2 | Vazio de armadura | tutorial; reaproveita peças enferrujadas |
+| 2 | Vazio de armadura, em três corpos (Infante, Inchado, Seco) | tutorial; reaproveita peças enferrujadas; vem em bando |
 | 3 | Escudeiro e lanceiro | primeira dupla: prova a formação |
 | 4 | Caçador | prova a distância |
 | 5 | Assassinos | prova o bando |
