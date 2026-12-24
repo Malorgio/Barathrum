@@ -9,6 +9,8 @@
 > - A trilha sai da praia e chega à Vila do Nevoeiro, nunca à vila antiga.
 > - Conferir o ponto proposto abaixo (x −3690, z 660) contra essa exigência: ele está abaixo do mosteiro, mas a uns 400 m do Charco dos Vazios, que entrou no jogo em 24/12 (x −3980, z 930, `16p-charco.js`). Lago, brejo e charco precisam ler como um lugar só.
 >
+> - **Proposta de 24/12, em prévia, à espera do sim de Felipe:** `previas/vale-da-lagoa/`. O lago fica no ponto abaixo e o charco escorre até ele por uma vala natural, em riacho e poças. A estrada do sal passa entre os dois.
+>
 > **Textos da missão a reescrever**
 >
 > | Onde | O que diz hoje | Por que não serve |
