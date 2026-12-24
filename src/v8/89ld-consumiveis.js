@@ -28,6 +28,8 @@ consumiveis:{
     C.uso[id]=1;C.luz={k:id,s:resta||LUZ[id][0]};delete C.uso['resta_'+id];C.luzOn=true;fe(nome+' acesa.');return!eq;};
   /* [nome, kg, dias, valor, categoria, por espaço, verbo, segundos, efeito (false = não gasta), Faz, Cuidado, fala, usos] */
   const D={
+   odre:['Água em odre',.4,0,16,'comida',2,'Beber',1.3,()=>{consume('water');return false;},'Leva mais quatro goles.','Vazio pesa pouco; cheio, pesa.','Pele de cabra virada, costura de pastor. O bico fecha com nó.'],
+   caneca:['Caneca de estanho',.25,0,16,'ofício',1,'Olhar',.4,()=>{fe('Vazia. Serve na corrente e no fogo.');return false;},'Bebe-se mais depressa da corrente, e a água ferve na metade do tempo.','Bate no cinto.','Amassada no fundo. Alguém já bebeu tudo.'],
    paoBranco:['Pão branco',.4,3,12,'comida',4,'Comer',1.6,()=>{fome(46);fe('Farinha peneirada. Some na boca antes de encher.');},'Meia fome.','Passa em três dias.','Pão de Aurelia. Comer mostra quem paga.'],
    queijo:['Queijo curado',.5,40,20,'comida',3,'Comer',1.8,()=>{fome(46);sede(-10);fe('Duro, salgado, honesto. A sede vem depois.');},'Meia fome.','Dá sede.','Casca de cinza. A faca pede licença.'],
    queijoFresco:['Queijo fresco',.4,2,8,'comida',3,'Comer',1.4,()=>{fome(30);fe('Ainda com gosto de curral.');},'Um terço da fome.','Azeda em dois dias.','Soro na folha, dois dias e pronto.'],

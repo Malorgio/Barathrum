@@ -78,9 +78,18 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Testado:** os 39 usados um a um, save e volta iguais, bancas, mochila, ficha e chão, sem erro no console. **Não testado:** partida longa, equilíbrio de preço e tempo de quadro.
 - **Curativo de linho e erva:** Felipe decidiu em 24/12 que fecham aos poucos. O gesto estanca e alivia a dor na hora; a mesma quantidade de vida de antes (34) volta em cerca de um minuto. Falta sentir isso numa luta de verdade.
 
+### Água
+
+24/12. Código em `src/v8/89li-agua.js`. Antes só o poço da vila antiga enchia o cantil, e sem limite.
+
+- **Vasilha:** o cantil leva três goles; cada odre, mais quatro. Cada gole pesa 0,3 kg.
+- **Água crua:** rio, canal de Ukhumar, oásis e lagoa. Uma em cada quatro faz mal; no charco, uma em cada duas. Misturada à limpa, estraga tudo.
+- **Água limpa:** poço da vila antiga e poço de Derradeira, taverna e feira. Junto do fogo, "Ferver a água" limpa a crua; com a caneca, na metade do tempo.
+- **Sal:** o mar não se bebe.
+- **Falta:** poço visível em Aurelia, Ferrugal, Salmoura, Hrafnvik e Vila do Nevoeiro; odre que congela e racha na serra; derreter neve no fogo; ruído da caneca no cinto.
+
 | Falta | Por quê |
 |---|---|
-| Água em odre, água de rio, caneca de estanho | pedem recipiente que esvazia e volta a encher |
 | Tala de madeira | o corpo ainda não quebra osso |
 | Antídoto amargo | o jogador ainda não é envenenado; o remédio atual cobre as doenças |
 | Veneno de rato, vinho de Aurelia | só servem com gente que lembra e aceita presente |
