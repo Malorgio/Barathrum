@@ -67,4 +67,4 @@ Ainda se vê:
 | Hrafnvik ainda no corpo antigo, com roupa pintada | Corrigido: os dez moradores vestem a prancha, cada um pelo ofício e pela história (`trajeHra`, em `src/v8/39b-roupa.js`). O "sete no jogo" da fase 2 só vale a partir daqui |
 | Túnica e calça de homem em corpo de mulher (Ingunn, Torild, Justa, Isaura): o ombro cobria o rosto | Corrigido: a peça sem forma feminina se ajusta às medidas de quem veste |
 | Mulher de saia sentada no chão mostra a canela | Não ocorre: só o jogador e Tomé usam essa pose |
-| Montar, nadar e peso no M1 | Por auditar. Os quadros por segundo em Hrafnvik com a roupa nova não foram medidos |
+| Montar, nadar e peso no M1 | Por auditar. Medida de 24/12 em Hrafnvik, dez moradores juntos, **sem veredito** (bateria em 19%, Mac carregado): roupa nova 85,5 a 102,4 ms por quadro, antiga 75,9 a 87,2; 656 triângulos a mais em 2,83 milhões e um desenho a mais. Repetir na tomada: `ferramentas/foto/roupas/peso-hrafnvik.json` |
