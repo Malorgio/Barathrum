@@ -1,6 +1,6 @@
 # Introdução: roteiro e quadros
 
-Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros em 2560×1600, a tela do MacBook Air M1, em `imagens/`.
+Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros em 2560×1600, a tela do MacBook Air M1, em `imagens/`; os `r9-*` saem do filme, em 1920×1200.
 
 **Segunda rodada, 24/12/2026.** Felipe pediu: estúdio do zero; lamparina com o olho do dragão entalhada no material do logo, em fundo preto com névoa; nome queimando em brasa; câmera, nome e menu novos; ouvir som. Quadros novos com `r2-`. Os `3a`, `3b`, `4a`, `4b` e `5` são da primeira rodada e não valem mais.
 
@@ -12,36 +12,47 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Aprovada por Felipe em 24/12/2026: `r5-heraldica`.** O mesmo ferro passa à marca de ferreiro, em `r6-estudio-marca`, que espera o sim.
 
-**Sétima rodada, 24/12/2026. Vale esta.** O estúdio passa a se chamar **Malorgio Games**, com o logo enviado por Felipe (`malorgio-games.webp`). A heráldica aprovada é o próprio arquivo enviado (`heraldica-aprovada.jpg`), em ferro frio e olho claro. Os dois entram sem mudança de cor, forma ou proporção, sobre preto puro com fagulhas de forja atrás, sem névoa. Quadros: `r7-malorgio-games` e `r7-heraldica`; página: `cartela.html?peca=games` ou `heraldica`. As versões em ferro e brasa (`r3` a `r6`) saem.
+**Sétima rodada, 24/12/2026.** O estúdio passa a se chamar **Malorgio Games**, com o logo enviado por Felipe (`malorgio-games.webp`). A heráldica aprovada é o próprio arquivo enviado (`heraldica-aprovada.jpg`), em ferro frio e olho claro. Os dois entram sem mudança de cor, forma ou proporção, sobre preto puro com fagulhas de forja atrás, sem névoa. Quadros: `r7-malorgio-games` e `r7-heraldica`; página: `cartela.html?peca=games` ou `heraldica`. As versões em ferro e brasa (`r3` a `r6`) saem.
 
-**Oitava rodada, 24/12/2026. Vale esta.** Felipe pediu música marcial de orquestra e autorizou baixar 18 gravações da Universidade de Iowa, só para a prévia. A imagem segue os compassos: 100 batidas por minuto, compasso de 2,4 s. Quadros `r8-*`.
+**Oitava rodada, 24/12/2026.** Felipe pediu música marcial de orquestra e autorizou baixar 18 gravações da Universidade de Iowa, só para a prévia. A imagem segue os compassos: 100 batidas por minuto, compasso de 2,4 s. Quadros `r8-*`.
+
+**Nona rodada, 24/12/2026. Vale esta.** Felipe achou a música "procedural" e os instrumentos "lo-fi", e a pediu mais pesada. Pediu também fagulhas novas em Malorgio Games, o logo Barathrum no lugar da heráldica, o metal esquentando até ficar incandescente na última tela e as luzes do lago agindo no logo. Autorizou baixar 189 gravações da VSCO 2 Community Edition. Quadros `r9-*`.
 
 ## Segundo a segundo
 
 | Tempo | Imagem | Música |
 |---|---|---|
 | 0,0 a 1,2 s | Preto absoluto | Silêncio |
-| 1,2 s | Primeira martelada: fagulhas saltam, Malorgio Games surge | Batida grande, bigorna, tantã, metal grave em ré |
-| 3,6 s | Segunda martelada | Batida grande; mi bemol e lá grave no trombone |
-| 5,3 a 6,1 s | O logo some; as fagulhas também | Contrabaixo sustenta o ré |
-| 6,2 s | A lamparina surge com o olho apagado | Nasce a marcha das cordas |
-| 8,4 s | O olho acende; fagulhas da base | Trompas dizem o tema: ré, mi bemol, lá |
-| 10,8 s | Novas fagulhas | Lá grave; a marcha cresce |
-| 13,2 a 15,5 s | O lago abre | Virada de batidas, metais crescendo, tantã com arco |
-| 15,6 s | O nome Barathrum surge e a brasa acorda | Tema inteiro, orquestra cheia, oito compassos |
+| 1,2 s | Primeira martelada: leque de fagulhas, Malorgio Games surge | Bumbo, tambores, tímpano, gongo e trombones |
+| 3,6 s | Segunda martelada, do outro lado | Golpe e mi bemol nos trombones |
+| 6,2 s | Barathrum surge, ferro frio no preto | Nasce a marcha das cordas |
+| 8,4 s | Martelada: as rachas começam a acender | Trompas dizem o tema |
+| 10,8 s | Martelada: vermelho nas rachas e na base das letras | A marcha cresce |
+| 13,2 a 15,6 s | O lago abre, o logo sobe e passa a laranja | Virada: rufo de tímpano, caixa, prato, metais crescendo |
+| 15,6 s | Última martelada: o metal fica incandescente | Tema inteiro, orquestra cheia, oito compassos |
 | 17,2 a 18,2 s | O menu entra | O tema segue |
-| 34,8 a 36 s | O menu fica | Fim do trecho; na prévia completa, passa ao laço baixo |
+| 34,8 a 36 s | O menu fica | Última batida; na prévia completa, passa ao laço baixo |
 
-O logo e a lamparina crescem 7% por igual enquanto estão na tela, sem mudar de proporção.
+## O metal e a luz
+
+`metal.js` desenha o logo com os arquivos do jogo (`brasa.png` e `branco.svg`): forma e proporção não mudam, só o calor e a luz.
+
+- **Calor:** começa nas rachas e embaixo, sobe pelas letras e mancha, do vermelho ao laranja e ao amarelo. Cada martelada sobe um degrau.
+- **Lago no logo:** o quadro do lago, desfocado, é o que o ferro reflete. O céu esfria os chanfros de cima e a fogueira da ruína tremula nas letras do lado dela.
+- **Logo no lago:** o brilho tinge a névoa em volta e deixa um reflexo na água.
+- **Fagulhas (`fagulhas.js`):** saem de um ponto, em riscos curvos que pesam, esfriam e às vezes estouram. Passam por trás do Malorgio Games.
+
+A heráldica saiu da sequência; `heraldica-aprovada.jpg` continua guardada.
 
 ## Música da prévia
 
-`musica.html` monta tudo com gravações: violoncelo, contrabaixo, trompa, trombone baixo, tuba, tantã e granito da Universidade de Iowa; martelo, bigorna e queda do repositório. Cada naipe é a mesma nota gravada, somada com pequenas diferenças de afinação e entrada. Nenhum timbre é sintetizado.
+`musica.html` monta a marcha com 189 gravações da [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), CC0: naipes de violinos, violas e violoncelos, contrabaixo, trompa, trombone, trompete, tuba, tímpano, bumbo, tambores, caixa, pratos e gongo. Nenhum timbre é sintetizado.
 
-- **Não há tambor nem coro.** A batida é granito, martelo e tantã em rotação baixa.
-- As notas que faltam vêm da gravação mais próxima, com a afinação mudada.
-- As gravações ficam em `filme/iowa/`, fora do commit. Se a música for ao jogo, entram com crédito em `docs/CREDITOS.md`.
-- Afinação e volume foram medidos; ninguém escutou ainda.
+- **O tambor agora é tambor:** bumbo, tambores e tímpano gravados, os tambores em rotação um pouco mais baixa.
+- **Menos máquina:** arcos curtos de verdade, gravações alternadas nas repetições, entrada e força variando a cada nota. Quase toda nota sai de uma gravação a no máximo três semitons.
+- **Ainda é montagem:** os músicos não tocaram esta peça. Não há coro.
+- As gravações ficam em `filme/vsco/`, fora do commit. CC0 permite uso no jogo; o crédito entra em `docs/CREDITOS.md` se ela for aprovada.
+- Afinação e volume foram medidos; quem fez não pode escutar.
 
 ## Pular
 
@@ -55,7 +66,7 @@ Pela medida de 22/12, com o Mac livre, o menu aparece em 11 a 12 s. O plano é a
 
 - **Primeira vez:** menu aos 17,5 s, uns 6 s depois de hoje.
 - **Pulando:** nenhum atraso previsto.
-- A montagem trava a página por instantes. Por isso o logo e a heráldica devem ir ao jogo como vídeo, igual ao lago. Isso ainda não foi medido.
+- A montagem trava a página por instantes. Por isso os dois logos devem ir ao jogo como vídeo, igual ao lago. Isso ainda não foi medido.
 
 ## O tema
 
@@ -64,7 +75,7 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 | Forma | Como soa |
 |---|---|
 | Só tambor (logo) | O ritmo, sem nota |
-| Completa (heráldica e abertura) | Corda e metal grave nas três notas, coro baixo sustentando o ré |
+| Completa (Barathrum e abertura) | Corda e metal grave nas três notas, coro baixo sustentando o ré |
 | Quebrada (morte) | As duas primeiras notas, lentas; a terceira não vem |
 
 ## Imagens da segunda rodada
@@ -80,13 +91,13 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 
 ## Filme de prova
 
-`filme/introducao-prova-7.mp4`, 36 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. A música sozinha está em `filme/musica-introducao.m4a`. A pasta `filme/` não entra no commit.
+`filme/introducao-prova-8.mp4`, 36 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. A música sozinha está em `filme/musica-introducao.m4a`. A pasta `filme/` não entra no commit.
 
 ## Som: o que há e o que falta
 
 Quem fez esta prévia não grava instrumento. Som calculado não será apresentado como gravação.
 
-**Coleção da Universidade de Iowa** ([página](https://theremin.music.uiowa.edu/MIS.html)): notas soltas tocadas por músicos, em câmara sem eco. O site diz que podem ser usadas em qualquer projeto, sem restrição; não é uma licença CC0 nem CC BY. Nada foi baixado. Lista proposta, 18 arquivos, 36,8 MB:
+**Coleção da Universidade de Iowa** ([página](https://theremin.music.uiowa.edu/MIS.html)): notas soltas tocadas por músicos, em câmara sem eco. O site diz que podem ser usadas em qualquer projeto, sem restrição; não é uma licença CC0 nem CC BY. Usada só na oitava rodada; 18 arquivos, 36,8 MB:
 
 | Som | Notas | Tamanho |
 |---|---|---|
@@ -100,9 +111,9 @@ Quem fez esta prévia não grava instrumento. Som calculado não será apresenta
 
 **Coro:** [ensaio de coro masculino na catedral de Vannes](https://freesound.org/s/657761/), de kevp888, CC BY 4.0, 46 s, 12,8 MB. Serve de referência; para o jogo, falta saber que obra cantam e se o coro autorizou.
 
-**Tambor de guerra:** nenhuma gravação que sirva foi encontrada nesta busca. O pacote "Big drums" do Freesound (608674) foi recusado: é feito de ruído branco.
+**Tambor de guerra:** a prévia usa bumbo, tambores e tímpano da VSCO 2 CE. O pacote "Big drums" do Freesound (608674) foi recusado: é feito de ruído branco.
 
-**Recomendado:** um percussionista e um coro pequeno de vozes graves gravam as partes principais, com partitura e guia feitas aqui; as notas de Iowa montam a guia. É o caminho que atende ao tambor de sala real e ao coro de vozes reais.
+**Recomendado:** um percussionista e um coro pequeno de vozes graves gravam as partes principais, com partitura e guia feitas aqui; a montagem da VSCO serve de guia. É o caminho que atende ao tambor de sala real e ao coro de vozes reais.
 
 ## Desempenho
 
