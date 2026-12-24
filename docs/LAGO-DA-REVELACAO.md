@@ -47,6 +47,8 @@ Abra a prévia com `?modo=andar`, ou escolha Novo jogo no menu. W A S D anda, Sh
 
 ## Fase 3: hora e clima
 
+Vídeo: [`lago-hora-e-clima.mp4`](https://github.com/Malorgio/Barathrum/blob/material/lago-video/lago-hora-e-clima.mp4), no branch `material/lago-video`.
+
 Em prévia. `clima.js` tem a tabela de sete horas (madrugada, dia, entardecer, noite, tempestade, névoa e manhã de inverno) e passa de uma para outra devagar. `som.js` tem as camadas. Na prévia, H muda a hora, P chama a perturbação e `?hora=noite` abre numa hora.
 
 - **Noite:** o Afogado, constelação do `CEUS.md`, desenhado sobre o vale, de braços erguidos. O pé que falta no céu só aparece no reflexo da água.

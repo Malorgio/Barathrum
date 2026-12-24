@@ -35,6 +35,12 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; os sons de Ferrugal entraram às 23h10; fora dela só ficam os cinco branches de "Branches que ficaram de fora". Treze cópias antigas do Mac foram apagadas por ordem de Felipe em 23/12, depois de conferido que todo commit delas está na `main`. Para voltar a uma daquelas frentes, criar cópia nova a partir da `origin/main`.
 
+**A outra conta do Claude neste Mac (comparada em 23/12, 23h30):** ela complementa este projeto, e tudo o que fez está no GitHub. São nove cópias, em três repositórios locais: Hrafnvik na ilha, arredores, arredores de Ukhumar, Europa esquecida, interiores de Aurelia, itens, lago, masmorras e Salmoura (canal do sino).
+
+- **Código:** nenhum commit falta. O único fora de branch, um "wip" de 22/12, existe arquivo por arquivo no GitHub. Os arquivos abertos dos interiores de Aurelia têm cópia em `copia/aurelia-interiores-aberto`, e a `main` tem versão mais nova.
+- **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
+- **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
+
 **Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
 
 ## Como começar
