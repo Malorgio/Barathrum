@@ -68597,7 +68597,7 @@ const material=()=>{const M=new T3.MeshStandardMaterial({vertexColors:true,metal
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=luz*vec3(.34,.58,.50)*.55;');};
  M.customProgramCacheKey=()=>'armaria';return M;};
 const comum=material(),dele=material();V8.chapaM=material();V8.chapaDele=material();
-V8.banca={m,G,L,C,S,O,X,B,U,W,F,rep,A,mt,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
+V8.banca={m,G,L,C,S,O,X,B,U,W,F,K,r,cor,crosta,pano,rebite,rep,A,mt,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
 
 /* ================= QUEM É QUEM =================
    id: [modelo, pega cm, mão esquerda [de,até] ou 0, modo, família de golpe, eixo] */
@@ -68830,6 +68830,103 @@ const FER={foice:1,forcado:1,martelo:1,pa:1,enxada:1,bordao:1},ferra=v=>{const t
 {const o=V8.poseAll;let t=0;V8.poseAll=d=>{o(d);if((t-=d)<0){t=1;const id=player.armor,mx=armorMaxDur(id);V8.chapaDele.userData.u.uGasto.value=clamp(1-(armorDur[id]??mx)/mx,0,1)*.85;}};}
 /* quem cai larga a arma que usava; a dos chefes já tem destino próprio */
 {const o=rollDrop;rollDrop=e=>{o(e);const id=e&&!e.isVillager&&!e.boss&&e.k&&e.k.armaId,W_=id&&WEAPONS[id];if(!W_||W_.rarity==='lendario'||ownedWeapons.has(id)||Math.random()>.22)return;dropLoot(e.zone,e.pos.x-.9,e.pos.z+.4,W_.name.toLowerCase(),()=>gainWeapon(id));};}
+}
+</script>
+<script type="text/plain" data-p="41c-coisas">/* GERADO por ferramentas/coisas_no_jogo.py a partir de previas/itens/consumo.js. Não editar à mão.
+   Os consumíveis das pranchas, pelo mesmo motor e material das armas (41-armaria). */
+{
+const {m,G,L,C,S,O,X,B,U,W,F,K,rep,A:A0,mt,r,cor,crosta,pano,rebite}=V8.banca,PI=Math.PI,cos=Math.cos,sin=Math.sin;
+const A={...A0,vidro:mt('liso',0x5c7a5c,0x4a6650,0x36503e,{r:.1,b:.25}),vidroC:mt('liso',0xa8b8a8,0x8aa090,0x7a8c80,{r:.08,b:.2}),vidroM:mt('liso',0x6a4620,0x4a2e14,0x2c1a0c,{r:.1,b:.25}),peleC:mt('pelo',0x9a8c76,0x5e5242,0xc8bca4,{r:1,b:1.6})};
+const chama=()=>new T3.Group(),tufo=o=>o;
+const b=(n,d,f,o={})=>({n,d,f,...o});const f=(n,d,f,o={})=>({n,d,f,k:'f',...o});
+const pao=crosta(0x8a5a30,0x5e381a,0xc8a878),paoP=crosta(0x4c3220,0x2e1d12,0x9a8468),miolo=crosta(0xd8c49a,0xb89e70,0xe8dab8),queijo=mt('liso',0xd8b460,0xc0943c,0x8a6828,{r:.5,b:.5}),casca=crosta(0x8a7044,0x6a5230,0xa8946c),carne=mt('madeira',0x7c241e,0x5a1614,0xc8a090,{r:.35,b:.35,cc:.4}),seca=mt('madeira',0x4c2418,0x30150f,0x6e3c26,{r:.6,b:1}),gord=mt('liso',0xe0ccb0,0xc8a888,0xa88868,{r:.35,b:.3,cc:.3}),folha=c=>mt('liso',c,0x33421e,0x5c5a2a,{r:.75,b:.5});
+const fl=(l,w,a,p,q,cv=.25)=>F((u,v)=>{const x=(u-.5)*2,W_=w*Math.pow(sin(PI*Math.pow(v,.75)),.8);return[x*W_,cv*l*sin(v*PI*.6)+Math.abs(x)*W_*.35,v*l];},a,6,14,p,q);
+const tigela=(R,h,a,o={})=>L([[0,0],[R*.45,0],[R*.5,.4],[R*.85,h*.5],[R,h],[R*.93,h],[R*.78,h*.52],[R*.4,h*.2],[0,h*.18]],a,o.p,o.q,1,{c:0,n:44});
+const caldo=(R,y,a)=>C(R,R,.3,a,[0,y,0]);
+const garrafa=(P,a,o={})=>G([L(P,a,[0,0,0],[0,0,0],1,{c:40,n:44}),o.l?L([[0,.4],...P.filter(([x,y])=>y<=o.l).map(([x,y])=>[x*.9,Math.max(.4,y)]),[P.find(([x,y])=>y>=o.l)[0]*.88,o.l],[0,o.l]],o.lc||A.vidroM):null,o.ro!==0?C(o.r||1,(o.r||1)*.85,2.4,mt('pedra',0xa8845a,0x7c5c3a,0x4a3622,{r:.9,b:.8}),[0,P[P.length-1][1]+.5,0]):null,o.x||null],o.p,o.q);
+const gf=(h,R,g=1.2)=>[[0,.6],[R*.6,.1],[R,.5],[R*1.03,h*.3],[R,h*.52],[g*1.05,h*.74],[g,h*.95],[g*1.25,h*.97],[g*1.2,h]];
+const talho=(n,l,q)=>rep(n,i=>U([[-l/2,q(i)[1],q(i)[2]],[0,q(i)[1]+.4,q(i)[2]],[l/2,q(i)[1],q(i)[2]]],.4,miolo,{p:[q(i)[0],0,0],y:.5}));
+const comida=[
+ b('Pão preto','Aldermere · centeio e casca, dura uma semana e um dente',()=>[L([[0,0],[8.4,.2],[9.6,2.4],[8,5.4],[4,7],[0,7.4]],paoP,[0,0,0],[0,0,0],[1.1,1,.95],{c:30}),rep(3,i=>U([[-5,5.8-Math.abs(i-1)*.5,-3+i*3],[0,7.3-Math.abs(i-1)*.7,-3+i*3],[5,5.8-Math.abs(i-1)*.5,-3+i*3]],.45,miolo,{y:.4})),B(9,1.4,6.4,paoP,[12,.8,5],[0,.6,0],1,.5),B(8,.3,5.4,miolo,[12,1.6,5],[0,.6,0],1,.1)]),
+ b('Pão branco','Aurelia · farinha peneirada: comer mostra quem paga',()=>[U([[-11,3.4,0],[-5,4,0],[5,4,0],[11,3.4,0]],t=>1.2+3.2*Math.pow(sin(PI*(.05+t*.9)),.6),pao,{y:.95,n:60,s:22}),rep(4,i=>U([[-8+i*4.2,7.2,-2.6],[-6.4+i*4.2,8,0],[-4.6+i*4.2,7,2.8]],.75,miolo,{y:.6})),A.linho&&B(30,.35,15,A.linho,[0,.1,0],[0,.1,0],1,.1)]),
+ b('Queijo curado','Derradeira · casca de cinza, faca pede licença',()=>[L([[0,0],[9,0],[9.6,1],[9.6,6],[9,7],[0,7]],casca,[0,0,0],[0,.6,0],1,{arc:PI*1.68}),rep(2,i=>F((u,v)=>[u*9.5,v*7,0],queijo,8,6,[0,0,0],[0,i?.6-PI/2+PI*.0+PI/2:.6+PI*1.68-PI/2-PI/2+PI/2,0])),X([[0,0],[9.2,-2.4],[9.6,0],[9.2,2.4]],6.6,queijo,[4,3.4,12],[-PI/2,0,.3],1,{b:.3})]),
+ b('Queijo fresco','Aldermere · soro na folha, dois dias e pronto',()=>[rep(3,i=>fl(15,4.4,folha(0x4e6a34),[0,.1,0],[0,i*2.1,0],.04)),L([[0,0],[5.6,0],[6.2,1],[6,4.4],[5.2,5.4],[0,5.6]],mt('liso',0xeae2cc,0xd6cab0,0xc0b492,{r:.55,b:.7}),[0,.8,0],[0,0,0],1,{c:24}),rep(5,i=>S(.4,gord,[r(-5,5),.7,r(5.6,7.4)],[0,0,0],[1.4,.4,1]))]),
+ b('Carne seca','Hrafnvik · tira de rena, mastiga-se uma hora',()=>rep(6,i=>U([[-9+r(3),.8+i*.3,-8+i*3.2],[-2,1.9+i*.3+r(1),-8.6+i*3.3],[4,1+i*.3,-7+i*3.1+r(1)],[9+r(-3,2),1.5+i*.3,-8+i*3.4]],t=>(1.35+.3*sin(t*13+i))*(1-Math.pow(Math.abs(t-.5)*2,8)*.7),seca,{y:.3,n:40}))),
+ b('Peixe salgado','Salmoura · três, amarrados pelo rabo; o sal fica no dedo',()=>rep(3,i=>G([U([[-10,1,0],[-4,1.3,0],[4,1.3,0],[9,1,0]],t=>.5+2.3*Math.pow(sin(PI*Math.min(1,.06+t*.86)),.8),mt('metal',0x9aa09c,0x5e6668,0xd8d4c8,{m:.45,r:.35,b:.5}),{y:.55,n:50,s:16}),X([[-9,0],[-14,3.6],[-12.6,0],[-14,-3.6]],.3,cor(0x7c7a6e,0x5c5a50),[0,1,0],[PI/2,0,0]),S(.5,A.breu,[7.2,1.9,1]),X([[0,0],[4,2.2],[-3,2]],.2,cor(0x7c7a6e),[0,1.2,-1.8],[PI/2,0,PI]),rep(9,()=>S(.28,A.marfim,[r(-7,6),2.3,r(-1,1)]))],[0,i*.7,(i-1)*4.6],[0,(i-1)*.14,0]))),
+ b('Linguiça defumada','Ferrugal · fumaça de forja, gosto de parafuso',()=>[U(rep(26,(i,t)=>[cos(t*PI*3.3)*(9-t*4.4),1.7+t*.4,sin(t*PI*3.3)*(9-t*4.4)]),t=>1.75-.95*Math.pow(Math.abs(cos(t*PI*5)),18),mt('liso',0x6e2c1a,0x48180e,0x8a5030,{r:.3,b:.6,cc:.5}),{n:200,s:14}),S(.5,A.corda,[9,1.7,0])],{el:.6}),
+ b('Toucinho','Aldermere · gordura com um risco de carne, para dar esperança',()=>[B(15,5.4,8,gord,[0,2.8,0],[0,.1,0],1,.7),[1.3,2.6,4.2].map((y,i)=>B(15.1,[.6,1,.5][i],8.1,carne,[0,y,0],[0,.1,0],1,.2)),B(15.2,.5,8.2,pao,[0,5.5,0],[0,.1,0],1,.2),rep(2,i=>B(.8,5.2,7.8,gord,[10+i*2,.6+i*.4,1],[0,.2,1.25]))]),
+ b('Ovos','Aldermere · quatro bons, um que você descobre depois',()=>[rep(34,i=>{const a=i*.7,q=5.4+r(1.8);return U([[cos(a)*q,.6+r(1.4),sin(a)*q],[cos(a+.7)*(q+1),1+r(1.4),sin(a+.7)*(q+1)],[cos(a+1.3)*q,.6+r(1.6),sin(a+1.3)*q]],.17,A.corda,{n:14});}),rep(5,i=>S(2.1,i===4?cor(0xb88a64,0x9a6c48,0x7c5234):A.marfim,[[-2,2.4,-1],[2.4,2.3,-1.6],[.4,2.4,2.4],[-3,2.2,2.6],[3.6,2.1,2]][i],[1.3,i,.3],[1,1.3,1]))]),
+ b('Maçã','Aldermere · bicho de um lado, doce do outro',()=>[[-3.6,0,0],[3.4,0,1.4]].map((p,i)=>G([L([[0,1],[1.6,0],[3.4,1.4],[3.9,4],[3,6.4],[1.2,6.8],[0,5.8]],mt('liso',i?0x8a2a1c:0x8a7a2c,i?0xb08a34:0x9a3420,0x5a3a1c,{r:.3,b:.2,cc:.5}),[0,0,0],[0,0,0],1,{c:40}),U([[0,5.8,0],[.2,7,0],[.9,8.2,0]],.2,A.escura),i?fl(3,.9,folha(0x4e6a34),[.4,7,0],[0,1,0]):S(.5,A.breu,[1.6,4.4,3.4])],p,[0,i,i*.15]))),
+ b('Pera','Aurelia · de pomar murado, machuca só de olhar',()=>[G([L([[0,.4],[2.4,0],[4,2.6],[3.4,5.4],[1.9,8],[1.5,9.8],[0,10.4]],mt('liso',0xa8a044,0xb88a3a,0x6a4c24,{r:.45,b:.35,cc:.2}),[0,0,0],[0,0,0],1,{c:40}),U([[0,10,0],[.3,11.6,0],[1.2,12.8,0]],.22,A.escura)],[-3.4,0,0]),G([L([[0,.4],[2.4,0],[4,2.6],[3.4,5.4],[1.9,8],[1.5,9.8],[0,10.4]],mt('liso',0xa8a044,0xb88a3a,0x6a4c24,{r:.45,b:.35,cc:.2}),[0,0,0],[0,0,0],1,{c:40})],[4,3.6,2],[0,.6,-1.45])]),
+ b('Nozes','Mato · pesam pouco, seguram uma noite',()=>[rep(7,i=>G([S(1.8,crosta(0x9a7448,0x6a4a2a,0xc0a074,{b:2}),[0,0,0],[0,0,0],[1,.95,1.15]),O(1.82,.14,A.pau,[0,0,0],[0,PI/2,0],[1.12,.98,1])],[[-3,1.7,1],[.6,1.7,2.6],[3.6,1.7,.4],[-.4,1.7,-1.6],[.8,4,.4],[-5.4,1.7,-2],[5,1.7,4]][i],[i,i*2,0])),L([[1.6,-.9],[1.75,0]],A.pau,[-3,1,5.4],[0,0,0]),S(1.3,crosta(0xc8a878,0x9a7a4c,0x7a5a34,{b:2}),[-3,1.2,5.4],[0,0,0],[1.1,.6,1])]),
+ b('Mel em favo','Círculo Ancestral · escorre; atrai abelha, criança e urso',()=>{const me=mt('liso',0xc88a24,0xa06414,0x6e3e0a,{r:.12,b:.1,cc:1,t:.9});return[B(17,.8,12,A.pau,[0,.4,0],[0,.1,0]),X([[-6.4,-4],[5,-4.4],[6.4,0],[5,4],[-5,4.4],[-6.8,1]],3.4,mt('liso',0xd0a040,0xb07c24,0x8a5a18,{r:.4,b:.4}),[0,2.6,0],[-PI/2,0,0],1,{b:.4}),rep(48,i=>{const x=-5.4+(i%8)*1.5+((i>>3)%2?.75:0),z=-3.4+(i>>3)*1.3;return x>5.4?null:G([C(.62,.62,.5,i%5===0?A.breu:me,[0,0,0],[0,0,0],1,6),O(.7,.13,A.cera,[0,.2,0],[PI/2,0,0])],[x,4.4,z]);}),rep(3,i=>U([[5-i*3,3.6,4.2],[5.2-i*3,2,4.8],[5.2-i*3,.9,5.4]],.45,me)),L([[0,0],[2.6,.1],[2.2,.35],[0,.4]],me,[4,.8,5.4])];}),
+ b('Sopa em tigela','Casa · nabo, osso e tempo de sobra',()=>[tigela(8,6.4,A.pau),caldo(6.9,4.6,mt('liso',0x8a7034,0x6a5020,0xb0985a,{r:.15,b:.2,cc:.7})),rep(9,i=>B(1.6,1,1.4,[cor(0xc8b88a),cor(0xb0622a),cor(0x5c6c38)][i%3],[r(-4.6,4.6),4.9,r(-4.4,4.4)],[0,r(3),0],1,.3)),U([[7,6,3],[10,8.6,5],[14,12,8]],t=>.5+.1*t,A.osso),L([[0,-.6],[1.6,-.2],[2,.4]],A.osso,[5.4,5,2])]),
+ b('Ensopado de taverna','Sino Partido · o caldo é de ontem, a panela é de sempre',()=>[L([[0,0],[5,.2],[9,3],[9.4,7],[7.8,10.4],[8.4,11.4],[7.8,11.4],[7,10]],A.negro,[0,1.6,0],[0,0,0],1,{c:44}),rep(3,i=>C(.7,.9,3,A.negro,[cos(i*2.1)*5.6,1.2,sin(i*2.1)*5.6])),G([caldo(7.6,9.8,mt('liso',0x4c2a14,0x34190c,0x7a5028,{r:.2,b:.4,cc:.6})),rep(12,i=>S(r(.8,1.3),[carne,cor(0xb0622a),cor(0xc0b080),seca][i%4],[r(-5,5),10.2,r(-5,5)],[0,i,0],[1,.7,1.2],12))],[0,1.2,0]),U([[-8.8,11,0],[-7,18,0],[0,21,0],[7,18,0],[8.8,11,0]],.45,A.negro)]),
+ b('Ração de viagem','Aurelia · biscoito, carne e gordura prensados: sem gosto, sem fome',()=>[B(24,.3,18,A.linho,[0,.15,0],[0,.3,0],1,.1),rep(3,i=>B(7,1.7,7,crosta(0xb08c58,0x8a683a,0xd0b48a),[-3.4+i*.6,1.2+i*1.7,-1],[0,i*.12,0],1,.4)),rep(9,i=>S(.3,A.breu,[-4+(i%3)*2-.2,5.5,-3+(i/3|0)*2])),rep(3,i=>B(2.2,.8,8,seca,[4.4+i*1.1,.8+i*.6,.6],[0,.2,0],1,.3)),L([[0,0],[1.8,.1],[1.9,1.6],[1.6,2.2],[0,2.2]],gord,[1.6,.3,5.6])]),
+ b('Carne crua','Caça · quente ainda; fera sente a dois campos',()=>[X([[-9.6,-2],[-6,-6.6],[1,-7.6],[8.4,-4.6],[10,1],[6.4,6.6],[-1,7.6],[-7.6,4.6]],3.4,gord,[0,1.8,0],[-PI/2,0,0],1,{b:1,c:1}),X([[-8.4,-1.8],[-5.4,-5.4],[1,-6.2],[7.4,-3.6],[8.6,.8],[5.8,5.6],[-1,6.6],[-6.6,3.8]],3.7,carne,[0,2,0],[-PI/2,0,0],1,{b:.6,c:1}),C(1.5,1.5,4.2,A.osso,[-3.6,2.1,.6]),C(.7,.7,4.3,cor(0x7a2a1c),[-3.6,2.15,.6]),L([[0,0],[4,.05],[3.4,.2],[0,.24]],mt('liso',0x4a0c0a,0x2c0606,0,{r:.06,b:.05,cc:1}),[6,0,7],[0,0,0],[1.3,1,.7])])];
+const metalB=(P,a)=>L(P,a,[0,0,0],[0,0,0],1,{n:44});
+const alca=(a,R=.6,p=[[0,8,0],[3.6,8,0],[4.2,4.6,0],[0,2.4,0]])=>U(p,R,a);
+const bebida=[
+ b('Água em odre','Pastor · bexiga de cabra; congela e racha na serra',()=>[F((u,v)=>{const t=u*PI*2,y=1+18*v,R=v<.75?7.4*Math.pow(sin(PI*Math.min(.98,.06+v*.94)),.55):Math.max(1.7,7.4*Math.pow(sin(PI*Math.min(.98,.06+v*.94)),.55)*.9);return[cos(t)*R+3*v*v,y,sin(t)*R*.62];},mt('couro',0x7a5230,0x523420,0x2e1c12,{r:.4,b:.6,cc:.3}),60,50),C(1.4,1.6,2.4,A.chifre,[2.9,19.4,0]),W(1.9,17.4,18.6,3,A.corda,.3,{p:[2.7,0,0]}),U([[-5.6,6,3],[-9,16,1],[-2,25,0],[5,22,0],[3.4,18,0]],.4,A.corda)]),
+ b('Água de rio','Margem · clara até assentar; ferva ou arrisque',()=>[tigela(8,6,A.barro),C(7.1,7.1,.3,mt('liso',0x5a6a58,0x3e4c40,0x8a8a5c,{r:.05,b:.12,cc:1,t:.85}),[0,4.6,0]),rep(6,i=>S(.3,A.breu,[r(-5,5),4.8,r(-5,5)],[0,0,0],[2,.4,1])),fl(3,.8,folha(0x6a6a34),[1,4.8,1],[0,1,0],.02)]),
+ b('Cerveja fraca','Aldermere · mais segura que o poço, até criança bebe',()=>[rep(12,i=>{const a=i*PI/6;return B(2.35,11,.8,A.pau,[sin(a)*4.4,5.6,cos(a)*4.4],[0,a,0],1,.2);}),[2,9].map(y=>O(4.7,.36,A.ferro,[0,y,0],[PI/2,0,0],[1,1,1.5])),X([[0,9.6],[4,9.6],[4.4,8.4],[4.4,3],[3.6,1.8],[0,1.8],[0,3.2],[2.6,3.4],[2.6,8],[0,8.2]],1.4,A.pau,[4.4,0,0]),L([[0,0],[4.3,0],[4.6,1],[3.4,2],[1.6,1.5],[0,2.2]],mt('liso',0xe8dcc0,0xd0c098,0,{r:.7,b:1}),[0,10.4,0],[0,0,0],1,{c:24})]),
+ b('Cerveja forte','Ferrugal · bigorna queimada na tampa',()=>[L([[8.4,-13],[9.6,-7],[10,0],[9.6,7],[8.4,13]],A.escura,[0,10,0],[0,0,PI/2],1,{c:24,n:14}),rep(4,i=>O([9,10,10,9][i],.45,A.negro,[[-10,-4,4,10][i],10,0],[0,PI/2,0],[1,1,1.6])),rep(2,i=>C(8.2,8.2,1,A.pau,[i?12:-12,10,0],[0,0,PI/2])),U([[12.6,5,0],[16,5,0],[17,3.4,0]],.8,A.latao),B(.8,2.8,.8,A.latao,[15,6.8,0]),rep(2,i=>X([[-9,0],[9,0],[8,3.4],[4,1.6],[-4,1.6],[-8,3.4]],2,A.pau,[i?8:-8,0,0],[0,PI/2,0]))],{ry:-.8}),
+ b('Vinho aguado','Taverna · a jarra é honesta, o vinho não',()=>[L([[0,0],[4.6,0],[6.4,4],[5.8,8],[3.4,12],[3,14.6],[4,16.4],[3.5,16.4],[2.6,14.6]],A.barro,[0,0,0],[0,0,0],1,{c:44}),alca(A.barro,.75,[[3,14.4,0],[7.6,14,0],[8,8,0],[5.6,6,0]]),L([[0,0],[2.6,0],[3,4],[3.2,6],[2.9,6],[2.6,4],[0,4]],A.barro,[-9,0,3]),C(2.7,2.7,.2,mt('liso',0x5a1a20,0x3c0e14,0,{r:.08,b:.05,cc:1}),[-9,4.6,3])]),
+ b('Vinho de Aurelia','Aurelia · vidro soprado, cera da casa, safra discutida',()=>garrafa(gf(21,5,1.3),mt('liso',0x2a4a30,0x1c3420,0,{r:.08,b:.15,cc:1,t:.8}),{l:9,r:1.2,lc:mt('liso',0x3c0a14,0x26060c,0,{r:.1,b:0}),x:[C(1.7,1.6,3,A.lacre,[0,20,0]),X([[-2.6,2],[2.6,2],[2.6,-2],[-2.6,-2]],.2,A.papel,[0,6,5.1])]})),
+ b('Hidromel','Hrafnvik · chifre de boi, não para em pé: bebe-se inteiro',()=>[U([[0,13,0],[3,8,0],[1.4,2.6,0],[-6,1.2,0],[-12,4.6,0]],t=>3.6*(1-Math.pow(t,1.25)*.93),A.chifre,{n:70,s:22}),O(3.7,.5,A.prata,[-.2,13.2,0],[PI/2,.22,0]),C(3.3,3.3,.2,mt('liso',0xc88a24,0xa06414,0,{r:.06,b:0,cc:1}),[-.1,12.9,0],[0,0,.22]),S(1,A.prata,[-12.2,4.8,0]),rep(2,i=>U([[1.4,4.4,0],[2,2,i?3:-3],[2.6,0,i?4.6:-4.6]],.42,A.prata)),O(3.1,.35,A.prata,[1.7,4.6,0],[.9,1.1,0])]),
+ b('Aguardente','Ferrugal · lava ferida, garganta e memória',()=>garrafa([[0,.4],[4.4,0],[5,1.6],[4.8,7],[3,10.4],[1.3,11.8],[1.2,14],[1.6,14.4]],A.vidroC,{l:6,r:1.1,lc:A.vidroC,x:[W(1.6,10.8,12.4,4,A.couro,.25),X([[-1.6,1.4],[1.6,1.4],[1.2,-1.8],[-1.2,-1.8]],.3,A.chumbo,[0,9.4,4],[-.5,0,0])]})),
+ b('Leite','Aldermere · balde de tábua, morno às cinco, azedo às três',()=>[rep(14,i=>{const a=i*PI/7;return B(2.6,i%7?11:15.4,.8,A.clara,[sin(a)*5.7,i%7?5.6:7.8,cos(a)*5.7],[0,a,0],1,.2);}),[2,8.6].map(y=>O(6.1,.4,A.pau,[0,y,0],[PI/2,0,0],[1,1,1.5])),C(5.2,5.2,.3,mt('liso',0xf0e8d4,0xe0d6bc,0,{r:.25,b:.08,cc:.5}),[0,9,0]),U([[0,14.4,5.7],[0,18.6,4],[0,20,0],[0,18.6,-4],[0,14.4,-5.7]],.5,A.corda)]),
+ b('Chá de ervas','Benzedeira · quente na mão antes de servir por dentro',()=>[L([[0,0],[3,0],[3.4,.6],[4.8,3],[5,6.4],[4.6,6.4],[4.4,3.4],[0,2]],A.louca,[0,0,0],[0,0,0],1,{n:44}),C(4.4,4.4,.2,mt('liso',0x8a7a24,0x6a5a14,0xa89a40,{r:.05,b:.05,cc:1}),[0,5.2,0]),rep(6,i=>fl(1.6,.4,folha(0x5c6c38),[r(-3,3),5.35,r(-3,3)],[0,i,0],.05)),L([[0,0],[4,.1],[6.4,.8],[6.2,1.1],[3.6,.5],[0,.4]],A.louca,[0,-.4,0]),rep(3,i=>fl(5,1,folha(0x4e6a34),[7.4,0,3],[0,i*.7+.4,0],.06))]),
+ b('Cantil de couro','Milícia · amassa, não quebra; vaza pela costura',()=>[L([[0,-1.8],[6.4,-1.6],[7.4,0],[6.4,1.6],[0,1.8]],A.couro,[0,7.4,0],[PI/2,0,0],1,{c:30}),O(7.2,.5,A.couroE,[0,7.4,0]),C(1.1,1.3,2.6,A.pau,[0,15.6,0]),rep(26,i=>B(.3,.9,.3,A.linho,[cos(i*PI/13)*6.3,7.4+sin(i*PI/13)*6.3,1.75],[0,0,i*PI/13],1,.05)),U([[-7,8,0],[-8.4,18,0],[0,24,0],[8.4,18,0],[7,8,0]],.55,A.couroE,{z:.4})]),
+ b('Caneca de estanho','Taverna · fundo de vidro para ver quem vem',()=>[metalB([[0,0],[4,0],[4.4,.8],[3.8,1.6],[3.5,7],[3.7,10],[3.4,10],[3.2,2],[0,1.8]],A.estanho),[3.4,8.4].map(y=>O(3.62,.2,A.estanho,[0,y,0],[PI/2,0,0])),alca(A.estanho,.5,[[3.4,9,0],[6.6,8.8,0],[6.8,4.6,0],[3.6,2.8,0]])])];
+const lin=A.linho;
+const pote=(a,R=4,h=5,o={})=>[L([[0,0],[R*.8,0],[R,h*.3],[R*.95,h*.8],[R*.8,h],[R*.9,h*1.1],[R*.8,h*1.1],[R*.72,h*.92],[0,h*.9]],a,o.p,[0,0,0],1,{c:40})];
+const seca2=(c,n,l,o={})=>rep(n,i=>{const a=i*2.4;return G([U([[0,0,0],[sin(a)*.6,l*.5,cos(a)*.6],[sin(a)*1.8,l,cos(a)*1.8]],.16,folha(c)),rep(4,j=>fl(l*.26,l*.055,folha(c),[sin(a)*(.4+j*.35),l*(.35+j*.17),cos(a)*(.4+j*.35)],[-.6,a+j*2.2,0],.12)),o.f?S(o.R||.55,o.f,[sin(a)*1.9,l+.2,cos(a)*1.9],[0,0,0],[1,.7,1]):null]);});
+const medicina=[
+ b('Curativo de linho','Casa · pano fervido, aperta e reza',()=>[C(3.2,3.2,5.4,lin,[0,3.2,0],[0,0,PI/2]),rep(3,i=>O(1+i*.75,.1,A.papel,[2.75,3.2,0],[0,PI/2,0])),F((u,v)=>[(u-.5)*5.3,.15+.1*sin(v*9),2.6+v*8],lin,8,30)]),
+ b('Curativo com mel','Benzedeira · fecha limpo; mosca também acha',()=>[F((u,v)=>[(u-.5)*13,.3+.25*sin(u*9)+.2*sin(v*8),(v-.5)*10],lin,30,24),L([[0,0],[3.4,.1],[3,.6],[0,.8]],mt('liso',0xc88a24,0xa06414,0,{r:.1,b:.1,cc:1,t:.9}),[0,.5,0],[0,0,0],[1.2,1,.8]),pote(A.barro,2.8,4,{p:[8,0,-5]}),C(2.2,2.2,.2,mt('liso',0xc88a24,0xa06414,0,{r:.06,b:0,cc:1}),[8,3.8,-5])]),
+ b('Tala de madeira','Estrada · duas ripas e três voltas: osso não conversa',()=>[rep(2,i=>B(3.4,24,.9,A.clara,[i?1.6:-1.6,0,0],[0,0,i?.03:-.03],1,.3)),rep(3,i=>W(3.7,-9+i*8,-6.4+i*8,3.4,lin,.5,{z:.36}))],{k:'f'}),
+ b('Agulha e fio de sutura','Milícia · curva de osso, tripa de gato',()=>[U(rep(12,(i,t)=>[cos(t*2.6)*4,.4,sin(t*2.6)*4]),t=>.24*(1-Math.pow(t,6)),A.aco,{n:50}),U([[4,.4,0],[6,.3,-3],[2,.3,-6],[-4,.3,-4],[-7,.3,1],[-3,.3,6]],.1,A.linho),L([[1.4,0],[1.4,.3],[.6,.5],[.6,3.4],[1.4,3.6],[1.4,4]],A.osso,[-6,0,-4]),W(.9,.6,3.3,9,A.linho,.18,{p:[-6,0,-4],fio:1})]),
+ b('Ervas dos biomas','Brejo, mata, serra e areia · amarradas com o nome no nó',()=>[[-6.4,0x5c6c38,cor(0xc8b03a)],[-2,0x46562c,cor(0x6e4a7c,0x4a2f58)],[2.6,0x74805a,A.osso],[7,0x7c7440,cor(0x9a4a24)]].map(([x,c,q],i)=>G([seca2(c,7,11,{f:q}),W(.9,1,2.4,3,A.corda,.3)],[x,0,0],[-1.25,0,(i-1.5)*.05])),{el:.8}),
+ b('Unguento de banha','Benzedeira · verde de erva, amarelo de porco',()=>[pote(A.louca,4.4,5),L([[0,0],[3.4,0],[2.4,.7],[.6,.4],[0,1]],mt('liso',0xb0a860,0x8a8440,0x6a6a34,{r:.35,b:.5,cc:.3}),[0,4.7,0],[0,0,0],1,{c:20}),B(1.2,.3,9,A.pau,[4,6,2],[.35,.6,0]),F((u,v)=>[(u-.5)*7+9,.2+.2*sin(u*7),(v-.5)*7],lin,12,12)]),
+ b('Cataplasma','Mata · folha amassada quente, puxa o ruim para fora',()=>[rep(4,i=>fl(12,4,folha(0x4e6a34),[0,.1,0],[0,i*1.57,0],.03)),L([[0,0],[4,.2],[3.4,1.8],[0,2.4]],crosta(0x56602c,0x3a431c,0x747a40,{b:1.6}),[0,.7,0],[0,0,0],1,{c:16}),F((u,v)=>[(u-.5)*7,2.9+1.2*cos((u-.5)*2.4)*cos((v-.5)*2),(v-.5)*4],lin,16,10,[1,0,-3],[0,.5,0])]),
+ b('Vinagre','Aurelia · vinho que virou remédio de tanto esperar',()=>[garrafa([[0,.3],[3.6,0],[4.4,2],[4,6],[2,9],[1.1,10.6],[1,13],[1.4,13.3]],A.vidro,{l:5,r:1,lc:mt('liso',0x7a3a20,0x5a2414,0,{r:.1,b:0})}),F((u,v)=>[(u-.5)*6+7.4,.3+.4*sin(u*8)*sin(v*6),(v-.5)*6+2],lin,14,14)]),
+ b('Aguardente de limpeza','Ferrugal · a mesma da taverna, com outro preço',()=>[garrafa([[0,.3],[2.4,0],[2.8,1],[2.7,5],[1.6,7],[.9,8.4],[.9,10],[1.2,10.3]],A.vidroC,{l:4,r:.9,lc:A.vidroC}),L([[0,0],[1.3,0],[1.6,2.4],[1.4,2.4],[1.1,.4],[0,.4]],A.estanho,[5,0,2]),F((u,v)=>[(u-.5)*4+4.6,.2+.3*sin(u*7),(v-.5)*4-3],lin,10,10)]),
+ b('Ópio de papoula','Ukhumar · tira a dor e fica com o dono',()=>[rep(3,i=>G([L([[0,0],[1.4,.3],[1.9,1.8],[1.3,3.2],[1.5,3.6],[0,3.9]],mt('liso',0x8a8a5c,0x6c6a44,0x4c4a30,{r:.8,b:.6}),[0,0,0],[0,0,0],1,{c:24}),rep(10,j=>B(.16,.3,1.3,A.osso,[sin(j*PI/5)*.8,3.8,cos(j*PI/5)*.8],[0,j*PI/5,0])),U([[0,.2,0],[.4,-4,0],[0,-9,0]],.24,folha(0x7c7a4c))],[-5+i*2.6,1.6,-1+i*1.6],[1.45,0,-.5+i*.4])),B(4,2.4,3,mt('liso',0x2c1a10,0x1a0f09,0x4a3020,{r:.3,b:.6,cc:.4}),[5.4,1.2,1],[0,.4,0],1,.7),F((u,v)=>[(u-.5)*8+5.4,.1+.1*sin(u*9),(v-.5)*7+1],A.papel,8,8)]),
+ b('Veneno de caça','Mata · pasta para ponta, três golpes e acaba',()=>[L([[0,0],[2.2,.1],[2.8,1.6],[1.7,3.4],[1.3,3.8],[1.8,4.4],[1.5,4.4]],A.chifre,[0,0,0],[0,0,0],1,{c:30}),C(1.3,1.3,.2,mt('liso',0x1c1a10,0x2c2a18,0,{r:.1,b:.2,cc:.8}),[0,4,0]),U([[1,4,0],[4,5.6,1.4],[8,7,3]],.26,A.osso),U([[-6,.5,4],[2,.5,6],[9,.5,7]],.25,A.freixo),K({len:3,w:t=>.8*(1-t),th:.2},A.ferro,[-6,.5,4],[0,-.2,PI/2]),S(.5,mt('liso',0x1c1a10,0x2c2a18,0,{r:.1,b:.2,cc:.8}),[-7,.6,3.8],[0,0,0],[2,.6,1])]),
+ b('Veneno de rato','Mercado · grão pintado, criança também come',()=>[F((u,v)=>[(u-.5)*13,.1+2.2*Math.pow(Math.abs(u-.5)*2,3)+.1*sin(v*9),(v-.5)*11],A.papel,20,14),rep(70,()=>S(.38,r(1)<.35?cor(0x8a2a1c,0x5a1410):cor(0xc0a05c,0x9a7a3c),[r(-3.6,3.6),.4+r(1),r(-3.6,3.6)],[r(3),r(3),0],[1.5,.8,.8],8)),X([[-1.6,-1],[1.6,-1],[2,.6],[0,2.4],[-2,.6]],.3,A.chumbo,[7.6,.3,4],[-PI/2,0,.3],1,{h:[[-.7,.5,.4],[.7,.5,.4]]})]),
+ b('Antídoto amargo','Benzedeira · salva hoje, derruba dois dias',()=>[garrafa([[0,.3],[2.2,0],[2.6,1.4],[2.4,4.4],[1,6],[.8,7.6],[1.1,7.8]],A.vidroM,{l:3.4,r:.8,x:[W(1.1,5.8,6.8,3,A.corda,.2),X([[-1.1,1.2],[1.1,1.2],[1.1,-1.6],[0,-2.2],[-1.1,-1.6]],.14,A.papel,[1.6,3.6,2.6],[0,.4,.2])]}),crostaRaiz()])];
+function crostaRaiz(){const a=crosta(0x6a5a44,0x483a2a,0x8a7a60);return G([U([[-3,0,0],[0,.4,.4],[3,0,0],[5,-.1,1]],t=>1.1*(1-t*.8)+.1*sin(t*30),a),rep(5,i=>U([[-1+i*1,0,0],[0+i,-.1,1.6],[.6+i,-.3,3]],t=>.24*(1-t*.8),a))],[5.4,1,1.4],[0,.5,0]);}
+const barroM=A.barro;
+const luz=[
+ f('Tocha de pinho','Mata · resina ferve e estala: dura pouco, ilumina longe',()=>[U([[0,-26,0],[.5,-6,0],[0,14,0]],t=>1.2+.5*t,A.cinza,{n:50}),rep(9,i=>B(.9,12,.9,A.escura,[cos(i*.7)*1.7,15,sin(i*.7)*1.7],[0,i,0],1,.2)),W(2.4,9.6,12,3,A.corda,.4),L([[1.8,18],[2.4,21],[1.4,23],[0,23.4]],A.carvao),G([chama(13)],[0,20,0])]),
+ f('Tocha de pano e sebo','Aldermere · camisa velha e porco; fuma mais que acende',()=>[C(1.3,1,34,A.pau,[0,-8,0]),S(3.4,crosta(0x5a4a32,0x33281a,0x1c1610),[0,12,0],[0,0,0],[1,1.45,1]),W(3.1,8,16,5,crosta(0x4a3c28,0x2c2216,0x1a140d),.7),W(1.6,5,7.4,3,A.ferro,.25,{fio:1}),G([chama(11)],[0,14.6,0])]),
+ b('Vela de sebo','Aldermere · pisca, pinga e cheira a cozinha',()=>[L([[0,0],[5,.2],[5.4,1.2],[5,1.4],[4.4,.7],[0,.6]],barroM),L([[2,0],[1.8,4],[1.6,7],[1.3,7.4],[0,7]],A.sebo,[0,.6,0]),rep(6,i=>U([[cos(i)*1.5,7.6,sin(i)*1.5],[cos(i)*1.9,5,sin(i)*1.9],[cos(i)*2.2,2+r(2),sin(i)*2.2]],t=>.3+.25*t,A.sebo)),C(.13,.13,1.4,A.breu,[0,8.2,0]),G([chama(3.6)],[0,8.4,0])],{el:.25}),
+ b('Vela de cera','Igreja de Derradeira · queima direita, custa a semana',()=>[L([[0,0],[4,0],[4,.6],[1.4,1.4],[1,4],[1.8,6],[2.6,6.4],[2.6,6.8],[1.1,6.8]],A.latao,[0,0,0],[0,0,0],1,{c:44}),C(1.15,1.2,13,A.cera,[0,13,0]),C(.12,.12,1.2,A.breu,[0,20,0]),G([chama(3.8)],[0,20,0])],{el:.2}),
+ b('Lamparina a óleo','Ukhumar · bico de barro, óleo de tâmara; derrama',()=>[L([[0,.6],[3,0],[4.8,1.6],[4.2,3.4],[1.6,4],[1.4,3.4]],barroM,[0,0,0],[0,0,0],1,{c:36}),U([[3.4,2.2,0],[6.4,2.4,0],[8.6,3.2,0]],t=>1.7-.6*t,barroM),O(1.6,.45,barroM,[-5.2,2.6,0]),S(.4,A.breu,[8.7,3.7,0]),G([chama(3.2)],[8.8,3.5,0])]),
+ b('Lanterna furta-fogo','Aurelia · gira a chapa e a noite volta; milícia desconfia',()=>[L([[0,0],[5,0],[5.2,.8],[4.8,1]],A.negro),F((u,v)=>{const t=.75+u*(PI*2-1.5)+PI/2;return[cos(t)*4.7,1+11*v,sin(t)*4.7];},A.negro,50,3),F((u,v)=>{const t=-.75+u*1.5+PI/2;return[cos(t)*4.4,1+11*v,sin(t)*4.4];},mt('liso',0xc8b068,0xb09450,0,{r:.2,b:.1,cc:.8,t:.45}),20,3),L([[5,0],[5.3,.6],[3,3.6],[1.4,4.4],[1.8,5.4],[0,6]],A.negro,[0,12,0]),C(1,1.1,4,A.cera,[0,3,0]),G([chama(3.6)],[0,5,0]),O(2.6,.32,A.negro,[0,20,0]),U([[4.6,3,-3],[8,4,-3],[8,10,-3],[4.6,11,-3]],.5,A.negro)],{el:.25,ry:.1}),
+ b('Isqueiro de sílex','Todo bolso · C de aço, pedra que perdeu a quina',()=>[U([[-4,.6,-2.4],[-5,.6,0],[-3,.6,2.6],[3,.6,2.6],[5,.6,0],[4,.6,-2.4]],t=>.65+.3*sin(t*PI),A.aco,{y:.7}),m(new T3.DodecahedronGeometry(2.6,0),mt('pedra',0x4a4640,0x6a645a,0x2c2a26,{r:.4,b:.3}),[8,1.5,-1],[.4,.3,.2],[1.3,.6,.9]),rep(8,i=>m(new T3.OctahedronGeometry(.3),new T3.MeshBasicMaterial({color:0xffc060}),[5.4+r(3),2+r(3),1+r(3)]))]),
+ b('Caixa de fogo','Aldermere · mecha acesa sob cinza, para não depender de sorte',()=>[B(13,4.4,9,A.pau,[0,2.2,0],[0,0,0],1,.4),B(11.4,.4,7.4,A.breu,[0,4.4,0]),B(13.2,1.2,9.2,A.pau,[0,8.4,-6.2],[-1.25,0,0],1,.3),rep(2,i=>B(1.4,3,.4,A.ferro,[i?4:-4,4.4,-4.7])),S(2,crosta(0x4a3a26,0x2c2216,0x8a7a5a,{b:2}),[-3,4.6,0],[0,0,0],[1.4,.6,1.2]),U([[1,4.8,-1],[3,5.4,1],[4.4,4.9,-.6],[3,5,-2]],.4,A.corda),m(new T3.DodecahedronGeometry(1.2,0),A.pedraE,[2.4,5,2.2]),S(.5,new T3.MeshBasicMaterial({color:0xff7a28}),[-3.6,5.6,.6])]),
+ b('Carvão','Ferrugal · leve, sujo e caro no inverno',()=>rep(13,i=>m(new T3.DodecahedronGeometry(r(1.6,2.7),0),A.carvao,[[-4,1.6,0],[0,1.8,2],[4,1.5,0],[-1.6,1.6,-3],[2.6,1.6,-3.4],[-2,4,.4],[1.8,4,-.6],[-6.4,1.2,3.4],[6.6,1.2,3.6],[0,6,-.4],[-4,1.2,5],[3.4,1.3,5],[-6,1.3,-3]][i],[i,i*2,i],[1.3,.85,1]))),
+ b('Lenha seca','Aldermere · estala ao bater uma na outra',()=>lenha(A.freixo,mt('madeira',0xc8a070,0xa07c4c,0x6a4c2c,{r:.8,b:.5}))),
+ b('Lenha molhada','Mata · só faz fumaça e raiva',()=>[lenha(mt('madeira',0x3a2c20,0x241a13,0x3c4a28,{r:.3,b:1,cc:.5}),mt('madeira',0x6a5034,0x4a3622,0x2c2014,{r:.35,b:.5,cc:.4})),L([[0,0],[13,.05],[12,.15],[0,.18]],mt('liso',0x2a2c2a,0x1c1e1c,0,{r:.04,b:.03,cc:1,t:.5}),[1,0,2],[0,0,0],[1.1,1,.7]),rep(8,i=>S(.7,mt('pelo',0x46562c,0x2c3a1c,0x66743c,{r:1,b:2}),[-8+i*2.2,5+r(3),2+r(2)],[0,0,0],[1.6,.5,1]))])];
+function lenha(a,c){return[[-4.4,2.6,1],[1,2.6,2],[6.2,2.6,1],[-1.6,7,1],[3.6,7,1.4]].map(([x,y,z],i)=>G([L([[2.5,-11],[2.6,-4],[2.45,4],[2.55,11]],a,[0,0,0],[0,i*1.3,0],1,{arc:i%2?PI*2:PI*1.35,n:14}),i%2?null:B(4.2,22,.4,c,[-.4,0,-.8],[0,.5,0]),C(2.4,2.4,.3,c,[0,11,0]),C(2.4,2.4,.3,c,[0,-11,0])],[x,y,z],[PI/2,0,(i-2)*.05]));}
+const manut=[
+ b('Pedra de amolar','Aldermere · cavada no meio pelo avô',()=>[F((u,v)=>[(u-.5)*17,3-.9*cos((u-.5)*PI)*1,(v-.5)*5.4],mt('pedra',0x7a7c78,0x5c5e5a,0x9a9c96,{r:.7,b:.3}),30,4),B(17,2.1,5.4,mt('pedra',0x7a7c78,0x5c5e5a,0x9a9c96,{r:.9,b:.8}),[0,1,0],[0,0,0],1,.3),B(20,1.4,7.4,A.pau,[0,-.6,0]),S(1,mt('liso',0x6a7068,0x4a5048,0,{r:.04,b:0,cc:1,t:.6}),[2,2.3,.4],[0,0,0],[2,.2,1])]),
+ b('Óleo de arma','Ferrugal · uma gota por palmo, pano de linho',()=>[garrafa([[0,.2],[2,0],[2.2,1],[2,4],[.8,5.4],[.6,7.4],[.9,7.6]],A.vidro,{l:3,r:.6,lc:mt('liso',0x9a7c24,0x7a5c14,0,{r:.08,b:0})}),F((u,v)=>[(u-.5)*9+6,.3+.6*sin(u*7)*sin(v*5+1)*.8+.4,(v-.5)*8+1],crosta(0xa89878,0x5c4e34,0x3a2e1c,{b:.5}),20,20)]),
+ b('Graxa de couro','Aldermere · sebo e fuligem, dedo preto por três dias',()=>[L([[0,0],[4.4,0],[4.6,.4],[4.6,2.4],[4.2,2.4],[4.2,.8],[0,.8]],A.estanho),L([[0,0],[4.1,0],[2.6,.5],[1.4,.1],[0,.3]],mt('liso',0x2a1d12,0x1a110a,0x4a3622,{r:.22,b:.5,cc:.6}),[0,1.7,0],[0,0,0],1,{c:16}),L([[0,0],[4.8,0],[4.8,.9],[4.6,.9],[4.5,.3],[0,.3]],A.estanho,[7.6,2.4,-3],[1.2,0,-.3])]),
+ b('Agulha e linha','Casa · costura camisa, vela e gente',()=>[C(1.4,1.4,.5,A.pau,[0,.3,0]),C(1.4,1.4,.5,A.pau,[0,4.4,0]),W(1.05,.6,4.1,12,A.laV,.2,{fio:1}),U([[1,2,1],[4,.4,3],[8,.3,2],[9,.3,-2],[5,.3,-3]],.1,A.laV),U([[5,.3,-3],[9.4,.3,-5.4]],t=>.18*(1-Math.pow(t,8)),A.aco)]),
+ b('Remendo de tecido','Alfaiate · três panos de três mortos',()=>[[A.laG,-3,0],[A.linho,1.4,.4],[A.laV,4.4,-.3]].map(([a,x,q],i)=>F((u,v)=>[(u-.5)*(8+.3*sin(v*23)),.2+i*.45+.2*sin(u*7+i),(v-.5)*(7.4+.3*sin(u*27))],a,30,30,[x,0,i-1],[0,q,0]))),
+ b('Pregos','Ferrugal · cabeça batida à mão, contados na venda',()=>rep(14,i=>G([L([[0,-4],[.3,-3],[.42,2.6]],i%3?A.ferro:A.velho,[0,0,0],[0,0,0],1,{n:4}),L([[0,3.4],[.8,3.1],[1,2.6],[0,2.4]],i%3?A.ferro:A.velho,[0,0,0],[0,0,0],1,{n:6})],[r(-5,5),.5+(i%3)*.6,r(-4,4)],[PI/2,0,r(6.28)]))),
+ b('Corda','Salmoura · cânhamo e sal, nó que só afrouxa molhado',()=>[rep(3,k=>rep(3,i=>U(rep(50,(j,t)=>{const a=t*PI*3.9+k,q=t*90+i*2.1,R=7-k*.35;return[cos(a)*R+.45*cos(q)*cos(a),.9+k*1.7+t*.4+.45*sin(q),sin(a)*R+.45*cos(q)*sin(a)];}),.48,A.corda,{n:420,s:6}))),W(1.6,-1.7,1.7,4,A.corda,.5,{p:[6.6,3,0],q:[PI/2,0,0]})]),
+ b('Arame','Ferrugal · puxado a quente, corta a mão de quem tem pressa',()=>[U(rep(90,(j,t)=>{const a=t*PI*17,R=5.4+.8*sin(t*37);return[cos(a)*R,.5+t*2+.3*sin(t*61),sin(a)*R];}),.17,A.aco,{n:900,s:5}),rep(3,i=>W(1.5,-.7,.7,3,A.ferro,.14,{p:[cos(i*2.1)*5.4,1.5,sin(i*2.1)*5.4],q:[PI/2,0,-i*2.1],fio:1}))]),
+ b('Cola de peixe','Salmoura · fede quente, segura flecha e cadeira',()=>[pote(A.negro,4.2,5),C(3.2,3.2,.2,mt('liso',0xb08a4c,0x8a6430,0,{r:.1,b:.2,cc:.9}),[0,4.7,0]),U([[1,5,0],[4,9,1],[7,13,2]],.45,A.pau),tufo(C(.8,.8,1,A.pau,[1,5.4,0]),120,2.2,A.peleC,.06),U([[-3.6,5,1],[-4.3,3,1.4],[-4.4,1,1.6]],.4,mt('liso',0xb08a4c,0x8a6430,0,{r:.1,b:.2,cc:.9}))]),
+ b('Cera','Círculo Ancestral · bloco com marca de dedo e uma abelha dentro',()=>[L([[0,0],[5.4,0],[5.8,.8],[5,3.4],[0,3.6]],A.cera,[0,0,0],[0,0,0],1,{n:44}),X([[0,0],[5,-1.4],[5,1.4]],3,A.cera,[7.4,1.5,3],[-PI/2,0,.5],1,{b:.2}),S(.5,A.breu,[1.6,3.7,1],[0,.6,0],[1.8,.7,1]),rep(2,i=>S(.4,A.vidroC,[1.4,3.9,1+(i?.6:-.6)],[0,i?.5:-.5,0],[1.6,.2,.7]))])];
+
+const LV={};for(const l of[comida,bebida,medicina,luz,manut])for(const e of l)LV[e.n]=e;
+const memo=new Map();
+V8.coisas={LV,geo:(n,ql=.3)=>{const k=n+ql;if(!memo.has(k))memo.set(k,V8.banca.assa(LV[n],ql,'corpo'));return memo.get(k);},
+ malha:(n,ql)=>{const o=new T3.Mesh(V8.coisas.geo(n,ql),V8.armaria.comum);o.castShadow=o.receiveShadow=true;return o;}};
 }
 </script>
 <script type="text/plain" data-p="45-bichos">/* ---------- V8.4b — BICHOS: um corpo contínuo por animal, com esqueleto ----------
@@ -79778,6 +79875,158 @@ const F=V8.estudio.FAB,copia=m=>{m.geometry=m.geometry.clone();m.castShadow=fals
 for(const id in WEAPONS){let ok=0;try{ok=!!V8.armaGeo(id,.42);}catch(e){}if(!ok)continue;
  F['w:'+id]=g=>{const q=new T3.Group();q.add(copia(V8.armaMalha(id)));V8.armaCorda(q,id);q.rotation.set(Math.PI,Math.PI/2,0);g.add(q);};}
 for(const id of['broquel','pequeno','grande','torre','redondo','barril'])F['s:'+id]=g=>{const m=copia(V8.escudoMalha(id));m.position.set(0,0,0);m.rotation.y=Math.PI/2;g.add(m);};
+}
+</script>
+<script type="text/plain" data-p="89ld-consumiveis">/* ---------- CONSUMÍVEIS (docs/ITENS-CONSUMIVEIS.md) ----------
+   Comer, beber, tratar, acender e consertar, com preço no corpo. Ferida fecha devagar, nunca na hora.
+   Valor em cobres de hoje: prata da ficha vezes 4. O retrato e o chão usam o desenho da prancha (41c). */
+consumiveis:{
+  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
+  if(!IT||!CO){console.warn('consumíveis sem mochila ou sem desenho');break consumiveis;}
+  const Z=()=>({cura:0,calor:0,beb:0,coragem:0,limpo:0,cata:0,opio:0,opN:0,opD:0,liso:0,oleo:0,graxa:0,fedor:0,racao:[],uso:{},luz:null,luzOn:false});
+  let C=V8.consumo=Z();
+  const fome=n=>{player.hunger=cl(player.hunger+n,0,100);},sede=n=>{player.thirst=cl(player.thirst+n,0,100);},frio=n=>{player.cold=cl(player.cold-n,0,100);},dor=n=>{player.pain=cl(player.pain+n,0,100);},sono=n=>{player.fatigue=cl(player.fatigue+n,0,100);};
+  const sara=id=>{const t=player.diseases.some(d=>d.id===id);player.diseases=player.diseases.filter(d=>d.id!==id);return t;};
+  const bebe=n=>{C.beb=cl(C.beb+n,0,100);if(C.beb>70)setTimeout(()=>fe('O chão inclina. Mais uma e você dorme onde cair.'),1800);};
+  const perto=r=>enemies.some(e=>!e.dead&&!e.prey&&e.zone===player.zone&&Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<r);
+  const conta=k=>player.kit[k]||0;
+  /* ---- conserto: até três quartos, nunca novo ---- */
+  const MAD=/arco|besta|forcado|remo|bordao|clava|porrete|cajado|lanca|barril|funda/i,ferroP=id=>!!(LO&&LO.ferreiro&&LO.ferreiro[2]('p:'+id));
+  const arma=(ok,passo,diz,nao)=>{const w=player.weapon,mx=weaponMaxDur(w),d=durability[w]??mx,t=mx*.75;if(!ok(w))return fe(nao),false;if(d>=t)return fe('Isso já está tão bom quanto a mão sabe deixar.'),false;durability[w]=Math.min(t,d+mx*passo);fe(diz);return true;};
+  const roupa=(ok,passo,diz,nao)=>{let f=0,q=0;const a=player.armor;if(ok(a)){q=1;const mx=armorMaxDur(a),d=armorDur[a]??mx;if(d<mx*.75){armorDur[a]=Math.min(mx*.75,d+mx*passo);f=1;}}
+    for(const s in V8.eq){const id=V8.eq[s];if(s==='reserva'||!id||!V8.posse.includes(id)||ferroP(id))continue;q=1;const g=V8.gasto[id]??60;if(g<45){V8.gasto[id]=Math.min(45,g+60*passo);f=1;}}
+    if(!q)return fe(nao),false;if(!f)return fe('Nada aberto que peça linha.'),false;fe(diz);return true;};
+  const leve=a=>(ARMORS[a]||{}).weight==='leve';
+  const LUZ={con_velaSebo:[1500,8,.62,0],con_velaCera:[2400,10,.56,0],con_lamparina:[3600,17,.40,0],con_lanterna:[3600,24,.30,1]};/* segundos, força, quanto do escuro sobra, aguenta chuva */
+  const acende=(id,nome)=>{const eq=id==='con_lamparina'||id==='con_lanterna';
+    if(C.luz&&C.luz.k===id&&C.luz.s>0){C.luzOn=!C.luzOn;fe(C.luzOn?nome+' acesa.':id==='con_lanterna'?'A chapa gira e a noite volta.':nome+' apagada.');return false;}
+    if(C.luz&&C.luz.s>0&&C.luzOn)fe('Você troca uma luz pela outra.');
+    if(C.luz&&C.luz.k!==id&&C.luz.s>0)C.uso['resta_'+C.luz.k]=C.luz.s;/* a carga da outra espera */
+    const resta=eq&&C.uso['resta_'+id]||0;
+    if(eq&&C.uso[id]&&!resta){if((player.goods.gordura||0)<1){fe('Seca. Uma medida de gordura e ela volta.');return false;}player.goods.gordura--;}
+    C.uso[id]=1;C.luz={k:id,s:resta||LUZ[id][0]};delete C.uso['resta_'+id];C.luzOn=true;fe(nome+' acesa.');return!eq;};
+  /* [nome, kg, dias, valor, categoria, por espaço, verbo, segundos, efeito (false = não gasta), Faz, Cuidado, fala, usos] */
+  const D={
+   paoBranco:['Pão branco',.4,3,12,'comida',4,'Comer',1.6,()=>{fome(46);fe('Farinha peneirada. Some na boca antes de encher.');},'Meia fome.','Passa em três dias.','Pão de Aurelia. Comer mostra quem paga.'],
+   queijo:['Queijo curado',.5,40,20,'comida',3,'Comer',1.8,()=>{fome(46);sede(-10);fe('Duro, salgado, honesto. A sede vem depois.');},'Meia fome.','Dá sede.','Casca de cinza. A faca pede licença.'],
+   queijoFresco:['Queijo fresco',.4,2,8,'comida',3,'Comer',1.4,()=>{fome(30);fe('Ainda com gosto de curral.');},'Um terço da fome.','Azeda em dois dias.','Soro na folha, dois dias e pronto.'],
+   carneSeca:['Carne seca',.3,60,24,'comida',6,'Comer',1,()=>{fome(46);sede(-10);fe('Mastiga-se uma hora. O corpo aceita.');},'Meia fome, comida andando.','Dá sede.','Tira de rena, dura como o inverno.'],
+   peixeSalg:['Peixe salgado',.4,45,12,'comida',4,'Comer',1.8,()=>{fome(46);sede(-22);fe('Sal até o osso. Agora, água.');},'Meia fome.','Dá muita sede.','Três, amarrados pelo rabo. O sal fica no dedo.'],
+   linguica:['Linguiça defumada',.4,20,20,'comida',4,'Comer',1.6,()=>{fome(46);C.calor=Math.max(C.calor,90);C.fedor=hoje()+.06;fe('Gordura e fumaça. O cheiro fica em você.');},'Meia fome, e gordura contra o frio.','O cheiro chama bicho por um tempo.','Fumaça de forja, gosto de parafuso.'],
+   toucinho:['Toucinho',.5,30,16,'comida',4,'Comer',1.8,()=>{fome(30);C.calor=Math.max(C.calor,150);if(R()<.5)contractDisease('pantano');else fe('Gordura crua. O frio recua, o estômago pensa.');},'Gordura contra o frio.','Cru, meio a meio de passar mal.','Gordura com um risco de carne, para dar esperança.'],
+   ovos:['Ovos',.25,8,8,'comida',4,'Comer',1.2,()=>{fome(30);fe('Cru, de um gole. Um deles estava bom.');},'Um terço da fome.','Quebram fácil e passam em oito dias.','Quatro bons, um que você descobre depois.'],
+   maca:['Maçã',.2,14,4,'comida',6,'Comer',.9,()=>{fome(22);sede(12);fe('Bicho de um lado, doce do outro.');},'Um quarto da fome, e um gole.','Passada, fermenta.','Bicho de um lado, doce do outro.'],
+   pera:['Pera',.2,5,4,'comida',6,'Comer',.9,()=>{fome(22);sede(14);fe('Doce de escorrer no pulso.');},'Um quarto da fome, e um gole.','Machuca só de olhar.','De pomar murado, em Aurelia.'],
+   nozes:['Nozes',.3,120,12,'comida',6,'Comer',1.8,()=>{fome(30);fe('Pesam pouco e seguram uma noite.');},'Um terço da fome.','Quebrar demora.','Pesam pouco, seguram uma noite.'],
+   mel:['Mel em favo',.4,0,48,'comida',3,'Comer',1.2,()=>{fome(30);C.fedor=hoje()+.08;if(player.bleed>0||player.hp<player.maxHp)C.cura=Math.max(C.cura,8);fe('Doce demais para este lugar.');},'Um terço da fome. Ajuda a ferida a fechar.','O cheiro chama bicho por um tempo.','Escorre. Atrai abelha, criança e urso.'],
+   ensopado:['Ensopado de taverna',.8,1,16,'comida',2,'Comer',3.4,()=>{fome(90);frio(35);C.calor=Math.max(C.calor,120);fe('O caldo é de ontem. A panela é de sempre.');},'Fome inteira, e calor.','Come-se devagar e não dura um dia.','O caldo é de ontem, a panela é de sempre.'],
+   cervFraca:['Cerveja fraca',.6,10,4,'comida',3,'Beber',1.2,()=>{sede(20);fome(8);bebe(14);fe('Mais segura que o poço.');},'Um gole, e um pouco de fome.','Quatro, e a mão treme.','Mais segura que o poço, menos que o juízo.'],
+   cervForte:['Cerveja forte',.6,30,8,'comida',3,'Beber',1.2,()=>{sede(10);frio(12);C.calor=Math.max(C.calor,60);bebe(28);fe('Amarga e quente por dentro.');},'Calor, e meio gole.','Duas, e a mira abre.','Bigorna queimada na tampa.'],
+   vinho:['Vinho aguado',.6,15,8,'comida',3,'Beber',1.2,()=>{sede(20);bebe(12);fe('A jarra é honesta. O vinho, nem tanto.');},'Um gole.','Embriaga devagar.','A jarra é honesta, o vinho nem tanto.'],
+   hidromel:['Hidromel',.8,0,24,'comida',2,'Beber',1.5,()=>{frio(15);C.calor=Math.max(C.calor,120);C.coragem=hoje()+1/24;bebe(24);fe('Doce, e o medo dá um passo atrás.');},'Calor e coragem por uma hora.','Depois vem o sono.','De Hrafnvik. Chifre de boi não para em pé: bebe-se tudo.'],
+   aguard:['Aguardente',.7,0,20,'comida',2,'Beber',1,()=>{frio(30);sede(-12);dor(-12);bebe(40);fe('Lava a garganta e a memória.');},'Calor na hora.','Aumenta a sede e embriaga.','Lava ferida, garganta e memória.'],
+   leite:['Leite',1,1,4,'comida',2,'Beber',1.3,()=>{sede(12);fome(22);fe('Morno às cinco, azedo às nove.');},'Meio gole, e um quarto da fome.','Azeda no mesmo dia.','Morno às cinco, azedo às nove.'],
+   cha:['Chá de ervas',.5,1,8,'comida',2,'Beber',2.4,()=>{sede(16);frio(18);C.calor=Math.max(C.calor,90);sono(-12);fe('Quente na mão antes de servir por dentro.');},'Calor, e descansa um pouco.','Bebe-se devagar, no mesmo dia.','Quente na mão antes de servir por dentro.'],
+   curMel:['Curativo com mel',.15,60,36,'cura',5,'Usar',2.6,()=>{player.bleed=0;C.cura=Math.max(C.cura,24);C.limpo=hoje()+1;C.fedor=hoje()+.08;fe('O pano gruda e o sangue para. Fecha devagar, e limpo.');},'Estanca. Por um dia, a ferida não infecciona.','O cheiro chama bicho por um tempo.','Fecha limpo. Mosca também acha.'],
+   sutura:['Agulha e fio de sutura',.05,0,40,'cura',4,'Costurar',6,()=>{if(perto(24)){fe('Não com isso por perto. Precisa de lugar quieto.');return false;}if(player.hp>=player.maxHp*.8&&player.bleed<=0){fe('Nenhum corte fundo o bastante.');return false;}player.bleed=0;C.cura=Math.max(C.cura,48);dor(28);fe('Sete pontos. Você contou para não gritar.');},'Fecha corte fundo, devagar.','Dói. Pede lugar quieto e tempo.','Curva de osso, tripa de gato.'],
+   unguento:['Unguento de banha',.2,90,28,'cura',3,'Passar',2,()=>{dor(-22);C.cura=Math.max(C.cura,10);C.calor=Math.max(C.calor,60);C.liso=60;fe('Verde de erva, amarelo de porco. A mão fica lisa.');},'Alivia a dor e a frieira.','A arma escorrega na mão por um minuto.','Verde de erva, amarelo de porco.'],
+   cataplasma:['Cataplasma',.3,1,12,'cura',2,'Aplicar',4,()=>{C.cata=hoje()+.35;dor(-10);fe('Quente. Agora é esperar a noite puxar o ruim.');},'Leva a infecção em uma noite.','Não faz nada na hora. Vale só no mesmo dia.','Folha amassada quente, puxa o ruim para fora.'],
+   vinagre:['Vinagre',.6,0,12,'cura',2,'Lavar',2,()=>{dor(14);C.limpo=hoje()+.5;C.fedor=hoje()+.03;fe(R()<.6&&sara('infeccao')?'Arde até o osso. O podre sai.':'Arde até o osso. Limpo, por enquanto.');},'Limpa a ferida. Às vezes leva a infecção.','Arde, e o cheiro denuncia.','Vinho que virou remédio de tanto esperar.'],
+   limpeza:['Aguardente de limpeza',.5,0,32,'cura',2,'Lavar',2,()=>{dor(24);C.limpo=hoje()+1;fe(sara('infeccao')?'A vista branqueia. O podre morre ali mesmo.':'A vista branqueia. Mais limpo que isso, só osso.');},'Limpa a ferida e leva a infecção.','Dói muito.','A mesma da taverna, com outro preço.'],
+   opio:['Ópio de papoula',.05,0,120,'cura',4,'Tomar',1.6,()=>{player.pain=0;C.opio=hoje()+.5;C.opN++;C.opD=hoje();fe(C.opN>=5?'A dor vai. Você já esperava por isso desde cedo.':'A dor vai embora. O resto também, um pouco.');},'Tira a dor por meio dia.','A vista pesa. Na quinta vez, o corpo pede.','Tira a dor e fica com o dono.'],
+   tochaPinho:['Tocha de pinho',.8,0,8,'ofício',3,'Preparar',1,()=>{if(player.torch>3000){fe('Você já carrega luz que chegue.');return false;}player.torch=Math.min(3600,player.torch+600);fe('Pinho e resina. Mais dez minutos de luz.');},'Dez minutos de luz para a tocha.','Apaga na chuva.','Resina ferve e estala: dura pouco, ilumina longe.'],
+   tochaPano:['Tocha de pano e sebo',.7,0,4,'ofício',3,'Preparar',1,()=>{if(player.torch>3180){fe('Você já carrega luz que chegue.');return false;}player.torch=Math.min(3600,player.torch+420);fe('Camisa velha e porco. Mais sete minutos.');},'Sete minutos de luz para a tocha.','Apaga na chuva.','Camisa velha e porco. Fuma mais que acende.'],
+   velaSebo:['Vela de sebo',.1,0,4,'ofício',8,'Acender',.8,()=>acende('con_velaSebo','Vela'),'Luz fraca por vinte e cinco minutos.','Vento e chuva apagam.','Pisca, pinga e cheira a cozinha.'],
+   velaCera:['Vela de cera',.12,0,16,'ofício',8,'Acender',.8,()=>acende('con_velaCera','Vela'),'Luz limpa por quarenta minutos.','Vento e chuva apagam.','Queima direita, custa a semana.'],
+   lamparina:['Lamparina a óleo',.6,0,56,'ofício',1,'Acender ou apagar',.6,()=>acende('con_lamparina','Lamparina'),'Uma hora por carga. Enche-se com uma gordura.','Na chuva, apaga. Na água, perde a carga.','Bico de barro, óleo de tâmara.'],
+   lanterna:['Lanterna furta-fogo',1.2,0,192,'ofício',1,'Abrir ou fechar',.4,()=>acende('con_lanterna','Lanterna'),'Uma hora por carga, até na chuva. Fecha-se a luz sem apagar. Enche-se com uma gordura.','Só água funda apaga.','Gira a chapa e a noite volta. A milícia desconfia.'],
+   amolar:['Pedra de amolar',.7,0,24,'ofício',1,'Amolar',4,()=>arma(w=>!MAD.test(w)&&!/tocha|pedraMao|garrafa|badalo|corrente/i.test(w),.25,'O fio volta. Não o de novo, o de uso.','Isso não tem fio.'),'Devolve o fio até três quartos.','Gasta-se em vinte vezes. Faz barulho.','Cavada no meio pelo avô.',20],
+   oleo:['Óleo de arma',.2,0,20,'ofício',3,'Passar',2,()=>{C.oleo=hoje()+10;C.liso=20;fe('Uma gota por palmo. A ferrugem espera.');},'Por dez dias, a arma gasta a metade.','A mão escorrega por uns segundos.','Uma gota por palmo, pano de linho.'],
+   graxa:['Graxa de couro',.3,0,12,'ofício',3,'Passar',2.4,()=>{C.graxa=hoje()+6;fe('Sebo e fuligem. A chuva escorre por fora.');},'Por seis dias, a chuva molha a metade.','Dedo preto por três dias.','Sebo e fuligem, dedo preto por três dias.'],
+   linha:['Agulha e linha',.05,0,8,'ofício',5,'Costurar',4,()=>{if(player.darkness>.5){fe('No escuro, costura-se o dedo.');return false;}return roupa(leve,.25,'Ponto miúdo. Fecha o vento de fora.','Nada de pano no corpo.');},'Conserta pano e couro até três quartos.','Precisa de luz.','Costura camisa, vela e gente.'],
+   remendo:['Remendo de tecido',.1,0,4,'ofício',5,'Remendar',3,()=>roupa(leve,.4,'Três panos de três mortos. Segura.','Nada de pano no corpo.'),'Tapa rasgo grande, até três quartos.','Fica à vista.','Três panos de três mortos.'],
+   cola:['Cola de peixe',.2,30,16,'ofício',3,'Colar',5,()=>arma(w=>MAD.test(w),.45,'Fede, mas segura. Deixa secar.','Isso não se cola.'),'Conserta cabo, arco e haste até três quartos.','Fede.','Fede quente, segura flecha e cadeira.']};
+  for(const id in D){const d=D[id],k='con_'+id;player.kit[k]=player.kit[k]||0;KIT_KG[k]=d[1];KIT_NAME[k]=d[0];
+    IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],d[0],d[4],[1,/tocha/.test(id)?2:1],d[5],d[2],d[3],d[11]];}
+  IT['c:food'][1]='Pão preto';IT['c:bandage'][1]='Curativo de linho';IT['g:lenha']&&(IT['g:lenha'][1]='Lenha seca');
+  /* ---- o desenho: chão, ficha e retrato ---- */
+  const VEL={'c:food':'Pão preto','c:bandage':'Curativo de linho','c:water':'Cantil de couro','g:lenha':'Lenha seca','k:sopa':'Sopa em tigela','k:racao':'Ração de viagem','k:carne':'Carne crua','k:prep_veneno':'Veneno de caça'},NM={...VEL};for(const id in D)NM['k:con_'+id]=D[id][0];
+  const boas={};for(const k in NM)if(CO.LV[NM[k]])boas[k]=NM[k];else console.warn('sem desenho: '+NM[k]);V8.coisas.de=boas;
+  const _mo=V8.modelo,feito={};V8.modelo=k=>{if(!boas[k])return _mo(k);if(!feito[k]){const g=new T3.Group();g.add(CO.malha(boas[k],.22));feito[k]=g;}return feito[k];};
+  if(V8.estudio){const F=V8.estudio.FAB;for(const k in boas)F[k]=g=>{const o=CO.malha(boas[k],.55);o.geometry=o.geometry.clone();o.castShadow=false;g.add(o);};}
+  /* ---- usar ---- */
+  const _ue=V8.usoExtra;V8.usoExtra=k=>{const id=k.startsWith('k:con_')&&k.slice(6),d=id&&D[id];if(!d)return _ue?_ue(k):null;const kk='con_'+id;
+    return[d[6],it=>{if(conta(kk)<=0)return;const verbo={Comer:'comendo',Beber:'bebendo',Tomar:'tomando',Costurar:'costurando',Amolar:'amolando',Acender:'acendendo'}[d[6]]||'usando',est=(it&&it.est)||(d[2]?['fresco','passado','podre'].find(q=>V8.soma(k,q)>0):'')||'';
+      V8.faz(verbo,d[7],()=>{if(conta(kk)<=0)return;const h=player.hunger,q=d[8]();if(q===false)return;
+        if(d[12]){C.uso[kk]=(C.uso[kk]||0)+1;if(C.uso[kk]<d[12])return;C.uso[kk]=0;fe(d[0]+': acabou na sua mão.');}
+        V8.tiraItem({k,est},1);
+        if(est==='podre'||est==='passado'){const p=est==='podre';player.hunger=h+(player.hunger-h)*(p?.3:.75);if(d[4]==='comida'&&R()<(p?.75:.12))contractDisease('pantano');else fe(p?'Estava podre. Você sabia.':'Já passou do ponto. Desce assim mesmo.');}});}];};
+  const _fi=V8.ficha;V8.ficha=it=>{const h=_fi(it),d=it.k&&it.k.startsWith('k:con_')&&D[it.k.slice(6)];if(!d)return h;const u=C.uso[it.k.slice(2)]||0;return h.replace('</dl>','<dt>Faz</dt><dd>'+d[9]+'</dd><dt>Cuidado</dt><dd>'+d[10]+'</dd>'+(d[12]&&u?'<dt>Resta</dt><dd>'+(u<d[12]*.4?'quase inteira':u<d[12]*.75?'pela metade':'no fim')+'</dd>':'')+'</dl>');};
+  /* ração três dias seguidos: o fôlego cai */
+  const _hr=player.kit.racao;let rN=_hr||0;
+  /* ---- o corpo, a cada quadro ---- */
+  const _us=updateSurvival;updateSurvival=function(dt){const mol=player.wet,dw=durability[player.weapon];_us(dt);if(!started||player.dead)return;const t=hoje();
+    if(C.graxa>t&&player.wet>mol&&player.wet<100)player.wet=mol+(player.wet-mol)*.5;
+    if(C.cura>0){const q=Math.min(C.cura,dt*.55);C.cura-=q;if(player.bleed<=0)player.hp=Math.min(player.maxHp,player.hp+q);}
+    if(C.calor>0){C.calor-=dt;player.cold=Math.max(0,player.cold-dt*.9);}
+    if(C.liso>0)C.liso-=dt;
+    if(C.beb>0){C.beb=Math.max(0,C.beb-dt*.14);if(C.beb>35&&!V8.fazendo())camYaw+=Math.sin(performance.now()/900)*dt*.05*(C.beb-35)/30;}
+    if(C.coragem&&t>C.coragem){C.coragem=0;sono(18);fe('A coragem vai embora e deixa o sono no lugar.');}
+    if(C.cata&&t>C.cata){C.cata=0;fe(sara('infeccao')?'A noite puxou o ruim. O pano saiu sujo, a ferida não.':'O pano esfriou. A carne desinchou.');}
+    if(C.opio>t)player.pain=0;
+    if(conta('racao')<rN){C.racao.push(Math.floor(t));C.racao=[...new Set(C.racao)].filter(x=>x>t-4);}rN=conta('racao');
+    /* luz pequena: vela, lamparina, lanterna. A tocha acesa manda */
+    const L=C.luz;if(L&&C.luzOn){const Q=LUZ[L.k],fora=player.zone==='vila'&&!(player.terrain&&player.terrain.shelter),w=weather.cur;L.s-=dt;
+      if(player.swimming){C.luzOn=false;L.s=0;fe('A água levou a luz.');}
+      else if(!Q[3]&&fora&&(w.rainAmt>.25||w.wind>.75)){C.luzOn=false;fe('O tempo apagou a chama.');}
+      else if(L.s<=0){C.luzOn=false;C.luz=null;fe('A luz acabou.');}
+      else if(!player.lit){const e=player.darkness*Q[2];player.darkness=e;document.getElementById('dark').style.opacity=e.toFixed(2);}}
+    if(C.opio>t){const el=document.getElementById('dark');el.style.opacity=Math.min(.85,(+el.style.opacity||0)+.16).toFixed(2);}};
+  /* a luz no mundo: fonte solta na cena, como a da tocha, mais fraca e parada; o objeto vai no cinto, a vela na mão */
+  const PV={},NOV={con_velaSebo:'Vela de sebo',con_velaCera:'Vela de cera',con_lamparina:'Lamparina a óleo',con_lanterna:'Lanterna furta-fogo'};let posta=null;const foco=new T3.PointLight(0xffa552,0,14,1.8),vF=new T3.Vector3();foco.userData.keep=true;scene.add(foco);
+  const peca=k=>{if(PV[k])return PV[k];const g=new T3.Group(),o=CO.malha(NOV[k],.3),b=o.geometry.boundingBox,q=k==='con_lanterna';g.add(o);
+    const f=new T3.Mesh(q?new T3.CylinderGeometry(.034,.036,.085,12):new T3.SphereGeometry(.013,8,6),new T3.MeshBasicMaterial({color:0xffb45c}));f.name='chama';if(!q)f.scale.y=1.9;f.position.set(k==='con_lamparina'?b.max.x-.012:0,q?.095:b.max.y+(k==='con_lamparina'?-.012:.012),0);g.add(f);return PV[k]=g;};
+  const _ut=updateTorch;updateTorch=function(dt){_ut(dt);const L=C.luz,on=L&&C.luzOn&&!player.lit&&!player.dead,k=on?L.k:null;
+    if(k!==posta){if(posta&&PV[posta].parent)PV[posta].parent.remove(PV[posta]);posta=k;}
+    if(!on){foco.intensity=0;return;}const g=peca(k),vela=/vela/.test(k),mao=(P.J||P.joints||{}).wristL,pai=vela&&mao?mao:P.g;if(g.parent!==pai){pai.add(g);vela&&pai!==P.g?g.position.set(0,-.10,.05):g.position.set(-.30,.80,.06);}
+    player.lit=true;const fim=.45+.55*Math.min(1,L.s/20);foco.intensity=LUZ[k][1]*1.5*fim*(V8.treme?V8.treme(3.1,LUZ[k][3]?.05:.14):1);foco.distance=LUZ[k][3]?16:10;
+    P.g.updateMatrixWorld();P.g.localToWorld(vF.set(-.62,k==='con_lanterna'?1.15:1.35,.55));foco.position.copy(vF);};
+  const _sm=survivalMul;survivalMul=function(){const t=hoje();let m=_sm();if(C.beb>35)m*=.9;if(C.coragem>t)m*=1.06;if(C.liso>0)m*=.9;if(C.opN>=5&&C.opio<t&&t-C.opD<4)m*=.88;if(C.racao.length>=3)m*=.93;return m;};
+  const _ch=V8.cheiro;V8.cheiro=()=>_ch()+(C.fedor>hoje()?.5:0);
+  const _cd=contractDisease;contractDisease=function(id){if(id==='infeccao'&&C.limpo>hoje())return;return _cd(id);};
+  /* óleo: um golpe sim, um não, a lâmina não gasta */
+  {const o=V8.poseAll;let w=null,d=0;V8.poseAll=x=>{o(x);const id=player.weapon,v=durability[id];if(id===w&&v===d-1&&C.oleo>hoje()&&R()<.5)durability[id]=d;w=id;d=durability[id];};}
+  /* ---- quem vende: cada coisa com quem a faria ---- */
+  if(LO){const põe=(id,L)=>{const q=LO[id]&&LO[id][3];if(q)for(const[k,n]of L)q.push(['k:con_'+k,n]);},comp=(id,re)=>{if(!LO[id])return;const f=LO[id][2];LO[id][2]=k=>f(k)||re.test(k);};
+    põe('feirante',[['queijo',2],['queijoFresco',3],['ovos',3],['maca',6],['nozes',3],['leite',2],['velaSebo',5],['remendo',3],['linha',2]]);
+    põe('padeiro',[['paoBranco',2]]);
+    põe('taverneiro',[['ensopado',4],['cervFraca',8],['cervForte',3],['vinho',4],['aguard',2],['linguica',2],['vinagre',2]]);
+    põe('cirurgiao',[['curMel',2],['sutura',2],['unguento',2],['cataplasma',2],['cha',3],['limpeza',1]]);
+    põe('curtidor',[['graxa',3],['linha',2]]);
+    põe('severo',[['peixeSalg',8],['toucinho',2]]);põe('benedita',[['peixeSalg',6],['cola',3],['vinagre',2]]);
+    põe('ifigenia',[['velaSebo',6],['velaCera',4],['linha',3],['remendo',3]]);
+    põe('leocadia',[['lamparina',1],['lanterna',1],['oleo',2],['carneSeca',3],['hidromel',1]]);
+    põe('receptador',[['lanterna',1],['opio',2],['tochaPinho',3]]);
+    põe('nevoa',[['opio',1],['mel',1],['hidromel',2],['pera',3],['lamparina',1]]);
+    comp('feirante',/^k:con_(queijo|queijoFresco|ovos|maca|pera|nozes|mel|velaSebo|velaCera|tochaPinho|tochaPano|remendo|linha)$/);
+    comp('taverneiro',/^k:con_(cerv|vinho|hidromel|aguard|linguica|toucinho|queijo|mel|peixeSalg)/);
+    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo)$/);
+    comp('leocadia',/^k:con_(lamparina|lanterna|oleo|opio)$/);
+    /* a forja troca a banca toda semana; pedra e óleo ficam sempre no canto do balcão */
+    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;}}return _al(id);};}
+  /* ---- quem larga: o que a pessoa levava ---- */
+  const BOLSO=[[/soldad|guarda|mil[ií]cia|coorte|capit|sentinela|cavaleiro/i,['queijo','amolar','oleo','sutura','vinho','curMel']],[/ca[çc]ador|mateir|batedor/i,['carneSeca','nozes','tochaPinho','mel']],[/bandid|ladr|saltead|contraband|desertor/i,['aguard','cervForte','lanterna','tochaPano','carneSeca']],[/afogad|pescador|marujo|barqueir/i,['peixeSalg','cola','aguard']],[/monge|sacrist|padre|devoto|sineir/i,['velaCera','vinho','cha']],[/./,['tochaPano','velaSebo','linha','remendo','maca','queijo','cervFraca']]];
+  V8.bolsoDe=e=>{const n=(e.baseName||'')+' '+(e.name||'');return BOLSO.find(b=>b[0].test(n))[1];};
+  const cai=(z,x,zz,id)=>{const k='k:con_'+id,it=dropLoot(z,x,zz,D[id][0].toLowerCase(),()=>{V8.dar(k,1);fe('Pegou: '+D[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();const m=CO.malha(D[id][0],.22);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};V8.caiCoisa=cai;
+  const _rd=rollDrop;rollDrop=function(e){_rd(e);if(!e||e.isVillager||e.animal||e.boss||e.especie||R()>.24)return;const L=V8.bolsoDe(e);cai(e.zone,e.pos.x+.7,e.pos.z-.6,L[Math.floor(R()*L.length)]);};
+  /* ---- guardar ---- */
+  const CH=Object.keys(D).map(k=>'con_'+k),num=(v,a,b)=>Number.isFinite(+v)?cl(+v,a,b):0;
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),kitCon:Object.fromEntries(CH.filter(k=>conta(k)).map(k=>[k,conta(k)])),consumo:JSON.parse(JSON.stringify(C))});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{const q=v&&v.kitCon||{};for(const k of CH)player.kit[k]=Math.floor(num(q[k],0,999));_ax(v);const c=v&&v.consumo||{};C=V8.consumo=Z();
+    for(const k of['cura','calor','beb','liso'])C[k]=num(c[k],0,300);for(const k of['coragem','limpo','cata','opio','opN','opD','oleo','graxa','fedor'])C[k]=num(c[k],0,1e6);
+    C.racao=Array.isArray(c.racao)?c.racao.filter(Number.isFinite).slice(-4):[];for(const k of CH)if(c.uso&&c.uso[k])C.uso[k]=num(c.uso[k],0,99);for(const k in LUZ)if(c.uso&&c.uso['resta_'+k])C.uso['resta_'+k]=num(c.uso['resta_'+k],0,LUZ[k][0]);
+    if(c.luz&&LUZ[c.luz.k]){C.luz={k:c.luz.k,s:num(c.luz.s,0,LUZ[c.luz.k][0])};C.luzOn=!!c.luzOn;}rN=conta('racao');};
+  V8.con={D,CH};
 }
 </script>
 <script type="text/plain" data-p="89m-telas">/* ---------- UMA TELA POR VEZ (auditoria da interface, fase 1) ----------

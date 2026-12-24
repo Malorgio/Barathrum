@@ -239,7 +239,7 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 | 1 | Auditoria de tudo o que existe | Feita em 22/12 |
 | 2 | Concept de armas, escudos, roupas, consumíveis, miscelânea e únicos | 30 pranchas em `previas/itens/folhas/`, com a modelagem refeita em 23/12; **espera Felipe** |
 | 3 | Ficha completa, quatro estados de desgaste, versão de cada cidade | Desgaste começado em espada, machado e adaga; o resto por fazer |
-| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Armas, escudos e armaduras no jogo em 23/12, na `main`, com o retrato da mochila; falta medir no M1 e os consumíveis |
+| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Armas, escudos e armaduras no jogo em 23/12, na `main`, com o retrato da mochila; 48 dos 63 consumíveis em 24/12; falta medir no M1 |
 | 5 | Sons, animações, economia e saque real | Por fazer; depende da recriação total |
 
 ## 11. Gente
@@ -253,7 +253,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 | Pedido | Documento | Próximo passo |
 |---|---|---|
 | Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | os sete povos no jogo; fase 3 a fazer |
-| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; fichas de todos os itens, menos os cinco únicos, em 24/12; falta levar roupas em camadas, consumíveis e diversos ao jogo |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; fichas de todos os itens, menos os cinco únicos, em 24/12; 48 dos 63 consumíveis no jogo em 24/12; falta levar roupas em camadas e diversos |
 
 ## 12. Roteiro, botânica e luta
 
