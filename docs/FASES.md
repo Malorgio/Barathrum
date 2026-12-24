@@ -253,7 +253,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 | Pedido | Documento | Próximo passo |
 |---|---|---|
 | Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | os sete povos no jogo; fase 3 a fazer |
-| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; seguem consumíveis e diversos |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; fichas de todos os itens, menos os cinco únicos, em 24/12; falta levar roupas em camadas, consumíveis e diversos ao jogo |
 
 ## 12. Roteiro, botânica e luta
 
