@@ -86,6 +86,7 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Água crua:** rio, canal de Ukhumar, oásis e lagoa. Uma em cada quatro faz mal; no charco, uma em cada duas. Misturada à limpa, estraga tudo.
 - **Água limpa:** poço da vila antiga e poço de Derradeira, taverna e feira. Junto do fogo, "Ferver a água" limpa a crua; com a caneca, na metade do tempo.
 - **Sal:** o mar não se bebe.
+- **Testado em 24/12:** encher no rio e no poço de Derradeira, ferver, beber (50 de 200 goles crus fizeram mal), peso, limite, bancas, guardar e voltar, sem erro no console. **Não testado:** charco, mar, oásis e partida longa. Fotos: `previas/itens/no-jogo/agua-*.jpg`; roteiro: `ferramentas/foto/itens/agua.json`.
 - **Falta:** poço visível em Aurelia, Ferrugal, Salmoura, Hrafnvik e Vila do Nevoeiro; odre que congela e racha na serra; derreter neve no fogo; ruído da caneca no cinto.
 
 | Falta | Por quê |
