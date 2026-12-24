@@ -211,12 +211,17 @@ As fotos de textura de Ferrugal passaram a um pacote separado, `ferrugal-fotos`,
 
 A vila travava o jogo no quadro em que aparecia: 113 chamadas de textura de uma vez. Agora `V8.aquece` (`src/v8/87-fotos.js`) prepara um material por quadro e sobe no máximo duas texturas por quadro, e só então a vila é mostrada.
 
-| Quadro em que a vila aparece | Antes | Depois |
-|---|---|---|
-| Mac em velocidade normal | 839, 661, 665 e 3345 ms | 145 ms (uma medida, só com as texturas repartidas) |
-| Mac lento, com outros jogos e testes abertos | 1107 a 1468 ms, mediana 1259 (9 medidas) | 312 a 645 ms, mediana 454 (10 de 11 medidas); uma deu 6129 ms, sem causa conhecida |
+Versão final, medida em 24/12 às 14h30, em três pares seguidos, um teste por vez (1440×900, chegando de fora):
 
-**A meta de 150 ms não está provada para a versão final:** falta medir com a máquina livre. O que sobra nesse quadro é o primeiro desenho da geometria (1665 envios, sem textura). Repartir por peças ou por material foi testado e piorou: vários quadros seguidos de 100 a 340 ms. A vila leva mais tempo para aparecer: `V8.aquece` somou de 6 a 20 s com o Mac lento; em velocidade normal, só as texturas repartidas não alongaram a carga. As fotos de antes e depois batem.
+| | Antes | Depois |
+|---|---|---|
+| Quadro em que a vila aparece | 430, 773 e 878 ms | 99, 161 e 134 ms |
+| Tranco dos programas, um a três segundos antes | 306, 712 e 314 ms | não apareceu |
+| Carga inteira | 6,7, 9,6 e 17,6 s | 10,1, 8,5 e 22,4 s |
+
+No terceiro par o Mac já estava mais lento. **O que continua acima de 150 ms:** logo depois da chegada, antes da etapa mudada, há quadros de 163 a 191 ms, que também existem na versão de antes (165 a 245 ms) e não foram investigados. Com o Mac sobrecarregado, mais cedo no mesmo dia, o quadro da vila teve mediana de 454 ms, contra 1259 ms antes, e uma de 11 medidas deu 6129 ms, sem causa conhecida; não se repetiu às 14h30.
+
+O que sobra no quadro da vila é o primeiro desenho da geometria (1665 envios, sem textura). Repartir por peças ou por material foi testado e piorou: vários quadros seguidos de 100 a 340 ms. A preparação leva cerca de 3 a 5 s, com a vila ainda escondida. As fotos de antes e depois batem.
 
 **Outras cidades, medidas no jogo sem mudança; nada foi mudado nelas:**
 
