@@ -29,7 +29,7 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 | 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | 26 armaduras no jogo em 23/12, cinco novas (lamelar, linotórax, avental do Quinto, colete de cordame, traje da vigília). Fichas de 60 peças em [ITENS-ROUPAS.md](ITENS-ROUPAS.md) (24/12). Falta: camadas no jogo; peça saqueada folgada e barulhenta |
 | 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Pranchas 15 a 19 e 63 fichas em [ITENS-CONSUMIVEIS.md](ITENS-CONSUMIVEIS.md). **48 no jogo em 24/12** (39 novos, 9 que já existiam e ganharam o desenho). Faltam 15, com o motivo, [abaixo](#consumíveis-no-jogo) |
 | 6 | Diversos: ferramenta, casa, escrita, chave, mercadoria, religioso e funerário, pessoal, estranho sem ser mágico | Pranchas 20 a 28 e 100 fichas em [ITENS-DIVERSOS.md](ITENS-DIVERSOS.md) (24/12). Falta entrar no jogo |
-| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Regra no jogo em 23/12: lendários fora das lojas e do saque sorteado. Faltam as fichas |
+| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Regra no jogo em 23/12: lendários fora das lojas e do saque sorteado. As cinco fichas estão em [ITENS-UNICOS.md](ITENS-UNICOS.md) (24/12). Falta entrar no jogo |
 | 8 | Desenhos e inventário: mesma luz e escala, comparar, ampliar, ordenar, buscar, estado no desenho | Desenhos de armas, escudos e armaduras vêm do modelo do jogo desde 23/12 (`89lb-icones-armas.js`). Falta o resto |
 | 9 | Som e animação | Por fazer |
 | 10 | Economia: preço que oscila, tabela de preços, encomenda, conserto, item roubado reconhecido, desmonte | Por fazer |
