@@ -7,6 +7,10 @@ class S(http.server.SimpleHTTPRequestHandler):
     def end_headers(s): s.send_header('Cache-Control', 'no-store'); super().end_headers()
     def do_POST(s):
         m = re.fullmatch(r'/grava/([a-z0-9-]+\.jpg)', s.path); n = int(s.headers.get('Content-Length', 0))
+        a = re.fullmatch(r'/assado/([a-z0-9-]+\.(?:bin|json|jpg))', s.path)
+        if a and n < 20_000_000:  # corpo leve e texturas prontas, que ferramentas/cavaleiro.py leva para assets/cavaleiro
+            d = os.path.join(RAIZ, 'ferramentas', 'assados', 'cavaleiro'); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, a[1]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok'); return
         if not m or n > 20_000_000: s.send_error(400); return
         os.makedirs(SAIDA, exist_ok=True); open(os.path.join(SAIDA, m[1]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok')
     def log_message(s, *a): pass
