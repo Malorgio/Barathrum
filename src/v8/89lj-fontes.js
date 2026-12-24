@@ -11,7 +11,7 @@ fontes:{
   {const R=V8.aurelia;if(R){[[4.41,-41.78,-2.99],[26.07,46.33,-.14],[-17.78,40.92,-.23],[105.07,-49.37,2.98]].forEach(([u,v,g],i)=>{const[x,z]=R.mundo(u+Math.sin(g)*.8,v+Math.cos(g)*.8);fonte('aurelia'+(i+1),x,z,2.3,'Encher na bica','Água do aqueduto. Alguém conta os goles.');});
     const[x,z]=R.mundo(134,36);fonte('aureliaPatio',x,z,2.6,'Tirar água do poço','Água do pátio. Limpa, e sem recibo.');}}
   {const N=V8.nevoeiro;if(N&&N.O){const[ox,,oz]=N.O;fonte('nevoeiro',-24.5+ox,-19+oz,2.8,'Tirar água do poço','O balde sobe devagar. A água vem sem reflexo.');
-    if(N.P&&N.P.doM){const[x,z]=N.P.doM(-3.25,25.2);fonte('claustro',x+ox,z+oz,2.6,'Tirar água do poço','Água do claustro. Aqui se bebe calado.');}}}
+    /* o poço do claustro existe na pedra, mas o claustro é fechado: não há porta de fora até ele */}}
   /* Hrafnvik: o degelo desce por um canal que corta a cidade; enche-se em qualquer beira dele */
   {const H=V8.hrafnvik,I={label:'Encher no canal do degelo',fn:()=>{if(player.thirst<95||player.water<A.cabe())player.cold=Math.min(100,player.cold+4);A.poco('Água do degelo. Dói no dente.');}};
     if(H&&H.P&&H.P.canal){const O=H.P.O;A.fontes.push(()=>{const p=player.pos;if(player.swimming||Math.abs(p.x-O[0])>330||Math.abs(p.z-O[1])>330||player.water>=A.cabe()&&player.thirst>=95)return null;const[X,Z]=H.P.local(p.x,p.z),c=H.P.canal(X,Z);
