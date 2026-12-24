@@ -183,6 +183,28 @@ Prévia: `previas/vila-nevoeiro/cidade/`. Abrir com `python3 ferramentas/servido
 
 `cidade/cena.js` é a cena da fase 1 com as casas (`rua/casa.js`), os materiais em foto e a luz por vértice (`rua/foto.js`) da Rua do Sal. As 59 casas, os muros, a praça e St. Cuthbert usam o mesmo material. Fotos: `ferramentas/foto/aldermere/cidade.json`.
 
-**Falta na prévia:** valeta ainda lê como faixa; pedras da nave grandes e frias demais, sombras soltas no teto; folhagem do cemitério clara demais; gente é só escala.
+## Assada (23/12, 23h33)
 
-**Falta para entrar no jogo:** a cidade tem 2,5 a 2,8 milhões de triângulos por vista e até 760 chamadas de desenho, contra tetos propostos de 900 mil e 350. Antes de assar (molde: `ferramentas/nevoeiro-obra.js`, `ferramentas/nevoeiro.py`, `src/v8/88w-nevoeiro.js`), separar perto e longe: `c.perto` só na rua em que se está, `c.longe` no resto, e a igreja em casca fora do adro. Depois, colisão, os 6 moradores que ficariam dentro de parede, as 68 interações e os pontos fixos de missão em `questTarget()` (lista em "O que quebra").
+![Assada, reaberta do pacote](vila-nevoeiro-cidade/assada.jpg)
+
+`cidade/assar.html` separa a cidade em quadras de 16 m, reduz em três níveis (perto, meio, longe) e grava `ferramentas/assados/aldermere.bin` (25,7 MB, só no branch `cidades/aldermere-no-jogo`, porque será refeito quando as portas abrirem). Rodar de novo leva 50 s: servidor na 8791 e `/previas/vila-nevoeiro/cidade/assar.html`.
+
+| Vista | Triângulos antes | Assada | Desenhos | Teto proposto |
+|---|---|---|---|---|
+| Praça | 2,51 milhões | 961 mil | 819 | 900 mil / 350 |
+| Rua da Vela | 1,43 milhão | 530 mil | 522 | 700 mil / 300 |
+| Fachada | 1,42 milhão | 604 mil | 586 | 800 mil / 350 |
+| Rua da Água | 2,77 milhões | 987 mil | 968 | 700 mil / 300 |
+| Nave | 784 mil | 380 mil | 395 | 500 mil / 250 |
+
+O assado sai do mesmo leitor que o jogo usa. Canais por vértice: `aA` = luz do céu, lampião, altura sobre o chão, vermelho; `aL` = verde e azul. **FPS não medido.** Desenhos acima do teto: juntar materiais e quadras.
+
+**Falta na prévia:** pedras da nave grandes, juntas do piso da nave claras demais; folhagem do cemitério clara; gente é só escala.
+
+**Montar no jogo, nesta ordem** (o jogo só troca quando tudo isto abrir junto):
+
+1. Módulo novo no molde de `ferramentas/nevoeiro-obra.js` e `ferramentas/nevoeiro.py`, com os materiais de `rua/foto.js` (o shader lê `aE` e `color`; montar a partir de `aA` e `aL` como na prova de `assar.html`).
+2. Chão: `P.chao` da planta no lugar do relevo só na praça e no adro; colisão de 10 a 20 cm tirada do assado, como na Vila do Nevoeiro.
+3. Desligar o desenho antigo: `88b-casas.js` (casas), `89-vila.js` (praça e borda), `89d-st-cuthbert.js` (igreja), e os 135 obstáculos do anel (`obstacles`, `CASAS_NOVAS` e `CASAS` em `game-source.html`).
+4. Interiores (`88f-vila-dentro.js`, `88fa`, `88fb`, `15b`) seguem a casa: mudar a posição na lista de casas e abrir a porta no assado.
+5. Seis moradores, 68 interações e `questTarget()`; depois saves e FPS.
