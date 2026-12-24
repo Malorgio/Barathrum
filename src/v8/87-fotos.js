@@ -1,0 +1,22 @@
+/* ---------- V8.87 — A OBRA SOBE AOS POUCOS ----------
+   compileAsync prepara todos os materiais de uma vez, o que prende o jogo; e não envia as texturas, que então sobem todas à placa
+   no primeiro quadro em que a cidade aparece, o que o congela. V8.aquece faz as duas coisas quadro a quadro: chamar no lugar do
+   compileAsync, com tudo já na raiz, e antes de raiz.visible=true. */
+{
+  const quadro=()=>new Promise(r=>{const t=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(t);r();});});/* com a janela escondida não há quadro: o relógio garante o fim */
+  /* as fotos soltas do material e as que onBeforeCompile pôs nos uniformes */
+  const fotosDe=raiz=>{const P=renderer.properties,ms=new Set(),L=new Set(),poe=x=>{if(Array.isArray(x))x.forEach(poe);else if(x&&x.isTexture&&!x.isRenderTargetTexture&&!x.isVideoTexture&&x.version>0&&x.image&&P.get(x).__version!==x.version)L.add(x);};
+    raiz.traverse(o=>{if(o.material)for(const m of[].concat(o.material))ms.add(m);});
+    for(const m of ms){for(const k in m)poe(m[k]);for(const u of[P.get(m).uniforms,m.uniforms])if(u)for(const k in u)u[k]&&poe(u[k].value);}return[...L];};
+  /* um exemplar de cada programa: o mesmo material muda de programa se a malha é instanciada, tem cor por vértice com alfa ou tangente */
+  const exemplares=raiz=>{const V=new Map();raiz.traverse(o=>{if(!o.material)return;const a=o.geometry&&o.geometry.attributes||{},k=[o.isInstancedMesh?1:0,o.instanceColor?1:0,o.isSkinnedMesh?1:0,a.color?a.color.itemSize:0,a.tangent?1:0].join();
+      for(const m of[].concat(o.material)){const c=m.uuid+k;if(!V.has(c))V.set(c,o);}});return new Set(V.values());};
+  V8.aquece=async raiz=>{const t0=performance.now();let n=0;for(const o of exemplares(raiz)){await quadro();try{renderer.compile(o,camera,scene);}catch(e){}n++;}
+    await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz)];};
+  /* no máximo duas por quadro; a segunda só se a primeira foi leve */
+  V8.sobeFotos=async raiz=>{const L=fotosDe(raiz),t0=performance.now();let pior=0;
+    for(let i=0;i<L.length;){await quadro();const a=performance.now();let d=0;for(let n=0;n<2&&i<L.length&&d<6;n++){try{renderer.initTexture(L[i]);}catch(e){console.warn('foto',e);}i++;d=performance.now()-a;}pior=Math.max(pior,d);}
+    return[L.length,performance.now()-t0|0,+pior.toFixed(1)];};
+  /* Mostrar a obra de uma vez é de propósito (medido em 24/12/2026): a placa prepara os materiais do primeiro desenho em paralelo.
+     Em fatias de peças, ou um material por quadro, vários quadros seguidos travam e a soma piora. */
+}

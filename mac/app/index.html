@@ -73180,6 +73180,29 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!=='vila'||V8.submerso)return;let m=0;for(const f of FO)if(f!==praca)m=Math.max(m,f.k*(1-hyp(player.pos.x-f.x,player.pos.z-f.z)/13));if(m>0)L.g.gain.setTargetAtTime(m*.42,audioCtx.currentTime,.5);};
 }
 </script>
+<script type="text/plain" data-p="87-fotos">/* ---------- V8.87 — A OBRA SOBE AOS POUCOS ----------
+   compileAsync prepara todos os materiais de uma vez, o que prende o jogo; e não envia as texturas, que então sobem todas à placa
+   no primeiro quadro em que a cidade aparece, o que o congela. V8.aquece faz as duas coisas quadro a quadro: chamar no lugar do
+   compileAsync, com tudo já na raiz, e antes de raiz.visible=true. */
+{
+  const quadro=()=>new Promise(r=>{const t=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(t);r();});});/* com a janela escondida não há quadro: o relógio garante o fim */
+  /* as fotos soltas do material e as que onBeforeCompile pôs nos uniformes */
+  const fotosDe=raiz=>{const P=renderer.properties,ms=new Set(),L=new Set(),poe=x=>{if(Array.isArray(x))x.forEach(poe);else if(x&&x.isTexture&&!x.isRenderTargetTexture&&!x.isVideoTexture&&x.version>0&&x.image&&P.get(x).__version!==x.version)L.add(x);};
+    raiz.traverse(o=>{if(o.material)for(const m of[].concat(o.material))ms.add(m);});
+    for(const m of ms){for(const k in m)poe(m[k]);for(const u of[P.get(m).uniforms,m.uniforms])if(u)for(const k in u)u[k]&&poe(u[k].value);}return[...L];};
+  /* um exemplar de cada programa: o mesmo material muda de programa se a malha é instanciada, tem cor por vértice com alfa ou tangente */
+  const exemplares=raiz=>{const V=new Map();raiz.traverse(o=>{if(!o.material)return;const a=o.geometry&&o.geometry.attributes||{},k=[o.isInstancedMesh?1:0,o.instanceColor?1:0,o.isSkinnedMesh?1:0,a.color?a.color.itemSize:0,a.tangent?1:0].join();
+      for(const m of[].concat(o.material)){const c=m.uuid+k;if(!V.has(c))V.set(c,o);}});return new Set(V.values());};
+  V8.aquece=async raiz=>{const t0=performance.now();let n=0;for(const o of exemplares(raiz)){await quadro();try{renderer.compile(o,camera,scene);}catch(e){}n++;}
+    await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz)];};
+  /* no máximo duas por quadro; a segunda só se a primeira foi leve */
+  V8.sobeFotos=async raiz=>{const L=fotosDe(raiz),t0=performance.now();let pior=0;
+    for(let i=0;i<L.length;){await quadro();const a=performance.now();let d=0;for(let n=0;n<2&&i<L.length&&d<6;n++){try{renderer.initTexture(L[i]);}catch(e){console.warn('foto',e);}i++;d=performance.now()-a;}pior=Math.max(pior,d);}
+    return[L.length,performance.now()-t0|0,+pior.toFixed(1)];};
+  /* Mostrar a obra de uma vez é de propósito (medido em 24/12/2026): a placa prepara os materiais do primeiro desenho em paralelo.
+     Em fatias de peças, ou um material por quadro, vários quadros seguidos travam e a soma piora. */
+}
+</script>
 <script type="text/plain" data-p="88-casa">/* ---------- V8.11 — A CASA DA VIÚVA ----------
    Primeira casa feita no próprio lugar: a parede tem espessura, a porta tem
    dobradiça e quem entra não passa por tela preta. É a régua das outras. */
@@ -78161,7 +78184,7 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   N.monta=()=>{if(fase)return N.pronta;fase=1;return N.pronta=(async()=>{const t0=performance.now(),[A,F]=await Promise.all([__pacote('nevoeiro'),__pacote('ferrugal-fotos')]);
       N.grade(await desgz(A.grade));await FE.fotos(F);await materiais(A);const q=await FE.abre(A.obra,M,raiz);for(const o of q.L){const l=o.userData.lod;if(l!==1&&l!==2)o.visible=false;o.castShadow=o.castShadow||l===1;if(l===3)o.castShadow=false;}
       await chao(await desgz(A.chao));arvores();const ms=[];raiz.traverse(o=>o.isMesh&&ms.push(o.material));ruidoLeve(ms);for(const m in M)M[m].userData.v8a=true;
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}O=q;raiz.visible=true;detalhe(lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position));N.ms=performance.now()-t0;V8.nevoeiroPronta=1;})().catch(e=>{console.error('Nevoeiro',e);N.erro=String(e&&e.stack||e);});};
+      N.aqueceMs=await V8.aquece(raiz);O=q;raiz.visible=true;detalhe(lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position));N.ms=performance.now()-t0;V8.nevoeiroPronta=1;})().catch(e=>{console.error('Nevoeiro',e);N.erro=String(e&&e.stack||e);});};
   /* três níveis por quadra: placa por placa até 26 m, simples até 60 m, bloco de 32 m daí em diante */
   const DET=N.DET={perto:26,meio:60},dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
   const detalhe=p=>{for(const[ts,c,r]of CHAO){const d=dq(p,c,r),k=d<30?0:d<110?1:2;ts.forEach((o,i)=>o.visible=i===min(k,ts.length-1));}
