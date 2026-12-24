@@ -73,7 +73,7 @@ Conferido: primeira vez, pular, menu, Comandos, Configurações, Quem fez, cria�
 
 ## Rodada 15, em prévia (24/12/2026): logo vivo na sequência inteira
 
-**Logo frio nítido aprovado por Felipe em 24/12.** Felipe viu a prévia em movimento e escolheu **sem a heráldica**. No jogo desde 24/12, na branch: `src/telas/logo.js`.
+**Logo frio nítido aprovado por Felipe em 24/12.** Felipe viu a prévia em movimento e escolheu **sem a heráldica**. No jogo desde 24/12, na `main` por ordem dele: `src/telas/logo.js`.
 
 - **Vídeos sem logo:** `filme/r15/` (fora do commit), mesmos tempos e câmera. O logo é desenhado por cima (`logo-vivo.js` + `metal-r14.js`), do tamanho do vídeo na tela, com o mesmo corte.
 - **Luz do lago:** `luz-do-lago.jpg`, 62 miniaturas, uma por segundo. Serve ao jogo, que não pode ler o vídeo.
