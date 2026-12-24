@@ -2,14 +2,14 @@
 
 24/12/2026. Cinco itens. Gerado por `ferramentas/fichas_unicos.py`: edite lá, não aqui. Os mesmos dados saem em `previas/itens/fichas-unicos.json`.
 
-**Nada disto está no jogo.** São números e lugares de projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
+**No jogo:** a espada, o machado e a chave (`src/v8/89lg-unicos.js`) e o escudo (`src/v8/89lh-escudos.js`). Falta a adaga, com o motivo na ficha dela. Conserto, reação de quem vê e som próprio ainda são projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
 
 ## Regras
 
 - Existe um de cada. Nunca saem de saque sorteado nem de loja.
 - Nenhum é mais forte que a arma comum do mesmo tipo: valem pelo que contam e por quem os reconhece.
 - Nenhum é mágico.
-- Perdido ou vendido, não volta.
+- Ninguém compra. Perdido, não volta.
 
 ## Espada do fundador
 
@@ -23,10 +23,10 @@
 | O que se vê de perto | Um gume está comido e o outro, novo: o dono nunca virou a mão. As letras estão no sulco. |
 | Quatro estados | Inteira: letras fundas. Usada: o latão escurece. Gasta: o gume comido fica ondulado. Quebrada: parte no sulco, em cima do nome. |
 | Sujeira | Lacre vermelho esfarelado na palma de quem a segura. |
-| Para que serve | Luta como a espada de armar, sem vantagem. É prova: mostra de quem foi a cidade. |
+| Para que serve | Pela ficha, luta como a espada de armar. No jogo ela ainda bate mais (dano 58 contra 40), porque é o prêmio do Bispo: acertar jogando. É prova: mostra de quem foi a cidade. |
 | Valor | Não se vende. Nenhum mercador assina a compra. |
 | Conserto | Armeiro de Aurelia ou de Ferrugal. Afiar o gume comido apaga a marca do dono, e o armeiro pergunta antes. |
-| Onde está | Porão da Basílica de Aurelia, sobre um túmulo que ainda falta fazer. Tirar é furto. |
+| Onde está | No jogo: na cripta de St. Cuthbert, com o Bispo Oco. Ninguém sabe como foi parar tão longe de Aurelia. |
 | Quem vê | A guarda de Aurelia a reconhece desembainhada e manda parar. Em outra cidade é só uma espada velha. |
 | Som | Aço saindo de couro seco. |
 | Na mão | O golpe da espada de armar. |
@@ -48,7 +48,7 @@
 | Para que serve | Apara pouco e por pouco tempo. Vale pelo que conta a quem olha o avesso. |
 | Valor | Não se vende. |
 | Conserto | O ferreiro aperta a chapa. Fechar a racha, não aceita. |
-| Onde está | Encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite. |
+| Onde está | No jogo: encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite. |
 | Quem vê | Na Derradeira, os velhos calam e olham para o avesso. |
 | Som | Madeira solta batendo em ferro, a cada passo. |
 | Na mão | Aparo baixo e curto; as metades abrem no golpe. |
@@ -70,7 +70,7 @@
 | Para que serve | Corta como adaga. A luz ajuda a ler no escuro e denuncia quem a leva: não há como se esconder com ela na mão. |
 | Valor | Não se vende. Oferecê-la a um mercador faz correr a notícia. |
 | Conserto | Ninguém sabe. |
-| Onde está | Num túmulo de família sem ninguém para cuidar, longe das cidades. O lugar sai da lista das masmorras. |
+| Onde está | Ainda não está no jogo: espera um túmulo. Lugar: túmulo de família sem ninguém para cuidar, longe das cidades, da lista das masmorras. |
 | Quem vê | Quem conhece Lumen pergunta de quem você é filho. |
 | Som | Quase nenhum. Lumen não faz som. |
 | Na mão | Estocada curta, como a adaga cerimonial. |
@@ -92,7 +92,7 @@
 | Para que serve | Racha lenha melhor que a machadinha e derruba porta fraca. Arma por necessidade. |
 | Valor | Não se vende. Rui Lasca não aceita dinheiro por ele. |
 | Conserto | Qualquer ferreiro. Trocar o cabo perde os riscos. |
-| Onde está | Com o Ambrósio, que ainda anda na névoa: cai dele e só dele. Entra no jogo com a Aldermere nova. |
+| Onde está | No jogo: com o Ambrósio, que ainda anda na névoa. Cai dele e só dele, uma vez. |
 | Quem vê | Rui Lasca e Simão Duas-Cunhas param o que estão fazendo. |
 | Som | Ferro frouxo no cabo; na lenha, golpe seco. |
 | Na mão | Golpe de cima, com o peso do corpo. |
@@ -112,9 +112,9 @@
 | Quatro estados | Não gasta e não quebra: não é arma nem ferramenta. |
 | Sujeira | O latão está limpo onde o dedo passa, como se usado ontem. |
 | Para que serve | Não abre porta nenhuma. Quem a leva pode perguntar pela casa. |
-| Valor | Uma prata, pelo latão. Vendida, não volta. |
+| Valor | Não se vende. |
 | Conserto | Não se aplica. |
-| Onde está | No bolso de um morto de estrada, sempre o mesmo morto, longe de casa. |
+| Onde está | No jogo: com o Tomás, o que tentou sair pela estrada que não existe mais. Cai dele e só dele, uma vez. |
 | Quem vê | Cada um a quem se mostra lembra de uma casa azul, e nenhum aponta o mesmo lado. |
 | Som | Latão contra madeira oca. |
 | Na mão | Vira-se na mão; a tábua gira no barbante. |

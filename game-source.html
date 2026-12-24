@@ -5110,7 +5110,7 @@ function updateTorch(dt){
   player.lit=lit;
   handTorch.visible=mode==='hand';
   beltTorch.visible=mode==='belt';
-  if(P.shield)P.shield.visible=mode!=='hand'&&player.armor!=='trapos';
+  if(P.shield)P.shield.visible=mode!=='hand'&&player.shieldType!=='nenhum';
   const base=mode==='belt'?15:mode==='hand'?34:mode==='weapon'?30:0;
   const sputter=player.zone==='vila'?Math.max(0.3,1-weather.cur.rainAmt*0.45+Math.sin(t*31)*0.1*weather.cur.rainAmt-weather.cur.wind*0.06):1;
   playerLight.intensity=lit?(base+Math.sin(t*13)*4+Math.sin(t*29)*2)*sputter:0;
@@ -11024,7 +11024,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     blob.position.set(player.pos.x,
       floorYAt(player.zone,player.pos.x,player.pos.z)+0.03,player.pos.z);
     blob.visible=player.zone==='vila';};
-  window.__barathrum71={env:true};
+  window.__barathrum71=Object.assign(window.__barathrum71||{},{env:true});
 }
 
 /* ================= V7.2 — próximo estágio da auditoria =================

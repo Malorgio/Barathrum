@@ -38,7 +38,7 @@ label{display:flex;align-items:center;gap:8px;min-height:32px;font-size:15px;cur
 <canvas id="chao"></canvas><canvas id="cima" tabindex="0" role="img" aria-label="Mapa da ilha. Arraste para mover, use a roda ou as teclas mais e menos para o zoom, setas para andar."></canvas>
 <div id="espera">Abrindo o relevo…</div>
 <button id="abre" aria-label="Abrir lista de lugares" aria-expanded="false">☰</button>
-<aside id="lado"><h1>Barathrum</h1><p>Relevo, estradas e biomas lidos do jogo em 23/12/2026</p>
+<aside id="lado"><h1>Barathrum</h1><p>Relevo, estradas e biomas lidos do jogo em 24/12/2026</p>
 <input id="busca" type="search" placeholder="Buscar lugar" aria-label="Buscar lugar"><nav id="lista"></nav><div id="camadas"></div></aside>
 <div id="bot"><button id="mais" aria-label="Aproximar">+</button><button id="menos" aria-label="Afastar">−</button><button id="toda" aria-label="Ver a ilha inteira"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"/></svg></button><button id="medir" aria-label="Medir distância" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 15 15 2l5 5L7 20zM6 11l2.500 2.500M9 8l1.500 1.500M12 5l2.500 2.500"/></svg></button></div>
 <section id="ficha" hidden aria-live="polite"><button id="fecha" aria-label="Fechar">×</button><h3></h3><small></small><p></p></section>
@@ -54,8 +54,8 @@ const LUG=[
 ['ukhumar','Ukhumar',4600,2650,'cidade','A do Zigurate. Contou a água antes de contar os reis.'],
 ['derradeira','Derradeira',-6950,420,'cidade','A da Fronteira. As casas dão as costas para o oeste.'],
 ['salmoura','Salmoura',-300,2280,'cidade','A do Sal. Ruas sobre estacas, na margem norte do lago.'],
-['hrafnvik','Hrafnvik',1640,-3100,'prevista','A dos Corvos. Em prévia, ainda não está no jogo.'],
-['vila-do-nevoeiro','Vila do Nevoeiro',-4000,320,'proposta','Vila de passagem no encontro das estradas de Aldermere, Derradeira, Salmoura e Ferrugal, com o mosteiro dos escribas de Cuthbert no morro ao sul. Lugar aprovado, ainda não está no jogo.'],
+['hrafnvik','Hrafnvik',1640,-3100,'cidade','A dos Corvos. Casas de madeira e turfa em degraus sobre o fiorde, com cais e barcos.'],
+['vila-do-nevoeiro','Vila do Nevoeiro',-4000,320,'cidade','Vila de passagem no encontro das estradas de Aldermere, Derradeira, Salmoura e Ferrugal, com o mosteiro dos escribas de Cuthbert no morro ao sul.'],
 ['farol','O Farol',6646,3829,'ruina','Ruína na ponta sudeste, no fim da trilha que sai de Ukhumar.'],
 ['capela','A Capela',1892,3837,'ruina','Capela em ruína sobre o mar, com cemitério virado para a água.'],
 ['aldeia','A Aldeia',-5181,2027,'ruina','Aldeia abandonada na beira do Vale Afogado.'],
@@ -63,17 +63,20 @@ const LUG=[
 ['antas','As Antas',-3149,3506,'ruina','Três câmaras de pedra grande e a fila de pedras em pé que leva a elas.'],
 ['aqueduto','O Aqueduto',5921,2031,'ruina','Aqueduto quebrado, na terra seca a leste de Ukhumar.'],
 ['circulo-ancestral','Círculo Ancestral',92,30,'marco','Pedras em pé, ao lado de Aldermere.'],
-['lagoa','Lagoa da Revelação',-3690,660,'proposta','Onde a história começa: a praia, o píer e a ruína da tela de abertura, no alto do Vale Afogado. A trilha sobe 385 m até a portaria do mosteiro e desce ao largo da Vila do Nevoeiro. No jogo a lagoa ainda está no lugar antigo, ao sul de Aldermere.'],
+['lagoa','Lagoa da Revelação',-3690,660,'previsto','Onde a história começa: a praia, o píer e a ruína da tela de abertura, no alto do Vale Afogado. A trilha sobe 385 m até a portaria do mosteiro e desce ao largo da Vila do Nevoeiro. No jogo a lagoa ainda está no lugar antigo, ao sul de Aldermere.'],
 ['ponte','Ponte da Caldeira',4770,-830,'marco','714 m de alvenaria sobre o estreito, em dezoito arcos.'],
+...D.passos.map(a=>['passo-'+a[0],a[1],a[2],a[3],'marco','Passo de serra na estrada.']),
+...D.jogo.map(l=>[l[0],l[1],l[2],l[3],'lugar',l[4]]),
 ...D.abrigos.map((a,i)=>['abrigo-'+(i+1),a[0],a[1],a[2],'abrigo','Telhado, banco e uma faca presa à parede por corrente.'])];
 /* planejado, em outras frentes do projeto */
 const MASM=[['Cripta de St. Cuthbert',16,-75],['Fumeiro dos Três',-1700,1050],['O Sumidouro',1650,1510],['Mina do Degelo',-2250,-2430],['Forte do Passo Branco',-3864,-4166],['Catacumba dos Aûre',4435,-2494],['Porão do Anfiteatro',4615,-2613],['Igreja de Baixo',-3500,1750],['Casa das Comportas',-4300,2900],['Templo da Décima Terceira Hora',4900,2780],['Túmulo do Medidor de Dunas',6300,2600],['Garganta do Seixo',1140,3520],['Barco sob o Monte',840,-3640],['Casa do Nome Riscado',-6500,1240],['A Casa de Baixo',-6736,682]];
-MASM.forEach((m,i)=>LUG.push(['masmorra-'+(i+1),m[0],m[1],m[2],'masmorra','Masmorra planejada. Ainda não está no jogo.']));
-D.arr.forEach((c,i)=>c.l.forEach((l,k)=>LUG.push(['arredor-'+(i+1)+'-'+(k+1),l[0],l[1],l[2],'arredor','Arredores de '+c.n+', planejado: '+l[3]+'.'])));
+MASM.forEach((m,i)=>LUG.push(['masmorra-'+(i+1),m[0],m[1],m[2],'masmorra','Masmorra prevista. Ainda não está no jogo.']));
+D.arr.forEach((c,i)=>c.l.forEach((l,k)=>LUG.push(['arredor-'+(i+1)+'-'+(k+1),l[0],l[1],l[2],'arredor','Arredores de '+c.n+', previsto: '+l[3]+'.'])));
+D.europa.forEach(l=>LUG.push(['e-'+l[0],l[1],l[2],l[3],'previsto',l[4]]));
 const REG=[['Dentes Brancos',-1300,-4950,30],['Mata sem Fundo',-3500,-1750,24],['Mata do Meio',-1650,900,22],['Planície da Cinza',4100,-1750,24],['Vale Afogado',-3300,1500,22],['Brejo dos Devolvidos',-4500,2700,24],['Terra das Pedras em Pé',3150,2300,22],['Dunas',6500,1750,22],['Ilha da Caldeira',6250,-250,22]],
 MARES=[['Baía de Hrafnvik',-300,-3960,22],['Baía de Seixo',650,4150,22],['Lago de Salmoura',-300,2700,17]];
-const TIPO={cidade:'Cidade',prevista:'Cidade prevista',proposta:'Vila prevista',ruina:'Ruína',marco:'Marco',abrigo:'Abrigo',masmorra:'Masmorra planejada',arredor:'Arredores, planejado'};
-const CAM=[['curvas','Curvas',1],['mata','Mata',1],['estradas','Estradas',1],['grade','Grade',1],['nomes','Regiões',1],['planta','Construções',1],['arredor','Arredores',0],['masmorra','Masmorras',0]],L={};
+const TIPO={cidade:'Cidade ou vila',ruina:'Ruína',marco:'Marco',lugar:'Lugar no jogo',abrigo:'Abrigo',previsto:'Lugar previsto, ainda fora do jogo',masmorra:'Masmorra prevista',arredor:'Arredores, previsto'};
+const CAM=[['curvas','Curvas',1],['mata','Mata',1],['estradas','Estradas',1],['grade','Grade',1],['nomes','Regiões',1],['planta','Construções',1],['previsto','Previstos',1],['arredor','Arredores',1],['masmorra','Masmorras',1]],L={};
 $('camadas').innerHTML=CAM.map(([k,n,v])=>`<label><input type="checkbox" id="c-${k}" ${v?'checked':''}>${n}</label>`).join('');
 for(const[k,,v]of CAM){L[k]=!!v;$('c-'+k).addEventListener('change',e=>{L[k]=e.target.checked;pede();});}
 
@@ -152,14 +155,15 @@ const poli=P=>{linha(P,0);g.closePath();};
 const traco=(c,w,d=[])=>{g.strokeStyle=c;g.lineWidth=w;g.setLineDash(d);g.stroke();};
 let caixas=[];const cabe=(x,y,w,h)=>{const b=[x-w/2-3,y-h/2-1,x+w/2+3,y+h/2+1];if(b[2]<lado()||b[0]>W||b[3]<0||b[1]>Hh)return false;if(caixas.some(c=>b[0]<c[2]&&b[2]>c[0]&&b[1]<c[3]&&b[3]>c[1]))return false;caixas.push(b);return true;};
 const letra=(t,x,y,c,halo='rgba(255,255,248,.88)',lw=4)=>{g.lineJoin='round';g.setLineDash([]);if(halo){g.strokeStyle=halo;g.lineWidth=lw;g.strokeText(t,x,y);}g.fillStyle=c;g.fillText(t,x,y);};
-const nivel={cidade:99,proposta:99,prevista:99,ruina:16,marco:7,abrigo:7,masmorra:20,arredor:3};
-const mostra=l=>l===sel||(l[4]==='masmorra'?L.masmorra:l[4]==='arredor'?L.arredor:true)&&m<=nivel[l[4]];
+const nivel={cidade:99,ruina:99,marco:7,lugar:5,abrigo:7,previsto:99,masmorra:99,arredor:3},escrito={ruina:19,previsto:15,masmorra:9};
+const mostra=l=>l===sel||(l[4]==='masmorra'?L.masmorra:l[4]==='arredor'?L.arredor:l[4]==='previsto'?L.previsto:true)&&m<=nivel[l[4]];
 const simbolo=(l,x,y)=>{const t=l[4],s=l===sel;g.setLineDash([]);g.lineWidth=1.6;g.strokeStyle='#23281f';
- if(t==='cidade'||t==='prevista'||t==='proposta'){if(m<2.2&&t!=='prevista')return;g.fillStyle=t==='cidade'?'#23281f':t==='proposta'?'#16507c':'#fffef4';g.fillRect(x-5,y-5,10,10);g.strokeStyle=t==='proposta'?'#fff':t==='cidade'?'#fffef4':'#23281f';g.strokeRect(x-5,y-5,10,10);}
+ if(t==='cidade'){if(m<2.2)return;g.fillStyle='#23281f';g.fillRect(x-5,y-5,10,10);g.strokeStyle='#fffef4';g.strokeRect(x-5,y-5,10,10);}
  else if(t==='ruina'){g.strokeStyle='#fffef4';g.lineWidth=5;for(const c of[0,1]){g.beginPath();g.moveTo(x-6,y+5);g.lineTo(x-6,y-5);g.moveTo(x-2,y+5);g.lineTo(x-2,y-1);g.moveTo(x+2,y+5);g.lineTo(x+2,y-3);g.moveTo(x+6,y+5);g.lineTo(x+6,y-6);g.moveTo(x-8,y+5);g.lineTo(x+8,y+5);g.stroke();g.strokeStyle='#23281f';g.lineWidth=2;}}
  else if(t==='abrigo'){g.beginPath();g.moveTo(x-7,y+4);g.lineTo(x,y-6);g.lineTo(x+7,y+4);g.closePath();g.fillStyle='#fffef4';g.fill();g.stroke();}
+ else if(t==='previsto'){g.beginPath();g.arc(x,y,4.6,0,7);g.fillStyle='#fffef4';g.fill();g.strokeStyle='#16507c';g.lineWidth=2.4;g.stroke();}
  else if(t==='masmorra'){g.beginPath();g.moveTo(x-6,y-5);g.lineTo(x+6,y-5);g.lineTo(x,y+6);g.closePath();g.fillStyle='#5b2a6b';g.fill();g.strokeStyle='#fffef4';g.stroke();}
- else{g.beginPath();g.arc(x,y,t==='marco'?4.5:3.2,0,7);g.fillStyle=t==='marco'?'#23281f':'#8a4a12';g.fill();g.strokeStyle='#fffef4';g.stroke();}
+ else{g.beginPath();g.arc(x,y,t==='marco'||t==='lugar'?4.5:3.2,0,7);g.fillStyle=t==='marco'||t==='lugar'?'#23281f':'#8a4a12';g.fill();g.strokeStyle='#fffef4';g.stroke();}
  if(s){g.beginPath();g.arc(x,y,15,0,7);g.strokeStyle='#b3321f';g.lineWidth=3;g.stroke();}};
 const pinta=()=>{if(!pronto)return;
  if(alvo){const k=.2;const f=Math.exp(Math.log(alvo.m/m)*k);m*=f;cx+=(alvo.x-cx)*k;cz+=(alvo.z-cz)*k;if(Math.abs(Math.log(alvo.m/m))<.004&&hyp(alvo.x-cx,alvo.z-cz)<m){m=alvo.m;cx=alvo.x;cz=alvo.z;alvo=null;}else pede();}
@@ -174,15 +178,15 @@ const pinta=()=>{if(!pronto)return;
   for(const t of D.trilhas)if(t.t){linha(t.p);traco('#6d4a2a',clamp(3/m,1.5,20),m>1?[6,4]:[14,8]);}
   g.lineCap='butt';for(const t of[...D.estradas,...D.trilhas.filter(t=>!t.t)]){linha(t.p);traco('#5e2418',lar+1.8);}for(const t of[...D.estradas,...D.trilhas.filter(t=>!t.t)]){linha(t.p);traco(m<.8?'#dcae8c':'#c8472f',lar);}
   linha([[4420,-900],[5120,-760]],0);traco('#23281f',lar+4);traco('#f4efdc',lar);
-  for(const[p,f]of pr)if(f||m<4){linha(p);traco('#16507c',clamp(5/m,1.8,34),m<1?[16,10]:[5,4]);}g.lineCap='round';}
+  for(const[p,f]of pr)if(f||m<4){linha(p);traco('#5e2418',clamp(4/m,1.6,28)+1.6);linha(p);traco(m<.8?'#dcae8c':'#c8472f',clamp(4/m,1.6,28));}g.lineCap='round';}
  if(L.planta&&m<7){g.globalAlpha=clamp((7-m)/2,0,1);g.imageSmoothingEnabled=true;for(const p of PL){const s=p.N*p.s/m,x=X(p.x-.75),y=Y(p.z-.75);if(x<W&&y<Hh&&x+s>0&&y+s>0)g.drawImage(p.c,x,y,s,s);}
-  g.setLineDash([]);const V=D.vila;if(m<5){poli(V.largo);g.fillStyle='rgba(222,205,178,.9)';g.fill();poli(V.cerca);traco('#16507c',clamp(1/m,1,6));g.fillStyle='#27608c';for(const c of[...V.casas,...V.most]){poli(c);g.fill();}poli(V.patio);g.fillStyle='#b9cf95';g.fill();}
+  g.setLineDash([]);const V=D.vila;if(m<5){poli(V.largo);g.fillStyle='rgba(222,205,178,.9)';g.fill();poli(V.cerca);traco('#3e3029',clamp(1/m,1,6));g.fillStyle='#3e3029';for(const c of[...V.casas,...V.most]){poli(c);g.fill();}poli(V.patio);g.fillStyle='#b9cf95';g.fill();}
   g.fillStyle='#8c3324';for(const[x,z,r,w,d]of D.salCasas){const c=Math.cos(r),s=Math.sin(r);poli([[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([a,b])=>[x+a*c+b*s,z-a*s+b*c]));g.fill();}g.globalAlpha=1;}
- /* nomes, do mais importante ao menos */g.textAlign='center';g.textBaseline='middle';const ord=['cidade','proposta','prevista','ruina','marco','abrigo','masmorra','arredor'];
+ /* nomes, do mais importante ao menos */g.textAlign='center';g.textBaseline='middle';const ord=['cidade','ruina','marco','lugar','abrigo','previsto','masmorra','arredor'];
  const vis=LUG.filter(mostra).sort((a,b)=>(b===sel)-(a===sel)||ord.indexOf(a[4])-ord.indexOf(b[4]));
- for(const l of vis){const x=X(l[2]),y=Y(l[3]);if(x<-50||y<-50||x>W+50||y>Hh+50)continue;simbolo(l,x,y);if(m>2.2||!['cidade','proposta'].includes(l[4]))caixas.push([x-7,y-7,x+7,y+7]);}
- for(const l of vis){const x=X(l[2]),y=Y(l[3]),t=l[4],c=['cidade','prevista','proposta'].includes(t),f=c?(W<600?17:21):t==='ruina'||t==='marco'?16:15;g.font=(c?700:600)+' '+f+'px '+VOZ;const w=g.measureText(l[1]).width,af=c&&m<2.2?(t==='proposta'?-122/m-12:-130/m-14):0;
-  const P=c?[[0,af||-17],[0,af||18],[w/2+12,0],[-w/2-12,0]]:[[w/2+12,0],[-w/2-12,0],[0,-16],[0,16]];for(const[a,b]of P)if(cabe(x+a,af?Math.max(y+b,36):y+b,w,f)){letra(l[1],x+a,af?Math.max(y+b,36):y+b,t==='proposta'?'#16507c':t==='masmorra'?'#5b2a6b':t==='arredor'?'#74400f':'#1d211a');break;}}
+ const miudos=[];for(const l of vis){const x=X(l[2]),y=Y(l[3]);if(x<-50||y<-50||x>W+50||y>Hh+50)continue;simbolo(l,x,y);if(l[4]!=='cidade')miudos.push([x-7,y-7,x+7,y+7]);else if(m>2.2)caixas.push([x-7,y-7,x+7,y+7]);}
+ let ja=0;for(const l of vis){if(!ja&&l[4]!=='cidade'&&l!==sel){ja=1;caixas.push(...miudos);}if(l!==sel&&m>(escrito[l[4]]||99))continue;const x=X(l[2]),y=Y(l[3]);if(x<-300||x>W+300||y<-200||y>Hh+200)continue;const t=l[4],c=t==='cidade',f=c?(W<600?17:21):t==='ruina'||t==='marco'?16:15;g.font=(c?700:600)+' '+f+'px '+VOZ;const w=g.measureText(l[1]).width,af=c&&m<2.2?(l[0]==='vila-do-nevoeiro'?-122/m-12:-130/m-14):0;
+  const P=c?[[0,af||-17],[0,af||18],[w/2+12,0],[-w/2-12,0]]:[[w/2+12,0],[-w/2-12,0],[0,-16],[0,16]];for(const[a,b]of P)if(cabe(x+a,af?Math.max(y+b,36):y+b,w,f)){letra(l[1],x+a,af?Math.max(y+b,36):y+b,t==='previsto'?'#16507c':t==='masmorra'?'#5b2a6b':t==='arredor'?'#74400f':'#1d211a');break;}}
  if(L.nomes&&m>1.6){for(const[A,c]of[[REG,'rgba(52,56,38,.82)'],[MARES,'#2c5f79']])for(const[n,x,z,s]of A){const f=clamp(s*13/m,13,s*1.25);g.font='italic 600 '+f+'px '+VOZ;const w=g.measureText(n).width;if(m*w<5200&&cabe(X(x),Y(z),w,f))letra(n,X(x),Y(z),c,'rgba(255,255,248,.6)',3);}
   if(m<11){g.font='italic 600 14px '+VOZ;for(const r of D.rios){const p=r.p[r.p.length>>1],w=g.measureText(r.n).width;if(cabe(X(p[0])+w/2+10,Y(p[1]),w,14))letra(r.n,X(p[0])+w/2+10,Y(p[1]),'#2c5f79');}}}
  if(L.curvas&&m<13){g.font='600 13px '+VOZ;const lim=m>7?1000:m>3?420:0;for(const p of PICOS){if(p[3]<lim)continue;const x=X(p[0]),y=Y(p[1]);if(x<lado()||x>W||y<0||y>Hh)continue;const t=String(Math.round(p[2])),w=g.measureText(t).width;if(cabe(x+w/2+3,y,w+8,12)){g.fillStyle='#5a3a1e';g.beginPath();g.moveTo(x-4,y+3);g.lineTo(x,y-4);g.lineTo(x+4,y+3);g.fill();letra(t,x+w/2+7,y,'#5a3a1e','rgba(255,255,248,.8)',3);}}}
@@ -194,7 +198,7 @@ const le=()=>{const x=mx??cx,z=mz??cz,h=pronto?altura(x,z):null;$('coord').textC
 
 /* ---- MÃO ---- */
 const zoom=(f,px=ox(),py=Hh/2)=>{alvo=null;const a=wx(px),b=wz(py);m=clamp(m*f,MMIN,mMax());cx=a-(px-ox())*m;cz=b-(py-Hh/2)*m;pede();};
-const vai=l=>{sel=l;const c=['cidade','proposta','prevista'].includes(l[4]);const z=l[0]==='vila-do-nevoeiro'?[-3965,370]:[l[2],l[3]];alvo={x:z[0],z:z[1],m:c?.75:l[4]==='arredor'?.6:2.2};if(matchMedia('(prefers-reduced-motion:reduce)').matches){m=alvo.m;cx=alvo.x;cz=alvo.z;alvo=null;}ficha();$('lado').classList.remove('aberta');$('abre').setAttribute('aria-expanded',false);pede();};
+const vai=l=>{sel=l;const c=l[4]==='cidade';const z=l[0]==='vila-do-nevoeiro'?[-3965,370]:[l[2],l[3]];alvo={x:z[0],z:z[1],m:c?.75:l[4]==='arredor'||l[4]==='lugar'?.6:2.2};if(matchMedia('(prefers-reduced-motion:reduce)').matches){m=alvo.m;cx=alvo.x;cz=alvo.z;alvo=null;}ficha();$('lado').classList.remove('aberta');$('abre').setAttribute('aria-expanded',false);pede();};
 const ficha=()=>{const f=$('ficha');f.hidden=!sel;for(const b of $('lista').querySelectorAll('button'))b.setAttribute('aria-current',!!sel&&b.dataset.i===sel[0]);if(!sel)return;const h=altura(sel[2],sel[3]);f.querySelector('h3').textContent=sel[1];f.querySelector('small').textContent=TIPO[sel[4]]+' · '+ref(sel[2]+8400)+' '+ref(sel[3]+6200)+' · x '+num(sel[2])+', z '+num(sel[3])+' · '+num(h)+' m';f.querySelector('p').textContent=sel[5];};
 const PT=new Map();let ini=null,moveu=0,pin=null;
 cima.addEventListener('pointerdown',e=>{cima.setPointerCapture(e.pointerId);PT.set(e.pointerId,[e.clientX,e.clientY]);ini=[e.clientX,e.clientY];moveu=PT.size>1?99:0;pin=null;alvo=null;cima.classList.add('arrasta');});
@@ -214,8 +218,8 @@ $('mais').onclick=()=>zoom(.6);$('menos').onclick=()=>zoom(1.67);$('toda').oncli
 $('abre').onclick=()=>{const a=$('lado').classList.toggle('aberta');$('abre').setAttribute('aria-expanded',a);};
 /* ---- LISTA ---- */
 const limpa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const lista=()=>{const q=limpa($('busca').value.trim()),G=[['Cidades',['cidade','prevista']],['Vila prevista',['proposta']],['Ruínas',['ruina']],['Marcos',['marco']],['Abrigos',['abrigo']],['Masmorras planejadas',['masmorra']],['Arredores planejados',['arredor']]],N=$('lista');N.textContent='';
- for(const[t,k]of G){const l=LUG.filter(p=>k.includes(p[4])&&(q?limpa(p[1]).includes(q):!['masmorra','arredor'].includes(p[4])));if(!l.length)continue;const h=document.createElement('h2');h.textContent=t;N.append(h);for(const p of l){const b=document.createElement('button'),a=document.createElement('span'),c=document.createElement('span');a.textContent=p[1];c.textContent=ref(p[2]+8400)+' '+ref(p[3]+6200);b.dataset.i=p[0];b.append(a,c);b.onclick=()=>vai(p);N.append(b);}}
+const lista=()=>{const q=limpa($('busca').value.trim()),G=[['Cidades e vilas',['cidade']],['Ruínas',['ruina']],['Marcos',['marco']],['Lugares no jogo',['lugar']],['Abrigos',['abrigo']],['Previstos entre as cidades',['previsto']],['Masmorras previstas',['masmorra']],['Arredores previstos',['arredor']]],N=$('lista');N.textContent='';
+ for(const[t,k]of G){const l=LUG.filter(p=>k.includes(p[4])&&(!q||limpa(p[1]).includes(q)));if(!l.length)continue;const h=document.createElement('h2');h.textContent=t;N.append(h);for(const p of l){const b=document.createElement('button'),a=document.createElement('span'),c=document.createElement('span');a.textContent=p[1];c.textContent=ref(p[2]+8400)+' '+ref(p[3]+6200);b.dataset.i=p[0];b.append(a,c);b.onclick=()=>vai(p);N.append(b);}}
  if(!N.children.length){const h=document.createElement('h2');h.textContent='Nenhum lugar com esse nome';N.append(h);}};
 $('busca').addEventListener('input',lista);$('busca').addEventListener('keydown',e=>{if(e.key==='Enter')$('lista').querySelector('button')?.click();});
 const medeTela=()=>{W=innerWidth;Hh=innerHeight;dpr=Math.min(devicePixelRatio||1,2);for(const c of[chao,cima]){c.width=Math.round(W*dpr);c.height=Math.round(Hh*dpr);}if(TX)TX.v='';pede();};

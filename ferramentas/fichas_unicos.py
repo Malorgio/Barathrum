@@ -12,10 +12,10 @@ U = [
   construcao='Um gume está comido e o outro, novo: o dono nunca virou a mão. As letras estão no sulco.',
   desgaste='Inteira: letras fundas. Usada: o latão escurece. Gasta: o gume comido fica ondulado. Quebrada: parte no sulco, em cima do nome.',
   sujeira='Lacre vermelho esfarelado na palma de quem a segura.',
-  uso='Luta como a espada de armar, sem vantagem. É prova: mostra de quem foi a cidade.',
+  uso='Pela ficha, luta como a espada de armar. No jogo ela ainda bate mais (dano 58 contra 40), porque é o prêmio do Bispo: acertar jogando. É prova: mostra de quem foi a cidade.',
   preco='Não se vende. Nenhum mercador assina a compra.',
   conserto='Armeiro de Aurelia ou de Ferrugal. Afiar o gume comido apaga a marca do dono, e o armeiro pergunta antes.',
-  onde='Porão da Basílica de Aurelia, sobre um túmulo que ainda falta fazer. Tirar é furto.',
+  onde='No jogo: na cripta de St. Cuthbert, com o Bispo Oco. Ninguém sabe como foi parar tão longe de Aurelia.',
   reacao='A guarda de Aurelia a reconhece desembainhada e manda parar. Em outra cidade é só uma espada velha.',
   som='Aço saindo de couro seco.', movimento='O golpe da espada de armar.',
   descricao='O fio só gastou de um lado.\nQuem fundou a cidade nunca virou a mão.',
@@ -30,7 +30,7 @@ U = [
   uso='Apara pouco e por pouco tempo. Vale pelo que conta a quem olha o avesso.',
   preco='Não se vende.',
   conserto='O ferreiro aperta a chapa. Fechar a racha, não aceita.',
-  onde='Encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite.',
+  onde='No jogo: encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite.',
   reacao='Na Derradeira, os velhos calam e olham para o avesso.',
   som='Madeira solta batendo em ferro, a cada passo.', movimento='Aparo baixo e curto; as metades abrem no golpe.',
   descricao='Partiu no meio e não caiu.\nOs seis cortes são do lado de dentro.',
@@ -45,7 +45,7 @@ U = [
   uso='Corta como adaga. A luz ajuda a ler no escuro e denuncia quem a leva: não há como se esconder com ela na mão.',
   preco='Não se vende. Oferecê-la a um mercador faz correr a notícia.',
   conserto='Ninguém sabe.',
-  onde='Num túmulo de família sem ninguém para cuidar, longe das cidades. O lugar sai da lista das masmorras.',
+  onde='Ainda não está no jogo: espera um túmulo. Lugar: túmulo de família sem ninguém para cuidar, longe das cidades, da lista das masmorras.',
   reacao='Quem conhece Lumen pergunta de quem você é filho.',
   som='Quase nenhum. Lumen não faz som.', movimento='Estocada curta, como a adaga cerimonial.',
   descricao='Sete luas de prata e um lugar vazio.\nAlguém esperou a oitava.',
@@ -60,7 +60,7 @@ U = [
   uso='Racha lenha melhor que a machadinha e derruba porta fraca. Arma por necessidade.',
   preco='Não se vende. Rui Lasca não aceita dinheiro por ele.',
   conserto='Qualquer ferreiro. Trocar o cabo perde os riscos.',
-  onde='Com o Ambrósio, que ainda anda na névoa: cai dele e só dele. Entra no jogo com a Aldermere nova.',
+  onde='No jogo: com o Ambrósio, que ainda anda na névoa. Cai dele e só dele, uma vez.',
   reacao='Rui Lasca e Simão Duas-Cunhas param o que estão fazendo.',
   som='Ferro frouxo no cabo; na lenha, golpe seco.', movimento='Golpe de cima, com o peso do corpo.',
   descricao='Quarenta riscos, de cinco em cinco.\nNão são árvores.',
@@ -73,9 +73,9 @@ U = [
   desgaste='Não gasta e não quebra: não é arma nem ferramenta.',
   sujeira='O latão está limpo onde o dedo passa, como se usado ontem.',
   uso='Não abre porta nenhuma. Quem a leva pode perguntar pela casa.',
-  preco='Uma prata, pelo latão. Vendida, não volta.',
+  preco='Não se vende.',
   conserto='Não se aplica.',
-  onde='No bolso de um morto de estrada, sempre o mesmo morto, longe de casa.',
+  onde='No jogo: com o Tomás, o que tentou sair pela estrada que não existe mais. Cai dele e só dele, uma vez.',
   reacao='Cada um a quem se mostra lembra de uma casa azul, e nenhum aponta o mesmo lado.',
   som='Latão contra madeira oca.', movimento='Vira-se na mão; a tábua gira no barbante.',
   descricao='A porta veio junto.\nA casa, não.',
@@ -91,14 +91,14 @@ md = ['''# Fichas dos itens únicos
 
 24/12/2026. Cinco itens. Gerado por `ferramentas/fichas_unicos.py`: edite lá, não aqui. Os mesmos dados saem em `previas/itens/fichas-unicos.json`.
 
-**Nada disto está no jogo.** São números e lugares de projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
+**No jogo:** a espada, o machado e a chave (`src/v8/89lg-unicos.js`) e o escudo (`src/v8/89lh-escudos.js`). Falta a adaga, com o motivo na ficha dela. Conserto, reação de quem vê e som próprio ainda são projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
 
 ## Regras
 
 - Existe um de cada. Nunca saem de saque sorteado nem de loja.
 - Nenhum é mais forte que a arma comum do mesmo tipo: valem pelo que contam e por quem os reconhece.
 - Nenhum é mágico.
-- Perdido ou vendido, não volta.
+- Ninguém compra. Perdido, não volta.
 ''']
 for u in U:
     n = u['numeros']; t = [f"{v(n['kg'])} kg"]
