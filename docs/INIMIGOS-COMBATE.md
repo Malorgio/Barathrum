@@ -1,6 +1,6 @@
 # Inimigos e combate: fichas
 
-Fase 2, 24/12/2026. Vem do [estudo dos vídeos](ESTUDO-INIMIGOS-COMBATE.md), aprovado por Felipe com **desenho próprio** das armaduras. **Só o Cavaleiro Errante está no jogo, na branch `inimigos/estudo`** (o que entrou e o que falta: `previas/inimigos/LEIA.md`). Todo número é proposta: só a prévia e o teste no jogo confirmam.
+Fase 2, 24/12/2026. Vem do [estudo dos vídeos](ESTUDO-INIMIGOS-COMBATE.md), aprovado por Felipe com **desenho próprio** das armaduras. **Só o Cavaleiro Errante está no jogo, na `main` desde 24/12** (o que entrou e o que falta: `previas/inimigos/LEIA.md`). Todo número é proposta: só a prévia e o teste no jogo confirmam.
 
 ## Régua
 

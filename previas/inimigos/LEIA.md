@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 1, Cavaleiro Errante
 
-Segunda versão, **aprovada por Felipe em 24/12** e ligada ao jogo no mesmo dia, na branch `inimigos/estudo`. Não está na `main`; Felipe ainda não jogou contra ele. Desenho próprio; nenhum quadro, peça ou movimento foi copiado dos vídeos do estudo.
+Segunda versão, **aprovada por Felipe em 24/12** e ligada ao jogo no mesmo dia. Na `main` desde 24/12, com o sim dele; falta ele dizer se aprova a luta jogando. Desenho próprio; nenhum quadro, peça ou movimento foi copiado dos vídeos do estudo.
 
 ## Abrir
 
