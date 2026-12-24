@@ -274,7 +274,7 @@ Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/ass
 - [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/): `winter_boots` (punkduck).
 - CC BY: `ladies_apron` (Elvaerwyn).
 
-### Vazios do charco (24/12/2026), só na prévia
+### Vazios do charco (24/12/2026), prévia e jogo
 
 - **Ossos:** BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International ([licença](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html), versão 4.0). Usados os ossos, os dentes e as cartilagens das costelas; reduzidos, postos na pose do jogo e recoloridos.
 - **Pele e corpo:** MakeHuman, CC0 1.0; malha encolhida sobre os ossos, com a foto `assets/gente/pele-homem.jpg`.
