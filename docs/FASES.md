@@ -20,7 +20,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
-| Aldermere | 2 feita: cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), com a Rua do Sal já no acabamento final (`rua/`); **no jogo ainda é a vila antiga** | fase 3: praça e St. Cuthbert no acabamento da Rua do Sal; depois as outras ruas e a troca no jogo |
+| Aldermere | 2 feita; fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`); **no jogo ainda é a vila antiga** | aliviar, assar e montar no jogo; moradores, interações e missões mudam de lugar |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |

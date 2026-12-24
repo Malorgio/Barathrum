@@ -170,3 +170,19 @@ A mesma versão variou três vezes conforme os outros programas: **estes número
 ## Provisório
 
 Igreja, praça e casas distantes são fundo simplificado (fase 3). Sem gente nem som. Topo da lenha com foto esticada; emenda visível na quina de um muro, perto do portal. Os interiores não abrem.
+
+# Fase 3: a cidade inteira no acabamento final (23/12)
+
+Prévia: `previas/vila-nevoeiro/cidade/`. Abrir com `python3 ferramentas/servidor.py 8791` e ir a `/previas/vila-nevoeiro/cidade/`. Monta em 26 a 31 s neste Mac.
+
+![Praça](vila-nevoeiro-cidade/praca.jpg)
+![Rua da Vela](vila-nevoeiro-cidade/vela.jpg)
+![Rua do Carvão](vila-nevoeiro-cidade/carvao.jpg)
+![Rua da Água](vila-nevoeiro-cidade/agua.jpg)
+![Nave](vila-nevoeiro-cidade/nave.jpg)
+
+`cidade/cena.js` é a cena da fase 1 com as casas (`rua/casa.js`), os materiais em foto e a luz por vértice (`rua/foto.js`) da Rua do Sal. As 59 casas, os muros, a praça e St. Cuthbert usam o mesmo material. Fotos: `ferramentas/foto/aldermere/cidade.json`.
+
+**Falta na prévia:** valeta ainda lê como faixa; pedras da nave grandes e frias demais, sombras soltas no teto; folhagem do cemitério clara demais; gente é só escala.
+
+**Falta para entrar no jogo:** a cidade tem 2,5 a 2,8 milhões de triângulos por vista e até 760 chamadas de desenho, contra tetos propostos de 900 mil e 350. Antes de assar (molde: `ferramentas/nevoeiro-obra.js`, `ferramentas/nevoeiro.py`, `src/v8/88w-nevoeiro.js`), separar perto e longe: `c.perto` só na rua em que se está, `c.longe` no resto, e a igreja em casca fora do adro. Depois, colisão, os 6 moradores que ficariam dentro de parede, as 68 interações e os pontos fixos de missão em `questTarget()` (lista em "O que quebra").

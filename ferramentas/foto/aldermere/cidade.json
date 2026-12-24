@@ -7,33 +7,9 @@
 "v": "return JSON.stringify({pronto:window.__pronto,e:__e.slice(0,4),p:__p.filter((_,i)=>i%6==0||i>__p.length-3).slice(-14),info:C.INFO})"
 },
 {
-"js": "window.__r=C.vista(...C.VISTAS['alto']());",
-"t": 250,
-"n": "al-alto",
-"v": "return __r"
-},
-{
 "js": "window.__r=C.vista(...C.VISTAS['praca']());",
 "t": 250,
 "n": "al-praca",
-"v": "return __r"
-},
-{
-"js": "window.__r=C.vista(...C.VISTAS['fachada']());",
-"t": 250,
-"n": "al-fachada",
-"v": "return __r"
-},
-{
-"js": "window.__r=C.vista(...C.VISTAS['sino']());",
-"t": 250,
-"n": "al-sino",
-"v": "return __r"
-},
-{
-"js": "window.__r=C.vista(...C.VISTAS['carvao']());",
-"t": 250,
-"n": "al-carvao",
 "v": "return __r"
 },
 {
@@ -49,9 +25,33 @@
 "v": "return __r"
 },
 {
-"js": "window.__r=C.vista(...C.VISTAS['nave']());",
+"js": "window.__r=C.vista(...C.VISTAS['carvao']());",
 "t": 250,
-"n": "al-nave",
+"n": "al-carvao",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['sal']());",
+"t": 250,
+"n": "al-sal",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['cemiterio']());",
+"t": 250,
+"n": "al-cemiterio",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['forja']());",
+"t": 250,
+"n": "al-forja",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['vela']());",
+"t": 250,
+"n": "al-vela",
 "v": "return __r"
 }
 ]
