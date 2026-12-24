@@ -9,7 +9,8 @@
 | Pronto e aprovado | Fase 3: cidade completa, em `trecho/?cena=cidade` |
 | **Aprovado por Felipe em 23/12/2026** | Fase 4, interiores: `trecho/?cena=fundo` (mina) e `trecho/?cena=salas`. No jogo desde 22/12 |
 | No jogo desde 23/12 | Fase 4, gente nas salas e três turnos (ver "Gente e turnos") |
-| Falta | Fase 5: auditoria e desempenho no M1. Também os sons gravados |
+| Feito em 23/12 | Fase 5, auditoria (ver "Fase 5") |
+| Falta | Sons gravados; chuva e neve forte sem quadro medido |
 | Decidido | Ferrugal é cidade humana de mineiros e ferreiros, sem anões (`docs/RECRIACAO.md`, 22/12/2026). Onde as fases 1 e 2 dizem anão, vale esta decisão |
 
 A cidade, a mina e as quatro salas estão no jogo desde 22/12. O estado vivo está em [CONTINUAR.md](CONTINUAR.md).
@@ -291,9 +292,7 @@ Antes e depois do turno os dois riscam o quadro e sentam na Casa do Turno, e dep
 
 **Conferido em cópia isolada (23/12):** 88 trajetos de rua entre postos, todos com caminho; ocupação das quatro salas em 19 horas do dia; a troca das duas da tarde vista por dentro; volta para a rua; conversa com quem está sentado; nenhum erro. Cantina com seis pessoas, 1920×1080, M1 com outras sessões abertas: 26 ms por quadro, contra 20 ms sem gente. Fotos `gente-*.jpg` em `previas/ferrugal-no-jogo/`.
 
-**Não conferido:** salvar numa sala com gente e continuar; um dia inteiro sem pular horas.
-
-**Para a auditoria:** calçamento molhado da praça quase preto (visto da chegada, 13h); lareira da guilda sem chama; saia e capa de quem senta.
+**Não conferido:** um dia inteiro sem pular horas.
 
 ### Ainda provisório na fase 4
 
@@ -301,6 +300,26 @@ Antes e depois do turno os dois riscam o quadro e sentam na Casa do Turno, e dep
 - A grade não abre na prévia, e o chefe e os dados salvos continuam no código atual do jogo.
 - Os andares de cima das casas e as outras casas ficam fechados.
 - Faltam os sons.
+
+## Fase 5: auditoria (23/12/2026)
+
+Roteiros em `ferramentas/foto/ferrugal/`. `auditoria.json` põe a cidade inteira numa grade de 15 cm e procura o que não encosta em nada, o que o corpo atravessa e onde o piso desenhado não bate com o piso do passo.
+
+| O que se procurou | Achado | Situação |
+|---|---|---|
+| Objeto flutuando | 23 suspeitas. Reais: oito lanternas sem corrente, as vigas dos foles fora do eixo das hastes, cadinho solto da grua | Corrigidos na prévia e assados de novo. Sobram 13 avisos: vistos de perto o sino, o estandarte, três braseiros e a lanterna da galeria, que encostam (folga de centímetros); não vistos dois lampiões atrás do portal fechado, peças do martelo e um lampião da lavagem |
+| Corpo atravessa | 6 m²: escoras e tapume da galeria da plataforma, escoras da casa do martelo | Fechados (`ferramentas/assados/ferrugal-escoras.json`, somado à grade por `ferrugal.py`). Os 88 trajetos dos moradores e os 24 lugares continuam alcançáveis |
+| Parede invisível | 2.500 células sem parede: poço da roda, canais, calha da lavagem e grade da mina | São guardas de propósito |
+| Pé sem chão | nenhum lugar | |
+| Chão quase preto | calçamento, poça e fuligem escuros demais no céu do jogo | Clareados em `ferrugal.py`; a prévia não mudou |
+| Muro com topo de terra | limo forte demais | Reduzido à metade |
+| Fogo apagado | lareira da guilda e fogão da cantina só com brasa | Chama acesa, só com você na sala |
+
+**Quadro no M1, na tomada, uma cópia do jogo por vez, 1920×1080 (médio / pior 5%):** pátio 34 / 44 ms, mercado 28 / 33, guilda (terraço) 30 / 33, adro 25 / 29, rua 26 / 30, plataforma 24 / 30, quadro 22 / 26, mina (boca) 21 / 23; de noite, pátio 27 / 30 e mercado 25 / 28. Salas com gente: 16,6 ms, no teto da tela. O pátio, logo ao chegar, fica no limite dos 30 FPS.
+
+**Salvar na cantina com seis pessoas e continuar:** funciona; todos voltam aos lugares.
+
+**Continua simples ou por fazer:** não se sobe nos andaimes nem no coro; casas particulares fechadas; som próprio.
 
 ## Ordem das próximas fases
 

@@ -1,0 +1,50 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(12.7);const w=ms=>new Promise(r=>setTimeout(r,ms));window.w=w;const C=V8.ferrugal;await C.salas.monta();window.vai=async(k,h,yaw,x,z)=>{setDayHour(h);const s=C.salas.SALAS[k],[a,b]=C.salas.em(s,x??s.d[0],z??s.d[1]);teleport('vila',C.F.x,C.F.z,0,true);const t=performance.now();while(performance.now()-t<9000&&(transitioning||player.zone!=='vila'))await w(150);await w(300);while(player.zone!=='salasferrugal'&&performance.now()-t<20000){teleport('salasferrugal',a,b,yaw??s.y,true);await w(500);}while(transitioning)await w(150);await w(1800);camYaw=yaw??s.y;await w(700);};window.quem=()=>[C.dentro.atual,+dayCycle.hour.toFixed(2),[...C.dentro.DEN].map(([v,q])=>v.p+':'+q.x.toFixed(1)+','+q.z.toFixed(1)+(v.sentaFer>.5?'s':'')).join(' '),__er.slice(0,3)];;const F=V8.ferrugal;window.ir=async(u,v,au,av,h)=>{setDayHour(h);const[x,z]=F.mundo(...F.solta(u,v)),y=F.ang(au,av),t=performance.now();while(performance.now()-t<20000&&(player.zone!=='vila'||Math.hypot(player.pos.x-F.F.x,player.pos.z-F.F.z)>400)){teleport('vila',x,z,y,true);await w(400);}player.pos.x=x;player.pos.z=z;await w(1500);while((()=>{const q=document.getElementById('pas'),c=q&&getComputedStyle(q);return transitioning||c&&c.display!=='none'&&+c.opacity>.02&&c.visibility!=='hidden';})()&&performance.now()-t<40000)await w(200);camYaw=y;await w(1200);};window.ms=async(T=2500)=>{const a=[];let p=performance.now(),e=p+T;while(p<e){await new Promise(r=>requestAnimationFrame(r));const n=performance.now();a.push(n-p);p=n;}a.sort((x,y)=>x-y);return[+(a.reduce((x,y)=>x+y)/a.length).toFixed(1),+a[a.length*.95|0].toFixed(1),renderer.info.render.calls,(renderer.info.render.triangles/1e3|0)+'k'];};",
+"t": 500,
+"v": "return [player.zone,!!V8.ferrugal.dentro,V8.ferrugal.gente.length,__er]"
+},
+{
+"js": "",
+"t": 50,
+"v": "const C=V8.ferrugal,G=V8.GENTE,o=[];let n=0;for(const v of C.gente){const z=G[v.p].z;for(let i=0;i<z.length;i++){const a=z[i],b=z[(i+1)%z.length];n++;const r=V8.rotaFer(a[1],a[2],b[1],b[2]);if(!r){o.push(v.p+i);continue;}const f=r[r.length-1],d=Math.hypot(f[0]-b[1],f[1]-b[2]);if(d>1.1)o.push(v.p+i+' a '+d.toFixed(1));}}return ['rotas',n,o]"
+},
+{
+"js": "",
+"t": 20,
+"v": "const C=V8.ferrugal,R=[];const[a,b]=C.mundo(...C.LUG.patio);for(const k of ['cantina','armazem','lavagem','carvao','fundicao','plataforma','mina','rua','mercado','quadro','viuva','guincho','aprendiz','lampada','fundidor','carvoeiro','afiadora','casamata','guilda','guarda','mestre','levada','portal','adro']){const[x,z]=C.mundo(...C.LUG[k]);if(!V8.rotaFer(a,b,x,z))R.push(k);}return ['sem caminho',R]"
+},
+{
+"js": "await vai('guilda',14.3);const s=V8.ferrugal.salas,[a,b]=s.em(s.SALAS.guilda,-1,-1);player.pos.x=a;player.pos.z=b;camYaw=Math.PI;await w(2500);window.M=await ms();",
+"t": 30,
+"n": "g1",
+"v": "return [M,quem()]"
+},
+{
+"js": "await vai('cantina',12.9);const s=V8.ferrugal.salas,[a,b]=s.em(s.SALAS.cantina,-2.6,1.8);player.pos.x=a;player.pos.z=b;camYaw=Math.PI*1.15;await w(2500);window.M=await ms();",
+"t": 30,
+"n": "c1",
+"v": "return [M,quem()]"
+},
+{
+"js": "await ir(16,8,1,0,12);window.M=await ms();",
+"t": 30,
+"n": "rua",
+"v": "return [M,__er]"
+},
+{
+"js": "await ir(20,-52,1,0,12);window.M=await ms();",
+"t": 30,
+"n": "plat",
+"v": "return [M,__er]"
+},
+{
+"js": "await ir(46,-6,0,-1,12);window.M=await ms();",
+"t": 30,
+"n": "merc",
+"v": "return [M,__er]"
+}
+]
+}

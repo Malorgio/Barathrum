@@ -1,0 +1,23 @@
+{
+"antes": 2500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));const m=document.querySelector('#tt .menu .i');window.__m=m.textContent;m.click();const t0=performance.now(),z=q=>new Promise(r=>setTimeout(r,q));await z(2500);while(document.getElementById('pas').classList.contains('on')&&performance.now()-t0<140000)await z(100);window.__ms=performance.now()-t0|0;await z(2500);",
+"t": 500,
+"n": "continua",
+"v": "const H=V8.hrafnvik;return JSON.stringify({m:__m,started,ms:__ms,loc:H.P.local(player.pos.x,player.pos.z).map(v=>+v.toFixed(1)),y:+player.pos.y.toFixed(2),obra:!!(H.grupo&&H.grupo.children.length),nada:!!player.swimming,piso:V8.hrafnvik.piso(player.pos.x,player.pos.z),solido:V8.hrafnvik.solido,pronta:!!V8.hrafnvikPronta,er:__er.slice(0,3)})"
+},
+{
+"js": "await new Promise(r=>setTimeout(r,2500))",
+"t": 60,
+"n": "depois",
+"v": "const C=V8.ferrugal;return [__ms,started,player.zone,ZONES[player.zone].name,+dayCycle.hour.toFixed(1),[...C.dentro.DEN].map(([v,q])=>v.p+(v.sentaFer>.5?'s':'')).join(),!!C.salas.obra,__er]"
+},
+{
+"js": "const C=V8.ferrugal,it=interactables.find(i=>i.zone===player.zone&&i.label==='Sair para a rua'&&Math.hypot(i.x-player.pos.x,i.z-player.pos.z)<9);it.fn();await new Promise(r=>setTimeout(r,14000))",
+"t": 60,
+"n": "rua",
+"v": "const C=V8.ferrugal;return [player.zone,C.gente.map(v=>v.p.slice(0,4)+(v.dentro?'d':'r')+(v.g.visible?'v':'')).join(' '),__er]"
+}
+]
+}

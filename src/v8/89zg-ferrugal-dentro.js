@@ -75,5 +75,8 @@
         const come=s==='R'?c:0;gira(k['arm'+s],-.52-come*.35,0,l*.1,w);gira(J['elbow'+s],-(v.comeFer?1.0:.75)-come*1.05,0,0,w);}}};
   /* o véu preto dos lugares fechados fica pela metade: por inteiro ele apagava a luz das velas */
   {const q=document.createElement('style');q.textContent='body.noFer #dark{opacity:.26!important}';document.head.appendChild(q);let on=false;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const d=player.zone===Z;if(d!==on)document.body.classList.toggle('noFer',on=d);};}
+  /* ================= FOGO ================= */
+  /* lenha acesa na lareira da guilda e brasa viva no fogão da cantina: só queimam com você na sala */
+  for(const[k,x,y,z,h,br]of[['guilda',0,.50,-5.30,.85,1],['guilda',-.38,.46,-5.36,.5,0],['guilda',.40,.46,-5.36,.55,0],['cantina',-4.86,1.02,-2.02,.42,1],['cantina',-4.86,1.02,-1.50,.38,0]]){const o=new THREE.Object3D(),[a,b]=em(SALAS[k],x,z);o.position.set(a,fy+y,b);o.userData.keep=true;scene.add(o);o.updateMatrixWorld(true);V8.chama({o,dy:0,h,tipo:2,fumo:0,brasa:!!br,exp:.05,forca:()=>atual===k?1:0});}
   C.dentro={DEN,rota,grade,naSala,get atual(){return atual;}};
 }

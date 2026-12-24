@@ -105,7 +105,7 @@ const casaMartelo=()=>{const c=casaDe('martelo'),B0=B(c.u,c.v,c.y,0),w=12,d=12,h
       O.torno('viga',X,0,3.35,[[.62,0],[.64,.1],[.6,.62],[0,.62]],16,{tom:.6,mo:.3,nv:0});for(const y of[.14,.45])O.torno('ferro',X,y,3.35,[[.625,0],[.65,0],[.645,.09],[.6,.09]],18,{nv:0});O.caixa('ferro',X,.78,3.35,.62,.34,.55,{tom:1,nv:0,b:.03});O.caixa('ferro',X,.99,3.35,.42,.09,.40,{tom:1.35,nv:0,b:.02});O.caixa('brasa',X+.02,1.065,3.38,.17,.07,.62,{tom:.55,nv:0});O.tubo('ferro',[X+.02,1.06,3.7],[X+.02,1.02,5.1],.028,7,{nv:0});
       lareira(O,LZ,3.1,-d/2+1.15,1.35);O.com(mt(3.1,0,-d/2+1.0),()=>{});bigorna(O,2.1,.02,.4,.6);O.com(mv(4.6,.02,1.2,PI/2),()=>cocho(O,1.8));bancada(O,4.4,4.2,2.4);painel(O,-.6,2.1,-d/2+.03,3);
       /* tarugos e barras empilhados, carvão no cercado */for(let j=0;j<4;j++)for(let i=0;i<7-j;i++)O.caixa('ferro',-4.6+i*.24+j*.12,.12+j*.17,-4.6,.2,.15,1.5,{c:2,tom:r_(.7,1.2),nv:0,b:.02,jit:.02});for(let k=0;k<160;k++){const a=r_(0,6.3),q=Math.sqrt(R())*1.05;O.pedra('carvao',.9+Math.cos(a)*q,.1+.62*(1-q/1.1)*r_(.6,1),-4.7+Math.sin(a)*q*.8,r_(.06,.15),{nv:0});}
-      for(const p of[[-3.0,h-.95,d/2-1.0,1.1],[4.2,h-1.2,1.6,.9],[-w/2+.3,3.6,d/2+.25,.8]])lanterna(O,...p.slice(0,3),LZ,p[3]);O.viga([-w/2+.3,3.85,d/2-.2],[-w/2+.3,3.85,d/2+.42],.05,.05,{mat:'ferro'});});});
+      for(const p of[[-3.0,h-.95,d/2-1.0,1.1,2.4],[4.2,h-1.2,1.6,.9,2.4],[-w/2+.3,3.6,d/2+.25,.8]])lanterna(O,...p.slice(0,3),LZ,p[3],p[4]);O.viga([-w/2+.3,3.85,d/2-.2],[-w/2+.3,3.85,d/2+.42],.05,.05,{mat:'ferro'});});});
   f();O.em(1,()=>{});
   chamineLocal(B0,3.1,-d/2+.8,h+1.2,h+H+2.4);
   const g=(x,y,z)=>V3(x,y,z).applyMatrix4(B0),rel=-.62;

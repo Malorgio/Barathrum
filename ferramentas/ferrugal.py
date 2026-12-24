@@ -9,6 +9,23 @@ b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 def t(s, a, b, n=1):
     assert s.count(a) == n, (s.count(a), a[:80]); return s.replace(a, b)
 rec = lambda s: '\n'.join('  ' + l for l in s.strip().split('\n'))
+def grade():
+    """A grade assada mais as células que a auditoria achou abertas dentro de escora e tapume (ferramentas/foto/ferrugal/auditoria.json)."""
+    R = json.loads(le('ferramentas/assados/ferrugal.json'))['grade']; b = open('ferramentas/assados/ferrugal-grade.bin', 'rb').read()
+    G = bytearray(); v = x = d = 0
+    for c in b:
+        x |= (c & 127) << d; d += 7
+        if not c & 128: G += bytes([v]) * x; v ^= 1; x = d = 0
+    assert len(G) == R['w'] * R['h'], len(G)
+    for u, v in json.loads(le('ferramentas/assados/ferrugal-escoras.json')): G[int((v - R['v0']) / .2) * R['w'] + int((u - R['u0']) / .2)] = 1
+    o = bytearray(); v = n = 0
+    def poe(x):
+        while x > 127: o.append(x & 127 | 128); x >>= 7
+        o.append(x)
+    for g in G:
+        if g != v: poe(n); v = g; n = 0
+        n += 1
+    poe(n); return base64.b64encode(bytes(o)).decode()
 # ---------- planta ----------
 Q = re.sub(r'\bexport ', '', le('previas/ferrugal/relevo.js'))
 Q = Q[Q.index('const ss='):Q.index('/* busca em grade com a regra')]
@@ -22,7 +39,7 @@ for l in D['luz']:
     if fogo: luz.append([round(-z, 2), round(y - .85, 2), x, .5, 13, 20])
     elif all(math.dist((x, y, z), p) > 13 for p in perto): perto.append((x, y, z)); luz.append([round(-z, 2), round(y - .1, 2), x, .1, 7, 13])
 s = le('ferramentas/ferrugal-planta.js')
-s = t(s, '/*RELEVO*/', rec(Q)); s = t(s, '/*GRADE*/', b64('ferramentas/assados/ferrugal-grade.bin')); s = t(s, '/*LUZES*/', json.dumps(luz, separators=(',', ':')))
+s = t(s, '/*RELEVO*/', rec(Q)); s = t(s, '/*GRADE*/', grade()); s = t(s, '/*LUZES*/', json.dumps(luz, separators=(',', ':')))
 open('src/v8/16c-ferrugal.js', 'w', encoding='utf8').write(s)
 # ---------- materiais ----------
 K = re.sub(r'\bexport ', '', le('previas/ferrugal/trecho/kit.js')); m = K[K.index('const ESC='):K.index('/* ================= OBRA =')]
@@ -33,6 +50,8 @@ m = m.replace('viewMatrix*vec4(', 'viewMatrix*uGiro*vec4('); m = m.replace('came
 m = m.replace('uniforms,{uT:U.t,', 'uniforms,{uGiro:U.giro,uCam:U.cam,uT:U.t,'); m = m.replace('uNev:U.nev,uDens:U.dens,', '').replace(',uNev:U.nev,uDens:U.dens', '')
 m = m.replace('uniform float uT,uNoite,uDens,uRel;uniform vec3 uNev;', 'uniform mat4 uGiro;uniform vec3 uCam;uniform float uT,uNoite,uRel;').replace('uniform float uT,uNoite,uDens;uniform vec3 uNev;', 'uniform mat4 uGiro;uniform vec3 uCam;uniform float uT,uNoite;').replace('uniform float uT,uDens;uniform vec3 uNev;', 'uniform mat4 uGiro;uniform vec3 uCam;uniform float uT;')
 assert 'uNev' not in m and 'uDens' not in m
+# o céu do jogo ilumina menos que o da prévia: chão, molhado e poça clareiam, e o limo dos muros deixa de parecer terra
+m = t(m, "st('chao','chao',{ganho:.40", "st('chao','chao',{ganho:.92"); m = t(m, 'cc*=1.-.48*gMo;cc=mix(cc,cc*.35,gPo);', 'cc*=1.-.30*gMo;cc=mix(cc,cc*.42,gPo);'); m = t(m, "tinta:[.95,1,1.05],rug:[.25,1],musgo:.45}", "tinta:[.95,1,1.05],rug:[.25,1],musgo:.22}"); m = t(m, "clamp(fu*(.5+.7*n2),0.,.92));", "clamp(fu*(.5+.7*n2),0.,${k==='chao'?'.60':'.92'}));")
 m = t(m, 'roughness:.07,envMapIntensity:2.2', 'roughness:.16,envMapIntensity:.55')# o céu do jogo é mais claro que o da prévia
 m = t(t(m, 'const M={},T={};', ''), 'const ESC=', 'const ESC0=')
 # à noite o jogo é mais escuro que a prévia: a luz assada das lanternas sobe por uLuz, e o vidro fica âmbar

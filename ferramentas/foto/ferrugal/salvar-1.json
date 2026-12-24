@@ -1,0 +1,15 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));onboarding.replay=true;beginGame();",
+"t": 9000
+},
+{
+"js": "try{endOnboarding()}catch(e){};transitioning=false;const w=ms=>new Promise(r=>setTimeout(r,ms)),C=V8.ferrugal;if(V8.abertura)V8.abertura.on=false;V8.cena=null;let t=performance.now();while(performance.now()-t<20000&&Math.hypot(player.pos.x-C.F.x,player.pos.z-C.F.z)>80){teleport('vila',C.F.x,C.F.z,0,true);await w(400);}await C.salas.monta();setDayHour(12.8);await w(2500);const s=C.salas.SALAS.cantina,[a,b]=C.salas.em(s,-2.6,1.8);t=performance.now();while(player.zone!=='salasferrugal'&&performance.now()-t<20000){teleport('salasferrugal',a,b,Math.PI,true);await w(500);}while(transitioning)await w(100);await w(3000);window.__sv=saveGame();await w(1200);",
+"t": 60,
+"n": "antes",
+"v": "return [__sv,!!readSave(),player.zone,[...V8.ferrugal.dentro.DEN.keys()].map(v=>v.p).join(),__er]"
+}
+]
+}

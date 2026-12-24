@@ -1,0 +1,22 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');setDayHour(12.7);const w=ms=>new Promise(r=>setTimeout(r,ms));window.w=w;const C=V8.ferrugal;await C.salas.monta();window.vai=async(k,h,yaw,x,z)=>{setDayHour(h);const s=C.salas.SALAS[k],[a,b]=C.salas.em(s,x??s.d[0],z??s.d[1]);teleport('vila',C.F.x,C.F.z,0,true);const t=performance.now();while(performance.now()-t<9000&&(transitioning||player.zone!=='vila'))await w(150);await w(300);while(player.zone!=='salasferrugal'&&performance.now()-t<20000){teleport('salasferrugal',a,b,yaw??s.y,true);await w(500);}while(transitioning)await w(150);await w(1800);camYaw=yaw??s.y;await w(700);};window.quem=()=>[C.dentro.atual,+dayCycle.hour.toFixed(2),[...C.dentro.DEN].map(([v,q])=>v.p+':'+q.x.toFixed(1)+','+q.z.toFixed(1)+(v.sentaFer>.5?'s':'')).join(' '),__er.slice(0,3)];",
+"t": 500,
+"v": "return [player.zone,!!V8.ferrugal.dentro,V8.ferrugal.gente.length,__er]"
+},
+{
+"js": "await vai('turno',13.45,Math.PI,-2,2.6);setDayHour(14.02);window.L=[];for(let i=0;i<16;i++){L.push(quem().slice(1,3).join(' '));await w(1300);}",
+"t": 50,
+"n": "t4",
+"v": "return L"
+},
+{
+"js": "await vai('cantina',12.9);const E=V8.corpoDe,v=E.valdo,s=V8.ferrugal.salas;player.pos.x=v.pos.x+.1;player.pos.z=v.pos.z+(v.yaw>1?1.1:-1.1);await w(900);const it=interactables.find(i=>i===v.salaIt);window.c0=[it.label,it.cond(),dlgOpen];it.fn();await w(1200);",
+"t": 300,
+"n": "fala",
+"v": "const r=[c0,dlgOpen,V8.corpoDe.valdo.sentaFer.toFixed(2),__er];return r"
+}
+]
+}

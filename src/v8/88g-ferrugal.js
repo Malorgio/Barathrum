@@ -29,10 +29,10 @@
       ${tri?`vec3 w3=pow(abs(nw),vec3(5.));w3/=w3.x+w3.y+w3.z;vec3 pt=vM/${f(ESC[k])};pt.y+=.12*mn(vM*.13);vec3 cc=mix(tri3(map,pt,w3),tri3(map,pt*.29+.4,w3),.42);vec3 ar=tri3(tA,pt,w3);`:`vec3 cc=texture2D(map,vMapUv).rgb,ar=texture2D(tA,vMapUv).rgb;`}
       float lu=dot(cc,vec3(.3,.55,.15));cc=mix(vec3(${f(med)}),mix(vec3(lu),cc,${f(sat)}),${f(con)}${k==='reboco'?'*(1.-.62*step(.5,uRel))':''})*${f(ganho)}*vec3(${tinta.map(f)})*(vA.x*2.);
       float n1=mn(vM*.31),n2=mn(vM*1.7+7.),n3=mn(vM*vec3(1.15,.13,1.15)),la=1.-abs(nw.y);cc*=mix(.80,1.16,n1);
-      float su=${f(suj)};cc*=1.-la*.28*su*smoothstep(.5,.85,n3);float fu=clamp(fuli(vM),0.,1.)*su;cc=mix(cc,cc*vec3(.36,.345,.34),clamp(fu*(.5+.7*n2),0.,.92));
+      float su=${f(suj)};cc*=1.-la*.28*su*smoothstep(.5,.85,n3);float fu=clamp(fuli(vM),0.,1.)*su;cc=mix(cc,cc*vec3(.36,.345,.34),clamp(fu*(.5+.7*n2),0.,${k==='chao'?'.60':'.92'}));
       ${k==='chao'?`{float hc=ar.r*.6+lu*.5,te=smoothstep(.0,.22,vA.z*1.25+.35*n2-.15*n1-hc*.55);vec3 tc=texture2D(tTC,vMapUv*.9).rgb*vec3(.44,.42,.42);cc=mix(cc,tc,te);gTe=te;}`:''}
       float mg=${f(musgo)}*smoothstep(.42,.80,n1*.55+n2*.35+vA.z*.35)*(1.-fu)*smoothstep(-.7,.8,nw.y-.4*nw.z);cc=mix(cc,cc*vec3(.62,.80,.36)+vec3(.010,.017,.003),mg*.8);
-      gMo=clamp(vA.z*(.7+.6*n3),0.,1.);gPo=${k==='chao'?`smoothstep(.56,.66,mn(vec3(vM.x+1.9*mn(vM*1.1),0.,vM.z+1.9*mn(vM*1.1+9.))*.46+3.)*.62+mn(vM*2.7+5.)*.20+vA.z*.22-(ar.r-.6)*.22-(lu-.35)*.25)*step(.9,nw.y)*step(.12,vA.z)`:'0.'};cc*=1.-.48*gMo;cc=mix(cc,cc*.35,gPo);
+      gMo=clamp(vA.z*(.7+.6*n3),0.,1.);gPo=${k==='chao'?`smoothstep(.56,.66,mn(vec3(vM.x+1.9*mn(vM*1.1),0.,vM.z+1.9*mn(vM*1.1+9.))*.46+3.)*.62+mn(vM*2.7+5.)*.20+vA.z*.22-(ar.r-.6)*.22-(lu-.35)*.25)*step(.9,nw.y)*step(.12,vA.z)`:'0.'};cc*=1.-.30*gMo;cc=mix(cc,cc*.42,gPo);
       float ex=vA.y*${f(neve)};gNe=ex*smoothstep(.50,.72,nw.y*(.66+.5*mn(vM*.9+11.))+.12*lu+(ex-.6)*.25)*(1.-gPo)*(1.-fu*.7);vec3 nc=texture2D(tNC,vM.xz*.33).rgb*vec3(.82,.86,.92);nc=mix(nc,nc*vec3(.42,.41,.41),clamp(fu*.8+.15*n2*vA.z,0.,1.));cc=mix(cc,nc,gNe);
       gAo=vA.w*mix(1.,ar.r,.75);diffuseColor.rgb=cc;`)
      .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(${f(rug[0])},${f(rug[1])},ar.g);roughnessFactor=mix(roughnessFactor,.30,gMo*.65);roughnessFactor=mix(roughnessFactor,.06,gPo);roughnessFactor=mix(roughnessFactor,.82,gNe);`)
@@ -49,7 +49,7 @@
      .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.05,.6,gE);')
      .replace('#include <normal_fragment_maps>',`{float e=.05,h0=on(vQ,1.1),hx=on(vQ+vec2(e,0.),1.1)-h0,hy=on(vQ+vec2(0.,e),1.1)-h0;vec3 X=normalize(dFdx(vM)),up=vec3(0,1,0);normal=normalize(normal-(viewMatrix*uGiro*vec4(vec3(hx,0.,hy)*${o.queda?'1.6':'2.6'}*(.5+vA.z),0.)).xyz);}`);};m.customProgramCacheKey=()=>'ferrugal-ag'+k;return m;};
     const st=(k,f,o,n=1,p={})=>{M[k]=veste(new THREE.MeshStandardMaterial({map:T[f+'-c'],normalMap:T[f+'-n'],normalScale:new THREE.Vector2(n,n),...p}),f,o);if(k!==f){const q=JSON.stringify(o);M[k].customProgramCacheKey=()=>'ferrugal'+eR+'f'+FL.length+k+q;}};
-    st('pedra','pedra',{ganho:.50,sat:.30,con:.62,med:.36,tinta:[.95,1,1.05],rug:[.25,1],musgo:.45},1.3);
+    st('pedra','pedra',{ganho:.50,sat:.30,con:.62,med:.36,tinta:[.95,1,1.05],rug:[.25,1],musgo:.22},1.3);
     st('rocha','rocha',{ganho:1.45,sat:.32,tinta:[.97,1,1.06],rug:[.3,1],musgo:.35,tri:1,suj:.6});
     M.talha=veste(new THREE.MeshStandardMaterial({map:T['pedra-c'],normalMap:T['pedra-n']}),'talha',{ganho:.52,sat:.28,con:.60,med:.36,tinta:[.95,1,1.05],rug:[.25,1],musgo:.35,tri:1,suj:.9});
     st('alven','alven',{ganho:.92,sat:.55,tinta:[1,.99,1],rug:[.2,1],musgo:.3},1.2);
@@ -58,7 +58,7 @@
     st('tabua','tabua',{ganho:.52,sat:.7,tinta:[1.03,.98,.92],rug:[.3,1],musgo:.16,suj:.7},1.3);
     st('ardosia','ardosia',{ganho:.62,sat:.10,tinta:[.90,.98,1.13],rug:[.12,.85],musgo:.22,suj:.8},1.1);
     st('telhado','telhado',{ganho:.55,sat:.3,tinta:[.93,.98,1.08],rug:[.2,1],musgo:.2,suj:.8},1.2);
-    st('chao','chao',{ganho:.40,sat:.5,tinta:[.98,1,1.03],rug:[.2,1],musgo:.18,suj:.8},1.5);
+    st('chao','chao',{ganho:.92,sat:.5,tinta:[.98,1,1.03],rug:[.2,1],musgo:.18,suj:.8},1.5);
     st('neve','neve',{ganho:.86,sat:.6,tinta:[.95,1,1.06],rug:[.5,1],musgo:0,suj:.8,neve:0},1);
     st('ferro','ferro',{ganho:.42,sat:.45,tinta:[.92,.97,1.04],rug:[.05,.9],musgo:0,suj:.3,neve:.4,metal:.6},.9);
     st('bronze','ferro',{ganho:1.5,sat:.8,tinta:[.95,.92,.55],rug:[0,.7],musgo:.4,suj:.4,neve:.2,metal:.75},.5);
