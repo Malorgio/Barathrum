@@ -76,7 +76,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 |---|---|---|
 | Aldermere | nada: a remodelação está feita em prévia e a ordem de aprovação automática de 22/12 libera a fase 3. **No jogo, só com `?aldermere=nova`; sem ele é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Vila do Nevoeiro e mosteiro | nada: exterior, interiores e livros estão no jogo desde 23/12; falta gente, rotina e som | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
-| Começo no Vale Afogado | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
+| Começo no Vale Afogado (**exige readequar geografia e textos**; lagoa e abertura antigas fora do jogo desde 24/12, Novo jogo começa na praça) | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Chefes | **jogar contra Gundar, que já está na `main`, e dizer se aprova o chefe no jogo (juntar não foi aprovar); autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
 | Europa esquecida | aprovar, corrigir ou cortar cada prévia da primeira leva; nada entra no jogo antes disso | `EUROPA-ESQUECIDA.md`, `previas/europa-esquecida/` |
 | Arredores de Ferrugal e de Salmoura | as duas prévias | `previas/arredores-ferrugal/`, `previas/arredores-salmoura/` |
@@ -194,7 +194,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
      - áudio ligado durante o carregamento (`carga.html`); corpo do inventário copiado sem malhas e fotos dentro de `userData` (`game-source.html`); reflexo de ambiente do jogo já no título, para o preparo servir (`10-luz`: eram 41 materiais refeitos).
    - **Trava do "Novo jogo" resolvida (22/12):** de 4,9 s para 0,4 s, com e sem cache. O título desenha um exemplo de cada material atrás da foto e faz o mapa de caminhos dos moradores em fatias (`ensaio`, em `89k-titulo`; `mapeiaUm`, em `77-rotina`). Leva uns 5 s, a partir de 2,5 s de menu, com trava máxima de 0,24 s na primeira abertura e 0,05 s nas seguintes. Quem entrar antes disso ainda pega parte da trava. O mapa é igual ao de antes.
    - **Conferido em 22/12:** salvar, fechar, abrir e Continuar voltam ao mesmo ponto; mochila e personagem abrem sem erro. Faltam controle, mouse, Guardar e Trazer, e save da versão de 21/12.
-   - **App instalado no Mac de Felipe:** segue na versão de 21/12, 18:22; em 22/12 ele mandou pular a atualização. Só trocar com nova ordem dele. Antes, conferir que um save feito naquela versão abre na nova: a tentativa falhou ao carregar a cópia de teste, então isso ainda não foi provado.
+   - **App instalado no Mac de Felipe:** atualizado em 24/12, com a ordem dele, para a `main` em `98a3c42`. Provado antes, em cópia: um save de 21/12 abre na versão nova, no mesmo lugar e com os mesmos itens. Nova troca só com nova ordem.
    - **Falta conferir:** controle, mouse, Guardar e Trazer, Continuar com a foto nova, as outras passagens, FPS.
    - **Fotos a refazer:** mina, cripta e masmorra (ângulos fracos); os interiores ainda são os antigos.
    - **Frase proibida** ("eles não nos prendem…"): fora das telas e das duas falas da abertura, por ordem de Felipe em 22/12. Resta o título "Eles nos devolvem" de um texto do jogo (`game-source.html`, perto da linha 6204), o `README.md` e o `ROTEIRO.md`: só mexer se ele pedir.
@@ -243,14 +243,14 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas no jogo desde 23/12; falta medir o quadro com o Mac livre (as falas já citam a fonte nova).
 6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.
-   - **Save em porão, cripta ou mina:** a leitura antiga apagava o save quando a zona ainda não estava montada na abertura. Consertado em `readSave()`: agora espera e não apaga. O app instalado, de 21/12, ainda tem a leitura antiga.
+   - **Save em porão, cripta ou mina:** a leitura antiga apagava o save quando a zona ainda não estava montada na abertura. Consertado em `readSave()`: agora espera e não apaga. O app instalado já tem a leitura nova desde 24/12.
 7. **Som, fase 2:** travessia de prova mata, planície, Aldermere, lago e Salmoura, em vídeo com áudio.
    - **Lago da Revelação como tela de início (pedido em 22/12):** a cena 3D segue como prévia em `previas/lago-da-revelacao/`; o vídeo dela já é o fundo da abertura, na `main` (item 1).
 8. **Recriação total ([RECRIACAO.md](RECRIACAO.md)), pedida em 22/12:** personagens do zero, sem anões, sistema novo no lugar do SPECIAL e 100 missões. Vem depois de modelar a ilha e as cidades; a fase 1 é só documento e pode ser adiantada. Gente e rotinas das terras novas nascem daqui, não do elenco antigo.
 9. **Desempenho:** medir FPS e tempo de carregar no M1, com a máquina livre. O arquivo do jogo passou de 21 para 30 MB.
 10. **Chão preto ao chegar de viagem rápida:** visto em Ferrugal em 22/12, com o Mac muito carregado. **Não se repetiu em 23/12:** na viagem de Aurelia a Ferrugal, medida a cada 0,2 s, o chão fino ficou 1 s por montar, sempre atrás da tela de passagem, e já estava pronto 14 s antes de ela abrir. Se voltar, a causa provável é a janela só abrir quando a fila de células acaba (`anda()` e `fecha()` em `84b-estrada-ferrugal.js`, código igual nas outras estradas).
 11. **Título de lugar:** resolvido em 22/12 pela fila única (dois lugares seguidos, só o segundo aparece).
-12. **App instalado:** está na versão de 21/12. Reconstruir só com a ordem de Felipe; o `icon.png` antigo de dentro dele tem de sair.
+12. **App instalado:** na versão de 24/12 (`98a3c42`), sem o `icon.png` antigo. Reconstruir só com a ordem de Felipe.
 13. **Lago da Revelação ([LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md)), pedido em 22/12:** será a tela de início, no lugar da foto da praça. Na `main`. Fases 1 a 4 em prévia (`previas/lago-da-revelacao/`, `?modo=andar` para caminhar, H muda a hora); a próxima é a 5, auditoria e encaixe. Nada no jogo ainda.
 
 ## O que não foi conferido

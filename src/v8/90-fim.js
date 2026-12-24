@@ -13,7 +13,7 @@
   /* ?cena=x,z,yaw[,zona]&hora=12&clima=chuva&dist=8&pitch=0.3 — só desenvolvimento, não grava save */
   const q=new URLSearchParams(location.search);
   if(q.has('auto')){V8.obst=obstacles;V8.cercas=CERCAS;V8.cena3=scene;}
-  if(q.has('auto'))V8.robo={yaw:a=>{camYaw=a;},pitch:a=>{camPitch=a;},save:()=>saveGame(),mundo:()=>({onde:nearestInteract()&&nearestInteract().label,hora:dayCycle.hour,quest:questText(),obst:obstacles.length,perto:obstacles.filter(o=>Math.hypot(o.x-player.pos.x,o.z-player.pos.z)<o.r+1.6).map(o=>[+o.x.toFixed(1),+o.z.toFixed(1),+o.r.toFixed(2)]),trava:[V8.pausa,!!lockTarget,dlgOpen],obs:obstacles.filter(o=>{const d=V8.estrada.em(o.x,o.z);return d[0]<o.r+.75;}).map(o=>[+o.x.toFixed(1),+o.z.toFixed(1),+o.r.toFixed(2),+V8.estrada.em(o.x,o.z)[0].toFixed(2),+V8.estrada.em(o.x,o.z)[1].toFixed(2)])})};
+  if(q.has('auto'))V8.robo={yaw:a=>{camYaw=a;},pitch:a=>{camPitch=a;},save:()=>saveGame(),mundo:()=>({onde:nearestInteract()&&nearestInteract().label,hora:dayCycle.hour,quest:questText(),obst:obstacles.length,perto:obstacles.filter(o=>Math.hypot(o.x-player.pos.x,o.z-player.pos.z)<o.r+1.6).map(o=>[+o.x.toFixed(1),+o.z.toFixed(1),+o.r.toFixed(2)]),trava:[V8.pausa,!!lockTarget,dlgOpen]})};
   if(q.has('cena')){
     if(q.has('auto'))for(const k of['keydown','keyup','mousedown','mouseup','mousemove','wheel','contextmenu'])window.addEventListener(k,e=>{if(e.isTrusted)e.stopImmediatePropagation();},true);
     const go=()=>{

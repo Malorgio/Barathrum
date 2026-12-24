@@ -21,7 +21,7 @@ Critério final: o jogador acorda afogado, se solta, sobe buscando ar e nada at�
 
 ## O que já existe (antes da auditoria)
 
-- **Lagoa da Revelação** (`src/v8/79-lagoa.js`, `src/v8/80-abertura.js`): bacia no relevo, água, píer com fogo e a abertura jogável, com afogamento, correntes, subida e nado até o píer.
+- **Lagoa da Revelação, antiga: fora do jogo desde 24/12** (`src/v8/79-lagoa.js`, `src/v8/80-abertura.js`): bacia no relevo, água, píer com fogo e a abertura jogável, com afogamento, correntes, subida e nado até o píer.
 - **Natação**: existe um estado de nado no jogo base (`game-source.html`), que a abertura usa. Não tem animação completa, barra de fôlego, peso de equipamento nem mergulho livre.
 - **Salmoura** (`src/v8/85-salmoura.js` a `88e`): o lago ao sul, com palafitas, píeres, barcos parados, a capela meio afundada e o barco de travessia (que hoje é uma passagem de tempo, sem viagem jogável).
 - **Som**: há sons de lago, rio e água entre as 80 gravações CC0 embutidas. Falta assinatura por corpo d'água, som debaixo d'água, remo e casco.

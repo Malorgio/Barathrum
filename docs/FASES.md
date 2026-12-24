@@ -22,7 +22,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Roupa dos povos | 1 feita (sete pranchas); 2 feita: os sete povos vestidos no jogo, na `main` (24/12); 3 feita, menos montar e nadar (24/12) | fase 4, auditoria com veto |
 | Aldermere | 2 feita; fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`); **sem o parâmetro, o jogo ainda abre a vila antiga** | abre no jogo em teste (na `main` desde 24/12, `?aldermere=nova`); praça da catedral feita, as 20 casas abrem, calçamento e missões acertados; boca da mina aberta; faltam cripta e FPS; moradores, interações e missões mudam de lugar |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
-| Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
+| Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 5 feita: auditoria e sons em 23/12. 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | ouvir os sons; olhar o pátio, no limite dos 30 FPS |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
@@ -100,7 +100,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | 5 | Auditoria | Por fazer |
 
 ### Lagoa da Revelação, começo do jogo
-[COMECO-NO-VALE.md](COMECO-NO-VALE.md) · [LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md) · `previas/lagoa-no-vale/` · nada no jogo
+[COMECO-NO-VALE.md](COMECO-NO-VALE.md) · [LAGO-DA-REVELACAO.md](LAGO-DA-REVELACAO.md) · `previas/lagoa-no-vale/` · nada no jogo; a versão antiga saiu em 24/12 e **exige readequação da geografia e dos textos**
 
 | Fase | O que entra | Estado |
 |---|---|---|
@@ -266,7 +266,6 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 - Chão preto ao chegar de viagem rápida em Ferrugal: não se repetiu na medida de 23/12 (item 10 de [CONTINUAR.md](CONTINUAR.md)).
 - Nome de lugar por cima do anterior depois de duas viagens rápidas seguidas.
-- `icon.png` antigo dentro do app instalado.
 
 ## 14. Recriação total ([RECRIACAO.md](RECRIACAO.md))
 

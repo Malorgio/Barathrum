@@ -550,8 +550,7 @@ body{font-family:var(--cm-f-ui)}
     <button id="creditsBtn" class="menuBtn">Créditos</button>
   </nav>
   <div class="menuPanel" id="howPanel"><h3>Como Jogar</h3>
-    <p><i>Você acordou no fundo da lagoa, acorrentado e sem nenhuma memória.
-    A vila é uma prisão sem muros: dentro dos sinos, seguro; fora, a névoa —
+    <p><i>A vila é uma prisão sem muros: dentro dos sinos, seguro; fora, a névoa —
     e as coisas que devolvem quem tenta sair. Fale com a benzedeira, junto à capela.</i></p>
     <ul>
     <li><b>WASD / joystick</b> — andar · <b>Shift</b> — correr · <b>arrastar</b> — câmera</li>
@@ -834,14 +833,8 @@ const WORLD=430;
 const PADS=[[-15,-13,7],[15,-15,7],[-21,3,6.5],[21,4,7],[-13,17,6.5],[14,18,7],
   [-27,-22,7.5],[28,-26,6.5],[0,30,7],[0,-40,11],[-25,20,9],[25,-6,7],[9.5,8,5],
   [135,-100,24],[92,30,15],[-104,-82,9],[16,140,8],[0,0,10]];
-/* Lagoa da Revelação: bacia escavada no relevo, água a y fixo, píer ao norte */
-const LAGOA={x:-62,z:142,r:25,y:-2.4,fundo:-11.2,px:-60,pz0:113.2,pz1:128,pw:1.35,deck:-1.72};
-function lagoaRaio(x,z){const a=Math.atan2(z-LAGOA.z,x-LAGOA.x);
-  return Math.hypot(x-LAGOA.x,z-LAGOA.z)-Math.sin(a*3+1.2)*1.5-Math.sin(a*5-.4)*.8-Math.sin(a*9)*.35;}
-function noPier(x,z,m=0){return Math.abs(x-LAGOA.px)<LAGOA.pw+m&&z>LAGOA.pz0-m&&z<LAGOA.pz1+m;}
-/* altura em que se pisa: igual ao chão, menos sobre as tábuas do píer */
-function pisoH(x,z){if(!noPier(x,z))return groundH(x,z);
-  return Math.max(groundH(x,z),LAGOA.deck-Math.max(0,LAGOA.pz0+1.6-z)*.25);}
+/* altura em que se pisa; quem constrói piso alto embrulha esta função */
+function pisoH(x,z){return groundH(x,z);}
 function groundH(x,z){
   const d=Math.hypot(x,z);
   let h=Math.sin(x*0.045)*Math.cos(z*0.05)*2.4+Math.sin(x*0.13+z*0.09)*0.7
@@ -854,7 +847,7 @@ function groundH(x,z){
   h+=7*Math.exp(-Math.pow((Math.hypot(x+104,z+82))/30,2)); // ombro da montanha
   const cd=Math.hypot(x-135,z+100);                        // colina do castelo
   h+=6*Math.exp(-(cd*cd)/(2*40*40));
-  if(x>-58)h-=5.5*Math.exp(-Math.pow((z-122)/15,2))*THREE.MathUtils.smoothstep(x,-58,-34);      // vale do rio (sul)
+  if(x>-52)h-=5.5*Math.exp(-Math.pow((z-122)/15,2))*THREE.MathUtils.smoothstep(x,-52,-20);      // vale do rio (sul): fecha em encosta na cabeceira
   const pd2=Math.hypot(x-34,z-40);                         // margem do lago
   h-=2.6*Math.exp(-(pd2*pd2)/(2*13*13));
   const fd=Math.hypot(x+118,z-62);                         // depressão da floresta
@@ -872,14 +865,6 @@ function groundH(x,z){
       h=base*(1-k)+h*k;
     }
   }
-  if(x>-112&&x<-12&&z>92&&z<192){ // a bacia da lagoa
-    const lr=lagoaRaio(x,z),R=LAGOA.r;
-    if(lr<46){const sm=THREE.MathUtils.smoothstep;
-      let b;
-      if(lr<R){const q=sm(lr,9,R);b=LAGOA.fundo+(LAGOA.y+.12-LAGOA.fundo)*Math.pow(q,.82)
-        +Math.sin(x*.9+z*.4)*.16+Math.sin(x*.37-z*.8)*.22*(1-q);}
-      else b=LAGOA.y+.12+(lr-R)*.22+Math.sin(x*.6+z*.5)*.10*Math.min(1,(lr-R)*.5);
-      const k=sm(lr,R+2,46);h=b*(1-k)+h*k;}}
   return h;
 }
 const tGeo=new THREE.PlaneGeometry(WORLD,WORLD,216,216);tGeo.rotateX(-Math.PI/2);
@@ -3469,10 +3454,6 @@ function terrainAt(zone,x,z){
   if(zone==='catedral')return{name:'pedra da catedral',speed:1,stam:1,noise:1.25,shelter:true};
   if(zone==='cripta')return{name:'pedra da cripta',speed:0.97,stam:1.05,noise:1.2,shelter:true,cold:0.35};
   if(zone==='mina')return{name:'terra da mina',speed:0.94,stam:1.12,noise:1.05,shelter:true,cold:0.3};
-  if(x<-30&&z>108&&z<172){if(noPier(x,z))return{name:'tábuas do píer',speed:.96,stam:1,noise:1.35,wood:true};
-    const lf=LAGOA.y-groundH(x,z);if(lf>.12&&lagoaRaio(x,z)<LAGOA.r+1){
-      if(lf<.95)return{name:'água rasa',speed:.62,stam:1.3,noise:1.1,wet:1,vadeia:true};
-      return{name:'água funda',speed:.62,stam:1,noise:.6,water:true,deep:false,lagoa:true,wet:1};}}
   const pd=Math.hypot(x-POND.x,z-POND.z);
   if(pd<POND.r&&Math.abs(z-POND.z)<1.25)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};
   if(pd<POND.r)return{name:pd<7.5?'água funda':'água rasa',speed:0.55,stam:1.7,noise:0.8,water:true,deep:pd<7.5,wet:1};
@@ -4566,11 +4547,12 @@ function animateKind(e,dt){
 /* ---------- HUD / start / death ---------- */
 const soulEl=document.getElementById('soulN'),promptEl=document.getElementById('prompt');
 function beginGame(continuing){
-  if(!continuing)setDayHour(6.75); // acordou junto à fogueira, no amanhecer
+  /* começo provisório, sem cena: a praça, no amanhecer. A cena nova está em docs/COMECO-NO-VALE.md */
+  if(!continuing){setDayHour(6.75);player.zone='vila';player.pos.set(0,0,7);player.vel.set(0,0,0);player.yaw=camYaw=Math.PI;knownPlaces.add('fogueira');}
   document.getElementById('title').classList.add('hidden');started=true;
   document.body.classList.add('playing');
   startAmbient();
-  if(!continuing||onboarding.replay)startOnboarding();
+  if(onboarding.replay)startOnboarding();   // as dicas de comando só voltam a pedido, em Configurações
   else onboarding.done=true;
   startAmbience();
   if(continuing){
@@ -4578,10 +4560,6 @@ function beginGame(continuing){
     flashPrompt('A fogueira lembra de você.');
   }else{
     showLocation('vila');
-    setTimeout(()=>{if(started&&!player.dead)
-      showDialogue('A Benzedeira','Saíste daquela água amarrado e vivo. Isso não acontece. Senta antes que alguém veja.');},900);
-    setTimeout(()=>{if(started&&!player.dead)
-      flashPrompt('Dentro dos sinos, seguro. Fora, a névoa.');},5600);
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
   }
   document.getElementById('questTxt').textContent=questText();}
@@ -5902,24 +5880,7 @@ window.__barathrum2={settings,applySettings,invPos,invItems,renderEquip,onboardi
 /* ---------- narração inicial de abertura ---------- */
 const narration={active:false,i:0,timer:0};
 window.__barathrum2.narration=narration;
-const NARR_LINES=[
-  {txt:'Ninguém lembra o ano em que a névoa desceu. Na quarta manhã, a estrada que ligava a vila ao mundo simplesmente não estava mais lá.',
-   cam:[26,10,30],look:[0,2,-4]},
-  {txt:'Os primeiros que tentaram sair voltaram. Acordaram junto à fogueira, sem nada — e sem uma palavra sobre o que viram.',
-   cam:[7,4.5,13],look:[0,1.6,0]},
-  {txt:'O padre escreveu uma única frase no livro da capela. Quem leu não quis repetir.',
-   cam:[-9,5,-18],look:[0,4,-40]},
-  {txt:'Então o povo fez o que povo sem instrução faz para sobreviver: acreditou. Sinos nas cercas, símbolo gravado na porta, vela acesa em toda janela.',
-   cam:[-19,4.5,-6],look:[-14,2.4,-12]},
-  {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo, a Igreja de St. Cuthbert.',
-   cam:[10,7,-24],look:[0,6,-52]},
-  {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento contando ouro na montanha.',
-   cam:[-52,9,44],look:[-104,14,-60]},
-  {txt:'Você não é da vila. Você acordou no fundo da lagoa, com ferro nos pulsos, água no peito e nenhuma memória de ter chegado.',
-   cam:[4.5,3.2,10.5],look:[0,1.7,6]},
-  {txt:'Barathrum, os antigos chamavam o abismo onde se jogavam os condenados. O abismo não é lá fora. O abismo é aqui dentro — e ele está esperando você tentar sair.',
-   cam:[0,9,26],look:[0,3,-30]},
-];
+const NARR_LINES=[];
 function narrSpeak(txt){
   try{
     if(!window.speechSynthesis||settings.volume<=0.01)return 0;
@@ -5981,11 +5942,6 @@ function updateNarration(dt){
     narration.speaking=false;narration.i++;narrShow(narration.i);
   }
 }
-const _beginGame=beginGame;
-beginGame=function(continuing){
-  _beginGame(continuing);
-  if(!continuing||onboarding.replay)startNarration();
-};
 
 
 /* ---------- bestiário ---------- */
@@ -6346,9 +6302,9 @@ function frame(){
   {const fy=floorYAt(player.zone,player.pos.x,player.pos.z);
    const nd=P.nado=(P.nado||0)+((player.swimming?1:0)-(P.nado||0))*Math.min(1,dt*3.5),
      nv=P.nadoV=(P.nadoV||0)+(Math.min(1,Math.hypot(player.vel.x,player.vel.z)/.9)-(P.nadoV||0))*Math.min(1,dt*2.5),
-     lag=Math.hypot(player.pos.x-LAGOA.x,player.pos.z-LAGOA.z)<LAGOA.r+8, /* só a lagoa da abertura, não tudo a sudoeste */
+     
      mar=player.zone==='vila'&&window.__v8&&window.__v8.nadoY?window.__v8.nadoY(player.pos.x,player.pos.z,nv):null, /* no mar o corpo sobe e desce com a onda (84f) */
-     swimY=player.zone!=='vila'?fy:mar!==null?fy+(mar-fy)*nd:lag?Math.max(fy,LAGOA.y-1.62+nv*.50):nd>.01?fy+(groundH(POND.x,POND.z)-0.28-fy)*nd:fy;
+     swimY=player.zone!=='vila'?fy:mar!==null?fy+(mar-fy)*nd:nd>.01?fy+(groundH(POND.x,POND.z)-0.28-fy)*nd:fy;
    P.g.position.set(player.pos.x,swimY+((window.__v8&&window.__v8.pulo)||0)+(player.rollT>0?0.25:0)+
      (player.swimming?Math.sin(t*2.4)*0.07:0),player.pos.z);}
   P.g.rotation.y=player.yaw;
@@ -9071,24 +9027,6 @@ noiseBurst=function(dur=0.18,freq=900,vol=0.2){
   if(freq<=110&&dur>1&&playReal('thunder',0.65))return; // trovão real
   if(freq>=1700&&freq<=2600&&dur<=0.2&&playReal('sword',vol*0.9))return;
   _noiseBurst6(dur,freq,vol);};
-/* ---- narração épica e sombria ---- */
-NARR_LINES.splice(0,NARR_LINES.length,
- {txt:'Ninguém lembra o ano em que a névoa desceu. Na quarta manhã, a estrada não estava mais lá. Só o silêncio, parado sobre o vale como uma tampa de pedra.',
-  cam:[26,10,30],look:[0,2,-4]},
- {txt:'Os primeiros que tentaram sair… voltaram. Acordaram junto à fogueira, sem nada nas mãos. E sem uma palavra sobre o que viram lá fora.',
-  cam:[7,4.5,13],look:[0,1.6,0]},
- {txt:'O padre escreveu uma única frase no livro da capela. Uma só. Quem leu não quis repetir.',
-  cam:[-9,5,-18],look:[0,4,-40]},
- {txt:'Então o povo fez o que o medo manda: acreditou. Sinos nas cercas. Símbolo gravado na porta. Vela acesa em toda janela, toda noite, sem exceção.',
-  cam:[-19,4.5,-6],look:[-14,2.4,-12]},
- {txt:'Dentro do anel de sinos, as coisas da névoa não entram. Fora dele, o mundo apodreceu: a mina, o castelo… e a Igreja de St. Cuthbert.',
-  cam:[10,7,-24],look:[0,6,-52]},
- {txt:'E há os outros. Ogros nas colinas. Formas de tentáculo e olho demais nas zonas fundas. E um dragão avarento, contando ouro e sinos fundidos na montanha.',
-  cam:[-52,9,44],look:[-104,14,-60]},
- {txt:'Você não é da vila. Você acordou no fundo da lagoa, com ferro nos pulsos, água no peito… e nenhuma memória de ter chegado.',
-  cam:[4.5,3.2,10.5],look:[0,1.7,6]},
- {txt:'Barathrum, os antigos chamavam o abismo onde se jogavam os condenados. O abismo não é lá fora. O abismo é aqui dentro. E ele está esperando você tentar sair.',
-  cam:[0,9,26],look:[0,3,-30]});
 const _narrSpeak6=narrSpeak;
 narrSpeak=function(txt){
   try{
