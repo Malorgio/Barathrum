@@ -49,8 +49,8 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 
 ## Imagens da segunda rodada
 
-- **Estúdio, `r2-estudio-marca`:** marca de ferreiro. O nome nasce de duas marteladas numa barra de ferro, em brasa, e esfria. Letra própria, só de golpes retos.
-- **Estúdio, `r2-estudio-porta`:** porta de fortaleza. O nome é vazado na cinta de ferro e a luz do fogo de dentro passa por ele. Mesma letra.
+- **Estúdio, `r2-estudio-marca` (escolhido por Felipe em 24/12/2026):** marca de ferreiro. O nome nasce de duas marteladas numa barra de ferro, em brasa, e esfria. Letra própria, só de golpes retos.
+- **Estúdio, `r2-estudio-porta` (não escolhido):** porta de fortaleza. O nome é vazado na cinta de ferro e a luz do fogo de dentro passa por ele. Mesma letra.
 - **Heráldica, `r2-heraldica-lamparina`:** redesenho em ferro rachado do símbolo do ícone aprovado, a pedido de Felipe. O arquivo do ícone não mudou. A referência de abertura serve só de estrutura: símbolo sobre preto e névoa.
 - **Nome Barathrum:** mesmos arquivos e mesma letra. A animação do jogo já era a versão mais nova; a cor e a força da brasa subiram só na prévia, para chegar ao arquivo original (`original-brasa.jpg`). No jogo, isso muda números em `src/v8/89ka-brasa.js`.
 - **Abertura A, `r2-abertura-praia`:** a vista de hoje, virada um pouco à esquerda para a torre sair de trás do nome; menu em linha, embaixo.
