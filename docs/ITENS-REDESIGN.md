@@ -65,7 +65,7 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Barulho:** vale a peça mais ruidosa; o inimigo ouve de mais longe ou de mais perto. **Água:** capa encerada segura a chuva; peça encharcada esquenta metade.
 - **Tirada de morto:** vem folgada, gasta e mais barulhenta, até o ferreiro consertar.
 - **Save antigo** com armadura de metal ganha gibão de armar e coifa, para ninguém ficar mais fraco de um dia para o outro.
-- **Ainda não é como a ficha:** a armadura do tronco continua inteira, com os números antigos; uniforme não é reconhecido. Desde 24/12, roupa molhada pesa até 60% a mais (o encerado não), e roupa quente sob o sol do deserto gasta água e, correndo, fôlego. No corpo, camisa, gibão, calça de lã, grevas de couro, sandálias e joias ainda não aparecem.
+- **Ainda não é como a ficha:** a armadura do tronco continua inteira, com os números antigos; uniforme não é reconhecido. Desde 24/12, roupa molhada pesa até 60% a mais (o encerado não), e roupa quente sob o sol do deserto gasta água e, correndo, fôlego. Medido em Ukhumar, às 13h: a sede cai três vezes mais rápido; encharcado, o traje de inverno foi de 18,6 para 24,1 kg. O fôlego correndo não foi medido. No corpo, camisa, gibão, calça de lã, grevas de couro, sandálias e joias ainda não aparecem.
 - **Testado:** vestir, ficha, bancas, save e volta, save antigo, faro, furto, preço e ajuste, sem erro no console. **Não testado:** luta, partida longa, equilíbrio e tempo de quadro.
 
 ## Consumíveis no jogo
