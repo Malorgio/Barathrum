@@ -307,7 +307,7 @@ Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/ass
 
 Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_wool_herringbone`, `brown_leather`, `curly_teddy_natural`.
 
-### Assassinos de Emboscada (24/12/2026), prévia
+### Assassinos de Emboscada (24/12/2026), prévia e jogo
 
 - **Corpos, pele e roupa:** as mesmas peças do Caçador dos Bosques, com as mesmas licenças: MakeHuman (CC0 1.0); `viking_tunic` (Rehman Polanski), `wool_pants` (Margaret Toigo), `monk_robe_hood` e `monk_robe_hood_down` (Donitz), em CC0; `medieval_boots` (punkduck), em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Forma e tecido trocados.
 - Armas, rede, besta, panos do rosto e tralha são do Barathrum.
