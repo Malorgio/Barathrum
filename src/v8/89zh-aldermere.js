@@ -80,7 +80,8 @@ if(/[?&]aldermere=nova/.test(location.search)){
     M.vidroU=liso(0x4a3a28,{m:{emissive:0xff9a48,emissiveIntensity:.35,side:THREE.DoubleSide}},.2);M.vidroEU=liso(0x39423f,{m:{side:THREE.DoubleSide}},.2);M.vitral=M.vidroEU;M.vitralD=liso(0x3a4660,{m:{emissive:0x2a3a55,emissiveIntensity:.3,side:THREE.DoubleSide}},.3);M.chama=new THREE.MeshBasicMaterial({color:0xffb050});M.brasa=new THREE.MeshBasicMaterial({color:0xff6a20});
     Object.assign(M.terra,{polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4});
     {const b=M.terra.onBeforeCompile;M.terra.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('void main() {','void main() {\nif(min(length(vMun.xz)-62.,max(abs(vMun.x)-24.,abs(vMun.z+69.)-38.))>-3.*mn(vMun*.7))discard;');};M.terra.customProgramCacheKey=()=>'ald-terra';}
-    for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(k==='terra'?2.2:3.1);}};
+    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:11,pedraRua:5.6,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3};
+    for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
   /* ---- chão, degrau e parede, do mesmo assado ---- */
   const CE=.2,GX=-64,GZ=-112,GW=620,GH=910;let SD=null,PS=null,TP=null,HC=null;
   const desgz=async s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());};
