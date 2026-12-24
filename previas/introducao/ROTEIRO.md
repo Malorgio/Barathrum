@@ -71,6 +71,16 @@ A variação de uma passada para outra é maior que a diferença entre as versõ
 
 Conferido: primeira vez, pular, menu, Comandos, Configurações, Quem fez, criação, Novo jogo, salvar, voltar ao título, Continuar e Sair.
 
+## Rodada 15, em prévia (24/12/2026): logo vivo na sequência inteira
+
+**Logo frio nítido aprovado por Felipe em 24/12.** A prévia em movimento espera o sim dele. Nada no jogo.
+
+- **Vídeos sem logo:** `filme/r15/` (fora do commit), mesmos tempos e câmera. O logo é desenhado por cima (`logo-vivo.js` + `metal-r14.js`), do tamanho do vídeo na tela, com o mesmo corte.
+- **Luz do lago:** `luz-do-lago.jpg`, 62 miniaturas, uma por segundo. Serve ao jogo, que não pode ler o vídeo.
+- **Pular:** o logo quente se apaga onde está e volta frio no lugar do menu.
+- **Heráldica, opcional** (`cartela-dupla.html`): entra na segunda martelada, aos 3,6 s. Duração e música não mudam; Malorgio Games fica 2,4 s em vez de 4,8 s. **Falta Felipe decidir.**
+- **Custo do logo:** 5,8 ms quente e 4,0 ms frio por quadro, em 2560×1600.
+
 ## Rodada 14, em prévia (24/12/2026): logo frio nítido e heráldica nova
 
 **Espera o sim de Felipe. Nada no jogo.**
