@@ -2,7 +2,7 @@
 
 24/12/2026. 100 itens, das pranchas 20 a 28. Gerado por `ferramentas/fichas_coisas.py`: edite lá, não aqui. Os mesmos números saem em `previas/itens/fichas-coisas.json`. A régua é a de [ITENS-ARMAS.md](ITENS-ARMAS.md): um pão preto custa 1 de prata, um dia de trabalho paga 4; vendendo, recebe-se cerca de um terço.
 
-**São números de projeto, ainda não jogados.** Nada disto está no jogo.
+**95 dos 100 estão no jogo desde 24/12** (88 novos e 7 que já existiam). O que entrou e o que falta: [ITENS-REDESIGN.md](ITENS-REDESIGN.md#diversos-no-jogo). O equilíbrio ainda não foi jogado.
 
 ## Como ler
 

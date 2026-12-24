@@ -244,7 +244,7 @@ const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,me
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=luz*vec3(.34,.58,.50)*.55;');};
  M.customProgramCacheKey=()=>'armaria';return M;};
 const comum=material(),dele=material();V8.chapaM=material();V8.chapaDele=material();
-V8.banca={m,G,L,C,S,O,X,B,U,W,F,rep,A,mt,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
+V8.banca={m,G,L,C,S,O,X,B,U,W,F,K,cunha,r,cor,crosta,pano,rebite,rep,A,mt,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
 
 /* ================= QUEM É QUEM =================
    id: [modelo, pega cm, mão esquerda [de,até] ou 0, modo, família de golpe, eixo] */
