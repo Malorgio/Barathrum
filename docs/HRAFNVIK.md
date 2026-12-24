@@ -261,7 +261,7 @@ Fotos em `previas/hrafnvik-no-jogo/`.
 Aprovada por Felipe em 23/12/2026. A cidade já estava no jogo vazia, então a auditoria começou por trazer quem mora nela. Fotos: `previas/hrafnvik-no-jogo/gente-dez.jpg`, `boca-aviso.jpg`.
 
 ### O que entrou
-- **Dez moradores** (`src/v8/88v2-hrafnvik-gente.js`), com casa, ofício, horário, conversa e segredo. **Nomes e falas são proposta; Felipe ainda não os aprovou.** A prévia tem 29 pessoas; no jogo são dez, no formato das outras cidades.
+- **Dez moradores** (`src/v8/88v2-hrafnvik-gente.js`), com casa, ofício, horário, conversa e segredo. **Nomes e falas aprovados por Felipe em 23/12/2026.** A prévia tem 29 pessoas; no jogo são dez, no formato das outras cidades.
 - **Rotina:** estaleiro, cais, varais, terraços e a casa do jarl à noite. Recolhem às 20h.
 - **Corvos em voo:** 34, em um só desenho.
 - **Boca:** com névoa fechada entre 17h30 e 6h30, os corvos descem para a igreja e calam em 6 s; aos 26 s vem o aviso escrito. O recolher é o do jogo (`MEDO`, `89h`).
@@ -300,4 +300,4 @@ Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma
 
 ## Próximo passo
 
-Decisões de Felipe: aprovar os dez moradores; baixar o sino ("Semantron at Mount Athos", CC0, Freesound 669805) e os outros sons; barcos a Salmoura (toras ou canal); rampa de carroça entre T1 e T2. Trabalho: portas que abrem e fecham.
+Decisões de Felipe: baixar o sino ("Semantron at Mount Athos", CC0, Freesound 669805) e os outros sons; barcos a Salmoura (toras ou canal); rampa de carroça entre T1 e T2. Trabalho: portas que abrem e fecham.

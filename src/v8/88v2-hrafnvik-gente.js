@@ -1,7 +1,7 @@
 /* ---------- V8.88v2 — HRAFNVIK: A GENTE, OS CORVOS E A BOCA ----------
    Dez moradores no mesmo formato de 88n. O caminho é a malha assada por ferramentas/hrafnvik-passa.mjs,
    com a colisão da cidade. Recolhem às oito, quando os corvos calam; com a névoa fechada, às cinco e meia.
-   Nomes e falas são proposta: Felipe ainda não os aprovou um a um. */
+   Nomes e falas aprovados por Felipe em 23/12/2026. */
 {
   const G=V8.GENTE,E=V8.corpoDe,S=V8.hrafnvik,PL_=S.P,M=S.M,hyp=Math.hypot,{mundo,local}=PL_;M.prepara();
   const N={
