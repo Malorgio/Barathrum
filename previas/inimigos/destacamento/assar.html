@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Assar os guardas</title><base href="../../ferrugal/trecho/">
+<!-- Monta o escudeiro e o lanceiro, simplifica cada um em duas versões (perto e longe) e manda para ferramentas/assados/guardas/. ?so=0|1 faz um só; ?so=posto, as peças do posto e o escudo pintado.
+     Depois: python3 ferramentas/guardas.py e python3 build.py. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const {THREE,Obra,semente,carrega,T}=await import('/previas/ferrugal/trecho/kit.js');const {guarda,carregaCorpos,TIPOS}=await import('/previas/inimigos/destacamento/corpo.js'),{escudo}=await import('/previas/inimigos/destacamento/superficies.js'),{PECAS}=await import('/previas/inimigos/destacamento/posto.js'),{simplifica,empacota}=await import('/previas/chefes/simples.js');
+const so=new URLSearchParams(location.search).get('so'),t0=performance.now(),manda=(n,b)=>fetch('/assado/guardas/'+n,{method:'POST',body:b}).then(r=>{if(!r.ok)throw Error(n+' '+r.status);});
+const PERTO=36000,LONGE=5000,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+/* cabeça e mãos guardam forma */const peso=(x,y,z)=>1+4*ss(1.46,1.58,y)+1.5*ss(.42,.50,Math.abs(x));
+const FOTO=new Set(['pele','pintado','olho']);
+/* o número do vértice viaja no lugar do osso e traz a borda (aE) de volta; onde aE é foto, a costura não desaba */
+const corta=(b,alvo,o,m)=>{const n=b.P.length/3,S=new Float64Array(n*4),E=b.E;for(let i=0;i<n;i++)S[i*4]=i;const lim=FOTO.has(m)?(u,v)=>{const d=Math.hypot(E[u*4]-E[v*4],E[u*4+1]-E[v*4+1]);return d>.06?.02:0;}:(u,v)=>{const d=Math.min(E[u*4],.03)-Math.min(E[v*4],.03);return m==='placa'?2e-4*Math.min(1,d*d/2.5e-5)+(Math.abs(E[u*4+2]-E[v*4+2])>.001?4e-6:0):0;};
+  const r=simplifica({...b,S},alvo,{...o,extra:lim}),k=r.P.length/3,q={...r,S:[],E:[]};for(let i=0;i<k;i++){const j=r.S[i*4];for(let c=0;c<4;c++){q.S.push(b.S[j*4+c]);q.E.push(E[j*4+c]);}}return q;};
+const R=window.R={tri:{},kb:{}};
+if(so!=='posto'){await carrega();const PR=await carregaCorpos(),TL=new THREE.TextureLoader(),X=new THREE.Texture(),TX={...T,gente:X};for(const n of['couro','feltro','canhamo','linho'])for(const b of'cn')TX[n+'-'+b]=X;
+  for(const i of so===null?[0,1]:[+so]){const K=guarda(TX,i,PR[i]),B={};for(const m of K.malhas){const n=m.name,a=m.geometry.attributes,q=B[n]||(B[n]={P:[],N:[],S:[],W:[],C:[],E:[],I:[]}),i0=q.P.length/3;for(const[k,v]of[['P',a.position],['N',a.normal],['S',a.skinIndex],['W',a.skinWeight],['C',a.aC],['E',a.aE]])for(const x of v.array)q[k].push(x);for(const j of m.geometry.index.array)q.I.push(j+i0);}
+    /* cada material leva parte do orçamento; os pequenos levam um pouco mais do que lhes caberia */const N=Object.fromEntries(Object.entries(B).map(([n,b])=>[n,b.I.length/3])),f=Object.fromEntries(Object.entries(N).map(([n,t])=>[n,t**.75])),s=Object.values(f).reduce((a,b)=>a+b,0),L=[],tri={};
+    for(const n in B){const p=corta(B[n],Math.max(160,PERTO*f[n]/s),{peso,ang:.12},n),l=corta(p,Math.max(40,LONGE*f[n]/s),{peso,ang:.02,borda:0},n);if(n==='placa')for(let k=0;k<l.E.length;k+=4)if(l.E[k]<.2&&!(l.E[k+2]>0)){l.E[k]=.2;l.E[k+1]=0;}L.push({m:n,l:0,b:p},{m:n,l:1,b:l});tri[n]=[N[n],p.I.length/3,l.I.length/3];}
+    const c=await empacota(L);await manda(`corpo-${i}.bin`,c);
+    /* aE: três números por vértice, de -3 a 3 */let V=0;for(const l of L)V+=l.b.P.length/3;const E=new Int16Array(V*3);let v=0;for(const{b}of L)for(let j=0;j<b.P.length/3;j++,v++)for(let k=0;k<3;k++)E[k*V+v]=Math.round(Math.max(-1,Math.min(1,b.E[j*4+k]/3))*32767);
+    const e=await new Response(new Blob([E]).stream().pipeThrough(new CompressionStream('gzip'))).blob();await manda(`borda-${i}.bin`,e);await manda(`olhos-${i}.json`,JSON.stringify(K.olhos.map(o=>o.map(x=>+x.toFixed(5)))));R.tri[TIPOS[i]]={...tri,total:[0,1,2].map(k=>Object.values(tri).reduce((a,t)=>a+t[k],0))};R.kb[i]=[c.size>>10,e.size>>10];}}
+if(so===null||so==='posto'){/* l = número da peça, na ordem de PECAS */semente(31);const A=[];Object.values(PECAS).forEach(([,,f],l)=>{const o=new Obra(1),g=new THREE.Group();o.nv=0;o.mo=.4;f(o);o.fecha(g);for(const m of g.children){const a=m.geometry.attributes,n=a.position.count,C=new Float32Array(n*4),z=new Uint8Array(n*4),w=new Float32Array(n*4),N=new Float32Array(n*3);for(let i=0;i<n;i++){C.set([a.aA.getX(i)*2,.92,0,1],i*4);w[i*4]=1;}for(let i=0;i<n*3;i++)N[i]=a.normal.array[i]/127;A.push({m:m.userData.mat,l,b:{P:a.position.array,N,S:z,W:w,C,I:m.geometry.index.array}});}});
+  R.tri.posto=A.map(q=>[q.m,q.l,q.b.I.length/3]);await manda('posto.bin',await empacota(A));
+  /* escudo: tinta em cima, quanto sobrou dela embaixo */const im=escudo().image,w=im.width,h=im.height,c=document.createElement('canvas');c.width=w;c.height=h*2;const g=c.getContext('2d'),d=g.createImageData(w,h*2);for(let i=0;i<w*h;i++){for(let k=0;k<3;k++){d.data[i*4+k]=im.data[i*4+k];d.data[(w*h+i)*4+k]=im.data[i*4+3];}d.data[i*4+3]=d.data[(w*h+i)*4+3]=255;}g.putImageData(d,0,0);await manda('escudo.jpg',await new Promise(r=>c.toBlob(r,'image/jpeg',.88)));}
+R.ms=performance.now()-t0|0;window.pronto=1;
+</script>

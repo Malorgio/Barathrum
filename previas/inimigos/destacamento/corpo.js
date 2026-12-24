@@ -82,7 +82,7 @@ export function guarda(TX,q,pronto){const C=new Armado(OSSOS),esc=q===0;for(cons
       for(let i=0;i<16;i++)o.com(roda(.05*sin(i*2),0,0,X(0,0,.40+i*.0125)),()=>o.anel('corda',.0168,.0042,.0062,12,{tom:.7+.1*(i%3)}));
       /* fita do destacamento, molhada */o.grade('tabardo',5,18,(s,t)=>{const p=X(0,0,1.585);return[p[0]+.016*cos(t*3)+.004*sin(t*11),p[1]-.014-t*.22+.008*sin(t*5),p[2]+(s-.5)*.042*(1-.2*t)+.012*sin(t*7)];},(s,t)=>[s,t],{bd:()=>[.2,0,.1,0]});});}
   const M=materias(TX,q,olhos);C.fecha(M);for(const h of C.malhas){const b=C.bin.get(h.name);if(b.O){const c=h.geometry.attributes.aC;b.O.forEach((v,i)=>c.setY(i,v));c.needsUpdate=true;}}
-  C.raiz=V(0,.96,0);C.g.scale.setScalar(ESCALAS[q]);C.mats=M;C.q=q;return C;}
+  C.raiz=V(0,.96,0);C.g.scale.setScalar(ESCALAS[q]);C.mats=M;C.q=q;C.olhos=olhos;return C;}
 
 /* peça que estava solta volta ao lugar no osso */
 export const prende=C=>{for(const n of['espada','escudo','chapeu'])if(!C.livre[n]){const[p,q]=C.def[n],o=C.def[p][1];C.osso[n].position.set(q[0]-o[0],q[1]-o[1],q[2]-o[2]);}};

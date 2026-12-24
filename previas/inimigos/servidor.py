@@ -15,10 +15,10 @@ class S(http.server.SimpleHTTPRequestHandler):
         if v and n < 40_000_000:  # corpos prontos dos Vazios e do Destacamento
             d = os.path.join(AQUI, v[1], 'pronto'); os.makedirs(d, exist_ok=True)
             open(os.path.join(d, v[2]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok'); return
-        z = re.fullmatch(r'/assado/vazios/([a-z0-9-]+\.(?:bin|jpg))', s.path)
-        if z and n < 20_000_000:  # Vazios leves, que ferramentas/vazios.py leva para assets/vazios
-            d = os.path.join(RAIZ, 'ferramentas', 'assados', 'vazios'); os.makedirs(d, exist_ok=True)
-            open(os.path.join(d, z[1]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok'); return
+        z = re.fullmatch(r'/assado/(vazios|guardas)/([a-z0-9-]+\.(?:bin|jpg|json))', s.path)
+        if z and n < 20_000_000:  # corpos leves, que ferramentas/vazios.py e guardas.py levam para assets
+            d = os.path.join(RAIZ, 'ferramentas', 'assados', z[1]); os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, z[2]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok'); return
         if not m or n > 20_000_000: s.send_error(400); return
         os.makedirs(SAIDA, exist_ok=True); open(os.path.join(SAIDA, m[1]), 'wb').write(s.rfile.read(n)); s.send_response(200); s.end_headers(); s.wfile.write(b'ok')
     def log_message(s, *a): pass
