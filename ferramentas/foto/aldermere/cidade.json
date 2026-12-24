@@ -1,0 +1,58 @@
+{
+"antes": 200,
+"passos": [
+{
+"js": "const t=performance.now();while(!window.__pronto&&performance.now()-t<230000&&!(window.__e||[]).length)await new Promise(r=>setTimeout(r,500));document.querySelector('nav').style.display='none';",
+"t": 100,
+"v": "return JSON.stringify({pronto:window.__pronto,e:__e.slice(0,4),p:__p.filter((_,i)=>i%6==0||i>__p.length-3).slice(-14),info:C.INFO})"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['alto']());",
+"t": 250,
+"n": "al-alto",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['praca']());",
+"t": 250,
+"n": "al-praca",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['fachada']());",
+"t": 250,
+"n": "al-fachada",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['sino']());",
+"t": 250,
+"n": "al-sino",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['carvao']());",
+"t": 250,
+"n": "al-carvao",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['agua']());",
+"t": 250,
+"n": "al-agua",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['rostos']());",
+"t": 250,
+"n": "al-rostos",
+"v": "return __r"
+},
+{
+"js": "window.__r=C.vista(...C.VISTAS['nave']());",
+"t": 250,
+"n": "al-nave",
+"v": "return __r"
+}
+]
+}

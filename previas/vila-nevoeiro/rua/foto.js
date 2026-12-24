@@ -51,7 +51,7 @@ export const veste=(m,o={})=>{const q={sat:1,musgo:.5,escorre:.5,pe:.5,molha:.3,
     .replace('#include <aomap_fragment>',`float cs=.16+.84*vE.x;reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*cs+diffuseColor.rgb*vec3(.16,.145,.12)*(1.-cs);reflectedLight.indirectSpecular*=${q.brilho?`mix(${q.brilho.toFixed(2)},1.,cs)`:'cs'};
      float lz=vE.y*vE.y*${(3.4*q.lampiao).toFixed(2)};reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.,.54,.24)*lz;`);};
   const chave='f'+JSON.stringify({...q,t2:q.t2?1:0});m.customProgramCacheKey=()=>chave;return m;};
-const carrega=(n,cor)=>new Promise((k,e)=>new THREE.TextureLoader().load('tex/'+n+'.jpg',t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(cor)t.colorSpace=THREE.SRGBColorSpace;k(t);},0,()=>e(new Error('textura '+n))));
+const carrega=(n,cor)=>new Promise((k,e)=>new THREE.TextureLoader().load(new URL('tex/'+n+'.jpg',import.meta.url).href,t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(cor)t.colorSpace=THREE.SRGBColorSpace;k(t);},0,()=>e(new Error('textura '+n))));
 export const MADEIRA={F:[]};
 export const materiais=async()=>{fazMateriais(.25);const N=['rough_plaster_brick_04','damaged_plaster','weathered_brown_planks','castle_brick_02_red','sandstone_blocks_05','rock_wall_08','brown_mud_leaves_01'],T={};
   await Promise.all(N.map(async n=>{const t={map:await carrega(n+'_c',1),normalMap:await carrega(n+'_n')};if(!/rock_wall|brown_mud/.test(n))t.roughnessMap=await carrega(n+'_r');T[n]=t;}));
