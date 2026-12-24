@@ -65,7 +65,7 @@ camadas:{
     if(c>.3&&!calA){calA=1;fe('O sol entra na roupa e não sai. Tire uma camada, ou beba.');}else if(c<.1)calA=0;};
   V8.camada.encharca=encharca;V8.camada.abafa=abafa;
   /* roupa de outro povo é notada por quem está perto. É só reação: preço e guarda não mudam */
-  const POVO=v=>v.sal||v.salKid?'sal':v.fer?'fer':v.sel?'aur':v.der?'der':v.ukh?'ukh':v.hra?'hra':'ald',PELO=/^(golaPele|capaPele|botasPele)$/;
+  const POVO=v=>v.sal||v.salKid?'sal':v.fer?'fer':v.sel?'aur':v.der?'der':v.ukh?'ukh':v.hra?'hra':v.nev?'nev':'ald',PELO=/^(golaPele|capaPele|botasPele)$/;
   const repara=(id,q)=>q==='aur'&&id==='colarDentes'?'vê os dentes no seu pescoço e puxa a criança para perto.':q==='hra'&&id==='colarDentes'?'conta os dentes do seu colar e abre passagem.':q==='hra'&&id==='sandalias'?'olha os seus pés na sandália e balança a cabeça.':
     q==='ukh'&&PELO.test(id)?'olha a pele no seu corpo e aponta para o sol.':q==='aur'&&PELO.test(id)?'torce o nariz para a pele que você veste.':id==='mascara'?'vê o bico da máscara e procura quem morreu.':id==='elmoF'?'não acha os seus olhos no elmo e recua um passo.':
     id==='veu'?'baixa a voz ao ver o véu de luto.':q==='der'&&id==='capaNevoa'?'confunde a sua capa com a de outro e olha duas vezes.':'';

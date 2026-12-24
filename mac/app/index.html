@@ -70788,7 +70788,7 @@ const V8dom=[];
    receptador:['Duarte Sem-Pergunta','Não me conta de onde veio. Sério. Não conta.',k=>!/^c:|carne|sopa/.test(k),[['w:adaga',1],['p:gorjal',1],['p:botasMato',1],['g:gema',1],['m:bolts',12]],340,[0,24]],
    nevoa:['O Comerciante da Névoa','O preço já estava certo antes de você chegar.',k=>/residuo|sinoPartido|gema|peixeRaro|pena/.test(k),[['p:sininho',1],['p:celada',1],['p:gorjal',1],['k:remedio',3],['g:gema',2],['w:falcione',1],['a:lamelar',1]],900,[0,24]]};
   V8.lojas={};
-  const forja=sem=>{const r=rnd(sem*31+7),pool=[...Object.keys(WEAPONS).filter(i=>!WEAPONS[i].improv&&/comum|incomum|raro/.test(WEAPONS[i].rarity)&&!/bispo|dragao|montanha|castelo|arco|funda|tocha/i.test(i)).map(i=>'w:'+i),...Object.keys(ARMORS).filter(i=>ARMORS[i].weight!=='leve'&&/comum|incomum|raro/.test(ARMORS[i].rarity||'comum')&&!/bispo|ogro|Sineiro|Enferr/i.test(i)).map(i=>'a:'+i),...ferro.map(i=>'p:'+i)],o=[];while(o.length<8&&pool.length)o.push([pool.splice(Math.floor(r()*pool.length),1)[0],1]);return[...o,['m:arrows',20],['m:bolts',10],['k:armadilha',2]];};
+  const forja=sem=>{const r=rnd(sem*31+7),pool=[...Object.keys(WEAPONS).filter(i=>!WEAPONS[i].improv&&/comum|incomum|raro/.test(WEAPONS[i].rarity)&&!/bispo|dragao|montanha|castelo|arco|funda|tocha/i.test(i)).map(i=>'w:'+i),...Object.keys(ARMORS).filter(i=>ARMORS[i].weight!=='leve'&&/comum|incomum|raro/.test(ARMORS[i].rarity||'comum')&&!/bispo|ogro|Sineiro|Enferr|^bandas$|^vigilia$/i.test(i)).map(i=>'a:'+i),...ferro.map(i=>'p:'+i)],o=[];while(o.length<8&&pool.length)o.push([pool.splice(Math.floor(r()*pool.length),1)[0],1]);return[...o,['m:arrows',20],['m:bolts',10],['k:armadilha',2]];};
   const loja=id=>{const D=LO[id],lista=D[3]||forja(Math.floor(dia()/7));let L=V8.lojas[id];if(!L||!L.st)L=V8.lojas[id]={st:Object.fromEntries(lista.filter(Array.isArray)),bolso:D[4],dia:dia(),sem:Math.floor(dia()/7)};
     if(id==='ferreiro'&&L.sem!==Math.floor(dia()/7)){L.sem=Math.floor(dia()/7);L.st=Object.fromEntries(forja(L.sem));L.nova=1;}
     for(let d=Math.min(10,dia()-L.dia);d>0;d--){L.bolso=Math.min(D[4],L.bolso+D[4]*.25);for(const e of lista)if(Array.isArray(e)){const n=L.st[e[0]]||0;if(n<e[1]&&R()<(e[1]>2?.75:.3))L.st[e[0]]=Math.min(e[1],n+Math.max(1,Math.ceil(e[1]*.4)));}for(const k in L.st)if(!lista.some(e=>e[0]===k)&&L.st[k]>0&&R()<.3)L.st[k]--;}L.dia=dia();
@@ -81119,8 +81119,8 @@ camadas:{
     q==='ukh'&&PELO.test(id)?'olha a pele no seu corpo e aponta para o sol.':q==='aur'&&PELO.test(id)?'torce o nariz para a pele que você veste.':id==='mascara'?'vê o bico da máscara e procura quem morreu.':id==='elmoF'?'não acha os seus olhos no elmo e recua um passo.':
     id==='veu'?'baixa a voz ao ver o véu de luto.':q==='der'&&id==='capaNevoa'?'confunde a sua capa com a de outro e olha duas vezes.':'';
   const visto={};let tR=2,ult=-1e9;const _ur=updateSurvival;updateSurvival=function(dt){_ur(dt);if(!started||player.dead||player.zone!=='vila'||(tR-=dt)>0)return;tR=.8;const t=performance.now();if(t-ult<45e3)return;
-    const W=uso();if(!W.length)return;for(const v of villagers){if(!v.pos||!v.g||!v.g.visible||v.hostile)continue;const dx=v.pos.x-player.pos.x,dz=v.pos.z-player.pos.z;if(dx*dx+dz*dz>16)continue;const q=POVO(v);
-      for(const id of W){const k=q+id,l=repara(id,q);if(!l||visto[k]&&t-visto[k]<12e5)continue;visto[k]=ult=t;fe((v.named&&v.name?v.name.split(',')[0]:'Alguém')+' '+l);return;}}};
+    const W=[...uso(),'a:'+player.armor,'s:'+player.shieldType];for(const v of villagers){if(!v.pos||!v.g||!v.g.visible||v.hostile)continue;const dx=v.pos.x-player.pos.x,dz=v.pos.z-player.pos.z;if(dx*dx+dz*dz>16)continue;const q=POVO(v);
+      for(const id of W){const k=q+id,l=V8.camada.repara(id,q);if(!l||visto[k]&&t-visto[k]<12e5)continue;visto[k]=ult=t;fe((v.named&&v.name?v.name.split(',')[0]:'Alguém')+' '+l);return;}}};
   V8.camada.repara=repara;
   /* quem faz barulho é ouvido de mais longe; calado, de mais perto */
   const _fa=V8.faro;V8.faro=(b,e)=>_fa(b,e)*[.94,1,1.1,1.22][V8.camada.ruido()]*(V8.eq.costas==='capaNevoa'&&!cobre('costas')?.88:1);
@@ -81337,6 +81337,39 @@ fontes:{
       const _us=updateSurvival;let tt=0;updateSurvival=function(dt){_us(dt);if((tt-=dt)>0)return;const d=1-tt;tt=1;const c=weather.cur.rainAmt||0;if(c>.15&&n<MAX){n=Math.min(MAX,n+d*c*.05);nivel();}const p=hyp(player.pos.x-x,player.pos.z-z)<220&&player.zone==='vila';for(const q of obra)q.visible=p;};
       A.chuva=q=>{if(q!==undefined){n=q;nivel();}return n;};
       const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),tonel:+n.toFixed(2)});const _ax=V8.applyExtra;V8.applyExtra=q=>{_ax(q);const t=q&&+q.tonel;n=Number.isFinite(t)?Math.max(0,Math.min(MAX,t)):8;nivel();};}}
+}
+</script>
+<script type="text/plain" data-p="89lk-sinais">/* ---------- FARDA E MARCA ----------
+   docs/ITENS-ROUPAS.md, "Farda e sinal": o que não se vende tem dono conhecido. A Loriga da Coorte é da guarda de
+   Aurelia, o Hábito da vigília é de quem vela na Derradeira. Capa por cima esconde a farda, menos de perto.
+   O escudo também fala: a marca é de um povo, a tábua bate, e o pavês cansa quem anda com ele. */
+sinais:{
+  const C=V8.camada,fe=t=>flashPrompt(t);if(!C||!C.repara){console.warn('farda sem quem repare');break sinais;}
+  const F=V8.farda={dia:-1,recusou:0,coberta:()=>!!(V8.eq&&V8.eq.costas)};
+  const _r=C.repara;C.repara=(id,q)=>{const l=_r(id,q);if(l)return l;const cob=F.coberta();
+    if(id==='a:bandas'&&!cob)return q==='aur'?'endireita as costas e pergunta quando troca o turno.':q==='der'?'vê a farda de Aurelia e fecha o postigo.':q==='fer'?'cospe de lado ao ver a farda de Aurelia.':'';
+    if(id==='a:vigilia'&&!cob)return q==='der'?'baixa a cabeça para o hábito, e só depois procura o seu rosto.':q==='sal'||q==='ald'?'vê o hábito preto e conta os da casa.':'';
+    const S={'s:grande':{der:'vê o sino no seu escudo e endireita as costas.',aur:'não conhece o sino do seu escudo e pergunta o preço.'},'s:pequeno':{aur:'confere a balança no seu escudo e cumprimenta.',fer:'vê a balança das guildas no seu escudo e se cala.'},
+      's:redondo':{hra:'passa o olho nos cortes da sua tábua e aprova.'},'s:barril':{ald:'cheira a tampa de barril e pergunta de que safra é.',aur:'olha a tampa de barril no seu braço e ri baixo.'},'s:torre':{aur:'encosta na parede para o seu pavês passar.'},'s:porta':{der:'reconhece o escudo da porta e não diz nada.'}}[id];
+    return S&&S[q]||'';};
+  /* o Capitão da Guarda não se engana: uma vez por dia, ele pergunta de quem é a farda */
+  const multa=60;let t=1;const capitao=()=>villagers.find(v=>v.named&&/^Vasco/.test(v.name||'')&&!v.dead);F.capitao=capitao;
+  const tira=()=>{equipArmor('trapos');ownedArmors.delete('bandas');};
+  F.pergunta=()=>{F.dia=gameDay;openChoice('Vasco Capa-Cinza',F.recusou?'«Outra vez com ela. Eu disse que o seu nome estava anotado.»':'Ele conta os rebites no seu ombro antes de falar. «Essa loriga tem número. O homem do número não é você.»',[
+    ['Entregar a loriga.',()=>{tira();F.recusou=0;V8.lembra&&V8.lembra('vascocapa','entregou a farda',1);showDialogue('Vasco Capa-Cinza','«Assine aqui.» Ele dobra a loriga como se dobra a roupa de um morto. «Não pergunto onde estava. Você não conta. Estamos quites.»');}],
+    ['Pagar '+multa+' cobres para ele não ver.',()=>{if(player.coins<multa){F.pergunta();return fe('Faltam cobres.');}player.coins-=multa;V8.lembra&&V8.lembra('vascocapa','pagou pela farda',-.5);showDialogue('Vasco Capa-Cinza','«Hoje eu olhei para o portão.» As moedas somem no livro. «Amanhã eu olho para cá de novo.»');}],
+    ['«É minha.»',()=>{F.recusou=1;if(V8.lembra){V8.lembra('vascocapa','usou a farda da guarda',-3);V8.lembra('eufemia','usou a farda da guarda',-1.5);}player.trust=Math.max(0,(player.trust||0)-1);showDialogue('Vasco Capa-Cinza','Ele repete o seu nome em voz alta, escrevendo. «Em Aurelia isso é dívida. Dívida aqui não prescreve.»');}]]);};
+  /* o ferreiro não vende farda: a loriga sai de quem não pergunta, o hábito vem da névoa */
+  {const L=V8.LOJAS;if(L){if(L.receptador)L.receptador[3].push(['a:bandas',1]);if(L.nevoa)L.nevoa[3].push(['a:vigilia',1]);}}
+  const TB={torre:3,grande:1,redondo:1,pequeno:1,barril:1,porta:1,broquel:0};
+  {const o=C.ruido;C.ruido=()=>Math.max(o(),player.shieldType&&TB[player.shieldType]||0);}
+  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;
+    /* o pavês: andar com ele custa fôlego, correr custa mais */
+    if(player.shieldType==='torre'&&P.shield.visible){const v=Math.hypot(player.vel.x,player.vel.z);if(v>1.2)player.st=Math.max(0,player.st-dt*(v>5?5:1.4));}
+    if((t-=dt)>0)return;t=1;if(player.zone!=='vila'||player.armor!=='bandas'||F.dia===gameDay||dlgOpen||marketOpen||V8.fazendo())return;
+    const c=capitao();if(!c||!c.g||!c.g.visible||c.hostile)return;const d=Math.hypot(c.pos.x-player.pos.x,c.pos.z-player.pos.z);if(d<(F.coberta()?1.8:5.5))F.pergunta();};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),farda:{dia:F.dia,recusou:F.recusou}});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);const f=v&&v.farda||{};F.dia=Number.isFinite(+f.dia)?+f.dia:-1;F.recusou=f.recusou?1:0;};
 }
 </script>
 <script type="text/plain" data-p="89m-telas">/* ---------- UMA TELA POR VEZ (auditoria da interface, fase 1) ----------
