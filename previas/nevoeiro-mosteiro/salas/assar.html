@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Assar as salas</title>
+<!-- Interiores da Vila do Nevoeiro. python3 ferramentas/servidor.py 8791 e abrir /previas/nevoeiro-mosteiro/salas/assar.html até o título dizer "pronto".
+     Grava ferramentas/assados/nevoeiro-salas.bin (obra) e -grade.bin (colisão de 20 cm); depois, python3 ferramentas/nevoeiro.py. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l)=>__e.push(m+' '+f+':'+l);window.onunhandledrejection=e=>__e.push(String(e.reason&&e.reason.stack||e.reason));
+const t0=performance.now(),tp={},tique=n=>tp[n]=Math.round(performance.now()-t0),K=await import('../../ferrugal/trecho/kit.js'),S=await import('./salas.js'),{empacota}=await import('../leve/pacote.js');
+const tri=S.faz();tique('faz');const cena=new K.THREE.Scene(),ms=S.O.fecha(cena,{}),CX=[-16,-1,-27],N=[388,86,212];
+for(const m of ms){const a=m.geometry.attributes.aA.array,v=m.userData.mat==='vidro';for(let i=1;i<a.length;i+=4)a[i]=v?255:0;}
+const V=K.luzCeu(ms,CX,N,.25,S.LZ);tique('luz');
+const L=ms.map(m=>{const a=m.geometry.attributes,d=m.userData;return{mat:d.mat,lod:2,c:d.c,p:a.position.array,n:a.normal.array,u:a.uv.array,A:a.aA.array,L:a.aL?a.aL.array:null,I:m.geometry.index.array};});
+const luz=S.LZ.filter(l=>!l[4]).map(l=>l.slice(0,4).map(x=>+x.toFixed(2))),[f]=await empacota(L,{luz,jan:S.JAN});tique('pacote');
+const manda=(n,b)=>fetch('/salva/'+n,{method:'POST',body:b});await manda('nevoeiro-salas.bin',f);
+/* colisão: triângulos entre o joelho e a cabeça; a torre tem conta própria no jogo */
+{const G={x0:-16,z0:-27,w:485,h:265},B=new Uint8Array(G.w*G.h);for(const m of ms){if(m.userData.mat==='preto')continue;const P=m.geometry.attributes.position.array,I=m.geometry.index.array;for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3;if(Math.min(P[a+1],P[b+1],P[c+1])>1.75||Math.max(P[a+1],P[b+1],P[c+1])<.42)continue;const u=[0,1,2].map(q=>P[b+q]-P[a+q]),v=[0,1,2].map(q=>P[c+q]-P[a+q]),k=Math.max(1,Math.ceil(Math.max(Math.hypot(...u),Math.hypot(...v),Math.hypot(u[0]-v[0],u[1]-v[1],u[2]-v[2]))/.1));for(let s=0;s<=k;s++)for(let t=0;t<=k-s;t++){const y=P[a+1]+u[1]*s/k+v[1]*t/k;if(y<.42||y>1.75)continue;const X=(P[a]+u[0]*s/k+v[0]*t/k-G.x0)/.2|0,Z=(P[a+2]+u[2]*s/k+v[2]*t/k-G.z0)/.2|0;if(X>=0&&Z>=0&&X<G.w&&Z<G.h)B[Z*G.w+X]=1;}}}
+ const o=[];let v=0,n=0;const poe=x=>{while(x>127){o.push(x&127|128);x>>=7;}o.push(x);};for(const q of B){if(q!==v){poe(n);v=q;n=0;}n++;}poe(n);await manda('nevoeiro-salas-grade.bin',new Uint8Array(o));window.GRADE=o.length;}
+window.RESUMO={tri,des:L.length,MB:f.length/1e6,luz:luz.length,jan:S.JAN.length,tp};document.title='pronto';
+</script>
