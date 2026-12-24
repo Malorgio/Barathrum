@@ -228,15 +228,15 @@ Pedido de Felipe: **a catedral fica de frente para uma praça majestosa, sem obs
 
 ### Conferido no jogo
 
-- **Caminhos (24/12 antes da praça nova):** da praça se chega, com a largura do corpo, às seis saídas, ao cemitério, ao adro e ao altar, sem tela preta. A folha direita do portal fica aberta. Repetir com a planta nova.
-- **Casas:** interior, morador e porta mudam com a casa (`src/v8/15c-aldermere-casas.js`, gerado). De 20, entra-se em 17. Barram: taverna (algo diante da porta), coveiro e aprendizes (porta virada para um muro).
-- A casa da viúva tem módulo próprio e continua a antiga.
-- Dentro do jogo: 1,7 a 2,0 milhões de triângulos e 720 a 870 desenhos na praça (antes da troca, a vila antiga dava 1,7 milhão perto do poço). **FPS não medido.**
+- **Caminhos (com a praça nova):** da praça se chega, com a largura do corpo, às seis saídas, à forja, ao cemitério, ao adro, ao altar e ao transepto.
+- **Casas:** as 20 abrem, com interior e morador (`src/v8/15c-aldermere-casas.js`, gerado). As cinco sem nome da vila antiga, que seguiam invisíveis e tapavam duas portas, viraram casas fechadas da cidade nova.
+- **Pedra escura, achada a causa:** `leve/pacote.js` arredondava a normal 127 para 128, que em 8 bits é -128; toda face reta para cima, leste ou sul ficava virada ao contrário. Corrigido e assado de novo. **O mosteiro da Vila do Nevoeiro usa a mesma receita: precisa ser assado de novo** (`previas/nevoeiro-mosteiro/leve/assar.html` e `salas/assar.html`) e ter a luz revista.
+- **Pontos fixos:** o que era da porta de uma casa foi com ela; o que caiu dentro de parede foi para o chão livre mais próximo (`AL.pontos` em `ferramentas/aldermere-obra.js`). `questTarget()` segue a casa vazia.
+- Praça: 1,7 a 2,0 milhões de triângulos, 720 a 830 desenhos. **FPS não medido.**
 
 **Falta, nesta ordem:**
 
-1. As três portas que barram; a folha da porta sai preta de perto.
-2. Calçamento: topo da pedra escuro e junta clara demais, parece grade.
-3. Interações fixas, `questTarget()` e avisos de lugar ("sua cabana", "a plantação", "junto à capela") ainda nos pontos antigos.
-4. Cripta e velas da igreja nova; casa da viúva no estilo da cidade.
-5. Percurso com o controle, saves, FPS; tirar o parâmetro e juntar na `main`.
+1. A boca da mina ficou cercada: o ponto de entrada está a 5 m dela. Abrir passagem na planta.
+2. Ver de perto plantas e objetos que mudaram de lugar, a folha das portas e o capim que nasce na praça.
+3. Cripta e velas da igreja nova; casa da viúva no estilo da cidade; avisos de lugar.
+4. Percurso com o controle, saves, FPS; tirar o parâmetro e juntar na `main`.
