@@ -15,6 +15,6 @@ m = f[f.index('  const mat=(t,c,o'):f.index("  for(const k of['pano'")] + f[f.in
 o = le('ferramentas/aldermere-obra.js')
 o = t(o, '/*VESTE*/', rec(v, 2)); o = t(o, '/*MATERIAIS*/', rec(m, 4)); o = t(o, 'THR=T3,', '')
 open('src/v8/89zh-aldermere.js', 'w', encoding='utf8').write(o)
-A = 'assets/aldermere-nova/'; os.makedirs(A, exist_ok=True); shutil.copy('ferramentas/assados/aldermere.bin', A + 'obra.bin')
+A = 'assets/aldermere-nova/'; os.makedirs(A, exist_ok=True); [shutil.copy('ferramentas/assados/aldermere' + a + '.bin', A + b + '.bin') for a, b in (('', 'obra'), ('-grade', 'grade'), ('-chao', 'chao'))]
 for p in glob.glob('previas/vila-nevoeiro/rua/tex/*.jpg'): shutil.copy(p, A)
 print('89zh', len(o) // 1024, 'KB')
