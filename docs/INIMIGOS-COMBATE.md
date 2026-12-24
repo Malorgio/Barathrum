@@ -142,6 +142,8 @@ Mortos que andam. Lentos, vazios de vontade, presos ao lugar onde afundaram.
 | Esquelético | 1,70 m | 30 kg | 45 | 15 | 1,0 / 2,8 m/s | 10 |
 | Preso em raiz | 1,2 m acima da lama | — | 80 | — | não anda | 12 |
 
+**Corpos da prévia:** Soldado é o de armadura, Ossada é o esquelético; Esfarrapado, de pele e osso, ainda não tem números próprios. O inchado e o preso em raiz não têm corpo na versão atual.
+
 **Visão** 7 m, turva; **audição** 14 m: o som da lama os chama. **Rotina:** andam em volta do lugar onde morreram; de dia, parados com água na cintura. **Território:** 25 m, só no charco.
 
 | Golpe | Aviso | Ativo | Recuperação | Dano | Leitura |
@@ -277,7 +279,7 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 | Ordem | Peça | Por quê |
 |---|---|---|
 | 1 | Cavaleiro Errante | tem mais referência e define o peso dos outros |
-| 2 | Vazio de armadura, em três corpos (Infante, Inchado, Seco) | tutorial; reaproveita peças enferrujadas; vem em bando |
+| 2 | Vazio de armadura, em três corpos (Esfarrapado, Ossada, Soldado) | tutorial; reaproveita peças enferrujadas; vem em bando |
 | 3 | Escudeiro e lanceiro | primeira dupla: prova a formação |
 | 4 | Caçador | prova a distância |
 | 5 | Assassinos | prova o bando |
