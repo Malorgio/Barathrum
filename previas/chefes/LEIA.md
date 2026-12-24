@@ -115,7 +115,7 @@ Fotos em `no-jogo/`: `9-camera-parede-antes.jpg`, `10-camera-parede-depois.jpg` 
 
 ## O que falta ou está abaixo do padrão
 
-- **Queda de postura que às vezes não acontece** (achado em 23/12, 21h; já existia antes da câmera nova). Posta por código, ela falhou em 3 de 8 vezes: ele seguiu atacando e a escora não caiu. Depois do agarrão ela atrasa de 0,6 a 0,9 s, porque a luta a ignora enquanto o último golpe for o agarrão; as falhas completas ainda não têm causa provada.
+- **Queda de postura logo depois do agarrão:** atrasa de 0,6 a 0,9 s, porque a luta a ignora enquanto o último golpe for o agarrão. Ela também falhou de todo em 3 rodadas de teste (23/12, 21h), todas com o roteiro cortando o golpe dele no meio, o que não acontece jogando. No meio da luta, sem cortar nada, quebrou em 5 de 5, em até 0,12 s. A causa das 3 falhas não foi achada; a postura foi sempre quebrada por código, não a golpes.
 
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
