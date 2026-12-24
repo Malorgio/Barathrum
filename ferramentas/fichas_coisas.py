@@ -217,7 +217,7 @@ open('docs/ITENS-CONSUMIVEIS.md', 'w', encoding='utf8').write(f'''# Fichas de co
 
 24/12/2026. {len(C)} itens, das pranchas 15 a 19. Gerado por `ferramentas/fichas_coisas.py`: edite lá, não aqui. Os mesmos números saem em `previas/itens/fichas-coisas.json`. {regua}
 
-{aviso}
+**48 dos 63 estão no jogo desde 24/12.** O que entrou, o que falta e por quê: [ITENS-REDESIGN.md](ITENS-REDESIGN.md#consumíveis-no-jogo). O equilíbrio ainda não foi jogado.
 
 ## Como ler
 
