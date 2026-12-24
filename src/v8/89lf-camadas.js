@@ -70,8 +70,8 @@ camadas:{
     q==='ukh'&&PELO.test(id)?'olha a pele no seu corpo e aponta para o sol.':q==='aur'&&PELO.test(id)?'torce o nariz para a pele que você veste.':id==='mascara'?'vê o bico da máscara e procura quem morreu.':id==='elmoF'?'não acha os seus olhos no elmo e recua um passo.':
     id==='veu'?'baixa a voz ao ver o véu de luto.':q==='der'&&id==='capaNevoa'?'confunde a sua capa com a de outro e olha duas vezes.':'';
   const visto={};let tR=2,ult=-1e9;const _ur=updateSurvival;updateSurvival=function(dt){_ur(dt);if(!started||player.dead||player.zone!=='vila'||(tR-=dt)>0)return;tR=.8;const t=performance.now();if(t-ult<45e3)return;
-    const W=uso();if(!W.length)return;for(const v of villagers){if(!v.pos||!v.g||!v.g.visible||v.hostile)continue;const dx=v.pos.x-player.pos.x,dz=v.pos.z-player.pos.z;if(dx*dx+dz*dz>16)continue;const q=POVO(v);
-      for(const id of W){const k=q+id,l=repara(id,q);if(!l||visto[k]&&t-visto[k]<12e5)continue;visto[k]=ult=t;fe((v.named&&v.name?v.name.split(',')[0]:'Alguém')+' '+l);return;}}};
+    const W=[...uso(),'a:'+player.armor,'s:'+player.shieldType];for(const v of villagers){if(!v.pos||!v.g||!v.g.visible||v.hostile)continue;const dx=v.pos.x-player.pos.x,dz=v.pos.z-player.pos.z;if(dx*dx+dz*dz>16)continue;const q=POVO(v);
+      for(const id of W){const k=q+id,l=V8.camada.repara(id,q);if(!l||visto[k]&&t-visto[k]<12e5)continue;visto[k]=ult=t;fe((v.named&&v.name?v.name.split(',')[0]:'Alguém')+' '+l);return;}}};
   V8.camada.repara=repara;
   /* quem faz barulho é ouvido de mais longe; calado, de mais perto */
   const _fa=V8.faro;V8.faro=(b,e)=>_fa(b,e)*[.94,1,1.1,1.22][V8.camada.ruido()]*(V8.eq.costas==='capaNevoa'&&!cobre('costas')?.88:1);
