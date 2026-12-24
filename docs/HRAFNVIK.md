@@ -261,7 +261,7 @@ Fotos em `previas/hrafnvik-no-jogo/`.
 Aprovada por Felipe em 23/12/2026. A cidade já estava no jogo vazia, então a auditoria começou por trazer quem mora nela. Fotos: `previas/hrafnvik-no-jogo/gente-dez.jpg`, `boca-aviso.jpg`.
 
 ### O que entrou
-- **Dez moradores** (`src/v8/88v2-hrafnvik-gente.js`), com casa, ofício, horário, conversa e segredo. **Nomes e falas são proposta; Felipe ainda não os aprovou.** A prévia tem 29 pessoas; no jogo são dez, no formato das outras cidades.
+- **Dez moradores** (`src/v8/88v2-hrafnvik-gente.js`), com casa, ofício, horário, conversa e segredo. **Nomes e falas aprovados por Felipe em 23/12/2026.** A prévia tem 29 pessoas; no jogo são dez, no formato das outras cidades.
 - **Rotina:** estaleiro, cais, varais, terraços e a casa do jarl à noite. Recolhem às 20h.
 - **Corvos em voo:** 34, em um só desenho.
 - **Boca:** com névoa fechada entre 17h30 e 6h30, os corvos descem para a igreja e calam em 6 s; aos 26 s vem o aviso escrito. O recolher é o do jogo (`MEDO`, `89h`).
@@ -293,11 +293,21 @@ Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma
 - Os desenhos do quadro inteiro ficam entre 280 e 370, abaixo do teto de 400.
 
 ### Fica de fora
-- As portas não abrem nem fecham no jogo: estão paradas, abertas. Morador some ao chegar nelas.
 - Sino de madeira, martelo, machado e fogo seguem sem gravação. O aviso da Boca é só texto. Corvo usa o som que o jogo já tem; ninguém o ouviu aqui.
 - Na casa do jarl eles ficam de pé, não sentam.
 - Emenda da cidade com a ilha em toda a volta.
 
+### Portas que abrem e fecham (23/12/2026)
+- As 15 folhas giram na dobradiça, na mesma peça já assada: `S.folha` na obra (`ferramentas/hrafnvik-obra.js`), regras em `88v2-hrafnvik-gente.js`.
+- De dia, abertas. Fecham uma a uma às 20h e abrem às 5h24; na Boca fecham depois do aviso. Nenhuma tranca.
+- Morador que chega ou sai abre, passa pelo vão e ela fecha atrás; ele some já do lado de dentro. E abre e fecha. Gente no vão segura a folha.
+- **Conferido no jogo:** E abre e fecha; fechada barra dos dois lados e aberta passa; as 15 fechadas de madrugada; uma moradora saindo às 5h36 e outra volta às 19h42, pela porta; Boca aos 36 s com 14 fechadas e uma aberta. Fora do jogo, 53 caminhos e as 15 portas (`hrafnvik-prova-gente.mjs`).
+- **Custo:** nenhum mensurável (26,1 ms com portas em movimento, 26,2 paradas). Com o Mac mais livre, o cais de dia fez 25 ms; a medida de 32,5 acima foi com outras conversas trabalhando.
+- **Limites:** quem estiver dentro da casa vê o morador sumir. O rangido usa o som de tábua que o jogo já tem, não ouvido.
+
 ## Próximo passo
 
-Decisões de Felipe: aprovar os dez moradores; baixar o sino ("Semantron at Mount Athos", CC0, Freesound 669805) e os outros sons; barcos a Salmoura (toras ou canal); rampa de carroça entre T1 e T2. Trabalho: portas que abrem e fecham.
+Decisões de Felipe em 23/12/2026, repassadas pela conversa principal ("Baixe o sino, barcos por canal, rapa de carroça sim"):
+- **Barcos até Salmoura:** por canal, não sobre toras. Prévia antes do jogo. O corte passa por terreno da sessão da ilha e chega à água de Salmoura.
+- **Rampa de carroça entre o primeiro e o segundo terraço:** entra. Prévia antes do jogo. **Traçado proposto, medido na planta, ainda sem desenho:** sai da ponta leste do primeiro terraço em (X 131, recuo 42), a 6,9 m; passa por (141, 40), (155, 36,5), (169, 37) e (176, 38), a 13,2 m; encontra a estrada perto de (184, 40), a cerca de 15 m, e ela já leva ao segundo terraço. Sobe uns 14%, segue a encosta acima do estaleiro e quase não corta o morro. Molde: `rampa` e `RAMPA` em `concept/planta.js`, `naRampa` em `colisao.js`. Falta conferir a serraria e o canal do moinho, que terminam em X 132.
+- **Sino:** "Semantron at Mount Athos", de vas_mous, Freesound 669805, CC0 conferida na página em 23/12, mp3 de 1,1 MB e 73 s. Ainda não baixado. Os outros sons pedem novo sim.

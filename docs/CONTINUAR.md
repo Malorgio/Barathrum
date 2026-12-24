@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 21h20. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 23h10. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -17,7 +17,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
 1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
-2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Faltam o sim de Felipe para nomes e falas, portas que abrem e fecham e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
+2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Felipe aprovou nomes e falas em 23/12. As portas abrem e fecham. Decidido por ele: barcos até Salmoura por canal e rampa de carroça entre os dois primeiros terraços; faltam as prévias das duas, e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
 5. **Arredores de Ukhumar:** no jogo desde 23/12, os quinze lugares, com som e dois interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)). Falta ouvir o som e acertar volumes; treze lugares mudaram de posição em relação à prévia aprovada.
@@ -26,11 +26,15 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 ## Em andamento agora (não pegar)
 
-| Frente | Branch de trabalho | Estado em 23/12, 17h |
+| Frente | Branch de trabalho | Estado em 23/12, 23h |
 |---|---|---|
 | Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
+| Sons de Ferrugal | `cidades/ferrugal-montes` | em andamento em 23/12, 23h; ver se já chegou à `main` antes de pegar |
+| Hrafnvik: rampa de carroça, canal até Salmoura e sons | `cidades/hrafnvik` | parada até a cota semanal renovar, em 27/12; o que está pronto já está na `main`. O traçado da rampa está medido no `HRAFNVIK.md`. Sino de madeira autorizado por Felipe em 23/12 (Freesound 669805, CC0); os outros sons, ainda não |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
+
+**Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; fora dela só ficam os sons de Ferrugal, em andamento, e os cinco branches de "Branches que ficaram de fora". Treze cópias antigas do Mac foram apagadas por ordem de Felipe em 23/12, depois de conferido que todo commit delas está na `main`. Para voltar a uma daquelas frentes, criar cópia nova a partir da `origin/main`.
 
 **Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
 
@@ -73,24 +77,24 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
-| Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; faltam portas móveis e sons; decisões de Felipe: moradores, barcos a Salmoura, rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
+| Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; prévias do canal e da rampa de carroça, já decididos; sons | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
-## Quanto falta para o jogo pronto (estimativa de 23/12, 17h20)
+## Quanto falta para o jogo pronto (estimativa de 23/12, 23h)
 
-O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mundo está em **57%** (39 de 68 pontos; os 49% que estavam aqui eram conta errada: os números de 22/12 davam 55%). É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
+O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mundo está em **61%** (41,6 de 68 pontos; às 17h20 eram 39). É estimativa: cada frente tem um peso pelo tamanho do trabalho, e a porcentagem vem das fases do `FASES.md`. Prévia aprovada fora do jogo conta em parte.
 
 | Frente | Peso | Pronto | O que segura |
 |---|---|---|---|
 | Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
-| Cidades | 25 | 65% | a média das sete |
+| Cidades | 25 | 74% | a média das sete; a Vila do Nevoeiro nova não entra nesta conta |
 | – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 98% | o Felipe ouvir os sons |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 92% | quadro, remar |
-| – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; faltam portas móveis e sons |
+| – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 60% | natação, noite estrelada, bíblia de cor; armas, escudos, armaduras e mãos já no jogo |
@@ -120,7 +124,7 @@ Aldermere tem duas prévias de arredores: `previas/arredores-aldermere/`, com os
 |---|---|
 | `consertos/fonte-camera-chao`, `itens/concept`, `cidades/ferrugal-fase3` | trazem mudança na fonte de Aurelia, parada por ordem de Felipe. Da primeira já veio a câmera da morte; o resto dos itens já estava na `main`. O conserto do chão ao chegar de viagem rápida foi escrito antes da janela nova (`V8.janPoe`) e precisa ser refeito |
 | `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto` | cópias de segurança, substituídas pelas branches em andamento |
-| `cidades/hrafnvik`, `salmoura/*`, `botanica/*`, `economia/caravana`, `v8/corpo-luz-territorio` | versões velhas ou paralelas; encerradas na `main` sem trazer nada (a caravana, a botânica e a chefe da capela já estavam) |
+| `salmoura/*`, `botanica/*`, `economia/caravana`, `v8/corpo-luz-territorio` | versões velhas ou paralelas; encerradas na `main` sem trazer nada (a caravana, a botânica e a chefe da capela já estavam) |
 
 Nenhuma branch foi apagada. Não começar trabalho a partir delas.
 

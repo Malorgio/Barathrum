@@ -245,7 +245,7 @@ No jogo desde 23/12. Felipe pediu "Interiores e livros"; pôr no jogo não é ap
 - Estalagem inteira: entrar, sopa, chave, subir, dormir das 22 h até de manhã, descer, sair para o largo.
 - Igreja: entrar, andar pela nave, cruzeiro, braço sul e nave baixa, sair para o adro.
 - Livro da Portaria abre do lado de fora.
-- Quadro da igreja, olhando para o altar, janela de 1440×900 na densidade 1, sem outra cópia do jogo aberta: 16,7 ms de média, 21,9 nos 5% piores. Scriptorium 16,7, torre 16,9 e salão 18,0, com outra cópia aberta em parte da medida. Meta: 33.
+- Quadro da igreja, olhando para o altar, janela de 1440×900 na densidade 1, sem outra cópia do jogo aberta: 16,7 ms de média, 21,9 nos 5% piores. Repetido às 23h, na `main` com Hrafnvik e Ferrugal: 24,2 de média e 59,9 nos 5% piores; causa não investigada, medir de novo com o Mac livre. Scriptorium 16,7, torre 16,9 e salão 18,0, com outra cópia aberta em parte da medida. Meta: 33.
 
 - Torre: subir o caracol andando, a primeira e a segunda galeria, abrir a estante de Salmoura, descer e voltar ao scriptorium.
 - Salvar dentro do scriptorium num jogo novo e Continuar: volta à mesma sala, em 11 s, com o livro lido guardado.
