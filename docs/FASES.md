@@ -19,7 +19,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | medir andando; nomes, barco e vida nas terras novas |
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
-| Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
+| Roupa dos povos | 1 feita (sete pranchas); 2 feita: os sete povos vestidos no jogo, na `main` (24/12) | fase 3, prova no corpo em movimento |
 | Aldermere | 2 feita; fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`); **sem o parâmetro, o jogo ainda abre a vila antiga** | abre no jogo em teste (na `main` desde 24/12, `?aldermere=nova`); praça da catedral feita, as 20 casas abrem, calçamento e missões acertados; boca da mina aberta; faltam cripta e FPS; moradores, interações e missões mudam de lugar |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
@@ -252,7 +252,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 | Pedido | Documento | Próximo passo |
 |---|---|---|
-| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | Aûre no jogo |
+| Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | os sete povos no jogo; fase 3 a fazer |
 | Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; seguem consumíveis e diversos |
 
 ## 12. Roteiro, botânica e luta
