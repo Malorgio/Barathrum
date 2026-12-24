@@ -14,24 +14,34 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Sétima rodada, 24/12/2026. Vale esta.** O estúdio passa a se chamar **Malorgio Games**, com o logo enviado por Felipe (`malorgio-games.webp`). A heráldica aprovada é o próprio arquivo enviado (`heraldica-aprovada.jpg`), em ferro frio e olho claro. Os dois entram sem mudança de cor, forma ou proporção, sobre preto puro com fagulhas de forja atrás, sem névoa. Quadros: `r7-malorgio-games` e `r7-heraldica`; página: `cartela.html?peca=games` ou `heraldica`. As versões em ferro e brasa (`r3` a `r6`) saem.
 
+**Oitava rodada, 24/12/2026. Vale esta.** Felipe pediu música marcial de orquestra e autorizou baixar 18 gravações da Universidade de Iowa, só para a prévia. A imagem segue os compassos: 100 batidas por minuto, compasso de 2,4 s. Quadros `r8-*`.
+
 ## Segundo a segundo
 
-| Tempo | Imagem | Som | Quadro |
-|---|---|---|---|
-| 0,0 a 1,2 s | Preto absoluto | Silêncio | `1-preto` |
-| 1,2 s | Primeira martelada: as fagulhas saltam e o logo Malorgio Games surge do preto | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r7-malorgio-games` |
-| 1,2 a 3,6 s | As fagulhas caem e apagam; brasas soltas sobem pela tela. O logo não se move | Corda grave entra como pedra arrastada | |
-| 3,6 s | Segunda martelada, menor: novas fagulhas | Segundo tambor, mais longe; metal distante, uma vez | |
-| 5,7 a 6,6 s | Tudo volta ao preto | A cauda morre; silêncio | |
-| 6,6 a 9,3 s | A lamparina surge do preto, com o olho ainda apagado | Tambores em camadas a partir de 7,8 s, corda em repetição curta | |
-| 9,4 s | O olho acende e as fagulhas saltam da base | Primeira nota do tema | `r7-heraldica` |
-| 10,6 / 11,8 s | A lamparina parada; só as fagulhas se movem | Segunda e terceira notas; um sino grave responde | |
-| 13,3 a 14,8 s | A pedra escurece e a névoa do lago aparece por trás | O tambor recua | |
-| 14,8 s | O lago, vivo: névoa, água, fogueira, corvo no píer | O tema abre: corda, metal grave, coro baixo; vento do lago por baixo | |
-| 16,0 s | O nome Barathrum, em ferro, na metade alta; a brasa acorda devagar | Tambor | |
-| 17,5 s | O menu, na metade baixa. Já responde | A música desce para o laço baixo | `r2-abertura-praia` |
-| Depois | Laço de alguns minutos, sem repetir o ponto alto | Tema espaçado, corvo ou sino longe | |
-| Escolha | A tela escurece como pedra, em 1,2 s | Tambor final, abafado | |
+| Tempo | Imagem | Música |
+|---|---|---|
+| 0,0 a 1,2 s | Preto absoluto | Silêncio |
+| 1,2 s | Primeira martelada: fagulhas saltam, Malorgio Games surge | Batida grande, bigorna, tantã, metal grave em ré |
+| 3,6 s | Segunda martelada | Batida grande; mi bemol e lá grave no trombone |
+| 5,3 a 6,1 s | O logo some; as fagulhas também | Contrabaixo sustenta o ré |
+| 6,2 s | A lamparina surge com o olho apagado | Nasce a marcha das cordas |
+| 8,4 s | O olho acende; fagulhas da base | Trompas dizem o tema: ré, mi bemol, lá |
+| 10,8 s | Novas fagulhas | Lá grave; a marcha cresce |
+| 13,2 a 15,5 s | O lago abre | Virada de batidas, metais crescendo, tantã com arco |
+| 15,6 s | O nome Barathrum surge e a brasa acorda | Tema inteiro, orquestra cheia, oito compassos |
+| 17,2 a 18,2 s | O menu entra | O tema segue |
+| 34,8 a 36 s | O menu fica | Fim do trecho; na prévia completa, passa ao laço baixo |
+
+O logo e a lamparina crescem 7% por igual enquanto estão na tela, sem mudar de proporção.
+
+## Música da prévia
+
+`musica.html` monta tudo com gravações: violoncelo, contrabaixo, trompa, trombone baixo, tuba, tantã e granito da Universidade de Iowa; martelo, bigorna e queda do repositório. Cada naipe é a mesma nota gravada, somada com pequenas diferenças de afinação e entrada. Nenhum timbre é sintetizado.
+
+- **Não há tambor nem coro.** A batida é granito, martelo e tantã em rotação baixa.
+- As notas que faltam vêm da gravação mais próxima, com a afinação mudada.
+- As gravações ficam em `filme/iowa/`, fora do commit. Se a música for ao jogo, entram com crédito em `docs/CREDITOS.md`.
+- Afinação e volume foram medidos; ninguém escutou ainda.
 
 ## Pular
 
@@ -70,13 +80,7 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 
 ## Filme de prova
 
-24 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. Fica em `filme/`, sem entrar no commit. Usa o logo Malorgio Games, a heráldica aprovada e a abertura da praia.
-
-O som do filme usa só gravações que já estavam no repositório, creditadas em `docs/CREDITOS.md`: martelo e bigorna (675468, 669696), sino de igreja (329324), sala de igreja (697579), metal na água (675196), água de lago (592579), trovão, vento em pinheiro, fogo, corvo e tábua. O eco é efeito aplicado sobre elas.
-
-- **A batida grave é provisória:** martelo de ferreiro em rotação baixa. Não é tambor.
-- **O tema** toca no sino, aos 9,4, 10,6 e 11,8 s. Não há corda, metal nem coro.
-- A mistura foi medida, não escutada por uma pessoa.
+`filme/introducao-prova-7.mp4`, 36 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. A música sozinha está em `filme/musica-introducao.m4a`. A pasta `filme/` não entra no commit.
 
 ## Som: o que há e o que falta
 

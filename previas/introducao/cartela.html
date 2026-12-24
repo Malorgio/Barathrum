@@ -1,9 +1,9 @@
 <!doctype html><meta charset=utf-8><title>Cartela: logo aprovado sobre preto e fagulhas</title><style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style><canvas id=c></canvas><script type=module>
 /* ?peca=games|heraldica. O arquivo aprovado entra sem mudar cor, forma ou proporção; só surge do preto e some. Fagulhas: posição calculada pelo tempo, sempre a mesma */
 const P=new URLSearchParams(location.search).get('peca')||'games',c=document.getElementById('c'),W=c.width=Math.round(innerWidth*devicePixelRatio),H=c.height=Math.round(innerHeight*devicePixelRatio),g=c.getContext('2d');
-const F={games:{src:'malorgio-games.webp',cx:997,cy:268,k:W*.64/1793,golpes:[[1.2,1],[3.6,.6]],de:1.2,ate:2.25,sai:[5.7,6.5]},heraldica:{src:'heraldica-aprovada.jpg',cx:512,cy:541,k:H*.76/698,golpes:[[7.8,.55],[9.4,1],[11.8,.6]],de:6.9,ate:9.1,sai:[13.4,14.4],olho:[512,591,50,58,9.35,10.1]}}[P];
+const F={games:{src:'malorgio-games.webp',cx:997,cy:268,k:W*.70/1793,golpes:[[1.2,1],[3.6,.8]],de:1.2,ate:2.25,sai:[5.3,6.05],z:[1.2,6.1]},heraldica:{src:'heraldica-aprovada.jpg',cx:512,cy:541,k:H*.82/698,golpes:[[8.4,1],[10.8,.8],[13.2,.5]],de:6.2,ate:8.2,sai:[12.7,13.7],z:[6.2,13.7],olho:[512,591,50,58,8.38,8.75]}}[P];
 const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},rnd=s=>{let a=s*2654435761>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
-const i=new Image();i.src=F.src;await i.decode();const w=i.width,h=i.height,ox=W/2-F.cx*F.k,oy=H/2-F.cy*F.k;
+const i=new Image();i.src=F.src;await i.decode();const w=i.width,h=i.height,K0=F.k;let ox,oy;/* aproximação lenta: a peça cresce por igual, proporção intacta */const perto=t=>{const u=Math.min(1,Math.max(0,(t-F.z[0])/(F.z[1]-F.z[0])));F.k=K0*(.93+.07*u);ox=W/2-F.cx*F.k;oy=H/2-F.cy*F.k;};
 /* silhueta: só para as fagulhas passarem por trás da peça */
 const sil=new OffscreenCanvas(w,h);{const q=sil.getContext('2d',{willReadFrequently:true});q.drawImage(i,0,0);const D=q.getImageData(0,0,w,h),d=D.data,L=k=>Math.max(d[k*4],d[k*4+1],d[k*4+2]),m=new Uint8Array(w*h);if(P==='games')for(let k=0;k<m.length;k++)m[k]=L(k)>20?1:0;else{m.fill(1);const Q=[0,Math.round(h*.234)*w+(w>>1)];for(const k of Q)m[k]=0;while(Q.length){const k=Q.pop(),x=k%w;for(const n of[x?k-1:-1,x<w-1?k+1:-1,k-w,k+w])if(n>=0&&n<w*h&&m[n]&&L(n)<17){m[n]=0;Q.push(n);}}}
  for(let k=0;k<m.length;k++)d[k*4+3]=m[k]*255;q.putImageData(D,0,0);}
@@ -11,8 +11,8 @@ const sil=new OffscreenCanvas(w,h);{const q=sil.getContext('2d',{willReadFrequen
 const luz=new OffscreenCanvas(64,64);{const q=luz.getContext('2d'),r=q.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,120,30,.55)');r.addColorStop(.25,'rgba(255,80,12,.20)');r.addColorStop(1,'rgba(255,50,0,0)');q.fillStyle=r;q.fillRect(0,0,64,64);}
 const cor=q=>q>.75?[255,228,170]:q>.5?[255,176,84]:q>.25?[255,112,32]:[196,52,12],U=H/1000;
 /* duas famílias: brasa solta que sobe devagar por toda a tela, e faísca de martelo que voa, pesa e apaga */
-const SOL=[...Array(240)].map((_,n)=>{const r=rnd(n+11);return{x:r()*1.1-.05,f:r(),v:.045+.10*r(),a:.012+.035*r(),w:.5+1.3*r(),q:r()*6.3,s:.8+2.1*r()*r()*r(),z:r()<.09?1:0,b:r(),d:(r()-.4)*.05};});
-const GOL=F.golpes.flatMap(([t0,k],j)=>[...Array(Math.round(330*k))].map((_,n)=>{const r=rnd(n*7+j*1009+(P==='games'?3:5)),an=-Math.PI/2+(r()-.5)*2.7,v=(.30+1.9*r()*r())*(.7+.5*k);return{t0:t0+r()*.05,x:.5*W/H+(r()-.5)*(P==='games'?1.0:.42),y:P==='games'?.50+.10*r():.80+.06*r(),vx:Math.cos(an)*v,vy:Math.sin(an)*v,l:.5+1.7*r()*r(),s:.9+2.2*r()*r(),k:1.1+1.5*r(),q:r()*6.3,z:r()<.15?1:0};}));
+const SOL=[...Array(430)].map((_,n)=>{const r=rnd(n+11);return{x:r()*1.1-.05,f:r(),v:.05+.15*r()*r(),a:.012+.035*r(),w:.5+1.3*r(),q:r()*6.3,s:.7+1.3*r()*r()+(n%14===0?1.6+1.8*r():0),z:0,b:r(),d:(r()-.4)*.05};});
+const GOL=F.golpes.flatMap(([t0,k],j)=>[...Array(Math.round(460*k))].map((_,n)=>{const r=rnd(n*7+j*1009+(P==='games'?3:5)),an=-Math.PI/2+(r()-.5)*2.7,v=(.30+1.9*r()*r())*(.7+.5*k);return{t0:t0+r()*.05,x:.5*W/H+(r()-.5)*(P==='games'?1.0:.42),y:P==='games'?.50+.10*r():.80+.06*r(),vx:Math.cos(an)*v,vy:Math.sin(an)*v,l:.5+1.7*r()*r(),s:.9+2.2*r()*r(),k:1.1+1.5*r(),q:r()*6.3,z:r()<.15?1:0};}));
 const pos=(p,d)=>{const e=(1-Math.exp(-p.k*d))/p.k;return[(p.x+p.vx*e+Math.sin(p.q+d*3)*.012*d)*H,(p.y+p.vy*e+.42*(d-e)/p.k*1.6)*H];};
 const risca=(q,x0,y0,x1,y1,esp,cal,al)=>{const[r,v,b]=cor(cal);if(esp*U>.9){const R=esp*U*9;q.globalAlpha=al*.8;q.drawImage(luz,x1-R,y1-R,R*2,R*2);}q.globalAlpha=al;q.strokeStyle=`rgb(${r},${v},${b})`;q.lineWidth=esp*U;q.lineCap='round';q.beginPath();q.moveTo(x0,y0);q.lineTo(x1+.01,y1);q.stroke();};
 const fag=(q,t,frente,forca)=>{q.globalCompositeOperation='lighter';
@@ -20,7 +20,7 @@ const fag=(q,t,frente,forca)=>{q.globalCompositeOperation='lighter';
  for(const p of GOL){const d=t-p.t0;if(p.z!==frente||d<=0||d>p.l)continue;const a=pos(p,Math.max(0,d-.028)),b=pos(p,d),u=d/p.l;risca(q,a[0],a[1],b[0],b[1],p.s*(1-u*.45),1-u*.95,(1-ss(.6,1,u))*forca);}
  q.globalAlpha=1;q.globalCompositeOperation='source-over';};
 const tr=new OffscreenCanvas(W,H),tq=tr.getContext('2d');
-window.instante=t=>{const sai=1-ss(...F.sai,t),forca=ss(F.golpes[0][0]-(P==='games'?.02:1.0),F.golpes[0][0]+(P==='games'?.5:.2),t)*sai;
+window.instante=t=>{perto(t);const sai=1-ss(...F.sai,t),forca=ss(F.golpes[0][0]-(P==='games'?.02:2.3),F.golpes[0][0]+(P==='games'?.5:-1.2),t)*sai;
  tq.clearRect(0,0,W,H);fag(tq,t,0,forca);fag(tq,t,1,forca);tq.globalCompositeOperation='destination-out';tq.drawImage(sil,ox,oy,w*F.k,h*F.k);tq.globalCompositeOperation='source-over';
  g.globalAlpha=1;g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,W,H);g.imageSmoothingQuality='high';g.globalAlpha=ss(F.de,F.ate,t)*sai;g.drawImage(i,ox,oy,w*F.k,h*F.k);g.globalAlpha=1;
  if(F.olho){const[x,y,a,b,t0,t1]=F.olho,k=1-ss(t0,t1,t);if(k>0){g.save();g.translate(ox+x*F.k,oy+y*F.k);g.scale(a*F.k,b*F.k);const r=g.createRadialGradient(0,0,.80,0,0,1.02);r.addColorStop(0,`rgba(0,0,0,${k*.94})`);r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(-1.1,-1.1,2.2,2.2);g.restore();}}
