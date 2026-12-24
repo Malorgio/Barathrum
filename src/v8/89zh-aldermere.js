@@ -1,0 +1,115 @@
+/* ---------- V8.89zh — ALDERMERE NOVA: A OBRA ----------
+   GERADO por ferramentas/aldermere.py (molde: ferramentas/aldermere-obra.js). A cidade da prévia
+   (previas/vila-nevoeiro/cidade), assada por cidade/assar.html. Em montagem: só abre com ?aldermere=nova.
+   Sem o parâmetro nada carrega e o jogo segue com a vila antiga. */
+if(/[?&]aldermere=nova/.test(location.search)){
+  const FE=V8.ferrugal,{ss}=V8,max=Math.max,abs=Math.abs,hyp=Math.hypot,M={},AL=V8.aldermere={M};
+  const raiz=new THREE.Group();raiz.name='aldermere';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);AL.raiz=raiz;
+/* dentro da cidade (negativo): o anel de sinos e St. Cuthbert, que sai dele */
+  const D=AL.D=(x,z)=>Math.min(hyp(x,z)-62,max(abs(x)-24,abs(z+69)-38));
+  const RUI=`varying vec3 vMun;varying vec3 vNm;varying vec4 vE;
+  uniform sampler2D tRu;
+  /* ruído 3D lido de uma textura de 256: uma leitura no lugar de oito contas */
+  float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);vec2 a=texture2D(tRu,(i.xy+vec2(37.,17.)*i.z+f.xy+.5)/256.).rg;return mix(a.x,a.y,f.z);}`;
+  const RU=(()=>{const N=256,v=new Uint8Array(N*N),d=new Uint8Array(N*N*4);let q=90127;for(let i=0;i<v.length;i++){q=(Math.imul(q,1664525)+1013904223)>>>0;v[i]=q>>>24;}for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=(y*N+x)*4;d[k]=v[y*N+x];d[k+1]=v[((y+17)%N)*N+(x+37)%N];d[k+3]=255;}const t=new THREE.DataTexture(d,N,N);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=t.minFilter=THREE.LinearFilter;t.needsUpdate=true;return t;})();
+  /* o: sat (0 cinza..1 foto), musgo, escorre, pe (respingo), molha (brilho da chuva), t2 (segunda foto por manchas) */
+  const veste=(m,o={})=>{const q={sat:1,musgo:.5,escorre:.5,pe:.5,molha:.3,corte:.6,mundo:0,deitado:0,lampiao:1,brilho:0,...o};m.vertexColors=true;m.userData.f=1;
+    m.onBeforeCompile=s=>{s.uniforms.tRu={value:RU};if(q.t2){s.uniforms.t2={value:q.t2.map};s.uniforms.t2n={value:q.t2.normalMap};}
+     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aA;attribute vec2 aL;varying vec4 vE;varying vec3 vMun;varying vec3 vNm;').replace('#include <begin_vertex>',`#include <begin_vertex>
+      vE=aA;vColor=vec3(aA.w,aL);vec4 wq=vec4(transformed,1.);vec3 wn=objectNormal;
+      #ifdef USE_INSTANCING
+        wq=instanceMatrix*wq;wn=mat3(instanceMatrix)*wn;
+      #endif
+      wq=modelMatrix*wq;vMun=wq.xyz;vNm=normalize(mat3(modelMatrix)*wn);
+      ${q.mundo?`{vec3 an=abs(vNm);vec2 u=(${q.deitado?'true':'an.y>.72'}?wq.xz${q.deitado?'+wq.y*vec2(.6,.8)':''}:an.x>an.z?wq.zy:wq.xy)/${q.mundo.toFixed(2)};
+      #ifdef USE_INSTANCING
+        vec3 ip=instanceMatrix[3].xyz;u+=fract(sin(vec2(dot(ip.xz,vec2(12.9,78.2)),dot(ip.zx,vec2(39.3,11.1))))*437.5);
+      #endif
+      #ifdef USE_MAP
+        vMapUv=u;
+      #endif
+      #ifdef USE_NORMALMAP
+        vNormalMapUv=u;
+      #endif
+      #ifdef USE_ROUGHNESSMAP
+        vRoughnessMapUv=u;
+      #endif
+      }`:''}`);
+     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+RUI+(q.t2?'\nuniform sampler2D t2,t2n;float cai=0.;':''))
+      .replace('#include <map_fragment>',`#ifdef USE_MAP
+        vec4 bt=texture2D(map,vMapUv);${q.t2?`{float a=mn(vMun*.62+3.)*.62+mn(vMun*2.3)*.28+mn(vMun*7.)*.10;a+=.16*smoothstep(1.2,.0,vE.z*5.);cai=smoothstep(${q.corte.toFixed(2)},${(q.corte+.035).toFixed(3)},a);float bo=smoothstep(${(q.corte-.05).toFixed(3)},${q.corte.toFixed(2)},a)*(1.-cai);bt.rgb=mix(bt.rgb*(1.-.45*bo),texture2D(t2,vMapUv*1.35).rgb*.30,cai);}`:''}
+        bt.rgb=mix(vec3(dot(bt.rgb,vec3(.3,.59,.11))),bt.rgb,${q.sat.toFixed(2)});diffuseColor*=bt;
+      #endif`)
+      .replace('#include <color_fragment>',`#include <color_fragment>
+       float n1=mn(vMun*.23),n2=mn(vMun*.95+7.),n4=mn(vMun*3.3),n5=mn(vMun*11.);float lado=1.-abs(vNm.y);
+       diffuseColor.rgb*=mix(.74,1.14,n1)*mix(.86,1.1,n2);
+       diffuseColor.rgb*=1.-lado*${(.55*q.escorre).toFixed(3)}*smoothstep(.45,.78,mn(vMun*vec3(3.1,.16,3.1)))*(.6+.4*n5);
+       float solo=vE.z*5.;float pe=lado*smoothstep(.85+.5*n4,.0,solo)*${q.pe.toFixed(2)};diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.036,.028,.020)*(.7+.6*n5),pe*.72);
+       float cima=clamp(vNm.y,0.,1.),norte=clamp(-vNm.z*.8-vNm.x*.3,0.,1.);
+       float mu=smoothstep(.50,.72,n4*.42+n2*.42+n5*.16+.10*norte+.09*cima+.10*smoothstep(.7,.0,solo)-.07)*${q.musgo.toFixed(2)};
+       diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.030,.038,.012),vec3(.085,.092,.030),n5)*(.6+.8*n4),mu*.85);
+       float molh=${q.molha.toFixed(2)}*smoothstep(.30,.62,n1*.5+n2*.5+.18*cima);diffuseColor.rgb*=1.-.36*molh;`)
+      .replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+       roughnessFactor=clamp(mix(roughnessFactor,.30+.18*n5,molh*(.35+.65*cima))+mu*.3,.12,1.);`)
+      .replace('#include <normal_fragment_maps>',q.t2?`#ifdef USE_NORMALMAP
+        vec3 mapN=mix(texture2D(normalMap,vNormalMapUv).xyz,texture2D(t2n,vNormalMapUv*1.35).xyz,cai)*2.-1.;mapN.xy*=normalScale;normal=normalize(tbn*mapN);
+       #endif`:'#include <normal_fragment_maps>')
+      .replace('#include <aomap_fragment>',`float cs=.16+.84*vE.x;reflectedLight.indirectDiffuse=reflectedLight.indirectDiffuse*cs+diffuseColor.rgb*vec3(.16,.145,.12)*(1.-cs);reflectedLight.indirectSpecular*=${q.brilho?`mix(${q.brilho.toFixed(2)},1.,cs)`:'cs'};
+       float lz=vE.y*vE.y*${(3.4*q.lampiao).toFixed(2)};reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.,.54,.24)*lz;`);};
+    const chave='ald'+JSON.stringify({...q,t2:q.t2?1:0});m.customProgramCacheKey=()=>chave;return m;};
+  const materiais=async A=>{const N=['rough_plaster_brick_04','damaged_plaster','weathered_brown_planks','castle_brick_02_red','sandstone_blocks_05','rock_wall_08','brown_mud_leaves_01'],T={},L=new THREE.TextureLoader(),le=async(u,c)=>{const x=await L.loadAsync(u);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=8;if(c)x.colorSpace=THREE.SRGBColorSpace;return x;};
+    await Promise.all(N.map(async n=>{const t={map:await le(A[n+'_c'],1),normalMap:await le(A[n+'_n'])};if(A[n+'_r'])t.roughnessMap=await le(A[n+'_r']);T[n]=t;}));const[cim,reb,tab,tij,can,mur,lam]=N.map(n=>T[n]);
+    const mat=(t,c,o,x={})=>veste(new THREE.MeshStandardMaterial({...t,color:new THREE.Color(...c),roughness:1,metalness:0,normalScale:new THREE.Vector2(x.n??1,x.n??1),...x.m}),o);
+      M.entulhoU=mat(mur,[2.5,2.45,2.3],{sat:.8,musgo:.75,escorre:.6,pe:.8,molha:.45},{n:1.7});
+      M.entulho=mat(mur,[2.3,2.28,2.15],{sat:.8,musgo:1,escorre:.5,pe:.8,molha:.5},{n:1.7});
+      M.rebocoU=mat(cim,[2.02,1.92,1.72],{sat:.55,musgo:.25,escorre:1,pe:.6,molha:.2,t2:reb,corte:.615},{n:1.2});
+      M.silharU=mat(cim,[1.5,1.47,1.36],{sat:.6,musgo:.7,escorre:.5,pe:.8,molha:.5},{n:1.8});M.lisaU=M.silharU;
+      M.silhar=mat(can,[.72,.73,.70],{sat:.35,musgo:.5,escorre:1,pe:.5,molha:.2,mundo:4.4},{n:1.2});
+      M.lisa=mat(cim,[1.45,1.44,1.36],{sat:.5,musgo:.6,escorre:.7,pe:.5,molha:.4,mundo:1.9},{n:1.5});
+      M.megalito=mat(cim,[.92,.95,.92],{sat:.35,musgo:1,escorre:.6,pe:.8,molha:.6,mundo:2.6},{n:2.6});
+      M.madeira=mat(tab,[1.12,1.02,.90],{sat:.55,musgo:.22,escorre:.5,pe:.5,molha:.3},{n:1.5});M.madW=M.madeira;
+      M.terra=mat(lam,[.62,.62,.62],{sat:.45,musgo:.55,escorre:0,pe:0,molha:.8,mundo:2.7},{n:1.6});
+      M.pedraRua=mat(cim,[1.12,1.10,1.05],{sat:.5,musgo:.34,escorre:0,pe:0,molha:.3,mundo:1.1,deitado:1,brilho:.35},{n:1.5});
+      M.telha=mat(cim,[1.5,1.5,1.5],{sat:.35,musgo:.8,escorre:.2,pe:0,molha:.55,mundo:.9},{n:1.5});
+      M.tijolo=mat(tij,[.62,.55,.50],{sat:.55,musgo:.5,escorre:.9,pe:0,molha:.3},{n:1.4});
+      M.chumbo=mat(cim,[.8,.86,.94],{sat:.1,musgo:.2,escorre:1,pe:0,molha:.8,mundo:2},{n:.6});
+      M.ferro=veste(new THREE.MeshStandardMaterial({color:0x2a2622,metalness:.55,roughness:.62}),{musgo:0,escorre:.3,pe:.2,molha:.2});M.bronze=veste(new THREE.MeshStandardMaterial({color:0x6a5836,metalness:.7,roughness:.5}),{musgo:.35,escorre:.8,pe:0,molha:.1});M.breu=veste(new THREE.MeshStandardMaterial({color:0x0a0908,roughness:1}),{musgo:0,pe:0,molha:0});
+    /* peças sem foto: a cor já vem no vértice */
+    const liso=(cor,o={},r=.8)=>veste(new THREE.MeshStandardMaterial({color:cor,roughness:r,...o.m}),{musgo:0,escorre:0,pe:0,molha:0,...o.o});
+    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:THREE.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x3d4346,{m:{envMapIntensity:.6}},.28);
+    M.vidroU=liso(0x4a3a28,{m:{emissive:0xff9a48,emissiveIntensity:.35,side:THREE.DoubleSide}},.2);M.vidroEU=liso(0x39423f,{m:{side:THREE.DoubleSide}},.2);M.vitral=M.vidroEU;M.vitralD=liso(0x3a4660,{m:{emissive:0x2a3a55,emissiveIntensity:.3,side:THREE.DoubleSide}},.3);M.chama=new THREE.MeshBasicMaterial({color:0xffb050});M.brasa=new THREE.MeshBasicMaterial({color:0xff6a20});
+    {const b=M.terra.onBeforeCompile;M.terra.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('void main() {','void main() {\nif(min(length(vMun.xz)-62.,max(abs(vMun.x)-24.,abs(vMun.z+69.)-38.))>-3.*mn(vMun*.7))discard;');};M.terra.customProgramCacheKey=()=>'ald-terra';}
+    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3};
+    for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
+  /* ---- chão, degrau e parede, do mesmo assado ---- */
+  const CE=.2,GX=-64,GZ=-112,GW=620,GH=910;let SD=null,PS=null,TP=null,HC=null;
+  const desgz=async s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());};
+  const na=(x,z)=>x>GX+1&&x<GX+GW*CE-1&&z>GZ+1&&z<GZ+GH*CE-1,cel=(x,z)=>((z-GZ)/CE|0)*GW+((x-GX)/CE|0);
+  const alt=(x,z)=>{const a=x-GX,b=z-GZ,i=a|0,j=b|0,f=a-i,g=b-j,k=j*125+i;return((HC[k]*(1-f)+HC[k+1]*f)*(1-g)+(HC[k+125]*(1-f)+HC[k+126]*f)*g)/100;};
+  {const g0=groundH;groundH=(x,z)=>{if(!HC||!na(x,z))return g0(x,z);const k=ss(4,-2,D(x,z));return k<=0?g0(x,z):k>=1?alt(x,z):alt(x,z)*k+g0(x,z)*(1-k);};}
+  const sd=AL.sd=(x,z)=>{if(!SD||!na(x,z))return 1.2;const a=(x-GX)/CE-.5,b=(z-GZ)/CE-.5,i=a|0,j=b|0,f=a-i,g=b-j,k=j*GW+i;return((SD[k]*(1-f)+SD[k+1]*f)*(1-g)+(SD[k+GW]*(1-f)+SD[k+GW+1]*f)*g-128)/100;};
+  /* dentro da casa manda o interior de sempre (88f): parede, móvel, piso e porta */
+  const emCasa=(x,z,f)=>V8.casas.some(c=>{if(!c.id||!c.aberta)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);const u=a*co-b*si,v=a*si+b*co;return abs(u)<c.w/2+f&&abs(v)<c.d/2+f||abs(u+c.w/4)<.62&&v>0&&v<c.d/2+1.5;/* e o vão da porta até a rua */});AL.emCasa=emCasa;
+  const naSoleira=(x,z)=>V8.casas.some(c=>{if(!c.movida)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry),v=a*si+b*co-c.d/2;return abs(a*co-b*si+c.w/4)<.8&&v>.45&&v<1.7;});
+  const bate=(pos,r)=>{let x=pos.x,z=pos.z,m=0;const q=Math.min(r,.40);for(let k=0;k<5;k++){const d=sd(x,z);if(d>=q)break;const e=.2;let a=sd(x+e,z)-sd(x-e,z),b=sd(x,z+e)-sd(x,z-e),l=hyp(a,b);if(l<.02){a=0;b=l=1;}x+=a/l*(q-d);z+=b/l*(q-d);m=1;}if(m){pos.x=x;pos.z=z;}};
+  {const c=collide;collide=function(pos,r,zone='vila'){if(zone==='vila'&&SD&&D(pos.x,pos.z)<1){if(naSoleira(pos.x,pos.z))return;if(!emCasa(pos.x,pos.z,.05))return bate(pos,r);}c(pos,r,zone);};}
+  {const p=pisoH;pisoH=(x,z)=>PS&&na(x,z)&&D(x,z)<1&&!emCasa(x,z,.05)?groundH(x,z)+PS[cel(x,z)]/100:p(x,z);}
+  {const c=V8.casasBatem;V8.casasBatem=(x,y,z)=>PS&&D(x,z)<1&&!emCasa(x,z,.05)?na(x,z)&&sd(x,z)<-.05&&y<groundH(x,z)+TP[cel(x,z)]*.5+.15:!!(c&&c(x,y,z));}
+  {const c=V8.semCapim;V8.semCapim=(x,z)=>!!HC&&D(x,z)<0||!!(c&&c(x,z));}
+  /* o chão desenhado do jogo desce sob o da cidade */
+  const afunda=()=>scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.tag!=='chao')return;const p=o.geometry.attributes.position,e=o.matrixWorld.elements;let m=0;for(let i=0;i<p.count;i++){const x=p.getX(i)+e[12],z=p.getZ(i)+e[14],k=ss(-1.5,-5,D(x,z));if(k>0){p.setY(i,Math.min(p.getY(i),alt(x,z)-e[13])-.9*k);m=1;}}if(m)p.needsUpdate=true;});
+  let O=null,fase=0;const lc=new THREE.Vector3(),olho=new THREE.Vector3(1e9,0,0),dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
+  const DET=AL.DET={perto:18,meio:50},detalhe=p=>{for(const o of O.L){const d=o.userData,lg=dq(p,[(Math.floor(d.c[0]/32)+.5)*32,(Math.floor(d.c[1]/32)+.5)*32],16)>DET.meio;o.visible=d.lod===3?lg:!lg&&(d.lod===0)===(dq(p,d.c,8)<DET.perto);}};
+  /* a vila antiga some do desenho: etiquetas de 88b, 89 e 89d */
+  const VELHA=new Set(['casas','sombraCasas','vila','stCuthbert','trigo','couve','arada','lama','a Igreja de St. Cuthbert']),velhos=[];AL.esconde=()=>{const c=new THREE.Vector3();scene.traverse(o=>{if(!(VELHA.has(o.userData.tag)||VELHA.has(o.name)))return;if(o.isMesh&&!o.isInstancedMesh){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();c.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);}else c.setFromMatrixPosition(o.matrixWorld);if(hyp(c.x,c.z+20)<170)velhos.push(o);});for(const o of velhos)o.visible=false;return velhos.length;};
+  /* pontos fixos da vila antiga: o que era da porta de uma casa vai com a casa; o que caiu em parede vai para o chão livre mais perto */
+  const velhaCasa=(x,z)=>{let b=null,bd=5;for(const c of V8.casas)if(c.movida){const d=hyp(c.movida[0]-x,c.movida[1]-z);if(d<bd){bd=d;b=c;}}return b;};
+  const livre=(x,z)=>{if(sd(x,z)>.5)return[x,z];for(let r=.5;r<16;r+=.5)for(let a=0;a<24;a++){const X=x+Math.cos(a*.2618)*r,Z=z+Math.sin(a*.2618)*r;if(sd(X,Z)>.55&&!emCasa(X,Z,.2))return[X,Z];}return[x,z];};
+  const alcanca=o=>{if(emCasa(o.x,o.z,0))return true;for(let a=0;a<16;a++)for(let r=0;r<=o.r;r+=.4)if(sd(o.x+Math.cos(a*.3927)*r,o.z+Math.sin(a*.3927)*r)>.42)return true;return false;};
+  AL.pontos=()=>{const muda=AL.mudou=[];for(const o of interactables){if(o.zone!=='vila'||D(o.x,o.z)>2)continue;const t=typeof o.label==='string'?o.label:'',c=/^(Arrombar|Deixar comida|Pegar comida na casa)/.test(t)&&velhaCasa(o.x,o.z);let p=null;if(c)p=[c.px,c.pz];else if(!alcanca(o))p=livre(o.x,o.z);if(p){muda.push([t.slice(0,30),o.x,o.z,...p]);o.x=p[0];o.z=p[1];const h=o.mesh;if(h&&h.position&&hyp(h.position.x-muda[muda.length-1][1],h.position.z-muda[muda.length-1][2])<2){h.position.set(p[0],h.position.y+groundH(p[0],p[1])-groundH(h.position.x,h.position.z),p[1]);h.updateMatrix();}}}};
+  {const q=questTarget;questTarget=function(){const t=q();if(!t||!SD||player.zone!=='vila'||D(t[0],t[1])>1)return t;const c=t[2]==='a casa vazia'&&velhaCasa(-13,17);if(c)return[c.px,c.pz,t[2]];const p=livre(t[0],t[1]);return[p[0],p[1],t[2]];};}
+  AL.monta=()=>{if(fase)return AL.pronta;fase=1;return AL.pronta=(async()=>{const t0=performance.now(),A=await __pacote('aldermere');await materiais(A);{const g=await desgz(A.grade),n=GW*GH;SD=g.subarray(0,n);PS=g.subarray(n,2*n);TP=g.subarray(2*n,3*n);HC=new Int16Array((await desgz(A.chao)).buffer);}O=await FE.abre(A.obra,M,raiz);for(const o of O.L){o.castShadow=o.userData.lod===1&&!['agua','chama','brasa','folha'].includes(o.name);}
+    try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}AL.esconde();afunda();AL.pontos();raiz.visible=true;AL.ms=performance.now()-t0;V8.aldermerePronta=1;})().catch(e=>{console.error('Aldermere',e);AL.erro=String(e&&e.stack||e);});};
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x,z+20)<300,monta:()=>AL.monta(),pronta:()=>!!V8.aldermerePronta||!!AL.erro});
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone==='vila'&&hyp(player.pos.x,player.pos.z+20)<900;if(on&&!fase)AL.monta();raiz.visible=on&&!!O&&!!V8.aldermerePronta;if(!raiz.visible)return;for(const o of velhos)o.visible=false;lc.setFromMatrixPosition(camera.matrixWorld);if(olho.distanceTo(lc)>.7){olho.copy(lc);detalhe(lc);}};
+}

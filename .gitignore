@@ -1,3 +1,7 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Aldermere em montagem: sai de ferramentas/aldermere.py e build.py
+assets/aldermere-nova/
+mac/app/dados/aldermere.js
