@@ -36,7 +36,7 @@ O pedido escreve "Taurelia"; o nome oficial em [NOMES.md](NOMES.md) é Aurelia. 
 | 1 | Prancha de curadoria: cada povo em trabalho, festa e luto, frente e costas. Alder primeiro, como prova | **Feita em 23/12**, os sete (`previas/roupas/`, na `main`) |
 | 2 | Um povo por vez: Alder, Aûre, Rugl, Ukhùr, Hrafir, Salmoura e Derradeira | **Os sete no jogo** (na `main`): cinco em 23/12, Hrafnvik na fase 5 da cidade, Derradeira em 24/12 |
 | 3 | Prova no corpo: andar, sentar, montar, chuva, primeira pessoa | **Feita em 24/12**, menos montar (o cavalo ainda não existe) e nadar ([abaixo](#prova-no-corpo)) |
-| 4 | Auditoria com direito a veto | Por fazer |
+| 4 | Auditoria com direito a veto | **Em andamento** desde 24/12 ([abaixo](#auditoria)) |
 
 ## Prova no corpo
 
@@ -53,3 +53,16 @@ Ainda se vê:
 - **Andando de vestido:** uns pontinhos da canela ainda furam a saia.
 - **Mulher sentada no chão:** a canela passa na frente da saia, em vez de a saia cobrir o joelho.
 - **Não provado:** montar, nadar, criança em movimento, e Hrafnvik, que não estava carregada na prova.
+
+## Auditoria
+
+24/12/2026, com fotos no jogo (`previas/roupas/no-jogo/auditoria-*.jpg`; roteiros em `ferramentas/foto/roupas/`, com `foto=` na busca).
+
+| Ponto | Veredito |
+|---|---|
+| Saia ao andar enrugava no joelho | Corrigido: o pano passa de uma perna à outra em 32 cm, e a canela a menos de 10 cm fica atrás dele. Sobra ruga leve |
+| Homens de Aldermere iguais | Corrigido: comprimento e calça variam; o avental é do ofício (couro no curtume e na forja, cânhamo no forno e no moinho, nenhum no lenhador) |
+| Ninguém estranhava roupa de fora | Feito: quem está a 4 m comenta. Só reação, sem mexer em preço nem guarda. Vista no jogo só a frase da máscara de coveiro |
+| Manga ao correr abre no cotovelo, nos vestidos | **Reprovado**, próximo item |
+| Mulher de saia sentada no chão mostra a canela | Não ocorre: só o jogador e Tomé usam essa pose |
+| Hrafnvik, montar e nadar | Por auditar |

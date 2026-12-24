@@ -34,7 +34,9 @@
         .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 v8dp,v8dn;v8rosto(v8dp,v8dn);objectNormal=normalize(objectNormal+v8dn);')
         .replace('#include <begin_vertex>',`#include <begin_vertex>
           vS=aS;vDu=uv;vFt=aFt;transformed+=v8dp;
-          if(aS.w>0.5){float bt=fract(uTime*0.21+floor(aS.w)*0.137);float bl=smoothstep(0.0,0.012,bt)*(1.0-smoothstep(0.022,0.040,bt));transformed.y-=fract(aS.w)*0.034*bl;transformed.z+=fract(aS.w)*0.006*bl;}`);
+          if(aS.w>0.5){float bt=fract(uTime*0.21+floor(aS.w)*0.137);float bl=smoothstep(0.0,0.012,bt)*(1.0-smoothstep(0.022,0.040,bt));transformed.y-=fract(aS.w)*0.034*bl;transformed.z+=fract(aS.w)*0.006*bl;}`)
+        /* canela debaixo da saia: a menos de 10 cm do pano, o pano ganha */
+        .replace('#include <project_vertex>','#include <project_vertex>\nif(aFt.x<-6.){vec4 q=projectionMatrix*vec4(mvPosition.xy,mvPosition.z-.10,1.);gl_Position.z=q.z/q.w*gl_Position.w;}');
       sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
         varying vec4 vS;varying vec2 vDu,vFt;uniform sampler2D det,uPele,uFios;uniform vec3 uPm;uniform float uWet;
         float dH(vec2 u){float c=vS.z;vec4 d=texture2D(det,c>4.5?u*vec2(2.6,0.22):c>3.5?u*4.5:c<0.5?u*2.2:c<1.5?u*1.9:u);
@@ -63,7 +65,7 @@
         else if(fd>0.01){vec2 dux=dFdx(vDu),duy=dFdy(vDu);float hx=(dH(vDu+dux)-gH)*st*fd,hy=(dH(vDu+duy)-gH)*st*fd;if(gC>.2&&gC<.3){float q0=gQ(vFt);hx+=clamp(gQ(vFt+dFdx(vFt))-q0,-.5,.5)*.009*fd;hy+=clamp(gQ(vFt+dFdy(vFt))-q0,-.5,.5)*.009*fd;}
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
           vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}`);};
-    m.customProgramCacheKey=()=>'v8corpo14';return m;};
+    m.customProgramCacheKey=()=>'v8corpo15';return m;};
 
   /* ---- construtor: anéis ligados, com peso por osso ---- */
   class Body{
@@ -357,14 +359,14 @@
           const zo=Q.z[v],cv=clamp(1-(Q.c[v]-128)/128*.55,.55,1.18),mud=o.lama?mix(1-o.lama*2.2,1,ss(0,.42,y)):1,k=cv*mud*(.90+.16*fbm(x*7+3,y*6+z*7,3)),cc=zo&&o.z&&o.z[zo]||cor,Sv=o.zs&&o.zs[zo]?o.zs[zo]:zo===2&&o.z&&o.z[2]?S_.couro:zo===4?S_.pelo:S;
           let w;if(o.perna===2){const l=ss(.10,.17,y);w=[[x<0?B.ankleL:B.ankleR,1-l],[x<0?B.kneeL:B.kneeR,l]];}else if(o.perna){const l=ss(-.03,.03,x);w=l>.98||l<.02||y<yL-.16?legW(x<0?-1:1,y):[...legW(1,y).map(e=>[e[0],e[1]*l]),...legW(-1,y).map(e=>[e[0],e[1]*(1-l)])];}
           else if(o.cab){const h=o.cab===1?1:ss(yN-.05,yN+.09,y);w=[[B.head,h],[B.torso,(1-h)*(1-a)],[s<0?B.armL:B.armR,(1-h)*a]];}
-          else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yK){const q=.84*ss(yK+.05,yA+.12,y),lk=ss(-.07,.07,x),tk=(t[1][1]+t[2][1])*q;t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[B.kneeR,tk*lk],[B.kneeL,tk*(1-lk)]];/* a barra segue a canela: sentado, ela não fura mais a saia */}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;}
-          if(w.length>4)w=w.slice().sort((p,q)=>q[1]-p[1]);
+          else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yH&&!o.perna){/* saia comprida: passa de uma perna à outra na largura toda. Estreita, a passagem enrugava o pano ao andar */const l=Math.max(0,Math.min(1,.5+x/.32)),h=t[1][1]+t[2][1],q=y<yK?.84*ss(yK+.05,yA+.12,y):0;t=[t[0],[B.legR,h*(1-q)*l],[B.legL,h*(1-q)*(1-l)],[B.kneeR,h*q*l],[B.kneeL,h*q*(1-l)]];}else if(y<yK){const q=.84*ss(yK+.05,yA+.12,y),lk=ss(-.07,.07,x),tk=(t[1][1]+t[2][1])*q;t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[B.kneeR,tk*lk],[B.kneeL,tk*(1-lk)]];/* a barra segue a canela: sentado, ela não fura mais a saia */}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;}
+          if(w.length>4){/* o motor aceita quatro ossos: tira o quinto de todos, sem degrau, senão o pano enruga */const m=new Map();for(const[q,k]of w)m.set(q,(m.get(q)||0)+k);w=[...m].sort((p,q)=>q[1]-p[1]);if(w.length>4){const c=w[4][1];w=w.slice(0,4).map(e=>[e[0],e[1]-c]);if(w[0][1]<1e-4)w[0][1]=1;}}
           const sl=o.sal?o.sal*ss(y0+.30,y0+.04,y+.16*(fbm(x*9+rs,y*5+z*9,3)-.5)):0;q=b.v(x,y,z,Q.uv[v*2]*Q.uk,Q.uv[v*2+1]*Q.uk,sl>.01?lerpC(mul(cc,k),[.30,.295,.27],sl):mul(cc,k),Sv,w);if(o.remendo&&!zo){b.ft[q*2]=Q.uv[v*2]*Q.uk*.60+rs;b.ft[q*2+1]=Q.uv[v*2+1]*Q.uk*.60+60;}if(Sv[2]===.25){/* matelassê: o gomo corre em volta do tronco ou do braço */b.ft[q*2]=a>.5?x-s*ax:x;b.ft[q*2+1]=(a>.5?20:0)+z;}b.nf.push([q,nx,ny,nz]);M.set(v,q);}b.i.push(q);}};
     /* ---- pernas e botas: sempre ---- */
     const heavyLeg=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada'].includes(A);
     if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste(t.bufante?'bufante':'calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,sal:t.sal*.8,remendo:t.remendo,acima:t.pele?.24:0,fina:t.pele,larga:t.bufante});
       if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});if(t.sand!==2)veste('sandalia',C_.couro,S_.couro,{perna:2});}else if(t.pele)veste('botaPele',mul(C_.couro,.5),S_.couro,{perna:1,lama:t.lama,fora:saia?0:.005,abaixo:saia?.2:0,z:{4:t.cano||[.150,.115,.080]},zs:t.cano?{4:S_.couro}:null});else veste('bota',t.botaAco?C_.aco:t.couro||C_.couro,t.botaAco?S_.aco:S_.couro,{perna:1,lama:t.lama});
-      /* debaixo da saia só havia o pé: correndo ou de joelhos ele aparecia solto. A canela vai até perto do joelho */if(saia&&sp.lo<2)for(const s of[-1,1])legT(s,yK-.07,yA+(t.sand?.02:.05),t.sand?-.006:-.011,t.sand?skin:t.meia||mul(C_.linho,.30),t.sand?S_.pele:S_.pano,{n:5,flare:0,wr:0});}
+      /* debaixo da saia só havia o pé: correndo ou de joelhos ele aparecia solto. A canela vai até perto do joelho */if(saia&&sp.lo<2){const n0=b.n;for(const s of[-1,1])legT(s,yK-.07,yA+(t.sand?.02:.05),t.sand?-.006:-.011,t.sand?skin:t.meia||mul(C_.linho,.30),t.sand?S_.pele:S_.pano,{n:5,flare:0,wr:0});for(let q=n0;q<b.n;q++)b.ft[q*2]=-9;}}
     else for(const s of[-1,1]){legT(s,yL+0.05,CH_&&sp.bare?yA+0.17:yA+0.03,heavyLeg?0.006:0.014,sp.trouser||c2,S_.pano,{n:15,flare:0,wr:heavyLeg?0.015:0.05});
       if(A==='completa')foot(s,C_.aco,S_.aco,{lam:1,toe:0.05,k:1.06});
       else{foot(s,sp.bare?skin:C_.couroE,sp.bare?S_.pele:S_.couro,{});if(!sp.bare)legT(s,yK-(sp.boot??0.17),yA+0.0,0.020,C_.couroE,S_.couro,{n:6,lip:1,wr:0.05,mud:1});
