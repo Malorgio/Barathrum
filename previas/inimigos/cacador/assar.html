@@ -1,0 +1,31 @@
+<!doctype html><meta charset="utf-8"><title>Assar o Caçador</title><base href="../../ferrugal/trecho/">
+<!-- Monta o Caçador, simplifica em duas versões (perto e longe) e manda para ferramentas/assados/cacador-jogo/.
+     Depois: python3 ferramentas/cacador.py e python3 build.py. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const {THREE,carrega,T}=await import('/previas/ferrugal/trecho/kit.js');const {cacador,carregaCorpo}=await import('/previas/inimigos/cacador/corpo.js'),{simplifica,empacota}=await import('/previas/chefes/simples.js');
+const t0=performance.now(),manda=(n,b)=>fetch('/assado/cacador-jogo/'+n,{method:'POST',body:b}).then(r=>{if(!r.ok)throw Error(n+' '+r.status);});
+const PERTO=33000,LONGE=5000,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+/* rosto e mãos guardam forma */const peso=(x,y,z)=>1+4*ss(1.50,1.58,y)*ss(-.02,.05,z)+1.5*ss(.42,.50,Math.abs(x));
+const FOTO=new Set(['pele','olho']),FITA=new Set(['trapo','folha','pena','bicho']);
+const corta=(b,alvo,o,m)=>{const n=b.P.length/3,S=new Float64Array(n*4),E=b.E;for(let i=0;i<n;i++)S[i*4]=i;
+  const lim=FOTO.has(m)?(u,v)=>{const d=Math.hypot(E[u*4]-E[v*4],E[u*4+1]-E[v*4+1]);return d>.06?.02:0;}:FITA.has(m)?(u,v)=>2e-5*((E[u*4]-E[v*4])**2+.2*(E[u*4+1]-E[v*4+1])**2):()=>0;
+  const r=simplifica({...b,S},alvo,{...o,extra:lim}),k=r.P.length/3,q={...r,S:[],E:[]};for(let i=0;i<k;i++){const j=r.S[i*4];for(let c=0;c<4;c++){q.S.push(b.S[j*4+c]);q.E.push(E[j*4+c]);}}return q;};
+/* fica só o que os triângulos usam */
+const enxuga=(b,I)=>{const id=new Map(),q={P:[],N:[],S:[],W:[],C:[],E:[],I:[]};for(const i of I){let j=id.get(i);if(j===undefined){j=id.size;id.set(i,j);for(const[k,n]of[['P',3],['N',3],['S',4],['W',4],['C',4],['E',4]])for(let c=0;c<n;c++)q[k].push(b[k][i*n+c]);}q.I.push(j);}return q;};
+/* fio de barba: de três trechos para um, dois em cada três, um pouco mais largo */
+const barba=b=>{const I=[],n=b.P.length/3;for(let f=0,i=0;i+7<n;i+=8,f++){if(f%3===2)continue;for(let c=0;c<3;c++){const m=(b.P[i*3+c]+b.P[i*3+3+c])/2,d=(b.P[i*3+3+c]-b.P[i*3+c])*.72;b.P[i*3+c]=m-d;b.P[i*3+3+c]=m+d;}I.push(i,i+1,i+7,i,i+7,i+6);}return enxuga(b,I);};
+const R=window.R={};await carrega();const X=new THREE.Texture(),TX={...T,gente:X};for(const n of['couro','feltro','canhamo','linho'])for(const c of'cn')TX[n+'-'+c]=X;
+const K=cacador(TX,await carregaCorpo()),B={};for(const m of K.malhas){const n=m.name,a=m.geometry.attributes,q=B[n]||(B[n]={P:[],N:[],S:[],W:[],C:[],E:[],I:[]}),i0=q.P.length/3;for(const[k,v]of[['P',a.position],['N',a.normal],['S',a.skinIndex],['W',a.skinWeight],['C',a.aC],['E',a.aE]])for(const x of v.array)q[k].push(x);for(const j of m.geometry.index.array)q.I.push(j+i0);}
+/* peças que se soltam (flechas, faca, arco) ocupam o mesmo lugar no repouso: cada uma é simplificada à parte, senão o corte solda uma na outra */
+const FAM=K.nomes.map(n=>n==='flecha'||n==='flecha2'||n==='faca'?n:/^arco/.test(n)?'arco':'');if(new Set(FAM).size!==5)throw Error('peça solta sem osso');
+const donoDe=(b,i)=>{let r='',w=.3;for(let c=0;c<4;c++)if(b.W[i*4+c]>w){w=b.W[i*4+c];r=FAM[b.S[i*4+c]];}return r;};
+const mistura=b=>{let k=0;for(let i=0;i<b.I.length;i+=3){const a=donoDe(b,b.I[i]);if(a!==donoDe(b,b.I[i+1])||a!==donoDe(b,b.I[i+2]))k++;}return k;};
+const porPeca=(b,alvo,o,m)=>{const G={};for(let i=0;i<b.I.length;i+=3)(G[donoDe(b,b.I[i])]??=[]).push(b.I[i],b.I[i+1],b.I[i+2]);const q={P:[],N:[],S:[],W:[],C:[],E:[],I:[]};for(const d in G){const r=corta(enxuga(b,G[d]),Math.max(12,Math.round(alvo*G[d].length/b.I.length)),o,m),i0=q.P.length/3;for(const k of'PNSWCE')for(const x of r[k])q[k].push(x);for(const j of r.I)q.I.push(j+i0);}return q;};
+const N=Object.fromEntries(Object.entries(B).map(([n,b])=>[n,b.I.length/3])),f=Object.fromEntries(Object.entries(N).filter(([n])=>n!=='pelo').map(([n,t])=>[n,t**.68])),s=Object.values(f).reduce((a,b)=>a+b,0),L=[],tri={};
+for(const n in B){if(n==='pelo'){const p=barba(B[n]);L.push({m:n,l:0,b:p});tri[n]=[N[n],p.I.length/3,0];continue;}
+  const p=porPeca(B[n],Math.max(160,PERTO*f[n]/s),{peso,ang:.12},n),l=porPeca(p,Math.max(40,LONGE*f[n]/s),{peso,ang:.02,borda:0},n);L.push({m:n,l:0,b:p},{m:n,l:1,b:l});tri[n]=[N[n],p.I.length/3,l.I.length/3];}
+const c=await empacota(L);await manda('corpo.bin',c);let V=0;for(const l of L)V+=l.b.P.length/3;const E=new Int16Array(V*4);let v=0;for(const{b}of L)for(let j=0;j<b.P.length/3;j++,v++)for(let k=0;k<4;k++)E[k*V+v]=Math.round(Math.max(-1,Math.min(1,b.E[j*4+k]/3))*32767);
+const e=await new Response(new Blob([E]).stream().pipeThrough(new CompressionStream('gzip'))).blob();await manda('borda.bin',e);await manda('olhos.json',JSON.stringify(K.olhos.map(o=>o.map(x=>+x.toFixed(5)))));
+R.mistura=L.map(l=>[l.m,l.l,mistura(l.b)]).filter(q=>q[2]);R.tri={...tri,total:[0,1,2].map(k=>Object.values(tri).reduce((a,t)=>a+t[k],0))};R.kb=[c.size>>10,e.size>>10];R.ms=performance.now()-t0|0;window.pronto=1;
+</script>

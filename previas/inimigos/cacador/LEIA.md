@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 4, Caçador dos Bosques
 
-**Prévia feita em 24/12/2026. Espera a aprovação de Felipe; nada entrou no jogo.** É o primeiro inimigo que luta de longe. Desenho próprio.
+**Prévia e luta aprovadas por Felipe em 24/12/2026. Está no jogo só na branch `inimigos/estudo`; a `main` espera outro sim dele.** É o primeiro inimigo que luta de longe. Desenho próprio.
 
 ## Abrir
 
@@ -32,6 +32,18 @@ Mata de abeto, com carreiro, dois troncos de esconderijo, três riscos de faca n
 - Mão direita a até 3,4 cm do entalhe da flecha em toda a puxada. Ponta da faca: pico de 15 m/s.
 - Os 14 movimentos e todos os botões rodaram sem erro.
 
+## No jogo
+
+- **Lugar:** abetal fechado a uns 43 m da estrada de Ferrugal a Derradeira. A ficha põe os Caçadores em Hrafnvik; este foi o trecho mais denso e plano achado. Para ver: `index.html?cena=-3960,-705,0&auto&hora=11`.
+- **Paz:** escuta, espreita e cuida dos laços. Quem chega perto leva um tiro de aviso no chão, sem dano. Depois dá para conversar: dar carne crua, dar 8 moedas ou mandar que largue o arco.
+- **Luta:** usa as árvores de verdade da mata como esconderijo. Dois tiros e troca de árvore. Mirado: 20% da vida e sangra. Pesada: 28% e, no escudo, tira 45 de fôlego. Tronco para flecha; escudo e passo de lado funcionam. O fôlego dele acaba: alcançado, puxa a faca (9%).
+- **Fuga:** abaixo da metade da vida corre para o mato e volta no dia seguinte.
+- **Laço e sino:** quatro laços prendem por 1,5 s e se desarmam; dois sinos de fio avisam o Caçador.
+- **Grava** quem morreu, foi revistado, fugiu ou ficou amigo.
+- **Peso:** 43 mil triângulos de perto e 6,7 mil de longe.
+- **Testado** em roteiro automático: aviso, tiros, escudo, passo de lado, tronco, troca de árvore, faca (5 de 6 até 1,5 m), fuga, morte, laço, sino, conversa e gravação. **FPS no jogo: ainda sem medida.**
+- **Refazer:** `assar.html` simplifica e grava em `ferramentas/assados/cacador-jogo/`; `python3 ferramentas/cacador.py` gera `src/v8/88y9-cacador-corpo.js` e `assets/cacador/`; `python3 build.py`. À mão: `88ya-cacador-mato.js` (laços, sinos, riscas) e `88yb-cacador-luta.js`. Peça solta (flecha, faca, arco) é simplificada à parte: juntas, o corte soldava uma na outra.
+
 ## Arquivos
 
 `corpo.js` (tralha, arco, pose), `superficies.js`, `movimentos.js`, `cena.js`, `pronto/corpo.bin`. Reaproveita o corpo, o aço e a imagem dos inimigos anteriores e o abeto dos arredores de Ferrugal.
@@ -40,8 +52,7 @@ Mata de abeto, com carreiro, dois troncos de esconderijo, três riscos de faca n
 
 ## Falta
 
-- Versão leve para o jogo.
 - O segundo caçador, o cão e o corvo de aviso.
-- Buraco coberto; o laço e o sino são só cenário, ainda não prendem nem avisam.
-- Som.
+- Buraco coberto. Na prévia, o laço e o sino são só cenário; no jogo funcionam.
+- Som próprio: usa os que o jogo já tinha.
 - Na puxada cheia, a manga ainda faz um canto no cotovelo direito.
