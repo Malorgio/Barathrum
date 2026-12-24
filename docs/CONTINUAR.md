@@ -30,6 +30,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 |---|---|---|
 | Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
 | Hrafnvik: rampa de carroça, canal até Salmoura e sons | `cidades/hrafnvik` | parada até a cota semanal renovar, em 27/12; o que está pronto já está na `main`. O traçado da rampa está medido no `HRAFNVIK.md`. Sino de madeira autorizado por Felipe em 23/12 (Freesound 669805, CC0); os outros sons, ainda não |
+| Roupa de Derradeira | `main` direto | começada em 24/12, 0h30, na conta que fez Hrafnvik |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
 
