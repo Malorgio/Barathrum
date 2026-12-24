@@ -207,6 +207,28 @@ As fotos de textura de Ferrugal passaram a um pacote separado, `ferrugal-fotos`,
 - Seis percursos simulados com a colisão do jogo, todos livres: a estrada de ponta a ponta, a Descida do Ferro, a Ladeira até a igreja, a estalagem, o cemitério e o pomar. Maior degrau no chão: 18 cm, na entrada do mosteiro. A carroça coberta fica no meio do traçado, no largo, e passa-se por fora dela.
 - Quadro no MacBook Air M1, janela de 1440×900, seis pontos, parado: 16,7 ms na densidade 1 (o teto da tela); 17 a 23 ms na densidade 2, contra 17 a 18 ms sem a vila. Meta: 33 ms. Uma corrida em cada densidade, sem gente nem bichos em volta; repetir quando houver moradores.
 
+### O congelamento ao aparecer (24/12)
+
+A vila travava o jogo no quadro em que aparecia: 113 chamadas de textura de uma vez. Agora `V8.aquece` (`src/v8/87-fotos.js`) prepara um material por quadro e sobe no máximo duas texturas por quadro, e só então a vila é mostrada.
+
+| Quadro em que a vila aparece | Antes | Depois |
+|---|---|---|
+| Mac em velocidade normal | 839, 661, 665 e 3345 ms | 145 ms (uma medida, só com as texturas repartidas) |
+| Mac lento, com outros jogos e testes abertos | 1107 a 1468 ms, mediana 1259 (9 medidas) | 312 a 645 ms, mediana 454 (10 de 11 medidas); uma deu 6129 ms, sem causa conhecida |
+
+**A meta de 150 ms não está provada para a versão final:** falta medir com a máquina livre. O que sobra nesse quadro é o primeiro desenho da geometria (1665 envios, sem textura). Repartir por peças ou por material foi testado e piorou: vários quadros seguidos de 100 a 340 ms. A vila leva mais tempo para aparecer: `V8.aquece` somou de 6 a 20 s com o Mac lento; em velocidade normal, só as texturas repartidas não alongaram a carga. As fotos de antes e depois batem.
+
+**Outras cidades, medidas no jogo sem mudança; nada foi mudado nelas:**
+
+| Cidade | Pior quadro | O que há nele |
+|---|---|---|
+| Ferrugal | 1124 ms, Mac normal | o mesmo problema: 116 chamadas de textura, 646 ms |
+| Aurelia | 622 ms, Mac lento | o mesmo: 119 chamadas, 309 ms |
+| Ukhumar, com os arredores | 8353 e 4724 ms; depois 530 ms | os dois primeiros quase sem textura, com espera de programas; o terceiro, 63 chamadas, 239 ms |
+| Salmoura | 9003 ms, Mac lento | 127 chamadas, 328 ms; o resto não é textura. A raiz fica visível antes do `compileAsync` |
+| Hrafnvik | 11307 ms, Mac lento | 108 chamadas, 29 ms; idem |
+| Derradeira | 937 ms, Mac lento | já sobe em partes (`aquece` próprio); 18 chamadas, 69 ms |
+
 **Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); gente e rotinas; ponto no mapa da província e placas; som.
 
 Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.
