@@ -45,6 +45,7 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Gastar:** cada golpe aparado conta; golpe forte conta dois. Abaixo de 15% apara pior, e no fim parte. O ferreiro conserta junto com o resto.
 - **Conseguir:** o ferreiro vende um por semana, em rodízio, e a tampa de barril; quem lutava com escudo às vezes o larga, já gasto.
 - **Escudo que segurou a porta:** único, encostado por dentro na porta da igreja da Derradeira. Ninguém compra nem conserta.
+- **Testado em 24/12:** trocar, aparar, partir, salvar e carregar, save antigo, loja e o escudo na igreja. A viagem de Aurelia à Derradeira levou 24 s, com o Mac ocupado. Falta jogar uma luta de verdade.
 - **Falta:** flecha parada pelo escudo, ruído, o pavês cansar ao andar, a marca de cada um reconhecida, e a luta de Gundar, que faz a própria conta de aparo.
 
 ## Diversos no jogo
