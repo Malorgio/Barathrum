@@ -77,6 +77,8 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Quem vende:** as bancas que existem hoje, em Aldermere e Salmoura, mais o receptador e o comerciante da névoa. As outras cidades ainda não têm banca.
 - **Quem larga:** um em cada quatro inimigos humanos, conforme o ofício.
 - **Testado:** os 39 usados um a um, save e volta iguais, bancas, mochila, ficha e chão, sem erro no console. **Não testado:** partida longa, equilíbrio de preço e tempo de quadro.
+- **Ofício e presente (24/12):** pregos consertam escudo de tábua e o martelo se ouve a 22 m; arame conserta malha, escama e lamelar, e corta a mão sem luva; carvão alimenta o fogo por quase o dobro da lenha; vinho de Aurelia dado a alguém é lembrado. Roteiro: `ferramentas/foto/itens/oficio.json`.
+- **Ainda sem sistema:** tala (osso quebrado), veneno de rato, antídoto, isqueiro e caixa de fogo (acender com pederneira), lenha molhada, corda e ervas por bioma.
 - **Curativo de linho e erva:** Felipe decidiu em 24/12 que fecham aos poucos. O gesto estanca e alivia a dor na hora; a mesma quantidade de vida de antes (34) volta em cerca de um minuto. Falta sentir isso numa luta de verdade.
 
 ### Água

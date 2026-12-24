@@ -27,6 +27,8 @@ consumiveis:{
     if(eq&&C.uso[id]&&!resta){if((player.goods.gordura||0)<1){fe('Seca. Uma medida de gordura e ela volta.');return false;}player.goods.gordura--;}
     C.uso[id]=1;C.luz={k:id,s:resta||LUZ[id][0]};delete C.uso['resta_'+id];C.luzOn=true;fe(nome+' acesa.');return!eq;};
   /* [nome, kg, dias, valor, categoria, por espaço, verbo, segundos, efeito (false = não gasta), Faz, Cuidado, fala, usos] */
+  /* martelo em prego: quem está por perto ouve */
+  const bate=()=>{V8.som&&V8.som('tabua',player.pos.x,player.pos.z,{v:.7,rate:1.3,legenda:'marteladas'});for(const e of enemies)if(!e.dead&&e.zone===player.zone&&Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<22)e.alert=Math.max(e.alert||0,.8);};
   const D={
    odre:['Água em odre',.4,0,16,'comida',2,'Beber',1.3,()=>{consume('water');return false;},'Leva mais quatro goles.','Vazio pesa pouco; cheio, pesa.','Pele de cabra virada, costura de pastor. O bico fecha com nó.'],
    caneca:['Caneca de estanho',.25,0,16,'ofício',1,'Olhar',.4,()=>{fe('Vazia. Serve na corrente e no fogo.');return false;},'Bebe-se mais depressa da corrente, e a água ferve na metade do tempo.','Bate no cinto.','Amassada no fundo. Alguém já bebeu tudo.'],
@@ -68,6 +70,11 @@ consumiveis:{
    graxa:['Graxa de couro',.3,0,12,'ofício',3,'Passar',2.4,()=>{C.graxa=hoje()+6;fe('Sebo e fuligem. A chuva escorre por fora.');},'Por seis dias, a chuva molha a metade.','Dedo preto por três dias.','Sebo e fuligem, dedo preto por três dias.'],
    linha:['Agulha e linha',.05,0,8,'ofício',5,'Costurar',4,()=>{if(player.darkness>.5){fe('No escuro, costura-se o dedo.');return false;}return roupa(leve,.25,'Ponto miúdo. Fecha o vento de fora.','Nada de pano no corpo.');},'Conserta pano e couro até três quartos.','Precisa de luz.','Costura camisa, vela e gente.'],
    remendo:['Remendo de tecido',.1,0,4,'ofício',5,'Remendar',3,()=>roupa(leve,.4,'Três panos de três mortos. Segura.','Nada de pano no corpo.'),'Tapa rasgo grande, até três quartos.','Fica à vista.','Três panos de três mortos.'],
+   pregos:['Pregos',.3,0,16,'ofício',2,'Bater',5,()=>{const E=V8.escudos,s=player.shieldType,f=E&&E.F[s];if(!f||!/^(redondo|grande|pequeno|torre|barril)$/.test(s)){fe(s==='porta'?'Prego nenhum junta isso.':'Isso não leva prego.');return false;}const g=E.gasto[s]||0,m=f[3]*.25;if(g<=m){fe('Isso já está tão bom quanto a mão sabe deixar.');return false;}E.gasto[s]=Math.max(m,g-f[3]*.4);bate();fe('Tábua de volta no lugar. O golpe se ouve longe.');},'Conserta escudo de tábua até três quartos.','Bater acorda a rua.','Tortos, contados, endireitados na pedra.',4],
+   arame:['Arame',.4,0,24,'ofício',2,'Trançar',6,()=>{const a=player.armor;if(!/^(malha|camisaMalha|malhaSineiro|escamas|lamelar)$/.test(a)){fe('Não há elo nem lâmina para prender.');return false;}const mx=armorMaxDur(a),d=armorDur[a]??mx;if(d>=mx*.75){fe('Isso já está tão bom quanto a mão sabe deixar.');return false;}armorDur[a]=Math.min(mx*.75,d+mx*.3);if(!V8.eq.maos){player.hp=Math.max(1,player.hp-3);dor(6);fe('Elo por elo. A ponta entrou no dedo.');}else fe('Elo por elo. A luva pagou no seu lugar.');},'Conserta malha, escama e lamelar até três quartos.','Corta a mão sem luva.','Um rolo do tamanho do punho. Já foi cerca.',3],
+   carvao:['Carvão',1,0,12,'ofício',2,'Pôr no fogo',1.6,()=>{const f=V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,1);if(!f){fe('Carvão sem fogo é pedra que suja.');return false;}if(f.u>f.max-1){fe('Não cabe mais nada nesse fogo.');return false;}f.u=Math.min(f.max,Math.max(0,f.u)+6);f.sobe=1;frio(12);fe('Pega devagar e queima fundo.');},'Alimenta o fogo por quase o dobro da lenha.','Pesa, e só serve com fogo aceso.','Do monte de Ferrugal. A mão fica com você.'],
+   vinhoAur:['Vinho de Aurelia',1.1,0,88,'comida',2,'Oferecer ou beber',1.6,()=>{let v=null,m=3.4;for(const q of villagers){if(q.dead||q.dentro||q.isKid||q.menino||q.hostile||!q.p||!q.named||(q.zone||'vila')!==player.zone)continue;const d=Math.hypot(q.pos.x-player.pos.x,q.pos.z-player.pos.z);if(d<m){m=d;v=q;}}
+     if(v&&V8.lembra){V8.lembra(v.p,'ganhou vinho de Aurelia',2.5);fe(v.name.split(',')[0]+' lê o selo na cera, e a voz muda.');return;}sede(20);bebe(18);C.calor=Math.max(C.calor,60);fe('Bom demais para beber de pé, sozinho.');},'Dado a alguém, abre porta: a pessoa lembra. Sem ninguém por perto, bebe-se.','Caro para beber sozinho.','Selo de cera inteiro. O preço está no selo.'],
    cola:['Cola de peixe',.2,30,16,'ofício',3,'Colar',5,()=>arma(w=>MAD.test(w),.45,'Fede, mas segura. Deixa secar.','Isso não se cola.'),'Conserta cabo, arco e haste até três quartos.','Fede.','Fede quente, segura flecha e cadeira.']};
   for(const id in D){const d=D[id],k='con_'+id;player.kit[k]=player.kit[k]||0;KIT_KG[k]=d[1];KIT_NAME[k]=d[0];
     IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],d[0],d[4],[1,/tocha/.test(id)?2:1],d[5],d[2],d[3],d[11]];}
@@ -126,7 +133,7 @@ consumiveis:{
   if(LO){const põe=(id,L)=>{const q=LO[id]&&LO[id][3];if(q)for(const[k,n]of L)q.push(['k:con_'+k,n]);},comp=(id,re)=>{if(!LO[id])return;const f=LO[id][2];LO[id][2]=k=>f(k)||re.test(k);};
     põe('feirante',[['queijo',2],['queijoFresco',3],['ovos',3],['maca',6],['nozes',3],['leite',2],['velaSebo',5],['remendo',3],['linha',2]]);
     põe('padeiro',[['paoBranco',2]]);
-    põe('taverneiro',[['ensopado',4],['cervFraca',8],['cervForte',3],['vinho',4],['aguard',2],['linguica',2],['vinagre',2]]);
+    põe('taverneiro',[['ensopado',4],['cervFraca',8],['cervForte',3],['vinhoAur',1],['vinho',4],['aguard',2],['linguica',2],['vinagre',2]]);
     põe('cirurgiao',[['curMel',2],['sutura',2],['unguento',2],['cataplasma',2],['cha',3],['limpeza',1]]);
     põe('curtidor',[['graxa',3],['linha',2]]);
     põe('severo',[['peixeSalg',8],['toucinho',2]]);põe('benedita',[['peixeSalg',6],['cola',3],['vinagre',2]]);
@@ -136,12 +143,12 @@ consumiveis:{
     põe('nevoa',[['opio',1],['mel',1],['hidromel',2],['pera',3],['lamparina',1]]);
     comp('feirante',/^k:con_(queijo|queijoFresco|ovos|maca|pera|nozes|mel|velaSebo|velaCera|tochaPinho|tochaPano|remendo|linha)$/);
     comp('taverneiro',/^k:con_(cerv|vinho|hidromel|aguard|linguica|toucinho|queijo|mel|peixeSalg)/);
-    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo)$/);
-    comp('leocadia',/^k:con_(lamparina|lanterna|oleo|opio)$/);
+    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo|pregos|arame|carvao)$/);
+    comp('leocadia',/^k:con_(lamparina|lanterna|oleo|opio|vinhoAur)$/);põe('leocadia',[['vinhoAur',1]]);
     /* a forja troca a banca toda semana; pedra e óleo ficam sempre no canto do balcão */
-    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;}}return _al(id);};}
+    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;L.st['k:con_pregos']=3;L.st['k:con_arame']=2;L.st['k:con_carvao']=3;}}return _al(id);};}
   /* ---- quem larga: o que a pessoa levava ---- */
-  const BOLSO=[[/soldad|guarda|mil[ií]cia|coorte|capit|sentinela|cavaleiro/i,['queijo','amolar','oleo','sutura','vinho','curMel']],[/ca[çc]ador|mateir|batedor/i,['carneSeca','nozes','tochaPinho','mel']],[/bandid|ladr|saltead|contraband|desertor/i,['aguard','cervForte','lanterna','tochaPano','carneSeca']],[/afogad|pescador|marujo|barqueir/i,['peixeSalg','cola','aguard']],[/monge|sacrist|padre|devoto|sineir/i,['velaCera','vinho','cha']],[/./,['tochaPano','velaSebo','linha','remendo','maca','queijo','cervFraca']]];
+  const BOLSO=[[/soldad|guarda|mil[ií]cia|coorte|capit|sentinela|cavaleiro/i,['queijo','amolar','oleo','sutura','vinho','curMel']],[/ca[çc]ador|mateir|batedor/i,['carneSeca','nozes','tochaPinho','mel']],[/bandid|ladr|saltead|contraband|desertor/i,['aguard','cervForte','lanterna','tochaPano','carneSeca']],[/afogad|pescador|marujo|barqueir/i,['peixeSalg','cola','aguard','pregos']],[/monge|sacrist|padre|devoto|sineir/i,['velaCera','vinho','cha']],[/./,['tochaPano','velaSebo','linha','remendo','maca','queijo','cervFraca']]];
   V8.bolsoDe=e=>{const n=(e.baseName||'')+' '+(e.name||'');return BOLSO.find(b=>b[0].test(n))[1];};
   const cai=(z,x,zz,id)=>{const k='k:con_'+id,it=dropLoot(z,x,zz,D[id][0].toLowerCase(),()=>{V8.dar(k,1);fe('Pegou: '+D[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();const m=CO.malha(D[id][0],.22);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};V8.caiCoisa=cai;
   const _rd=rollDrop;rollDrop=function(e){_rd(e);if(!e||e.isVillager||e.animal||e.boss||e.especie||R()>.24)return;const L=V8.bolsoDe(e);cai(e.zone,e.pos.x+.7,e.pos.z-.6,L[Math.floor(R()*L.length)]);};
