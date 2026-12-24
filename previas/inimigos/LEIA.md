@@ -24,8 +24,8 @@ A cena usa texturas que o projeto já tinha. O jogador ao lado é o boneco de es
 
 - Quadro médio de 17,2 a 17,9 ms (cerca de 57 FPS), com a cena, um cavaleiro e o jogador. Processador 2 ms, desenho 11 ms.
 - Cavaleiro: 281 mil triângulos, 13 desenhos. É pesado demais para o jogo: precisa de versão reduzida antes de entrar.
-- Pé apoiado: arrasto somado de até 4,1 cm por movimento. Na queda (9 cm) e na morte (24 cm) as pernas arrastam porque o corpo cai.
-- Ponta da espada: pico de 51 m/s no terceiro golpe e 45 m/s no corte. É mais rápido que uma espada real.
+- Pé apoiado: arrasto somado de até 4,3 cm por movimento. Na queda (10 cm) e na morte (25 cm) as pernas arrastam porque o corpo cai.
+- Ponta da espada: pico de 54 m/s no terceiro golpe e 48 m/s no corte. É mais rápido que uma espada real.
 
 ## Falta
 

@@ -27,4 +27,4 @@ export class Capa{
   anda(C,dt){this.s=C.g.scale.x;const W0=this.W,K0=this.K;this.prende(C);if(!W0||dt<=0)return;const W1=this.W,K1=this.K;this.resto=min(this.resto+dt,.1);const n=Math.floor(this.resto/PASSO);this.resto-=n*PASSO;for(let i=1;i<=n;i++){const u=i/n;this.W=W1.map((w,k)=>W0[k].clone().lerp(w,u));this.K=K1.map((c,k)=>[K0[k][0].clone().lerp(c[0],u),K0[k][1].clone().lerp(c[1],u),c[2]]);this.passo(PASSO);}this.W=n?W1:W0;this.K=n?K1:K0;this.escreve();}
   escreve(){const a=this.g.attributes.position;a.array.set(this.P);a.needsUpdate=true;this.g.computeVertexNormals();}
 }
-const PI2=Math.PI*.92;Capa.prototype.s=1.045;
+const PI2=Math.PI*.92;Capa.prototype.s=1.06;

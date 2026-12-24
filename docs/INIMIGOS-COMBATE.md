@@ -67,7 +67,7 @@ O Vazio nunca divide vale com patrulha: soldado queima charco.
 
 | Medida | Valor | Medida | Valor |
 |---|---|---|---|
-| Altura | 1,86 m, 1,93 m com elmo | Vida | 240 |
+| Altura | 1,86 m, 1,90 m com elmo | Vida | 240 |
 | Massa | 82 kg, mais 34 kg de ferro | Postura | 100 |
 | Anda / avança / corre | 1,3 / 2,1 / 4,2 m/s | Dano por golpe | 14 a 34% |
 | Visão | 24 m à frente, 110°; viseira baixa: 80° | Audição | fraca: 9 m |

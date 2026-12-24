@@ -5,7 +5,7 @@ import {ESC} from '../ferrugal/trecho/kit.js';
 import {OSSOS_H} from '../chefes/heroi.js';
 Object.assign(ESC,{placa:1,latao:1,anel:1,breu:1,tinta:1,madeira:1});
 const q2=Math.SQRT1_2,PI=Math.PI,G=PI/180,H=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min;
-export const ESCALA=1.045;
+export const ESCALA=1.06;
 /* ossos do jogador da prévia, mais juntas do arnês: cada peça dobra com metade do ângulo da junta que cobre */
 const o={...OSSOS_H};for(const k of['capa0','capa1','capa2'])delete o[k];
 for(const[s,n]of[[1,'E'],[-1,'D']]){o['omb'+n]=['peito',o['braco'+n][1]];o['cot'+n]=['braco'+n,o['ante'+n][1]];o['joe'+n]=['coxa'+n,o['canela'+n][1]];o['esca'+n]=['bacia',[s*.10,.965,.10]];}
