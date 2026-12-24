@@ -18,7 +18,33 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Nona rodada, 24/12/2026.** Felipe achou a música "procedural" e os instrumentos "lo-fi", e a pediu mais pesada. Pediu também fagulhas novas em Malorgio Games, o logo Barathrum no lugar da heráldica, o metal esquentando até ficar incandescente na última tela e as luzes do lago agindo no logo. Autorizou baixar 189 gravações da VSCO 2 Community Edition. Quadros `r9-*`.
 
-**Décima rodada, 24/12/2026. Vale esta.** Felipe aprovou a marcha e gostou da imagem ("ficou muito bom"). Pediu três coisas: o logo esfriar por completo e repousar frio com as cores do lago; a música acabar num laço ambiente, para contemplar o lago; e tirar a pedra da frente do lago. Quadros `r10-*`.
+**Décima rodada, 24/12/2026.** Felipe aprovou a marcha e gostou da imagem ("ficou muito bom"). Pediu três coisas: o logo esfriar por completo e repousar frio com as cores do lago; a música acabar num laço ambiente, para contemplar o lago; e tirar a pedra da frente do lago. Quadros `r10-*`.
+
+**Prévia completa, 24/12/2026. Vale esta.** Felipe aprovou a introdução da décima rodada ("Aprovada"). Agora ela roda como no jogo, num aplicativo à parte. Nada entrou no jogo: falta o sim de Felipe para isso. Quadros `r11-*`.
+
+## Prévia completa
+
+`filme/Introducao Barathrum.app` (fora do commit; `app/monta.sh` monta) abre `index.html` em tela cheia. A primeira tela só existe na prévia e oferece: primeira vez, já vista, só tambor e sem música. Esc volta para ela.
+
+- **Imagem:** dois vídeos de 2560×1600. A introdução tem 37,25 s (36 MB) e o lago, em laço, 40 s (24 MB). O logo está gravado neles; o menu é texto vivo.
+- **Música:** um arquivo de 2,5 MB, com o laço de 57,6 s dentro. Só tambor: 1,3 MB. Água e vento do lago ficam por baixo.
+- **Menu:** setas, Enter, mouse, toque e controle. Mouse parado não rouba o foco. Foco soa como pedra curta; confirmar, como tambor abafado.
+- **Continuar, Novo jogo e Sair:** a imagem se desfaz em pedra, com um tambor final. Os dois primeiros abrem a prévia do lago; Sair volta à primeira tela.
+- **Comandos, Configurações e Quem fez:** aqui só soam. No jogo, abrem as telas que já existem.
+
+Medido no Mac M1 de Felipe, sem captura de tela junto:
+
+| Trecho | Resultado |
+|---|---|
+| 0 a 14 s, tela cheia | 717 quadros, nenhum acima de 25 ms, vídeo sem perda |
+| 12,5 a 37 s e entrada do lago, janela de 960×600 | 1.607 quadros, nenhum acima de 25 ms, vídeo sem perda |
+| Menu e volta do laço do lago, tela cheia | 359 quadros, pior 17,6 ms, vídeo sem perda |
+| Pular até o lago cheio | 0,53 s |
+| Som em relação à imagem | até 5 ms |
+
+Uma passada anterior, inteira e em tela cheia, perdeu 9 de 894 quadros do vídeo e teve uma pausa de 482 ms. Eu capturava a tela durante ela; é a causa provável, mas a passada inteira em tela cheia não foi repetida sem captura.
+
+Não medido: celular de verdade (só a disposição em 844×390), controle na mão, e o tempo de abertura dentro do jogo. A prévia do lago levou 12,5 s para carregar depois da pedra; é o peso dela, não o do jogo.
 
 ## Segundo a segundo
 
@@ -65,7 +91,7 @@ A heráldica saiu da sequência; `heraldica-aprovada.jpg` continua guardada.
 ## Pular
 
 - Na primeira vez, a sequência passa inteira. Depois, qualquer tecla, clique ou botão do controle pula tudo.
-- A imagem vai ao lago em 0,5 s. A música não corta: cruza para o trecho do lago com um tambor.
+- A imagem vai ao lago em 0,53 s, medido na prévia. A música não corta: cruza para o trecho do lago com um tambor.
 - Se o jogo ainda estiver montando, aparecem o lago e o nome, e o menu entra quando puder responder, como hoje.
 
 ## Tempo de abertura
