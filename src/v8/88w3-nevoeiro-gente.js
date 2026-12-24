@@ -28,23 +28,25 @@ nevoeiroGente:{
   nvtito:{casa:'lavadouro',n:'Tito Meia-Volta',a:'o Menino dos Recados',c:'o menino que nunca vai até o fim',i:9,m:'a ladeira e o largo',o:'leva recado do largo ao morro, por meia maçã',r:{nvgraca:'mora com ela',nvvalerio:'tem medo dele e gosta'},j:'Anda de costas para não perder a vila de vista.',h:'A mãe foi levar um recado a Salmoura. Ele ainda sabe o recado de cor.',v:{fem:0,dress:0,c1:0x6a5c44,hairHex:0x6e4c2e},kid:1,
    t:'Meia maçã daqui até lá em cima. Inteira se for de noite. De noite eu não vou.',d:['Eu vou até o cruzeiro e volto. Depois do cruzeiro é estrada.','O Irmão Valério escreveu o meu nome. Agora eu existo no morro também.'],u:'A Graça já me chamou.',w:'Na névoa o morro some e o sino fica.',g:[9,'O homem do quarto seis me deu um recado. Eu decorei. Era o mesmo da minha mãe.',null],k:['«Diga que estou na metade.» É só isso. Eu nunca soube para quem era.'],s:null}};
   /* ================= ONDE E QUANDO ================= */
+  /* as bancas e o poço da planta (previas/nevoeiro-mosteiro/planta.js), que 16n não exporta */
+  const BANCAS=[[-17.5,-28],[6.5,-35.5],[9,-22.5],[11.5,-13.5],[15.5,-29],[17,-13.5],[-15,-6.5],[.5,1.5],[16,5]];
   const an=(a,b)=>Math.atan2(a,b),frente=(c,f=1.2,l=0)=>{const g=c.g*Math.PI/180,s=Math.sin(g),k=Math.cos(g),r=c.d/2+f;return[c.c[0]+s*r+k*l,c.c[1]+k*r-s*l,s,k];};
   const PORT={id:'portaria',c:[58.5,127],w:9.4,d:7,g:212},CS=id=>id==='portaria'?PORT:casa(id),porta={};
-  for(const id of new Set(Object.values(N).map(p=>p.casa))){const q=frente(CS(id),.9),[x,z]=mundo(q[0],q[1]),p={x,z,c:{gente:[],nev:1}};V8.rotina.portas.push(p);porta[id]=p;}
+  for(const id of new Set(Object.values(N).map(p=>p.casa))){const q=frente(CS(id),id==='pergaminho'?2.8:.9),[x,z]=mundo(q[0],q[1]),p={x,z,c:{gente:[],nev:1}};V8.rotina.portas.push(p);porta[id]=p;}
   const P=(h,x,z,m='posto',ax=0,az=1)=>[h,...mundo(x,z),m,an(ax,az)],D=(h,id)=>[h,porta[id].x,porta[id].z,'recolhido'],
-    F=(h,id,l=0,f=1.7,m='trabalho',lado=-1)=>{const q=frente(CS(id),f,l);return P(h,q[0],q[1],m,q[2]*lado,q[3]*lado);},B=(h,i,m='posto',r=2)=>{const b=PL.BANCAS[i],vx=-4-b[0],vz=-16-b[1],l=hyp(vx,vz)||1;return P(h,b[0]+vx/l*r,b[1]+vz/l*r,m,-vx,-vz);};
-  const POCO=S.POCO||[-24.5,-19];
+    F=(h,id,l=0,f=1.7,m='trabalho',lado=-1)=>{const q=frente(CS(id),f,l);return P(h,q[0],q[1],m,q[2]*lado,q[3]*lado);},B=(h,i,m='posto',r=2)=>{const b=BANCAS[i],vx=-4-b[0],vz=-16-b[1],l=hyp(vx,vz)||1;return P(h,b[0]+vx/l*r,b[1]+vz/l*r,m,-vx,-vz);};
+  const POCO=[-24.5,-19];
   const ESCALA={
    nvconstanca:()=>[F(6.4,'estalagem',4,1.8,'posto',1),P(9.3,POCO[0]+2.2,POCO[1]+.8,'trabalho',-1,-.3),B(10.2,3),F(11.5,'estalagem',4,1.8,'posto',1),F(17,'estalagem',5.5,2.6,'posto',1),D(20.4,'estalagem')],
-   nvgoncalo:()=>[F(5.8,'cocheira',3,2.2),F(9,'cocheira',-4,3,'posto',1),F(13,'cervejaria',2,3,'posto',1),F(15,'cocheira',3,2.2),F(18.4,'estalagem',2.6,3.4,'posto',-1),D(20.2,'cocheira')],
-   nvdamiao:()=>[F(6.8,'ferrador',1,1.6),F(12.2,'cervejaria',.4,2.6,'posto',1),F(13.4,'ferrador',1,1.6),D(19.6,'ferrador')],
-   nvleonel:()=>[F(7,'rodeiro',2,1.8),F(11.8,'ferrador',3,2.6,'posto',-1),F(13,'rodeiro',-2,1.8),F(17.8,'cervejaria',-1.4,2.8,'posto',1),D(20,'rodeiro')],
+   nvgoncalo:()=>[F(5.8,'cocheira',3,2.2),F(9,'cocheira',-4,3,'posto',1),F(13,'cervejaria',2.4,4.2,'posto',1),F(15,'cocheira',3,2.2),F(18.4,'estalagem',2.6,3.4,'posto',-1),D(20.2,'cocheira')],
+   nvdamiao:()=>[F(6.8,'ferrador',1,1.6),F(12.2,'cervejaria',.4,4.2,'posto',1),F(13.4,'ferrador',1,1.6),D(19.6,'ferrador')],
+   nvleonel:()=>[F(7,'rodeiro',2,1.8),F(11.8,'ferrador',3,3.8,'posto',-1),F(13,'rodeiro',-2,1.8),F(17.8,'cervejaria',-1.6,4.2,'posto',1),D(20,'rodeiro')],
    nvapolinario:()=>[F(7.6,'balanca',1.4,1.8,'posto',1),B(10.4,0),F(12.4,'balanca',1.4,1.8,'posto',1),F(18,'estalagem',1,3.6,'posto',-1),D(20.3,'balanca')],
    nvherminia:()=>[F(7.2,'cerieiro',1.4,1.6),B(10.6,8),F(12,'cerieiro',1.4,1.6),D(19.4,'cerieiro')],
-   nvevaristo:()=>[F(6.6,'pergaminho',2.4,1.9),F(12,'padaria',1.4,1.9,'posto',-1),F(13,'pergaminho',-2.4,1.9),D(19.2,'pergaminho')],
+   nvevaristo:()=>[F(6.6,'pergaminho',2.4,2.9),F(12,'padaria',1.4,1.9,'posto',-1),F(13,'pergaminho',-2.4,2.9),D(19.2,'pergaminho')],
    nvgraca:()=>[F(6,'lavadouro',1.4,1.5),F(11.4,'estalagem',-3,2.2,'posto',-1),F(12.6,'lavadouro',-1.4,1.5),D(19,'lavadouro')],
    nvvalerio:()=>[F(5.4,'portaria',2.9,1.9,'posto',1),D(20.3,'portaria')],
-   nvtacito:()=>[F(7,'portaria',-3,2.6,'posto',1),F(9,'pergaminho',.6,2.6,'posto',-1),F(10.4,'cerieiro',-1.6,2.2,'posto',-1),B(11.8,8,'posto',2.6),F(13.4,'portaria',-3,2.6,'posto',1),D(18,'portaria')],
+   nvtacito:()=>[F(7,'portaria',-1.4,3.4,'posto',1),F(9,'pergaminho',.6,3.9,'posto',-1),F(10.4,'cerieiro',-1.6,2.2,'posto',-1),B(11.8,8,'posto',2.6),F(13.4,'portaria',-1.4,3.4,'posto',1),D(18,'portaria')],
    nvtito:()=>[F(7.6,'lavadouro',2.8,2.6,'posto',1),P(9,8,1.5,'posto',0,-1),P(11,29,72,'posto',0,-1),F(13,'padaria',-1.6,2.4,'posto',-1),P(15,8,1.5,'posto',0,-1),D(18,'lavadouro')]};
   const O=[];for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Nevoeiro)');const p=G[id]=N[id];p.nev=1;p.v={hat:0,scarf:0,cap:0,hood:0,apron:0,bun:0,shawl:0,bald:0,...p.v};p.z=ESCALA[id]();const s=p.z[0],c=porta[p.casa],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
     if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}v.home.set(c.x,0,c.z);v.p=id;v.nev=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;O.push(v);if(V8.dressVillager)V8.dressVillager(v);}
