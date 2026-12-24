@@ -2,6 +2,8 @@
 
 Pedido de Felipe, 22/12/2026: redesenhar o lago onde o afogado acorda e fazer dele a tela de início. O lago Ness é referência de atmosfera e geografia; nenhum lugar real nem criatura famosa é copiado. Prévia em `previas/lago-da-revelacao/`. **Nada disto está no jogo.**
 
+**Exigência de 24/12:** aos pés da Vila do Nevoeiro nova, às margens da região do charco; cena e textos da missão a readequar ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
+
 **Lugar decidido em 23/12:** Vale Afogado, com a trilha para a Vila do Nevoeiro, não para Aldermere. Onde este documento diz "lado de Aldermere", vale [COMECO-NO-VALE.md](COMECO-NO-VALE.md).
 
 ## Estado

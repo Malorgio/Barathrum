@@ -76,7 +76,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 |---|---|---|
 | Aldermere | nada: a remodelação está feita em prévia e a ordem de aprovação automática de 22/12 libera a fase 3. **No jogo, só com `?aldermere=nova`; sem ele é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Vila do Nevoeiro e mosteiro | nada: exterior, interiores e livros estão no jogo desde 23/12; falta gente, rotina e som | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
-| Começo no Vale Afogado | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
+| Começo no Vale Afogado (**exige readequar geografia e textos**; lagoa e abertura antigas fora do jogo desde 24/12, Novo jogo começa na praça) | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Chefes | **jogar contra Gundar, que já está na `main`, e dizer se aprova o chefe no jogo (juntar não foi aprovar); autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
 | Europa esquecida | aprovar, corrigir ou cortar cada prévia da primeira leva; nada entra no jogo antes disso | `EUROPA-ESQUECIDA.md`, `previas/europa-esquecida/` |
 | Arredores de Ferrugal e de Salmoura | as duas prévias | `previas/arredores-ferrugal/`, `previas/arredores-salmoura/` |
