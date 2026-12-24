@@ -35,7 +35,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; os sons de Ferrugal entraram às 23h10; fora dela só ficam os cinco branches de "Branches que ficaram de fora". Treze cópias antigas do Mac foram apagadas por ordem de Felipe em 23/12, depois de conferido que todo commit delas está na `main`. Para voltar a uma daquelas frentes, criar cópia nova a partir da `origin/main`.
 
-**Em andamento: Aldermere nova no jogo.** Branch `cidades/aldermere-no-jogo`. Feito: fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`). **Assada em 23/12, 23h33**: a praça caiu de 2,51 milhões para 961 mil triângulos (pacote de 25,7 MB, só no branch). **Já abre dentro do jogo** nesse branch, com `?aldermere=nova`: cidade, chão, paredes, igreja aberta e as 20 casas com interior e morador; a `main` segue com a vila antiga. **Regra de Felipe (24/12): a catedral dá de frente para uma praça grande, sem nada diante dela** (feito). Calçamento, portas, interações e missões feitos. Boca da mina aberta. Próximo passo: cripta, casa da viúva, percurso e FPS. **Assar de novo o mosteiro da Vila do Nevoeiro** (normais viradas, ver `docs/VILA-NEVOEIRO.md`). Lista no fim de [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md), "Fase 3".
+**Em andamento: Aldermere nova no jogo.** **Na `main` desde 24/12**; seguir dela, não mais do branch `cidades/aldermere-no-jogo`. Sem o parâmetro ainda abre a vila antiga. Feito: fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`). **Assada em 23/12, 23h33**: a praça caiu de 2,51 milhões para 961 mil triângulos (pacote de 25,7 MB). **Já abre dentro do jogo**, com `?aldermere=nova`: cidade, chão, paredes, igreja aberta e as 20 casas com interior e morador; sem o parâmetro, o jogo segue com a vila antiga. **Regra de Felipe (24/12): a catedral dá de frente para uma praça grande, sem nada diante dela** (feito). Calçamento, portas, interações e missões feitos. Boca da mina aberta. Próximo passo: cripta, casa da viúva, percurso e FPS. **Assar de novo o mosteiro da Vila do Nevoeiro** (normais viradas, ver `docs/VILA-NEVOEIRO.md`). Lista no fim de [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md), "Fase 3".
 
 **A outra conta do Claude neste Mac (comparada em 23/12, 23h30):** ela complementa este projeto, e tudo o que fez está no GitHub. São nove cópias, em três repositórios locais: Hrafnvik na ilha, arredores, arredores de Ukhumar, Europa esquecida, interiores de Aurelia, itens, lago, masmorras e Salmoura (canal do sino).
 
@@ -73,7 +73,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 
 | Frente | O que decidir | Onde ver |
 |---|---|---|
-| Aldermere | nada: a remodelação está feita em prévia e a ordem de aprovação automática de 22/12 libera a fase 3. **No jogo ainda é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
+| Aldermere | nada: a remodelação está feita em prévia e a ordem de aprovação automática de 22/12 libera a fase 3. **No jogo, só com `?aldermere=nova`; sem ele é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
 | Vila do Nevoeiro e mosteiro | nada: exterior, interiores e livros estão no jogo desde 23/12; falta gente, rotina e som | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
 | Começo no Vale Afogado | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Chefes | **jogar contra Gundar, que já está na `main`, e dizer se aprova o chefe no jogo (juntar não foi aprovar); autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
@@ -102,7 +102,7 @@ O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mund
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
-| – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada e aberta no jogo em teste (branch); faltam cripta, casa da viúva, percurso e FPS, que ainda abre a vila antiga |
+| – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada e aberta no jogo em teste, na `main`, com `?aldermere=nova`; faltam cripta, casa da viúva, percurso e FPS, que ainda abre a vila antiga |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 60% | natação, noite estrelada, bíblia de cor; armas, escudos, armaduras e mãos já no jogo |
 | Arredores das cidades | 8 | 30% | Ukhumar no jogo; Aurelia, Aldermere, Ferrugal e Salmoura em prévia |
@@ -118,7 +118,7 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 |---|---|
 | Gundar e a Câmara Esquecida (`src/v8/88i3` a `88i7`), **na `main` desde 23/12, a pedido de Felipe. Juntar não é aprovar: ele ainda não aprovou o chefe jogando.** Golpe crítico provado; o que falta está em `previas/chefes/LEIA.md` | Os outros doze chefes: só ficha (`CHEFES.md`) |
 | Ilha, estradas, ponte da Caldeira; Vila do Nevoeiro e mosteiro, com igreja, scriptorium, Torre dos Livros, estalagem e os 22 livros | |
-| Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, cidade inteira no acabamento final (`previas/vila-nevoeiro/cidade/`); **no jogo é a antiga** |
+| Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, cidade inteira no acabamento final (`previas/vila-nevoeiro/cidade/`); **no jogo só com `?aldermere=nova`** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |
 | Interiores de Aurelia; arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
 | Corpos e rostos em malha cheia | Travessia Aldermere a Aurelia (`previas/travessia-aurelia/`), masmorras (`previas/masmorras/`), Europa esquecida (`previas/europa-esquecida/`) |

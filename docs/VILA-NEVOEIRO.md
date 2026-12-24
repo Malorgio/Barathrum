@@ -187,7 +187,7 @@ Prévia: `previas/vila-nevoeiro/cidade/`. Abrir com `python3 ferramentas/servido
 
 ![Assada, reaberta do pacote](vila-nevoeiro-cidade/assada.jpg)
 
-`cidade/assar.html` separa a cidade em quadras de 16 m, reduz em três níveis (perto, meio, longe) e grava `ferramentas/assados/aldermere.bin` (25,7 MB, só no branch `cidades/aldermere-no-jogo`, porque será refeito quando as portas abrirem). Rodar de novo leva 50 s: servidor na 8791 e `/previas/vila-nevoeiro/cidade/assar.html`.
+`cidade/assar.html` separa a cidade em quadras de 16 m, reduz em três níveis (perto, meio, longe) e grava `ferramentas/assados/aldermere.bin` (25,7 MB). Rodar de novo leva 50 s: servidor na 8791 e `/previas/vila-nevoeiro/cidade/assar.html`.
 
 | Vista | Triângulos antes | Assada | Desenhos | Teto proposto |
 |---|---|---|---|---|
@@ -205,9 +205,9 @@ O assado sai do mesmo leitor que o jogo usa. Canais por vértice: `aA` = luz do 
 
 ![Aldermere nova dentro do jogo](vila-nevoeiro-cidade/no-jogo.jpg)
 
-No branch `cidades/aldermere-no-jogo`, o jogo abre a cidade nova com `?aldermere=nova` (prova: `cena=13.9,13.2&hora=11&aldermere=nova`). Sem o parâmetro nada carrega e abre a vila antiga; conferido nos dois casos. **Não está na `main`.**
+Na `main` desde 24/12, o jogo abre a cidade nova com `?aldermere=nova` (prova: `cena=13.9,13.2&hora=11&aldermere=nova`). Sem o parâmetro nada carrega e abre a vila antiga; conferido nos dois casos. Falta a troca de vez: tirar o parâmetro.
 
-Para refazer: assar (acima), `python3 ferramentas/aldermere.py` (gera `src/v8/89zh-aldermere.js` e `assets/aldermere-nova/`, que fica fora do git), `python3 build.py`. Num clone novo desse branch, rodar os dois últimos antes de abrir com o parâmetro.
+Para refazer: assar (acima), `python3 ferramentas/aldermere.py` (gera `src/v8/89zh-aldermere.js` e `assets/aldermere-nova/`), `python3 build.py`. Num clone novo já abre, sem refazer nada.
 
 | Feito | Como |
 |---|---|
