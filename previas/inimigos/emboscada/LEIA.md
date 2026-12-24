@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 5, Assassinos de Emboscada
 
-**Só prévia, de 24/12/2026. Espera a aprovação de Felipe; nada entrou no jogo.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
+**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. No jogo, desligado: só aparece com `?emboscada` no endereço, até ele aprovar a luta. Para ligar, tirar a condição do começo de `src/v8/88yd-emboscada-luta.js`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
 
 ## Abrir
 
@@ -34,6 +34,20 @@ No máximo dois atacam ao mesmo tempo. Avisos e voltas seguem a ficha (`docs/INI
 - Pés afundam no máximo 0,2 cm. Lâminas até 18 m/s nos golpes de pé; 23,5 no salto.
 - Os 20 movimentos e todos os botões rodaram sem erro.
 
+## No jogo (24/12)
+
+Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-228,1332,-0.9&auto&emboscada&hora=11`; com `?cena=` nada é salvo.
+
+- **Quatro:** chefe, redeiro, besteira e um cortador, que é o corpo do chefe com panos de outra cor.
+- **Sinal antes:** um galho quebra ou um corvo levanta voo, sempre 4 s ou mais antes de o chefe vir pela estrada, de mão baixa.
+- **Paz:** dar 12 moedas (o bando some até o dia seguinte), apontar a sombra no mato (a luta começa sem surpresa) ou seguir caminho.
+- **Luta:** dois fecham pelos lados e a besta fica no barranco; no máximo dois atacam ao mesmo tempo, com 0,4 s entre eles. A rede prende por 2 s, menos se o jogador golpear. A cinza solta a trava de alvo por 2,5 s. O golpe nas costas só vem com o jogador ocupado.
+- **Fim:** com dois caídos, fogem e voltam em outro dia. Se o chefe caiu, o redeiro volta e arrasta o corpo, que some com o que tinha nos bolsos, a não ser que o jogador fique perto.
+- **Grava** mortos, revistados, pagamento, fuga e corpo levado.
+- **Peso:** 28 a 38 mil triângulos cada um, de perto, e 4,6 a 5,9 mil de longe.
+- **Testado** em roteiro automático: os cinco golpes (acerto, bloqueio e rolamento), rede, cinza, besta, fuga, resgate do corpo, pagamento, saque e gravação. **FPS no jogo: ainda sem medida.**
+- **Refazer:** `assar.html?so=0`, `1` e `2` grava em `ferramentas/assados/emboscada-jogo/`; `python3 ferramentas/emboscada.py` gera `src/v8/88yc-emboscada-corpo.js` e `assets/emboscada/`; `python3 build.py`. À mão: `88yd-emboscada-luta.js`.
+
 ## Arquivos
 
 `corpo.js` (tralha, armas, pose), `superficies.js`, `movimentos.js`, `cena.js`, `pronto/corpo-N.bin`.
@@ -43,5 +57,5 @@ No máximo dois atacam ao mesmo tempo. Avisos e voltas seguem a ficha (`docs/INI
 ## Falta
 
 - Som próprio.
-- Versão leve e lugar no jogo.
+- Acampamento a 200 m da estrada e a rotina da vila.
 - O jogador da prévia é só régua: não reage à rede, à cinza nem aos golpes.
