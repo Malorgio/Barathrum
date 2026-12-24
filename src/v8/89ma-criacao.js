@@ -148,7 +148,7 @@
     ficha.innerHTML='<h4>'+c.name+'</h4><div class="ds">'+c.desc+'</div><ul>'+muda(c.bonus).map(t=>'<li><b>'+t+'</b></li>').join('')+LEVA[id].map(t=>'<li>'+t+'</li>').join('')+'</ul><button class="v8ok">Acordar como '+c.name.toLowerCase()+'</button>';
     veste(id);
     ficha.querySelector('.v8ok').onclick=()=>confirma(id);};
-  const confirma=id=>{tiraCorpo();applyClass(id);cp.classList.remove('open');nav.style.display='';document.body.classList.remove('v8cria');startBtn.click();};
+  const confirma=id=>{tiraCorpo();applyClass(id);cp.classList.remove('open');nav.style.display='';V8.parte(()=>startBtn.click());document.body.classList.remove('v8cria');};
   cp.querySelectorAll('.v8c').forEach(b=>{b.onclick=()=>{if(sel===b.dataset.cls&&b.classList.contains('sel')&&b.dataset.ok)confirma(sel);else{mostra(b.dataset.cls);b.dataset.ok=1;}};b.onfocus=()=>mostra(b.dataset.cls);b.onpointerenter=()=>{};});
   $('classBack').onclick=()=>{tiraCorpo();cp.classList.remove('open');nav.style.display='';document.body.classList.remove('v8cria');};
   new MutationObserver(()=>{if(cp.classList.contains('open')){document.body.classList.add('v8cria');if(cv.parentNode===rt){ficha.dataset.id='';ryaw=-.38;poeCorpo();}mostra(sel);setTimeout(()=>{const b=cp.querySelector('.v8c[data-cls="'+sel+'"]');b&&b.focus();},40);}}).observe(cp,{attributes:true,attributeFilter:['class']});

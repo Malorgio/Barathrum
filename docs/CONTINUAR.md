@@ -30,7 +30,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 |---|---|---|
 | Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
 | Hrafnvik: rampa de carroça, canal até Salmoura e sons | `cidades/hrafnvik` | parada até a cota semanal renovar, em 27/12; o que está pronto já está na `main`. O traçado da rampa está medido no `HRAFNVIK.md`. Sino de madeira autorizado por Felipe em 23/12 (Freesound 669805, CC0); os outros sons, ainda não |
-| Introdução: logo do estúdio, heráldica, abertura e menu | `introducao/previa`, só no Mac | aberta em 24/12, a pedido de Felipe. Prévia separada; não entra no jogo nem vai ao GitHub sem a ordem dele. Os logos existentes ficam como estão |
+| Introdução: Malorgio Games, logo na forja, lago, menu e música | `introducao/previa`, só no Mac | aprovada por Felipe em 24/12 e ligada ao jogo nesta branch, com a ordem dele ("Pode pôr"). **Não está na `main` nem no GitHub: falta a ordem dele para enviar.** Código em `src/telas/intro.js`; medidas em `previas/introducao/ROTEIRO.md` |
 | Inimigos, combate, armaduras e cavalo | `inimigos/estudo` | estudo dos quatro vídeos aprovado por Felipe em 24/12, com desenho próprio; o Cavaleiro Errante teve a prévia aprovada em 24/12 e está no jogo e na `main` desde 24/12, com o sim dele (`previas/inimigos/LEIA.md`); Felipe ainda não disse se aprova a luta jogando. No mesmo dia ele mandou enviar tudo: vai ao GitHub **nesta branch**. Na `main` e no jogo, só com o sim dele a cada prévia |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
@@ -167,6 +167,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
 ## TODO, na ordem
 
 1. **Telas, fase 2: no jogo desde 22/12, já com as cidades redesenhadas.** Por ordem de Felipe, a vila antiga saiu da abertura.
+   - **Na branch `introducao/previa` (24/12):** a introdução toca enquanto o jogo monta e termina no lago, que segue em laço atrás do título e da criação, com o logo já dentro do vídeo e o menu em linha. O laço de seis climas e a brasa viva do logo saem.
    - **Como é agora:** carregamento, título e criação usam o Lago da Revelação em movimento (na `main` desde 23/12). As passagens usam as prévias novas de Aurelia, Ferrugal, Derradeira, Ukhumar e Salmoura.
    - **Lago na abertura (22/12, branch `interface/abertura-lago`):** fotos em `previas/abertura-lago/`.
      - Havia vídeo pronto (82 s, fora do repositório). Virou um laço de 59,5 s, com seis horas e climas que se fundem, sem relâmpago e sem som: `assets/telas/lago.mp4`, 23 MB. Como refazer: `ferramentas/lago/LEIA.md`.

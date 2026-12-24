@@ -46,6 +46,31 @@ Uma passada anterior, inteira e em tela cheia, perdeu 9 de 894 quadros do vídeo
 
 Não medido: celular de verdade (só a disposição em 844×390), controle na mão, e o tempo de abertura dentro do jogo. A prévia do lago levou 12,5 s para carregar depois da pedra; é o peso dela, não o do jogo.
 
+## No jogo
+
+Ligada ao jogo em 24/12/2026, com a ordem de Felipe ("Pode pôr"), só na branch `introducao/previa`. O aplicativo instalado não mudou e nada foi ao GitHub.
+
+- **Código:** `src/telas/intro.js`, incluído pelo `build.py` em `src/telas/carga.html`. O menu está em `src/v8/89k-titulo.js`.
+- **Ordem:** a introdução nasce primeiro; os dados e o código do jogo entram enquanto ela toca. A música manda no tempo e o vídeo a acompanha.
+- **Quando passa:** inteira na primeira abertura; depois, qualquer tecla, clique ou botão pula. Voltar ao título, recarregar ou pedir menos movimento ao Mac leva direto ao lago.
+- **Se o jogo ainda não montou ao pular:** o lago e o nome ficam na tela e o menu entra quando puder responder.
+- **Comandos, Configurações, Quem fez e criação:** o logo sai de trás do texto; ali entra uma foto do mesmo céu.
+- **Continuar, Novo jogo (depois da criação) e Sair:** passagem de pedra. Sair só existe no aplicativo.
+- **Volume:** segue o das Configurações.
+- **Som de foco:** na prévia era o granito de Iowa, autorizado só para ela. No jogo é um golpe de picareta na rocha, CC0, que o jogo já tinha.
+
+Medido em 24/12 no M1, em cópia separada, com outra conversa usando o Mac. São tempos para comparar entre si, não os de um Mac livre:
+
+| Montagem do jogo | Segundos, em rodízio |
+|---|---|
+| Versão de antes | 25,7 · 39,0 · 24,8 |
+| Com a introdução, primeira vez | 30,1 · 22,2 |
+| Com a introdução, pulando | 25,1 · 20,2 |
+
+A variação de uma passada para outra é maior que a diferença entre as versões: não há piora que se consiga medir. A introdução começa entre 0,7 e 1,6 s, e o som ficou a no máximo 4 ms da imagem. Falta medir com o Mac livre, conferir controle e mouse na mão, e ouvir no jogo.
+
+Conferido: primeira vez, pular, menu, Comandos, Configurações, Quem fez, criação, Novo jogo, salvar, voltar ao título, Continuar e Sair.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Música |
@@ -96,11 +121,7 @@ A heráldica saiu da sequência; `heraldica-aprovada.jpg` continua guardada.
 
 ## Tempo de abertura
 
-Pela medida de 22/12, com o Mac livre, o menu aparece em 11 a 12 s. O plano é a sequência tocar durante essa montagem:
-
-- **Primeira vez:** menu aos 17,5 s, uns 6 s depois de hoje.
-- **Pulando:** nenhum atraso previsto.
-- A montagem trava a página por instantes. Por isso os dois logos devem ir ao jogo como vídeo, igual ao lago. Isso ainda não foi medido.
+O menu espera a música chegar a ele (17,2 s) e o jogo montar, o que vier por último. Com o Mac livre o jogo monta em 11 a 12 s (medida de 22/12), então na primeira vez o menu deve vir perto dos 18 s, uns 6 s depois de antes. Pulando, vem quando o jogo monta, como antes.
 
 ## O tema
 

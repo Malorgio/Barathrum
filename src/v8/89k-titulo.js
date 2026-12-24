@@ -1,24 +1,21 @@
 /* ---------- TÍTULO, TELAS DO TÍTULO E PASSAGEM (telas, fase 2; prévia aprovada em 22/12/2026) ----------
-   Uma cena só: o lago do carregamento (src/telas/carga.html) continua atrás do título, e o nome e o
-   menu surgem. Sem caixa: o foco é uma faixa de luz. A tela velha (#title) continua no documento, escondida: os
+   Uma cena só: a introdução (src/telas/intro.js) termina no lago, com o nome já dentro do vídeo, e o
+   menu surge embaixo. Sem caixa: o foco é uma faixa de luz. A tela velha (#title) continua no documento, escondida: os
    botões dela ainda guardam o save, a criação e o começo do jogo, e o menu novo aperta esses botões. */
 {
-  /* a imagem do logo já veio na tela de carregamento: usa a mesma, sem guardar duas */{const l=document.querySelector('#cg .lg');if(l)V8_TELAS.logoBrasa=l.src;}
   const $=id=>document.getElementById(id),css=document.createElement('style');css.textContent=`
   :root{--fio:rgba(226,208,172,.42);--luz:rgba(236,205,150,.20)}
   body #title{display:none!important}
   #tt{position:fixed;inset:0;z-index:20;font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;-webkit-font-smoothing:antialiased;cursor:default;visibility:hidden;opacity:0;overflow:hidden;user-select:none;-webkit-user-select:none}
   body.v8tit #tt{visibility:visible;opacity:1}body.v8cria #tt{visibility:hidden}body.v8cria #tt *{visibility:hidden!important}
-  /* logo aprovado em 23/12/2026: ferro com brasa. Mesma moldura do ferro do carregamento (carga.html), para um continuar o outro sem pular */
-  #tt .nome{position:absolute;left:var(--lgx);top:var(--lgy);width:var(--lgw);margin:0;line-height:0;opacity:0;transition:opacity 2.2s .3s}#tt .nome img{position:relative;width:100%;height:auto;display:block;filter:brightness(1.28) contrast(1.06) drop-shadow(0 .1vh .25vh rgba(0,0,0,.9)) drop-shadow(0 .4vh 1.4vh rgba(0,0,0,.7))}
-  /* sombra larga e mole no céu, para o ferro não sumir quando o dia clareia */
-  #tt .nome::before{content:'';position:absolute;inset:-22% -14% -26% -10%;background:radial-gradient(ellipse 50% 50% at 50% 50%,rgba(6,5,7,.72),rgba(6,5,7,.46) 46%,transparent)}
-  #tt[data-t=titulo] .nome{opacity:1}
-  #tt .menu{position:absolute;left:7vw;bottom:9vh;width:min(27vw,52vh);opacity:0;visibility:hidden;transition:opacity 1.2s 1s,visibility 0s 1s}#tt[data-t=titulo] .menu{opacity:1;visibility:visible}
-  #tt.ja .nome,#tt.ja .menu{transition-duration:.45s;transition-delay:0s}
+  /* o menu em linha, na metade de baixo, como na introdução aprovada em 24/12/2026 */
+  #tt .menu{position:absolute;left:7vw;right:7vw;bottom:7vh;display:flex;justify-content:space-between;align-items:flex-start;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}#tt[data-t=titulo] .menu{opacity:1;visibility:visible;transition:opacity 1s}#tt.ja .menu{transition-duration:.45s!important}body.v8parte #tt .menu{opacity:0!important;pointer-events:none;transition:opacity .35s!important}
   #tt .i{position:relative;isolation:isolate;display:block;width:100%;border:0;background:none;color:#cbc2b0;text-align:left;font:400 2.75vh/1 Alegreya,serif;padding:1.35vh 0;cursor:pointer;outline:0;text-shadow:0 .1vh .3vh #000,0 0 .9vh rgba(0,0,0,.85),0 0 2vh rgba(0,0,0,.6);transition:color .18s}
   #tt .i::before{content:'';position:absolute;inset:0 -3vw 0 -5vw;pointer-events:none;background:linear-gradient(90deg,transparent,var(--luz) 24%,rgba(236,205,150,.09) 62%,transparent);opacity:0;transition:opacity .22s;z-index:-1}
   #tt .i::after{content:'';position:absolute;left:-5vw;right:-3vw;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--fio) 26%,transparent 88%);opacity:0;transition:opacity .22s}
+  #tt .menu .i{width:auto;text-align:center;white-space:nowrap;font-size:3.5vh;padding:1.3vh 1.2vw;color:#d6cdbc;text-shadow:0 .1vh .5vh #000,0 0 1.6vh rgba(0,0,0,.8)}#tt .menu .i::before,#tt .menu .i::after{left:-1.4vw;right:-1.4vw}
+  #tt .menu .i::before{background:radial-gradient(ellipse 50% 60% at 50% 55%,rgba(236,205,150,.26),transparent)}#tt .menu .i::after{background:linear-gradient(90deg,transparent,rgba(226,208,172,.45) 50%,transparent)}#tt .menu .i small{display:block;margin:.7vh 0 0;font-size:1.9vh}
+  @media (max-height:500px){#tt .menu{left:4vw;right:4vw}#tt .menu .i{font-size:max(3.5vh,15px)}#tt .menu .i small{font-size:max(1.9vh,10px)}}
   #tt .i.f{color:#fff6e2}#tt .i.f::before,#tt .i.f::after{opacity:1}
   #tt .i small{font:italic 400 1.95vh/1 Alegreya,serif;color:#b7ab95;margin-left:1.4vh;white-space:nowrap}
   #tt .tela{position:absolute;left:7vw;right:7vw;top:11vh;bottom:8vh;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s;display:flex;flex-direction:column}
@@ -46,21 +43,26 @@
   `;document.head.appendChild(css);
 
   /* ================= A TELA ================= */
-  const TT=document.createElement('div');TT.id='tt';TT.innerHTML='<h1 class="nome"><img alt="Barathrum" src="'+V8_TELAS.logoBrasa+'"></h1><nav class="menu" aria-label="Menu principal"></nav>'+
+  const TT=document.createElement('div');TT.id='tt';TT.innerHTML='<nav class="menu" aria-label="Menu principal"></nav>'+
     '<section class="tela comandos"><h1 class="h">Comandos</h1><div class="cols"></div><div class="pe"><b>Esc</b> volta</div></section>'+
     '<section class="tela config"><h1 class="h">Configurações</h1><div class="op"></div><div class="pe"><b>↑ ↓</b> escolhe &nbsp; <b>← →</b> muda &nbsp; <b>Esc</b> volta<i role="status"></i></div></section>'+
     '<section class="tela creditos"><h1 class="h">Quem fez</h1><div class="rolo"><div class="cr"></div></div><div class="pe"><b>Esc</b> volta</div></section>';
   document.body.appendChild(TT);const q=s=>TT.querySelector(s),velho=$('title'),est=q('.config .pe i');
   let tela='',ultimo=0,itens=[];
-  const naTela=()=>document.body.classList.contains('v8tit')&&!document.body.classList.contains('v8cria');
+  let indo=false;const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.body.classList.contains('v8cria');
   const foca=(i,rola=true)=>{if(!itens.length)return;i=(i+itens.length)%itens.length;itens.forEach((e,j)=>e.classList.toggle('f',j===i));itens[i].focus({preventScroll:true});if(rola)itens[i].scrollIntoView({block:'nearest'});if(tela==='titulo'){ultimo=i;if(newGameArmed&&itens[i].dataset.k!=='novo'){newGameArmed=false;refreshTitleSaveUI();}}};
+  /* foco mudado por quem joga, e não pela tela: soa */const move=(i,rola)=>{const a=qual();foca(i,rola);if(qual()!==a)INTRO.ui.foco();};
+  let mx=null,my=0,moveu=false;addEventListener('pointermove',e=>{moveu=mx!==null&&(e.screenX!==mx||e.screenY!==my);mx=e.screenX;my=e.screenY;},true);/* menu que nasce sob o mouse parado não rouba o foco */
   const qual=()=>itens.findIndex(e=>e.classList.contains('f'));
-  const botao=(pai,html,f,k='')=>{const e=document.createElement('button');e.className='i';e.dataset.k=k;e.tabIndex=-1;e.innerHTML=html;e.onpointermove=ev=>{if(ev.pointerType==='mouse'&&!e.classList.contains('f'))foca(itens.indexOf(e),false);};e.onclick=ev=>{foca(itens.indexOf(e),false);f(e,ev);};pai.append(e);return e;};
+  const botao=(pai,html,f,k='')=>{const e=document.createElement('button');e.className='i';e.dataset.k=k;e.tabIndex=-1;e.innerHTML=html;e.onpointermove=ev=>{if(ev.pointerType==='mouse'&&moveu&&!indo&&!e.classList.contains('f'))move(itens.indexOf(e),false);};e.onclick=ev=>{if(indo)return;foca(itens.indexOf(e),false);f(e,ev);};pai.append(e);return e;};
 
   function menu(){const m=q('.menu'),d=readSave();let i=qual();m.innerHTML='';itens=[];
-    if(d){let t='';try{t=V8.quandoSave(d);}catch(e){}const lugar=t.split('. ').pop().replace(/\.$/,''),dia=(t.match(/^Dia (\d+)/)||[])[1];itens.push(botao(m,'Continuar<small>'+lugar+(dia?', dia '+dia:'')+'</small>',()=>$('continueBtn').click(),'cont'));}
-    itens.push(botao(m,newGameArmed?'Apagar o save e recomeçar?':'Novo jogo',()=>{$('startBtn').click();if(!started&&!document.body.classList.contains('v8cria')){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},'novo'));
-    itens.push(botao(m,'Comandos',()=>abre('comandos')),botao(m,'Configurações',()=>abre('config')),botao(m,'Quem fez',()=>abre('creditos')));return i;}
+    if(d){let t='';try{t=V8.quandoSave(d);}catch(e){}const lugar=t.split('. ').pop().replace(/\.$/,''),dia=(t.match(/^Dia (\d+)/)||[])[1];itens.push(botao(m,'Continuar<small>'+lugar+(dia?', dia '+dia:'')+'</small>',()=>V8.parte(()=>$('continueBtn').click()),'cont'));}
+    itens.push(botao(m,newGameArmed?'Apagar o save e recomeçar?':'Novo jogo',()=>{INTRO.ui.confirma();$('startBtn').click();if(!started&&!document.body.classList.contains('v8cria')){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},'novo'));
+    itens.push(botao(m,'Comandos',()=>abre('comandos')),botao(m,'Configurações',()=>abre('config')),botao(m,'Quem fez',()=>abre('creditos')));
+    if(/Electron/.test(navigator.userAgent))itens.push(botao(m,'Sair',()=>V8.parte(()=>window.close(),true),'sair'));return i;}
+  /* a imagem se desfaz em pedra; a cena troca por trás dela e a pedra abre quando houver o que mostrar */
+  V8.parte=(f,fica)=>{if(indo)return;indo=true;document.body.classList.add('v8parte');INTRO.sai().then(()=>{f();if(fica)return;const cg=$('cg');if(cg)cg.classList.add('ja');const t0=performance.now(),ve=()=>{const c=$('cg');if(performance.now()-t0<9000&&!PS.classList.contains('on')&&c&&!c.classList.contains('some')){setTimeout(ve,60);return;}INTRO.chega();document.body.classList.remove('v8parte');};setTimeout(ve,60);});};
   const _rt=refreshTitleSaveUI;refreshTitleSaveUI=function(){_rt();if(tela==='titulo'){const i=menu();if(naTela())foca(i<0?0:Math.min(i,itens.length-1));}};
 
   const NCMD=['Movimento','Combate','Mundo','Câmera','Telas'];
@@ -73,7 +75,7 @@
     const ord=[acha('Volume'),acha('Qualidade'),['Sensibilidade da câmera','',()=>settings.sens,v=>applySettings({sens:v}),.4,1.8,.05,v=>Math.round(v*100)+' em 100'],['Inverter o eixo vertical','',()=>settings.invertY?1:0,v=>applySettings({invertY:!!v}),0,1,1],acha('Números de dano')];
     for(const a of L)if(!ord.includes(a))ord.push(a);
     for(const[n,,le,por,mi,ma,st,txt]of ord){const cont=(ma-mi)/st>5,f=txt||sn;const pinta=e=>{const v=+le();e.querySelector('.v').innerHTML=(cont?'<span class="tr"><i style="width:'+(v-mi)/(ma-mi)*100+'%"></i></span>':'')+'<u>'+f(v)+'</u>';};
-      const poe=(e,v)=>{por(+Math.min(ma,Math.max(mi,v)).toFixed(4));persistSettings();V8.cmdGrava&&V8.cmdGrava();V8.aplicaHud();pinta(e);};
+      const poe=(e,v)=>{por(+Math.min(ma,Math.max(mi,v)).toFixed(4));persistSettings();V8.cmdGrava&&V8.cmdGrava();V8.aplicaHud();INTRO.volume(settings.volume);pinta(e);};
       const e=botao(op,'<span>'+n+'</span><span class="v"></span>',(e,ev)=>{const t=ev.target.closest&&ev.target.closest('.tr');if(t&&ev.clientX){const r=t.getBoundingClientRect();poe(e,mi+Math.round((ev.clientX-r.left)/r.width*(ma-mi)/st)*st);}else if(!cont)poe(e,le()>=ma?mi:+le()+st);});
       e._muda=d=>poe(e,cont?+le()+d*st*(st<.1&&ma-mi<=1?1:st===1?1:1):+le()+d*st>ma?mi:+le()+d*st<mi?ma:+le()+d*st);pinta(e);itens.push(e);}
     const diz=()=>setTimeout(()=>{est.textContent=$('saveMsg').textContent;},60);
@@ -86,19 +88,20 @@
   let cy=0,ct=0,roda=0;const rola=t=>{if(tela!=='creditos'){roda=0;return;}const dt=Math.min(.05,(t-ct)/1000);ct=t;const e=q('.cr'),H=e.parentNode.clientHeight;cy+=dt*innerHeight*.045;if(cy>e.offsetHeight-H*.3)cy=-H*.6;if(cy<-H*.6)cy=-H*.6;e.style.transform='translateY('+-cy+'px)';requestAnimationFrame(rola);};
   q('.rolo').addEventListener('wheel',e=>{cy+=e.deltaY;},{passive:true});
 
-  function abre(t){tela=TT.dataset.t=t;const sub=t!=='titulo';document.body.classList.toggle('v8sub',sub);if(t!=='titulo')TT.classList.add('ja');
+  function abre(t){if(tela)t==='titulo'?INTRO.ui.volta():INTRO.ui.confirma();tela=TT.dataset.t=t;const sub=t!=='titulo';document.body.classList.toggle('v8sub',sub);if(t!=='titulo')TT.classList.add('ja');
     if(t==='titulo'){menu();foca(ultimo);}else if(t==='comandos'){itens=[];comandos();}else if(t==='config'){config();foca(0);}else{itens=[];cy=0;if(!roda){roda=1;ct=performance.now();requestAnimationFrame(rola);}}}
   V8.telaTitulo={abre,get tela(){return tela;}};
 
   addEventListener('keydown',e=>{if(started||!naTela())return;const k=e.code;let fez=true;
     if(k==='Escape'){if(tela!=='titulo')abre('titulo');}
-    else if(k==='ArrowDown'||k==='ArrowUp'){const d=k==='ArrowDown'?1:-1;if(tela==='creditos')cy+=d*innerHeight*.08;else foca(qual()+d);}
-    else if((k==='ArrowLeft'||k==='ArrowRight')&&tela==='config'){const i=itens[qual()];if(i&&i._muda)i._muda(k==='ArrowRight'?1:-1);}
+    else if(k==='ArrowDown'||k==='ArrowUp'){const d=k==='ArrowDown'?1:-1;if(tela==='creditos')cy+=d*innerHeight*.08;else move(qual()+d);}
+    else if((k==='ArrowLeft'||k==='ArrowRight')&&tela==='titulo')move(qual()+(k==='ArrowRight'?1:-1));
+    else if((k==='ArrowLeft'||k==='ArrowRight')&&tela==='config'){const i=itens[qual()];if(i&&i._muda){i._muda(k==='ArrowRight'?1:-1);INTRO.ui.foco();}}
     else if((k==='Enter'||k==='NumpadEnter'||k==='Space')&&!e.repeat){const i=itens[qual()];if(i)i.click();}
     else if(!/^Arrow|^Tab$/.test(k))fez=false;
     if(fez){e.preventDefault();e.stopImmediatePropagation();}},true);
   /* controle: setas e A já chegam pelo foco; aqui, o que é próprio desta tela */
-  V8.padTitulo=(s,volta)=>{if(!naTela())return false;if(volta){if(tela!=='titulo')abre('titulo');return true;}if(s[1]){if(tela==='creditos')cy+=s[1]*innerHeight*.08;else foca(qual()+s[1]);}else{const i=itens[qual()];if(i&&i._muda)i._muda(s[0]);}return true;};
+  V8.padTitulo=(s,volta)=>{if(!naTela())return false;if(volta){if(tela!=='titulo')abre('titulo');return true;}if(s[1]){if(tela==='creditos')cy+=s[1]*innerHeight*.08;else move(qual()+s[1]);}else if(s[0]&&tela==='titulo')move(qual()+s[0]);else{const i=itens[qual()];if(i&&i._muda){i._muda(s[0]);if(s[0])INTRO.ui.foco();}}return true;};
 
   /* ================= A CENA ATRÁS =================
      É o laço do lago (#cg, em src/telas/carga.html). O mundo não anda nem é desenhado
@@ -120,8 +123,8 @@
       else if(V8.rotina.mapeiaUm(12)){renderer.shadowMap.needsUpdate=true;__carga.ensaio=[performance.now()-t0|0,L.length];return;}
       setTimeout(passo,16);};passo();}
   const _as=applySave;applySave=function(...a){devolve();const r=_as(...a);/* o save acorda dentro de uma cidade que ainda não foi montada: entra pela passagem */if((V8.obras||[]).some(o=>(o.zona||'vila')===player.zone&&!o.pronta()&&o.perto(player.pos.x,player.pos.z)))teleport(player.zone,player.pos.x,player.pos.z,player.yaw,true);return r;};const _bg=beginGame;beginGame=function(...a){devolve();return _bg(...a);};
-  const troca=()=>{const on=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto';document.body.classList.toggle('v8tit',on);if(on)__carga.fundo=true;if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
-  new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
+  const troca=()=>{const ha=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto',on=ha&&INTRO.menu;document.body.classList.toggle('v8tit',on);if(ha)__carga.fundo=true;/* o jogo pode estar pronto antes de a introdução chegar ao menu */if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
+  new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);INTRO.avisa(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
   /* a criação fechou sem começar: o foco volta para o menu */
   {let era=false;new MutationObserver(()=>{const c=document.body.classList.contains('v8cria');if(era&&!c&&naTela())setTimeout(()=>{if(naTela()){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},30);era=c;}).observe(document.body,{attributes:true,attributeFilter:['class']});}
 
