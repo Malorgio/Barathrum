@@ -309,5 +309,5 @@ Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma
 
 Decisões de Felipe em 23/12/2026, repassadas pela conversa principal ("Baixe o sino, barcos por canal, rapa de carroça sim"):
 - **Barcos até Salmoura:** por canal, não sobre toras. Prévia antes do jogo. O corte passa por terreno da sessão da ilha e chega à água de Salmoura.
-- **Rampa de carroça entre o primeiro e o segundo terraço:** entra. Prévia antes do jogo.
+- **Rampa de carroça entre o primeiro e o segundo terraço:** entra. Prévia antes do jogo. **Traçado proposto, medido na planta, ainda sem desenho:** sai da ponta leste do primeiro terraço em (X 131, recuo 42), a 6,9 m; passa por (141, 40), (155, 36,5), (169, 37) e (176, 38), a 13,2 m; encontra a estrada perto de (184, 40), a cerca de 15 m, e ela já leva ao segundo terraço. Sobe uns 14%, segue a encosta acima do estaleiro e quase não corta o morro. Molde: `rampa` e `RAMPA` em `concept/planta.js`, `naRampa` em `colisao.js`. Falta conferir a serraria e o canal do moinho, que terminam em X 132.
 - **Sino:** "Semantron at Mount Athos", de vas_mous, Freesound 669805, CC0 conferida na página em 23/12, mp3 de 1,1 MB e 73 s. Ainda não baixado. Os outros sons pedem novo sim.
