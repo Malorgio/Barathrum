@@ -65053,6 +65053,14 @@ const V8={
   for(const[id,x,z]of[['moleiro',15,-15],['ferreiro',21,4],['vazia',-13,17],['taverna',31,24],['cabana',-8,27]]){const c=CASAS.find(q=>q.x===x&&q.z===z&&!q.id);if(c){c.id=id;c.aberta=1;c.antiga=1;if(id==='taverna'||id==='cabana')c.sempre=1;/* taverna e cabana não trancam no sino */}}
 }
 </script>
+<script type="text/plain" data-p="15c-aldermere-casas">/* ---------- V8.15c — AS CASAS DE ALDERMERE NO LUGAR NOVO ---------- GERADO por ferramentas/aldermere.py
+   Só com ?aldermere=nova. Interior, morador e porta nascem da posição da casa: mudando aqui, cedo, tudo vai junto.
+   [nome, x e z de antes, x, z, giro, largura, fundo, piso] */
+if(/[?&]aldermere=nova/.test(location.search)){
+  for(const[n,ax,az,x,z,ry,w,d,y]of [["sobrado",-21.5,-37.5,13.9,-14.7,-0.08,9.6,7.2,1.026],["taverna",31,24,12.9,21.4,3.562,11,8,0.132],["lavadeira",40.4,-1.6,38.398,-14.209,-1.145,7.587,7.34,1.626],["curtume",43.4,-13,44.205,-19.079,-2.688,6.686,6.2,1.295],["borda",-47,-2.6,-46.534,-16.331,2.484,7.414,7.749,-0.254],["lenhador",-32,48.5,-25.242,37.521,2.735,6.797,7.32,-0.263],["borda",43.6,20.6,42.583,18.61,-2.792,7.731,7.657,2.189],["aprendizes",-47,-11,-16.251,-20.822,-2.496,6.742,8.141,1.336],["padaria",-30.5,-35.5,-6.578,-10.017,0.626,6.788,6.2,0.272],["cervejaria",13,33.4,12.638,35.139,-1.088,6.4,7.835,-0.303],["pescador",14.6,41.5,11.646,45.771,-2.174,6.883,7.647,-0.877],["sineiro",21,-30.5,22.681,-29.485,-0.671,6.4,7.333,1.34],["ferreiro",21,4,25.298,4.351,-2.97,7.363,5,1.019],["coveiro",-37.6,20,-24.497,-26.427,1.034,5.4,5,0.736],["ervas",29.6,4,34.446,2.774,-2.506,6.473,8.181,1.301],["moleiro",15,-15,16.941,-21.938,2.514,6.4,5,1.361],["cabana",-8,27,-4.139,26.751,0.59,7.14,5,0.2],["vazia",-13,17,-9.262,12.943,2.243,6.4,7.925,-0.501],["guarita",11,54.6,11,54.6,-1.5,4.8,4.8,-1.445],["guarita",24.4,-40.6,24.6,-40.6,-1.3,4.8,4.8,0.017]]){const c=CASAS.find(q=>abs2(q.x-ax)&&abs2(q.z-az));function abs2(v){return Math.abs(v)<.01;}if(!c){console.warn('Aldermere: casa sem par',n);continue;}
+    const v=CASAS_NOVAS.find(q=>q[1]===c.x&&q[2]===c.z);if(v){v[1]=x;v[2]=z;v[3]=ry;v[4]=w;v[5]=d;}Object.assign(c,{x,z,ry,w,d,h:Math.min(c.h,2.85),FLn:y,movida:[ax,az]});}
+}
+</script>
 <script type="text/plain" data-p="16-dentes">/* ---------- V8.29 — OS DENTES BRANCOS ----------
    O horizonte deixa de ser um ruído só dando a volta. Cada pico tem nome, lugar e forma:
    o ombro largo do Covil, o espigão do Dente do Ferreiro, a sela do Colo da Forja, a Viúva
@@ -73138,6 +73146,9 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   {const P=[],I=[],v=V(0,0,0);for(const[g,m]of SOMB){const b=P.length/3,p=g.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);P.push(v.x,v.y,v.z);}for(const i of g.index.array)I.push(b+i);}
    const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setIndex(I);const o=new T3.Mesh(g,new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:T3.DoubleSide}));o.castShadow=true;o.userData.keep=true;o.userData.tag='sombraCasas';V8.sombraCasas=o;scene.add(o);}
 }
+</script>
+<script type="text/plain" data-p="88b1-aldermere-piso">/* GERADO por ferramentas/aldermere.py: o piso das casas mudadas é o da cidade nova, não o da encosta antiga. */
+for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
 </script>
 <script type="text/plain" data-p="88c-salmoura">/* ---------- V8.43b — SALMOURA, A DO SAL: A OBRA ----------
    A cidade aprovada (previas/salmoura), guardada como formas únicas e listas de cópias, em três níveis de
@@ -82589,17 +82600,19 @@ if(/[?&]aldermere=nova/.test(location.search)){
   const alt=(x,z)=>{const a=x-GX,b=z-GZ,i=a|0,j=b|0,f=a-i,g=b-j,k=j*125+i;return((HC[k]*(1-f)+HC[k+1]*f)*(1-g)+(HC[k+125]*(1-f)+HC[k+126]*f)*g)/100;};
   {const g0=groundH;groundH=(x,z)=>{if(!HC||!na(x,z))return g0(x,z);const k=ss(4,-2,D(x,z));return k<=0?g0(x,z):k>=1?alt(x,z):alt(x,z)*k+g0(x,z)*(1-k);};}
   const sd=AL.sd=(x,z)=>{if(!SD||!na(x,z))return 1.2;const a=(x-GX)/CE-.5,b=(z-GZ)/CE-.5,i=a|0,j=b|0,f=a-i,g=b-j,k=j*GW+i;return((SD[k]*(1-f)+SD[k+1]*f)*(1-g)+(SD[k+GW]*(1-f)+SD[k+GW+1]*f)*g-128)/100;};
+  /* dentro da casa manda o interior de sempre (88f): parede, móvel, piso e porta */
+  const emCasa=(x,z,f)=>V8.casas.some(c=>{if(!c.id||!c.aberta)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);return abs(a*co-b*si)<c.w/2+f&&abs(a*si+b*co)<c.d/2+f;});AL.emCasa=emCasa;
   const bate=(pos,r)=>{let x=pos.x,z=pos.z,m=0;const q=Math.min(r,.40);for(let k=0;k<5;k++){const d=sd(x,z);if(d>=q)break;const e=.2;let a=sd(x+e,z)-sd(x-e,z),b=sd(x,z+e)-sd(x,z-e),l=hyp(a,b);if(l<.02){a=0;b=l=1;}x+=a/l*(q-d);z+=b/l*(q-d);m=1;}if(m){pos.x=x;pos.z=z;}};
-  {const c=collide;collide=function(pos,r,zone='vila'){if(zone==='vila'&&SD&&D(pos.x,pos.z)<1)return bate(pos,r);c(pos,r,zone);};}
-  {const p=pisoH;pisoH=(x,z)=>PS&&na(x,z)&&D(x,z)<1?groundH(x,z)+PS[cel(x,z)]/100:p(x,z);}
-  {const c=V8.casasBatem;V8.casasBatem=(x,y,z)=>PS&&D(x,z)<1?na(x,z)&&sd(x,z)<-.05&&y<groundH(x,z)+TP[cel(x,z)]*.5+.15:!!(c&&c(x,y,z));}
+  {const c=collide;collide=function(pos,r,zone='vila'){if(zone==='vila'&&SD&&D(pos.x,pos.z)<1&&!emCasa(pos.x,pos.z,.05))return bate(pos,r);c(pos,r,zone);};}
+  {const p=pisoH;pisoH=(x,z)=>PS&&na(x,z)&&D(x,z)<1&&!emCasa(x,z,.05)?groundH(x,z)+PS[cel(x,z)]/100:p(x,z);}
+  {const c=V8.casasBatem;V8.casasBatem=(x,y,z)=>PS&&D(x,z)<1&&!emCasa(x,z,.05)?na(x,z)&&sd(x,z)<-.05&&y<groundH(x,z)+TP[cel(x,z)]*.5+.15:!!(c&&c(x,y,z));}
   {const c=V8.semCapim;V8.semCapim=(x,z)=>!!HC&&D(x,z)<0||!!(c&&c(x,z));}
   /* o chão desenhado do jogo desce sob o da cidade */
   const afunda=()=>scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.tag!=='chao')return;const p=o.geometry.attributes.position,e=o.matrixWorld.elements;let m=0;for(let i=0;i<p.count;i++){const x=p.getX(i)+e[12],z=p.getZ(i)+e[14],k=ss(-1.5,-5,D(x,z));if(k>0){p.setY(i,Math.min(p.getY(i),alt(x,z)-e[13])-.9*k);m=1;}}if(m)p.needsUpdate=true;});
   let O=null,fase=0;const lc=new T3.Vector3(),olho=new T3.Vector3(1e9,0,0),dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
   const DET=AL.DET={perto:18,meio:50},detalhe=p=>{for(const o of O.L){const d=o.userData,lg=dq(p,[(Math.floor(d.c[0]/32)+.5)*32,(Math.floor(d.c[1]/32)+.5)*32],16)>DET.meio;o.visible=d.lod===3?lg:!lg&&(d.lod===0)===(dq(p,d.c,8)<DET.perto);}};
   /* a vila antiga some do desenho: etiquetas de 88b, 89 e 89d */
-  const VELHA=new Set(['casa','casas','sombraCasas','vilaDentro','vila','stCuthbert','trigo','couve','arada','lama','a Igreja de St. Cuthbert']),velhos=[];AL.esconde=()=>{const c=new T3.Vector3();scene.traverse(o=>{if(!(VELHA.has(o.userData.tag)||VELHA.has(o.name)))return;if(o.isMesh&&!o.isInstancedMesh){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();c.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);}else c.setFromMatrixPosition(o.matrixWorld);if(hyp(c.x,c.z+20)<170)velhos.push(o);});for(const o of velhos)o.visible=false;return velhos.length;};
+  const VELHA=new Set(['casas','sombraCasas','vila','stCuthbert','trigo','couve','arada','lama','a Igreja de St. Cuthbert']),velhos=[];AL.esconde=()=>{const c=new T3.Vector3();scene.traverse(o=>{if(!(VELHA.has(o.userData.tag)||VELHA.has(o.name)))return;if(o.isMesh&&!o.isInstancedMesh){if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();c.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);}else c.setFromMatrixPosition(o.matrixWorld);if(hyp(c.x,c.z+20)<170)velhos.push(o);});for(const o of velhos)o.visible=false;return velhos.length;};
   AL.monta=()=>{if(fase)return AL.pronta;fase=1;return AL.pronta=(async()=>{const t0=performance.now(),A=await __pacote('aldermere');await materiais(A);{const g=await desgz(A.grade),n=GW*GH;SD=g.subarray(0,n);PS=g.subarray(n,2*n);TP=g.subarray(2*n,3*n);HC=new Int16Array((await desgz(A.chao)).buffer);}O=await FE.abre(A.obra,M,raiz);for(const o of O.L){o.castShadow=o.userData.lod===1&&!['agua','chama','brasa','folha'].includes(o.name);}
     try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}AL.esconde();afunda();raiz.visible=true;AL.ms=performance.now()-t0;V8.aldermerePronta=1;})().catch(e=>{console.error('Aldermere',e);AL.erro=String(e&&e.stack||e);});};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x,z+20)<300,monta:()=>AL.monta(),pronta:()=>!!V8.aldermerePronta||!!AL.erro});

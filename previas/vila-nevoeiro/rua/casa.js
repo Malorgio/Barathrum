@@ -18,13 +18,13 @@ export const casa=(c)=>{/* casa de fundo: mesma forma, caixa sem quina quebrada 
   /* térreo de pedra: a parede tem espessura e o vão é vão */
   const pv=-W/4,vj=[[W*.22,1.05,tav?2.1:1.15,1.15]];if(W>6.8)vj[0][0]=W*.18;if(tav)vj.push([W*.02,1.05,1.2,1.15]);
   const frente=ret(-W/2,W/2,0,PE);const po=ret(pv-.58,pv+.58,.0,2.22);frente.holes.push(po);for(const[x,y,w,h]of vj)frente.holes.push(ret(x-w/2,x+w/2,y,y+h));
-  const pedra=antiga?M.silharU:c.k%4===2?M.rebocoU:M.entulhoU,tp=r_(.86,1.1),tomT=[tp,tp*r_(.96,1),tp*r_(.9,1)];add(pedra,extr(frente,.42),m4(0,0,D/2-.21),tomT);for(const s of[-1,1])add(pedra,bloco(.42,PE,D-.84,.02),m4(s*(W/2-.21),PE/2,0),tomT);add(pedra,bloco(W,PE,.42,.02),m4(0,PE/2,-D/2+.21));
+  const pedra=antiga?M.silharU:c.k%4===2?M.rebocoU:M.entulhoU,tp=r_(.86,1.1),tomT=[tp,tp*r_(.96,1),tp*r_(.9,1)];/* casa que abre no jogo: casca fina, o interior vem por dentro */const g=c.abre?.09:.42;add(pedra,extr(frente,g),m4(0,0,D/2-g/2),tomT);for(const s of[-1,1])add(pedra,bloco(g,PE,D-g*2,.02),m4(s*(W/2-g/2),PE/2,0),tomT);add(pedra,bloco(W,PE,g,.02),m4(0,PE/2,-D/2+g/2));
   for(const s of[-1,1])for(let j=0;j<7;j++)add(M.silharU,bloco(j%2?.62:.38,.40,j%2?.38:.62,.03),m4(s*(W/2-(j%2?.27:.15)),.22+j*.42,D/2-(j%2?.15:.27)),r_(.85,1.2));
   /* porta: tábuas, travessas, dobradiça de ferro, verga e soleira gasta */
-  for(let i=0;i<5;i++)add(M.madeira,uvMad(bloco(.215,2.14,.06,.01)),m4(pv-.46+i*.23,1.08,D/2-.26+r_(-.006,.006)),r_(.6,.95));
-  for(const y of[.45,1.65]){add(M.ferro,bloco(.92,.07,.03,.008),m4(pv-.06,y,D/2-.215));add(M.ferro,bloco(.14,.16,.035,.02),m4(pv+.42,y,D/2-.214));}add(M.ferro,new THREE.TorusGeometry(.07,.014,5,12),m4(pv+.36,1.08,D/2-.2));
+  if(!c.abre)for(let i=0;i<5;i++)add(M.madeira,uvMad(bloco(.215,2.14,.06,.01)),m4(pv-.46+i*.23,1.08,D/2-.26+r_(-.006,.006)),r_(.6,.95));
+  if(!c.abre){for(const y of[.45,1.65]){add(M.ferro,bloco(.92,.07,.03,.008),m4(pv-.06,y,D/2-.215));add(M.ferro,bloco(.14,.16,.035,.02),m4(pv+.42,y,D/2-.214));}add(M.ferro,new THREE.TorusGeometry(.07,.014,5,12),m4(pv+.36,1.08,D/2-.2));}
   add(M.madeira,uvMad(bloco(1.62,.26,.30,.03)),m4(pv,2.34,D/2-.06,0,0,r_(-.02,.02)),.8);add(M.megalito,bloco(1.5,.20,.62,.05),m4(pv,-.03,D/2+.12),.85);
-  const janela=(x,y,w,h,z,pedraS)=>{const ac=R()<luz,g=new THREE.PlaneGeometry(w,h);add(ac?M.vidroU:M.vidroEU,g,m4(x,y+h/2,z-.14),ac?r_(.6,1.1):.8);for(const s of[-1,1])pau(V(x+s*w/2,y-.04,z-.05),V(x+s*w/2,y+h+.04,z-.05),.10,.14);pau(V(x-w/2-.1,y+h,z-.04),V(x+w/2+.1,y+h,z-.04),.12,.17);
+  const janela=(x,y,w,h,z,pedraS)=>{const ac=R()<luz,g=new THREE.PlaneGeometry(w,h);add(ac?M.vidroU:M.vidroEU,g,m4(x,y+h/2,z-(c.abre?.05:.14)),ac?r_(.6,1.1):.8);for(const s of[-1,1])pau(V(x+s*w/2,y-.04,z-.05),V(x+s*w/2,y+h+.04,z-.05),.10,.14);pau(V(x-w/2-.1,y+h,z-.04),V(x+w/2+.1,y+h,z-.04),.12,.17);
     const n=Math.max(1,Math.round(w/.55)-1);for(let i=1;i<=n;i++)pau(V(x-w/2+w*i/(n+1),y,z-.09),V(x-w/2+w*i/(n+1),y+h,z-.09),.065,.08);if(pedraS)add(M.silharU,bloco(w+.36,.14,.42,.03),m4(x,y-.06,z+.02),.9);else pau(V(x-w/2-.14,y-.03,z+.02),V(x+w/2+.14,y-.03,z+.02),.11,.20);if(ac&&R()<.5)LUZES.push([c,x,y+h/2,z+.3,.5]);};
   for(const[x,y,w,h]of vj)janela(x,y,w,h,D/2-.08,1);
   /* andares de enxaimel */
