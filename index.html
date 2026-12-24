@@ -71008,7 +71008,7 @@ const V8dom=[];
     if(v.p==='nico'){if(h>=22.5||h<4){const i=Math.floor(h*60/26)%ALVOS.length;return{x:ALVOS[i][0],z:ALVOS[i][1],mode:'espreita'};}return s;}
     if(v.p==='quim'&&(h>=21||h<.6)){const i=Math.floor(h*60/16)%3;return{x:[23.5,15,6][i],z:[15,11,12][i],mode:'bebado'};}
     if(v.p==='elias'&&(h>=23.2||h<.6))return s;if(v.p==='otavio'&&weather.cur.storm<.5)return s;if(v.p==='bento'&&h>=4&&h<5.2)return s;
-    const fecha=trancada()&&!((v.fer||v.sel||v.der||v.ukh||v.hra)&&s.mode==='trabalho')||weather.cur.storm>.5||nevoaFecha()&&(h>=17.5||h<6.5);
+    const fecha=trancada()&&!((v.fer||v.sel||v.der||v.ukh||v.hra||v.nev)&&s.mode==='trabalho')||weather.cur.storm>.5||nevoaFecha()&&(h>=17.5||h<6.5);
     if(fecha&&s.mode!=='recolhido'){const z=p&&p.z&&p.z[p.z.length-1];s=z&&z[3]==='recolhido'?{x:z[1],z:z[2],mode:'recolhido'}:{x:v.home.x,z:v.home.z,mode:'recolhido'};}
     if(s.mode==='recolhido'){const a=ABRIGO[v.p],q=a?null:portaDe(s.x,s.z);if(q)s={x:q.x,z:q.z,mode:'recolhido',porta:q};}
     return s;};
@@ -71030,7 +71030,7 @@ const V8dom=[];
   let vez=0,horaA=null,salto=0;const ST=V8.rotinaSt={rotas:0,presos:0,saltos:0,falhas:0};
   const entra=(v,s)=>{if(v.dentro)return;v.dentro=true;v.porta=s.porta||null;if(v.porta){v.porta.c.gente.push(v);if(hyp(player.pos.x-v.pos.x,player.pos.z-v.pos.z)<26)V8.som('tabua',v.pos.x,v.pos.z,{v:.4,rate:.7,ref:4,legenda:trancada()?'uma tranca corre':null});}};
   const sai=v=>{if(!v.dentro)return;v.dentro=false;if(v.porta){const L=v.porta.c.gente,i=L.indexOf(v);if(i>=0)L.splice(i,1);v.pos.x=v.porta.x;v.pos.z=v.porta.z;v.porta=null;}v.pos.y=0;v.rt=null;};
-  V8.guia=function(v,dt,dist){const m=v.mv||(v.mv={t:R()*.4,esp:0,lado:R()<.5?1:-1,foco:0,focoT:0}),px=v.pos.x,pz=v.pos.z;if(!pronto)mapeia();if(v.sal&&V8.geloSal&&V8.geloSal(v,dist))return 0;if(v.sel&&V8.geloSel&&V8.geloSel(v,dist))return 0;if(v.der&&V8.geloDer&&V8.geloDer(v,dist))return 0;if(v.ukh&&V8.geloUkh&&V8.geloUkh(v,dist))return 0;if(v.hra&&V8.geloHra&&V8.geloHra(v,dist))return 0;if(v.fer&&V8.geloFer&&V8.geloFer(v,dist))return 0;
+  V8.guia=function(v,dt,dist){const m=v.mv||(v.mv={t:R()*.4,esp:0,lado:R()<.5?1:-1,foco:0,focoT:0}),px=v.pos.x,pz=v.pos.z;if(!pronto)mapeia();if(v.sal&&V8.geloSal&&V8.geloSal(v,dist))return 0;if(v.sel&&V8.geloSel&&V8.geloSel(v,dist))return 0;if(v.der&&V8.geloDer&&V8.geloDer(v,dist))return 0;if(v.ukh&&V8.geloUkh&&V8.geloUkh(v,dist))return 0;if(v.hra&&V8.geloHra&&V8.geloHra(v,dist))return 0;if(v.fer&&V8.geloFer&&V8.geloFer(v,dist))return 0;if(v.nev&&V8.geloNev&&V8.geloNev(v,dist))return 0;
     m.t-=dt;if(m.t<=0||!v.sc&&!v.livreK){m.t=dist<30?.35+R()*.15:1+R()*.4;const s=chega(villagerSchedule(v));v.livreK=!s&&v.isKid;if(v.isKid){v.guiado=!!s;if(!s){sai(v);v.sc=null;v.schedMode='brinca';return 0;}}
       if(s){if(v.dentro&&s.mode!=='recolhido')sai(v);const n=v.sc;if(!n||hyp(n.x-s.x,n.z-s.z)>.6||n.mode!==s.mode){v.rt=null;m.esp=n&&dist<50?R()*5:0;m.ch=0;m.fal=0;}v.sc=s;v.schedMode=s.mode;}else{v.sc={x:v.home.x,z:v.home.z,mode:'posto'};v.schedMode='posto';}
       if(salto>0&&!v.dentro){v.pos.x=v.sc.x+(R()-.5);v.pos.z=v.sc.z+(R()-.5);collide(v.pos,.36,'vila');v.rt=null;m.esp=0;}}
@@ -71045,7 +71045,7 @@ const V8dom=[];
       if(!m.ch){m.ch=1;m.foco=v.yaw;m.focoT=0;}v.rt=null;v.parado=true;m.prT=0;descansa(v,m,dt,s);return 0;}
     m.ch=0;v.parado=false;v.olhaC=(v.olhaC??0)-dt;if(v.olhaT>0)v.olhaT-=dt;else if(dist<7)V8.repara(v,0);
     if(m.esp>0){m.esp-=dt;return 0;}
-    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:v.fer?V8.rotaFer:v.sel?V8.rotaSel:v.der?V8.rotaDer:v.ukh?V8.rotaUkh:v.hra?V8.rotaHra:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;if(ST.log)ST.log.push(['falha',v.p||'kid',+px.toFixed(1),+pz.toFixed(1),+tx.toFixed(1),+tz.toFixed(1)]);m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
+    if(!v.rt){if(vez>0){return 0;}vez=1;ST.rotas++;v.rt=(v.sal?V8.rotaSal:v.fer?V8.rotaFer:v.sel?V8.rotaSel:v.der?V8.rotaDer:v.ukh?V8.rotaUkh:v.hra?V8.rotaHra:v.nev?V8.rotaNev:rota)(px,pz,tx,tz,m.ev);m.i=0;m.ev=null;if(!v.rt){ST.falhas++;if(ST.log)ST.log.push(['falha',v.p||'kid',+px.toFixed(1),+pz.toFixed(1),+tx.toFixed(1),+tz.toFixed(1)]);m.esp=3+R()*4;m.fal=(m.fal||0)+1;if(m.fal>2&&!vista(px,pz)&&!vista(tx,tz)){v.pos.x=tx;v.pos.z=tz;collide(v.pos,.36,'vila');ST.saltos++;m.fal=0;}return 0;}}
     /* dá passagem: quem vem de frente desvia para a direita */
     let w=v.rt[m.i];while(w&&hyp(w[0]-px,w[1]-pz)<.55&&m.i<v.rt.length-1)w=v.rt[++m.i];if(!w){v.rt=null;return 0;}let a=Math.atan2(w[0]-px,w[1]-pz);if(m.i===v.rt.length-1&&hyp(w[0]-px,w[1]-pz)<.6)a=Math.atan2(tx-px,tz-pz);
     if((m.vT=(m.vT||0)-dt)<0){m.vT=.18;m.des=0;for(const q of villagers){if(q===v||q.dead||q.dentro)continue;const ex=q.pos.x-px,ez=q.pos.z-pz;if(ex*ex+ez*ez<1.5&&Math.abs(dif(Math.atan2(ex,ez),a))<.9){m.des=q.parado?.95*m.lado:.8;break;}}if(dist<1.3&&Math.abs(dif(Math.atan2(player.pos.x-px,player.pos.z-pz),a))<.9)m.des=.95*m.lado;}
@@ -77374,6 +77374,15 @@ const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,
     [[a,0,1],[b,T.n-1,-1]].forEach(([q,i0,s])=>{if(!q)return;const k=i0+s*2,x=T.X[k],z=T.Z[k],dx=T.X[k+s*2]-x,dz=T.Z[k+s*2]-z,l=hyp(dx,dz),ux=dx/l,uz=dz/l;let m=1e9,P=null;
       for(const d of[3.6,-3.6,4.6,-4.6]){const X=x-uz*d,Z=z+ux*d,e=Math.abs(groundH(X,Z)-groundH(x,z))+(dV(X,Z)<3.2?50:0)+Math.abs(d)*.05;if(e<m){m=e;P=[X,Z];}}
       const pr=[{nome:q[0],para:[ux,uz]}];if(q[1])pr.push({nome:q[1],para:[-ux,-uz]});V8.placa(P[0],P[1],pr,{ry:Math.atan2(ux,uz)});});}
+  /* a Vila do Nevoeiro: nas duas entradas, na boca da Descida do Ferro e no pé da ladeira do mosteiro */
+  const N=V8.nevoeiro;if(N&&N.P){const Q=N.P,[ox,,oz]=N.O,ruas=[Q.ESTRADA,Q.FERRO,Q.LADEIRA],V='Vila do Nevoeiro',norm=(a,b)=>{const l=hyp(b[0]-a[0],b[1]-a[1])||1;return[(b[0]-a[0])/l,(b[1]-a[1])/l];};
+    const poe=(x,z,br)=>{let m=1e9,P=null;for(let a=0;a<16;a++)for(const d of[3.4,4.2,5,6]){const X=x+Math.sin(a*.3927)*d,Z=z+Math.cos(a*.3927)*d,r=Math.min(...ruas.map(l=>Q.dLinha(l,X,Z)[0]));if(r<3||N.casa(X,Z,1.4)||(N.arv||[]).some(t=>hyp(t[0]-X,t[1]-Z)<2))continue;const e=d+Math.abs(groundH(X+ox,Z+oz)-groundH(x+ox,z+oz));if(e<m){m=e;P=[X,Z];}}
+      if(!P)return console.warn('placa sem lugar',br[0].nome);V8.placa(P[0]+ox,P[1]+oz,br,{ry:Math.atan2(br[0].para[0],br[0].para[1])});};
+    const E=Q.ESTRADA,o=norm(E[0],E[2]),f=norm(E[E.length-1],E[E.length-3]);
+    poe(E[1][0],E[1][1],[{nome:V,para:o},{nome:'Aldermere',para:[-o[0],-o[1]]}]);
+    poe(E[E.length-3][0],E[E.length-3][1],[{nome:V,para:f},{nome:'Derradeira',para:[-f[0],-f[1]]},{nome:'Salmoura',para:[.2,.98]}]);
+    poe(-57,-15,[{nome:'Ferrugal',para:norm([-57,-15],[-60,-70])},{nome:'Derradeira',para:[-.92,.39]},{nome:'Aldermere',para:[.88,-.48]}]);
+    poe(12,16,[{nome:'Mosteiro',para:norm([6,-2],[18.5,40])}]);}
 }
 </script>
 <script type="text/plain" data-p="88u-hrafnvik">/* ---------- V8.88u — HRAFNVIK: PISO E COLISÃO ----------
@@ -78088,6 +78097,112 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
     const d=dayCycle.daylight||0,h=dayCycle.hour,cr=ss(4.8,6,h)*ss(9,7,h)+ss(16,18,h)*ss(20.5,19,h),c=C3([.05,.075,.13],C3([.98,1,1],[1.35,.92,.56],cr),clamp(d*1.15,0,1));uDia.value.set(...c).multiplyScalar(1.35);uVid.value.set(...c).multiplyScalar(1.25);if(feixe)feixe.material.uniforms.c.value.set(...C3([.02,.03,.05],[1.0,.86,.62],clamp(d*1.1,0,1))).multiplyScalar(.085);
     const px=player.pos.x-cx,pz=player.pos.z-cz,py=T.y+1.4,L=O.H.luz.map(l=>[l,hyp(l[0]-px,(l[1]-py)*1.4,l[2]-pz)]).filter(l=>l[1]<13&&onde(cx+l[0][0],cz+l[0][2])===k).sort((a,b)=>a[1]-b[1]);
     luzes.forEach((q,i)=>{const l=L[i]&&L[i][0];if(!l){q.intensity=0;return;}q.position.set(l[0],l[1],l[2]);q.distance=5+l[3]*2.6;q.intensity=5.2*l[3]*ss(13,9,L[i][1])*(.95+.05*Math.sin(tt*7+l[0]*3));});};
+}
+</script>
+<script type="text/plain" data-p="88w3-nevoeiro-gente">/* ---------- VILA DO NEVOEIRO: A GENTE ----------
+   Onze pessoas num cruzamento: nove que vivem de quem passa e dois monges que escrevem o que os outros contam.
+   Mesmo formato de 88n. O caminho é a grade de colisão da obra, a 40 cm. Recolhem às oito e meia; com névoa, às sete. */
+nevoeiroGente:{
+  const G=V8.GENTE,E=V8.corpoDe,S=V8.nevoeiro;if(!S||!S.P){console.warn('gente sem vila');break nevoeiroGente;}
+  const PL=S.P,[OX,,OZ]=S.O,hyp=Math.hypot,mundo=(x,z)=>[OX+x,OZ+z],casa=id=>PL.CASAS.find(c=>c.id===id);
+  const N={
+  nvconstanca:{casa:'estalagem',n:'Constança Três-Preços',a:'a Estalajadeira',c:'a mulher com chaves na cintura',i:47,f:1,m:'a Estalagem da Passagem',o:'aluga cama, água quente e silêncio, cada um com seu preço',r:{nvgoncalo:'deve a ele duas viagens',nvvalerio:'manda para o morro quem não pode pagar'},j:'Diz o preço antes do bom-dia.',h:'Chegou para uma noite, há vinte e seis anos. Ainda diz que está de passagem.',v:{fem:1,dress:1,apron:1,c1:0x5a3f36,hairHex:0x4a3426,bun:1},
+   t:'Cama, três. Cama com porta que tranca, cinco. Se a névoa subir, todas viram cinco.',d:['Quem dorme no pátio acorda com o cavalo do outro.','Não pergunto de onde vem. Pergunto se paga de noite ou de manhã.'],u:'De noite eu conto as chaves. Se faltar uma, tem alguém acordado.',w:'Com chuva eu encho. Com névoa eu tranco.',g:[10,'O quarto seis está pago até o fim do mês. Ninguém dorme nele. A cama amanhece amassada.',null],k:['Quem pagou escreveu o nome no livro da portaria, lá em cima. O Irmão Valério não me deixa ler.'],s:null},
+  nvgoncalo:{casa:'cocheira',n:'Gonçalo Meia-Légua',a:'o Cocheiro',c:'o homem de costas tortas de boleia',i:52,m:'a Cocheira Grande',o:'aluga carroça e troca parelha',r:{nvconstanca:'cobra dela em jantar',nvdamiao:'discute ferradura com ele'},j:'Mede distância em cochilo de cavalo.',h:'Parou de ir a Derradeira no ano em que voltou com um passageiro a mais.',v:{fem:0,dress:0,c1:0x4c4232,beard:.4,hat:'couro'},
+   t:'Daqui sai estrada para todo lado. Voltar é que é só por uma.',d:['Aldermere é um dia. Salmoura é um dia e lama. Ferrugal é subida, e subida não se conta em dia.','Cavalo empaca antes de a gente ver. Eu desço quando ele empaca.'],u:'De noite nenhuma parelha sai. Nem a pedido, nem a prata.',w:'Lama come roda. Roda come prata.',g:[10,'Saí com três e cheguei a Derradeira com quatro. O quarto desceu, agradeceu e entrou numa casa.',null],k:['Eu contei as moedas depois. Eram quatro passagens. Uma estava molhada.'],s:null},
+  nvdamiao:{casa:'ferrador',n:'Damião Casco',a:'o Ferrador',c:'o homem que cheira a chifre queimado',i:39,m:'a forja baixa',o:'ferra quem desce de Ferrugal com casco gasto',r:{nvleonel:'dividem o ferro velho',nvgoncalo:'diz que ele não sabe parar'},j:'Fala com o bicho, não com o dono.',h:'Foi ferreiro em Ferrugal por seis anos. Desceu porque lá martelo tem hora.',v:{fem:0,dress:0,apron:1,c1:0x3a3230,beard:.3,hairHex:0x2c2420},
+   t:'O casco conta a estrada toda. O dono conta metade.',d:['Ferro de Ferrugal é bom. Ferro do charco volta sozinho para a ferrugem.','Cravo torto manca no terceiro dia. Aí já está longe, e a culpa é do cavalo.'],u:'Apago a forja quando a névoa chega na porta. Ela gosta de calor.',w:'Chuva abre o casco. Volte amanhã.',g:[9,'Ferrei uma mula sem dono. Ela veio só, esperou a vez e foi embora pela estrada do oeste.',null],k:['Os cravos eram meus. Eu já tinha ferrado aquela mula, há oito anos.'],s:null},
+  nvleonel:{casa:'rodeiro',n:'Leonel Raio-Torto',a:'o Carpinteiro de Rodas',c:'o homem de serragem no cabelo',i:34,m:'o telheiro das rodas',o:'faz e desfaz roda',r:{nvdamiao:'espera o aro que ele promete'},j:'Gira qualquer coisa redonda que encontre.',h:'Fez uma roda perfeita aos vinte anos. O dono a levou. Desde então procura saber para onde.',v:{fem:0,dress:0,vest:1,c1:0x6a5434,hairHex:0x7a5c38},
+   t:'Doze raios. Com onze anda, com dez também. Com nove você conhece o abrigo.',d:['Eixo dorme três dias na água. Quem tem pressa dorme mais.','Roda quebrada em geral quebra perto daqui. Eu não reclamo.'],u:'De noite a madeira estala. É ela voltando para a forma.',w:'Umidade incha o raio. Hoje ninguém aperta nada.',g:[9,'Acharam uma roda minha na estrada, em pé, sem carroça. Os sulcos do chão eram de quatro.',null],k:['Era a minha primeira. Pendurei atrás do telheiro. Tem barro novo nela toda manhã.'],s:null},
+  nvapolinario:{casa:'balanca',n:'Apolinário Dois-Pesos',a:'o Pesador',c:'o homem de dedos manchados de latão',i:61,m:'a Casa dos Pesos',o:'pesa o que uma cidade vende à outra e aguenta a briga',r:{nvconstanca:'joga dados com ela e perde de propósito'},j:'Avalia o seu peso com os olhos e erra por pouco.',h:'Aferia pesos em Aurelia. Achou um certo e foi demitido.',v:{fem:0,dress:0,cloak:1,c1:0x46423a,beard:.6,bald:1,belly:.3},
+   t:'A libra de Aurelia é menor na venda. A de Ferrugal é maior na compra. A minha é esta.',d:['As medidas estão na parede. Nenhuma combina. É para isso que existe a parede.','Brigar, só do lado de fora. A balança sente.'],u:'De noite eu tiro os pratos. Prato vazio que balança me tira o sono.',w:'Sal molhado pesa mais. Hoje quem compra espera.',g:[11,'Um homem pediu para pesar um saco. Pesou nada. Ele agradeceu e disse que ontem pesava menos.',null],k:['Anotei no rol, porque a regra é anotar. Em cima, na mesma data do ano passado, está a minha letra dizendo o mesmo.'],s:null},
+  nvherminia:{casa:'cerieiro',n:'Hermínia Cera-Fria',a:'a Cerieira',c:'a mulher de mãos lisas demais',i:44,f:1,m:'a casa das velas',o:'faz a vela com que os monges escrevem',r:{nvtacito:'sabe por ele quanto se escreveu na noite',nvvalerio:'compra dele a cera'},j:'Cheira o pavio antes de vender.',h:'Queimou as duas mãos aos doze anos. Não sente quente desde então, e por isso é a melhor.',v:{fem:1,dress:1,scarf:1,c1:0x7a6a48,hairHex:0x8a6e4a},
+   t:'Vela de escriba dura uma noite. A de velório, uma e meia. Nunca me explicaram o porquê da meia.',d:['A cera vem do morro e volta para o morro. Eu fico com o cheiro.','Conte as janelas acesas lá em cima. São catorze mesas.'],u:'De noite eu apago a minha. Vendo luz, não gasto.',w:'Com névoa a vela queima baixo e reta. Sem vento nenhum. Eu não gosto.',g:[10,'São catorze mesas. Há noites em que conto quinze janelas.',null],k:['Mandei catorze velas. Voltaram quinze tocos.'],s:null},
+  nvevaristo:{casa:'pergaminho',n:'Evaristo Pele-Lisa',a:'o Pergaminheiro',c:'o homem de lâmina em meia-lua',i:50,m:'os bastidores da ladeira',o:'estica e raspa pele até virar página',r:{nvtacito:'reclama que ele escreve apertado'},j:'Passa o polegar em tudo, para sentir a grã.',h:'Não sabe ler. Sabe quantas ovelhas tem cada livro da torre.',v:{fem:0,dress:0,apron:1,c1:0x5e5648,beard:.15,hairHex:0x9a958a},
+   t:'Uma ovelha, quatro folhas. Aquela torre lá é um rebanho em pé.',d:['Raspa-se o lado da carne. O lado do pelo lembra do bicho.','Livro velho eu raspo de novo. Embaixo sempre sobra um pouco.'],u:'De noite recolho os bastidores. Pele estica sozinha no sereno.',w:'Chuva desfaz uma semana de trabalho em uma hora.',g:[10,'Me trouxeram uma pele para raspar. Já estava escrita. Era fina demais para ovelha.',null],k:['Eu não sei ler. O Irmão Tácito leu, dobrou e disse que não era nada. Guardou no peito.'],s:null},
+  nvgraca:{casa:'lavadouro',n:'Graça Nó-de-Pano',a:'a Lavadeira',c:'a mulher de braços vermelhos até o cotovelo',i:31,f:1,m:'o lavadouro',o:'lava a roupa da estalagem e a do morro',r:{nvconstanca:'lava os lençóis dela',nvtito:'cria o menino'},j:'Torce o avental enquanto pensa.',h:'Sabe quem esteve na vila pelo que sai na água.',v:{fem:1,dress:1,apron:1,c1:0x4e5e68,hairHex:0x3a2a20,bun:1},
+   t:'Sangue sai com água fria. Lama do charco não sai com nada.',d:['Os hábitos dos monges vêm limpos. Eu lavo assim mesmo.','Lençol fala. Eu não repito.'],u:'De noite o tanque enche mais depressa. Não sei quem abre.',w:'Hoje nada seca.',g:[9,'No lençol do quarto seis não tem suor, nem cabelo. Tem areia. A daqui é barro.',null],k:['É areia de Ukhumar, me disseram. Fina, vermelha. Da cabeceira aos pés, com o feitio de alguém.'],s:null},
+  nvvalerio:{casa:'portaria',n:'Irmão Valério',a:'o Porteiro do Mosteiro',c:'o monge sentado ao lado do livro',i:66,m:'a portaria',o:'anota quem entra e o que veio procurar',r:{nvtacito:'acorda ele para as horas',nvherminia:'vende a ela a cera do apiário'},j:'Espera você terminar, e depois espera mais um pouco.',h:'Foi salteador na estrada de Ferrugal. Está no livro, com a letra dele.',v:{fem:0,dress:1,hood:1,c1:0x3b342c,beard:.8,hairHex:0xa8a298},
+   t:'Diga o que ouviu na estrada. Não diga o que acha que era.',d:['Quando duas histórias não combinam, a casa copia as duas.','A hospedaria se paga em trabalho ou em papel. Prata, aqui, não dorme.'],u:'De noite o postigo fecha. O livro fica do lado de fora, com a pena.',w:'Na névoa eu toco o ferro da porta de hora em hora. Já respondeu.',g:[11,'Há um nome que se repete no livro, sempre com letra nova. Ele nunca vem duas vezes com a mesma mão.',null],k:['O que ele procura é sempre igual: «a cama que paguei». Mandei para a estalagem. Quarto seis.'],s:null},
+  nvtacito:{casa:'portaria',n:'Irmão Tácito',a:'o Copista',c:'o monge de dedos pretos',i:29,m:'o scriptorium',o:'copia o que os viajantes contam e desce para buscar pele e vela',r:{nvvalerio:'obedece a ele e discute com a pena',nvevaristo:'compra dele a folha'},j:'Escreve no ar com o dedo quando escuta.',h:'Fez voto de não corrigir. É o único que acha isso difícil.',v:{fem:0,dress:1,hood:1,c1:0x443a30,hairHex:0x4a3a2c},
+   t:'Fale devagar. A pena é mais lenta que o medo.',d:['Copiei quatro contas do mesmo inverno. Nenhuma mente. Nenhuma combina.','Se o viajante se cala, deixo o espaço em branco. Há folhas quase inteiras.'],u:'De noite somos treze à mesa. Eu escrevo na catorze.',w:'Chuva é bom. O viajante demora e a história termina.',g:[11,'Achei uma folha com a minha letra. Eu não a escrevi. Conta como cheguei aqui, e está certa.',null],k:['No fim há um espaço em branco do tamanho de um nome. A regra manda copiar. Eu copiei o espaço.'],s:null},
+  nvtito:{casa:'lavadouro',n:'Tito Meia-Volta',a:'o Menino dos Recados',c:'o menino que nunca vai até o fim',i:9,m:'a ladeira e o largo',o:'leva recado do largo ao morro, por meia maçã',r:{nvgraca:'mora com ela',nvvalerio:'tem medo dele e gosta'},j:'Anda de costas para não perder a vila de vista.',h:'A mãe foi levar um recado a Salmoura. Ele ainda sabe o recado de cor.',v:{fem:0,dress:0,c1:0x6a5c44,hairHex:0x6e4c2e},kid:1,
+   t:'Meia maçã daqui até lá em cima. Inteira se for de noite. De noite eu não vou.',d:['Eu vou até o cruzeiro e volto. Depois do cruzeiro é estrada.','O Irmão Valério escreveu o meu nome. Agora eu existo no morro também.'],u:'A Graça já me chamou.',w:'Na névoa o morro some e o sino fica.',g:[9,'O homem do quarto seis me deu um recado. Eu decorei. Era o mesmo da minha mãe.',null],k:['«Diga que estou na metade.» É só isso. Eu nunca soube para quem era.'],s:null}};
+  /* ================= ONDE E QUANDO ================= */
+  /* as bancas e o poço da planta (previas/nevoeiro-mosteiro/planta.js), que 16n não exporta */
+  const BANCAS=[[-17.5,-28],[6.5,-35.5],[9,-22.5],[11.5,-13.5],[15.5,-29],[17,-13.5],[-15,-6.5],[.5,1.5],[16,5]];
+  const an=(a,b)=>Math.atan2(a,b),frente=(c,f=1.2,l=0)=>{const g=c.g*Math.PI/180,s=Math.sin(g),k=Math.cos(g),r=c.d/2+f;return[c.c[0]+s*r+k*l,c.c[1]+k*r-s*l,s,k];};
+  const PORT={id:'portaria',c:[58.5,127],w:9.4,d:7,g:212},CS=id=>id==='portaria'?PORT:casa(id),porta={};
+  for(const id of new Set(Object.values(N).map(p=>p.casa))){const q=frente(CS(id),id==='pergaminho'?2.8:.9),[x,z]=mundo(q[0],q[1]),p={x,z,c:{gente:[],nev:1}};V8.rotina.portas.push(p);porta[id]=p;}
+  const P=(h,x,z,m='posto',ax=0,az=1)=>[h,...mundo(x,z),m,an(ax,az)],D=(h,id)=>[h,porta[id].x,porta[id].z,'recolhido'],
+    F=(h,id,l=0,f=1.7,m='trabalho',lado=-1)=>{const q=frente(CS(id),f,l);return P(h,q[0],q[1],m,q[2]*lado,q[3]*lado);},B=(h,i,m='posto',r=2)=>{const b=BANCAS[i],vx=-4-b[0],vz=-16-b[1],l=hyp(vx,vz)||1;return P(h,b[0]+vx/l*r,b[1]+vz/l*r,m,-vx,-vz);};
+  const POCO=[-24.5,-19];
+  const ESCALA={
+   nvconstanca:()=>[F(6.4,'estalagem',4,1.8,'posto',1),P(9.3,POCO[0]+2.2,POCO[1]+.8,'trabalho',-1,-.3),B(10.2,3),F(11.5,'estalagem',4,1.8,'posto',1),F(17,'estalagem',5.5,2.6,'posto',1),D(20.4,'estalagem')],
+   nvgoncalo:()=>[F(5.8,'cocheira',3,2.2),F(9,'cocheira',-4,3,'posto',1),F(13,'cervejaria',2.4,4.2,'posto',1),F(15,'cocheira',3,2.2),F(18.4,'estalagem',2.6,3.4,'posto',-1),D(20.2,'cocheira')],
+   nvdamiao:()=>[F(6.8,'ferrador',1,1.6),F(12.2,'cervejaria',.4,4.2,'posto',1),F(13.4,'ferrador',1,1.6),D(19.6,'ferrador')],
+   nvleonel:()=>[F(7,'rodeiro',2,1.8),F(11.8,'ferrador',3,3.8,'posto',-1),F(13,'rodeiro',-2,1.8),F(17.8,'cervejaria',-1.6,4.2,'posto',1),D(20,'rodeiro')],
+   nvapolinario:()=>[F(7.6,'balanca',1.4,1.8,'posto',1),B(10.4,0),F(12.4,'balanca',1.4,1.8,'posto',1),F(18,'estalagem',1,3.6,'posto',-1),D(20.3,'balanca')],
+   nvherminia:()=>[F(7.2,'cerieiro',1.4,1.6),B(10.6,8),F(12,'cerieiro',1.4,1.6),D(19.4,'cerieiro')],
+   nvevaristo:()=>[F(6.6,'pergaminho',2.4,2.9),F(12,'padaria',1.4,1.9,'posto',-1),F(13,'pergaminho',-2.4,2.9),D(19.2,'pergaminho')],
+   nvgraca:()=>[F(6,'lavadouro',1.4,1.5),F(11.4,'estalagem',-3,2.2,'posto',-1),F(12.6,'lavadouro',-1.4,1.5),D(19,'lavadouro')],
+   nvvalerio:()=>[F(5.4,'portaria',2.9,1.9,'posto',1),D(20.3,'portaria')],
+   nvtacito:()=>[F(7,'portaria',-1.4,3.4,'posto',1),F(9,'pergaminho',.6,3.9,'posto',-1),F(10.4,'cerieiro',-1.6,2.2,'posto',-1),B(11.8,8,'posto',2.6),F(13.4,'portaria',-1.4,3.4,'posto',1),D(18,'portaria')],
+   nvtito:()=>[F(7.6,'lavadouro',2.8,2.6,'posto',1),P(9,8,1.5,'posto',0,-1),P(11,29,72,'posto',0,-1),F(13,'padaria',-1.6,2.4,'posto',-1),P(15,8,1.5,'posto',0,-1),D(18,'lavadouro')]};
+  const O=[];for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Nevoeiro)');const p=G[id]=N[id];p.nev=1;p.v={hat:0,scarf:0,cap:0,hood:0,apron:0,bun:0,shawl:0,bald:0,...p.v};p.z=ESCALA[id]();const s=p.z[0],c=porta[p.casa],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
+    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}v.home.set(c.x,0,c.z);v.p=id;v.nev=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;O.push(v);if(V8.dressVillager)V8.dressVillager(v);}
+  S.gente=O;
+  /* ================= CAMINHO: A GRADE DA OBRA, FEITA AOS POUCOS QUANDO O JOGADOR CHEGA PERTO ================= */
+  const CL=.4,X0=-146,Z0=-130,W=560,H=670,livre=new Uint8Array(W*H);let ok=0,lin=0,pronto=0;
+  {const g=S.grade;S.grade=b=>{g(b);ok=1;};}
+  const cu=i=>X0+(i%W)*CL,cv=i=>Z0+(i/W|0)*CL,idx=(x,z)=>{const a=Math.round((x-X0)/CL),b=Math.round((z-Z0)/CL);return a<0||b<0||a>=W||b>=H?-1:b*W+a;};
+  const mapa=()=>{if(!ok||pronto)return;const f=Math.min(H,lin+24);for(;lin<f;lin++)for(let a=0;a<W;a++)livre[lin*W+a]=S.sd(X0+a*CL,Z0+lin*CL)>=.42?1:0;
+    if(lin>=H){for(const t of S.arv||[]){const r=t[2]+.45,n=Math.ceil(r/CL);for(let a=-n;a<=n;a++)for(let b=-n;b<=n;b++)if(hyp(a,b)*CL<r){const i=idx(t[0]+a*CL,t[1]+b*CL);if(i>=0)livre[i]=0;}}pronto=1;}};
+  {const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);if(!pronto&&ok&&S.obra.visible)mapa();};}
+  const perto=(x,z)=>{const i=idx(x,z);if(i<0)return-1;if(livre[i])return i;let r=-1,bd=1e9;for(let a=-10;a<=10;a++)for(let c=-10;c<=10;c++){const j=i+a+c*W;if(j>=0&&j<livre.length&&livre[j]&&a*a+c*c<bd){bd=a*a+c*c;r=j;}}return r;};
+  const reto=(a,b)=>{const u0=cu(a),v0=cv(a),u1=cu(b),v1=cv(b),n=Math.ceil(hyp(u1-u0,v1-v0)/.3);for(let i=1;i<=n;i++){const j=idx(u0+(u1-u0)*i/n,v0+(v1-v0)*i/n);if(j<0||!livre[j])return false;}return true;};
+  const de=new Int32Array(W*H),fila=new Int32Array(W*H),PASSO=[1,-1,W,-W];
+  V8.rotaNev=(x0,z0,x1,z1)=>{if(!pronto)return null;const s=perto(x0-OX,z0-OZ),f=perto(x1-OX,z1-OZ);if(s<0||f<0)return null;de.fill(-2);de[f]=-1;let n=0,k=0;fila[n++]=f;
+    while(k<n&&de[s]===-2){const i=fila[k++],a=i%W;for(let d=0;d<4;d++){const j=i+PASSO[d];if(j<0||j>=livre.length||d===0&&a===W-1||d===1&&a===0||de[j]!==-2||!livre[j])continue;de[j]=i;fila[n++]=j;}}
+    if(de[s]===-2)return null;const L=[];for(let i=s;i>=0;i=de[i])L.push(i);const R=[];let q=0;while(q<L.length-1){let m=Math.min(L.length-1,q+90);while(m>q+1&&!reto(L[q],L[m]))m--;R.push(mundo(cu(L[m]),cv(L[m])));q=m;}if(!R.length)R.push(mundo(cu(f),cv(f)));return R;};
+  /* ================= DORMIR DE LONGE ================= */
+  const olha=v=>{const h=dayCycle.hour,L=G[v.p].z;let q=L[L.length-1];for(const e of L)if(h>=e[0])q=e;return q[4];};
+  V8.geloNev=(v,dist)=>{if(dist>130||!pronto){if(!v.gelo){if(v.dentro)V8.rotina.sai(v);v.gelo=true;v.dentro=true;v.rt=null;}v.parado=true;return true;}
+    if(v.gelo){v.gelo=false;v.dentro=false;const s=villagerSchedule(v),i=perto(s.x-OX,s.z-OZ),q=i<0?[s.x,s.z]:mundo(cu(i),cv(i));v.pos.set(q[0],0,q[1]);v.sc=null;v.rt=null;if(v.mv){v.mv.t=0;v.mv.esp=0;}}
+    const m=v.mv;if(m&&v.sc&&(v.schedMode==='posto'||v.schedMode==='trabalho')){const a=olha(v);if(a!==undefined){m.base=a;m.bx=v.sc.x;}}return false;};
+  /* confere a planta: cada posto precisa de chão livre e caminho até a porta de casa */
+  S.confereGente=()=>{const R=[];if(!pronto)return['grade por fazer '+lin];for(const id in N){const p=N[id],c=porta[p.casa];for(const e of p.z){const i=idx(e[1]-OX,e[2]-OZ),j=perto(e[1]-OX,e[2]-OZ);if(j<0){R.push([id,e[0],'sem chão']);continue;}const d=i>=0&&livre[i]?0:hyp(cu(j)-(e[1]-OX),cv(j)-(e[2]-OZ));if(d>1)R.push([id,e[0],'desvio '+d.toFixed(1)]);if(!V8.rotaNev(c.x,c.z,e[1],e[2]))R.push([id,e[0],'sem caminho']);}}return R;};
+}
+</script>
+<script type="text/plain" data-p="88w4-nevoeiro-som">/* ---------- VILA DO NEVOEIRO: O SOM ----------
+   Só gravações que o jogo já tinha (Freesound CC0, docs/CREDITOS.md); nada baixado, nada sintetizado.
+   Laço: a nascente do lavadouro, a forja baixa e o salão da estalagem à noite. O ofício só soa com quem trabalha ali.
+   O sino do mosteiro bate as cinco horas da casa; com névoa, o ferro da portaria responde de hora em hora. */
+nevoeiroSom:{
+  const {ss}=V8,S=V8.nevoeiro;if(!S||!S.gente){console.warn('som sem vila');break nevoeiroSom;}
+  const [OX,,OZ]=S.O,PL=S.P,hyp=Math.hypot,A=Math.random,E=S.som={laco:{},n:{}},LA={},casa=id=>PL.CASAS.find(c=>c.id===id).c;
+  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;
+      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+    L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
+  const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');},cala=()=>{for(const n in LA)if(E.laco[n])laco(n,0);};setInterval(()=>{if(passando())cala();},250);
+  const toca=(n,x,z,o)=>{const ok=V8.som(n,OX+x,OZ+z,o);if(ok)E.n[n]=(E.n[n]||0)+1;return ok;};
+  const LAV=casa('lavadouro'),FER=casa('ferrador'),EST=casa('estalagem'),TORRE=PL.doM(3.5,0),PORT=[58.5,127];
+  const OF={nvdamiao:['bigorna',4.2,{v:.5,rate:1.08,ref:6,max:65}],nvleonel:['tabua',7,{v:.3,rate:1.1}],nvgraca:['torce',6,{v:.34}],nvevaristo:['amolar',7,{v:.22,rate:.8}],nvgoncalo:['casco',13,{v:.24}]},ESP={};
+  const SOL=[['cavalo',-22.4,-69.8,40,19,{v:.34}],['casco',-22.4,-66,30,23,{v:.2}],['cavalo',37,-87,38,27,{v:.3,rate:.94}],['galinha',-9,-68,30,14,{v:.24,dia:1}],['ovelha',-110,-22,60,31,{v:.24,ref:9,dia:1}],['fole',FER[0],FER[1],24,5.5,{v:.24,quem:'nvdamiao'}],['tabua',EST[0],EST[1],24,17,{v:.18,rate:.7}],['corrente',-133,1.2,18,15,{v:.18,rate:.9}]].map(q=>({q,t:1+A()*q[4]}));
+  /* ---- as horas da casa ---- */
+  const HORAS=[5.5,9,12,18,20.5],bat=[];let ha=null;
+  const nevoa=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105;
+  const relogio=q=>{const h=dayCycle.hour;if(ha!==null){const d=((h-ha)%24+24)%24;if(d>0&&d<.5){const cruza=t=>((t-ha)%24+24)%24<d&&t!==ha||t===h;for(const T of HORAS)if(cruza(T))for(let k=0;k<2;k++)bat.push([k*4.2,'sinoIgreja',...TORRE,{v:.62,rate:.9,ref:30,max:320,prio:k?1:2}]);
+        if(nevoa()&&Math.floor(ha)!==Math.floor(h))bat.push([1.5,'metal',...PORT,{v:.5,rate:.5,ref:12,max:140}]);}}ha=h;
+    for(let i=bat.length-1;i>=0;i--){const b=bat[i];if((b[0]-=q)>0)continue;bat.splice(i,1);if(toca(b[1],b[2],b[3],b[4])&&b[4].prio===2&&V8.ouve)V8.ouve('o sino do mosteiro',OX+b[2],OZ+b[3],0);}};
+  let ac=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((ac+=dt)<.2||passando())return;const q=ac;ac=0;const p=player.pos,u=p.x-OX,v=p.z-OZ,d=hyp(u,v-30);
+    if(player.zone!=='vila'||d>=340){ha=null;bat.length=0;cala();return;}relogio(q);
+    const L=(c,longe,perto)=>ss(longe,perto,hyp(u-c[0],v-c[1])),h=dayCycle.hour,noite=h>=17.5&&h<22?1:h>=12&&h<14?.5:.18;
+    laco('fonte',.24*L(LAV,30,4));laco('fornalha',S.gente.some(w=>w.p==='nvdamiao'&&!w.dentro&&!w.gelo)?.2*L(FER,18,3):0);laco('vozesCantina',.1*noite*L(EST,24,7));if(d>200)return;
+    for(const w of S.gente){const o=OF[w.p];if(!o||w.dead||w.dentro||w.gelo)continue;const x=w.pos.x,z=w.pos.z;if(hyp(x-p.x,z-p.z)>(o[2].max||45))continue;const s=w.sc;
+      if(!s||s.mode!=='trabalho'||hyp(s.x-x,s.z-z)>1.6||V8.conversando===w&&dlgOpen){ESP[w.p]=.6+A();continue;}
+      if((ESP[w.p]=(ESP[w.p]??A()*2)-q)<=0){ESP[w.p]=o[1]*(.75+A()*.5);toca(o[0],x-OX,z-OZ,{ref:5,max:45,...o[2]});}}
+    for(const e of SOL){const[n,a,b,al,w,op]=e.q;if(hyp(u-a,v-b)>al||op.dia&&(dayCycle.darkness||0)>.4)continue;if(op.quem){const g=S.gente.find(x=>x.p===op.quem);if(!g||g.dentro||g.gelo||g.schedMode!=='trabalho')continue;}if((e.t-=q)<=0){e.t=w*(.8+A()*.4);toca(n,a,b,{ref:5,max:al+8,...op});}}};
 }
 </script>
 <script type="text/plain" data-p="88y1-cavaleiro-corpo">/* ---------- CAVALEIRO ERRANTE: O CORPO E O MOVIMENTO ----------
@@ -80220,7 +80335,7 @@ sistemas:{
      de casa à noite ou na névoa fechada recolhe mais cedo, e cada cidade tem
      sua hora de medo. Regra pura, sem mexer em modelo. */
   const MEDO={vila:{recolhe:20.5,nevoa:18.5},salmoura:{recolhe:21,nevoa:19},ferrugal:{recolhe:21.5,nevoa:19.5},
-    aurelia:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18},hrafnvik:{recolhe:20,nevoa:17.5}};
+    aurelia:{recolhe:22.5,nevoa:20.5},derradeira:{recolhe:19,nevoa:17},ukhumar:{recolhe:21,nevoa:18},hrafnvik:{recolhe:20,nevoa:17.5},nevoeiro:{recolhe:20.5,nevoa:19}};
   const nevoaFechada=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105||weather.cur.storm>.5;
   const horaRecolher=cidade=>{const m=MEDO[cidade]||MEDO.vila;return nevoaFechada()?m.nevoa:m.recolhe;};
   const deveRecolher=(cidade,hora)=>{const r=horaRecolher(cidade);return hora>=r||hora<4.5;};
@@ -80228,7 +80343,7 @@ sistemas:{
      (que a rotina relê a cada segundo), senão a rotina desfaz o recolher logo em seguida.
      Depois da hora de medo, ou na névoa fechada, vale a agenda da noite de cada um:
      quem é da ronda ou da taverna continua no seu posto da noite. */
-  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'aurelia':v.der?'derradeira':v.ukh?'ukhumar':v.hra?'hrafnvik':'vila';
+  const cidadeDe=v=>v.sal||v.salKid?'salmoura':v.fer?'ferrugal':v.sel?'aurelia':v.der?'derradeira':v.ukh?'ukhumar':v.hra?'hrafnvik':v.nev?'nevoeiro':'vila';
   const _vsN=villagerSchedule;villagerSchedule=function(v){const h=dayCycle.hour;
     if(v.isKid||v.salKid||h<12||h>=23.5||!deveRecolher(cidadeDe(v),h))return _vsN(v);
     const s=_vsN(v);if(!s||s.mode==='recolhido')return s;
@@ -80863,6 +80978,8 @@ consumiveis:{
     if(eq&&C.uso[id]&&!resta){if((player.goods.gordura||0)<1){fe('Seca. Uma medida de gordura e ela volta.');return false;}player.goods.gordura--;}
     C.uso[id]=1;C.luz={k:id,s:resta||LUZ[id][0]};delete C.uso['resta_'+id];C.luzOn=true;fe(nome+' acesa.');return!eq;};
   /* [nome, kg, dias, valor, categoria, por espaço, verbo, segundos, efeito (false = não gasta), Faz, Cuidado, fala, usos] */
+  /* martelo em prego: quem está por perto ouve */
+  const bate=()=>{V8.som&&V8.som('tabua',player.pos.x,player.pos.z,{v:.7,rate:1.3,legenda:'marteladas'});for(const e of enemies)if(!e.dead&&e.zone===player.zone&&Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<22)e.alert=Math.max(e.alert||0,.8);};
   const D={
    odre:['Água em odre',.4,0,16,'comida',2,'Beber',1.3,()=>{consume('water');return false;},'Leva mais quatro goles.','Vazio pesa pouco; cheio, pesa.','Pele de cabra virada, costura de pastor. O bico fecha com nó.'],
    caneca:['Caneca de estanho',.25,0,16,'ofício',1,'Olhar',.4,()=>{fe('Vazia. Serve na corrente e no fogo.');return false;},'Bebe-se mais depressa da corrente, e a água ferve na metade do tempo.','Bate no cinto.','Amassada no fundo. Alguém já bebeu tudo.'],
@@ -80904,6 +81021,11 @@ consumiveis:{
    graxa:['Graxa de couro',.3,0,12,'ofício',3,'Passar',2.4,()=>{C.graxa=hoje()+6;fe('Sebo e fuligem. A chuva escorre por fora.');},'Por seis dias, a chuva molha a metade.','Dedo preto por três dias.','Sebo e fuligem, dedo preto por três dias.'],
    linha:['Agulha e linha',.05,0,8,'ofício',5,'Costurar',4,()=>{if(player.darkness>.5){fe('No escuro, costura-se o dedo.');return false;}return roupa(leve,.25,'Ponto miúdo. Fecha o vento de fora.','Nada de pano no corpo.');},'Conserta pano e couro até três quartos.','Precisa de luz.','Costura camisa, vela e gente.'],
    remendo:['Remendo de tecido',.1,0,4,'ofício',5,'Remendar',3,()=>roupa(leve,.4,'Três panos de três mortos. Segura.','Nada de pano no corpo.'),'Tapa rasgo grande, até três quartos.','Fica à vista.','Três panos de três mortos.'],
+   pregos:['Pregos',.3,0,16,'ofício',2,'Bater',5,()=>{const E=V8.escudos,s=player.shieldType,f=E&&E.F[s];if(!f||!/^(redondo|grande|pequeno|torre|barril)$/.test(s)){fe(s==='porta'?'Prego nenhum junta isso.':'Isso não leva prego.');return false;}const g=E.gasto[s]||0,m=f[3]*.25;if(g<=m){fe('Isso já está tão bom quanto a mão sabe deixar.');return false;}E.gasto[s]=Math.max(m,g-f[3]*.4);bate();fe('Tábua de volta no lugar. O golpe se ouve longe.');},'Conserta escudo de tábua até três quartos.','Bater acorda a rua.','Tortos, contados, endireitados na pedra.',4],
+   arame:['Arame',.4,0,24,'ofício',2,'Trançar',6,()=>{const a=player.armor;if(!/^(malha|camisaMalha|malhaSineiro|escamas|lamelar)$/.test(a)){fe('Não há elo nem lâmina para prender.');return false;}const mx=armorMaxDur(a),d=armorDur[a]??mx;if(d>=mx*.75){fe('Isso já está tão bom quanto a mão sabe deixar.');return false;}armorDur[a]=Math.min(mx*.75,d+mx*.3);if(!V8.eq.maos){player.hp=Math.max(1,player.hp-3);dor(6);fe('Elo por elo. A ponta entrou no dedo.');}else fe('Elo por elo. A luva pagou no seu lugar.');},'Conserta malha, escama e lamelar até três quartos.','Corta a mão sem luva.','Um rolo do tamanho do punho. Já foi cerca.',3],
+   carvao:['Carvão',1,0,12,'ofício',2,'Pôr no fogo',1.6,()=>{const f=V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,1);if(!f){fe('Carvão sem fogo é pedra que suja.');return false;}if(f.u>f.max-1){fe('Não cabe mais nada nesse fogo.');return false;}f.u=Math.min(f.max,Math.max(0,f.u)+6);f.sobe=1;frio(12);fe('Pega devagar e queima fundo.');},'Alimenta o fogo por quase o dobro da lenha.','Pesa, e só serve com fogo aceso.','Do monte de Ferrugal. A mão fica com você.'],
+   vinhoAur:['Vinho de Aurelia',1.1,0,88,'comida',2,'Oferecer ou beber',1.6,()=>{let v=null,m=3.4;for(const q of villagers){if(q.dead||q.dentro||q.isKid||q.menino||q.hostile||!q.p||!q.named||(q.zone||'vila')!==player.zone)continue;const d=Math.hypot(q.pos.x-player.pos.x,q.pos.z-player.pos.z);if(d<m){m=d;v=q;}}
+     if(v&&V8.lembra){V8.lembra(v.p,'ganhou vinho de Aurelia',2.5);fe(v.name.split(',')[0]+' lê o selo na cera, e a voz muda.');return;}sede(20);bebe(18);C.calor=Math.max(C.calor,60);fe('Bom demais para beber de pé, sozinho.');},'Dado a alguém, abre porta: a pessoa lembra. Sem ninguém por perto, bebe-se.','Caro para beber sozinho.','Selo de cera inteiro. O preço está no selo.'],
    cola:['Cola de peixe',.2,30,16,'ofício',3,'Colar',5,()=>arma(w=>MAD.test(w),.45,'Fede, mas segura. Deixa secar.','Isso não se cola.'),'Conserta cabo, arco e haste até três quartos.','Fede.','Fede quente, segura flecha e cadeira.']};
   for(const id in D){const d=D[id],k='con_'+id;player.kit[k]=player.kit[k]||0;KIT_KG[k]=d[1];KIT_NAME[k]=d[0];
     IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],d[0],d[4],[1,/tocha/.test(id)?2:1],d[5],d[2],d[3],d[11]];}
@@ -80962,7 +81084,7 @@ consumiveis:{
   if(LO){const põe=(id,L)=>{const q=LO[id]&&LO[id][3];if(q)for(const[k,n]of L)q.push(['k:con_'+k,n]);},comp=(id,re)=>{if(!LO[id])return;const f=LO[id][2];LO[id][2]=k=>f(k)||re.test(k);};
     põe('feirante',[['queijo',2],['queijoFresco',3],['ovos',3],['maca',6],['nozes',3],['leite',2],['velaSebo',5],['remendo',3],['linha',2]]);
     põe('padeiro',[['paoBranco',2]]);
-    põe('taverneiro',[['ensopado',4],['cervFraca',8],['cervForte',3],['vinho',4],['aguard',2],['linguica',2],['vinagre',2]]);
+    põe('taverneiro',[['ensopado',4],['cervFraca',8],['cervForte',3],['vinhoAur',1],['vinho',4],['aguard',2],['linguica',2],['vinagre',2]]);
     põe('cirurgiao',[['curMel',2],['sutura',2],['unguento',2],['cataplasma',2],['cha',3],['limpeza',1]]);
     põe('curtidor',[['graxa',3],['linha',2]]);
     põe('severo',[['peixeSalg',8],['toucinho',2]]);põe('benedita',[['peixeSalg',6],['cola',3],['vinagre',2]]);
@@ -80972,12 +81094,12 @@ consumiveis:{
     põe('nevoa',[['opio',1],['mel',1],['hidromel',2],['pera',3],['lamparina',1]]);
     comp('feirante',/^k:con_(queijo|queijoFresco|ovos|maca|pera|nozes|mel|velaSebo|velaCera|tochaPinho|tochaPano|remendo|linha)$/);
     comp('taverneiro',/^k:con_(cerv|vinho|hidromel|aguard|linguica|toucinho|queijo|mel|peixeSalg)/);
-    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo)$/);
-    comp('leocadia',/^k:con_(lamparina|lanterna|oleo|opio)$/);
+    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo|pregos|arame|carvao)$/);
+    comp('leocadia',/^k:con_(lamparina|lanterna|oleo|opio|vinhoAur)$/);põe('leocadia',[['vinhoAur',1]]);
     /* a forja troca a banca toda semana; pedra e óleo ficam sempre no canto do balcão */
-    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;}}return _al(id);};}
+    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;L.st['k:con_pregos']=3;L.st['k:con_arame']=2;L.st['k:con_carvao']=3;}}return _al(id);};}
   /* ---- quem larga: o que a pessoa levava ---- */
-  const BOLSO=[[/soldad|guarda|mil[ií]cia|coorte|capit|sentinela|cavaleiro/i,['queijo','amolar','oleo','sutura','vinho','curMel']],[/ca[çc]ador|mateir|batedor/i,['carneSeca','nozes','tochaPinho','mel']],[/bandid|ladr|saltead|contraband|desertor/i,['aguard','cervForte','lanterna','tochaPano','carneSeca']],[/afogad|pescador|marujo|barqueir/i,['peixeSalg','cola','aguard']],[/monge|sacrist|padre|devoto|sineir/i,['velaCera','vinho','cha']],[/./,['tochaPano','velaSebo','linha','remendo','maca','queijo','cervFraca']]];
+  const BOLSO=[[/soldad|guarda|mil[ií]cia|coorte|capit|sentinela|cavaleiro/i,['queijo','amolar','oleo','sutura','vinho','curMel']],[/ca[çc]ador|mateir|batedor/i,['carneSeca','nozes','tochaPinho','mel']],[/bandid|ladr|saltead|contraband|desertor/i,['aguard','cervForte','lanterna','tochaPano','carneSeca']],[/afogad|pescador|marujo|barqueir/i,['peixeSalg','cola','aguard','pregos']],[/monge|sacrist|padre|devoto|sineir/i,['velaCera','vinho','cha']],[/./,['tochaPano','velaSebo','linha','remendo','maca','queijo','cervFraca']]];
   V8.bolsoDe=e=>{const n=(e.baseName||'')+' '+(e.name||'');return BOLSO.find(b=>b[0].test(n))[1];};
   const cai=(z,x,zz,id)=>{const k='k:con_'+id,it=dropLoot(z,x,zz,D[id][0].toLowerCase(),()=>{V8.dar(k,1);fe('Pegou: '+D[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();const m=CO.malha(D[id][0],.22);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};V8.caiCoisa=cai;
   const _rd=rollDrop;rollDrop=function(e){_rd(e);if(!e||e.isVillager||e.animal||e.boss||e.especie||R()>.24)return;const L=V8.bolsoDe(e);cai(e.zone,e.pos.x+.7,e.pos.z-.6,L[Math.floor(R()*L.length)]);};
@@ -81114,7 +81236,7 @@ camadas:{
     if(c>.3&&!calA){calA=1;fe('O sol entra na roupa e não sai. Tire uma camada, ou beba.');}else if(c<.1)calA=0;};
   V8.camada.encharca=encharca;V8.camada.abafa=abafa;
   /* roupa de outro povo é notada por quem está perto. É só reação: preço e guarda não mudam */
-  const POVO=v=>v.sal||v.salKid?'sal':v.fer?'fer':v.sel?'aur':v.der?'der':v.ukh?'ukh':v.hra?'hra':'ald',PELO=/^(golaPele|capaPele|botasPele)$/;
+  const POVO=v=>v.sal||v.salKid?'sal':v.fer?'fer':v.sel?'aur':v.der?'der':v.ukh?'ukh':v.hra?'hra':v.nev?'nev':'ald',PELO=/^(golaPele|capaPele|botasPele)$/;
   const repara=(id,q)=>q==='aur'&&id==='colarDentes'?'vê os dentes no seu pescoço e puxa a criança para perto.':q==='hra'&&id==='colarDentes'?'conta os dentes do seu colar e abre passagem.':q==='hra'&&id==='sandalias'?'olha os seus pés na sandália e balança a cabeça.':
     q==='ukh'&&PELO.test(id)?'olha a pele no seu corpo e aponta para o sol.':q==='aur'&&PELO.test(id)?'torce o nariz para a pele que você veste.':id==='mascara'?'vê o bico da máscara e procura quem morreu.':id==='elmoF'?'não acha os seus olhos no elmo e recua um passo.':
     id==='veu'?'baixa a voz ao ver o véu de luto.':q==='der'&&id==='capaNevoa'?'confunde a sua capa com a de outro e olha duas vezes.':'';
@@ -81255,7 +81377,7 @@ agua:{
   const bebe=n=>{player.thirst=Math.min(100,player.thirst+n);},mal=c=>{if(R()<MAL[c]){contractDisease('pantano');return true;}return false;};
   /* que água há sob os pés: null, 1 ou 2. O mar é sal */
   const aqui=()=>{if(player.zone!=='vila')return null;const p=player.pos,t=terrainAt('vila',p.x,p.z);if(!t||t.mar||t.deep||!(t.vadeia||t.water))return null;return t.name==='charco'?2:1;};
-  const enche=(c,fala)=>{const f=cabe()-player.water;if(f<=0)return fe('Não cabe mais um gole.');V8.faz('enchendo',1.2+.4*f,()=>{const n=cabe()-player.water;if(n<=0)return;const antes=player.water;player.water=cabe();if(c>0||antes===0)crua=antes>0?Math.max(crua,c):c;fe(fala||(c>1?'Água de charco. Escura até no gole.':'Água crua. O fogo a deixaria boa.'));V8.som&&V8.som('agua',player.pos.x,player.pos.z,{v:.25});});};
+  const enche=(c,fala)=>{const f=cabe()-player.water;if(f<=0)return fe('Não cabe mais um gole.');if(V8.agua.gelo&&V8.agua.gelo.duro&&player.water>0)return fe('O cantil é um bloco de gelo. Fogo primeiro.');V8.faz('enchendo',1.2+.4*f,()=>{const n=cabe()-player.water;if(n<=0)return;const antes=player.water;player.water=cabe();if(c>0||antes===0)crua=antes>0?Math.max(crua,c):c;fe(fala||(c>1?'Água de charco. Escura até no gole.':'Água crua. O fogo a deixaria boa.'));V8.som&&V8.som('agua',player.pos.x,player.pos.z,{v:.25});});};
   /* beber da vasilha */
   const _co=consume;consume=function(k){if(k!=='water')return _co(k);if(!started||player.dead||V8.fazendo())return;if(player.water<=0)return fe('Vazio. Rio, poço ou taverna.');const c=crua;_co(k);if(c&&mal(c))return;if(c)fe('Bebeu. Tem gosto de pedra e folha.');if(player.water<=0)crua=0;};
   /* beber direto, com a mão ou a caneca */
@@ -81296,7 +81418,7 @@ fontes:{
   {const R=V8.aurelia;if(R){[[4.41,-41.78,-2.99],[26.07,46.33,-.14],[-17.78,40.92,-.23],[105.07,-49.37,2.98]].forEach(([u,v,g],i)=>{const[x,z]=R.mundo(u+Math.sin(g)*.8,v+Math.cos(g)*.8);fonte('aurelia'+(i+1),x,z,2.3,'Encher na bica','Água do aqueduto. Alguém conta os goles.');});
     const[x,z]=R.mundo(134,36);fonte('aureliaPatio',x,z,2.6,'Tirar água do poço','Água do pátio. Limpa, e sem recibo.');}}
   {const N=V8.nevoeiro;if(N&&N.O){const[ox,,oz]=N.O;fonte('nevoeiro',-24.5+ox,-19+oz,2.8,'Tirar água do poço','O balde sobe devagar. A água vem sem reflexo.');
-    if(N.P&&N.P.doM){const[x,z]=N.P.doM(-3.25,25.2);fonte('claustro',x+ox,z+oz,2.6,'Tirar água do poço','Água do claustro. Aqui se bebe calado.');}}}
+    /* o poço do claustro existe na pedra, mas o claustro é fechado: não há porta de fora até ele */}}
   /* Hrafnvik: o degelo desce por um canal que corta a cidade; enche-se em qualquer beira dele */
   {const H=V8.hrafnvik,I={label:'Encher no canal do degelo',fn:()=>{if(player.thirst<95||player.water<A.cabe())player.cold=Math.min(100,player.cold+4);A.poco('Água do degelo. Dói no dente.');}};
     if(H&&H.P&&H.P.canal){const O=H.P.O;A.fontes.push(()=>{const p=player.pos;if(player.swimming||Math.abs(p.x-O[0])>330||Math.abs(p.z-O[1])>330||player.water>=A.cabe()&&player.thirst>=95)return null;const[X,Z]=H.P.local(p.x,p.z),c=H.P.canal(X,Z);
@@ -81358,7 +81480,7 @@ sinais:{
   F.pergunta=()=>{F.dia=gameDay;openChoice('Vasco Capa-Cinza',F.recusou?'«Outra vez com ela. Eu disse que o seu nome estava anotado.»':'Ele conta os rebites no seu ombro antes de falar. «Essa loriga tem número. O homem do número não é você.»',[
     ['Entregar a loriga.',()=>{tira();F.recusou=0;V8.lembra&&V8.lembra('vascocapa','entregou a farda',1);showDialogue('Vasco Capa-Cinza','«Assine aqui.» Ele dobra a loriga como se dobra a roupa de um morto. «Não pergunto onde estava. Você não conta. Estamos quites.»');}],
     ['Pagar '+multa+' cobres para ele não ver.',()=>{if(player.coins<multa){F.pergunta();return fe('Faltam cobres.');}player.coins-=multa;V8.lembra&&V8.lembra('vascocapa','pagou pela farda',-.5);showDialogue('Vasco Capa-Cinza','«Hoje eu olhei para o portão.» As moedas somem no livro. «Amanhã eu olho para cá de novo.»');}],
-    ['«É minha.»',()=>{F.recusou=1;if(V8.lembra){V8.lembra('vascocapa','usou a farda da guarda',-3);V8.lembra('eufemia','usou a farda da guarda',-1.5);}player.trust=Math.max(0,(player.trust||0)-1);showDialogue('Vasco Capa-Cinza','Ele repete o seu nome em voz alta, escrevendo. «Em Aurelia isso é dívida. Dívida aqui não prescreve.»');}]]);};
+    ['«É minha.»',()=>{F.recusou=1;if(V8.lembra){V8.lembra('vascocapa','usou a farda da guarda',-3);V8.lembra('eufemia','usou a farda da guarda',-1.5);}player.trust=Math.max(0,(player.trust||0)-1);showDialogue('Vasco Capa-Cinza','Ele repete o seu nome em voz alta, escrevendo. «Em Aurelia isso é dívida. Dívida aqui não prescreve.»');}]],{social:1});};
   /* o ferreiro não vende farda: a loriga sai de quem não pergunta, o hábito vem da névoa */
   {const L=V8.LOJAS;if(L){if(L.receptador)L.receptador[3].push(['a:bandas',1]);if(L.nevoa)L.nevoa[3].push(['a:vigilia',1]);}}
   const TB={torre:3,grande:1,redondo:1,pequeno:1,barril:1,porta:1,broquel:0};
@@ -81370,6 +81492,33 @@ sinais:{
     const c=capitao();if(!c||!c.g||!c.g.visible||c.hostile)return;const d=Math.hypot(c.pos.x-player.pos.x,c.pos.z-player.pos.z);if(d<(F.coberta()?1.8:5.5))F.pergunta();};
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),farda:{dia:F.dia,recusou:F.recusou}});
   const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);const f=v&&v.farda||{};F.dia=Number.isFinite(+f.dia)?+f.dia:-1;F.recusou=f.recusou?1:0;};
+}
+</script>
+<script type="text/plain" data-p="89ll-gelo">/* ---------- A ÁGUA GELA, A NEVE DERRETE ----------
+   Na serra branca, a céu aberto e longe do fogo, a água da vasilha gela em três horas e pode rachar um odre.
+   Pele nas costas segura: o cantil vai por baixo dela. O fogo devolve a água, e junto dele a neve vira gole limpo. */
+gelo:{
+  const A=V8.agua,ODRE='con_odre',CAN='con_caneca',fe=t=>flashPrompt(t);if(!A||!V8.relevo){console.warn('gelo sem água');break gelo;}
+  const S=A.gelo={h:0,duro:0,HORAS:3};let ant=null,tq=0;
+  const branca=S.branca=()=>player.zone==='vila'&&player.pos.z<-1500&&V8.relevo.peso('gelo',player.pos.x,player.pos.z)>.55,quente=()=>!!(V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,1)),rapido=()=>(player.kit[CAN]||0)>0;
+  const abrigado=()=>!!(player.terrain&&player.terrain.shelter)||V8.eq&&V8.eq.costas==='capaPele';
+  const passa=S.passa=h=>{if(!(player.water>0)){S.h=0;S.duro=0;return;}if(S.duro)return;if(!branca()||quente()||abrigado()){S.h=Math.max(0,S.h-h*2);return;}
+    S.h+=h;if(S.h<S.HORAS)return;S.duro=1;S.h=0;const cheio=player.water>=A.cabe()-1&&(player.kit[ODRE]||0)>0;
+    if(cheio&&Math.random()<.35){player.kit[ODRE]--;A.odres=player.kit[ODRE];player.water=Math.min(player.water,A.cabe());return fe('O odre rachou de cima a baixo. O resto da água é pedra.');}fe('A água gelou no cantil. Não sai nem uma gota.');};
+  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;const a=gameDay*24+dayCycle.hour,d=ant===null?0:a-ant;if(ant===null){ant=a;return;}if((tq+=dt)<1)return;tq=0;ant=a;if(d>0)passa(Math.min(d,12));};
+  const _co=consume;consume=function(k){if(k==='water'&&S.duro&&player.water>0&&started&&!player.dead)return fe('Gelo. Precisa de fogo.');return _co(k);};
+  /* o fogo: primeiro a água de volta, depois a neve */
+  const I1={label:'',fn:null},_ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b&&b.label!=='Ferver a água'||!started||player.dead||V8.fazendo()||player.zone!=='vila')return b;
+    if(S.duro&&player.water>0&&quente()){I1.label='Descongelar a água';I1.fn=()=>V8.faz('descongelando',4,()=>{if(!quente())return fe('O fogo ficou para trás.');S.duro=0;S.h=0;fe('O cantil estala e volta a pesar para um lado só.');});return I1;}
+    if(b||S.duro||player.water>=A.cabe()||!branca()||!quente())return b;
+    I1.label='Derreter neve';I1.fn=()=>V8.faz('derretendo neve',rapido()?4:8,()=>{if(!quente())return fe('O fogo ficou para trás.');const n=Math.min(A.cabe()-player.water,rapido()?2:1);if(n<=0)return;player.water+=n;fe(rapido()?'Uma caneca de neve dá dois goles.':'Muita neve, pouca água.');});return I1;};
+  /* gelada, a água não se junta a outra */
+  const _po=A.poco;A.poco=f=>S.duro&&player.water>0?fe('O cantil é um bloco de gelo. Fogo primeiro.'):_po(f);
+  const _fi=V8.ficha;V8.ficha=it=>{const h=_fi(it);return S.duro&&it.k==='c:water'?h.replace('</dl>','<dt>Estado</dt><dd>gelada</dd></dl>'):h;};
+  /* a caneca de estanho bate no cinto */
+  if(V8.camada){const o=V8.camada.ruido;V8.camada.ruido=()=>Math.max(o(),rapido()&&Math.hypot(player.vel.x,player.vel.z)>5?1:0);}
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),aguaGelo:{h:+S.h.toFixed(2),d:S.duro}});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);const g=v&&v.aguaGelo||{};S.h=+g.h>0?Math.min(3,+g.h):0;S.duro=g.d?1:0;ant=null;};
 }
 </script>
 <script type="text/plain" data-p="89m-telas">/* ---------- UMA TELA POR VEZ (auditoria da interface, fase 1) ----------
@@ -81657,11 +81806,20 @@ addInteract('vila',0,-9999,0,'',()=>{},{cond:()=>false});
   const dica=()=>{const h=document.getElementById('mapHint');if(!h)return;const t=V8.tecla?V8.tecla('mapa'):'M';
     const s='<kbd>Q</kbd>'+NIV.map(n=>'<b class="'+(n===mapMode?'on':'')+'">'+NOME[n]+'</b>').join('·')+'<kbd>E</kbd><span style="margin-left:26px"><kbd>'+t+'</kbd>fecha</span>';
     if(h.innerHTML!==s)h.innerHTML=s;document.getElementById('map').dataset.n=mapMode;};
+  /* a vila do cruzamento nasceu depois do desenho do mapa: a mesma tinta, por cima da estrada de Derradeira */
+  const nevoeiro=g=>{const k=1600/16800,x=(-4000+8400)*k,y=(320+6350)*k,T='#3a2618';g.save();g.translate(x,y);g.lineWidth=1.3;g.lineJoin='round';g.strokeStyle=T;
+    const casa=(a,b,w,h,t)=>{g.fillStyle='#e6d2a4';g.fillRect(a,b-h,w,h);g.strokeRect(a,b-h,w,h);g.beginPath();g.moveTo(a-2,b-h);g.lineTo(a+w*.22,b-h-6);g.lineTo(a+w*.78,b-h-6);g.lineTo(a+w+2,b-h);g.closePath();g.fillStyle=t;g.fill();g.stroke();};
+    /* o mosteiro no morro: nave, torre do cruzeiro e a Torre dos Livros */
+    casa(4,-12,26,9,'#5f6670');g.fillStyle='#d9c596';g.fillRect(13,-36,8,18);g.strokeRect(13,-36,8,18);g.beginPath();g.moveTo(11,-36);g.lineTo(17,-46);g.lineTo(23,-36);g.closePath();g.fillStyle='#5f6670';g.fill();g.stroke();
+    g.fillStyle='#d9c596';g.fillRect(31,-30,7,18);g.strokeRect(31,-30,7,18);g.beginPath();g.moveTo(29,-30);g.lineTo(34.5,-39);g.lineTo(40,-30);g.closePath();g.fillStyle='#5f6670';g.fill();g.stroke();
+    casa(-30,0,13,7,'#8d4a34');casa(-13,3,12,7,'#7b6a4a');casa(4,1,13,7,'#8d4a34');casa(-22,-10,11,6,'#7b6a4a');
+    g.font='600 19px Cinzel,serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(222,206,158,.9)';g.fillStyle='#2e1d12';g.strokeText('VILA DO NEVOEIRO',0,26);g.fillText('VILA DO NEVOEIRO',0,26);g.restore();};
   const _dm=drawMap;
   drawMap=function(){const cv=document.getElementById('mapCv');
     if(mapMode!=='provincia'){if(cv.width!==900){cv.width=900;cv.height=900;}_dm();dica();return;}
     if(cv.width!==1600||cv.height!==1200){cv.width=1600;cv.height=1200;}
     const g=cv.getContext('2d');g.fillStyle='#c8b08a';g.fillRect(0,0,1600,1200);if(prov.complete&&prov.naturalWidth)g.drawImage(prov,0,0,1600,1200);
+    nevoeiro(g);
     /* você está aqui, no lugar de verdade */
     if(player.zone==='vila')fora=[player.pos.x,player.pos.z];const o=fora||[0,0],k=1600/16800,t=performance.now()/1000;
     const x=Math.max(30,Math.min(1570,(o[0]+8400)*k)),y=Math.max(30,Math.min(1170,(o[1]+6350)*k)),dir=x<240;
