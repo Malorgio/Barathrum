@@ -35,7 +35,7 @@
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-C.F.x,z-C.F.z)<430,monta:()=>C.monta(),pronta:()=>!!V8.ferrugalPronta||!!C.erro});
   C.monta=()=>{if(fase)return C.pronta;fase=1;return C.pronta=(async()=>{const t0=performance.now(),[A,F]=await Promise.all([__pacote('ferrugal'),__pacote('ferrugal-fotos')]);await fotos(F);const M=materiais(U);const q=await abre(A.obra,M,raiz);q.ar=new THREE.Group();raiz.add(q.ar);ar(q.H,U,q.ar);
       for(const o of q.L)if(o.userData.lod===0)o.visible=false;/* sem isto o aquecimento desenharia as duas versões */
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=true;O=q;C.ms=performance.now()-t0;V8.ferrugalPronta=1;})().catch(e=>{console.error('Ferrugal',e);C.erro=String(e&&e.stack||e);});};
+      C.aqueceMs=await V8.aquece(raiz);raiz.visible=true;O=q;C.ms=performance.now()-t0;V8.ferrugalPronta=1;})().catch(e=>{console.error('Ferrugal',e);C.erro=String(e&&e.stack||e);});};
   /* de perto a peça inteira, de longe a simples; com folga para não piscar */
   const detalhe=(L,p)=>{for(const o of L){const d=o.userData;if(d.lod<2){const r=hyp(Math.max(0,Math.abs(p.x-d.c[0])-8),Math.max(0,Math.abs(p.z-d.c[1])-8));d.on=d.on?r<27:r<24;o.visible=d.lod===0?d.on:!d.on;}
       if(o.visible&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(p));}};
