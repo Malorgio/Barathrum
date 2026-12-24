@@ -1,6 +1,6 @@
 /* ---------- V8.88z — LAGOA DA REVELAÇÃO: O QUE SE VÊ ----------
    Água do lago, riacho e poças, junco em pedaços de 24 m que somem ao longe, e a laje da estrada do sal. O chão está em 16r.
-   Píer, ruína e barco entram depois, assados da prévia. Só com ?lagoa=nova. */
+   Píer, barco, ruína, fogueira e pedras vêm da prévia aprovada (assets/lagoa-nova, por ferramentas/lagoa). Só com ?lagoa=nova. */
 if(V8.lagoa2){
   const L=V8.lagoa2,{ss,mix,noise}=V8,hyp=Math.hypot,PI=Math.PI,raiz=new THREE.Group();raiz.name='lagoa';raiz.userData.keep=true;scene.add(raiz);
   let feita=false;const perto=[];
@@ -38,7 +38,27 @@ if(V8.lagoa2){
       const b=V8.boulder;if(!b.boundingBox)b.computeBoundingBox();const t=b.boundingBox.getSize(new THREE.Vector3());for(let i=0;i<4;i++)por(3.9/t.x,.42/t.y,1.32/t.z,(noise(i*3,7)-.5)*.3,-.02+.03*(i%2),-1.65+i*1.08,(noise(i*5,2)-.5)*.16);for(const s of[-1,1])por(.9/t.x,1.3/t.y,4.4/t.z,s*1.6,-.62,0,0);
       const h=new THREE.InstancedMesh(b,V8.rockM,A.length);A.forEach((m,i)=>h.setMatrixAt(i,m));h.position.set(X-L.X,y-L.Y,Z-L.Z);h.rotation.y=a+PI/2;h.computeBoundingSphere();h.castShadow=h.receiveShadow=true;h.userData.keep=true;raiz.add(h);L.laje=h;}
     feita=true;L.pronta=true;};
-  let obra=null;const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;
+  /* ---- as peças da prévia ---- */
+  const PIER={x:6.6,z:-4.2,a:-.30,c:21,y:.92,m:.98,rampa:1.7},PS=Math.sin(PIER.a),PC=Math.cos(PIER.a),noPier=(x,z)=>{const a=x-PIER.x,b=z-PIER.z;return[a*PC-b*PS,-a*PS-b*PC];};
+  const tabua=(X,Z)=>{const x=Z-L.Z,z=L.X-X;if(x<-5||x>25||z<-32||z>4)return null;const[l,t]=noPier(x,z);if(Math.abs(l)>PIER.m||t<-PIER.rampa||t>PIER.c)return null;const y0=PIER.y+.025;return L.Y+(t>0?PIER.y-ss(9,21,t)*.34+Math.sin(t*.55)*.05+.025:mix(groundH(...L.mapa(PIER.x+PIER.rampa*PS,PIER.z+PIER.rampa*PC))-L.Y+.04,y0,1+t/PIER.rampa));};
+  let SOL=[],fase=0;const pecas=[];
+  const abre=async()=>{const A=await __pacote('lagoa'),bin=Uint8Array.from(atob(A.obra),c=>c.charCodeAt(0)),n0=new DataView(bin.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(bin.subarray(4,4+n0))),B=await new Response(new Blob([bin.subarray(4+n0)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+    const TX={},TL=new THREE.TextureLoader(),foto=(n,cor)=>{const k=n+(cor?1:0);if(TX[k])return TX[k];let t;if(V8_TEX[n]){t=TL.load(V8_TEX[n]);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(cor)t.colorSpace=THREE.SRGBColorSpace;}else t=ILHA_TEX[n]?V8.ambiente.tex(n,cor,1):null;return TX[k]=t;};
+    const NOME={madeira_diff:['madeira_diff','madeira_nor'],bark_brown_02_diff:['bark_brown_02_diff','bark_brown_02_nor_gl'],rock_wall_08_diff:['rock_wall_08_diff','rock_wall_08_nor_gl']};
+    for(const q of H.pecas){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(B,q.p,q.nv*3),3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B,q.n,q.nv*3),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(B,q.u,q.nv*2),2));g.setAttribute('color',new THREE.BufferAttribute(new Uint8Array(B,q.c,q.nv*3),3,true));g.setIndex(new THREE.BufferAttribute(new Uint32Array(B,q.i,q.ni),1));
+      const b=q.tex.replace('.jpg',''),[c,n]=NOME[b]||(b?[b,b.replace(/-c$/,'-n')]:[]);const m=new THREE.MeshStandardMaterial({map:c?foto(c,1):null,normalMap:n?foto(n):null,vertexColors:true,roughness:q.nome==='espada'?.55:.92,metalness:q.nome==='espada'?.8:0,side:q.lado===0?THREE.FrontSide:THREE.DoubleSide});m.color.setRGB(...q.cor).multiplyScalar(1.5);m.userData.v8a=true;
+      const pedra=q.nome==='ruina',pau=/^(pier|barco|barris|carvalho|postes)$/.test(q.nome);if(pedra||pau){m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vL3;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL3=position;');s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vL3;'+RU).replace('#include <color_fragment>','#include <color_fragment>\n'+(pedra?'diffuseColor.rgb*=mix(.42,1.12,smoothstep(.28,.68,ln_(vec2(vL3.x+vL3.z,vL3.y*.22)*.9)*.65+ln_(vec2(vL3.x+vL3.z,vL3.y*.4)*2.3)*.35));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.028,.034,.014),smoothstep(.50,.68,ln_(vL3.xy*.6+vL3.z*.5)*.6+ln_(vL3.xy*1.9+vL3.z)*.4)*.7);':'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.026,.032,.014),smoothstep(.52,.72,ln_(vL3.xz*2.3+vL3.y*3.)*.6+ln_(vL3.xz*6.+vL3.y*5.)*.4)*.7);diffuseColor.rgb*=mix(1.,.36,smoothstep(.75,.05,vL3.y));'));};m.customProgramCacheKey=()=>pedra?'lagoa-ruina':'lagoa-pau';}
+      const h=new THREE.Mesh(g,m);h.rotation.y=-PI/2;h.castShadow=!/pedras|marcos/.test(q.nome);h.receiveShadow=true;h.userData.keep=true;h.name='lagoa-'+q.nome;g.computeBoundingSphere();raiz.add(h);pecas.push([h,/corda|corvo|peixe|lamparina|arcos|cinza|lenha|espada|fogueira|entulho/.test(q.nome)?90:/barco|barris|pia/.test(q.nome)?220:900,g.boundingSphere]);}
+    SOL=H.sol;L.fogo=H.fogo;L.pecas=pecas;};
+  const _ph=pisoH;pisoH=function(X,Z){const y=tabua(X,Z);return y===null?_ph(X,Z):Math.max(y,groundH(X,Z));};
+  const _ta=terrainAt;terrainAt=function(zn,X,Z){if(zn==='vila'&&tabua(X,Z)!==null)return{name:'tábua',speed:1,stam:1,noise:1.25};return _ta(zn,X,Z);};
+  const _co=collide;collide=function(pos,r,zone='vila'){_co(pos,r,zone);if(zone!=='vila')return;let x=pos.z-L.Z,z=L.X-pos.x;if(x<-50||x>102||z<-116||z>49)return;let m=0;
+    /* quem vem nadando bate no píer; quem está em cima anda */{const[l,t]=noPier(x,z),k=PIER.m+r;if(t>1&&t<PIER.c+r&&Math.abs(l)<k){const y=tabua(...L.mapa(x-l*PC,z+l*PS));if(y!==null&&pos.y<y-.55){const d=(l<0?-k:k)-l;x+=PC*d;z-=PS*d;m=1;}}}
+    const y=pos.y-L.Y;for(const o of SOL){const dx=x-o[0],dz=z-o[1];if(o.length===5){const w=o[2]+r;if(dx>w||dx<-w||dz>w||dz<-w||y>o[4]||y+1.7<o[3])continue;const d=hyp(dx,dz);if(d<w&&d>1e-4){x=o[0]+dx/d*w;z=o[1]+dz/d*w;m=1;}continue;}
+      const[,,mx,mz,c,s,y0,y1]=o;if(Math.abs(dx)+Math.abs(dz)>(hyp(mx,mz)+r)*1.5||y>y1||y+1.7<y0)continue;const u=dx*c-dz*s,v=dx*s+dz*c,a=Math.max(-mx,Math.min(mx,u)),b=Math.max(-mz,Math.min(mz,v)),e=u-a,f=v-b,d=hyp(e,f);if(d>=r)continue;let U,W;if(d>1e-4){U=a+e/d*r;W=b+f/d*r;}else if(mx-Math.abs(u)<mz-Math.abs(v)){U=Math.sign(u||1)*(mx+r);W=v;}else{U=u;W=Math.sign(v||1)*(mz+r);}x=o[0]+U*c+W*s;z=o[1]-U*s+W*c;m=1;}
+    if(m){pos.x=L.X-z;pos.z=L.Z+x;}};
+  let obra=null;const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;if(!fase&&d<1100){fase=1;abre().catch(e=>{console.error('Lagoa: '+e.message);});}
+    for(const[h,q,b]of pecas){const c=camera.position;h.visible=hyp(c.x-(L.X-b.center.z),c.z-(L.Z+b.center.x))<q+b.radius;}
     if(!feita){obra=obra||monta();const t=performance.now();while(performance.now()-t<5)if(obra.next().done)break;return;}
     for(const q of perto){const e=hyp(camera.position.x-q.x,camera.position.z-q.z);q.a.visible=e<40;q.b.visible=e>=40&&e<95;}};
 }

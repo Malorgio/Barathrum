@@ -22,6 +22,20 @@
 > | Otávio, de Salmoura (no jogo) | "O canal velho sai na sua lagoa" | o barco agora para no rio da vila |
 > | `ROTEIRO.md` | Prólogo, "Este ano", "A lagoa da abertura", a estrada do sul | mesma mudança de lugar |
 >
+> **Falas novas, em proposta (24/12, à espera do sim de Felipe; o jogo ainda diz as antigas)**
+>
+> | Quem | Proposta |
+> |---|---|
+> | Benzedeira, conversa e pedido de erva | "Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece." |
+> | Boato do povo de Aldermere | "Você é o que a lagoa do Nevoeiro devolveu? A benzedeira desceu lá para ver. Voltou calada." |
+> | Conversa do povo | "O que saiu da água lá no vale passou pela névoa e voltou com a roupa. Ninguém volta com a roupa." |
+> | Boato de quem fez coisa feia | "O da lagoa anda com dois corpos. O dele e o outro." (fica: não diz onde a lagoa está) |
+> | Otávio, de Salmoura | "O canal velho sai no rio do Nevoeiro, logo abaixo da sua lagoa. Já sabia, não sabia?" (conferir o rio antes de gravar) |
+> | Seu Tomé, no largo: chegada | "Subiu, então. Deixei o lume aceso lá embaixo e vim na frente. Eu sempre chego antes." |
+> | Seu Tomé: onde estou? | "Vila do Nevoeiro. Lá embaixo é a Lagoa da Revelação; o nome quem deu foi o padre. Do outro lado da estrada do sal é o charco. Lá você não entra sozinho." |
+> | Seu Tomé: quem é você? | "Tomé. Tomo conta de um poço em Aldermere, longe daqui. Todo ano eu desço nesta noite. Alguém tem de acender o fogo." |
+> | Seu Tomé: e agora? | "Aldermere é a vila dos sinos. Dá umas horas a pé, pela estrada. Se quiser, eu levo. Se não quiser, a estrada é a mesma." |
+>
 > **Como está o jogo até lá:** Novo jogo passa pela criação e começa na praça de Aldermere, ao amanhecer, com o que a classe traz. É provisório: a Vila do Nevoeiro ainda não tem gente nem missão. Não há cena, narração nem dicas automáticas; as dicas de comando voltam a pedido, em Configurações.
 >
 > **Onde está a cena antiga, para consulta:** `git show 98a3c42:src/v8/79-lagoa.js` (lugar), `79z-ferros.js` (correntes), `80-abertura.js` (roteiro) e `89mb-tome-lagoa.js` (Seu Tomé). As gravações dela seguem em `assets/sons/`.

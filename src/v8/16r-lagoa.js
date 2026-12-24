@@ -16,6 +16,7 @@ if(/[?&]lagoa=nova/.test(location.search)){
   const poca=(P,x,z,h)=>{const q=beira(P,x,z);if(q>2.4)return h;const f=.20*ss(1.02,.70,q)+.05*(noise(x*.9,z*.9)-.5)-.36*ss(.60,.80,noise(x*.23+3,z*.23+7))*ss(.38,.66,q);return mix(P[3]-(q<1?f:f*ss(1.3,1,q))+Math.max(0,q-1)*.55,h,ss(1.02,2.4,q));};
   /* a estrada do sal não se corta: a laje passa por cima do riacho */
   const cava=(x,z,h,X,Z)=>{let q=9;for(const P of PO){h=poca(P,x,z,h);q=Math.min(q,beira(P,x,z));}const g=rio(x,z);
+    if(g&&g[0]<14)h=Math.max(h,mix(g[1]+.58,h,ss(4,14,g[0])));/* margem sempre acima da água, onde o chão do jogo é mais baixo */
     if(g&&g[0]<22&&q>.96){const k=ss(.96,1.1,q),fundo=Math.max(0,h-g[1]),l=1.25+.55*noise(x*.13,z*.13),w=l+1.6+fundo*1.6;let c=h-.75*ss(l+1.4,l*.5,g[0]);if(g[0]<w)c=Math.min(c,mix(g[1]+(noise(x*1.3,z*1.3)-.5)*.10,h,Math.pow(ss(l*.6,w,g[0]),1.15)));h=mix(h,c,k);}return h;};
   const trilha=(x,z)=>{let m=null;for(const[f,w]of TR){const t=f(x,z);if(t&&(!m||t[0]-w<m[0]-m[2]))m=[t[0],t[1],w];}return m;};
   const g0=groundH;
