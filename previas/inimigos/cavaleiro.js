@@ -14,10 +14,10 @@ export const OSSOS=o;
 
 /* ---- chapa batida ---- seção = [y, cx, cz, rx, frente, costas, quina, aresta] */
 const cat=(a,b,c,d,t)=>.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
-const forma=S=>{const n=S.length-1;return(a,t)=>{const u=clamp(t,0,1)*n,i=min(n-1,Math.floor(u)),f=u-i,g=k=>cat(S[max(0,i-1)][k]??0,S[i][k]??0,S[i+1][k]??0,S[min(n,i+2)][k]??0,f);
+export const forma=S=>{const n=S.length-1;return(a,t)=>{const u=clamp(t,0,1)*n,i=min(n-1,Math.floor(u)),f=u-i,g=k=>cat(S[max(0,i-1)][k]??0,S[i][k]??0,S[i+1][k]??0,S[min(n,i+2)][k]??0,f);
   const y=g(0),rx=g(3),x=Math.sin(a),z=Math.cos(a),rz=z>0?g(4):g(5),q=g(6)||2,ar=g(7),k=Math.pow(Math.pow(abs(x)/rx,q)+Math.pow(abs(z)/rz,q),-1/q),r=k+ar*Math.exp(-abs(a)*5.5);return[g(1)+x*r,y,g(2)+z*r,x,z];};};
 /* fio grosso ao longo de uma linha: borda virada, arame, correia redonda */
-const cordao=(o,m,P,r,tom=1,fecha=0,n=6)=>{const L=P.map(p=>V(...p)),c=new THREE.CatmullRomCurve3(L,!!fecha,'centripetal'),N=P.length*2,fr=c.computeFrenetFrames(N,!!fecha),pt=c.getSpacedPoints(N);o.grade(m,N,n,(s,t)=>{const i=Math.round(s*N),a=-t*2*PI,q=pt[i],b=fr.normals[i],d=fr.binormals[i],x=Math.cos(a)*r,y=Math.sin(a)*r;return[q.x+b.x*x+d.x*y,q.y+b.y*x+d.y*y,q.z+b.z*x+d.z*y];},(s,t)=>[s,t],{tom});};
+export const cordao=(o,m,P,r,tom=1,fecha=0,n=6)=>{const L=P.map(p=>V(...p)),c=new THREE.CatmullRomCurve3(L,!!fecha,'centripetal'),N=P.length*2,fr=c.computeFrenetFrames(N,!!fecha),pt=c.getSpacedPoints(N);o.grade(m,N,n,(s,t)=>{const i=Math.round(s*N),a=-t*2*PI,q=pt[i],b=fr.normals[i],d=fr.binormals[i],x=Math.cos(a)*r,y=Math.sin(a)*r;return[q.x+b.x*x+d.x*y,q.y+b.y*x+d.y*y,q.z+b.z*x+d.z*y];},(s,t)=>[s,t],{tom});};
 /* borda torcida, como a das armaduras de parada: gomo a cada 9 mm */
 const torcida=(o,m,P,r,tom=1,fecha=0)=>{const c=new THREE.CatmullRomCurve3(P.map(p=>V(...p)),!!fecha,'centripetal'),l=c.getLength(),N=Math.min(220,Math.max(8,Math.round(l/.0036))),fr=c.computeFrenetFrames(N,!!fecha),pt=c.getSpacedPoints(N),n=8;o.grade(m,N,n,(s,t)=>{const i=Math.round(s*N),a=-t*2*PI,q=pt[i],b=fr.normals[i],d=fr.binormals[i],R=r*(.86+.30*abs(Math.cos(a*.5*2+s*l/.009*PI))),x=Math.cos(a)*R,y=Math.sin(a)*R;return[q.x+b.x*x+d.x*y,q.y+b.y*x+d.y*y,q.z+b.z*x+d.z*y];},(s,t)=>[s,t],{tom});};
 /* placa com espessura, borda virada e rebites. a0,a1: arco (número ou função de t); rel(s,t): relevo em metros; lt: faixa de latão por lado; corta(a): quanto a barra desce em cada ângulo */
@@ -33,11 +33,11 @@ const bicos=(n,h,f=0)=>(a,s)=>h*Math.pow(abs(Math.cos(s*PI*n+f)),2.2);
 /* canelura: sulco vivo entre nervuras, em leque a partir do ponto (s0,t0) */
 const leque=(s0,t0,n,h,ab=1.2)=>(s,t)=>{const u=(s-s0)/(.18+abs(t-t0)*ab),q=abs(u)>.5?0:1;return q*h*(1-2*Math.pow(abs(Math.sin(u*PI*n)),.55))*ss(.5,.40,abs(u))*ss(.04,.22,abs(t-t0));};
 /* saia aberta: cone cortado em baixo, barra irregular */
-const saia=(cx,y1,y0,r1,r0,fz=1,rg=.012,n=9)=>(x,y,z)=>{const t=clamp((y1-y)/(y1-y0),0,1),X=x-cx*t,a=Math.atan2(X,z),r=mix(r1,r0,t)+.007*t*Math.sin(a*n);return max(H(X,z*fz)-r,y0+rg*Math.sin(a*5+cx*30)+rg*.6*Math.sin(a*13)-y,y-y1);};
-const roda=(x,y,z,p)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(x,y,z)).setPosition(...(p||[0,0,0]));
+export const saia=(cx,y1,y0,r1,r0,fz=1,rg=.012,n=9)=>(x,y,z)=>{const t=clamp((y1-y)/(y1-y0),0,1),X=x-cx*t,a=Math.atan2(X,z),r=mix(r1,r0,t)+.007*t*Math.sin(a*n);return max(H(X,z*fz)-r,y0+rg*Math.sin(a*5+cx*30)+rg*.6*Math.sin(a*13)-y,y-y1);};
+export const roda=(x,y,z,p)=>new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(x,y,z)).setPosition(...(p||[0,0,0]));
 /* moldura de um membro: +y vai da ponta para a raiz, +z continua sendo a frente */
-const membro=(a,b)=>{const y=V(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(),z=V(0,0,1).addScaledVector(y,-y.z).normalize(),x=y.clone().cross(z);return new THREE.Matrix4().makeBasis(x,y,z).setPosition(...a);};
-const amassa=(x,y,k,r,d)=>(s,t)=>-d*Math.exp(-((s-x)**2/(r*r)+(t-y)**2/(r*r*k)));
+export const membro=(a,b)=>{const y=V(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize(),z=V(0,0,1).addScaledVector(y,-y.z).normalize(),x=y.clone().cross(z);return new THREE.Matrix4().makeBasis(x,y,z).setPosition(...a);};
+export const amassa=(x,y,k,r,d)=>(s,t)=>-d*Math.exp(-((s-x)**2/(r*r)+(t-y)**2/(r*r*k)));
 
 export function cavaleiro(TX){const C=new Armado(OSSOS);for(const n of'ED'){C.polos['braco'+n]=V(0,0,-1);C.polos['coxa'+n]=V(0,0,1);}
   /* ===== parte mole: gibão acolchoado, malha, calça, rosto ===== */

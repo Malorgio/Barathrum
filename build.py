@@ -61,6 +61,7 @@ if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermer
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))
+dados['vazios'] = pacote('vazios', arquivos('assets/vazios'))
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
