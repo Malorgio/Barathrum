@@ -41,7 +41,8 @@ float alt(vec2 p,bool fino){vec4 s=sd(p);if(modo==3){if(s.r<0.)return -60.;retur
  if(modo==0){float h=-60.;if(s.b>0.)h=4.;if(s.r+g*.3>0.)h=max(h,min(s.r+g*.3,9.)*1.25);float d=s.g+g*.35;if(d>0.)h=max(h,24.+min(d,9.)*1.5+g-(fino?racha(p)*4.:0.));return h;}
  if(modo==1){float d=s.r+(fb(p*.03)-.5)*9.+g;if(d<0.)return -60.;float h=min(d,16.)*1.1+(fb(p*.011)-.5)*16.+g*1.4-(fino?racha(p*.8)*2.5:0.);float e=s.g+g*.2;h+=3.5*exp(-abs(e+3.)*.3)*step(e,0.);h-=clamp(e*2.4,0.,20.);return h;}
  float h=-26.+(fino?(texture(WC,p/540.).g-.4)*9.:0.);{float x=mod(p.x+90.,180.)-90.;h-=14.*smoothstep(5.,1.,abs(abs(x)-90.));}float d=s.r+(fb(p*.03)-.5)*5.;if(d>0.)h=min(d,9.)*1.1+(fb(p*.014)-.5)*8.+g*1.3-(fino?racha(p*.8)*2.:0.);if(s.b>0.)h+=sqrt(max(0.,min(s.b,15.)*(30.-min(s.b,15.))))*.95;if(s.g>0.)h=-40.;return h;}
-vec3 fogo(float k){k=max(k,0.);vec3 c=mix(vec3(.20,.012,.003),vec3(1.,.20,.025),smoothstep(.05,.55,k));c=mix(c,vec3(1.35,.62,.16),smoothstep(.55,1.05,k));c=mix(c,vec3(1.7,1.25,.70),smoothstep(1.05,1.6,k));return c*min(k*1.7,1.6);}
+/* marca e heráldica: brasa e ferro com as cores medidas em original-brasa.jpg */
+vec3 fogo(float k){k=max(k,0.);if(modo==1||modo==3){vec3 c=mix(vec3(.26,.014,.004),vec3(.95,.105,.018),smoothstep(.05,.60,k));c=mix(c,vec3(1.15,.30,.065),smoothstep(.60,1.15,k));c=mix(c,vec3(1.35,.62,.22),smoothstep(1.15,1.9,k));return c*min(k*1.6,1.35);}vec3 c=mix(vec3(.20,.012,.003),vec3(1.,.20,.025),smoothstep(.05,.55,k));c=mix(c,vec3(1.35,.62,.16),smoothstep(.55,1.05,k));c=mix(c,vec3(1.7,1.25,.70),smoothstep(1.05,1.6,k));return c*min(k*1.7,1.6);}
 vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
 float nevoa(vec2 p,float z){vec2 q=p*.0023*z+vec2(t*.035,t*-.012)*z;vec2 w=vec2(fb(q*1.6+t*.02),fb(q*1.6+vec2(5.2,1.3)-t*.017))-.5;float a=n(q+w*.9)*.55+n(q*2.1+w*1.3+3.)*.28+n(q*4.3+w+8.)*.12+n(q*9.+5.)*.05;return pow(smoothstep(.22,.92,a),1.5);}
 void main(){vec2 p=v;vec4 s=sd(p);float e=max(px*.8,.5);float h=alt(p,true);vec3 N=normalize(vec3(-(alt(p+vec2(e,0.),true)-h)/e,-(alt(p+vec2(0.,e),true)-h)/e,1.));
@@ -75,13 +76,13 @@ void main(){vec2 p=v;vec4 s=sd(p);float e=max(px*.8,.5);float h=alt(p,true);vec3
    float y=smoothstep(-40.,400.,p.y),oi=exp(-R*.0105),mancha=.45+.8*smoothstep(.36,.58,fb(p*.012+vec2(0.,-t*.03)));
    /* rachas: poucas e escuras em cima, muitas e acesas embaixo, como nas letras */
    float fd=fenda(p),onde=mix(smoothstep(.56,.62,fb(p*.012+4.)),smoothstep(.30,.42,fb(p*.012+4.)),y),rc=smoothstep(2.4,.5,fd)*onde,ca=exp(-fd*.115)*onde;
-   float grao=.30+1.25*pow(f*.5+f2*.5,1.3)+.5*(fb(p*.05)-.4);vec3 fe=vec3(1.,.965,.92)*pow(m,2.5)*1.75*max(grao,.1)*(1.-.88*rc*met)*dl*I;r=fe+r*.42*met;
+   float grao=.30+1.25*pow(f*.5+f2*.5,1.3)+.5*(fb(p*.05)-.4);vec3 fe=vec3(1.,.87,.79)*pow(m,2.05)*.66*max(grao+.9*(fb(p*.21+3.)-.47)+.35*(n(p*.75)-.5),.08)*(1.-.88*rc*met)*dl*I;r=fe+r*vec3(1.,.88,.80)*.20*met;
    r+=vec3(1.,.22,.035)*B*vida*(ml*2.6+.008)*(oi*1.4+y*y*.75);
    float hot=(y*1.35+.30*smoothstep(240.,70.,R))*mancha;r+=fogo(min((rc*1.35+ca*.72)*hot,1.12)*met*vida)*B;
-   float lb=fb(vec2(p.x*.018,p.y*.012+t*.30));r+=fogo(vao*(.05+.95*lb*lb*1.6)*(oi*.8+y*.95)*vida*smoothstep(3.,14.,s.r))*B*.85;
+   float lb=fb(vec2(p.x*.018,p.y*.012+t*.30));r+=fogo(vao*(.05+.95*lb*lb*1.6)*(oi*.8+y*.95)*vida*smoothstep(3.,14.,s.r))*B*.42;
    float dentro=smoothstep(-1.5,1.5,s.g);if(dentro>0.){float an=atan(u.y,u.x),lab=fb(vec2(an*2.2,length(u)*.05-t*.35));vec3 fo=fogo(smoothstep(.12,1.0,m)*(.40+.95*lab)*vida*1.08);r=mix(r,fo*B+vec3(ml)*.10*I*(1.-min(B,1.)),dentro);}
   }
-  if(modo==1){float g=s.g+(n(p*.3)-.5)*1.2;/* a marca sai do martelo em brasa e esfria do meio da chapa para dentro do sulco */
+  if(modo==1){r*=vec3(1.18,1.03,.95)*(1.+.8*(fb(p*.21+3.)-.47)+.3*(n(p*.75)-.5));float g=s.g+(n(p*.3)-.5)*1.2;/* a marca sai do martelo em brasa e esfria do meio da chapa para dentro do sulco */
    float fundo=smoothstep(0.,7.,g),frio=fb(p*.018)*.5+fb(p*.05)*.5;float cal=fundo*(Q*1.25+B*.60*smoothstep(.40,.62,frio+.04*sin(t*.8)))*(.65+.6*smoothstep(1.,11.,g))*(p.y>70.?1.9:1.)*vida;r=mix(r,r*.35,fundo*.8)+fogo(cal);
    r+=vec3(1.,.21,.03)*c*exp(min(g,0.)*.05)*step(g,0.)*(Q*3.5+B*.9)*vida;r+=fogo(racha(p*.8)*.6*vida*smoothstep(-26.,-2.,g))*B*.6;}
   if(modo==2){float g=s.g;/* luz do fogo de dentro da fortaleza, que vaza pelo vão das letras */r+=vec3(1.,.27,.05)*c*exp(min(g,0.)*.045)*(mad?0.:1.)*B*2.6*vida;}

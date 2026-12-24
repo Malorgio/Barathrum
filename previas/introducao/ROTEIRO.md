@@ -6,17 +6,19 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Terceira rodada, 24/12/2026.** Escolhidos por Felipe: marca de ferreiro, abertura da praia e um desenho novo de heráldica, enviado por Felipe (`heraldica-aprovada.jpg`), com o pedido de fazê-lo na linguagem do logo. O resultado é `r3-heraldica` e espera o sim.
 
+**Quarta rodada, 24/12/2026.** Felipe pediu a heráldica na mesma cor e material do logo, e a marca de ferreiro também entrou no ajuste. As cores do ferro e da brasa foram medidas em `original-brasa.jpg` e aplicadas às duas peças: `r4-heraldica` e `r4-estudio-marca`. O vídeo passou a ter o índice no começo e arquivo menor, porque não tocou direito para Felipe.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Som | Quadro |
 |---|---|---|---|
 | 0,0 a 1,2 s | Preto absoluto | Silêncio | `1-preto` |
-| 1,2 s | Primeira martelada: o nome acende na barra de ferro, em brasa viva, e a luz começa a subir | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r2-estudio-marca` |
+| 1,2 s | Primeira martelada: o nome acende na barra de ferro, em brasa viva, e a luz começa a subir | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r4-estudio-marca` |
 | 1,2 a 3,6 s | O nome esfria; a barra aparece devagar. O nome não se move | Corda grave entra como pedra arrastada | |
 | 3,6 s | Segunda martelada: nome completo e legível | Segundo tambor, mais longe; metal distante, uma vez | |
 | 5,7 a 6,6 s | Tudo volta ao preto | A cauda morre; silêncio | |
 | 6,6 a 9,3 s | Névoa sobre preto; a lamparina de ferro sai dela | Tambores em camadas a partir de 7,8 s, corda em repetição curta | |
-| 9,4 s | O olho abre e a brasa corre pelo ferro | Primeira nota do tema | `r3-heraldica` |
+| 9,4 s | O olho abre e a brasa corre pelo ferro | Primeira nota do tema | `r4-heraldica` |
 | 10,6 / 11,8 s | A lamparina parada, só o fogo respira | Segunda e terceira notas; um sino grave responde | |
 | 13,3 a 14,8 s | A pedra escurece e a névoa do lago aparece por trás | O tambor recua | |
 | 14,8 s | O lago, vivo: névoa, água, fogueira, corvo no píer | O tema abre: corda, metal grave, coro baixo; vento do lago por baixo | |
