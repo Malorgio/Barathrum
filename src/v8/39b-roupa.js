@@ -44,7 +44,14 @@
     saturnino:{corpo:'tunica',cor:'oleada',manga:'cinza',calca:'ferro',luva:1,cabeca:'gorro',cab:'cinza',lama:.2,capa:1},
     lurdes:{corpo:'vestido',cor:'cinza',avental:'couro',lama:.15},                             // sem luva: testa o fio na unha
     celina:{corpo:'habito',cor:'carvao',cabeca:'capuz',cab:'fumo',lama:.1},                    // onze anos de luto
-    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25}};
+    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25},
+    /* os seis do quadro: feltro de mina, couro no joelho e barro até a coxa */
+    firmo:{corpo:'tunica',cor:'cinza',manga:'ferro',calca:'fumo',luva:1,cabeca:'gorro',cab:'parda',lama:.35},
+    justa:{corpo:'tunica',cor:'parda',manga:'cinza',calca:'ferro',avental:'couro',cabeca:'capuz',cab:'crua',lama:.4},
+    valdo:{corpo:'tunica',cor:'ocre',manga:'crua',calca:'ferro',avental:'canhamo',cabeca:'gorro',cab:'cinza',lama:.25},
+    crispim:{corpo:'tunica',cor:'oleada',manga:'parda',calca:'fumo',cabeca:'gorro',cab:'preta',lama:.38},
+    isaura:{corpo:'tunica',cor:'ruiva',manga:'fumo',calca:'carvao',avental:'couro',luva:1,lama:.15},
+    bastiao:{corpo:'tunica',cor:'carvao',manga:'ferro',calca:'ferro',luva:1,longa:1.25,cabeca:'gorro',cab:'fumo',lama:.3}};
   /* ---- Ukhùr: linho solto, ocre e anil, calça larga e sandália; nada que prenda o calor ---- */
   const UK={
     ixa:{corpo:'vestido',cor:'ocre',avental:'canhamo',fita:BORDA,conta:1,lama:.12},           // a Escultora: a única conta de Lumen da cidade

@@ -67712,7 +67712,14 @@ class V8Geo{
     saturnino:{corpo:'tunica',cor:'oleada',manga:'cinza',calca:'ferro',luva:1,cabeca:'gorro',cab:'cinza',lama:.2,capa:1},
     lurdes:{corpo:'vestido',cor:'cinza',avental:'couro',lama:.15},                             // sem luva: testa o fio na unha
     celina:{corpo:'habito',cor:'carvao',cabeca:'capuz',cab:'fumo',lama:.1},                    // onze anos de luto
-    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25}};
+    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25},
+    /* os seis do quadro: feltro de mina, couro no joelho e barro até a coxa */
+    firmo:{corpo:'tunica',cor:'cinza',manga:'ferro',calca:'fumo',luva:1,cabeca:'gorro',cab:'parda',lama:.35},
+    justa:{corpo:'tunica',cor:'parda',manga:'cinza',calca:'ferro',avental:'couro',cabeca:'capuz',cab:'crua',lama:.4},
+    valdo:{corpo:'tunica',cor:'ocre',manga:'crua',calca:'ferro',avental:'canhamo',cabeca:'gorro',cab:'cinza',lama:.25},
+    crispim:{corpo:'tunica',cor:'oleada',manga:'parda',calca:'fumo',cabeca:'gorro',cab:'preta',lama:.38},
+    isaura:{corpo:'tunica',cor:'ruiva',manga:'fumo',calca:'carvao',avental:'couro',luva:1,lama:.15},
+    bastiao:{corpo:'tunica',cor:'carvao',manga:'ferro',calca:'ferro',luva:1,longa:1.25,cabeca:'gorro',cab:'fumo',lama:.3}};
   /* ---- Ukhùr: linho solto, ocre e anil, calça larga e sandália; nada que prenda o calor ---- */
   const UK={
     ixa:{corpo:'vestido',cor:'ocre',avental:'canhamo',fita:BORDA,conta:1,lama:.12},           // a Escultora: a única conta de Lumen da cidade
@@ -73966,25 +73973,49 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   celina:{casa:'viuva',n:'Celina',a:'do Turno Vazio',c:'a mulher que não olha para a laje',i:40,f:1,m:'casa das viúvas, primeiro terraço',o:'remenda aventais de couro',r:{agostinho:'o nome do marido está na fila de baixo'},j:'Para de falar quando o sino bate e conta junto.',h:'O marido desceu para a galeria velha num turno que não estava no quadro. Cinco desceram.',v:{fem:1,dress:1,c1:0x2a2830,hairLen:.3},
    t:'Você subiu o colo. Então já ouviu bater lá dentro.',d:['O quadro diz que ele está de folga. Faz onze anos.','Na galeria eles respondem. Não é saudade. É turno.'],u:'De noite eu deixo a porta aberta. Para ele não ter que bater.',w:'Chuva cobre o barulho da galeria. Durmo melhor.',g:[9,'O Turno Perdido não morreu. Ficou. Ninguém riscou a saída deles.',null],k:['Se você descer, risque a saída. Quatro e o quinto por cima. É só isso que eles esperam.'],s:null},
   fagulha:{casa:'casa',n:'Quim Fagulha',a:'o Aprendiz',c:'o menino de orelha queimada',i:11,m:'com a avó, segundo terraço',o:'leva brasa da forja para os braseiros',r:{brigida:'quer ser ela',saturnino:'deixa ele tocar a roda'},j:'Corre a escada inteira de dois em dois.',h:'Nasceu num turno da noite e diz que por isso não tem sono.',v:{fem:0,dress:0,c1:0x4a3a2a},kid:1,
-   t:'Tem brasa? Não? Então sai da frente.',d:['Vinte e oito degraus por lance. Eu sei de olho fechado.','Um dia eu desço na gaiola sem o Saturnino ver.'],u:'De noite eu escuto a galeria e bato junto, baixinho.',w:'Com chuva eu levo brasa num caco de panela.',g:[10,'Eu já subi na laje. A grade é nova, mas o cadeado é velho.',null],k:['Lá de dentro me deram bom-dia. No ritmo. Eu respondi.'],s:null}};
+   t:'Tem brasa? Não? Então sai da frente.',d:['Vinte e oito degraus por lance. Eu sei de olho fechado.','Um dia eu desço na gaiola sem o Saturnino ver.'],u:'De noite eu escuto a galeria e bato junto, baixinho.',w:'Com chuva eu levo brasa num caco de panela.',g:[10,'Eu já subi na laje. A grade é nova, mas o cadeado é velho.',null],k:['Lá de dentro me deram bom-dia. No ritmo. Eu respondi.'],s:null},
+  /* ---- os seis do quadro: dois por turno. Descem, sobem, comem e dormem quando o sino manda ---- */
+  firmo:{casa:'lampada',n:'Firmo Candeia',a:'do turno das seis',c:'o mineiro de lamparina no cinto',i:33,m:'casa das lamparinas',o:'abre o turno da manhã na boca da mina',r:{agostinho:'risca o nome antes de o velho pedir',justa:'desce na frente dela para ver o chão'},j:'Apaga a lamparina com os dedos, mesmo tendo tampa.',h:'Começou enchendo lamparina de sebo. Hoje confere quantas voltam acesas.',v:{fem:0,dress:0,c1:0x3a3129,beard:.3},
+   t:'Se for descer, leve duas luzes. Uma é para perder.',d:['Às seis eu risco. Às duas eu risco de novo. O resto do dia é meu, e eu durmo.','Lamparina que volta apagada eu não encho no mesmo dia.'],u:'A esta hora o turno é dos outros. Eu só escuto.',w:'Chuva aqui em cima é goteira lá embaixo, dois dias depois.',g:[12,'Conto as lamparinas na saída. Teve manhã de voltar uma a mais, acesa, sem mão.',null],k:['Pendurei com as outras. No dia seguinte o gancho estava vazio e quente.'],s:null},
+  justa:{casa:'lampada',n:'Justa Meia-Pedra',a:'do turno das seis',c:'a mulher de mãos cinzentas de lama fina',i:29,f:1,m:'casa das lamparinas',o:'lava e separa o minério',r:{firmo:'irmão; ronca',dulce:'deve a ela três canecas'},j:'Cheira a pedra antes de jogar fora.',h:'Separa minério desde que a mão coube na peneira.',v:{fem:1,dress:0,c1:0x47413a,hairLen:.1},
+   t:'Pisa fora do canal. A lama daqui é dinheiro.',d:['De cada dez pedras, uma paga as outras nove.','Água fria de manhã, caldo quente às duas. O dia tem dois lados.'],u:'Minhas mãos só esquentam de noite.',w:'Com chuva o canal lava sozinho e leva o bom junto.',g:[11,'Achei na peneira um botão de osso, igual aos da farda velha. Veio com o minério de hoje.',null],k:['Costurei no meu casaco. A Celina olhou e não perguntou.'],s:null},
+  valdo:{casa:'casamata',n:'Valdo Escora',a:'do turno das duas',c:'o carpinteiro de mina, com serragem no cabelo',i:41,m:'casa junto à casamata',o:'corta e assenta as escoras',r:{crispim:'ensina a escutar madeira',saturnino:'não confia na gaiola dele'},j:'Bate duas vezes em qualquer viga antes de passar por baixo.',h:'Uma escora dele segurou nove homens. Outra, não.',v:{fem:0,dress:0,c1:0x4b3d2c,beard:.5,belly:.2},
+   t:'Madeira avisa. Pedra, não.',d:['Quando a escora range, está trabalhando. Quando cala, corra.','Desço às duas. Se quiser conversa, que seja antes do sino.'],u:'Turno da tarde acaba no escuro. A gente troca um escuro pelo outro.',w:'Madeira molhada aguenta menos. Ninguém põe isso no quadro.',g:[12,'Na galeria velha tem escora nova. Bem cortada. O encaixe é o meu, e eu nunca entrei lá.',null],k:['Medi o encaixe com a mão. Coube. Até o erro é o meu.'],s:null},
+  crispim:{casa:'casamata',n:'Crispim Três-Ossos',a:'do turno das duas',c:'o rapaz com a mão enfaixada',i:22,m:'casa junto à casamata',o:'empurra o vagonete até o pátio',r:{valdo:'mestre dele no turno',fagulha:'conta a ele o que não devia'},j:'Ri antes de contar coisa ruim.',h:'O vagonete passou na mão dele no primeiro dia. Voltou no segundo.',v:{fem:0,dress:0,c1:0x35322e},
+   t:'São três ossos, sim. Os três da mesma mão.',d:['O vagonete puxa para a esquerda. Todo mundo sabe, ninguém conserta.','O Valdo diz que eu escuto pouco. Não ouvi direito.'],u:'Depois das dez eu como por dois e durmo por três.',w:'Trilho molhado, mão longe da roda. Aprendi.',g:[11,'Outro dia empurrei o vagonete e ele ficou leve no meio da subida. Alguém empurrava comigo.',null],k:['Agradeci. Foi por educação. Aí ficou pesado de novo.'],s:null},
+  isaura:{casa:'mestre',n:'Isaura Brasa-Mansa',a:'do turno das dez',c:'a mulher de rosto corado de um lado só',i:37,f:1,m:'casa de cima, terceiro terraço',o:'cuida do fogo enquanto a cidade dorme',r:{teodoro:'divide com ele a fornalha da noite',brigida:'recebe dela o fogo aceso'},j:'Fica sempre do mesmo lado da fornalha.',h:'Veio cobrir uma noite no lugar de alguém. Faz sete anos.',v:{fem:1,dress:0,c1:0x4a2f22,hairLen:.06},
+   t:'Se me viu de dia, sonhou.',d:['O fogo da noite é mais manso. Ninguém grita com ele.','Durmo com a janela tapada. O sol faz barulho.'],u:'Agora sim. Bom dia.',w:'Chuva na chaminé é o fogo falando dormindo.',g:[10,'Às três da manhã a forja puxa o ar de baixo, da mina. Vem morno, com cheiro de caldo.',null],k:['Perguntei à Dulce o que ela pôs nas cinco tigelas. Era o mesmo cheiro.'],s:null},
+  bastiao:{casa:'mestre',n:'Bastião Surdo',a:'do turno das dez',c:'o homem grande que lê os lábios',i:55,m:'casa de cima, terceiro terraço',o:'guarda a boca da mina de noite',r:{isaura:'casado com ela; veem-se pouco no claro',agostinho:'é o único que risca sem ouvir o sino'},j:'Põe a mão no chão para saber quem vem.',h:'Perdeu o ouvido num desabamento. Ouve pela sola do pé.',v:{fem:0,dress:0,c1:0x2c2b2a,beard:.7,belly:.4},
+   t:'Fala de frente. De costas eu não te escuto.',d:['Todos dizem que a galeria bate. Eu não ouço. Eu sinto no joelho.','De noite só fica aqui quem não se assusta com barulho. Achei graça.'],u:'Fica fora do trilho. Eu não vou te ouvir gritar.',w:'Chuva no chão atrapalha. Parece muita gente chegando.',g:[12,'Já pus a mão no trilho às quatro da manhã. Cinco pessoas subindo. Esperei. Ninguém saiu.',null],k:['Desde então eu deixo a grade encostada. Bater também cansa.'],s:null}};
   /* ---- as portas das casas entram no mapa de portas da rotina ---- */
   /* a porta de cada um, na rua: as casas da cidade nova são fechadas */
-  const PORTAS={turno:'quadro',forja:'fundicao',fundidor:'fundidor',carvoeiro:'carvoeiro',cantina:'cantina',armazem:'armazem',guincho:'guincho',afiador:'afiadora',viuva:'viuva',casa:'aprendiz'},porta={};
+  const PORTAS={turno:'quadro',forja:'fundicao',fundidor:'fundidor',carvoeiro:'carvoeiro',cantina:'cantina',armazem:'armazem',guincho:'guincho',afiador:'afiadora',viuva:'viuva',casa:'aprendiz',lampada:'lampada',casamata:'casamata',mestre:'mestre',/* e as salas que abrem: quem está nelas aparece lá dentro (89zg) */guilda:'guilda',igreja:'adro'},porta={};
   for(const k in PORTAS){const[x,z]=mundo(...LUG[PORTAS[k]]),p={x,z,c:{gente:[],fer:1}};V8.rotina.portas.push(p);porta[k]=p;}
-  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av);
+  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av),S=(h,k)=>D(h,porta[k]);
+  /* S = dentro de uma sala aberta; L e P = na rua; D = em casa */
   const ESCALA={
-   agostinho:c=>[L(5.5,'quadro','posto',-1,0),L(9,'plataforma','posto',1,-.3),L(13.5,'quadro','posto',-1,0),L(16,'patio','posto',0,1),L(21.5,'quadro','posto',-1,0),D(22.3,c)],
-   brigida:c=>[L(5.8,'fundicao','trabalho',1,-.4),L(13.8,'guilda','posto',1,0),L(15,'fundicao','trabalho',1,-.4),D(21.8,c)],
-   teodoro:c=>[P(6,4.6,4.4,'trabalho',1,.2),L(14.2,'mercado','posto',0,-1),D(15.2,c),L(21.8,'fundicao','trabalho',1,.2)],/* o turno da noite: a fornalha não apaga */
-   jacinto:c=>[P(6.5,12.4,21.4,'trabalho',0,1),L(13,'cantina','posto',0,1),L(15,'carvao','posto',0,1),D(20.5,c)],
-   dulce:c=>[L(6,'cantina','trabalho',0,1),D(21.4,c)],
-   nicolau:c=>[L(7,'armazem','trabalho',0,-1),L(12.5,'cantina','posto',0,1),L(13.5,'armazem','trabalho',0,-1),D(19.5,c)],
-   saturnino:c=>[L(6,'guincho','trabalho',1,0),L(12,'levada','posto',0,-1),L(14,'guincho','trabalho',1,0),D(20,c)],
-   lurdes:c=>[L(7,'afiadora','trabalho',0,-1),L(12,'mercado','posto',0,-1),L(13.2,'afiadora','trabalho',0,-1),D(20.2,c)],
-   celina:c=>[L(7.5,'viuva','posto',1,0),L(11,'adro','posto',1,0),L(13,'viuva','posto',1,0),D(18.5,c)],
-   fagulha:c=>[L(7.2,'rua','posto',0,1),P(9.5,46,-20,'posto',-1,0),L(12,'fundicao','posto',1,0),L(15,'lavagem','posto',0,1),D(18,c)]};
+   agostinho:c=>[S(5.3,'turno'),L(9,'plataforma','posto',1,-.3),S(10.5,'guilda'),S(13.3,'turno'),L(15,'patio','posto',0,1),S(18,'cantina'),S(19.2,'turno')],
+   brigida:c=>[L(5.8,'fundicao','trabalho',1,-.4),S(13.8,'guilda'),L(15,'fundicao','trabalho',1,-.4),D(21.8,c)],
+   teodoro:c=>[P(6,4.6,4.4,'trabalho',1,.2),S(14.2,'cantina'),D(15.2,c),L(21.8,'fundicao','trabalho',1,.2)],/* o turno da noite: a fornalha não apaga */
+   jacinto:c=>[P(6.5,12.4,21.4,'trabalho',0,1),S(12.8,'cantina'),L(15,'carvao','posto',0,1),D(20.5,c)],
+   dulce:c=>[S(5,'cantina'),L(9.6,'cantina','posto',0,1),S(10.6,'cantina')],
+   nicolau:c=>[L(7,'armazem','trabalho',0,-1),S(12.3,'cantina'),L(13.5,'armazem','trabalho',0,-1),S(17.5,'guilda'),D(19.5,c)],
+   saturnino:c=>[L(6,'guincho','trabalho',1,0),L(12,'levada','posto',0,-1),L(14,'guincho','trabalho',1,0),S(18,'igreja'),D(20,c)],
+   lurdes:c=>[L(7,'afiadora','trabalho',0,-1),L(12,'mercado','posto',0,-1),L(13.2,'afiadora','trabalho',0,-1),S(18.3,'cantina'),D(20.2,c)],
+   celina:c=>[L(7.5,'viuva','posto',1,0),S(10.5,'igreja'),L(13,'viuva','posto',1,0),S(17,'igreja'),D(18.8,c)],
+   fagulha:c=>[L(7.2,'rua','posto',0,1),P(9.5,46,-20,'posto',-1,0),S(12,'cantina'),L(13.2,'fundicao','posto',1,0),L(15,'lavagem','posto',0,1),D(18,c)],
+   /* das seis às duas */
+   firmo:c=>[S(5.4,'turno'),L(6.1,'mina','trabalho',1,-.2),S(14,'turno'),S(14.5,'cantina'),L(16,'mercado','posto',0,-1),D(18,c)],
+   justa:c=>[S(5.5,'turno'),L(6.1,'lavagem','trabalho',0,1),S(14,'turno'),S(14.6,'cantina'),L(16.2,'patio','posto',1,0),D(18.4,c)],
+   /* das duas às dez */
+   valdo:c=>[L(9.5,'casamata','trabalho',0,1),S(12.4,'cantina'),S(13.5,'turno'),L(14.1,'mina','trabalho',1,-.2),S(22,'turno'),S(22.4,'cantina'),D(23.8,c)],
+   crispim:c=>[L(10,'rua','posto',0,1),S(12.5,'cantina'),S(13.5,'turno'),L(14.1,'plataforma','trabalho',1,-.3),S(22,'turno'),S(22.5,'cantina'),D(23.9,c)],
+   /* das dez às seis: dorme de manhã */
+   isaura:c=>[S(6.1,'turno'),S(6.6,'cantina'),D(7.6,c),S(17.2,'igreja'),S(18.6,'cantina'),S(21.4,'turno'),L(22.1,'fundicao','trabalho',1,-.4)],
+   bastiao:c=>[S(6.1,'turno'),S(6.6,'cantina'),D(7.7,c),L(17,'adro','posto',1,0),S(18.7,'cantina'),S(21.4,'turno'),L(22.1,'mina','trabalho',1,-.2)]};
+  C.portaDe=porta;
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ferrugal) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
+    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.casaFer=p.casa;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
   /* ================= CAMINHO: GRADE SOBRE A CIDADE ================= */
   const CL=.6,U0=-36,V0=-66,NU=Math.ceil((113-U0)/CL),NV=Math.ceil(130/CL);let livre=null,alt=null;
   const idx=(u,v)=>{const a=Math.round((u-U0)/CL),b=Math.round((v-V0)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>U0+(i%NU)*CL,cv=i=>V0+(i/NU|0)*CL;
@@ -81963,6 +81994,84 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);if(g&&g.buttons[0]&&g.buttons[0].pressed)pulou=true;return !pulou;};
   const pula=e=>{if(!sg.classList.contains('ve')||!PS.classList.contains('on')||e.repeat||pulou)return;pulou=true;e.preventDefault();e.stopImmediatePropagation();};
   addEventListener('keydown',pula,true);PS.addEventListener('pointerdown',pula,true);
+}
+</script>
+<script type="text/plain" data-p="89zg-ferrugal-dentro">/* ---------- V8.62 — FERRUGAL: GENTE NAS SALAS E OS TRÊS TURNOS ----------
+   Quem o quadro (88h) manda para a igreja, a guilda, a cantina ou a Casa do Turno some da rua
+   pela porta e está mesmo lá dentro: chega andando, risca o quadro, senta, come, levanta quando
+   o sino bate. É a mesma pessoa da rua, com a mesma memória; não há figurante.
+   Só trabalha com você na sala. Fica depois de 89r porque a pose sentada vem por cima de todas. */
+{
+  const C=V8.ferrugal,{SALAS,Z,em,campo}=C.salas,G=V8.GENTE,PI=Math.PI,hyp=Math.hypot,fy=ZONES[Z].fy;
+  /* [x, z, rumo, sentado, segundos] na medida da própria sala; rumo 0 olha para +z */
+  const RISCA=[.45,-3.3,PI,0,7],RISCA2=[1.3,-3.3,PI,0,9],riscando=a=>a===RISCA||a===RISCA2,LIVRO=[2.6,-1.75,PI-.35,0,9];
+  const PROPRIO={
+    cantina:{dulce:[[-3.95,-1.6,-PI/2,0,34],[3.2,-2.7,PI,0,16],[-3.1,-.1,PI/2,0,12]]},
+    turno:{agostinho:[[-1,-3.3,PI,0,38],LIVRO,[-.9,.6,PI,1,50]]},
+    igreja:{celina:[[-3.75,3.45,-PI/2,0,45],[-2.2,1.35,PI,1,70]],saturnino:[[1.9,-1.75,PI,1,999]],isaura:[[2.9,-3.3,PI,1,999]]},
+    guilda:{agostinho:[[0,3.95,PI,1,60],[-8,-3,PI,0,20]],brigida:[[-4.75,.35,PI/2,1,999]],nicolau:[[2.7,.2,PI/2,0,22],[2.4,3.95,PI,1,60]]}};
+  const LUGARES={
+    cantina:[[-1.18,.72,PI,1],[.98,-1.12,0,1],[.26,.72,PI,1],[-.46,-1.12,0,1],[1.7,.72,PI,1],[2.42,-1.12,0,1],[3.14,.72,PI,1],[-1.9,-1.12,0,1]],
+    turno:[[1.1,.6,PI,1],[-.5,-1,PI,1],[.7,-1,PI,1],[4.53,1.7,-PI/2,1],[4.53,.7,-PI/2,1]],
+    igreja:[[-2.2,-1.75,PI,1],[2.2,1.35,PI,1],[-3,-3.3,PI,1]],guilda:[[-2.4,3.95,PI,1],[1.2,3.95,PI,1],[4.75,.35,-PI/2,1]]};
+  const COME={cantina:1};
+  const naSala=(v,k)=>{const s=villagerSchedule(v),p=C.portaDe[k];return!!s&&s.mode==='recolhido'&&hyp(s.x-p.x,s.z-p.z)<1.5;};
+  /* ================= CAMINHO DENTRO DA SALA ================= */
+  const PS=.2,GR={};
+  const grade=k=>{if(GR[k])return GR[k];const s=SALAS[k],x0=s.c[0],z0=s.c[2],w=Math.ceil((s.c[1]-x0)/PS),h=Math.ceil((s.c[3]-z0)/PS),L=new Uint8Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(campo.sd(s.u0-(z0+(j+.5)*PS),s.v0+x0+(i+.5)*PS)>=.27)L[j*w+i]=1;
+    /* só vale o chão que se alcança a partir da porta */
+    const A=new Uint8Array(w*h),q0=()=>{let b=-1,bd=9;for(let n=0;n<L.length;n++)if(L[n]){const d=hyp(x0+(n%w+.5)*PS-s.d[0],z0+((n/w|0)+.5)*PS-s.d[1]);if(d<bd){bd=d;b=n;}}return b;},Q=[q0()];if(Q[0]>=0)A[Q[0]]=1;
+    for(let n=0;n<Q.length;n++){const i=Q[n],a=i%w;for(const d of[1,-1,w,-w]){const j=i+d;if(j<0||j>=L.length||(d===1&&a===w-1)||(d===-1&&a===0)||!L[j]||A[j])continue;A[j]=1;Q.push(j);}}
+    return GR[k]={A,w,h,x0,z0,cel:n=>[x0+(n%w+.5)*PS,z0+((n/w|0)+.5)*PS]};};
+  const perto=(g,x,z)=>{let b=-1,bd=1e9;for(let n=0;n<g.A.length;n++)if(g.A[n]){const c=g.cel(n),d=(c[0]-x)**2+(c[1]-z)**2;if(d<bd){bd=d;b=n;}}return b;};
+  const rota=(k,x,z,a)=>{const g=grade(k),s=perto(g,x,z),f=perto(g,a[0],a[1]);if(s<0||f<0)return[a];const de=new Int32Array(g.A.length).fill(-2),Q=[f];de[f]=-1;
+    for(let n=0;n<Q.length&&de[s]===-2;n++){const i=Q[n],c=i%g.w;for(const d of[1,-1,g.w,-g.w]){const j=i+d;if(j<0||j>=g.A.length||(d===1&&c===g.w-1)||(d===-1&&c===0)||de[j]!==-2||!g.A[j])continue;de[j]=i;Q.push(j);}}
+    if(de[s]===-2)return[a];const L=[];for(let i=s;i>=0;i=de[i])L.push(i);
+    const reto=(p,q)=>{const[a0,b0]=g.cel(p),[a1,b1]=g.cel(q),n=Math.ceil(hyp(a1-a0,b1-b0)/.1);for(let i=1;i<n;i++){const X=Math.floor((a0+(a1-a0)*i/n-g.x0)/PS),Y=Math.floor((b0+(b1-b0)*i/n-g.z0)/PS);if(!g.A[Y*g.w+X])return false;}return true;};
+    const O=[];let i=0;while(i<L.length-1){let m=L.length-1;while(m>i+1&&!reto(L[i],L[m]))m--;O.push(g.cel(L[m]));i=m;}if(!O.length)O.push(g.cel(f));O.push(a);return O;};
+  /* ================= QUEM ESTÁ ================= */
+  const DEN=new Map();let atual=null,novo=true,rT=0;
+  const larga=v=>{DEN.delete(v);if(v.k&&v.k.tool)v.k.tool.visible=true;v.emCasa=null;v.sentaFer=0;const p=v.porta||C.portaDe[atual||'turno'];v.pos.set(p.x,0,p.z);v.g.visible=false;v.rt=null;if(v.mv)v.mv.t=0;};
+  const vaga=(k,v)=>{const oc=[...DEN.values()].map(q=>q.P[q.P.length-1]);return LUGARES[k].find(a=>!oc.includes(a))||LUGARES[k][LUGARES[k].length-1];};
+  const plano=(k,v)=>{const p=PROPRIO[k][v.p];if(p)return p;const a=vaga(k,v);return k==='turno'?[[...DEN.values()].some(q=>q.P[0]===RISCA)?RISCA2:RISCA,a]:[a];};
+  const chegou=(v,k)=>{const P=plano(k,v),q={k,P,i:0,rot:null,vai:0,t:0,ph:Math.random()*9};
+    if(novo){q.i=riscando(P[0])?1:Math.floor(Math.random()*P.length);const a=P[q.i];q.x=a[0];q.z=a[1];q.yaw=a[2];q.rot=[];q.t=(a[4]||999)*Math.random();}
+    else{q.x=SALAS[k].d[0];q.z=SALAS[k].d[1];q.yaw=SALAS[k].y;}q.a=P[q.i];v.sentaFer=novo&&q.a[3]?1:0;DEN.set(v,q);};
+  for(const v of C.gente){const it=addInteract(Z,0,0,1.9,'Falar com '+v.name,()=>talkVillager(v),{cond:()=>DEN.has(v)&&!v.dead});Object.defineProperty(it,'label',{get:()=>'Falar com '+v.name});v.salaIt=it;}
+  const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);const k=player.zone===Z&&C.salas.obra?C.salas.sala():null;
+    if(k!==atual){for(const v of[...DEN.keys()])larga(v);atual=k;novo=true;rT=0;}if(!k)return;
+    const s=SALAS[k],[ox,oz]=em(s,0,0);
+    if((rT-=dt)<=0){rT=.5;for(const v of C.gente){if(v.dead)continue;const q=DEN.get(v),e=naSala(v,k);if(e&&!q){/* um por vez pela porta */if(novo||![...DEN.values()].some(o=>hyp(o.x-s.d[0],o.z-s.d[1])<1.1))chegou(v,k);}else if(q&&!!q.vai===e){q.vai=e?0:1;q.rot=null;}}novo=false;}
+    for(const[v,q]of[...DEN]){if(v.dead){larga(v);continue;}
+      const conversa=V8.conversando===v&&dlgOpen;let a=q.P[q.i],an=false,alvo=a[2];
+      if(q.vai)a=[s.d[0],s.d[1],0,0];
+      else if(!q.rot||!q.rot.length){if(q.rot&&!conversa&&(q.t+=dt)>(a[4]||999)&&q.P.length>1){/* quem só veio riscar risca uma vez e senta */if(!(riscando(q.P[0])&&q.i===1)){q.i=(q.i+1)%q.P.length;q.t=0;q.rot=null;a=q.P[q.i];}}}
+      q.a=a;if(!q.rot)q.rot=rota(k,q.x,q.z,a);
+      const w=q.rot[0];if(w){const dx=w[0]-q.x,dz=w[1]-q.z,d=hyp(dx,dz),ult=q.rot.length===1;
+          if(d<.05){q.rot.shift();if(ult)q.t=0;}else if(!conversa){const pe=hyp(player.pos.x-ox-q.x-dx/d*.6,player.pos.z-oz-q.z-dz/d*.6);let livre=pe>.55;
+            for(const[o,p]of DEN)if(o!==v&&p.rot&&p.rot.length&&hyp(p.x-q.x-dx/d*.5,p.z-q.z-dz/d*.5)<.42&&v.p<o.p)livre=false;/* dois na mesma passagem: um espera */
+            if(livre||(q.pr=(q.pr||0)+dt)>3){const m=Math.min(d,1.15*dt);q.x+=dx/d*m;q.z+=dz/d*m;an=true;if(livre)q.pr=0;}}
+          alvo=ult&&d<.7&&a[3]?a[2]:Math.atan2(dx,dz);}
+      else if(q.vai){larga(v);continue;}
+      const senta=!!a[3]&&!q.rot.length&&!q.vai;v.sentaFer+=((senta?1:0)-v.sentaFer)*Math.min(1,dt*5);
+      if(!an&&!senta&&conversa)alvo=Math.atan2(player.pos.x-ox-q.x,player.pos.z-oz-q.z);
+      let da=alvo-q.yaw;da=Math.atan2(Math.sin(da),Math.cos(da));q.yaw+=clamp(da,-dt*5,dt*5);
+      v.schedMode='posto';v.parado=!an;v.comeFer=senta&&COME[k]?1:0;q.ph+=dt;v.faseFer=q.ph;
+      const g=v.g;g.rotation.order='XYZ';g.position.set(ox+q.x,fy,oz+q.z);g.rotation.set(0,q.yaw,0);v.pos.set(ox+q.x,0,oz+q.z);v.yaw=q.yaw;v.salaIt.x=v.pos.x;v.salaIt.z=v.pos.z;
+      v.emCasa=[g.position.x,fy,g.position.z,q.yaw];g.visible=true;if(v.k&&v.k.tool)v.k.tool.visible=false;}};
+  /* gente segura o passo */
+  {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone===Z&&pos===player.pos&&atual){const[ox,oz]=em(SALAS[atual],0,0);for(const q of DEN.values()){const dx=pos.x-ox-q.x,dz=pos.z-oz-q.z,d=hyp(dx,dz);if(d<r+.28&&d>.01){pos.x+=dx/d*(r+.28-d);pos.z+=dz/d*(r+.28-d);}}}};}
+  /* ================= SENTADO ================= */
+  /* a coxa pousa no assento (49 cm) e a canela cai reta; a mão descansa na mesa ou leva a colher */
+  const _e=new T3.Euler(),_q=new T3.Quaternion(),ASS=.575,gira=(o,x,y,z,w)=>{_q.setFromEuler(_e.set(x,y,z));o.quaternion.slerp(_q,w);};
+  const _pa=V8.poseAll;V8.poseAll=function(dt){_pa(dt);if(!atual)return;for(const v of DEN.keys()){const w=v.sentaFer||0,k=v.k,m=k&&k.m8;if(w<.01||!m||!k.J)continue;const J=k.J,es=v.g.scale.y,cx=-m.knee,cn=-m.ankle;
+      const sobe=clamp((ASS-(cn+.09)*es)/(cx*es),-.6,.6),co=-(PI/2-Math.asin(sobe)),t=v.faseFer,c=v.comeFer?Math.max(0,Math.sin(t*.9))**3:0;
+      v.g.position.y=fy+(ASS-(m.hips+m.leg[1])*es)*w;k.hips.position.set(0,m.hips,0);gira(k.hips,0,0,0,w);gira(k.torso,(v.comeFer?.16:.07)+c*.05,0,0,w);if(k.neck)gira(k.neck,(v.comeFer?.12:.02)-c*.1,Math.sin(t*.23)*.22,0,w);
+      for(const s of['L','R']){const l=s==='L'?-1:1;gira(k['leg'+s],co,l*-.08,0,w);gira(J['knee'+s],-co,0,0,w);if(J['ankle'+s])gira(J['ankle'+s],0,0,0,w);
+        const come=s==='R'?c:0;gira(k['arm'+s],-.52-come*.35,0,l*.1,w);gira(J['elbow'+s],-(v.comeFer?1.0:.75)-come*1.05,0,0,w);}}};
+  /* o véu preto dos lugares fechados fica pela metade: por inteiro ele apagava a luz das velas */
+  {const q=document.createElement('style');q.textContent='body.noFer #dark{opacity:.26!important}';document.head.appendChild(q);let on=false;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const d=player.zone===Z;if(d!==on)document.body.classList.toggle('noFer',on=d);};}
+  C.dentro={DEN,rota,grade,naSala,get atual(){return atual;}};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */

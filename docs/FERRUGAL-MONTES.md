@@ -7,12 +7,12 @@
 | Pronto e aprovado | Fase 1: planta, alturas e volumes |
 | Pronto e aprovado | Fase 2: trecho dos Ferreiros, portal e boca da mina |
 | Pronto e aprovado | Fase 3: cidade completa, em `trecho/?cena=cidade` |
-| Pronto em prévia, **espera a aprovação do Felipe** | Fase 4, interiores: `trecho/?cena=fundo` (mina) e `trecho/?cena=salas` |
-| Falta da fase 4 | Gente e turnos: esperam a ordem de terminar a ilha e as cidades |
-| Falta | Fase 5: auditoria e desempenho no M1. Também os sons gravados, medir de novo o relevo do lugar novo e a entrada no jogo |
+| **Aprovado por Felipe em 23/12/2026** | Fase 4, interiores: `trecho/?cena=fundo` (mina) e `trecho/?cena=salas`. No jogo desde 22/12 |
+| No jogo desde 23/12 | Fase 4, gente nas salas e três turnos (ver "Gente e turnos") |
+| Falta | Fase 5: auditoria e desempenho no M1. Também os sons gravados |
 | Decidido | Ferrugal é cidade humana de mineiros e ferreiros, sem anões (`docs/RECRIACAO.md`, 22/12/2026). Onde as fases 1 e 2 dizem anão, vale esta decisão |
 
-Nada disto está no jogo. Cada fase só começa depois que o Felipe aprova a prévia da anterior.
+A cidade, a mina e as quatro salas estão no jogo desde 22/12. O estado vivo está em [CONTINUAR.md](CONTINUAR.md).
 
 **Mudança de lugar:** outra sessão avisou que, na ilha nova (plano B, 15 × 10 km), a praça de baixo passa de (-1885, -1595) para cerca de (-4250, -2700). A prévia usa só coordenadas da cidade (`u`, `v`), mas `atual.json` e `longe.json` guardam o relevo do lugar antigo. Quando o chão novo existir, é preciso medir os dois de novo e repetir os testes; paredões, cortes e volumes podem mudar.
 
@@ -277,13 +277,24 @@ A ferraria, a oficina da afiadora, a casa do martelo e a fundição já eram abe
 - `ferramentas/colisao-salas.js`: igreja 98 m², guilda 140, cantina 41, Casa do Turno 55. Nada inacessível nem invadido.
 - Mina: 711 mil triângulos no total, sem níveis de detalhe. As quatro salas juntas: 152 mil. **Desempenho não medido.**
 
+### Gente e turnos (23/12/2026)
+
+Código: `src/v8/88h-ferrugal-gente.js` (quem é, horário) e `src/v8/89zg-ferrugal-dentro.js` (o que se vê dentro das salas). O horário diz `S(hora,'sala')`: a pessoa entra pela porta da rua, some dali e está lá dentro, com a mesma conversa e a mesma memória. Não há figurante.
+
+| Turno | Quem | Onde trabalha |
+|---|---|---|
+| Seis às duas | Firmo Candeia, Justa Meia-Pedra | boca da mina, lavagem |
+| Duas às dez | Valdo Escora, Crispim Três-Ossos | boca da mina, plataforma |
+| Dez às seis | Isaura Brasa-Mansa, Bastião Surdo | fundição, boca da mina |
+
+Antes e depois do turno os dois riscam o quadro e sentam na Casa do Turno, e depois comem na cantina. Os dez moradores antigos também passam pelas salas: Dulce na cantina o dia todo, Celina e Saturnino na igreja, Brígida, Agostinho e Nicolau na guilda.
+
 ### Ainda provisório na fase 4
 
-- As portas da cidade ainda não levam a estes interiores; a ligação é feita na entrada no jogo.
 - Não se sobe nos andaimes nem no coro.
 - A grade não abre na prévia, e o chefe e os dados salvos continuam no código atual do jogo.
 - Os andares de cima das casas e as outras casas ficam fechados.
-- Faltam gente, turnos e sons.
+- Faltam os sons.
 
 ## Ordem das próximas fases
 

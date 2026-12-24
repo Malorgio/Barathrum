@@ -86,7 +86,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 | Recriação total: personagens, sistema, 100 missões | 32 | 0% | não começou |
 | Cidades | 25 | 65% | a média das sete |
 | – Aurelia | | 90% | fonte, auditoria |
-| – Ferrugal | | 80% | turnos, auditoria |
+| – Ferrugal | | 88% | auditoria, sons |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 92% | quadro, remar |
@@ -222,7 +222,8 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    - **Medido no M1, na bateria, 11h, 1920×1080:** 21 a 28 ms por quadro em seis pontos (36 a 47 FPS); sem a cidade, 21 ms. A cidade carrega em 7 s. Noite e mina sem FPS medido.
    - **Conferido:** 25 lugares alcançáveis a pé; rota dos moradores; mina, luta em duas fases e o quinto risco; salvar dentro da mina e continuar.
    - **Salas (`88i2-ferrugal-salas.js`):** igreja, casa da guilda, cantina e Casa do Turno abrem pela rua, com horário e coisas para ler. 19 a 23 ms por quadro. Todas as leituras alcançáveis a pé; salvar na cantina e continuar funciona.
-   - **Falta:** gente dentro das salas; oficinas e casas fechadas; toldo do mercado muito preto por baixo à noite; auditoria.
+   - **Interiores aprovados por Felipe em 23/12.** Gente nas salas e três turnos desde 23/12: `88h` diz a hora, `89zg-ferrugal-dentro.js` mostra dentro ([FERRUGAL-MONTES.md](FERRUGAL-MONTES.md), "Gente e turnos").
+   - **Falta:** oficinas e casas fechadas; toldo do mercado muito preto por baixo à noite; auditoria.
    Depois dela: as outras têm só trecho pronto e pedem a fase 3 antes. Salmoura já tem as fases 1 a 3 aprovadas e a 4 em prévia, no branch `cidades/salmoura-lacustre`; os arredores das sete cidades, em sessão própria (`arredores/mapa`).
 5. **Aurelia, retoques:** interiores das casas no jogo desde 23/12; falta medir o quadro com o Mac livre (as falas já citam a fonte nova).
 6. **Mapa da província:** feito em 22/12. Mostra a ilha nova com costa, biomas e cidades; fora do vale, o M abre nele. A imagem sai de `previas/ilha-mapa/provincia.html`.

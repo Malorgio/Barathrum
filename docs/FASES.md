@@ -24,7 +24,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Vila do Nevoeiro e mosteiro | 1 a 3: exterior no jogo desde 23/12 | fase 4: interiores, livros, gente e noite |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
-| Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
+| Ferrugal | 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | 5, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
@@ -130,7 +130,7 @@ Falta na fase 5:
 | 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
 | 2 | Rua das oficinas, portal e boca da mina com material final | Feita, aprovação automática |
 | 3 | Três terraços, fundições, mercado, guilda, igreja | **No jogo desde 22/12** |
-| 4 | Mina, oficinas, gente, turnos, noite | Mina, moradores e luz da noite no jogo; igreja, guilda, cantina e Casa do Turno abertas; gente dentro delas e turnos por fazer |
+| 4 | Mina, oficinas, gente, turnos, noite | **Interiores aprovados por Felipe em 23/12.** No jogo: mina, quatro salas com gente dentro, três turnos (seis mineiros novos) e luz da noite. Faltam os sons |
 | 5 | Auditoria | Por fazer |
 
 Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.
