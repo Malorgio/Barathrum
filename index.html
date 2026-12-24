@@ -68202,13 +68202,14 @@ class V8Geo{
           const zo=Q.z[v],cv=clamp(1-(Q.c[v]-128)/128*.55,.55,1.18),mud=o.lama?mix(1-o.lama*2.2,1,ss(0,.42,y)):1,k=cv*mud*(.90+.16*fbm(x*7+3,y*6+z*7,3)),cc=zo&&o.z&&o.z[zo]||cor,Sv=o.zs&&o.zs[zo]?o.zs[zo]:zo===2&&o.z&&o.z[2]?S_.couro:zo===4?S_.pelo:S;
           let w;if(o.perna===2){const l=ss(.10,.17,y);w=[[x<0?B.ankleL:B.ankleR,1-l],[x<0?B.kneeL:B.kneeR,l]];}else if(o.perna){const l=ss(-.03,.03,x);w=l>.98||l<.02||y<yL-.16?legW(x<0?-1:1,y):[...legW(1,y).map(e=>[e[0],e[1]*l]),...legW(-1,y).map(e=>[e[0],e[1]*(1-l)])];}
           else if(o.cab){const h=o.cab===1?1:ss(yN-.05,yN+.09,y);w=[[B.head,h],[B.torso,(1-h)*(1-a)],[s<0?B.armL:B.armR,(1-h)*a]];}
-          else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yK){const q=.66*ss(yK,yA,y);t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[x>0?B.kneeR:B.kneeL,(t[1][1]+t[2][1])*q]];}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;}
+          else{let t=y<yH?wSkirt(x,y):wTor(y);if(o.curta&&y<yH){const h=ss(yH+.02,yH-.20,y)*.97,l=ss(-.09,.09,x);t=[[B.hips,1-h],[B.legR,h*l],[B.legL,h*(1-l)]];}else if(y<yK){const q=.84*ss(yK+.05,yA+.12,y),lk=ss(-.07,.07,x),tk=(t[1][1]+t[2][1])*q;t=[t[0],[t[1][0],t[1][1]*(1-q)],[t[2][0],t[2][1]*(1-q)],[B.kneeR,tk*lk],[B.kneeL,tk*(1-lk)]];/* a barra segue a canela: sentado, ela não fura mais a saia */}w=a>.02?[...t.map(e=>[e[0],e[1]*(1-a)]),...armW(s,y).map(e=>[e[0],e[1]*a])]:t;}
           if(w.length>4)w=w.slice().sort((p,q)=>q[1]-p[1]);
           const sl=o.sal?o.sal*ss(y0+.30,y0+.04,y+.16*(fbm(x*9+rs,y*5+z*9,3)-.5)):0;q=b.v(x,y,z,Q.uv[v*2]*Q.uk,Q.uv[v*2+1]*Q.uk,sl>.01?lerpC(mul(cc,k),[.30,.295,.27],sl):mul(cc,k),Sv,w);if(o.remendo&&!zo){b.ft[q*2]=Q.uv[v*2]*Q.uk*.60+rs;b.ft[q*2+1]=Q.uv[v*2+1]*Q.uk*.60+60;}if(Sv[2]===.25){/* matelassê: o gomo corre em volta do tronco ou do braço */b.ft[q*2]=a>.5?x-s*ax:x;b.ft[q*2+1]=(a>.5?20:0)+z;}b.nf.push([q,nx,ny,nz]);M.set(v,q);}b.i.push(q);}};
     /* ---- pernas e botas: sempre ---- */
     const heavyLeg=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada'].includes(A);
     if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste(t.bufante?'bufante':'calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,sal:t.sal*.8,remendo:t.remendo,acima:t.pele?.24:0,fina:t.pele,larga:t.bufante});
-      if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});if(t.sand!==2)veste('sandalia',C_.couro,S_.couro,{perna:2});}else if(t.pele)veste('botaPele',mul(C_.couro,.5),S_.couro,{perna:1,lama:t.lama,fora:saia?0:.005,abaixo:saia?.2:0,z:{4:t.cano||[.150,.115,.080]},zs:t.cano?{4:S_.couro}:null});else veste('bota',t.botaAco?C_.aco:t.couro||C_.couro,t.botaAco?S_.aco:S_.couro,{perna:1,lama:t.lama});}
+      if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});if(t.sand!==2)veste('sandalia',C_.couro,S_.couro,{perna:2});}else if(t.pele)veste('botaPele',mul(C_.couro,.5),S_.couro,{perna:1,lama:t.lama,fora:saia?0:.005,abaixo:saia?.2:0,z:{4:t.cano||[.150,.115,.080]},zs:t.cano?{4:S_.couro}:null});else veste('bota',t.botaAco?C_.aco:t.couro||C_.couro,t.botaAco?S_.aco:S_.couro,{perna:1,lama:t.lama});
+      /* debaixo da saia só havia o pé: correndo ou de joelhos ele aparecia solto. A canela vai até perto do joelho */if(saia&&sp.lo<2)for(const s of[-1,1])legT(s,yK-.07,yA+(t.sand?.02:.05),.001,t.sand?skin:t.meia||mul(C_.linho,.30),t.sand?S_.pele:S_.pano,{n:5,flare:0,wr:0});}
     else for(const s of[-1,1]){legT(s,yL+0.05,CH_&&sp.bare?yA+0.17:yA+0.03,heavyLeg?0.006:0.014,sp.trouser||c2,S_.pano,{n:15,flare:0,wr:heavyLeg?0.015:0.05});
       if(A==='completa')foot(s,C_.aco,S_.aco,{lam:1,toe:0.05,k:1.06});
       else{foot(s,sp.bare?skin:C_.couroE,sp.bare?S_.pele:S_.couro,{});if(!sp.bare)legT(s,yK-(sp.boot??0.17),yA+0.0,0.020,C_.couroE,S_.couro,{n:6,lip:1,wr:0.05,mud:1});
@@ -68220,7 +68221,7 @@ class V8Geo{
       else if(!sp.rolled)sleeve(s,yS+0.10,yWr+0.02,A?0.008:0.018,c1,S_.pano,{n:14,wr:A?0.02:0.055,flare:sp.wideSleeve?0.05:0.004});
       else{if(!CH_)sleeve(s,yE+0.03,yWr-(hu?0.022:-0.01),0.0,skin,S_.pele,{n:10,wr:0});sleeve(s,yS+0.10,yE-0.03,0.020,c1,S_.pano,{n:10,wr:0.06});sleeve(s,yE+0.015,yE-0.05,0.030,mul(c1,0.8),S_.pano,{n:4,wr:0.12});}}
     const hem=sp.dress?yA+0.06:sp.hem??(heavyLeg?yL-0.12:yL-0.26);
-    if(TJ){const t=TJ;coat(t.corpo==='vestido'?yT+0.13:yS+0.012,yS+0.092,t.corpo==='vestido'?0.002:-0.012,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,t.S||S_.pano,{fora:t.fora||0,zs:t.zs||(t.S?{1:t.S}:null),curta:t.corpo==='tunica',longa:t.longa,ombro:t.corpo!=='vestido',sal:t.sal,remendo:t.remendo,lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',remendo:t.remendo&&t.avental!=='couro',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});if(t.rede)veste('rede',[.30,.245,.155],S_.pano,{});}
+    if(TJ){const t=TJ;coat(t.corpo==='vestido'?yT+0.13:yS+0.012,yS+0.092,t.corpo==='vestido'?0.002:-0.012,t.camisa||mul(C_.linho,1.25),S_.pano,{n:7,seg:t.corpo==='vestido'?12:22,fold:0,flare:0,...(t.corpo==='vestido'?{a0:-.5,a1:.5}:{})});veste(t.corpo,t.cor,t.S||S_.pano,{fora:t.fora||0,zs:t.zs||(t.S?{1:t.S}:null),curta:t.corpo==='tunica',longa:t.longa,ombro:t.corpo!=='vestido',sal:t.sal,remendo:t.remendo,lama:t.corpo==='tunica'&&!t.longa?0:t.lama,z:{1:t.manga,2:C_.couroE,3:t.fita}});if(t.avental)veste('avental',t.avental==='couro'?C_.couroE:mul(C_.linho,.95),t.avental==='couro'?S_.couro:S_.pano,{curta:t.corpo==='tunica',fora:t.corpo==='tunica'?0:.010,remendo:t.remendo&&t.avental!=='couro',lama:t.lama*.6});if(t.faixa)veste('faixa',t.faixa,S_.pano,{});if(t.rede)veste('rede',[.30,.245,.155],S_.pano,{});}
     else coat(hem,yS+0.092,heavyLeg?0.004:A?0.010:0.018,c1,S_.pano,{n:sp.dress?22:17,seg:30,flare:sp.dress?0.22:heavyLeg?0.02:0.17,fold:sp.dress?0.12:A?0.02:0.08,dy:(a,q)=>sp.rag&&q<0.02?-hash2(Math.round(a*14),sp.seed*9)*0.10:0});
     if(sp.apron&&!TJ)coat(yL-0.32,yS-0.10,0.044,sp.apronC||C_.linho,S_.pano,{a0:-0.82,a1:0.82,n:18,seg:16,flare:sp.dress?0.23:0.18,fold:sp.dress?0.12:0.08});
     if(sp.vest){coat(yL-0.10,yS+0.06,0.036,c3,sp.vestS||S_.couro,{a0:0.30,a1:TAU-0.30,seg:30,n:16,fold:0.08,flare:0.19});}
@@ -80766,6 +80767,43 @@ camadas:{
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),camadas:{f:Object.keys(FOL)}});
   const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);for(const k in FOL)delete FOL[k];const c=v&&v.camadas;if(c&&Array.isArray(c.f))for(const id of c.f)if(PE[id]&&V8.posse.includes(id))FOL[id]=1;
     if(!c&&v&&Array.isArray(v.posse)&&[...ownedArmors].some(META)){for(const id of['armar','coifaA'])if(!V8.posse.includes(id))V8.posse.push(id);V8.eq.acolch=V8.eq.acolch||'armar';V8.eq.touca=V8.eq.touca||'coifaA';equipArmor(player.armor);}};
+}
+</script>
+<script type="text/plain" data-p="89lg-unicos">/* ---------- ITENS ÚNICOS (docs/ITENS-UNICOS.md) ----------
+   Existe um de cada. Não saem de sorteio nem de loja, ninguém compra, e perdido não volta.
+   A Espada do fundador já vive na cripta (bispoEspada). Aqui entram o machado, que cai do
+   Ambrósio, e a chave, que cai do Tomás. O escudo espera escudo virar item; a adaga, o túmulo dela. */
+unicos:{
+  const CO=V8.coisas,IT=V8.ITENS,LO=V8.LOJAS,fe=t=>flashPrompt(t),MA='Machado do lenhador',CH='Chave da casa que não existe';
+  if(!CO||!CO.LV||!CO.LV[MA]||!CO.LV[CH]||!IT||!V8.ARMAS){console.warn('únicos sem desenho');break unicos;}
+  const E=V8.unicos={machado:0,chave:0};
+  /* ---- o machado: um pouco melhor que a machadinha na lenha, igual na briga ---- */
+  V8.ARMAS.machadoLenhador=[CO.LV[MA],-21,[-6,6],'baixo','axe'];
+  const W=WEAPONS.machadoLenhador={name:MA,dmg:41,dice:'1d10',dur:.58,stam:26,range:2.35,arc:1,rarity:'lendario',family:'axe',crit:'5%',speed:'média',desc:'Aldermere. Quarenta riscos, de cinco em cinco. Não são árvores.'};
+  W.dps=Math.round(W.dmg/W.dur*10)/10;ITEM_SIZE.machadoLenhador=[2,3];
+  /* ---- a chave ---- */
+  const K='uni_chave',KK='k:'+K;player.kit[K]=player.kit[K]||0;KIT_KG[K]=.3;KIT_NAME[K]=CH;
+  IT[KK]=[[()=>player.kit[K]||0,v=>{player.kit[K]=Math.min(1,v);}],CH,'mercadoria',[1,1],1,0,1,'A porta veio junto. A casa, não.'];
+  CO.de[KK]=CH;
+  const F=V8.estudio&&V8.estudio.FAB;
+  if(F){F[KK]=g=>{const o=CO.malha(CH,.5);o.geometry=o.geometry.clone();o.castShadow=false;g.add(o);};
+    F['w:machadoLenhador']=g=>{const q=new T3.Group(),m=V8.armaMalha('machadoLenhador');m.geometry=m.geometry.clone();m.castShadow=false;q.add(m);q.rotation.set(Math.PI,Math.PI/2,0);g.add(q);};}
+  /* mostrada a alguém: cada um aponta um lado, e é sempre o mesmo lado para a mesma pessoa */
+  const RUMO=['norte','sul','leste','oeste','rio','mar','lado da serra'],DIZ=['Azul? Tinha uma assim. Para o %.','Minha avó morou numa casa dessa cor. No %, acho.','Essa eu conheço. Vai pelo %. Não, espera.','Porta azul, aldrava de ferro. Era no %. Derrubaram. Não derrubaram?'];
+  const mostra=()=>{let q=null,md=3.6;for(const v of villagers){if(v.dead||v.dentro||v.zone!==player.zone)continue;const d=Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z);if(d<md){md=d;q=v;}}
+    if(!q)return showDialogue(CH,'O latão está limpo onde o dedo passa. A tábua é azul do lado de fora, e o lado de fora é este.');
+    let h=0;for(const c of q.name||'?')h=(h*31+c.charCodeAt(0))>>>0;showDialogue(q.name,DIZ[h%DIZ.length].replace('%',RUMO[(h>>>5)%RUMO.length]));};
+  const _ue=V8.usoExtra;V8.usoExtra=k=>k===KK?['Mostrar',()=>{if(player.kit[K]>0)mostra();}]:_ue(k);
+  const _fi=V8.ficha;V8.ficha=it=>{const h=_fi(it);return it.k===KK?h.replace('</dl>','<dt>Faz</dt><dd>Não abre porta nenhuma. Mostre a alguém.</dd></dl>'):h;};
+  /* ---- ninguém compra ---- */
+  if(LO)for(const id in LO)if(typeof LO[id][2]==='function'){const f=LO[id][2];LO[id][2]=k=>k!==KK&&k!=='w:machadoLenhador'&&k!=='w:bispoEspada'&&f(k);}
+  /* ---- quem os larga: o dono, uma vez ---- */
+  const _rd=rollDrop;rollDrop=function(e){_rd(e);const n=e&&!e.isVillager&&e.name||'';
+    if(!E.machado&&!ownedWeapons.has('machadoLenhador')&&n.startsWith('Ambrósio, o lenhador')){const it=dropLoot(e.zone,e.pos.x+.7,e.pos.z-.5,'machado do lenhador',()=>{E.machado=1;gainWeapon('machadoLenhador');});if(it&&it.mesh){it.mesh.clear();it.mesh.add(CO.malha(MA,.22));it.mesh.scale.setScalar(1);}}
+    if(!E.chave&&n.startsWith('Tomás, o que tentou sair'))V8.caiItem(e.zone,e.pos.x+.7,e.pos.z-.5,KK,CH,CH,()=>{E.chave=1;});};
+  /* ---- guardar ---- */
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),unicos:{...E,tem:player.kit[K]?1:0}});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{const u=v&&v.unicos||{};E.machado=u.machado?1:0;E.chave=u.chave?1:0;player.kit[K]=u.tem?1:0;_ax(v);};
 }
 </script>
 <script type="text/plain" data-p="89m-telas">/* ---------- UMA TELA POR VEZ (auditoria da interface, fase 1) ----------
