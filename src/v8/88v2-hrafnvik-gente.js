@@ -41,6 +41,9 @@
    hrastrid:c=>[cais(6.5,-24,4,'trabalho',0,-1),cais(10,6,5.2,'trabalho',-1,0),cais(14,-14,5,'trabalho',1,0),cais(17,42,3,'posto',0,1),D(19.8,2)],
    hreinar:c=>[cais(7,18.2,4.8,'trabalho',-1,0),cais(10.5,73,5,'trabalho',0,-1),cais(13.5,86,6,'trabalho',0,-1),cais(16,-3,3,'posto',1,0),sal(18.4,1,-1.9),D(FD,6)],
    hrliv:c=>[cais(8,27,3.4),ter(10.5,58,33),cais(13,73,3.6),ter(15.5,-20,79),D(18,4)]};
+  /* sem isto o sorteio da vila (40-corpo) põe chapéu de palha e lenço em porto do norte */
+  const V={hrjarl:{furCollar:1,hairHex:0x6e6a62,hairLen:.2},hringunn:{apron:1,apronC:1,hairHex:0x7a5a38,bun:1},hrketil:{hairHex:0x8a7048,beard:0,hairLen:.08},hrrunolf:{hood:1},hrbera:{apron:1,hairHex:0x5a4230,bun:1},hrtorild:{hairHex:0x6b4028,furCollar:1},hrsnorri:{cap:1,hairHex:0x5a4a38},hrastrid:{hairHex:0x93794e},hreinar:{cap:1,vest:1},hrliv:{hairHex:0x8f7850}};
+  for(const id in N)N[id].v={hat:0,scarf:0,cap:0,hood:0,apron:0,bun:0,shawl:0,bald:0,...N[id].v,...V[id]};
   const O=[];for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Hrafnvik) sobrescreve outro morador');const p=G[id]=N[id];p.hra=1;p.z=ESCALA[id]();const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10}),c=porta[p.casa];
     if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}v.home.set(c.x,0,c.z);v.p=id;v.hra=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;O.push(v);if(V8.dressVillager)V8.dressVillager(v);}
   S.gente=O;
