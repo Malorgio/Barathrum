@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 20h50. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 21h20. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -16,7 +16,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
-1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). **Primeiro, rodar o que ficou sem conferir** nos interiores: caracol da torre, folhas pelas teclas, salvar e Continuar lá dentro (lista em "Portas adentro"). Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
+1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
 2. **Hrafnvik:** gente, rotina, noite e portas da prévia para o jogo, e pôr a cidade na lista de lugares (`PLACES`), porque ainda não há viagem nem marca no mapa para ela ([HRAFNVIK.md](HRAFNVIK.md)). Vazia, faz 33 ms de média no M1, no limite da meta.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
@@ -28,7 +28,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 | Frente | Branch de trabalho | Estado em 23/12, 17h |
 |---|---|---|
-| Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Não começar outro chefe sem prévia e o sim dele |
+| Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
 
@@ -105,7 +105,7 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 
 | No jogo | Só em prévia |
 |---|---|
-| Gundar e a Câmara Esquecida (`src/v8/88i3` a `88i6`), **na `main` desde 23/12, a pedido de Felipe. Juntar não é aprovar: ele ainda não aprovou o chefe jogando.** Golpe crítico provado; o que falta está em `previas/chefes/LEIA.md` | Os outros doze chefes: só ficha (`CHEFES.md`) |
+| Gundar e a Câmara Esquecida (`src/v8/88i3` a `88i7`), **na `main` desde 23/12, a pedido de Felipe. Juntar não é aprovar: ele ainda não aprovou o chefe jogando.** Golpe crítico provado; o que falta está em `previas/chefes/LEIA.md` | Os outros doze chefes: só ficha (`CHEFES.md`) |
 | Ilha, estradas, ponte da Caldeira; Vila do Nevoeiro e mosteiro, com igreja, scriptorium, Torre dos Livros, estalagem e os 22 livros | |
 | Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, só a Rua do Sal (`previas/vila-nevoeiro/`); **no jogo é a antiga** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |

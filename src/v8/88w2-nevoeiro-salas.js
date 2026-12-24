@@ -75,7 +75,9 @@
   {const _p=V8.paraSave;V8.paraSave=(...a)=>({..._p(...a),quarto:pago});const _a=applySave;applySave=function(d){_a(d);pago=d&&d.v8&&d.v8.quarto?1:0;};}
   /* ================= TEMPO ================= */
   let tt=0,ult=null;const lc=new THREE.Vector3(),C3=(a,b,k)=>[0,1,2].map(i=>mix(a[i],b[i],k));
-  {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const d=dayCycle.daylight||0,k=sala(),e=k==='igreja'?1:k==='salao'||k==='quarto'?.8:.9;hemi.color.setHex(0x8b93a0);hemi.groundColor.setHex(0x33291f);hemi.intensity=(.36+.44*d)*e;scene.fog.color.setHex(0x0f0e0e);scene.background.setHex(0x060606);scene.fog.density=.005;renderer.toneMappingExposure=1.9;};}
+  /* o véu preto dos lugares fechados sai: aqui o escuro é o da própria sala */
+  {const q=document.createElement('style');q.textContent='body.naSala #dark{opacity:.04!important}';document.head.appendChild(q);}let naSala=false;
+  {const _u=updateSky;updateSky=function(dt){_u(dt);const on=player.zone===Z;if(on!==naSala){naSala=on;document.body.classList.toggle('naSala',on);}if(!on)return;const d=dayCycle.daylight||0,k=sala(),e=k==='igreja'?1:k==='salao'||k==='quarto'?.8:.9;hemi.color.setHex(0x8b93a0);hemi.groundColor.setHex(0x33291f);hemi.intensity=(.28+.34*d)*e;scene.fog.color.setHex(0x0f0e0e);scene.background.setHex(0x060606);scene.fog.density=.005;renderer.toneMappingExposure=1.4;};}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const dentro=player.zone===Z;raiz.visible=dentro&&!!O;if(dentro&&!O&&!fase&&!erro)monta();
     if(!dentro){ult=null;if(!fase&&!erro&&V8.nevoeiroPronta&&player.zone==='vila'&&hyp(player.pos.x-N.O[0]-20,player.pos.z-N.O[2]-30)<170)monta();return;}
     if(!O)return;tt+=dt;const k=sala();if(k&&k!==ult){ult=k;ZONES[Z].name=S[k].n;ZONES[Z].sub=S[k].sub;/* só a sala em que se está vai para a placa de vídeo */for(const o of O.L){const c=o.geometry.boundingBox;const q=S[k].o,b=S[k].c;o.visible=c.max.x>q[0]+b[0]-.7&&c.min.x<q[0]+b[1]+.7&&c.max.z>q[1]+b[2]-.7&&c.min.z<q[1]+b[3]+.7;}}

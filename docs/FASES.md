@@ -95,7 +95,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | **Feita em 23/12, no jogo.** Medidas e arquivos em `VILA-MOSTEIRO.md`, "No jogo" |
-| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Falta conferir torre, teclas do livro e salvar lá dentro; depois, gente e rotina |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Interiores conferidos; falta gente e rotina |
 | 5 | Auditoria | Por fazer |
 
 ### Lagoa da Revelação, começo do jogo
@@ -287,7 +287,7 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 |---|---|---|
 | 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
 | 2 | Prévia de um chefe só: Gundar, o Capataz (Ferrugal), modelo, esqueleto e cinco imagens. Refeita em 23/12 a pedido dele: bruto acorrentado, martelo de guerra, armadura-fornalha, câmara esquecida com goteira | **Aprovada por Felipe em 23/12** |
-| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasga meio segundo; não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasgava meio segundo, porque o jogo desenhava a vila atrás da parede: com o conserto, o pior quadro caiu de 415–445 para 52–104 ms, e a câmera junto à parede mantém o jogador no quadro (na `main` desde 23/12, à noite); não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |
 

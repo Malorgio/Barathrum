@@ -245,12 +245,15 @@ No jogo desde 23/12. Felipe pediu "Interiores e livros"; pôr no jogo não é ap
 - Estalagem inteira: entrar, sopa, chave, subir, dormir das 22 h até de manhã, descer, sair para o largo.
 - Igreja: entrar, andar pela nave, cruzeiro, braço sul e nave baixa, sair para o adro.
 - Livro da Portaria abre do lado de fora.
-- Quadro, janela de 1440×900 na densidade 1, com outra cópia do jogo aberta em parte da medida: igreja 32,6 ms, scriptorium 16,7, torre 16,9, salão 18,0. Meta: 33. A igreja está no limite.
+- Quadro da igreja, olhando para o altar, janela de 1440×900 na densidade 1, sem outra cópia do jogo aberta: 16,7 ms de média, 21,9 nos 5% piores. Scriptorium 16,7, torre 16,9 e salão 18,0, com outra cópia aberta em parte da medida. Meta: 33.
 
-**Ainda não conferido** (os testes estavam na fila quando isto foi enviado):
+- Torre: subir o caracol andando, a primeira e a segunda galeria, abrir a estante de Salmoura, descer e voltar ao scriptorium.
+- Salvar dentro do scriptorium num jogo novo e Continuar: volta à mesma sala, em 11 s, com o livro lido guardado.
+- Livro pelas teclas: virar, fechar na última folha, reabrir e Esc (`sl.json`). No roteiro, a tecla tem de sair de `document.body`: mandada direto à janela, o comando antigo roda antes e dá defeito falso.
+- Luz: o véu preto que o jogo põe em todo lugar fechado (`#dark`) escurecia as salas. Saiu daqui, como já tinha saído das casas de Aurelia.
 
-- subir e descer o caracol da torre andando, e as duas galerias (`sa2.json`);
-- virar as folhas pelas teclas, depois do conserto que passou o livro à frente dos outros comandos, e abrir a estante (`sa2.json`);
-- salvar dentro das salas e Continuar, com a lista de livros lidos (`si1.json`, depois `si2.json`);
-- a claridade nova das salas (exposição 1,9), que só foi vista antes de aumentar; as fotos acima são sem o escurecimento de borda do jogo;
-- quadro da igreja com o Mac livre; controle.
+![scriptorium jogando](../previas/nevoeiro-mosteiro/interiores/script-jogando.jpg)
+
+**Ainda não conferido:**
+
+- com controle de verdade.
