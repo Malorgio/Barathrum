@@ -40,7 +40,7 @@ float pin(vec2 p){vec3 c=texture(IM,vec2(p.x/1203.2+.5,p.y/1203.2+.52832)).rgb;r
 float pinb(vec2 p,float l){vec3 c=textureLod(IM,vec2(p.x/1203.2+.5,p.y/1203.2+.52832),l).rgb;return dot(c,vec3(.3,.5,.2));}
 float alt(vec2 p,bool fino){vec4 s=sd(p);if(modo==3){if(s.r<0.)return -60.;return min(s.r,7.)*1.2+pin(p)*16.+(fino?(fb(p*.085)-.5)*1.6+(n(p*.33)-.5)*.7-3.*smoothstep(2.6,.4,fenda(p))*smoothstep(.10,.2,pin(p)):0.);}float g=fino?(fb(p*.085)-.5)*1.8+(n(p*.33)-.5)*.6:0.;
  if(modo==0){float h=-60.;if(s.b>0.)h=4.;if(s.r+g*.3>0.)h=max(h,min(s.r+g*.3,9.)*1.25);float d=s.g+g*.35;if(d>0.)h=max(h,24.+min(d,9.)*1.5+g-(fino?racha(p)*4.:0.));return h;}
- if(modo==1){float d=s.r+(fb(p*.03)-.5)*9.+g;if(d<0.)return -60.;float h=min(d,16.)*1.1+(fb(p*.011)-.5)*16.+g*1.4-(fino?racha(p*.8)*2.5:0.);float e=s.g+g*.2;h+=3.5*exp(-abs(e+3.)*.3)*step(e,0.);h-=clamp(e*2.4,0.,20.);return h;}
+ if(modo==1){float d=s.r+(fb(p*.03)-.5)*9.+g;if(d<0.)return -60.;float h=min(d,16.)*1.1+(fb(p*.011)-.5)*16.+g*1.4;float e=s.g+g*.2;h+=3.5*exp(-abs(e+3.)*.3)*step(e,0.);h-=clamp(e*2.4,0.,20.);return h;}
  float h=-26.+(fino?(texture(WC,p/540.).g-.4)*9.:0.);{float x=mod(p.x+90.,180.)-90.;h-=14.*smoothstep(5.,1.,abs(abs(x)-90.));}float d=s.r+(fb(p*.03)-.5)*5.;if(d>0.)h=min(d,9.)*1.1+(fb(p*.014)-.5)*8.+g*1.3-(fino?racha(p*.8)*2.:0.);if(s.b>0.)h+=sqrt(max(0.,min(s.b,15.)*(30.-min(s.b,15.))))*.95;if(s.g>0.)h=-40.;return h;}
 /* marca e heráldica: brasa e ferro com as cores medidas em original-brasa.jpg */
 vec3 fogo(float k){k=max(k,0.);if(modo==1||modo==3){vec3 c=mix(vec3(.26,.014,.004),vec3(.95,.105,.018),smoothstep(.05,.60,k));c=mix(c,vec3(1.15,.30,.065),smoothstep(.60,1.15,k));c=mix(c,vec3(1.35,.62,.22),smoothstep(1.15,1.9,k));return c*min(k*1.6,1.35);}vec3 c=mix(vec3(.20,.012,.003),vec3(1.,.20,.025),smoothstep(.05,.55,k));c=mix(c,vec3(1.35,.62,.16),smoothstep(.55,1.05,k));c=mix(c,vec3(1.7,1.25,.70),smoothstep(1.05,1.6,k));return c*min(k*1.7,1.6);}
@@ -87,9 +87,14 @@ void main(){vec2 p=v;vec4 s=sd(p);float e=max(px*.8,.5);float h=alt(p,true);vec3
    r+=vec3(1.,.13,.02)*(1.-met)*B*vida*(.030*exp(-R*.011)+.035*y*y*mancha)*step(4.,s.r);
    float dentro=smoothstep(-1.5,1.5,s.g);if(dentro>0.){float an=atan(u.y,u.x),lab=fb(vec2(an*2.2,length(u)*.05-t*.35));vec3 fo=fogo(smoothstep(.12,1.0,m0)*(.42+1.05*lab)*vida*1.1);r=mix(r,fo*B+vec3(pow(m0,2.2))*.10*I*(1.-min(B,1.)),dentro);}
   }
-  if(modo==1){r*=vec3(1.18,1.03,.95)*(1.+.8*(fb(p*.21+3.)-.47)+.3*(n(p*.75)-.5));float g=s.g+(n(p*.3)-.5)*1.2;/* a marca sai do martelo em brasa e esfria do meio da chapa para dentro do sulco */
-   float fundo=smoothstep(0.,7.,g),frio=fb(p*.018)*.5+fb(p*.05)*.5;float cal=fundo*(Q*1.25+B*.60*smoothstep(.40,.62,frio+.04*sin(t*.8)))*(.65+.6*smoothstep(1.,11.,g))*(p.y>70.?1.9:1.)*vida;r=mix(r,r*.35,fundo*.8)+fogo(cal);
-   r+=vec3(1.,.21,.03)*c*exp(min(g,0.)*.05)*step(g,0.)*(Q*3.5+B*.9)*vida;r+=fogo(racha(p*.8)*.6*vida*smoothstep(-26.,-2.,g))*B*.6;}
+  if(modo==1){/* o ferro aprovado na heráldica: cinza, grão miúdo, rachas retas */
+   float g=s.g+(n(p*.3)-.5)*1.2,lu=dot(r,vec3(.3,.5,.2)),d=pow(max(lu,0.),.4545);
+   float gr=(n(p*.62)-.5)*.42+(n(p*1.15+7.)-.5)*.40+(fb(p*.055)-.47)*.80;d=mix(d,smoothstep(.0,.62,d)*.60,.6)*max(1.+gr,.25);d+=.22*I*smoothstep(4.5,1.,s.r)+.20*I*exp(-abs(g+1.6)*.9)*smoothstep(-.2,.5,-N.y-N.x*.4);
+   float fd=fenda(p),zona=smoothstep(.49,.57,fb(p*.0085+vec2(5.3,1.1)))*smoothstep(0.,40.,max(abs(p.x)-250.,abs(p.y-127.)-62.))*smoothstep(-122.,-92.,p.y)*(1.-smoothstep(34.,52.,p.y)*step(-420.,p.x)),rc=smoothstep(2.1,.7,fd)*zona*step(g,0.);d*=1.-.88*rc;
+   r=vec3(1.,.935,.885)*pow(max(d,0.),2.2);
+   float fundo=smoothstep(0.,7.,g),frio=fb(p*.018)*.5+fb(p*.05)*.5;float cal=fundo*(Q*1.5+B*.62*smoothstep(.40,.62,frio+.04*sin(t*.8)))*(.65+.6*smoothstep(1.,11.,g))*(p.y>70.?1.9:1.)*vida;r=mix(r,r*.30,fundo*.85)+fogo(cal);
+   r+=vec3(1.,.15,.025)*pow(max(d,.10),1.5)*exp(min(g,0.)*.06)*step(g,0.)*(Q*1.6+B*.55)*vida;
+   r+=fogo((rc*1.5+exp(-fd*.16)*zona*step(g,0.)*.6)*smoothstep(-46.,-4.,g)*vida)*B*.9;}
   if(modo==2){float g=s.g;/* luz do fogo de dentro da fortaleza, que vaza pelo vão das letras */r+=vec3(1.,.27,.05)*c*exp(min(g,0.)*.045)*(mad?0.:1.)*B*2.6*vida;}
  }
  if(furo){float g=s.g;float lb=fb(vec2(p.x*.010,p.y*.012+t*.35)+fb(p*.012-t*.1));r=fogo((.22+.85*lb)*smoothstep(-.5,8.,g)*vida)*B;r*=mix(.35,1.,smoothstep(0.,7.,g));}

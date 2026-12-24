@@ -10,12 +10,14 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Quinta rodada, 24/12/2026.** Felipe ainda não aprovou a `r4-heraldica`. A `r5-heraldica` segue regras lidas no logo: ferro cinza de grão miúdo, quina fina clara, vãos pretos, poucas rachas retas e brasa só nelas e na borda de baixo. `r5-comparacao-logo` mostra as duas peças juntas. O vídeo 4 ainda usa a `r4`.
 
+**Aprovada por Felipe em 24/12/2026: `r5-heraldica`.** O mesmo ferro passa à marca de ferreiro, em `r6-estudio-marca`, que espera o sim.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Som | Quadro |
 |---|---|---|---|
 | 0,0 a 1,2 s | Preto absoluto | Silêncio | `1-preto` |
-| 1,2 s | Primeira martelada: o nome acende na barra de ferro, em brasa viva, e a luz começa a subir | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r4-estudio-marca` |
+| 1,2 s | Primeira martelada: o nome acende na barra de ferro, em brasa viva, e a luz começa a subir | Primeiro tambor, sozinho, com cauda de vale; o ferro responde | `r6-estudio-marca` |
 | 1,2 a 3,6 s | O nome esfria; a barra aparece devagar. O nome não se move | Corda grave entra como pedra arrastada | |
 | 3,6 s | Segunda martelada: nome completo e legível | Segundo tambor, mais longe; metal distante, uma vez | |
 | 5,7 a 6,6 s | Tudo volta ao preto | A cauda morre; silêncio | |
