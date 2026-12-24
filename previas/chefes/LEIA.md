@@ -74,6 +74,39 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 
 **Entre as duas, os 30 FPS não se mantiveram.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. Às 18h08, já com roupas e armas novas, a primeira cena fez 19 e a segunda 36. A queda daquela meia hora foi do Mac, não do jogo, mas a causa não foi achada: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
 
+### Engasgo e câmera, 23/12, 20h às 21h (só na branch `combate/chefes`)
+
+**Engasgo da primeira cena: a causa era a vila.** Medido quadro a quadro com o jogo recém-aberto. Quando a câmera da cena virava para o oeste, o jogo desenhava a vila inteira, a 1.700 m, atrás da parede, e a placa preparava ali 24 programas que nunca tinha usado. A escora, que era a suspeita, pesava bem menos: 2 programas e um quadro de 96 a 129 ms no baque, antes da cena. Conserto: dentro da câmara o alcance da câmera é de 60 m (volta a 1.900 na saída, conferido na vila), e tudo o que é da câmara, com a escora, passa uma vez pela placa com a tela de passagem fechada.
+
+Jogo recém-aberto em cada linha, áudio já ligado, rodadas de antes e depois alternadas:
+
+| Versão | Pior quadro, 1ª cena | FPS, 1ª cena | Pior quadro, 2ª cena | FPS, 2ª cena | Largura | Passagem |
+|---|---|---|---|---|---|---|
+| antes | 445 ms | 25 | 51 ms | 28 | 864 | 9,0 s |
+| antes | 415 ms | 22 | 44 ms | 32 | 864 | 9,1 s |
+| depois (só alcance e escora) | 154 ms | 31 | 34 ms | 37 | 981 | 9,1 s |
+| depois (só alcance e escora) | 82 ms | 37 | 32 ms | 41 | 981 | 9,1 s |
+| depois (câmara inteira) | 104 ms | 37 | 37 ms | 38 | 1115 | 9,0 s |
+| depois (câmara inteira) | 52 ms | 38 | 44 ms | 38 | 864 | 12,9 s |
+| depois (câmara inteira) | 66 ms | 42 | 31 ms | 44 | 1440 | 9,0 s |
+| depois (câmara inteira) | 60 ms | 43 | 29 ms | 44 | 1440 | 9,0 s |
+| versão enviada | 101 ms | 37 | 31 ms | 39 | 1115 | 9,0 s |
+
+O que sobra na primeira cena não tem programa novo nenhum: o pior quadro é quase sempre o primeiro som da partida (43 a 79 ms). Na rodada de 52 ms os sons já estavam prontos antes da cena. A passagem de 12,9 s foi numa abertura em que tudo demorou o dobro (46 s contra 23 s); não se repetiu. Parte do engasgo de 0,5 s medido antes era do próprio teste: a primeira tecla apertada na partida liga o áudio e custa de 35 a 100 ms, e o roteiro só apertava E. Na última linha havia processos de outro jogo abertos quando a fila começou.
+
+**Câmera junto à parede** (`src/v8/88i7-gundar-camera.js`, só na câmara; `70-comandos.js` não mudou). Com espaço atrás, é a câmera de sempre. Sem espaço, ela vai para o lado, acha vão e vira só o bastante para o jogador ficar no quadro; se troca de lado, passa por cima; se Gundar fecha o caminho, corta para o vão. Enquanto ela está virada e não há alvo travado, a tecla de andar para a frente segue a tela.
+
+- Caminhada de 12 s junto à parede com ele atacando, seis vezes: em 2.988 quadros, nenhum na parede nem dentro dele e 8 com o jogador oculto (0,2 s). A câmera antiga, na mesma caminhada, uma vez: oculto em 375 de 574 (7,7 s) e 282 dentro da folga de 5 cm da parede.
+- Ele colado no jogador contra a parede, 22 posições: jogador sempre no quadro. Sorteio de 70 posições, numa versão pouco anterior: idem.
+- Preço: A/B na cena, 39,8 e 38,9 FPS com ela, 39,6 e 40 sem.
+- **Defeito que fica:** quando ele passa por cima do jogador, a câmera salta. Em cinco das seis caminhadas foram até 2 saltos de mais de 1 m entre dois quadros; na pior, 10.
+- A cena do golpe crítico foi refeita com ela, no meio da câmara e perto da parede: jogador e escora no quadro.
+
+**Morte do jogador por golpe dele**, modo imortal desligado, perfil de teste, vida posta em 12: três vezes, por `tres`, `turno` e `prende`, cada uma com um golpe só. O golpe foi escolhido por ele. O corpo ficou no quadro.
+
+Fotos em `no-jogo/`: `9-camera-parede-antes.jpg`, `10-camera-parede-depois.jpg` (mesma posição), `11-camera-morte-antes.jpg`, `12-camera-morte-depois.jpg` (posições diferentes). Não provado: uma pessoa jogando com a câmera nova, controle, primeira pessoa e mira de arco na câmara.
+
+
 **O defeito relatado antes não era da cena.** Ao receber uma tecla sem o mouse preso, o jogo pede a captura do mouse. Na janela de teste, sem foco, o pedido falha e `70-comandos.js` abre a pausa. A cena ficava parada em 0,05 s, com o jogo pausado. Foi reproduzido com o roteiro antigo. Nenhum código do golpe mudou. Com a janela em foco e o mouse preso, o caso não foi testado à mão.
 
 **Não provado:** o golpe com uma pessoa jogando, nas fases 2 e 3, e a postura quebrada só por golpes. As fotos 5 a 8 de `no-jogo/` são destas rodadas; o "GOD" no canto é o modo de teste. Na carcaça, a escora fica clara demais depois que a brasa apaga.
@@ -83,8 +116,8 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.
 - **De perto**, o rosto ainda é escultura por fórmula: pele lisa, presas em gomos, cabelo em tiras.
-- **Câmera, conferida na `main` em 23/12, 18h13:** em 165 leituras na luta, 55 com o jogador de costas para a parede e 42 depois de morto, ela não entrou na parede nem em Gundar. A morte foi provocada por código, num ponto só, não por um golpe dele. Com a parede atrás, ela fica a 0,9 m, por cima: nem o jogador nem o corpo caído aparecem no quadro.
-- **Câmera:** na carga contra a parede ela fica perto demais e a cabeça dele sai do quadro quando o jogador cola nas pernas.
+- **Corpo do jogador depois de morto:** com a câmera nova ele aparece, e cerca de 4 s depois do golpe ainda está de pé, inclinado, em vez de caído. Visto em foto (`no-jogo/12-camera-morte-depois.jpg`); a causa não foi procurada, porque a animação dele é de outra frente.
+- **Primeiro som da partida:** o jogo monta a reverberação no primeiro som com lugar no espaço e prende de 43 a 80 ms, em qualquer mapa (`eco()` em `src/v8/60-som.js`). Não é do Gundar e não foi mexido.
 
 ## Para decidir
 

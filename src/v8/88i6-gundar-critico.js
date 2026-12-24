@@ -77,5 +77,9 @@
     /* enquanto está nele, fumega; depois queima e parte */
     if(L.fincada&&L.est!=='morto'){quente+=dt;if((fum-=dt)<0){fum=.22;const p=loc(esc.getWorldPosition(V()));A.po([p.x,p.y+.1,p.z],1,{r:.08,a:.14,s:.28,cor:[.10,.095,.09],vida:1.6,v:.2,vy:.9,cresce:.5});if(quente>9)A.sobe(p.toArray(),2,1.6);}if(quente>16&&L.est==='luta')L.soltaEscora(1);}};
   const c0=V(1,0,0);
+  /* com a tela de passagem ainda fechada, tudo o que é da câmara passa pela placa uma vez, mesmo o que está atrás de quem entra; a escora,
+     por baixo do piso. Sem isso, o jogo prende no baque e quando a câmera da cena vira */
+  {const _am=A.aoMontar;A.aoMontar=()=>{_am&&_am();clipe();faz();esc.position.set(0,-2.5,0);raiz.add(esc);const L0=[];raiz.traverse(o=>{if(o.isMesh&&o.frustumCulled){o.frustumCulled=false;L0.push(o);}});let n=5;
+    const _q=A.quadro;A.quadro=dt=>{_q(dt);if(--n>0)return;A.quadro=_q;for(const o of L0)o.frustumCulled=true;if(!onde&&!L.fincada)esc.removeFromParent();};};}
   L.critico={pode,comeca,cena:()=>c,it,esc:()=>esc};
 }
