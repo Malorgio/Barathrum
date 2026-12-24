@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang=pt-BR><meta charset=utf8><meta name=viewport content="width=device-width,viewport-fit=cover"><title>Barathrum: introdução completa</title><link rel=stylesheet href=../lago-da-revelacao/fontes.css>
 <style>
-/* Prévia da introdução inteira, fora do jogo. O logo já vem dentro dos vídeos; o menu é vivo. */
+/* Prévia da introdução inteira, fora do jogo. Prévia r15: os vídeos não trazem o logo; ele é desenhado por cima, na resolução da tela (logo-vivo.js). */
 html,body{margin:0;height:100%;background:#000;overflow:hidden;cursor:default}body{font:400 2.05vh/1.5 Alegreya,serif;color:#e6ddcb;user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}
 video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;object-position:50% 20%;opacity:0}video.v{opacity:1}#lago{transition:opacity .5s linear}
 #po{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}iframe{position:fixed;inset:0;width:100vw;height:100vh;border:0;z-index:4;background:#000}
@@ -20,10 +20,10 @@ video{position:fixed;inset:0;width:100vw;height:100vh;object-fit:cover;object-po
 @media (max-height:500px){.i{font-size:max(3.5vh,15px)}.i small{font-size:max(1.9vh,10px)}.linha .menu{left:4vw;right:4vw}}
 @media (prefers-reduced-motion:reduce){.menu,.menu.v{transition:none}}
 </style><body class=linha>
-<video id=lago muted loop playsinline preload=auto src=filme/pronto/lago.mp4></video><video id=intro muted playsinline preload=auto src=filme/pronto/intro.mp4></video>
+<video id=lago muted loop playsinline preload=auto src=filme/r15/lago.mp4></video><video id=intro muted playsinline preload=auto src=filme/r15/intro.mp4></video><canvas id=nome role=img aria-label=Barathrum></canvas>
 <nav class=menu id=menu aria-label="Menu principal"><button class="i f" data-a=continuar>Continuar<small>Aldermere, dia 12</small></button><button class=i data-a=novo>Novo jogo</button><button class=i data-a=tela>Comandos</button><button class=i data-a=tela>Configurações</button><button class=i data-a=tela>Quem fez</button><button class=i data-a=sair>Sair</button></nav>
 <canvas id=po width=384 height=240></canvas>
-<div id=mesa><p>Prévia da introdução. Esta tela não faz parte do jogo.<br>Esc volta para cá.</p><button class="i f" data-m=inteira data-j=0>Primeira vez</button><button class=i data-m=inteira data-j=1>Já vista: qualquer tecla pula</button><button class=i data-m=tambor data-j=1>Só tambor</button><button class=i data-m=muda data-j=1>Sem música</button></div>
+<div id=mesa><p>Prévia da introdução. Esta tela não faz parte do jogo.<br>Esc volta para cá.</p><button class="i f" data-m=inteira data-j=0>Como hoje: Malorgio Games, depois Barathrum</button><button class=i data-m=inteira data-j=0 data-h=1>Com a heráldica na segunda martelada</button><button class=i data-m=inteira data-j=1>Qualquer tecla pula para o lago</button><button class=i data-m=tambor data-j=1>Só tambor</button><button class=i data-m=muda data-j=1>Sem música</button></div>
 <script>
 const $=i=>document.getElementById(i),intro=$('intro'),lago=$('lago'),menu=$('menu'),mesa=$('mesa'),ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
 /* tempos em segundos. O laço da música recomeça num ponto em que as duas voltas são idênticas */
@@ -45,7 +45,7 @@ let sombra=0;const pinta=k=>{sombra=k;const d=PI.data;for(let i=0;i<92160;i++){c
 const pedra=(para,ms)=>new Promise(f=>{const de=sombra,t0=performance.now();(function q(){const x=Math.min(1,(performance.now()-t0)/ms);pinta(de+(para-de)*(x*x*(3-2*x)));x<1?requestAnimationFrame(q):f();})();});
 /* ---------- a sequência ---------- */
 const pronto=v=>new Promise(r=>v.readyState>=3?r():v.addEventListener('canplay',r,{once:true}));let vez=0;
-async function comeca(m,j){const n=++vez;modo=m;vista=j;E='abrindo';mesa.classList.add('fora');try{await som();await ac.resume();}catch(e){window.ERRO=e.message;console.error('som: '+e.message);}
+async function comeca(m,j,h){const n=++vez;{const u='filme/r15/intro'+(h?'-heraldica':'')+'.mp4';if(!intro.src.endsWith(u)){intro.src=u;intro.load();}}modo=m;vista=j;E='abrindo';mesa.classList.add('fora');try{await som();await ac.resume();}catch(e){window.ERRO=e.message;console.error('som: '+e.message);}
  intro.currentTime=0;lago.currentTime=0;await Promise.all([pronto(intro),pronto(lago)]);if(n!==vez)return;intro.className='v';lago.className='';menu.classList.remove('v','ja');foca(0,true);pinta(0);await intro.play();if(n!==vez)return;/* o som entra no instante exato do vídeo */if(ac&&B[modo]||modo==='muda')toca(intro.currentTime,0);inicio=performance.now();E='intro';confere(n);}
 function confere(n){if(n!==vez||E!=='intro')return;const t=intro.currentTime;if(t>=T.agua&&!camas.length){cama();ar(1,2.2);}if(t>=T.menu)menu.classList.add('v');requestAnimationFrame(()=>confere(n));}
 intro.addEventListener('ended',async()=>{if(E!=='intro')return;E='menu';await lago.play();lago.style.transition='none';lago.className='v';lago.requestVideoFrameCallback(()=>{intro.className='';lago.style.transition='';});if(!localStorage.introVista)localStorage.introVista=1;});
@@ -58,7 +58,7 @@ function volta(){vez++;const f=$('jogo');if(f)f.remove();E='mesa';if(ac)cala(.15
 const lista=()=>[...(E==='mesa'?mesa:menu).querySelectorAll('.i')],atual=()=>lista().findIndex(e=>e.classList.contains('f'));
 function foca(n,quieto){const L=lista();n=(n+L.length)%L.length;if(L[n].classList.contains('f')){return;}L.forEach((e,j)=>e.classList.toggle('f',j===n));if(!quieto&&E!=='mesa')UI.foco();}
 const aceita=()=>E==='menu'||E==='intro'&&menu.classList.contains('v');
-function escolhe(e){if(E==='mesa'){comeca(e.dataset.m,e.dataset.j==='1');return;}if(!aceita())return;const a=e.dataset.a;if(a==='tela'){/* no jogo abre a tela que já existe */UI.confirma();e.classList.add('ap');setTimeout(()=>e.classList.remove('ap'),160);return;}sai(a);}
+function escolhe(e){if(E==='mesa'){comeca(e.dataset.m,e.dataset.j==='1',!!e.dataset.h);return;}if(!aceita())return;const a=e.dataset.a;if(a==='tela'){/* no jogo abre a tela que já existe */UI.confirma();e.classList.add('ap');setTimeout(()=>e.classList.remove('ap'),160);return;}sai(a);}
 let mx=null,my=0,moveu=false;addEventListener('pointermove',v=>{moveu=mx!==null&&Math.abs(v.screenX-mx)+Math.abs(v.screenY-my)>0;mx=v.screenX;my=v.screenY;},true);
 document.querySelectorAll('.i').forEach(e=>{e.tabIndex=-1;e.onpointermove=v=>{if(!moveu)return;/* mouse parado não rouba o foco */const L=lista(),n=L.indexOf(e);if(n>=0&&(E==='mesa'||aceita()))foca(n);};e.onclick=()=>{if(E==='mesa'||aceita())escolhe(e);};});
 function tecla(c){if(E==='saindo'||E==='abrindo'||E==='fora')return;if(c==='Escape'){if(E!=='mesa'){UI.volta();volta();}return;}
@@ -68,5 +68,5 @@ addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)retur
 /* controle: direcional e alavanca movem, botão de baixo confirma, o da direita volta; qualquer um pula */
 let pa={};setInterval(()=>{const g=[...navigator.getGamepads()].find(Boolean);if(!g)return;const b=i=>g.buttons[i]&&g.buttons[i].pressed,x=g.axes[0]||0,y=g.axes[1]||0,n={ArrowLeft:b(14)||b(12)||x<-.6||y<-.6,ArrowRight:b(15)||b(13)||x>.6||y>.6,Enter:b(0)||b(9),Escape:b(1)};for(const k in n)if(n[k]&&!pa[k])tecla(k);pa=n;},33);
 document.addEventListener('visibilitychange',()=>{if(ac&&(E==='menu'||E==='intro'))document.hidden?ac.suspend():ac.resume();if(E==='intro')document.hidden?intro.pause():intro.play();});
-window.INTRO={estado:()=>({E,modo,t:+intro.currentTime.toFixed(2),lt:+lago.currentTime.toFixed(2),menu:menu.classList.contains('v'),foco:(lista()[atual()]||{}).textContent,som:ac&&ac.state,desvio:ac?Math.round((ac.currentTime-zero-intro.currentTime)*1000):null}),comeca,tecla};window.PRONTO=1;
+window.INTRO={vai:comeca,estado:()=>({E,modo,t:+intro.currentTime.toFixed(2),lt:+lago.currentTime.toFixed(2),menu:menu.classList.contains('v'),foco:(lista()[atual()]||{}).textContent,som:ac&&ac.state,desvio:ac?Math.round((ac.currentTime-zero-intro.currentTime)*1000):null}),comeca,tecla};import('./logo-vivo.js').then(m=>m.logoVivo($('nome'),{intro,lago,onde:()=>E==='intro'?'intro':E==='menu'||E==='saindo'&&sombra<1?(lago.classList.contains('v')||!intro.classList.contains('v')?'lago':'intro'):''})).then(v=>{window.LOGO=v;window.PRONTO=1;}).catch(e=>{window.ERRO=String(e);console.error(e);});
 </script>

@@ -35,32 +35,34 @@ window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTi
 
   /* ---- a sequência ---- */
   const pronto=v=>new Promise(r=>v.readyState>=3?r():(v.addEventListener('canplay',r,{once:true}),v.addEventListener('error',r,{once:true}),st(r,6000)));
-  const noLago=()=>{E='lago';cg.classList.add('lago');if(!parado)lago.play().catch(()=>{});};
+  /* o logo vivo acompanha os vídeos */
+  const logo=()=>{if(E==='intro')LOGO.diz('intro',intro.currentTime,0,intro.paused?0:intro.playbackRate);else if(E==='lago')LOGO.diz('lago',intro.currentTime,lago.currentTime,lago.paused?0:1,parado);};si(()=>{if(E==='lago')logo();},700);
+  const noLago=()=>{E='lago';cg.classList.add('lago');logo();if(!parado)lago.play().catch(()=>{});};
   /* pular: o lago cobre em meio segundo, um tambor marca a passagem e a música cruza para o laço */
   function pula(){if(E!=='intro'||menu)return;pulou=true;UI.fim();toca(T.ambiente,1.4);cama();sopra(1,.8);noLago();st(()=>intro.pause(),600);libera();}
   function direto(){noLago();toca(T.ambiente,2.5);cama();sopra(1,1.2);libera();}
   let pa=false;/* a música manda: com o Mac pesado o vídeo pode ficar para trás, e então ele corre um pouco até alcançar */
   const acerta=()=>{if(!fonte||ac.state!=='running'||intro.seeking)return;const d=ac.currentTime-zero-intro.currentTime;I.maior=Math.max(I.maior||0,Math.abs(d));if(d>1.2&&intro.currentTime+d<36){intro.currentTime+=d+.12;intro.playbackRate=1;}else{const v=Math.abs(d)<.03?1:Math.min(1.25,Math.max(.8,1+d*.8));if(Math.abs(v-intro.playbackRate)>.01)intro.playbackRate=v;}};
-  function anda(){if(E!=='intro')return;acerta();const t=intro.currentTime;if(t>=T.agua&&!camas.length){cama();sopra(1,2.2);}if(t>=T.menu)libera();
+  function anda(){if(E!=='intro')return;acerta();logo();const t=intro.currentTime;if(t>=T.agua&&!camas.length){cama();sopra(1,2.2);}if(t>=T.menu)libera();
     if(vista&&!menu){const p=[...navigator.getGamepads()].some(g=>g&&g.buttons.some(b=>b.pressed));if(p&&!pa)pula();pa=p;}raf(anda);}
-  intro.addEventListener('ended',()=>{if(E!=='intro')return;E='lago';lago.play().catch(()=>{});cg.classList.add('corta','lago');libera();poe(CH,'1');});
+  intro.addEventListener('ended',()=>{if(E!=='intro')return;E='lago';lago.play().catch(()=>{});cg.classList.add('corta','lago');logo();libera();poe(CH,'1');});
   intro.addEventListener('error',()=>{if(E==='intro'||E==='preto'){erro='vídeo';direto();}});
   async function comeca(){if(teste){E='fora';cg.classList.add('lago');libera();return;}
     liga();const vai=!parado&&nav!=='reload'&&intro.canPlayType('video/mp4');
     if(!vai)cg.classList.add('corta','lago');/* a foto do lago já na tela enquanto o som abre */
-    try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});talha();if(ac)await abre(['musica','pedra','abafado','final','tabua','agua','vento']);}catch(e){erro=e.message;console.warn('introdução: '+e.message);}
+    try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});talha();const l=LOGO.abre();if(ac)await abre(['musica','pedra','abafado','final','tabua','agua','vento']);await l;}catch(e){erro=e.message;console.warn('introdução: '+e.message);}
     if(E==='fora'||E==='saindo')return;if(!vai||erro==='vídeo'){direto();return;}
     await pronto(intro);if(E!=='preto')return;try{await intro.play();}catch(e){erro='vídeo: '+e.message;direto();return;}
     E='intro';nasce=performance.now()|0;cg.classList.add('toca');toca(intro.currentTime,0);anda();}
   /* começar o jogo: a música cala, um tambor fecha e a pedra cobre. Quem chamou troca a cena por trás e chama chega() */
   async function sai(){if(E==='saindo'||E==='fora')return;E='saindo';poe(CH,'1');UI.fim();cala(.45);await pedra(1,1400);intro.pause();lago.pause();E='fora';}
   const chega=()=>pedra(0,1600).then(()=>po.remove());
-  document.addEventListener('visibilitychange',()=>{if(teste||E==='fora'||E==='saindo')return;if(document.hidden){if(ac)ac.suspend();if(E==='intro')intro.pause();}else{if(ac)ac.resume();if(E==='intro')intro.play().catch(()=>{});}});
+  document.addEventListener('visibilitychange',()=>{if(teste||E==='fora'||E==='saindo')return;if(document.hidden){if(ac)ac.suspend();if(E==='intro')intro.pause();}else{if(ac)ac.resume();if(E==='intro')intro.play().catch(()=>{});}logo();});
   for(const t of['pointerdown','keydown'])W.addEventListener(t,acorda,true);
   const I={dados:'',T,ui:UI,comeca,sai,chega,avisa:f=>menu?f():avisos.push(f),
     /* carga.html entrega aqui o que ela tranca: devolve true enquanto a tecla for da introdução */
     tecla(e){if(E==='intro'&&!menu&&vista&&!e.repeat&&(e.type==='keydown'||e.type==='pointerdown'))pula();return!menu;},
     volume(v){volume=v;if(ac)mestre.gain.setTargetAtTime(nivel(),ac.currentTime,.04);},
-    fecha(){E='fora';poe(CH,'1');cala(.3);for(const v of[intro,lago]){v.pause();v.removeAttribute('src');v.load();}for(const k in B)delete B[k];},
+    fecha(){E='fora';LOGO.fecha();poe(CH,'1');cala(.3);for(const v of[intro,lago]){v.pause();v.removeAttribute('src');v.load();}for(const k in B)delete B[k];},
     get menu(){return menu;},get estado(){return{E,menu,vista,pulou,nasce,erro,t:+intro.currentTime.toFixed(2),lago:+lago.currentTime.toFixed(2),som:ac&&ac.state,tSom:I.tSom,maior:I.maior&&Math.round(I.maior*1000),toca:!!fonte,desvio:ac&&fonte?Math.round((ac.currentTime-zero-intro.currentTime)*1000):null};}};
   return I;})();
