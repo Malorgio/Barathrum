@@ -51,6 +51,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
+| 9 | Introdução: Malorgio Games, logo na forja, lago com menu em linha, música e passagem de pedra | Na `main` desde 24/12, aprovada por Felipe; falta controle, mouse, ouvir no jogo e medir com o Mac livre |
 
 O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos do código: `#title` e `#loading` em `game-source.html`, `teleport()`, `82-tela.js` (ajustes, save), `89k-titulo.js`, `89ma-criacao.js`. O jogo é um bloco só de código que trava a página enquanto monta: para a fogueira acender aos poucos, o carregamento precisa ser dividido em pedaços.
 

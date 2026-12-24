@@ -48,7 +48,7 @@ Não medido: celular de verdade (só a disposição em 844×390), controle na m�
 
 ## No jogo
 
-Ligada ao jogo em 24/12/2026, com a ordem de Felipe ("Pode pôr"), só na branch `introducao/previa`. O aplicativo instalado não mudou e nada foi ao GitHub.
+Ligada ao jogo e enviada à `main` em 24/12/2026, com a ordem de Felipe. O aplicativo instalado não mudou.
 
 - **Código:** `src/telas/intro.js`, incluído pelo `build.py` em `src/telas/carga.html`. O menu está em `src/v8/89k-titulo.js`.
 - **Ordem:** a introdução nasce primeiro; os dados e o código do jogo entram enquanto ela toca. A música manda no tempo e o vídeo a acompanha.
