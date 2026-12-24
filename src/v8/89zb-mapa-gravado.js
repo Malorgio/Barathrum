@@ -29,8 +29,8 @@
     /* água */
     const volta=(cx,cz,rx,rz,rot,k)=>{const o=[];for(let i=0;i<=40;i++){const a=i/40*6.2832,q=(1+Math.sin(a*3+1)*.05)*k,u=Math.cos(a)*rx*q,w=Math.sin(a)*rz*q;o.push([X(cx+u*Math.cos(rot)-w*Math.sin(rot)),Y(cz+u*Math.sin(rot)+w*Math.cos(rot))]);}return o;};
     const lago=(cx,cz,rx,rz,rot)=>{if(!dentro(X(cx),Y(cz),rx*sc))return;ln(volta(cx,cz,rx,rz,rot,1),2.6,INK,'#a9a68d');for(let k=1;k<5;k++){g.globalAlpha=.5-.1*k;ln(volta(cx,cz,rx,rz,rot,1-k*.085),1.2,INK,null,.5);}g.globalAlpha=1;};
-    lago(34,40,13,10.5,.4);lago(LAGOA.x,LAGOA.z,LAGOA.r,LAGOA.r*.94,0);
-    {const P=[[-66,108],[-34,116],[0,122],[34,120],[66,128],[96,140]],o=[];for(let i=0;i<P.length-1;i++)for(let k=0;k<14;k++){const t=k/14,a=P[i-1]||P[i],b=P[i],d=P[i+1],f=P[i+2]||d,q=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-f[j])*t*t+(3*b[j]-a[j]-3*d[j]+f[j])*t*t*t);o.push([X(q(0)),Y(q(1))]);}
+    lago(34,40,13,10.5,.4);
+    {const P=[[-31,118],[-16,121],[0,122],[34,120],[66,128],[96,140]],o=[];for(let i=0;i<P.length-1;i++)for(let k=0;k<14;k++){const t=k/14,a=P[i-1]||P[i],b=P[i],d=P[i+1],f=P[i+2]||d,q=j=>.5*(2*b[j]+(d[j]-a[j])*t+(2*a[j]-5*b[j]+4*d[j]-f[j])*t*t+(3*b[j]-a[j]-3*d[j]+f[j])*t*t*t);o.push([X(q(0)),Y(q(1))]);}
      const w=Math.max(7,5*sc);ln(o,w+4,INK,null,.8);ln(o,w,'#a9a68d',null,.4);}
     /* caminhos: duas linhas, papel no meio */
     const cam=[];const rua=(p,w)=>{const q=p.map(([x,z])=>[X(x),Y(z)]);cam.push(...q);ln(q,w+3.2,INK,null,.3);return[q,w];};
@@ -60,7 +60,7 @@
     /* nomes: cada um procura um canto livre, e o que se afasta puxa um fio até a coisa */
     const oc=[[0,0,CW,96],[CW-190,CH-210,CW,CH]];/* desenho também ocupa lugar: nome não passa por cima de igreja, castelo, água nem da praça onde fica a seta */
     {const m=Math.max(30,14*sc),f=Math.max(40,12*sc),ov=(x,y,a,b)=>oc.push([x-a,y-b,x+a,y+b]);oc.push([X(0)-m*.55,Y(-47)-m*1.55,X(0)+m*.55,Y(-47)]);oc.push([X(135)-f*.5,Y(-96)-f*.9,X(135)+f*.6,Y(-96)]);
-     if(longe){ov(X(PRACA.x),Y(PRACA.z),PRACA.rx*sc,PRACA.rz*sc);ov(X(34),Y(40),13*sc,10.5*sc);ov(X(LAGOA.x),Y(LAGOA.z),LAGOA.r*sc,LAGOA.r*.94*sc);}}
+     if(longe){ov(X(PRACA.x),Y(PRACA.z),PRACA.rx*sc,PRACA.rz*sc);ov(X(34),Y(40),13*sc,10.5*sc);}}
     const livre=q=>q[0]>18&&q[2]<CW-18&&q[1]>12&&q[3]<CH-14&&!oc.some(o=>q[0]<o[2]&&q[2]>o[0]&&q[1]<o[3]&&q[3]>o[1]);
     const nome=(t,x,y,f,al,sp='0px')=>{g.font=f;g.letterSpacing=sp;g.textAlign='center';const w=g.measureText(t).width/2+5,h=parseFloat(/(\d+)px/.exec(f)[1]);
       for(const d of[1,1.9,3,4.4])for(const[a,b]of[[0,h*.9],[0,-h*.75],[1,.3*h],[-1,.3*h],[.8,h],[-.8,h],[.8,-h*.8],[-.8,-h*.8]]){const px=x+a*(w+12)*(a%1?1:1)*(d>1?.6+d*.4:1),py=y+b*d+(b>0?0:0),q=[px-w,py-h*.8,px+w,py+h*.28];if(!livre(q))continue;oc.push(q);

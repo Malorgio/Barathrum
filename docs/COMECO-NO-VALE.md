@@ -1,8 +1,32 @@
 # O começo do jogo: a Lagoa da Revelação no Vale Afogado
 
+> ## ⚠️ EXIGE READEQUAÇÃO ANTES DE VOLTAR AO JOGO
+>
+> **Ordem de Felipe, 24/12/2026.** A lagoa simples ao sul de Aldermere e a abertura do afogado **saíram do jogo**: estavam ultrapassadas. A ideia fica guardada aqui. Não reponha a cena antiga: ela só volta refeita, com a geografia **e** os textos readequados.
+>
+> **Geografia da cena**
+> - O lago é o que foi modelado para a tela de abertura (`previas/lago-da-revelacao/`). Ele fica **aos pés da Vila do Nevoeiro nova**, **às margens da região do charco**. O lago recriado e suas prévias não foram tocados.
+> - A trilha sai da praia e chega à Vila do Nevoeiro, nunca à vila antiga.
+> - Conferir o ponto proposto abaixo (x −3690, z 660) contra essa exigência: ele está abaixo do mosteiro, mas a uns 400 m do Charco dos Vazios, que entrou no jogo em 24/12 (x −3980, z 930, `16p-charco.js`). Lago, brejo e charco precisam ler como um lugar só.
+>
+> **Textos da missão a reescrever**
+>
+> | Onde | O que diz hoje | Por que não serve |
+> |---|---|---|
+> | Seu Tomé, na margem (fora do jogo) | "A estrada sobe até Aldermere, a vila dos sinos"; "Tomo conta do poço, lá em cima" | a estrada leva à Vila do Nevoeiro |
+> | Trouxa, tábua riscada e nomes da pedra (fora do jogo) | o nó, o nome riscado, "faltam dois para acabar a laje" | rever com o lugar novo |
+> | Benzedeira (no jogo, em Aldermere) | "Saíste daquela água amarrado e vivo", na conversa e no pedido de erva | ela fala como quem viu a cena ali perto |
+> | Boatos do povo (no jogo) | "Você é o que a benzedeira foi ver na lagoa?"; "O que veio da lagoa passou pela névoa…"; "O da lagoa anda com dois corpos" | a lagoa deixa de ser vizinha de Aldermere |
+> | Otávio, de Salmoura (no jogo) | "O canal velho sai na sua lagoa" | o barco agora para no rio da vila |
+> | `ROTEIRO.md` | Prólogo, "Este ano", "A lagoa da abertura", a estrada do sul | mesma mudança de lugar |
+>
+> **Como está o jogo até lá:** Novo jogo passa pela criação e começa na praça de Aldermere, ao amanhecer, com o que a classe traz. É provisório: a Vila do Nevoeiro ainda não tem gente nem missão. Não há cena, narração nem dicas automáticas; as dicas de comando voltam a pedido, em Configurações.
+>
+> **Onde está a cena antiga, para consulta:** `git show 98a3c42:src/v8/79-lagoa.js` (lugar), `79z-ferros.js` (correntes), `80-abertura.js` (roteiro) e `89mb-tome-lagoa.js` (Seu Tomé). As gravações dela seguem em `assets/sons/`.
+
 Pedido de Felipe, 23/12/2026: a Lagoa da Revelação não leva mais a Aldermere. Ela fica na região do Vale Afogado, é o começo do jogo e leva à Vila do Nevoeiro, com a modelagem refeita da tela de abertura (lago, píer, ruína).
 
-**Nada disto está no jogo.** Prévia em `previas/lagoa-no-vale/`. No jogo, a lagoa ainda é a antiga, ao sul de Aldermere.
+**Nada disto está no jogo.** Prévia em `previas/lagoa-no-vale/`. A antiga, ao sul de Aldermere, saiu do jogo em 24/12.
 
 ## O lugar
 
@@ -56,20 +80,18 @@ Sobe 42 m, com rampa máxima de 18%. A pé, da praia à portaria: 2 min 46 s.
 
 | Onde | Mudança |
 |---|---|
-| `game-source.html`, `LAGOA`, `lagoaRaio`, `noPier`, `pisoH`, terreno e nado | lugar, altura da água (hoje −2,4; passa a 21) e contorno novos |
-| `src/v8/20-territorio.js` | sai a clareira antiga; entram a baixada, a trilha e a mata em volta |
-| `src/v8/79-lagoa.js`, `79z-ferros.js` | cena nova; o lugar em `PLACES` |
-| `src/v8/80-abertura.js` | a estrada e a chegada: vila nova no lugar do portão sul de Aldermere; limites escritos em número (`x<-30`, `z>100`) |
-| `69-console.js`, `89mb-tome-lagoa.js`, `89zb-mapa-gravado.js` | teleporte, posição de Tomé e desenho no mapa |
+| `game-source.html` | terreno, piso e nado do lago novo; `beginGame` leva à cena no lugar da praça |
+| `src/v8/80-comeco.js` | recebe a cena nova. Guarda as vagas de objeto dos saves antigos: não apagar |
+| `69-console.js`, `89zb-mapa-gravado.js`, `PLACES` | teleporte, desenho e nome no mapa |
 | Relevo e mata da ilha | cavar a baixada; plantar abeto na margem norte, que hoje é capim |
 
-**Saves:** jogo já começado abre onde estava. Quem salvou no meio da abertura antiga continua nela até a vila; só Novo jogo usa a lagoa nova. O lugar antigo fica como laguinho sem nome.
+**Saves:** jogo já começado abre onde estava. Quem salvou no meio da abertura antiga recebe o que estava na trouxa e segue da praça (feito em 24/12). Só Novo jogo usará o lago novo.
 
 **Ordem:** a Vila do Nevoeiro precisa entrar antes ou junto; sem ela a trilha não leva a lugar nenhum.
 
 ## Decidido
 
-**Seu Tomé espera no largo da Vila do Nevoeiro** (Felipe, 23/12/2026). Ele continua morando em Aldermere, a uns 4 km. O lume, o caldo e a trouxa na praia continuam sendo dele. Do largo, leva a Aldermere quem quiser; quem não quiser vai a pé. No encaixe, `89mb-tome-lagoa.js` e o fim de `80-abertura.js` mudam por isso.
+**Seu Tomé espera no largo da Vila do Nevoeiro** (Felipe, 23/12/2026). Ele continua morando em Aldermere, a uns 4 km. O lume, o caldo e a trouxa na praia continuam sendo dele. Do largo, leva a Aldermere quem quiser; quem não quiser vai a pé. No encaixe, a conversa dele é reescrita por isso.
 
 ## Decisões abertas
 

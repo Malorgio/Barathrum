@@ -53,13 +53,10 @@ class V8Geo{
   const RU=RUAS.map(r=>[...r.pts.filter((p,i)=>i%6===0||i===r.pts.length-1),r.w]);
   const ROADS=[...RU,[[50,62],[36,67],[18,69],[3,68],1.8],[[54,21],[59,8],[66,-6],[80,6],[92,30],2.0],[[67,-68],[92,-82],[118,-94],[135,-100],2.6],
     [[-8,84],[0,100],[10,112],[10,132],[16,140],2.8],[[-74,-47],[-88,-58],[-104,-72],[-126,-104],2.4],[[-76,12],[-92,8],2.2],[[-76,12],[-86,40],[-96,60],[-96,78],2.0],
-    [[-60,114],[-61,106],[-56,98],[-47,92],[-42,85],[-38,78],[-30,75],[-18,73.5],[-7,71],[2,67],1.7],[[52,-80],[92,-92],2.0],[[16,140],[9,172],[0,205],[-16,235],3.0]];
+    [[52,-80],[92,-92],2.0],[[16,140],[9,172],[0,205],[-16,235],3.0]];
   const curve=r=>{const w=r[r.length-1],c=new THREE.CatmullRomCurve3(r.slice(0,-1).map(p=>new THREE.Vector3(p[0],0,p[1])));return{w,pts:c.getPoints(60)};};
   const R1=V8.rnd(77);
-  /* a estrada da lagoa até o portão sul, como linha única: distância e avanço (0 píer, 1 portão) */
-  {const L=new THREE.CatmullRomCurve3([[-60,113],[-61,106],[-56,98],[-47,92],[-42,85],[-38,78],[-30,75],[-18,73.5],[-7,71],[1,67.5],[3.4,61]].map(p=>new THREE.Vector3(p[0],0,p[1]))).getSpacedPoints(130);
-   V8.estrada={pts:L,em(x,z){let b=1e9,k=0;for(let i=0;i<L.length;i++){const d=(L[i].x-x)**2+(L[i].z-z)**2;if(d<b){b=d;k=i;}}return[Math.sqrt(b),k/130,L[k],L[Math.min(130,k+1)]];}};}
-  const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&!(V8.noroeste&&V8.noroeste.noNO(x,z)&&Math.hypot(x,z)>70&&V8.noroeste.d(x,z)<m+1.4)&&!(V8.nordeste&&V8.nordeste.noNE(x,z)&&Math.hypot(x,z)>70&&V8.nordeste.d(x,z)<m+1.4)&&!(V8.oeste&&V8.oeste.noW(x,z)&&Math.hypot(x,z)>70&&V8.oeste.d(x,z)<m+1.4)&&!(V8.sudeste&&V8.sudeste.noU(x,z)&&Math.hypot(x,z)>70&&V8.sudeste.d(x,z)<m+1.4)&&(!(x>-112&&x<8&&z>44&&z<190)||(lagoaRaio(x,z)>LAGOA.r+2.5&&V8.estrada.em(x,z)[0]>m));
+  const livre=V8.livre=(x,z,m=2.1)=>(Math.hypot(x,z)>96||ruaD(x,z)>m&&casaNovaD(x,z)>m*.8&&!PORTOES.some(p=>Math.hypot(p.x-x,p.z-z)<7.5)&&Math.hypot(x-9.7,z-62.4)>5.5&&Math.hypot(x-35,z+39.5)>7)&&!(z>138&&V8.sul.d(x,z)<m+1.4)&&!(V8.noroeste&&V8.noroeste.noNO(x,z)&&Math.hypot(x,z)>70&&V8.noroeste.d(x,z)<m+1.4)&&!(V8.nordeste&&V8.nordeste.noNE(x,z)&&Math.hypot(x,z)>70&&V8.nordeste.d(x,z)<m+1.4)&&!(V8.oeste&&V8.oeste.noW(x,z)&&Math.hypot(x,z)>70&&V8.oeste.d(x,z)<m+1.4)&&!(V8.sudeste&&V8.sudeste.noU(x,z)&&Math.hypot(x,z)>70&&V8.sudeste.d(x,z)<m+1.4);
   const stroke=(g,r,mul,al)=>{const {w,pts}=curve(r);g.globalAlpha=al;
     for(let i=1;i<pts.length;i++){const wob=0.72+V8.fbm(pts[i].x*0.21,pts[i].z*0.21,3)*0.62;
       g.lineWidth=w*mul*wob*K+1.3;g.beginPath();g.moveTo(X(pts[i-1].x),X(pts[i-1].z));g.lineTo(X(pts[i].x),X(pts[i].z));g.stroke();}
@@ -87,7 +84,7 @@ class V8Geo{
     const tr=trail[k]/255,co=cob[k]/255;
     let gr=0.22+0.78*V8.ss(0.26,0.56,V8.noise(wx*0.055+9,z*0.055)*0.62+V8.noise(wx*0.19,z*0.19+4)*0.38);
     const dPond=Math.hypot(wx-34,z-40),dF=Math.hypot(wx+118,z-62);
-    gr*=1-V8.ss(0.10,0.5,tr);gr*=1-co;gr*=V8.ss(13.4,15.5,dPond);if(wx>-112&&wx<-12&&z>92)gr*=V8.ss(LAGOA.r+.4,LAGOA.r+3.4,lagoaRaio(wx,z));gr*=V8.ss(7.5,11,Math.abs(z-122));
+    gr*=1-V8.ss(0.10,0.5,tr);gr*=1-co;gr*=V8.ss(13.4,15.5,dPond);gr*=V8.mix(1,V8.ss(7.5,11,Math.abs(z-122)),V8.ss(-46,-30,wx));
     gr*=V8.ss(16,44,dF)*0.7+0.3;const dl=Math.hypot(wx,z);gr*=0.45+0.55*V8.ss(14,34,dl);
     for(const f of fields)if(wx>f[0]&&wx<f[1]&&z>f[2]&&z<f[3])gr*=0.35;
     const ashen=V8.ss(80,30,Math.hypot(wx-110,z-105));gr*=1-ashen*0.45;
@@ -184,8 +181,8 @@ class V8Geo{
       const slope=1-1/l,md=Math.hypot(x+132,z+112);
       const rock=V8.clamp(slope*3.6+V8.ss(178,206,Math.hypot(x,z))*0.7*(z>120?V8.ss(16,80,V8.sul.d(x,z)):1),0,1);
       const snow=V8.clamp(V8.ss(7,15,h)*V8.ss(96,62,md)+V8.ss(60,30,Math.hypot(x+126,z+104))*0.6,0,1);
-      const ashen=V8.ss(92,34,Math.hypot(x-112,z-108)),lag=x>-112&&x<-12&&z>92?V8.ss(50,34,lagoaRaio(x,z)):0;
-      g.x.aMix.a.push(rock*(1-lag*.86),snow,Math.max(ashen,lag*V8.ss(LAGOA.y+.2,LAGOA.y-1.4,h)));}
+      const ashen=V8.ss(92,34,Math.hypot(x-112,z-108));
+      g.x.aMix.a.push(rock,snow,ashen);}
     for(let j=0;j<cs;j++)for(let i=0;i<cs;i++){const a=j*(cs+1)+i;g.q(a,a+cs+1,a+cs+2,a+1);}
     const m=new THREE.Mesh(g.build(),tMat);m.receiveShadow=true;m.castShadow=false;m.matrixAutoUpdate=false;m.userData.keep=true;m.userData.tag='chao';
     scene.add(m);V8.chunks.push(m);}
@@ -392,7 +389,7 @@ class V8Geo{
     g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;})();
   gather(g=>g.type==='DodecahedronGeometry',o=>{o.geometry=V8.boulder=boulder;o.userData.tag='rocha';o.material=rockM;o.userData.keep=true;
     /* rocha grande não invade estrada nem rua: recua pelo lado em que já está */
-    if(!o.isInstancedMesh)return;const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),E=(x,z)=>Math.min(V8.estrada.em(x,z)[0],ruaD(x,z)+1.2,casaNovaD(x,z)+1.6);let mexeu=false;
+    if(!o.isInstancedMesh)return;const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),E=(x,z)=>Math.min(ruaD(x,z)+1.2,casaNovaD(x,z)+1.6);let mexeu=false;
     for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const r=Math.max(s.x,s.z)*1.2;if(r<.5||!(p.x>-112&&p.x<84&&p.z>-84&&p.z<190)||E(p.x,p.z)>r+1.7)continue;
       const x0=p.x,z0=p.z;for(let k=0;k<40&&E(p.x,p.z)<=r+1.7;k++){const gx=E(p.x+.2,p.z)-E(p.x-.2,p.z),gz=E(p.x,p.z+.2)-E(p.x,p.z-.2),l=Math.hypot(gx,gz)||1;p.x+=(gx||.01)/l*.3;p.z+=gz/l*.3;}
       p.y+=groundH(p.x,p.z)-groundH(x0,z0);m.compose(p,q,s);o.setMatrixAt(i,m);mexeu=true;for(const b of obstacles)if(b.r>.3&&Math.hypot(b.x-x0,b.z-z0)<.3){b.x=p.x;b.z=p.z;}}

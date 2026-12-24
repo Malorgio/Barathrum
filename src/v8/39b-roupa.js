@@ -16,8 +16,10 @@
     vinho:[.090,.018,.024],oliva:[.066,.064,.034],pedra:[.40,.365,.30],carvao:[.022,.021,.022],mar:[.070,.088,.092],nevoa:[.155,.165,.165],ocre:[.170,.100,.045],ferro:[.060,.056,.054],anil:[.030,.044,.080],oleada:[.075,.058,.036]};
   const mix3=(a,b,k)=>a.map((x,i)=>x+(b[i]-x)*k);
   V8.trajeAlder=function(sp,v){const n=v.name||'',r=V8.rnd(Math.floor((sp.seed||.5)*7e5)+5),tom=['parda','cinza','musgo','ruiva','azul'],pega=()=>tom[Math.floor(r()*5)],luto=/Viúva|Padre/.test(n),fem=!!sp.fem;
-    const c=luto?LA.preta:mix3(sp.c1,LA[pega()],.6),T={cor:c,corpo:/Padre/.test(n)?'habito':fem&&!sp.kid?'vestido':'tunica',longa:fem&&sp.kid?1.7:0,/* menina: túnica comprida, no corpo de criança */manga:mix3(LA.crua,LA.cinza,r()*.6),calca:mix3(LA.cinza,LA.fumo,r()),lama:.12+r()*.18};
-    if(sp.apron&&!sp.kid&&T.corpo!=='habito')T.avental=/Ferreiro|Forj/.test(n)?'couro':'canhamo';
+    const c=luto?LA.preta:mix3(sp.c1,LA[pega()],.84),T={cor:c,corpo:/Padre/.test(n)?'habito':fem&&!sp.kid?'vestido':'tunica',longa:fem&&sp.kid?1.7:0,/* menina: túnica comprida, no corpo de criança */manga:mix3(LA.crua,LA.cinza,r()*.6),calca:mix3(LA.cinza,LA.fumo,r()),lama:.12+r()*.18};
+    /* auditoria de 24/12: dois homens saíam iguais. Comprimento, calça e avental mudam de um para outro */
+    const u=V8.rnd(Math.floor((sp.seed||.5)*3e5)+91);if(T.corpo==='tunica'&&!sp.kid){T.longa=1.02+u()*.36;T.calca=mix3(LA[['parda','fumo','musgo','cinza'][Math.floor(u()*4)]],LA.fumo,.25+u()*.3);}
+    /* o avental é do ofício: couro na forja e no curtume, cânhamo no forno e no moinho, nenhum no resto do elenco */if((v.look?v.look.apron:sp.apron)&&!sp.kid&&T.corpo!=='habito')T.avental=sp.apronC||/Ferreiro|Forj/.test(n)?'couro':'canhamo';
     if(sp.hood)T.cabeca='capuz',T.cabC=mix3(c,LA.fumo,.35);else if(fem&&sp.scarf)T.cabeca='capuz',T.cabC=luto?LA.fumo:mix3(LA.linho,LA.crua,r());else if(!fem&&sp.cap)T.cabeca='gorro',T.cabC=LA[pega()];else if(T.corpo==='habito')T.cabeca='capuzBaixo',T.cabC=c;
     if(!luto&&!T.avental&&r()<.3)T.fita=[.24,.18,.09];sp.rolled=0;sp.vest=0;sp.shawl=0;return T;};
 
