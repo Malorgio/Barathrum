@@ -21,10 +21,10 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
 | Aldermere | 2, Rua do Sal; **no jogo ainda é a vila antiga** | Felipe aprovar o trecho; depois a vila inteira |
-| Vila do Nevoeiro e mosteiro | 1 a 3: exterior no jogo desde 23/12 | fase 4: interiores, livros, gente e noite |
+| Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
-| Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
+| Ferrugal | 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | 5, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
@@ -88,14 +88,14 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
 
 ### Vila do Nevoeiro e mosteiro dos escribas
-[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · exterior no jogo desde 23/12
+[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · exterior e interiores no jogo desde 23/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | **Feita em 23/12, no jogo.** Medidas e arquivos em `VILA-MOSTEIRO.md`, "No jogo" |
-| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Interiores conferidos; falta gente e rotina |
 | 5 | Auditoria | Por fazer |
 
 ### Lagoa da Revelação, começo do jogo
@@ -130,7 +130,7 @@ Falta na fase 5:
 | 1 | Terraços, canais, boca da mina, igreja fortificada | Aprovada |
 | 2 | Rua das oficinas, portal e boca da mina com material final | Feita, aprovação automática |
 | 3 | Três terraços, fundições, mercado, guilda, igreja | **No jogo desde 22/12** |
-| 4 | Mina, oficinas, gente, turnos, noite | Mina, moradores e luz da noite no jogo; igreja, guilda, cantina e Casa do Turno abertas; gente dentro delas e turnos por fazer |
+| 4 | Mina, oficinas, gente, turnos, noite | **Interiores aprovados por Felipe em 23/12.** No jogo: mina, quatro salas com gente dentro, três turnos (seis mineiros novos) e luz da noite. Faltam os sons |
 | 5 | Auditoria | Por fazer |
 
 Sem anões: decidido em 22/12 ([RECRIACAO.md](RECRIACAO.md)). Pergunta: a galeria do Turno Perdido desce para dentro da mina? O relevo distante só deve ser medido de novo depois que a ilha for aprovada.
@@ -263,7 +263,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 ## 13. Defeitos conhecidos
 
-- Chão preto ao chegar de viagem rápida em Ferrugal (item 10 de [CONTINUAR.md](CONTINUAR.md), com causa provável e conserto).
+- Chão preto ao chegar de viagem rápida em Ferrugal: não se repetiu na medida de 23/12 (item 10 de [CONTINUAR.md](CONTINUAR.md)).
 - Nome de lugar por cima do anterior depois de duas viagens rápidas seguidas.
 - `icon.png` antigo dentro do app instalado.
 
@@ -287,7 +287,7 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 |---|---|---|
 | 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
 | 2 | Prévia de um chefe só: Gundar, o Capataz (Ferrugal), modelo, esqueleto e cinco imagens. Refeita em 23/12 a pedido dele: bruto acorrentado, martelo de guerra, armadura-fornalha, câmara esquecida com goteira | **Aprovada por Felipe em 23/12** |
-| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasga meio segundo; não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasgava meio segundo, porque o jogo desenhava a vila atrás da parede: com o conserto, o pior quadro caiu de 415–445 para 52–104 ms, e a câmera junto à parede mantém o jogador no quadro (na `main` desde 23/12, à noite); não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |
 

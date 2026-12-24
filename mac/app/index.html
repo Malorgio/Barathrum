@@ -64897,7 +64897,7 @@ const V8={
     fundo:    {nome:'Névoa profunda',conta:'O acordo em pessoa.',x:-60,z:64,r:30,c:[0x8d8a80,0x7f7672,0x2d2b31],k:.92,d:3.4,h:.055,q:.12,sol:.22,ceu:1.12,exp:1,p:['sobe',1.2],abafa:1.4,eco:.5,semnome:1}};
   const BL=Object.entries(V8.BIOMAS).filter(([k])=>k!=='vale').map(([id,b])=>(b.id=id,b));V8.BIOMAS.vale.id='vale';
   /* interiores: cor, névoa, altura no chão, partícula */
-  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],minaferrugal:[0x3a3026,.010,.8,'minerio'],salasferrugal:[0x3a322a,.004,.4,'pedra'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
+  const DENTRO={cripta:[0x2a3436,.030,1.5,'umido'],mina:[0x3a3026,.012,.8,'minerio'],minaferrugal:[0x3a3026,.010,.8,'minerio'],salasferrugal:[0x3a322a,.004,.4,'pedra'],salasnevoeiro:[0x34312c,.003,.4,'pedra'],catedral:[0x3c3a40,.007,.5,'pedra'],masmorra:[0x2c3036,.018,1.2,'umido'],prisao:[0x2c3036,.016,1.2,'umido']};
 
   /* ---- estado com inércia: ninguém cruza uma linha no chão ---- */
   const W={},num=['k','d','h','q','sol','ceu','exp','abafa','eco','frio','som','cedo','muro','semnome','anel'],S={cd:[C(0),C(0),C(0)]};for(const k of num)S[k]=V8.BIOMAS.vale[k]||0;S.cd.forEach((c,i)=>c.setHex(V8.BIOMAS.vale.c[i]));
@@ -67712,7 +67712,14 @@ class V8Geo{
     saturnino:{corpo:'tunica',cor:'oleada',manga:'cinza',calca:'ferro',luva:1,cabeca:'gorro',cab:'cinza',lama:.2,capa:1},
     lurdes:{corpo:'vestido',cor:'cinza',avental:'couro',lama:.15},                             // sem luva: testa o fio na unha
     celina:{corpo:'habito',cor:'carvao',cabeca:'capuz',cab:'fumo',lama:.1},                    // onze anos de luto
-    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25}};
+    fagulha:{corpo:'tunica',cor:'parda',manga:'crua',calca:'ferro',cabeca:'gorro',cab:'ruiva',lama:.25},
+    /* os seis do quadro: feltro de mina, couro no joelho e barro até a coxa */
+    firmo:{corpo:'tunica',cor:'cinza',manga:'ferro',calca:'fumo',luva:1,cabeca:'gorro',cab:'parda',lama:.35},
+    justa:{corpo:'tunica',cor:'parda',manga:'cinza',calca:'ferro',avental:'couro',cabeca:'capuz',cab:'crua',lama:.4},
+    valdo:{corpo:'tunica',cor:'ocre',manga:'crua',calca:'ferro',avental:'canhamo',cabeca:'gorro',cab:'cinza',lama:.25},
+    crispim:{corpo:'tunica',cor:'oleada',manga:'parda',calca:'fumo',cabeca:'gorro',cab:'preta',lama:.38},
+    isaura:{corpo:'tunica',cor:'ruiva',manga:'fumo',calca:'carvao',avental:'couro',luva:1,lama:.15},
+    bastiao:{corpo:'tunica',cor:'carvao',manga:'ferro',calca:'ferro',luva:1,longa:1.25,cabeca:'gorro',cab:'fumo',lama:.3}};
   /* ---- Ukhùr: linho solto, ocre e anil, calça larga e sandália; nada que prenda o calor ---- */
   const UK={
     ixa:{corpo:'vestido',cor:'ocre',avental:'canhamo',fita:BORDA,conta:1,lama:.12},           // a Escultora: a única conta de Lumen da cidade
@@ -69950,7 +69957,7 @@ const V8dom=[];
   /* 1 a 6 usam direto o espaço do cinto; tecla que tiver outro comando fica com ele */
   const cintoN=i=>{const c=CT[i];if(!c)return;V8.cintoI=i;V8.cintoT=3;if(c.n()>0){if(!(V8.fazendo&&V8.fazendo()))c.usa();}else flashPrompt('Nada nesse espaço do cinto.');};
   let capt=null;const digita=e=>/^(INPUT|TEXTAREA|SELECT)$/.test(e.target&&e.target.tagName||'')&&e.target.type!=='range'&&e.target.type!=='checkbox';
-  const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
+  const SO=/[?&]auto/.test(location.search),fora=e=>SO&&e.isTrusted;const tecla=(e,baixo)=>{if(e.__v8||fora(e))return;if(baixo&&!capt&&V8.teclaLivro&&V8.teclaLivro(e))return;if(capt){e.preventDefault();e.stopImmediatePropagation();if(baixo)captura(e.code==='Escape'?null:e.code);return;}if(digita(e))return;disp='tecla';const id=mapa[e.code];if(!baixo){if(id)sobe(id);keys[e.code]=false;if(started)e.stopImmediatePropagation();return;}
     if(!started||player.dead)return;if(narration.active)return;
     const T=tela();if(T){/* na tela: setas navegam, a mesma tecla fecha, Esc fecha */
       if(e.code==='Escape'){e.preventDefault();e.stopImmediatePropagation();fecha(T);return;}if(id&&FECHA[id]&&T.id===FECHA[id][0]||id==='ajuda'&&T.id==='v8pausa'){e.preventDefault();e.stopImmediatePropagation();fecha(T);return;}
@@ -69971,7 +69978,7 @@ const V8dom=[];
 
   /* ---- foco dentro de qualquer tela: por posição, não por ordem no código ---- */
   function navega(T,[sx,sy]){const L=[...T.querySelectorAll('button,input,select,[tabindex="0"],.slot,.invItem')].filter(b=>b.offsetWidth>0&&!b.disabled);if(!L.length)return;const a=document.activeElement;if(!L.includes(a)){L[0].focus();return;}const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;let b=null,bs=1e9;for(const q of L){if(q===a)continue;const s=q.getBoundingClientRect(),dx=s.left+s.width/2-x,dy=s.top+s.height/2-y,f=dx*sx+dy*sy,l=Math.abs(dx*sy)+Math.abs(dy*sx);if(f<4)continue;const k=f+l*2.4;if(k<bs){bs=k;b=q;}}if(b){b.focus();b.scrollIntoView({block:'nearest'});}}V8.navega=navega;
-  function fecha(T){if(T.id==='v8pausa'){if(T.dataset.sub){pausa(true);return;}pausa(false);return;}if(T.id==='dlgTree'){closeDialogueTree();return;}for(const k in FECHA)if(T.id===FECHA[k][0]){FECHA[k][1]();return;}const b=T.querySelector('[id$="Close"],.panelBack');if(b)b.click();else T.classList.remove('open');}
+  function fecha(T){if(T.id==='v8livro')return V8.volta();if(T.id==='v8pausa'){if(T.dataset.sub){pausa(true);return;}pausa(false);return;}if(T.id==='dlgTree'){closeDialogueTree();return;}for(const k in FECHA)if(T.id===FECHA[k][0]){FECHA[k][1]();return;}const b=T.querySelector('[id$="Close"],.panelBack');if(b)b.click();else T.classList.remove('open');}
 
   /* ================= TRAVA NO ALVO ================= */
   const visada=e=>{const dx=e.pos.x-player.pos.x,dz=e.pos.z-player.pos.z,d=hyp(dx,dz);if(player.zone!=='vila'){for(let i=1;i<10;i++){const x=player.pos.x+dx*i/10,z=player.pos.z+dz*i/10;if((wallsByZone[player.zone]||[]).some(w=>x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ&&w.maxX-w.minX+w.maxZ-w.minZ>5))return false;}return true;}
@@ -69988,7 +69995,7 @@ const V8dom=[];
     V8.fp=clamp(V8.fp+(V8.fpOn&&!mt?dt:-dt)*3.2,0,1);const f=V8.ss(0,1,V8.fp),y0=P.g.position.y,ag=V8.agacha;apT+=((V8.aponta?1:0)-apT)*Math.min(1,dt*8);
     const al=lockTarget&&!lockTarget.dead?1:0,om=mix(.34,.62,apT)*(1-f);const sn=Math.sin(camYaw),cs=Math.cos(camYaw);ta.set(player.pos.x-cs*om,y0+1.62-ag*.5,player.pos.z+sn*om);const D=(V8.dentro?Math.min(cfg.dist,2.9):ind?V8.camDist&&V8.camDist[player.zone]||Math.min(cfg.dist,player.zone==='catedral'?5.6:3.7):cfg.dist)*mix(1,.52,apT)*(al?1.08:1);
     const cp=Math.cos(camPitch),sp=Math.sin(camPitch);obT-=dt;if(obT<0){obT=.3;ob=ind?(wallsByZone[player.zone]||[]):obstacles.filter(o=>o.r>1.5&&hyp(o.x-player.pos.x,o.z-player.pos.z)<o.r+9);}
-    let ok=D;const teto=ind?floorYAt(player.zone,player.pos.x,player.pos.z)+(player.zone==='catedral'?9:player.zone.startsWith('casa')||player.zone==='cabana'?2.9:player.zone==='taverna'?3.6:V8.camTeto&&V8.camTeto[player.zone]?V8.camTeto[player.zone]():4.8):1e9;for(let i=1;i<=14;i++){const q=D*i/14,x=ta.x-sn*cp*q,z=ta.z-cs*cp*q,y=ta.y+sp*q;let bate=y<(ind?floorYAt(player.zone,x,z):groundH(x,z))+.28||y>teto;if(!bate&&ind&&V8.camZ&&V8.camZ[player.zone])bate=V8.camZ[player.zone](x,z);if(!bate)bate=ind?ob.some(w=>x>w.minX-.22&&x<w.maxX+.22&&z>w.minZ-.22&&z<w.maxZ+.22&&(w.maxX-w.minX+w.maxZ-w.minZ>4)):ob.some(o=>!o.casa&&hyp(x-o.x,z-o.z)<o.r*.95&&y<groundH(o.x,o.z)+(o.r>2.6?6:2.4))||!!(V8.casasBatem&&V8.casasBatem(x,y,z))||!!(V8.casaBate&&V8.casaBate(x,y,z));if(bate){ok=Math.max(.7,q-D/14);break;}}
+    let ok=D;const teto=ind?floorYAt(player.zone,player.pos.x,player.pos.z)+(player.zone==='catedral'?9:player.zone.startsWith('casa')||player.zone==='cabana'?2.9:player.zone==='taverna'?3.6:V8.camTeto&&V8.camTeto[player.zone]?V8.camTeto[player.zone]():4.8):1e9;for(let i=1;i<=14;i++){const q=D*i/14,x=ta.x-sn*cp*q,z=ta.z-cs*cp*q,y=ta.y+sp*q;let bate=y<(ind?floorYAt(player.zone,x,z):groundH(x,z))+.28||y>teto;if(!bate&&ind&&V8.camZ&&V8.camZ[player.zone])bate=V8.camZ[player.zone](x,z,y);if(!bate)bate=ind?ob.some(w=>x>w.minX-.22&&x<w.maxX+.22&&z>w.minZ-.22&&z<w.maxZ+.22&&(w.maxX-w.minX+w.maxZ-w.minZ>4)):ob.some(o=>!o.casa&&hyp(x-o.x,z-o.z)<o.r*.95&&y<groundH(o.x,o.z)+(o.r>2.6?6:2.4))||!!(V8.casasBatem&&V8.casasBatem(x,y,z))||!!(V8.casaBate&&V8.casaBate(x,y,z));if(bate){ok=Math.max(.7,q-D/14);break;}}
     dz=ok<dz?mix(dz,ok,Math.min(1,dt*22)):mix(dz,ok,Math.min(1,dt*3.2));const tr=camShake*.35*(settings.reduceMotion?.15:1);tp.set(ta.x-sn*cp*dz+(Math.random()-.5)*tr,ta.y+sp*dz+(Math.random()-.5)*tr,ta.z-cs*cp*dz+(Math.random()-.5)*tr);
     if(f>0){P.head.getWorldPosition(eye);eye.x+=sn*.16;eye.z+=cs*.16;eye.y+=.07;camera.position.lerpVectors(tp,eye,f);}else camera.position.copy(tp);
     fv.set(sn*cp,-sp,cs*cp);camera.position.y=Math.max(camera.position.y,(ind?floorYAt(player.zone,camera.position.x,camera.position.z):pisoH(camera.position.x,camera.position.z))+.22);q1.copy(camera.position).add(fv);camera.lookAt(q1);
@@ -73966,25 +73973,49 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   celina:{casa:'viuva',n:'Celina',a:'do Turno Vazio',c:'a mulher que não olha para a laje',i:40,f:1,m:'casa das viúvas, primeiro terraço',o:'remenda aventais de couro',r:{agostinho:'o nome do marido está na fila de baixo'},j:'Para de falar quando o sino bate e conta junto.',h:'O marido desceu para a galeria velha num turno que não estava no quadro. Cinco desceram.',v:{fem:1,dress:1,c1:0x2a2830,hairLen:.3},
    t:'Você subiu o colo. Então já ouviu bater lá dentro.',d:['O quadro diz que ele está de folga. Faz onze anos.','Na galeria eles respondem. Não é saudade. É turno.'],u:'De noite eu deixo a porta aberta. Para ele não ter que bater.',w:'Chuva cobre o barulho da galeria. Durmo melhor.',g:[9,'O Turno Perdido não morreu. Ficou. Ninguém riscou a saída deles.',null],k:['Se você descer, risque a saída. Quatro e o quinto por cima. É só isso que eles esperam.'],s:null},
   fagulha:{casa:'casa',n:'Quim Fagulha',a:'o Aprendiz',c:'o menino de orelha queimada',i:11,m:'com a avó, segundo terraço',o:'leva brasa da forja para os braseiros',r:{brigida:'quer ser ela',saturnino:'deixa ele tocar a roda'},j:'Corre a escada inteira de dois em dois.',h:'Nasceu num turno da noite e diz que por isso não tem sono.',v:{fem:0,dress:0,c1:0x4a3a2a},kid:1,
-   t:'Tem brasa? Não? Então sai da frente.',d:['Vinte e oito degraus por lance. Eu sei de olho fechado.','Um dia eu desço na gaiola sem o Saturnino ver.'],u:'De noite eu escuto a galeria e bato junto, baixinho.',w:'Com chuva eu levo brasa num caco de panela.',g:[10,'Eu já subi na laje. A grade é nova, mas o cadeado é velho.',null],k:['Lá de dentro me deram bom-dia. No ritmo. Eu respondi.'],s:null}};
+   t:'Tem brasa? Não? Então sai da frente.',d:['Vinte e oito degraus por lance. Eu sei de olho fechado.','Um dia eu desço na gaiola sem o Saturnino ver.'],u:'De noite eu escuto a galeria e bato junto, baixinho.',w:'Com chuva eu levo brasa num caco de panela.',g:[10,'Eu já subi na laje. A grade é nova, mas o cadeado é velho.',null],k:['Lá de dentro me deram bom-dia. No ritmo. Eu respondi.'],s:null},
+  /* ---- os seis do quadro: dois por turno. Descem, sobem, comem e dormem quando o sino manda ---- */
+  firmo:{casa:'lampada',n:'Firmo Candeia',a:'do turno das seis',c:'o mineiro de lamparina no cinto',i:33,m:'casa das lamparinas',o:'abre o turno da manhã na boca da mina',r:{agostinho:'risca o nome antes de o velho pedir',justa:'desce na frente dela para ver o chão'},j:'Apaga a lamparina com os dedos, mesmo tendo tampa.',h:'Começou enchendo lamparina de sebo. Hoje confere quantas voltam acesas.',v:{fem:0,dress:0,c1:0x3a3129,beard:.3},
+   t:'Se for descer, leve duas luzes. Uma é para perder.',d:['Às seis eu risco. Às duas eu risco de novo. O resto do dia é meu, e eu durmo.','Lamparina que volta apagada eu não encho no mesmo dia.'],u:'A esta hora o turno é dos outros. Eu só escuto.',w:'Chuva aqui em cima é goteira lá embaixo, dois dias depois.',g:[12,'Conto as lamparinas na saída. Teve manhã de voltar uma a mais, acesa, sem mão.',null],k:['Pendurei com as outras. No dia seguinte o gancho estava vazio e quente.'],s:null},
+  justa:{casa:'lampada',n:'Justa Meia-Pedra',a:'do turno das seis',c:'a mulher de mãos cinzentas de lama fina',i:29,f:1,m:'casa das lamparinas',o:'lava e separa o minério',r:{firmo:'irmão; ronca',dulce:'deve a ela três canecas'},j:'Cheira a pedra antes de jogar fora.',h:'Separa minério desde que a mão coube na peneira.',v:{fem:1,dress:0,c1:0x47413a,hairLen:.1},
+   t:'Pisa fora do canal. A lama daqui é dinheiro.',d:['De cada dez pedras, uma paga as outras nove.','Água fria de manhã, caldo quente às duas. O dia tem dois lados.'],u:'Minhas mãos só esquentam de noite.',w:'Com chuva o canal lava sozinho e leva o bom junto.',g:[11,'Achei na peneira um botão de osso, igual aos da farda velha. Veio com o minério de hoje.',null],k:['Costurei no meu casaco. A Celina olhou e não perguntou.'],s:null},
+  valdo:{casa:'casamata',n:'Valdo Escora',a:'do turno das duas',c:'o carpinteiro de mina, com serragem no cabelo',i:41,m:'casa junto à casamata',o:'corta e assenta as escoras',r:{crispim:'ensina a escutar madeira',saturnino:'não confia na gaiola dele'},j:'Bate duas vezes em qualquer viga antes de passar por baixo.',h:'Uma escora dele segurou nove homens. Outra, não.',v:{fem:0,dress:0,c1:0x4b3d2c,beard:.5,belly:.2},
+   t:'Madeira avisa. Pedra, não.',d:['Quando a escora range, está trabalhando. Quando cala, corra.','Desço às duas. Se quiser conversa, que seja antes do sino.'],u:'Turno da tarde acaba no escuro. A gente troca um escuro pelo outro.',w:'Madeira molhada aguenta menos. Ninguém põe isso no quadro.',g:[12,'Na galeria velha tem escora nova. Bem cortada. O encaixe é o meu, e eu nunca entrei lá.',null],k:['Medi o encaixe com a mão. Coube. Até o erro é o meu.'],s:null},
+  crispim:{casa:'casamata',n:'Crispim Três-Ossos',a:'do turno das duas',c:'o rapaz com a mão enfaixada',i:22,m:'casa junto à casamata',o:'empurra o vagonete até o pátio',r:{valdo:'mestre dele no turno',fagulha:'conta a ele o que não devia'},j:'Ri antes de contar coisa ruim.',h:'O vagonete passou na mão dele no primeiro dia. Voltou no segundo.',v:{fem:0,dress:0,c1:0x35322e},
+   t:'São três ossos, sim. Os três da mesma mão.',d:['O vagonete puxa para a esquerda. Todo mundo sabe, ninguém conserta.','O Valdo diz que eu escuto pouco. Não ouvi direito.'],u:'Depois das dez eu como por dois e durmo por três.',w:'Trilho molhado, mão longe da roda. Aprendi.',g:[11,'Outro dia empurrei o vagonete e ele ficou leve no meio da subida. Alguém empurrava comigo.',null],k:['Agradeci. Foi por educação. Aí ficou pesado de novo.'],s:null},
+  isaura:{casa:'mestre',n:'Isaura Brasa-Mansa',a:'do turno das dez',c:'a mulher de rosto corado de um lado só',i:37,f:1,m:'casa de cima, terceiro terraço',o:'cuida do fogo enquanto a cidade dorme',r:{teodoro:'divide com ele a fornalha da noite',brigida:'recebe dela o fogo aceso'},j:'Fica sempre do mesmo lado da fornalha.',h:'Veio cobrir uma noite no lugar de alguém. Faz sete anos.',v:{fem:1,dress:0,c1:0x4a2f22,hairLen:.06},
+   t:'Se me viu de dia, sonhou.',d:['O fogo da noite é mais manso. Ninguém grita com ele.','Durmo com a janela tapada. O sol faz barulho.'],u:'Agora sim. Bom dia.',w:'Chuva na chaminé é o fogo falando dormindo.',g:[10,'Às três da manhã a forja puxa o ar de baixo, da mina. Vem morno, com cheiro de caldo.',null],k:['Perguntei à Dulce o que ela pôs nas cinco tigelas. Era o mesmo cheiro.'],s:null},
+  bastiao:{casa:'mestre',n:'Bastião Surdo',a:'do turno das dez',c:'o homem grande que lê os lábios',i:55,m:'casa de cima, terceiro terraço',o:'guarda a boca da mina de noite',r:{isaura:'casado com ela; veem-se pouco no claro',agostinho:'é o único que risca sem ouvir o sino'},j:'Põe a mão no chão para saber quem vem.',h:'Perdeu o ouvido num desabamento. Ouve pela sola do pé.',v:{fem:0,dress:0,c1:0x2c2b2a,beard:.7,belly:.4},
+   t:'Fala de frente. De costas eu não te escuto.',d:['Todos dizem que a galeria bate. Eu não ouço. Eu sinto no joelho.','De noite só fica aqui quem não se assusta com barulho. Achei graça.'],u:'Fica fora do trilho. Eu não vou te ouvir gritar.',w:'Chuva no chão atrapalha. Parece muita gente chegando.',g:[12,'Já pus a mão no trilho às quatro da manhã. Cinco pessoas subindo. Esperei. Ninguém saiu.',null],k:['Desde então eu deixo a grade encostada. Bater também cansa.'],s:null}};
   /* ---- as portas das casas entram no mapa de portas da rotina ---- */
   /* a porta de cada um, na rua: as casas da cidade nova são fechadas */
-  const PORTAS={turno:'quadro',forja:'fundicao',fundidor:'fundidor',carvoeiro:'carvoeiro',cantina:'cantina',armazem:'armazem',guincho:'guincho',afiador:'afiadora',viuva:'viuva',casa:'aprendiz'},porta={};
+  const PORTAS={turno:'quadro',forja:'fundicao',fundidor:'fundidor',carvoeiro:'carvoeiro',cantina:'cantina',armazem:'armazem',guincho:'guincho',afiador:'afiadora',viuva:'viuva',casa:'aprendiz',lampada:'lampada',casamata:'casamata',mestre:'mestre',/* e as salas que abrem: quem está nelas aparece lá dentro (89zg) */guilda:'guilda',igreja:'adro'},porta={};
   for(const k in PORTAS){const[x,z]=mundo(...LUG[PORTAS[k]]),p={x,z,c:{gente:[],fer:1}};V8.rotina.portas.push(p);porta[k]=p;}
-  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av);
+  const P=(h,u,v,m='posto',au=-1,av=0)=>{const[x,z]=mundo(...solta(u,v));return[h,x,z,m,C.ang(au,av)];},D=(h,c)=>[h,c.x,c.z,'recolhido'],L=(h,n,m,au,av)=>P(h,...LUG[n],m,au,av),S=(h,k)=>D(h,porta[k]);
+  /* S = dentro de uma sala aberta; L e P = na rua; D = em casa */
   const ESCALA={
-   agostinho:c=>[L(5.5,'quadro','posto',-1,0),L(9,'plataforma','posto',1,-.3),L(13.5,'quadro','posto',-1,0),L(16,'patio','posto',0,1),L(21.5,'quadro','posto',-1,0),D(22.3,c)],
-   brigida:c=>[L(5.8,'fundicao','trabalho',1,-.4),L(13.8,'guilda','posto',1,0),L(15,'fundicao','trabalho',1,-.4),D(21.8,c)],
-   teodoro:c=>[P(6,4.6,4.4,'trabalho',1,.2),L(14.2,'mercado','posto',0,-1),D(15.2,c),L(21.8,'fundicao','trabalho',1,.2)],/* o turno da noite: a fornalha não apaga */
-   jacinto:c=>[P(6.5,12.4,21.4,'trabalho',0,1),L(13,'cantina','posto',0,1),L(15,'carvao','posto',0,1),D(20.5,c)],
-   dulce:c=>[L(6,'cantina','trabalho',0,1),D(21.4,c)],
-   nicolau:c=>[L(7,'armazem','trabalho',0,-1),L(12.5,'cantina','posto',0,1),L(13.5,'armazem','trabalho',0,-1),D(19.5,c)],
-   saturnino:c=>[L(6,'guincho','trabalho',1,0),L(12,'levada','posto',0,-1),L(14,'guincho','trabalho',1,0),D(20,c)],
-   lurdes:c=>[L(7,'afiadora','trabalho',0,-1),L(12,'mercado','posto',0,-1),L(13.2,'afiadora','trabalho',0,-1),D(20.2,c)],
-   celina:c=>[L(7.5,'viuva','posto',1,0),L(11,'adro','posto',1,0),L(13,'viuva','posto',1,0),D(18.5,c)],
-   fagulha:c=>[L(7.2,'rua','posto',0,1),P(9.5,46,-20,'posto',-1,0),L(12,'fundicao','posto',1,0),L(15,'lavagem','posto',0,1),D(18,c)]};
+   agostinho:c=>[S(5.3,'turno'),L(9,'plataforma','posto',1,-.3),S(10.5,'guilda'),S(13.3,'turno'),L(15,'patio','posto',0,1),S(18,'cantina'),S(19.2,'turno')],
+   brigida:c=>[L(5.8,'fundicao','trabalho',1,-.4),S(13.8,'guilda'),L(15,'fundicao','trabalho',1,-.4),D(21.8,c)],
+   teodoro:c=>[P(6,4.6,4.4,'trabalho',1,.2),S(14.2,'cantina'),D(15.2,c),L(21.8,'fundicao','trabalho',1,.2)],/* o turno da noite: a fornalha não apaga */
+   jacinto:c=>[P(6.5,12.4,21.4,'trabalho',0,1),S(12.8,'cantina'),L(15,'carvao','posto',0,1),D(20.5,c)],
+   dulce:c=>[S(5,'cantina'),L(9.6,'cantina','posto',0,1),S(10.6,'cantina')],
+   nicolau:c=>[L(7,'armazem','trabalho',0,-1),S(12.3,'cantina'),L(13.5,'armazem','trabalho',0,-1),S(17.5,'guilda'),D(19.5,c)],
+   saturnino:c=>[L(6,'guincho','trabalho',1,0),L(12,'levada','posto',0,-1),L(14,'guincho','trabalho',1,0),S(18,'igreja'),D(20,c)],
+   lurdes:c=>[L(7,'afiadora','trabalho',0,-1),L(12,'mercado','posto',0,-1),L(13.2,'afiadora','trabalho',0,-1),S(18.3,'cantina'),D(20.2,c)],
+   celina:c=>[L(7.5,'viuva','posto',1,0),S(10.5,'igreja'),L(13,'viuva','posto',1,0),S(17,'igreja'),D(18.8,c)],
+   fagulha:c=>[L(7.2,'rua','posto',0,1),P(9.5,46,-20,'posto',-1,0),S(12,'cantina'),L(13.2,'fundicao','posto',1,0),L(15,'lavagem','posto',0,1),D(18,c)],
+   /* das seis às duas */
+   firmo:c=>[S(5.4,'turno'),L(6.1,'mina','trabalho',1,-.2),S(14,'turno'),S(14.5,'cantina'),L(16,'mercado','posto',0,-1),D(18,c)],
+   justa:c=>[S(5.5,'turno'),L(6.1,'lavagem','trabalho',0,1),S(14,'turno'),S(14.6,'cantina'),L(16.2,'patio','posto',1,0),D(18.4,c)],
+   /* das duas às dez */
+   valdo:c=>[L(9.5,'casamata','trabalho',0,1),S(12.4,'cantina'),S(13.5,'turno'),L(14.1,'mina','trabalho',1,-.2),S(22,'turno'),S(22.4,'cantina'),D(23.8,c)],
+   crispim:c=>[L(10,'rua','posto',0,1),S(12.5,'cantina'),S(13.5,'turno'),L(14.1,'plataforma','trabalho',1,-.3),S(22,'turno'),S(22.5,'cantina'),D(23.9,c)],
+   /* das dez às seis: dorme de manhã */
+   isaura:c=>[S(6.1,'turno'),S(6.6,'cantina'),D(7.6,c),S(17.2,'igreja'),S(18.6,'cantina'),S(21.4,'turno'),L(22.1,'fundicao','trabalho',1,-.4)],
+   bastiao:c=>[S(6.1,'turno'),S(6.6,'cantina'),D(7.7,c),L(17,'adro','posto',1,0),S(18.7,'cantina'),S(21.4,'turno'),L(22.1,'mina','trabalho',1,-.2)]};
+  C.portaDe=porta;
   for(const id in N){if(G[id])console.warn('apelido repetido em V8.GENTE: '+id+' (Ferrugal) sobrescreve outro morador');const p=G[id]=N[id],c=porta[p.casa];if(!c)continue;p.fer=1;p.z=ESCALA[id](c);const s=p.z[0],v=makeVillager(s[1],s[2],{name:p.n,named:true,cloth:p.v.c1,dmg:10});
-    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
+    if(p.kid){v.g.scale.setScalar(.84);v.menino=1;}/* menino, mas segue o turno como gente grande */v.home.set(c.x,0,c.z);v.p=id;v.casaFer=p.casa;v.fer=1;v.look={...p.v};v.named=true;v.spec=v.spec||{};E[id]=v;if(V8.dressVillager)V8.dressVillager(v);/* veste de novo, agora com a aparência dele */}
   /* ================= CAMINHO: GRADE SOBRE A CIDADE ================= */
   const CL=.6,U0=-36,V0=-66,NU=Math.ceil((113-U0)/CL),NV=Math.ceil(130/CL);let livre=null,alt=null;
   const idx=(u,v)=>{const a=Math.round((u-U0)/CL),b=Math.round((v-V0)/CL);return a<0||b<0||a>=NU||b>=NV?-1:b*NU+a;},cu=i=>U0+(i%NU)*CL,cv=i=>V0+(i/NU|0)*CL;
@@ -74827,7 +74858,48 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
     /* enquanto está nele, fumega; depois queima e parte */
     if(L.fincada&&L.est!=='morto'){quente+=dt;if((fum-=dt)<0){fum=.22;const p=loc(esc.getWorldPosition(V()));A.po([p.x,p.y+.1,p.z],1,{r:.08,a:.14,s:.28,cor:[.10,.095,.09],vida:1.6,v:.2,vy:.9,cresce:.5});if(quente>9)A.sobe(p.toArray(),2,1.6);}if(quente>16&&L.est==='luta')L.soltaEscora(1);}};
   const c0=V(1,0,0);
+  /* com a tela de passagem ainda fechada, tudo o que é da câmara passa pela placa uma vez, mesmo o que está atrás de quem entra; a escora,
+     por baixo do piso. Sem isso, o jogo prende no baque e quando a câmera da cena vira */
+  {const _am=A.aoMontar;A.aoMontar=()=>{_am&&_am();clipe();faz();esc.position.set(0,-2.5,0);raiz.add(esc);const L0=[];raiz.traverse(o=>{if(o.isMesh&&o.frustumCulled){o.frustumCulled=false;L0.push(o);}});let n=5;
+    const _q=A.quadro;A.quadro=dt=>{_q(dt);if(--n>0)return;A.quadro=_q;for(const o of L0)o.frustumCulled=true;if(!onde&&!L.fincada)esc.removeFromParent();};};}
   L.critico={pode,comeca,cena:()=>c,it,esc:()=>esc};
+}
+</script>
+<script type="text/plain" data-p="88i7-gundar-camera">/* ---------- GUNDAR: A CÂMERA DA CÂMARA ----------
+   Só vale na câmara dele. Com espaço atrás do jogador é a câmera de sempre, na mesma conta. Sem espaço (costas na parede, na coluna ou
+   nele), em vez de colar na nuca e apagar o corpo, ela escorrega de lado e sobe um pouco até achar vão, e vira só o bastante para o
+   jogador continuar no quadro, vivo ou caído. Também encurta o alcance: a vila, a 1.700 m, era desenhada atrás da parede. */
+{
+  const G=V8.gundar,A=G.sala,{mix,clamp}=G,{Z,cx,cz}=A,H=Math.hypot,PI=Math.PI,volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI;
+  const K=G.camera={perto:3.1,lado:1.0,sobe:1.0,muda:.35,mh:.56,mv:.50,longe:60,dist:6.2,d:0,s:0,e:0,giro:0,ligada:true},DS=[0],SS=[0,.25,.5,.75,1];
+  for(let a=.2;a<1.81;a+=.2)DS.push(a,-a);
+  let longe=0,dentro=false,ap=0,alvoD=0,alvoS=0,conta=0,baixo=0;const ta=new T3.Vector3(),mira=new T3.Vector3(),dir=[0,0,0];
+  const chao=(x,z)=>floorYAt(Z,x,z),doChefe=(x,z)=>{const a=A.anima;return a?H(x-cx-a.x,z-cz-a.z):99;};
+  /* do ombro para fora, até bater. Quem já está colado nele sai de costas ou de lado, nunca através dele */
+  const rumo=(y,p)=>{const c=Math.cos(p);dir[0]=-Math.sin(y)*c;dir[1]=Math.sin(p);dir[2]=-Math.cos(y)*c;};
+  const vao=(D,teto)=>{let ok=0;const r0=doChefe(ta.x,ta.z)-.15;const n=Math.ceil(D/.3);for(let i=1;i<=n;i++){const q=D*i/n,x=ta.x+dir[0]*q,y=ta.y+dir[1]*q,z=ta.z+dir[2]*q;if(y<chao(x,z)+.28||y>teto||A.bate(x-cx,z-cz,.18))break;
+      if(A.corpoEm(x-cx,z-cz)){if(doChefe(x,z)<r0||r0>1.35)break;continue;}ok=q;}return ok;};
+  const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);const on=player.zone===Z;
+    if(on!==dentro){dentro=on;if(on){longe=camera.far;camera.far=K.longe;K.d=K.s=K.e=alvoD=alvoS=0;K.dist=6.2;}else{camera.far=longe;K.giro=0;}camera.updateProjectionMatrix();}
+    ap+=((V8.aponta?1:0)-ap)*Math.min(1,dt*8);if(!on||!started||V8.foto||!K.ligada||V8.fp>0){K.giro=0;return;}
+    const p=player.pos,y0=P.g.position.y,al=lockTarget&&!lockTarget.dead,om=mix(.34,.62,ap),teto=chao(p.x,p.z)+6.8,D=V8.camDist[Z]*mix(1,.52,ap)*(al?1.08:1),quer=Math.min(D,K.perto);
+    ta.set(p.x-Math.cos(camYaw)*om,y0+1.62-V8.agacha*.5,p.z+Math.sin(camYaw)*om);if(A.bate(ta.x-cx,ta.z-cz,.2)){ta.x=p.x;ta.z=p.z;}
+    /* a saída mais barata: pouco desvio, pouca subida, e sem trocar de lado à toa */
+    if((conta-=dt)<=0){conta=.06;let melhor=1e9;for(const s of SS){const pt=Math.min(1.2,camPitch+s);for(const d of DS){let c=Math.abs(d)*K.lado+s*K.sobe+Math.abs(d-alvoD)*K.muda+Math.abs(s-alvoS)*K.muda;if(c>=melhor)continue;rumo(camYaw+d,pt);c+=Math.max(0,quer-vao(quer,teto))*2.6;if(c<melhor){melhor=c;K.nd=d;K.ns=s;}}}alvoD=K.nd;alvoS=K.ns;}
+    const k=Math.min(1,dt*7);K.d+=(alvoD-K.d)*k;K.s+=(alvoS-K.s)*k;if(Math.abs(K.d)<.002)K.d=0;if(Math.abs(K.s)<.002)K.s=0;
+    /* no caminho de um lado para o outro ela passaria pela nuca: sobe e passa por cima */
+    let e0=0;for(;;e0+=.15){rumo(camYaw+K.d,Math.min(1.4,Math.max(camPitch+K.s,-.42)+e0));if(vao(1.9,teto)>=1.8||camPitch+K.s+e0>=1.4)break;}K.e+=(e0-K.e)*Math.min(1,dt*(e0>K.e?16:4));
+    rumo(camYaw+K.d,Math.min(1.4,camPitch+K.s+K.e));let ok=vao(D,teto),corte=false;/* ele fechou o caminho: corta para o vão, que é melhor do que sumir com o jogador */if(ok<1.1){rumo(camYaw+alvoD,Math.min(1.2,camPitch+alvoS));const o=vao(D,teto);if(o>1.6){K.d=alvoD;K.s=alvoS;K.e=0;K.dist=ok=Math.min(o,quer);corte=true;}else rumo(camYaw+K.d,Math.min(1.4,camPitch+K.s+K.e));}ok=Math.max(.3,ok);K.dist=ok<K.dist?mix(K.dist,ok,Math.min(1,dt*22)):mix(K.dist,ok,Math.min(1,dt*3.2));if(K.dist>ok+.1)K.dist=ok+.1;
+    const tr=camShake*.35*(settings.reduceMotion?.15:1),c=camera.position,t=()=>(Math.random()-.5)*tr;c.set(ta.x+dir[0]*K.dist+t(),ta.y+dir[1]*K.dist+t(),ta.z+dir[2]*K.dist+t());
+    /* ele andou para cima da câmera: ela sai pela frente dele */const an=A.anima;if(an&&A.corpoEm(c.x-cx,c.z-cz)){const x=c.x-cx-an.x,z=c.z-cz-an.z,r=H(x,z)||.01;c.x=cx+an.x+x/r*1.52;c.z=cz+an.z+z/r*1.52;}
+    const q=A.bate(c.x-cx,c.z-cz,.14);if(q){c.x=q[0]+cx;c.z=q[1]+cz;}
+    /* prensada entre ele e a parede: corre pela parede até sair dele, para o lado do jogador */if(A.corpoEm(c.x-cx,c.z-cz)){const r=Math.min(H(c.x-cx,c.z-cz),A.RAIO-.15),w=Math.atan2(c.x-cx,c.z-cz),l=volta(Math.atan2(p.x-cx,p.z-cz)-w)<0?-1:1;for(let i=1;i<40;i++){const g=w+(i%2?l:-l)*Math.ceil(i/2)*.03,x=Math.sin(g)*r,z=Math.cos(g)*r;if(!A.corpoEm(x,z)&&!A.bate(x,z,.1)){c.x=x+cx;c.z=z+cz;break;}}}c.y=Math.max(c.y,chao(c.x,c.z)+.22);
+    /* olha para onde se mira; se isso deixa o jogador fora, vira só o que falta */
+    baixo+=((player.dead?1:0)-baixo)*Math.min(1,dt*2);const vx=p.x-c.x,vz=p.z-c.z,h=H(vx,vz),fv=camera.fov*PI/360,fh=Math.atan(Math.tan(fv)*camera.aspect),yp=Math.atan2(vx,vz),pp=Math.atan2(c.y-(y0+mix(1.0,.35,baixo)),h);
+    const e=volta(yp-camYaw),mh=fh*K.mh,mv=fv*K.mv;{const g=e-clamp(e,-mh,mh);K.giro=corte?g:K.giro+clamp(g-K.giro,-dt*9,dt*9);}const yw=camYaw+K.giro,pt=clamp(camPitch,pp-mv,pp+mv);
+    mira.set(c.x+Math.sin(yw)*Math.cos(pt),c.y-Math.sin(pt),c.z+Math.cos(yw)*Math.cos(pt));camera.lookAt(mira);camera.updateMatrixWorld();P.g.visible=H(c.x-ta.x,c.y-ta.y,c.z-ta.z)>.95;};
+  /* andar segue a tela: se ela virou, a frente vira junto. Com alvo travado, a frente continua sendo o alvo */
+  const _md=moveDir;moveDir=function(){const m=_md(),g=K.giro;if(!g||player.zone!==Z||lockTarget||!m.mag)return m;const c=Math.cos(g),s=Math.sin(g);return Object.assign({},m,{x:m.x*c+m.z*s,z:m.z*c-m.x*s});};
 }
 </script>
 <script type="text/plain" data-p="88j-aurelia">/* ---------- V8.41b — AURELIA, A IMPERIAL: A OBRA ----------
@@ -77542,7 +77614,7 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   const raiz=new T3.Group();raiz.name='nevoeiro';raiz.userData.keep=true;raiz.position.set(OX,OY,OZ);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);N.obra=raiz;
   const folga=()=>new Promise(r=>setTimeout(r,0)),vn=(x,y,s)=>V8.noise(x+s*17.3,y+s*5.1);
   let sem=5;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;},r_=(a,b)=>a+(b-a)*R();
-  const U=FE.novoU(0),M={};N.U=U;
+  const U=FE.novoU(0),M={};N.U=U;N.M=M;
   const RUI=`float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
     float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
   const embrulha=(m,k,tinta=[1,1,1],sat=1,tA,lis=1)=>{const v=m.onBeforeCompile;m.onBeforeCompile=s=>{v(s);if(tA)s.uniforms.tA={value:tA};s.fragmentShader=s.fragmentShader.replace('vA.y*.38','vA.y*.16').replace('diffuseColor.rgb=cc;',`cc=mix(vec3(.26,.245,.21)*(vA.x*2.),cc,${lis.toFixed(3)});cc=mix(vec3(dot(cc,vec3(.3,.55,.15))),cc,${sat.toFixed(3)})*vec3(${tinta.map(x=>x.toFixed(3))});diffuseColor.rgb=cc;`);};m.customProgramCacheKey=()=>'nev-'+k;m.name=k;return m;};
@@ -77623,6 +77695,230 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-OX-20,p.z-OZ-30),on=player.zone==='vila'&&d<1500;if(on&&d<800&&!fase)N.monta();
     raiz.visible=on&&!!O;if(!raiz.visible)return;tt+=dt;U.t.value=tt;U.noite.value=ss(.3,.75,dayCycle.darkness||0);
     lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position);U.cam.value.copy(lc);un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);detalhe(lc);}};
+}
+</script>
+<script type="text/plain" data-p="88w1-livros">/* ---------- OS LIVROS DOS ESCRIBAS ----------
+   O que se lê na portaria, no scriptorium e na Torre dos Livros. Regras do texto (docs/VILA-MOSTEIRO.md): sem nome de
+   pessoa, sem explicar o além, sem final de história. A ordem copia o que os viajantes contam e não corrige ninguém.
+   V8.livro(id) abre um livro; V8.estante(titulo,[ids]) mostra as lombadas. */
+{
+  const L=V8.livros={
+    regra:['Regra da Casa','cópia de mesa, trocada quando a margem gasta',[
+      'Copie o que ouviu, não o que entendeu. Se o viajante se cala no meio, deixe o espaço do tamanho do silêncio. Se outro chega com a mesma história e ela não é a mesma, abra folha nova. A primeira não se risca.',
+      'Escreve-se da primeira luz até a última. À noite, uma vela por mesa e nenhuma perto da estante. Quem deixa cair cera no texto copia a página de novo; quem deixa cair no próprio braço pode ir dormir.\nNão se pergunta ao hóspede se é verdade. Pergunta-se se ele quer sopa, e depois se quer continuar.',
+      'Quando duas versões chegam na mesma noite, os dois hóspedes jantam em mesas separadas e dormem em alas separadas. De manhã cada um lê o que disse e põe a sua marca. Só então podem se conhecer. Já houve quem saísse daqui amigo. Já houve quem pedisse para copiar a versão do outro com a própria letra.']],
+    voltaram:['Livro dos Que Voltaram','os primeiros, conforme quem os viu acordar',[
+      'Os primeiros que tentaram a estrada eram onze e saíram de manhã, com comida para seis dias. Na madrugada seguinte estavam deitados em volta da fogueira da praça, de lado, como quem dorme em casa. Faltavam as botas, os sacos e as ferramentas. A lenha que eles tinham deixado ardendo não havia baixado um palmo.',
+      'O moleiro não falou mais. Mói, cobra, dá o troco certo, e quando lhe perguntam aponta para a pedra girando.\nA filha do ferreiro ri. Não é riso de quem perdeu o juízo: ela ri na hora certa, só que da coisa anterior.\nUm terceiro contou tudo em detalhe, durante horas, a uma sala cheia. Ninguém que estava na sala soube repetir uma frase.',
+      'Dos onze, nove tentaram outra vez. Está anotado o que levaram na segunda viagem: menos comida, mais corda, e um deles nada. O escrivão perguntou por quê.\n“Para saber o que falta quando eu acordar.”\n\n[Segue uma folha em branco. No pé, em letra pequena: “espaço deixado do tamanho pedido”.]']],
+    agua:['Os Três Dias da Água Preta','quatro copistas, quatro contas',[
+      'Primeira mão. Foi no inverno em que o rio gelou por dentro. A superfície corria, e quem punha o balde ouvia o fundo bater em gelo. A água subia escura, sem cheiro. Durou três dias. No quarto, o balde voltou limpo e os cães beberam.',
+      'Segunda mão. Durou cinco. Sei porque pari no segundo e a parteira foi embora no quinto, e lavamos a criança com neve.\n\nTerceira mão. Um dia só. Dormi cedo com a água preta e acordei com ela clara. Minha mulher diz que dormi três. Ela também diz que não me chamou porque eu parecia estar escutando alguma coisa.',
+      'Quarta mão. Não terminou. A gente se acostumou a dizer que é a sombra da margem.\n\n[Os quatro relatos foram colhidos na mesma semana, na mesma casa, sentados à mesma mesa. O título é do primeiro que chegou à portaria. Os outros três não se importaram.]']],
+    tabua:['A Tábua da Taverna','contas de Aldermere, risco por risco',[
+      'Copiado à luz do dia, com o taverneiro de costas, a pedido dele.\n\nDois riscos em pé, um deitado. Um laço. Cinco em pé, cortados. Uma marca que parece um peixe e pode ser um pão. Três riscos fundos, feitos com raiva ou com faca cega. Um espaço onde houve alguma coisa. O laço, outra vez.',
+      'Perguntei o que era o laço. Ele disse que era a viúva da ponte. Perguntei se a viúva devia ou tinha a receber. Ele pensou no assunto.\n“Depende do inverno.”\n\nPedi que lesse a tábua inteira em voz alta, para que eu escrevesse ao lado. Ele leu durante uma tarde. Nenhuma dívida tinha a ver com dinheiro, e três já estavam mortas.',
+      'Voltei no ano seguinte para conferir. A tábua era a mesma e os riscos, outros. O laço continuava no lugar.\n\n[Os irmãos que copiaram esta cópia não sabem lê-la. O terceiro deles pediu para acrescentar um risco. Foi negado. Há um risco a mais.]']],
+    covas:['Das Covas de Reserva','costume de Aldermere',[
+      'Cavam-se duas, antes da primeira geada, no lado em que a terra é mais solta. Uma comprida e uma média. O coveiro não toma medida de ninguém e não aceita palpite. Se neva dentro, ele tira a neve. Cobre com tábua, para que não caia bicho nem criança.',
+      'Há invernos de três mortos. Nesses, a terceira família espera em casa, com a janela aberta, e a vila manda lenha para os outros cômodos. Ninguém fala em azar. Fala-se em terra.\nHá um inverno, só um nesta conta, em que as duas ficaram vazias. As pessoas se cumprimentavam pouco naquela primavera. Pareciam ter esquecido alguma coisa no fogo.',
+      'Na cova que sobra planta-se cevada. Dá uma cerveja escura, turva no fundo. Bebe-se de pé, numa noite, até acabar, e lavam-se os copos ali mesmo. Quem me contou disse que não tem gosto de nada em especial. Disse duas vezes.']],
+    torres:['Rol das Torres','medidas de quatro gerações de pedreiros',[
+      'Torre do sul: cento e quarenta palmos. Começada pelo avô, com pedra da encosta. Ele a queria mais baixa. Está escrito na primeira fiada, do lado que ninguém vê.\nTorre do norte: cento e quarenta palmos e um dedo. O filho media com a corda do pai, e corda velha estica.',
+      'Torre do meio: não foi medida. O neto subiu com a corda e desceu sem ela. Trabalhou mais vinte anos na igreja e só assentava pedra da cintura para baixo.\nPara o rol, o copista pediu um número a cada pessoa da vila. Deram trinta e um números. O menor foi o do sacristão, que sobe todos os dias.',
+      'Conta de pão, quarta geração: doze homens, dois fornos, nove anos. Conta de quedas: não perguntar.\n\nAcrescentado depois, em outra tinta: de longe as três parecem iguais. De perto, a do norte tem um dedo a mais. A vila acha a própria casa pela névoa contando a partir dessa.']],
+    martelo:['O Martelo e o Morto','costume de Ferrugal',[
+      'Leva-se a picareta ao ferreiro antes do enterro, ainda com a terra da galeria. Ele parte o cabo, que vai com o morto, e deita a cabeça no fogo. O martelo que sai dali é pequeno e pesa mais do que parece. Dá-se à criança mais nova da casa, com o cabo por gastar.',
+      'Queixa de uma família: emprestamos ferro para o martelo do menino de vocês, no ano da galeria inundada. Queremos o nosso ferro.\nResposta: o ferro é do bisavô.\nTréplica: o bisavô era nosso.\n\nO ferreiro foi ouvido e disse que todo martelo de Ferrugal leva um punhado de cada fundição anterior, para a liga pegar. Pediu licença e voltou ao trabalho.',
+      'Uma mulher trouxe a picareta do marido com o marido vivo, sentado na carroça. Ele tinha descido e subido, e dizia que não era mais dele. O ferreiro fez o martelo. O casal não tinha filhos.\nO martelo está pregado na porta da casa. As crianças da rua batem nele quando passam, uma vez cada, e a mulher responde lá de dentro.']],
+    pao:['Pão da Galeria Velha','registro do desconto, ano a ano',[
+      'Ano primeiro: pão desaparecido da prateleira da galeria velha, vinte e dois por turno da noite. Causa: ratos. Desconto: meio cobre por homem.\nAno segundo: vinte e dois. Ratos. Meio cobre.\nAno quinto: vinte e dois. Puseram-se ratoeiras. Meio cobre.\nAno sexto: vinte e dois. Ratoeiras intactas, limpas e alinhadas por tamanho. Meio cobre.',
+      'Ano nono: a companhia mandou reduzir o turno da noite a quinze homens. Os quinze levaram vinte e dois pães.\nAno décimo: o capataz novo ficou uma noite de vigia, com lampião. De manhã pediu transferência para a superfície e entregou, de próprio bolso, o desconto do ano inteiro.\nAno undécimo: vinte e dois. Ratos.',
+      'O escriturário que nos deixou copiar o registro pediu que constasse o seguinte: ele fez a conta do meio cobre, homem por homem, ano por ano. Dá exatamente o preço do pão. Nunca sobrou nem faltou.\n“Então não é desconto”, disse ele. “É a gente que compra.”']],
+    cadeira:['A Cadeira Coberta','inventário da Basílica de Aurelia',[
+      'Item: sete cadeiras de nogueira, de encosto alto, uma para cada selo.\nItem: seis almofadas.\nItem: um pano cinza, de lã, dobrado sobre a quinta cadeira. Sem furo de traça.\nItem: sete castiçais, dos quais seis com cera.\n\nConferido e assinado com sete selos.',
+      'O mesmo inventário, trinta anos antes: sete cadeiras, seis almofadas, um pano cinza.\nO mesmo, noventa anos antes: sete cadeiras, seis almofadas, um pano cinza, “que se manda lavar”.\nO mais antigo que nos deixaram ver: sete cadeiras. Uma almofada nova, encomendada. Na margem: “não entregar por ora”.',
+      'Perguntei a um guarda de quem era a quinta cadeira. Disse que não era de ninguém.\nPerguntei por que não a tiravam. Disse que não cabia a ninguém tirar.\nPerguntei quem apertava o sétimo selo. Ele olhou para os contratos em cima da mesa, todos perfeitos, e me ofereceu água.']],
+    via:['Da Largura da Via','tratado de um agrimensor',[
+      'Oito homens em linha, com escudo, ocupam vinte e dois palmos. Acrescente-se um de cada lado para o oficial que corrige o passo. A via de Aurelia tem vinte e seis. Os dois que sobram foram motivo de três cartas, uma demissão e este tratado.',
+      '[Desenho da marcha vista de cima. Oito pontos em linha, repetidos até o fim da folha. À direita e à esquerda, os oficiais. No meio da via, entre o quarto e o quinto homem, um intervalo que o texto não comenta. O copista mediu: dois palmos.]',
+      'Em marcha, o soldado não pisa no meio. Ninguém dá essa ordem. Os veteranos a ensinam aos novos com um puxão de manga, e o costume passou das legiões para os carroceiros, e dos carroceiros para os cobradores, que hoje multam.\nConcluo que a via está correta. Foi feita para oito em linha e mais o que vai entre eles.']],
+    bairros:['A Água dos Bairros Vazios','caminho do aqueduto, casa por casa',[
+      'Primeira bica: rua do Mercado, uso de todos. Segunda: tintureiros. Terceira: banhos. Daí em diante o cano entra nos bairros de cima, onde as casas não têm dono. A água não sabe. Enche o tanque da casa de porta verde, transborda, e segue pela calha para a casa seguinte.',
+      'Casa de porta verde: tanque limpo.\nCasa dos dois ciprestes: tanque limpo, uma caneca na borda.\nCasa sem número: tanque com folhas de cima, nenhuma no fundo.\nCasa do relógio de sol: a caneca, outra vez. É a mesma, tem a asa lascada. Voltei à dos ciprestes e lá já não estava.',
+      'O engenheiro que me emprestou a planta explicou que fechar os ramais custaria mais do que a água. É verdade, fiz a conta com ele.\nAntes de sair, pedi que assinalasse as casas vazias. Ele começou a pintá-las de cinza e parou em uma. Disse que ia confirmar. Deixei o espaço.']],
+    data:['Data, Roupa, Pedido','cópia do livro de entradas de Derradeira',[
+      'Terceiro dia do degelo. Capa de lã, uma bota. Água.\nQuinto dia. Avental de padeiro, com farinha. Água.\nQuinto dia, mais tarde. Vestido de festa. Que horas são.\nNono dia. Camisa de dormir. Água, e que se feche a porta.\nNono dia. Camisa de dormir. Se já tinha chegado alguém de camisa de dormir.',
+      'Décimo segundo. Farda sem insígnia. Papel.\nDécimo segundo. O mesmo homem. Que lhe lessem o que escreveu.\nVigésimo. Menina, roupa de menino. Nada. Sentou perto do fogo e contou as pessoas.\nVigésimo primeiro. Roupa de menino, menino. Pela menina.',
+      'Inverno. Casaco preto de botões de osso.\nInverno, dia seguinte. Casaco preto de botões de osso.\nInverno, dia seguinte. Casaco preto de botões de osso.\nInverno, dia seguinte. Casaco preto de botões de osso.\n\n[A terceira coluna está em branco nas quatro linhas. Copiada em branco. O irmão que fazia esta página pediu outra vela, embora fosse meio-dia.]']],
+    costas:['Casas de Costas','plantas de Derradeira',[
+      'O construtor desenha a casa a partir da porta, e a porta é sempre a leste. Depois a cozinha, o quarto, a escada. Na parede do poente escreve “parede” e passa a régua. Pedi que desenhasse a casa por fora, daquele lado. Ele desenhou a pilha de lenha.',
+      'Reuni quarenta e três plantas, de cinco construtores, em sessenta anos. Em nenhuma aparece a face oeste. Não está proibida: está esquecida do mesmo jeito em todas. Num caso o papel foi dobrado naquele lado antes de desenhar, para poupar trabalho.\nA lenha dessa parede não se queima. Quando o inverno aperta, queima-se a mesa.',
+      'A casa da janela tapada eu visitei. Do lado de dentro ainda se vê o arco, bem feito, com verga de pedra. O dono apoiou ali a cama.\nPerguntei o que tinha visto por ela. Um pôr do sol, disse ele, muito bonito. Durou a semana toda.']],
+    tijolos:['A Conta dos Tijolos','marcas de Ukhumar e soma da água',[
+      'Marca de junco: quatro mil e duzentos tijolos, quatro mil e duzentas medidas de água.\nMarca de mão aberta: três mil, três mil.\nMarca de pássaro: nove mil e dez, nove mil e dez.\nUma medida por tijolo, bebida ao assentar. Conferi a face do poente inteira, com escada, em dezenove dias. A conta fecha.',
+      'Segunda conferência, feita por outro irmão, porque a Regra pede. Junco, mão aberta, pássaro: iguais. No alto, junto ao santuário, ele achou onze tijolos sem marca nenhuma. No livro da água há onze medidas sem recebedor, no mesmo mês.\nA conta fecha.',
+      'Terceira conferência, minha outra vez, cinco anos depois. Doze tijolos sem marca. Doze medidas.\nOs escribas de lá não se espantaram. Mostraram o livro, a linha, a tinta velha. A conta fecha, disseram, e está certo: é para isso que ela serve.\nLá em cima o pavio estava aparado. Molhei o dedo no óleo. Morno.']],
+    palmo:['Um Palmo por Dia','manual das varredoras do deserto',[
+      'Sai-se antes do sol, com o vento ainda deitado. A vassoura é de folha de tamareira, atada com três voltas; com duas, espalha. Varre-se da estaca que se vê para a estaca que não se vê. Nunca o contrário. Quem varre para trás está apagando.',
+      'Se a estaca sumiu, espera-se a mais velha. Se a mais velha não sabe, senta-se. A estrada aparece melhor para quem está sentado.\nNão se conserta curva. Uma curva sem motivo já teve motivo.\nBicho morto, enterra-se fora. Sandália, põe-se em cima da estaca. Pegadas, varre-se. Pegadas que começam no meio, varre-se com mais força e fala-se de outra coisa.',
+      'Um palmo de erro por dia, e em um ano a cidade fica em outro lugar. As meninas riem disso. Então a mestra leva cada uma ao fim da estrada velha, a que se abandonou no tempo das avós. Vai reta, muito bem varrida, até um lugar onde não há nada.\nA mestra não explica quem a varre.']],
+    verao:['Sentenças de Verão','processos da sombra da tamareira',[
+      'Do vendedor de esteiras contra o oleiro. A sombra era sua do meio-dia às duas. O oleiro sentou-se nela à uma. Alega que era a sombra do muro. O muro foi ouvido, quer dizer, foi-se até lá. Não dá sombra à uma.\nPaga uma ânfora. Próximo.',
+      'De dois irmãos, sobre a árvore do pai. Um herdou o tronco, o outro a sombra. Vieram pedir que se dissesse de quem são as tâmaras que caem.\nDe quem estiver embaixo. Próximo.\n\nDe uma mulher contra o sol. Recusado por falta de selo. Ela voltou com o selo. Adiado para o inverno.',
+      'De ninguém contra ninguém, autos achados na mesa pela manhã. Reclama-se a sombra de uma tamareira que foi cortada há oito anos, no pátio do tribunal. Foi-se ver. Há sombra no chão, das onze às três, com vento e tudo.\nO juiz sentou-se nela para pensar. A sentença deste caso é a mais longa do livro e trata de outro assunto.']],
+    riscos:['Os Riscos da Estaca','famílias de Salmoura e o assoalho',[
+      'Risco da bisavó, já debaixo da água: sente-se com o dedo, braço enfiado até o ombro. Risco da avó: vê-se na maré baixa. Risco da mãe: um palmo acima da água. O nosso está seco. Meu filho fez um dele, por brincadeira, na altura da janela. Pedi que apagasse.',
+      'Quando o assoalho sobe, a porta fica baixa. Corta-se a verga. Quando a verga acaba, sobe-se o telhado. A casa dos cordoeiros já subiu tantas vezes que, por fora, tem quatro fileiras de janelas, três delas a olhar para dentro da água. À noite acendem luz só na de cima.',
+      'Serve-se peixe, como manda o costume, e não se canta. Um rapaz de fora perguntou por quê. A dona da casa bateu com o calcanhar no assoalho novo, três vezes, para mostrar que estava firme.\nFicamos todos quietos por educação, à espera.\nEla sorriu e trouxe mais peixe.']],
+    pontes:['Pontes, em Voz Baixa','contagem dos barqueiros de Salmoura',[
+      'Um barqueiro conta as pontes sem mexer os lábios. Do cais ao canal velho são quatorze. Todos dizem quatorze. Dizem depressa.\nCom cerração, conta-se com a mão no remo, um dedo por ponte. Ao fim do canal ele olha para a mão, abre os dedos na água e lava.',
+      'Primeiro barqueiro, noite clara: quatorze. Mesma pessoa, cerração: não quis dizer.\nSegundo barqueiro, cerração: quatorze, “e está muito bem”.\nTerceira, mulher, trinta anos de canal: quinze. Perguntei onde ficava a outra. Ela disse que não ficava. Que a gente passa por baixo e, no meio, para de chover.',
+      '[Falta a última folha. Foi pedida de volta pela barqueira, dois meses depois, por carta. Dizia que tinha contado de novo e que preferia não ter dito. A Regra permite ao hóspede retirar o que é seu. O irmão que levou a folha até Salmoura não a encontrou na cidade. A folha ainda não voltou.]']],
+    mapas:['Sete Mapas da Mesma Ilha','encadernados juntos, sem correção',[
+      'O de Aurelia: estradas retas, em tinta dourada, várias nunca abertas. Traz o nome dos que as pagaram.\nO de Ferrugal: um corte. A ilha vista de lado, com tudo o que há embaixo. Da superfície, um traço.\nO de Salmoura: a água inteira sondada, com as cores do fundo. A terra em branco, e escrito “o resto”.',
+      'O de Ukhumar: só os poços e as distâncias em sede.\nO de Derradeira: acaba antes da margem do papel. O papel continua.\nO dos carroceiros: não é mapa, é um cordão com nós. Está costurado à capa. Quem sabe ler passa os dedos e diz onde se dorme.',
+      'O sétimo não traz cidade nem autor. É o mais exato: sobreposto a qualquer um dos outros, acerta a parte em que o outro acerta. Tem uma estrada a mais do que todos, e o cruzamento desta vila marcado com um ponto feito a agulha.\nChegou à portaria embrulhado numa camisa. O livro da portaria registra a camisa.']],
+    leguas:['Léguas','tabela dos marcos de estrada',[
+      'Marco de Aldermere, saída sul: dezenove.\nMarco da travessia: onze.\nMarco do brejo: sete, com a pedra deitada.\nMarco da subida de Ferrugal: vinte e três, e um risco.\nOs números não contam até cidade nenhuma. Testei todas, e testei as pontes, os portos e as igrejas.',
+      'Com um cordão e três marcos acha-se o ponto de onde se conta. Usei onze marcos, para me desmentir. Os cordões se cruzam todos num pasto, a dois dias daqui, sem casa e sem pedra.\nFui. É um pasto. O rebanho come até certa linha e volta a cabeça. Do lado de lá o capim é mais alto e não tem flor.',
+      'Atravessei o lugar em quarenta passos. Do outro lado contei os meus, como faço sempre. Quarenta e um.\nRefiz. Quarenta, e quarenta e um.\nA tabela está correta e pode ser usada pelos carroceiros. Aconselho a que não se use para mais nada.']],
+    faca:['A Faca do Abrigo','os motivos da corrente, um por fogueira',[
+      'Abrigo do brejo. A corrente é porque roubavam a faca.\nAbrigo da subida. A corrente é porque dois irmãos brigaram, e a faca estava à mão.\nAbrigo do vento. É para que não caia no fogo.\nAbrigo da pedra comprida. É para que se saiba, no escuro, onde ela está. Ouve-se.',
+      'Abrigo do meio da travessia. O homem que me respondeu cortava pão. Disse que antigamente a faca ficava solta e, de manhã, era preciso procurá-la. Estava sempre no abrigo. Nunca onde a tinham deixado. Uma vez, posta ao lado de cada um que dormia, uma fatia cortada.\n“Fina, muito bem cortada”, disse ele. “Mas éramos três, e havia quatro.”',
+      'Perguntei a um ferreiro de Ferrugal, que faz as correntes. Ele mede o comprimento pelo banco: a faca deve alcançar o pão de quem está sentado e não deve alcançar a porta.\nPedi que repetisse. Ele disse que era para ninguém tropeçar.']]};
+  const ORDEM=Object.keys(L);
+  /* o livro da portaria se escreve na hora: a última linha é de quem abre */
+  L.portaria=['Livro da Portaria','quem entrou, e o que veio procurar',null];
+  const dia=()=>gameDay||1;
+  const paginas=id=>{if(id!=='portaria')return L[id][2];const n=V8.lidos.size,d=dia();return[
+      'Mercador de lãs. Veio pelo irmão. Saiu com o que o irmão contou, em duas folhas.\nMulher de Salmoura. Trouxe uma camisa seca e pediu que a guardássemos seca.\nDois meninos. Vieram ver se era verdade que se pode ficar calado. Ficaram até o almoço.\nCobrador de Aurelia. Veio pelo imposto. Saiu com sopa.',
+      'Homem sem bagagem. Pediu para ler o que disse aqui há seis anos. Leu em pé. Perguntou se podia mudar uma palavra. Foi-lhe lida a Regra. Disse que a palavra era boa, então, e que ele é que tinha mudado.\nVelha de Aldermere. Veio dormir. Dormiu.\nCarroceiro. O mesmo de sempre. Nada a declarar, declarou.',
+      'Hoje, dia '+d+'. Alguém que não disse de onde vinha. Roupa gasta de estrada, '+(player.weapon&&player.weapon!=='punhos'?'ferro à cintura':'mãos vazias')+'. Pediu para ver o livro.\n\n'+(n<1?'[O que veio procurar: o irmão da portaria deixou o espaço e pousou a pena ao lado.]':n<8?'Veio ler. '+(n===1?'Um livro':n+' livros')+' até agora, sem dobrar a ponta de nenhuma folha.':n<ORDEM.length?'Veio ler, e continua: '+n+' livros. Os irmãos já deixam a vela pronta na mesa do canto.':'Leu tudo o que há na casa. O irmão bibliotecário veio à portaria só para olhar. Disse que agora falta copiar o que esta pessoa sabe, e que não há pressa.')];};
+  V8.lidos=new Set();
+  {const _p=V8.paraSave;if(_p)V8.paraSave=function(...a){const o=_p(...a)||{};o.lidos=[...V8.lidos];return o;};
+   const _as=applySave;applySave=function(d){_as(d);V8.lidos=new Set(d&&d.v8&&Array.isArray(d.v8.lidos)?d.v8.lidos.filter(q=>L[q]):[]);};}
+  /* ================= A TELA ================= o mundo continua atrás; o texto fica na faixa escura da esquerda, como na passagem */
+  const css=document.createElement('style');css.textContent=`
+  #v8livro{position:fixed;inset:0;z-index:39;display:none;font-family:Alegreya,serif;color:#e9e0ce;background:linear-gradient(90deg,rgba(5,4,5,.93),rgba(5,4,5,.84) 40%,rgba(5,4,5,.30) 68%,transparent 88%)}#v8livro.open{display:block}
+  #v8livro .c{position:absolute;left:7vw;top:10vh;width:min(46vw,88vh)}
+  #v8livro h1{font:400 5vh/1.1 Alegreya,serif;color:#efe7d6;margin:0;text-shadow:0 .2vh .9vh #000;text-wrap:balance}
+  #v8livro .s{font:italic 400 2.1vh/1.4 Alegreya,serif;color:#b0a488;margin:1vh 0 2.4vh;padding-bottom:1.8vh;border-bottom:1px solid;border-image:linear-gradient(90deg,rgba(183,162,124,.55),transparent) 1}
+  #v8livro .t{font:400 2.55vh/1.6 Alegreya,serif;white-space:pre-line;text-wrap:pretty;text-shadow:0 .2vh .8vh #000;max-height:56vh;overflow:auto;scrollbar-width:none;transition:opacity .16s}#v8livro .t.vai{opacity:0}
+  #v8livro .p{position:absolute;left:7vw;bottom:8vh;display:flex;gap:3.2vh;align-items:baseline}
+  #v8livro button{background:none;border:0;padding:.6vh 0;color:#cfc3aa;font:400 2.2vh/1.2 Alegreya,serif;cursor:pointer;text-shadow:0 .2vh .8vh #000;text-align:left}
+  #v8livro .p button:hover,#v8livro .p button:focus-visible{color:#fff6e2;outline:none}#v8livro .p i{font-style:normal;color:#8f8676;font-size:2vh}
+  #v8livro .l{display:flex;flex-direction:column;gap:.4vh}#v8livro .l button{font-size:2.9vh;padding:.9vh 0 .9vh 1.8vh;color:#cfc3aa;background:linear-gradient(90deg,rgba(214,150,70,0),transparent)}
+  #v8livro .l button:hover,#v8livro .l button:focus-visible{color:#fff6e2;outline:none;background:linear-gradient(90deg,rgba(214,150,70,.24),transparent 80%)}#v8livro .l small{display:block;font:italic 400 1.9vh/1.3 Alegreya,serif;color:#968b73}
+  @media(max-width:800px){#v8livro .c{width:84vw}#v8livro{background:rgba(5,4,5,.88)}}`;document.head.appendChild(css);
+  const E=document.createElement('div');E.id='v8livro';document.body.appendChild(E);V8.TELAS.push('v8livro');
+  let id=null,k=0,lista=null,desde=0;
+  const fecha=()=>{if(!E.classList.contains('open'))return;E.classList.remove('open');id=null;lista=null;try{const p=!document.body.classList.contains('touch')&&started&&canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{});}catch(e){}};
+  const abre=()=>{if(document.pointerLockElement)document.exitPointerLock();for(const q in keys)keys[q]=false;E.classList.add('open');desde=performance.now();};
+  const pe=(...b)=>{const p=document.createElement('div');p.className='p';for(const[t,f]of b){if(!f){const i=document.createElement('i');i.textContent=t;p.appendChild(i);continue;}const o=document.createElement('button');o.textContent=t;o.onclick=f;p.appendChild(o);}return p;};
+  const cab=(t,s)=>{E.textContent='';const c=document.createElement('div');c.className='c';const h=document.createElement('h1');h.textContent=t;const q=document.createElement('div');q.className='s';q.textContent=s;c.append(h,q);E.appendChild(c);return c;};
+  const vira=d=>{const P=paginas(id);if(k+d>=P.length){V8.lidos.add(id);lista?estante(...lista):fecha();return;}if(k+d<0)return;k+=d;const t=E.querySelector('.t');t.classList.add('vai');setTimeout(()=>mostra(),150);};
+  const mostra=()=>{if(!id)return;const P=paginas(id),c=cab(L[id][0],L[id][1]),t=document.createElement('div');t.className='t';t.textContent=P[k];c.appendChild(t);const fim=k===P.length-1;if(fim)V8.lidos.add(id);
+    const b=[];if(k)b.push(['Folha anterior',()=>vira(-1)]);b.push([fim?(lista?'Devolver à estante':'Fechar o livro'):'Virar a folha',()=>vira(1)],['folha '+(k+1)+' de '+P.length]);if(!fim)b.push(['Fechar',()=>lista?estante(...lista):fecha()]);E.appendChild(pe(...b));E.querySelectorAll('.p button')[k?1:0].focus({preventScroll:true});};
+  const estante=(t,ids,sub)=>{id=null;lista=[t,ids,sub];const c=cab(t,sub||'as lombadas ao alcance da mão'),l=document.createElement('div');l.className='l';for(const q of ids){const b=document.createElement('button');b.textContent=L[q][0];const s=document.createElement('small');s.textContent=L[q][1]+(V8.lidos.has(q)?' · lido':'');b.appendChild(s);b.onclick=()=>{id=q;k=0;mostra();};l.appendChild(b);}c.appendChild(l);E.appendChild(pe(['Afastar-se da estante',fecha]));abre();(l.querySelector('button')).focus({preventScroll:true});};
+  V8.livro=q=>{lista=null;id=q;k=0;abre();mostra();};V8.estante=estante;V8.fechaLivro=fecha;
+  V8.volta=()=>id&&lista?estante(...lista):fecha();
+  /* chamada por 70-comandos antes de qualquer outra tecla; true = a tecla era do livro */
+  V8.teclaLivro=e=>{if(!E.classList.contains('open')||V8.pausa)return false;if(e.metaKey||e.ctrlKey||/^F\d/.test(e.code))return false;const c=e.code;e.stopImmediatePropagation();
+    if(['Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','Enter','KeyE','KeyA','KeyD','KeyW','KeyS','Tab','Backspace'].includes(c))e.preventDefault();if(e.repeat||performance.now()-desde<220)return true;
+    if(c==='Escape'||c==='Backspace'){V8.volta();return true;}
+    if(id){if(['ArrowRight','Space','Enter','KeyE','KeyD'].includes(c))vira(1);else if(['ArrowLeft','KeyA'].includes(c))vira(-1);return true;}
+    const B=[...E.querySelectorAll('button')],i=B.indexOf(document.activeElement);if(['ArrowDown','KeyS','Tab'].includes(c))B[(i+1)%B.length].focus();else if(['ArrowUp','KeyW'].includes(c))B[(i+B.length-1)%B.length].focus();else if(['Enter','Space','KeyE'].includes(c)&&i>=0)B[i].click();return true;};
+  setTimeout(()=>V8.telas&&V8.telas.T.push({id:'v8livro',ab:e=>e.classList.contains('open'),fe:fecha,nv:2,el:E,era:false}),0);
+}
+</script>
+<script type="text/plain" data-p="88w2-nevoeiro-salas">/* ---------- V8.88w2 — VILA DO NEVOEIRO: PORTAS ADENTRO ----------
+   Igreja, scriptorium, Torre dos Livros, salão e quarto da estalagem. Zona própria sob a ilha, assada uma vez da prévia
+   (previas/nevoeiro-mosteiro/salas/assar.html) e aberta com as fotos e os materiais da vila (88w). Os livros estão em 88w1.
+   O canal 0 da luz assada é o fogo; o canal 1 é o dia que entra pelas janelas e segue a hora. */
+{
+  const N=V8.nevoeiro,PL=N.P,FE=V8.ferrugal,{ss,mix,clamp}=V8,hyp=Math.hypot,PI=Math.PI,abs=Math.abs,Z='salasnevoeiro',cx=1900,cz=-420,fy=-60;
+  /* o = origem na obra, c = caixa, d = lado de dentro da porta, y = para onde se olha ao entrar, t = teto da câmera, k = distância dela */
+  const S={
+    igreja:{o:[0,0],c:[-14,14,-24.2,23.6],d:[0,20.6],y:PI,t:5.2,k:4.6,n:'Igreja dos Escribas',sub:'copie o que ouviu, não o que entendeu'},
+    scriptorium:{o:[40,-10],c:[-13.4,13.4,-3.8,3.8],d:[-11.6,0],y:PI/2,t:3.7,k:3.4,n:'O Scriptorium',sub:'catorze mesas, uma janela para cada uma'},
+    torre:{o:[40,14],c:[-5.1,5.1,-5.1,5.1],d:[0,3.95],y:PI,t:4.0,k:2.7,n:'Torre dos Livros',sub:'aqui não se acende vela solta'},
+    salao:{o:[70,-10],c:[-8.3,8.3,-4,4],d:[-1.5,2.7],y:PI,t:3.0,k:3.3,n:'Estalagem da Passagem',sub:'sopa, cama e nenhuma pergunta'},
+    quarto:{o:[70,12],c:[-2.7,2.7,-2.4,2.4],d:[-1.5,1.35],y:PI,t:2.45,k:2.6,n:'Um quarto na estalagem',sub:'o do fim do corredor, sobre o arco'}};
+  ZONES[Z]={name:'Mosteiro dos Escribas',sub:'',fy,cx,cz};wallsByZone[Z]=[];V8_TELAS.fotos[Z]=V8_TELAS.fotos.nevoeiro;
+  const em=(k,x,z)=>[cx+S[k].o[0]+x,cz+S[k].o[1]+z],loc=(s,x,z)=>[x-cx-s.o[0],z-cz-s.o[1]];
+  const onde=(X,Y)=>{for(const k in S){const s=S[k],[x,z]=loc(s,X,Y);if(x>s.c[0]-.8&&x<s.c[1]+.8&&z>s.c[2]-.8&&z<s.c[3]+.8)return k;}return null;},sala=()=>onde(player.pos.x,player.pos.z);
+  /* ================= A TORRE ================= dois lances de caracol e duas galerias no mesmo lugar do mapa: a altura é estado.
+     k = andar; na escada, t = volta acumulada (0 no térreo, 2π no primeiro, 4π no segundo). A porta e as pontes ficam em +z */
+  const T={k:0,esc:false,t:0,ar:0,rr:3.95,y:0,h:4.4},wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+  const MESAS=[[3.2*Math.cos(PI/2+1.9),3.2*Math.sin(PI/2+1.9)],[3.2*Math.cos(PI/2-1.9),3.2*Math.sin(PI/2-1.9)]];
+  const torre=(pos,eu)=>{const s=S.torre;let[x,z]=loc(s,pos.x,pos.z),r=hyp(x,z)||.01,a=wrap(Math.atan2(z,x)-PI/2);const poe=()=>{const g=a+PI/2;pos.x=cx+s.o[0]+Math.cos(g)*r;pos.z=cz+s.o[1]+Math.sin(g)*r;};
+    if(!eu){r=clamp(r,1.7,4.05);poe();return;}
+    if(T.esc){let d=wrap(a-T.ar);T.t+=d;const p=Math.round(T.t/(2*PI)),q=T.t-p*2*PI,ponte=abs(q)<.5;if(T.t<-.12){T.esc=false;T.k=0;T.t=0;}else{if(T.t>4*PI+.12){T.t=4*PI+.12;a=.12;}r=Math.max(r,.42);if(!ponte)r=Math.min(r,.98);else if(r>1.3){T.esc=false;T.k=p;}T.y=clamp(T.t/(2*PI),0,2)*T.h;}}
+    else if(!T.k){r=Math.min(r,4.05);const dentro=T.rr<1.62&&T.ar>-1.15&&T.ar<.5;if(r<1.6){if(a>-1.1&&a<.45){r=Math.max(r,.42);if(r<1.22&&a>0){T.esc=true;T.t=a;}}else if(dentro)a=clamp(a,-1.1,.45);else r=1.6;}T.y=0;
+      for(const m of MESAS){const X=Math.cos(a+PI/2)*r-m[0],W=Math.sin(a+PI/2)*r-m[1],l=hyp(X,W);if(l<1.05&&l>.01){const nx=m[0]+X/l*1.05,nz=m[1]+W/l*1.05;r=Math.min(4.05,hyp(nx,nz));a=wrap(Math.atan2(nz,nx)-PI/2);}}}
+    else{r=Math.min(r,4.05);T.y=T.k*T.h;if(r<2.98){const l=r*Math.sin(a),na=T.rr<2.97;if(abs(a)<1&&(na||abs(l)<.36)){const L=clamp(l,-.3,.3);a=Math.asin(clamp(L/r,-1,1));if(r<1.2){T.esc=true;T.t=T.k*2*PI+a;}}else r=2.98;}}
+    T.ar=a;T.rr=r;poe();};
+  {const _f=floorYAt;floorYAt=function(zone,x,z){return zone===Z?fy+(player.zone===Z&&T.y&&onde(x,z)==='torre'?T.y:0):_f(zone,x,z);};}
+  let campo=null;{const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!==Z)return;const eu=pos===player.pos;if(onde(pos.x,pos.z)==='torre')return torre(pos,eu);if(eu){T.k=T.y=T.t=0;T.esc=false;T.rr=3.95;T.ar=0;}if(!campo)return;const q=campo.bate(pos.x-cx,pos.z-cz,r);if(q){pos.x=cx+q[0];pos.z=cz+q[1];}};}
+  /* câmera: fica dentro das paredes; na igreja, também fora dos pilares */
+  const PIL=[...[0,1,2,3,4,5].map(i=>[10.1-(-13.3+26.6*i/5),1.0]),[-12.5,1.0]];
+  (V8.camZ=V8.camZ||{})[Z]=(X,Y)=>{const k=sala();if(!k)return false;const[a,b]=loc(S[k],X,Y);if(k==='torre')return hyp(a,b)>4.45;if(k==='igreja'){const l=abs(a);if(!(l<8.4&&b>-3.6&&b<22.9||l<13.5&&b>-12.2&&b<-3.4||l<3.95&&b>-23&&b<-12))return true;return b>-13.5&&l>4.2&&l<5.6&&PIL.some(p=>abs(b-p[0])<p[1]);}const c=S[k].c;return a<c[0]+.45||a>c[1]-.45||b<c[2]+.45||b>c[3]-.45;};
+  (V8.camTeto=V8.camTeto||{})[Z]=()=>(S[sala()]||S.quarto).t;Object.defineProperty(V8.camDist=V8.camDist||{},Z,{get:()=>Math.min(cfgDist(),(S[sala()]||S.salao).k)});const cfgDist=()=>6;
+  /* ================= A OBRA ================= */
+  const raiz=new T3.Group();raiz.name='salasnevoeiro';raiz.userData.keep=true;raiz.position.set(cx,fy,cz);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);
+  const uDia={value:new T3.Vector3(1,1,1)},uVid={value:new T3.Vector3(1,1,1)};let O=null,fase=0,erro=null,feixe=null;
+  const materiais=()=>{const M={};for(const k in N.M){if(['solo','rocha','neve','gelo','queda'].includes(k))continue;const v=N.M[k],m=v.clone();m.onBeforeCompile=(s,r)=>{v.onBeforeCompile.call(v,s,r);s.uniforms.uDia=uDia;s.uniforms.uVid=uVid;let f=s.fragmentShader;const a='vec3(1.,.52,.20)*vL.y*tr*mix(1.2,10.*uLuz,uNoite)',b='vec3(1.5,.48,.09)';if(f.includes(a))f='uniform vec3 uDia;\n'+f.replace(a,'uDia*vL.y');if(k==='vidro')f='uniform vec3 uVid;\n'+f.replace(b,'uVid');s.fragmentShader=f;};m.customProgramCacheKey=()=>'nevs-'+k;m.name=k;m.userData={v8a:true,leve:1};M[k]=m;}return M;};
+  /* o sol entra pelas janelas do lado dele: lâminas de luz com poeira, só onde o dia as acende */
+  const feixes=J=>{const P=[],U=[],I=[];for(const[x,y,z,dx,dz,w,h]of J){const sul=x<20?dx<-.5&&y>3:x<55?dz<-.5:dz<-.5||x>66&&z>9;if(!sul)continue;const ax=-dz,az=dx,L=Math.min(9,(y+h*.3)*1.25),c=.78,s=.62;for(let q=-1;q<=1;q++){const o=P.length/3,e=q*w*.30;for(const[t,v]of[[0,-1],[1,-1],[1,1],[0,1]]){P.push(x+ax*(e*(1+t*.25))+dx*t*L*c,y+v*h*.5*(1+t*.12)-t*L*s,z+az*(e*(1+t*.25))+dz*t*L*c);U.push(t,v);}I.push(o,o+1,o+2,o,o+2,o+3);}}
+    const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('uv',new T3.Float32BufferAttribute(U,2));g.setIndex(I);const m=new T3.ShaderMaterial({transparent:true,depthWrite:false,side:T3.DoubleSide,blending:T3.AdditiveBlending,fog:false,toneMapped:false,uniforms:{c:{value:new T3.Vector3()},t:N.U.t},vertexShader:'varying vec2 u;varying vec3 p,n;void main(){u=uv;p=position;vec4 e=modelViewMatrix*vec4(position,1.);n=e.xyz;gl_Position=projectionMatrix*e;}',
+      fragmentShader:'varying vec2 u;varying vec3 p,n;uniform vec3 c;uniform float t;float h(vec3 q){q=fract(q*.31+.1);q*=17.;return fract(q.x*q.y*q.z*(q.x+q.y+q.z));}float r(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h(i),h(i+vec3(1,0,0)),f.x),mix(h(i+vec3(0,1,0)),h(i+vec3(1,1,0)),f.x),f.y),mix(mix(h(i+vec3(0,0,1)),h(i+vec3(1,0,1)),f.x),mix(h(i+vec3(0,1,1)),h(i+vec3(1,1,1)),f.x),f.y),f.z);}void main(){vec3 g=normalize(cross(dFdx(n),dFdy(n)));float b=abs(dot(g,normalize(n))),a=smoothstep(0.,.05,u.x)*pow(1.-u.x,1.3)*smoothstep(1.,.35,abs(u.y))*smoothstep(.04,.5,b)*smoothstep(.4,1.6,length(n))*(.55+.75*r(p*1.3+vec3(t*.05,-t*.04,0.)));gl_FragColor=vec4(c*a,1.);}'});
+    feixe=new T3.Mesh(g,m);feixe.renderOrder=5;feixe.frustumCulled=false;feixe.userData.keep=true;raiz.add(feixe);};
+  /* a chama da lareira: línguas cruzadas, sem partícula */
+  const chamas=F=>{const P=[],U=[],I=[];for(const[,x,y,z]of F)for(let k=0;k<5;k++){const a=k*.63-1.25,w=.34+.12*(k%2),h=.62+.22*((k*7)%3)/2,X=x+(k-2)*.22,Q=z+((k%2)-.5)*.16,o=P.length/3;for(const[s,t]of[[-1,0],[1,0],[1,1],[-1,1]]){P.push(X+Math.cos(a*.4)*s*w,y-.08+t*h,Q+Math.sin(a*.4)*s*w);U.push(s,t+k*10);}I.push(o,o+1,o+2,o,o+2,o+3);}
+    const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('uv',new T3.Float32BufferAttribute(U,2));g.setIndex(I);const o=new T3.Mesh(g,new T3.ShaderMaterial({transparent:true,depthWrite:false,side:T3.DoubleSide,blending:T3.AdditiveBlending,fog:false,uniforms:{t:N.U.t},vertexShader:'varying vec2 u;varying float k;void main(){k=floor(uv.y/10.+.01);u=vec2(uv.x,uv.y-k*10.);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:'varying vec2 u;varying float k;uniform float t;float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}void main(){float s=t*1.9+k*7.,a=n(vec2(u.x*2.2+k*5.,u.y*2.6-s))*.65+n(vec2(u.x*5.,u.y*6.-s*1.8+k))*.35,x=abs(u.x+(a-.5)*.7*u.y),w=(1.-u.y)*(.35+.65*smoothstep(0.,.22,u.y)),f=smoothstep(w,w*.25,x)*smoothstep(0.,.10,u.y)*smoothstep(.12,.55,a+.35*(1.-u.y));gl_FragColor=vec4(mix(vec3(.75,.16,.02),vec3(1.5,.75,.22),f*(1.-u.y*.7))*f*.85,1.);}'}));o.renderOrder=6;o.frustumCulled=false;o.userData.keep=true;raiz.add(o);};
+  const monta=()=>{if(fase)return N.salasPronta;fase=1;return N.salasPronta=(async()=>{await N.monta();if(N.erro)throw Error('sem a vila');const A=await __pacote('nevoeiro-salas'),M=materiais();campo=FE.campoDe(A.grade,485,265,-16,-27);campo.sd(0,0);const q=await FE.abre(A.obra,M,raiz);for(const o of q.L){const m=o.geometry;m.computeBoundingBox();o.castShadow=false;}feixes(q.H.jan.filter(j=>j[0]!=='fogo'));chamas(q.H.jan.filter(j=>j[0]==='fogo'));
+      const v=raiz.visible;raiz.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}raiz.visible=v;O=q;})().catch(e=>{console.error('Salas do Nevoeiro',e);erro=String(e&&e.stack||e);fase=0;});};
+  V8.obras.push({zona:Z,perto:()=>true,monta,pronta:()=>!!O||!!erro});
+  const luzes=[0,1,2].map(()=>{const l=new T3.PointLight(0xffb06a,0,10,1.6);l.userData.keep=true;raiz.add(l);return l;});
+  N.salas={S,Z,sala,em,monta,T,uDia,uVid,get obra(){return O;},get erro(){return erro;},get campo(){return campo;}};
+  /* ================= PORTAS ================= */
+  const vai=async(k,d,y)=>{await monta();if(!O||player.dead||transitioning)return;const s=S[k];ZONES[Z].name=s.n;ZONES[Z].sub=s.sub;const[a,b]=em(k,...(d||s.d));teleport(Z,a,b,y??s.y);};
+  const vila=(x,z,g)=>teleport('vila',N.O[0]+x,N.O[2]+z,g),it=(k,x,z,r,l,f,o)=>{const[a,b]=em(k,x,z);addInteract(Z,a,b,r,l,f,o);};
+  const cg=PL.M.g*PI/180,oeste=Math.atan2(-Math.cos(cg),Math.sin(cg));{const p=PL.doM(-25.2,0),q=PL.doM(-29.5,0);addInteract('vila',N.O[0]+p[0],N.O[2]+p[1],2.8,'Entrar na igreja',()=>vai('igreja'));it('igreja',0,22.1,2,'Sair para o adro',()=>vila(q[0],q[1],oeste));N.salas.adro=q;}
+  const EST=PL.CASAS.find(c=>c.id==='estalagem'),ge=EST.g*PI/180,doE=(x,z)=>[EST.c[0]+x*Math.cos(ge)+z*Math.sin(ge),EST.c[1]-x*Math.sin(ge)+z*Math.cos(ge)];{const p=doE(1.4,EST.d/2+.5),q=doE(1.4,EST.d/2+2.4);addInteract('vila',N.O[0]+p[0],N.O[2]+p[1],2.2,'Entrar na estalagem',()=>vai('salao'));it('salao',-1.5,3.3,1.6,'Sair para o largo',()=>vila(q[0],q[1],ge));N.salas.largo=q;}
+  it('igreja',13.05,-3.9,1.9,'Subir ao scriptorium',()=>vai('scriptorium'));it('scriptorium',-12.6,0,1.5,'Descer à igreja',()=>vai('igreja',[11.6,-3.9],-PI/2));
+  it('scriptorium',12.6,0,1.5,'Entrar na Torre dos Livros',()=>vai('torre'));it('torre',0,4.4,1.3,'Voltar ao scriptorium',()=>vai('scriptorium',[11.4,0],-PI/2),{cond:()=>!T.k&&!T.esc});
+  /* ================= O QUE SE LÊ ================= */
+  const abre=(k,x,z,r,id)=>it(k,x,z,r,'Ler: '+V8.livros[id][0],()=>V8.livro(id));
+  abre('scriptorium',-6.9,0,1.5,'regra');abre('scriptorium',-3.7,0,1.5,'agua');abre('scriptorium',3.7,0,1.5,'mapas');abre('scriptorium',6.9,0,1.5,'data');abre('igreja',0,-10.9,2.6,'voltaram');
+  /* estantes: [andar, face de doze em doze a partir da porta, nome, livros] */
+  for(const[a,f,n,ids]of[[0,2,'Aldermere',['tabua','covas','torres']],[0,10,'Ferrugal',['martelo','pao']],[1,2,'Aurelia',['cadeira','via','bairros']],[1,10,'Derradeira',['costas']],[1,5,'Ukhumar',['tijolos','palmo','verao']],[2,3,'Salmoura',['riscos','pontes']],[2,9,'As estradas',['leguas','faca']]]){const g=PI/2+f*PI/6;it('torre',Math.cos(g)*4.2,Math.sin(g)*4.2,1.25,'Procurar na estante: '+n,()=>V8.estante(n,ids,'estante de '+(n==='As estradas'?'viagem':n)+(a?', '+(a>1?'segunda':'primeira')+' galeria':', térreo')),{cond:()=>T.k===a&&!T.esc});}
+  {const c={c:[58.5,127],d:7,g:212},/* a portaria da planta */g=c.g*PI/180,z=c.d/2+.9,x=2.9,p=[c.c[0]+x*Math.cos(g)+z*Math.sin(g),c.c[1]-x*Math.sin(g)+z*Math.cos(g)];addInteract('vila',N.O[0]+p[0],N.O[2]+p[1],2.2,'Ler: Livro da Portaria',()=>V8.livro('portaria'));N.salas.portaria=p;}
+  it('igreja',6.9,18.6,1.6,'Olhar a mesa da cera',()=>showDialogue('A mesa da cera','Quem chega leva uma vela e, quando parte, deixa outra. Ninguém confere. As velas nunca são do mesmo tamanho, e a caixa nunca esteve vazia.'));
+  it('igreja',0,-17.6,2,'Olhar o altar',()=>showDialogue('O altar','A arca da ordem fica atrás, fechada com três ferrolhos e nenhum cadeado. Em cima do altar há um livro aberto. As duas folhas estão em branco, e o pano por baixo gastou-se no lugar das mãos.'));
+  it('igreja',-7,5.7,1.8,'Olhar as campas',()=>showDialogue('As campas','Três pedras sem nome. Em cada uma, a cruz e uma frase curta, copiada do último dia. “Hoje a sopa estava boa.” “Perguntem ao carroceiro.” A terceira foi deixada do tamanho do silêncio.'));
+  /* ================= A CASA DE PASSAGEM ================= */
+  let pago=0;const PRATA=12,paga=(n,f)=>{if(player.coins<n)return flashPrompt('Falta prata. São '+n+'.');player.coins-=n;f();};
+  it('salao',5.1,-.7,1.7,'Deixar '+PRATA+' de prata miúda e pegar uma chave',()=>paga(PRATA,()=>{pago=1;flashPrompt('A chave é a do fim do corredor. A cama fica lá em cima.');}),{cond:()=>!pago});
+  it('salao',-7.4,1.2,1.7,'Subir ao quarto',()=>pago?vai('quarto'):flashPrompt('As portas lá de cima estão trancadas. As chaves ficam atrás do balcão.'));
+  it('salao',-5.4,.1,1.6,'Tomar sopa com pão, 4 de prata miúda',()=>paga(4,()=>{player.hunger=Math.min(100,player.hunger+45);player.cold=Math.max(0,player.cold-20);flashPrompt('Cevada, osso e cebola. A tigela é funda e o pão é de hoje.');}));
+  it('quarto',-1.5,1.75,1.2,'Descer ao salão',()=>vai('salao',[-6.2,1.7],PI/2));
+  it('quarto',-1,-.7,1.5,'Dormir até de manhã',()=>{if(!pago)return flashPrompt('A cama está feita para outra pessoa. As chaves ficam no balcão.');const h=dayCycle.hour,n=dayCycle.hour<6?6.6-h:30.6-h,b=document.getElementById('fade');pago=0;b.style.opacity=1;setTimeout(()=>{if(h+n>=24)lastHourSeen=23.9;setDayHour((h+n)%24);player.fatigue=0;player.cold=0;player.wet=0;player.hp=Math.min(player.maxHp,player.hp+40);player.hunger=Math.max(8,player.hunger-18);saveGame();b.style.opacity=0;flashPrompt('Amanheceu. Alguém varreu o corredor sem fazer barulho.');},900);});
+  {const _p=V8.paraSave;V8.paraSave=(...a)=>({..._p(...a),quarto:pago});const _a=applySave;applySave=function(d){_a(d);pago=d&&d.v8&&d.v8.quarto?1:0;};}
+  /* ================= TEMPO ================= */
+  let tt=0,ult=null;const lc=new T3.Vector3(),C3=(a,b,k)=>[0,1,2].map(i=>mix(a[i],b[i],k));
+  /* o véu preto dos lugares fechados sai: aqui o escuro é o da própria sala */
+  {const q=document.createElement('style');q.textContent='body.naSala #dark{opacity:.04!important}';document.head.appendChild(q);}let naSala=false;
+  {const _u=updateSky;updateSky=function(dt){_u(dt);const on=player.zone===Z;if(on!==naSala){naSala=on;document.body.classList.toggle('naSala',on);}if(!on)return;const d=dayCycle.daylight||0,k=sala(),e=k==='igreja'?1:k==='salao'||k==='quarto'?.8:.9;hemi.color.setHex(0x8b93a0);hemi.groundColor.setHex(0x33291f);hemi.intensity=(.28+.34*d)*e;scene.fog.color.setHex(0x0f0e0e);scene.background.setHex(0x060606);scene.fog.density=.005;renderer.toneMappingExposure=1.4;};}
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const dentro=player.zone===Z;raiz.visible=dentro&&!!O;if(dentro&&!O&&!fase&&!erro)monta();
+    if(!dentro){ult=null;if(!fase&&!erro&&V8.nevoeiroPronta&&player.zone==='vila'&&hyp(player.pos.x-N.O[0]-20,player.pos.z-N.O[2]-30)<170)monta();return;}
+    if(!O)return;tt+=dt;const k=sala();if(k&&k!==ult){ult=k;ZONES[Z].name=S[k].n;ZONES[Z].sub=S[k].sub;/* só a sala em que se está vai para a placa de vídeo */for(const o of O.L){const c=o.geometry.boundingBox;const q=S[k].o,b=S[k].c;o.visible=c.max.x>q[0]+b[0]-.7&&c.min.x<q[0]+b[1]+.7&&c.max.z>q[1]+b[2]-.7&&c.min.z<q[1]+b[3]+.7;}}
+    const U=N.U;U.t.value=tt;U.noite.value=1;U.luz.value=.62;camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));U.cam.value.copy(lc);
+    const d=dayCycle.daylight||0,h=dayCycle.hour,cr=ss(4.8,6,h)*ss(9,7,h)+ss(16,18,h)*ss(20.5,19,h),c=C3([.05,.075,.13],C3([.98,1,1],[1.35,.92,.56],cr),clamp(d*1.15,0,1));uDia.value.set(...c).multiplyScalar(1.35);uVid.value.set(...c).multiplyScalar(1.25);if(feixe)feixe.material.uniforms.c.value.set(...C3([.02,.03,.05],[1.0,.86,.62],clamp(d*1.1,0,1))).multiplyScalar(.085);
+    const px=player.pos.x-cx,pz=player.pos.z-cz,py=T.y+1.4,L=O.H.luz.map(l=>[l,hyp(l[0]-px,(l[1]-py)*1.4,l[2]-pz)]).filter(l=>l[1]<13&&onde(cx+l[0][0],cz+l[0][2])===k).sort((a,b)=>a[1]-b[1]);
+    luzes.forEach((q,i)=>{const l=L[i]&&L[i][0];if(!l){q.intensity=0;return;}q.position.set(l[0],l[1],l[2]);q.distance=5+l[3]*2.6;q.intensity=5.2*l[3]*ss(13,9,L[i][1])*(.95+.05*Math.sin(tt*7+l[0]*3));});};
 }
 </script>
 <script type="text/plain" data-p="89-vila">/* ---------- V8.19 — A PRAÇA E A BORDA DA VILA ----------
@@ -82049,6 +82345,86 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);if(g&&g.buttons[0]&&g.buttons[0].pressed)pulou=true;return !pulou;};
   const pula=e=>{if(!sg.classList.contains('ve')||!PS.classList.contains('on')||e.repeat||pulou)return;pulou=true;e.preventDefault();e.stopImmediatePropagation();};
   addEventListener('keydown',pula,true);PS.addEventListener('pointerdown',pula,true);
+}
+</script>
+<script type="text/plain" data-p="89zg-ferrugal-dentro">/* ---------- V8.62 — FERRUGAL: GENTE NAS SALAS E OS TRÊS TURNOS ----------
+   Quem o quadro (88h) manda para a igreja, a guilda, a cantina ou a Casa do Turno some da rua
+   pela porta e está mesmo lá dentro: chega andando, risca o quadro, senta, come, levanta quando
+   o sino bate. É a mesma pessoa da rua, com a mesma memória; não há figurante.
+   Só trabalha com você na sala. Fica depois de 89r porque a pose sentada vem por cima de todas. */
+{
+  const C=V8.ferrugal,{SALAS,Z,em,campo}=C.salas,G=V8.GENTE,PI=Math.PI,hyp=Math.hypot,fy=ZONES[Z].fy;
+  /* [x, z, rumo, sentado, segundos] na medida da própria sala; rumo 0 olha para +z */
+  const RISCA=[.45,-3.3,PI,0,7],RISCA2=[1.3,-3.3,PI,0,9],riscando=a=>a===RISCA||a===RISCA2,LIVRO=[2.6,-1.75,PI-.35,0,9];
+  const PROPRIO={
+    cantina:{dulce:[[-3.95,-1.6,-PI/2,0,34],[3.2,-2.7,PI,0,16],[-3.1,-.1,PI/2,0,12]]},
+    turno:{agostinho:[[-1,-3.3,PI,0,38],LIVRO,[-.9,.6,PI,1,50]]},
+    igreja:{celina:[[-3.75,3.45,-PI/2,0,45],[-2.2,1.35,PI,1,70]],saturnino:[[1.9,-1.75,PI,1,999]],isaura:[[2.9,-3.3,PI,1,999]]},
+    guilda:{agostinho:[[0,3.95,PI,1,60],[-8,-3,PI,0,20]],brigida:[[-4.75,.35,PI/2,1,999]],nicolau:[[2.7,.2,PI/2,0,22],[2.4,3.95,PI,1,60]]}};
+  const LUGARES={
+    cantina:[[-1.18,.72,PI,1],[.98,-1.12,0,1],[.26,.72,PI,1],[-.46,-1.12,0,1],[1.7,.72,PI,1],[2.42,-1.12,0,1],[3.14,.72,PI,1],[-1.9,-1.12,0,1]],
+    turno:[[1.1,.6,PI,1],[-.5,-1,PI,1],[.7,-1,PI,1],[4.53,1.7,-PI/2,1],[4.53,.7,-PI/2,1]],
+    igreja:[[-2.2,-1.75,PI,1],[2.2,1.35,PI,1],[-3,-3.3,PI,1]],guilda:[[-2.4,3.95,PI,1],[1.2,3.95,PI,1],[4.75,.35,-PI/2,1]]};
+  const COME={cantina:1};
+  const naSala=(v,k)=>{const s=villagerSchedule(v),p=C.portaDe[k];return!!s&&s.mode==='recolhido'&&hyp(s.x-p.x,s.z-p.z)<1.5;};
+  /* ================= CAMINHO DENTRO DA SALA ================= */
+  const PS=.2,GR={};
+  const grade=k=>{if(GR[k])return GR[k];const s=SALAS[k],x0=s.c[0],z0=s.c[2],w=Math.ceil((s.c[1]-x0)/PS),h=Math.ceil((s.c[3]-z0)/PS),L=new Uint8Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++)if(campo.sd(s.u0-(z0+(j+.5)*PS),s.v0+x0+(i+.5)*PS)>=.27)L[j*w+i]=1;
+    /* só vale o chão que se alcança a partir da porta */
+    const A=new Uint8Array(w*h),q0=()=>{let b=-1,bd=9;for(let n=0;n<L.length;n++)if(L[n]){const d=hyp(x0+(n%w+.5)*PS-s.d[0],z0+((n/w|0)+.5)*PS-s.d[1]);if(d<bd){bd=d;b=n;}}return b;},Q=[q0()];if(Q[0]>=0)A[Q[0]]=1;
+    for(let n=0;n<Q.length;n++){const i=Q[n],a=i%w;for(const d of[1,-1,w,-w]){const j=i+d;if(j<0||j>=L.length||(d===1&&a===w-1)||(d===-1&&a===0)||!L[j]||A[j])continue;A[j]=1;Q.push(j);}}
+    return GR[k]={A,w,h,x0,z0,cel:n=>[x0+(n%w+.5)*PS,z0+((n/w|0)+.5)*PS]};};
+  const perto=(g,x,z)=>{let b=-1,bd=1e9;for(let n=0;n<g.A.length;n++)if(g.A[n]){const c=g.cel(n),d=(c[0]-x)**2+(c[1]-z)**2;if(d<bd){bd=d;b=n;}}return b;};
+  const rota=(k,x,z,a)=>{const g=grade(k),s=perto(g,x,z),f=perto(g,a[0],a[1]);if(s<0||f<0)return[a];const de=new Int32Array(g.A.length).fill(-2),Q=[f];de[f]=-1;
+    for(let n=0;n<Q.length&&de[s]===-2;n++){const i=Q[n],c=i%g.w;for(const d of[1,-1,g.w,-g.w]){const j=i+d;if(j<0||j>=g.A.length||(d===1&&c===g.w-1)||(d===-1&&c===0)||de[j]!==-2||!g.A[j])continue;de[j]=i;Q.push(j);}}
+    if(de[s]===-2)return[a];const L=[];for(let i=s;i>=0;i=de[i])L.push(i);
+    const reto=(p,q)=>{const[a0,b0]=g.cel(p),[a1,b1]=g.cel(q),n=Math.ceil(hyp(a1-a0,b1-b0)/.1);for(let i=1;i<n;i++){const X=Math.floor((a0+(a1-a0)*i/n-g.x0)/PS),Y=Math.floor((b0+(b1-b0)*i/n-g.z0)/PS);if(!g.A[Y*g.w+X])return false;}return true;};
+    const O=[];let i=0;while(i<L.length-1){let m=L.length-1;while(m>i+1&&!reto(L[i],L[m]))m--;O.push(g.cel(L[m]));i=m;}if(!O.length)O.push(g.cel(f));O.push(a);return O;};
+  /* ================= QUEM ESTÁ ================= */
+  const DEN=new Map();let atual=null,novo=true,rT=0;
+  const larga=v=>{DEN.delete(v);if(v.k&&v.k.tool)v.k.tool.visible=true;v.emCasa=null;v.sentaFer=0;const p=v.porta||C.portaDe[atual||'turno'];v.pos.set(p.x,0,p.z);v.g.visible=false;v.rt=null;if(v.mv)v.mv.t=0;};
+  const vaga=(k,v)=>{const oc=[...DEN.values()].map(q=>q.P[q.P.length-1]);return LUGARES[k].find(a=>!oc.includes(a))||LUGARES[k][LUGARES[k].length-1];};
+  const plano=(k,v)=>{const p=PROPRIO[k][v.p];if(p)return p;const a=vaga(k,v);return k==='turno'?[[...DEN.values()].some(q=>q.P[0]===RISCA&&!q.i&&!q.vai)?RISCA2:RISCA,a]:[a];};
+  const chegou=(v,k)=>{const P=plano(k,v),q={k,P,i:0,rot:null,vai:0,t:0,ph:Math.random()*9};
+    if(novo){q.i=riscando(P[0])?1:Math.floor(Math.random()*P.length);const a=P[q.i];q.x=a[0];q.z=a[1];q.yaw=a[2];q.rot=[];q.t=(a[4]||999)*Math.random();}
+    else{q.x=SALAS[k].d[0];q.z=SALAS[k].d[1];q.yaw=SALAS[k].y;}q.a=P[q.i];v.sentaFer=novo&&q.a[3]?1:0;DEN.set(v,q);};
+  for(const v of C.gente){const it=addInteract(Z,0,0,1.9,'Falar com '+v.name,()=>talkVillager(v),{cond:()=>DEN.has(v)&&!v.dead});Object.defineProperty(it,'label',{get:()=>'Falar com '+v.name});v.salaIt=it;}
+  const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);const k=player.zone===Z&&C.salas.obra?C.salas.sala():null;
+    if(k!==atual){for(const v of[...DEN.keys()])larga(v);atual=k;novo=true;rT=0;}if(!k)return;
+    const s=SALAS[k],[ox,oz]=em(s,0,0);
+    if((rT-=dt)<=0){rT=.5;for(const v of C.gente){if(v.dead)continue;const q=DEN.get(v),e=naSala(v,k);if(e&&!q){/* um por vez pela porta */if(novo||![...DEN.values()].some(o=>hyp(o.x-s.d[0],o.z-s.d[1])<1.1))chegou(v,k);}else if(q&&!!q.vai===e){q.vai=e?0:1;q.rot=null;}}novo=false;}
+    for(const[v,q]of[...DEN]){if(v.dead){larga(v);continue;}
+      /* dois para o mesmo ponto do quadro: o segundo vai para o ponto livre */
+      if(!q.i&&!q.vai&&riscando(q.P[0])){const usa=r=>{for(const[w,o]of DEN)if(w!==v&&!o.i&&!o.vai&&o.P[0]===r)return w;return null;},w=usa(q.P[0]),u=q.P[0]===RISCA?RISCA2:RISCA;if(w&&v.p>w.p&&!usa(u)){q.P=[u,q.P[1]];q.rot=null;}}
+      const conversa=V8.conversando===v&&dlgOpen;let a=q.P[q.i],an=false,alvo=a[2];
+      if(q.vai)a=[s.d[0],s.d[1],0,0];
+      else if(!q.rot||!q.rot.length){if(q.rot&&!conversa&&(q.t+=dt)>(a[4]||999)&&q.P.length>1){/* quem só veio riscar risca uma vez e senta */if(!(riscando(q.P[0])&&q.i===1)){q.i=(q.i+1)%q.P.length;q.t=0;q.rot=null;a=q.P[q.i];}}}
+      q.a=a;if(!q.rot)q.rot=rota(k,q.x,q.z,a);
+      const w=q.rot[0];if(w){const dx=w[0]-q.x,dz=w[1]-q.z,d=hyp(dx,dz),ult=q.rot.length===1;
+          if(d<.05){q.rot.shift();if(ult)q.t=0;}else if(!conversa){const pe=hyp(player.pos.x-ox-q.x-dx/d*.6,player.pos.z-oz-q.z-dz/d*.6);let livre=pe>.55;
+            for(const[o,p]of DEN)if(o!==v&&p.rot&&p.rot.length&&hyp(p.x-q.x-dx/d*.5,p.z-q.z-dz/d*.5)<.42&&v.p<o.p)livre=false;/* dois na mesma passagem: um espera */
+            if(livre||(q.pr=(q.pr||0)+dt)>3){const m=Math.min(d,1.15*dt);q.x+=dx/d*m;q.z+=dz/d*m;an=true;if(livre)q.pr=0;}}
+          alvo=ult&&d<.7&&a[3]?a[2]:Math.atan2(dx,dz);}
+      else if(q.vai){larga(v);continue;}
+      const senta=!!a[3]&&!q.rot.length&&!q.vai;v.sentaFer+=((senta?1:0)-v.sentaFer)*Math.min(1,dt*5);
+      if(!an&&!senta&&conversa)alvo=Math.atan2(player.pos.x-ox-q.x,player.pos.z-oz-q.z);
+      let da=alvo-q.yaw;da=Math.atan2(Math.sin(da),Math.cos(da));q.yaw+=clamp(da,-dt*5,dt*5);
+      v.schedMode='posto';v.parado=!an;v.comeFer=senta&&COME[k]?1:0;q.ph+=dt;v.faseFer=q.ph;
+      const g=v.g;g.rotation.order='XYZ';g.position.set(ox+q.x,fy,oz+q.z);g.rotation.set(0,q.yaw,0);v.pos.set(ox+q.x,0,oz+q.z);v.yaw=q.yaw;v.salaIt.x=v.pos.x;v.salaIt.z=v.pos.z;
+      v.emCasa=[g.position.x,fy,g.position.z,q.yaw];g.visible=true;if(v.k&&v.k.tool)v.k.tool.visible=false;}};
+  /* gente segura o passo */
+  {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone===Z&&pos===player.pos&&atual){const[ox,oz]=em(SALAS[atual],0,0);for(const q of DEN.values()){const dx=pos.x-ox-q.x,dz=pos.z-oz-q.z,d=hyp(dx,dz);if(d<r+.28&&d>.01){pos.x+=dx/d*(r+.28-d);pos.z+=dz/d*(r+.28-d);}}}};}
+  /* ================= SENTADO ================= */
+  /* a coxa pousa no assento (49 cm) e a canela cai reta; a mão descansa na mesa ou leva a colher */
+  const _e=new T3.Euler(),_q=new T3.Quaternion(),ASS=.575,gira=(o,x,y,z,w)=>{_q.setFromEuler(_e.set(x,y,z));o.quaternion.slerp(_q,w);};
+  const _pa=V8.poseAll;V8.poseAll=function(dt){_pa(dt);if(!atual)return;for(const v of DEN.keys()){const w=v.sentaFer||0,k=v.k,m=k&&k.m8;if(w<.01||!m||!k.J)continue;const J=k.J,es=v.g.scale.y,cx=-m.knee,cn=-m.ankle;
+      const sobe=clamp((ASS-(cn+.09)*es)/(cx*es),-.6,.6),co=-(PI/2-Math.asin(sobe)),t=v.faseFer,c=v.comeFer?Math.max(0,Math.sin(t*.9))**3:0;
+      v.g.position.y=fy+(ASS-(m.hips+m.leg[1])*es)*w;k.hips.position.set(0,m.hips,0);gira(k.hips,0,0,0,w);gira(k.torso,(v.comeFer?.16:.07)+c*.05,0,0,w);if(k.neck)gira(k.neck,(v.comeFer?.12:.02)-c*.1,Math.sin(t*.23)*.22,0,w);
+      for(const s of['L','R']){const l=s==='L'?-1:1;gira(k['leg'+s],co,l*-.08,0,w);gira(J['knee'+s],-co,0,0,w);if(J['ankle'+s])gira(J['ankle'+s],0,0,0,w);
+        const come=s==='R'?c:0;gira(k['arm'+s],-.52-come*.35,0,l*.1,w);gira(J['elbow'+s],-(v.comeFer?1.0:.75)-come*1.05,0,0,w);}}};
+  /* o véu preto dos lugares fechados fica pela metade: por inteiro ele apagava a luz das velas */
+  {const q=document.createElement('style');q.textContent='body.noFer #dark{opacity:.26!important}';document.head.appendChild(q);let on=false;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const d=player.zone===Z;if(d!==on)document.body.classList.toggle('noFer',on=d);};}
+  C.dentro={DEN,rota,grade,naSala,get atual(){return atual;}};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */

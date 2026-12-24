@@ -1,0 +1,45 @@
+{
+"antes": 800,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));window.w=ms=>new Promise(r=>setTimeout(r,ms));const Q=V8.nevoeiro.salas;if(!Q)return;const t0=performance.now();while(!V8.nevoeiroPronta&&performance.now()-t0<40000)await w(200);await Q.monta();setDayHour(11);window.tec=c=>{document.body.dispatchEvent(new KeyboardEvent('keydown',{code:c,key:c,bubbles:true}));document.body.dispatchEvent(new KeyboardEvent('keyup',{code:c,key:c,bubbles:true}));};window.usa=async(l,de)=>{const i=interactables.find(i=>i.label.startsWith(l)&&i.zone===player.zone&&(i.zone!=='vila'||Math.hypot(i.x+3980,i.z-350)<400)&&(!i.cond||i.cond()));if(!i)return l+': sem ponto';if(de){player.pos.x=i.x;player.pos.z=i.z;collide(player.pos,.55,player.zone);}const d=Math.hypot(player.pos.x-i.x,player.pos.z-i.z);if(d>i.r)return l+': longe '+d.toFixed(2);await calma();window.de_=player.zone===Q.Z?Q.sala():player.zone;i.fn();return 0;};window.calma=async()=>{const t=performance.now();while((transitioning||V8.abertura&&V8.abertura.on||document.getElementById('pas').classList.contains('on'))&&performance.now()-t<15000){tec('KeyE');await w(150);}await w(300);};window.passa=async()=>{const t=performance.now(),k=()=>player.zone===Q.Z?Q.sala():player.zone;while(k()===window.de_&&performance.now()-t<12000){if(document.getElementById('pas').classList.contains('on'))tec('KeyE');await w(120);}await calma();};await calma();window.R_=[];window.reg=(n,x)=>R_.push(n+':'+(typeof x==='string'?x:JSON.stringify(x)));window.pos=()=>{const k=Q.sala();if(player.zone!==Q.Z)return[player.zone,+(player.pos.x+4000).toFixed(1),+(player.pos.z-320).toFixed(1)];const a=Q.em(k,0,0);return[k,+(player.pos.x-a[0]).toFixed(2),+(player.pos.z-a[1]).toFixed(2),+(floorYAt(player.zone,player.pos.x,player.pos.z)+60).toFixed(2)];};window.anda=(x,z,n=400)=>{const k=Q.sala(),a=Q.em(k,x,z);let m=0;for(let i=0;i<n;i++){const dx=a[0]-player.pos.x,dz=a[1]-player.pos.z,l=Math.hypot(dx,dz);if(l<.12)return 0;const X=player.pos.x,Y=player.pos.z;player.pos.x+=dx/l*.09;player.pos.z+=dz/l*.09;collide(player.pos,.55,player.zone);if(Math.hypot(player.pos.x-X,player.pos.z-Y)<.004&&++m>12)break;}return pos();};",
+"t": 100
+},
+{
+"js": "const Q=V8.nevoeiro.salas;const l=[Q.adro,Q.largo,Q.portaria].map(p=>+V8.nevoeiro.sd(...p).toFixed(2));reg('livre fora',l);reg('igreja',await usa('Entrar na igreja',1));await passa();reg('dentro',pos());reg('nave',anda(0,-8.9));reg('cruz',anda(0,-6));reg('braço',anda(12.2,-4.1));reg('volta',anda(-7,-5));reg('ala',anda(-7,16));setDayHour(11);player.yaw=camYaw=Math.PI;await w(700);reg('veu',[...document.querySelectorAll('body *')].filter(e=>{const c=getComputedStyle(e),r=e.getBoundingClientRect();return r.width>innerWidth*.9&&r.height>innerHeight*.8&&c.display!=='none'&&c.visibility!=='hidden'&&+c.opacity>.01&&e.tagName!=='CANVAS'&&(c.backgroundImage!=='none'||c.boxShadow!=='none'||c.backgroundColor!=='rgba(0, 0, 0, 0)'||c.backdropFilter!=='none');}).map(e=>{const c=getComputedStyle(e);return e.id+'.'+e.className+' o'+(+c.opacity).toFixed(2)+' '+c.backgroundColor+' '+c.backgroundImage.slice(0,120)+' '+c.boxShadow.slice(0,60);}).concat('exp '+renderer.toneMappingExposure,'filtro '+getComputedStyle(renderer.domElement).filter,'fadiga '+(player.fatigue|0),'classe '+document.body.className));",
+"t": 60,
+"n": "te-igreja"
+},
+{
+"js": "anda(-7,15.4);anda(0,15.4);anda(0,-6);anda(0,-8.9);player.yaw=camYaw=Math.PI;await w(500);reg('livro',await usa('Ler: Livro dos Que',0));await w(600);",
+"t": 60,
+"n": "te-livro"
+},
+{
+"js": "const F=()=>(document.querySelector('#v8livro .p i')||{}).textContent,TL=V8.teclaLivro,VL=V8.livro;V8.teclaLivro=e=>{const r=TL(e);reg('tecla',[e.code,r,!!V8.pausa,e.isTrusted]);return r;};V8.livro=q=>{reg('reabre',new Error().stack.split('\\n').slice(1,5).join('<'));return VL(q);};reg('antes',F());tec('ArrowRight');await w(500);reg('seta',F());tec('KeyE');await w(500);reg('E',F());V8.teclaLivro=TL;V8.livro=VL;reg('folha',(document.querySelector('#v8livro .p i')||{}).textContent||'nada');reg('aberta',V8.tela()&&V8.tela().id);tec('Escape');await w(400);reg('fechou',!document.querySelector('#v8livro').classList.contains('open')&&!V8.pausa);reg('lidos',V8.lidos.size);anda(0,-6);anda(12.2,-4.1);reg('sobe',await usa('Subir ao scriptorium',0));await passa();reg('scr',pos());reg('corredor',anda(0,1.7));reg('mesa',anda(6.9,1.4));await w(500);",
+"t": 60,
+"n": "te-script"
+},
+{
+"js": "anda(11.5,0);reg('p/torre',await usa('Entrar na Torre',0));await passa();reg('torre',pos());reg('pé',anda(1.0,1.9));for(let i=0;i<9;i++){const g=Math.PI/2-.3+i*.22;anda(Math.cos(g)*.7,Math.sin(g)*.7,30);}const T=V8.nevoeiro.salas.T;window.gira=(n,s=1)=>{for(let i=0;i<n;i++){const k=V8.nevoeiro.salas.em('torre',0,0),a=Math.atan2(player.pos.z-k[1],player.pos.x-k[0])+s*.09;player.pos.x=k[0]+Math.cos(a)*.75;player.pos.z=k[1]+Math.sin(a)*.75;collide(player.pos,.55,player.zone);}};reg('escada',[T.esc,+T.t.toFixed(2),...pos()]);while(T.esc&&T.t<Math.PI*2-.05)gira(1);player.yaw=camYaw=Math.PI/2;await w(600);reg('alto',pos());",
+"t": 60,
+"n": "te-escada"
+},
+{
+"js": "const T=V8.nevoeiro.salas.T;reg('ponte',anda(0,3.5));reg('andar',[T.k,T.esc]);for(let i=1;i<=9;i++){const g=Math.PI/2+i*.23;anda(Math.cos(g)*3.5,Math.sin(g)*3.5,40);}reg('galeria',pos());player.yaw=camYaw=Math.PI/2;await w(600);",
+"t": 60,
+"n": "te-galeria"
+},
+{
+"js": "const T=V8.nevoeiro.salas.T;for(let i=9;i>=0;i--){const g=Math.PI/2+i*.23;anda(Math.cos(g)*3.5,Math.sin(g)*3.5,40);}anda(0,.8);reg('na escada',[T.esc,T.k,+T.t.toFixed(2)]);let n=0;while(T.esc&&T.t<Math.PI*4-.05&&n++<300)gira(1);reg('topo',pos());anda(0,3.5);reg('andar',[T.k,T.esc]);for(let i=1;i<=6;i++){const g=Math.PI/2+i*.26;anda(Math.cos(g)*3.6,Math.sin(g)*3.6,40);}player.yaw=camYaw=Math.PI;await w(300);reg('est',await usa('Procurar na estante: Salmoura',0));await w(600);",
+"t": 60,
+"n": "te-estante"
+},
+{
+"js": "tec('Escape');await w(300);const T=V8.nevoeiro.salas.T;for(let i=6;i>=0;i--){const g=Math.PI/2+i*.26;anda(Math.cos(g)*3.5,Math.sin(g)*3.5,40);}anda(0,.8);let n=0;while(T.esc&&n++<400)gira(1,-1);reg('desceu',[T.k,T.esc,n,...pos()]);anda(1.2,2.2);anda(0,3.9);reg('sai torre',await usa('Voltar ao',0));await passa();reg('scr',pos());anda(10,1.7);anda(0,1.7);anda(-10,1.7);anda(-11.9,0);reg('desce',await usa('Descer à igreja',0));await passa();reg('ig',pos());anda(4,-7);anda(0,-3);anda(0,12);reg('porta',anda(0,21.6));reg('sai',await usa('Sair para o adro',0));await passa();reg('fora',pos());await w(500);",
+"t": 60,
+"n": "te-adro",
+"v": "return R_.concat(__er.slice(0,3))"
+}
+]
+}

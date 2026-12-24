@@ -6,7 +6,7 @@
   const raiz=new THREE.Group();raiz.name='nevoeiro';raiz.userData.keep=true;raiz.position.set(OX,OY,OZ);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);N.obra=raiz;
   const folga=()=>new Promise(r=>setTimeout(r,0)),vn=(x,y,s)=>V8.noise(x+s*17.3,y+s*5.1);
   let sem=5;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;},r_=(a,b)=>a+(b-a)*R();
-  const U=FE.novoU(0),M={};N.U=U;
+  const U=FE.novoU(0),M={};N.U=U;N.M=M;
   const RUI=`float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
     float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}`;
   const embrulha=(m,k,tinta=[1,1,1],sat=1,tA,lis=1)=>{const v=m.onBeforeCompile;m.onBeforeCompile=s=>{v(s);if(tA)s.uniforms.tA={value:tA};s.fragmentShader=s.fragmentShader.replace('vA.y*.38','vA.y*.16').replace('diffuseColor.rgb=cc;',`cc=mix(vec3(.26,.245,.21)*(vA.x*2.),cc,${lis.toFixed(3)});cc=mix(vec3(dot(cc,vec3(.3,.55,.15))),cc,${sat.toFixed(3)})*vec3(${tinta.map(x=>x.toFixed(3))});diffuseColor.rgb=cc;`);};m.customProgramCacheKey=()=>'nev-'+k;m.name=k;return m;};

@@ -6,7 +6,7 @@
   const raiz=new THREE.Group();raiz.name='nevoeiro';raiz.userData.keep=true;raiz.position.set(OX,OY,OZ);raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);N.obra=raiz;
   const folga=()=>new Promise(r=>setTimeout(r,0)),vn=(x,y,s)=>V8.noise(x+s*17.3,y+s*5.1);
   let sem=5;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;},r_=(a,b)=>a+(b-a)*R();
-  const U=FE.novoU(0),M={};N.U=U;
+  const U=FE.novoU(0),M={};N.U=U;N.M=M;
 /*MATERIAIS*/
 /*RUIDO*/
 /*ARVORES*/

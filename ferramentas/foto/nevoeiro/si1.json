@@ -1,0 +1,21 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));onboarding.replay=true;beginGame();",
+"t": 9000
+},
+{
+"js": "try{endOnboarding()}catch(e){};transitioning=false;const w=ms=>new Promise(r=>setTimeout(r,ms));const t0=performance.now();while(Math.hypot(player.pos.x+3990,player.pos.z-290)>60&&performance.now()-t0<30000){teleport('vila',-3990,290,0,true);await w(400);}while(!V8.nevoeiroPronta&&!V8.nevoeiro.erro&&performance.now()-t0<30000)await w(200);window.__t=performance.now()-t0|0;",
+"t": 600,
+"n": "ns-passagem",
+"v": "return [__t,V8.nevoeiro.ms|0,V8.nevoeiro.erro||0,document.querySelector('#pas h1').textContent,document.querySelector('#pas h2').textContent.slice(0,50)]"
+},
+{
+"js": "const w=ms=>new Promise(r=>setTimeout(r,ms)),Q=V8.nevoeiro.salas;const calma=async()=>{const t=performance.now();while((transitioning||V8.abertura&&V8.abertura.on||document.getElementById('pas').classList.contains('on'))&&performance.now()-t<20000){dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE',key:'e'}));await w(200);}};await calma();await Q.monta();let t=performance.now();while(player.zone!==Q.Z&&performance.now()-t<15000){teleport(Q.Z,...Q.em('scriptorium',0,1.7),0);await w(500);await calma();}V8.livro('regra');await w(300);for(let i=0;i<3;i++){dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE',key:'e'}));await w(300);}await w(500);window.__sv=saveGame();await w(1000);",
+"t": 40,
+"n": "si-salva",
+"v": "const d=readSave();return [__sv,player.zone,d&&d.v8&&d.v8.lidos,d&&d.v8&&d.v8.quarto,document.getElementById('v8livro').className,__er.slice(0,3)]"
+}
+]
+}
