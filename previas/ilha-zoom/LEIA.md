@@ -18,15 +18,22 @@ Pedido de Felipe, 23/12/2026: mapa de relevo com biomas, em HTML, com a posiçã
 | Estradas, trilhas, rios, abrigos | traçados do jogo |
 | Ruínas | posição final que o jogo escolhe, não a do código |
 | Construções | colisão do jogo a cada 1,5 m; em Salmoura, passarelas e casas |
-| Vila do Nevoeiro e Descida do Ferro, em azul | lugar aprovado, ainda fora do jogo; `docs/VILA-MOSTEIRO.md` |
-| Lagoa da Revelação e a trilha até a portaria, em azul | lugar pedido por Felipe, ainda fora do jogo; `docs/COMECO-NO-VALE.md`, contorno por `extrair/lagoa.js` |
-| Hrafnvik | lugar previsto; não está no jogo |
-| Arredores e Masmorras (desligadas ao abrir) | planejados, das branches `arredores/ferrugal` e `masmorras/mapa` |
+| Vila do Nevoeiro e Descida do Ferro | planta da vila que está no jogo |
+| Charco dos Vazios e 14 lugares em volta de Ukhumar | posição no código do jogo (`16p-charco.js`, `16m-ukhumar-arredores.js`) |
+| 24 lugares em volta de Aldermere, 11 abrigos e 4 passos de serra | lista de lugares do próprio jogo |
+| Planta de Hrafnvik e das ruínas de Ukhumar | colisão do jogo, em 24/12 |
+| Lagoa da Revelação e a trilha até a portaria | lugar previsto, ainda fora do jogo; `docs/COMECO-NO-VALE.md` |
+| Previstos: 43 lugares da Europa esquecida | `previas/europa-esquecida/lugares.json`; nada disso está no jogo |
+| Masmorras (15) e Arredores (85) | previstos; os arredores aparecem de perto |
+
+**Preto está no jogo. Azul, roxo e marrom são previstos.** A lista à esquerda traz todos os lugares, por grupo.
 
 As árvores desenhadas de perto mostram a densidade da mata, não cada árvore do jogo. As alturas dos cumes vêm da grade de 15 m e podem ficar um pouco abaixo do pico.
 
 ## Mexer
 
 Edite `fonte.html` e rode `python3 montar.py`. Os dados estão em `dados.json`; os scripts que os tiraram do jogo estão em `extrair/`, na ordem dos números (1 a 5 rodam dentro do jogo, pelo modo de `ferramentas/foto/LEIA.md`).
+
+Para atualizar com o jogo de hoje: rode `extrair/roteiro.json` no jogo, guarde a saída e passe o arquivo a `extrair/8-atualiza.py`; depois, `montar.py`.
 
 O chão é desenhado pela placa de vídeo (WebGL 2). Sem ela, `mapa.html` usa o processador: fica grosso ao mover e afina ao parar. `mapa.html?sem-placa` força esse modo.

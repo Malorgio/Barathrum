@@ -3,16 +3,7 @@ Antes, com python3 previas/inimigos/servidor.py no ar, abrir /previas/inimigos/a
 Depois este programa e python3 build.py. Gera src/v8/88y1-cavaleiro-corpo.js e assets/cavaleiro/. A luta (88y2) é escrita à mão.
 O esqueleto e o material de base são os de Gundar (V8.gundar, em 88i3)."""
 import os, re, shutil
-le = lambda p: open(p, encoding='utf8').read()
-def troca(s, *pares):
-    for a, b in pares:
-        assert s.count(a) == 1, (s.count(a), a[:80]); s = s.replace(a, b)
-    return s
-def limpa(s):
-    s = re.sub(r'^import .*$', '', s, flags=re.M); s = re.sub(r'^Object\.assign\(ESC.*$', '', s, flags=re.M)
-    return re.sub(r'\bexport (?=const|let|class|function|async)', '', s)
-def meio(s, a, b): i = s.index(a); return s[i:s.index(b, i)]
-rec = lambda s: '\n'.join('    ' + l for l in s.strip().split('\n'))
+from cavaleiro_util import le, troca, limpa, meio, rec
 P = 'previas/inimigos/'
 sup = le(P + 'superficies.js'); sup = sup[sup.index('/* relevo pela tela'):]
 sup = troca(sup, ('const[aC,aN]=aco(),[sC,sN]=sarja(),[eC,eN]=elos(),t=', "const[aC,aN]=TX.aco,[sC,sN]=TX.sarja,[eC,eN]=TX.elos,t="),
