@@ -22,7 +22,7 @@ o += '''  /* o material de Gundar com a névoa do mundo aberto no lugar da névo
 o += escopo('S1', sup, 'const H=Math.hypot,PI=Math.PI;', 'materias')
 o += escopo('S2', cav, 'const q2=Math.SQRT1_2,PI=Math.PI,G=PI/180,H=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min;', 'ESCALA,OSSOS,INV,poseC')
 o += escopo('S3', capa, '', 'Capa,abas')
-o += escopo('S4', mov, '', 'GUARDA,PARADO,MOV,pose,passo,respira,soma,amostra')
+o += escopo('S4', mov, '', 'GUARDA,PARADO,MOV,pose,passo,respira,soma,amostra,mov,DE')
 o += '  V8.cavaleiro={...S1,...S2,...S3,...S4,Corpo,V,eul,mix,clamp,ss,desempacota:G0.desempacota,relogio:G0.U.t};\n}\n'
 assert 'export ' not in o and 'import ' not in o
 open('src/v8/88y1-cavaleiro-corpo.js', 'w', encoding='utf8').write(o)

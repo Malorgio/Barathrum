@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Prepara os corpos do Vazio: lê o MakeHuman (CC0) e as roupas da comunidade, põe tudo na pose de repouso do esqueleto do jogo
 e grava um arquivo cru que previas/inimigos/vazio/montar.html transforma em corpo pronto.
+uso (guardas do Destacamento): o mesmo, com a palavra guardas no lugar de PASTA_DOS_OSSOS
 uso: python3 -I ferramentas/vazio.py MAKEHUMAN/data PASTA_DAS_PECAS SAIDA.bin PASTA_DOS_OSSOS
    PASTA_DOS_OSSOS: ossos.json {arquivo:[nome,...]} e obj/*.obj do BodyParts3D 4.0 (CC BY 4.0)"""
 import json,math,re,struct,sys,glob,os
 D,R,OUT,BP=sys.argv[1:5]
+GUARDA=BP=='guardas'  # os dois do Destacamento: gente viva, sem ossos à mostra, as duas mãos fechadas
 q2=math.sqrt(.5)
 V=[];VT=[];G={};g=''
 for l in open(D+'/3dobjs/base.obj'):
@@ -27,6 +29,13 @@ def forma(L):
 M='macrodetails/'
 FORMAS={'velho':[(M+'caucasian-male-old',1),(M+'universal-male-old-minmuscle-minweight',1)],
         'soldado':[(M+'caucasian-male-young',1),(M+'universal-male-young-averagemuscle-minweight',1)]}
+if GUARDA:
+    par=lambda n,k:[(n%'l',k),(n%'r',k)]
+    FORMAS={'escudeiro':[(M+'caucasian-male-old',.45),(M+'caucasian-male-young',.55),(M+'universal-male-old-averagemuscle-averageweight',.45),(M+'universal-male-young-maxmuscle-averageweight',.55),
+          ('head/head-square',.65),('head/head-scale-horiz-incr',.35),('nose/nose-hump-incr',.7),('nose/nose-point-width-incr',.6),('nose/nose-flaring-incr',.4),('chin/chin-width-incr',.6),('chin/chin-prominent-incr',.35),('mouth/mouth-angles-down',.5),('eyebrows/eyebrows-trans-down',.55),('neck/neck-scale-horiz-incr',.5)]+par('cheek/%s-cheek-bones-incr',.4)+par('eyes/%s-eye-bag-incr',.6),
+        'lanceiro':[(M+'caucasian-male-young',1),(M+'universal-male-young-averagemuscle-minweight',1),
+          ('head/head-oval',.5),('head/head-rectangular',.4),('nose/nose-curve-convex',.5),('nose/nose-point-down',.35),('nose/nose-point-width-decr',.4),('chin/chin-triangle',.35),('chin/chin-height-incr',.3),('forehead/forehead-temple-decr',.3)]+par('cheek/%s-cheek-inner-decr',.5)+par('cheek/%s-cheek-volume-decr',.6)}
+    for f in FORMAS:FORMAS[f]=[x for x in FORMAS[f] if os.path.exists(f'{D}/targets/{x[0]}.target') or print('falta',x[0])]
 def nosso(b):
     s={'L':'E','R':'D'}.get(b[-1],'') if b[-2:-1]=='.' else ''
     n=b.split('.')[0]
@@ -93,13 +102,13 @@ def fazer(P,J):
         lm=math.sqrt(dot(sub(d1,pul),sub(d1,pul)))*esc
         mao=seg(pul,d1,larg,Mm,ad(Mm,dd,lm),th);TR['mao'+n]=mao
         # dedos: fecha em torno do cabo (D) ou em garra (E); eixo = polegar cruzado
-        v=[s*q2,q2,0];ax=cr(dd,[-x for x in v]);ang={'D':(62,88,48),'E':(16,30,26)}[n]
+        v=[s*q2,q2,0];ax=cr(dd,[-x for x in v]);ang={'D':(62,88,48),'E':(62,88,48) if GUARDA else (16,30,26)}[n]
         ded={}
         for k in range(2,6):
             js=[mao(h(f'finger{k}-{i}')) for i in(1,2,3)]
             ded[k]=(js,[a*math.pi/180*(1+(k-3)*.05) for a in ang])
         js=[mao(h(f'finger1-{i}')) for i in(1,2,3)]
-        tp=(38,18,34) if n=='D' else (14,10,20)
+        tp=(38,18,34) if n=='D' or GUARDA else (14,10,20)
         def dedo(p,b,js=js,ded=ded,tp=tp,ax=ax,dd=dd,s=s):
             k,i=int(b[6]),int(b[8]);o=[x[:] for x in (js if k==1 else ded[k][0])]
             a=[x*math.pi/180 for x in tp] if k==1 else ded[k][1];eixos=[ [x*-s for x in dd],ax,ax] if k==1 else [ax]*3
@@ -162,9 +171,10 @@ def mhclo(p):
     return A,sc,ob
 PECAS={'tunica':'rehmanpolanski_viking_tunic','bota':'punkduck_medieval_boots','capuz':'donitz_monk_robe_hood','capuzBaixo':'donitz_monk_robe_hood_down','saia':'toigo_long_full_skirt','calca':'toigo_wool_pants'}
 QUER={'velho':['tunica','capuzBaixo','calca'],'soldado':['tunica','bota','capuz','capuzBaixo','calca','saia']}
+if GUARDA:QUER={'escudeiro':['tunica','bota','capuz','calca'],'lanceiro':['tunica','bota','capuz','capuzBaixo','calca','saia']}
 for fn,L in FORMAS.items():
     P=forma(L);um,Q=fazer(P,marcos_mh(P))
-    if fn=='velho':
+    if fn=='velho' or GUARDA:
         grava('corpo:'+fn,Q,PES,G['body'],VT)
         for k in('helper-l-eye','helper-r-eye','helper-upper-teeth','helper-lower-teeth'):
             if k in G:grava(k[7:]+':'+fn,Q,[({OS.index('mandibula'):1} if 'lower' in k else {OS.index('cabeca'):1})]*len(P),G[k],VT)
@@ -177,6 +187,10 @@ for fn,L in FORMAS.items():
                 for n,z in PES[i].items():w[n]=w.get(n,0)+z*max(a,0)
             w=w or {0:1};X.append(um(p,w,{},0));PW.append(w)
         grava(k+':'+fn,X,PW,F,uv)
+def fecha():
+    h=json.dumps({'ossos':OS,'b':HD}).encode();h+=b' '*(-len(h)%4)
+    open(OUT,'wb').write(struct.pack('<I',len(h))+h+bytes(blob));print((len(h)+len(blob))>>10,'KB')
+if GUARDA:fecha();sys.exit()
 # ---------- ossos ----------
 B={}
 for k,v in json.load(open(BP+'/ossos.json')).items():
@@ -241,5 +255,4 @@ for n,L in B.items():
 for n,(P,F) in JT.items():
     if len(P)>65535:print('GRANDE',n,len(P))
     HD.append({'n':n,'P':poe('f',[x for p in P for x in p]),'I':poe('I',[x for t in F for x in t])});print(n,len(P),len(F),[[round(f(p[e] for p in P),2) for f in(min,max)] for e in range(3)])
-h=json.dumps({'ossos':OS,'b':HD}).encode();h+=b' '*(-len(h)%4)
-open(OUT,'wb').write(struct.pack('<I',len(h))+h+bytes(blob));print((len(h)+len(blob))>>10,'KB')
+fecha()

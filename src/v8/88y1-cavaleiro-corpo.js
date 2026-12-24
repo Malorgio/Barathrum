@@ -111,12 +111,11 @@
     const PARADO={bacia:[.015,.945,0],rb:[0,-4,1],lomba:[1,1,-1],peito:[2,1,0],nuca:[-1,2,0],cabeca:[4,4,0],vis:[0],
       peE:[.13,0,.06,14,0],peD:[-.13,0,-.05,-20,0],joelhoE:[0,0,0],joelhoD:[0,0,0],
       maoD:[-.38,.93,.10],lam:[-.16,-.93,.34],poloD:[-.8,-.3,-.6],maoE:[.37,.90,.10],face:[1,.05,.25],poloE:[.8,-.3,-.7]};
-    const CAN=Object.keys(GUARDA);
     /* chaves herdam da anterior: só se escreve o que muda */
     const mov=(base,ks)=>{let a=base;return ks.map(([t,d])=>{a={...a,...d};return[t,a];});};
     /* curva sem passar do ponto (cúbica monótona), canal por canal */
     const inclina=(K,i,c,j)=>{const n=K.length-1;if(i===0||i===n)return 0;const h0=K[i][0]-K[i-1][0],h1=K[i+1][0]-K[i][0],d0=(K[i][1][c][j]-K[i-1][1][c][j])/h0,d1=(K[i+1][1][c][j]-K[i][1][c][j])/h1;return d0*d1<=0?0:(h0+h1)*3/((2*h1+h0)/d0+(h1+2*h0)/d1);};
-    const amostra=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1],h=b-a,u=clamp((t-a)/h,0,1),u2=u*u,u3=u2*u,o={};for(const c of CAN)o[c]=A[c].map((v,j)=>(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*inclina(K,i,c,j)+(3*u2-2*u3)*B[c][j]+(u3-u2)*h*inclina(K,i+1,c,j));return o;};
+    const amostra=(K,t)=>{let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;const[a,A]=K[i],[b,B]=K[i+1],h=b-a,u=clamp((t-a)/h,0,1),u2=u*u,u3=u2*u,o={};for(const c in A)o[c]=A[c].map((v,j)=>(2*u3-3*u2+1)*v+(u3-2*u2+u)*h*inclina(K,i,c,j)+(3*u2-2*u3)*B[c][j]+(u3-u2)*h*inclina(K,i+1,c,j));return o;};
     const z=(p,d)=>[p[0],p[1],p[2]+d,...p.slice(3)],soma=(p,d)=>p.map((v,i)=>v+(d[i]||0));
     
     /* ---- golpes ---- */
@@ -226,6 +225,6 @@
       queda:{n:'Derrubado e levantar',dur:5.5,k:queda,golpe:.08,desloca:-.72,ref:['sVWERhTaOmY',22]},
       morte:{n:'Morte',dur:5.4,k:morte,golpe:.08,solta:{escudo:2.34,espada:3.02},ref:null}};
     const pose=(m,t)=>{const o=MOV[m];return o.f?o.f(t):amostra(o.k,min(t,o.k.at(-1)[0]));};
-    return{GUARDA,PARADO,MOV,pose,passo,respira,soma,amostra};})();
+    return{GUARDA,PARADO,MOV,pose,passo,respira,soma,amostra,mov,DE};})();
   V8.cavaleiro={...S1,...S2,...S3,...S4,Corpo,V,eul,mix,clamp,ss,desempacota:G0.desempacota,relogio:G0.U.t};
 }
