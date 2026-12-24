@@ -201,10 +201,26 @@ O assado sai do mesmo leitor que o jogo usa. Canais por vértice: `aA` = luz do 
 
 **Falta na prévia:** pedras da nave grandes, juntas do piso da nave claras demais; folhagem do cemitério clara; gente é só escala.
 
-**Montar no jogo, nesta ordem** (o jogo só troca quando tudo isto abrir junto):
+## Dentro do jogo, em montagem (23/12, 23h45)
 
-1. Módulo novo no molde de `ferramentas/nevoeiro-obra.js` e `ferramentas/nevoeiro.py`, com os materiais de `rua/foto.js` (o shader lê `aE` e `color`; montar a partir de `aA` e `aL` como na prova de `assar.html`).
-2. Chão: `P.chao` da planta no lugar do relevo só na praça e no adro; colisão de 10 a 20 cm tirada do assado, como na Vila do Nevoeiro.
-3. Desligar o desenho antigo: `88b-casas.js` (casas), `89-vila.js` (praça e borda), `89d-st-cuthbert.js` (igreja), e os 135 obstáculos do anel (`obstacles`, `CASAS_NOVAS` e `CASAS` em `game-source.html`).
-4. Interiores (`88f-vila-dentro.js`, `88fa`, `88fb`, `15b`) seguem a casa: mudar a posição na lista de casas e abrir a porta no assado.
-5. Seis moradores, 68 interações e `questTarget()`; depois saves e FPS.
+![Aldermere nova dentro do jogo](vila-nevoeiro-cidade/no-jogo.jpg)
+
+No branch `cidades/aldermere-no-jogo`, o jogo abre a cidade nova com `?aldermere=nova` (prova: `cena=13.9,13.2&hora=11&aldermere=nova`). Sem o parâmetro nada carrega e abre a vila antiga; conferido nos dois casos. **Não está na `main`.**
+
+Para refazer: assar (acima), `python3 ferramentas/aldermere.py` (gera `src/v8/89zh-aldermere.js` e `assets/aldermere-nova/`, que fica fora do git), `python3 build.py`. Num clone novo desse branch, rodar os dois últimos antes de abrir com o parâmetro.
+
+| Feito | Como |
+|---|---|
+| Desenho em três níveis | `ferramentas/aldermere-obra.js`, pelo leitor de Ferrugal |
+| Vila antiga some do desenho | por etiqueta: casas, vilaDentro, vila, stCuthbert, trigo, couve, arada, lama |
+| Chão, degrau e parede | grade de 20 cm e alturas de 1 m, do mesmo assado |
+
+Praça no jogo: 1,40 milhão de triângulos e 630 desenhos. A cidade leva 8 s para montar. Fotos em quatro pontos, com o personagem em pé no calçamento; **não andei pela cidade, nem entrei na igreja, nem medi FPS**.
+
+**Falta, nesta ordem:**
+
+1. Luz: calçamento e paredes escuros no jogo; cantarias claras demais; faixas pretas onde não há pedra.
+2. Portas que abrem e interiores: `88f-vila-dentro.js`, `88fa`, `88fb` e `15b` seguem a casa; mudar a posição na lista de casas (`CASAS`, `CASAS_NOVAS`) e abrir o vão no assado.
+3. Seis moradores dentro de parede, 68 interações, `questTarget()`, avisos de lugar (ainda dizem "sua cabana" e "a plantação" nos pontos antigos).
+4. Cripta e velas da igreja nova; entrar andando.
+5. Percurso a pé, saves, FPS; tirar o parâmetro e juntar na `main`.

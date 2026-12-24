@@ -1,0 +1,1 @@
+{"antes": 2500, "passos": [{"js": "return 0", "t": 300, "n": "sem", "v": "return JSON.stringify({nova:!!V8.aldermere,carregou:!!V8.aldermerePronta,tri:renderer.info.render.triangles,y:+player.pos.y.toFixed(2)})"}]}

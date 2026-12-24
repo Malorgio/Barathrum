@@ -35,7 +35,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Conferência das cópias (23/12, 23h):** todas as cópias do Mac foram comparadas com o GitHub. Tudo o que está pronto está na `main`; os sons de Ferrugal entraram às 23h10; fora dela só ficam os cinco branches de "Branches que ficaram de fora". Treze cópias antigas do Mac foram apagadas por ordem de Felipe em 23/12, depois de conferido que todo commit delas está na `main`. Para voltar a uma daquelas frentes, criar cópia nova a partir da `origin/main`.
 
-**Em andamento: Aldermere nova no jogo.** Branch `cidades/aldermere-no-jogo`. Feito: fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`). **Assada em 23/12, 23h33**: a praça caiu de 2,51 milhões para 961 mil triângulos (pacote de 25,7 MB, só no branch). Próximo passo: montar no jogo, em cinco passos escritos. Lista no fim de [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md), "Fase 3".
+**Em andamento: Aldermere nova no jogo.** Branch `cidades/aldermere-no-jogo`. Feito: fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`). **Assada em 23/12, 23h33**: a praça caiu de 2,51 milhões para 961 mil triângulos (pacote de 25,7 MB, só no branch). **Já abre dentro do jogo** nesse branch, com `?aldermere=nova`: desenho, chão e paredes; a `main` segue com a vila antiga. Próximo passo: luz, depois portas, moradores e missões. Lista no fim de [VILA-NEVOEIRO.md](VILA-NEVOEIRO.md), "Fase 3".
 
 **A outra conta do Claude neste Mac (comparada em 23/12, 23h30):** ela complementa este projeto, e tudo o que fez está no GitHub. São nove cópias, em três repositórios locais: Hrafnvik na ilha, arredores, arredores de Ukhumar, Europa esquecida, interiores de Aurelia, itens, lago, masmorras e Salmoura (canal do sino).
 
@@ -102,7 +102,7 @@ O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mund
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
-| – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada; falta montar no jogo, que ainda abre a vila antiga |
+| – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada e aberta no jogo em teste (branch); faltam luz, portas, moradores e missões, que ainda abre a vila antiga |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 60% | natação, noite estrelada, bíblia de cor; armas, escudos, armaduras e mãos já no jogo |
 | Arredores das cidades | 8 | 30% | Ukhumar no jogo; Aurelia, Aldermere, Ferrugal e Salmoura em prévia |
