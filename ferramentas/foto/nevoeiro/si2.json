@@ -1,0 +1,11 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));const m=document.querySelector('#tt .menu .i');window.__m=m.textContent;m.click();const t0=performance.now(),z=q=>new Promise(r=>setTimeout(r,q));await z(2500);while(document.getElementById('pas').classList.contains('on')&&performance.now()-t0<60000){dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE',key:'e'}));await z(100);}window.__ms=performance.now()-t0|0;await z(2500);",
+"t": 500,
+"n": "si-continua",
+"v": "return JSON.stringify({m:__m,z:player.zone,sala:V8.nevoeiro.salas.sala(),ms:__ms,lidos:[...V8.lidos],obra:!!V8.nevoeiro.salas.obra,er:__er.slice(0,3)})"
+}
+]
+}

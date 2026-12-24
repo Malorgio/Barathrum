@@ -74,7 +74,7 @@ Com a máquina ocupada (carga 15 a 25) tudo cai junto: a câmara fez 6 a 19 e a 
 
 **Entre as duas, os 30 FPS não se mantiveram.** Das 17h57 às 18h01, a 864×540, a versão antiga e a juntada foram medidas em sequência, na mesma vez da fila: na cena, 25 e 25; na luta, 23 e 24. A primeira cena depois de abrir o jogo fez 15 a 17, com um engasgo de 0,4 a 0,5 s. A junção, portanto, não pesou. Às 18h08, já com roupas e armas novas, a primeira cena fez 19 e a segunda 36. A queda daquela meia hora foi do Mac, não do jogo, mas a causa não foi achada: não havia outro jogo aberto pela fila nem aviso de calor. Uma das rodadas antigas fez 28 a 29.
 
-### Engasgo e câmera, 23/12, 20h às 21h (só na branch `combate/chefes`)
+### Engasgo e câmera, 23/12, 20h às 21h (na `main` desde 23/12, à noite, por ordem de Felipe)
 
 **Engasgo da primeira cena: a causa era a vila.** Medido quadro a quadro com o jogo recém-aberto. Quando a câmera da cena virava para o oeste, o jogo desenhava a vila inteira, a 1.700 m, atrás da parede, e a placa preparava ali 24 programas que nunca tinha usado. A escora, que era a suspeita, pesava bem menos: 2 programas e um quadro de 96 a 129 ms no baque, antes da cena. Conserto: dentro da câmara o alcance da câmera é de 60 m (volta a 1.900 na saída, conferido na vila), e tudo o que é da câmara, com a escora, passa uma vez pela placa com a tela de passagem fechada.
 
@@ -104,6 +104,8 @@ O que sobra na primeira cena não tem programa novo nenhum: o pior quadro é qua
 
 **Morte do jogador por golpe dele**, modo imortal desligado, perfil de teste, vida posta em 12: três vezes, por `tres`, `turno` e `prende`, cada uma com um golpe só. O golpe foi escolhido por ele. O corpo ficou no quadro.
 
+**Conferido na versão que foi para a `main`** (21h13, com Salmoura e os interiores da Vila do Nevoeiro): abre sem erro, golpe crítico tira 250, câmera fora da parede e jogador no quadro nas posições lidas, luta a 41 e 45 FPS. Numa rodada dois minutos antes a luta deu 27 FPS, medida logo na entrada.
+
 Fotos em `no-jogo/`: `9-camera-parede-antes.jpg`, `10-camera-parede-depois.jpg` (mesma posição), `11-camera-morte-antes.jpg`, `12-camera-morte-depois.jpg` (posições diferentes). Não provado: uma pessoa jogando com a câmera nova, controle, primeira pessoa e mira de arco na câmara.
 
 
@@ -112,6 +114,8 @@ Fotos em `no-jogo/`: `9-camera-parede-antes.jpg`, `10-camera-parede-depois.jpg` 
 **Não provado:** o golpe com uma pessoa jogando, nas fases 2 e 3, e a postura quebrada só por golpes. As fotos 5 a 8 de `no-jogo/` são destas rodadas; o "GOD" no canto é o modo de teste. Na carcaça, a escora fica clara demais depois que a brasa apaga.
 
 ## O que falta ou está abaixo do padrão
+
+- **Queda de postura que às vezes não acontece** (achado em 23/12, 21h; já existia antes da câmera nova). Posta por código, ela falhou em 3 de 8 vezes: ele seguiu atacando e a escora não caiu. Depois do agarrão ela atrasa de 0,6 a 0,9 s, porque a luta a ignora enquanto o último golpe for o agarrão; as falhas completas ainda não têm causa provada.
 
 - **Sem trilha e sem goteira gravada.** Depende de Felipe autorizar cada som. Os outros sons são os que o jogo já tinha.
 - **Bloqueio e esquiva** têm regra no código, mas não foram provados com alguém jogando. O equilíbrio (dano, vida, tempo) também não.

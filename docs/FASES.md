@@ -21,13 +21,13 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Roupa dos povos | 1 feita (sete pranchas); 2 com Alder, Aûre, Rugl, Ukhùr e Salmoura no jogo, na `main` | vestir Derradeira e Hrafir |
 | Aldermere | 2, Rua do Sal; **no jogo ainda é a vila antiga** | Felipe aprovar o trecho; depois a vila inteira |
-| Vila do Nevoeiro e mosteiro | 1 a 3: exterior no jogo desde 23/12 | fase 4: interiores, livros, gente e noite |
+| Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12 | gente, rotina, som, ponto no mapa |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12 | encaixe, junto com a vila (fase 5 do lago) |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 4, em andamento; cidade, mina e quatro interiores no jogo | gente nas salas, turnos, auditoria |
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
-| Salmoura | no jogo; faltam maré e auditoria | farol baixo ou alto; uma capela ou duas |
+| Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia, Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
@@ -88,14 +88,14 @@ Todas seguem as mesmas cinco fases: 1. concept e planta; 2. trecho de prova; 3. 
 Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem dentro de volumes novos.
 
 ### Vila do Nevoeiro e mosteiro dos escribas
-[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · exterior no jogo desde 23/12
+[VILA-MOSTEIRO.md](VILA-MOSTEIRO.md) · `previas/nevoeiro-mosteiro/` · exterior e interiores no jogo desde 23/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | **Feita em 23/12, no jogo.** Medidas e arquivos em `VILA-MOSTEIRO.md`, "No jogo" |
-| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | Por fazer |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Falta conferir torre, teclas do livro e salvar lá dentro; depois, gente e rotina |
 | 5 | Auditoria | Por fazer |
 
 ### Lagoa da Revelação, começo do jogo
@@ -168,8 +168,8 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 | 1 | Canais, palafitas, mercado, salinas, farol | Aprovada em 22/12 |
 | 2 | Canal do Sino: passarela, ponte, casa e barco | Aprovada em 22/12 |
 | 3 | Cidade inteira: canais, mercado, armazéns, capela e farol | Aprovada em 22/12; branch `cidades/salmoura-lacustre` |
-| 4 | Interiores, maré, noite e som do lugar (gente fica para depois) | Aprovada em 22/12 e no jogo em 23/12; 28 a 37 ms por quadro; sons ligados em 23/12; falta a maré |
-| 5 | Auditoria | Por fazer |
+| 4 | Interiores, maré, noite e som do lugar (gente fica para depois) | Aprovada em 22/12 e no jogo em 23/12; 28 a 37 ms por quadro; sons e maré ligados em 23/12 |
+| 5 | Auditoria | Imagem e colisão feitas em 23/12; falta medir e aliviar o quadro com o Mac livre |
 
 Perguntas: farol baixo ou alto? Uma capela ou duas?
 
@@ -287,7 +287,7 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 |---|---|---|
 | 1 | Leitura do combate atual, fichas dos treze chefes, 113 golpes com tempos, desenho de escala | Feita em 23/12 |
 | 2 | Prévia de um chefe só: Gundar, o Capataz (Ferrugal), modelo, esqueleto e cinco imagens. Refeita em 23/12 a pedido dele: bruto acorrentado, martelo de guerra, armadura-fornalha, câmara esquecida com goteira | **Aprovada por Felipe em 23/12** |
-| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasgava meio segundo, porque o jogo desenhava a vila atrás da parede: na branch `combate/chefes` o pior quadro caiu de 415–445 para 52–104 ms, e a câmera junto à parede mantém o jogador no quadro (**ainda não na `main`**); não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
+| 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasgava meio segundo, porque o jogo desenhava a vila atrás da parede: com o conserto, o pior quadro caiu de 415–445 para 52–104 ms, e a câmera junto à parede mantém o jogador no quadro (na `main` desde 23/12, à noite); não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |
 

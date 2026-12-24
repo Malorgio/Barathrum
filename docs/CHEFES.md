@@ -426,7 +426,7 @@ Peixe de fundo velho como a cidade: cabeça chata de bagre, corpo de enguia, qua
 
 **Arena depois.** Dois vãos de passarela, um guindaste, um barco no telhado da banca.
 
-**Corpo no mundo.** Nado em S; no seco, barriga apoiada e patas que empurram. Água de nível próprio: hoje falta (a maré ainda não está no jogo). **Física secundária:** Barbas de oito elos, redes, crosta que cai em placas.
+**Corpo no mundo.** Nado em S; no seco, barriga apoiada e patas que empurram. Água de nível próprio: hoje falta (a maré de 25 cm já está no jogo; a de 1,1 m da luta não). **Física secundária:** Barbas de oito elos, redes, crosta que cai em placas.
 
 **Som de leitura.** Bolha, madeira que estala, silêncio dos patos. **Trilha.** Canto de trabalho dos salineiros, lento e em tom errado; casco batido, corda que range.
 

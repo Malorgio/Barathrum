@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 17h45. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 23/12/2026, 20h50. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -16,7 +16,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
-1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12** (exterior e mosteiro); faltam interiores, livros e gente ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo"). Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
+1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). **Primeiro, rodar o que ficou sem conferir** nos interiores: caracol da torre, folhas pelas teclas, salvar e Continuar lá dentro (lista em "Portas adentro"). Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
 2. **Hrafnvik:** gente, rotina, noite e portas da prévia para o jogo, e pôr a cidade na lista de lugares (`PLACES`), porque ainda não há viagem nem marca no mapa para ela ([HRAFNVIK.md](HRAFNVIK.md)). Vazia, faz 33 ms de média no M1, no limite da meta.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
@@ -28,7 +28,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 | Frente | Branch de trabalho | Estado em 23/12, 17h |
 |---|---|---|
-| Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Na branch, ainda fora da `main`: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
+| Gundar, primeiro chefe | `combate/chefes` | na `main` desde 23/12, golpe crítico provado; **espera Felipe jogar e aprovar o chefe.** Também na `main`, por ordem dele: conserto do engasgo da primeira cena e câmera nova junto à parede (`src/v8/88i7-gundar-camera.js`), medidos em `previas/chefes/LEIA.md`. Não começar outro chefe sem prévia e o sim dele |
 
 **O que não vai pelo GitHub, e só Felipe pode levar:** `PEDIDOS-DE-FELIPE.md` e os `PEDIDO-*.md`, que não podem ir para o repositório público, e a cópia dos saves. Peça esses arquivos a ele.
 
@@ -63,7 +63,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Frente | O que decidir | Onde ver |
 |---|---|---|
 | Aldermere | o trecho da Rua do Sal, fase 2 (a planta está aprovada). **No jogo ainda é a vila antiga** | `VILA-NEVOEIRO.md`, `previas/vila-nevoeiro/rua/` |
-| Vila do Nevoeiro e mosteiro | nada: o exterior está no jogo desde 23/12; a próxima fase são os interiores e os livros | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
+| Vila do Nevoeiro e mosteiro | nada: exterior, interiores e livros estão no jogo desde 23/12; falta gente, rotina e som | `VILA-MOSTEIRO.md`, `previas/nevoeiro-mosteiro/no-jogo/` |
 | Começo no Vale Afogado | as primeiras missões e o encontro das duas aberturas | `COMECO-NO-VALE.md`, `previas/lagoa-no-vale/` |
 | Chefes | **jogar contra Gundar, que já está na `main`, e dizer se aprova o chefe no jogo (juntar não foi aprovar); autorizar, um a um, a busca de sons (goteira, corrente, ferro, trilha). A prévia dele foi aprovada em 23/12. Para os outros doze a aprovação automática não vale: cada um exige prévia e o sim de Felipe** | `CHEFES.md`, `previas/chefes/LEIA.md`, `previas/chefes/no-jogo/` |
 | Europa esquecida | aprovar, corrigir ou cortar cada prévia da primeira leva; nada entra no jogo antes disso | `EUROPA-ESQUECIDA.md`, `previas/europa-esquecida/` |
@@ -89,7 +89,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 | – Ferrugal | | 80% | turnos, auditoria |
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
-| – Salmoura | | 80% | maré, noite, auditoria |
+| – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 65% | no jogo, na `main`; no limite dos 33 ms vazia; sem gente |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
@@ -105,8 +105,8 @@ Tudo está na `main`, mas nem tudo aparece jogando.
 
 | No jogo | Só em prévia |
 |---|---|
-| Gundar e a Câmara Esquecida (`src/v8/88i3` a `88i6`), **na `main` desde 23/12, a pedido de Felipe. Juntar não é aprovar: ele ainda não aprovou o chefe jogando.** Golpe crítico provado; o que falta está em `previas/chefes/LEIA.md` | Os outros doze chefes: só ficha (`CHEFES.md`) |
-| Ilha, estradas, ponte da Caldeira; exterior da Vila do Nevoeiro e do mosteiro | Interiores da Vila do Nevoeiro: ainda nem em prévia |
+| Gundar e a Câmara Esquecida (`src/v8/88i3` a `88i7`), **na `main` desde 23/12, a pedido de Felipe. Juntar não é aprovar: ele ainda não aprovou o chefe jogando.** Golpe crítico provado; o que falta está em `previas/chefes/LEIA.md` | Os outros doze chefes: só ficha (`CHEFES.md`) |
+| Ilha, estradas, ponte da Caldeira; Vila do Nevoeiro e mosteiro, com igreja, scriptorium, Torre dos Livros, estalagem e os 22 livros | |
 | Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik | Aldermere nova, só a Rua do Sal (`previas/vila-nevoeiro/`); **no jogo é a antiga** |
 | Telas, abertura com o lago, afogamento | Começo no Vale Afogado (`previas/lagoa-no-vale/`) e Lago da Revelação em 3D (`previas/lago-da-revelacao/`) |
 | Interiores de Aurelia; arredores de Ukhumar; roupas de cinco povos, armas, seis escudos, 26 armaduras | Arredores de Aurelia, Aldermere, Ferrugal e Salmoura (`previas/arredores-*/`) |
@@ -253,4 +253,9 @@ A cidade aprovada entrou no lugar da antiga. A antiga saiu inteira.
 - **Sons (23/12):** água no píer, corda de amarra e sino de boia tocam no lugar certo e calam longe da cidade; abafam dentro de casa. O remo carrega, mas não foi visto disparando no teste. Níveis ainda não ouvidos por ninguém. Todas as rotas dos moradores passam.
 - **23/12, meio-dia:** lampiões mais fortes e alaranjados; a câmera ignora esteio e balança; os 40 barcos balançam na placa de vídeo; a luta da capela foi testada do começo ao fim (surge, três fases, morre) e a câmera de lá foi baixada para não bater na viga, sem nova foto. Com a `main` nova, na bateria e em uso: 32 ms de dia no canal, 42 às 19h30 na praça (antes 65) e 42 na chegada à noite.
 - **O que pesava:** ruído calculado por pixel (virou tabela 3D) e tábua pintada sobre tábua (agora a profundidade é desenhada antes).
-- **Falta:** a caravana e o barco do rio chegando; maré; remar; repetir os quadros com o Mac livre.
+- **Maré (23/12, noite; `88c3-salmoura-mare.js`):** 25 cm para cima e para baixo, só pela hora: sobe das 5h às 9h, cheia até as 15h, desce até as 19h. É a mesma hora que o barqueiro usa em `89h`. Água do lago, 40 barcos e som do píer acompanham. Testado no jogo às 12h e às 22h: as 40 portas continuam secas; na cheia só a Tábua que Afunda fica debaixo d'água.
+- **Auditoria, primeira passada (23/12, noite):** água do lago refeita (onda em três tamanhos e reflexo de lampião); janela acesa voltou a ser âmbar, com caixilho de longe, e as casas apagadas voltaram a ficar apagadas; de dia a janela dá luz por dentro; a rede deixou de tapar o que está atrás. Fotos em `previas/salmoura/no-jogo/`. As tigelas viradas da Casa do Caldo são de propósito.
+- **Quadro com a água nova, na tomada e com o Mac em uso, 1920×1080:** três pares alternados na chegada, medianas de 39 a 53 ms de dia (água antiga: 38 a 51) e 31 a 36 à noite (antiga: 30 a 34). A diferença some no ruído; o quadro de dia está acima dos 33 ms.
+- **Auditoria, segunda passada (23/12, noite):** casa à noite com luz laranja que cai nos cantos e alcança as pessoas; capela clareada (as velinhas do altar tomavam a vez dos lampiões na lista de seis luzes); salmoura nos tanques, em três tons, que tinha ficado só na prévia. Farol, armazém B por dentro e armazéns por fora vistos, sem defeito. No jogo, 19 de 19 portas passadas a pé (a Capela Afogada não entra nesse teste).
+- **Quadro, 1920×1080, com outra sessão usando o Mac:** salina às 11h, 34 a 37 ms sem a salmoura e 31 a 38 com ela. Casa do Caldo às 21h: 46 a 48 ms numa medida calma; em pares contra a versão anterior, as duas foram de 46 a 97 ms, sem diferença clara. **Casa à noite está acima dos 33 ms e precisa de medida com o Mac livre.**
+- **Falta:** a caravana e o barco do rio chegando; remar; a água da canaleta da salina; aliviar o quadro de dia na chegada e dentro de casa à noite.

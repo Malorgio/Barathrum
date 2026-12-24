@@ -71,7 +71,7 @@ sistemas:{
     {de:'salmoura',para:'vila',horas:8,base:9,ativo:true},
     {de:'salmoura',para:'derradeira',horas:11,base:16,ativo:false},
     {de:'salmoura',para:'aurelia',horas:14,base:24,ativo:false}];
-  const mare=()=>{const h=dayCycle.hour;return h>=5&&h<9?'subindo':h>=15&&h<19?'descendo':'parada';};
+  /* 88c3 põe a água de Salmoura na altura desta mesma hora */const mare=()=>V8.salmoura&&V8.salmoura.mare?V8.salmoura.mare.diz(dayCycle.hour):'parada';
   const barcoAqui=lado=>mare()!=='parada'&&((gameDay%2===0)===(lado==='vila'));
   const freteBarco=r=>r.base+Math.ceil((typeof carryWeight==='function'?carryWeight():0)*.6);
   const viajaBarco=r=>{const f=freteBarco(r);if(player.coins<f){showDialogue('O barqueiro','São '+f+' cobres. O rio não fia.');return;}
