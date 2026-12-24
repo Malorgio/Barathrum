@@ -96,7 +96,7 @@ Antes de entrar no jogo: mover ou refazer 6 moradores e 68 interações que caem
 | 1 | Lugar no mapa, planta da vila e do mosteiro, corte, quatro enquadramentos, lista de livros | **Aprovada em 23/12:** o ponto no mapa e a alcunha de Aldermere, "a das Torres" |
 | 2 | Exterior da igreja, das alas e da vila, em prévia com fotos | Feita em 23/12 |
 | 3 | Reduzir por quadra, abrir a Descida do Ferro e o terraço no relevo, pôr no jogo | **Feita em 23/12, no jogo.** Medidas e arquivos em `VILA-MOSTEIRO.md`, "No jogo" |
-| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Interiores conferidos; falta gente e rotina |
+| 4 | Interiores: igreja, scriptorium, biblioteca, estalagem; livros legíveis; gente e noite | **Em andamento.** Interiores, livros, cama e sopa no jogo em 23/12, com luz pela hora. Interiores conferidos; o congelamento ao carregar a vila foi reduzido em 24/12; falta gente e rotina |
 | 5 | Auditoria | Por fazer |
 
 ### Lagoa da Revelação, começo do jogo
@@ -240,7 +240,7 @@ Por fazer: mãos, armas, escudos, tocha e ferramentas; itens e móveis; estrada,
 | 1 | Auditoria de tudo o que existe | Feita em 22/12 |
 | 2 | Concept de armas, escudos, roupas, consumíveis, miscelânea e únicos | 30 pranchas em `previas/itens/folhas/`, com a modelagem refeita em 23/12; **espera Felipe** |
 | 3 | Ficha completa, quatro estados de desgaste, versão de cada cidade | Desgaste começado em espada, machado e adaga; o resto por fazer |
-| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Armas, escudos e armaduras no jogo em 23/12, na `main`, com o retrato da mochila; 48 dos 63 consumíveis, 95 dos 100 diversos e roupas em camadas em 24/12; falta medir no M1 |
+| 4 | Modelo para o jogo, retrato da mochila e medida no M1, uma categoria por vez, começando pelas armas | Armas, escudos e armaduras no jogo em 23/12, na `main`, com o retrato da mochila; 51 dos 63 consumíveis, 95 dos 100 diversos e roupas em camadas em 24/12; falta medir no M1 |
 | 5 | Sons, animações, economia e saque real | Por fazer; depende da recriação total |
 
 ## 11. Gente
@@ -254,7 +254,7 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 | Pedido | Documento | Próximo passo |
 |---|---|---|
 | Roupa dos povos | [ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md) | os sete povos no jogo; fase 3 feita em 24/12, menos montar e nadar; a 4 quase fechada em 24/12, falta medir o peso |
-| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; fichas de todos os itens em 24/12, com os cinco únicos ([ITENS-UNICOS.md](ITENS-UNICOS.md)); consumíveis (48 de 63), diversos (95 de 100) e roupas em camadas no jogo em 24/12; quatro dos cinco únicos e o escudo como item em 24/12; faltam a adaga e o equilíbrio |
+| Armas e itens | [ITENS-REDESIGN.md](ITENS-REDESIGN.md) | tabela, armas, escudos e armaduras no jogo em 23/12 (na `main`), com o golpe de duas mãos refeito; fichas de todos os itens em 24/12, com os cinco únicos ([ITENS-UNICOS.md](ITENS-UNICOS.md)); consumíveis (51 de 63), diversos (95 de 100) e roupas em camadas no jogo em 24/12; quatro dos cinco únicos e o escudo como item em 24/12; faltam a adaga e o equilíbrio |
 
 ## 12. Roteiro, botânica e luta
 

@@ -72845,6 +72845,29 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!=='vila'||V8.submerso)return;let m=0;for(const f of FO)if(f!==praca)m=Math.max(m,f.k*(1-hyp(player.pos.x-f.x,player.pos.z-f.z)/13));if(m>0)L.g.gain.setTargetAtTime(m*.42,audioCtx.currentTime,.5);};
 }
 </script>
+<script type="text/plain" data-p="87-fotos">/* ---------- V8.87 — A OBRA SOBE AOS POUCOS ----------
+   compileAsync prepara todos os materiais de uma vez, o que prende o jogo; e não envia as texturas, que então sobem todas à placa
+   no primeiro quadro em que a cidade aparece, o que o congela. V8.aquece faz as duas coisas quadro a quadro: chamar no lugar do
+   compileAsync, com tudo já na raiz, e antes de raiz.visible=true. */
+{
+  const quadro=()=>new Promise(r=>{const t=setTimeout(r,250);requestAnimationFrame(()=>{clearTimeout(t);r();});});/* com a janela escondida não há quadro: o relógio garante o fim */
+  /* as fotos soltas do material e as que onBeforeCompile pôs nos uniformes */
+  const fotosDe=raiz=>{const P=renderer.properties,ms=new Set(),L=new Set(),poe=x=>{if(Array.isArray(x))x.forEach(poe);else if(x&&x.isTexture&&!x.isRenderTargetTexture&&!x.isVideoTexture&&x.version>0&&x.image&&P.get(x).__version!==x.version)L.add(x);};
+    raiz.traverse(o=>{if(o.material)for(const m of[].concat(o.material))ms.add(m);});
+    for(const m of ms){for(const k in m)poe(m[k]);for(const u of[P.get(m).uniforms,m.uniforms])if(u)for(const k in u)u[k]&&poe(u[k].value);}return[...L];};
+  /* um exemplar de cada programa: o mesmo material muda de programa se a malha é instanciada, tem cor por vértice com alfa ou tangente */
+  const exemplares=raiz=>{const V=new Map();raiz.traverse(o=>{if(!o.material)return;const a=o.geometry&&o.geometry.attributes||{},k=[o.isInstancedMesh?1:0,o.instanceColor?1:0,o.isSkinnedMesh?1:0,a.color?a.color.itemSize:0,a.tangent?1:0].join();
+      for(const m of[].concat(o.material)){const c=m.uuid+k;if(!V.has(c))V.set(c,o);}});return new Set(V.values());};
+  V8.aquece=async raiz=>{const t0=performance.now();let n=0;for(const o of exemplares(raiz)){await quadro();try{renderer.compile(o,camera,scene);}catch(e){}n++;}
+    await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz)];};
+  /* no máximo duas por quadro; a segunda só se a primeira foi leve */
+  V8.sobeFotos=async raiz=>{const L=fotosDe(raiz),t0=performance.now();let pior=0;
+    for(let i=0;i<L.length;){await quadro();const a=performance.now();let d=0;for(let n=0;n<2&&i<L.length&&d<6;n++){try{renderer.initTexture(L[i]);}catch(e){console.warn('foto',e);}i++;d=performance.now()-a;}pior=Math.max(pior,d);}
+    return[L.length,performance.now()-t0|0,+pior.toFixed(1)];};
+  /* Mostrar a obra de uma vez é de propósito (medido em 24/12/2026): a placa prepara os materiais do primeiro desenho em paralelo.
+     Em fatias de peças, ou um material por quadro, vários quadros seguidos travam e a soma piora. */
+}
+</script>
 <script type="text/plain" data-p="88-casa">/* ---------- V8.11 — A CASA DA VIÚVA ----------
    Primeira casa feita no próprio lugar: a parede tem espessura, a porta tem
    dobradiça e quem entra não passa por tela preta. É a régua das outras. */
@@ -77826,7 +77849,7 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   N.monta=()=>{if(fase)return N.pronta;fase=1;return N.pronta=(async()=>{const t0=performance.now(),[A,F]=await Promise.all([__pacote('nevoeiro'),__pacote('ferrugal-fotos')]);
       N.grade(await desgz(A.grade));await FE.fotos(F);await materiais(A);const q=await FE.abre(A.obra,M,raiz);for(const o of q.L){const l=o.userData.lod;if(l!==1&&l!==2)o.visible=false;o.castShadow=o.castShadow||l===1;if(l===3)o.castShadow=false;}
       await chao(await desgz(A.chao));arvores();const ms=[];raiz.traverse(o=>o.isMesh&&ms.push(o.material));ruidoLeve(ms);for(const m in M)M[m].userData.v8a=true;
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}O=q;raiz.visible=true;detalhe(lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position));N.ms=performance.now()-t0;V8.nevoeiroPronta=1;})().catch(e=>{console.error('Nevoeiro',e);N.erro=String(e&&e.stack||e);});};
+      N.aqueceMs=await V8.aquece(raiz);O=q;raiz.visible=true;detalhe(lc.setFromMatrixPosition(camera.matrixWorld).sub(raiz.position));N.ms=performance.now()-t0;V8.nevoeiroPronta=1;})().catch(e=>{console.error('Nevoeiro',e);N.erro=String(e&&e.stack||e);});};
   /* três níveis por quadra: placa por placa até 26 m, simples até 60 m, bloco de 32 m daí em diante */
   const DET=N.DET={perto:26,meio:60},dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
   const detalhe=p=>{for(const[ts,c,r]of CHAO){const d=dq(p,c,r),k=d<30?0:d<110?1:2;ts.forEach((o,i)=>o.visible=i===min(k,ts.length-1));}
@@ -80841,6 +80864,8 @@ consumiveis:{
     C.uso[id]=1;C.luz={k:id,s:resta||LUZ[id][0]};delete C.uso['resta_'+id];C.luzOn=true;fe(nome+' acesa.');return!eq;};
   /* [nome, kg, dias, valor, categoria, por espaço, verbo, segundos, efeito (false = não gasta), Faz, Cuidado, fala, usos] */
   const D={
+   odre:['Água em odre',.4,0,16,'comida',2,'Beber',1.3,()=>{consume('water');return false;},'Leva mais quatro goles.','Vazio pesa pouco; cheio, pesa.','Pele de cabra virada, costura de pastor. O bico fecha com nó.'],
+   caneca:['Caneca de estanho',.25,0,16,'ofício',1,'Olhar',.4,()=>{fe('Vazia. Serve na corrente e no fogo.');return false;},'Bebe-se mais depressa da corrente, e a água ferve na metade do tempo.','Bate no cinto.','Amassada no fundo. Alguém já bebeu tudo.'],
    paoBranco:['Pão branco',.4,3,12,'comida',4,'Comer',1.6,()=>{fome(46);fe('Farinha peneirada. Some na boca antes de encher.');},'Meia fome.','Passa em três dias.','Pão de Aurelia. Comer mostra quem paga.'],
    queijo:['Queijo curado',.5,40,20,'comida',3,'Comer',1.8,()=>{fome(46);sede(-10);fe('Duro, salgado, honesto. A sede vem depois.');},'Meia fome.','Dá sede.','Casca de cinza. A faca pede licença.'],
    queijoFresco:['Queijo fresco',.4,2,8,'comida',3,'Comer',1.4,()=>{fome(30);fe('Ainda com gosto de curral.');},'Um terço da fome.','Azeda em dois dias.','Soro na folha, dois dias e pronto.'],
@@ -81217,6 +81242,44 @@ escudos:{
   const _ax=V8.applyExtra;V8.applyExtra=v=>{const s=v&&v.escudos,L=s&&Array.isArray(s.tem)?s.tem:['pequeno',player.shieldType];E.gasto={};E.porta=s&&s.porta?1:0;for(const id in F){player.kit[K(id)]=L.includes(id)?1:0;const q=s&&s.gasto&&+s.gasto[id];if(q>0)E.gasto[id]=Math.min(F[id][3]-1,Math.floor(q));}if(s&&F[s.mao])player.shieldType=s.mao;acerta();_ax(v);acerta();V8.buildShield(player.shieldType);};
   player.kit.esc_barril=1;if(!tem(player.shieldType))player.shieldType='barril';acerta();V8.buildShield(player.shieldType);
   E.F=F;E.poe=poe;E.larga=larga;E.est=est;
+}
+</script>
+<script type="text/plain" data-p="89li-agua">/* ---------- ÁGUA (docs/ITENS-CONSUMIVEIS.md, "Bebida e recipientes") ----------
+   O cantil leva três goles; cada odre, mais quatro. Poço dá água limpa. Rio, canal, lagoa e charco dão água crua:
+   uma em cada quatro faz mal, no charco uma em cada duas. Crua na vasilha estraga o resto; o fogo limpa tudo. */
+agua:{
+  const IT=V8.ITENS,LO=V8.LOJAS,R=Math.random,fe=t=>flashPrompt(t);if(!IT||!V8.con){console.warn('água sem mochila');break agua;}
+  const ODRE='con_odre',CAN='con_caneca',cabe=()=>3+4*(player.kit[ODRE]||0),MAL=[0,.25,.5];
+  let crua=0;/* 0 limpa, 1 de rio, 2 de charco */
+  ITEM_KG.water=.3;
+  const bebe=n=>{player.thirst=Math.min(100,player.thirst+n);},mal=c=>{if(R()<MAL[c]){contractDisease('pantano');return true;}return false;};
+  /* que água há sob os pés: null, 1 ou 2. O mar é sal */
+  const aqui=()=>{if(player.zone!=='vila')return null;const p=player.pos,t=terrainAt('vila',p.x,p.z);if(!t||t.mar||t.deep||!(t.vadeia||t.water))return null;return t.name==='charco'?2:1;};
+  const enche=(c,fala)=>{const f=cabe()-player.water;if(f<=0)return fe('Não cabe mais um gole.');V8.faz('enchendo',1.2+.4*f,()=>{const n=cabe()-player.water;if(n<=0)return;const antes=player.water;player.water=cabe();if(c>0||antes===0)crua=antes>0?Math.max(crua,c):c;fe(fala||(c>1?'Água de charco. Escura até no gole.':'Água crua. O fogo a deixaria boa.'));V8.som&&V8.som('agua',player.pos.x,player.pos.z,{v:.25});});};
+  /* beber da vasilha */
+  const _co=consume;consume=function(k){if(k!=='water')return _co(k);if(!started||player.dead||V8.fazendo())return;if(player.water<=0)return fe('Vazio. Rio, poço ou taverna.');const c=crua;_co(k);if(c&&mal(c))return;if(c)fe('Bebeu. Tem gosto de pedra e folha.');if(player.water<=0)crua=0;};
+  /* beber direto, com a mão ou a caneca */
+  const direto=(c)=>V8.faz('bebendo',(player.kit[CAN]||0)>0?1:1.8,()=>{bebe(55);if(!(c&&mal(c)))fe(c?'Bebeu da corrente. Fria até o dente.':'Água funda. Limpa.');});
+  const poco=()=>{if(player.water>=cabe())return player.thirst>=95?fe('Cheio. E você sem sede.'):direto(0);
+    if(crua&&player.water>0){player.water=0;fe('Você derrama a água crua antes.');}enche(0,'Água do poço. Fria demais.');};
+  {const w=interactables.find(i=>i.label==='Encher o cantil no poço');if(w)w.fn=poco;else console.warn('poço da vila sem dono');}
+  const D=V8.derradeira;if(D&&D.K&&D.mundo&&D.K.POCO){const[x,z]=D.mundo(D.K.POCO.u,D.K.POCO.v);addInteract('vila',x,z,2.8,'Tirar água do poço',poco);}else console.warn('poço de Derradeira sem lugar');
+  /* a corrente e o fogo oferecem quando não há outra coisa mais perto */
+  const I1={label:'',fn:null},perto=()=>V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,-1.5);
+  const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b||!started||player.dead||V8.fazendo())return b;
+    if(crua&&player.water>0&&perto()){I1.label='Ferver a água';I1.fn=()=>V8.faz('fervendo a água',(player.kit[CAN]||0)>0?3:6,()=>{if(!perto())return fe('O fogo ficou para trás.');crua=0;fe((player.kit[CAN]||0)>0?'Ferveu na caneca, gole por gole.':'Pedra quente dentro do couro, até borbulhar. Agora presta.');});return I1;}
+    const c=aqui();if(!c)return b;const cheio=player.water>=cabe();if(cheio&&player.thirst>=95)return b;
+    I1.label=cheio?'Beber da água':c>1?'Encher com água do charco':'Encher de água';I1.fn=cheio?()=>direto(c):()=>enche(c);return I1;};
+  /* comprar não passa do que as vasilhas levam */
+  const _tl=V8.temLugar;V8.temLugar=(k,n=1)=>k==='c:water'&&player.water+n>cabe()?false:_tl(k,n);
+  /* a ficha diz o que há dentro */
+  const _fi=V8.ficha;V8.ficha=it=>{const h=_fi(it),k=it.k;if(k!=='c:water'&&k!=='k:'+ODRE)return h;return h.replace('</dl>','<dt>Água</dt><dd>'+(player.water?player.water+' de '+cabe()+' goles, '+(crua>1?'de charco':crua?'crua':'limpa'):'vazio')+'</dd></dl>');};
+  /* largar o odre derrama o que passava */
+  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(started&&!player.dead&&player.water>cabe()&&V8.agua.odres>(player.kit[ODRE]||0))player.water=cabe();V8.agua.odres=player.kit[ODRE]||0;};
+  if(LO)for(const[id,k,n]of[['curtidor',ODRE,2],['feirante',ODRE,1],['feirante',CAN,2],['taverneiro',CAN,1]])if(LO[id]&&LO[id][3])LO[id][3].push(['k:'+k,n]);
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),aguaCrua:crua});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);crua=v&&(v.aguaCrua===1||v.aguaCrua===2)?v.aguaCrua:0;V8.agua.odres=player.kit[ODRE]||0;};
+  V8.agua={odres:0,cabe,aqui,poco,enche,crua:v=>v===undefined?crua:(crua=v)};
 }
 </script>
 <script type="text/plain" data-p="89m-telas">/* ---------- UMA TELA POR VEZ (auditoria da interface, fase 1) ----------
