@@ -17,7 +17,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
 1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; faltam gente, rotina e som ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, tem planta aprovada e só a Rua do Sal em prévia ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
-2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Felipe aprovou nomes e falas em 23/12. Faltam portas que abrem e fecham e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
+2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Felipe aprovou nomes e falas em 23/12. As portas abrem e fecham. Decidido por ele: barcos até Salmoura por canal e rampa de carroça entre os dois primeiros terraços; faltam as prévias das duas, e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
 3. **Roupas:** vestir Derradeira e Hrafir ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md)).
 4. **Itens:** fichas de roupas, consumíveis e diversos ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
 5. **Arredores de Ukhumar:** no jogo desde 23/12, os quinze lugares, com som e dois interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)). Falta ouvir o som e acertar volumes; treze lugares mudaram de posição em relação à prévia aprovada.
@@ -73,7 +73,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
 | Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
-| Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; faltam portas móveis e sons; decisões de Felipe: barcos a Salmoura, rampa de carroça | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
+| Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; prévias do canal e da rampa de carroça, já decididos; sons | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
 | Som | o mapa sonoro e o download de 14 gravações | `MAPA-SONORO.md` |
 
@@ -90,7 +90,7 @@ O jogo inteiro está em torno de **39%**. Sem contar a recriação total, o mund
 | – Ukhumar | | 65% | interiores, noite |
 | – Derradeira | | 60% | fase 4 |
 | – Salmoura | | 92% | quadro, remar |
-| – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; faltam portas móveis e sons |
+| – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
 | – Aldermere | | 30% | só a Rua do Sal |
 | Ilha | 10 | 80% | nomes, costa no mapa da província, barco, vida nas terras novas |
 | Águas, céus, cor, kit e modelagem | 10 | 60% | natação, noite estrelada, bíblia de cor; armas, escudos, armaduras e mãos já no jogo |

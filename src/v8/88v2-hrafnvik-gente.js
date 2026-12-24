@@ -27,7 +27,7 @@
    t:'Essa é da asa. Essa é do rabo. Essa eu não sei de que bicho é.',d:['O Runolf conta os grandes. Eu conto os que ele não vê.','Eles sabem o meu nome. Só não falam direito.'],u:'De noite eles dormem na igreja. Cabem todos. É estranho.',w:'Pena molhada não voa. Eu seco no forno da Bera.',g:[8,'Tem uma pena branca. Caiu no dia da névoa. Eu não mostrei para o Runolf.',null],k:['Ela não molha. Eu pus na água e ela ficou em pé.'],s:null}};
   /* ================= ONDE E QUANDO ================= */
   const an=(a,X,Z)=>{const[x0,z0]=mundo(0,0),[x,z]=mundo(X,Z);return Math.atan2(x-x0,z-z0);},porta={};
-  M.CASAS.forEach((c,i)=>{const[x,z]=mundo(...M.de(c,c.porta,c.wz(c.porta)+1.15)),p={x,z,c:{gente:[],hra:1}};V8.rotina.portas.push(p);porta[i]=p;});
+  M.CASAS.forEach((c,i)=>{const[x,z]=mundo(...M.de(c,c.porta,c.wz(c.porta)-1.9)),p={x,z,c:{gente:[],hra:1}};V8.rotina.portas.push(p);porta[i]=p;});
   const P=(h,X,Z,m='posto',ax=0,az=1)=>{const[x,z]=mundo(X,Z);return[h,x,z,m,an(0,ax,az)];};
   const cais=(h,X,q,m,ax,az)=>P(h,X,M.beira(X)-q,m,ax,az),ter=(h,X,u,m,ax,az)=>P(h,X,M.zu(X,u),m,ax,az),D=(h,i)=>[h,porta[i].x,porta[i].z,'recolhido'],J=M.CASAS[14],sal=(h,x,z,m)=>P(h,...M.de(J,x,z),m,-Math.sign(x-1)*.3,-Math.sign(z||1)),FD=20;
   const ESCALA={
@@ -69,11 +69,24 @@
   const cm=new THREE.MeshStandardMaterial({color:0x0b0b0d,roughness:.7,side:THREE.DoubleSide});cm.userData.v8a=true;cm.name='hraCorvo';cm.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec2 aA;').replace('#include <begin_vertex>','vec3 transformed=position;{float a=abs(position.x),b=sin(aA.x-a*1.6)*aA.y+.12;transformed.y+=a*b;transformed.x*=1.-.18*b*b;}');};cm.customProgramCacheKey=()=>'hraCorvo';
   const CV=new THREE.InstancedMesh(geo,cm,CN);CV.count=0;CV.frustumCulled=false;CV.matrixAutoUpdate=false;CV.userData.keep=true;S.grupo.add(CV);
   const m4=new THREE.Matrix4(),q4=new THREE.Quaternion(),e3=new THREE.Euler(),v3=new THREE.Vector3(),um=new THREE.Vector3(1,1,1);
+  /* ================= PORTAS =================
+     De dia, abertas. Às oito, e na Boca depois do aviso, fecham uma a uma. Morador que chega ou sai abre, e ela fecha atrás.
+     E abre e fecha; a que você abre de noite fecha quando você se afasta. Gente no vão segura a folha. */
+  const PO=M.CASAS.map((c,i)=>{const w=c.wz(c.porta),[hx,hz]=M.de(c,c.porta-c.lp/2,w+.12),[X,Z]=M.de(c,c.porta,w),[x,z]=mundo(X,Z);return{c,i,w,hx,hz,X,Z,x,z,ab:1,vai:1,seg:0,mao:null,base:1,pas:1,im:1};});S.portas=PO;
+  const vao=(h,pos)=>{const[X,Z]=local(pos.x,pos.z);if(Math.abs(X-h.X)+Math.abs(Z-h.Z)>7)return false;const[x,z]=M.para(h.c,X,Z);return x>h.c.porta-h.c.lp/2-.35&&x<h.c.porta+h.c.lp/2+.5&&z>h.w-h.c.lp-.4&&z<h.w+.7;};
+  const range=h=>V8.som('tabua',h.x,h.z,{v:.5,rate:.55,ref:4,max:40,legenda:'uma porta range'});
+  for(const h of PO){const usa=v=>()=>{h.mao=v;},ve=v=>()=>S.grupo.visible&&!!S.solido&&h.vai===v;addInteract('vila',h.x,h.z,1.9,'Abrir a porta',usa(1),{cond:ve(0)});addInteract('vila',h.x,h.z,1.9,'Fechar a porta',usa(0),{cond:ve(1)});}
+  const portas=dt=>{const hr=dayCycle.hour;for(const h of PO){const k=h.i*7%15,base=hr>=20+k*.02||hr<5.4||tb>26+k*.3?0:1,dp=hyp(player.pos.x-h.x,player.pos.z-h.z);if(base!==h.base){h.base=base;h.mao=null;}
+      h.seg-=dt;for(const v of O)if(!v.dentro&&!v.gelo&&!v.dead&&v.rt&&hyp(v.pos.x-h.x,v.pos.z-h.z)<h.c.lp/2+2)h.seg=.7;
+      if(h.mao===1&&!base&&dp>4.5)h.mao=null;const vai=h.seg>0?1:h.mao??base;if(vai!==h.vai){h.vai=vai;if(dp<40)range(h);}
+      if(h.ab!==vai){if(dp>90)h.ab=vai;else if(vai||!(vao(h,player.pos)||O.some(v=>!v.dentro&&!v.gelo&&vao(h,v.pos))))h.ab=clamp(h.ab+(vai?dt:-dt)*1.1,0,1);}
+      const pas=h.ab>.55?1:0;if(pas!==h.pas){h.pas=pas;S.Q.porta(h.c,pas);}
+      if(h.ab!==h.im&&S.folha(h.i,h.hx,h.c.y,h.hz,1.5*(h.ab*h.ab*(3-2*h.ab)-1)))h.im=h.ab;}};
   /* ================= A BOCA =================
      Névoa fechada depois das cinco e meia: em 6 s os corvos descem para o telhado da igreja e calam; 20 s sem nada; então o aviso.
      O sino de madeira ainda não tem gravação: vai só o texto. */
   let tb=-1,ca=0,tt=0,prox=4;const fechada=()=>{const h=dayCycle.hour;return(h>=17.5||h<6.5)&&weather.kind==='nevoa'&&weather.cur.fog>.0105;};S.boca=()=>tb;
-  const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);if(!S.grupo.visible||!S.solido){CV.count=0;return;}tt+=dt;const h=dayCycle.hour,noite=h>=20||h<5;if(fechada()){if(tb<0){tb=0;S.avisou=0;}tb+=dt;}else tb=-1;
+  const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);if(!S.grupo.visible||!S.solido){CV.count=0;return;}tt+=dt;const h=dayCycle.hour,noite=h>=20||h<5;if(fechada()){if(tb<0){tb=0;S.avisou=0;}tb+=dt;}else tb=-1;portas(dt);
     ca=clamp(ca+(tb>=0||noite?dt:-dt)/6,0,1);const c=ca*ca*(3-2*ca),n=c>.995?0:CN,A=geo.attributes.aA,T=M.SV;
     for(let i=0;i<n;i++){const cs=i%3===2,cx=cs?20:T.X,cz=cs?-8:T.Z,w=(.10+.05*(i%5)/5)*(i%2?1:-1),a=i*2.4+tt*w,r=(cs?22:16)+i*37%19+4*Math.sin(tt*.13+i),y=(cs?24:T.y+30)+i*13%17+3*Math.sin(tt*.21+i*2),pl=Math.sin(tt*.35+i*1.9)>.25&&!c?.1:.62;e3.set(-.05,-a+(w>0?0:Math.PI),w>0?-.28:.28);
       m4.compose(v3.set(cx+Math.cos(a)*r+(T.X-cx-Math.cos(a)*r)*c,y+(T.y+15-y)*c,cz+Math.sin(a)*r*.8+(T.Z-cz-Math.sin(a)*r*.8)*c),q4.setFromEuler(e3),um);CV.setMatrixAt(i,m4);A.setXY(i,tt*(8+i%4)+i,pl);}

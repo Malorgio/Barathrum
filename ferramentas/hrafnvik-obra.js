@@ -51,6 +51,13 @@
 /*DIRETO*/
 /*ABRIR*/
 /*HALO*/
+  /* folha de porta: gira as dez peças em volta da dobradiça (x,y,z na medida da cidade); da=0 é como foi assada, aberta.
+     Onde cada peça caiu no desenho sai da mesma lista que nivela() deixou em sig */
+  const mD=new THREE.Matrix4(),mE=new THREE.Matrix4();let QT=null;S.folha=(k,x,y,z,da)=>{if(!O)return false;if(!QT){QT=new Map();for(const e of O.H.O)for(const L of e.L)if(L)for(const g of L)QT.set(g[2],g[3]);O.folhas=O.H.O.filter(e=>e.n==='folha');}
+    const e=O.folhas[k];mD.makeTranslation(x,y,z).multiply(mE.makeRotationY(da)).multiply(mE.makeTranslation(-x,-y,-z));
+    for(const g of e.L[0]){const b=g[2],c=g[3];g.mb=g.mb||O.MT.slice(b*16,(b+c)*16);for(let j=0;j<c;j++)mE.fromArray(g.mb,j*16).premultiply(mD).toArray(O.MT,(b+j)*16);
+      const o=g.d.o;if(!o||!o.visible||!g.d.sig)continue;let i=0;for(const s of g.d.sig.split(',')){if(+s===b){o.instanceMatrix.array.set(O.MT.subarray(b*16,(b+c)*16),i*16);o.instanceMatrix.needsUpdate=true;break;}i+=QT.get(+s);}}return true;};
+
   /* ================= TEMPO ================= */
   S.lim=LIM;S.nivela=()=>nivela(true);const CX=PL_.O[0],CZ=PL_.O[1];
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-CX,z-CZ)<330,monta:()=>S.monta(),pronta:()=>!!V8.hrafnvikPronta||!!S.erro});
