@@ -364,7 +364,7 @@
     const heavyLeg=['completa','placa','armaduraBispo','meiaArmadura','talas','bandas','placaEnferrujada'].includes(A);
     if(TJ){const t=TJ,saia=t.corpo!=='tunica';if(!saia)veste(t.bufante?'bufante':'calca',t.calca,S_.pano,{perna:1,lama:t.lama*1.3,sal:t.sal*.8,remendo:t.remendo,acima:t.pele?.24:0,fina:t.pele,larga:t.bufante});
       if(t.sand){for(const s of[-1,1])foot(s,skin,S_.pele,{});if(t.sand!==2)veste('sandalia',C_.couro,S_.couro,{perna:2});}else if(t.pele)veste('botaPele',mul(C_.couro,.5),S_.couro,{perna:1,lama:t.lama,fora:saia?0:.005,abaixo:saia?.2:0,z:{4:t.cano||[.150,.115,.080]},zs:t.cano?{4:S_.couro}:null});else veste('bota',t.botaAco?C_.aco:t.couro||C_.couro,t.botaAco?S_.aco:S_.couro,{perna:1,lama:t.lama});
-      /* debaixo da saia só havia o pé: correndo ou de joelhos ele aparecia solto. A canela vai até perto do joelho */if(saia&&sp.lo<2)for(const s of[-1,1])legT(s,yK-.07,yA+(t.sand?.02:.05),.001,t.sand?skin:t.meia||mul(C_.linho,.30),t.sand?S_.pele:S_.pano,{n:5,flare:0,wr:0});}
+      /* debaixo da saia só havia o pé: correndo ou de joelhos ele aparecia solto. A canela vai até perto do joelho */if(saia&&sp.lo<2)for(const s of[-1,1])legT(s,yK-.07,yA+(t.sand?.02:.05),t.sand?-.006:-.011,t.sand?skin:t.meia||mul(C_.linho,.30),t.sand?S_.pele:S_.pano,{n:5,flare:0,wr:0});}
     else for(const s of[-1,1]){legT(s,yL+0.05,CH_&&sp.bare?yA+0.17:yA+0.03,heavyLeg?0.006:0.014,sp.trouser||c2,S_.pano,{n:15,flare:0,wr:heavyLeg?0.015:0.05});
       if(A==='completa')foot(s,C_.aco,S_.aco,{lam:1,toe:0.05,k:1.06});
       else{foot(s,sp.bare?skin:C_.couroE,sp.bare?S_.pele:S_.couro,{});if(!sp.bare)legT(s,yK-(sp.boot??0.17),yA+0.0,0.020,C_.couroE,S_.couro,{n:6,lip:1,wr:0.05,mud:1});

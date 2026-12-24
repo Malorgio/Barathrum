@@ -30,7 +30,7 @@ U = [
   uso='Apara pouco e por pouco tempo. Vale pelo que conta a quem olha o avesso.',
   preco='Não se vende.',
   conserto='O ferreiro aperta a chapa. Fechar a racha, não aceita.',
-  onde='Ainda não está no jogo: espera escudo virar item. Lugar: encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite.',
+  onde='No jogo: encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite.',
   reacao='Na Derradeira, os velhos calam e olham para o avesso.',
   som='Madeira solta batendo em ferro, a cada passo.', movimento='Aparo baixo e curto; as metades abrem no golpe.',
   descricao='Partiu no meio e não caiu.\nOs seis cortes são do lado de dentro.',
@@ -91,7 +91,7 @@ md = ['''# Fichas dos itens únicos
 
 24/12/2026. Cinco itens. Gerado por `ferramentas/fichas_unicos.py`: edite lá, não aqui. Os mesmos dados saem em `previas/itens/fichas-unicos.json`.
 
-**No jogo:** a espada, o machado e a chave (`src/v8/89lg-unicos.js`). Faltam o escudo e a adaga, com o motivo na ficha de cada um. Conserto, reação de quem vê e som próprio ainda são projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
+**No jogo:** a espada, o machado e a chave (`src/v8/89lg-unicos.js`) e o escudo (`src/v8/89lh-escudos.js`). Falta a adaga, com o motivo na ficha dela. Conserto, reação de quem vê e som próprio ainda são projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
 
 ## Regras
 

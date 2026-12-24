@@ -35,5 +35,20 @@ O pedido escreve "Taurelia"; o nome oficial em [NOMES.md](NOMES.md) é Aurelia. 
 |---|---|---|
 | 1 | Prancha de curadoria: cada povo em trabalho, festa e luto, frente e costas. Alder primeiro, como prova | **Feita em 23/12**, os sete (`previas/roupas/`, na `main`) |
 | 2 | Um povo por vez: Alder, Aûre, Rugl, Ukhùr, Hrafir, Salmoura e Derradeira | **Os sete no jogo** (na `main`): cinco em 23/12, Hrafnvik na fase 5 da cidade, Derradeira em 24/12 |
-| 3 | Prova no corpo: andar, sentar, montar, chuva, primeira pessoa | Por fazer |
+| 3 | Prova no corpo: andar, sentar, montar, chuva, primeira pessoa | **Feita em 24/12**, menos montar (o cavalo ainda não existe) e nadar ([abaixo](#prova-no-corpo)) |
 | 4 | Auditoria com direito a veto | Por fazer |
+
+## Prova no corpo
+
+24/12/2026. Um homem e uma mulher de seis povos, lado a lado, andando, correndo, sentados, de joelhos, agachados e com frio; e o jogador andando, rolando, na chuva e sentado. Roteiros em `ferramentas/foto/roupas/`.
+
+Corrigido:
+
+- **Vestido correndo ou de joelhos:** o pé aparecia solto, porque não havia perna debaixo da saia. Agora há canela, com meia de lã ou pele, conforme o calçado.
+- **Barra da saia:** acompanha a canela, e não só a coxa. Correndo, a saia abre com a passada.
+- **Avental sobre vestido:** o vestido furava o avental; o avental ficou um centímetro para fora.
+
+Ainda se vê:
+
+- **Mulher sentada no chão:** a canela passa na frente da saia, em vez de a saia cobrir o joelho.
+- **Não provado:** montar, nadar, criança em movimento, e Hrafnvik, que não estava carregada na prova.

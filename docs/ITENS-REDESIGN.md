@@ -25,16 +25,27 @@ Nome e origem do nome; categoria; silhueta reconhecível a 10 m; materiais; cons
 |---|---|---|
 | 1 | **Obrigatória antes de tudo:** tabela com todos os itens do jogo: onde está, quem usa, quem vende, estado visual, e o destino (manter, remodelar, trocar, tirar) | **Feita:** [AUDITORIA-ITENS.md](AUDITORIA-ITENS.md), 149 itens |
 | 2 | Armas: lâminas curtas, espadas, machados, impacto, haste, distância com munição e aljava, ferramentas | No jogo em 23/12 (na `main`): `41-armaria.js` e `89ra-empunha.js`. Golpe de duas mãos refeito em 23/12: sobe ao ombro, passa pela frente, as duas mãos no cabo; o do inimigo chega junto com o dano. Fichas em [ITENS-ARMAS.md](ITENS-ARMAS.md) |
-| 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Seis no jogo em 23/12 (`41b-armadura.js`). Falta o escudo virar item |
+| 3 | Escudos: broquel, redondo, amêndoa, triangular, pavês, tampa de barril; brasão de família ou cidade | Seis no jogo em 23/12 (`41b-armadura.js`). **Viraram item em 24/12** (`89lh-escudos.js`), [abaixo](#escudo-é-item) |
 | 4 | Armadura e roupa em camadas; peça saqueada fica folgada e barulhenta até ajustar | 26 armaduras no jogo em 23/12, cinco novas (lamelar, linotórax, avental do Quinto, colete de cordame, traje da vigília). Fichas de 60 peças em [ITENS-ROUPAS.md](ITENS-ROUPAS.md) (24/12). Falta: camadas no jogo; peça saqueada folgada e barulhenta |
 | 5 | Consumíveis: comida, bebida, remédio, fogo e luz, manutenção | Pranchas 15 a 19 e 63 fichas em [ITENS-CONSUMIVEIS.md](ITENS-CONSUMIVEIS.md). **48 no jogo em 24/12** (39 novos, 9 que já existiam e ganharam o desenho). Faltam 15, com o motivo, [abaixo](#consumíveis-no-jogo) |
 | 6 | Diversos: ferramenta, casa, escrita, chave, mercadoria, religioso e funerário, pessoal, estranho sem ser mágico | Pranchas 20 a 28 e 100 fichas em [ITENS-DIVERSOS.md](ITENS-DIVERSOS.md) (24/12). Falta entrar no jogo |
-| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Regra no jogo em 23/12: lendários fora das lojas e do saque sorteado. As cinco fichas estão em [ITENS-UNICOS.md](ITENS-UNICOS.md) (24/12). No jogo: espada, machado e chave. Faltam o escudo, até escudo virar item, e a adaga, até haver o túmulo |
+| 7 | Itens únicos, poucos, com ficha; nunca em saque sorteado | Regra no jogo em 23/12: lendários fora das lojas e do saque sorteado. As cinco fichas estão em [ITENS-UNICOS.md](ITENS-UNICOS.md) (24/12). No jogo: espada, escudo, machado e chave. Falta a adaga, até haver o túmulo |
 | 8 | Desenhos e inventário: mesma luz e escala, comparar, ampliar, ordenar, buscar, estado no desenho | Desenhos de armas, escudos e armaduras vêm do modelo do jogo desde 23/12 (`89lb-icones-armas.js`). Falta o resto |
 | 9 | Som e animação | Por fazer |
 | 10 | Economia: preço que oscila, tabela de preços, encomenda, conserto, item roubado reconhecido, desmonte | Por fazer |
 
 Cada cidade tem identidade própria nos itens; há também mercadoria importada e falsificada.
+
+## Escudo é item
+
+Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escudos que ninguém tinha, de graça.
+
+- **Ter:** a tecla só troca entre os que estão na mochila. Quem começa tem a tampa de barril; save antigo fica com o de aquecedor e com o que levava no braço.
+- **Aparar:** passa entre 17% (pavês) e 30% (broquel) do golpe, e o fôlego gasto segue a mesma régua. Antes era 22% para todos. Sem escudo, com a arma, passam 36%.
+- **Gastar:** cada golpe aparado conta; golpe forte conta dois. Abaixo de 15% apara pior, e no fim parte. O ferreiro conserta junto com o resto.
+- **Conseguir:** o ferreiro vende um por semana, em rodízio, e a tampa de barril; quem lutava com escudo às vezes o larga, já gasto.
+- **Escudo que segurou a porta:** único, encostado por dentro na porta da igreja da Derradeira. Ninguém compra nem conserta.
+- **Falta:** flecha parada pelo escudo, ruído, o pavês cansar ao andar, a marca de cada um reconhecida, e a luta de Gundar, que faz a própria conta de aparo.
 
 ## Diversos no jogo
 

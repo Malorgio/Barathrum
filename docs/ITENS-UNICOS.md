@@ -2,7 +2,7 @@
 
 24/12/2026. Cinco itens. Gerado por `ferramentas/fichas_unicos.py`: edite lá, não aqui. Os mesmos dados saem em `previas/itens/fichas-unicos.json`.
 
-**No jogo:** a espada, o machado e a chave (`src/v8/89lg-unicos.js`). Faltam o escudo e a adaga, com o motivo na ficha de cada um. Conserto, reação de quem vê e som próprio ainda são projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
+**No jogo:** a espada, o machado e a chave (`src/v8/89lg-unicos.js`) e o escudo (`src/v8/89lh-escudos.js`). Falta a adaga, com o motivo na ficha dela. Conserto, reação de quem vê e som próprio ainda são projeto. Os desenhos estão na [prancha 29](../previas/itens/folhas/29.jpg). O que é história nova vem marcado no fim de cada ficha.
 
 ## Regras
 
@@ -48,7 +48,7 @@
 | Para que serve | Apara pouco e por pouco tempo. Vale pelo que conta a quem olha o avesso. |
 | Valor | Não se vende. |
 | Conserto | O ferreiro aperta a chapa. Fechar a racha, não aceita. |
-| Onde está | Ainda não está no jogo: espera escudo virar item. Lugar: encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite. |
+| Onde está | No jogo: encostado por dentro na porta da igreja da Derradeira. Pegá-lo deixa a porta sem a trava daquela noite. |
 | Quem vê | Na Derradeira, os velhos calam e olham para o avesso. |
 | Som | Madeira solta batendo em ferro, a cada passo. |
 | Na mão | Aparo baixo e curto; as metades abrem no golpe. |
