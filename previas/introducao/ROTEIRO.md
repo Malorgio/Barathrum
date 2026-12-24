@@ -4,6 +4,8 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Segunda rodada, 24/12/2026.** Felipe pediu: estúdio do zero; lamparina com o olho do dragão entalhada no material do logo, em fundo preto com névoa; nome queimando em brasa; câmera, nome e menu novos; ouvir som. Quadros novos com `r2-`. Os `3a`, `3b`, `4a`, `4b` e `5` são da primeira rodada e não valem mais.
 
+**Terceira rodada, 24/12/2026.** Escolhidos por Felipe: marca de ferreiro, abertura da praia e um desenho novo de heráldica, enviado por Felipe (`heraldica-aprovada.jpg`), com o pedido de fazê-lo na linguagem do logo. O resultado é `r3-heraldica` e espera o sim.
+
 ## Segundo a segundo
 
 | Tempo | Imagem | Som | Quadro |
@@ -14,12 +16,12 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 | 3,6 s | Segunda martelada: nome completo e legível | Segundo tambor, mais longe; metal distante, uma vez | |
 | 5,7 a 6,6 s | Tudo volta ao preto | A cauda morre; silêncio | |
 | 6,6 a 9,3 s | Névoa sobre preto; a lamparina de ferro sai dela | Tambores em camadas a partir de 7,8 s, corda em repetição curta | |
-| 9,4 s | O olho abre e a brasa corre pelo ferro | Primeira nota do tema | `r2-heraldica-lamparina` |
+| 9,4 s | O olho abre e a brasa corre pelo ferro | Primeira nota do tema | `r3-heraldica` |
 | 10,6 / 11,8 s | A lamparina parada, só o fogo respira | Segunda e terceira notas; um sino grave responde | |
 | 13,3 a 14,8 s | A pedra escurece e a névoa do lago aparece por trás | O tambor recua | |
 | 14,8 s | O lago, vivo: névoa, água, fogueira, corvo no píer | O tema abre: corda, metal grave, coro baixo; vento do lago por baixo | |
 | 16,0 s | O nome Barathrum, em ferro, na metade alta; a brasa acorda devagar | Tambor | |
-| 17,5 s | O menu, na metade baixa. Já responde | A música desce para o laço baixo | `r2-abertura-pier` ou `r2-abertura-praia` |
+| 17,5 s | O menu, na metade baixa. Já responde | A música desce para o laço baixo | `r2-abertura-praia` |
 | Depois | Laço de alguns minutos, sem repetir o ponto alto | Tema espaçado, corvo ou sino longe | |
 | Escolha | A tela escurece como pedra, em 1,2 s | Tambor final, abafado | |
 
@@ -51,15 +53,16 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 
 - **Estúdio, `r2-estudio-marca` (escolhido por Felipe em 24/12/2026):** marca de ferreiro. O nome nasce de duas marteladas numa barra de ferro, em brasa, e esfria. Letra própria, só de golpes retos.
 - **Estúdio, `r2-estudio-porta` (não escolhido):** porta de fortaleza. O nome é vazado na cinta de ferro e a luz do fogo de dentro passa por ele. Mesma letra.
-- **Heráldica, `r2-heraldica-lamparina`:** redesenho em ferro rachado do símbolo do ícone aprovado, a pedido de Felipe. O arquivo do ícone não mudou. A referência de abertura serve só de estrutura: símbolo sobre preto e névoa.
+- **Heráldica, `r3-heraldica`:** o desenho aprovado, com forma e proporção tiradas do próprio arquivo. Muda só o material: ferro do logo, rachas retas, brasa embaixo e olho em fogo. O arquivo enviado fica intacto.
+- **Lamparina anterior, `r2-heraldica-lamparina` (substituída):** redesenho em ferro rachado do símbolo do ícone aprovado, a pedido de Felipe. O arquivo do ícone não mudou. A referência de abertura serve só de estrutura: símbolo sobre preto e névoa.
 - **Nome Barathrum:** mesmos arquivos e mesma letra. A animação do jogo já era a versão mais nova; a cor e a força da brasa subiram só na prévia, para chegar ao arquivo original (`original-brasa.jpg`). No jogo, isso muda números em `src/v8/89ka-brasa.js`.
-- **Abertura A, `r2-abertura-praia`:** a vista de hoje, virada um pouco à esquerda para a torre sair de trás do nome; menu em linha, embaixo.
-- **Abertura B, `r2-abertura-pier`:** da ponta do píer; menu em coluna sobre a água. O foco volta a ser a faixa de luz aprovada.
+- **Abertura A, `r2-abertura-praia` (escolhida):** a vista de hoje, virada um pouco à esquerda para a torre sair de trás do nome; menu em linha, embaixo.
+- **Abertura B, `r2-abertura-pier` (não escolhida):** da ponta do píer; menu em coluna sobre a água. O foco volta a ser a faixa de luz aprovada.
 - As duas pedem gravar de novo o vídeo do lago.
 
 ## Filme de prova
 
-24 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. Fica em `filme/`, sem entrar no commit. Usa a marca de ferreiro, a lamparina e a abertura B.
+24 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. Fica em `filme/`, sem entrar no commit. Usa a marca de ferreiro, a heráldica aprovada e a abertura da praia.
 
 O som do filme usa só gravações que já estavam no repositório, creditadas em `docs/CREDITOS.md`: martelo e bigorna (675468, 669696), sino de igreja (329324), sala de igreja (697579), metal na água (675196), água de lago (592579), trovão, vento em pinheiro, fogo, corvo e tábua. O eco é efeito aplicado sobre elas.
 
@@ -95,4 +98,4 @@ Há quadros parados e um filme montado quadro a quadro. Fluidez **não medida**.
 
 ## Refazer
 
-`python3 previas/lago-da-revelacao/servidor.py 8797`, na raiz, e abrir `previas/introducao/quadro.html?forma=ferro` (ou `talhado`, `brasao`), `heraldica.html` e `abertura.html` num navegador com WebGL.
+`python3 previas/lago-da-revelacao/servidor.py 8797`, na raiz, e abrir `previas/introducao/quadro.html?peca=heraldica` (ou `marca`, `porta`, `lamparina`) e `abertura.html?cam=hoje&menu=linha` num navegador com WebGL.
