@@ -1,6 +1,6 @@
 # Introdução: roteiro e quadros
 
-Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros em 2560×1600, a tela do MacBook Air M1, em `imagens/`; os `r9-*` saem do filme, em 1920×1200.
+Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros em 2560×1600, a tela do MacBook Air M1, em `imagens/`; os `r9-*` e `r10-*` saem do filme, em 1920×1200.
 
 **Segunda rodada, 24/12/2026.** Felipe pediu: estúdio do zero; lamparina com o olho do dragão entalhada no material do logo, em fundo preto com névoa; nome queimando em brasa; câmera, nome e menu novos; ouvir som. Quadros novos com `r2-`. Os `3a`, `3b`, `4a`, `4b` e `5` são da primeira rodada e não valem mais.
 
@@ -16,7 +16,9 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 **Oitava rodada, 24/12/2026.** Felipe pediu música marcial de orquestra e autorizou baixar 18 gravações da Universidade de Iowa, só para a prévia. A imagem segue os compassos: 100 batidas por minuto, compasso de 2,4 s. Quadros `r8-*`.
 
-**Nona rodada, 24/12/2026. Vale esta.** Felipe achou a música "procedural" e os instrumentos "lo-fi", e a pediu mais pesada. Pediu também fagulhas novas em Malorgio Games, o logo Barathrum no lugar da heráldica, o metal esquentando até ficar incandescente na última tela e as luzes do lago agindo no logo. Autorizou baixar 189 gravações da VSCO 2 Community Edition. Quadros `r9-*`.
+**Nona rodada, 24/12/2026.** Felipe achou a música "procedural" e os instrumentos "lo-fi", e a pediu mais pesada. Pediu também fagulhas novas em Malorgio Games, o logo Barathrum no lugar da heráldica, o metal esquentando até ficar incandescente na última tela e as luzes do lago agindo no logo. Autorizou baixar 189 gravações da VSCO 2 Community Edition. Quadros `r9-*`.
+
+**Décima rodada, 24/12/2026. Vale esta.** Felipe aprovou a marcha e gostou da imagem ("ficou muito bom"). Pediu três coisas: o logo esfriar por completo e repousar frio com as cores do lago; a música acabar num laço ambiente, para contemplar o lago; e tirar a pedra da frente do lago. Quadros `r10-*`.
 
 ## Segundo a segundo
 
@@ -31,7 +33,9 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 | 13,2 a 15,6 s | O lago abre, o logo sobe e passa a laranja | Virada: rufo de tímpano, caixa, prato, metais crescendo |
 | 15,6 s | Última martelada: o metal fica incandescente | Tema inteiro, orquestra cheia, oito compassos |
 | 17,2 a 18,2 s | O menu entra | O tema segue |
-| 34,8 a 36 s | O menu fica | Última batida; na prévia completa, passa ao laço baixo |
+| 19,2 a 34,8 s | O metal esfria: laranja, vermelho, e por último só as rachas de baixo | O tema chega ao fim |
+| 34,8 s | O último vermelho já se foi; o logo está frio | Última batida |
+| 37,2 s em diante | Repouso: ferro frio com a luz do lago, menu parado | Música ambiente, em laço de 57,6 s |
 
 ## O metal e a luz
 
@@ -39,8 +43,11 @@ Prévia, fase 1. **Nada disto está no jogo.** Espera o sim de Felipe. Quadros e
 
 - **Calor:** começa nas rachas e embaixo, sobe pelas letras e mancha, do vermelho ao laranja e ao amarelo. Cada martelada sobe um degrau.
 - **Lago no logo:** o quadro do lago, desfocado, é o que o ferro reflete. O céu esfria os chanfros de cima e a fogueira da ruína tremula nas letras do lado dela.
+- **Repouso:** o céu clareia as quinas de cima, a água treme nas faces de baixo e a fogueira aquece as letras da direita. As cores do lago se separam de leve no metal, como numa refração.
 - **Logo no lago:** o brilho tinge a névoa em volta e deixa um reflexo na água.
 - **Fagulhas (`fagulhas.js`):** saem de um ponto, em riscos curvos que pesam, esfriam e às vezes estouram. Passam por trás do Malorgio Games.
+
+**A pedra de nome** (`pedraNome`, em `previas/lago-da-revelacao/cena.js`) está escondida só na introdução. A prévia do lago continua com ela, porque pertence a outra frente. Ao gravar de novo o vídeo do lago para o jogo, ela não deve aparecer.
 
 A heráldica saiu da sequência; `heraldica-aprovada.jpg` continua guardada.
 
@@ -48,6 +55,7 @@ A heráldica saiu da sequência; `heraldica-aprovada.jpg` continua guardada.
 
 `musica.html` monta a marcha com 189 gravações da [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE), CC0: naipes de violinos, violas e violoncelos, contrabaixo, trompa, trombone, trompete, tuba, tímpano, bumbo, tambores, caixa, pratos e gongo. Nenhum timbre é sintetizado.
 
+- **Laço do lago:** doze acordes longos, sem batida. A trompa lembra o tema mais lento e as violas respondem. O começo de cada volta já traz a cauda da anterior; na medida, as duas voltas são iguais no ponto de emenda.
 - **O tambor agora é tambor:** bumbo, tambores e tímpano gravados, os tambores em rotação um pouco mais baixa.
 - **Menos máquina:** arcos curtos de verdade, gravações alternadas nas repetições, entrada e força variando a cada nota. Quase toda nota sai de uma gravação a no máximo três semitons.
 - **Ainda é montagem:** os músicos não tocaram esta peça. Não há coro.
@@ -91,7 +99,7 @@ Três notas: **ré, mi bemol, lá grave**. Sobe meio tom e afunda. Ritmo do tamb
 
 ## Filme de prova
 
-`filme/introducao-prova-8.mp4`, 36 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. A música sozinha está em `filme/musica-introducao.m4a`. A pasta `filme/` não entra no commit.
+`filme/introducao-prova-9.mp4`, 110 s em 1920×1200, 24 quadros por segundo, montado quadro a quadro: mostra tempo e movimento, não mede fluidez. O laço recomeça aos 94,8 s, para se ouvir a emenda. O laço sozinho está em `filme/musica-lago-laco.m4a`. A pasta `filme/` não entra no commit.
 
 ## Som: o que há e o que falta
 

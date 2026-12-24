@@ -17,8 +17,12 @@ void main(){vec2 s=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y),u=(s-C)/K/vec2(1.,.28
  if(m>.002){float l=re(u),e=.0016;vec2 gr=vec2(re(u+vec2(e,0.))-re(u-vec2(e,0.)),re(u+vec2(0.,e*3.467))-re(u-vec2(0.,e*3.467)));vec3 N=normalize(vec3(-gr*2.6,1.));
   /* ferro frio: o relevo do original. No preto, só a luz da forja; no lago, a luz do lago */
   vec3 forja=vec3(1.,.96,.92)*(.80+.25*N.y)+vec3(1.,.38,.10)*B*1.5*max(0.,.35+N.y);
-  vec3 env=textureLod(E,clamp(vec2(sv.x+N.x*.22,sv.y*.75+.10+N.y*.42),.01,.99),3.2).rgb;env=pow(env,vec3(2.2));vec3 am=textureLod(E,vec2(sv.x,.36),5.).rgb;am=pow(am,vec3(2.2));
-  vec3 ls=(am*3.2*(.55-.45*N.y)+env*6.5*smoothstep(.10,.75,l)+env*env*30.*pow(l,2.));
+  /* refração: cada letra puxa um pedaço do lago conforme a inclinação do ferro, com as cores levemente separadas */
+  vec2 de=vec2(N.x*.26,N.y*.46),eo=vec2(sv.x,sv.y*.75+.12);vec3 env=vec3(textureLod(E,clamp(eo+de*.86,.01,.99),2.6).r,textureLod(E,clamp(eo+de,.01,.99),2.6).g,textureLod(E,clamp(eo+de*1.14,.01,.99),2.6).b);env=pow(env,vec3(2.2));vec3 am=textureLod(E,vec2(sv.x,.36),5.).rgb;am=pow(am,vec3(2.2));
+  /* a água devolve luz tremida nas faces de baixo */
+  vec3 ag2=pow(textureLod(E,vec2(clamp(sv.x+N.x*.1,.01,.99),.60),3.).rgb,vec3(2.2));float ca=pow(1.-abs(2.*fb(vec2(p.x*4.2+T*.13,p.y*2.6-T*.24))-1.),6.)+.6*pow(1.-abs(2.*fb(vec2(p.x*7.-T*.10,p.y*4.4-T*.31)+9.)-1.),7.);
+  float baixo=smoothstep(-.10,.55,N.y+.35*(u.y-.35));
+  vec3 ls=(am*2.4*(.55-.45*N.y)+env*vec3(5.6,6.4,7.4)*smoothstep(.10,.75,l)+env*env*26.*pow(l,2.)+ag2*vec3(4.2,5.6,6.2)*ca*baixo);
   vec2 d=(G-s)/R.y;float dg=length(d),tr=.82+.13*sin(T*9.1)+.05*sin(T*23.7);vec3 fg=vec3(1.,.36,.09)*tr*max(0.,.30+dot(N.xy,normalize(d))*1.5)*exp(-dg*2.6)*4.2;
   float cl=pow(l,1.55);vec3 metal=cl*mix(forja,ls+fg,L)*1.15;
   /* carepa: crosta escura que racha quando o aço esquenta */
