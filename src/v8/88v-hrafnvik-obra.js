@@ -91,7 +91,7 @@
 
   let HA=null;const halo=L=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(L.flatMap(l=>[l[0],l[1],l[2]]),3));HA=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:{no:{value:0}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,vertexShader:'uniform float no;varying float a;void main(){vec4 c=modelViewMatrix*vec4(position,1.);c.z+=.35;a=no*smoothstep(.6,5.,-c.z)*exp(-max(0.,-c.z-60.)*.004);gl_Position=projectionMatrix*c;gl_PointSize=clamp(1500./max(.5,-c.z),5.,380.);}',fragmentShader:'varying float a;void main(){float r=length(gl_PointCoord-.5)*2.,b=exp(-r*r*7.)*.34+exp(-r*r*60.)*.9;gl_FragColor=vec4(vec3(1.,.42,.10)*b*a*smoothstep(1.,.7,r),1.);}'}));HA.material.userData.v8a=true;HA.userData.keep=true;HA.frustumCulled=false;raiz.add(HA);};
   /* ================= TEMPO ================= */
-  const CX=PL_.O[0],CZ=PL_.O[1];
+  S.lim=LIM;S.nivela=()=>nivela(true);const CX=PL_.O[0],CZ=PL_.O[1];
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-CX,z-CZ)<330,monta:()=>S.monta(),pronta:()=>!!V8.hrafnvikPronta||!!S.erro});
   let un=0,tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const d=player.zone==='vila'?hyp(player.pos.x-CX,player.pos.z-CZ):1e9;if(d<900&&!fase)S.monta();
     raiz.visible=!!O&&d<1500;V8.hraJ.value=raiz.visible?1:0;if(!raiz.visible)return;tt+=dt;un-=dt;camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));if(un<=0&&olho.distanceTo(lc)>1.6){un=.25;olho.copy(lc);nivela();}

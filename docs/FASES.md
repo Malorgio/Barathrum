@@ -28,7 +28,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
 | Derradeira | 3, cidade completa no jogo | fase 4: móveis próprios, estalagem por dentro, noite de portão fechado |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | cidade no jogo e aliviada, na `main` desde 23/12 | Trazer gente, rotina, noite e portas; aprovar os sons; medir com gente |
+| Hrafnvik | 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | Felipe aprovar os moradores; portas que abrem; sons |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); Aurelia, Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
 | Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
@@ -174,15 +174,15 @@ Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a 
 Perguntas: farol baixo ou alto? Uma capela ou duas?
 
 ### Hrafnvik, a dos Corvos
-[HRAFNVIK.md](HRAFNVIK.md) · `previas/hrafnvik/` · cidade nova, nada no jogo
+[HRAFNVIK.md](HRAFNVIK.md) · `previas/hrafnvik/`, `previas/hrafnvik-no-jogo/` · no jogo desde 23/12
 
 | Fase | O que entra | Estado |
 |---|---|---|
-| 1 | Cais em níveis, casas longas, igreja de madeira, estaleiro, a Boca | **Espera Felipe:** planta e lugar, entre três. A sessão recomenda o A, em (1640, −3100) |
-| 2 | Trecho do cais com colisão, em `previas/hrafnvik/trecho/` | **Espera Felipe.** Desempenho baixo: 23 a 25 FPS nas 3 medidas com a placa livre, até 731 desenhos contra o teto de 400. Reduzir e medir antes de ampliar |
-| 3 | Terraços, mercado, cachoeira, sombra da montanha | Por fazer |
-| 4 | Casa do jarl, igreja, estaleiro, gente, noite de Boca fechada | Por fazer |
-| 5 | Auditoria | Por fazer |
+| 1 | Planta e lugar: A, em (1640, −3100) | Aprovada |
+| 2 | Trecho do cais | Aprovado |
+| 3 | A cidade inteira | Aprovada; no jogo desde 23/12 |
+| 4 | Interiores, gente e noite de Boca, em prévia | Aprovada; interiores no jogo |
+| 5 | Auditoria, já com a gente no jogo | Feita em 23/12: dez moradores, corvos, Boca, nome e mapa; no limite de 33 ms com gente. **Falta Felipe aprovar os moradores.** Portas móveis e sons ficaram de fora |
 
 Perguntas: como o barco chega a Salmoura, já que o lago não liga ao mar (arrastado sobre toras, ou por canal)? Entra uma rampa de carroça entre o primeiro e o segundo terraço? Faltam fotos de madeira alcatroada, telha gasta, turfa e rocha de fiorde.
 

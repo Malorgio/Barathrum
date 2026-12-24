@@ -51,7 +51,7 @@ O recolher é o que o jogo já usa, e cada cidade cala na sua hora. Com névoa f
 | Ukhumar | 21h | 18h |
 | Derradeira | 19h | 17h |
 | Salmoura | 21h | 19h |
-| Hrafnvik | a definir com a cidade; proposta 20h | quando os corvos calam |
+| Hrafnvik | 20h | 17h30, quando os corvos calam |
 
 ## 4. Os biomas
 

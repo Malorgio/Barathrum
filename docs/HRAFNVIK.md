@@ -256,8 +256,48 @@ Fotos em `previas/hrafnvik-no-jogo/`.
 - **Rocha dentro da cidade:** resolvida. A pedra da costa (`84f`) e a da mata (`89y`) agora perguntam `I.cidade` antes de cair.
 - **Não conferido:** quadro à noite e com gente, noite completa, emenda da cidade com a ilha em toda a volta.
 
+## Fase 5: auditoria, com a gente no jogo (23/12/2026)
+
+Aprovada por Felipe em 23/12/2026. A cidade já estava no jogo vazia, então a auditoria começou por trazer quem mora nela. Fotos: `previas/hrafnvik-no-jogo/gente-dez.jpg`, `boca-aviso.jpg`.
+
+### O que entrou
+- **Dez moradores** (`src/v8/88v2-hrafnvik-gente.js`), com casa, ofício, horário, conversa e segredo. **Nomes e falas são proposta; Felipe ainda não os aprovou.** A prévia tem 29 pessoas; no jogo são dez, no formato das outras cidades.
+- **Rotina:** estaleiro, cais, varais, terraços e a casa do jarl à noite. Recolhem às 20h.
+- **Corvos em voo:** 34, em um só desenho.
+- **Boca:** com névoa fechada entre 17h30 e 6h30, os corvos descem para a igreja e calam em 6 s; aos 26 s vem o aviso escrito. O recolher é o do jogo (`MEDO`, `89h`).
+- **Lugar:** marca no mapa e na bússola (`PLACES`), e nome na tela ao chegar (faltava na lista de `89k`).
+
+### Defeitos achados e corrigidos
+- Moradores presos em escadas: a malha de passagem agora é provada andando no passo do jogo, nos dois sentidos, e ninguém corta caminho encostado em parede.
+- Ninguém via o nome da cidade ao chegar.
+- Chapéu de palha e lenço, do sorteio geral da vila: cada um dos dez tem roupa própria.
+
+### Conferido
+- 53 caminhos andados até o fim (`ferramentas/hrafnvik-prova-gente.mjs`); no jogo, os mesmos 53 têm rota. Refazer a malha (`ferramentas/hrafnvik-passa.mjs`, comprimir em gzip) sempre que casas, móveis ou obstáculos mudarem.
+- Os dez no posto, com fala disponível; Boca com os dez em casa; nome na chegada. Nenhum erro na abertura.
+
+### Desempenho no M1
+Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma cópia do jogo por vez, outras conversas abertas no Mac. Mediana de seis voltas, com gente:
+
+| Vista | ms por quadro |
+|---|---|
+| Rua do cais, dia | 32,5 (controle 31,5) |
+| Segundo terraço, dia | 29,9 (controle 31,6) |
+| Rua do cais, noite | 31,5 (controle 31,5) |
+
+**No limite dos 33 ms, sem folga.** Rodadas anteriores do mesmo dia, com o Mac mais ocupado, deram de 32 a 45 ms. Andando, em luta e em Boca: não medido.
+
+- **Onde pesa, no cais:** a cidade custa 13 ms. Chão 4,8; madeira cinza 3,7; alcatroada 3; escama 2,8; pedra 1. Gente, menos de 1; corvos, quase nada; sombra da cidade, nada.
+- **O passo de profundidade fica:** sem ele o quadro piora 14 ms.
+- **Testado e descartado:** detalhe só até 24 m (cerca de 0,5 ms, dentro da oscilação); pintar a cidade antes do terreno (**piora** 2 a 6 ms); pintar só o chão antes (piora 1 a 3 ms).
+- Os desenhos do quadro inteiro ficam entre 280 e 370, abaixo do teto de 400.
+
+### Fica de fora
+- As portas não abrem nem fecham no jogo: estão paradas, abertas. Morador some ao chegar nelas.
+- Sino de madeira, martelo, machado e fogo seguem sem gravação. O aviso da Boca é só texto. Corvo usa o som que o jogo já tem; ninguém o ouviu aqui.
+- Na casa do jarl eles ficam de pé, não sentam.
+- Emenda da cidade com a ilha em toda a volta.
+
 ## Próximo passo
 
-Fase 5, auditoria, só com a aprovação de Felipe: medir no M1 com a máquina livre, baixar os desenhos e rever tudo.
-
-Decisões abertas: barcos a Salmoura (toras ou canal), rampa de carroça entre T1 e T2, baixar o sino e os outros sons.
+Decisões de Felipe: aprovar os dez moradores; baixar o sino ("Semantron at Mount Athos", CC0, Freesound 669805) e os outros sons; barcos a Salmoura (toras ou canal); rampa de carroça entre T1 e T2. Trabalho: portas que abrem e fecham.
