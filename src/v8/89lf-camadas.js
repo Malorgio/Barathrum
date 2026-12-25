@@ -76,7 +76,7 @@ camadas:{
   /* quem faz barulho é ouvido de mais longe; calado, de mais perto */
   const _fa=V8.faro;V8.faro=(b,e)=>_fa(b,e)*[.94,1,1.1,1.22][V8.camada.ruido()]*(V8.eq.costas==='capaNevoa'&&!cobre('costas')?.88:1);
   if(V8.cheiro){const c=V8.cheiro;V8.cheiro=()=>c()*(V8.eq.cabeca==='mascara'&&!cobre('cabeca')?.6:1);}
-  {const o=V8.preco;V8.preco=function(k,vende,e){const q=o(k,vende,e);if(!vende&&V8.eq.sinal==='brincos')q.p=Math.max(1,Math.round(q.p*1.05));if(!vende&&V8.eq.sinal==='aneis')q.p=Math.max(1,Math.round(q.p*.97));if(vende&&k.startsWith('p:')&&FOL[k.slice(2)])q.p=Math.max(1,Math.round(q.p*.7));return q;};}
+  {const o=V8.preco;V8.preco=function(k,vende,e){const q=o(k,vende,e);if(!vende&&V8.eq.periapto==='brincos')q.p=Math.max(1,Math.round(q.p*1.05));if(!vende&&['anel1','anel2','anel3','anel4'].some(s=>V8.eq[s]==='aneis'))q.p=Math.max(1,Math.round(q.p*.97));if(vende&&k.startsWith('p:')&&FOL[k.slice(2)])q.p=Math.max(1,Math.round(q.p*.7));return q;};}
   /* ---- ficha ---- */
   const AG=['encharca','aguenta garoa','aguenta chuva','não entra'],RU=['calada','pano e couro','metal que bate','acorda a rua'];
   const _fi=V8.ficha;V8.ficha=it=>{let h=_fi(it);const[a,b]=(it.k||'').split(':');if(a==='p'&&AR[b])h=h.replace('</dl>','<dt>Água</dt><dd>'+AG[AR[b][0]]+'</dd><dt>Barulho</dt><dd>'+RU[Math.min(3,AR[b][1]+(FOL[b]?1:0))]+'</dd>'+(FOL[b]?'<dt>Medida</dt><dd><i class="r">de outro corpo: folgada. O ferreiro ajusta ao consertar</i></dd>':'')+'</dl>');
