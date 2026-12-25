@@ -10956,12 +10956,14 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
   const blob=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,
       depthWrite:false}));
-  blob.rotation.x=-Math.PI/2;blob.renderOrder=2;scene.add(blob);
+  blob.rotation.x=-Math.PI/2;blob.renderOrder=2;scene.add(blob);const blobZ=new THREE.Vector3(0,0,1),blobN=new THREE.Vector3();
   const _us71=updateSystems;
   updateSystems=function(dt){_us71(dt);
     blob.position.set(player.pos.x,
       floorYAt(player.zone,player.pos.x,player.pos.z)+0.03,player.pos.z);
-    blob.visible=player.zone==='vila';};
+    blob.visible=player.zone==='vila';
+    /* deitada na encosta: na horizontal, metade dela entrava no chão */
+    if(blob.visible){const x=player.pos.x,z=player.pos.z;blob.quaternion.setFromUnitVectors(blobZ,blobN.set((groundH(x-.5,z)-groundH(x+.5,z)),1,(groundH(x,z-.5)-groundH(x,z+.5))).normalize());}};
   window.__barathrum71=Object.assign(window.__barathrum71||{},{env:true});
 }
 

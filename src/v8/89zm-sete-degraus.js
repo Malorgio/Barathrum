@@ -66,6 +66,7 @@
     tabua(M,x,z){const a=this.p(x,z,-.4),b=this.p(x,z,1.25),u=V(this.tx,0,this.tz),f=V(-this.nx*.07,0,-this.nz*.07);pau(M,a,b,.11,.10,.75,{e:.02});for(const h of[.98,1.20])pau(M,this.p(x,z,h).addScaledVector(u,-.34).add(f),this.p(x,z,h+.02).addScaledVector(u,.36).add(f),.20,.035,.95,{n:2,lado:V(0,1,0)});this.barra(x,z,.15);}
   }
   /* ================= OS SETE ================= */
+  Object.assign(S7,{Lugar,GENTE,pega,corda,corrente,aro,Q0});/* 89zo usa as mesmas mãos */
   const pedraG=(()=>{const g=new THREE.IcosahedronGeometry(.5,2),p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),k=.86+.34*V8.noise(x*2.3+4,y*2.3+z*1.9);p.setXYZ(i,Math.max(-.40,Math.min(.40,x*k)),Math.max(-.27,Math.min(.27,y*k*.8)),Math.max(-.33,Math.min(.33,z*k)));}g.computeVertexNormals();return g;})();
   const DEF=[
     {id:'soberba',n:1,via:'Aurelia a Hrafnvik',f:.46,w:6,nome:'Os Curvados',obra(M,F){const pd=[];[['curA',-3.2,1.2,.10],['curB',.1,1.9,-.12],['curA',3.1,1.1,.22]].forEach(([n,x,z,g],i)=>{const b=this.corpo(n,this.p(x,z,-.02),PI/2+g,this.g,i===2?.95:1),c=b.on(b.c.costas),up=V(0,0,-1).applyQuaternion(b.q(b.c.toQ)),q=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),up);
