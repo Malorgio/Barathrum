@@ -172,7 +172,7 @@
     return _add.apply(scene,os);};
 
   /* ---- silhuetas distantes (marcos V7): recebem cor da hora, não cor fixa ---- */
-  const farMats=new Map();
+  const farMats=new Map();V8.farMats=farMats;
   scene.traverse(o=>{const m=o.isMesh&&o.material;
     if(m&&m.isMeshBasicMaterial&&m.fog===false&&m.blending===THREE.NormalBlending&&!farMats.has(m)){
       if(o.parent&&(o.parent===skyGroup||o.parent===celestialGroup))return;
