@@ -1,9 +1,2 @@
-penas-novas
-quadros
-saque
-cartas
-ar
-telas-carga
-corpo-perto
-penas-cartas
+igreja
 marcos

@@ -1,4 +1,4 @@
-/* ---------- V8.89yc — O QUE FICOU NO DESCAMPADO ----------
+/* ---------- V8.89zx — O QUE FICOU NO DESCAMPADO ----------
    Uma obra grande em cada pedaço vazio da ilha, longe das estradas, para o olho ter aonde ir. Todas são trabalho de gente que pagava
    alguma coisa. Sem marca no mapa, sem missão: quem chega perto lê o que sobrou. */
 if(V8.ilha&&V8.oficina&&V8.ambiente){
@@ -35,12 +35,13 @@ if(V8.ilha&&V8.oficina&&V8.ambiente){
         for(const s of[-1,1]){const g=q.y(3,s*4);for(const k of[-.3,.3])pau(L.m,V(3+k,g-.1,s*3.6),V(3+k,g+3.4,s*1.15),.09,.08,.7,{e:.02});for(let k=1;k<8;k++)pau(L.m,V(2.68,g+k*.43,s*(3.6-k*.30)),V(3.32,g+k*.43,s*(3.6-k*.30)),.055,.055,.7,{n:1});}}}};
   const BAR={gelo:['navio','escada','leitos'],cinza:['estacas','moenda','muro'],areia:['cais','escada','arcos'],seco:['muro','arcos','moenda','cais'],brejo:['cais','leitos'],verde:['arcos','muro','leitos','escada','moenda']},ord={},t0=performance.now();
   /* o pedaço de 1300 m que ainda não tem cidade, pena nem lugar da Europa ganha uma obra, no ponto mais chato e à vista */
-  const ocup=(x,z,R)=>I.cidade&&I.cidade(x,z)||V8.europa&&V8.europa.em(x,z)||(V8.seteDegraus?V8.seteDegraus.L:[]).some(P=>hyp(P.x-x,P.z-z)<220)||(V8.achados?V8.achados.L:[]).some(P=>hyp(P.x-x,P.z-z)<R+4);
+  const ocup=(x,z,R)=>V8.caucao&&V8.caucao.dist&&hyp(V8.caucao.OX-x,V8.caucao.Z0-24-z)<420||I.cidade&&I.cidade(x,z)||V8.europa&&V8.europa.em(x,z)||(V8.seteDegraus?V8.seteDegraus.L:[]).some(P=>hyp(P.x-x,P.z-z)<220)||(V8.achados?V8.achados.L:[]).some(P=>hyp(P.x-x,P.z-z)<R+4);
   for(let j=-5;j<=5;j++)for(let i=-6;i<=6;i++){const r=V8.rnd((i+20)*733+(j+20)*191);let m=1e9,B=null;for(let t=0;t<46;t++){const x=i*1300+(r()-.5)*1000,z=j*1300+(r()-.5)*1000,g=r()*6.283;if(hyp(x,z)<1700||I.costa(x,z)<90||!I.livre(x,z)||V8.destino&&V8.destino('vila',x,z)[0]!=='A província'||ocup(x,z,20))continue;const h=groundH(x,z);let c=Math.max(0,-h*.002),ok=1;for(let k=0;k<12&&ok;k++){const a=k/6*PI,d=k%2?17:9,X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d,o=I.rio(X,Z);if(I.trilha(X,Z)[0]<12||o[0]<o[2]+5||terrainAt('vila',X,Z).water||I.costa(X,Z)<60)ok=0;c+=Math.abs(groundH(X,Z)-h);}if(!ok)continue;c+=Math.abs(I.trilha(x,z)[0]-120)*.03;if(c<m){m=c;B={x,z,g};}}
     if(!B||m>34)continue;const w=n=>V8.relevo.peso(n,B.x,B.z),b=w('gelo')>.45?'gelo':w('cinza')>.35?'cinza':w('areia')>.35?'areia':w('brejo')>.35?'brejo':w('seco')>.5?'seco':'verde';const L=BAR[b],k=ord[b]=(ord[b]??-1)+1;let id=L[k%L.length];if(S.L.some(q=>q.id===id&&hyp(q.x-B.x,q.z-B.z)<2400))id=L[(k+1)%L.length];const T=OBRA[id];S.L.push({...B,id,b,m,i:S.L.length,h:groundH(B.x,B.z)});V8.ambiente.livres.push({x:B.x,z:B.z,r:T.R});}
   S.ms=performance.now()-t0;
   for(const q of S.L){const T=OBRA[q.id];addInteract('vila',q.x,q.z,q.id==='escada'||q.id==='arcos'?5:4,'Olhar de perto',()=>showDialogue(T.n,T.t));}
-  const MT={m:madF,p:pedF,f:ferF,c:panoM,o:new THREE.MeshStandardMaterial({color:0x9c9078,roughness:.85})};
+  const pedC=pedF.clone();pedC.onBeforeCompile=pedF.onBeforeCompile;pedC.customProgramCacheKey=pedF.customProgramCacheKey;pedC.color.multiplyScalar(2.3);const madC=madF.clone();madC.onBeforeCompile=madF.onBeforeCompile;madC.customProgramCacheKey=madF.customProgramCacheKey;madC.color.multiplyScalar(1.5);
+  const MT={m:madC,p:pedC,f:ferF,c:panoM,o:new THREE.MeshStandardMaterial({color:0x9c9078,roughness:.85})};
   const cor=g=>{if(!g.attributes.color){const n=g.attributes.position.count;g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3));}return g;};
   const ergue=q=>{const co=Math.cos(q.g),si=Math.sin(q.g),L={m:[],p:[],f:[],c:[],o:[]},B=[],em=(x,z)=>[q.x+x*co+z*si,q.z-x*si+z*co];OBRA[q.id].obra(L,{y:(x,z)=>groundH(...em(x,z))-q.h,b:(x,z,r)=>{const[X,Z]=em(x,z);B.push({x:X,z:Z,r});}},V8.rnd(q.i*97+13));const g=new THREE.Group();for(const k in L)if(L[k].length){for(const e of L[k])cor(e[0]);const o=V8.junta(L[k],MT[k],'marcos');o.userData.keep=true;g.add(o);}g.position.set(q.x,q.h,q.z);g.rotation.y=q.g;g.userData.keep=true;scene.add(g);q.o=g;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const b of B){x0=Math.min(x0,b.x-3);x1=Math.max(x1,b.x+3);z0=Math.min(z0,b.z-3);z1=Math.max(z1,b.z+3);}V8.solidosLonge.set('marco:'+q.i,{x0,x1,z0,z1,l:B});};
   const tira=q=>{q.o.traverse(m=>m.isMesh&&m.geometry.dispose());scene.remove(q.o);q.o=null;V8.solidosLonge.delete('marco:'+q.i);};
