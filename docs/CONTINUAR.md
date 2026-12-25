@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 23/12/2026, 23h10. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 25/12/2026, 17h. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -36,6 +36,21 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 - **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele. Prévia de **O que Anda na Névoa** feita em 25/12, em `previas/inimigos/nevoa/`: prévia aprovada por Felipe em 25/12; luta aprovada e ligada no jogo normal em 25/12, com o sim dele, numa baixada a 970 m de Aldermere (-600, -760). Prévia do **Cavalo** (quatro tipos, 16 movimentos) feita em 25/12, em `previas/inimigos/cavalo/`, aprovada por Felipe em 25/12; montaria ligada no jogo normal em 25/12, com o sim dele (abrigo a 640 m da vila, na estrada de Ukhumar). Próximas criaturas: [CRIATURAS.md](CRIATURAS.md); Felipe autorizou levar cada uma à `main` depois dos testes.
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
+
+## Direção nova de Felipe (25/12, 16h20): vale mais do que a ordem antiga abaixo
+
+Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções do playtest; cidades só como inspiração; sandbox sem história por enquanto; inimigos.** O texto completo está no repositório privado, com Felipe.
+
+- **Piso de imagem:** Dark Souls Remastered. 30 FPS medidos no M1 físico. Nada de "otimizado" sem número.
+- **Cidades:** inspiração, nunca reconstrução. Aurelia sem latim, estátua, águia, louro nem obelisco; Ukhumar sem zigurate famoso, portão azul nem jardim suspenso. **Exceção única: a catedral**, que lembra Notre Dame de propósito, alterada.
+- **Sandbox:** missões e falas de história desligadas (`89zr-sandbox.js`), sem apagar o que existe.
+- **Moeda única:** Lume. **Saque:** globo por raridade; carmim só o mais raro. A morte deixa um globo que se recupera.
+- **Encaixes:** quinze. **Telas de carga:** item, criatura ou lugar no centro, nome em cima, texto curto embaixo.
+- **Inimigos:** com a conversa dos Inimigos.
+
+**Teste na nuvem:** `.github/workflows/teste-no-jogo.yml`. Escreva o roteiro em `ferramentas/foto/nuvem/`, ponha o nome em `lote.txt` e envie para um branch `teste/…`; as fotos saem como artefato. A placa de vídeo de lá é virtual: **serve para erro e imagem, não para FPS**. Enviar de novo ao mesmo branch cancela o que estiver rodando nele.
+
+**Escrito em `itens/ambiente`, em teste, fora da `main`:** Ukhumar e Aurelia refeitas; catedral de Derradeira (`previas/derradeira/fase2/vila.js`, `catedral`); céu com nuvem, ar limpo em tempo limpo e neve com vento; repouso do corpo e material de perto; busca nos comandos; recipientes de saque nas trilhas (`89zs`); quinze encaixes (`89zt`); dono de cada arma e armadura (`89zu`); tela de carga com item (`89zv`). FPS: nada medido.
 
 ## Pedido de 25/12, à tarde: foco total no ambiente
 
