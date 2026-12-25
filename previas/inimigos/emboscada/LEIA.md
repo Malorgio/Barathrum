@@ -36,7 +36,7 @@ No máximo dois atacam ao mesmo tempo. Avisos e voltas seguem a ficha (`docs/INI
 
 ## No jogo (24/12)
 
-Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-228,1332,-0.9&auto&emboscada&hora=11`; com `?cena=` nada é salvo.
+Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-205,1324,-0.95&auto&emboscada&hora=11`; com `?cena=` nada é salvo.
 
 - **Quatro:** chefe, redeiro, besteira e um cortador, que é o corpo do chefe com panos de outra cor.
 - **Sinal antes:** um galho quebra ou um corvo levanta voo, sempre 4 s ou mais antes de o chefe vir pela estrada, de mão baixa.
@@ -45,7 +45,7 @@ Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Par
 - **Fim:** com dois caídos, fogem e voltam em outro dia. Se o chefe caiu, o redeiro volta e arrasta o corpo, que some com o que tinha nos bolsos, a não ser que o jogador fique perto.
 - **Grava** mortos, revistados, pagamento, fuga e corpo levado.
 - **Peso:** 28 a 38 mil triângulos cada um, de perto, e 4,6 a 5,9 mil de longe.
-- **Testado** em roteiro automático: os cinco golpes (acerto, bloqueio e rolamento), rede, cinza, besta, fuga, resgate do corpo, pagamento, saque e gravação. **FPS no jogo: ainda sem medida.**
+- **Testado** em roteiro automático: os cinco golpes (acerto, bloqueio e rolamento), rede, cinza, besta, fuga, resgate do corpo, pagamento, saque e gravação. **FPS no jogo, em 1280 por 720, no M1: 40 de dia e 41 à noite com o bando lutando; 53 e 52 sem ele.** Pior quadro com o bando: 50 ms.
 - **Refazer:** `assar.html?so=0`, `1` e `2` grava em `ferramentas/assados/emboscada-jogo/`; `python3 ferramentas/emboscada.py` gera `src/v8/88yc-emboscada-corpo.js` e `assets/emboscada/`; `python3 build.py`. À mão: `88yd-emboscada-luta.js`.
 
 ## Arquivos

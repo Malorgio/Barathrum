@@ -79887,7 +79887,7 @@ if(new URLSearchParams(location.search).has('emboscada')){
       if(this.bl>0&&this.ant)p=junto(this.ant,p,ss(0,1,1-this.bl/this.bd));return p;}
     leva(x,z){const s=Math.sin(this.yaw),c=Math.cos(this.yaw);this.x+=(x*c+z*s)*this.S;this.z+=(-x*s+z*c)*this.S;}
     /* troca de movimento sem salto; yaw = giro na hora, com a pose velha rodada ao contrário */
-    troca(clip,modo,t,bd,yaw=this.yaw){const a=this.p,y0=this.yaw;if(a)this.leva(a.bacia[0],a.bacia[2]);this.yaw=yaw;this.clip=clip;if(modo)this.modo=modo;this.t=this.t2=t;this.bl=0;const n=this.posa();if(a){this.leva(-n.bacia[0],-n.bacia[2]);const b=y0===yaw?a:muda(a,0,0,volta(y0-yaw)/GR);this.ant=desl(b,n.bacia[0]-b.bacia[0],n.bacia[2]-b.bacia[2]);this.bl=this.bd=bd;}this.feito={};this.solto=null;this.ponta=null;}
+    troca(clip,modo,t,bd,yaw=this.yaw){const a=this.p,y0=this.yaw;if(a)this.leva(a.bacia[0],a.bacia[2]);this.yaw=yaw;this.clip=clip;if(modo)this.modo=modo;this.t=this.t2=t;this.bl=0;const n=this.posa();if(a){this.leva(-n.bacia[0],-n.bacia[2]);const b=y0===yaw?a:muda(a,0,0,volta(y0-yaw)/GR);this.ant=desl(b,n.bacia[0]-b.bacia[0],n.bacia[2]-b.bacia[2]);this.bl=this.bd=bd;}this.feito={};this.solto=null;this.ponta=null;this.mira=null;}
     toca(n,t=0,bd=.16,yaw){this.troca(n,null,t,bd,yaw);}
     segue(m,bd=.28){if(this.clip||this.modo!==m){if(m==='guarda')this.gx=this.gz=0;this.troca(null,m,m==='parado'||m==='espreita'?sorte(0,4):0,bd);}}
     /* a arma cai da mão de quem morre */
@@ -80000,7 +80000,7 @@ if(new URLSearchParams(location.search).has('emboscada')){
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0;
-  const renasce=()=>{est='tocaia';sinal=sinalT=fala=falou=0;preso=null;for(const a of L.L)a.nasce();if(!L.L[0].vivo&&vivos().length)est='semchefe';};
+  const renasce=()=>{est='tocaia';sinal=sinalT=fala=falou=0;preso=null;RD.t=-1;if(redeM)redeM.visible=redeP.visible=false;VI.forEach((v,i)=>{v.est=0;poeV(i);});for(const a of L.L)a.nasce();if(!L.L[0].vivo&&vivos().length)est='semchefe';};
   function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(dt>0)suja(Math.min(dt,.05));if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;preso=null;for(const a of L.L)a.tira();}return;}if(fora){fora=0;renasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);vez-=dt;ult+=dt;if((tA-=dt)<0){tA=2;troncos();}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
