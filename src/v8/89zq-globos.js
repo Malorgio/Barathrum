@@ -2,13 +2,13 @@
    Todo loot do chão é um globo de luz com a cor da raridade, visível na névoa. Ao pegar, a luz sobe para quem pegou.
    O globo de quem morreu guarda o Lume; cair de novo antes de buscar apaga o que ficou. */
 {
-  const G=V8.globos={L:[],COR:{comum:0xd8cfb8,incomum:0x7fb08c,raro:0x6f9fd8,epico:0xe09a3e,unico:0xc4122a,lume:0xf0d596}},LU=V8.lume;
+  const G=V8.globos={L:[],COR:{comum:0xb9ad94,incomum:0x2f9a55,raro:0x2f6fe0,epico:0xe07a10,unico:0xb8001c,lume:0xe8b64a}},LU=V8.lume;
   const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.10,'rgba(255,255,255,.95)');q.addColorStop(.22,'rgba(255,255,255,.42)');q.addColorStop(.5,'rgba(255,255,255,.11)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;})();
-  const MAT={};const mat=r=>MAT[r]||(MAT[r]=[new THREE.SpriteMaterial({map:tex,color:G.COR[r],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}),new THREE.SpriteMaterial({map:tex,color:0xffffff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75,fog:false})]);
+  const MAT={};const mat=r=>MAT[r]||(MAT[r]=[new THREE.SpriteMaterial({map:tex,color:G.COR[r],blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,fog:false}),new THREE.SpriteMaterial({map:tex,color:0xffffff,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.30,fog:false})]);
   const ORD=['comum','incomum','raro','epico','unico'];
   /* a raridade sai do próprio item: o único tem nome próprio; o resto, do preço */
   const preco=o=>+(o&&(o.price??o.cost??o.valor)||0);
-  G.raridade=label=>{if(/\bLume\b/.test(label))return'lume';if(/[Rr]el[ií]quia|[Ss]angue de drag|[Cc]oração d/.test(label))return'unico';let r=0;for(const T of[typeof WEAPONS!=='undefined'?WEAPONS:{},typeof ARMORS!=='undefined'?ARMORS:{}])for(const id in T){const o=T[id];if(!o||!o.name||!label.includes(o.name))continue;const p=preco(o);r=Math.max(r,o.unico?4:p>=1400?3:p>=500?2:1);}
+  G.raridade=label=>{if(/\bLume\b/.test(label))return'lume';if(/[Rr]el[ií]quia|[Ss]angue de drag|[Cc]oração d/.test(label))return'unico';let r=0;for(const T of[typeof WEAPONS!=='undefined'?WEAPONS:{},typeof ARMORS!=='undefined'?ARMORS:{}])for(const id in T){const o=T[id];if(!o||!o.name||!label.includes(o.name))continue;const p=preco(o),q=String(o.rarity||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),k={comum:0,incomum:1,raro:2,epico:3,lendario:3,unico:4,reliquia:4}[q];r=Math.max(r,o.unico?4:k!==undefined?k:p>=1400?3:p>=500?2:1);}
     if(!r&&/[Aa]nel|[Aa]muleto|[Pp]eriapto|[Dd]iadema|[Mm]apa|[Cc]have/.test(label))r=2;else if(!r&&/[Mm]inério|[Pp]rata|[Vv]irote|[Ff]lecha|[Pp]ele|[Cc]ouro/.test(label))r=1;return ORD[r];};
   const luz=(r)=>{const g=new THREE.Group(),[a,b]=mat(r),h=new THREE.Sprite(a),n=new THREE.Sprite(b);h.scale.setScalar(r==='unico'||r==='lume'?1.25:.95);n.scale.setScalar(.26);g.add(h,n);g.userData.keep=true;return g;};
   const _dl=dropLoot;dropLoot=function(zone,x,z,label,fn,cor,ttl=240){const r=G.raridade(label),imp=r==='epico'||r==='unico';let it=null;

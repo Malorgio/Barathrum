@@ -422,15 +422,17 @@ class V8Geo{
      {vec3 wn=normalize(vWn),bw=pow(abs(wn),vec3(4.0));bw/=dot(bw,vec3(1.0));
       vec3 r1=texture2D(tR,vWp.zy/130.0).rgb*bw.x+texture2D(tR,vWp.xz/130.0).rgb*bw.y+texture2D(tR,vWp.xy/130.0).rgb*bw.z;
       vec3 r2=texture2D(tR,vWp.zy/31.0).rgb*bw.x+texture2D(tR,vWp.xz/31.0).rgb*bw.y+texture2D(tR,vWp.xy/31.0).rgb*bw.z;
-      float rl=dot(r1*0.6+r2*0.4,vec3(0.333)),fd=1.0-smoothstep(520.0,1500.0,vDs);
+      float rl=dot(r1*0.6+r2*0.4,vec3(0.333)),fd=1.0-.55*smoothstep(520.0,2600.0,vDs);
       diffuseColor.rgb*=mix(1.0,clamp(pow(rl/0.085,1.4),0.45,1.65),fd);/* a rocha tem média linear ~0,085: dividir por ela dá o contraste da pedra sem mudar o tom */
       float n1=texture2D(nzS,vWp.xz/160.0).r,n2=texture2D(nzS,vWp.xz/37.0).r;
+      /* parede escura, ombro claro, sulco fundo: a massa lê de longe sem depender do sol */
+      diffuseColor.rgb*=mix(.56,1.14,smoothstep(.22,.84,wn.y))*mix(.70,1.10,smoothstep(.28,.62,n1*.6+texture2D(nzS,vWp.xz/520.0).r*.4));
       diffuseColor.rgb*=1.0+sin(vWp.y*0.21+n1*9.0)*0.06*fd;
       float sn=smoothstep(118.0,196.0,vWp.y+(n1-0.5)*80.0+(n2-0.5)*26.0)*vNeve*smoothstep(0.36,0.68,wn.y+(n2-0.5)*0.30);
       diffuseColor.rgb=mix(diffuseColor.rgb,${V8.PALETA.g('neve')}*(0.86+clamp(rl/0.085,0.6,1.4)*0.14),sn);}`;
    /* relevo na luz: a normal tomba pelo declive de dois ruídos (sulco grande e quebra miúda); perto pesa, longe some */
    const SERRA_REL=`#include <normal_fragment_maps>
-     {float fdR=1.0-smoothstep(380.0,1300.0,vDs),tx=1.0/256.0;
+     {float fdR=1.0-.62*smoothstep(380.0,1600.0,vDs),tx=1.0/256.0;
       vec2 qa=vWp.xz/150.0,qb=vWp.xz/34.0;
       float a0=texture2D(nzS,qa).r,ax=texture2D(nzS,qa+vec2(tx,0.0)).r,az=texture2D(nzS,qa+vec2(0.0,tx)).r;
       float b0=texture2D(nzS,qb).r,bx=texture2D(nzS,qb+vec2(tx,0.0)).r,bz=texture2D(nzS,qb+vec2(0.0,tx)).r;
@@ -443,7 +445,7 @@ class V8Geo{
      sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',SERRA_DET).replace('#include <normal_fragment_maps>',SERRA_REL)
       /* até onde vai a malha de perto, a mesma névoa do chão; dali em diante, só o véu do relevo. Sem isso, o morro e a mata a menos de 150 m ficavam pretos em cima de um chão enevoado */
       .replace('#include <fog_fragment>','vec3 puroS=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puroS,smoothstep(230.0,340.0,vDs));').replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>215.0&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+'if(vXz.x>jan.x&&vXz.x<jan.z&&vXz.y>jan.y&&vXz.y<jan.w)discard;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.34,smoothstep(10.0,190.0,vHh)));af*=mix(1.0,.80,smoothstep(40.0,220.0,vHh));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);
      /* centroid: no contorno do morro a distância não pode ser medida fora do triângulo (dava pontilhado claro) */for(const k of['vertexShader','fragmentShader'])sh[k]=sh[k].replace(/varying (float|vec2|vec3) (vNeve|vWp|vWn|vDs|vHh|vXz);/g,'centroid varying $1 $2;');};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 

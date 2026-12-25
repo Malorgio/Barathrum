@@ -28,6 +28,7 @@
     #else
     float f0=smoothstep(fogNear,fogFar,d);
     #endif
+    /* a névoa pesa embaixo: o que sobe acima do olho sai dela aos poucos, e o cume lê */f0*=1.-.58*smoothstep(10.,130.,wp.y-cameraPosition.y);
     float n=.5+.25*sin(wp.x*.071+uNa.w*.21+sin(wp.z*.043-uNa.w*.13)*1.7)+.25*sin(wp.z*.089-uNa.w*.17+wp.x*.037);
     float ya=clamp(cameraPosition.y-uNa.z,-6.,60.)*uNa.y,yb=clamp(wp.y-uNa.z,-6.,60.)*uNa.y,dy=yb-ya;
     float I=abs(dy)<.01?exp(-ya):(exp(-ya)-exp(-yb))/dy;

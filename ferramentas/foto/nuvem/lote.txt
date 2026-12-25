@@ -1,5 +1,3 @@
+cidades-novas
+sandbox
 playtest
-quadros
-recantos-1
-recantos-2
-penas
