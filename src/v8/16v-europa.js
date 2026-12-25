@@ -13,7 +13,8 @@
   const le=(D,P,x,z)=>{const a=(x+P.Q)/P.ST,b=(z+P.Q)/P.ST,N=P.N,i=min(N-2,max(0,a|0)),j=min(N-2,max(0,b|0)),f=a-i,g=b-j,k=j*N+i;return mix(mix(D[k],D[k+1],f),mix(D[k+N],D[k+N+1],f),g);};
   const em=E.em=(X,Z)=>{for(const P of E.L)if(abs(X-P.x)<P.Q&&abs(Z-P.z)<P.Q)return P;return null;};
   E.alt=(P,x,z)=>le(P.H,P,x,z)/50;E.peso=(P,x,z)=>le(peso(P),P,x,z);
-  const g0=E.g0=groundH;groundH=(X,Z)=>{const h=g0(X,Z),P=em(X,Z);if(!P)return h;const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);return w>0?mix(h,le(P.H,P,x,z)/50,w):h;};
+  /* entra depois do último relevo da ilha (89x): 89xb chama */
+  E.liga=()=>{const g0=E.g0=groundH;groundH=(X,Z)=>{const h=g0(X,Z),P=em(X,Z);if(!P)return h;const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);return w>0?mix(h,le(P.H,P,x,z)/50,w):h;};};
   const zc=(P,x,z)=>{const i=min(P.N-1,max(0,Math.round((x+P.Q)/P.ST))),j=min(P.N-1,max(0,Math.round((z+P.Q)/P.ST)));return P.Z[j*P.N+i];},cam=(P,x,z)=>(zc(P,x,z)>>4)/15,cap=(P,x,z)=>(zc(P,x,z)&15)/15;
   {const l=I.livre,b=I.bosque,p=I.pele,sc=V8.semCapim,perto=(P,X,Z,r)=>Math.hypot(X-P.x,Z-P.z)<r;
    I.livre=(X,Z)=>{const P=em(X,Z);return!(P&&perto(P,X,Z,P.Q-6))&&l(X,Z);};

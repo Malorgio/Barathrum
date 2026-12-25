@@ -7,8 +7,12 @@ import{Cena,THREE,cl}from'/ferramentas/europa/leve/comum.js';
 const LIM=100,ralo={fio:3,fio2:2,malha:2,peixe:1},junta=async(P)=>{let n=0;for(const p of P)n+=p.byteLength;const u=new Uint8Array(n);n=0;for(const p of P){u.set(new Uint8Array(p.buffer,p.byteOffset,p.byteLength),n);n+=p.byteLength;}return u;};
 const gz=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
 const i16=v=>Math.max(-32767,Math.min(32767,Math.round(v)));
-window.assa=async(l,o={})=>{const t0=performance.now(),M=(await import('/previas/europa-esquecida/lugares/'+l+'.js')).default,K=new Cena({...M,p:o.p||M.p}),G=o.G||40,CEL=o.CEL||.25,notas=[],cap=[],agua=[];
-  await K.chaoBruto();K.gente=async()=>{};K.nota=(...a)=>notas.push(a.map(v=>typeof v==='number'?+v.toFixed(2):v));K.pessoa=(i,x,z,ry,alt,y)=>{K.nota('gente',x,z,ry,i,alt||1.8,y??-99);return new THREE.Object3D();};
+window.assa=async(l,o={})=>{const t0=performance.now(),M=(await import('/previas/europa-esquecida/lugares/'+l+'.js')).default,K=new Cena(M),G=o.G||40,CEL=o.CEL||.25,notas=[],cap=[],agua=[];
+  await K.chaoBruto();
+  /* o chão de verdade do jogo, medido por ferramentas/foto/ilha/europa-chao.json: a prévia usava o mapa, que perto das estradas antigas erra até 30 m */
+  const RL=(await(await fetch('/ferramentas/europa/relevo.json')).json())[l];if(!RL)throw new Error('sem relevo: '+l);{const{p,n,st,h}=RL;K.p=p;const le=(x,z)=>{const a=cl(x/st+(n-1)/2,0,n-1.001),b=cl(z/st+(n-1)/2,0,n-1.001),i=a|0,j=b|0,f=a-i,g=b-j,k=j*n+i,m=(u,v,t)=>u+(v-u)*t;return m(m(h[k],h[k+1],f),m(h[k+n],h[k+n+1],f),g)/10;};
+    const lago=l==='oratorio'||l==='lacustre';K.y0=lago?-6:le(0,0);if(lago){K.lago=1;K.ag=0;}K.bruto=(x,z)=>le(x,z)-K.y0;K.alt=K.terra?(x,z)=>K.terra(x,z,K.bruto(x,z),K):K.bruto;}
+K.gente=async()=>{};K.nota=(...a)=>notas.push(a.map(v=>typeof v==='number'?+v.toFixed(2):v));K.pessoa=(i,x,z,ry,alt,y)=>{K.nota('gente',x,z,ry,i,alt||1.8,y??-99);return new THREE.Object3D();};
   K.capim=q=>{cap.push(q);return 0;};K.agua=(y,q)=>agua.push([+y.toFixed(2),q&&q.fura||0]);let oc={};K.chao=async q=>{oc=q||{};};await M.monta(K);
   const mats=[],mi=m=>{if(!m.EU)return -1;const k=JSON.stringify(m.EU);let i=mats.findIndex(q=>q.k===k);if(i<0){i=mats.length;mats.push({k,m:m.EU});}return i;},fora=[];
   const tri=[];/* para a grade: [P,I] em metros */
