@@ -30,7 +30,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar nela:
 
-- **Congelamento de Ferrugal e Aurelia** (`fb54404`): o quadro em que a cidade aparece caiu de 638 para até 143 ms em Aurelia e de 1567 para cerca de 300 em Ferrugal, em uma ou duas medidas. Na versão junta, em 25/12, as duas aparecem inteiras e sem erro (`ferramentas/foto/cidades/pronta.json`); falta comparar com fotos de antes. Entrando direto por `?cena=`, a cidade leva uns 18 s para surgir; em viagem, a tela de passagem cobre.
+- **Congelamento de Ferrugal e Aurelia** (`fb54404`): o quadro em que a cidade aparece caiu de 638 para até 143 ms em Aurelia e de 1567 para cerca de 300 em Ferrugal, em uma ou duas medidas. Na versão junta, em 25/12, as duas aparecem inteiras e sem erro (`ferramentas/foto/cidades/pronta.json`); as fotos de antes e depois batem, segundo a conversa do conserto. Entrando direto por `?cena=`, a cidade leva uns 18 s para surgir; em viagem, a tela de passagem cobre.
 - **Lagoa nova:** em montagem, só com `?lagoa=nova`. Desligada no jogo normal até Felipe ver.
 - **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada só com `?emboscada`, até Felipe aprovar a luta.
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.

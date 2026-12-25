@@ -235,6 +235,8 @@ O que sobra no quadro da vila é o primeiro desenho da geometria (1665 envios, s
 
 São uma ou duas medidas por caso e a velocidade do Mac variou entre elas: em Aurelia e na vila, a coluna da direita pegou o Mac mais rápido, então parte da diferença vem daí. Uma medida da vila com o Mac muito lento (quadro mediano de 152 ms) deu 473 ms. Ferrugal continua acima da meta de 150 ms. No meio da carga ainda há quadros de 200 a 550 ms, que também existiam antes e não foram investigados. As fotos de antes e depois batem nas duas cidades, do alto e de perto, sem erro de JavaScript. Um dos testes de foto de Aurelia bateu no limite de tempo antes de o jogo ficar pronto, sem causa conhecida; repetido, passou.
 
+**Na `main` de 25/12**, uma medida da vila, com moradores e som: pior quadro depois de ela aparecer, 98 ms; um de 300 ms pouco antes. Ferrugal e Aurelia abriram inteiras e sem erro, iguais às fotos de antes.
+
 **Outras cidades, medidas no jogo antes de qualquer mudança (Ferrugal e Aurelia foram mudadas depois, acima):**
 
 | Cidade | Pior quadro | O que há nele |
