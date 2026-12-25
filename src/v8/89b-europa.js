@@ -75,7 +75,7 @@
       [3.4,.4,2.2,'Olhar a roda','A roda','Seis pessoas de mãos dadas. Um povo inteiro enterrado, e nenhuma casa dele em toda a ilha.'],
       [7.4,3.4,2.2,'Olhar a pedra virada','A pedra do lado errado','Todas olham para o mesmo lado. Esta foi virada.']]};
   for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=P.id==='torre'||P.id==='kulla'?'torre':P.id==='igreja'||P.id==='oratorio'?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
-    for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>showDialogue(h,s));}
+    for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>{if(!(E.acha&&E.acha(P.id,t,h,s)))showDialogue(h,s);});}
   /* ---- a obra entra quando se chega perto ---- */
   const VER={torre:900};(V8.obras=V8.obras||[]).push({perto:(x,z)=>E.L.some(P=>Math.hypot(x-P.x,z-P.z)<90),monta:()=>Promise.all(E.L.filter(P=>Math.hypot(player.pos.x-P.x,player.pos.z-P.z)<90).map(E.monta)),pronta:()=>E.L.every(P=>P.ok||P.erro||Math.hypot(player.pos.x-P.x,player.pos.z-P.z)>=90)});
   let un=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);uV.value+=dt;un-=dt;if(un>0)return;un=.4;const na=player.zone==='vila',c=camera.position;

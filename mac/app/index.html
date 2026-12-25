@@ -80679,7 +80679,7 @@ if(V8.lagoa2){
       [3.4,.4,2.2,'Olhar a roda','A roda','Seis pessoas de mãos dadas. Um povo inteiro enterrado, e nenhuma casa dele em toda a ilha.'],
       [7.4,3.4,2.2,'Olhar a pedra virada','A pedra do lado errado','Todas olham para o mesmo lado. Esta foi virada.']]};
   for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=P.id==='torre'||P.id==='kulla'?'torre':P.id==='igreja'||P.id==='oratorio'?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
-    for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>showDialogue(h,s));}
+    for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>{if(!(E.acha&&E.acha(P.id,t,h,s)))showDialogue(h,s);});}
   /* ---- a obra entra quando se chega perto ---- */
   const VER={torre:900};(V8.obras=V8.obras||[]).push({perto:(x,z)=>E.L.some(P=>Math.hypot(x-P.x,z-P.z)<90),monta:()=>Promise.all(E.L.filter(P=>Math.hypot(player.pos.x-P.x,player.pos.z-P.z)<90).map(E.monta)),pronta:()=>E.L.every(P=>P.ok||P.erro||Math.hypot(player.pos.x-P.x,player.pos.z-P.z)>=90)});
   let un=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);uV.value+=dt;un-=dt;if(un>0)return;un=.4;const na=player.zone==='vila',c=camera.position;
@@ -82945,6 +82945,21 @@ apuro:{
   /* ---- guardar: a corda amarrada fica onde está ---- */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),apuro:{osso:+E.osso.toFixed(3),tala:E.tala,ven:+E.ven.toFixed(1),curto:+E.curto.toFixed(3),no:E.no&&E.no.map(v=>+v.toFixed(2))}});
   const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);const a=v.apuro||{},n=x=>Number.isFinite(x)?Math.max(0,x):0;solta();E.osso=n(a.osso);E.tala=a.tala?1:0;E.ven=Math.min(60,n(a.ven));E.curto=n(a.curto);teve=player.kit.con_venenoRato||0;if(Array.isArray(a.no)&&a.no.length===4&&a.no.every(Number.isFinite))prende(...a.no);};
+}
+</script>
+<script type="text/plain" data-p="89lo-europa-achados">/* ---------- V8.60e — EUROPA ESQUECIDA: O QUE SE ACHA E O QUE SE DECIDE ----------
+   Quatro lugares têm uma escolha, uma vez só, guardada no save. As recompensas que pedem gente (cama, sopa, trabalho) esperam os moradores. */
+{
+  const E=V8.europa,F=E.feito=new Set(),fe=t=>flashPrompt(t);
+  const leva=(id,k,n,car,diz)=>()=>{if(!V8.temLugar(k,n))return fe('Não cabe. A mochila está cheia.');F.add(id);V8.dar(k,n);if(car)addKarma(car);fe(diz);},deixa=(id,car,diz)=>()=>{F.add(id);if(car)addKarma(car);fe(diz);};
+  const A={
+    'turfa|Olhar o corte':(id,h,s)=>[h,s+' No peito, um broche com uma pedra de âmbar.',[['Arrancar o âmbar',leva(id,'k:div_ambar',1,-2,'A pedra sai morna. A mão dele parece mais fechada.')],['Cobrir de turfa outra vez',deixa(id,2,'Você devolve a terra. O brejo se cala um pouco.')],['Deixar como está']]],
+    'oratorio|Olhar a porta':(id,h,s)=>[h,s+' No degrau, um barquinho de madeira, talhado para pedir uma volta.',[['Levar o barquinho',leva(id,'k:div_brinquedoMadeira',1,-1,'Leve demais para o que pedia.')],['Pôr o barquinho de pé',deixa(id,1,'De proa para o lago.')],['Deixar como está']]],
+    'horreos|Ler o nome riscado':(id,h,s)=>[h,s,[['Levar um saco de grão',leva(id,'k:div_sacoGrao',1,-2,'Ninguém gritou. É isso que incomoda.')],['Deixar como está']]],
+    'anel|Olhar o chão':(id,h,s)=>[h,s,[['Recolher os pregos',leva(id,'k:con_pregos',2,0,'Ainda servem. Quem os fez sabia do ofício.')],['Deixar como está']]]};
+  E.acha=(l,t,h,s)=>{const id=l+'|'+t;if(!A[id])return false;if(F.has(id)){showDialogue(h,l==='turfa'?'A turfa já se fechou por cima.':l==='anel'?'Só os furos na terra, na linha de uma casa.':s);return true;}const[a,b,c]=A[id](id,h,s);openChoice(a,b,c,{social:1});return true;};
+  {const _p=V8.paraSave;if(_p)V8.paraSave=function(...a){const o=_p(...a)||{};o.europa=[...F];return o;};
+   const _as=applySave;applySave=function(d){_as(d);F.clear();for(const q of d&&d.v8&&Array.isArray(d.v8.europa)?d.v8.europa:[])if(A[q])F.add(q);};}
 }
 </script>
 <script type="text/plain" data-p="89m-telas">/* ---------- UMA TELA POR VEZ (auditoria da interface, fase 1) ----------

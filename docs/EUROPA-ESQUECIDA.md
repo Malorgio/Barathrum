@@ -27,7 +27,9 @@ As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. 
 
 **Bichos e fogo (25/12):** ovelhas que pastam e fogem, corvos que levantam voo e voltam, lareira na casa de turfa, velas e fumaça nas chaminés (`89c-europa-bichos.js`).
 
-**Falta:** gente e o cavalo do Anel; som próprio; recompensas; FPS na tomada.
+**Falta:** gente e o cavalo do Anel; som próprio; as recompensas que pedem gente (cama, sopa, trabalho, encaixe); FPS na tomada.
+
+**Escolhas (25/12):** uma vez só, guardadas no save: o âmbar do morto na Estrada de Tábua, o barquinho da Capela, o saco de grão dos Celeiros e os pregos do Anel (`89lo-europa-achados.js`).
 
 ## Ver
 
