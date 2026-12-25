@@ -1,8 +1,8 @@
 /* ---------- V8.16x — O ABRIGO DOS CAVALOS: O LUGAR ----------
    A 640 m da vila, na estrada de Ukhumar. Aqui só o lugar, a clareira e o chão batido. O que se vê está em 88yl; quem monta, em 89zl.
    No referencial do abrigo, +z olha para a estrada.
-   DESLIGADO no jogo normal: só existe com ?cavalo no endereço, até Felipe aprovar. */
-if(new URLSearchParams(location.search).has('cavalo')){
+   Ligado em 25/12, com o sim de Felipe. */
+{
   const I=V8.ilha,X=620,Z=376,E=V8.ladoU(640,0),yaw=Math.atan2(E.x-X,E.z-Z),s=Math.sin(yaw),c=Math.cos(yaw),longe=(x,z)=>Math.hypot(x-X,z-Z);
   const mundo=(x,z)=>({x:X+x*c+z*s,z:Z-x*s+z*c});
   /* chão batido e plano, sem chegar à estrada */

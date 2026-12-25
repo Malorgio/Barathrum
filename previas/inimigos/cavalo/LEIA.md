@@ -35,9 +35,9 @@ Parado, comer, cuidado (escovar), montar, desmontar, passo (1,7 m/s), trote (3,6
 
 `montar.html?t=viagem,guerra` esculpe (cerca de 15 s por tipo) e grava `pronto/<tipo>.bin`. `olha.html` mostra a escultura em cinza. À mão: `corpo.js`, `arreio.js`, `superficies.js`, `crina.js`, `movimentos.js`, `cena.js`.
 
-## No jogo (25/12, só com `?cavalo` no endereço)
+## No jogo (ligado em 25/12, com o sim de Felipe)
 
-Abrir: `index.html?cena=626,368,-0.6&auto&cavalo` (nada é salvo). O abrigo fica a 640 m da vila, na estrada de Ukhumar, ao lado do Abrigo da Boca.
+Abrir: `index.html?cena=626,368,-0.6&auto` (nada é salvo). O abrigo fica a 640 m da vila, na estrada de Ukhumar, ao lado do Abrigo da Boca.
 
 - **Comprar:** na arca sob a tábua. Aldeia 45 de prata, carga 90, viagem 120, guerra 260; um por vez; devolver rende metade.
 - **Montar e descer:** E, ao lado do cavalo. **Andar:** trote largo; Shift galopa; agachar põe no passo. **Assobiar:** O; ele só vem se confia em você e se ouve.
@@ -57,7 +57,7 @@ Arquivos: `src/v8/16x-abrigo.js` (lugar), `88yk-cavalo-corpo.js` (gerado por `fe
 
 Fotos: `previas/inimigos/fotos/jogo-cavalo-*.jpg`.
 
-**Testado em roteiro automático, sem erros:** comprar e devolver, montar e descer, as andaduras, cansaço, assobio, susto e queda, cuidado, carga, gravação, ferida e morte; oito rumos de terreno sem ficar preso nem flutuar; golpe montado do de guerra (5 a 6 acertos em 6, parado e a galope). Sem `?cavalo`, nada disso existe no jogo. Menu e os outros sete inimigos continuam funcionando.
+**Testado em roteiro automático, sem erros:** comprar e devolver, montar e descer, as andaduras, cansaço, assobio, susto e queda, cuidado, carga, gravação, ferida e morte; oito rumos de terreno sem ficar preso nem flutuar; golpe montado do de guerra (5 a 6 acertos em 6, parado e a galope). Menu e os outros sete inimigos continuam funcionando.
 
 ## Falta
 
