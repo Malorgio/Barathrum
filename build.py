@@ -68,6 +68,7 @@ dados['vazios'] = pacote('vazios', arquivos('assets/vazios'))
 dados['guardas'] = pacote('guardas', arquivos('assets/guardas'))
 dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
 dados['emboscada'] = pacote('emboscada', arquivos('assets/emboscada'))
+dados['mercenarios'] = pacote('mercenarios', arquivos('assets/mercenarios'))
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
