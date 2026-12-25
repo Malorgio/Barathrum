@@ -2,7 +2,7 @@
 import {THREE,V,mix,clamp} from '../../chefes/corpo.js';import {CRISTA,TIPOS,foraPescoco} from './corpo.js';import {PELAGEM} from './superficies.js';
 const {sin,cos,max,min,abs}=Math;
 export class Crina{
-  constructor(t,C,U,dens=1){const T=TIPOS[t],dy=-.86*(1-T.al),G=[];this.T=T;this.tp=t;this.dy=dy;this.es=T.es;let k=t.length*7+3;const r=()=>{k=(k*16807)%2147483647;return k/2147483647;},/* dens<1: menos fios, mais largos, para o jogo */lg=Math.pow(dens,-.65),A=(b,p,l,o)=>G.push({b,p:V(p[0],p[1]+dy,p[2]),l,...o,f:Math.max(4,Math.round(o.f*dens)),la:o.la*lg});
+  constructor(t,C,U,dens=1){const T=TIPOS[t],dy=-.86*(1-T.al),G=[];this.T=T;this.tp=t;this.dy=dy;this.es=T.es;let k=t.length*7+3;const r=()=>{k=(k*16807)%2147483647;return k/2147483647;},/* dens<1: menos fios, mais largos, para o jogo */lg=Math.pow(dens,-.65),A=(b,p,l,o)=>G.push({b,p:V(p[0],p[1]+dy,p[2]),l,...o,f:Math.max(4,Math.round(o.f*dens)),la:o.la*lg,es:o.es*(dens<1&&o.k==='c'?1.7:1),tp:o.tp*(dens<1&&o.k==='c'?1.5:1)});
     const c=new THREE.CatmullRomCurve3(CRISTA.map(p=>V(...p))),n=30,cb=u=>u<.40?'n1':u<.70?'n2':'n3',gr=t==='carga'||t==='aldeia'?1.18:t==='guerra'?.92:1;
     for(let i=0;i<n;i++){const u=.06+.90*i/(n-1),p=c.getPoint(u),l=(.27+.13*sin(u*3))*(.85+.3*r())*gr,s=r()<.10?-1:1;A(cb(u),[s*.012,p.y+.030,p.z-.012],l,{f:26,la:.0070,es:.026,tp:.045,sd:s,k:'c'});}
     for(let i=0;i<8;i++)A('cabeca',[(i-3.5)*.009,1.992+.004*r(),.985],.20+.09*r(),{f:20,la:.0060,es:.014,tp:.026,sd:0,k:'t'});
