@@ -79,7 +79,7 @@ Apple M1, 16 GB, 22/12/2026, às 11 h do jogo. Janela de 1440 × 900, resoluçã
 
 ## Ainda falta
 
-- Móveis das casas são os do jogo inteiro (`88s-cidades-dentro.js`), simples demais para esta cidade. Entram na fase 4.
-- O padre que chegou depois, a estalagem por dentro, a noite de portão fechado: fase 4.
+- **Fase 4, primeira parte (25/12):** as seis casas de moradores têm móveis próprios, lareira e luz que sai do fogo (`88r2-derradeira-moveis.js`, fotos em `previas/derradeira/fase4/`, roteiro `ferramentas/foto/derradeira/casas.json`). Visitadas de dia e de noite, sem erro. Capim aparece dentro da primeira casa por instantes logo depois de uma viagem.
+- Falta da fase 4: a estalagem por dentro, o padre que chegou depois, a noite de portão fechado.
 - Sons próprios (corda, madeira, corvo): só gravados e licenciados; nenhum foi baixado.
 - Contorno serrilhado intermitente visto na fase 2: não apareceu nas fotos do jogo, causa não provada.

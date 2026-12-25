@@ -462,7 +462,7 @@ const passos=()=>{const g=(n,f,cel=40,z=null)=>()=>{grupo(n,cel,z);f();},L=[g('t
     /* quem guardou o jogo na cidade antiga não acorda dentro de parede nova */if(confere){confere=false;if(d<230){const q=local(p.x,p.z);if(D.sd(...q)<.3){const w=mundo(...D.solta(...q));p.x=w[0];p.z=w[1];}}}
     const h=dayCycle.hour,esc=ss(.25,.75,dayCycle.darkness||0),[u,v]=local(p.x,p.z);
     {let q=null;for(const c of CASAS)if(Math.abs(u-c.u)<c.ih[0]-.1&&Math.abs(v-c.v)<c.ih[1]-.05)q=c;D.dentro=q;
-     if(q){luzD.position.set(q.u,q.piso+2.5,-q.v);luzD.intensity=mix(15,8,esc)+.5*Math.sin(tt*7);}else luzD.intensity=0;}
+     if(q){const f=q.fogo;if(f){luzD.position.set(f[0],q.piso+f[1],-f[2]);luzD.intensity=mix(30,8.5,esc)*(1+.05*Math.sin(tt*7)+.035*Math.sin(tt*17.3+1));}else{luzD.position.set(q.u,q.piso+2.5,-q.v);luzD.intensity=mix(15,8,esc)+.5*Math.sin(tt*7);}}else luzD.intensity=0;}
     const nave=Math.abs(u-IG.u)<IG.hu&&Math.abs(v-IG.v)<IG.hv;D.coberto=(D.coberto||0)+((nave||D.dentro?1:0)-(D.coberto||0))*Math.min(1,dt*2.5);luzI.intensity+=((nave?9+esc*5:0)-luzI.intensity)*Math.min(1,dt*2);
     if(pronto){camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);D.visiveis=LV.escolhe({position:lc});}
       LV.VID.value=.35+1.25*esc;LV.M.chama.emissiveIntensity=3+4*esc;

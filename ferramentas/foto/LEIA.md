@@ -12,6 +12,11 @@ TAM=1920x1080x1 ROTEIRO=$PWD/ferramentas/foto/roteiro-exemplo.json DEST=/tmp/fot
 - `cidades/visita.json` visita cinco cidades e prova que o personagem chegou (`chegou`, `a` em metros). Viagem pedida com a passagem anterior aberta é ignorada pelo jogo: sempre conferir a posição.
 - Cada passo do roteiro tem `js` (o que rodar), `t` (espera em ms), `n` (nome da foto) e `v` (o que imprimir).
 
+## Medir quadro: primeiro o Mac, depois o jogo
+
+- `vez.sh` espera a carga do Mac baixar e chama a `fila.sh`. Precisa de uma cópia do app (`Teste.app`, com `main.js` daqui como entrada) na pasta de onde roda.
+- `derradeira/referencia-fps.json` mede três pontos de Derradeira que davam 18 a 20 ms em 22/12. **Se eles saírem lentos, o Mac está ocupado e nenhuma outra medida daquela hora vale.** Em 25/12, depois de um reinício, deram 75 a 103 ms, e a versão de 23/12 deu 82 a 205 no mesmo ponto: era o Mac.
+
 ## Fila e roteiros de Hrafnvik
 
 - `fila.sh` roda um teste por vez no Mac, para as medidas não se atrapalharem. É a versão do repositório da fila usada em 23/12: só a sintaxe foi conferida, ainda não rodou.
