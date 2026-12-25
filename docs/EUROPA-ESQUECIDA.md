@@ -1,6 +1,6 @@
 # Europa esquecida: lugares entre as cidades
 
-**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Nada entrou no jogo.** O próximo passo é Felipe aprovar, corrigir ou cortar cada prévia. A aprovação automática não vale aqui: este trabalho exige o sim dele antes de mexer em `src/`, `game-source.html` ou `mac/app/`.
+**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** eles entram no jogo uma região por vez, em versão leve. Os outros 33 lugares ainda não têm prévia e continuam exigindo o sim dele antes de entrar.
 
 São lugares pequenos, inspirados na Europa medieval pouco conhecida, que dão dono, trabalho e perigo ao caminho entre as sete cidades. Não há oitava cidade.
 
