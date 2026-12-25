@@ -11,6 +11,7 @@
   const GR=[['cervoN','cervo',-24,66,3],['cervoS','cervo',10,96,2],['cervoO','cervo',-96,50,3],['cervoL','cervo',58,18,2],['coeN','coelho',-14,47,2],['coeE','coelho',24,50,2],['coeO','coelho',-52,-18,2],['coeS','coelho',42,-46,2],
     ['javL','javali',64,-4,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,2],['matC','lobo',-40,86,1],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
   for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};
+  /* as terras novas acrescentam grupos depois (89zg) */V8.novoGrupo=(id,k,x,z,n)=>{GR.push([id,k,x,z,n]);eco.g[id]={v:n,max:n,ult:0};};V8.gruposBicho=GR;
   Object.assign(ANIMAL_CONF,{urso:{name:'Urso pardo',hp:430,dmg:30,speed:3,aggro:10,souls:0,prey:false}});for(const k in ANIMAL_CONF)ANIMAL_CONF[k].souls=0;
   ANIMAL_CONF.lobo.name='Lobo do vale';ANIMAL_CONF.lobo.hp=88;ANIMAL_CONF.coelho.name='Coelho';
   for(const hz of HOSTILE_ZONES)hz.specs=hz.specs.filter(s=>s[0]!=='lobo'&&s[0]!=='javali');
