@@ -24,3 +24,12 @@ python3 previas/lago-da-revelacao/servidor.py 8791
 - FPS: não medido. A cena passa de 3 milhões de triângulos por quadro; reduzir antes do encaixe.
 - No jogo: cavar o lago, o riacho e as poças; conferir mata, bichos e Vazios nesse trecho.
 - Textos da missão: tabela em `docs/COMECO-NO-VALE.md`.
+
+## No jogo, em montagem (25/12)
+
+Só com `?lagoa=nova`; o jogo normal não mostra a lagoa. Chão e água em `src/v8/16r-lagoa.js`, o que se vê em `src/v8/88z-lagoa.js`, peças em `assets/lagoa-nova/` (geradas por `ferramentas/lagoa/pecas.js` e `pecas.py`, só lendo a prévia).
+
+- **Provado:** trilhas do charco, da ruína e da vila e o píer livres de ponta a ponta.
+- **Fluidez, uma medida em janela:** praia 46 quadros por segundo com o lago e 51 sem ele; caminho da ruína 43.
+- **Falta:** a fogueira não acende nem dá descanso; a pia, o barco e a lamparina são cenário; a névoa da prévia não veio; tela cheia não foi medida; Novo jogo continua em Aldermere; falas novas à espera do sim de Felipe.
+- Fotos: `imagens/jogo-*.jpg`.
