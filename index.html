@@ -77426,7 +77426,7 @@ const CAB={leao:[.95,1.32,.42,.42],touro:[-.62,1.45,.36,.4],mushussu:[-.72,1.52,
   /* trilha, [na ponta do começo: frente, trás], [na ponta do fim: frente, trás] (frente = para dentro da trilha) */
   const L=[['Ferrugal a Derradeira',['Derradeira','Ferrugal'],['Ferrugal','Derradeira']],
     ['Derradeira a Salmoura, pelo brejo',['Salmoura','Derradeira'],['Derradeira','Salmoura']],
-    ['Aurelia a Ukhumar',['Ukhumar','Aurelia'],['Aurelia','Ukhumar']],['Salmoura a Ukhumar',['Ukhumar','Salmoura'],['Salmoura','Ukhumar']],
+    ['Aurelia a Ukhumar',['Ukhumar','Aurelia'],['Aurelia','Ukhumar']],['Aurelia a Hrafnvik',['Aurelia','Hrafnvik'],['Hrafnvik','Aurelia']],['Salmoura a Ukhumar',['Ukhumar','Salmoura'],['Salmoura','Ukhumar']],
     ['trilha do gelo',['Trilha do Gelo',null],['Trilha do Gelo',null]],['trilha da baía de seixo',['Baía de Seixo',null],null],
     ['trilha do farol',['O Farol','Ukhumar'],null],['estrada da ponte',['Ponte da Caldeira',null],null],['subida da caldeira',['A Caldeira','A Ponte'],null]];
   for(const[n,a,b]of L){const T=I.TRI.find(t=>t.nome===n);if(!T){console.warn('placa sem trilha',n);continue;}
