@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 5, Assassinos de Emboscada
 
-**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. No jogo, desligado: só aparece com `?emboscada` no endereço, até ele aprovar a luta. Para ligar, tirar a condição do começo de `src/v8/88yd-emboscada-luta.js`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
+**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. Ele aprovou a luta no jogo em 25/12/2026. No mesmo dia mandou ligar no jogo normal e levar à `main`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
 
 ## Abrir
 
@@ -36,7 +36,7 @@ No máximo dois atacam ao mesmo tempo. Avisos e voltas seguem a ficha (`docs/INI
 
 ## No jogo (24/12)
 
-Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-228,1332,-0.9&auto&emboscada&hora=11`; com `?cena=` nada é salvo.
+Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-205,1324,-0.95&auto&hora=11`; com `?cena=` nada é salvo.
 
 - **Quatro:** chefe, redeiro, besteira e um cortador, que é o corpo do chefe com panos de outra cor.
 - **Sinal antes:** um galho quebra ou um corvo levanta voo, sempre 4 s ou mais antes de o chefe vir pela estrada, de mão baixa.
@@ -45,7 +45,10 @@ Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Par
 - **Fim:** com dois caídos, fogem e voltam em outro dia. Se o chefe caiu, o redeiro volta e arrasta o corpo, que some com o que tinha nos bolsos, a não ser que o jogador fique perto.
 - **Grava** mortos, revistados, pagamento, fuga e corpo levado.
 - **Peso:** 28 a 38 mil triângulos cada um, de perto, e 4,6 a 5,9 mil de longe.
-- **Testado** em roteiro automático: os cinco golpes (acerto, bloqueio e rolamento), rede, cinza, besta, fuga, resgate do corpo, pagamento, saque e gravação. **FPS no jogo: ainda sem medida.**
+- **Testado** em roteiro automático: os cinco golpes (acerto, bloqueio e rolamento), rede, cinza, besta, fuga, resgate do corpo, pagamento, saque e gravação. **FPS no jogo, em 1280 por 720, no M1: 40 de dia e 41 à noite com o bando lutando; 53 e 52 sem ele.** Pior quadro com o bando: 50 ms. Medido de novo em 25/12, já com a `main` do dia e o Mac em uso: 32 de dia (29 a 33) e 34 à noite (32 a 35) com o bando; 41 e 46 sem ele; pior quadro, 85 ms.
+- **Salto:** o chefe mede o alcance ao sair do chão e não corrige mais; acerta quem fica parado de 2,0 a 2,8 m e erra quem rola.
+- **Máscara:** na versão leve, a pele coberta pelo pano sai e o pano da boca vira uma superfície só. **Arma caída** deita seguindo a inclinação da estrada.
+- **Fotos do jogo:** [isca](../fotos/jogo-emboscada-isca.jpg), [chefe](../fotos/jogo-emboscada-chefe.jpg), [bando](../fotos/jogo-emboscada-bando.jpg), [redeiro](../fotos/jogo-emboscada-redeiro.jpg), [rede](../fotos/jogo-emboscada-rede.jpg), [besteira](../fotos/jogo-emboscada-besteira.jpg), [besta](../fotos/jogo-emboscada-besta.jpg), [morte](../fotos/jogo-emboscada-morte.jpg).
 - **Refazer:** `assar.html?so=0`, `1` e `2` grava em `ferramentas/assados/emboscada-jogo/`; `python3 ferramentas/emboscada.py` gera `src/v8/88yc-emboscada-corpo.js` e `assets/emboscada/`; `python3 build.py`. À mão: `88yd-emboscada-luta.js`.
 
 ## Arquivos
