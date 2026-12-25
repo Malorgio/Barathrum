@@ -225,7 +225,17 @@ No terceiro par o Mac já estava mais lento. **O que continua acima de 150 ms:**
 
 O que sobra no quadro da vila é o primeiro desenho da geometria (1665 envios, sem textura). Repartir por peças ou por material foi testado e piorou: vários quadros seguidos de 100 a 340 ms. A preparação leva cerca de 3 a 5 s, com a vila ainda escondida. As fotos de antes e depois batem.
 
-**Outras cidades, medidas no jogo sem mudança; nada foi mudado nelas:**
+**Ferrugal, Aurelia e a geometria (24/12, à tarde).** O mesmo conserto foi posto em Ferrugal e Aurelia, e `V8.aquece` passou a enviar também a geometria aos poucos (`V8.sobeMalhas`), menos o detalhe de perto, que sobe quando alguém chega. Vale para a vila também. O número é o pior quadro no momento em que a cidade aparece ou logo depois:
+
+| | Antes | Só materiais e texturas | Com a geometria |
+|---|---|---|---|
+| Ferrugal | 1567 e 1261 ms | 555 ms | 234 e 305 ms |
+| Aurelia | 668 e 638 ms | 456 ms | 143 ms |
+| Vila do Nevoeiro | (tabela acima) | 252 ms | 147 ms |
+
+São uma ou duas medidas por caso e a velocidade do Mac variou entre elas: em Aurelia e na vila, a coluna da direita pegou o Mac mais rápido, então parte da diferença vem daí. Uma medida da vila com o Mac muito lento (quadro mediano de 152 ms) deu 473 ms. Ferrugal continua acima da meta de 150 ms. No meio da carga ainda há quadros de 200 a 550 ms, que também existiam antes e não foram investigados. As fotos de antes e depois batem nas duas cidades, do alto e de perto, sem erro de JavaScript. Um dos testes de foto de Aurelia bateu no limite de tempo antes de o jogo ficar pronto, sem causa conhecida; repetido, passou.
+
+**Outras cidades, medidas no jogo antes de qualquer mudança (Ferrugal e Aurelia foram mudadas depois, acima):**
 
 | Cidade | Pior quadro | O que há nele |
 |---|---|---|
