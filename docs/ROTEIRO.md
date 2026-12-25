@@ -2101,12 +2101,12 @@ Doze moradores e cinco crianças, todos já no jogo [R], de `src/v8/35b-salmoura
 - **História:** é o único que conhece o canal por baixo da névoa e diz que não aprendeu, lembrou [R]. O barco é do Belmiro; o braço é dele [R]. Levou carta da Zulmira sem molhar [R].
 - **Laços:** Belmiro, Onofre, Zulmira [R]; Domitila, que guarda prato para ele [R].
 - **Na história:** o barco até a lagoa [R]; recebe o décimo quinto casco [S].
-- **Apresentação** `voz:salmoura.otavio.apresentacao`: "O canal velho sai na sua lagoa. [pausa] Já sabia, não sabia?"
+- **Apresentação** `voz:salmoura.otavio.apresentacao`: "O canal velho sai no rio de Aldermere. A sua lagoa é outra água. [pausa] Já sabia, não sabia?"
 - **Notas de voz:** rapaz de 27 anos, voz jovem e cansada, um pouco culpada; desvia o olhar na voz.
 
 | ID | Tipo | Fala | Origem |
 |---|---|---|---|
-| salmoura.otavio.chegada | chegada | O canal velho sai na sua lagoa. Já sabia, não sabia? | t, mantida |
+| salmoura.otavio.chegada | chegada | O canal velho sai no rio de Aldermere. A sua lagoa é outra água. Já sabia, não sabia? | t, mantida |
 | salmoura.otavio.dia.1 | dia | Na ida eu falo. Na volta eu remo. Não troca a ordem. | d, mantida |
 | salmoura.otavio.dia.2 | dia | Com névoa não vou. A água fica comprida. | d, mantida |
 | salmoura.otavio.dia.3 | dia | Já levei gente daquele píer até o meio do lago. Você é o primeiro que volta para pedir carona. | d, reescrita: "já trouxe seis" ficava ambíguo com a regra da névoa [M] |
@@ -2818,7 +2818,7 @@ Somando, são de 15 a 25 avisos por dia do jogo, quase todos sem nome e sem ganc
 | 2473 | Orbelkampaxis | Oitocentas almas. Nem uma a menos. Ele conta. | Fala dele mesmo em terceira pessoa | "Oitocentas. Eu conto devagar. Não erro." |
 | 2477 | Orbelkampaxis | Tributo aceito. Passe. E ouça: o bispo guarda a chave, eu guardo o resto. | Entrega a pista de bandeja | "Passe. [pausa] O bispo também guarda coisas. Mal." |
 | 3098 | Orbelkampaxis | Meu... tudo... meu... | Grunhido sem conteúdo | "Isso estava no monte. [pausa] Devolva." |
-| 4736 | A Benzedeira | Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. | Contradiz a main: ele é o único que passa [M] | "Saíste daquela água amarrado e vivo. Isso não acontece. Senta antes que alguém veja." |
+| 4736 | A Benzedeira | Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. | Contradiz a main: ele é o único que passa [M] | "Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece. Senta antes que alguém veja." |
 | 2477, 2529 | Orbelkampaxis, a Druida | ...a floresta tem saída pelo rio. / ...eu guardo o resto. | Dão rota pronta; ninguém deve explicar | Trocar a rota explícita por um objeto no lugar (a Ymra dá um galho com musgo do rio) |
 | 7156 | O Taverneiro | Sopa quente, cama no canto e notícia de graça. | Repete a fala do Tobias com outra voz | Usar `vila.tobias.dia.1` |
 | 8310 | O Coveiro | Tu vieste. Poucos vêm. A vila anota isso num lugar que não é papel. | Frase de efeito | "Você veio. Pouca gente vem. Eu anoto. No papel mesmo." |
@@ -2849,7 +2849,7 @@ Hoje os moradores sem nome sorteiam vinte frases soltas [R, linhas 3265–3284].
 | ID | Texto atual | Proposta |
 |---|---|---|
 | povo.boato.1 | Não olha pra névoa. Quem olha, ela olha de volta. | O Dinis diz que o lago olha de volta. O Dinis não sabe nadar, então ele sabe do que fala. |
-| povo.boato.2 | Estranho aqui ou é morto ou é culpado. Qual dos dois é tu? | Você é o que a benzedeira foi ver na lagoa? Ela voltou calada. |
+| povo.boato.2 | Estranho aqui ou é morto ou é culpado. Qual dos dois é tu? | Você é o que a lagoa do Nevoeiro devolveu? A benzedeira desceu lá para ver. Voltou calada. |
 | povo.boato.3 | A gente rezou. O céu fez que não ouviu. | O padre reza na porta da capela todo dia. A porta é a única coisa destrancada na vila. |
 | povo.boato.4 | Não toca no sino. O sino chama eles. | O Elias toca o último toque pra contar quem falta. Ontem faltou um. |
 | povo.boato.5 | Minha mãe dizia: porta fechada, vela acesa, boca calada. | A Dália acende as velas. Ela sabe qual janela apagou antes de ver. |
@@ -2890,7 +2890,7 @@ Hoje os moradores sem nome sorteiam vinte frases soltas [R, linhas 3265–3284].
 |---|---|
 | povo.conversa.1 | "O Lázaro cavou ontem sem ninguém ter morrido." / "Então alguém vai." |
 | povo.conversa.2 | "A Joana trançou nome novo na cesta." / "De quem?" / "Ela não diz." |
-| povo.conversa.3 | "O que veio da lagoa passou pela névoa e voltou com a roupa." / "Ninguém volta com a roupa." |
+| povo.conversa.3 | "O que saiu da água lá no vale passou pela névoa e voltou com a roupa." / "Ninguém volta com a roupa." |
 | povo.conversa.4 | "O Bento não pôs sal no pão hoje." / "Ele nunca põe. Desde a menina." |
 
 ## Contradições com a main quest aprovada
@@ -2978,7 +2978,7 @@ Já corrigidas nas fichas da Parte 5:
 {"id": "voz:salmoura.benedita.apresentacao", "personagem": "Benedita Sal-Grosso, a Salineira", "texto": "Passa por cima do risco, não por dentro. [pausa] Isso. Então é gente.", "notas": "mulher de 52 anos, voz desconfiada e firme, que relaxa um pouco depois da última frase."}
 {"id": "voz:salmoura.celestino.apresentacao", "personagem": "Celestino Torto, o Carpinteiro", "texto": "Essa tábua não. A outra. [pausa] Pronto, pode vir.", "notas": "homem de 41 anos, voz calma e metódica, de artesão; as batidas na madeira entram antes da fala.", "efeito": "duas batidas de nó de dedo em madeira"}
 {"id": "voz:salmoura.ifigenia.apresentacao", "personagem": "Ifigênia das Velas, a Veleira", "texto": "Cuidado com o pavio. [pausa] Está secando, não está à venda.", "notas": "mulher de 29 anos, voz delicada e atenta, com medo contido; estala os dedos de leve quando mente."}
-{"id": "voz:salmoura.otavio.apresentacao", "personagem": "Otávio Remo-Curto, o Barqueiro", "texto": "O canal velho sai na sua lagoa. [pausa] Já sabia, não sabia?", "notas": "rapaz de 27 anos, voz jovem e cansada, um pouco culpada; desvia o olhar na voz."}
+{"id": "voz:salmoura.otavio.apresentacao", "personagem": "Otávio Remo-Curto, o Barqueiro", "texto": "O canal velho sai no rio de Aldermere. A sua lagoa é outra água. [pausa] Já sabia, não sabia?", "notas": "rapaz de 27 anos, voz jovem e cansada, um pouco culpada; desvia o olhar na voz."}
 {"id": "voz:salmoura.perpetua.apresentacao", "personagem": "Perpétua, a do Mastro", "texto": "Foi acidente. [pausa] Todos foram. Pode ler.", "notas": "mulher de 55 anos, voz plana e firme, sem lágrima; diz \"acidente\" com peso de reza."}
 {"id": "voz:salmoura.domitila.apresentacao", "personagem": "Domitila do Caldo, a do Fogo", "texto": "Está molhado. Senta. [pausa] Depois a gente vê quem você é.", "notas": "mulher de 44 anos, voz quente e larga, maternal sem açúcar."}
 {"id": "voz:salmoura.lino.apresentacao", "personagem": "Lino Escama, o Contador de Barcos", "texto": "Catorze. [pausa] Você não é barco. Mas pode contar.", "notas": "menino de 9 anos, voz clara e teimosa."}
@@ -3049,7 +3049,7 @@ O jogo base ainda guarda conversas de antes do elenco novo. Não foi possível c
 
 | Linha | Quem | Texto atual | Proposta | Por quê |
 |---|---|---|---|---|
-| 2537, 3468, 4736 | A Benzedeira | Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. (com variações) | Saíste daquela água amarrado e vivo. Isso não acontece. Senta antes que alguém veja. | O afogado é o único que passa [M] |
+| 2537, 3468, 4736 | A Benzedeira | Tu não és o primeiro que a lagoa devolve. Os outros tentaram sair. (com variações) | Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece. Senta antes que alguém veja. | O afogado é o único que passa [M] |
 | 2541 | A Benzedeira | Ninguém atravessou. Mas o Bispo guardava uma chave, e Orbelkampaxis guarda o resto. Talvez a porta não seja sair. Talvez seja descer. | Ninguém atravessou. O padre de antes escreveu que eles devolvem. Nunca escreveu para onde. | Entregava o plano inteiro; a pista agora é o livro do padre [M] |
 | 2548 | A Benzedeira | Orbelkampaxis. Roubou os sinos fundidos, o ouro da catedral e três gerações de teimosos. | Orbelkampaxis. O que some do vale vai para o monte dele: sino, ouro, gente teimosa. Aceita tributo uma vez. Uma. | Os sinos marcam posse, não foram roubados [M] |
 | 2572 | O velho do poço | Tentei. Acordei na lagoa com a boca cheia de lodo. Desde então conto os que saem de lá. Tu és o nono. Os outros oito... a casa vazia comeu. | Tentei sair uma vez. Acordei na fogueira sem a camisa. Desde então eu fico perto do poço. É mais perto de onde a gente devia estar. | O afogado é o único que sai da lagoa [M]; o Seu Tomé é quem o resgatou [M] |

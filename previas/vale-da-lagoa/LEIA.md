@@ -31,5 +31,5 @@ Ligada no jogo normal; `?lagoa=nao` abre sem ela, para comparar. Chão e água e
 
 - **Provado:** o jogo abre em Aldermere; o lugar tem nome no mapa; trilhas do charco, da ruína e da vila e o píer livres de ponta a ponta; a vila com moradores aparece.
 - **Fluidez, em janela, três medidas seguidas na praia:** 60 quadros por segundo com o lago. Sem ele, 37 a 42 noutro momento, com o Mac mais ocupado: não servem para comparar, só mostram que o lago não derruba o jogo. Largo da vila: 48. Logo ao chegar, enquanto carrega, a praia chegou a marcar 16.
-- **Falta:** a fogueira não acende nem dá descanso; pia, barco e lamparina são cenário; a névoa da prévia não veio; tela cheia não foi medida; Novo jogo continua em Aldermere; falas novas à espera do sim de Felipe.
+- **Falta:** a fogueira não acende nem dá descanso; pia, barco e lamparina são cenário; a névoa da prévia não veio; tela cheia não foi medida; Novo jogo continua em Aldermere. Falas novas e Seu Tomé no largo entraram em 25/12, com o sim de Felipe.
 - Fotos: `imagens/jogo-*.jpg`.

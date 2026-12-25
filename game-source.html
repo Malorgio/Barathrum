@@ -2403,7 +2403,7 @@ let druidRef=null;
 /* ---- diálogos profundos: árvores com escolhas e consequências leves ---- */
 const DIALOGUES={
   benzedeira:{start:'raiz',nodes:{
-    raiz:{text:'Saíste daquela água amarrado e vivo. Isso não acontece. Tu vais perguntar o quê?',
+    raiz:{text:'Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece. Tu vais perguntar o quê?',
       choices:[['O que é a névoa?','nevoa'],['O tempo vai virar?','tempo'],['Quem é o Bispo?','bispo'],['E o dragão?','dragao'],['Nada. Obrigado.','fim']]},
     nevoa:{text:'A névoa desceu no inverno em que o poço amanheceu preto. Ela não prende, menino. Ela devolve. Quem sai, volta sem nada. Quem insiste, volta sem nome.',
       choices:[['Como se atravessa?','atravessa'],['Voltar','raiz']]},
@@ -3130,7 +3130,7 @@ function spawnWave(zone,pts,label){
 const villagers=[];
 const VILLAGER_LINES=[
   'O Dinis diz que o lago olha de volta. O Dinis não sabe nadar, então ele sabe do que fala.',
-  'Você é o que a benzedeira foi ver na lagoa? Ela voltou calada.',
+  'Você é o que a lagoa do Nevoeiro devolveu? A benzedeira desceu lá para ver. Voltou calada.',
   'O padre reza na porta da capela todo dia. A porta é a única coisa destrancada na vila.',
   'O Elias toca o último toque pra contar quem falta. Ontem faltou um.',
   'A Dália acende as velas. Ela sabe qual janela apagou antes de ver.',
@@ -3332,7 +3332,7 @@ function talkVillager(v){
     document.getElementById('questTxt').textContent=questText();return;}
   if(v===benzedeira){
     if(quests.herb===0){quests.herb=1;
-      showDialogue(v.name,'Saíste daquela água amarrado e vivo. Isso não acontece. Traz erva amarga da plantação, e não mastiga.');}
+      showDialogue(v.name,'Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece. Traz erva amarga da plantação, e não mastiga.');}
     else if(quests.herb===1&&quests.qherb){quests.herb=2;quests.qherb=false;player.trust+=2;
       player.bandage+=2;player.pain=Math.max(0,player.pain-45);player.bleed=0;
       showDialogue(v.name,'Isso. Rezo baixo pra eles não ouvirem. Toma pano e erva.');flashPrompt('+2 curativos · dor aliviada');}
@@ -5699,7 +5699,7 @@ function updateVillageLife(dt){
       if(d<6&&chatTimer<=0){chatTimer=26+Math.random()*20;
         showDialogue(v.name,['O Lázaro cavou ontem sem ninguém ter morrido. Então alguém vai.',
           'A Joana trançou nome novo na cesta. De quem, ela não diz.',
-          'O que veio da lagoa passou pela névoa e voltou com a roupa. Ninguém volta com a roupa.',
+          'O que saiu da água lá no vale passou pela névoa e voltou com a roupa. Ninguém volta com a roupa.',
           'O Bento não pôs sal no pão hoje. Ele nunca põe. Desde a menina.'][Math.floor(Math.random()*4)]);}
     }
   }
