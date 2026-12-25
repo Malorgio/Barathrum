@@ -1,13 +1,14 @@
-/* ---------- NOITE ESTRELADA (prévia, fora do jogo) ----------
-   Céu de verdade em volta de um polo: a mesma estrela volta na mesma hora e estação, e as seis constelações do Barathrum
-   nascem, sobem e se põem. Uma nuvem de pontos, um domo com a Via Láctea assada uma vez, a lua com fase e a estrela cadente.
-   Eixos do jogo: leste +x, norte -z. Ano de 72 dias (12 meses de 6), lua de 12 dias. */
-function CEU_NOITE(THREE,rr,{raio=1600}={}){
+/* ---------- NOITE ESTRELADA: O CÉU ----------
+   Fases 5 e 6 de docs/CEUS.md; prévia em previas/noite-estrelada. Aprovado por Felipe em 25/12.
+   Céu em volta de um polo: a mesma estrela volta na mesma hora e estação, e as seis constelações do Barathrum nascem, sobem
+   e se põem. Uma nuvem de pontos, um domo com a Via Láctea assada uma vez, a lua com fase, as nuvens da noite e a estrela cadente.
+   Não depende do jogo: quem liga é o 89zk. Eixos: leste +x, norte -z. Ano de 72 dias (12 meses de 6), lua de 12 dias. */
+V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
   const R=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),LAT=38*R,ANO=72,LUA=12;
   let sm=20261225;const rnd=()=>{sm=sm+0x6D2B79F5|0;let t=Math.imul(sm^sm>>>15,1|sm);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   /* giro do céu: polo ao norte, a 38 graus de altura */
   const INC=new THREE.Quaternion().setFromAxisAngle(V(1,0,0),LAT-Math.PI/2),Y=V(0,1,0),qa=new THREE.Quaternion();
-  const giro=(dia,h,q=new THREE.Quaternion())=>q.copy(INC).multiply(qa.setFromAxisAngle(Y,-2*Math.PI*(h/24+(dia-1)/ANO)));
+  const giro=(dia,h,q=new THREE.Quaternion())=>q.copy(INC).multiply(qa.setFromAxisAngle(Y,-2*Math.PI*(h/24+(dia-1+h/24)/ANO)));
   const rumo=(az,alt)=>V(Math.sin(az*R)*Math.cos(alt*R),Math.sin(alt*R),-Math.cos(az*R)*Math.cos(alt*R));
 
   /* ---- constelações: [x para a direita, y para cima (graus), grandeza, cor] e os traços ---- */
@@ -116,7 +117,7 @@ function CEU_NOITE(THREE,rr,{raio=1600}={}){
     return{idade:a,luz,cresce:a<.5,dir:S.multiplyScalar(Math.cos(H)*Math.cos(dc)).add(V(-Math.sin(H)*Math.cos(dc),0,0)).addScaledVector(pl,Math.sin(dc)).normalize()};};
 
   /* ---- nuvens da noite: passam na frente das estrelas e da lua, com a cor do horizonte; a lua só acende a borda perto dela ---- */
-  const TN=512,dn=new Uint8Array(TN*TN*4),gr=(x,y,f,o)=>{const i=Math.floor(x*f),j=Math.floor(y*f),s=t=>t*t*(3-2*t),a=s(x*f-i),b=s(y*f-j),h=(p,q)=>ha((p%f+f)%f+o,(q%f+f)%f+o*3,o);return(h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b;};
+  const TN=512,dn=new Uint8Array(TN*TN*4),gd={},gr=(x,y,f,o)=>{const i=Math.floor(x*f),j=Math.floor(y*f),s=t=>t*t*(3-2*t),a=s(x*f-i),b=s(y*f-j),G=gd[o]||(gd[o]=Float32Array.from({length:f*f},(_,k)=>ha(k%f+o,(k/f|0)+o*3,o))),h=(p,q)=>G[q%f*f+p%f];return(h(i,j)*(1-a)+h(i+1,j)*a)*(1-b)+(h(i,j+1)*(1-a)+h(i+1,j+1)*a)*b;};
   for(let j=0;j<TN;j++)for(let i=0;i<TN;i++){const x=i/TN,y=j/TN;let v=0,w=0,a=.5;for(let o=0;o<6;o++){v+=a*gr(x,y,4<<o,o+1);w+=a*gr(x,y,3<<o,o+11);a*=.5;}const k=(j*TN+i)*4;dn[k]=v*259;dn[k+1]=w*259;dn[k+3]=255;}
   const tn=new THREE.DataTexture(dn,TN,TN);tn.wrapS=tn.wrapT=THREE.RepeatWrapping;tn.minFilter=THREE.LinearMipmapLinearFilter;tn.magFilter=THREE.LinearFilter;tn.generateMipmaps=true;tn.needsUpdate=true;
   const UN={m:{value:tn},cob:{value:.5},op:{value:0},an:{value:0},luar:U.luar,lua:UV.lua,base:{value:V(.02,.03,.04)}};
@@ -158,4 +159,4 @@ function CEU_NOITE(THREE,rr,{raio=1600}={}){
   /* onde está cada constelação agora: rumo e altura em graus */
   const onde=(dia,hora)=>{const q=giro(dia,hora);return C.map(c=>{const d=c.c.clone().applyQuaternion(q);return{id:c.id,nome:c.nome,az:Math.round((Math.atan2(d.x,-d.z)/R+360)%360),alt:Math.round(Math.asin(d.y)/R)};});};
   return{raiz,anda,onde,luaDe,cadente,tracos,via,estrelas,disco,C,n,giro};
-}
+};

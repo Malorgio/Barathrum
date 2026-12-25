@@ -1,6 +1,6 @@
-# Noite estrelada (prévia, fora do jogo)
+# Noite estrelada (prévia aprovada em 25/12)
 
-Fases 5 e 6 de `docs/CEUS.md`. Nada daqui entra no jogo sem o sim de Felipe.
+Fases 5 e 6 de `docs/CEUS.md`. Felipe aprovou em 25/12, e o céu entrou no jogo.
 
 **Ver:** `python3 previas/noite-estrelada/servidor.py` e abrir `http://localhost:8798/previas/noite-estrelada/`. Arrastar olha em volta; há controles de hora e dia do ano. A serra da página é só apoio.
 
@@ -25,8 +25,8 @@ O céu e o chão têm quase a mesma cor média, um azul-ardósia escuro. As estr
 Lua gigante, véus de gás colorido, estrelas com brilho de lente, luz atrás das constelações, brasa na cauda da estrela cadente. Das referências: aurora magenta, segunda lua ou planeta, estrela em cruz. Uma aurora contida só caberia no norte, com motivo, e em outra prévia.
 
 ## Arquivos
-- `ceu-noite.js`: o céu inteiro, sem depender do jogo.
-- `no-jogo.js`: a ligação com o jogo, usada só na cópia de teste.
+- `src/v8/89zj-ceu-noite.js`: o céu inteiro, sem depender do jogo (a página usa este mesmo arquivo).
+- `src/v8/89zk-noite.js`: a ligação com o jogo.
 - `index.html`, `servidor.py`: a página e o servidor que grava as fotos em `imagens/`.
 
 ## Teste em cópia do jogo, 25/12

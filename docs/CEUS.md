@@ -91,6 +91,20 @@ O céu agora sai dos números contínuos do tempo (`weather.cur`: escuridão, ch
 - a chuva com mais textura;
 - estação e bioma.
 
+## Fases 5 e 6: noite estrelada e constelações (25/12/2026)
+
+Aprovada por Felipe em 25/12, depois de duas voltas de prévia (`previas/noite-estrelada/LEIA.md`: a regra tirada das referências e o que foi descartado). Código: `src/v8/89zj-ceu-noite.js` (o céu) e `src/v8/89zk-noite.js` (a ligação com o jogo).
+
+- Céu, névoa e luz do chão seguem o mesmo azul-ardósia; a cor viva fica para o fogo.
+- 26 mil estrelas que giram em volta do polo, Via Láctea de grão de estrela, nuvens da noite na frente das estrelas e da lua.
+- Lua com fase num ciclo de doze dias; a luz do chão acompanha.
+- As seis constelações nascem e se põem na sua estação, e o rumo que o jogo informa é o que está no céu.
+- Estrela cadente rara, a cada 5 a 15 minutos de noite limpa.
+
+**Testado no app copiado (25/12):** luar, noite de lua fina, meio-dia, crepúsculo, chuva, praça de Aldermere, cripta, save e volta, sem erros. O céu não salta à meia-noite. Fluidez na lagoa, 1440x900, medidas alternadas: 51,8 quadros por segundo com o céu novo e 50,8 com o antigo. Criar o céu custa 0,17 s na abertura com o Mac livre (0,5 s com ele ocupado).
+
+**Ainda falta:** eclipse; serras velhas de Aldermere, chapadas e meio transparentes (já eram assim); significado da estrela cadente na história; morador que aponta a constelação; relva menos verde longe da lua; nuvem baixa que às vezes parece mancha.
+
 ## Publicação
 
 Segue a mesma regra decidida para as águas em 20/12/2026: cada etapa testada vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.
