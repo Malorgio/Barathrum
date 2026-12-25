@@ -1,8 +1,8 @@
 /* ---------- V8.16r — LAGOA DA REVELAÇÃO: O CHÃO E A ÁGUA ----------
    O lago recriado para a abertura, aos pés da Vila do Nevoeiro, e o vale por onde o Charco dos Vazios escorre até ele.
    Relevo e linhas vêm de assets/lagoa (assados por ferramentas/lagoa a partir das prévias aprovadas em 24/12/2026). O charco é de 16p e não muda.
-   Só com ?lagoa=nova, até Felipe ver no jogo. Local (x,z) = mapa (-3690 - z, 660 + x); altura sobre a água do lago, em 21. */
-if(/[?&]lagoa=nova/.test(location.search)){
+   No jogo desde 25/12/2026 (sim de Felipe); ?lagoa=nao abre sem ela, para comparar. Local (x,z) = mapa (-3690 - z, 660 + x); altura sobre a água do lago, em 21. */
+if(!/[?&]lagoa=nao/.test(location.search)){
   const {ss,mix,clamp,noise}=V8,hyp=Math.hypot,I=V8.ilha,D=ILHA_LAGOA,LX=-3690,LZ=660,LY=21,{x0,z0,st,nx,nz}=D,n=nx*nz;
   const H=new Int16Array(n),W=new Uint8Array(n);{const s=atob(D.b);let a=0;for(let k=0;k<n;k++){a=(a+(s.charCodeAt(k)|s.charCodeAt(n+k)<<8))<<16>>16;H[k]=a;W[k]=s.charCodeAt(2*n+k);}}
   const le=(A,x,z)=>{const u=clamp((x-x0)/st,0,nx-1.001),v=clamp((z-z0)/st,0,nz-1.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*nx+i;return(A[k]*(1-f)+A[k+1]*f)*(1-g)+(A[k+nx]*(1-f)+A[k+nx+1]*f)*g;};

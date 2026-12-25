@@ -1,8 +1,9 @@
 /* ---------- V8.88z — LAGOA DA REVELAÇÃO: O QUE SE VÊ ----------
    Água do lago, riacho e poças, junco em pedaços de 24 m que somem ao longe, e a laje da estrada do sal. O chão está em 16r.
-   Píer, barco, ruína, fogueira e pedras vêm da prévia aprovada (assets/lagoa-nova, por ferramentas/lagoa). Só com ?lagoa=nova. */
+   Píer, barco, ruína, fogueira e pedras vêm da prévia aprovada (assets/lagoa-nova, por ferramentas/lagoa). */
 if(V8.lagoa2){
   const L=V8.lagoa2,{ss,mix,noise}=V8,hyp=Math.hypot,PI=Math.PI,raiz=new THREE.Group();raiz.name='lagoa';raiz.userData.keep=true;scene.add(raiz);
+  {const[X,Z]=L.mapa(0,5),q={id:'lagoaRevelacao',name:'Lagoa da Revelação',x:X,z:Z,r:70};PLACES.push(q);V8.lugarTipo[q.id]='fogo';V8.lugaresBussola.push({id:q.id,x:X,z:Z});}
   let feita=false;const perto=[];
   const geo=(P,I,N)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);if(N)g.computeVertexNormals();else g.setAttribute('normal',new THREE.Float32BufferAttribute(P.map((_,i)=>i%3===1?1:0),3));return g;};
   const poe=(g,m,o={})=>{const h=new THREE.Mesh(g,m);h.userData.keep=true;h.receiveShadow=true;h.renderOrder=o.ordem||0;h.castShadow=!!o.sombra;raiz.add(h);return h;};
