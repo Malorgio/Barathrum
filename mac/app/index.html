@@ -88170,7 +88170,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
   const RUMO=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'],rumo=(a,b)=>RUMO[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(PI/4))+8)%8];
   /* ---- o que sai: a raridade é do lugar e não muda com nova tentativa ---- */
   const IT=V8.ITENS||{},nomeDe=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&WEAPONS[b].name:a==='a'?ARMORS[b]&&ARMORS[b].name:a==='p'?V8.PECAS[b]&&V8.PECAS[b][0]:IT[k]&&IT[k][1];};
-  const FORA=/chave|bispo|lenhador|relíqu|uni_|fundador/i;
+  const FORA=/vida_|chave|bispo|lenhador|relíqu|uni_|fundador/i;
   let PO=null;const potes=()=>{if(PO)return PO;PO={comum:[],incomum:[],raro:[],epico:[]};const rr=q=>q==='lendario'?null:PO[q||'comum'];for(const k in WEAPONS)if(!FORA.test(k+WEAPONS[k].name)&&!WEAPONS[k].natural){const p=rr(WEAPONS[k].rarity);p&&p.push('w:'+k);}for(const k in ARMORS)if(!FORA.test(k+ARMORS[k].name)&&k!=='trapos'){const p=rr(ARMORS[k].rarity);p&&p.push('a:'+k);}for(const k in V8.PECAS){const p=rr(V8.PECAS[k][6]);p&&p.push('p:'+k);}
     for(const k in IT){const q=IT[k],v=+q[6]||0;if(FORA.test(k+q[1])||q[2]==='missão'||/[Cc]arta|[Ll]ista|crua|fresco/.test(q[1]))continue;(v>=90?PO.raro:v>=28?PO.incomum:PO.comum).push(k);}return PO;};
   const LUME={comum:[14,30],incomum:[30,60],raro:[60,120],epico:[140,240]};
@@ -88309,13 +88309,68 @@ encaixes:{
   #pas.item .peca{display:block;position:absolute;left:50%;top:47%;height:52vh;width:52vh;transform:translate(-50%,-50%);object-fit:contain;filter:drop-shadow(0 2.4vh 2.6vh rgba(0,0,0,.85))}
   #pas.item h1{left:0;right:0;top:7.5vh;text-align:center;font-size:5.6vh}
   #pas.item h2,#pas.item.hist h2{left:50%;top:auto;bottom:11vh;transform:translateX(-50%);width:min(62vw,104vh);text-align:center;font:400 2.35vh/1.5 Alegreya,serif;border-top:0;padding-top:0}
-  #pas.item .segue{left:0;right:0;text-align:center;bottom:5vh}`;document.head.appendChild(css);
+  #pas.item .segue{left:0;right:0;text-align:center;bottom:5vh}
+  #pas.item.cena .peca{height:58vh;width:min(76vw,82vh);object-fit:cover;filter:contrast(1.06);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%)}
+  #v8penaM{margin-top:5vh;max-width:min(70vw,96vh);text-align:center;font:400 19px/1.5 Alegreya,serif;color:#a99b80}`;document.head.appendChild(css);
   const im=new Image();im.className='peca';im.alt='';PS.insertBefore(im,PS.querySelector('h1'));
-  const FO={},vez={};let n=0;const texto=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&[WEAPONS[b].name,WEAPONS[b].desc]:V8.PECAS[b]&&[V8.PECAS[b][0],V8.PECAS[b][9]];};
+  const FO={};const texto=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&[WEAPONS[b].name,WEAPONS[b].desc]:V8.PECAS[b]&&[V8.PECAS[b][0],V8.PECAS[b][9]];};
+  /* ---- as outras cartas: criatura, pena e guerra. Uma história por vez, e nenhuma volta antes de todas passarem ---- */
+  const FT=V8_TELAS.fotos||{},S7=V8.seteDegraus;
+  const CRIA=[['vazio','Os Vazios do Charco','Três homens ficaram na lama segurando a passagem para que os outros corressem. Ninguém voltou para dizer que podiam soltar. Eles ainda seguram.'],
+    ['cacador','O Caçador','Ele não persegue. Escolhe onde você vai pisar amanhã e espera lá. Os laços são de tripa, porque corda faz barulho. Quem achou um, passou por três.'],
+    ['guardas','O Escudeiro e o Lanceiro','Aprenderam a lutar presos pela cintura com um metro de corda. A corda foi tirada há anos. Nenhum dos dois se afasta mais do que ela.'],
+    ['brutamontes','O Brutamontes','Foi vendido como boi de carga aos nove anos, com recibo. Guarda o recibo dobrado na bota. Cobra passagem porque um dia quer comprar de volta o que está escrito nele.']];
+  const GUER=[['w:alabarda','A Guerra das Medidas','Aurelia e Ferrugal brigaram dois invernos pelo tamanho de um arrátel. Morreram setecentos. No acordo, cada cidade ficou com o seu, e o trigo dos mortos foi vendido pelos dois.'],
+    ['w:lanca','O Cerco dos Afilhados','Hrafnvik pôs na primeira fila os filhos de quem lhe devia. Do outro lado estavam os padrinhos. Durou uma tarde. As lanças foram devolvidas às famílias, limpas, com a conta do conserto.'],
+    ['w:besta','A Guerra que Ninguém Declarou','Salmoura fechou o sal. Ukhumar fechou os poços. Passaram um ano inteiro sem um golpe, e enterraram mais gente do que em qualquer batalha. As duas cidades chamam aquele ano de paz.'],
+    ['w:pa','A Trégua dos Coveiros','No terceiro mês, os coveiros dos dois lados pararam de cavar. Os capitães ofereceram o dobro. Eles pediram que os capitães segurassem os pés. A guerra acabou naquela semana.']];
+  let mem={};try{mem=JSON.parse(localStorage.getItem('barathrum-cartas')||'{}')||{};}catch(e){}
+  /* saco de sorteio guardado entre sessões */
+  const tira=(nome,L)=>{let m=Array.isArray(mem[nome])?mem[nome].filter(k=>L.includes(k)):[];if(!m.length){m=L.slice();for(let i=m.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[m[i],m[j]]=[m[j],m[i]];}if(m.length>1&&m[m.length-1]===mem[nome+'u'])m.reverse();}const k=m.pop();mem[nome]=m;mem[nome+'u']=k;return k;};
+  const guarda=()=>{try{localStorage.setItem('barathrum-cartas',JSON.stringify(mem));}catch(e){}};
+  const ORDEM=['cidade','item','pena','cidade','criatura','guerra'];
+  const carta=(tipo,nome)=>{if(tipo==='item'){const L=(DE[nome]||DE['A província']).filter(k=>E&&E.FAB[k]&&texto(k));if(!L.length)return null;const k=tira('i:'+(DE[nome]?nome:'A província'),L);return{k,t:texto(k)};}
+    if(tipo==='guerra'){const L=GUER.map(g=>g[0]).filter(k=>E&&E.FAB[k]);if(!L.length)return null;const g=GUER.find(q=>q[0]===tira('g',L));return{k:g[0],t:[g[1],g[2]]};}
+    if(tipo==='criatura'){const L=CRIA.map(c=>c[0]).filter(k=>FT['carta-'+k]);if(!L.length)return null;const c=CRIA.find(q=>q[0]===tira('c',L));return{f:FT['carta-'+c[0]],t:[c[1],c[2]]};}
+    if(tipo==='pena'&&S7){const L=S7.L.filter(P=>P.pena&&FT['carta-p-'+P.id]).map(P=>P.id);if(!L.length)return null;const P=S7.de[tira('p',L)];return{f:FT['carta-p-'+P.id],t:[P.nome,P.pena]};}return null;};
   /* a leitura pede o texto antes: aqui só se troca o que ela mostra */
-  const _l=V8.lePassagem;V8.lePassagem=function(nome){PS.classList.remove('item');_l.apply(this,arguments);const L=DE[nome];if(!L||!E||++n%3!==0)return;const k=L[vez[nome]=((vez[nome]??(Math.random()*L.length|0))+1)%L.length],t=texto(k);if(!t||!E.FAB[k])return;
-    try{im.src=FO[k]||(FO[k]=E.fotografa(k,900));}catch(e){console.warn('carga item',k,e);return;}PS.classList.add('item','hist');PS.querySelector('h1').textContent=t[0];PS.querySelector('h2').textContent=t[1];};
+  const _l=V8.lePassagem;V8.lePassagem=function(nome){PS.classList.remove('item','cena');_l.apply(this,arguments);if(!nome)return;const q=mem.n=((mem.n|0)+1)%ORDEM.length,forca=V8.cargaItem.forca;let c=null;try{for(let i=0;i<ORDEM.length&&!c;i++){const tp=forca||ORDEM[(q+i)%ORDEM.length];if(tp==='cidade')break;c=carta(tp,nome);if(forca)break;}if(c)im.src=c.f||FO[c.k]||(FO[c.k]=E.fotografa(c.k,900));}catch(e){console.warn('carta',e);c=null;}
+    guarda();if(!c)return;PS.classList.add('item','hist');PS.classList.toggle('cena',!!c.f);PS.querySelector('h1').textContent=c.t[0];PS.querySelector('h2').textContent=c.t[1];};
+  /* a morte também conta uma história, a da pena mais perto de onde se caiu */
+  const sub=document.querySelector('#death .sub');if(sub&&S7&&S7.L.length){const h=document.createElement('div');h.id='v8penaM';sub.after(h);const _d=die;die=function(){const p=player.pos,na=player.zone==='vila';_d.apply(this,arguments);let P=null,m=1e9;if(na)for(const q of S7.L)if(q.pena){const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<m&&q.id!==mem.mu){m=d;P=q;}}if(!P){const L=S7.L.filter(q=>q.pena&&q.id!==mem.mu);P=L[Math.random()*L.length|0];}if(P){mem.mu=P.id;guarda();h.textContent=P.nome+'. '+P.pena;}};}
   V8.cargaItem={DE,FO};
+}
+</script>
+<script type="text/plain" data-p="89zw-vidas">/* ---------- V8.89zw — VIDAS ESPALHADAS ----------
+   Três pessoas, cinco coisas de cada uma, cada coisa num recipiente diferente e longe das outras. Não há lista, contagem nem prêmio:
+   quem junta entende uma pessoa. A coisa certa sai sempre do mesmo lugar, no lugar do saque comum. */
+if(V8.achados&&V8.ITENS&&V8.coisas){
+  const A=V8.achados,IT=V8.ITENS,CO=V8.coisas,F=V8.estudio&&V8.estudio.FAB,hyp=Math.hypot;
+  const VIDA=[
+    /* a ama que criou o filho de outra e vendeu o próprio */
+    [['ama1','Boneca de pano','Boneca de um braço','Recheada com cabelo de duas cores.|Uma mãe fez para a filha e deu à filha da patroa, que tinha outras nove.|O braço ficou na mão da que não ganhou.'],
+     ['ama2','Lista de dívidas','Conta de leite','«Dois anos de peito, a tanto por mês, menos os dias de febre.»|Assinada pela casa grande de Aurelia e, com uma cruz, pela ama.|Não consta que a ama tivesse filho. Alguém escreveu ao lado, com outra tinta: tinha.'],
+     ['ama3','Pente de osso','Pente de dentes largos','Ainda cheira a óleo de oliva.|Ela penteava a menina rica toda noite, cem vezes, e contava em voz baixa.|Parava sempre em oitenta e três. Era a idade, em semanas, da outra.'],
+     ['ama4','Carta de amor','Carta que não é de amor','«Vendi porque com você ela comia. Não venha buscar. Ela já chama a outra de mãe, e a outra atende.»|Dobrada até rasgar nas dobras.|Quem recebeu guardou dezenove anos sem abrir, e abriu uma vez.'],
+     ['ama5','Medalhão com cabelo','Medalhão das duas','Dois cachos, um claro e um escuro, no mesmo nó.|Estava no pescoço de uma mulher rica, enterrada em Aurelia com honras de mãe.|O verso diz «perdoada». Não diz por quem.']],
+    /* o carrasco que cobrava de menos */
+    [['car1','Moeda para o morto','Moeda com furo','O condenado pagava ao carrasco para que fosse rápido.|Esta tem um furo no meio: ele a devolvia pendurada num cordão, para a viúva.|Nenhuma viúva quis. Ele usava todas.'],
+     ['car2','Livro de contas','Caderno de pesos','Altura, peso, comprimento da corda. Quatrocentos e doze nomes, letra firme.|No quatrocentos e treze a letra treme. O peso é de criança.|A página seguinte está em branco, e todas as outras.'],
+     ['car3','Navalha','Navalha de barbeiro','Era o ofício do pai, e o dele também, até a cidade precisar de outro.|Barbeava o condenado na véspera, de graça, e conversava sobre o tempo.|Diziam que ninguém em Hrafnvik tinha a mão mais leve.'],
+     ['car4','Brinquedo de madeira','Cavalinho sem rabo','Talhado com paciência e má técnica.|Ele o levou à cela na última noite. O menino perguntou se podia ficar.|Ele disse que sim, e depois teve de ir buscar.'],
+     ['car5','Mortalha','Mortalha pequena demais','Costurada à mão por quem não sabia costurar.|Tem o tamanho certo para uma criança, e um homem adulto foi achado com ela dobrada sobre o rosto.|A corda dele estava medida com exatidão.']],
+    /* o fiador: mentira que virou santidade */
+    [['san1','Rosário de madeira','Rosário novo','As contas não têm desgaste nenhum.|O eremita da serra o segurava só quando subia alguém.|Vendia as contas uma a uma, e no dia seguinte o rosário estava inteiro.'],
+     ['san2','Prato de estanho','Prato do jejum','«Quarenta anos sem comer», dizem os que subiram para ver.|Há marca de faca por toda parte, e gordura na borda.|Foi achado embaixo da cama, embrulhado num pano bordado por uma devota.'],
+     ['san3','Diário de viagem','Diário do eremita','«Hoje curei um cego. Ele já enxergava quando chegou, mas chorou tanto que não tive coragem.»|A letra vai ficando menor a cada ano.|A última linha: «E se for verdade, e eu for o único que não sabe?»'],
+     ['san4','Vela votiva','Vela que não acendeu','Trazida por uma mãe, de joelhos, desde Salmoura.|Ele a recusou. Foi a única coisa que recusou na vida.|Guardou-a com o nome da criança enrolado no pavio, e aprendeu a rezar aquela noite.'],
+     ['san5','Osso grande demais','Relíquia do santo da serra','O fêmur que os fiéis beijam é de boi. Ele mesmo o arranjou, em vida, para poupar o trabalho.|O corpo dele foi achado longe dali, ajoelhado diante de uma porta em Salmoura.|O joelho estava gasto até o osso. Esse ninguém guardou.']]];
+  const L=[];VIDA.forEach((v,i)=>v.forEach((o,j)=>L.push([i,j,...o])));const V=V8.vidas={L,em:{}};
+  for(const[,,id,modelo,nome,tx]of L){const k='vida_'+id,K='k:'+k;player.kit[k]=player.kit[k]||0;KIT_KG[k]=.1;KIT_NAME[k]=nome;IT[K]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],nome,'mercadoria',[1,1],1,0,3,tx.split('|').join(' ')];
+    if(!CO.LV[modelo]){console.warn('vida sem desenho',modelo);continue;}V8.coisas.de&&(V8.coisas.de[K]=modelo);if(F)F[K]=g=>{const o=CO.malha(modelo,.5);o.geometry=o.geometry.clone();o.castShadow=false;g.add(o);};}
+  /* cada coisa vai para longe das irmãs: sempre o recipiente que deixa a mais próxima delas mais distante */
+  const r=V8.rnd(4417),livre=A.L.filter(q=>q.t!=='altar'&&q.t!=='ninho'),usa=new Set();for(let i=0;i<VIDA.length;i++){const P=[];for(let j=0;j<5;j++){let m=-1,B=null;for(const q of livre){if(usa.has(q.i))continue;let d=1e9;for(const p of P)d=Math.min(d,hyp(p.x-q.x,p.z-q.z));if(!P.length)d=r()*100;d*=(q.longe?1.15:1)*(.92+r()*.16);if(d>m){m=d;B=q;}}if(!B)break;P.push(B);usa.add(B.i);V.em[B.i]='k:vida_'+VIDA[i][j][0];}}
+  const _s=A.saque;A.saque=q=>{const o=_s(q),k=V.em[q.i];if(!k)return o;const n=[[k,1,'raro'],...o.slice(0,1)];n.lume=o.lume;return n;};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */

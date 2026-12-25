@@ -47,7 +47,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
   const RUMO=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'],rumo=(a,b)=>RUMO[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(PI/4))+8)%8];
   /* ---- o que sai: a raridade é do lugar e não muda com nova tentativa ---- */
   const IT=V8.ITENS||{},nomeDe=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&WEAPONS[b].name:a==='a'?ARMORS[b]&&ARMORS[b].name:a==='p'?V8.PECAS[b]&&V8.PECAS[b][0]:IT[k]&&IT[k][1];};
-  const FORA=/chave|bispo|lenhador|relíqu|uni_|fundador/i;
+  const FORA=/vida_|chave|bispo|lenhador|relíqu|uni_|fundador/i;
   let PO=null;const potes=()=>{if(PO)return PO;PO={comum:[],incomum:[],raro:[],epico:[]};const rr=q=>q==='lendario'?null:PO[q||'comum'];for(const k in WEAPONS)if(!FORA.test(k+WEAPONS[k].name)&&!WEAPONS[k].natural){const p=rr(WEAPONS[k].rarity);p&&p.push('w:'+k);}for(const k in ARMORS)if(!FORA.test(k+ARMORS[k].name)&&k!=='trapos'){const p=rr(ARMORS[k].rarity);p&&p.push('a:'+k);}for(const k in V8.PECAS){const p=rr(V8.PECAS[k][6]);p&&p.push('p:'+k);}
     for(const k in IT){const q=IT[k],v=+q[6]||0;if(FORA.test(k+q[1])||q[2]==='missão'||/[Cc]arta|[Ll]ista|crua|fresco/.test(q[1]))continue;(v>=90?PO.raro:v>=28?PO.incomum:PO.comum).push(k);}return PO;};
   const LUME={comum:[14,30],incomum:[30,60],raro:[60,120],epico:[140,240]};
