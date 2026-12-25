@@ -55,18 +55,28 @@
   /* moita rasteira: os mesmos ramos, deitados em volta do pé */
   const moita=(()=>{const g=abeto(57,1.5,3,7,2).f,p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*2.1,p.getY(i)*.62,p.getZ(i)*2.1);return g;})();
   /* a pedra escaneada é pequena e aqui ela cresce: de perto, o grão da rocha entra em tamanho real, pelos três lados, e some a 45 m */
-  const graoRocha=sh=>{sh.uniforms.ar=V8.chaoU.ar;sh.vertexShader='varying vec3 vGr,vGn;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  /* pedra no deserto é da cor do deserto: clareia, esquenta e guarda areia no que olha para cima. Fora da areia não muda nada */
+  const naAreia=(P,N)=>`{float aQ=smoothstep(1500.,2050.,length(${P}.xz))*smoothstep(.2,.6,texture(mqA,${P}.xz/17920.+.5).b);if(aQ>.01){float aL=dot(diffuseColor.rgb,vec3(.33)),aU=smoothstep(.35,.85,normalize(${N}).y+(aL-.12)*1.2);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.30,.225,.135)*(.45+aL*4.2),vec3(.46,.36,.215),aU*.75),aQ*.85);}}`;
+  {const M=V8.rockM,b0=M.onBeforeCompile;M.onBeforeCompile=function(sh){b0&&b0.apply(this,arguments);sh.uniforms.mqA=V8.chaoU.mq;
+    sh.vertexShader='varying vec3 vPa,vNa;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+     {vec4 q=vec4(transformed,1.);vec3 n=objectNormal;
+     #ifdef USE_INSTANCING
+     q=instanceMatrix*q;n=mat3(instanceMatrix)*n;
+     #endif
+     vPa=(modelMatrix*q).xyz;vNa=mat3(modelMatrix)*n;}`);
+    sh.fragmentShader='uniform sampler2D mqA;varying vec3 vPa,vNa;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+naAreia('vPa','vNa'));};M.customProgramCacheKey=()=>'rocha-areia';M.needsUpdate=true;}
+  const graoRocha=sh=>{sh.uniforms.ar=V8.chaoU.ar;sh.uniforms.mqA=V8.chaoU.mq;sh.vertexShader='varying vec3 vGr,vGn;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
      {vec4 q=vec4(transformed,1.);vec3 n=objectNormal;
      #ifdef USE_INSTANCING
      q=instanceMatrix*q;n=mat3(instanceMatrix)*n;
      #endif
      vGr=(modelMatrix*q).xyz;vGn=mat3(modelMatrix)*n;}`);
-    sh.fragmentShader='uniform highp sampler2DArray ar;varying vec3 vGr,vGn;vec3 grB=vec3(0.);\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    sh.fragmentShader='uniform highp sampler2DArray ar;uniform sampler2D mqA;varying vec3 vGr,vGn;vec3 grB=vec3(0.);\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
      {float d=distance(vGr,cameraPosition),k=1.-smoothstep(22.,45.,d);vec3 X=dFdx(vGr),Y=dFdy(vGr);if(k>.01){vec3 b=pow(abs(normalize(vGn)),vec3(4.));b/=b.x+b.y+b.z;float s=1./1.6,l=0.;
        if(b.x>.06){vec2 u=vGr.zy*s,a=X.zy*s,c=Y.zy*s;l+=b.x*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.x*vec3(0.,q.y,q.x);}
        if(b.y>.06){vec2 u=vGr.xz*s,a=X.xz*s,c=Y.xz*s;l+=b.y*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.y*vec3(q.x,0.,q.y);}
        if(b.z>.06){vec2 u=vGr.xy*s,a=X.xy*s,c=Y.xy*s;l+=b.z*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.z*vec3(q.x,q.y,0.);}
-       grB*=k*.85;diffuseColor.rgb*=mix(1.,.45+l*1.35,k);diffuseColor.rgb=max(diffuseColor.rgb,vec3(.018));}}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(grB,0.)).xyz);');};
+       grB*=k*.85;diffuseColor.rgb*=mix(1.,.45+l*1.35,k);diffuseColor.rgb=max(diffuseColor.rgb,vec3(.018));}}${naAreia('vGr','vGn')}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(grB,0.)).xyz);');};
   /* ================= ESCANEADOS ================= */
   const MD={};for(const fonte of[ILHA_MOD,ILHA_PLT]){const s=atob(fonte),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const n=new DataView(b.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),o=4+n,mt={};
     for(const h of H){const g=new THREE.BufferGeometry(),B=b.buffer;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(B.slice(o+h.p,o+h.p+h.nv*12)),3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B.slice(o+h.n,o+h.n+h.nv*3)),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(B.slice(o+h.u,o+h.u+h.nv*8)),2));g.setIndex(new THREE.BufferAttribute(new Uint16Array(B.slice(o+h.i,o+h.i+h.ni*2)),1));
