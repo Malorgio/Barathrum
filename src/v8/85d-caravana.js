@@ -20,13 +20,13 @@
   /* assalto: mais provável com carga pesada; leva parte do cobre e um pouco do que é mercadoria */
   const assalto=()=>{const p=.1+(carryWeight()>25?.1:0);if(R()>=p)return null;const c=Math.max(0,Math.min(player.coins,Math.max(5,Math.round(player.coins*.35))));player.coins-=c;
     const bens=Object.keys(player.goods||{}).filter(k=>player.goods[k]>0);let levou='';if(bens.length){const k=bens[Math.floor(R()*bens.length)],n=Math.max(1,Math.ceil(player.goods[k]/2));player.goods[k]-=n;levou=', e '+n+' de '+(GOODS[k]?GOODS[k].name.toLowerCase():k);}
-    return'No meio da estrada, salteadores pararam a carroça. Levaram '+c+' cobres'+levou+'. Ninguém se feriu. Ninguém olhou para eles.';};
-  const viaja=paraSal=>{const f=frete();if(player.coins<f){showDialogue('A caravana','São '+f+' cobres com o que você carrega. Conta outra vez.');return;}
+    return'No meio da estrada, salteadores pararam a carroça. Levaram '+c+' Lume'+levou+'. Ninguém se feriu. Ninguém olhou para eles.';};
+  const viaja=paraSal=>{const f=frete();if(player.coins<f){showDialogue('A caravana','São '+f+' Lume com o que você carrega. Conta outra vez.');return;}
     player.coins-=f;const a=atraso(),h=dayCycle.hour+HORAS+a,d=paraSal?CHEGA_SAL:CHEGA_VILA;
     teleport('vila',d.x,d.z,d.yaw);
     setTimeout(()=>{if(h>=24)lastHourSeen=23.9;setDayHour(h%24);player.fatigue=Math.min(100,player.fatigue+12);player.hunger=Math.max(0,player.hunger-14);player.thirst=Math.max(0,player.thirst-14);player.cold=Math.min(100,player.cold+(a?18:8));
       const roubo=assalto();showDialogue('A caravana',[a?'A névoa segurou a carroça '+a+' horas na beira da estrada.':'',paraSal?'Salmoura. O cheiro de peixe chega antes da cidade.':'A vila. Ninguém pergunta de onde a caravana veio.',roubo||''].filter(Boolean).join(' '));saveGame();},900);};
-  const embarca=paraSal=>openChoice('A caravana da estrada velha','Três carroças e gente que não diz de onde é. A viagem leva umas '+HORAS+' horas'+(atraso()?' e, com este tempo, mais':'')+'. O frete pesa com a carga: '+frete()+' cobres.',[['Embarcar, '+frete()+' cobres',()=>setTimeout(()=>viaja(paraSal),0)],['Deixar para outro dia',null]]);
+  const embarca=paraSal=>openChoice('A caravana da estrada velha','Três carroças e gente que não diz de onde é. A viagem leva umas '+HORAS+' horas'+(atraso()?' e, com este tempo, mais':'')+'. O frete pesa com a carga: '+frete()+' Lume.',[['Embarcar, '+frete()+' Lume',()=>setTimeout(()=>viaja(paraSal),0)],['Deixar para outro dia',null]]);
   const quadro=()=>{const[d,q]=proxima();showDialogue('A tábua da caravana','Sai '+q+(d===0?' hoje':d===1?' amanhã':' em '+d+' dias')+', da manhã até as dez. Frete conforme a carga. Com névoa ou tempestade, atrasa.');};
   addInteract('vila',VILA.x,VILA.z,2.4,'Embarcar na caravana',()=>embarca(true),{cond:()=>aqui('vila')});
   addInteract('vila',VILA.x,VILA.z,2.4,'Ler a tábua da caravana',quadro,{cond:()=>!aqui('vila')});

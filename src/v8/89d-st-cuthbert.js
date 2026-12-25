@@ -342,7 +342,7 @@
     for(const[u,v]of VT){caixa(u-.45,u+.45,PISO,PISO+.06,v-.3,v+.3,pedM,.8);for(let i=0;i<4;i++)poe(ceraM,new THREE.CylinderGeometry(.03,.035,r_(.06,.16),6),M4(u+r_(-.35,.35),FL+PISO+.1,Zv(v+r_(-.2,.2))),.7);}}
   /* caixa das esmolas no pé da torre, ao lado da porta: carvalho com cintas de ferro e fenda */
   {const u=2.4,v=1.6;poe(madI,new THREE.BoxGeometry(.5,.8,.4),M4(u,FL+PISO+.4,Zv(v)),.6);for(const y of[.15,.65])poe(V8.oficina.ferF,new THREE.BoxGeometry(.52,.05,.42),M4(u,FL+PISO+y,Zv(v)),.35);PAR.push([u-.3,u+.3,v-.25,v+.25]);
-    for(const it of interactables)if(it.zone==='vila'&&/^Doar 30/.test(it.label)&&hyp(it.x-3.2,it.z+31)<.5){it.x=X(u);it.z=Zv(v)-.5;it.r=1.6;it.label='Doar 30 cobres na caixa das esmolas';}}
+    for(const it of interactables)if(it.zone==='vila'&&/^Doar 30/.test(it.label)&&hyp(it.x-3.2,it.z+31)<.5){it.x=X(u);it.z=Zv(v)-.5;it.r=1.6;it.label='Doar 30 Lume na caixa das esmolas';}}
   /* archote no suporte da parede da torre: o que se pega ao entrar */
   {const u=3.05,v=4;poe(V8.oficina.ferF,new THREE.BoxGeometry(.06,.3,.12),M4(u,FL+PISO+1.7,Zv(v)),.35);poe(madI,new THREE.CylinderGeometry(.03,.04,.6,6),M4(u-.12,FL+PISO+1.9,Zv(v),0,0,.25),.5);
     for(const it of interactables)if(it.zone==='vila'&&it.label==='Pegar tocha'&&hyp(it.x-2,it.z+31)<.5){it.x=X(u-.5);it.z=Zv(v);}}

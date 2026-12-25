@@ -25,7 +25,7 @@ diversos:{
   /* prata falsa: três em quatro passam; a que soa surda fecha a banca por três dias */
   const FECHA=V8.bancaFechada={};
   USO.prataFalsa=['Passar adiante',1,()=>{let v=null,m=3.4;for(const q of villagers){if(q.dead||q.dentro||q.isKid||q.menino||q.hostile||!q.named||(q.zone||'vila')!==player.zone)continue;const d=Math.hypot(q.pos.x-player.pos.x,q.pos.z-player.pos.z);if(d<m){m=d;v=q;}}
-    if(!v)return fe('Falta alguém com pressa.');gasta('prataFalsa');if(R()<.75){player.coins+=4;return fe('Passou. O troco é de verdade. +4 cobres.');}
+    if(!v)return fe('Falta alguém com pressa.');gasta('prataFalsa');if(R()<.75){player.coins+=4;return fe('Passou. O troco é de verdade. +4 Lume.');}
     const sv=((V8.GENTE||{})[v.p]||{}).s||'',id=sv.startsWith('loja:')&&LO&&LO[sv.slice(5)]?sv.slice(5):null;if(id)FECHA[id]=hoje()+3;if(v.p&&V8.lembra)V8.lembra(v.p,'me passou prata falsa',-3);addKarma(-2);fe('Soou surda na mesa. '+(id?'A banca fecha para você.':'A conversa acabou.'));},'Vale quatro cobres para quem não escuta o som. Descoberta, fecha a loja por três dias.'];
   const PASSA={chaveFerro:'Abre de noite uma porta de casa, sem barulho. Uma vez: depois trocam a fechadura.',gazuas:'Ajuda a arrombar porta à noite.',balancaMercado:'Com os pesos, ninguém te engana: compra-se e vende-se um pouco melhor.',pesosChumbo:'Sem a balança, não servem para nada.',anzolLinha:'Peixe raro morde um pouco mais.'};
   /* ---- entrada na mochila ---- */
