@@ -118,8 +118,8 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 - [ ] 2. Ciclo do dia e luz casados com arco solar, lampião e névoa
 - [x] 3. Nuvem com corpo: camada, borda, sombra andando e tempestade (22/12; volume real e sombra casada com a forma do céu por fazer; FPS por medir)
 - [ ] 4. Nublado, chuva e trovão com som real e atraso honesto
-- [ ] 5. Noite estrelada: Via Láctea, poeira estelar, lua com fase, estrela cadente
-- [ ] 6. Constelações do Barathrum nomeadas, com história e navegação
+- [x] 5. Noite estrelada: Via Láctea, poeira estelar, lua com fase, estrela cadente (25/12; eclipse por fazer)
+- [x] 6. Constelações do Barathrum nomeadas, com história e navegação (25/12, desenhadas no céu; morador que as aponta por fazer)
 - [ ] 7. Céu estranho de pacto, contido e errado
 - [ ] 8. Céu por bioma e cidade com assinatura própria
 - [ ] 9. Som do céu gravado por clima, hora e lugar
