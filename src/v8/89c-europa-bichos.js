@@ -18,8 +18,18 @@
     if(a.fora>0){a.fora-=dt;const s=a.fora0-a.fora;if(s<7){a.x+=Math.sin(a.yaw)*6.5*dt;a.z+=Math.cos(a.yaw)*6.5*dt;a.y+=3.1*dt;}else if(a.fora<=0){if(d<14)a.fora=6;else{a.x=a.cx;a.z=a.cz;a.y=a.cy;a.pz.voo=0;}}a.some=s>=7&&a.fora>0;}
     else if(H(a.x-player.pos.x,a.z-player.pos.z)<6&&a.y-pisoH(player.pos.x,player.pos.z)<7){a.fora=a.fora0=40+R()*40;a.pz.voo=1;a.yaw=Math.atan2(a.x-player.pos.x,a.z-player.pos.z)+(R()-.5);V8.som('asas',a.x,a.z,{v:.5,max:50});if(R()<.6)V8.som('corvo',a.x,a.z,{v:.5,ref:14,max:100});}
     a.g.position.set(a.x,a.y,a.z);a.g.rotation.y=a.yaw;};
+  /* fumaça de telhado: sai devagar, deita com o vento e se desfaz. Um lote por lugar */
+  const uD={value:.01},uC={value:new THREE.Color()},uH={value:700};let SM=null;
+  const fumo=P=>{const NF=22,n=P.S.length*NF,a=new Float32Array(n*3),k=new Float32Array(n*3);P.S.forEach((f,i)=>{for(let j=0;j<NF;j++){const o=(i*NF+j)*3;a[o]=P.x+f[0];a[o+1]=f[1];a[o+2]=P.z+f[2];k[o]=(j+.5)/NF;k[o+1]=R();k[o+2]=f[3];}});
+    SM=SM||new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:V8.uTime,v:V8.uWind,d:uD,c:uC,h:uH},vertexShader:`attribute vec3 k;uniform float t,v,d,h;varying float a;void main(){float q=fract(k.x+t*.032*(.85+k.y*.3)),w=.35+v,e=k.y*6.28;vec3 p=position+vec3(sin(q*6.+e)*.30*q,q*(1.6+k.z*.9)*(1.-.35*min(1.,v)),cos(q*5.+e)*.30*q)+vec3(.957,0.,.287)*w*q*(1.5+q*6.);
+      vec4 m=viewMatrix*vec4(p,1.);float z=-m.z;a=smoothstep(0.,.10,q)*(1.-q)*sqrt(1.-q)*.62*exp(-d*d*z*z)*smoothstep(.6,2.5,z);gl_PointSize=a<.004?0.:min(240.,(.35+q*2.4)*h/max(.5,z));gl_Position=projectionMatrix*m;}`,
+      fragmentShader:`uniform vec3 c;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(c,a*smoothstep(.5,.0,r));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }`});
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('k',new THREE.BufferAttribute(k,3));const o=new THREE.Points(g,SM);o.frustumCulled=false;o.renderOrder=5;o.userData.keep=true;o.name='fumo '+P.id;scene.add(o);return o;};
   let cT=12;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);const na=player.zone==='vila',noite=dayCycle.isNight,px=player.pos.x,pz=player.pos.z,corre=H(player.vel.x,player.vel.z)>4;cT-=dt;
-    for(const P of E.L){if(!P.ok||!P.B)continue;const D=H(px-P.x,pz-P.z);if(!P.bic){if(na&&D<150)nasce(P);continue;}
+    for(const P of E.L){if(!P.ok||!P.B)continue;const D=H(px-P.x,pz-P.z);if(P.S&&P.S.length){if(!P.fumo&&na&&D<320)P.fumo=fumo(P);if(P.fumo){P.fumo.visible=na&&D<320;if(P.fumo.visible){uD.value=scene.fog.density;uC.value.copy(scene.fog.color).multiplyScalar(.42);uH.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360));}}}if(!P.bic){if(na&&D<150)nasce(P);continue;}
       const perto=na&&D<150;for(const a of P.bic){const v=perto&&!(noite&&!a.ov)&&!a.some;a.g.visible=v;if(!perto)continue;const d=H(px-a.x,pz-a.z);if(a.ov)anda(a,dt,d,corre);else corvo(a,dt,d);}
       if(perto&&cT<0&&!noite&&P.bic.length){const a=P.bic[R()*P.bic.length|0];cT=16+R()*30;V8.som(a.ov?'ovelha':'corvo',a.x,a.z,{v:.42,ref:14,max:100});}}};
 }
