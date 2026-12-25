@@ -5,7 +5,7 @@
 {
   const {ss,mix}=V8,I=V8.ilha,E=V8.europa={L:[],de:{}},max=Math.max,min=Math.min,abs=Math.abs;
   const abre=(s,T)=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);};
-  for(const c of V8.europaChao){const P={id:c.l,x:c.p[0],z:c.p[1],Q:c.Q,ST:c.ST,N:c.N,H:abre(c.H,Int16Array),Z:abre(c.Z,Uint8Array),W:null,gr:null};E.L.push(P);E.de[c.l]=P;}
+  for(const c of V8.europaChao){const P={id:c.l,x:c.p[0],z:c.p[1],Q:c.Q,ST:c.ST,N:c.N,H:abre(c.H,Int16Array),Z:abre(c.Z,Uint8Array),W:null,gr:null,B:c.B};for(const f of c.F||[])V8.fogosLonge.push([P.x+f[0],f[1],P.z+f[2],f[3],f[4],f[5]]);E.L.push(P);E.de[c.l]=P;}
   V8.europaChao=null;
   const NOS=[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste].filter(Boolean),via=E.via=(x,z)=>{let d=I.trilha(x,z)[0];for(const n of NOS)d=min(d,n.em(x,z)[0]);return d;};
   /* peso do lugar em cada ponto da grade: 1 dentro, 0 na beira e na estrada */

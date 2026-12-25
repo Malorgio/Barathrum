@@ -15,7 +15,10 @@ for l in L:
     j = json.load(open(A + 'europa-%s.json' % l)); h = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode()
     h += b' ' * (-(4 + len(h)) % 4)
     os.makedirs(D + l, exist_ok=True); open(D + l + '/obra.bin', 'wb').write(len(h).to_bytes(4, 'little') + h + open(A + 'europa-%s.bin' % l, 'rb').read())
-    fotos |= {m[0] for m in j['mats']}; chao.append(json.load(open(A + 'europa-%s-chao.json' % l)))
+    fotos |= {m[0] for m in j['mats']}; c = json.load(open(A + 'europa-%s-chao.json' % l)); chao.append(c)
+    c['B'] = [n for n in j['notas'] if n[0] in ('corvo', 'ovelha')]
+    # chama: lareira grande ou vela. x, altura no mundo, z, tamanho, luz, alcance
+    c['F'] = [[f[0], round(f[1] + j['y0'], 2), f[2]] + ([.34, 14, 14] if f[3] >= 3 and l == 'casaturfa' else [.1, 7, 12]) for f in j['fogos']]
 os.makedirs(D + 'fotos', exist_ok=True)
 for k in sorted(fotos):
     for t, f in zip('cn', PAR[k]):
