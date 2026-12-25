@@ -59,7 +59,9 @@
     if(de[s]===-2)return null;const L=[];for(let i=s;i>=0;i=de[i])L.push(i);const O=[];let k=0;while(k<L.length-1){let m=Math.min(L.length-1,k+140);while(m>k+1&&!reto(L[k],L[m]))m--;O.push(mundo(cu(L[m]),cv(L[m])));k=m;}if(!O.length)O.push(mundo(cu(f),cv(f)));return O;};
   /* ================= DORMIR DE LONGE ================= */
   const olha=v=>{const h=dayCycle.hour,L=G[v.p]&&G[v.p].z;if(!L)return;let q=L[L.length-1];for(const e of L)if(h>=e[0])q=e;return q[4];};
-  V8.geloDer=(v,dist)=>{if(dist>140){if(!v.gelo){if(v.dentro)V8.rotina.sai(v);v.gelo=true;v.dentro=true;v.rt=null;}v.parado=true;return true;}
+  V8.geloDer=(v,dist)=>{if(dist>140){if(!v.gelo){if(v.dentro)V8.rotina.sai(v);v.gelo=true;v.dentro=true;v.rt=null;v.geloT=0;}v.parado=true;
+      /* do portão à igreja são 200 m: quem dormiu longe de você acorda no posto desta hora, se o posto é perto de você e fora da sua vista */
+      const t=performance.now();if(t>v.geloT){v.geloT=t+900;const s=villagerSchedule(v),q=s?hyp(s.x-player.pos.x,s.z-player.pos.z):1e9;if(q<125&&(q>45||Math.abs(V8.angTela(s.x,s.z))>1.1)){v.pos.set(s.x,0,s.z);}}return true;}
     if(v.gelo){v.gelo=false;v.dentro=false;const s=villagerSchedule(v);v.pos.set(s.x,0,s.z);collide(v.pos,.36,'vila');v.sc=null;v.rt=null;if(v.mv){v.mv.t=0;v.mv.esp=0;}}
     const m=v.mv;if(m&&v.sc&&(v.schedMode==='posto'||v.schedMode==='trabalho')){const a=olha(v);if(a!==undefined){m.base=a;m.bx=v.sc.x;}}return false;};
   C.preparaRota=()=>{if(!livre)mapa();};C.gente=Object.keys(E).filter(id=>E[id].der).map(id=>E[id]);
