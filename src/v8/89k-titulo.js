@@ -145,5 +145,5 @@
     let pos=0,maior=1,ant=t0,meio=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
       let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?120000:9000))&&!(V8.lendo&&V8.lendo())){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
       pk+=(Math.max(.12,Math.min(1,.12+.88*alvo))-pk)*Math.min(1,dt*4);chama(dt);requestAnimationFrame(passo);};requestAnimationFrame(passo);
-    _tp(zone,x,z,yaw,true);};
+    _tp(zone,x,z,yaw,true);V8.fila&&V8.fila.esquece();};
 }

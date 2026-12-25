@@ -20,6 +20,7 @@
   `;document.head.appendChild(css);
   const mk=(id,h)=>{const e=document.createElement('div');e.id=id;e.innerHTML=h;document.body.appendChild(e);return e;};
   const FE=mk('fila',''),LE=mk('lugar','<b></b><i></i><span></span>');FE.setAttribute('role','status');
+  const CIDS=new Set(['Aldermere','Ferrugal','Aurelia','Derradeira','Ukhumar','Salmoura','Vila do Nevoeiro','Hrafnvik']);
   const Q=[];let at=null,t=0,lug=null,luT=0,luNo=false,esp=0;
   /* a conta do dado fica fora da tela: "1+6=7 vs CA 12" não é coisa que se veja num golpe */
   const semConta=x=>x.replace(/\s*[—·-]\s*\d+[+-]-?\d+=-?\d+ vs CA[^·]*(·.*)?$/,'').replace(/\s+\d+[+-]-?\d+=-?\d+.*$/,'').trim();
@@ -33,10 +34,11 @@
     else if(Q.length&&!fala){at=Q.shift();FE.textContent=at;FE.classList.add('on');t=Math.min(4.2,1.7+at.length*.035);}
     if(luNo){luT-=dt;if(luT<=0){luNo=false;LE.classList.remove('on');luT=-.95;}}
     else if(luT<0)luT=Math.min(0,luT+dt);
+    else if(lug&&!cena&&V8.destino&&player.zone==='vila'&&CIDS.has(lug[0])&&currentArea().name!==lug[0])lug=null;/* nome de cidade só vale dentro dela */
     else if(lug&&!cena){esp+=dt;if(!fala&&!at&&!Q.length){LE.querySelector('b').textContent=lug[0];LE.querySelector('span').textContent=lug[1];LE.classList.add('on');luNo=true;luT=4;lug=null;}else if(esp>14)lug=null;}
     document.body.classList.toggle('v8msg',fala||!!at||luNo);
     /* o chefe já tem o nome na barra: a fala dele não repete */{const b=fala&&document.querySelector('#dialogue b'),n=document.getElementById('bossName');document.body.classList.toggle('v8eco',!!(b&&n&&document.body.classList.contains('v8chefe')&&b.textContent.trim()===n.textContent.trim()));}};
   /* quem pergunta se há texto na tela: o objetivo, que é o último da fila */
-  V8.fila={aviso,lugar,tick,/* quem viajou não quer ouvir o nome de onde estava */esquece(){lug=null;esp=0;},limpa(){Q.length=0;if(at)t=0;},get livre(){return !at&&!Q.length&&!luNo&&!lug&&!(dlgTimer>0)&&!onboarding.active;},get estado(){return{at,q:[...Q],lugar:luNo?LE.querySelector('b').textContent:null};}};
+  V8.fila={aviso,lugar,tick,/* quem viajou não quer ouvir o nome de onde estava */esquece(){lug=null;esp=0;if(luNo){luNo=false;luT=-.4;LE.classList.remove('on');}},limpa(){Q.length=0;if(at)t=0;},get livre(){return !at&&!Q.length&&!luNo&&!lug&&!(dlgTimer>0)&&!onboarding.active;},get estado(){return{at,q:[...Q],lugar:luNo?LE.querySelector('b').textContent:null};}};
   let u=performance.now();const anda=()=>{const n=performance.now();if(started&&!V8.pausa)tick(Math.min(.1,(n-u)/1000));u=n;requestAnimationFrame(anda);};requestAnimationFrame(anda);
 }

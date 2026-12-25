@@ -76271,10 +76271,10 @@ const fazMateriais=async()=>{T.ruido=ruido();
     float li=floor((1.006-qq.y)*8.),fu=qq.x*12.-.5*mod(li,2.),ci=floor(fu),fx=abs(fract(fu)-.5);float az=fract(sin(dot(vec2(ci,li),vec2(12.99,78.23)))*4375.5),lon=clamp(1.-fwidth(fu)*1.6,0.,1.);
     float jt=smoothstep(.40,.49,fx)*lon;vec3 co=mix(ft,vec3(lu),.50+.25*step(.8,az))*mix(1.,.52+.95*az,.35+.65*lon)*(1.-.62*jt)*mix(vec3(.92,.78,.68),vec3(.62,.60,.60),smoothstep(.35,.75,v))*(.50+.72*b);float mu=smoothstep(.50,.70,c*.7+b*.35);co=mix(co,vec3(.060,.066,.034)*(.4+4.*lu),mu*.70);diffuseColor.rgb*=co*1.12;rg=.80+.14*b;tn=texture2D(fN,qq).xyz*2.-1.;nk=1.25;`});
   /* chão: lama em foto (cor, relevo e aspereza), mato ralo e poça. Cor do vértice: r lama, g poça, b sombra */
-  M.chao=mat({},{sam:{fD:T.laD,fN:T.laN,fA:T.laR,fG:T.grD},chave:'chao',corpo:`if(vK<.99&&vK<.04+.92*(fb(vec3(vMun.x*.7,2.,vMun.z*.7))*.6+fb(vec3(vMun.x*3.1,4.,vMun.z*3.1))*.4))discard;vec3 K=vColor.rgb;float a=fb(vec3(vMun.x*.16,3.,vMun.z*.16)),b=fb(vec3(vMun.x*.9,1.,vMun.z*.9)),c=fb(vec3(vMun.x*3.7,1.,vMun.z*3.7));
+  M.chao=mat({},{sam:{fD:T.laD,fN:T.laN,fA:T.laR,fG:T.grD},chave:'chao',corpo:`/* a cidade acaba em mancha miúda, de tufo e torrão, e já na cor da relva da ilha: nada de linha entre os dois chãos */if(vK<.99&&vK<.03+.94*clamp((fb(vec3(vMun.x*.23,2.,vMun.z*.23))*.30+fb(vec3(vMun.x*3.1,4.,vMun.z*3.1))*.25+mn(vec3(vMun.x*11.,6.,vMun.z*11.))*.45-.5)*1.7+.5,0.,1.))discard;float bei=1.-smoothstep(.45,1.,vK);vec3 K=vColor.rgb;float a=fb(vec3(vMun.x*.16,3.,vMun.z*.16)),b=fb(vec3(vMun.x*.9,1.,vMun.z*.9)),c=fb(vec3(vMun.x*3.7,1.,vMun.z*3.7));
     vec2 q1=vMun.xz/1.3,q2=vMun.zx/2.1+.31;float tr=smoothstep(.38,.62,fb(vec3(vMun.x*.45,7.,vMun.z*.45)));vec3 ft=mix(texture2D(fD,q1).rgb,texture2D(fD,q2).rgb,tr);float ap=mix(texture2D(fA,q1).g,texture2D(fA,q2).g,tr);
     vec3 gr=mix(texture2D(fG,vMun.xz/3.1).rgb,texture2D(fG,vMun.zx/7.3).rgb,.45);gr=mix(gr,texture2D(fG,vMun.xz/3.1,9.).rgb*(.55+.9*fb(vec3(vMun.x*.031,5.,vMun.z*.031))),smoothstep(.04,.30,length(fwidth(vMun.xz))));gr=mix(gr,vec3(dot(gr,vec3(.33))),.5)*vec3(.60,.585,.42)*(.45+.75*a);
-    vec3 la=mix(ft,vec3(dot(ft,vec3(.33))),.25)*vec3(.60,.55,.49)*(.50+.70*b);float m=smoothstep(.36,.60,K.r+(b-.5)*.55+(c-.5)*.25);vec3 co=mix(gr,la,m);float um=m*K.r;float mo=um*smoothstep(.44,.72,b*.75+c*.25+.13-ap*.16);co*=mix(1.,.58,mo);rg=mix(.96,mix(.88,.46,mo),um);
+    vec3 la=mix(ft,vec3(dot(ft,vec3(.33))),.25)*vec3(.60,.55,.49)*(.50+.70*b);float m=smoothstep(.36,.60,K.r+(b-.5)*.55+(c-.5)*.25);gr*=mix(vec3(1.),vec3(1.55,1.72,1.40),bei);m*=1.-.7*bei;vec3 co=mix(gr,la,m);float um=m*K.r;float mo=um*smoothstep(.44,.72,b*.75+c*.25+.13-ap*.16);co*=mix(1.,.58,mo);rg=mix(.96,mix(.88,.46,mo),um);
     float p=smoothstep(.685,.735,K.g*.45+b*.42+a*.18);float bo=smoothstep(.62,.70,K.g*.45+b*.42+a*.18)*(1.-p);co*=1.-.35*bo;rg=mix(rg,.38,bo);co=mix(co,vec3(.020,.018,.014),p*.86);rg=mix(rg,.07,p);co*=mix(vec3(1.),vec3(1.95,2.02,1.75),smoothstep(.98,.10,vK)*(1.-m));/* na borda, o tom do pasto da ilha */diffuseColor.rgb=co*K.b;tn=texture2D(fN,q1).xyz*2.-1.;tn.y*=-1.;nk=mix(.35,.85,um)*(1.-p*.97)*(1.-tr*.45);`});
   const st=(o)=>{const m=new T3.MeshStandardMaterial({vertexColors:true,...o});m.color.multiplyScalar(2.55);return m;};
   M.agua=st({color:0x0b0c09,roughness:.06,normalMap:T.roN,normalScale:new T3.Vector2(.03,.03)});M.gente=st({roughness:.92,color:0x9a948c});M.gente.color.multiplyScalar(1/2.55);M.corvo=st({color:0x08080a,roughness:.6,side:T3.DoubleSide});M.mato=st({roughness:1,side:T3.DoubleSide});M.chama=st({color:0x120c06,emissive:0xffa040,emissiveIntensity:7});
@@ -83304,7 +83304,7 @@ sistemas:{
     let pos=0,maior=1,ant=t0,meio=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
       let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length,r=falta()+nob*6;maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?120000:9000))&&!(V8.lendo&&V8.lendo())){pk=1;chama(dt);on=false;V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
       pk+=(Math.max(.12,Math.min(1,.12+.88*alvo))-pk)*Math.min(1,dt*4);chama(dt);requestAnimationFrame(passo);};requestAnimationFrame(passo);
-    _tp(zone,x,z,yaw,true);};
+    _tp(zone,x,z,yaw,true);V8.fila&&V8.fila.esquece();};
 }
 </script>
 <script type="text/plain" data-p="89l-icones">/* ---------- ESTÚDIO DE ÍCONES ----------
@@ -86460,6 +86460,7 @@ V8.europa.liga();
   `;document.head.appendChild(css);
   const mk=(id,h)=>{const e=document.createElement('div');e.id=id;e.innerHTML=h;document.body.appendChild(e);return e;};
   const FE=mk('fila',''),LE=mk('lugar','<b></b><i></i><span></span>');FE.setAttribute('role','status');
+  const CIDS=new Set(['Aldermere','Ferrugal','Aurelia','Derradeira','Ukhumar','Salmoura','Vila do Nevoeiro','Hrafnvik']);
   const Q=[];let at=null,t=0,lug=null,luT=0,luNo=false,esp=0;
   /* a conta do dado fica fora da tela: "1+6=7 vs CA 12" não é coisa que se veja num golpe */
   const semConta=x=>x.replace(/\s*[—·-]\s*\d+[+-]-?\d+=-?\d+ vs CA[^·]*(·.*)?$/,'').replace(/\s+\d+[+-]-?\d+=-?\d+.*$/,'').trim();
@@ -86473,11 +86474,12 @@ V8.europa.liga();
     else if(Q.length&&!fala){at=Q.shift();FE.textContent=at;FE.classList.add('on');t=Math.min(4.2,1.7+at.length*.035);}
     if(luNo){luT-=dt;if(luT<=0){luNo=false;LE.classList.remove('on');luT=-.95;}}
     else if(luT<0)luT=Math.min(0,luT+dt);
+    else if(lug&&!cena&&V8.destino&&player.zone==='vila'&&CIDS.has(lug[0])&&currentArea().name!==lug[0])lug=null;/* nome de cidade só vale dentro dela */
     else if(lug&&!cena){esp+=dt;if(!fala&&!at&&!Q.length){LE.querySelector('b').textContent=lug[0];LE.querySelector('span').textContent=lug[1];LE.classList.add('on');luNo=true;luT=4;lug=null;}else if(esp>14)lug=null;}
     document.body.classList.toggle('v8msg',fala||!!at||luNo);
     /* o chefe já tem o nome na barra: a fala dele não repete */{const b=fala&&document.querySelector('#dialogue b'),n=document.getElementById('bossName');document.body.classList.toggle('v8eco',!!(b&&n&&document.body.classList.contains('v8chefe')&&b.textContent.trim()===n.textContent.trim()));}};
   /* quem pergunta se há texto na tela: o objetivo, que é o último da fila */
-  V8.fila={aviso,lugar,tick,/* quem viajou não quer ouvir o nome de onde estava */esquece(){lug=null;esp=0;},limpa(){Q.length=0;if(at)t=0;},get livre(){return !at&&!Q.length&&!luNo&&!lug&&!(dlgTimer>0)&&!onboarding.active;},get estado(){return{at,q:[...Q],lugar:luNo?LE.querySelector('b').textContent:null};}};
+  V8.fila={aviso,lugar,tick,/* quem viajou não quer ouvir o nome de onde estava */esquece(){lug=null;esp=0;if(luNo){luNo=false;luT=-.4;LE.classList.remove('on');}},limpa(){Q.length=0;if(at)t=0;},get livre(){return !at&&!Q.length&&!luNo&&!lug&&!(dlgTimer>0)&&!onboarding.active;},get estado(){return{at,q:[...Q],lugar:luNo?LE.querySelector('b').textContent:null};}};
   let u=performance.now();const anda=()=>{const n=performance.now();if(started&&!V8.pausa)tick(Math.min(.1,(n-u)/1000));u=n;requestAnimationFrame(anda);};requestAnimationFrame(anda);
 }
 </script>
