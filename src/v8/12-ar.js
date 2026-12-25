@@ -115,7 +115,7 @@
     /* o mar acaba na névoa, aos poucos (16j) */const fimMar=V8.ilha.fimK(player.pos.x,player.pos.z);L.dens*=mix(1,.24,V8.ilha.limpo(player.pos.x,player.pos.z));if(fimMar>0)L.dens=mix(L.dens,.026,fimMar);
     /* o ar seco de Ukhumar e o alto de Aurelia: a névoa só passa com clima */const ku=Math.min(1,((W.ukhumar||0)+(W.aurelia||0))/2);if(ku>0)L.dens=mix(L.dens,Math.min(L.dens,.0036+w.fog*.02),ku);/* a encosta de Ferrugal: fuligem no ar, mas da estrada se vê a guilda */const kf=V8.ferrugal&&V8.ferrugal.peso?V8.ferrugal.peso(player.pos.x,player.pos.z):0;if(kf>0)L.dens=mix(L.dens,Math.min(L.dens,.0034+w.fog*.02),kf);const nav=Math.max(V8.aurelia&&V8.aurelia.coberto||0,V8.derradeira&&V8.derradeira.coberto||0);L.dens*=1-.7*nav;/* dentro da basílica o ar é de cera, não de névoa */
     /* tempo limpo é limpo: o ar só fecha quando o clima manda. A cor do lugar tinge, não pinta */
-    const fecha=Math.max(ss(.007,.014,w.fog||0),.5*ss(.3,1,w.rainAmt||0),.6*ss(.3,.8,w.snow||0),fimMar),abre=mix(mix(.40,.72,V8.ilha.limpo(player.pos.x,player.pos.z)),1,fecha);L.dens*=abre;
+    const fecha=Math.max(ss(.0088,.0135,w.fog||0),.5*ss(.3,1,w.rainAmt||0),.6*ss(.3,.8,w.snow||0),fimMar),abre=mix(mix(.40,.72,V8.ilha.limpo(player.pos.x,player.pos.z)),1,fecha);L.dens*=abre;
     {const c=L.fog,l=V8.lum(c),q=.52*(1-.5*cre);c.r=mix(c.r,l,q);c.g=mix(c.g,l,q);c.b=mix(c.b,l,q);const u=V8.lum(x1);x1.r=mix(x1.r,u,q);x1.g=mix(x1.g,u,q);x1.b=mix(x1.b,u,q);}
     scene.fog.color.copy(L.fog);scene.fog.density=L.dens;scene.background.copy(L.fog);
     /* névoa baixa: mais clara que o ar de dia, lua nela à noite */

@@ -80,9 +80,19 @@
   /* o vento vem de um lado só: a copa foge para +x e o lado do vento fica ralo */
   const vento=(g,h)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=Math.max(0,p.getY(i)),t=y/h;p.setXYZ(i,(x<0?x*.38:x*1.35)+t*t*h*.30,p.getY(i)*(1-.10*t),p.getZ(i)*.85);}return g;};
   const TORTO=[[41,4.2,9,6],[87,2.8,7,6]].map(([s,h,n,p])=>{const a=abeto(s,h,n,p,1);return{t:vento(a.t,h),f:vento(a.f,h),h};});
-  const secoG=(sd,h)=>{const r=rnd(sd),L=[abeto(sd,h,1,0,2).t],w=(g,s)=>{const c=[];for(let i=0;i<g.attributes.position.count;i++)c.push(s,s,s);g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));return g;};
-    for(let k=0;k<11;k++){const y=h*(.24+.66*k/11+r()*.05),l=h*(.05+.11*r())*(1.15-y/h),a=r()*6.283,g=w(new THREE.CylinderGeometry(.008,.034*(1.3-y/h),l,4,1),.8);g.translate(0,l/2,0);g.rotateZ(-1.15-r()*.7);g.rotateY(a);const t=y/h;g.translate(0,y,0);L.push(g);}return juntaG(L);};
-  const SECO=[secoG(13,6.5),secoG(29,4.4)],cascaGelo=comNeve(cascaM,'.55,.9'),pedraGelo=k=>comNeve(MD[k].m,'.42,.72');
+  /* árvore morta de pé: raiz que abre no chão, tronco torto e fendido, topo quebrado em lasca, galho que faz cotovelo e se divide; onde a casca caiu a madeira é clara */
+  const secoG=(sd,h,garfo)=>{const r=rnd(sd),L=[];
+    const cano=(P,R,na,cor,topo)=>{const p=[],n=[],u=[],c=[],ix=[],N=P.length;let y0=0;for(let j=0;j<N;j++){const d=P[Math.min(N-1,j+1)].clone().sub(P[Math.max(0,j-1)]).normalize(),X=(Math.abs(d.y)>.9?V(1,0,0):V(0,1,0)).cross(d).normalize(),Z=d.clone().cross(X);if(j)y0+=P[j].distanceTo(P[j-1]);
+        for(let k=0;k<=na;k++){const a=k/na*6.28318,q=k%na,e=topo&&j===N-1?(((q*7+sd)%5)/5-.3)*topo:0,f=R[j]*(1+(topo?.16*Math.sin(a*3+sd+j*.35):0)),x=Math.cos(a),z=Math.sin(a),o=X.clone().multiplyScalar(x).addScaledVector(Z,z);p.push(P[j].x+o.x*f+d.x*e,P[j].y+o.y*f+d.y*e,P[j].z+o.z*f+d.z*e);n.push(o.x,o.y,o.z);u.push(k/na*Math.max(1,Math.round(R[0]*9)),y0*.42);const nu=ss(.55,.68,noise(k%na*.9+sd,j*.55+sd*.3)),t=cor*mix(.80,1.75,nu);c.push(t,t*mix(1,.96,nu),t*mix(1,.88,nu));}}
+      for(let j=0;j<N-1;j++)for(let k=0;k<na;k++){const a=j*(na+1)+k;ix.push(a,a+na+1,a+1,a+1,a+na+1,a+na+2);}const g=new THREE.BufferGeometry();for(const[k,q,m]of[['position',p,3],['normal',n,3],['uv',u,2],['color',c,3]])g.setAttribute(k,new THREE.Float32BufferAttribute(q,m));g.setIndex(ix);L.push(g);};
+    const R0=h*.036+.07,T=[],Rt=[],nh=9,t0=[(r()-.5)*.9,(r()-.5)*.9],eixo=t=>V(Math.sin(t*3.1)*t0[0]*t+Math.sin(t*9+sd)*.07,-.5+t*(h+.5),Math.sin(t*2.4+1)*t0[1]*t+Math.cos(t*8+sd)*.07);
+    for(let j=0;j<=nh;j++){const t=j/nh;T.push(eixo(t));Rt.push(R0*(1-t*.62)*(1+1.5*Math.exp(-(t*h)*2.6)));}cano(T,Rt,9,.9,h*.16);
+    /* raiz à mostra */for(let k=0;k<5;k++){const a=k/5*6.283+r()*.7,l=.5+r()*.6,q=(e,y)=>V(Math.cos(a+e*.25)*l*e,y,Math.sin(a+e*.25)*l*e);cano([q(.10,.42),q(.45,.16),q(.85,.03),q(1.25,-.16)],[R0*.62,R0*.50,R0*.34,R0*.12],5,.72);}
+    /* galho: sobe, quebra o rumo, divide */const galho=(b,a,inc,l,R,f)=>{const P=[b.clone()],W=[R];let d=V(Math.cos(a)*Math.cos(inc),Math.sin(inc),Math.sin(a)*Math.cos(inc));const n=4;for(let k=1;k<=n;k++){d.add(V((r()-.5)*.75,(r()-.35)*.6,(r()-.5)*.75)).normalize();P.push(P[k-1].clone().addScaledVector(d,l/n*(.8+r()*.4)));W.push(R*(1-k/n*.86));if(f&&k>1&&r()<.75)galho(P[k],a+(r()<.5?-1:1)*(.6+r()*.7),inc+(r()-.3)*.8,l*(.34+r()*.25),W[k]*.75,0);}cano(P,W,f?5:3,.8);};
+    const m=garfo?7:9;for(let k=0;k<m;k++){const t=.30+.62*k/m+r()*.04;galho(eixo(t),k*2.4+r(),.15+r()*.75,h*(.30-.18*t)*(.6+r()*.8),R0*(1-t*.62)*.46,1);}
+    if(garfo)galho(eixo(.62),r()*6.28,1.05,h*.52,R0*.52,1);
+    return juntaG(L);};
+  const SECO=[secoG(13,6.5,0),secoG(29,5.2,1)],cascaGelo=comNeve(cascaM,'.55,.9'),pedraGelo=k=>comNeve(MD[k].m,'.42,.72');
   /* ================= CARVALHO =================
      Tronco grosso e torto que se divide três vezes. Com folha, é o velho do campo; sem folha, é o morto. */
   const carvalho=(sd,h,vivo)=>{const r=rnd(sd),T={p:[],n:[],u:[],c:[],i:[]},F={p:[],n:[],u:[],c:[],i:[]},Y=V(0,1,0),pontas=[];

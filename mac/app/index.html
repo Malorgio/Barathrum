@@ -56736,9 +56736,9 @@ function terrainAt(zone,x,z){
   return{name:'terra da vila',speed:1,stam:1,noise:1};
 }
 /* ---- clima: influencia o jogo de verdade ---- */
-const weather={kind:'nevoa',timer:80,label:'névoa densa',dark:0.5,cold:0.7,wind:0.35,rain:false,
-  fog:0.012,rainAmt:0,snow:0,storm:0,clear:0,windDir:0.8,next:null,flashT:0,thunderT:0,
-  cur:{dark:0.5,cold:0.7,wind:0.35,fog:0.026,rainAmt:0,snow:0,storm:0,clear:0}};
+const weather={kind:'calma',timer:300,label:'calmaria',dark:0.22,cold:0.4,wind:0.15,rain:false,
+  fog:0.006,rainAmt:0,snow:0,storm:0,clear:0.4,windDir:0.8,next:null,flashT:0,thunderT:0,
+  cur:{dark:0.22,cold:0.4,wind:0.15,fog:0.006,rainAmt:0,snow:0,storm:0,clear:0.4}};
 const WEATHERS=[
   {kind:'nevoa',label:'névoa densa',icon:'≋',dark:0.5,cold:0.7,wind:0.35,rain:false,fog:0.014,rainAmt:0,snow:0,storm:0,clear:0,price:1.05},
   {kind:'vento',label:'vento frio',icon:'➤',dark:0.32,cold:1.25,wind:1.5,rain:false,fog:0.0075,rainAmt:0,snow:0,storm:0,clear:0,price:1.0},
@@ -56758,14 +56758,14 @@ function pickNextWeather(){
   for(const w of pool){
     let n=(w.kind==='tempestade'||w.kind==='limpo')?1:3;
     if(w.kind==='limpo'&&dayCycle.isNight)n=2;
-    if(w.kind==='nevoa'&&(dayCycle.phase==='amanhecer'||dayCycle.phase==='entardecer'))n=5;
+    if(w.kind==='nevoa'&&(dayCycle.phase==='amanhecer'||dayCycle.phase==='entardecer'))n=4;else if(w.kind==='nevoa')n=1;
     if(w.kind==='noite'&&dayCycle.isNight)n=4;
     for(let i=0;i<n;i++)bag.push(w);
   }
   return bag[Math.floor(Math.random()*bag.length)];
 }
 function setWeather(w,quiet){
-  Object.assign(weather,w);weather.timer=75+Math.random()*60;
+  Object.assign(weather,w);weather.timer=240+Math.random()*240;
   weather.windDir=Math.random()*Math.PI*2;
   weather.next=pickNextWeather();
   if(started&&player.zone==='vila'&&!quiet){
@@ -65026,7 +65026,7 @@ const V8={
     /* o mar acaba na névoa, aos poucos (16j) */const fimMar=V8.ilha.fimK(player.pos.x,player.pos.z);L.dens*=mix(1,.24,V8.ilha.limpo(player.pos.x,player.pos.z));if(fimMar>0)L.dens=mix(L.dens,.026,fimMar);
     /* o ar seco de Ukhumar e o alto de Aurelia: a névoa só passa com clima */const ku=Math.min(1,((W.ukhumar||0)+(W.aurelia||0))/2);if(ku>0)L.dens=mix(L.dens,Math.min(L.dens,.0036+w.fog*.02),ku);/* a encosta de Ferrugal: fuligem no ar, mas da estrada se vê a guilda */const kf=V8.ferrugal&&V8.ferrugal.peso?V8.ferrugal.peso(player.pos.x,player.pos.z):0;if(kf>0)L.dens=mix(L.dens,Math.min(L.dens,.0034+w.fog*.02),kf);const nav=Math.max(V8.aurelia&&V8.aurelia.coberto||0,V8.derradeira&&V8.derradeira.coberto||0);L.dens*=1-.7*nav;/* dentro da basílica o ar é de cera, não de névoa */
     /* tempo limpo é limpo: o ar só fecha quando o clima manda. A cor do lugar tinge, não pinta */
-    const fecha=Math.max(ss(.007,.014,w.fog||0),.5*ss(.3,1,w.rainAmt||0),.6*ss(.3,.8,w.snow||0),fimMar),abre=mix(mix(.40,.72,V8.ilha.limpo(player.pos.x,player.pos.z)),1,fecha);L.dens*=abre;
+    const fecha=Math.max(ss(.0088,.0135,w.fog||0),.5*ss(.3,1,w.rainAmt||0),.6*ss(.3,.8,w.snow||0),fimMar),abre=mix(mix(.40,.72,V8.ilha.limpo(player.pos.x,player.pos.z)),1,fecha);L.dens*=abre;
     {const c=L.fog,l=V8.lum(c),q=.52*(1-.5*cre);c.r=mix(c.r,l,q);c.g=mix(c.g,l,q);c.b=mix(c.b,l,q);const u=V8.lum(x1);x1.r=mix(x1.r,u,q);x1.g=mix(x1.g,u,q);x1.b=mix(x1.b,u,q);}
     scene.fog.color.copy(L.fog);scene.fog.density=L.dens;scene.background.copy(L.fog);
     /* névoa baixa: mais clara que o ar de dia, lua nela à noite */
@@ -86147,9 +86147,19 @@ V8.europa.liga();
   /* o vento vem de um lado só: a copa foge para +x e o lado do vento fica ralo */
   const vento=(g,h)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=Math.max(0,p.getY(i)),t=y/h;p.setXYZ(i,(x<0?x*.38:x*1.35)+t*t*h*.30,p.getY(i)*(1-.10*t),p.getZ(i)*.85);}return g;};
   const TORTO=[[41,4.2,9,6],[87,2.8,7,6]].map(([s,h,n,p])=>{const a=abeto(s,h,n,p,1);return{t:vento(a.t,h),f:vento(a.f,h),h};});
-  const secoG=(sd,h)=>{const r=rnd(sd),L=[abeto(sd,h,1,0,2).t],w=(g,s)=>{const c=[];for(let i=0;i<g.attributes.position.count;i++)c.push(s,s,s);g.setAttribute('color',new T3.Float32BufferAttribute(c,3));return g;};
-    for(let k=0;k<11;k++){const y=h*(.24+.66*k/11+r()*.05),l=h*(.05+.11*r())*(1.15-y/h),a=r()*6.283,g=w(new T3.CylinderGeometry(.008,.034*(1.3-y/h),l,4,1),.8);g.translate(0,l/2,0);g.rotateZ(-1.15-r()*.7);g.rotateY(a);const t=y/h;g.translate(0,y,0);L.push(g);}return juntaG(L);};
-  const SECO=[secoG(13,6.5),secoG(29,4.4)],cascaGelo=comNeve(cascaM,'.55,.9'),pedraGelo=k=>comNeve(MD[k].m,'.42,.72');
+  /* árvore morta de pé: raiz que abre no chão, tronco torto e fendido, topo quebrado em lasca, galho que faz cotovelo e se divide; onde a casca caiu a madeira é clara */
+  const secoG=(sd,h,garfo)=>{const r=rnd(sd),L=[];
+    const cano=(P,R,na,cor,topo)=>{const p=[],n=[],u=[],c=[],ix=[],N=P.length;let y0=0;for(let j=0;j<N;j++){const d=P[Math.min(N-1,j+1)].clone().sub(P[Math.max(0,j-1)]).normalize(),X=(Math.abs(d.y)>.9?V(1,0,0):V(0,1,0)).cross(d).normalize(),Z=d.clone().cross(X);if(j)y0+=P[j].distanceTo(P[j-1]);
+        for(let k=0;k<=na;k++){const a=k/na*6.28318,q=k%na,e=topo&&j===N-1?(((q*7+sd)%5)/5-.3)*topo:0,f=R[j]*(1+(topo?.16*Math.sin(a*3+sd+j*.35):0)),x=Math.cos(a),z=Math.sin(a),o=X.clone().multiplyScalar(x).addScaledVector(Z,z);p.push(P[j].x+o.x*f+d.x*e,P[j].y+o.y*f+d.y*e,P[j].z+o.z*f+d.z*e);n.push(o.x,o.y,o.z);u.push(k/na*Math.max(1,Math.round(R[0]*9)),y0*.42);const nu=ss(.55,.68,noise(k%na*.9+sd,j*.55+sd*.3)),t=cor*mix(.80,1.75,nu);c.push(t,t*mix(1,.96,nu),t*mix(1,.88,nu));}}
+      for(let j=0;j<N-1;j++)for(let k=0;k<na;k++){const a=j*(na+1)+k;ix.push(a,a+na+1,a+1,a+1,a+na+1,a+na+2);}const g=new T3.BufferGeometry();for(const[k,q,m]of[['position',p,3],['normal',n,3],['uv',u,2],['color',c,3]])g.setAttribute(k,new T3.Float32BufferAttribute(q,m));g.setIndex(ix);L.push(g);};
+    const R0=h*.036+.07,T=[],Rt=[],nh=9,t0=[(r()-.5)*.9,(r()-.5)*.9],eixo=t=>V(Math.sin(t*3.1)*t0[0]*t+Math.sin(t*9+sd)*.07,-.5+t*(h+.5),Math.sin(t*2.4+1)*t0[1]*t+Math.cos(t*8+sd)*.07);
+    for(let j=0;j<=nh;j++){const t=j/nh;T.push(eixo(t));Rt.push(R0*(1-t*.62)*(1+1.5*Math.exp(-(t*h)*2.6)));}cano(T,Rt,9,.9,h*.16);
+    /* raiz à mostra */for(let k=0;k<5;k++){const a=k/5*6.283+r()*.7,l=.5+r()*.6,q=(e,y)=>V(Math.cos(a+e*.25)*l*e,y,Math.sin(a+e*.25)*l*e);cano([q(.10,.42),q(.45,.16),q(.85,.03),q(1.25,-.16)],[R0*.62,R0*.50,R0*.34,R0*.12],5,.72);}
+    /* galho: sobe, quebra o rumo, divide */const galho=(b,a,inc,l,R,f)=>{const P=[b.clone()],W=[R];let d=V(Math.cos(a)*Math.cos(inc),Math.sin(inc),Math.sin(a)*Math.cos(inc));const n=4;for(let k=1;k<=n;k++){d.add(V((r()-.5)*.75,(r()-.35)*.6,(r()-.5)*.75)).normalize();P.push(P[k-1].clone().addScaledVector(d,l/n*(.8+r()*.4)));W.push(R*(1-k/n*.86));if(f&&k>1&&r()<.75)galho(P[k],a+(r()<.5?-1:1)*(.6+r()*.7),inc+(r()-.3)*.8,l*(.34+r()*.25),W[k]*.75,0);}cano(P,W,f?5:3,.8);};
+    const m=garfo?7:9;for(let k=0;k<m;k++){const t=.30+.62*k/m+r()*.04;galho(eixo(t),k*2.4+r(),.15+r()*.75,h*(.30-.18*t)*(.6+r()*.8),R0*(1-t*.62)*.46,1);}
+    if(garfo)galho(eixo(.62),r()*6.28,1.05,h*.52,R0*.52,1);
+    return juntaG(L);};
+  const SECO=[secoG(13,6.5,0),secoG(29,5.2,1)],cascaGelo=comNeve(cascaM,'.55,.9'),pedraGelo=k=>comNeve(MD[k].m,'.42,.72');
   /* ================= CARVALHO =================
      Tronco grosso e torto que se divide três vezes. Com folha, é o velho do campo; sem folha, é o morto. */
   const carvalho=(sd,h,vivo)=>{const r=rnd(sd),T={p:[],n:[],u:[],c:[],i:[]},F={p:[],n:[],u:[],c:[],i:[]},Y=V(0,1,0),pontas=[];
@@ -87971,6 +87981,9 @@ if(V8.seteDegraus&&V8.seteDegraus.Lugar){
   const ENREDO=/^(Sobre o que você me pediu|E os outros daqui|O que andam dizendo|Você queria me contar|\[Carisma\]|Levar um recado|Pagar por notícia|Conta de você|Quem é você)/;
   const _oc=openChoice;openChoice=function(n,t,c,o){return _oc.call(this,n,t,Array.isArray(c)?c.filter(q=>!ENREDO.test(String(q&&q[0]||''))):c,o);};
   V8.recado=null;
+  /* ---- a vila antiga só fala com quem está nela: notícia, sino e comerciante não atravessam a ilha ---- */
+  const longe=()=>player.zone!=='vila'||Math.hypot(player.pos.x,player.pos.z)>190,quieto=f=>function(){if(!longe())return f.apply(this,arguments);const d=showDialogue,p=flashPrompt,b=bellTone;showDialogue=flashPrompt=bellTone=()=>{};try{return f.apply(this,arguments);}finally{showDialogue=d;flashPrompt=p;bellTone=b;}};
+  spawnMerchant=quieto(spawnMerchant);setWeather=quieto(setWeather);{const f=fireWorldEvent;fireWorldEvent=function(){if(longe()){worldEvent.timer=240;return;}return f.apply(this,arguments);};}
   let tS=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((tS-=dt)>0)return;tS=4;varre();cala();};
   /* save antigo: as moedas de cidade viram Lume, uma vez */
   const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments),m=player.moedas;V8.recado=null;
@@ -88183,6 +88196,7 @@ encaixes:{
     setTimeout(go,300);
   }
   /* &foto=x,y,z,ax,ay,az — câmera parada para inspeção */
+  {const r=renderer.render;renderer.render=function(sc,c){if(V8.fotoCam&&c===camera){V8.fotoCam(c);c.updateMatrixWorld();}return r.call(renderer,sc,c);};}/* câmera dos roteiros de teste */
   if(q.has('foto')){const f=q.get('foto').split(',').map(Number),r=renderer.render;renderer.render=function(sc,c){if(c===camera){c.position.set(f[0],f[1],f[2]);c.lookAt(f[3],f[4],f[5]);c.updateMatrixWorld();}r(sc,c);};V8.foto=f;}
   V8.bench=async function(x,z,zone='vila',s=6){const p=window.__barathrum73.perf;
     player.zone=zone;player.pos.set(x,0,z);player.hp=player.maxHp;

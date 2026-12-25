@@ -15,6 +15,9 @@
   const ENREDO=/^(Sobre o que você me pediu|E os outros daqui|O que andam dizendo|Você queria me contar|\[Carisma\]|Levar um recado|Pagar por notícia|Conta de você|Quem é você)/;
   const _oc=openChoice;openChoice=function(n,t,c,o){return _oc.call(this,n,t,Array.isArray(c)?c.filter(q=>!ENREDO.test(String(q&&q[0]||''))):c,o);};
   V8.recado=null;
+  /* ---- a vila antiga só fala com quem está nela: notícia, sino e comerciante não atravessam a ilha ---- */
+  const longe=()=>player.zone!=='vila'||Math.hypot(player.pos.x,player.pos.z)>190,quieto=f=>function(){if(!longe())return f.apply(this,arguments);const d=showDialogue,p=flashPrompt,b=bellTone;showDialogue=flashPrompt=bellTone=()=>{};try{return f.apply(this,arguments);}finally{showDialogue=d;flashPrompt=p;bellTone=b;}};
+  spawnMerchant=quieto(spawnMerchant);setWeather=quieto(setWeather);{const f=fireWorldEvent;fireWorldEvent=function(){if(longe()){worldEvent.timer=240;return;}return f.apply(this,arguments);};}
   let tS=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((tS-=dt)>0)return;tS=4;varre();cala();};
   /* save antigo: as moedas de cidade viram Lume, uma vez */
   const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments),m=player.moedas;V8.recado=null;
