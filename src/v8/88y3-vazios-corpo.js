@@ -23,19 +23,20 @@
       for(let y=0;y<A;y++)for(let x=0;x<W;x++){const k=y*W+x,u=x/W*.999,v=y/A*.999,n=a(u,v)*.42+b(u,v)*.36+e(u,v)*.22+.10*Math.min(1,Math.min(x,W-x,y,A-y)/70),l=Math.max(0,Math.min(1,(n-.44)/.07));for(let c=0;c<3;c++)o[k*4+c]=d[k*4+c]*(.70+.45*b(u,v));o[k*4+3]=co[k]?0:l*245;}
       const f=new Uint8Array(o.length);for(let y=0;y<A;y++)f.set(o.subarray(y*W*4,(y+1)*W*4),(A-1-y)*W*4);const t=new THREE.DataTexture(f,W,A,THREE.RGBAFormat);t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=8;t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t;};
     /* o charco marca até a cintura: molhado, verde e com barro nos pés */
-    const lodo=(k=1,m=1)=>`{float al=smoothstep(1.02,.62,vB.y+(n2-.5)*.34+(n4-.5)*.10),ve=smoothstep(.46,.72,n1*.45+n2*.30+n4*.30)*al,ba=smoothstep(.46,.04,vB.y+(n2-.5)*.34+(n4-.5)*.14),gr=mn(vB*150.);
+    const LODO=(k=1,m=1)=>`{float al=smoothstep(1.02,.62,vB.y+(n2-.5)*.34+(n4-.5)*.10),ve=smoothstep(.46,.72,n1*.45+n2*.30+n4*.30)*al,ba=smoothstep(.46,.04,vB.y+(n2-.5)*.34+(n4-.5)*.14),gr=mn(vB*150.);
       cc*=mix(1.,${(1-.38*m).toFixed(2)},al);cc=mix(cc,vec3(.052,.066,.022)*(.45+.8*n4),ve*${(.72*k).toFixed(2)});gMe*=1.-ve*.8;gRu=mix(gRu,.34,al*.75);cc=mix(cc,vec3(.050,.037,.025)*(.4+.6*n4+.4*gr),ba*${(.92*m).toFixed(2)});gMe*=1.-ba;gRu=mix(gRu,mix(.24,.62,n2),ba);gH+=ba*(.0016*n4+.0005*gr)+ve*.0006*gr;}`;
     /* a borda some primeiro: a chapa é comida de fora para dentro e abre furo */
     const come=`float ro=n2*.42+n4*.38+mn(vB*61.)*.20;if(vE.x<.030*pow(ro,1.6)*1.5||ro>.735)discard;float fi=min(smoothstep(.0,.012,vE.x-.030*pow(ro,1.6)*1.5),smoothstep(.735,.690,ro));`;
     const ferro=`{${come}vec3 mk=tp(tC,pt,w3),mg=tp(tC,pt*.31+.37,w3);float oc=1.-vC.y,ox=n1*.26+n2*.30+n4*.22+max(mk.g,mg.g)*.30+oc*.35+(1.-fi)*.30,es=mn(vB*vec3(75.,5.,75.)),la=smoothstep(.44,.52,mn(vB*41.)*.6+mn(vB*88.)*.4);
       vec3 fe=mix(vec3(.040,.024,.018),vec3(.135,.058,.026),smoothstep(.30,.62,ox));fe=mix(fe,vec3(.255,.098,.030),smoothstep(.55,.85,ox*.8+es*.30)*.85);fe*=.55+.75*mk.b;fe=mix(fe,fe*.45,la*.7);
       float br=smoothstep(.43,.30,ox)*(1.-la*.8);cc=mix(fe,mix(vec3(.105,.105,.110),vec3(.27,.265,.255),mk.r*.8+.2*n4),br)*vC.x;gRu=mix(.93-.18*es,.42,br);gMe=mix(.12,.95,br);gH+=la*.0009+(1.-fi)*.0007-max(mk.g,mg.g)*.0006;}`;
-    const materias=TX=>{const[aC,aN]=TX.aco,[sC,sN]=TX.sarja,[eC,eN]=TX.elos,t=(a,b='c')=>TX[a+'-'+b],mt=(n,a,o)=>material('vaz-'+n,{c:t(a),n:t(a,'n'),...o});
-      const pa=(n,cod=ferro,o={})=>junta(material('vaz-'+n,{c:aC,n:aN,e:.21,ganho:1,sat:1,rel:.7,metal:1,env:1,...o}),cod+lodo());
-      const pano=(n,tinta,ganho,cod='')=>junta(material('vaz-'+n,{c:sC,n:sN,e:.095,ganho,sat:0,tinta,rel:.95,modo:'pano',sujo:0}),cod+lodo());
+    /* op: outra espécie com o mesmo osso e o mesmo ferro: lodo (o que suja), osso (tinta), pre (nome), mais (superfícies a mais) */
+    const materias=(TX,op={})=>{const lodo=op.lodo||LODO,pre=op.pre||'vaz-';const[aC,aN]=TX.aco,[sC,sN]=TX.sarja,[eC,eN]=TX.elos,t=(a,b='c')=>TX[a+'-'+b],mt=(n,a,o)=>material(pre+n,{c:t(a),n:t(a,'n'),...o});
+      const pa=(n,cod=ferro,o={})=>junta(material(pre+n,{c:aC,n:aN,e:.21,ganho:1,sat:1,rel:.7,metal:1,env:1,...o}),cod+lodo());
+      const pano=(n,tinta,ganho,cod='')=>junta(material(pre+n,{c:sC,n:sN,e:.095,ganho,sat:0,tinta,rel:.95,modo:'pano',sujo:0}),cod+lodo());
       const podre=`{float gs=smoothstep(.42,.72,n2*.55+n4*.45);cc*=mix(1.2,.45,gs);float fu=n2*.5+n4*.5;if(fu>.79)discard;cc*=smoothstep(.79,.72,fu)*.5+.5;gRu=.62;}`;
       /* osso de charco: castanho no poro, claro na aresta, terra na sutura, trinca fina */
-      const OSSO=`{float fb=mn(vB*vec3(120.,34.,120.)),po=smoothstep(.60,.80,mn(vB*230.)),ta=smoothstep(.34,.70,n2*.40+n4*.35+(1.-vC.y)*.45);cc=mix(vec3(.43,.365,.235),vec3(.185,.125,.062),ta)*(.70+.55*fb);cc*=.86+.3*lu;/*cr*/
+      const OSSO=`{float fb=mn(vB*vec3(120.,34.,120.)),po=smoothstep(.60,.80,mn(vB*230.)),ta=smoothstep(.34,.70,n2*.40+n4*.35+(1.-vC.y)*.45);cc=mix(${op.osso||'vec3(.43,.365,.235),vec3(.185,.125,.062)'},ta)*(.70+.55*fb);cc*=.86+.3*lu;/*cr*/
         float tr=abs(mn(vB*19.+5.)-.5);tr=smoothstep(.030,.0,tr)*smoothstep(.50,.70,n2);cc=mix(cc,cc*vec3(.52,.44,.36),max(tr*.55,po*.22));float su=smoothstep(.42,.88,(1.-vC.y)+n4*.18);cc=mix(cc,vec3(.034,.024,.015),su*.88);
         gRu=mix(.42,.80,ta)+su*.1;gH+=.00030*fb;}`;
       /* pano de verdade: foto do tecido, borda comida em tiras, furo que esgarça, mancha de água. y0 = até onde desce */
@@ -51,7 +52,7 @@
         bota:junta(mt('bota','couro',{e:.26,ganho:.40,sat:.7,rel:1.3,modo:'couro'}),`{cc=mix(cc,cc*vec3(.5,.5,.42),smoothstep(.4,.7,n2));cc*=mix(.5,1.1,vC.y);gRu=.52;gH+=.0010*n4;}`+lodo()),
         pintado:junta(mt('pintado','viga',{e:.55,ganho:.34,sat:.5,rel:1.2}),`{vec4 ti=texture2D(uEs,vE.xy);float su=smoothstep(.40,.75,n2*.5+n4*.5);cc=mix(cc,ti.rgb*(.75+.5*lu),ti.a);cc=mix(cc,cc*vec3(.42,.36,.25),su*.7);cc*=mix(.45,1.,smoothstep(.0,.022,vE.z));gRu=mix(.85,.55,ti.a);gH+=.0010*ti.a;}`+lodo(.9),{uni:{uEs:{value:rodaDagua()}},topo:'uniform sampler2D uEs;'}),
         fio:pa('fio',`{vec3 mk=tp(tC,pt,w3);float es=mn(vB*vec3(300.,300.,18.)),ox=n2*.34+n4*.36+mk.g*.35+mn(vB*47.)*.16,br=smoothstep(.46,.34,ox);cc=mix(mix(vec3(.050,.028,.020),vec3(.20,.082,.030),smoothstep(.45,.78,ox+es*.12)),vec3(.225,.225,.215)*(.6+.6*es),br*.62)*vC.x;gRu=mix(.88,.34,br);gMe=mix(.15,.80,br);gH+=.0007*smoothstep(.4,.6,mn(vB*66.));}`,{rel:.4}),
-        anel:junta(material('vaz-anel',{c:eC,n:eN,e:.066,ganho:1,sat:0,rel:1.7,metal:1,env:1}),`{float bu=n1*.35+n2*.40+n4*.25;if(bu>.655)discard;float fu=smoothstep(.36,.60,n1*.45+n2*.35+n4*.25),ho=smoothstep(.05,.40,lu);cc=mix(vec3(.008,.007,.006),mix(vec3(.17,.165,.16),vec3(.150,.064,.028),fu)*(.55+.7*lu),ho);gRu=mix(.95,mix(.45,.86,fu),ho);gMe=ho*(1.-fu*.75);}`+lodo()),
+        anel:junta(material(pre+'anel',{c:eC,n:eN,e:.066,ganho:1,sat:0,rel:1.7,metal:1,env:1}),`{float bu=n1*.35+n2*.40+n4*.25;if(bu>.655)discard;float fu=smoothstep(.36,.60,n1*.45+n2*.35+n4*.25),ho=smoothstep(.05,.40,lu);cc=mix(vec3(.008,.007,.006),mix(vec3(.17,.165,.16),vec3(.150,.064,.028),fu)*(.55+.7*lu),ho);gRu=mix(.95,mix(.45,.86,fu),ho);gMe=ho*(1.-fu*.75);}`+lodo()),
         /* pele de morto velho: foto pelo mapa do corpo, sem cor de vivo; osso claro por baixo, tendão, mancha assentada */
         pele:junta(mt('pele','couro',{e:.075,ganho:1,sat:0,rel:.42}),`{vec3 fo=texture2D(uFo,vE.xy).rgb;float fl=dot(fo,vec3(.35,.5,.15)),fh=texture2D(uFo,vE.xy,-1.).g,ma=smoothstep(.44,.70,n1*.35+n2*.40+n3*.30);
           vec3 cv=fo/max(fl,.02);cc=mix(vec3(1.),cv,.30)*vec3(.92,.86,.68)*(.10+.62*pow(fl,1.15));cc*=mix(.84,1.12,lu*1.4);cc=mix(cc,cc*vec3(.62,.50,.50),ma*.55);cc=mix(cc,cc*vec3(.80,.78,.50),smoothstep(.58,.80,n3)*.5);
@@ -68,6 +69,7 @@
         madeira:junta(mt('madeira','viga',{e:.55,ganho:.40,sat:.45,rel:1.6}),`{cc=mix(cc,vec3(.050,.058,.024),smoothstep(.50,.76,n2*.6+n4*.4)*.6);cc*=mix(1.2,.6,n3);gRu=.55;}`),
         cabelo:junta(mt('cabelo','feltro',{e:.2,ganho:.05,sat:.3,rel:.5}),`{cc=vec3(.022,.018,.013)*(.6+n4);gRu=.28;}`),
         alga:junta(mt('alga','feltro',{e:.2,ganho:.1,sat:.3,rel:.6}),`{cc=mix(vec3(.030,.044,.012),vec3(.075,.086,.024),n4);gRu=.24;}`),sarja:[sC,sN]};
+      if(op.mais)Object.assign(M,op.mais({roupa,pano,pa,mt,junta,lodo,OSSO,eC,eN,pre}));
       for(const n of['ferro','anel','la','pano'])M[n].side=THREE.DoubleSide;return M;};
     return{materias};})();
   const S2=(()=>{const q2=Math.SQRT1_2,PI=Math.PI,G=PI/180,H=Math.hypot;
