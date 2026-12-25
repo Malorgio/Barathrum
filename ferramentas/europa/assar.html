@@ -1,0 +1,52 @@
+<!DOCTYPE html><meta charset=utf-8><title>Europa esquecida: assar</title>
+<script type=importmap>{"imports":{"/previas/europa-esquecida/comum.js":"/ferramentas/europa/leve/comum.js","/previas/europa-esquecida/pecas.js":"/ferramentas/europa/leve/pecas.js","/ferramentas/europa/leve/comum.js":"/ferramentas/europa/leve/comum.js"}}</script>
+<script type=module>
+/* Monta um lugar com as peças leves e grava o que o jogo lê: cópias, malhas soltas, chão, e a grade de pisar e esbarrar.
+   assa('torre') -> ferramentas/assados/europa-torre.{bin,json}. Medidas no referencial do lugar: x leste, z sul, y sobre o chão do centro. */
+import{Cena,THREE,cl}from'/ferramentas/europa/leve/comum.js';
+const LIM=100,ralo={fio:3,fio2:2,malha:2,peixe:1},junta=async(P)=>{let n=0;for(const p of P)n+=p.byteLength;const u=new Uint8Array(n);n=0;for(const p of P){u.set(new Uint8Array(p.buffer,p.byteOffset,p.byteLength),n);n+=p.byteLength;}return u;};
+const gz=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+const i16=v=>Math.max(-32767,Math.min(32767,Math.round(v)));
+window.assa=async(l,o={})=>{const t0=performance.now(),M=(await import('/previas/europa-esquecida/lugares/'+l+'.js')).default,K=new Cena(M),G=o.G||40,CEL=o.CEL||.25,notas=[],cap=[],agua=[];
+  await K.chaoBruto();
+  /* o chão de verdade do jogo, medido por ferramentas/foto/ilha/europa-chao.json: a prévia usava o mapa, que perto das estradas antigas erra até 30 m */
+  const RL=(await(await fetch('/ferramentas/europa/relevo.json')).json())[l];if(!RL)throw new Error('sem relevo: '+l);{const{p,n,st,h}=RL;K.p=p;const le=(x,z)=>{const a=cl(x/st+(n-1)/2,0,n-1.001),b=cl(z/st+(n-1)/2,0,n-1.001),i=a|0,j=b|0,f=a-i,g=b-j,k=j*n+i,m=(u,v,t)=>u+(v-u)*t;return m(m(h[k],h[k+1],f),m(h[k+n],h[k+n+1],f),g)/10;};
+    const lago=l==='oratorio'||l==='lacustre';K.y0=lago?-6:le(0,0);if(lago){K.lago=1;K.ag=0;}K.bruto=(x,z)=>le(x,z)-K.y0;K.alt=K.terra?(x,z)=>K.terra(x,z,K.bruto(x,z),K):K.bruto;}
+K.gente=async()=>{};K.nota=(...a)=>notas.push(a.map(v=>typeof v==='number'?+v.toFixed(2):v));K.pessoa=(i,x,z,ry,alt,y)=>{K.nota('gente',x,z,ry,i,alt||1.8,y??-99);return new THREE.Object3D();};
+  K.capim=q=>{cap.push(q);return 0;};K.agua=(y,q)=>agua.push([+y.toFixed(2),q&&q.fura||0]);let oc={};K.chao=async q=>{oc=q||{};};await M.monta(K);
+  const mats=[],mi=m=>{if(!m.EU)return -1;const k=JSON.stringify(m.EU);let i=mats.findIndex(q=>q.k===k);if(i<0){i=mats.length;mats.push({k,m:m.EU});}return i;},fora=[];
+  const tri=[];/* para a grade: [P,I] em metros */
+  /* ---- cópias ---- */
+  const geos=[],cop=[],p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),T=new THREE.Matrix4();let pior=0,parte=[];const bin=[];
+  for(const[nome,L]of K.ins){const m=mi(L.m);if(m<0||!L.g){fora.push(nome);continue;}const g=L.g.index?L.g:L.g,pos=g.attributes.position,nor=g.attributes.normal,uv=g.attributes.uv,I=g.index?[...g.index.array]:[...Array(pos.count).keys()],r=ralo[nome]||1,D=[],C=[];let n=0;
+    L.M.forEach((a,i)=>{if(i%r)return;a.decompose(p,q,s);if(Math.hypot(p.x,p.z)>(o.raio||60)||Math.abs(p.x)>LIM||Math.abs(p.z)>LIM)return;T.compose(p,q,s);for(let k=0;k<12;k++)pior=Math.max(pior,Math.abs(T.elements[k]-a.elements[k]));
+      D.push(i16(p.x*300),i16(p.y*300),i16(p.z*300),i16(q.x*32767),i16(q.y*32767),i16(q.z*32767),i16(q.w*32767),i16(s.x*2000),i16(s.y*2000),i16(s.z*2000));for(const v of L.c[i])C.push(cl(Math.round(v*100),0,255));n++;
+      if(!['fio','fio2','colmo','malha'].includes(nome)){const P=new Float32Array(pos.count*3);for(let k=0;k<pos.count;k++){p.fromBufferAttribute(pos,k).applyMatrix4(a);P.set([p.x,p.y,p.z],k*3);}tri.push([P,I]);}});
+    if(!n)continue;const P=new Int16Array(pos.count*3),N=new Int8Array(pos.count*3),U=new Float32Array(pos.count*2);for(let k=0;k<pos.count;k++){P.set([i16(pos.getX(k)*8000),i16(pos.getY(k)*8000),i16(pos.getZ(k)*8000)],k*3);N.set([nor.getX(k)*127,nor.getY(k)*127,nor.getZ(k)*127],k*3);if(uv)U.set([uv.getX(k),uv.getY(k)],k*2);}
+    cop.push({nome,m,n,v:pos.count,i:I.length});bin.push(new Int16Array(D),new Uint8Array([...C,...Array((4-C.length%4)%4).fill(0)]),P,...(P.byteLength%4?[new Uint8Array(4-P.byteLength%4)]:[]),new Int8Array([...N,...Array((4-N.length%4)%4).fill(0)]),U,new Uint16Array(I),...(I.length%2?[new Uint8Array(2)]:[]));}
+  /* ---- malhas soltas, juntas por material ---- */
+  const sol=[],nm=new THREE.Matrix3(),v=new THREE.Vector3();
+  for(const[m,L]of K.lote){const k=mi(m);if(k<0){fora.push('lote sem foto');continue;}const P=[],N=[],U=[],C=[],I=[],esc=1/(m.EU[1].esc||1);for(const[g,A,c=[1,1,1]]of L){const a=A.elements;if(Math.hypot(a[12],a[14])>(o.raio||60))continue;const b=P.length/3,x=g.attributes,inv=A.determinant()<0,wp=new Float32Array(x.position.count*3);nm.getNormalMatrix(A);
+      for(let i=0;i<x.position.count;i++){v.fromBufferAttribute(x.position,i).applyMatrix4(A);wp.set([v.x,v.y,v.z],i*3);P.push(i16(v.x*300),i16(v.y*300),i16(v.z*300));v.fromBufferAttribute(x.normal,i).applyMatrix3(nm).normalize();N.push(v.x*127|0,v.y*127|0,v.z*127|0,0);U.push(x.uv?x.uv.getX(i)*esc:0,x.uv?x.uv.getY(i)*esc:0);C.push(...c.map(z=>cl(Math.round(z*100),0,255)),255);}
+      const J=g.index?[...g.index.array]:[...Array(x.position.count).keys()];for(let i=0;i<J.length;i+=3)I.push(b+J[i],b+J[i+(inv?2:1)],b+J[i+(inv?1:2)]);tri.push([wp,J]);}
+    if(!I.length)continue;sol.push({m:k,v:P.length/3,i:I.length});bin.push(new Int16Array(P),...(P.length%2?[new Uint8Array(2)]:[]),new Int8Array(N),new Float32Array(U),new Uint8Array(C),new Uint32Array(I));}
+  /* ---- a grade: por casa, as alturas de tudo o que passa nela; depois, a cheia a partir da beira ---- */
+  const W=2*G/CEL,S=[...Array(W*W)].map(()=>null),A2=(a,b)=>{const S1=S[a]||(S[a]=[]);S1.push(b);};
+  for(const[P,I]of tri)for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3,x=[P[a],P[b],P[c]],y=[P[a+1],P[b+1],P[c+1]],z=[P[a+2],P[b+2],P[c+2]],ux=x[1]-x[0],uy=y[1]-y[0],uz=z[1]-z[0],wx=x[2]-x[0],wy=y[2]-y[0],wz=z[2]-z[0],nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx,l=Math.hypot(nx,ny,nz);if(l<1e-9)continue;
+    const n=Math.max(1,Math.ceil(Math.max(Math.hypot(ux,uy,uz),Math.hypot(wx,wy,wz),Math.hypot(ux-wx,uy-wy,uz-wz))/.11));for(let i=0;i<=n;i++)for(let j=0;j<=n-i;j++){const f=i/n,g=j/n,X=x[0]+ux*f+wx*g,Y=y[0]+uy*f+wy*g,Z=z[0]+uz*f+wz*g,cx=Math.floor((X+G)/CEL),cz=Math.floor((Z+G)/CEL);if(cx<0||cz<0||cx>=W||cz>=W)continue;A2(cz*W+cx,Y);}}
+  const chao=new Float32Array(W*W),alt=new Float32Array(W*W).fill(NaN),PASSO=.42,CABE=1.55;for(let j=0;j<W;j++)for(let i=0;i<W;i++)chao[j*W+i]=K.alt(-G+(i+.5)*CEL,-G+(j+.5)*CEL);for(const a of S)if(a)a.sort((x,y)=>x-y);
+  const cabe=(k,y)=>{const a=S[k];if(!a)return true;for(const h of a)if(h>y+PASSO&&h<y+CABE)return false;return true;},pisos=k=>{const a=S[k],r=[chao[k]];if(a)for(let i=0;i<a.length;i++)if(a[i]>chao[k]+.04&&(i+1===a.length||a[i+1]-a[i]>.12))r.push(a[i]);return r;};
+  /* no lago: primeiro o que se anda a pé enxuto, pelas tábuas; só depois o fundo, que passaria por baixo delas */
+  for(const raso of K.lago?[1,0]:[0]){
+  const F=[];for(let i=0;i<W;i++)for(const k of[i,(W-1)*W+i,i*W,i*W+W-1])if(isNaN(alt[k])&&!(raso&&chao[k]<K.ag-.3)&&cabe(k,chao[k])){alt[k]=chao[k];F.push(k);}
+  for(let h=0;h<F.length;h++){const k=F[h],i=k%W,j=k/W|0,y=alt[k];for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const x=i+a,z=j+b;if(x<0||z<0||x>=W||z>=W)continue;const q=z*W+x;if(!isNaN(alt[q]))continue;let m=null;for(const p of pisos(q))if(!(raso&&p===chao[q]&&p<K.ag-.3)&&Math.abs(p-y)<=PASSO&&cabe(q,p)&&(m===null||Math.abs(p-y)<Math.abs(m-y)||p>m&&p-y<=PASSO&&p>=y-.05))m=p;if(m!==null){alt[q]=m;F.push(q);}}}}
+  const gr=new Uint8Array(W*W);let bl=0;for(let k=0;k<W*W;k++){if(isNaN(alt[k])){gr[k]=255;bl++;}else gr[k]=cl(Math.round((alt[k]-chao[k])*50),0,254);}bin.push(gr);
+  /* ---- o chão: altura a cada 1,5 m, e por onde se passa e onde nasce capim ---- */
+  const Q=G,ST=1.5,N1=Math.round(2*Q/ST)+1,H=new Int16Array(N1*N1),Z=new Uint8Array(N1*N1),mk=oc.mascara||(()=>[0,0,0,.5]);for(let j=0;j<N1;j++)for(let i=0;i<N1;i++){const x=-Q+i*ST,z=-Q+j*ST,m=mk(x,z);let c=0;for(const e of cap)if((e.h||.42)<.6)c=Math.max(c,cl(e.onde?e.onde(x,z):1));H[j*N1+i]=i16((K.alt(x,z)+K.y0)*50);Z[j*N1+i]=Math.round(cl(Math.max(m[0],m[1]))*15)<<4|Math.round(c*15);}
+  const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);};
+  const u=await gz(await junta(bin)),J={l,p:K.p,y0:+K.y0.toFixed(3),G,CEL,W,mats:mats.map(q=>q.m),cop,sol,notas,agua,fogos:(K.fogos||[]).map(f=>f.map(e=>+e.toFixed(2)))},soma=J.cop.reduce((s,c)=>s+c.n*c.i/3,0)+J.sol.reduce((s,c)=>s+c.i/3,0);
+  const ch={l,p:K.p,Q,ST,N:N1,H:b64(new Uint8Array(H.buffer)),Z:b64(Z)};
+  const env=async(n,b)=>{const r=await fetch('/salva/'+n,{method:'POST',body:b});if(!r.ok&&r.status!==204)throw new Error('salvar '+n);};await env('europa-'+l+'.bin',u);await env('europa-'+l+'.json',JSON.stringify(J));await env('europa-'+l+'-chao.json',JSON.stringify(ch));
+  return{l,ms:Math.round(performance.now()-t0),tri:Math.round(soma),kb:Math.round(u.length/1024),mats:mats.length,cop:cop.length,sol:sol.length,pior:+pior.toFixed(3),fora:[...new Set(fora)],bloq:bl,casas:W*W,notas:notas.length};};
+window.PRONTO=1;
+</script>

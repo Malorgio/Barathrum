@@ -209,7 +209,7 @@
   {/* o chão de terra já desceu abaixo do piso (16-terreiro.js) */
     /* touceira de trigo ou couve que caiu dentro de casa sai */
     {const m4=new THREE.Matrix4(),p=new THREE.Vector3(),z0=new THREE.Matrix4().makeScale(0,0,0);scene.traverse(o=>{if(!o.isInstancedMesh||!/^(trigo|couve)$/.test(o.userData.tag))return;let mx=false;for(let k=0;k<o.count;k++){o.getMatrixAt(k,m4);p.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld);if(INFO.some(q=>q.dentro(p.x,p.z,.5))){o.setMatrixAt(k,z0);mx=true;}}if(mx)o.instanceMatrix.needsUpdate=true;});}
-    V8.semCapim=(x,z)=>{for(const q of INFO)if(Math.abs(x-q.c.x)<q.W&&Math.abs(z-q.c.z)<q.W&&q.dentro(x,z,.35))return true;return false;};}
+    const sc=V8.semCapim;V8.semCapim=(x,z)=>{for(const q of INFO)if(Math.abs(x-q.c.x)<q.W&&Math.abs(z-q.c.z)<q.W&&q.dentro(x,z,.35))return true;return!!(sc&&sc(x,z));};}
   /* ---- o piso: tábua dentro, rampa de pedra na porta ---- */
   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);for(const q of INFO){if(Math.abs(x-q.c.x)>q.W||Math.abs(z-q.c.z)>q.W)continue;const[u,v]=q.local(x,z);if(Math.abs(u)<q.W/2&&Math.abs(v)<q.D/2)return Math.max(h,q.FL+.1);if(Math.abs(u-q.dx)<.75&&v>0&&v<q.D/2+1.15)return Math.max(h,mix(q.FL+.1,h,ss(q.D/2,q.D/2+1.15,v)));}return h;};
   /* ---- o que segura o passo dentro: móveis e a porta trancada ---- */

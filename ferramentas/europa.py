@@ -1,0 +1,29 @@
+"""Europa esquecida: do que a página de assar gravou para o jogo.
+Passos: python3 ferramentas/europa/leve.py; servidor (ferramentas/servidor.py) e assa('lugar') em ferramentas/europa/assar.html; depois este arquivo.
+Grava assets/europa/{lugar}/obra.bin (cópias, malhas, grade), as fotos usadas em 512 px, e src/v8/16u-europa-chao.js (o chão, que o jogo lê já ao abrir)."""
+import json, os, re, subprocess, base64, glob
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+A = 'ferramentas/assados/'; D = 'assets/europa/'; os.makedirs(D, exist_ok=True)
+PAR = {}
+s = open('previas/europa-esquecida/comum.js', encoding='utf8').read()
+for k, c, n in re.findall(r"(\w+):\['([^']+)','([^']+)'\]", s[s.index('const PAR='):s.index('export const VENTO')]): PAR[k] = (c, n)
+ORDEM = ['torre', 'horreos', 'oratorio', 'lacustre', 'turfa', 'casaturfa', 'anel', 'igreja', 'kulla', 'stecci']
+L = [l for l in ORDEM if os.path.exists(A + 'europa-%s.json' % l)]
+for f in glob.glob(D + '*/*'): os.remove(f)
+fotos, chao = set(), []
+for l in L:
+    j = json.load(open(A + 'europa-%s.json' % l)); h = json.dumps(j, separators=(',', ':'), ensure_ascii=False).encode()
+    h += b' ' * (-(4 + len(h)) % 4)
+    os.makedirs(D + l, exist_ok=True); open(D + l + '/obra.bin', 'wb').write(len(h).to_bytes(4, 'little') + h + open(A + 'europa-%s.bin' % l, 'rb').read())
+    fotos |= {m[0] for m in j['mats']}; c = json.load(open(A + 'europa-%s-chao.json' % l)); chao.append(c)
+    c['B'] = [n for n in j['notas'] if n[0] in ('corvo', 'ovelha')]
+    c['S'] = [[n[1], round(n[2] + j['y0'], 2), n[3], n[4]] for n in j['notas'] if n[0] == 'fumaca']
+    # chama: lareira grande ou vela. x, altura no mundo, z, tamanho, luz, alcance
+    c['F'] = [[f[0], round(f[1] + j['y0'], 2), f[2]] + ([.34, 14, 14] if f[3] >= 3 and l == 'casaturfa' else [.1, 7, 12]) for f in j['fogos']]
+os.makedirs(D + 'fotos', exist_ok=True)
+for k in sorted(fotos):
+    for t, f in zip('cn', PAR[k]):
+        subprocess.run(['sips', '-Z', '512', '-s', 'format', 'jpeg', '-s', 'formatOptions', '72', 'assets/%s.jpg' % f, '--out', D + 'fotos/f_%s_%s.jpg' % (k, t)], check=True, stdout=subprocess.DEVNULL)
+with open('src/v8/16u-europa-chao.js', 'w', encoding='utf8') as f:
+    f.write('/* GERADO por ferramentas/europa.py: o chão dos lugares da Europa esquecida. Altura em 2 cm; caminho e capim em 4 bits. */\nV8.europaChao=' + json.dumps(chao, separators=(',', ':')) + ';\n')
+print(len(L), 'lugares;', len(fotos), 'pares de foto;', sum(os.path.getsize(x) for x in glob.glob(D + '*/*')) // 1024, 'KB;', os.path.getsize('src/v8/16u-europa-chao.js') // 1024, 'KB de chão')
