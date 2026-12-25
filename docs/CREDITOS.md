@@ -312,6 +312,11 @@ Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_
 - **Corpos, pele e roupa:** as mesmas peças do Caçador dos Bosques, com as mesmas licenças: MakeHuman (CC0 1.0); `viking_tunic` (Rehman Polanski), `wool_pants` (Margaret Toigo), `monk_robe_hood` e `monk_robe_hood_down` (Donitz), em CC0; `medieval_boots` (punkduck), em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Forma e tecido trocados.
 - Armas, rede, besta, panos do rosto e tralha são do Barathrum.
 
+### Mercenários (25/12/2026), prévia e jogo
+
+- **Corpos, pele e roupa:** MakeHuman (CC0 1.0); `viking_tunic` (Rehman Polanski), `wool_pants` e `long_full_skirt` (Margaret Toigo), `monk_robe_hood_down` (Donitz), em CC0; `medieval_boots` (punkduck), em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Forma e tecido trocados.
+- **Desenho próprio:** pele de lobo, capa, chapéu, armas, laço, cartaz, taverna e mural.
+
 ### Plantas de areia e de gelo da ilha (CC0, via Poly Haven)
 
 Baixados em 23/12/2026, em 1K (8 MB), reduzidos por `ferramentas/ilha_plantas.py` para `assets/ilha-plantas.bin` (240 KB) e `assets/ilha/*.jpg`: [`wild_rooibos_bush`](https://polyhaven.com/a/wild_rooibos_bush), [`crystalline_iceplant`](https://polyhaven.com/a/crystalline_iceplant) e [`dry_branches_medium_01`](https://polyhaven.com/a/dry_branches_medium_01). O capim de duna, o abeto torto e o tronco seco são gerados pelo jogo (`src/v8/89y-ilha-mata.js`).
