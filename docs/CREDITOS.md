@@ -312,7 +312,7 @@ Tecidos de Poly Haven, CC0, em 1K: `rough_linen`, `hessian_380`, `caban`, `poly_
 - **Corpos, pele e roupa:** as mesmas peças do Caçador dos Bosques, com as mesmas licenças: MakeHuman (CC0 1.0); `viking_tunic` (Rehman Polanski), `wool_pants` (Margaret Toigo), `monk_robe_hood` e `monk_robe_hood_down` (Donitz), em CC0; `medieval_boots` (punkduck), em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Forma e tecido trocados.
 - Armas, rede, besta, panos do rosto e tralha são do Barathrum.
 
-### Mercenários (25/12/2026), prévia
+### Mercenários (25/12/2026), prévia e jogo
 
 - **Corpos, pele e roupa:** MakeHuman (CC0 1.0); `viking_tunic` (Rehman Polanski), `wool_pants` e `long_full_skirt` (Margaret Toigo), `monk_robe_hood_down` (Donitz), em CC0; `medieval_boots` (punkduck), em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Forma e tecido trocados.
 - **Desenho próprio:** pele de lobo, capa, chapéu, armas, laço, cartaz, taverna e mural.

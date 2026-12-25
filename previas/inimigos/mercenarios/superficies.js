@@ -18,7 +18,7 @@ export const materias=(TX,olhos,q)=>{const K=doCavaleiro(TX,{inv:new THREE.Matri
       float d1=mn(vec3(vB.x*28.+2.*n2,vB.y*7.+3.*n1,vB.z*28.)),d2=mn(vec3(vB.x*12.+3.*n3,vB.y*22.,vB.z*12.));d1=1.-abs(d1*2.-1.);d2=1.-abs(d2*2.-1.);float dd=d1*d1*.62+d2*d2*.38;cc*=.84+.28*dd;gH+=.0006*lu+.0036*dd;cc*=mix(.55,1.,smoothstep(0.,.5,be));gH+=.0012*smoothstep(1.2,.6,be);${cod}}`+barro+(ro>.8?`gRu=max(gRu,.80);`:''));m.side=THREE.DoubleSide;return m;};
   const fita=(n,foto,cor,o={})=>{const m=junta(mt(n,foto,{e:.20,ganho:.42,sat:.25,rel:1.,modo:'pano',tinta:cor,...o}),`{if(abs(vE.x-.5)*2.>1.02-.45*mn(vB*140.)&&vE.w>.5)discard;cc*=mix(.55,1.35,mn(vB*37.));cc*=.55+.45*vC.y;gRu=.92;}`);m.side=THREE.DoubleSide;return m;};
   const liso=(n,cod,o={})=>{const m=junta(mt(n,'couro',{e:.10,ganho:1,sat:0,rel:.2,...o}),cod);m.side=THREE.DoubleSide;return m;};
-  const cartao=(n,cod)=>{const m=junta(mt(n,'couro',{e:.10,ganho:1,sat:0,rel:.1}),cod,{uni:{uCz:{value:procurado()}},topo:'uniform sampler2D uCz;'});m.side=THREE.DoubleSide;return m;};
+  const cartao=(n,cod)=>{const m=junta(mt(n,'couro',{e:.10,ganho:1,sat:0,rel:.1}),cod,{uni:{uCart:{value:procurado()}},topo:'uniform sampler2D uCart;'});m.side=THREE.DoubleSide;return m;};
   const pau=(n,es,cl)=>junta(mt(n,'couro',{e:.10,ganho:1,sat:0,rel:.25}),`{float ve=mn(vec3(vB.x*150.,vB.y*150.,vB.z*11.))*.6+mn(vec3(vB.x*400.,vB.y*400.,vB.z*26.))*.4;cc=mix(${v3(es)},${v3(cl)},ve)*(.55+.5*vC.x);cc*=mix(.5,1.,vC.y);cc*=mix(1.,.55,smoothstep(.5,.75,n2));gRu=.38+.25*ve;gH+=.0004*ve;}`);
   /* tacha de ferro em fileira no colete (0); recorte com vivo no colete curto (1); aba do casaco trespassada, costura dupla (2) */
   const G=[`{cc*=mix(1.30,.58,smoothstep(.35,.7,n4));gRu=mix(.46,.74,n2);float co=abs(fract((vB.y-1.0)/.115)-.5)*.115,la=atan(vB.x,vB.z)*.20;float ta=smoothstep(.0062,.0046,length(vec2(co,(fract(la/.042)-.5)*.042)));cc=mix(cc,vec3(.16,.14,.12),ta);gMe=mix(gMe,.75,ta);gH+=ta*.0022;if(vB.z>.02){float ab=.004+.030*smoothstep(1.24,1.44,vB.y);if(abs(vB.x+.004*rz)<ab)discard;cc*=1.-.4*smoothstep(.010,.004,abs(abs(vB.x)-ab-.008));}}`,
@@ -37,7 +37,7 @@ export const materias=(TX,olhos,q)=>{const K=doCavaleiro(TX,{inv:new THREE.Matri
     trapo:fita('trapo','canhamo',[[.62,.50,.36],[.5,.5,.5],[.52,.48,.42]][q],{ganho:.66}),
     lobo:liso('lobo',`{float u=vE.x;vec3 ba=mix(vec3(.105,.092,.080),vec3(.30,.27,.235),smoothstep(.30,.70,mn(vB*vec3(13.,13.,13.))));cc=mix(ba*.45,ba,smoothstep(.0,.5,u));cc=mix(cc,vec3(.040,.034,.030),smoothstep(.72,1.,u)*.5);cc*=vC.x*(.55+.45*vC.y);gRu=.92;}`),
     cabo:pau('cabo',[.090,.050,.024],[.26,.165,.088]),
-    papel:cartao('papel',`{cc=vE.x<0.?vec3(.30,.235,.135):texture2D(uCz,vE.xy).rgb;cc*=mix(.75,1.05,n2)*vC.x;gRu=.9;}`),
+    papel:cartao('papel',`{cc=vE.x<0.?vec3(.30,.235,.135):texture2D(uCart,vE.xy).rgb;cc*=mix(.75,1.05,n2)*vC.x;gRu=.9;}`),
     rolo:liso('rolo',`{cc=vec3(.36,.29,.175)*mix(.6,1.15,n3)*vC.x;cc*=.5+.5*vC.y;gRu=.9;}`),
     saco:liso('saco',`{cc=vec3(.20,.125,.070)*mix(.55,1.25,n4)*vC.x;float pr=mn(vec3(atan(vB.x-.0,vB.z)*9.,vB.y*30.,1.));cc*=.7+.5*pr;gH+=.0016*pr;gRu=.72;}`),
     laco:liso('laco',`{float to=sin(vB.y*700.+vB.x*500.)*.5+.5;cc=mix(vec3(.16,.115,.065),vec3(.34,.26,.155),mn(vB*60.))*vC.x*(.65+.5*to);cc*=.4+.6*vC.y;gRu=.85;gH+=.0006*to;}`),
