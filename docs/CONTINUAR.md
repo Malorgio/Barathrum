@@ -57,9 +57,10 @@ Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções
 - Névoa sem violeta e noite mais clara (`12-ar.js`).
 - Cinco lugares de pena novos (`89zo`): Os da Volta, Os Calados, Os Fiadores, A Porta do Perdão, A Balança. São 17 ao todo.
 - Saque (`89zs`): urna só abre com golpe; metade dos baús e cofres trancada (chave, arma ou tempo); tampa que abre com som; cova aberta; até 22 esconderijos longe das trilhas.
+- Obras grandes nos trechos vazios (`89yc-marcos.js`): escada, arcos, estacas, barco da serra, leitos, cais, moenda e muro, uma por pedaço de 1,3 km. Roteiro `marcos`, branch `teste/marcos`.
 - Três vidas em quinze objetos (`89zw-vidas.js`): sem lista e sem prêmio.
 - Telas de carga (`89zv`): cartas de item, criatura, guerra e pena, sem repetir; a morte conta a pena mais próxima. As cartas de pena só aparecem quando existir `assets/telas/lugares/carta-p-<id>.jpg` (fotos do roteiro `penas-cartas`).
-- **Falta:** cova que acorda esqueleto (os esqueletos da main só vivem no cemitério deles; a frente Inimigos precisa soltá-los de lá); FPS no M1 físico de tudo isto; fotos novas de carga de Aurelia, Ukhumar e Derradeira.
+- **Falta:** cova que acorda esqueleto (os esqueletos da main só vivem no cemitério deles; a chamada já está em `89zs`, à espera de `V8.esqueletos.acorda(x,z,yaw,tipo)`, pedida à frente Inimigos); FPS no M1 físico de tudo isto; fotos novas de carga de Aurelia, Ukhumar e Derradeira.
 
 ## Pedido de 25/12, à tarde: foco total no ambiente
 
