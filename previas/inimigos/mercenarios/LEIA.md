@@ -1,6 +1,6 @@
 # Mercenários: prévia
 
-Sexto inimigo da ordem em `docs/INIMIGOS-COMBATE.md` (seção 5). Página isolada: nada daqui está no jogo. Espera a aprovação de Felipe.
+Sexto inimigo da ordem em `docs/INIMIGOS-COMBATE.md` (seção 5). Prévia aprovada por Felipe em 25/12.
 
 Abrir: servidor de `previas/inimigos/servidor.py` e `http://localhost:8961/previas/inimigos/mercenarios/index.html`. A primeira carga leva de 12 a 17 s.
 
