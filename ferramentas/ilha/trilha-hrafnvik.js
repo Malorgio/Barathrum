@@ -1,7 +1,11 @@
 /* Traça as estradas entre cidades e as trilhas da orla sobre o relevo do jogo.
    Roda dentro do jogo (console ou janela de teste) e devolve window.__TRI, que vai para assets/ilha/trilhas.json.
    Os pontos de passagem são os do mapa aprovado (previas/ilha-mapa/geo.js, plano B). */
-window.__traca=()=>{const T3=THREE;
+window.__traca=()=>{
+  /* o jogo não expõe o three.js: curva de Catmull-Rom própria, medida por comprimento */
+  const T3={Vector3:class{constructor(x,y,z){this.x=x;this.y=y;this.z=z;}},CatmullRomCurve3:class{constructor(p){const o=this.o=[],n=p.length-1,g=i=>p[Math.max(0,Math.min(n,i))];for(let i=0;i<n;i++)for(let k=0;k<20;k++){const t=k/20,A=g(i-1),B=g(i),C=g(i+1),D=g(i+2),f=c=>.5*(2*B[c]+(C[c]-A[c])*t+(2*A[c]-5*B[c]+4*C[c]-D[c])*t*t+(3*B[c]-A[c]-3*C[c]+D[c])*t*t*t);o.push([f('x'),f('z')]);}o.push([p[n].x,p[n].z]);const l=this.l=[0];for(let i=1;i<o.length;i++)l.push(l[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));}
+    updateArcLengths(){}getLength(){return this.l[this.l.length-1];}getPointAt(u){const s=u*this.getLength(),l=this.l;let a=0,b=l.length-1;while(b-a>1){const m=(a+b)>>1;l[m]<=s?a=m:b=m;}const t=(s-l[a])/(l[b]-l[a]||1),A=this.o[a],B=this.o[b];return{x:A[0]+(B[0]-A[0])*t,z:A[1]+(B[1]-A[1])*t};}}};
+
   const hyp=Math.hypot,I=V8.ilha,PG=30,GX=-8400,GZ=-6200,PX=561,PZ=381,N=PX*PZ;
   const RO={sal:V8.sul,fer:V8.noroeste,aur:V8.nordeste,der:V8.oeste,ukh:V8.sudeste};
   const cid=[RO.fer.F,RO.aur.F,RO.der.F,RO.ukh.F];
