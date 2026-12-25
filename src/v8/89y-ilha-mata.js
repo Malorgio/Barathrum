@@ -243,6 +243,12 @@
       if(sl>.5&&sl<1.6&&c<.035){const es=1.1+d*d*2;poe('rock_face_01',x,y-1.3*es,z,es,es,Math.atan2(-gx,-gz)+(e-.5)*.7,0,0,2*es);continue;}/* a pedra que rompe da encosta */
       if(c>.965){const es=.5+d*d*d*3.2;poe(e<.5?'boulder_02':e<.75?'boulder_01':musgo[f*6|0],x,y-.25*es,z,es,es*(.8+f*.5),f*6.28,0,0,es>.65?.85*es:0);continue;}
       if(c<.20&&sl<.6&&!(cd>.2&&y>100)&&noise(x*.022+5,z*.022+1)>.56+ar*.12)poe('moita',x,y-.12,z,.5+d*.75,.5+e*.7,f*6.28);}
+    /* campo aberto não é tapete: em cada quadra sem recanto, dois ajuntamentos com pedra-mãe, filhas e o que cresce no abrigo dela */
+    if(!RC)for(let n=0;n<2;n++){const x=x0+8+r()*(T-16),z=z0+8+r()*(T-16),y=groundH(x,z),sl=hyp(groundH(x+2,z)-y,groundH(x,z+2)-y)/2;if(I.costa(x,z)<60||sl>.55||I.trilha(x,z)[0]<9||I.bosque(x,z)>.5||!semRuina(x,z,12)||I.cidade&&I.cidade(x,z)||!I.livre(x,z)||terrainAt('vila',x,z).water)continue;{const o=I.rio(x,z);if(o[0]<o[2]+8)continue;}
+      const pz=V8.relevo.peso,ge=pz('gelo',x,z)>.45,ci=pz('cinza',x,z)>.35,ar=pz('areia',x,z)>.35,g=r()*6.283,mae=.8+r()*r()*1.7,ps=(X,Z,e,sy)=>poe(ge?(r()<.5?'n:boulder_01':'n:boulder_02'):!ci&&!ar&&r()<.5?musgo[r()*6|0]:r()<.5?'boulder_01':'boulder_02',X,groundH(X,Z)-.30*e,Z,e,e*sy,r()*6.28,0,(r()-.5)*.3,e>.6?.85*e:0);
+      ps(x,z,mae,.8+r()*.7);const m=3+(r()*4|0);for(let i=0;i<m;i++){const a=g+(r()-.5)*2.6,d=mae*(1.1+r()*2.4);ps(x+Math.cos(a)*d,z+Math.sin(a)*d,mae*(.22+r()*.42),.7+r()*.5);}
+      const ab=(id,k,e,af)=>{for(let i=0;i<k;i++){const a=g+Math.PI+(r()-.5)*2.2,d=mae*(.9+r()*1.3),X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d;poe(id,X,groundH(X,Z)-af,Z,e*(.7+r()*.6),e*(.7+r()*.6),r()*6.28);}};
+      if(ge)ab('n:galho',2,.9,.05);else if(ci){if(r()<.6)ab('queim'+(r()<.5?0:1),1,.8,.2);}else if(ar)ab(r()<.5?'wild_rooibos_bush_c':'wild_rooibos_bush_d',2,1.2,.04);else{ab('moita',3,.65,.12);ab(r()<.5?'fern_02_a':'fern_02_d',3,1.3,.03);if(r()<.35)ab('cmor1',1,.55,.1);}}
     return q;}
   /* ================= PÕE E TIRA ================= */
   const RL=15;let ca=1e9,cb=1e9,fila=[],sujo=false,tU=0;const ch=(a,b)=>a*4096+b;
@@ -258,6 +264,7 @@
     const t0=performance.now();while(fila.length&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=gera(f[1],f[2]);QU.set(k,q);if(Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb))<=1&&q.ob.length)V8.solidosLonge.set('mata:'+k,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});if(q.arv.length||Object.keys(q.k).length)sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>400||!fila.length)){tU=t;arruma();}return!fila.length&&!sujo;};
   A.refaz=()=>{QU.clear();ca=1e9;};
+  A.miudezas={MD,moita,ramoM,galhoN:ESP['n:galho'].M[0].material,pedraN:pedraGelo('rock_moss_set_01_rock02')};
   /* a mata antiga (pinheiro desenhado) não nasce onde esta manda */
   {const o=I.livre;I.livre=(x,z)=>o(x,z)&&I.tn(x,z)<=.3;}
   let tR=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila'&&hyp(p.x,p.z)>1100;raiz.visible=on;if(!on)return;
