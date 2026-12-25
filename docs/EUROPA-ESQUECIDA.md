@@ -23,7 +23,7 @@ As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. 
 | Kulla (`kulla`) | −1860, −2960 | 54 m | encosta |
 | Campo dos Sem-Povo (`stecci`) | 2050, −280 | 81 m | encosta; fica na neve, a prévia era de capim seco |
 
-**Como refazer:** servir a pasta, abrir `ferramentas/europa/assar.html` e chamar `await assa('torre')` (o anel com `{raio:92,G:88,CEL:.5}`, o lacustre com `{raio:68,G:64}`); depois `python3 ferramentas/europa.py` e `python3 build.py`. O chão medido no jogo está em `ferramentas/europa/relevo.json`; a medição, em `ferramentas/foto/ilha/europa-chao.json`. Contas em `16v`, ligação em `89xb`, obra em `89b-europa.js`. Prova: `ferramentas/foto/ilha/europa.py`.
+**Como refazer:** servir a pasta, abrir `ferramentas/europa/assar.html` e chamar `await assa('torre')` (o anel com `{raio:92,G:88,CEL:.5}`, o lacustre com `{raio:68,G:64}`); depois `python3 ferramentas/europa.py` e `python3 build.py`. O chão medido no jogo está em `ferramentas/europa/relevo.json`; a medição, em `ferramentas/foto/ilha/europa-chao.json`. Contas em `16v`, ligação em `89xb`, obra em `89b-europa.js`. Prova: `ferramentas/foto/ilha/europa.py`; bichos, escolhas e som em `europa-bichos.json`, `europa-achados.json` e `europa-som.json`, na mesma pasta.
 
 **Bichos e fogo (25/12):** ovelhas que pastam e fogem, corvos que levantam voo e voltam, lareira na casa de turfa, velas e fumaça nas chaminés (`89c-europa-bichos.js`).
 
