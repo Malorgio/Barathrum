@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 5, Assassinos de Emboscada
 
-**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. No jogo, desligado: só aparece com `?emboscada` no endereço, até ele aprovar a luta. Para ligar, tirar a condição do começo de `src/v8/88yd-emboscada-luta.js`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
+**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. Ele aprovou a luta no jogo em 25/12/2026. Continua desligado, só com `?emboscada` no endereço, até o sim dele para ligar no jogo normal e levar à `main`. Para ligar, tirar a condição do começo de `src/v8/88yd-emboscada-luta.js`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
 
 ## Abrir
 
