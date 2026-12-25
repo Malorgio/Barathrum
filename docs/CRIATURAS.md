@@ -80,7 +80,7 @@ O dragão que o jogo tem hoje é antigo e abaixo do piso; sai quando o primeiro 
 
 A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá vida ao mundo aberto e reaproveita mais.
 
-1. **Esqueletos** (quatro): os ossos com anatomia real já existem, do Vazio.
+1. **Esqueletos** (quatro): feitos em 25/12 e ligados no jogo normal, no cemitério da estrada de Derradeira. Falta som próprio.
 2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha a 30 FPS.
 3. **Urso Faminto** e **Javali atroz.**
 4. **Afogado** e **Enforcado**, sobre corpos humanos que já existem; **mordida infecciosa** do Vazio.
