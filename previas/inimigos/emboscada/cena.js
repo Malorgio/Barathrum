@@ -94,7 +94,7 @@ export const monta=async(W,H)=>{ren=new THREE.WebGLRenderer({antialias:false,pre
 export const ativos=()=>{const o=MOV[estado.mov];return o.bando?D:[D[o.so??estado.quem]];};
 let segura=null,solta={},voo=null;const VEL=46;
 /* arma largada: centro de apoio, altura no chão, giro final */
-const CAI=[['arma',.012,()=>eul(PI/2-.02,.6,0).multiply(eul(0,0,PI/4))],['arma',.022,()=>eul(PI/2,-.5,0).multiply(eul(0,0,PI/4))],['besta',.030,()=>eul(0,.8,.10)]];
+const CAI=[['arma',.012,()=>eul(0,.6,-PI/4)],['arma',.022,()=>eul(0,-.5,-PI/4)],['besta',.030,()=>eul(0,.8,.10)]];
 const cai=(d,t0,t,f)=>{const C=d.C,[n,h,qf]=CAI[d.q];if(t<t0){solta[d.q]=null;return;}if(!solta[d.q]){C.livre={};poseE(C,f(t0));C.aplica();solta[d.q]={p:C.pos[n].clone(),q:C.rot[n].clone()};C.livre={};poseE(C,f(t));}
   const s=solta[d.q],u=t-t0,tq=Math.sqrt(Math.max(.01,2*(s.p.y-h)/9.8)),k=clamp(u/tq,0,1),b=clamp((u-tq)/.2,0,1),e=k+.4*ss(0,1,b);C.livre[n]=V(s.p.x-.10*e,(u<tq?Math.max(h,s.p.y-4.9*u*u):h+.03*Math.sin(PI*b)*(1-b)),s.p.z+.08*e);const Q=s.q.clone().slerp(qf(),ss(0,1,k));C.gira(n,Q);
   if(d.q===2){const L=(a,s_)=>C.gira(a,Q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),s_*C.arq.a)));L('bestaE',1);L('bestaD',-1);C.arq.T=(x,y,z)=>C.livre[n].clone().add(V(x,y,z).applyQuaternion(Q));C.arq.fio=C.arq.T(0,.040,fioDe(f(t)));}};

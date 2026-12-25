@@ -7201,7 +7201,7 @@ function gather(kind,label){
     else{player.goods.fruto++;flashPrompt('+1 frutos do bosque.');}
     if(Math.random()<0.1)contractDisease('tosse');
     gainXp(6);
-  }else{player.goods.lenha++;flashPrompt('+1 lenha. Pesada, mas o inverno paga.');gainXp(5);}
+  }else{if(typeof V8==='undefined'||!V8.fogoMao||!V8.fogoMao.chove()){player.goods.lenha++;flashPrompt('+1 lenha. Pesada, mas o inverno paga.');}gainXp(5);}
 }
 addInteract('vila',-31,18.6,4,'Minerar na boca da mina',()=>gather('mina'));
 addInteract('vila',-112,-92,7,'Minerar na montanha',()=>gather('mina'));

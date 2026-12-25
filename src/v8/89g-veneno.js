@@ -12,12 +12,12 @@ veneno:{
   /* usar o pote: passar na arma que está na mão */
   const _uso=V8.usoExtra;V8.usoExtra=k=>{if(k!=='k:prep_veneno')return _uso(k);return['Passar na lâmina',()=>{if((player.kit.prep_veneno||0)<=0)return;
     if(!corte())return flashPrompt('Precisa de uma arma de corte na mão.');
-    V8.faz('passando o veneno',2.4,()=>{if((player.kit.prep_veneno||0)<=0||!corte())return;player.kit.prep_veneno--;if(V8.acertaLevas)V8.acertaLevas();L.arma=player.weapon;L.doses=DOSES;
+    V8.faz('passando o veneno',2.4,()=>{if((player.kit.prep_veneno||0)<=0||!corte())return;player.kit.prep_veneno--;if(V8.acertaLevas)V8.acertaLevas();L.arma=player.weapon;L.doses=DOSES;if(V8.eq&&!V8.eq.maos&&V8.apuro)V8.apuro.pega(24,'O veneno entrou pela mão nua. Formiga até o cotovelo.');
       flashPrompt('A lâmina fica escura e cheira a lodo. Rende três golpes.');});}];};
   /* a ficha do pote diz o que faz e o cuidado */
   E.prep_veneno=['Passar na lâmina',2.4,0,()=>{},'Quem vê a lâmina suja entrar em gente, conta. Se a pessoa morrer, é assassinato.','Passado numa arma de corte, os três golpes seguintes envenenam.'];
   /* golpe com a lâmina suja */
-  const vivos=new Set();
+  const vivos=new Set();V8.envenena=(e,t,dps)=>{if(!e||e.dead||e.hp===undefined)return false;e.veneno={t,dps:e.boss?dps/2:dps};vivos.add(e);return true;};
   const _de=damageEnemy;damageEnemy=function(e,d,k){const antes=!e.dead;_de(e,d,k);
     if(!antes||e.dead||L.doses<=0||L.arma!==player.weapon||!corte()||e.hp===undefined)return;
     L.doses--;if(L.doses===0){L.arma=null;flashPrompt('O veneno da lâmina acabou.');}

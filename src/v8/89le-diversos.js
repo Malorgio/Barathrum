@@ -4,6 +4,8 @@
 diversos:{
   const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,FD=V8.FICHAS_DIV,R=Math.random,hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
   if(!IT||!CO||!FD||!V8.coisas.de){console.warn('diversos sem mochila ou sem desenho');break diversos;}
+  /* as duas que não pedem missão: ficam aqui porque a lista gerada as deixa de fora */
+  FD.push(['prataFalsa','Prata falsa',.005,1,'receptador','Mercadoria'],['chaveFerro','Chave de ferro',.35,2,'ninguém','Chaves']);
   const E=V8.diversos={incenso:0,reza:-9,pente:-9,vela:-9},D={},conta=k=>player.kit['div_'+k]||0,gasta=k=>V8.tiraItem({k:'k:div_'+k,est:''},1),frase=n=>((CO.LV[n]||{}).d||'').split(' · ').slice(1).join(' · ');
   const vez=(q,diz)=>{if(Math.floor(E[q])===Math.floor(hoje())){fe(diz);return false;}E[q]=hoje();return true;};
   /* ---- papéis ---- */
@@ -20,7 +22,12 @@ diversos:{
   USO.velaVotiva=['Acender',1.4,()=>{if(!vez('vela','Uma por dia. Morto também tem paciência.'))return;gasta('velaVotiva');addKarma(1);fe('Acesa por alguém. Alguém vai notar.');},'Acesa por um morto, conta a seu favor. Uma por dia.'];
   USO.rosarioMadeira=['Rezar',3,()=>{if(!vez('reza','Você já pediu hoje.'))return;player.pain=Math.max(0,player.pain-15);fe('Conta por conta. A dor escuta um pouco.');},'Acalma a dor, uma vez por dia.'];
   USO.penteOsso=['Pentear',1.6,()=>{if(!vez('pente','Já está em ordem.'))return;fe('Em ordem. Hoje te olham no rosto antes de olhar a bolsa.');},'Por um dia, compra-se um pouco mais barato.'];
-  const PASSA={gazuas:'Ajuda a arrombar porta à noite.',balancaMercado:'Com os pesos, ninguém te engana: compra-se e vende-se um pouco melhor.',pesosChumbo:'Sem a balança, não servem para nada.',anzolLinha:'Peixe raro morde um pouco mais.'};
+  /* prata falsa: três em quatro passam; a que soa surda fecha a banca por três dias */
+  const FECHA=V8.bancaFechada={};
+  USO.prataFalsa=['Passar adiante',1,()=>{let v=null,m=3.4;for(const q of villagers){if(q.dead||q.dentro||q.isKid||q.menino||q.hostile||!q.named||(q.zone||'vila')!==player.zone)continue;const d=Math.hypot(q.pos.x-player.pos.x,q.pos.z-player.pos.z);if(d<m){m=d;v=q;}}
+    if(!v)return fe('Falta alguém com pressa.');gasta('prataFalsa');if(R()<.75){player.coins+=4;return fe('Passou. O troco é de verdade. +4 cobres.');}
+    const sv=((V8.GENTE||{})[v.p]||{}).s||'',id=sv.startsWith('loja:')&&LO&&LO[sv.slice(5)]?sv.slice(5):null;if(id)FECHA[id]=hoje()+3;if(v.p&&V8.lembra)V8.lembra(v.p,'me passou prata falsa',-3);addKarma(-2);fe('Soou surda na mesa. '+(id?'A banca fecha para você.':'A conversa acabou.'));},'Vale quatro cobres para quem não escuta o som. Descoberta, fecha a loja por três dias.'];
+  const PASSA={chaveFerro:'Abre de noite uma porta de casa, sem barulho. Uma vez: depois trocam a fechadura.',gazuas:'Ajuda a arrombar porta à noite.',balancaMercado:'Com os pesos, ninguém te engana: compra-se e vende-se um pouco melhor.',pesosChumbo:'Sem a balança, não servem para nada.',anzolLinha:'Peixe raro morde um pouco mais.'};
   /* ---- entrada na mochila ---- */
   for(const[id,n,kg,val,quem,cat]of FD){const k='div_'+id;D[id]={n,quem,cat};player.kit[k]=player.kit[k]||0;KIT_KG[k]=kg;KIT_NAME[k]=n;
     IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],n,/Ferramentas|ofício|Chaves/.test(cat)?'ofício':'mercadoria',kg>12?[3,3]:kg>=4?[2,2]:/Ancinho|Vassoura|Serrote|Alaúde/.test(n)?[1,3]:[1,1],kg>=4?1:kg>.6?3:8,0,val,frase(n)];}
@@ -41,15 +48,18 @@ diversos:{
     for(const id in S)if(LO[id]&&LO[id][3])for(const[k,n]of S[id]){if(D[k])LO[id][3].push(['k:div_'+k,n]);else console.warn('banca pede o que não existe: '+k);}
     const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.div!==d){L.div=d;for(const k of['alicate','lima','martelo','cadeado'])L.st['k:div_'+k]=1;}}return _al(id);};}
   /* ---- casa arrombada: quase sempre sai coisa de casa, com dono ---- */
-  const CASA=['pratoEstanho','panelaFerro','chaleira','espelhoBronze','medalhaoCabelo','navalha','livroEncadernado','livroContas','cartaAmor','especiaria','tesourinha','iconePintado','penteOsso','brinquedoMadeira','frigideira','relicario','tesoura'];
+  const CASA=['pratoEstanho','panelaFerro','chaleira','espelhoBronze','medalhaoCabelo','navalha','livroEncadernado','livroContas','cartaAmor','especiaria','tesourinha','iconePintado','penteOsso','brinquedoMadeira','frigideira','relicario','tesoura','chaveFerro'];
   if(V8.rouba){const o=V8.rouba;V8.rouba=()=>{if(R()>.65)return o();const id=CASA[Math.floor(R()*CASA.length)],k='k:div_'+id;if(!V8.temLugar(k))return'';V8.dar(k,1);V8.furto[k]=1;return D[id].n;};}
+  /* a chave certa dispensa a gazua: a porta abre sem sorte nem barulho */
+  setTimeout(()=>{for(const it of interactables)if(/^Arrombar/.test(it.label)&&!it.comChave){it.comChave=1;const f=it.fn;it.fn=function(...a){if(!conta('chaveFerro'))return f.apply(this,a);const s=stealthRoll;stealthRoll=()=>({ok:true,total:20,roll:20});try{gasta('chaveFerro');fe('A chave entra. Alguém vai trocar esta fechadura.');return f.apply(this,a);}finally{stealthRoll=s;}};}},0);
+  if(LO){const _ab=V8.abreLoja;V8.abreLoja=id=>{if(FECHA[id]>hoje())return fe('A banca está fechada para você. A prata ainda soa na cabeça dela.');return _ab(id);};if(LO.receptador&&LO.receptador[3])LO.receptador[3].push(['k:div_prataFalsa',6]);}
   /* ---- o morto larga o que levava ---- */
   const BOLSO=[[/soldad|guarda|mil[ií]cia|carcereir|cerco/i,['dadoViciado','baralhoGasto','cartaAmor','facaMesa','lima']],[/mineir|capataz/i,['alicate','lima','dadoViciado','colherOsso']],[/sacrist|cripta|bispo|nave|monge|sineir/i,['rosarioMadeira','velaVotiva','incenso','mortalha']],[/./,['colherOsso','penteOsso','diarioViagem','cartaAmor','medalhaoCabelo','anzolLinha','tigela','listaDividas']]];
   V8.caiItem=(z,x,zz,k,nome,des,cb)=>{const it=dropLoot(z,x,zz,nome.toLowerCase(),()=>{V8.dar(k,1);cb&&cb();fe('Pegou: '+nome+'.');});if(it&&it.mesh&&des){it.mesh.clear();it.mesh.add(CO.malha(des,.22));it.mesh.scale.setScalar(1);}return it;};
   const _rd=rollDrop;rollDrop=function(e){_rd(e);if(!e||e.isVillager||e.animal||e.boss||e.especie||R()>.16)return;const n=(e.baseName||'')+' '+(e.name||''),L=BOLSO.find(b=>b[0].test(n))[1],id=L[Math.floor(R()*L.length)];V8.caiItem(e.zone,e.pos.x-.7,e.pos.z-.7,'k:div_'+id,D[id].n,D[id].n);};
   /* ---- guardar ---- */
   const CH=Object.keys(D).map(k=>'div_'+k),num=(v,a,b,q)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):q;
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),kitDiv:Object.fromEntries(CH.filter(k=>player.kit[k]).map(k=>[k,player.kit[k]])),diversos:{...E}});
-  const _ax=V8.applyExtra;V8.applyExtra=v=>{const q=v&&v.kitDiv||{},e=v&&v.diversos||{};for(const k of CH)player.kit[k]=Math.floor(num(q[k],0,999,0));_ax(v);for(const k in E)E[k]=num(e[k],-9,1e6,k==='incenso'?0:-9);};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),kitDiv:Object.fromEntries(CH.filter(k=>player.kit[k]).map(k=>[k,player.kit[k]])),diversos:{...E},bancaFechada:{...FECHA}});
+  const _ax=V8.applyExtra;V8.applyExtra=v=>{const q=v&&v.kitDiv||{},e=v&&v.diversos||{};for(const k of CH)player.kit[k]=Math.floor(num(q[k],0,999,0));_ax(v);const bf=v&&v.bancaFechada||{};for(const k in FECHA)delete FECHA[k];for(const k in bf)if(LO&&LO[k]&&Number.isFinite(bf[k]))FECHA[k]=bf[k];for(const k in E)E[k]=num(e[k],-9,1e6,k==='incenso'?0:-9);};
   V8.div={D,CH,USO};
 }
