@@ -56,7 +56,8 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Com uso:** ler livro, diário, carta e lista; mapa à mão marca um lugar; tesoura corta linho em curativos; incenso esconde o cheiro por umas horas; vela votiva e rosário, uma vez por dia; pente baixa um pouco o preço por um dia; gazuas ajudam no arrombamento; balança com pesos melhora a troca; anzol traz mais peixe raro.
 - **O resto é mercadoria:** tem peso, preço, desenho e comprador certo. A ficha mostra "Faz" só no que faz.
 - **De onde vêm:** bancas de Aldermere e Salmoura, casa arrombada (com dono) e bolso de inimigo humano (16%).
-- **Falta:** moeda de prata (é o próprio dinheiro), prata falsa, chave de ferro, chave de cofre e contrato de guilda, que pedem missão ou porta própria. Martelo, serrote, plaina e as outras ferramentas ainda não constroem nada.
+- **Prata falsa e chave de ferro (25/12):** a prata falsa vale quatro cobres para quem não escuta, e uma em quatro é descoberta e fecha a banca por três dias; a chave, achada em casa arrombada, abre uma porta de noite sem barulho, uma vez. Roteiro: `ferramentas/foto/itens/falsa.json`.
+- **Falta:** chave de cofre e contrato de guilda, que pedem missão própria. A moeda de prata é o próprio dinheiro. Martelo, serrote, plaina e as outras ferramentas ainda não constroem nada.
 
 ## Roupas em camadas no jogo
 
@@ -78,7 +79,9 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Quem larga:** um em cada quatro inimigos humanos, conforme o ofício.
 - **Testado:** os 39 usados um a um, save e volta iguais, bancas, mochila, ficha e chão, sem erro no console. **Não testado:** partida longa, equilíbrio de preço e tempo de quadro.
 - **Ofício e presente (24/12):** pregos consertam escudo de tábua e o martelo se ouve a 22 m; arame conserta malha, escama e lamelar, e corta a mão sem luva; carvão alimenta o fogo por quase o dobro da lenha; vinho de Aurelia dado a alguém é lembrado. Roteiro: `ferramentas/foto/itens/oficio.json`.
-- **Ainda sem sistema:** tala (osso quebrado), veneno de rato, antídoto, isqueiro e caixa de fogo (acender com pederneira), lenha molhada, corda e ervas por bioma.
+- **Fogo na mão (25/12, `src/v8/89lm-fogo-mao.js`):** acender sem nada continua como era. O isqueiro corta a demora da tocha para menos da metade, seco; a caixa de fogo a tira, enquanto alguém soprar a brasa uma vez por dia. Lenha cortada na chuva vem molhada, seca em doze horas ao pé do fogo e, acesa, faz fumaça que atrai a 60 m. Roteiro: `ferramentas/foto/itens/fogo-mao.json`.
+- **Apuro (25/12, `src/v8/89ln-apuro.js`):** golpe que leva mais de um terço da vida pode quebrar osso: anda-se à metade, oito dias; com tala, sem correr, três. Veneno no próprio corpo (passar veneno de lâmina sem luva) tira vida até quase o fim e o antídoto o corta, com dois dias de fôlego curto. Veneno de rato em comida mata devagar quem estiver por perto e distraído, e Marta lembra de quem comprou. A corda desce de 2,2 a 10 m, fica amarrada, serve para subir e é recolhida lá em cima segurando correr. Roteiro: `ferramentas/foto/itens/apuro.json`.
+- **Ervas dos biomas:** já eram a flora de 12 espécies (`89c-flora.js`, `89f-efeitos.js`); não viraram item repetido.
 - **Curativo de linho e erva:** Felipe decidiu em 24/12 que fecham aos poucos. O gesto estanca e alivia a dor na hora; a mesma quantidade de vida de antes (34) volta em cerca de um minuto. Falta sentir isso numa luta de verdade.
 
 ### Água

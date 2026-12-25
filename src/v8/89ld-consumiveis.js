@@ -75,6 +75,13 @@ consumiveis:{
    carvao:['Carvão',1,0,12,'ofício',2,'Pôr no fogo',1.6,()=>{const f=V8.fogoDe&&player.zone==='vila'&&V8.fogoDe(player.pos.x,player.pos.z,1);if(!f){fe('Carvão sem fogo é pedra que suja.');return false;}if(f.u>f.max-1){fe('Não cabe mais nada nesse fogo.');return false;}f.u=Math.min(f.max,Math.max(0,f.u)+6);f.sobe=1;frio(12);fe('Pega devagar e queima fundo.');},'Alimenta o fogo por quase o dobro da lenha.','Pesa, e só serve com fogo aceso.','Do monte de Ferrugal. A mão fica com você.'],
    vinhoAur:['Vinho de Aurelia',1.1,0,88,'comida',2,'Oferecer ou beber',1.6,()=>{let v=null,m=3.4;for(const q of villagers){if(q.dead||q.dentro||q.isKid||q.menino||q.hostile||!q.p||!q.named||(q.zone||'vila')!==player.zone)continue;const d=Math.hypot(q.pos.x-player.pos.x,q.pos.z-player.pos.z);if(d<m){m=d;v=q;}}
      if(v&&V8.lembra){V8.lembra(v.p,'ganhou vinho de Aurelia',2.5);fe(v.name.split(',')[0]+' lê o selo na cera, e a voz muda.');return;}sede(20);bebe(18);C.calor=Math.max(C.calor,60);fe('Bom demais para beber de pé, sozinho.');},'Dado a alguém, abre porta: a pessoa lembra. Sem ninguém por perto, bebe-se.','Caro para beber sozinho.','Selo de cera inteiro. O preço está no selo.'],
+   isqueiro:['Isqueiro de sílex',.1,0,12,'ofício',1,'Bater',.8,()=>{fe(player.wet>=45?'Molhado. Só faz risco e raiva.':'A faísca salta. Na bolsa, ele encurta qualquer fogo.');return false;},'Na bolsa, a tocha pega depressa e a chuva atrasa menos.','Molhado, não pega.','Todo bolso tem um. A pedra já perdeu a quina.'],
+   caixaFogo:['Caixa de fogo',.3,0,28,'ofício',1,'Soprar a brasa',2.4,()=>{V8.fogoMao.sopra();return false;},'Brasa viva: acende até com vento e chuva.','Pede cuidado todo dia. Esquecida, morre, e só um fogo a acende de novo.','Mecha acesa sob cinza, para não depender de sorte.'],
+   lenhaMolhada:['Lenha molhada',3.4,0,1,'ofício',1,'Pôr no fogo',1.6,()=>V8.fogoMao.verde(),'Seca em meio dia ao pé do fogo.','Acesa, só dá fumaça, vista de longe.','Boa para fazer fumaça e raiva.'],
+   tala:['Tala de madeira',.5,0,16,'remédio',2,'Amarrar',5,()=>V8.apuro.tala(),'Com osso quebrado, anda-se. Devagar, e em três dias solda.','Três dias sem correr.','Duas ripas e pano. Aperta-se com os dentes.'],
+   antidoto:['Antídoto amargo',.15,120,64,'remédio',3,'Beber',1.4,()=>V8.apuro.antidoto(),'Corta o veneno que está correndo.','Dois dias de fôlego curto.','Carvão moído, losna e fel. Quem prova, lembra.'],
+   venenoRato:['Veneno de rato',.2,0,16,'ofício',2,'Pôr na comida',2.6,()=>V8.apuro.isca(),'Misturado em comida, mata devagar quem comer.','Quem vende guarda a sua cara.','Pó cinza num saquinho com um rato riscado.'],
+   corda:['Corda',2,0,36,'ofício',1,'Amarrar e descer',4,()=>V8.apuro.corda(),'Desce até dez metros, e fica para subir de volta.','Molhada, o nó cede.','Cânhamo de Salmoura, dez metros, cheiro de cais.'],
    cola:['Cola de peixe',.2,30,16,'ofício',3,'Colar',5,()=>arma(w=>MAD.test(w),.45,'Fede, mas segura. Deixa secar.','Isso não se cola.'),'Conserta cabo, arco e haste até três quartos.','Fede.','Fede quente, segura flecha e cadeira.']};
   for(const id in D){const d=D[id],k='con_'+id;player.kit[k]=player.kit[k]||0;KIT_KG[k]=d[1];KIT_NAME[k]=d[0];
     IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],d[0],d[4],[1,/tocha/.test(id)?2:1],d[5],d[2],d[3],d[11]];}
@@ -89,7 +96,7 @@ consumiveis:{
   const _th=tryHeal;tryHeal=function(){if(started&&!player.dead&&player.healT<=0&&player.bleed<=0&&C.cura>=17&&player.hp<player.maxHp)return fe('O pano ainda está trabalhando. Dá tempo a ele.');return _th();};
   /* ---- usar ---- */
   const _ue=V8.usoExtra;V8.usoExtra=k=>{const id=k.startsWith('k:con_')&&k.slice(6),d=id&&D[id];if(!d)return _ue?_ue(k):null;const kk='con_'+id;
-    return[d[6],it=>{if(conta(kk)<=0)return;const verbo={Comer:'comendo',Beber:'bebendo',Tomar:'tomando',Costurar:'costurando',Amolar:'amolando',Acender:'acendendo'}[d[6]]||'usando',est=(it&&it.est)||(d[2]?['fresco','passado','podre'].find(q=>V8.soma(k,q)>0):'')||'';
+    return[d[6],it=>{if(conta(kk)<=0)return;const verbo={Comer:'comendo',Beber:'bebendo',Tomar:'tomando',Costurar:'costurando',Amolar:'amolando',Amarrar:'amarrando','Amarrar e descer':'amarrando a corda','Pôr na comida':'misturando',Acender:'acendendo'}[d[6]]||'usando',est=(it&&it.est)||(d[2]?['fresco','passado','podre'].find(q=>V8.soma(k,q)>0):'')||'';
       V8.faz(verbo,d[7],()=>{if(conta(kk)<=0)return;const h=player.hunger,q=d[8]();if(q===false)return;
         if(d[12]){C.uso[kk]=(C.uso[kk]||0)+1;if(C.uso[kk]<d[12])return;C.uso[kk]=0;fe(d[0]+': acabou na sua mão.');}
         V8.tiraItem({k,est},1);
@@ -131,22 +138,22 @@ consumiveis:{
   {const o=V8.poseAll;let w=null,d=0;V8.poseAll=x=>{o(x);const id=player.weapon,v=durability[id];if(id===w&&v===d-1&&C.oleo>hoje()&&R()<.5)durability[id]=d;w=id;d=durability[id];};}
   /* ---- quem vende: cada coisa com quem a faria ---- */
   if(LO){const põe=(id,L)=>{const q=LO[id]&&LO[id][3];if(q)for(const[k,n]of L)q.push(['k:con_'+k,n]);},comp=(id,re)=>{if(!LO[id])return;const f=LO[id][2];LO[id][2]=k=>f(k)||re.test(k);};
-    põe('feirante',[['queijo',2],['queijoFresco',3],['ovos',3],['maca',6],['nozes',3],['leite',2],['velaSebo',5],['remendo',3],['linha',2]]);
+    põe('feirante',[['venenoRato',1],['queijo',2],['queijoFresco',3],['ovos',3],['maca',6],['nozes',3],['leite',2],['velaSebo',5],['remendo',3],['linha',2]]);
     põe('padeiro',[['paoBranco',2]]);
     põe('taverneiro',[['ensopado',4],['cervFraca',8],['cervForte',3],['vinhoAur',1],['vinho',4],['aguard',2],['linguica',2],['vinagre',2]]);
-    põe('cirurgiao',[['curMel',2],['sutura',2],['unguento',2],['cataplasma',2],['cha',3],['limpeza',1]]);
+    põe('cirurgiao',[['tala',2],['antidoto',1],['curMel',2],['sutura',2],['unguento',2],['cataplasma',2],['cha',3],['limpeza',1]]);
     põe('curtidor',[['graxa',3],['linha',2]]);
-    põe('severo',[['peixeSalg',8],['toucinho',2]]);põe('benedita',[['peixeSalg',6],['cola',3],['vinagre',2]]);
+    põe('severo',[['peixeSalg',8],['toucinho',2]]);põe('benedita',[['corda',2],['peixeSalg',6],['cola',3],['vinagre',2]]);
     põe('ifigenia',[['velaSebo',6],['velaCera',4],['linha',3],['remendo',3]]);
     põe('leocadia',[['lamparina',1],['lanterna',1],['oleo',2],['carneSeca',3],['hidromel',1]]);
     põe('receptador',[['lanterna',1],['opio',2],['tochaPinho',3]]);
     põe('nevoa',[['opio',1],['mel',1],['hidromel',2],['pera',3],['lamparina',1]]);
     comp('feirante',/^k:con_(queijo|queijoFresco|ovos|maca|pera|nozes|mel|velaSebo|velaCera|tochaPinho|tochaPano|remendo|linha)$/);
     comp('taverneiro',/^k:con_(cerv|vinho|hidromel|aguard|linguica|toucinho|queijo|mel|peixeSalg)/);
-    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo|pregos|arame|carvao)$/);
+    comp('cirurgiao',/^k:con_(curMel|sutura|unguento|vinagre|limpeza|opio|mel)$/);comp('curtidor',/^k:con_(graxa|linha)$/);comp('ferreiro',/^k:con_(amolar|oleo|pregos|arame|carvao|isqueiro|caixaFogo)$/);
     comp('leocadia',/^k:con_(lamparina|lanterna|oleo|opio|vinhoAur)$/);põe('leocadia',[['vinhoAur',1]]);
     /* a forja troca a banca toda semana; pedra e óleo ficam sempre no canto do balcão */
-    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;L.st['k:con_pregos']=3;L.st['k:con_arame']=2;L.st['k:con_carvao']=3;}}return _al(id);};}
+    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),d=Math.floor(hoje());if(L.con!==d){L.con=d;L.st['k:con_amolar']=1;L.st['k:con_oleo']=2;L.st['k:con_pregos']=3;L.st['k:con_arame']=2;L.st['k:con_carvao']=3;L.st['k:con_isqueiro']=1;L.st['k:con_caixaFogo']=1;}}return _al(id);};}
   /* ---- quem larga: o que a pessoa levava ---- */
   const BOLSO=[[/soldad|guarda|mil[ií]cia|coorte|capit|sentinela|cavaleiro/i,['queijo','amolar','oleo','sutura','vinho','curMel']],[/ca[çc]ador|mateir|batedor/i,['carneSeca','nozes','tochaPinho','mel']],[/bandid|ladr|saltead|contraband|desertor/i,['aguard','cervForte','lanterna','tochaPano','carneSeca']],[/afogad|pescador|marujo|barqueir/i,['peixeSalg','cola','aguard','pregos']],[/monge|sacrist|padre|devoto|sineir/i,['velaCera','vinho','cha']],[/./,['tochaPano','velaSebo','linha','remendo','maca','queijo','cervFraca']]];
   V8.bolsoDe=e=>{const n=(e.baseName||'')+' '+(e.name||'');return BOLSO.find(b=>b[0].test(n))[1];};

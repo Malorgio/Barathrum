@@ -27,12 +27,18 @@
     g.fillStyle='#d9c596';g.fillRect(31,-30,7,18);g.strokeRect(31,-30,7,18);g.beginPath();g.moveTo(29,-30);g.lineTo(34.5,-39);g.lineTo(40,-30);g.closePath();g.fillStyle='#5f6670';g.fill();g.stroke();
     casa(-30,0,13,7,'#8d4a34');casa(-13,3,12,7,'#7b6a4a');casa(4,1,13,7,'#8d4a34');casa(-22,-10,11,6,'#7b6a4a');
     g.font='600 19px Cinzel,serif';g.textAlign='center';g.lineWidth=5;g.strokeStyle='rgba(222,206,158,.9)';g.fillStyle='#2e1d12';g.strokeText('VILA DO NEVOEIRO',0,26);g.fillText('VILA DO NEVOEIRO',0,26);g.restore();};
+  /* as estradas entre cidades nasceram depois do desenho: o mesmo traço vermelho; as trilhas, em pontos. Somem perto do nome e do desenho das cidades */
+  let camada=null;const estradas=g=>{const TR=V8.ilha&&V8.ilha.TRI;if(!TR)return;if(!camada){camada=document.createElement('canvas');camada.width=1600;camada.height=1200;const c=camada.getContext('2d'),k=1600/16800,P=(x,z)=>[(x+8400)*k,(z+6350)*k];c.lineJoin=c.lineCap='round';
+      const risca=(X,Z,n,larga)=>{c.beginPath();for(let i=0;i<n;i+=3){const p=P(X[i],Z[i]);i?c.lineTo(...p):c.moveTo(...p);}c.lineTo(...P(X[n-1],Z[n-1]));c.setLineDash(larga?[]:[1,5]);c.lineWidth=larga?1.7:2.1;c.strokeStyle=larga?'#9c2f22':'#5a3a24';c.stroke();};
+      for(const t of TR)risca(t.X,t.Z,t.n,t.larga);const B=V8.ponteCaldeira;if(B&&B.ponto){const a=B.ponto(0),b=B.ponto(B.L);risca([a[0],b[0]],[a[1],b[1]],2,1);}
+      c.globalCompositeOperation='destination-out';c.setLineDash([]);for(const[x,z,a,b]of[[-4290,-2650,95,60],[4480,-2820,58,40],[-6850,420,80,56],[-250,2520,118,52],[4620,2700,80,56],[-3980,480,96,20]]){const[u,v]=P(x,z);c.beginPath();c.ellipse(u,v,a*.86,b*.86,0,0,7);c.fill();}}
+    g.drawImage(camada,0,0);};
   const _dm=drawMap;
   drawMap=function(){const cv=document.getElementById('mapCv');
     if(mapMode!=='provincia'){if(cv.width!==900){cv.width=900;cv.height=900;}_dm();dica();return;}
     if(cv.width!==1600||cv.height!==1200){cv.width=1600;cv.height=1200;}
     const g=cv.getContext('2d');g.fillStyle='#c8b08a';g.fillRect(0,0,1600,1200);if(prov.complete&&prov.naturalWidth)g.drawImage(prov,0,0,1600,1200);
-    nevoeiro(g);
+    estradas(g);nevoeiro(g);
     /* você está aqui, no lugar de verdade */
     if(player.zone==='vila')fora=[player.pos.x,player.pos.z];const o=fora||[0,0],k=1600/16800,t=performance.now()/1000;
     const x=Math.max(30,Math.min(1570,(o[0]+8400)*k)),y=Math.max(30,Math.min(1170,(o[1]+6350)*k)),dir=x<240;

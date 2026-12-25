@@ -148,7 +148,7 @@
   /* frio, chuva e vento atrasam a mão; água apaga, e o pano molhado precisa secar */
   let molh=0,fT=0,antes=false,pega=0;
   const _fz=V8.faz;V8.faz=function(txt,dur,fim,som,passo){if(txt==='acendendo a tocha'){if(molh>0){flashPrompt('O pano está encharcado. Seque perto de um fogo.');return;}const fora=player.zone==='vila'&&!(player.terrain&&player.terrain.shelter),w=weather.cur,perto=V8.fogoPerto(player.pos.x,player.pos.z,3)>.15;
-      if(!perto)dur+=.5+ss(45,90,player.cold)*1.1+(fora?w.rainAmt*.9+w.wind*.35:0);pega=dur;if(!perto&&player.cold>60)txt='a mão treme';}
+      if(!perto)dur+=(.5+ss(45,90,player.cold)*1.1+(fora?w.rainAmt*.9+w.wind*.35:0))*(V8.fogoMao?V8.fogoMao.demora():1);pega=dur;if(!perto&&player.cold>60)txt='a mão treme';}
     return _fz.call(this,txt,dur,fim,som,passo);};
   V8.tochaMolhada=()=>molh;
   V8.denuncia=e=>player.lit&&player.zone==='vila'&&dayCycle.isNight?1.5:1;
