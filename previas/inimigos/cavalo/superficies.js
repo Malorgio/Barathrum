@@ -1,0 +1,33 @@
+/* Superfícies do cavalo: pelo de inverno por pelagem, casco, couro engraxado, manta de lã listrada, lona, ferro. Lama até onde a estrada alcança. */
+import {THREE,material} from '../../chefes/corpo.js';import {junta} from '../superficies.js';import {TIPOS} from './corpo.js';
+/* a = dorso, b = barriga, p = pontas (canela, focinho), cr = crina, ma = manchas de cinza rodado, li = lista no dorso, br = brilho, es = estrela na testa, lama = altura */
+export const PELAGEM={viagem:{a:[.098,.043,.021],b:[.165,.092,.050],p:[.014,.011,.010],cr:[.010,.008,.007],ma:0,li:0,br:.50,es:1,lama:.42},aldeia:{a:[.235,.168,.098],b:[.330,.262,.178],p:[.040,.029,.021],cr:[.030,.022,.016],ma:0,li:1,br:.68,es:0,lama:.62},carga:{a:[.205,.198,.188],b:[.345,.335,.315],p:[.070,.066,.062],cr:[.150,.145,.135],ma:1,li:0,br:.60,es:0,lama:.55},guerra:{a:[.034,.021,.015],b:[.075,.046,.030],p:[.010,.008,.007],cr:[.007,.006,.006],ma:0,li:0,br:.42,es:0,lama:.34}};
+const f=x=>x<0?`(${x.toFixed(4)})`:x.toFixed(4),v3=a=>`vec3(${a.map(f)})`;
+export const materias=(TX,t)=>{const mt=(n,o)=>material('cv-'+n,o),q=PELAGEM[t],T=TIPOS[t],dy=-.86*(1-T.al),lodo=(h,k=1)=>`{float hb=vB.y+(n2-.5)*.34+(n4-.5)*.16,ba=smoothstep(${f(h)},${f(h*.18)},hb)*${f(k)},re=smoothstep(.70,.80,mn(vB*37.+5.))*smoothstep(${f(h+.75)},${f(h)},vB.y)*.8;ba=max(ba,re*${f(k)});float gr=mn(vB*170.);cc=mix(cc,vec3(.088,.064,.042)*(.45+.6*n4+.35*gr),ba*.86);gRu=mix(gRu,mix(.55,.95,n2),ba);gH+=ba*(.0009*n4+.0004*gr);}`;
+  const pelo=junta(mt('pelo-'+t,{c:TX['feltro-c'],n:TX['feltro-n'],e:.3,ganho:1,sat:0,rel:.10,ru:[.5,.6]}),`{vec3 p=vB;p.y-=${f(dy)};float al=vB.y/${f(T.al)};
+    vec3 hd=p-vec3(0.,1.965,.985);float hs=(-.815*hd.y+.579*hd.z)/${f(T.cab)},hn=(.579*hd.y+.815*hd.z)/${f(T.cab)},cab=smoothstep(-.06,.02,hs)*step(-.22,hn);
+    /* o pelo corre para trás no tronco, para baixo na perna, ao longo da cara */
+    float pn=smoothstep(.98,.80,p.y);vec3 kt=mix(vec3(210.,190.,30.),vec3(210.,30.,210.),pn),k2=mix(vec3(60.,46.,11.),vec3(60.,9.,60.),pn);float fio=mn(vB*kt+vec3(0.,vB.z*22.*(1.-pn),0.)),mec=mn(vB*k2+vec3(0.,vB.z*7.*(1.-pn),0.)),mx=mn(vB*kt*2.1+9.);
+    float ba=smoothstep(1.16,.84,p.y+.10*(n2-.5))*(1.-pn)+smoothstep(.12,.0,abs(p.x))*smoothstep(.95,.80,p.y)*.0;vec3 c0=mix(${v3(q.a)},${v3(q.b)},clamp(ba*.85+smoothstep(-.55,-.85,p.z)*smoothstep(1.32,1.1,p.y)*.35,0.,1.));
+    c0*=mix(.80,1.18,n1)*mix(.90,1.10,n2);
+    ${q.ma?`/* cinza rodado: rodela clara com a borda escura */{vec3 g=vB*8.5+.8*vec3(n1,n2,n3);vec3 gi=floor(g),gf=fract(g);float d1=9.,d2=9.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++)for(int k=-1;k<=1;k++){vec3 o=vec3(float(i),float(j),float(k)),h=fract(sin(vec3(dot(gi+o,vec3(127.1,311.7,74.7)),dot(gi+o,vec3(269.5,183.3,246.1)),dot(gi+o,vec3(113.5,271.9,124.6))))*43758.5);float d=length(o+h*.8+.1-gf);if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;}float ro=smoothstep(.02,.32,d2-d1)*(1.-cab)*smoothstep(.62,.95,p.y);c0*=mix(.70,1.28,ro);}`:''}
+    ${q.li?`{float li=smoothstep(.030,.012,abs(p.x)+.010*(mec-.5))*smoothstep(1.32,1.40,p.y)*(1.-cab)*step(p.z,.45);c0=mix(c0,${v3(q.p)},li*.8);float ze=smoothstep(.60,.75,sin(al*62.+n2*4.))*smoothstep(.80,.66,al)*smoothstep(.40,.52,al);c0=mix(c0,${v3(q.p)},ze*.45);}`:''}
+    /* pontas escuras: canela, focinho, borda da orelha */
+    float po=smoothstep(.70,.46,al+.10*(mec-.5)+.06*(n2-.5));c0=mix(c0,${v3(q.p)},po*.94);float fo=cab*smoothstep(.40,.53,hs+.03*(n2-.5));c0=mix(c0,${v3(q.p)}*1.5+vec3(.012,.009,.008),fo*.88);c0=mix(c0,${v3(q.p)},smoothstep(2.05,2.12,p.y)*.7);
+    float olh=cab*smoothstep(.050,.022,length(vec2(hs-.168,hn-.026)))*smoothstep(.045,.065,abs(p.x));c0=mix(c0,${v3(q.p)},olh*.85);
+    ${q.es?`{float e=length(vec2(p.x*1.25,(hs-.135)*.62))+.010*(mec-.5)+.008*(n4-.5);float es=cab*step(.02,hn)*smoothstep(.030,.022,e);c0=mix(c0,vec3(.40,.375,.34),es);float lz=step(.03,hn)*cab*smoothstep(.013,.007,abs(p.x+.006*sin(hs*17.))+.004*(mec-.5))*smoothstep(.15,.20,hs)*smoothstep(.36,.28,hs);c0=mix(c0,vec3(.38,.355,.32),lz);}`:''}
+    c0=mix(c0,${v3(q.p)},smoothstep(-.80,-.90,p.z)*smoothstep(1.02,1.10,p.y)*step(abs(p.x),.07)*.9);
+    /* fio a fio: escuro na raiz, claro na ponta; tufos de inverno na barriga */
+    float inv=mix(.55,1.,ba)*(1.-fo*.8);cc=c0*mix(1.,mix(.62,1.38,fio*.6+mx*.4),.75*inv+.15)*mix(.84,1.14,mec);cc*=mix(.45,1.,smoothstep(.05,.75,vC.y));
+    gRu=mix(${f(q.br)},${f(Math.min(.95,q.br+.28))},clamp(fio*.6+ba*.5,0.,1.));gH+=.00055*inv*fio+.0011*inv*mec+.0002*mx;
+    /* focinho nu, narina e boca */float nu=cab*smoothstep(.50,.56,hs)*(1.-smoothstep(.0,.5,mec)*.3);gRu=mix(gRu,.52,nu);gH-=nu*.0006*mec;
+    /* casco: lâmina de cima a baixo, anéis de um ano ruim */
+    float cs=smoothstep(.35,.65,ca);vec3 kc=mix(vec3(.105,.082,.060),vec3(.042,.034,.028),smoothstep(.3,.7,mn(vB*vec3(90.,6.,90.))));kc*=mix(.75,1.1,smoothstep(.3,.7,mn(vec3(1.,vB.y*150.,1.))));cc=mix(cc,kc,cs);gRu=mix(gRu,.50,cs);gH=mix(gH,.0006*mn(vB*vec3(150.,9.,150.)),cs);}`+lodo(q.lama*T.al));
+  const cv=(n,o,c,h=.45)=>junta(mt(n,o),(c||'')+lodo(h,.7));
+  const couro=cv('couro',{c:TX['couro-c'],n:TX['couro-n'],e:.30,ganho:t==='guerra'?.55:.95,sat:.85,rel:.8,modo:'couro',sujo:.6},`{float gx=smoothstep(.62,.85,vC.y)*smoothstep(.45,.7,n3);cc*=1.+gx*.35;gRu=mix(gRu,.40,gx*.8);gH+=.0005*n4;}`);
+  const li=t==='guerra'?['.150,.022,.016','.030,.026,.024']:t==='carga'?['.115,.095,.062','.055,.040,.028']:t==='aldeia'?['.150,.128,.092','.048,.052,.060']:['.052,.070,.082','.180,.150,.100'];
+  const manta=cv('manta-'+t,{c:TX['feltro-c'],n:TX['feltro-n'],e:.22,ganho:1,sat:0,rel:1.2,modo:'pano',sujo:0},`{float u=vB.z*13.+.05*(n4-.5),fx=smoothstep(.40,.44,abs(fract(u)-.5))+smoothstep(.10,.08,abs(fract(u)-.5))*.6;float tr=mn(vec3(vB.x*30.,vB.y*420.,vB.z*30.));cc=mix(vec3(${li[0]}),vec3(${li[1]}),clamp(fx,0.,1.))*(.55+.9*lu/.4*.5)*mix(.75,1.15,tr)*mix(.7,1.1,n1);gRu=.95;gH+=.0009*tr+.0012*n4;}`);
+  const lona=cv('lona',{c:TX['canhamo-c'],n:TX['canhamo-n'],e:.28,ganho:.62,sat:.6,rel:1.2,modo:'pano',sujo:0},`{cc*=mix(vec3(.62,.55,.45),vec3(1.05),smoothstep(.3,.65,n1*.6+n3*.4));gH+=.001*n4;}`);
+  const ferro=mt('ferro',{c:TX['ferro-c'],n:TX['ferro-n'],e:.4,ganho:.75,sat:.4,metal:1,modo:'ferro',env:1.4}),chapa=junta(mt('chapa',{c:TX['ferro-c'],n:TX['ferro-n'],e:.45,ganho:1.25,sat:.15,rel:.4,metal:1,modo:'ferro',env:1.6}),`{gH+=.0010*n2+.0006*n4;float hs=(-.815*(vB.y-${f(dy)}-1.965)+.579*(vB.z-.985))/${f(T.cab)};float fi=smoothstep(.0028,.0012,abs(hs-.075))+smoothstep(.0028,.0012,abs(hs-.085));gH-=.0008*fi;cc*=1.-.5*fi;}`);chapa.side=THREE.DoubleSide;
+  const olho=new THREE.MeshStandardMaterial({color:0x140904,roughness:.05,envMapIntensity:1.6});
+  return{pelo,olho,couro,manta,lona,corda:lona,ferro,chapa};};

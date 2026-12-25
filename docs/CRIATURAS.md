@@ -1,0 +1,89 @@
+# Criaturas: fichas da segunda leva
+
+25/12/2026. Lovecraftianos, fauna corrupta, mortos-vivos e dragões. **Todo número é proposta** até a prévia e o teste no jogo. A régua, os tempos e as regras de luta são os de [INIMIGOS-COMBATE.md](INIMIGOS-COMBATE.md#régua): aviso mínimo de 0,45 s, golpe só fere quando toca, recuperação sem giro.
+
+Tempos em segundos; dano em % da vida cheia. Jogador: 1,78 m.
+
+## Regras desta leva
+
+1. **O modelo é O que Anda na Névoa, e ele não muda.** O que se copia dele é o método: uma ideia só no corpo, que explica como ele percebe, ataca e perde.
+2. **Nenhum animal é puro.** A corrupção é anatomia, não enfeite: osso a mais, junta no lugar errado, pele que não fecha. Tem de se ler na silhueta a 30 m.
+3. **Sino e névoa não explicam tudo.** Cada bicho carrega uma culpa, uma dívida, uma fome ou um trabalho repetido. Sino e névoa ficam como objeto e clima.
+4. **Piso de modelagem:** Dark Souls Remastered. Escultura com anatomia, material próprio em cada parte, nada de textura única repetida.
+5. **Custo:** até 50 mil triângulos perto, 8 mil a meia distância, e figura parada longe. Matilha divide malha e material. Alvo: 30 FPS medidos no M1.
+6. **Cada espécie** traz prévia ao lado do jogador e os cinco movimentos: andar, correr, atacar, receber dano e morrer. Som só gravado e licenciado.
+7. **Sem magia.** Fogo, ácido, veneno, raio e gelo saem do corpo, por órgão visível.
+
+## Lovecraftianos
+
+Raros, um por território, nunca voltam. As dez fichas de base estão em [INIMIGOS-COMBATE.md](INIMIGOS-COMBATE.md#7-criaturas-do-nevoeiro). Aqui, o que muda ou entra.
+
+| Criatura | A ideia do corpo | Tamanho | Território e sinal | Ataque | Fraqueza legível | Deixa |
+|---|---|---|---|---|---|---|
+| O que Anda na Névoa | escuta com a pele | 5,3 m | baixada de Aldermere | pisa onde ouviu | tornozelo | tendão longo |
+| Mãe do Charco | útero por fora: ovos translúcidos presos na lama do dorso | 3 m de largura | Vale Afogado; choro humano, sapos calam | puxa para baixo (0,9; 25%) | luz atrás dos ovos mostra qual está vivo; sem crias, ela recua | gordura que não apaga |
+| Corvo de Boca Humana | a boca do peito fala, a do bico não abre | 1,1 m | cercas e forcas; repete sua fala com atraso | bica olho (0,6; 14%), chama outros | asa molhada não levanta | dentes de gente |
+| Santo Afogado | reza em pé, com a água presa nos pulmões | 2,3 m | água rasa de Salmoura; ondas que vão contra o vento | abraço (1,1; 30%) | craca aberta nas costas, por onde respira | relicário rachado |
+| Cavaleiro sem Rosto | armadura vazia que cumpre voto de outro | 1,95 m | ruínas; seu passo, repetido depois do seu | usa os golpes que você mais usa | erra quando você muda de hábito | placa sem solda |
+| Coisa do Telhado | quatro membros longos demais, telhas crescidas na pele | 1,6 m de altura, 4 m deitada | torres e telhados; telha que cai | agarra de cima (0,8; 22%) | não desce a chão iluminado | chave de quem sumiu |
+| Pastor de Ossos | o cajado é a coluna que falta nas costas dele | 2,6 m, curvado | campos de cova; esqueletos andando em fila | junta e manda o rebanho | cortar o cajado desmonta o rebanho | vértebra polida |
+| Boca do Fundo | só boca e garganta; a língua carrega um lume | abertura de 4 m | poço, lago, cisterna; água morna | puxa quem leva lampião (1,0; 35%) | sem luz, não acha você | o que ela engoliu |
+| Anjo de Cinza | asas de fuligem compactada, queima por dentro | 2,8 m, asas de 6 m | cai do alto em lugar queimado; cinza sem fogo | varre (0,9; 24%), sufoca | água endurece e racha as asas | carvão que dura |
+| Filho da Boca | nasce pronto, sem olhos, pelo cadáver de bicho grande | 1,3 m | aparece no meio de outra luta; o morto se mexe | morde em par (0,5; 9%) | som alto o cega; fogo no cadáver o impede | unha |
+| Tecelã de Pele | aranha de oito braços de gente | 2,2 m de altura, 5 m de vão | entre árvores; peles esticadas que respiram | prende na rede (0,9), costura (1,2; 20%) | cortar o fio de apoio a derruba | pele curtida |
+| O Décimo Segundo | nunca inteiro: sombra, reflexo errado, passos a mais | não se mede | qualquer lugar, uma vez; conta de passos que não fecha | não luta; leva algo seu | parar de andar no décimo segundo passo: o dele sai sozinho e o entrega | o que ele devolver |
+
+## Fauna corrupta
+
+| Criatura | Sinal de corrupção | Tamanho | Território e aviso | Ataque | Fraqueza legível | Deixa |
+|---|---|---|---|---|---|---|
+| Urso Faminto | focinho curto demais, segunda fileira de costelas aberta, olhos leitosos | 1,7 m no ombro, 3,2 m em pé | bosque; árvore fina partida | patada (0,8; 32%), abraço (1,1; 40%) | quase cego: some contra o vento, sem barulho | pele, garra, gordura |
+| Matilha Pestilenta (4 a 6) | costela por fora do couro, olhos que devolvem a luz do lampião | 0,85 m no ombro | estepe; uivo em coro com um fora do tom | cerca e morde em turno (0,5; 9%) | o desafinado conduz; sem ele, a matilha se perde | dente, pele ruim |
+| Javali atroz | presas crescidas para dentro da própria cara, placas de lama | 1,3 m no ombro | bosque e lavoura; cerca derrubada | carga reta (0,9; 34%) | não faz curva; presa crava em tronco | presa, banha |
+| Bocas de fogo (3 a 5) | mandíbula aberta até o peito, garganta em brasa | 0,95 m no ombro | ruína queimada; fumaça baixa | morde e queima (0,6; 12%) | água na garganta apaga; seca, ele morre de frio | brasa em osso |
+| Pantera Tentácular | chicotes com ventosas nascem das espáduas | 0,9 m no ombro, 2,6 m de corpo | mata fechada; silêncio dos outros bichos | salta de cima (0,7; 26%), chicote (0,5; 12%) | chicote preso num tronco a segura | ventosa, couro |
+| Caçadora das Alturas | olhos vermelhos acesos, dedos demais na garra | 9 m de asa | colina e telhado; sombra que passa no chão | rasante (1,0; 28%), ergue e solta | só pega em campo aberto; asa ferida não sobe | pena, garra |
+| Sapo de fossa | garganta de sino, pele sem fundo | tamanho de porco | lago e rio; coaxo que treme na água | língua (0,6; 10%) | garganta cheia, antes do coaxo | bexiga |
+| Enguia de margem | anda em terra molhada sobre costelas | 2,8 m | margem; trilha de lodo | enrola (0,8; 16%) | terra seca a para | óleo |
+| Caranguejo de rosto | casco com rosto de gente meio apagado | 1,2 m de largura | Salmoura; estalo sob a areia | pinça (0,7; 18%) | virado de costas não levanta | casco |
+| Andarilho das Montanhas | osso por fora, musgo e pedra crescidos nele | 3 m | colina, raro; pedra empilhada onde ninguém passa | arremessa tronco (1,3; 38%), pisa (1,1) | lento; joelho sem pedra | pedra de vesícula |
+
+## Mortos-vivos
+
+| Morto | Corpo | Como luta | Fraqueza legível | Deixa |
+|---|---|---|---|---|
+| Esqueleto de guarda | cota rasgada, escudo rachado | muro de escudo, estocada curta (0,6; 14%) | crânio: sem ele, não remonta | elo de cota |
+| Esqueleto de aldeão | trapo, foice ou forcado | golpe largo e torto (0,8; 12%) | crânio | ferramenta |
+| Esqueleto de cavaleiro | placa solta no osso | os golpes do Cavaleiro Errante, sem peso (0,7; 22%) | crânio; a placa pesa e o desequilibra | peça de placa |
+| Esqueleto de monge | hábito podre, corrente de penitência | não ataca até ser interrompido na reza; corrente (0,8; 16%) | crânio; a reza quebra se levam o que ele guarda | conta de osso |
+| Vazio (já no jogo) | três corpos | lento; rápido só com luz acesa | apagar a luz. **Entra:** mordida infecciona, e o curativo vira decisão | o que já deixa |
+| Afogado de margem | roupa encharcada, pele solta | sobe à noite; golpe com peso de água (0,9; 20%) | longe da água seca e para | roupa, moeda velha |
+| Enforcado de estrada | pescoço longo, corda ainda nele | desce quando você passa embaixo (0,7; 18%) | cortar a corda antes: cai quebrado | corda |
+
+Esqueleto desmonta com o golpe e remonta **uma vez**, em 6 s, se o crânio ficar inteiro.
+
+## Dragões
+
+Cinco no mundo inteiro, um de cada, com nome dado pelo povo. Não voltam. Natureza demoníaca, não animal nobre. **Chegada, 40 s antes do corpo:** o vento vira, as aves calam, a névoa abre em círculo, a sombra cobre o chão, o rugido chega primeiro. Quem vive ali corre para dentro.
+
+| Cor | O pecado no corpo | Tamanho | Covil | O que sai da boca, e de onde | Fraqueza legível |
+|---|---|---|---|---|---|
+| Carmesim | orgulho: coroa de chifres que lhe fura o crânio | 26 m, asas de 30 m | montanha e ruína queimada | óleo que acende no ar; bolsa sob a garganta incha antes | bolsa cheia, furada, queima nele |
+| Negro | segredo: boca costurada por dentes que cresceram | 22 m, asas de 24 m | pântano | ácido, pingando antes do jorro; derrete metal | barriga mole ao erguer o pescoço |
+| Musgo | preguiça: a mata cresceu nele deitado | 24 m, asas rasgadas, quase não voa | floresta doente | gás pesado que corre no chão; subir salva | vento contra; fogo no gás |
+| Cobalto | ira: placas que raspam até faiscar | 20 m, asas de 32 m | deserto de pedra | descarga entre placas; salta para quem veste metal | largar o metal; placas gastas depois da descarga |
+| Osseo | fome: pele sobre osso, estômago à mostra | 28 m, asas de 28 m | norte | fôlego gelado, que congela água, fôlego e junta | calor racha as juntas; lento depois de soprar |
+
+O dragão que o jogo tem hoje é antigo e abaixo do piso; sai quando o primeiro novo entrar.
+
+## Ordem
+
+A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá vida ao mundo aberto e reaproveita mais.
+
+1. **Esqueletos** (quatro): feitos em 25/12 e ligados no jogo normal, no cemitério da estrada de Derradeira. Falta som próprio.
+2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha a 30 FPS.
+3. **Urso Faminto** e **Javali atroz.**
+4. **Afogado** e **Enforcado**, sobre corpos humanos que já existem; **mordida infecciosa** do Vazio.
+5. **Mãe do Charco**, a primeira dos lovecraftianos novos.
+6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
+7. As demais, uma a uma.

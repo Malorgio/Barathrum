@@ -286,8 +286,8 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 | 4 | Caçador | prova a distância (prévia de 24/12, em `previas/inimigos/cacador/`; prévia e luta aprovadas; no jogo e na `main` desde 24/12) |
 | 5 | Assassinos | prova o bando (prévia de 24/12, em `previas/inimigos/emboscada/`; aprovada em 24/12; luta aprovada por Felipe em 25/12; no jogo e na `main` desde 25/12) |
 | 6 | Mercenários | prova preço e limite (prévia de 25/12, em `previas/inimigos/mercenarios/`: brutamontes de machado, duelista de cidade e caçador de recompensa; prévia aprovada por Felipe em 25/12; no jogo desde 25/12, na estrada de Aurelia; luta aprovada e ligado no jogo normal em 25/12, com o sim de Felipe) |
-| 7 | O que Anda na Névoa | primeira criatura, com estudo próprio |
-| 8 | Cavalo | maior de todos |
+| 7 | O que Anda na Névoa | primeira criatura, com estudo próprio (estudo e prévia de 25/12 em `previas/inimigos/nevoa/`; prévia aprovada por Felipe em 25/12; luta no jogo feita em 25/12, numa baixada a 970 m de Aldermere, aprovada por Felipe e ligada no jogo normal em 25/12) |
+| 8 | Cavalo | maior de todos (prévia de 25/12, em `previas/inimigos/cavalo/`: aldeia, viagem, carga e guerra; aprovada por Felipe em 25/12; ligado no jogo normal em 25/12, com o sim dele) |
 
 Uma por vez. Cada uma espera o sim de Felipe.
 

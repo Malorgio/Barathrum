@@ -1,0 +1,18 @@
+/* Cemitério de estrada, peça por peça: a prévia e o jogo assentam cada uma no chão do lugar. */
+import {r_,vn,mix,ESC} from '../../ferrugal/trecho/kit.js';ESC.terra=1;
+export const FOGO=[2.9,0,-2.2];
+/* lápide inteira numa pele só: contorno de topo redondo, quina gasta, lascas; as duas linhas são o que sobrou do nome */
+const marco=(h,w,t)=>{const d=w*7.3+h*3.1;return o=>{const a=w/2,yb=h-a*.62,T=.075,NS=30,U=[[0,1],[.55,1],[.86,1],[.965,.86],[1,.45],[1,-.45],[.965,-.86],[.86,-1],[.55,-1],[0,-1]],borda=s=>s<.32?[-a*(1+.10*(1-s/.32)),mix(-.25,yb,s/.32)]:s>.68?[a*(1+.10*((s-.68)/.32)),mix(yb,-.25,(s-.68)/.32)]:(k=>[-a*Math.cos(k),yb+a*.62*Math.sin(k)])((s-.32)/.36*Math.PI);
+    o.grade('pedra',NS,U.length-1,(s,u)=>{const[f,g]=U[Math.round(u*(U.length-1))],[bx,by]=borda(s),la=f>.9?.035*Math.max(0,vn(s*17+d,g*2,3)-.55)*2:0,x=bx*(f-la),y=mix(Math.min(by,yb),by,f)-la*.4,z=g*T*(1-.05*f)+.010*(vn(x*9+d,y*9,g>0?1:2)-.5);return[x,y,z];},(s,u)=>[s*2,u],{tom:t});
+    for(const[y,l]of[[.66,.50],[.55,.40],[.47,.22]])o.caixa('pedra',.01,h*y,T*.985,w*l,.016,.010,{b:.003,tom:t*.38});};};
+const estaca=o=>{o.viga([0,-.3,0],[.02,.95,0],.085,.075,{tom:.42,tosco:.006});o.viga([-.26,.70,.045],[.28,.66,.045],.075,.035,{tom:.48,tosco:.006});o.viga([-.04,.62,.05],[.05,.74,.05],.02,.03,{tom:.7});};
+/* cova aberta de dentro para fora: terra empurrada em anel, fundo afundado, tampa do caixão partida e erguida */
+const cova=o=>{const N=44,K=9,R=[0,.30,.55,.72,.86,.98,1.12,1.32,1.55,1.80],Y=[.040,.040,.045,.10,.215,.235,.175,.085,.020,-.17];
+  o.grade('terra',N,K,(s,u)=>{const a=s*6.2832,k=Math.round(u*K),c=Math.cos(a),z=Math.sin(a),b=1+.16*(vn(c*2.2+4,z*2.2,1)-.5),n=vn(c*7*R[k]+3,z*7*R[k],2)-.5,m=vn(c*19*R[k],z*19*R[k]+5,3)-.5,al=.62+.75*vn(c*1.7+9,z*1.7,4);return[c*.52*R[k]*b,Y[k]*(k>2&&k<8?al:1)+(k>1&&k<9?.07*n+.035*m:0),z*.98*R[k]*b];},(s,u)=>[s*3,u*2],{tom:1});
+  for(let i=0;i<26;i++){const a=i*2.4,k=r_(.80,1.55);o.pedra('rocha',Math.cos(a)*.52*k,r_(.02,.14)*(1.6-k)+.02,Math.sin(a)*.98*k,r_(.025,.075),{tom:r_(.36,.55),sy:.7});}
+  /* a tampa: três tábuas que ainda se seguram, uma já fora */for(let i=0;i<3;i++)o.viga([-.20+i*.19,.05+.02*i,-.80+.10*(i%2)],[-.24+i*.21,.30+.05*(i%2),.10+[.22,.05,.34][i]],.165,.024,{tom:r_(.34,.48),tosco:.010});o.viga([-.30,.13,-.36],[.30,.19,-.32],.07,.022,{tom:.30,tosco:.006});o.viga([.62,.17,.55],[.30,.10,1.18],.15,.024,{tom:.40,tosco:.010});};
+/* o que o monge guarda: caixinha de tábua com cinta de ferro */
+const caixa=o=>{o.caixa('viga',0,.055,0,.21,.11,.14,{b:.007,jit:.002,tom:.42});o.caixa('viga',.004,.122,.002,.225,.028,.155,{b:.008,jit:.002,tom:.50});for(const x of[-.068,.068])o.caixa('viga',x,.069,0,.020,.140,.162,{b:.003,tom:.13});o.caixa('viga',0,.095,.076,.030,.040,.012,{b:.003,tom:.12});};
+export const PECAS={marco1:[[-1.9,null,-2.9],[.07,.25,-.12],marco(.82,.42,.62)],marco2:[[-3.5,null,-1.4],[-.10,.7,.16],marco(.66,.38,.55)],marco3:[[1.5,null,-3.7],[.02,-.15,.05],marco(.95,.46,.66)],marco4:[[3.7,null,-3.6],[.22,-.4,-.05],marco(.60,.36,.52)],marco5:[[-2.9,null,-5.4],[0,.1,.09],marco(.74,.40,.58)],estaca1:[[-.35,null,-4.3],[.05,.1,.14],estaca],estaca2:[[-4.4,null,-3.4],[0,.6,-.20],estaca],estaca3:[[2.4,null,-5.8],[0,-.2,.10],estaca],cova1:[[-3.5,null,.4],[0,.35,0],cova],cova2:[[.3,null,-2.55],[0,-.2,0],cova],
+  lampiao:[[FOGO[0],null,FOGO[2]],[0,0,0],o=>{for(let i=0;i<9;i++){const a=i*.7;o.pedra('rocha',Math.cos(a)*.30,.04,Math.sin(a)*.30,r_(.08,.12),{tom:r_(.35,.6),sy:.75});}for(let i=0;i<6;i++){const a=i*1.05;o.viga([Math.cos(a)*.24,.04,Math.sin(a)*.24],[Math.cos(a)*-.03,.24,Math.sin(a)*-.03],.05,.045,{tom:.16,tosco:.006});}}],
+  caixa:[[1.47,null,-3.22],[0,.22,.03],caixa]};

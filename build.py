@@ -70,6 +70,9 @@ dados['guardas'] = pacote('guardas', arquivos('assets/guardas'))
 dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
 dados['emboscada'] = pacote('emboscada', arquivos('assets/emboscada'))
 dados['mercenarios'] = pacote('mercenarios', arquivos('assets/mercenarios'))
+dados['nevoa'] = pacote('nevoa', arquivos('assets/nevoa'))  # O que Anda na Névoa
+dados['esqueletos'] = pacote('esqueletos', arquivos('assets/esqueletos'))  # os quatro esqueletos e o cemitério de estrada
+dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.

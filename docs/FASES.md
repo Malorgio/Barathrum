@@ -157,10 +157,10 @@ O mapa da província ainda desenha Ukhumar com rostos. Pessoas da prévia não t
 | 1 | Rua em declive, igreja fortificada, cemitério, paliçada, portão | Pronta |
 | 2 | Poço e estalagem com material final, dia e noite | Aprovada |
 | 3 | Cidade completa, colisão, estrada, terreno, perto de (−6950, 420) | Pronta no branch. **Espera Felipe** |
-| 4 | Igreja-refúgio, estalagem, gente, sino, noite de portão fechado | Por fazer |
+| 4 | Igreja-refúgio, estalagem, gente, sino, noite de portão fechado | **No jogo desde 25/12**, menos o quarto de cima da estalagem e a gravação do portão |
 | 5 | Auditoria | Por fazer |
 
-Perguntas: o portão existe, com postigo destrancado? O padre chegou depois e a cidade ainda não confia nele?
+Decidido: o portão fecha de noite, com o postigo sempre destrancado; o padre chegou depois, e a cidade só passa a confiar nele se alguém velar o portão ao lado dele.
 
 ### Salmoura, a do Sal
 [SALMOURA-LACUSTRE.md](SALMOURA-LACUSTRE.md) · `previas/salmoura/` · **no jogo desde 23/12**
