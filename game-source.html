@@ -4581,19 +4581,10 @@ function die(){
   player.dead=true;player.souls=0;soulEl.textContent='0';
   const d=document.getElementById('death');d.classList.remove('hidden');
   const sub=d.querySelector('.sub');
-  const dx=player.pos.x,dz=player.pos.z,dzone=player.zone;
-  if(player.bandage>0||player.food>0||player.herb>0){
-    const kind=player.bandage>0?'bandage':player.food>0?'food':'herb';
-    player[kind]--;
-    const names={bandage:'curativo',food:'comida',herb:'erva'};
-    dropLoot(dzone,dx,dz,'o que deixou ao morrer: '+names[kind],()=>{
-      player[kind]++;flashPrompt('Recuperou: '+names[kind]+'.');},0xe8e2d2,900);
-    if(sub)sub.textContent='Ficou '+({bandage:'um curativo',food:'comida',herb:'erva'})[kind]+' onde você caiu. Dá para voltar e buscar.';
-  }else{
-    durability[player.weapon]=Math.max(0,(durability[player.weapon]??weaponMaxDur(player.weapon))-35);
-    armorDur[player.armor]=Math.max(0,(armorDur[player.armor]??armorMaxDur(player.armor))-35);
-    if(sub)sub.textContent='Sua arma e sua roupa voltaram mais gastas. A fogueira conserta.';
-  }
+  /* morrer gasta o que se veste e o que se empunha; o Lume fica no chão (89zq) */
+  durability[player.weapon]=Math.max(0,(durability[player.weapon]??weaponMaxDur(player.weapon))-weaponMaxDur(player.weapon)*.15);
+  armorDur[player.armor]=Math.max(0,(armorDur[player.armor]??armorMaxDur(player.armor))-armorMaxDur(player.armor)*.15);
+  if(sub)sub.textContent='O seu Lume ficou onde você caiu. Cair de novo antes de buscar apaga ele.';
   lockTarget=null;lockRing.visible=false;
   const volta=()=>{d.classList.add('hidden');
     player.zone='vila';player.pos.set(respawnPoint.x,0,respawnPoint.z);
@@ -4613,7 +4604,7 @@ const svArr=v=>Array.isArray(v)?v:[];
 function saveGame(){
   if(SAVE_DISABLED||!started||player.dead||capturing||transitioning||player.hp<=0)return false;
   try{
-    const data={v:1,at:Date.now(),
+    const data={v:1,at:Date.now(),lume:1,queda:typeof V8!=='undefined'&&V8.lume&&V8.lume.queda||null,
       player:{zone:player.zone,x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),
         yaw:player.yaw,camYaw,camPitch,
         hp:player.hp,maxHp:player.maxHp,st:player.st,maxSt:player.maxSt,
@@ -7130,20 +7121,13 @@ function renderMarket(){
       '<button class="eqBtn" data-sell="'+id+'" style="min-width:86px">Vender</button>'+
       '<button class="eqBtn" data-buy="'+id+'" style="min-width:86px">Comprar '+Math.ceil(p*1.35)+'</button></div>';
   }
-  html+='<div class="spRow"><span class="spName">Trocar almas por cobres<small>o câmbio da vila, sem caridade</small></span>'+
-    '<button class="eqBtn" id="exchSouls" style="min-width:150px">10 almas → 95 cobres</button>'+
-    '<button class="eqBtn" id="exchCoins" style="min-width:150px">105 cobres → 10 almas</button></div>'+
+  html+=
     '<button class="eqBtn" id="marketClose" style="text-align:center;margin-top:14px">FECHAR</button>';
   el.innerHTML=html;
   el.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellGood(b.dataset.sell));
   el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>buyGood(b.dataset.buy));
   document.getElementById('marketClose').onclick=()=>toggleMarket(false);
-  document.getElementById('exchSouls').onclick=()=>{
-    if(player.souls<10)return flashPrompt('Sem almas para trocar.');
-    player.souls-=10;soulEl.textContent=player.souls;player.coins+=95;renderMarket();};
-  document.getElementById('exchCoins').onclick=()=>{
-    if(player.coins<105)return flashPrompt('Sem cobres para trocar.');
-    player.coins-=105;player.souls+=10;soulEl.textContent=player.souls;renderMarket();};
+  /* o câmbio acabou: a moeda é uma só, Lume */
 }
 let marketOpen=false;
 function toggleMarket(force){
@@ -7241,10 +7225,9 @@ addInteract('vila',3.2,-31,3.4,'Doar 30 cobres à igreja',()=>{
 addInteract('vila',-4.5,-30,3.4,'Benzedeira: tratar doença / comprar curativo',()=>{
   if(player.diseases.length){
     const cost=Math.ceil(70*weatherPriceMul()*(player.classe==='bruxo'?0.7:1));
-    if(player.coins<cost&&player.souls<cost/10)
-      return flashPrompt('Tratamento custa '+cost+' cobres. Você tem '+player.coins+'.');
-    if(player.coins>=cost)player.coins-=cost;
-    else{player.souls-=Math.ceil(cost/10);soulEl.textContent=player.souls;}
+    if(player.coins<cost)
+      return flashPrompt('Tratamento custa '+cost+' Lume. Você tem '+player.coins+'.');
+    player.coins-=cost;soulEl.textContent=player.souls;
     const names=player.diseases.map(d=>DISEASES[d.id].name).join(', ');
     player.diseases=[];player.hp=Math.min(player.maxHp,player.hp+18);
     showDialogue('A Benzedeira','Era '+names+'. Chá amargo, reza curta, cama. Não volta pra água parada.');

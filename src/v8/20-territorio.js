@@ -454,7 +454,7 @@ class V8Geo{
 
   V8.tickWorld=function(dt){
     tU.uWet.value=V8.wet;
-    const out=player.zone==='vila';V8.grass.visible=out;V8.range.visible=out;
+    const out=player.zone==='vila';V8.grass.visible=false;/* o capim em lâmina saiu do jogo: pedido de Felipe em 25/12 */V8.range.visible=out;
     V8.grassU.uC.value.set(player.pos.x+Math.sin(camYaw)*11,player.pos.z+Math.cos(camYaw)*11);
     V8.grassU.uP.value.copy(player.pos);
     if(V8.waters)for(const w of V8.waters){w.userData.flow.offset.x=(t*0.010)%1;w.userData.flow.offset.y=(t*0.016)%1;}

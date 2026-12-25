@@ -73,7 +73,7 @@
         let g;if(z<Z0&&Math.abs(x)<215){g=V8.splatAt(x,z)[2];if(z>140)g*=ss(1.8,4,em(x,z)[0]);}else g=pele(x,z).g;if(V8.semCapim&&V8.semCapim(x,z))g=0;q.s[k*4+2]=g*255;q.s[k*4+3]=255;}if(j%4===3)yield;}
     q.H.needsUpdate=q.P.needsUpdate=true;gi^=1;gx=x1;gz=z1;gU.hT.value=q.H;gU.sp.value=q.P;gU.gJ.value.set(x1,z1,GW);gU.gM.value=80;}
   let gOn=false;
-  function tCapim(){const p=player.pos,on=p.z>158;if(!on){if(gOn){gOn=false;gG=null;gx=1e9;gU.hT.value=gU.padrao[0];gU.sp.value=gU.padrao[1];gU.gJ.value.set(0,0,WORLD);gU.gM.value=9;}return;}
+  function tCapim(){if(!V8.grass.visible)return;const p=player.pos,on=p.z>158;if(!on){if(gOn){gOn=false;gG=null;gx=1e9;gU.hT.value=gU.padrao[0];gU.sp.value=gU.padrao[1];gU.gJ.value.set(0,0,WORLD);gU.gM.value=9;}return;}
     if(!gG&&hyp(p.x-gx,p.z-gz)>20)gG=capim(p.x,p.z);if(gG){const t0=performance.now();while(performance.now()-t0<(gOn?1.2:14))if(gG.next().done){gG=null;gOn=true;break;}}}
   /* ---- de longe: uma malha só, até as serras do outro lado do lago ---- */
   {const g=new V8Geo(),NX=108,NZ=120,st=24;for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=-1505+i*st,z=215+j*st,h=groundH(x,z),o=em(x,z),m=o[0]<S.larg(o[1]*2)+150?mata(x,z,o[1]*2):0,w=clamp(ss(1.25,1.0,S.lago(x,z)),0,1),sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80),r=.72+fbm(x*.02,z*.02,3)*.5;
