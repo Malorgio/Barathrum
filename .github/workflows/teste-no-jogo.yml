@@ -20,7 +20,7 @@ jobs:
         run: echo "nomes=$(grep -v '^$' ferramentas/foto/nuvem/lote.txt | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
   jogo:
     needs: lote
-    runs-on: macos-14
+    runs-on: macos-15
     timeout-minutes: 25
     strategy:
       fail-fast: false
