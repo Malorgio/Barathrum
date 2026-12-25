@@ -85914,7 +85914,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     vec3 ilP(int k,vec2 w,float e,vec2 gx,vec2 gy,float n){mat2 m=mat2(.788,.616,-.616,.788)*.61;float q=smoothstep(.40,.60,n);vec3 a=vec3(0.);if(q<.99)a=ilT(k,w*e,gx*e,gy*e);if(q>.01)a=mix(a,ilT(k,m*w*e+.37,m*gx*e,m*gy*e),q);return a;}
     /* w posição, n normal, M mapa, n1 e n2 ruídos largo e curto, d distância do olho */
     vec3 ilhaCor(vec3 p,vec3 n,vec4 M,float n1,float n2,float n3,float d){
-      ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d);
+      ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d),pr=1.-smoothstep(9.,26.,d);
       float sl=1.-n.y+(n2-.5)*.07+(n1-.5)*.05,rk=smoothstep(.17,.30,sl),cs=smoothstep(.09,.17,sl)*(1.-rk);
       cs=max(cs,cd*smoothstep(70.,120.,p.y+(n1-.5)*70.)*(1.-rk)*.85);
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);
@@ -85929,7 +85929,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
       if(Q.r>.02){float k=smoothstep(.12,.6,Q.r+(n2-.5)*.4);vec3 e=ilP(7,w,1./7.,gx,gy,n1);e=vec3(dot(e,vec3(.333)))*mix(vec3(.040,.038,.038),vec3(.105,.100,.096),smoothstep(.45,.72,n1*.5+n3*.5));c=mix(c,e,k);ilN=mix(ilN,ilB(7,w/7.,gx/7.,gy/7.)*.8,k);}
       if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4),o=sin((w.x*.8+w.y*.6)*5.2+n1*22.+n2*5.);vec3 e=vec3(.42,.31,.155)*(.84+.3*n1)*(1.+o*.05*pt);c=mix(c,e,k);ilN=mix(ilN,vec2(.8,.6)*o*.22*pt,k);}
       if(bo>0.){vec3 e=ilP(3,w,1./4.2,gx,gy,n1)*vec3(.082,.074,.042);c=mix(c,e,bo);ilN=mix(ilN,ilB(3,w/4.2,gx/4.2,gy/4.2),bo*pt);}
-      if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);c=mix(c,e,cs*.9);ilN=mix(ilN,ilB(7,w/6.,gx/6.,gy/6.),cs);}
+      if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);vec2 cb=ilB(7,w/6.,gx/6.,gy/6.);/* de perto, o cascalho em tamanho de mão */if(pr>0.){e*=mix(vec3(1.),ilT(7,w*.71,gx*.71,gy*.71)*.65+.35,pr);cb+=ilB(7,w*.71,gx*.71,gy*.71)*pr*.8;}c=mix(c,e,cs*.9);ilN=mix(ilN,cb,cs);}
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */
         vec3 bw=pow(abs(n),vec3(3.));bw.y*=.35;bw/=bw.x+bw.y+bw.z;vec3 e=vec3(0.);vec2 bb=vec2(0.);vec3 q=p,qx=dFdx(p),qy=dFdy(p);
@@ -85939,7 +85939,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
         if(bw.z>.08){vec3 t=ilT(kp,q.xy*g,qx.xy*g,qy.xy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yx*g*.37+.6,qx.yx*g*.37,qy.yx*g*.37)*1.4)*.42,lo);e+=t*bw.z;bb+=ilB(kp,q.xy*g,qx.xy*g,qy.xy*g)*bw.z;}
         if(bw.y>.08){e+=ilT(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;bb+=ilB(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;}
         e/=max(.01,bw.x*step(.08,bw.x)+bw.y*step(.08,bw.y)+bw.z*step(.08,bw.z));
-        if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;}
+        if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;/* e a fratura miúda a um passo da pedra */if(pr>0.){u=u.yx*3.6+.21;a=a.yx*3.6;b=b.yx*3.6;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pr);bb+=ilB(4,u,a,b).yx*pr*.7;}}
         float gr=dot(e,vec3(.333));e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);e*=.82+.36*n1;
         c=mix(c,e,rk);ilN=mix(ilN,bb*1.3,rk);}
       float hn=mix(p.y-70.,p.y,cd)+smoothstep(.35,.95,Q.a)*95.+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)));/* na cinza da caldeira a neve não para */
