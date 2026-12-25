@@ -64,7 +64,7 @@
       return c;}`;
   /* ---- perto ---- */
   {const m=V8.chaoLonge,o=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{o(sh,r);Object.assign(sh.uniforms,U);let f=sh.fragmentShader;const a='float flatK=smoothstep(0.965';if(f.split(a).length!==2)throw new Error('chão de perto: gancho mudou');
-    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace(a,`{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
+    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace('float pud=max(','float pud=(1.-ilSeca)*max(').replace(a,`float ilSeca=0.;{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);ilSeca=max(smoothstep(.10,.35,Qe.b),max(smoothstep(.2,.5,Qe.r),(1.-smoothstep(.15,.45,M.a))*smoothstep(0.,.3,M.r)))*(1.-uWet);/* terra seca não guarda poça */float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
         /* a estrada das terras novas é terra batida com cascalho, na cor do bioma, e não barro com folha */
         {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);
           vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}

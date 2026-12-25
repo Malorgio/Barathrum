@@ -64195,9 +64195,9 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
      caixa de sombra direcional */
   const sc=document.createElement('canvas');sc.width=sc.height=128;
   const sg=sc.getContext('2d');const sgr=sg.createRadialGradient(64,64,4,64,64,64);
-  sgr.addColorStop(0,'rgba(0,0,0,.5)');sgr.addColorStop(0.6,'rgba(0,0,0,.28)');
+  sgr.addColorStop(0,'rgba(0,0,0,.46)');sgr.addColorStop(0.35,'rgba(0,0,0,.24)');sgr.addColorStop(0.7,'rgba(0,0,0,.06)');
   sgr.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=sgr;sg.fillRect(0,0,128,128);
-  const blob=new T3.Mesh(new T3.PlaneGeometry(1.5,1.5),
+  const blob=new T3.Mesh(new T3.PlaneGeometry(1.15,1.15),
     new T3.MeshBasicMaterial({map:new T3.CanvasTexture(sc),transparent:true,
       depthWrite:false}));
   blob.rotation.x=-Math.PI/2;blob.renderOrder=2;scene.add(blob);const blobZ=new T3.Vector3(0,0,1),blobN=new T3.Vector3();
@@ -85948,7 +85948,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
       return c;}`;
   /* ---- perto ---- */
   {const m=V8.chaoLonge,o=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{o(sh,r);Object.assign(sh.uniforms,U);let f=sh.fragmentShader;const a='float flatK=smoothstep(0.965';if(f.split(a).length!==2)throw new Error('chão de perto: gancho mudou');
-    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace(a,`{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
+    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace('float pud=max(','float pud=(1.-ilSeca)*max(').replace(a,`float ilSeca=0.;{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);ilSeca=max(smoothstep(.10,.35,Qe.b),max(smoothstep(.2,.5,Qe.r),(1.-smoothstep(.15,.45,M.a))*smoothstep(0.,.3,M.r)))*(1.-uWet);/* terra seca não guarda poça */float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
         /* a estrada das terras novas é terra batida com cascalho, na cor do bioma, e não barro com folha */
         {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);
           vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
@@ -88037,11 +88037,13 @@ if(V8.ilha&&V8.oficina&&V8.dar){
       for(const s of[-1,1])for(let k=0;k<(s<0?4:2);k++){const q=.25+k*.34;for(let i=0;i<4;i++){if(r()<.18)continue;const P=x=>{const w=.62*Math.sqrt(Math.max(.05,1-Math.pow(x/2.1,2)));return V(x,.05+(1-Math.cos(q))*.62,s*Math.sin(q)*w*1.13);};pau(L.m,P(-1.7+i*.85),P(-.86+i*.85),.03,.17,.5+r()*.2,{n:1,lado:V(0,1,0)});}}pau(L.m,V(-2.0,.05,0),V(1.9,.03,0),.11,.12,.5,{e:.02});L.c.push([bola(.34,.20,.26),M4(.35,.17,.05),.75]);}},
     saco:{r:'Desenterrar o saco',t:3,fala:['A ponta da corda estava para fora de propósito.','Enterrado com cuidado, por quem pretendia voltar.'],obra(L,r){L.c.push([bola(.30,.26,.27),M4(0,.10,0),.95],[bola(.10,.11,.10,1),M4(.03,.36,0),.8]);L.t.push([bola(.62,.13,.55),M4(0,-.01,.05),1]);for(let i=0;i<5;i++)O.pedra(L.p,(r()-.5)*1.2,.03,(r()-.5)*1.1,.2,.11,.18,.75,r()*3);pau(L.m,V(.55,-.2,-.3),V(.62,.62,-.36),.045,.045,.6,{fim:.6,e:.02});}}};
   /* onde: a cada trecho de caminho, um passo para dentro. O tipo sai do lugar */
-  const MONTE={mar:['casco','corpo','saco','bau'],gelo:['corpo','altar','cova','ninho'],cinza:['corpo','urna','cofre','altar'],areia:['urna','corpo','cofre','saco'],mata:['tronco','ninho','cova','corpo','bau','saco'],campo:['cova','altar','bau','urna','corpo','ninho']};
+  const MONTE={mar:['casco','corpo','saco','bau'],gelo:['corpo','altar','cova','ninho'],cinza:['corpo','urna','cofre','altar'],areia:['urna','corpo','cofre','saco'],mata:['tronco','ninho','cova','corpo','bau','saco'],campo:['cova','tronco','altar','bau','urna','corpo','ninho','tronco']};
   {const r=V8.rnd(60413);let ord={};for(const T of I.TRI){let ac=170;for(let i=0;i<T.n-1;i++){const ax=T.X[i],az=T.Z[i],dx=T.X[i+1]-ax,dz=T.Z[i+1]-az,l=hyp(dx,dz)||1;ac+=l;if(ac<330)continue;let ok=0;for(let t=0;t<8&&!ok;t++){const s=r()<.5?1:-1,d=T.larga+15+r()*26,x=ax-dz/l*s*d+dx*r(),z=az+dx/l*s*d+dz*r();
         if(hyp(x,z)<700||I.costa(x,z)<14||!I.livre(x,z)||I.cidade&&I.cidade(x,z))continue;const h=groundH(x,z);if(Math.abs(groundH(x+1.4,z)-h)>.55||Math.abs(groundH(x,z+1.4)-h)>.55||A.L.some(q=>hyp(q.x-x,q.z-z)<150)||(V8.seteDegraus?V8.seteDegraus.L:[]).some(q=>hyp(q.x-x,q.z-z)<26))continue;
         const w=n=>V8.relevo&&V8.relevo.peso?V8.relevo.peso(n,x,z):0,b=I.costa(x,z)<130?'mar':w('gelo')>.45?'gelo':w('cinza')>.35?'cinza':w('areia')>.35?'areia':(I.bosque?I.bosque(x,z):0)>.35?'mata':'campo',n=ord[b]=(ord[b]===undefined?0:ord[b]+1);
-        A.L.push({i:A.L.length,x,z,b,t:MONTE[b][n%MONTE[b].length],g:r()*6.283,s:r(),q:r()});ok=1;}if(ok)ac=r()*90;}}}
+        A.L.push({i:A.L.length,x,z,b,t:MONTE[b][n%MONTE[b].length],g:r()*6.283,s:r(),q:r()});ok=1;}if(ok)ac=r()*90;}}
+    /* a costa não tem trilha: o mar deixa casco e baú na areia, a cada quilômetro e pouco de praia */
+    for(let k=0,n=0;k<4000&&n<12;k++){const x=(r()-.5)*11000,z=(r()-.5)*11000,c=I.costa(x,z);if(!(c>18&&c<34)||!I.livre(x,z)||I.cidade&&I.cidade(x,z)||A.L.some(q=>hyp(q.x-x,q.z-z)<900))continue;const h=groundH(x,z);if(Math.abs(groundH(x+2,z)-h)>.5||Math.abs(groundH(x,z+2)-h)>.5)continue;A.L.push({i:A.L.length,x,z,b:'mar',t:MONTE.mar[n%3===2?3:0],g:r()*6.283,s:r(),q:r()});n++;}}
   /* ---- o que sai: a raridade é do lugar e não muda com nova tentativa ---- */
   const IT=V8.ITENS||{},nomeDe=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&WEAPONS[b].name:a==='a'?ARMORS[b]&&ARMORS[b].name:a==='p'?V8.PECAS[b]&&V8.PECAS[b][0]:IT[k]&&IT[k][1];};
   const FORA=/chave|bispo|lenhador|relíqu|uni_|fundador/i;
@@ -88053,8 +88055,9 @@ if(V8.ilha&&V8.oficina&&V8.dar){
   const marca=q=>{if(q.it)q.it.used=A.aberto.has(q.i);if(q.g3)q.g3.traverse(m=>{if(m.isMesh&&A.aberto.has(q.i)&&!m.userData.ab){m.userData.ab=1;}});};
   for(const q of A.L)q.it=addInteract('vila',q.x,q.z,2.1,TIPO[q.t].r,()=>abre(q),{cond:()=>!A.aberto.has(q.i)&&!V8.fazendo()});
   /* ---- a obra só existe perto de quem anda ---- */
-  const MT={m:madF,p:pedF,f:ferF,b:barroM,c:panoM,o:ossoM,t:terraM};
-  const ergue=q=>{const L={m:[],p:[],f:[],b:[],c:[],o:[],t:[]},g=new T3.Group();TIPO[q.t].obra(L,V8.rnd(q.i*71+9));for(const k in L)if(L[k].length){const o=V8.junta(L[k],MT[k],'achados',k!=='t');g.add(o);}const h=groundH(q.x,q.z),e=.9,n=V((groundH(q.x-e,q.z)-groundH(q.x+e,q.z))/(2*e),1,(groundH(q.x,q.z-e)-groundH(q.x,q.z+e))/(2*e)).normalize();g.position.set(q.x,h-.02,q.z);g.quaternion.setFromUnitVectors(V(0,1,0),n).multiply(new T3.Quaternion().setFromAxisAngle(V(0,1,0),q.g));g.userData.keep=true;scene.add(g);q.g3=g;marca(q);};
+  const TER={};for(const[k,c]of Object.entries({areia:0xb39a68,gelo:0xaab4c0,cinza:0x45413e,mar:0x8a7f6a,mata:0x4a3f2c,campo:0x5a4d34})){TER[k]=terraM.clone();TER[k].color.set(c);TER[k].userData.v8a=true;}
+  const MT={m:madF,p:pedF,f:ferF,b:barroM,c:panoM,o:ossoM};
+  const ergue=q=>{const L={m:[],p:[],f:[],b:[],c:[],o:[],t:[]},g=new T3.Group();TIPO[q.t].obra(L,V8.rnd(q.i*71+9));for(const k in L)if(L[k].length){const o=V8.junta(L[k],k==='t'?TER[q.b]:MT[k],'achados',k!=='t');g.add(o);}const h=groundH(q.x,q.z),e=.9,n=V((groundH(q.x-e,q.z)-groundH(q.x+e,q.z))/(2*e),1,(groundH(q.x,q.z-e)-groundH(q.x,q.z+e))/(2*e)).normalize();g.position.set(q.x,h-.02,q.z);g.quaternion.setFromUnitVectors(V(0,1,0),n).multiply(new T3.Quaternion().setFromAxisAngle(V(0,1,0),q.g));g.userData.keep=true;scene.add(g);q.g3=g;marca(q);};
   const tira=q=>{q.g3.traverse(m=>m.isMesh&&m.geometry.dispose());scene.remove(q.g3);q.g3=null;};
   let tp=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((tp-=dt)>0)return;tp=.4;const fora=player.zone!=='vila';let um=0;for(const q of A.L){const d=fora?1e9:hyp(q.x-player.pos.x,q.z-player.pos.z);if(!q.g3&&d<110&&!um){ergue(q);um=1;}else if(q.g3&&d>150)tira(q);}};
   /* ---- save ---- */
