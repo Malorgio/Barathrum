@@ -54,6 +54,19 @@
     if(be>.03&&e<.42+be*2.6)return e<.20+be?4:5;if(pin>.02&&e<.36+pin*2.8)return 3;return e<.45?0:e<.8?1:2;};
   /* moita rasteira: os mesmos ramos, deitados em volta do pé */
   const moita=(()=>{const g=abeto(57,1.5,3,7,2).f,p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*2.1,p.getY(i)*.62,p.getZ(i)*2.1);return g;})();
+  /* a pedra escaneada é pequena e aqui ela cresce: de perto, o grão da rocha entra em tamanho real, pelos três lados, e some a 45 m */
+  const graoRocha=sh=>{sh.uniforms.ar=V8.chaoU.ar;sh.vertexShader='varying vec3 vGr,vGn;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+     {vec4 q=vec4(transformed,1.);vec3 n=objectNormal;
+     #ifdef USE_INSTANCING
+     q=instanceMatrix*q;n=mat3(instanceMatrix)*n;
+     #endif
+     vGr=(modelMatrix*q).xyz;vGn=mat3(modelMatrix)*n;}`);
+    sh.fragmentShader='uniform highp sampler2DArray ar;varying vec3 vGr,vGn;vec3 grB=vec3(0.);\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+     {float d=distance(vGr,cameraPosition),k=1.-smoothstep(22.,45.,d);vec3 X=dFdx(vGr),Y=dFdy(vGr);if(k>.01){vec3 b=pow(abs(normalize(vGn)),vec3(4.));b/=b.x+b.y+b.z;float s=1./1.6,l=0.;
+       if(b.x>.06){vec2 u=vGr.zy*s,a=X.zy*s,c=Y.zy*s;l+=b.x*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.x*vec3(0.,q.y,q.x);}
+       if(b.y>.06){vec2 u=vGr.xz*s,a=X.xz*s,c=Y.xz*s;l+=b.y*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.y*vec3(q.x,0.,q.y);}
+       if(b.z>.06){vec2 u=vGr.xy*s,a=X.xy*s,c=Y.xy*s;l+=b.z*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.z*vec3(q.x,q.y,0.);}
+       grB*=k*.85;diffuseColor.rgb*=mix(1.,.45+l*1.35,k);diffuseColor.rgb=max(diffuseColor.rgb,vec3(.018));}}`).replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\nnormal=normalize(normal+(viewMatrix*vec4(grB,0.)).xyz);');};
   /* ================= ESCANEADOS ================= */
   const MD={};for(const fonte of[ILHA_MOD,ILHA_PLT]){const s=atob(fonte),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);const n=new DataView(b.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n))),o=4+n,mt={};
     for(const h of H){const g=new THREE.BufferGeometry(),B=b.buffer;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(B.slice(o+h.p,o+h.p+h.nv*12)),3));g.setAttribute('normal',new THREE.BufferAttribute(new Int8Array(B.slice(o+h.n,o+h.n+h.nv*3)),3,true));g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(B.slice(o+h.u,o+h.u+h.nv*8)),2));g.setIndex(new THREE.BufferAttribute(new Uint16Array(B.slice(o+h.i,o+h.i+h.ni*2)),1));
@@ -61,6 +74,7 @@
       if(!mt[h.m])mt[h.m]=std({vertexColors:false,map:flip(tex(h.m+'-c',1)),normalMap:flip(tex(h.m+'-n')),...(fe?{alphaMap:flip(tex(h.m+'-a')),alphaTest:h.m==='fern_02'?.4:.28,side:THREE.DoubleSide,color:h.m==='fern_02'?0x9aa57e:0xf0dca8}:{side:h.m==='namaqualand_cliff_01'||h.m==='rock_face_01'?THREE.DoubleSide:THREE.FrontSide,color:({namaqualand_cliff_01:0xd0dce6,namaqualand_boulder_02:0xdcecff,boulder_01:0xb8c8d8,rock_face_01:0x9ca4aa,rock_moss_set_01:0xc4ccd0,wild_rooibos_bush:0xc9bd98,crystalline_iceplant:0xb8c49a,dry_branches_medium_01:0xd8d2c6})[h.m]||0xc8c6be})});
       if(h.m==='wild_rooibos_bush'&&!mt[h.m].userData.sol){const m=mt[h.m];m.userData.sol=1;m.color.multiplyScalar(2.1);/* a foto tem fundo preto: sem dividir pelo recorte, a borda da folha escurece o arbusto todo */
         m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <alphamap_fragment>','#include <alphamap_fragment>\n{vec2 q=vAlphaMapUv*1024.;float l=.5*log2(max(1.,max(dot(dFdx(q),dFdx(q)),dot(dFdy(q),dFdy(q)))));diffuseColor.rgb/=max(diffuseColor.a,.25);diffuseColor.a*=1.+l*.6;}');};m.customProgramCacheKey=()=>'ilha-arbusto';}
+      if(/rock|boulder|cliff/.test(h.m)&&!mt[h.m].userData.grao){mt[h.m].userData.grao=1;mt[h.m].onBeforeCompile=graoRocha;mt[h.m].customProgramCacheKey=()=>'ilha-rocha';}
       MD[h.id]={g,m:mt[h.m],d:h.d};}}
   A.MD=MD;
   /* ================= AREIA E GELO =================
@@ -75,7 +89,7 @@
      #ifdef USE_INSTANCING
      {vec3 ip=instanceMatrix[3].xyz;float k=position.y*position.y;transformed.x+=k*(.10*uWind+(.05+.09*uWind)*sin(uTime*2.1+ip.x*.31+ip.z*.17));transformed.z+=k*(.04+.06*uWind)*sin(uTime*1.6+ip.z*.4);}
      #endif`);sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};dunaM.customProgramCacheKey=()=>'ilha-duna';
-  const comNeve=(m,lim)=>{const n=m.clone();n.userData.v8a=true;n.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float up=dot(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz)),l=dot(diffuseColor.rgb,vec3(.33));float k=smoothstep('+lim+',up+(l-.2)*.5);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.78,.83),k);roughnessFactor=mix(roughnessFactor,.72,k);}');};n.customProgramCacheKey=()=>'ilha-neve'+lim;return n;};
+  const comNeve=(m,lim)=>{const n=m.clone(),gr=m.userData.grao;n.userData.v8a=true;n.onBeforeCompile=sh=>{if(gr)graoRocha(sh);sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float up=dot(normal,normalize((viewMatrix*vec4(0.,1.,0.,0.)).xyz)),l=dot(diffuseColor.rgb,vec3(.33));float k=smoothstep('+lim+',up+(l-.2)*.5);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.78,.83),k);roughnessFactor=mix(roughnessFactor,.72,k);}');};n.customProgramCacheKey=()=>'ilha-neve'+lim+(gr?'g':'');return n;};
   const ramoNeve=ramoM.clone();ramoNeve.userData.v8a=true;ramoNeve.onBeforeCompile=sh=>{ramoM.onBeforeCompile(sh);sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float l=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb*.8,vec3(.70,.75,.80),smoothstep(.70,1.02,vColor.r+l*.5)*.72);}');};ramoNeve.customProgramCacheKey=()=>'ilha-ramo-neve';
   /* o vento vem de um lado só: a copa foge para +x e o lado do vento fica ralo */
   const vento=(g,h)=>{const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=Math.max(0,p.getY(i)),t=y/h;p.setXYZ(i,(x<0?x*.38:x*1.35)+t*t*h*.30,p.getY(i)*(1-.10*t),p.getZ(i)*.85);}return g;};

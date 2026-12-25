@@ -133,6 +133,7 @@
   /* ================= A TELA ================= */
   let filtro='tudo',busca='',sel=null,multi=new Set(),drag=null,mov=null;
   const css=document.createElement('style');css.textContent=`
+  img[data-ic]:not([src]),img[data-ic][src='']{visibility:hidden}
    #equip{background:rgba(5,4,4,.84)!important}#equipBox{width:min(1240px,97vw)!important;max-width:none!important;max-height:95vh!important;padding:20px 26px!important;overflow:auto;border-radius:0!important}#equipBox>h2{display:none}#equipBox>button.eqBtn{display:none}#invTip{display:none!important}
    .v8inv{display:grid;grid-template-columns:268px minmax(0,1fr) 272px;gap:26px;font-family:Alegreya,serif;color:var(--cm-text);text-align:left}.v8inv h2,#equipBox .v8inv h2,#equipBox .v8inv h3{text-transform:none!important;letter-spacing:0!important;border:0!important;font-family:Alegreya,serif!important}.v8inv h2{font:400 30px Alegreya,serif;color:var(--cm-title);margin:0;letter-spacing:0;text-transform:none}
    .v8cab{grid-column:1/-1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}.v8cab input{background:var(--cm-sunken);border:1px solid var(--cm-line);color:var(--cm-text);font:400 16px Alegreya,serif;padding:8px 12px;width:150px;min-height:38px}.v8cab .sp{flex:1}
