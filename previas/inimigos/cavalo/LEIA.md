@@ -57,6 +57,8 @@ Arquivos: `src/v8/16x-abrigo.js` (lugar), `88yk-cavalo-corpo.js` (gerado por `fe
 
 Fotos: `previas/inimigos/fotos/jogo-cavalo-*.jpg`.
 
+**Testado em roteiro automático, sem erros:** comprar e devolver, montar e descer, as andaduras, cansaço, assobio, susto e queda, cuidado, carga, gravação, ferida e morte; oito rumos de terreno sem ficar preso nem flutuar; golpe montado do de guerra (5 a 6 acertos em 6, parado e a galope). Sem `?cavalo`, nada disso existe no jogo. Menu e os outros sete inimigos continuam funcionando.
+
 ## Falta
 
 Relincho e som de arreio; casco, bufo e respiração já usam gravações licenciadas do jogo. Inimigos montados.
