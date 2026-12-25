@@ -243,7 +243,7 @@ class V8Geo{
        .replace('#include <map_fragment>','diffuseColor.rgb=vG;')
        .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};
    return m;};
-   V8.grass=new THREE.Group();V8.grass.userData.keep=true;for(const [g,n,sz,inn,sd] of[[tuft(7,3,1,31),5200,38,-9,5],[tuft(4,2,1.9,57),6800,84,15,6]]){const gm=new THREE.Mesh(field(g,n,sd),mkG(sz,inn));gm.frustumCulled=false;gm.receiveShadow=sz<50;gm.userData.keep=true;gm.userData.tag='grama';V8.grass.add(gm);}scene.add(V8.grass);}
+   V8.grass=new THREE.Group();V8.grass.userData.keep=true;for(const [g,n,sz,inn,sd] of[[tuft(10,3,.60,31),5200,38,-9,5],[tuft(5,2,1.35,57),6800,84,15,6]]){const gm=new THREE.Mesh(field(g,n,sd),mkG(sz,inn));gm.frustumCulled=false;gm.receiveShadow=sz<50;gm.userData.keep=true;gm.userData.tag='grama';V8.grass.add(gm);}scene.add(V8.grass);}
 
   /* ---- plantas: troncos, pinheiros, copas ---- */
   const barkM=new THREE.MeshStandardMaterial({map:TX.barkD,normalMap:TX.barkN,roughness:0.95,vertexColors:true,color:0xb8b0a6});barkM.userData.v8a=true;
