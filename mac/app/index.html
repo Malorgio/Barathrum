@@ -55664,7 +55664,7 @@ let druidRef=null;
 /* ---- diálogos profundos: árvores com escolhas e consequências leves ---- */
 const DIALOGUES={
   benzedeira:{start:'raiz',nodes:{
-    raiz:{text:'Saíste daquela água amarrado e vivo. Isso não acontece. Tu vais perguntar o quê?',
+    raiz:{text:'Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece. Tu vais perguntar o quê?',
       choices:[['O que é a névoa?','nevoa'],['O tempo vai virar?','tempo'],['Quem é o Bispo?','bispo'],['E o dragão?','dragao'],['Nada. Obrigado.','fim']]},
     nevoa:{text:'A névoa desceu no inverno em que o poço amanheceu preto. Ela não prende, menino. Ela devolve. Quem sai, volta sem nada. Quem insiste, volta sem nome.',
       choices:[['Como se atravessa?','atravessa'],['Voltar','raiz']]},
@@ -56391,7 +56391,7 @@ function spawnWave(zone,pts,label){
 const villagers=[];
 const VILLAGER_LINES=[
   'O Dinis diz que o lago olha de volta. O Dinis não sabe nadar, então ele sabe do que fala.',
-  'Você é o que a benzedeira foi ver na lagoa? Ela voltou calada.',
+  'Você é o que a lagoa do Nevoeiro devolveu? A benzedeira desceu lá para ver. Voltou calada.',
   'O padre reza na porta da capela todo dia. A porta é a única coisa destrancada na vila.',
   'O Elias toca o último toque pra contar quem falta. Ontem faltou um.',
   'A Dália acende as velas. Ela sabe qual janela apagou antes de ver.',
@@ -56593,7 +56593,7 @@ function talkVillager(v){
     document.getElementById('questTxt').textContent=questText();return;}
   if(v===benzedeira){
     if(quests.herb===0){quests.herb=1;
-      showDialogue(v.name,'Saíste daquela água amarrado e vivo. Isso não acontece. Traz erva amarga da plantação, e não mastiga.');}
+      showDialogue(v.name,'Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece. Traz erva amarga da plantação, e não mastiga.');}
     else if(quests.herb===1&&quests.qherb){quests.herb=2;quests.qherb=false;player.trust+=2;
       player.bandage+=2;player.pain=Math.max(0,player.pain-45);player.bleed=0;
       showDialogue(v.name,'Isso. Rezo baixo pra eles não ouvirem. Toma pano e erva.');flashPrompt('+2 curativos · dor aliviada');}
@@ -58960,7 +58960,7 @@ function updateVillageLife(dt){
       if(d<6&&chatTimer<=0){chatTimer=26+Math.random()*20;
         showDialogue(v.name,['O Lázaro cavou ontem sem ninguém ter morrido. Então alguém vai.',
           'A Joana trançou nome novo na cesta. De quem, ela não diz.',
-          'O que veio da lagoa passou pela névoa e voltou com a roupa. Ninguém volta com a roupa.',
+          'O que saiu da água lá no vale passou pela névoa e voltou com a roupa. Ninguém volta com a roupa.',
           'O Bento não pôs sal no pão hoje. Ele nunca põe. Desde a menina.'][Math.floor(Math.random()*4)]);}
     }
   }
@@ -67836,7 +67836,7 @@ class V8Geo{
   ifigenia:{x:-349,z0:2249,n:'Ifigênia das Velas',a:'a Veleira',c:'a mulher com cera nas mangas',i:29,f:1,m:'casa das velas, ramo oeste',o:'faz vela de sebo e pavio de farol',r:{celestino:'irmão',onofre:'faz o pavio dele e ganha histórias',dalia:'mandou velas a ela, por um barqueiro'},j:'Apaga a vela com os dedos quando mente.',h:'Faz uma vela por acidente. Acende as do ano e deixa uma sem nome.',v:{fem:1,dress:1,c1:0x5a4a30,hairLen:.22,apron:1,scarf:0},
    t:'Cuidado com o pavio. Está secando, não está à venda.',d:['Sebo de peixe fede e dura. Como parente.','Há uma menina na vila que acende velas, não há? Ela segura o fósforo do lado certo?','A capela acende sozinha, às vezes. Com vela minha. Eu conheço o meu pavio.'],u:'Uma vela na janela. Só uma. Duas é convite.',w:'Vento leste. Apaga tudo menos a da capela.',g:[12,'A vela sem nome deste ano já está gasta pela metade. Eu nunca a acendi.',null],k:['Fiquei sentada com ela a noite inteira. De manhã tinha meu nome, escrito por dentro da cera.','Derreti e fiz sete pequenas. Não dá para escrever um nome em sete pedaços. Dá?'],s:'loja:ifigenia'},
   otavio:{x:-295,z0:2294,n:'Otávio Remo-Curto',a:'o Barqueiro',c:'o rapaz que cochila num barco amarrado',i:27,m:'um barco, por ora',o:'faz a travessia do canal velho',r:{belmiro:'o barco é dele, o braço é meu',onofre:'a luz dele me traz de volta',zulmira:'levou carta dela uma vez, sem molhar'},j:'Rema parado, quando está nervoso.',h:'É o único que conhece o canal por baixo da névoa. Diz que não aprendeu: lembrou.',v:{fem:0,dress:0,c1:0x3a4438,hairLen:.07,rolled:1,beard:0,scarf:1},
-   t:'O canal velho sai na sua lagoa. Já sabia, não sabia?',d:['Na ida eu falo. Na volta eu remo. Não troca a ordem.','Com névoa não vou. A água fica comprida.','Já levei gente daquele píer até o meio do lago. Você é o primeiro que volta para pedir carona.'],u:'Noite limpa, ainda vou. Você não olha para a água.',w:'Tempestade não. Nem por prata.',g:[13,'Fui eu que remei você até o meio do lago. Pagaram adiantado. Não olhei o seu rosto. Agora olho todo dia.','lore:sinos'],k:['Ainda tem um botão da sua camisa no fundo do barco. Guardei. Não sei para quê.','Não aceito mais carga de noite. Quem quiser afundar alguém, que reme.'],s:'barco'},
+   t:'O canal velho sai no rio de Aldermere. A sua lagoa é outra água. Já sabia, não sabia?',d:['Na ida eu falo. Na volta eu remo. Não troca a ordem.','Com névoa não vou. A água fica comprida.','Já levei gente daquele píer até o meio do lago. Você é o primeiro que volta para pedir carona.'],u:'Noite limpa, ainda vou. Você não olha para a água.',w:'Tempestade não. Nem por prata.',g:[13,'Fui eu que remei você até o meio do lago. Pagaram adiantado. Não olhei o seu rosto. Agora olho todo dia.','lore:sinos'],k:['Ainda tem um botão da sua camisa no fundo do barco. Guardei. Não sei para quê.','Não aceito mais carga de noite. Quem quiser afundar alguém, que reme.'],s:'barco'},
   perpetua:{x:-297.5,z0:2246.8,n:'Perpétua',a:'a do Mastro',c:'a mulher que lê as tábuas',i:55,f:1,m:'ramo de baixo, última casa',o:'prega os nomes no mastro',r:{leocadia:'não deve mais nada a ela, e não entende',belmiro:'não fala com ele em dia de vento',rosalva:'ensinou a ela o nó',marisa:'ensina as letras pelas tábuas'},j:'Diz “acidente” do jeito que outros dizem “amém”.',h:'Prega uma tábua por ano. A da filha, pregou sem tremer.',v:{fem:1,dress:1,c1:0x24262a,hood:1,old:.6,shawl:1,gaunt:.9},
    t:'Foi acidente. Todos foram. Pode ler.',d:['Quarenta e seis tábuas. Uma por ano. Que cidade azarada, não é?','A mais nova está em branco. Já preguei, para não demorar depois.','Martelo, prego e nome. O resto é conversa de margem.'],u:'De noite elas batem umas nas outras. Conversam.',w:'Chuva lava a letra. Eu repinto. A letra volta igual.',g:[15,'Minha filha não caiu. Ela foi andando, pela tábua que afunda, de vestido limpo. E a cidade inteira virou de costas, junto, como quem ensaiou.',null],k:['Fui até a porta da capela. Ela veio até a porta, do lado de dentro. Cresceu.','Tirei a tábua em branco. Que o lago pergunte, desta vez. Nós já respondemos demais.'],s:'boato'},
   domitila:{x:-293.5,z0:2255,n:'Domitila do Caldo',a:'a do Fogo',c:'a mulher gorda junto ao fogo da praça',i:44,f:1,m:'ramo leste, casa do meio',o:'cozinha para quem está molhado',r:{benedita:'prima; salga por ela',baltasar:'já comeu da panela dele e ainda fala disso',otavio:'guarda um prato até ele voltar',lino:'guarda a raspa da panela para ele'},j:'Serve antes de perguntar.',h:'O fogo da praça é dela desde a noite em que nove voltaram e havia sopa para dez.',v:{fem:1,dress:1,c1:0x5c3a2c,apron:1,belly:.8,girth:1.15,cap:1,rolled:1,hairLen:.06},
@@ -83245,8 +83245,9 @@ apuro:{
   $('creator').addEventListener('keydown',e=>{if(e.code==='Enter'&&e.target.id==='crName'){e.preventDefault();const b=box.querySelector('.crRow [data-cr].sel');b&&b.focus();}});
 }
 </script>
-<script type="text/plain" data-p="89mb-tome-lagoa">/* o Seu Tomé da lagoa saiu com ela (docs/COMECO-NO-VALE.md). O save guarda objeto usado pelo número de ordem: a vaga da conversa dele fica. */
-addInteract('vila',0,-9999,0,'',()=>{},{cond:()=>false});
+<script type="text/plain" data-p="89mb-tome-lagoa">/* o Seu Tomé da lagoa saiu com ela (docs/COMECO-NO-VALE.md). O save guarda objeto usado pelo número de ordem: a vaga da conversa dele fica,
+   e quem a ocupa agora é o Seu Tomé do largo da Vila do Nevoeiro (89zi). */
+V8.vagaTome=addInteract('vila',0,-9999,0,'',()=>{},{cond:()=>false});
 </script>
 <script type="text/plain" data-p="89n-mapa">/* ---------- MAPA EM TRÊS NÍVEIS (auditoria da interface, fase 5) ----------
    M abre e fecha. Q e E trocam o nível: a vila (ou a área onde você está), o vale e a província.
@@ -85888,6 +85889,45 @@ if(/[?&]aldermere=nova/.test(location.search)){
     try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}AL.esconde();afunda();AL.pontos();raiz.visible=true;AL.ms=performance.now()-t0;V8.aldermerePronta=1;})().catch(e=>{console.error('Aldermere',e);AL.erro=String(e&&e.stack||e);});};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x,z+20)<300,monta:()=>AL.monta(),pronta:()=>!!V8.aldermerePronta||!!AL.erro});
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone==='vila'&&hyp(player.pos.x,player.pos.z+20)<900;if(on&&!fase)AL.monta();raiz.visible=on&&!!O&&!!V8.aldermerePronta;if(!raiz.visible)return;for(const o of velhos)o.visible=false;lc.setFromMatrixPosition(camera.matrixWorld);if(olho.distanceTo(lc)>.7){olho.copy(lc);detalhe(lc);}};
+}
+</script>
+<script type="text/plain" data-p="89zi-tome-largo">/* ---------- SEU TOMÉ NO LARGO DA VILA DO NEVOEIRO ----------
+   Pedido de Felipe (23/12/2026): ele deixa o lume aceso na praia e espera lá em cima. Falas aprovadas em 25/12/2026.
+   É um segundo corpo do mesmo Tomé: aparece no largo depois que alguém passa pela praia e some quando a conversa acabou e quem ouviu foi embora.
+   Mora em Aldermere, onde continua no poço dele. */
+if(V8.lagoa2&&V8.vagaTome&&V8.nevoeiro){
+  const hyp=Math.hypot,L=V8.lagoa2,S=V8.nevoeiro,[OX,,OZ]=S.O,T=V8.tomeLargo={praia:0,falou:0,foi:0},IT=V8.vagaTome;
+  /* ---- o lume: pedras, tora queimada e fogo que baixa até a brasa ---- */
+  {const[X,Z]=L.mapa(-6.2,3.4),y=groundH(X,Z),r=V8.rnd(23),b=V8.boulder;if(!b.boundingBox)b.computeBoundingBox();const s=b.boundingBox.getSize(new T3.Vector3()),E=new T3.Euler(),Q=new T3.Quaternion(),M=[];
+    for(let i=0;i<9;i++){const a=(i+r()*.4)/9*6.283,k=.22+r()*.09,x=X+Math.cos(a)*.62,z=Z+Math.sin(a)*.62;M.push(new T3.Matrix4().compose(new T3.Vector3(x,groundH(x,z)+k*.3,z),Q.setFromEuler(E.set(r()*.4,r()*6,0)).clone(),new T3.Vector3(k/s.x,k*.8/s.y,k/s.z)));}
+    const h=new T3.InstancedMesh(b,V8.rockM,M.length);M.forEach((m,i)=>h.setMatrixAt(i,m));h.castShadow=h.receiveShadow=true;h.userData.keep=true;h.computeBoundingSphere();scene.add(h);
+    const g=new T3.CylinderGeometry(.045,.065,.72,7),pau=new T3.MeshStandardMaterial({color:0x17110c,roughness:1});pau.userData.v8a=true;const t=new T3.InstancedMesh(g,pau,5);for(let i=0;i<5;i++){const a=i*1.257+.3;t.setMatrixAt(i,new T3.Matrix4().compose(new T3.Vector3(X+Math.cos(a)*.2,y+.15,Z+Math.sin(a)*.2),Q.setFromEuler(E.set(0,-a,1.15,'YXZ')).clone(),new T3.Vector3(1,1,1)));}
+    t.castShadow=true;t.userData.keep=true;t.computeBoundingSphere();scene.add(t);
+    const f={id:'lume',x:X,z:Z,g:h,h:.8,piso:.34,max:9,li:null,base:0,u:9,k:1};V8.fogueiras.push(f);V8.chama({x:X,y:y+.10,z:Z,h:.8,tipo:2,fumo:.8,brasa:true,fo:f,corpo:3});T.lume=f;}
+  /* ---- ele ---- */
+  const X0=OX-20.5,Z0=OZ-16.5,G=V8.GENTE.tome,v=makeVillager(X0,Z0,{name:'Seu Tomé',named:true,cloak:true,cloth:0x443a2c,hp:999});
+  {const i=villagers.indexOf(v);if(i>=0)villagers.splice(i,1);}/* fora da rotina: não anda, não foge, não briga */
+  v.look={...G.v,fem:0};v.spec=v.spec||{};v.spec.cloak=true;V8.dressVillager&&V8.dressVillager(v);if(v.k.tool)v.k.tool.visible=false;v.g.userData.keep=true;v.g.visible=false;T.v=v;
+  let x0=X0,z0=Z0,posto=0,ry=0;
+  /* junto ao poço do largo, em chão livre, de frente para a praça */
+  const acha=()=>{for(let d=1.6;d<9;d+=.6)for(let k=0;k<16;k++){const a=k*.3927,x=X0+Math.cos(a)*d,z=Z0+Math.sin(a)*d;if(S.sd(x-OX,z-OZ)<.9)continue;if(Math.abs(groundH(x+.4,z)-groundH(x-.4,z))>.25)continue;x0=x;z0=z;ry=Math.atan2(OX-4-x,OZ-16-z);posto=1;v.g.position.set(x,pisoH(x,z),z);v.pos&&v.pos.set(x,0,z);v.yaw=v.g.rotation.y=ry;IT.x=x;IT.z=z;IT.r=2.6;IT.label='Falar com Seu Tomé';return;}};
+  const FALA={
+    oi:'Subiu, então. Deixei o lume aceso lá embaixo e vim na frente. Eu sempre chego antes.',
+    onde:'Vila do Nevoeiro. Lá embaixo é a Lagoa da Revelação; o nome quem deu foi o padre. Do outro lado da estrada do sal é o charco. Lá você não entra sozinho.',
+    quem:'Tomé. Tomo conta de um poço em Aldermere, longe daqui. Todo ano eu desço nesta noite. Alguém tem de acender o fogo.',
+    vai:'Aldermere é a vila dos sinos. É um dia de estrada. Se quiser, eu levo. Se não quiser, a estrada é a mesma.'};
+  const HORAS=10,leva=()=>{T.foi=1;teleport('vila',0,7,Math.PI);setTimeout(()=>{const h=dayCycle.hour+HORAS;if(h>=24)lastHourSeen=23.9;setDayHour(h%24);player.fatigue=Math.min(100,player.fatigue+18);player.hunger=Math.max(0,player.hunger-14);player.thirst=Math.max(0,player.thirst-14);saveGame();},900);};
+  const abre=k=>{T.falou=1;const op=[['onde','Onde eu estou?'],['quem','Quem é você?'],['vai','E agora?']].filter(q=>q[0]!==k).map(([id,t])=>[t,()=>abre(id)]);
+    if(k==='vai')op.unshift(['Me leva até Aldermere.',leva]);op.push([k==='vai'?'Vou a pé.':'Até logo.',null]);openChoice('Seu Tomé',FALA[k],op,{social:true});/* sem as falas genéricas de Carisma: aqui é a cena dele */};
+  T.abre=abre;IT.fn=()=>abre(T.falou?'onde':'oi');IT.cond=()=>v.g.visible&&player.zone==='vila';
+  let tt=0;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);if((tt+=dt)>.4){tt=0;const p=player.pos;
+      if(started&&player.zone==='vila'){if(!T.praia&&hyp(p.x-L.X,p.z-L.Z)<40)T.praia=1;const d=hyp(p.x-X0,p.z-Z0);if(T.falou&&!T.foi&&d>170)T.foi=1;
+        const on=T.praia&&!T.foi&&d<150;if(on&&!posto&&S.obra&&S.obra.visible)acha();v.g.visible=!!(on&&posto);}else v.g.visible=false;}
+    if(!v.g.visible)return;const dx=player.pos.x-x0,dz=player.pos.z-z0,l=hyp(dx,dz);
+    if(l<9){const a=Math.atan2(dx,dz)-ry,q=Math.atan2(Math.sin(a),Math.cos(a));ry+=q*Math.min(1,dt*1.6);v.yaw=v.g.rotation.y=ry;}
+    if(V8.anima&&!V8.anima.ativo(v.k))V8.anima.toca(v.k,'Idle_Loop',{entra:.01});};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),tomeLargo:[T.praia,T.falou,T.foi]});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const a=Array.isArray(d.tomeLargo)?d.tomeLargo:[0,0,0];T.praia=a[0]?1:0;T.falou=a[1]?1:0;T.foi=a[2]?1:0;};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */
