@@ -73946,7 +73946,7 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
   {/* o chão de terra já desceu abaixo do piso (16-terreiro.js) */
     /* touceira de trigo ou couve que caiu dentro de casa sai */
     {const m4=new T3.Matrix4(),p=new T3.Vector3(),z0=new T3.Matrix4().makeScale(0,0,0);scene.traverse(o=>{if(!o.isInstancedMesh||!/^(trigo|couve)$/.test(o.userData.tag))return;let mx=false;for(let k=0;k<o.count;k++){o.getMatrixAt(k,m4);p.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld);if(INFO.some(q=>q.dentro(p.x,p.z,.5))){o.setMatrixAt(k,z0);mx=true;}}if(mx)o.instanceMatrix.needsUpdate=true;});}
-    V8.semCapim=(x,z)=>{for(const q of INFO)if(Math.abs(x-q.c.x)<q.W&&Math.abs(z-q.c.z)<q.W&&q.dentro(x,z,.35))return true;return false;};}
+    const sc=V8.semCapim;V8.semCapim=(x,z)=>{for(const q of INFO)if(Math.abs(x-q.c.x)<q.W&&Math.abs(z-q.c.z)<q.W&&q.dentro(x,z,.35))return true;return!!(sc&&sc(x,z));};}
   /* ---- o piso: tábua dentro, rampa de pedra na porta ---- */
   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);for(const q of INFO){if(Math.abs(x-q.c.x)>q.W||Math.abs(z-q.c.z)>q.W)continue;const[u,v]=q.local(x,z);if(Math.abs(u)<q.W/2&&Math.abs(v)<q.D/2)return Math.max(h,q.FL+.1);if(Math.abs(u-q.dx)<.75&&v>0&&v<q.D/2+1.15)return Math.max(h,mix(q.FL+.1,h,ss(q.D/2,q.D/2+1.15,v)));}return h;};
   /* ---- o que segura o passo dentro: móveis e a porta trancada ---- */
@@ -75431,7 +75431,7 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
     /* só o que está à frente da câmera, com folga para virar */
     lista(c,dx,dz){for(const l of this.L)for(const v of l.vs)for(const o of v)o.count=0;const m=this.mat;for(let i=0;i<this.n;i++){const k=i*16,x=m[k+12]-c.x,z=m[k+14]-c.z,d=Math.sqrt(x*x+z*z);if(d>24&&(x*dx+z*dz)<d*.35)continue;for(const l of this.L){if(d>=l.d)continue;for(const o of l.vs[this.ver[i]%l.vs.length]){if(o.count>=o.cap)continue;const j=o.count++;o.instanceMatrix.array.set(m.subarray(k,k+16),j*16);o.instanceColor.array.set(this.cor.subarray(i*3,i*3+3),j*3);}break;}}
       for(const l of this.L)for(const v of l.vs)for(const o of v){o.visible=o.count>0;if(!o.count)continue;for(const a of[o.instanceMatrix,o.instanceColor]){a.clearUpdateRanges();a.addUpdateRange(0,o.count*a.itemSize);a.needsUpdate=true;}}}}
-  async function planta(P){const[tp,to]=await folhas(P),pf=folhaM(tp,.30,0xffffff),of=folhaM(to,.2,0xd8d8c4),mc=(c,r=.95)=>{const m=new T3.MeshStandardMaterial({color:c,roughness:r});m.userData.v8a=true;return m;},cepa=mc(0x4a3d30),casca=mc(0x6b6154),uva=mc(0x2c1830,.38),rocha=mc(0x5b564f);
+  async function planta(P){const[tp,to]=await folhas(P),pf=folhaM(tp,.30,0xffffff),of=folhaM(to,.2,0xd8d8c4),mc=(c,r=.95)=>{const m=new T3.MeshStandardMaterial({color:c,roughness:r});m.userData.v8a=true;return m;},cepa=mc(0x4a3d30),casca=mc(0x6b6154),uva=mc(0x2c1830,.38),rocha=mc(0x8b8172);
     const nv=[0,1,2,3].map(i=>videira(i,1)),nm=[0,1].map(i=>videira(i,0)),vL=videiraL();await folga();
     const VI=new Tipo('videira',[[14,nv.map(q=>[[q.f,pf,1],[q.m,cepa,1],[q.c,uva]]),260],[50,nm.map(q=>[[q.f,pf],[q.m,cepa],[q.c,uva]]),1500],[430,[[[vL,pf]]]]]),CV=new Tipo('cova',[[40,[[[cova(),rocha]]],900]]);
     const OL=new Tipo('oliveira',[[36,[0,1,2].map(i=>{const q=oliveira(i,240);return[[q.f,of,1],[q.m,casca,1]];}),40],[460,[0,1,2].map(i=>{const q=oliveira(i+3,52);return[[q.f,of,1],[q.m,casca]];})]]);await folga();
@@ -75444,6 +75444,9 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
     {const q=ancia(),{u,v}=G.ANCIA,AN=new Tipo('ancia',[[600,[[[q.f,of,1],[q.m,casca,1]]]]]);AN.poe(u,G.solo(u,v)-.15,v,.4,1,1,[1,1,1]);pes.push([u,v,1.75]);}
     AR.pes(pes);for(const t of TIPOS)t.fecha();D.videiras=n;D.oliveiras=no;}
   AR.monta=()=>{if(fase)return AR.pronta;fase=1;return AR.pronta=(async()=>{const t0=performance.now();await A.monta();if(A.erro)throw new Error('sem a cidade: '+A.erro);const P=await __pacote('aurelia-arredores');await planta(P);O=await obra(P);await V8.aquece(raiz);D.ms=Math.round(performance.now()-t0);D.ok=1;})().catch(e=>{console.error('vinha de Aurelia',e);AR.erro=String(e&&e.stack||e);});};
+  /* a terra da vinha é marrom, como na prévia: o chão da ilha é cinza. Só onde ele já está nu, e só aqui */
+  {const m=V8.chaoLonge,o=m.onBeforeCompile,ck=m.customProgramCacheKey,[x,z]=mundo(-281,-25),g='float flatK=smoothstep(0.965';m.onBeforeCompile=(sh,r)=>{o(sh,r);const f=sh.fragmentShader;if(f.split(g).length!==2)throw new Error('terra da vinha: gancho');
+    sh.fragmentShader=f.replace(g,`{float tv=1.0-smoothstep(225.0,300.0,distance(vWP.xz,vec2(${x.toFixed(1)},${z.toFixed(1)})));if(tv>0.0)col=mix(col,dot(col,vec3(0.333))*vec3(2.45,1.45,0.86),pW*tv*(1.0-rW)*(0.80+0.20*n2));}\n      ${g}`);};m.customProgramCacheKey=()=>ck()+'vinha';}
   /* ================= O QUE SE LÊ ================= */
   const em=(u,v,r,t,h,x)=>{const[X,Z]=mundo(u,v);addInteract('vila',X,Z,r,t,()=>showDialogue(h,x));};
   em(G.MARCO.u,G.via(G.MARCO.u)+5.1,2.4,'Ler o marco','O Marco do Selo','Sete sulcos na pedra, um por casa. Seis estão gastos de dedo. O último foi raspado, e a raspa é mais nova que o resto.');
