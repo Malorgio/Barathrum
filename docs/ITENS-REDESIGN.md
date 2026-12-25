@@ -46,7 +46,8 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Conseguir:** o ferreiro vende um por semana, em rodízio, e a tampa de barril; quem lutava com escudo às vezes o larga, já gasto.
 - **Escudo que segurou a porta:** único, encostado por dentro na porta da igreja da Derradeira. Ninguém compra nem conserta.
 - **Testado em 24/12:** trocar, aparar, partir, salvar e carregar, save antigo, loja e o escudo na igreja. A viagem de Aurelia à Derradeira levou 24 s, com o Mac ocupado. Falta jogar uma luta de verdade.
-- **Falta:** flecha parada pelo escudo, ruído, o pavês cansar ao andar, a marca de cada um reconhecida, e a luta de Gundar, que faz a própria conta de aparo.
+- **Farda, marca e ruído** (`89lk-sinais.js`): a Loriga da Coorte à vista faz Vasco Capa-Cinza perguntar de quem é (entregar, pagar 60 cobres ou mentir, e ele lembra); capa por cima esconde, menos de perto. O ferreiro não vende mais a loriga nem o Hábito da vigília: vêm do receptador e do comerciante da névoa. O povo reage à marca do escudo, a tábua faz barulho, e o pavês cansa quem anda.
+- **Falta:** flecha parada pelo escudo, que espera inimigo que atire na `main`, e a luta de Gundar, que faz a própria conta de aparo.
 
 ## Diversos no jogo
 
@@ -76,11 +77,24 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Quem vende:** as bancas que existem hoje, em Aldermere e Salmoura, mais o receptador e o comerciante da névoa. As outras cidades ainda não têm banca.
 - **Quem larga:** um em cada quatro inimigos humanos, conforme o ofício.
 - **Testado:** os 39 usados um a um, save e volta iguais, bancas, mochila, ficha e chão, sem erro no console. **Não testado:** partida longa, equilíbrio de preço e tempo de quadro.
+- **Ofício e presente (24/12):** pregos consertam escudo de tábua e o martelo se ouve a 22 m; arame conserta malha, escama e lamelar, e corta a mão sem luva; carvão alimenta o fogo por quase o dobro da lenha; vinho de Aurelia dado a alguém é lembrado. Roteiro: `ferramentas/foto/itens/oficio.json`.
+- **Ainda sem sistema:** tala (osso quebrado), veneno de rato, antídoto, isqueiro e caixa de fogo (acender com pederneira), lenha molhada, corda e ervas por bioma.
 - **Curativo de linho e erva:** Felipe decidiu em 24/12 que fecham aos poucos. O gesto estanca e alivia a dor na hora; a mesma quantidade de vida de antes (34) volta em cerca de um minuto. Falta sentir isso numa luta de verdade.
+
+### Água
+
+24/12. Código em `src/v8/89li-agua.js`. Antes só o poço da vila antiga enchia o cantil, e sem limite.
+
+- **Vasilha:** o cantil leva três goles; cada odre, mais quatro. Cada gole pesa 0,3 kg.
+- **Água crua:** rio, canal de Ukhumar, oásis e lagoa. Uma em cada quatro faz mal; no charco, uma em cada duas. Misturada à limpa, estraga tudo.
+- **Água limpa:** poço da vila antiga e poço de Derradeira, taverna e feira. Junto do fogo, "Ferver a água" limpa a crua; com a caneca, na metade do tempo.
+- **Sal:** o mar não se bebe.
+- **Testado em 24/12:** encher no rio e no poço de Derradeira, ferver, beber (50 de 200 goles crus fizeram mal), peso, limite, bancas, guardar e voltar, sem erro no console. **Não testado:** charco, mar, oásis e partida longa. Fotos: `previas/itens/no-jogo/agua-*.jpg`; roteiro: `ferramentas/foto/itens/agua.json`.
+- **Nas cidades** (`89lj-fontes.js`): Aurelia, Ferrugal, Hrafnvik e Vila do Nevoeiro já tinham água construída, sem uso. Agora enche-se no chafariz de Ferrugal, em quatro bicas e no poço do pátio de Aurelia, no poço do largo do Nevoeiro e no canal do degelo de Hrafnvik, que esfria. Salmoura fica sobre água salgada: ganhou dois tonéis de chuva no mercado, com oito goles, que só voltam a encher quando chove. A Fonte dos Selos, em Aurelia, continua seca por ordem de Felipe. O poço do claustro não se usa: o claustro é fechado.
+- **Na serra branca** (`89ll-gelo.js`): a céu aberto e longe do fogo, a água gela em três horas e pode rachar um odre cheio; com capa de pele não gela. O fogo descongela e derrete neve, dois goles com a caneca e um sem ela. Correndo, a caneca bate no cinto.
 
 | Falta | Por quê |
 |---|---|
-| Água em odre, água de rio, caneca de estanho | pedem recipiente que esvazia e volta a encher |
 | Tala de madeira | o corpo ainda não quebra osso |
 | Antídoto amargo | o jogador ainda não é envenenado; o remédio atual cobre as doenças |
 | Veneno de rato, vinho de Aurelia | só servem com gente que lembra e aceita presente |

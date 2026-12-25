@@ -1,18 +1,19 @@
 <style>
 /* ABERTURA: a introdução (src/telas/intro.js) toca enquanto o jogo monta e termina no lago, que segue em laço atrás do título e da criação.
-   Os vídeos são arquivos à parte (dados/intro.mp4 e dados/lago.mp4), com o logo já dentro. Sem vídeo, fica a foto. Sem barra, sem número. */
+   Os vídeos são arquivos à parte (dados/intro.mp4 e dados/lago.mp4), sem o logo, que é desenhado por cima (src/telas/logo.js). Sem vídeo, fica a foto. Sem barra, sem número. */
 #cg{position:fixed;inset:0;z-index:90;background:#000;overflow:hidden;transition:opacity 1.4s;cursor:none}#cg.some{opacity:0;pointer-events:none}#cg.ja{transition:none}
 #cg .q>*{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:50% 20%;opacity:0}
 #cg.toca .in{opacity:1}#cg .la,#cg .ft{transition:opacity .5s linear}#cg.lago .la,#cg.lago .ft{opacity:1}#cg.corta .la,#cg.corta .ft{transition:none}
 #cg.fundo{z-index:1;pointer-events:none;cursor:default}
-/* Comandos, Configurações, Quem fez e a criação escrevem onde o logo fica: ali entra o mesmo céu, sem ele, e tudo escurece */
-#cg .q .lp{transition:opacity .45s;-webkit-mask:linear-gradient(#000 38%,transparent 47%);mask:linear-gradient(#000 38%,transparent 47%)}body.v8sub #cg.fundo .lp,body.v8cria #cg.fundo .lp{opacity:1}
+/* Comandos, Configurações, Quem fez e a criação escrevem onde o logo fica: ele sai, e tudo escurece */
+#cg .q .lg{inset:auto;opacity:1;transition:opacity .45s}body.v8sub #cg.fundo .lg,body.v8cria #cg.fundo .lg{opacity:0}
 #cg .nt{position:absolute;inset:0;background:#04060a;opacity:0;transition:opacity .5s}body.v8sub #cg.fundo .nt{opacity:.62}body.v8cria #cg.fundo .nt{opacity:.30}
 #cg p{position:absolute;left:7vw;bottom:9vh;max-width:60vw;margin:0;font:400 2.4vh/1.4 Alegreya,serif;color:#e6ddcb;text-shadow:0 .2vh 1vh #000;opacity:0}
 #cgPedra{position:fixed;inset:0;width:100vw;height:100vh;z-index:95;pointer-events:none;visibility:hidden}
 </style>
-<div id="cg" role="status" aria-label="Carregando"><div class="q"><video class="in" src="@DADOS@intro.mp4" muted playsinline disablepictureinpicture preload="auto"></video><img class="ft" src="{{lago}}" alt=""><video class="la" src="@DADOS@lago.mp4" muted loop playsinline disablepictureinpicture preload="auto"></video><img class="lp" src="{{lago-limpo}}" alt=""></div><div class="nt"></div><p></p></div><canvas id="cgPedra" width="384" height="240" aria-hidden="true"></canvas>
+<div id="cg" role="status" aria-label="Carregando"><div class="q"><video class="in" src="@DADOS@intro.mp4" muted playsinline disablepictureinpicture preload="auto"></video><img class="ft" src="{{lago}}" alt=""><video class="la" src="@DADOS@lago.mp4" muted loop playsinline disablepictureinpicture preload="auto"></video><canvas class="lg" role="img" aria-label="Barathrum"></canvas></div><div class="nt"></div><p></p></div><canvas id="cgPedra" width="384" height="240" aria-hidden="true"></canvas>
 <script>
+/*@LOGO@*/
 /*@INTRO@*/
 INTRO.dados='@DADOS@';INTRO.nasceu=INTRO.comeca();
 </script>

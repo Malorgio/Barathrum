@@ -2,7 +2,7 @@
 
 Pedido de Felipe, 23/12/2026: a vila antiga não sai do jogo; vira encontro de rotas comerciais em outro ponto da ilha, com layout relido e menos procedural. No lugar da catedral, um mosteiro dos monges de Cuthbert, ordem de escribas, com biblioteca.
 
-**Está no jogo desde 23/12/2026:** o exterior da vila e do mosteiro, com relevo, chão, estradas, colisão, luz de noite e tela de chegada ([fotos do jogo](../previas/nevoeiro-mosteiro/no-jogo/)). Faltam interiores, gente e livros legíveis. Ver "No jogo".
+**Está no jogo desde 23/12/2026:** o exterior da vila e do mosteiro, com relevo, chão, estradas, colisão, luz de noite e tela de chegada ([fotos do jogo](../previas/nevoeiro-mosteiro/no-jogo/)). Interiores e livros em 23/12; onze moradores, som, placas e ponto no mapa em 24/12, ainda por testar no jogo. Prova dos postos e caminhos: `python3 ferramentas/nevoeiro-prova-gente.py`. Ver "No jogo".
 
 ## O lugar
 
@@ -246,7 +246,7 @@ São uma ou duas medidas por caso e a velocidade do Mac variou entre elas: em Au
 | Hrafnvik | 11307 ms, Mac lento | 108 chamadas, 29 ms; idem |
 | Derradeira | 937 ms, Mac lento | já sobe em partes (`aquece` próprio); 18 chamadas, 69 ms |
 
-**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); gente e rotinas; ponto no mapa da província e placas; som.
+**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); ver no jogo os onze moradores, as placas e o som, feitos em 24/12.
 
 Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.
 

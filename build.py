@@ -22,7 +22,7 @@ b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 # Os dados pesados ficam fora do HTML, em mac/app/dados/*.js: <script src> abre em file://, no app e no navegador.
 # Os que o jogo usa sempre entram antes dele; os de cidade, só quando alguém chega perto (__pacote, em carga.html).
 dados = {}
-dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '",ILHA_PLT="' + b64('assets/ilha-plantas.bin') + '",ILHA_TRILHAS=' + open('assets/ilha/trilhas.json', encoding='utf-8').read().strip() + ';\n'
+dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '",ILHA_PLT="' + b64('assets/ilha-plantas.bin') + '",ILHA_TRILHAS=' + open('assets/ilha/trilhas.json', encoding='utf-8').read().strip() + ',ILHA_LAGOA=' + open('assets/lagoa/lagoa.json', encoding='utf-8').read().strip() + ';\n'
 dados['corpos'] = 'const V8_ROUPA="' + b64('assets/roupa.bin') + '";\nconst V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ',V8_PELE=' + json.dumps({p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + b64(p) for p in sorted(glob.glob('assets/gente/*.jpg'))}) + ';\n'
 m = re.search(r'<script>(window\.__V6_AUDIO=.*?)</script>\s*', html, re.S)
 dados['sons'] = m.group(1).strip().rstrip(';') + ';\nObject.assign(window.__V6_AUDIO,' + json.dumps(snd) + ');\n'
@@ -58,15 +58,19 @@ dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})
 dados['ferrugal-fotos'] = pacote('ferrugal-fotos', _f)
 dados['nevoeiro'] = pacote('nevoeiro', arquivos('assets/nevoeiro-nova'))
 if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermere', arquivos('assets/aldermere-nova'))  # em montagem, só com ?aldermere=nova
+if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # em montagem, só com ?lagoa=nova
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))
 dados['vazios'] = pacote('vazios', arquivos('assets/vazios'))
 dados['guardas'] = pacote('guardas', arquivos('assets/guardas'))
+dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
+dados['emboscada'] = pacote('emboscada', arquivos('assets/emboscada'))
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
-dados['intro'] = 'window.__INTRO=' + json.dumps({p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))}) + ';\n'
+dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
+    'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'
 inline = '<script>window.__DADOS=' + json.dumps(sempre) + '</script>\n'
 inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'
@@ -74,6 +78,7 @@ html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)
 html = html[:m.start()] + inline + html[m.end():]
 carga = re.sub(r'\{\{([\w-]+)\}\}', lambda k: jpg('assets/telas/' + k.group(1) + '.jpg'), open('src/telas/carga.html', encoding='utf8').read())
+carga = carga.replace('/*@LOGO@*/', open('src/telas/logo.js', encoding='utf8').read())
 carga = carga.replace('/*@INTRO@*/', open('src/telas/intro.js', encoding='utf8').read())
 html = html.replace('<body>', '<body>\n' + carga, 1)
 os.makedirs('mac/app/dados', exist_ok=True)

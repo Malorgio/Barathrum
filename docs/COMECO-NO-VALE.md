@@ -9,6 +9,8 @@
 > - A trilha sai da praia e chega à Vila do Nevoeiro, nunca à vila antiga.
 > - Conferir o ponto proposto abaixo (x −3690, z 660) contra essa exigência: ele está abaixo do mosteiro, mas a uns 400 m do Charco dos Vazios, que entrou no jogo em 24/12 (x −3980, z 930, `16p-charco.js`). Lago, brejo e charco precisam ler como um lugar só.
 >
+> - **Lugar aprovado por Felipe em 24/12, em prévia:** `previas/vale-da-lagoa/`. O lago fica no ponto abaixo e o charco escorre até ele por uma vala natural, em riacho e poças. A estrada do sal passa entre os dois.
+>
 > **Textos da missão a reescrever**
 >
 > | Onde | O que diz hoje | Por que não serve |
@@ -19,6 +21,20 @@
 > | Boatos do povo (no jogo) | "Você é o que a benzedeira foi ver na lagoa?"; "O que veio da lagoa passou pela névoa…"; "O da lagoa anda com dois corpos" | a lagoa deixa de ser vizinha de Aldermere |
 > | Otávio, de Salmoura (no jogo) | "O canal velho sai na sua lagoa" | o barco agora para no rio da vila |
 > | `ROTEIRO.md` | Prólogo, "Este ano", "A lagoa da abertura", a estrada do sul | mesma mudança de lugar |
+>
+> **Falas novas, em proposta (24/12, à espera do sim de Felipe; o jogo ainda diz as antigas)**
+>
+> | Quem | Proposta |
+> |---|---|
+> | Benzedeira, conversa e pedido de erva | "Vieste do vale, da água do Nevoeiro. Amarrado e vivo. Isso não acontece." |
+> | Boato do povo de Aldermere | "Você é o que a lagoa do Nevoeiro devolveu? A benzedeira desceu lá para ver. Voltou calada." |
+> | Conversa do povo | "O que saiu da água lá no vale passou pela névoa e voltou com a roupa. Ninguém volta com a roupa." |
+> | Boato de quem fez coisa feia | "O da lagoa anda com dois corpos. O dele e o outro." (fica: não diz onde a lagoa está) |
+> | Otávio, de Salmoura | "O canal velho sai no rio do Nevoeiro, logo abaixo da sua lagoa. Já sabia, não sabia?" (conferir o rio antes de gravar) |
+> | Seu Tomé, no largo: chegada | "Subiu, então. Deixei o lume aceso lá embaixo e vim na frente. Eu sempre chego antes." |
+> | Seu Tomé: onde estou? | "Vila do Nevoeiro. Lá embaixo é a Lagoa da Revelação; o nome quem deu foi o padre. Do outro lado da estrada do sal é o charco. Lá você não entra sozinho." |
+> | Seu Tomé: quem é você? | "Tomé. Tomo conta de um poço em Aldermere, longe daqui. Todo ano eu desço nesta noite. Alguém tem de acender o fogo." |
+> | Seu Tomé: e agora? | "Aldermere é a vila dos sinos. Dá umas horas a pé, pela estrada. Se quiser, eu levo. Se não quiser, a estrada é a mesma." |
 >
 > **Como está o jogo até lá:** Novo jogo passa pela criação e começa na praça de Aldermere, ao amanhecer, com o que a classe traz. É provisório: a Vila do Nevoeiro ainda não tem gente nem missão. Não há cena, narração nem dicas automáticas; as dicas de comando voltam a pedido, em Configurações.
 >
