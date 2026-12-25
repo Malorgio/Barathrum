@@ -1,8 +1,8 @@
 /* ---------- V8.16r — LAGOA DA REVELAÇÃO: O CHÃO E A ÁGUA ----------
    O lago recriado para a abertura, aos pés da Vila do Nevoeiro, e o vale por onde o Charco dos Vazios escorre até ele.
    Relevo e linhas vêm de assets/lagoa (assados por ferramentas/lagoa a partir das prévias aprovadas em 24/12/2026). O charco é de 16p e não muda.
-   Só com ?lagoa=nova, até Felipe ver no jogo. Local (x,z) = mapa (-3690 - z, 660 + x); altura sobre a água do lago, em 21. */
-if(/[?&]lagoa=nova/.test(location.search)){
+   No jogo desde 25/12/2026 (sim de Felipe); ?lagoa=nao abre sem ela, para comparar. Local (x,z) = mapa (-3690 - z, 660 + x); altura sobre a água do lago, em 21. */
+if(!/[?&]lagoa=nao/.test(location.search)){
   const {ss,mix,clamp,noise}=V8,hyp=Math.hypot,I=V8.ilha,D=ILHA_LAGOA,LX=-3690,LZ=660,LY=21,{x0,z0,st,nx,nz}=D,n=nx*nz;
   const H=new Int16Array(n),W=new Uint8Array(n);{const s=atob(D.b);let a=0;for(let k=0;k<n;k++){a=(a+(s.charCodeAt(k)|s.charCodeAt(n+k)<<8))<<16>>16;H[k]=a;W[k]=s.charCodeAt(2*n+k);}}
   const le=(A,x,z)=>{const u=clamp((x-x0)/st,0,nx-1.001),v=clamp((z-z0)/st,0,nz-1.001),i=u|0,j=v|0,f=u-i,g=v-j,k=j*nx+i;return(A[k]*(1-f)+A[k+1]*f)*(1-g)+(A[k+nx]*(1-f)+A[k+nx+1]*f)*g;};
@@ -35,7 +35,7 @@ if(/[?&]lagoa=nova/.test(location.search)){
   const _ph=pisoH;pisoH=function(X,Z){const x=Z-LZ,z=LX-X;if(den(x,z)&&z<16&&le(W,x,z)>127&&groundH(X,Z)<LY-1.62)return LY-1.62;return _ph(X,Z);};
   /* nada nasce na água, na trilha, na praia nem na ruína; em volta das poças a mata é rala */
   const limpo=(X,Z,m)=>{const x=Z-LZ,z=LX-X;if(!den(x,z))return false;if(le(W,x,z)>90&&groundH(X,Z)<LY+1.3)return true;if(molhado(x,z)<1.25+m*.06)return true;const g=rio(x,z);if(g&&g[0]<2.5+m)return true;const t=trilha(x,z);if(t&&t[0]<t[2]+m)return true;return z>-14&&z<14&&Math.abs(x)<24||hyp(x-D.linhas.prom.x,z-D.linhas.prom.z)<17;};
-  {const c=I.cidade,s=V8.semCapim;I.cidade=(X,Z)=>limpo(X,Z,2.5)||!!(c&&c(X,Z));V8.semCapim=(X,Z)=>{const x=Z-LZ,z=LX-X;if(den(x,z)){if(le(W,x,z)>90&&groundH(X,Z)<LY+1.3||molhado(x,z)<1.05)return true;const g=rio(x,z);if(g&&g[0]<3.4)return true;const t=trilha(x,z);if(t&&t[0]<t[2])return true;}return!!(s&&s(X,Z));};}
+  {const c=I.cidade,s=V8.semCapim;I.cidade=(X,Z)=>limpo(X,Z,2.5)||!!(c&&c(X,Z));V8.semCapim=(X,Z)=>{if(hyp(Z-LZ-26.24,LX-X+79.64)<1.7)return true;/* a fogueira da ruína */const x=Z-LZ,z=LX-X;if(den(x,z)){if(le(W,x,z)>90&&groundH(X,Z)<LY+1.3||molhado(x,z)<1.05)return true;const g=rio(x,z);if(g&&g[0]<3.4)return true;const t=trilha(x,z);if(t&&t[0]<t[2])return true;}return!!(s&&s(X,Z));};}
   {const l=I.livre,b=I.bosque,p=I.pele;I.livre=(X,Z)=>!limpo(X,Z,1.2)&&l(X,Z);I.bosque=(X,Z)=>{if(limpo(X,Z,3))return 0;const x=Z-LZ,z=LX-X,v=b(X,Z);if(!den(x,z))return v;const g=rio(x,z);return g&&g[0]<22&&noise(x*.11,z*.11)<.62?0:v;};
    I.pele=(Q,X,Z)=>{const r=p(Q,X,Z)||Q,x=Z-LZ,z=LX-X;if(den(x,z)){const t=trilha(x,z);let k=t?ss(t[2]+1,t[2]-.4,t[0]+(noise(X*.6,Z*.6)-.5)*.9):0;if(k>0){r.t=Math.max(r.t,k*.95);r.g*=1-k;}k=Math.max(ss(1.22,1,molhado(x,z)),le(W,x,z)/255*ss(1.5,.7,groundH(X,Z)-LY));if(k>0)r.g*=1-k;}return r;};
    const c=I.cinza;if(c)I.cinza=(X,Z)=>{const x=Z-LZ,z=LX-X;return den(x,z)?Math.max(c(X,Z),1.9*le(W,x,z)/255*ss(2.0,1.0,groundH(X,Z)-LY)):c(X,Z);};}

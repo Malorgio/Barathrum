@@ -11,6 +11,8 @@
 >
 > - **Lugar aprovado por Felipe em 24/12, em prévia:** `previas/vale-da-lagoa/`. O lago fica no ponto abaixo e o charco escorre até ele por uma vala natural, em riacho e poças. A estrada do sal passa entre os dois.
 >
+> - **A lagoa está no jogo normal desde 25/12, com o sim de Felipe:** lago, charco, píer, barco e ruína, para visitar. Novo jogo ainda não começa nela.
+>
 > **Textos da missão a reescrever**
 >
 > | Onde | O que diz hoje | Por que não serve |
