@@ -2100,11 +2100,11 @@ function secondaryBonfire(x,z,name){
 
 /* ---- raridade, durabilidade, loot, progressão ---- */
 const RARITY={
-  comum:{name:'Comum',color:'#b7ab90',mul:1},
-  incomum:{name:'Incomum',color:'#7d9b6a',mul:1.12},
-  raro:{name:'Raro',color:'#6a86a8',mul:1.28},
-  epico:{name:'Épico',color:'#8a6aa8',mul:1.5},
-  lendario:{name:'Lendário',color:'#c8a24a',mul:1.85}};
+  comum:{name:'Comum',color:'#c9bfa6',mul:1},
+  incomum:{name:'Incomum',color:'#5fae74',mul:1.12},
+  raro:{name:'Raro',color:'#6d9be8',mul:1.28},
+  epico:{name:'Épico',color:'#e08a34',mul:1.5},
+  lendario:{name:'Único',color:'#d0263c',mul:1.85}};
 Object.assign(ARMORS,{
   mantoPele:{name:'Manto de pele',prot:0.14,atk:1.04,move:1.02,roll:1.05,stam:0.95,warm:0.95,weight:'leve',a:0x6a5138,c:0x4a3826,metal:0.02,scale:1.02,rarity:'incomum',desc:'Calor alto, corpo leve. Cheiro de caça e fumaça.'},
   couroRef:{name:'Couro reforçado',prot:0.3,atk:0.94,move:0.97,roll:0.95,stam:1.08,warm:0.4,weight:'médio',a:0x4c3626,c:0x2c2016,metal:0.2,scale:1.04,rarity:'raro',desc:'Couro fervido com placas de osso. Trabalho de caçador.'},
@@ -4604,7 +4604,7 @@ const svArr=v=>Array.isArray(v)?v:[];
 function saveGame(){
   if(SAVE_DISABLED||!started||player.dead||capturing||transitioning||player.hp<=0)return false;
   try{
-    const data={v:1,at:Date.now(),lume:1,queda:typeof V8!=='undefined'&&V8.lume&&V8.lume.queda||null,
+    const data={v:1,at:Date.now(),lume:1,queda:typeof V8!=='undefined'&&V8.lume&&V8.lume.queda||null,achados:typeof V8!=='undefined'&&V8.achados?V8.achados.guarda():[],
       player:{zone:player.zone,x:+player.pos.x.toFixed(2),z:+player.pos.z.toFixed(2),
         yaw:player.yaw,camYaw,camPitch,
         hp:player.hp,maxHp:player.maxHp,st:player.st,maxSt:player.maxSt,
@@ -5235,7 +5235,7 @@ renderEquip=function(){
     '<br><br>Arraste para reorganizar.<br>Clique duplo equipa/usa.<br>Toque seleciona, toque na casa move.'+
     '<br><br><span style="color:#b7ab90">Comum</span> · <span style="color:#7d9b6a">Incomum</span> · '+
     '<span style="color:#6a86a8">Raro</span> · <span style="color:#8a6aa8">Épico</span> · '+
-    '<span style="color:#c8a24a">Lendário</span></div></div>';
+    '<span style="color:#d0263c">Único</span></div></div>';
   const nearFire=BONFIRES.some(b=>player.zone==='vila'&&Math.hypot(player.pos.x-b.x,player.pos.z-b.z)<5);
   const nearForge=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<9;
   if(nearFire){
@@ -6224,7 +6224,7 @@ function frame(){
       const acc=1-Math.exp(-dt*((terr.mud&&weather.cur.rainAmt>0.15)?2.6:(md.mag>0.1?7.5:10))); // escorrega: demora a parar
       player.vel.x+=(md.x*speed-player.vel.x)*acc;
       player.vel.z+=(md.z*speed-player.vel.z)*acc;
-      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*5*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
+      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*(((lockTarget&&!lockTarget.dead)||(window.__v8&&window.__v8.perigo>0))?3.33:1.67)/* 30 s em luta, 1 min fora dela */*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
       if(md.mag>0.1){const target=Math.atan2(md.x,md.z);
         let d=target-player.yaw;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
         player.yaw+=d*Math.min(1,dt*11);player.walkPh+=dt*speed*2.85;}
