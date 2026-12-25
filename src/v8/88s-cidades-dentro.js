@@ -15,23 +15,24 @@
       let fh,sh;if(c.ih){fh=(c.du!==0?c.ih[0]:c.ih[1])-.2;sh=(c.du!==0?c.ih[1]:c.ih[0])-.2;}
       else if(c.hu!==undefined){fh=(c.du!==0?c.hu:c.hv)-.3;sh=(c.du!==0?c.hv:c.hu)-.3;}else{fh=c.d/2-.3;sh=c.w/2-.3;}
       const y0=pisoH(cx,cz),W=(a,b)=>[cx+rx*a+fx*b,cz+rz*a+fz*b],M=(a,y,b,r=0)=>{const[x,z]=W(a,b);return new THREE.Matrix4().makeRotationY(ry+r).setPosition(x,y0+y,z);},B=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
-      const col=[];
+      const col=[],MB=V8.mobilia&&V8.mobilia[fl]&&V8.mobilia[fl](c,{cx,cz,ry,y0,sh,fh});if(MB)col.push(...MB.col);/* mobília própria da cidade (88r2) */
+      let ma,mb,ca,cb,ba,bb;if(!MB){
       /* cama no canto do fundo, à esquerda de quem entra */
-      const ca=-sh+.62,cb=-fh+1.08;L.d.push([B(1.1,.42,2.05),M(ca,.21,cb),.8]);L.p.push([B(1.0,.12,1.55),M(ca,.48,cb+.2),1],[B(.8,.14,.35),M(ca,.5,cb-.78),1.2]);col.push([ca,cb,.55,1.02]);
+      ca=-sh+.62;cb=-fh+1.08;L.d.push([B(1.1,.42,2.05),M(ca,.21,cb),.8]);L.p.push([B(1.0,.12,1.55),M(ca,.48,cb+.2),1],[B(.8,.14,.35),M(ca,.5,cb-.78),1.2]);col.push([ca,cb,.55,1.02]);
       /* mesa e banco, do lado direito */
-      const ma=Math.min(sh*.42,sh-1.1),mb=-fh*.08;L.m.push([B(1.4,.08,.8),M(ma,.76,mb),.9]);for(const s of[-1,1])for(const t of[-1,1])L.m.push([B(.08,.72,.08),M(ma+s*.6,.36,mb+t*.32),.8]);
+      ma=Math.min(sh*.42,sh-1.1);mb=-fh*.08;L.m.push([B(1.4,.08,.8),M(ma,.76,mb),.9]);for(const s of[-1,1])for(const t of[-1,1])L.m.push([B(.08,.72,.08),M(ma+s*.6,.36,mb+t*.32),.8]);
       L.d.push([B(1.0,.08,.3),M(ma,.44,mb+.72),.8],[B(.08,.42,.26),M(ma-.42,.21,mb+.72),.8],[B(.08,.42,.26),M(ma+.42,.21,mb+.72),.8]);col.push([ma,mb+.18,.72,.62]);
       L.b.push([new THREE.CylinderGeometry(.1,.08,.12,10),M(ma-.3,.86,mb),1],[new THREE.CylinderGeometry(.06,.07,.22,8),M(ma+.25,.91,mb-.1),1.1]);
       /* baú no canto do fundo, à direita; prateleira na parede do fundo */
-      const ba=sh-.5,bb=-fh+.38;L.d.push([B(.9,.52,.55),M(ba,.26,bb),.7],[B(.94,.08,.59),M(ba,.55,bb),.9]);col.push([ba,bb,.47,.3]);
-      L.m.push([B(1.5,.05,.28),M(.2,1.5,-fh+.16),.9]);for(let k=0;k<4;k++)L.b.push([new THREE.CylinderGeometry(.08,.07,.18+k%2*.08,9),M(-.35+k*.36,1.62+k%2*.04,-fh+.16),1-.1*k]);
+      ba=sh-.5;bb=-fh+.38;L.d.push([B(.9,.52,.55),M(ba,.26,bb),.7],[B(.94,.08,.59),M(ba,.55,bb),.9]);col.push([ba,bb,.47,.3]);
+      L.m.push([B(1.5,.05,.28),M(.2,1.5,-fh+.16),.9]);for(let k=0;k<4;k++)L.b.push([new THREE.CylinderGeometry(.08,.07,.18+k%2*.08,9),M(-.35+k*.36,1.62+k%2*.04,-fh+.16),1-.1*k]);}
       /* a porta: tábuas numa dobradiça no lado esquerdo do vão; abre para dentro */
       const pg={fer:.65,sel:.75,der:.7,ukh:.8}[fl],bw=fh+(fl==='der'?.1:.15),porta=new THREE.Group();{const[hx,hz]=W(-pg,bw);porta.position.set(hx,y0+.02,hz);porta.rotation.y=ry;
         const f=new THREE.Mesh(new THREE.BoxGeometry(2*pg-.04,2.05,.06),woodD);f.position.set(pg,1.03,0);porta.add(f);
         for(const y of[.45,1.65]){const m=new THREE.Mesh(new THREE.BoxGeometry(2*pg-.2,.06,.02),ferroM);m.position.set(pg,y,-.04);porta.add(m);}
         porta.traverse(m=>{m.userData.keep=true;m.castShadow=true;});scene.add(porta);}
       const q={c,fl,cx,cz,fx,fz,rx,rz,ry,fh,sh,y0,col,R2:(fh+sh+1)**2,W,gente:[],pg,bw,porta,an:0,aberta:true,
-        lugar:[[ma,mb+.72,Math.PI],[ca+.15,cb+1.35,Math.PI/2],[ba-.3,bb+.95,Math.PI*.75]]};
+        lugar:MB?MB.lugar:[[ma,mb+.72,Math.PI],[ca+.15,cb+1.35,Math.PI/2],[ba-.3,bb+.95,Math.PI*.75]]};
       for(const v of villagers)if(v[fl]&&v.home&&hyp(v.home.x-c.porta.x,v.home.z-c.porta.z)<.5)q.gente.push(v);
       Q.push(q);
       /* de dentro, à noite: destranca e sai */

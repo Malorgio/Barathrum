@@ -33,7 +33,7 @@ Imóvel na névoa, passo pesado, baixa e escuta, pisão (aviso de 1,24 s, desce 
 
 ## No jogo
 
-Só na branch, e **desligado no jogo normal**. Felipe aprovou a luta em 25/12; ligar e levar à `main` espera outro sim. Para ver: `index.html?nevoa&cena=-592,-745,3.6&auto&hora=11` (com `cena` nada é salvo). Para ligar de vez, tirar a condição de `src/v8/16t-baixada.js`.
+Ligado no jogo normal em 25/12, com o sim de Felipe. Para ver: `index.html?cena=-592,-745,3.6&auto&hora=11` (com `cena` nada é salvo).
 
 - **Lugar:** baixada a 970 m de Aldermere e a 72 m da estrada de Ferrugal. Sino de aviso num esteio, carroça, marco e cerca caída. A névoa ali não sai.
 - **Escuta:** correr, rolar e golpear dizem onde você está; devagar ou parado, você some. Ele pisa onde ouviu por último. Sem som, fica imóvel 40 s e recomeça a andar.

@@ -151,6 +151,8 @@
       const want=cand.slice(0,POOL).map(c=>c[0]);
       /* a vaga com sombra segue o fogo de chão mais perto, não o primeiro que chegou */
       const sB=want.find(s=>s.userData.sombra);
+      /* sem fogo de chão, a vaga da sombra fica vazia e sobram cinco: pedir seis deixava de fora quem chegasse por último, mesmo a luz mais perto */
+      if(!sB&&want.length===POOL)want.pop();
       for(const p of pool)if(p.src&&(!want.includes(p.src)||p===pool[0]&&p.src!==sB))p.out=true;else p.out=false;
       /* a primeira luz é a única que projeta sombra: fica guardada para fogo de chão */
       for(const s of want)if(!pool.some(p=>p.src===s)){const f=s===sB?(pool[0].src?null:pool[0]):pool.find(p=>!p.src&&!p.sombra);if(f){f.src=s;f.k=0;f.out=false;}}}

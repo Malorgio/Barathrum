@@ -2,7 +2,7 @@
    Ficha em docs/INIMIGOS-COMBATE.md, seção 7; estudo em previas/inimigos/nevoa/LEIA.md. O corpo sai da prévia aprovada (88yh); o lugar é 16t e 88yi.
    Ele não vê. Correr, rolar e golpear dizem onde o jogador está; parado, o jogador some para ele. Pisa onde ouviu por último.
    O sino o trava, o fogo o faz recuar, e só o tornozelo está à altura da espada: três cortados e ele cai. Raro: morto, não volta.
-   Existe só com ?nevoa no endereço, até Felipe aprovar a luta (condição em 16t). */
+   Ligado no jogo normal em 25/12, com o sim de Felipe. */
 if(V8.baixada){
   const G=V8.nevoa,P0=V8.baixada,{V,mix,clamp,ss}=V8.gundar,{MOV,PE,NP,FA,DU,mk,li,passo,poseN,tam}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',N='O que Anda na Névoa';
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),hoje=()=>gameDay||1,frac=x=>x-Math.floor(x),PARA=mk({});

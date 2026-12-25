@@ -33,7 +33,7 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 
 - **Congelamento de Ferrugal e Aurelia** (`fb54404`): o quadro em que a cidade aparece caiu de 638 para até 143 ms em Aurelia e de 1567 para cerca de 300 em Ferrugal, em uma ou duas medidas. Na versão junta, em 25/12, as duas aparecem inteiras e sem erro (`ferramentas/foto/cidades/pronta.json`); as fotos de antes e depois batem, segundo a conversa do conserto. Entrando direto por `?cena=`, a cidade leva uns 18 s para surgir; em viagem, a tela de passagem cobre.
 - **Lagoa nova:** em montagem, só com `?lagoa=nova`. Desligada no jogo normal até Felipe ver.
-- **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele. Prévia de **O que Anda na Névoa** feita em 25/12, em `previas/inimigos/nevoa/`: prévia aprovada por Felipe em 25/12; luta no jogo feita, só na branch `inimigos/estudo` e desligada no jogo normal (abre com `?nevoa`); luta aprovada por Felipe em 25/12, falta o sim dele para ligar e levar à `main`.
+- **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele. Prévia de **O que Anda na Névoa** feita em 25/12, em `previas/inimigos/nevoa/`: prévia aprovada por Felipe em 25/12; luta aprovada e ligada no jogo normal em 25/12, com o sim dele, numa baixada a 970 m de Aldermere (-600, -760).
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
 
@@ -96,7 +96,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Masmorras | nada agora; a próxima é a prévia 3D da cripta | `MASMORRAS.md`, `previas/masmorras/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
-| Derradeira | nada: a fase 3 foi aprovada (automática) e a cidade está no jogo; a fase 4 é a próxima | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
+| Derradeira | nada: fase 4 em curso desde 25/12. Seis casas com móveis próprios no jogo; faltam a estalagem por dentro, o padre e a noite de portão fechado | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; prévias do canal e da rampa de carroça, já decididos; sons | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
@@ -113,7 +113,7 @@ O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mund
 | – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 98% | o Felipe ouvir os sons |
 | – Ukhumar | | 65% | interiores, noite |
-| – Derradeira | | 60% | fase 4 |
+| – Derradeira | | 65% | estalagem por dentro, padre, noite de portão fechado |
 | – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
 | – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada e aberta no jogo em teste, na `main`, com `?aldermere=nova`; faltam cripta, casa da viúva, percurso e FPS, que ainda abre a vila antiga |
