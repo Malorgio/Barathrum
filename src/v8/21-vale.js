@@ -60,16 +60,16 @@
   /* ---- material: triplanar, sem esticar textura em parede ---- */
   const capim=new THREE.TextureLoader().load(V8_TEX['aerial_grass_rock_diff']);capim.wrapS=capim.wrapT=THREE.RepeatWrapping;capim.colorSpace=THREE.SRGBColorSpace;capim.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   const chaoM=new THREE.MeshLambertMaterial({fog:false});chaoM.customProgramCacheKey=()=>'v8vale';
-  chaoM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,{salJ:V8.salJ=V8.salJ||{value:0},hraJ:V8.hraJ=V8.hraJ||{value:0},jan:V8.janela,uHor:V8.aerial.hor,uAk:V8.aerial.k,tRoc:{value:TX.rockD},tCap:{value:capim},tMat:{value:TX.gD}});
-    sh.vertexShader='attribute vec4 aMix;attribute vec3 aCor;attribute float aBorda;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+sh.vertexShader
-      .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vCor=aCor;vBorda=aBorda;vWp=position;vWn=normal;')
+  chaoM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,V8.serraNova?V8.serraU:{},{salJ:V8.salJ=V8.salJ||{value:0},hraJ:V8.hraJ=V8.hraJ||{value:0},jan:V8.janela,janC:V8.janCel.tx,uHor:V8.aerial.hor,uAk:V8.aerial.k,tRoc:{value:TX.rockD},tCap:{value:capim},tMat:{value:TX.gD}});
+    sh.vertexShader=(V8.serraNova?'attribute float aDel;':'')+'attribute vec4 aMix;attribute vec3 aCor;attribute float aBorda;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+sh.vertexShader
+      .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vCor=aCor;vBorda=aBorda;'+(V8.serraNova?'transformed.y+=aDel*smoothstep(230.0,390.0,distance(position.xz,cameraPosition.xz));':'')+'vWp=transformed;vWn=normal;')
       .replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);');
-    sh.fragmentShader='uniform float salJ,hraJ;uniform vec4 jan;uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
+    sh.fragmentShader=(V8.serraNova?'uniform sampler2D tPele,tVeio;uniform float serOk;':'')+'uniform float salJ,hraJ;uniform vec4 jan;uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat,janC;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
       'vec3 tri(sampler2D s,vec3 p,vec3 w){return texture2D(s,p.zy).rgb*w.x+texture2D(s,p.xz).rgb*w.y+texture2D(s,p.xy).rgb*w.z;}\n'+sh.fragmentShader
       .replace('#include <map_fragment>',`
         if(salJ>.5&&vWp.x>-509.6&&vWp.x<-190.4&&vWp.z<2379.6&&(vWp.z>2198.4||vWp.x<-404.4&&vWp.z>2157.4))discard;/* sob Salmoura o lodo é o da própria obra */
         if(hraJ>.5){vec2 q=vWp.xz-vec2(1640.,-3100.),h=vec2(q.x+q.y,q.y-q.x)*.70710678;if(h.x>-155.&&h.x<259.&&h.y>-191.&&h.y<23.)discard;}/* sob Hrafnvik, idem */
-        if(vWp.x>jan.x&&vWp.x<jan.z&&vWp.z>jan.y&&vWp.z<jan.w)discard;/* onde o chão de perto já está montado (estrada de Ferrugal), esta malha cede */
+        ${V8.JANELA}/* onde o chão de perto já está montado (estrada de Ferrugal), esta malha cede */
         vec3 n=normalize(vWn),bw=pow(abs(n),vec3(4.0));bw/=dot(bw,vec3(1.0));
         float mac=texture2D(tCap,vWp.xz/520.0).g*1.6+0.35;            /* mancha grande: quebra a repetição */
         vec3 roc=tri(tRoc,vWp/16.0,bw)*vec3(0.92,0.90,0.86);
@@ -80,7 +80,13 @@
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
         c*=mix(1.0,mac,0.35);
-        diffuseColor.rgb=mix(vCor,c,vBorda);`)
+        ${V8.serraNova?`if(serOk>.5){vec2 pu=(vWp.xz+1100.0)/2200.0;vec3 pe=texture2D(tPele,pu).rgb,ve=texture2D(tVeio,pu).rgb;float nz=texture2D(tCap,vWp.xz/37.0).g*2.2;
+          /* a mesma pedra, a mesma neve e a mesma mata do resto da serra, acima do pasto do fundo */
+          float al=smoothstep(0.25,0.0,clamp(vMix.x,0.0,1.0));vec3 q=roc*vec3(1.02,0.97,0.90)*mix(1.0,0.66,ve.r)*mix(0.55,1.42,ve.g);
+          q=mix(q,mat,max(clamp(vMix.y,0.0,1.0),ve.b)*0.9);q=mix(q,nev*mix(0.80,1.04,ve.g),smoothstep(0.28,0.62,pe.b+(nz-0.5)*0.3));
+          diffuseColor.rgb=mix(c,q,al);}else `:''}diffuseColor.rgb=mix(vCor,c,vBorda);`)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+        ${V8.serraNova?`if(serOk>.5){vec2 pe=texture2D(tPele,(vWp.xz+1100.0)/2200.0).rg*2.0-1.0;float al=smoothstep(0.35,0.0,clamp(vMix.x,0.0,1.0));normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,al));}`:''}`)
       .replace('#include <opaque_fragment>',`#include <opaque_fragment>
         float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vWp.y)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};
   const chao=new THREE.Mesh(geo,chaoM);chao.frustumCulled=true;/* fora do quadro, não desenha */chao.userData.keep=true;chao.userData.tag='vale';chao.receiveShadow=false;

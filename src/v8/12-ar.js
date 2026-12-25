@@ -39,7 +39,12 @@
     tau*=exp(op*1.6);
     float f1=1.-exp(-tau),s=max(dot(vFogR/max(d,.001),uNc.yzw),0.);
     vec3 c=mix(fogColor,uNb.xyz,f1/(f1+f0*.9+.001));c+=uNs.xyz*(pow(s,5.)*.45+pow(s,24.)*.4)*(f0*.5+f1*.5);
-    gl_FragColor.rgb=mix(gl_FragColor.rgb,c,clamp(1.-(1.-f0)*(1.-f1),0.,uNs.w));}
+    float fT=clamp(1.-(1.-f0)*(1.-f1),0.,uNs.w);${new URLSearchParams(location.search).get('serra')==='nova'?`
+    #ifdef FOG_EXP2
+    /* prévia das montanhas: em dia aberto o morro perto não pode ter mais névoa que a serra atrás dele; ela fica no fundo do vale. Com tempo fechado, nada muda */
+    fT=mix(min(fT,mix(.60,.27,smoothstep(5.,32.,wp.y))),fT,smoothstep(.0085,.0150,fogDensity));
+    #endif`:''}
+    gl_FragColor.rgb=mix(gl_FragColor.rgb,c,fT);}
   #endif`;
   V8.ar=A;
 
