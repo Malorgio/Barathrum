@@ -14,7 +14,7 @@ const serra=(r,b,am,s,cor)=>{const p=[],ix=[],n=720;for(let i=0;i<=n;i++){const 
 const S1=serra(1300,70,70,2,0),S2=serra(700,18,26,5,0),ch=new T.Mesh(new T.CircleGeometry(1400,64).rotateX(-Math.PI/2),new T.MeshBasicMaterial({toneMapped:false}));ch.position.y=-6;cena.add(ch);
 const K=(c,h,s)=>c.setStyle(h,T.LinearSRGBColorSpace).multiplyScalar(s),x=new T.Color(),ss=(a,b,v)=>{v=Math.min(1,Math.max(0,(v-a)/(b-a)));return v*v*(3-2*v);};
 let t0=performance.now()/1000;window.pinta=(t=performance.now()/1000)=>{const dt=Math.max(0,Math.min(.05,t-t0));t0=t;const dia=E.h>=24?E.d+1:E.d,h=E.h%24,sol=Math.sin((h-5.7)/13*Math.PI),n=h<5.7||h>12?ss(.04,-.24,sol):0;
- const l=N.anda({t,dt,dia,hora:h,esc:n,alt:rr.domElement.height,olho:cam.position}),lu=l.luz*ss(-.02,.25,l.dir.y);
+ const l=N.anda({t,dt,dia,hora:h,esc:n,alt:rr.domElement.height,olho:cam.position,claro:new T.Color(hor.r**2.2*1.5,hor.g**2.2*1.5,hor.b**2.2*1.5)}),lu=l.luz*ss(-.02,.25,l.dir.y);
  K(top,'#040814',1+lu*.8).lerp(K(x,'#2b3a58',1),1-n);K(mid,'#0a1322',1+lu*.75).lerp(K(x,'#7a6a70',1),1-n);K(hor,'#172434',1+lu*.7).lerp(K(x,'#c08a5c',1),1-n);
  for(const[m,k]of[[S1,.10],[S2,.045],[ch,.03]])m.material.color.copy(hor).lerp(top,.4).multiplyScalar(k*(1+(1-n)*3));
  cam.fov=E.f;cam.updateProjectionMatrix();const a=E.az*Math.PI/180,b=E.alt*Math.PI/180;cam.lookAt(Math.sin(a)*Math.cos(b),Math.sin(b),-Math.cos(a)*Math.cos(b));rr.render(cena,cam);return l;};

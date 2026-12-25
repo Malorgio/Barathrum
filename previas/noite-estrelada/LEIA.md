@@ -7,12 +7,22 @@ Fases 5 e 6 de `docs/CEUS.md`. Nada daqui entra no jogo sem o sim de Felipe.
 ## Pedido de Felipe em 25/12
 As estrelas estavam lineares e homogêneas, como um céu plano. Pediu noites de luar que passem solidão e o gigantismo do mundo, em clima mais fantástico.
 
+Na segunda volta achou exagerado: quer espetacular, mas natural, dark fantasy medieval, com harmonia de cor e fotografia em cada cena, nada encaixado à força, e que o que não for condizente seja descartado.
+
+## Regra tirada das referências
+O céu e o chão têm quase a mesma cor média, um azul-ardósia escuro. As estrelas aparecem entre as nuvens. A cor viva fica para a fogueira.
+
 ## O que o céu tem
-- **Estrelas com fundo:** 17 mil, com vazios negros, nuvens, aglomerados e poucas gigantes de cor própria.
-- **Via Láctea e véus de gás**, assados uma vez na placa de vídeo.
-- **Seis constelações** dos textos do jogo, separadas por mais de 20 graus e cada uma com um véu de luz. Os traços só aparecem nas fotos.
-- **Lua enorme**, com mares e crateras em relevo acesos pela fase. Nasce ao anoitecer; o ciclo leva doze dias, com uma noite escura.
-- **Estrela cadente** de pouco mais de um segundo, com brasa na cauda.
+- **Uma noite só:** céu, névoa e luz do chão puxados para o mesmo azul-ardósia.
+- **Lua** de uns quatro graus, cor de osso, com relevo e fase. Clareia o ar conforme a fase. Ciclo de doze dias.
+- **26 mil estrelas** miúdas, quase brancas, com vazios e aglomerados discretos.
+- **Via Láctea** feita de grão de estrela, neutra; quase some com lua cheia.
+- **Nuvens da noite** na frente das estrelas e da lua, com a cor do horizonte.
+- **Seis constelações** sem luz própria; só o olho do Dragão e a chama do Lampião têm cor.
+- **Estrela cadente** fina, de menos de um segundo.
+
+## Descartado
+Lua gigante, véus de gás colorido, estrelas com brilho de lente, luz atrás das constelações, brasa na cauda da estrela cadente. Das referências: aurora magenta, segunda lua ou planeta, estrela em cruz. Uma aurora contida só caberia no norte, com motivo, e em outra prévia.
 
 ## Arquivos
 - `ceu-noite.js`: o céu inteiro, sem depender do jogo.
@@ -20,5 +30,6 @@ As estrelas estavam lineares e homogêneas, como um céu plano. Pediu noites de 
 - `index.html`, `servidor.py`: a página e o servidor que grava as fotos em `imagens/`.
 
 ## Teste em cópia do jogo, 25/12
-Fotos `imagens/jogo-*.jpg`, na praia da Lagoa da Revelação (`jogo-antes.jpg` é o céu atual). Sem erros. Fluidez, 4 medidas de 3 s de cada, alternadas, em 1440x900: céu novo 15,0 quadros por segundo em média; céu atual 14,9. As medidas variam de 11 a 17, com o Mac dividido com outras sessões.
-A acertar: a lua fica oval perto da borda da tela.
+Fotos `imagens/jogo-*.jpg` (`jogo-antes.jpg` é o céu atual). Sem erros. Fluidez com o Mac livre, 4 medidas alternadas de 3 s, 1440x900: céu novo 48,2 quadros por segundo em média; céu atual 50,0. Medido antes de dois ajustes finais de conta única (clarão da lua pela fase).
+`jogo-nuvens`, `jogo-anoitecer`, `jogo-fogueira` e `jogo-afogado` são de voltas anteriores a esses ajustes.
+A ver: a relva ainda puxa um pouco para o verde longe da lua; as constelações ficaram mais difíceis de achar.
