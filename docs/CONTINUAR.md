@@ -33,9 +33,15 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 
 - **Congelamento de Ferrugal e Aurelia** (`fb54404`): o quadro em que a cidade aparece caiu de 638 para até 143 ms em Aurelia e de 1567 para cerca de 300 em Ferrugal, em uma ou duas medidas. Na versão junta, em 25/12, as duas aparecem inteiras e sem erro (`ferramentas/foto/cidades/pronta.json`); as fotos de antes e depois batem, segundo a conversa do conserto. Entrando direto por `?cena=`, a cidade leva uns 18 s para surgir; em viagem, a tela de passagem cobre.
 - **Lagoa nova:** em montagem, só com `?lagoa=nova`. Desligada no jogo normal até Felipe ver.
-- **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele.
+- **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele. Prévia de **O que Anda na Névoa** feita em 25/12, em `previas/inimigos/nevoa/`: prévia aprovada por Felipe em 25/12; luta aprovada e ligada no jogo normal em 25/12, com o sim dele, numa baixada a 970 m de Aldermere (-600, -760).
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
+
+## Pedido de 25/12, à tarde: foco total no ambiente
+
+Palavras de Felipe: "foco total no envoirement completar o que falta e arrumar o que ja esta pronto mas precisa de ajustes [...] certifique-se que nenhum quadrante do mapa pareça procedual generico e linear garanta que a fotografia do jogador seja de um cenario natural interessante e vivo. inclua mais ambientes de horror [...] os enforcados, condenados enjaulados, escravos acorrentados o ambiente de barathrum é como um pugatorio de dante".
+
+Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata (`89y`), espiga e flor no campo (`89zn`), Os Sete Degraus, sete cenas de castigo na beira das estradas (`89zm`), e a auditoria por quadro de 1,5 km (`ferramentas/foto/ilha/quadrantes-*.json`). Só entram na `main` com fotos vistas e FPS medido.
 
 ## Em andamento agora (não pegar)
 
@@ -247,7 +253,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    - **Medido no M1 com o Mac livre, na bateria, 1920×1080:** 16 a 18 ms por quadro em cinco pontos (o teto da tela, perto de 60 FPS), 20 a 21 ms nos piores; carrega em 3,8 s; o jogo abre em 9,3 s.
    - **Interiores:** onze casas abertas, no jogo desde 23/12. Fotos em `previas/aurelia-interiores/`, estado e medidas em [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md). Falta medir o quadro com o Mac livre.
    - **Falta:** `ferramentas/assados` precisa ser refeito se o relevo da ilha mudar; o musgo alaranjado da estrada na chegada; a fonte, que na prévia aprovada tem seis bicas correndo e no jogo está toda seca até o fim da missão.
-   **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. Falta a fase 4.
+   **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. **Fase 4 no jogo desde 25/12:** estalagem por dentro, Padre Remígio e a noite de portão fechado ([DERRADEIRA-FASE3.md](DERRADEIRA-FASE3.md)). Falta medir o FPS com a fase 4, o quarto de cima da estalagem e a gravação do portão.
    **Ferrugal, a da Forja: no jogo desde 22/12, noite.** Cidade inteira e a mina, com a missão do Turno Perdido. Fotos em `previas/ferrugal-no-jogo/`.
    - **Como se refaz:** `python3 ferramentas/servidor.py`, abrir `/previas/ferrugal/trecho/assar.html` (`?cena=fundo` para a mina, `?cena=salas` para os interiores), depois `python3 ferramentas/ferrugal.py` e `python3 build.py`. `16c` e `88g` são gerados: editar `ferramentas/ferrugal*.{py,js}`. Refazer se o relevo da ilha mudar.
    - **Medido no M1, na bateria, 11h, 1920×1080:** 21 a 28 ms por quadro em seis pontos (36 a 47 FPS); sem a cidade, 21 ms. A cidade carrega em 7 s. Noite e mina sem FPS medido.
