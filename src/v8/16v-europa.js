@@ -13,12 +13,12 @@
   const le=(D,P,x,z)=>{const a=(x+P.Q)/P.ST,b=(z+P.Q)/P.ST,N=P.N,i=min(N-2,max(0,a|0)),j=min(N-2,max(0,b|0)),f=a-i,g=b-j,k=j*N+i;return mix(mix(D[k],D[k+1],f),mix(D[k+N],D[k+N+1],f),g);};
   const em=E.em=(X,Z)=>{for(const P of E.L)if(abs(X-P.x)<P.Q&&abs(Z-P.z)<P.Q)return P;return null;};
   E.alt=(P,x,z)=>le(P.H,P,x,z)/50;E.peso=(P,x,z)=>le(peso(P),P,x,z);
-  const g0=groundH;groundH=(X,Z)=>{const h=g0(X,Z),P=em(X,Z);if(!P)return h;const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);return w>0?mix(h,le(P.H,P,x,z)/50,w):h;};
+  const g0=E.g0=groundH;groundH=(X,Z)=>{const h=g0(X,Z),P=em(X,Z);if(!P)return h;const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);return w>0?mix(h,le(P.H,P,x,z)/50,w):h;};
   const zc=(P,x,z)=>{const i=min(P.N-1,max(0,Math.round((x+P.Q)/P.ST))),j=min(P.N-1,max(0,Math.round((z+P.Q)/P.ST)));return P.Z[j*P.N+i];},cam=(P,x,z)=>(zc(P,x,z)>>4)/15,cap=(P,x,z)=>(zc(P,x,z)&15)/15;
   {const l=I.livre,b=I.bosque,p=I.pele,sc=V8.semCapim,perto=(P,X,Z,r)=>Math.hypot(X-P.x,Z-P.z)<r;
    I.livre=(X,Z)=>{const P=em(X,Z);return!(P&&perto(P,X,Z,P.Q-6))&&l(X,Z);};
    I.bosque=(X,Z)=>{const P=em(X,Z);return P&&perto(P,X,Z,P.Q-4)?0:b(X,Z);};
-   I.pele=(R,X,Z)=>{const r=p(R,X,Z)||R,P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);if(w>0){r.t=max(r.t,cam(P,x,z)*.95*w);r.g=mix(r.g,cap(P,x,z)*(1-cam(P,x,z)),w);}}return r;};
+   I.pele=(R,X,Z)=>{const r=p(R,X,Z)||R,P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);if(w>0){r.t=max(r.t,cam(P,x,z)*.95*w);r.g=mix(r.g,Math.sqrt(cap(P,x,z))*(1-cam(P,x,z)),w);}}return r;};
    V8.semCapim=(X,Z)=>{const P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z;if(E.peso(P,x,z)>.5&&cap(P,x,z)<.1)return true;}return!!(sc&&sc(X,Z));};}
   /* brejo da Estrada de Tábua: nível da poça sobre o chão do centro; fora da tábua, afunda-se */
   E.POCA={turfa:-.34};
@@ -27,8 +27,8 @@
   const casa=(P,x,z)=>{const G=P.G,i=Math.floor((x+G)/P.CEL),j=Math.floor((z+G)/P.CEL);return i<0||j<0||i>=P.GW||j>=P.GW?0:P.gr[j*P.GW+i];};
   const _ph=pisoH;pisoH=function(X,Z){const h=_ph(X,Z),P=em(X,Z);if(!P||!P.gr)return h;const v=casa(P,X-P.x,Z-P.z);return v&&v<255?max(h,groundH(X,Z)+v/50):h;};
   const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!=='vila')return;const P=em(pos.x,pos.z);if(!P||!P.gr)return;
-    const C=P.CEL,G=P.G,W=P.GW,pes=pos.y;for(let v=0;v<3;v++){let x=pos.x-P.x,z=pos.z-P.z,mx=0,mz=0,m=0;const i0=Math.floor((x-r+G)/C),i1=Math.floor((x+r+G)/C),j0=Math.floor((z-r+G)/C),j1=Math.floor((z+r+G)/C);
-      for(let j=max(0,j0);j<=min(W-1,j1);j++)for(let i=max(0,i0);i<=min(W-1,i1);i++){const q=P.gr[j*W+i];if(!q)continue;if(q<255&&!(q>30&&pes!==undefined&&groundH(P.x-G+(i+.5)*C,P.z-G+(j+.5)*C)+q/50-pes>.7))continue;
+    const C=P.CEL,G=P.G,W=P.GW,pes=pisoH(pos.x,pos.z);for(let v=0;v<3;v++){let x=pos.x-P.x,z=pos.z-P.z,mx=0,mz=0,m=0;const i0=Math.floor((x-r+G)/C),i1=Math.floor((x+r+G)/C),j0=Math.floor((z-r+G)/C),j1=Math.floor((z+r+G)/C);
+      for(let j=max(0,j0);j<=min(W-1,j1);j++)for(let i=max(0,i0);i<=min(W-1,i1);i++){const q=P.gr[j*W+i];if(!q)continue;if(q<255&&!(q>30&&groundH(P.x-G+(i+.5)*C,P.z-G+(j+.5)*C)+q/50-pes>.7))continue;
         const a=x-min(max(x,i*C-G),(i+1)*C-G),b=z-min(max(z,j*C-G),(j+1)*C-G),d=Math.hypot(a,b);let nx,nz,k;if(d>1e-4){if(d>=r)continue;k=r-d;nx=a/d;nz=b/d;}else{nx=x-((i+.5)*C-G);nz=z-((j+.5)*C-G);const l=Math.hypot(nx,nz)||1;nx/=l;nz/=l;k=r;}if(k>m){m=k;mx=nx*k;mz=nz*k;}}
       if(!m)break;pos.x+=mx;pos.z+=mz;}};
 }

@@ -7,7 +7,7 @@ import{Cena,THREE,cl}from'/ferramentas/europa/leve/comum.js';
 const LIM=100,ralo={fio:3,fio2:2,malha:2,peixe:1},junta=async(P)=>{let n=0;for(const p of P)n+=p.byteLength;const u=new Uint8Array(n);n=0;for(const p of P){u.set(new Uint8Array(p.buffer,p.byteOffset,p.byteLength),n);n+=p.byteLength;}return u;};
 const gz=async u=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
 const i16=v=>Math.max(-32767,Math.min(32767,Math.round(v)));
-window.assa=async(l,o={})=>{const t0=performance.now(),M=(await import('/previas/europa-esquecida/lugares/'+l+'.js')).default,K=new Cena(M),G=o.G||40,CEL=o.CEL||.25,notas=[],cap=[],agua=[];
+window.assa=async(l,o={})=>{const t0=performance.now(),M=(await import('/previas/europa-esquecida/lugares/'+l+'.js')).default,K=new Cena({...M,p:o.p||M.p}),G=o.G||40,CEL=o.CEL||.25,notas=[],cap=[],agua=[];
   await K.chaoBruto();K.gente=async()=>{};K.nota=(...a)=>notas.push(a.map(v=>typeof v==='number'?+v.toFixed(2):v));K.pessoa=(i,x,z,ry,alt,y)=>{K.nota('gente',x,z,ry,i,alt||1.8,y??-99);return new THREE.Object3D();};
   K.capim=q=>{cap.push(q);return 0;};K.agua=(y,q)=>agua.push([+y.toFixed(2),q&&q.fura||0]);let oc={};K.chao=async q=>{oc=q||{};};await M.monta(K);
   const mats=[],mi=m=>{if(!m.EU)return -1;const k=JSON.stringify(m.EU);let i=mats.findIndex(q=>q.k===k);if(i<0){i=mats.length;mats.push({k,m:m.EU});}return i;},fora=[];
@@ -38,8 +38,8 @@ window.assa=async(l,o={})=>{const t0=performance.now(),M=(await import('/previas
   /* ---- o chão: altura a cada 1,5 m, e por onde se passa e onde nasce capim ---- */
   const Q=G,ST=1.5,N1=Math.round(2*Q/ST)+1,H=new Int16Array(N1*N1),Z=new Uint8Array(N1*N1),mk=oc.mascara||(()=>[0,0,0,.5]);for(let j=0;j<N1;j++)for(let i=0;i<N1;i++){const x=-Q+i*ST,z=-Q+j*ST,m=mk(x,z);let c=0;for(const e of cap)if((e.h||.42)<.6)c=Math.max(c,cl(e.onde?e.onde(x,z):1));H[j*N1+i]=i16((K.alt(x,z)+K.y0)*50);Z[j*N1+i]=Math.round(cl(Math.max(m[0],m[1]))*15)<<4|Math.round(c*15);}
   const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s);};
-  const u=await gz(await junta(bin)),J={l,p:M.p,y0:+K.y0.toFixed(3),G,CEL,W,mats:mats.map(q=>q.m),cop,sol,notas,agua,fogos:(K.fogos||[]).map(f=>f.map(e=>+e.toFixed(2)))},soma=J.cop.reduce((s,c)=>s+c.n*c.i/3,0)+J.sol.reduce((s,c)=>s+c.i/3,0);
-  const ch={l,p:M.p,Q,ST,N:N1,H:b64(new Uint8Array(H.buffer)),Z:b64(Z)};
+  const u=await gz(await junta(bin)),J={l,p:K.p,y0:+K.y0.toFixed(3),G,CEL,W,mats:mats.map(q=>q.m),cop,sol,notas,agua,fogos:(K.fogos||[]).map(f=>f.map(e=>+e.toFixed(2)))},soma=J.cop.reduce((s,c)=>s+c.n*c.i/3,0)+J.sol.reduce((s,c)=>s+c.i/3,0);
+  const ch={l,p:K.p,Q,ST,N:N1,H:b64(new Uint8Array(H.buffer)),Z:b64(Z)};
   const env=async(n,b)=>{const r=await fetch('/salva/'+n,{method:'POST',body:b});if(!r.ok&&r.status!==204)throw new Error('salvar '+n);};await env('europa-'+l+'.bin',u);await env('europa-'+l+'.json',JSON.stringify(J));await env('europa-'+l+'-chao.json',JSON.stringify(ch));
   return{l,ms:Math.round(performance.now()-t0),tri:Math.round(soma),kb:Math.round(u.length/1024),mats:mats.length,cop:cop.length,sol:sol.length,pior:+pior.toFixed(3),fora:[...new Set(fora)],bloq:bl,casas:W*W,notas:notas.length};};
 window.PRONTO=1;

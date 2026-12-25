@@ -23,7 +23,7 @@
         ${liquen?`{float s1=texture2D(nz,vec2(vW.x+vW.y*.8,vW.z-vW.y*.55)*.42+.7).r,li=smoothstep(.60,.72,s1)*smoothstep(.35,.6,a);q3=mix(q3,mix(vec3(.42,.43,.36),vec3(.45,.34,.13),step(.62,b))*(.55+l*1.6),li*${f(liquen)});}`:''}
         ${musgo?`{float mu=smoothstep(.62,.30,b+(.34-up*.42)-${f(musgo*.34)});q3=mix(q3,vec3(.075,.088,.030)*(.5+l*3.2),mu*.88);}`:''}
         ${molha?`q3*=mix(1.,.46,${f(molha)}*smoothstep(.7,.3,b));`:''}${neve?`{float ne=smoothstep(.42,.68,up+(b-.5)*.55)*${f(neve)};q3=mix(q3,vec3(.70,.74,.80),ne);}`:''}
-        diffuseColor.rgb*=q3*.86;}`)
+        diffuseColor.rgb*=q3*1.55;}`)
        .replace('#include <normal_fragment_maps>',tri?`{vec3 w=normalize(normalize(vN)*(gl_FrontFacing?1.:-1.)+${f(rel)}*euN);normal=normalize((viewMatrix*vec4(w,0.)).xyz);}`:`{vec3 q0=dFdx(-vViewPosition),q1=dFdy(-vViewPosition);vec2 s0=dFdx(vQ),s1=dFdy(vQ);vec3 N=normal,A=cross(q1,N),B=cross(N,q0),T=A*s0.x+B*s1.x,U=A*s0.y+B*s1.y;float dt=max(dot(T,T),dot(U,U)),es=dt==0.?0.:inversesqrt(dt);normal=normalize(T*(euN.x*${f(rel)}*es)+U*(euN.y*${f(rel)}*es)+N*euN.z);}`)
        .replace('#include <roughnessmap_fragment>',`float roughnessFactor=roughness;${molha?`roughnessFactor=mix(roughness,.34,${f(molha)}*smoothstep(.55,.3,euB));`:''}`);};
     m.customProgramCacheKey=()=>'europa'+k;MT.set(k,m);return m;};
