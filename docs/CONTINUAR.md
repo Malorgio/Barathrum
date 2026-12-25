@@ -96,7 +96,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Masmorras | nada agora; a próxima é a prévia 3D da cripta | `MASMORRAS.md`, `previas/masmorras/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
-| Derradeira | nada: fase 4 em curso desde 25/12. Seis casas com móveis próprios no jogo; faltam a estalagem por dentro, o padre e a noite de portão fechado | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
+| Derradeira | nada: fase 4 em curso desde 25/12. Casas, estalagem, padre e noite de portão fechado feitos; ver em `DERRADEIRA-FASE3.md` o que já passou no teste | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; prévias do canal e da rampa de carroça, já decididos; sons | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
@@ -113,7 +113,7 @@ O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mund
 | – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 98% | o Felipe ouvir os sons |
 | – Ukhumar | | 65% | interiores, noite |
-| – Derradeira | | 65% | estalagem por dentro, padre, noite de portão fechado |
+| – Derradeira | | 80% | som gravado do portão, quarto da estalagem, medir FPS |
 | – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
 | – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada e aberta no jogo em teste, na `main`, com `?aldermere=nova`; faltam cripta, casa da viúva, percurso e FPS, que ainda abre a vila antiga |

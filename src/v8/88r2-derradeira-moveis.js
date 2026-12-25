@@ -88,7 +88,7 @@ if(V8.oficina&&V8.junta){
       return[[.45,-fh+1.42,PI],[-.2,.2,PI],[.5,.4,PI/2]];}
   };
   const ferro_=(k,x,y,z,i)=>k.ferro(new THREE.TorusGeometry(.024,.005,4,8),em(x,y,z,i%2?PI/2:0));
-  const G=[];V8.derMoveis=G;
+  const G=[];V8.derMoveis=G;V8.derKit={casa,cor,em,r_,R,LINHO,LA,LAESC,SAL,BARRO,CORDA,MATS:()=>[['m',madF],['p',panoM],['l',liso],['f',V8.ferroM],['b',brasaM],['s',pedF]]};
   (V8.mobilia=V8.mobilia||{}).der=(c,q)=>{const f=MORADA[c.id];if(!f)return null;const k=casa(c.h);k.cor=cor;const lugar=f(k,q.sh,q.fh),g=new THREE.Group();g.position.set(q.cx,q.y0,q.cz);g.rotation.y=q.ry;g.userData.keep=true;g.name='der_'+c.id;
     for(const[n,m]of[['m',madF],['p',panoM],['l',liso],['f',V8.ferroM],['b',brasaM],['s',pedF]])if(k.L[n].length)g.add(V8.junta(k.L[n],m,'derMoveis',n==='m'||n==='p'));g.visible=false;scene.add(g);G.push({g,x:q.cx,z:q.cz});
     /* a luz da casa (88m) desce para a boca do fogo, um passo à frente dele; sem fogo, fica no alto e fraca */if(k.fogo){const[a,b]=k.fogo,s=Math.sign(a),X=a-s*.55,cs=Math.cos(q.ry),sn=Math.sin(q.ry),w=V8.derradeira.local(q.cx+X*cs+b*sn,q.cz-X*sn+b*cs);c.fogo=[w[0],1.25,w[1]];}return{col:k.col,lugar};};
