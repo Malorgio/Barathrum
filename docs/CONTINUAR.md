@@ -24,7 +24,7 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 
 **Conferido na versão única (23/12, 17h45):** as seis cidades novas abrem, carregam por inteiro e não dão erro ([fotos](../previas/versao-unica/seis-cidades.jpg)). Roteiro: `ferramentas/foto/cidades/visita.json`; Hrafnvik, `ferramentas/foto/hrafnvik/hc1.json`. A conferência das 16h20 não valia para Derradeira e Ukhumar: o jogo ignora uma viagem pedida enquanto a passagem anterior está aberta, e o roteiro velho não notava. **Não conferido aqui:** combate, salvar e Continuar, câmera da morte (trazida sem teste no jogo) e FPS com roupas e armaduras. Na chegada a Ferrugal e a Derradeira a câmera encosta na parede e tapa o personagem.
 
-**Congelamento ao carregar cidades (24/12):** resolvido em boa parte na Vila do Nevoeiro (`V8.aquece`, `src/v8/87-fotos.js`): o quadro em que ela aparece caiu de 430 a 878 ms para 99 a 161 ms. Ferrugal e Aurelia têm o mesmo problema de texturas; Ukhumar, Salmoura e Hrafnvik travam mais, e quase tudo não é textura. Nenhuma foi mudada. Medidas em [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "O congelamento ao aparecer".
+**Congelamento ao carregar cidades (24/12):** resolvido em boa parte na Vila do Nevoeiro (`V8.aquece`, `src/v8/87-fotos.js`): o quadro em que ela aparece caiu de 430 a 878 ms para 99 a 161 ms. Ferrugal (1261 a 1567 ms → 234 a 305) e Aurelia (638 a 668 → 143) têm o mesmo conserto, que agora envia também a geometria aos poucos. Ferrugal ainda passa da meta de 150 ms. Ukhumar, Salmoura e Hrafnvik travam mais, quase tudo não é textura, e não foram mudadas. Medidas em [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "O congelamento ao aparecer".
 
 ## Em andamento agora (não pegar)
 
