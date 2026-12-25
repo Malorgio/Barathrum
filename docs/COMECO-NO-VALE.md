@@ -24,7 +24,7 @@
 > | Otávio, de Salmoura (no jogo) | "O canal velho sai na sua lagoa" | o barco agora para no rio da vila |
 > | `ROTEIRO.md` | Prólogo, "Este ano", "A lagoa da abertura", a estrada do sul | mesma mudança de lugar |
 >
-> **Falas novas, em proposta (24/12, à espera do sim de Felipe; o jogo ainda diz as antigas)**
+> **Falas novas, aprovadas por Felipe em 25/12 e postas no jogo.** Duas mudaram na entrada, por erro de lugar: a vila não tem rio, e o cocheiro de lá já diz que Aldermere fica a um dia
 >
 > | Quem | Proposta |
 > |---|---|
@@ -32,11 +32,11 @@
 > | Boato do povo de Aldermere | "Você é o que a lagoa do Nevoeiro devolveu? A benzedeira desceu lá para ver. Voltou calada." |
 > | Conversa do povo | "O que saiu da água lá no vale passou pela névoa e voltou com a roupa. Ninguém volta com a roupa." |
 > | Boato de quem fez coisa feia | "O da lagoa anda com dois corpos. O dele e o outro." (fica: não diz onde a lagoa está) |
-> | Otávio, de Salmoura | "O canal velho sai no rio do Nevoeiro, logo abaixo da sua lagoa. Já sabia, não sabia?" (conferir o rio antes de gravar) |
+> | Otávio, de Salmoura | "O canal velho sai no rio de Aldermere. A sua lagoa é outra água. Já sabia, não sabia?" |
 > | Seu Tomé, no largo: chegada | "Subiu, então. Deixei o lume aceso lá embaixo e vim na frente. Eu sempre chego antes." |
 > | Seu Tomé: onde estou? | "Vila do Nevoeiro. Lá embaixo é a Lagoa da Revelação; o nome quem deu foi o padre. Do outro lado da estrada do sal é o charco. Lá você não entra sozinho." |
 > | Seu Tomé: quem é você? | "Tomé. Tomo conta de um poço em Aldermere, longe daqui. Todo ano eu desço nesta noite. Alguém tem de acender o fogo." |
-> | Seu Tomé: e agora? | "Aldermere é a vila dos sinos. Dá umas horas a pé, pela estrada. Se quiser, eu levo. Se não quiser, a estrada é a mesma." |
+> | Seu Tomé: e agora? | "Aldermere é a vila dos sinos. É um dia de estrada. Se quiser, eu levo. Se não quiser, a estrada é a mesma." |
 >
 > **Como está o jogo até lá:** Novo jogo passa pela criação e começa na praça de Aldermere, ao amanhecer, com o que a classe traz. É provisório: a Vila do Nevoeiro ainda não tem gente nem missão. Não há cena, narração nem dicas automáticas; as dicas de comando voltam a pedido, em Configurações.
 >
@@ -109,7 +109,7 @@ Sobe 42 m, com rampa máxima de 18%. A pé, da praia à portaria: 2 min 46 s.
 
 ## Decidido
 
-**Seu Tomé espera no largo da Vila do Nevoeiro** (Felipe, 23/12/2026). Ele continua morando em Aldermere, a uns 4 km. O lume, o caldo e a trouxa na praia continuam sendo dele. Do largo, leva a Aldermere quem quiser; quem não quiser vai a pé. No encaixe, a conversa dele é reescrita por isso.
+**Seu Tomé espera no largo da Vila do Nevoeiro** (Felipe, 23/12/2026). **No jogo desde 25/12** (`src/v8/89zi-tome-largo.js`): aparece junto ao poço do largo depois que alguém passa pela praia, onde o lume fica aceso; leva a Aldermere em dez horas, ou some quando a pessoa segue a pé. Ele continua morando em Aldermere, a uns 4 km. O lume, o caldo e a trouxa na praia continuam sendo dele. Do largo, leva a Aldermere quem quiser; quem não quiser vai a pé. No encaixe, a conversa dele é reescrita por isso.
 
 ## Decisões abertas
 
