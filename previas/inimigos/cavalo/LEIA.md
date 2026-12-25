@@ -35,6 +35,28 @@ Parado, comer, cuidado (escovar), montar, desmontar, passo (1,7 m/s), trote (3,6
 
 `montar.html?t=viagem,guerra` esculpe (cerca de 15 s por tipo) e grava `pronto/<tipo>.bin`. `olha.html` mostra a escultura em cinza. À mão: `corpo.js`, `arreio.js`, `superficies.js`, `crina.js`, `movimentos.js`, `cena.js`.
 
+## No jogo (25/12, só com `?cavalo` no endereço)
+
+Abrir: `index.html?cena=626,368,-0.6&auto&cavalo` (nada é salvo). O abrigo fica a 640 m da vila, na estrada de Ukhumar, ao lado do Abrigo da Boca.
+
+- **Comprar:** na arca sob a tábua. Aldeia 45 de prata, carga 90, viagem 120, guerra 260; um por vez; devolver rende metade.
+- **Montar e descer:** E, ao lado do cavalo. **Andar:** trote largo; Shift galopa; agachar põe no passo. **Assobiar:** O; ele só vem se confia em você e se ouve.
+- **Fôlego, fome e sede:** gastam com o andar e o peso. **Confiança:** sobe com feno, fruto, escova e trato de ferida; cai com susto e golpe.
+- **Medo:** Vazios, fogo, sino e O que Anda na Névoa. Com pouca confiança ele empina, derruba e foge.
+- **Golpe montado:** só o de guerra aceita. Parte do dano em quem monta pega no cavalo. Ele morre de verdade, e a carga fica com ele.
+- **Tamanho:** 1,15 vez o da prévia, porque a gente do jogo é maior. **Crina:** no jogo cai dos dois lados, para não deixar falhas no lado curto.
+
+Arquivos: `src/v8/16x-abrigo.js` (lugar), `88yk-cavalo-corpo.js` (gerado por `ferramentas/cavalo.py`), `88yl-abrigo.js` (peças), `89zl-montaria.js` (à mão). Versão leve: `assar.html?t=viagem|aldeia|carga|guerra` e `?so=abrigo`, depois `python3 ferramentas/cavalo.py` e `python3 build.py`.
+
+**FPS no jogo** (M1, 1280 por 720, 25/12, carga de 3,9; quatro medidas de cada):
+
+| | Quatro cavalos à vista | Sem eles | A galope |
+|---|---|---|---|
+| Dia | 45 (de 30 a 53) | 52 (de 43 a 57) | 53 |
+| Noite | 53 (de 52 a 55) | 58 (de 57 a 60) | 53 |
+
+Fotos: `previas/inimigos/fotos/jogo-cavalo-*.jpg`.
+
 ## Falta
 
-Sons gravados (casco, relincho, respiração). Versão leve, montaria, fôlego, fome, confiança e medo no jogo.
+Relincho e som de arreio; casco, bufo e respiração já usam gravações licenciadas do jogo. Inimigos montados.
