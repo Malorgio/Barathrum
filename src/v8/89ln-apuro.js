@@ -15,8 +15,10 @@ apuro:{
   const cede=()=>(weather.cur.rainAmt>.35||player.wet>60)&&Math.random()<.25;
   const vai=(x,z,alto)=>{const cai=!alto&&cede();player.pos.x=x;player.pos.z=z;player.pos.y=groundH(x,z);player.vel.set(0,0,0);collide(player.pos,.42,'vila');
     if(cai){damagePlayer(Math.min(player.hp-1,player.maxHp*.2),{trueDmg:true});fe('O nó molhado cedeu nos últimos metros.');}};
-  const prende=(ax,az,bx,bz)=>{solta();E.no=[ax,az,bx,bz];const ya=groundH(ax,az)+.12,yb=groundH(bx,bz)+.05,a=new THREE.Vector3(ax,ya,az),b=new THREE.Vector3(bx,yb,bz),m=a.clone().lerp(b,.12);m.y=ya+.05;
-    malha=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([a,m,a.clone().lerp(b,.6).setY(ya+(yb-ya)*.7),b]),18,.018,5),cord);malha.castShadow=true;malha.userData.keep=true;scene.add(malha);
+  const prende=(ax,az,bx,bz)=>{solta();E.no=[ax,az,bx,bz];const ya=groundH(ax,az)+.10,yb=groundH(bx,bz)+.05,L=hyp(bx-ax,bz-az)||1,ux=(bx-ax)/L,uz=(bz-az)/L;
+    /* deita até a borda, dobra e cai por fora da pedra */let b=L;for(let d=0;d<L;d+=.1)if(groundH(ax+ux*d,az+uz*d)<ya-.6){b=d;break;}
+    const p=(d,y)=>new THREE.Vector3(ax+ux*d,y,az+uz*d),f=Math.min(L,b+.28),V=[p(0,ya)];if(b>.5)V.push(p(b*.5,groundH(ax+ux*b*.5,az+uz*b*.5)+.08));V.push(p(Math.max(.1,b-.05),ya+.04),p(f,ya-.18),p(f+.03,ya+(yb-ya)*.5),p(f,yb+.35),p(Math.min(L,f+.5),yb));
+    malha=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(V,false,'catmullrom',.15),48,.022,6),cord);malha.castShadow=true;malha.userData.keep=true;scene.add(malha);
     its.push(addInteract('vila',bx,bz,1.6,'Subir pela corda',()=>V8.faz('subindo',5,()=>{vai(ax,az,true);player.st=Math.max(0,player.st-45);})),
       addInteract('vila',ax,az,1.3,'Descer pela corda',()=>V8.faz('descendo',3.5,()=>vai(bx,bz)),{cond:()=>!keys.ShiftLeft}),
       addInteract('vila',ax,az,1.3,'Recolher a corda',()=>V8.faz('desfazendo o nó',2.5,()=>{solta();V8.dar('k:con_corda',1);fe('Dez metros de volta no ombro.');}),{cond:()=>!!keys.ShiftLeft}));};
