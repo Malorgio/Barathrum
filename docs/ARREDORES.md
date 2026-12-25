@@ -1,6 +1,6 @@
 # Arredores das sete cidades
 
-Proposta de mapa e fichas. **Nada daqui está no jogo.** O texto sai de `previas/arredores-mapa/arredores.json` pelo `ficha.py`; as pranchas, do mesmo arquivo. Mude lá e gere de novo.
+Proposta de mapa e fichas. No jogo: Ukhumar (23/12) e a vinha de Aurelia (25/12); o resto é proposta ou prévia. O texto sai de `previas/arredores-mapa/arredores.json` pelo `ficha.py`; as pranchas, do mesmo arquivo. Mude lá e gere de novo.
 
 ![A ilha](../previas/arredores-mapa/0-ilha.jpg)
 

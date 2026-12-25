@@ -77,7 +77,7 @@
     AR.pes(pes);for(const t of TIPOS)t.fecha();D.videiras=n;D.oliveiras=no;}
   AR.monta=()=>{if(fase)return AR.pronta;fase=1;return AR.pronta=(async()=>{const t0=performance.now();await A.monta();if(A.erro)throw new Error('sem a cidade: '+A.erro);const P=await __pacote('aurelia-arredores');await planta(P);O=await obra(P);await V8.aquece(raiz);D.ms=Math.round(performance.now()-t0);D.ok=1;})().catch(e=>{console.error('vinha de Aurelia',e);AR.erro=String(e&&e.stack||e);});};
   /* a terra da vinha é marrom, como na prévia: o chão da ilha é cinza. Só onde ele já está nu, e só aqui */
-  {const m=V8.chaoLonge,o=m.onBeforeCompile,ck=m.customProgramCacheKey,[x,z]=mundo(-281,-25),g='float flatK=smoothstep(0.965';m.onBeforeCompile=(sh,r)=>{o(sh,r);const f=sh.fragmentShader;if(f.split(g).length!==2)throw new Error('terra da vinha: gancho');
+  {const m=V8.chaoLonge,o=m.onBeforeCompile,ck=m.customProgramCacheKey,[x,z]=mundo(-281,-25),g='nm=normalize(vec3(nm.xy*(1.0-pud)'/* depois da cor da ilha (89x), que pinta de cinza a terra nua */;m.onBeforeCompile=(sh,r)=>{o(sh,r);const f=sh.fragmentShader;if(f.split(g).length!==2)throw new Error('terra da vinha: gancho');
     sh.fragmentShader=f.replace(g,`{float tv=1.0-smoothstep(225.0,300.0,distance(vWP.xz,vec2(${x.toFixed(1)},${z.toFixed(1)})));if(tv>0.0)col=mix(col,dot(col,vec3(0.333))*vec3(2.45,1.45,0.86),pW*tv*(1.0-rW)*(0.80+0.20*n2));}\n      ${g}`);};m.customProgramCacheKey=()=>ck()+'vinha';}
   /* ================= O QUE SE LÊ ================= */
   const em=(u,v,r,t,h,x)=>{const[X,Z]=mundo(u,v);addInteract('vila',X,Z,r,t,()=>showDialogue(h,x));};
