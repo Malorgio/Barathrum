@@ -25,11 +25,11 @@ python3 previas/lago-da-revelacao/servidor.py 8791
 - No jogo: cavar o lago, o riacho e as poças; conferir mata, bichos e Vazios nesse trecho.
 - Textos da missão: tabela em `docs/COMECO-NO-VALE.md`.
 
-## No jogo, em montagem (25/12)
+## No jogo desde 25/12, com o sim de Felipe
 
-Só com `?lagoa=nova`; o jogo normal não mostra a lagoa. Chão e água em `src/v8/16r-lagoa.js`, o que se vê em `src/v8/88z-lagoa.js`, peças em `assets/lagoa-nova/` (geradas por `ferramentas/lagoa/pecas.js` e `pecas.py`, só lendo a prévia).
+Ligada no jogo normal; `?lagoa=nao` abre sem ela, para comparar. Chão e água em `src/v8/16r-lagoa.js`, o que se vê em `src/v8/88z-lagoa.js`, peças em `assets/lagoa-nova/` (geradas por `ferramentas/lagoa/pecas.js` e `pecas.py`, só lendo a prévia).
 
-- **Provado:** trilhas do charco, da ruína e da vila e o píer livres de ponta a ponta.
-- **Fluidez, uma medida em janela:** praia 46 quadros por segundo com o lago e 51 sem ele; caminho da ruína 43.
-- **Falta:** a fogueira não acende nem dá descanso; a pia, o barco e a lamparina são cenário; a névoa da prévia não veio; tela cheia não foi medida; Novo jogo continua em Aldermere; falas novas à espera do sim de Felipe.
+- **Provado:** o jogo abre em Aldermere; o lugar tem nome no mapa; trilhas do charco, da ruína e da vila e o píer livres de ponta a ponta; a vila com moradores aparece.
+- **Fluidez, em janela, três medidas seguidas na praia:** 60 quadros por segundo com o lago. Sem ele, 37 a 42 noutro momento, com o Mac mais ocupado: não servem para comparar, só mostram que o lago não derruba o jogo. Largo da vila: 48. Logo ao chegar, enquanto carrega, a praia chegou a marcar 16.
+- **Falta:** a fogueira não acende nem dá descanso; pia, barco e lamparina são cenário; a névoa da prévia não veio; tela cheia não foi medida; Novo jogo continua em Aldermere; falas novas à espera do sim de Felipe.
 - Fotos: `imagens/jogo-*.jpg`.
