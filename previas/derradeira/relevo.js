@@ -71,8 +71,8 @@ export const chao=(u,v)=>{let h=base(u,v);if(u<-15&&u>-262){const d=u<PORTAO-2?v
 /* ---- quem mora: a casa abre, com um cômodo de frente; o resto do corpo é da fase 4 ---- */
 export const COMODO=6.4,LAJE=PATIO+.10;
 export const CASAS=[];
-{const quem=['dimas','inespe','cosmepa','bertalinha','joaquim','matilde','vaga'];let k=0;for(const l of LOTES){const rec=l.tipo==='receber';if(!rec&&!l.morada)continue;const w=l.u1-l.u0,f=rec?9.4:COMODO,px=0;l.abre=1;l.f=f;
-   CASAS.push({id:rec?'receber':quem[k++],l,u:l.uc,v:l.vf+l.s*(.42+f/2),du:0,dv:-l.s,ih:[w/2-.42+.2,f/2+.2],w,d:f,h:l.h-.15,piso:l.piso,aberta:1,morada:rec?0:1,pu:l.uc+px,pv:l.vf-l.s*1.1});}}
+{const quem=['dimas','inespe','cosmepa','bertalinha','joaquim','matilde','vaga'];let k=0;for(const l of LOTES){const rec=l.tipo==='receber',est=l.tipo==='estalagem';if(!rec&&!est&&!l.morada)continue;const w=l.u1-l.u0,f=rec?9.4:est?9:COMODO,px=est?w*.27*l.s:0;l.abre=1;l.f=f;l.px=px;
+   CASAS.push({id:rec?'receber':est?'estalagem':quem[k++],l,u:l.uc,v:l.vf+l.s*(.42+f/2),du:0,dv:-l.s,ih:[w/2-.42+.2,f/2+.2],w,d:f,h:est?3.35:l.h-.15,piso:l.piso,aberta:1,morada:rec||est?0:1,pu:l.uc+px,pv:l.vf-l.s*1.1});}}
 /* ---- a escada da ronda, encostada na muralha por dentro, do lado norte da porta ---- */
 export const ESC={g0:13,g1:27.5,g2:31.2,d0:-2.75,d1:-1.25,n:35};
 export const angulo=(u,v)=>{const a=Math.atan2((v-C.v)/FORA.b,(u-C.u)/FORA.a);let g=180-a*180/Math.PI;return g>180?g-360:g;};
@@ -85,6 +85,6 @@ export const piso=(u,v)=>{
     return chao(u,v);}
   if(u<-160&&u>-176&&v>0){const z=VIGIA.u-u,x=VIGIA.v-v,l=VIGIA.l/2;/* quadro da torre: olha para −u */if(Math.abs(x)<l+.4&&Math.abs(z)<l+.4)return S0V()+VIGIA.h+.09;if(x>l+.2&&x<l+1.7&&z>-l-9.35&&z<-l+.2)return Math.max(chao(u,v),S0V()+Math.min(1,(z+l+9.35)/8.5)*VIGIA.h+.13);if(x>l-.1&&x<l+1.7&&z>=-l+.2-1&&z<-l+2)return S0V()+VIGIA.h+.09;}
   if(Math.abs(v-eixo(u))<1.22)for(const p of PONTES)if(Math.abs(u-p)<.78)return S(u)+.09;
-  for(const l of LOTES)if(l.abre&&u>l.u0&&u<l.u1){const q=l.s*(v-l.vf);if(q>-.25&&q<.42+l.f)return l.piso;if(q>-1.1&&q<=-.25&&Math.abs(u-l.uc)<.75)return Math.max(chao(u,v),l.piso-(q>-.62?.06:.24));break;}
+  for(const l of LOTES)if(l.abre&&u>l.u0&&u<l.u1){const q=l.s*(v-l.vf);if(q>-.25&&q<.42+l.f)return l.piso;if(q>-1.1&&q<=-.25&&Math.abs(u-l.uc-l.px)<.75)return Math.max(chao(u,v),l.piso-(q>-.62?.06:.24));break;}
   const h=chao(u,v);if(u>-148&&u<-120&&Math.abs(v-eixo(u)-3.7)<.6)return h+.09;return h;};
 let s0v=null;const S0V=()=>s0v??(s0v=chao(VIGIA.u,VIGIA.v));

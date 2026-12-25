@@ -37,6 +37,12 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
 
+## Pedido de 25/12, à tarde: foco total no ambiente
+
+Palavras de Felipe: "foco total no envoirement completar o que falta e arrumar o que ja esta pronto mas precisa de ajustes [...] certifique-se que nenhum quadrante do mapa pareça procedual generico e linear garanta que a fotografia do jogador seja de um cenario natural interessante e vivo. inclua mais ambientes de horror [...] os enforcados, condenados enjaulados, escravos acorrentados o ambiente de barathrum é como um pugatorio de dante".
+
+Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata (`89y`), espiga e flor no campo (`89zn`), Os Sete Degraus, sete cenas de castigo na beira das estradas (`89zm`), e a auditoria por quadro de 1,5 km (`ferramentas/foto/ilha/quadrantes-*.json`). Só entram na `main` com fotos vistas e FPS medido.
+
 ## Em andamento agora (não pegar)
 
 | Frente | Branch de trabalho | Estado em 23/12, 23h |
@@ -96,7 +102,7 @@ Os prompts-mestres de cada cidade, das telas e do som estão com Felipe, não no
 | Masmorras | nada agora; a próxima é a prévia 3D da cripta | `MASMORRAS.md`, `previas/masmorras/` |
 | Ferrugal | nada: a cidade, a mina e quatro interiores estão no jogo; sem anões (ver `RECRIACAO.md`) | `FERRUGAL-MONTES.md`, `previas/ferrugal-no-jogo/` |
 | Ukhumar | nada: está no jogo desde 22/12 | `UKHUMAR-BABILONIA.md`, `previas/ukhumar-no-jogo/` |
-| Derradeira | nada: fase 4 em curso desde 25/12. Seis casas com móveis próprios no jogo; faltam a estalagem por dentro, o padre e a noite de portão fechado | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
+| Derradeira | nada: fase 4 em curso desde 25/12. Casas, estalagem, padre e noite de portão fechado feitos; ver em `DERRADEIRA-FASE3.md` o que já passou no teste | `DERRADEIRA-FASE3.md`, `DERRADEIRA-FORTIFICADA.md`, `previas/derradeira/` |
 | Salmoura | farol baixo ou alto; uma capela ou duas | `SALMOURA-LACUSTRE.md`, `previas/salmoura/cidade/` |
 | Hrafnvik | nada: cidade, interiores e dez moradores estão no jogo; prévias do canal e da rampa de carroça, já decididos; sons | `HRAFNVIK.md`, `previas/hrafnvik-no-jogo/` |
 | Telas | testar com controle de verdade | `AUDITORIA-TELAS.md`, `previas/telas-fase8/` |
@@ -113,7 +119,7 @@ O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mund
 | – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 98% | o Felipe ouvir os sons |
 | – Ukhumar | | 65% | interiores, noite |
-| – Derradeira | | 65% | estalagem por dentro, padre, noite de portão fechado |
+| – Derradeira | | 80% | som gravado do portão, quarto da estalagem, medir FPS |
 | – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |
 | – Aldermere | | 30% | cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), fase 3 em prévia desde 23/12: as 11 ruas, a praça e St. Cuthbert no acabamento da Rua do Sal (`previas/vila-nevoeiro/cidade/`), já assada e aberta no jogo em teste, na `main`, com `?aldermere=nova`; faltam cripta, casa da viúva, percurso e FPS, que ainda abre a vila antiga |
@@ -247,7 +253,7 @@ Usar `python3 ferramentas/servidor.py 8765` e abrir `http://localhost:8765/previ
    - **Medido no M1 com o Mac livre, na bateria, 1920×1080:** 16 a 18 ms por quadro em cinco pontos (o teto da tela, perto de 60 FPS), 20 a 21 ms nos piores; carrega em 3,8 s; o jogo abre em 9,3 s.
    - **Interiores:** onze casas abertas, no jogo desde 23/12. Fotos em `previas/aurelia-interiores/`, estado e medidas em [SETE-SELOS-ROMA.md](SETE-SELOS-ROMA.md). Falta medir o quadro com o Mac livre.
    - **Falta:** `ferramentas/assados` precisa ser refeito se o relevo da ilha mudar; o musgo alaranjado da estrada na chegada; a fonte, que na prévia aprovada tem seis bicas correndo e no jogo está toda seca até o fim da missão.
-   **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. Falta a fase 4.
+   **Derradeira: no jogo desde 22/12.** Medido no M1 em três pontos (entrada, meio e praça), 1920×1080: 18 a 20 ms por quadro. Salvar lá e continuar funciona. **Fase 4 no jogo desde 25/12:** estalagem por dentro, Padre Remígio e a noite de portão fechado ([DERRADEIRA-FASE3.md](DERRADEIRA-FASE3.md)). Falta medir o FPS com a fase 4, o quarto de cima da estalagem e a gravação do portão.
    **Ferrugal, a da Forja: no jogo desde 22/12, noite.** Cidade inteira e a mina, com a missão do Turno Perdido. Fotos em `previas/ferrugal-no-jogo/`.
    - **Como se refaz:** `python3 ferramentas/servidor.py`, abrir `/previas/ferrugal/trecho/assar.html` (`?cena=fundo` para a mina, `?cena=salas` para os interiores), depois `python3 ferramentas/ferrugal.py` e `python3 build.py`. `16c` e `88g` são gerados: editar `ferramentas/ferrugal*.{py,js}`. Refazer se o relevo da ilha mudar.
    - **Medido no M1, na bateria, 11h, 1920×1080:** 21 a 28 ms por quadro em seis pontos (36 a 47 FPS); sem a cidade, 21 ms. A cidade carrega em 7 s. Noite e mina sem FPS medido.

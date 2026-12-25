@@ -93,6 +93,7 @@
     bertalinha:{corpo:'vestido',cor:'ruiva',manga:'crua',lama:.08,remendo:1},                          // a costureira usa cor: o pano é dela
     joaquim:{corpo:'habito',cor:'nevoa',cabeca:'capuz',cab:'cinza',lama:.4},         // voltou duas vezes: já veste a névoa
     matilde:{corpo:'vestido',cor:'carvao',cabeca:'capuz',cab:'fumo',capa:'nevoa',lama:.12,remendo:1},
+    remigio:{corpo:'habito',cor:'carvao',cabeca:'capuzBaixo',cab:'fumo',luva:1,lama:.35,remendo:1},     // batina de quem conserta portão: luva de couro e barro na barra
     linocruz:{corpo:'tunica',cor:'musgo',manga:'crua',calca:'parda',longa:1.2,lama:.5,remendo:1}};       // túnica herdada, comprida demais
   /* ---- Hrafir: lã pesada, pele e capa com óleo de peixe; bota de barco, luva e gorro ---- */
   const HR={
