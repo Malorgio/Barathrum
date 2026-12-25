@@ -17,7 +17,9 @@ apuro:{
     if(cai){damagePlayer(Math.min(player.hp-1,player.maxHp*.2),{trueDmg:true});fe('O nó molhado cedeu nos últimos metros.');}};
   const prende=(ax,az,bx,bz)=>{solta();E.no=[ax,az,bx,bz];const ya=groundH(ax,az)+.10,yb=groundH(bx,bz)+.05,L=hyp(bx-ax,bz-az)||1,ux=(bx-ax)/L,uz=(bz-az)/L;
     /* deita até a borda, dobra e cai por fora da pedra */let b=L;for(let d=0;d<L;d+=.1)if(groundH(ax+ux*d,az+uz*d)<ya-.6){b=d;break;}
-    const p=(d,y)=>new THREE.Vector3(ax+ux*d,y,az+uz*d),f=Math.min(L,b+.28),V=[p(0,ya)];if(b>.5)V.push(p(b*.5,groundH(ax+ux*b*.5,az+uz*b*.5)+.08));V.push(p(Math.max(.1,b-.05),ya+.04),p(f,ya-.18),p(f+.03,ya+(yb-ya)*.5),p(f,yb+.35),p(Math.min(L,f+.5),yb));
+    /* a pedra que se vê passa da borda do chão: um raio de fora para dentro acha a face, uma vez por nó */
+    let face=b;{const t0=performance.now(),rc=new THREE.Raycaster();for(const k of[.25,.5,.8]){const y=ya+(yb-ya)*k,F=L+3;rc.set(new THREE.Vector3(ax+ux*F,y,az+uz*F),new THREE.Vector3(-ux,0,-uz));rc.camera=camera;rc.far=F;const H=rc.intersectObjects(scene.children.filter(o=>o!==player.group&&!o.isSprite&&!o.isPoints),true).filter(h=>h.object.visible&&h.object.isMesh&&!h.object.isSkinnedMesh&&h.object!==P.g);const h=H.find(h=>h.distance>.6);if(h)face=Math.max(face,Math.min(L+1.5,F-h.distance));}E.raio=[+b.toFixed(2),+face.toFixed(2),Math.round(performance.now()-t0)];}
+    const p=(d,y)=>new THREE.Vector3(ax+ux*d,y,az+uz*d),f=Math.max(b+.28,face+.07),V=[p(0,ya)];if(b>.5)V.push(p(b*.5,groundH(ax+ux*b*.5,az+uz*b*.5)+.08));V.push(p(Math.max(.1,f-.2),ya+.05),p(f,ya-.18),p(f+.03,ya+(yb-ya)*.5),p(f,yb+.35),p(f+.5,yb));
     malha=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(V,false,'catmullrom',.15),48,.022,6),cord);malha.castShadow=true;malha.userData.keep=true;scene.add(malha);
     its.push(addInteract('vila',bx,bz,1.6,'Subir pela corda',()=>V8.faz('subindo',5,()=>{vai(ax,az,true);player.st=Math.max(0,player.st-45);})),
       addInteract('vila',ax,az,1.3,'Descer pela corda',()=>V8.faz('descendo',3.5,()=>vai(bx,bz)),{cond:()=>!keys.ShiftLeft}),
