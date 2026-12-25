@@ -1,6 +1,6 @@
 # O que Anda na Névoa: estudo e prévia
 
-Sétimo da ordem em `docs/INIMIGOS-COMBATE.md` (seção 7) e primeira criatura. Prévia aprovada por Felipe em 25/12. Ainda não está no jogo.
+Sétimo da ordem em `docs/INIMIGOS-COMBATE.md` (seção 7) e primeira criatura. Prévia aprovada por Felipe em 25/12. No jogo normal desde 25/12, com o sim dele.
 
 Abrir: servidor de `previas/inimigos/servidor.py` e `http://localhost:8961/previas/inimigos/nevoa/index.html`.
 
@@ -43,7 +43,7 @@ Ligado no jogo normal em 25/12, com o sim de Felipe. Para ver: `index.html?cena=
 - **Custo:** 16 s a menos de 7,5 m dão dor de ouvido até o dia seguinte: tudo soa abafado. **Deixa** o tendão longo. Um só; morto, não volta. Grava morto, revistado e a dor.
 - **Peso:** 32 mil triângulos de perto, 6 mil de longe.
 - **Fotos do jogo:** [vulto](../fotos/jogo-nevoa-vulto.jpg), [pisão](../fotos/jogo-nevoa-pisao.jpg), [baque](../fotos/jogo-nevoa-baque.jpg), [sino](../fotos/jogo-nevoa-sino.jpg), [tornozelo](../fotos/jogo-nevoa-tornozelo.jpg), [esteio](../fotos/jogo-nevoa-esteio.jpg), [morto](../fotos/jogo-nevoa-morto.jpg), [noite](../fotos/jogo-nevoa-noite.jpg).
-- **FPS no jogo sem medida válida.** Em 25/12, com o Mac sobrecarregado (carga de 22 a 33), 1280 por 720: média de 16 de dia e 15 à noite com ele, 18 e 16 sem ele. A diferença é pequena, mas os 30 ainda não foram provados ali. Medir com o Mac livre.
+- **FPS no jogo**, 1280 por 720, em 25/12, já com o céu novo: média de cerca de 32 de dia com ele (quatro medidas, de 19 a 46) e 37 sem ele; à noite, cerca de 32 com e sem ele. Passa dos 30 na média, mas com quedas: o Mac tinha outros programas abertos.
 - **Testado** em roteiro automático: andar, escuta, espera de 40 s, pisão (acerto, bloqueio, rolamento, saída), sino, fogo, cortes, morte, tendão, dor de ouvido e gravação.
 - **Refazer:** `assar.html` e `assar.html?so=varzea` gravam em `ferramentas/assados/nevoa-jogo/`; `python3 ferramentas/nevoa.py` gera `src/v8/88yh-nevoa-corpo.js` e `assets/nevoa/`; `python3 build.py`. À mão: `varzea.js`, `16t-baixada.js`, `88yi-baixada.js` e `88yj-nevoa-luta.js`.
 
