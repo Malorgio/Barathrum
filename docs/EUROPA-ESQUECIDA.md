@@ -25,7 +25,9 @@ As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. 
 
 **Como refazer:** servir a pasta, abrir `ferramentas/europa/assar.html` e chamar `await assa('torre')` (o anel com `{raio:92,G:88,CEL:.5}`, o lacustre com `{raio:68,G:64}`); depois `python3 ferramentas/europa.py` e `python3 build.py`. O chão medido no jogo está em `ferramentas/europa/relevo.json`; a medição, em `ferramentas/foto/ilha/europa-chao.json`. Contas em `16v`, ligação em `89xb`, obra em `89b-europa.js`. Prova: `ferramentas/foto/ilha/europa.py`.
 
-**Falta:** gente, ovelhas, corvos e cavalo das prévias; fumaça e som; recompensas; FPS na tomada.
+**Bichos e fogo (25/12):** ovelhas que pastam e fogem, corvos que levantam voo e voltam, lareira na casa de turfa e velas (`89c-europa-bichos.js`).
+
+**Falta:** gente e o cavalo do Anel; fumaça nas chaminés; som próprio; recompensas; FPS na tomada.
 
 ## Ver
 
