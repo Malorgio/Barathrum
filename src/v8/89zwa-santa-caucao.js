@@ -24,7 +24,7 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
   const lampVM=new THREE.MeshStandardMaterial({color:0x4a3c24,roughness:.25,metalness:.1,transparent:true,opacity:.42,emissive:0xff9a40,emissiveIntensity:.05,vertexColors:true,depthWrite:false});lampVM.userData.v8a=true;
   const chamaM=new THREE.MeshBasicMaterial({color:0xffb24a,side:THREE.DoubleSide,vertexColors:true,toneMapped:false});chamaM.userData.v8a=true;
   const bronzeM=new THREE.MeshStandardMaterial({color:0x5c4a2e,roughness:.5,metalness:.7,vertexColors:true});bronzeM.userData.v8a=true;
-  const extM=pedM.clone();extM.color.setRGB(1.62,1.24,.92);extM.userData.v8a=true;
+  const extM=pedM.clone();extM.color.setRGB(2.75,2.15,1.62);extM.userData.v8a=true;
   const uIn={value:.5};
   const sombraDentro=m=>{const a=m.onBeforeCompile;m.onBeforeCompile=sh=>{a&&a.call(m,sh);sh.uniforms.uIn=uIn;sh.uniforms.uZ0={value:Z0};sh.uniforms.uOX={value:OX};if(!/varying vec3 vW;/.test(sh.vertexShader)){sh.vertexShader='varying vec3 vW;\n'+sh.vertexShader.replace('#include <fog_vertex>','#include <fog_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');sh.fragmentShader='varying vec3 vW;\n'+sh.fragmentShader;}
     sh.fragmentShader='uniform float uIn;uniform float uZ0;uniform float uOX;\nfloat stDentro(vec3 p,float z0){float u=p.x-uOX,v=z0-p.z;float d=0.;if(abs(u)<3.15&&v>.85&&v<7.15)d=1.;if(abs(u)<7.65&&v>8.0&&v<30.8)d=1.;if(abs(u)<12.25&&v>30.0&&v<37.25)d=1.;if(abs(u)<4.35&&v>30.0&&v<46.)d=1.;if(v>=46.&&length(vec2(u,v-46.))<4.45)d=1.;return d;}\n'+sh.fragmentShader.replace('#include <aomap_fragment>','#include <aomap_fragment>\nif(stDentro(vW,uZ0)>.5){reflectedLight.indirectDiffuse*=uIn;reflectedLight.indirectSpecular*=uIn*.5;}');};m.customProgramCacheKey=()=>'caucaoDentro'+(a?a.toString().length:0);return m;};
@@ -331,6 +331,8 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
   addInteract('vila',OX,Zv(42.2),2,'Olhar o altar',()=>showDialogue('A Santa Caução','Quem devia uma pena deixava aqui alguém da casa, até pagar. O padre anotava o nome, a dívida e o prazo. As torres não têm fresta para a estrada: a galeria inteira foi feita para olhar o adro.'));
   addInteract('vila',OX+2.6,Zv(-7.4),2.4,'Ler a laje da escadaria',()=>showDialogue('A laje','"QUEM SOBE COM OUTRO E DESCE SÓ, DESÇA SEM OLHAR." O degrau de baixo está gasto no meio. Os de cima, só do lado direito.'));
   if(!PLACES.some(p=>p.id==='caucao'))PLACES.push({id:'caucao',name:'a Santa Caução',x:OX,z:Zv(20),r:46});
+  /* a mata não planta no terraço nem na escadaria */
+  {const I=V8.ilha,l=I.livre,b=I.bosque,c=I.cidade,meu=(x,z)=>{const u=x-OX,v=Z0-z;return Math.abs(u)<(v<-6?13:24)&&v>-34&&v<62;};I.livre=(x,z)=>!meu(x,z)&&l(x,z);I.bosque=(x,z)=>meu(x,z)?0:b(x,z);I.cidade=(x,z)=>meu(x,z)||!!(c&&c(x,z));}
   /* de longe, só o que se vê */
   {let t=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((t-=dt)>0)return;t=.4;const on=player.zone==='vila'&&hyp(player.pos.x-OX,player.pos.z-Zv(22))<1100;for(const o of G)o.visible=on;halo.visible=on&&halo.visible;};}
 
@@ -374,7 +376,7 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
      if(pt){hm.uniforms.uOp.value=.35+n*.55;hm.uniforms.uPx.value=pm.uniforms.uPx.value=innerHeight;}
      if(feixes.visible){arruma();const sol=Math.max(0,sd_.y);fm.uniforms.uOp.value=ss(.3,.7,dia)*ss(.04,.25,sol)*Math.min(1.3,celestialLight.intensity/1.05);}
      pm.uniforms.uOp.value=den?.22+.35*fm.uniforms.uOp.value:0;
-     /* luz indireta: de dia meia, à noite quase nada; a vela manda */uIn.value=den?.5-.25*n:.5;
+     /* luz indireta: de dia meia, à noite quase nada; a vela manda */uIn.value=den?1.25-.55*n:1;
      for(const l of LZ)l.intensity=l.userData.b*(.55+.45*n);
      const na=V8.naNave();if(na)liga();if(lacoG){const alvo=na?.10*settings.volume:0;lacoG.gain.value+=(alvo-lacoG.gain.value)*Math.min(1,dd*1.5);}
      /* o canto: o coro do ofício. Ao entrar pela primeira vez no dia, nas Vésperas (18h) e nas Completas (21h) */

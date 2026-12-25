@@ -50,7 +50,7 @@ Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções
 
 **Teste na nuvem:** `.github/workflows/teste-no-jogo.yml`. Escreva o roteiro em `ferramentas/foto/nuvem/`, ponha o nome em `lote.txt` e envie para um branch `teste/…`; as fotos saem como artefato. A placa de vídeo de lá é virtual: **serve para erro e imagem, não para FPS**. Enviar de novo ao mesmo branch cancela o que estiver rodando nele.
 
-**Escrito em `itens/ambiente`, em teste, fora da `main`:** Ukhumar e Aurelia refeitas; catedral de Derradeira (`previas/derradeira/fase2/vila.js`, `catedral`); céu com nuvem, ar limpo em tempo limpo e neve com vento; repouso do corpo e material de perto; busca nos comandos; recipientes de saque nas trilhas (`89zs`); quinze encaixes (`89zt`); dono de cada arma e armadura (`89zu`); tela de carga com item (`89zv`); terra seca sem poça, encosta com grão de perto (`89x-ilha-chao`) e pedra do deserto na cor da areia (`89y-ilha-mata`); capim em lâmina fora de Derradeira; Seu Tomé calado no sandbox; nome de lugar que não atrasa depois da viagem (`89za`). A catedral foi vista no jogo, por fora e no portal, e lê bem. Roteiro `telas-carga`: fotos sem personagem para as telas de Aurelia, Ukhumar e Derradeira. FPS: nada medido.
+**Escrito em `itens/ambiente`, levado à `main` em 25/12, à noite; sem FPS medido:** Ukhumar e Aurelia refeitas; catedral de Derradeira (`previas/derradeira/fase2/vila.js`, `catedral`); céu com nuvem, ar limpo em tempo limpo e neve com vento; repouso do corpo e material de perto; busca nos comandos; recipientes de saque nas trilhas (`89zs`); quinze encaixes (`89zt`); dono de cada arma e armadura (`89zu`); tela de carga com item (`89zv`); terra seca sem poça, encosta com grão de perto (`89x-ilha-chao`) e pedra do deserto na cor da areia (`89y-ilha-mata`); capim em lâmina fora de Derradeira; Seu Tomé calado no sandbox; nome de lugar que não atrasa depois da viagem (`89za`). A catedral foi vista no jogo, por fora e no portal, e lê bem. Roteiro `telas-carga`: fotos sem personagem para as telas de Aurelia, Ukhumar e Derradeira. FPS: nada medido.
 
 **Escrito em 25/12, fim da tarde (teste conjunto na nuvem: 0 erro em saque, quadros, ar, corpo e telas de carga):**
 - Chão de perto (`89yb-miudo.js`): seixos, gravetos, urze, samambaia baixa e ossadas numa janela de 100 m; pedras em grupo no campo aberto (`89y`).
@@ -58,7 +58,7 @@ Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções
 - Cinco lugares de pena novos (`89zo`): Os da Volta, Os Calados, Os Fiadores, A Porta do Perdão, A Balança. São 17 ao todo.
 - Saque (`89zs`): urna só abre com golpe; metade dos baús e cofres trancada (chave, arma ou tempo); tampa que abre com som; cova aberta; até 22 esconderijos longe das trilhas.
 - Obras grandes nos trechos vazios (`89zx-marcos.js`): escada, arcos, estacas, barco da serra, leitos, cais, moenda e muro, uma por pedaço de 1,3 km. Roteiro `marcos`, branch `teste/marcos`.
-- **Igreja da primeira vila fora de Aldermere** (pedido de Felipe, 25/12): `89d` só limpa o terreno; o interior aprovado vive na **Santa Caução** (`89zwa-santa-caucao.js`), igreja-forte sobre terraço, em ponto livre da ilha escolhido pelo código. A cripta tem duas bocas, e quem desce sobe por onde entrou.
+- **Igreja da primeira vila fora de Aldermere** (pedido de Felipe, 25/12): `89d` só limpa o terreno; o interior aprovado vive na **Santa Caução** (`89zwa-santa-caucao.js`), igreja-forte sobre terraço, em (3423, -1888). Fotos do teste em `previas/santa-caucao/`, de antes de clarear a pedra e tirar o pinheiro da escadaria. A cripta tem duas bocas, e quem desce sobe por onde entrou.
 - **A Aldermere nova é a que abre.** A vila antiga ocupava o mesmo chão e saiu; só volta com `?aldermere=antiga`, para comparar. Faltam nela cripta própria, percurso e FPS.
 - `I.cidade` não conhece todas as cidades: para saber se um ponto é de cidade, some `V8.destino('vila',x,z)[0]!=='A província'`.
 - Três vidas em quinze objetos (`89zw-vidas.js`): sem lista e sem prêmio.
@@ -92,7 +92,7 @@ Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata 
 - **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
 - **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
 
-**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; não atualizar o app instalado sem ordem nova.
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, fim da sessão).
 
 ## Como começar
 
