@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Prepara os corpos do Vazio: lê o MakeHuman (CC0) e as roupas da comunidade, põe tudo na pose de repouso do esqueleto do jogo
 e grava um arquivo cru que previas/inimigos/vazio/montar.html transforma em corpo pronto.
-uso (guardas do Destacamento; Caçador; Assassinos): o mesmo, com a palavra guardas, cacador ou emboscada no lugar de PASTA_DOS_OSSOS
+uso (guardas do Destacamento; Caçador; Assassinos): o mesmo, com a palavra guardas, cacador, emboscada ou mercenarios no lugar de PASTA_DOS_OSSOS
 uso: python3 -I ferramentas/vazio.py MAKEHUMAN/data PASTA_DAS_PECAS SAIDA.bin PASTA_DOS_OSSOS
    PASTA_DOS_OSSOS: ossos.json {arquivo:[nome,...]} e obj/*.obj do BodyParts3D 4.0 (CC BY 4.0)"""
 import json,math,re,struct,sys,glob,os
 D,R,OUT,BP=sys.argv[1:5]
-GUARDA=BP in('guardas','cacador','emboscada')  # os dois do Destacamento, o Caçador e os três da Emboscada: gente viva, sem ossos à mostra, as duas mãos fechadas
+GUARDA=BP in('guardas','cacador','emboscada','mercenarios')  # os dois do Destacamento, o Caçador e os três da Emboscada: gente viva, sem ossos à mostra, as duas mãos fechadas
 q2=math.sqrt(.5)
 V=[];VT=[];G={};g=''
 for l in open(D+'/3dobjs/base.obj'):
@@ -45,6 +45,14 @@ if GUARDA:
           ('head/head-square',.6),('head/head-round',.3),('head/head-scale-horiz-incr',.45),('nose/nose-base-down',.3),('nose/nose-flaring-incr',.7),('nose/nose-point-width-incr',.8),('nose/nose-scale-horiz-incr',.4),('chin/chin-width-incr',.6),('neck/neck-scale-horiz-incr',.6),('eyebrows/eyebrows-trans-down',.7)]+par('cheek/%s-cheek-volume-incr',.35)+par('eyes/%s-eye-bag-incr',.7)+par('eyes/%s-eye-scale-decr',.4),
         'besta':[(M+'caucasian-female-young',.85),(M+'caucasian-female-old',.15),(M+'universal-female-young-averagemuscle-minweight',.85),(M+'universal-female-old-averagemuscle-minweight',.15),
           ('head/head-rectangular',.45),('nose/nose-hump-incr',.35),('nose/nose-scale-vert-incr',.3),('chin/chin-prominent-incr',.25),('mouth/mouth-scale-vert-decr',.25),('eyebrows/eyebrows-trans-down',.3)]+par('cheek/%s-cheek-bones-incr',.6)+par('cheek/%s-cheek-volume-decr',.5)+par('eyes/%s-eye-bag-incr',.4)}
+    if BP=='mercenarios':FORMAS={
+        # brutamontes: enorme, barriga e pescoço de touro, nariz quebrado; duelista: moço, seco, queixo fino; caçador de recompensa: velho de estrada, rosto cavado
+        'bruto':[(M+'caucasian-male-old',.45),(M+'caucasian-male-young',.55),(M+'universal-male-old-maxmuscle-maxweight',.40),(M+'universal-male-young-maxmuscle-maxweight',.30),(M+'universal-male-young-maxmuscle-averageweight',.30),
+          ('head/head-square',.7),('head/head-fat-incr',.35),('head/head-scale-horiz-incr',.4),('nose/nose-hump-incr',.6),('nose/nose-flaring-incr',.8),('nose/nose-point-width-incr',.9),('nose/nose-scale-horiz-incr',.6),('chin/chin-width-incr',.7),('chin/chin-prominent-incr',.4),('neck/neck-scale-horiz-incr',.8),('neck/neck-scale-depth-incr',.5),('eyebrows/eyebrows-trans-down',.9),('forehead/forehead-nubian-incr',.4)]+par('cheek/%s-cheek-volume-incr',.3)+par('eyes/%s-eye-scale-decr',.5)+par('eyes/%s-eye-bag-incr',.6),
+        'duelista':[(M+'caucasian-male-young',.92),(M+'caucasian-male-old',.08),(M+'universal-male-young-averagemuscle-minweight',.75),(M+'universal-male-young-maxmuscle-minweight',.25),
+          ('head/head-oval',.5),('head/head-triangular',.35),('nose/nose-curve-convex',.4),('nose/nose-point-width-decr',.5),('nose/nose-scale-vert-incr',.25),('chin/chin-triangle',.45),('chin/chin-prominent-incr',.35),('mouth/mouth-scale-vert-decr',.2),('eyebrows/eyebrows-angle-down',.35)]+par('cheek/%s-cheek-bones-incr',.7)+par('cheek/%s-cheek-inner-decr',.4)+par('cheek/%s-cheek-volume-decr',.5),
+        'recompensa':[(M+'caucasian-male-old',.80),(M+'caucasian-male-young',.20),(M+'universal-male-old-averagemuscle-minweight',.55),(M+'universal-male-old-averagemuscle-averageweight',.45),
+          ('head/head-rectangular',.65),('nose/nose-hump-incr',.7),('nose/nose-point-down',.4),('nose/nose-scale-vert-incr',.4),('chin/chin-height-incr',.4),('chin/chin-width-incr',.3),('mouth/mouth-angles-down',.6),('mouth/mouth-scale-vert-decr',.4),('eyebrows/eyebrows-trans-down',.6),('forehead/forehead-temple-decr',.5)]+par('cheek/%s-cheek-bones-incr',.6)+par('cheek/%s-cheek-volume-decr',.9)+par('cheek/%s-cheek-inner-decr',.5)+par('eyes/%s-eye-bag-incr',.9)+par('eyes/%s-eye-eyefold-down',.5)}
     for f in FORMAS:FORMAS[f]=[x for x in FORMAS[f] if os.path.exists(f'{D}/targets/{x[0]}.target') or print('falta',x[0])]
 def nosso(b):
     s={'L':'E','R':'D'}.get(b[-1],'') if b[-2:-1]=='.' else ''
@@ -183,6 +191,7 @@ PECAS={'tunica':'rehmanpolanski_viking_tunic','bota':'punkduck_medieval_boots','
 QUER={'velho':['tunica','capuzBaixo','calca'],'soldado':['tunica','bota','capuz','capuzBaixo','calca','saia']}
 if BP=='cacador':QUER={'cacador':['tunica','bota','capuz','capuzBaixo','calca']}
 elif BP=='emboscada':QUER={'faca':['tunica','bota','capuz','capuzBaixo','calca'],'rede':['tunica','bota','capuzBaixo','calca'],'besta':['tunica','bota','capuz','capuzBaixo','calca']}
+elif BP=='mercenarios':QUER={'bruto':['tunica','bota','capuzBaixo','calca'],'duelista':['tunica','bota','calca'],'recompensa':['tunica','bota','capuzBaixo','calca','saia']}
 elif GUARDA:QUER={'escudeiro':['tunica','bota','capuz','calca'],'lanceiro':['tunica','bota','capuz','capuzBaixo','calca','saia']}
 for fn,L in FORMAS.items():
     P=forma(L);um,Q=fazer(P,marcos_mh(P))
