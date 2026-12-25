@@ -1,8 +1,31 @@
 # Europa esquecida: lugares entre as cidades
 
-**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** eles entram no jogo uma região por vez, em versão leve. Os outros 33 lugares ainda não têm prévia e continuam exigindo o sim dele antes de entrar.
+**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). Os outros 33 lugares ainda não têm prévia e continuam exigindo o sim dele antes de entrar.
 
 São lugares pequenos, inspirados na Europa medieval pouco conhecida, que dão dono, trabalho e perigo ao caminho entre as sete cidades. Não há oitava cidade.
+
+## No jogo
+
+Os dez lugares da primeira leva, com chão, esbarrão, nome no mapa e textos de leitura. Fotos em [`no-jogo/`](../previas/europa-esquecida/no-jogo/).
+
+As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. Forma e desenho são os aprovados; a posição mudou onde o terreno não servia:
+
+| Lugar (id) | Posição no jogo | Distância da aprovada | Motivo |
+|---|---|---|---|
+| Torre (`torre`) | −2050, 360 | 0 | |
+| Celeiros (`horreos`) | −1152, 117 | 45 m | a estrada cortava a borda |
+| Oratório (`oratorio`) | 410, 3010 | 0 | |
+| Povoado da Estaca Baixa (`lacustre`) | −1150, 2880 | 412 m | a passarela não chegava à margem |
+| Estrada de Tábua (`turfa`) | −3958, 848 | 59 m | misturava-se com o Charco dos Vazios |
+| Casa de turfa (`casaturfa`) | 810, −2380 | 330 m | desnível de mais de 80 m em volta |
+| Anel (`anel`) | 2080, −2860 | 402 m | encosta |
+| Igreja (`igreja`) | −4570, −1590 | 0 | |
+| Kulla (`kulla`) | −1860, −2960 | 54 m | encosta |
+| Campo dos Sem-Povo (`stecci`) | 2050, −280 | 81 m | encosta; fica na neve, a prévia era de capim seco |
+
+**Como refazer:** servir a pasta, abrir `ferramentas/europa/assar.html` e chamar `await assa('torre')` (o anel com `{raio:92,G:88,CEL:.5}`, o lacustre com `{raio:68,G:64}`); depois `python3 ferramentas/europa.py` e `python3 build.py`. O chão medido no jogo está em `ferramentas/europa/relevo.json`; a medição, em `ferramentas/foto/ilha/europa-chao.json`. Contas em `16v`, ligação em `89xb`, obra em `89b-europa.js`. Prova: `ferramentas/foto/ilha/europa.py`.
+
+**Falta:** gente, ovelhas, corvos e cavalo das prévias; fumaça e som; recompensas; FPS na tomada.
 
 ## Ver
 

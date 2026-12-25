@@ -19,6 +19,7 @@
   {const l=I.livre,b=I.bosque,p=I.pele,sc=V8.semCapim,perto=(P,X,Z,r)=>Math.hypot(X-P.x,Z-P.z)<r;
    I.livre=(X,Z)=>{const P=em(X,Z);return!(P&&perto(P,X,Z,P.Q-6))&&l(X,Z);};
    I.bosque=(X,Z)=>{const P=em(X,Z);return P&&perto(P,X,Z,P.Q-4)?0:b(X,Z);};
+   const ci=I.cidade;I.cidade=(X,Z)=>{const P=em(X,Z);return!!(P&&perto(P,X,Z,P.Q-6))||!!(ci&&ci(X,Z));};/* a mata da ilha não planta dentro do lugar */
    I.pele=(R,X,Z)=>{const r=p(R,X,Z)||R,P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);if(w>0){r.t=max(r.t,cam(P,x,z)*.95*w);r.g=mix(r.g,Math.sqrt(cap(P,x,z))*(1-cam(P,x,z)),w);}}return r;};
    V8.semCapim=(X,Z)=>{const P=em(X,Z);if(P){const x=X-P.x,z=Z-P.z;if(E.peso(P,x,z)>.5&&cap(P,x,z)<.1)return true;}return!!(sc&&sc(X,Z));};}
   /* brejo da Estrada de Tábua: nível da poça sobre o chão do centro; fora da tábua, afunda-se */
