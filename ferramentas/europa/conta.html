@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf-8><title>Europa esquecida: contagem</title><script type=module>
+/* monta cada lugar sem desenhar e conta triângulos por material e por peça */
+import{Cena,THREE}from'../../previas/europa-esquecida/comum.js';
+window.conta=async l=>{const t0=performance.now(),M=(await import('../../previas/europa-esquecida/lugares/'+l+'.js')).default,K=new Cena(M),nota=[];await K.chaoBruto();K.GE=[0];K.gente=async()=>{};K.pessoa=(i,x,z,ry,alt,y)=>{nota.push(['p',i,x,z,ry,alt,y]);return new THREE.Object3D();};let cap=0,ag=[];K.capim=o=>{cap++;return 0;};K.agua=(y,o)=>{ag.push([y,o&&o.r]);};K.chao=async o=>{K.oc=o;};await M.monta(K);
+ const tri=g=>(g.index?g.index.count:g.attributes.position.count)/3,o={lote:[],ins:[]};for(const[m,L]of K.lote)o.lote.push([(m.customProgramCacheKey?.()||'').slice(0,40),L.length,Math.round(L.reduce((s,q)=>s+tri(q[0]),0)/1e3)]);for(const[k,q]of K.ins)o.ins.push([k.slice(0,24),(q.m.customProgramCacheKey?.()||'').slice(0,18),q.M.length,tri(q.g),Math.round(q.M.length*tri(q.g)/1e3)]);
+ o.ins.sort((a,b)=>b[4]-a[4]);o.lote.sort((a,b)=>b[2]-a[2]);return{l,ms:Math.round(performance.now()-t0),loteK:o.lote.reduce((s,q)=>s+q[2],0),insK:o.ins.reduce((s,q)=>s+q[4],0),nIns:o.ins.length,pessoas:nota.length,cap,ag,extra:K.c.children.map(c=>c.type+':'+(c.count||'')+':'+(c.geometry?Math.round(tri(c.geometry)):'')).slice(0,12),fogos:(K.fogos||[]).length,lote:o.lote.slice(0,7),ins:o.ins.slice(0,8)};};window.PRONTO=1;
+</script>

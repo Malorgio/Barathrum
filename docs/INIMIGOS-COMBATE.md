@@ -285,7 +285,7 @@ Animal de trabalho, não veículo. Vem **por último**: o jogo não tem montaria
 | 3 | Escudeiro e lanceiro | primeira dupla: prova a formação (prévia e luta aprovadas; no jogo e na `main` desde 24/12) |
 | 4 | Caçador | prova a distância (prévia de 24/12, em `previas/inimigos/cacador/`; prévia e luta aprovadas; no jogo e na `main` desde 24/12) |
 | 5 | Assassinos | prova o bando (prévia de 24/12, em `previas/inimigos/emboscada/`; aprovada em 24/12; luta aprovada por Felipe em 25/12; no jogo e na `main` desde 25/12) |
-| 6 | Mercenários | prova preço e limite (prévia de 25/12, em `previas/inimigos/mercenarios/`: brutamontes de machado, duelista de cidade e caçador de recompensa; prévia aprovada por Felipe em 25/12; no jogo desde 25/12, na estrada de Aurelia, ainda desligado; luta aprovada por Felipe em 25/12; falta o sim dele para ligar no jogo normal e levar à `main`) |
+| 6 | Mercenários | prova preço e limite (prévia de 25/12, em `previas/inimigos/mercenarios/`: brutamontes de machado, duelista de cidade e caçador de recompensa; prévia aprovada por Felipe em 25/12; no jogo desde 25/12, na estrada de Aurelia; luta aprovada e ligado no jogo normal em 25/12, com o sim de Felipe) |
 | 7 | O que Anda na Névoa | primeira criatura, com estudo próprio |
 | 8 | Cavalo | maior de todos |
 

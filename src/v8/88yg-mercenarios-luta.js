@@ -2,7 +2,7 @@
    Ficha em docs/INIMIGOS-COMBATE.md, seção 5. Corpos e movimentos saem da prévia aprovada (88ye); o lugar é 16s e 88yf.
    Três contratados guardam a passagem. O brutamontes cobra, o duelista só aceita duelo ao primeiro sangue, o caçador quer o jogador vivo.
    Dá para pagar, perguntar quem paga, duelar ou lutar. Cada um para no próprio limite. No máximo dois atacam ao mesmo tempo.
-   DESLIGADO no jogo normal: só existe com ?mercenarios no endereço, até Felipe aprovar a luta (a condição mora em 16s). */
+   Ligado no jogo normal em 25/12, com o sim de Felipe. */
 if(V8.pouso){
   const G=V8.mercenario,K=V8.cavaleiro,P0=V8.pouso,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,LACO,PRATA,corre,anda,VC,CC,VA,CA,ESCALAS,MACHADO,MACA,ESPADA,poseM,prende,junto,muda}=G,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),hoje=()=>gameDay||1;

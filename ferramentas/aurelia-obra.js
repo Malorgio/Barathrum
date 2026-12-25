@@ -8,6 +8,7 @@
   const folga=()=>new Promise(r=>setTimeout(r,0));let ATIVO=null;
   const VENTO={value:0},uDia={value:1};
 /*MATERIAIS*/
+  S.matLeve=matLeve;S.aguaM=()=>aguaM();/* os arredores (88j2) usam os mesmos materiais */
   S.fotos={FT,TX,lado,ruido:()=>RUIDO};/* os interiores (88l2) usam as mesmas fotos */
   /* água: escura, com o céu no rasante */
   const aguaM=()=>{const m=new THREE.MeshStandardMaterial({color:0x0b1110,roughness:.12});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{tt:VENTO,tN:{value:RUIDO},dia:uDia});s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vQ;').replace('#include <begin_vertex>','#include <begin_vertex>\nvQ=position;');

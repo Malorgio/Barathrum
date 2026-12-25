@@ -50,6 +50,8 @@ sempre = list(dados)
 dados['ukhumar'] = pacote('ukhumar', {**arquivos('assets/ukhumar-nova'), 'gente_da_terra': ukh})
 dados['ukharred'] = pacote('ukharred', arquivos('assets/ukhumar-arredores'))
 dados['aurelia'] = pacote('aurelia', arquivos('assets/aurelia-nova'))
+dados['aurelia-arredores'] = pacote('aurelia-arredores', arquivos('assets/aurelia-arredores'))
+for _l in sorted(os.listdir('assets/europa')): dados['europa-' + _l] = pacote('europa-' + _l, arquivos('assets/europa/' + _l))  # Europa esquecida: um pacote por lugar e um das fotos
 dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
 dados['salmoura'] = pacote('salmoura', arquivos('assets/salmoura-nova'))
 dados['hrafnvik'] = pacote('hrafnvik', arquivos('assets/hrafnvik-nova'))
@@ -58,7 +60,7 @@ dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})
 dados['ferrugal-fotos'] = pacote('ferrugal-fotos', _f)
 dados['nevoeiro'] = pacote('nevoeiro', arquivos('assets/nevoeiro-nova'))
 if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermere', arquivos('assets/aldermere-nova'))  # em montagem, só com ?aldermere=nova
-if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # em montagem, só com ?lagoa=nova
+if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # píer, barco e ruína da Lagoa da Revelação
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))

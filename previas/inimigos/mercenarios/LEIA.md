@@ -20,11 +20,11 @@ Comuns: parado, andar, corrida, guarda, atingido, postura quebrada, queda, rendi
 - 1,14 milhão de triângulos nos três. No jogo entra a versão leve.
 - Todos os movimentos conferidos: nenhum número inválido, pés não afundam, ponta das armas até 24 m/s, pé apoiado escorrega no máximo 2,5 cm entre quadros.
 
-## No jogo (25/12), ainda desligado
+## No jogo (25/12)
 
-Luta aprovada por Felipe em 25/12; falta o sim dele para ligar no jogo normal e levar à `main`.
+Luta aprovada por Felipe em 25/12 e ligada no jogo normal, com o sim dele.
 
-Estrada de Aurelia, a 1.800 m da vila, num pouso com mural de contratos e fogo. Só existe com `mercenarios` no endereço: `index.html?cena=990,-1045,0&auto&mercenarios&hora=11`; com `?cena=` nada é salvo. Para ligar de vez, tirar a condição de `src/v8/16s-pouso.js`.
+Estrada de Aurelia, a 1.800 m da vila, num pouso com mural de contratos e fogo. Para ver: `index.html?cena=990,-1045,0&auto&hora=11`; com `?cena=` nada é salvo.
 
 - **Aviso:** o brutamontes manda parar a 9 m e toma a frente. Passar sem acertar a conta começa a luta.
 - **Pagar:** 60 de prata abrem a passagem por um dia, e ele avisa do próximo perigo.

@@ -1,8 +1,35 @@
 # Europa esquecida: lugares entre as cidades
 
-**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Nada entrou no jogo.** O próximo passo é Felipe aprovar, corrigir ou cortar cada prévia. A aprovação automática não vale aqui: este trabalho exige o sim dele antes de mexer em `src/`, `game-source.html` ou `mac/app/`.
+**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). Os outros 33 lugares ainda não têm prévia e continuam exigindo o sim dele antes de entrar.
 
 São lugares pequenos, inspirados na Europa medieval pouco conhecida, que dão dono, trabalho e perigo ao caminho entre as sete cidades. Não há oitava cidade.
+
+## No jogo
+
+Os dez lugares da primeira leva, com chão, esbarrão, nome no mapa e textos de leitura. Fotos em [`no-jogo/`](../previas/europa-esquecida/no-jogo/).
+
+As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. Forma e desenho são os aprovados; a posição mudou onde o terreno não servia:
+
+| Lugar (id) | Posição no jogo | Distância da aprovada | Motivo |
+|---|---|---|---|
+| Torre (`torre`) | −2050, 360 | 0 | |
+| Celeiros (`horreos`) | −1152, 117 | 45 m | a estrada cortava a borda |
+| Oratório (`oratorio`) | 410, 3010 | 0 | |
+| Povoado da Estaca Baixa (`lacustre`) | −1150, 2880 | 412 m | a passarela não chegava à margem |
+| Estrada de Tábua (`turfa`) | −3958, 848 | 59 m | misturava-se com o Charco dos Vazios |
+| Casa de turfa (`casaturfa`) | 810, −2380 | 330 m | desnível de mais de 80 m em volta |
+| Anel (`anel`) | 2080, −2860 | 402 m | encosta |
+| Igreja (`igreja`) | −4570, −1590 | 0 | |
+| Kulla (`kulla`) | −1860, −2960 | 54 m | encosta |
+| Campo dos Sem-Povo (`stecci`) | 2050, −280 | 81 m | encosta; fica na neve, a prévia era de capim seco |
+
+**Como refazer:** servir a pasta, abrir `ferramentas/europa/assar.html` e chamar `await assa('torre')` (o anel com `{raio:92,G:88,CEL:.5}`, o lacustre com `{raio:68,G:64}`); depois `python3 ferramentas/europa.py` e `python3 build.py`. O chão medido no jogo está em `ferramentas/europa/relevo.json`; a medição, em `ferramentas/foto/ilha/europa-chao.json`. Contas em `16v`, ligação em `89xb`, obra em `89b-europa.js`. Prova: `ferramentas/foto/ilha/europa.py`; bichos, escolhas e som em `europa-bichos.json`, `europa-achados.json` e `europa-som.json`, na mesma pasta.
+
+**Bichos e fogo (25/12):** ovelhas que pastam e fogem, corvos que levantam voo e voltam, lareira na casa de turfa, velas e fumaça nas chaminés (`89c-europa-bichos.js`).
+
+**Falta:** gente e o cavalo do Anel; Felipe ouvir os volumes do som (`89lp-som-lugares.js`, só gravações que o jogo já tinha); as recompensas que pedem gente (cama, sopa, trabalho, encaixe); FPS na tomada.
+
+**Escolhas (25/12):** uma vez só, guardadas no save: o âmbar do morto na Estrada de Tábua, o barquinho da Capela, o saco de grão dos Celeiros e os pregos do Anel (`89lo-europa-achados.js`).
 
 ## Ver
 
