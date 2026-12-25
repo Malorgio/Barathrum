@@ -61,6 +61,7 @@ viva:{
     poe(boxG(.12,.16,LG*.96),0,-.02,0);for(const s of[-1,1])poe(boxG(.11,1.5,.16),0,1.35,s*LG*.545,s*.22);for(const z of[-2,-.4,1.3])poe(boxG(1.62,.05,.26),0,.66,z);
     for(const s of[-1,1])poe(cylG(.03,.035,3.6,6),s*.42,.76,.1,Math.PI/2-.03,s*.04,0);
     const X=mar[0],Z=mar[1];G.position.set(X,groundH(X,Z)+.06,Z);G.rotation.set(0,Math.atan2(-pt[0],-pt[1]),.16);{const e=2.6,a=groundH(X-pt[0]*e,Z-pt[1]*e),b=groundH(X+pt[0]*e,Z+pt[1]*e);G.rotation.order='YXZ';G.rotation.x=Math.atan2(b-a,2*e);}scene.add(G);G.visible=false;
-    let t=0;const _us=updateSystems;updateSystems=function(dt){_us(dt);if((t-=dt)>0)return;t=1;G.visible=player.zone==='vila'&&onde()!=='hrafnvik'&&hyp(player.pos.x-X,player.pos.z-Z)<380;};
-    /* não se atravessa o casco */if(typeof obstacles!=='undefined'&&Array.isArray(obstacles))for(const z of[-2.4,-.8,.8,2.4])obstacles.push({x:X-pt[0]*z,z:Z-pt[1]*z,r:.95});}
+    let t=0;const _us=updateSystems;updateSystems=function(dt){_us(dt);if((t-=dt)>0)return;t=1;G.visible=player.zone==='vila'&&onde()!=='hrafnvik'&&hyp(player.pos.x-X,player.pos.z-Z)<380;W.solido();};
+    /* não se atravessa o casco, quando ele está lá */
+    const ob=[-2.4,-.8,.8,2.4].map(d=>({x:X-pt[0]*d,z:Z-pt[1]*d,r:.95})),SO=V8.solidosOrla;W.solido=()=>{if(!SO)return;if(G.visible)SO.set('barco',{x0:X-5,x1:X+5,z0:Z-5,z1:Z+5,l:ob});else SO.delete('barco');};}
 }
