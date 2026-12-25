@@ -21,11 +21,11 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
   /* ---- malhas ---- */
   const E={},cria=(id,g,m,max,cor)=>{const o=new THREE.InstancedMesh(g,m,max);o.count=0;o.frustumCulled=false;o.receiveShadow=true;o.castShadow=false;o.userData.keep=true;o.userData.tag='miudo';o.instanceMatrix.setUsage(THREE.DynamicDrawUsage);if(cor){o.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);o.instanceColor.setUsage(THREE.DynamicDrawUsage);}raiz.add(o);E[id]={o,max,n:0};};
   SEIXO.forEach((g,i)=>cria('p'+i,g,V8.rockM,620,1));GRAV.forEach((g,i)=>cria('g'+i,g,madM,260,1));cria('osso',ossada,osM,24);
-  const urzeM=ramoM.clone();urzeM.userData.v8a=true;urzeM.onBeforeCompile=ramoM.onBeforeCompile;urzeM.customProgramCacheKey=ramoM.customProgramCacheKey;urzeM.color.set(0x8f7a66);cria('urze',moita,urzeM,300);cria('musgo',moita,ramoM,300);
+  const urzeM=ramoM.clone();urzeM.userData.v8a=true;urzeM.onBeforeCompile=ramoM.onBeforeCompile;urzeM.customProgramCacheKey=ramoM.customProgramCacheKey;urzeM.color.set(0xc4ab90);cria('urze',moita,urzeM,300);cria('musgo',moita,ramoM,300);
   cria('feto',MD.fern_02_a.g,MD.fern_02_a.m,150);cria('nev',MD.rock_moss_set_01_rock02.g,pedraN,150);cria('ramoN',MD.dry_branches_medium_01_b.g,galhoN,70);cria('ramo',MD.dry_branches_medium_01_b.g,MD.dry_branches_medium_01_b.m,70);
   /* ---- quadra ---- */
   const Q=new THREE.Quaternion(),Eu=new THREE.Euler(),M=new THREE.Matrix4(),P_=V(0,0,0),S_=V(1,1,1),QU=new Map(),k_=(a,b)=>(a+2000)*4096+b+2000;
-  const gera=(a,b)=>{const r=rnd((a+1500)*1237+(b+1500)*2903+9),q=[],x0=a*T,z0=b*T,cx=x0+T/2,cz=z0+T/2;if(hyp(cx,cz)<1050||I.costa(cx,cz)<5||I.cidade&&I.cidade(cx,cz))return q;
+  const gera=(a,b)=>{const r=rnd((a+1500)*1237+(b+1500)*2903+9),q=[],x0=a*T,z0=b*T,cx=x0+T/2,cz=z0+T/2;if(hyp(cx,cz)<1050||I.costa(cx,cz)<5||I.cidade&&I.cidade(cx,cz)||V8.destino&&V8.destino('vila',cx,cz)[0]!=='A província')return q;/* I.cidade não conhece todas as cidades: nada de graveto no mármore */
     const w=n=>V8.relevo.peso(n,cx,cz),ge=w('gelo')>.45,ci=!ge&&w('cinza')>.35,ar=!ge&&!ci&&w('areia')>.35,br=!ge&&!ci&&!ar&&w('brejo')>.35,se=!ge&&!ci&&!ar&&!br&&w('seco')>.5,bo=I.bosque(cx,cz);
     const ok=(x,z,tr)=>{if(I.trilha(x,z)[0]<tr||V8.semCapim&&V8.semCapim(x,z)||terrainAt('vila',x,z).water)return false;const o=I.rio(x,z);return o[0]>o[2]+1;};
     const poe=(id,x,z,e,sy,af,tom,deita)=>{const y=groundH(x,z),gx=(groundH(x+.4,z)-y)/.4,gz=(groundH(x,z+.4)-y)/.4;if(hyp(gx,gz)>1.3)return;Q.setFromEuler(Eu.set(deita?Math.atan(gz)*.9:Math.atan(gz)*.4,r()*6.283*(deita?0:1),deita?-Math.atan(gx)*.9:-Math.atan(gx)*.4,'XZY'));if(deita)Q.multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),r()*6.283));
@@ -38,7 +38,7 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
     for(let i=0;i<4;i++)pd(x0+r()*T,z0+r()*T,.05+r()*r()*.12);
     /* o que cresce rente: urze no seco e no alto, moita verde no resto, samambaia na sombra e no brejo */
     if(!ci&&!ar){const u=noise(cx*.05+3,cz*.05+17),n=ge?0:u>.50?7:u>.42?3:0;for(let i=0;i<n;i++){const x=cx+(r()-.5)*T*1.1,z=cz+(r()-.5)*T*1.1;if(!ok(x,z,2.6))continue;poe(se||noise(cx*.013,cz*.013+40)>.52?'urze':'musgo',x,z,.13+r()*.20,.55+r()*.35,.30);}
-      if(bo>.18||br)for(let i=0;i<3;i++){if(r()<.45)continue;const x=x0+r()*T,z=z0+r()*T;if(ok(x,z,2.6))poe('feto',x,z,.65+r()*.75,1,.03);}}
+      if(!ge&&(bo>.18||br))for(let i=0;i<3;i++){if(r()<.45)continue;const x=x0+r()*T,z=z0+r()*T;if(ok(x,z,2.6))poe('feto',x,z,.65+r()*.75,1,.03);}}
     /* madeira caída: muita debaixo de árvore, pouca no aberto */
     {const n=(bo>.18||ci?3:1)+(r()<.4?1:0);for(let i=0;i<n;i++){const x=x0+r()*T,z=z0+r()*T;if(ok(x,z,1.6))poe('g'+(r()*2|0),x,z,.55+r()*.9,1,-.012,tomG,1);}if(r()<(bo>.18?.22:.07)){const x=x0+r()*T,z=z0+r()*T;if(ok(x,z,3))poe(ge?'ramoN':'ramo',x,z,.7+r()*.6,1,0,null,1);}}
     /* ossada: uma a cada hectare e meio, mais na cinza e na areia. Onde há uma, algo comeu ali */

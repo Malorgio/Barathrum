@@ -64,7 +64,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
     const w=player.weapon,F=(player.special&&player.special.S)||5,mx=weaponMaxDur(w),L=[];if(A.chave.has(q.i))L.push(['Usar a chave',()=>vai('girando a chave',1.6,'metal',()=>{A.chave.delete(q.i);da(q);})]);
     L.push(['Arrombar com a arma: fôlego, fio e barulho',()=>{if(player.st<player.maxSt*.5){flashPrompt('Sem fôlego para isso.');return;}player.st-=player.maxSt*.5;vai('arrombando',2.6,'metal',()=>{durability[w]=Math.max(1,(durability[w]??mx)-mx*.12);V8.som('metal',q.x,q.z,{v:.95,rate:.8,prio:2,max:90});for(const e of enemies)if(!e.dead&&e.zone==='vila'&&hyp(e.pos.x-q.x,e.pos.z-q.z)<45)e.alert=Math.max(e.alert||0,1);q.golpe=(q.golpe||0)+F;if(q.golpe>=(q.t==='cofre'?14:8))da(q);else flashPrompt('A tranca entortou. Mais força, ou mais uma vez.');});}],
       ['Trabalhar a fechadura: tempo e silêncio',()=>vai('trabalhando a fechadura',q.t==='cofre'?16:10,'corrente')],['Deixar trancado',null]);
-    openChoice(q.t==='cofre'?'Cofre trancado':'Baú trancado',A.chave.has(q.i)?'A chave que você achou tem o mesmo risco desta tranca.':'A chave existe. Quem a levou não foi longe.',L);};
+    openChoice(q.t==='cofre'?'Cofre trancado':'Baú trancado',A.chave.has(q.i)?'A chave que você achou tem o mesmo risco desta tranca.':'A chave existe. Quem a levou não foi longe.',L,{social:true});};
   const marca=q=>{const ab=A.aberto.has(q.i);if(q.it)q.it.used=ab;if(q.g3&&q.g3.userData.ab!==ab&&(q.t==='urna'||q.t==='cova')){tira(q);ergue(q);}};
   for(const q of A.L)q.it=addInteract('vila',q.x,q.z,2.1,TIPO[q.t].r,()=>abre(q),{cond:()=>!A.aberto.has(q.i)&&!V8.fazendo()});
   /* ---- a obra só existe perto de quem anda ---- */
