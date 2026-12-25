@@ -2,7 +2,7 @@
 
 Pedido de Felipe, 23/12/2026: a vila antiga não sai do jogo; vira encontro de rotas comerciais em outro ponto da ilha, com layout relido e menos procedural. No lugar da catedral, um mosteiro dos monges de Cuthbert, ordem de escribas, com biblioteca.
 
-**Está no jogo desde 23/12/2026:** o exterior da vila e do mosteiro, com relevo, chão, estradas, colisão, luz de noite e tela de chegada ([fotos do jogo](../previas/nevoeiro-mosteiro/no-jogo/)). Faltam interiores, gente e livros legíveis. Ver "No jogo".
+**Está no jogo desde 23/12/2026:** o exterior da vila e do mosteiro, com relevo, chão, estradas, colisão, luz de noite e tela de chegada ([fotos do jogo](../previas/nevoeiro-mosteiro/no-jogo/)). Interiores e livros em 23/12; onze moradores, som, placas e ponto no mapa em 24/12, ainda por testar no jogo. Prova dos postos e caminhos: `python3 ferramentas/nevoeiro-prova-gente.py`. Ver "No jogo".
 
 ## O lugar
 
@@ -225,7 +225,19 @@ No terceiro par o Mac já estava mais lento. **O que continua acima de 150 ms:**
 
 O que sobra no quadro da vila é o primeiro desenho da geometria (1665 envios, sem textura). Repartir por peças ou por material foi testado e piorou: vários quadros seguidos de 100 a 340 ms. A preparação leva cerca de 3 a 5 s, com a vila ainda escondida. As fotos de antes e depois batem.
 
-**Outras cidades, medidas no jogo sem mudança; nada foi mudado nelas:**
+**Ferrugal, Aurelia e a geometria (24/12, à tarde).** O mesmo conserto foi posto em Ferrugal e Aurelia, e `V8.aquece` passou a enviar também a geometria aos poucos (`V8.sobeMalhas`), menos o detalhe de perto, que sobe quando alguém chega. Vale para a vila também. O número é o pior quadro no momento em que a cidade aparece ou logo depois:
+
+| | Antes | Só materiais e texturas | Com a geometria |
+|---|---|---|---|
+| Ferrugal | 1567 e 1261 ms | 555 ms | 234 e 305 ms |
+| Aurelia | 668 e 638 ms | 456 ms | 143 ms |
+| Vila do Nevoeiro | (tabela acima) | 252 ms | 147 ms |
+
+São uma ou duas medidas por caso e a velocidade do Mac variou entre elas: em Aurelia e na vila, a coluna da direita pegou o Mac mais rápido, então parte da diferença vem daí. Uma medida da vila com o Mac muito lento (quadro mediano de 152 ms) deu 473 ms. Ferrugal continua acima da meta de 150 ms. No meio da carga ainda há quadros de 200 a 550 ms, que também existiam antes e não foram investigados. As fotos de antes e depois batem nas duas cidades, do alto e de perto, sem erro de JavaScript. Um dos testes de foto de Aurelia bateu no limite de tempo antes de o jogo ficar pronto, sem causa conhecida; repetido, passou.
+
+**Na `main` de 25/12**, uma medida da vila, com moradores e som: pior quadro depois de ela aparecer, 98 ms; um de 300 ms pouco antes. Ferrugal e Aurelia abriram inteiras e sem erro, iguais às fotos de antes.
+
+**Outras cidades, medidas no jogo antes de qualquer mudança (Ferrugal e Aurelia foram mudadas depois, acima):**
 
 | Cidade | Pior quadro | O que há nele |
 |---|---|---|
@@ -236,7 +248,7 @@ O que sobra no quadro da vila é o primeiro desenho da geometria (1665 envios, s
 | Hrafnvik | 11307 ms, Mac lento | 108 chamadas, 29 ms; idem |
 | Derradeira | 937 ms, Mac lento | já sobe em partes (`aquece` próprio); 18 chamadas, 69 ms |
 
-**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); gente e rotinas; ponto no mapa da província e placas; som.
+**Falta:** jogar de verdade ali (câmera em beco, combate, bicho entrando na vila); ver no jogo os onze moradores, as placas e o som, feitos em 24/12.
 
 Conferido em 23/12: nenhuma casa invade rua nem outra casa; a Ladeira tem no máximo 15% de rampa e a Descida do Ferro 18%; desnível sob as casas de até 1,1 m, resolvido no embasamento.
 

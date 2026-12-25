@@ -2,8 +2,8 @@
    Ficha em docs/INIMIGOS-COMBATE.md, seção 3. Corpos e movimentos saem da prévia aprovada (88yc).
    Quatro: um chama na estrada, dois fecham pelos lados, um fica no alto com a besta. No máximo dois atacam ao mesmo tempo.
    Sempre há um sinal antes. Dá para pagar, para desmascarar quem chama, ou para lutar. Com dois caídos, somem.
-   DESLIGADO no jogo normal: só existe com ?emboscada no endereço, até Felipe aprovar a luta. Para ligar de vez, tirar a condição abaixo. */
-if(new URLSearchParams(location.search).has('emboscada')){
+   Ligado no jogo normal desde 25/12/2026, com o sim de Felipe. */
+{
   const G=V8.emboscada,K=V8.cavaleiro,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,EXTRA,rente,corre,VR,CR,VC,CC,VP,TROCA,ESCALAS,LAM,poseE,prende,estica,nuvem,junto,muda,caido}=G,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),HP=60,PO=25;
   /* o lugar: M0 metros da vila na estrada de Salmoura; ALTO = lado mais alto, onde fica a besta */

@@ -1,6 +1,6 @@
 # Prévia dos inimigos: 5, Assassinos de Emboscada
 
-**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. Ele aprovou a luta no jogo em 25/12/2026. Continua desligado, só com `?emboscada` no endereço, até o sim dele para ligar no jogo normal e levar à `main`. Para ligar, tirar a condição do começo de `src/v8/88yd-emboscada-luta.js`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
+**Prévia de 24/12/2026, aprovada por Felipe no mesmo dia. Ele aprovou a luta no jogo em 25/12/2026. No mesmo dia mandou ligar no jogo normal e levar à `main`.** É o primeiro inimigo que luta em bando com papéis diferentes. Desenho próprio.
 
 ## Abrir
 
@@ -36,7 +36,7 @@ No máximo dois atacam ao mesmo tempo. Avisos e voltas seguem a ficha (`docs/INI
 
 ## No jogo (24/12)
 
-Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-205,1324,-0.95&auto&emboscada&hora=11`; com `?cena=` nada é salvo.
+Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Para ver: `index.html?cena=-205,1324,-0.95&auto&hora=11`; com `?cena=` nada é salvo.
 
 - **Quatro:** chefe, redeiro, besteira e um cortador, que é o corpo do chefe com panos de outra cor.
 - **Sinal antes:** um galho quebra ou um corvo levanta voo, sempre 4 s ou mais antes de o chefe vir pela estrada, de mão baixa.

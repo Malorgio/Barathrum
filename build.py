@@ -22,7 +22,7 @@ b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
 # Os dados pesados ficam fora do HTML, em mac/app/dados/*.js: <script src> abre em file://, no app e no navegador.
 # Os que o jogo usa sempre entram antes dele; os de cidade, só quando alguém chega perto (__pacote, em carga.html).
 dados = {}
-dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '",ILHA_PLT="' + b64('assets/ilha-plantas.bin') + '",ILHA_TRILHAS=' + open('assets/ilha/trilhas.json', encoding='utf-8').read().strip() + ';\n'
+dados['ilha'] = 'const ILHA_MAPA="' + b64('assets/ilha/mapa.bin') + '";\nconst ILHA_TEX=' + json.dumps(ilha) + ',ILHA_MOD="' + ilham + '",ILHA_PLT="' + b64('assets/ilha-plantas.bin') + '",ILHA_TRILHAS=' + open('assets/ilha/trilhas.json', encoding='utf-8').read().strip() + ',ILHA_LAGOA=' + open('assets/lagoa/lagoa.json', encoding='utf-8').read().strip() + ';\n'
 dados['corpos'] = 'const V8_ROUPA="' + b64('assets/roupa.bin') + '";\nconst V8_GENTE="' + gente + '";\nconst V8_OBJETOS="' + objetos + '";\nconst V8_TEX=' + json.dumps(tex) + ',V8_PELE=' + json.dumps({p.split('/')[-1][:-4]: 'data:image/jpeg;base64,' + b64(p) for p in sorted(glob.glob('assets/gente/*.jpg'))}) + ';\n'
 m = re.search(r'<script>(window\.__V6_AUDIO=.*?)</script>\s*', html, re.S)
 dados['sons'] = m.group(1).strip().rstrip(';') + ';\nObject.assign(window.__V6_AUDIO,' + json.dumps(snd) + ');\n'
@@ -58,6 +58,7 @@ dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})
 dados['ferrugal-fotos'] = pacote('ferrugal-fotos', _f)
 dados['nevoeiro'] = pacote('nevoeiro', arquivos('assets/nevoeiro-nova'))
 if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermere', arquivos('assets/aldermere-nova'))  # em montagem, só com ?aldermere=nova
+if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # em montagem, só com ?lagoa=nova
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))
