@@ -43,7 +43,6 @@
     'A província':[
       'Entre uma cidade e outra há um dia ou dois de estrada, alguns abrigos e muita terra que ninguém reclama. Os carroceiros viajam em dupla e deixam lenha seca para quem vier depois, sem saber quem será. É o costume mais antigo da ilha, e o único que todas as cidades cumprem.',
       'O mapa de Barathrum muda conforme quem o desenha. O de Aurelia tem estradas que nunca foram abertas; o de Ferrugal só marca o que se pode escavar; o de Salmoura deixa a terra em branco. Os carroceiros não usam nenhum. Perguntam o caminho ao último que voltou e reparam se ele responde depressa.',
-      'Nos abrigos da estrada há sempre três coisas: um telhado, um banco e uma faca presa à parede por corrente. O telhado é da província e o banco é de quem o fez. A faca é para cortar pão. A corrente foi posta depois, e o motivo varia conforme a fogueira em que se pergunta.',
       'Marcos de pedra contam as léguas a partir de um ponto que ninguém achou. Os de sul e os de norte concordam entre si, e as linhas se cruzam num descampado sem casa, sem ruína e sem nome. Os pastores levam o rebanho até a beira dali. O capim é bom. Os bichos é que não entram.']};
   const PS=document.getElementById('pas'),q=s=>PS.querySelector(s),css=document.createElement('style');css.textContent=`
   #pas.hist p{display:none}

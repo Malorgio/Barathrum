@@ -12,7 +12,7 @@
   {const K=THREE.ShaderChunk,a='gl_FragColor.rgb = toneMapping( gl_FragColor.rgb );';
    if(K.tonemapping_fragment.includes(a))K.tonemapping_fragment=K.tonemapping_fragment.replace(a,a+
     '\n{vec3 g=gl_FragColor.rgb;float l=dot(g,vec3(.2126,.7152,.0722));g=mix(vec3(l),g,.88);'+
-    'g*=mix(vec3(.965,.99,1.035),vec3(1.025,1.,.965),smoothstep(.04,.55,l));gl_FragColor.rgb=g;}');
+    'g*=mix(vec3(.965,.99,1.035),vec3(1.025,1.,.965),smoothstep(.04,.55,l));g=pow(max(g,vec3(0.)),vec3(1.15))*1.13;/* preto que é preto */gl_FragColor.rgb=g;}');
    V8.filtroCor=K.tonemapping_fragment.includes('vec3(.965,.99,1.035)');}
 
   /* ---- 1. céu com nuvens ---- */
