@@ -46,6 +46,9 @@ Estrada de Salmoura, a 1.580 m da vila, onde o barranco sobe de um lado só. Par
 - **Grava** mortos, revistados, pagamento, fuga e corpo levado.
 - **Peso:** 28 a 38 mil triângulos cada um, de perto, e 4,6 a 5,9 mil de longe.
 - **Testado** em roteiro automático: os cinco golpes (acerto, bloqueio e rolamento), rede, cinza, besta, fuga, resgate do corpo, pagamento, saque e gravação. **FPS no jogo, em 1280 por 720, no M1: 40 de dia e 41 à noite com o bando lutando; 53 e 52 sem ele.** Pior quadro com o bando: 50 ms.
+- **Salto:** o chefe mede o alcance ao sair do chão e não corrige mais; acerta quem fica parado de 2,0 a 2,8 m e erra quem rola.
+- **Máscara:** na versão leve, a pele coberta pelo pano sai e o pano da boca vira uma superfície só. **Arma caída** deita seguindo a inclinação da estrada.
+- **Fotos do jogo:** [isca](../fotos/jogo-emboscada-isca.jpg), [chefe](../fotos/jogo-emboscada-chefe.jpg), [bando](../fotos/jogo-emboscada-bando.jpg), [redeiro](../fotos/jogo-emboscada-redeiro.jpg), [rede](../fotos/jogo-emboscada-rede.jpg), [besteira](../fotos/jogo-emboscada-besteira.jpg), [besta](../fotos/jogo-emboscada-besta.jpg), [morte](../fotos/jogo-emboscada-morte.jpg).
 - **Refazer:** `assar.html?so=0`, `1` e `2` grava em `ferramentas/assados/emboscada-jogo/`; `python3 ferramentas/emboscada.py` gera `src/v8/88yc-emboscada-corpo.js` e `assets/emboscada/`; `python3 build.py`. À mão: `88yd-emboscada-luta.js`.
 
 ## Arquivos
