@@ -50,7 +50,7 @@ Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções
 
 **Teste na nuvem:** `.github/workflows/teste-no-jogo.yml`. Escreva o roteiro em `ferramentas/foto/nuvem/`, ponha o nome em `lote.txt` e envie para um branch `teste/…`; as fotos saem como artefato. A placa de vídeo de lá é virtual: **serve para erro e imagem, não para FPS**. Enviar de novo ao mesmo branch cancela o que estiver rodando nele.
 
-**Escrito em `itens/ambiente`, em teste, fora da `main`:** Ukhumar e Aurelia refeitas; catedral de Derradeira (`previas/derradeira/fase2/vila.js`, `catedral`); céu com nuvem, ar limpo em tempo limpo e neve com vento; repouso do corpo e material de perto; busca nos comandos; recipientes de saque nas trilhas (`89zs`); quinze encaixes (`89zt`); dono de cada arma e armadura (`89zu`); tela de carga com item (`89zv`). FPS: nada medido.
+**Escrito em `itens/ambiente`, em teste, fora da `main`:** Ukhumar e Aurelia refeitas; catedral de Derradeira (`previas/derradeira/fase2/vila.js`, `catedral`); céu com nuvem, ar limpo em tempo limpo e neve com vento; repouso do corpo e material de perto; busca nos comandos; recipientes de saque nas trilhas (`89zs`); quinze encaixes (`89zt`); dono de cada arma e armadura (`89zu`); tela de carga com item (`89zv`); terra seca sem poça, encosta com grão de perto (`89x-ilha-chao`) e pedra do deserto na cor da areia (`89y-ilha-mata`); capim em lâmina fora de Derradeira; Seu Tomé calado no sandbox; nome de lugar que não atrasa depois da viagem (`89za`). A catedral foi vista no jogo, por fora e no portal, e lê bem. Roteiro `telas-carga`: fotos sem personagem para as telas de Aurelia, Ukhumar e Derradeira. FPS: nada medido.
 
 ## Pedido de 25/12, à tarde: foco total no ambiente
 
