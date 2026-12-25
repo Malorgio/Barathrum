@@ -2,7 +2,7 @@ const {app,BrowserWindow}=require('electron');const fs=require('fs');const os=re
 app.setPath('userData',S+'/barathrum-foto-'+(process.env.PERFIL||'a'));app.commandLine.appendSwitch('mute-audio');
 const D=process.env.DEST,[LW,LH,DS]=process.env.TAM.split('x').map(Number),log=s=>console.log('>> '+s);fs.mkdirSync(D,{recursive:true});
 app.on('child-process-gone',(e,d)=>log('CAIU '+JSON.stringify(d)));const dorme=ms=>new Promise(r=>setTimeout(r,ms));
-setTimeout(()=>{console.log(">> LIMITE");process.exit(1)},300000);
+setTimeout(()=>{console.log(">> LIMITE");process.exit(1)},+process.env.LIMITE||300000);
 app.whenReady().then(async()=>{const w=new BrowserWindow({show:false,x:40,y:40,width:960,height:600,backgroundColor:'#0a0705',webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});w.showInactive();
 const wc=w.webContents;wc.on('console-message',(e,l,m)=>{if(l>=3)log('console '+m.slice(0,300));});const js=s=>wc.executeJavaScript(s,true);
 await w.loadURL('about:blank');await dorme(300);const d=wc.debugger;d.attach('1.3');await d.sendCommand('Page.enable');await d.sendCommand('Emulation.setDeviceMetricsOverride',{width:LW,height:LH,deviceScaleFactor:DS,mobile:false});

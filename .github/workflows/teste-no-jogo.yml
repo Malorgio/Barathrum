@@ -1,0 +1,55 @@
+name: Teste no jogo
+on:
+  push:
+    branches: ['teste/**']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  lote:
+    runs-on: ubuntu-latest
+    outputs:
+      nomes: ${{ steps.l.outputs.nomes }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ferramentas/foto/nuvem
+      - id: l
+        run: echo "nomes=$(grep -v '^$' ferramentas/foto/nuvem/lote.txt | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
+  jogo:
+    needs: lote
+    runs-on: macos-14
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        nome: ${{ fromJSON(needs.lote.outputs.nomes) }}
+    env:
+      NOME: ${{ matrix.nome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            mac/app
+            ferramentas/foto
+      - run: npm install --prefix "$RUNNER_TEMP/e" --no-audit --no-fund electron@33.4.11
+      - name: Abrir o jogo e fotografar
+        run: |
+          export TAM=1920x1080x1 PERFIL=nuvem PAGINA="$PWD/mac/app/index.html" ROTEIRO="$PWD/ferramentas/foto/nuvem/$NOME.json" DEST="$RUNNER_TEMP/f" BUSCA="cena=4500,-2700&hora=11" LIMITE=1200000
+          mkdir -p "$DEST"
+          "$RUNNER_TEMP/e/node_modules/.bin/electron" "$PWD/ferramentas/foto" 2>/dev/null | grep '^>>' | tee "$DEST/resultado.txt" || true
+          grep -q '>> fim' "$DEST/resultado.txt"
+      - name: Folha de fotos
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/f" && mkdir -p m && for f in *.jpg; do sips -Z 800 "$f" --out "m/$f" >/dev/null; done
+          osascript -l JavaScript "$GITHUB_WORKSPACE/ferramentas/foto/junta.js" "$PWD/folha.jpg" 800 3 "$PWD"/m/*.jpg || true
+          rm -r m
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ matrix.nome }}
+          path: ${{ runner.temp }}/f
+          retention-days: 7
