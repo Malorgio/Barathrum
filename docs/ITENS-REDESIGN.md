@@ -56,7 +56,8 @@ Desde 24/12, em `src/v8/89lh-escudos.js`. Antes a tecla trocava entre seis escud
 - **Com uso:** ler livro, diário, carta e lista; mapa à mão marca um lugar; tesoura corta linho em curativos; incenso esconde o cheiro por umas horas; vela votiva e rosário, uma vez por dia; pente baixa um pouco o preço por um dia; gazuas ajudam no arrombamento; balança com pesos melhora a troca; anzol traz mais peixe raro.
 - **O resto é mercadoria:** tem peso, preço, desenho e comprador certo. A ficha mostra "Faz" só no que faz.
 - **De onde vêm:** bancas de Aldermere e Salmoura, casa arrombada (com dono) e bolso de inimigo humano (16%).
-- **Falta:** moeda de prata (é o próprio dinheiro), prata falsa, chave de ferro, chave de cofre e contrato de guilda, que pedem missão ou porta própria. Martelo, serrote, plaina e as outras ferramentas ainda não constroem nada.
+- **Prata falsa e chave de ferro (25/12):** a prata falsa vale quatro cobres para quem não escuta, e uma em quatro é descoberta e fecha a banca por três dias; a chave, achada em casa arrombada, abre uma porta de noite sem barulho, uma vez. Roteiro: `ferramentas/foto/itens/falsa.json`.
+- **Falta:** chave de cofre e contrato de guilda, que pedem missão própria. A moeda de prata é o próprio dinheiro. Martelo, serrote, plaina e as outras ferramentas ainda não constroem nada.
 
 ## Roupas em camadas no jogo
 
