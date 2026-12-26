@@ -11,12 +11,8 @@ B=t(B,"export const ","const ",0)
 B=t(B,"wq=modelMatrix*wq;wn=normalize(mat3(modelMatrix)*wn);","wn=normalize(wn);")
 i=B.index("const tx=(n,srgb)");j=B.index("const jogo=async")
 B=B[:i]+"const tx=(n,srgb)=>new Promise((ok,er)=>new THREE.TextureLoader().load(ATIVO[n.replace('.jpg','')],t=>{t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;if(srgb)t.colorSpace=THREE.SRGBColorSpace;ok(t);},undefined,er));\n"+B[j:]
-B=t(B,"async url=>{const b=new Uint8Array(await(await fetch(url)).arrayBuffer())","async q0=>{const b=await V8.bytes(q0)")
+B=t(B,"async url=>{const b=new Uint8Array(await(await fetch(url)).arrayBuffer())","async q0=>{const b=Uint8Array.from(atob(q0),c=>c.charCodeAt(0))")
 B=t(B,"const junta=(cena,sombra=()=>true)=>{for(const{mat,A}of L.values()){","const junta=async(cena,sombra=()=>true)=>{for(const{mat,A}of L.values()){await folga();")
-# trabalho em fatias (V8.fio e V8.bytes, em 87-fotos): entrar em Ukhumar travava 1,5 s
-B=t(B,"await folga();let n=0;const G=A.map(([g,m,t])=>{const q=g.index?g.toNonIndexed():g;n+=q.attributes.position.count;return[q,m,t];});","await folga();let n=0;const G=[];for(const[g,m,t]of A){const es=fio();if(es)await es;const q=g.index?g.toNonIndexed():g;n+=q.attributes.position.count;G.push([q,m,t]);}")
-B=t(B,"const junta=async(cena,sombra=()=>true)=>{for(","const junta=async(cena,sombra=()=>true)=>{const fio=V8.fio();for(")
-B=t(B,"for(const[g,m,t]of G){nm.getNormalMatrix(m);","for(const[g,m,t]of G){const es=fio();if(es)await es;nm.getNormalMatrix(m);")
 # nível de detalhe com a câmera do jogo, no referencial da cidade
 B=t(B,"pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);","pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse).multiply(raiz.matrixWorld);const olho=raiz.worldToLocal(ol_.setFromMatrixPosition(cam.matrixWorld));")
 B=t(B,"distanceTo(cam.position)","distanceTo(olho)")
