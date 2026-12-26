@@ -45,7 +45,7 @@ console_:{
   G('Mundo','portas','lista as portas e descidas mais perto; com texto, leva até ela','portas [parte do nome]',a=>{const q=sem(a.join(' ')),L=interactables.filter(i=>i.zone===Zn&&/entrar|descer|abrir a porta|subir/i.test(rotulo(i))&&(!q||sem(rotulo(i)).includes(q))).map(i=>[H(i.x-player.pos.x,i.z-player.pos.z),i]).sort((x,y)=>x[0]-y[0]);if(!L.length)return diz('Nenhuma porta com "'+q+'".','e');
     if(!q)return mostra(L.slice(0,24),([d,i])=>rotulo(i)+' ('+Math.round(d)+' m)');vai(L[0][1].x,L[0][1].z,rotulo(L[0][1]),1.2);});
   const rotulo=i=>{const t=i.label||i.text||i.t||'';try{return String(typeof t==='function'?t():t);}catch(e){return'';}};
-  const vai=(x,z,n,d=0,yaw)=>{K.fecha();if(d){x+=d;z+=d;}teleport(Zn,x,z,yaw===undefined?camYaw:yaw,true);diz('→ '+n);};
+  const vai=(x,z,n,d=0,yaw)=>{if(V8.viajando()){diz('Feche a tela de carga antes (E).','e');return false;}K.fecha();if(d){x+=d;z+=d;}teleport(Zn,x,z,yaw===undefined?camYaw:yaw,true);diz('→ '+n);return true;};
   G('Mundo','cidade','leva a uma cidade','cidade <nome>',a=>{const L=cidades(),c=a.length&&acha(L,a.join(' '));if(!c)return diz(L.map(l=>l.n).join(', '),'m');vai(c.x+4,c.z+3,c.n);},()=>cidades().map(c=>c.n));
   G('Mundo','azul','leva à fogueira azul de um lugar','azul [lugar]',a=>{const L=cidades(),c=a.length?acha(L,a.join(' ')):L.map(l=>[H(l.x-player.pos.x,l.z-player.pos.z),l]).sort((x,y)=>x[0]-y[0])[0][1];if(!c)return diz(L.map(l=>l.n).join(', '),'m');vai(c.x+2.4,c.z+1.8,'o fogo azul de '+c.n,0,Math.atan2(-2.4,-1.8));},()=>cidades().map(c=>c.n));
   const cidades=()=>V8.fogoAzul.lista.map(q=>({id:q.em,n:q.em,x:q.x,z:q.z}));
@@ -80,7 +80,7 @@ console_:{
   const revive=ch=>{const q=V8.saveExtra();if(ch)delete q[ch];else for(const id in CR)delete q[CR[id].chave];V8.applyExtra(q);};
   const horaDe=(h,cl)=>{if(h!==undefined)setDayHour(h);if(cl)C.clima.f([cl]);};
   /* chega de costas, para ela ganhar corpo fora da vista, e depois vira para o lugar */
-  const chega=(x,z,n,d)=>{let b=null;for(let k=0;k<16&&!b;k++){const a=k*.393,X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;if(groundH(X,Z)>V8.ilha.MAR+1&&!terrainAt(Zn,X,Z).water&&Math.abs(groundH(X,Z)-groundH(x,z))<d*.4)b=[X,Z];}const[X,Z]=b||[x+d,z],fr=Math.atan2(x-X,z-Z);vai(X,Z,n+', '+Math.round(d)+' m à sua frente',0,fr+Math.PI);setTimeout(()=>{camYaw=player.yaw=fr;},3200);};
+  const chega=(x,z,n,d)=>{let b=null;for(let k=0;k<16&&!b;k++){const a=k*.393,X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;if(groundH(X,Z)>V8.ilha.MAR+1&&!terrainAt(Zn,X,Z).water&&Math.abs(groundH(X,Z)-groundH(x,z))<d*.4)b=[X,Z];}const[X,Z]=b||[x+d,z],fr=Math.atan2(x-X,z-Z);if(!vai(X,Z,n+', '+Math.round(d)+' m à sua frente',0,fr+Math.PI))return;const i=setInterval(()=>{if(V8.viajando()||V8.pausa)return;clearInterval(i);setTimeout(()=>{camYaw=player.yaw=fr;},900);},300);};
   const territorio=e=>{const T=V8.territorio;if(!T||!T.ESP[e])return null;const ci=Math.floor(player.pos.x/T.Q),cj=Math.floor(player.pos.z/T.Q);for(let r=1;r<16;r++){let m=null;for(let i=-r;i<=r;i++)for(let j=-r;j<=r;j++){if(Math.max(Math.abs(i),Math.abs(j))!==r)continue;const d=T.dono(ci+i,cj+j);if(!d||d.e!==e)continue;const l=H(d.x-player.pos.x,d.z-player.pos.z);if(!m||l<m.l)m={d,l,i:ci+i,j:cj+j};}if(m)return m;}return null;};
   const especies=()=>V8.territorio?Object.keys(V8.territorio.ESP):[],todas=()=>[...Object.values(CR),...especies().map(e=>({id:e,n:'bando solto: '+e,solto:1}))];
   G('Criaturas','criaturas','lista as criaturas do jogo','',()=>{mostra(Object.values(CR),l=>l.n+' ['+l.id+']');diz('Soltas pela ilha: '+especies().join(', '),'m');});
