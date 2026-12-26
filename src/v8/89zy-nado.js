@@ -5,7 +5,7 @@
 if(!/[?&]nado=velho/.test(location.search)){
   const {ss,mix,clamp}=V8,PI=Math.PI,TAU=PI*2,hyp=Math.hypot,L=V8.lagoa2,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
   const N=V8.nado={on:false,w:0,ph:0,d:0,vy:0,quer:false,ar:1,st:100,pr:0,pit:.2,costas:0,fundo:false,modo:'',nivel:0,sub:0,t:0};
-  const pesado=()=>ARMORS[player.armor].weight==='pesado'||encumbrance()>1;
+  const pesado=()=>V8.peso?V8.peso.agora().i>1||encumbrance()>1.3:ARMORS[player.armor].weight==='pesado';
   const lago=(x,z)=>{const a=L&&L.agua(x,z);return a&&a[2]==='lago'?a[0]:0;};
   const daqui=()=>{if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
   /* o impulso manda no passo: a água segura, a perna empurra */
@@ -77,7 +77,7 @@ if(!/[?&]nado=velho/.test(location.search)){
       const m=moveDir(),anda=m.mag>.12?1:0,pes=pesado(),A=ARMORS[player.armor],chao=groundH(p.x,p.z),corre=keys.ShiftLeft&&anda;
       if(V8.agachado){V8.agachado=false;if(pes&&N.d>.4&&N.st>5){N.quer=false;N.st-=4;N.vy=-2.2;som('nado',.4,.7);}else if(N.fundo||N.d>.4)N.quer=false;else if(pes&&N.st<=8&&N.d>.4){}else if(N.st>4){N.quer=true;N.vy=1.3;som('splash',.2,.8);anel(p.x,p.z,1);}}
       /* vigor: leve se recompõe parado; placa cobra até quem não anda */
-      const g0=N.fundo||pes&&N.quer&&N.d>.4?-5:N.costas>.5?-5:N.d>.4?(anda?1.6:.4):anda?(corre?6.5:1.9):-2.6,gasto=(g0>0?g0*A.stam:g0)+(pes&&!N.fundo&&!(N.quer&&N.d>.4)?4.2:0);
+      const g0=N.fundo||pes&&N.quer&&N.d>.4?-5:N.costas>.5?-5:N.d>.4?(anda?1.6:.4):anda?(corre?6.5:1.9):-2.6,gasto=(g0>0?g0*A.stam:g0)+(pes&&!N.fundo&&!(N.quer&&N.d>.4)?2.0:0);
       N.st=clamp(N.st-gasto*dt,0,player.maxSt);player.st=N.st;
       if(!pes&&N.st<=.5&&N.d<.4)N.boia=true;if(N.boia&&(N.st>32||pes))N.boia=false;N.costas+=((N.boia?1:0)-N.costas)*Math.min(1,dt*1.8);
       if(pes&&N.d<.4&&N.st<player.maxSt*.4)warnOnce('ferro','O ferro puxa para baixo. Volte para a margem.');else if(!pes||N.st>player.maxSt*.6)survWarn.ferro=false;const afunda=pes&&N.st<=.5;if(afunda)N.quer=true;

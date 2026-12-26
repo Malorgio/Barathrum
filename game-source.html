@@ -6160,7 +6160,7 @@ function frame(){
     const mudSlip=(terr.mud&&weather.cur.rainAmt>0.15)?0.82:1;   // lama molhada escorrega
     const snowDrag=(terr.mountain||weather.cur.snow>0.4)?0.9:1;  // neve acumulada cansa
     const speed=(running?6.5:4)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
-      survivalMul()*slopeMul*mudSlip*snowDrag*(player.swimming?0.62:1);
+      survivalMul()*slopeMul*mudSlip*snowDrag*(player.swimming?0.62*(window.__v8&&window.__v8.peso?window.__v8.peso.agora().nado:1):1);
     if(player.rollT>0){player.rollT-=dt;}
     else{
       const acc=1-Math.exp(-dt*((terr.mud&&weather.cur.rainAmt>0.15)?2.6:(md.mag>0.1?7.5:10))); // escorrega: demora a parar
@@ -6224,7 +6224,7 @@ function frame(){
             floorYAt(player.zone,player.pos.x,player.pos.z)+1.4,
             player.pos.z+Math.cos(player.yaw)*1.6,0xd8c9a0,12);}
       }}
-    if(player.atkT<=0&&player.rollT<=0&&!running)player.st=Math.min(player.maxSt,player.st+dt*26);
+    if(player.atkT<=0&&player.rollT<=0&&!running)player.st=Math.min(player.maxSt,player.st+dt*26*(window.__v8&&window.__v8.peso?window.__v8.peso.agora().volta:1));
     if(player.rollT<=0&&md.mag<=0.1&&Math.hypot(player.vel.x,player.vel.z)<0.05){player.vel.x=0;player.vel.z=0;}
     player.pos.x+=player.vel.x*dt;player.pos.z+=player.vel.z*dt;
     collide(player.pos,0.55,player.zone);
@@ -6564,7 +6564,7 @@ function carryWeight(){
      +player.stones*ITEM_KG.stones+(player.hasKey?0.2:0);
   return Math.round(kg*10)/10;
 }
-function carryCap(){return 34+player.special.S*7;}
+function carryCap(){return 60+player.special.S*6;}
 function encumbrance(){return carryWeight()/carryCap();} // >1 pesado, >1.3 sobrecarregado
 
 /* ---- efeitos do SPECIAL e do corpo no jogo ---- */
@@ -6585,7 +6585,7 @@ const _survivalMul=survivalMul;
 survivalMul=function(){
   let m=_survivalMul();
   const enc=encumbrance();
-  if(enc>1.3)m*=0.62;else if(enc>1)m*=0.82;else if(enc>0.85)m*=0.94;
+  if(enc>1.3)m*=0.78;else if(enc>1)m*=0.9;/* só o excesso da mochila; o que se veste está em 89zz8-peso */
   if(player.fatigue>72)m*=0.78;else if(player.fatigue>50)m*=0.9;
   if(player.thirst<22)m*=0.9;
   return m;
@@ -6629,7 +6629,7 @@ function renderSpecial(){
     ' · sede '+Math.round(player.thirst)+' · frio '+Math.round(player.cold)+
     ' · dor '+Math.round(player.pain)+
     '<br>Classe <b>'+(player.classe?CLASSES[player.classe].name:'—')+'</b>'+
-    ' · carma <b>'+player.karma+' ('+karmaLabel()+')</b> · cobres <b>'+player.coins+'</b>'+
+    ' · Lume <b>'+player.coins+'</b>'+
     (player.diseases.length?'<br><span style="color:var(--cm-blush)">Doenças: '+
       player.diseases.map(d=>DISEASES[d.id].name+' ('+d.left+'d)').join(', ')+'</span>':'')+
     '<br><i>Sobreviva primeiro. O combate vem depois — se vier.</i></p>'+
@@ -6979,7 +6979,7 @@ function applyClass(id){
 /* ---- carma: o mundo reage ---- */
 function addKarma(n,why){
   player.karma=THREE.MathUtils.clamp(player.karma+n,-100,100);
-  if(why)flashPrompt(why+' Carma '+player.karma+'.');
+  if(why)flashPrompt(why);/* a vila lembra do que você fez, sem número nem fama na tela */
 }
 function karmaLabel(){return player.karma>=35?'benquisto':player.karma>=12?'respeitado'
   :player.karma<=-55?'temido':player.karma<=-25?'malvisto':player.karma<=-8?'suspeito':'estranho';}
@@ -7614,7 +7614,7 @@ function cqReward(coins,karma,txt){
   if(karma)addKarma(karma);
   gainXp(35);saveGame();
   showDialogue('Trabalho feito',txt+(coins?' (+'+coins+' Lume)':'')+
-    (karma?' (carma '+(karma>0?'+':'')+karma+')':''));
+    '');
 }
 const CQ_DEFS={
  taverneiro:{name:'O Taverneiro',zone:'taverna',x:1002.2,z:-259.4,steps:[
@@ -8269,7 +8269,7 @@ const SKILL_TREES={
  social:{name:'Social',nodes:[
   ['lingua','Língua Macia','Testes sociais mais fáceis.'],
   ['preco','Olho de Preço','Preços melhores na praça.'],
-  ['nome','Nome Limpo','Carma positivo pesa mais.'],
+  ['nome','Nome Limpo','A vila lembra do bem que você fez.'],
   ['sino','Voz de Sino','Apaziguar quase sempre funciona.']]},
  oficio:{name:'Ofício',nodes:[
   ['mao','Mão Firme','Coleta rende mais.'],
@@ -8283,7 +8283,7 @@ const SKILL_TREES={
   ['fantasma','Fantasma','Rolamento mais barato e longo.']]}
 };
 player.skills=new Set();player.skillPoints=1;
-const hasSkill=id=>player.skills.has(id);
+const hasSkill=()=>false;/* Caminhos não existem mais (Felipe, 26/12) */
 function skillCost(id){for(const t in SKILL_TREES){
   const i=SKILL_TREES[t].nodes.findIndex(n=>n[0]===id);if(i>=0)return i===3?2:1;}return 1;}
 function skillAvail(id){for(const t in SKILL_TREES){
@@ -8291,8 +8291,7 @@ function skillAvail(id){for(const t in SKILL_TREES){
   if(i>=0)return i===0||player.skills.has(nodes[i-1][0]);}return false;}
 const _gainXp6=gainXp;
 gainXp=function(n){const before=player.level;_gainXp6(n);
-  if(player.level>before){player.skillPoints+=(player.level-before);
-    flashPrompt('Ponto de habilidade: tecla K.');}};
+};
 {
   document.body.insertAdjacentHTML('beforeend',
    '<div id="skillTree"><div id="skillBox"><h2>Caminhos</h2>'+
@@ -8322,7 +8321,6 @@ function toggleSkills(force){
 }
 document.getElementById('skillClose').onclick=()=>toggleSkills(false);
 addEventListener('keydown',e=>{
-  if(e.code==='KeyK'&&started&&!e.repeat)toggleSkills();
   if(e.code==='Escape'&&skillOpen)toggleSkills(false);});
 /* efeitos reais das skills / SPECIAL */
 const _playerAtkMod6=playerAtkMod;
@@ -8493,7 +8491,7 @@ openDialogueTree=function(id){
     (need.classe===undefined||player.classe===need.classe)&&
     (need.lore===undefined||loreFound.has(need.lore));
   const req=need.C!==undefined?'[Carisma '+need.C+'+]':
-    need.karma!==undefined?'[Carma '+need.karma+'+]':
+    need.karma!==undefined?'[Nome limpo]':
     need.classe?'[Classe: '+CLASSES[need.classe].name+']':'[Conhecimento]';
   const seen=player.dialogueMemory.has(id+':deep');
   b.innerHTML='<span class="tag'+(met?'':' fail')+'">'+req+'</span> '+deep.title+(seen?' (lembrado)':'');
@@ -10991,16 +10989,16 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
   function ensurePreview(){
     if(pvRenderer)return;
     pvCanvas=document.createElement('canvas');
-    pvCanvas.width=300;pvCanvas.height=780;
+    pvCanvas.width=560;pvCanvas.height=860;
     pvCanvas.style.cssText='width:150px;height:390px;display:block;margin:0 auto;'+
       'cursor:grab;touch-action:none;background:radial-gradient(ellipse at 50% 78%,'+
       'rgba(120,100,70,.28),rgba(0,0,0,.55) 72%);border:1px solid rgba(190,170,140,.3)';
     pvCanvas.title='Arraste para girar';
     pvRenderer=new THREE.WebGLRenderer({canvas:pvCanvas,antialias:true,alpha:true});
     pvRenderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-    pvRenderer.setSize(150,390,false);
+    pvRenderer.setSize(560,860,false);
     pvScene=new THREE.Scene();
-    pvCam=new THREE.PerspectiveCamera(27,150/390,0.1,50);
+    pvCam=new THREE.PerspectiveCamera(27,560/860,0.1,50);
     pvScene.add(new THREE.HemisphereLight(0xcfd6e2,0x2a2118,1.55));
     const key=new THREE.DirectionalLight(0xffe2b8,3.0);
     key.position.set(2.4,3.4,2.6);pvScene.add(key);
