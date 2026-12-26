@@ -55,10 +55,11 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
   - Pior travada ao entrar, três cidades alternadas no M1, duas rodadas cada (25/12): sem fatias Salmoura 1,8 e 0,9 s, Ukhumar 0,5 e 0,7 s, Hrafnvik 0,2 e 0,2 s; com fatias de 7 ms Salmoura 3,2 e 3,0 s, Ukhumar 0,9 e 0,6 s, Hrafnvik 0,4 e 0,3 s. **As fatias saíram.** A versão com fatias também tinha as serras novas. Quase tudo acontece com a tela de carregamento aberta (`ferramentas/foto/fps/travadas-3.json`).
   - Corte do que está atrás da câmera (contagem na nuvem, média de quatro vistas): Hrafnvik 3,31 → 2,67 milhões de triângulos; Salmoura (cais) 2,43 → 2,17. Nada some ao girar. **No M1 empatou:** câmera girando, duas rodadas alternadas, mediana em ms, `main` × versão nova: gelo 30,0 e 40,3 × 30,1 e 37,1; Hrafnvik 28,6 e 32,3 × 30,3 e 28,5, imagem em 0,67 a 0,71. Triângulo não é o que segura o ritmo ali. Com as serras antigas, Hrafnvik deu 31,3 e 28,3: as serras novas não são a causa. No gelo os piores 5% ficam em 76 a 108 ms: é o próximo alvo (`ferramentas/foto/fps/foco-2.json`).
   - Contagem de desenho por peça: `ferramentas/foto/nuvem/peso-a.json` e `peso-b.json`. O passe de profundidade de Salmoura e Hrafnvik fica: já foi medido e ajuda.
+- [ ] **Próximo alvo: tranco ao chegar no gelo.** Girando a câmera no M1: ao chegar, 44 quadros acima de 40 ms, pior 139; 8 s depois, 2; 28 s depois, nenhum, a 17,6 ms (`fps/gelo-volta.json`). Não é o desenho do lugar, é a montagem. Dos 5,2 s somados nos 72 quadros lentos de 10 s, a mata gasta 0,13 s, toda a lógica do mundo 0,33 s e a chamada de desenho 1,8 s; os outros 3 s ficam fora das duas. **Medido na placa** (`fps/gelo-placa.json`, nove segundos): ao chegar sobem **220 MB de malha nova**, contra nenhum quatro segundos depois, e aí não há mais quadro acima de 40 ms. As chamadas voltam na hora (2 ms), foto e material somam 0,18 s; o resto é espera sem conta em JavaScript, provavelmente a placa recebendo a malha (falta provar trocando a carga). Próximo passo: ver quem manda os 220 MB (chão da ilha, ou `InstancedMesh` da mata e das miudezas criadas com o teto cheio), mandar só o que se usa ou subir atrás da tela de carregamento, e medir de novo. Isso foi medido depois de um salto; falta medir andando. O mesmo teste serve para Salmoura (1 a 2 s ao entrar)
 - [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
 - [x] Noite, neve, chão e pedras (25/12, na `main`)
 - [x] Câmera: passa por cima da pedra do campo, para no toldo das barracas (`nuvem/ald.json`, `nuvem/solido.json`)
-- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, oeste e sul; o ponto do noroeste era campo aberto, falta provar lá
+- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, noroeste, oeste e sul: nada se atravessa
 - [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
 
 ### B. Inimigos (conversa Inimigos)
@@ -87,6 +88,10 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
+- [ ] **Som e trilha** (Felipe, 25/12, 23h30; pedido no repositório privado, `PEDIDO-25-12-SOM-E-TRILHA.md`). Causa do "8 bit" achada em `game-source.html`: 32 chamadas de `noiseBurst` (ruído filtrado) em golpe, aparo, bloqueio, esquiva, impacto de chefe, armadilha e trovão, mais goteira, grilo, latido, voz do povo e batida grave feitos por oscilador. Outras 3 em `88r`, `88f-acidente` e `88i-ferrugal-galeria`
+  1. Trocar cada uma por gravação pela `V8.som` (`60-som.js`), com variação de tom e distância; já há 129 arquivos em `assets/sons` e o que faltar precisa do sim dele para baixar
+  2. Tema de abertura que entra baixo, embala, se desfaz e cede lugar ao som natural; não repete em laço
+  3. Trilha dramática que cresce quando o encontro começa e some depois; mais forte em chefe. Instrumentos gravados da VSCO 2 (CC0), os mesmos da abertura
 - [ ] Sons gravados, com o sim dele
 
 ### E. Playtest
