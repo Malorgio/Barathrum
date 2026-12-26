@@ -20,7 +20,8 @@
     /* auditoria de 24/12: dois homens saíam iguais. Comprimento, calça e avental mudam de um para outro */
     const u=V8.rnd(Math.floor((sp.seed||.5)*3e5)+91);if(T.corpo==='tunica'&&!sp.kid){T.longa=1.02+u()*.36;T.calca=mix3(LA[['parda','fumo','musgo','cinza'][Math.floor(u()*4)]],LA.fumo,.25+u()*.3);}
     /* o avental é do ofício: couro na forja e no curtume, cânhamo no forno e no moinho, nenhum no resto do elenco */if((v.look?v.look.apron:sp.apron)&&!sp.kid&&T.corpo!=='habito')T.avental=sp.apronC||/Ferreiro|Forj/.test(n)?'couro':'canhamo';
-    if(sp.hood)T.cabeca='capuz',T.cabC=mix3(c,LA.fumo,.35);else if(fem&&sp.scarf)T.cabeca='capuz',T.cabC=luto?LA.fumo:mix3(LA.linho,LA.crua,r());else if(!fem&&sp.cap)T.cabeca='gorro',T.cabC=LA[pega()];else if(T.corpo==='habito')T.cabeca='capuzBaixo',T.cabC=c;
+    if(v.p==='ymra'||/Druid|Ymra/.test(n)){T.cor=[.034,.056,.028];}/* a mulher do manto verde estava sorteada de vermelho */
+    if(sp.hood)T.cabeca='capuz',T.cabC=mix3(T.cor,LA.fumo,.35);else if(fem&&sp.scarf)T.cabeca='capuz',T.cabC=luto?LA.fumo:mix3(LA.linho,LA.crua,r());else if(!fem&&sp.cap)T.cabeca='gorro',T.cabC=LA[pega()];else if(T.corpo==='habito')T.cabeca='capuzBaixo',T.cabC=c;
     if(!luto&&!T.avental&&r()<.3)T.fita=[.24,.18,.09];sp.rolled=0;sp.vest=0;sp.shawl=0;return T;};
 
   /* ---- Aûre: linho fino, pedra clara, vinho e oliva. Dez moradores, cada um com o seu traje ---- */

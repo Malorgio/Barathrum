@@ -47,7 +47,7 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
   /* ---- anda ---- */
   let ca=1e9,cb=1e9,fila=[],sujo=false,tU=0;
   const arruma=()=>{sujo=false;for(const id in E)E[id].n=0;const L=[...QU.values()].sort((p,q)=>p.d-q.d);for(const c of L)for(const[id,m,t]of c.q){const e=E[id];if(e.n>=e.max)continue;e.o.instanceMatrix.array.set(m,e.n*16);if(e.o.instanceColor)e.o.instanceColor.array.set(t,e.n*3);e.n++;}
-    for(const id in E){const o=E[id].o;o.count=E[id].n;o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true;}W.conta=Object.fromEntries(Object.entries(E).map(([k,e])=>[k,e.n]));};
+    for(const id in E){const o=E[id].o;o.count=E[id].n;o.visible=o.count>0;V8.sobe(o.instanceMatrix,o.count);V8.sobe(o.instanceColor,o.count);}W.conta=Object.fromEntries(Object.entries(E).map(([k,e])=>[k,e.n]));};
   W.anda=(x,z,ms)=>{const a=Math.floor(x/T),b=Math.floor(z/T);if(a!==ca||b!==cb){ca=a;cb=b;fila=[];sujo=true;for(const[k,c]of QU){c.d=Math.max(Math.abs(c.a-a),Math.abs(c.b-b));if(c.d>RL+1)QU.delete(k);}for(let j=-RL;j<=RL;j++)for(let i=-RL;i<=RL;i++)if(!QU.has(k_(a+i,b+j)))fila.push([i*i+j*j,a+i,b+j]);fila.sort((p,q)=>p[0]-q[0]);}
     const t0=performance.now();while(fila.length&&performance.now()-t0<ms){const[,i,j]=fila.shift();QU.set(k_(i,j),{a:i,b:j,d:Math.max(Math.abs(i-ca),Math.abs(j-cb)),q:gera(i,j)});sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>350||!fila.length)){tU=t;arruma();}};

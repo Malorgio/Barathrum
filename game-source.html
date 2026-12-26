@@ -1340,24 +1340,7 @@ bonfire.add(new THREE.Points(emberGeo,new THREE.PointsMaterial({color:0xffa04a,s
 /* ---- entidades na névoa: vulto, som e ausência. Sem magia. ---- */
 const entities=[];
 {
-  const cloakMat=new THREE.MeshStandardMaterial({color:0x0d0d10,roughness:1});
-  const skinMat=new THREE.MeshStandardMaterial({color:0x8d867a,roughness:0.9});
-  for(let i=0;i<24;i++){
-    const a=i/24*Math.PI*2+0.19,r=184;
-    const x=Math.cos(a)*r,z=Math.sin(a)*r;
-    const g=new THREE.Group();
-    const cloak=new THREE.Mesh(new THREE.ConeGeometry(1.05,4.6,9),cloakMat);
-    cloak.position.y=2.3;g.add(cloak);
-    const head=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,9),skinMat);
-    head.scale.y=1.45;head.position.y=4.85;g.add(head);
-    for(const sx of[-1,1]){
-      const arm=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.13,3.1,6),cloakMat);
-      arm.position.set(sx*0.95,2.5,0);arm.rotation.z=sx*0.16;g.add(arm);
-    }
-    g.position.set(x,groundH(x,z),z);
-    scene.add(g);
-    entities.push({g,baseR:r,angle:a,phase:Math.random()*6.3});
-  }
+  /* os vultos de cone saíram em 26/12: Felipe os registrou como bug. Na névoa andam os corpos de 88yh */
   /* placas de aviso nas saídas: símbolo gravado, sino pendurado */
   for(const a of[0,Math.PI/2,Math.PI,Math.PI*1.5]){
     const x=Math.sin(a)*170,z=-Math.cos(a)*170,y=groundH(x,z);
@@ -1559,7 +1542,7 @@ function spawnEnemies(){
 
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
-  vila:{name:'Aldermere',sub:'A Vila do Nevoeiro',fy:null},
+  vila:{name:'Aldermere',sub:'A das Torres',fy:null},
   cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
   catedral:{name:'Igreja de St. Cuthbert',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
@@ -1606,15 +1589,15 @@ function torchAt(zone,x,z,light=true){
   fl.position.set(x+0.12,fy+2.75,z);scene.add(fl);torchFlames.push(fl);
   if(light){const li=new THREE.PointLight(0xff8a3a,60,21,1.8);li.position.set(x,fy+2.8,z);scene.add(li);}
 }
+const ceraVela=new THREE.MeshStandardMaterial({color:0xcdb98a,roughness:0.5});ceraVela.userData.v8a=true;/* cera, não pedra */
 function candleCluster(zone,x,z,n=5){
   const fy=floorYAt(zone,x,z);
   for(let i=0;i<n;i++){
-    const cx=x+(Math.random()-0.5)*1.1,cz=z+(Math.random()-0.5)*1.1,h=0.25+Math.random()*0.5;
-    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,h,7),
-      new THREE.MeshStandardMaterial({color:0xd8cdb2,roughness:0.8}));
+    const cx=x+(Math.random()-0.5)*0.7,cz=z+(Math.random()-0.5)*0.7,h=0.07+Math.random()*0.15;
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.021,0.027,h,9),ceraVela);
     c.position.set(cx,fy+h/2,cz);scene.add(c);
-    const f=new THREE.Mesh(new THREE.SphereGeometry(0.05,7,6),candleMat);
-    f.position.set(cx,fy+h+0.08,cz);scene.add(f);torchFlames.push(f);
+    const f=new THREE.Mesh(new THREE.SphereGeometry(0.02,7,6),candleMat);
+    f.position.set(cx,fy+h+0.03,cz);scene.add(f);torchFlames.push(f);
   }
 }
 function addInteract(zone,x,z,r,label,fn,opts={}){
@@ -1943,7 +1926,13 @@ function buildWeaponVisual(id){
     case 'garrafa':add(new THREE.CylinderGeometry(0.11,0.14,0.42,8),
       new THREE.MeshStandardMaterial({color:0x2c4a34,roughness:0.25,metalness:0.2}),0,-0.35,0);
       add(new THREE.ConeGeometry(0.09,0.3,7),steel,0,-0.7,0,Math.PI);break;
-    case 'pedraMao':add(new THREE.DodecahedronGeometry(0.19),stoneD,0,-0.3,0);break;
+    case 'pedraMao':{ // seixo que cabe na mão: era um dado de 38 cm com foto de muro
+      const g=new THREE.IcosahedronGeometry(0.085,3),p=g.attributes.position,c=[];
+      for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),
+        n=Math.sin(x*38+1.7)*Math.sin(y*31+.4)*Math.sin(z*35+2.2),q=1+n*.16+Math.sin(x*90+z*70)*.025;
+        p.setXYZ(i,x*q*1.12,y*q*.82,z*q);const s=.78+n*.18+Math.sin(x*260+y*190)*Math.sin(z*240)*.13;c.push(s,s*.97,s*.92);}
+      g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();
+      add(g,new THREE.MeshStandardMaterial({color:0x7d7870,vertexColors:true,roughness:.95}),0,-0.1,0);break;}
     case 'tochaArma':haft(0.7,0.055);
       add(new THREE.ConeGeometry(0.17,0.55,8),new THREE.MeshBasicMaterial({color:0xff9a3c}),0,-0.95,0);break;
     case 'corrente':for(let i=0;i<7;i++)add(new THREE.TorusGeometry(0.11,0.032,5,10),iron,
@@ -2649,16 +2638,6 @@ addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29
     box(0.25,2.2,0.25,x-1.6,z,ry,wood);box(0.25,2.2,0.25,x+1.6,z,ry,wood);
   }
   candleCluster('vila',-3,-48.6,6);candleCluster('vila',3,-48.6,6);
-  // entidades do cerco, mais perto que o anel da névoa
-  const cloakMat=new THREE.MeshStandardMaterial({color:0x0d0d10,roughness:1});
-  for(const [x,z] of [[-15,-50],[15,-50],[0,-58]]){
-    const g=new THREE.Group();
-    const cloak=new THREE.Mesh(new THREE.ConeGeometry(1.05,4.6,9),cloakMat);cloak.position.y=2.3;g.add(cloak);
-    const head=new THREE.Mesh(new THREE.SphereGeometry(0.34,10,9),
-      new THREE.MeshStandardMaterial({color:0x8d867a,roughness:0.9}));
-    head.scale.y=1.45;head.position.y=4.85;g.add(head);
-    g.position.set(x,groundH(x,z),z);g.rotation.y=Math.atan2(0-x,-45-z);scene.add(g);
-  }
 }
 /* entrada da cripta ao lado da capela */
 {
@@ -2731,7 +2710,7 @@ addInteract('vila',-31,18.6,3.2,'Entrar na mina abandonada',()=>teleport('mina',
 /* lago, ponte de madeira, lama, cinza, espinhos */
 const POND={x:34,z:40,r:13};
 {
-  const wy=groundH(POND.x,POND.z)+0.32;
+  const wy=POND.wy=groundH(POND.x,POND.z)+0.32;
   const water=new THREE.Mesh(new THREE.CircleGeometry(POND.r,30),
     new THREE.MeshStandardMaterial({color:0x16222e,roughness:0.08,metalness:0.88,transparent:true,opacity:0.94}));
   water.rotation.x=-Math.PI/2;water.position.set(POND.x,wy,POND.z);scene.add(water);
@@ -2817,7 +2796,9 @@ const POND={x:34,z:40,r:13};
 }
 /* ---- vila segura × zonas hostis: dentro dos sinos, nenhum inimigo ---- */
 const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é o ANEL
-const inSafe=(x,z)=>noAnel(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+/* dentro de Aldermere, catedral incluída, nenhuma zona de perigo abre */
+const emAldermere=(x,z)=>!!(window.__v8&&window.__v8.aldermere&&window.__v8.aldermere.D(x,z)<4);
+const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
 /* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){
@@ -2969,7 +2950,9 @@ function zoneEnemySpec(kind,x,z,hz){
 }
 function activateZone(hz,force){
   if(hz.active)return;hz.active=true;
-  hz.pending=hz.specs.filter(([kind])=>
+  hz.pending=hz.specs.filter(([kind,x,z])=>
+    /* ogro de esfera e caixa: fora até ter corpo e prévia. E ninguém nasce dentro da cidade */
+    !/^(ogro|reiAfogado)/.test(kind)&&!emAldermere(x,z)&&
     !(kind==='ogroMaior'&&defeatedZoneBosses.has('ogroMaior'))&&
     !(kind==='tentacularMaior'&&defeatedZoneBosses.has('tentacularMaior')));
   if(!force){
@@ -3456,7 +3439,8 @@ function terrainAt(zone,x,z){
   if(zone==='mina')return{name:'terra da mina',speed:0.94,stam:1.12,noise:1.05,shelter:true,cold:0.3};
   const pd=Math.hypot(x-POND.x,z-POND.z);
   if(pd<POND.r&&Math.abs(z-POND.z)<1.25)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};
-  if(pd<POND.r)return{name:pd<7.5?'água funda':'água rasa',speed:0.55,stam:1.7,noise:0.8,water:true,deep:pd<7.5,wet:1};
+  if(pd<POND.r&&groundH(x,z)<POND.wy-.04)/* a margem nova é mais alta: ali não há água */return{name:pd<7.5?'água funda':'água rasa',speed:0.55,stam:1.7,noise:0.8,water:true,deep:pd<7.5,wet:1};
+  if(emAldermere(x,z))return{name:'calçamento de pedra',speed:1,stam:1,noise:1.3};/* horta, lama, cinza e espinho da vila velha hoje são rua */
   if(inRect(x,z,-33,-14,-3,23)||inRect(x,z,13,33,7,25))
     return{name:'plantação alta',speed:0.82,stam:1.25,noise:0.55,hide:true};
   for(const [mx,mz,r] of [[9.5,11,4],[-20,14,5],[24,28,4.5],[2,-28,4]])
@@ -4547,8 +4531,9 @@ function animateKind(e,dt){
 /* ---------- HUD / start / death ---------- */
 const soulEl=document.getElementById('soulN'),promptEl=document.getElementById('prompt');
 function beginGame(continuing){
-  /* começo provisório, sem cena: a praça, no amanhecer. A cena nova está em docs/COMECO-NO-VALE.md */
-  if(!continuing){setDayHour(6.75);player.zone='vila';player.pos.set(0,0,7);player.vel.set(0,0,0);player.yaw=camYaw=Math.PI;knownPlaces.add('fogueira');}
+  /* começo na praia da Lagoa da Revelação (89zy), no amanhecer; sem ela, na praça. A cena está em docs/COMECO-NO-VALE.md */
+  const praia=typeof V8!=='undefined'&&V8.comeco;
+  if(!continuing){setDayHour(6.75);const q=praia||{x:0,z:7,yaw:Math.PI,lugar:'fogueira'};player.zone='vila';player.pos.set(q.x,0,q.z);player.vel.set(0,0,0);player.yaw=camYaw=q.yaw;knownPlaces.add(q.lugar);}
   document.getElementById('title').classList.add('hidden');started=true;
   document.body.classList.add('playing');
   startAmbient();
@@ -4559,7 +4544,7 @@ function beginGame(continuing){
     showLocation(player.zone);
     flashPrompt('A fogueira lembra de você.');
   }else{
-    showLocation('vila');
+    if(!praia)showLocation('vila');
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
   }
   document.getElementById('questTxt').textContent=questText();}
@@ -8454,7 +8439,9 @@ function socialChoices(name,inTavern){
 }
 const _openChoice6=openChoice;
 openChoice=function(name,text,choices,opts){
-  const extra=opts&&opts.social?[]:socialChoices(name,naZona('taverna'));
+  /* carcaça, altar e porta não negociam: só quem está vivo e perto */
+  const gente=villagers.some(v=>!v.dead&&(v.zone||'vila')===player.zone&&Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<4.5);
+  const extra=opts&&opts.social||!gente||/^Carcaça/.test(name)?[]:socialChoices(name,naZona('taverna'));
   _openChoice6(name,text,[...choices,...extra]);
   document.querySelectorAll('#dlgTreeChoices .dlgChoice').forEach(b=>{
     if(b.textContent.includes('[Carisma]'))
@@ -9083,7 +9070,7 @@ function currentArea(){
   if(player.zone!=='vila')return{id:player.zone,name:AREA_INDOOR[player.zone]||player.zone};
   const x=player.pos.x,z=player.pos.z;
   const inBox=a=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1;
-  if(inBox(AREAS[0]))return AREAS[0];
+  if(emAldermere(x,z)||!window.__v8?.aldermere&&inBox(AREAS[0]))return AREAS[0];
   for(const a of AREAS.slice(1))if(inBox(a))return a;
   return{id:'vale',name:'O Vale de Barathrum'};
 }
@@ -10061,8 +10048,9 @@ camera.far=1900;camera.updateProjectionMatrix();
   for(let i=0;i<150;i++){
     const a=rnd()*Math.PI*2,d=rr(48,205);
     const x=Math.cos(a)*d,z=Math.sin(a)*d;
-    if(Math.hypot(x,z)<48)continue;
-    rockSpots.push([x,z,rr(0.5,2.8)]);
+    const sc=rr(0.5,2.8); // sorteado antes do corte, para o resto do mapa não mudar de lugar
+    if(Math.hypot(x,z)<70||Math.abs(x)<32&&Math.abs(z+69)<46)continue; // nem na cidade, nem na catedral
+    rockSpots.push([x,z,sc]);
   }
   instanced(new THREE.DodecahedronGeometry(1.15,0),rockDark,rockSpots,(s)=>{
     dummy.position.set(s[0],groundH(s[0],s[1])+0.35*s[2],s[1]);

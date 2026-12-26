@@ -78,5 +78,5 @@
       V8.gait(k,{vx,vz,yaw:g.rotation.y,zone:o.zone||player.zone,atk:o.atkT>0,hurt:o.hurtT>0,stoop:o.stoop||0,cold:cold&&!o.atkT&&o.isVillager,carry:k.tool?0.35:0.1,weight:k.spec8&&k.spec8.armor?0.6:0.1},D);}
   };
   const _r=renderer.render.bind(renderer);let lt=performance.now();
-  renderer.render=function(s,c){if(s===scene){const n=performance.now();V8.poseAll((n-lt)/1000);lt=n;V8.tickShadow();}_r(s,c);};
+  renderer.render=function(s,c){if(s===scene){const n=performance.now();V8.poseAll((n-lt)/1000);lt=n;V8.tickShadow();/* o three marca o esqueleto como feito ao desenhar a sombra; no quadro sem sombra ele reaproveitava o do quadro anterior, e o corpo ficava atrás da espada e do escudo */if(!V8.esqueletoVelho)renderer.info.render.frame++;}_r(s,c);};
 }

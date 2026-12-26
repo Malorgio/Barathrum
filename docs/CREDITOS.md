@@ -108,6 +108,7 @@ Em `assets/telas/intro/`. Música composta para o jogo e montada nota a nota com
 
 | No jogo | Gravação | Autoria | Licença |
 |---|---|---|---|
+| trilha do mundo e da luta (`assets/trilha`, montada em `previas/trilha`) | as mesmas gravações da linha abaixo | Versilian Studios e Sam Gossner | CC0 1.0 |
 | musica, final | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE): cordas, metais, tímpano, bumbo, tambores, caixa, pratos e gongo | Versilian Studios e Sam Gossner | CC0 1.0 |
 | vento | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP | CC0 1.0 |
 | agua, tabua, pedra | os mesmos `margem`, `tabua` e `picareta` da tabela de sons; a pedra é um golpe só | ver acima | CC0 1.0 |
@@ -297,6 +298,7 @@ Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/ass
 - **Matilha Pestilenta e Bocas de fogo** (25/12/2026): escultura, superfícies, carniça e casa queimada são do Barathrum. As fotos de couro, pedra e viga são as já creditadas acima.
 - **Urso Faminto e Javali atroz** (25/12/2026): escultura, superfícies, covil e roçado são do Barathrum. As fotos de couro, pedra e viga são as já creditadas acima.
 - **Afogado de margem e Enforcado de estrada** (25/12/2026): corpos do MakeHuman (CC0), os mesmos dos Mercenários, remodelados aqui. Roupa, cabelo, corda, tábua e árvore são do Barathrum. As fotos de pele, couro, pano e viga são as já creditadas acima.
+- **Mãe do Charco e cria** (26/12/2026): escultura do Barathrum, por código. As fotos de couro e viga são as já creditadas acima.
 
 ### Escudeiro e lanceiro (24/12/2026), prévia e jogo
 

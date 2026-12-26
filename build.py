@@ -62,6 +62,7 @@ dados['nevoeiro'] = pacote('nevoeiro', arquivos('assets/nevoeiro-nova'))
 if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermere', arquivos('assets/aldermere-nova'))  # em montagem, só com ?aldermere=nova
 if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # píer, barco e ruína da Lagoa da Revelação
 if os.path.isdir('assets/serras'): dados['serras'] = pacote('serras', arquivos('assets/serras'))  # escultura das montanhas
+for _t in sorted(glob.glob('assets/trilha/*.m4a')): dados['trilha-' + _t.split('/')[-1][:-4]] = pacote('trilha-' + _t.split('/')[-1][:-4], {_t.split('/')[-1][:-4]: b64(_t)})  # trilha do mundo e da luta: uma peça por pacote
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))
@@ -74,6 +75,7 @@ dados['nevoa'] = pacote('nevoa', arquivos('assets/nevoa'))  # O que Anda na Név
 dados['esqueletos'] = pacote('esqueletos', arquivos('assets/esqueletos'))  # os quatro esqueletos e o cemitério de estrada
 dados['caes'] = pacote('caes', arquivos('assets/caes'))  # Matilha Pestilenta e Bocas de fogo, a carniça e a casa queimada
 dados['feras'] = pacote('feras', arquivos('assets/feras'))  # Urso Faminto e Javali atroz, o covil e o roçado
+dados['mae'] = pacote('mae', arquivos('assets/mae'))  # Mãe do Charco e a cria
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))

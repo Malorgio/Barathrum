@@ -2,7 +2,8 @@
    Tira do horizonte os marcos chapados da V7 (torre, vigia, aqueduto e portal sem textura), que nenhum texto cita e que o céu novo denunciava. */
 if(V8.serraNova){
   const some=V8.marcosVelhos=[],velhoM=m=>m.isMeshBasicMaterial&&m.fog===false&&m.blending===THREE.NormalBlending;
-  for(const o of[...scene.children]){if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
+  for(const o of[...scene.children]){if(o.isInstancedMesh&&!o.userData.keep&&!Array.isArray(o.material)&&velhoM(o.material)){some.push(o);scene.remove(o);continue;}/* os picos chapados eram instâncias e escapavam */
+    if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
     const L=o.isMesh?[o]:o.isGroup?o.children:[];if(L.length&&L.every(c=>c.isMesh&&!Array.isArray(c.material)&&velhoM(c.material))){some.push(o);scene.remove(o);}}
   /* a escultura: anel fino com o chão de verdade, mais o quanto a pedra muda de longe */
   const EM={tDel:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array(2),1,1,THREE.RGFormat,THREE.HalfFloatType);t.needsUpdate=true;return t;})()}};
@@ -26,6 +27,8 @@ if(V8.serraNova){
      const ar=V8.chaoU.ar.value,Q=ar.image.width,cv=document.createElement('canvas');cv.width=cv.height=Q;const g2=cv.getContext('2d',{willReadFrequently:true});g2.imageSmoothingQuality='high';[pe,ve,pe2,ve2].forEach((x,i)=>{g2.drawImage(x.image,0,0,Q,Q);ar.image.data.set(g2.getImageData(0,0,Q,Q).data,(16+i)*Q*Q*4);});ar.needsUpdate=true;}
     const velha=V8.range.geometry;V8.range.geometry=g;velha.dispose();V8.serraU.tPele.value=pe;V8.serraU.tVeio.value=ve;V8.serraU.tPele2.value=pe2;V8.serraU.tVeio2.value=ve2;V8.serraU.serOk.value=1;S.ok=1;S.tri=I.length/3;S.ms=Math.round(performance.now()-t0);
   })().catch(e=>{console.error('Serras',e);S.erro=String(e&&e.stack||e);});
+  /* a tela de carga espera as fotos do horizonte: antes elas chegavam com o jogador já olhando */
+  (V8.obras=V8.obras||[]).push({perto:()=>true,monta:()=>{},pronta:()=>!!S.ok||!!S.erro});
   /* ---- a emenda com as células de perto (215 m, até 645 m do jogador) ----
      As malhas de longe se erguem pela escultura e têm outra cor de pedra; a célula ficava no chão de verdade, castanha, e o morro mudava numa linha reta.
      De 230 m em diante a célula, as árvores e as pedras dela sobem junto; de 150 m em diante a cor passa para a da serra. Onde se pisa, nada muda. */

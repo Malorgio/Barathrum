@@ -63,7 +63,10 @@
   V8.macicos=(x,z)=>{let s=0,mx=0;for(const m of M){const dx=x-m[0],dz=z-m[1],d=hyp(dx,dz);if(d>m[3])continue;
       /* de que lado estou: o lado da parede tem raio curto, o outro raio longo */
       const c=d>1e-3?(dx*Math.cos(m[5])+dz*Math.sin(m[5]))/d:0,R=m[4]+(m[3]-m[4])*(1-c)*.5,u=1-d/R;if(u<=0)continue;
-      const h=m[2]*Math.pow(u,m[6]);s+=Math.exp(h/30);mx=Math.max(mx,h);}
+      let h=m[2]*Math.pow(u,m[6]);
+      /* o Espeto do Sal era um cone liso de longe: da metade para cima ganha arestas, canaletas e um topo partido. O pé não muda */
+      if(m[6]>1.5){const k=ss(.26,.55,u),w=(fbm(x*.006+2,z*.006+8,2)-.5)*50,a1=1-Math.abs(fbm((x+w)*.0125+4,(z-w)*.0125+1,3)*2-1),a2=1-Math.abs(fbm((x-w)*.034+9,(z+w)*.034+5,2)*2-1);h-=k*((1-a1)*230+(1-a2)*46+ss(.82,1,u)*46);h=Math.max(h,m[2]*Math.pow(u,m[6])*.5);}
+      s+=Math.exp(h/30);mx=Math.max(mx,h);}
     if(mx<=0)return 0;let h=30*Math.log(s);
     /* nervuras e ravinas descendo, mais fundas no alto */
     const rv=1-Math.abs(fbm(x*.0065+7,z*.0065+3,4)*2-1);h*=.82+.30*rv*ss(.15,.7,mx/560);

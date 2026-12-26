@@ -127,7 +127,7 @@ class V8Geo{
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vWP=position;vWN=normal;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 vMix;varying vec3 vWP;varying vec3 vWN;
-      uniform sampler2D sp,mD,mN,gD,cD,cN,rD,rN,nz;uniform float uWet;vec3 tN;float tR;`)
+      uniform sampler2D sp,mD,mN,gD,cD,cN,rD,rN,nz;uniform float uWet;vec3 tN;float tR;float roL=0.0;`)
     .replace('#include <map_fragment>',`
       vec2 w=vWP.xz;vec4 s=texture2D(sp,w/${WORLD.toFixed(1)}+0.5);
       float n1=texture2D(nz,w*0.011).r,n2=texture2D(nz,w*0.067+0.3).r;
@@ -136,7 +136,11 @@ class V8Geo{
       if(s.b+(n2-0.5)*0.5>0.17&&s.g<0.92)gd=mix(textureGrad(gD,w*0.19,gx*0.19,gy*0.19).rgb,textureGrad(gD,w*0.053+0.11,gx*0.053,gy*0.053).rgb,0.45);
       bool hasC=s.g>0.02,hasR=vMix.x>0.06;vec3 cd=vec3(0.2),rd=vec3(0.2);
       if(hasC)cd=textureGrad(cD,w*0.30,gx*0.30,gy*0.30).rgb;
-      if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);}
+      if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);
+        /* a foto repete a cada 9 m: de longe viram telhas. A distância troca a foto por veio e mancha do ruído, que não se repetem */
+        roL=smoothstep(16.0,60.0,length(vViewPosition));if(roL>0.0){vec3 an=abs(vWN);float kx=an.x/(an.x+an.z+1e-3);vec2 a1=vWP.xy*vec2(0.021,0.0045),a2=vWP.zy*vec2(0.021,0.0045);
+          float ve=mix(texture2D(nz,a1+0.13).r,texture2D(nz,a2+0.57).r,kx),mi=mix(texture2D(nz,vWP.xy*0.043+0.2).r,texture2D(nz,vWP.zy*0.043+0.7).r,kx),ma=texture2D(nz,w*0.0037+vWP.y*0.002).r;
+          rd=mix(rd,textureLod(rD,w*0.11,7.0).rgb*(0.42+0.62*ve+0.34*mi+0.28*ma),roL);}}
       float lm=dot(md,vec3(0.333)),lc=dot(cd,vec3(0.333)),lr=dot(rd,vec3(0.333));
       float gW=smoothstep(0.18,0.62,s.b+(n2-0.5)*0.5);
       gd=mix(vec3(dot(gd,vec3(0.333))),gd,${V8.PALETA.chaoCapimSat.toFixed(2)});vec3 col=mix(md*${V8.PALETA.g('terra')},gd*${V8.PALETA.g('chaoCapim')},gW);
@@ -150,7 +154,7 @@ class V8Geo{
       col=mix(col,rd*0.95,rW);
       float sW=smoothstep(0.36,0.60,vMix.y+(n2-0.5)*0.5-rW*0.16);
       col=mix(col,vec3(0.62,0.66,0.72)*(0.86+n2*0.22),sW);
-      vec3 nm=texture2D(mN,w*0.23).xyz;if(hasC)nm=mix(nm,textureGrad(cN,w*0.30,gx*0.30,gy*0.30).xyz,cW);if(hasR)nm=mix(nm,textureGrad(rN,w*0.11,gx*0.11,gy*0.11).xyz,rW);nm=nm*2.0-1.0;
+      vec3 nm=texture2D(mN,w*0.23).xyz;if(hasC)nm=mix(nm,textureGrad(cN,w*0.30,gx*0.30,gy*0.30).xyz,cW);if(hasR)nm=mix(nm,mix(textureGrad(rN,w*0.11,gx*0.11,gy*0.11).xyz,vec3(0.5,0.5,1.0),roL*0.9),rW);nm=nm*2.0-1.0;
       nm.xy*=mix(1.0,0.10,sW);
       float flatK=smoothstep(0.965,0.995,vWN.y);
       float low=1.0-smoothstep(0.30,0.46,n2*0.7+n1*0.3);
@@ -168,6 +172,7 @@ class V8Geo{
       sh.vertexShader=sh.vertexShader.replace('attribute vec3 aMix;','attribute vec3 aMix;attribute vec3 aSp;varying vec3 vSp;').replace('vMix=aMix;','vMix=aMix;vSp=aSp;');
       sh.fragmentShader=sh.fragmentShader.replace('varying vec3 vMix;','varying vec3 vMix;varying vec3 vSp;').replace(/vec4 s=texture2D\(sp,[^;]*;/,'vec4 s=vec4(vSp,1.0);');}};
   tMat.onBeforeCompile=chao(0);tMat.customProgramCacheKey=()=>'v8chao';
+  V8.saiaK=22;/* a malha de longe anda de 24 em 24 m: na encosta ela passa bem abaixo do chão de perto, e a saia tem de alcançar */
   {const m=V8.chaoLonge=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});m.userData.v8a=true;m.onBeforeCompile=chao(1);m.customProgramCacheKey=()=>'v8chaoL';}
   const cs=SEG/CH;V8.chunks=[];
   for(let cj=0;cj<CH;cj++)for(let ci=0;ci<CH;ci++){
@@ -280,7 +285,7 @@ class V8Geo{
   const pineT=card(g=>{g.lineCap='round';g.strokeStyle='#3a2c20';g.lineWidth=5;g.beginPath();g.moveTo(128,250);g.quadraticCurveTo(122,120,128,12);g.stroke();
     for(let i=0;i<64;i++){const y=246-i*3.7,w=(96-i*1.22)*(0.72+rr()*0.4);for(const s of[-1,1]){
       g.strokeStyle='#33271c';g.lineWidth=1.8;const ex=128+s*w,ey=y-w*0.34;g.beginPath();g.moveTo(128,y);g.lineTo(ex,ey);g.stroke();
-      for(let k=0;k<13;k++){const q=k/12,px=128+s*w*q,py=y-w*0.34*q;const v=52+rr()*42|0;g.strokeStyle=`rgb(${v*0.95|0},${v+20|0},${v*0.82|0})`;g.lineWidth=2.1;
+      for(let k=0;k<13;k++){const q=k/12,px=128+s*w*q,py=y-w*0.34*q;const v=52+rr()*42|0;g.strokeStyle=`rgb(${v*0.93|0},${v+9|0},${v*0.80|0})`;g.lineWidth=2.1;
         g.beginPath();g.moveTo(px,py);g.lineTo(px+s*(5+rr()*8),py-9-rr()*9);g.stroke();g.beginPath();g.moveTo(px,py);g.lineTo(px+s*(6+rr()*9),py+5+rr()*7);g.stroke();}}}});
   const leafT=card(g=>{for(let i=0;i<230;i++){const a=rr()*6.28,d=Math.sqrt(rr())*112,x=128+Math.cos(a)*d,y=128+Math.sin(a)*d,v=58+rr()*60|0;
     g.save();g.translate(x,y);g.rotate(rr()*6.28);g.fillStyle=`rgb(${v},${v*0.83|0},${v*0.52|0})`;g.beginPath();g.ellipse(0,0,8+rr()*7,3.5+rr()*3,0,0,7);g.fill();g.restore();}
@@ -404,6 +409,14 @@ class V8Geo{
     for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const r=Math.max(s.x,s.z)*1.2;if(r<.5||!(p.x>-112&&p.x<84&&p.z>-84&&p.z<190)||E(p.x,p.z)>r+1.7)continue;
       const x0=p.x,z0=p.z;for(let k=0;k<40&&E(p.x,p.z)<=r+1.7;k++){const gx=E(p.x+.2,p.z)-E(p.x-.2,p.z),gz=E(p.x,p.z+.2)-E(p.x,p.z-.2),l=Math.hypot(gx,gz)||1;p.x+=(gx||.01)/l*.3;p.z+=gz/l*.3;}
       p.y+=groundH(p.x,p.z)-groundH(x0,z0);m.compose(p,q,s);o.setMatrixAt(i,m);mexeu=true;for(const b of obstacles)if(b.r>.3&&Math.hypot(b.x-x0,b.z-z0)<.3){b.x=p.x;b.z=p.z;}}
+    /* assento: a pedra entra na terra pelo ponto mais baixo do chão em volta e segura o corpo. Antes ficava de quina, no ar, e o jogador entrava nela */
+    const lado=[0,.785,1.571,2.356,3.142,3.927,4.712,5.498],bx=new THREE.Vector3(),PB=o.geometry.attributes.position;
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const e=Math.max(s.x,s.z);if(e<.45)continue;
+      if(e>1){/* deita: gira só no próprio eixo, com pouca inclinação */const g=V8.hash2(p.x,p.z);q.setFromEuler(new THREE.Euler((g-.5)*.5,g*41,(V8.hash2(p.z,p.x)-.5)*.5));}
+      let raio=0,baixo=9;for(let k=0;k<PB.count;k+=3){bx.fromBufferAttribute(PB,k).multiply(s).applyQuaternion(q);raio=Math.max(raio,Math.hypot(bx.x,bx.z));baixo=Math.min(baixo,bx.y);}
+      let chao=groundH(p.x,p.z);for(const a of lado)chao=Math.min(chao,groundH(p.x+Math.cos(a)*raio*.7,p.z+Math.sin(a)*raio*.7));
+      p.y=Math.min(p.y,chao-baixo*.62);m.compose(p,q,s);o.setMatrixAt(i,m);mexeu=true;
+      if(e>.7){const b=obstacles.find(b=>Math.hypot(b.x-p.x,b.z-p.z)<.4);if(b)b.r=Math.max(b.r,raio*.86);else obstacles.push({x:p.x,z:p.z,r:raio*.86});}}
     if(mexeu){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();}});
 
   /* ---- cordilheira contínua no lugar dos cones e do disco de horizonte ---- */

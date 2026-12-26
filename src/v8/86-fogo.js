@@ -84,7 +84,7 @@
   const cobre=(x,z)=>{try{return !!terrainAt('vila',x,z).shelter;}catch(e){return false;}};
   function adota(){for(const m of torchFlames){if(visto.has(m)||!m.geometry)continue;visto.add(m);const g=m.geometry,p=g.parameters||{};
     if(/^Cone/.test(g.type)){some(m);const h=p.height||.6;V8.chama({o:m,dy:-h*.5,h:h*(h<.7?1.05:.86),tipo:h<.7?1:2,fumo:h>1?.8:h<.7?.22:0,brasa:h>.8,dono:m.parent!==scene?m.parent:null});}
-    else if(/^Sphere/.test(g.type)&&m.material===candleMat){some(m);V8.chama({o:m,dy:-.075,h:.15,tipo:0,exp:.25});}}}
+    else if(/^Sphere/.test(g.type)&&m.material===candleMat){const f=p.radius<.03;/* vela fina, chama fina, rente à cera */some(m);V8.chama({o:m,dy:f?-.026:-.075,h:f?.062:.15,tipo:0,exp:.25});}}}
   some(flame);some(flameIn);for(const c of bonfire.children)if(c.isPoints)some(c);
   for(const c of handTorch.children)if(c.isPoints)some(c);for(const c of beltTorch.children)if(c.isPoints)some(c);
   /* as chamas da lagoa, dos abrigos e do caldeirão passam para este lote */
@@ -152,7 +152,7 @@
     return _fz.call(this,txt,dur,fim,som,passo);};
   V8.tochaMolhada=()=>molh;
   V8.denuncia=e=>player.lit&&player.zone==='vila'&&dayCycle.isNight?1.5:1;
-  function tocha(dt){const on=player.torchOn&&player.torch>0;if(player.swimming&&!V8.cena&&(on||antes)){player.torchOn=false;molh=45;V8.som('apaga',player.pos.x,player.pos.z,{v:.8,prio:2,legenda:'a tocha se afoga'});flashPrompt('A água levou o fogo. O pano precisa secar.');}
+  function tocha(dt){const on=player.torchOn&&player.torch>0;if(player.swimming&&!V8.cena&&(on||antes)&&!(V8.naoApaga&&V8.naoApaga())){player.torchOn=false;molh=45;V8.som('apaga',player.pos.x,player.pos.z,{v:.8,prio:2,legenda:'a tocha se afoga'});flashPrompt('A água levou o fogo. O pano precisa secar.');}
     if(molh>0&&!player.swimming){molh-=dt*(1+9*V8.fogoPerto(player.pos.x,player.pos.z,4));if(molh<=0){molh=0;if(player.torch>0)flashPrompt('O pano da tocha secou.');}}
     antes=player.torchOn&&player.torch>0;pega=Math.max(0,pega-dt);
     const lit=player.lit;fT+=((lit?1:0)-fT)*Math.min(1,dt*(lit?2.6:9));}

@@ -68,11 +68,19 @@ Cinco no mundo inteiro, um de cada, com nome dado pelo povo. Não voltam. Nature
 
 | Cor | O pecado no corpo | Tamanho | Covil | O que sai da boca, e de onde | Fraqueza legível |
 |---|---|---|---|---|---|
-| Carmesim | orgulho: coroa de chifres que lhe fura o crânio | 26 m, asas de 30 m | montanha e ruína queimada | óleo que acende no ar; bolsa sob a garganta incha antes | bolsa cheia, furada, queima nele |
+| Carmesim | orgulho: coroa de chifres que lhe fura o crânio | 26 m, asas de 34 m | montanha e ruína queimada | óleo que acende no ar; bolsa sob a garganta incha antes | bolsa cheia, furada, queima nele |
 | Negro | segredo: boca costurada por dentes que cresceram | 22 m, asas de 24 m | pântano | ácido, pingando antes do jorro; derrete metal | barriga mole ao erguer o pescoço |
 | Musgo | preguiça: a mata cresceu nele deitado | 24 m, asas rasgadas, quase não voa | floresta doente | gás pesado que corre no chão; subir salva | vento contra; fogo no gás |
 | Cobalto | ira: placas que raspam até faiscar | 20 m, asas de 32 m | deserto de pedra | descarga entre placas; salta para quem veste metal | largar o metal; placas gastas depois da descarga |
 | Osseo | fome: pele sobre osso, estômago à mostra | 28 m, asas de 28 m | norte | fôlego gelado, que congela água, fôlego e junta | calor racha as juntas; lento depois de soprar |
+
+**Silhueta (referências de Felipe, 26/12: Blake, voo de peso real, quadros de contorno e de tipos).** Cada um se reconhece só pela sombra; nenhum é o corpo do outro pintado. Desenho sempre nosso.
+
+- **Carmesim:** costas e coxas de homem, espinha em contas, chifre de carneiro, coroa rente ao crânio, gola de espinhos, asa em leque; anda nos punhos.
+- **Negro:** baixo e comprido, quatro patas curtas, asas pequenas dobradas no flanco, cauda em lâmina.
+- **Musgo:** corpo de tronco caído, dorso largo, asa em farrapos presa no chão.
+- **Cobalto:** o mais leve; asa longa e estreita, pescoço curto, duas caudas finas.
+- **Osseo:** pescoço longuíssimo, barriga funda e vazia, asa com furos entre os ossos.
 
 O dragão que o jogo tem hoje é antigo e abaixo do piso; sai quando o primeiro novo entrar.
 
@@ -84,7 +92,7 @@ A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá
 2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha. Feitos em 25/12: cinco na estepe da estrada de Derradeira, três na casa queimada da estrada de Aurelia. Falta som próprio.
 3. **Urso Faminto** e **Javali atroz**: feitos em 25/12 e ligados no jogo normal, a oeste, perto da trilha: o urso no bosque (-3936, -34), o javali no roçado (-4200, 420). Falta som próprio.
 4. **Afogado** e **Enforcado**: feitos em 25/12 e ligados no jogo normal. Os dois Afogados sobem à noite na margem sul da Lagoa da Revelação (-3576, 604); os dois Enforcados pendem de um carvalho à beira da estrada (-3550, -53). A **mordida do Vazio** infecciona. Falta som próprio.
-5. **Mãe do Charco**, a primeira dos lovecraftianos novos.
+5. **Mãe do Charco**, com a cria: feita em 26/12 e ligada no jogo normal, num charco próprio do Vale Afogado (-2366, 2020), a 75 m da estrada. Não enxerga; o ponto fraco são os ovos vivos do dorso. Dá a **gordura do charco**, que deixa a tocha acesa na chuva e no rio. Falta som próprio: o choro usa gravações que o jogo já tinha.
 6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
 7. As demais, uma a uma.
 8. **Memórias, Ecos e Remorso** (fantasmas), **Tormento** (cavalo em chamas, sobre o corpo do Cavalo) e os **drakes**.

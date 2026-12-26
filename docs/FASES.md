@@ -34,7 +34,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); a vinha de Aurelia no jogo desde 25/12; Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; gente na vinha; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Europa esquecida | primeira leva, dez lugares, no jogo desde 25/12 ([EUROPA-ESQUECIDA.md](EUROPA-ESQUECIDA.md#no-jogo)) | gente e as recompensas que dependem dela; ouvir o som; prévia dos outros 33 |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
-| Som | 1, mapa sonoro | Felipe aprovar o mapa e o download |
+| Som | sons gravados e trilha adaptada no jogo em 26/12; 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Lago da Revelação | 1 a 4 em prévia; próxima, 5, auditoria e encaixe | `LAGO-DA-REVELACAO.md`, `previas/lago-da-revelacao/` |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 

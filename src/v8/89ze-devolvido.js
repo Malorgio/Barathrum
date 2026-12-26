@@ -16,13 +16,13 @@
     await espera(1600);
     try{
       V8.pausa=true;V8.montaChao=1;player.souls=0;soulEl.textContent='0';
-      player.zone='vila';player.pos.set(0,0,7);player.yaw=camYaw=Math.PI;player.area=currentArea().id;
+      player.zone='vila';player.pos.set(respawnPoint.x,0,respawnPoint.z);player.yaw=camYaw=respawnPoint.yaw;player.area=currentArea().id;
       player.hp=player.maxHp;player.st=player.maxSt;player.pain=20;player.bleed=0;player.wet=0;spawnEnemies();spawnZoneEnemies();
       /* o chão fino da vila monta por trás da tela */
       while(performance.now()-t0<4600||(V8.faltaChao&&V8.faltaChao()>0&&performance.now()-t0<9000))await espera(100);
     }finally{V8.montaChao=0;V8.pausa=era;el.classList.add('hidden');capturing=false;}
     /* acorda saindo da névoa */
-    V8.fila.limpa();flashPrompt('Você acorda junto à fogueira.');saveGame();
+    V8.fila.limpa();flashPrompt(V8.comeco&&respawnPoint.x===V8.comeco.x?'Você acorda na praia da lagoa.':'Você acorda junto à fogueira.');saveGame();
   };
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos;
     if(!started||capturing||player.dead||player.zone!=='vila'||S.fly||S.god||V8.cena||p.x*p.x+p.z*p.z<2.2e6){fora=0;if(veu>0&&!capturing)poe(Math.max(0,veu-dt*.55));return;}
