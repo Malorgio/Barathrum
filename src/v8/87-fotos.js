@@ -11,6 +11,9 @@
   /* um exemplar de cada programa: o mesmo material muda de programa se a malha é instanciada, tem cor por vértice com alfa ou tangente */
   const exemplares=raiz=>{const V=new Map();raiz.traverse(o=>{if(!o.material)return;const a=o.geometry&&o.geometry.attributes||{},k=[o.isInstancedMesh?1:0,o.instanceColor?1:0,o.isSkinnedMesh?1:0,a.color?a.color.itemSize:0,a.tangent?1:0].join();
       for(const m of[].concat(o.material)){const c=m.uuid+k;if(!V.has(c))V.set(c,o);}});return new Set(V.values());};
+  /* trabalho longo em fatias: fio() devolve a vez ao jogo quando a fatia passa de 7 ms */
+  V8.fio=()=>{let t=performance.now();return()=>performance.now()-t<7?null:quadro().then(()=>{t=performance.now();});};
+  V8.bytes=async s=>{const N=1<<20,L=[];let n=0;for(let i=0;i<s.length;i+=N){const a=atob(s.slice(i,i+N)),u=new Uint8Array(a.length);for(let k=0;k<a.length;k++)u[k]=a.charCodeAt(k);L.push(u);n+=u.length;await quadro();}const r=new Uint8Array(n);n=0;for(const u of L){r.set(u,n);n+=u.length;}return r;};
   V8.aquece=async raiz=>{const t0=performance.now();let n=0;for(const o of exemplares(raiz)){await quadro();try{renderer.compile(o,camera,scene);}catch(e){}n++;}
     await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz),...await V8.sobeMalhas(raiz)];};
   /* no máximo duas por quadro; a segunda só se a primeira foi leve */
