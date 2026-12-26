@@ -260,6 +260,6 @@ Aprovado em 21/12 fazer a malha própria (`src/v8/21-vale.js`).
 - A cachoeira é uma lâmina reta. Pede degraus e respingo.
 - Visto da vila no chão, o vale não aparece; só do mirante proposto, que ainda não existe.
 
-## Prévia de 25/12: serras de Aldermere e vale do sul
+## 25/12: serras novas de Aldermere e vale do sul
 
-Fora do jogo, só com `?serra=nova`; espera o sim de Felipe. Corrige a montanha suspensa e os buracos, tira os marcos chapados da V7, e troca a encosta lisa por relevo esculpido fora do jogo, com neve e mata pela forma do terreno. O que faz, medidas e o que falta: `previas/serras/LEIA.md`.
+Aprovadas por Felipe e ligadas no jogo (`?serra=velha` compara com as antigas). Corrige a montanha suspensa e os buracos, tira os marcos chapados da V7, e troca a encosta lisa por relevo esculpido fora do jogo, com neve e mata pela forma do terreno. O que faz, medidas e o que falta: `previas/serras/LEIA.md`.

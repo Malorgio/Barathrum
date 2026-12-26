@@ -1,4 +1,4 @@
-/* ---------- AS SERRAS NOVAS (prévia, só com ?serra=nova) ----------
+/* ---------- AS SERRAS NOVAS (aprovadas em 25/12; ?serra=velha volta às antigas, só para comparar) ----------
    Tira do horizonte os marcos chapados da V7 (torre, vigia, aqueduto e portal sem textura), que nenhum texto cita e que o céu novo denunciava. */
 if(V8.serraNova){
   const some=V8.marcosVelhos=[],velhoM=m=>m.isMeshBasicMaterial&&m.fog===false&&m.blending===THREE.NormalBlending;
@@ -20,4 +20,6 @@ if(V8.serraNova){
     V8.valeG.traverse(m=>{if(!m.isMesh)return;if(m.isInstancedMesh){const d=new Float32Array(m.count),a=m.instanceMatrix.array;for(let k=0;k<m.count;k++)d[k]=del(a[k*16+12],a[k*16+14]);m.geometry.setAttribute('aDel',new THREE.InstancedBufferAttribute(d,1));}else if(m.geometry.attributes.aMix)muda(m);});
     const velha=V8.range.geometry;V8.range.geometry=g;velha.dispose();V8.serraU.tPele.value=pe;V8.serraU.tVeio.value=ve;V8.serraU.tPele2.value=pe2;V8.serraU.tVeio2.value=ve2;V8.serraU.serOk.value=1;S.ok=1;S.tri=I.length/3;S.ms=Math.round(performance.now()-t0);
   })().catch(e=>{console.error('Serras',e);S.erro=String(e&&e.stack||e);});
+  /* céu fechado: a montanha não pode ser mais clara que a nuvem atrás dela; escurece com a altura, e o pé continua na cor da névoa */
+  const _us=updateSky;updateSky=function(dt){_us(dt);const n=V8.nuvens;V8.serraU.uFecha.value=n?1-.50*n.cl.w*Math.min(1,n.cm.x*1.2):1;V8.serraU.uFn.value=V8.ss(.0085,.015,scene.fog.density);/* tempo virando: a névoa do pé da serra some junto com a do chão */};
 }

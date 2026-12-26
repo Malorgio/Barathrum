@@ -367,9 +367,9 @@ class V8Geo{
     for(let j=0;j<sh;j++)for(let i=0;i<sa;i++){const a=j*(sa+1)+i;g.q(a,a+sa+1,a+sa+2,a+1);}
     const geo=g.build(true),nn=geo.attributes.normal;for(let j=0;j<=sh;j++){const a=j*(sa+1),b=a+sa;const x=nn.getX(a)+nn.getX(b),y=nn.getY(a)+nn.getY(b),z=nn.getZ(a)+nn.getZ(b),l=Math.hypot(x,y,z)||1;nn.setXYZ(a,x/l,y/l,z/l);nn.setXYZ(b,x/l,y/l,z/l);}
     return geo;}
-  /* prévia das montanhas: o rochedo grande tem costela, degrau e fenda, não é um cone alisado */
-  const NOVA=new URLSearchParams(location.search).get('serra')==='nova';
-  function penhasco(r,h,seed){const g=new V8Geo(),sa=84,sh=52,U=Math.max(1,Math.round(r*6.28/7)),Vv=Math.max(1,h/7),{fbm,ss,mix}=V8,cr=(x,y,o)=>1-Math.abs(fbm(x,y,o)*2-1);
+  /* as serras novas: o rochedo grande tem costela, degrau e fenda, não é um cone alisado */
+  const NOVA=new URLSearchParams(location.search).get('serra')!=='velha';
+  function penhasco(r,h,seed){const g=new V8Geo(),sa=64,sh=38,U=Math.max(1,Math.round(r*6.28/7)),Vv=Math.max(1,h/7),{fbm,ss,mix}=V8,cr=(x,y,o)=>1-Math.abs(fbm(x,y,o)*2-1);
     for(let j=0;j<=sh;j++){const y=j/sh;for(let i=0;i<=sa;i++){const a=(i%sa)/sa*6.2832,cx=Math.cos(a),cz=Math.sin(a),w=(fbm(cx*1.3+seed,cz*1.3+y*1.5,3)-.5)*1.1;
       const n=fbm(cx*1.5+seed*3.1+5,cz*1.5+y*1.4+seed,3),co=cr(cx*2.1+seed+9+w,cz*2.1+y*.7+w,4),fi=cr(cx*6+seed+w*2,cz*6+y*2.6,3);
       const e=y*6+n*4.5+cx*1.3+w*1.5,f=e-Math.floor(e),dg=(ss(.35,.75,f)-f)*.05*ss(.35,.7,fbm(cx*2+3,cz*2+y*4+seed,3)),mi=cr(cx*13+w*3,cz*13+y*7+seed,3);/* degrau de estrato */
@@ -427,9 +427,9 @@ class V8Geo{
        g.v(x,h,z,0,1,0,0,0,c);}}
    for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(ZZ[a]>232&&ZZ[a+1]>232&&ZZ[a+NA+1]>232&&ZZ[a+NA+2]>232)continue;/* ao sul o anel é cortado no material: nem monta */g.q(a,a+1,a+NA+2,a+NA+1);}
    V8.janela={value:new THREE.Vector4(1e6,1e6,1e6,1e6)};
-   /* prévia das montanhas (?serra=nova): a serra de longe só some nas células que já têm chão de perto. A janela é um retângulo só para as cinco estradas
+   /* as serras novas (?serra=velha volta às antigas, só para comparar): a serra de longe só some nas células que já têm chão de perto. A janela é um retângulo só para as cinco estradas
       e abria buraco na montanha onde ninguém montou nada. Máscara de 16 x 16 células de 107,5 m, que dá a volta */
-   V8.serraNova=new URLSearchParams(location.search).get('serra')==='nova';
+   V8.serraNova=new URLSearchParams(location.search).get('serra')!=='velha';
    {const d=new Uint8Array(256*4),tx=new THREE.DataTexture(d,16,16,THREE.RGBAFormat);tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.needsUpdate=true;
     V8.janCel={tx:{value:tx},de:{},poe(q,L){L.length?this.de[q]=L:delete this.de[q];d.fill(0);for(const k in this.de)for(const[a,b]of this.de[k])d[(((b%16)+16)%16*16+((a%16)+16)%16)*4]=255;tx.needsUpdate=true;}};}
    const JANELA=V8.JANELA=V8.serraNova?'if(vWp.x>jan.x&&vWp.x<jan.z&&vWp.z>jan.y&&vWp.z<jan.w&&texture2D(janC,(vWp.xz+215.0)/1720.0).r>.5)discard;':'if(vWp.x>jan.x&&vWp.x<jan.z&&vWp.z>jan.y&&vWp.z<jan.w)discard;';
@@ -453,8 +453,8 @@ class V8Geo{
       float b0=texture2D(nzS,qb).r,bx=texture2D(nzS,qb+vec2(tx,0.0)).r,bz=texture2D(nzS,qb+vec2(0.0,tx)).r;
       vec3 bp=(vec3(a0-ax,0.0,a0-az)*30.0+vec3(b0-bx,0.0,b0-bz)*14.0)*fdR;
       normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);}`;
-   /* prévia das montanhas: normal, neve, mata, água e fenda vêm da escultura (ferramentas/serras/esculpe.js), em dois quadrados de 2.200 m: em volta da vila e no vale da estrada do sul */
-   if(V8.serraNova)V8.serraU={tPele:{value:V8.noiseTex},tVeio:{value:V8.noiseTex},tPele2:{value:V8.noiseTex},tVeio2:{value:V8.noiseTex},serOk:{value:0}};
+   /* as serras novas: normal, neve, mata, água e fenda vêm da escultura (ferramentas/serras/esculpe.js), em dois quadrados de 2.200 m: em volta da vila e no vale da estrada do sul */
+   if(V8.serraNova)V8.serraU={tPele:{value:V8.noiseTex},tVeio:{value:V8.noiseTex},tPele2:{value:V8.noiseTex},tVeio2:{value:V8.noiseTex},serOk:{value:0},uFecha:{value:1},uFn:{value:0},uNv:{value:scene.fog.color}};
    const DET_N=`#include <color_fragment>
      {vec3 wn=normalize(vWn),bw=pow(abs(wn),vec3(4.0));bw/=dot(bw,vec3(1.0));
       vec2 pu=(vWp.xz+1100.0)/2200.0;float k1=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x),abs(vWp.z))),k2=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x+300.0),abs(vWp.z-1700.0)));k1*=1.0-k2*smoothstep(1000.0,1060.0,length(vWp.xz));float pk=serOk*max(k1,k2);vec2 pv=(vWp.xz-vec2(-1400.0,600.0))/2200.0;
@@ -487,7 +487,7 @@ class V8Geo{
      sh.uniforms.tR={value:V8.TX.rockD};sh.uniforms.nzS={value:V8.noiseTex};
      sh.vertexShader='attribute float aNeve;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying float vDs;varying float vHh;varying vec2 vXz;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvNeve=aNeve;vWp=transformed;vWn=normal;\n#ifdef USE_INSTANCING\nvWp=(instanceMatrix*vec4(transformed,1.0)).xyz;\n#endif\nvDs=length(mvPosition.xyz);vHh=vWp.y;vXz=vWp.xz;');sh.uniforms.jan=V8.janela;sh.uniforms.janC=V8.janCel.tx;
      /* a escultura só sobe com a distância: perto vale o chão que se pisa */
-     if(V8.serraNova){Object.assign(sh.uniforms,V8.serraU);sh.fragmentShader='uniform sampler2D tPele,tVeio,tPele2,tVeio2;uniform float serOk;\n'+sh.fragmentShader;sh.vertexShader='attribute float aDel;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+     if(V8.serraNova){Object.assign(sh.uniforms,V8.serraU);sh.fragmentShader='uniform sampler2D tPele,tVeio,tPele2,tVeio2;uniform float serOk,uFecha,uFn;uniform vec3 uNv;\n'+sh.fragmentShader;sh.vertexShader='attribute float aDel;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
        {vec2 pc=position.xz;float ey=1.0;
        #ifdef USE_INSTANCING
        pc=instanceMatrix[3].xz;ey=length(instanceMatrix[1].xyz);
@@ -496,7 +496,7 @@ class V8Geo{
      sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS,janC;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',V8.serraNova?DET_N:SERRA_DET).replace('#include <normal_fragment_maps>',V8.serraNova?REL_N:SERRA_REL)
       /* até onde vai a malha de perto, a mesma névoa do chão; dali em diante, só o véu do relevo. Sem isso, o morro e a mata a menos de 150 m ficavam pretos em cima de um chão enevoado */
       .replace('#include <fog_fragment>','vec3 puroS=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puroS,smoothstep(230.0,340.0,vDs));').replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>'+(V8.serraNova?'221.0':'215.0')+'&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+JANELA).replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,${V8.serraNova?'mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,vWp.y)),uNv,uFn*(1.0-smoothstep(12.0,95.0,vWp.y)))':'uHor'},${V8.serraNova?'max(af,uFn*(1.0-smoothstep(12.0,95.0,vWp.y))*smoothstep(230.0,340.0,vDs)*0.94)':'af'});`);
      /* centroid: no contorno do morro a distância não pode ser medida fora do triângulo (dava pontilhado claro) */for(const k of['vertexShader','fragmentShader'])sh[k]=sh[k].replace(/varying (float|vec2|vec3) (vNeve|vWp|vWn|vDs|vHh|vXz);/g,'centroid varying $1 $2;');};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 

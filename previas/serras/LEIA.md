@@ -1,6 +1,6 @@
-# As serras em volta de Aldermere (prévia, fora do jogo)
+# As serras em volta de Aldermere (no jogo desde 25/12)
 
-Parte "montanhas" da frente Natureza; continua `docs/HORIZONTE.md` (fases 4, 5 e parte da 7). **Só aparece com `?serra=nova`.** O jogo normal não muda até Felipe aprovar.
+Parte "montanhas" da frente Natureza; continua `docs/HORIZONTE.md` (fases 4, 5 e parte da 7). **Aprovadas por Felipe em 25/12 e ligadas no jogo normal.** `?serra=velha` volta às antigas, só para comparar.
 
 ## O que estava errado
 
@@ -10,7 +10,7 @@ Parte "montanhas" da frente Natureza; continua `docs/HORIZONTE.md` (fases 4, 5 e
 - **Névoa ao contrário.** O morro a 200 m tinha mais névoa que a montanha a 800 m.
 - Encosta lisa, com neve em faixa de altura.
 
-## O que a prévia faz
+## O que as serras novas fazem
 
 - `ferramentas/serras/esculpe.js` esculpe duas áreas de 2.200 m (vila e vale da estrada do sul): bacias de rio em três escalas, pedra que desliza, estrato inclinado. Os picos aprovados mantêm nome, lugar e altura geral.
 - Neve decidida por altura, sombra, inclinação e fenda. Mata até a linha das árvores.
@@ -35,7 +35,15 @@ Depois disso só mudou o relevo dos picos do sul (mesmo número de triângulos).
 
 ## Em aberto
 
-- Uma rodada de fotos saiu toda preta, sem erro no console. Não se repetiu em quatro rodadas seguintes; causa desconhecida. Vigiar antes de entrar no jogo.
+- Uma rodada de fotos saiu escura. A cor do fundo é a da névoa das zonas fechadas (`0b0a09`), então o personagem estava num interior, não era defeito de imagem. Não se sabe o que o levou para lá; não se repetiu.
 - O pico a sudoeste e o Espeto do Sal ainda são muito regulares vistos de longe.
 - A encosta branca perto das ruínas, a noroeste, é chão de perto e não entrou nesta prévia.
 - Imagens de antes e depois em `imagens/`.
+
+## Ao entrar no jogo (25/12)
+
+- Céu fechado: a serra era mais clara que a nuvem atrás dela (já era assim antes). Agora escurece com a altura e o pé some na névoa.
+- Tempo virando: a névoa do pé da serra some junto com a do chão, na mesma cor.
+- Neve do chão de perto na estrada do sul: era faixa dura de 95 a 150 m; agora só onde a encosta segura, como nas outras estradas.
+- Rochedos com quase metade dos triângulos. Vila, serras novas e antigas: 57 a 60 e 60 qps com o Mac livre; 35 e 36 com ele carregado.
+- Falta: juntar com a Aldermere nova e refazer as fotos de chuva, tempestade e noite, porque a névoa e a luz da noite mudam nela. A escultura não precisa ser refeita: começa a 230 m do centro, fora do contorno da cidade.

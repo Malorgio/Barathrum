@@ -64,7 +64,7 @@
     sh.vertexShader=(V8.serraNova?'attribute float aDel;':'')+'attribute vec4 aMix;attribute vec3 aCor;attribute float aBorda;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+sh.vertexShader
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vCor=aCor;vBorda=aBorda;'+(V8.serraNova?'transformed.y+=aDel*smoothstep(230.0,390.0,distance(position.xz,cameraPosition.xz));':'')+'vWp=transformed;vWn=normal;')
       .replace('#include <project_vertex>','#include <project_vertex>\nvDs=length(mvPosition.xyz);');
-    sh.fragmentShader=(V8.serraNova?'uniform sampler2D tPele,tVeio;uniform float serOk;':'')+'uniform float salJ,hraJ;uniform vec4 jan;uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat,janC;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
+    sh.fragmentShader=(V8.serraNova?'uniform sampler2D tPele,tVeio;uniform float serOk,uFecha,uFn;uniform vec3 uNv;':'')+'uniform float salJ,hraJ;uniform vec4 jan;uniform vec3 uHor;uniform float uAk;uniform sampler2D tRoc,tCap,tMat,janC;varying vec4 vMix;varying vec3 vCor;varying float vBorda;varying vec3 vWp;varying vec3 vWn;varying float vDs;\n'+
       'vec3 tri(sampler2D s,vec3 p,vec3 w){return texture2D(s,p.zy).rgb*w.x+texture2D(s,p.xz).rgb*w.y+texture2D(s,p.xy).rgb*w.z;}\n'+sh.fragmentShader
       .replace('#include <map_fragment>',`
         if(salJ>.5&&vWp.x>-509.6&&vWp.x<-190.4&&vWp.z<2379.6&&(vWp.z>2198.4||vWp.x<-404.4&&vWp.z>2157.4))discard;/* sob Salmoura o lodo é o da própria obra */
@@ -88,7 +88,7 @@
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         ${V8.serraNova?`if(serOk>.5){vec2 pe=texture2D(tPele,(vWp.xz+1100.0)/2200.0).rg*2.0-1.0;float al=smoothstep(0.35,0.0,clamp(vMix.x,0.0,1.0));normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,al));}`:''}`)
       .replace('#include <opaque_fragment>',`#include <opaque_fragment>
-        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vWp.y)));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};
+        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vWp.y)));gl_FragColor.rgb=mix(gl_FragColor.rgb,${V8.serraNova?'mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,vWp.y)),uNv,uFn*(1.0-smoothstep(12.0,95.0,vWp.y)))':'uHor'},${V8.serraNova?'max(af,uFn*(1.0-smoothstep(12.0,95.0,vWp.y))*smoothstep(230.0,340.0,vDs)*0.94)':'af'});`);};
   const chao=new THREE.Mesh(geo,chaoM);chao.frustumCulled=true;/* fora do quadro, não desenha */chao.userData.keep=true;chao.userData.tag='vale';chao.receiveShadow=false;
   const G=new THREE.Group();G.add(chao);
   /* ---- coníferas: cones em três andares, a mata que sobe e espaça ---- */
