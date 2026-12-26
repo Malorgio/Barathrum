@@ -54820,7 +54820,7 @@ function spawnEnemies(){
 
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
-  vila:{name:'Aldermere',sub:'A Vila do Nevoeiro',fy:null},
+  vila:{name:'Aldermere',sub:'A das Torres',fy:null},
   cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
   catedral:{name:'Igreja de St. Cuthbert',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
@@ -57808,8 +57808,9 @@ function animateKind(e,dt){
 /* ---------- HUD / start / death ---------- */
 const soulEl=document.getElementById('soulN'),promptEl=document.getElementById('prompt');
 function beginGame(continuing){
-  /* começo provisório, sem cena: a praça, no amanhecer. A cena nova está em docs/COMECO-NO-VALE.md */
-  if(!continuing){setDayHour(6.75);player.zone='vila';player.pos.set(0,0,7);player.vel.set(0,0,0);player.yaw=camYaw=Math.PI;knownPlaces.add('fogueira');}
+  /* começo na praia da Lagoa da Revelação (89zy), no amanhecer; sem ela, na praça. A cena está em docs/COMECO-NO-VALE.md */
+  const praia=typeof V8!=='undefined'&&V8.comeco;
+  if(!continuing){setDayHour(6.75);const q=praia||{x:0,z:7,yaw:Math.PI,lugar:'fogueira'};player.zone='vila';player.pos.set(q.x,0,q.z);player.vel.set(0,0,0);player.yaw=camYaw=q.yaw;knownPlaces.add(q.lugar);}
   document.getElementById('title').classList.add('hidden');started=true;
   document.body.classList.add('playing');
   startAmbient();
@@ -57820,7 +57821,7 @@ function beginGame(continuing){
     showLocation(player.zone);
     flashPrompt('A fogueira lembra de você.');
   }else{
-    showLocation('vila');
+    if(!praia)showLocation('vila');
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
   }
   document.getElementById('questTxt').textContent=questText();}
@@ -83037,7 +83038,8 @@ if(V8.lagoa2){
     const y=pos.y-L.Y;for(const o of SOL){const dx=x-o[0],dz=z-o[1];if(o.length===5){const w=o[2]+r;if(dx>w||dx<-w||dz>w||dz<-w||y>o[4]||y+1.7<o[3])continue;const d=hyp(dx,dz);if(d<w&&d>1e-4){x=o[0]+dx/d*w;z=o[1]+dz/d*w;m=1;}continue;}
       const[,,mx,mz,c,s,y0,y1]=o;if(Math.abs(dx)+Math.abs(dz)>(hyp(mx,mz)+r)*1.5||y>y1||y+1.7<y0)continue;const u=dx*c-dz*s,v=dx*s+dz*c,a=Math.max(-mx,Math.min(mx,u)),b=Math.max(-mz,Math.min(mz,v)),e=u-a,f=v-b,d=hyp(e,f);if(d>=r)continue;let U,W;if(d>1e-4){U=a+e/d*r;W=b+f/d*r;}else if(mx-Math.abs(u)<mz-Math.abs(v)){U=Math.sign(u||1)*(mx+r);W=v;}else{U=u;W=Math.sign(v||1)*(mz+r);}x=o[0]+U*c+W*s;z=o[1]-U*s+W*c;m=1;}
     if(m){pos.x=L.X-z;pos.z=L.Z+x;}};
-  let obra=null;const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;if(!fase&&d<1100){fase=1;abre().catch(e=>{console.error('Lagoa: '+e.message);});}
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-L.X,z-L.Z)<220,monta:()=>{},pronta:()=>feita||!!L.erro});
+  let obra=null;const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;if(!fase&&d<1100){fase=1;abre().catch(e=>{console.error('Lagoa: '+e.message);L.erro=e.message;});}
     for(const[h,q,b]of pecas){const c=camera.position;h.visible=hyp(c.x-(L.X-b.center.z),c.z-(L.Z+b.center.x))<q+b.radius;}
     if(!feita){obra=obra||monta();const t=performance.now();while(performance.now()-t<5)if(obra.next().done)break;return;}
     for(const q of perto){const e=hyp(camera.position.x-q.x,camera.position.z-q.z);q.a.visible=e<40;q.b.visible=e>=40&&e<95;}};
@@ -84255,7 +84257,7 @@ sistemas:{
 
   /* ================= PASSAGEM ================= */
   const PS=document.createElement('div');PS.id='pas';PS.innerHTML='<div class="foto"></div><div class="som"></div><h1></h1><h2></h2><div class="lz"></div><canvas width="320" height="430"></canvas><p></p>';document.body.appendChild(PS);const pq=s=>PS.querySelector(s);
-  const CID=[['Ferrugal','a da Forja','ferrugal',()=>V8.noroeste.F],['Aurelia','a das Dívidas','aurelia',()=>V8.nordeste.F],['Derradeira','a da Fronteira','derradeira',()=>V8.oeste.F],['Ukhumar','a da Água Contada','ukhumar',()=>V8.sudeste.F],['Salmoura','a do Sal','salmoura',()=>({x:-300,z:2230})],['Vila do Nevoeiro','a do Cruzamento','nevoeiro',()=>({x:-3980,z:350})],['Hrafnvik','a dos Corvos','hrafnvik',()=>({x:1640,z:-3100})]];
+  const CID=[['Ferrugal','a da Forja','ferrugal',()=>V8.noroeste.F],['Aurelia','a das Dívidas','aurelia',()=>V8.nordeste.F],['Derradeira','a da Fronteira','derradeira',()=>V8.oeste.F],['Ukhumar','a da Água Contada','ukhumar',()=>V8.sudeste.F],['Salmoura','a do Sal','salmoura',()=>({x:-300,z:2230})],['Lagoa da Revelação','onde a água devolve','lagoa',()=>V8.lagoa2||{x:1e9,z:1e9}],['Vila do Nevoeiro','a do Cruzamento','nevoeiro',()=>({x:-3980,z:350})],['Hrafnvik','a dos Corvos','hrafnvik',()=>({x:1640,z:-3100})]];
   function destino(zone,x,z){const F=V8_TELAS.fotos;if(zone!=='vila'){const Z=ZONES[zone]||{};const c=/^(casa|taverna|cabana)/.test(zone)?'casa':zone;return[Z.name||'Barathrum',Z.sub||'',F[c]||F.cripta||F.aldermere];}
     let b=null,m=420;for(const[n,s,f,p]of CID){const o=p(),d=Math.hypot((o.x??o.X??o[0])-x,(o.z??o.Z??o[1])-z);if(d<m){m=d;b=[n,s,F[f]||F.estrada];}}
     if(b)return b;if(Math.hypot(x,z)<170)return['Aldermere','a das Torres',F.aldermere];return['A província','longe de casa',F.estrada||F.aldermere];}
@@ -87900,13 +87902,13 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
     await espera(1600);
     try{
       V8.pausa=true;V8.montaChao=1;player.souls=0;soulEl.textContent='0';
-      player.zone='vila';player.pos.set(0,0,7);player.yaw=camYaw=Math.PI;player.area=currentArea().id;
+      player.zone='vila';player.pos.set(respawnPoint.x,0,respawnPoint.z);player.yaw=camYaw=respawnPoint.yaw;player.area=currentArea().id;
       player.hp=player.maxHp;player.st=player.maxSt;player.pain=20;player.bleed=0;player.wet=0;spawnEnemies();spawnZoneEnemies();
       /* o chão fino da vila monta por trás da tela */
       while(performance.now()-t0<4600||(V8.faltaChao&&V8.faltaChao()>0&&performance.now()-t0<9000))await espera(100);
     }finally{V8.montaChao=0;V8.pausa=era;el.classList.add('hidden');capturing=false;}
     /* acorda saindo da névoa */
-    V8.fila.limpa();flashPrompt('Você acorda junto à fogueira.');saveGame();
+    V8.fila.limpa();flashPrompt(V8.comeco&&respawnPoint.x===V8.comeco.x?'Você acorda na praia da lagoa.':'Você acorda junto à fogueira.');saveGame();
   };
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos;
     if(!started||capturing||player.dead||player.zone!=='vila'||S.fly||S.god||V8.cena||p.x*p.x+p.z*p.z<2.2e6){fora=0;if(veu>0&&!capturing)poe(Math.max(0,veu-dt*.55));return;}
@@ -89860,6 +89862,21 @@ if(V8.ilha&&V8.oficina&&V8.ambiente){
   const ergue=q=>{const co=Math.cos(q.g),si=Math.sin(q.g),L={m:[],p:[],f:[],c:[],o:[]},B=[],em=(x,z)=>[q.x+x*co+z*si,q.z-x*si+z*co];OBRA[q.id].obra(L,{y:(x,z)=>groundH(...em(x,z))-q.h,b:(x,z,r)=>{const[X,Z]=em(x,z);B.push({x:X,z:Z,r});}},V8.rnd(q.i*97+13));const g=new T3.Group();for(const k in L)if(L[k].length){for(const e of L[k])cor(e[0]);const o=V8.junta(L[k],MT[k],'marcos');o.userData.keep=true;g.add(o);}g.position.set(q.x,q.h,q.z);g.rotation.y=q.g;g.userData.keep=true;scene.add(g);q.o=g;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;for(const b of B){x0=Math.min(x0,b.x-3);x1=Math.max(x1,b.x+3);z0=Math.min(z0,b.z-3);z1=Math.max(z1,b.z+3);}V8.solidosLonge.set('marco:'+q.i,{x0,x1,z0,z1,l:B});};
   const tira=q=>{q.o.traverse(m=>m.isMesh&&m.geometry.dispose());scene.remove(q.o);q.o=null;V8.solidosLonge.delete('marco:'+q.i);};
   let t=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((t-=dt)>0)return;t=.5;const fora=player.zone!=='vila';let um=0;for(const q of S.L){const d=fora?1e9:hyp(q.x-player.pos.x,q.z-player.pos.z);if(!q.o&&d<480&&!um){ergue(q);um=1;}else if(q.o&&d>600)tira(q);}};
+}
+</script>
+<script type="text/plain" data-p="89zy-comeco-lagoa">/* ---------- V8.89zy — O COMEÇO NA PRAIA DA LAGOA ----------
+   Ordem de Felipe, 26/12/2026: a Vila do Nevoeiro e o Lago são as cidades do início. Desde 24/12 o jogo novo nascia na praça do centro,
+   onde hoje é Aldermere. Agora nasce na praia da Lagoa da Revelação, ao amanhecer, com a vila logo acima.
+   É também para lá que volta quem morre, ou é devolvido pelo mar, sem nunca ter descansado numa fogueira. */
+if(V8.lagoa2){
+  const L=V8.lagoa2,[x,z]=L.mapa(0,5),C=V8.comeco={x,z,yaw:Math.PI/2,lugar:'lagoaRevelacao',em:()=>({x,z,yaw:C.yaw})};
+  const velho=q=>!q||Math.abs(q.x)<.01&&Math.abs(q.z-7)<.01;
+  respawnPoint=C.em();
+  /* save de quem nunca descansou: a volta dele era a praça */
+  const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments);if(velho(d&&d.respawn))respawnPoint=C.em();return r;};
+  /* a praia monta atrás da tela de passagem */
+  C.vai=()=>teleport('vila',x,z,C.yaw,true);
+  const _bg=beginGame;beginGame=function(continuando){if(!continuando)respawnPoint=C.em();const r=_bg.apply(this,arguments);if(!continuando&&!/[?&](cena|foto)=/.test(location.search))C.vai();return r;};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */
