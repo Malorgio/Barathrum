@@ -1671,7 +1671,7 @@ const LOAD_TIPS=[
   'Quem sai volta sem nada. Quem insiste, volta sem nome.',
   'Sem badalo, sino é só ferro. E ferro não espanta nada.',
   'Na floresta, luz acesa ou nem entra.',
-  'O dragão conta o ouro de noite. Dá pra ouvir da montanha.'];
+  'Quando as aves calam todas de uma vez, não olha para cima. Corre.'];
 function teleport(zone,x,z,yaw=Math.PI,quiet=false){
   if(transitioning)return;transitioning=true;
   const fade=document.getElementById('fade');fade.style.opacity=1;noiseBurst(0.3,300,0.14);
@@ -2291,7 +2291,7 @@ function makeDragonRig(){
     sword:null,shield:null,head,helm:null,cape:null,kind:'dragao',wings,tailSegs,neckSegs,jaw};
 }
 const dragonState={paidUntil:0,furious:false,negotiated:false};
-{ // covil: caverna na encosta, tesouro roubado, placa de lore
+{ // o covil velho, vazio: só a pedra. O dragão antigo saiu quando o Carmesim entrou (src/v8/88zc)
   const x=-152,z=-66,y=groundH(x,z);
   for(const [dx,dz,r,h] of [[-9,-6,7,15],[9,-6,7,15],[0,-11,9,19],[-13,2,5,10],[13,2,5,10]]){
     const rock=new THREE.Mesh(new THREE.ConeGeometry(r,h,7),
@@ -2299,41 +2299,6 @@ const dragonState={paidUntil:0,furious:false,negotiated:false};
     rock.position.set(x+dx,groundH(x+dx,z+dz)+h/2-2,z+dz);
     rock.castShadow=rock.receiveShadow=true;scene.add(rock);
     obstacles.push({x:x+dx,z:z+dz,r:r*0.6});}
-  const goldM=new THREE.MeshStandardMaterial({color:0xc8a24a,metalness:0.85,roughness:0.35});
-  const pile=new THREE.Mesh(new THREE.ConeGeometry(6.5,2.6,14),goldM);
-  pile.position.set(x,y+1.1,z-2);pile.castShadow=pile.receiveShadow=true;scene.add(pile);
-  for(let i=0;i<26;i++){const a=Math.random()*6.28,d=Math.random()*5.6;
-    const coin=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.09,10),goldM);
-    coin.position.set(x+Math.cos(a)*d,y+2.35-d*0.34,z-2+Math.sin(a)*d);
-    coin.rotation.set(Math.random(),Math.random(),Math.random());scene.add(coin);}
-  for(let i=0;i<5;i++){const bell=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.75,1.0,10),goldM);
-    const a=i/5*6.28;bell.position.set(x+Math.cos(a)*4.6,y+1.5,z-2+Math.sin(a)*4.6);
-    bell.rotation.z=0.7;bell.castShadow=true;scene.add(bell);}
-  candleCluster(x+5,z+5,0);candleCluster(x-5,z-8,0);
-  const lairLight=new THREE.PointLight(0xff9a4a,2.6,36,1.6);
-  lairLight.position.set(x,groundH(x,z)+5,z-2);scene.add(lairLight);
-  const signX=x+8,signZ=z+9;
-  box(0.22,2.8,0.22,signX,signZ,0,woodD);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(3.6,1.3,0.12),wood);
-  board.position.set(signX,groundH(signX,signZ)+2.1,signZ);board.rotation.y=-0.5;
-  board.castShadow=true;scene.add(board);
-  addInteract('vila',signX,signZ,3.4,'Ler a placa',()=>
-    showDialogue('Placa gravada a fogo','ORBELKAMPAXIS, O AVARENTO. Ele conta o ouro. Ele conta você.'));
-  addInteract('vila',x,z+3.5,4.2,'Pegar do tesouro',()=>{
-    player.souls+=1200;soulEl.textContent=player.souls;
-    dragonState.furious=true;
-    for(const e of enemies)if(e.kind==='dragao'&&!e.dead){
-      e.state='chase';e.alert=3;e.dmg=Math.round(e.dmg*1.25);}
-    showDialogue('Orbelkampaxis','Isso é meu. Aquilo é meu. E você... você eu não contei.');
-    bellTone(49,3.4,0.5);camShake=0.7;});
-  addInteract('vila',x,z+9,4,'Oferecer tributo (800 Lume)',()=>{
-    if(dragonState.negotiated){showDialogue('Orbelkampaxis','Uma vez. Eu aceito uma vez. Já foi.');return;}
-    if(player.souls<800){showDialogue('Orbelkampaxis','Oitocentas. Eu conto devagar. Não erro.');return;}
-    player.souls-=800;soulEl.textContent=player.souls;
-    dragonState.negotiated=true;dragonState.paidUntil=t+180;dragonState.furious=false;
-    knownPlaces.add('montanha');knownPlaces.add('castelo');
-    showDialogue('Orbelkampaxis','Passe. O bispo também guarda coisas. Mal.');
-    flashPrompt('Rotas conhecidas: castelo e montanha.');});
 }
 /* ---- anões ferreiros da vila ---- */
 const DWARF_LINES=[
@@ -2403,9 +2368,9 @@ const DIALOGUES={
     tempo:{text:()=>forecastText('benzedeira'),choices:[['Voltar','raiz']]},
     bispo:{text:'Ele trancou a catedral por dentro numa noite de vento. Cem anos esperando a congregação. O sino toca sozinho porque ele ainda conta os fiéis. Falta um. Talvez sejas tu.',
       choices:[['Não vou ser fiel dele.','fimConf'],['Voltar','raiz']]},
-    dragao:{text:'Orbelkampaxis. O que some do vale vai para o monte dele: sino, ouro, gente teimosa. Aceita tributo uma vez. Uma.',
+    dragao:{text:'Orbelkampaxis. O que some do vale vai para o monte dele: sino, ouro, gente teimosa. Faz anos que ninguém o vê. O que se vê agora é outro, vermelho, lá no alto do noroeste.',
       choices:[['Onde ele dorme?','covil'],['Voltar','raiz']]},
-    covil:{text:'Na encosta da montanha, onde a névoa é fina de medo. Não pega do tesouro dele sem estar pronto pra ser contado.',
+    covil:{text:'O velho dormia na encosta. Só ficou a pedra. O vermelho não dorme: pousa numa torre que ele mesmo queimou. Se as aves calarem, tens o tempo de uma reza.',
       choices:[['Entendi.','fimConf']]},
     fimConf:{text:'Então vai. Vela acesa, boca calada. E volta pra fogueira antes do frio te pegar.',
       effect:()=>{player.trust+=1;flashPrompt('A benzedeira confia um pouco mais.');},choices:[['Até logo.','fim']]},
@@ -2439,9 +2404,9 @@ const DIALOGUES={
       choices:[['Preciso de aço bom.','aco'],['Fala do dragão.','dragao'],['E os anões daqui?','anoes'],['Nada.','fim']]},
     aco:{text:'Reparo, melhoro, vendo. Lume é a moeda porque ouro o dragão já levou. Traz Lume que eu trago fio.',
       choices:[['Fechado.','fimConf'],['Voltar','raiz']]},
-    dragao:{text:'Orbelkampaxis levou três sinos que meu avô fundiu. Um dia eu cobro. Com juros e com machado. Tu, se for lá, não pega do monte sem estar pronto.',
-      choices:[['Ele aceita tributo?','tributo'],['Voltar','raiz']]},
-    tributo:{text:'Oitocentos de Lume, uma vez só. Ele conta. Se faltar uma, ele conta você junto.',
+    dragao:{text:'Orbelkampaxis levou três sinos que meu avô fundiu. Um dia eu cobro. Com juros e com machado. Mas o que anda queimando torre é outro, e esse não guarda nada: só quer que olhem.',
+      choices:[['Como se mata um desses?','tributo'],['Voltar','raiz']]},
+    tributo:{text:'A garganta. Enche de óleo antes do fogo, feito fole. Fole furado queima a oficina.',
       choices:[['Anotado.','fim']]},
     anoes:{text:'Viemos pela mina, ficamos pela névoa. Anão não abandona forja acesa. E essa vila, coitada, precisa de quem conserte o que o medo quebra.',
       choices:[['Voltar','raiz']]},
@@ -2456,9 +2421,9 @@ const DIALOGUES={
       choices:[['E de noite?','noite'],['Voltar','raiz']]},
     noite:{text:'De noite o círculo é deles. Os de tentáculo vêm ouvir a pedra. Não fica. Ou fica com luz e coragem, que é quase a mesma coisa.',
       choices:[['Entendi.','fim']]},
-    nevoa:{text:'A névoa é uma respiração presa. Um dia o mundo solta o ar. Até lá, oferenda, vela e sino. E não pegar do monte do dragão.',
+    nevoa:{text:'A névoa é uma respiração presa. Um dia o mundo solta o ar. Até lá, oferenda, vela e sino.',
       choices:[['Você conhece o dragão?','dragao'],['Voltar','raiz']]},
-    dragao:{text:'Orbelkampaxis era velho quando as pedras eram jovens. A avareza dele é uma estação: não passa. Tributo uma vez. Tesouro, nunca sem guerra.',
+    dragao:{text:'Orbelkampaxis era velho quando as pedras eram jovens. A avareza dele era uma estação, e a estação passou. O que veio depois é orgulho, e tem a coroa cravada na testa.',
       choices:[['Voltar','raiz']]},
     ajuda:{text:'Oferenda no altar: erva ou comida. A pedra devolve cura e um tempo sem frio. É a troca mais velha que existe.',
       choices:[['Vou ofertar.','fim'],['Voltar','raiz']]},
@@ -2916,8 +2881,6 @@ const HOSTILE_ZONES=[
           ['ogro',-136,-88]]},
   {id:'vale',name:'O Vale do Rio',sub:'a névoa fecha atrás de você',cx:16,cz:128,r:42,
    specs:[['condenado',2,138],['reiAfogado',26,140],['agarrador',-14,132]]},
-  {id:'covil',name:'Orbelkampaxis, o Avarento',sub:'ele conta o ouro. Ele conta você.',cx:-152,cz:-58,r:40,
-   specs:[['dragao',-152,-62]]},
   {id:'circulo',name:'Círculo Ancestral',sub:'de noite, o círculo é deles',cx:92,cz:30,r:24,
    specs:[['tentacular',84,22],['agarrador',100,38]]},
   {id:'nevoaSul',name:'A Borda da Névoa',sub:'a névoa fecha atrás de você',cx:-58,cz:62,r:26,
@@ -2940,12 +2903,6 @@ function zoneEnemySpec(kind,x,z,hz){
   if(kind==='reiAfogado')return makeEnemy('vila',x,z,{...base,kind:'ogroMaior',hp:820,dmg:32,
     speed:1.75,aggro:15,souls:2400,name:'O Rei Afogado',boss:true,bossId:'reiAfogado',
     onDeath:()=>{gainArmor('mantoPele');}});
-  if(kind==='dragao'){
-    if(defeatedZoneBosses.has('orbelkampaxis'))return null;
-    return makeEnemy('vila',x,z,{...base,hp:2600,dmg:38,speed:2.5,aggro:20,
-      souls:6000,name:'Orbelkampaxis, o Avarento',boss:true,bossId:'orbelkampaxis',
-      onDeath:()=>{gainWeapon('dragaoGarra');
-        showDialogue('Orbelkampaxis','Isso estava no monte. Devolva.');}});}
   return makeEnemy('vila',x,z,{...base,hp:70,dmg:14,speed:2.8,aggro:10,souls:160,name:'Condenado'});
 }
 function activateZone(hz,force){
@@ -2958,7 +2915,7 @@ function activateZone(hz,force){
   if(!force){
     if(typeof V8!=='undefined'&&V8.fila)V8.fila.lugar(hz.name,hz.sub);
     bellTone(73,2.6,0.22);fogBump=1;
-    const bossLines={covil:'Quem conta meu ouro sem permissão, vira parte do monte.',
+    const bossLines={
       castelo:'O castelo caiu. A guarda, não.',
       montanha:'O vento aqui em cima tem dono.',
       floresta:'A floresta ouviu você chegar. Ela sempre ouve.',
@@ -4020,7 +3977,7 @@ const PLACES=[
   {id:'floresta',name:'a floresta densa',x:-118,z:62,r:48},
   {id:'montanha',name:'as montanhas nevadas',x:-126,z:-104,r:52},
   {id:'vale',name:'o vale do rio',x:16,z:128,r:44},
-  {id:'covil',name:'o covil de Orbelkampaxis',x:-152,z:-58,r:40},
+  {id:'covil',name:'o covil vazio',x:-152,z:-58,r:40},
   {id:'circulo',name:'o Círculo Ancestral',x:92,z:30,r:36},
 ];
 const knownPlaces=new Set(['fogueira','poco']);
@@ -5985,7 +5942,7 @@ const LORE={
   sinos:{t:'O pacto dos sinos',x:'A primeira benzedeira mandou fundir sinos pequenos: nas cercas, nas portas, no pescoço das crianças. Dentro do anel, eles não entram. Ou parecem não entrar — para quem tem medo, é a mesma coisa.'},
   vela:{t:'Casa apagada é casa entregue',x:'O que está fora conta as luzes. Por isso toda janela tem vela, toda noite, mesmo quando falta cera e sobra medo.'},
   bispo:{t:'O Bispo Oco',x:'A catedral foi sitiada numa noite de vento e nunca mais abriu por dentro. Dizem que o Bispo ainda está no altar, esperando uma congregação que fugiu há cem anos.'},
-  dragao:{t:'Orbelkampaxis, o Avarento',x:'O dragão juntou ouro, sinos fundidos e o que a vila perdeu. Ele aceita tributo uma vez. Tocar no monte sem pagar é outra história.'},
+  dragao:{t:'Orbelkampaxis, o Avarento',x:'Pedra lisa de tanto corpo deitado em cima. Nenhum ouro, nenhum sino. O que dormia aqui levou tudo quando foi, ou nunca teve nada.'},
   anoes:{t:'Os da forja',x:'Vieram pela mina, ficaram pela névoa. Ferreiro não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra.'},
   circulo:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
   mina:{t:'As batidas da mina',x:'Os mineiros abandonaram a mina depois que algo bateu de volta, de dentro da pedra, no mesmo ritmo. O Capataz Cego ainda conta os turnos lá embaixo.'},
@@ -7514,9 +7471,10 @@ updateSystems=function(dt){
     if(prison.active){prison.ritualIn--;
       if(prison.ritualIn<=0){
         prison.active=false;
-        showDialogue('O ritual','Correntes, sino e cheiro de ouro. Orbelkampaxis abre um olho.');
-        teleport('vila',-140,-52,Math.atan2(-152+140,-62+52));
-        flashPrompt('Servido ao dragão, sem equipamento. Negocie, fuja ou lute em desvantagem.');
+        {const T=window.__v8&&window.__v8.torreQ,q=T?T.mundo(0,24):{x:-140,z:-52};
+        showDialogue('O ritual','Dois dias de carroça, de saco na cabeça. Soltam você no alto, diante de uma torre queimada, e vão embora depressa.');
+        teleport('vila',q.x,q.z,T?T.yaw+Math.PI:0);
+        flashPrompt('Deixado para o dragão, sem equipamento. Fuja antes que as aves calem.');}
         addKarma(-10,'O ritual aconteceu.');
       }else flashPrompt('Ritual em '+prison.ritualIn+' dia(s). Fuja ou apodreça.');
     }
@@ -10880,8 +10838,6 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
      const [sx,sz]=spots2[shot];player.pos.set(sx,0,sz);
      const look={dragao:[-152,-62],circulo:[92,30],anoes:[25,-6],castelo:[135,-100],montanha:[-132,-112]}[shot];
      player.yaw=Math.atan2(look[0]-sx,look[1]-sz);camYaw=player.yaw;
-     if(shot==='dragao'){const hz=HOSTILE_ZONES.find(z=>z.id==='covil');
-       activateZone(hz,true);hz.pending.forEach(([k,x,z])=>zoneEnemySpec(k,x,z,hz));hz.pending=[];}
      if(shot==='circulo')knownPlaces.add('circulo');
      player.torchOn=true;setWeather(WEATHERS.find(w=>w.kind==='calma'));}
    if(shot==='tentaculos'||shot==='ogro'){

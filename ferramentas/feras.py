@@ -21,7 +21,7 @@ o += '  const G0=V8.gundar,{V,Corpo,leva,doisOssos,eul,mix,clamp,ss}=G0;\n' + ma
 o += escopo('S0', limpa(base), 'const H=Math.hypot,PI=Math.PI;', 'junta')
 o += escopo('S1', sup, 'const{junta}=S0;' + lodo, 'materias')
 o += escopo('S2', ini + '\n' + pos, '', 'TIPOS,poseK')
-o += escopo('S3', mov, '', 'MOV,li')
+o += escopo('S3', mov, '', 'MOV,li,mk')
 o += '  V8.feras={...S1,...S2,...S3,Corpo,material,ONDE:' + onde + ',OSSO:7};\n}\n'
 assert 'export ' not in o and 'import ' not in o
 open('src/v8/88ys-feras-corpo.js', 'w', encoding='utf8').write(o)

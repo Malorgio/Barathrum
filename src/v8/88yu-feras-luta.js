@@ -139,5 +139,5 @@ if(V8.tocaF){
   /* ================= GUARDAR ================= */
   const CH=['mortos','revistados'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),feras:Object.fromEntries(CH.map(n=>[n,L[n]]))});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.feras||{};L.mortos=+q.mortos||0;L.revistados=+q.revistados||0;emp=null;for(const n in L.B)if(L.B[n].ok&&!L.B[n].fora)L.B[n].a.nasce();};
-  /* para os testes */Object.assign(L,{monta,quem:()=>player,bate:(a,d)=>damageEnemy(a.e,d,0),chao,GOLPES,troncos,vj:()=>vj,item:l=>interactables.filter(q=>q.label===l)});
+  /* para os testes */Object.assign(L,{comum,bytes,monta,quem:()=>player,bate:(a,d)=>damageEnemy(a.e,d,0),chao,GOLPES,troncos,vj:()=>vj,item:l=>interactables.filter(q=>q.label===l)});
 }

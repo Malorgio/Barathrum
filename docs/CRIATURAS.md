@@ -47,6 +47,7 @@ Raros, um por território, nunca voltam. As dez fichas de base estão em [INIMIG
 | Enguia de margem | anda em terra molhada sobre costelas | 2,8 m | margem; trilha de lodo | enrola (0,8; 16%) | terra seca a para | óleo |
 | Caranguejo de rosto | casco com rosto de gente meio apagado | 1,2 m de largura | Salmoura; estalo sob a areia | pinça (0,7; 18%) | virado de costas não levanta | casco |
 | Andarilho das Montanhas | osso por fora, musgo e pedra crescidos nele | 3 m | colina, raro; pedra empilhada onde ninguém passa | arremessa tronco (1,3; 38%), pisa (1,1) | lento; joelho sem pedra | pedra de vesícula |
+| Ogro | homem que não parou de crescer: o rosto ficou do tamanho de homem, afundado num crânio que cresceu em volta; um braço mais comprido que o outro; a cinta e o anel de quando era gente sumiram dentro da carne | 3,6 m, curvado | passagem e pedreira; porteira arrancada, com a dobradiça ainda nela | mourão de porteira de cima (1,2; 36%), varre rente (0,9; 26%), agarra e joga (0,8; 22%) | o osso não aguenta o peso: joelho ferido o põe de quatro, com o rosto ao alcance da espada | anel de homem, corda grossa |
 
 ## Mortos-vivos
 
@@ -82,7 +83,7 @@ Cinco no mundo inteiro, um de cada, com nome dado pelo povo. Não voltam. Nature
 - **Cobalto:** o mais leve; asa longa e estreita, pescoço curto, duas caudas finas.
 - **Osseo:** pescoço longuíssimo, barriga funda e vazia, asa com furos entre os ossos.
 
-O dragão que o jogo tem hoje é antigo e abaixo do piso; sai quando o primeiro novo entrar.
+O dragão antigo do jogo (Orbelkampaxis) saiu quando o Carmesim entrou: do covil ficaram as pedras, e o povo ainda fala dele.
 
 ## Ordem
 
@@ -93,8 +94,8 @@ A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá
 3. **Urso Faminto** e **Javali atroz**: feitos em 25/12 e ligados no jogo normal, a oeste, perto da trilha: o urso no bosque (-3936, -34), o javali no roçado (-4200, 420). Falta som próprio.
 4. **Afogado** e **Enforcado**: feitos em 25/12 e ligados no jogo normal. Os dois Afogados sobem à noite na margem sul da Lagoa da Revelação (-3576, 604); os dois Enforcados pendem de um carvalho à beira da estrada (-3550, -53). A **mordida do Vazio** infecciona. Falta som próprio.
 5. **Mãe do Charco**, com a cria: feita em 26/12 e ligada no jogo normal, num charco próprio do Vale Afogado (-2366, 2020), a 75 m da estrada. Não enxerga; o ponto fraco são os ovos vivos do dorso. Dá a **gordura do charco**, que deixa a tocha acesa na chuva e no rio. Falta som próprio: o choro usa gravações que o jogo já tinha.
-6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
-7. As demais, uma a uma.
+6. **Carmesim**, o primeiro dragão: feito em 26/12 e ligado no jogo normal, com o corpo da versão 3, aprovada por Felipe. Fica numa torre queimada no alto do noroeste (-4010, -2400), a 140 m da trilha. Quem fica quatro segundos no terreiro dá o sinal; ele chega 40 s depois, sem sino. Um só no mundo: morto, não volta; se o jogador foge, vai embora e volta outro dia, ferido. Dá dois vidros de **óleo do Carmesim**. Medido em 26/12 no M1, 1280×720, já com a main juntada, três leituras: às 13 h, sopro 34 a 40 FPS, parado 38 a 39, sem ele 42 a 49; às 23 h, sopro 40 a 41, parado 41, sem ele 44 a 55; pior quadro 101 ms. Falta som próprio. Os outros quatro partem do esqueleto dele.
+7. **Ogro**, no lugar do antigo de esferas e caixas, que sai do jogo até o novo passar. Depois, as demais, uma a uma.
 8. **Memórias, Ecos e Remorso** (fantasmas), **Tormento** (cavalo em chamas, sobre o corpo do Cavalo) e os **drakes**.
 9. **Três paladinos** e **nove reis**. Lutam como chefes, com ficha e prévia em escala mostradas antes; vão para a `main` depois de passar nos testes. A regra não vale para os chefes de [CHEFES.md](CHEFES.md), que seguem com aprovação própria.
 

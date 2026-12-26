@@ -294,6 +294,19 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |
 
+## 16b. Criaturas e inimigos ([CRIATURAS.md](CRIATURAS.md))
+
+Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
+| 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
+| 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
+| 4 | Ogro | Prévia em obra |
+| 5 | Os outros quatro dragões, Memórias, Ecos e Remorso, Tormento, drakes | Por fazer |
+| 6 | Três paladinos e nove reis | Por fazer |
+
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
 
 | Fase | O que entra | Estado |

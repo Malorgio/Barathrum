@@ -1,0 +1,37 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};\nconst P0=V8.torreQ,q0=P0.mundo(3,12);teleport('vila',q0.x,q0.z,0,true);await new Promise(r=>setTimeout(r,700));{const p=document.getElementById('pas');for(let i=0;i<50&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,250));}}player.pos.x=q0.x;player.pos.z=q0.z;setDayHour(12);\nwindow.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};const L=window.L=V8.carmesimLuta;window.o={};await L.monta();if(L.erro)return 'MONTA '+L.erro;const D=window.D=L.D,p=window.p=L.quem();window.em=(x,z)=>{const[a,b]=D.mun(x,z);p.pos.x=a;p.pos.z=b;};\nwindow.vida=setInterval(()=>{p.hp=p.maxHp;p.bleed=0;p.st=p.maxSt;if(D.C.g.visible){const a=Math.atan2(D.x-p.pos.x,D.z-p.pos.z);p.yaw=a;camYaw=a+.2;}},20);p.pos.x=q0.x;p.pos.z=q0.z;await w(4000);if(D.est==='ausente')D.sinal();D.tc=39;const t=await ate(()=>D.est==='luta'&&!D.clip,40000);return{pousou:t,est:D.est,tc:D.tc,p:[p.pos.x|0,p.pos.z|0]};",
+"v": "return __er",
+"n": "pousou"
+},
+{
+"js": "em(0,9.6);D.toca('morde',.1);await ate(()=>D.t>1.9,4000);em(1.7,7.8);await w(60);o.parte=D.parte;for(let i=0;i<4;i++)L.bate(30);o.corte=L.corte;await ate(()=>!D.clip,5000);D.tP=.1;em(0,16);window.h0=D.e.hp;D.toca('sopro',.2);o.fura=await ate(()=>D.clip==='engasga',4000);await ate(()=>D.t>1.0,3000);return o;",
+"t": 10,
+"n": "engasga"
+},
+{
+"js": "await ate(()=>D.clip!=='engasga',7000);o.queimou=h0-D.e.hp;D.e.hp=L.HP*.69;D.tP=0;o.sobe=await ate(()=>D.est==='voo',16000);window.a0=L.acertos;o.passa=await ate(()=>D.vf&&D.vf.k==='passa'&&D.jato,45000);o.mira=[D.vf&&D.vf.ten||0,Math.hypot(D.x-p.pos.x,D.z-p.pos.z)|0];o.acJa=L.acertos-a0;return o;",
+"t": 300,
+"n": "risca"
+},
+{
+"js": "await w(500);return[D.jato,L.acertos-a0]",
+"t": 10,
+"n": "risca2"
+},
+{
+"js": "await w(500);return[D.jato,L.acertos-a0]",
+"t": 10,
+"n": "risca3"
+},
+{
+"js": "o.desce=await ate(()=>D.est==='luta'&&!D.clip,60000);o.ac=L.acertos-a0;o.passou=L.passou;em(0,9);D.tP=5;D.e.hp=20;L.bate(60,'ventre');o.est=D.est;o.fim=L.fim;await ate(()=>D.t>7.8,12000);return o;",
+"n": "morto"
+},
+{
+"js": "const m=D.pt('n4');p.pos.x=m.x+1.5;p.pos.z=m.z+1.5;await w(300);const it=L.item('Abrir a bolsa da garganta')[0];o.item=!!(it&&it.cond());if(o.item)(it.fn||it.act||it.f||it.cb||Object.values(it).find(v=>typeof v==='function'&&v!==it.cond))();o.rev=L.revistado;clearInterval(vida);return{o,er:__er};"
+}
+]
+}
