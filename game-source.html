@@ -10781,9 +10781,12 @@ camera.far=1900;camera.updateProjectionMatrix();
     const cap=Math.min(1600/Math.max(innerWidth,1),1000/Math.max(innerHeight,1));
     return clampV(Math.min(devicePixelRatio||1,cap)*perf.scale,0.6,1.75);
   }
+  /* a sombra só é montada uma vez: refazê-la a cada degrau de resolução dava tranco e um quadro sem sombra */
+  let sombraM1=false;
   function applyM1(){
-    renderer.setPixelRatio(m1PixelRatio());resize();
-    if(celestialLight&&celestialLight.shadow){
+    const pr=m1PixelRatio();
+    if(!sombraM1||Math.abs(pr-renderer.getPixelRatio())>.001){renderer.setPixelRatio(pr);if(!sombraM1)resize();}
+    if(!sombraM1&&celestialLight&&celestialLight.shadow){sombraM1=true;
       celestialLight.shadow.mapSize.set(1536,1536);
       const c=celestialLight.shadow.camera;
       c.left=-46;c.right=46;c.top=46;c.bottom=-46;c.updateProjectionMatrix();

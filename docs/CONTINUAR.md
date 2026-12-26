@@ -46,6 +46,8 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 **Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema. **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
 
 ### A. Gráfico e fluidez (conversa principal)
+
+- [ ] **Escala dos inimigos** (Felipe, 25/12: "parecem de miniatura perto do protagonista"). A gente do jogo é cerca de 15% maior que o metro das fichas; os inimigos seguem a ficha. Correção com a conversa Inimigos, na frente do Urso e do Javali.
 - [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30
 - [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
 - [ ] Noite, neve, chão e pedras (escrito, em teste)

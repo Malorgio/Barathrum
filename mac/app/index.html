@@ -64042,9 +64042,12 @@ camera.far=1900;camera.updateProjectionMatrix();
     const cap=Math.min(1600/Math.max(innerWidth,1),1000/Math.max(innerHeight,1));
     return clampV(Math.min(devicePixelRatio||1,cap)*perf.scale,0.6,1.75);
   }
+  /* a sombra só é montada uma vez: refazê-la a cada degrau de resolução dava tranco e um quadro sem sombra */
+  let sombraM1=false;
   function applyM1(){
-    renderer.setPixelRatio(m1PixelRatio());resize();
-    if(celestialLight&&celestialLight.shadow){
+    const pr=m1PixelRatio();
+    if(!sombraM1||Math.abs(pr-renderer.getPixelRatio())>.001){renderer.setPixelRatio(pr);if(!sombraM1)resize();}
+    if(!sombraM1&&celestialLight&&celestialLight.shadow){sombraM1=true;
       celestialLight.shadow.mapSize.set(1536,1536);
       const c=celestialLight.shadow.camera;
       c.left=-46;c.right=46;c.top=46;c.bottom=-46;c.updateProjectionMatrix();
@@ -65026,7 +65029,7 @@ const V8={
     /* o mar acaba na névoa, aos poucos (16j) */const fimMar=V8.ilha.fimK(player.pos.x,player.pos.z);L.dens*=mix(1,.24,V8.ilha.limpo(player.pos.x,player.pos.z));if(fimMar>0)L.dens=mix(L.dens,.026,fimMar);
     /* o ar seco de Ukhumar e o alto de Aurelia: a névoa só passa com clima */const ku=Math.min(1,((W.ukhumar||0)+(W.aurelia||0))/2);if(ku>0)L.dens=mix(L.dens,Math.min(L.dens,.0036+w.fog*.02),ku);/* a encosta de Ferrugal: fuligem no ar, mas da estrada se vê a guilda */const kf=V8.ferrugal&&V8.ferrugal.peso?V8.ferrugal.peso(player.pos.x,player.pos.z):0;if(kf>0)L.dens=mix(L.dens,Math.min(L.dens,.0034+w.fog*.02),kf);const nav=Math.max(V8.aurelia&&V8.aurelia.coberto||0,V8.derradeira&&V8.derradeira.coberto||0);L.dens*=1-.7*nav;/* dentro da basílica o ar é de cera, não de névoa */
     /* tempo limpo é limpo: o ar só fecha quando o clima manda. A cor do lugar tinge, não pinta */
-    const fecha=Math.max(ss(.0088,.0135,w.fog||0),.5*ss(.3,1,w.rainAmt||0),.6*ss(.3,.8,w.snow||0),fimMar),abre=mix(mix(.40,.72,V8.ilha.limpo(player.pos.x,player.pos.z)),1,fecha);L.dens*=abre;/* e com teto: sem clima, a encosta a 150 m ainda tem pedra e sombra, em vez de virar uma folha cinza na frente da serra nítida */L.dens=Math.min(L.dens,mix(.0046,.04,fecha));
+    const fecha=Math.max(ss(.0088,.0135,w.fog||0),.5*ss(.3,1,w.rainAmt||0),.6*ss(.3,.8,w.snow||0),fimMar),abre=mix(mix(.40,.72,V8.ilha.limpo(player.pos.x,player.pos.z)),1,fecha);L.dens*=abre;/* e com teto: sem clima, a encosta a 150 m ainda tem pedra e sombra, em vez de virar uma folha cinza na frente da serra nítida */L.dens=Math.min(L.dens,mix(mix(.0046,.0022,V8.ilha.abertoK(player.pos.x,player.pos.z)),.04,Math.pow(fecha,1.6)));
     const cidade=Math.min(1,Math.max(B.muro||0,((W.aurelia||0)+(W.ukhumar||0)+(W.derradeira||0)+(W.nevoeiro||0))/4));/* na cidade há lampião; no campo a noite precisa da lua */
     {const c=L.fog,l=V8.lum(c),q=.52*(1-.5*cre);c.r=mix(c.r,l,q);c.g=mix(c.g,l,q);c.b=mix(c.b,l,q);const u=V8.lum(x1);x1.r=mix(x1.r,u,q);x1.g=mix(x1.g,u,q);x1.b=mix(x1.b,u,q);}
     /* ar violeta não existe: o verde nunca fica abaixo da média do vermelho com o azul */for(const c of[L.fog,L.hor,L.mid,x1]){const m=(c.r+c.b)/2;if(c.g<m)c.g=mix(c.g,m,.8);}
