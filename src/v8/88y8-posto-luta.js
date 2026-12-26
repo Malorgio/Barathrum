@@ -3,7 +3,7 @@
    Dois homens, uma parede. Guardam a estrada e não atacam quem passa. Na luta o escudo fecha a frente e a lança passa por cima do ombro;
    o lanceiro nunca passa do escudo. O ponto fraco é o lado: a parede vira devagar. */
 {
-  const G=V8.guarda,K=V8.cavaleiro,P0=V8.posto,{V,eul,mix,clamp,ss,soma,respira}=K,{ESCALAS,MOV,pose,poseD,prende,CAI,GE,GL,LUGAR}=G,H=Math.hypot,PI=Math.PI,Z='vila',GR=PI/180;
+  const G=V8.guarda,K=V8.cavaleiro,P0=V8.posto,{V,eul,mix,clamp,ss,soma,respira}=K,{ESCALAS,MOV,pose,poseD,prende,CAI,GE,GL,LUGAR}=G,H=Math.hypot,PI=Math.PI,Z='vila',GR=PI/180,RG=V8.REGUA;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),TERR=26;
   const TIPO=[{n:'Escudeiro',hp:120,po:70,souls:95,G:GE,casa:[-.75,.1],fogo:[-2.55,.05,-2.2]},{n:'Lanceiro',hp:95,po:40,souls:80,G:GL,casa:[.85,-.15],fogo:[-3.0,.75,-2.9]}];
   const RONDA=[[-.6,-9],[.6,8]];
@@ -20,11 +20,11 @@
   let raiz=null,fase=0,vez=0,emp=null,abre=0,rota=0,espera=20,avisou=0;
 
   class Guarda{
-    constructor(i){this.i=i;this.T=TIPO[i];this.S=ESCALAS[i];this.cd={};}
+    constructor(i){this.i=i;this.T=TIPO[i];this.S=ESCALAS[i]*RG;this.cd={};}
     get outro(){return L.L[1-this.i];}
     get vivo(){return!!this.e&&!this.e.dead;}
     som(n,o){V8.som(n,this.e?this.e.pos.x:this.x,this.e?this.e.pos.z:this.z,o);}
-    dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z);}
+    dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)/RG;}
     ang(){return volta(Math.atan2(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)-this.yaw);}
     passo(){const p=respira(this.T.G,this.t),sx=this.gx/this.S*T_,sz=this.gz/this.S*T_,k=Math.min(1,H(sx,sz)/.3+Math.abs(this.giro)*.6),f0=this.fase,pe=(q,fa)=>{const u=f0+fa,r=u-Math.floor(u);let o,h=0;if(r<AP)o=AP/2-r;else{const w=(r-AP)/(1-AP);o=mix(-AP/2,AP/2,ss(0,1,w));h=.05*Math.sin(PI*w)*k;}return[q[0]+sx*o,h,q[2]*(1-.2*k)+sz*o,q[3],h*80];};
       p.peE=pe(p.peE,0);p.peD=pe(p.peD,.5);const c=Math.cos(f0*2*PI-AP*PI);p.bacia=soma(p.bacia,[.016*c*k,-.010*k*Math.cos(f0*4*PI),0]);p.peito=soma(p.peito,[0,1.4*c*k,0]);return p;}
@@ -42,7 +42,7 @@
         if(u>=tq&&!this.feito['cai'+n]){this.feito['cai'+n]=1;this.som(n==='escudo'?'tabua':'metal',{v:.6,rate:n==='chapeu'?1.2:.8});}
         let e=k+.35*ss(0,1,qm);if(n==='chapeu'){const v=clamp((u-tq)/1.1,0,1),w=(1-v)*(1-v)*.22*(u>tq?1:0);R.premultiply(eul(0,2.2*ss(0,1,v),0));R.multiply(eul(w*Math.sin(u*17),0,w*Math.cos(u*17)));e+=v;}cm.x+=dv[0]*e;cm.z+=dv[1]*e;C.livre[n]=cm.sub(rel.applyQuaternion(R));C.gira(n,R);}}
     poe(){const C=this.C,e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),c=Math.cos(this.yaw),q=this.S;e.pos.set(this.x+(b[0]*c+b[2]*s)*q,0,this.z+(-b[0]*s+b[2]*c)*q);
-      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.38,Z);this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
+      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.38*RG,Z);this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;C.g.position.set(this.x,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.5),this.z);C.g.rotation.y=this.yaw;C.livre={};poseD(C,p);this.solta(p);prende(C);C.aplica();}
     casa(){const a=P0.mundo(...this.T.casa);return dayCycle.isNight?(({x,z})=>({x,z,yaw:P0.yaw+this.T.fogo[2]*.55}))(P0.mundo(this.T.fogo[0]+(this.i?.0:.55),this.T.fogo[1]+.35)):{...a,yaw:P0.yaw};}
     nasce(){this.tira();const T=this.T,morto=L.mortos>>this.i&1,h=this.casa();Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*2.3,t2:0,ant:null,bl:0,bd:.2,p:null,fase:0,gx:0,gz:0,giro:0,solto:{},bateu:{},feito:{},ponta:null,mede:1,sent:1,mT:0,calmo:9,alvo:null,troco:0,cedeT:0});
@@ -129,7 +129,7 @@
       for(let i=0;i<2;i++){await folga();const partes=await V8.gundar.desempacota(bytes(P['corpo-'+i])),E=new Int16Array(await new Response(new Blob([bytes(P['borda-'+i])]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),n=E.length/3,g=new Guarda(i),C=g.C=new G.Corpo(G.OSSOS);
         for(const s of'ED'){C.polos['braco'+s]=V(0,0,-1);C.polos['coxa'+s]=V(0,0,1);}C.veste(partes,G.materias(TX,i,G.OLHOS[i]));C.q=i;if(!i)C.alto=1;/* peça miúda não faz sombra que se veja; cada uma custaria um desenho por luz */C.sombra.forEach((h,j)=>{if(/olho|latao|fio|corda|faixa|couro|bota|luva|calca/.test(C.longe[j].name))C.g.remove(h);});
         /* aE: borda gravada, foto da pele e pintura */let v=0;const k_={0:0,1:0},J=[C.malhas,C.longe];for(const q of partes){const m=q.P.length/3,a=new Float32Array(m*4);for(let k=0;k<m;k++,v++)for(let c=0;c<3;c++)a[k*4+c]=E[c*n+v]/32767*3;J[q.l][k_[q.l]++].geometry.setAttribute('aE',new THREE.BufferAttribute(a,4));}
-        C.raiz=V(0,.96,0);C.g.scale.setScalar(ESCALAS[i]);C.g.traverse(o=>{o.userData.keep=true;});raiz.add(C.g);L.L.push(g);}
+        C.raiz=V(0,.96,0);C.g.scale.setScalar(ESCALAS[i]*RG);C.g.traverse(o=>{o.userData.keep=true;});raiz.add(C.g);L.L.push(g);}
       for(const g of L.L)g.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Guardas',x);L.erro=String(x&&x.stack||x);});};
 
   /* ================= TEMPO ================= */

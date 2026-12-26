@@ -6,7 +6,7 @@
    Com o abrigo desligado (16x), nada disto existe. */
 if(V8.abrigoCavalos){
   const G=V8.cavalo,A=V8.abrigoCavalos,{V,mix,clamp,ss,eul}=V8.gundar,{MOV,li,lm,mm,mk,TIPOS,PATAS}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila';
-  /* a gente do jogo é maior que a da prévia: o cavalo cresce na mesma conta, para a sela ficar na altura certa */const EG=1.15;
+  /* a gente do jogo é maior que a da prévia: o cavalo cresce na mesma conta, para a sela ficar na altura certa */const EG=V8.REGUA;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),frac=x=>x-Math.floor(x),E=a=>eul(a[0]*GR,a[1]*GR,a[2]*GR),hoje=()=>gameDay||1;
   /* v: passo, trote, trote largo, galope (m/s); kg; medo; hp; preço em prata; confiança de saída */
   const F={aldeia:{n:'Cavalo de aldeia',v:[1.5,3,4.3,8.5],kg:80,medo:1.3,hp:150,pr:45,cf:45,d:'baio, baixo e manso. Anda com manta e corda, sem sela'},

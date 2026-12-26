@@ -4,7 +4,7 @@
    Sempre há um sinal antes. Dá para pagar, para desmascarar quem chama, ou para lutar. Com dois caídos, somem.
    Ligado no jogo normal desde 25/12/2026, com o sim de Felipe. */
 {
-  const G=V8.emboscada,K=V8.cavaleiro,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,EXTRA,rente,corre,VR,CR,VC,CC,VP,TROCA,ESCALAS,LAM,poseE,prende,estica,nuvem,junto,muda,caido}=G,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
+  const G=V8.emboscada,K=V8.cavaleiro,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,EXTRA,rente,corre,VR,CR,VC,CC,VP,TROCA,ESCALAS,LAM,poseE,prende,estica,nuvem,junto,muda,caido}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),HP=60,PO=25;
   /* o lugar: M0 metros da vila na estrada de Salmoura; ALTO = lado mais alto, onde fica a besta */
   const M0=1580,ALTO=1,O=V8.ladoSul(M0,0),pt=(f,l)=>V8.ladoSul(M0+f,l*ALTO);
@@ -57,11 +57,11 @@
   /* ================= CADA UM ================= */
   const vivos=()=>L.L.filter(a=>a.vivo),atacando=()=>L.L.filter(a=>a.vivo&&ATAQ.has(a.clip)&&!(a.clip==='besta'&&a.t>.9)).length;
   class Assassino{
-    constructor(i){this.i=i;this.T=TIPO[i];this.q=this.T.c;this.S=ESCALAS[this.q]*(i===3?1.03:1);this.cd={};}
+    constructor(i){this.i=i;this.T=TIPO[i];this.q=this.T.c;this.S=ESCALAS[this.q]*RG*(i===3?1.03:1);this.cd={};}
     get vivo(){return!!this.e&&!this.e.dead;}
     get ax(){return this.e.pos.x-player.pos.x;}get az(){return this.e.pos.z-player.pos.z;}
     som(n,o){V8.som(n,this.e?this.e.pos.x:this.x,this.e?this.e.pos.z:this.z,o);}
-    dist(){return H(this.ax,this.az);}
+    dist(){return H(this.ax,this.az)/RG;}
     ang(){return volta(Math.atan2(-this.ax,-this.az)-this.yaw);}
     /* onde está em relação às costas do jogador: 0 = de frente, PI = atrás */
     atras(){return Math.abs(volta(Math.atan2(this.ax,this.az)-player.yaw));}
@@ -83,7 +83,7 @@
       C.gira(n,Q);if(this.q===2){const G_=(a,s_)=>C.gira(a,Q.clone().multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),s_*C.arq.a)));G_('bestaE',1);G_('bestaD',-1);const c0=C.livre.besta;C.arq.T=(x,y,z)=>c0.clone().add(V(x,y,z).applyQuaternion(Q));C.arq.fio=C.arq.T(0,LAM.y+.006,p.fio[0]);C.arq.Q=Q;}}
     some(n){this.C.livre[n]=LONGE.clone();}
     poe(){const C=this.C,e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),c=Math.cos(this.yaw),S=this.S;e.pos.set(this.x+(b[0]*c+b[2]*s)*S,0,this.z+(-b[0]*s+b[2]*c)*S);
-      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.30,Zn);for(const o of L.L)if(o!==this&&o.vivo){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.80&&q>.001){const k=(.80-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
+      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.30*RG,Zn);for(const o of L.L)if(o!==this&&o.vivo){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.80*RG&&q>.001){const k=(.80*RG-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;this.pinta(p,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.5));}
     pinta(p,y){const C=this.C;C.g.position.set(this.x,y,this.z);C.g.rotation.y=this.yaw;C.livre={};if(this.q===1&&this.redes<=0)p={...p,rede:[0,0,0]};poseE(C,p);this.larga(p);if(this.q===1&&!C.redeM.visible)this.some('redeM');
       if(this.q===2){const q=C.arq,cl=this.clip,t=this.t,o=MOV.besta;if(cl==='besta'&&t>=o.tiro&&t<o.pega||!this.carregada&&cl!=='besta')this.some('virote');else if(cl==='besta'&&t>=o.pega&&t<o.poe)C.livre.virote=C.junta('maoD').add(V(-.5,-.5,0).normalize().multiplyScalar(.09).applyQuaternion(C.rotDe('maoD'))).addScaledVector(q.l,-.10);else C.livre.virote=q.T(0,LAM.y+.012,p.fio[0]);C.gira('virote',q.Q.clone());}
@@ -141,7 +141,7 @@
         if(t>.58&&t<.80&&!this.feito.bateu&&d<2.4&&Math.abs(this.ang())<.6){this.feito.bateu=1;if(player.rollT<=0&&this.atras()<1.6)cega();}return;}
       if(cl==='besta'){const o=MOV.besta;if(t<o.tiro&&!this.feito.corda&&t>.1){this.feito.corda=1;this.som('torce',{v:.45,rate:1.7,ref:9,prio:2,legenda:'uma corda se estica no alto'});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}if(t>=MIRA.besta&&!this.mira){const v=player.vel||{x:0,z:0},T=d/VEL+.09;this.mira=V(player.pos.x+v.x*T*.7,0,player.pos.z+v.z*T*.7);}
         if(t>=o.tiro&&!this.feito.tiro){this.feito.tiro=1;this.carregada=0;const c=this.C,al=this.mira;this.mira=null;al.y=chao(al.x,al.z)+(V8.agachado?.8:1.18);c.livre={};poseE(c,o.f(o.tiro-1e-3,2));c.g.updateMatrixWorld(true);const p0=c.g.localToWorld(c.arq.T(0,LAM.y+.012,.165)),D=H(al.x-p0.x,al.z-p0.z),b=this.yaw+clamp(volta(Math.atan2(al.x-p0.x,al.z-p0.z)-this.yaw),-.2,.2)+(Math.random()-.5)*.014,v=V(p0.x+Math.sin(b)*D,al.y,p0.z+Math.cos(b)*D).sub(p0),T=Math.max(.02,(v.length()-CV)/VEL);v.normalize().multiplyScalar(VEL);v.y+=4.9*T;const i=proxV;proxV=(proxV+1)%NV;Object.assign(VI[i],{est:1,p:p0,v,t:0});poeV(i);L.tiros=(L.tiros||0)+1;this.som('chicote',{v:.7,rate:1.4,ref:9,prio:3});}return;}
-      /* salto: mede o alcance ao sair do chão e não corrige mais */if(cl==='salto'&&t>=.70&&t<1){if(this.feito.vao===undefined)this.feito.vao=clamp(d-1.36,0,.75);this.leva(0,this.feito.vao/.30*Math.min(dt,1-t)/this.S);}
+      /* salto: mede o alcance ao sair do chão e não corrige mais */if(cl==='salto'&&t>=.70&&t<1){if(this.feito.vao===undefined)this.feito.vao=clamp(d-1.36,0,.75);this.leva(0,this.feito.vao/.30*Math.min(dt,1-t)*RG/this.S);}
       const W=GOLPES[cl];if(!W||this.est!=='luta')return;/* o passo da frente fecha a distância */if(t<W[0][1]&&t>W[0][0]-.22&&cl!=='salto'&&d>1.0)this.leva(0,Math.min(1.5*dt,d-1.0));
       const k=W.findIndex(([a,b])=>t>=a&&t<=b+dt);if(k<0){this.ponta=null;return;}const[,,pct,o]=W[k];if(!this.feito['s'+k]){this.feito['s'+k]=1;this.som('asas',{v:.3,rate:this.i===1?1.1:1.7,ref:4});}if(this.feito['b'+k])return;
       this.poe();const c=this.C;c.g.updateMatrixWorld(true);const g=[.10,.21,.33].map(z=>c.pos.arma.clone().add(V(0,0,z).applyQuaternion(c.rot.arma)).applyMatrix4(c.g.matrixWorld)),A=this.ponta||g,p=player.pos,y=chao(p.x,p.z);this.ponta=g;let foi=false;for(let i=0;i<3&&!foi;i++)for(let j=1;j<=3;j++){const q=A[i].clone().lerp(g[i],j/3);if(H(q.x-p.x,q.z-p.z)<.42&&q.y>y+.05&&q.y<y+1.95){foi=true;break;}}

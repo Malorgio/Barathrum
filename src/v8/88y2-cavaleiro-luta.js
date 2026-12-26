@@ -2,7 +2,7 @@
    Ficha em docs/INIMIGOS-COMBATE.md. Corpo e movimentos saem da prévia aprovada (88y1). O dano vem do ferro: a lâmina, o escudo, o pé, o pomo.
    Não ataca quem passa: vigia o altar da estrada de Salmoura e só luta com quem o fere, o desafia ou mexe no altar. */
 {
-  const K=V8.cavaleiro,{V,eul,mix,clamp,ss,ESCALA,MOV,pose,poseC,GUARDA,PARADO,passo,respira,soma}=K,H=Math.hypot,PI=Math.PI,Z='vila',GR=PI/180;
+  const K=V8.cavaleiro,{V,eul,mix,clamp,ss,ESCALA:E0,MOV,pose,poseC,GUARDA,PARADO,passo,respira,soma}=K,H=Math.hypot,PI=Math.PI,Z='vila',GR=PI/180,RG=V8.REGUA,ESCALA=E0*RG;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),VIDA=240,POSTURA=100,TERR=40;
   const NOME='Cavaleiro Errante';
   /* onde ele para: 80 m depois do primeiro sino da estrada, fora da guarda do sino */
@@ -39,11 +39,11 @@
     const q=(x,w,f,k,c)=>{const N=4,h=dt/N;for(let i=0;i<N;i++){w+=(-k*x-c*w+f)*h;x+=w*h;}return[x,w];};[mola.y,mola.vy]=q(mola.y,mola.vy,0,190,17);[mola.e,mola.ve]=q(mola.e,mola.ve,-a.z*1.1-a.y*.8,240,9);[mola.o,mola.vo]=q(mola.o,mola.vo,-a.y*.45,420,14);mola.o=clamp(mola.o,-.10,.10);if(mola.e<-.02){mola.e=-.02;mola.ve*=-.3;}};
   /* só gravações que o jogo já tem */
   const som=(n,o)=>V8.som(n,R.x,R.z,o),pisa=()=>{if(dist()<26){som('queda',{v:.16,rate:1.35,ref:4});if(Math.random()<.5)som('corrente',{v:.07,rate:1.6,ref:3});}};
-  const dist=()=>L.e?H(player.pos.x-L.e.pos.x,player.pos.z-L.e.pos.z):H(player.pos.x-R.x,player.pos.z-R.z);
+  const dist=()=>(L.e?H(player.pos.x-L.e.pos.x,player.pos.z-L.e.pos.z):H(player.pos.x-R.x,player.pos.z-R.z))/RG;
   const ang=()=>volta(Math.atan2(player.pos.x-L.e.pos.x,player.pos.z-L.e.pos.z)-R.yaw);
   const poe=dt=>{const C=L.C,e=L.e;let p=posa();R.p=p;if(dt>0)bate(p,dt);const b=p.bacia,s=Math.sin(R.yaw),c=Math.cos(R.yaw);
     e.pos.set(R.x+(b[0]*c+b[2]*s)*ESCALA,0,R.z+(-b[0]*s+b[2]*c)*ESCALA);
-    if(!e.dead){/* o mundo empurra o corpo, e a raiz vai junto */const x=e.pos.x,z=e.pos.z;collide(e.pos,.45,Z);R.x+=e.pos.x-x;R.z+=e.pos.z-z;}e.yaw=R.yaw;
+    if(!e.dead){/* o mundo empurra o corpo, e a raiz vai junto */const x=e.pos.x,z=e.pos.z;collide(e.pos,.45*RG,Z);R.x+=e.pos.x-x;R.z+=e.pos.z-z;}e.yaw=R.yaw;
     C.g.position.set(R.x,mix(chao(R.x,R.z),chao(e.pos.x,e.pos.z),.5),R.z);C.g.rotation.y=R.yaw;poseC(C,{...p,bacia:[b[0],b[1]+mola.y,b[2]]},mola);SOLTA();C.aplica();};
 
   /* ================= MONTAR ================= vem quando alguém chega a 150 m; sai a 260 */

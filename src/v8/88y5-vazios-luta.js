@@ -2,7 +2,7 @@
    Ficha em docs/INIMIGOS-COMBATE.md. Corpos e movimentos saem da prévia aprovada (88y3); o charco, de 16p e 88y4.
    Três mortos, um charco. Ouvem melhor do que veem, não combinam nada, não saem da lama e levantam uma vez. O perigo é o número e o passo curto. */
 {
-  const W=V8.vazio,K=V8.cavaleiro,C0=V8.charco,{V,eul,mix,clamp,ss}=K,{ESCALA,MOV,pose,poseV}=W,H=Math.hypot,PI=Math.PI,Z='vila',GR=PI/180,NOME='Vazio';
+  const W=V8.vazio,K=V8.cavaleiro,C0=V8.charco,{V,eul,mix,clamp,ss}=K,{ESCALA:E0,MOV,pose,poseV}=W,H=Math.hypot,PI=Math.PI,Z='vila',GR=PI/180,NOME='Vazio',RG=V8.REGUA,ESCALA=E0*RG;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),TERR=25;
   /* vida e postura da ficha; vel = pressa de cada um; o Esfarrapado fica entre os outros dois */
   const TIPO=[{n:'esfarrapado',hp:75,po:28,vel:1.05,dano:1,x:-3.1,z:1.2,yaw:2.2,deita:1},{n:'ossada',hp:45,po:15,vel:1.18,dano:.75,x:3.4,z:-.6,yaw:-.7},{n:'soldado',hp:110,po:45,vel:.92,dano:1.1,x:.4,z:-3.0,yaw:.5}];
@@ -18,7 +18,7 @@
   class Vazio{
     constructor(i){this.i=i;this.T=TIPO[i];this.home={x:C0.X+this.T.x,z:C0.Z+this.T.z};this.cd={};}
     som(n,o){V8.som(n,this.e?this.e.pos.x:this.x,this.e?this.e.pos.z:this.z,o);}
-    dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z);}
+    dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)/RG;}
     ang(){return volta(Math.atan2(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)-this.yaw);}
     posa(){let p;if(this.clip)p=pose(this.clip,this.t);else if(VEL[this.modo])p=anda(MOV[this.modo].f(this.t),0,-VEL[this.modo]*this.t);else p=pose('parado',this.t);
       if(this.bl>0&&this.ant)p=mistura(this.ant,p,ss(0,1,1-this.bl/this.bd));return p;}
@@ -28,7 +28,7 @@
     toca(n,t=0,bd=.16){this.troca(n,null,t,bd);}
     segue(m,bd=.35){if(this.clip||this.modo!==m)this.troca(null,m,m==='parado'?sorte(0,9):0,bd);}
     poe(dt){const C=this.C,e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),c=Math.cos(this.yaw);e.pos.set(this.x+(b[0]*c+b[2]*s)*ESCALA,0,this.z+(-b[0]*s+b[2]*c)*ESCALA);
-      if(!e.dead&&dt>0){const x=e.pos.x,z=e.pos.z;collide(e.pos,.40,Z);for(const o of L.L)if(o!==this&&o.e&&!o.e.dead){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.85&&q>.001){const k=(.85-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
+      if(!e.dead&&dt>0){const x=e.pos.x,z=e.pos.z;collide(e.pos,.40*RG,Z);for(const o of L.L)if(o!==this&&o.e&&!o.e.dead){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.85*RG&&q>.001){const k=(.85*RG-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;C.g.position.set(this.x,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.6)-this.some*.42,this.z);C.g.rotation.y=this.yaw;poseV(C,p);C.aplica();if(dt>0)this.molha(p,dt);}
     /* o que cruza a água espirra; pé que se arrasta faz onda */
     molha(p,dt){if(longe>30)return;const M=this.C.g.matrixWorld;for(const n of['peE','peD','maoD','maoE','bacia']){const q=this.C.pos[n].clone().applyMatrix4(M),a=this.mo[n],r=n==='bacia'?.16:.05;if(a){const d=q.y-r<C0.AG,vy=(q.y-a.y)/dt,vh=H(q.x-a.x,q.z-a.z)/dt;if(d&&a.y-r>=C0.AG&&vy<-.35){const f=clamp(-vy*(n==='bacia'?.6:.34),.15,1.5);if(C0.espirra(q.x,q.z,f)){this.som('splash',{v:Math.min(.6,.12+f*.35),rate:n==='bacia'?.75:1.1,ref:3});}}else if(d&&vh>.35&&vh<9&&Math.random()<dt*4*vh)C0.onda(q.x,q.z,clamp(vh*.2,.08,.45));}this.mo[n]=q;}}

@@ -2,7 +2,7 @@
 
 25/12/2026. Lovecraftianos, fauna corrupta, mortos-vivos e dragões. **Todo número é proposta** até a prévia e o teste no jogo. A régua, os tempos e as regras de luta são os de [INIMIGOS-COMBATE.md](INIMIGOS-COMBATE.md#régua): aviso mínimo de 0,45 s, golpe só fere quando toca, recuperação sem giro.
 
-Tempos em segundos; dano em % da vida cheia. Jogador: 1,78 m.
+Tempos em segundos; dano em % da vida cheia. Jogador na prévia: 1,78 m; no jogo tudo cresce por `V8.REGUA` (1,15).
 
 ## Regras desta leva
 
