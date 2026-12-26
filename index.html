@@ -55971,7 +55971,7 @@ addInteract('vila',-31,18.6,3.2,'Entrar na mina abandonada',()=>teleport('mina',
 /* lago, ponte de madeira, lama, cinza, espinhos */
 const POND={x:34,z:40,r:13};
 {
-  const wy=groundH(POND.x,POND.z)+0.32;
+  const wy=POND.wy=groundH(POND.x,POND.z)+0.32;
   const water=new T3.Mesh(new T3.CircleGeometry(POND.r,30),
     new T3.MeshStandardMaterial({color:0x16222e,roughness:0.08,metalness:0.88,transparent:true,opacity:0.94}));
   water.rotation.x=-Math.PI/2;water.position.set(POND.x,wy,POND.z);scene.add(water);
@@ -56700,7 +56700,8 @@ function terrainAt(zone,x,z){
   if(zone==='mina')return{name:'terra da mina',speed:0.94,stam:1.12,noise:1.05,shelter:true,cold:0.3};
   const pd=Math.hypot(x-POND.x,z-POND.z);
   if(pd<POND.r&&Math.abs(z-POND.z)<1.25)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};
-  if(pd<POND.r)return{name:pd<7.5?'água funda':'água rasa',speed:0.55,stam:1.7,noise:0.8,water:true,deep:pd<7.5,wet:1};
+  if(pd<POND.r&&groundH(x,z)<POND.wy-.04)/* a margem nova é mais alta: ali não há água */return{name:pd<7.5?'água funda':'água rasa',speed:0.55,stam:1.7,noise:0.8,water:true,deep:pd<7.5,wet:1};
+  if(emAldermere(x,z))return{name:'calçamento de pedra',speed:1,stam:1,noise:1.3};/* horta, lama, cinza e espinho da vila velha hoje são rua */
   if(inRect(x,z,-33,-14,-3,23)||inRect(x,z,13,33,7,25))
     return{name:'plantação alta',speed:0.82,stam:1.25,noise:0.55,hide:true};
   for(const [mx,mz,r] of [[9.5,11,4],[-20,14,5],[24,28,4.5],[2,-28,4]])
