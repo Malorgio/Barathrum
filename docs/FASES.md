@@ -261,6 +261,8 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 ## 12. Roteiro, botânica e luta
 
+**Animações do protagonista (26/12):** corrida, furtivo, bainha, assobio e gestos de colher, beber, lenha e esfolar no jogo (`89zz4-gestos.js`). Falta Felipe jogar, controle, primeira pessoa e FPS.
+
 **Rolamento e passo atrás (26/12):** no jogo, calibrados por peso, agilidade e fôlego (`89zz4-esquiva.js`). Falta FPS com o Mac na tomada e o acerto de tempo depois que Felipe jogar.
 
 - Eventos e missões que estão em [ROTEIRO.md](ROTEIRO.md) e não no código: gelo, cesta, sobrevoos do dragão.

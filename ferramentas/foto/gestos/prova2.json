@@ -1,0 +1,18 @@
+{
+ "antes": 4000,
+ "passos": [
+  {
+   "js": "window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.__cor=async f=>{for(let i=0;i<80&&!f();i++)await w2(50);return !!f();};return (()=>{const V=__v8,p=V.player,c=V.camera;window.__er=window.__er||[];if(!window.__pz){window.__pz=1;addEventListener('error',e=>__er.push(e.message));\nconst t=V.tickCam;V.tickCam=d=>{t(d);if(!window.__an)return;const a=p.yaw+__an,r=5.2,y=V.P.g.position.y;c.fov=30;c.near=.1;c.updateProjectionMatrix();c.position.set(p.pos.x+Math.sin(a)*r,y+1.35,p.pos.z+Math.cos(a)*r);c.lookAt(p.pos.x+Math.sin(p.yaw)*.15,y+1.02,p.pos.z+Math.cos(p.yaw)*.15);c.updateMatrixWorld();};\nconst k=document.createElement('canvas');k.id='folha';k.width=1440;k.height=900;k.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;display:none;background:#111';document.body.appendChild(k);\nwindow.__folha=(T,ini,passo)=>new Promise(ok=>{k.style.display='none';const g=k.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,1440,900);const t0=performance.now();let i=0;ini&&ini();const S=V.renderer.domElement;const f=()=>{passo&&passo((performance.now()-t0)/1000);const t=(performance.now()-t0)/1000;while(i<T.length&&t>=T[i]){const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,Math.floor(i/4)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(t.toFixed(2)+' s',(i%4)*360+8,Math.floor(i/4)*450+20);i++;}if(i<T.length)requestAnimationFrame(f);else{k.style.display='block';ok(__er.slice(0,3).join('|')||'ok');}};requestAnimationFrame(f);});}\ndocument.body.classList.add('playing');return V.P.sword.userData.arma+' '+p.pos.x.toFixed(0)+','+p.pos.z.toFixed(0);})()",
+   "t": 300
+  },
+  {
+   "js": "const V=__v8,p=V.player,R={};document.getElementById('folha').style.display='none';for(let n=0;n<60&&p.weapon!=='espada';n++){V.acao('arma');await w2(20);}\nconst pr=async(seg)=>{p.st=p.maxSt;V.arma.st='guardada';await w2(1500);const f=V.arma.fora;let a=0,pes=null;const id=setInterval(()=>{if(p.atkT>0&&!a){a=performance.now();pes=!!p.atkHeavy;}},8);const a0=performance.now();V.acao('atacar');await w2(seg);V.acao('atacar',true);await w2(2200);clearInterval(id);return[f,a?Math.round(a-a0):null,pes];};\nR.arma=p.weapon;R.leve=await pr(60);R.pesado=await pr(900);R.normal=[p.atkT>0,V.arma.fora];return JSON.stringify(R)",
+   "t": 100
+  },
+  {
+   "js": "const V=__v8,p=V.player,R={};p.god=true;await w2(800);p.st=p.maxSt;V.gesto('colher',{dur:1.75});await w2(700);R.antes=V.gesto.agora();V.acao('rolar');await w2(60);V.acao('rolar',true);R.rolou=await __cor(()=>p.rollT>0||V.esquiva.on);await w2(500);R.gesto_ao_rolar=V.gesto.agora();await w2(1600);\nV.arma.st='mao';V.arma.guardar();await w2(1500);const ex=V.saveExtra();R.salva=ex.bainha;V.arma.sacar(true);await w2(900);R.sacou=!V.arma.fora;V.applyExtra(ex);await w2(300);R.volta=[V.arma.st,V.arma.fora];\nV.arma.sacar(true);await w2(900);V.agachado=true;V.acao('frente');await w2(1500);R.ag=+(V.agacha||0).toFixed(2);R.vel=+Math.hypot(p.vel.x,p.vel.z).toFixed(2);V.acao('frente',true);V.agachado=false;await w2(600);R.erros=window.__er;return JSON.stringify(R)",
+   "t": 100,
+   "n": "rolar"
+  }
+ ]
+}

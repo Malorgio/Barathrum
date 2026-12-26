@@ -91625,7 +91625,7 @@ gestos:{
     if(l==='cintoE'){p.set(-.235,.10,.09);q.setFromEuler(E3.set(.62,0,-.06));}
     else if(l==='cintoD'){p.set(.225,.09,.03);q.setFromEuler(E3.set(.30,0,.06));}
     else if(l==='argola'){const h=M?-medida(id):.4;p.set(.245,.10-(h-.10),-.02);q.setFromEuler(E3.set(PI-.12,0,0));}
-    else{o=P.torso;const f=M[4],m=M[3];if(m==='arco'){p.set(.02,.10,-.20);q.setFromEuler(E3.set(0,0,.55));}else if(m==='besta'){p.set(.02,.06,-.21);q.setFromEuler(E3.set(0,PI/2,.5));}else if(f==='polearm'){p.set(.04,.02,-.205);q.setFromEuler(E3.set(0,0,PI-.30));}else{p.set(.20,.36,-.185);q.setFromEuler(E3.set(0,0,-.50));}}
+    else{o=P.torso;const f=M[4],m=M[3];if(m==='arco'){/* o arco deitado nas costas, pontas em diagonal */p.set(-.04,.08,-.25);tm.makeBasis(v6.set(0,0,1),v5.set(1,0,0),v4.set(0,1,0));q.setFromRotationMatrix(tm).premultiply(q4.setFromEuler(E3.set(0,0,.55)));}else if(m==='besta'){p.set(.02,.06,-.23);q.setFromEuler(E3.set(0,0,.5));}else if(f==='polearm'){p.set(.04,.02,-.205);q.setFromEuler(E3.set(0,0,PI-.30));}else{p.set(.20,.36,-.185);q.setFromEuler(E3.set(0,0,-.50));}}
     return o;};
   const A={st:'mao',u:1,alvo:1,dur:.6,fora:false,aberta:false,ped:null,tmp:0,som:0},sp=V(),sq=Q(),hp=V(),hq=Q(),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),sela=()=>V8.montaria&&V8.montaria.modo&&!!V8.montaria.modo();
   /* u: 0 no lugar, 1 na mão */
@@ -91664,7 +91664,7 @@ gestos:{
   const wI=new T3.Matrix4(),pega=V(),fio=V();
   function arma(dt,gesto){const id=P.sword.userData.arma,G=P.sword;if(nada()||sela()||player.dead||P.sword.parent!==J().wristR){if(player.dead||nada()){A.fora=A.aberta=false;A.tmp=0;A.ped=null;}else if(sela())A.fora=A.aberta=false;return;}
     /* o golpe já começou por outro caminho: a arma está na mão */if(player.atkT>0&&A.fora){A.u=A.alvo=1;A.st='mao';A.fora=false;}
-    if(!gesto&&A.st==='guardada'&&(player.charging||player.blocking||V8.aponta)){A.st='mao';A.sacar(true);player.charging=false;}
+    if(!gesto&&A.st==='guardada'&&(player.charging||player.blocking||V8.aponta)){A.st='mao';A.sacar(true);}
     /* o gesto pede a mão livre: a arma vai para o lugar e volta quando ele acaba */
     const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?.34:A.tmp?.50:.72;A.som=0;}A.tmp=gesto?1:A.u<1?A.tmp:0;
     A.u=A.alvo?Math.min(1,A.u+dt/A.dur):Math.max(0,A.u-dt/A.dur);A.fora=A.u<1;
@@ -91745,7 +91745,7 @@ gestos:{
   const cabeca=o=>o.set(0,.035,.135).applyMatrix4(P.head.matrixWorld).applyMatrix4(gI);
   function pose(dt){const d=g.d,p=player;g.t+=dt;
     if(!g.fim){if(g.livre){if(g.t>=g.dur)g.fim=1;}else if(!V8.fazendo())g.fim=1;}
-    if(p.rollT>0||p.atkT>0||p.hurtT>.1||nada()||sela()||p.dead)g.fim=2;const anda=Math.hypot(p.vel.x,p.vel.z);
+    if(p.rollT>0||V8.esquiva&&V8.esquiva.on||p.atkT>0||p.hurtT>.1||nada()||sela()||p.dead)g.fim=2;const anda=Math.hypot(p.vel.x,p.vel.z);
     /* chega perto e vira para a coisa */
     if(g.alvo&&!g.fim){const dx=g.alvo.x-p.pos.x,dz=g.alvo.z-p.pos.z,q=Math.hypot(dx,dz);if(q>.15)g.vira=Math.atan2(dx,dz);if(d.perto&&q>d.perto+.04&&g.t<1.2&&anda<.5){const s=Math.min(q-d.perto,1.7*dt),v=V(p.pos.x+dx/q*s,0,p.pos.z+dz/q*s);collide(v,.4,p.zone);p.pos.x=v.x;p.pos.z=v.z;V8.fazAqui();g.anda=1;}else g.anda=0;}
     if(g.vira!==undefined&&!g.fim){let a=g.vira-p.yaw;a=((a+PI)%(2*PI)+2*PI)%(2*PI)-PI;p.yaw+=a*(1-Math.exp(-dt*9));}
