@@ -49,8 +49,8 @@
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */
         vec3 bw=pow(abs(n),vec3(3.));bw.y*=.35;bw/=bw.x+bw.y+bw.z;vec3 e=vec3(0.);vec2 bb=vec2(0.);vec3 q=p,qx=dFdx(p),qy=dFdy(p);
-        float g=mix(1./13.,1./34.,smoothstep(120.,420.,d));/* longe a pedra se lê em bloco maior */
-        int kp=cd>.5?4:5;float lo=smoothstep(200.,520.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
+        float g=mix(1./13.,1./34.,smoothstep(70.,260.,d));/* longe a pedra se lê em bloco maior */
+        int kp=cd>.5?4:5;float lo=smoothstep(45.,170.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
         if(bw.x>.08){vec3 t=ilT(kp,q.zy*g,qx.zy*g,qy.zy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yz*g*.37+.3,qx.yz*g*.37,qy.yz*g*.37)*1.4)*.42,lo);e+=t*bw.x;bb+=ilB(kp,q.zy*g,qx.zy*g,qy.zy*g)*bw.x;}
         if(bw.z>.08){vec3 t=ilT(kp,q.xy*g,qx.xy*g,qy.xy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yx*g*.37+.6,qx.yx*g*.37,qy.yx*g*.37)*1.4)*.42,lo);e+=t*bw.z;bb+=ilB(kp,q.xy*g,qx.xy*g,qy.xy*g)*bw.z;}
         if(bw.y>.08){e+=ilT(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;bb+=ilB(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;}
@@ -70,7 +70,7 @@
           vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
         M.r=max(M.r,arK);/* a areia vai até o pé da cidade */
         /* paredão da terra antiga: a foto vinha de cima e esticava em risca. Ali entra a pedra em pé das terras novas; a vila e o entorno ficam como são */
-        float paK=smoothstep(.20,.34,1.-normalize(vWN).y+(n2-.5)*.06)*smoothstep(420.,560.,length(w));M.r=max(M.r,paK);
+        float paK=smoothstep(.10,.20,1.-normalize(vWN).y+(n2-.5)*.05)*smoothstep(420.,560.,length(w));M.r=max(M.r,paK);
         if(M.r>.004){float n3=texture2D(nz,w*.0031).r;vec3 e=ilhaCor(vWP,normalize(vWN),M,n1,n2,n3,distance(vWP,cameraPosition));
         pW*=mix(1.,smoothstep(.10,.40,s.r+(n2-.5)*.2),smoothstep(0.,.5,M.r));float k=smoothstep(.0,.55,M.r)*(1.-smoothstep(1.02,1.75,vMix.z+(n2-.5)*.5)*(1.-rW*.8)*(1.-arK))*(1.-pW*.92);col=mix(col,e,k);nm.xy=mix(nm.xy,ilN,k);nm.z=mix(nm.z,.8,k);cW*=1.-k;}}
       `+a);sh.fragmentShader=f;};m.customProgramCacheKey=()=>'v8chaoL-ilha';m.needsUpdate=true;}

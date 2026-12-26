@@ -87260,8 +87260,8 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */
         vec3 bw=pow(abs(n),vec3(3.));bw.y*=.35;bw/=bw.x+bw.y+bw.z;vec3 e=vec3(0.);vec2 bb=vec2(0.);vec3 q=p,qx=dFdx(p),qy=dFdy(p);
-        float g=mix(1./13.,1./34.,smoothstep(120.,420.,d));/* longe a pedra se lê em bloco maior */
-        int kp=cd>.5?4:5;float lo=smoothstep(200.,520.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
+        float g=mix(1./13.,1./34.,smoothstep(70.,260.,d));/* longe a pedra se lê em bloco maior */
+        int kp=cd>.5?4:5;float lo=smoothstep(45.,170.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
         if(bw.x>.08){vec3 t=ilT(kp,q.zy*g,qx.zy*g,qy.zy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yz*g*.37+.3,qx.yz*g*.37,qy.yz*g*.37)*1.4)*.42,lo);e+=t*bw.x;bb+=ilB(kp,q.zy*g,qx.zy*g,qy.zy*g)*bw.x;}
         if(bw.z>.08){vec3 t=ilT(kp,q.xy*g,qx.xy*g,qy.xy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yx*g*.37+.6,qx.yx*g*.37,qy.yx*g*.37)*1.4)*.42,lo);e+=t*bw.z;bb+=ilB(kp,q.xy*g,qx.xy*g,qy.xy*g)*bw.z;}
         if(bw.y>.08){e+=ilT(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;bb+=ilB(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;}
@@ -87281,7 +87281,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
           vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
         M.r=max(M.r,arK);/* a areia vai até o pé da cidade */
         /* paredão da terra antiga: a foto vinha de cima e esticava em risca. Ali entra a pedra em pé das terras novas; a vila e o entorno ficam como são */
-        float paK=smoothstep(.20,.34,1.-normalize(vWN).y+(n2-.5)*.06)*smoothstep(420.,560.,length(w));M.r=max(M.r,paK);
+        float paK=smoothstep(.10,.20,1.-normalize(vWN).y+(n2-.5)*.05)*smoothstep(420.,560.,length(w));M.r=max(M.r,paK);
         if(M.r>.004){float n3=texture2D(nz,w*.0031).r;vec3 e=ilhaCor(vWP,normalize(vWN),M,n1,n2,n3,distance(vWP,cameraPosition));
         pW*=mix(1.,smoothstep(.10,.40,s.r+(n2-.5)*.2),smoothstep(0.,.5,M.r));float k=smoothstep(.0,.55,M.r)*(1.-smoothstep(1.02,1.75,vMix.z+(n2-.5)*.5)*(1.-rW*.8)*(1.-arK))*(1.-pW*.92);col=mix(col,e,k);nm.xy=mix(nm.xy,ilN,k);nm.z=mix(nm.z,.8,k);cW*=1.-k;}}
       `+a);sh.fragmentShader=f;};m.customProgramCacheKey=()=>'v8chaoL-ilha';m.needsUpdate=true;}
@@ -87660,12 +87660,14 @@ V8.europa.liga();
     return q;}
   /* ================= PÕE E TIRA ================= */
   const RL=15;let ca=1e9,cb=1e9,fila=[],sujo=false,tU=0;const ch=(a,b)=>a*4096+b;
+  /* sobe à placa só o que se usa, não o teto inteiro de cada espécie */
+  V8.sobe=(a,n)=>{if(!a||!n)return;a.clearUpdateRanges();a.addUpdateRange(0,Math.min(a.array.length,n*a.itemSize));a.needsUpdate=true;};
   const arruma=()=>{sujo=false;for(const id in ESP)ESP[id].n=ESP[id].cheio=0;let n=0;const a_=ia.array,b_=ib.array;
     const LQ=[...QU.values()];for(const q of LQ)q.d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));LQ.sort((p,q)=>p.d-q.d);/* o de perto primeiro */
     for(const q of LQ){const d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));if(d<=5)for(const id in q.k){let e=ESP[id];if(d>1&&e.L)e=e.L;if(d<e.al[0]||d>e.al[1])continue;for(const m of q.k[id]){if(e.n>=e.max){e.cheio=1;break;}for(const o of e.M)o.instanceMatrix.array.set(m,e.n*16);e.n++;}}
       if(d>2)for(const t of q.arv){if(n>=CAP)break;a_[n*4]=t[0];a_[n*4+1]=t[1];a_[n*4+2]=t[2];a_[n*4+3]=t[3]*ESPEC[t[4]].h*1.16;b_[n*2]=t[4];b_[n*2+1]=.8+t[5]*.4;n++;}}
-    for(const id in ESP)for(const o of ESP[id].M){o.count=ESP[id].n;o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}
-    lg.instanceCount=n;longe.visible=n>0;ia.needsUpdate=ib.needsUpdate=true;A.conta={longe:n,quadros:QU.size,...Object.fromEntries(Object.entries(ESP).map(([k,e])=>[k,e.n+(e.cheio?'!':'')]))};};
+    for(const id in ESP)for(const o of ESP[id].M){o.count=ESP[id].n;o.visible=o.count>0;V8.sobe(o.instanceMatrix,o.count);}
+    lg.instanceCount=n;longe.visible=n>0;V8.sobe(ia,n);V8.sobe(ib,n);A.conta={longe:n,quadros:QU.size,...Object.fromEntries(Object.entries(ESP).map(([k,e])=>[k,e.n+(e.cheio?'!':'')]))};};
   A.anda=(x,z,ms)=>{const a=Math.floor(x/T),b=Math.floor(z/T);
     if(a!==ca||b!==cb){ca=a;cb=b;sujo=true;fila=[];for(const[k,q]of QU){const d=Math.max(Math.abs(q.a-a),Math.abs(q.b-b));if(d>RL+2){QU.delete(k);}const c='mata:'+k;if(d<=1){if(q.ob.length)V8.solidosLonge.set(c,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});}else V8.solidosLonge.delete(c);}
       for(let j=-RL;j<=RL;j++)for(let i=-RL;i<=RL;i++){const d=i*i+j*j;if(d<=RL*RL&&!QU.has(ch(a+i,b+j)))fila.push([d,a+i,b+j]);}fila.sort((p,q)=>p[0]-q[0]);}
@@ -87729,7 +87731,7 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
   /* ---- anda ---- */
   let ca=1e9,cb=1e9,fila=[],sujo=false,tU=0;
   const arruma=()=>{sujo=false;for(const id in E)E[id].n=0;const L=[...QU.values()].sort((p,q)=>p.d-q.d);for(const c of L)for(const[id,m,t]of c.q){const e=E[id];if(e.n>=e.max)continue;e.o.instanceMatrix.array.set(m,e.n*16);if(e.o.instanceColor)e.o.instanceColor.array.set(t,e.n*3);e.n++;}
-    for(const id in E){const o=E[id].o;o.count=E[id].n;o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;if(o.instanceColor)o.instanceColor.needsUpdate=true;}W.conta=Object.fromEntries(Object.entries(E).map(([k,e])=>[k,e.n]));};
+    for(const id in E){const o=E[id].o;o.count=E[id].n;o.visible=o.count>0;V8.sobe(o.instanceMatrix,o.count);V8.sobe(o.instanceColor,o.count);}W.conta=Object.fromEntries(Object.entries(E).map(([k,e])=>[k,e.n]));};
   W.anda=(x,z,ms)=>{const a=Math.floor(x/T),b=Math.floor(z/T);if(a!==ca||b!==cb){ca=a;cb=b;fila=[];sujo=true;for(const[k,c]of QU){c.d=Math.max(Math.abs(c.a-a),Math.abs(c.b-b));if(c.d>RL+1)QU.delete(k);}for(let j=-RL;j<=RL;j++)for(let i=-RL;i<=RL;i++)if(!QU.has(k_(a+i,b+j)))fila.push([i*i+j*j,a+i,b+j]);fila.sort((p,q)=>p[0]-q[0]);}
     const t0=performance.now();while(fila.length&&performance.now()-t0<ms){const[,i,j]=fila.shift();QU.set(k_(i,j),{a:i,b:j,d:Math.max(Math.abs(i-ca),Math.abs(j-cb)),q:gera(i,j)});sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>350||!fila.length)){tU=t;arruma();}};

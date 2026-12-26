@@ -263,12 +263,14 @@
     return q;}
   /* ================= PÕE E TIRA ================= */
   const RL=15;let ca=1e9,cb=1e9,fila=[],sujo=false,tU=0;const ch=(a,b)=>a*4096+b;
+  /* sobe à placa só o que se usa, não o teto inteiro de cada espécie */
+  V8.sobe=(a,n)=>{if(!a||!n)return;a.clearUpdateRanges();a.addUpdateRange(0,Math.min(a.array.length,n*a.itemSize));a.needsUpdate=true;};
   const arruma=()=>{sujo=false;for(const id in ESP)ESP[id].n=ESP[id].cheio=0;let n=0;const a_=ia.array,b_=ib.array;
     const LQ=[...QU.values()];for(const q of LQ)q.d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));LQ.sort((p,q)=>p.d-q.d);/* o de perto primeiro */
     for(const q of LQ){const d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));if(d<=5)for(const id in q.k){let e=ESP[id];if(d>1&&e.L)e=e.L;if(d<e.al[0]||d>e.al[1])continue;for(const m of q.k[id]){if(e.n>=e.max){e.cheio=1;break;}for(const o of e.M)o.instanceMatrix.array.set(m,e.n*16);e.n++;}}
       if(d>2)for(const t of q.arv){if(n>=CAP)break;a_[n*4]=t[0];a_[n*4+1]=t[1];a_[n*4+2]=t[2];a_[n*4+3]=t[3]*ESPEC[t[4]].h*1.16;b_[n*2]=t[4];b_[n*2+1]=.8+t[5]*.4;n++;}}
-    for(const id in ESP)for(const o of ESP[id].M){o.count=ESP[id].n;o.visible=o.count>0;o.instanceMatrix.needsUpdate=true;}
-    lg.instanceCount=n;longe.visible=n>0;ia.needsUpdate=ib.needsUpdate=true;A.conta={longe:n,quadros:QU.size,...Object.fromEntries(Object.entries(ESP).map(([k,e])=>[k,e.n+(e.cheio?'!':'')]))};};
+    for(const id in ESP)for(const o of ESP[id].M){o.count=ESP[id].n;o.visible=o.count>0;V8.sobe(o.instanceMatrix,o.count);}
+    lg.instanceCount=n;longe.visible=n>0;V8.sobe(ia,n);V8.sobe(ib,n);A.conta={longe:n,quadros:QU.size,...Object.fromEntries(Object.entries(ESP).map(([k,e])=>[k,e.n+(e.cheio?'!':'')]))};};
   A.anda=(x,z,ms)=>{const a=Math.floor(x/T),b=Math.floor(z/T);
     if(a!==ca||b!==cb){ca=a;cb=b;sujo=true;fila=[];for(const[k,q]of QU){const d=Math.max(Math.abs(q.a-a),Math.abs(q.b-b));if(d>RL+2){QU.delete(k);}const c='mata:'+k;if(d<=1){if(q.ob.length)V8.solidosLonge.set(c,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});}else V8.solidosLonge.delete(c);}
       for(let j=-RL;j<=RL;j++)for(let i=-RL;i<=RL;i++){const d=i*i+j*j;if(d<=RL*RL&&!QU.has(ch(a+i,b+j)))fila.push([d,a+i,b+j]);}fila.sort((p,q)=>p[0]-q[0]);}
