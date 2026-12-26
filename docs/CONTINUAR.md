@@ -113,7 +113,7 @@ Ordem de agora, palavras dele (26/12): "foquem em concluiro a ilha e npcs". A an
 
 ### F. Cidades e ilha
 - [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
-- [ ] Interiores e noite de Ukhumar: **seis casas de pátio em prévia desde 26/12**, só com `?ukhumar=casas`, à espera do sim de Felipe ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: não começado
+- [ ] Interiores e noite de Ukhumar: **seis casas de pátio no jogo desde 26/12**, com o sim de Felipe; por ora na branch `introducao/previa`, falta a ordem para a `main` ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: não começado
 - [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
 - [ ] Arredores de Aldermere, Ferrugal e Salmoura no jogo; de Derradeira e Hrafnvik em prévia
 - [ ] Europa esquecida: gente nos dez lugares e prévia dos outros 33
@@ -228,7 +228,7 @@ O jogo inteiro está em torno de **42%**. Sem contar a recriação total, o mund
 | Cidades | 25 | 74% | a média das sete; a Vila do Nevoeiro nova não entra nesta conta |
 | – Aurelia | | 90% | fonte, auditoria |
 | – Ferrugal | | 98% | o Felipe ouvir os sons |
-| – Ukhumar | | 65% | interiores, noite |
+| – Ukhumar | | 80% | mais vida na rua à noite |
 | – Derradeira | | 80% | som gravado do portão, quarto da estalagem, medir FPS |
 | – Salmoura | | 92% | quadro, remar |
 | – Hrafnvik | | 85% | dez moradores, corvos e Boca no jogo; no limite dos 33 ms com gente; portas móveis; faltam canal, rampa e sons |

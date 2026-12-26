@@ -1,6 +1,6 @@
 # Ukhumar: as casas de quem mora
 
-26/12/2026. **Prévia, fora do jogo normal.** Só abre com `?ukhumar=casas`. Espera o sim de Felipe.
+26/12/2026. **No jogo, com o sim de Felipe.** `?ukhumar=velha` mostra a rua de antes, só para comparar.
 
 ## Por que
 
@@ -26,8 +26,11 @@ Nada disso é explicado em texto. Todas têm forno de barro, jarra de água tamp
 - Um robô andou da rua até a cama nas seis casas, sem prender.
 - Às 22h36, os oito moradores estavam cada um em sua casa.
 - Mesma vista da rua, uma medida de cada: 16,6 ms por quadro sem as casas, 16,8 com elas (595 mil triângulos contra 524 mil).
-- Sem a chave, nenhuma casa nova e nenhum objeto a mais na lista do save.
-- **Falta:** trancar e destrancar pela mão do jogador, save novo e antigo com as casas ligadas, controle, som.
+- À noite, ninguém entra pela porta em nenhuma das seis; por dentro, "Destrancar e sair" leva à rua (provado em três).
+- Save feito dentro de uma casa volta ao mesmo lugar.
+- Os 46 objetos que o save guarda pela ordem ficam no mesmo lugar com e sem as casas: save de antes continua valendo.
+- Depois de juntar a `main`, de novo a mesma vista da rua: 16,8 ms por quadro com e sem as casas.
+- **Falta:** controle e som.
 
 ![Folha](folha.jpg)
 

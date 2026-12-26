@@ -2,8 +2,8 @@
    Os blocos da rua de entrada eram maciços, com porta pintada: à noite a gente sumia na rua. Aqui seis deles viram casa
    de verdade: sala, pátio aberto ao céu e quarto. A obra está em 88p4; porta, conversa e tranca são as de 88s.
    No referencial da casa: a para a direita de quem olha de dentro para a porta, b da fachada para o fundo. 1 = 1 m.
-   PRÉVIA: só abre com ?ukhumar=casas. */
-if(/[?&]ukhumar=casas/.test(location.search)){
+   No jogo desde 26/12, com o sim de Felipe; ?ukhumar=velha mostra a rua de antes, só para comparar. */
+if(!/[?&]ukhumar=velha/.test(location.search)){
   const C=V8.ukhumar,{mundo}=C,E=.35;
   /* blocos de 88p que abrem (índice em casario) e quem mora em cada um; lado -1: a passagem para o pátio fica do lado da dobradiça, e a parede de cada um fica à vista de quem entra */
   const T=[['oficina',2,[-61.455,-54.542,-13.349,-4.448],1,-1],['c1',3,[-63.455,-56.542,.927,9.898],-1,-1],['c2',4,[-69.537,-61.505,-13.59,-4.053],1,-1],
