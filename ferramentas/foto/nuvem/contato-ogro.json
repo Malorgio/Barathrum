@@ -8,7 +8,7 @@
 "v": "return __er"
 },
 {
-"js": "window.__r=await(async()=>{const D=L.D,o={};let cl;const m=(a,f)=>{let s=0,u=D.t;return new Promise(r=>{const g=()=>{const t=D.t;if(t>u&&t>=a[0]&&t<=a[1]&&f())s+=t-u;u=t;if(D.clip!==cl||t>a[1]+.1)r(+s.toFixed(3));else requestAnimationFrame(g);};g();});};for(const[c,J,r]of[['cima',[1.52,1.70],.52],['varre',[1.02,1.44],.50]]){for(const d of[2.2,3.0]){cl=c;const s=Math.sin(D.yaw),k=Math.cos(D.yaw);p.pos.x=D.x+s*d*1.15;p.pos.z=D.z+k*d*1.15;p.rollT=9;D.toca(c,.1);o[c+d]=await m(J,()=>{p.rollT=9;return D.pega(r);});}}p.rollT=0;return o;\n})();return 1;",
+"js": "window.__r=(()=>{const D=L.ogro,o={},st=.01;for(const[c,J,r]of[['cima',[1.52,1.70],.52],['varre',[1.02,1.44],.50]]){let mx=0,md=0,on=0;for(let d=1.4;d<=4.4;d+=.3)for(let g=-1.2;g<=1.21;g+=.2){p.pos.x=D.x+Math.sin(D.yaw+g)*d*1.15;p.pos.z=D.z+Math.cos(D.yaw+g)*d*1.15;let a=-1,b=-1;for(let t=J[0];t<=J[1]+1e-6;t+=st){D.troca(c,null,t,.01);D.bl=0;if(D.pega(r)){if(a<0)a=t;b=t;}}if(a>=0){on++;const q=b-a+st;if(q>mx){mx=q;md=[+d.toFixed(1),+g.toFixed(1),+a.toFixed(2),+b.toFixed(2)];}}}o[c]=[+mx.toFixed(2),md,on];}D.troca(null,'vigia',0,.1);return o;})();return 1;",
 "t": 0.1,
 "n": "contato-ogro",
 "v": "return[JSON.stringify(window.__r),window.__er]"
