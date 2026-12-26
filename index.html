@@ -85516,7 +85516,7 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
   const _us=updateSky;updateSky=function(dt){_us(dt);
     if(player.zone!=='vila'){U.nev.value=0;return;}
     if(!longe&&V8.ready)junta();
-    const w=weather.cur,k=ss(.003,.014,w.fog||0),ch=ss(.2,1,w.rainAmt||0)*.35;
+    const w=weather.cur,k=ss(.0072,.014,w.fog||0)/* o tempo calmo tem .006: ar limpo */,ch=ss(.2,1,w.rainAmt||0)*.35;
     const alvo=Math.max(k,ch);U.nev.value+=(alvo-U.nev.value)*Math.min(1,dt*.6);
     /* na costa e nas terras abertas o vento varre a bruma fina; a névoa fechada continua fechada */
     const nv=U.nev.value*(1-V8.ilha.limpo(player.pos.x,player.pos.z))*(1-.72*(V8.ferrugal&&V8.ferrugal.peso?V8.ferrugal.peso(player.pos.x,player.pos.z):0));if(nv<.01){if(longe)for(const e of longe)if(e.m.color.equals(e.ult)){e.m.color.copy(e.orig);e.ult.set(-1,-1,-1);}return;}
