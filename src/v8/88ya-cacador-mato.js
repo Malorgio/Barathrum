@@ -1,15 +1,19 @@
 /* ---------- O MATO DO CAÇADOR: RISCOS NA CASCA, LAÇOS E SINO DE FIO ----------
-   Abetal fechado a uns 45 m da estrada de Ferrugal a Derradeira. As árvores são as da ilha (89y): aqui só o que o homem pôs.
+   Mata fechada em qualquer canto da ilha, dada pelo território (89zyb). As árvores são as da ilha (89y): aqui só o que o homem pôs.
    Quem mora aqui está em 88yb. Riscos, laço e sino saem da prévia (previas/inimigos/cacador/cena.js). */
 {
-  const X=-3960,Z=-720,H=Math.hypot,PI=Math.PI,W3=(x,y,z)=>new THREE.Vector3(x,y,z),I=V8.ilha;
+  let X=1e7,Z=1e7;const H=Math.hypot,PI=Math.PI,W3=(x,y,z)=>new THREE.Vector3(x,y,z),I=V8.ilha;
   /* rumo da estrada: desce a distância até ela */
-  let rx=0,rz=0;{let x=X,z=Z;for(let i=0;i<30&&I.trilha(x,z)[0]>1;i++){let m=1e9,a=0;for(let k=0;k<24;k++){const q=k/24*2*PI,d=I.trilha(x+Math.sin(q)*4,z+Math.cos(q)*4)[0];if(d<m){m=d;a=q;}}x+=Math.sin(a)*2;z+=Math.cos(a)*2;}const l=H(x-X,z-Z)||1;rx=(x-X)/l;rz=(z-Z)/l;}
+  let rx=0,rz=1;const rumo=()=>{let x=X,z=Z;for(let i=0;i<30&&I.trilha(x,z)[0]>1;i++){let m=1e9,a=0;for(let k=0;k<24;k++){const q=k/24*2*PI,d=I.trilha(x+Math.sin(q)*4,z+Math.cos(q)*4)[0];if(d<m){m=d;a=q;}}x+=Math.sin(a)*2;z+=Math.cos(a)*2;}const l=H(x-X,z-Z)||1;rx=(x-X)/l;rz=(z-Z)/l;if(!rx&&!rz)rz=1;};
   /* f = para a estrada, l = para o lado */
   const ponto=(f,l)=>({x:X+rx*f+rz*l,z:Z+rz*f-rx*l});
   const M=V8.mato={X,Z,R:30,rx,rz,ponto,lacos:[],sinos:[],arv:[],riscos:[]};
   /* troncos de verdade, do que segura o passo: pedra, toco e tronco caído têm outro raio */
-  M.troncos=(R=62)=>{const L=[];for(const[k,q]of V8.solidosLonge){if(!k.startsWith('mata:')||q.x0>X+R||q.x1<X-R||q.z0>Z+R||q.z1<Z-R)continue;for(const o of q.l)if(o.r<.476&&H(o.x-X,o.z-Z)<R)L.push(o);}return M.arv=L;};
+  M.troncos=(R=62)=>M.arv=V8.mataPerto(X,Z,R).filter(o=>o.r<.476);
+  /* muda de mata: o território (89zyb) escolhe onde; laços, sinos e riscos são refeitos nas árvores de lá */
+  M.conta=(x,z,R=62)=>V8.mataPerto(x,z,R).filter(o=>o.r<.476).length;
+  M.poe=(x,z)=>{M.tira();X=M.X=x;Z=M.Z=z;rumo();M.rx=rx;M.rz=rz;};
+  M.tira=()=>{if(M.g){if(M.g.parent)M.g.parent.remove(M.g);M.g.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});M.g=null;}for(const k of['lacos','sinos','riscos'])M[k].length=0;M.arv=[];X=M.X=Z=M.Z=1e7;};
   M.monta=raiz=>{const g=M.g=new THREE.Group(),A=M.troncos(),crina=new THREE.MeshStandardMaterial({color:0x8a7a58,roughness:.9}),claro=new THREE.MeshStandardMaterial({color:0x8a6a44,roughness:.8}),vara=new THREE.MeshStandardMaterial({color:0x3d3022,roughness:.95}),ferro=new THREE.MeshStandardMaterial({color:0x5a4a34,roughness:.55,metalness:.6});
     const fio=(P,r,m,n=24,pai=g)=>{const h=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(p=>W3(...p))),n,r,5),m);h.castShadow=r>.006;h.receiveShadow=true;pai.add(h);return h;},c=groundH,vago=(x,z,r)=>!A.some(o=>H(o.x-x,o.z-z)<o.r+r);
     /* o lugar pedido pode cair numa árvore: anda em volta até achar chão livre */

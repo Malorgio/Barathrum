@@ -56,7 +56,7 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 
 - [x] **Escala dos inimigos**: feita e na `main` (`540da25`, 25/12). Régua única de 1,15; Gundar só medido (6,47 m).
 - [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30. **Medido em 26/12** (`ferramentas/foto/fps-lugares.json`, 1440×900, Mac carregando; girando / andando): campo 59/60, Nevoeiro 57/55, Aldermere 43/55, Salmoura **29/31**, Hrafnvik 45/46, Ferrugal 47/39, Derradeira 40/42, Aurelia 35/47, Ukhumar 40/47. Girando, passam dos 33 ms: Salmoura 30% dos quadros, Aurelia 20%, Aldermere 10%. Próximo alvo: Salmoura
-- [ ] **Auditoria de colisão** (26/12): dos doze pontos suspeitos, três já andados contra a parede sem atravessar (Aldermere e Salmoura); falta Hrafnvik, Ferrugal e Derradeira. Pedra da charneca não nasce mais dentro de Derradeira: falta foto
+- [ ] **Auditoria de colisão** (26/12): nove pontos andados. Aldermere, Salmoura, Hrafnvik e Ferrugal não deixam atravessar. **Derradeira deixava**: a menos de 60 m de trilha a regra da ilha (`solto`, `16j-ilha.js`) ignorava a parede da cidade; corrigido, em teste (`ferramentas/foto/nuvem/paredes.json`)
   - **Primeira medida válida (25/12, 21h50, M1 na tomada, janela 1440×900, versão `cd837ca`, com outras conversas trabalhando no Mac).** Mediana em ms por quadro: gelo 31,1; capim 22,3; mata 20,6; cinza 22,6; areia 26,1; brejo 17,7; Santa Caução 21,0; noite 22,2; **Aldermere 34,8**; Aurelia 22,4; Ukhumar 23,0; Derradeira 19,9; **Salmoura (cais) 36,4**; Ferrugal 21,6; Hrafnvik 27,8; Nevoeiro 18,5.
   - **Esses números são com a imagem reduzida.** O jogo baixa a resolução sozinho para segurar o ritmo e estava em 0,67 a 0,83 do normal (cerca de 960×600). Aliviar serve também para a imagem voltar a 1600×1000.
   - Pior travada ao entrar, três cidades alternadas no M1, duas rodadas cada (25/12): sem fatias Salmoura 1,8 e 0,9 s, Ukhumar 0,5 e 0,7 s, Hrafnvik 0,2 e 0,2 s; com fatias de 7 ms Salmoura 3,2 e 3,0 s, Ukhumar 0,9 e 0,6 s, Hrafnvik 0,4 e 0,3 s. **As fatias saíram.** A versão com fatias também tinha as serras novas. Quase tudo acontece com a tela de carregamento aberta (`ferramentas/foto/fps/travadas-3.json`).
@@ -74,7 +74,7 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 
 ### B. Inimigos (conversa Inimigos)
 - [x] **Território vivo** (`89zyb-territorio-vivo.js`, 26/12): a ilha em territórios de 480 m; cada um tem ou não um dono, conforme a terra e a hora. O bando ganha corpo a uns 170 m, fora da vista; morto, fica fora de 6 a 45 dias e outro tipo ocupa em outro ponto. Prova: `nuvem/territorio.json`, 60 dias simulados. O lugar com cenário próprio (`FIXOS`) fica reservado. `?semdono` desliga
-- [ ] Emboscada e Caçador ainda em lugar fixo; paladinos e reis sem corpo, luta nem gatilho
+- [ ] Emboscada e Caçador saíram do lugar fixo (26/12, em teste no branch `itens/tabela`): a emboscada nasce em qualquer estrada com mato, o caçador em qualquer mata fechada com laços e sinos refeitos (`L.leva`/`L.devolve` em `88yd` e `88yb`). Paladinos e reis seguem sem corpo, luta nem gatilho
 - [ ] Ogro e Dragão Negro: prévias aprovadas por Felipe em 26/12, a conversa Inimigos leva ao jogo
 - [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
 - [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho

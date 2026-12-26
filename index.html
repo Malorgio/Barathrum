@@ -66448,7 +66448,9 @@ if(!/[?&]ukhumar=velha/.test(location.search)){
       for(const L of V8.solidosLonge.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
       return;}
     for(const M of LS())if(M)for(const L of M.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
-    if(V8.ilha.trilha(pos.x,pos.z)[0]>5&&fundura(pos.x,pos.z)<1.2){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
+    /* perto de trilha o chão é da ilha, mas a parede é da cidade: sem isto se atravessava a igreja e a torre de Derradeira */
+    let piso_=false;for(const c of['derradeira','aurelia','ukhumar','ferrugal']){if(V8[c+'Bate'])V8[c+'Bate'](pos,r);if(V8[c+'Plano']&&V8[c+'Plano'](pos.x,pos.z))piso_=true;}
+    if(!piso_&&V8.ilha.trilha(pos.x,pos.z)[0]>5&&fundura(pos.x,pos.z)<1.2){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
     const s=costa(pos.x,pos.z);if(s<-LIMITE-30){const v=paraTerra(pos.x,pos.z),k=-LIMITE-30-s;pos.x+=v[0]*k;pos.z+=v[1]*k;}};
   /* ---- o aperto da névoa: na orla é o da estrada; no mar cresce devagar com a distância ---- */
@@ -80231,17 +80233,21 @@ for(const C of[V8.charco,V8.charcoMae]){
 }
 </script>
 <script type="text/plain" data-p="88ya-cacador-mato">/* ---------- O MATO DO CAÇADOR: RISCOS NA CASCA, LAÇOS E SINO DE FIO ----------
-   Abetal fechado a uns 45 m da estrada de Ferrugal a Derradeira. As árvores são as da ilha (89y): aqui só o que o homem pôs.
+   Mata fechada em qualquer canto da ilha, dada pelo território (89zyb). As árvores são as da ilha (89y): aqui só o que o homem pôs.
    Quem mora aqui está em 88yb. Riscos, laço e sino saem da prévia (previas/inimigos/cacador/cena.js). */
 {
-  const X=-3960,Z=-720,H=Math.hypot,PI=Math.PI,W3=(x,y,z)=>new T3.Vector3(x,y,z),I=V8.ilha;
+  let X=1e7,Z=1e7;const H=Math.hypot,PI=Math.PI,W3=(x,y,z)=>new T3.Vector3(x,y,z),I=V8.ilha;
   /* rumo da estrada: desce a distância até ela */
-  let rx=0,rz=0;{let x=X,z=Z;for(let i=0;i<30&&I.trilha(x,z)[0]>1;i++){let m=1e9,a=0;for(let k=0;k<24;k++){const q=k/24*2*PI,d=I.trilha(x+Math.sin(q)*4,z+Math.cos(q)*4)[0];if(d<m){m=d;a=q;}}x+=Math.sin(a)*2;z+=Math.cos(a)*2;}const l=H(x-X,z-Z)||1;rx=(x-X)/l;rz=(z-Z)/l;}
+  let rx=0,rz=1;const rumo=()=>{let x=X,z=Z;for(let i=0;i<30&&I.trilha(x,z)[0]>1;i++){let m=1e9,a=0;for(let k=0;k<24;k++){const q=k/24*2*PI,d=I.trilha(x+Math.sin(q)*4,z+Math.cos(q)*4)[0];if(d<m){m=d;a=q;}}x+=Math.sin(a)*2;z+=Math.cos(a)*2;}const l=H(x-X,z-Z)||1;rx=(x-X)/l;rz=(z-Z)/l;if(!rx&&!rz)rz=1;};
   /* f = para a estrada, l = para o lado */
   const ponto=(f,l)=>({x:X+rx*f+rz*l,z:Z+rz*f-rx*l});
   const M=V8.mato={X,Z,R:30,rx,rz,ponto,lacos:[],sinos:[],arv:[],riscos:[]};
   /* troncos de verdade, do que segura o passo: pedra, toco e tronco caído têm outro raio */
-  M.troncos=(R=62)=>{const L=[];for(const[k,q]of V8.solidosLonge){if(!k.startsWith('mata:')||q.x0>X+R||q.x1<X-R||q.z0>Z+R||q.z1<Z-R)continue;for(const o of q.l)if(o.r<.476&&H(o.x-X,o.z-Z)<R)L.push(o);}return M.arv=L;};
+  M.troncos=(R=62)=>M.arv=V8.mataPerto(X,Z,R).filter(o=>o.r<.476);
+  /* muda de mata: o território (89zyb) escolhe onde; laços, sinos e riscos são refeitos nas árvores de lá */
+  M.conta=(x,z,R=62)=>V8.mataPerto(x,z,R).filter(o=>o.r<.476).length;
+  M.poe=(x,z)=>{M.tira();X=M.X=x;Z=M.Z=z;rumo();M.rx=rx;M.rz=rz;};
+  M.tira=()=>{if(M.g){if(M.g.parent)M.g.parent.remove(M.g);M.g.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});M.g=null;}for(const k of['lacos','sinos','riscos'])M[k].length=0;M.arv=[];X=M.X=Z=M.Z=1e7;};
   M.monta=raiz=>{const g=M.g=new T3.Group(),A=M.troncos(),crina=new T3.MeshStandardMaterial({color:0x8a7a58,roughness:.9}),claro=new T3.MeshStandardMaterial({color:0x8a6a44,roughness:.8}),vara=new T3.MeshStandardMaterial({color:0x3d3022,roughness:.95}),ferro=new T3.MeshStandardMaterial({color:0x5a4a34,roughness:.55,metalness:.6});
     const fio=(P,r,m,n=24,pai=g)=>{const h=new T3.Mesh(new T3.TubeGeometry(new T3.CatmullRomCurve3(P.map(p=>W3(...p))),n,r,5),m);h.castShadow=r>.006;h.receiveShadow=true;pai.add(h);return h;},c=groundH,vago=(x,z,r)=>!A.some(o=>H(o.x-x,o.z-z)<o.r+r);
     /* o lugar pedido pode cair numa árvore: anda em volta até achar chão livre */
@@ -80277,7 +80283,7 @@ for(const C of[V8.charco,V8.charcoMae]){
 {
   const G=V8.cacador,K=V8.cavaleiro,W=V8.mato,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,P0,AG,VE,CE,VC,CC,ESCALA:E0,TAM,poseA,estica,poeFlecha,largaArco,giroArco,empunha,naAljava}=G,GU=G.G,RG=V8.REGUA,S=E0*RG,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),HP=70,PO=25,VEL=48,LONGE=V(0,-60,0);
-  const L=V8.cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[]};
+  const L=V8.cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[],ativo:0};
   /* dano em % da vida; tira = % do fôlego de quem bloqueia */
   const TIRO={mirado:{d:20,tira:.15,sangra:7},pesada:{d:28,tira:.45,sangra:9}},FACA=[.95,1.13,9];
   const RET=['bacia','peE','peD','maoD','maoE'],anda=(p,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[2]+=z;q[c]=a;}return q;},desl=(p,x,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[0]+=x;a[2]+=z;q[c]=a;}return q;};
@@ -80415,16 +80421,24 @@ for(const C of[V8.charco,V8.charcoMae]){
       let v=0;const k_=[0,0],J=[c.malhas,c.longe];for(const q of partes){const m=q.P.length/3,a=new Float32Array(m*4);for(let k=0;k<m;k++,v++)for(let i=0;i<4;i++)a[k*4+i]=E[i*n+v]/32767*3;J[q.l][k_[q.l]++].geometry.setAttribute('aE',new T3.BufferAttribute(a,4));}
       const gc=new T3.CylinderGeometry(.0018,.0018,1,5,1);gc.translate(0,.5,0);const mc=new T3.MeshStandardMaterial({color:0x9a8a68,roughness:.85});c.corda=[0,1].map(()=>{const m=new T3.Mesh(gc,mc);m.frustumCulled=false;c.g.add(m);return m;});
       c.raiz=V(0,.96,0);c.g.scale.setScalar(S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);fazF();
-      /* a mata nasce aos poucos: espera os troncos do lugar */for(let i=0;i<80&&W.troncos().length<40;i++)await new Promise(r=>setTimeout(r,250));W.monta(raiz);
+      if(L.ativo)arma();
+      try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;fora=1;if(!L.ativo)guarda();})().catch(x=>{console.error('Caçador',x);L.erro=String(x&&x.stack||x);});};
+  /* arma o mato: laços, sinos, riscos e a volta que ele faz entre eles */
+  const LI=[],desarma=()=>{for(const q of LI.splice(0)){const i=interactables.indexOf(q);if(i>=0)interactables.splice(i,1);}ROTA.length=0;W.tira();},arma=()=>{W.monta(raiz);
       const vago=p=>!W.arv.some(o=>H(o.x-p.x,o.z-p.z)<o.r+.5),acha=(f,l)=>{for(let k=0;k<60;k++){const a=k*2.4,d=k*.12,p=W.ponto(f+Math.sin(a)*d,l+Math.cos(a)*d);if(vago(p))return p;}return W.ponto(f,l);},perto=l=>{for(let k=0;k<24;k++){const a=k*2.4,p={x:l.x+Math.sin(a)*.72,z:l.z+Math.cos(a)*.72,laco:l};if(vago(p))return p;}return{x:l.x+.7,z:l.z,laco:l};};
       ROTA.push(acha(6,1),perto(W.lacos[0]),acha(8,-7),perto(W.lacos[2]),acha(-1,2),perto(W.lacos[1]));
-      for(const l of W.lacos)addInteract(Zn,l.x,l.z,1.5,'Desarmar o laço',()=>{l.armado=false;l.arma.visible=false;V8.som('galho',l.x,l.z,{v:.4,rate:1.4});flashPrompt('A vara sobe sozinha. O laço fecha no ar.');},{cond:()=>l.armado&&!preso});
-      const r=W.riscos[0];if(r)addInteract(Zn,r.x,r.z,1.7,'Olhar os riscos na casca',()=>showDialogue('A casca','Três riscos de faca, ainda claros. A resina não fechou. Quem riscou volta aqui, e não riscou para enfeitar.'));
-      C.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Caçador',x);L.erro=String(x&&x.stack||x);});};
+      for(const l of W.lacos)LI.push(addInteract(Zn,l.x,l.z,1.5,'Desarmar o laço',()=>{l.armado=false;l.arma.visible=false;V8.som('galho',l.x,l.z,{v:.4,rate:1.4});flashPrompt('A vara sobe sozinha. O laço fecha no ar.');},{cond:()=>l.armado&&!preso}));
+      const r=W.riscos[0];if(r)LI.push(addInteract(Zn,r.x,r.z,1.7,'Olhar os riscos na casca',()=>showDialogue('A casca','Três riscos de faca, ainda claros. A resina não fechou. Quem riscou volta aqui, e não riscou para enfeitar.')));};
+  /* o território empresta o homem a uma mata e o toma de volta. Quem fez as pazes com ele continua em paz, em qualquer mata; morto, o próximo é outro homem */
+  const guarda=()=>{C.tira();if(C.C)C.C.g.visible=false;raiz.visible=false;fora=1;visto=0;preso=emp=null;};
+  const muda_=(x,z)=>{for(const q of IT){q.x=x;q.z=z;}};
+  L.leva=F=>{if(L.ativo||fase&&!L.ok||L.erro)return false;if(L.morto)L.amigo=0;L.morto=L.revistado=L.fugiu=0;W.poe(F.X,F.Z);muda_(F.X,F.Z);L.ativo=1;fora=1;if(!fase)monta();else arma();return L;};
+  L.feito=()=>L.morto||L.fugiu?1:0;
+  L.devolve=()=>{L.ativo=0;if(L.ok)guarda();desarma();muda_(1e7,1e7);};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};L.tique=tique;let fora=1,tA=0,tC=.5,ant=null;
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-W.X,player.pos.z-W.Z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;raiz.visible=D<240;if(D<70&&(tC-=dt)<0)tC=W.casca()?2.5:20;if(D>=240){if(!fora){fora=1;visto=0;C.tira();}return;}if(fora){fora=0;C.nasce();}
+  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-W.X,player.pos.z-W.Z);if(!L.ativo||!L.ok)return;raiz.visible=D<240;if(D<70&&(tC-=dt)<0)tC=W.casca()?2.5:20;if(D>=240){if(!fora){fora=1;visto=0;C.tira();}return;}if(fora){fora=0;C.nasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);if((tA-=dt)<0){tA=2;W.troncos();}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
     voa(dt);const p=player.pos;
@@ -80436,14 +80450,14 @@ for(const C of[V8.charco,V8.charcoMae]){
     ant={x:p.x,z:p.z};if(!C.e)return;/* outro sistema refez a lista de inimigos */if(!C.e.dead&&!enemies.includes(C.e))enemies.push(C.e);if(C.e.dead){if(C.est!=='morre')C.morre();C.acaba(dt);}C.quadro();}
 
   /* ================= PALAVRA E ESPÓLIO ================= */
-  addInteract(Zn,W.X,W.Z,60,'Falar com o caçador',()=>{if(!C.vivo)return;const n='Caçador',q=[['Seguir caminho',()=>{}]],laços='«Tem laço na trilha da lebre e fio na canela. Agora você sabe, então não pisa.»',fica=t=>{L.amigo=gameDay||1;visto=0;C.est='paz';C.alvo=null;showDialogue(n,t);saveGame();};
+  const IT=[];IT.push(addInteract(Zn,W.X,W.Z,60,'Falar com o caçador',()=>{if(!C.vivo)return;const n='Caçador',q=[['Seguir caminho',()=>{}]],laços='«Tem laço na trilha da lebre e fio na canela. Agora você sabe, então não pisa.»',fica=t=>{L.amigo=gameDay||1;visto=0;C.est='paz';C.alvo=null;showDialogue(n,t);saveGame();};
       if(!L.amigo){if((player.kit.carne||0)>0)q.push(['Dar uma carne crua',()=>{player.kit.carne--;addKarma(2,'Dividiu a caça com quem vive dela.');fica('Ele cheira a carne antes de agradecer. '+laços);}]);if(player.coins>=8)q.push(['Pagar 8 Lume pela passagem',()=>{player.coins-=8;fica('Ele conta duas vezes. '+laços);}]);}
-      q.push(['Mandar que largue o arco',()=>ofende('Ele não larga.')]);openChoice(n,L.amigo?'«Você de novo. Hoje pisou melhor.»':'«Lebre foge de barulho. Você é barulho.» A flecha continua entre os dedos.',q);},{cond:()=>C.vivo&&(C.est==='espera'||C.est==='paz')&&!C.clip&&C.dist()<2.8});
-  addInteract(Zn,W.X,W.Z,90,'Revistar o caçador',()=>{L.revistado=1;const n=4+(Math.random()*7|0);player.coins+=n;player.kit.carne=(player.kit.carne||0)+1;for(const l of W.lacos){l.armado=false;l.arma.visible=false;}showDialogue('Nos bolsos','Um pedaço de casca com riscos e cruzes: o mapa dos laços. Uma lebre magra, ainda morna, e '+n+' Lume.');saveGame();},{cond:()=>C.est==='morre'&&!!C.e&&C.mT>5&&!L.revistado&&C.dist()<2.2});
+      q.push(['Mandar que largue o arco',()=>ofende('Ele não larga.')]);openChoice(n,L.amigo?'«Você de novo. Hoje pisou melhor.»':'«Lebre foge de barulho. Você é barulho.» A flecha continua entre os dedos.',q);},{cond:()=>C.vivo&&(C.est==='espera'||C.est==='paz')&&!C.clip&&C.dist()<2.8}));
+  IT.push(addInteract(Zn,W.X,W.Z,90,'Revistar o caçador',()=>{L.revistado=1;const n=4+(Math.random()*7|0);player.coins+=n;player.kit.carne=(player.kit.carne||0)+1;for(const l of W.lacos){l.armado=false;l.arma.visible=false;}showDialogue('Nos bolsos','Um pedaço de casca com riscos e cruzes: o mapa dos laços. Uma lebre magra, ainda morna, e '+n+' Lume.');saveGame();},{cond:()=>C.est==='morre'&&!!C.e&&C.mT>5&&!L.revistado&&C.dist()<2.2}));
 
   /* ================= GUARDAR ================= */
-  const CH=['morto','revistado','fugiu','amigo'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),cacador:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.cacador||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;visto=0;if(L.ok)C.nasce();};
+  const CH=['morto','amigo'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),cacador:Object.fromEntries(CH.map(n=>[n,L[n]]))});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.cacador||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;visto=0;};
   /* para os testes */Object.assign(L,{monta,ofende,quem:()=>player,bate:(d,p)=>{player.atkHeavy=!!p;damageEnemy(C.e,d,0);player.atkHeavy=false;},FL,chao,preso:()=>preso,ROTA,falar:()=>interactables.find(q=>q.label==='Falar com o caçador')});
 }
 </script>
@@ -80715,10 +80729,13 @@ for(const C of[V8.charco,V8.charcoMae]){
 {
   const G=V8.emboscada,K=V8.cavaleiro,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,EXTRA,rente,corre,VR,CR,VC,CC,VP,TROCA,ESCALAS,LAM,poseE,prende,estica,nuvem,junto,muda,caido}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),HP=60,PO=25;
-  /* o lugar: M0 metros da vila na estrada de Salmoura; ALTO = lado mais alto, onde fica a besta */
-  const M0=1580,ALTO=1,O=V8.ladoSul(M0,0),pt=(f,l)=>V8.ladoSul(M0+f,l*ALTO);
+  /* o lugar: um trecho de qualquer estrada da ilha, dado pelo território (89zyb). ALTO = lado mais alto, onde fica a besta.
+     f = metros ao longo da estrada, l = metros para o lado. Sem trecho, o bando não existe em parte alguma */
+  let RUA=null,ALTO=1;const LA=1e7,O={x:LA,z:LA,yaw:0},pt=(f,l)=>{if(!RUA)return{x:O.x,z:O.z,yaw:0};const[X,Z,n]=RUA.r,s=f<0?-1:1;let i=RUA.i,m=Math.abs(f),x=X[i],z=Z[i];
+    while(m>0&&i+s>=0&&i+s<n){const d=H(X[i+s]-X[i],Z[i+s]-Z[i])||1e-6,u=Math.min(1,m/d);x=X[i]+(X[i+s]-X[i])*u;z=Z[i]+(Z[i+s]-Z[i])*u;m-=d;if(u<1)break;i+=s;}
+    const a=Math.max(0,i-1),b=Math.min(n-1,i+1),dx=X[b]-X[a],dz=Z[b]-Z[a],k=H(dx,dz)||1,w=l*ALTO;return{x:x-dz/k*w,z:z+dx/k*w,yaw:Math.atan2(dx,dz)};};
   const TIPO=[{n:'Estranho na estrada',c:0,cor:0,casa:[0,0]},{n:'Redeiro',c:1,cor:1,casa:[-5,-6.5]},{n:'Besteira',c:2,cor:2,casa:[3,9.5]},{n:'Cortador',c:0,cor:3,casa:[-4,6.5]}];
-  const L=V8.assassinos={L:[],ok:0,ms:0,mortos:0,revistados:0,pago:0,fugiu:0,levado:0,X:O.x,Z:O.z,arv:[]};
+  const L=V8.assassinos={L:[],ok:0,ms:0,mortos:0,revistados:0,pago:0,fugiu:0,levado:0,X:O.x,Z:O.z,arv:[],ativo:0};
   /* ================= GOLPES ================= de, até (s); dano em % da vida */
   const GOLPES={corte:[[.42,.60,11,{sangra:4,apara:1}]],dois:[[.44,.60,9,{sangra:3,apara:1}],[.68,.83,9,{sangra:3,apara:1}]],salto:[[.84,1.12,20,{joga:1}]],costas:[[.60,.74,26,{sangra:8}]],machadinha:[[.58,.80,14,{apara:1,joga:.6}]]};
   const MIRA={corte:.42,dois:.62,salto:.58,costas:.56,machadinha:.55,cinza:.50,rede:.64,besta:.72},ATAQ=new Set(Object.keys(MIRA));
@@ -80878,8 +80895,9 @@ for(const C of[V8.charco,V8.charcoMae]){
 
   /* ================= O BANDO ================= */
   const ataca=(t,avisados)=>{if(est==='luta')return;est='luta';fala=0;for(const a of L.L)if(a.vivo&&a.est==='tocaia'){a.est='luta';a.e.alert=2;a.e.state='chase';a.e.name=a.i?a.T.n:'Chefe da adaga';a.mede=(avisados?1.4:0)+[.7,.0,1.6,.4][a.i];if(!a.clip)a.segue('guarda',.25);}vez=avisados?1.2:.1;if(t)flashPrompt(t);L.L[0].e&&V8.ameacaDe(L.L[1].e?L.L[1].e.pos.x:O.x,L.L[1].e?L.L[1].e.pos.z:O.z);};
-  const debanda=()=>{est='fim';L.fugiu=gameDay||1;fugaT=0;for(const a of vivos()){a.est='foge';a.alvo=null;a.medo=0;a.quer=0;a.e.state='patrol';}const c=L.L[0],r=L.L[1];if(c.est==='morre'&&r.vivo){r.est='busca';}flashPrompt('Um assobio curto. O mato engole os que sobraram.');addKarma(3,'Abriu a estrada de Salmoura.');};
-  const fim=()=>{if(est==='fim')return;est='fim';addKarma(3,'Abriu a estrada de Salmoura.');};
+  const diz='Livrou uma estrada de emboscada.';
+  const debanda=()=>{est='fim';L.fugiu=gameDay||1;fugaT=0;for(const a of vivos()){a.est='foge';a.alvo=null;a.medo=0;a.quer=0;a.e.state='patrol';}const c=L.L[0],r=L.L[1];if(c.est==='morre'&&r.vivo){r.est='busca';}flashPrompt('Um assobio curto. O mato engole os que sobraram.');addKarma(3,diz);};
+  const fim=()=>{if(est==='fim')return;est='fim';addKarma(3,diz);};
   const recolhe=()=>{est='tocaia';sinal=sinalT=0;falou=0;for(const a of L.L)if(a.vivo&&a.est==='luta'){a.nasce();}};
 
   /* ================= MONTAR ================= vem quando alguém chega a 150 m; some a 240 */
@@ -80893,12 +80911,12 @@ for(const C of[V8.charco,V8.charcoMae]){
         if(q===2){const gc=new T3.CylinderGeometry(.0021,.0021,1,5,1);gc.translate(0,.5,0);const mc=new T3.MeshStandardMaterial({color:0x9a8a68,roughness:.85});c.corda=[0,1].map(()=>{const m=new T3.Mesh(gc,mc);m.frustumCulled=false;c.g.add(m);return m;});}
         c.raiz=V(0,.96,0);c.g.scale.setScalar(a.S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);L.L.push(a);await folga();}
       fazRede();fazV();po=nuvem();po.userData.keep=true;raiz.add(po);for(let i=0;i<40&&troncos().length<3;i++)await new Promise(r=>setTimeout(r,200));
-      for(const a of L.L)a.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Assassinos',x);L.erro=String(x&&x.stack||x);});};
+      for(const a of L.L)a.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;fora=1;if(!L.ativo)guarda();})().catch(x=>{console.error('Assassinos',x);L.erro=String(x&&x.stack||x);});};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0;
   const renasce=()=>{est='tocaia';sinal=sinalT=fala=falou=0;preso=null;RD.t=-1;if(redeM)redeM.visible=redeP.visible=false;VI.forEach((v,i)=>{v.est=0;poeV(i);});for(const a of L.L)a.nasce();if(!L.L[0].vivo&&vivos().length)est='semchefe';};
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(dt>0)suja(Math.min(dt,.05));if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;preso=null;for(const a of L.L)a.tira();}return;}if(fora){fora=0;renasce();}
+  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(dt>0)suja(Math.min(dt,.05));if(!L.ativo||!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;preso=null;for(const a of L.L)a.tira();}return;}if(fora){fora=0;renasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);vez-=dt;ult+=dt;if((tA-=dt)<0){tA=2;troncos();}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
     voa(dt);rede(dt);poT+=dt;po.visible=poT<2.6;if(po.visible){const u=po.material.uniforms;u.uA.value=poT;u.uL.value=dayCycle.isNight?.10:.80;u.uH.value=renderer.domElement.height*1.2;}
@@ -80909,18 +80927,24 @@ for(const C of[V8.charco,V8.charcoMae]){
     else if(est==='semchefe'&&!player.dead){if(!sinal&&D<46){sinal=1;sinalT=0;V8.som('galho',O.x,O.z,{v:.8,rate:.9,ref:14,prio:2,legenda:'um galho quebra no mato'});}if(sinal)sinalT+=dt;if(sinalT>4&&D<9)ataca('O mato se abre dos dois lados.');}
     /* ferro no ar perto de quem chama é resposta */if((est==='tocaia'||est==='chega')&&c.vivo&&player.atkT>0&&c.dist()<3)ataca('Ele já estava com a mão na faca.',1);
     for(const a of L.L){if(!a.e)continue;/* outro sistema refez a lista de inimigos */if(!a.e.dead&&!enemies.includes(a.e))enemies.push(a.e);if(a.e.dead){if(a.est!=='morre'&&a.est!=='ausente')a.morre();if(a.est==='morre')a.acaba(dt);}a.quadro();}}
+  /* o território empresta o bando a um trecho de estrada e o toma de volta */
+  const guarda=()=>{for(const a of L.L){a.tira();if(a.C)a.C.g.visible=false;}raiz.visible=false;fora=1;preso=emp=null;est='tocaia';};
+  const muda_=(x,z)=>{O.x=L.X=x;O.z=L.Z=z;for(const q of IT){q.x=x;q.z=z;}};
+  L.leva=(F,faltam=0)=>{if(L.ativo||fase&&!L.ok||L.erro||!F.rua)return false;RUA=F.rua;ALTO=1;O.yaw=pt(0,0).yaw;const a=pt(3,9.5),b=pt(3,-9.5);if(chao(b.x,b.z)>chao(a.x,a.z))ALTO=-1;for(const n of CH)L[n]=0;L.mortos=faltam;muda_(F.X,F.Z);L.ativo=1;fora=1;if(!fase)monta();else troncos();return L;};
+  /* pagou, espantou ou matou: aquele trecho está resolvido */L.feito=()=>est==='fim'||L.fugiu||L.pago?15:L.mortos;
+  L.devolve=()=>{L.ativo=0;if(L.ok)guarda();RUA=null;muda_(LA,LA);};
   const recolhe_=()=>{est='tocaia';sinal=0;falou=0;fala=0;};
 
   /* ================= PALAVRA E ESPÓLIO ================= */
-  addInteract(Zn,O.x,O.z,46,'Falar com o estranho',()=>{const c=L.L[0];if(!c||!c.vivo)return;falou=1;const q=[];if(player.coins>=12)q.push(['Dar 12 Lume e passar',()=>{player.coins-=12;L.pago=gameDay||1;est='pago';for(const a of L.L)if(a.vivo){a.est='sai';a.alvo=null;a.medo=0;}showDialogue('Estranho','Ele não conta. Assobia baixo, e três sombras se levantam do mato, uma delas com uma besta. «Boa viagem.»');saveGame();}]);
-      q.push(['Apontar a sombra no mato',()=>{ataca('«Olho bom. Pena.»',1);}]);q.push(['Seguir caminho',()=>{fala=6.5;}]);openChoice('Estranho','«Estrada comprida. Doze de Lume e ela fica mais curta.» A mão direita dele não aparece.',q);},{cond:()=>{const c=L.L[0];return!!c&&c.vivo&&c.est==='tocaia'&&(est==='chega'||est==='tocaia')&&!falou&&c.dist()<3.4;}});
+  const IT=[];IT.push(addInteract(Zn,O.x,O.z,46,'Falar com o estranho',()=>{const c=L.L[0];if(!c||!c.vivo)return;falou=1;const q=[];if(player.coins>=12)q.push(['Dar 12 Lume e passar',()=>{player.coins-=12;L.pago=gameDay||1;est='pago';for(const a of L.L)if(a.vivo){a.est='sai';a.alvo=null;a.medo=0;}showDialogue('Estranho','Ele não conta. Assobia baixo, e três sombras se levantam do mato, uma delas com uma besta. «Boa viagem.»');saveGame();}]);
+      q.push(['Apontar a sombra no mato',()=>{ataca('«Olho bom. Pena.»',1);}]);q.push(['Seguir caminho',()=>{fala=6.5;}]);openChoice('Estranho','«Estrada comprida. Doze de Lume e ela fica mais curta.» A mão direita dele não aparece.',q);},{cond:()=>{const c=L.L[0];return!!c&&c.vivo&&c.est==='tocaia'&&(est==='chega'||est==='tocaia')&&!falou&&c.dist()<3.4;}}));
   const ACHA=['Um saco de cinza peneirada e um anel de casamento que não é do tamanho dele.','Chumbos de pesca. Na barra da rede, um remendo caprichado, de quem já viveu disso.','Sete virotes, contados e recontados. Um cabelo trançado, guardado em papel.','Uma lista de nomes, metade riscada. O seu não está. Ainda.'],perto=()=>L.L.find(a=>a.est==='morre'&&a.e&&!a.levado&&a.mT>5&&!(L.revistados>>a.i&1)&&H(player.pos.x-a.e.pos.x,player.pos.z-a.e.pos.z)<2.2);
-  addInteract(Zn,O.x,O.z,90,'Revistar o corpo',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=5+(Math.random()*11|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()});
+  IT.push(addInteract(Zn,O.x,O.z,90,'Revistar o corpo',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=5+(Math.random()*11|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()}));
   const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.as||e.as.e!==e)return _de(e,dano,k);if(!e.dead)e.as.leva_(dano);};
 
   /* ================= GUARDAR ================= */
-  const CH=['mortos','revistados','pago','fugiu','levado'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),assassinos:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.assassinos||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;cego=0;if(L.ok)renasce();};
+  const CH=['mortos','revistados','pago','fugiu','levado'];/* quem guarda é o território: mortos e trecho resolvido */
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);emp=preso=null;cego=0;};
   /* para os testes */Object.assign(L,{tique,monta,ataca,quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,cego:()=>cego,RD,VI,chao,pt,renasce,poe_:n=>{est=n;},falar:()=>interactables.find(q=>q.label==='Falar com o estranho'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
 }
 </script>
@@ -88257,6 +88281,8 @@ V8.europa.liga();
     const t0=performance.now();while(fila.length&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=gera(f[1],f[2]);QU.set(k,q);if(Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb))<=1&&q.ob.length)V8.solidosLonge.set('mata:'+k,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});if(q.arv.length||Object.keys(q.k).length)sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>400||!fila.length)){tU=t;arruma();}return!fila.length&&!sujo;};
   A.refaz=()=>{QU.clear();ca=1e9;};
+  /* o que segura o passo num raio, mesmo longe do jogador: a colisão só carrega os quadros vizinhos dele */
+  V8.mataPerto=(x,z,R)=>{const L=[];for(let a=Math.floor((x-R)/T);a<=Math.floor((x+R)/T);a++)for(let b=Math.floor((z-R)/T);b<=Math.floor((z+R)/T);b++){const q=QU.get(ch(a,b));if(q)for(const o of q.ob)if(hyp(o.x-x,o.z-z)<R)L.push(o);}return L;};
   A.miudezas={MD,moita,ramoM,galhoN:ESP['n:galho'].M[0].material,pedraN:pedraGelo('rock_moss_set_01_rock02')};
   /* a mata antiga (pinheiro desenhado) não nasce onde esta manda */
   {const o=I.livre;I.livre=(x,z)=>o(x,z)&&I.tn(x,z)<=.3;}
@@ -91192,6 +91218,8 @@ territorio:{
     matilha:{classe:'frequente',dias:[8,13],raio:9,som:['uivo',.7,.8],bicho:1},
     javali:{classe:'frequente',dias:[8,14],raio:5,som:['porco',.6,.62],bicho:1},
     mercenario:{classe:'incomum',dias:[10,16],raio:8,som:null},
+    assassino:{classe:'incomum',dias:[12,20],raio:8,som:null},
+    cacador:{classe:'incomum',dias:[14,22],raio:6,som:null},
     urso:{classe:'raro',dias:[28,45],raio:6,som:['rosnado',.6,.55],bicho:1},
     fogo:{classe:'raro',dias:[24,40],raio:8,som:['uivo',.5,.6],bicho:1}};
   /* dens = quantos territórios em cem têm dono; o resto é respiro */
@@ -91200,44 +91228,43 @@ territorio:{
     cinza:{dens:.68,q:{esqueleto:64,fogo:16,matilha:20}},
     seco:{dens:.62,q:{esqueleto:62,matilha:22,javali:10,fogo:6}},
     areia:{dens:.46,q:{esqueleto:74,matilha:20,fogo:6}},
-    pinho:{dens:.68,q:{esqueleto:42,matilha:26,javali:20,urso:12}},
-    mata:{dens:.65,q:{esqueleto:42,matilha:24,javali:24,urso:10}},
+    pinho:{dens:.68,q:{esqueleto:42,matilha:26,javali:20,urso:12,cacador:14}},
+    mata:{dens:.65,q:{esqueleto:42,matilha:24,javali:24,urso:10,cacador:14}},
     gelo:{dens:.54,q:{esqueleto:52,matilha:26,urso:22}},
     capim:{dens:.50,q:{esqueleto:54,javali:26,matilha:20}}};
   const terra=T.terra=(x,z)=>{let b='capim',m=.25;for(const k in TERRA){if(k==='capim')continue;const p=MP.peso(k,x,z);if(p>m){m=p;b=k;}}return b;};
 
   /* ================= ONDE ================= */
   const RUA=[];for(const t of I.TRI)RUA.push([t.X,t.Z,t.n]);for(const R of[V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste,V8.sul])if(R)RUA.push([R.PX,R.PZ,R.N+1]);
-  const NO={};for(const[X,Z,n]of RUA)for(let i=1;i<n-1;i++){const k=Math.floor(X[i]/Q)+'_'+Math.floor(Z[i]/Q);(NO[k]||(NO[k]=[])).push([X[i],Z[i],Math.atan2(X[i+1]-X[i-1],Z[i+1]-Z[i-1])]);}
+  const NO={};for(const[X,Z,n]of RUA)for(let i=1;i<n-1;i++){const k=Math.floor(X[i]/Q)+'_'+Math.floor(Z[i]/Q);(NO[k]||(NO[k]=[])).push([X[i],Z[i],Math.atan2(X[i+1]-X[i-1],Z[i+1]-Z[i-1]),{r:[X,Z,n],i}]);}
   const livre=(x,z)=>V8.destino(Zn,x,z)[0]==='A província'&&!inSafe(x,z);
   const seco=(x,z)=>groundH(x,z)>I.MAR+2&&!terrainAt(Zn,x,z).water;
   const firme=(x,z,r,des)=>{if(!seco(x,z))return false;const h=groundH(x,z);for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r]])if(!seco(x+a,z+b)||Math.abs(groundH(x+a,z+b)-h)>des)return false;return true;};
   const longeDeGente=(x,z,r)=>{for(let k=0;k<8;k++)if(!livre(x+Math.sin(k*.785)*r,z+Math.cos(k*.785)*r))return false;return livre(x,z);};
   /* lugares que já têm dono fixo, com cenário próprio: o território não pisa neles */
-  const FIXOS=[];for(const P of[V8.charco,V8.charcoMae,V8.posto,V8.pouso,V8.baixada,V8.cemiterio,V8.tocas&&V8.tocas.matilha,V8.tocas&&V8.tocas.fogo,V8.lugarM&&V8.lugarM.arvore,V8.lugarM&&V8.lugarM.margem,V8.torreQ,V8.mato,V8.ogroLugar,V8.negroLugar/* ainda podem não existir */])if(P&&isFinite(P.X))FIXOS.push([P.X,P.Z]);
+  const FIXOS=[];for(const P of[V8.charco,V8.charcoMae,V8.posto,V8.pouso,V8.baixada,V8.cemiterio,V8.tocas&&V8.tocas.matilha,V8.tocas&&V8.tocas.fogo,V8.lugarM&&V8.lugarM.arvore,V8.lugarM&&V8.lugarM.margem,V8.torreQ,V8.ogroLugar,V8.negroLugar/* ainda podem não existir */])if(P&&isFinite(P.X))FIXOS.push([P.X,P.Z]);
   if(V8.cavaleiroErrante)FIXOS.push([V8.cavaleiroErrante.posto.x,V8.cavaleiroErrante.posto.z]);
   if(V8.ferasLuta)for(const n in V8.ferasLuta.B)FIXOS.push([V8.ferasLuta.B[n].P.X,V8.ferasLuta.B[n].P.Z]);
-  if(V8.ladoSul){const q=V8.ladoSul(1580,0);FIXOS.push([q.x,q.z]);}/* a emboscada */
   /* o javali crava a presa em tronco: sem árvore grossa por perto a luta perde a saída */
-  const comTronco=(x,z)=>{let n=0;for(const S of[V8.solidosW,V8.solidosNE,V8.solidosNO,V8.solidosU,V8.solidosLonge,V8.solidosOrla])for(const q of S?S.values():[]){if(!q.l||q.x0>x+30||q.x1<x-30||q.z0>z+30||q.z1<z-30)continue;for(const o of q.l)if(o.r>.22&&o.r<1.4&&H(o.x-x,o.z-z)<30&&++n>2)return true;}return false;};
+  const comTronco=(x,z)=>{let n=0;for(const o of V8.mataPerto?V8.mataPerto(x,z,30):[])if(o.r>.22&&o.r<1.4&&++n>2)return true;for(const S of[V8.solidosW,V8.solidosNE,V8.solidosNO,V8.solidosU,V8.solidosOrla])for(const q of S?S.values():[]){if(!q.l||q.x0>x+30||q.x1<x-30||q.z0>z+30||q.z1<z-30)continue;for(const o of q.l)if(o.r>.22&&o.r<1.4&&H(o.x-x,o.z-z)<30&&++n>2)return true;}return false;};
   const semDono=(x,z)=>FIXOS.every(([a,b])=>H(a-x,b-z)>190);
-  const CASA={esqueleto:()=>[V8.esqueletos],matilha:()=>[V8.tocas.matilha],fogo:()=>[V8.tocas.fogo],mercenario:()=>[V8.pouso],urso:()=>[casaF.urso],javali:()=>[casaF.javali]},casaF={};
+  const CASA={esqueleto:()=>[V8.esqueletos],matilha:()=>[V8.tocas.matilha],fogo:()=>[V8.tocas.fogo],mercenario:()=>[V8.pouso],urso:()=>[casaF.urso],javali:()=>[casaF.javali],assassino:()=>[NADA],cacador:()=>[NADA]},NADA={X:1e8,Z:1e8}/* não têm casa: só existem onde o território os põe */,casaF={};
   if(V8.ferasLuta)for(const n in V8.ferasLuta.B)casaF[n]=V8.ferasLuta.B[n].P;
-  const EXISTE={esqueleto:V8.esqueletos,matilha:V8.caesLuta,fogo:V8.caesLuta,urso:casaF.urso,javali:casaF.javali,mercenario:V8.mercenarios};
+  const EXISTE={esqueleto:V8.esqueletos,matilha:V8.caesLuta,fogo:V8.caesLuta,urso:casaF.urso,javali:casaF.javali,mercenario:V8.mercenarios,assassino:V8.assassinos,cacador:V8.cacadores};
 
   /* ================= O TERRITÓRIO ================= ep = quantas vezes já trocou de dono; vz = vazio até este dia; m = quem do bando já morreu */
   const cel=(i,j)=>T.c[i+'_'+j]||(T.c[i+'_'+j]={i,j,ep:0,vz:0,m:0,md:0,antes:'',modo:0}),memo={};
   const dono=T.dono=(i,j)=>{const c=T.c[i+'_'+j],ep=c?c.ep:0,ch=i+'_'+j+'_'+ep;if(memo[ch]!==undefined)return memo[ch];
     const cx=(i+.5)*Q,cz=(j+.5)*Q,R=n=>dado(i,j,ep,n);if(groundH(cx,cz)<I.MAR-6)return memo[ch]=null;
     const b=terra(cx,cz),D=TERRA[b],nos=NO[i+'_'+j],p={...D.q};
-    /* estrada é de gente: quem cobra passagem só existe onde alguém passa */if(nos&&nos.length>3){p.mercenario=16;}
+    /* estrada é de gente: quem cobra passagem só existe onde alguém passa */if(nos&&nos.length>3){p.mercenario=16;/* emboscada precisa de mato que esconda */if(b!=='gelo'&&b!=='areia'&&b!=='cinza')p.assassino=16;}
     for(const k in p)if(!EXISTE[k])delete p[k];if(c&&c.antes&&Object.keys(p).length>1)p[c.antes]=0;
     if(R(1)>D.dens)return memo[ch]=null;let s=0;for(const k in p)s+=p[k];let q=R(2)*s,e=null;for(const k in p){if((q-=p[k])<0){e=k;break;}}if(!e)return memo[ch]=null;
     const S=ESP[e],[H0]=CASA[e]();let P=null;
-    for(let k=0;k<14&&!P;k++){let x,z,yaw;if(e==='mercenario'){const n=nos[R(20+k)*nos.length|0];[x,z,yaw]=n;}else{x=(i+.08+R(20+k)*.84)*Q;z=(j+.08+R(40+k)*.84)*Q;yaw=R(60+k)*6.283;}
-      if(H(x-H0.X,z-H0.Z)<520||!semDono(x,z)||!firme(x,z,S.raio,e==='mercenario'?1.6:2.6)||!longeDeGente(x,z,150))continue;P={x,z,yaw};}
+    for(let k=0;k<14&&!P;k++){let x,z,yaw,rua;if(e==='mercenario'||e==='assassino'){const n=nos[R(20+k)*nos.length|0];[x,z,yaw,rua]=n;}else{x=(i+.08+R(20+k)*.84)*Q;z=(j+.08+R(40+k)*.84)*Q;yaw=R(60+k)*6.283;}
+      if(H(x-H0.X,z-H0.Z)<520||!semDono(x,z)||!firme(x,z,S.raio,rua?1.6:2.6)||!longeDeGente(x,z,150))continue;P={x,z,yaw,rua};}
     if(!P)return memo[ch]=null;
-    /* metade só sai no escuro; no brejo e na cinza o morto não espera a noite */const h=R(3),hora=e==='mercenario'?'d':e==='esqueleto'?(b==='brejo'||b==='cinza'||h<.45?'q':'n'):h<.55?'n':'q';
+    /* metade só sai no escuro; no brejo e na cinza o morto não espera a noite */const h=R(3),hora=e==='mercenario'||e==='assassino'?'d':e==='cacador'?'q':e==='esqueleto'?(b==='brejo'||b==='cinza'||h<.45?'q':'n'):h<.55?'n':'q';
     return memo[ch]={e,b,hora,...P,quantos:e==='esqueleto'?(b==='brejo'||b==='cinza'||R(4)>.5?3:2):0,troca:R(5)*6|0};};
   const escuro=()=>dayCycle.isNight||weather.cur&&weather.cur.fog>.0105;
   const naHora=d=>d.hora==='q'||(d.hora==='d'?dayCycle.hour>=6&&dayCycle.hour<20:escuro());
@@ -91252,17 +91279,19 @@ territorio:{
   V8.faro=n=>{const f=FARO[n];if(!f||!T.ligado||S.luz===undefined)return 1;const b=T.bandos.find(q=>q.e===n);return clamp(f(S)*(1-.45*S.fogo)*(1-.08*S.farto)*(b?b.modo>0?1.2:b.modo<0?.8:1:1),.45,1.9);};
 
   /* ================= CORPO ================= */
-  const moldura=(x,z,yaw)=>{const F={X:x,Z:z,yaw};F.mundo=(a,b)=>{const s=Math.sin(F.yaw),c=Math.cos(F.yaw);return{x:F.X+a*c+b*s,z:F.Z-a*s+b*c};};F.local=(a,b)=>{const s=Math.sin(F.yaw),c=Math.cos(F.yaw);return{x:(a-F.X)*c-(b-F.Z)*s,z:(a-F.X)*s+(b-F.Z)*c};};Object.defineProperty(F,'lar',{get:()=>F.mundo(0,-1)});return F;};
-  const CHEIO={matilha:31,fogo:224,urso:1,javali:1,mercenario:7},LUG=[[0,1.2,0],[2.6,-.6,-.7],[-2.4,-1.1,.6]];
+  const moldura=(x,z,yaw)=>{const F={X:x,Z:z,yaw,rua:null};F.mundo=(a,b)=>{const s=Math.sin(F.yaw),c=Math.cos(F.yaw);return{x:F.X+a*c+b*s,z:F.Z-a*s+b*c};};F.local=(a,b)=>{const s=Math.sin(F.yaw),c=Math.cos(F.yaw);return{x:(a-F.X)*c-(b-F.Z)*s,z:(a-F.X)*s+(b-F.Z)*c};};Object.defineProperty(F,'lar',{get:()=>F.mundo(0,-1)});return F;};
+  const CHEIO={matilha:31,fogo:224,urso:1,javali:1,mercenario:7,assassino:15,cacador:1},LUG=[[0,1.2,0],[2.6,-.6,-.7],[-2.4,-1.1,.6]];
   const poeCorpo=b=>{const{e,F}=b;
     if(e==='matilha'||e==='fogo'){const s=V8.caesLuta.leva(e,F,b.m);if(!s)return false;b.mortos=()=>s.mortos;b.corpos=()=>V8.caesLuta.B[e].L;}
     else if(e==='urso'||e==='javali'){const s=V8.ferasLuta.leva(e,F,b.m);if(!s)return false;b.mortos=()=>s.mortos?1:0;b.corpos=()=>[V8.ferasLuta.B[e].a];}
     else if(e==='mercenario'){const L=V8.mercenarios;if(!L.leva(F,b.m))return false;b.mortos=()=>L.mortos|L.rendidos;b.corpos=()=>L.L;}
+    else if(e==='assassino'){const L=V8.assassinos;F.rua=b.rua;if(!L.leva(F,b.m))return false;b.mortos=L.feito;b.corpos=()=>L.L;}
+    else if(e==='cacador'){const L=V8.cacadores;if(!L.leva(F))return false;b.mortos=L.feito;b.corpos=()=>L.L;}
     else{const t=[[1,0,2],[1,2,0],[0,1,2],[2,1,0],[0,2,1],[1,0,2]][b.troca].slice(0,b.quantos).filter((_,k)=>!(b.m>>k&1));b.pos=t.map((_,k)=>({x:0,z:0,yaw:0}));b.arruma=()=>b.pos.forEach((p,k)=>{const q=F.mundo(LUG[k][0],LUG[k][1]);p.x=q.x;p.z=q.z;p.yaw=volta(F.yaw+LUG[k][2]);});b.arruma();
       const av=V8.esqueletos.leva(F.X,F.Z,t,k=>b.pos[k]);if(!av)return false;b.av=av;b.cheio=(1<<b.quantos)-1;const m0=b.m,vagas=[];for(let k=0;k<b.quantos;k++)if(!(m0>>k&1))vagas.push(k);
       b.corpos=()=>t.map(i=>V8.esqueletos.L[i]).filter(Boolean);let m=m0;/* morto é morto, mesmo depois que o corpo longe sai da conta */b.mortos=()=>{b.corpos().forEach((a,k)=>{if(a.e&&a.e.dead)m|=1<<vagas[k];});return m;};}
     b.cheio=b.cheio||CHEIO[e];return true;};
-  const tiraCorpo=b=>{if(b.e==='matilha'||b.e==='fogo')V8.caesLuta.devolve(b.e);else if(b.e==='urso'||b.e==='javali')V8.ferasLuta.devolve(b.e);else if(b.e==='mercenario')V8.mercenarios.devolve();else V8.esqueletos.devolve();};
+  const tiraCorpo=b=>{if(b.e==='matilha'||b.e==='fogo')V8.caesLuta.devolve(b.e);else if(b.e==='urso'||b.e==='javali')V8.ferasLuta.devolve(b.e);else if(b.e==='mercenario')V8.mercenarios.devolve();else if(b.e==='assassino')V8.assassinos.devolve();else if(b.e==='cacador')V8.cacadores.devolve();else V8.esqueletos.devolve();};
   const anota=(...a)=>{T.log.push([gameDay,+dayCycle.hour.toFixed(1),...a]);if(T.log.length>120)T.log.shift();};
 
   /* ninguém ganha corpo nem some à vista: ou está longe, ou de costas, ou há morro no meio */
@@ -91279,7 +91308,8 @@ territorio:{
   /* ================= TEMPO ================= */
   const MAXB=2;let tC=0,ax=null,az=0;
   /* a árvore só existe perto do jogador: a do javali se procura na hora, em volta do lugar dele */
-  const e_lugar=(d,px,pz)=>{if(d.e!=='javali'||comTronco(d.x,d.z))return d;for(let k=0;k<24;k++){const a=k*2.4,r=18+k*4,x=d.x+Math.sin(a)*r,z=d.z+Math.cos(a)*r,D=H(x-px,z-pz);if(D>95&&D<250&&firme(x,z,5,2.6)&&longeDeGente(x,z,100)&&semDono(x,z)&&escondido(x,z,D)&&comTronco(x,z))return{...d,x,z};}return null;};
+  const serve=(e,x,z)=>e==='cacador'?V8.mato.conta(x,z)>=40:comTronco(x,z);
+  const e_lugar=(d,px,pz)=>{if(d.e!=='javali'&&d.e!=='cacador'||serve(d.e,d.x,d.z))return d;for(let k=0;k<24;k++){const a=k*2.4,r=18+k*4,x=d.x+Math.sin(a)*r,z=d.z+Math.cos(a)*r,D=H(x-px,z-pz);if(D>95&&D<250&&firme(x,z,5,2.6)&&longeDeGente(x,z,100)&&semDono(x,z)&&escondido(x,z,D)&&serve(d.e,x,z))return{...d,x,z};}return null;};
   const perto=()=>{const px=player.pos.x,pz=player.pos.z,i0=Math.floor(px/Q),j0=Math.floor(pz/Q);if(T.bandos.length>=MAXB||T.andou<320)return;const L=[];
     for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const c=T.c[i+'_'+j];if(c&&c.vz>gameDay)continue;const d=dono(i,j);if(!d||!naHora(d))continue;if(T.bandos.some(b=>b.e===d.e||b.i===i&&b.j===j))continue;
       const D=H(d.x-px,d.z-pz);if(D>250||D<95)continue;const[h]=CASA[d.e]();if(H(h.X-px,h.Z-pz)<300)continue;if(!escondido(d.x,d.z,D))continue;const q=e_lugar(d,px,pz);if(q)L.push({i,j,d:q,D});}
@@ -91287,7 +91317,7 @@ territorio:{
   const nasce=m=>{const w=m.D,c=T.c[m.i+'_'+m.j],b={...m.d,i:m.i,j:m.j,m:c&&gameDay-c.md<4?c.m:0,modo:c?c.modo:0,F:moldura(m.d.x,m.d.z,m.d.yaw),t:0,nasceu:w};if(!poeCorpo(b))return false;T.bandos.push(b);T.soltos++;anota('chega',b.e,b.i,b.j,w|0);
     /* ouve-se antes de ver */const s=ESP[b.e].som;if(s)V8.som(s[0],b.F.X,b.F.Z,{v:s[1],rate:s[2],ref:20,max:260});return true;};
   /* o bando anda pelo território: o posto dele se move devagar e os corpos vão atrás, a pé */
-  const ronda=(b,dt)=>{if(b.e==='mercenario')return;const F=b.F,px=player.pos.x,pz=player.pos.z,D=H(F.X-px,F.Z-pz),f=V8.faro(b.e);
+  const ronda=(b,dt)=>{if(b.e==='mercenario'||b.e==='assassino'||b.e==='cacador')return;const F=b.F,px=player.pos.x,pz=player.pos.z,D=H(F.X-px,F.Z-pz),f=V8.faro(b.e);
     if((b.t-=dt)<0){b.t=9+Math.random()*16;const a=Math.atan2(F.X-px,F.Z-pz);let r=null;
       if(S.fogo&&D<70)r=[px+Math.sin(a)*48,pz+Math.cos(a)*48];/* fogo aceso: recua e observa */
       else if(!naHora(b))r=[F.X+Math.sin(a)*60,F.Z+Math.cos(a)*60];/* amanheceu: vai embora */
