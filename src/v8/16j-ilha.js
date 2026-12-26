@@ -84,14 +84,17 @@
   groundH=chao;
   /* ---- água funda, rasa, e o corpo que boia ---- */
   const noMar=(x,z)=>{if(x*x+z*z<RMIN*RMIN)return false;return costa(x,z)<14;};
+  /* o lago grande de Salmoura: quanto há de água em cima do fundo */
+  const noLago=(x,z)=>x>-1700&&x<1100&&z>2100&&z<3150&&V8.sul.lago(x,z)<1.12?V8.sul.LAGO.y-groundH(x,z):-1;
   const fundura=(x,z)=>noMar(x,z)?MAR-groundH(x,z):-1;
   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&x*x+z*z>RMIN*RMIN){const s=costa(x,z);if(s<14){const f=MAR-groundH(x,z);
         if(f>1.35)return{name:'mar aberto',speed:1,stam:1,noise:.6,water:true,deep:false,lagoa:true,mar:true,wet:1};
         if(f>.12)return{name:'arrebentação',speed:mix(.9,.6,ss(.1,1.2,f)),stam:1.2,noise:1.1,wet:1,vadeia:true,mar:true};}
+      {const f=noLago(x,z);if(f>1.35)return{name:'lago de Salmoura',speed:1,stam:1,noise:.6,water:true,deep:false,lagoa:true,mar:true,wet:1};if(f>.12)return{name:'beira do lago',speed:mix(.9,.6,ss(.1,1.2,f)),stam:1.2,noise:1.1,wet:1,vadeia:true};}
       if(trilha(x,z)[0]<1.6)return{name:'caminho batido',speed:1.03,stam:.95,noise:1};
       if(s<larg(sulK(x,z))+8)return{name:'seixo da orla',speed:.93,stam:1.08,noise:1.3};}
     return _ta(zn,x,z);};
-  const _ph=pisoH;pisoH=function(x,z){if(noMar(x,z)){const g=groundH(x,z);return g<MAR-1.62?MAR-1.62:g;}return _ph(x,z);};
+  const _ph=pisoH;pisoH=function(x,z){if(noMar(x,z)){const g=groundH(x,z);return g<MAR-1.62?MAR-1.62:g;}const f=noLago(x,z);return f>1.62?groundH(x,z)+f-1.62:_ph(x,z);};
   /* ---- o que segura o passo na borda da ilha: pedra, encosta e, no mar, só a distância ---- */
   const LS=()=>[V8.solidosLonge,V8.solidosU,V8.solidosNO,V8.solidosNE,V8.solidosW,V8.solidosOrla];
   const solto=(x,z)=>{if(V8.ilha.trilha(x,z)[0]<60)return true;if(x*x+z*z<RMIN*RMIN)return false;const s=costa(x,z);if(s<520||tn(x,z)>.25)return true;
@@ -111,7 +114,7 @@
   const _dv=V8.distVila;V8.distVila=(x,z)=>{if(x*x+z*z<RMIN*RMIN)return _dv(x,z);const s=costa(x,z);if(s<=0)return mix(100,136,ss(0,-900,s));const w=Math.max(ss(420,140,s),ss(0,.5,tn(x,z)));return w<=0?_dv(x,z):mix(_dv(x,z),100,w);};
   /* quem desenha o longe: perto do mar e na cordilheira é 84f; no resto, cada estrada */
   const longeMeu=(x,z,m=0)=>{if(x*x+z*z<RMIN*RMIN)return false;const s=costa(x,z);return s<380+m||tn(x,z)>.02||cordK(x,z)>0;};
-  V8.ilha={longeMeu,MAR,LIMITE,costa,ponto,paraTerra,tn,rumo,sulK,larg,cordK,trilha,noMar,fundura,ILH,antes:_g0,TRI,
+  V8.ilha={longeMeu,MAR,LIMITE,noLago,costa,ponto,paraTerra,tn,rumo,sulK,larg,cordK,trilha,noMar,fundura,ILH,antes:_g0,TRI,
     /* o fim do mar: 0 até 700 m da costa, 1 a 1 km */
     fimK:(x,z)=>ss(-720,-LIMITE,costa(x,z)),
     /* quanto do ar é de mar: 1 na água e na orla, 0 a 420 m terra adentro */

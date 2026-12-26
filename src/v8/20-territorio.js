@@ -168,6 +168,7 @@ class V8Geo{
       sh.vertexShader=sh.vertexShader.replace('attribute vec3 aMix;','attribute vec3 aMix;attribute vec3 aSp;varying vec3 vSp;').replace('vMix=aMix;','vMix=aMix;vSp=aSp;');
       sh.fragmentShader=sh.fragmentShader.replace('varying vec3 vMix;','varying vec3 vMix;varying vec3 vSp;').replace(/vec4 s=texture2D\(sp,[^;]*;/,'vec4 s=vec4(vSp,1.0);');}};
   tMat.onBeforeCompile=chao(0);tMat.customProgramCacheKey=()=>'v8chao';
+  V8.saiaK=22;/* a malha de longe anda de 24 em 24 m: na encosta ela passa bem abaixo do chão de perto, e a saia tem de alcançar */
   {const m=V8.chaoLonge=new THREE.MeshStandardMaterial({roughness:1,metalness:0,envMapIntensity:0.7});m.userData.v8a=true;m.onBeforeCompile=chao(1);m.customProgramCacheKey=()=>'v8chaoL';}
   const cs=SEG/CH;V8.chunks=[];
   for(let cj=0;cj<CH;cj++)for(let ci=0;ci<CH;ci++){

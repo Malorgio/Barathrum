@@ -1559,7 +1559,7 @@ function spawnEnemies(){
 
 /* ================= EXPANSÃO: dungeons, catedral, povo, sobrevivência ================= */
 const ZONES={
-  vila:{name:'Aldermere',sub:'A Vila do Nevoeiro',fy:null},
+  vila:{name:'Aldermere',sub:'A das Torres',fy:null},
   cripta:{name:'Cripta de St. Cuthbert',sub:'os mortos não foram consultados',fy:-16,cx:240,cz:-256},
   mina:{name:'Mina Abandonada',sub:'o sino ainda toca lá embaixo',fy:-16,cx:-240,cz:-256},
   catedral:{name:'Igreja de St. Cuthbert',sub:'a fé virou barricada',fy:0,cx:240,cz:236},
@@ -4504,8 +4504,9 @@ function animateKind(e,dt){
 /* ---------- HUD / start / death ---------- */
 const soulEl=document.getElementById('soulN'),promptEl=document.getElementById('prompt');
 function beginGame(continuing){
-  /* começo provisório, sem cena: a praça, no amanhecer. A cena nova está em docs/COMECO-NO-VALE.md */
-  if(!continuing){setDayHour(6.75);player.zone='vila';player.pos.set(0,0,7);player.vel.set(0,0,0);player.yaw=camYaw=Math.PI;knownPlaces.add('fogueira');}
+  /* começo na praia da Lagoa da Revelação (89zy), no amanhecer; sem ela, na praça. A cena está em docs/COMECO-NO-VALE.md */
+  const praia=typeof V8!=='undefined'&&V8.comeco;
+  if(!continuing){setDayHour(6.75);const q=praia||{x:0,z:7,yaw:Math.PI,lugar:'fogueira'};player.zone='vila';player.pos.set(q.x,0,q.z);player.vel.set(0,0,0);player.yaw=camYaw=q.yaw;knownPlaces.add(q.lugar);}
   document.getElementById('title').classList.add('hidden');started=true;
   document.body.classList.add('playing');
   startAmbient();
@@ -4516,7 +4517,7 @@ function beginGame(continuing){
     showLocation(player.zone);
     flashPrompt('A fogueira lembra de você.');
   }else{
-    showLocation('vila');
+    if(!praia)showLocation('vila');
     saveGame();   // save fresco do novo jogo (Continuar já aparece na próxima vez)
   }
   document.getElementById('questTxt').textContent=questText();}

@@ -60,6 +60,7 @@
     ['Campo de visão','mais largo mostra mais e aproxima menos',()=>V8.cmd.fov,v=>{V8.cmd.fov=v;},50,80,1,v=>v+' graus'],
     ['h','Som'],
     ['Volume','tudo o que se ouve no vale',()=>settings.volume,v=>{settings.volume=v;},0,1,.05,v=>v?Math.round(v*100)+' em 100':'mudo'],
+    ['Música','baixa ou muda, sem mexer no vento nem no golpe',()=>settings.musica??.8,v=>{settings.musica=v;},0,1,.05,v=>v?Math.round(v*100)+' em 100':'muda'],
     ['Som por escrito','uivos, passos e direção viram palavra',()=>settings.soundCaptions!==false?1:0,v=>{settings.soundCaptions=!!v;},0,1,1],
     ['h','Interface'],
     ['Quanto aparece','imersivo só mostra o que pede socorro',()=>Math.max(0,MD.indexOf(settings.hudMode)),v=>{settings.hudMode=MD[v];},0,2,1,v=>MN[v]],

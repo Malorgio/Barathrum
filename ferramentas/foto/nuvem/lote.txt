@@ -1,1 +1,5 @@
-solido
+comeco
+atmosfera-g
+escudo
+som
+desliza

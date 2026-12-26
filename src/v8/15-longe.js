@@ -53,7 +53,8 @@
     for(const L of solidos.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z;if(dx>4||dx<-4||dz>4||dz<-4)continue;const d=hyp(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
     if(D>14){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
-    for(let i=0;i<6&&groundH(pos.x,pos.z)<AGUA-1.15;i++){const dx=LAGO.x-pos.x,dz=LAGO.z-pos.z,l=hyp(dx,dz)||1;pos.x-=dx/l*.16;pos.z-=dz/l*.16;if(!i&&pos===player.pos)V8.fundoT=1;}
+    /* o fundo do lago empurrava quem estivesse nele, quase um metro por quadro. O jogador agora nada ali (16j); os outros seguem na margem */
+    for(let i=0;i<6&&pos!==player.pos&&groundH(pos.x,pos.z)<AGUA-1.15;i++){const dx=LAGO.x-pos.x,dz=LAGO.z-pos.z,l=hyp(dx,dz)||1;pos.x-=dx/l*.16;pos.z-=dz/l*.16;}
   };
   /* o aperto da névoa: na estrada ele para de crescer; no mato e no escuro, cobra */
   V8.distVila=(x,z)=>{const d=hyp(x,z);if(z<150||d<190&&perto(x,z)[0]>30)return d;const e=perto(x,z)[0],a=ss(150,215,z);

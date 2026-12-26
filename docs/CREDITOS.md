@@ -108,6 +108,7 @@ Em `assets/telas/intro/`. Música composta para o jogo e montada nota a nota com
 
 | No jogo | Gravação | Autoria | Licença |
 |---|---|---|---|
+| trilha do mundo e da luta (`assets/trilha`, montada em `previas/trilha`) | as mesmas gravações da linha abaixo | Versilian Studios e Sam Gossner | CC0 1.0 |
 | musica, final | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE): cordas, metais, tímpano, bumbo, tambores, caixa, pratos e gongo | Versilian Studios e Sam Gossner | CC0 1.0 |
 | vento | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP | CC0 1.0 |
 | agua, tabua, pedra | os mesmos `margem`, `tabua` e `picareta` da tabela de sons; a pedra é um golpe só | ver acima | CC0 1.0 |
