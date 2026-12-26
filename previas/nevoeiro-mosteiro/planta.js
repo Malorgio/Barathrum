@@ -15,7 +15,7 @@ export const LARGO=[[21,-60],[22.5,-44],[23.4,-20],[22.6,-2],[21,10],[15,19],[6,
 /* ---- CASAS ---- c = centro, w = frente, d = fundo, g = para onde a frente olha (graus: 0 sul, 90 leste, 180 norte, 270 oeste)
    an = andares, h = altura da parede, cob = cobertura. Nenhuma repete a outra. */
 export const CASAS=[
- {id:'barreira',n:'Casa da Barreira',c:[69,-116],w:6.4,d:6,g:42,an:1,h:3.1,cob:'pedra',t:'chegada',o:'quem chega de Aldermere paga aqui a passagem do gado, em prata miúda; banco de pedra virado para a estrada'},
+ {id:'barreira',n:'Casa da Barreira',c:[69,-116],w:6.4,d:6,g:42,an:1,h:3.1,cob:'pedra',t:'chegada',o:'quem chega de Aldermere paga aqui a passagem do gado, em Lume; banco de pedra virado para a estrada'},
  {id:'cocheira',n:'Cocheira Grande',c:[37,-87],w:14,d:9,g:39,an:1,h:4.6,cob:'palha',t:'transporte',o:'carroças de aluguel e troca de parelha; portão de folha dupla que cabe carga alta'},
  {id:'estalagem',n:'Estalagem da Passagem',c:[-3.5,-57.5],w:22,d:8.5,g:31,an:2,h:5.9,cob:'ardosia',t:'estadia',o:'salão no térreo, seis quartos em cima, arco de carroça para o pátio'},
  {id:'ala',n:'Ala da galeria',c:[-2.6,-71.6],w:7,d:14.5,g:31,an:2,h:5.4,cob:'ardosia',t:'estadia',o:'quartos com galeria de madeira aberta sobre o pátio'},

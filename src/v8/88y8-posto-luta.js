@@ -144,11 +144,11 @@
   /* ================= PALAVRA, PROVISÃO, ESPÓLIO ================= */
   const vivoPerto=()=>L.L.find(g=>g.vivo&&g.est==='posto'&&g.dist()<2.8),paz=()=>!L.L.some(g=>g.est==='luta'||g.est==='cede');
   addInteract(Z,P0.X,P0.Z,14,'Falar com os guardas',()=>{const g=vivoPerto();if(!g)return;const q=[['Seguir caminho',()=>{}]],dois=L.L.every(o=>o.vivo);
-      if(!L.pago&&player.coins>=5)q.push(['Dar 5 moedas para a panela',()=>{player.coins-=5;L.pago=gameDay||1;showDialogue(g.T.n,'«Vai virar cebola antes do escuro.» Ele guarda as moedas na luva. «No altar, estrada acima, tem um cavaleiro parado. Não mexa no que é dele.»');addKarma(2,'Pôs comida na panela do posto.');saveGame();}]);
+      if(!L.pago&&player.coins>=5)q.push(['Dar 5 Lume para a panela',()=>{player.coins-=5;L.pago=gameDay||1;showDialogue(g.T.n,'«Vai virar cebola antes do escuro.» Ele guarda o Lume na luva. «No altar, estrada acima, tem um cavaleiro parado. Não mexa no que é dele.»');addKarma(2,'Pôs comida na panela do posto.');saveGame();}]);
       q.push(['Mandar que saiam da estrada',()=>ofende()]);
       openChoice(g.T.n,L.pago?'«Pode passar. A panela lembra de você.»':dois?'«Posto da estrada. Quem passa, passa. Quem tem, deixa alguma coisa para a panela.» O outro não tira a mão da lança.':'«Éramos dois.» Ele não diz mais nada.',q);},{cond:()=>paz()&&!!vivoPerto()});
   const ACHA=['Uma ordem dobrada em oito: «Segurem o posto até a troca.» A data é de dois invernos atrás.','Uma colher de pau, com seis riscos no cabo. Um por mês sem soldo.'],caido=()=>L.L.find(g=>g.est==='morre'&&g.e&&g.mT>5&&!(L.revistados>>g.i&1)&&H(player.pos.x-g.e.pos.x,player.pos.z-g.e.pos.z)<2.2);
-  addInteract(Z,P0.X,P0.Z,40,'Revistar o guarda',()=>{const g=caido();if(!g)return;L.revistados|=1<<g.i;const n=3+(Math.random()*6|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[g.i]+' Com ela, '+n+' moedas de prata.');saveGame();},{cond:()=>!!caido()});
+  addInteract(Z,P0.X,P0.Z,40,'Revistar o guarda',()=>{const g=caido();if(!g)return;L.revistados|=1<<g.i;const n=3+(Math.random()*6|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[g.i]+' Com ela, '+n+' Lume.');saveGame();},{cond:()=>!!caido()});
 
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),guardas:{mortos:L.mortos,revistados:L.revistados,pago:L.pago,cedeu:L.cedeu}});

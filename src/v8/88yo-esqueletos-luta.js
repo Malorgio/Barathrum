@@ -145,8 +145,8 @@ if(V8.cemiterio){
 
   /* ================= O QUE FICA ================= */
   const ACHA=['Entre as costelas, um elo de cota inteiro. O resto da malha virou pó de ferrugem.','A mão ainda fecha no cabo. Na madeira, riscos de faca: vinte e três, um por colheita.','Uma peça de placa com furo de lança. O furo é por trás.','Contas de osso num fio podre. Cada uma tem um dente gravado.'],perto=()=>L.L.find(a=>a.est==='monte'&&a.e&&a.e.dead&&a.u>2.5&&!(L.revistados>>a.i&1)&&H(player.pos.x-a.x,player.pos.z-a.z)<1.9);
-  addInteract(Zn,O.x,O.z,60,'Revirar os ossos',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=[9,4,17,6][a.i]+(Math.random()*6|0);player.coins+=n;showDialogue('Entre os ossos',ACHA[a.i]+' E '+n+' moedas de prata.');saveGame();},{cond:()=>!!perto()});
-  {const m=P0.mundo(1.47,-3.22);addInteract(Zn,m.x,m.z,1.9,'Tirar a caixa do monge',()=>{L.caixa=1;P0.caixa.visible=false;player.coins+=30;const a=L.L[3];if(a.vivo&&a.est==='posto')a.acorda();showDialogue('Caixa de cinta de ferro','Trinta moedas de prata e um papel dobrado: «Pela alma de quem me abrir a cova.» Atrás de você, a reza parou.');saveGame();},{cond:()=>L.ok&&!L.caixa});}
+  addInteract(Zn,O.x,O.z,60,'Revirar os ossos',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=[9,4,17,6][a.i]+(Math.random()*6|0);player.coins+=n;showDialogue('Entre os ossos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()});
+  {const m=P0.mundo(1.47,-3.22);addInteract(Zn,m.x,m.z,1.9,'Tirar a caixa do monge',()=>{L.caixa=1;P0.caixa.visible=false;player.coins+=30;const a=L.L[3];if(a.vivo&&a.est==='posto')a.acorda();showDialogue('Caixa de cinta de ferro','Trinta Lume e um papel dobrado: «Pela alma de quem me abrir a cova.» Atrás de você, a reza parou.');saveGame();},{cond:()=>L.ok&&!L.caixa});}
   const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.eq||e.eq.e!==e||e.kind!=='esqueleto')return _de(e,dano,k);if(!e.dead)e.eq.leva_(dano);};
 
   /* ================= GUARDAR ================= */

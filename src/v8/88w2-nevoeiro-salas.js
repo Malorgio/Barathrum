@@ -66,10 +66,10 @@
   it('igreja',0,-17.6,2,'Olhar o altar',()=>showDialogue('O altar','A arca da ordem fica atrás, fechada com três ferrolhos e nenhum cadeado. Em cima do altar há um livro aberto. As duas folhas estão em branco, e o pano por baixo gastou-se no lugar das mãos.'));
   it('igreja',-7,5.7,1.8,'Olhar as campas',()=>showDialogue('As campas','Três pedras sem nome. Em cada uma, a cruz e uma frase curta, copiada do último dia. “Hoje a sopa estava boa.” “Perguntem ao carroceiro.” A terceira foi deixada do tamanho do silêncio.'));
   /* ================= A CASA DE PASSAGEM ================= */
-  let pago=0;const PRATA=12,paga=(n,f)=>{if(player.coins<n)return flashPrompt('Falta prata. São '+n+'.');player.coins-=n;f();};
-  it('salao',5.1,-.7,1.7,'Deixar '+PRATA+' de prata miúda e pegar uma chave',()=>paga(PRATA,()=>{pago=1;flashPrompt('A chave é a do fim do corredor. A cama fica lá em cima.');}),{cond:()=>!pago});
+  let pago=0;const PRATA=12,paga=(n,f)=>{if(player.coins<n)return flashPrompt('Falta Lume. São '+n+'.');player.coins-=n;f();};
+  it('salao',5.1,-.7,1.7,'Deixar '+PRATA+' Lume e pegar uma chave',()=>paga(PRATA,()=>{pago=1;flashPrompt('A chave é a do fim do corredor. A cama fica lá em cima.');}),{cond:()=>!pago});
   it('salao',-7.4,1.2,1.7,'Subir ao quarto',()=>pago?vai('quarto'):flashPrompt('As portas lá de cima estão trancadas. As chaves ficam atrás do balcão.'));
-  it('salao',-5.4,.1,1.6,'Tomar sopa com pão, 4 de prata miúda',()=>paga(4,()=>{player.hunger=Math.min(100,player.hunger+45);player.cold=Math.max(0,player.cold-20);flashPrompt('Cevada, osso e cebola. A tigela é funda e o pão é de hoje.');}));
+  it('salao',-5.4,.1,1.6,'Tomar sopa com pão, 4 Lume',()=>paga(4,()=>{player.hunger=Math.min(100,player.hunger+45);player.cold=Math.max(0,player.cold-20);flashPrompt('Cevada, osso e cebola. A tigela é funda e o pão é de hoje.');}));
   it('quarto',-1.5,1.75,1.2,'Descer ao salão',()=>vai('salao',[-6.2,1.7],PI/2));
   it('quarto',-1,-.7,1.5,'Dormir até de manhã',()=>{if(!pago)return flashPrompt('A cama está feita para outra pessoa. As chaves ficam no balcão.');const h=dayCycle.hour,n=dayCycle.hour<6?6.6-h:30.6-h,b=document.getElementById('fade');pago=0;b.style.opacity=1;setTimeout(()=>{if(h+n>=24)lastHourSeen=23.9;setDayHour((h+n)%24);player.fatigue=0;player.cold=0;player.wet=0;player.hp=Math.min(player.maxHp,player.hp+40);player.hunger=Math.max(8,player.hunger-18);saveGame();b.style.opacity=0;flashPrompt('Amanheceu. Alguém varreu o corredor sem fazer barulho.');},900);});
   {const _p=V8.paraSave;V8.paraSave=(...a)=>({..._p(...a),quarto:pago});const _a=applySave;applySave=function(d){_a(d);pago=d&&d.v8&&d.v8.quarto?1:0;};}

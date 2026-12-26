@@ -3973,7 +3973,7 @@ function renderEquip(){
     'flechas '+player.arrows+' · virotes '+player.bolts+' · pedras '+player.stones+'<br>'+
     (player.hasKey?'chave do sacristão · ':'')+
     ((typeof quests!=='undefined'&&quests.qherb)?'erva amarga · ':'')+((typeof quests!=='undefined'&&quests.clapper)?'badalo do sino · ':'')+
-    'almas '+player.souls+' · carga '+weight.toFixed(0)+(weight>60?' (pesado: stamina sofre)':'')+'</div>';
+    'Lume '+player.souls+' · carga '+weight.toFixed(0)+(weight>60?' (pesado: stamina sofre)':'')+'</div>';
   const nearFire=BONFIRES.some(b=>player.zone==='vila'&&Math.hypot(player.pos.x-b.x,player.pos.z-b.z)<5);
   const nearForge=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<9;
   if(nearFire){
@@ -5231,7 +5231,7 @@ renderEquip=function(){
     '</div></div>';
   html+='<div class="invSide"><h3 style="margin-top:0">Na mão</h3>'+
     WEAPONS[player.weapon].name+' · '+WEAPONS[player.weapon].dice+'<br>'+ARMORS[player.armor].name+' · peso '+ARMORS[player.armor].weight+
-    '<br>almas '+player.souls+' · carga '+weight.toFixed(0)+(weight>60?' (pesado)':'')+
+    '<br>Lume '+player.souls+' · carga '+weight.toFixed(0)+(weight>60?' (pesado)':'')+
     '<br><br>Arraste para reorganizar.<br>Clique duplo equipa/usa.<br>Toque seleciona, toque na casa move.'+
     '<br><br><span style="color:#b7ab90">Comum</span> · <span style="color:#7d9b6a">Incomum</span> · '+
     '<span style="color:#6a86a8">Raro</span> · <span style="color:#8a6aa8">Épico</span> · '+
@@ -5331,7 +5331,7 @@ restAt=function(x,z,name){bfSpot={x,z,name};openBonfire();};
 function openBonfire(){
   document.getElementById('bfTitle').textContent=bfSpot.name;
   document.getElementById('bfSub').textContent=
-    'Almas '+player.souls+' · vida '+Math.ceil(player.hp)+'/'+player.maxHp+
+    'Lume '+player.souls+' · vida '+Math.ceil(player.hp)+'/'+player.maxHp+
     ' · o fogo lembra de você';
   const list=document.getElementById('bfList');
   const btn=(ic,title,desc,cost,fn)=>'<button class="bfBtn" data-bf="'+title+'"><span class="ic">'+ic+
@@ -7112,7 +7112,7 @@ function buyGood(id){
 function renderMarket(){
   const el=document.getElementById('marketBox');if(!el)return;
   let html='<h2>Praça do Mercado</h2><div class="sub2">10 Lume = 1 alma · você tem '+
-    player.coins+' Lume · '+player.souls+' Lume · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    player.coins+' Lume · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
   for(const id in GOODS){
     const p=market.prices[id],tr=market.trend[id]>0?'▲':market.trend[id]<0?'▼':'—';
     html+='<div class="spRow"><span class="spName">'+GOODS[id].name+
