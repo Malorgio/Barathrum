@@ -23,4 +23,4 @@ Custo medido no jogo: chamadas de desenho (peças separadas) e triângulos de um
 | Orbelkampaxis, o dragão | modelo antigo | fora do jogo | Saiu em 26/12, quando entrou o Carmesim ([CRIATURAS.md](CRIATURAS.md)) |
 
 Há mais triângulos e muito menos chamadas. No M1 o gargalo deste jogo é a quantidade de chamadas, por isso o saldo é positivo.
-A próxima melhoria natural é dar corpo contínuo aos ogros (prévia do Ogro novo em andamento, [CRIATURAS.md](CRIATURAS.md)).
+A próxima melhoria natural é dar corpo contínuo aos ogros (o Ogro novo da pedreira já está no jogo; os antigos seguem no modelo velho, [CRIATURAS.md](CRIATURAS.md)).

@@ -66854,7 +66854,9 @@ const pontes=()=>{const pp=canalPontos();return[6,33,57.5,80.5].map(u=>{let bz=0
   {const l=I.livre,b=I.bosque,p=I.pele;I.livre=(x,z)=>u(x-X,z-Z)>1.25&&l(x,z);I.bosque=(x,z)=>u(x-X,z-Z)<1.4?0:b(x,z);I.pele=(Q,x,z)=>{const r=p(Q,x,z),k=ss(1.22,1.0,u(x-X,z-Z));if(k>0)Q.g*=1-k;return r||Q;};}
   return{X,Z,R,AG,u,agua};};
   V8.charco=faz(-3980,930,15,[.42,.68]);V8.charcoMae=faz(-2366,2020,18,[.62,.84]);
-  /* o lodaçal do Dragão Negro, 590 m a sudeste dos Vazios e a 119 m da estrada: mais largo e mais fundo, com ilhota até perto do meio */V8.charcoNegro=faz(-3490,1265,32,[.16,.34],{LI:66,FU:.22,IL:.40,IF:.105,I0:.58});V8.negroLugar={X:V8.charcoNegro.X,Z:V8.charcoNegro.Z};
+  /* o lodaçal do Dragão Negro, 590 m a sudeste dos Vazios e a 119 m da estrada: mais largo e mais fundo, com ilhota até perto do meio */
+  /* DESLIGADO no jogo normal: só com ?negro no endereço, até a luta à noite ficar em 30 FPS no M1 (26/12: 15 a 27). Para ligar de vez, tirar a condição. */
+  if(new URLSearchParams(location.search).has('negro')){V8.charcoNegro=faz(-3490,1265,32,[.16,.34],{LI:66,FU:.22,IL:.40,IF:.105,I0:.58});V8.negroLugar={X:V8.charcoNegro.X,Z:V8.charcoNegro.Z};}
 }
 </script>
 <script type="text/plain" data-p="16q-posto">/* ---------- V8.16q — O POSTO DA ESTRADA: O LUGAR ----------
@@ -79576,7 +79578,7 @@ nevoeiroSom:{
 <script type="text/plain" data-p="88y4-charco">/* ---------- CHARCOS: ÁGUA, JUNCO, CERCA AFUNDADA E ÁRVORE MORTA ----------
    Água escura com lentilha que se abre onde alguém passa, junco na beira, a cerca que o charco engoliu. O chão está em 16p.
    A cerca é do charco dos Vazios; as árvores mortas, do charco da Mãe. */
-for(const C of[V8.charco,V8.charcoMae,V8.charcoNegro]){
+for(const C of[V8.charco,V8.charcoMae,V8.charcoNegro].filter(Boolean)){
   const{ss,mix,noise}=V8,PI=Math.PI,NO=10,ondas=Array.from({length:NO},()=>new T3.Vector4(0,0,-99,0));let io=0,g=null;
   C.onda=(x,z,f)=>{ondas[io].set(x-C.X,z-C.Z,V8.uTime.value,Math.min(f,1.5));io=(io+1)%NO;};
   /* pé, corpo ou arma que bate na água: anel e respingo. Sem som: quem chama escolhe o som */

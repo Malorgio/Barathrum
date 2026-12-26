@@ -78,7 +78,8 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 - [x] **Andar é o normal no teclado, Shift corre** (sim de Felipe, 26/12; uma linha em `game-source.html`, `running`): antes, qualquer tecla de direção já corria. No controle, analógico no fundo segue correndo. Quem não quiser segurar Shift desliga "Segurar para correr" nas opções. Prova: `ferramentas/foto/gestos/andar.json`. Inimigos foram calibrados com o jogador sempre a 6,5 m/s: conferir a perseguição
 - [x] **Rolamento e passo atrás** (`89zz4-esquiva.js`, 26/12): com direção rola por cima do ombro, sem direção dá um passo atrás. Peso, agilidade e fôlego mandam em duração, distância, custo e proteção. Só o giro protege (leve 0,42 s de 0,70 s; placa 0,32 s de 1,09 s). Acima de 130% de carga só há o passo. A ficha mostra a classe. Prova: `nuvem/esquiva.json`. Falta Felipe sentir o tempo na mão e medir FPS
 - [x] Emboscada e Caçador saíram do lugar fixo (26/12, provado em `nuvem/territorio.json`): a emboscada nasce em qualquer estrada com mato, o caçador em qualquer mata fechada com laços e sinos refeitos (`L.leva`/`L.devolve` em `88yd` e `88yb`). Paladinos e reis seguem sem corpo, luta nem gatilho
-- [ ] Ogro e Dragão Negro: prévias aprovadas por Felipe em 26/12, a conversa Inimigos leva ao jogo
+- [x] Ogro no jogo desde 26/12
+- [ ] Dragão Negro: pronto, desligado no jogo normal (`?negro`); a luta à noite dá 15 a 27 FPS no M1 e precisa chegar a 30
 - [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
 - [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho
 - [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
@@ -92,8 +93,8 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 
 - [ ] **Jura de vingança e os três paladinos:** Arthuria, o da Espada; Volfensang, o do Mangual; Eclesias, o Arqueiro. Matar aldeão ou inocente chama um deles: atravessa regiões, avisa por luz e som, luta como chefe, não negocia. Para com penitência, morte do jogador ou jura cumprida; matar de novo chama um mais forte. O que eles são nunca se explica em texto
 - [ ] **Tirar do jogo a regra de prisão** por matar inocente (depende da jura)
-- [ ] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam. No jogo, na branch `inimigos/estudo`, com prova sem erro em 26/12; falta medir a fluidez para ir à `main`
-- [ ] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento. No jogo, na branch `inimigos/estudo`, com prova sem erro em 26/12; falta medir a fluidez para ir à `main`
+- [x] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam. No jogo desde 26/12, com prova sem erro. No M1, à noite, 1280×720: em geral 30 a 55 FPS, com leituras isoladas de 19 (chegada) e 29
+- [x] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento. No jogo desde 26/12, com prova sem erro. No M1, à noite, 1280×720: 28 a 37 FPS (31 a 34 sem ele)
 - [ ] **Nove reis e seus mausoléus:** manto, coroa e drake. Chefe raro; deixa drake, arma, armadura e manto com história. Inspiração, nunca cópia
 - [ ] **Drake de voo como montaria:** rara, com custo de sobrevivência e medo nas cidades
 - [ ] **Maldições:** o Penitente (morto-vivo) ou o Aceso (demônio), nunca os dois. Estágios mudam corpo e mundo; a cura custa nível, item único e penitência
