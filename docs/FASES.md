@@ -261,6 +261,8 @@ Por fazer: rosto bom de perto, cabelo em mechas, rosto próprio dos anões, ferr
 
 ## 12. Roteiro, botânica e luta
 
+**Rolamento e passo atrás (26/12):** no jogo, calibrados por peso, agilidade e fôlego (`89zz4-esquiva.js`). Falta FPS com o Mac na tomada e o acerto de tempo depois que Felipe jogar.
+
 - Eventos e missões que estão em [ROTEIRO.md](ROTEIRO.md) e não no código: gelo, cesta, sobrevoos do dragão.
 - Botânica: fases 9 e 10, auditoria ([BOTANICA.md](BOTANICA.md)).
 - Jogar do começo ao fim: a luta, a abertura do afogamento e as missões não foram testadas inteiras depois da troca de nomes.

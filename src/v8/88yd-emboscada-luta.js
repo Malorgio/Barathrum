@@ -6,10 +6,13 @@
 {
   const G=V8.emboscada,K=V8.cavaleiro,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,EXTRA,rente,corre,VR,CR,VC,CC,VP,TROCA,ESCALAS,LAM,poseE,prende,estica,nuvem,junto,muda,caido}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),HP=60,PO=25;
-  /* o lugar: M0 metros da vila na estrada de Salmoura; ALTO = lado mais alto, onde fica a besta */
-  const M0=1580,ALTO=1,O=V8.ladoSul(M0,0),pt=(f,l)=>V8.ladoSul(M0+f,l*ALTO);
+  /* o lugar: um trecho de qualquer estrada da ilha, dado pelo território (89zyb). ALTO = lado mais alto, onde fica a besta.
+     f = metros ao longo da estrada, l = metros para o lado. Sem trecho, o bando não existe em parte alguma */
+  let RUA=null,ALTO=1;const LA=1e7,O={x:LA,z:LA,yaw:0},pt=(f,l)=>{if(!RUA)return{x:O.x,z:O.z,yaw:0};const[X,Z,n]=RUA.r,s=f<0?-1:1;let i=RUA.i,m=Math.abs(f),x=X[i],z=Z[i];
+    while(m>0&&i+s>=0&&i+s<n){const d=H(X[i+s]-X[i],Z[i+s]-Z[i])||1e-6,u=Math.min(1,m/d);x=X[i]+(X[i+s]-X[i])*u;z=Z[i]+(Z[i+s]-Z[i])*u;m-=d;if(u<1)break;i+=s;}
+    const a=Math.max(0,i-1),b=Math.min(n-1,i+1),dx=X[b]-X[a],dz=Z[b]-Z[a],k=H(dx,dz)||1,w=l*ALTO;return{x:x-dz/k*w,z:z+dx/k*w,yaw:Math.atan2(dx,dz)};};
   const TIPO=[{n:'Estranho na estrada',c:0,cor:0,casa:[0,0]},{n:'Redeiro',c:1,cor:1,casa:[-5,-6.5]},{n:'Besteira',c:2,cor:2,casa:[3,9.5]},{n:'Cortador',c:0,cor:3,casa:[-4,6.5]}];
-  const L=V8.assassinos={L:[],ok:0,ms:0,mortos:0,revistados:0,pago:0,fugiu:0,levado:0,X:O.x,Z:O.z,arv:[]};
+  const L=V8.assassinos={L:[],ok:0,ms:0,mortos:0,revistados:0,pago:0,fugiu:0,levado:0,X:O.x,Z:O.z,arv:[],ativo:0};
   /* ================= GOLPES ================= de, até (s); dano em % da vida */
   const GOLPES={corte:[[.42,.60,11,{sangra:4,apara:1}]],dois:[[.44,.60,9,{sangra:3,apara:1}],[.68,.83,9,{sangra:3,apara:1}]],salto:[[.84,1.12,20,{joga:1}]],costas:[[.60,.74,26,{sangra:8}]],machadinha:[[.58,.80,14,{apara:1,joga:.6}]]};
   const MIRA={corte:.42,dois:.62,salto:.58,costas:.56,machadinha:.55,cinza:.50,rede:.64,besta:.72},ATAQ=new Set(Object.keys(MIRA));
@@ -169,8 +172,9 @@
 
   /* ================= O BANDO ================= */
   const ataca=(t,avisados)=>{if(est==='luta')return;est='luta';fala=0;for(const a of L.L)if(a.vivo&&a.est==='tocaia'){a.est='luta';a.e.alert=2;a.e.state='chase';a.e.name=a.i?a.T.n:'Chefe da adaga';a.mede=(avisados?1.4:0)+[.7,.0,1.6,.4][a.i];if(!a.clip)a.segue('guarda',.25);}vez=avisados?1.2:.1;if(t)flashPrompt(t);L.L[0].e&&V8.ameacaDe(L.L[1].e?L.L[1].e.pos.x:O.x,L.L[1].e?L.L[1].e.pos.z:O.z);};
-  const debanda=()=>{est='fim';L.fugiu=gameDay||1;fugaT=0;for(const a of vivos()){a.est='foge';a.alvo=null;a.medo=0;a.quer=0;a.e.state='patrol';}const c=L.L[0],r=L.L[1];if(c.est==='morre'&&r.vivo){r.est='busca';}flashPrompt('Um assobio curto. O mato engole os que sobraram.');addKarma(3,'Abriu a estrada de Salmoura.');};
-  const fim=()=>{if(est==='fim')return;est='fim';addKarma(3,'Abriu a estrada de Salmoura.');};
+  const diz='Livrou uma estrada de emboscada.';
+  const debanda=()=>{est='fim';L.fugiu=gameDay||1;fugaT=0;for(const a of vivos()){a.est='foge';a.alvo=null;a.medo=0;a.quer=0;a.e.state='patrol';}const c=L.L[0],r=L.L[1];if(c.est==='morre'&&r.vivo){r.est='busca';}flashPrompt('Um assobio curto. O mato engole os que sobraram.');addKarma(3,diz);};
+  const fim=()=>{if(est==='fim')return;est='fim';addKarma(3,diz);};
   const recolhe=()=>{est='tocaia';sinal=sinalT=0;falou=0;for(const a of L.L)if(a.vivo&&a.est==='luta'){a.nasce();}};
 
   /* ================= MONTAR ================= vem quando alguém chega a 150 m; some a 240 */
@@ -184,12 +188,12 @@
         if(q===2){const gc=new THREE.CylinderGeometry(.0021,.0021,1,5,1);gc.translate(0,.5,0);const mc=new THREE.MeshStandardMaterial({color:0x9a8a68,roughness:.85});c.corda=[0,1].map(()=>{const m=new THREE.Mesh(gc,mc);m.frustumCulled=false;c.g.add(m);return m;});}
         c.raiz=V(0,.96,0);c.g.scale.setScalar(a.S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);L.L.push(a);await folga();}
       fazRede();fazV();po=nuvem();po.userData.keep=true;raiz.add(po);for(let i=0;i<40&&troncos().length<3;i++)await new Promise(r=>setTimeout(r,200));
-      for(const a of L.L)a.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Assassinos',x);L.erro=String(x&&x.stack||x);});};
+      for(const a of L.L)a.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;fora=1;if(!L.ativo)guarda();})().catch(x=>{console.error('Assassinos',x);L.erro=String(x&&x.stack||x);});};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0;
   const renasce=()=>{est='tocaia';sinal=sinalT=fala=falou=0;preso=null;RD.t=-1;if(redeM)redeM.visible=redeP.visible=false;VI.forEach((v,i)=>{v.est=0;poeV(i);});for(const a of L.L)a.nasce();if(!L.L[0].vivo&&vivos().length)est='semchefe';};
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(dt>0)suja(Math.min(dt,.05));if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;preso=null;for(const a of L.L)a.tira();}return;}if(fora){fora=0;renasce();}
+  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(dt>0)suja(Math.min(dt,.05));if(!L.ativo||!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;preso=null;for(const a of L.L)a.tira();}return;}if(fora){fora=0;renasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);vez-=dt;ult+=dt;if((tA-=dt)<0){tA=2;troncos();}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
     voa(dt);rede(dt);poT+=dt;po.visible=poT<2.6;if(po.visible){const u=po.material.uniforms;u.uA.value=poT;u.uL.value=dayCycle.isNight?.10:.80;u.uH.value=renderer.domElement.height*1.2;}
@@ -200,17 +204,23 @@
     else if(est==='semchefe'&&!player.dead){if(!sinal&&D<46){sinal=1;sinalT=0;V8.som('galho',O.x,O.z,{v:.8,rate:.9,ref:14,prio:2,legenda:'um galho quebra no mato'});}if(sinal)sinalT+=dt;if(sinalT>4&&D<9)ataca('O mato se abre dos dois lados.');}
     /* ferro no ar perto de quem chama é resposta */if((est==='tocaia'||est==='chega')&&c.vivo&&player.atkT>0&&c.dist()<3)ataca('Ele já estava com a mão na faca.',1);
     for(const a of L.L){if(!a.e)continue;/* outro sistema refez a lista de inimigos */if(!a.e.dead&&!enemies.includes(a.e))enemies.push(a.e);if(a.e.dead){if(a.est!=='morre'&&a.est!=='ausente')a.morre();if(a.est==='morre')a.acaba(dt);}a.quadro();}}
+  /* o território empresta o bando a um trecho de estrada e o toma de volta */
+  const guarda=()=>{for(const a of L.L){a.tira();if(a.C)a.C.g.visible=false;}raiz.visible=false;fora=1;preso=emp=null;est='tocaia';};
+  const muda_=(x,z)=>{O.x=L.X=x;O.z=L.Z=z;for(const q of IT){q.x=x;q.z=z;}};
+  L.leva=(F,faltam=0)=>{if(L.ativo||fase&&!L.ok||L.erro||!F.rua)return false;RUA=F.rua;ALTO=1;O.yaw=pt(0,0).yaw;const a=pt(3,9.5),b=pt(3,-9.5);if(chao(b.x,b.z)>chao(a.x,a.z))ALTO=-1;for(const n of CH)L[n]=0;L.mortos=faltam;muda_(F.X,F.Z);L.ativo=1;fora=1;if(!fase)monta();else troncos();return L;};
+  /* pagou, espantou ou matou: aquele trecho está resolvido */L.feito=()=>est==='fim'||L.fugiu||L.pago?15:L.mortos;
+  L.devolve=()=>{L.ativo=0;if(L.ok)guarda();RUA=null;muda_(LA,LA);};
   const recolhe_=()=>{est='tocaia';sinal=0;falou=0;fala=0;};
 
   /* ================= PALAVRA E ESPÓLIO ================= */
-  addInteract(Zn,O.x,O.z,46,'Falar com o estranho',()=>{const c=L.L[0];if(!c||!c.vivo)return;falou=1;const q=[];if(player.coins>=12)q.push(['Dar 12 Lume e passar',()=>{player.coins-=12;L.pago=gameDay||1;est='pago';for(const a of L.L)if(a.vivo){a.est='sai';a.alvo=null;a.medo=0;}showDialogue('Estranho','Ele não conta. Assobia baixo, e três sombras se levantam do mato, uma delas com uma besta. «Boa viagem.»');saveGame();}]);
-      q.push(['Apontar a sombra no mato',()=>{ataca('«Olho bom. Pena.»',1);}]);q.push(['Seguir caminho',()=>{fala=6.5;}]);openChoice('Estranho','«Estrada comprida. Doze de Lume e ela fica mais curta.» A mão direita dele não aparece.',q);},{cond:()=>{const c=L.L[0];return!!c&&c.vivo&&c.est==='tocaia'&&(est==='chega'||est==='tocaia')&&!falou&&c.dist()<3.4;}});
+  const IT=[];IT.push(addInteract(Zn,O.x,O.z,46,'Falar com o estranho',()=>{const c=L.L[0];if(!c||!c.vivo)return;falou=1;const q=[];if(player.coins>=12)q.push(['Dar 12 Lume e passar',()=>{player.coins-=12;L.pago=gameDay||1;est='pago';for(const a of L.L)if(a.vivo){a.est='sai';a.alvo=null;a.medo=0;}showDialogue('Estranho','Ele não conta. Assobia baixo, e três sombras se levantam do mato, uma delas com uma besta. «Boa viagem.»');saveGame();}]);
+      q.push(['Apontar a sombra no mato',()=>{ataca('«Olho bom. Pena.»',1);}]);q.push(['Seguir caminho',()=>{fala=6.5;}]);openChoice('Estranho','«Estrada comprida. Doze de Lume e ela fica mais curta.» A mão direita dele não aparece.',q);},{cond:()=>{const c=L.L[0];return!!c&&c.vivo&&c.est==='tocaia'&&(est==='chega'||est==='tocaia')&&!falou&&c.dist()<3.4;}}));
   const ACHA=['Um saco de cinza peneirada e um anel de casamento que não é do tamanho dele.','Chumbos de pesca. Na barra da rede, um remendo caprichado, de quem já viveu disso.','Sete virotes, contados e recontados. Um cabelo trançado, guardado em papel.','Uma lista de nomes, metade riscada. O seu não está. Ainda.'],perto=()=>L.L.find(a=>a.est==='morre'&&a.e&&!a.levado&&a.mT>5&&!(L.revistados>>a.i&1)&&H(player.pos.x-a.e.pos.x,player.pos.z-a.e.pos.z)<2.2);
-  addInteract(Zn,O.x,O.z,90,'Revistar o corpo',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=5+(Math.random()*11|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()});
+  IT.push(addInteract(Zn,O.x,O.z,90,'Revistar o corpo',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=5+(Math.random()*11|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()}));
   const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.as||e.as.e!==e)return _de(e,dano,k);if(!e.dead)e.as.leva_(dano);};
 
   /* ================= GUARDAR ================= */
-  const CH=['mortos','revistados','pago','fugiu','levado'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),assassinos:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.assassinos||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;cego=0;if(L.ok)renasce();};
+  const CH=['mortos','revistados','pago','fugiu','levado'];/* quem guarda é o território: mortos e trecho resolvido */
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);emp=preso=null;cego=0;};
   /* para os testes */Object.assign(L,{tique,monta,ataca,quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,cego:()=>cego,RD,VI,chao,pt,renasce,poe_:n=>{est=n;},falar:()=>interactables.find(q=>q.label==='Falar com o estranho'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
 }
