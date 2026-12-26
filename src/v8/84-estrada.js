@@ -16,7 +16,7 @@
     const g=new V8Geo();g.x.aMix={n:3,a:[]};g.x.aSp={n:3,a:[]};
     for(let j=0;j<=n;j++){for(let i=0;i<=n;i++){const k=(j+1)*W+i+1,x=x0+i*st,z=z0+j*st,nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),h=H[k],p=pele(x,z),sl=1-1/l;
         g.v(x,h,z,nx/l,1/l,nz/l);const o=em(x,z),s=o[1]*2;
-        g.x.aMix.a.push(pedraK(sl,h),clamp(ss(95,150,h),0,1),Math.max(ss(1.24,1.0,S.lago(x,z))*.9,ss(1380,1650,s)*.45,V8.ilha.cinza(x,z)));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
+        g.x.aMix.a.push(pedraK(sl,h),V8.serraNova?ss(165,230,h+(V8.noise(x*.03,z*.03)-.5)*80)*ss(1.1,.55,sl):clamp(ss(95,150,h),0,1),Math.max(ss(1.24,1.0,S.lago(x,z))*.9,ss(1380,1650,s)*.45,V8.ilha.cinza(x,z)));g.x.aSp.a.push(p.t,p.c,p.g);}if(j%3===0)yield;}
     for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=j*(n+1)+i;g.q(a,a+n+1,a+n+2,a+1);}
     /* saia: fecha a fresta entre células de resolução diferente */
     const bor=(f,vira)=>{let pv=-1;for(let i=0;i<=n;i++){const a=f(i),b=g.v(g.p[a*3],g.p[a*3+1]-7,g.p[a*3+2],g.n[a*3],g.n[a*3+1],g.n[a*3+2]);for(const q of[g.x.aMix.a,g.x.aSp.a])q.push(q[a*3],q[a*3+1],q[a*3+2]);if(i){const c=f(i-1);vira?g.q(c,a,b,pv):g.q(c,pv,b,a);}pv=b;}};
@@ -61,7 +61,7 @@
   const ME='84-estrada';
   function fecha(){/* tudo pronto: só agora a malha de longe some sob as células, e as velhas saem */
     for(const [k,c] of[...cel])if(Math.max(Math.abs(c.a-cx),Math.abs(c.b-cz))>2)apaga(k);
-    if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
+    V8.janCel.poe(ME,[...cel.values()].map(c=>[c.a,c.b+4]));if(!cel.size){V8.janPoe(ME);return;}let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;for(const c of cel.values()){a0=Math.min(a0,c.a);a1=Math.max(a1,c.a);b0=Math.min(b0,c.b);b1=Math.max(b1,c.b);}
     V8.janPoe(ME,X0+a0*CL,Z0+b0*CL-4,X0+(a1+1)*CL,Z0+(b1+1)*CL);}
   let pend=false;const E={pico:0,fila:0,cel:0};V8.celulas=E;
   function anda(ms){const t0=performance.now();while(performance.now()-t0<ms){if(!ger){const p=fila.shift();if(!p){if(pend){pend=false;fecha();}break;}ger=monta(p[1],p[2],p[3]);}if(ger.next().done)ger=null;}

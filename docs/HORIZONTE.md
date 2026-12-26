@@ -259,3 +259,7 @@ Aprovado em 21/12 fazer a malha própria (`src/v8/21-vale.js`).
 - O paredão do circo é uma parede escura e contínua. Pede saliências, cornijas e escorrimento.
 - A cachoeira é uma lâmina reta. Pede degraus e respingo.
 - Visto da vila no chão, o vale não aparece; só do mirante proposto, que ainda não existe.
+
+## 25/12: serras novas de Aldermere e vale do sul
+
+Aprovadas por Felipe e ligadas no jogo (`?serra=velha` compara com as antigas). Corrige a montanha suspensa e os buracos, tira os marcos chapados da V7, e troca a encosta lisa por relevo esculpido fora do jogo, com neve e mata pela forma do terreno. O que faz, medidas e o que falta: `previas/serras/LEIA.md`.
