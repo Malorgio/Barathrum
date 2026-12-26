@@ -4,7 +4,7 @@
    Dá para pagar, perguntar quem paga, duelar ou lutar. Cada um para no próprio limite. No máximo dois atacam ao mesmo tempo.
    Ligado no jogo normal em 25/12, com o sim de Felipe. */
 if(V8.pouso){
-  const G=V8.mercenario,K=V8.cavaleiro,P0=V8.pouso,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,LACO,PRATA,corre,anda,VC,CC,VA,CA,ESCALAS,MACHADO,MACA,ESPADA,poseM,prende,junto,muda}=G,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
+  const G=V8.mercenario,K=V8.cavaleiro,P0=V8.pouso,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,LACO,PRATA,corre,anda,VC,CC,VA,CA,ESCALAS,MACHADO,MACA,ESPADA,poseM,prende,junto,muda}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),hoje=()=>gameDay||1;
   const O={x:P0.X,z:P0.Z};
   /* casa: [x, z, para onde olha] no referencial do pouso; de noite, perto do fogo. limite = fração da vida em que para */
@@ -52,11 +52,11 @@ if(V8.pouso){
   /* ================= CADA UM ================= */
   const vivos=()=>L.L.filter(a=>a.vivo),briga=()=>L.L.filter(a=>a.vivo&&a.est==='luta'),atacando=()=>L.L.filter(a=>a.vivo&&a.est==='luta'&&ATAQ.has(a.clip)&&!(a.clip==='laco'&&a.t>LACO.fim)).length;
   class Mercenario{
-    constructor(i){this.i=this.q=i;this.T=TIPO[i];this.S=ESCALAS[i];this.cd={};}
+    constructor(i){this.i=this.q=i;this.T=TIPO[i];this.S=ESCALAS[i]*RG;this.cd={};}
     get vivo(){return!!this.e&&!this.e.dead;}
     get ax(){return this.e.pos.x-player.pos.x;}get az(){return this.e.pos.z-player.pos.z;}
     som(n,o){V8.som(n,this.e?this.e.pos.x:this.x,this.e?this.e.pos.z:this.z,o);}
-    dist(){return H(this.ax,this.az);}
+    dist(){return H(this.ax,this.az)/RG;}
     ang(){return volta(Math.atan2(-this.ax,-this.az)-this.yaw);}
     atras(){return Math.abs(volta(Math.atan2(this.ax,this.az)-player.yaw));}
     casa(){const[x,z,g]=dayCycle.isNight?this.T.noite:this.T.casa,m=P0.mundo(x,z);return{...m,yaw:volta(P0.yaw+g)};}
@@ -79,7 +79,7 @@ if(V8.pouso){
     /* o que não está na mão some */
     guardados(p){const L_=this.C.livre;if(this.q===0&&p.saco[0]<=.5)L_.saco=LONGE.clone();if(this.q===2){if(p.laco[0]<=.5)L_.laco=LONGE.clone();if(p.papel[0]<=.5)L_.papel=LONGE.clone();}}
     poe(){const e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),c=Math.cos(this.yaw),S=this.S;e.pos.set(this.x+(b[0]*c+b[2]*s)*S,0,this.z+(-b[0]*s+b[2]*c)*S);
-      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.32,Zn);for(const o of L.L)if(o!==this&&o.vivo){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.95&&q>.001){const k=(.95-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
+      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.32*RG,Zn);for(const o of L.L)if(o!==this&&o.vivo){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.95*RG&&q>.001){const k=(.95*RG-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;this.pinta(p,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.5));}
     pinta(p,y){const C=this.C;C.g.position.set(this.x,y,this.z);C.g.rotation.y=this.yaw;C.livre={};poseM(C,p);this.guardados(p);this.larga(p);
       /* a bolsa vem pelo ar, da mão do jogador à palma aberta */if(this.q===0&&this.clip==='negocia'){const u=(this.t-PRATA.da+.42)/.42;if(u>0&&u<1){C.g.updateMatrixWorld(true);const j=player.pos,d=C.g.worldToLocal(V(j.x+Math.sin(player.yaw)*.35,chao(j.x,j.z)+1.12,j.z+Math.cos(player.yaw)*.35)),q=C.junta('maoE').add(V(.5,-.5,0).normalize().multiplyScalar(.09).applyQuaternion(C.rotDe('maoE')));d.lerp(q,u);d.y+=1.28*u*(1-u);C.livre.saco=d;}}
@@ -122,7 +122,7 @@ if(V8.pouso){
       let s=0;for(const n in w)s+=w[n];let q=Math.random()*s;for(const n in w)if((q-=w[n])<=0)return n;return null;}
     golpe(cl,dt,d){const t=this.t,m=MIRA[cl];if(m&&t<m)this.gira(this.yaw+this.ang(),this.i===0?120:180,dt);if(this.est==='posto'){if(cl==='negocia'&&Math.abs(this.ang())>.1&&t<4)this.gira(this.yaw+this.ang(),80,dt);if(cl==='negocia'&&this.i===0&&t>PRATA.da&&!this.feito.moeda){this.feito.moeda=1;this.som('metal',{v:.3,rate:1.8,ref:4});}return;}
       if(cl==='laco'){if(t>.2&&!this.feito.roda){this.feito.roda=1;this.som('asas',{v:.55,rate:.7,ref:8,prio:2,legenda:'uma corda gira no ar'});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}return;}
-      const W=GOLPES[cl];if(!W||this.est!=='luta')return;const[a,b,pct,o]=W,ideal=ALC[cl][1];/* o passo da frente fecha a distância */if(t<b&&t>a-.36){const f=d-ideal;if(f>0)this.leva(0,Math.min((cl==='estocada'?2.6:1.9)*dt,f)/this.S);}
+      const W=GOLPES[cl];if(!W||this.est!=='luta')return;const[a,b,pct,o]=W,ideal=ALC[cl][1];/* o passo da frente fecha a distância */if(t<b&&t>a-.36){const f=d-ideal;if(f>0)this.leva(0,Math.min((cl==='estocada'?2.6:1.9)*dt,f*RG)/this.S);}
       if(t<a||t>b+dt){this.ponta=null;return;}if(!this.feito.s){this.feito.s=1;this.som('asas',{v:this.i?.35:.6,rate:[.75,1.6,1.05][this.i],ref:5});}if(this.feito.b)return;
       this.poe();const c=this.C;c.g.updateMatrixWorld(true);const zs=cl==='cabo'?[-.05,.18,-.30]:this.T.pontas,g=zs.map(z=>c.pos.arma.clone().add(V(0,0,z).applyQuaternion(c.rot.arma)).applyMatrix4(c.g.matrixWorld)),A=this.ponta||g,p=player.pos,y=chao(p.x,p.z);this.ponta=g;let foi=false;for(let i=0;i<3&&!foi;i++)for(let j=1;j<=4;j++){const q=A[i].clone().lerp(g[i],j/4);if(H(q.x-p.x,q.z-p.z)<.44&&q.y>y+.05&&q.y<y+1.95){foi=true;break;}}
       if(!foi||player.rollT>0)return;this.feito.b=1;const r=fere(pct,o,-this.ax,-this.az,this);if(r==='aparou')this.quebra();else if(r==='feriu'&&duelo===this)perdeu();if(this.i===2&&!duelo&&est==='luta'&&!player.dead&&player.hp<player.maxHp*.14)captura();}

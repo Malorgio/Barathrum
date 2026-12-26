@@ -160,9 +160,9 @@
     b[0].rotation.x=w*.12;R.gt-=dt;if(R.gt<0){R.gt=.6+Math.random()*2.5;R.lk=(Math.random()-.5)*2;R.gr=Math.random()<.4?1:0;}
     R.ly=(R.ly||0)+((1-w)*(R.lk||0)-(R.ly||0))*(1-Math.exp(-dt*14));R.graze+=((1-w)*(o.bica?1:R.gr||0)-R.graze)*(1-Math.exp(-dt*12));b[1].rotation.x=R.graze*1.1*(.8+.2*Math.sign(Math.sin(t*8+R.seed)));b[2].rotation.y=R.ly;}
   /* bichos da vila: mesmo cérebro, corpo novo (o antigo aponta para +x) */
-  const adopt=V8.adopt=a=>{for(const c of[...a.g.children])a.g.remove(c);const R=V8.beast(a.kind,{tone:a.tone||0});const s=0.92+Math.random()*0.18;R.g.scale.setScalar(s*(a.kind==='galinha'?1.15:1));R.g.rotation.y=Math.PI/2;a.g.add(R.g);const B={R,host:a.g,o:a};V8.beasts.push(B);a.B=B;return B;};
+  const adopt=V8.adopt=a=>{for(const c of[...a.g.children])a.g.remove(c);const R=V8.beast(a.kind,{tone:a.tone||0});const s=0.92+Math.random()*0.18;R.g.scale.setScalar(s*V8.REGUA*(a.kind==='galinha'?1.15:1));R.g.rotation.y=Math.PI/2;a.g.add(R.g);const B={R,host:a.g,o:a};V8.beasts.push(B);a.B=B;return B;};
   
-  let wn=0;const wear=V8.wear=(k,kind,tone)=>{for(const c of[...k.g.children])k.g.remove(c);k.g.scale.setScalar(1);const R=V8.beast(kind,{tone:tone??wn++%5});R.g.scale.setScalar(0.95+Math.random()*0.14);k.g.add(R.g);k.R=R;V8.beasts.push({R,host:k.g,k});return k;};
+  let wn=0;const wear=V8.wear=(k,kind,tone)=>{for(const c of[...k.g.children])k.g.remove(c);k.g.scale.setScalar(1);const R=V8.beast(kind,{tone:tone??wn++%5});R.g.scale.setScalar((0.95+Math.random()*0.14)*V8.REGUA);k.g.add(R.g);k.R=R;V8.beasts.push({R,host:k.g,k});return k;};
   const _mk=makeAnimalRig;makeAnimalRig=function(kind){return wear(_mk(['cervo','coelho','javali','lobo'].includes(kind)?kind:'lobo'),kind);};
   for(const e of enemies)if(e.animal&&e.k)wear(e.k,e.animal);
   V8.tickBeasts=function(dt){const px=player.pos.x,pz=player.pos.z;
