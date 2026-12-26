@@ -1,6 +1,6 @@
 # Recriação total
 
-Pedido de Felipe, 22/12/2026. **Fase 1 escrita em 26/12: [RECRIACAO-FASE1.md](RECRIACAO-FASE1.md), à espera do sim de Felipe. Onde este resumo briga com ela, vale ela: as missões, a prata e o nível por experiência caíram em 25/12.** Este é o resumo; o texto completo é particular e fica com Felipe, em `PEDIDO-RECRIACAO-TOTAL.md`. Quem for executar deve pedir esse arquivo a ele antes da fase 1. Os finais da história não estão aqui, porque o repositório é público.
+Pedido de Felipe, 22/12/2026. **Abandonada por ordem de Felipe em 26/12, para rever no futuro. Não retomar sem ordem.** O rascunho da fase 1, não aprovado, fica guardado em [RECRIACAO-FASE1.md](RECRIACAO-FASE1.md). Este é o resumo; o texto completo é particular e fica com Felipe, em `PEDIDO-RECRIACAO-TOTAL.md`. Quem for executar deve pedir esse arquivo a ele antes da fase 1. Os finais da história não estão aqui, porque o repositório é público.
 
 ## O que sai
 
@@ -27,7 +27,7 @@ Pedido de Felipe, 22/12/2026. **Fase 1 escrita em 26/12: [RECRIACAO-FASE1.md](RE
 
 ## Fases
 
-- [ ] 1. Documento de recriação: escrito em 26/12, sem as 100 missões; falta o sim de Felipe
+- [ ] 1. Documento de recriação: rascunho de 26/12, não aprovado; frente abandonada por ora
 - [ ] 2. Corpos e animação, com prova em vídeo a 30 FPS no M1
 - [ ] 3. Sistema jogável: atributos, perícias, classes, talentos, sobrevivência, perturbação e HUD
 - [ ] 4. Bestiários, ecossistema marinho, pesca e coleta

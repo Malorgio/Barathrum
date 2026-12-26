@@ -1,6 +1,8 @@
 # Recriação total, fase 1: o documento
 
-26/12/2026. Só documento: **nada aqui está no jogo**, e nenhuma linha de código mudou. Espera o sim de Felipe. O resumo do pedido está em [RECRIACAO.md](RECRIACAO.md).
+> **Abandonado por ordem de Felipe, 26/12/2026.** Será revisto no futuro, só quando ele tocar no assunto. Nada daqui foi aprovado: não usar como regra, nome, número ou elenco. A prioridade é concluir a ilha e os NPCs.
+
+26/12/2026. Só documento: **nada aqui está no jogo**, e nenhuma linha de código mudou. O resumo do pedido está em [RECRIACAO.md](RECRIACAO.md).
 
 ## 1. O que vale
 
