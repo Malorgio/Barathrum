@@ -85,7 +85,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 ### D. Sandbox e sistemas
 - [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
 - [x] Lume como moeda única (25/12): conta, preços, falas, saque e cartaz; save novo e antigo voltam certos (`ferramentas/foto/nuvem/lume.json`). Ficam só os itens de coleção de prata
-- [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
+- [x] **Menu principal** (aprovado por Felipe em 26/12 e no jogo; falta testar com controle, ouvir os sons e a morte com vários personagens; notas em `previas/introducao/ROTEIRO.md`): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
 - [ ] **Som e trilha** (Felipe, 25/12, 23h30; pedido no repositório privado, `PEDIDO-25-12-SOM-E-TRILHA.md`). Causa do "8 bit" achada em `game-source.html`: 32 chamadas de `noiseBurst` (ruído filtrado) em golpe, aparo, bloqueio, esquiva, impacto de chefe, armadilha e trovão, mais goteira, grilo, latido, voz do povo e batida grave feitos por oscilador. Outras 3 em `88r`, `88f-acidente` e `88i-ferrugal-galeria`
@@ -161,7 +161,7 @@ Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata 
 - **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
 - **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
 
-**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h16, versão `a609239` da `main`; saves intactos).
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h45, versão `97e41df` da `main`; saves intactos).
 
 ## Como começar
 

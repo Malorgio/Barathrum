@@ -24,14 +24,14 @@ window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTi
   const cama=()=>{if(camas.length||!ac||!B.agua||!B.vento)return;for(const[k,v,x]of[['agua',.30,1.2],['vento',.16,3]]){const L=B[k].duration-x,um=t=>{const b=ac.createBufferSource(),g=ac.createGain();b.buffer=B[k];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+x);g.gain.setValueAtTime(v,t+L);g.gain.linearRampToValueAtTime(0,t+L+x);b.connect(g).connect(ar);b.start(t);return t+L;};let p=um(ac.currentTime+.02);camas.push(si(()=>{if(p<ac.currentTime)p=ac.currentTime+.02;if(p-ac.currentTime<3.2)p=um(p);},500));}};
   const cala=s=>{quer=null;if(!ac)return;if(fonte){ganho.gain.cancelScheduledValues(ac.currentTime);ganho.gain.setTargetAtTime(0,ac.currentTime,s);const f=fonte;fonte=null;st(()=>{try{f.stop();}catch(e){}},s*6000);}sopra(0,s);st(()=>{camas.forEach(ci);camas=[];},s*6000);};
   const bip=(k,v,{r=1,lp=0,d=0}={})=>{if(!ac||!B[k]||ac.state!=='running')return;const b=ac.createBufferSource(),e=ac.createGain();b.buffer=B[k];b.playbackRate.value=r*(.985+.03*Math.random());e.gain.value=v;let u=b;if(lp){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;b.connect(f);u=f;}u.connect(e).connect(ui);b.start();if(d){e.gain.setTargetAtTime(0,ac.currentTime+d,.05);b.stop(ac.currentTime+d+.4);}};
-  const UI={foco:()=>bip('pedra',.10,{r:.86,lp:2600,d:.09}),confirma:()=>bip('abafado',.42,{r:.92}),volta:()=>bip('tabua',.22,{r:.8,lp:1800}),fim:()=>bip('final',.75,{r:.86})};
+  const UI={foco:()=>bip('pedra',.10,{r:.86,lp:2600,d:.09}),/* pedra e ferro: o golpe de bigorna, abafado e curto, sobre a pedra */confirma:()=>{bip('ferro',.16,{r:.66,lp:2100,d:.34});bip('pedra',.12,{r:.7,lp:1800,d:.12});},volta:()=>bip('tabua',.22,{r:.8,lp:1800}),fim:()=>bip('final',.75,{r:.86})};
   const acorda=()=>{if(ac&&ac.state==='suspended'&&!document.hidden)ac.resume().then(()=>{if(!quer)return;const[de,,t0]=quer;toca(E==='intro'?intro.currentTime:de+(performance.now()-t0)/1000%T.ambiente,.6);if(E==='lago'||intro.currentTime>T.agua){cama();sopra(1,1);}}).catch(()=>{});};
 
-  /* ---- a passagem: a sombra entra pelas fendas da rocha ---- */
-  const po=$('#cgPedra'),pg=po.getContext('2d'),PI=pg.createImageData(384,240);let rocha=null,sombra=0;
-  const talha=()=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=384;c.height=240;const g=c.getContext('2d',{willReadFrequently:true});g.filter='blur(.6px)';g.drawImage(i,0,0,i.width,i.height*.625,0,0,384,240);const d=g.getImageData(0,0,384,240).data,h=[];for(let k=0;k<d.length;k+=4)h.push(d[k]*.3+d[k+1]*.59+d[k+2]*.11);const o=[...h].sort((a,b)=>a-b),a=o[o.length*.03|0],z=o[o.length*.97|0];rocha=Float32Array.from(h,v=>Math.min(1,Math.max(0,(v-a)/(z-a))));};i.src='data:image/jpeg;base64,'+W.__INTRO.rocha;delete W.__INTRO.rocha;};
-  const pinta=k=>{sombra=k;const d=PI.data;for(let i=0;i<92160;i++)d[i*4+3]=255*Math.min(1,Math.max(0,(k*1.55-(rocha?rocha[i]:.5))/.55));pg.putImageData(PI,0,0);po.style.visibility=k>0?'visible':'hidden';};
-  const pedra=(para,ms)=>new Promise(f=>{const de=sombra,t0=performance.now();let foi=false;const fim=()=>{if(!foi){foi=true;pinta(para);f();}};st(fim,ms+1500);/* janela escondida: o quadro não vem */(function q(){if(foi)return;const x=Math.min(1,(performance.now()-t0)/ms);pinta(de+(para-de)*(x*x*(3-2*x)));x<1?raf(q):fim();})();});
+  /* ---- a passagem: a névoa do lago sobe da água e fecha; depois abre sobre o que vem ---- */
+  const po=$('#cgPedra'),pg=po.getContext('2d'),NW=192,NH=120,PI=pg.createImageData(NW,NH);let ruido=null,cheia=0;
+  const sopro=()=>{const L=256,o=new Float32Array(L*L);let am=.5;for(let c=4;c<=64;c*=2){const g=Float32Array.from({length:c*c},Math.random);for(let y=0;y<L;y++)for(let x=0;x<L;x++){let u=x/L*c,v=y/L*c;const i=u|0,j=v|0;u-=i;v-=j;u*=u*(3-2*u);v*=v*(3-2*v);const a=j*c,b=(j+1)%c*c,k=(i+1)%c;o[y*L+x]+=am*((g[a+i]*(1-u)+g[a+k]*u)*(1-v)+(g[b+i]*(1-u)+g[b+k]*u)*v);}am*=.5;}ruido=o;};
+  const pinta=(k,t)=>{cheia=k;if(!ruido)sopro();const d=PI.data,a=t*5|0,b=t*8|0;for(let y=0;y<NH;y++){const base=.26*(1-y/NH);for(let x=0;x<NW;x++){const i=(y*NW+x)*4,v=ruido[(y*2+a&255)*256+(x+b&255)]*.62+ruido[(y&255)*256+(x*2-b+512&255)]*.38,q=Math.min(1,Math.max(0,(k*1.75-v*.9-base)/.55)),c=.80+v*.34;d[i]=118*c;d[i+1]=128*c;d[i+2]=133*c;d[i+3]=255*q*q*(3-2*q);}}pg.putImageData(PI,0,0);po.style.visibility=k>0?'visible':'hidden';};
+  let vento_=0;const nevoa=(para,ms)=>new Promise(f=>{const de=cheia,t0=performance.now(),eu=++vento_;let foi=false;const fim=()=>{if(!foi){foi=true;f();if(!para)pinta(0,0);}};st(fim,ms+1500);/* janela escondida: o quadro não vem */(function q(){if(eu!==vento_)return;const n=performance.now(),x=Math.min(1,(n-t0)/ms);pinta(de+(para-de)*(x*x*(3-2*x)),n/1000);if(x>=1)fim();/* fechada, ela continua andando até abrir */if(x<1||para)raf(q);})();});
 
   /* ---- a sequência ---- */
   const pronto=v=>new Promise(r=>v.readyState>=3?r():(v.addEventListener('canplay',r,{once:true}),v.addEventListener('error',r,{once:true}),st(r,6000)));
@@ -50,13 +50,13 @@ window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTi
   async function comeca(){if(teste){E='fora';cg.classList.add('lago');libera();return;}
     liga();const vai=!parado&&nav!=='reload'&&intro.canPlayType('video/mp4');
     if(!vai)cg.classList.add('corta','lago');/* a foto do lago já na tela enquanto o som abre */
-    try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});talha();const l=LOGO.abre();if(ac)await abre(['musica','pedra','abafado','final','tabua','agua','vento']);await l;}catch(e){erro=e.message;console.warn('introdução: '+e.message);}
+    try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});const l=LOGO.abre();if(ac)await abre(['musica','pedra','ferro','final','tabua','agua','vento']);await l;}catch(e){erro=e.message;console.warn('introdução: '+e.message);}
     if(E==='fora'||E==='saindo')return;if(!vai||erro==='vídeo'){direto();return;}
     await pronto(intro);if(E!=='preto')return;try{await intro.play();}catch(e){erro='vídeo: '+e.message;direto();return;}
     E='intro';nasce=performance.now()|0;cg.classList.add('toca');toca(intro.currentTime,0);anda();}
-  /* começar o jogo: a música cala, um tambor fecha e a pedra cobre. Quem chamou troca a cena por trás e chama chega() */
-  async function sai(){if(E==='saindo'||E==='fora')return;E='saindo';poe(CH,'1');UI.fim();cala(.45);await pedra(1,1400);intro.pause();lago.pause();E='fora';}
-  const chega=()=>pedra(0,1600).then(()=>po.remove());
+  /* começar o jogo: a música cala, um tambor fecha e a névoa cobre. Quem chamou troca a cena por trás e chama chega() */
+  async function sai(){if(E==='saindo'||E==='fora')return;E='saindo';poe(CH,'1');UI.fim();cala(.45);await nevoa(1,1500);intro.pause();lago.pause();E='fora';}
+  const chega=()=>nevoa(0,1700).then(()=>po.remove());
   document.addEventListener('visibilitychange',()=>{if(teste||E==='fora'||E==='saindo')return;if(document.hidden){if(ac)ac.suspend();if(E==='intro')intro.pause();}else{if(ac)ac.resume();if(E==='intro')intro.play().catch(()=>{});}logo();});
   for(const t of['pointerdown','keydown'])W.addEventListener(t,acorda,true);
   const I={dados:'',T,ui:UI,comeca,sai,chega,avisa:f=>menu?f():avisos.push(f),
