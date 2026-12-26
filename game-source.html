@@ -2344,7 +2344,7 @@ const DWARF_LINES=[
   'Armadura pesada, passo lento, vivo no fim. Escolhe.',
   'O Bispo não pagou a última encomenda. Os juros eu já nem conto.'];
 function makeDwarf(x,z,o={}){
-  const v=makeVillager(x,z,{...o,named:true,tool:'martelo',dmg:16,dwarf:true,
+  const v=makeVillager(x,z,{...o,named:true,tool:'martelo',dmg:16,/* gente larga de forja: aqui não há anões */
     beardColor:o.beard??0x8a4a26,apron:true,
     apronMat:new THREE.MeshStandardMaterial({color:0x4a3220,map:texCloth,roughness:1})});
   v.isDwarf=true;v.talkId=o.talkId||'ferreiro';
@@ -2476,7 +2476,7 @@ function openDialogueTree(id){
   dlgOpen=true;
   const box=document.getElementById('dlgTree');
   const names={benzedeira:'A Benzedeira',sineiro:'O Sineiro',velho:'O Velho do Poço',
-    borin:'Borin, o Ferreiro',druida:'A Druida do Círculo Ancestral',ferreiro:'Ferreiro anão'};
+    borin:'Borin, o Ferreiro',druida:'A Druida do Círculo Ancestral',ferreiro:'Ferreiro'};
   const show=nodeId=>{
     const node=tree.nodes[nodeId];if(!node){closeDialogueTree();return;}
     if(node.effect&&!node._done){node._done=true;node.effect();}
@@ -3969,7 +3969,7 @@ function renderEquip(){
   }
   if(nearForge){
     html+='<h3>Forja de Borin — reparar, melhorar, comprar</h3>';
-    html+='<button class="eqBtn" data-repair="'+(0.6*weatherPriceMul())+'">Reparar tudo (preço de anão) — '+Math.ceil(repairCost()*0.6*weatherPriceMul())+' Lume</button>';
+    html+='<button class="eqBtn" data-repair="'+(0.6*weatherPriceMul())+'">Reparar tudo (preço de amigo) — '+Math.ceil(repairCost()*0.6*weatherPriceMul())+' Lume</button>';
     html+='<button class="eqBtn" data-shop="arrows">Comprar 10 flechas — '+Math.ceil(120*weatherPriceMul())+' Lume</button>';
     html+='<button class="eqBtn" data-shop="bolts">Comprar 8 virotes — '+Math.ceil(160*weatherPriceMul())+' Lume</button>';
     html+='<button class="eqBtn" data-shop="bandage">Comprar curativo — '+Math.ceil(90*weatherPriceMul())+' Lume</button>';
@@ -5232,7 +5232,7 @@ renderEquip=function(){
   }
   if(nearForge){
     html+='<h3>Forja de Borin</h3>';
-    html+='<button class="eqBtn" data-repair="'+(0.6*weatherPriceMul())+'">Reparar tudo (preço de anão) — '+Math.ceil(repairCost()*0.6*weatherPriceMul())+' Lume</button>';
+    html+='<button class="eqBtn" data-repair="'+(0.6*weatherPriceMul())+'">Reparar tudo (preço de amigo) — '+Math.ceil(repairCost()*0.6*weatherPriceMul())+' Lume</button>';
     html+='<button class="eqBtn" data-shop="arrows">Comprar 10 flechas — '+Math.ceil(120*weatherPriceMul())+' Lume</button>';
     html+='<button class="eqBtn" data-shop="bolts">Comprar 8 virotes — '+Math.ceil(160*weatherPriceMul())+' Lume</button>';
     html+='<button class="eqBtn" data-shop="bandage">Comprar curativo — '+Math.ceil(90*weatherPriceMul())+' Lume</button>';
@@ -5986,7 +5986,7 @@ const LORE={
   vela:{t:'Casa apagada é casa entregue',x:'O que está fora conta as luzes. Por isso toda janela tem vela, toda noite, mesmo quando falta cera e sobra medo.'},
   bispo:{t:'O Bispo Oco',x:'A catedral foi sitiada numa noite de vento e nunca mais abriu por dentro. Dizem que o Bispo ainda está no altar, esperando uma congregação que fugiu há cem anos.'},
   dragao:{t:'Orbelkampaxis, o Avarento',x:'O dragão juntou ouro, sinos fundidos e o que a vila perdeu. Ele aceita tributo uma vez. Tocar no monte sem pagar é outra história.'},
-  anoes:{t:'Os anões da forja',x:'Vieram pela mina, ficaram pela névoa. Anão não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra.'},
+  anoes:{t:'Os da forja',x:'Vieram pela mina, ficaram pela névoa. Ferreiro não abandona forja acesa — e a vila, coitada, precisa de quem conserte o que o medo quebra.'},
   circulo:{t:'Círculo Ancestral',x:'O círculo de pedras é mais velho que a vila e que a névoa. A druida fala com a pedra. De dia, oferenda e rota. De noite, não é lugar de gente.'},
   mina:{t:'As batidas da mina',x:'Os mineiros abandonaram a mina depois que algo bateu de volta, de dentro da pedra, no mesmo ritmo. O Capataz Cego ainda conta os turnos lá embaixo.'},
   moleiro:{t:'O moleiro que calou',x:'Ele foi um dos primeiros a tentar sair. Voltou sem nada e nunca mais falou. A família põe um prato a mais na mesa, por costume ou por medo.'},
@@ -7235,7 +7235,7 @@ function rotateSmithStock(announce){
       ({comum:1,incomum:1.6,raro:2.6,epico:4.5,lendario:8}[rar]||1)*weatherPriceMul())});
   }
   smith.nextDay=gameDay+2;
-  if(announce)flashPrompt('Os anões forjaram coisa nova. Estoque renovado na forja.');
+  if(announce)flashPrompt('A forja tem coisa nova. Estoque renovado.');
 }
 rotateSmithStock(false);
 addInteract('vila',25,-6,4,'Estoque dos anões ferreiros',()=>{
@@ -7727,11 +7727,11 @@ const CQ_DEFS={
     need:()=>player.goods.minerio>=3,take:()=>player.goods.minerio-=3,
     obj:'Leve 3 minérios a Borin.',
     choices:[['Cobrar 150 Lume',()=>cqReward(150,0,'Minério bom. Ele bate o martelo duas vezes: aprovado.')],
-             ['Reparo completo grátis',()=>{repairAll(0);cqReward(0,4,'Aço de volta ao fio, sem cobrar Lume. Anão lembra de quem ajuda.');}]]},
+             ['Reparo completo grátis',()=>{repairAll(0);cqReward(0,4,'Aço de volta ao fio, sem cobrar Lume. Ferreiro lembra de quem ajuda.');}]]},
    {ask:'Gema bruta. Uma. Vou cravar no cabo do martelo que o Dwalin ganha no dia em que bater certo.',
     need:()=>player.goods.gema>=1,take:()=>player.goods.gema-=1,
     obj:'Leve 1 gema bruta a Borin.',
-    choices:[['Vender por 260 Lume',()=>cqReward(260,0,'Ele segura a gema contra a luz da forja. Sorri. Anão sorrindo é evento.')],
+    choices:[['Vender por 260 Lume',()=>cqReward(260,0,'Ele segura a gema contra a luz da forja. Sorri. Ferreiro sorrindo é evento.')],
              ['Dar de presente',()=>cqReward(60,8,'\"Presente? De estranho?\" Ele aceita. A forja inteira fica sabendo.')]]}]}
 };
 function cqTalk(id){
