@@ -116,7 +116,7 @@ Ordem de agora, palavras dele (26/12): "foquem em concluiro a ilha e npcs". A an
 
 ### F. Cidades e ilha
 - [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
-- [ ] Interiores e noite de Ukhumar: **seis casas de pátio no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: **no jogo desde 26/12**, com o sim de Felipe; na branch, sem ordem ainda para a main ([ficha](../previas/derradeira/fase4/quarto/LEIA.md))
+- [ ] Interiores e noite de Ukhumar: **seis casas de pátio no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: **no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/derradeira/fase4/quarto/LEIA.md))
 - [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
 - [ ] Arredores de Aldermere, Ferrugal e Salmoura no jogo; de Derradeira e Hrafnvik em prévia
 - [ ] Europa esquecida: gente nos dez lugares e prévia dos outros 33
