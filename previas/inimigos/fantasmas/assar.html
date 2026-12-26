@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>Assar os fantasmas</title><base href="../../ferrugal/trecho/">
+<!-- Monta Memória, Eco e Remorso, simplifica em duas versões (perto e longe) e manda para ferramentas/assados/fantasmas-jogo/. ?so=0|1|2 faz um só; ?so=lugar faz as peças de cada lugar.
+     O véu, a saia e o hábito são pano vivo: nascem no jogo. Depois: python3 ferramentas/fantasmas.py e python3 build.py. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const {THREE,carrega,T}=await import('/previas/ferrugal/trecho/kit.js');const F=await import('/previas/inimigos/fantasmas/corpo.js'),{simplifica,empacota}=await import('/previas/chefes/simples.js');
+const so=new URLSearchParams(location.search).get('so')||'0',q=+so||0,t0=performance.now(),manda=(n,b)=>fetch('/assado/fantasmas-jogo/'+n,{method:'POST',body:b}).then(r=>{if(!r.ok)throw Error(n+' '+r.status);});
+const PERTO=13000,LONGE=3200,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);};
+/* rosto e mãos guardam forma */const peso=(x,y,z)=>1+4*ss(1.50,1.58,y)*ss(-.02,.05,z)+1.5*ss(.42,.50,Math.abs(x));
+const FOTO=new Set(['npele','nolho']),FITA=new Set();
+const corta=(b,alvo,o,m)=>{const n=b.P.length/3,S=new Float64Array(n*4),E=b.E;for(let i=0;i<n;i++)S[i*4]=i;
+  const lim=FOTO.has(m)?(u,v)=>{const d=Math.hypot(E[u*4]-E[v*4],E[u*4+1]-E[v*4+1]);return d>.06?.02:0;}:FITA.has(m)?(u,v)=>2e-5*((E[u*4]-E[v*4])**2+.2*(E[u*4+1]-E[v*4+1])**2):()=>0;
+  const r=simplifica({...b,S},alvo,{...o,extra:lim}),k=r.P.length/3,q={...r,S:[],E:[]};for(let i=0;i<k;i++){const j=r.S[i*4];for(let c=0;c<4;c++){q.S.push(b.S[j*4+c]);q.E.push(E[j*4+c]);}}return q;};
+/* fica só o que os triângulos usam */
+const enxuga=(b,I)=>{const id=new Map(),q={P:[],N:[],S:[],W:[],C:[],E:[],I:[]};for(const i of I){let j=id.get(i);if(j===undefined){j=id.size;id.set(i,j);for(const[k,n]of[['P',3],['N',3],['S',4],['W',4],['C',4],['E',4]])for(let c=0;c<n;c++)q[k].push(b[k][i*n+c]);}q.I.push(j);}return q;};
+if(so==='lugar'){const{Obra,semente}=await import('/previas/ferrugal/trecho/kit.js'),{PECAS}=await import('/previas/inimigos/fantasmas/pecas.js');semente(47);const A=[];PECAS.forEach((f,l)=>{const o=new Obra(1),g=new THREE.Group();o.nv=0;o.mo=.6;f(o);o.fecha(g);for(const m of g.children){const a=m.geometry.attributes,n=a.position.count,C=new Float32Array(n*4),z=new Uint8Array(n*4),w=new Float32Array(n*4),N=new Float32Array(n*3);for(let i=0;i<n;i++){C.set([a.aA?a.aA.getX(i)*2:1,.95,0,1],i*4);w[i*4]=1;}for(let i=0;i<n*3;i++)N[i]=a.normal.array[i]/127;A.push({m:m.userData.mat,l,b:{P:a.position.array,N,S:z,W:w,C,I:m.geometry.index.array}});}});const c=await empacota(A);await manda('pecas.bin',c);window.R={tri:A.map(q=>[q.m,q.l,q.b.I.length/3]),kb:c.size>>10};window.pronto=1;}
+else{const R=window.R={};await carrega();const X=new THREE.Texture(),TX={...T,gente:X};for(const n of['couro','feltro','canhamo','linho','pedra'])for(const c of'cn')TX[n+'-'+c]??=X;F.texturas(TX);
+const K=F.fantasma(TX,F.solidos(TX),q,(await F.carregaCorpos())[q]),B={};for(const m of K.malhas){const n=m.name,a=m.geometry.attributes,g=B[n]||(B[n]={P:[],N:[],S:[],W:[],C:[],E:[],I:[]}),i0=g.P.length/3;for(const[k,v]of[['P',a.position],['N',a.normal],['S',a.skinIndex],['W',a.skinWeight],['C',a.aC],['E',a.aE]])for(const x of v.array)g[k].push(x);for(const j of m.geometry.index.array)g.I.push(j+i0);}
+/* o que ele guarda sai da mão: simplifica à parte */
+const FAM=K.nomes.map(n=>n==='obj'?n:'');
+const donoDe=(b,i)=>{let r='',w=.3;for(let c=0;c<4;c++)if(b.W[i*4+c]>w){w=b.W[i*4+c];r=FAM[b.S[i*4+c]];}return r;};
+const mistura=b=>{let k=0;for(let i=0;i<b.I.length;i+=3){const a=donoDe(b,b.I[i]);if(a!==donoDe(b,b.I[i+1])||a!==donoDe(b,b.I[i+2]))k++;}return k;};
+const porPeca=(b,alvo,o,m)=>{const G={};for(let i=0;i<b.I.length;i+=3)(G[donoDe(b,b.I[i])]??=[]).push(b.I[i],b.I[i+1],b.I[i+2]);const q={P:[],N:[],S:[],W:[],C:[],E:[],I:[]};for(const d in G){const r=corta(enxuga(b,G[d]),Math.max(12,Math.round(alvo*G[d].length/b.I.length)),o,m),i0=q.P.length/3;for(const k of'PNSWCE')for(const x of r[k])q[k].push(x);for(const j of r.I)q.I.push(j+i0);}return q;};
+const N=Object.fromEntries(Object.entries(B).map(([n,b])=>[n,b.I.length/3])),f=Object.fromEntries(Object.entries(N).map(([n,t])=>[n,t**.68])),s=Object.values(f).reduce((a,b)=>a+b,0),L=[],tri={};
+for(const n in B){const p=porPeca(B[n],Math.max(160,PERTO*f[n]/s),{peso,ang:.12},n),l=porPeca(p,Math.max(40,LONGE*f[n]/s),{peso,ang:.02,borda:0},n);L.push({m:n,l:0,b:p},{m:n,l:1,b:l});tri[n]=[N[n],p.I.length/3,l.I.length/3];}
+const c=await empacota(L);await manda(`corpo-${q}.bin`,c);let V=0;for(const l of L)V+=l.b.P.length/3;const E=new Int16Array(V*4);let v=0;for(const{b}of L)for(let j=0;j<b.P.length/3;j++,v++)for(let k=0;k<4;k++)E[k*V+v]=Math.round(Math.max(-1,Math.min(1,b.E[j*4+k]/3))*32767);
+const e=await new Response(new Blob([E]).stream().pipeThrough(new CompressionStream('gzip'))).blob();await manda(`borda-${q}.bin`,e);
+R.ossos=K.nomes.length;R.mistura=L.map(l=>[l.m,l.l,mistura(l.b)]).filter(q=>q[2]);R.tri={...tri,total:[0,1,2].map(k=>Object.values(tri).reduce((a,t)=>a+t[k],0))};R.kb=[c.size>>10,e.size>>10];R.ms=performance.now()-t0|0;window.pronto=1;}
+</script>
