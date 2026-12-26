@@ -49,7 +49,22 @@ Proposta de 26/12, esperando Felipe. Todas nascem no nível 1 com **80 pontos**,
 | Druida | 12 | 12 | 8 | 9 | 13 | 13 | 6 | 7 |
 | Bruxo | 8 | 9 | 7 | 10 | 11 | 16 | 7 | 12 |
 | Bardo | 9 | 10 | 7 | 12 | 10 | 10 | 15 | 7 |
-| Enjeitado | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+
+### Pacote inicial
+
+Só peça comum ou incomum: nenhuma rara com nome.
+
+| Classe | Começa com |
+|---|---|
+| Cavaleiro | Gládio, Redondo, Camisa de malha, Óleo de arma, Curativo ×2, Pão ×2 |
+| Guerreiro | Machadinha, Broquel, Gibão de couro, Pedra de amolar, Curativo ×3, Carne seca ×2 |
+| Caçador | Arco curto, Flechas ×20, Gibão de couro, Capuz de lã, Armadilha, Carne seca ×3 |
+| Ladrão | Punhal de caça, Colete de corda, Capa encerada, Corda, Vela de sebo ×3, Lume ×30 |
+| Penitente | Clava, Tampa de barril, Gambeson, Vela de cera ×3, Curativo ×2, Pão ×1 |
+| Coveiro | Pá de coveiro, Trapos, Luvas de couro, Lamparina, Corda, Pão ×2 |
+| Druida | Bordão, Manto de pele, Bolsa de ervas, Ervas ×4, Mel em favo ×2, Água ×2 |
+| Bruxo | Misericórdia, Véu, Capa de névoa, Antídoto ×2, Curativo com mel ×3, Ervas ×3 |
+| Bardo | Seax, Capa de lã, Alaúde, Vinho ×2, Pão ×2, Lume ×60 |
 
 Guerreiro, Ladrão, Bardo, Bruxo e Druida já existem no jogo com esses nomes, e há falas que dependem deles.
 
