@@ -1,0 +1,3 @@
+/* fotos de couro e pano que as prévias dividem */
+export const tecidos=async(THREE,T)=>{const L=new THREE.TextureLoader(),TX={...T},R='/previas/',um=async(n,u,c)=>{const x=await L.loadAsync(u);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=8;x.colorSpace=c?THREE.SRGBColorSpace:THREE.NoColorSpace;TX[n]=x;};
+  await Promise.all([...['couro','feltro','canhamo'].map(a=>[a,R+'chefes/tex/'+a]),...['linho','espinha'].map(a=>[a,R+'roupas/tex/t-'+a])].flatMap(([a,u])=>['c','n'].map(b=>um(a+'-'+b,u+'-'+b+'.jpg',b==='c'))).concat(um('gente','/assets/gente/pele-homem.jpg',1)));TX.gente.wrapS=TX.gente.wrapT=THREE.ClampToEdgeWrapping;return TX;};

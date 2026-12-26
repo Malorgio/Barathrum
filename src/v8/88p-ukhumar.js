@@ -439,7 +439,7 @@ const monta=async()=>{ren=renderer;cam=camera;
   K.monta=async()=>{if(fase)return K.pronta;fase=1;K.pronta=(async()=>{const t0=performance.now(),_=0;ATIVO=await __pacote('ukhumar');
       const q=await obra();ATIVO=null;
       raiz.traverse(o=>{o.userData.keep=true;if(o.material)o.material.userData.v8a=true;});
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}
+      K.aqueceMs=await V8.aquece(raiz);
       raiz.visible=true;O=K.kit=q;/* os arredores (88p2) usam os mesmos materiais e plantas */K.dados=q.dados;K.fogos=q.FOGOS.map(f=>f.map(v=>+v.toFixed(2)));K.ms=performance.now()-t0;V8.ukhObraPronta=1;})().catch(e=>{console.error('Ukhumar',e);K.erro=String(e&&e.stack||e);});return K.pronta;};
   /* ================= PRESENTE ANTES DE PREÇO ================= */
   const {LUG}=K,em=(n,r,f,o)=>{const[x,z]=mundo(LUG[n][0],LUG[n][1]);f(x,z,r,o);};

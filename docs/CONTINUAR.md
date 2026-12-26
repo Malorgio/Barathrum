@@ -34,9 +34,77 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 - **Congelamento de Ferrugal e Aurelia** (`fb54404`): o quadro em que a cidade aparece caiu de 638 para até 143 ms em Aurelia e de 1567 para cerca de 300 em Ferrugal, em uma ou duas medidas. Na versão junta, em 25/12, as duas aparecem inteiras e sem erro (`ferramentas/foto/cidades/pronta.json`); as fotos de antes e depois batem, segundo a conversa do conserto. Entrando direto por `?cena=`, a cidade leva uns 18 s para surgir; em viagem, a tela de passagem cobre.
 - **Lagoa nova:** em montagem, só com `?lagoa=nova`. Desligada no jogo normal até Felipe ver.
 - **Escala dos inimigos** (25/12, tamanho aprovado por Felipe): medido no jogo em 25/12, o protagonista tem 2,05 m no topo da cabeça. Todo inimigo da prévia (corpo de 1,78 m) é multiplicado por `V8.REGUA`=1,15, um número só, em `src/v8/00b-regua.js`: corpo, arma, passada, raio e distâncias de decisão. Gundar fica fora (6,47 m). Fotos em `previas/inimigos/fotos/escala-*`. Névoa na luta: 52 a 56 FPS de dia (uma leitura de 24,7, com um tranco de 1,2 s) e 43 a 58 à noite, 1280x720.
-- **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele. Prévia de **O que Anda na Névoa** feita em 25/12, em `previas/inimigos/nevoa/`: prévia aprovada por Felipe em 25/12; luta aprovada e ligada no jogo normal em 25/12, com o sim dele, numa baixada a 970 m de Aldermere (-600, -760). Prévia do **Cavalo** (quatro tipos, 16 movimentos) feita em 25/12, em `previas/inimigos/cavalo/`, aprovada por Felipe em 25/12; montaria ligada no jogo normal em 25/12, com o sim dele (abrigo a 640 m da vila, na estrada de Ukhumar). **Esqueletos** (guarda, aldeão, cavaleiro e monge) feitos e ligados em 25/12, no cemitério da estrada de Derradeira (-1394, 24): desmontam e remontam uma vez (`previas/inimigos/esqueletos/LEIA.md`); `V8.esqueletos.acorda(x,z,yaw,tipo)` ergue um deles numa cova longe dali. **Matilha Pestilenta** (-1883, 127) e **Bocas de fogo** (1909, -1023) feitas e ligadas em 25/12 (`previas/inimigos/caes/LEIA.md`). **Urso Faminto** (-3936, -34) e **Javali atroz** (-4200, 420) feitos e ligados em 25/12 (`previas/inimigos/feras/LEIA.md`). Próximas criaturas: [CRIATURAS.md](CRIATURAS.md); Felipe autorizou levar cada uma à `main` depois dos testes.
+- **Inimigos** (`c46cf42`): Cavaleiro Errante, Vazios, Escudeiro e lanceiro e Caçador ativos; o Caçador passou no teste das lutas, sem FPS medido. Assassinos de Emboscada ligados em 25/12, com o sim de Felipe. Prévia dos **Mercenários** (três corpos) feita em 25/12, em `previas/inimigos/mercenarios/`, prévia e luta aprovadas por Felipe em 25/12; ligados no jogo normal, na estrada de Aurelia (1.800 m), com o sim dele. Prévia de **O que Anda na Névoa** feita em 25/12, em `previas/inimigos/nevoa/`: prévia aprovada por Felipe em 25/12; luta aprovada e ligada no jogo normal em 25/12, com o sim dele, numa baixada a 970 m de Aldermere (-600, -760). Prévia do **Cavalo** (quatro tipos, 16 movimentos) feita em 25/12, em `previas/inimigos/cavalo/`, aprovada por Felipe em 25/12; montaria ligada no jogo normal em 25/12, com o sim dele (abrigo a 640 m da vila, na estrada de Ukhumar). **Esqueletos** (guarda, aldeão, cavaleiro e monge) feitos e ligados em 25/12, no cemitério da estrada de Derradeira (-1394, 24): desmontam e remontam uma vez (`previas/inimigos/esqueletos/LEIA.md`); `V8.esqueletos.acorda(x,z,yaw,tipo)` ergue um deles numa cova longe dali. **Matilha Pestilenta** (-1883, 127) e **Bocas de fogo** (1909, -1023) feitas e ligadas em 25/12 (`previas/inimigos/caes/LEIA.md`). **Urso Faminto** (-3936, -34) e **Javali atroz** (-4200, 420) feitos e ligados em 25/12 (`previas/inimigos/feras/LEIA.md`). **Afogado de margem** (-3576, 604, só à noite) e **Enforcado de estrada** (-3550, -53) feitos e ligados em 25/12, com a mordida infecciosa do Vazio (`previas/inimigos/mortos/LEIA.md`). Próximas criaturas: [CRIATURAS.md](CRIATURAS.md); Felipe autorizou levar cada uma à `main` depois dos testes.
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
+
+## Lista de trabalho decidida por Felipe (25/12, 21h30; ideias novas somadas às 21h45): vale mais que as filas antigas
+
+**Direção definitiva: não haverá missões.** Barathrum é um sandbox de sobrevivência e soulslike. Só o começo do afogado ensina; depois o mapa está aberto. A história é implícita: item a item, cidade por cidade, encontro por encontro. Nada de missão principal ou secundária, objetivo narrado, marcador de tarefa ou recompensa por cumprir ordem. O pedido inteiro e as imagens estão no repositório privado (`PEDIDO-25-12-UNICO-EXIGENCIAS.md` e `PEDIDO-25-12-ULTIMAS-IDEIAS-SANDBOX.md`).
+
+Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e fluidez".
+
+**Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema. **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
+
+### A. Gráfico e fluidez (conversa principal)
+
+- [x] **Escala dos inimigos**: feita e na `main` (`540da25`, 25/12). Régua única de 1,15; Gundar só medido (6,47 m).
+- [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30
+  - **Primeira medida válida (25/12, 21h50, M1 na tomada, janela 1440×900, versão `cd837ca`, com outras conversas trabalhando no Mac).** Mediana em ms por quadro: gelo 31,1; capim 22,3; mata 20,6; cinza 22,6; areia 26,1; brejo 17,7; Santa Caução 21,0; noite 22,2; **Aldermere 34,8**; Aurelia 22,4; Ukhumar 23,0; Derradeira 19,9; **Salmoura (cais) 36,4**; Ferrugal 21,6; Hrafnvik 27,8; Nevoeiro 18,5.
+  - **Esses números são com a imagem reduzida.** O jogo baixa a resolução sozinho para segurar o ritmo e estava em 0,67 a 0,83 do normal (cerca de 960×600). Aliviar serve também para a imagem voltar a 1600×1000.
+  - Pior travada ao entrar, três cidades alternadas no M1, duas rodadas cada (25/12): sem fatias Salmoura 1,8 e 0,9 s, Ukhumar 0,5 e 0,7 s, Hrafnvik 0,2 e 0,2 s; com fatias de 7 ms Salmoura 3,2 e 3,0 s, Ukhumar 0,9 e 0,6 s, Hrafnvik 0,4 e 0,3 s. **As fatias saíram.** A versão com fatias também tinha as serras novas. Quase tudo acontece com a tela de carregamento aberta (`ferramentas/foto/fps/travadas-3.json`).
+  - Corte do que está atrás da câmera (contagem na nuvem, média de quatro vistas): Hrafnvik 3,31 → 2,67 milhões de triângulos; Salmoura (cais) 2,43 → 2,17. Nada some ao girar. **No M1 empatou:** câmera girando, duas rodadas alternadas, mediana em ms, `main` × versão nova: gelo 30,0 e 40,3 × 30,1 e 37,1; Hrafnvik 28,6 e 32,3 × 30,3 e 28,5, imagem em 0,67 a 0,71. Triângulo não é o que segura o ritmo ali. Com as serras antigas, Hrafnvik deu 31,3 e 28,3: as serras novas não são a causa. No gelo os piores 5% ficam em 76 a 108 ms: é o próximo alvo (`ferramentas/foto/fps/foco-2.json`).
+  - Contagem de desenho por peça: `ferramentas/foto/nuvem/peso-a.json` e `peso-b.json`. O passe de profundidade de Salmoura e Hrafnvik fica: já foi medido e ajuda.
+- [ ] **Próximo alvo: tranco ao chegar no gelo.** Girando a câmera no M1: ao chegar, 44 quadros acima de 40 ms, pior 139; 8 s depois, 2; 28 s depois, nenhum, a 17,6 ms (`fps/gelo-volta.json`). Não é o desenho do lugar, é a montagem. Dos 5,2 s somados nos 72 quadros lentos de 10 s, a mata gasta 0,13 s, toda a lógica do mundo 0,33 s e a chamada de desenho 1,8 s; os outros 3 s ficam fora das duas. **Medido na placa** (`fps/gelo-placa.json`, nove segundos): ao chegar sobem **220 MB de malha nova**, contra nenhum quatro segundos depois, e aí não há mais quadro acima de 40 ms. As chamadas voltam na hora (2 ms), foto e material somam 0,18 s; o resto é espera sem conta em JavaScript, provavelmente a placa recebendo a malha (falta provar trocando a carga). Próximo passo: ver quem manda os 220 MB (chão da ilha, ou `InstancedMesh` da mata e das miudezas criadas com o teto cheio), mandar só o que se usa ou subir atrás da tela de carregamento, e medir de novo. Isso foi medido depois de um salto; falta medir andando. O mesmo teste serve para Salmoura (1 a 2 s ao entrar)
+- [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
+- [x] Noite, neve, chão e pedras (25/12, na `main`)
+- [x] Câmera: passa por cima da pedra do campo, para no toldo das barracas (`nuvem/ald.json`, `nuvem/solido.json`)
+- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, noroeste, oeste e sul: nada se atravessa
+- [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
+
+### B. Inimigos (conversa Inimigos)
+- [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
+- [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho
+- [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
+- [ ] Os outros onze lovecraftianos. O Décimo Segundo é encontro raro, sem trama
+- [ ] Cinco dragões. A chegada não usa mais sino
+- [ ] Os doze chefes antigos de `CHEFES.md`, cada um com prévia e o sim dele
+
+### C. Ideias novas de 25/12 (cada uma exige prova jogável)
+
+**Paladinos e nove reis podem ir à `main` depois dos testes, sem o sim para cada um** (Felipe, 25/12: "Pode levar todos"). Prévia e ficha continuam sendo feitas e mostradas. Os doze chefes antigos de `CHEFES.md` e a aprovação de Gundar seguem dependendo dele.
+
+- [ ] **Jura de vingança e os três paladinos:** Arthuria, o da Espada; Volfensang, o do Mangual; Eclesias, o Arqueiro. Matar aldeão ou inocente chama um deles: atravessa regiões, avisa por luz e som, luta como chefe, não negocia. Para com penitência, morte do jogador ou jura cumprida; matar de novo chama um mais forte. O que eles são nunca se explica em texto
+- [ ] **Tirar do jogo a regra de prisão** por matar inocente (depende da jura)
+- [ ] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam
+- [ ] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento
+- [ ] **Nove reis e seus mausoléus:** manto, coroa e drake. Chefe raro; deixa drake, arma, armadura e manto com história. Inspiração, nunca cópia
+- [ ] **Drake de voo como montaria:** rara, com custo de sobrevivência e medo nas cidades
+- [ ] **Maldições:** o Penitente (morto-vivo) ou o Aceso (demônio), nunca os dois. Estágios mudam corpo e mundo; a cura custa nível, item único e penitência
+
+### D. Sandbox e sistemas
+- [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
+- [x] Lume como moeda única (25/12): conta, preços, falas, saque e cartaz; save novo e antigo voltam certos (`ferramentas/foto/nuvem/lume.json`). Ficam só os itens de coleção de prata
+- [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
+- [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
+- [ ] Natação, mergulho e fôlego
+- [ ] **Som e trilha** (Felipe, 25/12, 23h30; pedido no repositório privado, `PEDIDO-25-12-SOM-E-TRILHA.md`). Causa do "8 bit" achada em `game-source.html`: 32 chamadas de `noiseBurst` (ruído filtrado) em golpe, aparo, bloqueio, esquiva, impacto de chefe, armadilha e trovão, mais goteira, grilo, latido, voz do povo e batida grave feitos por oscilador. Outras 3 em `88r`, `88f-acidente` e `88i-ferrugal-galeria`
+  1. Trocar cada uma por gravação pela `V8.som` (`60-som.js`), com variação de tom e distância; já há 129 arquivos em `assets/sons` e o que faltar precisa do sim dele para baixar
+  2. Tema de abertura que entra baixo, embala, se desfaz e cede lugar ao som natural; não repete em laço
+  3. Trilha dramática que cresce quando o encontro começa e some depois; mais forte em chefe. Instrumentos gravados da VSCO 2 (CC0), os mesmos da abertura
+- [ ] Sons gravados, com o sim dele
+
+### E. Playtest
+- [ ] Os defeitos do playtest conferidos no app instalado
+- [ ] Câmera na chegada a Ferrugal e Derradeira; escudo solto do corpo; controle de verdade
+
+### F. Cidades e ilha
+- [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
+- [ ] Interiores e noite de Ukhumar; quarto da estalagem de Derradeira
+- [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
+- [ ] Arredores de Aldermere, Ferrugal e Salmoura no jogo; de Derradeira e Hrafnvik em prévia
+- [ ] Europa esquecida: gente nos dez lugares e prévia dos outros 33
+- [ ] Gente nas terras novas; lugar para a obra do navio; masmorras
 
 ## Direção nova de Felipe (25/12, 16h20): vale mais do que a ordem antiga abaixo
 
@@ -93,7 +161,7 @@ Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata 
 - **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
 - **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
 
-**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, fim da sessão).
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h45, versão `97e41df` da `main`; saves intactos).
 
 ## Como começar
 

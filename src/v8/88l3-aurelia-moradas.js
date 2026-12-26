@@ -139,7 +139,7 @@
     cama(-3.95,-1.62,{w:1.15,l:2.2,manta:0x4a4048,cor:.45});cortina(-3.2,3.05,-2.55,.42,2.9,H,rx,3,.05);cortina(-3.2,3.05,-.25,.4,2.9,H,rx,3,.05);pau('bronze',[-3.2,3.08,-2.78],[-3.2,3.08,.0],.014,1);
     /* o banquinho de menina e a tábua de contar, em cima da cama */prat(-3.95,1.75,-2.78,.7);em(-3.95,1.79,-2.63,.15,()=>{B('madeira',.3,.02,.2,0,.12,0,.9,{oc:false});for(const a of[-1,1])for(const b of[-1,1])pau('madeira',[a*.11,0,b*.07],[a*.1,.12,b*.06],.01,.8);});
     lareira(1.75,-2.78,0,{w:1.3,teto:3.4});luz(1.75,.78,-1.95,LARANJA,4.3,2.7,'fogo');cadeira(2.95,-1.6,-.9,.5,1.2);fofo('pano',.42,.09,.4,2.95,.5,-1.6,gasto(0x5a3a4a),{ry:-.9,oc:false});arca(4.25,-.4,-H,1.0,.5,{ferro:1});arca(-4.3,1.7,H,1.1,.42,{ferro:1});quadro(4.66,1.95,.0,.5,.4,-H,[.3,.22,.14]);},
-   le(ler){ler(-1.0,1.2,1.7,'Ver as pilhas de moeda','Quarenta pilhas de catorze. Uma tem treze. Ao lado dela, no pano, há um círculo limpo do tamanho de uma moeda, gasto de tanto procurar com o dedo.',{cond:()=>true});
+   le(ler){ler(-1.0,1.2,1.7,'Ver as pilhas na balança','Quarenta pilhas de catorze. Uma tem treze. Ao lado dela, no pano, há um círculo limpo do tamanho de uma moeda, gasto de tanto procurar com o dedo.',{cond:()=>true});
     ler(-1.2,-2.0,1.5,'Ver o prato em cima das gavetas','Moedas com marca de dente. Os dentes são sempre os mesmos, e as marcas mais velhas são pequenas: de leite.');
     ler(-3.6,-.3,1.4,'Ver o banquinho','Um banco de um palmo, numa prateleira alta, onde ninguém senta. Embaixo do assento, a faca, uma soma de criança. O resultado está certo. Alguém escreveu ao lado: “de novo”.');}});
 

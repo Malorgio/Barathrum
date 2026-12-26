@@ -9,7 +9,7 @@
   const L=V8.vazios={L:[],ok:0,ms:0,mortos:0,revistados:0};
 
   /* ================= GOLPES ================= de, até (s); dano em % da vida; o que toca; efeito */
-  const GOLPES={agarra:[.99,1.24,18,'maos',{prende:.9}],desce:[.86,1.02,16,'arma',{apara:1}],investe:[.76,1.36,12,'corpo',{joga:1}],cospe:[.76,.95,4,'jorro',{cega:3}],tornozelo:[.58,.74,6,'garra',{prende:.8}]};
+  const GOLPES={agarra:[.99,1.24,18,'maos',{prende:.9,morde:.35}],desce:[.86,1.02,16,'arma',{apara:1}],investe:[.76,1.36,12,'corpo',{joga:1}],cospe:[.76,.95,4,'jorro',{cega:3}],tornozelo:[.58,.74,6,'garra',{prende:.8,morde:.2}]};
   const MIRA={agarra:.86,desce:.72,investe:.56,cospe:.70,tornozelo:.45},VEL={andar:.80,vem:1.25};
   const RET=['bacia','peE','peD','maoD','maoE'],anda=(p,x,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[0]+=x;a[2]+=z;q[c]=a;}return q;};
   const mistura=(a,b,k)=>{const q={};for(const c in b)q[c]=a[c]?b[c].map((v,i)=>mix(a[c][i],v,k)):b[c];return q;};
@@ -77,8 +77,10 @@
       if(o.apara&&parryT>0&&frente){damagePlayer(1,{attackerName:NOME});this.som('metal',{v:.9,rate:1.0});this.quebra();return;}parryT=0;V8.danoDe&&V8.danoDe(e.pos.x,e.pos.z);let d=player.maxHp*pct/100;
       if(player.blocking&&player.st>0&&frente){player.st-=player.maxSt*(o.joga?.26:o.prende?.22:.14);this.som(tipo==='arma'?'metal':'queda',{v:.7,rate:.8});hitStopT=Math.max(hitStopT,.03);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;d*=.6;}else d*=tipo==='jorro'?.3:.18;emp={x:dx/q*(o.joga?2.6:1),z:dz/q*(o.joga?2.6:1),t:.3};const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true});player.blocking=b;return;}
       damagePlayer(d,{trueDmg:true});hitStopT=Math.max(hitStopT,.04);camShake=Math.max(camShake,.08+pct*.010);this.som(o.prende?'morde':'queda',{v:.6,rate:.85});
-      /* a mão que fecha segura o passo; o cuspe suja a vista */if(o.prende){player.hurtT=Math.max(player.hurtT,o.prende);emp={x:-dx/q*.5,z:-dz/q*.5,t:.3};}else if(o.joga){player.hurtT=Math.max(player.hurtT,.7);emp={x:dx/q*5,z:dz/q*5,t:.3};}else if(o.cega)cego=o.cega;}
+      /* a mão que fecha segura o passo; o cuspe suja a vista */if(o.prende){player.hurtT=Math.max(player.hurtT,o.prende);emp={x:-dx/q*.5,z:-dz/q*.5,t:.3};if(o.morde)this.infecta(o.morde);}else if(o.joga){player.hurtT=Math.max(player.hurtT,.7);emp={x:dx/q*5,z:dz/q*5,t:.3};}else if(o.cega)cego=o.cega;}
 
+    /* dente de morto: a ferida pode infeccionar. Lavar antes (vinagre, aguardente) evita; pano-verde, cataplasma e benzedeira curam */
+    infecta(k){L.mordidas=(L.mordidas||0)+1;if(player.dead||player.diseases.some(d=>d.id==='infeccao')||Math.random()>=k)return;const n=player.diseases.length;contractDisease('infeccao');if(player.diseases.length>n){L.infectou=(L.infectou||0)+1;setTimeout(()=>{if(!player.dead)flashPrompt('A mordida arde e já cheira mal. Lave ou trate a ferida.');},3200);}}
     /* ================= LEVAR GOLPE ================= */
     quebra(){const e=this.e;e.posture=this.T.po;e.postureBroken=2.9;this.toca('joelhos',.08,.10);this.som('queda',{v:.7,rate:.8});}
     leva_(dano,k){const e=this.e,cl=this.clip,arma=player.weapon,fogo=arma==='tochaArma'&&player.torch>0,novo=this.est!=='caca'&&this.est!=='cai';let d=Math.max(1,Math.round(dano*(novo?1.5:1)*(fogo?1.5:1)));if(fogo)this.fogo=1;
@@ -121,7 +123,7 @@
 
   /* ================= O QUE FICA ================= */
   const ACHA=['Um cordão com metade de uma moeda. A outra metade ficou com alguém.','Entre as costelas, uma fivela de criança, bem amarrada.','No forro do gibão, um nome bordado: Osvin. A linha ainda é azul.'];
-  addInteract(Z,C0.X,C0.Z,40,'Apalpar o lodo',()=>{const z=perto();if(!z)return;L.revistados|=1<<z.i;const n=1+(Math.random()*4|0);player.coins+=n;showDialogue('No lodo',ACHA[z.i]+' '+(n>1?n+' moedas de prata, pretas de tanto tempo.':'Uma moeda de prata, preta de tanto tempo.'));saveGame();},{cond:()=>!!perto()});
+  addInteract(Z,C0.X,C0.Z,40,'Apalpar o lodo',()=>{const z=perto();if(!z)return;L.revistados|=1<<z.i;const n=1+(Math.random()*4|0);player.coins+=n;showDialogue('No lodo',ACHA[z.i]+' '+(n+' Lume, quase apagado de tanto tempo.'));saveGame();},{cond:()=>!!perto()});
   const perto=()=>L.L.find(z=>z.est==='morre'&&z.e&&z.mT>4&&!(L.revistados>>z.i&1)&&H(player.pos.x-z.e.pos.x,player.pos.z-z.e.pos.z)<2.2);
 
   /* ================= GUARDAR ================= */

@@ -1,0 +1,33 @@
+/* Superfícies do Afogado e do Enforcado. O pano, o couro e a madeira são os do Vazio; a pele é outra: uma encharcada, outra pendurada ao vento. */
+import {materias as doVazio} from '../vazio/superficies.js';import {PESC} from './medidas.js';
+/* água de margem: tudo molhado, limo nas dobras, barro só no pé */
+const AGUA=(k=1,m=1)=>`{float ve=smoothstep(.50,.76,n1*.45+n2*.30+n4*.30)*smoothstep(1.35,.55,vB.y+(n2-.5)*.5),ba=smoothstep(.20,.02,vB.y+(n2-.5)*.22+(n4-.5)*.10);cc=mix(cc,vec3(.050,.062,.026)*(.45+.8*n4),ve*${(.55*k).toFixed(2)});cc=mix(cc,vec3(.050,.040,.028)*(.4+.6*n4),ba*${(.85*m).toFixed(2)});gMe*=1.-ve*.8;gRu=mix(gRu,.30,ba);gH+=ba*.0012*n4;}`;
+/* poeira de estrada e fezes de corvo no ombro */
+const PO=(k=1,m=1)=>`{float ba=smoothstep(.50,.0,vB.y+(n2-.5)*.3)*${(.35*m).toFixed(2)},co=smoothstep(.71,.78,mn(vec3(vB.x*36.,vB.y*7.,vB.z*36.)))*smoothstep(1.05,1.40,vB.y)*smoothstep(.02,.10,abs(vB.x))*${(.7*k).toFixed(2)};cc=mix(cc,vec3(.105,.085,.062)*(.5+.6*n4),ba);cc=mix(cc,vec3(.42,.41,.36),co*.75);gRu=mix(gRu,.95,max(ba,co));}`;
+export const materias=(TX,q)=>{const M=doVazio(TX,{pre:q?'enf-':'afo-',lodo:q?PO:AGUA,mais:({roupa,mt,junta,lodo})=>{const uni={uni:{uFo:{value:TX.gente}},topo:'uniform sampler2D uFo;'},foto=`vec3 fo=texture2D(uFo,vE.xy).rgb;float fl=dot(fo,vec3(.35,.5,.15)),fh=texture2D(uFo,vE.xy,-1.).g;`;
+  const molha=m=>{const f=m.onBeforeCompile;return m;};
+  const M=q?{
+    /* pergaminho no tronco; sangue que desceu para as mãos e os pés; rosto roxo acima da corda */
+    pele:junta(mt('pele','couro',{e:.075,ganho:1,sat:0,rel:.5}),`{${foto}float rosto=smoothstep(${(1.515+PESC*.5).toFixed(3)},${(1.545+PESC*.6).toFixed(3)},vB.y+.02*(n2-.5))*step(abs(vB.x),.14),pend=max(smoothstep(.62,.12,vB.y+(n2-.5)*.22),smoothstep(.36,.58,abs(vB.x)+(n2-.5)*.12)*step(.7,vB.y));
+      cc=vec3(.92,.83,.66)*(.17+.60*pow(fl,1.0));cc*=mix(.82,1.12,lu*1.4);float ma=smoothstep(.42,.70,n1*.4+n2*.4+n3*.2);cc=mix(cc,cc*vec3(.62,.52,.44),ma*.7);
+      {float le=dot(cc,vec3(.3,.5,.2));cc=mix(cc,le*vec3(.64,.48,.55),pend*(.75+.25*ma));cc=mix(cc,le*mix(vec3(.80,.68,.72),vec3(.44,.30,.36),smoothstep(.30,.66,n1*.4+n2*.6)),rosto*.92);}float su=smoothstep(.012,.0,abs(vB.y-${(1.503+PESC*.42).toFixed(3)}-.012*sin(atan(vB.x,vB.z)))-.010)*step(abs(vB.x),.075);cc=mix(cc,vec3(.060,.022,.018),su*.8);gH-=su*.004;
+      float ve=abs(mn(vB*21.+3.)-.5);cc=mix(cc,cc*vec3(.45,.40,.52),smoothstep(.05,.0,ve)*.5*max(pend,rosto*.7));/* bicada: buraco escuro de beira seca */float bi=smoothstep(.745,.80,mn(vB*29.+7.)*.7+n4*.3)*(1.-rosto*.4);cc=mix(cc,mix(vec3(.105,.040,.026),vec3(.030,.010,.009),smoothstep(.2,.9,bi)),smoothstep(0.,.35,bi));gH-=bi*.0018;
+      float so=smoothstep(.36,.85,(1.-vC.y)+n4*.18);cc=mix(cc,vec3(.040,.026,.018),so*.75);gRu=mix(.52,.78,lu)-rosto*.10;float ru=mn(vB*vec3(46.,120.,46.));gH+=.0010*(fh-.4)+.0008*ru*ru;}`+lodo(.5,.7),uni),
+    olho:junta(mt('olho','couro',{e:.12,ganho:1,sat:0,rel:0}),`{vec2 q=vec2(abs(vB.x)-.029,vB.y-${(1.6435+PESC).toFixed(4)});float r=length(q),v=smoothstep(.10,.0,abs(mn(vB*420.)-.5));cc=mix(vec3(.44,.36,.27),vec3(.33,.030,.022),max(v*.7,smoothstep(.010,.016,r)));cc=mix(cc,vec3(.10,.085,.075),smoothstep(.0068,.0056,r));cc=mix(cc,vec3(.012),smoothstep(.0036,.0028,r));gRu=.12;}`),
+    lingua:junta(mt('lingua','couro',{e:.05,ganho:1,sat:0,rel:.8}),`{cc=mix(vec3(.030,.010,.016),vec3(.010,.005,.009),n4*.6+lu*.5);gRu=.34;gH+=.0009*n4;}`),
+    camisa:roupa('camisa','linho',{ganho:.78,cor:[1,.88,.68],e:.28,y0:.60,tira:.26,furo:.735,manga:.40}),calca:roupa('calca','canhamo',{ganho:.56,cor:[.92,.74,.58],e:.32,y0:.17,tira:.20,furo:.755}),
+    cabelo:junta(mt('cabelo','feltro',{e:.2,ganho:.05,sat:.3,rel:.4}),`{float f=mn(vB*vec3(260.,18.,260.));cc=mix(vec3(.040,.026,.015),vec3(.105,.076,.046),f)*(.7+.5*n4);gRu=.62;}`),
+    tabua:junta(mt('tabua','viga',{e:.40,ganho:.62,sat:.45,rel:1.6}),`{cc*=mix(1.15,.55,n3);cc=mix(cc,vec3(.012,.009,.007),vE.x*.93);gRu=.82;gH-=vE.x*.0016;}`)
+  }:{
+    /* encharcada: cera cinza-verde, veia que mancha em galho, pele que descolou em placa */
+    pele:junta(mt('pele','couro',{e:.075,ganho:1,sat:0,rel:.45,env:1.2}),`{${foto}float ma=smoothstep(.44,.72,n1*.45+n2*.35+n3*.2);cc=vec3(.66,.67,.56)*(.17+.60*pow(fl,1.05));cc*=mix(.88,1.10,lu*1.3);cc=mix(cc,cc*vec3(.62,.70,.52),ma*.75);
+      float v1=abs(mn(vB*11.+n2*1.2+3.)-.5),v2=abs(mn(vB*25.+n4*.8+9.)-.5);float ve=max(smoothstep(.045,.0,v1),smoothstep(.040,.0,v2)*.7)*smoothstep(.36,.60,n1*.6+n2*.4);cc=mix(cc,vec3(.090,.115,.100)*(.6+.8*fl),ve*.72);
+      float li=smoothstep(.52,.76,mn(vB*6.5+11.)*.7+n4*.3);cc=mix(cc,cc*vec3(.74,.50,.62),li*.65);/* placa solta */float pl=mn(vB*9.+21.)*.62+mn(vB*31.)*.26+n4*.12,op=smoothstep(.640,.652,pl),be=smoothstep(.612,.640,pl)*(1.-op);op*=step(vB.y,1.50);be*=step(vB.y,1.50);cc=mix(cc,mix(vec3(.225,.105,.080),vec3(.115,.045,.040),n4)*(.65+.6*lu),op);cc=mix(cc,cc*1.35+vec3(.05,.05,.035),be*.8);gH+=be*.0022-op*.0016+op*.0010*n4;
+      float so=smoothstep(.38,.85,(1.-vC.y)+n4*.15);cc=mix(cc,vec3(.032,.036,.024),so*.80);/* água corre em fios */float fi=smoothstep(.55,.80,mn(vec3(vB.x*70.,vB.y*5.,vB.z*70.)));gRu=mix(.30,.12,fi)+op*.05+ma*.06;gH+=.0009*(fh-.4)+fi*.0007;}`+lodo(.8,.9),uni),
+    olho:junta(mt('olho','couro',{e:.12,ganho:1,sat:0,rel:0}),`{vec2 q=vec2(abs(vB.x)-.0315,vB.y-1.6435);cc=mix(vec3(.46,.46,.40),vec3(.30,.33,.31),smoothstep(.0068,.0050,length(q)));cc=mix(cc,cc*vec3(.6,.42,.38),smoothstep(.35,.75,n4)*.5);gRu=.06;}`),
+    solta:Object.assign(junta(mt('solta','couro',{e:.05,ganho:1,sat:0,rel:.8}),`{float r=n2*.4+mn(vB*70.)*.6;if(vE.y>1.-.5*r||abs(vE.x-.5)>.5-.20*r*r)discard;cc=mix(vec3(.46,.47,.36),vec3(.26,.27,.20),n4)*(.75+.4*lu);gRu=.24;gH+=.0014*mn(vB*140.);}`),{side:2}),
+    camisa:roupa('camisa','linho',{ganho:.34,cor:[.86,.92,.76],e:.28,y0:.72,tira:.18,furo:.77,manga:.43}),calca:roupa('calca','feltro',{ganho:.30,cor:[.72,.76,.70],e:.34,y0:.13,tira:.16,furo:.78}),
+    cabelo:junta(mt('cabelo','feltro',{e:.2,ganho:.05,sat:.3,rel:.4,env:1.3}),`{float f=mn(vB*vec3(260.,18.,260.));cc=mix(vec3(.010,.010,.008),vec3(.034,.032,.020),f);gRu=.16;}`),
+    concha:junta(mt('concha','couro',{e:.05,ganho:1,sat:0,rel:.3}),`{cc=mix(vec3(.055,.042,.028),vec3(.20,.165,.11),mn(vB*300.));gRu=.30;}`)};
+  M.cabelo.side=2;/* pano molhado brilha e escurece */if(!q)for(const n of['camisa','calca']){const f=M[n].onBeforeCompile;M[n].onBeforeCompile=s=>{f(s);s.fragmentShader=s.fragmentShader.replace('gRu=max(gRu,.80);','gRu=mix(.58,.36,smoothstep(.4,.7,n2));cc*=.80;gH*=.55;');};const k=M[n].customProgramCacheKey;M[n].customProgramCacheKey=()=>(k?k.call(M[n]):'')+'molhado';}
+  return M;}});M.alga.side=2;return M;};
