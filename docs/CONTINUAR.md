@@ -88,6 +88,10 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
+- [ ] **Som e trilha** (Felipe, 25/12, 23h30; pedido no repositório privado, `PEDIDO-25-12-SOM-E-TRILHA.md`). Causa do "8 bit" achada em `game-source.html`: 32 chamadas de `noiseBurst` (ruído filtrado) em golpe, aparo, bloqueio, esquiva, impacto de chefe, armadilha e trovão, mais goteira, grilo, latido, voz do povo e batida grave feitos por oscilador. Outras 3 em `88r`, `88f-acidente` e `88i-ferrugal-galeria`
+  1. Trocar cada uma por gravação pela `V8.som` (`60-som.js`), com variação de tom e distância; já há 129 arquivos em `assets/sons` e o que faltar precisa do sim dele para baixar
+  2. Tema de abertura que entra baixo, embala, se desfaz e cede lugar ao som natural; não repete em laço
+  3. Trilha dramática que cresce quando o encontro começa e some depois; mais forte em chefe. Instrumentos gravados da VSCO 2 (CC0), os mesmos da abertura
 - [ ] Sons gravados, com o sim dele
 
 ### E. Playtest
