@@ -58,7 +58,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
 - [x] Noite, neve, chão e pedras (25/12, na `main`)
 - [x] Câmera: passa por cima da pedra do campo, para no toldo das barracas (`nuvem/ald.json`, `nuvem/solido.json`)
-- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, oeste e sul; o ponto do noroeste era campo aberto, falta provar lá
+- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, noroeste, oeste e sul: nada se atravessa
 - [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
 
 ### B. Inimigos (conversa Inimigos)
