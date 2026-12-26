@@ -13,10 +13,11 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
 /*MATERIAIS*/
     /* peças sem foto: a cor já vem no vértice */
     const liso=(cor,o={},r=.8)=>veste(new THREE.MeshStandardMaterial({color:cor,roughness:r,...o.m}),{musgo:0,escorre:0,pe:0,molha:0,...o.o});
-    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:THREE.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x3d4346,{m:{envMapIntensity:.6}},.28);
+    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:THREE.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x12161a,{m:{envMapIntensity:1.1,transparent:true,opacity:.66,depthWrite:false}},.09);
+    /* aniagem: trama e sujeira pela posição, sem foto nova */{const b=M.pano.onBeforeCompile;M.pano.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float tx=sin(vMun.x*310.+vMun.z*190.)*sin(vMun.y*340.);diffuseColor.rgb*=(.74+.16*tx*(1.-smoothstep(3.,9.,length(vViewPosition)))+.30*mn(vMun*9.))*mix(.62,1.,mn(vMun*2.3+4.));}');};M.pano.customProgramCacheKey=()=>'ald-pano';}
     M.vidroU=liso(0x4a3a28,{m:{emissive:0xff9a48,emissiveIntensity:.35,side:THREE.DoubleSide}},.2);M.vidroEU=liso(0x39423f,{m:{side:THREE.DoubleSide}},.2);M.vitral=M.vidroEU;M.vitralD=liso(0x3a4660,{m:{emissive:0x2a3a55,emissiveIntensity:.3,side:THREE.DoubleSide}},.3);M.chama=new THREE.MeshBasicMaterial({color:0xffb050});M.brasa=new THREE.MeshBasicMaterial({color:0xff6a20});
     {const b=M.terra.onBeforeCompile;M.terra.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('void main() {','void main() {\nif(min(length(vMun.xz)-62.,max(abs(vMun.x)-24.,abs(vMun.z+69.)-38.))>-3.*mn(vMun*.7))discard;');};M.terra.customProgramCacheKey=()=>'ald-terra';}
-    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3};
+    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3,agua:1,pano:1.5};
     for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
   /* ---- chão, degrau e parede, do mesmo assado ---- */
   const CE=.2,GX=-64,GZ=-112,GW=620,GH=910;let SD=null,PS=null,TP=null,HC=null;

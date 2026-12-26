@@ -54601,24 +54601,7 @@ bonfire.add(new T3.Points(emberGeo,new T3.PointsMaterial({color:0xffa04a,size:0.
 /* ---- entidades na névoa: vulto, som e ausência. Sem magia. ---- */
 const entities=[];
 {
-  const cloakMat=new T3.MeshStandardMaterial({color:0x0d0d10,roughness:1});
-  const skinMat=new T3.MeshStandardMaterial({color:0x8d867a,roughness:0.9});
-  for(let i=0;i<24;i++){
-    const a=i/24*Math.PI*2+0.19,r=184;
-    const x=Math.cos(a)*r,z=Math.sin(a)*r;
-    const g=new T3.Group();
-    const cloak=new T3.Mesh(new T3.ConeGeometry(1.05,4.6,9),cloakMat);
-    cloak.position.y=2.3;g.add(cloak);
-    const head=new T3.Mesh(new T3.SphereGeometry(0.34,10,9),skinMat);
-    head.scale.y=1.45;head.position.y=4.85;g.add(head);
-    for(const sx of[-1,1]){
-      const arm=new T3.Mesh(new T3.CylinderGeometry(0.07,0.13,3.1,6),cloakMat);
-      arm.position.set(sx*0.95,2.5,0);arm.rotation.z=sx*0.16;g.add(arm);
-    }
-    g.position.set(x,groundH(x,z),z);
-    scene.add(g);
-    entities.push({g,baseR:r,angle:a,phase:Math.random()*6.3});
-  }
+  /* os vultos de cone saíram em 26/12: Felipe os registrou como bug. Na névoa andam os corpos de 88yh */
   /* placas de aviso nas saídas: símbolo gravado, sino pendurado */
   for(const a of[0,Math.PI/2,Math.PI,Math.PI*1.5]){
     const x=Math.sin(a)*170,z=-Math.cos(a)*170,y=groundH(x,z);
@@ -55204,7 +55187,13 @@ function buildWeaponVisual(id){
     case 'garrafa':add(new T3.CylinderGeometry(0.11,0.14,0.42,8),
       new T3.MeshStandardMaterial({color:0x2c4a34,roughness:0.25,metalness:0.2}),0,-0.35,0);
       add(new T3.ConeGeometry(0.09,0.3,7),steel,0,-0.7,0,Math.PI);break;
-    case 'pedraMao':add(new T3.DodecahedronGeometry(0.19),stoneD,0,-0.3,0);break;
+    case 'pedraMao':{ // seixo que cabe na mão: era um dado de 38 cm com foto de muro
+      const g=new T3.IcosahedronGeometry(0.085,3),p=g.attributes.position,c=[];
+      for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),
+        n=Math.sin(x*38+1.7)*Math.sin(y*31+.4)*Math.sin(z*35+2.2),q=1+n*.16+Math.sin(x*90+z*70)*.025;
+        p.setXYZ(i,x*q*1.12,y*q*.82,z*q);const s=.78+n*.18+Math.sin(x*260+y*190)*Math.sin(z*240)*.13;c.push(s,s*.97,s*.92);}
+      g.setAttribute('color',new T3.Float32BufferAttribute(c,3));g.computeVertexNormals();
+      add(g,new T3.MeshStandardMaterial({color:0x7d7870,vertexColors:true,roughness:.95}),0,-0.1,0);break;}
     case 'tochaArma':haft(0.7,0.055);
       add(new T3.ConeGeometry(0.17,0.55,8),new T3.MeshBasicMaterial({color:0xff9a3c}),0,-0.95,0);break;
     case 'corrente':for(let i=0;i<7;i++)add(new T3.TorusGeometry(0.11,0.032,5,10),iron,
@@ -55910,16 +55899,6 @@ addInteract('mina',-240,-231.5,3,'Subir à boca da mina',()=>teleport('vila',-29
     box(0.25,2.2,0.25,x-1.6,z,ry,wood);box(0.25,2.2,0.25,x+1.6,z,ry,wood);
   }
   candleCluster('vila',-3,-48.6,6);candleCluster('vila',3,-48.6,6);
-  // entidades do cerco, mais perto que o anel da névoa
-  const cloakMat=new T3.MeshStandardMaterial({color:0x0d0d10,roughness:1});
-  for(const [x,z] of [[-15,-50],[15,-50],[0,-58]]){
-    const g=new T3.Group();
-    const cloak=new T3.Mesh(new T3.ConeGeometry(1.05,4.6,9),cloakMat);cloak.position.y=2.3;g.add(cloak);
-    const head=new T3.Mesh(new T3.SphereGeometry(0.34,10,9),
-      new T3.MeshStandardMaterial({color:0x8d867a,roughness:0.9}));
-    head.scale.y=1.45;head.position.y=4.85;g.add(head);
-    g.position.set(x,groundH(x,z),z);g.rotation.y=Math.atan2(0-x,-45-z);scene.add(g);
-  }
 }
 /* entrada da cripta ao lado da capela */
 {
@@ -56078,7 +56057,9 @@ const POND={x:34,z:40,r:13};
 }
 /* ---- vila segura × zonas hostis: dentro dos sinos, nenhum inimigo ---- */
 const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é o ANEL
-const inSafe=(x,z)=>noAnel(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+/* dentro de Aldermere, catedral incluída, nenhuma zona de perigo abre */
+const emAldermere=(x,z)=>!!(window.__v8&&window.__v8.aldermere&&window.__v8.aldermere.D(x,z)<4);
+const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
 /* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){
@@ -56230,7 +56211,9 @@ function zoneEnemySpec(kind,x,z,hz){
 }
 function activateZone(hz,force){
   if(hz.active)return;hz.active=true;
-  hz.pending=hz.specs.filter(([kind])=>
+  hz.pending=hz.specs.filter(([kind,x,z])=>
+    /* ogro de esfera e caixa: fora até ter corpo e prévia. E ninguém nasce dentro da cidade */
+    !/^(ogro|reiAfogado)/.test(kind)&&!emAldermere(x,z)&&
     !(kind==='ogroMaior'&&defeatedZoneBosses.has('ogroMaior'))&&
     !(kind==='tentacularMaior'&&defeatedZoneBosses.has('tentacularMaior')));
   if(!force){
@@ -61716,7 +61699,9 @@ function socialChoices(name,inTavern){
 }
 const _openChoice6=openChoice;
 openChoice=function(name,text,choices,opts){
-  const extra=opts&&opts.social?[]:socialChoices(name,naZona('taverna'));
+  /* carcaça, altar e porta não negociam: só quem está vivo e perto */
+  const gente=villagers.some(v=>!v.dead&&(v.zone||'vila')===player.zone&&Math.hypot(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<4.5);
+  const extra=opts&&opts.social||!gente||/^Carcaça/.test(name)?[]:socialChoices(name,naZona('taverna'));
   _openChoice6(name,text,[...choices,...extra]);
   document.querySelectorAll('#dlgTreeChoices .dlgChoice').forEach(b=>{
     if(b.textContent.includes('[Carisma]'))
@@ -62345,7 +62330,7 @@ function currentArea(){
   if(player.zone!=='vila')return{id:player.zone,name:AREA_INDOOR[player.zone]||player.zone};
   const x=player.pos.x,z=player.pos.z;
   const inBox=a=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1;
-  if(inBox(AREAS[0]))return AREAS[0];
+  if(emAldermere(x,z)||!window.__v8?.aldermere&&inBox(AREAS[0]))return AREAS[0];
   for(const a of AREAS.slice(1))if(inBox(a))return a;
   return{id:'vale',name:'O Vale de Barathrum'};
 }
@@ -63323,8 +63308,9 @@ camera.far=1900;camera.updateProjectionMatrix();
   for(let i=0;i<150;i++){
     const a=rnd()*Math.PI*2,d=rr(48,205);
     const x=Math.cos(a)*d,z=Math.sin(a)*d;
-    if(Math.hypot(x,z)<48)continue;
-    rockSpots.push([x,z,rr(0.5,2.8)]);
+    const sc=rr(0.5,2.8); // sorteado antes do corte, para o resto do mapa não mudar de lugar
+    if(Math.hypot(x,z)<70||Math.abs(x)<32&&Math.abs(z+69)<46)continue; // nem na cidade, nem na catedral
+    rockSpots.push([x,z,sc]);
   }
   instanced(new T3.DodecahedronGeometry(1.15,0),rockDark,rockSpots,(s)=>{
     dummy.position.set(s[0],groundH(s[0],s[1])+0.35*s[2],s[1]);
@@ -67238,7 +67224,7 @@ class V8Geo{
       .replace('#include <begin_vertex>','#include <begin_vertex>\nvMix=aMix;vWP=position;vWN=normal;');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
       varying vec3 vMix;varying vec3 vWP;varying vec3 vWN;
-      uniform sampler2D sp,mD,mN,gD,cD,cN,rD,rN,nz;uniform float uWet;vec3 tN;float tR;`)
+      uniform sampler2D sp,mD,mN,gD,cD,cN,rD,rN,nz;uniform float uWet;vec3 tN;float tR;float roL=0.0;`)
     .replace('#include <map_fragment>',`
       vec2 w=vWP.xz;vec4 s=texture2D(sp,w/${WORLD.toFixed(1)}+0.5);
       float n1=texture2D(nz,w*0.011).r,n2=texture2D(nz,w*0.067+0.3).r;
@@ -67247,7 +67233,11 @@ class V8Geo{
       if(s.b+(n2-0.5)*0.5>0.17&&s.g<0.92)gd=mix(textureGrad(gD,w*0.19,gx*0.19,gy*0.19).rgb,textureGrad(gD,w*0.053+0.11,gx*0.053,gy*0.053).rgb,0.45);
       bool hasC=s.g>0.02,hasR=vMix.x>0.06;vec3 cd=vec3(0.2),rd=vec3(0.2);
       if(hasC)cd=textureGrad(cD,w*0.30,gx*0.30,gy*0.30).rgb;
-      if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);}
+      if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);
+        /* a foto repete a cada 9 m: de longe viram telhas. A distância troca a foto por veio e mancha do ruído, que não se repetem */
+        roL=smoothstep(16.0,60.0,length(vViewPosition));if(roL>0.0){vec3 an=abs(vWN);float kx=an.x/(an.x+an.z+1e-3);vec2 a1=vWP.xy*vec2(0.021,0.0045),a2=vWP.zy*vec2(0.021,0.0045);
+          float ve=mix(texture2D(nz,a1+0.13).r,texture2D(nz,a2+0.57).r,kx),mi=mix(texture2D(nz,vWP.xy*0.043+0.2).r,texture2D(nz,vWP.zy*0.043+0.7).r,kx),ma=texture2D(nz,w*0.0037+vWP.y*0.002).r;
+          rd=mix(rd,textureLod(rD,w*0.11,7.0).rgb*(0.42+0.62*ve+0.34*mi+0.28*ma),roL);}}
       float lm=dot(md,vec3(0.333)),lc=dot(cd,vec3(0.333)),lr=dot(rd,vec3(0.333));
       float gW=smoothstep(0.18,0.62,s.b+(n2-0.5)*0.5);
       gd=mix(vec3(dot(gd,vec3(0.333))),gd,${V8.PALETA.chaoCapimSat.toFixed(2)});vec3 col=mix(md*${V8.PALETA.g('terra')},gd*${V8.PALETA.g('chaoCapim')},gW);
@@ -67261,7 +67251,7 @@ class V8Geo{
       col=mix(col,rd*0.95,rW);
       float sW=smoothstep(0.36,0.60,vMix.y+(n2-0.5)*0.5-rW*0.16);
       col=mix(col,vec3(0.62,0.66,0.72)*(0.86+n2*0.22),sW);
-      vec3 nm=texture2D(mN,w*0.23).xyz;if(hasC)nm=mix(nm,textureGrad(cN,w*0.30,gx*0.30,gy*0.30).xyz,cW);if(hasR)nm=mix(nm,textureGrad(rN,w*0.11,gx*0.11,gy*0.11).xyz,rW);nm=nm*2.0-1.0;
+      vec3 nm=texture2D(mN,w*0.23).xyz;if(hasC)nm=mix(nm,textureGrad(cN,w*0.30,gx*0.30,gy*0.30).xyz,cW);if(hasR)nm=mix(nm,mix(textureGrad(rN,w*0.11,gx*0.11,gy*0.11).xyz,vec3(0.5,0.5,1.0),roL*0.9),rW);nm=nm*2.0-1.0;
       nm.xy*=mix(1.0,0.10,sW);
       float flatK=smoothstep(0.965,0.995,vWN.y);
       float low=1.0-smoothstep(0.30,0.46,n2*0.7+n1*0.3);
@@ -67516,6 +67506,14 @@ class V8Geo{
     for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const r=Math.max(s.x,s.z)*1.2;if(r<.5||!(p.x>-112&&p.x<84&&p.z>-84&&p.z<190)||E(p.x,p.z)>r+1.7)continue;
       const x0=p.x,z0=p.z;for(let k=0;k<40&&E(p.x,p.z)<=r+1.7;k++){const gx=E(p.x+.2,p.z)-E(p.x-.2,p.z),gz=E(p.x,p.z+.2)-E(p.x,p.z-.2),l=Math.hypot(gx,gz)||1;p.x+=(gx||.01)/l*.3;p.z+=gz/l*.3;}
       p.y+=groundH(p.x,p.z)-groundH(x0,z0);m.compose(p,q,s);o.setMatrixAt(i,m);mexeu=true;for(const b of obstacles)if(b.r>.3&&Math.hypot(b.x-x0,b.z-z0)<.3){b.x=p.x;b.z=p.z;}}
+    /* assento: a pedra entra na terra pelo ponto mais baixo do chão em volta e segura o corpo. Antes ficava de quina, no ar, e o jogador entrava nela */
+    const lado=[0,.785,1.571,2.356,3.142,3.927,4.712,5.498],bx=new T3.Vector3(),PB=o.geometry.attributes.position;
+    for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const e=Math.max(s.x,s.z);if(e<.45)continue;
+      if(e>1){/* deita: gira só no próprio eixo, com pouca inclinação */const g=V8.hash2(p.x,p.z);q.setFromEuler(new T3.Euler((g-.5)*.5,g*41,(V8.hash2(p.z,p.x)-.5)*.5));}
+      let raio=0,baixo=9;for(let k=0;k<PB.count;k+=3){bx.fromBufferAttribute(PB,k).multiply(s).applyQuaternion(q);raio=Math.max(raio,Math.hypot(bx.x,bx.z));baixo=Math.min(baixo,bx.y);}
+      let chao=groundH(p.x,p.z);for(const a of lado)chao=Math.min(chao,groundH(p.x+Math.cos(a)*raio*.7,p.z+Math.sin(a)*raio*.7));
+      p.y=Math.min(p.y,chao-baixo*.62);m.compose(p,q,s);o.setMatrixAt(i,m);mexeu=true;
+      if(e>.7){const b=obstacles.find(b=>Math.hypot(b.x-p.x,b.z-p.z)<.4);if(b)b.r=Math.max(b.r,raio*.86);else obstacles.push({x:p.x,z:p.z,r:raio*.86});}}
     if(mexeu){o.instanceMatrix.needsUpdate=true;o.computeBoundingSphere();}});
 
   /* ---- cordilheira contínua no lugar dos cones e do disco de horizonte ---- */
@@ -88578,10 +88576,11 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
       M.ferro=veste(new T3.MeshStandardMaterial({color:0x2a2622,metalness:.55,roughness:.62}),{musgo:0,escorre:.3,pe:.2,molha:.2});M.bronze=veste(new T3.MeshStandardMaterial({color:0x6a5836,metalness:.7,roughness:.5}),{musgo:.35,escorre:.8,pe:0,molha:.1});M.breu=veste(new T3.MeshStandardMaterial({color:0x0a0908,roughness:1}),{musgo:0,pe:0,molha:0});
     /* peças sem foto: a cor já vem no vértice */
     const liso=(cor,o={},r=.8)=>veste(new T3.MeshStandardMaterial({color:cor,roughness:r,...o.m}),{musgo:0,escorre:0,pe:0,molha:0,...o.o});
-    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:T3.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x3d4346,{m:{envMapIntensity:.6}},.28);
+    M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:T3.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x12161a,{m:{envMapIntensity:1.1,transparent:true,opacity:.66,depthWrite:false}},.09);
+    /* aniagem: trama e sujeira pela posição, sem foto nova */{const b=M.pano.onBeforeCompile;M.pano.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n{float tx=sin(vMun.x*310.+vMun.z*190.)*sin(vMun.y*340.);diffuseColor.rgb*=(.74+.16*tx*(1.-smoothstep(3.,9.,length(vViewPosition)))+.30*mn(vMun*9.))*mix(.62,1.,mn(vMun*2.3+4.));}');};M.pano.customProgramCacheKey=()=>'ald-pano';}
     M.vidroU=liso(0x4a3a28,{m:{emissive:0xff9a48,emissiveIntensity:.35,side:T3.DoubleSide}},.2);M.vidroEU=liso(0x39423f,{m:{side:T3.DoubleSide}},.2);M.vitral=M.vidroEU;M.vitralD=liso(0x3a4660,{m:{emissive:0x2a3a55,emissiveIntensity:.3,side:T3.DoubleSide}},.3);M.chama=new T3.MeshBasicMaterial({color:0xffb050});M.brasa=new T3.MeshBasicMaterial({color:0xff6a20});
     {const b=M.terra.onBeforeCompile;M.terra.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('void main() {','void main() {\nif(min(length(vMun.xz)-62.,max(abs(vMun.x)-24.,abs(vMun.z+69.)-38.))>-3.*mn(vMun*.7))discard;');};M.terra.customProgramCacheKey=()=>'ald-terra';}
-    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3};
+    /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3,agua:1,pano:1.5};
     for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
   /* ---- chão, degrau e parede, do mesmo assado ---- */
   const CE=.2,GX=-64,GZ=-112,GW=620,GH=910;let SD=null,PS=null,TP=null,HC=null;
@@ -89526,7 +89525,7 @@ if(V8.seteDegraus&&V8.seteDegraus.Lugar){
   questText=()=>'';questTarget=()=>null;compassTarget=()=>null;V8.pendente=()=>[];
   const cala=()=>{const q=document.getElementById('questTxt');if(q&&q.textContent)q.textContent='';};cala();
   /* ---- pontos de missão e casas de câmbio saem do chão ---- */
-  const FORA=/^(Trabalho — |Deixar comida na porta|Pegar o badalo|Participar do funeral|Acalmar a praça|Trocar cobre por almas|Trocar as almas|Comprar 5 créditos|Vender os créditos|Comprar um presente de Ukhumar|Trocar os presentes)/;
+  const FORA=/^(Trabalho — |Pedido de |Deixar comida na porta|Pegar o badalo|Participar do funeral|Acalmar a praça|Trocar cobre por almas|Trocar as almas|Comprar 5 créditos|Vender os créditos|Comprar um presente de Ukhumar|Trocar os presentes)/;
   const varre=()=>{let n=0;for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(!it.v8sb&&FORA.test(String(it.label||''))){it.v8sb=1;if(it.mesh)it.mesh.visible=false;interactables.splice(i,1);n++;}}return n;};
   S.tirou=varre();
   /* ---- conversa: o ofício fica, o enredo cala ---- */

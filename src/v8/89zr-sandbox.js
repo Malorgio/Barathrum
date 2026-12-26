@@ -8,7 +8,7 @@
   questText=()=>'';questTarget=()=>null;compassTarget=()=>null;V8.pendente=()=>[];
   const cala=()=>{const q=document.getElementById('questTxt');if(q&&q.textContent)q.textContent='';};cala();
   /* ---- pontos de missão e casas de câmbio saem do chão ---- */
-  const FORA=/^(Trabalho — |Deixar comida na porta|Pegar o badalo|Participar do funeral|Acalmar a praça|Trocar cobre por almas|Trocar as almas|Comprar 5 créditos|Vender os créditos|Comprar um presente de Ukhumar|Trocar os presentes)/;
+  const FORA=/^(Trabalho — |Pedido de |Deixar comida na porta|Pegar o badalo|Participar do funeral|Acalmar a praça|Trocar cobre por almas|Trocar as almas|Comprar 5 créditos|Vender os créditos|Comprar um presente de Ukhumar|Trocar os presentes)/;
   const varre=()=>{let n=0;for(let i=interactables.length-1;i>=0;i--){const it=interactables[i];if(!it.v8sb&&FORA.test(String(it.label||''))){it.v8sb=1;if(it.mesh)it.mesh.visible=false;interactables.splice(i,1);n++;}}return n;};
   S.tirou=varre();
   /* ---- conversa: o ofício fica, o enredo cala ---- */
