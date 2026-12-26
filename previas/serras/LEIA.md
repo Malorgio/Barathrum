@@ -55,3 +55,4 @@ Depois disso só mudou o relevo dos picos do sul (mesmo número de triângulos).
 - **Perto e longe:** o chão de perto agora sobe e muda de cor junto com a serra entre 150 e 380 m; pinheiros e pedras sobem com ele. A arte da serra entrou como camadas da textura do chão, porque `V8.chaoLonge` já usa as 16 texturas que a placa permite: não somar outra.
 - **Linha reta em (1237, 776):** era a divisa das malhas de Salmoura (84) e do sudeste (84e), com regras diferentes de cor e de neve. O vermelho e a linha da neve agora nascem na divisa e crescem em 650 m.
 - **Resta:** cacos de neve na encosta a leste de (-1343, -1002), onde duas malhas se cruzam; já existiam antes. Quadros por segundo da emenda não medidos.
+- **Fio claro pontilhado** no contorno do morro em `mata`: só nas fotos da nuvem (placa virtual). No Mac, na mesma cena, a borda sai limpa.

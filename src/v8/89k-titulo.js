@@ -65,7 +65,7 @@ const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.bod
   function menu(){/* desistiu no meio da criação: a vida mais recente volta a ser a de agora */if(!started&&!indo&&!readSave()){const V=V8.personagens.todas();if(V.length)V8.personagens.troca(V[0].id);}const m=q('.menu'),d=readSave(),D=d&&V8.personagens.diz(d),V=V8.personagens.todas();let i=qual();m.innerHTML='';itens=[];
     if(d)itens.push(botao(m,'Continuar<small></small>',()=>V8.parte(()=>$('continueBtn').click()),'cont')),itens[0].lastChild.textContent=D.nome+', '+D.onde;
     itens.push(botao(m,newGameArmed?'Começar outra vida?<small></small>':'Novo Jogo',()=>{INTRO.ui.confirma();if(newGameArmed&&!V8.personagens.guarda()){itens[qual()].innerHTML='Novo Jogo<small>Não há espaço para outra vida.</small>';return;}$('startBtn').click();if(!started&&!document.body.classList.contains('v8cria')){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},'novo'));
-    if(newGameArmed)itens[itens.length-1].lastChild.textContent=D.nome+' fica guardado em Carregar.';
+    if(newGameArmed)itens[itens.length-1].lastChild.textContent=D.nome+' continua em Carregar.';
     if(V.length>1)itens.push(botao(m,'Carregar',()=>abre('carregar'),'carregar'));
     itens.push(botao(m,'Opções',()=>abre('opcoes'),'opcoes'));
     /* aqui nada se perde ao sair: a partida já está guardada, ou não começou */
