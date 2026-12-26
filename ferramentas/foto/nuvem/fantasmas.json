@@ -1,104 +1,107 @@
-[
 {
-"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};\nconst L=window.L=V8.fantasmas,p=window.p=L.quem();window.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};\nwindow.ir=async(i,d=6,h=23)=>{const P=L.PL[i],q=P.mundo(0,d);window.lado=0;teleport('vila',q.x,q.z,P.yaw+Math.PI,true);p.pos.x=q.x;p.pos.z=q.z;setDayHour(h);await w(400);{const b=document.getElementById('pas');for(let k=0;k<50&&b&&b.classList.contains('on');k++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}}};\nwindow.fixo=null;window.vida=setInterval(()=>{p.hp=p.maxHp;p.dead=false;p.bleed=0;p.st=p.maxSt;const a=L.L[window.qual||0],P=L.PL[window.qual||0];if(fixo){p.pos.x=fixo.x;p.pos.z=fixo.z;}const b=Math.atan2((a?a.x_:P.X)-p.pos.x,(a?a.z_:P.Z)-p.pos.z);p.yaw=b;camYaw=b+lado;},20);window.lado=0;\nwindow.ach=n=>L.item(n)[0];window.pega=i=>{const T=L.TIPO[i],q=L.PL[i].mundo(...T.p);fixo=q;};window.fecha=()=>{for(const b of document.querySelectorAll('#dialogue,#dlg'))b.click&&b.click();};\nawait ir(0);await L.monta();if(L.erro)return 'MONTA '+L.erro;await w(2500);return{ms:L.ms,est:L.L.map(a=>a.est),tri:L.L.map(a=>a.C.tri),lug:L.PL.map(q=>[q.X|0,q.Z|0,q.A.toFixed(1),q.yaw.toFixed(2)]),chaoP:L.L.map((a,i)=>i)};",
+"antes": 1500,
+"passos": [
+{
+"js": "window.__r=await(async()=>{window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};\nconst L=window.L=V8.fantasmas,p=window.p=L.quem();window.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};\nwindow.ir=async(i,d=6,h=23)=>{const P=L.PL[i],q=P.mundo(0,d);window.lado=0;teleport('vila',q.x,q.z,P.yaw+Math.PI,true);p.pos.x=q.x;p.pos.z=q.z;setDayHour(h);await w(400);{const b=document.getElementById('pas');for(let k=0;k<50&&b&&b.classList.contains('on');k++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}}};\nwindow.fixo=null;window.vida=setInterval(()=>{p.hp=p.maxHp;p.dead=false;p.bleed=0;p.st=p.maxSt;const a=L.L[window.qual||0],P=L.PL[window.qual||0];if(fixo){p.pos.x=fixo.x;p.pos.z=fixo.z;}const b=Math.atan2((a?a.x_:P.X)-p.pos.x,(a?a.z_:P.Z)-p.pos.z);p.yaw=b;camYaw=b+lado;},20);window.lado=0;\nwindow.ach=n=>L.item(n)[0];window.pega=i=>{const T=L.TIPO[i],q=L.PL[i].mundo(...T.p);fixo=q;};window.fecha=()=>{for(const b of document.querySelectorAll('#dialogue,#dlg'))b.click&&b.click();};\nawait ir(0);await L.monta();if(L.erro)return 'MONTA '+L.erro;await w(2500);return{ms:L.ms,est:L.L.map(a=>a.est),tri:L.L.map(a=>a.C.tri),lug:L.PL.map(q=>[q.X|0,q.Z|0,q.A.toFixed(1),q.yaw.toFixed(2)]),chaoP:L.L.map((a,i)=>i)};\n})();return 1;",
 "t": 10,
 "n": "lugar",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "window.qual=0;fixo=null;await ir(0,4.2);lado=.35;fixo=L.PL[0].mundo(.6,4.0);const t=await ate(()=>L.L[0].pres>.98,9000);await w(900);return{t,est:L.L[0].est,d:L.L[0].dist(),y:L.L[0].C.g.position.y-L.PL[0].A};",
+"js": "window.__r=await(async()=>{window.qual=0;fixo=null;await ir(0,4.2);lado=.35;fixo=L.PL[0].mundo(.6,4.0);const t=await ate(()=>L.L[0].pres>.98,9000);await w(900);return{t,est:L.L[0].est,d:L.L[0].dist(),y:L.L[0].C.g.position.y-L.PL[0].A};\n})();return 1;",
 "t": 2,
 "n": "memoria-pena",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* de dia some */setDayHour(12);const t=await ate(()=>L.L[0].est==='longe',6000);const c=[weather.cur.fog];setDayHour(23);await ate(()=>L.L[0].pres>.98,9000);/* pega a coisa: ele se vira */pega(0);await w(300);const it=ach('Pegar '+L.TIPO[0].coisa);const pode=it.cond();it.fn();fecha();await w(200);fixo=null;const a0=L.acertos,t2=await ate(()=>L.acertos>a0,16000);return{some:t,c,pode,tem:L.tem,est:L.L[0].est,acertou:t2,d:L.L[0].dist()};",
+"js": "window.__r=await(async()=>{/* de dia some */setDayHour(12);const t=await ate(()=>L.L[0].est==='longe',6000);const c=[weather.cur.fog];setDayHour(23);await ate(()=>L.L[0].pres>.98,9000);/* pega a coisa: ele se vira */pega(0);await w(300);const it=ach('Pegar '+L.TIPO[0].coisa);const pode=it.cond();it.fn();fecha();await w(200);fixo=null;const a0=L.acertos,t2=await ate(()=>L.acertos>a0,16000);return{some:t,c,pode,tem:L.tem,est:L.L[0].est,acertou:t2,d:L.L[0].dist()};\n})();return 1;",
 "t": 0.3,
 "n": "memoria-ira",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "const a=L.L[0];await ate(()=>a.clip&&/golpe/.test(a.clip),12000);const m={};lado=.9;await ate(()=>a.t>[.95,.85,1.25][0]||!a.clip,4000);return{clip:a.clip,t:a.t,ecos:L.ecos};",
+"js": "window.__r=await(async()=>{const a=L.L[0];await ate(()=>a.clip&&/golpe/.test(a.clip),12000);const m={};lado=.9;await ate(()=>a.t>[.95,.85,1.25][0]||!a.clip,4000);return{clip:a.clip,t:a.t,ecos:L.ecos};\n})();return 1;",
 "t": 0.05,
 "n": "memoria-golpe",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* bate: perde vida, e devolver fecha a pena */const a=L.L[0];await ate(()=>a.e,3000);const h=a.hp;L.bate(0,20);await w(120);const h2=a.hp,cl=a.clip;fixo=null;const it=ach('Devolver '+L.TIPO[0].coisa);const t=await ate(()=>it.cond(),12000);it.fn();lado=.5;await ate(()=>a.t>[6,6.4,6.6][0]&&a.est==='solta',12000);return{h,h2,cl,t,est:a.est,fim:L.fim};",
+"js": "window.__r=await(async()=>{/* bate: perde vida, e devolver fecha a pena */const a=L.L[0];await ate(()=>a.e,3000);const h=a.hp;L.bate(0,20);await w(120);const h2=a.hp,cl=a.clip;fixo=null;const it=ach('Devolver '+L.TIPO[0].coisa);const t=await ate(()=>it.cond(),12000);it.fn();lado=.5;await ate(()=>a.t>[6,6.4,6.6][0]&&a.est==='solta',12000);return{h,h2,cl,t,est:a.est,fim:L.fim};\n})();return 1;",
 "t": 0.05,
 "n": "memoria-devolve",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "const a=L.L[0],m0=p.coins;const t=await ate(()=>a.est==='livre',12000);await w(500);const tx=(document.querySelector('#dialogue')||document.querySelector('#dlg')||{}).textContent;return{t,lume:p.coins,tx,oco:a.oco,sv:V8.saveExtra().fantasmas};",
+"js": "window.__r=await(async()=>{const a=L.L[0],m0=p.coins;const t=await ate(()=>a.est==='livre',12000);await w(500);const tx=(document.querySelector('#dialogue')||document.querySelector('#dlg')||{}).textContent;return{t,lume:p.coins,tx,oco:a.oco,sv:V8.saveExtra().fantasmas};\n})();return 1;",
 "t": 1.2,
 "n": "memoria-fica",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "window.qual=1;fixo=null;await ir(1,4.2);lado=.35;fixo=L.PL[1].mundo(.6,4.0);const t=await ate(()=>L.L[1].pres>.98,9000);await w(900);return{t,est:L.L[1].est,d:L.L[1].dist(),y:L.L[1].C.g.position.y-L.PL[1].A};",
+"js": "window.__r=await(async()=>{window.qual=1;fixo=null;await ir(1,4.2);lado=.35;fixo=L.PL[1].mundo(.6,4.0);const t=await ate(()=>L.L[1].pres>.98,9000);await w(900);return{t,est:L.L[1].est,d:L.L[1].dist(),y:L.L[1].C.g.position.y-L.PL[1].A};\n})();return 1;",
 "t": 2,
 "n": "eco-pena",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* de dia some */setDayHour(12);const t=await ate(()=>L.L[1].est==='longe',6000);const c=[weather.cur.fog];setDayHour(23);await ate(()=>L.L[1].pres>.98,9000);/* pega a coisa: ele se vira */pega(1);await w(300);const it=ach('Pegar '+L.TIPO[1].coisa);const pode=it.cond();it.fn();fecha();await w(200);fixo=null;const a0=L.acertos,t2=await ate(()=>L.acertos>a0,16000);return{some:t,c,pode,tem:L.tem,est:L.L[1].est,acertou:t2,d:L.L[1].dist()};",
+"js": "window.__r=await(async()=>{/* de dia some */setDayHour(12);const t=await ate(()=>L.L[1].est==='longe',6000);const c=[weather.cur.fog];setDayHour(23);await ate(()=>L.L[1].pres>.98,9000);/* pega a coisa: ele se vira */pega(1);await w(300);const it=ach('Pegar '+L.TIPO[1].coisa);const pode=it.cond();it.fn();fecha();await w(200);fixo=null;const a0=L.acertos,t2=await ate(()=>L.acertos>a0,16000);return{some:t,c,pode,tem:L.tem,est:L.L[1].est,acertou:t2,d:L.L[1].dist()};\n})();return 1;",
 "t": 0.3,
 "n": "eco-ira",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "const a=L.L[1];await ate(()=>a.clip&&/golpe/.test(a.clip),12000);const m={};lado=.9;await ate(()=>a.t>[.95,.85,1.25][1]||!a.clip,4000);return{clip:a.clip,t:a.t,ecos:L.ecos};",
+"js": "window.__r=await(async()=>{const a=L.L[1];await ate(()=>a.clip&&/golpe/.test(a.clip),12000);const m={};lado=.9;await ate(()=>a.t>[.95,.85,1.25][1]||!a.clip,4000);return{clip:a.clip,t:a.t,ecos:L.ecos};\n})();return 1;",
 "t": 0.05,
 "n": "eco-golpe",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* bate: perde vida, e devolver fecha a pena */const a=L.L[1];await ate(()=>a.e,3000);const h=a.hp;L.bate(1,20);await w(120);const h2=a.hp,cl=a.clip;fixo=null;const it=ach('Devolver '+L.TIPO[1].coisa);const t=await ate(()=>it.cond(),12000);it.fn();lado=.5;await ate(()=>a.t>[6,6.4,6.6][1]&&a.est==='solta',12000);return{h,h2,cl,t,est:a.est,fim:L.fim};",
+"js": "window.__r=await(async()=>{/* bate: perde vida, e devolver fecha a pena */const a=L.L[1];await ate(()=>a.e,3000);const h=a.hp;L.bate(1,20);await w(120);const h2=a.hp,cl=a.clip;fixo=null;const it=ach('Devolver '+L.TIPO[1].coisa);const t=await ate(()=>it.cond(),12000);it.fn();lado=.5;await ate(()=>a.t>[6,6.4,6.6][1]&&a.est==='solta',12000);return{h,h2,cl,t,est:a.est,fim:L.fim};\n})();return 1;",
 "t": 0.05,
 "n": "eco-devolve",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "const a=L.L[1],m0=p.coins;const t=await ate(()=>a.est==='livre',12000);await w(500);const tx=(document.querySelector('#dialogue')||document.querySelector('#dlg')||{}).textContent;return{t,lume:p.coins,tx,oco:a.oco,sv:V8.saveExtra().fantasmas};",
+"js": "window.__r=await(async()=>{const a=L.L[1],m0=p.coins;const t=await ate(()=>a.est==='livre',12000);await w(500);const tx=(document.querySelector('#dialogue')||document.querySelector('#dlg')||{}).textContent;return{t,lume:p.coins,tx,oco:a.oco,sv:V8.saveExtra().fantasmas};\n})();return 1;",
 "t": 1.2,
 "n": "eco-fica",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "window.qual=2;fixo=null;await ir(2,4.2);lado=.35;fixo=L.PL[2].mundo(.6,4.0);const t=await ate(()=>L.L[2].pres>.98,9000);await w(900);return{t,est:L.L[2].est,d:L.L[2].dist(),y:L.L[2].C.g.position.y-L.PL[2].A};",
+"js": "window.__r=await(async()=>{window.qual=2;fixo=null;await ir(2,4.2);lado=.35;fixo=L.PL[2].mundo(.6,4.0);const t=await ate(()=>L.L[2].pres>.98,9000);await w(900);return{t,est:L.L[2].est,d:L.L[2].dist(),y:L.L[2].C.g.position.y-L.PL[2].A};\n})();return 1;",
 "t": 2,
 "n": "remorso-pena",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* de dia some */setDayHour(12);const t=await ate(()=>L.L[2].est==='longe',6000);const c=[weather.cur.fog];setDayHour(23);await ate(()=>L.L[2].pres>.98,9000);/* pega a coisa: ele se vira */pega(2);await w(300);const it=ach('Pegar '+L.TIPO[2].coisa);const pode=it.cond();it.fn();fecha();await w(200);fixo=null;const a0=L.acertos,t2=await ate(()=>L.acertos>a0,16000);return{some:t,c,pode,tem:L.tem,est:L.L[2].est,acertou:t2,d:L.L[2].dist()};",
+"js": "window.__r=await(async()=>{/* de dia some */setDayHour(12);const t=await ate(()=>L.L[2].est==='longe',6000);const c=[weather.cur.fog];setDayHour(23);await ate(()=>L.L[2].pres>.98,9000);/* pega a coisa: ele se vira */pega(2);await w(300);const it=ach('Pegar '+L.TIPO[2].coisa);const pode=it.cond();it.fn();fecha();await w(200);fixo=null;const a0=L.acertos,t2=await ate(()=>L.acertos>a0,16000);return{some:t,c,pode,tem:L.tem,est:L.L[2].est,acertou:t2,d:L.L[2].dist()};\n})();return 1;",
 "t": 0.3,
 "n": "remorso-ira",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "const a=L.L[2];await ate(()=>a.clip&&/golpe/.test(a.clip),12000);const m={};lado=.9;await ate(()=>a.t>[.95,.85,1.25][2]||!a.clip,4000);return{clip:a.clip,t:a.t,ecos:L.ecos};",
+"js": "window.__r=await(async()=>{const a=L.L[2];await ate(()=>a.clip&&/golpe/.test(a.clip),12000);const m={};lado=.9;await ate(()=>a.t>[.95,.85,1.25][2]||!a.clip,4000);return{clip:a.clip,t:a.t,ecos:L.ecos};\n})();return 1;",
 "t": 0.05,
 "n": "remorso-golpe",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* bate: perde vida, e devolver fecha a pena */const a=L.L[2];await ate(()=>a.e,3000);const h=a.hp;L.bate(2,20);await w(120);const h2=a.hp,cl=a.clip;fixo=null;const it=ach('Devolver '+L.TIPO[2].coisa);const t=await ate(()=>it.cond(),12000);it.fn();lado=.5;await ate(()=>a.t>[6,6.4,6.6][2]&&a.est==='solta',12000);return{h,h2,cl,t,est:a.est,fim:L.fim};",
+"js": "window.__r=await(async()=>{/* bate: perde vida, e devolver fecha a pena */const a=L.L[2];await ate(()=>a.e,3000);const h=a.hp;L.bate(2,20);await w(120);const h2=a.hp,cl=a.clip;fixo=null;const it=ach('Devolver '+L.TIPO[2].coisa);const t=await ate(()=>it.cond(),12000);it.fn();lado=.5;await ate(()=>a.t>[6,6.4,6.6][2]&&a.est==='solta',12000);return{h,h2,cl,t,est:a.est,fim:L.fim};\n})();return 1;",
 "t": 0.05,
 "n": "remorso-devolve",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "const a=L.L[2],m0=p.coins;const t=await ate(()=>a.est==='livre',12000);await w(500);const tx=(document.querySelector('#dialogue')||document.querySelector('#dlg')||{}).textContent;return{t,lume:p.coins,tx,oco:a.oco,sv:V8.saveExtra().fantasmas};",
+"js": "window.__r=await(async()=>{const a=L.L[2],m0=p.coins;const t=await ate(()=>a.est==='livre',12000);await w(500);const tx=(document.querySelector('#dialogue')||document.querySelector('#dlg')||{}).textContent;return{t,lume:p.coins,tx,oco:a.oco,sv:V8.saveExtra().fantasmas};\n})();return 1;",
 "t": 1.2,
 "n": "remorso-fica",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 },
 {
-"js": "/* desfeito à espada: volta na outra noite */fecha();V8.applyExtra({fantasmas:{}});window.qual=1;fixo=null;await ir(1,5);await ate(()=>L.L[1].e,9000);const a=L.L[1];for(let i=0;i<14&&a.e;i++){L.bate(1,30);await w(150);}const s=a.est;await ate(()=>a.est==='longe',6000);await w(1500);const x=a.est,v=L.volta1;gameDay+=1;setDayHour(23);const t=await ate(()=>a.est==='pena',12000);return{s,x,v,t,hp:a.hp};",
+"js": "window.__r=await(async()=>{/* desfeito à espada: volta na outra noite */fecha();V8.applyExtra({fantasmas:{}});window.qual=1;fixo=null;await ir(1,5);await ate(()=>L.L[1].e,9000);const a=L.L[1];for(let i=0;i<14&&a.e;i++){L.bate(1,30);await w(150);}const s=a.est;await ate(()=>a.est==='longe',6000);await w(1500);const x=a.est,v=L.volta1;gameDay+=1;setDayHour(23);const t=await ate(()=>a.est==='pena',12000);return{s,x,v,t,hp:a.hp};\n})();return 1;",
 "t": 0.2,
 "n": "espada",
-"v": "return __er"
+"v": "return[JSON.stringify(window.__r),window.__er]"
 }
 ]
+}

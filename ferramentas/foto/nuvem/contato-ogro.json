@@ -1,0 +1,17 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};\nconst P0=window.P0=V8.pedreira,q0=P0.mundo(1.5,23);teleport('vila',q0.x,q0.z,0,true);await new Promise(r=>setTimeout(r,700));{const p=document.getElementById('pas');for(let i=0;i<50&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,250));}}player.pos.x=q0.x;player.pos.z=q0.z;setDayHour(12);\nwindow.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};const L=window.L=V8.ogroLuta;await L.monta();if(L.erro)return 'MONTA '+L.erro;const a=window.a=L.ogro,p=window.p=L.quem();window.em=(x,z)=>{const q=a.mun(x,z);p.pos.x=q[0];p.pos.z=q[1];};window.lado=.25;\nwindow.vida=setInterval(()=>{p.hp=p.maxHp;p.dead=false;p.bleed=0;p.st=p.maxSt;if(!window.solto){const b=Math.atan2(a.x-p.pos.x,a.z-p.pos.z);p.yaw=b;camYaw=b+lado;}},20);window.pr=()=>{a.solta();a.troca(null,'vigia',0,.1);a.tP=9;a.est='luta';a.cd.agarra=99;};\nawait w(3500);return{A:P0.A,yaw:P0.yaw,ms:L.ms,est:a.est,d:a.longe,tri:a.C.tri};",
+"t": 10,
+"n": "lugar",
+"v": "return __er"
+},
+{
+"js": "window.__r=await(async()=>{const D=L.D,o={};let cl;const m=(a,f)=>{let s=0,u=D.t;return new Promise(r=>{const g=()=>{const t=D.t;if(t>u&&t>=a[0]&&t<=a[1]&&f())s+=t-u;u=t;if(D.clip!==cl||t>a[1]+.1)r(+s.toFixed(3));else requestAnimationFrame(g);};g();});};for(const[c,J,r]of[['cima',[1.52,1.70],.52],['varre',[1.02,1.44],.50]]){for(const d of[2.2,3.0]){cl=c;const s=Math.sin(D.yaw),k=Math.cos(D.yaw);p.pos.x=D.x+s*d*1.15;p.pos.z=D.z+k*d*1.15;p.rollT=9;D.toca(c,.1);o[c+d]=await m(J,()=>{p.rollT=9;return D.pega(r);});}}p.rollT=0;return o;\n})();return 1;",
+"t": 0.1,
+"n": "contato-ogro",
+"v": "return[JSON.stringify(window.__r),window.__er]"
+}
+]
+}
