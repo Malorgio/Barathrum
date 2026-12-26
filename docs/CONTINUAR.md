@@ -48,7 +48,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 
 ### A. Gráfico e fluidez (conversa principal)
 
-- [ ] **Escala dos inimigos** (Felipe, 25/12: "parecem de miniatura perto do protagonista"). A gente do jogo é cerca de 15% maior que o metro das fichas; os inimigos seguem a ficha. Correção com a conversa Inimigos, na frente do Urso e do Javali.
+- [x] **Escala dos inimigos**: feita e na `main` (`540da25`, 25/12). Régua única de 1,15; Gundar só medido (6,47 m).
 - [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30
   - **Primeira medida válida (25/12, 21h50, M1 na tomada, janela 1440×900, versão `cd837ca`, com outras conversas trabalhando no Mac).** Mediana em ms por quadro: gelo 31,1; capim 22,3; mata 20,6; cinza 22,6; areia 26,1; brejo 17,7; Santa Caução 21,0; noite 22,2; **Aldermere 34,8**; Aurelia 22,4; Ukhumar 23,0; Derradeira 19,9; **Salmoura (cais) 36,4**; Ferrugal 21,6; Hrafnvik 27,8; Nevoeiro 18,5.
   - **Esses números são com a imagem reduzida.** O jogo baixa a resolução sozinho para segurar o ritmo e estava em 0,67 a 0,83 do normal (cerca de 960×600). Aliviar serve também para a imagem voltar a 1600×1000.
