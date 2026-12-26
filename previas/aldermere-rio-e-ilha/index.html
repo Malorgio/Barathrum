@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Aldermere, planta cotada</title><style>body{margin:0;background:#e9d9b4}canvas{display:block}</style><canvas id="c" width="2200" height="1500"></canvas>
+<script type="module">
+import * as P from './planta.js';import {HOJE} from './relevo-hoje.js';
+const c=document.getElementById('c').getContext('2d'),E=2.72,X=x=>1060+x*E+20,Z=z=>660+z*E,li=(L,w,cor,f)=>{c.beginPath();L.forEach((p,i)=>i?c.lineTo(X(p[0]),Z(p[1])):c.moveTo(X(p[0]),Z(p[1])));if(f){c.closePath();c.fillStyle=cor;c.fill();}else{c.strokeStyle=cor;c.lineWidth=w*E;c.lineJoin='round';c.lineCap='butt';c.stroke();}};
+const hoje=(x,z)=>{const u=(x+900)/30,v=(z+900)/30,i=Math.min(59,u|0),j=Math.min(59,v|0),a=u-i,b=v-j;return(HOJE[j][i]*(1-a)+HOJE[j][i+1]*a)*(1-b)+(HOJE[j+1][i]*(1-a)+HOJE[j+1][i+1]*a)*b;};
+c.fillStyle='#e9d9b4';c.fillRect(0,0,2200,1500);
+/* relevo em volta */for(let x=-400;x<430;x+=3)for(let z=-242;z<310;z+=3){if(P.noMuro(x,z))continue;const h=hoje(x,z),d=(hoje(x+6,z)-h)*.5+(hoje(x,z+6)-h)*.5,t=Math.max(-40,Math.min(40,d*7));c.fillStyle=`rgb(${196-h*.55+t},${188-h*.45+t},${132-h*.25+t})`;c.fillRect(X(x),Z(z),3*E+1,3*E+1);}
+li(P.TORRES,0,'#d8c79a',1);
+for(const h of P.HORTAS)li(h,0,'#9fae6b',1);
+for(const k in P.RIO)li(P.RIO[k].L,P.RIO[k].w*2+3,'#8d7f5f');for(const k in P.RIO)li(P.RIO[k].L,P.RIO[k].w*2,'#7fa0a6');
+for(const v of[...P.CAIS,...P.RUAS,...P.ILHA_RUAS])li(v.L,v.w,'#f1e6c6');for(const p of P.PRACAS)li(p.Q,0,'#f1e6c6',1);
+for(const p of P.PONTES){li([p.a,p.b],p.w+1.4,'#6d5f49');li([p.a,p.b],p.w,'#e3d3ab');}
+const caixa=(o,cor,e=.9)=>{c.save();c.translate(X(o.x),Z(o.z));c.rotate(o.ang);c.fillStyle=cor;c.strokeStyle='#4a3a28';c.lineWidth=e;c.fillRect(-o.w/2*E,-o.d/2*E,o.w*E,o.d*E);c.strokeRect(-o.w/2*E,-o.d/2*E,o.w*E,o.d*E);if(o.tipo){c.beginPath();c.moveTo(-o.w/2*E,0);c.lineTo(o.w/2*E,0);c.stroke();}c.restore();};
+const O=P.lotes();O.forEach((o,i)=>caixa(o,o.tipo==='ponte'?'#a5825c':i%3?'#5f7285':'#7a5a48'));
+{const g=P.CLAUSTRO;caixa({x:g.c[0],z:g.c[1],w:g.l,d:g.w,ang:0},'#6b7c8c',1.5);caixa({x:g.c[0],z:g.c[1],w:g.l-16,d:g.w-16,ang:0},'#a9b777',1);}
+{const g=P.ESCOLA;caixa({x:g.c[0],z:g.c[1],w:g.l,d:g.w,ang:g.ang},'#6b7c8c',1.5);caixa({x:g.c[0],z:g.c[1],w:g.l-14,d:g.w-14,ang:g.ang},'#d8c79a',1);}
+{const g=P.IGREJA;caixa({x:g.c[0],z:g.c[1],w:g.l,d:g.w*.62,ang:0},'#3f566c',2);caixa({x:g.c[0]+8,z:g.c[1],w:14,d:g.w+16,ang:0},'#3f566c',2);}
+{const p=P.PRACAS[0].fonte;c.beginPath();c.arc(X(p[0]),Z(p[1]),5*E,0,7);c.fillStyle='#7fa0a6';c.fill();c.strokeStyle='#4a3a28';c.lineWidth=2;c.stroke();}
+for(let i=0;i<P.TORRES.length;i++){const a=P.TORRES[i],b=P.TORRES[(i+1)%P.TORRES.length],ag=P.VAOS_DE_AGUA.some(v=>v[0]===i);li([a,b],3.2,ag?'#8a7a5e':'#4f4536');}
+P.TORRES.forEach((t,i)=>{const p=P.PORTOES.find(q=>q.t===i);for(const s of p?[-1,1]:[0]){const n=P.TORRES[(i+1)%16],m=P.TORRES[(i+15)%16],l=Math.hypot(n[0]-m[0],n[1]-m[1]);c.beginPath();c.arc(X(t[0]+(n[0]-m[0])/l*8*s),Z(t[1]+(n[1]-m[1])/l*8*s),5*E,0,7);c.fillStyle='#cdbd97';c.fill();c.strokeStyle='#4f4536';c.lineWidth=2.5;c.stroke();}});
+/* letras */const tx=(s,x,z,t=17,cor='#2c2014',al='center')=>{c.font=`${t}px "Alegreya",Georgia,serif`;c.textAlign=al;c.lineWidth=5;c.strokeStyle='rgba(240,228,196,.92)';c.strokeText(s,X(x),Z(z));c.fillStyle=cor;c.fillText(s,X(x),Z(z));};
+for(const p of P.PRACAS)tx(p.n,p.Q.reduce((a,q)=>a+q[0],0)/p.Q.length,p.Q.reduce((a,q)=>a+q[1],0)/p.Q.length+(p.fonte?14:0),18);
+tx('St. Cuthbert, 83 m',108,22,18,'#fff8e2');tx('Claustro',36,18,16);tx('Escola',-34,142,16);tx('Porto do rio',-196,18,17,'#1d3b44');tx('nasce na serra',398,160,17,'#1d3b44');tx('desce a Salmoura, 2,2 km',-318,268,17,'#1d3b44');
+for(const p of P.PORTOES){const t=P.TORRES[p.t],k=1+26/Math.hypot(...t);tx(p.n,t[0]*k,t[1]*k,17,'#5a1f14');tx('para '+p.rumo,t[0]*k,t[1]*k+7.5,14);}
+for(const p of P.PONTES)tx(p.n.replace(', sul','')+(p.casas?', com casas':''),(p.a[0]+p.b[0])/2+(p.casas?-34:30),(p.a[1]+p.b[1])/2,14);
+const cota=(a,b,s,dx=0,dz=-3)=>{c.strokeStyle='#7a2a1a';c.lineWidth=1.6;c.beginPath();c.moveTo(X(a[0]),Z(a[1]));c.lineTo(X(b[0]),Z(b[1]));for(const p of[a,b]){c.moveTo(X(p[0])-5,Z(p[1])-5);c.lineTo(X(p[0])+5,Z(p[1])+5);}c.stroke();tx(s,(a[0]+b[0])/2+dx,(a[1]+b[1])/2+dz,17,'#7a2a1a');};
+cota([-313,222],[316,222],'629 m de muro a muro');cota([352,-198],[352,188],'386 m',14,0);cota([-206,-17+2],[-222,-47],'42 m',14,8);cota([-7,62],[-7,92],'30 m',12,0);
+c.fillStyle='#2c2014';c.font='46px "Cinzel",Georgia,serif';c.textAlign='left';c.fillText('ALDERMERE',60,1440);c.font='19px "Alegreya",Georgia,serif';
+const n={};O.forEach(o=>n[o.tipo]=(n[o.tipo]||0)+1);window.N=n;
+c.fillText(`${O.length} casas · rua principal 14 m · ruas de 9 e 6 m · becos de 3 m · cais de 8 m`,400,1428);c.fillText('Água 4,0 m · cais 7,4 m · ruas de 7,8 a 11,5 m, subindo da beira do rio até o muro · muro de 8 m, torres de 14 m',400,1456);
+c.strokeStyle='#2c2014';c.lineWidth=4;c.beginPath();c.moveTo(1820,1440);c.lineTo(1820+100*E,1440);c.stroke();c.fillText('100 m',1820+100*E+14,1446);
+/* corte e aterro dentro do muro */let q=0,co=0,at=0,mc=0,ma=0;for(let x=-315;x<318;x+=6)for(let z=-200;z<200;z+=6)if(P.noMuro(x,z)&&P.agua(x,z)>0){const d=P.chao(x,z)-hoje(x,z);q++;if(d>0){at+=d;ma=Math.max(ma,d);}else{co-=d;mc=Math.max(mc,-d);}}window.TERRA={aterroMedio:+(at/q).toFixed(1),maiorAterro:ma.toFixed(1),maiorCorte:mc.toFixed(1)};
+document.title='pronto';
+</script></html>
