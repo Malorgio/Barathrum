@@ -77,7 +77,10 @@ dados['caes'] = pacote('caes', arquivos('assets/caes'))  # Matilha Pestilenta e 
 dados['feras'] = pacote('feras', arquivos('assets/feras'))  # Urso Faminto e Javali atroz, o covil e o roçado
 dados['mae'] = pacote('mae', arquivos('assets/mae'))  # Mãe do Charco e a cria
 dados['carmesim'] = pacote('carmesim', arquivos('assets/carmesim'))  # o primeiro dragão e a torre queimada
+dados['negro'] = pacote('negro', arquivos('assets/negro'))  # o Dragão Negro
+dados['ogro'] = pacote('ogro', arquivos('assets/ogro'))  # o Ogro e as peças da pedreira
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
+dados['fantasmas'] = pacote('fantasmas', arquivos('assets/fantasmas'))  # Memória, Eco e Remorso, e as peças dos três lugares
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
@@ -104,6 +107,15 @@ for n, t in dados.items():
 for n in ('intro.mp4', 'lago.mp4'):
     if not os.path.exists('mac/app/dados/' + n) or not filecmp.cmp('assets/telas/' + n, 'mac/app/dados/' + n, shallow=False):
         shutil.copyfile('assets/telas/' + n, 'mac/app/dados/' + n)
+# Um PNG por item, solto: só o que aparece na tela é lido.
+os.makedirs('mac/app/dados/itens', exist_ok=True)
+_ic = sorted(p.split('/')[-1] for p in glob.glob('assets/itens/*.png'))
+for p in glob.glob('mac/app/dados/itens/*'):
+    if p.split('/')[-1] not in _ic: os.remove(p)
+for n in _ic:
+    if not os.path.exists('mac/app/dados/itens/' + n) or not filecmp.cmp('assets/itens/' + n, 'mac/app/dados/itens/' + n, shallow=False):
+        shutil.copyfile('assets/itens/' + n, 'mac/app/dados/itens/' + n)
+html = html.replace('/*@ITENS@*/[]', json.dumps([n[:-4] for n in _ic]))
 # O index.html da raiz usa a mesma pasta de dados, para não guardar tudo em dobro.
 for out, base in (('index.html', 'mac/app/dados/'), ('mac/app/index.html', 'dados/')):
     open(out, 'w', encoding='utf8').write(html.replace('@DADOS@', base))

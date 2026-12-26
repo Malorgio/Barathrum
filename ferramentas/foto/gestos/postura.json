@@ -1,0 +1,29 @@
+{
+ "antes": 4000,
+ "passos": [
+  {
+   "n": "ini",
+   "js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<300&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
+   "t": 200
+  },
+  {
+   "js": "window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.__cor=async f=>{for(let i=0;i<80&&!f();i++)await w2(50);return !!f();};return (()=>{const V=__v8,p=V.player,c=V.camera;window.__er=window.__er||[];if(!window.__pz){window.__pz=1;addEventListener('error',e=>__er.push(e.message));\nconst t=V.tickCam;V.tickCam=d=>{t(d);if(!window.__an)return;const a=p.yaw+__an,r=5.2,y=V.P.g.position.y;c.fov=30;c.near=.1;c.updateProjectionMatrix();c.position.set(p.pos.x+Math.sin(a)*r,y+1.35,p.pos.z+Math.cos(a)*r);c.lookAt(p.pos.x+Math.sin(p.yaw)*.15,y+1.02,p.pos.z+Math.cos(p.yaw)*.15);c.updateMatrixWorld();};\nconst k=document.createElement('canvas');k.id='folha';k.width=1440;k.height=900;k.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;display:none;background:#111';document.body.appendChild(k);\nwindow.__folha=(T,ini,passo)=>new Promise(ok=>{k.style.display='none';const g=k.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,1440,900);const t0=performance.now();let i=0;ini&&ini();const S=V.renderer.domElement;const f=()=>{passo&&passo((performance.now()-t0)/1000);const t=(performance.now()-t0)/1000;while(i<T.length&&t>=T[i]){const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,Math.floor(i/4)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(t.toFixed(2)+' s',(i%4)*360+8,Math.floor(i/4)*450+20);i++;}if(i<T.length)requestAnimationFrame(f);else{k.style.display='block';ok(__er.slice(0,3).join('|')||'ok');}};requestAnimationFrame(f);});}\ndocument.body.classList.add('playing');return V.P.sword.userData.arma+' '+p.pos.x.toFixed(0)+','+p.pos.z.toFixed(0);})()",
+   "t": 300
+  },
+  {
+   "n": "guarda",
+   "js": "const V=__v8,p=V.player,k=document.getElementById('folha'),g=k.getContext('2d'),S=V.renderer.domElement;p.god=true;g.fillStyle='#111';g.fillRect(0,0,1440,900);let i=0;const tira=async(t)=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,(i>>2)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(t,(i%4)*360+8,(i>>2)*450+20);r();})));i++;};k.style.display='none';const arma=async id=>{V.dar('w:'+id);for(let n=0;n<40&&p.weapon!==id;n++){V.acao('arma');await w2(30);}V.arma.st='mao';await w2(1900);};await arma('espada');for(const[a,t]of[[.0,'frente'],[1.57,'lado'],[2.5,'costas 3/4'],[-.7,'3/4']]){__an=a;await w2(300);await tira('mao '+t);}V.arma.troca();for(const m of[350,500,700,1500]){__an=-.7;await w2(m);await tira('guardando +'+m);}k.style.display='block';return JSON.stringify({gu:V.P.gs.gu,er:__er.slice(0,3)})",
+   "t": 150
+  },
+  {
+   "n": "armas",
+   "js": "const V=__v8,p=V.player,k=document.getElementById('folha'),g=k.getContext('2d'),S=V.renderer.domElement;p.god=true;g.fillStyle='#111';g.fillRect(0,0,1440,900);let i=0;const tira=async(t)=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,(i>>2)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(t,(i%4)*360+8,(i>>2)*450+20);r();})));i++;};k.style.display='none';const arma=async id=>{V.dar('w:'+id);for(let n=0;n<40&&p.weapon!==id;n++){V.acao('arma');await w2(30);}V.arma.st='mao';await w2(1900);};__an=-.7;for(const id of ['machado','lanca','espadaLonga','arco','besta','maca','adaga','montante']){try{await arma(id);}catch(e){}await tira(p.weapon);}k.style.display='block';return JSON.stringify({gu:V.P.gs.gu,er:__er.slice(0,3)})",
+   "t": 150
+  },
+  {
+   "n": "corpo",
+   "js": "const V=__v8,p=V.player,k=document.getElementById('folha'),g=k.getContext('2d'),S=V.renderer.domElement;p.god=true;g.fillStyle='#111';g.fillRect(0,0,1440,900);let i=0;const tira=async(t)=>{await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,(i>>2)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(t,(i%4)*360+8,(i>>2)*450+20);r();})));i++;};k.style.display='none';const arma=async id=>{V.dar('w:'+id);for(let n=0;n<40&&p.weapon!==id;n++){V.acao('arma');await w2(30);}V.arma.st='mao';await w2(1900);};await arma('espada');__an=-.7;V.acao('frente');await w2(900);await tira('andando em guarda');V.acao('frente',true);V.arma.troca();await w2(2500);await tira('descanso');p.hp=p.maxHp*.12;await w2(1800);await tira('ferido');p.hp=p.maxHp;p.cold=95;await w2(2800);p.cold=95;await w2(300);await tira('frio');p.cold=0;p.hunger=0;p.thirst=0;await w2(4500);await tira('fome');p.hunger=p.thirst=90;p.st=1;await w2(400);await tira('cansado');p.hp=p.maxHp*.12;V.arma.troca();await w2(1800);await tira('ferido em guarda');p.hp=p.maxHp;await w2(2500);V.acao('bloquear');await w2(500);await tira('bloqueio');V.acao('bloquear',true);k.style.display='block';return JSON.stringify({gu:V.P.gs.gu,er:__er.slice(0,3)})",
+   "t": 150
+  }
+ ]
+}

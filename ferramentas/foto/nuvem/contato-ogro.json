@@ -1,0 +1,17 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};\nconst P0=window.P0=V8.pedreira,q0=P0.mundo(1.5,23);teleport('vila',q0.x,q0.z,0,true);await new Promise(r=>setTimeout(r,700));{const p=document.getElementById('pas');for(let i=0;i<50&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,250));}}player.pos.x=q0.x;player.pos.z=q0.z;setDayHour(12);\nwindow.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};const L=window.L=V8.ogroLuta;await L.monta();if(L.erro)return 'MONTA '+L.erro;const a=window.a=L.ogro,p=window.p=L.quem();window.em=(x,z)=>{const q=a.mun(x,z);p.pos.x=q[0];p.pos.z=q[1];};window.lado=.25;\nwindow.vida=setInterval(()=>{p.hp=p.maxHp;p.dead=false;p.bleed=0;p.st=p.maxSt;if(!window.solto){const b=Math.atan2(a.x-p.pos.x,a.z-p.pos.z);p.yaw=b;camYaw=b+lado;}},20);window.pr=()=>{a.solta();a.troca(null,'vigia',0,.1);a.tP=9;a.est='luta';a.cd.agarra=99;};\nawait w(3500);return{A:P0.A,yaw:P0.yaw,ms:L.ms,est:a.est,d:a.longe,tri:a.C.tri};",
+"t": 10,
+"n": "lugar",
+"v": "return __er"
+},
+{
+"js": "window.__r=(()=>{const D=L.ogro,o={},st=.01;for(const[c,J,r]of[['cima',[1.52,1.70],.52],['varre',[1.02,1.44],.50]]){let mx=0,md=0,on=0;for(let d=1.4;d<=4.4;d+=.3)for(let g=-1.2;g<=1.21;g+=.2){p.pos.x=D.x+Math.sin(D.yaw+g)*d*1.15;p.pos.z=D.z+Math.cos(D.yaw+g)*d*1.15;let a=-1,b=-1;for(let t=J[0];t<=J[1]+1e-6;t+=st){D.troca(c,null,t,.01);D.bl=0;if(D.pega(r)){if(a<0)a=t;b=t;}}if(a>=0){on++;const q=b-a+st;if(q>mx){mx=q;md=[+d.toFixed(1),+g.toFixed(1),+a.toFixed(2),+b.toFixed(2)];}}}o[c]=[+mx.toFixed(2),md,on];}D.troca(null,'vigia',0,.1);return o;})();return 1;",
+"t": 0.1,
+"n": "contato-ogro",
+"v": "return[JSON.stringify(window.__r),window.__er]"
+}
+]
+}

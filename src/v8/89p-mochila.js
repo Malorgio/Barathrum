@@ -5,7 +5,7 @@
    a mesma (72-inventario): só deixou de ser desenhada em grade. */
 {
   const ORD=['armas','vestes','cura','comida','munição','ofício','mercadoria','missão'];
-  const NOME={armas:'Armas',vestes:'Vestes',cura:'Cura',comida:'Comida','munição':'Munição','ofício':'Ofício',mercadoria:'Mercadoria','missão':'Coisas da jornada'};
+  const NOME={armas:'Armas',vestes:'Vestes',cura:'Cura',comida:'Comida','munição':'Munição','ofício':'Ofício',mercadoria:'Mercadoria','missão':'Coisas de lugar'};
   const css=document.createElement('style');css.textContent=`
   #equipList .v8lista{grid-template-columns:minmax(230px,300px) minmax(0,1fr) minmax(260px,340px)!important;gap:0 44px!important;align-items:start}
   .v8lista .v8cab{padding-bottom:14px;margin-bottom:18px;border-bottom:1px solid rgba(161,139,101,.2)}
@@ -63,7 +63,7 @@
   @media(max-width:980px){#equipList .v8lista{grid-template-columns:1fr!important}}
   `;document.head.appendChild(css);
   const _r=renderEquip;
-  renderEquip=function(){_r.apply(this,arguments);const el=document.getElementById('equipList'),inv=el&&el.querySelector('.v8inv');if(!inv)return;inv.classList.add('v8lista');
+  renderEquip=function(){_r.apply(this,arguments);const el=document.getElementById('equipList'),inv=el&&el.querySelector('.v8inv');if(!inv)return;inv.classList.add('v8lista','v8grade');
     const L=V8.bolsa(),de=k=>L.find(i=>i.key===k),gr=inv.querySelector('#v8gr');if(!gr)return;
     const ns=[...gr.querySelectorAll('.v8i')].map(n=>({n,i:de(n.dataset.k)})).filter(o=>o.i);
     ns.sort((a,b)=>(ORD.indexOf(a.i.cat)-ORD.indexOf(b.i.cat))||a.i.nome.localeCompare(b.i.nome));
@@ -77,7 +77,7 @@
     gr.addEventListener('pointermove',e=>e.stopPropagation(),true);
     const base=document.createElement('div');base.className='v8base';inv.appendChild(base);const ci=gr.parentNode.querySelector(':scope > .v8ci');if(ci)base.appendChild(ci);const lo=inv.querySelector('#v8loja');if(lo)base.appendChild(lo);
     const rod=document.createElement('div');rod.className='v8rod';const t=k=>V8.tecla?V8.tecla(k):'';
-    rod.innerHTML='<span><kbd>Enter</kbd>usar ou vestir</span><span><kbd>Del</kbd>largar</span><span><kbd>Shift</kbd>marcar vários</span><span><kbd>'+(t('mochila')||'Tab')+'</kbd>fechar</span>';base.appendChild(rod);
+    rod.innerHTML='<span class="lume">Lume <b>'+Math.floor(player.coins)+'</b></span><span><kbd>Enter</kbd>usar ou vestir</span><span><kbd>Del</kbd>largar</span><span><kbd>Shift</kbd>marcar vários</span><span><kbd>'+(t('mochila')||'Tab')+'</kbd>fechar</span>';base.appendChild(rod);
     /* a ficha ganha o retrato 3D da coisa escolhida */
     const fi=inv.querySelector('#v8fi');if(fi){const pin=()=>{const k=fi.dataset.k,i=k&&de(k);if(!i||fi.querySelector('.v8fx'))return;const h=fi.querySelector('h3');if(!h||!V8.img)return;
       const w=document.createElement('div');w.innerHTML=V8.img(i.k);const im=w.firstElementChild;if(im){im.classList.add('v8fx');h.after(im);}};

@@ -100,7 +100,7 @@
       toca(k,lista[Math.floor(Math.random()*lista.length)],{t:Math.random()*3,entra:a&&a.w>.5?.8:.45,bracos,vel:.85+Math.random()*.25});}};
   let tq=0;
   V8.anima.quietos=function(dt){tq+=dt;const px=player.pos.x,pz=player.pos.z;
-    quieto(P,dt,!(V8.agacha>.05)&&!V8.gestoOn&&!player.dead&&player.atkT<=0&&!player.blocking&&player.rollT<=0&&!player.charging,['Idle_Loop','Idle_Loop','Idle_LookAround_Loop'],false);
+    quieto(P,dt,!(P.gs&&(P.gs.gu>.02||P.gs.fe>.05||P.gs.fr>.05))&&!(V8.agacha>.05)&&!V8.gestoOn&&!player.dead&&player.atkT<=0&&!player.blocking&&player.rollT<=0&&!player.charging,['Idle_Loop','Idle_Loop','Idle_LookAround_Loop'],false);
     for(const o of villagers){const k=o.k;if(!k||!k.g||!k.g.parent||!k.m8)continue;const d=Math.hypot(k.g.position.x-px,k.g.position.z-pz);
       quieto(k,dt,!o.dead&&!(o.atkT>0)&&!(o.hurtT>0)&&d<22&&k.g.visible,IDLE,!k.tool);}};
   const _pa=V8.poseAll;V8.poseAll=function(dt){if(dt>0)V8.anima.quietos(Math.min(dt,.05));_pa(dt);};

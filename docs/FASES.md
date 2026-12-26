@@ -36,6 +36,9 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
 | Som | sons gravados e trilha adaptada no jogo em 26/12; 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Lago da Revelação | 1 a 4 em prévia; próxima, 5, auditoria e encaixe | `LAGO-DA-REVELACAO.md`, `previas/lago-da-revelacao/` |
+| Itens | catálogo, 201 ícones, bolsa em grade e chão no jogo desde 26/12 ([CATALOGO-ITENS.md](CATALOGO-ITENS.md)) | cinco ícones que faltam; modelo 3D de cada raro igual ao ícone |
+| Corpo, roupa e rosto | postura de guarda, ombreira, cicatriz e corpo ferido, 26/12 | pano com caimento, cabelo que molha e balança |
+| Distância e carga | cidade à frente carrega antes, 26/12 | travadas ao carregar; silhueta de longe; orçamento medido na tomada |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
 
 A ordem geral é de Felipe: **mundo modelado, com textura e ambiente, primeiro; depois gente e rotinas; medir FPS por último.**
@@ -309,8 +312,8 @@ Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio
 | 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
 | 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
 | 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
-| 4 | Ogro | Prévia aprovada em 26/12; a caminho do jogo |
-| 5 | Os outros quatro dragões, Memórias, Ecos e Remorso, Tormento, drakes | Por fazer |
+| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
+| 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))

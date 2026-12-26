@@ -1,0 +1,5 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Oficina · Negro</title><base href="../../ferrugal/trecho/"><p id="s">Esculpindo; leva alguns segundos.</p>
+<script type="module">window.__e=[];window.onerror=(m,f,l)=>__e.push(m+' '+f+':'+l);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const u=f=>new URL('../../inimigos/negro/'+f,document.baseURI).href,{THREE}=await import(new URL('../../chefes/corpo.js',document.baseURI).href),c=await import(u('corpo.js')),{guarda}=await import(new URL('../../inimigos/nevoa/corpo.js',document.baseURI).href),m=new THREE.MeshBasicMaterial(),t=performance.now(),M=Object.fromEntries(['escama','chifre','dente','asa','olho','limo'].map(n=>[n,m])),R={};
+for(const n of(new URLSearchParams(location.search).get('t')||'negro').split(',')){const C=c.faz(M),b=await guarda(C),r=await fetch('/assado/negro/'+n+'.bin',{method:'POST',body:b});R[n]=[C.tri,+(b.length/1e6).toFixed(2),r.status,C.malhas.map(h=>h.name+':'+h.geometry.index.count/3).join(' ')];}
+window.info={ms:performance.now()-t|0,R};document.getElementById('s').textContent=JSON.stringify(info);window.pronto=1;</script></html>

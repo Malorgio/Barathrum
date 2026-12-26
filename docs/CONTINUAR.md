@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 25/12/2026, 17h. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 26/12/2026, 18h. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
@@ -73,12 +73,16 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 - [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
 
 ### B. Inimigos (conversa Inimigos)
+- [x] **Catálogo de itens** (kit de Felipe, 26/12; `89zz5-catalogo.js`, tabela em [CATALOGO-ITENS.md](CATALOGO-ITENS.md)): 57 raros, épicos e únicos com nome, história, efeito e preço em Lume; 201 ícones pintados em `assets/itens`, o mesmo na bolsa, na carga, no chão, no saque e na loja; o que saiu da lista vira outro item ou Lume no save antigo. Bolsa em grade, abas só com o que há dentro, personagem de frente. **Falta:** ícone pintado de Carcath, Talarion, Nivath, Ferrath e Pedathil (não vieram no kit); modelo 3D de cada raro igual ao ícone
+- [x] **Estrada à frente** (`89zz6-caminho.js`, 26/12): a cidade para onde se anda carrega antes. Pronta a 1.303 m em Hrafnvik (era 566), 1.187 m em Aurelia (era 331) e 1.242 m em Ferrugal (era 426). **Falta:** travadas de 1,7 a 8,8 s ao carregar, sem causa achada; silhueta de longe para toda cidade; anéis de distância com histerese; orçamento medido nos seis lugares (pedido de 26/12, no repositório privado)
+- [ ] **Corpo, roupa, postura e rosto** (pedido de Felipe, 26/12, no repositório privado). Feito em `50-andar.js`: arma na mão é guarda (joelho dobrado, escudo à frente, passo curto, arma pesada nas duas mãos), guardada volta devagar ao repouso; ferida, frio, fome e sede mudam o corpo. Ombreira baixa e colada ao braço, cabelo sem brilho, cicatriz em um de cada três adultos. Roteiro: `ferramentas/foto/gestos/postura.json`. **Falta:** pano com caimento e movimento, cabelo que molha e balança, prova em cidade
 - [x] **Território vivo** (`89zyb-territorio-vivo.js`, 26/12): a ilha em territórios de 480 m; cada um tem ou não um dono, conforme a terra e a hora. O bando ganha corpo a uns 170 m, fora da vista; morto, fica fora de 6 a 45 dias e outro tipo ocupa em outro ponto. Prova: `nuvem/territorio.json`, 60 dias simulados. O lugar com cenário próprio (`FIXOS`) fica reservado. `?semdono` desliga
 - [ ] **Animações do protagonista** (pedido de Felipe, 26/12; `89zz4-gestos.js`, passada em `50-andar.js`): corrida e furtivo refeitos; a arma sai da bainha, da argola ou das costas e volta para lá (tecla `0` ou `\`; no controle, segurar →; atacar ou bloquear com ela guardada saca depressa); assobio para a montaria; gestos de colher, esfolar, beber, encher o cantil, cortar lenha, minerar, comer e curar. Colher, cortar lenha e minerar agora levam tempo (1,75 s, 4,3 s e 4,7 s) e param sem perda se o corpo andar. Nenhum clipe foi baixado: tudo é pose escrita em código. Provas: `ferramentas/foto/gestos/` (`gera.py`, `prova.json`, `prova2.json`); fotos em `previas/protagonista/`. **Falta** Felipe jogar, controle de verdade, primeira pessoa e FPS com o Mac livre
 - [x] **Andar é o normal no teclado, Shift corre** (sim de Felipe, 26/12; uma linha em `game-source.html`, `running`): antes, qualquer tecla de direção já corria. No controle, analógico no fundo segue correndo. Quem não quiser segurar Shift desliga "Segurar para correr" nas opções. Prova: `ferramentas/foto/gestos/andar.json`. Inimigos foram calibrados com o jogador sempre a 6,5 m/s: conferir a perseguição
 - [x] **Rolamento e passo atrás** (`89zz4-esquiva.js`, 26/12): com direção rola por cima do ombro, sem direção dá um passo atrás. Peso, agilidade e fôlego mandam em duração, distância, custo e proteção. Só o giro protege (leve 0,42 s de 0,70 s; placa 0,32 s de 1,09 s). Acima de 130% de carga só há o passo. A ficha mostra a classe. Prova: `nuvem/esquiva.json`. Falta Felipe sentir o tempo na mão e medir FPS
 - [x] Emboscada e Caçador saíram do lugar fixo (26/12, provado em `nuvem/territorio.json`): a emboscada nasce em qualquer estrada com mato, o caçador em qualquer mata fechada com laços e sinos refeitos (`L.leva`/`L.devolve` em `88yd` e `88yb`). Paladinos e reis seguem sem corpo, luta nem gatilho
-- [ ] Ogro e Dragão Negro: prévias aprovadas por Felipe em 26/12, a conversa Inimigos leva ao jogo
+- [x] Ogro no jogo desde 26/12
+- [ ] Dragão Negro: pronto, desligado no jogo normal (`?negro`); a luta à noite dá 15 a 27 FPS no M1 e precisa chegar a 30
 - [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
 - [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho
 - [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
@@ -92,8 +96,8 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 
 - [ ] **Jura de vingança e os três paladinos:** Arthuria, o da Espada; Volfensang, o do Mangual; Eclesias, o Arqueiro. Matar aldeão ou inocente chama um deles: atravessa regiões, avisa por luz e som, luta como chefe, não negocia. Para com penitência, morte do jogador ou jura cumprida; matar de novo chama um mais forte. O que eles são nunca se explica em texto
 - [ ] **Tirar do jogo a regra de prisão** por matar inocente (depende da jura)
-- [ ] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam
-- [ ] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento
+- [x] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam. No jogo desde 26/12, com prova sem erro. No M1, à noite, 1280×720: em geral 30 a 55 FPS, com leituras isoladas de 19 (chegada) e 29
+- [x] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento. No jogo desde 26/12, com prova sem erro. No M1, à noite, 1280×720: 28 a 37 FPS (31 a 34 sem ele)
 - [ ] **Nove reis e seus mausoléus:** manto, coroa e drake. Chefe raro; deixa drake, arma, armadura e manto com história. Inspiração, nunca cópia
 - [ ] **Drake de voo como montaria:** rara, com custo de sobrevivência e medo nas cidades
 - [ ] **Maldições:** o Penitente (morto-vivo) ou o Aceso (demônio), nunca os dois. Estágios mudam corpo e mundo; a cura custa nível, item único e penitência
