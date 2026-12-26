@@ -20,7 +20,10 @@
     S.v+=(sp-S.v)*e;S.t+=dt;const v=S.v,mv=ss(0.06,0.7,v),run=ss(3.4,5.8,v),sy=Math.sin(o.yaw),cy=Math.cos(o.yaw);
     if(sp>0.15){const lx=(o.vx*cy-o.vz*sy)/sc/sp,lz=(o.vx*sy+o.vz*cy)/sc/sp;S.dx+=(lx-S.dx)*e;S.dz+=(lz-S.dz)*e;}
     let dy=o.yaw-S.yaw;while(dy>Math.PI)dy-=TAU;while(dy<-Math.PI)dy+=TAU;S.yaw=o.yaw;S.turn+=(clamp(dy/Math.max(dt,0.004),-6,6)-S.turn)*(1-Math.exp(-dt*6));
-    const dwarf=m.hips<1,LL=-(m.knee+m.ankle),w=o.weight||0,step=(0.62+0.20*v)*(dwarf?0.66:1)*(1-0.08*w)*(1-0.24*ag)*(1-0.20*eu*(1-run)*ss(1.4,3,v))/* andando depressa: passo mais curto e mais vivo, não um afundo */,cad=Math.max(v/(2*step),mv*0.25);
+    /* GUARDA: arma na mão é joelho dobrado, ombro do escudo à frente, passo curto. Entra depressa e sai devagar, quando a arma volta ao lugar.
+       FERIDA, FRIO e FRAQUEZA pesam no mesmo corpo, por cima da guarda ou do descanso */
+    const chega=(n,q,a,b)=>S[n]=(S[n]||0)+clamp(q-(S[n]||0),-dt/b,dt/a),gq=ss(0,1,chega('gu',o.gu?1:0,.34,1.15)),gu=gq*(1-run)*(1-ag),fe=ss(0,1,chega('fe',o.ferido||0,.8,2.5)),fr=ss(0,1,chega('fr',o.gelo||0,1.4,1.8))*(1-gq)*(1-run),fq=chega('fq',o.fraco||0,3,3),gE=S.gE=(S.gE||0)+((o.esc?1:0)-(S.gE||0))*e;
+    const dwarf=m.hips<1,LL=-(m.knee+m.ankle),w=o.weight||0,step=(0.62+0.20*v)*(dwarf?0.66:1)*(1-0.08*w)*(1-0.24*ag)*(1-0.20*gu)*(1-0.12*fe)*(1-0.20*eu*(1-run)*ss(1.4,3,v))/* andando depressa: passo mais curto e mais vivo, não um afundo */,cad=Math.max(v/(2*step),mv*0.25);
     S.ph=(S.ph+cad*dt)%1;const ph=S.ph,st=mix(mix(0.62,0.38,run),0.68,ag),SL=2*step*st;
     const s1=Math.sin(TAU*ph),c1=Math.cos(TAU*ph),s2=Math.sin(TAU*2*ph),c2=Math.cos(TAU*2*ph);
     /* arrancada, freada e curva: o corpo inclina antes, e devolve depois */
@@ -28,7 +31,7 @@
     /* bacia */
     /* repouso: o peso passa de uma perna para a outra, para e volta; o peito enche mais depressa do que esvazia */
     const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),shift=sh0*(1.5-0.5*sh0*sh0)*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
-    const crouch=mix(0.012,0.035,mv)+run*0.05+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv);
+    const crouch=mix(0.012,0.035,mv)+run*0.05+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv)+gu*(o.block||o.atk?0.012:0.052)+fe*(0.014+0.030*mv*Math.max(0,Math.sin(TAU*ph)))/* manca de um lado */;
     const bob=mv*(run*-0.040*Math.cos(TAU*2*ph-0.9)+(1-run)*-0.020*Math.cos(TAU*2*ph-0.35)*(1+w*0.4))*(1-0.6*ag)*(1+0.25*eu*run);
     const base=g.position.y,gx=g.position.x,gz=g.position.z;
     const foot=[0,0];const P_=[];let low=0;
@@ -37,7 +40,7 @@
       else{const q=(p-st)/(1-st),E=q*q*(3-2*q);f=SL*(-0.5+E);y=0.085*(1-ss(0,0.25,q))+Math.sin(Math.PI*Math.min(1,q*1.05))*mix(0.075,0.30,run)*(1-0.35*q);pit=mix(mix(0.62,0.95,run),-0.30*(1-run*0.8),ss(0.05,0.85,q));
         /* na corrida o calcanhar sobe atrás, cedo, e o joelho vem alto na frente */if(eu*run>0){const h=eu*run;y+=h*0.20*Math.sin(Math.PI*ss(0,0.72,q));f-=h*0.10*SL*Math.sin(Math.PI*Math.min(1,q*1.5))*(q<0.67?1:0);pit+=h*0.45*Math.sin(Math.PI*ss(0,0.7,q));}}
       /* furtivo: a ponta do pé toca antes do calcanhar, e o pé sobe reto, sem raspar */if(ag>0){pit=mix(pit,p<st?0.20*(1-ss(0,0.45,p/st))+0.42*ss(0.70,1,p/st):0.42*(1-ss(0,0.5,(p-st)/(1-st)))+0.20*ss(0.6,1,(p-st)/(1-st)),ag);}
-      f*=mv;y*=mv;pit*=mv;const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)+(o.block||o.atk?0.06:0)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):0);
+      f*=mv;y*=mv;pit*=mv;const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)+(o.block||o.atk?0.06:gu*0.042)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.15:0.16)*(1-mv*0.72));
       const fx=s*wd+f*S.dx,fz=f*S.dz+off*(1-mv*0.5);
       const wx=gx+(fx*cy+fz*sy)*sc,wz=gz+(-fx*sy+fz*cy)*sc,gr=o.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(gx,gz))/sc,-0.35,0.45):0;
       const sl=o.zone==='vila'?clamp(Math.atan2(pisoH(wx+sy*0.22,wz+cy*0.22)-pisoH(wx-sy*0.22,wz-cy*0.22),0.44),-0.5,0.5):0;
@@ -47,6 +50,7 @@
     const lean=mv*(0.035+0.02*v)*S.dz+run*0.06+w*0.03;S.lean+=(lean-S.lean)*e;
     k.hips.position.set(shift*0.046-s1*0.016*mv*(1-run),hy,0);
     k.hips.rotation.set(S.lean*0.35+arr*0.4+ag*0.26,-s1*0+c1*(0.10+run*0.10)*mv*S.dz,shift*0.058+s1*0.045*mv*(1-run*0.4)+clamp(S.turn*0.012*v*0.3,-0.12,0.12)+cur*0.45);
+    if(gu>0&&!o.atk){k.hips.rotation.y+=gu*0.24*(1-mv*0.5);k.hips.rotation.x+=gu*0.05;k.hips.position.z+=gu*0.015;}if(fe>0)k.hips.rotation.z-=fe*0.035;
     k.hips.updateMatrix();_q.copy(k.hips.quaternion).invert();
     const A=[[k.legL,J.kneeL,J.ankleL],[k.legR,J.kneeR,J.ankleR]];
     for(let i=0;i<2;i++){const t=P_[i],l=A[i];_v.set(t[0],t[1]+ankleH,t[2]).sub(k.hips.position).applyQuaternion(_q);_v.x-=(i?1:-1)*m.leg[0];_v.y-=m.leg[1];
@@ -71,6 +75,17 @@
       if(ag>0&&!o.block&&!o.charge){const q=(a,x,y,z)=>a.rotation.set(mix(a.rotation.x,x,ag),mix(a.rotation.y,y,ag),mix(a.rotation.z,z,ag));
         if(!o.light){q(k.armL,-0.92+lag*0.10*mv+br*0.02,0.12,-0.20);q(J.elbowL,-1.02-lag*0.06*mv,0,0.25);}
         q(k.armR,-0.26-lag*0.14*mv+br*0.02,0,0.20);q(J.elbowR,-1.02+lag*0.05*mv,0,-0.10);}
+      /* guarda: a arma pronta à frente do corpo; o escudo cobre o lado, ou a mão livre mede a distância */
+      if(!o.block&&!o.charge){const q=(a,x,y,z,h)=>a.rotation.set(mix(a.rotation.x,x,h),mix(a.rotation.y,y,h),mix(a.rotation.z,z,h)),vai=Math.sin(S.t*1.9)*0.022*(1-mv)+lag*0.05*mv;
+        if(gu>0){q(k.armR,-0.30+br*0.020+vai,-0.12,0.20,gu);q(J.elbowR,-1.08-br*0.018-vai,0,-0.12,gu);
+          if(!o.light){q(k.armL,mix(-0.34,-0.58,gE)+br*0.018-vai*.6,mix(0.10,0.26,gE),mix(-0.24,0.02,gE),gu);q(J.elbowL,mix(-1.12,-1.34,gE)-br*0.014,0,mix(0.16,0.32,gE),gu);}
+          k.torso.rotation.x+=gu*0.085;k.torso.rotation.y+=gu*0.15;k.waist.rotation.x+=gu*0.03;if(k.neck){const h=gu*.9;k.neck.rotation.y=mix(k.neck.rotation.y,-(k.hips.rotation.y+k.torso.rotation.y+k.waist.rotation.y)*.62,h);k.neck.rotation.x=mix(k.neck.rotation.x,-0.13,h);}}
+        /* ferido em descanso: a mão aperta o flanco e o tronco dobra para ele */
+        if(fe>0){const h=fe*(1-gq)*(1-run)*(o.light?0:1);k.torso.rotation.x+=fe*0.13;k.torso.rotation.z+=fe*0.09;if(h>0){q(k.armL,-0.10+br*0.02,0.86,-0.02,h);q(J.elbowL,-1.52,0,0.05,h);}}
+        /* frio: braços fechados no peito, ombro alto, um tremor curto que vem e passa */
+        if(fr>0){const tr=Math.sin(S.t*41)*0.016*Math.max(0,Math.sin(S.t*0.9));if(!o.light){q(k.armL,-0.20+tr,1.02,0.02,fr*(1-mv*.35));q(J.elbowL,-1.92,0,0.06,fr*(1-mv*.35));}q(k.armR,-0.34-tr,-1.02,-0.02,fr*(1-mv*.35));q(J.elbowR,-1.74,0,-0.06,fr*(1-mv*.35));k.torso.rotation.x+=fr*0.12;}
+        /* fome e sede: o peito cai e a cabeça vai junto */
+        if(fq>0){k.torso.rotation.x+=fq*0.10*(1-run*.6);if(k.neck)k.neck.rotation.x+=fq*0.10;}}
       J.wristL.rotation.set(0.05+lag*0.08*mv,0,0);J.wristR.rotation.set(o.block?0.4:-0.06-lag*0.08*mv,0,0);
     }else if(o.atk){k.hips.rotation.y+=k.torso.rotation.y*0.30;k.torso.rotation.y*=0.78;}
   };
@@ -83,7 +98,8 @@
     const px=player.pos.x,pz=player.pos.z;
     if(!player.dead&&player.rollT<=0){const a=ARMORS[player.armor]||{};
       const ag=ss(0,1,V8.agacha||0),lento=1-.48*ag,fora=!!(V8.arma&&V8.arma.fora);/* agachado, o corpo anda a 52% da velocidade: a passada tem de saber, ou o pé patina */
-      V8.gait(P,{ag,eu:!0,livre:fora,cansa:clamp(1-player.st/(player.maxSt*.45),0,1),air:V8.pulo>.05,vx:player.vel.x*lento,vz:player.vel.z*lento,yaw:P.g.rotation.y,zone:player.zone,atk:player.atkT>0,hurt:player.hurtT>0,block:player.blocking&&player.atkT<=0,charge:player.charging,
+      const nec=q=>q===undefined?0:clamp((24-q)/24,0,1),usa=V8.duasMaos&&V8.duasMaos(player.weapon);
+      V8.gait(P,{gu:!fora&&player.weapon&&V8.ARMAS&&V8.ARMAS[player.weapon]&&!(V8.cena&&V8.cena.maos)&&!V8.gestoOn&&!(typeof creatorOpen!=='undefined'&&creatorOpen)&&!(V8.montaria&&V8.montaria.montado),esc:P.shield&&P.shield.visible&&!usa,ferido:clamp((.42-player.hp/player.maxHp)/.24,0,1),gelo:clamp(((player.cold||0)-48)/24,0,1),fraco:Math.max(nec(player.hunger),nec(player.thirst)),ag,eu:!0,livre:fora,cansa:clamp(1-player.st/(player.maxSt*.45),0,1),air:V8.pulo>.05,vx:player.vel.x*lento,vz:player.vel.z*lento,yaw:P.g.rotation.y,zone:player.zone,atk:player.atkT>0,hurt:player.hurtT>0,block:player.blocking&&player.atkT<=0,charge:player.charging,
         weight:a.weight==='pesado'?1:a.weight==='médio'?0.5:0.1,carry:fora?0:CARRY[P.atkFamily]||0,light:handFlame.visible&&player.atkT<=0},dt);}
     V8.tickBeasts(dt);V8.tickShield();const cold=weather.cur.rainAmt>0.25&&player.zone==='vila';
     for(const k of V8.bodies){if(k===P)continue;const g=k.g,o=own.get(k)||k.owner||{};if(o.dead||!g.parent)continue;
@@ -91,7 +107,7 @@
       k.sk=(k.sk||0)+1;const every=d>45?4:d>24?2:1;k.acc=(k.acc||0)+dt;if(k.sk%every)continue;const D=k.acc;k.acc=0;
       const vx=k.lx===undefined?0:(g.position.x-k.lx)/D,vz=k.lx===undefined?0:(g.position.z-k.lz)/D;k.lx=g.position.x;k.lz=g.position.z;
       if(Math.hypot(vx,vz)>14)continue;
-      V8.gait(k,{vx,vz,yaw:g.rotation.y,zone:o.zone||player.zone,atk:o.atkT>0,hurt:o.hurtT>0,stoop:o.stoop||0,cold:cold&&!o.atkT&&o.isVillager,carry:k.tool?0.35:0.1,weight:k.spec8&&k.spec8.armor?0.6:0.1},D);}
+      V8.gait(k,{gu:k.armaId&&!o.isVillager&&(o.state==='chase'||o.state==='hostile'),esc:k.shield&&k.shield.visible,ferido:o.maxHp&&!o.isVillager?clamp((.35-o.hp/o.maxHp)/.2,0,1):0,vx,vz,yaw:g.rotation.y,zone:o.zone||player.zone,atk:o.atkT>0,hurt:o.hurtT>0,stoop:o.stoop||0,cold:cold&&!o.atkT&&o.isVillager,carry:k.tool?0.35:0.1,weight:k.spec8&&k.spec8.armor?0.6:0.1},D);}
   };
   const _r=renderer.render.bind(renderer);let lt=performance.now();
   renderer.render=function(s,c){if(s===scene){const n=performance.now();V8.poseAll((n-lt)/1000);lt=n;V8.tickShadow();/* o three marca o esqueleto como feito ao desenhar a sombra; no quadro sem sombra ele reaproveitava o do quadro anterior, e o corpo ficava atrás da espada e do escudo */if(!V8.esqueletoVelho)renderer.info.render.frame++;}_r(s,c);};

@@ -1,0 +1,636 @@
+{
+"armas-raras.png": {
+"colunas": 4,
+"linhas": 3,
+"margem": 16,
+"itens": [
+"w_estilete",
+"w_sabre",
+"w_khopesh",
+"w_espadaArmar",
+"w_arcoComposto",
+"w_maca",
+"w_espadaLonga",
+"w_estrela",
+"w_glaive",
+"w_mangual",
+"w_marteloGuerra",
+"w_arcoLongo"
+]
+},
+"armas-epicas-unicas.png": {
+"colunas": 4,
+"linhas": 3,
+"margem": 3,
+"itens": [
+"w_macaGuerra",
+"w_machado",
+"w_alabarda",
+"w_machadoDanes",
+"w_besta",
+"w_montanhaLanca",
+"w_partasana",
+"w_badalo",
+"w_bicoCorvo",
+"w_machadoLenhador",
+"w_bispoEspada",
+"w_dragaoGarra"
+]
+},
+"armaduras.png": {
+"colunas": 4,
+"linhas": 3,
+"margem": 1,
+"corte": 22,
+"itens": [
+"a_cacador",
+"a_couroRef",
+"a_linotorax",
+"a_couroBatido",
+"a_escamas",
+"a_lamelar",
+"a_malhaSineiro",
+"a_vigilia",
+"a_bandas",
+"a_placa",
+"a_armaduraBispo",
+"a_completa"
+]
+},
+"joias-reliquias.png": {
+"colunas": 4,
+"linhas": 3,
+"margem": 2,
+"corte": 26,
+"itens": [
+"p_anGuarda",
+"p_anParteira",
+"p_anVerdugo",
+"p_anNoiva",
+"p_diLuto",
+"p_diRainha",
+"p_mascara",
+"p_elmoF",
+"p_sininho",
+"p_peSal",
+"p_peCulpa",
+"g_palida"
+]
+},
+"armas-comuns-incomuns.png": {
+"colunas": 7,
+"linhas": 3,
+"margem": 4,
+"itens": [
+"sobra_montanteDentado",
+"w_tochaArma",
+"w_espadaQuebrada",
+"w_bordao",
+"w_pa",
+"w_foiceGuerra",
+"w_punhal",
+"w_clava",
+"w_misericordia",
+"w_seax",
+"w_facao",
+"w_machadinha",
+"w_gladio",
+"w_lanca",
+"w_arco",
+"w_falcione",
+"w_arpao",
+"w_picareta",
+"w_voulge",
+"w_bestaLeve",
+"w_funda"
+]
+},
+"comida-cura-ervas-municao.png": {
+"colunas": 5,
+"linhas": 4,
+"margem": 2,
+"corte": 24,
+"itens": [
+"c_water",
+"c_food",
+"k_con_carneSeca",
+"k_con_queijo",
+"k_con_mel",
+"k_con_vinhoAur",
+"k_con_antidoto",
+"c_bandage",
+"k_con_curMel",
+"k_con_opio",
+"c_herb",
+"g_melDeSino",
+"g_amarga",
+"g_panoVerde",
+"g_brancaDeCova",
+"m_arrows",
+"sobra_flecha",
+"sobra_viroteRombo",
+"m_bolts",
+"m_stones"
+]
+},
+"escudos-armaduras-leves.png": {
+"colunas": 4,
+"linhas": 3,
+"margem": 1,
+"corte": 22,
+"itens": [
+"k_esc_barril",
+"k_esc_redondo",
+"k_esc_broquel",
+"k_esc_torre",
+"a_acolchoada",
+"a_couro",
+"a_cordame",
+"a_mantoPele",
+"a_camisaMalha",
+"a_trapos",
+"a_quinto",
+"sobra_viajante"
+]
+},
+"roupas-adornos.png": {
+"colunas": 6,
+"linhas": 5,
+"margem": 5,
+"corte": 24,
+"itens": [
+"p_celada",
+"sobra_elmoBarril",
+"p_coifa",
+"sobra_mascaraMorto",
+"sobra_diademaNegro",
+"p_veu",
+"p_capaNevoa",
+"p_capaLa",
+"p_capaChuva",
+"a_peitoral",
+"p_anCoveiro",
+"p_anFerreiro",
+"p_botasViagem",
+"p_luvasCouro",
+"p_manopPlaca",
+"p_ombFerro",
+"p_peCinza",
+"p_gorjal",
+"p_mochila",
+"p_bolsaErvas",
+"sobra_tabuaPedra",
+"p_nasal",
+"p_diPeregrino",
+"p_cintoB",
+"p_grevasPlaca",
+"p_bracFerro",
+"p_capuz",
+"p_aneis",
+"p_alforje",
+"sobra_golaEspinhos"
+]
+},
+"luz-ferramentas.png": {
+"celas": [
+[
+21,
+2,
+181,
+231
+],
+[
+204,
+2,
+359,
+231
+],
+[
+383,
+2,
+539,
+231
+],
+[
+561,
+2,
+717,
+231
+],
+[
+739,
+2,
+896,
+231
+],
+[
+918,
+2,
+1078,
+231
+],
+[
+21,
+250,
+181,
+441
+],
+[
+204,
+250,
+359,
+441
+],
+[
+383,
+250,
+539,
+441
+],
+[
+561,
+250,
+717,
+441
+],
+[
+739,
+250,
+896,
+441
+],
+[
+918,
+250,
+1078,
+441
+],
+[
+21,
+463,
+181,
+658
+],
+[
+204,
+463,
+359,
+658
+],
+[
+383,
+463,
+539,
+658
+],
+[
+561,
+463,
+717,
+658
+],
+[
+739,
+463,
+896,
+658
+],
+[
+918,
+463,
+1078,
+658
+],
+[
+21,
+679,
+181,
+867
+],
+[
+204,
+679,
+359,
+867
+],
+[
+383,
+679,
+539,
+867
+],
+[
+561,
+679,
+717,
+867
+],
+[
+739,
+679,
+896,
+867
+],
+[
+918,
+679,
+1078,
+867
+],
+[
+21,
+888,
+181,
+1078
+],
+[
+204,
+888,
+359,
+1078
+],
+[
+383,
+888,
+539,
+1078
+],
+[
+565,
+885,
+790,
+1090
+],
+[
+800,
+885,
+1060,
+1090
+]
+],
+"corte": 52,
+"itens": [
+"k_con_tochaPinho",
+"k_con_velaSebo",
+"k_con_velaCera",
+"g_resina",
+"k_con_lamparina",
+"k_con_lanterna",
+"k_con_carvao",
+"k_con_caixaFogo",
+"sobra_isqueiroModerno",
+"k_con_isqueiro",
+"g_gordura",
+"k_con_gordMae",
+"k_con_corda",
+"k_armadilha",
+"k_div_anzolLinha",
+"k_div_redePesca",
+"k_con_amolar",
+"k_con_oleo",
+"k_con_arame",
+"k_con_pregos",
+"k_con_cola",
+"g_peixe",
+"k_con_graxa",
+"sobra_couroDobrado",
+"k_con_sutura",
+"k_con_linha",
+"k_con_remendo",
+"k_div_tesoura",
+"sobra_tesouraEstojo"
+]
+},
+"materiais-chaves.png": {
+"colunas": 6,
+"linhas": 4,
+"margem": 2,
+"corte": 44,
+"itens": [
+"sobra_garrafaNegra",
+"k_div_especiaria",
+"k_div_ambar",
+"k_div_perolaSalmoura",
+"g_sal",
+"k_div_marfim",
+"k_div_pepita",
+"g_gema",
+"k_div_lingotePrata",
+"k_div_barraFerro",
+"g_minerio",
+"k_div_madeiraNobre",
+"k_div_couroCurtido",
+"g_pele",
+"k_div_laFiada",
+"k_div_linho",
+"k_div_tecidoEnrolado",
+"sobra_gaze",
+"k_div_chaveFerro",
+"k_div_salvoconduto",
+"k_div_prataFalsa",
+"k_div_moedaMorto",
+"k_vida_car1",
+"k_uni_chave"
+]
+},
+"papel-penitencia-taverna.png": {
+"celas": [
+[
+17,
+17,
+214,
+267
+],
+[
+240,
+17,
+430,
+267
+],
+[
+456,
+17,
+644,
+267
+],
+[
+669,
+17,
+860,
+267
+],
+[
+886,
+17,
+1083,
+267
+],
+[
+17,
+294,
+214,
+540
+],
+[
+240,
+294,
+430,
+540
+],
+[
+456,
+294,
+644,
+540
+],
+[
+669,
+294,
+860,
+540
+],
+[
+886,
+294,
+1083,
+540
+],
+[
+17,
+568,
+214,
+810
+],
+[
+240,
+568,
+430,
+810
+],
+[
+456,
+568,
+644,
+810
+],
+[
+669,
+568,
+860,
+810
+],
+[
+886,
+568,
+1083,
+810
+],
+[
+17,
+837,
+214,
+1083
+],
+[
+240,
+837,
+430,
+1083
+],
+[
+456,
+837,
+644,
+1083
+],
+[
+669,
+837,
+860,
+1083
+],
+[
+886,
+837,
+1083,
+1083
+]
+],
+"corte": 60,
+"so_objeto": true,
+"itens": [
+"sobra_penitente",
+"sobra_taverna",
+"k_div_cartaAmor",
+"k_vida_san3",
+"k_div_listaDividas",
+"k_div_livroContas",
+"k_vida_ama1",
+"sobra_k_div_rosarioMadeira",
+"k_vida_san5",
+"k_div_velaVotiva",
+"k_div_relicario",
+"k_div_incenso",
+"k_div_sinoMao",
+"g_sinoPartido",
+"k_div_dadoViciado",
+"k_div_baralhoGasto",
+"k_div_alaudeDesafinado",
+"k_div_flautaOsso",
+"sobra_k_div_mapaMao",
+"k_div_conchaOutroMar"
+]
+},
+"sobrevivencia-exploracao.png": {
+"colunas": 4,
+"linhas": 4,
+"margem": 16,
+"corte": 30,
+"itens": [
+"sobra_cantilMetal",
+"k_con_odre",
+"k_con_caneca",
+"k_div_sacoGrao",
+"k_div_barril",
+"k_div_urnaFuneraria",
+"k_div_ossoGrandeDemais",
+"k_div_fragmentoNaoAquece",
+"g_residuo",
+"g_peixeRaro",
+"k_div_espelhoBronze",
+"k_div_medalhaoCabelo",
+"k_div_pergaminhoBranco",
+"sobra_sino2",
+"sobra_perola2",
+"sobra_lingotes"
+]
+},
+"papel-penitencia-taverna.png#2": {
+"celas": [
+[
+669,
+837,
+860,
+1083
+]
+],
+"corte": 62,
+"itens": [
+"k_div_mapaMao"
+]
+},
+"papel-penitencia-taverna.png#3": {
+"celas": [
+[
+456,
+294,
+644,
+540
+]
+],
+"corte": 42,
+"itens": [
+"k_div_rosarioMadeira"
+]
+}
+}
