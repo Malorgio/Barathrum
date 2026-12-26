@@ -93,6 +93,17 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [x] **Ar de cada terra** (Felipe, 26/12): gelo, areia, cinza, brejo, mata e campo com cor, poeira e luz próprias (`12-ar.js`, `V8.terras`); `?ar=antes` mostra o antigo
 - [x] **Lago de Salmoura** (Felipe, 26/12): o fundo empurrava o jogador quase um metro por quadro. Agora ele nada ali, como no mar (`noLago` em `16j-ilha.js`); parado em quatro pontos, 0 m de deslize (`ferramentas/foto/nuvem/desliza.json`)
 - [x] **Escudo e espada soltos do corpo** (26/12): no quadro sem sombra o three reaproveitava o esqueleto do quadro anterior; corrigido em `50-andar.js`, vale para todos os corpos
+- [ ] **Bugs das 20 fotos de Felipe** (26/12; fotos no repositório privado, `bugs-26-12`). Marcado o que foi visto certo em foto do teste, no mesmo lugar:
+  - [x] Vãos pretos, montes escuros e vitral azul liso na catedral; portas com tábua (`89zh`, molde `ferramentas/aldermere-obra.js`)
+  - [x] Caixas pretas: eram as ruínas em rocha quase preta (`89sx`) e o pé dos muros, `megalito`
+  - [x] Árvore laranja: tronco com foto de tábua; o material `madeira` reconhece tronco e porta sem coordenada
+  - [x] Menires riscados e manto de Ymra (`89sy`, `39b`); velas do tamanho de poste
+  - [x] Rochas e árvores da vila velha na cidade (`AL.limpa`); poças
+  - [ ] Feito, sem foto própria: vultos de cone fora; ogro e Rei Afogado fora das zonas (`activateZone`); conversa na carcaça; "Pedido de…"; títulos velhos na cidade; pedra na mão; rochedo assentado e com corpo; paredão de longe; "Encher de água" longe da água; bichos nascendo na cidade; pinheiro verde demais
+  - [ ] Urso em pé e carcaça (Inimigos, na fila de teste deles); ogro com corpo novo (Inimigos)
+  - [ ] Corte reto na encosta da foto 26: não reproduzido na versão nova, falta achar o ponto exato
+  - [ ] Rua contava como horta e lama: `terrainAt` dá calçamento em toda Aldermere
+- [ ] **Textura do horizonte chegando atrasada** (Felipe, 26/12): a tela de carga espera as fotos das serras, as do chão da ilha e a malha distante (`89zl`, `89x`, `84f`, `89k`). Andando, a malha ainda se monta aos poucos
 - [ ] Gravações novas de arma (corte no ar, lâmina contra lâmina, flecha), com o sim dele para baixar: hoje o ar da arma é batida de asa
 
 ### E. Playtest

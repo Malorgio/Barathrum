@@ -26,8 +26,10 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     g.computeVertexNormals();return RETA[k]=g;};
   const mix=(a,b,t)=>a+(b-a)*t;
   /* cada peça ganha sua própria UV no tamanho real (a pedra não estica) e cor: pé sujo de terra, topo mais claro, líquen nas faces de cima */
-  const peca=(k,sx,sy,sz,M,t=1,lav=false)=>{const g=(lav?reta(k):geo(k)).clone(),p=g.attributes.position,n=g.attributes.normal,u=new Float32Array(p.count*2),c=new Float32Array(p.count*3),a=R()*9,b=R()*9,v=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(M);
-    for(let i=0;i<p.count;i++){const x=p.getX(i)*sx,y=p.getY(i)*sy,z=p.getZ(i)*sz,X=Math.abs(n.getX(i)),Y=Math.abs(n.getY(i)),Z=Math.abs(n.getZ(i)),w=Y>X&&Y>Z?[x,z]:X>Z?[z,y]:[x,y];u[i*2]=w[0]*.36+a;u[i*2+1]=w[1]*.36+b;
+  const peca=(k,sx,sy,sz,M,t=1,lav=false)=>{const g=(lav?reta(k):geo(k)).toNonIndexed(),p=g.attributes.position,n=g.attributes.normal,/* o eixo da foto é um só por triângulo: trocado no meio dele, a pedra saía riscada em zigue-zague */
+    F=new THREE.Vector3(),e1=new THREE.Vector3(),e2=new THREE.Vector3(),fc=i=>{const j=i-i%3,P=q=>[p.getX(q)*sx,p.getY(q)*sy,p.getZ(q)*sz],a0=P(j),b0=P(j+1),c0=P(j+2);e1.set(b0[0]-a0[0],b0[1]-a0[1],b0[2]-a0[2]);e2.set(c0[0]-a0[0],c0[1]-a0[1],c0[2]-a0[2]);return F.crossVectors(e1,e2);},
+    u=new Float32Array(p.count*2),c=new Float32Array(p.count*3),a=R()*9,b=R()*9,v=new THREE.Vector3(),nm=new THREE.Matrix3().getNormalMatrix(M);
+    for(let i=0;i<p.count;i++){const x=p.getX(i)*sx,y=p.getY(i)*sy,z=p.getZ(i)*sz,f_=i%3?F:fc(i),X=Math.abs(f_.x),Y=Math.abs(f_.y),Z=Math.abs(f_.z),w=Y>X&&Y>Z?[x,z]:X>Z?[z,y]:[x,y];u[i*2]=w[0]*.36+a;u[i*2+1]=w[1]*.36+b;
       v.set(p.getX(i),p.getY(i),p.getZ(i)).applyMatrix4(M);const alt=v.y-g_(v.x,v.z),up=new THREE.Vector3(n.getX(i),n.getY(i),n.getZ(i)).applyMatrix3(nm).normalize().y,
         k0=t*(.8+.24*Math.min(1,Math.max(0,alt/2.4))),n1=V8.noise(v.x*.55+v.y*.3,v.z*.55-v.y*.2+31),n2=V8.noise(v.x*1.7+7,v.z*1.7+v.y*1.3),
         musgo=Math.max(0,1-alt/1.1)*.55+Math.max(0,up-.45)*.5*(n1>.5?1:.4),liq=n2>.64?Math.min(1,(n2-.64)*6)*(.5+.5*Math.max(0,1-Math.abs(up))):0;

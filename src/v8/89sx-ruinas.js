@@ -358,5 +358,8 @@
      if(mud){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere&&m.computeBoundingSphere();}});
    let n=0;const iv=setInterval(()=>{varre();if(++n>20)clearInterval(iv);},1500);}
 
-  V8.junta(LP,V8.rockM,'ruinas');V8.junta(LE,V8.rockM,'ruinas');
+  /* a rocha escura da serra deixava muro e escada como caixas pretas: a pedra é a dos menires, com a foto no tamanho real */
+  for(const L of[LP,LE]){const o=V8.junta(L,V8.megaM,'ruinas');if(!o)continue;const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,u=o.geometry.attributes.uv,c=o.geometry.attributes.color;
+   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.abs(n.getX(i)),b=Math.abs(n.getY(i)),d=Math.abs(n.getZ(i));if(b>a&&b>d)u.setXY(i,x*.36,z*.36);else if(a>d)u.setXY(i,z*.36,y*.36);else u.setXY(i,x*.36,y*.36);
+    const k=.72+.22*ruido(x*.6+y*.4,z*.6+9),m=Math.max(0,ruido(x*.9+3,z*.9+y*.7)-.52)*.8;c.setXYZ(i,c.getX(i)*k*(1-m*.35),c.getY(i)*k*(1-m*.12),c.getZ(i)*k*(1-m*.5));}}
 }
