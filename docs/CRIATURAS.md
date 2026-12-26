@@ -84,7 +84,7 @@ A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá
 2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha. Feitos em 25/12: cinco na estepe da estrada de Derradeira, três na casa queimada da estrada de Aurelia. Falta som próprio.
 3. **Urso Faminto** e **Javali atroz**: feitos em 25/12 e ligados no jogo normal, a oeste, perto da trilha: o urso no bosque (-3936, -34), o javali no roçado (-4200, 420). Falta som próprio.
 4. **Afogado** e **Enforcado**: feitos em 25/12 e ligados no jogo normal. Os dois Afogados sobem à noite na margem sul da Lagoa da Revelação (-3576, 604); os dois Enforcados pendem de um carvalho à beira da estrada (-3550, -53). A **mordida do Vazio** infecciona. Falta som próprio.
-5. **Mãe do Charco**, a primeira dos lovecraftianos novos.
+5. **Mãe do Charco**, com a cria: feita em 26/12 e ligada no jogo normal, num charco próprio do Vale Afogado (-2366, 2020), a 75 m da estrada. Não enxerga; o ponto fraco são os ovos vivos do dorso. Dá a **gordura do charco**, que deixa a tocha acesa na chuva e no rio. Falta som próprio: o choro usa gravações que o jogo já tinha.
 6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
 7. As demais, uma a uma.
 8. **Memórias, Ecos e Remorso** (fantasmas), **Tormento** (cavalo em chamas, sobre o corpo do Cavalo) e os **drakes**.

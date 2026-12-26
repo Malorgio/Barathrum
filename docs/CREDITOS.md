@@ -296,6 +296,7 @@ Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/ass
 - **Matilha Pestilenta e Bocas de fogo** (25/12/2026): escultura, superfícies, carniça e casa queimada são do Barathrum. As fotos de couro, pedra e viga são as já creditadas acima.
 - **Urso Faminto e Javali atroz** (25/12/2026): escultura, superfícies, covil e roçado são do Barathrum. As fotos de couro, pedra e viga são as já creditadas acima.
 - **Afogado de margem e Enforcado de estrada** (25/12/2026): corpos do MakeHuman (CC0), os mesmos dos Mercenários, remodelados aqui. Roupa, cabelo, corda, tábua e árvore são do Barathrum. As fotos de pele, couro, pano e viga são as já creditadas acima.
+- **Mãe do Charco e cria** (26/12/2026): escultura do Barathrum, por código. As fotos de couro e viga são as já creditadas acima.
 
 ### Escudeiro e lanceiro (24/12/2026), prévia e jogo
 

@@ -1,7 +1,8 @@
-/* ---------- CHARCO DOS VAZIOS: ÁGUA, JUNCO E CERCA AFUNDADA ----------
-   Água escura com lentilha que se abre onde alguém passa, junco na beira, a cerca que o charco engoliu. O chão está em 16p. */
-{
-  const C=V8.charco,{ss,mix,noise}=V8,PI=Math.PI,NO=10,ondas=Array.from({length:NO},()=>new THREE.Vector4(0,0,-99,0));let io=0,g=null;
+/* ---------- CHARCOS: ÁGUA, JUNCO, CERCA AFUNDADA E ÁRVORE MORTA ----------
+   Água escura com lentilha que se abre onde alguém passa, junco na beira, a cerca que o charco engoliu. O chão está em 16p.
+   A cerca é do charco dos Vazios; as árvores mortas, do charco da Mãe. */
+for(const C of[V8.charco,V8.charcoMae]){
+  const{ss,mix,noise}=V8,PI=Math.PI,NO=10,ondas=Array.from({length:NO},()=>new THREE.Vector4(0,0,-99,0));let io=0,g=null;
   C.onda=(x,z,f)=>{ondas[io].set(x-C.X,z-C.Z,V8.uTime.value,Math.min(f,1.5));io=(io+1)%NO;};
   /* pé, corpo ou arma que bate na água: anel e respingo. Sem som: quem chama escolhe o som */
   C.espirra=(x,z,f)=>{if(C.agua(x,z)<.02)return false;C.onda(x,z,f);spawnBurst(x,C.AG+.03,z,0x6a6248,Math.min(14,3+f*9|0));return true;};
@@ -25,5 +26,9 @@
     const po=i=>{const x=-9.5+i*1.75,z=-5.2+.9*Math.sin(i*.8);return new THREE.Vector3(x,groundH(C.X+x,C.Z+z)-C.AG,z);};for(let i=0;i<12;i++){const p=po(i),h=.55+R()*.85;pau(p.clone().add(new THREE.Vector3(0,-.4,0)),p.clone().add(new THREE.Vector3((R()-.5)*.45,h,(R()-.5)*.4)),.12,.11);if(i%3&&i<11){const q=po(i+1);pau(p.clone().add(new THREE.Vector3(0,h*.6,.06)),q.add(new THREE.Vector3(0,.05+R()*.6,.05)),.10,.038);}}
     const n=B.reduce((s,b)=>s+b.attributes.position.count,0),G=new THREE.BufferGeometry(),P=new Float32Array(n*3),N=new Float32Array(n*3),U=new Float32Array(n*2),I=[];let v=0;for(const b of B){P.set(b.attributes.position.array,v*3);N.set(b.attributes.normal.array,v*3);U.set(b.attributes.uv.array,v*2);for(const i of b.index.array)I.push(i+v);v+=b.attributes.position.count;}G.setAttribute('position',new THREE.BufferAttribute(P,3));G.setAttribute('normal',new THREE.BufferAttribute(N,3));G.setAttribute('uv',new THREE.BufferAttribute(U,2));G.setIndex(I);
     const m=new THREE.MeshStandardMaterial({map:T['viga-c'],normalMap:T['viga-n'],color:0x6b6455,roughness:.85});m.userData.v8a=true;const h=new THREE.Mesh(G,m);h.position.set(C.X,C.AG,C.Z);h.castShadow=h.receiveShadow=true;return h;};
-  C.monta=(raiz,T)=>{if(g)return g;g=new THREE.Group();g.add(agua(),junco(),cerca(T));g.traverse(o=>{o.userData.keep=true;});raiz.add(g);return g;};
+  /* árvore que morreu de pé quando a água chegou */
+  const mortas=T=>{const R=V8.rnd(63),r=(a,b)=>a+(b-a)*R(),P=[],N=[],U=[],I=[],Vt=(x,y,z)=>new THREE.Vector3(x,y,z),galho=(a,d,ra,l,n)=>{const S=n>4?8:5,b=a.clone().addScaledVector(d,l),x=(Math.abs(d.y)>.9?Vt(1,0,0):Vt(0,1,0)).cross(d).normalize(),z=x.clone().cross(d),o=P.length/3;for(const[p,q,v]of[[a.clone().addScaledVector(d,-ra*.8),ra,0],[b,ra*.78,l]])for(let i=0;i<=S;i++){const t=i/S*2*PI,m=x.clone().multiplyScalar(Math.cos(t)).addScaledVector(z,Math.sin(t));P.push(p.x+m.x*q,p.y+m.y*q,p.z+m.z*q);N.push(m.x,m.y,m.z);U.push(i/S*.6,v*.7);}for(let i=0;i<S;i++)I.push(o+i,o+S+1+i,o+i+1,o+i+1,o+S+1+i,o+S+2+i);if(n<=0)return;const k=n>4?1:2+(R()>.7);for(let i=0;i<k;i++)galho(b,d.clone().add(Vt(r(-.6,.6),r(-.35,.25),r(-.6,.6)).multiplyScalar(k===1?.35:1.05)).normalize(),ra*(k===1?.82:.60),l*r(.68,.92),n-1);};
+    C.troncos=[];for(const[a,q,h]of[[.5,.86,1.5],[2.2,.96,1.8],[3.3,.80,1.4],[4.4,1.04,1.9],[5.5,.92,1.6]]){const c=Math.cos(a),s=Math.sin(a);let d=3;while(d<28&&C.u(c*d,s*d)<q)d+=.25;const x=c*d,z=s*d,y=groundH(C.X+x,C.Z+z)-C.AG;galho(Vt(x,y-.3,z),Vt(r(-.25,.25),1,r(-.2,.2)).normalize(),.23,h,7);for(let k=0;k<5;k++){const b=k*1.26+r(-.3,.3);galho(Vt(x,y+.35,z),Vt(Math.cos(b),-.6,Math.sin(b)).normalize(),.09,.6,0);}C.troncos.push({x:C.X+x,z:C.Z+z,r:.26});}
+    const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));G.setIndex(I);const m=new THREE.MeshStandardMaterial({map:T['viga-c'],normalMap:T['viga-n'],color:0x5a554b,roughness:.9});m.userData.v8a=true;const h=new THREE.Mesh(G,m);h.position.set(C.X,C.AG,C.Z);h.castShadow=h.receiveShadow=true;return h;};
+  C.monta=(raiz,T)=>{if(g)return g;g=new THREE.Group();g.add(agua(),junco(),C===V8.charco?cerca(T):mortas(T));g.traverse(o=>{o.userData.keep=true;});raiz.add(g);return g;};
 }

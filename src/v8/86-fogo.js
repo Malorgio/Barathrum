@@ -152,7 +152,7 @@
     return _fz.call(this,txt,dur,fim,som,passo);};
   V8.tochaMolhada=()=>molh;
   V8.denuncia=e=>player.lit&&player.zone==='vila'&&dayCycle.isNight?1.5:1;
-  function tocha(dt){const on=player.torchOn&&player.torch>0;if(player.swimming&&!V8.cena&&(on||antes)){player.torchOn=false;molh=45;V8.som('apaga',player.pos.x,player.pos.z,{v:.8,prio:2,legenda:'a tocha se afoga'});flashPrompt('A água levou o fogo. O pano precisa secar.');}
+  function tocha(dt){const on=player.torchOn&&player.torch>0;if(player.swimming&&!V8.cena&&(on||antes)&&!(V8.naoApaga&&V8.naoApaga())){player.torchOn=false;molh=45;V8.som('apaga',player.pos.x,player.pos.z,{v:.8,prio:2,legenda:'a tocha se afoga'});flashPrompt('A água levou o fogo. O pano precisa secar.');}
     if(molh>0&&!player.swimming){molh-=dt*(1+9*V8.fogoPerto(player.pos.x,player.pos.z,4));if(molh<=0){molh=0;if(player.torch>0)flashPrompt('O pano da tocha secou.');}}
     antes=player.torchOn&&player.torch>0;pega=Math.max(0,pega-dt);
     const lit=player.lit;fT+=((lit?1:0)-fT)*Math.min(1,dt*(lit?2.6:9));}

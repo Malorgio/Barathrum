@@ -77,6 +77,7 @@
 |---|---|---|---|---|---|---|---|
 | Tocha de pinho | 0,8 | — | 10 minutos de luz larga | estala: ruído 1; apaga na chuva | 2 | mateiro; faz-se | mateiro |
 | Tocha de pano e sebo | 0,7 | — | 7 minutos de luz | fumaça: em sala fechada, tosse | 1 | faz-se de camisa e sebo | camponês |
+| Gordura do charco | 0,6 | — | quinze minutos de luz; por meio dia, chuva e rio não apagam a tocha | fede a lama | 18 | só no dorso da Mãe do Charco | ninguém |
 | Vela de sebo | 0,1 | — | 25 minutos, luz de mesa | cheira; rato come | 1 | feirante | morador |
 | Vela de cera | 0,12 | — | 40 minutos, luz limpa e parada | cara para queimar à toa | 4 | igreja da Derradeira | sacristão |
 | Lamparina a óleo | 0,6 | — | 1 hora por carga | virada, derrama e pega fogo | 14 | oleiro de Ukhumar | morador de Ukhumar |
