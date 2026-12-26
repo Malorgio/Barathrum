@@ -13,4 +13,6 @@ Três mortos que a névoa repete. O corpo só existe onde a névoa passa; o que 
 
 **Despedida:** chama na candeia, espada fincada, corrente quebrada. Eles se desfazem e o objeto fica.
 
-**Falta:** aprovação, versão leve para o jogo, lugar, luta, frases, som e medida de FPS.
+Prévia aprovada por Felipe em 26/12.
+
+**Falta:** versão leve para o jogo, lugar, luta, frases, som e medida de FPS.

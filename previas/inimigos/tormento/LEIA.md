@@ -8,4 +8,6 @@ O cavalo de guerra queimado junto com o rei. Couro carbonizado, sela vazia, crin
 
 Não é marcador: some quando o rastro se perde.
 
-**Falta:** aprovação, versão leve para o jogo, lugar dos mausoléus, som e medida de FPS.
+Prévia aprovada por Felipe em 26/12.
+
+**Falta:** versão leve para o jogo, lugar dos mausoléus, som e medida de FPS.
