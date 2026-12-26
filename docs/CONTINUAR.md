@@ -37,18 +37,55 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
 
-## Lista de trabalho decidida por Felipe (25/12, 21h30): vale mais que as filas antigas
+## Lista de trabalho decidida por Felipe (25/12, 21h30; ideias novas somadas às 21h45): vale mais que as filas antigas
+
+**Direção definitiva: não haverá missões.** Barathrum é um sandbox de sobrevivência e soulslike. Só o começo do afogado ensina; depois o mapa está aberto. A história é implícita: item a item, cidade por cidade, encontro por encontro. Nada de missão principal ou secundária, objetivo narrado, marcador de tarefa ou recompensa por cumprir ordem. O pedido inteiro e as imagens estão no repositório privado (`PEDIDO-25-12-UNICO-EXIGENCIAS.md` e `PEDIDO-25-12-ULTIMAS-IDEIAS-SANDBOX.md`).
 
 Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e fluidez".
 
-**Tirados da lista por ele, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); história e as 100 missões; recriação total de personagens e sistema. Onde os documentos ainda os citam como fila ou como porcentagem, esta linha vale mais.
+**Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema. **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
 
-1. **Gráfico e fluidez (conversa principal):** FPS no M1; aliviar o que ficar abaixo de 30; travadas ao entrar em Ukhumar, Salmoura, Hrafnvik e Ferrugal; tranco do corpo detalhado; noite, neve e pedras; serras de Aldermere (`introducao/previa`).
-2. **Inimigos (conversa Inimigos):** Matilha Pestilenta, Bocas de fogo e covas; Urso e Javali; o resto de [CRIATURAS.md](CRIATURAS.md); dragões; chefes, só com prévia e o sim dele.
-3. **Playtest:** os dez defeitos conferidos no app instalado; câmera na chegada a Ferrugal e Derradeira; escudo solto do corpo; controle de verdade.
-4. **Cidades e ilha:** cripta e percurso de Aldermere; Santa Caução; interiores de Ukhumar; quarto da estalagem de Derradeira; canal e rampa de Hrafnvik; remar em Salmoura; gente na vinha; arredores; Europa esquecida; masmorras.
-5. **Sistemas:** natação, mergulho e fôlego; sons gravados, com o sim dele.
-6. **Depois:** começo no Vale Afogado e Lago da Revelação.
+### A. Gráfico e fluidez (conversa principal)
+- [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30
+- [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
+- [ ] Noite, neve, chão e pedras (escrito, em teste)
+- [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
+
+### B. Inimigos (conversa Inimigos)
+- [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
+- [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho
+- [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
+- [ ] Os outros onze lovecraftianos. O Décimo Segundo é encontro raro, sem trama
+- [ ] Cinco dragões. A chegada não usa mais sino
+- [ ] Doze chefes, cada um com prévia e o sim dele
+
+### C. Ideias novas de 25/12 (cada uma exige prova jogável)
+- [ ] **Jura de vingança e os três paladinos:** Arthuria, o da Espada; Volfensang, o do Mangual; Eclesias, o Arqueiro. Matar aldeão ou inocente chama um deles: atravessa regiões, avisa por luz e som, luta como chefe, não negocia. Para com penitência, morte do jogador ou jura cumprida; matar de novo chama um mais forte. O que eles são nunca se explica em texto
+- [ ] **Tirar do jogo a regra de prisão** por matar inocente (depende da jura)
+- [ ] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam
+- [ ] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento
+- [ ] **Nove reis e seus mausoléus:** manto, coroa e drake. Chefe raro; deixa drake, arma, armadura e manto com história. Inspiração, nunca cópia
+- [ ] **Drake de voo como montaria:** rara, com custo de sobrevivência e medo nas cidades
+- [ ] **Maldições:** o Penitente (morto-vivo) ou o Aceso (demônio), nunca os dois. Estágios mudam corpo e mundo; a cura custa nível, item único e penitência
+
+### D. Sandbox e sistemas
+- [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
+- [ ] Lume como moeda única: tirar qualquer resto de prata e de Lúmen
+- [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
+- [ ] Natação, mergulho e fôlego
+- [ ] Sons gravados, com o sim dele
+
+### E. Playtest
+- [ ] Os defeitos do playtest conferidos no app instalado
+- [ ] Câmera na chegada a Ferrugal e Derradeira; escudo solto do corpo; controle de verdade
+
+### F. Cidades e ilha
+- [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
+- [ ] Interiores e noite de Ukhumar; quarto da estalagem de Derradeira
+- [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
+- [ ] Arredores de Aldermere, Ferrugal e Salmoura no jogo; de Derradeira e Hrafnvik em prévia
+- [ ] Europa esquecida: gente nos dez lugares e prévia dos outros 33
+- [ ] Gente nas terras novas; lugar para a obra do navio; masmorras
 
 ## Direção nova de Felipe (25/12, 16h20): vale mais do que a ordem antiga abaixo
 
