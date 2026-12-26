@@ -1,0 +1,45 @@
+{
+ "antes": 1500,
+ "passos": [
+  {
+   "n": "ini",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(13);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<90000)await w2(100);await w2(5000);};\nwindow.quadros=async(ms,faz)=>{const Q=[];let u=await new Promise(r=>requestAnimationFrame(r));const t0=u;while(u-t0<ms){const k=await new Promise(r=>requestAnimationFrame(r));Q.push(k-u);faz&&faz((k-u)/1000);u=k;}const s=Q.reduce((a,b)=>a+b,0),n=Q.length,L=[...Q].sort((a,b)=>a-b);return{fps:+(1000*n/s).toFixed(1),p95:+L[n*.95|0].toFixed(1),pior:+L[n-1].toFixed(0),acima33:+(100*Q.filter(q=>q>34).length/n).toFixed(1)};};\nconst g=renderer.getContext(),d=g.getExtension('WEBGL_debug_renderer_info');return{placa:d&&g.getParameter(d.UNMASKED_RENDERER_WEBGL),tela:[innerWidth,innerHeight,renderer.getPixelRatio()],visivel:document.visibilityState}"
+  },
+  {
+   "n": "campo",
+   "js": "const x=4500,z=-2700;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "nevoeiro",
+   "js": "const x=-3987,z=306;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "aldermere",
+   "js": "const x=0,z=20;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "salmoura",
+   "js": "const x=-250,z=2230;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "hrafnvik",
+   "js": "const c=PLACES.find(q=>q.id==='hrafnvik');if(!c)return 'sem lugar';const{x,z}=c;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "ferrugal",
+   "js": "const c=PLACES.find(q=>q.id==='ferrugal');if(!c)return 'sem lugar';const{x,z}=c;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "derradeira",
+   "js": "const c=PLACES.find(q=>q.id==='derradeira');if(!c)return 'sem lugar';const{x,z}=c;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "aurelia",
+   "js": "const c=PLACES.find(q=>q.id==='aurelia');if(!c)return 'sem lugar';const{x,z}=c;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  },
+  {
+   "n": "ukhumar",
+   "js": "const c=PLACES.find(q=>q.id==='ukhumar');if(!c)return 'sem lugar';const{x,z}=c;await vaiA(x,z);const gira=await quadros(6000,dt=>{camYaw+=dt*1.05;});keys.KeyW=true;const anda=await quadros(6000,dt=>{camYaw+=dt*.12;});keys.KeyW=false;return{gira,anda,tri:renderer.info.render.triangles,pr:renderer.getPixelRatio(),er:__er};"
+  }
+ ]
+}

@@ -2,12 +2,19 @@
 
 ## Sons
 
-64 gravações reais do Freesound, todas em domínio público (CC0 1.0). Cortadas e convertidas para AAC.
+71 gravações reais do Freesound, todas em domínio público (CC0 1.0). Cortadas e convertidas para AAC.
 
 Os arquivos foram escolhidos por título, descrição e forma de onda; falta a escuta de uma pessoa.
 
 | No jogo | Gravação | Autoria |
 |---|---|---|
+| espadaAr1–8 | [R26-28-Sword Whooshes.wav](https://freesound.org/people/craigsmith/sounds/481951/) | craigsmith |
+| espada1–10 | [Sword Clashes (Assorted).mp3](https://freesound.org/people/courter/sounds/658736/) | courter |
+| escudo1–4 | [heavy sword against sword or shield](https://freesound.org/people/marchelonia/sounds/588278/) | marchelonia |
+| escudo5–6 | [Shield / sword hits.wav](https://freesound.org/people/PixelsphereStudios/sounds/182112/) | PixelsphereStudios |
+| chapa1–4 | [R27-39-Metal Clanks and Hits.wav](https://freesound.org/people/craigsmith/sounds/486296/) | craigsmith |
+| arco1 | [Bow Release (Bow and Arrow) 3](https://freesound.org/people/Ali_6868/sounds/384918/) | Ali_6868 |
+| malha1–5 | [chainmail on metal](https://freesound.org/people/itinerantmonk108/sounds/740037/) | itinerantmonk108 |
 | uivo | [wolfs.wav](https://freesound.org/people/ondrosik/sounds/143568/) | ondrosik |
 | alcateia | [wolves.wav](https://freesound.org/people/Paresh/sounds/158780/) | Paresh |
 | rosnado | [dog_growling 2.wav](https://freesound.org/people/15GPanskaBokstefflova_Nicola/sounds/461518/) | 15GPanskaBokstefflova_Nicola |

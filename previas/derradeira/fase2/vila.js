@@ -18,7 +18,7 @@ const pt=(B,x,y,z)=>V(x,y,z).applyMatrix4(B);
 const dv=(u,v)=>v-eixo(u);
 const naRua=(u,v)=>ss(meia(u)+.4,meia(u)-1.2,Math.abs(dv(u,v)))*ss(-15,-19,u);
 /* quanto do chão é da cidade: some em mancha no da ilha. Na prévia, tudo */
-export const OPC={jogo:0};const posse=(u,v)=>OPC.jogo?1-ss(9,19,K.longe(u,v)):1;
+export const OPC={jogo:0,quarto:null};const posse=(u,v)=>OPC.jogo?1-ss(9,19,K.longe(u,v)):1;
 const corChao=(u,v,o)=>{const a=Math.abs(dv(u,v));let l=naRua(u,v),p=0;if(u<K.PORTAO+2){const d=Math.abs(v-mix(eixo(u),K.eixoEstrada(u),ss(-178,-215,u)));l=Math.max(l,ss(4.6,2.4,d));p=ss(3.6,1,d)*.6;}
   const w=.18*Math.sin(u*.21)+.12*Math.sin(u*.53+1);p=Math.max(p,naRua(u,v)*(.38+.55*Math.max(Math.exp(-(((a-1.75-w)/.3)**2)),Math.exp(-(((a-3.15-w)/.3)**2)))));
   const quintal=u>-172&&u<-40&&a<24?.62:0,ee=K.el(K.FORA,u,v),pat=ee<1.5?.52+.2*ss(-6,-10,ee):0;l=Math.max(l,quintal,pat);
@@ -65,7 +65,7 @@ const roda=(B,r)=>{const g=new THREE.TorusGeometry(r,.055,5,20);poe(M.mad,g,B,.7
 const carroca=(B,virada)=>{const C=virada?em(B,0,1.05,0,0,0,1.35):B,w=(a,b,q,h)=>poe(M.mad,viga(pt(C,...a),pt(C,...b),q,h),null,.6+R()*.4);for(let k=0;k<6;k++)w([-.6+k*.24,.78,-1.4],[-.6+k*.24,.78,1.4],.22,.05);for(const s of[-1,1]){w([s*.74,.80,-1.5],[s*.74,.80,1.5],.09,.12);w([s*.86,1.22,-1.45],[s*.86,1.22,1.45],.07,.10);for(const z of[-1.3,-.45,.45,1.3])w([s*.72,.75,z],[s*.88,1.35,z],.06,.06);w([s*.45,.72,1.3],[s*.40,.32,3.5],.09,.09);roda(em(C,s*.98,.62,-.25,Math.PI/2),.62);}w([-1.05,.62,-.25],[1.05,.62,-.25],.1,.1);};
 const lampiao=(p,dir)=>{obj('lampiao',m4(p.x,p.y-.46,p.z));lamp(p.clone().add(V(0,-.28,0)));if(dir){const a=p.clone().addScaledVector(dir,-.62);poe(M.ferro,viga(a.clone().add(V(0,.12,0)),p.clone().add(V(0,.12,0)),.045,.045),null);poe(M.ferro,viga(a.clone().add(V(0,-.35,0)),p.clone().addScaledVector(dir,-.12).add(V(0,.10,0)),.03,.03),null);}};
 /* janela saxônica: caixilho recuado, cruzeta, folha de tábua e luz fraca */
-const janela=(B,f,o={})=>{const{x,y,w,h}=f,a=o.acesa;poe(a?M.vidro:M.apagado,new THREE.PlaneGeometry(w,h),em(B,x,y+h/2,-.26),a?[1,.8+R()*.3,.7]:1);const t=.6;for(const s of[-1,1])poe(M.mad,viga(pt(B,x+s*w/2,y,-.12),pt(B,x+s*w/2,y+h,-.12),.10,.16),null,t);poe(M.mad,viga(pt(B,x-w/2-.12,y-.02,-.05),pt(B,x+w/2+.12,y-.02,-.05),.26,.09),null,t);poe(M.mad,viga(pt(B,x-w/2-.10,y+h+.05,-.06),pt(B,x+w/2+.10,y+h+.05,-.06),.22,.16),null,t);
+const janela=(B,f,o={})=>{const{x,y,w,h}=f,a=o.acesa,tv=a?[1,.8+R()*.3,.7]:1;if(!o.semVidro)poe(a?M.vidro:M.apagado,new THREE.PlaneGeometry(w,h),em(B,x,y+h/2,-.26),tv);const t=.6;for(const s of[-1,1])poe(M.mad,viga(pt(B,x+s*w/2,y,-.12),pt(B,x+s*w/2,y+h,-.12),.10,.16),null,t);poe(M.mad,viga(pt(B,x-w/2-.12,y-.02,-.05),pt(B,x+w/2+.12,y-.02,-.05),.26,.09),null,t);poe(M.mad,viga(pt(B,x-w/2-.10,y+h+.05,-.06),pt(B,x+w/2+.10,y+h+.05,-.06),.22,.16),null,t);
   poe(M.mad,viga(pt(B,x,y,-.2),pt(B,x,y+h,-.2),.05,.05),null,t);poe(M.mad,viga(pt(B,x-w/2,y+h*.58,-.2),pt(B,x+w/2,y+h*.58,-.2),.05,.05),null,t);
   if(o.folha!==false)for(const s of[-1,1]){const an=s*(R()<.25?.25:1.9+R()*.8),H=em(B,x+s*(w/2+.03),y,.03,0).multiply(m4(0,0,0,s>0?an-Math.PI:an));for(let k=0;k<2;k++)poe(M.mad,tabua(w*.24,h,.035),em(H,s*0+(.14+k*w*.25),0,0),.5+R()*.35);poe(M.ferro,viga(pt(H,0,h*.8,.03),pt(H,w*.45,h*.8,.03),.045,.02),null);}};
 const chapa=(B,x0,x1,y0,y1,z,t)=>poe(M.mad,geo([x0,y0,z,x1,y0,z,x1,y1,z,x0,y0,z,x1,y1,z,x0,y1,z],[0,0,1,0,1,1,0,0,1,1,0,1]),B,t,null,0);
@@ -73,8 +73,8 @@ const porta=(B,f,o={})=>{chapa(B,f.x-f.w/2,f.x+f.w/2,f.y,f.y+f.h-.03,-.262,(o.t|
 /* ================= CASA ================= */
 /* o cômodo da frente de quem abre a porta: soalho, forro de vigas, tabique e, na Casa de Receber, catres e a mesa do livro */
 const comodo=(l,B,w,h,d)=>{const f=l.f,x0=-w/2+.42,x1=w/2-.42,z0=-.42,z1=-.42-f,n=Math.round((x1-x0)/.27),tet=h-.15;
-  for(let k=0;k<n;k++){const x=mix(x0,x1,(k+.5)/n);poe(M.mad,viga(pt(B,x,-.035,z0+.42),pt(B,x,-.035,z1),(x1-x0)/n-.012,.07,0),null,.55+R()*.35,null,0);poe(M.mad,viga(pt(B,x,tet+.03,z0),pt(B,x,tet+.03,z1),(x1-x0)/n-.004,.05,0),null,.32+R()*.15,null,0);}
-  for(let z=z0-.5;z>z1;z-=1.15)poe(M.mad,viga(pt(B,x0,tet-.10,z),pt(B,x1,tet-.10,z),.18,.20),null,.42,null,0);
+  for(let k=0;k<n;k++){const x=mix(x0,x1,(k+.5)/n);poe(M.mad,viga(pt(B,x,-.035,z0+.42),pt(B,x,-.035,z1),(x1-x0)/n-.012,.07,0),null,.55+R()*.35,null,0);const vq=l.tipo==='estalagem'&&OPC.quarto;/* o vão da escada: a tábua do forro para antes e recomeça depois */for(const[a,b]of vq&&x*l.s<vq.a?[[z0,vq.z1],[vq.z0,z1]]:[[z0,z1]])poe(M.mad,viga(pt(B,x,tet+.03,a),pt(B,x,tet+.03,b),(x1-x0)/n-.004,.05,0),null,.32+R()*.15,null,0);}
+  for(let z=z0-.5;z>z1;z-=1.15){const vq=l.tipo==='estalagem'&&OPC.quarto,c=vq&&z<vq.z1&&z>vq.z0;poe(M.mad,viga(pt(B,c&&l.s>0?vq.a:x0,tet-.10,z),pt(B,c&&l.s<0?-vq.a:x1,tet-.10,z),.18,.20),null,.42,null,0);}
   const m=Math.round((x1-x0)/.24);for(let k=0;k<m;k++)poe(M.mad,tabua((x1-x0)/m-.006,tet,.05,.01),em(B,mix(x0,x1,(k+.5)/m),0,z1),.50+R()*.25,null,0);for(const y of[.12,1.25,2.5])poe(M.mad,viga(pt(B,x0,y,z1+.06),pt(B,x1,y,z1+.06),.08,.12),null,.4,null,0);
   if(l.tipo!=='receber')return;
   for(let k=0;k<4;k++){const z=z0-1.7-k*2.0,x=x0+1.1;for(const s of[-1,1]){poe(M.mad,viga(pt(B,x-.95,.42,z+s*.42),pt(B,x+.95,.42,z+s*.42),.09,.10),null,.6);for(const q of[-.88,.88])poe(M.mad,viga(pt(B,x+q,0,z+s*.42),pt(B,x+q,q<0?.95:.5,z+s*.42),.09,.09),null,.55);}poe(M.pano,sacoG(1.8,.13,.80),em(B,x+.02,.50,z),[.50,.46,.38]);poe(M.pano,sacoG(.42,.10,.62),em(B,x-.66,.62,z),[.62,.58,.50]);if(k%2)poe(M.pano,sacoG(1.0,.09,.86),em(B,x+.42,.62,z),[.24,.22,.20]);}
@@ -92,7 +92,7 @@ const casa=(l,ix)=>{const s=l.s,w=l.u1-l.u0,B=Q(l.uc,l.vf,l.piso,0,-s),mat=[M.ca
   for(const q of[-1,1])poe(mat,parede([[0,-1.3],[d,-1.3],[d,hp],[0,hp]],q===X(1)?[{x:d*.35,y:1.1,w:.85,h:1},{x:d*.7,y:1.1,w:.85,h:1}]:[],e),em(B,q*w/2,0,q>0?0:-d,q*Math.PI/2));
   /* de pé atrás da parede: escuro, para a janela não atravessar a casa */ab?comodo(l,B,w,h,d):cs||poe(M.breu,new THREE.BoxGeometry(w-2.4,h+rh*.2,d-1.4),em(B,0,h/2,-d/2));for(const q of sot)poe(M.breu,new THREE.PlaneGeometry(q.w+.1,q.h+.1),em(B,q.x,q.y+q.h/2,-.38));
   if(!ab)porta(cs?em(B,px+X(.6),0,-.52,X(-3.02)).multiply(m4(-px-X(.6),0,.22)):B,pf,{t:.55+R()*.3});/* a da estalagem fica aberta para dentro */for(const q of[-1,1])poe(M.mad,viga(pt(B,px+q*.68,-.1,-.05),pt(B,px+q*.68,2.3,-.05),.16,.2),null,.55);poe(M.mad,viga(pt(B,px-.9,2.38,-.04),pt(B,px+.9,2.40,-.04),.24,.2),null,.5);pd(pt(B,px,-.12,.35),.75,.14,.42,1);pd(pt(B,px+.1,-.32,.75),.70,.14,.36,1);
-  const vivo=l.morada||cs||l.tipo==='receber';j.forEach((f,i)=>janela(B,f,{acesa:vivo&&(cs||i===0||R()<.4)||R()<.12}));
+  const vivo=l.morada||cs||l.tipo==='receber';j.forEach((f,i)=>janela(B,f,{acesa:vivo&&(cs||i===0||R()<.4)||R()<.12,/* a do quarto tem vidro próprio, que por dentro deixa ver a rua (89zj2) */semVidro:cs&&OPC.quarto&&f.y>3&&Math.abs(f.x-X(w*.34))<.1}));
   /* pé de pedra bruta, mais alto morro abaixo */
   for(let x=-w/2;x<w/2;x+=.42)for(let y=-1.0;y<.5;y+=.26){if(Math.abs(x-px)<.75&&y>-.2)continue;if(y>.2&&R()<.45)continue;pdR(pt(B,x+.2,y,.02),s>0?0:Math.PI,.27,.17,.12,.9,R()*3|0);}
   /* cunhais e cornija */
@@ -120,8 +120,8 @@ const casa=(l,ix)=>{const s=l.s,w=l.u1-l.u0,B=Q(l.uc,l.vf,l.piso,0,-s),mat=[M.ca
   if(R()<.4){const q=pt(B,X(-w*.42),0,.6);obj(R()<.6?'barril':'balde',m4(q.x,chao(q.x,-q.z),q.z,R()*6));}};
 /* o salão da estalagem: erguido por último, para não mexer no sorteio que desenha o resto da cidade. Os móveis são do jogo (89zj) */
 const salao=()=>{const l=K.LOTES.find(l=>l.tipo==='estalagem'),s=l.s,w=l.u1-l.u0,d=l.d,B=Q(l.uc,l.vf,l.piso,0,-s),X=q=>s>0?q:-q,alto=l.h-3.8+l.rh*.2;comodo(l,B,w,3.5,d);
-  poe(M.breu,new THREE.BoxGeometry(w-2.4,alto,d-1.4),em(B,0,3.72+alto/2,-d/2));poe(M.breu,new THREE.BoxGeometry(w-1.6,3.4,d-l.f-1.5),em(B,0,1.7,-(d+l.f)/2-.1));
-  /* a viga mestra e os dois esteios que a seguram */for(const z of[-4.9])poe(M.mad,viga(pt(B,-w/2+.42,3.08,z),pt(B,w/2-.42,3.08,z),.26,.28),null,.42,null,0);for(const x of[-1.35,2.75]){poe(M.mad,viga(pt(B,X(x),0,-4.9),pt(B,X(x),2.96,-4.9),.24,.24),null,.46);for(const q of[-1,1])poe(M.mad,viga(pt(B,X(x),2.25,-4.9),pt(B,X(x+q*.62),2.94,-4.9),.12,.12),null,.46);}
+  if(!OPC.quarto)poe(M.breu,new THREE.BoxGeometry(w-2.4,alto,d-1.4),em(B,0,3.72+alto/2,-d/2));poe(M.breu,new THREE.BoxGeometry(w-1.6,3.4,d-l.f-1.5),em(B,0,1.7,-(d+l.f)/2-.1));
+  /* a viga mestra e os dois esteios que a seguram */const vq=OPC.quarto;for(const z of[-4.9])poe(M.mad,viga(pt(B,X(vq?vq.a+.06:-w/2+.42),3.08,z),pt(B,X(w/2-.42),3.08,z),.26,.28),null,.42,null,0);if(vq)poe(M.mad,viga(pt(B,X(vq.a+.14),0,-4.9),pt(B,X(vq.a+.14),2.96,-4.9),.20,.20),null,.46);for(const x of[-1.35,2.75]){poe(M.mad,viga(pt(B,X(x),0,-4.9),pt(B,X(x),2.96,-4.9),.24,.24),null,.46);for(const q of[-1,1])poe(M.mad,viga(pt(B,X(x),2.25,-4.9),pt(B,X(x+q*.62),2.94,-4.9),.12,.12),null,.46);}
   for(const[x,z]of[[-3.6,-2.7],[2.75,-6.6]])lampiao(pt(B,X(x),2.78,z));
   /* o postigo à noite: a lamparina de Custódia do lado de fora, na altura de quem chega; e a tranca, que o jogo só põe com o portão fechado */
   {const v=eixo(K.PORTAO),G=Q(K.PORTAO,v,S(K.PORTAO),-1,0);lampiao(pt(G,-4.28,2.0,1.0),V(-1,0,0));if(OPC.jogo){grupo('tranca',400);for(const y of[1.25,2.95])poe(M.tronco,viga(pt(G,-2.95,y,-.30),pt(G,2.95,y+.03,-.30),.24,.22,0),null,.8,null,0);}}};

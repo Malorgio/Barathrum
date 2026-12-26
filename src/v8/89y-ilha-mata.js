@@ -223,7 +223,10 @@
   const Q=new THREE.Quaternion(),E_=new THREE.Euler(),M_=new THREE.Matrix4(),P_=V(0,0,0),S_=V(1,1,1);
   function gera(a,b){const r=rnd((a+400)*977+(b+400)*331+17),x0=a*T,z0=b*T,q={a,b,k:{},arv:[],ob:[]};
     if(I.costa(x0+T/2,z0+T/2)<-60)return q;const RC=recanto(a,b),velha=I.tn(x0+T/2,z0+T/2)<.02&&I.costa(x0+T/2,z0+T/2)>420&&I.cordK(x0+T/2,z0+T/2)<=0;if(velha&&!RC)return q;
-    const poe=(id,x,y,z,sx,sy,ry,rx=0,rz=0,raio=0)=>{(q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};
+    const poe=(id,x,y,z,sx,sy,ry,rx=0,rz=0,raio=0)=>{
+      /* pedra grande na encosta: apoiada pelo centro, a borda de baixo ficava no ar. Mede o chão em volta, afunda o que falta; em paredão que não segura pedra ela não fica */
+      if(sx>.4&&/^(n:)?(boulder|rock_moss)/.test(id)){const c=CORPO[id],cai=V8.assenta(x,z,Math.max(.3,(c?c[0]:.8)*sx*.85));if(cai<0)return;y-=cai;}
+      (q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};
     if(RC){monta(q,poe,RC);if(velha)return q;}
     const inc=(x,z)=>{const y=groundH(x,z);return[y,(groundH(x+1.5,z)-y)/1.5,(groundH(x,z+1.5)-y)/1.5];},N=10,st=T/N,musgo=['rock01','rock02','rock03','rock04','rock05','rock06'].map(e=>'rock_moss_set_01_'+e);
     for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2||RC&&hyp(x-RC.x,z-RC.z)<15)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4||I.cidade&&I.cidade(x,z))continue;}const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
@@ -253,7 +256,7 @@
         else if(c>.72)for(let n=0;n<2;n++){const X=x+(r()-.5)*2.6,Z=z+(r()-.5)*2.6,es=1.0+r()*1.1;poe(r()<.5?'fern_02_a':'fern_02_d',X,groundH(X,Z)-.03,Z,es,es*1.15,r()*6.28);}continue;}
       if(sl>.5&&sl<1.6&&c<.035){const es=1.1+d*d*2;poe('rock_face_01',x,y-1.3*es,z,es,es,Math.atan2(-gx,-gz)+(e-.5)*.7,0,0,2*es);continue;}/* a pedra que rompe da encosta */
       if(c>.965){const es=.5+d*d*d*3.2;poe(e<.5?'boulder_02':e<.75?'boulder_01':musgo[f*6|0],x,y-.25*es,z,es,es*(.8+f*.5),f*6.28,0,0,es>.65?.85*es:0);continue;}
-      if(c<.20&&sl<.6&&!(cd>.2&&y>100)&&noise(x*.022+5,z*.022+1)>.56+ar*.12)poe('moita',x,y-.12,z,.5+d*.75,.5+e*.7,f*6.28);}
+      if(c<.20&&sl<.6&&!(cd>.2&&y>100)&&y<185&&noise(x*.022+5,z*.022+1)>.56+ar*.12)poe('moita',x,y-.12,z,.5+d*.75,.5+e*.7,f*6.28);}
     /* campo aberto não é tapete: em cada quadra sem recanto, dois ajuntamentos com pedra-mãe, filhas e o que cresce no abrigo dela */
     if(!RC)for(let n=0;n<2;n++){const x=x0+8+r()*(T-16),z=z0+8+r()*(T-16),y=groundH(x,z),sl=hyp(groundH(x+2,z)-y,groundH(x,z+2)-y)/2;if(I.costa(x,z)<60||sl>.55||I.trilha(x,z)[0]<9||I.bosque(x,z)>.5||!semRuina(x,z,12)||I.cidade&&I.cidade(x,z)||!I.livre(x,z)||terrainAt('vila',x,z).water)continue;{const o=I.rio(x,z);if(o[0]<o[2]+8)continue;}
       const pz=V8.relevo.peso,ge=pz('gelo',x,z)>.45,ci=pz('cinza',x,z)>.35,ar=pz('areia',x,z)>.35,g=r()*6.283,mae=.8+r()*r()*1.7,ps=(X,Z,e,sy)=>poe(ge?(r()<.5?'n:boulder_01':'n:boulder_02'):!ci&&!ar&&r()<.5?musgo[r()*6|0]:r()<.5?'boulder_01':'boulder_02',X,groundH(X,Z)-.30*e,Z,e,e*sy,r()*6.28,0,(r()-.5)*.3,e>.6?.85*e:0);

@@ -48,6 +48,6 @@
     dT=Math.max(0,dT-dt*1.3);aT=Math.max(0,aT-dt*1.6);dn.style.opacity=dT;am.style.opacity=aT*.9;if(dT)dn.style.transform='rotate('+(-V8.angTela(...dA))+'rad)';if(aT)am.style.transform='rotate('+(-V8.angTela(...aA))+'rad)';};
   {const c=document.createElement('style');c.textContent="#v8ouve::before{content:attr(data-s);font-style:normal;margin-right:.5em;opacity:.7;font-size:11px}";document.head.appendChild(c);}
   crowTimer=dogTimer=1e9; // corvo e cão agora são bichos, não relógio
-  const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(ambMaster)ambMaster.gain.value=settings.volume*(1-.62*V8.duck)*(V8.calaT>0?.04:1);};
+  const _ua=updateAmbient;/* quieto: perto de quem é raro o mato vai calando aos poucos (89zyb) */V8.quietoA=V8.quieto=0;updateAmbient=function(dt){_ua(dt);V8.quieto+=(V8.quietoA-V8.quieto)*Math.min(1,dt*.35);if(ambMaster)ambMaster.gain.value=settings.volume*(1-.62*V8.duck)*(1-.72*V8.quieto)*(V8.calaT>0?.04:1);};
   /* o "uivo", "latido" etc. não são tratados como toque único de interface */
 }

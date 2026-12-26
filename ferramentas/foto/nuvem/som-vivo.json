@@ -1,0 +1,37 @@
+{
+ "antes": 1500,
+ "passos": [
+  {
+   "n": "ini",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(11);\nwindow.__osc=0;const _o=AudioContext.prototype.createOscillator;AudioContext.prototype.createOscillator=function(){__osc++;return _o.call(this);};ensureAudio();startAmbient();\nfor(let i=0;i<60&&!realAudio.ready;i++)await w2(250);\nwindow.__sons={};const _v=V8.som;V8.som=function(n,x,z,o){const r=_v.apply(this,arguments);const k=n+(r?'':'!');__sons[k]=(__sons[k]||0)+1;return r;};\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<90000)await w2(100);await w2(1200);};\nwindow.nivel=async ms=>{const a=audioCtx.createAnalyser();a.fftSize=2048;V8.mesa.saida.connect(a);const d=new Float32Array(2048);let s=0,n=0,p=0;const t=performance.now();while(performance.now()-t<ms){await w2(45);a.getFloatTimeDomainData(d);for(const v of d){s+=v*v;n++;p=Math.max(p,Math.abs(v));}}V8.mesa.saida.disconnect(a);return[+(20*Math.log10(Math.sqrt(s/n)+1e-7)).toFixed(1),+p.toFixed(2)];};\nwindow.andar=async ms=>{const w=V8.somVivo,p0=w.passos,x=player.pos.x,z=player.pos.z,t=performance.now();__sons={};const ch={};keys.KeyW=true;let d=0,ax=x,az=z;while(performance.now()-t<ms){await w2(60);d+=Math.hypot(player.pos.x-ax,player.pos.z-az);ax=player.pos.x;az=player.pos.z;ch[w.chao]=1;}keys.KeyW=false;await w2(300);const q=w.passos;await w2(1200);return{metros:+d.toFixed(1),passos:q-p0,parado:w.passos-q,chao:Object.keys(ch),sons:__sons};};\nreturn{audio:audioCtx.state,pronto:realAudio.ready,leitos:V8.somVivo.leitos,falhou:realAudio.failed}"
+  },
+  {
+   "n": "golpe",
+   "js": "__sons={};const n0=__osc;for(const a of [[.14,1900],[.18,2400],[.1,1800],[.16,300],[.5,900],[1.5,80],[.2,200]]){noiseBurst(a[0],a[1],.3);await w2(500);}for(const b of [[196,.25],[98,2.2],[146,2.6]]){bellTone(b[0],b[1],.2);await w2(600);}for(const o of [{v:.9,rate:1.35},{v:.9,rate:.8},{v:.4,rate:.7},{v:.3,rate:1.8}]){V8.som('metal',player.pos.x+2,player.pos.z,o);await w2(300);}const falta=['espadaAr1','espada10','escudo6','chapa4','arco1','malha5'].filter(k=>!realAudio.buffers[k]);const pico=await nivel(100);drip();crowCaw();dryThud();cricketChirp();dogBark();voiceBlip(.1);await w2(400);return{falta,osc:__osc-n0,sons:__sons,er:__er}"
+  },
+  {
+   "n": "chaos",
+   "js": "const w=V8.somVivo,o={};for(let i=0;i<900;i++){const x=-7500+Math.random()*13000,z=-4500+Math.random()*9000;if(groundH(x,z)<1)continue;const a=player.pos.x,b=player.pos.z;player.pos.x=x;player.pos.z=z;const c=w.chaoDe();player.pos.x=a;player.pos.z=b;o[c]=(o[c]||0)+1;}return{o,osc:__osc,er:__er}"
+  },
+  {
+   "n": "campo",
+   "js": "await vaiA(4500,-2700);const q=await nivel(2500);const a=await andar(4500);return{quieto:q,...a,osc:__osc,er:__er}"
+  },
+  {
+   "n": "aldermere",
+   "js": "await vaiA(0,20);const q=await nivel(2500);const a=await andar(4500);return{quieto:q,...a,osc:__osc,er:__er}"
+  },
+  {
+   "n": "nevoeiro",
+   "js": "await vaiA(-3700,700);const q=await nivel(2500);const a=await andar(4500);return{quieto:q,...a,osc:__osc,er:__er}"
+  },
+  {
+   "n": "ukhumar-seco",
+   "js": "await vaiA(-324,2600);const q=await nivel(2500);const a=await andar(4500);return{quieto:q,...a,osc:__osc,er:__er}"
+  },
+  {
+   "n": "salmoura",
+   "js": "await vaiA(-250,2230);const q=await nivel(2500);const a=await andar(4500);return{quieto:q,...a,osc:__osc,er:__er}"
+  }
+ ]
+}

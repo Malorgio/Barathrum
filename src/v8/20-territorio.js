@@ -1,5 +1,7 @@
 /* ---------- V8.2 — TERRITÓRIO ---------- */
 /* construtor de malha compartilhado pelos módulos V8 */
+/* quanto uma pedra de raio R tem de afundar para a borda de baixo não ficar no ar; -1 quando o paredão não a segura */
+V8.assenta=(x,z,R)=>{const g=groundH(x,z);let lo=g;for(let i=0;i<6;i++)lo=Math.min(lo,groundH(x+Math.cos(i*1.047)*R,z+Math.sin(i*1.047)*R));const c=g-lo;return c>R*1.25?-1:c*.75;};
 class V8Geo{
   constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];this.x={};}
   get count(){return this.p.length/3;}
@@ -134,6 +136,7 @@ class V8Geo{
       /* sob calçada fechada o barro usa uma leitura só; capim só é lido onde pode aparecer */
       vec2 gx=dFdx(w),gy=dFdy(w);vec3 md=texture2D(mD,w*0.23).rgb,gd=vec3(0.1);if(s.g<0.92)md=mix(md,textureGrad(mD,w*0.071+0.37,gx*0.071,gy*0.071).rgb,0.42);
       if(s.b+(n2-0.5)*0.5>0.17&&s.g<0.92)gd=mix(textureGrad(gD,w*0.19,gx*0.19,gy*0.19).rgb,textureGrad(gD,w*0.053+0.11,gx*0.053,gy*0.053).rgb,0.45);
+      ${longe?'/* no campo a foto do barro com folha virava mancha vermelha: a cor recua, o desenho fica */md=mix(vec3(dot(md,vec3(0.333)))*vec3(1.06,1.0,0.90),md,0.42);':''}
       bool hasC=s.g>0.02,hasR=vMix.x>0.06;vec3 cd=vec3(0.2),rd=vec3(0.2);
       if(hasC)cd=textureGrad(cD,w*0.30,gx*0.30,gy*0.30).rgb;
       if(hasR){vec2 ry=vWP.yx*vec2(0.11,0.07);rd=mix(textureGrad(rD,w*0.11,gx*0.11,gy*0.11).rgb,textureGrad(rD,ry,gx*0.11,gy*0.11).rgb,0.5);
