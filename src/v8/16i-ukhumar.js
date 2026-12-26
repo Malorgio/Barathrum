@@ -25,7 +25,7 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
   for(const[X,d]of[[XA,-1],[XB,1]]){const e=(x-X)*d;if(e>-.5){if(a<2.95&&e<1.5)return null;if(e<0)break;return e<4.2?Y0+Math.ceil(e/.42)*.15:e<6.8?-1.5:Math.min(0,-1.5+Math.ceil((e-6.8)/.42)*.15);}}
   if(a<2.75){const p=PONTES.find(q=>Math.abs(x-q)<1.15);if(p!==undefined)return Y0+.34*(1-(z/2.55)**2>0?1-(z/2.55)**2:0)+.05;return a>2.35&&!PONTES.some(q=>Math.abs(x-q)<1.8)?Y0:null;}return Y0;};
   const curva=x=>1.8*Math.sin((x+44)*.075);
-  const chao=(x,z)=>x<=-45.4&&x>-88.5?(Math.abs(z-curva(x))<2.15?0:x>-46.6&&Math.abs(z)<2.4?0:null):chao0(x,z);
+  const chao=(x,z)=>x<=-45.4&&x>-88.5?(V8.ukhumar&&V8.ukhumar.casaEm&&V8.ukhumar.casaEm(x,z)?.02:Math.abs(z-curva(x))<2.15?0:x>-46.6&&Math.abs(z)<2.4?0:null):chao0(x,z);
   /* a pegada da cidade: fora dela é areia livre */
   const pe=(x,z,f=0)=>{const a=Math.abs(z);for(const q of PE)if(x>q[0]+f&&x<q[1]-f&&a<q[2]-f)return true;return false;};
   {let fim=U_.N;for(let i=U_.N;i>0;i--){const[x,z]=local(U_.PX[i],U_.PZ[i]);if(hyp(x-DX,z)>RM+2){fim=i;break;}}U_.fim=fim+1;}
