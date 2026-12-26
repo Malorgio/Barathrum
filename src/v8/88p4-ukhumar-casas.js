@@ -13,7 +13,7 @@ if(V8.ukhumar.LARES){
     if(id==='oficina'){C_.push([-l*(s-.45),1.75,.45,1.25],[-l*(s-1.02),c.fim-.52,1.02,.52]);FICA[id]=[[-l*(s-1.35),1.8,-l*PI/2],[l*(s-1.0),c.B4+.55,0]];}
     if(id==='c1'){C_.push([-l*(s-.35),1.75,.35,1.1]);FICA[id]=[[0,c.B2+1.3,0]];}
     if(id==='c2'){C_.push([-l*(s-.45),1.75,.45,1.1],[-l*(s-.75),c.fim-.42,.75,.42]);FICA[id]=[[-l*(s-1.3),1.75,-l*PI/2],[l*(s-1.0),c.B4+.55,0]];}
-    if(id==='presentes'){C_.push([-l*(s-.3),1.8,.3,1.2],[l*.9,2.0,.6,.42]);FICA[id]=[[l*.9,2.75,0]];}
+    if(id==='presentes'){C_.push([-l*(s-.3),1.8,.3,1.2],[-l*.6,2.0,.6,.42]);FICA[id]=[[-l*.6,2.85,0]];}
     if(id==='c3'){C_.push([0,c.B2+1.15,.5,.5]);FICA[id]=[[-l*(s-.75),1.6,l*PI/2]];}
     if(id==='c4'){C_.push([-l*(s-.3),1.8,.3,1.25]);FICA[id]=[[-l*(s-1.25),1.8,-l*PI/2]];}}
   (V8.mobilia=V8.mobilia||{}).ukh=c=>MOV[c.id]?{col:MOV[c.id].map(([a,b,w,d])=>[a,c.d/2-b,w,d]),lugar:FICA[c.id].map(([a,b,y])=>[a,c.d/2-b,y])}:null;
@@ -78,7 +78,7 @@ if(V8.ukhumar.LARES){
         for(let q=0;q<2;q++)for(let i=0;i<14;i++){const t=i/14*2*PI;cx(M.calc,(q?.9:-.1)*l+Math.cos(t)*.3-.03,(q?.9:-.1)*l+Math.cos(t)*.3+.03,.032,.037,1.7+Math.sin(t)*.38-.03,1.7+Math.sin(t)*.38+.03,.002,1.6);}}
       if(id==='presentes'){/* Achu: prateleiras de presente, e a mesa com o que ninguém tocou */
         const a=-l*s;for(const y of[.45,1.05,1.65])prat(a,1.8,y,2.3,-l);const N=['jarro','ceramica','lanterna','bule','dallah','ceramica','jarro','bule'];for(let j=0;j<3;j++)for(let i=0;i<5;i++)if(R()<.86){const n=N[(j*5+i*3)%8];mod(n,a+l*.17,.5+j*.6,.85+i*.47,R()*6,n==='jarro'?.45:n==='lanterna'?.6:.8);}
-        const a1=l*.9;mesa(c.X(a1),0,c.Z(2.0),ry,1.2,.8);poe(M.pano,pano(.5,.5,-.05),p(a1,.93,2.0,.4),[.55,.16,.12]);poe(M.calc,bloco(.13,.2,.05,.03),p(a1,1.03,2.0,.3,-.5),1);mod('tapetevelho',-l*.6,.04,1.5,PI/2,.7);lamp(a1+.45,.9,1.8);mod('cestos',l*(s-.4),0,.75,0,.9);mod('saco2',l*(s-.35),0,2.9,0,.8);}
+        const a1=-l*.6;mesa(c.X(a1),0,c.Z(2.0),ry,1.2,.8);poe(M.pano,pano(.5,.5,-.05),p(a1,.93,2.0,.4),[.55,.16,.12]);poe(M.calc,bloco(.13,.2,.05,.03),p(a1,1.03,2.0,.3,-.5),1);mod('tapetevelho',-l*.6,.04,1.5,PI/2,.7);lamp(a1+.45,.9,1.8);mod('cestos',l*(s-.4),0,.75,0,.9);mod('saco2',l*(s-.35),0,2.9,0,.8);}
       if(id==='c3'){/* Wila: corda da porta à cama, bacia coberta, conchas que avisam quem entra */
         const y=1.0;pau(l*(s-.09),y,.5,l*(s-.09),y,B1,.014,[1.2,1,.7]);pau(P+l*.72,y,B2,l*(s-.09),y,B2+.1,.014,[1.2,1,.7]);pau(l*(s-.12),y,B2,Q+l*.8,y,B3,.014,[1.2,1,.7]);
         const a=0,b=B2+1.15;poe(M.basalto,torno([[.02,.5],[.42,.5],[.46,.62],[.5,.62],[.48,.4],[.28,.1],[.34,0],[.02,0]],22),p(a,.02,b),1);poe(M.pano,pano(1.02,1.02,-.03),p(a,.655,b),[.66,.6,.5]);

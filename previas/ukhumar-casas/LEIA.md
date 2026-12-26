@@ -21,7 +21,19 @@ Seis blocos da rua viram casa de pátio: sala, pátio aberto ao céu e quarto. A
 
 Nada disso é explicado em texto. Todas têm forno de barro, jarra de água tampada, escada para o terraço e lamparina.
 
+## Conferido em 26/12, em cópia do jogo
+
+- Um robô andou da rua até a cama nas seis casas, sem prender.
+- Às 22h36, os oito moradores estavam cada um em sua casa.
+- Mesma vista da rua, uma medida de cada: 16,6 ms por quadro sem as casas, 16,8 com elas (595 mil triângulos contra 524 mil).
+- Sem a chave, nenhuma casa nova e nenhum objeto a mais na lista do save.
+- **Falta:** trancar e destrancar pela mão do jogador, save novo e antigo com as casas ligadas, controle, som.
+
+![Folha](folha.jpg)
+
 ## Arquivos
+
+- `88p` é gerado por `ferramentas/ukhumar.py`; o que as casas pedem dele está no gerador.
 
 - `src/v8/16i2-ukhumar-casas.js`: planta, chão livre e luz.
 - `src/v8/88p4-ukhumar-casas.js`: obra e móveis.

@@ -100,7 +100,7 @@ Ordem de agora, palavras dele (26/12): "foquem em concluiro a ilha e npcs". A an
 
 ### F. Cidades e ilha
 - [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
-- [ ] Interiores e noite de Ukhumar; quarto da estalagem de Derradeira
+- [ ] Interiores e noite de Ukhumar: **seis casas de pátio em prévia desde 26/12**, só com `?ukhumar=casas`, à espera do sim de Felipe ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: não começado
 - [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
 - [ ] Arredores de Aldermere, Ferrugal e Salmoura no jogo; de Derradeira e Hrafnvik em prévia
 - [ ] Europa esquecida: gente nos dez lugares e prévia dos outros 33

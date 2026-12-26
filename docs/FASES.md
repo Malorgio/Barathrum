@@ -27,7 +27,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 5 feita: auditoria e sons em 23/12. 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | ouvir os sons; olhar o pátio, no limite dos 30 FPS |
-| Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
+| Ukhumar | 3, no jogo desde 22/12 | seis casas de pátio em prévia (`?ukhumar=casas`), à espera do sim de Felipe |
 | Derradeira | 4 no jogo desde 25/12: estalagem por dentro, padre e noite de portão fechado; catedral que lembra Notre Dame em teste (`itens/ambiente`) | ver a catedral no jogo e medir FPS no pátio; móveis próprios |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
