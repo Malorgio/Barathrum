@@ -12,17 +12,17 @@
 "n": "engasga"
 },
 {
-"js": "await ate(()=>D.clip!=='engasga',7000);o.queimou=h0-D.e.hp;D.e.hp=L.HP*.69;D.tP=0;o.sobe=await ate(()=>D.est==='voo',16000);o.passa=await ate(()=>D.vf&&D.vf.k==='passa'&&D.jato,45000);o.mira=[D.vf&&D.vf.ten||0,Math.hypot(D.x-p.pos.x,D.z-p.pos.z)|0];window.a0=L.acertos;return o;",
+"js": "await ate(()=>D.clip!=='engasga',7000);o.queimou=h0-D.e.hp;D.e.hp=L.HP*.69;D.tP=0;o.sobe=await ate(()=>D.est==='voo',16000);window.a0=L.acertos;o.passa=await ate(()=>D.vf&&D.vf.k==='passa'&&D.jato,45000);o.mira=[D.vf&&D.vf.ten||0,Math.hypot(D.x-p.pos.x,D.z-p.pos.z)|0];o.acJa=L.acertos-a0;return o;",
 "t": 300,
 "n": "risca"
 },
 {
-"js": "await w(500);return D.jato",
+"js": "await w(500);return[D.jato,L.acertos-a0]",
 "t": 10,
 "n": "risca2"
 },
 {
-"js": "await w(500);return D.jato",
+"js": "await w(500);return[D.jato,L.acertos-a0]",
 "t": 10,
 "n": "risca3"
 },
