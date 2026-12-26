@@ -21,11 +21,11 @@
     '0.9|140':()=>{t('fole1',1,.45);t('urso1',1,.5);},'0.7|110':()=>{t('asas1',1,.4);t('urso2',.9,.5);},'0.3|200':()=>t('urso1',.9,.65,{de:1.2,dur:1}),
     '0.35|700':()=>{madeira(.8,.9);osso(.6,1.1);},'0.4|300':()=>t('rosnado1',.8),'0.5|1800':()=>t('corvos1',.6,1,{dur:3}),'0.5|2400':()=>t('asas1',.5,1),'0.4|2100':()=>{},'0.2|2400':()=>{ferro(.9,.9,.8);t('corrente2',.8);},
     '0.3|300':()=>madeira(.35,.7),'0.06|1300':()=>t('bigorna1',.35,1,{x:25,z:-6,dur:.5}),'0.09|900':()=>{},'0.16|1350':()=>t('corvo1',.35),'0.1|1600':()=>{},'0.05|2400':()=>{},'0.04|2800':()=>{},'1.2|90':()=>t('splash2',.9,.55),'0.35|180':()=>vento(1,.5)};
-  const _n=noiseBurst;noiseBurst=function(dur=.18,freq=900,vol=.2){if(freq<=110&&dur>1&&!M[dur+'|'+freq])return _n(dur,freq,vol);/* trovão: já é gravado */const f=M[dur+'|'+freq];if(f)return f(vol);if(freq<450)tomba(Math.min(1,vol*2.4),.8);else if(freq<1500)madeira(Math.min(1,vol*2));else ferro(Math.min(1,vol*2),1.1,.5);};
+  const _n=noiseBurst;noiseBurst=function(dur=.18,freq=900,vol=.2){if(!realAudio.ready)return;if(freq<=110&&dur>1&&!M[dur+'|'+freq])return _n(dur,freq,vol);/* trovão: já é gravado */const f=M[dur+'|'+freq];if(f)return f(vol);if(freq<450)tomba(Math.min(1,vol*2.4),.8);else if(freq<1500)madeira(Math.min(1,vol*2));else ferro(Math.min(1,vol*2),1.1,.5);};
   /* o sino só toca onde há sino. O resto era sino por falta de outro som */
   const B={'196|0.25':()=>{madeira(.8,.75);t('torce1',.4,1,{de:.1,dur:.8});},'196|1.1':()=>{ferro(.9,.8,1);tomba(.9,.8);},'147|0.9':()=>t('correnteTensa',.7,.8),'55|1.6':()=>t('fole1',1,.4),'110|0.7':()=>t('corrente1',.6,.9),'58|2.2':()=>t('ferroFundo1',.9,.8,{dur:2.4}),'73|2.2':()=>t('ferroFundo1',.9,.9,{dur:2.4}),'62|0.9':()=>t('corrente1',.9,.6),
     '73|2.6':()=>t('ferroFundo2',.5,.7),'55|2.4':()=>t('ferroFundo3',.45,.7),'70|1.6':()=>{t('corrente1',.7,.8);t('ferroFundo3',.6,1);},'392|0.8':()=>{},'262|1.4':()=>{},'220|1.6':()=>{},'110|1.4':()=>{}};
-  const _b=bellTone;bellTone=function(freq=98,dur=2.2,vol=.32){const f=B[freq+'|'+dur];return f?f(vol):_b(freq,dur,vol);};
+  const _b=bellTone;bellTone=function(freq=98,dur=2.2,vol=.32){const f=B[freq+'|'+dur];return f?f(vol):realAudio.ready?_b(freq,dur,vol):undefined;};
   dryThud=function(){tomba(1,.6);t('rochedo1',.5,.7,{de:30.4,dur:1});};drip=function(){t('gotaMina1',.3,1,{de:Math.random()*10,dur:1.6});};crowCaw=function(){t('corvo1',.35);};cricketChirp=dogBark=voiceBlip=function(){};
   /* aparo de arma dos inimigos: 'metal' é um ronco de chapa de quatro segundos; ferro contra ferro é batida seca */
   V8.som=function(n,x,z,o){return n==='metal'&&o&&o.rate>=1.2?S('marteloAgua',x,z,{...o,dur:1}):S.apply(this,arguments);};

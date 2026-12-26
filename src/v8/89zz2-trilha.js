@@ -21,17 +21,17 @@
   let cam=null,t0=0,calmo=0,livre=0,abrindo=false;
   const perigo=()=>{let q=0,perto=0,chefe=0;if(player.dead)return[0,0];for(const e of enemies){if(e.dead||e.gone||e.zone!==player.zone||e.animal&&!/lobo|urso|javali|cão|cao/i.test((e.name||'')+(e.kind||'')))continue;const d=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);
       if(d>(e.boss?55:36)||!(e.state==='chase'||e.alert>=1.5||e.atkT>0||e.slamT>0))continue;q+=1;if(d<11)perto=1;if(e.boss)chefe=1;}
-    if(!q)return[0,0];return[clamp(.34+(q-1)*.12+perto*.30+(player.atkT>0||player.hurtT>0||player.blocking?.12:0),0,.84)+(chefe?.16:0),chefe];};
+    if(!q)return[0,0];return[clamp(.34+(q-1)*.12+perto*.30+(player.atkT>0||player.hurtT>0||player.blocking?.12:0),0,.84)*(chefe?.6:1)+(chefe?.45:0),chefe];};
   const camada=async(n,i)=>{const b=await pega(n);if(!b||!cam||cam[i])return;const ag=audioCtx.currentTime+.05;if(!t0)t0=ag;cam[i]=fio(b,0,PAD+(ag-t0)%LC,true,ag);};
   const luta=async()=>{if(cam||abrindo)return;abrindo=true;T.modo='luta';if(mundo){mundo.para(2);mundo=null;T.toca=null;}cam=[];t0=0;await camada('c1',0);await camada('c2',1);abrindo=false;};
   const acaba=async venceu=>{const c=cam;cam=null;T.modo='mundo';for(const k of c||[])if(k)k.para(venceu?1.6:4);sossega(110,220);livre=90;if(venceu&&c&&c[0]){const b=await pega('c4');if(b)fio(b,.6);}};
-  let tq=0,P=[0,0],forte=0;
+  let tq=0,P=[0,0],forte=0,forteC=0;
   V8.tickTrilha=dt=>{if(!audioCtx||!started||audioCtx.state!=='running')return;abre();bus.gain.value+=(vol()*(V8.pausa?.35:1)*(narration&&narration.active?.3:1)*(V8.calaT>0?.05:1)-bus.gain.value)*Math.min(1,dt*3);
     if(vol()<=.001){return;}tq-=dt;if(tq<=0){tq=.25;P=perigo();}
     if(P[0]>0){calmo=0;if(T.modo==='mundo')luta();}else if(T.modo==='luta')calmo+=dt;
     T.nivel+=(P[0]-T.nivel)*Math.min(1,dt*(P[0]>T.nivel?1.1:.22));if(T.modo==='luta'){forte=Math.max(forte,T.nivel);
-      if(cam){const n=T.nivel,a=audioCtx.currentTime,G=[.62*ss(.02,.25,n),.62*ss(.42,.72,n),.60*ss(.84,.97,n)];if(P[1]&&!cam[2]&&!indo.c3)camada('c3',2);cam.forEach((k,i)=>k&&k.g.gain.setTargetAtTime(G[i],a,.35));}
-      if(!abrindo&&(calmo>5||player.dead)){acaba(forte>.55&&!player.dead);forte=0;calmo=0;}}
+      if(cam){const n=T.nivel,a=audioCtx.currentTime,G=[.62*ss(.02,.25,n),.62*ss(.42,.72,n),P[1]||forteC?.60*ss(.60,.80,n):0];forteC=P[1]||P[0]<=0&&forteC;if(P[1]&&!cam[2]&&!indo.c3)camada('c3',2);cam.forEach((k,i)=>k&&k.g.gain.setTargetAtTime(G[i],a,.35));}
+      if(!abrindo&&(calmo>5||player.dead)){acaba(forte>.55&&!player.dead);forte=forteC=0;calmo=0;}}
     else{if(livre>0&&(livre-=dt)<=0)for(const n of['c1','c2','c3','c4'])delete buf[n];if(!mundo&&!pede&&!V8.pausa&&(T.falta-=dt)<=0)comeca();}};
   T.luta=perigo;T.estado=()=>({modo:T.modo,nivel:+T.nivel.toFixed(2),toca:T.toca,falta:Math.round(T.falta),camadas:cam?cam.map(k=>k?+k.g.gain.value.toFixed(2):null):null,buf:Object.keys(buf),erro:T.erro});
   const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);V8.tickTrilha(dt);};
