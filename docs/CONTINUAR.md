@@ -44,7 +44,7 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 
 Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e fluidez".
 
-**Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema. **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
+**Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema (em 26/12 ele mandou fazer a fase 1, que é só documento: [RECRIACAO-FASE1.md](RECRIACAO-FASE1.md); código, só com novo sim). **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
 
 ### A. Gráfico e fluidez (conversa principal)
 
