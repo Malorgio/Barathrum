@@ -50,7 +50,8 @@
   const bate=(o,k)=>{if(!(o.atkT>0))return 1;const M=k.atM||o.atkT,f=1-o.atkT/M,h=Math.max(.2,1-.34/M);return f<h?f/h*.42:.42+(f-h)/(1-h)*.58;};
   const _p=V8.poseAll;
   V8.poseAll=function(dt){_p(dt);if(!(dt>0))return;dt=Math.min(dt,.05);
-    if(P.sword.userData.arma&&!(V8.cena&&V8.cena.maos)){const id=P.sword.userData.arma;poe(P,P.sword,id,player.atkT>0||player.charging,player.blocking,player.dead,dt,player.atkT>0?1-player.atkT/player.atkDur:.2,player.combo===2&&!player.atkHeavy?1:0);
+    if(V8.arma&&V8.arma.fora);/* guardada ou a caminho: quem a põe é 89zz4 */
+    else if(P.sword.userData.arma&&!(V8.cena&&V8.cena.maos)){const id=P.sword.userData.arma;poe(P,P.sword,id,player.atkT>0||player.charging,player.blocking,player.dead,dt,player.atkT>0?1-player.atkT/player.atkDur:.2,player.combo===2&&!player.atkHeavy?1:0);
       const u=V8.armaria.dele.userData.u.uGasto,mx=weaponMaxDur(id),q=durability[id]??mx;u.value=Math.max(0,Math.min(1,1-q/mx));}
     else if(P.sword.parent!==P.J.wristR&&P.J.wristR)P.J.wristR.add(P.sword);
     /* com as duas mãos ocupadas o escudo não fica no braço */

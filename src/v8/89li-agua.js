@@ -13,7 +13,7 @@ agua:{
   /* beber da vasilha */
   const _co=consume;consume=function(k){if(k!=='water')return _co(k);if(!started||player.dead||V8.fazendo())return;if(player.water<=0)return fe('Vazio. Rio, poço ou taverna.');const c=crua;_co(k);if(c&&mal(c))return;if(c)fe('Bebeu. Tem gosto de pedra e folha.');if(player.water<=0)crua=0;};
   /* beber direto, com a mão ou a caneca */
-  const direto=(c)=>V8.faz('bebendo',(player.kit[CAN]||0)>0?1:1.8,()=>{bebe(55);if(!(c&&mal(c)))fe(c?'Bebeu da corrente. Fria até o dente.':'Água funda. Limpa.');});
+  const direto=(c)=>V8.faz('bebendo da água',(player.kit[CAN]||0)>0?1.5:1.8,()=>{bebe(55);if(!(c&&mal(c)))fe(c?'Bebeu da corrente. Fria até o dente.':'Água funda. Limpa.');});
   const poco=f=>{const fala=typeof f==='string'?f:'Água do poço. Fria demais.';if(player.water>=cabe())return player.thirst>=95?fe('Cheio. E você sem sede.'):direto(0);
     if(crua&&player.water>0){player.water=0;fe('Você derrama a água crua antes.');}enche(0,fala);};
   {const w=interactables.find(i=>i.label==='Encher o cantil no poço');if(w)w.fn=()=>poco();else console.warn('poço da vila sem dono');}
