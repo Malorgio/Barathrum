@@ -2,7 +2,8 @@
    Tira do horizonte os marcos chapados da V7 (torre, vigia, aqueduto e portal sem textura), que nenhum texto cita e que o céu novo denunciava. */
 if(V8.serraNova){
   const some=V8.marcosVelhos=[],velhoM=m=>m.isMeshBasicMaterial&&m.fog===false&&m.blending===THREE.NormalBlending;
-  for(const o of[...scene.children]){if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
+  for(const o of[...scene.children]){if(o.isInstancedMesh&&!o.userData.keep&&!Array.isArray(o.material)&&velhoM(o.material)){some.push(o);scene.remove(o);continue;}/* os picos chapados eram instâncias e escapavam */
+    if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
     const L=o.isMesh?[o]:o.isGroup?o.children:[];if(L.length&&L.every(c=>c.isMesh&&!Array.isArray(c.material)&&velhoM(c.material))){some.push(o);scene.remove(o);}}
   /* a escultura: anel fino com o chão de verdade, mais o quanto a pedra muda de longe */
   const EM={tDel:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array(2),1,1,THREE.RGFormat,THREE.HalfFloatType);t.needsUpdate=true;return t;})()}};

@@ -84,7 +84,7 @@
   const cobre=(x,z)=>{try{return !!terrainAt('vila',x,z).shelter;}catch(e){return false;}};
   function adota(){for(const m of torchFlames){if(visto.has(m)||!m.geometry)continue;visto.add(m);const g=m.geometry,p=g.parameters||{};
     if(/^Cone/.test(g.type)){some(m);const h=p.height||.6;V8.chama({o:m,dy:-h*.5,h:h*(h<.7?1.05:.86),tipo:h<.7?1:2,fumo:h>1?.8:h<.7?.22:0,brasa:h>.8,dono:m.parent!==scene?m.parent:null});}
-    else if(/^Sphere/.test(g.type)&&m.material===candleMat){some(m);V8.chama({o:m,dy:-.075,h:.15,tipo:0,exp:.25});}}}
+    else if(/^Sphere/.test(g.type)&&m.material===candleMat){const f=p.radius<.03;/* vela fina, chama fina, rente à cera */some(m);V8.chama({o:m,dy:f?-.026:-.075,h:f?.062:.15,tipo:0,exp:.25});}}}
   some(flame);some(flameIn);for(const c of bonfire.children)if(c.isPoints)some(c);
   for(const c of handTorch.children)if(c.isPoints)some(c);for(const c of beltTorch.children)if(c.isPoints)some(c);
   /* as chamas da lagoa, dos abrigos e do caldeirão passam para este lote */

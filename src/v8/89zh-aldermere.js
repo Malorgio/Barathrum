@@ -74,6 +74,14 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
       M.tijolo=mat(tij,[.62,.55,.50],{sat:.55,musgo:.5,escorre:.9,pe:0,molha:.3},{n:1.4});
       M.chumbo=mat(cim,[.8,.86,.94],{sat:.1,musgo:.2,escorre:1,pe:0,molha:.8,mundo:2},{n:.6});
       M.ferro=veste(new THREE.MeshStandardMaterial({color:0x2a2622,metalness:.55,roughness:.62}),{musgo:0,escorre:.3,pe:.2,molha:.2});M.bronze=veste(new THREE.MeshStandardMaterial({color:0x6a5836,metalness:.7,roughness:.5}),{musgo:.35,escorre:.8,pe:0,molha:.1});M.breu=veste(new THREE.MeshStandardMaterial({color:0x0a0908,roughness:1}),{musgo:0,pe:0,molha:0});
+    /* madeira: peça sem coordenada (portas, bancos) ganha a do mundo, com a tábua em pé; tronco vivo, que o assado marca pelo tom, vira casca */
+    {const b=M.madeira.onBeforeCompile,ch=M.madeira.customProgramCacheKey();M.madeira.onBeforeCompile=s=>{b(s);const f=s.fragmentShader,a='vec4 bt=texture2D(map,vMapUv);';if(!f.includes(a))throw new Error('madeira de Aldermere: gancho mudou');
+      s.fragmentShader=f.replace(a,`vec3 tc=vColor/max(vColor.b,.001);float arv=max(step(abs(tc.r-1.333)+abs(tc.g-1.167),.07),max(step(abs(tc.r-1.75)+abs(tc.g-1.25),.07),step(abs(tc.r-1.625)+abs(tc.g-1.25),.07)));
+        vec2 fu=fwidth(vMapUv);float sem=step(fu.x+fu.y,1e-6);vec3 an=abs(vNm);vec2 mu_=an.y>.72?vMun.xz:vec2(vMun.y,an.x>an.z?vMun.z:vMun.x);
+        vec2 uu=mix(mix(vMapUv,vMapUv.yx*vec2(.7,1.7),arv),mu_/1.3,sem);vec4 bt=texture2D(map,uu);`)
+       .replace('#include <color_fragment>','#include <color_fragment>\n if(arv>.5){float su=mn(vMun*vec3(17.,1.5,17.)),lq=smoothstep(.58,.74,mn(vMun*3.1+5.));diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.33))),diffuseColor.rgb,.35)*vec3(.62,.60,.56)*(.35+.95*su);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.14,.10),lq*.45);}');};
+     M.madeira.customProgramCacheKey=()=>ch+'-casca';}
+    /* o pé de pedra dos muros estava preto de lama */M.megalito=mat(cim,[1.55,1.55,1.46],{sat:.35,musgo:.7,escorre:.5,pe:.3,molha:.4,mundo:2.6},{n:2.2});
     /* peças sem foto: a cor já vem no vértice */
     const liso=(cor,o={},r=.8)=>veste(new THREE.MeshStandardMaterial({color:cor,roughness:r,...o.m}),{musgo:0,escorre:0,pe:0,molha:0,...o.o});
     M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:THREE.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x12161a,{m:{envMapIntensity:1.1,transparent:true,opacity:.66,depthWrite:false}},.09);

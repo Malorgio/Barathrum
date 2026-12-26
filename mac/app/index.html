@@ -54850,15 +54850,15 @@ function torchAt(zone,x,z,light=true){
   fl.position.set(x+0.12,fy+2.75,z);scene.add(fl);torchFlames.push(fl);
   if(light){const li=new T3.PointLight(0xff8a3a,60,21,1.8);li.position.set(x,fy+2.8,z);scene.add(li);}
 }
+const ceraVela=new T3.MeshStandardMaterial({color:0xcdb98a,roughness:0.5});ceraVela.userData.v8a=true;/* cera, não pedra */
 function candleCluster(zone,x,z,n=5){
   const fy=floorYAt(zone,x,z);
   for(let i=0;i<n;i++){
-    const cx=x+(Math.random()-0.5)*1.1,cz=z+(Math.random()-0.5)*1.1,h=0.25+Math.random()*0.5;
-    const c=new T3.Mesh(new T3.CylinderGeometry(0.06,0.08,h,7),
-      new T3.MeshStandardMaterial({color:0xd8cdb2,roughness:0.8}));
+    const cx=x+(Math.random()-0.5)*0.7,cz=z+(Math.random()-0.5)*0.7,h=0.07+Math.random()*0.15;
+    const c=new T3.Mesh(new T3.CylinderGeometry(0.021,0.027,h,9),ceraVela);
     c.position.set(cx,fy+h/2,cz);scene.add(c);
-    const f=new T3.Mesh(new T3.SphereGeometry(0.05,7,6),candleMat);
-    f.position.set(cx,fy+h+0.08,cz);scene.add(f);torchFlames.push(f);
+    const f=new T3.Mesh(new T3.SphereGeometry(0.02,7,6),candleMat);
+    f.position.set(cx,fy+h+0.03,cz);scene.add(f);torchFlames.push(f);
   }
 }
 function addInteract(zone,x,z,r,label,fn,opts={}){
@@ -70416,8 +70416,8 @@ const V8dom=[];
   V8.saber=(k,n)=>{if((eco.know[k]||0)>=n)return;eco.know[k]=n;if(V8.aoSaber)V8.aoSaber(k,n);};
 
   /* ---- animais selvagens: grupos com território ---- */
-  const GR=[['cervoN','cervo',-24,66,3],['cervoS','cervo',10,96,2],['cervoO','cervo',-96,50,3],['cervoL','cervo',58,18,2],['coeN','coelho',-14,47,2],['coeE','coelho',24,50,2],['coeO','coelho',-52,-18,2],['coeS','coelho',42,-46,2],
-    ['javL','javali',64,-4,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,2],['matC','lobo',-40,86,1],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
+  const GR=[['cervoN','cervo',-24,66,3],['cervoS','cervo',10,96,2],['cervoO','cervo',-96,50,3],['cervoL','cervo',88,12,2],['coeN','coelho',-16,76,2],['coeE','coelho',36,72,2],['coeO','coelho',-80,-22,2],['coeS','coelho',58,-52,2]/* fora de Aldermere: nasciam nas ruas e na catedral */,
+    ['javL','javali',92,-14,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,2],['matC','lobo',-40,86,1],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
   for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};
   /* as terras novas acrescentam grupos depois (89zg) */V8.novoGrupo=(id,k,x,z,n)=>{GR.push([id,k,x,z,n]);eco.g[id]={v:n,max:n,ult:0};};V8.gruposBicho=GR;
   Object.assign(ANIMAL_CONF,{urso:{name:'Urso pardo',hp:430,dmg:30,speed:3,aggro:10,souls:0,prey:false}});for(const k in ANIMAL_CONF)ANIMAL_CONF[k].souls=0;
@@ -73079,7 +73079,7 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const cobre=(x,z)=>{try{return !!terrainAt('vila',x,z).shelter;}catch(e){return false;}};
   function adota(){for(const m of torchFlames){if(visto.has(m)||!m.geometry)continue;visto.add(m);const g=m.geometry,p=g.parameters||{};
     if(/^Cone/.test(g.type)){some(m);const h=p.height||.6;V8.chama({o:m,dy:-h*.5,h:h*(h<.7?1.05:.86),tipo:h<.7?1:2,fumo:h>1?.8:h<.7?.22:0,brasa:h>.8,dono:m.parent!==scene?m.parent:null});}
-    else if(/^Sphere/.test(g.type)&&m.material===candleMat){some(m);V8.chama({o:m,dy:-.075,h:.15,tipo:0,exp:.25});}}}
+    else if(/^Sphere/.test(g.type)&&m.material===candleMat){const f=p.radius<.03;/* vela fina, chama fina, rente à cera */some(m);V8.chama({o:m,dy:f?-.026:-.075,h:f?.062:.15,tipo:0,exp:.25});}}}
   some(flame);some(flameIn);for(const c of bonfire.children)if(c.isPoints)some(c);
   for(const c of handTorch.children)if(c.isPoints)some(c);for(const c of beltTorch.children)if(c.isPoints)some(c);
   /* as chamas da lagoa, dos abrigos e do caldeirão passam para este lote */
@@ -86504,7 +86504,10 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
      if(mud){m.instanceMatrix.needsUpdate=true;m.computeBoundingSphere&&m.computeBoundingSphere();}});
    let n=0;const iv=setInterval(()=>{varre();if(++n>20)clearInterval(iv);},1500);}
 
-  V8.junta(LP,V8.rockM,'ruinas');V8.junta(LE,V8.rockM,'ruinas');
+  /* a rocha escura da serra deixava muro e escada como caixas pretas: a pedra é a dos menires, com a foto no tamanho real */
+  for(const L of[LP,LE]){const o=V8.junta(L,V8.megaM,'ruinas');if(!o)continue;const p=o.geometry.attributes.position,n=o.geometry.attributes.normal,u=o.geometry.attributes.uv,c=o.geometry.attributes.color;
+   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i),a=Math.abs(n.getX(i)),b=Math.abs(n.getY(i)),d=Math.abs(n.getZ(i));if(b>a&&b>d)u.setXY(i,x*.36,z*.36);else if(a>d)u.setXY(i,z*.36,y*.36);else u.setXY(i,x*.36,y*.36);
+    const k=.72+.22*ruido(x*.6+y*.4,z*.6+9),m=Math.max(0,ruido(x*.9+3,z*.9+y*.7)-.52)*.8;c.setXYZ(i,c.getX(i)*k*(1-m*.35),c.getY(i)*k*(1-m*.12),c.getZ(i)*k*(1-m*.5));}}
 }
 </script>
 <script type="text/plain" data-p="89sy-circulo">/* ==== CÍRCULO ANCESTRAL ====
@@ -88580,6 +88583,14 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
       M.tijolo=mat(tij,[.62,.55,.50],{sat:.55,musgo:.5,escorre:.9,pe:0,molha:.3},{n:1.4});
       M.chumbo=mat(cim,[.8,.86,.94],{sat:.1,musgo:.2,escorre:1,pe:0,molha:.8,mundo:2},{n:.6});
       M.ferro=veste(new T3.MeshStandardMaterial({color:0x2a2622,metalness:.55,roughness:.62}),{musgo:0,escorre:.3,pe:.2,molha:.2});M.bronze=veste(new T3.MeshStandardMaterial({color:0x6a5836,metalness:.7,roughness:.5}),{musgo:.35,escorre:.8,pe:0,molha:.1});M.breu=veste(new T3.MeshStandardMaterial({color:0x0a0908,roughness:1}),{musgo:0,pe:0,molha:0});
+    /* madeira: peça sem coordenada (portas, bancos) ganha a do mundo, com a tábua em pé; tronco vivo, que o assado marca pelo tom, vira casca */
+    {const b=M.madeira.onBeforeCompile,ch=M.madeira.customProgramCacheKey();M.madeira.onBeforeCompile=s=>{b(s);const f=s.fragmentShader,a='vec4 bt=texture2D(map,vMapUv);';if(!f.includes(a))throw new Error('madeira de Aldermere: gancho mudou');
+      s.fragmentShader=f.replace(a,`vec3 tc=vColor/max(vColor.b,.001);float arv=max(step(abs(tc.r-1.333)+abs(tc.g-1.167),.07),max(step(abs(tc.r-1.75)+abs(tc.g-1.25),.07),step(abs(tc.r-1.625)+abs(tc.g-1.25),.07)));
+        vec2 fu=fwidth(vMapUv);float sem=step(fu.x+fu.y,1e-6);vec3 an=abs(vNm);vec2 mu_=an.y>.72?vMun.xz:vec2(vMun.y,an.x>an.z?vMun.z:vMun.x);
+        vec2 uu=mix(mix(vMapUv,vMapUv.yx*vec2(.7,1.7),arv),mu_/1.3,sem);vec4 bt=texture2D(map,uu);`)
+       .replace('#include <color_fragment>','#include <color_fragment>\n if(arv>.5){float su=mn(vMun*vec3(17.,1.5,17.)),lq=smoothstep(.58,.74,mn(vMun*3.1+5.));diffuseColor.rgb=mix(vec3(dot(diffuseColor.rgb,vec3(.33))),diffuseColor.rgb,.35)*vec3(.62,.60,.56)*(.35+.95*su);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.14,.10),lq*.45);}');};
+     M.madeira.customProgramCacheKey=()=>ch+'-casca';}
+    /* o pé de pedra dos muros estava preto de lama */M.megalito=mat(cim,[1.55,1.55,1.46],{sat:.35,musgo:.7,escorre:.5,pe:.3,molha:.4,mundo:2.6},{n:2.2});
     /* peças sem foto: a cor já vem no vértice */
     const liso=(cor,o={},r=.8)=>veste(new T3.MeshStandardMaterial({color:cor,roughness:r,...o.m}),{musgo:0,escorre:0,pe:0,molha:0,...o.o});
     M.pano=liso(0xffffff,{o:{escorre:.6,pe:.4}},.95);M.folha=liso(0x6a7050,{m:{side:T3.DoubleSide},o:{lampiao:.35}},.8);M.cera=liso(0xe8dcc0);M.abob=liso(0x8c887c,{},.95);M.agua=liso(0x12161a,{m:{envMapIntensity:1.1,transparent:true,opacity:.66,depthWrite:false}},.09);
@@ -89215,7 +89226,8 @@ if(V8.abrigoCavalos){
    Tira do horizonte os marcos chapados da V7 (torre, vigia, aqueduto e portal sem textura), que nenhum texto cita e que o céu novo denunciava. */
 if(V8.serraNova){
   const some=V8.marcosVelhos=[],velhoM=m=>m.isMeshBasicMaterial&&m.fog===false&&m.blending===T3.NormalBlending;
-  for(const o of[...scene.children]){if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
+  for(const o of[...scene.children]){if(o.isInstancedMesh&&!o.userData.keep&&!Array.isArray(o.material)&&velhoM(o.material)){some.push(o);scene.remove(o);continue;}/* os picos chapados eram instâncias e escapavam */
+    if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
     const L=o.isMesh?[o]:o.isGroup?o.children:[];if(L.length&&L.every(c=>c.isMesh&&!Array.isArray(c.material)&&velhoM(c.material))){some.push(o);scene.remove(o);}}
   /* a escultura: anel fino com o chão de verdade, mais o quanto a pedra muda de longe */
   const EM={tDel:{value:(()=>{const t=new T3.DataTexture(new Uint16Array(2),1,1,T3.RGFormat,T3.HalfFloatType);t.needsUpdate=true;return t;})()}};

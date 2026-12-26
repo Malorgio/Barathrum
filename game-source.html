@@ -1589,15 +1589,15 @@ function torchAt(zone,x,z,light=true){
   fl.position.set(x+0.12,fy+2.75,z);scene.add(fl);torchFlames.push(fl);
   if(light){const li=new THREE.PointLight(0xff8a3a,60,21,1.8);li.position.set(x,fy+2.8,z);scene.add(li);}
 }
+const ceraVela=new THREE.MeshStandardMaterial({color:0xcdb98a,roughness:0.5});ceraVela.userData.v8a=true;/* cera, não pedra */
 function candleCluster(zone,x,z,n=5){
   const fy=floorYAt(zone,x,z);
   for(let i=0;i<n;i++){
-    const cx=x+(Math.random()-0.5)*1.1,cz=z+(Math.random()-0.5)*1.1,h=0.25+Math.random()*0.5;
-    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.08,h,7),
-      new THREE.MeshStandardMaterial({color:0xd8cdb2,roughness:0.8}));
+    const cx=x+(Math.random()-0.5)*0.7,cz=z+(Math.random()-0.5)*0.7,h=0.07+Math.random()*0.15;
+    const c=new THREE.Mesh(new THREE.CylinderGeometry(0.021,0.027,h,9),ceraVela);
     c.position.set(cx,fy+h/2,cz);scene.add(c);
-    const f=new THREE.Mesh(new THREE.SphereGeometry(0.05,7,6),candleMat);
-    f.position.set(cx,fy+h+0.08,cz);scene.add(f);torchFlames.push(f);
+    const f=new THREE.Mesh(new THREE.SphereGeometry(0.02,7,6),candleMat);
+    f.position.set(cx,fy+h+0.03,cz);scene.add(f);torchFlames.push(f);
   }
 }
 function addInteract(zone,x,z,r,label,fn,opts={}){
