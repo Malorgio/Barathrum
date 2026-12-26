@@ -196,9 +196,9 @@ Há quadros parados e um filme montado quadro a quadro. Fluidez **não medida**.
 
 `python3 previas/lago-da-revelacao/servidor.py 8797`, na raiz, e abrir `previas/introducao/cartela.html?peca=games` (ou `heraldica`; desenha por `window.instante(segundos)`) e `abertura.html?cam=hoje&menu=linha` num navegador com WebGL.
 
-## Menu principal novo (26/12/2026): à espera do sim de Felipe
+## Menu principal novo (aprovado por Felipe em 26/12/2026)
 
-Já é o menu da branch `introducao/previa`; fora da main. Folha de fotos: `imagens/menu-principal.jpg`.
+No jogo. Folha de fotos: `imagens/menu-principal.jpg`.
 
 - **Árvore:** Continuar, Novo Jogo, Carregar, Opções, Sair. Sem save, só Novo Jogo, Opções e Sair. Carregar só com mais de um personagem.
 - **Continuar:** nome, lugar, dia e tempo jogado em linha pequena. Em save antigo o tempo conta daqui em diante.

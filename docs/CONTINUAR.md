@@ -85,7 +85,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 ### D. Sandbox e sistemas
 - [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
 - [x] Lume como moeda única (25/12): conta, preços, falas, saque e cartaz; save novo e antigo voltam certos (`ferramentas/foto/nuvem/lume.json`). Ficam só os itens de coleção de prata
-- [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
+- [x] **Menu principal** (aprovado por Felipe em 26/12 e no jogo; falta testar com controle, ouvir os sons e a morte com vários personagens; notas em `previas/introducao/ROTEIRO.md`): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
 - [ ] **Som e trilha** (Felipe, 25/12, 23h30; pedido no repositório privado, `PEDIDO-25-12-SOM-E-TRILHA.md`). Causa do "8 bit" achada em `game-source.html`: 32 chamadas de `noiseBurst` (ruído filtrado) em golpe, aparo, bloqueio, esquiva, impacto de chefe, armadilha e trovão, mais goteira, grilo, latido, voz do povo e batida grave feitos por oscilador. Outras 3 em `88r`, `88f-acidente` e `88i-ferrugal-galeria`

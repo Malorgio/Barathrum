@@ -1,6 +1,6 @@
 # Natação
 
-**Aprovada por Felipe em 26/12/2026 e ligada no jogo** (`?nado=velho` volta ao nado antigo, para comparar). Ainda fora da main. Código em `src/v8/89zy-nado.js`. Vale na Lagoa da Revelação e no mar.
+**Aprovada por Felipe em 26/12/2026 e ligada no jogo** (`?nado=velho` volta ao nado antigo, para comparar). Código em `src/v8/89zy-nado.js`. Vale na Lagoa da Revelação e no mar.
 
 ## Como se nada
 - **Nado de peito**, cabeça fora d'água, por impulso e deslize. Parado, o corpo se sustenta com braços e pernas. Correr nada mais depressa e cansa.
