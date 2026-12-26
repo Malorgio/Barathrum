@@ -21,9 +21,9 @@ if(V8.cemiterio){
   const junto=(a,b,k)=>{const q={};for(const c in b)q[c]=Array.isArray(b[c])&&a[c]?b[c].map((v,i)=>mix(a[c][i]??v,v,k)):b[c];return q;};
   /* quanto cada marcha anda por segundo, no corpo de 1,78 m */
   const VEL=MOV.map(M=>Object.fromEntries(['andar','correr','muro'].filter(n=>M[n]).map(n=>[n,(M[n].f(M[n].dur).bacia[2]-M[n].f(0).bacia[2])/M[n].dur])));
-  const T_=.60,AP=.64;let raiz=null,fase=0,vez=0,ult=9,emp=null,vj=0,px=0,pz=0;
+  const T_=.60,AP=.64;let raiz=null,fase=0,vez=0,ult=9,emp=null,vj=0,px=0,pz=0,av=null,cemG=null;/* av = o que saiu de uma cova longe daqui */
 
-  const troncos=()=>{const T=[],R=46;for(const q of V8.solidosW.values()){if(q.x0>O.x+R||q.x1<O.x-R||q.z0>O.z+R||q.z1<O.z-R)continue;for(const o of q.l)if(o.r<.8&&H(o.x-O.x,o.z-O.z)<R)T.push(o);}for(const o of obstacles)if(H(o.x-O.x,o.z-O.z)<12)T.push(o);return L.arv=T;};
+  const troncos=()=>{const T=[],R=46,c=av||O;for(const S of av?[V8.solidosW,V8.solidosNO,V8.solidosNE,V8.solidosU,V8.solidosLonge]:[V8.solidosW])if(S instanceof Map)for(const q of S.values()){if(!q.l||q.x0>c.x+R||q.x1<c.x-R||q.z0>c.z+R||q.z1<c.z-R)continue;for(const o of q.l)if(o.r<.8&&H(o.x-c.x,o.z-c.z)<R)T.push(o);}for(const o of obstacles)if(H(o.x-c.x,o.z-c.z)<12)T.push(o);return L.arv=T;};
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.3};};
   /* dx,dz = para onde ia o golpe. Devolve 'aparou', 'bloqueou' ou 'feriu' */
   const fere=(pct,o,x,z,a)=>{const nome=a.T.n,q=H(x,z)||1,dx=x/q,dz=z/q,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.3,p=player.pos;
@@ -40,7 +40,7 @@ if(V8.cemiterio){
     som(n,o){V8.som(n,this.e.pos.x,this.e.pos.z,o);}
     chocalha(v=.4,r=1.5){this.som('galho',{v,rate:r*sorte(.9,1.1),ref:4});if(this.i===3)this.som('corrente',{v:v*.7,rate:1.1,ref:4});}
     dist(){return H(this.ax,this.az);}ang(){return volta(Math.atan2(-this.ax,-this.az)-this.yaw);}
-    casa(){const[x,z,g]=this.T.casa;return{...P0.mundo(x,z),yaw:volta(P0.yaw+g)};}
+    casa(){if(this.solto)return this.solto;const[x,z,g]=this.T.casa;return{...P0.mundo(x,z),yaw:volta(P0.yaw+g)};}
     /* guarda com passo para qualquer lado */
     passo(){const p={...estala(BASE[this.q],this.t,.6,this.q)},sx=this.gx/this.S*T_,sz=this.gz/this.S*T_,k=Math.min(1,H(sx,sz)/.3+Math.abs(this.giro)*.4),f0=this.fase,pe=(q,fa)=>{const r=f0+fa-Math.floor(f0+fa);let o,h=0;if(r<AP)o=AP/2-r;else{const w=(r-AP)/(1-AP);o=mix(-AP/2,AP/2,ss(0,1,w));h=.05*Math.sin(PI*w)*k;}return[q[0]+sx*o,Math.max(h,q[1]*(1-k)),q[2]*(1-.2*k)+sz*o,q[3],mix(q[4],h*90,k)];};
       p.peE=pe(p.peE,0);p.peD=pe(p.peD,.5);const c=Math.cos(f0*2*PI-AP*PI);p.bacia=soma(p.bacia,[.018*c*k,-.014*k*Math.cos(f0*4*PI),0]);p.peito=soma(p.peito,[0,3*c*k,0]);return p;}
@@ -54,7 +54,7 @@ if(V8.cemiterio){
     poe(dt=0){const e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),c=Math.cos(this.yaw),S=this.S;e.pos.set(this.x+(b[0]*c+b[2]*s)*S,0,this.z+(-b[0]*s+b[2]*c)*S);
       if(!e.dead){const x=e.pos.x,z=e.pos.z;if(this.est!=='posto')collide(e.pos,.32,Zn);for(const o of L.L)if(o!==this&&o.vivo&&o.est!=='monte'){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.95&&q>.001&&this.est!=='posto'){const k=(.95-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;const C=this.C;C.g.position.set(this.x,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.5),this.z);C.g.rotation.y=this.yaw;C.livre={};poseE(C,p);C.aplica();if(this.elos)this.elos.anda(C,dt,chao);}
-    nasce(){this.tira();const T=this.T,h=this.casa(),fora=L.mortos>>this.i&1;Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*2.3,ant:null,bl:0,bd:.2,p:null,feito:{},ponta:null,fase:0,gx:0,gz:0,giro:0,sent:Math.random()<.5?1:-1,mede:.8,quer:0,calmo:9,cd:{},caiu:0,u:0,ra:-1,racha:0,S_:null,pula:0,travaT:0,est:'posto',tonto:0});
+    nasce(){this.tira();const T=this.T,h=this.casa(),fora=!this.solto&&L.mortos>>this.i&1;Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*2.3,ant:null,bl:0,bd:.2,p:null,feito:{},ponta:null,fase:0,gx:0,gz:0,giro:0,sent:Math.random()<.5?1:-1,mede:.8,quer:0,calmo:9,cd:{},caiu:0,u:0,ra:-1,racha:0,S_:null,pula:0,travaT:0,est:'posto',tonto:0});
       this.C.g.visible=!fora;this.C.livre={};encaixa(this.C);if(this.elos)this.elos.novo=1;if(fora){this.est='ausente';return;}
       this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:T.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.souls,hitDone:false,zone:Zn,dmg:14,speed:1.6,alert:0,aggro:0,name:T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'esqueleto',zoneId:null,posture:T.po,eco:true,eq:this,brain:(e,dt)=>this.pensa(e,dt)};
       enemies.push(this.e);this.poe();}
@@ -78,7 +78,7 @@ if(V8.cemiterio){
         /* errou: a placa leva o osso */if(torto&&Math.random()<.6){this.abala(1.3);this.som('metal',{v:.4,rate:.7,ref:5});}}
       else if(cl)this.golpe(cl,dt,d);
       else if(this.est==='posto'){e.state='patrol';const h=this.casa();if(this.i!==3&&vivo&&this.percebe(d))this.acorda();else if(H(h.x-e.pos.x,h.z-e.pos.z)>(this.modo==='andar'?.35:.8))this.vai(h,'andar',dt);else{const a=volta(h.yaw-this.yaw);if(Math.abs(a)>.12)this.gira(this.yaw+a,60,dt);this.segue('parado',.5);}}
-      else if(this.est==='luta'){e.state='chase';if(!vivo||H(player.pos.x-O.x,player.pos.z-O.z)>38){this.est='posto';this.quer=0;}else this.cerca(d,dt);}
+      else if(this.est==='luta'){e.state='chase';if(!vivo||H(player.pos.x-(this.solto||O).x,player.pos.z-(this.solto||O).z)>38){this.est='posto';this.quer=0;}else this.cerca(d,dt);}
       if(this.vivo&&this.est!=='monte'){if(vivo&&d<.68&&d>.001){const k=(.68-d)/d;player.pos.x-=this.ax*k;player.pos.z-=this.az*k;}
         /* longe e parado, metade dos quadros basta */this.pula=!this.pula;if(this.est==='posto'&&!this.perto&&this.pula&&this.modo==='parado')return;this.poe(dt);}}
     cerca(d,dt){const a=this.ang(),p=player.pos,ox=this.ax/(d||1),oz=this.az/(d||1),R=this.T.R;
@@ -113,7 +113,7 @@ if(V8.cemiterio){
     monte(dt){this.dt=dt;this.u+=dt;if(this.ra>=0)this.ra+=dt;const u=this.u,C=this.C,f=this.feito;if(!f.a&&u>.45){f.a=1;this.som('queda',{v:.5,rate:1.3});}if(!f.b&&u>.75){f.b=1;this.chocalha(.35,1.9);}if(!this.fim&&!f.c&&u>SOBE-.9){f.c=1;this.chocalha(.6,2.0);}if(!this.fim&&!f.d&&u>SOBE+.2){f.d=1;this.chocalha(.7,1.2);}
       /* assentado, não gasta conta */if(!(this.fim?u>4&&(this.ra<0||this.ra>2.5):u>2.6&&u<SOBE-1)||!f.z){if(this.fim?u>4:u>2.6)f.z=1;const C0=!this.monta_();if(C0){C.livre={};encaixa(C);this.p=this.M.desmonta.f(.24+SOBE+JUNTA);this.est='luta';this.e.state='chase';this.modo='guarda';this.t=0;this.bl=0;this.gx=this.gz=0;this.mede=sorte(.3,.8);this.e.posture=this.T.po;L.remontou=(L.remontou||0)+1;this.poe(dt);return;}
         C.g.updateMatrixWorld(true);const p=C.pos.cabeca.clone().applyMatrix4(C.g.matrixWorld),k=ss(SOBE,SOBE+JUNTA,u),e=this.e;/* quem mira no monte mira no crânio */e.pos.set(mix(p.x,this.x,k),0,mix(p.z,this.z,k));}}
-    morre(){const e=this.e;L.mortos|=1<<this.i;e.hp=1;_de(e,99,0);if(!e.dead)e.dead=true;e.state='idle';if(lockTarget===e)lockTarget=null;saveGame();}
+    morre(){const e=this.e;if(!this.solto)L.mortos|=1<<this.i;e.hp=1;_de(e,99,0);if(!e.dead)e.dead=true;e.state='idle';if(lockTarget===e)lockTarget=null;saveGame();}
     quadro(){const l=camera.position.distanceTo(this.C.g.position)<(this.perto?18:16);if(l!==this.perto){this.perto=l;this.C.detalhe(l?0:1);}}
   }
 
@@ -122,17 +122,23 @@ if(V8.cemiterio){
   raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);
   const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[P,Q,R]=await Promise.all([__pacote('esqueletos'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),tx=async(u,cor,rep=1)=>{const x=await TL.loadAsync(u);if(rep)x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=cor?THREE.SRGBColorSpace:THREE.NoColorSpace;return x;},par=(D,n,c=1)=>Promise.all([tx(D[n+'-c'],c),tx(D[n+'-n'],0)]);
       const[aco,sarja,elos,couro,pedra,feltro,canhamo,linho,espinha,viga,gente]=await Promise.all([par(Q,'aco',0),par(Q,'sarja'),par(Q,'elos',0),par(Q,'couro'),par(Q,'pedra'),par(R,'feltro'),par(R,'canhamo'),par(R,'linho'),par(R,'espinha'),par(R,'viga'),tx(R.gente,1,0)]),TX={aco,sarja,elos,gente};for(const[n,t]of Object.entries({couro,pedra,feltro,canhamo,linho,espinha,viga})){TX[n+'-c']=t[0];TX[n+'-n']=t[1];}await folga();
-      P0.monta(raiz,TX,await V8.gundar.desempacota(bytes(P.cemiterio)));const mats=G.materias(TX);
+      cemG=P0.monta(raiz,TX,await V8.gundar.desempacota(bytes(P.cemiterio)));const mats=G.materias(TX);
       for(let i=0;i<4;i++){await folga();const a=new Esqueleto(i),partes=await V8.gundar.desempacota(bytes(P['corpo-'+i])),E=new Int16Array(await new Response(new Blob([bytes(P['borda-'+i])]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),n=E.length/4,c=a.C=new G.Corpo(i===3?G.OSSOS_M:G.OSSOS);for(const s of'ED'){c.polos['braco'+s]=V(0,0,-1);c.polos['coxa'+s]=V(0,0,1);}c.tipo=i;c.veste(partes,mats);
         /* peça miúda não faz sombra que se veja */c.sombra.forEach((h,j)=>{if(/dente|carne|couro|corda|faixa|trapo|bota|capelo/.test(c.longe[j].name))c.g.remove(h);});
         let v=0;const k_=[0,0],J=[c.malhas,c.longe];for(const p of partes){const m=p.P.length/3,b=new Float32Array(m*4);for(let k=0;k<m;k++,v++)for(let s=0;s<4;s++)b[k*4+s]=E[s*n+v]/32767*3;J[p.l][k_[p.l]++].geometry.setAttribute('aE',new THREE.BufferAttribute(b,4));}
         c.raiz=V(0,.96,0);c.g.scale.setScalar(a.S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);if(i===3)a.elos=new G.Corrente();L.L.push(a);}
-      for(let i=0;i<15&&troncos().length<12;i++)await new Promise(r=>setTimeout(r,200));renasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Esqueletos',x);L.erro=String(x&&x.stack||x);});};
+      for(let i=0;i<15&&!av&&troncos().length<12;i++)await new Promise(r=>setTimeout(r,200));renasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;if(av)ergue();})().catch(x=>{console.error('Esqueletos',x);L.erro=String(x&&x.stack||x);});};
   const renasce=()=>{for(const a of L.L)a.nasce();if(P0.caixa)P0.caixa.visible=!L.caixa;};
+
+  /* ================= FORA DO CEMITÉRIO ================= quem cava uma cova pode acordar um. Empresta um corpo daqui, que só serve se ninguém o vê aqui:
+     tipo = 0 guarda, 1 aldeão, 2 cavaleiro, 3 monge. Devolve false se não puder. Já se juntou uma vez: caindo, não volta. Some quando o jogador passa de 60 m, e não fica gravado. */
+  const ergue=()=>{for(const a of L.L){a.tira();a.C.g.visible=false;}cemG.visible=false;const a=L.L[av.tipo];a.solto=av;a.nasce();troncos();const v=L.aviso;L.aviso=1;a.cai(false);L.aviso=v;a.e.hp=a.T.hp;a.u=SOBE-1.3;a.feito={a:1,b:1};a.C.detalhe(0);a.perto=true;};
+  const some=()=>{const a=L.L[av.tipo];av=null;if(a){a.tira();a.solto=null;a.C.g.visible=false;a.est='ausente';}if(cemG)cemG.visible=true;if(L.ok)troncos();};
+  L.acorda=(x,z,yaw=0,tipo=1)=>{if(av||!TIPO[tipo]||player.zone!==Zn||H(player.pos.x-O.x,player.pos.z-O.z)<250||L.erro||fase&&!L.ok)return false;av={x,z,yaw,tipo};if(L.ok)ergue();else monta();return true;};L.solto=()=>av&&L.ok?L.L[av.tipo]:null;
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0;
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;for(const a of L.L)a.tira();}return;}if(fora){fora=0;renasce();}
+  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;if(av&&(D<240||H(player.pos.x-av.x,player.pos.z-av.z)>60))some();raiz.visible=D<240||!!av;if(D>=240&&!av){if(!fora){fora=1;for(const a of L.L)a.tira();}return;}if(fora&&!av){fora=0;renasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);vez-=dt;ult+=dt;if((tA-=dt)<0){tA=3;troncos();}vj=mix(vj,Math.min(9,H(player.pos.x-px,player.pos.z-pz)/dt),Math.min(1,dt*6));px=player.pos.x;pz=player.pos.z;
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
     for(const a of L.L){if(!a.e)continue;/* outro sistema refez a lista de inimigos */if(!a.e.dead&&!enemies.includes(a.e))enemies.push(a.e);if(a.e.dead){if(a.est!=='monte'){a.fim=1;a.cai(false);}a.monte(dt);}a.quadro();}}
@@ -145,6 +151,6 @@ if(V8.cemiterio){
 
   /* ================= GUARDAR ================= */
   const CH=['mortos','revistados','caixa'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),esqueletos:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.esqueletos||{};for(const n of CH)L[n]=+q[n]||0;emp=null;if(L.ok)renasce();};
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.esqueletos||{};for(const n of CH)L[n]=+q[n]||0;emp=null;if(av)some();if(L.ok)renasce();};
   /* para os testes */Object.assign(L,{tique,monta,quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},chao,mundo:P0.mundo,local:P0.local,renasce,GOLPES,BAC,VEL,caixa_:()=>interactables.find(q=>q.label==='Tirar a caixa do monge'),rev:()=>interactables.find(q=>q.label==='Revirar os ossos')});
 }
