@@ -29,7 +29,7 @@
     L.sort((a,b)=>a[0]-b[0]);let n=0,c=0;for(const[d,k]of L.slice(0,40)){if(!k.gL){await vez();k.gL=V8.buildBody(k.m8,{...k.spec8,lo:2});n++;}if(k.spec8.hum&&!k.gC&&d<13&&c<V8.cheiaMax){await vez();k.gC=V8.buildBody(k.m8,{...k.spec8,lo:0,cheia:1});c++;}}return[n,c];};
   const _p=V8.poseAll;V8.poseAll=function(dt){_p(dt);if(!(dt>0))return;cheios=nC=0;for(const v of villagers)if(v.k&&v.k.gC){nC++;if(v.k.body.geometry===v.k.gC)cheios++;}const D=Math.min(dt,.05);ownT-=D;leT--;
     if(!own||ownT<=0){ownT=1;own=new Map();for(const e of enemies)if(e.k)own.set(e.k,[e,1]);for(const v of villagers)own.set(v.k,[v,0]);}
-    const px=player.pos.x,pz=player.pos.z,w=player.weapon,arm=WEAPONS[w],sw=P.sword&&P.sword.visible!==false;
+    const px=player.pos.x,pz=player.pos.z,w=player.weapon,arm=WEAPONS[w],sw=P.sword&&P.sword.visible!==false&&!(V8.arma&&V8.arma.aberta);
     rosto(P,{exp:V8.expDe(),dir:V8.maos?V8.maos[1]:sw?1:.12,esq:V8.maos?V8.maos[0]:P.em&&Math.max(P.em.duas||0,P.em.arco||0)>.3?1:P.shield&&P.shield.visible||arm&&arm.type==='ranged'&&player.atkT>0?1:.12},D);
     for(const k of V8.bodies){if(k===P||!k.ex)continue;const g=k.g;if(!g.parent||!g.visible)continue;const dx=px-g.position.x,dz=pz-g.position.z,d=Math.hypot(dx,dz);leve(k,d);if(d>16){if(k.ro&&!k.ro.fora){k.ro.fora=1;k.ex.uExW.value.set(0,0,0,0);k.ex.uPu.value.set(0,k.tool||k.sword?1:0);}else if(!k.ro){k.ex.uPu.value.set(0,k.tool||k.sword?1:0);}continue;}if(k.ro)k.ro.fora=0;
       const[o,ini]=own.get(k)||[k.owner||{},0];if(o.dead)continue;let ex=['',0];const fa=!ini&&V8.falando===o;
