@@ -280,6 +280,8 @@
     const t0=performance.now();while(fila.length&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=gera(f[1],f[2]);QU.set(k,q);if(Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb))<=1&&q.ob.length)V8.solidosLonge.set('mata:'+k,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});if(q.arv.length||Object.keys(q.k).length)sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>400||!fila.length)){tU=t;arruma();}return!fila.length&&!sujo;};
   A.refaz=()=>{QU.clear();ca=1e9;};
+  /* o que segura o passo num raio, mesmo longe do jogador: a colisão só carrega os quadros vizinhos dele */
+  V8.mataPerto=(x,z,R)=>{const L=[];for(let a=Math.floor((x-R)/T);a<=Math.floor((x+R)/T);a++)for(let b=Math.floor((z-R)/T);b<=Math.floor((z+R)/T);b++){const q=QU.get(ch(a,b));if(q)for(const o of q.ob)if(hyp(o.x-x,o.z-z)<R)L.push(o);}return L;};
   A.miudezas={MD,moita,ramoM,galhoN:ESP['n:galho'].M[0].material,pedraN:pedraGelo('rock_moss_set_01_rock02')};
   /* a mata antiga (pinheiro desenhado) não nasce onde esta manda */
   {const o=I.livre;I.livre=(x,z)=>o(x,z)&&I.tn(x,z)<=.3;}
