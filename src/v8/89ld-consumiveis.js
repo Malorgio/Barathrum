@@ -61,6 +61,7 @@ consumiveis:{
    opio:['Ópio de papoula',.05,0,120,'cura',4,'Tomar',1.6,()=>{player.pain=0;C.opio=hoje()+.5;C.opN++;C.opD=hoje();fe(C.opN>=5?'A dor vai. Você já esperava por isso desde cedo.':'A dor vai embora. O resto também, um pouco.');},'Tira a dor por meio dia.','A vista pesa. Na quinta vez, o corpo pede.','Tira a dor e fica com o dono.'],
    tochaPinho:['Tocha de pinho',.8,0,8,'ofício',3,'Preparar',1,()=>{if(player.torch>3000){fe('Você já carrega luz que chegue.');return false;}player.torch=Math.min(3600,player.torch+600);fe('Pinho e resina. Mais dez minutos de luz.');},'Dez minutos de luz para a tocha.','Apaga na chuva.','Resina ferve e estala: dura pouco, ilumina longe.'],
    tochaPano:['Tocha de pano e sebo',.7,0,4,'ofício',3,'Preparar',1,()=>{if(player.torch>3180){fe('Você já carrega luz que chegue.');return false;}player.torch=Math.min(3600,player.torch+420);fe('Camisa velha e porco. Mais sete minutos.');},'Sete minutos de luz para a tocha.','Apaga na chuva.','Camisa velha e porco. Fuma mais que acende.'],
+   gordMae:['Gordura do charco',.6,0,72,'ofício',2,'Passar na tocha',2.4,()=>{player.torch=Math.min(3600,player.torch+900);C.viva=hoje()+.5;fe('O fogo pega baixo e azul. Água nenhuma o convence.');},'Quinze minutos de luz. Por meio dia, nem chuva nem rio apagam a tocha.','Fede a lama e a leite azedo.','Do dorso da Mãe do Charco. Ainda morna.'],
    velaSebo:['Vela de sebo',.1,0,4,'ofício',8,'Acender',.8,()=>acende('con_velaSebo','Vela'),'Luz fraca por vinte e cinco minutos.','Vento e chuva apagam.','Pisca, pinga e cheira a cozinha.'],
    velaCera:['Vela de cera',.12,0,16,'ofício',8,'Acender',.8,()=>acende('con_velaCera','Vela'),'Luz limpa por quarenta minutos.','Vento e chuva apagam.','Queima direita, custa a semana.'],
    lamparina:['Lamparina a óleo',.6,0,56,'ofício',1,'Acender ou apagar',.6,()=>acende('con_lamparina','Lamparina'),'Uma hora por carga. Enche-se com uma gordura.','Na chuva, apaga. Na água, perde a carga.','Bico de barro, óleo de tâmara.'],
@@ -105,7 +106,8 @@ consumiveis:{
   /* ração três dias seguidos: o fôlego cai */
   const _hr=player.kit.racao;let rN=_hr||0;
   /* ---- o corpo, a cada quadro ---- */
-  const _us=updateSurvival;updateSurvival=function(dt){const mol=player.wet,dw=durability[player.weapon];_us(dt);if(!started||player.dead)return;const t=hoje();
+  V8.naoApaga=()=>C.viva>hoje();
+  const _us=updateSurvival;updateSurvival=function(dt){const mol=player.wet,dw=durability[player.weapon],tem=weather.cur.storm,vi=C.viva>hoje();if(vi)weather.cur.storm=0;/* a tempestade não alcança esse fogo */_us(dt);if(vi)weather.cur.storm=tem;if(!started||player.dead)return;const t=hoje();
     if(C.graxa>t&&player.wet>mol&&player.wet<100)player.wet=mol+(player.wet-mol)*.5;
     if(C.cura>0){const q=Math.min(C.cura,dt*.55);C.cura-=q;if(player.bleed<=0)player.hp=Math.min(player.maxHp,player.hp+q);}
     if(C.calor>0){C.calor-=dt;player.cold=Math.max(0,player.cold-dt*.9);}
@@ -163,7 +165,7 @@ consumiveis:{
   const CH=Object.keys(D).map(k=>'con_'+k),num=(v,a,b)=>Number.isFinite(+v)?cl(+v,a,b):0;
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),kitCon:Object.fromEntries(CH.filter(k=>conta(k)).map(k=>[k,conta(k)])),consumo:JSON.parse(JSON.stringify(C))});
   const _ax=V8.applyExtra;V8.applyExtra=v=>{const q=v&&v.kitCon||{};for(const k of CH)player.kit[k]=Math.floor(num(q[k],0,999));_ax(v);const c=v&&v.consumo||{};C=V8.consumo=Z();
-    for(const k of['cura','calor','beb','liso'])C[k]=num(c[k],0,300);for(const k of['coragem','limpo','cata','opio','opN','opD','oleo','graxa','fedor'])C[k]=num(c[k],0,1e6);
+    for(const k of['cura','calor','beb','liso'])C[k]=num(c[k],0,300);for(const k of['coragem','limpo','cata','opio','opN','opD','oleo','graxa','fedor','viva'])C[k]=num(c[k],0,1e6);
     C.racao=Array.isArray(c.racao)?c.racao.filter(Number.isFinite).slice(-4):[];for(const k of CH)if(c.uso&&c.uso[k])C.uso[k]=num(c.uso[k],0,99);for(const k in LUZ)if(c.uso&&c.uso['resta_'+k])C.uso['resta_'+k]=num(c.uso['resta_'+k],0,LUZ[k][0]);
     if(c.luz&&LUZ[c.luz.k]){C.luz={k:c.luz.k,s:num(c.luz.s,0,LUZ[c.luz.k][0])};C.luzOn=!!c.luzOn;}rN=conta('racao');};
   V8.con={D,CH};
