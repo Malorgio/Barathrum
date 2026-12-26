@@ -5,7 +5,7 @@
 {
   const G=V8.cacador,K=V8.cavaleiro,W=V8.mato,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,P0,AG,VE,CE,VC,CC,ESCALA:E0,TAM,poseA,estica,poeFlecha,largaArco,giroArco,empunha,naAljava}=G,GU=G.G,RG=V8.REGUA,S=E0*RG,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),HP=70,PO=25,VEL=48,LONGE=V(0,-60,0);
-  const L=V8.cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[]};
+  const L=V8.cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[],ativo:0};
   /* dano em % da vida; tira = % do fôlego de quem bloqueia */
   const TIRO={mirado:{d:20,tira:.15,sangra:7},pesada:{d:28,tira:.45,sangra:9}},FACA=[.95,1.13,9];
   const RET=['bacia','peE','peD','maoD','maoE'],anda=(p,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[2]+=z;q[c]=a;}return q;},desl=(p,x,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[0]+=x;a[2]+=z;q[c]=a;}return q;};
@@ -143,16 +143,24 @@
       let v=0;const k_=[0,0],J=[c.malhas,c.longe];for(const q of partes){const m=q.P.length/3,a=new Float32Array(m*4);for(let k=0;k<m;k++,v++)for(let i=0;i<4;i++)a[k*4+i]=E[i*n+v]/32767*3;J[q.l][k_[q.l]++].geometry.setAttribute('aE',new THREE.BufferAttribute(a,4));}
       const gc=new THREE.CylinderGeometry(.0018,.0018,1,5,1);gc.translate(0,.5,0);const mc=new THREE.MeshStandardMaterial({color:0x9a8a68,roughness:.85});c.corda=[0,1].map(()=>{const m=new THREE.Mesh(gc,mc);m.frustumCulled=false;c.g.add(m);return m;});
       c.raiz=V(0,.96,0);c.g.scale.setScalar(S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);fazF();
-      /* a mata nasce aos poucos: espera os troncos do lugar */for(let i=0;i<80&&W.troncos().length<40;i++)await new Promise(r=>setTimeout(r,250));W.monta(raiz);
+      if(L.ativo)arma();
+      try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;fora=1;if(!L.ativo)guarda();})().catch(x=>{console.error('Caçador',x);L.erro=String(x&&x.stack||x);});};
+  /* arma o mato: laços, sinos, riscos e a volta que ele faz entre eles */
+  const LI=[],desarma=()=>{for(const q of LI.splice(0)){const i=interactables.indexOf(q);if(i>=0)interactables.splice(i,1);}ROTA.length=0;W.tira();},arma=()=>{W.monta(raiz);
       const vago=p=>!W.arv.some(o=>H(o.x-p.x,o.z-p.z)<o.r+.5),acha=(f,l)=>{for(let k=0;k<60;k++){const a=k*2.4,d=k*.12,p=W.ponto(f+Math.sin(a)*d,l+Math.cos(a)*d);if(vago(p))return p;}return W.ponto(f,l);},perto=l=>{for(let k=0;k<24;k++){const a=k*2.4,p={x:l.x+Math.sin(a)*.72,z:l.z+Math.cos(a)*.72,laco:l};if(vago(p))return p;}return{x:l.x+.7,z:l.z,laco:l};};
       ROTA.push(acha(6,1),perto(W.lacos[0]),acha(8,-7),perto(W.lacos[2]),acha(-1,2),perto(W.lacos[1]));
-      for(const l of W.lacos)addInteract(Zn,l.x,l.z,1.5,'Desarmar o laço',()=>{l.armado=false;l.arma.visible=false;V8.som('galho',l.x,l.z,{v:.4,rate:1.4});flashPrompt('A vara sobe sozinha. O laço fecha no ar.');},{cond:()=>l.armado&&!preso});
-      const r=W.riscos[0];if(r)addInteract(Zn,r.x,r.z,1.7,'Olhar os riscos na casca',()=>showDialogue('A casca','Três riscos de faca, ainda claros. A resina não fechou. Quem riscou volta aqui, e não riscou para enfeitar.'));
-      C.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Caçador',x);L.erro=String(x&&x.stack||x);});};
+      for(const l of W.lacos)LI.push(addInteract(Zn,l.x,l.z,1.5,'Desarmar o laço',()=>{l.armado=false;l.arma.visible=false;V8.som('galho',l.x,l.z,{v:.4,rate:1.4});flashPrompt('A vara sobe sozinha. O laço fecha no ar.');},{cond:()=>l.armado&&!preso}));
+      const r=W.riscos[0];if(r)LI.push(addInteract(Zn,r.x,r.z,1.7,'Olhar os riscos na casca',()=>showDialogue('A casca','Três riscos de faca, ainda claros. A resina não fechou. Quem riscou volta aqui, e não riscou para enfeitar.')));};
+  /* o território empresta o homem a uma mata e o toma de volta. Quem fez as pazes com ele continua em paz, em qualquer mata; morto, o próximo é outro homem */
+  const guarda=()=>{C.tira();if(C.C)C.C.g.visible=false;raiz.visible=false;fora=1;visto=0;preso=emp=null;};
+  const muda_=(x,z)=>{for(const q of IT){q.x=x;q.z=z;}};
+  L.leva=F=>{if(L.ativo||fase&&!L.ok||L.erro)return false;if(L.morto)L.amigo=0;L.morto=L.revistado=L.fugiu=0;W.poe(F.X,F.Z);muda_(F.X,F.Z);L.ativo=1;fora=1;if(!fase)monta();else arma();return L;};
+  L.feito=()=>L.morto||L.fugiu?1:0;
+  L.devolve=()=>{L.ativo=0;if(L.ok)guarda();desarma();muda_(1e7,1e7);};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};L.tique=tique;let fora=1,tA=0,tC=.5,ant=null;
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-W.X,player.pos.z-W.Z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;raiz.visible=D<240;if(D<70&&(tC-=dt)<0)tC=W.casca()?2.5:20;if(D>=240){if(!fora){fora=1;visto=0;C.tira();}return;}if(fora){fora=0;C.nasce();}
+  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-W.X,player.pos.z-W.Z);if(!L.ativo||!L.ok)return;raiz.visible=D<240;if(D<70&&(tC-=dt)<0)tC=W.casca()?2.5:20;if(D>=240){if(!fora){fora=1;visto=0;C.tira();}return;}if(fora){fora=0;C.nasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);if((tA-=dt)<0){tA=2;W.troncos();}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
     voa(dt);const p=player.pos;
@@ -164,13 +172,13 @@
     ant={x:p.x,z:p.z};if(!C.e)return;/* outro sistema refez a lista de inimigos */if(!C.e.dead&&!enemies.includes(C.e))enemies.push(C.e);if(C.e.dead){if(C.est!=='morre')C.morre();C.acaba(dt);}C.quadro();}
 
   /* ================= PALAVRA E ESPÓLIO ================= */
-  addInteract(Zn,W.X,W.Z,60,'Falar com o caçador',()=>{if(!C.vivo)return;const n='Caçador',q=[['Seguir caminho',()=>{}]],laços='«Tem laço na trilha da lebre e fio na canela. Agora você sabe, então não pisa.»',fica=t=>{L.amigo=gameDay||1;visto=0;C.est='paz';C.alvo=null;showDialogue(n,t);saveGame();};
+  const IT=[];IT.push(addInteract(Zn,W.X,W.Z,60,'Falar com o caçador',()=>{if(!C.vivo)return;const n='Caçador',q=[['Seguir caminho',()=>{}]],laços='«Tem laço na trilha da lebre e fio na canela. Agora você sabe, então não pisa.»',fica=t=>{L.amigo=gameDay||1;visto=0;C.est='paz';C.alvo=null;showDialogue(n,t);saveGame();};
       if(!L.amigo){if((player.kit.carne||0)>0)q.push(['Dar uma carne crua',()=>{player.kit.carne--;addKarma(2,'Dividiu a caça com quem vive dela.');fica('Ele cheira a carne antes de agradecer. '+laços);}]);if(player.coins>=8)q.push(['Pagar 8 Lume pela passagem',()=>{player.coins-=8;fica('Ele conta duas vezes. '+laços);}]);}
-      q.push(['Mandar que largue o arco',()=>ofende('Ele não larga.')]);openChoice(n,L.amigo?'«Você de novo. Hoje pisou melhor.»':'«Lebre foge de barulho. Você é barulho.» A flecha continua entre os dedos.',q);},{cond:()=>C.vivo&&(C.est==='espera'||C.est==='paz')&&!C.clip&&C.dist()<2.8});
-  addInteract(Zn,W.X,W.Z,90,'Revistar o caçador',()=>{L.revistado=1;const n=4+(Math.random()*7|0);player.coins+=n;player.kit.carne=(player.kit.carne||0)+1;for(const l of W.lacos){l.armado=false;l.arma.visible=false;}showDialogue('Nos bolsos','Um pedaço de casca com riscos e cruzes: o mapa dos laços. Uma lebre magra, ainda morna, e '+n+' Lume.');saveGame();},{cond:()=>C.est==='morre'&&!!C.e&&C.mT>5&&!L.revistado&&C.dist()<2.2});
+      q.push(['Mandar que largue o arco',()=>ofende('Ele não larga.')]);openChoice(n,L.amigo?'«Você de novo. Hoje pisou melhor.»':'«Lebre foge de barulho. Você é barulho.» A flecha continua entre os dedos.',q);},{cond:()=>C.vivo&&(C.est==='espera'||C.est==='paz')&&!C.clip&&C.dist()<2.8}));
+  IT.push(addInteract(Zn,W.X,W.Z,90,'Revistar o caçador',()=>{L.revistado=1;const n=4+(Math.random()*7|0);player.coins+=n;player.kit.carne=(player.kit.carne||0)+1;for(const l of W.lacos){l.armado=false;l.arma.visible=false;}showDialogue('Nos bolsos','Um pedaço de casca com riscos e cruzes: o mapa dos laços. Uma lebre magra, ainda morna, e '+n+' Lume.');saveGame();},{cond:()=>C.est==='morre'&&!!C.e&&C.mT>5&&!L.revistado&&C.dist()<2.2}));
 
   /* ================= GUARDAR ================= */
-  const CH=['morto','revistado','fugiu','amigo'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),cacador:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.cacador||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;visto=0;if(L.ok)C.nasce();};
+  const CH=['morto','amigo'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),cacador:Object.fromEntries(CH.map(n=>[n,L[n]]))});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.cacador||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;visto=0;};
   /* para os testes */Object.assign(L,{monta,ofende,quem:()=>player,bate:(d,p)=>{player.atkHeavy=!!p;damageEnemy(C.e,d,0);player.atkHeavy=false;},FL,chao,preso:()=>preso,ROTA,falar:()=>interactables.find(q=>q.label==='Falar com o caçador')});
 }

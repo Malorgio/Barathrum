@@ -1,0 +1,13 @@
+{
+ "antes": 3000,
+ "passos": [
+  {
+   "js": "window.w2=ms=>new Promise(r=>setTimeout(r,ms));return (()=>{const V=__v8,p=V.player,c=V.camera;window.__er=window.__er||[];if(!window.__pz){window.__pz=1;addEventListener('error',e=>__er.push(e.message));\nconst t=V.tickCam;V.tickCam=d=>{t(d);if(!window.__an)return;const a=p.yaw+__an,r=5.2,y=V.P.g.position.y;c.fov=30;c.near=.1;c.updateProjectionMatrix();c.position.set(p.pos.x+Math.sin(a)*r,y+1.35,p.pos.z+Math.cos(a)*r);c.lookAt(p.pos.x+Math.sin(p.yaw)*.15,y+1.02,p.pos.z+Math.cos(p.yaw)*.15);c.updateMatrixWorld();};\nconst k=document.createElement('canvas');k.id='folha';k.width=1440;k.height=900;k.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;display:none;background:#111';document.body.appendChild(k);\nwindow.__folha=(T,ini,passo)=>new Promise(ok=>{k.style.display='none';const g=k.getContext('2d');g.fillStyle='#111';g.fillRect(0,0,1440,900);let ul=performance.now(),t=0;let i=0;ini&&ini();const S=V.renderer.domElement;const f=()=>{const ag=performance.now();t+=Math.min(.05,(ag-ul)/1000);ul=ag;passo&&passo(t);while(i<T.length&&t>=T[i]){const h=S.height,w=h*.8;g.drawImage(S,(S.width-w)/2,0,w,h,(i%4)*360,Math.floor(i/4)*450,360,450);g.fillStyle='#ddd';g.font='16px sans-serif';g.fillText(t.toFixed(2)+' s',(i%4)*360+8,Math.floor(i/4)*450+20);i++;}if(i<T.length)requestAnimationFrame(f);else{k.style.display='block';ok(__er.slice(0,3).join('|')||'ok');}};requestAnimationFrame(f);});}\ndocument.body.classList.add('playing');return V.P.sword.userData.arma+' '+p.pos.x.toFixed(0)+','+p.pos.z.toFixed(0);})()",
+   "t": 300
+  },
+  {
+   "js": "const V=__v8,p=V.player,R={};p.god=true;const x0=p.pos.x,z0=p.pos.z;\nconst mede=async(antes,ms=1500)=>{p.pos.x=x0;p.pos.z=z0;p.vel.set(0,0,0);p.st=p.maxSt;await w2(400);antes();V.acao('frente');await w2(1100);const s0=p.st;let v=0,n=0;const a=[p.pos.x,p.pos.z],t0=performance.now();while(performance.now()-t0<ms){v+=Math.hypot(p.vel.x,p.vel.z);n++;await w2(50);}const d=Math.hypot(p.pos.x-a[0],p.pos.z-a[1])/((performance.now()-t0)/1000);const r={vel:+(v/n).toFixed(2),chao_m_s:+d.toFixed(2),folego:+(p.st-s0).toFixed(1)};V.acao('frente',true);V.acao('correr',true);V.agachado=false;await w2(500);return r;};\nR.anda=await mede(()=>{});R.corre=await mede(()=>V.acao('correr'));R.agachado=await mede(()=>{V.agachado=true;});R.solta=await mede(()=>{V.acao('correr');setTimeout(()=>V.acao('correr',true),700);});R.erros=__er;return JSON.stringify(R)",
+   "t": 100
+  }
+ ]
+}

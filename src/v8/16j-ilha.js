@@ -107,7 +107,9 @@
       for(const L of V8.solidosLonge.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
       return;}
     for(const M of LS())if(M)for(const L of M.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
-    if(V8.ilha.trilha(pos.x,pos.z)[0]>5&&fundura(pos.x,pos.z)<1.2){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
+    /* perto de trilha o chão é da ilha, mas a parede é da cidade: sem isto se atravessava a igreja e a torre de Derradeira */
+    let piso_=false;for(const c of['derradeira','aurelia','ukhumar','ferrugal']){if(V8[c+'Bate'])V8[c+'Bate'](pos,r);if(V8[c+'Plano']&&V8[c+'Plano'](pos.x,pos.z))piso_=true;}
+    if(!piso_&&V8.ilha.trilha(pos.x,pos.z)[0]>5&&fundura(pos.x,pos.z)<1.2){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
     const s=costa(pos.x,pos.z);if(s<-LIMITE-30){const v=paraTerra(pos.x,pos.z),k=-LIMITE-30-s;pos.x+=v[0]*k;pos.z+=v[1]*k;}};
   /* ---- o aperto da névoa: na orla é o da estrada; no mar cresce devagar com a distância ---- */
