@@ -1,2 +1,2 @@
-peso
-grafico
+peso-a
+peso-b
