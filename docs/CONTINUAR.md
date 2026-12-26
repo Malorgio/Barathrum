@@ -46,6 +46,12 @@ Ordem de agora, palavras dele (26/12): "foquem em concluiro a ilha e npcs". A an
 
 **Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema (abandonada de novo em 26/12, para rever no futuro). **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
 
+### Topo da fila: sons (Felipe, 26/12)
+Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; onde faltar, silêncio.
+- [ ] **Som vivo** (`89zz3-som-vivo.js`, em teste em `nuvem/som-vivo.json`): saiu o chiado de código que tocava por baixo de tudo e o laço único de passos. Cada pé toca um passo gravado e muda com o chão (pedra, tábua, terra, relva, mata, neve, areia, cinza, lama, água). Vento, chuva, grilo, água e fogo em duas leituras que não se encontram, com rajada. Som distante atrasa e perde força atrás do morro
+- [ ] Gravações que faltam, a pedir a Felipe com arquivo, fonte e tamanho: golpe de espada no ar, escudo, choques variados, soltar da flecha
+- [ ] Ouvir no jogo e acertar volumes
+
 ### A. Gráfico e fluidez (conversa principal)
 
 - [x] **Escala dos inimigos**: feita e na `main` (`540da25`, 25/12). Régua única de 1,15; Gundar só medido (6,47 m).
@@ -66,6 +72,7 @@ Ordem de agora, palavras dele (26/12): "foquem em concluiro a ilha e npcs". A an
 - [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
 
 ### B. Inimigos (conversa Inimigos)
+- [ ] Ogro e Dragão Negro: prévias aprovadas por Felipe em 26/12, a conversa Inimigos leva ao jogo
 - [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
 - [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho
 - [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
