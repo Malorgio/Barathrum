@@ -79,7 +79,7 @@ dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-sal
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
 dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
-    'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'
+    'marca': b64('assets/telas/logo/marca.png'), 'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'
 inline = '<script>window.__DADOS=' + json.dumps(sempre) + '</script>\n'
 inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'

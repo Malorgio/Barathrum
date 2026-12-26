@@ -5,7 +5,7 @@ if(V8.serraNova){
   for(const o of[...scene.children]){if(o.isInstancedMesh||o===skyGroup||o===celestialGroup||o.userData.keep||Math.hypot(o.position.x,o.position.z)<120)continue;
     const L=o.isMesh?[o]:o.isGroup?o.children:[];if(L.length&&L.every(c=>c.isMesh&&!Array.isArray(c.material)&&velhoM(c.material))){some.push(o);scene.remove(o);}}
   /* a escultura: anel fino com o chão de verdade, mais o quanto a pedra muda de longe */
-  const EM={tDel:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array(2),1,1,THREE.RGFormat,THREE.HalfFloatType);t.needsUpdate=true;return t;})()}};
+  const EM={tDel:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array(2),1,1,THREE.RGFormat,THREE.HalfFloatType);t.needsUpdate=true;return t;})()},tSer:{value:(()=>{const t=new THREE.DataArrayTexture(new Uint8Array(16),1,1,4);t.needsUpdate=true;return t;})()}};
   const S=V8.serras={},NA=1080,NR=88,NV=(NA+1)*(NR+1);
   S.pronta=(async()=>{const t0=performance.now(),D=await __pacote('serras'),b=Uint8Array.from(atob(D.relevo),c=>c.charCodeAt(0)).buffer,H=new Uint16Array(b,0,NV),DR=new Int16Array(b,NV*2,NV),D2=new Int16Array(b,NV*4,65536),D3=new Int16Array(Uint8Array.from(atob(D.relevo2),c=>c.charCodeAt(0)).buffer);
     const foto=u=>new Promise((ok,ruim)=>new THREE.TextureLoader().load(u,t=>{t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;ok(t);},undefined,ruim));
@@ -21,7 +21,10 @@ if(V8.serraNova){
     V8.valeG.traverse(m=>{if(!m.isMesh)return;if(m.isInstancedMesh){const d=new Float32Array(m.count),a=m.instanceMatrix.array;for(let k=0;k<m.count;k++)d[k]=del(a[k*16+12],a[k*16+14]);m.geometry.setAttribute('aDel',new THREE.InstancedBufferAttribute(d,1));}else if(m.geometry.attributes.aMix)muda(m);});
     {/* o mesmo erguer, em textura, para o chão das células e o que cresce nele */
      const h=new Uint16Array(65536*2);for(let k=0;k<65536;k++){h[k*2]=THREE.DataUtils.toHalfFloat(D2[k]/80);h[k*2+1]=THREE.DataUtils.toHalfFloat(D3[k]/80);}
-     const t=new THREE.DataTexture(h,256,256,THREE.RGFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;EM.tDel.value=t;}
+     const t=new THREE.DataTexture(h,256,256,THREE.RGFormat,THREE.HalfFloatType);t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;EM.tDel.value=t;
+     /* pele e veio dos dois quadrados numa textura só: o chão de perto já usa quase todas as 16 que a placa aceita */
+     const Q=1024,b=new Uint8Array(Q*Q*16),cv=document.createElement('canvas');cv.width=cv.height=Q;const g2=cv.getContext('2d',{willReadFrequently:true});[pe,ve,pe2,ve2].forEach((x,i)=>{g2.drawImage(x.image,0,0,Q,Q);b.set(g2.getImageData(0,0,Q,Q).data,i*Q*Q*4);});
+     const a=new THREE.DataArrayTexture(b,Q,Q,4);a.minFilter=THREE.LinearMipmapLinearFilter;a.magFilter=THREE.LinearFilter;a.generateMipmaps=true;a.anisotropy=4;a.needsUpdate=true;EM.tSer.value=a;}
     const velha=V8.range.geometry;V8.range.geometry=g;velha.dispose();V8.serraU.tPele.value=pe;V8.serraU.tVeio.value=ve;V8.serraU.tPele2.value=pe2;V8.serraU.tVeio2.value=ve2;V8.serraU.serOk.value=1;S.ok=1;S.tri=I.length/3;S.ms=Math.round(performance.now()-t0);
   })().catch(e=>{console.error('Serras',e);S.erro=String(e&&e.stack||e);});
   /* ---- a emenda com as células de perto (215 m, até 645 m do jogador) ----
@@ -36,8 +39,8 @@ if(V8.serraNova){
   for(const m of[V8.bosque.barkM,V8.bosque.pineM,V8.rockM])junta(m,sh=>{sh.vertexShader=ERGUE+troca(sh.vertexShader,'#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\ntransformed.y+=serLift(instanceMatrix[3].xz)/max(.01,length(instanceMatrix[1].xyz));\n#endif');},'-emenda');
   junta(V8.chaoLonge,sh=>{Object.assign(sh.uniforms,V8.serraU,{uHor:V8.aerial.hor,uAk:V8.aerial.k});
     sh.vertexShader=ERGUE+'varying float vLf;\n'+troca(sh.vertexShader,'vWN=normal;','vWN=normal;vLf=serLift(position.xz);transformed.y+=vLf;');
-    const det=V8.serraDet.replace('#include <color_fragment>','').replace(/\btR\b/g,'rD').replace(/\bnzS\b/g,'nz');
-    let f='uniform sampler2D tPele,tVeio,tPele2,tVeio2;uniform float serOk,uFecha,uFn,uAk;uniform vec3 uNv,uHor;varying float vLf;float emF=0.0;\n'+sh.fragmentShader;
+    const det=V8.serraDet.replace('#include <color_fragment>','').replace(/\btR\b/g,'rD').replace(/\bnzS\b/g,'nz').replace(/texture2D\(t(Pele|Veio)(2?),(\w+)\)/g,(_,q,n,u)=>'texture(tSer,vec3('+u+','+((n?2:0)+(q==='Veio'?1:0))+'.0))');
+    let f='uniform highp sampler2DArray tSer;uniform float serOk,uFecha,uFn,uAk;uniform vec3 uNv,uHor;varying float vLf;float emF=0.0;\n'+sh.fragmentShader;
     f=troca(f,'diffuseColor.rgb=col;',`diffuseColor.rgb=col;
       {float vDs=distance(vWP,cameraPosition);emF=serOk*smoothstep(150.0,380.0,vDs);
        if(emF>0.0){vec3 vWp=vWP+vec3(0.0,vLf,0.0),vWn=vWN;float vNeve=0.0,naI=1.0-smoothstep(0.0,0.55,texture2D(mk,w/17920.0+0.5).r);
@@ -49,7 +52,7 @@ if(V8.serraNova){
     /* a luz e o ar de longe, iguais aos da serra */
     f=troca(f,'normal=normalize((viewMatrix*vec4(normalize(tt*tN.x+bb*tN.y+wn*tN.z),0.0)).xyz);',`normal=normalize((viewMatrix*vec4(normalize(tt*tN.x+bb*tN.y+wn*tN.z),0.0)).xyz);
       if(emF>0.0){vec2 q=vWP.xz,pu=(q+1100.0)/2200.0,pv=(q-vec2(-1400.0,600.0))/2200.0;float k1=1.0-smoothstep(1040.0,1094.0,max(abs(q.x),abs(q.y))),k2=1.0-smoothstep(1040.0,1094.0,max(abs(q.x+300.0),abs(q.y-1700.0)));k1*=1.0-k2*smoothstep(1000.0,1060.0,length(q));
-        float pk=max(k1,k2)*emF;if(pk>0.0){vec2 pe=mix(texture2D(tPele2,pv).rg,texture2D(tPele,pu).rg,k1)*2.0-1.0;normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,pk));}}`);
+        float pk=max(k1,k2)*emF;if(pk>0.0){vec2 pe=mix(texture(tSer,vec3(pv,2.0)).rg,texture(tSer,vec3(pu,0.0)).rg,k1)*2.0-1.0;normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,pk));}}`);
     f=troca(f,'#include <opaque_fragment>',`#include <opaque_fragment>
       float dE=distance(vWP,cameraPosition),yE=vWP.y+vLf;{float af=1.0-exp(-max(dE-150.0,0.0)*uAk*0.35*mix(1.0,0.34,smoothstep(10.0,190.0,yE)));af*=mix(1.0,.80,smoothstep(40.0,220.0,yE));float pe=uFn*(1.0-smoothstep(12.0,95.0,yE));
        gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,yE)),uNv,pe),max(af,pe*smoothstep(230.0,340.0,dE)*0.94)*serOk);}`);
