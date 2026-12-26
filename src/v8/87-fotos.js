@@ -15,6 +15,13 @@
   const cota=(calma)=>V8.montaChao?45:calma;
   V8.aquece=async raiz=>{const t0=performance.now();let n=0,u=0;for(const o of exemplares(raiz)){if(!V8.montaChao||performance.now()-u>45){await quadro();u=performance.now();}try{renderer.compile(o,camera,scene);}catch(e){}n++;}
     await quadro();try{await renderer.compileAsync(raiz,camera,scene);}catch(e){}const t=performance.now()-t0|0;return[n,t,...await V8.sobeFotos(raiz),...await V8.sobeMalhas(raiz)];};
+  /* antes de abrir a passagem: o que está à volta de quem chega sobe inteiro, e todo programa pedido termina de compilar.
+     O three só confere o programa no primeiro desenho, e a espera (até 340 ms num quadro) caía na cara de quem virava a câmera */
+  const quentes=new WeakSet();V8.aquecePerto=async(x,z,R=320)=>{const t0=performance.now(),L=[],v=new THREE.Vector3(),anda=o=>{if(!o.visible)return;if((o.isMesh||o.isPoints)&&o.geometry&&!quentes.has(o)){const g=o.geometry;if(!g.boundingSphere)try{g.computeBoundingSphere();}catch(e){}const b=o.boundingSphere||g.boundingSphere;if(b){v.copy(b.center).applyMatrix4(o.matrixWorld);if(Math.hypot(v.x-x,v.z-z)<R+b.radius){quentes.add(o);L.push(o);}}}for(const c of o.children)anda(c);};
+    anda(scene);const feixe={traverse:f=>L.forEach(f),traverseVisible:f=>L.forEach(f)};let u=performance.now();const vez=async()=>{if(performance.now()-u>45){await quadro();u=performance.now();}};
+    const tc=performance.now(),C=V8.corposPerto?await V8.corposPerto(x,z,vez):0,dc=performance.now()-tc|0;for(const o of exemplares(feixe)){await vez();try{renderer.compile(o,camera,scene);}catch(e){}}
+    const t1=performance.now();for(const p of renderer.info.programs){while(p.isReady&&!p.isReady()&&performance.now()-t0<6000){await quadro();u=performance.now();}await vez();try{p.getUniforms();p.getAttributes();}catch(e){console.warn('programa',e);}}
+    const t2=performance.now(),F=await V8.sobeFotos(feixe),M=await V8.sobeMalhas(feixe);V8.pertoMs=[C,dc,L.length,t1-t0|0,t2-t1|0,F[1],M[1]];return V8.pertoMs;};
   /* no máximo duas por quadro; a segunda só se a primeira foi leve */
   V8.sobeFotos=async raiz=>{const L=fotosDe(raiz),t0=performance.now();let pior=0;
     for(let i=0;i<L.length;){await quadro();const a=performance.now();let d=0;for(let n=0;(n<2||V8.montaChao)&&i<L.length&&d<cota(6);n++){try{renderer.initTexture(L[i]);}catch(e){console.warn('foto',e);}i++;d=performance.now()-a;}pior=Math.max(pior,d);}
