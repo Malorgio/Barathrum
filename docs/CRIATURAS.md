@@ -31,13 +31,13 @@ Raros, um por território, nunca voltam. As dez fichas de base estão em [INIMIG
 | Anjo de Cinza | asas de fuligem compactada, queima por dentro | 2,8 m, asas de 6 m | cai do alto em lugar queimado; cinza sem fogo | varre (0,9; 24%), sufoca | água endurece e racha as asas | carvão que dura |
 | Filho da Boca | nasce pronto, sem olhos, pelo cadáver de bicho grande | 1,3 m | aparece no meio de outra luta; o morto se mexe | morde em par (0,5; 9%) | som alto o cega; fogo no cadáver o impede | unha |
 | Tecelã de Pele | aranha de oito braços de gente | 2,2 m de altura, 5 m de vão | entre árvores; peles esticadas que respiram | prende na rede (0,9), costura (1,2; 20%) | cortar o fio de apoio a derruba | pele curtida |
-| O Décimo Segundo | nunca inteiro: sombra, reflexo errado, passos a mais | não se mede | qualquer lugar, uma vez; conta de passos que não fecha | não luta; leva algo seu | parar de andar no décimo segundo passo: o dele sai sozinho e o entrega | o que ele devolver |
+| O Décimo Segundo | nunca inteiro: sombra, reflexo errado, passos a mais | não se mede | qualquer lugar, encontro raro, sem trama; conta de passos que não fecha | não luta; leva algo seu | parar de andar no décimo segundo passo: o dele sai sozinho e o entrega | o que ele devolver |
 
 ## Fauna corrupta
 
 | Criatura | Sinal de corrupção | Tamanho | Território e aviso | Ataque | Fraqueza legível | Deixa |
 |---|---|---|---|---|---|---|
-| Urso Faminto | focinho curto demais, segunda fileira de costelas aberta, olhos leitosos | 1,7 m no ombro, 3,2 m em pé | bosque; árvore fina partida | patada (0,8; 32%), abraço (1,1; 40%) | quase cego: some contra o vento, sem barulho | pele, garra, gordura |
+| Urso Faminto | pelo preto molhado, focinho curto demais, segunda fileira de costelas aberta, olhos leitosos, garras como foices | 1,7 m no ombro, 3,2 m em pé | bosque; árvore fina partida | patada (0,8; 32%), abraço (1,1; 40%) | quase cego: some contra o vento, sem barulho; perseguindo, quebra árvore fina | pele, garra, gordura |
 | Matilha Pestilenta (4 a 6) | costela por fora do couro, olhos que devolvem a luz do lampião | 0,85 m no ombro | estepe; uivo em coro com um fora do tom | cerca e morde em turno (0,5; 9%) | o desafinado conduz; sem ele, a matilha se perde | dente, pele ruim |
 | Javali atroz | presas crescidas para dentro da própria cara, placas de lama | 1,3 m no ombro | bosque e lavoura; cerca derrubada | carga reta (0,9; 34%) | não faz curva; presa crava em tronco | presa, banha |
 | Bocas de fogo (3 a 5) | mandíbula aberta até o peito, garganta em brasa | 0,95 m no ombro | ruína queimada; fumaça baixa | morde e queima (0,6; 12%) | água na garganta apaga; seca, ele morre de frio | brasa em osso |
@@ -64,7 +64,7 @@ Esqueleto desmonta com o golpe e remonta **uma vez**, em 6 s, se o crânio ficar
 
 ## Dragões
 
-Cinco no mundo inteiro, um de cada, com nome dado pelo povo. Não voltam. Natureza demoníaca, não animal nobre. **Chegada, 40 s antes do corpo:** o vento vira, as aves calam, a névoa abre em círculo, a sombra cobre o chão, o rugido chega primeiro. Quem vive ali corre para dentro.
+Cinco no mundo inteiro, um de cada, com nome dado pelo povo. Não voltam. Natureza demoníaca, não animal nobre. **Chegada, 40 s antes do corpo:** o vento vira, as aves calam, a névoa abre em círculo, a sombra cobre o chão, o rugido chega primeiro. Nenhum sino anuncia. Quem vive ali corre para dentro.
 
 | Cor | O pecado no corpo | Tamanho | Covil | O que sai da boca, e de onde | Fraqueza legível |
 |---|---|---|---|---|---|
@@ -81,9 +81,13 @@ O dragão que o jogo tem hoje é antigo e abaixo do piso; sai quando o primeiro 
 A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá vida ao mundo aberto e reaproveita mais.
 
 1. **Esqueletos** (quatro): feitos em 25/12 e ligados no jogo normal, no cemitério da estrada de Derradeira. Falta som próprio.
-2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha a 30 FPS.
+2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha. Feitos em 25/12: cinco na estepe da estrada de Derradeira, três na casa queimada da estrada de Aurelia. Falta som próprio.
 3. **Urso Faminto** e **Javali atroz.**
 4. **Afogado** e **Enforcado**, sobre corpos humanos que já existem; **mordida infecciosa** do Vazio.
 5. **Mãe do Charco**, a primeira dos lovecraftianos novos.
 6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
 7. As demais, uma a uma.
+8. **Memórias, Ecos e Remorso** (fantasmas), **Tormento** (cavalo em chamas, sobre o corpo do Cavalo) e os **drakes**.
+9. **Três paladinos** e **nove reis**. Lutam como chefes, com ficha e prévia em escala mostradas antes; vão para a `main` depois de passar nos testes. A regra não vale para os chefes de [CHEFES.md](CHEFES.md), que seguem com aprovação própria.
+
+Nada aqui abre missão, objetivo ou marcador no mapa: o bicho conta a história pelo corpo, pelo lugar e pelo que deixa.

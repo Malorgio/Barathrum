@@ -293,6 +293,7 @@ Peças do [MakeHuman Community](https://static.makehumancommunity.org/assets/ass
 - **Roupa**, do MakeHuman Community, com forma e tecido trocados: `viking_tunic` (Rehman Polanski), `wool_pants` (Margaret Toigo), `monk_robe_hood` e `monk_robe_hood_down` (Donitz), em CC0; `medieval_boots` (punkduck), em [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Armadura, armas, escudo e pintura são do Barathrum.
 - **Esqueletos** (25/12/2026): os mesmos ossos, túnica, capuz e botas, com os mesmos créditos. Placa, malha, armas, chapéu, corrente e cemitério são do Barathrum.
+- **Matilha Pestilenta e Bocas de fogo** (25/12/2026): escultura, superfícies, carniça e casa queimada são do Barathrum. As fotos de couro, pedra e viga são as já creditadas acima.
 
 ### Escudeiro e lanceiro (24/12/2026), prévia e jogo
 
