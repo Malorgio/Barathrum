@@ -42,7 +42,7 @@ if(V8.torreQ&&V8.carmesim){
     /* onde a arma alcança: [osso, raio, parte] */
     alvo(){const e=this.e,q=player.pos,y0=chao(this.x,this.z);if(this.alto>3){e.pos.set(this.x,0,this.z);if(H(q.x-this.x,q.z-this.z)<4)e.pos.y=9;this.parte='ar';return;}e.pos.y=0;let m=1e9,B=null;
       for(const[n,r,k]of PARTES){const w=this.pt(n);if(w.y-y0-r*RG>1.9)continue;const d=H(q.x-w.x,q.z-w.z)-r*RG;if(d<m){m=d;B=[w,r*RG,k];}}
-      if(!B){e.pos.set(this.x,0,this.z);this.parte='couro';return;}const[w,r,k]=B,dx=q.x-w.x,dz=q.z-w.z,d=H(dx,dz)||1,f=Math.min(r,d*.7);this.parte=k;e.pos.set(w.x+dx/d*f,0,w.z+dz/d*f);}
+      if(!B){e.pos.set(this.x,0,this.z);this.parte='couro';return;}let[w,r,k]=B;/* com o bote no chão, quem está ao lado da cabeça, e não na frente dela, alcança a garganta */if(k==='cabeca'&&this.clip==='morde'&&this.t>1.5&&this.t<2.6){const c=this.pt('cabeca');if(this.loc(q.x,q.z)[1]<this.loc(c.x,c.z)[1]+.25)k='garganta';}const dx=q.x-w.x,dz=q.z-w.z,d=H(dx,dz)||1,f=Math.min(r,d*.7);this.parte=k;e.pos.set(w.x+dx/d*f,0,w.z+dz/d*f);}
     /* só o que encosta no chão empurra: dá para passar por baixo dele */
     empurra(){if(player.zone!==Zn||this.alto>1.5)return;const p=player.pos,y0=chao(this.x,this.z);for(const[n,r]of SOLIDO){const w=this.pt(n);if(w.y-y0-r*RG>1.5)continue;const dx=p.x-w.x,dz=p.z-w.z,d=H(dx,dz),m=r*RG+.35;if(d<m&&d>.001){const k=(m-d)*.6;p.x+=dx/d*k;p.z+=dz/d*k;}}
       for(const o of P0.panos)if(o.vivo)for(const[n,r]of SOLIDO){const w=this.pt(n);if(w.y-y0<2.2&&H(o.x-w.x,o.z-w.z)<r*RG+1.0){P0.quebra(o);L.quebrou++;break;}}}
@@ -98,14 +98,14 @@ if(V8.torreQ&&V8.carmesim){
       if(this.modo==='bate'&&Math.floor(this.t/2.6)!==Math.floor(this.ta/2.6))this.som('asas',{v:.9,rate:.30,ref:26});return H(x-this.x,z-this.z);}
     voa(dt){const f=this.vf,p=player.pos;f.t+=dt;f.seg+=dt;this.e.state='chase';
       if(this.clip){this.golpe(this.clip,dt,this.longe/RG);if(this.clip&&this.t>=MOV[this.clip].dur-.02){this.est='luta';this.pit=this.roll=0;this.fimDe(this.clip);}return;}
-      const prox=(k,o={})=>{this.vf={...f,k,t:0,sopra:0,...o};};
-      if(f.k==='sobe'){/* ganha altura saindo para longe */if(!f.a){f.a=1;const a=Math.atan2(this.x-p.x,this.z-p.z)+.5;f.x=P0.X+Math.sin(a)*85;f.z=P0.Z+Math.cos(a)*85;}if(this.rumo(f.x,f.z,20*RG,16,dt)<22||f.t>11)prox('mira');return;}
-      if(f.k==='mira'){/* volta-se para quem está no chão */const q=this.rumo(p.x,p.z,15*RG,17,dt,42);if(Math.abs(this.para(p.x,p.z))<.10&&q>52||f.t>12)prox('passa',{sopra:1,yaw:this.yaw,j:0});else if(q<46&&Math.abs(this.para(p.x,p.z))<.3)prox('longe');return;}
-      if(f.k==='longe'){const a=this.yaw;if(!f.b){f.b=1;f.x=this.x+Math.sin(a)*70;f.z=this.z+Math.cos(a)*70;}if(this.rumo(f.x,f.z,17*RG,17,dt)<14||f.t>6)prox('mira');return;}
-      if(f.k==='passa'){/* linha reta: a bolsa enche em 1,7 s; depois o jato risca o chão. Sair da linha basta */const a=this.yaw;if(f.t<1.0)this.gira(this.yaw+this.para(p.x,p.z),14,dt);this.rumo(this.x+Math.sin(a)*50,this.z+Math.cos(a)*50,13*RG,18,dt,1);this.bolsa=f.t<1.7?ss(.1,1.6,f.t):Math.max(.05,1-(f.t-1.7)/2.7);if(!f.g){f.g=1;this.ruge(.9,1.25,'ele enche a garganta no ar');V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+      const prox=(k,o={})=>{this.vf={...f,k,t:0,sopra:0,g:0,j:0,...o};};
+      if(f.k==='sobe'){/* ganha altura saindo para longe */if(!f.a){f.a=1;const a=Math.atan2(this.x-p.x,this.z-p.z)+.5;f.x=p.x+Math.sin(a)*95;f.z=p.z+Math.cos(a)*95;}if(this.rumo(f.x,f.z,20*RG,16,dt)<22||f.t>11)prox('mira');return;}
+      if(f.k==='mira'){/* volta-se para quem está no chão */const q=this.rumo(p.x,p.z,15*RG,17,dt,50),A=Math.abs(this.para(p.x,p.z));/* só enche a bolsa alinhado e na distância em que o jato passa por cima de quem mira */if(A<.12&&q>50&&q<74||(f.ten||0)>2&&f.t>5){f.ten=0;prox('passa',{sopra:1,yaw:this.yaw,j:0});}else if(f.t>16||q<50&&A<.5)prox('longe',{ten:(f.ten||0)+1,b:0});return;}
+      if(f.k==='longe'){const a=this.yaw;if(!f.b){f.b=1;f.x=this.x+Math.sin(a)*90;f.z=this.z+Math.cos(a)*90;}if(this.rumo(f.x,f.z,17*RG,17,dt)<14||f.t>8)prox('mira');return;}
+      if(f.k==='passa'){/* linha reta: a bolsa enche em 1,7 s; depois o jato risca o chão. Sair da linha basta */const a=this.yaw;if(f.t<1.0)this.gira(this.yaw+this.para(p.x,p.z),28,dt);this.rumo(this.x+Math.sin(a)*50,this.z+Math.cos(a)*50,13*RG,18,dt,1);this.bolsa=f.t<1.7?ss(.1,1.6,f.t):Math.max(.05,1-(f.t-1.7)/2.7);if(!f.g){f.g=1;this.ruge(.9,1.25,'ele enche a garganta no ar');V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
         if(!f.j&&f.t>1.7){f.j=1;this.som('fornalha',{v:1,rate:.6,ref:26,prio:3});}this.jato=f.t>1.7&&f.t<4.4?1:0;
         if(L.corte>=CORTE&&f.t>1.5&&f.t<1.9){this.fura();return;}
-        if(f.t>4.9){this.jato=0;f.pas++;L.passou++;if(f.pas<f.n)prox('longe');else prox('pousa');}return;}
+        if(f.t>4.9){this.jato=0;f.pas++;L.passou++;if(f.pas<f.n)prox('longe',{b:0,ten:0});else prox('pousa');}return;}
       if(f.k==='foge'){if(this.rumo(f.x,f.z,70*RG,22,dt,26)<30||f.t>26){L.depois=gameDay+(dayCycle.hour||0)/24+.6;this.zera();}return;}
       /* pousa: chega de longe, de frente para quem o espera, e desce a 15 m dele */
       if(!f.p){const a=Math.atan2(P0.X-p.x,P0.Z-p.z),far=H(P0.X-p.x,P0.Z-p.z);let x=p.x+Math.sin(a)*17,z=p.z+Math.cos(a)*17;if(far<6||far>40){const g=Math.atan2(this.x-P0.X,this.z-P0.Z);x=P0.X+Math.sin(g)*(far>40?0:9);z=P0.Z+Math.cos(g)*(far>40?0:9);}const r=H(x-P0.X,z-P0.Z);if(r>18){x=P0.X+(x-P0.X)*18/r;z=P0.Z+(z-P0.Z)*18/r;}
@@ -159,7 +159,7 @@ if(V8.torreQ&&V8.carmesim){
   const agora=()=>gameDay+(dayCycle.hour||0)/24;
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
   function tique(dt){const d=player.zone!==Zn?1e9:H(player.pos.x-P0.X,player.pos.z-P0.Z);if(!fase){if(d<260)monta();return;}if(!L.ok)return;raiz.visible=d<420;if(d>=420){if(!fora){fora=1;D.zera();vento=abre=0;poças.length=0;fogo.limpa();}return;}fora=0;if(dt<=0)return;dt=Math.min(dt,.05);sombra.visible=false;escuro=Math.max(0,escuro-dt*1.6);L.lamina=Math.max(0,L.lamina-dt);
-    const u=fogo.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.14,1,dayCycle.daylight);u.uE.value=1.25/Math.max(.6,renderer.toneMappingExposure);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);
+    const u=fogo.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.14,1,dayCycle.daylight);u.uE.value=.62/Math.max(.6,renderer.toneMappingExposure);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);
     if(D.est==='ausente'){vento=Math.max(0,vento-dt*.2);abre=Math.max(0,abre-dt*.2);/* fica quem quer: quatro segundos no terreiro */if(!L.fim&&agora()>=L.depois&&!player.dead&&d<30){if((D.esp+=dt)>4)D.sinal();}else D.esp=0;}
     else if(D.est==='chegada'){if(d>150){D.zera();}else D.chega(dt);}
     else{vento=mix(vento,.55,dt*.3);abre=mix(abre,.75,dt*.3);}

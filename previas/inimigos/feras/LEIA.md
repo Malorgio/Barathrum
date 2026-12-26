@@ -27,3 +27,5 @@ Triângulos: 231 e 201 mil na prévia; no jogo, 36 e 31 mil perto, cerca de 4 mi
 FPS no jogo (25/12, 1280x720, bicho na tela e escondido): urso de dia 39 a 40 e 40 a 41; urso à noite 32 a 50 e 36 a 39; javali de dia 34 a 47 e 34 a 53. O maior tranco foi de 100 ms. Quem pesa é o bosque. Fotos: `../fotos/fera-jogo-urso.jpg` e `fera-jogo-javali.jpg`.
 
 Sons: rosnado, porco, guincho, galho e queda que o jogo já tinha, com outro tom. Falta gravação própria.
+
+**Urso pardo comum** (26/12): terceiro tipo, `pardo`, com o mesmo esqueleto e os mesmos movimentos, sem a fome. `montar.html?t=pardo`, `assar.html?t=pardo`, `python3 ferramentas/feras.py`. No jogo entra por `src/v8/88yu2-urso-pardo.js`, no lugar do corpo de `45-bichos.js`.
