@@ -88,7 +88,7 @@ progressao:{
   addEventListener('resize',()=>{if(specialOpen)desenha();});
 
   /* ================= FOGUEIRA AZUL ================= */
-  const AZ=[{x:-4095.9,z:387.7,em:'Vila do Nevoeiro'},{x:16,z:141.1,em:'Aldermere'},{x:-302.9,z:2117.1,em:'Salmoura'},{x:-6955.4,z:310.1,em:'Derradeira'},{x:-4147,z:-2720.6,em:'Ferrugal'},{x:4376.3,z:-2667.2,em:'Aurelia'},{x:1721.8,z:-3123.7,em:'Hrafnvik'},{x:4594.6,z:2540.1,em:'Ukhumar'}],NOMEF='a fogueira azul',grupos=[];
+  const AZ=[{x:-4095.9,z:387.7,em:'Vila do Nevoeiro'},{x:120.8,z:-101.9,em:'Aldermere'},{x:-293.9,z:2117.1,em:'Salmoura'},{x:-6951.3,z:318.1,em:'Derradeira'},{x:-4138,z:-2720.6,em:'Ferrugal'},{x:4380.6,z:-2662.6,em:'Aurelia'},{x:1712.9,z:-3125.1,em:'Hrafnvik'},{x:4603.6,z:2540.1,em:'Ukhumar'}],NOMEF='a fogueira azul',grupos=[];
   const FM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:V8.uTime,g:{value:1}},vertexShader:`attribute vec4 o;varying vec2 u;varying float s,q;void main(){u=uv;s=o.w;q=o.z;vec4 m=viewMatrix*modelMatrix*vec4(o.x,o.y,0.,1.);vec3 up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;float h=q>.5?5.5:o.w;m.xyz+=vec3(1.,0.,0.)*position.x*h*(q>.5?1.:.95)+up*(position.y+(q>.5?0.:.5))*h*(q>.5?1.:1.5);gl_Position=projectionMatrix*m;}`,
    fragmentShader:`varying vec2 u;varying float s,q;uniform float t,g;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){if(q>.5){float r=length(u-.5)*2.,a=pow(max(0.,1.-r),2.4)*(.30+.05*sin(t*2.3));gl_FragColor=vec4(vec3(.10,.30,.95)*a*g,a);}else{
