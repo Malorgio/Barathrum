@@ -285,7 +285,7 @@ class V8Geo{
   const pineT=card(g=>{g.lineCap='round';g.strokeStyle='#3a2c20';g.lineWidth=5;g.beginPath();g.moveTo(128,250);g.quadraticCurveTo(122,120,128,12);g.stroke();
     for(let i=0;i<64;i++){const y=246-i*3.7,w=(96-i*1.22)*(0.72+rr()*0.4);for(const s of[-1,1]){
       g.strokeStyle='#33271c';g.lineWidth=1.8;const ex=128+s*w,ey=y-w*0.34;g.beginPath();g.moveTo(128,y);g.lineTo(ex,ey);g.stroke();
-      for(let k=0;k<13;k++){const q=k/12,px=128+s*w*q,py=y-w*0.34*q;const v=52+rr()*42|0;g.strokeStyle=`rgb(${v*0.95|0},${v+20|0},${v*0.82|0})`;g.lineWidth=2.1;
+      for(let k=0;k<13;k++){const q=k/12,px=128+s*w*q,py=y-w*0.34*q;const v=52+rr()*42|0;g.strokeStyle=`rgb(${v*0.93|0},${v+9|0},${v*0.80|0})`;g.lineWidth=2.1;
         g.beginPath();g.moveTo(px,py);g.lineTo(px+s*(5+rr()*8),py-9-rr()*9);g.stroke();g.beginPath();g.moveTo(px,py);g.lineTo(px+s*(6+rr()*9),py+5+rr()*7);g.stroke();}}}});
   const leafT=card(g=>{for(let i=0;i<230;i++){const a=rr()*6.28,d=Math.sqrt(rr())*112,x=128+Math.cos(a)*d,y=128+Math.sin(a)*d,v=58+rr()*60|0;
     g.save();g.translate(x,y);g.rotate(rr()*6.28);g.fillStyle=`rgb(${v},${v*0.83|0},${v*0.52|0})`;g.beginPath();g.ellipse(0,0,8+rr()*7,3.5+rr()*3,0,0,7);g.fill();g.restore();}
