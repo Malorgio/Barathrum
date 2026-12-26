@@ -93,6 +93,20 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [x] **Ar de cada terra** (Felipe, 26/12): gelo, areia, cinza, brejo, mata e campo com cor, poeira e luz próprias (`12-ar.js`, `V8.terras`); `?ar=antes` mostra o antigo
 - [x] **Lago de Salmoura** (Felipe, 26/12): o fundo empurrava o jogador quase um metro por quadro. Agora ele nada ali, como no mar (`noLago` em `16j-ilha.js`); parado em quatro pontos, 0 m de deslize (`ferramentas/foto/nuvem/desliza.json`)
 - [x] **Escudo e espada soltos do corpo** (26/12): no quadro sem sombra o three reaproveitava o esqueleto do quadro anterior; corrigido em `50-andar.js`, vale para todos os corpos
+- [ ] **Bugs das 20 fotos de Felipe** (26/12; fotos no repositório privado, `bugs-26-12`). Marcado só o que foi visto certo em foto depois da correção:
+  - [ ] Vultos de cone na névoa: os 27 saíram do `game-source.html`
+  - [ ] Ogro de bolas e Rei Afogado com o mesmo corpo: fora das zonas até haver corpo com ficha e prévia (Inimigos)
+  - [ ] Urso em pé sem focinho e carcaça pela metade (Inimigos, `45-bichos.js`)
+  - [ ] Carcaça oferecendo Persuadir e Intimidar: só gente viva por perto oferece
+  - [ ] "Pedido de…" ainda na tela: some no sandbox (`89zr`)
+  - [ ] Títulos de zona velha dentro de Aldermere e da catedral
+  - [ ] Ruínas, rochas e árvores da vila velha dentro da cidade e da catedral (`AL.limpa` em `89zh`)
+  - [ ] Pedra na mão gigante com textura de muro; rochedo de quina e sem corpo
+  - [ ] Paredão de longe repetindo como telha
+  - [ ] Poça cinza, saco branco, vitral azul liso, vãos pretos no alto da catedral
+  - [ ] Menir riscado em zigue-zague; manto de Ymra, que devia ser verde
+  - [ ] Caixas pretas nas ruas, portas da catedral sem textura, árvore de casca laranja, "Encher de água" longe da margem
+- [ ] **Textura do horizonte chegando atrasada** (Felipe, 26/12): a tela de carga não esperava as fotos das serras, as do chão da ilha nem a malha distante. Agora espera (`89zl`, `89x`, `84f`, `89k`); falta ver no jogo
 - [ ] Gravações novas de arma (corte no ar, lâmina contra lâmina, flecha), com o sim dele para baixar: hoje o ar da arma é batida de asa
 
 ### E. Playtest
