@@ -21,7 +21,8 @@
   const U=V8.chaoU={ar:{value:ar},mk:{value:mk},mq:{value:mq},gn,neveK:{value:1}};
   const im=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});
   const pronto=Promise.all(Array.from({length:NC*2},(_,k)=>im(ILHA_TEX['chao'+(k%NC)+(k<NC?'-c':'-n')]))).then(L=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
-    L.forEach((q,k)=>{g.drawImage(q,0,0,S,S);const d=g.getImageData(0,0,S,S).data;D.set(d,k*S*S*4);if(k<NC){const m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let e=0;e<3;e++)m[e]+=(d[i+e]/255)**2;gn.value[k].set(...m.map(v=>S*S/v));}});ar.needsUpdate=true;});
+    L.forEach((q,k)=>{g.drawImage(q,0,0,S,S);const d=g.getImageData(0,0,S,S).data;D.set(d,k*S*S*4);if(k<NC){const m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let e=0;e<3;e++)m[e]+=(d[i+e]/255)**2;gn.value[k].set(...m.map(v=>S*S/v));}});ar.needsUpdate=true;U.ok=1;}).catch(e=>{console.error('Chão da ilha',e);U.ok=1;});
+  (V8.obras=V8.obras||[]).push({perto:()=>true,monta:()=>{},pronta:()=>!!U.ok});
   /* ---- a função de cor, igual nos dois materiais ---- */
   const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR;
     vec3 ilT(int k,vec2 u,vec2 a,vec2 b){vec3 c=textureGrad(ar,vec3(u,float(k)),a,b).rgb;return min(c*c*gn[k],vec3(3.));}

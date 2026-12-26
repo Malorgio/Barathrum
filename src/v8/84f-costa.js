@@ -23,6 +23,7 @@
    const plano=(x,z)=>{ox=x;oz=z;const R=2060+TL*.7;for(const[k,q]of QL)if(hyp(q.x-x,q.z-z)>R+500){if(q.m){LG.remove(q.m);q.m.geometry.dispose();}QL.delete(k);}
      fila=[];for(let b=Math.floor((z-R)/TL);b<=Math.floor((z+R)/TL);b++)for(let a=Math.floor((x-R)/TL);a<=Math.floor((x+R)/TL);a++){const cx=(a+.5)*TL,cz=(b+.5)*TL,d=hyp(cx-x,cz-z),k=a+','+b;if(d>R||QL.has(k)||I.costa(cx,cz)<-560&&!I.ILH.some(o=>hyp(o.x-cx,o.z-cz)<o.r+420))continue;fila.push([d,a,b,k,cx,cz]);}fila.sort((p,q)=>p[0]-q[0]);};
    /* ms = quanto pode gastar neste quadro */
+   V8.faltaLonge=()=>fila.length+(ger?1:0);
    V8.andaLonge=(x,z,ms)=>{mat.color.setScalar(1-.62*ss(.35,.85,dayCycle.darkness||0));/* de noite o morro de longe não brilha mais que o chão */if(hyp(x-ox,z-oz)>160)plano(x,z);/* quem chega de repente: o que está a menos de 800 m não espera */if(fila[0]&&fila[0][0]<800)ms=Math.max(ms,12);const t=performance.now();while(performance.now()-t<ms){if(!ger){const f=fila.shift();if(!f)return true;const q={x:f[4],z:f[5],m:null};QL.set(f[3],q);ger={g:faz(f[1],f[2]),q,k:f[3]};}
        const r=ger.g.next();if(r.done){if(r.value&&QL.get(ger.k)===ger.q){ger.q.m=r.value;LG.add(r.value);}ger=null;}}return false;};}
   /* ================= A ONDA: a mesma conta no shader e aqui, para o corpo boiar nela ================= */
