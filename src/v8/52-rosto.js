@@ -24,6 +24,9 @@
     /* a dois passos, malha cheia: rosto, mãos e cabelo sem redução; longe, ela é desfeita */
     if(!k.spec8.hum)return;const C=!L&&(d<(b.geometry===k.gC?7:5.8)||V8.cheiaMax&&d<(k.gC?13:12)&&(b.geometry===k.gC||cheios<V8.cheiaMax));if(C&&!k.gC){if(leT>0)return;leT=26;/* um corpo por vez, com folga: entrar na praça não junta trancos */nC++;const t0=performance.now();k.gC=V8.buildBody(k.m8,{...k.spec8,lo:0,cheia:1});V8.cheiaMs=performance.now()-t0;}
     if(!L){const g=C?k.gC:k.gF;if(b.geometry!==g){if(C)cheios++;b.geometry=g;}}if(k.gC&&(d>90||d>20&&nC>14)){k.gC.dispose();k.gC=null;nC--;}/* quem já foi visto de perto fica pronto: voltar a ele não custa outro tranco */};
+  /* atrás da tela de carga: o corpo de quem está perto da chegada já nasce nas versões que vai usar. São uns 55 ms por pessoa, que caíam em quem já estava andando */
+  V8.corposPerto=async(x,z,vez)=>{const L=[];for(const k of V8.bodies){if(k===P||!k.gF||!k.body||!k.spec8||k.spec8.player||!k.g.parent)continue;const d=Math.hypot(k.g.position.x-x,k.g.position.z-z);if(d<95)L.push([d,k]);}
+    L.sort((a,b)=>a[0]-b[0]);let n=0,c=0;for(const[d,k]of L.slice(0,40)){if(!k.gL){await vez();k.gL=V8.buildBody(k.m8,{...k.spec8,lo:2});n++;}if(k.spec8.hum&&!k.gC&&d<13&&c<V8.cheiaMax){await vez();k.gC=V8.buildBody(k.m8,{...k.spec8,lo:0,cheia:1});c++;}}return[n,c];};
   const _p=V8.poseAll;V8.poseAll=function(dt){_p(dt);if(!(dt>0))return;cheios=nC=0;for(const v of villagers)if(v.k&&v.k.gC){nC++;if(v.k.body.geometry===v.k.gC)cheios++;}const D=Math.min(dt,.05);ownT-=D;leT--;
     if(!own||ownT<=0){ownT=1;own=new Map();for(const e of enemies)if(e.k)own.set(e.k,[e,1]);for(const v of villagers)own.set(v.k,[v,0]);}
     const px=player.pos.x,pz=player.pos.z,w=player.weapon,arm=WEAPONS[w],sw=P.sword&&P.sword.visible!==false;

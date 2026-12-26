@@ -498,6 +498,7 @@
       dress:fem&&!o.dwarf,apron:/Taverneiro|Feirante|Ferreiro/.test(n)||o.apron||r()<0.28,vest:!fem&&r()<0.5,rolled:!fem&&r()<0.45,shawl:fem&&r()<0.6,hood:!!o.hood,cloak:!!o.cloak||(!o.named&&r()<0.18),
       hairLen:fem?0.10+r()*0.16:r()*0.10,bun:fem&&r()<0.6,kid:v.isKid||v.menino};
     if(/Ferreiro|Forj/.test(n)){sp.apronC=C_.couro;sp.girth=1.18;sp.wide=1.1;}
+    if(o.tool==='martelo'&&o.apron&&!o.dwarf){sp.girth=1.16;sp.wide=1.08;}
     if(o.dwarf){sp.beard=0.30;sp.braids=1;sp.cap=1;sp.girth=1.12;sp.hairLen=0.06;sp.vest=1;sp.vestS=S_.pelo;}
     else if(!fem&&!sp.kid){if(o.beard)sp.beard=0.20;else if(r()<0.6)sp.beard=0.02+r()*r()*0.14;if(old>0.5&&r()<0.5)sp.bald=1;}
     if(o.beardColor)sp.beardHex=o.beardColor;if(o.hair)sp.hairHex=o.hair;
