@@ -132,6 +132,7 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 - [ ] Câmera na chegada a Ferrugal e Derradeira; controle de verdade
 
 ### F. Cidades e ilha
+- [ ] **Aldermere do rio** (`introducao/previa`, só com `?aldermere=rio`): cidade nova em pé; colisão, portas, câmera e estradas conferidas em 26/12. Falta FPS na tomada para entrar no jogo ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md))
 - [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
 - [ ] Interiores e noite de Ukhumar: **seis casas de pátio no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: **no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/derradeira/fase4/quarto/LEIA.md))
 - [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha

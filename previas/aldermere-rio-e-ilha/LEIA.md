@@ -15,3 +15,13 @@ No jogo, enquanto cresce, só abre com `?aldermere=rio`.
 | A cidade em pé | `src/v8/89zh3-aldermere-cidade.js` |
 | Igreja e materiais | a obra de `src/v8/89zh-aldermere.js`, girada para a porta olhar a oeste |
 | Moradores e casas que abrem | `V8.muda(x,z)`, em `aldermere-rio-relevo.js` |
+
+## Conferido em 26/12, com a main do dia junta
+
+- **Colisão:** 431 casas sólidas, 6 pontes nos dois sentidos, 106 trechos de cais, 285 de 287 trechos de rua. Os dois que faltam começam encostados no muro.
+- **Estradas:** as cinco, 700 m cada, sem prender e sem água no caminho. **Câmera:** 236 posições de rua, nenhuma dentro de casa ou do chão.
+- **Portas:** abrem as mesmas casas do jogo atual. A da caravana e as sem nome são fechadas também lá.
+- **Relevo:** o rio nasce no vale do nordeste, longe da estrada de Ukhumar. `V8.rebaixo(x,z)` diz quanto o rio baixou o chão; a serra de longe e a borda de campo (`campo`, em 89zh3) usam isso para não ficarem soltas no ar.
+- **Desenho:** as casas são escolhidas em `scene.onBeforeRender`, com a câmera final.
+
+**Falta:** FPS com o Mac na tomada e nenhum outro Barathrum aberto. A última medida, antes de juntar as quadras, deu na Praça da Feira 45,5 ms por quadro, para um teto de 33. O gargalo é o processador, não a placa de vídeo. Até caber, a cidade não entra no jogo normal.
