@@ -121,11 +121,12 @@
     if(L>0.0001&&want>L)m.color.multiplyScalar(want/L);
     return true;};
   let pend=true;
-  V8.sweep=function(){let ok=true;scene.traverse(o=>{
+  const varreUm=o=>{let ok=true;
       if(o.isPointLight&&!o.userData.pool)regLight(o);
-      if(!o.isMesh||!o.material)return;
+      if(!o.isMesh||!o.material)return ok;
       if(Array.isArray(o.material)){for(const m of o.material)ok=V8.fixAlbedo(m)&&ok;}
-      else ok=V8.fixAlbedo(o.material)&&ok;});pend=!ok;return ok;};
+      else ok=V8.fixAlbedo(o.material)&&ok;return ok;};
+  V8.sweep=function(){let ok=true;scene.traverse(o=>{ok=varreUm(o)&&ok;});pend=!ok;return ok;};
 
   /* ---- luz local: seis luzes fixas servem todas as fontes do mundo ----
      Antes, a quantidade de PointLight visíveis mudava ao andar e o three.js
@@ -259,7 +260,10 @@
   if(celestialLight.shadow){celestialLight.shadow.normalBias=0.04;celestialLight.shadow.radius=2.2;}
   /* sombra do sol em quadros alternados: metade do custo, atraso de 1 quadro */
   let sf_=0;renderer.shadowMap.autoUpdate=false;V8.tickShadow=()=>{renderer.shadowMap.needsUpdate=player.zone==='vila'&&(sf_^=1)===1;};
-  let sw=0;V8.tickSweep=dt=>{sw-=dt;if(sw<=0){sw=pend?0.5:4;V8.sweep();}};
+  /* a ronda pelo mundo inteiro num quadro só dava um tranco a cada 4 s: agora são 600 peças por quadro */
+  let sw=0,ronda=null,rOk=true;V8.tickSweep=dt=>{if(!ronda){sw-=dt;if(sw>0)return;ronda=[scene];rOk=true;}
+    for(let n=600;n&&ronda.length;n--){const o=ronda.pop();if(!varreUm(o))rOk=false;for(const c of o.children)ronda.push(c);}
+    if(!ronda.length){ronda=null;pend=!rOk;sw=pend?0.5:4;}};
 
   /* ---- película: filtro CSS do canvas, vinheta tripla e grão fora ---- */
   const st=document.createElement('style');st.textContent=`

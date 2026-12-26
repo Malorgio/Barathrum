@@ -1,5 +1,7 @@
 # Todas as fases que faltam
 
+**25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
+
 Atualizado em 23/12/2026, 23h10. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
 
 **Como ler o estado**

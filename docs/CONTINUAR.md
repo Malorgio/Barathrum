@@ -38,6 +38,69 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
 
+## Lista de trabalho decidida por Felipe (25/12, 21h30; ideias novas somadas às 21h45): vale mais que as filas antigas
+
+**Direção definitiva: não haverá missões.** Barathrum é um sandbox de sobrevivência e soulslike. Só o começo do afogado ensina; depois o mapa está aberto. A história é implícita: item a item, cidade por cidade, encontro por encontro. Nada de missão principal ou secundária, objetivo narrado, marcador de tarefa ou recompensa por cumprir ordem. O pedido inteiro e as imagens estão no repositório privado (`PEDIDO-25-12-UNICO-EXIGENCIAS.md` e `PEDIDO-25-12-ULTIMAS-IDEIAS-SANDBOX.md`).
+
+Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e fluidez".
+
+**Fora da lista, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); recriação total de personagens e sistema. **Missões e main quest: fora para sempre.** Onde os documentos ainda os citam como fila ou porcentagem, esta linha vale mais.
+
+### A. Gráfico e fluidez (conversa principal)
+
+- [x] **Escala dos inimigos**: feita e na `main` (`540da25`, 25/12). Régua única de 1,15; Gundar só medido (6,47 m).
+- [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30
+  - **Primeira medida válida (25/12, 21h50, M1 na tomada, janela 1440×900, versão `cd837ca`, com outras conversas trabalhando no Mac).** Mediana em ms por quadro: gelo 31,1; capim 22,3; mata 20,6; cinza 22,6; areia 26,1; brejo 17,7; Santa Caução 21,0; noite 22,2; **Aldermere 34,8**; Aurelia 22,4; Ukhumar 23,0; Derradeira 19,9; **Salmoura (cais) 36,4**; Ferrugal 21,6; Hrafnvik 27,8; Nevoeiro 18,5.
+  - **Esses números são com a imagem reduzida.** O jogo baixa a resolução sozinho para segurar o ritmo e estava em 0,67 a 0,83 do normal (cerca de 960×600). Aliviar serve também para a imagem voltar a 1600×1000.
+  - Pior travada ao entrar, três cidades alternadas no M1, duas rodadas cada (25/12): sem fatias Salmoura 1,8 e 0,9 s, Ukhumar 0,5 e 0,7 s, Hrafnvik 0,2 e 0,2 s; com fatias de 7 ms Salmoura 3,2 e 3,0 s, Ukhumar 0,9 e 0,6 s, Hrafnvik 0,4 e 0,3 s. **As fatias saíram.** A versão com fatias também tinha as serras novas. Quase tudo acontece com a tela de carregamento aberta (`ferramentas/foto/fps/travadas-3.json`).
+  - Corte do que está atrás da câmera (contagem na nuvem, média de quatro vistas): Hrafnvik 3,31 → 2,67 milhões de triângulos; Salmoura (cais) 2,43 → 2,17. Nada some ao girar. **No M1 empatou:** câmera girando, duas rodadas alternadas, mediana em ms, `main` × versão nova: gelo 30,0 e 40,3 × 30,1 e 37,1; Hrafnvik 28,6 e 32,3 × 30,3 e 28,5, imagem em 0,67 a 0,71. Triângulo não é o que segura o ritmo ali. Com as serras antigas, Hrafnvik deu 31,3 e 28,3: as serras novas não são a causa. No gelo os piores 5% ficam em 76 a 108 ms: é o próximo alvo (`ferramentas/foto/fps/foco-2.json`).
+  - Contagem de desenho por peça: `ferramentas/foto/nuvem/peso-a.json` e `peso-b.json`. O passe de profundidade de Salmoura e Hrafnvik fica: já foi medido e ajuda.
+- [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
+- [x] Noite, neve, chão e pedras (25/12, na `main`)
+- [x] Câmera: passa por cima da pedra do campo, para no toldo das barracas (`nuvem/ald.json`, `nuvem/solido.json`)
+- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, oeste e sul; o ponto do noroeste era campo aberto, falta provar lá
+- [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
+
+### B. Inimigos (conversa Inimigos)
+- [ ] Matilha Pestilenta, Bocas de fogo e cova que acorda esqueleto (em teste)
+- [ ] Urso Faminto e Javali atroz; depois pantera, aves, bestas abissais e andarilho
+- [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
+- [ ] Os outros onze lovecraftianos. O Décimo Segundo é encontro raro, sem trama
+- [ ] Cinco dragões. A chegada não usa mais sino
+- [ ] Os doze chefes antigos de `CHEFES.md`, cada um com prévia e o sim dele
+
+### C. Ideias novas de 25/12 (cada uma exige prova jogável)
+
+**Paladinos e nove reis podem ir à `main` depois dos testes, sem o sim para cada um** (Felipe, 25/12: "Pode levar todos"). Prévia e ficha continuam sendo feitas e mostradas. Os doze chefes antigos de `CHEFES.md` e a aprovação de Gundar seguem dependendo dele.
+
+- [ ] **Jura de vingança e os três paladinos:** Arthuria, o da Espada; Volfensang, o do Mangual; Eclesias, o Arqueiro. Matar aldeão ou inocente chama um deles: atravessa regiões, avisa por luz e som, luta como chefe, não negocia. Para com penitência, morte do jogador ou jura cumprida; matar de novo chama um mais forte. O que eles são nunca se explica em texto
+- [ ] **Tirar do jogo a regra de prisão** por matar inocente (depende da jura)
+- [ ] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam
+- [ ] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento
+- [ ] **Nove reis e seus mausoléus:** manto, coroa e drake. Chefe raro; deixa drake, arma, armadura e manto com história. Inspiração, nunca cópia
+- [ ] **Drake de voo como montaria:** rara, com custo de sobrevivência e medo nas cidades
+- [ ] **Maldições:** o Penitente (morto-vivo) ou o Aceso (demônio), nunca os dois. Estágios mudam corpo e mundo; a cura custa nível, item único e penitência
+
+### D. Sandbox e sistemas
+- [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
+- [x] Lume como moeda única (25/12): conta, preços, falas, saque e cartaz; save novo e antigo voltam certos (`ferramentas/foto/nuvem/lume.json`). Ficam só os itens de coleção de prata
+- [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
+- [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
+- [ ] Natação, mergulho e fôlego
+- [ ] Sons gravados, com o sim dele
+
+### E. Playtest
+- [ ] Os defeitos do playtest conferidos no app instalado
+- [ ] Câmera na chegada a Ferrugal e Derradeira; escudo solto do corpo; controle de verdade
+
+### F. Cidades e ilha
+- [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
+- [ ] Interiores e noite de Ukhumar; quarto da estalagem de Derradeira
+- [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
+- [ ] Arredores de Aldermere, Ferrugal e Salmoura no jogo; de Derradeira e Hrafnvik em prévia
+- [ ] Europa esquecida: gente nos dez lugares e prévia dos outros 33
+- [ ] Gente nas terras novas; lugar para a obra do navio; masmorras
+
 ## Direção nova de Felipe (25/12, 16h20): vale mais do que a ordem antiga abaixo
 
 Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções do playtest; cidades só como inspiração; sandbox sem história por enquanto; inimigos.** O texto completo está no repositório privado, com Felipe.
@@ -93,7 +156,7 @@ Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata 
 - **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
 - **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
 
-**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, fim da sessão).
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h16, versão `a609239` da `main`; saves intactos).
 
 ## Como começar
 

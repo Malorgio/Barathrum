@@ -5,7 +5,7 @@ diversos:{
   const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,FD=V8.FICHAS_DIV,R=Math.random,hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
   if(!IT||!CO||!FD||!V8.coisas.de){console.warn('diversos sem mochila ou sem desenho');break diversos;}
   /* as duas que não pedem missão: ficam aqui porque a lista gerada as deixa de fora */
-  FD.push(['prataFalsa','Prata falsa',.005,1,'receptador','Mercadoria'],['chaveFerro','Chave de ferro',.35,2,'ninguém','Chaves']);
+  FD.push(['prataFalsa','Lume falso',.005,1,'receptador','Mercadoria'],['chaveFerro','Chave de ferro',.35,2,'ninguém','Chaves']);
   const E=V8.diversos={incenso:0,reza:-9,pente:-9,vela:-9},D={},conta=k=>player.kit['div_'+k]||0,gasta=k=>V8.tiraItem({k:'k:div_'+k,est:''},1),frase=n=>((CO.LV[n]||{}).d||'').split(' · ').slice(1).join(' · ');
   const vez=(q,diz)=>{if(Math.floor(E[q])===Math.floor(hoje())){fe(diz);return false;}E[q]=hoje();return true;};
   /* ---- papéis ---- */
@@ -26,7 +26,7 @@ diversos:{
   const FECHA=V8.bancaFechada={};
   USO.prataFalsa=['Passar adiante',1,()=>{let v=null,m=3.4;for(const q of villagers){if(q.dead||q.dentro||q.isKid||q.menino||q.hostile||!q.named||(q.zone||'vila')!==player.zone)continue;const d=Math.hypot(q.pos.x-player.pos.x,q.pos.z-player.pos.z);if(d<m){m=d;v=q;}}
     if(!v)return fe('Falta alguém com pressa.');gasta('prataFalsa');if(R()<.75){player.coins+=4;return fe('Passou. O troco é de verdade. +4 Lume.');}
-    const sv=((V8.GENTE||{})[v.p]||{}).s||'',id=sv.startsWith('loja:')&&LO&&LO[sv.slice(5)]?sv.slice(5):null;if(id)FECHA[id]=hoje()+3;if(v.p&&V8.lembra)V8.lembra(v.p,'me passou prata falsa',-3);addKarma(-2);fe('Soou surda na mesa. '+(id?'A banca fecha para você.':'A conversa acabou.'));},'Vale quatro cobres para quem não escuta o som. Descoberta, fecha a loja por três dias.'];
+    const sv=((V8.GENTE||{})[v.p]||{}).s||'',id=sv.startsWith('loja:')&&LO&&LO[sv.slice(5)]?sv.slice(5):null;if(id)FECHA[id]=hoje()+3;if(v.p&&V8.lembra)V8.lembra(v.p,'me passou Lume falso',-3);addKarma(-2);fe('Soou surda na mesa. '+(id?'A banca fecha para você.':'A conversa acabou.'));},'Vale quatro Lume para quem não escuta o som. Descoberta, fecha a loja por três dias.'];
   const PASSA={chaveFerro:'Abre de noite uma porta de casa, sem barulho. Uma vez: depois trocam a fechadura.',gazuas:'Ajuda a arrombar porta à noite.',balancaMercado:'Com os pesos, ninguém te engana: compra-se e vende-se um pouco melhor.',pesosChumbo:'Sem a balança, não servem para nada.',anzolLinha:'Peixe raro morde um pouco mais.'};
   /* ---- entrada na mochila ---- */
   for(const[id,n,kg,val,quem,cat]of FD){const k='div_'+id;D[id]={n,quem,cat};player.kit[k]=player.kit[k]||0;KIT_KG[k]=kg;KIT_NAME[k]=n;
@@ -52,7 +52,7 @@ diversos:{
   if(V8.rouba){const o=V8.rouba;V8.rouba=()=>{if(R()>.65)return o();const id=CASA[Math.floor(R()*CASA.length)],k='k:div_'+id;if(!V8.temLugar(k))return'';V8.dar(k,1);V8.furto[k]=1;return D[id].n;};}
   /* a chave certa dispensa a gazua: a porta abre sem sorte nem barulho */
   setTimeout(()=>{for(const it of interactables)if(/^Arrombar/.test(it.label)&&!it.comChave){it.comChave=1;const f=it.fn;it.fn=function(...a){if(!conta('chaveFerro'))return f.apply(this,a);const s=stealthRoll;stealthRoll=()=>({ok:true,total:20,roll:20});try{gasta('chaveFerro');fe('A chave entra. Alguém vai trocar esta fechadura.');return f.apply(this,a);}finally{stealthRoll=s;}};}},0);
-  if(LO){const _ab=V8.abreLoja;V8.abreLoja=id=>{if(FECHA[id]>hoje())return fe('A banca está fechada para você. A prata ainda soa na cabeça dela.');return _ab(id);};if(LO.receptador&&LO.receptador[3])LO.receptador[3].push(['k:div_prataFalsa',6]);}
+  if(LO){const _ab=V8.abreLoja;V8.abreLoja=id=>{if(FECHA[id]>hoje())return fe('A banca está fechada para você. O Lume ainda soa na cabeça dela.');return _ab(id);};if(LO.receptador&&LO.receptador[3])LO.receptador[3].push(['k:div_prataFalsa',6]);}
   /* ---- o morto larga o que levava ---- */
   const BOLSO=[[/soldad|guarda|mil[ií]cia|carcereir|cerco/i,['dadoViciado','baralhoGasto','cartaAmor','facaMesa','lima']],[/mineir|capataz/i,['alicate','lima','dadoViciado','colherOsso']],[/sacrist|cripta|bispo|nave|monge|sineir/i,['rosarioMadeira','velaVotiva','incenso','mortalha']],[/./,['colherOsso','penteOsso','diarioViagem','cartaAmor','medalhaoCabelo','anzolLinha','tigela','listaDividas']]];
   V8.caiItem=(z,x,zz,k,nome,des,cb)=>{const it=dropLoot(z,x,zz,nome.toLowerCase(),()=>{V8.dar(k,1);cb&&cb();fe('Pegou: '+nome+'.');});if(it&&it.mesh&&des){it.mesh.clear();it.mesh.add(CO.malha(des,.22));it.mesh.scale.setScalar(1);}return it;};

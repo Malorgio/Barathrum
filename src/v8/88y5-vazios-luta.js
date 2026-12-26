@@ -121,7 +121,7 @@
 
   /* ================= O QUE FICA ================= */
   const ACHA=['Um cordão com metade de uma moeda. A outra metade ficou com alguém.','Entre as costelas, uma fivela de criança, bem amarrada.','No forro do gibão, um nome bordado: Osvin. A linha ainda é azul.'];
-  addInteract(Z,C0.X,C0.Z,40,'Apalpar o lodo',()=>{const z=perto();if(!z)return;L.revistados|=1<<z.i;const n=1+(Math.random()*4|0);player.coins+=n;showDialogue('No lodo',ACHA[z.i]+' '+(n>1?n+' moedas de prata, pretas de tanto tempo.':'Uma moeda de prata, preta de tanto tempo.'));saveGame();},{cond:()=>!!perto()});
+  addInteract(Z,C0.X,C0.Z,40,'Apalpar o lodo',()=>{const z=perto();if(!z)return;L.revistados|=1<<z.i;const n=1+(Math.random()*4|0);player.coins+=n;showDialogue('No lodo',ACHA[z.i]+' '+(n+' Lume, quase apagado de tanto tempo.'));saveGame();},{cond:()=>!!perto()});
   const perto=()=>L.L.find(z=>z.est==='morre'&&z.e&&z.mT>4&&!(L.revistados>>z.i&1)&&H(player.pos.x-z.e.pos.x,player.pos.z-z.e.pos.z)<2.2);
 
   /* ================= GUARDAR ================= */

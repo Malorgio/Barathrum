@@ -71,7 +71,7 @@ def entre(a, b):
     i = o.index(a); return o[i:o.index(b, i)]
 abre = entre('  /* ================= ABRIR O PACOTE', '  S.nivel=')
 for a, b in (("__pacote('salmoura')", "__pacote('hrafnvik')"), ("V8.salmouraPronta", "V8.hrafnvikPronta"), ("console.error('Salmoura'", "console.error('Hrafnvik'"), ("m.name==='brejo'", "m.isShaderMaterial||m.name==='longe'||m.name==='chao'"), ("m.name='salPre'", "m.name='hraPre'"),
-             ("S.mapa&&S.mapa();", "chaoPisa(p,ix,G,M,H);S.solidos();S.escadinhas();"), ("try{raiz.visible=true;", "try{raiz.visible=true;raiz.updateMatrixWorld(true);")):
+             ("S.mapa&&S.mapa();", "chaoPisa(p,ix,G,M,H);S.solidos();S.escadinhas();")):
     assert abre.count(a) == 1, (a, abre.count(a)); abre = abre.replace(a, b)
 halo = [l for l in o.split('\n') if l.startswith('  let HA=null;const halo=')]; dire = entre('  const direto=async', '  /* ================= ABRIR O PACOTE'); assert len(halo) == 1
 # o que se pisa é o que se vê: os triângulos do chão da cidade

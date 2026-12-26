@@ -1,5 +1,7 @@
 # O que falta fazer
 
+**25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
+
 Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de testado no jogo; o que foi feito sem teste fica anotado ao lado. Os detalhes de cada frente estão nos outros arquivos de `docs/`.
 
 Última revisão: 22/12/2026, na junção de tudo na `main` (comece por [CONTINUAR.md](CONTINUAR.md); as fases de cada frente estão em [FASES.md](FASES.md)). A anterior: 21/12/2026, depois de juntar a Aldermere por dentro (com a versão de Salmoura das dezesseis casas) ao merge de todas as branches e aos sistemas sem gráfico novo (89h-sistemas.js).
