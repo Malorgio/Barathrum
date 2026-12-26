@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Assar a ruína do Carmesim</title><base href="../../ferrugal/trecho/">
+<!-- A torre queimada, em chão plano, para o jogo. Grava ferramentas/assados/carmesim-jogo/ruina.bin. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const {THREE}=await import('/previas/chefes/corpo.js'),{ruina,pano}=await import('/previas/inimigos/carmesim/cena.js'),{empacota}=await import('/previas/chefes/simples.js');
+const L=[],tri={};
+[ruina(()=>0,18),pano(0),pano(1),pano(2),pano(3)].forEach((o,l)=>{const g=new THREE.Group();o.fecha(g);
+for(const m of g.children){const G=m.geometry,p=G.attributes.position,n=G.attributes.normal,q=G.attributes.aA,N=p.count,b={P:Array.from(p.array),N:Array.from(n.array),S:new Array(N*4).fill(0),W:[],C:[],I:G.index?Array.from(G.index.array):Array.from({length:N},(_,i)=>i)};if(n.array instanceof Int8Array)b.N=b.N.map(v=>v/127);for(let i=0;i<N;i++){b.W.push(1,0,0,0);b.C.push(q.getX(i)*2,.95,0,1);}const k=m.userData.mat;L.push({m:k,l,b});tri[k+l]=b.I.length/3;}});
+const c=await empacota(L),r=await fetch('/assado/carmesim-jogo/ruina.bin',{method:'POST',body:c});if(!r.ok)throw Error('grava '+r.status);window.R={tri,kb:c.size>>10};window.pronto=1;
+</script>

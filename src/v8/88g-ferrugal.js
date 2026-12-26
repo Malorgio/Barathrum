@@ -107,7 +107,7 @@
       vo+=n;io+=b.I;const m=M[b.m];if(!m)continue;
       const g=new THREE.BufferGeometry(),ib=new THREE.InterleavedBuffer(A,8);g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('aA',new THREE.InterleavedBufferAttribute(ib,4,0,true));g.setAttribute('aL',new THREE.InterleavedBufferAttribute(ib,2,4,true));g.setIndex(new THREE.BufferAttribute(X,1));g.computeBoundingSphere();g.computeBoundingBox();
       const o=new THREE.Mesh(g,m);o.name=b.m;o.userData={keep:true,lod:b.l,c:b.c};o.castShadow=!SEMSOMBRA.has(b.m)&&b.l!==1;o.receiveShadow=true;if(b.g>=0)G[b.g][0].add(o);else{o.matrixAutoUpdate=false;pai.add(o);L.push(o);}
-      if(performance.now()-t0>14){await folga();t0=performance.now();}}
+      if(performance.now()-t0>(V8.montaChao?45:14)){await folga();t0=performance.now();}}
     return{L,G,H};}
   const SEMSOMBRA=new Set(['agua','queda','vidro','brasa','vela','gelo','neve','chao','preto']);
   /* rodas e engrenagens giram; o martelo sobe em quatro cames e cai de uma vez */

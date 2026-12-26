@@ -20,7 +20,7 @@ Custo medido no jogo: chamadas de desenho (peças separadas) e triângulos de um
 | O Bispo Oco | 79 / 4.814 | 8 / 10.580 | Corpo refeito, golpes mantidos |
 | Ogros (Torga, Gorg), Carcereiro-Mor | 31 / 1.468 | 31 / 1.468 | **Mantidos no modelo antigo** |
 | Líder dos ogros | 51 / 2.774 | 51 / 2.774 | **Mantido no modelo antigo** |
-| Orbelkampaxis, o dragão | modelo antigo | modelo antigo | **Mantido** |
+| Orbelkampaxis, o dragão | modelo antigo | fora do jogo | Saiu em 26/12, quando entrou o Carmesim ([CRIATURAS.md](CRIATURAS.md)) |
 
 Há mais triângulos e muito menos chamadas. No M1 o gargalo deste jogo é a quantidade de chamadas, por isso o saldo é positivo.
-A próxima melhoria natural é dar corpo contínuo aos ogros e ao dragão.
+A próxima melhoria natural é dar corpo contínuo aos ogros (prévia do Ogro novo em andamento, [CRIATURAS.md](CRIATURAS.md)).

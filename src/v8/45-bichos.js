@@ -116,7 +116,7 @@
     const sk=new THREE.Skeleton(bn);m.bind(sk,new THREE.Matrix4());m.boundingSphere=D.geo.boundingSphere.clone();
     const rig={g,m,bn,D,kind,ph:Math.random(),v:0,lx:undefined,graze:0,gt:Math.random()*5,seed:Math.random()*9,by:root.position.y};return rig;};
   const D2=6.2832;
-  function pose(R,vel,dt,o){if(R.kind==='corvo')return crowPose(R,vel,dt,o);gaitQ(R,vel,dt,o);stance(R,o,dt);}
+  function pose(R,vel,dt,o){if(R.kind==='urso'&&V8.pardo&&V8.pardo.pose(R,vel,dt,o))return;/* corpo esculpido: 88yu2 */if(R.kind==='corvo')return crowPose(R,vel,dt,o);gaitQ(R,vel,dt,o);stance(R,o,dt);}
   V8.poseBeast=pose;
   function gaitQ(R,vel,dt,o){const b=R.bn,D=R.D,H=D.H;R.v+=(vel-R.v)*(1-Math.exp(-dt*9));const v=R.v,fr=v/(H*4.2),mv=V8.ss(0.05,0.35,v/H),run=D.bird?0:V8.ss(3.2,5.6,v/H);
     const st=V8.mix(0.62,0.36,run),freq=D.bird?v/0.26:Math.max(0.001,v)/(H*V8.mix(1.25,2.5,run)),SL=Math.min(H*0.95,v/Math.max(freq,0.01)*st);R.ph=(R.ph+freq*dt)%1;
@@ -149,7 +149,7 @@
     if(o.manca){const l=Math.max(0,Math.sin(R.ph*D2));b[0].rotation.z+=l*.10*o.manca;b[0].position.y-=l*.04*H*o.manca;b[3].rotation.x*=1-.6*o.manca;b[4].rotation.x+=.5*o.manca;b[1].rotation.x+=l*.2*o.manca;}
     if(o.orelha)b[2].rotation.y+=o.orelha;}
   /* queda: pernas cedem, o corpo tomba de lado, um último espasmo, e fica */
-  V8.fall=function(R,dt){const D=R.D,b=R.bn,H=D.H;R.dt=(R.dt||0)+dt;const k=V8.ss(0,.45,R.dt),r=V8.ss(.25,.95,R.dt),s=R.seed%2<1?1:-1,tw=R.dt<2.6?Math.sin(R.dt*23)*Math.exp(-Math.max(0,R.dt-1)*2.2)*(R.dt>1?.16:0):0;
+  V8.fall=function(R,dt){if(R.kind==='urso'&&V8.pardo&&V8.pardo.cai(R,dt))return;const D=R.D,b=R.bn,H=D.H;R.dt=(R.dt||0)+dt;const k=V8.ss(0,.45,R.dt),r=V8.ss(.25,.95,R.dt),s=R.seed%2<1?1:-1,tw=R.dt<2.6?Math.sin(R.dt*23)*Math.exp(-Math.max(0,R.dt-1)*2.2)*(R.dt>1?.16:0):0;
     if(R.dt>4&&R.down)return;R.down=R.dt>4;
     if(D.bird){b[0].rotation.set(0,0,r*1.5*s);b[0].position.y=V8.mix(R.by,D.bird===2?.05:.10,r);b[1].rotation.x=r*.9+tw;return;}
     const rest=D.side||(D.side=H*.20);b[0].rotation.set(k*(1-r)*.25,0,r*1.50*s);b[0].position.y=V8.mix(R.by-k*(1-r)*D.leg*.45,rest,r);
@@ -167,9 +167,9 @@
   for(const e of enemies)if(e.animal&&e.k)wear(e.k,e.animal);
   V8.tickBeasts=function(dt){const px=player.pos.x,pz=player.pos.z;
     for(let i=V8.beasts.length-1;i>=0;i--){const B=V8.beasts[i],h=B.host,R=B.R;if(!h.parent){if((B.gone=(B.gone||0)+dt)>20)V8.beasts.splice(i,1);continue;}B.gone=0;
-      const d=Math.hypot(h.position.x-px,h.position.z-pz);R.m.visible=d<120;if(d>90)continue;
+      const d=Math.hypot(h.position.x-px,h.position.z-pz);R.m.visible=d<120&&!R.C;if(R.C){R.C.g.visible=d<120;R.longe=d>20;}if(d>90)continue;
       const x=h.position.x,z=h.position.z,vv=R.lx===undefined?0:Math.hypot(x-R.lx,z-R.lz)/dt;R.lx=x;R.lz=z;if(vv>16)continue;
       if(B.k&&!B.e)B.e=enemies.find(e=>e.k===B.k);const e=B.e;if(e&&e.dead||h.userData.morto){V8.fall(R,dt);continue;}
       const yaw=h.rotation.y+R.g.rotation.y,q=0.35*R.D.H+0.1,s=Math.sin(yaw)*q,c=Math.cos(yaw)*q,sl=Math.atan2(groundH(x-s,z-c)-groundH(x+s,z+c),2*q);
-      pose(R,vv,dt,Object.assign({slope:V8.clamp(sl,-0.5,0.5),atk:e&&e.atkT>0,alert:e&&d<14},B.pz,e&&e.pz));}};
+      pose(R,vv,dt,Object.assign({slope:V8.clamp(sl,-0.5,0.5),atk:e&&e.atkT>0,alert:e&&d<14,m:e&&e.m,tm:e&&e.tm,dor:e&&e.hurtT>0},B.pz,e&&e.pz));}};
 }

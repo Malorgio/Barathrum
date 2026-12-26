@@ -18,8 +18,14 @@
   /* ---- a vila antiga só fala com quem está nela: notícia, sino e comerciante não atravessam a ilha ---- */
   const longe=()=>player.zone!=='vila'||Math.hypot(player.pos.x,player.pos.z)>190,quieto=f=>function(){if(!longe())return f.apply(this,arguments);const d=showDialogue,p=flashPrompt,b=bellTone;showDialogue=flashPrompt=bellTone=()=>{};try{return f.apply(this,arguments);}finally{showDialogue=d;flashPrompt=p;bellTone=b;}};
   spawnMerchant=quieto(spawnMerchant);setWeather=quieto(setWeather);{const f=fireWorldEvent;fireWorldEvent=function(){if(longe()){worldEvent.timer=240;return;}return f.apply(this,arguments);};}
+  /* ---- os pedidos velhos da benzedeira, do sineiro, do velho do poço e do Borin: nascem encerrados, e o save antigo também ----
+     Com o pedido fechado, cada um cai na sua fala solta. A chave do sacristão fica: abre uma grade de verdade. */
+  const encerra=()=>{quests.herb=quests.bell=quests.food=quests.candles=3;quests.qherb=quests.clapper=false;chain.sinoCastelo=chain.minerio=4;};encerra();
+  for(const it of interactables)if(it.label==='Pegar o sino caído do castelo')it.label='Olhar o sino caído';else if(it.label==='Colher erva amarga')it.label='Colher erva';
+  /* aqui não há anões: Borin é gente */
+  {const b=typeof DIALOGUES!=='undefined'&&DIALOGUES.borin&&DIALOGUES.borin.nodes.raiz;if(b)b.choices=b.choices.filter(c=>c[1]!=='anoes');const d=typeof DEEP_DIALOGUES!=='undefined'&&DEEP_DIALOGUES.borin;if(d){d.title='Respeito de forja';d.text='“Você ajuda a vila sem cobrar tudo. Eu noto. Quando precisar de fio de verdade, vem. Eu faço preço de família.”';}}
   let tS=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((tS-=dt)>0)return;tS=4;varre();cala();};
   /* save antigo: as moedas de cidade viram Lume, uma vez */
-  const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments),m=player.moedas;V8.recado=null;
+  const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments),m=player.moedas;V8.recado=null;encerra();
     if(m){const v=Math.floor((+m.alma||0)*9.5+(+m.credito||0)*14+(+m.presente||0)*22);if(v>0&&v<1e7){player.souls+=v;soulEl.textContent=player.souls;}m.alma=m.credito=m.presente=0;}return r;};
 }
