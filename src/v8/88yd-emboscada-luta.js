@@ -51,7 +51,7 @@
   /* o = {apara, joga, sangra, tira}; dx,dz = para onde ia o golpe. Devolve 'aparou' */
   const fere=(pct,o,x,z,nome)=>{const q=H(x,z)||1,dx=x/q,dz=z/q,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.3,p=player.pos;
     if(o.apara&&parryT>0&&frente&&!preso){damagePlayer(1,{attackerName:nome});V8.som('metal',p.x,p.z,{v:.9,rate:1.35});return'aparou';}
-    parryT=0;V8.danoDe&&V8.danoDe(p.x-dx*5,p.z-dz*5);let d=player.maxHp*pct/100;L.acertos=(L.acertos||0)+1;
+    parryT=0;V8.danoDe&&V8.danoDe(p.x-dx*5,p.z-dz*5);let d=V8.vidaRef()*pct/100;L.acertos=(L.acertos||0)+1;
     if(player.blocking&&player.st>0&&frente){player.st-=player.maxSt*(o.tira||.12);L.aparadas=(L.aparadas||0)+1;V8.som(o.tira>.2?'tabua':'metal',p.x,p.z,{v:.75,rate:1.2});hitStopT=Math.max(hitStopT,.03);faisca(p.x-dx*.5,1.2,p.z-dz*.5,6);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.7;d*=.5;}else d*=.12;const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true,attackerName:nome});player.blocking=b;return;}
     damagePlayer(d,{trueDmg:true,attackerName:nome});hitStopT=Math.max(hitStopT,.04);camShake=Math.max(camShake,.09+pct*.009);V8.som('morde',p.x,p.z,{v:.55,rate:1.15});if(o.sangra)player.bleed=Math.max(player.bleed||0,o.sangra);joga(dx,dz,o.joga?3.4*o.joga:.9);};
   const cega=()=>{cego=2.5;lockTarget=null;L.cegou=(L.cegou||0)+1;V8.som('apaga',player.pos.x,player.pos.z,{v:.5,rate:1.2});};

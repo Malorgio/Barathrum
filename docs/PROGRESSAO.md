@@ -1,6 +1,6 @@
 # Progressão do personagem e desafio dos inimigos
 
-Sistema aprovado por Felipe em 26/12/2026. **Ainda não está no jogo, menos o peso vestido, já no código.** Os números são ponto de partida e se ajustam em luta.
+Sistema aprovado por Felipe em 26/12/2026. **No código desde 26/12:** `src/v8/89m0-atributos.js` (atributos, classes, dano, regiões, save) e `src/v8/89zz9-ficha.js` (ficha, fogueira azul, montaria, reforço). Os números são ponto de partida e se ajustam em luta.
 
 ## O ciclo
 
@@ -30,13 +30,13 @@ Valor efetivo `ef`: cada ponto até 30 vale 1; de 31 a 60 vale 0,5; de 61 a 99 v
 | Força | arma pesada, firmeza do escudo | pela nota da arma |
 | Agilidade | lâmina leve, qualidade da esquiva | pela nota da arma |
 | Percepção | arco, besta e ponto fraco | pela nota da arma |
-| Inteligência | remédios, óleos e reparo; sem magia | a definir com os itens |
+| Inteligência | remédios, óleos e reparo; sem magia | conserto `-0,7% × ef`; curativo `+0,4% da vida × ef`; óleos por fazer |
 | Carisma | preços e conversas | como hoje |
-| Sorte | achados e golpe crítico | como hoje |
+| Sorte | achados e golpe crítico | crítico `3% + 0,3% × ef`, fere 1,5 vez |
 
 ## Classes
 
-Proposta de 26/12, esperando Felipe. Todas nascem no nível 1 com **80 pontos**, distribuídos de modo diferente. Nenhuma fecha caminho: a classe é o ponto de partida.
+Aprovadas por Felipe em 26/12. Todas nascem no nível 1 com **80 pontos**, distribuídos de modo diferente. Nenhuma fecha caminho: a classe é o ponto de partida.
 
 | Classe | Vig | Fôl | For | Agi | Per | Int | Car | Sor |
 |---|---|---|---|---|---|---|---|---|
@@ -64,7 +64,7 @@ Só peça comum ou incomum: nenhuma rara com nome.
 | Coveiro | Pá de coveiro, Trapos, Luvas de couro, Lamparina, Corda, Pão ×2 |
 | Druida | Bordão, Manto de pele, Bolsa de ervas, Ervas ×4, Mel em favo ×2, Água ×2 |
 | Bruxo | Misericórdia, Véu, Capa de névoa, Antídoto ×2, Curativo com mel ×3, Ervas ×3 |
-| Bardo | Seax, Capa de lã, Alaúde, Vinho ×2, Pão ×2, Lume ×60 |
+| Bardo | Seax, Túnica, Capa de lã, Alaúde, Vinho ×2, Pão ×2, Lume ×60 |
 
 Guerreiro, Ladrão, Bardo, Bruxo e Druida já existem no jogo com esses nomes, e há falas que dependem deles.
 
@@ -79,7 +79,7 @@ Guerreiro, Ladrão, Bardo, Bruxo e Druida já existem no jogo com esses nomes, e
 
 ## Peso vestido
 
-Regra em `src/v8/89zz8-peso.js`, pedida por Felipe em 26/12. Conta só o que está no corpo: armadura, peças, armas nas mãos e escudo. Hoje no jogo o limite é `30 + 2,5 × Resistência` kg; com a progressão nova passa a `28 + 1,5 × ef` do Fôlego.
+Regra em `src/v8/89zz8-peso.js`, pedida por Felipe em 26/12. Conta só o que está no corpo: armadura, peças, armas nas mãos e escudo. O limite é `28 + 1,5 × ef` do Fôlego.
 
 | Passo | Até | Corrida | Natação | Ritmo do golpe | Gasto de fôlego | Volta do fôlego |
 |---|---|---|---|---|---|---|
@@ -97,7 +97,9 @@ Caminhos e Fama, por decisão de Felipe em 26/12. A vila ainda lembra do que o j
 
 ## Inimigos
 
-- Dano em número fixo. Hoje as criaturas novas tiram porcentagem da vida cheia, e ter mais vida não protege.
+- Dano em número fixo. As criaturas novas dizem o golpe em centésimos e `V8.vidaRef()` dá o número da região: um golpe comum vale 20 centésimos. Criatura nova usa isso, nunca `player.maxHp`.
+- Vida e Lume da região entram por fora, em `damageEnemy` e `grantSouls`, sem mexer no HP de cada arquivo.
+- As criaturas antigas (`makeEnemy`) seguem a mesma tabela: o golpe delas é multiplicado pela região dentro de `damagePlayer`.
 - Perigo fixo por região; o inimigo não cresce com o jogador.
 
 | Região | Nível | Vida do comum | Dano do comum | Lume do comum |

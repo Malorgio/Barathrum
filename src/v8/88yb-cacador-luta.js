@@ -34,7 +34,7 @@
   const crava=(f,ponta,d)=>{f.est=2;f.t=0;f.v.copy(d);f.p.copy(ponta).addScaledVector(d,-TAM+.07);};
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.3};},faisca=(x,y,z,n)=>spawnBurst(x,chao(x,z)+y,z,0xffd9a0,n);
   /* q = quem atirou ou cortou; d = para onde ia */
-  const fere=(o,de,d)=>{const e=C.e,q=H(d.x,d.z)||1,dx=d.x/q,dz=d.z/q,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.25;V8.danoDe&&V8.danoDe(player.pos.x-dx*6,player.pos.z-dz*6);let v=player.maxHp*o.d/100;L.acertos=(L.acertos||0)+1;
+  const fere=(o,de,d)=>{const e=C.e,q=H(d.x,d.z)||1,dx=d.x/q,dz=d.z/q,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.25;V8.danoDe&&V8.danoDe(player.pos.x-dx*6,player.pos.z-dz*6);let v=V8.vidaRef()*o.d/100;L.acertos=(L.acertos||0)+1;
     if(o.d&&player.blocking&&player.st>0&&frente){player.st-=player.maxSt*o.tira;L.aparadas=(L.aparadas||0)+1;V8.som('tabua',player.pos.x,player.pos.z,{v:.9,rate:o.tira>.3?.8:1.2});hitStopT=Math.max(hitStopT,.03);faisca(player.pos.x-dx*.5,1.25,player.pos.z-dz*.5,5);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;v*=.5;}else v*=.10;if(o.tira>.3)joga(dx,dz,1.8);const b=player.blocking;player.blocking=false;if(v>=1)damagePlayer(v,{trueDmg:true,attackerName:'Caçador'});player.blocking=b;return;}
     damagePlayer(v,{trueDmg:true,attackerName:'Caçador'});hitStopT=Math.max(hitStopT,.04);camShake=Math.max(camShake,.10+o.d*.010);V8.som('morde',player.pos.x,player.pos.z,{v:.6,rate:1.05});if(o.sangra)player.bleed=Math.max(player.bleed||0,o.sangra);joga(dx,dz,o.d>25?2.6:1.2);};
 

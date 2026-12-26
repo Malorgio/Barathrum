@@ -43,7 +43,7 @@ if(V8.cavalo&&V8.tormentoCorpo&&V8.ilha){
   const vai=()=>{/* um trecho de 70 a 120 m; perto do fim, o que falta */A.trecho++;A.alvo=Math.min(A.fim,A.s+sorte(70,120));if(A.fim-A.alvo<35)A.alvo=A.fim;L.est='corre';troca('galope');som('asas',{v:.6,rate:.5,ref:16});};
   const some=perdeu=>{L.est='some';troca('apaga');A.perdeu=perdeu;if(perdeu)L.perdeu++;};
   const fecha=()=>{if(A.perdeu)flashPrompt('Só cinza. O vento já leva o rastro.');raiz.visible=false;L.est='nada';A=L.A=null;saveGame();};
-  const queima=(pct,dx,dz)=>{const b=player.blocking;player.blocking=false;damagePlayer(player.maxHp*pct/100,{trueDmg:true,attackerName:'Tormento'});player.blocking=b;hitStopT=Math.max(hitStopT,.05);camShake=Math.max(camShake,.3);cede={x:dx*7,z:dz*7,t:.4};V8.som('tabua',player.pos.x,player.pos.z,{v:.8,rate:.7});};
+  const queima=(pct,dx,dz)=>{const b=player.blocking;player.blocking=false;damagePlayer(V8.vidaRef({bossId:"tormento"})*pct/100,{trueDmg:true,attackerName:'Tormento'});player.blocking=b;hitStopT=Math.max(hitStopT,.05);camShake=Math.max(camShake,.3);cede={x:dx*7,z:dz*7,t:.4};V8.som('tabua',player.pos.x,player.pos.z,{v:.8,rate:.7});};
 
   const bate=(o,t)=>{for(const[q,n,f]of o.bate||[])if(q>A.u&&q<=t){const p=C.pos['cas'+n].clone().applyMatrix4(C.g.matrixWorld);LB.pisa(p.x,p.z,A.yaw,Math.min(1,f*(TV.uFo.value+.15)));if(f>.12)som('casco',{v:Math.min(1,.35+f*.6),rate:.82+Math.random()*.12,ref:f>.6?22:11});}A.u=t;};
   const tique=dt=>{

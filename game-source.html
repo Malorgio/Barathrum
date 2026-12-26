@@ -1874,9 +1874,9 @@ const WEAPONS={
   forcado:{name:'Forcado de feno',dmg:31,dice:'1d8+1',dur:0.56,stam:22,range:3.2,arc:0.6,improv:18,desc:'Improvisado. Espeta de longe. Quebra com o uso.'},
   machadoLenha:{name:'Machado de lenha',dmg:41,dice:'1d10',dur:0.6,stam:27,range:2.3,arc:1.0,improv:16,desc:'Improvisado. Pesado e curto. Quebra com o uso.'},
   martelo:{name:'Martelo de ferreiro',dmg:46,dice:'1d10+1',dur:0.66,stam:31,range:2.15,arc:0.95,poise:1.6,improv:20,desc:'Improvisado. Esmaga. Quebra com o uso.'},
-  pa:{name:'Pá de coveiro',dmg:27,dice:'1d8',dur:0.54,stam:21,range:2.6,arc:1.1,improv:14,desc:'Improvisada. Quebra com o uso.'},
+  pa:{name:'Pá de coveiro',dmg:27,dice:'1d8',dur:0.54,stam:21,range:2.6,arc:1.1,improv:60,desc:'Improvisada. Quebra com o uso.'},
   enxada:{name:'Enxada',dmg:30,dice:'1d8',dur:0.58,stam:23,range:2.7,arc:0.95,improv:15,desc:'Improvisada. Quebra com o uso.'},
-  bordao:{name:'Bordão',dmg:24,dice:'1d6+1',dur:0.44,stam:16,range:2.8,arc:1.2,improv:26,desc:'Improvisado. Rápido e longo. Quebra com o uso.'},
+  bordao:{name:'Bordão',dmg:24,dice:'1d6+1',dur:0.44,stam:16,range:2.8,arc:1.2,improv:60,desc:'Improvisado. Rápido e longo. Quebra com o uso.'},
   garrafa:{name:'Garrafa quebrada',dmg:21,dice:'1d4+1',dur:0.28,stam:11,range:1.8,arc:1.1,improv:6,desc:'Improvisada. Vidro e desespero. Quebra rápido.'},
   pedraMao:{name:'Pedra na mão',dmg:15,dice:'1d4',dur:0.36,stam:12,range:1.9,arc:1.0,improv:10,desc:'Improvisada. A primeira arma do homem.'},
   tochaArma:{name:'Tocha',dmg:20,dice:'1d6',dur:0.44,stam:16,range:2.2,arc:1.15,improv:12,burn:true,desc:'Queima e ilumina. Consome o tempo de tocha.'},
@@ -4668,7 +4668,7 @@ function applySave(d){
   player.level=svInt(p.level,1,1,99);player.xp=svNum(p.xp,0,0,1e7);
   player.attrPoints=svInt(p.attrPoints,5,0,99);
   player.fatigue=svNum(p.fatigue,12,0,100);
-  player.classe=['guerreiro','ladrao','bardo','bruxo','druida'].includes(p.classe)?p.classe:null;
+  player.classe=CLASSES[p.classe]?p.classe:null;
   player.karma=svInt(p.karma,0,-100,100);player.coins=svInt(p.coins,24,0,999999);
   player.diseases=svArr(p.diseases).filter(x=>x&&DISEASES[x.id])
     .map(x=>({id:x.id,left:svInt(x.left,1,1,9)}));
@@ -5281,7 +5281,6 @@ function openBonfire(){
     (cost?'<span class="cost">'+cost+'</span>':'')+'</button>';
   list.innerHTML=
     btn('✦','Descansar','Recupera vida e fôlego. O tempo passa — e eles voltam.','',0)+
-    btn('◆','Melhorar','Vida, fôlego ou dano, pagos em almas.','',0)+
     btn('⚒','Reparar',repairCost()?'Armas e armaduras de volta ao fio.':'Nada gasto. O fio ainda corta.',repairCost()?repairCost()+' Lume':'',0)+
     btn('♨','Cozinhar e comer','Comida '+player.food+' · erva '+player.herb+'. Barriga cheia, dor menor.','',0)+
     btn('➤','Sair','De volta à névoa.','',0);
@@ -11023,7 +11022,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;if(o.material&&o.material.isMeshBasicMaterial)o.visible=false;});
     pvScene.add(pvModel);
   }
-  if(window.__v8)window.__v8.refazRetrato=refreshPreviewModel;else window.__refazRetrato=refreshPreviewModel;
+  window.__retratoTela=()=>pvCanvas;if(window.__v8)window.__v8.refazRetrato=refreshPreviewModel;else window.__refazRetrato=refreshPreviewModel;
   const _renderEquip72=renderEquip;
   renderEquip=function(){
     _renderEquip72();
@@ -11053,7 +11052,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
   let pvT=0;
   function tickPreview(dt){
     const eq=document.getElementById('equip');
-    if(!pvRenderer||!eq||!eq.classList.contains('open'))return;
+    if(!pvRenderer||!eq||!eq.classList.contains('open')&&!(window.__v8&&window.__v8.retratoLigado))return;
     pvT+=dt;
     if(!pvDrag&&performance.now()-pvSolto>6000)pvYaw+=(0.42+Math.sin(performance.now()/3100)*0.38-pvYaw)*Math.min(1,dt*1.4); // de frente, balançando pouco; quem arrastou fica com o ângulo por seis segundos
     if(pvModel){

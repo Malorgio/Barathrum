@@ -24,7 +24,7 @@ if(V8.penas&&V8.fantasma){
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.3};};
   /* dx,dz = para onde ia o golpe; o.nevoa atravessa o escudo */
   const fere=(pct,o,x,z,a)=>{const nome=a.T.n,q=H(x,z)||1,dx=x/q,dz=z/q,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.3,p=player.pos;L.acertos++;
-    if(o.apara&&parryT>0&&frente){damagePlayer(1,{attackerName:nome});V8.som('metal',p.x,p.z,{v:.9,rate:1.35});return'aparou';}parryT=0;V8.danoDe&&V8.danoDe(p.x-dx*5,p.z-dz*5);let d=player.maxHp*pct/100;
+    if(o.apara&&parryT>0&&frente){damagePlayer(1,{attackerName:nome});V8.som('metal',p.x,p.z,{v:.9,rate:1.35});return'aparou';}parryT=0;V8.danoDe&&V8.danoDe(p.x-dx*5,p.z-dz*5);let d=V8.vidaRef()*pct/100;
     if(!o.nevoa&&player.blocking&&player.st>0&&frente){player.st-=player.maxSt*o.tira;V8.som(o.pedra?'tabua':'metal',p.x,p.z,{v:.8,rate:o.pedra?.7:1.1});if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.7;d*=.5;}else d*=.12;joga(dx,dz,o.pedra?3:1);const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true,attackerName:nome});player.blocking=b;return'bloqueou';}
     const b=player.blocking;if(o.nevoa)player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true,attackerName:nome});if(o.nevoa){player.blocking=b;/* o frio dela fica */player.st=Math.max(0,player.st-player.maxSt*.35);if(isFinite(player.cold))player.cold=Math.min(100,player.cold+14);}
     hitStopT=Math.max(hitStopT,.04);camShake=Math.max(camShake,.08+pct*.008);V8.som(o.nevoa?'asas':o.pedra?'tabua':'morde',p.x,p.z,{v:.6,rate:o.nevoa?.5:1});joga(dx,dz,o.pedra?5:.8);return'feriu';};

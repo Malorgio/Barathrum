@@ -17,7 +17,7 @@ if(V8.baixada){
   /* o que ele ouve: 0 parado, 1 correndo, rolando ou batendo */
   const ruido=()=>{const v=H(player.vel.x,player.vel.z),n=(player.terrain&&player.terrain.noise)||1;return player.rollT>0?1:player.atkT>0?.75:v>4.2?.9*n:v>1.9?.42*n:v>.4?.15*n:0;};
   const tocha=()=>(player.torchOn||player.weapon==='tochaArma')&&player.torch>0;
-  const pisoteia=(pct,x,z,o)=>{const p=player.pos,q=H(p.x-x,p.z-z)||1,dx=(p.x-x)/q,dz=(p.z-z)/q;V8.danoDe&&V8.danoDe(x,z);L.acertos++;let d=player.maxHp*pct/100;parryT=0;
+  const pisoteia=(pct,x,z,o)=>{const p=player.pos,q=H(p.x-x,p.z-z)||1,dx=(p.x-x)/q,dz=(p.z-z)/q;V8.danoDe&&V8.danoDe(x,z);L.acertos++;let d=V8.vidaRef()*pct/100;parryT=0;
     if(player.blocking&&player.st>0){player.st-=player.maxSt*(o.tira||.3);V8.som('tabua',p.x,p.z,{v:.8,rate:.7});if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;d*=.6;}else d*=.3;}
     const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:N});player.blocking=b;hitStopT=Math.max(hitStopT,.05);camShake=Math.max(camShake,.1+pct*.01);joga(dx,dz,o.joga);};
 
