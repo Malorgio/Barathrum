@@ -5,6 +5,8 @@
    2. A cada quadro o three recalculava a matriz de uns 8 mil objetos, quase todos parados. Agora só a de quem mudou.
    ============================================================================ */
 {
+  /* conferir o registro de cada programa de luz obriga o jogo a parar até a placa acabar de montá-lo (1 s em 22 programas ao chegar no gelo). ?shader liga de novo */
+  renderer.debug.checkShaderErrors=/[?&]shader/.test(location.search);
   /* ---- 1. pedaços ---- */
   const MIN=12000,ALVO=9000,LADO=14;
   const reparte=o=>{const g=o.geometry,P=g.attributes.position,I=g.index.array,n=I.length/3,cx=new Float32Array(n),cz=new Float32Array(n),ord=new Uint32Array(n);
