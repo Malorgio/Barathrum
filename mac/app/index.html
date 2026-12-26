@@ -83052,10 +83052,12 @@ if(V8.lagoa2){
     const y=pos.y-L.Y;for(const o of SOL){const dx=x-o[0],dz=z-o[1];if(o.length===5){const w=o[2]+r;if(dx>w||dx<-w||dz>w||dz<-w||y>o[4]||y+1.7<o[3])continue;const d=hyp(dx,dz);if(d<w&&d>1e-4){x=o[0]+dx/d*w;z=o[1]+dz/d*w;m=1;}continue;}
       const[,,mx,mz,c,s,y0,y1]=o;if(Math.abs(dx)+Math.abs(dz)>(hyp(mx,mz)+r)*1.5||y>y1||y+1.7<y0)continue;const u=dx*c-dz*s,v=dx*s+dz*c,a=Math.max(-mx,Math.min(mx,u)),b=Math.max(-mz,Math.min(mz,v)),e=u-a,f=v-b,d=hyp(e,f);if(d>=r)continue;let U,W;if(d>1e-4){U=a+e/d*r;W=b+f/d*r;}else if(mx-Math.abs(u)<mz-Math.abs(v)){U=Math.sign(u||1)*(mx+r);W=v;}else{U=u;W=Math.sign(v||1)*(mz+r);}x=o[0]+U*c+W*s;z=o[1]-U*s+W*c;m=1;}
     if(m){pos.x=L.X-z;pos.z=L.Z+x;}};
-  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-L.X,z-L.Z)<220,monta:()=>{},pronta:()=>feita||!!L.erro});
-  let obra=null;const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;if(!fase&&d<1100){fase=1;abre().catch(e=>{console.error('Lagoa: '+e.message);L.erro=e.message;});}
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-L.X,z-L.Z)<220,monta:()=>{comeca();avanca(10);},pronta:()=>feita&&fase>1||!!L.erro});
+  /* a tela de passagem também empurra a obra: ela não depende do relógio do mundo, que para na pausa */
+  let obra=null;const comeca=()=>{if(fase)return;fase=1;abre().then(()=>{fase=2;}).catch(e=>{console.error('Lagoa: '+e.message);L.erro=e.message;});},avanca=ms=>{if(feita)return;obra=obra||monta();const t=performance.now();while(performance.now()-t<ms)if(obra.next().done)break;};
+  const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);const p=player.pos,d=hyp(p.x-L.X-120,p.z-L.Z),on=player.zone==='vila'&&d<1500;raiz.visible=on&&feita;if(!on)return;if(d<1100)comeca();
     for(const[h,q,b]of pecas){const c=camera.position;h.visible=hyp(c.x-(L.X-b.center.z),c.z-(L.Z+b.center.x))<q+b.radius;}
-    if(!feita){obra=obra||monta();const t=performance.now();while(performance.now()-t<5)if(obra.next().done)break;return;}
+    if(!feita){avanca(5);return;}
     for(const q of perto){const e=hyp(camera.position.x-q.x,camera.position.z-q.z);q.a.visible=e<40;q.b.visible=e>=40&&e<95;}};
 }
 </script>
