@@ -54,6 +54,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 3 | HUD: ordem nova do losango, estado abaixo das barras, uma fila só de mensagens, conta de dados da luta fora da tela | No jogo desde 22/12; falta conferir em luta de chefe e com controle |
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
+| 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | Mochila, HUD e peso das armaduras no jogo em 26/12; ficha, fogueira azul e montaria em imagem, esperando Felipe ([PROGRESSAO.md](PROGRESSAO.md)) |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |

@@ -8,23 +8,25 @@ Lutar, ganhar Lume, achar uma fogueira azul, subir um nível, usar um item que a
 
 ## Nível
 
+Pedido de Felipe em 26/12: 5 pontos por nível, máximo de 99, curva exponencial.
+
 - **Só em fogueira azul.** Fogueira comum descansa, aquece, cozinha e repara. A ficha é de leitura: sem botão de subir de nível.
-- Um nível dá **até 3 pontos**, escolhidos ali mesmo; dá para voltar atrás antes de entregar o Lume.
-- Custo do nível n para o seguinte: `150 × n^1,35`. Do 1: 150. Do 7: 2.075. Do 12: 4.295. Do 20: 8.565.
-- No perigo certo, isso é uns 15 inimigos comuns por nível no começo e uns 26 depois; chefe encurta.
+- Um nível dá **5 pontos**, escolhidos ali mesmo; dá para voltar atrás antes de entregar o Lume.
+- Custo do nível n para o seguinte: `200 × 1,06^(n-1)`. Do 1: 200. Do 12: 380. Do 28: 964. Do 50: 3.476. Do 75: 14.916. Do 98: 56.977. Do 1 ao 99: 1.003.259 Lume.
+- Pela tabela de inimigos, são 786 mortes comuns do 1 ao 99, sem contar chefes: 75, 89, 131, 201 e 292 por faixa.
 - Um lugar proposto por região para a fogueira azul: Nevoeiro, Aldermere, Salmoura, Derradeira, Ferrugal, Aurelia, Hrafnvik e Ukhumar. Fora das casas, sem marcador; a cor se vê de longe à noite.
 - Saem a experiência e as três melhorias avulsas da fogueira (vida, fôlego e dano).
 - Quem já tem save recebe em pontos e Lume o que tinha comprado; nada se perde.
-- Aos 30 níveis são 132 pontos de 320: dá para dois atributos altos e um médio, não para tudo.
+- No nível 99 são 570 pontos de 792: não dá para ter tudo.
 
-## Oito atributos, de 1 a 40
+## Oito atributos, de 1 a 99
 
-Todos começam em 5, mais 5 pontos da origem. Valor efetivo `ef`: cada ponto até 20 vale 1; de 21 a 30 vale 0,5; de 31 a 40 vale 0,25.
+Valor efetivo `ef`: cada ponto até 30 vale 1; de 31 a 60 vale 0,5; de 61 a 99 vale 0,25.
 
 | Atributo | O que faz | Conta de partida |
 |---|---|---|
-| Vigor | vida, frio e doença | vida `60 + 8 × ef` |
-| Fôlego | golpes, esquivas e carga | fôlego `70 + 4 × ef`; peso vestido `30 + 2,5 × ef` kg |
+| Vigor | vida, frio e doença | vida `50 + 6 × ef` |
+| Fôlego | golpes, esquivas e carga | fôlego `70 + 3 × ef`; peso vestido `28 + 1,5 × ef` kg |
 | Força | arma pesada, firmeza do escudo | pela nota da arma |
 | Agilidade | lâmina leve, qualidade da esquiva | pela nota da arma |
 | Percepção | arco, besta e ponto fraco | pela nota da arma |
@@ -32,9 +34,28 @@ Todos começam em 5, mais 5 pontos da origem. Valor efetivo `ef`: cada ponto at�
 | Carisma | preços e conversas | como hoje |
 | Sorte | achados e golpe crítico | como hoje |
 
+## Classes
+
+Proposta de 26/12, esperando Felipe. Todas nascem no nível 1 com **80 pontos**, distribuídos de modo diferente. Nenhuma fecha caminho: a classe é o ponto de partida.
+
+| Classe | Vig | Fôl | For | Agi | Per | Int | Car | Sor |
+|---|---|---|---|---|---|---|---|---|
+| Cavaleiro | 14 | 13 | 14 | 7 | 7 | 8 | 11 | 6 |
+| Guerreiro | 13 | 12 | 15 | 10 | 8 | 6 | 8 | 8 |
+| Caçador | 10 | 12 | 9 | 12 | 15 | 8 | 6 | 8 |
+| Ladrão | 8 | 11 | 7 | 15 | 12 | 8 | 8 | 11 |
+| Penitente | 15 | 11 | 13 | 7 | 7 | 11 | 10 | 6 |
+| Coveiro | 12 | 14 | 13 | 8 | 9 | 9 | 5 | 10 |
+| Druida | 12 | 12 | 8 | 9 | 13 | 13 | 6 | 7 |
+| Bruxo | 8 | 9 | 7 | 10 | 11 | 16 | 7 | 12 |
+| Bardo | 9 | 10 | 7 | 12 | 10 | 10 | 15 | 7 |
+| Enjeitado | 10 | 10 | 10 | 10 | 10 | 10 | 10 | 10 |
+
+Guerreiro, Ladrão, Bardo, Bruxo e Druida já existem no jogo com esses nomes, e há falas que dependem deles.
+
 ## Armas
 
-- Cada arma pede atributo e cresce com ele. Notas, por ponto efetivo: A 4,5%; B 3,4%; C 2,4%; D 1,4%.
+- Cada arma pede atributo e cresce com ele. Notas, por ponto efetivo: A 3%; B 2,2%; C 1,6%; D 0,9%.
 - Dano: `base × (1 + soma das notas × ef) × (1 + 8% por reforço)`.
 - Abaixo do pedido: dano × 0,6 e mais fôlego por golpe.
 - Reforço de +1 a +5 na forja, com metal achado no mundo e Lume.
@@ -43,7 +64,7 @@ Todos começam em 5, mais 5 pontos da origem. Valor efetivo `ef`: cada ponto at�
 
 ## Peso vestido
 
-Regra em `src/v8/89zz8-peso.js`, pedida por Felipe em 26/12. Conta só o que está no corpo: armadura, peças, armas nas mãos e escudo. O limite é `30 + 2,5 × Fôlego` kg; até o Fôlego existir, vale a Resistência.
+Regra em `src/v8/89zz8-peso.js`, pedida por Felipe em 26/12. Conta só o que está no corpo: armadura, peças, armas nas mãos e escudo. Hoje no jogo o limite é `30 + 2,5 × Resistência` kg; com a progressão nova passa a `28 + 1,5 × ef` do Fôlego.
 
 | Passo | Até | Corrida | Natação | Ritmo do golpe | Gasto de fôlego | Volta do fôlego |
 |---|---|---|---|---|---|---|
@@ -66,10 +87,11 @@ Caminhos e Fama, por decisão de Felipe em 26/12. A vila ainda lembra do que o j
 
 | Região | Nível | Vida do comum | Dano do comum | Lume do comum |
 |---|---|---|---|---|
-| Vila do Nevoeiro e Lagoa | 1 a 6 | 110 | 28 | 45 |
-| Aldermere, Salmoura e estradas | 6 a 12 | 220 | 45 | 110 |
-| Charco, Derradeira, Ferrugal e Aurelia | 12 a 20 | 330 | 70 | 240 |
-| Hrafnvik e Ukhumar | 20 a 30 | 460 | 95 | 420 |
+| Vila do Nevoeiro e Lagoa | 1 a 12 | 130 | 28 | 40 |
+| Aldermere, Salmoura e estradas | 12 a 28 | 270 | 50 | 110 |
+| Charco, Derradeira, Ferrugal e Aurelia | 28 a 50 | 370 | 64 | 320 |
+| Hrafnvik e Ukhumar | 50 a 75 | 470 | 76 | 950 |
+| Mausoléus, dragões e o que não se deve enfrentar | 75 a 99 | 620 | 95 | 2.600 |
 
 - No nível certo, o comum cai em 3 ou 4 golpes e derruba em uns 5; com a melhor armadura da região, mais.
 - O corpo avisa: armadura, arma e postura mudam com o perigo. Sem número na tela.
