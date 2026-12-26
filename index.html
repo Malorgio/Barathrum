@@ -91092,14 +91092,14 @@ territorio:{
     fogo:{classe:'raro',dias:[24,40],raio:8,som:['uivo',.5,.6],bicho:1}};
   /* dens = quantos territórios em cem têm dono; o resto é respiro */
   const TERRA={
-    brejo:{dens:.62,q:{esqueleto:72,matilha:14,javali:14}},
-    cinza:{dens:.52,q:{esqueleto:64,fogo:16,matilha:20}},
-    seco:{dens:.46,q:{esqueleto:62,matilha:22,javali:10,fogo:6}},
-    areia:{dens:.34,q:{esqueleto:74,matilha:20,fogo:6}},
-    pinho:{dens:.50,q:{esqueleto:42,matilha:26,javali:20,urso:12}},
-    mata:{dens:.48,q:{esqueleto:42,matilha:24,javali:24,urso:10}},
-    gelo:{dens:.40,q:{esqueleto:52,matilha:26,urso:22}},
-    capim:{dens:.36,q:{esqueleto:54,javali:26,matilha:20}}};
+    brejo:{dens:.78,q:{esqueleto:72,matilha:14,javali:14}},
+    cinza:{dens:.68,q:{esqueleto:64,fogo:16,matilha:20}},
+    seco:{dens:.62,q:{esqueleto:62,matilha:22,javali:10,fogo:6}},
+    areia:{dens:.46,q:{esqueleto:74,matilha:20,fogo:6}},
+    pinho:{dens:.68,q:{esqueleto:42,matilha:26,javali:20,urso:12}},
+    mata:{dens:.65,q:{esqueleto:42,matilha:24,javali:24,urso:10}},
+    gelo:{dens:.54,q:{esqueleto:52,matilha:26,urso:22}},
+    capim:{dens:.50,q:{esqueleto:54,javali:26,matilha:20}}};
   const terra=T.terra=(x,z)=>{let b='capim',m=.25;for(const k in TERRA){if(k==='capim')continue;const p=MP.peso(k,x,z);if(p>m){m=p;b=k;}}return b;};
 
   /* ================= ONDE ================= */
@@ -91156,7 +91156,7 @@ territorio:{
     else if(e==='mercenario'){const L=V8.mercenarios;if(!L.leva(F,b.m))return false;b.mortos=()=>L.mortos|L.rendidos;b.corpos=()=>L.L;}
     else{const t=[[1,0,2],[1,2,0],[0,1,2],[2,1,0],[0,2,1],[1,0,2]][b.troca].slice(0,b.quantos).filter((_,k)=>!(b.m>>k&1));b.pos=t.map((_,k)=>({x:0,z:0,yaw:0}));b.arruma=()=>b.pos.forEach((p,k)=>{const q=F.mundo(LUG[k][0],LUG[k][1]);p.x=q.x;p.z=q.z;p.yaw=volta(F.yaw+LUG[k][2]);});b.arruma();
       const av=V8.esqueletos.leva(F.X,F.Z,t,k=>b.pos[k]);if(!av)return false;b.av=av;b.cheio=(1<<b.quantos)-1;const m0=b.m,vagas=[];for(let k=0;k<b.quantos;k++)if(!(m0>>k&1))vagas.push(k);
-      b.corpos=()=>t.map(i=>V8.esqueletos.L[i]).filter(Boolean);b.mortos=()=>{let m=m0;b.corpos().forEach((a,k)=>{if(a.e&&a.e.dead)m|=1<<vagas[k];});return m;};}
+      b.corpos=()=>t.map(i=>V8.esqueletos.L[i]).filter(Boolean);let m=m0;/* morto é morto, mesmo depois que o corpo longe sai da conta */b.mortos=()=>{b.corpos().forEach((a,k)=>{if(a.e&&a.e.dead)m|=1<<vagas[k];});return m;};}
     b.cheio=b.cheio||CHEIO[e];return true;};
   const tiraCorpo=b=>{if(b.e==='matilha'||b.e==='fogo')V8.caesLuta.devolve(b.e);else if(b.e==='urso'||b.e==='javali')V8.ferasLuta.devolve(b.e);else if(b.e==='mercenario')V8.mercenarios.devolve();else V8.esqueletos.devolve();};
   const anota=(...a)=>{T.log.push([gameDay,+dayCycle.hour.toFixed(1),...a]);if(T.log.length>120)T.log.shift();};
