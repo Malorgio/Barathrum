@@ -16,7 +16,7 @@ export const materias=(TX,U)=>{const mt=(n,o)=>material('ogro-'+n,o),pe={c:TX['c
     olho:junta(mt('olho',{...pe,rel:0}),`{vec2 q=abs(vB.x)>.0?vec2(abs(vB.x)-.0315,vB.y-3.250):vec2(0.);float r=length(q);cc=mix(vec3(.46,.40,.33),vec3(.34,.12,.09),smoothstep(.006,.014,r)*.6);cc=mix(cc,vec3(.13,.10,.055),smoothstep(.0068,.0058,r));cc=mix(cc,vec3(.004),smoothstep(.0032,.0026,r));gRu=.06;gH=0.;}`),
     couro:junta(mt('couro',{c:TX['couro-c'],n:TX['couro-n'],e:.45,ganho:.55,sat:.6,rel:1.3}),`{cc*=mix(vec3(.55,.42,.32),vec3(1.05,.86,.66),n2);cc=mix(cc,cc*.35,smoothstep(.55,.75,n4)*.6);gRu=mix(.55,.85,n4);}`+lodo),
     saco:junta(mt('saco',{c:TX['canhamo-c'],n:TX['canhamo-n'],e:.30,ganho:.55,sat:.6,rel:1.5}),`{cc*=mix(vec3(.55,.48,.38),vec3(.95,.86,.70),n2);cc=mix(cc,cc*vec3(.30,.25,.20),smoothstep(.50,.72,n4*.6+n1*.4)*.75);gRu=.95;}`+lodo),
-    corda:mt('corda',{c:TX['canhamo-c'],n:TX['canhamo-n'],e:.10,ganho:.42,sat:.6,rel:1.4}),viga:mt('viga',{c:TX['viga-c'],n:TX['viga-n'],e:.75,ganho:.34,sat:.45,rel:1.5}),
+    corda:mt('corda',{c:TX['canhamo-c'],n:TX['canhamo-n'],e:.10,ganho:.42,sat:.6,rel:1.4}),viga:mt('viga',{c:TX['viga-c'],n:TX['viga-n'],e:.75,ganho:.62,sat:.5,rel:1.5}),
     ferro:junta(mt('ferro',{c:TX['couro-c'],n:TX['couro-n'],e:.18,ganho:1,sat:0,rel:.7}),`{float fe=smoothstep(.35,.65,n4*.6+n2*.4);cc=mix(vec3(.050,.046,.043),vec3(.190,.075,.028),fe);gRu=mix(.45,.90,fe);gH+=.0010*fe*n4;}`),
     ouro:junta(mt('ouro',{c:TX['couro-c'],n:TX['couro-n'],e:.1,ganho:1,sat:0,rel:.1}),`{cc=vec3(.78,.50,.16)*(.7+.4*n4);gRu=.24;}`),
     unha:junta(mt('unha',{c:TX['couro-c'],n:TX['couro-n'],e:.1,ganho:1,sat:0,rel:.1}),`{cc=mix(vec3(.12,.085,.050),vec3(.34,.26,.16),n4);gRu=.42;}`),

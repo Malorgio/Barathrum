@@ -1,0 +1,9 @@
+/* A pedreira do ogro, em peças: o jogo as espalha pelo corte do morro. z=0 é o meio da peça; y=0, o chão. */
+import {mt,r_} from '../../ferrugal/trecho/kit.js';
+export const PECAS=[
+  /* 0: o esteio que ficou, com a dobradiça e o toco de tábua */o=>{o.viga([0,-.6,0],[-.05,2.25,0],.21,.20,{tom:.75,tosco:.012});o.pedra('rocha',.25,.05,.2,.24,{tom:.6,sy:.7});o.pedra('rocha',-.25,.04,-.2,.2,{tom:.55,sy:.6});for(const y of[.65,1.65]){o.tubo('ferro',[-.14,y-.08,0],[-.14,y+.08,0],.022,8,{tom:.8});o.viga([-.14,y,0],[-.55,y-.03,.12],.055,.03,{tom:.7});}},
+  /* 1: o buraco do que ele arrancou, e as tábuas da porteira */o=>{for(let i=0;i<9;i++){const a=i*.7;o.pedra('rocha',Math.cos(a)*.38,.04,Math.sin(a)*.38,r_(.08,.17),{tom:.5,sy:.6});}for(const[x,z,q,l]of[[1.7,.5,.4,2.1],[3.3,-.3,-.25,1.8],[4.2,.7,1.2,1.5],[2.6,-1,.1,2.4]])o.viga([x-Math.cos(q)*l/2,.05,z-Math.sin(q)*l/2],[x+Math.cos(q)*l/2,.07,z+Math.sin(q)*l/2],.15,.032,{tom:r_(.6,.8),tosco:.005});},
+  /* 2 a 4: blocos cortados, deixados onde caíram */...[[.9,.62,.74],[.62,.48,.55],[1.25,.50,.62]].map(([w,h,d])=>o=>o.caixa('pedra',0,h*.42,0,w,h,d,{b:.03,jit:.05,tom:.64})),
+  /* 5 e 6: a bancada: o degrau de rocha que a cunha não soltou */...[[2.5,3.0,1.9],[1.9,2.2,2.1]].map(([w,h,d])=>o=>o.com(mt(0,0,0,0,0,.02),()=>{o.caixa('pedra',0,h*.38,0,w,h,d,{b:.06,jit:.14,tom:.52});o.caixa('pedra',w*.42,h*.16,d*.30,w*.6,h*.55,d*.7,{b:.05,jit:.10,tom:.56});})),
+  /* 7: o carro de mão, virado */o=>o.com(mt(0,.30,0,.1,.8,1.9),()=>{for(let i=0;i<5;i++)if(i!==2)o.caixa('tabua',-.4+i*.2,0,0,.18,.03,1.1,{jit:.015,tom:r_(.5,.8)});for(const s of[-1,1])o.viga([s*.36,-.04,-.7],[s*.30,-.02,1.35],.06,.06,{tom:.6});}),
+  /* 8: lascas de corte */o=>{for(let i=0;i<26;i++){const a=r_(0,6.3),r=1.7*Math.sqrt(r_(0,1));o.pedra('rocha',Math.cos(a)*r,.02,Math.sin(a)*r,r_(.05,.17),{tom:r_(.4,.7),sy:.6});}}];

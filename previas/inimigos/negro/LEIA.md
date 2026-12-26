@@ -2,7 +2,7 @@
 
 Guarda um segredo. Os dentes cresceram até costurar a boca, e dois chifres fecham o focinho como uma focinheira. 22 m do focinho à cauda, 24 m de asa. Baixo e comprido, quatro patas curtas, asa pequena deitada no flanco, cauda em lâmina.
 
-Está fora do jogo.
+Prévia aprovada por Felipe em 26/12.
 
 - **Ver:** servidor da pasta `previas/inimigos`, página `negro/index.html`.
 - **Refazer o corpo:** `negro/montar.html` grava `pronto/negro.bin`; `negro/olha.html` fotografa o resultado.
@@ -18,4 +18,6 @@ Também some no lodo, com o alto da cabeça e as placas de fora, e abre a asa pa
 
 **Fraqueza:** o papo mole, quando ergue o pescoço para soprar. Ferido ali, engasga. **Morte:** a costura arrebenta e a boca se abre pela primeira vez.
 
-**Falta:** som próprio, versão leve do corpo, lugar no pântano e luta.
+**No jogo:** `negro/assar.html` simplifica o corpo; depois `python3 ferramentas/negro.py` e `python3 build.py`. O lodaçal está em `src/v8/16p` e `88y4`; a luta, em `88zh`.
+
+**Falta:** som próprio.
