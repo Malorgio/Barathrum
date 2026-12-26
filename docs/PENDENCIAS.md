@@ -224,7 +224,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 Suspende a conferência do elenco, as mecânicas do roteiro e os áudios, listados acima.
 
-- [ ] 1. Documento de recriação: remoções, camada do além, culturas, origens, sistema e as 100 missões em ficha. Antes de qualquer código
+- [ ] 1. Documento de recriação: rascunho guardado ([RECRIACAO-FASE1.md](RECRIACAO-FASE1.md)). **Frente abandonada por Felipe em 26/12; não retomar sem ordem**
 - [ ] 2. Corpos e animação, com prova em vídeo a 30 FPS no M1
 - [ ] 3. Sistema jogável: atributos, perícias, classes, talentos, sobrevivência, perturbação e HUD
 - [ ] 4. Bestiários, ecossistema marinho, pesca e coleta

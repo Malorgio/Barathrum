@@ -27,7 +27,7 @@
       ba=sh-.5;bb=-fh+.38;L.d.push([B(.9,.52,.55),M(ba,.26,bb),.7],[B(.94,.08,.59),M(ba,.55,bb),.9]);col.push([ba,bb,.47,.3]);
       L.m.push([B(1.5,.05,.28),M(.2,1.5,-fh+.16),.9]);for(let k=0;k<4;k++)L.b.push([new THREE.CylinderGeometry(.08,.07,.18+k%2*.08,9),M(-.35+k*.36,1.62+k%2*.04,-fh+.16),1-.1*k]);}
       /* a porta: tábuas numa dobradiça no lado esquerdo do vão; abre para dentro */
-      const pg={fer:.65,sel:.75,der:.7,ukh:.8}[fl],bw=fh+(fl==='der'?.1:.15),porta=new THREE.Group();{const[hx,hz]=W(-pg,bw);porta.position.set(hx,y0+.02,hz);porta.rotation.y=ry;
+      const pg={fer:.65,sel:.75,der:.7,ukh:.64}[fl],bw=fh+(fl==='der'?.1:.15),porta=new THREE.Group();{const[hx,hz]=W(-pg,bw);porta.position.set(hx,y0+.02,hz);porta.rotation.y=ry;
         const f=new THREE.Mesh(new THREE.BoxGeometry(2*pg-.04,2.05,.06),woodD);f.position.set(pg,1.03,0);porta.add(f);
         for(const y of[.45,1.65]){const m=new THREE.Mesh(new THREE.BoxGeometry(2*pg-.2,.06,.02),ferroM);m.position.set(pg,y,-.04);porta.add(m);}
         porta.traverse(m=>{m.userData.keep=true;m.castShadow=true;});scene.add(porta);}
@@ -36,7 +36,7 @@
       for(const v of villagers)if(v[fl]&&v.home&&hyp(v.home.x-c.porta.x,v.home.z-c.porta.z)<.5)q.gente.push(v);
       Q.push(q);
       /* de dentro, à noite: destranca e sai */
-      {const[a,b]=W(0,fh-.55);addInteract('vila',a,b,1.1,'Destrancar e sair',()=>{const[x,z]=W(0,bw+1.3);player.pos.set(x,pisoH(x,z),z);V8.som&&V8.som('tabua',x,z,{v:.4,rate:.7,ref:4,legenda:'a tranca corre'});},{cond:()=>aqui===q&&!q.aberta});}}
+      {const[a,b]=W(0,fh-.55),poe=()=>addInteract('vila',a,b,1.1,'Destrancar e sair',()=>{const[x,z]=W(0,bw+1.3);player.pos.set(x,pisoH(x,z),z);V8.som&&V8.som('tabua',x,z,{v:.4,rate:.7,ref:4,legenda:'a tranca corre'});},{cond:()=>aqui===q&&!q.aberta});/* Ukhumar entra no fim da lista: o save conta os objetos pela ordem */if(fl==='ukh')queueMicrotask(poe);else poe();}}
     for(const[k,m]of[['m',wood],['d',woodD],['p',pano],['b',barroM]])if(L[k].length)V8.junta(L[k],m,'cidadesDentro');}
   /* os móveis seguram o passo (no referencial da casa: a para a direita, b para a porta) */
   const dentro=(q,x,z,f=0)=>{const dx=x-q.cx,dz=z-q.cz,a=dx*q.rx+dz*q.rz,b=dx*q.fx+dz*q.fz;return Math.abs(a)<q.sh-f&&Math.abs(b)<q.fh-f;};

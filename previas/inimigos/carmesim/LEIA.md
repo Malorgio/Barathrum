@@ -22,7 +22,11 @@ Referências de Felipe: William Blake, *O Grande Dragão Vermelho* (domínio pú
 - crista rasgada no pescoço e da garupa à ponta da cauda. Agora 28 m;
 - `poseK` levanta a cabeça quando o focinho encostaria no chão.
 
-No jogo da branch desde 26/12 (46 mil triângulos perto, 8 mil longe). Ruído do fogo virou imagem e o jato usa 150 pontos por segundo em vez de 210, para o sopro custar menos.
+No jogo desde 26/12 (46 mil triângulos perto, 8 mil longe). Ruído do fogo virou imagem e o jato usa 150 pontos por segundo em vez de 210, para o sopro custar menos.
+
+FPS medido no jogo em 26/12 (M1 na tomada, 1280x720): às 13 h, 34 a 41 com ele parado, 36 a 39 no sopro e 43 a 50 sem ele; às 23 h, 40 a 50, 36 a 48 e 48 a 60. O pior quadro ficou em 124 ms.
+
+Passada com fogo: começa entre 64 e 86 m, para o jato cair em quem fica parado; correr para o lado basta para escapar.
 
 | Movimento | Aviso | Como escapar |
 |---|---|---|

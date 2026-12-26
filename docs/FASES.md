@@ -27,7 +27,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
 | Ferrugal | 5 feita: auditoria e sons em 23/12. 4 feita: interiores aprovados por Felipe em 23/12, gente nas salas e três turnos no jogo | ouvir os sons; olhar o pátio, no limite dos 30 FPS |
-| Ukhumar | 3, no jogo desde 22/12 | interiores das casas |
+| Ukhumar | 3, no jogo desde 22/12 | seis casas de pátio abertas em 26/12, com o sim de Felipe; falta mais vida na rua à noite |
 | Derradeira | 4 no jogo desde 25/12: estalagem por dentro, padre e noite de portão fechado; catedral que lembra Notre Dame em teste (`itens/ambiente`) | ver a catedral no jogo e medir FPS no pátio; móveis próprios |
 | Salmoura | no jogo, com maré; imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
 | Hrafnvik | 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
@@ -293,6 +293,19 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 | 3 | Gundar em movimento e no jogo: animação dos golpes, reações, fases, arena que quebra, entrada, morte; ligar a câmara à mina; peso reduzido; 42 FPS nas três fases, medido no M1 | No jogo e na `main` desde 23/12; **falta Felipe aprovar o chefe jogando.** Golpe crítico provado em 23/12: morte, recusa junto à parede, escora partindo aos 16 s e 40 a 45 FPS na cena às 17h40, 25 às 18h com o Mac lento por causa não achada, 43 às 18h12 na versão da `main`; a primeira cena depois de abrir engasgava meio segundo, porque o jogo desenhava a vila atrás da parede: com o conserto, o pior quadro caiu de 415–445 para 52–104 ms, e a câmera junto à parede mantém o jogador no quadro (na `main` desde 23/12, à noite); não provado com uma pessoa jogando nem nas fases 2 e 3 (ver `previas/chefes/LEIA.md`). Faltam os sons e a trilha |
 | 4 | Os outros doze, um por vez, cada um com prévia. Damião só depois do mosteiro de Aldermere | Por fazer |
 | 5 | Trilha: gravações licenciadas. Perguntar a Felipe antes de baixar, com nome, origem e tamanho | Por fazer |
+
+## 16b. Criaturas e inimigos ([CRIATURAS.md](CRIATURAS.md))
+
+Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
+| 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
+| 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
+| 4 | Ogro | Prévia em obra |
+| 5 | Os outros quatro dragões, Memórias, Ecos e Remorso, Tormento, drakes | Por fazer |
+| 6 | Três paladinos e nove reis | Por fazer |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
 

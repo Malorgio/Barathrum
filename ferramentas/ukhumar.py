@@ -63,6 +63,21 @@ P=t(P,"textureCube(e,L,1.).rgb;","textureCube(e,g_*L,1.).rgb*.42;")
 P=t(P,"gl_FragColor=vec4(col,.97);","gl_FragColor=vec4(mix(fc,col*dia,exp(-fd*fd*D*D)),.97);")
 P=t(P,"const uT={value:0};","const uT={value:0},uDia={value:1},uFd={value:0},uOlho={value:new THREE.Vector3()};")
 imp="const {"+",".join(sorted(set(nomes)))+"}=base;\n"
+# casas de pátio (16i2 e 88p4): os blocos que viram casa saem mudos, sem mexer no sorteio das outras peças
+def dep(s,a,b):
+    assert s.count(a)==1,(s.count(a),a[:80]);return s.replace(a,a+b)
+CASAS=[("const poe=(mat,g,m,tom=1)=>{","if(poe.mudo)return;"),("const ins=(k,g,mat,m,t)=>{","if(poe.mudo)return;"),("const modelo=(nome,m,t)=>{","if(poe.mudo)return;"),
+ ("const QU=[];const casario=()=>{","K.casas=[];"),
+ ("const casa=(x0,x1,z0,z1,h,f)=>{const y=0;","poe.mudo=!!K.LARES&&Object.values(K.LARES).some(c=>c.n===K.casas.length);K.casas.push([x0,x1,z0,z1,h,f].map(v=>+v.toFixed(3)));"),
+ ("let x=-48;const W=2.55;while(x>-84){","poe.mudo=false;"),
+ ("vida();await folga();casario();","if(V8.ukhCasas&&K.LARES)V8.ukhCasas(K.LARES,{M,PI,R,r_,m4,poe,ins,bloco,torno,tom,modelo,mod,pano,vaso,monte,mesa,aduelas,entulho,laje:lajeChao,ameias,pend,FOGOS,CORES,talude});")]
+for a,b in CASAS:
+    if a in B:B=dep(B,a,b)
+    else:P=dep(P,a,b)
+X_="const piso=(x0,x1,z0,z1,y,f,falta=.02)=>{"
+if X_ in B:B=t(B,X_,"const lajeChao=laje;"+X_)
+else:P=t(P,X_,"const lajeChao=laje;"+X_)
+P=t(P,"piso(-86,-46,-5,5,.0,","poe.mudo=false;piso(-86,-46,-5,5,.0,")
 cab=open('ferramentas/ukhumar-cabeca.js').read();fim=open('ferramentas/ukhumar-regras.js').read()
 out=cab+"  const obra=async()=>{\n  const base=(()=>{\n"+B+"\nreturn{"+",".join(sorted(set(nomes)))+"};})();\n  "+imp+P+"\n  await monta();\n  return{uT,uDia,uFd,uOlho,LODS,atualizaLod,M,PC,comNiveis,ralo,dados:{DEGR,CAIXAS,LANCES,PATAMAR,QU},FOGOS};};\n"+fim
 open('src/v8/88p-ukhumar.js','w').write(out);print(len(out))
