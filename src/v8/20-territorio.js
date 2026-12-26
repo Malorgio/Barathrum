@@ -1,5 +1,7 @@
 /* ---------- V8.2 — TERRITÓRIO ---------- */
 /* construtor de malha compartilhado pelos módulos V8 */
+/* quanto uma pedra de raio R tem de afundar para a borda de baixo não ficar no ar; -1 quando o paredão não a segura */
+V8.assenta=(x,z,R)=>{const g=groundH(x,z);let lo=g;for(let i=0;i<6;i++)lo=Math.min(lo,groundH(x+Math.cos(i*1.047)*R,z+Math.sin(i*1.047)*R));const c=g-lo;return c>R*1.25?-1:c*.75;};
 class V8Geo{
   constructor(){this.p=[];this.n=[];this.u=[];this.c=[];this.i=[];this.x={};}
   get count(){return this.p.length/3;}

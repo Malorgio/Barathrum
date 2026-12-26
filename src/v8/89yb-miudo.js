@@ -26,7 +26,7 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
   /* ---- quadra ---- */
   const Q=new THREE.Quaternion(),Eu=new THREE.Euler(),M=new THREE.Matrix4(),P_=V(0,0,0),S_=V(1,1,1),QU=new Map(),k_=(a,b)=>(a+2000)*4096+b+2000;
   const gera=(a,b)=>{const r=rnd((a+1500)*1237+(b+1500)*2903+9),q=[],x0=a*T,z0=b*T,cx=x0+T/2,cz=z0+T/2;if(hyp(cx,cz)<1050||I.costa(cx,cz)<5||I.cidade&&I.cidade(cx,cz)||V8.destino&&V8.destino('vila',cx,cz)[0]!=='A província')return q;/* I.cidade não conhece todas as cidades: nada de graveto no mármore */
-    const w=n=>V8.relevo.peso(n,cx,cz),ge=w('gelo')>.45,ci=!ge&&w('cinza')>.35,ar=!ge&&!ci&&w('areia')>.35,br=!ge&&!ci&&!ar&&w('brejo')>.35,se=!ge&&!ci&&!ar&&!br&&w('seco')>.5,bo=I.bosque(cx,cz);
+    const w=n=>V8.relevo.peso(n,cx,cz),yc=groundH(cx,cz),nevado=yc>185||I.cordK(cx,cz)>.3&&yc>145,/* no alto nevado nada de moita verde: é pedra com neve */ge=w('gelo')>.45||nevado,ci=!ge&&w('cinza')>.35,ar=!ge&&!ci&&w('areia')>.35,br=!ge&&!ci&&!ar&&w('brejo')>.35,se=!ge&&!ci&&!ar&&!br&&w('seco')>.5,bo=I.bosque(cx,cz);
     const ok=(x,z,tr)=>{if(I.trilha(x,z)[0]<tr||V8.semCapim&&V8.semCapim(x,z)||terrainAt('vila',x,z).water)return false;const o=I.rio(x,z);return o[0]>o[2]+1;};
     const poe=(id,x,z,e,sy,af,tom,deita)=>{const y=groundH(x,z),gx=(groundH(x+.4,z)-y)/.4,gz=(groundH(x,z+.4)-y)/.4;if(hyp(gx,gz)>1.3)return;Q.setFromEuler(Eu.set(deita?Math.atan(gz)*.9:Math.atan(gz)*.4,r()*6.283*(deita?0:1),deita?-Math.atan(gx)*.9:-Math.atan(gx)*.4,'XZY'));if(deita)Q.multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),r()*6.283));
       q.push([id,M.compose(P_.set(x,y-af*e,z),Q,S_.set(e,e*sy,e)).toArray(),tom||[1,1,1]]);};
