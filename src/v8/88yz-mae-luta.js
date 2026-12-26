@@ -92,7 +92,7 @@ if(V8.charcoMae&&V8.mae){
 
     /* ================= LEVAR GOLPE ================= */
     leva_(dano){const e=this.e;if(!e||this.est==='ausente')return;const[a,b]=this.loc(player.pos.x,player.pos.z),an=Math.abs(Math.atan2(a,b+.3)),frente=an<.85,rec=this.est==='recua';let f=rec?1.5:frente?.4:1;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;
-      /* de lado e por trás, o golpe chega ao ovo vivo mais perto */if(!frente&&!rec){let m=1.75,q=null;for(const o of this.ov){if(!o.v)continue;const c=CENTRO[o.i].c,d=H(a-c[0],b-c[2]);if(d<m){m=d;q=o;}}if(q){f=1.15;q.hp-=dano;if(q.hp<=0){this.estoura(q);L.estourou++;this.chora(1,1.3);if(!GOLPE[this.clip])this.toca('dano',.08);}}}
+      /* de lado e por trás, o golpe chega ao ovo vivo mais perto */if(!frente&&!rec){let m=3.6,q=null;/* o corpo afasta quem bate: o ovo do meio também tem de ser alcançável */for(const o of this.ov){if(!o.v)continue;const c=CENTRO[o.i].c,d=H(a-c[0],b-c[2]);if(d<m){m=d;q=o;}}if(q){f=1.15;q.hp-=dano;if(q.hp<=0){this.estoura(q);L.estourou++;this.chora(1,1.3);if(!GOLPE[this.clip])this.toca('dano',.08);}}}
       let d=Math.max(1,Math.round(dano*f));{const h=e.hp;e.hp=h+1e5;_de(e,d,0);d=h+1e5-e.hp;e.hp=h;}const q=e.pos;spawnBurst(q.x,chao(q.x,q.z)+.8,q.z,frente?0x4a4330:0x7a1c16,6);
       if(e.hp-d<=0){this.morre();return;}e.hp-=d;e.hurtT=.12;if(this.est==='ilha')this.acorda();if(rec)return;
       if(!this.vivos){this.est='recua';this.foge=0;this.e.alert=0;this.toca('dano',.08);this.chora(1,.75);return;}
