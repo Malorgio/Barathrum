@@ -13,7 +13,7 @@ Referências de Felipe: William Blake, *O Grande Dragão Vermelho* (domínio pú
 - **Voo:** batida de 2,6 s com a ponta atrasada e a asa dobrada na subida. Decola em 5,2 s, de pé nas pernas; pousa em 5,6 s, pernas primeiro.
 - **Bolsa:** enche em três goladas, com o óleo pesando embaixo.
 
-**Terceira versão (26/12, só na prévia, espera Felipe).** O jogo ainda usa o corpo da segunda. Felipe apontou um modelo do Sketchfab como base; ele não tem licença nem download e é personagem de série. Nada dele foi baixado nem copiado; ficou só a direção:
+**Terceira versão (26/12).** Felipe apontou um modelo do Sketchfab como base; ele não tem licença nem download e é personagem de série. Nada dele foi baixado nem copiado; ficou só a direção:
 
 - anda baixo, peito perto do chão, pescoço estendido; só ergue a cabeça para armar o golpe e encher a bolsa;
 - cabeça em cunha, um terço mais longa; dois pares de chifres deitados para trás, um quebrado. O chifre que entra na testa fica;
@@ -22,12 +22,12 @@ Referências de Felipe: William Blake, *O Grande Dragão Vermelho* (domínio pú
 - crista rasgada no pescoço e da garupa à ponta da cauda. Agora 28 m;
 - `poseK` levanta a cabeça quando o focinho encostaria no chão.
 
-Se aprovada: refazer `assar.html` e `ferramentas/carmesim.py` e repetir as provas da luta (alcance do bote e altura da cabeça mudaram).
+No jogo da branch desde 26/12 (46 mil triângulos perto, 8 mil longe). Ruído do fogo virou imagem e o jato usa 150 pontos por segundo em vez de 210, para o sopro custar menos.
 
 | Movimento | Aviso | Como escapar |
 |---|---|---|
 | Bote | 1,00 s | sair do lado; a cabeça fica no chão 0,7 s |
-| Pancada de asa | 1,25 s | entrar por baixo |
+| Pancada de asa | 1,25 s | rolar para o outro lado |
 | Cauda | 1,30 s | colar na perna |
 | Incha e sopra | 1,70 s com a bolsa enchendo | furar a bolsa cheia: queima nele |
 

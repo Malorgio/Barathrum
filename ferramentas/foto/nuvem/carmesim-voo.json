@@ -3,7 +3,8 @@
 "passos": [
 {
 "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};\nconst P0=V8.torreQ,q0=P0.mundo(3,12);teleport('vila',q0.x,q0.z,0,true);await new Promise(r=>setTimeout(r,700));{const p=document.getElementById('pas');for(let i=0;i<50&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await new Promise(r=>setTimeout(r,250));}}player.pos.x=q0.x;player.pos.z=q0.z;setDayHour(12);\nwindow.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};const L=window.L=V8.carmesimLuta;window.o={};await L.monta();if(L.erro)return 'MONTA '+L.erro;const D=window.D=L.D,p=window.p=L.quem();window.em=(x,z)=>{const[a,b]=D.mun(x,z);p.pos.x=a;p.pos.z=b;};\nwindow.vida=setInterval(()=>{p.hp=p.maxHp;p.bleed=0;p.st=p.maxSt;if(D.C.g.visible){const a=Math.atan2(D.x-p.pos.x,D.z-p.pos.z);p.yaw=a;camYaw=a+.2;}},20);p.pos.x=q0.x;p.pos.z=q0.z;await w(4000);if(D.est==='ausente')D.sinal();D.tc=39;const t=await ate(()=>D.est==='luta'&&!D.clip,40000);return{pousou:t,est:D.est,tc:D.tc,p:[p.pos.x|0,p.pos.z|0]};",
-"v": "return __er"
+"v": "return __er",
+"n": "pousou"
 },
 {
 "js": "em(0,9.6);D.toca('morde',.1);await ate(()=>D.t>1.9,4000);em(1.7,7.8);await w(60);o.parte=D.parte;for(let i=0;i<4;i++)L.bate(30);o.corte=L.corte;await ate(()=>!D.clip,5000);D.tP=.1;em(0,16);window.h0=D.e.hp;D.toca('sopro',.2);o.fura=await ate(()=>D.clip==='engasga',4000);await ate(()=>D.t>1.0,3000);return o;",
