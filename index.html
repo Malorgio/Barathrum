@@ -65051,6 +65051,7 @@ V8.REGUA=1.15;
    serra abre numa estrada de 2,4 km até o lago de Salmoura. Aqui moram só as
    contas: forma da terra, traçado, o que segura o passo. As malhas são em 84. */
 {
+  V8.ALDRIO=/[?&]aldermere=rio/.test(location.search);/* a cidade do rio (16zf, 89zh3): as estradas saem dos portões dela */
   const {mix,ss,clamp,fbm}=V8,hyp=Math.hypot;
   const _g0=groundH,LIM=WORLD/2;
   /* a serra: a mesma conta da malha de horizonte, agora também chão de verdade */
@@ -65059,7 +65060,7 @@ V8.REGUA=1.15;
     const rid=1-Math.abs(fbm(x*.0052+20,z*.0052+11,5)*2-1),big=fbm(x*.0021+3,z*.0021+8,3),env=ss(.02,.36,q)*(.62+.38*ss(.3,.8,q));
     return env*(Math.pow(rid,2.1)*(150+big*250)+big*70)*(1-sul*.86);};
   /* traçado: pontos do mapa-mestre, a cada 2 m */
-  const C=new T3.CatmullRomCurve3([[16,140],[9,172],[0,205],[-70,330],[-210,460],[-300,600],[-190,790],[10,930],[50,1050],[-40,1200],[-260,1370],[-350,1500],[-290,1690],[-130,1840],[-100,1950],[-190,2090],[-300,2196]].map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');
+  const C=new T3.CatmullRomCurve3([...(V8.ALDRIO?[[-22,186],[-21,198],[-22,216]]:[[16,140],[9,172],[0,205]]),[-70,330],[-210,460],[-300,600],[-190,790],[10,930],[50,1050],[-40,1200],[-260,1370],[-350,1500],[-290,1690],[-130,1840],[-100,1950],[-190,2090],[-300,2196]].map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');
   const LEN=C.getLength(),N=Math.round(LEN/2),PX=new Float32Array(N+1),PZ=new Float32Array(N+1),PH=new Float32Array(N+1);
   C.arcLengthDivisions=1200;C.updateArcLengths();for(let i=0;i<=N;i++){const p=C.getPointAt(i/N);PX[i]=p.x;PZ[i]=p.z;}
   /* grade de busca: em que trecho da estrada estou mais perto */
@@ -65384,7 +65385,7 @@ if(!/[?&]aldermere=(antiga|rio)/.test(location.search)){
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale: daí para cima é a cabeceira */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[-64,-39.5],[-74,-47],[-86,-60],[-98,-88],[-108,-140],[-114,-185],[A.x,A.z],doEixo(6,6)],2);
+  const chegada=spline([...(V8.ALDRIO?[[-134,-160],[-133,-172],[-126,-194]]:[[-64,-39.5],[-74,-47],[-86,-60],[-98,-88],[-108,-140],[-114,-185]]),[A.x,A.z],doEixo(6,6)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[-482,-566],[-575,-648],[-700,-748],[-818,-868],[-955,-930],[-1090,-1035],[-1240,-1120],[-1372,-1236],[-1500,-1318],[-1640,-1428],[-1760,-1505],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
@@ -65677,7 +65678,7 @@ if(!/[?&]aldermere=(antiga|rio)/.test(location.search)){
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[67,-68],[73,-82],[80,-110],[88,-150],[95,-190],[A.x,A.z],doEixo(6,-6)],2);
+  const chegada=spline([...(V8.ALDRIO?[[141,-167],[138,-182],[121,-202]]:[[67,-68],[73,-82],[80,-110],[88,-150],[95,-190]]),[A.x,A.z],doEixo(6,-6)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[455,-738],[545,-805],[680,-885],[840,-985],[1010,-1095],[1190,-1200],[1370,-1320],[1550,-1430],[1730,-1540],[1870,-1615],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
@@ -65871,7 +65872,7 @@ if(!/[?&]aldermere=(antiga|rio)/.test(location.search)){
   const spline=(P,passo=2)=>{const C=new T3.CatmullRomCurve3(P.map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=Math.max(200,P.length*60);C.updateArcLengths();
     const L=C.getLength(),n=Math.max(2,Math.round(L/passo)),o=[];for(let i=0;i<=n;i++){const p=C.getPointAt(i/n);o.push([p.x,p.z]);}return o;};
   /* ---- a subida do Colo: eixo da rampa, de A (pé) a K (sela) ---- */
-  const A={x:-238,z:38},K={x:-810,z:64};
+  const A=V8.ALDRIO?{x:-404,z:45}:{x:-238,z:38},/* na cidade do rio a subida começa depois da Ponte do Poente */K={x:-810,z:64};
   const AX=K.x-A.x,AZ=K.z-A.z,AL=hyp(AX,AZ),ex=AX/AL,ez=AZ/AL,nx=-ez,nz=ex;
   const eixo=(x,z)=>{const dx=x-A.x,dz=z-A.z;return[dx*ex+dz*ez,dx*nx+dz*nz];};
   const doEixo=(t,l)=>[A.x+ex*t+nx*l,A.z+ez*t+nz*l];
@@ -65887,7 +65888,7 @@ if(!/[?&]aldermere=(antiga|rio)/.test(location.search)){
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[-76,12],[-92,13],[-120,17],[-160,24],[-200,31],[A.x,A.z],doEixo(6,0)],2);
+  const chegada=spline([...(V8.ALDRIO?[[-311,22],[-328,23],[-356,25],[-384,30]]:[[-76,12],[-92,13],[-120,17],[-160,24],[-200,31]]),[A.x,A.z],doEixo(6,0)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[-900,70],[-1040,84],[-1220,64],[-1420,48],[-1640,66],[-1860,80],[-2080,58],[-2320,52],[-2560,74],[-2800,70],[-3040,56],[-3220,60],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
@@ -66141,7 +66142,7 @@ if(V8.derradeira&&!/[?&]estalagem=velha/.test(location.search))V8.derradeira.qua
   const spline=(P,passo=2)=>{const C=new T3.CatmullRomCurve3(P.map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=Math.max(200,P.length*60);C.updateArcLengths();
     const L=C.getLength(),n=Math.max(2,Math.round(L/passo)),o=[];for(let i=0;i<=n;i++){const p=C.getPointAt(i/n);o.push([p.x,p.z]);}return o;};
   /* ---- a subida da Boca: eixo da rampa, de A (pé) a K (sela) ---- */
-  const A={x:208,z:120},K={x:594,z:371};
+  const A=V8.ALDRIO?{x:246,z:145}:{x:208,z:120},K={x:594,z:371};
   const AX=K.x-A.x,AZ=K.z-A.z,AL=hyp(AX,AZ),ex=AX/AL,ez=AZ/AL,nx=-ez,nz=ex;
   const eixo=(x,z)=>{const dx=x-A.x,dz=z-A.z;return[dx*ex+dz*ez,dx*nx+dz*nz];};
   const doEixo=(t,l)=>[A.x+ex*t+nx*l,A.z+ez*t+nz*l];
@@ -66157,7 +66158,7 @@ if(V8.derradeira&&!/[?&]estalagem=velha/.test(location.search))V8.derradeira.qua
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[80,40],[98,52],[124,70],[152,88],[180,104],[A.x,A.z],doEixo(6,0)],2);
+  const chegada=spline([...(V8.ALDRIO?[[158,165],[166,180],[186,184],[214,172]]:[[80,40],[98,52],[124,70],[152,88],[180,104]]),[A.x,A.z],doEixo(6,0)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[718, 457],[920, 604],[1078, 806],[1284, 949],[1512, 1065],[1681, 1253],[1853, 1438],[2083, 1551],[2253, 1739],[2447, 1896],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];
@@ -67109,7 +67110,7 @@ V8.europaChao=[{"l":"torre","p":[-2050,360],"Q":40,"ST":1.5,"N":54,"H":"Sw5JDkYO
 }
 </script>
 <script type="text/plain" data-p="16zf-aldermere-planta">/* GERADO por ferramentas/aldermere-rio.py a partir da planta cotada e de aldermere-rio-relevo.js. Não editar à mão. */
-if(V8.ALDRIO=/[?&]aldermere=rio/.test(location.search)){
+if(V8.ALDRIO){
 const PL=(()=>{
 /* ALDERMERE — planta cotada. Metros; x para leste, z para sul, origem no centro do mapa.
    Tirada da prancha de Felipe (26/12/2026). O desenho e o jogo leem este arquivo: mudou aqui, muda nos dois.
@@ -67148,7 +67149,7 @@ const RUAS=[
   {n:'Rua do Muro Sul',w:6,L:curva([[-292,32],[-232,92],[-139,152],[-22,173],[60,170],[148,152],[232,108]])},
   {n:'Travessa das Hortas',w:3,L:[[-112,-108],[-70,-118],[-38,-124]]},{n:'Beco do Fuso',w:3,L:[[-34,-130],[8,-134],[49,-136]]},
   {n:'Beco dos Fornos',w:3,L:[[49,-132],[90,-128],[128,-120]]},{n:'Travessa Longa',w:6,L:[[128,-120],[176,-78],[226,-26],[258,10]]},
-  {n:'Beco do Couro',w:3,L:[[-200,48],[-190,84],[-176,126]]},{n:'Rua dos Copistas',w:6,L:[[-98,96],[-50,116],[-14,126],[24,130],[90,142],[152,142]]},
+  {n:'Beco do Sineiro',w:3,L:[[-30,15],[8,12]]},{n:'Beco do Couro',w:3,L:[[-200,48],[-190,84],[-176,126]]},{n:'Rua dos Copistas',w:6,L:[[-98,96],[-50,116],[-14,126],[24,130],[90,142],[152,142]]},
   {n:'Beco da Cera',w:3,L:[[-262,46],[-226,72],[-190,84],[-98,96]]}];
 /* cais: a rua corre 13 m para dentro da beira d'água */
 const CAIS=[{n:'Cais do Norte',w:8,L:curva([[-240,-70],[-206,-46],[-168,-24],[-128,-10],[-92,-20],[-60,-42],[-22,-72],[4,-86],[51,-93],[108,-85],[164,-58],[206,-24],[244,14],[276,40]],6)},
@@ -67249,6 +67250,26 @@ return{COTA,RUA,curva,ate,dentro,RIO,agua,TORRES,VAOS_DE_AGUA,PORTOES,noMuro,doM
   Object.assign(V8.planta,{sdAgua:agua,sdMuro:muro,nivel,naVia,cidade,rioEm:rio,alto:h,semCidade:g0,fora});
 }
 
+}
+</script>
+<script type="text/plain" data-p="16zg-rio-de-aldermere">/* ---------- V8.16zg — O RIO DE ALDERMERE ATÉ O LAGO DE SALMOURA ----------
+   Dentro dos muros o rio é da planta (16zf). Daqui em diante ele desce 2,3 km pelo vale do sul, a oeste da estrada e sempre
+   a mais de 80 m dela, e entra no lago. Leito, margem e quem responde "isto é água"; a folha d'água é desenhada em 89zh3. */
+if(V8.ALDRIO){
+  const {mix,ss,clamp,noise}=V8,I=V8.ilha,hyp=Math.hypot,g0=groundH,PASSO=4;
+  const C=new T3.CatmullRomCurve3([[-312,205],[-290,262],[-264,345],[-300,470],[-388,610],[-300,815],[-110,955],[-62,1060],[-135,1165],[-335,1315],[-452,1490],[-402,1725],[-258,1880],[-240,1975],[-335,2070],[-455,2185],[-560,2310]].map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');
+  C.arcLengthDivisions=900;C.updateArcLengths();const LEN=C.getLength(),n=Math.round(LEN/PASSO),P=[];for(let i=0;i<=n;i++){const a=C.getPointAt(i/n),t=C.getTangentAt(i/n),o=(noise(i*.05,3)-.5)*18*ss(34,60,i)*ss(n,n-20,i);P.push([a.x-t.z*o,a.z+t.x*o]);}
+  const E=V8.relevo.caminho(P),A=i=>mix(4,-6.05,ss(30,n-12,i)),W=i=>mix(21,30,i/n)+(noise(i*.09,8)-.5)*5*ss(30,60,i),b=E.box,NASCE=36;/* nos primeiros 140 m quem manda é a planta */
+  const o_=[1e9,0,0,0],rio=(x,z)=>{o_[0]=1e9;if(x<b[0]+540||z<b[1]+540||x>b[2]-540||z>b[3]-540)return o_;const e=E.perto(x,z);o_[0]=e[0];o_[3]=e[1];o_[1]=A(e[1]);o_[2]=W(e[1]);return o_;};
+  groundH=(x,z)=>{const h=g0(x,z);if(z<322)return h;const o=rio(x,z),d=o[0];if(d>150||o[3]<NASCE-12)return h;const y=o[1],w=o[2],k=ss(NASCE-12,NASCE,o[3]);if(d<w)return mix(h,Math.min(h,y-.5-2.6*(1-(d/w)**3)),k);
+    const e=d-w,r=noise(x*.045+4,z*.045)-.5,up=y+.25+.12*Math.min(e,4)+Math.max(0,e-4-r*4)*(.30+.12*r),dn=y+.35-Math.max(0,e-7)*.3;return mix(h,h>up?mix(up,h,ss(95,150,d)):h<dn?mix(dn,h,ss(60,110,d)):h,k);};
+  const _t=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&z>322){const o=rio(x,z);if(o[0]<o[2]+1&&o[3]>NASCE-6){const f=o[1]-groundH(x,z);if(f>1.2)return{name:'o rio',speed:.5,stam:1.5,noise:1.1,water:true,deep:true,wet:1};if(f>.12)return{name:'beira do rio',speed:.7,stam:1.25,noise:1.1,wet:1,vadeia:true};}}return _t(zn,x,z);};
+  {const l=I.livre,q=I.bosque,p=I.pele,c=I.cinza,s=V8.semCapim,d=I.chaoDe,em=(x,z,f)=>{if(z<322)return false;const o=rio(x,z);return o[0]<o[2]+f&&o[3]>NASCE-12;};
+   I.livre=(x,z)=>!em(x,z,3)&&l(x,z);I.bosque=(x,z)=>em(x,z,5)?0:q(x,z);V8.semCapim=(x,z)=>em(x,z,1.5)||!!(s&&s(x,z));
+   I.pele=(R,x,z)=>{const r=p(R,x,z)||R;if(z>322){const o=rio(x,z);if(o[0]<60){const k=ss(6,1.5,o[0]-o[2]+(noise(x*.2,z*.2)-.5)*4);r.g*=1-k;r.t*=1-k;}}return r;};
+   I.cinza=(x,z)=>{if(z<322)return c(x,z);const o=rio(x,z);return o[0]>60?c(x,z):Math.max(c(x,z),1.7*ss(6,1.5,o[0]-o[2]+(noise(x*.2,z*.2)-.5)*4));};
+   I.chaoDe=(x,z,st,lg)=>{const h=d(x,z,st,lg);if(st<9||z<322)return h;const o=rio(x,z);return o[0]>o[2]+st*1.3?h:Math.min(h,o[1]-2.5);};}
+  V8.rioAld={P,A,W,n,NASCE,rio};
 }
 </script>
 <script type="text/plain" data-p="20-territorio">/* ---------- V8.2 — TERRITÓRIO ---------- */
@@ -89475,9 +89496,10 @@ if(V8.ALDRIO){
       pr([a[0]+nx*.12,a[2]+nz*.12,b[0]+nx*.12,b[2]+nz*.12,.27]);}
     D.poe(raiz);CR.beira=beira.length;};
   const agua=()=>{const st=6,g=new V8Geo(),I=new Map(),id=(i,j)=>{const k=i*4096+j;let v=I.get(k);if(v===undefined){const x=-420+i*st,z=-260+j*st;I.set(k,v=g.v(x,P.nivel(x,z),z,0,1,0,x/9,z/9));}return v;},um=(i,j)=>P.sdAgua(-420+i*st,-260+j*st)<6.5&&P.sdAgua(-420+i*st,-260+j*st)<900;
-    for(let i=0;i<153;i++)for(let j=0;j<104;j++)if((um(i,j)||um(i+1,j)||um(i,j+1)||um(i+1,j+1))&&-260+j*st<352)g.q(id(i,j),id(i,j+1),id(i+1,j+1),id(i+1,j));
+    for(let i=0;i<153;i++)for(let j=0;j<104;j++)if((um(i,j)||um(i+1,j)||um(i,j+1)||um(i+1,j+1))&&-260+j*st<344)g.q(id(i,j),id(i,j+1),id(i+1,j+1),id(i+1,j));
     const n=V8.waterN.clone();n.needsUpdate=true;const m=new T3.MeshStandardMaterial({color:0x1c2a28,roughness:.2,metalness:0,normalMap:n,normalScale:new T3.Vector2(.42,.42),envMapIntensity:.75,transparent:true,opacity:.9});m.userData.v8a=true;
-    const o=new T3.Mesh(g.build(false),m);o.name='rioAldermere';o.renderOrder=1;o.receiveShadow=true;o.userData={keep:true,tag:'rio'};o.matrixAutoUpdate=false;raiz.add(o);CR.corre=dt=>{n.offset.x=(n.offset.x+dt*.045)%1;n.offset.y=(n.offset.y+dt*.012)%1;};};
+    const o=new T3.Mesh(g.build(false),m);o.name='rioAldermere';o.renderOrder=1;o.receiveShadow=true;o.userData={keep:true,tag:'rio'};o.matrixAutoUpdate=false;raiz.add(o);{/* dali ao lago de Salmoura */const Q=V8.rioAld,Gs=[];for(let a=Q.NASCE-2;a<Q.n;a+=50){const g=new V8Geo(),e=min(Q.n,a+50);for(let i=a;i<=e;i++){const p=Q.P[max(0,i-1)],q=Q.P[min(Q.n,i+1)],s=seg(p,q),w=Q.W(i)+2.2;for(let k=0;k<5;k++){const u=k/2-1;g.v(Q.P[i][0]-s.uz*w*u,Q.A(i),Q.P[i][1]+s.ux*w*u,0,1,0,k*1.1,i*.44);}if(i>a){const b=(i-a)*5;for(let k=0;k<4;k++)g.q(b+k-5,b+k-4,b+k+1,b+k);}}const r=new T3.Mesh(g.build(false),m);r.name='rioAldermere';r.renderOrder=1;r.receiveShadow=true;r.userData={keep:true,tag:'rio'};r.matrixAutoUpdate=false;Gs.push(r);}m.side=T3.DoubleSide;CR.rioFora=new T3.Group();CR.rioFora.userData.keep=true;for(const r of Gs)CR.rioFora.add(r);scene.add(CR.rioFora);}
+    CR.corre=dt=>{n.offset.x=(n.offset.x+dt*.045)%1;n.offset.y=(n.offset.y+dt*.012)%1;};};
   /* ================= MURALHA ================= */
   const ALT=7.5,cone=(o,mt,x,y,z,r0,r1,h,n,q)=>{for(let k=0;k<n;k++){const a=k/n*2*PI,b=(k+1)/n*2*PI,p=(t,r,yy)=>[x+Math.sin(t)*r,yy,z+Math.cos(t)*r];o.f(mt,p(a,r0,y),p(b,r0,y),p(b,r1,y+h),p(a,r1,y+h),q);}};
   const torre=(D,x,z,r,h)=>{const o=D.em(x,z),y=min(groundH(x,z),groundH(x+r,z),groundH(x-r,z),groundH(x,z+r),groundH(x,z-r))-1.5,t=groundH(x,z)+h;cone(o,'silhar',x,y,z,r+.5,r,t-y,14,{t:.72,s0:0,s1:9});cone(o,'lisa',x,t,z,r+.45,r+.45,.9,14,{t:.8});cone(o,'lisa',x,t-.5,z,r,r+.45,.5,14,{t:.6});
@@ -89553,7 +89575,7 @@ if(V8.ALDRIO){
   /* ================= CLAUSTRO E ESCOLA: quatro alas em volta de um pátio com arcada ================= */
   const anel=(o,B,lojas)=>{const{c,l,w,ang=0,h=7.2,fu=8.5}=B,co=Math.cos(ang),si=Math.sin(ang),q=(u,v,y)=>[c[0]+u*co-v*si,y,c[1]+u*si+v*co],X=l/2,Z=w/2;let y0=1e9;for(const[a,b]of[[X,Z],[-X,Z],[X,-Z],[-X,-Z],[0,0]]){const p=q(a,b,0);y0=min(y0,groundH(p[0],p[2]));}const y=y0+.1,cal=[.80,.78,.72];
     /* parede com janelas ogivais: de p a r, olhando para fora */
-    const par=(a,b,A,mt,passo,porta)=>{const L=hyp(b[0]-a[0],b[1]-a[1]),n=max(1,Math.round(L/passo)),P_=(t,yy,f=0)=>{const u=mix(a[0],b[0],t),v=mix(a[1],b[1],t),nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L;return q(u-nx*f*1,v-nz*f*1,yy);},F=(m,t0,t1,ya,yb,k={},f=0)=>o.f(m,P_(t1,ya,f),P_(t0,ya,f),P_(t0,yb,f),P_(t1,yb,f),{uo:t0*L,vo:ya,s0:ya-y,s1:yb-y,...k});
+    const par=(a,b,A,mt,passo,porta)=>{const L=hyp(b[0]-a[0],b[1]-a[1]),n=max(1,Math.round(L/passo)),P_=(t,yy,f=0)=>{const u=mix(a[0],b[0],t),v=mix(a[1],b[1],t),nx=(b[1]-a[1])/L,nz=-(b[0]-a[0])/L;return q(u+nx*f,v+nz*f,yy);},F=(m,t0,t1,ya,yb,k={},f=0)=>o.f(m,P_(t0,ya,f),P_(t1,ya,f),P_(t1,yb,f),P_(t0,yb,f),{uo:t0*L,vo:ya,s0:ya-y,s1:yb-y,...k});
       for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,m=(t0+t1)/2,w=.62/L,ja=[[1.5,3.4],[4.7,6.3]];if(porta===i){F(mt,t0,m-1.3/L,y-2,y+h);F(mt,m+1.3/L,t1,y-2,y+h);F(mt,m-1.3/L,m+1.3/L,y+3.3,y+h);continue;}F(mt,t0,m-w,y-2,y+h);F(mt,m+w,t1,y-2,y+h);let ya=y-2;for(const[e,g]of ja){F(mt,m-w,m+w,ya,y+e);F('vidroEU',m-w,m+w,y+e,y+g,{t:.8},.22);F('lisa',m-w-.12/L,m+w+.12/L,y+e-.18,y+e,{t:.8},-.05);ya=y+g;}F(mt,m-w,m+w,ya,y+h);
         const c0=P_(t0,0,-.28);o.cx('silhar',c0[0],y-2,c0[2],.34,h+1.2,.34,co,si,{t:.74});}};
     par([X,-Z],[-X,-Z],0,'entulhoU',4.4);par([-X,-Z],[-X,Z],0,'entulhoU',4.4,lojas?-1:Math.round(w/4.4)>>1);par([-X,Z],[X,Z],0,'entulhoU',4.4,lojas?Math.round(l/4.4)>>1:-1);par([X,Z],[X,-Z],0,'entulhoU',4.4);
@@ -89579,25 +89601,26 @@ if(V8.ALDRIO){
         for(let j=0;j<4;j++){const a=-3.4-R()*2.6,b=-2.4+j*1.5,cx_=x+nx*a-nz*b,cz_=z+nz*a+nx*b;if(P.sdAgua(cx_,cz_)<1.5)continue;const w=.35+R()*.18;o.cx(j%2?'madeira':'pano',cx_,groundH(cx_,cz_),cz_,w,w*1.7,w,nx,nz,{t:j%2?.55:[.55,.48,.36],u:1.3});pr([cx_-.1,cz_,cx_+.1,cz_,w]);}}}
     D.poe(raiz);};
   const arvores=()=>{const G=[0,1].map(v=>{sem=31+v;const o=Obra(),fo=[],ga=(a,d,l,r,n)=>{let p=a.clone();const D=d.clone();for(let i=0;i<3;i++){const q=p.clone().addScaledVector(D,l/3);o.pau('madeira',p.toArray(),q.toArray(),r*(1-i*.18),r*(1-i*.18),{t:.4,u:1.3});p=q;D.add(V((R()-.5)*.5,.08,(R()-.5)*.5)).normalize();if(n<3&&i>0)ga(p,D.clone().add(V((R()-.5)*1.8,.25,(R()-.5)*1.8)).normalize(),l*.62,r*.5,n+1);}if(n>=1)fo.push(p);};ga(V(0,-.3,0),V(0,1,0),4.6,.34,0);for(let k=0;k<4;k++)ga(V(0,2.6+k*.35,0),V(Math.cos(k*1.7+v),.75,Math.sin(k*1.7+v)).normalize(),2.6,.17,1);
-      for(const p of fo)for(let k=0;k<15;k++){const c=[p.x+(R()-.5)*2.1,p.y+(R()-.4)*1.5,p.z+(R()-.5)*2.1],a=R()*6.28,b=(R()-.5)*1.6,w=.17+R()*.16,x=Math.cos(a)*w,z=Math.sin(a)*w,y=Math.sin(b)*w;o.f('folha',[c[0]-x,c[1]-y,c[2]-z],[c[0]+z*.7,c[1]-w*.6,c[2]-x*.7],[c[0]+x,c[1]+y,c[2]+z],[c[0]-z*.7,c[1]+w*.6,c[2]+x*.7],{t:[.62+R()*.3,.6+R()*.3,.42]});}return o.geo();});
+      for(const p of fo)for(let k=0;k<26;k++){const c=[p.x+(R()-.5)*2.1,p.y+(R()-.4)*1.5,p.z+(R()-.5)*2.1],a=R()*6.28,b=(R()-.5)*1.6,w=.10+R()*.09,x=Math.cos(a)*w,z=Math.sin(a)*w,y=Math.sin(b)*w;o.f('folha',[c[0]-x,c[1]-y,c[2]-z],[c[0]+z*.7,c[1]-w*.6,c[2]-x*.7],[c[0]+x,c[1]+y,c[2]+z],[c[0]-z*.7,c[1]+w*.6,c[2]+x*.7],{t:[.42+R()*.22,.40+R()*.2,.26]});}return o.geo();});
     sem=60;const A=[],tenta=(x,z)=>{if(P.sdMuro(x,z)<6||P.sdAgua(x,z)<3||A.some(a=>hyp(a[0]-x,a[1]-z)<6)||LUZ.some(l=>hyp(l[0]-x,l[2]-z)<2.5)||P.L.some(l=>hyp(l.x-x,l.z-z)<l.r+1.6)||AL.D(x,z)<5)return;A.push([x,z]);};
     for(const p of P.PRACAS){const Q=p.Q;for(let i=0;i<Q.length;i++){const a=Q[i],b=Q[(i+1)%Q.length],s=seg(a,b);for(let t=5;t<s.l-3;t+=p.n[0]==='A'?13:10){let x=a[0]+s.ux*t,z=a[1]+s.uz*t,nx=-s.uz,nz=s.ux;if(!P.dentro(Q,x+nx*2,z+nz*2)){nx=-nx;nz=-nz;}tenta(x+nx*3,z+nz*3);}}}
     for(const Q of P.HORTAS){let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of Q){a=min(a,x);b=min(b,z);c=max(c,x);d=max(d,z);}for(let x=a+3;x<c;x+=8)for(let z=b+3;z<d;z+=8)if(P.dentro(Q,x,z))tenta(x+R()*2,z+R()*2);}{const c=P.CLAUSTRO.c;for(const[a,b]of[[-5,-12],[5,-12],[-5,12],[5,12]])A.push([c[0]+a,c[1]+b]);}
     const q=new T3.Quaternion(),e=new T3.Euler();G.forEach((g,v)=>{const L=A.filter((_,i)=>i%2===v);for(const k in g){const o=new T3.InstancedMesh(g[k],M[k],L.length);L.forEach(([x,z],i)=>{const s=.85+((x*7+z*3)%10+10)%10*.04;o.setMatrixAt(i,new T3.Matrix4().compose(V(x,groundH(x,z),z),q.setFromEuler(e.set(0,x*3+z,0)),V(s,s,s)));o.setColorAt(i,new T3.Color(1,1,1));});o.castShadow=o.receiveShadow=true;o.userData={keep:true};o.computeBoundingSphere();raiz.add(o);}});for(const[x,z]of A)pr([x-.1,z,x+.1,z,.3]);CR.arvores=A.length;};
   /* ================= MONTAGEM ================= */
   const lc=new T3.Vector3(),olho=V(1e9,0,0),dir=V(0,0,0),dirV=V(0,0,0);let fase=0,pronta=false;
-  const limpa=()=>{/* some o que era do vale antigo e ficou dentro dos muros ou no leito */const v=new T3.Vector3(),m=new T3.Matrix4(),nada=new T3.Matrix4().makeScale(0,0,0),dentro=(x,z)=>P.sdMuro(x,z)>-3||P.rioEm(x,z),VEL=/^(casas|sombraCasas|vila|silhueta|stCuthbert|trigo|couve|arada|lama|a Igreja de St\. Cuthbert|ruinas2?|rocha|troncos|folhas|flora\w*|poço|forja|estrada|castelo|circulo|mataLonge)$/,coisas=new Set(interactables.map(i=>i.mesh).filter(Boolean)),gente=new Set(villagers.map(v=>v.g));const some=CR.some=[];let n=0;scene.updateMatrixWorld();
-    scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;let tg=null;for(let q=o;q&&q!==scene;q=q.parent){if(q===raiz||q===AL.raiz||coisas.has(q)||gente.has(q))return;if(VEL.test(q.userData.tag||'')||VEL.test(q.name||''))tg=1;}/* rochedo e cone soltos do vale velho não têm nome */if(o.parent===scene&&!o.name&&!o.userData.tag&&!o.userData.keep)tg=1;if(o.isMesh&&o.userData.tag==='chao'){const p=o.geometry.attributes.position,e=o.matrixWorld.elements;let q=0;for(let i=0;i<p.count;i++){const x=p.getX(i)+e[12],z=p.getZ(i)+e[14];if(!P.cidade(x,z)&&!P.rioEm(x,z))continue;const y=P.cidade(x,z)?g0(x,z)-1.8*ss(-4.6,-2.2,P.sdMuro(x,z)):g0(x,z)-1.2;p.setY(i,min(p.getY(i),y-e[13]));q=1;}if(q)p.needsUpdate=true;return;}
+  const limpa=()=>{/* some o que era do vale antigo e ficou dentro dos muros ou no leito */const v=new T3.Vector3(),m=new T3.Matrix4(),nada=new T3.Matrix4().makeScale(0,0,0),dentro=(x,z)=>P.sdMuro(x,z)>-3||P.rioEm(x,z),VEL=/^(casas|sombraCasas|vila|silhueta|stCuthbert|trigo|couve|arada|lama|a Igreja de St\. Cuthbert|ruinas2?|rocha|troncos|folhas|flora\w*|poço|forja|estrada|castelo|circulo|mataLonge|lote)$/,coisas=new Set(interactables.map(i=>i.mesh).filter(Boolean)),gente=new Set(villagers.map(v=>v.g));const some=CR.some=[];let n=0;scene.updateMatrixWorld();
+    scene.traverse(o=>{if(!o.isMesh||o.isSkinnedMesh)return;let tg=null;for(let q=o;q&&q!==scene;q=q.parent){if(q===raiz||q===AL.raiz||coisas.has(q)||gente.has(q))return;if(VEL.test(q.userData.tag||'')||VEL.test(q.name||''))tg=1;}/* rochedo e cone soltos do vale velho não têm nome */if(o.parent===scene&&!o.name&&!o.userData.tag&&!o.userData.keep)tg=1;if(o.userData.tag==='serra'||o.userData.tag==='chaoLonge'||o.userData.tag==='vale'){/* malha grossa do horizonte: passa por baixo da cidade e do leito */const p=o.geometry.attributes.position,e=o.matrixWorld.elements;let q=0;for(let i=0;i<p.count;i++){const x=p.getX(i)+e[12],z=p.getZ(i)+e[14];if(x<-440||x>520||z<-280||z>380)continue;const m=P.sdMuro(x,z),a=P.sdAgua(x,z);const y=m>-22?1.5:a<16&&a<900?P.nivel(x,z)-4:null;if(y===null||p.getY(i)+e[13]<=y)continue;p.setY(i,y-e[13]);q=1;}if(q)p.needsUpdate=true;return;}
+      if(o.isMesh&&o.userData.tag==='chao'){const p=o.geometry.attributes.position,e=o.matrixWorld.elements;let q=0;for(let i=0;i<p.count;i++){const x=p.getX(i)+e[12],z=p.getZ(i)+e[14];if(!P.cidade(x,z)&&!P.rioEm(x,z))continue;const y=P.cidade(x,z)?g0(x,z)-1.8*ss(-4.6,-2.2,P.sdMuro(x,z)):g0(x,z)-1.2;p.setY(i,min(p.getY(i),y-e[13]));q=1;}if(q)p.needsUpdate=true;return;}
       if(!tg||!o.geometry.attributes.position)return;if(o.isInstancedMesh){let q=0;for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);v.setFromMatrixPosition(m).applyMatrix4(o.matrixWorld);if(dentro(v.x,v.z)){o.setMatrixAt(i,nada);q=1;n++;}}if(q)o.instanceMatrix.needsUpdate=true;return;}
       const g=o.geometry,p=g.attributes.position;if(!g.boundingSphere)g.computeBoundingSphere();v.copy(g.boundingSphere.center).applyMatrix4(o.matrixWorld);const r=g.boundingSphere.radius;if(P.sdMuro(v.x,v.z)<-r-5&&P.sdAgua(v.x,v.z)>r+5)return;if(P.sdMuro(v.x,v.z)>r||!o.name&&dentro(v.x,v.z)){some.push(o);return;}
       if(!g.index){const I=new Uint32Array(p.count);for(let i=0;i<I.length;i++)I[i]=i;g.setIndex(new T3.BufferAttribute(I,1));}const I=g.index.array;for(let t=0;t<I.length;t+=3){v.fromBufferAttribute(p,I[t]).applyMatrix4(o.matrixWorld);if(dentro(v.x,v.z)){I[t+1]=I[t+2]=I[t];n++;}}g.index.needsUpdate=true;});
     CR.limpou=[some.length,n];for(let i=obstacles.length-1;i>=0;i--)if(dentro(obstacles[i].x,obstacles[i].z))obstacles.splice(i,1);};
   const matChao=()=>{const a=M.pedraRua,b=M.terra,pe=M.entulho,k=a.onBeforeCompile,h=a.customProgramCacheKey(),m=M.chaoRio=a.clone();m.name='chaoRio';m.vertexColors=true;m.map=pe.map;m.normalMap=pe.normalMap;m.roughnessMap=pe.roughnessMap;m.color.multiplyScalar(1.25);m.onBeforeCompile=s=>{k(s);if(!s.vertexShader.includes('/1.10;'))throw new Error('calçamento: escala mudou');s.vertexShader=s.vertexShader.replace('/1.10;','/3.40;');/* pedra de rua de 30 a 60 cm */s.uniforms.tLa={value:b.map};s.uniforms.tLn={value:b.normalMap};s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D tLa,tLn;float terraK=0.;');
-      const f=s.fragmentShader,q='vec4 bt=texture2D(map,vMapUv);';if(!f.includes(q))throw new Error('chão do rio: gancho mudou');s.fragmentShader=f.replace(q,q+'{float n=mn(vMun*.45)*.6+mn(vMun*2.6)*.4;terraK=1.-smoothstep(-.10,.10,vE.z-.18-n*.62);vec3 la=texture2D(tLa,vMun.xz/2.7).rgb;bt.rgb=mix(bt.rgb*mix(.72,1.,smoothstep(.0,.3,vE.z-.3-n*.4)),la*1.15,terraK);}');};m.customProgramCacheKey=()=>h+'-rio';m.userData={...a.userData};m.polygonOffset=false;};
+      const f=s.fragmentShader,q='vec4 bt=texture2D(map,vMapUv);';if(!f.includes(q))throw new Error('chão do rio: gancho mudou');s.fragmentShader=f.replace(q,q+'{float n=mn(vMun*.45)*.6+mn(vMun*2.6)*.4;terraK=1.-smoothstep(-.10,.10,vE.z-.18-n*.62);vec3 la=texture2D(tLa,vMun.xz/2.7).rgb;la=mix(vec3(dot(la,vec3(.33))),la,.45)*vec3(.70,.60,.48);float dl=smoothstep(35.,150.,length(vViewPosition));bt.rgb=mix(bt.rgb*mix(.72,1.,smoothstep(.0,.3,vE.z-.3-n*.4)),la,terraK);bt.rgb=mix(bt.rgb,mix(vec3(.105,.100,.090),vec3(.080,.068,.052),terraK)*mix(.8,1.2,n),dl*.8);}');};m.customProgramCacheKey=()=>h+'-rio';m.userData={...a.userData};m.polygonOffset=false;};
   CR.monta=()=>{if(fase)return CR.pronta;fase=1;return CR.pronta=(async()=>{const t0=performance.now(),dorme=()=>new Promise(r=>setTimeout(r,0));await AL.monta();if(AL.erro)throw new Error(AL.erro);matChao();const T=CR.t={};for(const[n,f]of Object.entries({chao,agua,pontes,muralha,casas,pracas,conventos,rua,arvores,limpa})){const t=performance.now();f();T[n]=Math.round(performance.now()-t);await dorme();}
     CR.aqueceMs=await V8.aquece(raiz);pronta=true;CR.ok=true;CR.ms=performance.now()-t0;})().catch(e=>{console.error('Aldermere do rio',e);CR.erro=String(e&&e.stack||e);});};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x,z)<560,monta:()=>CR.monta(),pronta:()=>pronta||!!CR.erro});
-  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone==='vila'&&hyp(player.pos.x,player.pos.z)<1300;if(on&&!fase)CR.monta();raiz.visible=on&&pronta;if(!raiz.visible)return;for(const o of CR.some)o.visible=false;CR.corre(dt);{const e=ss(.2,.7,dayCycle.darkness||0);for(const l of LUZ)l[3].intensity=e*26;M.vidroU.emissiveIntensity=.12+1.1*e;}lc.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(dirV);if(olho.distanceTo(lc)>2.5||dir.dot(dirV)<.985){olho.copy(lc);dir.copy(dirV);CR.escolhe();}};
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(CR.rioFora)CR.rioFora.visible=player.zone==='vila'&&player.pos.z<3200&&hyp(player.pos.x,player.pos.z)<3300;const on=player.zone==='vila'&&hyp(player.pos.x,player.pos.z)<1300;if(on&&!fase)CR.monta();raiz.visible=on&&pronta;if(!raiz.visible)return;for(const o of CR.some)o.visible=false;CR.corre(dt);{const e=ss(.2,.7,dayCycle.darkness||0);for(const l of LUZ)l[3].intensity=e*26;M.vidroU.emissiveIntensity=.12+1.1*e;}lc.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(dirV);if(olho.distanceTo(lc)>2.5||dir.dot(dirV)<.985){olho.copy(lc);dir.copy(dirV);CR.escolhe();}};
 }
 </script>
 <script type="text/plain" data-p="89zi-tome-largo">/* ---------- SEU TOMÉ NO LARGO DA VILA DO NEVOEIRO ----------

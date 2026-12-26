@@ -7,6 +7,6 @@ le = lambda p: open(p, encoding='utf8').read()
 p = le('previas/aldermere-rio-e-ilha/planta.js')
 nomes = re.findall(r'^export const (\w+)', p, re.M)
 p = re.sub(r'^export const', 'const', p, flags=re.M)
-o = '/* GERADO por ferramentas/aldermere-rio.py a partir da planta cotada e de aldermere-rio-relevo.js. Não editar à mão. */\nif(V8.ALDRIO=/[?&]aldermere=rio/.test(location.search)){\nconst PL=(()=>{\n' + p + '\nreturn{' + ','.join(nomes) + '};})();V8.planta=PL;\n' + le('ferramentas/aldermere-rio-relevo.js') + '\n}\n'
+o = '/* GERADO por ferramentas/aldermere-rio.py a partir da planta cotada e de aldermere-rio-relevo.js. Não editar à mão. */\nif(V8.ALDRIO){\nconst PL=(()=>{\n' + p + '\nreturn{' + ','.join(nomes) + '};})();V8.planta=PL;\n' + le('ferramentas/aldermere-rio-relevo.js') + '\n}\n'
 open('src/v8/16zf-aldermere-planta.js', 'w', encoding='utf8').write(o)
 print('16zf', len(o) // 1024, 'KB', len(nomes), 'nomes')

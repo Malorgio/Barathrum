@@ -1,5 +1,5 @@
 /* GERADO por ferramentas/aldermere-rio.py a partir da planta cotada e de aldermere-rio-relevo.js. Não editar à mão. */
-if(V8.ALDRIO=/[?&]aldermere=rio/.test(location.search)){
+if(V8.ALDRIO){
 const PL=(()=>{
 /* ALDERMERE — planta cotada. Metros; x para leste, z para sul, origem no centro do mapa.
    Tirada da prancha de Felipe (26/12/2026). O desenho e o jogo leem este arquivo: mudou aqui, muda nos dois.
@@ -38,7 +38,7 @@ const RUAS=[
   {n:'Rua do Muro Sul',w:6,L:curva([[-292,32],[-232,92],[-139,152],[-22,173],[60,170],[148,152],[232,108]])},
   {n:'Travessa das Hortas',w:3,L:[[-112,-108],[-70,-118],[-38,-124]]},{n:'Beco do Fuso',w:3,L:[[-34,-130],[8,-134],[49,-136]]},
   {n:'Beco dos Fornos',w:3,L:[[49,-132],[90,-128],[128,-120]]},{n:'Travessa Longa',w:6,L:[[128,-120],[176,-78],[226,-26],[258,10]]},
-  {n:'Beco do Couro',w:3,L:[[-200,48],[-190,84],[-176,126]]},{n:'Rua dos Copistas',w:6,L:[[-98,96],[-50,116],[-14,126],[24,130],[90,142],[152,142]]},
+  {n:'Beco do Sineiro',w:3,L:[[-30,15],[8,12]]},{n:'Beco do Couro',w:3,L:[[-200,48],[-190,84],[-176,126]]},{n:'Rua dos Copistas',w:6,L:[[-98,96],[-50,116],[-14,126],[24,130],[90,142],[152,142]]},
   {n:'Beco da Cera',w:3,L:[[-262,46],[-226,72],[-190,84],[-98,96]]}];
 /* cais: a rua corre 13 m para dentro da beira d'água */
 const CAIS=[{n:'Cais do Norte',w:8,L:curva([[-240,-70],[-206,-46],[-168,-24],[-128,-10],[-92,-20],[-60,-42],[-22,-72],[4,-86],[51,-93],[108,-85],[164,-58],[206,-24],[244,14],[276,40]],6)},
