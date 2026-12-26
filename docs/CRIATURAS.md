@@ -82,7 +82,7 @@ A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá
 
 1. **Esqueletos** (quatro): feitos em 25/12 e ligados no jogo normal, no cemitério da estrada de Derradeira. Falta som próprio.
 2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha. Feitos em 25/12: cinco na estepe da estrada de Derradeira, três na casa queimada da estrada de Aurelia. Falta som próprio.
-3. **Urso Faminto** e **Javali atroz.**
+3. **Urso Faminto** e **Javali atroz**: feitos em 25/12 e ligados no jogo normal, a oeste, perto da trilha: o urso no bosque (-3936, -34), o javali no roçado (-4200, 420). Falta som próprio.
 4. **Afogado** e **Enforcado**, sobre corpos humanos que já existem; **mordida infecciosa** do Vazio.
 5. **Mãe do Charco**, a primeira dos lovecraftianos novos.
 6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
