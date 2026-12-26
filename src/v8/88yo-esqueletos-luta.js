@@ -2,7 +2,7 @@
    Ficha em docs/CRIATURAS.md. Corpos, movimentos e desmonte saem da prévia (88ym); o lugar, de 16y e 88yn.
    Sem vida, o esqueleto desmonta. Se o crânio ficar inteiro, os ossos se juntam em seis segundos, uma vez só. O monge não luta: só quando lhe quebram a reza. */
 if(V8.cemiterio){
-  const P0=V8.cemiterio,G=V8.esqueleto,{V,mix,clamp,ss}=V8.gundar,{MOV,BASE,ESCALAS,SOBE,JUNTA,estala,poseE,solta,desmonta,encaixa}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,q2=Math.SQRT1_2,Zn='vila',O={x:P0.X,z:P0.Z};
+  const P0=V8.cemiterio,G=V8.esqueleto,{V,mix,clamp,ss}=V8.gundar,{MOV,BASE,ESCALAS,SOBE,JUNTA,estala,poseE,solta,desmonta,encaixa}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,GR=PI/180,q2=Math.SQRT1_2,Zn='vila',O={x:P0.X,z:P0.Z};
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),soma=(a,b)=>a.map((v,i)=>v+(b[i]||0));
   /* casa: [x, z, para onde olha]; ve = a que distância acorda; R = onde espera a vez; pontas = metros ao longo da arma */
   const TIPO=[{n:'Esqueleto de guarda',hp:90,po:55,souls:55,casa:[-1.2,1.6,0],ve:10,R:2.3,pontas:[.28,.46,.63]},
@@ -34,12 +34,12 @@ if(V8.cemiterio){
 
   const atacando=()=>L.L.filter(a=>a.luta&&GOLPES[a.clip]).length;
   class Esqueleto{
-    constructor(i){this.i=this.q=i;this.T=TIPO[i];this.S=ESCALAS[i];this.M=MOV[i];this.cd={};}
+    constructor(i){this.i=this.q=i;this.T=TIPO[i];this.S=ESCALAS[i]*RG;this.M=MOV[i];this.cd={};}
     get vivo(){return!!this.e&&!this.e.dead;}get luta(){return this.vivo&&this.est==='luta';}
     get ax(){return this.e.pos.x-player.pos.x;}get az(){return this.e.pos.z-player.pos.z;}
     som(n,o){V8.som(n,this.e.pos.x,this.e.pos.z,o);}
     chocalha(v=.4,r=1.5){this.som('galho',{v,rate:r*sorte(.9,1.1),ref:4});if(this.i===3)this.som('corrente',{v:v*.7,rate:1.1,ref:4});}
-    dist(){return H(this.ax,this.az);}ang(){return volta(Math.atan2(-this.ax,-this.az)-this.yaw);}
+    dist(){return H(this.ax,this.az)/RG;}ang(){return volta(Math.atan2(-this.ax,-this.az)-this.yaw);}
     casa(){if(this.solto)return this.solto;const[x,z,g]=this.T.casa;return{...P0.mundo(x,z),yaw:volta(P0.yaw+g)};}
     /* guarda com passo para qualquer lado */
     passo(){const p={...estala(BASE[this.q],this.t,.6,this.q)},sx=this.gx/this.S*T_,sz=this.gz/this.S*T_,k=Math.min(1,H(sx,sz)/.3+Math.abs(this.giro)*.4),f0=this.fase,pe=(q,fa)=>{const r=f0+fa-Math.floor(f0+fa);let o,h=0;if(r<AP)o=AP/2-r;else{const w=(r-AP)/(1-AP);o=mix(-AP/2,AP/2,ss(0,1,w));h=.05*Math.sin(PI*w)*k;}return[q[0]+sx*o,Math.max(h,q[1]*(1-k)),q[2]*(1-.2*k)+sz*o,q[3],mix(q[4],h*90,k)];};
@@ -52,7 +52,7 @@ if(V8.cemiterio){
     toca(n,t=0,bd=.16){this.troca(n,null,t,bd);}
     segue(m,bd=.28){if(this.clip||this.modo!==m){if(m==='guarda')this.gx=this.gz=0;this.troca(null,m,m==='parado'?sorte(0,4):0,bd);}}
     poe(dt=0){const e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),c=Math.cos(this.yaw),S=this.S;e.pos.set(this.x+(b[0]*c+b[2]*s)*S,0,this.z+(-b[0]*s+b[2]*c)*S);
-      if(!e.dead){const x=e.pos.x,z=e.pos.z;if(this.est!=='posto')collide(e.pos,.32,Zn);for(const o of L.L)if(o!==this&&o.vivo&&o.est!=='monte'){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.95&&q>.001&&this.est!=='posto'){const k=(.95-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
+      if(!e.dead){const x=e.pos.x,z=e.pos.z;if(this.est!=='posto')collide(e.pos,.32*RG,Zn);for(const o of L.L)if(o!==this&&o.vivo&&o.est!=='monte'){const dx=e.pos.x-o.e.pos.x,dz=e.pos.z-o.e.pos.z,q=H(dx,dz);if(q<.95*RG&&q>.001&&this.est!=='posto'){const k=(.95*RG-q)/q*.5;e.pos.x+=dx*k;e.pos.z+=dz*k;}}this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;const C=this.C;C.g.position.set(this.x,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.5),this.z);C.g.rotation.y=this.yaw;C.livre={};poseE(C,p);C.aplica();if(this.elos)this.elos.anda(C,dt,chao);}
     nasce(){this.tira();const T=this.T,h=this.casa(),fora=!this.solto&&L.mortos>>this.i&1;Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*2.3,ant:null,bl:0,bd:.2,p:null,feito:{},ponta:null,fase:0,gx:0,gz:0,giro:0,sent:Math.random()<.5?1:-1,mede:.8,quer:0,calmo:9,cd:{},caiu:0,u:0,ra:-1,racha:0,S_:null,pula:0,travaT:0,est:'posto',tonto:0});
       this.C.g.visible=!fora;this.C.livre={};encaixa(this.C);if(this.elos)this.elos.novo=1;if(fora){this.est='ausente';return;}
@@ -88,7 +88,7 @@ if(V8.cemiterio){
       if(Math.random()<dt*.3)this.sent=-this.sent;let tg=this.sent*.40;for(const o of L.L)if(o!==this&&o.luta){const q=volta(Math.atan2(ox,oz)-Math.atan2(o.ax,o.az));if(Math.abs(q)<1.4)tg+=(q>=0?1:-1)*(1.4-Math.abs(q));}tg=clamp(tg,-1.3,1.3)*(this.i?1:.6);const al=this.quer?this.M[this.plano].alvo-.05:R,vr=clamp((al-d)*2.2,-1.7,1.3);this.move(ox*vr+oz*tg,oz*vr-ox*tg,dt);}
     escolhe(){let s=0;const w={};for(const n of ARSENAL[this.i])if(!(this.cd[n]>0))s+=w[n]=PESO[n]*(n==='empurrao'&&player.blocking?3:1);let q=Math.random()*s;for(const n in w)if((q-=w[n])<=0)return n;return null;}
     golpe(cl,dt,d){const W=GOLPES[cl],t=this.t;if(!W||this.est!=='luta')return;let k=W.findIndex(w=>t<w[1]+dt);if(k<0)return;const[a,b,pct,o]=W[k];if(t<a-.08)this.gira(this.yaw+this.ang(),k?110:150,dt);
-      /* o passo da frente fecha a distância */if(t<b&&t>a-.34){const f=d-BAC[cl];if(f>0)this.leva(0,Math.min(1.8*dt,f)/this.S);}
+      /* o passo da frente fecha a distância */if(t<b&&t>a-.34){const f=d-BAC[cl];if(f>0)this.leva(0,Math.min(1.8*dt,f*RG)/this.S);}
       if(t<a){this.ponta=null;return;}if(!this.feito['s'+k]){this.feito['s'+k]=1;this.som(this.i===3?'corrente':'asas',{v:this.i===3?.7:.4,rate:[1.3,.9,1.15,1.2][this.i],ref:5});}if(this.feito['b'+k])return;
       this.poe();const C=this.C,p=player.pos,y=chao(p.x,p.z);C.g.updateMatrixWorld(true);let foi=false;
       if(o.corpo)foi=d<1.25&&Math.abs(this.ang())<.7;else{const g=this.elos?this.elos.P.slice(4):this.T.pontas.map(z=>V(-q2*.09,-q2*.09,z).applyQuaternion(C.rot.espada).add(C.pos.espada).applyMatrix4(C.g.matrixWorld)),A=this.ponta||g;this.ponta=g.map(v=>v.clone());for(let i=0;i<g.length&&!foi;i++)for(let j=1;j<=4;j++){const q=A[i].clone().lerp(g[i],j/4);if(H(q.x-p.x,q.z-p.z)<.44&&q.y>y+.05&&q.y<y+1.95){foi=true;break;}}}

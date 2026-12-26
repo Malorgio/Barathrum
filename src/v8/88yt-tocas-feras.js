@@ -1,0 +1,20 @@
+/* ---------- O COVIL DO URSO E O ROÇADO DO JAVALI: AS PEÇAS ----------
+   Saem da prévia (assets/feras/toca.bin). Os lugares estão em 16zb. O que é parado vira uma malha só; árvore fina e cerca ficam soltas, porque quebram na luta. */
+if(V8.tocaF){
+  const G=V8.feras,H=Math.hypot,FINA=k=>k<2,CERCA=5,TOCO=2,CAIDA=6;let M=null;
+  /* fora da estrada o jogo só confere as árvores dele: aqui cada lugar segura o passo por conta própria */
+  {const _c=collide;collide=function(pos,r,zone='vila'){_c(pos,r,zone);if(zone!=='vila')return;for(const n in V8.tocaF){const P=V8.tocaF[n],a=pos.x-P.X,b=pos.z-P.Z;if(a*a+b*b>260||!P.ob)continue;for(const o of P.ob){const dx=pos.x-o.x,dz=pos.z-o.z,d=H(dx,dz),m=o.r+r;if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}}};}
+  for(const n in V8.tocaF){const P=V8.tocaF[n];P.quebra=[];P.ob=[];for(const[k,x,z,g,r]of G.ONDE[n]){const q=P.mundo(x,z),gm=P.yaw+g;
+      if(FINA(k)||k===CERCA){const o={k,lx:x,lz:z,lg:g,x:q.x,z:q.z,g:gm,r:r||.2,fina:FINA(k),caiu:0,ob:[]};for(const a of o.fina?[0]:[-.85,0,.85])o.ob.push({x:q.x+a*Math.cos(gm),z:q.z-a*Math.sin(gm),r:o.fina?r:.28,...(o.fina?{fina:1}:{cerca:1})});P.ob.push(...o.ob);P.quebra.push(o);}else if(r)P.ob.push({x:q.x,z:q.z,r});}
+    P.monta=(raiz,TX,partes)=>{const y0=groundH(P.X,P.Z),B={},e=(q,a,o)=>G.material('ftoca-'+q,{c:TX[a+'-c'],n:TX[a+'-n'],rel:1.1,sat:.5,...o});
+      M=M||{viga:e('viga','viga',{e:1.3,ganho:1.35,sat:.30,tinta:[1.0,.95,.88]}),rocha:e('rocha','pedra',{e:1.7,ganho:.50}),osso:e('osso','viga',{e:2.4,ganho:1.15,sat:.25,rel:.6,tinta:[1.0,.92,.74]})};
+      const poe=(B,k,x,y,z,g)=>{const s=Math.sin(g),c=Math.cos(g);for(const p of partes)if(p.l===k){const m=k===G.OSSO?'osso':p.m,b=B[m]||(B[m]={P:[],N:[],C:[],I:[]}),i0=b.P.length/3,a=p.P,v=p.N;for(let i=0;i<a.length;i+=3){b.P.push(x+a[i]*c+a[i+2]*s,y+a[i+1],z-a[i]*s+a[i+2]*c);b.N.push((v[i]*c+v[i+2]*s)/127,v[i+1]/127,(-v[i]*s+v[i+2]*c)/127);}for(const q of p.C)b.C.push(q);for(const q of p.I)b.I.push(q+i0);}};
+      const malha=(b,m)=>{const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(b.P,3));h.setAttribute('normal',new THREE.Float32BufferAttribute(b.N,3));h.setAttribute('aC',new THREE.Float32BufferAttribute(b.C,4));h.setIndex(b.I);const q=new THREE.Mesh(h,M[m]);q.castShadow=q.receiveShadow=true;return q;};
+      const g=new THREE.Group(),alt=(x,z)=>{const w=P.mundo(x,z);return groundH(w.x,w.z)-y0-.03;};for(const[k,x,z,a]of G.ONDE[n])if(!FINA(k)&&k!==CERCA)poe(B,k,x,alt(x,z),z,a);for(const m in B)g.add(malha(B[m],m));
+      /* o que quebra: em pé, uma malha; caída, a copa sem o pé, e o toco no lugar */const CORTE=1.05;for(const o of P.quebra){const mk=k=>{const b={};poe(b,k,0,0,0,0);return malha(b.viga,'viga');},q=o.obj=new THREE.Group(),y=alt(o.lx,o.lz);q.position.set(o.lx,y,o.lz);q.rotation.y=o.lg;const pe=o.pe=mk(o.k),ca=o.resto=mk(o.fina?TOCO:CAIDA);ca.visible=false;q.add(ca);
+        if(o.fina){const p=pe.geometry.attributes.position,I=pe.geometry.index.array,f=[];for(let i=0;i<I.length;i+=3)if(Math.max(p.getY(I[i]),p.getY(I[i+1]),p.getY(I[i+2]))>CORTE)f.push(I[i],I[i+1],I[i+2]);o.copa=f;const v=o.v=new THREE.Group();v.position.y=CORTE;pe.position.y=-CORTE;v.add(pe);q.add(v);}else q.add(pe);g.add(q);}
+      P.soltas=g;g.position.set(P.X,y0,P.Z);g.rotation.y=P.yaw;g.traverse(o=>{o.userData.keep=true;});raiz.add(g);return g;};
+    P.derruba=(o,rumo)=>{if(o.caiu)return;o.caiu=1;for(const b of o.ob){const i=P.ob.indexOf(b);if(i>=0)P.ob.splice(i,1);}o.resto.visible=true;if(!o.fina){o.pe.visible=false;return;}o.pe.geometry.setIndex(o.copa);o.ang=0;o.vel=.5;const a=rumo-P.yaw-o.lg;o.eixo=new THREE.Vector3(Math.cos(a),0,-Math.sin(a));o.a=a;
+      /* até onde a copa desce: chão do lado em que cai */o.max=Math.PI/2+.27;};
+    P.tique=dt=>{for(const o of P.quebra)if(o.fina&&o.caiu===1){o.vel+=dt*(1.2+5.2*Math.sin(Math.min(1.57,o.ang+.12)));o.ang+=o.vel*dt;if(o.ang>=o.max){o.ang=o.max;if(o.vel>1.4){o.vel*=-.16;V8.som('queda',o.x+Math.sin(o.a+P.yaw+o.lg)*2,o.z+Math.cos(o.a+P.yaw+o.lg)*2,{v:.9,rate:.8,ref:10});}else o.caiu=2;}o.v.quaternion.setFromAxisAngle(o.eixo,o.ang);}};}
+}

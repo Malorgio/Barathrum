@@ -3,7 +3,7 @@
    Vive da distância: avisa no chão, atira de trás de tronco e, a cada dois tiros, troca de árvore. Nunca vem para perto.
    Contra ele: tronco, escudo, zigue-zague, e correr atrás até faltar fôlego nele. */
 {
-  const G=V8.cacador,K=V8.cavaleiro,W=V8.mato,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,P0,AG,VE,CE,VC,CC,ESCALA:S,TAM,poseA,estica,poeFlecha,largaArco,giroArco,empunha,naAljava}=G,GU=G.G,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
+  const G=V8.cacador,K=V8.cavaleiro,W=V8.mato,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,P0,AG,VE,CE,VC,CC,ESCALA:E0,TAM,poseA,estica,poeFlecha,largaArco,giroArco,empunha,naAljava}=G,GU=G.G,RG=V8.REGUA,S=E0*RG,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),HP=70,PO=25,VEL=48,LONGE=V(0,-60,0);
   const L=V8.cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[]};
   /* dano em % da vida; tira = % do fôlego de quem bloqueia */
@@ -42,7 +42,7 @@
   const C={cd:{},e:null,C:null,
     get vivo(){return!!this.e&&!this.e.dead;},
     som(n,o){V8.som(n,this.e.pos.x,this.e.pos.z,o);},
-    dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z);},
+    dist(){return H(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)/RG;},
     ang(){return volta(Math.atan2(player.pos.x-this.e.pos.x,player.pos.z-this.e.pos.z)-this.yaw);},
     ve(){return W.barra(this.e.pos.x,this.e.pos.z,player.pos.x,player.pos.z,.06)>1;},
     posa(){let p;const t=this.t;if(this.clip)p=MOV[this.clip].f(Math.min(t,MOV[this.clip].dur));else if(this.modo==='corre'){const u=t%LC;p=anda(MOV.corrida.f(u),-VC*u);}else if(this.modo==='espreita'){const u=t%LE;p=anda(MOV.espreita.f(u),-VE*u);}else if(this.modo==='guarda')p=respira(GU,t);else if(this.modo==='agacha')p=respira(AG,t);else p=MOV.escuta.f(t%MOV.escuta.dur);
@@ -57,7 +57,7 @@
     flecha(){const c=this.C,q=c.arq,o=this.clip&&MOV[this.clip].fl,f=o||(!this.clip&&this.modo==='espreita'&&this.bl<=0?MOV.espreita.fl:null),t=this.t;for(const n of['flecha','flecha2'])if(!f||n!==f.n)this.some(n);if(!f)return;if(t<f.pega||t>=f.solta)return this.some(f.n);
       const na=q.fio.clone(),mira=q.apoio.clone().sub(na).normalize();if(t>=f.noca)return poeFlecha(c,f.n,na,mira,0);const u=(t-f.pega)/(f.noca-f.pega),k=ss(.55,1,u),d0=naAljava(c),meio=V(-.55,-.25,.8),d=u<.5?d0.lerp(meio,ss(.12,.5,u)):meio.lerp(mira,ss(.5,.95,u));poeFlecha(c,f.n,q.palma.clone().addScaledVector(q.lam,.034).lerp(na,k),d,0);},
     poe(){const c=this.C,e=this.e,p=this.p=this.posa(),b=p.bacia,s=Math.sin(this.yaw),k=Math.cos(this.yaw),o=this.clip&&MOV[this.clip];e.pos.set(this.x+(b[0]*k+b[2]*s)*S,0,this.z+(-b[0]*s+b[2]*k)*S);
-      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.30,Zn);this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
+      if(!e.dead){const x=e.pos.x,z=e.pos.z;collide(e.pos,.30*RG,Zn);this.x+=e.pos.x-x;this.z+=e.pos.z-z;}
       e.yaw=this.yaw;c.g.position.set(this.x,mix(chao(this.x,this.z),chao(e.pos.x,e.pos.z),.5),this.z);c.g.rotation.y=this.yaw;c.livre={};poseA(c,p);let treme=0;const f=o&&o.fl,t=this.t;if(f&&t>f.solta&&t<f.solta+.5)treme=.016*Math.sin((t-f.solta)*230)*Math.exp(-(t-f.solta)*13);
       if(o&&o.larga&&t>o.larga){if(!this.solto){c.livre={};poseA(c,o.f(o.larga));c.aplica();this.solto={p:c.pos.arco.clone(),q:c.rot.arco.clone()};c.livre={};poseA(c,p);}
         const q=this.solto,u=t-o.larga,qf=giroArco(V(.96,.10,-.25).normalize(),V(.25,0,.97).normalize()),w=clamp(u/.27,0,1),v=clamp((u-.27)/.2,0,1);if(w>=1&&!this.feito.arco){this.feito.arco=1;this.som('tabua',{v:.45,rate:1.4});}largaArco(c,V(q.p.x+.10*w,mix(q.p.y,.030,w*w)+.035*Math.sin(PI*v)*(1-v),q.p.z+.04*w),q.q.clone().slerp(qf,ss(0,1,w)));}
@@ -106,7 +106,7 @@
       if(this.ve()){this.cego=0;if(this.mede<0&&Math.abs(a)<.20&&d>2.4){const n=player.blocking&&d>8&&Math.random()<.65||d>12&&Math.random()<.25?'pesada':'mirado';this.tiros++;this.toca(n,0,.18);}}
       else if((this.cego+=dt)>.9)this.muda();},
     /* mira até um instante antes de soltar; dali em diante a flecha vai para onde o jogador ia */
-    atira(cl,dt){const o=MOV[cl],f=o.fl,t=this.t;if(t<f.solta-.12)this.gira(this.yaw+this.ang(),t<f.noca?230:95,dt);else if(!this.feito.mira){this.feito.mira=1;const d=this.dist(),T=d/VEL,k=cl==='aviso'?0:.7;this.mira=V(player.pos.x+(player.vel?player.vel.x:0)*(T+.12)*k,0,player.pos.z+(player.vel?player.vel.z:0)*(T+.12)*k);}
+    atira(cl,dt){const o=MOV[cl],f=o.fl,t=this.t;if(t<f.solta-.12)this.gira(this.yaw+this.ang(),t<f.noca?230:95,dt);else if(!this.feito.mira){this.feito.mira=1;const d=this.dist(),T=d*RG/VEL,k=cl==='aviso'?0:.7;this.mira=V(player.pos.x+(player.vel?player.vel.x:0)*(T+.12)*k,0,player.pos.z+(player.vel?player.vel.z:0)*(T+.12)*k);}
       if(t>=f.noca&&!this.feito.corda){this.feito.corda=1;this.som('torce',{v:.5,rate:1.5,ref:9,prio:2,legenda:cl==='aviso'?'':'uma corda se estica'});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}
       if(t<f.solta||this.feito.solta)return;this.feito.solta=1;const c=this.C;c.livre={};poseA(c,o.f(f.solta-1e-3));this.C.g.updateMatrixWorld(true);const p0=c.g.localToWorld(c.arq.fio.clone()),al=this.mira;
       if(cl==='aviso'){const d=H(al.x-p0.x,al.z-p0.z),k=Math.max(.45,1-1.9/d);al.set(mix(p0.x,al.x,k),0,mix(p0.z,al.z,k));al.y=chao(al.x,al.z)-.02;}else al.y=chao(al.x,al.z)+(V8.agachado?.80:1.18);

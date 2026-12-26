@@ -2,7 +2,7 @@
 
 25/12/2026. Lovecraftianos, fauna corrupta, mortos-vivos e dragões. **Todo número é proposta** até a prévia e o teste no jogo. A régua, os tempos e as regras de luta são os de [INIMIGOS-COMBATE.md](INIMIGOS-COMBATE.md#régua): aviso mínimo de 0,45 s, golpe só fere quando toca, recuperação sem giro.
 
-Tempos em segundos; dano em % da vida cheia. Jogador: 1,78 m.
+Tempos em segundos; dano em % da vida cheia. Jogador na prévia: 1,78 m; no jogo tudo cresce por `V8.REGUA` (1,15).
 
 ## Regras desta leva
 
@@ -82,7 +82,7 @@ A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá
 
 1. **Esqueletos** (quatro): feitos em 25/12 e ligados no jogo normal, no cemitério da estrada de Derradeira. Falta som próprio.
 2. **Matilha Pestilenta** e **Bocas de fogo**: um corpo de cão, duas espécies, primeira prova de matilha. Feitos em 25/12: cinco na estepe da estrada de Derradeira, três na casa queimada da estrada de Aurelia. Falta som próprio.
-3. **Urso Faminto** e **Javali atroz.**
+3. **Urso Faminto** e **Javali atroz**: feitos em 25/12 e ligados no jogo normal, a oeste, perto da trilha: o urso no bosque (-3936, -34), o javali no roçado (-4200, 420). Falta som próprio.
 4. **Afogado** e **Enforcado**, sobre corpos humanos que já existem; **mordida infecciosa** do Vazio.
 5. **Mãe do Charco**, a primeira dos lovecraftianos novos.
 6. **Carmesim**, o primeiro dragão. Os outros quatro partem do esqueleto dele.
