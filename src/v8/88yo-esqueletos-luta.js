@@ -68,7 +68,7 @@ if(V8.cemiterio){
 
     /* ================= DECIDIR ================= */
     acorda(){if(!this.vivo||this.est!=='posto')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.3,1);this.chocalha(.5,1.3);if(this.i===3)this.toca('levanta',.5,.25);for(const o of L.L)if(o!==this&&o.i!==3&&o.vivo&&o.est==='posto'&&!(o.chama>0))o.chama=sorte(.5,1.8);}
-    percebe(d){const a=Math.abs(this.ang());if(d<1.6)return true;/* de frente vê; de costas, só o barulho do passo */return d<this.T.ve*(a<1.2?1:.35+.12*Math.min(4,vj));}
+    percebe(d){const a=Math.abs(this.ang());if(d<1.6)return true;/* de frente vê; de costas, só o barulho do passo */return d<this.T.ve*(V8.faro?V8.faro('esqueleto'):1)*(a<1.2?1:.35+.12*Math.min(4,vj));}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip;
       if(this.est==='monte'){this.monte(dt);return;}
       e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;this.giro=0;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>3)e.posture=Math.min(this.T.po,(e.posture??this.T.po)+7*dt);
@@ -132,20 +132,23 @@ if(V8.cemiterio){
 
   /* ================= FORA DO CEMITÉRIO ================= quem cava uma cova pode acordar um. Empresta um corpo daqui, que só serve se ninguém o vê aqui:
      tipo = 0 guarda, 1 aldeão, 2 cavaleiro, 3 monge. Devolve false se não puder. Já se juntou uma vez: caindo, não volta. Some quando o jogador passa de 60 m, e não fica gravado. */
-  const ergue=()=>{for(const a of L.L){a.tira();a.C.g.visible=false;}cemG.visible=false;const a=L.L[av.tipo];a.solto=av;a.nasce();troncos();const v=L.aviso;L.aviso=1;a.cai(false);L.aviso=v;a.e.hp=a.T.hp;a.u=SOBE-1.3;a.feito={a:1,b:1};a.C.detalhe(0);a.perto=true;};
-  const some=()=>{const a=L.L[av.tipo];av=null;if(a){a.tira();a.solto=null;a.C.g.visible=false;a.est='ausente';}if(cemG)cemG.visible=true;if(L.ok)troncos();};
-  L.acorda=(x,z,yaw=0,tipo=1)=>{if(tipo%1)tipo=[1,1,0,1,3,2][tipo*6|0];/* quebrado, de 0 a 1: sorteio, com mais aldeão */if(av||!TIPO[tipo]||player.zone!==Zn||H(player.pos.x-O.x,player.pos.z-O.z)<250||L.erro||fase&&!L.ok)return false;av={x,z,yaw,tipo};if(L.ok)ergue();else monta();return true;};L.solto=()=>av&&L.ok?L.L[av.tipo]:null;
+  const ergue=()=>{for(const a of L.L){a.tira();a.C.g.visible=false;}cemG.visible=false;if(av.bando){av.bando.forEach((t,k)=>{const a=L.L[t],q=av.lugar(k);a.solto=q;a.nasce();a.C.detalhe(1);a.perto=false;});troncos();return;}
+    const a=L.L[av.tipo];a.solto=av;a.nasce();troncos();const v=L.aviso;L.aviso=1;a.cai(false);L.aviso=v;a.e.hp=a.T.hp;a.u=SOBE-1.3;a.feito={a:1,b:1};a.C.detalhe(0);a.perto=true;};
+  const some=()=>{const V_=av.bando||[av.tipo];av=null;for(const t of V_){const a=L.L[t];if(a){a.tira();a.solto=null;a.C.g.visible=false;a.est='ausente';}}itO.x=O.x;itO.z=O.z;if(cemG)cemG.visible=true;if(L.ok)troncos();};
+  L.acorda=(x,z,yaw=0,tipo=1)=>{if(tipo%1)tipo=[1,1,0,1,3,2][tipo*6|0];/* quebrado, de 0 a 1: sorteio, com mais aldeão */if(av&&av.bando&&H(player.pos.x-av.x,player.pos.z-av.z)>90)some();if(av||!TIPO[tipo]||player.zone!==Zn||H(player.pos.x-O.x,player.pos.z-O.z)<250||L.erro||fase&&!L.ok)return false;av={x,z,yaw,tipo,rev:0};itO.x=x;itO.z=z;if(L.ok)ergue();else monta();return true;};L.solto=()=>av&&L.ok&&!av.bando?L.L[av.tipo]:null;
+  /* o território (89zyb) leva alguns daqui para outro lugar, já de pé. tipos = quem vai; lugar(k) = onde fica o k-ésimo */
+  L.leva=(x,z,tipos,lugar)=>{if(av||player.zone!==Zn||H(player.pos.x-O.x,player.pos.z-O.z)<250||L.erro||fase&&!L.ok)return false;av={x,z,bando:tipos,lugar,rev:0};itO.x=x;itO.z=z;if(L.ok)ergue();else monta();return av;};L.levado=()=>av;L.devolve=()=>{if(av&&av.bando)some();};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0;
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;if(av&&(D<240||H(player.pos.x-av.x,player.pos.z-av.z)>60))some();raiz.visible=D<240||!!av;if(D>=240&&!av){if(!fora){fora=1;for(const a of L.L)a.tira();}return;}if(fora&&!av){fora=0;renasce();}
+  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-O.x,player.pos.z-O.z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;if(av&&(D<240||H(player.pos.x-av.x,player.pos.z-av.z)>(av.bando?320:60)))some();raiz.visible=D<240||!!av;if(D>=240&&!av){if(!fora){fora=1;for(const a of L.L)a.tira();}return;}if(fora&&!av){fora=0;renasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);vez-=dt;ult+=dt;if((tA-=dt)<0){tA=3;troncos();}vj=mix(vj,Math.min(9,H(player.pos.x-px,player.pos.z-pz)/dt),Math.min(1,dt*6));px=player.pos.x;pz=player.pos.z;
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
     for(const a of L.L){if(!a.e)continue;/* outro sistema refez a lista de inimigos */if(!a.e.dead&&!enemies.includes(a.e))enemies.push(a.e);if(a.e.dead){if(a.est!=='monte'){a.fim=1;a.cai(false);}a.monte(dt);}a.quadro();}}
 
   /* ================= O QUE FICA ================= */
-  const ACHA=['Entre as costelas, um elo de cota inteiro. O resto da malha virou pó de ferrugem.','A mão ainda fecha no cabo. Na madeira, riscos de faca: vinte e três, um por colheita.','Uma peça de placa com furo de lança. O furo é por trás.','Contas de osso num fio podre. Cada uma tem um dente gravado.'],perto=()=>L.L.find(a=>a.est==='monte'&&a.e&&a.e.dead&&a.u>2.5&&!(L.revistados>>a.i&1)&&H(player.pos.x-a.x,player.pos.z-a.z)<1.9);
-  addInteract(Zn,O.x,O.z,60,'Revirar os ossos',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=[9,4,17,6][a.i]+(Math.random()*6|0);player.coins+=n;showDialogue('Entre os ossos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()});
+  const ACHA=['Entre as costelas, um elo de cota inteiro. O resto da malha virou pó de ferrugem.','A mão ainda fecha no cabo. Na madeira, riscos de faca: vinte e três, um por colheita.','Uma peça de placa com furo de lança. O furo é por trás.','Contas de osso num fio podre. Cada uma tem um dente gravado.'],perto=()=>L.L.find(a=>a.est==='monte'&&a.e&&a.e.dead&&a.u>2.5&&!((av||L)[av?'rev':'revistados']>>a.i&1)&&H(player.pos.x-a.x,player.pos.z-a.z)<1.9);
+  const itO=addInteract(Zn,O.x,O.z,60,'Revirar os ossos',()=>{const a=perto();if(!a)return;if(av)av.rev|=1<<a.i;else L.revistados|=1<<a.i;const n=[9,4,17,6][a.i]+(Math.random()*6|0);player.coins+=n;showDialogue('Entre os ossos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()});
   {const m=P0.mundo(1.47,-3.22);addInteract(Zn,m.x,m.z,1.9,'Tirar a caixa do monge',()=>{L.caixa=1;P0.caixa.visible=false;player.coins+=30;const a=L.L[3];if(a.vivo&&a.est==='posto')a.acorda();showDialogue('Caixa de cinta de ferro','Trinta Lume e um papel dobrado: «Pela alma de quem me abrir a cova.» Atrás de você, a reza parou.');saveGame();},{cond:()=>L.ok&&!L.caixa});}
   const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.eq||e.eq.e!==e||e.kind!=='esqueleto')return _de(e,dano,k);if(!e.dead)e.eq.leva_(dano);};
 
