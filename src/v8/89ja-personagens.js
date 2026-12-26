@@ -23,7 +23,7 @@
       poe(SAVE_KEY,e.raw);poe(CH,JSON.stringify(lista().filter(x=>x.id!==q)));
       if(e.escudo){poe('barathrum-shield',e.escudo);player.shieldType=e.escudo;V8.buildShield&&V8.buildShield(e.escudo);}return true;}catch(x){console.warn('vidas',x);return false;}}
   const horas=s=>s<60?'':s<3600?(s/60|0)+' min':(s/3600|0)+' h'+(s%3600>=60?' '+(s%3600/60|0)+' min':'');
-  function diz(d){let t='';try{t=V8.quandoSave(d);}catch(e){}const lugar=t.split('. ').pop().replace(/\.$/,''),dia='dia '+((d.world||{}).gameDay||1),h=horas(+d.tempo||0),ap=d.v6&&d.v6.appearance||{};
+  function diz(d){let t='';try{t=V8.quandoSave(d);}catch(e){}const lugar=t.split('. ').pop().replace(/\.$/,'').replace(/^(A|O|As|Os) /,a=>a.toLowerCase()),dia='dia '+((d.world||{}).gameDay||1),h=horas(+d.tempo||0),ap=d.v6&&d.v6.appearance||{};
     return{nome:(ap.name||ap.nome||'').trim()||'Sem nome',onde:[lugar,dia,h].filter(Boolean).join(', ')};}
   V8.personagens={guarda,troca,diz,get tempo(){return tempo;},todas(){const a=atual();return[...(a?[{...a,agora:true}]:[]),...lista().filter(e=>!a||e.id!==a.id).sort((x,y)=>y.at-x.at)].map(e=>({...e,d:dado(e.raw)})).filter(e=>e.d);}};
 }

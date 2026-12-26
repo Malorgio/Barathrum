@@ -16,7 +16,7 @@
   const mb=new Uint8Array(NM*NM*4);for(let j=0;j<NM;j++)for(let i=0;i<NM;i++){const x=((i+.5)/NM-.5)*LT,z=((j+.5)/NM-.5)*LT;['cinza','brejo','areia','gelo'].forEach((n,q)=>mb[(j*NM+i)*4+q]=V8.relevo.peso(n,x,z)*255);}
   const mq=new THREE.DataTexture(mb,NM,NM,THREE.RGBAFormat);mq.minFilter=mq.magFilter=THREE.LinearFilter;mq.needsUpdate=true;
   /* camadas 0-7 cor, 8-15 relevo: urze com pedra, relva, capim seco, chão de bosque, rocha, falésia com musgo, neve, cascalho */
-  const S=512,NC=8,D=new Uint8Array(S*S*4*NC*2),ar=new THREE.DataArrayTexture(D,S,S,NC*2);ar.wrapS=ar.wrapT=THREE.RepeatWrapping;ar.minFilter=THREE.LinearMipmapLinearFilter;ar.magFilter=THREE.LinearFilter;ar.generateMipmaps=true;ar.anisotropy=8;
+  /* 16 a 19: pele e veio das serras (89zl) */const S=512,NC=8,D=new Uint8Array(S*S*4*(NC*2+4)),ar=new THREE.DataArrayTexture(D,S,S,NC*2+4);ar.wrapS=ar.wrapT=THREE.RepeatWrapping;ar.minFilter=THREE.LinearMipmapLinearFilter;ar.magFilter=THREE.LinearFilter;ar.generateMipmaps=true;ar.anisotropy=8;
   D.fill(128);const gn={value:Array.from({length:NC},()=>new THREE.Vector3(4,4,4))};
   const U=V8.chaoU={ar:{value:ar},mk:{value:mk},mq:{value:mq},gn,neveK:{value:1}};
   const im=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});
