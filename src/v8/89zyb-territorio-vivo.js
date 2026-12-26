@@ -60,7 +60,7 @@ territorio:{
     if(R(1)>D.dens)return memo[ch]=null;let s=0;for(const k in p)s+=p[k];let q=R(2)*s,e=null;for(const k in p){if((q-=p[k])<0){e=k;break;}}if(!e)return memo[ch]=null;
     const S=ESP[e],[H0]=CASA[e]();let P=null;
     for(let k=0;k<14&&!P;k++){let x,z,yaw;if(e==='mercenario'){const n=nos[R(20+k)*nos.length|0];[x,z,yaw]=n;}else{x=(i+.08+R(20+k)*.84)*Q;z=(j+.08+R(40+k)*.84)*Q;yaw=R(60+k)*6.283;}
-      if(H(x-H0.X,z-H0.Z)<520||!semDono(x,z)||!firme(x,z,S.raio,e==='mercenario'?1.6:2.6)||!longeDeGente(x,z,150)||e==='javali'&&!comTronco(x,z))continue;P={x,z,yaw};}
+      if(H(x-H0.X,z-H0.Z)<520||!semDono(x,z)||!firme(x,z,S.raio,e==='mercenario'?1.6:2.6)||!longeDeGente(x,z,150))continue;P={x,z,yaw};}
     if(!P)return memo[ch]=null;
     /* metade só sai no escuro; no brejo e na cinza o morto não espera a noite */const h=R(3),hora=e==='mercenario'?'d':e==='esqueleto'?(b==='brejo'||b==='cinza'||h<.45?'q':'n'):h<.55?'n':'q';
     return memo[ch]={e,b,hora,...P,quantos:e==='esqueleto'?(b==='brejo'||b==='cinza'||R(4)>.5?3:2):0,troca:R(5)*6|0};};
@@ -103,11 +103,14 @@ territorio:{
 
   /* ================= TEMPO ================= */
   const MAXB=2;let tC=0,ax=null,az=0;
-  const perto=()=>{const px=player.pos.x,pz=player.pos.z,i0=Math.floor(px/Q),j0=Math.floor(pz/Q);if(T.bandos.length>=MAXB||T.andou<320)return;let m=null,w=1e9;
+  /* a árvore só existe perto do jogador: a do javali se procura na hora, em volta do lugar dele */
+  const e_lugar=(d,px,pz)=>{if(d.e!=='javali'||comTronco(d.x,d.z))return d;for(let k=0;k<24;k++){const a=k*2.4,r=18+k*4,x=d.x+Math.sin(a)*r,z=d.z+Math.cos(a)*r,D=H(x-px,z-pz);if(D>95&&D<250&&firme(x,z,5,2.6)&&longeDeGente(x,z,100)&&semDono(x,z)&&escondido(x,z,D)&&comTronco(x,z))return{...d,x,z};}return null;};
+  const perto=()=>{const px=player.pos.x,pz=player.pos.z,i0=Math.floor(px/Q),j0=Math.floor(pz/Q);if(T.bandos.length>=MAXB||T.andou<320)return;const L=[];
     for(let i=i0-1;i<=i0+1;i++)for(let j=j0-1;j<=j0+1;j++){const c=T.c[i+'_'+j];if(c&&c.vz>gameDay)continue;const d=dono(i,j);if(!d||!naHora(d))continue;if(T.bandos.some(b=>b.e===d.e||b.i===i&&b.j===j))continue;
-      const D=H(d.x-px,d.z-pz);if(D>250||D<95||D>w)continue;const[h]=CASA[d.e]();if(H(h.X-px,h.Z-pz)<300)continue;if(!escondido(d.x,d.z,D))continue;w=D;m={i,j,d};}
-    if(!m)return;const c=T.c[m.i+'_'+m.j],b={...m.d,i:m.i,j:m.j,m:c&&gameDay-c.md<4?c.m:0,modo:c?c.modo:0,F:moldura(m.d.x,m.d.z,m.d.yaw),t:0,nasceu:w};if(!poeCorpo(b))return;T.bandos.push(b);T.soltos++;anota('chega',b.e,b.i,b.j,w|0);
-    /* ouve-se antes de ver */const s=ESP[b.e].som;if(s)V8.som(s[0],b.F.X,b.F.Z,{v:s[1],rate:s[2],ref:20,max:260});};
+      const D=H(d.x-px,d.z-pz);if(D>250||D<95)continue;const[h]=CASA[d.e]();if(H(h.X-px,h.Z-pz)<300)continue;if(!escondido(d.x,d.z,D))continue;const q=e_lugar(d,px,pz);if(q)L.push({i,j,d:q,D});}
+    /* o mais perto primeiro; se o corpo dele está ocupado, o seguinte tem a vez */L.sort((a,b)=>a.D-b.D);for(const m of L)if(nasce(m))return;};
+  const nasce=m=>{const w=m.D,c=T.c[m.i+'_'+m.j],b={...m.d,i:m.i,j:m.j,m:c&&gameDay-c.md<4?c.m:0,modo:c?c.modo:0,F:moldura(m.d.x,m.d.z,m.d.yaw),t:0,nasceu:w};if(!poeCorpo(b))return false;T.bandos.push(b);T.soltos++;anota('chega',b.e,b.i,b.j,w|0);
+    /* ouve-se antes de ver */const s=ESP[b.e].som;if(s)V8.som(s[0],b.F.X,b.F.Z,{v:s[1],rate:s[2],ref:20,max:260});return true;};
   /* o bando anda pelo território: o posto dele se move devagar e os corpos vão atrás, a pé */
   const ronda=(b,dt)=>{if(b.e==='mercenario')return;const F=b.F,px=player.pos.x,pz=player.pos.z,D=H(F.X-px,F.Z-pz),f=V8.faro(b.e);
     if((b.t-=dt)<0){b.t=9+Math.random()*16;const a=Math.atan2(F.X-px,F.Z-pz);let r=null;
