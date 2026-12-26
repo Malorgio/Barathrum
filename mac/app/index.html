@@ -91105,9 +91105,12 @@ territorio:{
   const firme=(x,z,r,des)=>{if(!seco(x,z))return false;const h=groundH(x,z);for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r]])if(!seco(x+a,z+b)||Math.abs(groundH(x+a,z+b)-h)>des)return false;return true;};
   const longeDeGente=(x,z,r)=>{for(let k=0;k<8;k++)if(!livre(x+Math.sin(k*.785)*r,z+Math.cos(k*.785)*r))return false;return livre(x,z);};
   /* lugares que já têm dono fixo, com cenário próprio: o território não pisa neles */
-  const FIXOS=[];for(const P of[V8.charco,V8.charcoMae,V8.posto,V8.pouso,V8.baixada,V8.cemiterio,V8.tocas&&V8.tocas.matilha,V8.tocas&&V8.tocas.fogo,V8.lugarM&&V8.lugarM.arvore,V8.lugarM&&V8.lugarM.margem,V8.esqueletos,V8.mercenarios])if(P&&isFinite(P.X))FIXOS.push([P.X,P.Z]);
+  const FIXOS=[];for(const P of[V8.charco,V8.charcoMae,V8.posto,V8.pouso,V8.baixada,V8.cemiterio,V8.tocas&&V8.tocas.matilha,V8.tocas&&V8.tocas.fogo,V8.lugarM&&V8.lugarM.arvore,V8.lugarM&&V8.lugarM.margem,V8.torreQ,V8.mato])if(P&&isFinite(P.X))FIXOS.push([P.X,P.Z]);
   if(V8.cavaleiroErrante)FIXOS.push([V8.cavaleiroErrante.posto.x,V8.cavaleiroErrante.posto.z]);
   if(V8.ferasLuta)for(const n in V8.ferasLuta.B)FIXOS.push([V8.ferasLuta.B[n].P.X,V8.ferasLuta.B[n].P.Z]);
+  if(V8.ladoSul){const q=V8.ladoSul(1580,0);FIXOS.push([q.x,q.z]);}/* a emboscada */
+  /* o javali crava a presa em tronco: sem árvore grossa por perto a luta perde a saída */
+  const comTronco=(x,z)=>{let n=0;for(const S of[V8.solidosW,V8.solidosNE,V8.solidosNO,V8.solidosU,V8.solidosLonge,V8.solidosOrla])for(const q of S?S.values():[]){if(!q.l||q.x0>x+30||q.x1<x-30||q.z0>z+30||q.z1<z-30)continue;for(const o of q.l)if(o.r>.22&&o.r<1.4&&H(o.x-x,o.z-z)<30&&++n>2)return true;}return false;};
   const semDono=(x,z)=>FIXOS.every(([a,b])=>H(a-x,b-z)>190);
   const CASA={esqueleto:()=>[V8.esqueletos],matilha:()=>[V8.tocas.matilha],fogo:()=>[V8.tocas.fogo],mercenario:()=>[V8.pouso],urso:()=>[casaF.urso],javali:()=>[casaF.javali]},casaF={};
   if(V8.ferasLuta)for(const n in V8.ferasLuta.B)casaF[n]=V8.ferasLuta.B[n].P;
@@ -91123,7 +91126,7 @@ territorio:{
     if(R(1)>D.dens)return memo[ch]=null;let s=0;for(const k in p)s+=p[k];let q=R(2)*s,e=null;for(const k in p){if((q-=p[k])<0){e=k;break;}}if(!e)return memo[ch]=null;
     const S=ESP[e],[H0]=CASA[e]();let P=null;
     for(let k=0;k<14&&!P;k++){let x,z,yaw;if(e==='mercenario'){const n=nos[R(20+k)*nos.length|0];[x,z,yaw]=n;}else{x=(i+.08+R(20+k)*.84)*Q;z=(j+.08+R(40+k)*.84)*Q;yaw=R(60+k)*6.283;}
-      if(H(x-H0.X,z-H0.Z)<520||!semDono(x,z)||!firme(x,z,S.raio,e==='mercenario'?1.6:2.6)||!longeDeGente(x,z,150))continue;P={x,z,yaw};}
+      if(H(x-H0.X,z-H0.Z)<520||!semDono(x,z)||!firme(x,z,S.raio,e==='mercenario'?1.6:2.6)||!longeDeGente(x,z,150)||e==='javali'&&!comTronco(x,z))continue;P={x,z,yaw};}
     if(!P)return memo[ch]=null;
     /* metade só sai no escuro; no brejo e na cinza o morto não espera a noite */const h=R(3),hora=e==='mercenario'?'d':e==='esqueleto'?(b==='brejo'||b==='cinza'||h<.45?'q':'n'):h<.55?'n':'q';
     return memo[ch]={e,b,hora,...P,quantos:e==='esqueleto'?(b==='brejo'||b==='cinza'||R(4)>.5?3:2):0,troca:R(5)*6|0};};
