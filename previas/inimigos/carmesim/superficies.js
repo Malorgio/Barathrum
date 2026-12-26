@@ -1,12 +1,12 @@
 /* Superfícies do Carmesim: escama de sangue seco sob fuligem, ventre de osso queimado, chifre rachado, membrana que deixa passar o sol.
    A bolsa sob a garganta incha com uBo (0 a 1) e a pele esticada fica fina: vê-se o óleo dentro. uFe = bolsa furada. */
 import {THREE,material} from '../../chefes/corpo.js';import {junta} from '../superficies.js';
-export const CV={uBo:{value:0},uFe:{value:0},uBr:{value:0},uTc:{value:0},uSoD:{value:new THREE.Vector3(0,1,0)},uSoC:{value:new THREE.Color(1,1,1)}};
+export const CV={uBo:{value:0},uFe:{value:0},uBr:{value:0},uTc:{value:0},tEs:{value:null},uSoD:{value:new THREE.Vector3(0,1,0)},uSoC:{value:new THREE.Color(1,1,1)}};
 const escama=`{float fi=mn(vB*21.),mi=mn(vB*70.),dz=vB.z>2.6?4.25+(vB.z-2.6)*.62:(vB.z<-3.4?3.5+(vB.z+3.4)*.10:3.65),h=vB.y-dz,cab=smoothstep(6.6,7.1,vB.z),as=smoothstep(2.2,3.0,abs(vB.x)),bo=smoothstep(.06,.95,1.-vC.w);
     float dor=mix(smoothstep(-.25,.75,h+.5*(n2-.5)),.62,max(cab,as)*.8);
     vec3 fl=mix(vec3(.122,.030,.020),vec3(.052,.015,.013),n2),ds=mix(vec3(.034,.014,.013),vec3(.072,.016,.013),n4),br=mix(vec3(.215,.140,.082),vec3(.120,.066,.044),n4);
     cc=mix(fl,ds,dor);
-    /* placa a placa: miúda no beiço e em volta do olho, larga no alto do focinho e no pescoço */float miu=cab*max(smoothstep(6.62,6.42,vB.y),smoothstep(.34,.16,length((vB-vec3(sign(vB.x)*.485,6.755,7.745))*vec3(1.,1.2,.8)))),gz=0.;vec3 pl=mix(esq(vB*vec3(1.,1.,.78)*mix(7.5,11.,step(6.85,vB.z))),esq(vB*vec3(1.,1.,.85)*19.),smoothstep(.35,.65,miu));float sul=smoothstep(.0,.11,pl.x),som=smoothstep(.75,.1,pl.y);
+    /* placa a placa: miúda no beiço e em volta do olho, larga no alto do focinho e no pescoço */float miu=cab*max(smoothstep(6.62,6.42,vB.y),smoothstep(.34,.16,length((vB-vec3(sign(vB.x)*.485,6.755,7.745))*vec3(1.,1.2,.8)))),gz=0.;vec3 pl=mix(esq(vB*vec3(1.,1.,.78)*mix(7.5,11.,step(6.85,vB.z)),nw),esq(vB*vec3(1.,1.,.85)*19.,nw),smoothstep(.35,.65,miu));float sul=smoothstep(.0,.11,pl.x),som=smoothstep(.75,.1,pl.y);
     cc*=mix(.74,1.40,pl.z);cc=mix(cc,vec3(.155,.024,.017),smoothstep(.72,.95,pl.z)*.55*(1.-dor*.5));cc+=vec3(.030,.016,.011)*som*som;float esk=1.;float ve=smoothstep(-.18,-.55,h)*smoothstep(.75,.45,abs(vB.x))*(1.-cab)*(1.-as)*smoothstep(-3.6,-2.8,vB.z);cc=mix(cc,br,ve*.9);
     /* aresta da escama gasta, fundo preto de fuligem */float cv=clamp(vC.y,0.,1.);cc*=mix(.20,1.12,smoothstep(.45,.98,cv));cc=mix(cc,cc*1.9+vec3(.022,.010,.007),smoothstep(.55,.8,fi)*smoothstep(.85,1.,cv)*.55);
     /* carne de homem nas costas e na coxa: clara, ocre, com sangue por baixo */float hm=smoothstep(2.9,1.6,vB.z)*smoothstep(-4.2,-2.6,vB.z)*smoothstep(2.9,1.9,abs(vB.x))*smoothstep(.9,2.0,vB.y)*(1.-ve);vec3 pe=mix(vec3(.245,.128,.078),vec3(.150,.040,.027),smoothstep(.32,.68,n2*.6+n1*.4));pe*=mix(.30,1.15,smoothstep(.40,.97,cv))*mix(.86,1.08,fi);cc=mix(cc,pe,hm*.80);
@@ -29,9 +29,13 @@ const asa=`{float be=vC.z,un=vC.w,fu=mn(vB*vec3(1.05,1.05,1.05)+9.)*.62+mn(vB*4.
     /* veia corre da mão para a beira e abre em ramos */float q1=abs(fract(un*3.+.55*(mn(vB*.9)-.5)+.5)-.5),q2=abs(fract(un*11.+be*2.4+1.3*(mn(vB*1.7+4.)-.5))-.5),nv=smoothstep(.055,.010,q1)*smoothstep(1.,.5,be),nf=smoothstep(.13,.02,q2)*smoothstep(.12,.4,be),mi=mn(vB*38.);vec3 a=mix(vec3(.128,.036,.022),vec3(.060,.018,.014),n1);cc=a*mix(.7,1.2,mi);cc=mix(cc,vec3(.040,.004,.007),max(nv,nf*.55));/* prega: sombra no fundo, ocre na crista */float pr=1.-abs(fract(un*4.)*2.-1.);cc=mix(cc*.55,cc*1.35+vec3(.030,.014,.006),smoothstep(.15,.9,pr));cc=mix(cc,vec3(.012,.010,.009),clamp(qb,0.,1.)*.9);cc=mix(cc,cc*.45,smoothstep(.5,.75,n2)*.6);
     gRu=mix(.62,.42,mi);gH+=.010*nv+.005*nf+.003*mi+.012*n4;
     vec3 Vv=normalize(vViewPosition),Nv=normalize(vR*nw),Sv=normalize((viewMatrix*vec4(uSoD,0.)).xyz);float tr=clamp(-dot(Nv,Sv)*sign(dot(Nv,Vv)),0.,1.);vec3 lz=mix(vec3(.36,.095,.040),vec3(.10,.008,.010),max(nv,nf*.6))*(1.-clamp(qb,0.,1.));gEm+=lz*uSoC*tr*.11*(.6+.8*mi);}`;
+/* 16 x 16 placas em 512 px, emenda nas bordas */
+const placas=()=>{const n=512,c=16,h=(x,y,q)=>{x=(x+c)%c;y=(y+c)%c;const v=Math.sin(x*127.1+y*311.7+q*74.7)*43758.5;return v-Math.floor(v);},d=new Uint8Array(n*n*4);for(let j=0;j<n;j++)for(let i=0;i<n;i++){const X=i/n*c,Y=j/n*c,x=X|0,y=Y|0;let a=9,b=9,id=0;for(let u=-1;u<2;u++)for(let v=-1;v<2;v++){const p=x+u,q=y+v,D=Math.hypot(p+h(p,q,1)*.86-X,q+h(p,q,2)*.86-Y);if(D<a){b=a;a=D;id=h(p,q,3);}else if(D<b)b=D;}d.set([Math.min(255,(b-a)*255),Math.min(255,a*255),id*255,255],(j*n+i)*4);}
+  const t=new THREE.DataTexture(d,n,n,THREE.RGBAFormat);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.anisotropy=4;t.needsUpdate=true;return t;};
 const TOPO=`uniform float uBo,uFe,uBr,uTc;uniform vec3 uSoD,uSoC;
-/* escama: distância ao sulco, ao centro, e um número por placa */
-vec3 esq(vec3 p){vec3 i=floor(p),f=fract(p);float a=9.,b=9.,id=0.;for(int x=-1;x<2;x++)for(int y=-1;y<2;y++)for(int z=-1;z<2;z++){vec3 g=vec3(x,y,z),q=i+g,h=fract(sin(vec3(dot(q,vec3(127.1,311.7,74.7)),dot(q,vec3(269.5,183.3,246.1)),dot(q,vec3(113.5,271.9,124.6))))*43758.5);float d=length(g+h*.86-f);if(d<a){b=a;a=d;id=h.x;}else if(d<b)b=d;}return vec3(b-a,a,id);}`;
+uniform sampler2D tEs;
+/* escama: distância ao sulco, ao centro, e um número por placa. Vem de uma imagem que se repete, gerada uma vez: barata o bastante para o jogo */
+vec3 esq(vec3 p,vec3 n){vec3 w=pow(abs(n),vec3(12.));w/=w.x+w.y+w.z;p/=16.;return texture2D(tEs,p.zy).xyz*w.x+texture2D(tEs,p.xz+.37).xyz*w.y+texture2D(tEs,p.xy+.71).xyz*w.z;}`;
 const incha=m=>{const f=m.onBeforeCompile;m.onBeforeCompile=s=>{f(s);Object.assign(s.uniforms,CV);
   s.vertexShader=s.vertexShader.replace('#include <common>',`#include <common>
 uniform float uBo,uTc;
@@ -42,6 +46,6 @@ float bolK(float w){return smoothstep(.04,.80,1.-w);}`)
   /* só empurra para fora do eixo, nunca ao longo dele: a pele não dobra sobre si mesma */
   .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\n{float t;vec3 ax,r=bolR(position,t,ax);float k=bolK(aC.w)*bolP(t)*uBo;objectNormal=normalize(mix(objectNormal,normalize(r+vec3(0.,.64,.77)*(t-.46)*1.5),k*.9));}')
   .replace('#include <begin_vertex>','#include <begin_vertex>\n{float t;vec3 ax,r=bolR(position,t,ax);float k=bolK(aC.w)*bolP(t),L=dot(position-ax,r),R=.58+.50*pow(max(0.,sin(3.1416*pow(clamp((t+.16)/1.28,0.,1.),1.25))),.55)+.05*sin(t*17.+position.x*3.)+.018*sin(uTc*7.+t*5.)*uBo;transformed+=r*(max(R,L)-L)*k*uBo;transformed-=normal*bolK(aC.w)*.05*(1.-uBo);}');};const k=m.customProgramCacheKey();m.customProgramCacheKey=()=>k+'bolsa4';return m;};
-export const materias=(TX,U)=>{const tx={c:TX['couro-c'],n:TX['couro-n'],ganho:1,sat:0},mt=(n,o)=>material('carmesim-'+n,{...tx,...o}),J=(m,c)=>junta(m,c,{topo:TOPO,uni:CV});
+export const materias=(TX,U)=>{CV.tEs.value=CV.tEs.value||placas();const tx={c:TX['couro-c'],n:TX['couro-n'],ganho:1,sat:0},mt=(n,o)=>material('carmesim-'+n,{...tx,...o}),J=(m,c)=>junta(m,c,{topo:TOPO,uni:CV});
   const M={escama:incha(J(mt('escama',{e:1.3,rel:.55}),escama)),chifre:J(mt('chifre',{e:.6,rel:.35}),chifre),dente:J(mt('dente',{e:.4,rel:.1}),dente),asa:J(mt('asa',{e:1.7,rel:.6}),asa)};M.asa.side=THREE.DoubleSide;M.escama.envMapIntensity=.9;
   M.olho=J(mt('olho',{e:.2,rel:.0}),`{vec3 c=vec3(sign(vB.x)*.485,6.755,7.745),d=(vB-c)/.098;float r=length(d.yz),fd=smoothstep(.10,.05,abs(d.z))*smoothstep(.80,.62,abs(d.y)),ir=mn(vec3(atan(d.y,d.z)*7.,r*3.,1.));cc=mix(vec3(.62,.25,.022),vec3(.22,.030,.008),smoothstep(.25,.95,r)*.8+.3*ir);cc=mix(cc,vec3(.003),fd);cc=mix(cc,vec3(.05,.006,.006),smoothstep(.86,1.,r));gRu=.13;gEm+=cc*vec3(.9,.5,.2)*.30*(1.-fd);}`);return M;};

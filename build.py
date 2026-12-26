@@ -75,6 +75,7 @@ dados['esqueletos'] = pacote('esqueletos', arquivos('assets/esqueletos'))  # os 
 dados['caes'] = pacote('caes', arquivos('assets/caes'))  # Matilha Pestilenta e Bocas de fogo, a carniça e a casa queimada
 dados['feras'] = pacote('feras', arquivos('assets/feras'))  # Urso Faminto e Javali atroz, o covil e o roçado
 dados['mae'] = pacote('mae', arquivos('assets/mae'))  # Mãe do Charco e a cria
+dados['carmesim'] = pacote('carmesim', arquivos('assets/carmesim'))  # o primeiro dragão e a torre queimada
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
