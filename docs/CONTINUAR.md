@@ -53,10 +53,12 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
   - **Primeira medida válida (25/12, 21h50, M1 na tomada, janela 1440×900, versão `cd837ca`, com outras conversas trabalhando no Mac).** Mediana em ms por quadro: gelo 31,1; capim 22,3; mata 20,6; cinza 22,6; areia 26,1; brejo 17,7; Santa Caução 21,0; noite 22,2; **Aldermere 34,8**; Aurelia 22,4; Ukhumar 23,0; Derradeira 19,9; **Salmoura (cais) 36,4**; Ferrugal 21,6; Hrafnvik 27,8; Nevoeiro 18,5.
   - **Esses números são com a imagem reduzida.** O jogo baixa a resolução sozinho para segurar o ritmo e estava em 0,67 a 0,83 do normal (cerca de 960×600). Aliviar serve também para a imagem voltar a 1600×1000.
   - Pior travada ao entrar, três cidades alternadas no M1, duas rodadas cada (25/12): sem fatias Salmoura 1,8 e 0,9 s, Ukhumar 0,5 e 0,7 s, Hrafnvik 0,2 e 0,2 s; com fatias de 7 ms Salmoura 3,2 e 3,0 s, Ukhumar 0,9 e 0,6 s, Hrafnvik 0,4 e 0,3 s. **As fatias saíram.** A versão com fatias também tinha as serras novas. Quase tudo acontece com a tela de carregamento aberta (`ferramentas/foto/fps/travadas-3.json`).
-  - Corte do que está atrás da câmera (contagem na nuvem, média de quatro vistas): Hrafnvik 3,31 → 2,67 milhões de triângulos; Salmoura (cais) 2,43 → 2,17. Nada some ao girar. Falta o FPS no M1.
+  - Corte do que está atrás da câmera (contagem na nuvem, média de quatro vistas): Hrafnvik 3,31 → 2,67 milhões de triângulos; Salmoura (cais) 2,43 → 2,17. Nada some ao girar. **No M1 empatou:** câmera girando, duas rodadas alternadas, mediana em ms, `main` × versão nova: gelo 30,0 e 40,3 × 30,1 e 37,1; Hrafnvik 28,6 e 32,3 × 30,3 e 28,5, imagem em 0,67 a 0,71. Triângulo não é o que segura o ritmo ali. Com as serras antigas, Hrafnvik deu 31,3 e 28,3: as serras novas não são a causa. No gelo os piores 5% ficam em 76 a 108 ms: é o próximo alvo (`ferramentas/foto/fps/foco-2.json`).
   - Contagem de desenho por peça: `ferramentas/foto/nuvem/peso-a.json` e `peso-b.json`. O passe de profundidade de Salmoura e Hrafnvik fica: já foi medido e ajuda.
 - [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
-- [ ] Noite, neve, chão e pedras (escrito, em teste)
+- [x] Noite, neve, chão e pedras (25/12, na `main`)
+- [x] Câmera: passa por cima da pedra do campo, para no toldo das barracas (`nuvem/ald.json`, `nuvem/solido.json`)
+- [x] Miolo da ilha: árvore, pedra, ruína e obra do campo agora seguram o passo. Testado no nordeste, oeste e sul; o ponto do noroeste era campo aberto, falta provar lá
 - [ ] Serras de Aldermere (`introducao/previa`): falta FPS com a cidade nova, cripta e save
 
 ### B. Inimigos (conversa Inimigos)
