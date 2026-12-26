@@ -31,7 +31,7 @@ for f in ["rua();","fachada(-36,-.4,-1,.9);","fachada(-36,.4,1,1.5);","portao(49
 P=t(P,"  junta(cena);","  await junta(cena);")
 # o disco de terra da prévia tinha 420 m e tampava o vale mais baixo em volta: no jogo fica do tamanho da mesa
 P=t(P,"f.absarc(0,0,420,0,PI*2)","f.absarc(28,0,117,0,PI*2)")
-i=P.index("cena.fog=new THREE.FogExp2");j=P.index("const CAB=")
+i=P.index("cena.fog=new THREE.FogExp2");j=P.index("const ult=")
 P=P[:i]+"\n  cena.updateMatrixWorld(true);atualizaLod(cam,true);fazAgua();};\n"+P[j:]
 i=P.index("const ult=");P=P[:i]
 # luzes e névoa próprias saem: o jogo tem as dele, e luz nova recompila todo material

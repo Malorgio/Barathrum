@@ -43,4 +43,4 @@ Escultura e superfícies são desenho próprio; nada foi baixado.
 | Bocas, dia | 31 (8) | 36 (8) | 47 (26) |
 | Bocas, noite | 34 (8) | 53 (30) | 39 (18) |
 
-  A primeira coluna pega o lugar ainda carregando. Medindo a noite alternado, com a tocha acesa: Matilha 31 e 35 com os cães, 31 e 27 sem eles; Bocas 37 e 41 com, 42 e 46 sem. O peso maior à noite é do lugar, e as quedas abaixo de 30 acontecem com e sem os cães.
+  A primeira coluna pega o lugar ainda carregando. Medindo a noite alternado, com a tocha acesa: Matilha 31 e 35 com os cães, 31 e 27 sem eles; Bocas 37 e 41 com, 42 e 46 sem. Repetido às 21:25 com o Mac mais livre, Bocas: 53 e 58 com, 57 e 51 sem. O peso maior à noite é do lugar, e as quedas abaixo de 30 acontecem com e sem os cães.

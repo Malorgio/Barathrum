@@ -38,10 +38,10 @@ herbario:{
   /* ---- quem ensina ---- */
   const MESTRAS={
     quiteria:{sabe:['fechaCedo','melDeSino','brancaDeCova','amarga','panoVerde','salsaAgua','salsaAfogado'],preco:0,gesto:'(Esfrega entre os dedos e cheira.) ',nao:'Isso é coisa de pedra e de tronco podre. Pergunta à moça de verde, lá nas pedras.',fica:'Essa fica comigo. É o preço.'},
-    iria:{sabe:['amarga','panoVerde','salsaAgua','salsaAfogado','melDeSino','resina','raizFerro'],preco:10,gesto:'(Corta com a unha e olha o talo contra a luz.) ',nao:'Isso não entra na minha bancada. A Quitéria sabe, se estiver de boa vontade.',fica:'Dez cobres. Saber custa menos que enterrar.'},
+    iria:{sabe:['amarga','panoVerde','salsaAgua','salsaAfogado','melDeSino','resina','raizFerro'],preco:10,gesto:'(Corta com a unha e olha o talo contra a luz.) ',nao:'Isso não entra na minha bancada. A Quitéria sabe, se estiver de boa vontade.',fica:'Dez de Lume. Saber custa menos que enterrar.'},
     ymra:{sabe:['orelhaViuva','orelhaFria','raizFerro','resina','palida','fechaCedo','brancaDeCova'],preco:0,gesto:'(Espera o vento terminar antes de falar.) ',nao:'Essa nasce perto demais das casas. Quem sabe é a velha da capela.',fica:'Deixa na pedra. A pedra também aprende.'}};
   const ensina=(q,id)=>{const M=MESTRAS[q],g=grau(id);if(g>=3)return'Você já sabe o que ela é. Vai ficar me ouvindo repetir?';
-    if(!M.sabe.includes(id))return M.nao;if(M.preco&&player.coins<M.preco)return'Dez cobres. Volta quando tiver.';
+    if(!M.sabe.includes(id))return M.nao;if(M.preco&&player.coins<M.preco)return'Dez de Lume. Volta quando tiver.';
     if(M.preco)player.coins-=M.preco;else player.goods[id]=Math.max(0,(player.goods[id]||0)-1);
     V8.saber('h:'+id,3);if(PAR[id]&&M.sabe.includes(PAR[id]))V8.saber('h:'+PAR[id],3);V8.lembra(q,'mostrou uma erva',.3);gainXp(12);
     const t=GEMEA[id],antes=t?'Não é '+verdadeiro(t).toLowerCase()+'. ':'';
@@ -65,7 +65,7 @@ herbario:{
       el.innerHTML='<img alt="" '+(g?'':'class="v" ')+'src="'+V8.gravura(k,modelo)+'"><div><h3>'+(g?nome(id):'Sem nome ainda')+'</h3><div class="g">'+ROT[g]+'</div><dl>'+
         L('Forma',g>=1,forma(id),'Olhe de perto, ou colha uma.')+
         L('Onde e quando',g>=2,s[10][0].toUpperCase()+s[10].slice(1)+'. Estação: '+est+'. Colhe-se '+H[id][4]+'.','Colha mais vezes para reconhecer de longe.')+
-        L('O que vale',g>=2,'Perto de '+s[7]+' cobres na feira. Fresca, dura '+dur+' dias.','Ainda não sabe o que pedir por ela.')+
+        L('O que vale',g>=2,'Perto de '+s[7]+' Lume na feira. Fresca, dura '+dur+' dias.','Ainda não sabe o que pedir por ela.')+
         L('Efeito',g>=3,H[GEMEA[id]&&g<3?GEMEA[id]:id][2],'Mostre a quem sabe: '+quem(id).join(', ')+'.')+
         L('Perigo',g>=3,H[id][3],'Ninguém lhe disse. Isso também é um aviso.')+'</dl></div>';}};};
   V8.BEST_LIS.push(['Plantas',IDS.map(id=>'h:'+id)]);

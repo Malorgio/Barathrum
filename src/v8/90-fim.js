@@ -32,6 +32,7 @@
     setTimeout(go,300);
   }
   /* &foto=x,y,z,ax,ay,az — câmera parada para inspeção */
+  {const r=renderer.render;renderer.render=function(sc,c){if(V8.fotoCam&&c===camera){V8.fotoCam(c);c.updateMatrixWorld();}return r.call(renderer,sc,c);};}{const u=camera.updateMatrixWorld;camera.updateMatrixWorld=function(f){if(V8.fotoCam)V8.fotoCam(camera);return u.call(this,f);};}/* câmera dos roteiros de teste: vale para quem desenha por fora também */
   if(q.has('foto')){const f=q.get('foto').split(',').map(Number),r=renderer.render;renderer.render=function(sc,c){if(c===camera){c.position.set(f[0],f[1],f[2]);c.lookAt(f[3],f[4],f[5]);c.updateMatrixWorld();}r(sc,c);};V8.foto=f;}
   V8.bench=async function(x,z,zone='vila',s=6){const p=window.__barathrum73.perf;
     player.zone=zone;player.pos.set(x,0,z);player.hp=player.maxHp;

@@ -134,7 +134,7 @@ if(V8.cemiterio){
      tipo = 0 guarda, 1 aldeão, 2 cavaleiro, 3 monge. Devolve false se não puder. Já se juntou uma vez: caindo, não volta. Some quando o jogador passa de 60 m, e não fica gravado. */
   const ergue=()=>{for(const a of L.L){a.tira();a.C.g.visible=false;}cemG.visible=false;const a=L.L[av.tipo];a.solto=av;a.nasce();troncos();const v=L.aviso;L.aviso=1;a.cai(false);L.aviso=v;a.e.hp=a.T.hp;a.u=SOBE-1.3;a.feito={a:1,b:1};a.C.detalhe(0);a.perto=true;};
   const some=()=>{const a=L.L[av.tipo];av=null;if(a){a.tira();a.solto=null;a.C.g.visible=false;a.est='ausente';}if(cemG)cemG.visible=true;if(L.ok)troncos();};
-  L.acorda=(x,z,yaw=0,tipo=1)=>{if(av||!TIPO[tipo]||player.zone!==Zn||H(player.pos.x-O.x,player.pos.z-O.z)<250||L.erro||fase&&!L.ok)return false;av={x,z,yaw,tipo};if(L.ok)ergue();else monta();return true;};L.solto=()=>av&&L.ok?L.L[av.tipo]:null;
+  L.acorda=(x,z,yaw=0,tipo=1)=>{if(tipo%1)tipo=[1,1,0,1,3,2][tipo*6|0];/* quebrado, de 0 a 1: sorteio, com mais aldeão */if(av||!TIPO[tipo]||player.zone!==Zn||H(player.pos.x-O.x,player.pos.z-O.z)<250||L.erro||fase&&!L.ok)return false;av={x,z,yaw,tipo};if(L.ok)ergue();else monta();return true;};L.solto=()=>av&&L.ok?L.L[av.tipo]:null;
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0;

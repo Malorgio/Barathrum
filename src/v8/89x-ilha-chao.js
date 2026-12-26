@@ -18,7 +18,7 @@
   /* camadas 0-7 cor, 8-15 relevo: urze com pedra, relva, capim seco, chão de bosque, rocha, falésia com musgo, neve, cascalho */
   const S=512,NC=8,D=new Uint8Array(S*S*4*NC*2),ar=new THREE.DataArrayTexture(D,S,S,NC*2);ar.wrapS=ar.wrapT=THREE.RepeatWrapping;ar.minFilter=THREE.LinearMipmapLinearFilter;ar.magFilter=THREE.LinearFilter;ar.generateMipmaps=true;ar.anisotropy=8;
   D.fill(128);const gn={value:Array.from({length:NC},()=>new THREE.Vector3(4,4,4))};
-  const U={ar:{value:ar},mk:{value:mk},mq:{value:mq},gn,neveK:{value:1}};
+  const U=V8.chaoU={ar:{value:ar},mk:{value:mk},mq:{value:mq},gn,neveK:{value:1}};
   const im=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});
   const pronto=Promise.all(Array.from({length:NC*2},(_,k)=>im(ILHA_TEX['chao'+(k%NC)+(k<NC?'-c':'-n')]))).then(L=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
     L.forEach((q,k)=>{g.drawImage(q,0,0,S,S);const d=g.getImageData(0,0,S,S).data;D.set(d,k*S*S*4);if(k<NC){const m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let e=0;e<3;e++)m[e]+=(d[i+e]/255)**2;gn.value[k].set(...m.map(v=>S*S/v));}});ar.needsUpdate=true;});
@@ -30,7 +30,7 @@
     vec3 ilP(int k,vec2 w,float e,vec2 gx,vec2 gy,float n){mat2 m=mat2(.788,.616,-.616,.788)*.61;float q=smoothstep(.40,.60,n);vec3 a=vec3(0.);if(q<.99)a=ilT(k,w*e,gx*e,gy*e);if(q>.01)a=mix(a,ilT(k,m*w*e+.37,m*gx*e,m*gy*e),q);return a;}
     /* w posição, n normal, M mapa, n1 e n2 ruídos largo e curto, d distância do olho */
     vec3 ilhaCor(vec3 p,vec3 n,vec4 M,float n1,float n2,float n3,float d){
-      ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d);
+      ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d),pr=1.-smoothstep(9.,26.,d);
       float sl=1.-n.y+(n2-.5)*.07+(n1-.5)*.05,rk=smoothstep(.17,.30,sl),cs=smoothstep(.09,.17,sl)*(1.-rk);
       cs=max(cs,cd*smoothstep(70.,120.,p.y+(n1-.5)*70.)*(1.-rk)*.85);
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);
@@ -45,7 +45,7 @@
       if(Q.r>.02){float k=smoothstep(.12,.6,Q.r+(n2-.5)*.4);vec3 e=ilP(7,w,1./7.,gx,gy,n1);e=vec3(dot(e,vec3(.333)))*mix(vec3(.040,.038,.038),vec3(.105,.100,.096),smoothstep(.45,.72,n1*.5+n3*.5));c=mix(c,e,k);ilN=mix(ilN,ilB(7,w/7.,gx/7.,gy/7.)*.8,k);}
       if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4),o=sin((w.x*.8+w.y*.6)*5.2+n1*22.+n2*5.);vec3 e=vec3(.42,.31,.155)*(.84+.3*n1)*(1.+o*.05*pt);c=mix(c,e,k);ilN=mix(ilN,vec2(.8,.6)*o*.22*pt,k);}
       if(bo>0.){vec3 e=ilP(3,w,1./4.2,gx,gy,n1)*vec3(.082,.074,.042);c=mix(c,e,bo);ilN=mix(ilN,ilB(3,w/4.2,gx/4.2,gy/4.2),bo*pt);}
-      if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);c=mix(c,e,cs*.9);ilN=mix(ilN,ilB(7,w/6.,gx/6.,gy/6.),cs);}
+      if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);vec2 cb=ilB(7,w/6.,gx/6.,gy/6.);/* de perto, o cascalho em tamanho de mão */if(pr>0.){e*=mix(vec3(1.),ilT(7,w*.71,gx*.71,gy*.71)*.65+.35,pr);cb+=ilB(7,w*.71,gx*.71,gy*.71)*pr*.8;}c=mix(c,e,cs*.9);ilN=mix(ilN,cb,cs);}
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */
         vec3 bw=pow(abs(n),vec3(3.));bw.y*=.35;bw/=bw.x+bw.y+bw.z;vec3 e=vec3(0.);vec2 bb=vec2(0.);vec3 q=p,qx=dFdx(p),qy=dFdy(p);
@@ -55,15 +55,16 @@
         if(bw.z>.08){vec3 t=ilT(kp,q.xy*g,qx.xy*g,qy.xy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yx*g*.37+.6,qx.yx*g*.37,qy.yx*g*.37)*1.4)*.42,lo);e+=t*bw.z;bb+=ilB(kp,q.xy*g,qx.xy*g,qy.xy*g)*bw.z;}
         if(bw.y>.08){e+=ilT(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;bb+=ilB(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;}
         e/=max(.01,bw.x*step(.08,bw.x)+bw.y*step(.08,bw.y)+bw.z*step(.08,bw.z));
-        if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;}
+        if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;/* e a fratura miúda a um passo da pedra */if(pr>0.){u=u.yx*3.6+.21;a=a.yx*3.6;b=b.yx*3.6;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pr);bb+=ilB(4,u,a,b).yx*pr*.7;}}
         float gr=dot(e,vec3(.333));e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);e*=.82+.36*n1;
         c=mix(c,e,rk);ilN=mix(ilN,bb*1.3,rk);}
       float hn=mix(p.y-70.,p.y,cd)+smoothstep(.35,.95,Q.a)*95.+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)));/* na cinza da caldeira a neve não para */
-      if(nv>0.){vec3 e=ilP(6,w,1./9.,gx,gy,n1)*vec3(.58,.62,.69);c=mix(c,e,nv);ilN=mix(ilN,ilB(6,w/9.,gx/9.,gy/9.)*.6,nv);ilR=mix(ilR,.75,nv);}
+      /* o vento raspa a neve do alto das ondas: aparece a terra gelada, em faixas */nv*=1.-.88*smoothstep(.57,.70,n2*.62+n3*.30+.12*sin(w.x*.21+w.y*.34+n1*9.))*smoothstep(.02,.10,sl+.05*n1);
+      if(nv>0.){float cr=.5+.5*sin((w.x*.42+w.y*.91)*.62+n1*15.+n2*5.);/* o risco preto da foto some; ficam a crista que o vento deixa e o fundo azulado */vec3 e=mix(vec3(1.),ilP(6,w,1./9.,gx,gy,n1),.62)*mix(vec3(.47,.53,.62),vec3(.64,.67,.72),smoothstep(.25,.75,n3*.6+n2*.4))*(1.-.26*pt*smoothstep(.45,.95,cr))*(.80+.34*n2);c=mix(c,e,nv);ilN=mix(ilN,ilB(6,w/9.,gx/9.,gy/9.)*1.1+ilB(6,w/2.1,gx/2.1,gy/2.1)*.7*pt+vec2(.42,.91)*cos((w.x*.42+w.y*.91)*.62+n1*15.+n2*5.)*.30*pt,nv);ilR=mix(ilR,.75,nv);}
       return c;}`;
   /* ---- perto ---- */
   {const m=V8.chaoLonge,o=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{o(sh,r);Object.assign(sh.uniforms,U);let f=sh.fragmentShader;const a='float flatK=smoothstep(0.965';if(f.split(a).length!==2)throw new Error('chão de perto: gancho mudou');
-    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace(a,`{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
+    f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace('float pud=max(','float pud=(1.-ilSeca)*max(').replace(a,`float ilSeca=0.;{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);ilSeca=max(smoothstep(.10,.35,Qe.b),max(smoothstep(.2,.5,Qe.r),(1.-smoothstep(.15,.45,M.a))*smoothstep(0.,.3,M.r)))*(1.-uWet);/* terra seca não guarda poça */float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
         /* a estrada das terras novas é terra batida com cascalho, na cor do bioma, e não barro com folha */
         {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);
           vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
@@ -82,6 +83,6 @@
         vec3 px=mix(vec3(.118,.112,.102),vec3(.052,.050,.047),1.-smoothstep(-6.,-5.1,y))*(.7+n2*.6);
         e=mix(e,px,sx);float ck=max(smoothstep(0.,.55,M.r),smoothstep(.30,.12,1.-normalize(vWn).y)*step(4.2e6,dot(vWp.xz,vWp.xz)));e*=mix(1.45,1.,smoothstep(0.,.55,M.r));diffuseColor.rgb=mix(diffuseColor.rgb,e,ck);ilN*=ck;}`).replace('normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);','normal=normalize(normal+(viewMatrix*vec4(bp+vec3(ilN.x,0.,ilN.y)*.7*fdR,0.0)).xyz);');};m.customProgramCacheKey=()=>'v8serra-ilha';m.needsUpdate=true;}return ad.call(this,o);};}
   /* capim vivo não nasce no paredão, no cascalho nem na neve da terra nova */
-  {const o=I.pele;I.pele=(R,x,z)=>{const s=I.costa(x,z);if(s>90&&I.trilha(x,z)[0]>8)R.t*=1-ss(.1,.6,I.tn(x,z));/* a terra nua do deserto antigo não invade a terra nova */o(R,x,z);if(R.g>.05&&x*x+z*z>4.2e6)R.g*=1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z));if(R.g>.05&&I.tn(x,z)>.3){R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y,b=groundH(x,z+1.5)-y,sl=Math.hypot(a,b)/1.5;R.g*=ss(.62,.38,sl)*(1-I.bosque(x,z)*.8);if(I.cordK(x,z)>.3)R.g*=ss(105,60,y);}return R;};}
+  {const o=I.pele;I.pele=(R,x,z)=>{const s=I.costa(x,z);if(s>90&&I.trilha(x,z)[0]>8)R.t*=1-ss(.1,.6,I.tn(x,z));/* a terra nua do deserto antigo não invade a terra nova */o(R,x,z);if(R.g>.05&&x*x+z*z>4.2e6)R.g*=1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z));if(R.g>.05&&I.tn(x,z)>.3){R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y,b=groundH(x,z+1.5)-y,sl=Math.hypot(a,b)/1.5;R.g*=ss(.62,.38,sl)*(1-I.bosque(x,z)*.5);if(I.cordK(x,z)>.3)R.g*=ss(105,60,y);}return R;};}
   V8.ambiente={U,pronto,mk};
 }

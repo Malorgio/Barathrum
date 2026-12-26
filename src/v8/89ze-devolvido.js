@@ -34,5 +34,5 @@
   /* longe do vale, o lugar é a cidade em que se está; entre elas, nenhum nome aparece */
   const _ca=currentArea;currentArea=function(){const p=player.pos;if(player.zone!=='vila'||p.x*p.x+p.z*p.z<176400)return _ca();const d=V8.destino(player.zone,p.x,p.z);return d[0]==='A província'?{id:'fora',name:''}:{id:'cidade-'+d[0],name:d[0]};};
   /* a tela de passagem já disse o nome: o lugar não se anuncia de novo */
-  const _ua=updateArea;updateArea=function(dt){const P=document.getElementById('pas');if(P&&P.classList.contains('on')){player.area=currentArea().id;return;}_ua(dt);};
+  const _ua=updateArea;updateArea=function(dt){const P=document.getElementById('pas');if(P&&P.classList.contains('on')){player.area=currentArea().id;V8.fila&&V8.fila.esquece();return;}_ua(dt);};
 }

@@ -33,7 +33,7 @@ Abrir: `index.html?cena=-1394,34,3.1&auto` (nada é salvo). O cemitério fica a 
 - **Código:** `88ym-esqueletos-corpo.js` é gerado. À mão: `16y-cemiterio.js` (lugar), `88yn-cemiterio.js` (peças) e `88yo-esqueletos-luta.js` (luta).
 - **Refazer:** servidor no ar, abrir `assar.html?so=0`, `1`, `2`, `3` e `cemiterio`; `python3 ferramentas/vazios.py`; `python3 ferramentas/esqueletos.py`; `python3 build.py`.
 - **Regras:** no chão, só o crânio conta, e só 0,75 s depois da queda. Golpe pesado que acaba com a vida já parte o crânio. Quem remonta volta com metade da vida. Os mortos ficam gravados.
-- **Fora do cemitério:** `V8.esqueletos.acorda(x,z,yaw,tipo)` junta os ossos de um deles no ponto dado, para as covas de saque (0 guarda, 1 aldeão, 2 cavaleiro, 3 monge). Um por vez. Devolve `false` se já houver um, ou se o jogador estiver a menos de 250 m do cemitério. Caindo, não volta; some quando o jogador passa de 60 m; não fica gravado.
+- **Fora do cemitério:** `V8.esqueletos.acorda(x,z,yaw,tipo)` junta os ossos de um deles no ponto dado, para as covas de saque (0 guarda, 1 aldeão, 2 cavaleiro, 3 monge; número quebrado de 0 a 1 é sorteio, com mais aldeões). Um por vez. Devolve `false` se já houver um, ou se o jogador estiver a menos de 250 m do cemitério. Caindo, não volta; some quando o jogador passa de 60 m; não fica gravado.
 - **Testado em roteiro automático:** quem acorda, os golpes, o escudo, desmontar, remontar, segunda queda, crânio quebrado, monge na reza, caixa do monge e gravação. Sem erros.
 - **FPS em 25/12, M1, 1280×720, na bateria e com outros programas abertos** (média; entre parênteses, o 1% pior):
 

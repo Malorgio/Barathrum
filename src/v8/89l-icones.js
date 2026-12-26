@@ -155,11 +155,12 @@
     cam=new THREE.PerspectiveCamera(22,1,.01,50);}
   function fecha(){if(!R)return;R.dispose();R.forceContextLoss();R=null;cena=null;}
   const out=cv(256,256,()=>{});
-  function fotografa(k){abre();const g=new THREE.Group(),mod=new THREE.Group();FAB[k](mod);
+  function fotografa(k,gr){abre();const s0=R.domElement.width;if(gr)R.setSize(gr,gr,false);const g=new THREE.Group(),mod=new THREE.Group();FAB[k](mod);
     const pose=POSE(k);if(pose==='arma'){mod.rotation.set(0,.5,-Math.PI/4);}else if(pose==='escudo'){mod.rotation.set(.08,-.5,0);}else{mod.rotation.set(.45,.6,0);}
     g.add(mod);g.updateMatrixWorld(true);const bx=new THREE.Box3().setFromObject(g),c=bx.getCenter(new THREE.Vector3()),sz=bx.getSize(new THREE.Vector3());mod.position.sub(c);
     const r=Math.max(sz.x,sz.y)*.5*(pose==='arma'?1.04:1.12),d=r/Math.tan(THREE.MathUtils.degToRad(11))+sz.z;cam.position.set(0,0,d);cam.near=d/20;cam.far=d*4;cam.lookAt(0,0,0);cam.updateProjectionMatrix();
     cena.add(g);R.render(cena,cam);cena.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose();});
+    if(gr){const o=cv(gr,gr,()=>{});o.getContext('2d').drawImage(R.domElement,0,0,gr,gr);R.setSize(s0/R.getPixelRatio(),s0/R.getPixelRatio(),false);return o.toDataURL('image/png');}
     const x=out.getContext('2d');x.clearRect(0,0,256,256);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(R.domElement,0,0,256,256);
     const u=out.toDataURL('image/png');CACHE[k]=u;document.querySelectorAll('img[data-ic="'+k+'"]').forEach(e=>e.src=u);}
 
