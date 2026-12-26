@@ -80,6 +80,7 @@ dados['carmesim'] = pacote('carmesim', arquivos('assets/carmesim'))  # o primeir
 dados['negro'] = pacote('negro', arquivos('assets/negro'))  # o Dragão Negro
 dados['ogro'] = pacote('ogro', arquivos('assets/ogro'))  # o Ogro e as peças da pedreira
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
+dados['fantasmas'] = pacote('fantasmas', arquivos('assets/fantasmas'))  # Memória, Eco e Remorso, e as peças dos três lugares
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))

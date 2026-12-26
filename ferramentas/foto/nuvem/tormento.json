@@ -1,0 +1,56 @@
+[
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};const L=window.L=V8.tormento,p=window.p=L.quem();window.w=t=>new Promise(r=>setTimeout(r,t));window.ate=async(f,m=9000)=>{const t=performance.now();m*=3;while(!f()&&performance.now()-t<m)await w(16);return f()?performance.now()-t|0:-1;};window.seg=0;window.lado=.25;\nwindow.vida=setInterval(()=>{p.hp=p.maxHp;p.dead=false;p.st=p.maxSt;const A=L.A;if(!A)return;const dx=A.x-p.pos.x,dz=A.z-p.pos.z,d=Math.hypot(dx,dz);p.yaw=Math.atan2(dx,dz);camYaw=p.yaw+lado;if(seg&&d>seg){const k=Math.min(d-seg,seg>8?.5:.12);p.pos.x+=dx/d*k;p.pos.z+=dz/d*k;}},20);\nconst R=L.REIS[0];let ok='';for(const a of[0,.9,1.8,2.7,3.6,4.5,5.4]){const x=R.x+Math.sin(a)*620,z=R.z+Math.cos(a)*620;if(groundH(x,z)<6||inSafe(x,z))continue;teleport('vila',x,z,0,true);p.pos.x=x;p.pos.z=z;setDayHour(23);await w(900);{const b=document.getElementById('pas');for(let k=0;k<50&&b&&b.classList.contains('on');k++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}}ok=await L.nasce();if(ok==='veio')break;}if(L.erro)return'MONTA '+L.erro;seg=9;await ate(()=>Math.hypot(L.A.x-p.pos.x,L.A.z-p.pos.z)<14,9000);await ate(()=>L.A.t>2.2,4000);return{ok,ms:L.ms,fim:L.A&&L.A.fim|0,tri:L.C.tri,pos:[p.pos.x|0,p.pos.z|0]};",
+"t": 0.1,
+"n": "ukhur-acende",
+"v": "return __er"
+},
+{
+"js": "const t=await ate(()=>L.est==='espera',9000);seg=0;L.A.so=-99;p.pos.x=L.A.x+5;p.pos.z=L.A.z-7.5;window.tr=L.A;L.A.clip='espera';await w(100);const A=L.A;return{t,est:L.est,clip:A.clip};",
+"t": 0.05,
+"n": "espera",
+"v": "return __er"
+},
+{
+"js": "seg=16;lado=.5;const t=await ate(()=>L.est==='corre'&&L.A.v>9,12000);await w(1500);return{t,v:L.A.v,s:L.A.s|0,y:L.C.g.position.y-groundH(L.A.x,L.A.z),clip:L.A.clip};",
+"t": 0.05,
+"n": "galope",
+"v": "return __er"
+},
+{
+"js": "/* até a porta: anda depressa atrás dele */seg=20;const t0=performance.now(),R=[];let u=0;while(L.est!=='chegou'&&L.est!=='some'&&L.est!=='nada'&&performance.now()-t0<150000){await w(200);if(L.A&&L.A.trecho!==u){u=L.A.trecho;R.push([u,L.A.s|0,L.A.x|0,L.A.z|0]);}}const q=L.REIS[0];return{t:performance.now()-t0|0,est:L.est,falta:L.A?Math.hypot(L.A.x-q.x,L.A.z-q.z)|0:-1,R};",
+"t": 0.5,
+"n": "porta",
+"v": "return __er"
+},
+{
+"js": "const t=await ate(()=>L.est==='some',20000);await w(3200);return{t,seg:L.seguiu,per:L.perdeu,ap:L.A&&L.A.t};",
+"t": 0.05,
+"n": "apaga",
+"v": "return __er"
+},
+{
+"js": "const t=await ate(()=>L.est==='nada',30000);seg=0;return{t,sv:V8.saveExtra().tormento};",
+"t": 0.1,
+"n": "fim",
+"v": "return __er"
+},
+{
+"js": "seg=0;\nconst R=L.REIS[1];let ok='';for(const a of[0,.9,1.8,2.7,3.6,4.5,5.4]){const x=R.x+Math.sin(a)*620,z=R.z+Math.cos(a)*620;if(groundH(x,z)<6||inSafe(x,z))continue;teleport('vila',x,z,0,true);p.pos.x=x;p.pos.z=z;setDayHour(23);await w(900);{const b=document.getElementById('pas');for(let k=0;k<50&&b&&b.classList.contains('on');k++){b.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}}ok=await L.nasce();if(ok==='veio')break;}if(L.erro)return'MONTA '+L.erro;seg=9;await ate(()=>Math.hypot(L.A.x-p.pos.x,L.A.z-p.pos.z)<14,9000);await ate(()=>L.A.t>2.2,4000);return{ok,ms:L.ms,fim:L.A&&L.A.fim|0,tri:L.C.tri,pos:[p.pos.x|0,p.pos.z|0]};",
+"t": 0.1,
+"n": "aure-acende",
+"v": "return __er"
+},
+{
+"js": "/* perder o rastro: fica parado e ele some */await ate(()=>L.est==='espera',9000);seg=20;await ate(()=>L.est==='corre',9000);seg=0;p.pos.x-=200;p.pos.z-=60;const t=await ate(()=>L.est==='some',25000);return{t,per:L.perdeu};",
+"t": 0.1,
+"n": "perdeu",
+"v": "return __er"
+},
+{
+"js": "await ate(()=>L.est==='nada',30000);const r=await L.nasce();await ate(()=>L.est==='espera',12000);const A=L.A;let c=0;const h=p.hp;/* encosta por trás: coice */const x=A.x-Math.sin(A.yaw)*2.0,z=A.z-Math.cos(A.yaw)*2.0;const f=setInterval(()=>{if(L.est==='espera'){p.pos.x=x;p.pos.z=z;}},15);let menor=p.hp;const t=await ate(()=>{menor=Math.min(menor,p.hp);return A.h||L.est!=='espera';},9000);clearInterval(f);return{r,t,clip:A.clip,h:A.h,menor};",
+"t": 0.02,
+"n": "coice",
+"v": "return __er"
+}
+]
