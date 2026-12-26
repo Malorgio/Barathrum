@@ -44,8 +44,10 @@ if(V8.serraNova){
       {float vDs=distance(vWP,cameraPosition);emF=serOk*smoothstep(150.0,380.0,vDs);
        if(emF>0.0){vec3 vWp=vWP+vec3(0.0,vLf,0.0),vWn=vWN;float vNeve=0.0,naI=1.0-smoothstep(0.0,0.55,texture2D(mk,w/17920.0+0.5).r);
         float cp=emF*naI*(1.0-pW*0.92);
-        if(cp>0.0){float al=smoothstep(18.0,60.0,vWP.y);vec3 v0=mix(vec3(0.088,0.084,0.050),vec3(0.108,0.110,0.114),al)*(0.72+n1*0.5);
-         v0=mix(v0,vec3(0.62,0.66,0.72),smoothstep(118.0,196.0,vWP.y+(n2-0.5)*80.0));
+        if(cp>0.0){/* cada malha de longe tem a sua regra: a de Salmoura (84) põe neve mais baixo, a do sudeste (84e) avermelha a terra */
+         float dv=smoothstep(0.0,650.0,length(max(vec2(0.0),vec2(vWP.x-1087.0,215.0-vWP.z)))),mM=smoothstep(180.0,250.0,vWP.z)*smoothstep(1130.0,1040.0,vWP.x),mS=max(mM,(1.0-dv)*step(0.0,vWP.x)*step(0.0,vWP.z)),ny=max(0.05,vWN.y),al=mix(max(smoothstep(60.0,180.0,vWP.y),smoothstep(0.45,0.9,sqrt(1.0-ny*ny)/ny)),smoothstep(18.0,60.0,vWP.y),mM);vec3 v0=mix(vec3(0.088,0.084,0.050),vec3(0.108,0.110,0.114),al)*(0.72+n1*0.5);
+         v0*=mix(vec3(1.0),vec3(1.55,0.92,0.68),smoothstep(700.0,1400.0,length(vWP.xz))*dv*smoothstep(-300.0,0.0,vWP.z)*step(0.0,vWP.x));
+         v0=mix(v0,vec3(0.62,0.66,0.72),smoothstep(mix(150.0,118.0,mS),mix(250.0,196.0,mS),vWP.y+(n2-0.5)*80.0));
          diffuseColor.rgb=v0;${det}
          diffuseColor.rgb=mix(col,diffuseColor.rgb,cp);}}}`);
     /* a luz e o ar de longe, iguais aos da serra */

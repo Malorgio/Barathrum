@@ -62,7 +62,7 @@ const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.bod
   const botao=(pai,html,f,k='')=>{const e=document.createElement('button');e.className='i';e.dataset.k=k;e.tabIndex=-1;e.innerHTML=html;e.onpointermove=ev=>{if(ev.pointerType==='mouse'&&moveu&&!indo&&!e.classList.contains('f'))move(itens.indexOf(e),false);};e.onclick=ev=>{if(indo)return;foca(itens.indexOf(e),false);f(e,ev);};pai.append(e);return e;};
 
   const semSave=()=>{newGameArmed=false;refreshTitleSaveUI();};
-  function menu(){const m=q('.menu'),d=readSave(),D=d&&V8.personagens.diz(d),V=V8.personagens.todas();let i=qual();m.innerHTML='';itens=[];
+  function menu(){/* desistiu no meio da criação: a vida mais recente volta a ser a de agora */if(!started&&!indo&&!readSave()){const V=V8.personagens.todas();if(V.length)V8.personagens.troca(V[0].id);}const m=q('.menu'),d=readSave(),D=d&&V8.personagens.diz(d),V=V8.personagens.todas();let i=qual();m.innerHTML='';itens=[];
     if(d)itens.push(botao(m,'Continuar<small></small>',()=>V8.parte(()=>$('continueBtn').click()),'cont')),itens[0].lastChild.textContent=D.nome+', '+D.onde;
     itens.push(botao(m,newGameArmed?'Começar outra vida?<small></small>':'Novo Jogo',()=>{INTRO.ui.confirma();if(newGameArmed&&!V8.personagens.guarda()){itens[qual()].innerHTML='Novo Jogo<small>Não há espaço para outra vida.</small>';return;}$('startBtn').click();if(!started&&!document.body.classList.contains('v8cria')){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},'novo'));
     if(newGameArmed)itens[itens.length-1].lastChild.textContent=D.nome+' fica guardado em Carregar.';
@@ -139,7 +139,7 @@ const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.bod
   const troca=()=>{const ha=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto',on=ha&&INTRO.menu;document.body.classList.toggle('v8tit',on);if(ha)__carga.fundo=true;/* o jogo pode estar pronto antes de a introdução chegar ao menu */if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);INTRO.avisa(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
   /* a criação fechou sem começar: o foco volta para o menu */
-  {let era=false;new MutationObserver(()=>{const c=document.body.classList.contains('v8cria');if(era&&!c&&naTela())setTimeout(()=>{if(naTela()){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},30);era=c;}).observe(document.body,{attributes:true,attributeFilter:['class']});}
+  {let era=false;new MutationObserver(()=>{const c=document.body.classList.contains('v8cria');if(era&&!c&&naTela())setTimeout(()=>{if(naTela()&&!indo&&!started){/* desistiu: a próxima vez pergunta de novo e passa pela criação inteira */creatorDone=false;semSave();menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},30);era=c;}).observe(document.body,{attributes:true,attributeFilter:['class']});}
 
   /* ================= PASSAGEM ================= */
   const PS=document.createElement('div');PS.id='pas';PS.innerHTML='<div class="foto"></div><div class="som"></div><h1></h1><h2></h2><div class="lz"></div><canvas width="320" height="430"></canvas><p></p>';document.body.appendChild(PS);const pq=s=>PS.querySelector(s);

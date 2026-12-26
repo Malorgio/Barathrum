@@ -1,8 +1,8 @@
 /* ---------- V8.89zy — NADAR ----------
-   PRÉVIA, à espera do sim de Felipe: só liga com ?nado=novo. Vale na Lagoa da Revelação e no mar.
+   Aprovado por Felipe em 26/12/2026. ?nado=velho volta ao nado antigo, para comparar. Vale na Lagoa da Revelação e no mar.
    Nado de peito, cabeça fora d'água: o corpo anda aos impulsos e desliza. Agachar mergulha e, de novo, sobe; o rumo é o do olhar.
    Leve e sem fôlego, boia de costas e se recompõe. De placa ou carregado demais, não boia: afunda e anda no fundo enquanto houver ar. */
-if(/[?&]nado=novo/.test(location.search)){
+if(!/[?&]nado=velho/.test(location.search)){
   const {ss,mix,clamp}=V8,PI=Math.PI,TAU=PI*2,hyp=Math.hypot,L=V8.lagoa2,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
   const N=V8.nado={on:false,w:0,ph:0,d:0,vy:0,quer:false,ar:1,st:100,pr:0,pit:.2,costas:0,fundo:false,modo:'',nivel:0,sub:0,t:0};
   const pesado=()=>ARMORS[player.armor].weight==='pesado'||encumbrance()>1;

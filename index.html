@@ -72329,8 +72329,8 @@ const V8dom=[];
   /* ---- de longe: uma malha só, da Boca até os paredões atrás de Ukhumar ---- */
   {const g=new V8Geo(),NX=142,NZ=142,st=24,x0=100,z0=-300,R=[];for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const x=x0+i*st,z=z0+j*st,r=hyp(x,z);R.push(r);
       const h=r>196?groundH(x,z):0,vv=NO.valeEm(x,z),w=NO.meia(vv[1]*4),mt=ss(w*.4,w+60,vv[0])*ss(w+330,w+120,vv[0])*ss(190,130,h)*(1-.85*pasto(x,z)),pa=ss(w*.9,w*.4,vv[0])*NO.setor(NO.rumo(x,z)),fu=fuligem(x,z);
-      const sn=ss(150,250,h+(V8.noise(x*.03,z*.03)-.5)*80),rr=.72+fbm(x*.02,z*.02,3)*.5,gg=r>196?Math.hypot(groundH(x+12,z)-groundH(x-12,z),groundH(x,z+12)-groundH(x,z-12))/24:0,sl=Math.max(ss(60,180,h),ss(.45,.9,gg));
-      let c=[mix(mix(.092,.040,mt),.108,sl)*rr,mix(mix(.086,.050,mt),.110,sl)*rr,mix(mix(.052,.034,mt),.114,sl)*rr];{const ver=ss(700,1400,hyp(x,z));c=c.map((v,k)=>v*mix(1,[1.55,.92,.68][k],ver));}/* a terra vermelha */c=c.map((v,k)=>mix(v,[.092,.100,.052][k]*rr,pa*.6));c=c.map(v=>v*(1-fu*.45));c=c.map((v,k)=>mix(v,[.62,.66,.72][k],sn));
+      const dv=ss(0,650,hyp(Math.max(0,x-1087),Math.max(0,215-z))),sn=ss(mix(118,150,dv),mix(196,250,dv),h+(V8.noise(x*.03,z*.03)-.5)*80),rr=.72+fbm(x*.02,z*.02,3)*.5,gg=r>196?Math.hypot(groundH(x+12,z)-groundH(x-12,z),groundH(x,z+12)-groundH(x,z-12))/24:0,sl=Math.max(ss(60,180,h),ss(.45,.9,gg));
+      let c=[mix(mix(.092,.040,mt),.108,sl)*rr,mix(mix(.086,.050,mt),.110,sl)*rr,mix(mix(.052,.034,mt),.114,sl)*rr];{const ver=ss(700,1400,hyp(x,z))*dv;/* vermelho e linha da neve partem do que é a divisa com a malha de Salmoura, que é cinza: a linha reta some */c=c.map((v,k)=>v*mix(1,[1.55,.92,.68][k],ver));}/* a terra vermelha */c=c.map((v,k)=>mix(v,[.092,.100,.052][k]*rr,pa*.6));c=c.map(v=>v*(1-fu*.45));c=c.map((v,k)=>mix(v,[.62,.66,.72][k],sn));
       g.v(x,h-1.2,z,0,1,0,0,0,c);}
    for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=[a,a+1,a+NX+1,a+NX+2];if(b.every(k=>R[k]<1030))continue;if(b.every(k=>V8.ilha.longeMeu(x0+(k%(NX+1))*st,z0+(k/(NX+1)|0)*st)))continue;/* o litoral é de 84f */if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0;return!NO.noU(x0+i*st,z0+j*st);}))continue;if(b.every(k=>{const i=k%(NX+1),j=k/(NX+1)|0,x=x0+i*st,z=z0+j*st;return x<=1087&&z>=215;}))continue;/* ali desenha a malha de Salmoura (84) */g.q(a,a+NX+1,a+NX+2,a+1);}
    const m=V8.longeU=new T3.Mesh(g.build(true),V8.serraMat(1));m.frustumCulled=false;m.userData.keep=true;m.userData.tag='serra';raiz.add(m);}
@@ -83847,7 +83847,7 @@ const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.bod
   const botao=(pai,html,f,k='')=>{const e=document.createElement('button');e.className='i';e.dataset.k=k;e.tabIndex=-1;e.innerHTML=html;e.onpointermove=ev=>{if(ev.pointerType==='mouse'&&moveu&&!indo&&!e.classList.contains('f'))move(itens.indexOf(e),false);};e.onclick=ev=>{if(indo)return;foca(itens.indexOf(e),false);f(e,ev);};pai.append(e);return e;};
 
   const semSave=()=>{newGameArmed=false;refreshTitleSaveUI();};
-  function menu(){const m=q('.menu'),d=readSave(),D=d&&V8.personagens.diz(d),V=V8.personagens.todas();let i=qual();m.innerHTML='';itens=[];
+  function menu(){/* desistiu no meio da criação: a vida mais recente volta a ser a de agora */if(!started&&!indo&&!readSave()){const V=V8.personagens.todas();if(V.length)V8.personagens.troca(V[0].id);}const m=q('.menu'),d=readSave(),D=d&&V8.personagens.diz(d),V=V8.personagens.todas();let i=qual();m.innerHTML='';itens=[];
     if(d)itens.push(botao(m,'Continuar<small></small>',()=>V8.parte(()=>$('continueBtn').click()),'cont')),itens[0].lastChild.textContent=D.nome+', '+D.onde;
     itens.push(botao(m,newGameArmed?'Começar outra vida?<small></small>':'Novo Jogo',()=>{INTRO.ui.confirma();if(newGameArmed&&!V8.personagens.guarda()){itens[qual()].innerHTML='Novo Jogo<small>Não há espaço para outra vida.</small>';return;}$('startBtn').click();if(!started&&!document.body.classList.contains('v8cria')){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},'novo'));
     if(newGameArmed)itens[itens.length-1].lastChild.textContent=D.nome+' fica guardado em Carregar.';
@@ -83924,7 +83924,7 @@ const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.bod
   const troca=()=>{const ha=!velho.classList.contains('hidden')&&!started&&__carga.fase==='pronto',on=ha&&INTRO.menu;document.body.classList.toggle('v8tit',on);if(ha)__carga.fundo=true;/* o jogo pode estar pronto antes de a introdução chegar ao menu */if(on&&!tela)abre('titulo');if(!on){document.body.classList.remove('v8sub');}};
   new MutationObserver(troca).observe(velho,{attributes:true,attributeFilter:['class']});__carga.fim.push(troca);INTRO.avisa(troca);if(/[?&](cena|foto|auto)=/.test(location.search))__carga.direto=true;
   /* a criação fechou sem começar: o foco volta para o menu */
-  {let era=false;new MutationObserver(()=>{const c=document.body.classList.contains('v8cria');if(era&&!c&&naTela())setTimeout(()=>{if(naTela()){menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},30);era=c;}).observe(document.body,{attributes:true,attributeFilter:['class']});}
+  {let era=false;new MutationObserver(()=>{const c=document.body.classList.contains('v8cria');if(era&&!c&&naTela())setTimeout(()=>{if(naTela()&&!indo&&!started){/* desistiu: a próxima vez pergunta de novo e passa pela criação inteira */creatorDone=false;semSave();menu();foca(itens.findIndex(e=>e.dataset.k==='novo'));}},30);era=c;}).observe(document.body,{attributes:true,attributeFilter:['class']});}
 
   /* ================= PASSAGEM ================= */
   const PS=document.createElement('div');PS.id='pas';PS.innerHTML='<div class="foto"></div><div class="som"></div><h1></h1><h2></h2><div class="lz"></div><canvas width="320" height="430"></canvas><p></p>';document.body.appendChild(PS);const pq=s=>PS.querySelector(s);
@@ -88510,8 +88510,10 @@ if(V8.serraNova){
       {float vDs=distance(vWP,cameraPosition);emF=serOk*smoothstep(150.0,380.0,vDs);
        if(emF>0.0){vec3 vWp=vWP+vec3(0.0,vLf,0.0),vWn=vWN;float vNeve=0.0,naI=1.0-smoothstep(0.0,0.55,texture2D(mk,w/17920.0+0.5).r);
         float cp=emF*naI*(1.0-pW*0.92);
-        if(cp>0.0){float al=smoothstep(18.0,60.0,vWP.y);vec3 v0=mix(vec3(0.088,0.084,0.050),vec3(0.108,0.110,0.114),al)*(0.72+n1*0.5);
-         v0=mix(v0,vec3(0.62,0.66,0.72),smoothstep(118.0,196.0,vWP.y+(n2-0.5)*80.0));
+        if(cp>0.0){/* cada malha de longe tem a sua regra: a de Salmoura (84) põe neve mais baixo, a do sudeste (84e) avermelha a terra */
+         float dv=smoothstep(0.0,650.0,length(max(vec2(0.0),vec2(vWP.x-1087.0,215.0-vWP.z)))),mM=smoothstep(180.0,250.0,vWP.z)*smoothstep(1130.0,1040.0,vWP.x),mS=max(mM,(1.0-dv)*step(0.0,vWP.x)*step(0.0,vWP.z)),ny=max(0.05,vWN.y),al=mix(max(smoothstep(60.0,180.0,vWP.y),smoothstep(0.45,0.9,sqrt(1.0-ny*ny)/ny)),smoothstep(18.0,60.0,vWP.y),mM);vec3 v0=mix(vec3(0.088,0.084,0.050),vec3(0.108,0.110,0.114),al)*(0.72+n1*0.5);
+         v0*=mix(vec3(1.0),vec3(1.55,0.92,0.68),smoothstep(700.0,1400.0,length(vWP.xz))*dv*smoothstep(-300.0,0.0,vWP.z)*step(0.0,vWP.x));
+         v0=mix(v0,vec3(0.62,0.66,0.72),smoothstep(mix(150.0,118.0,mS),mix(250.0,196.0,mS),vWP.y+(n2-0.5)*80.0));
          diffuseColor.rgb=v0;${det}
          diffuseColor.rgb=mix(col,diffuseColor.rgb,cp);}}}`);
     /* a luz e o ar de longe, iguais aos da serra */
@@ -89547,10 +89549,10 @@ if(V8.ilha&&V8.oficina&&V8.ambiente){
 }
 </script>
 <script type="text/plain" data-p="89zy-nado">/* ---------- V8.89zy — NADAR ----------
-   PRÉVIA, à espera do sim de Felipe: só liga com ?nado=novo. Vale na Lagoa da Revelação e no mar.
+   Aprovado por Felipe em 26/12/2026. ?nado=velho volta ao nado antigo, para comparar. Vale na Lagoa da Revelação e no mar.
    Nado de peito, cabeça fora d'água: o corpo anda aos impulsos e desliza. Agachar mergulha e, de novo, sobe; o rumo é o do olhar.
    Leve e sem fôlego, boia de costas e se recompõe. De placa ou carregado demais, não boia: afunda e anda no fundo enquanto houver ar. */
-if(/[?&]nado=novo/.test(location.search)){
+if(!/[?&]nado=velho/.test(location.search)){
   const {ss,mix,clamp}=V8,PI=Math.PI,TAU=PI*2,hyp=Math.hypot,L=V8.lagoa2,V=(x=0,y=0,z=0)=>new T3.Vector3(x,y,z),Q=()=>new T3.Quaternion();
   const N=V8.nado={on:false,w:0,ph:0,d:0,vy:0,quer:false,ar:1,st:100,pr:0,pit:.2,costas:0,fundo:false,modo:'',nivel:0,sub:0,t:0};
   const pesado=()=>ARMORS[player.armor].weight==='pesado'||encumbrance()>1;
