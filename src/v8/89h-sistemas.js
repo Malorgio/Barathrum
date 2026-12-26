@@ -50,10 +50,10 @@ sistemas:{
   const cambio=(moeda,comprar)=>{const c=MOEDAS[moeda].cobre;return comprar?Math.ceil(c*1.1):Math.floor(c*.9);};
   const trocarMoeda=(moeda,n,comprar)=>{n=Math.max(0,Math.floor(n));if(!n||!MOEDAS[moeda])return'Nada a trocar.';
     const taxa=cambio(moeda,comprar);
-    if(comprar){const custo=taxa*n;if(player.coins<custo)return'Faltam cobres: são '+custo+'.';
-      player.coins-=custo;player.moedas[moeda]+=n;return n+' '+MOEDAS[moeda].nome+' por '+custo+' cobres.';}
+    if(comprar){const custo=taxa*n;if(player.coins<custo)return'Falta Lume: são '+custo+'.';
+      player.coins-=custo;player.moedas[moeda]+=n;return n+' '+MOEDAS[moeda].nome+' por '+custo+' Lume.';}
     if(player.moedas[moeda]<n)return'Você não tem '+n+' '+MOEDAS[moeda].nome+'.';
-    player.moedas[moeda]-=n;player.coins+=taxa*n;return n+' '+MOEDAS[moeda].nome+' viraram '+taxa*n+' cobres.';};
+    player.moedas[moeda]-=n;player.coins+=taxa*n;return n+' '+MOEDAS[moeda].nome+' viraram '+taxa*n+' Lume.';};
   /* pagar numa cidade: moeda local primeiro, cobre cobre o resto pelo câmbio */
   const pagarPraca=(cidade,preco)=>{const moeda=Object.keys(MOEDAS).find(m=>MOEDAS[m].cidade===cidade);
     if(!moeda){if(player.coins<preco)return false;player.coins-=preco;return true;}
@@ -64,7 +64,7 @@ sistemas:{
 
   /* ================= 3+4. CARAVANA (completar) E BARCO DE RIO ================= */
   if(V8.caravana)V8.caravana.previsao=()=>{const[d,q]=V8.caravana.proxima();
-    return'A caravana sai '+q+(d===0?' hoje':d===1?' amanhã':' em '+d+' dias')+', da manhã até as dez. Frete de hoje: '+V8.caravana.frete()+' cobres com a sua carga.';};
+    return'A caravana sai '+q+(d===0?' hoje':d===1?' amanhã':' em '+d+' dias')+', da manhã até as dez. Frete de hoje: '+V8.caravana.frete()+' Lume com a sua carga.';};
   /* barco: sobe o rio entre a vila e Salmoura; rotas futuras na tabela */
   const ROTAS_BARCO=[
     {de:'vila',para:'salmoura',horas:7,base:9,ativo:true},
@@ -74,7 +74,7 @@ sistemas:{
   /* 88c3 põe a água de Salmoura na altura desta mesma hora */const mare=()=>V8.salmoura&&V8.salmoura.mare?V8.salmoura.mare.diz(dayCycle.hour):'parada';
   const barcoAqui=lado=>mare()!=='parada'&&((gameDay%2===0)===(lado==='vila'));
   const freteBarco=r=>r.base+Math.ceil((typeof carryWeight==='function'?carryWeight():0)*.6);
-  const viajaBarco=r=>{const f=freteBarco(r);if(player.coins<f){showDialogue('O barqueiro','São '+f+' cobres. O rio não fia.');return;}
+  const viajaBarco=r=>{const f=freteBarco(r);if(player.coins<f){showDialogue('O barqueiro','São '+f+' Lume. O rio não fia.');return;}
     player.coins-=f;const atraso=weather.cur.storm>.4?3+Math.floor(R()*4):0;
     const destino=r.para==='salmoura'?{x:V8.salmoura.OX+4.6,z:2213.2}:{x:1,z:113.5};
     teleport('vila',destino.x,destino.z,0);
@@ -84,8 +84,8 @@ sistemas:{
         r.para==='salmoura'?'Salmoura pelo rio. O farol primeiro, depois o cheiro.':'O rio da vila, abaixo do portão sul. Daqui se sobe a pé.'].filter(Boolean).join(' '));
       saveGame();},900);};
   const embarcaBarco=lado=>{const r=ROTAS_BARCO.find(x=>x.ativo&&x.de===lado);if(!r)return;
-    openChoice('O barco do rio','Maré '+mare()+'. A viagem leva umas '+r.horas+' horas e o frete pesa com a carga: '+freteBarco(r)+' cobres.',
-      [['Embarcar, '+freteBarco(r)+' cobres',()=>setTimeout(()=>viajaBarco(r),0)],['Deixar para outra maré',null]]);};
+    openChoice('O barco do rio','Maré '+mare()+'. A viagem leva umas '+r.horas+' horas e o frete pesa com a carga: '+freteBarco(r)+' Lume.',
+      [['Embarcar, '+freteBarco(r)+' Lume',()=>setTimeout(()=>viajaBarco(r),0)],['Deixar para outra maré',null]]);};
   if(V8.salmoura&&typeof addInteract==='function'){
     addInteract('vila',V8.salmoura.OX+5.6,2213.2,2.4,'Embarcar no barco do rio',()=>embarcaBarco('salmoura'),{cond:()=>barcoAqui('salmoura')});
     addInteract('vila',1,114.5,3,'Embarcar no barco do rio',()=>embarcaBarco('vila'),{cond:()=>barcoAqui('vila')});}

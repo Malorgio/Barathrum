@@ -66,6 +66,17 @@ export function braseiro(x,y,z,h){for(let i=0;i<3;i++){const a=i*2.094+.5;poe(ca
   for(let i=0;i<7;i++){const g=memo('fogo',()=>{const c=torno([[0,0],[.11,.08],[.13,.18],[.08,.36],[.03,.55],[0,.66]],7);return c;});poe(g,FOGO,tr(x+r_(-.16,.16),y+h+.1,z+r_(-.16,.16),r_(0,6),r_(.5,1.1),r_(.5,1.15),r_(.5,1.1),r_(-.2,.2),r_(-.2,.2)));}tocha(x,y+h+.55,z);}
 const FOGO=new T.MeshBasicMaterial({color:new T.Color(9,3.2,.7)});FOGO.name='fogo';
 export function marco(x,y,z,t){poe(memo('mm',()=>torno([[.42,0],[.42,.3],[.33,.36],[.31,1.7],[.33,1.76],[.33,1.86],[.2,1.96],[0,2]],20)),'pedra',tr(x,y,z));quadroV(x-.325,y+1.15,z,.42,.85,-PI/2,F.lapide(t,.42,.85,{fs:.09,ppm:420}));}
+/* OS FUNDADORES, escultura dos Aûre: corpo de manto fechado, sem gente à vista; no lugar do rosto, o selo da guilda.
+   O sétimo tem o disco arrancado. Olha para -x, para quem sobe a cidade. */
+function fundador(x,y,z,h,k,mk){const n=k===6,H=h*(n?.86:1),pf=[[.235,0],[.245,.02],[.205,.10],[.175,.30],[.165,.48],[.180,.60],[.192,.70],[.180,.775],[.120,.825],[.062,.845],[.055,.875],[0,.88]];
+  poe(memo('fun'+h.toFixed(2),()=>torno(pf.map(([r,v])=>[r*h,v*h]),28)),mk,tr(x,y,z,0,.82,1,1));
+  /* pregas do manto: varas que afinam para cima, mais juntas na frente */
+  for(let i=0;i<13;i++){const a=PI/2+PI*(.10+.80*i/12)*1,ca=Math.cos(a),sa=Math.sin(a);poe(bloco(.030*h,.62*h,.022*h),mk,tr(x+ca*.182*h*.86,y+.33*h,z+Math.sin(a+PI/2)*0+(i-6)/6*.150*h,-(i-6)*.13,1,1,1,0,ca<0?-.055:.055));}
+  /* braços cruzados sob o manto, segurando a régua de talha */
+  for(const s of[-1,1])poe(bloco(.075*h,.060*h,.21*h),mk,tr(x-.165*h,y+.60*h,z+s*.075*h,s*.42,1,1,1,s*-.30));
+  poe(bloco(.030*h,.50*h,.030*h),'bronze',tr(x-.215*h,y+.50*h,z,0,1,1,1,0,.03));for(let i=0;i<6;i++)poe(bloco(.034*h,.008*h,.060*h),'bronze',tr(x-.217*h,y+(.32+i*.055)*h,z));
+  if(!n){poe(memo('fud'+h.toFixed(2),()=>{const g=new T.CylinderGeometry(.128*h,.128*h,.036*h,40);g.rotateZ(PI/2);return g;}),mk,tr(x-.01*h,y+.955*h,z));const g=selo(k,.112*h);poe(g,'bronze',tr(x-.030*h,y+.955*h,z,-PI/2));}
+  else for(let i=0;i<5;i++)poe(bloco(.05*h,.02*h+.012*h*i,.04*h,.004),mk,tr(x+(i-2)*.018*h,y+.885*h,z+(i-2)*.02*h,i*1.3,1,1,1,.3*i));}
 /* ================= VIA TRIUNFAL ================= */
 export function via(){const l=VIA.l;/* calçada em faixas que seguem a curva; o patamar sobe quatro degraus baixos */
   const pos=[],I=[],C=[],W=24;let k=0;const linha=(u,h)=>{for(let i=0;i<=W;i++){const s=(i/W-.5)*l;pos.push(u,h-.10*Math.pow(Math.abs(s/(l/2)),6)+0,vc(u)+s);const ru=Math.exp(-(((Math.abs(s)-.85)/.17)**2));C.push(ru,0,0);pos[pos.length-2]-=ru*.045;}k++;};
@@ -166,8 +177,8 @@ export function forum(){
   for(const[a,b]of[[NINFEU.v1+.6,E1.v-E1.l/2-.8],[E1.v+E1.l/2+.8,TEATRO.v-TEATRO.r-.2]])balaustrada(T2.u0+.3,a,y2,T2.u0+.3,b,y2,{p:b-a>3});balaustrada(T2.u0+.3,T2.v0+4,y2,T2.u0+.3,NINFEU.v0-.6,y2);
   let a=T3.v0+.6;for(const[p,q]of[[T3.v0+.6,E2.v-E2.l/2-.8],[E2.v+E2.l/2+.8,T3.v1-.6]]){const n=Math.round((q-p)/5);for(let i=0;i<n;i++)balaustrada(T3.u0+.35,mix(p,q,i/n),y3,T3.u0+.35,mix(p,q,(i+1)/n),y3);}
   /* --- os fundadores: seis estátuas; o sétimo pedestal tem o corpo sem cabeça --- */
-  const est=[[E1.u-.9,E1.v-E1.l/2-1.1,y1,'togado',4.6,1],[E1.u-.9,E1.v+E1.l/2+1.1,y1,'augusto',3.0],[T2.u0+.9,E1.v-E1.l/2-1.6,y2,'bronze',4.2,1],[T2.u0+.9,E1.v+E1.l/2+1.6,y2,'augusto',2.9],[E2.u-1,E2.v-E2.l/2-1.2,y2,'augusto',3.1],[E2.u-1,E2.v+E2.l/2+1.2,y2,'torso',2.7],[T3.u0+1.3,E2.v+E2.l/2+2,y3,'togado',4.6,1]];
-  for(const[u,v,y,id,h,sp]of est){const b=sp?1.0:1.7;pedestal(u,y,v,1.5,b);if(!sp&&id!=='torso')quadroV(u-.76,y+.85,v,1.2,.7,-PI/2,F.lapide(id==='torso'?'· · ·':'FVNDATOR|FIDEM · DEDIT',1.2,.7,{fs:.17}));if(id==='torso')quadroV(u-.76,y+.85,v,1.2,.7,-PI/2,F.lapide('SEPTIMVS|— — — —',1.2,.7,{fs:.17}));/* as duas de mármore olham para quem chega */if(id==='augusto')poe(cilindro(.05*h,.05*h,.03,12),'marmore',tr(u,y+b+h*.975,v));peca(id,u,y+b,v,h,id==='augusto'||id==='togado'?PI/2:-PI/2,id==='augusto'||id==='togado'?'marmore':id==='bronze'?'bronze':null);}
+  let NF=0;const est=[[E1.u-.9,E1.v-E1.l/2-1.1,y1,'togado',4.6,1],[E1.u-.9,E1.v+E1.l/2+1.1,y1,'augusto',3.0],[T2.u0+.9,E1.v-E1.l/2-1.6,y2,'bronze',4.2,1],[T2.u0+.9,E1.v+E1.l/2+1.6,y2,'augusto',2.9],[E2.u-1,E2.v-E2.l/2-1.2,y2,'augusto',3.1],[E2.u-1,E2.v+E2.l/2+1.2,y2,'torso',2.7],[T3.u0+1.3,E2.v+E2.l/2+2,y3,'togado',4.6,1]];
+  for(const[u,v,y,id,h,sp]of est){const b=sp?1.0:1.7;pedestal(u,y,v,1.5,b);if(!sp&&id!=='torso')quadroV(u-.76,y+.85,v,1.2,.7,-PI/2,F.lapide(id==='torso'?'· · ·':'FVNDATOR|FIDEM · DEDIT',1.2,.7,{fs:.17}));if(id==='torso')quadroV(u-.76,y+.85,v,1.2,.7,-PI/2,F.lapide('SEPTIMVS|— — — —',1.2,.7,{fs:.17}));/* as duas de mármore olham para quem chega */fundador(u,y+b,v,h,id==='torso'?6:NF++%6,id==='bronze'?'bronze':'marmore');}
   /* --- bancas do mercado, com toldo pesado entre postes --- */
   const B=[[-11,-20,.1],[-4,-23,-.1],[-12,-12.5,.05],[3,-20.5,.15],[-5,-14.5,0],[-10,15.5,-.1],[-3,18.5,.1],[-11,23.5,0],[5,25,.1],[1.5,14.5,-.05],[11,-23.5,.1],[-1,-9.6,.05],[12,19,-.1],[-4.5,24.5,.1]];
   B.forEach(([u,v,a],i)=>sob(tr(u,y1,v,a),()=>{const w=r_(2.6,3.4),q=1.7,h=r_(2.6,3);for(const[x,z]of[[-w/2,-q],[w/2,-q],[w/2,q],[-w/2,q]])poe(caixa(.1,h,.1),'madeira',tr(x,h/2,z,0,1,1,1,r_(-.02,.02),r_(-.02,.02)));const co=PANOS[i%5];toldo([-w/2-.2,h+.05,-q-.25],[w/2+.2,h+.05,-q-.25],[w/2+.2,h-.45,q+.4],[-w/2-.2,h-.45,q+.4],co,.45);

@@ -17,7 +17,7 @@
       'A levada que move os martelos desce do degelo e chega vermelha às últimas casas. Lava-se roupa em cima, bebe-se no meio, e embaixo ficam os que chegaram por último. Um lençol branco na janela quer dizer que a família subiu a rua. Há quem o pendure antes da mudança, para apressar a sorte.'],
     Aurelia:[
       'Aurelia foi erguida por um império que já não existe e continua a cobrar os impostos dele. Sete guildas guardam os sete selos sem os quais não se vende um figo, não se casa e não se enterra ninguém. Na Basílica, uma das sete cadeiras está coberta de pano cinza há mais tempo do que os registros admitem. Os contratos continuam saindo com sete selos.',
-      'A via calçada de Aurelia é mais larga do que qualquer carroça da ilha. Foi medida para legiões que marchavam em linha de oito, e a última passou há tanto tempo que as oliveiras cresceram onde os soldados descansavam. Os cobradores continuam a multar quem anda pelo meio. O meio, dizem, está reservado.',
+      'A via calçada de Aurelia é mais larga do que qualquer carroça da ilha. Foi medida para colunas de Aûre que marchavam em linha de oito, e a última passou há tanto tempo que as oliveiras cresceram onde os soldados descansavam. Os cobradores continuam a multar quem anda pelo meio. O meio, dizem, está reservado.',
       'Um contrato em Aurelia custa a cera, o escrivão, a testemunha e a sombra da arcada onde se assina. Os pobres fecham negócio ao sol, com aperto de mão, e a guilda não reconhece nenhum. Vale notar que são os contratos da arcada que enchem o tribunal.',
       'O aqueduto traz água das montanhas para uma cidade quatro vezes maior do que esta. O que sobra corre por bairros vazios, enche tanques de casas sem dono e volta para a terra. À noite, com a rua quieta, ouve-se a água nesses quintais. Os guardas fazem a ronda por fora.'],
     Derradeira:[
@@ -43,7 +43,6 @@
     'A província':[
       'Entre uma cidade e outra há um dia ou dois de estrada, alguns abrigos e muita terra que ninguém reclama. Os carroceiros viajam em dupla e deixam lenha seca para quem vier depois, sem saber quem será. É o costume mais antigo da ilha, e o único que todas as cidades cumprem.',
       'O mapa de Barathrum muda conforme quem o desenha. O de Aurelia tem estradas que nunca foram abertas; o de Ferrugal só marca o que se pode escavar; o de Salmoura deixa a terra em branco. Os carroceiros não usam nenhum. Perguntam o caminho ao último que voltou e reparam se ele responde depressa.',
-      'Nos abrigos da estrada há sempre três coisas: um telhado, um banco e uma faca presa à parede por corrente. O telhado é da província e o banco é de quem o fez. A faca é para cortar pão. A corrente foi posta depois, e o motivo varia conforme a fogueira em que se pergunta.',
       'Marcos de pedra contam as léguas a partir de um ponto que ninguém achou. Os de sul e os de norte concordam entre si, e as linhas se cruzam num descampado sem casa, sem ruína e sem nome. Os pastores levam o rebanho até a beira dali. O capim é bom. Os bichos é que não entram.']};
   const PS=document.getElementById('pas'),q=s=>PS.querySelector(s),css=document.createElement('style');css.textContent=`
   #pas.hist p{display:none}

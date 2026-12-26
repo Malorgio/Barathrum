@@ -88,7 +88,7 @@
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
         ${V8.serraNova?`if(serOk>.5){vec2 pe=texture2D(tPele,(vWp.xz+1100.0)/2200.0).rg*2.0-1.0;float al=smoothstep(0.35,0.0,clamp(vMix.x,0.0,1.0));normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,al));}`:''}`)
       .replace('#include <opaque_fragment>',`#include <opaque_fragment>
-        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vWp.y)));gl_FragColor.rgb=mix(gl_FragColor.rgb,${V8.serraNova?'mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,vWp.y)),uNv,uFn*(1.0-smoothstep(12.0,95.0,vWp.y)))':'uHor'},${V8.serraNova?'max(af,uFn*(1.0-smoothstep(12.0,95.0,vWp.y))*smoothstep(230.0,340.0,vDs)*0.94)':'af'});`);};
+        float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.34,smoothstep(10.0,190.0,vWp.y)));af*=mix(1.0,.80,smoothstep(40.0,220.0,vWp.y));gl_FragColor.rgb=mix(gl_FragColor.rgb,${V8.serraNova?'mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,vWp.y)),uNv,uFn*(1.0-smoothstep(12.0,95.0,vWp.y)))':'uHor'},${V8.serraNova?'max(af,uFn*(1.0-smoothstep(12.0,95.0,vWp.y))*smoothstep(230.0,340.0,vDs)*0.94)':'af'});`);};
   const chao=new THREE.Mesh(geo,chaoM);chao.frustumCulled=true;/* fora do quadro, não desenha */chao.userData.keep=true;chao.userData.tag='vale';chao.receiveShadow=false;
   const G=new THREE.Group();G.add(chao);
   /* ---- coníferas: cones em três andares, a mata que sobe e espaça ---- */

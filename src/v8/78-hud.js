@@ -18,7 +18,7 @@
   /* ---- uma coisa de cada vez: o resto mora no diário ---- */
   const inteira=questText,curta=()=>String(inteira()).split(' · ')[0];questText=curta;V8.pendente=()=>String(inteira()).split(' · ').map(s=>s.replace(/^Trabalhos: /,''));
   const q0=document.getElementById('questTxt');if(q0)q0.textContent=curta();
-  const _tj=toggleJournal;toggleJournal=function(f){_tj(f);const l=document.getElementById('journalList');if(document.getElementById('journal').classList.contains('open')){l.insertAdjacentHTML('afterbegin','<section class="v8gente"><h3>O que ficou por fazer</h3>'+V8.pendente().map(x=>'<article><p class="m">'+x+'</p></article>').join('')+'</section>');const b=document.getElementById('journalBest');if(b)b.textContent='Abrir o bestiário';l.parentNode.scrollTop=0;}else V8.mostra_questTxt&&V8.mostra_questTxt();};
+  const _tj=toggleJournal;toggleJournal=function(f){_tj(f);const l=document.getElementById('journalList');if(document.getElementById('journal').classList.contains('open')){if(V8.pendente().length)l.insertAdjacentHTML('afterbegin','<section class="v8gente"><h3>O que ficou por fazer</h3>'+V8.pendente().map(x=>'<article><p class="m">'+x+'</p></article>').join('')+'</section>');const b=document.getElementById('journalBest');if(b)b.textContent='Abrir o bestiário';l.parentNode.scrollTop=0;}else V8.mostra_questTxt&&V8.mostra_questTxt();};
 
 
   /* ---- coisa é coisa: cada ponto de coleta mostra o que é ---- */

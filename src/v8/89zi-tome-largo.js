@@ -29,7 +29,7 @@ if(V8.lagoa2&&V8.vagaTome&&V8.nevoeiro){
   T.abre=abre;IT.fn=()=>abre(T.falou?'onde':'oi');IT.cond=()=>v.g.visible&&player.zone==='vila';
   let tt=0;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);if((tt+=dt)>.4){tt=0;const p=player.pos;
       if(started&&player.zone==='vila'){if(!T.praia&&hyp(p.x-L.X,p.z-L.Z)<40)T.praia=1;const d=hyp(p.x-X0,p.z-Z0);if(T.falou&&!T.foi&&d>170)T.foi=1;
-        const on=T.praia&&!T.foi&&d<150;if(on&&!posto&&S.obra&&S.obra.visible)acha();v.g.visible=!!(on&&posto);}else v.g.visible=false;}
+        const on=T.praia&&!T.foi&&d<150&&!(V8.sandbox&&V8.sandbox.on);/* sem história, ele não desce */if(on&&!posto&&S.obra&&S.obra.visible)acha();v.g.visible=!!(on&&posto);}else v.g.visible=false;}
     if(!v.g.visible)return;const dx=player.pos.x-x0,dz=player.pos.z-z0,l=hyp(dx,dz);
     if(l<9){const a=Math.atan2(dx,dz)-ry,q=Math.atan2(Math.sin(a),Math.cos(a));ry+=q*Math.min(1,dt*1.6);v.yaw=v.g.rotation.y=ry;}
     if(V8.anima&&!V8.anima.ativo(v.k))V8.anima.toca(v.k,'Idle_Loop',{entra:.01});};

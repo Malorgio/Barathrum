@@ -243,7 +243,7 @@ class V8Geo{
        .replace('#include <map_fragment>','diffuseColor.rgb=vG;')
        .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};
    return m;};
-   V8.grass=new THREE.Group();V8.grass.userData.keep=true;for(const [g,n,sz,inn,sd] of[[tuft(7,3,1,31),5200,38,-9,5],[tuft(4,2,1.9,57),6800,84,15,6]]){const gm=new THREE.Mesh(field(g,n,sd),mkG(sz,inn));gm.frustumCulled=false;gm.receiveShadow=sz<50;gm.userData.keep=true;gm.userData.tag='grama';V8.grass.add(gm);}scene.add(V8.grass);}
+   V8.grass=new THREE.Group();V8.grass.userData.keep=true;for(const [g,n,sz,inn,sd] of[[tuft(10,3,.60,31),5200,38,-9,5],[tuft(5,2,1.35,57),6800,84,15,6]]){const gm=new THREE.Mesh(field(g,n,sd),mkG(sz,inn));gm.frustumCulled=false;gm.receiveShadow=sz<50;gm.userData.keep=true;gm.userData.tag='grama';V8.grass.add(gm);}scene.add(V8.grass);}
 
   /* ---- plantas: troncos, pinheiros, copas ---- */
   const barkM=new THREE.MeshStandardMaterial({map:TX.barkD,normalMap:TX.barkN,roughness:0.95,vertexColors:true,color:0xb8b0a6});barkM.userData.v8a=true;
@@ -439,15 +439,17 @@ class V8Geo{
      {vec3 wn=normalize(vWn),bw=pow(abs(wn),vec3(4.0));bw/=dot(bw,vec3(1.0));
       vec3 r1=texture2D(tR,vWp.zy/130.0).rgb*bw.x+texture2D(tR,vWp.xz/130.0).rgb*bw.y+texture2D(tR,vWp.xy/130.0).rgb*bw.z;
       vec3 r2=texture2D(tR,vWp.zy/31.0).rgb*bw.x+texture2D(tR,vWp.xz/31.0).rgb*bw.y+texture2D(tR,vWp.xy/31.0).rgb*bw.z;
-      float rl=dot(r1*0.6+r2*0.4,vec3(0.333)),fd=1.0-smoothstep(520.0,1500.0,vDs);
+      float rl=dot(r1*0.6+r2*0.4,vec3(0.333)),fd=1.0-.55*smoothstep(520.0,2600.0,vDs);
       diffuseColor.rgb*=mix(1.0,clamp(pow(rl/0.085,1.4),0.45,1.65),fd);/* a rocha tem média linear ~0,085: dividir por ela dá o contraste da pedra sem mudar o tom */
       float n1=texture2D(nzS,vWp.xz/160.0).r,n2=texture2D(nzS,vWp.xz/37.0).r;
+      /* parede escura, ombro claro, sulco fundo: a massa lê de longe sem depender do sol */
+      diffuseColor.rgb*=mix(.56,1.14,smoothstep(.22,.84,wn.y))*mix(.70,1.10,smoothstep(.28,.62,n1*.6+texture2D(nzS,vWp.xz/520.0).r*.4));
       diffuseColor.rgb*=1.0+sin(vWp.y*0.21+n1*9.0)*0.06*fd;
       float sn=smoothstep(118.0,196.0,vWp.y+(n1-0.5)*80.0+(n2-0.5)*26.0)*vNeve*smoothstep(0.36,0.68,wn.y+(n2-0.5)*0.30);
       diffuseColor.rgb=mix(diffuseColor.rgb,${V8.PALETA.g('neve')}*(0.86+clamp(rl/0.085,0.6,1.4)*0.14),sn);}`;
    /* relevo na luz: a normal tomba pelo declive de dois ruídos (sulco grande e quebra miúda); perto pesa, longe some */
    const SERRA_REL=`#include <normal_fragment_maps>
-     {float fdR=1.0-smoothstep(380.0,1300.0,vDs),tx=1.0/256.0;
+     {float fdR=1.0-.62*smoothstep(380.0,1600.0,vDs),tx=1.0/256.0;
       vec2 qa=vWp.xz/150.0,qb=vWp.xz/34.0;
       float a0=texture2D(nzS,qa).r,ax=texture2D(nzS,qa+vec2(tx,0.0)).r,az=texture2D(nzS,qa+vec2(0.0,tx)).r;
       float b0=texture2D(nzS,qb).r,bx=texture2D(nzS,qb+vec2(tx,0.0)).r,bz=texture2D(nzS,qb+vec2(0.0,tx)).r;
@@ -496,7 +498,7 @@ class V8Geo{
      sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform vec4 jan;uniform sampler2D tR,nzS,janC;varying float vNeve;varying vec3 vWp;varying vec3 vWn;varying vec2 vXz;varying float vDs;varying float vHh;\n'+sh.fragmentShader.replace('#include <color_fragment>',V8.serraNova?DET_N:SERRA_DET).replace('#include <normal_fragment_maps>',V8.serraNova?REL_N:SERRA_REL)
       /* até onde vai a malha de perto, a mesma névoa do chão; dali em diante, só o véu do relevo. Sem isso, o morro e a mata a menos de 150 m ficavam pretos em cima de um chão enevoado */
       .replace('#include <fog_fragment>','vec3 puroS=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puroS,smoothstep(230.0,340.0,vDs));').replace('#include <clipping_planes_fragment>',(longe?'':'if(vXz.y>'+(V8.serraNova?'221.0':'215.0')+'&&vXz.x>-1505.0&&vXz.x<1072.0)discard;{float vt=dot(vXz,vec2(0.139173,-0.990268)),vl=dot(vXz,vec2(0.990268,0.139173));if(vt>203.0&&vt<857.0&&abs(vl)<557.0)discard;}')+JANELA).replace('#include <opaque_fragment>',`#include <opaque_fragment>
-       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.62,smoothstep(0.0,190.0,vHh)));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,${V8.serraNova?'mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,vWp.y)),uNv,uFn*(1.0-smoothstep(12.0,95.0,vWp.y)))':'uHor'},${V8.serraNova?'max(af,uFn*(1.0-smoothstep(12.0,95.0,vWp.y))*smoothstep(230.0,340.0,vDs)*0.94)':'af'});`);
+       float af=1.0-exp(-max(vDs-150.0,0.0)*uAk*0.35*mix(1.0,0.34,smoothstep(10.0,190.0,vHh)));af*=mix(1.0,.80,smoothstep(40.0,220.0,vHh));/* o ar começa a 150 m, com 35% da névoa do bioma (o tempo fechado ainda sobe a névoa sozinho), e pesa menos no fundo do vale: perto lê o relevo, longe continua velado */gl_FragColor.rgb=mix(gl_FragColor.rgb,${V8.serraNova?'mix(uHor*mix(1.0,uFecha,smoothstep(10.0,125.0,vWp.y)),uNv,uFn*(1.0-smoothstep(12.0,95.0,vWp.y)))':'uHor'},${V8.serraNova?'max(af,uFn*(1.0-smoothstep(12.0,95.0,vWp.y))*smoothstep(230.0,340.0,vDs)*0.94)':'af'});`);
      /* centroid: no contorno do morro a distância não pode ser medida fora do triângulo (dava pontilhado claro) */for(const k of['vertexShader','fragmentShader'])sh[k]=sh[k].replace(/varying (float|vec2|vec3) (vNeve|vWp|vWn|vDs|vHh|vXz);/g,'centroid varying $1 $2;');};return m;},m=faz(0);V8.serraMat=faz;
    const mesh=new THREE.Mesh(g.build(true),m);mesh.frustumCulled=false;mesh.userData.keep=true;mesh.userData.tag='serra';scene.add(mesh);V8.range=mesh;}
 
@@ -507,7 +509,7 @@ class V8Geo{
 
   V8.tickWorld=function(dt){
     tU.uWet.value=V8.wet;
-    const out=player.zone==='vila';V8.grass.visible=out;V8.range.visible=out;
+    const out=player.zone==='vila';V8.grass.visible=false;/* o capim em lâmina saiu do jogo: pedido de Felipe em 25/12 */V8.range.visible=out;
     V8.grassU.uC.value.set(player.pos.x+Math.sin(camYaw)*11,player.pos.z+Math.cos(camYaw)*11);
     V8.grassU.uP.value.copy(player.pos);
     if(V8.waters)for(const w of V8.waters){w.userData.flow.offset.x=(t*0.010)%1;w.userData.flow.offset.y=(t*0.016)%1;}

@@ -32,13 +32,13 @@
       c=mix(c,mix(base*0.78,base*1.24+sunCol*sunVis*0.12,la),al*fade*0.85);
       /* lençol: o céu que fecha. Ondula devagar; a chuva escurece, a neve clareia, a névoa empalidece */
       float ns=fbm(uv*0.032+W*0.55);
-      vec3 sh=mix(vec3(lum)*1.06,hor,0.35+cm.w*0.4);sh*=(1.0-cm.x*0.66)*(1.0+cm.z*0.18);sh*=0.84+ns*0.32;
+      vec3 sh=mix(vec3(lum)*1.06,hor,0.35+cm.w*0.4);sh*=(1.0-cm.x*0.66)*(1.0+cm.z*0.18);/* o lençol tem ventre e rasgo: sem isto o céu fechado é uma parede cinza */float vt=fbm(uv*0.075+W*0.8+vec2(1.7,4.2)),rg=smoothstep(0.52,0.70,fbm(uv*vec2(0.05,0.12)+W*0.45+vec2(5.3,0.9)));sh*=0.50+ns*0.52+vt*0.52;sh=mix(sh,hor*1.16+sunCol*sunVis*0.10,rg*0.55*(1.0-cm.x*0.8));sh*=mix(1.06,0.74,smoothstep(0.05,0.75,h));
       /* cúmulo: forma torcida pelo próprio ruído; sombra lida na direção do sol. Sob o lençol vira massa escura */
       vec2 p=uv*0.11+W;float wr=texture2D(nz,p*0.5+0.13).r-0.5;p+=wr*0.18;
       float n=fbm(p),th=mix(0.66,0.30,cl.z),de=smoothstep(th,th+0.22,n);
       vec2 sd=sunDir.xz/max(length(sunDir.xz),0.001)*0.028;
       float li=clamp(0.55+(n-fbm(p+sd))*5.0,0.0,1.0),corpo=smoothstep(th+0.08,th+0.45,n);
-      vec3 claro=base*1.22+sunCol*sunVis*0.16,escuro=mix(mid,hor,0.5)*0.56*(1.0-cm.x*0.4);
+      vec3 claro=base*1.26+sunCol*sunVis*0.20,escuro=mix(mid,hor,0.5)*0.46*(1.0-cm.x*0.4);
       vec3 cu=mix(escuro,claro,li*(1.0-corpo*0.55));cu+=sunCol*sunVis*pow(s,8.0)*0.30*(1.0-corpo);
       cu=mix(cu,sh*mix(0.72,0.5,cm.y),cl.w);
       float lenc=cl.w*smoothstep(-0.06,0.06,h);
@@ -54,7 +54,7 @@
       /* relâmpago: a nuvem acende por dentro, mais do lado em que cai */
       if(fl.z>0.0){float g=max(dot(normalize(d.xz+vec2(0.0001)),fl.xy),0.0);c+=vec3(0.70,0.76,0.95)*fl.z*(0.18+pow(g,5.0)*1.1)*(0.45+ns*0.9)*step(-0.02,h);}
       /* névoa do tempo: o céu some na cor do ar, do horizonte para cima */
-      c=mix(c,hor,nev*(1.0-smoothstep(0.0,0.55,h)*(0.45+cl.w*0.5*(1.0-cm.w))));/* com o céu fechado, o ar grosso fica embaixo; em cima manda a nuvem */
+      c=mix(c,hor,nev*(1.0-smoothstep(0.02,0.42,h)*mix(0.93,0.55,cm.w)));/* com o céu fechado, o ar grosso fica embaixo; em cima manda a nuvem */
       gl_FragColor=vec4(c,1.0);
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
@@ -76,9 +76,9 @@
   const _us=updateSky;updateSky=function(dt){_us(dt);const w=weather.cur,clear=w.clear||0,rain=w.rainAmt||0,snow=w.snow||0,storm=w.storm||0,wind=w.wind||0,
       nevo=ss(.0092,.014,w.fog||0),fech=ss(.5,.78,w.dark||0)*(1-rain);/* noite fechada: lençol sem chuva */
     const st=clamp(Math.max(rain*1.25,snow*.9,nevo*.85,fech*.8,storm),0,1);
-    Q.set(clamp(.30+clear*.15+wind*.18,0,1)*(1-st*.9),/* cirro */
+    Q.set(clamp(.38+clear*.15+wind*.18,0,1)*(1-st*.9),/* cirro */
           clamp(.42*(1-clear*.75)*(1-wind*.35),0,1),/* escama média */
-          clamp(.30*(1-clear*.75)+wind*.12+rain*.35+storm*.25,0,1),/* cúmulo */
+          clamp(.50*(1-clear*.55)+wind*.12+rain*.35+storm*.25,0,1),/* cúmulo */
           st);
     U.cl.value.copy(Q);
     U.cm.value.set(clamp(rain*.9+storm*.1-snow*.25,0,1),storm,snow,nevo);/* chuva pesa: o lençol escurece bem mais que o da neve */

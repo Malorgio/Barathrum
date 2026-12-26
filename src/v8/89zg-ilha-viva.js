@@ -42,14 +42,14 @@ viva:{
   const ciclo=()=>((gameDay%3)+3)%3,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
   const nevoa=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105,aqui=l=>onde()===l&&dayCycle.hour>=6&&dayCycle.hour<11;
   const viaja=W.viaja=l=>{const f=frete();if(nevoa())return showDialogue('O barco do mar','Com névoa a Boca chama. Ninguém solta a corda.');if(weather.cur.storm>.4)return showDialogue('O barco do mar','Com esse mar, não. Nem por prata.');if(V8.carga)return showDialogue('O barco do mar','Isso aí fica em terra.');
-    if(player.coins<f)return showDialogue('O barco do mar','São '+f+' cobres. O mar não fia.');player.coins-=f;V8.som&&V8.som('remo',player.pos.x,player.pos.z,{v:.55,ref:6,legenda:'remo na água'});
+    if(player.coins<f)return showDialogue('O barco do mar','São '+f+' Lume. O mar não fia.');player.coins-=f;V8.som&&V8.som('remo',player.pos.x,player.pos.z,{v:.55,ref:6,legenda:'remo na água'});
     const p=PORTO[l==='seixo'?'hrafnvik':'seixo'];teleport('vila',p.x,p.z,0);
     setTimeout(()=>{const h=dayCycle.hour+HORAS;if(h>=24)lastHourSeen=23.9;setDayHour(h%24);player.fatigue=Math.min(100,player.fatigue+14);player.hunger=Math.max(0,player.hunger-18);player.thirst=Math.max(0,player.thirst-18);player.cold=Math.min(100,player.cold+22);
       showDialogue('O barco do mar',l==='seixo'?'Hrafnvik. Os corvos avisaram antes de nós.':'Baía de Seixo. Daqui até o lago, só a pé.');saveGame();},900);};
   const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%3)+3)%3===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
   const para={hrafnvik:'a Baía de Seixo',seixo:'Hrafnvik'};
   for(const l in PORTO){const p=PORTO[l];
-    addInteract('vila',p.x,p.z,3,'Embarcar para '+para[l],()=>openChoice('O barco do mar','Dá a volta por fora da ilha. Um dia de sal na cara, umas '+HORAS+' horas. Frete, com o que você carrega: '+frete()+' cobres.',[['Embarcar, '+frete()+' cobres',()=>setTimeout(()=>viaja(l),0)],['Ficar em terra',null]]),{cond:()=>aqui(l)});
+    addInteract('vila',p.x,p.z,3,'Embarcar para '+para[l],()=>openChoice('O barco do mar','Dá a volta por fora da ilha. Um dia de sal na cara, umas '+HORAS+' horas. Frete, com o que você carrega: '+frete()+' Lume.',[['Embarcar, '+frete()+' Lume',()=>setTimeout(()=>viaja(l),0)],['Ficar em terra',null]]),{cond:()=>aqui(l)});
     addInteract('vila',p.x,p.z,3,'Ler a tábua do barco',()=>showDialogue('A tábua do barco','Para '+para[l]+': sai '+quando(l)+', das seis às onze da manhã. Com névoa ou tempestade, não sai.'),{cond:()=>!aqui(l)});}
   /* o casco no seixo: tábua sobre tábua, meio de lado, com a quilha enterrada. Só está lá no dia dele */
   {const N=22,FI=7,LG=7.6,P=[],U=[],C=[],IX=[],fo=(k,j)=>{const t=k/N*2-1,b=1.02*Math.pow(1-Math.pow(Math.abs(t),2.6),.8),q=j/FI,s=.95+.85*Math.pow(Math.abs(t),3);return[b*Math.sin(q*1.45),s*Math.pow(q,1.7),t*LG/2*(1+.07*q)];};

@@ -57,6 +57,9 @@
   #hx .nome{position:absolute;left:32px;width:176px;bottom:16px;white-space:nowrap;text-align:center}
   #hx .nome .it{font-size:15px;color:#e8e0cc}#hx .nome .it small{font-size:12px;color:#cfc3a6;margin-left:8px}
   #hx .nome .ar{display:none;position:absolute;left:0;right:0;bottom:100%;margin-bottom:180px;font-size:13.5px;color:#cdbf9f;transition:opacity 1.2s}#hx .nome .ar.calmo{opacity:0}
+  /* cada barra tem o seu sinal ao lado */
+  #hx .b{margin-left:calc(var(--u)*2.7)!important}#hx .b svg{position:absolute;right:calc(100% + var(--u)*.7);top:50%;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);transform:translateY(-50%);fill:none;stroke:#d9cba8;stroke-width:1.9;filter:drop-shadow(0 1px 1px #000)}#hx .b{margin-bottom:calc(var(--u)*1.25)!important}
+  #hx .alm svg{width:1.05em;height:1.05em;margin-right:.42em;vertical-align:-.12em;fill:none;stroke:#d8c79c;stroke-width:1.5}#hx .alm svg .ch{fill:#e6c987;stroke:none}
   /* almas */
   #hx .alm{position:absolute;right:36px;bottom:36px;text-align:right;padding:6px 0 6px 70px;background:linear-gradient(90deg,transparent,rgba(4,3,3,.45))}
   #hx .alm b{display:block;font:400 22px/1 Cinzel,serif;letter-spacing:.04em;color:#ece4d1;text-shadow:0 1px 3px #000}
@@ -108,11 +111,11 @@
   const svg=k=>'<svg viewBox="0 0 24 24">'+(IC[k]||IC.vazio)+'</svg>';
 
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec"><div class="b hp"><u></u><i></i></div><div class="b st"><u></u><i></i></div><div class="b arm"><i></i></div><div class="b to off"><i></i></div><div class="est"></div></div>'+
+  hx.innerHTML='<div class="vit rec"><div class="b hp" aria-label="Vida"><svg viewBox="0 0 24 24"><path d="M12 4c2.5 4 5 6.8 5 9.5a5 5 0 0 1-10 0C7 10.8 9.5 8 12 4z"/></svg><u></u><i></i></div><div class="b st" aria-label="Fôlego"><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3"/></svg><u></u><i></i></div><div class="b arm" aria-label="Armadura"><svg viewBox="0 0 24 24"><path d="M6 4l6 2 6-2v8c0 4-3 6.500-6 8-3-1.500-6-4-6-8z"/></svg><i></i></div><div class="b to off" aria-label="Chama da tocha"><svg viewBox="0 0 24 24"><path d="M10 22l1-10h2l1 10"/><path d="M12 3c1.600 2 3 3.200 3 5.300a3 3 0 0 1-6 0C9 6.500 10.400 5 12 3z"/></svg><i></i></div><div class="est"></div></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="prox"><div class="in"></div></div>'+
     '<div class="nome"><div class="it"></div><div class="ar"></div></div>'+
-    '<div class="alm"><b><span>0</span></b><span class="fio"></span><small></small></div>';
+    '<div class="alm" aria-label="Lume"><b><svg viewBox="0 0 24 24"><path class="ch" d="M12 5.200c1.700 2.100 3.100 3.600 3.100 5.700a3.100 3.100 0 0 1-6.200 0c0-1.300.7-2.200 1.400-3 .2 1 .7 1.400 1.200 1.400-.4-1.500 0-2.900.5-4.100z"/><circle cx="12" cy="11.500" r="9.300"/><path d="M7.500 17.200h9"/></svg><span>0</span></b><span class="fio"></span><small>Lume</small></div>';
   document.body.appendChild(hx);
   const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b span'),als:$('.alm small')};
   const SL={c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')};
@@ -133,11 +136,11 @@
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
-    const U=innerHeight/900*(settings.uiScale||1);larg(hp,U*Math.min(460,150+p.maxHp*1.7));larg(st,U*Math.min(420,130+p.maxSt*1.5));
-    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,U*170);enche(arm,af,dt);gasto(B.am,af);
+    const U=innerHeight/900*(settings.uiScale||1);larg(hp,U*Math.min(270,100+p.maxHp*.85));larg(st,U*Math.min(240,84+p.maxSt*.75));
+    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,U*112);enche(arm,af,dt);gasto(B.am,af);
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
-    const acesa=p.torchOn||p.weapon==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,innerHeight*.2);enche(to,(p.torch||0)/240,dt);}
+    const acesa=p.torchOn||p.weapon==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,U*112);enche(to,(p.torch||0)/240,dt);}
     /* estados: pictograma sempre, palavra só quando acabou de aparecer */
     const L=[];if(p.wet>40)L.push('molhado');if(p.cold>60)L.push('gelando');if(p.bleed>0)L.push('sangrando');if(p.hunger<25)L.push('faminto');if(p.thirst<25)L.push('sede');if(V8.agachado)L.push('furtivo');
     const now=performance.now();for(const k of L)if(!estados.has(k))estados.set(k,now);for(const k of[...estados.keys()])if(!L.includes(k))estados.delete(k);
@@ -164,7 +167,7 @@
     const an=(w.name||'')+(ESC[sh]?' · '+ESC[sh]:'');if(an!==armaAnt){armaAnt=an;armaT=5;B.ar.textContent=an;}armaT-=dt;B.ar.classList.toggle('calmo',armaT<=0&&!luta);
     /* almas */
     if(p.souls!==almas){if(almas>=0&&p.souls>almas){B.al.classList.remove('ganha');void B.al.offsetWidth;B.al.classList.add('ganha');}almas=p.souls;B.alb.textContent=(p.souls|0).toLocaleString('pt-BR');}
-    const cs=(p.coins|0)+' cobres';if(B.als.t!==cs)B.als.textContent=B.als.t=cs;}
+    }
   let t0=performance.now();const loop=()=>{const n=performance.now();try{tick(Math.min(.1,(n-t0)/1000));}catch(e){if(!V8.hxErr){V8.hxErr=e;console.error('hud',e);}}t0=n;requestAnimationFrame(loop);};requestAnimationFrame(loop);
   V8.hud={tick};
 }

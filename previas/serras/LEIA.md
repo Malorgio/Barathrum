@@ -46,4 +46,5 @@ Depois disso só mudou o relevo dos picos do sul (mesmo número de triângulos).
 - Tempo virando: a névoa do pé da serra some junto com a do chão, na mesma cor.
 - Neve do chão de perto na estrada do sul: era faixa dura de 95 a 150 m; agora só onde a encosta segura, como nas outras estradas.
 - Rochedos com quase metade dos triângulos. Vila, serras novas e antigas: 57 a 60 e 60 qps com o Mac livre; 35 e 36 com ele carregado.
-- Falta: juntar com a Aldermere nova e refazer as fotos de chuva, tempestade e noite, porque a névoa e a luz da noite mudam nela. A escultura não precisa ser refeita: começa a 230 m do centro, fora do contorno da cidade.
+- Juntas com a Aldermere nova: dia, tarde, noite, chuva, tempestade e névoa sem erro (`imagens/cidade-*.jpg`). A escultura não precisou ser refeita: começa a 230 m do centro, fora do contorno da cidade. O ar sobre a serra usa os valores novos da main.
+- Falta medir a fluidez com a cidade nova e repetir cripta e save nela.
