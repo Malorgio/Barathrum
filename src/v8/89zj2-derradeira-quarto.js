@@ -43,8 +43,8 @@ if(V8.derradeira&&V8.derradeira.quarto&&V8.derradeira.estalagem){
   /* a folha do quarto, que gira para dentro */
   const kp=casa(TETO);folha(kp,0,0,pw-.02);const fo=new THREE.Group();fo.position.set(pa-pw/2+.01,0,bF);for(const[n,m]of MATS())if(kp.L[n].length)fo.add(V8.junta(kp.L[n],m,'derMoveis',n==='m'));g.add(fo);let an=0;
   /* chama da vela e do lampião do corredor */
-  const LAMP=[2.75,1.72,bF-.16],chM=new THREE.MeshBasicMaterial({color:0xffc26a,toneMapped:false}),chG=new THREE.SphereGeometry(.012,8,8).scale(1,2.3,1),CH=[[VELA[0],VELA[1]+.185,VELA[2]],[LAMP[0],LAMP[1]+.16,LAMP[2]]].map(p=>{const m=new THREE.Mesh(chG,chM);m.position.set(...p);g.add(m);return m;});
-  {const q=casa(1);q.pau([LAMP[0]-.13,LAMP[1]-.02,LAMP[2]+.02],[LAMP[0]+.13,LAMP[1]-.02,LAMP[2]+.02],.18,.03,.5);q.vela(LAMP[0],LAMP[1],LAMP[2],.10);for(const[n,m]of MATS())if(q.L[n].length)g.add(V8.junta(q.L[n],m,'derMoveis',false));}
+  const LAMP=[2.75,1.72,bF-.16],LAMPE=[-2.8,1.72,bF-.16],chM=new THREE.MeshBasicMaterial({color:0xffc26a,toneMapped:false}),chG=new THREE.SphereGeometry(.012,8,8).scale(1,2.3,1),CH=[[VELA[0],VELA[1]+.185,VELA[2]],...[LAMP,LAMPE].map(l=>[l[0],l[1]+.16,l[2]])].map(p=>{const m=new THREE.Mesh(chG,chM);m.position.set(...p);g.add(m);return m;});
+  {const q=casa(1);for(const l of[LAMP,LAMPE]){q.dei([l[0]-.13,l[1]-.02,l[2]+.02],[l[0]+.13,l[1]-.02,l[2]+.02],.18,.03,.5);q.vela(...l,.10);}for(const[n,m]of MATS())if(q.L[n].length)g.add(V8.junta(q.L[n],m,'derMoveis',false));}
   /* pegadas molhadas: vêm da escada, param na porta e voltam */
   const pg=new THREE.Group(),pM=new THREE.MeshStandardMaterial({color:0x0b0806,roughness:.22,transparent:true,opacity:.62,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),L=[];pM.userData.v8a=true;
   const pe=(a,b,rot,s,f)=>{for(const[d,w,l]of[[.055,.042,.075],[-.085,.032,.04]]){const q=new THREE.CircleGeometry(1,12).scale(w*f,l*f,1).toNonIndexed();L.push(q.applyMatrix4(em(a+Math.sin(rot)*d,.004,b+Math.cos(rot)*d,rot,-PI/2)));}};
@@ -81,8 +81,11 @@ if(V8.derradeira&&V8.derradeira.quarto&&V8.derradeira.estalagem){
   /* ================= TEMPO ================= */
   let fg=null;const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);if(!g.visible&&!st)return;olha();const[a,b]=loc(player.pos.x,player.pos.z),dq=noQuarto(a,b),quer=st&&(pago||dq)&&Math.hypot(a-pa,b-bF)<1.5?1:0;
     if(quer&&an<.02)V8.som&&V8.som('tabua',...W(pa,bF),{v:.3,rate:.85,ref:3,legenda:'a porta do quarto'});/* não fecha em cima de quem está no vão */if(quer||Math.hypot(a-pa,b-bF)>.75)an+=(quer-an)*Math.min(1,dt*4);fo.rotation.y=-an*1.5;
-    /* a luz da casa sobe com quem joga: vela no quarto, vela no corredor */if(fg===null)fg=c.fogo;if(st&&(nivel(a,b)>1.6)){const no=V8.ss(.25,.75,dayCycle.darkness||0),[l,q]=dq?[VELA,mix(.30,.075,no)]:[LAMP,mix(.62,.17,no)],w=W(l[0],l[2]-(dq?.75:.45)),[u,v]=D.local(w[0],w[1]);viM.emissiveIntensity=.2+.8*no;c.fogo=[u,H+l[1]+.35,v];c.luz=q;}else{c.fogo=fg;c.luz=1;}
+    /* a luz da casa sobe com quem joga: vela no quarto, a vela mais perto no corredor; no meio dele a luz baixa antes de trocar de vela */if(fg===null)fg=c.fogo;if(st&&(nivel(a,b)>1.6)){const no=V8.ss(.25,.75,dayCycle.darkness||0),[l,q]=dq?[VELA,mix(.30,.16,no)]:[a<0?LAMPE:LAMP,mix(.62,.30,no)*mix(.4,1,V8.ss(0,1,Math.abs(a)))],w=W(l[0],l[2]-(dq?.75:.45)),[u,v]=D.local(w[0],w[1]);viM.emissiveIntensity=.2+.8*no;c.fogo=[u,H+l[1]+.35,v];c.luz=q;}else{c.fogo=fg;c.luz=1;}
     const t=performance.now()*.001;CH.forEach((m,i)=>{m.scale.set(1,1+.12*Math.sin(t*9+i*3)+.06*Math.sin(t*23),1);});};
+  /* só uma luz do jogo faz sombra: sem isto, os lampiões do salão e da rua atravessavam o assoalho e lavavam a parede do quarto à noite */
+  const _ul=V8.updateLights;let vagas=null;V8.updateLights=function(dt){_ul(dt);if(!st)return;vagas=vagas||scene.children.filter(o=>o.isPointLight&&o.userData.pool);const f=W(0,0),cima=(nivel(...loc(player.pos.x,player.pos.z))||0)>1.6;if(!cima)return;
+    for(const l of vagas){if(!l.intensity||Math.hypot(l.position.x-f[0],l.position.z-f[1])>26||l.position.y>y0+H+.2)continue;const[a,b]=loc(l.position.x,l.position.z);l.intensity*=Math.abs(a)<6.4&&Math.abs(b)<4.6?0:.08;}};
   /* ================= GUARDAR ================= */
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),quartoDer:{pago,st,molhado}});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.quartoDer||{};pago=q.pago?1:0;molhado=q.molhado?1:0;pg.visible=!!molhado;st=q.st?1:0;if(st)an=noQuarto(...loc(player.pos.x,player.pos.z))?0:an;};

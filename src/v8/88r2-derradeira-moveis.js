@@ -11,7 +11,7 @@ if(V8.oficina&&V8.junta){
   const LINHO=[.36,.31,.23],LA=[.15,.12,.095],LAESC=[.075,.068,.066],SAL=[.48,.44,.36],BARRO=[.15,.08,.05],CERA=[.46,.38,.21],CORDA=[.20,.14,.078],TERRA=[.14,.10,.07],COBRE=[.36,.2,.12];
   const casa=h=>{const L={m:[],p:[],l:[],f:[],b:[],s:[]},col=[];
     const pau=(a,b,w,h,t=.62,o={})=>L.m.push([peca(V(...a).distanceTo(V(...b)),w,h,o),eixo(V(...a),V(...b),o.lado||(Math.abs(b[1]-a[1])>.7*V(...a).distanceTo(V(...b))?V(1,0,0):V(0,1,0))),t*r_(.86,1.12)]);
-    /* tábua deitada: a largura fica no plano do chão. Antes ela saía de quina; por ora só na prévia do quarto, à espera do sim de Felipe */
+    /* tábua deitada: a largura fica no plano do chão. Antes ela saía de quina (?estalagem=velha mostra) */
     const dei=(a,b,w,h,t=.62)=>{const d=V(b[0]-a[0],0,b[2]-a[2]).normalize();pau(a,b,w,h,t,V8.derradeira&&V8.derradeira.quarto?{lado:V(-d.z,0,d.x)}:{});};
     /* almofada: caixa inchada e torta, para colchão, saco, manta dobrada */
     const fofo=(x,y,z,w,h,d,c,ry=0,rz=0)=>{const g=new THREE.BoxGeometry(w,h,d,8,3,8),p=g.attributes.position,s=R()*40;for(let i=0;i<p.count;i++){const a=p.getX(i)/w*2,b=p.getY(i)/h*2,e=p.getZ(i)/d*2,k=1-.16*Math.pow(Math.max(Math.abs(a),Math.abs(e)),6),n=V8.noise(a*2+s,e*2+s)-.5;p.setXYZ(i,p.getX(i)*(1-.05*b*b),p.getY(i)*k*(1+n*.6)+(b>0?n*h*.35:0),p.getZ(i)*(1-.05*b*b));}g.computeVertexNormals();L.p.push([cor(g,c),em(x,y,z,ry,0,rz),1]);};
