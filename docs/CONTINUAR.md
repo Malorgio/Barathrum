@@ -82,6 +82,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 ### D. Sandbox e sistemas
 - [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
 - [x] Lume como moeda única (25/12): conta, preços, falas, saque e cartaz; save novo e antigo voltam certos (`ferramentas/foto/nuvem/lume.json`). Ficam só os itens de coleção de prata
+- [ ] **Menu principal** (Felipe, 25/12, 22h50; com a conversa Introdução): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
 - [ ] Sons gravados, com o sim dele
