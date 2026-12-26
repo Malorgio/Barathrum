@@ -49,7 +49,7 @@ Ordem de agora, palavras dele (26/12): "foquem em concluiro a ilha e npcs". A an
 ### Topo da fila: sons (Felipe, 26/12)
 Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; onde faltar, silêncio.
 - [ ] **Som vivo** (`89zz3-som-vivo.js`, em teste em `nuvem/som-vivo.json`): saiu o chiado de código que tocava por baixo de tudo e o laço único de passos. Cada pé toca um passo gravado e muda com o chão (pedra, tábua, terra, relva, mata, neve, areia, cinza, lama, água). Vento, chuva, grilo, água e fogo em duas leituras que não se encontram, com rajada. Som distante atrasa e perde força atrás do morro
-- [ ] Gravações que faltam, a pedir a Felipe com arquivo, fonte e tamanho: golpe de espada no ar, escudo, choques variados, soltar da flecha. Achadas em 26/12 no Freesound, todas CC0, nada baixado: 481951 (golpes no ar), 658736 (choques), 588278 e 182112 (escudo), 486296 (batidas de metal), 384918 (arco), 740037 (cota de malha); versão de escuta, 10 MB ao todo
+- [ ] **Combate gravado** (Felipe autorizou as sete gravações CC0 em 26/12; em teste): lâmina no ar, aço com aço, escudo, placa, cota e arco, 34 cortes em `assets/sons`. Falta ouvir
 - [ ] Ouvir no jogo e acertar volumes
 
 ### A. Gráfico e fluidez (conversa principal)

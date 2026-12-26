@@ -22,7 +22,7 @@
     for(const v of vivos)for(const[i,q]of v.G.entries()){/* duas ondas lentas que não se repetem juntas: a rajada chega e passa */const o=.5+.5*Math.sin(t*(.061+.017*i)+q.a)*Math.sin(t*(.023+.011*i)+q.a*1.7),k=1-v.raj+v.raj*2*o;q.g.gain.setTargetAtTime(q.p*.7*k,t,1.4);if(v.n==='wind')q.f.frequency.setTargetAtTime(700+3600*o*(.35+.65*clamp(w,0,1)),t,1.6);}};
 
   /* ---- 2: passos ---- início de cada passo dentro da gravação e quanto ele precisa de volume */
-  const PASSO=[[.37,1.0],[1.82,.72],[2.38,1.25],[2.88,1.2],[3.22,.76],[3.83,1.5],[4.90,.73],[5.67,1.25],[6.48,1.1],[7.72,.78]];let ult=-1,falta=.5,ax=null,az=0,pe=0,tP=0;
+  const PASSO=[[.37,1.0],[1.82,.72],[2.38,1.25],[2.88,1.2],[3.22,.76],[3.83,1.5],[4.90,.73],[5.67,1.25],[6.48,1.1],[7.72,.78]];let ult=-1,ax=null,az=0,pe=0,tP=0;
   const chaoDe=()=>{const x=player.pos.x,z=player.pos.z;if(player.zone!=='vila')return naZona('mina')?'terra':/casa|taverna|cabana/.test(player.zone)?'tabua':'pedra';
     const t=terrainAt('vila',x,z)||{},n=t.name||'';if(t.water||/água/.test(n))return'agua';if(/charco|brejo|lama/.test(n))return'lama';if(t.wood||/tábua|madeira|assoalho/.test(n))return'tabua';if(/pedra|laje|calça|ponte|piso/.test(n))return'pedra';if(/caminho|estrada/.test(n))return'terra';
     const P=V8.relevo?V8.relevo.peso:()=>0,y=groundH(x,z);if(P('gelo',x,z)>.45||y>185)return'neve';if(P('areia',x,z)>.45)return'areia';if(P('cinza',x,z)>.45)return'cinza';if(P('brejo',x,z)>.5)return'lama';if(P('pinho',x,z)+P('mata',x,z)>.5)return'mata';if(V8.destino&&V8.destino('vila',x,z)[0]!=='A província')return'terra';return'relva';};
@@ -32,9 +32,12 @@
     const areia=(vv,r,d)=>S('areia1',{v:f*vv,rate:r*(.92+R()*.16),de:R()*30,dur:d,sobe:.22});
     if(q==='tabua')S(R()<.5?'tabua1':'tabua2',{v:f*.22,rate:.62+R()*.1,dur:.3});else if(q==='neve')areia(.75,.62,.30);else if(q==='areia'||q==='cinza')areia(.6,.95,.28);else if(q==='relva')areia(.13,1.7,.24);
     else if(q==='mata'){areia(.18,1.5,.26);if(R()<.07)S('galho1',{v:f*.3,rate:1.3,de:.4,dur:.25});}else if(q==='lama')S('splash1',{v:f*.35,rate:.62,dur:.3,sobe:.1});else if(q==='agua')S(R()<.5?'splash1':'nado1',{v:f*.55,rate:1.25+R()*.3,dur:.5,sobe:.08});
+    /* cota e placa falam a cada passo */const m=player.armor==='placa'?1:player.armor==='malha'?.8:0;if(m&&R()<.8)S('malha',{v:f*.22*m,rate:(player.armor==='placa'?.8:1)*(.92+R()*.16)});
     W.passos++;};
-  const anda=dt=>{const x=player.pos.x,z=player.pos.z;if(ax===null){ax=x;az=z;}const d=H(x-ax,z-az),v=H(player.vel.x,player.vel.z);ax=x;az=z;tP-=dt;if(d>3||v<.6||player.dead||player.swimming||player.rollT>0||V8.montaria&&V8.montaria.montado){falta=Math.min(falta,.35);return;}
-    if((falta-=d)<=0&&tP<=0){falta=.46+.24*v;tP=.2;pisa(v);}};
+  /* o som cai junto com o pé: a perna pousa a cada meia volta da passada (o mesmo compasso que firma o pé no chão) */
+  let meia=null;const anda=dt=>{const x=player.pos.x,z=player.pos.z;if(ax===null){ax=x;az=z;}const d=H(x-ax,z-az),v=H(player.vel.x,player.vel.z),m=Math.floor(player.walkPh/Math.PI+.5);ax=x;az=z;tP-=dt;
+    if(d>3||v<.6||player.dead||player.swimming||player.rollT>0||V8.montaria&&V8.montaria.montado){meia=m;return;}
+    if(m!==meia&&tP<=0){meia=m;tP=.2;pisa(v);}};
 
   /* ---- 4: distância e repetição ---- */
   const _s=V8.som,fam={},ultima={};V8.som=function(n,x,z,o){if(!realAudio.ready||!audioCtx)return _s.apply(this,arguments);let nome=n;const q={...o};
