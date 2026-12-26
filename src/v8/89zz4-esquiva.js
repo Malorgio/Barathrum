@@ -52,15 +52,15 @@
     r(4,bE[0],0,bE[1]);r(5,bE[2],0,0);r(6,bD[0],0,bD[1]);r(7,bD[2],0,0);
     /* pé: ponta esticada no ar, sola no chão ao pousar */const th=v[1]>PI?v[1]-2*PI:v[1],chao=passo?1:Math.max(1-ss(.04,.16,u),ss(.56,.70,u)),pe=(a,b)=>mix(.55,clamp(-(a+b+th),-.75,.6),chao);
     r(8,pE[0],0,-.06);r(9,pE[1],0,0);r(10,pe(pE[0],pE[1]),0,0);r(11,pD[0],0,.06);r(12,pD[1],0,0);r(13,pe(pD[0],pD[1]),0,0);r(14,.05,0,0);r(15,-.05,0,0);
-    P.hips.position.x*=1-sai;P.hips.position.z*=1-sai;pousa(v[15]*(1-.55*c.W),sai*Math.max(.25,ent),hy0);if(ent<1)P.hips.position.y=mix(posA.y,P.hips.position.y,ent);P.g.updateMatrixWorld(true);};
+    P.hips.position.x*=1-sai;P.hips.position.z*=1-sai;pousa(v[15]*(1-.55*c.W)*ent,sai,hy0);P.g.updateMatrixWorld(true);};
 
   /* ================= COMEÇA ================= */
   const vivo=()=>E.on&&E.t<E.c.T,preso=()=>vivo()&&E.u<E.c.solta;
   const _tr=tryRoll,_md=moveDir;
   const comeca=()=>{
+    if(started&&!player.dead&&!player.swimming&&preso()){fila={f:comeca,t:.32,d:dir()};return;}
     if(!started||player.dead||player.swimming||player.healT>0||player.rollT>0||V8.montaria&&V8.montaria.montado)return V8.montaria&&V8.montaria.montado?_tr():undefined;
     if(player.atkT>0||player.hurtT>.18)return;/* o golpe dado é golpe pago: 70 guarda o toque por um instante */
-    if(preso()){fila={f:comeca,t:.30,d:dir()};return;}
     const f=fila&&fila.d||dir(),demais=encumbrance()>1.3,tipo=!f||demais?'passo':'rola',c=conta(tipo);
     if(player.st<c.custo*.30){flashPrompt('Sem fôlego.');return;}
     if(player.st<c.custo){c.can=1;c.T*=1.10;c.D*=.82;c.inv*=.85;}/* o último fôlego paga uma esquiva ruim */

@@ -67,7 +67,7 @@
   },
   {
    "n": "fila",
-   "js": "player.hp=player.maxHp;player.st=player.maxSt;await w2(1500);const E=V8.esquiva,n0=E.n;const go=()=>{const m=moveDir;moveDir=()=>({x:0,z:1,mag:1});tryRoll();moveDir=m;};go();const T=E.c.T,s=E.c.solta;await w2(T*s*1000-120);go();const na=E.n-n0;await w2(400);const nb=E.n-n0;await w2(1500);go();await w2(E.c.T*E.c.solta*1000-150);tryAttack(false);const a1=player.atkT;await w2(260);const a2=player.atkT;await w2(900);return JSON.stringify({antes:na,depois:nb,golpeAntes:+a1.toFixed(2),golpeDepois:+a2.toFixed(2),st:player.st|0,rot:+P.g.rotation.x.toFixed(3),er:__er});"
+   "js": "V8.pausa=false;await w2(600);player.hp=player.maxHp;const E=V8.esquiva,R=[],q=()=>new Promise(r=>requestAnimationFrame(r)),ate=async f=>{const t0=performance.now();while(!f()&&performance.now()-t0<3000)await q();};const go=()=>{const m=moveDir;moveDir=()=>({x:0,z:1,mag:1});tryRoll();moveDir=m;};\nfor(const falta of[.05,.10,.15,.20,.25,.40]){await ate(()=>!E.on);await w2(500);player.st=player.maxSt;const n0=E.n;go();const c=E.c;await ate(()=>E.t>=c.T*c.solta-falta);const antes=E.n-n0,rt=player.rollT>0;go();const cedo=E.n-n0;await ate(()=>E.n-n0>1||!E.on);R.push('pedido '+falta+'s antes'+(rt?' (girando)':'')+': '+cedo+'>'+(E.n-n0));}\nawait ate(()=>!E.on);await w2(500);player.st=player.maxSt;go();const c=E.c;await ate(()=>E.t>=c.T*c.solta-.15);tryAttack(false);const a1=player.atkT;await ate(()=>player.atkT>0||!E.on);return R.join(' ; ')+' ; golpe antes '+a1.toFixed(2)+' depois '+player.atkT.toFixed(2)+' em u='+E.u.toFixed(2)+' er '+JSON.stringify(__er);"
   }
  ]
 }
