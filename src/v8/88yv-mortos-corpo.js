@@ -16,13 +16,13 @@
       const M=q?{
         /* pergaminho no tronco; sangue que desceu para as mãos e os pés; rosto roxo acima da corda */
         pele:junta(mt('pele','couro',{e:.075,ganho:1,sat:0,rel:.5}),`{${foto}float rosto=smoothstep(${(1.515+PESC*.5).toFixed(3)},${(1.545+PESC*.6).toFixed(3)},vB.y+.02*(n2-.5))*step(abs(vB.x),.14),pend=max(smoothstep(.62,.12,vB.y+(n2-.5)*.22),smoothstep(.36,.58,abs(vB.x)+(n2-.5)*.12)*step(.7,vB.y));
-          cc=vec3(.62,.56,.44)*(.17+.60*pow(fl,1.0));cc*=mix(.82,1.12,lu*1.4);float ma=smoothstep(.42,.70,n1*.4+n2*.4+n3*.2);cc=mix(cc,cc*vec3(.62,.52,.44),ma*.7);
+          cc=vec3(.92,.83,.66)*(.17+.60*pow(fl,1.0));cc*=mix(.82,1.12,lu*1.4);float ma=smoothstep(.42,.70,n1*.4+n2*.4+n3*.2);cc=mix(cc,cc*vec3(.62,.52,.44),ma*.7);
           {float le=dot(cc,vec3(.3,.5,.2));cc=mix(cc,le*vec3(.64,.48,.55),pend*(.75+.25*ma));cc=mix(cc,le*mix(vec3(.80,.68,.72),vec3(.44,.30,.36),smoothstep(.30,.66,n1*.4+n2*.6)),rosto*.92);}float su=smoothstep(.012,.0,abs(vB.y-${(1.503+PESC*.42).toFixed(3)}-.012*sin(atan(vB.x,vB.z)))-.010)*step(abs(vB.x),.075);cc=mix(cc,vec3(.060,.022,.018),su*.8);gH-=su*.004;
           float ve=abs(mn(vB*21.+3.)-.5);cc=mix(cc,cc*vec3(.45,.40,.52),smoothstep(.05,.0,ve)*.5*max(pend,rosto*.7));/* bicada: buraco escuro de beira seca */float bi=smoothstep(.745,.80,mn(vB*29.+7.)*.7+n4*.3)*(1.-rosto*.4);cc=mix(cc,mix(vec3(.105,.040,.026),vec3(.030,.010,.009),smoothstep(.2,.9,bi)),smoothstep(0.,.35,bi));gH-=bi*.0018;
           float so=smoothstep(.36,.85,(1.-vC.y)+n4*.18);cc=mix(cc,vec3(.040,.026,.018),so*.75);gRu=mix(.52,.78,lu)-rosto*.10;float ru=mn(vB*vec3(46.,120.,46.));gH+=.0010*(fh-.4)+.0008*ru*ru;}`+lodo(.5,.7),uni),
         olho:junta(mt('olho','couro',{e:.12,ganho:1,sat:0,rel:0}),`{vec2 q=vec2(abs(vB.x)-.029,vB.y-${(1.6435+PESC).toFixed(4)});float r=length(q),v=smoothstep(.10,.0,abs(mn(vB*420.)-.5));cc=mix(vec3(.44,.36,.27),vec3(.33,.030,.022),max(v*.7,smoothstep(.010,.016,r)));cc=mix(cc,vec3(.10,.085,.075),smoothstep(.0068,.0056,r));cc=mix(cc,vec3(.012),smoothstep(.0036,.0028,r));gRu=.12;}`),
         lingua:junta(mt('lingua','couro',{e:.05,ganho:1,sat:0,rel:.8}),`{cc=mix(vec3(.030,.010,.016),vec3(.010,.005,.009),n4*.6+lu*.5);gRu=.34;gH+=.0009*n4;}`),
-        camisa:roupa('camisa','linho',{ganho:.44,cor:[1,.88,.68],e:.28,y0:.60,tira:.26,furo:.735,manga:.40}),calca:roupa('calca','canhamo',{ganho:.30,cor:[.92,.74,.58],e:.32,y0:.17,tira:.20,furo:.755}),
+        camisa:roupa('camisa','linho',{ganho:.78,cor:[1,.88,.68],e:.28,y0:.60,tira:.26,furo:.735,manga:.40}),calca:roupa('calca','canhamo',{ganho:.56,cor:[.92,.74,.58],e:.32,y0:.17,tira:.20,furo:.755}),
         cabelo:junta(mt('cabelo','feltro',{e:.2,ganho:.05,sat:.3,rel:.4}),`{float f=mn(vB*vec3(260.,18.,260.));cc=mix(vec3(.040,.026,.015),vec3(.105,.076,.046),f)*(.7+.5*n4);gRu=.62;}`),
         tabua:junta(mt('tabua','viga',{e:.40,ganho:.62,sat:.45,rel:1.6}),`{cc*=mix(1.15,.55,n3);cc=mix(cc,vec3(.012,.009,.007),vE.x*.93);gRu=.82;gH-=vE.x*.0016;}`)
       }:{
