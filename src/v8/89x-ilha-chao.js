@@ -37,7 +37,7 @@
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);
       /* relva: a foto larga dá as manchas do morro, a miúda dá a folha de perto */
       vec3 lg=ilP(0,w,1./19.,gx,gy,n1),c;ilN=ilB(0,w/19.,gx/19.,gy/19.)*.9;
-      lg=mix(vec3(dot(lg,vec3(.333))),lg,.45);lg=mix(vec3(1.),lg,.58);/* a mancha clara da foto lia como camuflagem */vec3 re=lg*vec3(.124,.134,.072);if(pt>0.){vec3 f=ilT(1,w/2.6,gx/2.6,gy/2.6);f=mix(vec3(dot(f,vec3(.333))),f,.35);re*=mix(vec3(1.),f*.55+.45,pt);ilN=mix(ilN,ilB(1,w/2.6,gx/2.6,gy/2.6),pt*.6);}
+      lg=mix(vec3(dot(lg,vec3(.333))),lg,.45);lg=mix(vec3(1.),lg,.40);/* a mancha clara da foto lia como camuflagem */vec3 re=lg*vec3(.124,.134,.072);if(pt>0.){vec3 f=ilT(1,w/2.6,gx/2.6,gy/2.6);f=mix(vec3(dot(f,vec3(.333))),f,.35);re*=mix(vec3(1.),f*.55+.45,pt);ilN=mix(ilN,ilB(1,w/2.6,gx/2.6,gy/2.6),pt*.6);}
       re*=mix(vec3(.80,.86,.80),vec3(1.24,1.12,.98),smoothstep(.30,.70,n3));
       if(seco>0.){vec3 e=ilP(2,w,1./5.5,gx,gy,n1)*vec3(.215,.185,.125)*(.8+.4*n3);re=mix(re,e,seco*smoothstep(.12,.42,n2+seco*.35));}
       c=re;vec4 Q=texture(mq,w/${LT}.+.5);
@@ -45,7 +45,7 @@
       if(Q.g>.02){float k=smoothstep(.15,.6,Q.g+(n2-.5)*.4);vec3 e=ilP(3,w,1./5.,gx,gy,n1)*vec3(.062,.060,.036);float po=smoothstep(.56,.66,n1*.6+n2*.4)*smoothstep(.06,.02,sl);e=mix(e,vec3(.016,.019,.017),po*.85);c=mix(c,mix(re*vec3(.72,.80,.60),e,smoothstep(.36,.60,n3*.5+n2*.5)+po*.5),k);ilR=mix(ilR,.35,po*k);}
       if(Q.r>.02){float k=smoothstep(.12,.6,Q.r+(n2-.5)*.4);vec3 e=ilP(7,w,1./7.,gx,gy,n1);e=vec3(dot(e,vec3(.333)))*mix(vec3(.040,.038,.038),vec3(.105,.100,.096),smoothstep(.45,.72,n1*.5+n3*.5));c=mix(c,e,k);ilN=mix(ilN,ilB(7,w/7.,gx/7.,gy/7.)*.8,k);}
       if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4),o=sin((w.x*.8+w.y*.6)*5.2+n1*22.+n2*5.);vec3 e=vec3(.42,.31,.155)*(.84+.3*n1)*(1.+o*.05*pt);c=mix(c,e,k);ilN=mix(ilN,vec2(.8,.6)*o*.22*pt,k);}
-      if(bo>0.){vec3 e=ilP(3,w,1./4.2,gx,gy,n1)*vec3(.082,.074,.042);c=mix(c,e,bo);ilN=mix(ilN,ilB(3,w/4.2,gx/4.2,gy/4.2),bo*pt);}
+      if(bo>0.){vec3 e=ilP(3,w,1./4.2,gx,gy,n1);/* de longe a foto de 4 m virava fileira no morro: entra a mesma foto maior e virada, com mancha de ruído */float lb=smoothstep(12.,48.,d);if(lb>0.)e=mix(e,ilP(3,w.yx,1./17.3,gx.yx,gy.yx,n2)*(.74+.52*n1),lb*.85);e*=vec3(.082,.074,.042);c=mix(c,e,bo);ilN=mix(ilN,ilB(3,w/4.2,gx/4.2,gy/4.2),bo*pt);}
       if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);vec2 cb=ilB(7,w/6.,gx/6.,gy/6.);/* de perto, o cascalho em tamanho de mão */if(pr>0.){e*=mix(vec3(1.),ilT(7,w*.71,gx*.71,gy*.71)*.65+.35,pr);cb+=ilB(7,w*.71,gx*.71,gy*.71)*pr*.8;}c=mix(c,e,cs*.9);ilN=mix(ilN,cb,cs);}
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */

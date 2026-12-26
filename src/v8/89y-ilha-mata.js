@@ -223,7 +223,10 @@
   const Q=new THREE.Quaternion(),E_=new THREE.Euler(),M_=new THREE.Matrix4(),P_=V(0,0,0),S_=V(1,1,1);
   function gera(a,b){const r=rnd((a+400)*977+(b+400)*331+17),x0=a*T,z0=b*T,q={a,b,k:{},arv:[],ob:[]};
     if(I.costa(x0+T/2,z0+T/2)<-60)return q;const RC=recanto(a,b),velha=I.tn(x0+T/2,z0+T/2)<.02&&I.costa(x0+T/2,z0+T/2)>420&&I.cordK(x0+T/2,z0+T/2)<=0;if(velha&&!RC)return q;
-    const poe=(id,x,y,z,sx,sy,ry,rx=0,rz=0,raio=0)=>{(q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};
+    const poe=(id,x,y,z,sx,sy,ry,rx=0,rz=0,raio=0)=>{
+      /* pedra grande na encosta: apoiada pelo centro, a borda de baixo ficava no ar. Mede o chão em volta, afunda o que falta; em paredão que não segura pedra ela não fica */
+      if(sx>.4&&/^(n:)?(boulder|rock_moss)/.test(id)){const c=CORPO[id],R=Math.max(.3,(c?c[0]:.8)*sx*.85),g0=groundH(x,z);let lo=g0;for(let i=0;i<6;i++)lo=Math.min(lo,groundH(x+Math.cos(i*1.047)*R,z+Math.sin(i*1.047)*R));const cai=g0-lo;if(cai>R*1.25)return;y-=cai*.75;}
+      (q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};
     if(RC){monta(q,poe,RC);if(velha)return q;}
     const inc=(x,z)=>{const y=groundH(x,z);return[y,(groundH(x+1.5,z)-y)/1.5,(groundH(x,z+1.5)-y)/1.5];},N=10,st=T/N,musgo=['rock01','rock02','rock03','rock04','rock05','rock06'].map(e=>'rock_moss_set_01_'+e);
     for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2||RC&&hyp(x-RC.x,z-RC.z)<15)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4||I.cidade&&I.cidade(x,z))continue;}const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
