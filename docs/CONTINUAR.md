@@ -52,7 +52,8 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [ ] FPS no M1 físico, lugar por lugar, e aliviar o que ficar abaixo de 30
   - **Primeira medida válida (25/12, 21h50, M1 na tomada, janela 1440×900, versão `cd837ca`, com outras conversas trabalhando no Mac).** Mediana em ms por quadro: gelo 31,1; capim 22,3; mata 20,6; cinza 22,6; areia 26,1; brejo 17,7; Santa Caução 21,0; noite 22,2; **Aldermere 34,8**; Aurelia 22,4; Ukhumar 23,0; Derradeira 19,9; **Salmoura (cais) 36,4**; Ferrugal 21,6; Hrafnvik 27,8; Nevoeiro 18,5.
   - **Esses números são com a imagem reduzida.** O jogo baixa a resolução sozinho para segurar o ritmo e estava em 0,67 a 0,83 do normal (cerca de 960×600). Aliviar serve também para a imagem voltar a 1600×1000.
-  - Pior travada ao entrar, antes → com a subida aos poucos (M1, 25/12): Salmoura 6,0 → 2,5 s; Hrafnvik 2,6 → 0,25 s; **Ukhumar 0,8 → 1,5 s (piorou)**; Ferrugal 0,5 → 0,6 s; Aldermere 0,4 → 0,3 s; Aurelia 0,2 → 0,3 s. Depois disso, Salmoura, Hrafnvik e Ukhumar passaram a juntar material e abrir pacote em fatias de 7 ms (`V8.fio`, `V8.bytes`); falta medir.
+  - Pior travada ao entrar, antes → com a subida aos poucos (M1, 25/12): Salmoura 6,0 → 2,5 s; Hrafnvik 2,6 → 0,25 s; **Ukhumar 0,8 → 1,5 s (piorou)**; Ferrugal 0,5 → 0,6 s; Aldermere 0,4 → 0,3 s; Aurelia 0,2 → 0,3 s. **Uma rodada só não vale:** com as fatias de 7 ms, a segunda medida deu Salmoura 7,9 s, Ukhumar 5,3 s e Hrafnvik 3,4 s, com a tela de carregamento ainda aberta. Comparação alternada em `ferramentas/foto/fps/travadas-3.json`.
+  - Corte do que está atrás da câmera (contagem na nuvem, média de quatro vistas): Hrafnvik 3,31 → 2,67 milhões de triângulos; Salmoura (cais) 2,43 → 2,17. Nada some ao girar. Falta o FPS no M1.
   - Contagem de desenho por peça: `ferramentas/foto/nuvem/peso-a.json` e `peso-b.json`. O passe de profundidade de Salmoura e Hrafnvik fica: já foi medido e ajuda.
 - [ ] Travadas ao entrar nas cidades; tranco do corpo detalhado
 - [ ] Noite, neve, chão e pedras (escrito, em teste)
@@ -80,7 +81,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 
 ### D. Sandbox e sistemas
 - [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
-- [ ] Lume como moeda única: tirar qualquer resto de prata e de Lúmen
+- [ ] Lume como moeda única: preços, falas, saque e cartaz trocados em 25/12 (`ferramentas/foto/nuvem/lume.json`); ficam só os itens de coleção de prata. Falta o teste do save
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
 - [ ] Sons gravados, com o sim dele
