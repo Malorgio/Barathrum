@@ -6,6 +6,8 @@ import re,json,unicodedata
 def ler(n):
     s=open(f'previas/itens/{n}.js',encoding='utf8').read()
     s=re.sub(r'^import .*?;\n','',s,flags=re.M).replace('export function','function').replace('export const','const')
+    # faísca e brasa usam material solto na prancha; no jogo a cor vai no vértice, e sem isto a peça não monta
+    s=re.sub(r'new T\.MeshBasicMaterial\(\{color:(0x[0-9a-f]+)\}\)',r"mt('liso',\1,\1,\1,{r:.6,b:0})",s)
     return re.sub(r'\bT\.','THREE.',s)
 listas=lambda s:','.join(m for m in re.findall(r'^const (\w+)=\[$',s,re.M))
 con,coi,ves=ler('consumo'),ler('coisas'),ler('vestes')

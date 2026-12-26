@@ -93,6 +93,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [x] **Ar de cada terra** (Felipe, 26/12): gelo, areia, cinza, brejo, mata e campo com cor, poeira e luz próprias (`12-ar.js`, `V8.terras`); `?ar=antes` mostra o antigo
 - [x] **Lago de Salmoura** (Felipe, 26/12): o fundo empurrava o jogador quase um metro por quadro. Agora ele nada ali, como no mar (`noLago` em `16j-ilha.js`); parado em quatro pontos, 0 m de deslize (`ferramentas/foto/nuvem/desliza.json`)
 - [x] **Escudo e espada soltos do corpo** (26/12): no quadro sem sombra o three reaproveitava o esqueleto do quadro anterior; corrigido em `50-andar.js`, vale para todos os corpos
+- [x] **Catálogo de itens em PDF** (26/12): `docs/Barathrum-catalogo-de-itens.pdf`, 393 fichas tiradas do jogo rodando (`ferramentas/catalogo`). Achado ao montar: isqueiro e caixa de fogo estavam sem imagem na bolsa, corrigido na `main`. Falta desenho próprio para onze preparos de erva, o remédio e as ervas secas
 - [ ] **Bugs das 20 fotos de Felipe** (26/12; fotos no repositório privado, `bugs-26-12`). Marcado o que foi visto certo em foto do teste, no mesmo lugar:
   - [x] Vãos pretos, montes escuros e vitral azul liso na catedral; portas com tábua (`89zh`, molde `ferramentas/aldermere-obra.js`)
   - [x] Caixas pretas: eram as ruínas em rocha quase preta (`89sx`) e o pé dos muros, `megalito`
