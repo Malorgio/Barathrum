@@ -25,7 +25,8 @@
     if(p.positionX){p.positionX.value=rt/l*per;p.positionY.value=0;p.positionZ.value=-fr/l*per-.05;}else p.setPosition(rt/l*per,0,-fr/l*per-.05);
     s.connect(f);f.connect(g);g.connect(p);p.connect(ac.destination);
     const q=ac.createGain();q.gain.value=(V8.ecoNave&&V8.ecoNave()?V8.ecoNave():player.zone==='catedral'?1.3:player.zone==='cripta'||player.zone==='mina'||player.zone==='masmorra'?.9:V8.bioma?V8.bioma.eco??.18:.18)*(.5+Math.min(1,d/40));g.connect(q);q.connect(sendG);
-    s.start();vivo.push({s,pr,fim:ac.currentTime+s.buffer.duration/s.playbackRate.value});
+    /* de, dur: um pedaço da gravação, em segundos dela, sem estalo nas pontas */let du=s.buffer.duration;if(o.dur){du=Math.min(o.dur,du-(o.de||0));const T0=ac.currentTime+(o.atraso||0),L=du/s.playbackRate.value,v=g.gain.value;g.gain.setValueAtTime(o.sobe?0:v,T0);if(o.sobe)g.gain.linearRampToValueAtTime(v,T0+L*o.sobe);g.gain.setValueAtTime(v,T0+L*Math.max(o.sobe||0,.55));g.gain.linearRampToValueAtTime(0,T0+L);s.start(T0,o.de||0,du);}else s.start(ac.currentTime+(o.atraso||0));
+    vivo.push({s,pr,fim:ac.currentTime+(o.atraso||0)+du/s.playbackRate.value});
     if(pr>=2)V8.duck=Math.max(V8.duck,Math.min(1,.25+.75*(1-d/max)));
     if(o.legenda)V8.ouve(o.legenda,x,z,pr);V8.ultimoSom=[nome,Math.round(d)];return true;};
   /* legenda de som com direção: o aviso não depende só do ouvido */

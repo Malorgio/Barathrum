@@ -72,7 +72,7 @@ const naTela=()=>!indo&&document.body.classList.contains('v8tit')&&!document.bod
     if(/Electron/.test(navigator.userAgent))itens.push(botao(m,'Sair',()=>V8.parte(()=>window.close(),true),'sair'));return i;}
   function carregar(){const m=q('.menu');m.innerHTML='';itens=[];for(const v of V8.personagens.todas()){const D=V8.personagens.diz(v.d),e=botao(m,'<span></span><small></small>',()=>{if(!v.agora&&!V8.personagens.troca(v.id)){e.lastChild.textContent='Este save não abriu. Nada foi trocado.';return;}V8.parte(()=>$('continueBtn').click());},v.id);e.firstChild.textContent=D.nome;e.lastChild.textContent=D.onde;itens.push(e);}}
   /* árvore curta. Autoria e cópia do save ficam no pé, pequenas: a licença dos modelos pede o crédito à vista */
-  const GRUPO={video:'Vídeo',audio:'Áudio',controles:'Controles',acesso:'Acessibilidade'},DE_={Qualidade:'video','Campo de visão':'video',Volume:'audio'};
+  const GRUPO={video:'Vídeo',audio:'Áudio',controles:'Controles',acesso:'Acessibilidade'},DE_={Qualidade:'video','Campo de visão':'video',Volume:'audio','Música':'audio'};
   function opcoes(){const m=q('.menu');m.innerHTML='';itens=[];for(const g in GRUPO)itens.push(botao(m,GRUPO[g],()=>abre(g),g));
     const z=document.createElement('div');z.className='diz';z.setAttribute('role','status');m.append(z);const p=document.createElement('div');p.className='rod';m.append(p);const diz=()=>setTimeout(()=>{z.textContent=$('saveMsg').textContent;},60);
     itens.push(botao(p,'Quem fez',()=>abre('creditos')));if(readSave())itens.push(botao(p,'Copiar o save para um arquivo',()=>{$('exportBtn').click();diz();}));itens.push(botao(p,'Trazer um save de um arquivo',()=>{$('importBtn').click();diz();}));}

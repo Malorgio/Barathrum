@@ -88,15 +88,15 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [x] **Menu principal** (aprovado por Felipe em 26/12 e no jogo; falta testar com controle, ouvir os sons e a morte com vários personagens; notas em `previas/introducao/ROTEIRO.md`): Continuar, Novo Jogo, Carregar (só com mais de um personagem), Opções e Sair, sobre o Lago da Revelação vivo; save automático em fogueira, descanso e saída. Pedido inteiro no repositório privado, `PEDIDO-25-12-MENU-PRINCIPAL.md`
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
-- [ ] **Som e trilha** (Felipe, 25/12, 23h30; pedido no repositório privado, `PEDIDO-25-12-SOM-E-TRILHA.md`). Causa do "8 bit" achada em `game-source.html`: 32 chamadas de `noiseBurst` (ruído filtrado) em golpe, aparo, bloqueio, esquiva, impacto de chefe, armadilha e trovão, mais goteira, grilo, latido, voz do povo e batida grave feitos por oscilador. Outras 3 em `88r`, `88f-acidente` e `88i-ferrugal-galeria`
-  1. Trocar cada uma por gravação pela `V8.som` (`60-som.js`), com variação de tom e distância; já há 129 arquivos em `assets/sons` e o que faltar precisa do sim dele para baixar
-  2. Tema de abertura que entra baixo, embala, se desfaz e cede lugar ao som natural; não repete em laço
-  3. Trilha dramática que cresce quando o encontro começa e some depois; mais forte em chefe. Instrumentos gravados da VSCO 2 (CC0), os mesmos da abertura
-- [ ] Sons gravados, com o sim dele
+- [x] **Som e trilha** (Felipe, 25/12; feito em 26/12; falta ele ouvir). `89zz-sons-gravados.js`: golpe, aparo, bloqueio, tombo, armadilha, dragão e aviso tocam gravação, escolhida pelo que acontece e pelo material de quem levou (carne, osso, ferro, madeira); quem não tem gravação que sirva fica calado. `89zz2-trilha.js`: cinco passagens curtas para o mundo, com 2 a 5 minutos só de som natural entre elas e sem repetir as duas últimas; na luta, três camadas em fase (ameaça, golpe, chefe) e uma batida que fecha. Volume próprio em Opções, Áudio, Música. Peças em `assets/trilha`, partitura e gravação em `previas/trilha` (`trilha.html`, `gravar.py`, `fechar.py`)
+- [x] **Começo na Lagoa** (Felipe, 26/12): jogo novo, morte sem fogueira e devolução do mar vão para a praia da Lagoa da Revelação, com a Vila do Nevoeiro acima (`89zy-comeco-lagoa.js`). O centro se chama Aldermere, a das Torres
+- [x] **Ar de cada terra** (Felipe, 26/12): gelo, areia, cinza, brejo, mata e campo com cor, poeira e luz próprias (`12-ar.js`, `V8.terras`); `?ar=antes` mostra o antigo
+- [x] **Escudo e espada soltos do corpo** (26/12): no quadro sem sombra o three reaproveitava o esqueleto do quadro anterior; corrigido em `50-andar.js`, vale para todos os corpos
+- [ ] Gravações novas de arma (corte no ar, lâmina contra lâmina, flecha), com o sim dele para baixar: hoje o ar da arma é batida de asa
 
 ### E. Playtest
 - [ ] Os defeitos do playtest conferidos no app instalado
-- [ ] Câmera na chegada a Ferrugal e Derradeira; escudo solto do corpo; controle de verdade
+- [ ] Câmera na chegada a Ferrugal e Derradeira; controle de verdade
 
 ### F. Cidades e ilha
 - [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
