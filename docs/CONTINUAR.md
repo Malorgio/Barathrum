@@ -37,6 +37,19 @@ Tudo o que as conversas tinham enviado foi juntado na `main`. O que falta provar
 - **Roteiros por rodar** (`ferramentas/foto/`): `itens/gelo`, `nevoeiro/gente`, `nevoeiro/gente-b`, `nevoeiro/som` e `itens/roupas-peso`, com o Mac na tomada.
 - **Branches que não entraram, de propósito:** `itens/concept` e `consertos/fonte-camera-chao` (mexem na fonte de Aurelia, parada por decisão dele), `combate/chefes-copia-2312`, `copia/aurelia-interiores-aberto`, `arquivo/hrafnvik-passagem-22-12` e `cidades/ferrugal-fase3` (cópias antigas, já superadas na `main`), `material/lago-video` (vídeo, sem história em comum).
 
+## Lista de trabalho decidida por Felipe (25/12, 21h30): vale mais que as filas antigas
+
+Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e fluidez".
+
+**Tirados da lista por ele, não retomar sem ordem:** relatório final com notas; fotos novas de carga (Aurelia, Ukhumar, Derradeira, penas); três itens diversos e adaga única; céu, chuva, trovão e noite estrelada (o que já existe fica); história e as 100 missões; recriação total de personagens e sistema. Onde os documentos ainda os citam como fila ou como porcentagem, esta linha vale mais.
+
+1. **Gráfico e fluidez (conversa principal):** FPS no M1; aliviar o que ficar abaixo de 30; travadas ao entrar em Ukhumar, Salmoura, Hrafnvik e Ferrugal; tranco do corpo detalhado; noite, neve e pedras; serras de Aldermere (`introducao/previa`).
+2. **Inimigos (conversa Inimigos):** Matilha Pestilenta, Bocas de fogo e covas; Urso e Javali; o resto de [CRIATURAS.md](CRIATURAS.md); dragões; chefes, só com prévia e o sim dele.
+3. **Playtest:** os dez defeitos conferidos no app instalado; câmera na chegada a Ferrugal e Derradeira; escudo solto do corpo; controle de verdade.
+4. **Cidades e ilha:** cripta e percurso de Aldermere; Santa Caução; interiores de Ukhumar; quarto da estalagem de Derradeira; canal e rampa de Hrafnvik; remar em Salmoura; gente na vinha; arredores; Europa esquecida; masmorras.
+5. **Sistemas:** natação, mergulho e fôlego; sons gravados, com o sim dele.
+6. **Depois:** começo no Vale Afogado e Lago da Revelação.
+
 ## Direção nova de Felipe (25/12, 16h20): vale mais do que a ordem antiga abaixo
 
 Ordem de prioridade: **gráfico e fluidez no MacBook Air M1 de 2020; correções do playtest; cidades só como inspiração; sandbox sem história por enquanto; inimigos.** O texto completo está no repositório privado, com Felipe.

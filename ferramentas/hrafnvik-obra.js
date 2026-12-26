@@ -62,7 +62,7 @@
   S.lim=LIM;S.nivela=()=>nivela(true);const CX=PL_.O[0],CZ=PL_.O[1];
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-CX,z-CZ)<330,monta:()=>S.monta(),pronta:()=>!!V8.hrafnvikPronta||!!S.erro});
   let un=0,tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const d=player.zone==='vila'?hyp(player.pos.x-CX,player.pos.z-CZ):1e9;if(d<900&&!fase)S.monta();
-    raiz.visible=!!O&&d<1500;V8.hraJ.value=raiz.visible?1:0;if(!raiz.visible)return;tt+=dt;un-=dt;camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));if(un<=0&&olho.distanceTo(lc)>1.6){un=.25;olho.copy(lc);nivela();}
+    raiz.visible=!!O&&!!S.quente&&d<1500;V8.hraJ.value=raiz.visible?1:0;if(!raiz.visible)return;tt+=dt;un-=dt;camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));if(un<=0&&olho.distanceTo(lc)>1.6){un=.25;olho.copy(lc);nivela();}
     const no=clamp(ss(16.4,18.6,dayCycle.hour)+ss(7.4,5.8,dayCycle.hour),0,1);U.noite.value=no;U.t.value=tt;if(scene.fog)U.ceu.value.copy(scene.fog.color).multiplyScalar(1.15);if(HA){HA.visible=no>.02;HA.material.uniforms.no.value=no;}
     const casa=S.emCasa&&S.emCasa(lc);U.forca.value=casa?2.8+2.6*no:2.6*no;for(const m of O.M)if(m.name==='brilho')m.emissiveIntensity=m.userData.ei*(.5+.7*no);
     const L=O.H.luz.filter(l=>typeof l[4]!=='string'||hyp(l[0]-lc.x,l[2]-lc.z)<16&&Math.abs(l[1]-lc.y)<8).map(l=>[l,hyp(l[0]-lc.x,l[1]-lc.y,l[2]-lc.z)]).sort((a,b)=>a[1]-b[1]);U.luz.value.forEach((v,i)=>{const l=L[i]&&L[i][0];if(l)v.set(l[0],l[1],l[2],l[3]*(.93+.07*Math.sin(tt*8+i*2.1)));else v.w=0;});};
