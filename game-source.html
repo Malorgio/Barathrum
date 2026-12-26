@@ -10987,7 +10987,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
 
   /* ---------- 2. Inventário: modelo 3D girável + slots anatômicos ---------- */
   let pvRenderer=null,pvScene=null,pvCam=null,pvModel=null,pvYaw=0.6,pvPitch=0.12,
-      pvDrag=null,pvCanvas=null;
+      pvDrag=null,pvCanvas=null,pvSolto=-1e5;
   function ensurePreview(){
     if(pvRenderer)return;
     pvCanvas=document.createElement('canvas');
@@ -11013,7 +11013,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
       pvYaw+=(e.clientX-pvDrag.x)*0.02;
       pvPitch=clampV(pvPitch+(e.clientY-pvDrag.y)*0.008,-0.25,0.6);
       pvDrag={x:e.clientX,y:e.clientY};});
-    pvCanvas.addEventListener('pointerup',()=>pvDrag=null);
+    pvCanvas.addEventListener('pointerup',()=>{pvDrag=null;pvSolto=performance.now();pvYaw=((pvYaw+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;});
   }
   function refreshPreviewModel(){
     ensurePreview();
@@ -11057,7 +11057,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     const eq=document.getElementById('equip');
     if(!pvRenderer||!eq||!eq.classList.contains('open'))return;
     pvT+=dt;
-    if(!pvDrag)pvYaw+=dt*0.45; // gira devagar sozinho, como em Dark Souls
+    if(!pvDrag&&performance.now()-pvSolto>6000)pvYaw+=(0.42+Math.sin(performance.now()/3100)*0.38-pvYaw)*Math.min(1,dt*1.4); // de frente, balançando pouco; quem arrastou fica com o ângulo por seis segundos
     if(pvModel){
       pvModel.rotation.y=pvYaw;
       pvModel.position.y=-1.02+Math.sin(pvT*1.5)*0.012; // respiração

@@ -11,7 +11,7 @@
   G.raridade=label=>{if(/\bLume\b/.test(label))return'lume';if(/[Rr]el[ií]quia|[Ss]angue de drag|[Cc]oração d/.test(label))return'unico';let r=0;for(const T of[typeof WEAPONS!=='undefined'?WEAPONS:{},typeof ARMORS!=='undefined'?ARMORS:{}])for(const id in T){const o=T[id];if(!o||!o.name||!label.includes(o.name))continue;const p=preco(o),q=String(o.rarity||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),k={comum:0,incomum:1,raro:2,epico:3,lendario:3,unico:4,reliquia:4}[q];r=Math.max(r,o.unico?4:k!==undefined?k:p>=1400?3:p>=500?2:1);}
     if(!r&&/[Aa]nel|[Aa]muleto|[Pp]eriapto|[Dd]iadema|[Mm]apa|[Cc]have/.test(label))r=2;else if(!r&&/[Mm]inério|[Pp]rata|[Vv]irote|[Ff]lecha|[Pp]ele|[Cc]ouro/.test(label))r=1;return ORD[r];};
   const luz=(r)=>{const g=new THREE.Group(),[a,b]=mat(r),h=new THREE.Sprite(a),n=new THREE.Sprite(b);h.scale.setScalar(r==='unico'||r==='lume'?1.25:.95);n.scale.setScalar(.26);g.add(h,n);g.userData.keep=true;return g;};
-  const _dl=dropLoot;dropLoot=function(zone,x,z,label,fn,cor,ttl=240){const r=G.raridade(label),imp=r==='epico'||r==='unico';let it=null;
+  G.luz=luz;const _dl=dropLoot;dropLoot=function(zone,x,z,label,fn,cor,ttl=240){const r=G.raridade(label),imp=r==='epico'||r==='unico';let it=null;
     it=_dl(zone,x,z,label,function(){sobe(it);return fn&&fn.apply(this,arguments);},cor,imp?Infinity:ttl);if(!it)return it;
     it.raro=r;if(it.mesh)it.mesh.visible=false;const g=luz(r);g.position.set(x,floorYAt(zone,x,z)+.62,z);scene.add(g);it.globo=g;G.L.push(it);return it;};
   const VOO=[];const sobe=it=>{if(!it||!it.globo)return;VOO.push([it.globo,0,it.globo.position.clone()]);it.globo=null;V8.som&&V8.som('moeda',it.x,it.z,{v:.35,ref:3,max:20});};

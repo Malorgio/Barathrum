@@ -27,7 +27,7 @@
   const poe=(k,G,id,at,bl,morto,dt,fase=.5,jeito=0)=>{const M=V8.ARMAS[id];if(!M||!k.J||!G.visible)return;const modo=M[3],fam=M[4],em=k.em||(k.em={});
     const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);G.position.x=(esq?.012:-.012);}
     k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';
-    const alto=modo==='alto'&&!at&&!bl&&!morto,ap=at||bl&&tiro||k===P&&tiro&&!!V8.aponta;em.arco=esq?1:0;vai(em,'alto',alto?1:0,dt,9);vai(em,'ap',ap&&(tiro||haste)?1:0,dt,at?26:10);vai(em,'duas',(at||bl)&&M[2]&&!morto?1:0,dt,16);
+    const gd=!morto&&!at&&!bl&&k.gs&&k.gs.gu>.35&&k.gs.v<4.4&&!tiro;/* em guarda a arma pesada desce do ombro para as duas mãos; correndo, volta ao ombro */const alto=modo==='alto'&&!at&&!bl&&!morto&&!gd,ap=at||bl&&tiro||k===P&&tiro&&!!V8.aponta;em.arco=esq?1:0;vai(em,'alto',alto?1:0,dt,9);vai(em,'ap',ap&&(tiro||haste)?1:0,dt,at?26:10);vai(em,'duas',(at||bl||gd)&&M[2]&&!morto?1:0,dt,gd?7:16);
     /* descanso */
     if(em.alto>.01){k.armR.quaternion.slerp(q1.setFromEuler(e.set(.10+.35*k.armR.rotation.x*.5,0,.10)),em.alto);k.J.elbowR.quaternion.slerp(q1.setFromEuler(e.set(-1.22,0,0)),em.alto);k.J.wristR.quaternion.slerp(q1.identity(),em.alto);}
     if(em.ap>.01&&modo==='arco'){/* arco: braço esquerdo estica, direito traz a corda ao queixo */
