@@ -18,6 +18,8 @@
     if(a<=0)return mix(c,leito(x,z,a),q);
     const up=n+.35+a*(.34+.004*a),dn=n+.5-Math.max(0,a-9)*.25;c=mix(c,Math.max(dn,Math.min(up,c)),q);return c;};
   groundH=h;
+  /* dentro dos muros só batem as coisas da cidade: a encosta das estradas empurrava por cima da mureta do cais */
+  {const c=collide;collide=function(pos,r,zone='vila'){if(zone!=='vila'||!V8.planta||!V8.planta.cidade(pos.x,pos.z))return c(pos,r,zone);for(const o of obstacles){if(o.casa)continue;const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r,d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}};}
   const naVia=(()=>{const V=[...PL.CAIS,...PL.RUAS,...PL.ILHA_RUAS],B=V.map(v=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of v.L){a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z);}return[a-9,b-9,c+9,d+9];}),bo=(Q,x,z)=>{const d=PL.ate([...Q,Q[0]],x,z)[0];return PL.dentro(Q,x,z)?d:-d;};
     /* positivo sobre o calçamento, em metros até a beira */
     return(x,z)=>{let m=-9;for(let i=0;i<V.length;i++){const b=B[i];if(x<b[0]||z<b[1]||x>b[2]||z>b[3])continue;m=Math.max(m,V[i].w/2-PL.ate(V[i].L,x,z)[0]);}for(const p of PL.PRACAS)m=Math.max(m,bo(p.Q,x,z));return m;};})();
@@ -43,7 +45,8 @@
   /* o castelo em ruínas e o Círculo Ancestral ficavam onde agora há rua: vão inteiros para fora dos muros. [x, z, raio, dx, dz] */
   const BLOCO=PL.BLOCO=[[135,-97,36,95,-118],[92,30,21,-88,-300]];
   const FIXO=[[9.5,8,-139,-40.4],[30,37,-206,-30],[12,120,-206,-30]];
-  const muda=V8.muda=(x,z)=>{for(const f of FIXO)if(hyp(x-f[0],z-f[1])<1.2)return[f[2],f[3]];for(const b of BLOCO)if(hyp(x-b[0],z-b[1])<b[2])return[x+b[3],z+b[4]];if(!velho(x,z))return[x,z];let b=null,bd=7.5;for(const v of VC){const d=hyp(v[0].x-x,v[0].z-z);if(d<bd){bd=d;b=v;}}
+  const seco=p=>{let[x,z]=p;if(!cidade(x,z))return p;for(let i=0;i<40&&agua(x,z)<2;i++){const e=1,a=agua(x+e,z)-agua(x-e,z),b=agua(x,z+e)-agua(x,z-e),l=hyp(a,b)||1;x+=a/l*.6;z+=b/l*.6;}return[x,z];};
+  const muda=V8.muda=(x,z)=>seco(muda0(x,z)),muda0=(x,z)=>{for(const f of FIXO)if(hyp(x-f[0],z-f[1])<1.2)return[f[2],f[3]];for(const b of BLOCO)if(hyp(x-b[0],z-b[1])<b[2])return[x+b[3],z+b[4]];if(!velho(x,z))return[x,z];let b=null,bd=7.5;for(const v of VC){const d=hyp(v[0].x-x,v[0].z-z);if(d<bd){bd=d;b=v;}}
     if(b){const[a,c]=b,co=Math.cos(a.ry),si=Math.sin(a.ry),dx=x-a.x,dz=z-a.z;let u=dx*co-dz*si,v=dx*si+dz*co;u=clamp(u*c.w/a.w,-c.w/2,c.w/2);if(v>a.d/2-.4)v+=(c.d-a.d)/2;else if(Math.abs(v)>a.d/2||Math.abs(dx*co-dz*si)>a.w/2)v=c.d/2+1.4;/* atrás e ao lado agora é parede do vizinho: fica à porta */const C=Math.cos(c.ry),Q=Math.sin(c.ry);return[c.x+u*C+v*Q,c.z-u*Q+v*C];}
     if(Math.abs(x)<24&&z<-24)return[108-(z+69),20+x];return[-72+x*.36,-114+z*.36];};
   /* as pedras soltas desses dois lugares vão junto, cada uma no chão do seu ponto; o covil vazio e o resto do vale somem em 89zh3 */

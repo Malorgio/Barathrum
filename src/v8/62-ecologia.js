@@ -91,7 +91,7 @@
       c.g.position.set(c.x,groundH(c.x,c.z)+c.y,c.z);c.g.rotation.y=c.yaw;}}
 
   /* ================= DOMÉSTICOS ================= */
-  const CUR=V8.curral={x:-34,z:4,w:9,d:7},dentro=(x,z)=>Math.abs(x-CUR.x)<CUR.w/2&&Math.abs(z-CUR.z)<CUR.d/2;
+  const CUR=V8.curral={x:V8.ALDRIO?-48:-34,z:V8.ALDRIO?224:4,w:9,d:7},dentro=(x,z)=>Math.abs(x-CUR.x)<CUR.w/2&&Math.abs(z-CUR.z)<CUR.d/2;
   {/* cercado, cocho e abrigo de palha — uma só malha */const M=[],add=(g,x,y,z,ry=0,rx=0)=>{g.rotateX(rx);g.rotateY(ry);g.translate(x,y+groundH(x,z),z);M.push(g);},{x,z,w,d}=CUR,post=(a,b)=>{add(new THREE.CylinderGeometry(.06,.08,1.3,6),a,.6,b,R());obstacles.push({x:a,z:b,r:.42});};
     const lado=(ax,az,bx,bz)=>{const n=Math.round(hyp(bx-ax,bz-az)/1.25);for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,a=ax+(bx-ax)*u,b=az+(bz-az)*u,c=ax+(bx-ax)*v,e=az+(bz-az)*v;post(a,b);for(const h of[.45,.88]){const g=new THREE.BoxGeometry(.05,.10,hyp(c-a,e-b)+.12);const ya=groundH(a,b),yb=groundH(c,e);g.rotateX(Math.atan2(ya-yb,hyp(c-a,e-b)));g.rotateY(Math.atan2(c-a,e-b));g.translate((a+c)/2,(ya+yb)/2+h+(R()-.5)*.05,(b+e)/2);M.push(g);}}};
     lado(x-w/2,z-d/2,x+w/2,z-d/2);lado(x+w/2,z-d/2,x+w/2,z-.9);lado(x+w/2,z+.9,x+w/2,z+d/2);post(x+w/2,z+.9);lado(x+w/2,z+d/2,x-w/2,z+d/2);lado(x-w/2,z+d/2,x-w/2,z-d/2);

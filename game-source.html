@@ -2763,7 +2763,8 @@ const POND={x:34,z:40,r:13};
 const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é o ANEL
 /* dentro de Aldermere, catedral incluída, nenhuma zona de perigo abre */
 const emAldermere=(x,z)=>!!(window.__v8&&window.__v8.aldermere&&window.__v8.aldermere.D(x,z)<4);
-const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+const naCidadeRio=(x,z)=>!!(window.__v8&&window.__v8.ALDRIO&&window.__v8.planta&&window.__v8.planta.cidade(x,z));
+const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||naCidadeRio(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
 /* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){
@@ -4320,7 +4321,8 @@ function collide(pos,r,zone='vila'){
   if(zone==='vila'){
     for(const o of obstacles){if(o.casa)continue;const dx=pos.x-o.x,dz=pos.z-o.z,d=Math.hypot(dx,dz),min=o.r+r;
       if(d<min&&d>0.001){pos.x=o.x+dx/d*min;pos.z=o.z+dz/d*min;}}
-    const d=Math.hypot(pos.x,pos.z);if(d>192){pos.x*=192/d;pos.z*=192/d;}
+    const d=Math.hypot(pos.x,pos.z);if(d>192&&!(window.__v8&&window.__v8.ALDRIO)){pos.x*=192/d;pos.z*=192/d;}
+    else if(d>192&&!naCidadeRio(pos.x,pos.z)){/* sem a borda antiga, quem segura é a encosta */const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=Math.hypot(gx,gz);if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
   }else{
     for(const w of wallsByZone[zone]||[]){
       const cx=THREE.MathUtils.clamp(pos.x,w.minX,w.maxX);
