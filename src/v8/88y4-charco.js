@@ -1,7 +1,7 @@
 /* ---------- CHARCOS: ÁGUA, JUNCO, CERCA AFUNDADA E ÁRVORE MORTA ----------
    Água escura com lentilha que se abre onde alguém passa, junco na beira, a cerca que o charco engoliu. O chão está em 16p.
    A cerca é do charco dos Vazios; as árvores mortas, do charco da Mãe. */
-for(const C of[V8.charco,V8.charcoMae,V8.charcoNegro]){
+for(const C of[V8.charco,V8.charcoMae,V8.charcoNegro].filter(Boolean)){
   const{ss,mix,noise}=V8,PI=Math.PI,NO=10,ondas=Array.from({length:NO},()=>new THREE.Vector4(0,0,-99,0));let io=0,g=null;
   C.onda=(x,z,f)=>{ondas[io].set(x-C.X,z-C.Z,V8.uTime.value,Math.min(f,1.5));io=(io+1)%NO;};
   /* pé, corpo ou arma que bate na água: anel e respingo. Sem som: quem chama escolhe o som */
