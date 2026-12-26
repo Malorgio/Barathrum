@@ -66440,7 +66440,11 @@ const chao0=(x,z)=>{const a=Math.abs(z),s=z<0?-1:1;if(x<-45.6||x>102)return null
     /* entre a cidade e a costa valia "o fim do mundo"; agora só a encosta segura */
     for(const c of[V8.noroeste.F,V8.nordeste.F,V8.oeste.F,V8.sudeste.F])if(hyp(x-c.x,z-c.z)<330)return false;return z<2190||x>1500||x<-1700;};
   const _col=collide;collide=function(pos,r,zone='vila'){
-    if(zone!=='vila'||!solto(pos.x,pos.z))return _col(pos,r,zone);
+    if(zone!=='vila')return _col(pos,r,zone);
+    if(!solto(pos.x,pos.z)){_col(pos,r,zone);
+      /* no miolo da ilha só o sul e o sudeste olhavam o mato, a ruína e a obra do campo: no resto se atravessava tudo */
+      for(const L of V8.solidosLonge.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
+      return;}
     for(const M of LS())if(M)for(const L of M.values())if(pos.x>L.x0-3&&pos.x<L.x1+3&&pos.z>L.z0-3&&pos.z<L.z1+3)for(const o of L.l){const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r;if(dx>m||dx<-m||dz>m||dz<-m)continue;const d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}
     if(V8.ilha.trilha(pos.x,pos.z)[0]>5&&fundura(pos.x,pos.z)<1.2){const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=hyp(gx,gz);
       if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
