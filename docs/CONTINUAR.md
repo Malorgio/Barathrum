@@ -57,9 +57,12 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 - [ ] Afogados de margem e enforcados de estrada; som dos esqueletos
 - [ ] Os outros onze lovecraftianos. O Décimo Segundo é encontro raro, sem trama
 - [ ] Cinco dragões. A chegada não usa mais sino
-- [ ] Doze chefes, cada um com prévia e o sim dele
+- [ ] Os doze chefes antigos de `CHEFES.md`, cada um com prévia e o sim dele
 
 ### C. Ideias novas de 25/12 (cada uma exige prova jogável)
+
+**Paladinos e nove reis podem ir à `main` depois dos testes, sem o sim para cada um** (Felipe, 25/12: "Pode levar todos"). Prévia e ficha continuam sendo feitas e mostradas. Os doze chefes antigos de `CHEFES.md` e a aprovação de Gundar seguem dependendo dele.
+
 - [ ] **Jura de vingança e os três paladinos:** Arthuria, o da Espada; Volfensang, o do Mangual; Eclesias, o Arqueiro. Matar aldeão ou inocente chama um deles: atravessa regiões, avisa por luz e som, luta como chefe, não negocia. Para com penitência, morte do jogador ou jura cumprida; matar de novo chama um mais forte. O que eles são nunca se explica em texto
 - [ ] **Tirar do jogo a regra de prisão** por matar inocente (depende da jura)
 - [ ] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam
