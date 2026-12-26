@@ -484,6 +484,7 @@ class V8Geo{
       pd=mix(pd,${V8.PALETA.g('neve')}*(0.84+clamp(rl/0.085,0.6,1.4)*0.13)*mix(0.80,1.06,ve.g),smoothstep(0.28,0.62,pe.b+(n2-0.5)*0.34+(n3-0.5)*0.16));
       diffuseColor.rgb=mix(cv,pd,pk);}`;
    const REL_N=SERRA_REL.replace('normal=normalize(normal+','{vec2 pu=(vWp.xz+1100.0)/2200.0;float k1=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x),abs(vWp.z))),k2=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x+300.0),abs(vWp.z-1700.0)));k1*=1.0-k2*smoothstep(1000.0,1060.0,length(vWp.xz));float pk=serOk*max(k1,k2);vec2 pv=(vWp.xz-vec2(-1400.0,600.0))/2200.0;if(pk>0.0){vec2 pe=mix(texture2D(tPele2,pv).rg,texture2D(tPele,pu).rg,k1)*2.0-1.0;normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,pk));}}\n      normal=normalize(normal+');
+   V8.serraDet=DET_N;/* 89zl leva a mesma cor ao chão das células, de 150 m em diante */
    const faz=longe=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,fog:true,side:THREE.DoubleSide});m.customProgramCacheKey=()=>'v8serra2'+longe;
    m.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;
      sh.uniforms.tR={value:V8.TX.rockD};sh.uniforms.nzS={value:V8.noiseTex};
