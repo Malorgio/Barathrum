@@ -29,7 +29,7 @@ Roteiro em `ferramentas/foto/derradeira/quarto.json`.
 - Um robô subiu do salão, bateu na porta trancada, desceu, pagou, subiu, entrou, dormiu, saiu, desceu e foi à rua, sem prender.
 - Save feito no quarto volta ao quarto. Save sem esse dado põe o personagem no salão, sem erro.
 - Os 46 objetos que o save guarda pela ordem não mudam de lugar.
-- Fluidez no salão, 14 s por medida: com o quarto, 18,2 ms por quadro (5% mais lentos em 23,6). A medida sem ele saiu com o Mac muito carregado e não serve de comparação; o pico de 32,8 ms visto antes não se repetiu.
+- Fluidez no salão, 14 s por medida, um jogo aberto por vez: com o quarto, 18,2, 21,4, 21,1 e 23,5 ms por quadro; sem ele, 18,5, 21,5 e 19,9. A média sobe cerca de 1 ms, menos do que a variação entre rodadas. O pico de 32,8 ms visto na prévia não se repetiu.
 - À noite, os lampiões do salão e da rua atravessavam o assoalho, porque só uma luz do jogo faz sombra. No andar de cima eles são barrados (`V8.updateLights` em 89zj2). O corredor tem duas velas; a luz fica na mais perto.
 - **Falta:** controle, ouvir os sons e jogar com o mouse na escada.
 
