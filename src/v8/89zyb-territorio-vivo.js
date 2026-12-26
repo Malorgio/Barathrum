@@ -39,7 +39,7 @@ territorio:{
   const firme=(x,z,r,des)=>{if(!seco(x,z))return false;const h=groundH(x,z);for(const[a,b]of[[r,0],[-r,0],[0,r],[0,-r]])if(!seco(x+a,z+b)||Math.abs(groundH(x+a,z+b)-h)>des)return false;return true;};
   const longeDeGente=(x,z,r)=>{for(let k=0;k<8;k++)if(!livre(x+Math.sin(k*.785)*r,z+Math.cos(k*.785)*r))return false;return livre(x,z);};
   /* lugares que já têm dono fixo, com cenário próprio: o território não pisa neles */
-  const FIXOS=[];for(const P of[V8.charco,V8.charcoMae,V8.posto,V8.pouso,V8.baixada,V8.cemiterio,V8.tocas&&V8.tocas.matilha,V8.tocas&&V8.tocas.fogo,V8.lugarM&&V8.lugarM.arvore,V8.lugarM&&V8.lugarM.margem,V8.torreQ,V8.mato])if(P&&isFinite(P.X))FIXOS.push([P.X,P.Z]);
+  const FIXOS=[];for(const P of[V8.charco,V8.charcoMae,V8.posto,V8.pouso,V8.baixada,V8.cemiterio,V8.tocas&&V8.tocas.matilha,V8.tocas&&V8.tocas.fogo,V8.lugarM&&V8.lugarM.arvore,V8.lugarM&&V8.lugarM.margem,V8.torreQ,V8.mato,V8.ogroLugar,V8.negroLugar/* ainda podem não existir */])if(P&&isFinite(P.X))FIXOS.push([P.X,P.Z]);
   if(V8.cavaleiroErrante)FIXOS.push([V8.cavaleiroErrante.posto.x,V8.cavaleiroErrante.posto.z]);
   if(V8.ferasLuta)for(const n in V8.ferasLuta.B)FIXOS.push([V8.ferasLuta.B[n].P.X,V8.ferasLuta.B[n].P.Z]);
   if(V8.ladoSul){const q=V8.ladoSul(1580,0);FIXOS.push([q.x,q.z]);}/* a emboscada */

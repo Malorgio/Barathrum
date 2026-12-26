@@ -35,8 +35,9 @@
     /* cota e placa falam a cada passo */const m=player.armor==='placa'?1:player.armor==='malha'?.8:0;if(m&&R()<.8)S('malha',{v:f*.22*m,rate:(player.armor==='placa'?.8:1)*(.92+R()*.16)});
     W.passos++;};
   /* o som cai junto com o pé: a perna pousa a cada meia volta da passada (o mesmo compasso que firma o pé no chão) */
-  let meia=null;const anda=dt=>{const x=player.pos.x,z=player.pos.z;if(ax===null){ax=x;az=z;}const d=H(x-ax,z-az),v=H(player.vel.x,player.vel.z),m=Math.floor(player.walkPh/Math.PI+.5);ax=x;az=z;tP-=dt;
+  let meia=null,anda_=0;const anda=dt=>{const x=player.pos.x,z=player.pos.z;if(ax===null){ax=x;az=z;}const d=H(x-ax,z-az),v=H(player.vel.x,player.vel.z),m=Math.floor(player.walkPh/Math.PI+.5);ax=x;az=z;tP-=dt;
     if(d>3||v<.6||player.dead||player.swimming||player.rollT>0||V8.montaria&&V8.montaria.montado){meia=m;return;}
+    /* empurrar parede não é andar */anda_+=(d/Math.max(dt,.001)-anda_)*Math.min(1,dt*8);if(anda_<v*.25){meia=m;return;}
     if(m!==meia&&tP<=0){meia=m;tP=.2;pisa(v);}};
 
   /* ---- 4: distância e repetição ---- */
