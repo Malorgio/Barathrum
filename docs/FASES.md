@@ -303,8 +303,8 @@ Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio
 | 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
 | 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
 | 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
-| 4 | Ogro | Prévia em obra |
-| 5 | Os outros quatro dragões, Memórias, Ecos e Remorso, Tormento, drakes | Por fazer |
+| 4 | Ogro | Prévia pronta em 26/12, fora do jogo |
+| 5 | Os outros quatro dragões, Memórias, Ecos e Remorso, Tormento, drakes | Dragão Negro: prévia pronta em 26/12, fora do jogo. O resto, por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
