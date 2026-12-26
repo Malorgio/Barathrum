@@ -195,3 +195,17 @@ Há quadros parados e um filme montado quadro a quadro. Fluidez **não medida**.
 ## Refazer
 
 `python3 previas/lago-da-revelacao/servidor.py 8797`, na raiz, e abrir `previas/introducao/cartela.html?peca=games` (ou `heraldica`; desenha por `window.instante(segundos)`) e `abertura.html?cam=hoje&menu=linha` num navegador com WebGL.
+
+## Menu principal novo (26/12/2026): à espera do sim de Felipe
+
+Já é o menu da branch `introducao/previa`; fora da main. Folha de fotos: `imagens/menu-principal.jpg`.
+
+- **Árvore:** Continuar, Novo Jogo, Carregar, Opções, Sair. Sem save, só Novo Jogo, Opções e Sair. Carregar só com mais de um personagem.
+- **Continuar:** nome, lugar, dia e tempo jogado em linha pequena. Em save antigo o tempo conta daqui em diante.
+- **Novo Jogo com save:** pergunta em texto; a vida anterior fica guardada em Carregar. Desistir da criação devolve a vida de antes.
+- **Opções:** Vídeo, Áudio, Controles, Acessibilidade. No pé, em letra pequena: Quem fez (as licenças exigem) e copiar ou trazer o save.
+- **Transição:** a névoa do lago fecha, entra a tela de carga com lugar e texto curto, e o mundo abre. Substitui a passagem de pedra descrita acima.
+- **Sons:** foco em pedra, confirmação em ferro de bigorna. Gravações que o jogo já tinha.
+- **Personagens guardados:** `src/v8/89ja-personagens.js`. O save em uso continua em `barathrum-save-v1`, no mesmo formato.
+
+Conferido em cópia, com perfil separado: save antigo, dois personagens, troca, criação completa, desistência e save trazido de fora. Falta: controle, ouvir os sons, morte e volta. Novo Jogo abre em Aldermere até existir a cena nova do Afogado.

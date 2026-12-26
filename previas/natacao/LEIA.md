@@ -1,6 +1,6 @@
-# Natação: prévia de 25/12/2026
+# Natação
 
-**À espera do sim de Felipe.** Fora do jogo normal: abrir com `?nado=novo`. Código em `src/v8/89zy-nado.js`. Vale na Lagoa da Revelação e no mar.
+**Aprovada por Felipe em 26/12/2026 e ligada no jogo** (`?nado=velho` volta ao nado antigo, para comparar). Ainda fora da main. Código em `src/v8/89zy-nado.js`. Vale na Lagoa da Revelação e no mar.
 
 ## Como se nada
 - **Nado de peito**, cabeça fora d'água, por impulso e deslize. Parado, o corpo se sustenta com braços e pernas. Correr nada mais depressa e cansa.
@@ -19,6 +19,6 @@ Nado, mergulho, boiar, placa no fundo, perda de vida sem ar, píer, mar, save de
 - Rio, lago da vila e Salmoura seguem com o nado antigo.
 - Debaixo d'água não há peixe nem o que colher.
 
-## Consertos que valem também sem a prévia
+## Consertos no jogo base
 - Na lagoa, o corpo de quem nadava ia parar 25 m abaixo da água (`game-source.html`, nível do lago da vila aplicado longe dele).
 - O píer empurrava para a água quem andava nele, e barris e postes não seguravam ninguém (`88z-lagoa.js`, altura do jogador lida como zero).
