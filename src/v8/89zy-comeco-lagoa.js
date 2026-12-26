@@ -7,7 +7,7 @@ if(V8.lagoa2){
   const velho=q=>!q||Math.abs(q.x)<.01&&Math.abs(q.z-7)<.01;
   respawnPoint=C.em();
   /* save de quem nunca descansou: a volta dele era a praça */
-  const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments);if(velho(d&&d.respawn))respawnPoint=C.em();return r;};
+  const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments);if(velho(d&&d.respawn)||velho(respawnPoint))respawnPoint=C.em();return r;};
   /* a praia monta atrás da tela de passagem */
   C.vai=()=>teleport('vila',x,z,C.yaw,true);
   const _bg=beginGame;beginGame=function(continuando){if(!continuando)respawnPoint=C.em();const r=_bg.apply(this,arguments);if(!continuando&&!/[?&](cena|foto)=/.test(location.search))C.vai();return r;};

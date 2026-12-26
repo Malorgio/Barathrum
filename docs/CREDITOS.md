@@ -108,9 +108,10 @@ Em `assets/telas/intro/`. Música composta para o jogo e montada nota a nota com
 
 | No jogo | Gravação | Autoria | Licença |
 |---|---|---|---|
-| musica, abafado, final | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE): cordas, metais, tímpano, bumbo, tambores, caixa, pratos e gongo | Versilian Studios e Sam Gossner | CC0 1.0 |
+| musica, final | [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE): cordas, metais, tímpano, bumbo, tambores, caixa, pratos e gongo | Versilian Studios e Sam Gossner | CC0 1.0 |
 | vento | [130914 Wind in pine trees, slow light, forest, pink noise Sarah's cottage ON](https://freesound.org/people/TRP/sounds/715696/) | TRP | CC0 1.0 |
 | agua, tabua, pedra | os mesmos `margem`, `tabua` e `picareta` da tabela de sons; a pedra é um golpe só | ver acima | CC0 1.0 |
+| ferro | a mesma `bigorna` da tabela da mina, um golpe só | vestibule-door | ver acima |
 
 O logo Malorgio Games foi fornecido por Felipe em 24/12/2026 e está dentro do vídeo `assets/telas/intro.mp4`, sem alteração.
 

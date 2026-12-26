@@ -49,3 +49,10 @@ Depois disso só mudou o relevo dos picos do sul (mesmo número de triângulos).
 - Juntas com a Aldermere nova: dia, tarde, noite, chuva, tempestade e névoa sem erro (`imagens/cidade-*.jpg`). A escultura não precisou ser refeita: começa a 230 m do centro, fora do contorno da cidade. O ar sobre a serra usa os valores novos da main.
 - Com a cidade nova: cripta, volta à praça e save sem erro. Quadros por segundo, com o Mac dividido: novas 29 a 31, antigas 33 a 43 (rodadas separadas, variam muito).
 - Tempo de quadro, desligando partes na mesma partida: leste 25,2 ms (novas) e 28,6 (antigas); oeste 23,0 e 21,4. O anel novo custa de 0,8 a 1,7 ms. Repetir com o Mac livre.
+
+## Emenda entre malhas (26/12)
+
+- **Perto e longe:** o chão de perto agora sobe e muda de cor junto com a serra entre 150 e 380 m; pinheiros e pedras sobem com ele. A arte da serra entrou como camadas da textura do chão, porque `V8.chaoLonge` já usa as 16 texturas que a placa permite: não somar outra.
+- **Linha reta em (1237, 776):** era a divisa das malhas de Salmoura (84) e do sudeste (84e), com regras diferentes de cor e de neve. O vermelho e a linha da neve agora nascem na divisa e crescem em 650 m.
+- **Resta:** cacos de neve na encosta a leste de (-1343, -1002), onde duas malhas se cruzam; já existiam antes. Quadros por segundo da emenda não medidos.
+- **Fio claro pontilhado** no contorno do morro em `mata`: só nas fotos da nuvem (placa virtual). No Mac, na mesma cena, a borda sai limpa.

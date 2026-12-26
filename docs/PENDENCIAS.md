@@ -105,7 +105,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 
 - [x] 1. Auditoria das águas atuais, com prévia e custo (21/12; FPS no M1 por medir)
 - [ ] 2. Superfície e física base: onda, espuma, transparência, empuxo, arrasto, correnteza
-- [ ] 3. Natação e mergulho com animação completa, em primeira e terceira pessoa
+- [ ] 3. Natação e mergulho com animação completa, em primeira e terceira pessoa (feita na Lagoa da Revelação e no mar, 26/12; faltam rio, lago da vila e Salmoura)
 - [ ] 4. Fôlego e oxigênio: barra visual, som e corpo, sem número
 - [ ] 5. Lagoa da Revelação e tutorial do afogado sem texto
 - [ ] 6. Lago da vila e Salmoura: palafita, píer, barco, pesca e noite

@@ -57,9 +57,9 @@ if(V8.lagoa2){
     SOL=H.sol;L.fogo=H.fogo;L.pecas=pecas;};
   const _ph=pisoH;pisoH=function(X,Z){const y=tabua(X,Z);return y===null?_ph(X,Z):Math.max(y,groundH(X,Z));};
   const _ta=terrainAt;terrainAt=function(zn,X,Z){if(zn==='vila'&&tabua(X,Z)!==null)return{name:'tábua',speed:1,stam:1,noise:1.25};return _ta(zn,X,Z);};
-  const _co=collide;collide=function(pos,r,zone='vila'){_co(pos,r,zone);if(zone!=='vila')return;let x=pos.z-L.Z,z=L.X-pos.x;if(x<-50||x>102||z<-116||z>49)return;let m=0;
-    /* quem vem nadando bate no píer; quem está em cima anda */{const[l,t]=noPier(x,z),k=PIER.m+r;if(t>1&&t<PIER.c+r&&Math.abs(l)<k){const y=tabua(...L.mapa(x-l*PC,z+l*PS));if(y!==null&&pos.y<y-.55){const d=(l<0?-k:k)-l;x+=PC*d;z-=PS*d;m=1;}}}
-    const y=pos.y-L.Y;for(const o of SOL){const dx=x-o[0],dz=z-o[1];if(o.length===5){const w=o[2]+r;if(dx>w||dx<-w||dz>w||dz<-w||y>o[4]||y+1.7<o[3])continue;const d=hyp(dx,dz);if(d<w&&d>1e-4){x=o[0]+dx/d*w;z=o[1]+dz/d*w;m=1;}continue;}
+  const _co=collide;collide=function(pos,r,zone='vila'){_co(pos,r,zone);if(zone!=='vila')return;let x=pos.z-L.Z,z=L.X-pos.x;if(x<-50||x>102||z<-116||z>49)return;let m=0;const py=pos===player.pos?Math.max(pos.y,P.g.position.y):pos.y;/* a posição do jogador não guarda altura: quem sabe é o corpo */
+    /* quem vem nadando bate no píer; quem está em cima anda */{const[l,t]=noPier(x,z),k=PIER.m+r;if(t>1&&t<PIER.c+r&&Math.abs(l)<k){const y=tabua(...L.mapa(x-l*PC,z+l*PS));if(y!==null&&py<y-.55){const d=(l<0?-k:k)-l;x+=PC*d;z-=PS*d;m=1;}}}
+    const y=py-L.Y;for(const o of SOL){const dx=x-o[0],dz=z-o[1];if(o.length===5){const w=o[2]+r;if(dx>w||dx<-w||dz>w||dz<-w||y>o[4]||y+1.7<o[3])continue;const d=hyp(dx,dz);if(d<w&&d>1e-4){x=o[0]+dx/d*w;z=o[1]+dz/d*w;m=1;}continue;}
       const[,,mx,mz,c,s,y0,y1]=o;if(Math.abs(dx)+Math.abs(dz)>(hyp(mx,mz)+r)*1.5||y>y1||y+1.7<y0)continue;const u=dx*c-dz*s,v=dx*s+dz*c,a=Math.max(-mx,Math.min(mx,u)),b=Math.max(-mz,Math.min(mz,v)),e=u-a,f=v-b,d=hyp(e,f);if(d>=r)continue;let U,W;if(d>1e-4){U=a+e/d*r;W=b+f/d*r;}else if(mx-Math.abs(u)<mz-Math.abs(v)){U=Math.sign(u||1)*(mx+r);W=v;}else{U=u;W=Math.sign(v||1)*(mz+r);}x=o[0]+U*c+W*s;z=o[1]-U*s+W*c;m=1;}
     if(m){pos.x=L.X-z;pos.z=L.Z+x;}};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-L.X,z-L.Z)<220,monta:()=>{comeca();avanca(10);},pronta:()=>feita&&fase>1||!!L.erro});
