@@ -161,7 +161,7 @@ Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata 
 - **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
 - **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
 
-**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h16, versão `a609239` da `main`; saves intactos).
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h45, versão `97e41df` da `main`; saves intactos).
 
 ## Como começar
 
