@@ -20,7 +20,7 @@
     S.v+=(sp-S.v)*e;S.t+=dt;const v=S.v,mv=ss(0.06,0.7,v),run=ss(3.4,5.8,v),sy=Math.sin(o.yaw),cy=Math.cos(o.yaw);
     if(sp>0.15){const lx=(o.vx*cy-o.vz*sy)/sc/sp,lz=(o.vx*sy+o.vz*cy)/sc/sp;S.dx+=(lx-S.dx)*e;S.dz+=(lz-S.dz)*e;}
     let dy=o.yaw-S.yaw;while(dy>Math.PI)dy-=TAU;while(dy<-Math.PI)dy+=TAU;S.yaw=o.yaw;S.turn+=(clamp(dy/Math.max(dt,0.004),-6,6)-S.turn)*(1-Math.exp(-dt*6));
-    const dwarf=m.hips<1,LL=-(m.knee+m.ankle),w=o.weight||0,step=(0.62+0.20*v)*(dwarf?0.66:1)*(1-0.08*w)*(1-0.24*ag),cad=Math.max(v/(2*step),mv*0.25);
+    const dwarf=m.hips<1,LL=-(m.knee+m.ankle),w=o.weight||0,step=(0.62+0.20*v)*(dwarf?0.66:1)*(1-0.08*w)*(1-0.24*ag)*(1-0.20*eu*(1-run)*ss(1.4,3,v))/* andando depressa: passo mais curto e mais vivo, não um afundo */,cad=Math.max(v/(2*step),mv*0.25);
     S.ph=(S.ph+cad*dt)%1;const ph=S.ph,st=mix(mix(0.62,0.38,run),0.68,ag),SL=2*step*st;
     const s1=Math.sin(TAU*ph),c1=Math.cos(TAU*ph),s2=Math.sin(TAU*2*ph),c2=Math.cos(TAU*2*ph);
     /* arrancada, freada e curva: o corpo inclina antes, e devolve depois */

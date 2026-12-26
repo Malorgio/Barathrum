@@ -6150,7 +6150,7 @@ function frame(){
     const md=moveDir();
     player.reloadT=Math.max(0,player.reloadT-dt);
     const terr=terrainAt(player.zone,player.pos.x,player.pos.z);
-    const running=(keys.ShiftLeft||keys.ShiftRight||md.mag>0.92)&&player.st>1&&!player.swimming;
+    const running=(keys.ShiftLeft||keys.ShiftRight||(md.mag>0.92&&Math.hypot(joy.x,joy.y)>0.92))/* tecla anda, Shift corre; analógico no fundo corre */&&player.st>1&&!player.swimming;
     let slopeMul=1;
     if(player.zone==='vila'&&md.mag>0.1){
       const ahead=groundH(player.pos.x+md.x*2,player.pos.z+md.z*2);
