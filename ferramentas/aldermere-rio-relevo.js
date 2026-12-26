@@ -16,8 +16,8 @@
     if(m>0)return a<=0?leito(x,z,a):pat(a);
     const n=nivel(x,z),t=ss(4,64,-m);let c=mix(pat(Math.max(0,a)),g,t);const q=some(x,z);if(q<=0)return c;
     if(a<=0)return mix(c,leito(x,z,a),q);
-    const up=n+.35+a*(.34+.004*a),dn=n+.5-Math.max(0,a-9)*.25;c=mix(c,Math.max(dn,Math.min(up,c)),q);return c;};
-  groundH=h;
+    const up=n+.35+a*(.34+.004*a),dn=n+.5-Math.max(0,a-9)*.25;/* longe da água, e antes da borda da grade, a encosta volta à altura de sempre: sem isso o leito acabava num degrau de 120 m a oeste */c=mix(c,Math.max(dn,Math.min(up,c)),q*(1-ss(45,115,a))*(a<20?1:ss(-418,-376,x)*ss(-258,-226,z)));return c;};
+  groundH=h;V8.rebaixo=(x,z)=>h(x,z)-g0(x,z);
   /* dentro dos muros só batem as coisas da cidade: a encosta das estradas empurrava por cima da mureta do cais */
   {const c=collide;collide=function(pos,r,zone='vila'){if(zone!=='vila'||!V8.planta||!V8.planta.cidade(pos.x,pos.z))return c(pos,r,zone);for(const o of obstacles){if(o.casa)continue;const dx=pos.x-o.x,dz=pos.z-o.z,m=o.r+r,d=hyp(dx,dz);if(d<m&&d>.001){pos.x=o.x+dx/d*m;pos.z=o.z+dz/d*m;}}};}
   const naVia=(()=>{const V=[...PL.CAIS,...PL.RUAS,...PL.ILHA_RUAS],B=V.map(v=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const[x,z]of v.L){a=Math.min(a,x);b=Math.min(b,z);c=Math.max(c,x);d=Math.max(d,z);}return[a-9,b-9,c+9,d+9];}),bo=(Q,x,z)=>{const d=PL.ate([...Q,Q[0]],x,z)[0];return PL.dentro(Q,x,z)?d:-d;};

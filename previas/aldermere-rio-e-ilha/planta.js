@@ -38,7 +38,7 @@ export const RUAS=[
   {n:'Beco do Sineiro',w:3,L:[[-30,15],[8,12]]},{n:'Beco do Couro',w:3,L:[[-200,48],[-190,84],[-176,126]]},{n:'Rua dos Copistas',w:6,L:[[-98,96],[-50,116],[-14,126],[24,130],[90,142],[152,142]]},
   {n:'Beco da Cera',w:3,L:[[-262,46],[-226,72],[-190,84],[-98,96]]}];
 /* cais: a rua corre 13 m para dentro da beira d'água */
-export const CAIS=[{n:'Cais do Norte',w:8,L:curva([[-240,-70],[-206,-46],[-168,-24],[-128,-10],[-92,-20],[-60,-42],[-22,-72],[4,-86],[51,-93],[108,-85],[164,-58],[206,-24],[244,14],[276,40]],6)},
+export const CAIS=[{n:'Cais do Norte',w:8,L:curva([[-240,-81],[-206,-55],[-168,-24],[-128,-10],[-92,-20],[-60,-42],[-22,-72],[4,-86],[51,-93],[108,-85],[164,-58],[206,-24],[244,14],[276,40]],6)},
   {n:'Cais do Sul',w:8,L:curva([[-250,-10],[-214,16],[-176,36],[-132,48],[-84,54],[-50,82],[-14,106],[36,124],[92,135],[148,137],[204,126],[246,106]],6)}];
 /* ================= PONTES: de margem a margem ================= */
 export const PONTES=[{n:'Ponte do Sino',a:[-84,-28],b:[-49,8],w:14,casas:true,arcos:3},{n:'Ponte do Sino, sul',a:[-49,22],b:[-84,52],w:14,casas:true,arcos:3},
@@ -68,6 +68,7 @@ export const lotes=()=>{let s=20261226;const R=()=>{s=(s*1664525+1013904223)>>>0
   for(const v of RUAS.filter(v=>v.w>=9))poe(v.L,v.w,v,[-1,1],'loja');
   poe(CAIS[0].L,8,CAIS[0],[-1],'cais');poe(CAIS[1].L,8,CAIS[1],[1],'cais');for(const v of ILHA)poe(v.L,v.w,v,[-1,1],'ilha');
   for(const v of RUAS.filter(v=>v.w<9))poe(v.L,v.w,v,[-1,1],v.w<4?'beco':'casa');
+  /* a ilha: casas do adro, de costas para o rio e de frente para a igreja */{const p=PRACAS[2];poe([...p.Q,p.Q[0]],0,p,[-1],'ilha');}
   for(const p of PONTES)if(p.casas){const l=hyp(p.b[0]-p.a[0],p.b[1]-p.a[1]),ux=(p.b[0]-p.a[0])/l,uz=(p.b[1]-p.a[1])/l,n=Math.floor((l-4)/5.6);for(const la of[-1,1])for(let i=0;i<n;i++){const m=2+(i+.5)*(l-4)/n,nx=-uz*la,nz=ux*la;if(agua(p.a[0]+ux*m+nx*6.4,p.a[1]+uz*m+nz*6.4)>-1)continue;/* sobre o cais não: ele passa livre pela cabeça da ponte */O.push({x:p.a[0]+ux*m+nx*6.4,z:p.a[1]+uz*m+nz*6.4,w:(l-4)/n,d:4.4,ang:Math.atan2(uz,ux),fx:-nx,fz:-nz,r:4,an:2,via:p.n,tipo:'ponte'});}}
   return O;};
 export const ILHA_RUAS=[{n:'Rua da Ilha, norte',w:6,L:[[-40,8],[-20,0],[4,-22],[17,-32],[60,-36]]},{n:'Rua da Ilha, sul',w:6,L:[[-40,22],[-12,42],[16,56],[44,64]]}];

@@ -9,6 +9,7 @@ if(V8.ALDRIO){
   const o_=[1e9,0,0,0],rio=(x,z)=>{o_[0]=1e9;if(x<b[0]+540||z<b[1]+540||x>b[2]-540||z>b[3]-540)return o_;const e=E.perto(x,z);o_[0]=e[0];o_[3]=e[1];o_[1]=A(e[1]);o_[2]=W(e[1]);return o_;};
   groundH=(x,z)=>{const h=g0(x,z);if(z<322)return h;const o=rio(x,z),d=o[0];if(d>150||o[3]<NASCE-12)return h;const y=o[1],w=o[2],k=ss(NASCE-12,NASCE,o[3]);if(d<w)return mix(h,Math.min(h,y-.5-2.6*(1-(d/w)**3)),k);
     const e=d-w,r=noise(x*.045+4,z*.045)-.5,up=y+.25+.12*Math.min(e,4)+Math.max(0,e-4-r*4)*(.30+.12*r),dn=y+.35-Math.max(0,e-7)*.3;return mix(h,h>up?mix(up,h,ss(95,150,d)):h<dn?mix(dn,h,ss(60,110,d)):h,k);};
+  {const r=V8.rebaixo,h1=groundH;V8.rebaixo=(x,z)=>z<322?r(x,z):h1(x,z)-g0(x,z)+r(x,z);}
   const _t=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&z>322){const o=rio(x,z);if(o[0]<o[2]+1&&o[3]>NASCE-6){const f=o[1]-groundH(x,z);if(f>1.2)return{name:'o rio',speed:.5,stam:1.5,noise:1.1,water:true,deep:true,wet:1};if(f>.12)return{name:'beira do rio',speed:.7,stam:1.25,noise:1.1,wet:1,vadeia:true};}}return _t(zn,x,z);};
   {const l=I.livre,q=I.bosque,p=I.pele,c=I.cinza,s=V8.semCapim,d=I.chaoDe,em=(x,z,f)=>{if(z<322)return false;const o=rio(x,z);return o[0]<o[2]+f&&o[3]>NASCE-12;};
    I.livre=(x,z)=>!em(x,z,3)&&l(x,z);I.bosque=(x,z)=>em(x,z,5)?0:q(x,z);V8.semCapim=(x,z)=>em(x,z,1.5)||!!(s&&s(x,z));
