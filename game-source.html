@@ -6295,7 +6295,7 @@ function frame(){
      nv=P.nadoV=(P.nadoV||0)+(Math.min(1,Math.hypot(player.vel.x,player.vel.z)/.9)-(P.nadoV||0))*Math.min(1,dt*2.5),
      
      mar=player.zone==='vila'&&window.__v8&&window.__v8.nadoY?window.__v8.nadoY(player.pos.x,player.pos.z,nv):null, /* no mar o corpo sobe e desce com a onda (84f) */
-     swimY=player.zone!=='vila'?fy:mar!==null?fy+(mar-fy)*nd:nd>.01?fy+(groundH(POND.x,POND.z)-0.28-fy)*nd:fy;
+     swimY=player.zone!=='vila'?fy:mar!==null?fy+(mar-fy)*nd:nd>.01&&(Math.hypot(player.pos.x-POND.x,player.pos.z-POND.z)<POND.r+4||Math.abs(player.pos.z-122)<12&&player.pos.x>-54&&player.pos.x<172)/* o nível do lago da vila só vale nele e no rio: na lagoa, 21 m acima, o corpo sumia */?fy+(groundH(POND.x,POND.z)-0.28-fy)*nd:fy;
    P.g.position.set(player.pos.x,swimY+((window.__v8&&window.__v8.pulo)||0)+(player.rollT>0?0.25:0)+
      (player.swimming?Math.sin(t*2.4)*0.07:0),player.pos.z);}
   P.g.rotation.y=player.yaw;
