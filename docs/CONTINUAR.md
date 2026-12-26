@@ -81,7 +81,7 @@ Ordem de agora, palavras dele: "continue com a criaçao de inimigos e graficos e
 
 ### D. Sandbox e sistemas
 - [ ] Varrer o que sobrou de missão: objetivo, marcador, distância, diário de tarefa
-- [ ] Lume como moeda única: preços, falas, saque e cartaz trocados em 25/12 (`ferramentas/foto/nuvem/lume.json`); ficam só os itens de coleção de prata. Falta o teste do save
+- [x] Lume como moeda única (25/12): conta, preços, falas, saque e cartaz; save novo e antigo voltam certos (`ferramentas/foto/nuvem/lume.json`). Ficam só os itens de coleção de prata
 - [ ] Começo do afogado: Vale Afogado e Lago da Revelação. É o único tutorial
 - [ ] Natação, mergulho e fôlego
 - [ ] Sons gravados, com o sim dele
