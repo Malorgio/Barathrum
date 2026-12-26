@@ -13,7 +13,7 @@ const ate=(L,x,z)=>{let m=1e9,an=0,on=0,la=1;for(let i=0;i<L.length-1;i++){const
 const dentro=(Q,x,z)=>{let c=false;for(let i=0,j=Q.length-1;i<Q.length;j=i++){const a=Q[i],b=Q[j];if(a[1]>z!==b[1]>z&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
 /* ================= RIO: nasce na serra a leste, abre em dois na ilha, sai a oeste e desce a Salmoura ================= */
 const RIO={
-  leste:{w:20,L:curva([[470,232],[410,190],[352,140],[306,92],[262,64],[226,36]])},
+  leste:{w:20,L:curva([[478,-22],[420,2],[366,34],[322,60],[289,68],[262,64],[226,36]])},
   norte:{w:15,L:curva([[262,64],[226,36],[190,2],[150,-33],[102,-56],[51,-64],[4,-56],[-36,-34],[-66,-6],[-100,14],[-128,20]])},
   sul:{w:15,L:curva([[262,64],[232,84],[194,99],[143,109],[92,106],[41,95],[-7,77],[-40,57],[-68,36],[-100,24],[-128,20]])},
   oeste:{w:21,L:curva([[-100,18],[-128,20],[-177,4],[-228,-32],[-268,-72],[-312,-84],[-348,-50],[-356,20],[-344,100],[-318,180],[-290,262],[-262,350]])}};
@@ -88,7 +88,7 @@ return{COTA,RUA,curva,ate,dentro,RIO,agua,TORRES,VAOS_DE_AGUA,PORTOES,noMuro,doM
   const muro=(x,z)=>{if(x<-420||x>420||z<-300||z>300)return-1e3;const d=PL.doMuro(x,z);return PL.noMuro(x,z)?d:-d;};
   const LIV=[[7.4,0],[7.8,14],[9.2,60],[11.5,130]],pat=a=>{for(let i=0;i<3;i++)if(a<LIV[i+1][1])return mix(LIV[i][0],LIV[i+1][0],(a-LIV[i][1])/(LIV[i+1][1]-LIV[i][1]));return 11.5;};
   /* a leste o rio vem da serra em corredeira; dentro dos muros e a oeste a água é parada */
-  const nivel=(x,z)=>4+Math.max(0,x-268)*.075,leito=(x,z,a)=>nivel(x,z)-.5-2.6*ss(0,-7,a);
+  const nivel=(x,z)=>4+Math.max(0,x-296)*.19,leito=(x,z,a)=>nivel(x,z)-.5-2.6*ss(0,-7,a);
   const dentro=(x,z)=>x>X0&&x<X0+(NX-1)*ST&&z>Z0&&z<Z0+(NZ-1)*ST;
   const some=(x,z)=>ss(362,330,z)*ss(498,470,x);/* onde o leito desenhado acaba */
   const h=(x,z)=>{const g=g0(x,z);if(!dentro(x,z))return g;const m=muro(x,z),a=agua(x,z);
@@ -123,7 +123,7 @@ return{COTA,RUA,curva,ate,dentro,RIO,agua,TORRES,VAOS_DE_AGUA,PORTOES,noMuro,doM
      let y=-9;for(const u of[-.5,0,.5])for(const v of[-.5,0,.5])y=Math.max(y,h(b.x-b.fz*u*b.w+b.fx*v*b.d,b.z+b.fx*u*b.w+b.fz*v*b.d));b.FL=y+.12;Object.assign(c,{x:b.x,z:b.z,ry:Math.atan2(b.fx,b.fz),w:b.w-.3,d:b.d-.3,h:Math.min(c.h,2.85),FLn:b.FL,movida:[an.x,an.z]});}}
   /* o castelo em ruínas e o Círculo Ancestral ficavam onde agora há rua: vão inteiros para fora dos muros. [x, z, raio, dx, dz] */
   const BLOCO=PL.BLOCO=[[135,-97,36,95,-118],[92,30,21,-88,-300]];
-  const FIXO=[[9.5,8,-139,-40.4],[30,37,-206,-30],[12,120,-206,-30]];
+  const FIXO=[/* a horta velha virou rua: a colheita vai para a horta do norte */[-26,6,-176,-88],[-20,16,-165,-95],[-30,20,-154,-103],[18,12,-160,-84],[26,20,-148,-92],[16,22,-138,-101],[-23,11,-152,-88],[9.5,8,-139,-40.4],[30,37,-206,-30],[12,120,-206,-30]];
   const seco=p=>{let[x,z]=p;if(!cidade(x,z))return p;for(let i=0;i<40&&agua(x,z)<2;i++){const e=1,a=agua(x+e,z)-agua(x-e,z),b=agua(x,z+e)-agua(x,z-e),l=hyp(a,b)||1;x+=a/l*.6;z+=b/l*.6;}return[x,z];};
   const muda=V8.muda=(x,z)=>seco(muda0(x,z)),muda0=(x,z)=>{for(const f of FIXO)if(hyp(x-f[0],z-f[1])<1.2)return[f[2],f[3]];for(const b of BLOCO)if(hyp(x-b[0],z-b[1])<b[2])return[x+b[3],z+b[4]];if(!velho(x,z))return[x,z];let b=null,bd=7.5;for(const v of VC){const d=hyp(v[0].x-x,v[0].z-z);if(d<bd){bd=d;b=v;}}
     if(b){const[a,c]=b,co=Math.cos(a.ry),si=Math.sin(a.ry),dx=x-a.x,dz=z-a.z;let u=dx*co-dz*si,v=dx*si+dz*co;u=clamp(u*c.w/a.w,-c.w/2,c.w/2);if(v>a.d/2-.4)v+=(c.d-a.d)/2;else if(Math.abs(v)>a.d/2||Math.abs(dx*co-dz*si)>a.w/2)v=c.d/2+1.4;/* atrás e ao lado agora é parede do vizinho: fica à porta */const C=Math.cos(c.ry),Q=Math.sin(c.ry);return[c.x+u*C+v*Q,c.z-u*Q+v*C];}
