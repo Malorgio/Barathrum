@@ -79,8 +79,8 @@ diz('cumes '+TR.filter(t=>t.pico).map(t=>{const a=t.P[t.P.length-1];return t.n+'
 diz('trilhas '+TR.map(t=>t.n+' '+t.P.length*4+' m, rampa '+Math.max(...t.P.slice(1).map((a,i)=>Math.abs(a[2]-t.P[i][2])/4)).toFixed(2)).join(' | '));
 /* junções: a cota de quem chega é a de quem já estava */
 TR.forEach((t,q)=>{for(const e of[0,t.P.length-1]){let m=12,y=null;for(let r=0;r<q;r++)for(const a of TR[r].P){const d=hyp(a[0]-t.P[e][0],a[1]-t.P[e][1]);if(d<m){m=d;y=a[2];}}if(y!==null){const dy=y-t.P[e][2],K=Math.min(30,t.P.length-1);for(let i=0;i<=K;i++){const a=t.P[e?e-i:i];a[2]+=dy*(1-i/K);}}}});
-/* fim da subida: o último passo não pode ser degrau. Os 4,5 m finais já são o terreiro, e a ladeira se acerta dali para baixo */
-for(const t of TR)if(t.pico){const P=t.P;let n=P.length;if(hyp(P[n-1][0]-P[n-2][0],P[n-1][1]-P[n-2][1])<2.6){P.splice(n-2,1);n--;}const e=P[n-1];for(let i=n-2;i>=0;i--){const a=P[i],b=P[i+1],l=hyp(a[0]-b[0],a[1]-b[1])*.78;a[2]=hyp(a[0]-e[0],a[1]-e[1])<4.5?e[2]:clamp(a[2],b[2]-l,b[2]+l);}}
+/* fim da subida: o último passo não pode ser degrau. O terreiro é plano (o jogo o alisa até r+4), e a ladeira se acerta dali para baixo */
+for(const t of TR)if(t.pico){const P=t.P;let n=P.length;if(hyp(P[n-1][0]-P[n-2][0],P[n-1][1]-P[n-2][1])<2.6){P.splice(n-2,1);n--;}const e=P[n-1],L=LUGARES.find(l=>l.ponta&&hyp(l.x-e[0],l.z-e[1])<3),F=(L?L.r:5)+3.6;for(let i=n-2;i>=0;i--){const a=P[i],b=P[i+1],l=hyp(a[0]-b[0],a[1]-b[1])*.78;a[2]=hyp(a[0]-e[0],a[1]-e[1])<F?e[2]:clamp(a[2],b[2]-l,b[2]+l);}}
 /* o alto é o alto: nada em volta passa da cota aonde a trilha chega, senão o fim da subida vira pé de outro paredão */
 for(const t of TR)if(t.pico){const[x0,z0,y0]=t.P[t.P.length-1],R=130;for(let j=Math.round((z0-R-Z0)/ST);j<=(z0+R-Z0)/ST;j++)for(let i=Math.round((x0-R-X0)/ST);i<=(x0+R-X0)/ST;i++){if(i<1||j<1||i>NX-2||j>NZ-2)continue;const k=j*NX+i,d=hyp(PX(i)-x0,Z0+j*ST-z0);if(d<R){const c=y0+.4-ss(12,45,d)*3+Math.max(0,d-70)*1.1;if(H[k]>c)H[k]=c-(H[k]-c)*.06;}}}
 /* o corte grosso da trilha já entra na grade; o leito fino é do jogo */

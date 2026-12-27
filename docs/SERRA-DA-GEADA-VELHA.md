@@ -44,10 +44,13 @@ Para reesculpir, da raiz do repositório: `jsc ferramentas/frio/desenho.js ferra
 
 ## Provas
 
-@PROVAS@
+- **Trilhas inteiras:** as 43, de metro em metro, 31.940 pontos contra a colisão do jogo. Ninguém é empurrado para fora do caminho.
+- **A pé:** a personagem subiu e desceu o trecho mais íngreme de cada uma das 43. Passou em todas.
+- **Geleira:** 294 investidas contra a parede, dos dois lados, ao longo do túnel. Nenhuma atravessou.
+- **Degrau que resta:** um, de 1,3 m, no gelo do Desfiladeiro (-827; -2499), que é uma queda d'água congelada.
 
 - Gruta: em 64 posições de câmera ao longo do túnel, nenhuma saiu para dentro do gelo.
-- Gelo fino: @GELO@
+- Gelo fino: cedeu depois do aviso, molhou, esfriou e tirou 6 de vida; a personagem saiu do buraco andando.
 - Noite, névoa e céu limpo fotografados. Nenhum erro no console.
 
 ## Quadro
