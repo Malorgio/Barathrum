@@ -32,8 +32,8 @@
     const dentro=(x,z,m=0)=>{const[u,v]=local(x,z);return Math.abs(u)<s.w/2-.12+m&&Math.abs(v)<s.d/2-.12+m;},G=[];let porta=null,trava=null;
     if(s.casa){porta=new THREE.Mesh(folhaG,madF);const[x,z]=mundo(s.px,s.d/2);porta.position.set(x,FL+1.13,z);porta.rotation.y=s.ry;porta.castShadow=true;porta.userData.keep=true;for(const y of[-.7,.7]){const f=new THREE.Mesh(new THREE.BoxGeometry(.9,.06,.02),ferF);f.position.set(0,y,.04);porta.add(f);}porta.visible=false;scene.add(porta);G.push(porta);
       trava={id:'tranca',u:1e5,v:1e5,ry:s.ry,w:s.pw+.1,d:.12,r:1.4,y0:s.y-.2,y1:s.y+2.3,U:x-OX,V:z-OZ};S.blocos.push(trava);
-      const[a,b]=mundo(s.px,s.d/2-.7);addInteract('vila',a,b,1.1,'Destrancar e sair',()=>{const[x,z]=mundo(s.px,s.d/2+1);player.pos.set(x,0,z);player.pos.sal=null;V8.som&&V8.som('tabua',x,z,{v:.4,rate:.7,ref:4,legenda:'a tranca corre'});},{cond:()=>!info.aberta});}
-    const info={s,c,G,porta,trava,dentro,local,mundo,W:s.w,D:s.d,H:s.teto,FL,aberta:true,vis:false};INFO.push(info);c.dentroInfo=info;
+      const[a,b]=mundo(s.px,s.d/2-.7);addInteract('vila',a,b,1.1,'Sair',()=>V8.porta.sai('sal'+s.id),{cond:()=>dentro(player.pos.x,player.pos.z,.2)});}
+    const info={s,c,G,porta,trava,dentro,local,mundo,W:s.w,D:s.d,H:s.teto,FL,aberta:false,vis:false};INFO.push(info);c.dentroInfo=info;
     for(const[t,onde,r,l,f]of LER)if(t===c.tipo){const[a,b]=mundo(...onde(s));addInteract('vila',a,b,r,l,()=>f(c));}}
   S.casasDentro=INFO;
   /* casas de quem não atende: só a porta */
@@ -42,7 +42,7 @@
   const DONO={barcos:['belmiro',-1.0,1.05,Math.PI],credora:['leocadia',-.6,-.2,0],fumo:['severo',-1.2,.6,0],velas:['ifigenia',-1.0,1.75,Math.PI],caldo:['domitila',1.0,.35,-Math.PI/2],rede:['rosalva',1.35,.4,-Math.PI/2],mastro:['perpetua',-.6,.05,0]};
   const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);const p=player.pos,on=player.zone==='vila';let perto=null;
     for(const q of INFO){const d=on?hyp(p.x-OX-q.s.u,p.z-OZ-q.s.v):1e9;q.vis=d<16;const ali=q.vis&&q.dentro(p.x,p.z,.3);if(q.vis&&(!perto||ali))perto=q;
-      if(q.porta){q.aberta=!V8.trancada();q.porta.visible=!q.aberta&&d<90;q.trava.u=q.aberta?1e5:q.trava.U;q.trava.v=q.aberta?1e5:q.trava.V;}if(!q.vis)continue;
+      if(q.porta){/* a folha não abre mais: entra-se pela tela de carga (89zzb) */q.porta.visible=d<260;q.trava.u=q.trava.U;q.trava.v=q.trava.V;}if(!q.vis)continue;
       const D=DONO[q.c.tipo],v_=D&&V8.corpoDe[D[0]],po=S.portas&&S.portas[S.casas.indexOf(q.c)];
       if(v_&&!v_.dead){const em=ali&&v_.dentro&&po&&po.c.gente.includes(v_);if(em&&!v_.emCasa){const[x,z]=q.mundo(D[1],D[2]);v_.emCasa=[x,q.FL+.02,z,q.s.ry+D[3]];v_.pos.x=x;v_.pos.z=z;}else if(!em&&v_.emCasa){v_.emCasa=null;v_.pos.x=po.x;v_.pos.z=po.z;}}}
     const no=perto&&perto.dentro(p.x,p.z,.3),l=perto&&S.lampadas&&S.lampadas.filter(l=>l[4]===perto.s.id).sort((a,b)=>b[3]/(4+hyp(b[0]+OX-p.x,b[2]+OZ-p.z))-a[3]/(4+hyp(a[0]+OX-p.x,a[2]+OZ-p.z)))[0];

@@ -56,7 +56,7 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 
 - [x] **Escala dos inimigos**: feita e na `main` (`540da25`, 25/12). Régua única de 1,15; Gundar só medido (6,47 m).
 - [ ] **EM ANDAMENTO no branch `itens/tabela`, fora da `main` até passar no teste (26/12, noite).** Três ordens de Felipe:
-  1. **Portas não abrem mais no mundo:** `E`, tela de carregamento, e o interior só existe depois de entrar. A Vila do Nevoeiro e os lares de Aurelia já são assim. Faltam Salmoura (`88e`), Hrafnvik (`88v2`), Ferrugal, Derradeira e Ukhumar (`88s`) e a vila antiga (`88f`). **Nada disso começou.**
+  1. **Portas não abrem mais no mundo (escrito em `89zzb-portas.js`, roteiro `nuvem/portas.json`):** `E`, tela de carregamento, e o interior só existe depois de entrar. A Vila do Nevoeiro e os lares de Aurelia já são assim. Faltam Salmoura (`88e`), Hrafnvik (`88v2`), Ferrugal, Derradeira e Ukhumar (`88s`). A vila antiga (`88f`) fica de fora: a Aldermere nova a substitui.
   2. **Salmoura sem capim:** o junco (até 110 m, folha da grossura de um fio) sai no carregamento, em `88c-salmoura.js`; `?junco` traz de volta para comparar.
   3. **Atmosfera no lugar dele:** a névoa baixa assenta na água do lago, com bolsões nos canais (`12-ar.js`, `89zya-ar-cidades.js`). Falta conferir em foto.
   - Medido no M1, ligando e desligando na mesma partida (`ferramentas/foto/fps/par-*.json`): o limite é a placa, não o processador (11 a 14 ms). A cidade custa 38 ms em Salmoura e 21 em Hrafnvik. O passe de profundidade fica: sem ele, 43 e 17 ms a mais. Tocha apagada custava de 3 a 4 ms (`86-fogo.js`). O ruído em tabela única em Salmoura **não mudou o FPS** (22 e 21 andando). Medir sempre em par: a placa muda de ritmo sozinha e deu 12 ms de ganho falso.

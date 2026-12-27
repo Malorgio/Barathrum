@@ -31,12 +31,12 @@
         const f=new THREE.Mesh(new THREE.BoxGeometry(2*pg-.04,2.05,.06),woodD);f.position.set(pg,1.03,0);porta.add(f);
         for(const y of[.45,1.65]){const m=new THREE.Mesh(new THREE.BoxGeometry(2*pg-.2,.06,.02),ferroM);m.position.set(pg,y,-.04);porta.add(m);}
         porta.traverse(m=>{m.userData.keep=true;m.castShadow=true;});scene.add(porta);}
-      const q={c,fl,cx,cz,fx,fz,rx,rz,ry,fh,sh,y0,col,R2:(fh+sh+1)**2,W,gente:[],pg,bw,porta,an:0,aberta:true,
+      const q={c,fl,cx,cz,fx,fz,rx,rz,ry,fh,sh,y0,col,R2:(fh+sh+1)**2,W,gente:[],pg,bw,porta,an:0,aberta:false,
         lugar:MB?MB.lugar:[[ma,mb+.72,Math.PI],[ca+.15,cb+1.35,Math.PI/2],[ba-.3,bb+.95,Math.PI*.75]]};
       for(const v of villagers)if(v[fl]&&v.home&&hyp(v.home.x-c.porta.x,v.home.z-c.porta.z)<.5)q.gente.push(v);
       Q.push(q);
       /* de dentro, à noite: destranca e sai */
-      {const[a,b]=W(0,fh-.55),poe=()=>addInteract('vila',a,b,1.1,'Destrancar e sair',()=>{const[x,z]=W(0,bw+1.3);player.pos.set(x,pisoH(x,z),z);V8.som&&V8.som('tabua',x,z,{v:.4,rate:.7,ref:4,legenda:'a tranca corre'});},{cond:()=>aqui===q&&!q.aberta});/* Ukhumar entra no fim da lista: o save conta os objetos pela ordem */if(fl==='ukh')queueMicrotask(poe);else poe();}}
+      {const[a,b]=W(0,fh-.55),poe=()=>addInteract('vila',a,b,1.1,'Sair',()=>V8.porta.sai(q),{cond:()=>aqui===q});/* Ukhumar entra no fim da lista: o save conta os objetos pela ordem */if(fl==='ukh')queueMicrotask(poe);else poe();}}
     for(const[k,m]of[['m',wood],['d',woodD],['p',pano],['b',barroM]])if(L[k].length)V8.junta(L[k],m,'cidadesDentro');}
   /* os móveis seguram o passo (no referencial da casa: a para a direita, b para a porta) */
   const dentro=(q,x,z,f=0)=>{const dx=x-q.cx,dz=z-q.cz,a=dx*q.rx+dz*q.rz,b=dx*q.fx+dz*q.fz;return Math.abs(a)<q.sh-f&&Math.abs(b)<q.fh-f;};
@@ -53,7 +53,7 @@
   const sai=(q,v)=>{v.emCasa=null;if(v.dentro){v.pos.x=q.c.porta.x;v.pos.z=q.c.porta.z;v.g.visible=false;}};
   const _uv=updateVillagers;updateVillagers=function(dt){_uv(dt);const p=player.pos,ab=diaPorta();
     /* a porta: abre de dia, fecha e tranca no sino da noite; longe, só acompanha */
-    for(const q of Q){q.aberta=ab;const alvo=ab?1.45:0,dx=p.x-q.cx,dz=p.z-q.cz;q.an=dx*dx+dz*dz<1600?q.an+(alvo-q.an)*Math.min(1,dt*3):alvo;q.porta.rotation.y=q.ry+q.an;}
+    for(const q of Q){q.aberta=false;const alvo=0/* a folha não abre mais: entra-se pela tela de carga (89zzb) */,dx=p.x-q.cx,dz=p.z-q.cz;q.an=dx*dx+dz*dz<1600?q.an+(alvo-q.an)*Math.min(1,dt*3):alvo;q.porta.rotation.y=q.ry+q.an;}
     let d=null;if(player.zone==='vila')for(const q of Q){const dx=p.x-q.cx,dz=p.z-q.cz;if(dx*dx+dz*dz<q.R2&&dentro(q,p.x,p.z,-.1)){d=q;break;}}
     if(aqui&&aqui!==d)for(const v of aqui.gente)if(v.emCasa)sai(aqui,v);
     aqui=d;if(!d)return;let k=0;

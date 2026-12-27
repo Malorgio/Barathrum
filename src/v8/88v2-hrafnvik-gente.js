@@ -75,8 +75,8 @@
   const PO=M.CASAS.map((c,i)=>{const w=c.wz(c.porta),[hx,hz]=M.de(c,c.porta-c.lp/2,w+.12),[X,Z]=M.de(c,c.porta,w),[x,z]=mundo(X,Z);return{c,i,w,hx,hz,X,Z,x,z,ab:1,vai:1,seg:0,mao:null,base:1,pas:1,im:1};});S.portas=PO;
   const vao=(h,pos)=>{const[X,Z]=local(pos.x,pos.z);if(Math.abs(X-h.X)+Math.abs(Z-h.Z)>7)return false;const[x,z]=M.para(h.c,X,Z);return x>h.c.porta-h.c.lp/2-.35&&x<h.c.porta+h.c.lp/2+.5&&z>h.w-h.c.lp-.4&&z<h.w+.7;};
   const range=h=>V8.som('tabua',h.x,h.z,{v:.5,rate:.55,ref:4,max:40,legenda:'uma porta range'});
-  for(const h of PO){const usa=v=>()=>{h.mao=v;},ve=v=>()=>S.grupo.visible&&!!S.solido&&h.vai===v;addInteract('vila',h.x,h.z,1.9,'Abrir a porta',usa(1),{cond:ve(0)});addInteract('vila',h.x,h.z,1.9,'Fechar a porta',usa(0),{cond:ve(1)});}
-  const portas=dt=>{const hr=dayCycle.hour;for(const h of PO){const k=h.i*7%15,base=hr>=20+k*.02||hr<5.4||tb>26+k*.3?0:1,dp=hyp(player.pos.x-h.x,player.pos.z-h.z);if(base!==h.base){h.base=base;h.mao=null;}
+  for(const h of PO){const usa=v=>()=>{h.mao=v;},ve=v=>()=>S.grupo.visible&&!!S.solido&&h.vai===v;/* entra-se pela tela de carga (89zzb) */}
+  const portas=dt=>{const hr=dayCycle.hour;for(const h of PO){const k=h.i*7%15,base=0/* fechada sempre; só o morador que passa a abre */,dp=hyp(player.pos.x-h.x,player.pos.z-h.z);if(base!==h.base){h.base=base;h.mao=null;}
       h.seg-=dt;for(const v of O)if(!v.dentro&&!v.gelo&&!v.dead&&v.rt&&hyp(v.pos.x-h.x,v.pos.z-h.z)<h.c.lp/2+2)h.seg=.7;
       if(h.mao===1&&!base&&dp>4.5)h.mao=null;const vai=h.seg>0?1:h.mao??base;if(vai!==h.vai){h.vai=vai;if(dp<40)range(h);}
       if(h.ab!==vai){if(dp>90)h.ab=vai;else if(vai||!(vao(h,player.pos)||O.some(v=>!v.dentro&&!v.gelo&&vao(h,v.pos))))h.ab=clamp(h.ab+(vai?dt:-dt)*1.1,0,1);}

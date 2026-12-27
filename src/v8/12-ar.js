@@ -79,7 +79,7 @@
     /* três cidades que respiravam o ar da terra em volta (26/12). O centro entra em 89zya */
     ferrugal: {nome:'Ferrugal',conta:'O vale já foi verde. A fuligem lembra.',x:0,z:0,r:1,c:[0xa39384,0xae6a42,0x2c2424],k:.64,d:1.0,h:.0045,q:.16,sol:.94,ceu:.96,exp:1.02,p:['cinza',.55],abafa:.1,eco:.34},
     hrafnvik: {nome:'Hrafnvik',conta:'O paredão guarda o frio e devolve a voz.',x:0,z:0,r:1,c:[0x9db0bf,0x9d929c,0x24344a],k:.62,d:.9,h:.0060,q:.17,sol:.92,ceu:1.04,exp:.96,p:['neve',.22],abafa:.1,eco:.5,frio:.3},
-    salmoura: {nome:'Salmoura',conta:'O sal entra na roupa, na madeira e na conversa.',x:0,z:0,r:1,c:[0xb4bfbd,0xc08a62,0x22303c],k:.66,d:1.0,h:.0300,q:.55,sol:1.06,ceu:1.06,exp:1.03,p:['vapor',.45],abafa:.05,eco:.14},
+    salmoura: {nome:'Salmoura',conta:'O sal entra na roupa, na madeira e na conversa.',x:0,z:0,r:1,c:[0xb4bfbd,0xc08a62,0x22303c],k:.66,d:1.0,h:.1100,q:.50,sol:1.06,ceu:1.06,exp:1.03,p:['vapor',.45],abafa:.05,eco:.14},
     /* as terras da ilha (26/12): cada uma com o seu ar. O peso vem do relevo, não de um círculo */
     gelo:     {nome:'Terra do gelo',conta:'O frio não odeia ninguém. Só espera.',x:0,z:0,r:1,c:[0x9fbad2,0xa89aa4,0x24364c],k:.66,d:1.1,h:.005,q:.20,sol:.92,ceu:1.02,exp:.86,p:['neve',.30],abafa:.1,eco:.2,terra:1},
     areia:    {nome:'Terra seca',conta:'O vento guarda o que a água largou.',x:0,z:0,r:1,c:[0xd2ae7c,0xc97f48,0x302b30],k:.66,d:1,h:.003,q:.20,sol:1.10,ceu:1,exp:1.02,p:['po',.8],abafa:0,eco:.10,terra:1},
@@ -146,7 +146,7 @@
     const ks=V8.salmoura?Math.min(1,(W.salmoura||0)/4):0,yl=ks>0?mix(fy,Math.min(fy,V8.salmoura.P.AGUA),ks):fy;
     /* névoa baixa: mais clara que o ar de dia, lua nela à noite */
     x2.copy(L.fog).multiplyScalar(mix(1.22,1.06,noite)).lerp(x1,.3);
-    Object.assign(a.uNa.value,{x:Math.min(B.h*g*mix(.34,1,fecha),mix(.0032+.006*manha+.003*tarde+ks*(.0085+.009*manha+.007*tarde+.004*noite),1,fecha))*(1-.7*ku)*(1-.6*kf)*(1-.95*nav),y:B.q,z:yl+.2+.25*ks});a.uNl.value.x=yl;a.uNl.value.y=mix(.85,.5,Math.min(1,w.fog*30));
+    Object.assign(a.uNa.value,{x:Math.min(B.h*g*mix(.34,mix(1,.5,ks),fecha),mix(.0032+.006*manha+.003*tarde+ks*(.030+.026*manha+.018*tarde+.012*noite),1,fecha))*(1-.7*ku)*(1-.6*kf)*(1-.95*nav),y:B.q,z:yl+.2+.25*ks});a.uNl.value.x=yl;a.uNl.value.y=mix(.85,.5,Math.min(1,w.fog*30));
     Object.assign(a.uNb.value,{x:x2.r,y:x2.g,z:x2.b,w:ss(60,34,Math.hypot(player.pos.x,player.pos.z+2))*(.10+.85*noite+.45*manha+.5*tarde+w.fog*34)*rec*estN});
     const sd=dayCycle.sunElev>-.04?dayCycle.sunDir:dayCycle.moonDir,si=(dayCycle.sunElev>-.04?.16:.018)*(1-ss(.35,1,V8.cover))*B.sol;Object.assign(a.uNc.value,{x:40,y:sd.x,z:sd.y,w:sd.z});a.uNs.value.x=L.dir.r*si;a.uNs.value.y=L.dir.g*si;a.uNs.value.z=L.dir.b*si;/* tempo limpo nunca cobre o morro inteiro: o véu para em pouco mais da metade, e só o clima (ou a manhã) fecha */a.uNs.value.w=Math.min(.985,mix(.52+.24*manha+.10*tarde,1,Math.max(fecha,cidade*.6)));
     /* a cor da poeira: o ar do lugar com o sol dentro; vale 1 de luz, para tingir sem clarear nem escurecer */{const G=a.uNg.value;if(V8.arNovo){const f=L.fog,q=L.dir,lf=Math.max(.01,V8.lum(f)),lq=Math.max(.01,V8.lum(q)),m=.34*(1-noite)*(1-.75*Math.min(1,W.gelo||0));/* no gelo a sombra é azul e o sol não esquenta */G.x=f.r/lf*(1-m)+q.r/lq*m;G.y=f.g/lf*(1-m)+q.g/lq*m;G.z=f.b/lf*(1-m)+q.b/lq*m;G.w=(.50+.10*cre-.20*noite)*(1-.5*nav);}else G.w=0;}
