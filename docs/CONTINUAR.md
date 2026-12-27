@@ -18,7 +18,7 @@ Atualizado em 26/12/2026, noite. Leia este arquivo primeiro. **Todas as fases qu
 
 ### Continue nesta ordem
 
-1. **Bichos fora dos muros.** Mudança escrita e montada, ainda sem prova no jogo em 26/12, 22h35. Confira com `V8.tocas` e veja se algum bicho aparece com `V8.planta.sdMuro(x,z)` > 0.
+1. **Bichos fora dos muros.** Mudança escrita e montada, ainda sem prova no jogo em 26/12, 22h35. Confira com `V8.bandosFora` e veja se algum bicho aparece com `V8.planta.sdMuro(x,z)` > 0.
 2. **App instalado.** Felipe mandou atualizar em 26/12, sem esperar a medida de fluidez. Em 26/12, 22h35, o app ainda tinha a `main` `4a89da38`, sem a cidade nova, porque o Barathrum estava aberto. Trocar só com ele fechado: guardar cópia do app e dos saves, copiar `mac/app/index.html`, `main.js` e `dados/` para `Contents/Resources/app/app/`, assinar e verificar com `codesign`.
 3. **FPS com o Mac na tomada**, na rua, na ilha, na Praça da Feira e na vista do alto, contra `?aldermere=torres`, na mesma hora. A última medida válida é de antes do corte das sombras e mostra picos de 35 ms na rua e 36 na praça, para um teto de 33. A medida de 17 ms foi na bateria e não vale.
 4. **Portas com tela de carga e Salmoura sem junco** estão em `itens/tabela`, em teste, com a conversa principal. Quem publicar depois junta a `main` do outro, refaz o build e só então instala.

@@ -70698,7 +70698,7 @@ const V8dom=[];
   const GR=[['cervoN','cervo',-24,66,3],['cervoS','cervo',10,96,2],['cervoO','cervo',-96,50,3],['cervoL','cervo',88,12,2],['coeN','coelho',-16,76,2],['coeE','coelho',36,72,2],['coeO','coelho',-80,-22,2],['coeS','coelho',58,-52,2]/* fora de Aldermere: nasciam nas ruas e na catedral */,
     ['javL','javali',92,-14,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,2],['matC','lobo',-40,86,1],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
   /* na cidade do rio os muros são mais largos: cada bando vai na mesma direção até ficar fora deles, em terra firme */
-  if(V8.ALDRIO){const P=V8.planta;for(const g of GR){let x=g[2],z=g[3];const l=Math.hypot(x,z)||1,a=x/l,b=z/l;for(let i=0;i<200&&(P.sdMuro(x,z)>-55||P.sdAgua(x,z)<12);i++){x+=a*4;z+=b*4;}g[2]=Math.round(x);g[3]=Math.round(z);}V8.tocas=GR.map(g=>[g[0],g[2],g[3]]);}
+  if(V8.ALDRIO){const P=V8.planta;for(const g of GR){let x=g[2],z=g[3];const l=Math.hypot(x,z)||1,a=x/l,b=z/l;for(let i=0;i<200&&(P.sdMuro(x,z)>-55||P.sdAgua(x,z)<12);i++){x+=a*4;z+=b*4;}g[2]=Math.round(x);g[3]=Math.round(z);}V8.bandosFora=GR.map(g=>[g[0],g[2],g[3]]);}
   for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};
   /* as terras novas acrescentam grupos depois (89zg) */V8.novoGrupo=(id,k,x,z,n)=>{GR.push([id,k,x,z,n]);eco.g[id]={v:n,max:n,ult:0};};V8.gruposBicho=GR;
   Object.assign(ANIMAL_CONF,{urso:{name:'Urso pardo',hp:430,dmg:30,speed:3,aggro:10,souls:0,prey:false}});for(const k in ANIMAL_CONF)ANIMAL_CONF[k].souls=0;
