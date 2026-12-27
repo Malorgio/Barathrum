@@ -9,7 +9,7 @@ if(V8.submerso&&V8.submerso.F){
   const poe=S.poe=(m,pai=raiz,sombra=true)=>{m.castShadow=sombra;m.receiveShadow=true;m.userData.keep=true;pai.add(m);const g=m.geometry;if(m.isInstancedMesh)m.computeBoundingSphere();else if(!g.boundingSphere)g.computeBoundingSphere();const c=(m.isInstancedMesh?m.boundingSphere:g.boundingSphere),p=c.center.clone();m.updateMatrix();p.applyMatrix4(m.matrix);if(pai!==raiz){pai.updateMatrix();p.applyMatrix4(pai.matrix);}S.pecas.push([m,p.x,p.z,c.radius]);return m;};
 
   /* ================= MATÉRIA ================= */
-  let TX=null;const abreTx=async()=>{const A=await __pacote('submerso'),TL=new THREE.TextureLoader(),t=(n,c)=>{const x=TL.load(A[n]);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;if(c)x.colorSpace=THREE.SRGBColorSpace;return x;};TX={};for(const n of['areia','crosta','concha','cantaria'])TX[n]=[t(n+'-c',1),t(n+'-n')];TX.madeira=[TL.load(V8_TEX.madeira_diff),TL.load(V8_TEX.madeira_nor)];TX.madeira.forEach((x,i)=>{x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;if(!i)x.colorSpace=THREE.SRGBColorSpace;});};
+  let TX=null;const abreTx=async()=>{const A=await __pacote('submerso'),TL=new THREE.TextureLoader(),t=(n,c)=>{const x=TL.load(A[n]);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;if(c)x.colorSpace=THREE.SRGBColorSpace;return x;};TX=S.TX={};for(const n of['areia','crosta','concha','cantaria'])TX[n]=[t(n+'-c',1),t(n+'-n')];TX.madeira=[TL.load(V8_TEX.madeira_diff),TL.load(V8_TEX.madeira_nor)];TX.madeira.forEach((x,i)=>{x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;if(!i)x.colorSpace=THREE.SRGBColorSpace;});};
   /* a vida que cobre tudo: alga curta em cima, crosta rosada e esponja no lado, areia pousada no que é plano */
   const VIDA=`vec3 suVida(vec3 e,vec3 p,vec3 n,float ao,float quanto){float l=dot(e,vec3(.33)),g=agN(p.xz*9.1+p.y*7.3),h=agN(p.zy*21.+p.x*17.),fi=(g-.5)*.34+(h-.5)*.24+(l-.16)*.9;
      float a=agN(p.xz*.37+p.y*.31),b=agN(p.zy*1.3+p.x*1.1),c=agN(p.xy*3.7+p.z*3.3),m=a*.5+b*.32+c*.18;
@@ -69,37 +69,37 @@ if(V8.submerso&&V8.submerso.F){
   const pedraViva=(a,y,b)=>{const s=y*.92+a*.21-b*.13,cama=noise(s*1.05+3,(a+b)*.05),fr=Math.abs(noise(a*.33+y*.12,b*.33+9)-.5);return(cama-.5)*.85+(noise(a*.52+y*.44,b*.52-y*.31)-.5)*.95+(noise(a*1.25-y*.9,b*1.25+y*.8)-.5)*.42-ss(.06,.0,fr)*-.32;};
 
   /* ================= ROCHEDO VIVO, GRUTA E BEIRADA ================= */
-  const blocos=(G,r,lista)=>{for(const[a,y,b,ra,ry,n,t]of lista)for(let i=0;i<n;i++){const g=r()*6.283,d=Math.sqrt(r()),x=a+Math.cos(g)*ra*d,z=b+Math.sin(g)*ra*d,e=t*(.55+r()*.7);G.caixa(x,y+(r()-.5)*2*ry,z,e*(.7+r()*.6),e*(.45+r()*.45),e*(.7+r()*.6),0,r()*3.1,.35);}};
+  const blocos=function*(G,r,lista){for(const[a,y,b,ra,ry,n,t]of lista)for(let i=0;i<n;i++){if(i%3===2)yield;const g=r()*6.283,d=Math.sqrt(r()),x=a+Math.cos(g)*ra*d,z=b+Math.sin(g)*ra*d,e=t*(.55+r()*.7);G.caixa(x,y+(r()-.5)*2*ry,z,e*(.7+r()*.6),e*(.45+r()*.45),e*(.7+r()*.6),0,r()*3.1,.35);}};
   const rochas=function*(mat){const r=V8.rnd(40117);
-    {const G=S.nova('rochedo',-50,-4,-14,4.4,92,136,.46),R=L.rochedo;G.haste([R.a,-14,R.b],[R.a+1,1.2,R.b-.5],8.2,2.2);G.haste([R.a+14,-14,R.b+9],[R.a+12.5,-3.6,R.b+8],5.4,1.9);G.haste([R.a-13,-13,R.b+4],[R.a-12,-6.2,R.b+5],4.6,1.8);
-      blocos(G,r,[[R.a,-9.5,R.b,7.5,2.5,13,3.0],[R.a,-5,R.b,5,2,10,2.3],[R.a+1,-1.6,R.b,2.6,1.0,6,1.6],[R.a+13.5,-8.5,R.b+8.5,4.4,2.6,9,2.0],[R.a-12.5,-9,R.b+4.5,4,2,8,1.8]]);yield;
+    {const G=S.nova('rochedo',-50,-4,-14,4.4,92,136,.46),R=L.rochedo;yield;G.haste([R.a,-14,R.b],[R.a+1,1.2,R.b-.5],8.2,2.2);yield;G.haste([R.a+14,-14,R.b+9],[R.a+12.5,-3.6,R.b+8],5.4,1.9);G.haste([R.a-13,-13,R.b+4],[R.a-12,-6.2,R.b+5],4.6,1.8);
+      yield;yield*blocos(G,r,[[R.a,-9.5,R.b,7.5,2.5,13,3.0],[R.a,-5,R.b,5,2,10,2.3],[R.a+1,-1.6,R.b,2.6,1.0,6,1.6],[R.a+13.5,-8.5,R.b+8.5,4.4,2.6,9,2.0],[R.a-12.5,-9,R.b+4.5,4,2,8,1.8]]);yield;
       /* passagem entre as duas agulhas e uma janela na maior */
       G.haste([R.a+6.4,-8.6,R.b-6],[R.a+7.6,-7.4,R.b+13],1.9,1.8,1);yield*rugas(G,pedraViva);yield*assenta(G);S.grades.push(G);yield*casca(G,mat,raiz);}
-    {const G=S.nova('gruta',-34,64,-16,.4,126,168,.5);const E=[[-26,-13,143],[-12,-8.5,146],[2,-6.4,149],[14,-5.2,150],[28,-5.8,150],[42,-7.6,147],[54,-11.5,143]];for(let i=0;i<E.length-1;i++){const p=E[i],q=E[i+1];G.haste([p[0],p[1]-3,p[2]],[q[0],q[1]-3,q[2]],i&&i<4?7.6:6,i<3?7.6:6);G.haste([p[0],-15,p[2]],[q[0],-15,q[2]],8.5,8.5);}yield;
-      blocos(G,r,[[-18,-10,144,8,2.5,14,2.8],[2,-6,146,8,3,16,2.9],[20,-6,152,9,3,18,3.0],[38,-8,148,8,3,14,2.8],[14,-2.9,150,6,.8,6,2.0],[10,-11,138,4,1.6,6,1.5],[24,-11,162,5,1.6,7,1.6]]);yield;
+    {const G=S.nova('gruta',-34,64,-16,.4,126,168,.5);const E=[[-26,-13,143],[-12,-8.5,146],[2,-6.4,149],[14,-5.2,150],[28,-5.8,150],[42,-7.6,147],[54,-11.5,143]];for(let i=0;i<E.length-1;i++){const p=E[i],q=E[i+1];G.haste([p[0],p[1]-3,p[2]],[q[0],q[1]-3,q[2]],i&&i<4?7.6:6,i<3?7.6:6);G.haste([p[0],-15,p[2]],[q[0],-15,q[2]],8.5,8.5);yield;}
+      yield;yield*blocos(G,r,[[-18,-10,144,8,2.5,14,2.8],[2,-6,146,8,3,16,2.9],[20,-6,152,9,3,18,3.0],[38,-8,148,8,3,14,2.8],[14,-2.9,150,6,.8,6,2.0],[10,-11,138,4,1.6,6,1.5],[24,-11,162,5,1.6,7,1.6]]);yield;
       /* o túnel: boca escura, curva, câmara com respiro e saída para o claro */
       const T=[[8.5,-9.6,133,2.5],[10,-9.3,139,2.2],[13,-9.0,144,2.0],[15.5,-8.6,148.5,2.6],[19,-9.2,154,2.2],[23,-10.2,160,2.6],[25,-10.8,166,3.2]];for(let i=0;i<T.length-1;i++)G.haste(T[i],T[i+1],T[i][3],T[i+1][3],1);G.haste([15,-8.2,148.6],[16.5,-6.2,149.4],3.9,3.0,1);
       /* a claraboia: por ela desce um feixe de sol */
       G.haste([18.6,-6.5,151.5],[21.4,-.2,155.5],1.15,1.5,1);yield*rugas(G,(a,y,b)=>pedraViva(a,y,b)*(hyp(a-15.5,(y+7.4)*1.4,b-149)<5?.55:1));yield*assenta(G);S.grades.push(G);yield*casca(G,mat,raiz);
       S.bolsas.push({nome:'gruta',a:14.6,b:148.4,r:3.1,y:-5.35,t:-3.0});}
-    {const G=S.nova('beirada',-36,46,-33,-11.5,236,286,.62);G.haste([-3,-20,266],[-4,-13.6,267],3.0,2.2);G.haste([15,-22,268],[14,-13.8,267],3.6,2.4);G.haste([-5,-13.6,267],[5,-12.8,266],2.0,1.5);G.haste([5,-12.8,266],[15,-14,267],1.5,2.1);
-      blocos(G,r,[[-20,-20,264,9,3,15,2.7],[-4,-21,268,5,3,9,2.2],[16,-22,270,6,3,10,2.4],[32,-20,264,9,3,14,2.7],[4,-26,276,16,2,10,2.0]]);G.haste([5.5,-19.4,252],[5.5,-20.5,280],3.4,3.6,1);yield*rugas(G,pedraViva);yield*assenta(G);S.grades.push(G);yield*casca(G,mat,raiz);}};
+    {const G=S.nova('beirada',-36,46,-33,-11.5,236,286,.62);yield;G.haste([-3,-20,266],[-4,-13.6,267],3.0,2.2);G.haste([15,-22,268],[14,-13.8,267],3.6,2.4);G.haste([-5,-13.6,267],[5,-12.8,266],2.0,1.5);G.haste([5,-12.8,266],[15,-14,267],1.5,2.1);
+      yield;yield*blocos(G,r,[[-20,-20,264,9,3,15,2.7],[-4,-21,268,5,3,9,2.2],[16,-22,270,6,3,10,2.4],[32,-20,264,9,3,14,2.7],[4,-26,276,16,2,10,2.0]]);G.haste([5.5,-19.4,252],[5.5,-20.5,280],3.4,3.6,1);yield*rugas(G,pedraViva);yield*assenta(G);S.grades.push(G);yield*casca(G,mat,raiz);}};
 
   /* ================= CLAUSTRO AFOGADO ================= */
   S.colunas=[];
   const claustro=function*(mat){const C=L.claustro,Y=S.LAJE,g=S.grupoClaustro=new THREE.Group();g.position.set(C.a,0,C.b);g.rotation.y=-C.g;g.userData.keep=true;raiz.add(g);const r=V8.rnd(7712);
     const G=S.nova('claustro',-16.2,19.2,-19.6,-2.2,-15.8,13.4,.3,(a,b)=>S.noClaustro(a,b));
     /* chão lajeado e a cripta por baixo */
-    G.caixa(0,Y-.26,0,14.6,.26,11.6);G.caixa(-7.5,-16.4,-9.0,5.6,2.4,.6);G.caixa(-7.5,-16.4,.6,5.6,2.4,.6);G.caixa(-12.5,-16.4,-4.2,.6,2.4,5.4);G.caixa(-2.5,-16.4,-4.2,.6,2.4,5.4);G.caixa(-7.5,-18.4,-4.2,5.6,.4,5.4);yield;
+    G.caixa(0,Y-.26,0,14.6,.26,11.6);yield;G.caixa(-7.5,-16.4,-9.0,5.6,2.4,.6);yield;G.caixa(-7.5,-16.4,.6,5.6,2.4,.6);yield;G.caixa(-12.5,-16.4,-4.2,.6,2.4,5.4);yield;G.caixa(-2.5,-16.4,-4.2,.6,2.4,5.4);yield;G.caixa(-7.5,-18.4,-4.2,5.6,.4,5.4);yield;
     G.caixa(-4.35,Y-.2,-1.15,1.2,.9,1.2,1);for(let i=0;i<7;i++)G.caixa(-4.35,-17.9+i*.27,-4.9+i*.52,1.05,.32,.30);
-    for(const[u,v]of[[-9.6,-6.2],[-9.6,-2.4]]){G.caixa(u,-17.72,v,.55,.38,1.15,0,.04);G.caixa(u,-17.28,v+.05,.66,.09,1.26,0,.10);}for(const v of[-6.4,-2.2])G.haste([-7,-18,v],[-7,-14.1,v],.34,.34);
+    for(const[u,v]of[[-9.6,-6.2],[-9.6,-2.4]]){G.caixa(u,-17.72,v,.55,.38,1.15,0,.04);yield;G.caixa(u,-17.28,v+.05,.66,.09,1.26,0,.10);}for(const v of[-6.4,-2.2])G.haste([-7,-18,v],[-7,-14.1,v],.34,.34);
     /* paredes com as janelas em fila, pela altura do peito de quem nada */
-    const E=.46;G.caixa(0,Y+3.4,-11,14.4,3.4,E);G.caixa(0,Y+2.6,11,14.4,2.6,E);G.caixa(-14,Y+3.2,0,E,3.2,11.4);G.caixa(14,Y+3.0,2,E,3.0,9.4);yield;
+    const E=.46;yield;G.caixa(0,Y+3.4,-11,14.4,3.4,E);yield;G.caixa(0,Y+2.6,11,14.4,2.6,E);yield;G.caixa(-14,Y+3.2,0,E,3.2,11.4);yield;G.caixa(14,Y+3.0,2,E,3.0,9.4);yield;
     const vao=(u,y,v,l,h,eixo)=>{eixo?G.caixa(u,y+h/2,v,1.2,h/2,l/2,1):G.caixa(u,y+h/2,v,l/2,h/2,1.2,1);eixo?G.haste([u-1.2,y+h,v],[u+1.2,y+h,v],l/2,l/2,1):G.haste([u,y+h,v-1.2],[u,y+h,v+1.2],l/2,l/2,1);};
-    for(let i=0;i<6;i++)vao(-11.6+i*3.7,Y+1.7,-11,1.35,1.9,0);for(let i=0;i<7;i++)vao(-11.4+i*3.8,Y+1.5,11,1.3,1.7,0);vao(-14,Y+.05,2.2,2.6,3.0,1);for(const v of[-6,7.4])vao(-14,Y+1.7,v,1.3,1.8,1);for(const v of[-1.5,3.4,7.8])vao(14,Y+1.6,v,1.3,1.8,1);yield;
+    for(let i=0;i<6;i++)vao(-11.6+i*3.7,Y+1.7,-11,1.35,1.9,0);for(let i=0;i<7;i++)vao(-11.4+i*3.8,Y+1.5,11,1.3,1.7,0);yield;vao(-14,Y+.05,2.2,2.6,3.0,1);for(const v of[-6,7.4])vao(-14,Y+1.7,v,1.3,1.8,1);for(const v of[-1.5,3.4,7.8])vao(14,Y+1.6,v,1.3,1.8,1);yield;
     /* a galeria: arcos sobre colunas em volta do pátio */
     const gal=(u0,v0,u1,v1,n)=>{const X=(u1-u0)/n,Z=(v1-v0)/n,l=hyp(X,Z),e=Math.abs(X)>Math.abs(Z);e?G.caixa((u0+u1)/2,Y+3.55,v0,Math.abs(u1-u0)/2+.3,.85,.27):G.caixa(u0,Y+3.55,(v0+v1)/2,.27,.85,Math.abs(v1-v0)/2+.3);for(let i=0;i<n;i++){const u=u0+X*(i+.5),v=v0+Z*(i+.5),h=l/2-.30;e?G.haste([u,Y+2.7,v-1],[u,Y+2.7,v+1],h,h,1):G.haste([u-1,Y+2.7,v],[u+1,Y+2.7,v],h,h,1);}};
-    gal(-8.4,-5.6,8.4,-5.6,6);gal(-8.4,5.6,8.4,5.6,6);gal(-8.4,-5.6,-8.4,5.6,4);gal(8.4,-5.6,8.4,5.6,4);yield;
+    gal(-8.4,-5.6,8.4,-5.6,6);yield;gal(-8.4,5.6,8.4,5.6,6);yield;gal(-8.4,-5.6,-8.4,5.6,4);yield;gal(8.4,-5.6,8.4,5.6,4);yield;
     /* o que caiu: o topo roto varia com o lugar; o lado sul e o canto do poente vieram abaixo */
     const topo=(U_,V_)=>{/* quebra em pedra inteira: degrau de fiada, não onda */const f0=Math.floor(U_/.72+V_/.72),u=(Math.floor(U_/.72)+.5)*.72,v=(Math.floor(V_/.72)+.5)*.72;let t=Y+5.6+(noise(u*.33+3,v*.33)-.5)*3.6+(noise(u*1.1,v*1.1+7)-.5)*1.2;t-=3.6*ss(-2,6,u)*ss(6,10,v)+4.2*ss(-6,-13,u)*ss(-4,-10,v)*.55+3.2*ss(2,8,u)*ss(3,6,v)*(noise(u*.4,v*.4+2)>.42?1:0);t=Math.max(t,Y+.5+noise(u*1.4,v*1.4)*1.1);return Y+Math.round((t-Y+(V8.hash2(f0,v)-.5)*.5)/.42)*.42;};
     {const A=G.F;let o=0;for(let k=0;k<G.nz;k++)for(let j=0;j<G.ny;j++){const y=G.y0+j*G.st;for(let i=0;i<G.nx;i++,o++){if(y<Y+.2)continue;const d=(y-topo(G.x0+i*G.st,G.z0+k*G.st))*.8;if(d>A[o])A[o]=d;}if(j===0&&k%8===7)yield;}}
@@ -234,5 +234,5 @@ if(V8.submerso&&V8.submerso.F){
   /* ================= A OBRA, AOS POUCOS ================= */
   let obra=null,fase=0;const tudo=function*(){mCh=matChao();const p=materia('pedra'),c=materia('cantaria'),m=materia('madeira',{dois:1}),o=materia('osso',{dois:1});S.M={p,c,m,o};yield*rochas(p);yield*claustro(c);yield*nau(m,o);yield*ossada(o);S.pedraPronta=true;if(S.vida)yield*S.vida();};
   S.pronta=()=>fase===3;S.comeca=()=>{if(fase)return;fase=1;abreTx().then(()=>{fase=2;}).catch(e=>{console.error('Fundo do Seixo: '+e.message);S.erro=e.message;});};
-  S.avanca=ms=>{if(fase!==2)return;obra=obra||tudo();const t=performance.now();while(performance.now()-t<ms)if(obra.next().done){fase=3;break;}};
+  S.avanca=ms=>{if(fase!==2)return;obra=obra||tudo();const t=performance.now();while(performance.now()-t<ms){const u=performance.now(),f=obra.next().done;if(S.passos)S.passos.push([performance.now()-u,S.pecas.length,S.grades.length,(S.quadros||0)&&S.contagem||0]);if(f){fase=3;break;}}};
 }

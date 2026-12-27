@@ -1,0 +1,67 @@
+# Fundo do Seixo: a água por dentro
+
+Pedido de Felipe (27/12/2026): "revise a experiencia de exploração sub aquática, trate como um novo bioma e use as referencias visuais. crie baús ruínas etc. torne mergulhar uma experiencia de exploração dentro do jogo".
+
+`?mergulho=velho` abre o jogo como era antes, para comparar. O nado de superfície, aprovado em 26/12, não mudou.
+
+## Onde fica
+
+Baía de Seixo, no sul, na ponta da trilha do sul (x −1180, z 3308). Entra-se pela praia. O **Rochedo Vivo** aflora a uns 110 m da areia e serve de marco para quem está em terra.
+
+## Os lugares, na ordem de quem entra
+
+| Lugar | Fundura | O que é |
+|---|---|---|
+| Campo de Fita | 3 a 7 m | relva marinha cortada por uma língua de areia limpa: é a rota |
+| Rochedo Vivo | 10 m até a tona | duas agulhas de pedra com passagem entre elas |
+| Gruta da Luz | 9 m | túnel em curva, câmara com claraboia e bolsa de ar, saída para o claro |
+| Claustro Afogado | 14 m | muros com janela em fila, galeria de arcos, torre com ar preso no alto, cripta sob a laje |
+| Nau do Seixo | 16 m | casco de 25 m tombado de leve, rombo a boreste, porão, câmara de popa com ar no canto |
+| O Escuro | 18 a 30 m | a beirada, um arco de pedra e a ossada de uma baleia |
+
+Cada lugar se vê do anterior, ou a areia limpa da rota leva até ele. São no mapa e na bússola: Fundo do Seixo, Claustro Afogado e Nau do Seixo.
+
+## Regras do bioma
+
+1. **Água fria.** Fita, alga alta, tufo pardo e vermelho, leque, esponja, anêmona, mexilhão, ouriço, estrela. Nada de recife tropical colorido.
+2. **Cada planta tem motivo.** A fita pede areia rasa fora da rota. A alga alta pede pedra com luz. Leque e esponja pedem parede. Dentro da gruta quase nada nasce.
+3. **O vermelho some primeiro.** A cor se perde com a fundura e com a distância; perto do olho a coisa volta a ter cor.
+4. **A luz vem do sol do jogo**, dobrada pela água. Raio, rede de luz na areia, janela de céu a pino e espelho fora dela. Ao pôr do sol tudo aquece; com chuva perde o raio; à noite é escuro de verdade, e a braçada acende a água.
+5. **O que se vê barra, o que barra se vê.** Pedra e ruína usam uma grade só para a malha, a colisão e a câmera. A nau usa a conta do próprio casco. Passa-se por planta, peixe e cabo solto.
+6. **Nada de coisa moderna:** nem cilindro, nem máscara, nem lanterna, nem minimapa, nem texto de missão.
+
+## Mergulho
+
+- O olhar aponta o rumo; pulo sobe, agachar segurado desce, toque curto volta à tona, como antes. No fundo do Seixo o corpo anda um pouco mais (2,3 m/s, contra 1,95).
+- **Fôlego:** 66 s nadando, 51 com pressa, 85 parado (era 44, 34 e 56). Vale em toda água. A barra continua sem número.
+- **Ar preso:** gruta, torre e câmara da nau. Ali a cabeça para na linha d'água e o fôlego volta.
+- **Câmera:** desce com quem mergulha. No mar ela parava perto da tona. Em terceira pessoa agora também se olha para cima.
+
+## Baús
+
+Sete achados, só com itens e raridades que já existiam (`V8.achados.saque`) e Lume. Cada um abre uma vez; o save guarda quais em `submerso.aberto`.
+
+| Achado | Onde |
+|---|---|
+| Baú | pé do Rochedo Vivo |
+| Baú | câmara da Gruta da Luz |
+| Afogado | saída da gruta |
+| Cofre | cripta do claustro |
+| Baú | porão da nau |
+| Cofre | câmara de popa |
+| Baú | dentro da ossada: o melhor |
+
+## Arquivos
+
+| Arquivo | O que faz |
+|---|---|
+| `src/v8/12z-submerso-agua.js` | cor da água, raio e rede de luz, no mesmo pedaço de shader da névoa |
+| `src/v8/16zq-submerso-chao.js` | relevo do leito, rota, distância até a pedra, bolsas de ar |
+| `src/v8/89zzq-submerso-obra.js` | rochedo, gruta, claustro, nau, ossada e o chão de perto |
+| `src/v8/89zzr-submerso-vida.js` | plantas, cardumes, águas-vivas |
+| `src/v8/89zzr2-submerso-ceu.js` | superfície vista de baixo e poeira viva |
+| `src/v8/89zzs-submerso-mergulho.js` | hora e tempo, colisão do corpo e da câmera, ar preso, baús, save |
+
+Em arquivos antigos só entraram ganchos: `89zy-nado.js`, `70-comandos.js`, `84f-costa.js`, `89zs-achados.js` e `build.py`.
+
+A obra só começa a ser feita a 600 m da baía, aos poucos, e debaixo d'água a ilha não se desenha.

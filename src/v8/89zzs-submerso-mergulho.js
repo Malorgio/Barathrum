@@ -8,16 +8,16 @@ if(V8.submerso&&V8.nado){
 
   /* ================= COR DA ÁGUA ================= */
   /* raso, fundo, perda por metro. Cada água tem a sua; a hora e o tempo mandam em todas */
-  const AGUA={mar:[[.34,.74,.68],[.034,.170,.168],.026],lago:[[.40,.47,.24],[.040,.058,.030],.050]},c3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),li=[];
+  const AGUA={mar:[[.34,.74,.68],[.034,.170,.168],.026],turfa:[[.42,.44,.20],[.044,.054,.024],.052]},c3=(a,b,k)=>a.map((v,i)=>mix(v,b[i],k)),li=[];
   S.AGUA=AGUA;S.est={};
-  const ver=N.ver=()=>{const c=camera.position,mar=V8.ilha.noMar(c.x,c.z),A=mar?AGUA.mar:AGUA.lago,da=dayCycle.darkness||0,el=dayCycle.sunElev,sol=el>-.04,W=weather.cur,nu=clamp((dayCycle.cover||0)*.8+(W.storm||0)*.6,0,1);
+  const ver=N.ver=()=>{const c=camera.position,tg=S.tipoAgua?S.tipoAgua(player.pos.x,player.pos.z):V8.ilha.noMar(c.x,c.z)?'mar':'turfa',mar=tg!=='turfa',B=AGUA[tg]||AGUA.mar,A=S.est.sub?[c3(S.est.A[0],B[0],.03),c3(S.est.A[1],B[1],.03),mix(S.est.A[2],B[2],.03)]:B,da=dayCycle.darkness||0,el=dayCycle.sunElev,sol=el>-.04,W=weather.cur,nu=clamp((dayCycle.cover||0)*.8+(W.storm||0)*.6,0,1);
     const lua=ss(0,.2,dayCycle.moonElev||0)*da,tar=ss(-.12,.04,el)*ss(.42,.10,el)*(1-nu*.8),dia=1-da;
-    let ra=c3(A[0],mar?[.80,.52,.33]:[.66,.42,.18],tar*.62),fu=c3(A[1],mar?[.050,.095,.125]:[.060,.045,.022],tar*.6);const e=mix(1,.62,nu);ra=ra.map(v=>v*e*(.10+.90*dia));fu=fu.map(v=>v*e*(.07+.93*dia));
-    ra=ra.map((v,i)=>v+[.012,.034,.050][i]*(.35+lua));fu=fu.map((v,i)=>v+[.002,.006,.011][i]*(.4+lua*.8));if(nu>0){const m=(ra[0]+ra[1]+ra[2])/3;ra=ra.map(v=>mix(v,m,nu*.35));}
+    let ra=c3(A[0],mar?[1.05,.56,.27]:[.80,.44,.16],tar*.74),fu=c3(A[1],mar?[.050,.095,.125]:[.060,.045,.022],tar*.6);const e=mix(1,.62,nu);const di=Math.min(1,dia+tar*.35);ra=ra.map(v=>v*e*(.10+.90*di));fu=fu.map(v=>v*e*(.07+.93*di));
+    ra=ra.map((v,i)=>v+[.016,.050,.076][i]*(.35+lua));fu=fu.map((v,i)=>v+[.003,.011,.019][i]*(.4+lua*.8));if(nu>0){const m=(ra[0]+ra[1]+ra[2])/3;ra=ra.map(v=>mix(v,m,nu*.35));}
     const D=sol?dayCycle.sunDir:dayCycle.moonDir,hx=D.x/1.33,hz=D.z/1.33,hy=Math.sqrt(Math.max(.2,1-hx*hx-hz*hz)),q=hyp(hx,hy,hz),br=(sol?ss(-.04,.30,el):lua*.30)*(1-nu*.80);
     Object.assign(U.uAg.value,{x:1,y:N.nivel,z:A[2]*(1+nu*.35),w:V8.uTime.value%4096});Object.assign(U.uAf.value,{x:fu[0],y:fu[1],z:fu[2],w:.95*br});Object.assign(U.uAr.value,{x:ra[0],y:ra[1],z:ra[2],w:.42*br});Object.assign(U.uAs.value,{x:hx/q,y:hy/q,z:hz/q,w:.25+.75*br});
-    cu.uCeu.value.setRGB(...c3(c3([.56,.80,.86],[.95,.66,.42],tar*.7),[.62,.68,.70],nu*.7).map((v,i)=>v*e*(.06+.94*dia)+[.03,.05,.08][i]*lua));cu.uSol.value.setRGB(1,.94,.78).multiplyScalar(br);cu.uMar.value=mar?1:.35;
-    if(S.uni)S.uni.suAmb.value=mix(.045+.05*lua,.62*e,dia);if(S.vivo)S.vivo.suNoite.value=da;S.poeira.material.uniforms.uFo.value=mix(.25,1,dia);S.poeira.material.uniforms.uAlt.value=innerHeight;
+    cu.uCeu.value.setRGB(...c3(c3([.56,.80,.86],[.95,.66,.42],tar*.7),[.62,.68,.70],nu*.7).map((v,i)=>v*e*(.06+.94*dia)+[.03,.05,.08][i]*lua));cu.uSol.value.setRGB(1,.94,.78).multiplyScalar(br);cu.uMar.value=mar&&tg!=='sal'?1:.35;S.est.A=A;
+    if(S.uni)S.uni.suAmb.value=mix(.06+.09*lua,.62*e,dia);if(S.vivo)S.vivo.suNoite.value=da;S.poeira.material.uniforms.uFo.value=mix(.25,1,dia);S.poeira.material.uniforms.uAlt.value=innerHeight;
     S.ceu.visible=true;S.poeCeu(c);
     /* no ar preso o olho sai da água: escuro, com a cor que vem de baixo */
     const b=S.bolsaAqui;if(b&&c.y>MAR+b.y+.02){U.uAg.value.x=0;S.ceu.visible=false;const f=scene.fog;f.color.setRGB(fu[0]*.55,fu[1]*.55,fu[2]*.55);f.density=.10;scene.background.copy(f.color);}
