@@ -11,6 +11,7 @@ Atualizado em 27/12/2026, madrugada. Leia este arquivo primeiro. **Todas as fase
 - **Aldermere é outra cidade.** Rio no meio, ilha com St. Cuthbert, seis pontes, cais, porto, muralha e 431 casas, em 629 × 386 m. É a que abre no jogo normal. Para comparar: `?aldermere=torres` (a de antes) e `?aldermere=antiga` (a vila velha). Planta, arquivos e provas: [LEIA](../previas/aldermere-rio-e-ilha/LEIA.md).
 - **Coordenada velha de Aldermere não vale mais.** `V8.muda(x,z)` leva um ponto da cidade antiga ao lugar novo; a forja, por exemplo, se acha por `forjaEm()`. Colisão, água e muro: `V8.planta` (`sdMuro` > 0 é dentro, `sdAgua` > 0 é terra, `naVia` > 0 é rua).
 - **Fogueira azul de Aldermere** na Praça da Fonte (-151, -40). As outras fogueiras do mapa acompanham as do chão.
+- **Piso limpo (27/12).** A ponte velha do Rio Frio e a passarela da lagoa antiga tinham sumido da vista, mas o piso delas seguia no ar, no Cais do Sul, na Rua dos Copistas e na ilha. Saíram (`89sx-ruinas.js`, só com a cidade nova). Provado com a regra de queda de `2bde17f6`: ruas, pontes, cais e as cinco estradas, sem queda falsa. O app instalado ainda não tem esta correção.
 - **Save antigo** feito na Aldermere de antes acorda na rua mais próxima do mesmo lugar.
 - **Bichos** (`62-ecologia.js`): as tocas saíram para fora dos muros.
 - **Desenho:** as casas são escolhidas com a câmera final, e o que não se vê sai da placa e da sombra (`poda`, em `89zh3-aldermere-cidade.js`). `V8.cidadeRio.semPoda=1` desliga, para comparar.
