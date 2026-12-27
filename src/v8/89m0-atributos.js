@@ -79,8 +79,8 @@
   const CONTA={'c:food':'food','c:water':'water','c:bandage':'bandage','c:herb':'herb','m:arrows':'arrows','m:bolts':'bolts','m:stones':'stones'};
   const vesteClasse=id=>{const c=CLASSES[id];V8.eq=V8.eq||{};for(const s in V8.eq)delete V8.eq[s];for(const p of c.pecas){const q=V8.PECAS[p];if(q)V8.eq[q[1]]=p;}player.armor=c.arm;player.weapon=c.arma;player.shieldType=c.esc||'nenhum';};
   applyClass=function(id){const c=CLASSES[id];if(!c||player.classe)return false;player.classe=id;player.at=doze(c.at);player.pontos=0;player.level=1;
-    ownedWeapons.clear();ownedArmors.clear();ownedArmors.add('trapos');for(const k of new Set(Object.values(CONTA)))player[k]=0;player.torch=90;player.souls=c.lume;V8.posse.length=0;for(const k in player.kit)player.kit[k]=0;for(const k in V8.levas)V8.levas[k]=[];
-    V8.dar('w:'+c.arma,1);V8.dar('a:'+c.arm,1);for(const p of c.pecas)V8.dar('p:'+p,1);if(c.esc)V8.dar('k:esc_'+c.esc,1);for(const[k,n]of c.leva){if(CONTA[k])player[CONTA[k]]=n;else V8.dar(k,n);}
+    ownedWeapons.clear();ownedArmors.clear();ownedArmors.add('trapos');for(const k of new Set(Object.values(CONTA)))player[k]=0;/* a munição é contada por tipo; sem zerar aqui, a contagem antiga vencia a da classe */for(const k in player.ammoTypes)for(const t in player.ammoTypes[k])player.ammoTypes[k][t]=0;player.torch=90;player.souls=c.lume;V8.posse.length=0;for(const k in player.kit)player.kit[k]=0;for(const k in V8.levas)V8.levas[k]=[];
+    V8.dar('w:'+c.arma,1);V8.dar('a:'+c.arm,1);for(const p of c.pecas)V8.dar('p:'+p,1);if(c.esc)V8.dar('k:esc_'+c.esc,1);for(const[k,n]of c.leva){if(CONTA[k]){const q=CONTA[k];player[q]=n;if(player.ammoTypes[q])player.ammoTypes[q].comum=n;}else V8.dar(k,n);}
     if(V8.mochila)V8.mochila.poeE(null);vesteClasse(id);try{localStorage.setItem('barathrum-shield',player.shieldType);}catch(e){}equipArmor(c.arm);equipWeapon(c.arma);if(c.esc){player.shieldType=c.esc;V8.buildShield&&V8.buildShield(c.esc);}
     recalcEndurance();player.hp=player.maxHp;player.st=player.maxSt;return true;};
 

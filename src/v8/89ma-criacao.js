@@ -21,8 +21,8 @@
   /* ---- a aparência vai para o corpo que se vê ---- */
   const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.hairColor,
       girth:{magro:.88,normal:1,forte:1.08,pesado:1.2}[a.build]||1,wide:{magro:.95,normal:1,forte:1.08,pesado:1.1}[a.build]||1,
-      hairLen:{longo:fem?.24:.18,curto:.05,tranca:.12,coque:.1,moicano:.06,careca:0}[a.hair]??.07,bald:a.hair==='careca'?1:0,braids:a.hair==='tranca'?1:0,bun:a.hair==='coque'?1:0,
-      beard:fem?0:{nenhuma:0,curta:.12,longa:.32}[a.beard]??.035,stub:fem||a.beard!=='nenhuma'?0:.25,
+      hairLen:{longo:fem?.24:.18,tranca:.12,coque:.1,rabo:.12,repartido:.16,ondulado:.18,viking:.12,queixo:.12,careca:0,raspado:.01,moicano:.03}[a.hair]??.05,bald:a.hair==='careca'?1:0,cabe:{longo:'long01',curto:'short02',picado:'short01',repicado:'short04',queixo:'bob01',tranca:'braid01',rabo:'ponytail01'}[a.hair]||(a.hair==='careca'?undefined:a.hair)||'short02',
+      beard:fem||a.beard==='nenhuma'?0:a.beard==='curta'||!a.beard?.12:.2,barba:a.beard||'curta',stub:fem||a.beard!=='nenhuma'?0:.25,
       gaunt:{sereno:.5,marcado:.8,feroz:1.05,cicatriz:.7}[a.face]??.6,old:a.face==='marcado'?.25:0};return L;};
   const _aa=applyAppearance;
   applyAppearance=function(){_aa();

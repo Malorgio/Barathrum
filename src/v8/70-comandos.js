@@ -98,7 +98,7 @@
   function trocaAlvo(s){if(!lockTarget)return;const a0=Math.atan2(lockTarget.pos.x-player.pos.x,lockTarget.pos.z-player.pos.z);let b=null,bd=9;for(const e of alvos()){if(e===lockTarget)continue;const d=-s*wrap(Math.atan2(e.pos.x-player.pos.x,e.pos.z-player.pos.z)-a0);if(d>.04&&d<bd){bd=d;b=e;}}if(b)lockTarget=b;}
 
   /* ================= CÂMERA ================= */
-  V8.fp=0;V8.fpOn=false;V8.aponta=false;let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye=new THREE.Vector3(),tp=new THREE.Vector3(),ta=new THREE.Vector3(),fv=new THREE.Vector3(),q1=new THREE.Vector3();const semFoto=!new URLSearchParams(location.search).has('foto');
+  let eR=0,eH=1.68;const ex=new THREE.Vector3();V8.olhoRola=()=>[eR,eH];V8.fp=0;V8.fpOn=false;V8.aponta=false;let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye=new THREE.Vector3(),tp=new THREE.Vector3(),ta=new THREE.Vector3(),fv=new THREE.Vector3(),q1=new THREE.Vector3();const semFoto=!new URLSearchParams(location.search).has('foto');
   /* o pano das barracas de Aldermere também para a câmera: um raio só, oito vezes por segundo, contra o pano que está perto */
   const panoRaio=new THREE.Raycaster(),panoDir=new THREE.Vector3(),panoC=new THREE.Vector3(),panoMat=new THREE.MeshBasicMaterial({side:THREE.DoubleSide});let panoL=null,panoT=0,panoD=1e9;
   const pano=(D,sn,cs,cp,sp)=>{const R=V8.aldermere&&V8.aldermere.raiz;if(!R||!R.visible)return 1e9;
@@ -114,9 +114,11 @@
     let ok=livre();if(!ind&&f<.1){camTs-=dt;if(camTs<0){camTs=.12;rumo(camPitch);let m=livre();camAl=0;/* só pedra do campo se passa por cima; barraca e parede, não */if(m<2.6&&pedra)for(const e of[.28,.55,.82,1.05,1.25]){if(camPitch+e>1.38||e>.9&&m>1.4)break;/* quase de cima só quando está presa mesmo */rumo(camPitch+e);const n=livre();if(n>m+.5){m=n;camAl=e;if(n>=2.6)break;}}}}else camAl=0;
     camSo+=(camAl-camSo)*Math.min(1,dt*5);rumo(camPitch+(camSo>.004?camSo:0));ok=livre();if(!ind){panoT-=dt;if(panoT<0){panoT=.12;panoD=pano(D,sn,cs,cp,sp);}if(panoD<ok+.25)ok=Math.max(.7,panoD-.25);}
     dz=ok<dz?mix(dz,ok,Math.min(1,dt*22)):mix(dz,ok,Math.min(1,dt*3.2));const tr=camShake*.35*(settings.reduceMotion?.15:1);tp.set(ta.x-sn*cp*dz+(Math.random()-.5)*tr,ta.y+sp*dz+(Math.random()-.5)*tr,ta.z-cs*cp*dz+(Math.random()-.5)*tr);
-    if(f>0){P.head.getWorldPosition(eye);eye.x+=sn*.16;eye.z+=cs*.16;eye.y+=.07;camera.position.lerpVectors(tp,eye,f);}else camera.position.copy(tp);
+    /* em primeira pessoa a esquiva só desloca: o olho não acompanha a cambalhota da cabeça e o corpo não aparece girando (Felipe, 26/12) */
+    const rl=player.rollT>0||!!(V8.esquiva&&V8.esquiva.on)/* até o pé firmar */;eR+=((rl?1:0)-eR)*Math.min(1,dt*(rl?30:9));if(!rl&&eR<.02)eR=0;
+    if(f>0){P.head.getWorldPosition(eye);eye.x+=sn*.16;eye.z+=cs*.16;eye.y+=.07;if(!rl&&eR===0)eH+=(clamp(eye.y-y0,.9,1.95)-eH)*Math.min(1,dt*10);else{ex.set(player.pos.x+sn*.16,y0+eH-.10*eR,player.pos.z+cs*.16);eye.lerp(ex,rl?1:eR);}camera.position.lerpVectors(tp,eye,f);}else camera.position.copy(tp);
     fv.set(sn*cp,-sp,cs*cp);camera.position.y=Math.max(camera.position.y,(ind?floorYAt(player.zone,camera.position.x,camera.position.z):pisoH(camera.position.x,camera.position.z))+.22);q1.copy(camera.position).add(fv);camera.lookAt(q1);
-    P.head.scale.setScalar(f>.72?.001:1);if(!mt)P.g.visible=f>.5||dz>.95;if(P.helm)P.helm.visible=f<.72;if(camera.near!==(f>.5?.06:.1)){camera.near=f>.5?.06:.1;camera.updateProjectionMatrix();}
+    P.head.scale.setScalar(f>.72?.001:1);if(!mt)P.g.visible=f>.5?eR<.35:dz>.95;if(P.helm)P.helm.visible=f<.72;if(camera.near!==(f>.5?.06:.1)){camera.near=f>.5?.06:.1;camera.updateProjectionMatrix();}
     const v=hyp(player.vel.x,player.vel.z),fo=cfg.fov+(f>.5?8:0)+(v>5.6&&!settings.reduceMotion?4:0)-apT*(22+5*(V8.puxada?V8.puxada():0));if(Math.abs(camera.fov-fo)>.05){camera.fov+=(fo-camera.fov)*Math.min(1,dt*6);camera.updateProjectionMatrix();}camera.updateMatrixWorld();
     if(al){const e=lockTarget;pino.visible=true;pino.position.set(e.pos.x,floorYAt(e.zone,e.pos.x,e.pos.z)+(e.especie==='sinos'?3.6:e.boss?2.2:e.animal?.75:1.3)+(e.alt||0),e.pos.z);if(visada(e)&&hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<27)cegoT=0;else if((cegoT+=dt)>1.4){lockTarget=null;cegoT=0;}}else pino.visible=false;};
   const _sh=V8.tickShadow;let ltC=performance.now();V8.tickShadow=()=>{const n=performance.now();V8.tickCam(Math.min(.05,(n-ltC)/1000));ltC=n;_sh();};

@@ -33,7 +33,6 @@ svg = lambda p: 'data:image/svg+xml;base64,' + base64.b64encode(open(p, 'rb').re
 png = lambda p: 'data:image/png;base64,' + b64(p)
 dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/textos.json', encoding='utf8')),
     'provincia': jpg('assets/telas/provincia.jpg'),
-    'chama': [jpg(p) for p in sorted(glob.glob('assets/telas/chama*.jpg'))],
     'fotos': {p.split('/')[-1][:-4]: jpg(p) for p in sorted(glob.glob('assets/telas/lugares/*.jpg'))}}, ensure_ascii=False) + ';\n'
 
 # O jogo entra em pedaços: um <script type="text/plain"> por módulo, montados em ordem por src/telas/carga.html,

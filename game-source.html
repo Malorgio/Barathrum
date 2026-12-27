@@ -8524,8 +8524,8 @@ const CREATOR_OPTS=[
  ['height','Altura',[['baixo','Baixo'],['normal','Normal'],['alto','Alto'],['muitoAlto','Muito alto']]],
  ['build','Porte',[['magro','Magro'],['normal','Normal'],['forte','Forte'],['pesado','Pesado']]],
  ['face','Rosto',[['sereno','Sereno'],['marcado','Marcado'],['feroz','Feroz'],['cicatriz','Cicatriz']]],
- ['hair','Cabelo',[['longo','Longo'],['curto','Curto'],['tranca','Trança'],['coque','Coque'],['moicano','Moicano'],['careca','Careca']]],
- ['beard','Barba',[['nenhuma','Nenhuma'],['curta','Curta'],['longa','Longa']]],
+ ['hair','Cabelo',[['longo','Longo'],['ondulado','Longo ondulado'],['repartido','Repartido ao meio'],['queixo','Na altura do queixo'],['curto','Curto'],['picado','Picado'],['repicado','Repicado'],['jogado','Para trás'],['cacheado','Cacheado'],['cuia','Cuia'],['raspado','Raspado'],['viking','Lados raspados'],['moicano','Moicano'],['tranca','Trança'],['rabo','Rabo de cavalo'],['coque','Coque'],['tonsura','Tonsura'],['entradas','Entradas'],['careca','Careca']]],
+ ['beard','Barba',[['nenhuma','Nenhuma'],['rala','Rala'],['falhada','Falhada'],['curta','Curta'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['suicas','Suíças'],['queixo','Só o queixo'],['cheia','Cheia'],['longa','Longa'],['bifida','Partida'],['atada','Atada']]],
  ['skin','Pele',[0xd8b898,0xb08a68,0x8a6248,0x5f4230,0x9a8874]],
  ['hairColor','Cor do cabelo',[0x2c241c,0x5a4632,0x9a5228,0xb8b0a0,0x6e1420,0x3c4a5a]]];
 function renderCreator(){
@@ -11025,7 +11025,7 @@ window.__barathrum={player,enemies,villagers,scene,renderer,teleport,equipWeapon
     pvModel.traverse(o=>{o.castShadow=false;o.receiveShadow=false;if(o.material&&o.material.isMeshBasicMaterial)o.visible=false;});
     pvScene.add(pvModel);
   }
-  window.__retratoTela=()=>pvCanvas;if(window.__v8)window.__v8.refazRetrato=refreshPreviewModel;else window.__refazRetrato=refreshPreviewModel;
+  window.__retratoTela=()=>pvCanvas;window.__yaw=a=>{pvYaw=a;pvSolto=performance.now();return a;};if(window.__v8)window.__v8.refazRetrato=refreshPreviewModel;else window.__refazRetrato=refreshPreviewModel;
   const _renderEquip72=renderEquip;
   renderEquip=function(){
     _renderEquip72();
