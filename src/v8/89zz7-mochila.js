@@ -16,6 +16,10 @@ mochila:{
   const cedeE=()=>{if(V8.maoE)mem='w:'+V8.maoE;else if(player.shieldType!=='nenhum')mem='k:esc_'+player.shieldType;else return;poeE(null);if(player.shieldType!=='nenhum')E.guarda();};
   const voltaE=()=>{const k=mem;mem=null;if(!k||V8.maoE||player.shieldType!=='nenhum')return;const e=escOf(k);if(e){if(E.tem(e))poeEsc(e);}else if(k.slice(2)!==player.weapon)poeE(k.slice(2));};
   const poeEsc=id=>{fimE();V8.maoE=null;veE();player.shieldType=id;try{localStorage.setItem('barathrum-shield',id);}catch(e){}V8.buildShield(id);P.shield.visible=true;};
+  /* ← passa pelos escudos que se tem e pela última arma que andou na esquerda */let ultE=null;
+  V8.trocaE=()=>{if(G||player.atkT>0||player.rollT>0||player.dead)return;if(duas(player.weapon)||longe(player.weapon))return fala(WEAPONS[player.weapon].name+' ocupa as duas mãos.');if(V8.maoE)ultE=V8.maoE;
+    const L=Object.keys(E.F).filter(k=>k!=='nenhum'&&E.tem(k)).map(k=>'k:esc_'+k);if(ultE&&ownedWeapons.has(ultE)&&ultE!==player.weapon)L.push('w:'+ultE);if(!L.length)return fala('Nada para a mão esquerda.');
+    const a=V8.maoE?'w:'+V8.maoE:'k:esc_'+player.shieldType,i=L.indexOf(a);if(i>=0&&L.length<2)return;const k=L[(i+1)%L.length],e=escOf(k);mem=null;if(e)poeEsc(e);else poeE(k.slice(2));};
   const _ew=equipWeapon;equipWeapon=function(id){fimE();const r=_ew.apply(this,arguments);if(player.weapon===V8.maoE)poeE(null);if(duas(player.weapon)||longe(player.weapon)&&V8.maoE)cedeE();else if(mem)voltaE();return r;};
   const _cw=cycleWeapon;cycleWeapon=function(){fimE();return _cw.apply(this,arguments);};
   /* o golpe: a conta do jogo lê a arma pela mão direita, então ela troca só enquanto o golpe dura */

@@ -111,6 +111,17 @@
   #hx .est .grave .lz{filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.16) rgba(var(--g),.8))}#hx .est .grave em{color:#f4ecd9}
   #hx .alm{display:flex;align-items:center;gap:calc(var(--u)*.6);top:3.8vh}#hx .alm .lz{--q:calc(var(--u)*3.2);--g:0,0,0!important;opacity:.85}#hx .alm .lz>b>b>b{filter:brightness(1.15) saturate(.85)}#hx .alm b.n{font:400 calc(var(--u)*2.1)/1 Alegreya,serif;letter-spacing:0;color:#cbbb95}
   body.v8con #hx .vit .b{background:none!important}
+  /* ---- embaixo, aprovado em 26/12: ↑ luz · ← mão esquerda · → mão direita · ↓ cura; os quatro do cinto em quadrados, 1 a 4 ---- */
+  #hx .cruz{--c:calc(var(--u)*7.16);--p:calc(var(--u)*8.7);left:calc(var(--u)*10.57);bottom:calc(var(--u)*18.5)}
+  #hx .sl,#hx .c4>div{background:rgba(8,7,6,.66);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.5)}
+  #hx .sl em,#hx .c4 em{position:absolute;font:500 calc(var(--u)*1.35)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(243,234,214,.82);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .sl em,#hx .sl.b em{left:auto;right:-4%;top:56%}#hx .sl kbd{display:none}#hx .sl .du{bottom:calc(var(--u)*.16);left:calc(var(--u)*.3);right:calc(var(--u)*.3)}
+  #hx .sl.aceso{box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.17)) #d6a05a,0 0 calc(var(--u)*1.9) rgba(214,140,60,.45)}
+  #hx .c4{position:absolute;left:calc(var(--u)*7.72);bottom:calc(var(--u)*8.75);display:flex;gap:calc(var(--u)*.5)}#hx .c4>div{position:relative;width:calc(var(--u)*5);height:calc(var(--u)*5);transition:box-shadow .5s}
+  #hx .c4 img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:brightness(1.3) drop-shadow(0 1px 2px rgba(0,0,0,.8))}#hx .c4 em{right:8%;bottom:7%;font-size:calc(var(--u)*1.2)}
+  #hx .c4 kbd{position:absolute;left:0;right:0;top:calc(100% + var(--u)*.45);text-align:center;font:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .c4 .fim img{opacity:.3}#hx .c4 .nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .c4 .on{box-shadow:inset 0 0 0 1px rgba(236,217,172,.95),0 0 0 1px rgba(0,0,0,.5)}
+  body.v8con #hx .c4>div{background:rgba(0,0,0,.92)}
   `;document.head.appendChild(css);
 
   /* pictogramas desenhados a traço: nada de emoji */
@@ -133,11 +144,10 @@
   const hx=document.createElement('div');hx.id='hx';
   hx.innerHTML='<div class="vit rec">'+los('vida','190,50,40','cor')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura'],['to off','Chama da tocha']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'<div class="est"></div></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
-    '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="prox"><div class="in"></div></div>'+
-    '<div class="nome"><div class="it"></div><div class="ar"></div></div>'+
+    '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div>'+
     '<div class="alm" aria-label="Lume">'+los('lume','240,180,90')+'<b class="n"><span>0</span></b><span class="fio"></span><small>Lume</small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),it:$('.nome .it'),ar:$('.nome .ar'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
   const SL={c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')};
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
   const hp=barra(B.hp),st=barra(B.st),to=barra(B.to),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
@@ -150,8 +160,8 @@
     el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>'+(k.du!=null?'<div class="du'+(k.du<.25?' fim':k.du<.5?' meio':'')+'"><i style="transform:scaleX('+k.du+')"></i></div>':'');
     el.classList.toggle('vz',!!k.vz);el.classList.toggle('aceso',!!k.aceso);};
   const ESC={pequeno:'Escudo pequeno',broquel:'Broquel',grande:'Escudo grande',torre:'Pavês'};
-  let almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
-  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.prox,.nome,.alm')];for(const e of MAOS)e.classList.add('rec');
+  let c4V=[],almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
+  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.c4,.alm')];for(const e of MAOS)e.classList.add('rec');
   const estados=new Map();
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
@@ -170,21 +180,17 @@
     const luta=(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead)||p.atkT>0||p.blocking||(V8.perigo&&V8.perigo>0);
     if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
     /* imersivo: as mãos também se recolhem; voltam na luta, no perigo e quando o que se leva muda */
-    const mao=(V8.armaD||p.weapon)+(V8.cintoI|0)+(p.shieldType||'')+(p.torchOn?1:0);if(mao!==maoAnt){maoAnt=mao;maoT=4;}else maoT-=dt;const fm=md==='imersivo'&&maoT<=0&&calmoT>2;if(fm!==maoF){maoF=fm;for(const e of MAOS)e.classList.toggle('fora',fm);}
+    const m4=V8.maos4,lz=m4&&m4.luz(),cu=m4&&m4.cura();const mao=(V8.armaD||p.weapon)+(V8.cintoI|0)+(p.shieldType||'')+(V8.maoE||'')+(lz?lz.k+lz.on:'')+(cu?cu.k:'');if(mao!==maoAnt){maoAnt=mao;maoT=4;}else maoT-=dt;const fm=md==='imersivo'&&maoT<=0&&calmoT>2;if(fm!==maoF){maoF=fm;for(const e of MAOS)e.classList.toggle('fora',fm);}
     /* objetivo: acende quando muda, esmaece depois */
     const qt=document.getElementById('questTxt'),ot=(qt&&qt.textContent||'').trim();if(ot!==objAnt){objAnt=ot;objT=5;B.obp.textContent=ot;}/* o objetivo é o último da fila: espera a tela calar */const vez=!V8.fila||V8.fila.livre;if(vez)objT-=dt;B.ob.classList.toggle('vazio',!ot);B.ob.classList.toggle('calmo',objT<=0||!vez);
-    /* losango: ↑ arma · ← escudo · → munição · ↓ cinto (a tocha é uma coisa do cinto) */
-    const w=WEAPONS[(V8.armaD||p.weapon)]||{},am=w.ammo?(p[w.ammo]|0):null;
-    SL.d.classList.toggle('nada',!w.ammo);if(w.ammo)slot(SL.d,{key:'c'+w.ammo+am+tec('municao'),ic:'vazio',img:w.ammo==='bolts'?'c:bolts':w.ammo==='arrows'?'c:arrows':'c:stones',n:am,vz:am===0,kbd:tec('municao')});
-    const sh=p.shieldType||'pequeno';slot(SL.e,{key:'e'+sh+tec('escudo'),ic:'vazio',img:sh==='nenhum'?null:'s:'+sh,kbd:tec('escudo')});
-    const du=typeof durability!=='undefined'&&durability[(V8.armaD||p.weapon)]!=null&&typeof weaponMaxDur==='function'?Math.max(0,Math.min(1,durability[(V8.armaD||p.weapon)]/weaponMaxDur((V8.armaD||p.weapon)))).toFixed(2):null;
-    slot(SL.c,{key:'d'+(V8.armaD||p.weapon)+du+tec('arma'),ic:'vazio',img:'w:'+(V8.armaD||p.weapon),kbd:tec('arma'),du});
-    const CT=V8.cinto,ci=CT&&CT[V8.cintoI|0];
-    if(ci){const n=ci.n(),nome=typeof ci.nome==='function'?ci.nome():ci.nome;const toc=ci.k==='w:tochaArma';slot(SL.b,{key:'b'+(ci.k||ci.id)+n+tec('usar')+(toc&&p.torchOn?1:0),ic:'vazio',img:ci.k,n:null/* a quantidade já está no nome, embaixo */,vz:n<=0,aceso:toc&&p.torchOn,kbd:tec('usar'),du:toc?Math.min(1,(p.torch||0)/240).toFixed(2):null});
-      const px=CT[((V8.cintoI|0)+1)%CT.length],pk=px&&px!==ci?px.k:'';const PX_=document.querySelector('#hx .prox .in');if(PX_.k!==pk){PX_.k=pk;PX_.innerHTML=pk&&V8.img?V8.img(pk):'';}
-      const t=nome+(toc?'':'<small>×'+n+'</small>');if(B.it.t!==t)B.it.innerHTML=B.it.t=t;}
-    /* o nome da arma aparece ao trocar, depois some */
-    const an=(w.name||'')+(ESC[sh]?' · '+ESC[sh]:'');if(an!==armaAnt){armaAnt=an;armaT=5;B.ar.textContent=an;}armaT-=dt;B.ar.classList.toggle('calmo',armaT<=0&&!luta);
+    /* losangos por função; o gasto só aparece quando preocupa */
+    const wd=V8.armaD||p.weapon,w=WEAPONS[wd]||{},am=w.ammo?(p[w.ammo]|0):null,gas=id=>{if(typeof durability==='undefined'||durability[id]==null||typeof weaponMaxDur!=='function')return null;const f=Math.max(0,Math.min(1,durability[id]/weaponMaxDur(id)));return f<.5?f.toFixed(2):null;};
+    const du=gas(wd);slot(SL.d,{key:'d'+wd+du+am,ic:'vazio',img:'w:'+wd,n:am,vz:am===0,du});
+    const sh=p.shieldType||'pequeno',me=V8.maoE,de=me?gas(me):null;SL.e.classList.toggle('nada',!me&&sh==='nenhum');slot(SL.e,{key:'e'+(me||sh)+de,ic:'vazio',img:me?'w:'+me:sh==='nenhum'?null:V8.escudos?'k:esc_'+sh:'s:'+sh,du:de});
+    if(lz)slot(SL.c,{key:'l'+lz.k+lz.n+lz.on,ic:'tocha',img:lz.k,vz:lz.n<=0&&!lz.on,aceso:lz.on});
+    if(cu)slot(SL.b,{key:'c'+cu.k+cu.n,ic:'vazio',img:cu.k,n:cu.n,vz:cu.n<=0});
+    const CT=V8.cinto;if(CT)B.c4.forEach((el,i)=>{const c=CT[i],n=c&&c.k?c.n():0,on=(V8.cintoT||0)>0&&(V8.cintoI|0)===i,q=(c&&c.k||'')+'|'+n+'|'+on;if(c4V[i]===q)return;c4V[i]=q;
+      el.className=(c&&c.k?n>0?'':'fim':'nada')+(on?' on':'');el.innerHTML=(c&&c.k&&V8.img?V8.img(c.k)+'<em>'+n+'</em>':'')+'<kbd>'+(i+1)+'</kbd>';});
     /* almas */
     if(p.souls!==almas){if(almas>=0&&p.souls>almas){B.al.classList.remove('ganha');void B.al.offsetWidth;B.al.classList.add('ganha');}almas=p.souls;B.alb.textContent=(p.souls|0).toLocaleString('pt-BR');}
     }

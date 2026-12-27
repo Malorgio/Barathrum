@@ -6,7 +6,7 @@
    A porta abre de dia e tranca no sino da noite, como na vila (88f); de dentro, destranca e sai. */
 {
   const hyp=Math.hypot,pano=new THREE.MeshStandardMaterial({color:0x5a4c3c,map:texCloth,roughness:1}),barroM=new THREE.MeshStandardMaterial({color:0x7a5a42,roughness:.95}),ferroM=new THREE.MeshStandardMaterial({color:0x2c2a28,roughness:.6,metalness:.5});
-  const Q=[];V8.cidadesDentro=Q;let aqui=null;V8.casaCidadeAqui=()=>aqui;
+  const Q=[];Q.moveis=[];V8.cidadesDentro=Q;let aqui=null;V8.casaCidadeAqui=()=>aqui;
   for(const[fl,C]of[['fer',V8.ferrugal],['sel',V8.aurelia],['der',V8.derradeira],['ukh',V8.ukhumar]]){if(!C)continue;
     const L={m:[],d:[],p:[],b:[]};
     for(const c of C.CASAS){if(!c.morada||!c.porta)continue;
@@ -37,7 +37,7 @@
       Q.push(q);
       /* de dentro, à noite: destranca e sai */
       {const[a,b]=W(0,fh-.55),poe=()=>addInteract('vila',a,b,1.1,'Sair',()=>V8.porta.sai(q),{cond:()=>aqui===q});/* Ukhumar entra no fim da lista: o save conta os objetos pela ordem */if(fl==='ukh')queueMicrotask(poe);else poe();}}
-    for(const[k,m]of[['m',wood],['d',woodD],['p',pano],['b',barroM]])if(L[k].length)V8.junta(L[k],m,'cidadesDentro');}
+    for(const[k,m]of[['m',wood],['d',woodD],['p',pano],['b',barroM]])if(L[k].length)Q.moveis.push(V8.junta(L[k],m,'cidadesDentro'));}
   /* os móveis seguram o passo (no referencial da casa: a para a direita, b para a porta) */
   const dentro=(q,x,z,f=0)=>{const dx=x-q.cx,dz=z-q.cz,a=dx*q.rx+dz*q.rz,b=dx*q.fx+dz*q.fz;return Math.abs(a)<q.sh-f&&Math.abs(b)<q.fh-f;};
   const _col=collide;collide=function(pos,r,zone='vila'){_col(pos,r,zone);if(zone!=='vila')return;
@@ -47,7 +47,7 @@
       if(mx){pos.x=q.cx+q.rx*a+q.fx*b;pos.z=q.cz+q.rz*a+q.fz*b;}}};
   /* câmera: com você dentro, ela não sai pelas paredes nem pelo teto (como 88f na vila) */
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{const q=aqui;if(q){const dx=x-q.cx,dz=z-q.cz,a=dx*q.rx+dz*q.rz,b=dx*q.fx+dz*q.fz;
-    return y>q.y0+q.c.h-.35||Math.abs(a)>q.sh-.12||b<-q.fh+.12||b>q.fh-.12&&!(Math.abs(a)<.5&&y<q.y0+2.1);}return!!(_cb&&_cb(x,y,z));};
+    return y>q.y0+q.c.h-.35||Math.abs(a)>q.sh-.12||b<-q.fh+.12||b>q.fh-.12;/* a folha está sempre fechada: a câmera não passa pelo vão */}return!!(_cb&&_cb(x,y,z));};
   /* quem a rotina recolheu aparece em casa quando você entra; ao sair, volta a ficar só por trás da porta */
   const diaPorta=()=>!(V8.trancada?V8.trancada():(dayCycle.hour>=21||dayCycle.hour<5.2));
   const sai=(q,v)=>{v.emCasa=null;if(v.dentro){v.pos.x=q.c.porta.x;v.pos.z=q.c.porta.z;v.g.visible=false;}};
