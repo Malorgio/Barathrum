@@ -65,6 +65,7 @@ if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermer
 if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # píer, barco e ruína da Lagoa da Revelação
 if os.path.isdir('assets/serras'): dados['serras'] = pacote('serras', arquivos('assets/serras'))  # escultura das montanhas
 for _t in sorted(glob.glob('assets/trilha/*.m4a')): dados['trilha-' + _t.split('/')[-1][:-4]] = pacote('trilha-' + _t.split('/')[-1][:-4], {_t.split('/')[-1][:-4]: b64(_t)})  # trilha do mundo e da luta: uma peça por pacote
+dados['submerso'] = pacote('submerso', arquivos('assets/submerso'))  # areia, concha, crosta e cantaria do fundo do mar
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))

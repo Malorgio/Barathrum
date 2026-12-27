@@ -141,5 +141,5 @@
     if(s<-850&&!(V8.trapaca&&V8.trapaca.fly)){const k=Math.pow(clamp((-s-850)/150,0,1.15),1.4)*3.4*dt,v=I.paraTerra(p.x,p.z);p.x+=v[0]*k;p.z+=v[1]*k;}
     if(s<-760){if((aviso-=dt)<=0){aviso=38;if(s>-850)flashPrompt('A névoa fecha na frente. Para lá, a ilha some.');}}else aviso=Math.min(aviso,4);};
   /* a câmera não afunda na onda */
-  const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!=='vila'||V8.foto)return;const c=camera.position;if(c.x*c.x+c.z*c.z<4e6||!I.noMar(c.x,c.z))return;const y=onda(c.x,c.z)+.42;if(c.y<y){c.y=y;camera.updateMatrixWorld();}};
+  const _tc=V8.tickCam;V8.tickCam=function(dt){_tc(dt);if(!started||player.zone!=='vila'||V8.foto||V8.nado&&V8.nado.on&&V8.nado.emb)return;const c=camera.position;if(c.x*c.x+c.z*c.z<4e6||!I.noMar(c.x,c.z))return;const y=onda(c.x,c.z)+.42;if(c.y<y){c.y=y;camera.updateMatrixWorld();}};
 }

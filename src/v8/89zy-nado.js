@@ -12,8 +12,8 @@ if(!/[?&]nado=velho/.test(location.search)){
   /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
   const pulso=ph=>.80+.36*Math.exp(-Math.pow((ph-.74)/.17,2))+.20*Math.exp(-Math.pow((ph-.30)/.16,2))+.14*ss(1.,.74,ph)*ss(.6,.74,ph);
   const _ta=terrainAt;terrainAt=function(zn,x,z){const t=_ta(zn,x,z);if(!N.on||!t||!t.water||x!==player.pos.x||z!==player.pos.z)return t;
-    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.72:N.costas>.5?.45:(pesado()?1.05:N.d>.4?1.95:corre?2.75:1.9)*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
-  const _ph=pisoH;pisoH=function(x,z){return N.on&&N.d>.25&&lago(x,z)>1.35?groundH(x,z):_ph(x,z);};
+    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.72:N.costas>.5?.45:(pesado()?1.05:N.d>.4?(N.passo||1.95):corre?2.75:1.9)*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
+  const _ph=pisoH;pisoH=function(x,z){return N.on&&N.d>.25&&(lago(x,z)>1.35||V8.submerso&&V8.ilha.noMar(x,z))?groundH(x,z):_ph(x,z);};
 
   /* ---- corpo: mãos e pés por cinemática inversa ---- */
   const dn=V(0,-1,0),ey=V(0,1,0),ex=V(1,0,0),_a=V(),_b=V(),_n=V(),_p=V(),_k=V(),_f=V(),q1=Q(),q2=Q(),q3=Q(),qx=Q(),eu=new THREE.Euler();
@@ -89,13 +89,13 @@ if(!/[?&]nado=velho/.test(location.search)){
       if(N.toque>0){N.toque-=dt;if(!V8.segurando('agachar')){N.toque=0;N.quer=false;}}/* toque curto: volta à tona */
       if(N.quer&&!pes&&N.d>.5&&!N.disse){N.disse=1;flashPrompt(V8.tecla('pular')+' sobe · segurar '+V8.tecla('agachar')+' desce · o olhar aponta o rumo');}
       let av=N.quer?(pes?.80:cima?-1.55:desce?1.45:N.d<.9?1.35:clamp(olha*fr*1.25,-1.5,1.5)-.03):N.d>0?-(pes?.75:1.55):0;if(N.fundo&&!N.quer&&N.st<20)av=.2;
-      N.vy+=(av-N.vy)*Math.min(1,dt*3.4);const antes=N.d;N.d=clamp(N.d+N.vy*dt,0,max);if(N.d===0||N.d===max)N.vy=0;if(N.quer&&!pes&&N.vy<0&&N.d<.35)N.quer=false;
+      N.vy+=(av-N.vy)*Math.min(1,dt*3.4);const antes=N.d;N.d=clamp(N.d+N.vy*dt,0,max);if(N.corpo)N.corpo(dt);/* a pedra do fundo e o ar preso (89zzs) */if(N.d===0||N.d===max)N.vy=0;if(N.quer&&!pes&&N.vy<0&&N.d<.35)N.quer=false;
       N.fundo=pes&&N.d>.4&&N.d>=max-.12&&N.quer;if(N.fundo&&N.st>45&&!V8.agachado&&max<1.9)N.quer=false;
       /* ar */
-      const sob=N.d>.42;if(sob){N.ar=Math.max(0,N.ar-dt/(anda?(corre?34:44):56)*(N.st<15?1.35:1));if((boT-=dt)<0){boT=N.ar<.3?.5:1.5+Math.random();bolha(N.ar<.3?7:3);if(Math.random()<.5)som('bolhas',.22);}
+      const sob=N.d>.42,semAr=sob&&!N.arAqui,vinha=N.semAr;N.semAr=semAr;if(semAr){N.ar=Math.max(0,N.ar-dt*(N.folego||1)/(anda?(corre?34:44):56)*(N.st<15?1.35:1));if((boT-=dt)<0){boT=N.ar<.3?.5:1.5+Math.random();bolha(N.ar<.3?7:3);if(Math.random()<.5)som('bolhas',.22);}
         if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Suba.');}}
         if(N.ar<=0){player.hp-=dt*9;camShake=Math.max(camShake,.05);if((coT-=dt)<0){coT=1.6;som('gargarejo',.6,1,{prio:1});}if(player.hp<=0){player.hp=0;die();return;}}}
-      else{if(antes>.42){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
+      else{if(vinha){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);if(!sob){anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
       N.modo=N.fundo?'fundo':sob?'mergulho':N.costas>.5?'boia':pes?'pesado':anda?'peito':'parado';
       /* passada */
       const nada=anda&&!N.fundo&&N.costas<.5?1:0;N.nd=(N.nd||0)+(nada-(N.nd||0))*Math.min(1,dt*3.2);const T=sob?2.15:pes?1.35:corre?1.18:1.75,p0=N.ph;
@@ -133,8 +133,8 @@ if(!/[?&]nado=velho/.test(location.search)){
   V8.tickCam=function(dt){const w=ss(0,1,N.w),g=P.g.position,y=g.y;if(w>0&&N.on){const alvo=N.d>.42?C.y+.45:N.nivel+.42;g.y=mix(y,alvo-1.62,w);if(V8.fp>.5)g.y=y;}_tc(dt);g.y=y;if(w>0)P.g.updateMatrixWorld(true);
     const c=camera.position;if(N.on&&!V8.foto){const cima=N.nivel+.16,baixo=N.nivel-.14;N.emb=N.d>.62?1:N.d<.50?0:N.emb||0;if(V8.fp>.5)N.emb=c.y<N.nivel?1:0;if(N.emb){const y0=c.y;c.y=clamp(c.y,groundH(c.x,c.z)+.2,baixo);if(V8.fp<.5&&Math.abs(c.y-y0)>.02){_a.set(player.pos.x,C.y+.45,player.pos.z);camera.lookAt(_a);}}else c.y=Math.max(c.y,cima);camera.updateMatrixWorld();}
     N.olho&&N.olho();
-    const s=N.on&&camera.position.y<N.nivel;if(s!==!!N.sub){N.sub=s;if(s)som('bolhas',.4);}surdo(s?1:0);teto.visible=muro.visible=s;
-    if(s){const d=.05+.95*(1-(dayCycle.darkness||0)),f=scene.fog;UV.ceu.value.copy(f.color).multiplyScalar(.62);const fu=ss(0,7,N.nivel-camera.position.y);fc.setRGB(.034,.046,.032).multiplyScalar(d*mix(1.25,.45,fu));f.color.copy(fc);f.density=.092;scene.background.copy(fc);V8.aerial.hor.value.copy(fc);UV.nev.value.copy(fc);UV.den.value=.092;teto.position.set(camera.position.x,N.nivel,camera.position.z);muro.position.copy(camera.position);
+    const s=N.on&&camera.position.y<N.nivel;if(s!==!!N.sub){N.sub=s;if(s)som('bolhas',.4);}surdo(s?1:0);const meu=s&&N.ver?N.ver():(N.fora&&N.fora(),false);teto.visible=muro.visible=s&&!meu;
+    if(s&&!meu){const d=.05+.95*(1-(dayCycle.darkness||0)),f=scene.fog;UV.ceu.value.copy(f.color).multiplyScalar(.62);const fu=ss(0,7,N.nivel-camera.position.y);fc.setRGB(.034,.046,.032).multiplyScalar(d*mix(1.25,.45,fu));f.color.copy(fc);f.density=.092;scene.background.copy(fc);V8.aerial.hor.value.copy(fc);UV.nev.value.copy(fc);UV.den.value=.092;teto.position.set(camera.position.x,N.nivel,camera.position.z);muro.position.copy(camera.position);
       hemi.intensity*=.78;dirApaga(mix(.5,.12,fu));
       if(Math.random()<.35&&V8.particula){const a=Math.random()*TAU,r=.8+Math.random()*3;V8.particula(camera.position.x+Math.cos(a)*r,camera.position.y+(Math.random()-.5)*2,camera.position.z+Math.sin(a)*r,{l:3,v:[.05,-.02,.03],g:0,s:.012,a:.22*d,c:[.30,.34,.24]});}}};
   const luz=[];const dirApaga=k=>{if(!luz.length)scene.traverse(o=>{if(o.isDirectionalLight)luz.push(o);});for(const o of luz)o.intensity*=k;};
