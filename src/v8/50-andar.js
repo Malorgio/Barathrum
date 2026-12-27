@@ -40,7 +40,7 @@
       else{const q=(p-st)/(1-st),E=q*q*(3-2*q);f=SL*(-0.5+E);y=0.085*(1-ss(0,0.25,q))+Math.sin(Math.PI*Math.min(1,q*1.05))*mix(0.075,0.30,run)*(1-0.35*q);pit=mix(mix(0.62,0.95,run),-0.30*(1-run*0.8),ss(0.05,0.85,q));
         /* na corrida o calcanhar sobe atrás, cedo, e o joelho vem alto na frente */if(eu*run>0){const h=eu*run;y+=h*0.20*Math.sin(Math.PI*ss(0,0.72,q));f-=h*0.10*SL*Math.sin(Math.PI*Math.min(1,q*1.5))*(q<0.67?1:0);pit+=h*0.45*Math.sin(Math.PI*ss(0,0.7,q));}}
       /* furtivo: a ponta do pé toca antes do calcanhar, e o pé sobe reto, sem raspar */if(ag>0){pit=mix(pit,p<st?0.20*(1-ss(0,0.45,p/st))+0.42*ss(0.70,1,p/st):0.42*(1-ss(0,0.5,(p-st)/(1-st)))+0.20*ss(0.6,1,(p-st)/(1-st)),ag);}
-      f*=mv;y*=mv;pit*=mv;const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)+(o.block||o.atk?0.06:gu*0.042)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.15:0.16)*(1-mv*0.72));
+      f*=mv;y*=mv;pit*=mv;const wd=m.leg[0]*mix(1.22,mix(0.80,0.45,run),mv)+(o.block||o.atk?0.06:gu*0.048)+ag*0.035,off=ag*(i?-0.17:0.15)*idle+(i?-1:1)*idle*0.055+(o.block||o.atk?(i?-0.13:0.15)*(1-mv*0.7):gu*(i?-0.17:0.17)*(1-mv*0.72));
       const fx=s*wd+f*S.dx,fz=f*S.dz+off*(1-mv*0.5);
       const wx=gx+(fx*cy+fz*sy)*sc,wz=gz+(-fx*sy+fz*cy)*sc,gr=o.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(gx,gz))/sc,-0.35,0.45):0;
       const sl=o.zone==='vila'?clamp(Math.atan2(pisoH(wx+sy*0.22,wz+cy*0.22)-pisoH(wx-sy*0.22,wz-cy*0.22),0.44),-0.5,0.5):0;
@@ -50,7 +50,7 @@
     const lean=mv*(0.035+0.02*v)*S.dz+run*0.06+w*0.03;S.lean+=(lean-S.lean)*e;
     k.hips.position.set(shift*0.046-s1*0.016*mv*(1-run),hy,0);
     k.hips.rotation.set(S.lean*0.35+arr*0.4+ag*0.26,-s1*0+c1*(0.10+run*0.10)*mv*S.dz,shift*0.058+s1*0.045*mv*(1-run*0.4)+clamp(S.turn*0.012*v*0.3,-0.12,0.12)+cur*0.45);
-    if(gu>0&&!o.atk){k.hips.rotation.y+=gu*0.24*(1-mv*0.5);k.hips.rotation.x+=gu*0.05;k.hips.position.z+=gu*0.015;}if(fe>0)k.hips.rotation.z-=fe*0.035;
+    if(gu>0&&!o.atk){k.hips.rotation.y+=gu*0.24*(1-mv*0.5);k.hips.rotation.x+=gu*0.025;k.hips.position.z+=gu*0.015;}if(fe>0)k.hips.rotation.z-=fe*0.035;
     k.hips.updateMatrix();_q.copy(k.hips.quaternion).invert();
     const A=[[k.legL,J.kneeL,J.ankleL],[k.legR,J.kneeR,J.ankleR]];
     for(let i=0;i<2;i++){const t=P_[i],l=A[i];_v.set(t[0],t[1]+ankleH,t[2]).sub(k.hips.position).applyQuaternion(_q);_v.x-=(i?1:-1)*m.leg[0];_v.y-=m.leg[1];
@@ -60,6 +60,7 @@
     k.torso.position.y=m.torso+br*(0.0035+0.0055*idle)*(1+w)*(1+1.8*(o.cansa||0));
     if(!o.atk&&!o.roll&&!o.hurt){
       k.torso.rotation.set(S.lean*0.40+br*(0.012+0.016*idle)*(1-mv*0.5)*(1+1.8*(o.cansa||0))+(o.stoop||0)+arr*0.3+ag*0.26+0.16*(o.cansa||0)*idle,-c1*(0.09+run*0.10*(1+0.7*eu))*mv*S.dz*(1-0.5*ag)+olha*(0.045+0.10*ag),-k.hips.rotation.z*0.45+cur*0.35);
+      /* porte: peito aberto, ombro atrás, queixo no horizonte */const po=(k.porte??(k.porte=k.spec8&&(k.spec8.player?1:k.spec8.vida?.75:0)||0))*(1-ag)*(1-fe)*(1-fq)*(1-.7*run)*(1-.6*(o.cansa||0));if(po>0){k.torso.rotation.x-=po*.060;k.waist.rotation.x-=po*.018;}
       const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz,tj=k.spec8&&k.spec8.traje,out=0.075+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:0.03:0);
       if(o.cold){k.armL.rotation.set(-0.62,0.35,0.30);k.armR.rotation.set(-0.62,-0.35,-0.30);J.elbowL.rotation.set(-1.75,0,0.35);J.elbowR.rotation.set(-1.75,0,-0.35);}
       else{
@@ -79,7 +80,7 @@
       if(!o.block&&!o.charge){const q=(a,x,y,z,h)=>a.rotation.set(mix(a.rotation.x,x,h),mix(a.rotation.y,y,h),mix(a.rotation.z,z,h)),vai=Math.sin(S.t*1.9)*0.022*(1-mv)+lag*0.05*mv;
         if(gu>0){q(k.armR,-0.30+br*0.020+vai,-0.12,0.20,gu);q(J.elbowR,-1.08-br*0.018-vai,0,-0.12,gu);
           if(!o.light){q(k.armL,mix(-0.34,-0.58,gE)+br*0.018-vai*.6,mix(0.10,0.26,gE),mix(-0.24,0.02,gE),gu);q(J.elbowL,mix(-1.12,-1.34,gE)-br*0.014,0,mix(0.16,0.32,gE),gu);}
-          k.torso.rotation.x+=gu*0.085;k.torso.rotation.y+=gu*0.15;k.waist.rotation.x+=gu*0.03;if(k.neck){const h=gu*.9;k.neck.rotation.y=mix(k.neck.rotation.y,-(k.hips.rotation.y+k.torso.rotation.y+k.waist.rotation.y)*.62,h);k.neck.rotation.x=mix(k.neck.rotation.x,-0.13,h);}}
+          k.torso.rotation.x+=gu*0.020;k.torso.rotation.y+=gu*0.20;k.waist.rotation.x+=gu*0.03;if(k.neck){const h=gu*.9;k.neck.rotation.y=mix(k.neck.rotation.y,-(k.hips.rotation.y+k.torso.rotation.y+k.waist.rotation.y)*.62,h);k.neck.rotation.x=mix(k.neck.rotation.x,-0.13,h);}}
         /* ferido em descanso: a mão aperta o flanco e o tronco dobra para ele */
         if(fe>0){const h=fe*(1-gq)*(1-run)*(o.light?0:1);k.torso.rotation.x+=fe*0.13;k.torso.rotation.z+=fe*0.09;if(h>0){q(k.armL,-0.10+br*0.02,0.86,-0.02,h);q(J.elbowL,-1.52,0,0.05,h);}}
         /* frio: braços fechados no peito, ombro alto, um tremor curto que vem e passa */

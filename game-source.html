@@ -8172,7 +8172,7 @@ function compassTarget(){
   return null;
 }
 /* ---- aparência / criação (Dark Souls): sexo, altura, porte, rosto, cabelo ---- */
-player.appearance={name:'',sex:'masculino',height:'normal',build:'normal',face:'sereno',
+player.appearance={name:'',sex:'masculino',height:'normal',build:'normal',face:'sereno',age:'adulto',scar:'nenhuma',
   hair:'longo',hairColor:0x3a2c20,beard:'curta',skin:0x9a8874,cloth:'classe'};
 player.appearanceBonus={};
 function appearanceBonus(a){
@@ -8523,8 +8523,10 @@ const CREATOR_OPTS=[
  ['sex','Sexo',[['masculino','Masculino'],['feminino','Feminino']]],
  ['height','Altura',[['baixo','Baixo'],['normal','Normal'],['alto','Alto'],['muitoAlto','Muito alto']]],
  ['build','Porte',[['magro','Magro'],['normal','Normal'],['forte','Forte'],['pesado','Pesado']]],
- ['face','Rosto',[['sereno','Sereno'],['marcado','Marcado'],['feroz','Feroz'],['cicatriz','Cicatriz']]],
- ['hair','Cabelo',[['longo','Longo'],['ondulado','Longo ondulado'],['repartido','Repartido ao meio'],['queixo','Na altura do queixo'],['curto','Curto'],['picado','Picado'],['repicado','Repicado'],['jogado','Para trás'],['cacheado','Cacheado'],['cuia','Cuia'],['raspado','Raspado'],['viking','Lados raspados'],['moicano','Moicano'],['tranca','Trança'],['rabo','Rabo de cavalo'],['coque','Coque'],['tonsura','Tonsura'],['entradas','Entradas'],['careca','Careca']]],
+ ['face','Rosto',[['sereno','Sereno'],['marcado','Marcado'],['feroz','Feroz']]],
+ ['age','Idade',[['jovem','Jovem'],['adulto','Adulto'],['maduro','Maduro'],['velho','Velho']]],
+ ['scar','Cicatriz',[['nenhuma','Nenhuma'],['olho','Sobre o olho'],['face','Na face'],['boca','Na boca'],['nariz','No nariz'],['testa','Na testa'],['queixo','No queixo'],['garra','Garra'],['queimado','Queimadura']]],
+ ['hair','Cabelo',[['longo','Longo'],['ondulado','Longo ondulado'],['repartido','Repartido ao meio'],['queixo','Na altura do queixo'],['curto','Curto'],['picado','Picado'],['repicado','Repicado'],['jogado','Para trás'],['cuia','Cuia'],['raspado','Raspado'],['viking','Lados raspados'],['moicano','Moicano'],['tranca','Trança'],['rabo','Rabo de cavalo'],['coque','Coque'],['tonsura','Tonsura'],['entradas','Entradas'],['careca','Careca']]],
  ['beard','Barba',[['nenhuma','Nenhuma'],['rala','Rala'],['falhada','Falhada'],['curta','Curta'],['bigode','Bigode'],['cavanhaque','Cavanhaque'],['suicas','Suíças'],['queixo','Só o queixo'],['cheia','Cheia'],['longa','Longa'],['bifida','Partida'],['atada','Atada']]],
  ['skin','Pele',[0xd8b898,0xb08a68,0x8a6248,0x5f4230,0x9a8874]],
  ['hairColor','Cor do cabelo',[0x2c241c,0x5a4632,0x9a5228,0xb8b0a0,0x6e1420,0x3c4a5a]]];

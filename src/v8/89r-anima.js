@@ -103,6 +103,8 @@
     quieto(P,dt,!(P.gs&&(P.gs.gu>.02||P.gs.fe>.05||P.gs.fr>.05))&&!(V8.agacha>.05)&&!V8.gestoOn&&!player.dead&&player.atkT<=0&&!player.blocking&&player.rollT<=0&&!player.charging,['Idle_Loop','Idle_Loop','Idle_LookAround_Loop'],false);
     for(const o of villagers){const k=o.k;if(!k||!k.g||!k.g.parent||!k.m8)continue;const d=Math.hypot(k.g.position.x-px,k.g.position.z-pz);
       quieto(k,dt,!o.dead&&!(o.atkT>0)&&!(o.hurtT>0)&&d<22&&k.g.visible,IDLE,!k.tool);}};
-  const _pa=V8.poseAll;V8.poseAll=function(dt){if(dt>0)V8.anima.quietos(Math.min(dt,.05));_pa(dt);};
+  const _pa=V8.poseAll;V8.poseAll=function(dt){if(dt>0)V8.anima.quietos(Math.min(dt,.05));_pa(dt);
+    /* o herói parado: por cima do clipe, o tronco abre, os braços descolam do corpo e a cabeça sobe */
+    if(dt>0&&P.an&&/^Idle/.test(P.an.nome)&&P.an.w>.01&&!player.dead){const h=ss(Math.min(1,P.an.w));P.torso.rotateX(-.085*h);P.waist&&P.waist.rotateX(-.02*h);if(P.neck)P.neck.rotateX(.055*h);P.armL.rotateZ(-.07*h);P.armR.rotateZ(.07*h);P.armL.rotateX(.07*h);P.armR.rotateX(.07*h);}};
   const ss=t=>t*t*(3-2*t);
 }

@@ -20,10 +20,11 @@
 
   /* ---- a aparência vai para o corpo que se vê ---- */
   const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.hairColor,
-      girth:{magro:.88,normal:1,forte:1.08,pesado:1.2}[a.build]||1,wide:{magro:.95,normal:1,forte:1.08,pesado:1.1}[a.build]||1,
+      girth:{magro:.92,normal:1,forte:1.06,pesado:1.2}[a.build]||1,wide:{magro:.95,normal:1,forte:1.08,pesado:1.1}[a.build]||1,
       hairLen:{longo:fem?.24:.18,tranca:.12,coque:.1,rabo:.12,repartido:.16,ondulado:.18,viking:.12,queixo:.12,careca:0,raspado:.01,moicano:.03}[a.hair]??.05,bald:a.hair==='careca'?1:0,cabe:{longo:'long01',curto:'short02',picado:'short01',repicado:'short04',queixo:'bob01',tranca:'braid01',rabo:'ponytail01'}[a.hair]||(a.hair==='careca'?undefined:a.hair)||'short02',
       beard:fem||a.beard==='nenhuma'?0:a.beard==='curta'||!a.beard?.12:.2,barba:a.beard||'curta',stub:fem||a.beard!=='nenhuma'?0:.25,
-      gaunt:{sereno:.5,marcado:.8,feroz:1.05,cicatriz:.7}[a.face]??.6,old:a.face==='marcado'?.25:0};return L;};
+      mus:{magro:.62,normal:.92,forte:1,pesado:.9}[a.build]??.92,cic:a.scar&&a.scar!=='nenhuma'?a.scar:a.face==='cicatriz'?'face':0,
+      gaunt:{sereno:.5,marcado:.8,feroz:1.05,cicatriz:.7}[a.face]??.6,old:{jovem:0,adulto:.26,maduro:.60,velho:.95}[a.age]??.2};return L;};
   const _aa=applyAppearance;
   applyAppearance=function(){_aa();
     for(const m of playerHairParts)if(m.parent)m.parent.remove(m);playerHairParts=[];playerBeardPart=null;/* o cabelo de caixa do boneco antigo não sobe mais */
@@ -34,7 +35,7 @@
   let RR=null,RS=null,RC=null,ryaw=-.45,arr=null,emp=null,vivo=false,quadro='meio';
   /* a câmera chega perto do que está sendo escolhido: [altura do olhar, distância], em alturas do corpo */
   const PLANOS={corpo:[.53,3.2],meio:[.70,2.05],rosto:[.865,1.5]},cam=[.53,3.2];
-  const DE={name:'meio',face:'rosto',hair:'rosto',beard:'rosto',skin:'rosto',hairColor:'rosto'};
+  const DE={name:'meio',face:'rosto',age:'rosto',scar:'rosto',hair:'rosto',beard:'rosto',skin:'rosto',hairColor:'rosto'};
   /* quem acabou de sair da água não traz arma: arco, aljava, tocha e escudo somem do retrato e voltam depois */
   const TRALHA=()=>[quiver,backBow,beltTorch,handFlame,P.shield,P.sword,P.cape];
   const retrato=cv=>{if(!RR){RR=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});RR.setPixelRatio(Math.min(devicePixelRatio||1,2));
