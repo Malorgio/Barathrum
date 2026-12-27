@@ -25,12 +25,12 @@ Valor efetivo `ef`: cada ponto até 30 vale 1; de 31 a 60 vale 0,5; de 61 a 99 v
 
 | Atributo | O que faz | Conta de partida |
 |---|---|---|
-| Vigor | vida, frio e doença | vida `50 + 6 × ef` |
+| Vigor | vida, frio e doença; tônicos | vida `50 + 6 × ef`; tônico dura até +60% e rende até +30% |
 | Fôlego | golpes, esquivas e carga | fôlego `70 + 3 × ef`; peso vestido `28 + 1,5 × ef` kg |
 | Força | arma pesada, firmeza do escudo | pela nota da arma |
-| Agilidade | lâmina leve, qualidade da esquiva | pela nota da arma |
+| Agilidade | lâmina leve, qualidade da esquiva, mãos | pela nota da arma; gestos `-0,4% × ef`; espera de comida e bebida |
 | Percepção | arco, besta e ponto fraco | pela nota da arma |
-| Inteligência | remédios, óleos e reparo; sem magia | conserto `-0,7% × ef`; curativo `+0,4% da vida × ef`; óleos por fazer |
+| Inteligência | remédios, óleos e reparo; sem magia | conserto `-0,7% × ef`; curativo `+0,4% da vida × ef`; gestos `-0,3% × ef`; espera de curativo, tônico e óleo ([STATUS-E-CINTO.md](STATUS-E-CINTO.md)) |
 | Carisma | preços e conversas | como hoje |
 | Sorte | achados e golpe crítico | crítico `3% + 0,3% × ef`, fere 1,5 vez |
 
