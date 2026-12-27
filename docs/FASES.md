@@ -69,7 +69,7 @@ O que falta para a fase 2 entrar no jogo está no `LEIA.md` da prévia. Pontos d
 
 ## 2. A ilha
 
-Mapa com zoom, fora do jogo: `previas/ilha-zoom/mapa.html`, feito em 23/12. Refazer os dados quando o relevo ou as estradas mudarem.
+Mapa com zoom, fora do jogo: `previas/ilha-zoom/mapa.html`, feito em 23/12 e refeito em 27/12 com as cidades novas. Refazer os dados quando o relevo ou as estradas mudarem.
 
 Documentos: `previas/ilha-mapa/LEIA.md`, `previas/ilha-fase2/LEIA.md`, [MAPA-COLOSSAL.md](MAPA-COLOSSAL.md).
 
