@@ -140,7 +140,7 @@
 
   /* losango pintado: aro de latão gasto e a pintura dentro, sem a moldura oval dela */
   const los=(k,cor,c)=>'<div class="lz '+(c||'')+'" style="--g:'+cor+'"><b><b><b style="background-image:url(@DADOS@hud/'+k+'.jpg)"></b></b></b></div>';
-  const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190']};
+  const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190'],envenenado:['envenenado','120,190,70'],imundo:['imundo','150,115,70']};
   const hx=document.createElement('div');hx.id='hx';
   hx.innerHTML='<div class="vit rec">'+los('vida','190,50,40','cor')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura'],['to off','Chama da tocha']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'<div class="est"></div></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
@@ -172,7 +172,7 @@
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
     const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,U*118);enche(to,(p.torch||0)/240,dt);}
     /* estados: pictograma sempre, palavra só quando acabou de aparecer */
-    const L=[];if(p.wet>40)L.push('molhado');if(p.cold>60)L.push('gelando');if(p.bleed>0)L.push('sangrando');if(p.hunger<25)L.push('faminto');if(p.thirst<25)L.push('sede');if(p.diseases&&p.diseases.length)L.push('doente');if(V8.agachado)L.push('furtivo');const grave=k=>k==='sangrando'||k==='gelando'&&p.cold>80||k==='faminto'&&p.hunger<10||k==='sede'&&p.thirst<10;
+    const L=[];if(p.wet>40)L.push('molhado');if(p.cold>60)L.push('gelando');if(p.bleed>0)L.push('sangrando');if(p.hunger<25)L.push('faminto');if(p.thirst<25)L.push('sede');if(p.diseases&&p.diseases.length)L.push('doente');if(V8.apuro&&V8.apuro.E.ven>0)L.push('envenenado');if(V8.oficio&&V8.oficio.imundo())L.push('imundo');if(V8.agachado)L.push('furtivo');const grave=k=>k==='sangrando'||k==='envenenado'||k==='gelando'&&p.cold>80||k==='faminto'&&p.hunger<10||k==='sede'&&p.thirst<10;
     const now=performance.now();for(const k of L)if(!estados.has(k))estados.set(k,now);for(const k of[...estados.keys()])if(!L.includes(k))estados.delete(k);
     const chave=L.map(k=>k+(now-estados.get(k)<2600?'+':'')+(grave(k)?'!':'')).join();if(chave!==estAnt){estAnt=chave;
       B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2600?'novo':'')+(grave(k)?' grave':'')+'" aria-label="'+k+'">'+los(...EST[k])+'<em>'+({sede:'com sede'}[k]||k)+'</em></span>').join('');}

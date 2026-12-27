@@ -7,6 +7,8 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 - **Ficam 279, saem 111.** Além dos 210 da lista ficaram o que o mundo produz e gasta (carne, lenha, sebo, preparos de erva) e as quinze coisas das três vidas.
 - **Save antigo:** o que saiu vira o item que o substitui, ou o preço em Lume. Quem o vestia ou empunhava passa a usar o substituto.
 
+**27/12:** entraram martelo de reparo, galho seco, retalhos, sabão de cinza, tônico de mel-de-sino, elixir de raiz-de-ferro e os antídotos de lâmina, cova e fera; o caldo de salsa-d'água voltou. A lista que vale é a do jogo: `tabela` no console. Ver [STATUS-E-CINTO.md](STATUS-E-CINTO.md).
+
 ## Raros para cima
 
 | Item | O que faz | Lume | Ícone |
@@ -143,7 +145,6 @@ Carcath, Lista no Cabo, Cota de malha longa, Ferrath, Cofre Úmido, Nivath, Meta
 | Remédio | Antídoto amargo |
 | Mel com cera | Curativo com mel |
 | Chá de ervas | Chá de amarga |
-| Caldo de salsa-d'água | Chá de amarga |
 | Tocha de pano e sebo | Tocha de pinho |
 | Carvão vegetal | Carvão |
 | Couro cru | Couro curtido |

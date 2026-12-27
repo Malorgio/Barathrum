@@ -49,9 +49,10 @@ progressao:{
   const linha=(ic,n,o,r,c)=>'<div class="it '+c+'">'+(ic?'<span class="q">'+ic+'</span>':'')+'<b>'+esc(n)+'</b><small>'+o+'</small>'+r+'</div>';
   const vai=(a,b,u='')=>'<span class="r">'+a+u+(b!==a?'<em>▸ '+b+u+'</em>':'')+'</span>';
   const cresce=(k,a)=>{const b=mais(a,k),L=[],mao=[player.weapon,V8.maoE];
-    if(k==='vig')L.push(linha('','Vida','o quanto você aguenta',vai(G.vida(a),G.vida(b)),'sq'));
+    if(k==='vig')L.push(linha('','Vida','o quanto você aguenta',vai(G.vida(a),G.vida(b)),'sq'),...(V8.espera?V8.espera.ficha('vig',a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')):[]));
     if(k==='fol')L.push(linha('','Fôlego','golpes e esquivas seguidas',vai(G.folego(a),G.folego(b)),'sq'),linha('','Peso que veste','armadura, armas e escudo',vai(N1(G.veste(a)),N1(G.veste(b)),' kg'),'sq'));
     if(k==='int')L.push(linha('','Conserto','desconto ao reparar',vai(N1(.7*ef(a.int)),N1(.7*ef(b.int)),'%'),'sq'),linha('','Curativo','vida a mais em cada um',vai(N1(.4*ef(a.int)),N1(.4*ef(b.int)),'%'),'sq'));
+    if(V8.espera&&(k==='int'||k==='agi'))L.push(...V8.espera.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
     if(k==='car')L.push(linha('','Preços','desconto na conversa de balcão',vai(N1(clampV((ef(a.car)-10)*.48,-15,45)),N1(clampV((ef(b.car)-10)*.48,-15,45)),'%'),'sq'));
     if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.3*ef(a.sor)),N1(3+.3*ef(b.sor)),'%'),'sq'));
     const W=[...ownedWeapons].filter(w=>WEAPONS[w]&&(G.regra(w).p===k||G.regra(w).g[k])).sort((x,y)=>mao.includes(y)-mao.includes(x)||(G.falta(x,a)>0)-(G.falta(y,a)>0)||G.dano(y,a)-G.dano(x,a));
