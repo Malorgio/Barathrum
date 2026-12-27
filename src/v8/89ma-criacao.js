@@ -51,7 +51,7 @@
     const R=retrato(cv);if(cv.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);RC.aspect=w/h;RC.updateProjectionMatrix();
     const H=1.85*P.g.scale.y,t=performance.now()/1000,naOrigem=cv.parentNode!==rt,al=PLANOS[naOrigem?'corpo':quadro],k=1-Math.exp(-Math.min(.1,t-(desenha.t||t))*4.5);desenha.t=t;for(const i of[0,1])cam[i]+=(al[i]-cam[i])*k;
     RC.position.set(0,H*(cam[0]+.05),H*cam[1]);RC.lookAt(0,H*cam[0],0);
-    if(P.g.parent!==RS)RS.add(P.g);for(const o of TRALHA())o.visible=naOrigem&&o===P.sword;
+    if(P.g.parent!==RS)RS.add(P.g);for(const o of TRALHA())o.visible=naOrigem&&(o===P.sword||o===P.shield&&player.shieldType!=='nenhum'||o===backBow&&player.weapon==='arco');
     P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);R.render(RS,RC);};
   const liga=cv=>{retrato(cv);empresta();if(!vivo){vivo=true;desenha(cv);}},desliga=()=>{vivo=false;devolve();};
 
@@ -112,6 +112,16 @@
   #classPanel ul{list-style:none;margin:0 0 4vh;padding:0;font:400 max(16px,2.35vh)/1.6 Alegreya,serif}#classPanel li{font:inherit!important;color:#d5cbb8!important;padding:0!important;margin:0!important;border:0!important;background:none!important}#classPanel ul b{font-weight:400;color:#f0dcae}
   `;
   document.head.appendChild(css);
+  css.textContent+=`
+  #classPanel .v8cl{top:6vh}#classPanel .v8cl h3{font:400 4.2vh/1.1 Alegreya,serif!important;margin:0 0 3.4vh!important}
+  #classPanel .v8c{padding:.75vh 0!important;font-size:2.4vh!important;line-height:3vh!important;color:rgba(205,191,159,.75)!important}#classPanel .v8c.sel{color:#f4ecd9!important}#classPanel .v8c small{display:block;font:400 max(13px,1.7vh)/2.1vh Alegreya,serif;color:rgba(178,166,140,.9);letter-spacing:0}
+  #classPanel .v8cv{margin-top:1.4vh;font-size:2vh!important}#classPanel .v8cr canvas{left:19vw}
+  #classPanel .lo9{position:absolute;z-index:1;left:29vw;width:36vw;bottom:9vh;text-align:center;font:italic 400 max(15px,2.05vh)/1.5 Alegreya,serif;color:#cbbf9f;text-shadow:0 1px 4px #000,0 0 12px #000;text-wrap:balance}
+  #classPanel .v8cf{left:auto;right:6.6vw;width:46vh;top:6vh;font:400 max(14px,2vh)/1.2 Alegreya,serif;color:#cdbf9f}#classPanel .v8cf h4{font:400 4.2vh/1.1 Alegreya,serif;color:#f4ecd9;display:flex;justify-content:space-between;align-items:baseline;padding-bottom:1.2vh;background:linear-gradient(90deg,rgba(211,176,108,.5),rgba(211,176,108,.12)) 0 100%/100% 1px no-repeat}#classPanel .v8cf h4 i{font:italic 400 2.2vh/1 Alegreya,serif;color:#cdbf9f}
+  #classPanel .at9{display:grid;grid-template-columns:15vh 1fr 4.4vh;align-items:center;margin:1.2vh 0;row-gap:.2vh}#classPanel .at9 b{font-weight:400;line-height:4vh;font-size:2.15vh}#classPanel .at9 b.f{color:#f4ecd9}#classPanel .at9 b.n{text-align:right;font-size:3.3vh}#classPanel .at9 .ba{height:max(6px,1vh)}
+  #classPanel .tr9{display:flex;padding:1.6vh 0 1.2vh;background:linear-gradient(90deg,rgba(211,176,108,.5),rgba(211,176,108,.12)) 0 0/100% 1px no-repeat}#classPanel .tr9 div{flex:1;text-align:center;font-size:1.7vh;color:#a99d84}#classPanel .tr9 b{display:block;font-weight:400;font-size:3.5vh;line-height:4vh;color:#f4ecd9}#classPanel .tr9 small{font-size:1.7vh;color:#a99d84}
+  #classPanel .cm9{padding-bottom:.6vh;background:linear-gradient(90deg,rgba(211,176,108,.5),rgba(211,176,108,.12)) 0 100%/100% 1px no-repeat}#classPanel .gr9{display:grid;grid-template-columns:repeat(4,1fr);gap:1vh 1.6vh;margin-top:1.4vh}#classPanel .ci9{text-align:center;font-size:max(12px,1.6vh);line-height:1.9vh;color:rgba(205,191,159,.85)}#classPanel .ci9 span{position:relative;display:block;height:8.4vh;width:8.4vh;margin:0 auto .5vh;background:rgba(7,7,6,.62);box-shadow:inset 0 0 0 1.5px rgba(211,176,108,.5)}#classPanel .ci9 img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;filter:brightness(1.3) drop-shadow(0 2px 3px #000)}#classPanel .ci9 em{position:absolute;right:.7vh;bottom:.3vh;font:500 max(12px,1.7vh)/1 Alegreya Sans,sans-serif;font-style:normal;color:#f4ecd9;text-shadow:0 0 4px #000}#classPanel .ci9 .lu9{display:flex;align-items:center;justify-content:center;font-size:3.2vh;color:#f3cf82}
+  #classPanel .v8ok{margin-top:1vh;color:#f3cf82!important;font-size:2.5vh!important}`;
 
   /* ---- "Quem acordou?" ---- */
   const cr=$('creator'),box=$('creatorBox');
@@ -125,7 +135,7 @@
   renderCreator=function(){const f=document.activeElement,fk=f&&f.dataset&&f.dataset.cr?[f.dataset.cr,f.dataset.val]:f&&f.id;_rc();
     box.querySelectorAll('.crRow').forEach(r=>{const b=r.querySelector('[data-cr]');if(b&&b.dataset.cr==='hair')r.classList.add('hair');if(b&&b.dataset.cr==='beard'){const f=player.appearance.sex==='feminino';r.style.opacity=f?.35:'';r.querySelectorAll('button').forEach(q=>q.disabled=f);}});
     box.querySelectorAll('.crRow .opts').forEach(o=>{if(o.querySelector('.swatch'))return;for(const[c,d]of[['a',-1],['d',1]]){const e=document.createElement('span');e.className='seta '+c;e.onclick=()=>{const L=[...o.querySelectorAll('.crBtn')],i=L.findIndex(b=>b.classList.contains('sel')),t=L[(i+d+L.length)%L.length];if(t.disabled)return;t.focus({preventScroll:true});t.click();};o.appendChild(e);}});
-    {const m=muda(appearanceBonus(player.appearance));$('crSpecial').textContent=m.length?'Este corpo: '+m.join(', ')+'.':'Este corpo não muda nada.';}
+    {const m=muda(appearanceBonus(player.appearance));$('crSpecial').textContent='';}
     const n=$('crName');if(n){n.placeholder='Sem nome';n.closest('.crRow').classList.add('nome');}
     box.querySelectorAll('.crRow').forEach(r=>{const b=r.querySelector('[data-cr]'),q=DE[b?b.dataset.cr:'name']||'corpo';r.addEventListener('focusin',()=>{quadro=q;});});
     if(Array.isArray(fk)){const q=box.querySelector('[data-cr="'+fk[0]+'"][data-val="'+fk[1]+'"]');if(q)q.focus({preventScroll:true});}else if(fk==='crName'&&n)n.focus();};
@@ -134,18 +144,18 @@
   $('crBack').onclick=()=>closeCreator();/* o botão guardava a função de antes: voltava sem devolver o menu */
 
   /* ---- "Quem o vale devolveu?" ---- */
-  const LEVA={guerreiro:['Gibão de couro, vestido','Dois curativos a mais'],ladrao:['Adaga na mão','30 Lume a mais'],bardo:['60 Lume a mais','Dois pães a mais'],
-    bruxo:['Três ervas e um curativo','O povo confia um pouco menos'],druida:['Bordão de caminhante','Quatro ervas','Já sabe o caminho do Círculo Ancestral']};
-  const cp=$('classPanel'),nav=$('menuNav'),startBtn=$('startBtn');let sel='guerreiro';document.body.appendChild(cp);/* fora de #title: lá dentro um transform prendia o fixed */
-  cp.innerHTML='<div class="v8cl"><h3>Quem o vale devolveu?</h3><div class="sb">o que você era, antes da água</div>'+
-    Object.entries(CLASSES).map(([id,c])=>'<button class="v8c" data-cls="'+id+'">'+c.name+'<small>'+c.desc.split('.')[0]+'.</small></button>').join('')+
-    '<button class="v8cv" id="classBack">Voltar</button></div><div class="v8cr"></div><div class="v8cf"></div><div class="pe">'+PE.replace('muda','lista e confirma')+'</div>';
-  const ficha=cp.querySelector('.v8cf');
-  /* o corpo mostra o que a origem leva; nada disto entra no jogador até confirmar */
-  const veste=id=>{if(!vivo)return;const a0=player.armor;if(id==='guerreiro')player.armor='couro';try{applyAppearance();}finally{player.armor=a0;}buildWeaponVisual({ladrao:'adaga',druida:'bordao'}[id]||player.weapon);};
-  const poeCorpo=()=>{cp.querySelector('.v8cr').appendChild(cv);liga(cv);},tiraCorpo=()=>{if(cv.parentNode===rt)return;rt.insertBefore(cv,rt.firstChild);desliga();applyAppearance();buildWeaponVisual(player.weapon);};
+  const cp=$('classPanel'),nav=$('menuNav'),startBtn=$('startBtn');let sel='cavaleiro';document.body.appendChild(cp);/* fora de #title: lá dentro um transform prendia o fixed */
+  cp.innerHTML='<div class="v8cl"><h3>Quem o vale devolveu?</h3>'+
+    Object.entries(CLASSES).map(([id,c])=>'<button class="v8c" data-cls="'+id+'">'+c.name+'<small>'+c.past+'</small></button>').join('')+
+    '<button class="v8cv" id="classBack">Voltar</button></div><div class="v8cr"></div><div class="lo9"></div><div class="v8cf"></div><div class="pe">'+PE.replace('muda','lista e confirma')+'</div>';
+  const ficha=cp.querySelector('.v8cf'),NC={'w:gladio':'Gládio','w:arco':'Arco','a:couro':'Gibão de couro','a:trapos':'Trapos','c:food':'Pão','c:water':'Água','c:bandage':'Curativo','c:herb':'Ervas','m:arrows':'Flechas'},nomeCurto=k=>NC[k]||(V8.nomeDe&&V8.nomeDe(k)||'').split(', ')[0];
+  /* o corpo veste o que a origem leva; o que era do jogador volta inteiro ao sair da tela */
+  let guarda=null;const veste=id=>{if(!vivo)return;if(!guarda)guarda={a:player.armor,w:player.weapon,s:player.shieldType,e:{...V8.eq}};V8.prog.vesteClasse(id);applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);},devolveRoupa=()=>{if(!guarda)return;player.armor=guarda.a;player.weapon=guarda.w;player.shieldType=guarda.s;for(const k in V8.eq)delete V8.eq[k];Object.assign(V8.eq,guarda.e);guarda=null;V8.buildShield&&V8.buildShield(player.shieldType);};
+  const poeCorpo=()=>{cp.querySelector('.v8cr').appendChild(cv);liga(cv);},tiraCorpo=()=>{if(cv.parentNode===rt)return;rt.insertBefore(cv,rt.firstChild);desliga();devolveRoupa();applyAppearance();buildWeaponVisual(player.weapon);};
   const mostra=id=>{if(sel===id&&ficha.dataset.id===id&&cv.parentNode!==rt)return;ficha.dataset.id=id;sel=id;const c=CLASSES[id];cp.querySelectorAll('.v8c').forEach(b=>b.classList.toggle('sel',b.dataset.cls===id));
-    ficha.innerHTML='<h4>'+c.name+'</h4><div class="ds">'+c.desc+'</div><ul>'+muda(c.bonus).map(t=>'<li><b>'+t+'</b></li>').join('')+LEVA[id].map(t=>'<li>'+t+'</li>').join('')+'</ul><button class="v8ok">Acordar como '+c.name.toLowerCase()+'</button>';
+    const A=c.at,q=(k,n)=>'<div class="ci9"><span>'+V8.img(k)+(n>1?'<em>'+n+'</em>':'')+'</span>'+nomeCurto(k)+'</div>',ba=(v)=>'<span class="ba'+(v>=13?' fo':'')+'"><u><i style="width:'+v*5+'%"></i></u></span>',o=V8.prog.doze(A);
+    ficha.innerHTML='<h4>'+c.name+'<i>nível 1</i></h4><div class="at9">'+V8.prog.AT.map(([k,n],i)=>'<b class="'+(A[i]>=13?'f':'')+'">'+n+'</b>'+ba(A[i])+'<b class="n'+(A[i]>=13?' f':'')+'">'+A[i]+'</b>').join('')+'</div><div class="tr9"><div><b>'+Math.round(50+6*A[0])+'</b>Vida</div><div><b>'+V8.prog.folego(o)+'</b>Fôlego</div><div><b>'+Math.round(V8.prog.veste(o))+'<small> kg</small></b>Peso que veste</div></div><div class="cm9">Começa com</div><div class="gr9">'+[['w:'+c.arma,1],...(c.esc?[['k:esc_'+c.esc,1]]:[]),['a:'+c.arm,1],...c.pecas.map(p=>['p:'+p,1]),...c.leva].map(([k,n])=>q(k,n)).join('')+(c.lume?'<div class="ci9"><span class="lu9">'+c.lume+'</span>Lume</div>':'')+'</div><button class="v8ok">Acordar como '+c.name.toLowerCase()+'</button>';
+    cp.querySelector('.lo9').textContent=c.fala;
     veste(id);
     ficha.querySelector('.v8ok').onclick=()=>confirma(id);};
   const confirma=id=>{tiraCorpo();applyClass(id);cp.classList.remove('open');nav.style.display='';V8.parte(()=>startBtn.click());document.body.classList.remove('v8cria');};

@@ -18,11 +18,11 @@ escudos:{
   if(CO&&CO.LV&&CO.LV[UN]){const o=V8.escudoMalha,memo={};V8.escudoMalha=(id,ql=.42)=>{if(id!=='porta')return o(id,ql);const g=memo[ql]||(memo[ql]=V8.armaria.assa(CO.LV[UN],ql,'escudo',[0,0,0],.0098)),m=new THREE.Mesh(g,V8.armaria.comum);m.castShadow=m.receiveShadow=true;m.position.x=-.05;m.userData.tipo=id;return m;};}else delete F.porta;
   /* ---- a tecla só enxerga os que se tem ---- */
   const acerta=()=>{for(const k in SH)delete SH[k];for(const id in F)if(tem(id))SH[id]={name:F[id][0],w:.6,h:.8,round:true,mat:'wood'};
-    if(!Object.keys(SH).length)SH.nenhum={name:'Nenhum escudo',w:.1,h:.1,round:true,mat:'wood'};
+    /* o braço pode ficar livre: guardar o escudo também é escolha */SH.nenhum={name:'Nenhum escudo',w:.1,h:.1,round:true,mat:'wood'};
     if(!SH[player.shieldType]){player.shieldType=Object.keys(SH)[0];try{localStorage.setItem('barathrum-shield',player.shieldType);}catch(e){}}
     if(player.shieldType==='nenhum')P.shield.visible=false;};
   const poe=id=>{player.shieldType=id;try{localStorage.setItem('barathrum-shield',id);}catch(e){}acerta();V8.buildShield(player.shieldType);P.shield.visible=true;fe(F[id][0]+' no braço.');};
-  const _bs=V8.buildShield;V8.buildShield=t=>{_bs(t);if(t==='nenhum'){const c=P.shield.children[0];if(c){c.visible=false;c.userData.tipo='nenhum';}}};
+  const _bs=V8.buildShield;V8.buildShield=t=>{_bs(t);if(P.shield)P.shield.visible=t!=='nenhum';if(t==='nenhum'){const c=P.shield.children[0];if(c){c.visible=false;c.userData.tipo='nenhum';}}};
   const _eq=equipArmor;equipArmor=function(id){_eq.apply(this,arguments);P.shield.visible=player.shieldType!=='nenhum';};
   /* ---- entrada na mochila ---- */
   for(const id in F){const k=K(id),f=F[id];player.kit[k]=player.kit[k]||0;KIT_KG[k]=f[1];KIT_NAME[k]=f[0];
@@ -56,5 +56,6 @@ escudos:{
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),escudos:{tem:Object.keys(F).filter(tem),gasto:{...E.gasto},porta:E.porta,mao:player.shieldType}});
   const _ax=V8.applyExtra;V8.applyExtra=v=>{const s=v&&v.escudos,L=s&&Array.isArray(s.tem)?s.tem:['pequeno',player.shieldType];E.gasto={};E.porta=s&&s.porta?1:0;for(const id in F){player.kit[K(id)]=L.includes(id)?1:0;const q=s&&s.gasto&&+s.gasto[id];if(q>0)E.gasto[id]=Math.min(F[id][3]-1,Math.floor(q));}if(s&&F[s.mao])player.shieldType=s.mao;acerta();_ax(v);acerta();V8.buildShield(player.shieldType);};
   player.kit.esc_barril=1;if(!tem(player.shieldType))player.shieldType='barril';acerta();V8.buildShield(player.shieldType);
+  E.guarda=()=>{player.shieldType='nenhum';try{localStorage.setItem('barathrum-shield','nenhum');}catch(e){}acerta();V8.buildShield('nenhum');};E.tem=tem;E.PASSA=PASSA;
   E.F=F;E.poe=poe;E.larga=larga;E.est=est;
 }

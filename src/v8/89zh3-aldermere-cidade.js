@@ -1,6 +1,6 @@
 /* ---------- V8.89zh3 — ALDERMERE DO RIO: A CIDADE EM PÉ ----------
    A planta cotada (16zf, gerada de previas/aldermere-rio-e-ilha/planta.js) manda em tudo: aqui ela vira chão, cais, água, ponte,
-   muralha, casa e praça. Só com ?aldermere=rio enquanto cresce. Materiais e St. Cuthbert vêm da obra de 89zh. */
+   muralha, casa e praça. No jogo desde 26/12. Materiais e St. Cuthbert vêm da obra de 89zh. */
 if(V8.ALDRIO){
   const P=V8.planta,{ss,mix,clamp}=V8,AL=V8.aldermere,M=AL.M,hyp=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min,PI=Math.PI,CR=V8.cidadeRio={};
   const raiz=new THREE.Group();raiz.name='aldermereRio';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);CR.raiz=raiz;
@@ -227,4 +227,10 @@ if(V8.ALDRIO){
   /* as casas se escolhem na hora de desenhar, com a câmera que vale: antes, foto e cena mostravam bairro vazio */
   {const o=scene.onBeforeRender;scene.onBeforeRender=function(r,sc,cam,...q){if(o)o.call(this,r,sc,cam,...q);if(cam!==camera)return;const na=raiz.visible&&!!CR.escolhe;poda(na&&!CR.semPoda&&hyp(camera.position.x,camera.position.z)<560);if(!na)return;camera.updateMatrixWorld();lc.setFromMatrixPosition(camera.matrixWorld);camera.getWorldDirection(dirV);if(olho.distanceTo(lc)>2.5||dir.dot(dirV)<.992||tEsc<0&&(olho.distanceTo(lc)>.05||dir.dot(dirV)<.99999)){tEsc=.3;olho.copy(lc);dir.copy(dirV);CR.escolhe();}};}
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(CR.rioFora)CR.rioFora.visible=player.zone==='vila'&&player.pos.z<3200&&hyp(player.pos.x,player.pos.z)<3300;const on=player.zone==='vila'&&hyp(player.pos.x,player.pos.z)<1300;if(on&&!fase)CR.monta();raiz.visible=on&&pronta;if(!raiz.visible)return;for(const o of CR.some)o.visible=false;CR.corre(dt);{const e=ss(.2,.7,dayCycle.darkness||0);for(const l of LUZ)l[3].intensity=e*26;M.vidroU.emissiveIntensity=.10+.34*e;}tEsc-=dt;};
+  /* quem salvou na Aldermere de antes acorda na rua mais perto do mesmo lugar, nunca dentro de parede ou do rio */
+  const naRua=(x,z)=>{const[a,b]=V8.muda(x,z),ok=(u,v)=>P.naVia(u,v)>1&&P.sdAgua(u,v)>2.5;if(ok(a,b))return[a,b];for(let r=1;r<70;r+=1.5)for(let k=0;k<20;k++){const u=a+Math.cos(k*.314)*r,v=b+Math.sin(k*.314)*r;if(ok(u,v))return[u,v];}return[a,b];};CR.rua=naRua;
+  {const _p=V8.paraSave;V8.paraSave=(...a)=>({..._p(...a),aldermere:'rio'});
+    const _a=applySave;applySave=function(d,...r){if(d&&d.player&&!(d.v8&&d.v8.aldermere==='rio')){const q=JSON.parse(JSON.stringify(d));for(const o of[q.player,q.respawn])if(o&&(o.zone||'vila')==='vila'&&P.cidade(o.x,o.z)){[o.x,o.z]=naRua(o.x,o.z);}d=q;}return _a.call(this,d,...r);};}
+  /* as fogueiras do mapa acompanham as do chão */
+  for(const f of BONFIRES)if(!f.azul)[f.x,f.z]=V8.muda(f.x,f.z);
 }

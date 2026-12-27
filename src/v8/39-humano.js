@@ -39,7 +39,7 @@
       if(id>=20000.0){dp.xy=uOl*(id-20000.0)*0.01;return;}
       if(id>=${NC}.0){float g=uPu.y;if(id>=${NC+NM}.0){id-=${NM}.0;sx=-1.0;g=uPu.x;}if(g<0.01)return;dp=texelFetch(uExT,ivec2(int(id),0),0).xyz*g;dn=texelFetch(uExT,ivec2(int(id),${NE}),0).xyz*g;dp.x*=sx;dn.x*=sx;dp*=uExK;return;}
       for(int i=0;i<4;i++){float w=uExW[i];if(w>0.004){int r=int(uExI[i]+0.5);dp+=texelFetch(uExT,ivec2(int(id),r),0).xyz*w;dn+=texelFetch(uExT,ivec2(int(id),r+${NE}),0).xyz*w;}}dp*=uExK;}`;
-  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
+  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uAnd:{value:0},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
 
   /* ---- regiões do rosto, lidas uma vez na forma base ---- */
   const ol=H.med.HJ.olho,reg=new Uint8Array(NC),RG=V8.H.RG={lab:1,sob:2,pal:3,bar:4,dente:5,ore:6};
@@ -61,13 +61,13 @@
     /* traços: cada um com o seu osso */
     const T=Object.assign({},sp.tracos),t=(n,k)=>{if(tem(n))T[n]=T[n]??k;};
     if(!sp.tracos||sp.sorteia){const s=r()*2-1,par=(a,b,k)=>{const q=(r()*2-1);t(q>0?a:b,Math.abs(q)*k);};
-      const e=kid?.45:1;t(FOR[Math.floor(r()*7)],(.45+.5*r())*e);par('nose-scale-vert-incr','nose-scale-vert-decr',.5*e);par('nose-width2-incr','nose-width2-decr',.7*e);par('nose-width3-incr','nose-width3-decr',.8*e);par('nose-scale-depth-incr','nose-scale-depth-decr',.6*e);par('nose-point-down','nose-point-up',.6*e);if(!kid&&r()<.5)t('nose-hump-incr',r()*.8);if(r()<.4)t('nose-volume-incr',r()*.6*e);
+      const e=kid?.45:1;{const f=FOR[Math.floor(r()*7)];t(f,(.45+.5*r())*e*(f==='square'||f==='rectangular'?.55:1));}par('nose-scale-vert-incr','nose-scale-vert-decr',.5*e);par('nose-width2-incr','nose-width2-decr',.7*e);par('nose-width3-incr','nose-width3-decr',.8*e);par('nose-scale-depth-incr','nose-scale-depth-decr',.6*e);par('nose-point-down','nose-point-up',.6*e);if(!kid&&r()<.5)t('nose-hump-incr',r()*.8);if(r()<.4)t('nose-volume-incr',r()*.6*e);
       par('chin-height-incr','chin-height-decr',.5*e);par('chin-prominent-incr','chin-prominent-decr',.6*e);par('chin-width-incr','chin-width-decr',.7*e);if(!fem&&r()<.35)t('chin-cleft-incr',r()*.8);if(!fem&&!kid)t('chin-bones-incr',r()*.6);
       par('cheek-bones-incr','cheek-bones-decr',.8*e);par('cheek-volume-incr','cheek-volume-decr',.6*e);par('eye-scale-incr','eye-scale-decr',.35*e);par('eye-trans-in','eye-trans-out',.5*e);par('eye-corner1-down','eye-corner1-up',.6*e);if(!kid)t('eye-eyefold-down',r()*.6);t('eye-bag-incr',old*.8+(kid?0:r()*.2));
       par('brow-trans-down','brow-trans-up',.6*e);par('brow-angle-down','brow-angle-up',.6*e);if(!fem&&!kid)t('brow-trans-forward',r()*.5);par('mouth-scale-horiz-incr','mouth-scale-horiz-decr',.5*e);par('mouth-upperlip-volume-incr','mouth-upperlip-volume-decr',.6*e);par('mouth-lowerlip-volume-incr','mouth-lowerlip-volume-decr',.5*e);par('mouth-angles-up','mouth-angles-down',.4*e);par('ear-scale-incr','ear-scale-decr',.6*e);par('forehead-scale-vert-incr','forehead-scale-vert-decr',.5*e);
       const A=H.tracos.filter(n=>n.startsWith('asym'));for(let i=0;i<4;i++)t(A[Math.floor(r()*A.length)],(r()-.5)*1.1);}
     if(sp.gaunt&&!kid){t('head-fat-decr',Math.min(1,sp.gaunt*.6));T['cheek-inner-decr']=(T['cheek-inner-decr']||0)+sp.gaunt*.35;}
     for(const n in T)if(BL['t:'+n])soma(cab,'t:'+n,T[n]);
-    soma(cab,'e:pisca',sp.kid?-.24:-.42);   // olho desperto: a forma de base vem de pálpebra pesada
+    soma(cab,'e:pisca',sp.kid?-.24:fem?-.30:-.36);   // olho desperto: a forma de base vem de pálpebra pesada
     return{m,cab,mao,pes,lv,tr,br,pn,cs,olho:m.olho,cas:m.cas,W};};
 }

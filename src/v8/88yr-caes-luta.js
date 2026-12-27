@@ -16,7 +16,7 @@ if(V8.tocas){
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.28};};
   const fere=(a,pct,tira)=>{const p=player.pos,q=H(a.ax,a.az)||1,dx=-a.ax/q,dz=-a.az/q,nome=T[a.q].n,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.3;
     if(parryT>0&&frente){damagePlayer(1,{attackerName:nome});V8.som('tabua',p.x,p.z,{v:.9,rate:1.35});return'aparou';}
-    parryT=0;V8.danoDe&&V8.danoDe(a.x,a.z);let d=player.maxHp*pct/100;L.acertos++;
+    parryT=0;V8.danoDe&&V8.danoDe(a.x,a.z);let d=V8.vidaRef()*pct/100;L.acertos++;
     if(player.blocking&&player.st>0&&frente){player.st-=player.maxSt*tira;V8.som('tabua',p.x,p.z,{v:.75,rate:1.2});hitStopT=Math.max(hitStopT,.03);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.7;d*=.5;}else d*=.12;const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true,attackerName:nome});player.blocking=b;joga(dx,dz,1.1);return'bloqueou';}
     damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:nome});hitStopT=Math.max(hitStopT,.04);camShake=Math.max(camShake,.14);V8.som('morde',p.x,p.z,{v:.8,rate:a.q==='fogo'?.8:1.05});joga(dx,dz,1.6);
     if(a.q==='fogo'&&a.fg>.4){brasa=4;tB=.5;if(!L.aviso){L.aviso=1;flashPrompt('A carne queima. Role no chão para apagar.');}}return'feriu';};
@@ -122,7 +122,7 @@ if(V8.tocas){
   function tique(dt){const fo=player.zone!==Zn;for(const n in L.B){const b=L.B[n],D=fo?1e9:H(player.pos.x-b.P.X,player.pos.z-b.P.Z);if(!b.fase){if(D<150)monta(n);continue;}if(!b.ok)continue;b.g.visible=D<240;if(D>=240){if(!b.fora){b.fora=1;for(const a of b.L)a.tira();}continue;}if(b.fora){b.fora=0;renasce(b);}if(dt>0)bando(b,Math.min(dt,.05),D);}
     if(dt<=0)return;dt=Math.min(dt,.05);vj=mix(vj,Math.min(9,H(player.pos.x-px,player.pos.z-pz)/dt),Math.min(1,dt*6));px=player.pos.x;pz=player.pos.z;
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}
-    /* a carne que queima */if(brasa>0){brasa-=dt;if(player.dead||fo)brasa=0;else if(player.rollT>0||player.swimming||weather.cur.rainAmt>.6){brasa=0;V8.som('apaga',px,pz,{v:.4,rate:1.4});}else if((tB-=dt)<0){tB=.8;const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,player.maxHp*.015),{trueDmg:true,attackerName:T.fogo.n});player.blocking=b;for(let i=0;i<4;i++)V8.particula(px+sorte(-.2,.2),groundH(px,pz)+sorte(.7,1.3),pz+sorte(-.2,.2),{l:.8,v:[0,.7,0],s:.08,s1:.45,a:.3,c:[.12,.11,.10],br:.9});}}
+    /* a carne que queima */if(brasa>0){brasa-=dt;if(player.dead||fo)brasa=0;else if(player.rollT>0||player.swimming||weather.cur.rainAmt>.6){brasa=0;V8.som('apaga',px,pz,{v:.4,rate:1.4});}else if((tB-=dt)<0){tB=.8;const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,V8.vidaRef()*.015),{trueDmg:true,attackerName:T.fogo.n});player.blocking=b;for(let i=0;i<4;i++)V8.particula(px+sorte(-.2,.2),groundH(px,pz)+sorte(.7,1.3),pz+sorte(-.2,.2),{l:.8,v:[0,.7,0],s:.08,s1:.45,a:.3,c:[.12,.11,.10],br:.9});}}
     if(L.balde&&H(px-TO.fogo.X,pz-TO.fogo.Z)>45)L.balde=0;}
   function bando(b,dt,D){b.vez-=dt;if((b.tA-=dt)<0){b.tA=4;troncos(b);}
     /* o coro responde ao uivo, cada uma no seu tempo */if(b.coro>0&&(b.coro-=dt)<=0){const r=b.L.filter(a=>a.luta&&a.q!=='rouca');r.forEach((a,i)=>setTimeout(()=>a.vivo&&a.som('uivo',{v:.6,rate:1.0+.03*i,ref:16,max:180}),i*420));}

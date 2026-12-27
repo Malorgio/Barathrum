@@ -15,7 +15,7 @@ if(V8.tocaF){
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.32};};
   const fere=(a,pct,tira,forca)=>{const p=player.pos,q=H(a.ax,a.az)||1,dx=-a.ax/q,dz=-a.az/q,nome=a.T.n,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.3;
     if(parryT>0&&frente&&a.clip!=='abraco'){damagePlayer(1,{attackerName:nome});V8.som('tabua',p.x,p.z,{v:1,rate:1.1});return'aparou';}
-    parryT=0;V8.danoDe&&V8.danoDe(a.x,a.z);let d=player.maxHp*pct/100;L.acertos++;
+    parryT=0;V8.danoDe&&V8.danoDe(a.x,a.z);let d=V8.vidaRef()*pct/100;L.acertos++;
     if(player.blocking&&player.st>0&&frente){player.st-=player.maxSt*tira;V8.som('tabua',p.x,p.z,{v:1,rate:.85});hitStopT=Math.max(hitStopT,.05);camShake=Math.max(camShake,.16);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;d*=.5;}else d*=.18;const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:nome});player.blocking=b;joga(dx,dz,forca*.6);return'bloqueou';}
     damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:nome});hitStopT=Math.max(hitStopT,.06);camShake=Math.max(camShake,.24);V8.som('morde',p.x,p.z,{v:.9,rate:.7});joga(dx,dz,forca);return'feriu';};
 

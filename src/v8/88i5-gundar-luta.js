@@ -27,7 +27,7 @@
   const prende4=()=>{for(let i=0;i<4;i++){const a=V(...ARG[ARGO[i]]),b=pontoP(i),c=A.estica(i,a,b,a.distanceTo(b)*1.035,.3);c.i=a;c.f=b;c.puxa=null;}};
 
   /* ================= ACERTAR QUEM JOGA ================= dano e fôlego em % do máximo, como na ficha */
-  const fere=(pct,fol,{bloq=1,forca=5,de=null}={})=>{if(player.dead||player.rollT>0||L.est==='morto'||L.crit)return false;let d=player.maxHp*pct/100;const j=jog(),o=de||an,dx=j.x-o.x,dz=j.z-o.z,q=H(dx,dz)||1,fr=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.5;parryT=0;/* não se apara quatro toneladas */
+  const fere=(pct,fol,{bloq=1,forca=5,de=null}={})=>{if(player.dead||player.rollT>0||L.est==='morto'||L.crit)return false;let d=V8.vidaRef({bossId:"gundar"})*pct/100;const j=jog(),o=de||an,dx=j.x-o.x,dz=j.z-o.z,q=H(dx,dz)||1,fr=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.5;parryT=0;/* não se apara quatro toneladas */
     if(bloq&&player.blocking&&player.st>0&&fr){player.st-=player.maxSt*fol/100;V8.som('metal',player.pos.x,player.pos.z,{v:.9,rate:.8,ref:9});A.fagulha([j.x-dx/q*.5,1.4,j.z-dz/q*.5],22,{v:5});hitStopT=Math.max(hitStopT,.05);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.9;d*=.5;}else d*=.22;}
     const b=player.blocking;player.blocking=false;damagePlayer(d,{trueDmg:true});player.blocking=b;hitStopT=Math.max(hitStopT,.06);camShake=Math.max(camShake,.5);emp={x:dx/q*forca,z:dz/q*forca,t:.38};return true;};
   const seg=(px,pz,a,b)=>{const x=b.x-a.x,z=b.z-a.z,t=clamp(((px-a.x)*x+(pz-a.z)*z)/(x*x+z*z||1),0,1);return[H(px-a.x-x*t,pz-a.z-z*t),mix(a.y,b.y,t)];};

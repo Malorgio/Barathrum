@@ -68,7 +68,7 @@
   /* ================= ACERTAR QUEM JOGA ================= */
   const fere=(pct,fol,o)=>{if(player.dead||player.rollT>0)return false;const e=L.e,dx=player.pos.x-e.pos.x,dz=player.pos.z-e.pos.z,q=H(dx,dz)||1,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.4;
     if(parryT>0&&frente&&o.apara){damagePlayer(1,{attackerName:NOME});/* o jogo resolve o aparo: abre a resposta */som('metal',{v:1,rate:1.15});e.posture-=45;if(e.posture>0)toca('dano',{t:.18,bd:.08});else quebra();return true;}
-    parryT=0;let d=player.maxHp*pct/100;V8.danoDe&&V8.danoDe(e.pos.x,e.pos.z);
+    parryT=0;let d=V8.vidaRef()*pct/100;V8.danoDe&&V8.danoDe(e.pos.x,e.pos.z);
     if(player.blocking&&player.st>0&&frente){player.st-=player.maxSt*fol/100;som('metal',{v:.9,rate:.95});hitStopT=Math.max(hitStopT,.04);faisca(player.pos.x-dx/q*.5,1.3,player.pos.z-dz/q*.5,10);
       if(player.st<=0||o.abre){player.st=Math.max(0,player.st);player.blocking=false;player.hurtT=o.abre?.7:.9;d*=o.abre?.5:.6;}else d*=.2;empurra(dx/q,dz/q,o.joga?3.2:1.4);const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true});player.blocking=b;return true;}
     damagePlayer(d,{trueDmg:true});hitStopT=Math.max(hitStopT,.05);camShake=Math.max(camShake,.12+pct*.012);if(o.tonteia)player.hurtT=Math.max(player.hurtT,o.tonteia);if(o.joga)player.hurtT=Math.max(player.hurtT,.8);empurra(dx/q,dz/q,o.joga?6.5:pct>25?3.4:1.8);return true;};

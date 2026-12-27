@@ -8,7 +8,7 @@
   const {clamp,mix}=V8,H=Math.hypot,PI=Math.PI,ss=(a,b,x)=>{const u=clamp((x-a)/(b-a),0,1);return u*u*(3-2*u);};
   const E=V8.esquiva={on:0,t:0,u:0,n:0,lado:1,W:0,tipo:'',c:null};let fila=null,seg=0,stA=null,vol=1;
   /* ================= CONTA ================= W: 0 leve, 1 pesado */
-  const peso=()=>{const a=ARMORS[player.armor]||{roll:1},wa=clamp((1.12-a.roll)/.46,0,1),wc=ss(.45,1.10,encumbrance());return clamp(Math.max(wa*.92,wc)+.18*Math.min(wa,wc),0,1);};
+  const peso=()=>{if(V8.peso)return V8.peso.agora().W;const a=ARMORS[player.armor]||{roll:1},wa=clamp((1.12-a.roll)/.46,0,1),wc=ss(.45,1.10,encumbrance());return clamp(Math.max(wa*.92,wc)+.18*Math.min(wa,wc),0,1);};
   const conta=E.conta=tipo=>{const W=peso(),A=clamp((player.special&&player.special.A||5)-5,-4,7),so=player.st/Math.max(1,player.maxSt),can=1-ss(.05,.38,so);
     let T=mix(.70,1.12,W)*(1-.020*A)*(1+.15*can),inv=clamp(mix(.42,.31,W)*(1+.040*A)*(1-.26*can),.18,.58),D=mix(4.7,2.9,W)*(1+.028*A)*(1-.20*can)*clamp(survivalMul(),.6,1.1),custo=mix(15,28,W)*(1-.032*A);
     if(tipo==='passo'){T*=.74;inv*=.60;D*=.46;custo*=.55;}

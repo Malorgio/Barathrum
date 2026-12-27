@@ -11,7 +11,7 @@ if(V8.pedreira&&V8.ogro){
   let raiz=null,fase=0,fora=1,emp=null,ar=null,vj=0,px=0,pz=0,O=null;
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.34};};
   /* tira: quanto custa ao escudo; nada = o escudo não serve */
-  const fere=(x,z,pct,tira,forca,som)=>{const p=player.pos,ax=x-p.x,az=z-p.z,q=H(ax,az)||1,frente=Math.abs(volta(Math.atan2(ax,az)-player.yaw))<1.3;parryT=0;V8.danoDe&&V8.danoDe(x,z);let d=player.maxHp*pct/100;L.acertos++;
+  const fere=(x,z,pct,tira,forca,som)=>{const p=player.pos,ax=x-p.x,az=z-p.z,q=H(ax,az)||1,frente=Math.abs(volta(Math.atan2(ax,az)-player.yaw))<1.3;parryT=0;V8.danoDe&&V8.danoDe(x,z);let d=V8.vidaRef()*pct/100;L.acertos++;
     if(tira&&player.blocking&&player.st>0&&frente){player.st-=player.maxSt*tira;V8.som('tabua',p.x,p.z,{v:1,rate:.7});hitStopT=Math.max(hitStopT,.06);camShake=Math.max(camShake,.18);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.9;d*=.55;}else d*=.25;const b=player.blocking;player.blocking=false;damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:NOME});player.blocking=b;joga(-ax/q,-az/q,forca*.7);return'bloqueou';}
     damagePlayer(Math.max(1,d),{trueDmg:true,attackerName:NOME});hitStopT=Math.max(hitStopT,.07);camShake=Math.max(camShake,.1+pct*.009);V8.som(som,p.x,p.z,{v:1,rate:.7});joga(-ax/q,-az/q,forca);return'feriu';};
   const GOLPE={cima:1,varre:1,agarra:1,joelho:1};
@@ -103,7 +103,7 @@ if(V8.pedreira&&V8.ogro){
   function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-P0.X,player.pos.z-P0.Z);if(!fase){if(D<160)monta();return;}if(!L.ok)return;raiz.visible=D<250;if(D>=250){if(!fora){fora=1;O.tem=0;O.larga();}return;}if(fora){fora=0;O.nasce();}if(dt<=0)return;dt=Math.min(dt,.05);
     vj=mix(vj,Math.min(9,H(player.pos.x-px,player.pos.z-pz)/dt),Math.min(1,dt*6));px=player.pos.x;pz=player.pos.z;
     if(O.e){if(!O.e.dead&&!enemies.includes(O.e))enemies.push(O.e);if(O.e.dead){if(O.est!=='morto')O.morre();O.cai(dt);}O.quadro();}
-    /* voo de quem foi jogado */if(ar){ar.t+=dt;ar.y-=11*dt;const p=player.pos;p.x+=ar.x*dt;p.z+=ar.z*dt;collide(p,.5,Zn);V8.pulo=Math.max(0,V8.pulo+ar.y*dt);player.hurtT=Math.max(player.hurtT,.1);if(V8.pulo<=0||ar.t>2){V8.pulo=0;if(!ar.leve&&!player.dead){L.acertos++;damagePlayer(Math.max(1,player.maxHp*PEGA[2]/100),{trueDmg:true,attackerName:NOME});player.hurtT=Math.max(player.hurtT,.85);V8.som('queda',p.x,p.z,{v:1,rate:.75});camShake=Math.max(camShake,.24);spawnBurst(p.x,chao(p.x,p.z)+.1,p.z,0x5c5140,10);}ar=null;}}
+    /* voo de quem foi jogado */if(ar){ar.t+=dt;ar.y-=11*dt;const p=player.pos;p.x+=ar.x*dt;p.z+=ar.z*dt;collide(p,.5,Zn);V8.pulo=Math.max(0,V8.pulo+ar.y*dt);player.hurtT=Math.max(player.hurtT,.1);if(V8.pulo<=0||ar.t>2){V8.pulo=0;if(!ar.leve&&!player.dead){L.acertos++;damagePlayer(Math.max(1,V8.vidaRef()*PEGA[2]/100),{trueDmg:true,attackerName:NOME});player.hurtT=Math.max(player.hurtT,.85);V8.som('queda',p.x,p.z,{v:1,rate:.75});camShake=Math.max(camShake,.24);spawnBurst(p.x,chao(p.x,p.z)+.1,p.z,0x5c5140,10);}ar=null;}}
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}}
 
   /* ================= O QUE FICA ================= */

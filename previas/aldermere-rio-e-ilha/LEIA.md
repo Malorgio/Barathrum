@@ -7,7 +7,7 @@ A cidade nova do centro da ilha. A planta cotada fica em `planta.js` e manda no 
 - **Rio:** nasce na serra a leste, abre em dois na ilha de St. Cuthbert, sai a oeste e desce para Salmoura.
 - **Cotas:** água 4,0 m; cais 7,4 m; ruas de 7,8 a 11,5 m, subindo da beira do rio até o muro.
 
-No jogo, enquanto cresce, só abre com `?aldermere=rio`.
+No jogo normal desde 26/12, por ordem de Felipe. Para comparar: `?aldermere=torres` abre a cidade de antes e `?aldermere=antiga`, a vila velha.
 
 | O quê | Onde |
 |---|---|
@@ -24,4 +24,8 @@ No jogo, enquanto cresce, só abre com `?aldermere=rio`.
 - **Relevo:** o rio nasce no vale do nordeste, longe da estrada de Ukhumar. `V8.rebaixo(x,z)` diz quanto o rio baixou o chão; a serra de longe e a borda de campo (`campo`, em 89zh3) usam isso para não ficarem soltas no ar.
 - **Desenho:** as casas são escolhidas em `scene.onBeforeRender`, com a câmera final.
 
-**Falta:** FPS com o Mac na tomada e nenhum outro Barathrum aberto. A última medida, antes de juntar as quadras, deu na Praça da Feira 45,5 ms por quadro, para um teto de 33. O gargalo é o processador, não a placa de vídeo. Até caber, a cidade não entra no jogo normal.
+- **Save antigo:** quem salvou na Aldermere de antes acorda na rua mais próxima do mesmo lugar (`CR.rua`).
+- **Bichos:** as tocas de `62-ecologia.js` saem para fora dos muros.
+- **Poda:** `poda`, em 89zh3, tira da placa e da sombra o que não se vê. `V8.cidadeRio.semPoda=1` desliga, para comparar.
+
+**FPS (M1, 1440×900, ms por quadro: típico / um em cada dez passa de).** Última medida na tomada, antes do corte das sombras: ilha 18/21, rua 23/35, Praça da Feira 28/36, vista do alto 29/32. A cidade de antes, no mesmo dia: 20/24, 27/32, 36/39, 38/41. Com o corte das sombras deu 17 nos quatro, mas o Mac estava na bateria e **não vale**. Felipe mandou pôr no jogo sem esperar a medida na tomada; ela continua devida.

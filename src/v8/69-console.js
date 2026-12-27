@@ -2,7 +2,7 @@
    Abre e fecha com a crase (` — a tecla à esquerda do 1), como o do Skyrim. Fica antes de
    70-comandos para ouvir a tecla primeiro; enquanto está aberto, o jogo não recebe teclas.
    ↑↓ percorrem o histórico, Tab completa o comando, Esc fecha.
-   Comandos: help · additem · teleport (tp) · god · fly · hora · pos · lugares · clear */
+   Aqui ficam a janela e os comandos de base; os do jogo inteiro estão em 89zza-console.js */
 {
   const cru=V8.teclasCru={};/* teclas como estão, antes de qualquer mapa: o voo lê daqui */
   const css=document.createElement('style');css.textContent=`
@@ -20,7 +20,7 @@
   const log=el.querySelector('.log'),inp=el.querySelector('input');
   const diz=(t,c='')=>{const d=document.createElement('div');if(c)d.className=c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight;};
   const S=V8.trapaca={god:false,fly:false,alt:0};
-  const marca=()=>{ind.textContent=[S.god&&'GOD',S.fly&&'FLY'].filter(Boolean).join(' · ');};
+  const marca=()=>{ind.textContent=[S.god&&'GOD',S.fly&&'FLY',S.leve&&'LEVE'].filter(Boolean).join(' · ');};
 
   /* ---- itens ---- */
   const CONT={coins:['moedas','cobres','moeda','cobre','dinheiro'],food:['pao','pão','comida'],water:['agua','água','cantil'],bandage:['curativo','curativos','bandagem'],herb:['erva','ervas'],
@@ -69,7 +69,7 @@
   const aberto=()=>el.classList.contains('open');
   const abre=()=>{if(!started)return;el.classList.add('open');if(document.pointerLockElement)document.exitPointerLock();for(const k in keys)keys[k]=false;hi=H.length;setTimeout(()=>inp.focus(),0);if(!log.childElementCount)diz('Console de testes. help lista os comandos. Crase ou Esc fecha.','m');};
   const fecha=()=>{el.classList.remove('open');inp.blur();};
-  V8.console={abre,fecha,roda};
+  V8.console={abre,fecha,roda,diz,sem,C,S,lugares,marca:()=>marca()};/* os comandos do jogo inteiro entram em 89zza */
   /* esta escuta nasce antes da de 70-comandos: pega a crase e as teclas do console primeiro */
   addEventListener('keydown',e=>{cru[e.code]=true;
     if(e.code==='Backquote'||e.code==='IntlBackslash'){if(!started)return;e.preventDefault();e.stopImmediatePropagation();aberto()?fecha():abre();return;}
@@ -77,7 +77,7 @@
     if(e.code==='Escape'){e.preventDefault();fecha();return;}
     if(e.code==='Enter'){e.preventDefault();const t=inp.value;inp.value='';if(t.trim()){H.push(t);hi=H.length;}roda(t);return;}
     if(e.code==='ArrowUp'||e.code==='ArrowDown'){e.preventDefault();if(!H.length)return;hi=Math.max(0,Math.min(H.length,hi+(e.code==='ArrowUp'?-1:1)));inp.value=H[hi]||'';return;}
-    if(e.code==='Tab'){e.preventDefault();const v=inp.value.trim();if(!v.includes(' ')){const m=Object.keys(C).filter(k=>k.startsWith(v.toLowerCase()));if(m.length===1)inp.value=m[0]+' ';else if(m.length)diz(m.join('  '),'m');}}},true);
+    if(e.code==='Tab'){e.preventDefault();const v=inp.value.trimStart(),[m,f]=V8.console.completa?V8.console.completa(v):[[],x=>x];if(m.length===1)inp.value=f(m[0]);else if(m.length){let c=m[0];for(const x of m)while(!sem(x).startsWith(sem(c)))c=c.slice(0,-1);if(f(c).trim().length>v.length)inp.value=f(c).trimEnd();diz(m.slice(0,40).join('  ·  ')+(m.length>40?'  …':''),'m');}}},true);
   addEventListener('keyup',e=>{cru[e.code]=false;if(aberto())e.stopImmediatePropagation();},true);
   addEventListener('blur',()=>{for(const k in cru)cru[k]=false;});
   el.addEventListener('pointerdown',e=>e.stopPropagation());

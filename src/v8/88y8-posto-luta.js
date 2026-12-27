@@ -94,7 +94,7 @@
       const g=(tipo==='lanca'?[1.45,1.65,1.85,2.03]:[.18,.32,.46,.60]).map(k=>this.ferro(k)),a=this.ponta||g;this.ponta=g;for(let k=1;k<=3;k++)for(let i=0;i<4;i++)if(no(a[i].clone().lerp(g[i],k/3),.40))return true;return false;}
     fere(pct,o,tipo){const e=this.e,dx=player.pos.x-e.pos.x,dz=player.pos.z-e.pos.z,q=H(dx,dz)||1,frente=Math.abs(volta(Math.atan2(-dx,-dz)-player.yaw))<1.4;
       if(o.apara&&parryT>0&&frente){damagePlayer(1,{attackerName:this.T.n});this.som('metal',{v:1,rate:1.1});if(this.i)this.toca('dano',.60,.07);else this.quebra();return;}
-      parryT=0;V8.danoDe&&V8.danoDe(e.pos.x,e.pos.z);let d=player.maxHp*pct/100;
+      parryT=0;V8.danoDe&&V8.danoDe(e.pos.x,e.pos.z);let d=V8.vidaRef()*pct/100;
       if(player.blocking&&player.st>0&&frente){player.st-=player.maxSt*(o.joga?.26:.15);this.som(o.joga?'tabua':'metal',{v:.8,rate:.95});hitStopT=Math.max(hitStopT,.035);faisca(player.pos.x-dx/q*.5,1.25,player.pos.z-dz/q*.5,8);if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;d*=.6;}else d*=.18;joga(dx/q,dz/q,o.joga?2.4*o.joga:1);const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true});player.blocking=b;return;}
       damagePlayer(d,{trueDmg:true});hitStopT=Math.max(hitStopT,.045);camShake=Math.max(camShake,.10+pct*.010);this.som(tipo==='escudo'?'tabua':'morde',{v:.6,rate:.9});if(o.joga)player.hurtT=Math.max(player.hurtT,.65*o.joga);joga(dx/q,dz/q,o.joga?5*o.joga:1.6);}
 

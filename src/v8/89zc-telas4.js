@@ -104,8 +104,8 @@
     const P=player,li=(n,v,mal)=>'<div class="ln'+(mal?' mal':'')+'"><span>'+n+'</span><i style="--v:'+Math.max(0,Math.min(1,v)).toFixed(3)+'"></i></div>';
     p.insertAdjacentHTML('beforeend',skillValues().map(([n,v])=>li(n,v/100)).join(''));
     c.insertAdjacentHTML('beforeend',[['Descanso',1-(P.fatigue||0)/100],['Barriga',P.hunger/100],['Água',P.thirst/100],['Calor',1-P.cold/100],['Sem dor',1-(P.pain||0)/100]].map(([n,v])=>li(n,v,v<.3)).join(''));
-    const en=encumbrance(),ms=statusMods(),A=P.appearance||{},D=[['Carga',carryWeight().toFixed(1)+' de '+carryCap()+' kg'+(en>1.3?', sobrecarregado':en>1?', pesado':'')],...(V8.esquiva?[['Esquiva',V8.esquiva.classe()]]:[]),['Penalidade',ms.length?ms.map(q=>q.name+' '+q.tier).join(', '):'nenhuma'],['Nome',A.name||'sem nome'],['Origem',P.classe?CLASSES[P.classe].name:'nenhuma'],['Fama',karmaLabel()],['Cobres',P.coins]];
-    if(P.diseases.length)D.push(['Doenças',P.diseases.map(d=>DISEASES[d.id].name).join(', ')]);if(P.skillPoints)D.push(['Caminhos',P.skillPoints+' por aprender']);
+    const en=encumbrance(),ms=statusMods(),A=P.appearance||{},D=[['Defesa',playerAC()],['Armadura tira',Math.round((ARMORS[P.armor].prot*armorEff()+V8.bon('prot'))*100)+'% da ferida'],['Carga',carryWeight().toFixed(1)+' de '+carryCap()+' kg'+(en>1.3?', sobrecarregado':en>1?', pesado':'')],...(V8.peso?[['Peso vestido',V8.peso.texto()],['Corrida',V8.peso.corre()+' m/s'],['Natação',V8.peso.nada()+' m/s']]:[]),...(V8.esquiva?[['Esquiva',V8.esquiva.classe()]]:[]),['Penalidade',ms.length?ms.map(q=>q.name+' '+q.tier).join(', '):'nenhuma'],['Nome',A.name||'sem nome'],['Origem',P.classe?CLASSES[P.classe].name:'nenhuma'],['Lume',P.coins]];
+    if(P.diseases.length)D.push(['Doenças',P.diseases.map(d=>DISEASES[d.id].name).join(', ')]);
     const dl=nov('dl');for(const[k,v]of D){const t=nov('dt'),d=nov('dd');t.textContent=k;d.textContent=v;dl.append(t,d);}c.appendChild(dl);
     for(const e of[...b.children])if(!e.matches('h2,.sub2')&&e!==fe)e.remove();pg.append(a,p,c);b.insertBefore(pg,fe);};
   /* caminhos */

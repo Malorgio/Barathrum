@@ -58,7 +58,7 @@
 
   /* FECHAR — K vira a tecla e a palavra; a ação do botão continua a mesma */
   const ajeita=b=>{if(b.dataset.v8f||b.childElementCount)return;const m=/^\s*fechar(?:\s*[—-]\s*(\S+))?\s*$/i.exec(b.textContent);if(!m)return;b.dataset.v8f=1;b.classList.add('v8fecha');b.setAttribute('aria-label','Fechar');const k=document.createElement('span');k.className='v8t';const t=b.closest('[id]:not(button):not([id$=Box])'),c=t&&ACAO[t.id];b.dataset.ac=c||'';k.textContent=c?V8.tecla(c):'Esc';b.textContent='';b.append(k,document.createTextNode('fechar'));};
-  const ACAO={special:'personagem',skillTree:'habilidades',journal:'diario',bestiary:'bestiario'};
-  const IDS=['special','skillTree','journal','bestiary','recipes','chest'];
+  const ACAO={special:'personagem',journal:'diario',bestiary:'bestiario'};
+  const IDS=['special','journal','bestiary','recipes','chest'];
   for(const id of IDS){const e=document.getElementById(id);if(!e)continue;const v=()=>e.querySelectorAll('button').forEach(ajeita);v();new MutationObserver(()=>{if(e.classList.contains('open'))for(const b of e.querySelectorAll('.v8fecha'))if(b.dataset.ac){const n=V8.tecla(b.dataset.ac);if(b.firstChild.textContent!==n)b.firstChild.textContent=n;}}).observe(e,{attributes:true,attributeFilter:['class']});new MutationObserver(v).observe(e,{childList:true,subtree:true});}
 }
