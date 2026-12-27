@@ -29,7 +29,7 @@ Nenhuma casa sobre rua, praça, marco ou outra casa; nenhuma fora do limite; nen
 |---|---|---|---|---|---|
 | Teropolitata | estrada Aurelia–Ukhumar | 0,14 km | 11% | 1 m | terra batida, 7 m |
 | Elysum | estrada Derradeira–Salmoura | 0,7 km | 13% | menos de 1 m | seixo rolado, 5 m |
-| Morviel | Ponte da Caldeira | 3,3 km | 16% | 21 m | basalto, 8 m |
+| Morviel | Ponte da Caldeira | 2,7 km | 15% | 26 m | basalto, 8 m |
 
 A de Morviel sobe em ziguezague até a borda da cratera, a uns 180 m, e desce com a cidade à vista. Pelo caminho curto o corte seria de 81 m. O traçado termina a 115 m da Porta do Fogo; dali segue a Via do Meio.
 
