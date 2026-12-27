@@ -28,4 +28,4 @@ A planta muda em `previas/cidades-novas/planta.py`; depois, `python3 ferramentas
 
 ## Falta
 
-Gente e rotina, sons, calçamento da estrada de acesso, interior das casas, FPS medido.
+Gente e rotina, sons, interior das casas, FPS medido.
