@@ -67324,14 +67324,14 @@ if(V8.ALDRIO){
 }
 </script>
 <script type="text/plain" data-p="16zh-canal-do-sal">/* ---------- V8.16zh — O CANAL DO SAL ----------
-   Trezentos metros de terra baixa separavam o lago de Salmoura do mar do sul, os dois na mesma altura. O canal os liga e o barco
+   Duzentos metros de terra baixa separavam o lago de Salmoura do mar do sul, os dois na mesma altura. O canal os liga e o barco
    de Hrafnvik entra por ele. Aqui moram o corte, os dois caminhos de sirga, a rampa de varar canoa e quem responde "isto é água":
    o canal entra em I.fiorde, que já diz à ilha inteira onde o mar avança terra adentro. A obra de pedra está em 89zzj. */
 {
   const {mix,ss,clamp,noise}=V8,I=V8.ilha,MAR=I.MAR,hyp=Math.hypot,g0=groundH,PASSO=3,W=8.5,ALTO=MAR+1.25;
-  const C=new T3.CatmullRomCurve3([[338,2872],[368,2962],[404,3052],[470,3150],[528,3268]].map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=400;C.updateArcLengths();
+  const C=new T3.CatmullRomCurve3([[452,2862],[477,2952],[483,3018],[502,3082],[532,3190],[552,3268]].map(p=>new T3.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=400;C.updateArcLengths();
   const LEN=C.getLength(),n=Math.round(LEN/PASSO),P=[];for(let i=0;i<=n;i++){const a=C.getPointAt(i/n);P.push([a.x,a.z]);}
-  const X0=250,X1=640,Z0=2800,Z1=3340,o=[1e9,0,0];
+  const X0=370,X1=650,Z0=2800,Z1=3340,o=[1e9,0,0];
   /* [distância ao eixo, metros desde o lago, lado (+ é leste)] */
   const em=(x,z)=>{o[0]=1e9;if(x<X0||x>X1||z<Z0||z>Z1)return o;for(let i=0;i<n;i++){const a=P[i],b=P[i+1],ux=b[0]-a[0],uz=b[1]-a[1],l2=ux*ux+uz*uz,t=clamp(((x-a[0])*ux+(z-a[1])*uz)/l2,0,1),dx=x-a[0]-ux*t,dz=z-a[1]-uz*t,d=hyp(dx,dz);if(d<o[0]){o[0]=d;o[1]=(i+t)*LEN/n;o[2]=ux*dz-uz*dx<0?1:-1;}}return o;};
   /* onde a obra existe: só em terra. Nas duas pontas ela morre na praia. O trecho sai do próprio chão antigo */
@@ -72896,7 +72896,7 @@ const V8dom=[];
   {const st=28,NQ=16,TL=st*NQ,ret=(x,z,a,b,c,d)=>x>a&&x<b&&z>c&&z<d;
    const dono=(x,z)=>ret(x,z,-3200,40,-2950,-118)&&!V8.oeste.noW(x,z)||ret(x,z,-300,2940,-2750,82)||ret(x,z,-4300,-1060,-480,144)&&V8.oeste.noW(x,z)||ret(x,z,100,3508,-300,3108)&&V8.sudeste.noU(x,z)&&!(x<=1087&&z>=215)||ret(x,z,-1505,1087,215,3095);
    const LG=V8.longeCosta=new T3.Group();LG.userData.keep=true;raiz.add(LG);const QL=new Map(),mat=V8.serraMat(1);mat.side=T3.FrontSide;let fila=[],ger=null,ox=1e9,oz=1e9;
-   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820||X<640&&X+TL>250&&Z<3340&&Z+TL>2800/* o Canal do Sal */,NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
+   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820||X<650&&X+TL>370&&Z<3340&&Z+TL>2800/* o Canal do Sal */,NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
      for(let j=0;j<W;j++){for(let i=0;i<W;i++)H[j*W+i]=I.chaoDe(X+(i-1)*st,Z+(j-1)*st,st,1);if(j%3===2)yield;}
      const g=new V8Geo();g.x.aNeve={a:[],n:1};const meu=[];
      for(let j=0;j<=NQ;j++){for(let i=0;i<=NQ;i++){const x=X+i*st,z=Z+j*st,k=(j+1)*W+i+1,h=H[k],s=I.costa(x,z),nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),gg=hyp(nx,nz),rr=.72+fbm(x*.02,z*.02,3)*.5;
@@ -94636,7 +94636,7 @@ if(V8.leito&&V8.junta&&V8.boulder){
     'Aurelia a Ukhumar':{teto:'tabua',ped:1.08,nomes:['o Pouso dos Tropeiros','o Pouso da Cal']},
     'Salmoura a Ukhumar':{teto:'junco',ped:1.0,nomes:['o Pouso do Sal','o Pouso da Sombra Curta','o Pouso do Poço Seco']},
     'Aurelia a Hrafnvik':{teto:'laje',ped:.85,nomes:['o Pouso da Última Lenha']}};
-  const madM=new T3.MeshStandardMaterial({color:0x7d6a55,roughness:.95,vertexColors:true,map:V8.TX&&V8.TX.barkD||null}),telM={laje:new T3.MeshStandardMaterial({color:0x6c6762,roughness:.95,vertexColors:true,map:V8.TX&&V8.TX.rockD||null}),junco:new T3.MeshStandardMaterial({color:0x86765a,roughness:1,vertexColors:true,side:T3.DoubleSide}),tabua:madM};
+  const madM=new T3.MeshStandardMaterial({color:0xe8d6bc,roughness:.95,vertexColors:true,map:V8.TX&&V8.TX.barkD||null}),telM={laje:new T3.MeshStandardMaterial({color:0xe6e0d6,roughness:.95,vertexColors:true,map:V8.TX&&V8.TX.rockD||null}),junco:new T3.MeshStandardMaterial({color:0x9a8a66,roughness:1,vertexColors:true,side:T3.DoubleSide}),tabua:madM};
   madM.userData.v8a=telM.laje.userData.v8a=telM.junco.userData.v8a=true;
   const M4=(p,rx=0,ry=0,rz=0,sx=1,sy=1,sz=1)=>new T3.Matrix4().compose(p,new T3.Quaternion().setFromEuler(new T3.Euler(rx,ry,rz,'YXZ')),V(sx,sy,sz));
   const viga=(a,b,r0,r1,t,n=7)=>{const d=b.clone().sub(a),l=d.length();return[new T3.CylinderGeometry(r1,r0,l,n,1),new T3.Matrix4().compose(a.clone().add(b).multiplyScalar(.5),new T3.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()),V(1,1,1)),t];};
@@ -94654,14 +94654,14 @@ if(V8.leito&&V8.junta&&V8.boulder){
   W.forEach((q,n)=>{const ob=[],r=rnd(311+n*17),ped=[],mad=[],tel=[],T=q.C.teto,c=Math.cos(q.yaw),s=Math.sin(q.yaw),y0=groundH(q.x,q.z),P=(x,y,z)=>{const X=q.x+x*c+z*s,Z=q.z-x*s+z*c;return V(X,groundH(X,Z)+y,Z);},N=(x,y,z)=>{const p=P(x,0,z);p.y=yb+y;return p;};
     /* a coberta é nivelada pelo ponto mais alto dela; os esteios descem até o chão que houver */
     let yb=-1e9;for(const[x,z]of[[-2.6,-1.3],[2.6,-1.3],[-2.6,-3.9],[2.6,-3.9],[0,-2.6]])yb=Math.max(yb,P(x,0,z).y);
-    const pd=(p,e,t)=>ped.push([V8.boulder,M4(p,r()*.5,r()*6.28,r()*.5,e*1.15,e*.8,e),(t||1)*q.C.ped*(.78+r()*.34)]);
+    const pd=(p,e,t)=>ped.push([V8.boulder,M4(p,r()*.5,r()*6.28,r()*.5,e*1.15,e*.8,e),(t||1)*q.C.ped*2.1*(.78+r()*.34)]);
     for(let f=0;f<5;f++)for(let x=-2.7;x<=2.7;x+=.40){const p=P(x+(f%2)*.2+(r()-.5)*.08,0,-3.95+(r()-.5)*.1);p.y+=.08+f*.23;pd(p,.21+r()*.06);}
     for(const l of[-1,1])for(let f=0;f<(l<0?4:3);f++)for(let z=-3.7;z<-1.7-f*.18;z+=.40){const p=P(l*2.8+(r()-.5)*.08,0,z+(f%2)*.2);p.y+=.08+f*.23;pd(p,.20+r()*.06);}
     for(const x of[-2.6,0,2.6]){const a=P(x,-.4,-1.35),b=P(x,-.4,-3.75);mad.push(viga(a,N(x+.04,2.42,-1.35),.095,.075,.62),viga(b,N(x-.03,1.55,-3.75),.095,.08,.55),viga(N(x,1.44,-4.15),N(x,2.62,-.75),.07,.055,.6));}
     for(const l of[-1,1])mad.push(viga(N(l*2.6,1.75,-1.35),N(l*1.9,2.40,-1.35),.05,.045,.55));
     mad.push(viga(N(-3.05,2.44,-1.35),N(3.05,2.41,-1.35),.08,.07,.6),viga(N(-3.05,1.60,-3.75),N(3.05,1.57,-3.75),.08,.07,.6));
     const inc=Math.atan2(1.18,3.4),YT=z=>1.44+(z+4.15)*.347+.10;
-    if(T==='junco'){/* feixes sobrepostos, de ponta desigual */for(let f=0;f<6;f++)for(let x=-3;x<3;x+=.27){const z=-4.0+f*.58,p=N(x+(r()-.5)*.1,YT(z)+.05+r()*.03,z);tel.push([new T3.CylinderGeometry(.10,.15,1.0+r()*.22,6,1),M4(p,Math.PI/2-inc+(r()-.5)*.08,q.yaw+(r()-.5)*.10,0),.62+r()*.5]);}}
+    if(T==='junco'){/* feixes sobrepostos, de ponta desigual */for(let f=0;f<7;f++)for(let x=-3.05;x<3.05;x+=.125){const z=-4.0+f*.50+(r()-.5)*.10,p=N(x+(r()-.5)*.08,YT(z)+.03+r()*.05,z);tel.push([new T3.CylinderGeometry(.035,.085,.92+r()*.34,5,1),M4(p,Math.PI/2-inc+(r()-.5)*.08,q.yaw+(r()-.5)*.10,0),.62+r()*.5]);}}
     else{const lw=T==='laje'?.62:.30,ld=T==='laje'?.72:1.9,nf=T==='laje'?6:2;for(let f=0;f<nf;f++)for(let x=-3.05;x<3;){const w=lw*(.75+r()*.5),z=-4.0+(f+.5)*(3.45/nf);tel.push([new T3.BoxGeometry(w*.97,T==='laje'?.055:.035,ld*(.96+r()*.12)),M4(N(x+w/2,YT(z)+.02+f*.012+r()*.015,z),-inc+(r()-.5)*.04-(T==='laje'?-.05:0),q.yaw+(r()-.5)*.05,(r()-.5)*.03),.55+r()*.45]);x+=w;}}
     /* duas camas de tábua, a manta dobrada, a lenha de quem passou antes e o banco junto do fogo */
     for(const x of[-1.75,1.6]){for(let k=0;k<4;k++)mad.push([new T3.BoxGeometry(.21,.045,1.85),M4(P(x-.34+k*.225,.36,-2.85),0,q.yaw+(r()-.5)*.03,0),.55+r()*.3]);for(const z of[-3.5,-2.2])mad.push(viga(P(x-.45,.28,z),P(x+.45,.28,z),.05,.05,.45),viga(P(x-.38,-.1,z),P(x-.38,.30,z),.045,.045,.45),viga(P(x+.38,-.1,z),P(x+.38,.30,z),.045,.045,.45));}
@@ -94675,7 +94675,7 @@ if(V8.leito&&V8.junta&&V8.boulder){
     for(let x=-2.7;x<=2.7;x+=.6){const p=P(x,0,-3.95);ob.push({x:p.x,z:p.z,r:.36});}for(const l of[-1,1])for(const z of[-3.4,-2.8,-2.2]){const p=P(l*2.8,0,z);ob.push({x:p.x,z:p.z,r:.34});}for(const x of[-2.6,0,2.6]){const p=P(x,0,-1.35);ob.push({x:p.x,z:p.z,r:.13});}
     for(const x of[-1.75,1.6])for(const z of[-3.3,-2.5]){const p=P(x,0,z);ob.push({x:p.x,z:p.z,r:.42});}ob.push({x:q.x,z:q.z,r:.6});
     if(V8.solidosOrla)V8.solidosOrla.set(q.id,{x0:q.x-8,x1:q.x+8,z0:q.z-8,z1:q.z+8,l:ob});else obstacles.push(...ob);
-    const f={id:q.id,x:q.x,z:q.z,g:g[1],h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1};V8.fogueiras.push(f);V8.chama({x:q.x,y:y0+.10,z:q.z,h:.85,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});q.fogo=f;
+    const f={id:q.id,x:q.x,z:q.z,g:g[1],h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1};V8.fogueiras.push(f);V8.chama({x:q.x,y:y0+.10,z:q.z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});q.fogo=f;
     addInteract('vila',q.x,q.z,2.8,'Descansar — '+q.nome.replace(/^o /,'O '),()=>restAt(q.x,q.z,q.nome));
     PLACES.push({id:q.id,name:q.nome,x:q.x,z:q.z,r:16});V8.lugarTipo[q.id]='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});});
 }

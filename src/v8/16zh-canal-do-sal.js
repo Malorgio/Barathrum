@@ -1,12 +1,12 @@
 /* ---------- V8.16zh — O CANAL DO SAL ----------
-   Trezentos metros de terra baixa separavam o lago de Salmoura do mar do sul, os dois na mesma altura. O canal os liga e o barco
+   Duzentos metros de terra baixa separavam o lago de Salmoura do mar do sul, os dois na mesma altura. O canal os liga e o barco
    de Hrafnvik entra por ele. Aqui moram o corte, os dois caminhos de sirga, a rampa de varar canoa e quem responde "isto é água":
    o canal entra em I.fiorde, que já diz à ilha inteira onde o mar avança terra adentro. A obra de pedra está em 89zzj. */
 {
   const {mix,ss,clamp,noise}=V8,I=V8.ilha,MAR=I.MAR,hyp=Math.hypot,g0=groundH,PASSO=3,W=8.5,ALTO=MAR+1.25;
-  const C=new THREE.CatmullRomCurve3([[338,2872],[368,2962],[404,3052],[470,3150],[528,3268]].map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=400;C.updateArcLengths();
+  const C=new THREE.CatmullRomCurve3([[452,2862],[477,2952],[483,3018],[502,3082],[532,3190],[552,3268]].map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');C.arcLengthDivisions=400;C.updateArcLengths();
   const LEN=C.getLength(),n=Math.round(LEN/PASSO),P=[];for(let i=0;i<=n;i++){const a=C.getPointAt(i/n);P.push([a.x,a.z]);}
-  const X0=250,X1=640,Z0=2800,Z1=3340,o=[1e9,0,0];
+  const X0=370,X1=650,Z0=2800,Z1=3340,o=[1e9,0,0];
   /* [distância ao eixo, metros desde o lago, lado (+ é leste)] */
   const em=(x,z)=>{o[0]=1e9;if(x<X0||x>X1||z<Z0||z>Z1)return o;for(let i=0;i<n;i++){const a=P[i],b=P[i+1],ux=b[0]-a[0],uz=b[1]-a[1],l2=ux*ux+uz*uz,t=clamp(((x-a[0])*ux+(z-a[1])*uz)/l2,0,1),dx=x-a[0]-ux*t,dz=z-a[1]-uz*t,d=hyp(dx,dz);if(d<o[0]){o[0]=d;o[1]=(i+t)*LEN/n;o[2]=ux*dz-uz*dx<0?1:-1;}}return o;};
   /* onde a obra existe: só em terra. Nas duas pontas ela morre na praia. O trecho sai do próprio chão antigo */
