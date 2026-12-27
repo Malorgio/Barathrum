@@ -82,7 +82,7 @@
     salmoura: {nome:'Salmoura',conta:'O sal entra na roupa, na madeira e na conversa.',x:0,z:0,r:1,c:[0xb4bfbd,0xc08a62,0x22303c],k:.66,d:1.0,h:.1100,q:.50,sol:1.06,ceu:1.06,exp:1.03,p:['vapor',.45],abafa:.05,eco:.14},
     /* as terras da ilha (26/12): cada uma com o seu ar. O peso vem do relevo, não de um círculo */
     gelo:     {nome:'Terra do gelo',conta:'O frio não odeia ninguém. Só espera.',x:0,z:0,r:1,c:[0x9fbad2,0xa89aa4,0x24364c],k:.66,d:1.1,h:.005,q:.20,sol:.92,ceu:1.02,exp:.86,p:['neve',.30],abafa:.1,eco:.2,terra:1},
-    areia:    {nome:'Terra seca',conta:'O vento guarda o que a água largou.',x:0,z:0,r:1,c:[0xd2ae7c,0xc97f48,0x302b30],k:.66,d:1,h:.003,q:.20,sol:1.10,ceu:1,exp:1.02,p:['po',.8],abafa:0,eco:.10,terra:1},
+    areia:    {nome:'Terra seca',conta:'O vento guarda o que a água largou.',x:0,z:0,r:1,c:[0xcfb58c,0xbf8a5c,0x2d2b32],k:.66,d:1,h:.003,q:.20,sol:1.10,ceu:1,exp:1.02,p:['po',.8],abafa:0,eco:.10,terra:1},
     cinza:    {nome:'Terra queimada',conta:'O fogo passou. A fuligem ficou.',x:0,z:0,r:1,c:[0x9c8f82,0xa0603e,0x2a2528],k:.68,d:1.2,h:.006,q:.20,sol:.92,ceu:.94,exp:1,p:['cinza',.7],abafa:.2,eco:.10,terra:1},
     brejo:    {nome:'Brejo',conta:'O chão bebe devagar.',x:0,z:0,r:1,c:[0x8b9a7c,0x97845a,0x1a2824],k:.64,d:1.2,h:.012,q:.34,sol:.88,ceu:1.02,exp:1.02,p:['vapor',.45],abafa:.4,eco:.12,terra:1},
     mata:     {nome:'Mata da ilha',conta:'Entra-se fácil.',x:0,z:0,r:1,c:[0x8fa083,0xb0875a,0x18241f],k:.56,d:1.05,h:.006,q:.30,sol:.95,ceu:1.05,exp:1.05,p:['esporo',.45],abafa:.5,eco:.10,terra:1},
