@@ -74,7 +74,7 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 
 ## Ícones: todos pintados
 
-Desde 27/12, os 291 itens têm ícone pintado em `assets/itens`. As quatro últimas folhas de Felipe trouxeram 54 que faltavam e uma versão mais nítida do Ícone pintado; as cinco ervas secas restantes saem das frescas (`ferramentas/icones/variante.swift`). O rabo do "Cavalinho sem rabo" foi apagado no recorte. O retrato 3D fica só como reserva, para item novo que ainda não tenha pintura.
+Desde 27/12, os 291 itens têm ícone pintado em `assets/itens`. As quatro últimas folhas de Felipe trouxeram 54 que faltavam e uma versão mais nítida do Ícone pintado; as cinco ervas secas restantes saem das frescas (`ferramentas/icones/variante.swift`). O rabo do "Cavalinho sem rabo" e o brilho azul da Pedra que canta foram apagados no recorte (nada mágico). O retrato 3D fica só como reserva, para item novo que ainda não tenha pintura.
 
 ## O que saiu
 
