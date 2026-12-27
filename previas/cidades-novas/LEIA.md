@@ -1,11 +1,11 @@
 # Teropolitata, Elysum e Morviel: plantas cotadas
 
-Fase 1 das três cidades novas, feita em 27/12/2026. **Teropolitata está em obra** ([prévia](../teropolitata/LEIA.md)); Elysum é só planta. **Morviel passou para outra frente**, com planta própria ([ficha](../../docs/MORVIEL.md)): a daqui fica só como registro e não deve ser construída. Nomes definitivos de Felipe. `plantas.json` manda na construção; não modelar nada fora dela.
+Fase 1 das três cidades novas, feita em 27/12/2026. **Teropolitata está em obra** ([prévia](../teropolitata/LEIA.md)) e **Elysum também** ([prévia](../elysum/LEIA.md)). **Morviel passou para outra frente**, com planta própria ([ficha](../../docs/MORVIEL.md)): a daqui fica só como registro e não deve ser construída. Nomes definitivos de Felipe. `plantas.json` manda na construção; não modelar nada fora dela.
 
 | Cidade | Centro (x, z) | Tamanho | Casas | Chão | Por que ali |
 |---|---|---|---|---|---|
 | Teropolitata | 3800, −900 | 450 × 335 m | 132 | quase plano, perto do nível do mar | planície seca a 400 m da estrada Aurelia–Ukhumar, com praia a leste |
-| Elysum | −2160, 3090 | 405 × 355 m, mais o morro | 295 | vila de 25 a 38 m; castelo a 80 m | planalto do sudoeste, a 1 km das Antas e da estrada do brejo |
+| Elysum | −2160, 3090 | 405 × 355 m, mais o morro | 293 | vila de 25 a 38 m; castelo a 80 m | planalto do sudoeste, a 1 km das Antas e da estrada do brejo |
 | Morviel | 6380, −330 | 640 × 415 m | 350 | de 1 a 40 m | dentro da Ilha da Caldeira, entre a cratera e o mar do leste |
 
 - **Teropolitata:** sem muro. A borda é fosso raso e doze marcos. Praça da Formatura vazia no centro, Casa de Banhos, pórtico, mesas comuns e casernas.
@@ -18,7 +18,7 @@ Nenhuma casa sobre rua, praça, marco ou outra casa; nenhuma fora do limite; nen
 
 ## O que a obra terá de resolver
 
-- **Elysum:** a Subida do Castelo passa de 40% em alguns trechos no chão natural. Precisa de corte e muro de arrimo, até cerca de 12%.
+- **Elysum:** a Subida do Castelo passava de 40% em alguns trechos no chão natural. Virou ziguezague com corte na encosta, medido em 12 a 13%.
 - **Morviel:** a Igreja da Cúpula pega 11 m de desnível e pede plataforma. A Via do Meio, a Marginal e a Via da Cinza passam de 20% em trechos e pedem corte. Os dois portos são escavados na praia.
 - **Ligações:** traçadas em `estradas.json`, ainda fora do jogo (tabela abaixo).
 - **O evento do vulcão** está só previsto: Casa do Fogo, sino e vala da lava.

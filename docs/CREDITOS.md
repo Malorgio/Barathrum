@@ -390,3 +390,5 @@ Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [P
 ## Reaproveitadas em 27/12/2026
 
 `assets/leito/` (estradas) e `assets/teropolitata/` são cópias menores de fotos do Poly Haven, CC0, já listadas acima: sandstone_blocks_05 e 08, monastery_stone_floor, seaworn_stone_tiles, dark_wooden_planks, damaged_plaster, clay_roof_tiles_02, weathered_brown_planks, castle_wall_slates (`seco`), marble_01 e a terra da Europa esquecida.
+
+Para Elysum: [multicolored_pebble_floor](https://polyhaven.com/a/multicolored_pebble_floor), Poly Haven, CC0; duas fotos de 1024 px baixadas em 27/12/2026 (0,9 MB e 1,0 MB), comprimidas em `assets/elysum/`.

@@ -55,6 +55,7 @@ dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
 dados['salmoura'] = pacote('salmoura', arquivos('assets/salmoura-nova'))
 dados['leito'] = pacote('leito', arquivos('assets/leito'))  # fotos do calçamento das estradas
 dados['teropolitata'] = pacote('teropolitata', arquivos('assets/teropolitata'))  # fotos de cal, pedra, telha, tábua e barro da cidade
+dados['elysum'] = pacote('elysum', arquivos('assets/elysum'))  # seixo rolado das ruas; o tijolo vem do leito
 dados['hrafnvik'] = pacote('hrafnvik', arquivos('assets/hrafnvik-nova'))
 _f = arquivos('assets/ferrugal-nova')  # as fotos ficam à parte: a Vila do Nevoeiro usa as mesmas
 dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})
