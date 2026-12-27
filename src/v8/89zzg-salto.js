@@ -20,13 +20,15 @@
     const f=mix(.62,.12,k);player.vel.x*=f;player.vel.z*=f;
     if(d>0&&!player.god&&!(V8.trapaca&&V8.trapaca.god)){player.hp-=d;player.hurtT=Math.max(player.hurtT||0,.25);player.pain=Math.min(100,(player.pain||0)+d*.6);player.healT=0;if(player.hp<=0){player.hp=0;die();return;}}
     if(d>player.maxHp*.12)flashPrompt(c>.7?'O peso caiu junto com você.':'O chão cobrou a altura.');};
+  /* degrau não é queda: meio passo adiante o chão tem de estar mais de 60 cm abaixo de onde se pisava */
+  const fundo=(p,z,mv)=>fy0-floorYAt(z,p.x+(p.x-x0)/mv*.45,p.z+(p.z-z0)/mv*.45)>.60;
   S.tick=dt=>{if(!(dt>0))return;const pu0=V8.pulo,p=player.pos,z=player.zone,fy=floorYAt(z,p.x,p.z),mv=Math.hypot(p.x-x0,p.z-z0),pulou=z!==zona||fy0===null||mv>1.6;const df=pulou?0:fy0-fy;
     if(folga()){voa=false;S.prep=0;S.vy=0;}
     else{
       if(S.prep>0&&(S.prep-=dt)<=0){S.prep=0;voa=true;S.vy=imp;V8.pulo=Math.max(.01,V8.pulo);pico=fy+V8.pulo;fy0=fy;}
       else if(voa){if(pulou){voa=false;V8.pulo=0;S.vy=0;}else{V8.pulo+=df;S.vy-=G*dt;V8.pulo+=S.vy*dt;tar+=dt;pico=Math.max(pico,fy+V8.pulo);if(V8.pulo<=0)pousa(Math.max(0,pico-fy),Math.max(0,-S.vy));}}
       /* o chão fugiu mais depressa do que uma pessoa desce andando: é queda */
-      else if(!pulou&&!(V8.pulo>.01)/* no alto por outra mão: o Ogro */&&mv>.004&&df>mv*1.25&&(df>.42||df/dt>7.5&&df>.06)){voa=true;player.rollT=0;V8.pulo=df;S.vy=0;pico=fy0;tar=0;V8.agachado=false;}}
+      else if(!pulou&&!(V8.pulo>.01)/* no alto por outra mão: o Ogro */&&mv>.004&&df>mv*1.25&&(df>.42||df/dt>7.5&&df>.06)&&fundo(p,z,mv)){voa=true;player.rollT=0;V8.pulo=df;S.vy=0;pico=fy0;tar=0;V8.agachado=false;}}
     /* o corpo já foi posto neste quadro com a altura de antes: acerta aqui, senão pisca lá embaixo */
     if(P.g&&V8.pulo!==pu0)P.g.position.y+=V8.pulo-pu0;
     fy0=fy;x0=p.x;z0=p.z;zona=z;
