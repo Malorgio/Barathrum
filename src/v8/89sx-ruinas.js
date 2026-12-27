@@ -237,8 +237,9 @@
    const yA=groundH(X,Z0)+.05,yB=groundH(X,Z0+L)+.05,deck=s=>mix(yA,yB,s/L)+2.1*Math.sin(Math.PI*Math.min(1,Math.max(0,s/L)));
    ponte({X,Z0,L,deck,vaos:[[3.2,6.8],[8.2,13.6],[15,20.4],[21.8,24.4]],sd:191});
    V8.ponteVale={X,Z0,L,deck};
-   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(Math.abs(x-X)>1.65||z<Z0||z>Z0+L)return h;return Math.max(h,deck(z-Z0)+.02);};
-   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&Math.abs(x-X)<1.7&&z>Z0&&z<Z0+L)return{name:'ponte de pedra',speed:1,stam:1,noise:1.35};return _ta(zn,x,z);};}
+   /* na Aldermere do rio esta ponte não existe mais: some a pedra (89zh3) e some o piso, senão a rua sobe no ar */
+   if(!V8.ALDRIO){const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(Math.abs(x-X)>1.65||z<Z0||z>Z0+L)return h;return Math.max(h,deck(z-Z0)+.02);};
+   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&Math.abs(x-X)<1.7&&z>Z0&&z<Z0+L)return{name:'ponte de pedra',speed:1,stam:1,noise:1.35};return _ta(zn,x,z);};}}
 
   /* a ponte partida (x -14): a do Rei Afogado. Caiu no meio; o rio ficou com a outra metade.
      Das duas margens sai um pedaço com um arco inteiro e meio arco no ar; no meio da água sobra o pilar. */
@@ -276,8 +277,8 @@
    for(const[x,z]of[[PL.x0+.1,PL.z1-.1],[PL.x1-.1,PL.z1-.1]])pau(LW,V3(x,groundH(x,z)-.35,z),V3(x,x>PX?Y+.7:Y-.1,z),.15,.15,.5,{ch:.07});
    pau(LW,V3(PX-.5,Y+.02,PZ+2.6),V3(PX+.3,Y+.02,PZ+2.6),.3,.06,.7);for(const x of[PX-.4,PX+.2])pau(LW,V3(x,Y-.02,PZ+2.6),V3(x,Y+.38,PZ+2.6),.07,.07,.6);
    V8.junta(LW,V8.oficina.madF,'ruinas');
-   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(x>X0&&x<X1&&Math.abs(z-PZ)<1.12)return Math.max(h,topo(x)+.0);if(x>PL.x0&&x<PL.x1&&z>PL.z0&&z<PL.z1)return Math.max(h,Y);return h;};
-   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&x>PL.x0&&x<PL.x1&&z>PL.z0&&z<PL.z1)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};return _ta(zn,x,z);};
+   if(!V8.ALDRIO){/* idem: a lagoa velha virou quadra da ilha */const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(x>X0&&x<X1&&Math.abs(z-PZ)<1.12)return Math.max(h,topo(x)+.0);if(x>PL.x0&&x<PL.x1&&z>PL.z0&&z<PL.z1)return Math.max(h,Y);return h;};
+   const _ta=terrainAt;terrainAt=function(zn,x,z){if(zn==='vila'&&x>PL.x0&&x<PL.x1&&z>PL.z0&&z<PL.z1)return{name:'ponte de madeira',speed:1,stam:1,noise:1.35,wood:true};return _ta(zn,x,z);};}
    /* nada pode fechar a faixa da passarela (um penedo de 2,6 m tapava a ponta oeste) */
    for(let i=obstacles.length-1;i>=0;i--){const o=obstacles[i];if(o.casa)continue;const dz=Math.max(0,Math.abs(o.z-PZ)-1.1),dx=Math.max(0,X0-1.5-o.x,o.x-X1-1.5);if(hyp(dx,dz)<o.r)obstacles.splice(i,1);}
    limpa(X0-.5,PZ,2.2);limpa(X1+.5,PZ,2.2);
