@@ -42,3 +42,35 @@ A cidade de Hrafnvik, o fiorde, o Anel Vazio, as estradas e os lugares que já e
 
 Para reesculpir, da raiz do repositório: `jsc ferramentas/frio/desenho.js ferramentas/frio/grava.js -- base.bin saida/`. A base (chão, estrada, relevo do mapa e costa) se tira do jogo com `?frio=antigo` e `ferramentas/frio/tira-base.js`. Nada foi baixado: formas próprias e fotos que já estavam no jogo.
 
+## Provas
+
+@PROVAS@
+
+- Gruta: em 64 posições de câmera ao longo do túnel, nenhuma saiu para dentro do gelo.
+- Gelo fino: @GELO@
+- Noite, névoa e céu limpo fotografados. Nenhum erro no console.
+
+## Quadro
+
+Medido em 27/12/2026 no M1, janela de 1280 × 720, com outras conversas usando o Mac. Câmera parada, dois pares alternados contra `?frio=antigo`; mediana do intervalo entre quadros, com a janela limitada a 60 por segundo (16,6 ms é o piso).
+
+| Lugar | Antes | Agora |
+|---|---|---|
+| Vale de Aurelia, mata fechada | 16,6 e 16,5 ms | 21,0 e 24,1 ms |
+| Beira do rio | 16,6 e 16,4 | 19,8 e 17,1 |
+| Passo | 16,6 e 16,7 | 16,6 e 16,8 |
+| Desfiladeiro, sobre o gelo | 16,4 e 16,3 | 19,0 e 20,0 |
+| Dentes Brancos | 16,7 e 16,5 | 16,3 e 16,6 |
+| Pasto de Hrafnvik | 16,5 e 16,6 | 17,2 e 16,9 |
+
+- **O frio novo pesa mais que o antigo.** O tempo contado na placa de vídeo sobe de 1 a 7 ms nos lugares abertos, perto do triplo no rio e no gelo, e umas quatro vezes na mata (essa conta soma etapas que correm juntas, por isso passa do intervalo entre quadros). Ainda assim todas as medianas ficaram abaixo dos 33 ms.
+- Não medi correndo, em luta, em tela cheia, nem à noite.
+
+Roteiro: `ferramentas/foto/frio/custo.json`.
+
+## Falta
+
+1. Som próprio: vento no passo, gelo que estala, corvos. O estalo usa o som de galho; som novo pede a licença e o sim de Felipe.
+2. Bichos: os que o jogo já tinha ali. Nenhum novo.
+3. Medir correndo e em tela cheia.
+4. O chão da Mata sem Fundo continua sem ficar branco quando neva; não foi tocado.
