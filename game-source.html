@@ -1978,6 +1978,7 @@ const handFlame=new THREE.Mesh(new THREE.ConeGeometry(0.14,0.45,8),
   new THREE.MeshBasicMaterial({color:0xffb45a,transparent:true,opacity:0.92}));
 handFlame.position.set(-0.62,1.35,0.25);handFlame.visible=false;P.g.add(handFlame);
 /* ---- mundo gigantesco: castelo, vale e rio, floresta densa, montanhas nevadas ---- */
+const forjaEm=()=>{const v=window.__v8;return v&&v.muda?(v.forjaEm||(v.forjaEm=v.muda(25,-6))):[25,-6];},longeForja=()=>{const f=forjaEm();return Math.hypot(player.pos.x-f[0],player.pos.z-f[1]);};/* a forja muda de lugar com a cidade nova */
 const BONFIRES=[{x:0,z:0,name:'a fogueira da vila'}];
 let respawnPoint={x:0,z:7,yaw:Math.PI};
 function secondaryBonfire(x,z,name){
@@ -2763,7 +2764,8 @@ const POND={x:34,z:40,r:13};
 const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é o ANEL
 /* dentro de Aldermere, catedral incluída, nenhuma zona de perigo abre */
 const emAldermere=(x,z)=>!!(window.__v8&&window.__v8.aldermere&&window.__v8.aldermere.D(x,z)<4);
-const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+const naCidadeRio=(x,z)=>!!(window.__v8&&window.__v8.ALDRIO&&window.__v8.planta&&window.__v8.planta.cidade(x,z));
+const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||naCidadeRio(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
 /* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){
@@ -3587,7 +3589,7 @@ function updateSurvival(dt){
   // frio
   const fireMul=1-weather.cur.rainAmt*0.55-weather.cur.storm*0.2; // chuva apaga fogueira exposta
   const nearFire=player.zone==='vila'&&(player.pos.distanceTo(bonfire.position)<4.2*Math.max(0.35,fireMul)||!!(window.__v8&&window.__v8.pertoFogo&&window.__v8.pertoFogo()));
-  const forgeWarm=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<4;
+  const forgeWarm=player.zone==='vila'&&longeForja()<4;
   let coldRate=0;
   if(nearFire||forgeWarm)coldRate=-7;
   else if(terr.shelter)coldRate=(terr.cold||0)*1.1-0.55;
@@ -3916,7 +3918,7 @@ function renderEquip(){
     ((typeof quests!=='undefined'&&quests.qherb)?'erva amarga · ':'')+((typeof quests!=='undefined'&&quests.clapper)?'badalo do sino · ':'')+
     'Lume '+player.souls+' · carga '+weight.toFixed(0)+(weight>60?' (pesado: stamina sofre)':'')+'</div>';
   const nearFire=BONFIRES.some(b=>player.zone==='vila'&&Math.hypot(player.pos.x-b.x,player.pos.z-b.z)<5);
-  const nearForge=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<9;
+  const nearForge=player.zone==='vila'&&longeForja()<9;
   if(nearFire){
     html+='<h3>Fogueira — melhorar com almas</h3>';
     html+='<button class="eqBtn" data-upg="hp">Vida maior ('+player.upg.hp+') — '+upgCost('hp')+' Lume</button>';
@@ -4320,7 +4322,8 @@ function collide(pos,r,zone='vila'){
   if(zone==='vila'){
     for(const o of obstacles){if(o.casa)continue;const dx=pos.x-o.x,dz=pos.z-o.z,d=Math.hypot(dx,dz),min=o.r+r;
       if(d<min&&d>0.001){pos.x=o.x+dx/d*min;pos.z=o.z+dz/d*min;}}
-    const d=Math.hypot(pos.x,pos.z);if(d>192){pos.x*=192/d;pos.z*=192/d;}
+    const d=Math.hypot(pos.x,pos.z);if(d>192&&!(window.__v8&&window.__v8.ALDRIO)){pos.x*=192/d;pos.z*=192/d;}
+    else if(d>192&&!naCidadeRio(pos.x,pos.z)){/* sem a borda antiga, quem segura é a encosta */const e=1.2,gx=(groundH(pos.x+e,pos.z)-groundH(pos.x-e,pos.z))/(2*e),gz=(groundH(pos.x,pos.z+e)-groundH(pos.x,pos.z-e))/(2*e),l=Math.hypot(gx,gz);if(l>.95){const k=Math.min(.5,(l-.95)*.45);pos.x-=gx/l*k;pos.z-=gz/l*k;}}
   }else{
     for(const w of wallsByZone[zone]||[]){
       const cx=THREE.MathUtils.clamp(pos.x,w.minX,w.maxX);
@@ -5179,7 +5182,7 @@ renderEquip=function(){
     '<span style="color:#6a86a8">Raro</span> · <span style="color:#8a6aa8">Épico</span> · '+
     '<span style="color:#d0263c">Único</span></div></div>';
   const nearFire=BONFIRES.some(b=>player.zone==='vila'&&Math.hypot(player.pos.x-b.x,player.pos.z-b.z)<5);
-  const nearForge=player.zone==='vila'&&Math.hypot(player.pos.x-25,player.pos.z+6)<9;
+  const nearForge=player.zone==='vila'&&longeForja()<9;
   if(nearFire){
     html+='<h3>Fogueira — melhorar com almas</h3>';
     html+='<button class="eqBtn" data-upg="hp">Vida maior ('+player.upg.hp+') — '+upgCost('hp')+' Lume</button>';
@@ -5749,7 +5752,7 @@ function updateAmbient(dt){
     set(ambLayers.forest,indoor?0:Math.max(near(-118,62,55),near(68,-8,34))*0.07);
     set(ambLayers.mountain,indoor?0:near(-126,-104,70)*(0.05+weather.wind*0.07));
     set(ambLayers.indoor,indoor?0.055:0);
-    set(ambLayers.forge,near(25,-6,22)*0.1);
+    set(ambLayers.forge,near(...forjaEm(),22)*0.1);
     set(ambLayers.fire,Math.max(near(0,0,13),0)*0.075);
     if(windGain)windGain.gain.setTargetAtTime(
       (indoor?0.016:0.028+weather.cur.wind*0.05+weather.cur.rainAmt*0.075)*settings.volume,now,1.1);
@@ -6133,8 +6136,8 @@ function frame(){
   hammerTimer-=dt;
   if(hammerTimer<=0){/* o ferreiro bate em sessões de 5 a 9 golpes e descansa; só no horário de trabalho */
     hammerTimer=(++hammerN)%7===0?9+Math.random()*16:1.1+Math.random()*0.45;
-    const hh=dayCycle.hour;if(player.zone==='vila'&&hh>7.5&&hh<17.5&&weather.cur.storm<.5&&Math.hypot(player.pos.x-25,player.pos.z+6)<30){
-      if(!(V8.som&&realAudio.buffers.sword&&V8.som('sword',25,-6,{v:.16,rate:1.32+Math.random()*.1,ref:5,max:40})))noiseBurst(0.06,1300,0.05);}}
+    const hh=dayCycle.hour;if(player.zone==='vila'&&hh>7.5&&hh<17.5&&weather.cur.storm<.5&&longeForja()<30){
+      if(!(V8.som&&realAudio.buffers.sword&&V8.som('sword',...forjaEm(),{v:.16,rate:1.32+Math.random()*.1,ref:5,max:40})))noiseBurst(0.06,1300,0.05);}}
   /* fire + ash */
   const ap=ashGeo.attributes.position;
   for(let i=0;i<ashN;i++){let y=ap.getY(i)-dt*0.55;if(y<0)y=26;ap.setY(i,y);
@@ -8914,7 +8917,7 @@ updateAmbient=function(dt){
   const near=(x,z,r)=>player.zone==='vila'?Math.max(0,1-Math.hypot(player.pos.x-x,player.pos.z-z)/r):0;
   const now=audioCtx.currentTime;
   const set=(loop,v)=>{if(loop)loop.g.gain.setTargetAtTime(clampV(v,0,0.5),now,0.7);};
-  const fireNear=Math.max(near(0,0,15),near(25,-6,13),
+  const fireNear=Math.max(near(0,0,15),near(...forjaEm(),13),
     naZona('taverna')||naZona('cabana')?0.75:0,
     (typeof camp!=='undefined'&&camp&&player.zone==='vila')?
       Math.max(0,1-Math.hypot(player.pos.x-camp.x,player.pos.z-camp.z)/13):0);

@@ -2,6 +2,32 @@
 
 Atualizado em 26/12/2026, noite. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
+## Passagem para a outra conta (26/12, 22h50): comece por aqui
+
+**A frente de agora é a ilha: Aldermere nova e o que a liga às outras cidades.** O pedido inteiro de Felipe está no repositório particular, em `PEDIDO-26-12-ALDERMERE-E-CIDADES-NOVAS.md`. Nele, Felipe manda trabalhar sem pedir aprovação a cada etapa, com o GitHub sempre em dia e o app atualizado no fim da sessão.
+
+### O que mudou
+
+- **Aldermere é outra cidade.** Rio no meio, ilha com St. Cuthbert, seis pontes, cais, porto, muralha e 431 casas, em 629 × 386 m. É a que abre no jogo normal. Para comparar: `?aldermere=torres` (a de antes) e `?aldermere=antiga` (a vila velha). Planta, arquivos e provas: [LEIA](../previas/aldermere-rio-e-ilha/LEIA.md).
+- **Coordenada velha de Aldermere não vale mais.** `V8.muda(x,z)` leva um ponto da cidade antiga ao lugar novo; a forja, por exemplo, se acha por `forjaEm()`. Colisão, água e muro: `V8.planta` (`sdMuro` > 0 é dentro, `sdAgua` > 0 é terra, `naVia` > 0 é rua).
+- **Fogueira azul de Aldermere** na Praça da Fonte (-151, -40). As outras fogueiras do mapa acompanham as do chão.
+- **Save antigo** feito na Aldermere de antes acorda na rua mais próxima do mesmo lugar.
+- **Bichos** (`62-ecologia.js`): as tocas saíram para fora dos muros.
+- **Desenho:** as casas são escolhidas com a câmera final, e o que não se vê sai da placa e da sombra (`poda`, em `89zh3-aldermere-cidade.js`). `V8.cidadeRio.semPoda=1` desliga, para comparar.
+- **Progressão** (níveis, nove classes, mochila, fogueiras azuis): já estava na `main` e está junta com a cidade.
+
+### Continue nesta ordem
+
+1. **Feito, só para saber:** bichos fora dos muros, provado em 26/12, 22h41, de dia e de noite. A lista é `V8.bandosFora`; `V8.tocas` é outra coisa, as tocas dos mortos (`88yq`), e trocar esse nome impede o jogo de abrir.
+2. **Feito, só para saber:** app instalado atualizado em 26/12, 22h42, por ordem de Felipe, com esta versão. Só o `index.html` mudou; os saves não foram tocados. A cópia do app anterior (`4a89da38`) e dos saves está neste Mac, em `copia-app-2026-12-26`, ao lado das cópias do projeto. Atualizar de novo só por ordem dele e com o Barathrum fechado.
+3. **FPS com o Mac na tomada**, na rua, na ilha, na Praça da Feira e na vista do alto, contra `?aldermere=torres`, na mesma hora. A última medida válida é de antes do corte das sombras e mostra picos de 35 ms na rua e 36 na praça, para um teto de 33. A medida de 17 ms foi na bateria e não vale.
+4. **Portas com tela de carga e Salmoura sem junco** estão em `itens/tabela`, em teste, com a conversa principal. Quem publicar depois junta a `main` do outro, refaz o build e só então instala.
+5. **Estradas, rios e canais** ligando Aldermere a todas as cidades: material, largura e perigo próprios, ponte sobre rio, vau no raso, abrigo e fogueira no caminho. O rio de Aldermere desce para Salmoura.
+6. **Três cidades novas**, com planta cotada antes de modelar: **Teropolitata**, **Elysum** e **Morviel** (nomes definitivos). Não começadas.
+7. Adiada por Felipe: a noite na rua de Ukhumar.
+
+**Não mexer:** Vila do Nevoeiro inicial, Lagoa da Revelação (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
+
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 
 Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na outra conta do claude sempre na mesma versao tendo o md sempre atualizado" e "trabalhe sempre no github nao deixando nada local". Vale para todas as contas e conversas, e substitui a regra antiga de só juntar com ordem.
@@ -12,11 +38,11 @@ Palavras dele: "levando todas as branchs para o main e trabalhando aqui como na 
 4. **Nada fica só no Mac.** Trabalho pela metade, ou que quebra o jogo, vai no mesmo dia para uma branch própria no GitHub e sai dela em poucas horas.
 5. **Juntar não é aprovar.** Prévia continua fora do jogo até a aprovação (automática, menos nos chefes).
 6. **Antes de pegar uma frente,** ver em "Em andamento agora" se outra conversa já está nela.
-7. **Testes nascem numa cidade nova**, nunca em `cena=0,9`: ali está a vila antiga de Aldermere, a única que ainda não foi trocada.
+7. **Testes em Aldermere nascem numa rua**, como `-91,-70`. Nunca em `cena=0,9`: esse ponto era da vila antiga.
 
 **Se Felipe escreveu só "leia os md e continue", a ordem é esta:** dizer a ele em poucas linhas o que espera decisão e trabalhar, com prévia mostrada a cada etapa, em:
 
-1. **Trocar a vila antiga.** É a última parte velha do mundo. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; onze moradores, som, placas e ponto no mapa entraram em 24/12 e foram testados em 25/12 ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, já foi remodelada: cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), com a Rua do Sal já no acabamento final (`rua/`). **Não refazer: partir dessa prévia**, levar o acabamento da rua ao resto e pôr no lugar da antiga ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
+1. **Seguir a passagem acima.** A vila antiga foi trocada em 26/12 pela Aldermere do rio; o que vem a seguir neste item é o histórico. A Vila do Nevoeiro nova, no oeste, **está no jogo desde 23/12**, com cinco interiores e os 22 livros; onze moradores, som, placas e ponto no mapa entraram em 24/12 e foram testados em 25/12 ([VILA-MOSTEIRO.md](VILA-MOSTEIRO.md), "No jogo" e "Portas adentro"). Os interiores estão conferidos, menos com controle. Aldermere, na origem do mapa, já foi remodelada: cidade inteira remodelada em prévia (59 casas, praça, ruas e St. Cuthbert por fora e por dentro, `previas/vila-nevoeiro/`), com a Rua do Sal já no acabamento final (`rua/`). **Não refazer: partir dessa prévia**, levar o acabamento da rua ao resto e pôr no lugar da antiga ([VILA-NEVOEIRO.md](VILA-NEVOEIRO.md)). O começo do jogo muda para o Vale Afogado ([COMECO-NO-VALE.md](COMECO-NO-VALE.md)).
 2. **Hrafnvik:** dez moradores com rotina, corvos, noite de Boca, nome e ponto no mapa entraram em 23/12 ([HRAFNVIK.md](HRAFNVIK.md), "Fase 5"). Felipe aprovou nomes e falas em 23/12. As portas abrem e fecham. Decidido por ele: barcos até Salmoura por canal e rampa de carroça entre os dois primeiros terraços; faltam as prévias das duas, e as gravações (sino de madeira, martelo, machado, fogo). Com gente, faz de 30 a 33 ms no M1, sem folga.
 3. **Roupas:** os sete povos estão vestidos no jogo desde 24/12. Fase 3 feita em 24/12, menos montar, que espera o cavalo. Fase 4, auditoria com veto, quase fechada em 24/12: seis defeitos corrigidos. Próximo: medir os quadros por segundo em Hrafnvik, com os dez moradores de roupa nova; depois montar e nadar ([ROUPAS-DOS-POVOS.md](ROUPAS-DOS-POVOS.md#auditoria)).
 4. **Itens:** fichas de armas, roupas, consumíveis e diversos prontas em 24/12. No jogo desde 24/12: os 63 consumíveis, 97 dos 100 diversos e as roupas em camadas. Fichas dos cinco itens únicos prontas em 24/12 ([ITENS-UNICOS.md](ITENS-UNICOS.md)): quatro no jogo; a adaga espera um túmulo. Escudo virou item em 24/12. A água ganhou vasilha com limite, água crua e fervura em 24/12; Aurelia, Ferrugal, Salmoura, Hrafnvik e a Vila do Nevoeiro têm ponto de água desde 24/12, testados um a um. Farda e escudo são reconhecidos pelos povos, testado. Pregos, arame, carvão e vinho de Aurelia testados em 25/12. Tala, antídoto, veneno de rato, corda, isqueiro, caixa de fogo, lenha molhada e prata falsa testados em 25/12. Gelo testado em chão plano e corda conferida em foto (`previas/itens/no-jogo/corda.jpg`). Chave de ferro testada numa porta. Próximo: jogar para acertar preço, peso e calor ([ITENS-REDESIGN.md](ITENS-REDESIGN.md)).
@@ -140,6 +166,8 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 - [ ] Câmera na chegada a Ferrugal e Derradeira; controle de verdade
 
 ### F. Cidades e ilha
+- [x] **Aldermere do rio** no jogo normal desde 26/12, por ordem de Felipe ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)). `V8.muda(x,z)` leva um ponto da cidade antiga ao lugar novo: use em tudo que tiver coordenada velha de Aldermere
+- [ ] Aldermere do rio: repetir o FPS com o Mac na tomada, depois do corte das sombras
 - [ ] Aldermere: cripta e percurso. Santa Caução: luz, pinheiro e cripta
 - [ ] Interiores e noite de Ukhumar: **seis casas de pátio no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/ukhumar-casas/LEIA.md)). Quarto da estalagem de Derradeira: **no jogo desde 26/12**, com o sim de Felipe, e na `main` por ordem dele ([ficha](../previas/derradeira/fase4/quarto/LEIA.md))
 - [ ] Canal e rampa de Hrafnvik; remar em Salmoura; auditoria de Aurelia e gente na vinha
@@ -202,7 +230,7 @@ Em teste no branch `itens/ambiente`, fora da `main`: bétula e pinheiro na mata 
 - **Vídeo do lago** (hora e clima, 82 s, com som, 63 MB): só existia lá; agora está no branch `material/lago-video`. Não juntar à `main`, pelo tamanho.
 - **Fora do repositório, por serem privados:** cinco `PEDIDO-*.md` (arredores, estradas e relevo, Europa esquecida, lago, recriação total) e a cópia dos saves. Os pedidos foram copiados para a pasta local desta conta; os saves ficaram onde estavam.
 
-**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (última: 25/12, 23h45, versão `97e41df` da `main`; saves intactos).
+**Duas ordens em pé:** não mexer na fonte de Aurelia até ele tocar no assunto; o app instalado só muda por ordem dele (situação em "Passagem para a outra conta", no topo).
 
 ## Como começar
 

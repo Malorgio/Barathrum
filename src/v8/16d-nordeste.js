@@ -33,7 +33,7 @@
   const VL=V.N*4;/* comprimento do vale em m (pontos a cada 4 m, aproximado) */
   const tF=V.perto(F.x,F.z)[1]*4;/* onde a cidade fica no vale */
   /* ---- traçado inteiro: rua da vila, chegada ao pé da rampa, zigue-zague, sela, vale ---- */
-  const chegada=spline([[67,-68],[73,-82],[80,-110],[88,-150],[95,-190],[A.x,A.z],doEixo(6,-6)],2);
+  const chegada=spline([...(V8.ALDRIO?[[141,-167],[138,-182],[121,-202]]:[[67,-68],[73,-82],[80,-110],[88,-150],[95,-190]]),[A.x,A.z],doEixo(6,-6)],2);
   while(chegada.length&&hyp(chegada[chegada.length-1][0]-A.x,chegada[chegada.length-1][1]-A.z)<5)chegada.pop();
   const descida=EZ.desce(spline([K,[455,-738],[545,-805],[680,-885],[840,-985],[1010,-1095],[1190,-1200],[1370,-1320],[1550,-1430],[1730,-1540],[1870,-1615],[F0.x,F0.z]].map(p=>Array.isArray(p)?p:[p.x,p.z]),2));
   const TODOS=[...chegada.slice(0,-0||undefined),...zig,...descida.slice(1)];

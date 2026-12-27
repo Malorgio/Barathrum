@@ -10,6 +10,8 @@
   /* ---- animais selvagens: grupos com território ---- */
   const GR=[['cervoN','cervo',-24,66,3],['cervoS','cervo',10,96,2],['cervoO','cervo',-96,50,3],['cervoL','cervo',88,12,2],['coeN','coelho',-16,76,2],['coeE','coelho',36,72,2],['coeO','coelho',-80,-22,2],['coeS','coelho',58,-52,2]/* fora de Aldermere: nasciam nas ruas e na catedral */,
     ['javL','javali',92,-14,2],['javO','javali',-106,60,1],['matF','lobo',-100,74,2],['matC','lobo',-40,86,1],['loboS','lobo',96,64,1],['ursoM','urso',-100,-70,1],['ursoL','urso',106,-44,1]];
+  /* na cidade do rio os muros são mais largos: cada bando vai na mesma direção até ficar fora deles, em terra firme */
+  if(V8.ALDRIO){const P=V8.planta;for(const g of GR){let x=g[2],z=g[3];const l=Math.hypot(x,z)||1,a=x/l,b=z/l;for(let i=0;i<200&&(P.sdMuro(x,z)>-55||P.sdAgua(x,z)<12);i++){x+=a*4;z+=b*4;}g[2]=Math.round(x);g[3]=Math.round(z);}V8.bandosFora=GR.map(g=>[g[0],g[2],g[3]]);}
   for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};
   /* as terras novas acrescentam grupos depois (89zg) */V8.novoGrupo=(id,k,x,z,n)=>{GR.push([id,k,x,z,n]);eco.g[id]={v:n,max:n,ult:0};};V8.gruposBicho=GR;
   Object.assign(ANIMAL_CONF,{urso:{name:'Urso pardo',hp:430,dmg:30,speed:3,aggro:10,souls:0,prey:false}});for(const k in ANIMAL_CONF)ANIMAL_CONF[k].souls=0;
@@ -91,7 +93,7 @@
       c.g.position.set(c.x,groundH(c.x,c.z)+c.y,c.z);c.g.rotation.y=c.yaw;}}
 
   /* ================= DOMÉSTICOS ================= */
-  const CUR=V8.curral={x:-34,z:4,w:9,d:7},dentro=(x,z)=>Math.abs(x-CUR.x)<CUR.w/2&&Math.abs(z-CUR.z)<CUR.d/2;
+  const CUR=V8.curral={x:V8.ALDRIO?-48:-34,z:V8.ALDRIO?224:4,w:9,d:7},dentro=(x,z)=>Math.abs(x-CUR.x)<CUR.w/2&&Math.abs(z-CUR.z)<CUR.d/2;
   {/* cercado, cocho e abrigo de palha — uma só malha */const M=[],add=(g,x,y,z,ry=0,rx=0)=>{g.rotateX(rx);g.rotateY(ry);g.translate(x,y+groundH(x,z),z);M.push(g);},{x,z,w,d}=CUR,post=(a,b)=>{add(new THREE.CylinderGeometry(.06,.08,1.3,6),a,.6,b,R());obstacles.push({x:a,z:b,r:.42});};
     const lado=(ax,az,bx,bz)=>{const n=Math.round(hyp(bx-ax,bz-az)/1.25);for(let i=0;i<n;i++){const u=i/n,v=(i+1)/n,a=ax+(bx-ax)*u,b=az+(bz-az)*u,c=ax+(bx-ax)*v,e=az+(bz-az)*v;post(a,b);for(const h of[.45,.88]){const g=new THREE.BoxGeometry(.05,.10,hyp(c-a,e-b)+.12);const ya=groundH(a,b),yb=groundH(c,e);g.rotateX(Math.atan2(ya-yb,hyp(c-a,e-b)));g.rotateY(Math.atan2(c-a,e-b));g.translate((a+c)/2,(ya+yb)/2+h+(R()-.5)*.05,(b+e)/2);M.push(g);}}};
     lado(x-w/2,z-d/2,x+w/2,z-d/2);lado(x+w/2,z-d/2,x+w/2,z-.9);lado(x+w/2,z+.9,x+w/2,z+d/2);post(x+w/2,z+.9);lado(x+w/2,z+d/2,x-w/2,z+d/2);lado(x-w/2,z+d/2,x-w/2,z-d/2);

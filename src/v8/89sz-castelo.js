@@ -8,8 +8,9 @@
    ficam onde estavam. Tudo numa chamada de desenho por matéria. */
 {
   const {pedra,M4}=V8.oficina,{ss,mix}=V8,hyp=Math.hypot,R=V8.rnd(13579),r_=(a,b)=>a+(b-a)*R();
-  const CX=135,CZ=-100,LP=[],LE=[];/* LP pedra de cantaria, LE entulho */
+  let CX=135,CZ=-100;const LP=[],LE=[];/* LP pedra de cantaria, LE entulho */
 
+  if(V8.ALDRIO){CX+=V8.planta.BLOCO[0][3];CZ+=V8.planta.BLOCO[0][4];}/* na cidade do rio o castelo fica no morro, fora dos muros */
   /* ================= O CASTELO VELHO SAI ================= */
   {const velho=o=>{if(!o.isMesh||o.userData.keep)return false;const p=o.position;if(hyp(p.x-CX,p.z-CZ)>26.5)return false;
      const t=o.geometry.type,pr=o.geometry.parameters||{};

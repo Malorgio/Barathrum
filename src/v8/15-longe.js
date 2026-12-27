@@ -3,6 +3,7 @@
    serra abre numa estrada de 2,4 km até o lago de Salmoura. Aqui moram só as
    contas: forma da terra, traçado, o que segura o passo. As malhas são em 84. */
 {
+  V8.ALDRIO=!/[?&]aldermere=(antiga|torres)/.test(location.search);/* a cidade do rio (16zf, 89zh3), no jogo desde 26/12; as estradas saem dos portões dela. A das torres, de antes, só abre com ?aldermere=torres e a vila velha com ?aldermere=antiga, para comparar */
   const {mix,ss,clamp,fbm}=V8,hyp=Math.hypot;
   const _g0=groundH,LIM=WORLD/2;
   /* a serra: a mesma conta da malha de horizonte, agora também chão de verdade */
@@ -11,7 +12,7 @@
     const rid=1-Math.abs(fbm(x*.0052+20,z*.0052+11,5)*2-1),big=fbm(x*.0021+3,z*.0021+8,3),env=ss(.02,.36,q)*(.62+.38*ss(.3,.8,q));
     return env*(Math.pow(rid,2.1)*(150+big*250)+big*70)*(1-sul*.86);};
   /* traçado: pontos do mapa-mestre, a cada 2 m */
-  const C=new THREE.CatmullRomCurve3([[16,140],[9,172],[0,205],[-70,330],[-210,460],[-300,600],[-190,790],[10,930],[50,1050],[-40,1200],[-260,1370],[-350,1500],[-290,1690],[-130,1840],[-100,1950],[-190,2090],[-300,2196]].map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');
+  const C=new THREE.CatmullRomCurve3([...(V8.ALDRIO?[[-22,186],[-21,198],[-22,216]]:[[16,140],[9,172],[0,205]]),[-70,330],[-210,460],[-300,600],[-190,790],[10,930],[50,1050],[-40,1200],[-260,1370],[-350,1500],[-290,1690],[-130,1840],[-100,1950],[-190,2090],[-300,2196]].map(p=>new THREE.Vector3(p[0],0,p[1])),false,'centripetal');
   const LEN=C.getLength(),N=Math.round(LEN/2),PX=new Float32Array(N+1),PZ=new Float32Array(N+1),PH=new Float32Array(N+1);
   C.arcLengthDivisions=1200;C.updateArcLengths();for(let i=0;i<=N;i++){const p=C.getPointAt(i/N);PX[i]=p.x;PZ[i]=p.z;}
   /* grade de busca: em que trecho da estrada estou mais perto */

@@ -37,7 +37,7 @@ jobs:
       - run: npm install --prefix "$RUNNER_TEMP/e" --no-audit --no-fund electron@33.4.11
       - name: Abrir o jogo e fotografar
         run: |
-          export TAM=1920x1080x1 PERFIL=nuvem PAGINA="$PWD/mac/app/index.html" ROTEIRO="$PWD/ferramentas/foto/nuvem/$NOME.json" DEST="$RUNNER_TEMP/f" BUSCA="cena=4500,-2700&hora=11" LIMITE=1200000
+          export TAM=1920x1080x1 PERFIL=nuvem PAGINA="$PWD/mac/app/index.html" ROTEIRO="$PWD/ferramentas/foto/nuvem/$NOME.json" DEST="$RUNNER_TEMP/f" BUSCA="$(jq -r '.busca // "cena=4500,-2700&hora=11"' "$PWD/ferramentas/foto/nuvem/$NOME.json")" LIMITE=1200000
           mkdir -p "$DEST"
           "$RUNNER_TEMP/e/node_modules/.bin/electron" "$PWD/ferramentas/foto" 2>/dev/null | grep '^>>' | tee "$DEST/resultado.txt" || true
           grep -q '>> fim' "$DEST/resultado.txt"

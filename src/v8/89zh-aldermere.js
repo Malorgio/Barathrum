@@ -6,7 +6,10 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
   const FE=V8.ferrugal,{ss}=V8,max=Math.max,abs=Math.abs,hyp=Math.hypot,M={},AL=V8.aldermere={M};
   const raiz=new THREE.Group();raiz.name='aldermere';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);AL.raiz=raiz;
 /* dentro da cidade (negativo): o anel de sinos e St. Cuthbert, que sai dele */
-  const D=AL.D=(x,z)=>Math.min(hyp(x,z)-62,max(abs(x)-24,abs(z+69)-38));
+  /* na cidade do rio (?aldermere=rio) só St. Cuthbert vem desta obra: gira um quarto, com a porta para oeste, e pousa no adro da ilha. RX/RZ levam o lugar novo ao da obra */
+  const RIO=!!V8.ALDRIO,CX=108,CZ=20,RX=(x,z)=>z-CZ,RZ=(x,z)=>CX-69-x;let DY=0;
+  const D=AL.D=RIO?(x,z)=>max(abs(RX(x,z))-24,abs(RZ(x,z)+69)-38):(x,z)=>Math.min(hyp(x,z)-62,max(abs(x)-24,abs(z+69)-38));
+  if(RIO){raiz.rotation.y=-Math.PI/2;raiz.position.set(CX-69,0,CZ);}
   const RUI=`varying vec3 vMun;varying vec3 vNm;varying vec4 vE;
   uniform sampler2D tRu;
   /* ruído 3D lido de uma textura de 256: uma leitura no lugar de oito contas */
@@ -97,14 +100,14 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
        cz*=su;float ch=max(bo,an);diffuseColor.rgb=mix(cz*.5,vec3(.012),ch);totalEmissiveRadiance=mix(cz*1.55,vec3(0.),ch);}`);};M.vitralD.customProgramCacheKey=()=>'ald-vitral';}
     {const b=M.terra.onBeforeCompile;M.terra.onBeforeCompile=s=>{b(s);s.fragmentShader=s.fragmentShader.replace('void main() {','void main() {\nif(min(length(vMun.xz)-62.,max(abs(vMun.x)-24.,abs(vMun.z+69.)-38.))>-3.*mn(vMun*.7))discard;');};M.terra.customProgramCacheKey=()=>'ald-terra';}
     /* o jogo não tem o reflexo de céu da prévia: cada material compensa o que perdeu */const GANHO={terra:7,pedraRua:4.4,entulhoU:3.9,entulho:3.9,silharU:2.1,lisaU:2.1,lisa:2.3,silhar:3.2,rebocoU:2.9,madeira:3.2,telha:3,agua:1,pano:1.5};
-    for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
+    for(const k in M){M[k].name=k;M[k].userData.v8a=true;if(RIO&&M[k].customProgramCacheKey){const b=M[k].onBeforeCompile,h=M[k].customProgramCacheKey();M[k].onBeforeCompile=q=>{b(q);q.vertexShader=q.vertexShader.replace('vColor=vec3(aA.w,aL);','vColor=vec3(aA.w,aL);\n#ifdef USE_INSTANCING_COLOR\n vColor*=instanceColor;\n#endif\n');};M[k].customProgramCacheKey=()=>h+'-i';}if(M[k].vertexColors)M[k].color.multiplyScalar(GANHO[k]||3);}};
   /* ---- chão, degrau e parede, do mesmo assado ---- */
   const CE=.2,GX=-64,GZ=-112,GW=620,GH=910;let SD=null,PS=null,TP=null,HC=null;
   const desgz=async s=>{const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());};
-  const na=(x,z)=>x>GX+1&&x<GX+GW*CE-1&&z>GZ+1&&z<GZ+GH*CE-1,cel=(x,z)=>((z-GZ)/CE|0)*GW+((x-GX)/CE|0);
-  const alt=(x,z)=>{const a=x-GX,b=z-GZ,i=a|0,j=b|0,f=a-i,g=b-j,k=j*125+i;return((HC[k]*(1-f)+HC[k+1]*f)*(1-g)+(HC[k+125]*(1-f)+HC[k+126]*f)*g)/100;};
+  const na0=(x,z)=>x>GX+1&&x<GX+GW*CE-1&&z>GZ+1&&z<GZ+GH*CE-1,na=RIO?(x,z)=>na0(RX(x,z),RZ(x,z)):na0,cel0=(x,z)=>((z-GZ)/CE|0)*GW+((x-GX)/CE|0),cel=RIO?(x,z)=>cel0(RX(x,z),RZ(x,z)):cel0;
+  const alt=(X,Z)=>{const x=RIO?RX(X,Z):X,z=RIO?RZ(X,Z):Z,a=x-GX,b=z-GZ,i=a|0,j=b|0,f=a-i,g=b-j,k=j*125+i;return((HC[k]*(1-f)+HC[k+1]*f)*(1-g)+(HC[k+125]*(1-f)+HC[k+126]*f)*g)/100+DY;};
   {const g0=groundH;groundH=(x,z)=>{if(!HC||!na(x,z))return g0(x,z);const k=ss(4,-2,D(x,z));return k<=0?g0(x,z):k>=1?alt(x,z):alt(x,z)*k+g0(x,z)*(1-k);};}
-  const sd=AL.sd=(x,z)=>{if(!SD||!na(x,z))return 1.2;const a=(x-GX)/CE-.5,b=(z-GZ)/CE-.5,i=a|0,j=b|0,f=a-i,g=b-j,k=j*GW+i;return((SD[k]*(1-f)+SD[k+1]*f)*(1-g)+(SD[k+GW]*(1-f)+SD[k+GW+1]*f)*g-128)/100;};
+  const sd=AL.sd=(X,Z)=>{if(!SD||!na(X,Z))return 1.2;const x=RIO?RX(X,Z):X,z=RIO?RZ(X,Z):Z,a=(x-GX)/CE-.5,b=(z-GZ)/CE-.5,i=a|0,j=b|0,f=a-i,g=b-j,k=j*GW+i;return((SD[k]*(1-f)+SD[k+1]*f)*(1-g)+(SD[k+GW]*(1-f)+SD[k+GW+1]*f)*g-128)/100;};
   /* dentro da casa manda o interior de sempre (88f): parede, móvel, piso e porta */
   const emCasa=(x,z,f)=>V8.casas.some(c=>{if(!c.id||!c.aberta)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry);const u=a*co-b*si,v=a*si+b*co;return abs(u)<c.w/2+f&&abs(v)<c.d/2+f||abs(u+c.w/4)<.62&&v>0&&v<c.d/2+1.5;/* e o vão da porta até a rua */});AL.emCasa=emCasa;
   const naSoleira=(x,z)=>V8.casas.some(c=>{if(!c.movida)return false;const a=x-c.x,b=z-c.z,co=Math.cos(c.ry),si=Math.sin(c.ry),v=a*si+b*co-c.d/2;return abs(a*co-b*si+c.w/4)<.8&&v>.45&&v<1.7;});
@@ -115,7 +118,7 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
   {const c=V8.semCapim;V8.semCapim=(x,z)=>!!HC&&D(x,z)<0||!!(c&&c(x,z));}
   /* o chão desenhado do jogo desce sob o da cidade */
   const afunda=()=>scene.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.tag!=='chao')return;const p=o.geometry.attributes.position,e=o.matrixWorld.elements;let m=0;for(let i=0;i<p.count;i++){const x=p.getX(i)+e[12],z=p.getZ(i)+e[14],k=ss(-1.5,-5,D(x,z));if(k>0){p.setY(i,Math.min(p.getY(i),alt(x,z)-e[13])-.9*k);m=1;}}if(m)p.needsUpdate=true;});
-  let O=null,fase=0;const lc=new THREE.Vector3(),olho=new THREE.Vector3(1e9,0,0),dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
+  let O=null,fase=0;const lc=new THREE.Vector3(),ld=new THREE.Vector3(),olho=new THREE.Vector3(1e9,0,0),dq=(p,c,r)=>hyp(max(0,abs(p.x-c[0])-r),max(0,abs(p.z-c[1])-r));
   /* o chão vinha em quadras de 16 m com três níveis, 180 desenhos para 7 mil triângulos: agora 32 m, um nível de perto e um de longe */
   const juntaTerra=()=>{const T=new Map(),fica=[];for(const o of O.L){const d=o.userData;if(o.name!=='terra'){fica.push(o);continue;}if(d.lod!==1){const a=Math.floor(d.c[0]/32),b=Math.floor(d.c[1]/32),k=a+','+b+','+d.lod;let l=T.get(k);if(!l)T.set(k,l={a,b,lod:d.lod,L:[]});l.L.push(o);}raiz.remove(o);}
     for(const t of T.values()){let n=0,m=0;for(const o of t.L){n+=o.geometry.attributes.position.count;m+=o.geometry.index.count;}const P=new Float32Array(n*3),N=new Int8Array(n*4),U=new Float32Array(n*2),A=new Uint8Array(n*4),B=new Uint8Array(n*4),X=n>65535?new Uint32Array(m):new Uint16Array(m);let v=0,i=0;
@@ -151,13 +154,19 @@ if(!/[?&]aldermere=antiga/.test(location.search)){
   const alcanca=o=>{if(emCasa(o.x,o.z,0))return true;for(let a=0;a<16;a++)for(let r=0;r<=o.r;r+=.4)if(sd(o.x+Math.cos(a*.3927)*r,o.z+Math.sin(a*.3927)*r)>.42)return true;return false;};
   AL.pontos=()=>{const muda=AL.mudou=[];for(const o of interactables){if(o.zone!=='vila'||D(o.x,o.z)>2)continue;const t=typeof o.label==='string'?o.label:'',c=/^(Arrombar|Deixar comida|Pegar comida na casa)/.test(t)&&velhaCasa(o.x,o.z);let p=null;if(c)p=[c.px,c.pz];else if(!alcanca(o))p=livre(o.x,o.z);if(p){muda.push([t.slice(0,30),o.x,o.z,...p]);o.x=p[0];o.z=p[1];const h=o.mesh;if(h&&h.position&&hyp(h.position.x-muda[muda.length-1][1],h.position.z-muda[muda.length-1][2])<2){h.position.set(p[0],h.position.y+groundH(p[0],p[1])-groundH(h.position.x,h.position.z),p[1]);h.updateMatrix();}}}};
   {const q=questTarget;questTarget=function(){const t=q();if(!t||!SD||player.zone!=='vila'||D(t[0],t[1])>1)return t;const c=t[2]==='a casa vazia'&&velhaCasa(-13,17);if(c)return[c.px,c.pz,t[2]];const p=livre(t[0],t[1]);return[p[0],p[1],t[2]];};}
-  AL.monta=()=>{if(fase)return AL.pronta;fase=1;return AL.pronta=(async()=>{const t0=performance.now(),A=await __pacote('aldermere');await materiais(A);{const g=await desgz(A.grade),n=GW*GH;SD=g.subarray(0,n);PS=g.subarray(n,2*n);TP=g.subarray(2*n,3*n);HC=new Int16Array((await desgz(A.chao)).buffer);}O=await FE.abre(A.obra,M,raiz);juntaTerra();for(const o of O.L)o.castShadow=o.userData.lod<=1&&!['agua','chama','brasa','folha','terra'].includes(o.name);/* o nível de perto também projeta: a menos de 18 m barraca e barril estavam sem sombra */
+  /* da obra inteira fica o que está na planta da igreja */
+  const soIgreja=()=>{const v=new THREE.Vector3(),L=[];let n=0;for(const o of O.L){let fica=o.name!=='terra'&&o.name!=='agua';if(fica&&o.isMesh&&!o.isInstancedMesh){o.updateMatrix();const g=o.geometry,P=g.attributes.position,I=[],J=g.index?g.index.array:null,m=J?J.length:P.count;
+      for(let i=0;i<m;i+=3){let x=0,z=0;for(let k=0;k<3;k++){v.fromBufferAttribute(P,J?J[i+k]:i+k).applyMatrix4(o.matrix);x+=v.x/3;z+=v.z/3;}if(abs(x)<23.5&&abs(z+69)<37.6)for(let k=0;k<3;k++)I.push(J?J[i+k]:i+k);}
+      if(I.length){g.setIndex(I);g.computeBoundingSphere();n+=I.length/3;}else fica=false;}
+     if(fica)L.push(o);else raiz.remove(o);}
+    for(const q of O.G||[])raiz.remove(q[0]);O.L=L;raiz.position.y=DY;raiz.updateMatrixWorld(true);for(const o of L)o.updateMatrixWorld(true);AL.igrejaTri=n;};
+  AL.monta=()=>{if(fase)return AL.pronta;fase=1;return AL.pronta=(async()=>{const t0=performance.now(),A=await __pacote('aldermere');await materiais(A);{const g=await desgz(A.grade),n=GW*GH;SD=g.subarray(0,n);PS=g.subarray(n,2*n);TP=g.subarray(2*n,3*n);HC=new Int16Array((await desgz(A.chao)).buffer);}if(RIO)DY=9.15-(alt(CX-69+30,CZ)-0);O=await FE.abre(A.obra,M,raiz);if(RIO)soIgreja();if(!RIO)juntaTerra();for(const o of O.L)o.castShadow=o.userData.lod<=1&&!['agua','chama','brasa','folha','terra'].includes(o.name);/* o nível de perto também projeta: a menos de 18 m barraca e barril estavam sem sombra */
     /* os dois vãos da fachada vistos de dentro: atrás da galeria dos reis e em volta da empena. Face só para a nave: de fora nada muda */
     {const Y0=2.4,Z0=-33,P=[],N=[],U=[],C=[],q=(x0,x1,y0,y1,z)=>{for(const[a,b]of[[0,0],[1,1],[1,0],[0,0],[0,1],[1,1]]){const x=a?x1:x0,y=b?y1:y0;P.push(x,Y0+y,Z0-z);N.push(0,0,-1);U.push(x*.42,y*.42);C.push(.30,.29,.27);}};
      q(-6.6,6.6,12.0,15.6,.86);q(-6.6,6.6,25.4,34.4,.02);
      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));
      const o=new THREE.Mesh(g,V8.megaM);o.name='fachadaDentro';o.userData={keep:true};raiz.add(o);}
-    raiz.visible=false;AL.aqueceMs=await V8.aquece(raiz);AL.esconde();afunda();AL.pontos();raiz.visible=true;AL.ms=performance.now()-t0;V8.aldermerePronta=1;})().catch(e=>{console.error('Aldermere',e);AL.erro=String(e&&e.stack||e);});};
-  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x,z+20)<300,monta:()=>AL.monta(),pronta:()=>!!V8.aldermerePronta||!!AL.erro});
-  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone==='vila'&&hyp(player.pos.x,player.pos.z+20)<900;if(on&&!fase)AL.monta();raiz.visible=on&&!!O&&!!V8.aldermerePronta;if(!raiz.visible)return;for(const o of velhos)o.visible=false;lc.setFromMatrixPosition(camera.matrixWorld);if(olho.distanceTo(lc)>.7){olho.copy(lc);detalhe(lc);}};
+    raiz.visible=false;AL.aqueceMs=await V8.aquece(raiz);if(!RIO){AL.esconde();afunda();AL.pontos();}raiz.visible=true;AL.ms=performance.now()-t0;V8.aldermerePronta=1;})().catch(e=>{console.error('Aldermere',e);AL.erro=String(e&&e.stack||e);});};
+  if(!RIO)(V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x,z+20)<300,monta:()=>AL.monta(),pronta:()=>!!V8.aldermerePronta||!!AL.erro});
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone==='vila'&&!(RIO&&!V8.cidadeRio)&&hyp(player.pos.x,player.pos.z+20)<900;if(on&&!fase)AL.monta();raiz.visible=on&&!!O&&!!V8.aldermerePronta;if(!raiz.visible)return;for(const o of velhos)o.visible=false;lc.setFromMatrixPosition(camera.matrixWorld);if(olho.distanceTo(lc)>.7){olho.copy(lc);RIO?detalhe(ld.set(RX(lc.x,lc.z),lc.y-DY,RZ(lc.x,lc.z))):detalhe(lc);}};
 }
