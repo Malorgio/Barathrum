@@ -1,0 +1,47 @@
+<!doctype html><meta charset="utf-8"><title>Luz de uso</title><style>
+@font-face{font-family:Alegreya;src:url(../itens/fontes/alegreya.woff2)}
+@font-face{font-family:Cinzel;src:url(../itens/fontes/cinzel.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#0d0b09;color:#e9e1cf;font:400 24px/1.35 Alegreya,serif;width:1920px;height:1080px;overflow:hidden}
+.f{display:none;position:absolute;inset:0;padding:54px 60px}body[data-f="1"] #f1,body[data-f="2"] #f2,body[data-f="3"] #f3{display:block}
+h1{font:400 38px/1 Cinzel,serif;margin:0 0 34px;color:#ead9b0}
+.g{display:grid;gap:26px}.q{position:relative;overflow:hidden;background-size:cover;background-position:50% 60%}.q::before{content:'';position:absolute;inset:0;background:rgba(6,5,4,.34)}
+#g3::before{display:none}
+.c h2{font:400 27px/1.2 Alegreya;margin:14px 0 4px;color:#f0e2bd}.c p{margin:0;color:#bfb399;font-size:22px}
+/* aviso de interação */
+.av{position:absolute;left:50%;bottom:27%;transform:translateX(-50%);display:flex;align-items:center;gap:26px;white-space:nowrap;font-size:29px;color:#ece5d4;text-shadow:0 1px 3px #000,0 0 14px #000}
+.kbd{font:500 23px Avenir Next,sans-serif;padding:4px 12px;background:rgba(16,12,10,.82);border:1px solid #8d7850}
+.k{position:relative;width:38px;height:38px;transform:rotate(45deg);flex:none}.k b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform:rotate(-45deg);font:600 22px/1 Avenir Next,sans-serif;color:#ece5d4;text-shadow:0 1px 2px #000;z-index:2}
+.k,.sl{--b:#e2d4b2;background:rgba(8,7,6,.7);box-shadow:inset 0 0 0 1.5px rgba(226,212,178,.55),0 0 0 1px rgba(0,0,0,.5)}
+/* a luz: ouro batido, aro claro, halo curto */
+.on{--o:radial-gradient(circle at 50% 50%,#f6cf6e,#cf9530 58%,#8d5c14);background:var(--o)!important;box-shadow:inset 0 0 0 2px #f3dc9d,inset 0 0 14px rgba(90,48,4,.55),0 0 26px rgba(226,154,58,.6),0 0 0 1px rgba(0,0,0,.5)!important}
+.k.on b{color:#2a1804;text-shadow:none}
+.en{box-shadow:inset 0 0 0 1.5px #d6a05a,0 0 14px rgba(214,140,60,.35),0 0 0 1px rgba(0,0,0,.5)!important}
+.en::before{content:'';position:absolute;inset:0;background:linear-gradient(315deg,#e9b850,#bd8023 calc(var(--v) - 1%),#ffe7a6 var(--v),transparent calc(var(--v) + 1%))}
+.nao{box-shadow:inset 0 0 0 2px #a8402f,0 0 0 1px rgba(0,0,0,.5)!important}.nao b{color:#c98f80}
+/* cruz e cinto */
+.hud{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--e,1));width:270px;height:390px}
+.cr{position:absolute;left:46px;top:32px;width:178px;height:178px;transform:rotate(45deg)}
+.sl{position:absolute;width:80px;height:80px}.sl.d{left:98px}.sl.e{top:98px}.sl.b{left:98px;top:98px}
+.sl .in{position:absolute;inset:0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;z-index:2}.sl img{width:76px;height:76px;object-fit:contain;filter:brightness(1.35) drop-shadow(0 1px 2px rgba(0,0,0,.8))}
+.sl em,.c4 em{position:absolute;right:0;bottom:16%;font:500 15px/1 Avenir Next,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000}
+.on img{filter:brightness(1.12) drop-shadow(0 2px 3px rgba(60,28,0,.85))!important}
+.ref{position:absolute;left:50%;top:50%;width:106px;height:106px;transform:translate(-50%,-50%) scale(1.09);background:url(fotos/referencia.png) -122px -38px/342px 302px;clip-path:polygon(50% 1%,99% 50%,50% 99%,1% 50%)}
+.c4{position:absolute;left:12px;top:296px;display:flex;gap:6px}.c4 div{position:relative;width:57px;height:57px;background:rgba(8,7,6,.66);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5)}.c4 img{position:absolute;inset:9%;width:82%;height:82%;object-fit:contain;filter:brightness(1.3)}.c4 em{right:7%;bottom:7%;font-size:13px}.c4 .v{opacity:.6}
+.fogo{width:64px!important}
+</style><body data-f="1">
+<div class="f" id="f1"><h1>O E, do jeito que é e como ficaria</h1><div class="g" id="g1" style="grid-template-columns:repeat(3,1fr)"></div></div>
+<div class="f" id="f2"><h1>As mãos, a cura e o cinto</h1><div class="g" id="g2" style="grid-template-columns:repeat(4,1fr)"></div></div>
+<div class="f" id="f3" style="padding:0"><div class="q" id="g3" style="position:absolute;inset:0;background-image:url(fotos/estrada.jpg)"></div></div>
+<script>
+const G=i=>document.getElementById(i),im=k=>'<img src="../../assets/itens/'+k+'.png">';
+const T='<i class="ref"></i>';
+const hud=(o={},e=1)=>{const s=(p,k,n)=>{const v=o[p];return'<div class="sl '+p+(v===1?' on':v?' en':'')+'"'+(v&&v!==1?' style="--v:'+v+'"':'')+'><div class="in">'+(p==='c'&&v===1?T:im(k))+(n?'<em>'+n+'</em>':'')+'</div></div>';};
+ const ci=[['c_food',2],['k_con_odre',1],['k_con_oleo',3],0].map((c,i)=>{const v=o['q'+i];return'<div class="'+(!c?'v':v===1?'on':v?'en':'')+'"'+(v&&v!==1?' style="--v:'+v+'"':'')+'>'+(c?im(c[0])+'<em style="z-index:3">'+c[1]+'</em>':'')+'</div>';}).join('');
+ return'<div class="hud" style="--e:'+e+'"><div class="cr">'+s('c','k_con_tochaPinho')+s('d','w_espadaArmar')+s('e','k_esc_broquel')+s('b','c_bandage',3)+'</div><div class="c4">'+ci+'</div></div>';};
+const av=(c,t,v)=>'<div class="av">'+(c==='h'?'<span class="kbd">E</span>':'<span class="k '+c+'"'+(v?' style="--v:'+v+'"':'')+'><b>E</b></span>')+'<span>'+t+'</span></div>';
+const card=(foto,dentro,h,t,p)=>'<div class="c"><div class="q" style="height:'+h+'px;background-image:url(fotos/'+foto+'.jpg)">'+dentro+'</div><h2>'+t+'</h2><p>'+p+'</p></div>';
+G('g1').innerHTML=[['adro',av('h','Abrir a porta'),'Hoje','Tecla num quadrado. Apertar não muda nada.'],['adro',av('','Abrir a porta'),'Perto','A tecla vira o mesmo losango das mãos, apagado.'],['adro',av('on','Abrir a porta'),'Apertou','Acende por um instante e some com o aviso.'],
+ ['ladeira',av('en','Arrombar a tranca','38%'),'Leva tempo: começou','O ouro sobe de baixo enquanto a ação dura.'],['ladeira',av('en','Arrombar a tranca','78%'),'Leva tempo: quase','Tomou golpe, apaga na hora.'],['ladeira',av('nao','Trancada. Falta a chave.'),'Não deu','Só o aro, em vermelho gasto. Sem luz.']].map(a=>card(a[0],a[1],330,a[2],a[3])).join('');
+G('g2').innerHTML=[['ladeira',hud({c:1},1.5),'Luz acesa','O que você já gostou. Fica enquanto queima.'],['ladeira',hud({e:1},1.5),'Escudo erguido','Aceso só enquanto você defende.'],['ladeira',hud({b:'62%'},1.5),'Curando','Enche até a cura valer. Um golpe apaga.'],['ladeira',hud({q1:1},1.5),'Usou do cinto','Um lampejo no quadrado da tecla 2.']].map(a=>card(a[0],a[1],740,a[2],a[3])).join('');
+G('g3').innerHTML='<div style="position:absolute;left:92px;bottom:60px;width:270px;height:390px">'+hud({c:1})+'</div>'+av('on','Ler o marco da estrada');G('g3').querySelector('.av').style.bottom='23%';
+window.PRONTO=1;</script>
