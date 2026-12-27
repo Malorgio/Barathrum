@@ -27,7 +27,9 @@ Atualizado em 27/12/2026, começo da tarde. Leia este arquivo primeiro. **Todas 
 6. **Três cidades novas.** Teropolitata (3800, -900) e Elysum (-2160, 3090) têm planta cotada em [`previas/cidades-novas/`](../previas/cidades-novas/LEIA.md); Teropolitata está em construção (`16zi`, `16zj`, `89zzk`): terreno ondulado, 132 casas, lugares de todos, roçados, pinheiros e colisão da região inteira feitos em 27/12 ([o que existe e o que falta](../previas/teropolitata/LEIA.md)). **Elysum** está erguida (`16zk`, `16zl`, `89zzl`): vila murada, praça, igreja, castelo, liça e moinhos ([o que existe e o que falta](../previas/elysum/LEIA.md)). As duas usam o mesmo ofício (`16zh2`, `89zzj9`), estão na `main` desde 27/12 e foram vistas no jogo sem erro (portas passam, muros barram). Muralhas de Elysum refeitas em 27/12 a pedido de Felipe (alvenaria sem repetição, pedra na cor do chão) e moinhos quase no dobro do tamanho; **em muralha nova, usar o material `muralha` e a malha `casca`, nunca foto repetida em parede lisa** ([como é feita](../previas/elysum/LEIA.md)); falta gente, sons e FPS. **Morviel é de outra frente** ([ficha](MORVIEL.md), `cidades/morviel`): não mexer daqui.
 7. Adiada por Felipe: a noite na rua de Ukhumar.
 
-**Não mexer:** Vila do Nevoeiro inicial, Lagoa da Revelação (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
+8. **Capela da Espera (27/12):** a ruína da Lagoa da Revelação foi reformulada por ordem de Felipe: rocha, acessos, torre com piso alto, fogueira azul que acende a dez metros, nado e planícies ([ficha](../previas/capela-da-espera/LEIA.md)). **A textura da alvenaria da ruína não se muda.**
+
+**Não mexer:** Vila do Nevoeiro inicial, a Lagoa da Revelação além do que a ficha da Capela da Espera descreve (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
 
 ## Gente: cabeça, cabelo, barba, rosto e porte (26/12, noite)
 
