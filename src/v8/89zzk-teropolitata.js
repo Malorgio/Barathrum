@@ -4,7 +4,7 @@
    Monta-se aos poucos quando alguém chega perto. Cada quadro de 64 m tem dois montes: o corpo, sempre à vista, e o miúdo, só de perto. */
 if(V8.teropolitata&&V8.teropolitata.P){
   const T=V8.teropolitata,P=T.P,{OX,OZ,M}=T,{ss,mix,clamp,noise,rnd}=V8,hyp=Math.hypot,PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),GR=PI/180;
-  const K=V8.oficinaCidade(T,{id:'teropolitata'}),{S,Fr,QD,quadro,monte,face,EX,EY,EZ,neg,caixa,peca,cil,ARO,CIL8,CIL6,CIL16,VIGA,PREGO,DISCO,PESO,torno,ANF,POTE,CALD,BACIA,vara,bate,cheio,fio,sujo,muro,agua,cume,duas,corpo,nivel,soleira,mimo,FOGO,SOLTOS,fogo,escudo,lanca,coluna,poste,piso,de,seca,muroSeco,torto,carroca,poco,beiras,ergue}=K,OCUPA=[];
+  const K=V8.oficinaCidade(T,{id:'teropolitata',tom:{pedra:[1.03,.985,.91],seco:[1.03,.985,.91],liso:[1.03,.99,.93],laje:[1.02,.99,.94],cal:[1.02,.995,.95]}}),{S,Fr,QD,quadro,monte,face,EX,EY,EZ,neg,caixa,peca,cil,ARO,CIL8,CIL6,CIL16,VIGA,PREGO,DISCO,PESO,torno,ANF,POTE,CALD,BACIA,vara,bate,cheio,fio,sujo,muro,agua,cume,duas,corpo,nivel,soleira,mimo,FOGO,SOLTOS,fogo,escudo,lanca,coluna,poste,piso,de,seca,muroSeco,torto,carroca,poco,beiras,ergue}=K,OCUPA=[];
   /* ================= CASAS ================= */
   const TINTA=[[1,.985,.95],[.92,.91,.87],[.82,.81,.77],[1,1,.98],[.88,.84,.77]];
   const casa=(c,i)=>{S.COB=rnd(9001+i*53)()<.46?'laje':'telha';const[cx,cz,w,d,h,rg]=c,r=rnd(7001+i*37),f=new Fr(cx,cz,rg*GR);quadro(cx,cz);S.NIV='corpo';const x0=-w/2+.15,x1=w/2-.15,z0=-d/2+.15,z1=d/2-.15,cor=TINTA[r()*5|0],k=.92+r()*.16,tT=.84+r()*.3,q=r(),op=(y0,ym,yt)=>({y0,ym,yt,cor:cor.map(v=>v*k),socoT:.72+r()*.2,soco:.45+r()*.35}),inc=.36+r()*.08;

@@ -26,7 +26,7 @@
   {const f=V8.finura;V8.finura=(X,Z)=>X>OX-290&&X<OX+270&&Z>OZ-340&&Z<OZ+430?64:f?f(X,Z):0;}
   T.alt=(x,z)=>groundH(OX+x,OZ+z);
   const meu=(X,Z,m)=>{if(!dentroCx(X,Z))return false;const x=X-OX,z=Z-OZ;return borda(x,z)>-m||rua(x,z)<Math.min(m,4)||torneio(x,z)<m||castelo(x,z)<m||T.moinho(x,z)<m;};
-  T.moinho=(x,z)=>{let d=1e9;for(let i=1;i<4;i++){const m=M['Moinho '+i];d=Math.min(d,hyp(x-m.x,z-m.z)-5);}return d;};
+  T.moinho=(x,z)=>{let d=1e9;for(let i=1;i<4;i++){const m=M['Moinho '+i];d=Math.min(d,hyp(x-m.x,z-m.z)-8);}return d;};
   {const l=I.livre,b=I.bosque,c=I.cidade,s=V8.semCapim,p=I.pele;I.livre=(x,z)=>!meu(x,z,8)&&l(x,z);I.bosque=(x,z)=>meu(x,z,11)?0:b(x,z);I.cidade=(x,z)=>meu(x,z,5)||!!(c&&c(x,z));
    V8.semCapim=(X,Z)=>{if(dentroCx(X,Z)){const x=X-OX,z=Z-OZ;if(rua(x,z)<.3||praca(x,z)<8||T.casaEm(x,z)||castelo(x,z)<2)return true;}return!!(s&&s(X,Z));};
    I.pele=(R,X,Z)=>{const r=p(R,X,Z)||R;if(!dentroCx(X,Z))return r;const x=X-OX,z=Z-OZ,n=(noise(X*.55,Z*.55)-.5)*1.6,b=borda(x,z);let k=Math.max(ss(1.2,-.8,rua(x,z)+n),ss(1.6,-.4,praca(x,z)+n));
