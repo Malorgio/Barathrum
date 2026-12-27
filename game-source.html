@@ -6152,7 +6152,7 @@ function frame(){
     const md=moveDir();
     player.reloadT=Math.max(0,player.reloadT-dt);
     const terr=terrainAt(player.zone,player.pos.x,player.pos.z);
-    const running=(keys.ShiftLeft||keys.ShiftRight||(md.mag>0.92&&Math.hypot(joy.x,joy.y)>0.92))/* tecla anda, Shift corre; analógico no fundo corre */&&player.st>1&&!player.swimming;
+    const running=(keys.ShiftLeft||keys.ShiftRight||(md.mag>0.92&&Math.hypot(joy.x,joy.y)>0.92))/* tecla anda, Shift corre; analógico no fundo corre */&&player.st>1&&!player.swimming&&!(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado)/* montado, quem corre é o cavalo */;
     let slopeMul=1;
     if(player.zone==='vila'&&md.mag>0.1){
       const ahead=groundH(player.pos.x+md.x*2,player.pos.z+md.z*2);
@@ -6666,7 +6666,7 @@ updateSurvival=function(dt){
   _updateSurvival(dt);
   if(!started||player.dead)return;
   const moving=Math.hypot(player.vel.x,player.vel.z)>0.5;
-  const running=moving&&Math.hypot(player.vel.x,player.vel.z)>5;
+  const montado=(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado),running=moving&&!montado&&Math.hypot(player.vel.x,player.vel.z)>5;
   const enc=encumbrance();
   // cansaço: corpo cobra; resistência e descanso aliviam
   let fat=(moving?(running?0.55:0.22):-0.35)*(1-spMod('E')*0.07);

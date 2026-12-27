@@ -2,7 +2,7 @@
 
 **25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
 
-Atualizado em 26/12/2026, 22h50 (só as linhas das cidades; o resto é de 23/12). Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
+Atualizado em 27/12/2026, madrugada (cidades, corpos e combate; o resto é de 23/12). Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
 
 **Como ler o estado**
 - **Aprovada:** Felipe aprovou.
@@ -21,7 +21,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Telas | 2 a 5, 7 e 8 feitas; 6 em parte. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | gente nas terras novas; medir andando (nomes, bichos, barco, mapa e estrada Aurelia–Hrafnvik em 25/12) |
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
-| Corpos, cabelo, rosto e escudos | 26/12: onze cortes de barba, cabelo em fios, corpos atléticos, poses de guarda e de repouso, idade e cicatriz no rosto e na criação, escudos em tamanho real na mão | trocar a mão da arma (ver `CONTINUAR.md`); medir o FPS do cabelo e da pele na tomada |
+| Corpos, cabelo, rosto e escudos | 26/12: onze cortes de barba, cabelo em fios, corpos atléticos, poses de guarda e de repouso, idade e cicatriz no rosto e na criação, escudos em tamanho real na mão, funda nova, salto com queda e dano por altura, carga e atributos | trocar a mão da arma (ver `CONTINUAR.md`); medir o FPS do cabelo e da pele na tomada |
 | Roupa dos povos | 1 feita (sete pranchas); 2 feita: os sete povos vestidos no jogo, na `main` (24/12); 3 feita, menos montar e nadar (24/12) | fase 4 quase fechada (24/12): falta medir o peso em Hrafnvik, montar e nadar |
 | Aldermere | **trocada em 26/12 pela Aldermere do rio**, no jogo normal: rio, ilha, seis pontes, porto, muralha e 431 casas ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)) | FPS na tomada; cripta; estradas e canais até as outras cidades |
 | Teropolitata, Elysum e Morviel | não começadas; nomes definitivos de Felipe (26/12) | planta cotada, prévia, obra |

@@ -117,3 +117,9 @@ Caminhos e Fama, por decisão de Felipe em 26/12. A vila ainda lembra do que o j
 ## Ficha
 
 Mostra o que falta para usar cada item que o jogador já tem. O objetivo nasce do item: sem missão e sem marcador.
+
+## Queda (27/12)
+
+- **Altura segura:** 3,4 m, mais 3 cm por ponto efetivo de Agilidade acima de 10, menos até 1 m conforme a carga vestida passa de 40%. Nunca menos de 1,8 m.
+- **Dano:** `vida máxima × 5,2% × (altura − segura)^1,32 × (0,72 + 0,80 × carga)`. A Agilidade apara até 36% e o Vigor até 20%.
+- **Água funda** não machuca. Conta em `src/v8/89zzg-salto.js`.

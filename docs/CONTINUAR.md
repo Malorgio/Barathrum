@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 26/12/2026, noite. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 27/12/2026, madrugada. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
@@ -34,13 +34,17 @@ Pedidos de Felipe na mesma noite: corpo sem cabeça na mochila, capuz aberto tor
 
 - **Cabeça e capuz** (`40-corpo.js`): o retrato da mochila copiava a cabeça encolhida da primeira pessoa; agora não. O capuz é o de pano, e a coifa ganhou só uma gola curta.
 - **Barba:** onze cortes na tabela `V8.CB`, por pessoa ou por escolha. Felipe achou aceitáveis: não refazer.
-- **Cabelo:** dez cortes de fio em `FC`, dentro de `40-corpo.js`, mais os oito prontos. O fio segue o crânio medido de cada pessoa e o couro é pintado por baixo. O cacheado foi retirado por não ter ficado bom.
+- **Cabelo:** cortes de fio em `FC`, dentro de `40-corpo.js`, mais os prontos. Coroa e entradas ficaram só com o couro pintado (`rente:1`), porque os fios espetavam; `short04` saiu dos sorteios. O fio segue o crânio medido de cada pessoa e o couro é pintado por baixo. O cacheado foi retirado por não ter ficado bom.
 - **Rosto:** idade e cicatriz são desenhadas no material da pele (`rug` e `cicf`), não na malha. `sp.old` de 0 a 1; cicatrizes em `V8.CIC`; quem é guarda, caçador, mercenário ou ferreiro tem `sp.vida` e mais marcas. Na criação há Idade e Cicatriz.
 - **Porte:** `V8.H.pessoa` abre peito e costas e firma a cintura pela medida `mus`, então roupa e armadura acompanham. Parado, o herói fica de peito aberto; com a arma na mão, base mais larga (`50-andar.js`, `89r-anima.js`).
 - **Esquiva em primeira pessoa:** só o deslocamento, sem mostrar o corpo rolando. **Tela de carga:** o emblema esfria do rubro ao aço no canto, no lugar da chama.
 - **Escudo na mão** (`src/v8/89zze-escudo-na-mao.js`): Felipe disse que os escudos eram pequenos e não estavam na mão. Agora o punho fecha numa empunhadura atrás do centro e a tábua corre por fora do antebraço. Alturas em `V8.escudoAlt`: broquel 0,42 m, tampa de barril 0,72, redondo 0,84, pavês 1,24. Vale para o herói e para os inimigos com escudo. Em primeira pessoa ele desce para a borda da vista.
-- **Mão trocada, por decidir:** o osso chamado `wristR`, onde fica a arma, está em +x com o corpo virado para +z. Isso é a mão **esquerda** da pessoa: visto de costas, o herói leva a arma do lado esquerdo da tela, ao contrário do HUD (direita arma, esquerda escudo). Vale para todos os corpos e animações.
-- **Roteiros de foto:** `escudos`, `capuzes`, `barbas`, `cabelos`, `rosto-corpo` e `rola-primeira`, em `ferramentas/foto/nuvem/`.
+- **Funda** (`89zzf-funda.js`): era um aro do protótipo. Agora são dois cordões torcidos, bolsa costurada e pedra; pende da mão, gira sobre a cabeça ao carregar e solta um cordão no disparo.
+- **Salto, queda e pouso** (`89zzg-salto.js`): quem passa de uma borda cai, em vez de aparecer lá embaixo. O joelho dobra conforme a velocidade. Dano em parte da vida: altura acima da segura (cerca de 3,4 m), vezes a carga vestida, menos Agilidade e Vigor. No console: `cair <metros>`.
+- **A cavalo**, só o cavalo gasta fôlego; antes o galope contava como corrida do jogador.
+- **Escudo largado por inimigo morto** quebrava a queda do item: corrigido em `89lh-escudos.js`.
+- **Mão trocada, próximo conserto:** o osso chamado `wristR`, onde fica a arma, está em +x com o corpo virado para +z. Isso é a mão **esquerda** da pessoa: visto de costas, o herói leva a arma do lado esquerdo da tela, ao contrário do HUD (direita arma, esquerda escudo). Vale para todos os corpos e animações.
+- **Roteiros de foto:** `salto`, `funda`, `escudos`, `ficha-montaria`, `capuzes`, `barbas`, `cabelos`, `rosto-corpo` e `rola-primeira`, em `ferramentas/foto/nuvem/`.
 - **Falta:** sobrancelha serrilhada muito de perto; medir FPS na tomada numa praça cheia.
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
