@@ -35,7 +35,7 @@ urgencia:{
   let cache=[],tc=0,passa=false,base=null,main=null,resto=[];
   const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(passa||!started||player.dead)return b;base=b;
     if(pausa_()){main=b;resto=[];return b;}
-    const L=cache.filter(q=>q.u<90),g=L[0]&&L[0].u<44?L[0]:null,bon=!b&&player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<3.4?{label:'Descansar na fogueira',fn:()=>{passa=true;try{tryRest();}finally{passa=false;}}}:null,B=b||bon;
+    const L=cache.filter(q=>q.u<90),/* água e fogo são lugar, não objeto: ali a necessidade vem primeiro */lugar=!b||/^(Encher|Beber da|Ferver|Descansar)/.test(b.label||''),g=L[0]&&(L[0].u<44||lugar&&L[0].u<72)?L[0]:null,bon=!b&&player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<3.4?{label:'Descansar na fogueira',fn:()=>{passa=true;try{tryRest();}finally{passa=false;}}}:null,B=b||bon;
     const m=g||(B?null:L[0]);resto=[];if(m&&B)resto.push({txt:B.label,fn:()=>{passa=true;try{tryRest();}finally{passa=false;}}});for(const q of cache)if(q!==m)resto.push(q);
     if(!m){main=b;return b;}if(!m.it)m.it={label:m.txt,fn:m.fn,urg:1,x:player.pos.x,z:player.pos.z,r:9,zone:player.zone};return main=m.it;};
   /* ---- a lista aberta: sem caixa, o foco é uma faixa de luz ---- */

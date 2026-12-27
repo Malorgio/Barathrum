@@ -26,9 +26,9 @@ espera:{
   const pinta=()=>{const L=document.querySelectorAll('#hx .c4>div');for(let i=0;i<L.length;i++)veu(L[i],V8.cinto[i]&&V8.cinto[i].k);veu(document.querySelector('#hx .sl.b'),V8.maos4&&V8.maos4.cura().k);};
   /* ---- a tela de personagem ---- [nome, nota, agora, com os pontos postos, unidade] */
   const n1=v=>(Math.round(v*10)/10).toLocaleString('pt-BR'),pc=v=>Math.round(v*100);
-  const ficha=(k,a,b)=>k==='vig'?[['Duração do tônico','quanto o corpo segura',pc(V8.tonico.dura(a)-1),pc(V8.tonico.dura(b)-1),'% a mais'],['Força do tônico','quanto ele rende',pc(V8.tonico.forca(a)-1),pc(V8.tonico.forca(b)-1),'% a mais']]:
+  const ficha=(k,a,b)=>k==='vig'?[['Duração do tônico','a mais, em cada um',pc(V8.tonico.dura(a)-1),pc(V8.tonico.dura(b)-1),'%'],['Força do tônico','a mais, em cada um',n1((V8.tonico.forca(a)-1)*100),n1((V8.tonico.forca(b)-1)*100),'%']]:
     k==='int'?[['Espera do curativo','entre um e outro',n1(tempo('curativo',a)),n1(tempo('curativo',b)),' s'],['Espera do tônico','e do elixir',n1(tempo('tonico',a)),n1(tempo('tonico',b)),' s']]:
-    [['Mãos ligeiras','colher, curar e consertar',pc(1-mao(a)),pc(1-mao(b)),'% menos tempo'],['Espera da comida','entre uma e outra',n1(tempo('comida',a)),n1(tempo('comida',b)),' s']];
+    [['Mãos ligeiras','tempo a menos ao colher e curar',n1((1-mao(a))*100),n1((1-mao(b))*100),'%'],['Espera da comida','entre uma e outra',n1(tempo('comida',a)),n1(tempo('comida',b)),' s']];
   V8.espera={GR,grupo,ganho,tempo,mao,falta,pode,comeca,ficha,F,limpa:()=>{for(const g in F)delete F[g];pend=null;}};
   {const a=V8.applyExtra;V8.applyExtra=v=>{a(v);V8.espera.limpa();};}
 }
