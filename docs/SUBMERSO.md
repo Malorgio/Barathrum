@@ -61,7 +61,30 @@ Sete achados, só com itens e raridades que já existiam (`V8.achados.saque`) e 
 | `src/v8/89zzr-submerso-vida.js` | plantas, cardumes, águas-vivas |
 | `src/v8/89zzr2-submerso-ceu.js` | superfície vista de baixo e poeira viva |
 | `src/v8/89zzs-submerso-mergulho.js` | hora e tempo, colisão do corpo e da câmera, ar preso, baús, save |
+| `src/v8/89zzt-submerso-aguas.js` | a mesma linguagem nas outras águas |
 
 Em arquivos antigos só entraram ganchos: `89zy-nado.js`, `70-comandos.js`, `84f-costa.js`, `89zs-achados.js` e `build.py`.
 
 A obra só começa a ser feita a 600 m da baía, aos poucos, e debaixo d'água a ilha não se desenha.
+
+## As outras águas
+
+Mesma luz e mesmo mergulho, caráter próprio. As plantas nascem em volta de quem mergulha, sempre no mesmo lugar, e nada delas barra.
+
+| Água | Cor e alcance da vista | O que vive e o que há |
+|---|---|---|
+| Lagoa da Revelação | turfa: verde pardo, vista curta | planta de água doce, lodo, galho afundado, perca e um lúcio sozinho |
+| Lago de Salmoura | leite esverdeado, parado | cubos de sal, galho branco, nuvem de camarão miúdo; quase nenhuma planta |
+| Fiorde de Hrafnvik | azul fundo, a vista mais longa | alga alta, pedra escura, ouriço, bacalhau em cardume |
+| Mar do norte | azul frio | pedra, tufo vermelho, ouriço, estrela |
+| Resto da costa | verde do Seixo | relva marinha, pedra, prata em cardume |
+
+## Provas na bancada (27/12/2026)
+
+A bancada carrega os mesmos arquivos do jogo, com luz e chão simples.
+
+- **Nada atravessável:** 63 mil passos de nado empurrando contra rochedo, gruta, claustro, nau e beirada. Nenhum entrou na pedra; o centro do corpo nunca chegou a menos de 35 cm.
+- **Nada invisível barrando:** na nau, 5 de 2.789 pontos de colisão longe da madeira visível; no rochedo, na gruta e na beirada, nenhum em 1.067; no claustro, 5 de 774, dois deles nas colunas da cripta, que a conta não incluía.
+- **Câmera:** 10.871 posições em volta do corpo, nenhuma dentro da pedra.
+- **Caminho:** o corpo nadou da tona até os sete achados e as três bolsas de ar, ida e volta. A cripta não deixava passar; o vão da laje foi alargado de 2,4 para 3,5 m.
+- **Obra:** em passos pequenos, soma de 2 a 3 s; o passo mais longo medido foi de 78 ms.

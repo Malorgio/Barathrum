@@ -91,7 +91,7 @@ if(V8.submerso&&V8.submerso.F){
     const G=S.nova('claustro',-16.2,19.2,-19.6,-2.2,-15.8,13.4,.3,(a,b)=>S.noClaustro(a,b));
     /* chão lajeado e a cripta por baixo */
     G.caixa(0,Y-.26,0,14.6,.26,11.6);yield;G.caixa(-7.5,-16.4,-9.0,5.6,2.4,.6);yield;G.caixa(-7.5,-16.4,.6,5.6,2.4,.6);yield;G.caixa(-12.5,-16.4,-4.2,.6,2.4,5.4);yield;G.caixa(-2.5,-16.4,-4.2,.6,2.4,5.4);yield;G.caixa(-7.5,-18.4,-4.2,5.6,.4,5.4);yield;
-    G.caixa(-4.35,Y-.2,-1.15,1.2,.9,1.2,1);for(let i=0;i<7;i++)G.caixa(-4.35,-17.9+i*.27,-4.9+i*.52,1.05,.32,.30);
+    G.caixa(-4.9,Y-.2,-1.55,1.75,.9,1.55,1);for(let i=0;i<7;i++)G.caixa(-4.35,-17.9+i*.27,-4.9+i*.52,1.05,.32,.30);
     for(const[u,v]of[[-9.6,-6.2],[-9.6,-2.4]]){G.caixa(u,-17.72,v,.55,.38,1.15,0,.04);yield;G.caixa(u,-17.28,v+.05,.66,.09,1.26,0,.10);}for(const v of[-6.4,-2.2])G.haste([-7,-18,v],[-7,-14.1,v],.34,.34);
     /* paredes com as janelas em fila, pela altura do peito de quem nada */
     const E=.46;yield;G.caixa(0,Y+3.4,-11,14.4,3.4,E);yield;G.caixa(0,Y+2.6,11,14.4,2.6,E);yield;G.caixa(-14,Y+3.2,0,E,3.2,11.4);yield;G.caixa(14,Y+3.0,2,E,3.0,9.4);yield;
