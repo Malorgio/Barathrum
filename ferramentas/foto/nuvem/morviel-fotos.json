@@ -86,6 +86,24 @@
    "v": "return 1"
   },
   {
+   "js": "{const a=[5925,-482,5990,-468];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+1.2,a[3]]);}",
+   "t": 30,
+   "n": "estrada",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[6086,-470,6114,-440];await vai([a[0],groundH(a[0],a[1])+1.75,a[1],a[2],groundH(a[2],a[3])+1.2,a[3]]);}",
+   "t": 30,
+   "n": "chegada",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([6170,4,-425,6112,1,-395]);",
+   "t": 30,
+   "n": "ponte-lado",
+   "v": "return 1"
+  },
+  {
    "js": "",
    "t": 30,
    "n": "fim",

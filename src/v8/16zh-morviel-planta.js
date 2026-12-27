@@ -79,6 +79,7 @@ const TERRENO=AG=>{
     /* ruas: cada uma com a sua cota; no encontro, a média */
     let sw=0,sy=0,mw=0;for(const v of VIA){const al=v.m+(v.id==='estrada'?26:7),o=naVia1(v,x,z,al);if(o[0]>al-v.m)continue;if(v.id==='estrada'){const e=max(0,o[0]),t=h>o[1]?min(h,o[1]+e*.8+e*e*.02):max(h,o[1]-e*.6-e*e*.012);h=mix(t,h,ss(18,26,e));continue;}
       if(!no&&doMuro(x,z)>5)continue;const w=ss(6,0,o[0]);if(w<=0)continue;const k=w*w*w+1e-4;sw+=k;sy+=k*o[1];mw=max(mw,w);}
+    /* a cabeça da ponte assenta num ombro de rocha, na mesma cota da estrada */{const b=PL.PONTE.b,e=hyp(x-b[0],z-b[1]+3);if(e<26&&d>0)h=mix(h,PL.PONTE.y+max(0,e-6)*.02,ss(24,7,e)*ss(0,2.2,d));}
     if(mw>0&&!(PL.CAIS.y===h&&!no))h=mix(h,sy/sw,mw);
     if(no)for(const o of PIS){const d=doPiso(o,x,z);if(d<6)h=mix(yPiso(o,x,z),h,ss(.4,o.piso?6:3.5,d));}
     return h;};
@@ -90,7 +91,7 @@ const TERRENO=AG=>{
   groundH=(x,z)=>mexe(x,z)?alto(x,z):g0(x,z);
   const naCais=(x,z)=>{if(!(x>5907&&x<6401&&z<-236&&z>-404)||noMuro(x,z))return false;const q=naB(x,z);return q[1]>0&&q[0]<PL.CAIS.larga+2;};Q.semPedra=(x,z)=>perto(x,z)&&(noMuro(x,z)||naCais(x,z)||x>5812&&z>-566&&(b_=>b_<0||b_<16&&T.garganta(x)>.15)(braco(x,z))||T.lava(x,z)[0]<3||naVia1(VIA[VIA.length-1],x,z,12)[0]<7);
   const cidade=(x,z)=>noMuro(x,z),naVia=(x,z)=>{let m=1e9;for(const v of VIA)m=min(m,naVia1(v,x,z,30)[0]);return m;};
-  const fora=(x,z)=>perto(x,z)&&(noMuro(x,z)||x>5820&&z>-566&&z<-60&&braco(x,z)<13||T.lava(x,z)[0]<5||hyp(x-PL.VULCAO.x,z-PL.VULCAO.z)<262||naVia1(VIA[VIA.length-1],x,z,8)[0]<3);
+  const fora=(x,z)=>perto(x,z)&&(noMuro(x,z)||x>5820&&z>-566&&z<-60&&braco(x,z)<13||T.lava(x,z)[0]<5||hyp(x-PL.VULCAO.x,z-PL.VULCAO.z)<262||naVia1(VIA[VIA.length-1],x,z,8)[0]<1.1);
   {const l=I.livre,b=I.bosque,p=I.pele,c=I.cinza,s=V8.semCapim,d=I.chaoDe,ci=I.cidade;
    I.livre=(x,z)=>!fora(x,z)&&l(x,z);I.bosque=(x,z)=>fora(x,z)?0:b(x,z);V8.semCapim=(x,z)=>fora(x,z)||!!(s&&s(x,z));I.cidade=(x,z)=>noMuro(x,z)||!!(ci&&ci(x,z));
    I.cinza=(x,z)=>noMuro(x,z)?0:c(x,z);I.pele=(R,x,z)=>{const r=p(R,x,z)||R;if(fora(x,z)){r.g=0;r.t=max(r.t,.8);}return r;};
