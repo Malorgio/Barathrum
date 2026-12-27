@@ -28,6 +28,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Morviel | 1, planta cotada, e 2, prévia no jogo (relevo, porto, vulcão, casas, vegetação, água e colisão), feitas em 27/12, desligada (`?morviel=1`) ([ficha](MORVIEL.md)) | sim de Felipe na matéria; FPS estável; gente, sons, interiores |
 | Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
 | Mata sem Fundo | floresta antiga e trilhas aprovadas por Felipe e ligadas no jogo em 27/12 ([ficha](MATA-SEM-FUNDO.md)) | chão branco com neve; riacho e mirantes; som e bichos |
+| Charco das Vigias e Mata Afogada | escritos em 27/12: chão, água, plantas, caminhos, fogos, nave afundada, fachos e sobrevivência por fundura ([ficha](CHARCO-E-MATA-AFOGADA.md)) | Felipe ver as fotos; sons próprios; quadro com o Mac livre |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; onze moradores, som, placas e mapa em 24/12, testados em 25/12 | controle de verdade; FPS com os moradores |
 | Capela da Espera, a ruína da lagoa | refeita e no jogo em 27/12 ([ficha](../previas/capela-da-espera/LEIA.md)) | medir FPS junto com os outros testes |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
