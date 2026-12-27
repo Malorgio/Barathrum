@@ -7,8 +7,10 @@ Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A plan
 ## O lugar
 
 - **Onde:** o fundo da caldeira, x 5880 a 6404, z −386 a 90. Hoje é mata sobre cinza, sem construção.
-- **O Braço:** o mar entra na caldeira por um corte na costa leste e faz o porto. Tem 62 m de largura na boca e 96 m diante do arsenal. O corte tira no máximo 15 m de altura.
-- **O vulcão:** o pico que já existe em (5500, −10) sobe para 330 m e ganha cratera. A cratera fica a 380 m do muro.
+- **O Braço:** uma fenda natural que o mar invadiu, não uma vala. Entra por uma garganta de 42 m entre paredões de basalto em colunas, com a corrente e o farol, e abre numa bacia de até 150 m diante do arsenal. A margem norte é torta: pontas de pedra, uma enseada de areia preta e a frente da lava dentro d'água. A margem sul é o cais, reto, feito por gente. O fundo é raso e morno, com vapor.
+- **O vulcão:** o pico que já existe em (5500, −10) sobe para 346 m no ombro de trás e abre uma brecha do lado da cidade. Atrás fica o arco de um vulcão mais velho e mais largo. Tem ravinas, camadas de escória, enxofre na borda, um cone filho na encosta dos banhos e fendas soltando vapor. A cratera fica a 380 m do muro.
+- **A lava fria:** o rio de pedra da última erupção sai da brecha, desce por fora do muro e termina dentro do Braço. É a cicatriz que explica por que a cidade teme a montanha.
+- **Um arquivo só para a forma:** montanha, lava e água estão em `previas/morviel/terra.js`, usado pela planta e pelo jogo (`ferramentas/morviel.py` gera `16zh`).
 - **Chegada:** pela ponte da Caldeira e pela subida que já existe, mais 1.643 m de estrada nova. Desce pela serra norte e entra pela Ponte das Sete Luzes, vendo a cidade inteira do outro lado da água.
 
 ## Medidas
@@ -16,7 +18,7 @@ Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A plan
 | O quê | Medida |
 |---|---|
 | Muro | 1.663 m, 28 torres, 524 × 476 m, 18,6 ha |
-| Casas | 368, de um a três andares |
+| Casas | 346, de um a três andares |
 | Rua Coberta | 12 m de pista e 4 m de pórtico de cada lado, 521 m |
 | Rua da Ponte | 10 m |
 | Ruas comuns / travessas | 5 a 7 m / 4 m |

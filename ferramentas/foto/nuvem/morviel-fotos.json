@@ -1,0 +1,72 @@
+{
+ "antes": 500,
+ "passos": [
+  {
+   "js": "window.w=ms=>new Promise(r=>setTimeout(r,ms));window.vai=async(a,t)=>{Object.assign(V8.foto,a);{const l=Math.hypot(a[3]-a[0],a[5]-a[2]);player.pos.x=a[0]-(a[3]-a[0])/l*5;player.pos.z=a[2]-(a[5]-a[2])/l*5;}await w(t||4000);};for(let i=0;i<60&&!V8.obras.every(o=>!o.perto(6120,-460)||(o.zona||'vila')!=='vila'||o.pronta());i++)await w(500);await vai([6490,95,-560,6090,20,-140],5000);",
+   "t": 30,
+   "n": "alto",
+   "v": "const M=V8.morviel;return [M.erro||'ok',M.tri,M.colunas,M.ms]"
+  },
+  {
+   "js": "await vai([6300,60,-50,6000,75,30]);",
+   "t": 30,
+   "n": "basilica",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([5860,75,-250,5500,220,-10]);",
+   "t": 30,
+   "n": "vulcao-porta",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([5640,420,-200,5500,275,-10]);",
+   "t": 30,
+   "n": "cratera",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([6780,14,-275,6500,2,-290]);",
+   "t": 30,
+   "n": "canal-boca",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([5900,40,-500,6200,-6,-370]);",
+   "t": 30,
+   "n": "canal-fundo",
+   "v": "return 1"
+  },
+  {
+   "js": "await vai([6114,7.6,-462,6119,13,-300]);",
+   "t": 30,
+   "n": "ponte",
+   "v": "return groundH(6116,-452)"
+  },
+  {
+   "js": "await vai([5926,22.8,-206.5,6130,12,-190]);",
+   "t": 30,
+   "n": "coberta",
+   "v": "return groundH(5930,-211)"
+  },
+  {
+   "js": "await vai([6126,11,-262,6112,60,0]);",
+   "t": 30,
+   "n": "praca",
+   "v": "return groundH(6126,-262)"
+  },
+  {
+   "js": "await vai([6300,-1.9,-287,6120,8,-350]);",
+   "t": 30,
+   "n": "cais",
+   "v": "return groundH(6300,-287)"
+  },
+  {
+   "js": "await vai([6085,73.2,20,5990,86,34]);",
+   "t": 30,
+   "n": "adro",
+   "v": "return groundH(6085,20)"
+  }
+ ],
+ "busca": "morviel=1&cena=6120,-460&hora=15&foto=6490,95,-560,6090,20,-140"
+}
