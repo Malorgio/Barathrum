@@ -377,6 +377,8 @@ Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
 - `assets/ilha/galho-c.jpg` e `galho-a.jpg` (Mata sem Fundo) são compostos por `ferramentas/mata/galhos.html` com as folhas de LeafSet003 acima, CC0. O leito das trilhas usa `brown_mud_leaves_01`, do Poly Haven, CC0.
 - **Charco das Vigias e Mata Afogada** (27/12/2026): nada baixado. Formas por código do Barathrum; as árvores da mata usam o mesmo galho composto acima e a casca `bark_brown_02`, do Poly Haven, CC0, já no jogo.
 
+- Bioma frio (Serra da Geada Velha, Dentes Brancos, Altos de Hrafnvik): nada baixado. Pedra, gelo, árvores e obras são forma própria, com as fotos já creditadas neste arquivo.
+
 ## Arredores de Aldermere
 
 Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: thatch_roof_angled, leafy_grass, farm_furrows, ganges_river_pebbles, grass_path_2, bark_willow (`casca`), tree_small_02 (`ramo`) e grass_medium_01 (`capim`).
