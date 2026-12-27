@@ -1,5 +1,5 @@
 /* ---------- V8.89yc — A MATA SEM FUNDO ----------
-   Floresta antiga no noroeste da ilha, em prévia: só liga com ?mata=nova.
+   Floresta antiga no noroeste da ilha, aprovada por Felipe em 27/12/2026. ?mata=antiga abre com a mata de antes.
    Quatro alturas de árvore, e não uma: anciãs de 46 a 60 m (com raiz que segura o tronco no ar e passa gente por baixo), altas de 28 a 42,
    médias de 13 a 22 e novas de 3 a 7. Folha e agulha têm tamanho de folha: é isso, com o tronco grosso, que dá a escala.
    Casca, folha, ramo, pedra e samambaia são fotos e escaneados que o jogo já tinha (Poly Haven, CC0). Plano e medidas: docs/MATA-SEM-FUNDO.md. */

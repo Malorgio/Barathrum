@@ -2,9 +2,9 @@
 
 Pedido de Felipe (27/12/2026): "faça o redesign da mata funda, atualmente parece uma miniatura de arvores, faça la um bioma de uma floresta inspirada na terra media".
 
-**Estado em 27/12/2026: prévia, à espera do sim dele.** Só abre com `?mata=nova`. Sem o parâmetro, o jogo é o de sempre.
+**Estado em 27/12/2026: aprovada por Felipe ("Aprovo a mata") e ligada no jogo.** `?mata=antiga` abre com a mata de antes, para comparar.
 
-O nome "Mata Funda" não existe no jogo. O lugar tratado aqui é a **Mata sem Fundo** (`REG`, em `src/v8/89zg-ilha-viva.js`), no noroeste da ilha: x de -6400 a -1500, z de -3500 a -500, cerca de 9 km². A Mata do Meio, ao sul dela, não mudou. **Felipe ainda não confirmou que é este o lugar.**
+O nome "Mata Funda" não existe no jogo. O lugar tratado aqui é a **Mata sem Fundo** (`REG`, em `src/v8/89zg-ilha-viva.js`), no noroeste da ilha: x de -6400 a -1500, z de -3500 a -500, cerca de 9 km². A Mata do Meio, ao sul dela, não mudou. Felipe aprovou vendo as fotos deste lugar.
 
 Fotos: [previas/mata-sem-fundo](../previas/mata-sem-fundo/LEIA.md).
 
@@ -51,7 +51,7 @@ Quatro caminhos de terra pisada, de um metro e pouco de largura, sem pedra, sem 
 | Trilha | De | Até | Comprimento |
 |---|---|---|---|
 | Arco | estrada Aldermere–Ferrugal, (-3524,-1974) | miolo da mata e trilha do gelo, (-3354,-2703) | 1.229 m |
-| Baixa | estrada Aldermere–Ferrugal, (-2600,-1036) | contorna a nascente do rio e chega ao miolo | 2.729 m |
+| Baixa | estrada Aldermere–Ferrugal, (-2600,-1036) | contorna a nascente do rio e chega ao miolo | 2.731 m |
 | Poente | estrada Aldermere–Ferrugal, (-3104,-1708) | estrada Ferrugal–Derradeira, (-4010,-1402) | 1.137 m |
 | Sul | estrada Aldermere–Ferrugal, (-2964,-1232) | estrada Ferrugal–Derradeira, (-3858,-815) | 1.237 m |
 
@@ -68,25 +68,43 @@ Quatro caminhos de terra pisada, de um metro e pouco de largura, sem pedra, sem 
 
 ## Provas
 
-- Colisão, empurrando a personagem para dentro do tronco: 40 posições nas anciãs e 156 nas altas, nenhuma dentro. Sob o arco, livre.
-- Trilhas: a personagem andou de verdade, ida e volta, nos cinco pontos mais íngremes de cada uma (40 travessias de uns 16 m), e também por baixo de dois arcos: passou em todas. Folga mínima até um tronco, raiz ou pedra em todo o traçado: 0,87 m. **Não** percorri as trilhas inteiras a pé.
-- Nenhum erro no console, na versão montada, com e sem `?mata=nova`.
+Na versão montada que foi para a `main`, com a mata ligada (`ferramentas/foto/mata/colisao.json`):
 
-## Quadro: ainda não serve para o jogo
+- Troncos: a personagem posta dentro de 36 troncos grandes perto de (-3060,-2540) foi empurrada para fora de todos.
+- Trilhas: andou ida e volta nos cinco trechos mais íngremes de cada uma, 40 travessias de uns 16 m, e passou em todas. Folga mínima até tronco, raiz ou pedra em todo o traçado: 0,87 m. **Não** percorri as trilhas inteiras a pé.
+- Nenhum erro no console. Com `?mata=antiga`, a mata nova não carrega.
+- Rio e estradas: 3.491 árvores conferidas; a mais próxima fica a 4,0 m da água e a 6,0 m das estradas. A trilha da Baixa passa a 3 m do rio.
+- Noite, chuva e neve fotografadas dentro da mata, sem erro no console.
 
-Medido em 27/12 no M1, 1152 × 648, no ponto (-3060,-2540), parado, em três pares alternados no mesmo jogo aberto, com o Barathrum de Felipe aberto ao lado: os números absolutos não valem, só a diferença.
+## Quadro
 
-| | Mata de hoje | Mata nova | Diferença por par | Triângulos |
-|---|---|---|---|---|
-| Na tomada, carga 9 a 13, sem trilhas | 60,4 a 62,6 ms | 77,3 a 80,0 ms | 15 a 19 ms | 1,60 e 3,38 milhões |
-| Na bateria, carga 3 a 4, com trilhas | 41,7 a 45,2 ms | 54,5 a 57,6 ms | 12 a 13 ms | 1,59 e 3,33 milhões |
+Quando Felipe aprovou, a mata nova custava 12 a 19 ms a mais que a antiga no miolo, com 3,33 milhões de triângulos. O que baixou o custo:
 
-A nova custa 12 a 19 ms a mais neste ponto. Com o teto de 33 ms, **não pode entrar assim.** Não medi andando, em luta, nem com o Mac livre.
+1. Só se desenha o que a câmera vê. Quem está fora da vista mas perto ainda faz sombra, com a malha leve; a árvore alta alcança 80 a 88 m, a muda 10 a 12 m.
+2. Malha inteira só de perto (20 a 62 m, conforme a espécie).
+3. Folha, samambaia e casca distante com material simples (Lambert). Ele não recebe a luz do céu refletida, e a folha ficava preta na sombra: `uCeu` e `uSolo` somam a mesma luz de `10-luz.js`, por hora do dia. **Se as cores de `envs` mudarem lá, mudar também em `CEU`.**
+4. Mato até 48 m e samambaia até 38 m, rareando com a distância.
+5. Andando, uma quadra nova por vez.
 
-## Falta, depois do sim
+Medido em 27/12 no M1, na tomada, janela de teste a 1152 × 648, com o Barathrum de Felipe e outras conversas abertos. Médias das medianas, em pares alternados no mesmo jogo:
 
-1. Baixar o custo: passada de profundidade antes da folhagem, sub-bosque em três níveis, sombra só das anciãs e das altas, menos folha por copa a mais de 40 m. Medir em pares com o Mac livre.
+| Situação | Mata antiga | Mata nova | Pares |
+|---|---|---|---|
+| Parado no miolo (-3060,-2540) | 26,9 ms | 25,4 ms | 2 |
+| Parado na trilha do Arco | 37,5 ms | 33,8 ms | 3 |
+| Girando a câmera, mesmo ponto | 35,9 ms | 35,6 ms | 3 |
+| Correndo a 6 m/s na trilha do Arco | 44,9 ms | 44,6 ms | 6 |
+| Correndo, os 5% piores quadros | 67,6 ms | 63,8 ms | 6 |
+
+- As três primeiras linhas são de antes do último corte de sombra; as duas últimas, da versão final. Uma rodada anterior, correndo, dava 2,4 ms a mais para a nova (5 pares).
+- Leitura: a nova não pesa mais que a antiga. As diferenças são menores que a variação entre medidas; não dizem que ela é mais rápida.
+- **O teto de 33 ms continua estourado ao correr aqui, com qualquer das duas.** Não vem da floresta nova. Não medi em luta, em tela cheia, nem com o Mac livre.
+
+Roteiros: `ferramentas/foto/mata/placa.json` (quadro) e `colisao.json` (troncos e trilhas).
+
+## Falta
+
+1. Com neve caindo, o chão da mata não fica branco.
 2. Riacho e dois mirantes. O curso do riacho mexe no terreno: combinar com a conversa da ilha.
-3. Som da mata e bichos: usar os que o jogo já tem. A regra do lugar no mapa ("tocha vale meia distância; o som orienta") ainda não existe.
-4. Percorrer a pé as estradas que cruzam a mata e a chegada a Ferrugal.
-5. Conferir noite, chuva e neve.
+3. Som da mata e bichos: usar os que o jogo já tem.
+4. Percorrer a pé as trilhas inteiras, as estradas que cruzam a mata e a chegada a Ferrugal.

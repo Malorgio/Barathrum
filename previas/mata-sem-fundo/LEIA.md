@@ -1,8 +1,8 @@
 # Mata sem Fundo: antes e depois
 
-Prévia de 27/12/2026, à espera do sim de Felipe. Tudo fotografado dentro do jogo, às 11 h e com céu limpo, salvo indicação. Plano, medidas e limites: [docs/MATA-SEM-FUNDO.md](../../docs/MATA-SEM-FUNDO.md).
+Aprovada por Felipe em 27/12/2026 e ligada no jogo. Tudo fotografado dentro do jogo, às 11 h e com céu limpo, salvo indicação. Plano, medidas e limites: [docs/MATA-SEM-FUNDO.md](../../docs/MATA-SEM-FUNDO.md).
 
-Para ver no jogo: abrir com `?mata=nova` e ir a (-3060,-2540). Sem o parâmetro, a mata é a de sempre.
+Para ver no jogo: ir a (-3060,-2540). `?mata=antiga` mostra a mata de antes. As fotos são da versão que ele aprovou, antes de baixar o custo do quadro; a aparência foi mantida.
 
 ## Antes e depois, no mesmo lugar
 
@@ -30,6 +30,6 @@ Névoa, 9 h:
 
 ## O que ainda não está bom
 
-- O quadro fica 12 a 19 ms mais lento no miolo da mata. Assim não entra no jogo.
-- Noite, chuva e neve não foram conferidas.
+- Correndo na mata, o quadro passa dos 33 ms, como já passava com a mata antiga.
+- Com neve caindo, o chão da mata não fica branco.
 - Sem riacho, sem mirante e sem som próprio.
