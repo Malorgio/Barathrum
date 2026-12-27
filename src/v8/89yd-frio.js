@@ -26,9 +26,9 @@ fria:{
     .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(roughness,.8,nK);')
     .replace('#include <normal_fragment_maps>','{vec3 tw=abs(vNw.y)>.75?vec3(1.,0.,0.):normalize(cross(vec3(0.,1.,0.),vNw)),bw2=cross(vNw,tw);vec3 w=normalize(vNw+(tw*bn.x+bw2*bn.y)*mix(1.05,.22,nK)+vec3(n3-.5,0.,n2-.5)*.3*nK);normal=normalize((viewMatrix*vec4(w,0.)).xyz);}');};pedraM.customProgramCacheKey=()=>'frio-pedra'+M.vez;
   /* o gelo: azul-escuro no fundo, veio branco em duas profundidades, bolha em coluna, geada por cima. aG = luz que atravessa (gruta), aF = gelo fino */
-  const GELO=(plano)=>{const m=std({roughness:.2,envMapIntensity:.95,side:plano?THREE.FrontSide:THREE.DoubleSide});m.onBeforeCompile=sh=>{mundo(sh);sh.uniforms.uDia=dia;sh.uniforms.uRt=M.uRt;sh.vertexShader='attribute vec2 aG;varying vec2 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;');
-      sh.fragmentShader='uniform float uDia;uniform vec4 uRt[4];varying vec2 vG;\n'+RU+`float veio(vec3 p,vec3 b,float e,float l){float a=r3(p,b,e),c=r3(p+13.7,b,e*2.3);return (1.-smoothstep(0.,l,abs(a-.5)))*.75+(1.-smoothstep(0.,l*.8,abs(c-.47)))*.45;}\n`+sh.fragmentShader
-      .replace('#include <color_fragment>',`${plano?`for(int q=0;q<4;q++)if(uRt[q].w>.5&&length(vPw.xz-uRt[q].xy)<uRt[q].z*(.62+.45*texture2D(nzF,vPw.xz*.09).r))discard;`:''}
+  const GELO=(plano)=>{const m=std({roughness:.2,envMapIntensity:.95,side:plano?THREE.FrontSide:THREE.DoubleSide});m.onBeforeCompile=sh=>{mundo(sh);sh.uniforms.uDia=dia;sh.uniforms.uRt=M.uRt;sh.uniforms.uBu=M.uBu;sh.vertexShader='attribute vec2 aG;varying vec2 vG;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvG=aG;');
+      sh.fragmentShader='uniform float uDia;uniform vec4 uRt[4];uniform vec4 uBu[4];varying vec2 vG;\n'+RU+`float veio(vec3 p,vec3 b,float e,float l){float a=r3(p,b,e),c=r3(p+13.7,b,e*2.3);return (1.-smoothstep(0.,l,abs(a-.5)))*.75+(1.-smoothstep(0.,l*.8,abs(c-.47)))*.45;}\n`+sh.fragmentShader
+      .replace('#include <color_fragment>',`${plano?`for(int q=0;q<4;q++)if(uBu[q].w>.5){vec2 bd=vPw.xz-uBu[q].xy;float ba=atan(bd.y,bd.x)*1.2732;if(length(bd)<uBu[q].z*(.74+.30*abs(fract(ba*1.5+.2)-.5)*2.+.25*texture2D(nzF,bd*.21).r))discard;}`:''}
        vec3 N=normalize(vNw)*(gl_FrontFacing?1.:-1.),bw=pow(abs(N),vec3(4.));bw/=bw.x+bw.y+bw.z;vec3 vw=normalize(vPw-cameraPosition),pd=vPw+vw*.55/max(.25,abs(dot(vw,N)));/* a segunda leitura fica meio metro para dentro: o veio tem fundo */
        float n1=r3(vPw,bw,.017),n2=r3(vPw+3.,bw,.083),n3=r3(vPw,bw,.37),dq=distance(vPw,cameraPosition),pe=1.-smoothstep(25.,110.,dq);
        vec3 fu=mix(vec3(.018,.044,.062),vec3(.060,.118,.150),smoothstep(.30,.72,n1*.6+r3(pd,bw,.045)*.4));
@@ -44,6 +44,7 @@ fria:{
       .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(mix(.16,.34,n2),.85,gK);${plano?'roughnessFactor=mix(roughnessFactor,.08,smoothstep(.05,.3,vG.y)*(1.-gK));':''}`)
       .replace('#include <normal_fragment_maps>',`{vec3 q=vec3(r3(vPw+vec3(.12,0.,0.),bw,.21)-r3(vPw-vec3(.12,0.,0.),bw,.21),r3(vPw+vec3(0.,.12,0.),bw,.21)-r3(vPw-vec3(0.,.12,0.),bw,.21),r3(vPw+vec3(0.,0.,.12),bw,.21)-r3(vPw-vec3(0.,0.,.12),bw,.21));vec3 w=normalize(N-q*${plano?'.9':'2.4'}*(1.+gK));normal=normalize((viewMatrix*vec4(w,0.)).xyz);}`)
       .replace('#include <emissivemap_fragment>',`totalEmissiveRadiance+=vec3(.017,.046,.064)*vG.x*uDia*(.35+1.1*n1+1.4*v2)*(1.-gK*.5);`);};m.customProgramCacheKey=()=>'frio-gelo'+(plano?'p':'b')+M.vez;return m;};
+  M.uBu={value:FR.FINO.map(()=>new THREE.Vector4(0,0,1,0))};/* o buraco: só onde o pé passou */
   M.uRt={value:FR.FINO.map(f=>new THREE.Vector4(f.x,f.z,f.r,f.roto))};
   const geloM=GELO(false),rioM=GELO(true);
   /* neve por cima de qualquer matéria que já existe: escaneado, casca, ramo */
@@ -142,7 +143,9 @@ fria:{
       for(let i=0;i<n-1;i++)for(let k=0;k<N;k++){const a=i*(N+1)+k;J.push(a,a+N+1,a+1,a+1,a+N+1,a+N+2);}poeGelo(faixa(P,J,G));}}
   for(const L of FR.LAGOS){const st=L.r>100?4:2.5,n=Math.ceil(L.r*2/st)+1,id=new Map(),P=[],G=[],J=[],v=(i,j)=>{const k=i*999+j;if(id.has(k))return id.get(k);const x=L.x-L.r+i*st,z=L.z-L.r+j*st,m=FR.margem(x,z);if(m>st*1.2){id.set(k,-1);return-1;}const q=P.length/3;P.push(x,L.y+.045-ss(0,3,m)*.5,z);G.push(ss(-9,0,m)*.8,FR.fino(x,z)[0]);id.set(k,q);return q;};for(let j=0;j<n;j++)for(let i=0;i<n;i++){const a=v(i,j),b=v(i+1,j),c=v(i,j+1),d=v(i+1,j+1);if(a<0||b<0||c<0||d<0)continue;J.push(a,c,b,b,c,d);}if(J.length)poeGelo(faixa(P,J,G));}
   /* a água preta que aparece quando o gelo fino cede */
-  const aguaM=new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.06,metalness:0,envMapIntensity:1.1});aguaM.userData.v8a=true;for(const f of FR.FINO){const y=FR.nivel(f.x,f.z),m=new THREE.Mesh(new THREE.CircleGeometry(f.r*1.15,28),aguaM);m.rotation.x=-PI/2;m.position.set(f.x,y-.34,f.z);m.userData.keep=true;m.userData.tag='agua';raiz.add(m);gelos.push(m);m.visible=false;f.m=m;}
+  const aguaM=new THREE.MeshStandardMaterial({color:0x0a1418,roughness:.06,metalness:0,envMapIntensity:1.1});aguaM.userData.v8a=true;for(const f of FR.FINO){const y=FR.nivel(f.x,f.z),m=new THREE.Group(),a=new THREE.Mesh(new THREE.CircleGeometry(4.2,24),aguaM);a.rotation.x=-PI/2;a.position.y=-.26;a.userData.keep=true;a.userData.tag='agua';m.add(a);
+    /* placas soltas, tombadas na água */for(let k=0;k<9;k++){const g=new THREE.CylinderGeometry(1,1,.15,3+k%3,1),n=g.attributes.position.count,q=k*2.4,e=.38+(k*.37%1)*.62,b=new THREE.Mesh(g,geloM);g.setAttribute('aG',new THREE.BufferAttribute(new Float32Array(n*2).fill(.6),2));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3).fill(1),3));b.scale.set(e,1,e*.7);b.position.set(Math.cos(q)*(.9+k*.2),-.23+(k%3)*.03,Math.sin(q)*(.9+k*.2));b.rotation.set(((k*.7)%1-.5)*.5,k*1.7,((k*.43)%1-.5)*.5);b.userData.keep=true;b.userData.tag='rocha';m.add(b);}
+    m.position.set(f.x,y,f.z);m.userData.keep=true;raiz.add(m);gelos.push(m);m.visible=false;f.m=m;}
   M.gelos=gelos;
   /* ================= PÕE E TIRA ================= */
   let ca=1e9,cb=1e9,fila=[],sujo=false,refaz=true,tU=0;const fr=new THREE.Frustum(),es=new THREE.Sphere(),mv=new THREE.Matrix4(),cO=V(1e9,0,0),cD=V(0,0,0),dN=V(0,0,0),ids=Object.keys(L_);
