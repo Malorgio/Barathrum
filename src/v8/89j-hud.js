@@ -175,7 +175,7 @@
     const L=[];if(p.wet>40)L.push('molhado');if(p.cold>60)L.push('gelando');if(p.bleed>0)L.push('sangrando');if(p.hunger<25)L.push('faminto');if(p.thirst<25)L.push('sede');if(p.diseases&&p.diseases.length)L.push('doente');if(V8.apuro&&V8.apuro.E.ven>0)L.push('envenenado');if(V8.oficio&&V8.oficio.imundo())L.push('imundo');if(V8.agachado)L.push('furtivo');const grave=k=>k==='sangrando'||k==='envenenado'||k==='gelando'&&p.cold>80||k==='faminto'&&p.hunger<10||k==='sede'&&p.thirst<10;
     const now=performance.now();for(const k of L)if(!estados.has(k))estados.set(k,now);for(const k of[...estados.keys()])if(!L.includes(k))estados.delete(k);
     const chave=L.map(k=>k+(now-estados.get(k)<2600?'+':'')+(grave(k)?'!':'')).join();if(chave!==estAnt){estAnt=chave;
-      B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2600?'novo':'')+(grave(k)?' grave':'')+'" aria-label="'+k+'">'+los(...EST[k])+'<em>'+({sede:'com sede'}[k]||k)+'</em></span>').join('');}
+      B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2600?'novo':'')+(grave(k)?' grave':'')+'" aria-label="'+k+'">'+los(...EST[k])+'<em>'+({sede:'com sede',envenenado:'veneno'}[k]||k)+'</em></span>').join('');}
     /* fora de luta e inteiro, as barras se recolhem */
     const luta=(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead)||p.atkT>0||p.blocking||(V8.perigo&&V8.perigo>0);
     if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
