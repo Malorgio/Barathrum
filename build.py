@@ -53,6 +53,7 @@ dados['aurelia-arredores'] = pacote('aurelia-arredores', arquivos('assets/aureli
 for _l in sorted(os.listdir('assets/europa')): dados['europa-' + _l] = pacote('europa-' + _l, arquivos('assets/europa/' + _l))  # Europa esquecida: um pacote por lugar e um das fotos
 dados['derradeira'] = pacote('derradeira', arquivos('assets/derradeira-nova'))
 dados['salmoura'] = pacote('salmoura', arquivos('assets/salmoura-nova'))
+dados['leito'] = pacote('leito', arquivos('assets/leito'))  # fotos do calçamento das estradas
 dados['hrafnvik'] = pacote('hrafnvik', arquivos('assets/hrafnvik-nova'))
 _f = arquivos('assets/ferrugal-nova')  # as fotos ficam à parte: a Vila do Nevoeiro usa as mesmas
 dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})

@@ -28,6 +28,11 @@
 "t": 300,
 "js": "const q=V8.pousos[7];if(!q)return;const a=q.yaw+.45,x=q.x+Math.sin(a)*8.5,z=q.z+Math.cos(a)*8.5;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(q.x-x,q.z-z);camPitch=.16;for(let k=0;k<40&&(V8.faltaChao()>0||V8.leito.fila()>0);k++)await w2(250);await w2(2500);window.__r=[q.nome,renderer.info.render.triangles];",
 "v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "fim",
+"js": "",
+"v": "return __er"
 }
 ]
 }
