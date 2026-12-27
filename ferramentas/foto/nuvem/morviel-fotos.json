@@ -2,10 +2,10 @@
  "antes": 500,
  "passos": [
   {
-   "js": "window.w=ms=>new Promise(r=>setTimeout(r,ms));window.vai=async(a,t)=>{Object.assign(V8.foto,a);{const l=Math.hypot(a[3]-a[0],a[5]-a[2]);player.pos.x=a[0]-(a[3]-a[0])/l*5;player.pos.z=a[2]-(a[5]-a[2])/l*5;}await w(t||4000);};for(let i=0;i<60&&!V8.obras.every(o=>!o.perto(6120,-460)||(o.zona||'vila')!=='vila'||o.pronta());i++)await w(500);await vai([6490,95,-560,6090,20,-140],5000);",
+   "js": "window.w=ms=>new Promise(r=>setTimeout(r,ms));window.vai=async(a,t)=>{Object.assign(V8.foto,a);{const l=Math.hypot(a[3]-a[0],a[5]-a[2]);player.pos.x=a[0]-(a[3]-a[0])/l*5;player.pos.z=a[2]-(a[5]-a[2])/l*5;}await w(t||4000);};for(let i=0;i<60&&!V8.obras.every(o=>!o.perto(6120,-460)||(o.zona||'vila')!=='vila'||o.pronta());i++)await w(500);await vai([6490,95,-560,6090,20,-140],5000);await w(25000);",
    "t": 30,
    "n": "alto",
-   "v": "const M=V8.morviel;return [M.erro||'ok',M.tri,M.colunas,M.ms]"
+   "v": "const M=V8.morviel;return [M.erro||'ok',M.tri,M.desenhos,M.ms,renderer.info.render.calls,renderer.info.render.triangles]"
   },
   {
    "js": "await vai([6300,60,-50,6000,75,30]);",
@@ -66,6 +66,30 @@
    "t": 30,
    "n": "adro",
    "v": "return groundH(6085,20)"
+  },
+  {
+   "js": "{const a=[6168,17,-226,6190,12,-240];const h=groundH(a[0],a[2])+1.75;const e=groundH(a[3],a[5])+2.5;await vai([a[0],h,a[2],a[3],e,a[5]]);}",
+   "t": 30,
+   "n": "casa-pe",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[5896,31,-150,5888,33,-90];const h=groundH(a[0],a[2])+1.75;const e=groundH(a[3],a[5])+2.5;await vai([a[0],h,a[2],a[3],e,a[5]]);}",
+   "t": 30,
+   "n": "muro-pe",
+   "v": "return 1"
+  },
+  {
+   "js": "{const a=[6300,24,-48,6240,34,0];const h=groundH(a[0],a[2])+1.75;const e=groundH(a[3],a[5])+2.5;await vai([a[0],h,a[2],a[3],e,a[5]]);}",
+   "t": 30,
+   "n": "ladeira",
+   "v": "return 1"
+  },
+  {
+   "js": "",
+   "t": 30,
+   "n": "fim",
+   "v": "return 1"
   }
  ],
  "busca": "morviel=1&cena=6120,-460&hora=15&foto=6490,95,-560,6090,20,-140"
