@@ -13,10 +13,19 @@ Esta página usa **o mesmo código do jogo** (`16zi`, `16zj`, `89zzk`) sobre o r
 - **Aberto:** Praça da Formatura vazia, pista e campo de luta.
 - **Usar:** fogueira de descanso na entrada do poente; ler o pedestal, a água e o caldo.
 
+## Paleta, chão e região (27/12)
+
+Pedido de Felipe: nada de Esparta dourada e vermelha, chão que não seja liso, colisão de tudo.
+
+- **Cor:** cal cinza com a pedra aparecendo, soco de pedra seca, cunhais aparados. Pouco menos da metade das casas tem telhado de lasca com pedras de peso; o resto, telha de barro apagada. O pano é cru e escuro; o carmesim fica para o pacto.
+- **Chão:** lombos e covas de 36, 15 e 8 m de comprimento, com até 1,2 m de desnível contra o terreno a 6 m em volta; ruas afundadas pelo uso. Perto de parede e na praça ele se acomoda. A malha do chão é mais fina só na cidade (`V8.finura`).
+- **Região:** seis quadras muradas de pedra seca na chegada, duas plantadas; quebra-vento de pinheiro a poente e norte; aprisco com choça; sepulturas sem nome; farol de fogo do lado do mar; pilares com fogo nas entradas; poços, cochos, carroças, lenha, cavaletes de lança. O que cresce é plantado pela mata da ilha, por `V8.ambiente.plantio`.
+- **Colisão:** `audita()` no console desta página varre toda a geometria entre 0,35 e 1,5 m do piso contra os círculos. Na última varredura, 33 pontos de 129.984 (células de 20 cm) deixavam passar, todos em beira de banco, pano ou quina; 3 círculos sem parede; todos os lugares de entrar e as 132 portas alcançáveis a pé. Piso alto não se sobe mais pela lateral, e a câmera para em parede e em telhado.
+
 ## Mexer
 
 A planta muda em `previas/cidades-novas/planta.py`; depois, `python3 ferramentas/teropolitata.py` grava `16zi`. Fotos em `assets/teropolitata/`, cópias menores de fotos Poly Haven (CC0) já creditadas.
 
 ## Falta
 
-Gente e rotina, sons, árvores e vida nas ruas, interior das casas, FPS medido.
+Gente e rotina, sons, calçamento da estrada de acesso, interior das casas, FPS medido.
