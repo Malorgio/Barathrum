@@ -2,6 +2,23 @@
 
 **Mapa aprovado por Felipe em 23/12/2026, com o traçado novo de Aurelia. Nada disto está no jogo.** Imagens em `previas/estradas-mapa/`: `ilha.jpg`, `planicie.jpg` e `perfis.jpg`.
 
+## O leito no jogo (27/12)
+
+`src/v8/89zzh-calcadas.js` põe o calçamento em foto sobre o chão, numa janela de 110 m que anda com o jogador. A idade falha por manchas e pela junta da pedra. Mais longe fica a cor pintada. Fotos em `assets/leito/`, todas já creditadas (Poly Haven, CC0).
+
+| Estrada | Matéria | Largura |
+|---|---|---|
+| Aldermere–Aurelia | cantaria clara, meio-fio | 5,4 m |
+| Aldermere–Ukhumar | laje avermelhada | 5,8 m |
+| Aldermere–Ferrugal | paralelo escuro, meio-fio | 4,6 m |
+| Aldermere–Derradeira | tijolo gasto | 4,0 m |
+| Aldermere–Salmoura | prancha sobre o barro | 3,8 m |
+| Ferrugal–Derradeira | paralelo quase perdido | 3,6 m |
+| Derradeira–Salmoura | prancha de brejo | 3,2 m |
+| Aurelia–Ukhumar | cantaria ocre, meio-fio | 5,6 m |
+| Salmoura–Ukhumar | laje solta, clara | 3,6 m |
+| Aurelia–Hrafnvik | laje cinza | 4,2 m |
+
 ## As três idades
 
 - **Pavimentada:** pedra lavrada, meio-fio, vala, marco de distância, pouso e guarda. Perto de Aurelia, Ukhumar, Ferrugal e nas portas de Aldermere.

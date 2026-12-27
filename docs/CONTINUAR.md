@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 27/12/2026, madrugada. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 27/12/2026, começo da tarde. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
@@ -21,10 +21,10 @@ Atualizado em 27/12/2026, madrugada. Leia este arquivo primeiro. **Todas as fase
 
 1. **Feito, só para saber:** bichos fora dos muros, provado em 26/12, 22h41, de dia e de noite. A lista é `V8.bandosFora`; `V8.tocas` é outra coisa, as tocas dos mortos (`88yq`), e trocar esse nome impede o jogo de abrir.
 2. **Feito, só para saber:** o app instalado está na versão `7b8d2168` desde 27/12, 01h59 (conferido às 11h30: arquivos iguais aos da `main`, assinatura certa). Cópias dos saves e do app de antes da cidade nova estão neste Mac, nas pastas `copia-app-*`, ao lado das cópias do projeto. Atualizar de novo só por ordem de Felipe e com o Barathrum fechado.
-3. **FPS com o Mac na tomada**, na rua, na ilha, na Praça da Feira e na vista do alto, contra `?aldermere=torres`, na mesma hora. A última medida válida é de antes do corte das sombras e mostra picos de 35 ms na rua e 36 na praça, para um teto de 33. A medida de 17 ms foi na bateria e não vale.
-4. **Portas com tela de carga, HUD de baixo, mira e Salmoura sem junco** estão na `main` desde 26/12, junto com os corpos novos (seção abaixo). Falta medir na tomada o ganho de FPS em Salmoura e Hrafnvik. Quem publicar depois junta a `main` do outro, refaz o build e só então instala.
-5. **Estradas, rios e canais** ligando Aldermere a todas as cidades: material, largura e perigo próprios, ponte sobre rio, vau no raso, abrigo e fogueira no caminho. O rio de Aldermere desce para Salmoura.
-6. **Três cidades novas**, com planta cotada antes de modelar: **Teropolitata**, **Elysum** e **Morviel** (nomes definitivos). Não começadas.
+3. **Por último, por ordem de Felipe (27/12: "vamos concluir os itens, depois os testes"):** FPS com o Mac na tomada, com o Barathrum dele fechado, na rua, na ilha, na Praça da Feira e em Salmoura, contra `?aldermere=torres`, na mesma hora. Roteiro pronto: `ferramentas/foto/fps/aldermere-tomada.json`. Medir também Hrafnvik e uma estrada com o calçamento novo. A última medida válida tem picos de 35 ms na rua e 36 na praça, para um teto de 33.
+4. **Estradas (27/12):** cada uma das dez entre cidades tem foto de pedra, largura e desgaste próprios (`89zzh-calcadas.js`, tabela `FEITIO`). Onze pousos com telhado, camas e fogueira nas cinco que não tinham parada (`89zzi-pousos.js`). A primeira versão, com pedras em volume, foi reprovada nas fotos.
+5. **Canal do Sal (27/12):** liga o lago de Salmoura ao mar por 200 m de terra baixa; os dois têm a mesma altura (`16zh-canal-do-sal.js` é o corte, `89zzj-canal.js` a obra). Tem cais, caminho de sirga, ponte de um arco e comporta de maré. O barco de Hrafnvik agora vai a Salmoura por ele. O traçado passa a 70 m da Capela do Barco Virado.
+6. **Três cidades novas:** plantas cotadas feitas em 27/12, em [`previas/cidades-novas/`](../previas/cidades-novas/LEIA.md): Teropolitata (3800, -900), Elysum (-2160, 3090) e Morviel (6380, -330). Falta tudo o mais: estradas até elas, relevo, modelagem e gente.
 7. Adiada por Felipe: a noite na rua de Ukhumar.
 
 **Não mexer:** Vila do Nevoeiro inicial, Lagoa da Revelação (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
