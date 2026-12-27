@@ -16,37 +16,67 @@
 "v": "return [!!__ext]"
 },
 {
-"v": "return await gpu(0)",
+"js": "window.passeio=async(nova,vel)=>{const C=V8.mataFunda.trilhas[0].C;await vai2(...C[300]);await gpu(nova);const w=[],g=[];let i=300,f=0,a=performance.now(),t0=a;while(performance.now()-t0<6000&&i<C.length-3){await new Promise(r=>requestAnimationFrame(r));const b=performance.now(),dt=b-a;a=b;w.push(dt);g.push(nova?V8.mataFunda.gasto:0);let p=vel*Math.min(dt,100)/1000;for(;;){const L=Math.hypot(C[i+1][0]-C[i][0],C[i+1][1]-C[i][1]);if(f+p<L){f+=p;break;}p-=L-f;f=0;i++;}const L=Math.hypot(C[i+1][0]-C[i][0],C[i+1][1]-C[i][1])||1,x=C[i][0]+(C[i+1][0]-C[i][0])*f/L,z=C[i][1]+(C[i+1][1]-C[i][1])*f/L;player.pos.x=x;player.pos.z=z;player.pos.y=groundH(x,z);const q=Math.atan2(C[i+2][0]-x,C[i+2][1]-z);let e=q-camYaw;e=Math.atan2(Math.sin(e),Math.cos(e));player.yaw=camYaw=camYaw+e*.12;}const o=(v,k)=>+v.slice().sort((x,y)=>x-y)[Math.floor(v.length*k)].toFixed(1);return[nova?'NOVA':'HOJE',vel+' m/s','med',o(w,.5),'p95',o(w,.95),'max',o(w,.999),'mata ms med',o(g,.5),'p95',o(g,.95),'trecho',i-300];};",
+"t": 10,
+"v": "return player.speed||0"
+},
+{
+"v": "return await passeio(0,6)",
 "t": 10
 },
 {
-"v": "return await gpu(1)",
+"v": "return await passeio(1,6)",
 "t": 10
 },
 {
-"v": "return await gpu(0)",
+"v": "return await passeio(1,6)",
 "t": 10
 },
 {
-"v": "return await gpu(1)",
+"v": "return await passeio(0,6)",
 "t": 10
 },
 {
-"v": "return await gpu(0)",
+"v": "return await passeio(0,6)",
 "t": 10
 },
 {
-"v": "return await gpu(1)",
+"v": "return await passeio(1,6)",
 "t": 10
 },
 {
-"js": "const na=async(t,k,o,h,dk)=>{const C=V8.mataFunda.trilhas[t].C,c=C[k],d=C[Math.min(C.length-1,k+(dk||14))];await vai2(c[0],c[1]);await fixo(1);player.pos.x=c[0];player.pos.z=c[1];player.yaw=camYaw=Math.atan2(d[0]-c[0],d[1]-c[1]);camPitch=.02;V8.fotoCam=null;if(h)olha(c[0]-(d[0]-c[0])*.3,c[1]-(d[1]-c[1])*.3,h,d[0],d[1],o);await w2(900)};window.na=na;clima('limpo',11);await na(0,330);",
-"n": "t1-trilha",
-"t": 50
+"v": "return await passeio(1,6)",
+"t": 10
 },
 {
-"v": "return [V8.mataFunda.conta,__er]",
+"v": "return await passeio(0,6)",
 "t": 10
+},
+{
+"v": "return await passeio(0,6)",
+"t": 10
+},
+{
+"v": "return await passeio(1,6)",
+"t": 10
+},
+{
+"v": "return await passeio(1,6)",
+"t": 10
+},
+{
+"v": "return await passeio(0,6)",
+"t": 10
+},
+{
+"v": "return ['erros',__er,V8.mataFunda.conta.longe]",
+"t": 10
+},
+{
+"js": "V8.mataFunda.troca(true);await vai2(-3060,-2540);await w2(3000);await esp();V8.fotoCam=null;player.yaw=camYaw=.6;camPitch=0;clima('limpo',11);await w2(2500);",
+"n": "z-dia",
+"t": 50,
+"v": "return __er"
 }
 ]
 }

@@ -4,7 +4,7 @@
    médias de 13 a 22 e novas de 3 a 7. Folha e agulha têm tamanho de folha: é isso, com o tronco grosso, que dá a escala.
    Casca, folha, ramo, pedra e samambaia são fotos e escaneados que o jogo já tinha (Poly Haven, CC0). Plano e medidas: docs/MATA-SEM-FUNDO.md. */
 mata:{
-  const I=V8.ilha,A=V8.ambiente;if(!I||!A||!A.miudezas||new URLSearchParams(location.search).get('mata')!=='nova')break mata;
+  const I=V8.ilha,A=V8.ambiente;if(!I||!A||!A.miudezas||new URLSearchParams(location.search).get('mata')==='antiga')break mata;
   if(V8.mataFunda)V8.mataFunda.fora();/* a bancada de teste recarrega este arquivo com o jogo aberto */
   const {mix,ss,clamp,noise,fbm,rnd}=V8,hyp=Math.hypot,PI=Math.PI,V=(x,y,z)=>new THREE.Vector3(x,y,z),{MD,ramoM}=A.miudezas,peso=V8.relevo.peso;
   const M=V8.mataFunda={vez:V8.mataVez=(V8.mataVez||0)+1},raiz=new THREE.Group();raiz.name='mataFunda';raiz.userData.keep=true;scene.add(raiz);
@@ -172,41 +172,50 @@ mata:{
     const po=(id,x,z,e,sy)=>{const y=groundH(x,z),gx=(groundH(x+.5,z)-y)*2,gz=(groundH(x,z+.5)-y)*2;if(hyp(gx,gz)>1.4||!livre(x,z,-3.2))return;o.push([id,Mx.compose(P_.set(x,y-.03,z),Q.setFromEuler(Eu.set(Math.atan(gz)*.7,r()*6.283,-Math.atan(gx)*.7,'XZY')),S_.set(e,e*sy,e)).toArray()]);};
     for(let i=0;i<96;i++){const x=x0+r()*t2,z=z0+r()*t2,m=noise(x*.085+9,z*.085+4),n=noise(x*.06+31,z*.06+17),s=r(),d=tri(x,z);if(s>k)continue;/* na borda do caminho só o mato baixo aguenta o pé */if(d<2.4){if(d>1.05+n*.5&&s<.5)po('erva0',x,z,.34+r()*.28,.6);continue;}if(m>.47&&s<.17)po(r()<.5?'feto0':'feto1',x,z,1.5+r()*1.7,1+r()*.3);else if(n>.16+.26*r())po(r()<.72?'erva0':'erva1',x,z,.65+r()*.7,.8+r()*.4);}return o;};
   /* ================= PÕE E TIRA ================= */
+  /* folha é fosca: o material simples dá a mesma cor sem pagar brilho e reflexo por pedacinho pintado */
+  /* o material simples não recebe a luz do céu refletida (10-luz.js): somo a mesma, por hora do dia — noite, crepúsculo e dia, de cima e de baixo */
+  const CEU=[['#141b28','#20293a','#12100f','#090808'],['#3c4a60','#8a6a58','#33261e','#15100d'],['#7b8fa4','#a9aca8','#5a4e3e','#2a231b']].map(c=>{c=c.map(h=>new THREE.Color(h));return[c[0].lerp(c[1],.5),c[2].lerp(c[3],.5)];});
+  const uCeu={value:CEU[2][0].clone()},uSolo={value:CEU[2][1].clone()};M.ceu=()=>{const e=dayCycle.sunElev,c=CEU[e>.22?2:e>-.10?1:0];uCeu.value.copy(c[0]);uSolo.value.copy(c[1]);};
+  const simples=(m,ce,op,muda)=>{const l=new THREE.MeshLambertMaterial({map:m.map,alphaMap:m.alphaMap,alphaTest:m.alphaTest,side:m.side,color:m.color.clone(),...op});l.userData.v8a=true;l.onBeforeCompile=sh=>{m.onBeforeCompile(sh);if(muda)muda(sh);sh.uniforms.uCeu=uCeu;sh.uniforms.uSolo=uSolo;sh.fragmentShader='uniform vec3 uCeu,uSolo;\n'+sh.fragmentShader.replace('#include <lights_fragment_end>','#include <lights_fragment_end>\nreflectedLight.indirectDiffuse+=(diffuseColor.rgb+.04)*'+ce+'*mix(uSolo,uCeu,.5+.5*inverseTransformDirection(normal,viewMatrix).y);');};const k=m.customProgramCacheKey();l.customProgramCacheKey=()=>k+'-leve';return l;};
+  const leve=new Map([folhaM,agulhaM,ervaM].map(m=>[m,simples(m,'1.',{vertexColors:true})])),fetoL=simples(fM,'1.',{});
+  /* tronco distante: a foto e o musgo ficam, sai só o relevo, que de longe não se lê */const cascaL=simples(cascaM,'.55',{vertexColors:true},sh=>{sh.fragmentShader=sh.fragmentShader.replace(/\{vec3 mapN=[^}]*\}/,'');});
+  M.leve=v=>{for(const k in L_)for(const o of L_[k].M){const u=o.userData;if(!u.caro)u.caro=o.material;const l=leve.get(u.caro)||v!==1&&(u.caro===fM?fetoL:u.caro===cascaM&&(k[0]==='b'||k[0]==='s')&&k!=='s'?cascaL:null);o.material=v&&l||u.caro;/* a sombra não chega tão longe */if(k[0]==='b'&&+k.slice(1)<7)o.receiveShadow=!v;}};M.leve(true);
   let ca=1e9,cb=1e9,ma=1e9,mb=1e9,fila=[],fila2=[],sujo=false,sujo2=false,tU=0;const MI=['feto0','feto1','erva0','erva1'];
   /* em ladeira a base da anciã acompanha a encosta: raiz e copa descem com o chão, o tronco continua a prumo */
   const poe=(id,m,c)=>{const e=L_[id];if(e.n>=e.max)return;for(const o of e.M){o.instanceMatrix.array.set(m,e.n*16);if(c&&o.instanceColor)o.instanceColor.array.set(c,e.n*3);}e.n++;},fecha=ids=>{for(const id of ids){const e=L_[id];for(const o of e.M){o.count=e.n;o.visible=e.n>0;V8.sobe(o.instanceMatrix,e.n);if(o.instanceColor)V8.sobe(o.instanceColor,e.n);}}};
   /* arruma separa por nível; olha escolhe o que a câmera vê. Quem está fora da vista mas perto ainda faz sombra, e essa sombra sai da malha leve */
-  /* malha inteira só até onde o olho separa uma folha da outra */const PERTO=[62,62,62,62,44,44,44,30,30,26,20,26],PM=[];
-  const PT=[],PK=[],ids=Object.keys(L_).filter(k=>!MI.includes(k)),fr=new THREE.Frustum(),es=new THREE.Sphere(),mv=new THREE.Matrix4(),cO=V(1e9,0,0),cD=V(0,0,0),dN=V(0,0,0);let refaz=true;
+  /* malha inteira só até onde o olho separa uma folha da outra */const PERTO=[62,62,62,62,44,44,44,30,30,26,20,26],/* fora da vista, só a sombra que ainda alcança a tela: a da árvore alta vai longe, a da nova fica no pé */SO=[88,88,88,80,58,54,54,36,34,12,10,12],PM=[];
+  const PT=[],PK=[],ids=Object.keys(L_).filter(k=>!MI.includes(k)),fr=new THREE.Frustum(),es=new THREE.Sphere(),mv=new THREE.Matrix4(),cO=V(1e9,0,0),cD=V(0,0,0),dN=V(0,0,0);let refaz=true,oX=1e9,oZ=1e9;/* a ordem só se refaz a cada 5 m: girar a câmera não muda quem está mais perto */
   const arruma=()=>{sujo=false;PT.length=PK.length=0;let n=0;const X=ia.array,Y=ib.array,C=ic.array;
     for(const q of QU.values()){q.d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));for(const t of q.arv){const[da,db]=LOD[t[0]],e=E[t[0]];
         if(q.d<=db){if(!t.m){const m=Mx.compose(P_.set(t[1],t[2],t[3]),Q.setFromEuler(Eu.set(0,t[6],0)),S_.set(t[4],t[5],t[4])).toArray();if(t.length>8){m[1]=t[8]*m[0]+t[9]*m[2];m[9]=t[8]*m[8]+t[9]*m[10];}t.m=m;t.r=Math.max(e.h*t[5]*.52,e.lg*t[4])+1.5;t.y=t[2]+e.h*t[5]*.5;}PT.push(t);}
         else if(q.d<=LONGE[t[0]]&&n<CAP){X[n*4]=t[1];X[n*4+1]=t[2];X[n*4+2]=t[3];X[n*4+3]=e.h*1.02*t[5];Y[n*2]=t[0];Y[n*2+1]=LG[t[0]]*2*t[4];C.set(t[7],n*3);n++;}}
       if(q.d<=2)for(const id in q.k)if(!MI.includes(id))for(const m of q.k[id])PK.push([id,m]);}
     lg.instanceCount=n;longe.visible=n>0;V8.sobe(ia,n);V8.sobe(ib,n);V8.sobe(ic,n);M.nLonge=n;refaz=true;};
-  const olha=()=>{const c=camera;c.updateMatrixWorld();c.getWorldDirection(dN);if(!refaz&&dN.dot(cD)>.9994&&c.position.distanceToSquared(cO)<2.2)return;refaz=false;cO.copy(c.position);cD.copy(dN);
+  const olha=()=>{const c=camera;c.updateMatrixWorld();c.getWorldDirection(dN);if(!refaz&&dN.dot(cD)>.9994&&c.position.distanceToSquared(cO)<2.2)return;const t0=performance.now(),orde=refaz||hyp(c.position.x-oX,c.position.z-oZ)>5;if(orde){oX=c.position.x;oZ=c.position.z;}refaz=false;cO.copy(c.position);cD.copy(dN);
     fr.setFromProjectionMatrix(mv.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));for(const id of ids)L_[id].n=0;const X=cO.x,Z=cO.z;
     /* a folga cobre o giro até a próxima escolha; de perto para longe, para a árvore da frente esconder a de trás */
-    for(const t of PT)t.d=hyp(t[1]-X,t[3]-Z);PT.sort((a,b)=>a.d-b.d);
-    for(const t of PT){es.center.set(t[1],t.y,t[3]);es.radius=t.r+1.6+t.d*.05;const v=M.tudo||fr.intersectsSphere(es);if(v)poe((t.d<PERTO[t[0]]?'a':'b')+t[0],t.m,t[7]);else if(t.d<62+t.r)poe('s'+t[0],t.m,t[7]);}
+    for(const t of PT)t.d=hyp(t[1]-X,t[3]-Z);if(orde)PT.sort((a,b)=>a.d-b.d);
+    for(const t of PT){es.center.set(t[1],t.y,t[3]);es.radius=t.r+1.6+t.d*.05;const v=M.tudo||fr.intersectsSphere(es);if(v)poe((t.d<PERTO[t[0]]?'a':'b')+t[0],t.m,t[7]);else if(t.d<SO[t[0]])poe('s'+t[0],t.m,t[7]);}
     for(const[id,m]of PK){const d=hyp(m[12]-X,m[14]-Z);es.center.set(m[12],m[13]+2,m[14]);es.radius=(id==='tombado'?27:id==='partido'?10:4)*Math.max(1,m[5])+1.6+d*.05;if(d<40||fr.intersectsSphere(es))poe(id,m);}
-    olhaMato();fecha(ids);M.conta={longe:M.nLonge,...Object.fromEntries(Object.entries(L_).filter(e=>e[1].n).map(([k,e])=>[k,e.n]))};};
+    olhaMato(orde);fecha(ids);M.ms=(M.ms||0)*.8+(performance.now()-t0)*.2;M.conta={longe:M.nLonge,...Object.fromEntries(Object.entries(L_).filter(e=>e[1].n).map(([k,e])=>[k,e.n]))};};
   M.olha=olha;const arruma2=()=>{sujo2=false;PM.length=0;for(const q of Q2.values())for(const[id,m]of q.o)PM.push([id,m,0,0]);for(const q of QU.values())if(q.d<=1)for(const id of MI)if(q.k[id])for(const m of q.k[id])PM.push([id,m,0,0]);for(const o of PM)o[3]=Math.abs(Math.sin(o[1][12]*12.9+o[1][14]*78.2))%1;refaz=true;};
   /* o mato também só na vista, e rareia com a distância em vez de acabar numa linha */
-  const olhaMato=()=>{const X=cO.x,Z=cO.z;for(const id of MI)L_[id].n=0;for(const o of PM)o[2]=hyp(o[1][12]-X,o[1][14]-Z);PM.sort((a,b)=>a[2]-b[2]);for(const o of PM){const d=o[2],fe=o[0][0]==='f';if(d>54||o[3]<ss(fe?14:26,fe?50:56,d))continue;const m=o[1];es.center.set(m[12],m[13]+.6,m[14]);es.radius=2.4+d*.05;if(d<5||fr.intersectsSphere(es))poe(o[0],m);}fecha(MI);};
+  const olhaMato=orde=>{const X=cO.x,Z=cO.z;for(const id of MI)L_[id].n=0;for(const o of PM)o[2]=hyp(o[1][12]-X,o[1][14]-Z);if(orde)PM.sort((a,b)=>a[2]-b[2]);for(const o of PM){const d=o[2],fe=o[0][0]==='f';if(d>48||o[3]<ss(fe?11:20,fe?38:48,d))continue;const m=o[1];es.center.set(m[12],m[13]+.6,m[14]);es.radius=2.4+d*.05;if(d<5||fr.intersectsSphere(es))poe(o[0],m);}fecha(MI);};
   M.anda=(x,z,ms)=>{const a=Math.floor(x/T),b=Math.floor(z/T),t0=performance.now();
     if(a!==ca||b!==cb){ca=a;cb=b;sujo=sujo2=true;fila=[];for(const[k,q]of QU){const d=Math.max(Math.abs(q.a-a),Math.abs(q.b-b)),c='funda:'+k;q.d=d;if(d>RL+2)QU.delete(k);if(d<=1&&q.ob.length)V8.solidosLonge.set(c,{x0:q.a*T-2,x1:q.a*T+T+2,z0:q.b*T-2,z1:q.b*T+T+2,l:q.ob});else V8.solidosLonge.delete(c);}
       for(let j=-RL;j<=RL;j++)for(let i=-RL;i<=RL;i++){const d=i*i+j*j;if(d<=RL*RL&&!QU.has(ch(a+i,b+j)))fila.push([d,a+i,b+j]);}fila.sort((p,q)=>p[0]-q[0]);}
     const u=Math.floor(x/t2),v=Math.floor(z/t2);if(u!==ma||v!==mb){ma=u;mb=v;fila2=[];for(const[k,q]of Q2)if(Math.max(Math.abs(q.a-u),Math.abs(q.b-v))>R2)Q2.delete(k),sujo2=true;for(let j=-R2;j<=R2;j++)for(let i=-R2;i<=R2;i++)if(!Q2.has(ch(u+i,v+j)))fila2.push([i*i+j*j,u+i,v+j]);fila2.sort((p,q)=>p[0]-q[0]);}
-    while(fila2.length&&performance.now()-t0<ms*.5+.6){const f=fila2.shift();Q2.set(ch(f[1],f[2]),{a:f[1],b:f[2],o:miudo(f[1],f[2])});sujo2=true;}
-    while(fila.length&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=gera(f[1],f[2]);q.d=Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb));QU.set(k,q);if(q.d<=1&&q.ob.length)V8.solidosLonge.set('funda:'+k,{x0:q.a*T-2,x1:q.a*T+T+2,z0:q.b*T-2,z1:q.b*T+T+2,l:q.ob});if(q.arv.length)sujo=true;}
-    const t=performance.now();if(sujo&&(t-tU>400||!fila.length)){tU=t;arruma();}if(sujo2&&!fila2.length)arruma2();M.olha();return M.pronto=!fila.length&&!fila2.length&&!sujo;};
+    /* andando, o que falta é pouco e está longe: uma quadra de cada vez, sem dois trabalhos no mesmo quadro */const vez_=(M.q=(M.q||0)+1)%3,calmo2=fila2.length<14,calmo=fila.length<70&&!(fila.length&&fila[0][0]<16);
+    while(fila2.length&&(!calmo2||vez_===0)&&performance.now()-t0<ms*.5+.6){const f=fila2.shift();Q2.set(ch(f[1],f[2]),{a:f[1],b:f[2],o:miudo(f[1],f[2])});sujo2=true;if(calmo2)break;}
+    while(fila.length&&(!calmo||vez_===1)&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=gera(f[1],f[2]);q.d=Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb));QU.set(k,q);if(q.d<=1&&q.ob.length)V8.solidosLonge.set('funda:'+k,{x0:q.a*T-2,x1:q.a*T+T+2,z0:q.b*T-2,z1:q.b*T+T+2,l:q.ob});if(q.arv.length)sujo=true;if(calmo)break;}
+    const t=performance.now();if(sujo&&(t-tU>400||!fila.length)){tU=t;arruma();}if(sujo2&&!fila2.length)arruma2();M.olha();M.gasto=performance.now()-t0;return M.pronto=!fila.length&&!fila2.length&&!sujo;};
   M.gera=gera;M.malhas=L_;M.longe=longe;M.perto=(x,z,R)=>{const L=[];for(const q of QU.values())if(Math.abs(q.a*T+32-x)<R+T&&Math.abs(q.b*T+32-z)<R+T)for(const t of q.arv)if(hyp(t[1]-x,t[3]-z)<R)L.push({t:t[0],x:t[1],y:t[2],z:t[3],h:E[t[0]].h*t[5],r:E[t[0]].R0*t[4]});return L;};
   /* o chão da mata é um só: a mancha de bosque que o chão da ilha usa passa a seguir a floresta nova */
   {const tx=V8.chaoU.mk.value,D=tx.image.data,n=tx.image.width;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=((i+.5)/n-.5)*17920,z=((j+.5)/n-.5)*17920,k=K(x,z);if(k>.02){const o=(j*n+i)*4+1;D[o]=Math.max(D[o]*(1-k),k*mix(.72,1,clar(x,z))*255);}}tx.needsUpdate=true;}
   /* bruma: baixa, no pé das árvores, e mais ar entre um tronco e outro; não fecha a vista do alto */
   let kA=0;const _us=updateSky;updateSky=function(dt){_us(dt);if(!M.on||player.zone!=='vila')return;const p=player.pos;kA+=(K(p.x,p.z)*(.55+.45*clar(p.x,p.z))-kA)*Math.min(1,dt*.8);if(kA<.02)return;const a=V8.arU,alto=ss(30,75,camera.position.y-groundH(p.x,p.z));a.uNa.value.x+=.0085*kA*(1-.5*alto);a.uNa.value.y=mix(a.uNa.value.y,.10,kA*.8);scene.fog.density=Math.max(scene.fog.density,mix(0,.0052,kA)*(1-.62*alto));};
-  let tR=0;M.on=true;M.vida=1;const lz=()=>{const d=dayCycle.daylight||0,n=ss(.004,.016,weather.cur.fog||0);M.uTl.value.setRGB(.34,.32,.20).multiplyScalar(d*(1-.6*n));};const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(!M.vida)return;const p=player.pos;M.on=player.zone==='vila'&&p.x<-300&&p.z<1000&&p.x>-7800&&p.z>-5000;raiz.visible=M.on;if(!M.on)return;lz();
+  let tR=0;M.on=true;M.vida=1;const lz=()=>{M.ceu();const d=dayCycle.daylight||0,n=ss(.004,.016,weather.cur.fog||0);M.uTl.value.setRGB(.34,.32,.20).multiplyScalar(d*(1-.6*n));};const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(!M.vida)return;const p=player.pos;M.on=player.zone==='vila'&&p.x<-300&&p.z<1000&&p.x>-7800&&p.z>-5000;raiz.visible=M.on;if(!M.on)return;lz();
     if(tR<2&&galhoT.map.image&&galhoT.alphaMap.image&&ramoM.map.image&&cascaM.map.image){if(++tR===2)retrato();}M.anda(p.x,p.z,V8.montaChao?6:1.6);leitos(p.x,p.z);};
   /* para medir: a mata de hoje e a nova no mesmo jogo aberto */
   const propria=A.propria;M.troca=nova=>{M.vida=nova?1:0;raiz.visible=!!nova;M.on=!!nova;A.propria=nova?propria:null;A.refaz();};
