@@ -132,6 +132,7 @@ if(V8.submerso&&V8.submerso.F){
     for(let j=0;j<n;j++)for(let i=0;i<s;i++){const a=b+j*(s+1)+i;M.I.push(a,a+1,a+s+1,a+1,a+s+2,a+s+1);}for(const j of[0,n]){const c=M.v((j?q:p).clone(),T.clone().multiplyScalar(j?1:-1),.2,.2,.5*k,ce,.4);for(let i=0;i<s;i++){const a=b+j*(s+1)+i;j?M.I.push(c,a,a+1):M.I.push(c,a+1,a);}}};
   const corda=(M,p,q,r,cai=0,n=6)=>{const X=q.clone().sub(p),A=V(X.z,0,-X.x);if(A.lengthSq()<1e-4)A.set(1,0,0);A.normalize();const B=A.clone().cross(X).normalize(),b=M.P.length/3;for(let j=0;j<=n;j++){const t=j/n,c=p.clone().lerp(q,t);c.y-=cai*4*t*(1-t);for(let i=0;i<3;i++){const w=i/3*2*PI,nn=A.clone().multiplyScalar(Math.cos(w)).addScaledVector(B,Math.sin(w));M.v(c.clone().addScaledVector(nn,r*(.8+.8*noise(t*9+p.x,i))),nn,.1,t*2,.75,1,.3);}}for(let j=0;j<n;j++)for(let i=0;i<3;i++){const a=b+j*3+i,d=b+j*3+(i+1)%3;M.I.push(a,d,a+3,d,d+3,a+3);}};
 
+  S.pau={tabua,roliço,corda};
   /* ================= NAU ================= */
   /* casco por conta: s de -1 (popa) a 1 (proa), t da quilha (0) à borda (1) */
   const NL=12.4,NB=3.75,quilha=s=>s>.45?3.0*Math.pow((s-.45)/.55,2.1):s<-.72?.9*Math.pow((-.72-s)/.28,2):0,borda=s=>3.75+.95*s*s+(s>0?.35*s*s*s:0),boca=s=>NB*(s>0?Math.pow(Math.max(0,1-Math.pow(s,2.5)),.72):mix(1,.60,Math.pow(-s,2.6))),seç=t=>Math.pow(Math.max(0,1-Math.pow(1-clamp(t,0,1),2.5)),.60)*(1-.05*ss(.75,1,t)),
@@ -233,6 +234,6 @@ if(V8.submerso&&V8.submerso.F){
 
   /* ================= A OBRA, AOS POUCOS ================= */
   let obra=null,fase=0;const tudo=function*(){mCh=matChao();const p=materia('pedra'),c=materia('cantaria'),m=materia('madeira',{dois:1}),o=materia('osso',{dois:1});S.M={p,c,m,o};yield*rochas(p);yield*claustro(c);yield*nau(m,o);yield*ossada(o);S.pedraPronta=true;if(S.vida)yield*S.vida();};
-  S.pronta=()=>fase===3;S.comeca=()=>{if(fase)return;fase=1;abreTx().then(()=>{fase=2;}).catch(e=>{console.error('Fundo do Seixo: '+e.message);S.erro=e.message;});};
+  let pTx=null;const pedeTx=S.pedeTx=()=>pTx||(pTx=abreTx());S.pronta=()=>fase===3;S.comeca=()=>{if(fase)return;fase=1;pedeTx().then(()=>{fase=2;}).catch(e=>{console.error('Fundo do Seixo: '+e.message);S.erro=e.message;});};
   S.avanca=ms=>{if(fase!==2)return;obra=obra||tudo();const t=performance.now();while(performance.now()-t<ms){const u=performance.now(),f=obra.next().done;if(S.passos)S.passos.push([performance.now()-u,S.pecas.length,S.grades.length,(S.quadros||0)&&S.contagem||0]);if(f){fase=3;break;}}};
 }

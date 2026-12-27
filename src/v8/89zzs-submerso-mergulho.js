@@ -25,15 +25,15 @@ if(V8.submerso&&V8.nado){
   N.fora=()=>{if(!S.est.sub)return;S.est.sub=0;U.uAg.value.x=0;S.ceu.visible=false;};
 
   /* ================= O CORPO CONTRA A PEDRA ================= */
-  const p3=[0,0,0];N.corpo=dt=>{N.passo=1.95;N.arAqui=false;S.bolsaAqui=null;const q=noFundo();if(!q)return;N.passo=2.3;if(!S.grades.length)return;const p=player.pos,ce=clamp(N.pit-.30*N.pr,-1.4,1.7),yw=player.yaw,s=Math.sin(ce),c=Math.cos(ce),wx=Math.sin(yw)*s,wz=Math.cos(yw)*s;
+  const p3=[0,0,0];N.corpo=dt=>{N.passo=1.95;N.arAqui=false;S.bolsaAqui=null;const q=noFundo()||S.pertoBarco&&S.pertoBarco();if(!q)return;N.passo=2.3;if(!S.grades.length&&!S.contas.length)return;const p=player.pos,ce=clamp(N.pit-.30*N.pr,-1.4,1.7),yw=player.yaw,s=Math.sin(ce),c=Math.cos(ce),wx=Math.sin(yw)*s,wz=Math.cos(yw)*s;
     let yc=N.nivel-MAR+.13-.80*Math.max(.12,c)-N.d,a=q[0],b=q[1];const da=wx*cs+wz*sn,db=-wx*sn+wz*cs,y0=yc;let m=false;
     for(let v=0;v<2;v++)for(const k of[.62,.10,-.45]){p3[0]=a+da*k;p3[1]=yc+c*k;p3[2]=b+db*k;const A=p3[0],Y=p3[1],B=p3[2];if(!S.empurra(p3,.36,3))continue;m=true;a+=p3[0]-A;b+=p3[2]-B;const dy=p3[1]-Y;if(N.d-dy>=0||dy<0)yc+=dy;else{/* na tona não dá para subir: sai de lado */const X=S.obra(A+.2,Y,B)-S.obra(A-.2,Y,B),Z=S.obra(A,Y,B+.2)-S.obra(A,Y,B-.2),l=hyp(X,Z)||1;a+=X/l*.12;b+=Z/l*.12;}}
     if(m){const[x,z]=S.mapa(a,b);p.x=x;p.z=z;const dy=yc-y0;N.d=Math.max(0,N.d-dy);if(dy*N.vy>0)N.vy*=.3;S.tocou=(S.tocou||0)+1;}
     /* ar preso: a cabeça para na linha da bolsa */
     const o=S.bolsa(a,yc+.35,b);if(o&&N.d>1.2){const d0=N.nivel-(MAR+o.y);if(N.d<d0){N.d=d0;if(N.vy<0)N.vy=0;}if(N.d<d0+.42){N.arAqui=true;S.bolsaAqui=o;if(!o.dito){o.dito=1;flashPrompt('Ar preso debaixo da pedra. Dá para respirar.');}}}};
   /* a câmera pergunta à mesma pedra */
-  {const _cb=V8.casaBate;V8.casaBate=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;if(!N.on||!S.grades.length)return false;const[a,b]=S.local(x,z);return b>-30&&b<430&&Math.abs(a)<190&&S.obra(a,y-MAR,b)<.24;};}
-  const q3=[0,0,0];N.olho=()=>{if(!N.on||V8.foto||!S.grades.length||!noFundo())return;const c=camera.position,[a,b]=S.local(c.x,c.z);q3[0]=a;q3[1]=c.y-MAR;q3[2]=b;if(S.empurra(q3,.17,5)){const[x,z]=S.mapa(q3[0],q3[2]);c.set(x,q3[1]+MAR,z);}camera.updateMatrixWorld();};
+  {const _cb=V8.casaBate;V8.casaBate=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;if(!N.on||!S.contas.length)return false;const[a,b]=S.local(x,z);return(b>-30&&b<430&&Math.abs(a)<190||S.pertoBarco&&!!S.pertoBarco())&&S.obra(a,y-MAR,b)<.24;};}
+  const q3=[0,0,0];N.olho=()=>{if(!N.on||V8.foto||!S.contas.length||!(noFundo()||S.pertoBarco&&S.pertoBarco()))return;const c=camera.position,[a,b]=S.local(c.x,c.z);q3[0]=a;q3[1]=c.y-MAR;q3[2]=b;if(S.empurra(q3,.17,5)){const[x,z]=S.mapa(q3[0],q3[2]);c.set(x,q3[1]+MAR,z);}camera.updateMatrixWorld();};
 
   /* ================= SÓ O QUE A ÁGUA DEIXA VER ================= */
   /* debaixo d'água na baía a ilha não se desenha: nem chão grosso, nem mata, nem a folha do mar */
@@ -58,13 +58,15 @@ if(V8.submerso&&V8.nado){
     flashPrompt(q.fala+' '+nm.join(', ')+(nm.length?'. ':'')+'+'+q.lume+' Lume.');saveGame();};
   S.abre=abre;S.abertos=E.aberto;
   const poeTampa=q=>{if(q.tampa)q.tampa.rotation.x=E.aberto.has(q.id)?q.eixo[2]:0;};
-  const ergueBaus=()=>{if(!A||!A.TIPO)return;const eu=new THREE.Euler();for(const q of BA){const[a,b,y]=q.onde();q.a=a;q.b=b;q.y=chaoEm(a,b,y);[q.X,q.Z]=S.mapa(a,b);const T=A.TIPO[q.t],M={m:[],p:[],f:[],b:[],c:[],o:[],t:[],M:[],F:[]},g=new THREE.Group();T.obra(M,V8.rnd(q.lume*7+3),false);q.eixo=T.eixo;
+  const ergueBaus=()=>{if(!A||!A.TIPO)return;const eu=new THREE.Euler();for(const q of[...BA]){if(!q.onde)continue;const[a,b,y]=q.onde();q.a=a;q.b=b;q.y=chaoEm(a,b,y);[q.X,q.Z]=S.mapa(a,b);const T=A.TIPO[q.t],M={m:[],p:[],f:[],b:[],c:[],o:[],t:[],M:[],F:[]},g=new THREE.Group();T.obra(M,V8.rnd(q.lume*7+3),false);q.eixo=T.eixo;
       if(T.eixo){const p=q.tampa=new THREE.Group();p.position.set(0,T.eixo[0],T.eixo[1]);g.add(p);for(const k of['M','F'])if(M[k].length){const o=V8.junta(M[k],A.MT[k.toLowerCase()],'submerso');o.position.set(0,-T.eixo[0],-T.eixo[1]);p.add(o);}}for(const k in M)if(k!=='M'&&k!=='F'&&k!=='t'&&M[k].length)g.add(V8.junta(M[k],A.MT[k],'submerso'));
       /* acompanha o chão onde está: areia, laje ou convés adernado */
       const e=.35,n=q.gn?V(0,1,0).transformDirection(S.grupoNau.matrix):V(chaoEm(a-e,b,q.y+.6)-chaoEm(a+e,b,q.y+.6),2*e,chaoEm(a,b-e,q.y+.6)-chaoEm(a,b+e,q.y+.6)).normalize();if(n.y<.8)n.set(0,1,0);g.position.set(a,q.y-.03,b);g.quaternion.setFromUnitVectors(V(0,1,0),n).multiply(new THREE.Quaternion().setFromEuler(eu.set(0,q.g+(q.gn?-L.nau.g:q.gc?-L.claustro.g:0),0)));g.userData.keep=true;S.raiz.add(g);S.pecas.push([g,a,b,1.2]);poeTampa(q);
       if(T.eixo)S.contas.push((x,Y,z)=>hyp(Math.max(0,Math.abs(x-a)-.12),Math.max(0,Math.abs(Y-q.y-.25)-.06),Math.max(0,Math.abs(z-b)-.12))-.32);
-      q.it=addInteract('vila',q.X,q.Z,2.3,T.r,()=>V8.faz(q.t==='corpo'?'revistando o morto':q.t==='cofre'?'abrindo o cofre':'abrindo o baú',q.t==='cofre'?3.4:2.4,()=>abre(q),q.t==='cofre'?'metal':'tabua'),{cond:()=>N.on&&!E.aberto.has(q.id)&&Math.abs(N.nivel-MAR-.2-N.d-q.y)<2.1&&!V8.fazendo()});}};
-  {const _s=V8.saveExtra;V8.saveExtra=()=>({..._s(),submerso:{aberto:[...E.aberto]}});const _a=V8.applyExtra;V8.applyExtra=v=>{_a(v);const e=v&&v.submerso;E.aberto.clear();if(e&&Array.isArray(e.aberto))for(const k of e.aberto)if(BA.some(q=>q.id===k))E.aberto.add(k);BA.forEach(poeTampa);};}
+      S.novoBau(q,T);}};
+  /* o que se abre debaixo d'água, aqui ou em outra água */
+  S.novoBau=(q,T)=>{if(!BA.includes(q))BA.push(q);poeTampa(q);q.it=addInteract('vila',q.X,q.Z,2.3,T.r,()=>V8.faz(q.t==='corpo'?'revistando o morto':q.t==='cofre'?'abrindo o cofre':'abrindo o baú',q.t==='cofre'?3.4:2.4,()=>abre(q),q.t==='cofre'?'metal':'tabua'),{cond:()=>N.on&&!E.aberto.has(q.id)&&Math.abs(N.nivel-MAR-.2-N.d-q.y)<2.1&&!V8.fazendo()});};
+  {const _s=V8.saveExtra;V8.saveExtra=()=>({..._s(),submerso:{aberto:[...E.aberto]}});const _a=V8.applyExtra;V8.applyExtra=v=>{_a(v);const e=v&&v.submerso;E.aberto.clear();if(e&&Array.isArray(e.aberto))for(const k of e.aberto)if(typeof k==='string')E.aberto.add(k);BA.forEach(poeTampa);};}
 
   /* a linha d'água das bolsas de ar */
   const poeBolsas=()=>{const m=new THREE.ShaderMaterial({uniforms:{...cu,uCam:{value:0}},side:THREE.DoubleSide,fog:false,toneMapped:false,vertexShader:'varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}',fragmentShader:S.GLU+`varying vec3 vP;void main(){vec3 v=normalize(vP-cameraPosition);float t=uAg.w,a=agN(vP.xz*2.1+t*.35)+agN(vP.xz*5.3-t*.5)*.4;vec3 k;if(v.y>0.){k=agCor(vec3(v.x,-abs(v.y),v.z),vP.y)*(1.1+.9*smoothstep(.75,1.15,a))+uAr.xyz*.05;}else{float f=pow(1.-abs(v.y),3.);k=mix(uAf.xyz*(.5+.35*a),uAr.xyz*.10,f);}gl_FragColor=vec4(k,1.);}`});
