@@ -25,7 +25,7 @@
   (V8.obras=V8.obras||[]).push({perto:()=>true,monta:()=>{},pronta:()=>!!U.ok});
   /* ---- a função de cor, igual nos dois materiais ---- */
   /* em volta de Morviel a pedra tem ferro: o paredão e o cascalho puxam para o vermelho da montanha */
-  const FE=V8.MORV?`{float mv=1.-smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));if(mv>0.){vec3 ver=mix(vec3(1.22,.90,.78),vec3(1.72,.82,.58),smoothstep(.40,.64,n1*.45+n3*.30+.25*fract(p.y/12.+n1*2.4)));c*=mix(vec3(1.),ver,mv*rk);c*=mix(vec3(1.),vec3(1.34,.92,.74),mv*cs*(1.-rk));/* relva queimada: palha, oliva e ferrugem em manchas largas, no lugar do verde da ilha */float lv=dot(c,vec3(.30,.55,.15));vec3 rv=mix(mix(vec3(1.22,1.00,.60),vec3(1.05,1.02,.70),smoothstep(.42,.60,n3)),vec3(1.50,.86,.56),smoothstep(.50,.66,n1*.6+n2*.4));c=mix(c,lv*rv,mv*.82*(1.-rk)*(1.-cs));}}`:'';
+  const FE=V8.MORV?`{float mv=1.-smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));if(mv>0.){vec3 ver=mix(vec3(1.22,.90,.78),vec3(1.72,.82,.58),smoothstep(.40,.64,n1*.45+n3*.30+.25*fract(p.y/12.+n1*2.4)));c*=mix(vec3(1.),ver,mv*rk);c*=mix(vec3(1.),vec3(1.34,.92,.74),mv*cs*(1.-rk));/* relva queimada: palha, oliva e ferrugem em manchas largas, no lugar do verde da ilha */float lv=dot(c,vec3(.30,.55,.15));vec3 rv=mix(mix(vec3(1.42,.97,.52),vec3(1.22,1.00,.58),smoothstep(.45,.62,n3)),vec3(1.68,.80,.46),smoothstep(.44,.62,n1*.6+n2*.4));c=mix(c,lv*rv,mv*.96*(1.-rk)*(1.-cs));}}`:'';
   const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR;
     vec3 ilT(int k,vec2 u,vec2 a,vec2 b){vec3 c=textureGrad(ar,vec3(u,float(k)),a,b).rgb;return min(c*c*gn[k],vec3(3.));}
     vec2 ilB(int k,vec2 u,vec2 a,vec2 b){return textureGrad(ar,vec3(u,float(k+8)),a,b).xy*2.-1.;}

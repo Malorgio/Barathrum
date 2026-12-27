@@ -21,6 +21,8 @@ Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A plan
 - **Pilares:** basalto de seis lados, como nasce. A Coluna da praça é um feixe natural.
 - **Chão que se funde:** a terra sobe na parede em língua torta (o material lê a altura do terreno), saia de terra no pé, pedra caída, beira de rua que some.
 - **Estrada:** terra pisada com sulco de roda, mato no meio, pedra velha que aflora mais perto da ponte, marcos em pé e resto de muro.
+- **Vegetação própria:** pinheiro largo de copa oliva-ocre, cipreste fino cor de bronze e uma árvore baixa de folha ruiva; no campo, almofada ferrugem, sálvia cinza e arbusto seco. A relva é palha, oliva e ferrugem, nunca o verde da ilha. O tom some aos poucos entre 800 e 1.180 m da cidade.
+- **Água do Braço:** ardósia com ferro, barrenta no raso, reflexo menos azul. Volta à cor do mar comum lá fora.
 - **Vulcão adormecido:** brasa, fumaça e vapor desligados. A forma e o rio de pedra fria ficam.
 
 ## Medidas

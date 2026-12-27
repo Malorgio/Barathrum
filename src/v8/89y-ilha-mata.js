@@ -52,9 +52,9 @@
   /* qual árvore nasce aqui: povoamentos largos, com a bétula na beira da mata e o pinheiro na terra seca */
   /* Morviel (só com a chave): pinheiro largo de copa oliva, cipreste cor de bronze, e a baixa de folha ruiva que se abre rente ao chão */
   const MORV=!!V8.MORV,ferro=(x,z)=>MORV?1-ss(800,1180,hyp(x-5930,z+230)):0;A.ferro=ferro;
-  if(MORV)ESPEC.push(esp(641,14,13,7,{...PIN,pe:.50,copa:(u,h)=>h*.25*Math.pow(Math.max(.02,Math.sin(Math.PI*Math.min(1,.20+u*.76))),.55)+.3,tinta:[1.24,1.04,.66]}),
-    esp(653,13,26,6,{pe:.05,fino:.75,copa:(u,h)=>h*.078*Math.pow(Math.max(.02,Math.sin(Math.PI*Math.min(1,.14+u*.84))),.6)+.18,inc:u=>mix(1.02,1.30,u),solto:.16,cai:0,dentro:.62,tinta:[1.02,.86,.60]}),
-    esp(677,6.4,13,7,{pe:.20,fino:1.5,ramos:RB,copa:(u,h)=>h*.36*Math.pow(Math.max(.02,Math.sin(Math.PI*Math.min(1,.24+u*.72))),.6)+.3,inc:u=>mix(.05,.85,u*u),solto:.6,cai:.20,dentro:.55,tinta:[1.62,.88,.66]},ramoB,folhaB,cascaM));
+  if(MORV)ESPEC.push(esp(641,14,13,7,{...PIN,pe:.50,copa:(u,h)=>h*.25*Math.pow(Math.max(.02,Math.sin(Math.PI*Math.min(1,.20+u*.76))),.55)+.3,tinta:[1.72,1.10,.58]}),
+    esp(653,13,26,6,{pe:.05,fino:.75,copa:(u,h)=>h*.078*Math.pow(Math.max(.02,Math.sin(Math.PI*Math.min(1,.14+u*.84))),.6)+.18,inc:u=>mix(1.02,1.30,u),solto:.16,cai:0,dentro:.62,tinta:[1.36,.92,.56]}),
+    esp(677,6.4,13,7,{pe:.20,fino:1.5,ramos:RB,copa:(u,h)=>h*.36*Math.pow(Math.max(.02,Math.sin(Math.PI*Math.min(1,.24+u*.72))),.6)+.3,inc:u=>mix(.05,.85,u*u),solto:.6,cai:.20,dentro:.55,tinta:[2.25,.86,.56]},ramoB,folhaB,cascaM));
   const qualArv=A.qualArv=(x,z,bo,y,e,ar)=>{if(MORV&&ferro(x,z)>noise(x*.05+9,z*.05)*.9+.05){const m=noise(x*.011+61,z*.011+5)*.7+noise(x*.06,z*.06+8)*.3+(e-.5)*.26;return m<.45?8:m<.57?6:7;}const n=noise(x*.0052+31,z*.0052+7)*.62+noise(x*.021+3,z*.021+19)*.38,beira=ss(.62,.18,bo),pin=n-.50+ss(.05,.3,ar)*.3+(y>95?.10:0),be=(1-n)-.50+beira*.20-(y>150?.6:0);
     if(be>.03&&e<.42+be*2.6)return e<.20+be?4:5;if(pin>.02&&e<.36+pin*2.8)return 3;return e<.45?0:e<.8?1:2;};
   /* moita rasteira: os mesmos ramos, deitados em volta do pé */
@@ -175,7 +175,7 @@
     const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(X,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));o.setIndex(I);return o;};
   A.magras={};const comLonge=id=>{const e=ESP[id],g=e.M[0].geometry,o=e.M[0].material,l=magra(g,/drone|face/.test(id)?18:9);if(l.index.count>g.index.count*.6)return;cria('L:'+id,[2,e.al[1]],e.max+110,[l,o,0]);e.L=ESP['L:'+id];A.magras[id]=[g.index.count/3,l.index.count/3];};
   ESPEC.forEach((e,i)=>{cria('ab'+i,[0,1],420,[e.a.t,e.tm,1],[e.a.f,e.fm,1]);cria('am'+i,[2,2],700,[e.b.t,e.tm,0],[e.b.f,e.fm,0]);});
-  if(MORV){const o=ramoM.clone();o.userData.v8a=true;o.onBeforeCompile=ramoM.onBeforeCompile;o.customProgramCacheKey=ramoM.customProgramCacheKey;o.color.setRGB(.62,.36,.22);const s=o.clone();s.userData.v8a=true;s.onBeforeCompile=o.onBeforeCompile;s.customProgramCacheKey=o.customProgramCacheKey;s.color.setRGB(.60,.56,.42);cria('moitaR',[0,2],700,[moita,o,0]);cria('moitaS',[0,2],500,[moita,s,0]);}
+  if(MORV){const o=ramoM.clone();o.userData.v8a=true;o.onBeforeCompile=ramoM.onBeforeCompile;o.customProgramCacheKey=ramoM.customProgramCacheKey;o.color.setRGB(1.02,.44,.28);const s=o.clone();s.userData.v8a=true;s.onBeforeCompile=o.onBeforeCompile;s.customProgramCacheKey=o.customProgramCacheKey;s.color.setRGB(.98,.76,.62);cria('moitaR',[0,2],700,[moita,o,0]);cria('moitaS',[0,2],500,[moita,s,0]);}
   cria('moita',[0,2],900,[moita,ramoM,0]);cria('fern_02_a',[0,1],260,[MD.fern_02_a.g,MD.fern_02_a.m,0]);cria('fern_02_d',[0,1],260,[MD.fern_02_d.g,MD.fern_02_d.m,0]);
   for(const k in MD)if(!k.startsWith('fern')){const gr=k==='drone_rock_01'||k==='rock_face_01';const pl=/rooibos|iceplant|dry_br/.test(k);cria(k,[0,gr?5:pl?1:2],gr?150:/rooib/.test(k)?(MORV?150:56):pl?170:140,[MD[k].g,MD[k].m,pl?0:1]);}
   cria('duna0',[0,1],1300,[dunaG(5,30,.95),dunaM,0]);cria('duna1',[0,1],1300,[dunaG(9,24,.70),dunaM,0]);cria('duna2',[2,3],1800,[dunaG(11,11,.95),dunaM,0]);

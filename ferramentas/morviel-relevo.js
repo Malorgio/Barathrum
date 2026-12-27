@@ -37,7 +37,7 @@
   const naCais=(x,z)=>{if(!(x>5907&&x<6401&&z<-236&&z>-404)||noMuro(x,z))return false;const q=naB(x,z);return q[1]>0&&q[0]<PL.CAIS.larga+2;};Q.semPedra=(x,z)=>perto(x,z)&&(noMuro(x,z)||naCais(x,z)||x>5812&&z>-566&&(b_=>b_<0||b_<16&&T.garganta(x)>.15)(braco(x,z))||T.lava(x,z)[0]<3||naVia1(VIA[VIA.length-1],x,z,12)[0]<7);
   const cidade=(x,z)=>noMuro(x,z),naVia=(x,z)=>{let m=1e9;for(const v of VIA)m=min(m,naVia1(v,x,z,30)[0]);return m;};
   const fora=(x,z)=>perto(x,z)&&(noMuro(x,z)||x>5820&&z>-566&&z<-60&&braco(x,z)<13||T.lava(x,z)[0]<5||hyp(x-PL.VULCAO.x,z-PL.VULCAO.z)<262||naVia1(VIA[VIA.length-1],x,z,8)[0]<1.1);
-  /* mato em moita, nos cantos da cidade onde ninguém pisa */const mato=(x,z)=>noMuro(x,z)&&V8.noise(x*.085+7,z*.085)>.50&&V8.noise(x*.4,z*.4+9)>.36&&naVia(x,z)>.9&&doMuro(x,z)>2.4&&!(Q.noSolido&&Q.noSolido(x,z,-99,.35))&&!PIS.some(o=>doPiso(o,x,z)<.6);
+  /* mato em moita, nos cantos da cidade onde ninguém pisa */const mato=(x,z)=>noMuro(x,z)&&V8.noise(x*.085+7,z*.085)>.40&&V8.noise(x*.4,z*.4+9)>.36&&naVia(x,z)>.9&&doMuro(x,z)>2.4&&!(Q.noSolido&&Q.noSolido(x,z,-99,.35))&&!PIS.some(o=>doPiso(o,x,z)<.6);
   {const l=I.livre,b=I.bosque,p=I.pele,c=I.cinza,s=V8.semCapim,d=I.chaoDe,ci=I.cidade;
    I.livre=(x,z)=>!fora(x,z)&&l(x,z);I.bosque=(x,z)=>fora(x,z)?0:b(x,z);V8.semCapim=(x,z)=>(fora(x,z)&&!mato(x,z))||!!(s&&s(x,z));I.cidade=(x,z)=>noMuro(x,z)||!!(ci&&ci(x,z));
    I.cinza=(x,z)=>noMuro(x,z)?0:c(x,z);I.pele=(R,x,z)=>{const r=p(R,x,z)||R;if(fora(x,z)){r.g=mato(x,z)?.55:0;r.t=max(r.t,.8);}return r;};
