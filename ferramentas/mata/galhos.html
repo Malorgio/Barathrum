@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf8"><title>galhos da mata</title>
+<!-- Compõe o atlas de galhos folhados (assets/ilha/galho-c.jpg e -a.jpg) com as folhas fotografadas de assets/aurelia-arredores/folha_*.jpg (ambientCG LeafSet003, CC0).
+     Quatro galhos em quadros de 512; pé do galho embaixo, no meio. ?a=1 dá a máscara. Cor quase neutra: o tom de cada árvore vem do jogo. -->
+<body style="margin:0;background:#000"><canvas id="c" width="1024" height="1024" style="display:block"></canvas><script>
+const A=new URLSearchParams(location.search).get('a')==='1',P='/assets/aurelia-arredores/',ld=u=>new Promise(k=>{const i=new Image();i.onload=()=>k(i);i.src=u;});
+let s=1;const r=()=>{s=(s*16807)%2147483647;return s/2147483647;};
+(async()=>{const c=await ld(P+'folha_c.jpg'),m=await ld(P+'folha_a.jpg'),L=[];
+ for(let q=0;q<4;q++){const k=document.createElement('canvas');k.width=k.height=384;const g=k.getContext('2d',{willReadFrequently:true}),ox=(q%2)*384,oy=(q>>1)*384;g.drawImage(m,ox*m.width/768,oy*m.height/768,m.width/2,m.height/2,0,0,384,384);const a=g.getImageData(0,0,384,384);g.drawImage(c,ox,oy,384,384,0,0,384,384);const d=g.getImageData(0,0,384,384);
+  let x0=384,x1=0,y0=384,y1=0;for(let i=0;i<384*384;i++){const o=i*4,y=i/384|0,x=i%384,al=y<8?0:a.data[o];const l=(d.data[o]*.35+d.data[o+1]*.5+d.data[o+2]*.15)/255,v=Math.min(1,Math.pow(l,.9)*1.45);d.data[o]=A?255:v*238;d.data[o+1]=A?255:v*240;d.data[o+2]=A?255:v*176;d.data[o+3]=al>110?255:0;if(al>110){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
+  g.putImageData(d,0,0);const f=document.createElement('canvas');f.width=x1-x0;f.height=y1-y0;f.getContext('2d').drawImage(k,-x0,-y0);L.push(f);}
+ const g=document.getElementById('c').getContext('2d');g.fillStyle=A?'#000':'#75764f';g.fillRect(0,0,1024,1024);g.lineCap='round';
+ for(let q=0;q<4;q++){s=771+q*97;const X=(q%2)*512+256,Y=(q>>1)*512+508,F=[],G=[];
+  const ramo=(x,y,a,l,w,n)=>{const N=Math.max(3,l/15|0);for(let i=0;i<N;i++){const nx=x+Math.cos(a)*l/N,ny=y+Math.sin(a)*l/N;G.push([x,y,nx,ny,w*(1-i/N*.6)]);x=nx;y=ny;a+=(r()-.5)*.24-(n?0:.0);
+    if(n<2&&i>0&&i<N-0)for(const e of[-1,1])if(i%2===(n?0:1)&&r()<(n?.42:.86))ramo(x,y,a+e*(.72+r()*.45),l*(n?.40:.44)*(1-i/N*.55)*(.75+r()*.4),w*.55,n+1);
+    if(n||i>3)for(const e of[-1,1])if(r()<.62)F.push([x,y,a+e*(.55+r()*.85),(17+r()*13)*(n?1:.95),r()]);}
+   F.push([x,y,a,26,r()]);};
+  ramo(X,Y,-Math.PI/2+(r()-.5)*.1,392,6,0);
+  g.save();g.beginPath();g.rect(X-250,Y-502,500,506);g.clip();for(const[a,b,c2,d,w]of G){g.strokeStyle=A?'#fff':'#4a3c2e';g.lineWidth=Math.max(1.5,w);g.beginPath();g.moveTo(a,b);g.lineTo(c2,d);g.stroke();}
+  F.sort(()=>r()-.5);F.forEach(([x,y,a,h,v],i)=>{const f=L[v*4|0],w=h*f.width/f.height*(.72+r()*.4);g.save();g.translate(x,y);g.rotate(a+Math.PI/2);if(!A)g.filter='brightness('+(.55+.55*i/F.length+r()*.16).toFixed(2)+')';g.drawImage(f,-w/2,-h,w,h);g.restore();});g.restore();}
+ window.PRONTO=1;document.title='ok '+q;})().catch(e=>{document.title=e;window.PRONTO=1});var q=0;
+</script>

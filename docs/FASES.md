@@ -25,6 +25,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Roupa dos povos | 1 feita (sete pranchas); 2 feita: os sete povos vestidos no jogo, na `main` (24/12); 3 feita, menos montar e nadar (24/12) | fase 4 quase fechada (24/12): falta medir o peso em Hrafnvik, montar e nadar |
 | Aldermere | **trocada em 26/12 pela Aldermere do rio**, no jogo normal: rio, ilha, seis pontes, porto, muralha e 431 casas ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)) | FPS na tomada; cripta; estradas e canais até as outras cidades |
 | Teropolitata, Elysum e Morviel | **Morviel**: planta cotada feita em 27/12 ([ficha](MORVIEL.md)). Teropolitata e Elysum não começadas. Nomes definitivos de Felipe (26/12) | planta cotada, prévia, obra |
+| Mata sem Fundo | prévia da floresta antiga e das trilhas feita em 27/12, desligada (`?mata=nova`) ([ficha](MATA-SEM-FUNDO.md)) | sim de Felipe; baixar o custo do quadro; noite, chuva e neve; som |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; onze moradores, som, placas e mapa em 24/12, testados em 25/12 | controle de verdade; FPS com os moradores |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |

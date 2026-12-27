@@ -186,7 +186,7 @@
   const recanto=(a,b)=>{const sa=Math.floor(a/2),sb=Math.floor(b/2),r=rnd((sa+300)*733+(sb+300)*2221+5),qual=r()*4|0;if((a-sa*2)+(b-sb*2)*2!==qual||r()>.90)return null;const x0=a*T,z0=b*T;let m=1e9,R=null;
     for(let t=0;t<9;t++){const x=x0+20+r()*24,z=z0+20+r()*24,h=groundH(x,z);if(hyp(x,z)<1150||I.costa(x,z)<I.larg(I.sulK(x,z))+26||h>430)continue;let c=0,p=0;for(const[i,j]of[[14,0],[-14,0],[0,14],[0,-14]]){const y=groundH(x+i,z+j);p+=Math.abs(y-h);c+=(y-h)*.35;if(!I.livre(x+i,z+j)||terrainAt('vila',x+i,z+j).water)c+=99;}
       if(!I.livre(x,z)||I.trilha(x,z)[0]<19||ruaVelha(x,z)<24||!semRuina(x,z,19)||V8.europa&&V8.europa.em(x,z)||I.cidade&&I.cidade(x,z)||V8.destino('vila',x,z)[0]!=='A província')c+=99;c+=p*.5;if(c<m){m=c;R={x,z,h,p};}}
-    if(!R||m>40)return null;const w=V8.relevo.peso,W=n=>w(n,R.x,R.z);const bi=W('gelo')>.45?'gelo':W('cinza')>.35?'cinza':W('areia')>.35?'areia':W('seco')>.5?'seco':W('brejo')>.4?'brejo':'verde',D=BARALHO[bi];R.bi=bi;R.t=D[(((sa+sb*2+(noise(sa*.31,sb*.29)*3|0))%D.length)+D.length)%D.length];R.g=r()*6.283;R.s=.85+r()*.4;R.r=r;return R;};
+    if(!R||m>40||A.propria&&A.propria(R.x,R.z))return null;const w=V8.relevo.peso,W=n=>w(n,R.x,R.z);const bi=W('gelo')>.45?'gelo':W('cinza')>.35?'cinza':W('areia')>.35?'areia':W('seco')>.5?'seco':W('brejo')>.4?'brejo':'verde',D=BARALHO[bi];R.bi=bi;R.t=D[(((sa+sb*2+(noise(sa*.31,sb*.29)*3|0))%D.length)+D.length)%D.length];R.g=r()*6.283;R.s=.85+r()*.4;R.r=r;return R;};
   A.recanto=recanto;A.CMOR=CMOR;A.casca=cascaM;
   /* monta o recanto com as peças que a mata já tem; (u,v) são metros a partir do centro, no rumo do lugar */
   const monta=(q,poe,R)=>{const{r,t,s}=R,co=Math.cos(R.g),si=Math.sin(R.g),nv=R.bi==='gelo',em=(u,v)=>[R.x+u*co+v*si,R.z-u*si+v*co],ok=(x,z)=>I.livre(x,z)&&I.trilha(x,z)[0]>7;
@@ -229,7 +229,7 @@
       (q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};
     if(RC){monta(q,poe,RC);if(velha)return q;}
     const inc=(x,z)=>{const y=groundH(x,z);return[y,(groundH(x+1.5,z)-y)/1.5,(groundH(x,z+1.5)-y)/1.5];},N=10,st=T/N,musgo=['rock01','rock02','rock03','rock04','rock05','rock06'].map(e=>'rock_moss_set_01_'+e);
-    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2||RC&&hyp(x-RC.x,z-RC.z)<15)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4||I.cidade&&I.cidade(x,z))continue;}const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2||RC&&hyp(x-RC.x,z-RC.z)<15)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4||I.cidade&&I.cidade(x,z))continue;}if(A.propria&&A.propria(x,z))continue;/* a Mata sem Fundo planta a si mesma (89yc) */const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
       if(s<W+30){/* a orla: rochedo escaneado nas pontas de pedra, madeira que o mar trouxe */
         if(k<.4&&s>7&&tr>14&&c<.045&&semRuina(x,z,14)&&noise(x*.012+3,z*.012)>.47){const y=groundH(x,z),es=1.0+d*d*2.3;/* o escaneado só tem frente: duas peças de costas uma para a outra fecham o rochedo */
           const g=f*6.28,u=Math.sin(g)*.6*es,v=Math.cos(g)*.6*es;poe('drone_rock_01',x+u,y-1.75*es,z+v,es,es*(.8+e*.5),g,0,0,2.3*es);poe('drone_rock_01',x-u,y-1.75*es,z-v,es,es*(.72+e*.5),g+3.05,0,0,2.3*es);continue;}
