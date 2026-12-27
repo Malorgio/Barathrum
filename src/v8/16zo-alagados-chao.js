@@ -79,6 +79,7 @@ alagados:{
     /* [distância ao caminho, tipo 0 turfa 1 touceira, passo] */
     trilha:(x,z)=>{const P=lug(x,z);let e=99,k=-1,s=0;if(P)seg(P.mS,x,z,(q,t,T,u)=>{if(q<e){e=q;k=t;s=u;}});T_[0]=e;T_[1]=k;T_[2]=s;return T_;},
     /* pranchas: preenchido abaixo */pranchas:[],
+    /* [quanto do ar é o daqui, é a mata?] */ar:(x,z)=>{const q=calado.v?null:ver(x,z);return q?[ss(25,-25,q[1]),!!q[0].mata]:[0,false];},
     quadro:(X,Z,T)=>LUG.some(P=>X<P.box[2]-60&&X+T>P.box[0]+60&&Z<P.box[3]-60&&Z+T>P.box[1]+60),
     nomes:LUG.map(P=>[P.nome,(x,z)=>{const q=ver(x,z);return q&&q[0]===P?ss(40,0,q[1])*1.2:0;}])};
   groundH=(x,z)=>{if(calado.v)return natural(x,z);const q=ver(x,z);return q?chao(q[0],x,z,q[1]):natural(x,z);};
