@@ -10,7 +10,7 @@
   {const st=28,NQ=16,TL=st*NQ,ret=(x,z,a,b,c,d)=>x>a&&x<b&&z>c&&z<d;
    const dono=(x,z)=>ret(x,z,-3200,40,-2950,-118)&&!V8.oeste.noW(x,z)||ret(x,z,-300,2940,-2750,82)||ret(x,z,-4300,-1060,-480,144)&&V8.oeste.noW(x,z)||ret(x,z,100,3508,-300,3108)&&V8.sudeste.noU(x,z)&&!(x<=1087&&z>=215)||ret(x,z,-1505,1087,215,3095);
    const LG=V8.longeCosta=new THREE.Group();LG.userData.keep=true;raiz.add(LG);const QL=new Map(),mat=V8.serraMat(1);mat.side=THREE.FrontSide;let fila=[],ger=null,ox=1e9,oz=1e9;
-   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=(X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820||X<650&&X+TL>370&&Z<3340&&Z+TL>2800/* o Canal do Sal */||V8.MORV&&X<6700&&X+TL>5380&&Z<160&&Z+TL>-560),NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
+   /* em volta do fiorde de Hrafnvik a malha é quatro vezes mais fina: a de 28 m deixava buraco e pedra solta no paredão */const NQ0=NQ,st0=st;function* faz(a,b){const X=a*TL,Z=b*TL,fi=(X<2360&&X+TL>920&&Z<-2380&&Z+TL>-3820||X<650&&X+TL>370&&Z<3340&&Z+TL>2800/* o Canal do Sal */||V8.MORV&&X<6700&&X+TL>5380&&Z<160&&Z+TL>-560||V8.frio&&V8.frio.quadro(X,Z,TL)/* a Serra da Geada Velha: vale e passo se leem de longe */),NQ=fi?NQ0*4:NQ0,st=fi?st0/4:st0,W=NQ+3,H=new Float32Array(W*W);
      for(let j=0;j<W;j++){for(let i=0;i<W;i++)H[j*W+i]=I.chaoDe(X+(i-1)*st,Z+(j-1)*st,st,1);if(j%3===2)yield;}
      const g=new V8Geo();g.x.aNeve={a:[],n:1};const meu=[];
      for(let j=0;j<=NQ;j++){for(let i=0;i<=NQ;i++){const x=X+i*st,z=Z+j*st,k=(j+1)*W+i+1,h=H[k],s=I.costa(x,z),nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),gg=hyp(nx,nz),rr=.72+fbm(x*.02,z*.02,3)*.5;
