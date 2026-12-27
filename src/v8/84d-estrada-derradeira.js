@@ -51,7 +51,7 @@
     if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
       V8.solidosW.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
-    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
+    for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?V8.finura&&V8.finura(X0+(a+.5)*CL,Z0+(b+.5)*CL)||N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
         const px=X0+(a+.5)*CL-player.pos.x,pz=Z0+(b+.5)*CL-player.pos.z;q.push([hyp(px,pz),a,b,n]);}
     q.sort((a,b)=>a[0]-b[0]);fila=q;}
   /* a janela é uma só para as cinco estradas: vale a soma do que cada uma montou (V8.janPoe, em 84) */

@@ -387,3 +387,9 @@ Só na prévia `previas/arredores-ukhumar/tex/`, ainda fora do jogo. Tudo de [Po
 ## Arredores de Ferrugal
 
 Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: forrest_ground_01, rocks_ground_02, brown_mud_rocks_01, snow_02, e o ramo e a casca do modelo fir_tree_01. O capim seco e a terra queimada são os da prévia de Aurelia. Materiais de construção, relevo e gente são os da prévia da cidade.
+
+## Reaproveitadas em 27/12/2026
+
+`assets/leito/` (estradas) e `assets/teropolitata/` são cópias menores de fotos do Poly Haven, CC0, já listadas acima: sandstone_blocks_05 e 08, monastery_stone_floor, seaworn_stone_tiles, dark_wooden_planks, damaged_plaster, clay_roof_tiles_02, weathered_brown_planks, castle_wall_slates (`seco`), marble_01 e a terra da Europa esquecida.
+
+Para Elysum: [multicolored_pebble_floor](https://polyhaven.com/a/multicolored_pebble_floor), Poly Haven, CC0; duas fotos de 1024 px baixadas em 27/12/2026 (0,9 MB e 1,0 MB), comprimidas em `assets/elysum/`. A pedra das muralhas é a old_stone_wall já creditada acima (Poly Haven, CC0), copiada como `bruta-c` e `bruta-n`.

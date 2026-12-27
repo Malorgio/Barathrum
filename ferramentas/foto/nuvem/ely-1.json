@@ -1,0 +1,38 @@
+{
+"antes": 1500,
+"passos": [
+{
+"n": "ini",
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(11);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<90000)await w2(100);await w2(1500);};1"
+},
+{
+"n": "el-chegada",
+"t": 300,
+"js": "const T=V8.elysum,x=-2346,z=2932;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(-2322-x,2962-z);camPitch=0.06;for(let k=0;k<160&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];window.__x=0;",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "el-rua",
+"t": 300,
+"js": "const T=V8.elysum,x=-2288,z=2983;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(-2220-x,3028-z);camPitch=0.06;for(let k=0;k<160&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);const anda=(a,b)=>{const p={x:T.OX+a[0],y:0,z:T.OZ+a[1]},n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.12);for(let i=0;i<n;i++){p.x+=(b[0]-a[0])/n;p.z+=(b[1]-a[1])/n;collide(p,.35,'vila');}return+Math.hypot(p.x-T.OX-b[0],p.z-T.OZ-b[1]).toFixed(2);};window.__x={conta:T.conta,igreja:anda([57,-20],[66.6,-20]),muroVila:anda([-190,-60],[-170,-60]),paredeCasa:anda([T.P.casas[40][0]+14,T.P.casas[40][1]],T.P.casas[40]),longe:V8.solidosLonge.size};window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];window.__x=0;",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "el-praca",
+"t": 300,
+"js": "const T=V8.elysum,x=-2172,z=3076;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(-2115-x,3064-z);camPitch=0.06;for(let k=0;k<160&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];window.__x=0;",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "el-igreja",
+"t": 300,
+"js": "const T=V8.elysum,x=-2088,z=3081;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(-2088-x,3052-z);camPitch=0.06;for(let k=0;k<160&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];window.__x=0;",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "fim",
+"js": "",
+"v": "return __er"
+}
+]
+}
