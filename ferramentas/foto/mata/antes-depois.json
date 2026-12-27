@@ -1,0 +1,54 @@
+{
+"antes": 1500,
+"passos": [
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};V8.console.roda('god 1');window.w2=ms=>new Promise(r=>setTimeout(r,ms));\nwindow.vai2=async(x,z)=>{teleport('vila',x,z,0,true);await w2(700);const p=document.getElementById('pas');for(let i=0;i<50&&p&&p.classList.contains('on');i++){p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w2(250);}player.pos.x=x;player.pos.z=z;await w2(500);};\nwindow.limpa=()=>{for(const id of['pas'])try{document.getElementById(id).style.display='none'}catch(e){}};\n/* câmera parada: olho a h metros do chão em (x,z), mirando (ax,az) a ah metros do chão de lá */\nwindow.olha=(x,z,h,ax,az,ah)=>{const y=groundH(x,z)+h,b=groundH(ax,az)+ah;V8.fotoCam=c=>{c.position.set(x,y,z);c.lookAt(ax,b,az);};};",
+"t": 500
+},
+{
+"js": "if(!window.__sh){__sh=1;const s=document.createElement('style');s.textContent='body *:not(canvas):not(:has(canvas)){visibility:hidden!important}';document.head.appendChild(s);for(const c of document.querySelectorAll('canvas'))if(c!==renderer.domElement)c.style.visibility='hidden';}window.esp=async()=>{for(let i=0;i<220;i++){await w2(100);if(V8.mataFunda.pronto)break;}await w2(600)};const cli=k=>{const w=WEATHERS.find(w=>w.kind===k);setWeather(w,true);for(const q of['dark','cold','wind','fog','rainAmt','snow','storm','limpo'])weather.cur[q]=weather[q]||0;};window.clima=(k,h)=>{window.__k=k;cli(k);setDayHour(h);};window.fixo=async(nova)=>{V8.mataFunda.troca(nova);if(nova)await esp();else{let u=-1,g=0;for(let i=0;i<120;i++){await w2(120);const c=V8.ambiente.conta?V8.ambiente.conta.longe+V8.ambiente.conta.quadros*1e5:0;g=c===u?g+1:0;u=c;if(g>12)break;}}clima(__k,__h);await w2(900);};window.__h=11;await vai2(-3000,-2600);limpa();return 1",
+"t": 50,
+"v": "return [WEATHERS.map(w=>w.kind),__er.slice(0,3)]"
+},
+{
+"js": "clima('limpo',11);await vai2(-3060,-2540);await fixo(0);V8.fotoCam=null;player.yaw=camYaw=.6;camPitch=0;await w2(800);",
+"n": "miolo-chao-antes",
+"t": 50
+},
+{
+"js": "{const p=player.pos,a=.6;olha(p.x-Math.sin(a)*60,p.z-Math.cos(a)*60,70,p.x+Math.sin(a)*200,p.z+Math.cos(a)*200,24);await w2(800);}",
+"n": "miolo-alto-antes",
+"t": 50
+},
+{
+"js": "clima('limpo',11);await vai2(-3060,-2540);await fixo(1);V8.fotoCam=null;player.yaw=camYaw=.6;camPitch=0;await w2(800);",
+"n": "miolo-chao-depois",
+"t": 50
+},
+{
+"js": "{const p=player.pos,a=.6;olha(p.x-Math.sin(a)*60,p.z-Math.cos(a)*60,70,p.x+Math.sin(a)*200,p.z+Math.cos(a)*200,24);await w2(800);}",
+"n": "miolo-alto-depois",
+"t": 50
+},
+{
+"js": "clima('limpo',11);await vai2(-4300,-1600);await fixo(0);V8.fotoCam=null;player.yaw=camYaw=.6;camPitch=0;await w2(800);",
+"n": "estrada-chao-antes",
+"t": 50
+},
+{
+"js": "{const p=player.pos,a=.6;olha(p.x-Math.sin(a)*60,p.z-Math.cos(a)*60,70,p.x+Math.sin(a)*200,p.z+Math.cos(a)*200,24);await w2(800);}",
+"n": "estrada-alto-antes",
+"t": 50
+},
+{
+"js": "clima('limpo',11);await vai2(-4300,-1600);await fixo(1);V8.fotoCam=null;player.yaw=camYaw=.6;camPitch=0;await w2(800);",
+"n": "estrada-chao-depois",
+"t": 50
+},
+{
+"js": "{const p=player.pos,a=.6;olha(p.x-Math.sin(a)*60,p.z-Math.cos(a)*60,70,p.x+Math.sin(a)*200,p.z+Math.cos(a)*200,24);await w2(800);}",
+"n": "estrada-alto-depois",
+"t": 50
+}
+]
+}

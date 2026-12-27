@@ -192,7 +192,7 @@
   const recanto=(a,b)=>{const sa=Math.floor(a/2),sb=Math.floor(b/2),r=rnd((sa+300)*733+(sb+300)*2221+5),qual=r()*4|0;if((a-sa*2)+(b-sb*2)*2!==qual||r()>.90)return null;const x0=a*T,z0=b*T;let m=1e9,R=null;
     for(let t=0;t<9;t++){const x=x0+20+r()*24,z=z0+20+r()*24,h=groundH(x,z);if(hyp(x,z)<1150||I.costa(x,z)<I.larg(I.sulK(x,z))+26||h>430)continue;let c=0,p=0;for(const[i,j]of[[14,0],[-14,0],[0,14],[0,-14]]){const y=groundH(x+i,z+j);p+=Math.abs(y-h);c+=(y-h)*.35;if(!I.livre(x+i,z+j)||terrainAt('vila',x+i,z+j).water)c+=99;}
       if(!I.livre(x,z)||I.trilha(x,z)[0]<19||ruaVelha(x,z)<24||!semRuina(x,z,19)||V8.europa&&V8.europa.em(x,z)||I.cidade&&I.cidade(x,z)||V8.destino('vila',x,z)[0]!=='A província')c+=99;c+=p*.5;if(c<m){m=c;R={x,z,h,p};}}
-    if(!R||m>40)return null;const w=V8.relevo.peso,W=n=>w(n,R.x,R.z);const bi=W('gelo')>.45?'gelo':W('cinza')>.35?'cinza':W('areia')>.35?'areia':W('seco')>.5?'seco':W('brejo')>.4?'brejo':'verde',D=BARALHO[bi];R.bi=bi;R.t=D[(((sa+sb*2+(noise(sa*.31,sb*.29)*3|0))%D.length)+D.length)%D.length];R.g=r()*6.283;R.s=.85+r()*.4;R.r=r;return R;};
+    if(!R||m>40||A.propria&&A.propria(R.x,R.z))return null;const w=V8.relevo.peso,W=n=>w(n,R.x,R.z);const bi=W('gelo')>.45?'gelo':W('cinza')>.35?'cinza':W('areia')>.35?'areia':W('seco')>.5?'seco':W('brejo')>.4?'brejo':'verde',D=BARALHO[bi];R.bi=bi;R.t=D[(((sa+sb*2+(noise(sa*.31,sb*.29)*3|0))%D.length)+D.length)%D.length];R.g=r()*6.283;R.s=.85+r()*.4;R.r=r;return R;};
   A.recanto=recanto;A.CMOR=CMOR;A.casca=cascaM;
   /* monta o recanto com as peças que a mata já tem; (u,v) são metros a partir do centro, no rumo do lugar */
   const monta=(q,poe,R)=>{const{r,t,s}=R,co=Math.cos(R.g),si=Math.sin(R.g),nv=R.bi==='gelo',em=(u,v)=>[R.x+u*co+v*si,R.z-u*si+v*co],ok=(x,z)=>I.livre(x,z)&&I.trilha(x,z)[0]>7;
@@ -235,7 +235,7 @@
       (q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};
     if(RC){monta(q,poe,RC);if(velha)return q;}
     const inc=(x,z)=>{const y=groundH(x,z);return[y,(groundH(x+1.5,z)-y)/1.5,(groundH(x,z+1.5)-y)/1.5];},N=10,st=T/N,musgo=['rock01','rock02','rock03','rock04','rock05','rock06'].map(e=>'rock_moss_set_01_'+e);
-    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2||RC&&hyp(x-RC.x,z-RC.z)<15)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4||I.cidade&&I.cidade(x,z))continue;}const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
+    for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=x0+(i+r())*st,z=z0+(j+r())*st,c=r(),d=r(),e=r(),f=r(),s=I.costa(x,z);if(s<2||RC&&hyp(x-RC.x,z-RC.z)<15)continue;{const o=I.rio(x,z);if(o[0]<o[2]+4||I.cidade&&I.cidade(x,z))continue;}if(A.propria&&A.propria(x,z))continue;/* a Mata sem Fundo planta a si mesma (89yc) */const w=I.tn(x,z),k=I.sulK(x,z),W=I.larg(k),tr=I.trilha(x,z)[0];
       if(V8.morviel&&V8.morviel.semPedra(x,z))continue;
       if(s<W+30){/* a orla: rochedo escaneado nas pontas de pedra, madeira que o mar trouxe */
         if(k<.4&&s>7&&tr>14&&c<.045&&semRuina(x,z,14)&&noise(x*.012+3,z*.012)>.47){const y=groundH(x,z),es=1.0+d*d*2.3;/* o escaneado só tem frente: duas peças de costas uma para a outra fecham o rochedo */
@@ -272,6 +272,11 @@
       const ab=(id,k,e,af)=>{for(let i=0;i<k;i++){const a=g+Math.PI+(r()-.5)*2.2,d=mae*(.9+r()*1.3),X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d;poe(id,X,groundH(X,Z)-af,Z,e*(.7+r()*.6),e*(.7+r()*.6),r()*6.28);}};
       if(ge)ab('n:galho',2,.9,.05);else if(ci){if(r()<.6)ab('queim'+(r()<.5?0:1),1,.8,.2);}else if(ar)ab(r()<.5?'wild_rooibos_bush_c':'wild_rooibos_bush_d',2,1.2,.04);else{ab('moita',3,.65,.12);ab(r()<.5?'fern_02_a':'fern_02_d',3,1.3,.03);if(r()<.35)ab('cmor1',1,.55,.1);}}
     return q;}
+  /* quem é dono de um lugar planta nele com as espécies daqui: A.plantio.push((x0,z0,T,q,poe,arv)=>...) */
+  A.plantio=[];const planta_=(a,b)=>{const q=gera(a,b);if(A.plantio.length){
+      const poe=(id,x,z,e,o={})=>{const y=groundH(x,z)-(o.af||0)*e,sy=e*(o.sy||1);(q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(o.rx||0,o.ry||0,o.rz||0,'YXZ')),S_.set(e,sy,e)).toArray());if(o.raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*e,h:y+c[1]*sy}:{x,z,r:o.raio*e});}};
+      const arv=(x,z,e,v,f)=>{const y=groundH(x,z)-.15;q.arv.push([x,y,z,e,v,f]);q.ob.push({x,z,r:.38*e});for(const n of['ab','am'])poe(n+v,x,z,e,{af:.15/e,sy:.92+f*.2,ry:f*40});};
+      for(const f of A.plantio)f(a*T,b*T,T,q,poe,arv);}return q;};
   /* ================= PÕE E TIRA ================= */
   const RL=15;let ca=1e9,cb=1e9,fila=[],sujo=false,tU=0;const ch=(a,b)=>a*4096+b;
   /* sobe à placa só o que se usa, não o teto inteiro de cada espécie */
@@ -285,7 +290,7 @@
   A.anda=(x,z,ms)=>{const a=Math.floor(x/T),b=Math.floor(z/T);
     if(a!==ca||b!==cb){ca=a;cb=b;sujo=true;fila=[];for(const[k,q]of QU){const d=Math.max(Math.abs(q.a-a),Math.abs(q.b-b));if(d>RL+2){QU.delete(k);}const c='mata:'+k;if(d<=1){if(q.ob.length)V8.solidosLonge.set(c,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});}else V8.solidosLonge.delete(c);}
       for(let j=-RL;j<=RL;j++)for(let i=-RL;i<=RL;i++){const d=i*i+j*j;if(d<=RL*RL&&!QU.has(ch(a+i,b+j)))fila.push([d,a+i,b+j]);}fila.sort((p,q)=>p[0]-q[0]);}
-    const t0=performance.now();while(fila.length&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=gera(f[1],f[2]);QU.set(k,q);if(Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb))<=1&&q.ob.length)V8.solidosLonge.set('mata:'+k,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});if(q.arv.length||Object.keys(q.k).length)sujo=true;}
+    const t0=performance.now();while(fila.length&&(performance.now()-t0<ms||fila[0][0]<4&&performance.now()-t0<14)){const f=fila.shift(),k=ch(f[1],f[2]),q=planta_(f[1],f[2]);QU.set(k,q);if(Math.max(Math.abs(f[1]-ca),Math.abs(f[2]-cb))<=1&&q.ob.length)V8.solidosLonge.set('mata:'+k,{x0:q.a*T,x1:q.a*T+T,z0:q.b*T,z1:q.b*T+T,l:q.ob});if(q.arv.length||Object.keys(q.k).length)sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>400||!fila.length)){tU=t;arruma();}return!fila.length&&!sujo;};
   A.refaz=()=>{QU.clear();ca=1e9;};
   /* o que segura o passo num raio, mesmo longe do jogador: a colisão só carrega os quadros vizinhos dele */
