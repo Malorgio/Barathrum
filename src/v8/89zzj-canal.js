@@ -27,7 +27,9 @@ if(V8.canalSal&&V8.ambiente&&V8.ambiente.Obra){
     /* os cais, em trechos de 30 m */
     const COM=s1-14,NT=Math.ceil((s1-s0+8)/30);for(const l of[-1,1])for(let k=0;k<NT;k++){const a=s0-4+k*30,b=Math.min(s1+4,a+30);if(b-a<2)continue;const o=new A.Obra(0,0,0,611+k*7+l),y0=MAR-3.4,ab=s=>K.RAMPA.some(q=>q[1]===l&&Math.abs(s-q[0])<2.6);
       o.parede({L:b-a,f:t=>{const q=ponto(a+t,l*(W+.20));return[q[0],q[1],-q[3]*l,q[2]*l].map((v,i)=>i>1?-v:v);},esp:.95,y0,alt:t=>(ALTO-y0)*1-.16-(1-K.obra(a+t))*2.2,vao:t=>ab(a+t),mat:0,fundo:.4,colide:false});yield;
-      const r=o.r;for(let s=a+.6;s<b;s+=1.26){if(ab(s)||K.obra(s)<.95||r()<.03)continue;const q=ponto(s,l*(W+.12));o.bloco(q[0],ALTO-.02+(r()-.5)*.05,q[1],1.22,.30,.86,Math.atan2(-q[3],q[2]),(r()-.5)*.03,(r()-.5)*.03,.98,.07);}
+      const r=o.r;for(let s=a+.6;s<b;s+=1.26){if(ab(s)||K.obra(s)<.95||r()<.03)continue;const q=ponto(s,l*(W+.34));o.bloco(q[0],ALTO-.02+(r()-.5)*.05,q[1],1.22,.30,1.24,Math.atan2(-q[3],q[2]),(r()-.5)*.03,(r()-.5)*.03,.98,.07);}
+      /* o caminho de sirga é lajeado: a malha do chão é larga demais para encostar no muro e deixava uma fresta de água */
+      const LN=Math.max(2,Math.round((b-a)/1.5));malha(o,o.B[2],LN,5,(u,v)=>{const s=a+(b-a)*u,q=[.45,1.2,2.2,3.2,3.9,4.1][Math.round(v*5)],k=K.obra(s),m=ponto(s,l*(W+q));return[m[0],ab(s)?ALTO-2.4:ALTO+.045+(noise(m[0]*.9,m[1]*.9)-.5)*.05-(1-k)*2.2-(v>.95?.4:0),m[1],s*.42,q*.42,.80];},l<0);
       /* frade de carvalho a cada nove metros, com a corda que ficou */
       for(let s=a+5;s<b;s+=9.3){if(ab(s)||K.obra(s)<1||Math.abs(s-K.PONTE)<4)continue;const q=ponto(s,l*(W+1.0)),p=V(q[0],ALTO-.5,q[1]);mad.push(viga(p,V(q[0]+(r()-.5)*.12,ALTO+.78,q[1]+(r()-.5)*.12),.15,.13,.7,9));const g=new THREE.TorusGeometry(.17,.032,6,12);g.rotateX(Math.PI/2);for(let c=0;c<3;c++)mad.push([g,new THREE.Matrix4().makeTranslation(q[0],ALTO+.36+c*.06,q[1]),1.35]);SOL.push({x:q[0],z:q[1],r:.2});}
       T.push(o.fim());yield;}
@@ -54,7 +56,7 @@ if(V8.canalSal&&V8.ambiente&&V8.ambiente.Obra){
       for(const y of[4.4,5.5,6.6])mad.push([new THREE.BoxGeometry(2*G-.1,.24,.13),new THREE.Matrix4().compose(pu(0,MAR+y,.11),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,cr,0)),V(1,1,1)),.55]);
       for(const u of[-2.2,2.2]){for(let y=6.8;y<7.4;y+=.11){const g=new THREE.TorusGeometry(.05,.015,5,8);fer.push([g,new THREE.Matrix4().compose(pu(u,MAR+y,0),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,cr+(Math.round(y*9)%2)*1.57,0)),V(.8,1.3,1)),1]);}}
       T.push(o.fim());yield;}
-    const madM=new THREE.MeshStandardMaterial({color:0x6f5f4d,roughness:.93,vertexColors:true,map:V8.TX&&V8.TX.barkD||null});madM.userData.v8a=true;const G=new THREE.Group();for(const g of T)G.add(g);const a=V8.junta(mad,madM,'canal');scene.remove(a);G.add(a);if(fer.length){const b=V8.junta(fer,V8.ferroM||madM,'canal');scene.remove(b);G.add(b);}
+    const madM=new THREE.MeshStandardMaterial({color:0xe2d2ba,roughness:.93,vertexColors:true,map:V8.TX&&V8.TX.barkD||null});madM.userData.v8a=true;const G=new THREE.Group();for(const g of T)G.add(g);const a=V8.junta(mad,madM,'canal');scene.remove(a);G.add(a);if(fer.length){const b=V8.junta(fer,V8.ferroM||madM,'canal');scene.remove(b);G.add(b);}
     return G;}
   /* ---- a água: a mesma folha do lago, com a mesma maré ---- */
   const P=[],U=[],X=[],NN=[],n=K.n;for(let i=0;i<=n;i++){const s=i*K.LEN/n;for(const d of[-W-.6,0,W+.6]){const q=ponto(s,d);P.push(q[0]-ponto(0)[0],0,q[1]-ponto(0)[1]);NN.push(0,1,0);U.push(q[0]*.1,q[1]*.1);}if(i<n)for(const k of[0,1]){const a=i*3+k;X.push(a,a+1,a+4,a,a+4,a+3);}}

@@ -17,7 +17,7 @@ if(V8.ilha&&V8.sul){
     Salmoura:{f:'prancha',lado:2.4,larg:1.9,a:.85,b:.95,m:.55,alc:420,cor:[1.7,1.6,1.45],sat:.8},
     'Ferrugal a Derradeira':{f:'paralelo',lado:2.5,larg:1.8,a:.6,b:.36,m:.12,alc:700,cor:[.56,.56,.54],sat:.6},
     'Derradeira a Salmoura, pelo brejo':{f:'prancha',lado:2.7,larg:1.6,a:.35,b:.85,m:.52,alc:600,cor:[1.35,1.36,1.22],sat:.6},
-    'Aurelia a Ukhumar':{f:'cantaria',lado:3.0,larg:2.8,a:.95,b:.95,m:.40,alc:1400,cor:[.92,.76,.60],sat:.95,fio:1},
+    'Aurelia a Ukhumar':{f:'cantaria',lado:3.0,larg:2.8,a:.95,b:.95,m:.40,alc:1400,cor:[.90,.80,.67],sat:.55,fio:1},
     'Salmoura a Ukhumar':{f:'laje',lado:2.4,larg:1.8,a:.25,b:.78,m:.14,alc:900,cor:[2.1,1.85,1.5],sat:.5},
     'Aurelia a Hrafnvik':{f:'laje',lado:3.3,larg:2.1,a:.92,b:.42,m:.28,alc:1000,cor:[1.65,1.75,1.85],sat:.12}};
   /* ---- os eixos, a cada metro e meio ---- */
@@ -62,7 +62,7 @@ if(V8.ilha&&V8.sul){
          .replace('#include <roughnessmap_fragment>','float roughnessFactor=mix(.93,.34,molha*(.5+.5*a1));');};
       m.customProgramCacheKey=()=>'leito'+pr;}
     /* o meio-fio e a pedra solta são da mesma pedra da estrada */
-    for(const n of['cantaria','paralelo','laje','tijolo']){const m=new THREE.MeshStandardMaterial({map:F[n][0],roughness:.95,vertexColors:true,envMapIntensity:.55});m.userData.v8a=true;cria(n,PEDRA,m,420);}
+    for(const n of['cantaria','paralelo','laje','tijolo']){const m=new THREE.MeshStandardMaterial({map:n==='paralelo'?V8.TX.rockD:F[n][0],roughness:.95,vertexColors:true,envMapIntensity:.55});m.userData.v8a=true;cria(n,PEDRA,m,420);}
     return true;})().catch(e=>{console.error('leito',e);return false;}));
   const PEDRA=(()=>{const g=laje(3,10,7,.012),p=g.attributes.position,uv=[];for(let i=0;i<p.count;i++)uv.push(p.getX(i)*.19+.31+p.getY(i)*.12,p.getZ(i)*.13+.06+p.getY(i)*.2);g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));return g;})();
   const cria=(id,g,m,max)=>{const o=new THREE.InstancedMesh(g,m,max);o.count=0;o.frustumCulled=false;o.receiveShadow=true;o.userData.keep=true;o.userData.tag='leito';o.instanceMatrix.setUsage(THREE.DynamicDrawUsage);o.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);o.instanceColor.setUsage(THREE.DynamicDrawUsage);raiz.add(o);E_[id]={o,max,n:0};};

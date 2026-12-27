@@ -1,0 +1,38 @@
+{
+"antes": 1500,
+"passos": [
+{
+"n": "ini",
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(11);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<90000)await w2(100);await w2(1500);};1"
+},
+{
+"n": "te-banhos",
+"t": 300,
+"js": "const T=V8.teropolitata,x=3798,z=-850;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(3812-x,-832-z);camPitch=0.12;for(let k=0;k<120&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "te-mesa",
+"t": 300,
+"js": "const T=V8.teropolitata,x=3682,z=-888;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(18.6);camYaw=player.yaw=Math.atan2(3668-x,-879-z);camPitch=0.12;for(let k=0;k<120&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "te-anel",
+"t": 300,
+"js": "const T=V8.teropolitata,x=3900,z=-824;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(10.5);camYaw=player.yaw=Math.atan2(3860-x,-796-z);camPitch=0.1;for(let k=0;k<120&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "te-noite",
+"t": 300,
+"js": "const T=V8.teropolitata,x=3770,z=-894;await vaiA(x,z);player.pos.x=x;player.pos.z=z;setDayHour(22);camYaw=player.yaw=Math.atan2(3830-x,-945-z);camPitch=0.06;for(let k=0;k<120&&(V8.faltaChao()>0||!T.pronto());k++)await w2(250);await w2(3000);window.__r=[x,z,+(player.pos.y||0).toFixed(2),+pisoH(x,z).toFixed(2),+groundH(x,z).toFixed(2),terrainAt('vila',x,z).name,renderer.info.render.triangles,renderer.info.render.calls,T.erro||0,window.__x||0];",
+"v": "return JSON.stringify([__r,__er.slice(0,3)])"
+},
+{
+"n": "fim",
+"js": "",
+"v": "return __er"
+}
+]
+}

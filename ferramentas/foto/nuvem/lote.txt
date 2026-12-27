@@ -1,7 +1,4 @@
+tero-1
+tero-2
 canal-1
-canal-2
 pousos-1
-pousos-3
-leito-1
-leito-2
-leito-3
