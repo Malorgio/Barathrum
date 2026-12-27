@@ -87356,7 +87356,7 @@ escudos:{
   if(LO){for(const id in LO)if(typeof LO[id][2]==='function'){const f=LO[id][2];LO[id][2]=k=>k==='k:esc_porta'?false:id==='ferreiro'&&k.startsWith('k:esc_')||f(k);}
     const VD=['redondo','grande','pequeno','broquel'];
     const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),s=Math.floor((gameDay+dayCycle.hour/24)/7);if(L.esc!==s){L.esc=s;for(const v of VD)delete L.st['k:esc_'+v];L.st['k:esc_'+VD[s%4]]=1;L.st['k:esc_barril']=1;}}return _al(id);};}
-  const larga=(id,z,x,zz)=>{const it=dropLoot(z,x,zz,F[id][0].toLowerCase(),()=>{if(tem(id)){E.gasto[id]=0;return fe(F[id][0]+': trocado pelo mais inteiro.');}player.kit[K(id)]=1;E.gasto[id]=Math.floor(F[id][3]*(.25+Math.random()*.45));acerta();if(player.shieldType===id)poe(id);else fe('Pegou: '+F[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();it.mesh.material.visible=false;const m=V8.escudoMalha(id,.22);m.scale.setScalar(.7);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};
+  const larga=(id,z,x,zz)=>{const it=dropLoot(z,x,zz,F[id][0].toLowerCase(),()=>{if(tem(id)){E.gasto[id]=0;return fe(F[id][0]+': trocado pelo mais inteiro.');}player.kit[K(id)]=1;E.gasto[id]=Math.floor(F[id][3]*(.25+Math.random()*.45));acerta();if(player.shieldType===id)poe(id);else fe('Pegou: '+F[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();if(it.mesh.material)it.mesh.material.visible=false;const m=V8.escudoMalha(id,.22);m.scale.setScalar(.7);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};
   {const o=rollDrop;rollDrop=function(e){o(e);const c=e&&!e.isVillager&&!e.boss&&!e.animal&&!e.especie&&e.k&&e.k.shield;if(!c||Math.random()>.16)return;const t=(c.children&&c.children[0]&&c.children[0].userData.tipo)||['redondo','barril','grande','broquel'][Math.random()*4|0];if(F[t])larga(t,e.zone,e.pos.x+.8,e.pos.z+.8);};}
   /* ---- Derradeira: encostado por dentro na porta da igreja ---- */
   const D=V8.derradeira;if(F.porta&&D&&D.IG&&D.mundo){const g=D.IG,U=g.u-g.hu+1.5,[x,z]=D.mundo(U,g.v+g.porta+1.1),[x1,z1]=D.mundo(U+1,g.v+g.porta+1.1),ry=-Math.atan2(z1-z,x1-x);let m=null,obra=0,ped=0;const la=()=>!E.porta&&!!obra;
@@ -94418,7 +94418,7 @@ funda:{
     if(gi>.02||at||mira>.02){Sx.setFromMatrixPosition(P.armR.matrixWorld);const u=at?1-player.atkT/player.atkDur:0;
       if(at){const a=ss(0,.30,u),b=ss(.34,.95,u);al.copy(Sx).addScaledVector(f,mix(mix(.06,.56,a),.30,b)).addScaledVector(d,mix(mix(.16,.02,a),.10,b));al.y+=mix(mix(.46,.20,a),-.34,b);V8.alcanca(P,0,al,1-ss(.72,1,u)*(1-mira));}
       else{al.copy(Sx).addScaledVector(f,mix(.34,.08,gi)).addScaledVector(d,mix(.06,.15,gi)+.035*Math.cos(ang)*gi);al.addScaledVector(f,.035*Math.sin(ang)*gi);al.y+=mix(-.12,.44,gi);V8.alcanca(P,0,al,Math.max(gi,mira));}}
-    if(fora)H.set(.165,.02,.05).applyMatrix4((P.hips||P.torso).matrixWorld);else{P.J.wristR.updateWorldMatrix(true,false);H.set(0,-.088,.016).applyMatrix4(P.J.wristR.matrixWorld);}
+    if(fora)H.set(.215,.03,.095).applyMatrix4((P.hips||P.torso).matrixWorld);else{P.J.wristR.updateWorldMatrix(true,false);H.set(0,-.088,.016).applyMatrix4(P.J.wristR.matrixWorld);}
     L=mix(L,fora?.24:.60,1-Math.exp(-dt*8));
     if(!on||H0.distanceTo(H)>1.5){p.copy(H);p.y-=L;v.set(0,0,0);on=1;}H0.copy(H);
     /* pêndulo, ou giro quando carrega */

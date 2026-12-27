@@ -1,9 +1,5 @@
+ficha-montaria
 funda
 cabelos
-escudos
 mira
-hud-baixo
-portas
 comeco
-sem-missao
-ficha-montaria

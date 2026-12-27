@@ -39,7 +39,7 @@ funda:{
     if(gi>.02||at||mira>.02){Sx.setFromMatrixPosition(P.armR.matrixWorld);const u=at?1-player.atkT/player.atkDur:0;
       if(at){const a=ss(0,.30,u),b=ss(.34,.95,u);al.copy(Sx).addScaledVector(f,mix(mix(.06,.56,a),.30,b)).addScaledVector(d,mix(mix(.16,.02,a),.10,b));al.y+=mix(mix(.46,.20,a),-.34,b);V8.alcanca(P,0,al,1-ss(.72,1,u)*(1-mira));}
       else{al.copy(Sx).addScaledVector(f,mix(.34,.08,gi)).addScaledVector(d,mix(.06,.15,gi)+.035*Math.cos(ang)*gi);al.addScaledVector(f,.035*Math.sin(ang)*gi);al.y+=mix(-.12,.44,gi);V8.alcanca(P,0,al,Math.max(gi,mira));}}
-    if(fora)H.set(.165,.02,.05).applyMatrix4((P.hips||P.torso).matrixWorld);else{P.J.wristR.updateWorldMatrix(true,false);H.set(0,-.088,.016).applyMatrix4(P.J.wristR.matrixWorld);}
+    if(fora)H.set(.215,.03,.095).applyMatrix4((P.hips||P.torso).matrixWorld);else{P.J.wristR.updateWorldMatrix(true,false);H.set(0,-.088,.016).applyMatrix4(P.J.wristR.matrixWorld);}
     L=mix(L,fora?.24:.60,1-Math.exp(-dt*8));
     if(!on||H0.distanceTo(H)>1.5){p.copy(H);p.y-=L;v.set(0,0,0);on=1;}H0.copy(H);
     /* pêndulo, ou giro quando carrega */
