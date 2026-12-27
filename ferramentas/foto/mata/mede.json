@@ -1,0 +1,33 @@
+{
+"passos": [
+{
+"js": "await vai2(-3060,-2540);setDayHour(11);V8.fotoCam=null;const px=renderer.getPixelRatio();window.__pr=px;const sp=renderer.setPixelRatio.bind(renderer);window.__sp=sp;renderer.setPixelRatio=()=>{};camPitch=-.05;player.yaw=camYaw=2.2;\nwindow.mede=async(nova)=>{V8.mataFunda.troca(nova);let u=-1,ig=0;for(let i=0;i<90;i++){await w2(120);const c=nova?(V8.mataFunda.pronto?1:-i):(V8.ambiente.conta?V8.ambiente.conta.quadros+V8.ambiente.conta.longe/1e6:0);if(nova&&V8.mataFunda.pronto&&i>8)break;ig=c===u?ig+1:0;u=c;if(!nova&&ig>12)break;}await w2(400);\nconst o=[];let a=performance.now();const t0=a;while(performance.now()-t0<2500){await new Promise(r=>requestAnimationFrame(r));const b=performance.now();o.push(b-a);a=b;}o.sort((x,y)=>x-y);return[nova?'NOVA':'HOJE',+(o.reduce((x,y)=>x+y,0)/o.length).toFixed(1),+o[o.length>>1].toFixed(1),+o[o.length*.95|0].toFixed(1),renderer.info.render.triangles,renderer.info.render.calls];};",
+"t": 50,
+"v": "return [__pr,renderer.domElement.width,renderer.domElement.height]"
+},
+{
+"t": 10,
+"v": "return await mede(0)"
+},
+{
+"t": 10,
+"v": "return await mede(1)"
+},
+{
+"t": 10,
+"v": "return await mede(0)"
+},
+{
+"t": 10,
+"v": "return await mede(1)"
+},
+{
+"t": 10,
+"v": "return await mede(0)"
+},
+{
+"t": 10,
+"v": "return await mede(1)"
+}
+]
+}

@@ -27,6 +27,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Teropolitata e Elysum | 1, plantas cotadas, feita em 27/12 ([LEIA](../previas/cidades-novas/LEIA.md)); 2, Teropolitata: arquitetura, paisagem, terreno e colisão, feita em 27/12 ([LEIA](../previas/teropolitata/LEIA.md)); 2, Elysum: arquitetura, terreno e colisão, feita em 27/12 ([LEIA](../previas/elysum/LEIA.md)) | Nas duas: gente, sons, FPS |
 | Morviel | 1, planta cotada, feita em 27/12, em frente própria ([ficha](MORVIEL.md)) | prévia do relevo, porto e vulcão |
 | Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
+| Mata sem Fundo | prévia da floresta antiga e das trilhas feita em 27/12, desligada (`?mata=nova`) ([ficha](MATA-SEM-FUNDO.md)) | sim de Felipe; baixar o custo do quadro; noite, chuva e neve; som |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; onze moradores, som, placas e mapa em 24/12, testados em 25/12 | controle de verdade; FPS com os moradores |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
 | Aurelia | 5, em andamento; no jogo desde 22/12 | bicas da fonte, auditoria visual |
