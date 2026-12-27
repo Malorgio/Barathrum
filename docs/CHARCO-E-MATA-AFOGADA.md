@@ -1,0 +1,53 @@
+# Charco das Vigias e Mata Afogada
+
+Pedido de Felipe (27/12/2026): "seguindo o movimento de revisao dos biomas, vamos trabalhar no charco e pântano. use a mesma regra para paleta de cores vegetação materiais aplicando as regras de exploracao e sobrevivencia de cada bioma".
+
+`?charco=antigo` abre com o terreno de antes nos dois lugares, para comparar.
+
+São dois lugares novos em baixadas que já existiam. Não se mexeu na Mãe do Charco, no Charco dos Vazios, na Estrada de Tábua, nos pousos nem na Lagoa da Revelação.
+
+| | Charco das Vigias | Mata Afogada |
+|---|---|---|
+| Onde | ao sul da estrada do brejo, (-3764, 1312) | na foz do Rio do Degelo, (-2620, 1030) |
+| O que é | aberto e raso: turfa, capim ferrugem, junco, pedras em pé | fechado e fundo: árvore de raiz para fora, barba-de-velho, lentilha, uma nave afundada |
+| Chega-se por | estrada do brejo, ao norte, e Pouso do Barro Alto, a leste | estrada do Barro Alto ao Pouso da Vara, ao sul; estacas desde o charco, a oeste |
+| Caminho seco | Caminho das Vigias; Aterro do nascente, com três pranchas | Caminho dos Fachos, com pranchas sobre o canal |
+| Caminho de quem olha onde pisa | Tufos do poente: um passo largo de touceira em touceira | Raízes do poente |
+| Atalho molhado | quatro, de canela a joelho | três, até o joelho |
+| Fogo | o Fogo dos Turfeiros; o Fogo da Canoa Virada | o Fogo das Raízes; o Fogo da Foz |
+
+## Ler antes de pisar
+
+- **Junco:** água de canela. **Nenúfar:** não dá pé fácil. **Capim ferrugem:** turfa que segura.
+- **Cor da água:** parda e transparente no raso, negra no fundo.
+- **Pedra em pé** (charco): há sempre turfa firme do lado dela. **Estaca com facho** (mata): idem. Com a tocha acesa dá para acender o facho; ele dura nove horas.
+- **Tapete verde** (mata): é lentilha, não é chão. Abre quando alguém passa.
+
+## Sobrevivência
+
+Só o que o jogo já tinha, contando a fundura (`89yh`).
+
+| Água | Passo | Molha até | |
+|---|---|---|---|
+| canela | 80% | 28 | |
+| joelho | 58% | 62 | |
+| cintura | 40% | 100 | gasta o dobro do fôlego |
+
+- Molhado gela mais depressa, como já era. A água daqui é de charco: crua, faz mal uma em cada duas vezes.
+- Ferida aberta por mais de 14 s na água de joelho para cima pode infeccionar.
+- Salsa-d'água, que cura o mal do pântano, nasce na beira; a salsa-do-afogado, que envenena, nasce ao lado.
+
+## Como é feito
+
+| Arquivo | O que tem |
+|---|---|
+| `16zo-alagados-chao.js` | contas do chão: bacias, canais, poços, ilhas, caminhos, pranchas; o que o pé sente |
+| `89xb-alagados-pele.js` | cor do chão de perto e de longe, por máscara |
+| `89yf-alagados-vida.js` | água, plantas em quadras de 12 m |
+| `89yg-alagados-lugares.js` | pedras em pé, pranchas, árvores mortas, os dois fogos do charco, achados |
+| `89yh-alagados-corpo.js` | molhado e ferida; bichos |
+| `89yi-mata-afogada.js` | árvores, nave, fachos, fogos e plantas da mata |
+
+- O Rio do Degelo agora acaba na Mata Afogada. Antes, seguia cavando uns 600 m de terra alta até (-2340, 1510).
+- Mudança pequena em arquivo partilhado: `89x-ilha-chao.js` (camadas a mais na lista de texturas), `84f-costa.js` (malha fina de longe), `89zg-ilha-viva.js` (nomes), `89zs-achados.js` e `89c-flora.js` (entradas novas no fim da lista, para o save antigo valer).
+- Nada foi baixado. Folha e casca são fotos CC0 que o jogo já tinha.
