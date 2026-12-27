@@ -189,6 +189,8 @@
     {const C=THREE.ShaderChunk,k='shadowmap_pars_fragment',i=C[k].indexOf('float getPointShadow('),j=C[k].lastIndexOf('#endif');if(i>0)C[k]=C[k].slice(0,i)+`float getPointShadow(sampler2D m,vec2 ms,float bias,float rad,vec4 sc,float n,float f){vec3 l=sc.xyz;float d2=dot(l,l);if(d2>f*f*.72)return 1.;float d=sqrt(d2),dp=(d-n)/(f-n)+bias;vec3 b=l/d;vec2 tx=vec2(1.)/(ms*vec2(4.,2.)),o=vec2(-1.,1.)*rad*tx.y;
        float s=(texture2DCompare(m,cubeToUV(b+o.xyy,tx.y),dp)+texture2DCompare(m,cubeToUV(b+o.yxx,tx.y),dp)+texture2DCompare(m,cubeToUV(b,tx.y),dp))*.3333;return mix(s,1.,smoothstep(.45,.72,d2/(f*f)));}
 `+C[k].slice(j);}
+    /* tocha apagada ou longe demais sai antes da conta de distância e de queda: de dia as seis vagas custavam 3 a 4 ms por quadro */
+    {const C=THREE.ShaderChunk,k='lights_pars_begin',a='vec3 lVector = pointLight.position - geometryPosition;';V8.luzFora=C[k].includes(a);C[k]=C[k].replace(a,a+'if(pointLight.color.r+pointLight.color.g+pointLight.color.b<=0.||(pointLight.distance>0.&&dot(lVector,lVector)>pointLight.distance*pointLight.distance)){light.direction=vec3(0.,1.,0.);light.color=vec3(0.);light.visible=false;return;}');}
     /* luz que não chega não é calculada: o original faz a conta inteira das seis tochas em todo pixel */
     {const C=THREE.ShaderChunk,k='lights_fragment_begin';C[k]=C[k].replace(/(\n\s*)RE_Direct\( directLight/g,'$1if(directLight.color.r+directLight.color.g+directLight.color.b>.0004)RE_Direct( directLight');V8.luzCurta=(C[k].match(/>.0004\)RE_Direct/g)||[]).length;}
     /* sombra do sol: se os quatro cantos e o meio concordam, não há borda ali e as outras onze leituras são jogadas fora */
