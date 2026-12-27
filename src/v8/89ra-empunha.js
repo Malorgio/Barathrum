@@ -26,12 +26,12 @@
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*d:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*d:0;o[j-1]=(2*u3-3*u2+1)*A[j]+(u3-2*u2+u)*m0+(3*u2-2*u3)*B[j]+(u3-u2)*m1;}return o;},qd=[0,0,0,0,0,0];
   const poe=(k,G,id,at,bl,morto,dt,fase=.5,jeito=0)=>{const M=V8.ARMAS[id];if(!M||!k.J||!G.visible)return;const modo=M[3],fam=M[4],em=k.em||(k.em={});
     const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);G.position.x=(esq?.012:-.012);}
-    k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';
+    k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';if(tiro&&k===P&&V8.miraY){f.y=V8.miraY();f.normalize();}
     const gd=!morto&&!at&&!bl&&k.gs&&k.gs.gu>.35&&k.gs.v<4.4&&!tiro;/* em guarda a arma pesada desce do ombro para as duas mãos; correndo, volta ao ombro */const alto=modo==='alto'&&!at&&!bl&&!morto&&!gd,ap=at||bl&&tiro||k===P&&tiro&&!!V8.aponta;em.arco=esq?1:0;vai(em,'alto',alto?1:0,dt,9);vai(em,'ap',ap&&(tiro||haste)?1:0,dt,at?26:10);vai(em,'duas',(at||bl||gd)&&M[2]&&!morto?1:0,dt,gd?7:16);
     /* descanso */
     if(em.alto>.01){k.armR.quaternion.slerp(q1.setFromEuler(e.set(.10+.35*k.armR.rotation.x*.5,0,.10)),em.alto);k.J.elbowR.quaternion.slerp(q1.setFromEuler(e.set(-1.22,0,0)),em.alto);k.J.wristR.quaternion.slerp(q1.identity(),em.alto);}
     if(em.ap>.01&&modo==='arco'){/* arco: braço esquerdo estica, direito traz a corda ao queixo */
-      const pu=at&&k===P?Math.min(1,(1-player.atkT/player.atkDur)*2.2):.35;S.setFromMatrixPosition(k.armL.matrixWorld);const d=V().set(f.z,0,-f.x);/* direita → +x do corpo */
+      const pu=k===P&&V8.puxada?(player.atkT>0?.08:.30+.70*V8.puxada()):at&&k===P?Math.min(1,(1-player.atkT/player.atkDur)*2.2):.35;S.setFromMatrixPosition(k.armL.matrixWorld);const d=V().set(f.z,0,-f.x);/* direita → +x do corpo */
       alcanca(k,1,V().copy(S).addScaledVector(f,.62).addScaledVector(d,.10).setY(S.y+.02),em.ap);em.mao=V().copy(S).addScaledVector(f,.38-.28*pu).addScaledVector(d,.10).setY(S.y+.03);alcanca(k,0,em.mao,em.ap);}
     else if(em.ap>.01&&modo==='besta'){S.setFromMatrixPosition(k.armR.matrixWorld);const d=V().set(f.z,0,-f.x);alcanca(k,0,V().copy(S).addScaledVector(f,.22).addScaledVector(d,-.06).setY(S.y-.06),em.ap);}
     const pesado=modo!=='mangual'&&!tiro&&!haste&&V8.duasMaos(id);vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
@@ -45,7 +45,7 @@
     if(em.gol>.01)qB.slerp(mira(G,dg,ug,q1),em.gol);
     G.quaternion.copy(qB);G.updateMatrixWorld(true);
     if(em.duas>.01)pega(k,G,id,em.duas,em.gol>.3);
-    const co=G.userData.corda;if(co){if(em.ap>.5&&em.mao&&k===P){F.copy(em.mao);G.worldToLocal(F);co.poe([F.x,F.y,F.z]);co.f.visible=player.arrows>0;co.f.position.copy(F);co.f.rotation.set(0,0,0);}else{co.poe(co.R0);co.f.visible=false;}}};
+    const co=G.userData.corda;if(co){if(em.ap>.5&&em.mao&&k===P){F.copy(em.mao);G.worldToLocal(F);co.poe([F.x,F.y,F.z]);co.f.visible=player.arrows>0&&!(player.atkT>0);co.f.position.copy(F);co.f.rotation.set(0,0,0);}else{co.poe(co.R0);co.f.visible=false;}}};
   /* o golpe do inimigo chega à frente no instante em que o dano dele conta (faltando .34 s) */
   const bate=(o,k)=>{if(!(o.atkT>0))return 1;const M=k.atM||o.atkT,f=1-o.atkT/M,h=Math.max(.2,1-.34/M);return f<h?f/h*.42:.42+(f-h)/(1-h)*.58;};
   const _p=V8.poseAll;

@@ -95,5 +95,5 @@ if(V8.oficina&&V8.junta){
     for(const[n,m]of[['m',madF],['p',panoM],['l',liso],['f',V8.ferroM],['b',brasaM],['s',pedF]])if(k.L[n].length)g.add(V8.junta(k.L[n],m,'derMoveis',n==='m'||n==='p'));g.visible=false;scene.add(g);G.push({g,x:q.cx,z:q.cz});
     /* a luz da casa (88m) desce para a boca do fogo, um passo à frente dele; sem fogo, fica no alto e fraca */if(k.fogo){const[a,b]=k.fogo,s=Math.sign(a),X=a-s*.55,cs=Math.cos(q.ry),sn=Math.sin(q.ry),w=V8.derradeira.local(q.cx+X*cs+b*sn,q.cz-X*sn+b*cs);c.fogo=[w[0],1.25,w[1]];}return{col:k.col,lugar};};
   /* de fora só se vê pela porta: longe, não desenha */
-  let tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tt+=dt;if(tt<.25)return;tt=0;const p=player.pos,v=player.zone==='vila';for(const m of G)m.g.visible=v&&Math.hypot(p.x-m.x,p.z-m.z)<38;brasaM.emissiveIntensity=1.35+.25*Math.sin(performance.now()*.0021);};
+  let tt=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tt+=dt;if(tt<.25)return;tt=0;const p=player.pos,v=player.zone==='vila';const aq=v&&V8.casaCidadeAqui&&V8.casaCidadeAqui();for(const m of G)m.g.visible=!!aq&&aq.cx===m.x&&aq.cz===m.z;/* só a casa em que se está: a porta tem tela de carga */brasaM.emissiveIntensity=1.35+.25*Math.sin(performance.now()*.0021);};
 }
