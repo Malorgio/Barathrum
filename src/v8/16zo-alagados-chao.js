@@ -56,8 +56,9 @@ alagados:{
     let h=mix(fundo,.16+.26*b,manto)+(c-.5)*.10;
     for(const[X,Z,r,f]of P.pocos||[]){const e=hyp(x-X,z-Z);if(e<r*1.4)h=mix(-f,h,ss(r*.45,r*1.2,e+(b-.5)*r*.5));}
     let vao=9;seg(P.mC,x,z,(e,w,f)=>{/* o canal alarga e aperta */const W=w*(.72+.85*noise(x*.024+w,z*.024+8)),q=e+(b-.5)*2.4;vao=Math.min(vao,e/w);if(q<W*1.25)h=Math.min(h,mix(-f,h,ss(W*.30,W*1.2,q)));});
-    for(const[X,Z,r,t]of P.ilha){const e=hyp(x-X,z-Z);if(e<r*1.5){const q=e/r+(b-.5)*.36;h=Math.max(h,mix(h,t*(.78+.22*b),ss(1.12,.58,q)));}}
+    /* o atalho vem antes da ilha: a ilha é onde ele descansa */
     seg(P.mR,x,z,(e,w,f)=>{if(e<w*2)h=mix(clamp(h,-f-.06*b,-f*.6),h,ss(w*.7,w*2,e));});
+    for(const[X,Z,r,t]of P.ilha){const e=hyp(x-X,z-Z);if(e<r*1.5){const q=e/r+(b-.5)*.36;h=Math.max(h,mix(h,t*(.78+.22*b),ss(1.12,.58,q)));}}
     o_[1]=99;o_[2]=-1;seg(P.mS,x,z,(e,k,t,s)=>{if(e<o_[1]){o_[1]=e;o_[2]=k;o_[3]=s;}});
     const e=o_[1];if(o_[2]===0&&e<7){/* turfa pisada: uma lombada de dois passos, que se rompe onde o canal passa por baixo da prancha */const y=.30+.08*b;h=mix(Math.max(y,Math.min(h,y+.25)),h,Math.max(ss(1.25,4.6,e+(b-.5)*1.2),ss(1.0,.72,vao)));}
     else if(o_[2]===1&&e<4){/* touceira sim, água não: um passo largo entre uma e outra */const q=Math.abs((o_[3]/2.35)%1-.5)*2;h=Math.max(h,mix(-.24,.26,ss(.62,.22,hyp(q,e/1.25))));if(e<2.2)h=Math.max(h,-.30);}
@@ -85,7 +86,7 @@ alagados:{
   groundH=(x,z)=>{if(calado.v)return natural(x,z);const q=ver(x,z);return q?chao(q[0],x,z,q[1]):natural(x,z);};
   /* ---- pranchas: onde o caminho de turfa cruza água, alguém deitou tábua. Cada vão vira uma ponte [de, até, meia largura, cota] ---- */
   for(const P of LUG)for(const t of P.seco){const C=t.C;let a=-1;const molhado=i=>{const[x,z]=C[i];let m=99;seg(P.mC,x,z,(e,w)=>{m=Math.min(m,e-w*.98);});return P.beira(x,z)<2&&m<0;};
-    for(let i=0;i<C.length;i++){const w=molhado(i);if(w&&a<0)a=i;if(!w&&a>=0||w&&i===C.length-1){const p=C[Math.max(0,a-1)],q=C[Math.min(C.length-1,i)];A.pranchas.push({P,ax:p[0],az:p[1],bx:q[0],bz:q[1],l:hyp(q[0]-p[0],q[1]-p[1]),w:.62,y:P.L+.40});a=-1;}}}
+    for(let i=0;i<C.length;i++){const w=molhado(i);if(w&&a<0)a=i;if(!w&&a>=0||w&&i===C.length-1){const p=C[Math.max(0,a-1)],q=C[Math.min(C.length-1,i)];A.pranchas.push({P,ax:p[0],az:p[1],bx:q[0],bz:q[1],l:hyp(q[0]-p[0],q[1]-p[1]),w:.62,y:P.L+.40});/* em cima da tábua o caminho é reto como ela */{const i0=Math.max(0,a-1),i1=Math.min(C.length-1,i),p0=[...p],q0=[...q];for(let k=i0+1;k<i1;k++){const u=(k-i0)/(i1-i0);C[k][0]=p0[0]+(q0[0]-p0[0])*u;C[k][1]=p0[1]+(q0[1]-p0[1])*u;}}a=-1;}}}
   const naP=(x,z)=>{for(const p of A.pranchas){const ux=(p.bx-p.ax)/p.l,uz=(p.bz-p.az)/p.l,dx=x-p.ax,dz=z-p.az,s=dx*ux+dz*uz,l=dx*uz-dz*ux;if(s>-.7&&s<p.l+.7&&Math.abs(l)<p.w)return p;}return null;};A.naPrancha=naP;
   const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(calado.v||!lug(x,z))return h;const p=naP(x,z);return p?Math.max(h,p.y):h;};
   /* ---- o que o pé sente: a cor avisa antes ---- */

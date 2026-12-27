@@ -11,7 +11,7 @@ if(V8.alagado&&V8.chaoU){
       tx.image.data.set(D,P.camada*T*T*4);if(tx.addLayerUpdate)tx.addLayerUpdate(P.camada);tx.needsUpdate=true;P.pele=true;};}
   const{LUG}=A,cod=`{vec4 q=vec4(0.);float LV=0.,mt=0.;${LUG.map((P,i)=>`{vec2 u=(w-vec2(${P.box[0]}.,${P.box[1]}.))/vec2(${P.box[2]-P.box[0]}.,${P.box[3]-P.box[1]}.);if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){q=textureLod(ar,vec3(u,${23+i}.),0.);LV=${P.L.toFixed(2)};mt=${P.mata?'1.':'0.'};}}`).join('')}
       if(q.r>.004){/* w vem torcido para a foto; a máscara é macia o bastante para isso */
-        float k=smoothstep(.02,.75,q.r+(n2-.5)*.30),h=mix(p.y-LV,q.b*2.55-1.6,smoothstep(60.,130.,d))+(n2-.5)*.05,ba=smoothstep(.03,.10,sl);
+        float k=smoothstep(.02,.75,q.r+(n2-.5)*.30),hm=q.b*2.55-1.6,h=mix(p.y-LV,hm,max(smoothstep(60.,130.,d),smoothstep(.18,.45,abs(p.y-LV-hm))))+(n2-.5)*.05,ba=smoothstep(.03,.10,sl);
         vec3 fo=ilP(3,w,1./2.9,gx,gy,n1),fg=ilP(7,w,1./3.3,gx,gy,n2);fo=mix(fo,vec3(.8),lj);fg=mix(fg,vec3(.8),lj);
         /* palha e capim velho deitado, com ferrugem em mancha */
         vec3 pa=fo*mix(mix(vec3(.128,.104,.064),vec3(.150,.094,.050),smoothstep(.42,.66,n3*.5+n2*.5)),vec3(.074,.066,.040),mt);
