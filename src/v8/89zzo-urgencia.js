@@ -3,9 +3,9 @@
    Sangue, veneno, frio grave e doença passam na frente da porta e da conversa; o resto espera a vez.
    Em luta e em conversa, nada disso aparece: ali se usa o cinto. */
 urgencia:{
-  const IT=V8.ITENS,O=V8.oficio,A=V8.apuro;if(!O||!V8.espera||!V8.agua){console.warn('urgência sem base');break urgencia;}
+  const IT=V8.ITENS,O=V8.oficio,A=V8.apuro;if(!O||!V8.recarga||!V8.agua){console.warn('urgência sem base');break urgencia;}
   const hyp=Math.hypot,conta=k=>V8.conta(k),tem=k=>conta(k)>0,nome=k=>V8.nomeDe(k).split(',')[0],mi=s=>s.charAt(0).toLowerCase()+s.slice(1);
-  const usa=k=>()=>V8.slotCinto(k).usa(),livre=k=>{const g=V8.espera.grupo(k);return tem(k)&&!(g&&V8.espera.falta(g)>.05);},fogo=()=>player.zone==='vila'&&!!V8.pertoFogo(),fresco=k=>!IT[k][5]||V8.soma(k,'fresco')+V8.soma(k,'passado')>0;
+  const usa=k=>()=>V8.slotCinto(k).usa(),livre=k=>{const g=V8.recarga.grupo(k);return tem(k)&&!(g&&V8.recarga.falta(g)>.05);},fogo=()=>player.zone==='vila'&&!!V8.pertoFogo(),fresco=k=>!IT[k][5]||V8.soma(k,'fresco')+V8.soma(k,'passado')>0;
   const DOE={febre:['k:prep_infCova','prep_infCova'],infeccao:['k:prep_panoVerde','prep_panoVerde'],pantano:['k:prep_caldoSalsa','prep_caldoSalsa'],tosse:['k:prep_chaCedo','prep_chaCedo']};O.DOE=DOE;
   const rec=id=>RECIPES.find(r=>r.id===id||r.of==='k:'+id),prepara=(id,u,L)=>{const r=rec(id);if(r&&canCook(r))L.push({u,txt:'Preparar '+mi(r.name),fn:()=>V8.faz('preparando',4,()=>cook(r))});};
   /* ---- luta: dez segundos sem ninguém atrás e sem dano ---- */

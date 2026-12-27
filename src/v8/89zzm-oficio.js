@@ -60,7 +60,7 @@ oficio:{
   /* ================= VENENO TEM TIPO ================= quem morde, quem corta e quem já morreu */
   const FONTE=[['fera',/javali|urso|lobo|matilha|pestilent|c[ãa]o\b|m[ãa]e do charco|cria do|afogado/i],['lamina',/assassin|emboscad|mercen[aá]ri|bandid|ladr|batedor|contraband/i],['cova',/esquelet|enforcad|morto|vazio|cripta|sacrist/i]],
     DIZ={fera:'A mordida lateja. Tem veneno de fera.',lamina:'A lâmina vinha untada. O braço formiga.',cova:'Unha de morto. O frio sobe pela ferida.'};O.NOMEV={comum:'veneno',lamina:'veneno de lâmina',cova:'veneno de cova',fera:'veneno de fera'};O.CERTO={comum:'k:con_antidoto',lamina:'k:st_antLamina',cova:'k:st_antCova',fera:'k:st_antFera'};
-  {const o=damagePlayer;damagePlayer=function(d,q={}){const h=player.hp,r=o.apply(this,arguments);if(h-player.hp>=2&&!player.dead&&q&&q.attackerName){O.golpe=performance.now();const f=!(A.E.ven>0)&&FONTE.find(f=>f[1].test(q.attackerName));if(f&&R()<.10)setTimeout(()=>{if(!player.dead)A.pega(28,DIZ[f[0]],f[0]);},500);}else if(h-player.hp>=2)O.golpe=performance.now();return r;};}
+  {const o=damagePlayer;damagePlayer=function(d,q={}){const h=player.hp,r=o.apply(this,arguments);if(h-player.hp>0)O.golpe=performance.now();if(h-player.hp>=2&&!player.dead&&q&&q.attackerName){O.golpe=performance.now();const f=!(A.E.ven>0)&&FONTE.find(f=>f[1].test(q.attackerName));if(f&&R()<.10)setTimeout(()=>{if(!player.dead)A.pega(28,DIZ[f[0]],f[0]);},500);}else if(h-player.hp>=2)O.golpe=performance.now();return r;};}
 
   /* ================= IMUNDO ================= de 0 a 100; passa de 60 (mais com Carisma) e o povo nota */
   O.limite=a=>60+Math.min(25,.5*V8.prog.ef((a||player.at).car));O.imundo=()=>O.suj>=O.limite();

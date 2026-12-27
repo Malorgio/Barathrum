@@ -71695,7 +71695,7 @@ const V8dom=[];
 
   /* ================= USAR, VESTIR, LARGAR ================= */
   const veste=V8.vestePeca=id=>{let s=PE[id][1];if(V8.fundo&&V8.fundo.has(s))return flashPrompt('Vai por baixo, sem ocupar encaixe.');if(s==='anel'){const N=['anel1','anel2','anel3','anel4'];s=N.find(q=>V8.eq[q]===id)||N.find(q=>!V8.eq[q])||(V8.eq[V8.anelAlvo]?V8.anelAlvo:'anel1');}if(V8.eq[s]===id){delete V8.eq[s];}else{if(cobre(s))return flashPrompt('Não cabe por cima de '+ARMORS[player.armor].name+'.');V8.eq[s]=id;}reveste();V8.som('metal',player.pos.x,player.pos.z,{v:PE[id][4]>.03?.25:.06});};
-  const usa=it=>{if(V8.espera&&!V8.espera.pode(it.k))return;const[a,b]=it.k.split(':');if(a==='w')equipWeapon(b);else if(a==='a')equipArmor(b);else if(a==='p')veste(b);else if(V8.usoExtra&&V8.usoExtra(it.k)){toggleEquip(false);V8.usoExtra(it.k)[1](it);return;}else if(EF[it.k]){toggleEquip(false);come(it.k,it.est);return;}else if(it.k==='c:water'){toggleEquip(false);V8.faz('bebendo',1.3,()=>consume('water'));return;}else if(it.k==='c:bandage'||it.k==='c:herb'||it.k==='g:ervaMercado'){if(it.k==='g:ervaMercado'){player.goods.ervaMercado--;player.herb++;}toggleEquip(false);tryHeal();return;}else if(it.k==='k:remedio'){toggleEquip(false);V8.faz('tomando remédio',1.8,()=>useRemedio());return;}else if(it.k==='k:armadilha'){toggleEquip(false);placeTrap();return;}renderEquip();};
+  const usa=it=>{if(V8.recarga&&!V8.recarga.pode(it.k))return;const[a,b]=it.k.split(':');if(a==='w')equipWeapon(b);else if(a==='a')equipArmor(b);else if(a==='p')veste(b);else if(V8.usoExtra&&V8.usoExtra(it.k)){toggleEquip(false);V8.usoExtra(it.k)[1](it);return;}else if(EF[it.k]){toggleEquip(false);come(it.k,it.est);return;}else if(it.k==='c:water'){toggleEquip(false);V8.faz('bebendo',1.3,()=>consume('water'));return;}else if(it.k==='c:bandage'||it.k==='c:herb'||it.k==='g:ervaMercado'){if(it.k==='g:ervaMercado'){player.goods.ervaMercado--;player.herb++;}toggleEquip(false);tryHeal();return;}else if(it.k==='k:remedio'){toggleEquip(false);V8.faz('tomando remédio',1.8,()=>useRemedio());return;}else if(it.k==='k:armadilha'){toggleEquip(false);placeTrap();return;}renderEquip();};
   const tira=V8.tiraItem=(it,n)=>{const[a,b]=it.k.split(':');if(a==='w'){if(ownedWeapons.size<2){flashPrompt('É a última. Sem ela você é só carne.');return false;}ownedWeapons.delete(b);if(V8.eq.reserva===b)delete V8.eq.reserva;if(player.weapon===b)equipWeapon([...ownedWeapons][0]);}else if(a==='a'){if(b==='trapos'){flashPrompt('Esses trapos são tudo o que é seu.');return false;}ownedArmors.delete(b);if(player.armor===b)equipArmor([...ownedArmors][0]||'trapos');}else if(a==='p'){const s=PE[b][1];if(V8.eq[s]===b)delete V8.eq[s];V8.posse=V8.posse.filter(x=>x!==b);reveste();}else{acerta();pref=[it.k,it.est];poe(it.k,conta(it.k)-n);acerta();pref=null;}delete invPos[it.key];return true;};
   V8.dar=(k,n=1,dia,dur)=>{const[a,b]=k.split(':');if(a==='w'){if(!WEAPONS[b])return;ownedWeapons.add(b);durability[b]=dur!==undefined?dur*weaponMaxDur(b):weaponMaxDur(b);}else if(a==='a'){if(!ARMORS[b])return;ownedArmors.add(b);armorDur[b]=dur!==undefined?dur*armorMaxDur(b):armorMaxDur(b);}else if(a==='p'){if(PE[b]&&!V8.posse.includes(b))V8.posse.push(b);}else if(IT[k]){acerta();poe(k,conta(k)+n);if(IT[k][5]&&dia!==undefined){V8.levas[k].push([n,dia]);}acerta();}};
 
@@ -71768,7 +71768,7 @@ const V8dom=[];
   const _cw=cycleWeapon;cycleWeapon=function(){const r=V8.eq.reserva;if(r&&ownedWeapons.has(r)&&r!==player.weapon){V8.eq.reserva=player.weapon;equipWeapon(r);}else _cw();};
 
   /* ================= CINTO ================= */
-  const acaoBruta=k=>EF[k]?()=>{acerta();come(k);}:k==='c:water'?()=>V8.faz('bebendo',1.3,()=>consume('water')):k==='k:remedio'?()=>V8.faz('tomando remédio',1.8,()=>useRemedio()):()=>{const u=/^k:(con|prep|st)_/.test(k)&&V8.usoExtra&&V8.usoExtra(k);u?u[1]({k,est:'',n:1}):tryHeal();},acaoDe=k=>{const f=acaoBruta(k);return()=>{if(V8.espera&&!V8.espera.pode(k))return;f();};};
+  const acaoBruta=k=>EF[k]?()=>{acerta();come(k);}:k==='c:water'?()=>V8.faz('bebendo',1.3,()=>consume('water')):k==='k:remedio'?()=>V8.faz('tomando remédio',1.8,()=>useRemedio()):()=>{const u=/^k:(con|prep|st)_/.test(k)&&V8.usoExtra&&V8.usoExtra(k);u?u[1]({k,est:'',n:1}):tryHeal();},acaoDe=k=>{const f=acaoBruta(k);return()=>{if(V8.recarga&&!V8.recarga.pode(k))return;f();};};
   const TO='w:tochaArma',slotC=k=>k===TO?{k,n:()=>Math.ceil((player.torch||0)/24),nome:'Tocha',usa:()=>V8.usaTocha()}:({k,n:()=>k==='c:bandage'?player.bandage+player.herb:k?conta(k):0,nome:()=>k?IT[k][1]:'nada',usa:k?acaoDe(k):()=>{}});const poeCinto=(i,k)=>{V8.cinto.forEach((q,j)=>{if(q.k===k&&j!==i)V8.cinto[j]=slotC(null);});V8.cinto[i]=slotC(k);};
   /* quatro lugares, teclas 1 a 4 (Felipe, 26/12). O que não vai no cinto continua na bolsa */V8.cinto.splice(0,9,...['c:food','c:water',null,null].map(slotC)/* luz e cura têm losango próprio (89zzc) */);V8.poeCinto=poeCinto;V8.slotCinto=slotC;V8.podeCinto=k=>k===TO||!!EF[k]||/^k:(con|prep|st)_/.test(k)&&!!(V8.usoExtra&&V8.usoExtra(k))||/^c:|remedio/.test(k);V8.usaItem=it=>usa(it);
 
@@ -95046,10 +95046,10 @@ progressao:{
   const linha=(ic,n,o,r,c)=>'<div class="it '+c+'">'+(ic?'<span class="q">'+ic+'</span>':'')+'<b>'+esc(n)+'</b><small>'+o+'</small>'+r+'</div>';
   const vai=(a,b,u='')=>'<span class="r">'+a+u+(b!==a?'<em>▸ '+b+u+'</em>':'')+'</span>';
   const cresce=(k,a)=>{const b=mais(a,k),L=[],mao=[player.weapon,V8.maoE];
-    if(k==='vig')L.push(linha('','Vida','o quanto você aguenta',vai(G.vida(a),G.vida(b)),'sq'),...(V8.espera?V8.espera.ficha('vig',a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')):[]));
+    if(k==='vig')L.push(linha('','Vida','o quanto você aguenta',vai(G.vida(a),G.vida(b)),'sq'),...(V8.recarga?V8.recarga.ficha('vig',a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')):[]));
     if(k==='fol')L.push(linha('','Fôlego','golpes e esquivas seguidas',vai(G.folego(a),G.folego(b)),'sq'),linha('','Peso que veste','armadura, armas e escudo',vai(N1(G.veste(a)),N1(G.veste(b)),' kg'),'sq'));
     if(k==='int')L.push(linha('','Conserto','desconto ao reparar',vai(N1(.7*ef(a.int)),N1(.7*ef(b.int)),'%'),'sq'),linha('','Curativo','vida a mais em cada um',vai(N1(.4*ef(a.int)),N1(.4*ef(b.int)),'%'),'sq'));
-    if(V8.espera&&(k==='int'||k==='agi'))L.push(...V8.espera.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
+    if(V8.recarga&&(k==='int'||k==='agi'))L.push(...V8.recarga.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
     if(k==='car')L.push(linha('','Preços','desconto na conversa de balcão',vai(N1(clampV((ef(a.car)-10)*.48,-15,45)),N1(clampV((ef(b.car)-10)*.48,-15,45)),'%'),'sq'));
     if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.3*ef(a.sor)),N1(3+.3*ef(b.sor)),'%'),'sq'));
     const W=[...ownedWeapons].filter(w=>WEAPONS[w]&&(G.regra(w).p===k||G.regra(w).g[k])).sort((x,y)=>mao.includes(y)-mao.includes(x)||(G.falta(x,a)>0)-(G.falta(y,a)>0)||G.dano(y,a)-G.dano(x,a));
@@ -96220,7 +96220,7 @@ oficio:{
   /* ================= VENENO TEM TIPO ================= quem morde, quem corta e quem já morreu */
   const FONTE=[['fera',/javali|urso|lobo|matilha|pestilent|c[ãa]o\b|m[ãa]e do charco|cria do|afogado/i],['lamina',/assassin|emboscad|mercen[aá]ri|bandid|ladr|batedor|contraband/i],['cova',/esquelet|enforcad|morto|vazio|cripta|sacrist/i]],
     DIZ={fera:'A mordida lateja. Tem veneno de fera.',lamina:'A lâmina vinha untada. O braço formiga.',cova:'Unha de morto. O frio sobe pela ferida.'};O.NOMEV={comum:'veneno',lamina:'veneno de lâmina',cova:'veneno de cova',fera:'veneno de fera'};O.CERTO={comum:'k:con_antidoto',lamina:'k:st_antLamina',cova:'k:st_antCova',fera:'k:st_antFera'};
-  {const o=damagePlayer;damagePlayer=function(d,q={}){const h=player.hp,r=o.apply(this,arguments);if(h-player.hp>=2&&!player.dead&&q&&q.attackerName){O.golpe=performance.now();const f=!(A.E.ven>0)&&FONTE.find(f=>f[1].test(q.attackerName));if(f&&R()<.10)setTimeout(()=>{if(!player.dead)A.pega(28,DIZ[f[0]],f[0]);},500);}else if(h-player.hp>=2)O.golpe=performance.now();return r;};}
+  {const o=damagePlayer;damagePlayer=function(d,q={}){const h=player.hp,r=o.apply(this,arguments);if(h-player.hp>0)O.golpe=performance.now();if(h-player.hp>=2&&!player.dead&&q&&q.attackerName){O.golpe=performance.now();const f=!(A.E.ven>0)&&FONTE.find(f=>f[1].test(q.attackerName));if(f&&R()<.10)setTimeout(()=>{if(!player.dead)A.pega(28,DIZ[f[0]],f[0]);},500);}else if(h-player.hp>=2)O.golpe=performance.now();return r;};}
 
   /* ================= IMUNDO ================= de 0 a 100; passa de 60 (mais com Carisma) e o povo nota */
   O.limite=a=>60+Math.min(25,.5*V8.prog.ef((a||player.at).car));O.imundo=()=>O.suj>=O.limite();
@@ -96318,8 +96318,8 @@ espera:{
   const ficha=(k,a,b)=>k==='vig'?[['Duração do tônico','a mais, em cada um',pc(V8.tonico.dura(a)-1),pc(V8.tonico.dura(b)-1),'%'],['Força do tônico','a mais, em cada um',n1((V8.tonico.forca(a)-1)*100),n1((V8.tonico.forca(b)-1)*100),'%']]:
     k==='int'?[['Espera do curativo','entre um e outro',n1(tempo('curativo',a)),n1(tempo('curativo',b)),' s'],['Espera do tônico','e do elixir',n1(tempo('tonico',a)),n1(tempo('tonico',b)),' s']]:
     [['Mãos ligeiras','tempo a menos ao colher e curar',n1((1-mao(a))*100),n1((1-mao(b))*100),'%'],['Espera da comida','entre uma e outra',n1(tempo('comida',a)),n1(tempo('comida',b)),' s']];
-  V8.espera={GR,grupo,ganho,tempo,mao,falta,pode,comeca,ficha,F,limpa:()=>{for(const g in F)delete F[g];pend=null;}};
-  {const a=V8.applyExtra;V8.applyExtra=v=>{a(v);V8.espera.limpa();};}
+  V8.recarga={GR,grupo,ganho,tempo,mao,falta,pode,comeca,ficha,F,limpa:()=>{for(const g in F)delete F[g];pend=null;}};
+  {const a=V8.applyExtra;V8.applyExtra=v=>{a(v);V8.recarga.limpa();};}
 }
 </script>
 <script type="text/plain" data-p="89zzo-urgencia">/* ---------- V8.89zzo — A TECLA E SABE O QUE É URGENTE (docs/STATUS-E-CINTO.md) ----------
@@ -96327,9 +96327,9 @@ espera:{
    Sangue, veneno, frio grave e doença passam na frente da porta e da conversa; o resto espera a vez.
    Em luta e em conversa, nada disso aparece: ali se usa o cinto. */
 urgencia:{
-  const IT=V8.ITENS,O=V8.oficio,A=V8.apuro;if(!O||!V8.espera||!V8.agua){console.warn('urgência sem base');break urgencia;}
+  const IT=V8.ITENS,O=V8.oficio,A=V8.apuro;if(!O||!V8.recarga||!V8.agua){console.warn('urgência sem base');break urgencia;}
   const hyp=Math.hypot,conta=k=>V8.conta(k),tem=k=>conta(k)>0,nome=k=>V8.nomeDe(k).split(',')[0],mi=s=>s.charAt(0).toLowerCase()+s.slice(1);
-  const usa=k=>()=>V8.slotCinto(k).usa(),livre=k=>{const g=V8.espera.grupo(k);return tem(k)&&!(g&&V8.espera.falta(g)>.05);},fogo=()=>player.zone==='vila'&&!!V8.pertoFogo(),fresco=k=>!IT[k][5]||V8.soma(k,'fresco')+V8.soma(k,'passado')>0;
+  const usa=k=>()=>V8.slotCinto(k).usa(),livre=k=>{const g=V8.recarga.grupo(k);return tem(k)&&!(g&&V8.recarga.falta(g)>.05);},fogo=()=>player.zone==='vila'&&!!V8.pertoFogo(),fresco=k=>!IT[k][5]||V8.soma(k,'fresco')+V8.soma(k,'passado')>0;
   const DOE={febre:['k:prep_infCova','prep_infCova'],infeccao:['k:prep_panoVerde','prep_panoVerde'],pantano:['k:prep_caldoSalsa','prep_caldoSalsa'],tosse:['k:prep_chaCedo','prep_chaCedo']};O.DOE=DOE;
   const rec=id=>RECIPES.find(r=>r.id===id||r.of==='k:'+id),prepara=(id,u,L)=>{const r=rec(id);if(r&&canCook(r))L.push({u,txt:'Preparar '+mi(r.name),fn:()=>V8.faz('preparando',4,()=>cook(r))});};
   /* ---- luta: dez segundos sem ninguém atrás e sem dano ---- */
@@ -96380,7 +96380,7 @@ urgencia:{
 }
 </script>
 <script type="text/plain" data-p="89zzp-tabela">/* ---------- V8.89zzp — A TABELA DE TODOS OS ITENS, CONFERIDA NO PRÓPRIO JOGO ----------
-   Lê as listas vivas (loja, saque, colheita, caça, receita), não uma cópia. V8.mesa() devolve {L, buracos}; no console: "tabela". */
+   Lê as listas vivas (loja, saque, colheita, caça, receita), não uma cópia. V8.tabelaItens() devolve {L, buracos}; no console: "tabela". */
 tabela:{
   const IT=V8.ITENS,PE=V8.PECAS,O=V8.oficio,LO=V8.LOJAS;if(!O||!IT){console.warn('tabela sem ofício');break tabela;}
   const K=k=>k.split(':')[1],MAT={'k:uni_chave':'Não abre nada. Guarda-se, ou vende-se por um Lume.','g:minerio':'Reforça arma na forja.','g:lenha':'Alimenta fogo, assa carne, arma acampamento.','g:sal':'Salga carne e cura a pálida.','g:pele':'O curtidor paga bem.','g:peleRuim':'Vira remendo.','g:couroUrso':'O curtidor paga caro.','g:presa':'O curtidor compra.','g:gordura':'Tocha, sabão, vela e carga da lamparina.','g:osso':'Vira cola.','g:pena':'Empena flechas.','g:tendaoLongo':'Vira fio de sutura.','g:residuo':'O Comerciante da Névoa compra.','g:sinoPartido':'Vende-se a quem coleciona silêncio.','g:gema':'Vende-se.','g:peixeRaro':'Vende-se a quem não estranha.',
@@ -96393,13 +96393,13 @@ tabela:{
     if(a==='p'&&V8.pecasFerro.includes(b))L.push('forja da semana');if(k[0]==='g'&&V8.flora.SP.some(s=>s[0]===b))L.push('colheita');if(/^k:sec_/.test(k))L.push('secar na fogueira');
     for(const r of RECIPES)if('k:'+r.id===k||r.of===k){L.push('receita');break;}if(['pele','presa','osso','gordura','pena','couroUrso','tendaoLongo','peleRuim'].includes(b)||k==='k:carne')L.push('caça');if(UN[k])L.push(UN[k]);if(/^k:vida_/.test(k))L.push('covas e baús das vidas');
     if(V8.achados){const P=V8.achados.potes();for(const r in P)if(P[r].includes(k)){L.push('achado: covas, urnas e baús');break;}}return L;};
-  V8.mesa=()=>{const L=[],B=[],ic={};for(const k of V8.catalogo.lista()){const o={k,nome:V8.nomeDe(k),faz:faz(k),rar:V8.raridadeItem(k),preco:Math.round(V8.valor(k)),onde:onde(k),icone:V8.iconeDe(k)?'pintado':'retrato'};L.push(o);const u=V8.iconeDe(k);if(u){if(ic[u])B.push(k+': ícone igual ao de '+ic[u]);ic[u]=k;}
+  V8.tabelaItens=()=>{const L=[],B=[],ic={};for(const k of V8.catalogo.lista()){const o={k,nome:V8.nomeDe(k),faz:faz(k),rar:V8.raridadeItem(k),preco:Math.round(V8.valor(k)),onde:onde(k),icone:V8.iconeDe(k)?'pintado':'retrato'};L.push(o);const u=V8.iconeDe(k);if(u){if(ic[u])B.push(k+': ícone igual ao de '+ic[u]);ic[u]=k;}
       if(!o.faz)B.push(k+': sem função');if(!o.rar)B.push(k+': sem raridade');if(!(o.preco>0))B.push(k+': sem preço');if(!o.onde.length)B.push(k+': sem lugar');if(!u&&!(V8.estudio&&V8.estudio.FAB[k])&&!(V8.MO&&V8.MO[k])&&!/^[wap]:/.test(k))B.push(k+': sem ícone nem retrato');}
     /* todo mal tem uma cura que se compra em Aldermere ou se faz cedo */
     const CURA={sangrando:['c:bandage','k:st_retalho'],veneno:['k:con_antidoto','k:prep_chaAmarga'],'veneno de lâmina':['k:st_antLamina'],'veneno de cova':['k:st_antCova'],'veneno de fera':['k:st_antFera'],frio:['k:st_tonFrio'],febre:['k:prep_infCova'],infecção:['k:prep_panoVerde'],pântano:['k:prep_caldoSalsa'],tosse:['k:prep_chaCedo'],imundo:['k:st_sabao'],sede:['c:water'],fome:['c:food'],'osso quebrado':['k:con_tala'],'arma gasta':['k:con_amolar','k:st_martelo'],'armadura gasta':['k:con_remendo','k:st_martelo'],escuro:['k:con_tochaPinho','k:con_velaSebo']},CEDO=['feirante','padeiro','cirurgiao','taverneiro','curtidor','receptador'],S=[];
     for(const m in CURA){const q=CURA[m].filter(k=>O.FER.includes(k)||CEDO.some(i=>LO[i][3].some(e=>(Array.isArray(e)?e[0]:e)===k)));S.push([m,q.map(V8.nomeDe)]);if(!q.length)B.push(m+': sem cura à venda na primeira cidade');}for(const d in DISEASES)if(!O.DOE[d])B.push('doença sem cura: '+d);
     return{L,buracos:B,curas:S};};
-  if(V8.console&&V8.console.C){const D=V8.console.diz;V8.console.C.tabela={g:'Itens',d:'confere todo item: função, ícone, raridade, preço, lugar; e toda cura',u:'tabela [item]',f:a=>{const m=V8.mesa(),q=a.join(' ').toLowerCase();if(q)for(const o of m.L.filter(o=>(o.k+o.nome).toLowerCase().includes(q)).slice(0,12))D(o.nome+' ['+o.k+'] '+o.rar+', '+o.preco+' Lume. '+o.faz+' '+o.onde.slice(0,4).join('; '));else for(const b of m.buracos)D(b,'e');D(m.L.length+' itens, '+m.buracos.length+' buracos.');}};
+  if(V8.console&&V8.console.C){const D=V8.console.diz;V8.console.C.tabela={g:'Itens',d:'confere todo item: função, ícone, raridade, preço, lugar; e toda cura',u:'tabela [item]',f:a=>{const m=V8.tabelaItens(),q=a.join(' ').toLowerCase();if(q)for(const o of m.L.filter(o=>(o.k+o.nome).toLowerCase().includes(q)).slice(0,12))D(o.nome+' ['+o.k+'] '+o.rar+', '+o.preco+' Lume. '+o.faz+' '+o.onde.slice(0,4).join('; '));else for(const b of m.buracos)D(b,'e');D(m.L.length+' itens, '+m.buracos.length+' buracos.');}};
     V8.console.C.veneno={g:'Personagem',d:'envenena você, para testar o antídoto',u:'veneno [comum | lamina | cova | fera]',f:a=>{const t=/^(lamina|cova|fera)$/.test(a[0])?a[0]:'comum';V8.apuro.pega(40,'',t);D('Envenenado: '+O.NOMEV[t]);},op:()=>['comum','lamina','cova','fera']};V8.console.C.sujar={g:'Personagem',d:'deixa você imundo',u:'sujar',f:()=>{O.suj=100;D('Imundo.');}};}
 }
 </script>
