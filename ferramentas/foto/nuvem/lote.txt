@@ -1,3 +1,1 @@
-morviel-fotos
-morviel-colisao
-morviel-sem
+mapa
