@@ -32,7 +32,8 @@
       p.x+=(q-.5)*.95*p.y;float w=mix(.60,.05,pow(p.y,.75))*(.70+.6*q);
       b=smoothstep(w,w*.22,abs(p.x))*smoothstep(0.,.08,p.y);b*=smoothstep(.0,.30,1.02-p.y*(.62+.62*q)-(1.-k.y)*.35);
       b*=mix(1.,smoothstep(.30,.56,q),smoothstep(.35,.95,p.y));
-      c=mix(vec3(.80,.10,.01),vec3(1.,.50,.11),smoothstep(.12,.62,b));c=mix(c,vec3(1.,.78,.36),smoothstep(.70,1.,b)*smoothstep(.62,.08,p.y));}
+      c=mix(vec3(.80,.10,.01),vec3(1.,.50,.11),smoothstep(.12,.62,b));c=mix(c,vec3(1.,.78,.36),smoothstep(.70,1.,b)*smoothstep(.62,.08,p.y));
+      /* o fogo azul das ruínas: corpo de anil, língua de aço e o branco frio só no pé */if(k.z>2.5){c=mix(vec3(.010,.050,.52),vec3(.07,.30,1.05),smoothstep(.12,.66,b));c=mix(c,vec3(.52,.82,1.10),smoothstep(.72,1.,b)*smoothstep(.55,.06,p.y));}}
      float f=exp(-dens*dens*dz*dz);gl_FragColor=vec4(c*b*gan,b*.80)*f;
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
@@ -40,21 +41,21 @@
   const lote=new THREE.Mesh(G,FM);lote.frustumCulled=false;lote.renderOrder=6;lote.userData.keep=true;scene.add(lote);
 
   /* ================= FUMAÇA E FAÍSCA ================= */
-  const NS=8,NF=20,NK=26,N=NS*(NF+NK),pa=new Float32Array(N*3),S=Array.from({length:NS},()=>new THREE.Vector4(0,-900,0,0)),K=Array.from({length:NS},()=>new THREE.Vector4());
+  const NS=8,NF=20,NK=26,N=NS*(NF+NK),pa=new Float32Array(N*3),S=Array.from({length:NS},()=>new THREE.Vector4(0,-900,0,0)),AZ=new Float32Array(NS),K=Array.from({length:NS},()=>new THREE.Vector4());
   for(let i=0,n=0;i<NS;i++)for(let j=0;j<NF+NK;j++,n++){pa[n*3]=i;pa[n*3+1]=j<NF?(j+.5)/NF:Math.random();pa[n*3+2]=j<NF?0:1;}
   const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
   const ceu={value:new THREE.Color()},alt={value:700};
   /* K = fumaça, faísca, exposição, chuva virando vapor */
-  const SM=new THREE.ShaderMaterial({...PM,uniforms:{t:V8.uTime,v:V8.uWind,dens,S:{value:S},K:{value:K},h:alt,ceu},vertexShader:`uniform float t,v,h,dens;uniform vec4 S[${NS}],K[${NS}];varying vec4 c;varying float tp;
+  const SM=new THREE.ShaderMaterial({...PM,uniforms:{t:V8.uTime,v:V8.uWind,dens,S:{value:S},K:{value:K},AZ:{value:AZ},h:alt,ceu},vertexShader:`uniform float t,v,h,dens;uniform vec4 S[${NS}],K[${NS}];uniform float AZ[${NS}];varying vec4 c;varying float tp,az;
      float r(float n){return fract(sin(n*91.7)*4758.5);}
-     void main(){int i=int(position.x+.5);vec4 s=S[i],k=K[i];float a=position.y,w=v*k.z;tp=position.z;vec3 p=s.xyz;float H=max(.3,s.w),sz;
+     void main(){int i=int(position.x+.5);vec4 s=S[i],k=K[i];az=AZ[i];float a=position.y,w=v*k.z;tp=position.z;vec3 p=s.xyz;float H=max(.3,s.w),sz;
       if(tp<.5){float q=fract(a+t*.045*(1.+r(a)*.3)),e=r(a*7.+position.x);p+=vec3(sin(q*7.+e*6.+t*.3)*.22*q,H*1.1+q*(7.+e*2.)*(1.-.45*min(1.,w)),cos(q*6.+e*5.)*.22*q)+vec3(${LX},0.,${LZ})*w*q*(3.+q*6.);
        sz=H*(.45+q*2.6);c=vec4(1.-smoothstep(0.,.16,q),k.w,0.,k.x*smoothstep(0.,.10,q)*(1.-q)*(1.-q)*.30);}
       else{float vd=.45+r(a)*.5,q=fract(a*13.+t*vd),n=floor(a*13.+t*vd),e=r(a+n*.17),g=r(a*3.+n*.31);
        p+=vec3((e-.5)*H*.55+sin(q*9.+e*20.)*.16*q,H*.35+q*H*(1.6+g*1.8),(g-.5)*H*.55+cos(q*8.+g*20.)*.16*q)+vec3(${LX},0.,${LZ})*w*q*q*H*2.6;
        sz=.030*(1.-q*.5);float viva=step(1.-k.y,r(e*5.+g));c=vec4(1.,.0,0.,viva*(1.-q)*step(.02,s.w));}
       vec4 m=viewMatrix*vec4(p,1.);float d=-m.z;c.a*=exp(-dens*dens*d*d)*smoothstep(.4,1.6,d);gl_PointSize=s.w<=0.||c.a<.004?0.:min(tp<.5?260.:9.,max(tp<.5?1.:1.6,sz*h/max(.3,d)));gl_Position=s.w<=0.?vec4(2.,2.,2.,1.):projectionMatrix*m;}`,
-   fragmentShader:`uniform vec3 ceu;varying vec4 c;varying float tp;void main(){float r=length(gl_PointCoord-.5);if(tp<.5){float a=c.a*smoothstep(.5,.0,r);vec3 f=ceu*mix(.62,1.5,c.y)+vec3(.55,.20,.05)*c.x*.8;gl_FragColor=vec4(f*a,a);}else{float a=c.a*smoothstep(.5,.12,r);gl_FragColor=vec4(vec3(1.9,.72,.16)*a,0.);}
+   fragmentShader:`uniform vec3 ceu;varying vec4 c;varying float tp,az;void main(){float r=length(gl_PointCoord-.5);if(tp<.5){float a=c.a*smoothstep(.5,.0,r);vec3 f=ceu*mix(.62,1.5,c.y)+mix(vec3(.55,.20,.05),vec3(.06,.16,.42),az)*c.x*.8;gl_FragColor=vec4(f*a,a);}else{float a=c.a*smoothstep(.5,.12,r);gl_FragColor=vec4(mix(vec3(1.9,.72,.16),vec3(.30,.85,1.9),az)*a,0.);}
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
     }`});
@@ -69,7 +70,7 @@
     void main(){float r=length(u);vec2 p=u*5.5+q.y*13.,i=floor(p),f=fract(p);float a=9.,b=9.,id=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),o=h2(i+g),d=g+o-f;float l=dot(d,d);if(l<a){b=a;a=l;id=o.x;}else if(l<b)b=l;}
      float fr=1.-smoothstep(.0,.34,sqrt(b)-sqrt(a)),pul=.62+.38*sin(t*(.6+id)+id*40.)+v*.35*sin(t*3.+u.x*4.);
      float cal=q.x*smoothstep(1.05,.25,r+id*.25)*clamp(pul,0.,1.4);
-     vec3 c=mix(vec3(.006,.005,.005),vec3(.034,.031,.030),smoothstep(.25,.0,a)*id)*(.5+nev*3.);c+=(vec3(1.5,.16,.01)*(fr*1.1+smoothstep(.45,.9,id)*.7)+vec3(1.2,.50,.05)*fr*fr)*cal*gan;
+     float az=step(5.,q.y);vec3 c=mix(vec3(.006,.005,.005),vec3(.034,.031,.030),smoothstep(.25,.0,a)*id)*(.5+nev*3.);c+=(mix(vec3(1.5,.16,.01),vec3(.02,.20,1.15),az)*(fr*1.1+smoothstep(.45,.9,id)*.7)+mix(vec3(1.2,.50,.05),vec3(.30,.75,1.2),az)*fr*fr)*cal*gan;
      gl_FragColor=vec4(c,1.);
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
@@ -168,14 +169,14 @@
     for(const f of fontes){pos(f);const d=hyp(wp.x-x,wp.z-z);f.px=wp.x;f.py=wp.y;f.pz=wp.z;if(Math.abs(wp.y-fy)>45||d>(f.tipo===0?30:f.h>.7?260:90)||f.o&&!mostra(f.o))continue;if(f.ab===undefined)f.ab=f.o&&wp.y>-8&&wp.y<60&&player.zone==='vila'&&cobre(wp.x,wp.z)?.15:1;f.d=d-(f.h>.7?14:0);L.push(f);}
     L.sort((a,b)=>a.d-b.d);sel=L.slice(0,110);
     /* oito lugares de fumaça, faísca e brasa para os fogos que importam */
-    const B=sel.filter(f=>f.tipo===2||f.fumo).slice(0,NS-1);for(let i=0;i<NS;i++){const f=B[i];if(i===NS-1)break;S[i].w=0;if(f){const k=forca(f),fora=player.zone==='vila'?1:0;S[i].set(f.px,f.py,f.pz,f.h*Math.max(.4,k));K[i].set((f.fumo||0)*fora*(.45+.55*k+weather.cur.rainAmt*.6),f.so?0:f.tipo===2?.30+.55*k:.22,f.exp*f.ab*fora,weather.cur.rainAmt*.5);}}
-    let n=0;for(const f of B)if(f.brasa){aB.setXYZW(n,f.px,f.py-(f.fo?.12:.02),f.pz,f.h*(f.fo?.52:.40));aK.setXY(n++,0,f.s);}bG.instanceCount=n;aB.needsUpdate=true;bra.userData.B=B;}
+    const B=sel.filter(f=>f.tipo===2||f.fumo).slice(0,NS-1);for(let i=0;i<NS;i++){const f=B[i];if(i===NS-1)break;S[i].w=0;AZ[i]=f&&f.azul?1:0;if(f){const k=forca(f),fora=player.zone==='vila'?1:0;S[i].set(f.px,f.py,f.pz,f.h*Math.max(.4,k));K[i].set((f.fumo||0)*fora*(.45+.55*k+weather.cur.rainAmt*.6),f.so?0:f.tipo===2?.30+.55*k:.22,f.exp*f.ab*fora,weather.cur.rainAmt*.5);}}
+    let n=0;for(const f of B)if(f.brasa){aB.setXYZW(n,f.px,f.py-(f.fo?.12:.02),f.pz,f.h*(f.fo?.52:.40));aK.setXY(n++,0,f.s+(f.azul?10:0));}bG.instanceCount=n;aB.needsUpdate=true;bra.userData.B=B;}
   const forca=f=>f.fo?f.fo.k:f.forca?f.forca():f.ab<1?1:Math.max(.5,1-weather.cur.rainAmt*.42*f.exp);
   V8.tickFogo=function(dt){queima(dt);tocha(dt);tc();if((sT-=dt)<=0||dt===0&&!nF){sT=.25;escolhe();}
     const fora=player.zone==='vila';dens.value=scene.fog.density;gan.value=.92/Math.pow(Math.max(.4,renderer.toneMappingExposure),.85);alt.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360));ceu.value.copy(scene.fog.color);
     let n=0;for(const f of sel){const k=forca(f);if(k<.05)continue;const ex=f.exp*f.ab*(fora?1:0);
       /* fogo grande tem corpo: línguas em volta do centro, cada uma no seu tempo */
-      const c=k<.24?1:f.corpo||(f.h>.8?3:1);for(let j=0;j<c&&n<MAX-2;j++,n++){const a=j*2.2+f.s*6,r=c>1?f.h*.17:0,h=f.h*(c>1?[1,.78,.66,.55][j]:1)*(k<.24?.42:1)*(1+(f.fo&&f.fo.sobe||0)*.3);aO.setXYZW(n,f.px+Math.cos(a)*r*(j?1:.3),f.py,f.pz+Math.sin(a)*r*(j?1:.3),h);aE.setXYZW(n,ex,clamp(k,0,1),f.tipo,(f.s+j*.29)%1);}}
+      const c=k<.24?1:f.corpo||(f.h>.8?3:1);for(let j=0;j<c&&n<MAX-2;j++,n++){const a=j*2.2+f.s*6,r=c>1?f.h*.17:0,h=f.h*(c>1?[1,.78,.66,.55][j]:1)*(k<.24?.42:1)*(1+(f.fo&&f.fo.sobe||0)*.3);aO.setXYZW(n,f.px+Math.cos(a)*r*(j?1:.3),f.py,f.pz+Math.sin(a)*r*(j?1:.3),h);aE.setXYZW(n,ex,clamp(k,0,1),f.azul?3:f.tipo,(f.s+j*.29)%1);}}
     nF=n;const C=bra.userData.B;if(C){let i=0;for(const f of C)if(f.brasa){const k=forca(f);aK.setX(i++,k<.02?0:.45+.75*Math.sqrt(Math.max(0,k)));}aK.needsUpdate=true;}};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);V8.tickFogo(dt);};
   const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();let n=nF;
