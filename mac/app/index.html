@@ -93731,11 +93731,11 @@ console_:{
    Botão direito aproxima. Botão esquerdo: toque atira rápido; segurar puxa a corda.
    O retículo é um ponto e quatro riscos finos: abertos no tiro rápido, fechados na corda cheia. O tiro sai para onde ele está. */
 {
-  const css=document.createElement('style');css.textContent=`#v8ret{position:fixed;left:50%;top:50%;width:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s;--a:12px;--k:rgba(238,228,204,.72)}#v8ret.on{opacity:.8}#v8ret.on.rec{opacity:.28}
-   #v8ret i{position:absolute;background:var(--k);box-shadow:0 0 2px rgba(0,0,0,.75)}#v8ret i:nth-child(1){width:3px;height:3px;left:-1.5px;top:-1.5px;border-radius:50%}
-   #v8ret i:nth-child(2),#v8ret i:nth-child(3){width:1px;height:6px;left:-.5px}#v8ret i:nth-child(2){bottom:var(--a)}#v8ret i:nth-child(3){top:var(--a)}
-   #v8ret i:nth-child(4),#v8ret i:nth-child(5){height:1px;width:6px;top:-.5px}#v8ret i:nth-child(4){right:var(--a)}#v8ret i:nth-child(5){left:var(--a)}
-   #v8ret.cheio{--k:rgba(236,202,128,.95)}#v8ret.alvo{--k:rgba(226,120,96,.95)}body.v8pag #v8ret,body.dlg #v8ret{opacity:0}body.v8con #v8ret i{box-shadow:0 0 0 1px #000}`;document.head.appendChild(css);
+  const css=document.createElement('style');css.textContent=`#v8ret{--w:max(1.5px,.2vh);--l:1.05vh;position:fixed;left:50%;top:50%;width:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s;--a:12px;--k:#efe6cf}#v8ret.on{opacity:.88}#v8ret.on.rec{opacity:.35}
+   #v8ret i{position:absolute;background:var(--k);box-shadow:0 0 0 1px rgba(0,0,0,.42),0 0 3px rgba(0,0,0,.7)}#v8ret i:nth-child(1){width:calc(var(--w)*2);height:calc(var(--w)*2);left:calc(var(--w)*-1);top:calc(var(--w)*-1);border-radius:50%}
+   #v8ret i:nth-child(2),#v8ret i:nth-child(3){width:var(--w);height:var(--l);left:calc(var(--w)*-.5)}#v8ret i:nth-child(2){bottom:var(--a)}#v8ret i:nth-child(3){top:var(--a)}
+   #v8ret i:nth-child(4),#v8ret i:nth-child(5){height:var(--w);width:var(--l);top:calc(var(--w)*-.5)}#v8ret i:nth-child(4){right:var(--a)}#v8ret i:nth-child(5){left:var(--a)}
+   #v8ret.cheio{--k:#f2cb78}#v8ret.alvo{--k:#ee8a6c}body.v8pag #v8ret,body.dlg #v8ret{opacity:0}body.v8con #v8ret i{box-shadow:0 0 0 1.5px #000}`;document.head.appendChild(css);
   const R=document.createElement('div');R.id='v8ret';R.innerHTML='<i></i>'.repeat(5);document.body.appendChild(R);
   const clamp=V8.clamp,hyp=Math.hypot,T0=.30,TC=.75,Y=new T3.Vector3(0,1,0),D=new T3.Vector3(),v=new T3.Vector3(),arma=()=>WEAPONS[player.weapon]||{},longe=()=>arma().type==='ranged';
   let ini=0,ult={h:false,c:0},pontoT=0,alvo=null;
@@ -93761,13 +93761,13 @@ console_:{
     if(q){const m=p.m.position,fy=floorYAt(player.zone,player.pos.x,player.pos.z)+1.5-V8.agacha*.5;player.yaw=Math.atan2(q.x-player.pos.x,q.z-player.pos.z);m.set(player.pos.x+Math.sin(player.yaw)*.45,fy,player.pos.z+Math.cos(player.yaw)*.45);
       const dx=q.x-m.x,dz=q.z-m.z,L=Math.max(.6,hyp(dx,dz)),V=hyp(p.vel.x,p.vel.z),t=L/V,g=9.5*(p.drop||1),e=tr?0:abre(c),a=Math.atan2(dx,dz)+(Math.random()-.5)*2*e;
       /* a mão compensa a queda; no tiro rápido só até meia distância, e depois a flecha cai antes */
-      p.vel.set(Math.sin(a)*V,0,Math.cos(a)*V);p.vy=(q.y-m.y)/t+.5*g*Math.min(t,.45+1.6*c)+(Math.random()-.5)*2*e*V;p.life=Math.max(p.life,t+.8);p.atkMod+=30;/* com o retículo em cima não há dado que erre */}
+      p.vel.set(Math.sin(a)*V,0,Math.cos(a)*V);p.vy=(q.y-m.y)/t+.5*g*Math.min(t,.78+1.4*c)+(Math.random()-.5)*2*e*V;p.life=Math.max(p.life,t+.8);p.atkMod+=30;/* com o retículo em cima não há dado que erre */}
     vira(p);};
   const vira=p=>{v.set(p.vel.x,p.vy,p.vel.z);if(v.lengthSq()>.01)p.m.quaternion.setFromUnitVectors(Y,v.normalize());};
   const _up=updateProjectiles;updateProjectiles=function(dt){for(const p of projectiles)if(p.reta){const m=p.m.position;if((p.vida=(p.vida||0)+dt)>.05&&solido(p.zone,m.x,m.y,m.z))p.life=0;}_up(dt);for(const p of projectiles)if(p.reta)vira(p);};
   const _tp=V8.tickPoderes;let era=false,aA=-1,cl='';V8.tickPoderes=function(dt){_tp(dt);if(player.charging&&!era)ini=performance.now();era=player.charging;
     const on=mirando();if(on&&V8.aponta&&player.rollT<=0){/* mirando se anda devagar */player.pos.x-=player.vel.x*dt*.45;player.pos.z-=player.vel.z*dt*.45;}
-    let k='';if(on){if((pontoT-=dt)<=0){pontoT=.1;alvo=ponto().quem;}const c=V8.puxada(),a=Math.round(5+innerHeight*(player.weapon.startsWith('besta')?.006:.022)*(1-c));if(a!==aA){aA=a;R.style.setProperty('--a',a+'px');}
+    let k='';if(on){if((pontoT-=dt)<=0){pontoT=.1;alvo=ponto().quem;}const c=V8.puxada(),a=Math.round(7+innerHeight*(player.weapon.startsWith('besta')?.006:.022)*(1-c));if(a!==aA){aA=a;R.style.setProperty('--a',a+'px');}
       k='on'+(player.reloadT>0||player.atkT>0||arma().ammo&&player[arma().ammo]<=0?' rec':'')+(alvo?' alvo':c>=1?' cheio':'');}else alvo=null;
     if(k!==cl)R.className=cl=k;};
   V8.miraEstado=()=>({on:cl,a:aA,alvo:alvo&&alvo.name,ponto:ponto(),fov:camera.fov,dist:+hyp(camera.position.x-player.pos.x,camera.position.z-player.pos.z).toFixed(2)});
