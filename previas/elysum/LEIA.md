@@ -12,7 +12,7 @@ Esta página usa **o mesmo código do jogo** (`16zh2`, `16zk`, `16zl`, `89zzj9`,
 - **Fechados:** torre da igreja, torre de menagem, moinhos, casas.
 - **Castelo no morro:** recinto de 128 × 88 m, seis cubelos, porta de cotovelo com dois arcos, torre de menagem de 31 m, cavalariças. A **Sala da Mesa** é redonda, com 24 cadeiras; uma fica sempre vazia.
 - **Subida do Castelo:** em ziguezague, cortada na encosta. 12 a 13% medidos na rampa e 5% na chegada; a planta antiga dava 31%.
-- **Fora do muro:** praça de torneio com a tela de 90 m, arquibancada, seis tendas, bonecos de treino; três moinhos com pás que giram; olival, quadras muradas, fogueira de descanso na Porta do Brejo.
+- **Fora do muro:** praça de torneio com a tela de 90 m, arquibancada, seis tendas, bonecos de treino; três moinhos de torre (11 m de diâmetro, 16,6 m até a ponta do telhado, pás de 9,35 m) com pás que giram; olival, quadras muradas, fogueira de descanso na Porta do Brejo.
 - **Usar:** descansar; olhar a cadeira, a água e a picota.
 
 ## Colisão
@@ -26,3 +26,10 @@ A planta muda em `previas/cidades-novas/planta.py`; depois, `python3 ferramentas
 ## Falta
 
 Gente e rotina, sons, interior das casas e da torre de menagem, FPS medido.
+
+## Muralha: como é feita (27/12)
+
+- **Não usar `muro` de foto repetida em muralha.** O pano é uma malha (`casca`, em `89zzl`): alarga no pé, faz barriga, muda de altura por lanço; cubos a distância desigual, contrafortes, ameias diferentes ou caídas, rocha aflorando no pé.
+- **Material `muralha`** (`89zzj9`): três alvenarias na mesma parede (bruta, remendo de lasca, fiadas grandes embaixo), escolhidas por ruído e casadas pela junta, mais furo de andaime, escorrido de chuva, líquen no alto, terra e musgo no pé. O atributo `alto` leva a altura do chão e a distância do topo.
+- **Cor do lugar:** `tom`, na chamada da oficina, puxa pedra, cal, tijolo e barro para o chão de cada região. Teropolitata usa a mesma regra, mais fraca.
+- **Referência:** muralha de Ávila (3 m de largura e 12 m de altura em média, cubos semicirculares; assenta na rocha, face de pedra bruta). Dos moinhos da Mancha só achamos a altura (10 a 12 m) e a forma; diâmetro e pás são proporção nossa, e o corpo passa do real de propósito para não sumir contra o muro.
