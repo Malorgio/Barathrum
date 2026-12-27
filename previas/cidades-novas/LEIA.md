@@ -1,6 +1,6 @@
 # Teropolitata, Elysum e Morviel: plantas cotadas
 
-Fase 1 das três cidades novas, feita em 27/12/2026. **Só planta: nada disto está no jogo.** Nomes definitivos de Felipe. `plantas.json` manda na construção; não modelar nada fora dela.
+Fase 1 das três cidades novas, feita em 27/12/2026. **Teropolitata está em obra** ([prévia](../teropolitata/LEIA.md)); Elysum é só planta. **Morviel passou para outra frente**, com planta própria ([ficha](../../docs/MORVIEL.md)): a daqui fica só como registro e não deve ser construída. Nomes definitivos de Felipe. `plantas.json` manda na construção; não modelar nada fora dela.
 
 | Cidade | Centro (x, z) | Tamanho | Casas | Chão | Por que ali |
 |---|---|---|---|---|---|
