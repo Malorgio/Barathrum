@@ -72,11 +72,9 @@ Pedido de Felipe com o kit de ícones e a lista fechada de 210 itens. Comum é f
 | Ymriel, Pálida do Círculo | Seca e curada no sal, deixa ver através da névoa. | 355 | sim |
 | Não Olhe Muito Tempo | Deixa ver através da névoa. A névoa olha de volta. | 355 | sim |
 
-## Ficam sem ícone pintado
+## Ícones: todos pintados
 
-Usam o retrato 3D do próprio jogo até a pintura chegar.
-
-Carcath, Lista no Cabo, Cota de malha longa, Ferrath, Cofre Úmido, Nivath, Metade Tomada, Talarion, Range ao Andar, Pedathil, Quem Anda a Pé, Botas de pele, Botas de mateiro, Capa de pele, Luvas de arqueiro, Manoplas de malha, Botas de pescador, Anel do almocreve, Anel do remador, Aro do faminto, Carne crua, Refeição quente, Carne salgada, Ração de viagem, Comida fresca, Lenha (seca), Pele (rasgada), Couro de urso, Presa, Osso, Pena de corvo, Tendão longo, Fecha-cedo, Salsa-d'água, Salsa-do-afogado, Orelha-de-viúva, Orelha-fria, Raiz-de-ferro, Chá de fecha-cedo, Infusão de branca-de-cova, Chá de amarga, Curativo de pano-verde, Veneno de lâmina, Isca para fera, Raiz-de-ferro moída, Vela de resina, Pão branco, Peixe salgado, Hidromel, Aguardente, Lenha (molhada), Tala de madeira, Veneno de rato, Gazuas, Tábua, Ícone pintado, Mortalha, Fóssil, Pedra que canta, Escudo que segurou a porta, Conta de leite, Pente de dentes largos, Carta que não é de amor, Medalhão das duas, Caderno de pesos, Navalha de barbeiro, Cavalinho sem rabo, Mortalha pequena demais, Rosário novo, Prato do jejum, Vela que não acendeu.
+Desde 27/12, os 291 itens têm ícone pintado em `assets/itens`. As quatro últimas folhas de Felipe trouxeram 54 que faltavam e uma versão mais nítida do Ícone pintado; as cinco ervas secas restantes saem das frescas (`ferramentas/icones/variante.swift`). O rabo do "Cavalinho sem rabo" foi apagado no recorte. O retrato 3D fica só como reserva, para item novo que ainda não tenha pintura.
 
 ## O que saiu
 

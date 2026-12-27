@@ -43,8 +43,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
 | Som | sons gravados e trilha adaptada no jogo em 26/12; 1, mapa sonoro | Felipe aprovar o mapa e o download |
 | Lago da Revelação | 1 a 4 em prévia; próxima, 5, auditoria e encaixe | `LAGO-DA-REVELACAO.md`, `previas/lago-da-revelacao/` |
-| Itens | catálogo, 201 ícones, bolsa em grade e chão no jogo desde 26/12 ([CATALOGO-ITENS.md](CATALOGO-ITENS.md)) | cinco ícones que faltam; modelo 3D de cada raro igual ao ícone |
-| Status, tecla E e cinto | receitas, venenos, sujeira, espera por atributo, lojas e saque no jogo desde 27/12 ([STATUS-E-CINTO.md](STATUS-E-CINTO.md)) | Felipe jogar e ajustar os tempos; ícone pintado para os itens que usam retrato 3D; animação própria de lavar-se |
+| Itens | catálogo, os 291 itens com ícone pintado, bolsa em grade e chão no jogo desde 26/12 ([CATALOGO-ITENS.md](CATALOGO-ITENS.md)) | modelo 3D de cada raro igual ao ícone |
+| Status, tecla E e cinto | receitas, venenos, sujeira, espera por atributo, lojas e saque no jogo desde 27/12 ([STATUS-E-CINTO.md](STATUS-E-CINTO.md)) | Felipe jogar e ajustar os tempos; animação própria de lavar-se |
 | Corpo, roupa e rosto | postura de guarda, ombreira, cicatriz e corpo ferido, 26/12 | pano com caimento, cabelo que molha e balança |
 | Distância e carga | cidade à frente carrega antes, 26/12 | travadas ao carregar; silhueta de longe; orçamento medido na tomada |
 | Recriação total | na fila, não começada | fase 1, documento ([RECRIACAO.md](RECRIACAO.md)) |
