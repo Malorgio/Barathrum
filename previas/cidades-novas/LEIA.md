@@ -20,9 +20,21 @@ Nenhuma casa sobre rua, praça, marco ou outra casa; nenhuma fora do limite; nen
 
 - **Elysum:** a Subida do Castelo passa de 40% em alguns trechos no chão natural. Precisa de corte e muro de arrimo, até cerca de 12%.
 - **Morviel:** a Igreja da Cúpula pega 11 m de desnível e pede plataforma. A Via do Meio, a Marginal e a Via da Cinza passam de 20% em trechos e pedem corte. Os dois portos são escavados na praia.
-- **Ligações:** as três estradas (material e largura em `plantas.json`, `liga`) ainda não têm traçado.
+- **Ligações:** traçadas em `estradas.json`, ainda fora do jogo (tabela abaixo).
 - **O evento do vulcão** está só previsto: Casa do Fogo, sino e vala da lava.
 
+## As estradas até elas
+
+| Até | Sai de | Comprimento | Rampa | Maior corte | Matéria |
+|---|---|---|---|---|---|
+| Teropolitata | estrada Aurelia–Ukhumar | 0,14 km | 11% | 1 m | terra batida, 7 m |
+| Elysum | estrada Derradeira–Salmoura | 0,7 km | 13% | menos de 1 m | seixo rolado, 5 m |
+| Morviel | Ponte da Caldeira | 3,3 km | 16% | 21 m | basalto, 8 m |
+
+A de Morviel sobe em ziguezague até a borda da cratera, a uns 180 m, e desce com a cidade à vista. Pelo caminho curto o corte seria de 81 m. O traçado termina a 115 m da Porta do Fogo; dali segue a Via do Meio.
+
 ## Mexer
+
+`python3 estradas.py` refaz `estradas.json`, no formato de `assets/ilha/trilhas.json`.
 
 `python3 planta.py` refaz `plantas.json` e os SVG e avisa o que ficou sobreposto. `python3 ver.py` refaz os JPG, só no Mac.
