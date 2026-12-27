@@ -21,12 +21,27 @@ Atualizado em 26/12/2026, noite. Leia este arquivo primeiro. **Todas as fases qu
 1. **Feito, só para saber:** bichos fora dos muros, provado em 26/12, 22h41, de dia e de noite. A lista é `V8.bandosFora`; `V8.tocas` é outra coisa, as tocas dos mortos (`88yq`), e trocar esse nome impede o jogo de abrir.
 2. **Feito, só para saber:** app instalado atualizado em 26/12, 22h42, por ordem de Felipe, com esta versão. Só o `index.html` mudou; os saves não foram tocados. A cópia do app anterior (`4a89da38`) e dos saves está neste Mac, em `copia-app-2026-12-26`, ao lado das cópias do projeto. Atualizar de novo só por ordem dele e com o Barathrum fechado.
 3. **FPS com o Mac na tomada**, na rua, na ilha, na Praça da Feira e na vista do alto, contra `?aldermere=torres`, na mesma hora. A última medida válida é de antes do corte das sombras e mostra picos de 35 ms na rua e 36 na praça, para um teto de 33. A medida de 17 ms foi na bateria e não vale.
-4. **Portas com tela de carga e Salmoura sem junco** estão em `itens/tabela`, em teste, com a conversa principal. Quem publicar depois junta a `main` do outro, refaz o build e só então instala.
+4. **Portas com tela de carga, HUD de baixo, mira e Salmoura sem junco** estão na `main` desde 26/12, junto com os corpos novos (seção abaixo). Falta medir na tomada o ganho de FPS em Salmoura e Hrafnvik. Quem publicar depois junta a `main` do outro, refaz o build e só então instala.
 5. **Estradas, rios e canais** ligando Aldermere a todas as cidades: material, largura e perigo próprios, ponte sobre rio, vau no raso, abrigo e fogueira no caminho. O rio de Aldermere desce para Salmoura.
 6. **Três cidades novas**, com planta cotada antes de modelar: **Teropolitata**, **Elysum** e **Morviel** (nomes definitivos). Não começadas.
 7. Adiada por Felipe: a noite na rua de Ukhumar.
 
 **Não mexer:** Vila do Nevoeiro inicial, Lagoa da Revelação (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
+
+## Gente: cabeça, cabelo, barba, rosto e porte (26/12, noite)
+
+Pedidos de Felipe na mesma noite: corpo sem cabeça na mochila, capuz aberto torto, barbas iguais, cabelos ruins, corpos atléticos, poses heroicas, rostos jovens e velhos com marcas e cicatrizes.
+
+- **Cabeça e capuz** (`40-corpo.js`): o retrato da mochila copiava a cabeça encolhida da primeira pessoa; agora não. O capuz é o de pano, e a coifa ganhou só uma gola curta.
+- **Barba:** onze cortes na tabela `V8.CB`, por pessoa ou por escolha. Felipe achou aceitáveis: não refazer.
+- **Cabelo:** dez cortes de fio em `FC`, dentro de `40-corpo.js`, mais os oito prontos. O fio segue o crânio medido de cada pessoa e o couro é pintado por baixo. O cacheado foi retirado por não ter ficado bom.
+- **Rosto:** idade e cicatriz são desenhadas no material da pele (`rug` e `cicf`), não na malha. `sp.old` de 0 a 1; cicatrizes em `V8.CIC`; quem é guarda, caçador, mercenário ou ferreiro tem `sp.vida` e mais marcas. Na criação há Idade e Cicatriz.
+- **Porte:** `V8.H.pessoa` abre peito e costas e firma a cintura pela medida `mus`, então roupa e armadura acompanham. Parado, o herói fica de peito aberto; com a arma na mão, base mais larga (`50-andar.js`, `89r-anima.js`).
+- **Esquiva em primeira pessoa:** só o deslocamento, sem mostrar o corpo rolando. **Tela de carga:** o emblema esfria do rubro ao aço no canto, no lugar da chama.
+- **Escudo na mão** (`src/v8/89zze-escudo-na-mao.js`): Felipe disse que os escudos eram pequenos e não estavam na mão. Agora o punho fecha numa empunhadura atrás do centro e a tábua corre por fora do antebraço. Alturas em `V8.escudoAlt`: broquel 0,42 m, tampa de barril 0,72, redondo 0,84, pavês 1,24. Vale para o herói e para os inimigos com escudo. Em primeira pessoa ele desce para a borda da vista.
+- **Mão trocada, por decidir:** o osso chamado `wristR`, onde fica a arma, está em +x com o corpo virado para +z. Isso é a mão **esquerda** da pessoa: visto de costas, o herói leva a arma do lado esquerdo da tela, ao contrário do HUD (direita arma, esquerda escudo). Vale para todos os corpos e animações.
+- **Roteiros de foto:** `escudos`, `capuzes`, `barbas`, `cabelos`, `rosto-corpo` e `rola-primeira`, em `ferramentas/foto/nuvem/`.
+- **Falta:** sobrancelha serrilhada muito de perto; medir FPS na tomada numa praça cheia.
 
 ## Uma versão só: a `main` (ordem de Felipe, 23/12)
 

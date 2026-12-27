@@ -52,11 +52,11 @@
           float t=clamp((.004-y)/.056,0.,1.);if(t>0.&&t<1.)h-=1.25*gG(x-mix(.0155,.031,pow(t,.8)),.0027)*smoothstep(0.,.14,t)*smoothstep(1.,.7,t);
           t=(-.042-y)/.032;if(t>0.&&t<1.)h-=.9*gG(x-mix(.0255,.0305,t),.0015)*smoothstep(0.,.2,t)*smoothstep(1.,.6,t);
           if(y<-.095)h-=.30*gG(mod(y+.004*sin(p.x*40.+s*6.),.021)-.0105,.0021);
-          h-=smoothstep(.45,1.,a)*.13*smoothstep(.50,.72,texture2D(det,p*vec2(19.,8.)+s).r)*smoothstep(.022,.040,x);
+          h-=smoothstep(.45,1.,a)*.13*smoothstep(.50,.72,texture2D(det,p*vec2(9.,3.)+s).b)*smoothstep(.022,.040,x);
           return h*smoothstep(.04,.80,a);}
         /* cicatriz: corte que fechou alto e liso, com ponto de agulha; ou queimadura, pele repuxada */
         vec2 cicf(vec2 p){float h=0.,c=0.;for(int i=0;i<3;i++){float w=uCiw[i].x;if(w<=0.)continue;vec4 q=uCic[i];vec2 u=q.zw-q.xy;float L=length(u),t=clamp(dot(p-q.xy,u)/(L*L),0.,1.);vec2 d=p-q.xy-u*t;float s=(d.x*u.y-d.y*u.x)/L+.0014*sin(t*8.+q.x*90.),D=max(abs(s),length(d)-.0014);
-            if(uCiw[i].y>.5){float n=texture2D(det,p*13.).r*.6+texture2D(det,p*31.).r*.4,m=smoothstep(w,w*.45,length(d)+(n-.5)*.016);h+=m*(n-.5)*2.4;c=max(c,m*.75);}
+            if(uCiw[i].y>.5){float n=texture2D(det,p*4.).b*.6+texture2D(det,p*9.).b*.4,m=smoothstep(w,w*.45,length(d)+(n-.5)*.016);h+=m*(n-.5)*4.5;c=max(c,m*(.55+1.1*abs(n-.5)*2.));}
             else{float a=w*(.45+.75*sin(3.1416*clamp(t*.92+.04,0.,1.)));h+=.60*gG(D,a)-.18*gG(D-a*1.9,a*.8);c=max(c,gG(D,a*1.25));float pt=abs(fract(t*L/.0085)-.5);c=max(c,.55*step(abs(s),a*3.1)*step(a*2.,abs(s))*smoothstep(.16,.06,pt));}}return vec2(h,c);}
         float dH(vec2 u){float c=vS.z;vec4 d=texture2D(det,c>4.5?u*vec2(2.6,0.22):c>3.5?u*4.5:c<0.5?u*2.2:c<1.5?u*1.9:u);
           return c<0.5?d.r:c<1.5?d.g:c<2.5?d.b*0.55:c<3.5?d.a*1.5:c<4.5?d.g*0.11:c<5.5?d.r*0.8:d.g*1.6;}
@@ -83,7 +83,7 @@
         if(gRe>.5)diffuseColor.rgb=gRc/max(vColor.rgb,vec3(.003));
         vec2 pR=vec2(vDu.x*.2,vDu.y/3.);float gV=0.,gVd=0.;if(gC>7.5&&gC<8.5&&vDu.x!=0.&&pR.y>-.17&&pR.y<.16){gVd=1.-smoothstep(3.,8.,length(vViewPosition));float a=uRo.z,rg=rug(pR);vec2 ci=cicf(pR);gV=rg+ci.x;
           diffuseColor.rgb*=1.+.30*rg;float x=abs(pR.x)-uRo.x,y=pR.y-uRo.y+.010;diffuseColor.rgb*=1.-vec3(.20,.28,.24)*(.25+.95*a)*exp(-(x*x*3800.+y*y*13000.));
-          if(a>.3){float m=texture2D(det,pR*vec2(6.,5.)+uRo.w*3.).r,m2=texture2D(det,pR*vec2(17.,15.)+uRo.w).r;diffuseColor.rgb*=1.-vec3(.24,.34,.40)*smoothstep(.58,.70,m*.45+m2*.55)*smoothstep(.3,1.,a);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.10,.90,.86),smoothstep(.45,.7,m)*a*.6);}
+          if(a>.3){float m=texture2D(det,pR*vec2(2.1,1.8)+uRo.w*3.).b,m2=texture2D(det,pR*vec2(5.3,4.7)+uRo.w).b;diffuseColor.rgb*=1.-vec3(.24,.34,.40)*smoothstep(.56,.70,m*.45+m2*.55)*smoothstep(.3,1.,a);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.10,.90,.86),smoothstep(.45,.7,m)*a*.6);}
           diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(1.42,1.12,1.10)+vec3(.030,.014,.012),clamp(ci.y,0.,1.)*.85);gR=mix(gR,.42,clamp(ci.y,0.,1.)*.6);}
         float gM=0.;if(gC<3.6){gM=mH(vDu);float su=smoothstep(.40,.72,texture2D(det,(gC<.5?vBp.xy*.42+vBp.z*vec2(.21,.13):vDu*.19)+.07).b),ri=texture2D(det,vDu*vec2(1.3,.42)+.6).g;
           if(gC<.5){diffuseColor.rgb*=mix(1.10,.62,su)*(.80+.42*gM);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.060,.050,.038)*(.6+gH),su*.32);}
@@ -358,8 +358,8 @@
       raspado:{m:()=>1,L:()=>.0028,d:(x,y,z)=>[x*3,-.4,.3-z*3],vo:.35,fi:5200,W:.00055,seg:1},
       cuia:{m:()=>1,L:(X,Y,Z)=>Y<.030?.006:.15,d:(x,y,z)=>[x*9,-.25,(z+.02)*9],vo:.30,on:.05,ab:(X,Z)=>Z>.055?.070:Z>-.02?.030:.018,fi:3000,W:.0019,seg:6},
       tonsura:{m:(X,Y,Z)=>Y<.06?1:ss(.050,.058,COROA(X,Y,Z)),L:(X,Y,Z)=>Y<.02?.010:.052,d:(x,y,z)=>[x*9,-.35,(z+.02)*9],vo:.30,on:.05,ab:(X,Z)=>Z>.055?.078:.022,fi:3000,W:.0017,seg:4},
-      coroa:{m:(X,Y,Z)=>ss(.080,.062,Y+.35*Math.max(0,Z)),L:()=>.022,d:(x,y,z)=>[x*3,-1,-.5],vo:.22,on:.10,fi:2600,W:.0011,seg:3},
-entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y),L:(X,Y,Z)=>Y>.07?.040:.012,d:(x,y,z)=>[x*3,-.2,-1],vo:.20,on:.06,fi:3000,W:.0014,seg:4},
+      coroa:{m:(X,Y,Z)=>ss(.080,.062,Y+.35*Math.max(0,Z)),L:()=>.006,d:(x,y,z)=>[x*3,-1,-.5],vo:.07,on:0,rente:1,fi:2600,W:.0011,seg:3},
+entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y),L:(X,Y,Z)=>Y>.07?.040:.012,d:(x,y,z)=>[x*3,-.2,-1],vo:.20,on:.06,rente:1,fi:3000,W:.0014,seg:4},
       jogado:{m:()=>1,L:(X,Y,Z)=>Y>.055?.105:.030,d:(x,y,z)=>[x*3.2,-.10,-1.1],vo:.55,on:.09,fi:2800,W:.0019,seg:6},
       viking:{m:(X,Y,Z)=>1,L:(X,Y,Z)=>TOPO(X,Y,Z)>.5?.20:.0045,d:(x,y,z,X)=>TOPO(X,y,z)>.5?[-x*2.4,-.05,-1.2]:[x*3,-.6,-.4],vo:.42,on:.06,fi:4200,W:.0018,seg:8,mis:(X,Y,Z)=>TOPO(X,Y,Z)>.5},
       moicano:{m:()=>1,L:(X,Y,Z)=>X<.017&&Y>.0?.050*(.75+.5*ss(-.02,.06,Z)):.004,d:(x,y,z,X)=>X<.017?[x*2,1.0,-.35]:[x*3,-.6,-.3],vo:1.6,on:.04,fi:4600,W:.0014,seg:3,ergue:1,mis:(X,Y)=>X<.017&&Y>0},
@@ -385,6 +385,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
           /* na testa e no rosto, abre para os lados */if(z[1]<.075&&z[2]>.040&&!E.ab&&!curto&&!E.ergue){const min=.074+.006*t2;if(Math.abs(z[0])<min)z[0]=(z[0]+(p[0]<0?-1e-4:1e-4)<0?-1:1)*mix(Math.abs(z[0]),min,.85);z[2]=Math.min(z[2],.052);}
           /* pescoço e ombro */if(z[1]<-.030&&!curto&&!E.no&&z[1]>-.15){const an=Math.atan2(z[0],z[2]-hu.cas[1]),rr=csR(Math.max(z[1],-.12),an)+.006+.005*t2,rh=Math.hypot(z[0],z[2]-hu.cas[1])||1e-3;if(rh<rr){z[0]*=rr/rh;z[2]=hu.cas[1]+(z[2]-hu.cas[1])*rr/rh;}}
           /* fio curto não atravessa a orelha */if(E.seg<9&&!E.no&&Math.abs(z[0])>.066&&z[1]<.052&&z[1]>-.034&&z[2]>-.024&&z[2]<.056)break;
+          if(E.seg<9&&!E.no&&!E.mis&&nome!=='repartido'&&z[1]<-.042)break;
           const yc=E.ab?E.ab(Math.abs(z[0]),z[2])+jo_:-9;if(z[1]<yc){if(h[1]<=yc)break;const kk=(h[1]-yc)/Math.max(1e-5,h[1]-z[1]);z=[0,1,2].map(j=>h[j]+(z[j]-h[j])*kk);pts.push(z);break;}
           pts.push(z);h=z;}
         const G=pts.length-1;if(G<1)continue;const cz=R()<gris,cc=cz?lerpC(c,[.34,.325,.30],.30+.45*gris+.15*R()):mul(c,.66+.30*R()+.34*(t1-.3)),fx=(790+R()*330)/3072,fw=(300+R()*80)/3072,f0=b.n,W=W0*(.7+.6*R());
@@ -395,12 +396,12 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
       if(E.no)b.ball((()=>{const d=E.no.map((v,j)=>v-C[j]),l=Math.hypot(...d),k=(crR(...d)+.016)/l;return[0,yHd+(C[1]+d[1]*k)*hk,oz+(C[2]+d[2]*k)*hk];})(),[.031,.028,.030],{sa:14,sb:9,f:(a,q)=>1+.10*Math.sin(a*2+q*11)+.04*Math.sin(a*7+q*3),cf:q=>mul(c,.55+.40*q),s:S_.cabelo,w:wH});};
     /* quem usa o quê: a escolha da pessoa, ou um corte de homem ou de mulher do tempo dela */
     let cabe_=null;const CABE=()=>cabe_||(cabe_=(()=>{if(sp.cabe)return sp.cabe;if(sp.corte)return sp.corte;const h=hash2((sp.seed??.5)*613+2.7,9.3),tira=L=>L[Math.floor(h*L.length)%L.length],le=sp.hairLen;
-      if(fem)return sp.braids?'braid01':sp.bun?tira(['ponytail01','coque']):(le??.16)>.11?tira(['long01','bob01','ondulado','repartido','braid01','ponytail01','coque','long01']):tira(['short04','bob01','short03','short04']);
+      if(fem)return sp.braids?'braid01':sp.bun?tira(['ponytail01','coque']):(le??.16)>.11?tira(['long01','bob01','ondulado','repartido','braid01','ponytail01','coque','long01']):tira(['bob01','short03','repartido']);
       if(sp.braids)return'braid01';if(sp.bun)return'coque';if(TJ&&TJ.corpo==='habito'&&!sp.kid)return'tonsura';if((sp.old||0)>.45&&h<.45)return'entradas';
-      return(le??.06)>.12?tira(['long01','repartido','viking','ondulado','bob01','coque']):tira(['short02','cuia','short01','jogado','raspado','short04','jogado','cuia','entradas','short02']);})());
+      return(le??.06)>.12?tira(['long01','repartido','viking','ondulado','bob01','coque']):tira(['short02','cuia','short01','jogado','raspado','short01','jogado','cuia','entradas','short02']);})());
     /* o couro debaixo dos fios toma a cor deles: entre um fio e outro não se vê careca */
     const couroC=(E,c)=>{const Q=V8.H.base;for(const[n,v]of b._cab||[]){const X=Math.abs(Q[v*3]),Y=Q[v*3+1],Z=Q[v*3+2],m=clamp(couroM(v,0)*E.m(X,Y,Z),0,1);if(m<.02)continue;const w=m*(E.L(X,Y,Z)<.012?.68:.92);for(let j=0;j<3;j++)b.c[n*3+j]=mix(b.c[n*3+j],c[j]*.55,w);}};
-    const penteia=()=>{const c=mul(hairC,1.25);const n=CABE();if(FC[n]){couroC(FC[n],c);fiosC(n,c);}else pelo(n,c,{solto:1});};
+    const penteia=()=>{const c=mul(hairC,1.25);const n=CABE();if(FC[n]){couroC(FC[n],c);if(!FC[n].rente)fiosC(n,c);}else pelo(n,c,{solto:1});};
     const hairShell=(len,o={})=>{if(hu){const Q=V8.H.base,P=hu.cab,T=V8.H.tri(HL>1?1150:HL?2500:4600),M=new Map(),rec=(o.rec||0)+(fem?0:0.35*(hash2(sp.seed*97,3))),fc=!o.rec&&FC[CABE()],me=v=>{let q=M.get(v);if(q===undefined){const X=Math.abs(Q[v*3]),Y=Q[v*3+1],Z=Q[v*3+2];M.set(v,q=couroM(v,rec)*(o.rec?ss(0.105,0.055,Y):1)*(fc?clamp(fc.m(X,Y,Z),0,1)*(fc.L(X,Y,Z)<.012?.34:1):1));}return q;},sel=[];
         for(let i=0;i<T.length;i+=3)if(me(T[i])+me(T[i+1])+me(T[i+2])>0.12)sel.push(T[i],T[i+1],T[i+2]);
         const NL=HL>1?1:o.rec?2:HL?3:4,vol=o.vol??1,risca=(sp.seed*13%1-0.5)*0.05;
@@ -548,7 +549,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     if(TJ&&TJ.conta){const y=yS-.030,q=torsoAt(y),z=q.z+q.rz+.052;b.ball([0,y,z-.004],[.017,.017,.007],{dir:[0,0,1],sa:14,sb:4,c:C_.bronze,s:S_.ferro,w:wTor(y)});b.ball([0,y,z+.004],[.0095,.0095,.008],{sa:12,sb:8,c:[1.5,1.62,1.55],s:[.25,0,CH.pele],w:wTor(y)});}
     if(TJ&&TJ.cabeca&&!(sp.helm&&FJ)){if(TJ.cabS&&TJ.cabeca==='capuz')hood(TJ.cabC,TJ.cabS,{so:1});veste(TJ.cabeca,TJ.cabC,TJ.cabS||S_.pano,{cab:TJ.cabeca==='gorro'?1:2,fora:TJ.cabeca==='gorro'?.004:TJ.cabS?-.002:.013});}else if(sp.hood)hood(sp.hoodC||mul(c1,0.8),S_.la);else if(!worn){if(sp.hat)hat(sp.hat==='palha'?C_.palha:C_.couroE,sp.hat==='palha'?S_.pano:S_.couro,sp.hat==='palha'?{}:{brim:0.19});else if(sp.cap)cap(sp.capC||C_.couro,S_.couro);else if(sp.scarf)scarf(sp.scarfC||c2,S_.pano);}
     if(hu&&(sp.hood||sp.scarf)&&!worn&&!sp.deadSkin)hairShell(fem?0.03:0.012,{vol:0,layers:1});
-    if(!sp.hood&&!sp.scarf&&!worn){if(sp.bald&&sp.player);else if(sp.bald)CH_&&!sp.hat&&!sp.cap?(couroC(FC.coroa,mul(hairC,1.25)),fiosC('coroa',mul(hairC,1.25))):hairShell(0.02,{rec:1,layers:1,vol:0.2});else if(CH_&&!sp.hat&&!sp.cap&&!sp.horns&&!sp.mitre){sp.hairLen??(fem?0:r());penteia();}else{hairShell(sp.hairLen??(fem?0.16:r()*0.10),{vol:sp.hat||sp.cap?0:1});if(sp.bun)b.ball([0,hc[1]+0.06*K,hc[2]-0.150*K],[0.050,0.046,0.044],{sa:12,sb:7,f:(a,q)=>1+0.10*Math.sin(a*3+q*9),cf:q=>mul(hairC,0.6+0.5*q),s:S_.cabelo,w:wH});}}
+    if(!sp.hood&&!sp.scarf&&!worn){if(sp.bald&&sp.player);else if(sp.bald)CH_&&!sp.hat&&!sp.cap?(couroC(FC.coroa,mul(hairC,1.25))):hairShell(0.02,{rec:1,layers:1,vol:0.2});else if(CH_&&!sp.hat&&!sp.cap&&!sp.horns&&!sp.mitre){sp.hairLen??(fem?0:r());penteia();}else{hairShell(sp.hairLen??(fem?0.16:r()*0.10),{vol:sp.hat||sp.cap?0:1});if(sp.bun)b.ball([0,hc[1]+0.06*K,hc[2]-0.150*K],[0.050,0.046,0.044],{sa:12,sb:7,f:(a,q)=>1+0.10*Math.sin(a*3+q*9),cf:q=>mul(hairC,0.6+0.5*q),s:S_.cabelo,w:wH});}}
     if(sp.beard&&!covered)beard(sp.beard);
     if(sp.braids&&(sp.dwarf||!CH_&&fem))for(const s of[-1,1])b.tube([0,1,2,3,4,5,6,7].map(i=>({x:s*(0.052+i*0.003),y:hc[1]-0.17-i*0.040,z:hc[2]+0.115,rx:0.018*(1+0.25*(i%2)),rz:0.017*(1+0.25*(i%2)),c:i===6?C_.bronze:mul(hairC,0.9),s:i===6?S_.ferro:S_.cabelo,w:[[B.head,0.5],[B.torso,0.5]]})),8);
     if(sp.furCollar)furCollar();if(sp.horns)for(const s of[-1,1])b.tube([0,1,2,3,4,5].map(i=>({x:s*(0.10+Math.sin(i*0.3)*0.14),y:hc[1]+0.08+i*i*0.010,z:hc[2]+0.01*i,rx:0.030*(1-i/5.4),rz:0.030*(1-i/5.4),c:mul(C_.osso,0.5),s:S_.osso,w:wH})),8);
