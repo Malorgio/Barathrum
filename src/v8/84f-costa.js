@@ -76,6 +76,7 @@
       /* corpo da água: verde de fundo de seixo no raso, chumbo no fundo */
       vec3 raso=vec3(.105,.150,.128),fundoC=vec3(.018,.036,.042);vec3 co=mix(raso,fundoC,1.-exp(-max(f,0.)*.42))*luz;
       co+=vec3(.03,.075,.062)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);
+      ${V8.MORV?`/* o Braço de Morviel: água de ardósia com ferro em suspensão, barrenta no raso; clareia para o mar comum lá fora */{float mv=1.-smoothstep(760.,1180.,length(u-vec2(5930.,-230.)));if(mv>0.){vec3 cm=mix(vec3(.172,.122,.084),vec3(.044,.040,.035),1.-exp(-max(f,0.)*.34))*(.86+.28*n1)*luz+vec3(.068,.056,.038)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);co=mix(co,cm,mv);cr_=mix(cr_,mix(vec3(dot(cr_,vec3(.3,.5,.2))),cr_,.45)*vec3(1.03,.96,.87),mv);}}`:''}
       vec3 c=mix(co,cr_,F);
       c+=solC*(pow(max(dot(r,sol),0.),220.)*2.2+pow(max(dot(r,sol),0.),24.)*.10);
       /* espuma: a língua que sobe o seixo, a crista que quebra, carneiros com vento */
@@ -106,7 +107,7 @@
       const k=.45+q*q*q*mix(3.4,1.5,ks),y=groundH(x,z);{const t=.85+r()*.35;L.push([mt(x,y-.22*k,z,k,.7+r()*.4,r),[1.35*t,1.52*t,1.72*t]]);}if(k>.65)ob.push({x,z,r:k*.84});}
     return{m:L.length?inst(V8.boulder,V8.rockM,L,true,true):null,ob};};
   const fazSeixo=(a,b)=>{const r=rnd((a+90)*419+(b+90)*83+9),L=[[],[]],x0=a*TQ,z0=b*TQ,ks=I.sulK(x0+TQ/2,z0+TQ/2),n=mix(420,1050,ks);
-    for(let i=0;i<n;i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks);if(s<-7||s>W+4)continue;if(noise(x*.13,z*.13)<.32&&r()<.7)continue;
+    for(let i=0;i<n;i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks);if(s<-7||s>W+4||V8.morviel&&V8.morviel.semPedra(x,z))continue;if(noise(x*.13,z*.13)<.32&&r()<.7)continue;
       const q=r(),k=.07+q*q*q*.30,v=.10+r()*.15,ton=r(),mo=ss(3,-1,s)*.45;/* cinza, ardósia, ocre e uns brancos de quartzo */
       const c=ton>.95?[.46,.45,.42]:ton>.72?[v*1.18,v*.98,v*.80]:ton>.4?[v*.88,v*.95,v*1.02]:[v,v*.98,v*.93];L[r()<.5?0:1].push([mt(x,groundH(x,z)+k*.18,z,k,1,r),c.map(e=>e*(1-mo))]);}
     return L.map((q,i)=>q.length?inst(seixoG[i],seixoM,q,false,true):null).filter(Boolean);};

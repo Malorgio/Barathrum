@@ -7,11 +7,21 @@ Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A plan
 ## O lugar
 
 - **Onde:** o fundo da caldeira, x 5880 a 6404, z −386 a 90. Hoje é mata sobre cinza, sem construção.
-- **O Braço:** uma fenda natural que o mar invadiu, não uma vala. Entra por uma garganta de 42 m entre paredões de basalto em colunas, com a corrente e o farol, e abre numa bacia de até 150 m diante do arsenal. A margem norte é torta: pontas de pedra, uma enseada de areia preta e a frente da lava dentro d'água. A margem sul é o cais, reto, feito por gente. O fundo é raso e morno, com vapor.
-- **O vulcão:** o pico que já existe em (5500, −10) sobe para 346 m no ombro de trás e abre uma brecha do lado da cidade. Atrás fica o arco de um vulcão mais velho e mais largo. Tem ravinas, camadas de escória, enxofre na borda, um cone filho na encosta dos banhos e fendas soltando vapor. A cratera fica a 380 m do muro.
+- **O Braço:** uma fenda natural que o mar invadiu, não uma vala. Entra por uma garganta de 42 m entre paredões de basalto em colunas, com a corrente e o farol, e abre numa bacia de até 150 m diante do arsenal. A margem norte é torta: pontas de pedra, uma enseada de areia preta e a frente da lava dentro d'água. A margem sul é o cais, reto, feito por gente. O fundo é raso.
+- **O vulcão:** o pico que já existe em (5500, −10) sobe para 346 m no ombro de trás e abre uma brecha do lado da cidade. Atrás fica o arco de um vulcão mais velho e mais largo. Tem ravinas, camadas de escória, enxofre na borda e um cone filho na encosta dos banhos. A cratera fica a 380 m do muro.
 - **A lava fria:** o rio de pedra da última erupção sai da brecha, desce por fora do muro e termina dentro do Braço. É a cicatriz que explica por que a cidade teme a montanha.
 - **Um arquivo só para a forma:** montanha, lava e água estão em `previas/morviel/terra.js`, usado pela planta e pelo jogo (`ferramentas/morviel.py` gera `16zh`).
 - **Chegada:** pela ponte da Caldeira e pela subida que já existe, mais 1.643 m de estrada nova. Desce pela serra norte e entra pela Ponte das Sete Luzes, vendo a cidade inteira do outro lado da água.
+
+## Matéria e cor (Felipe, 27/12)
+
+- **Mundo ancestral, tom medieval pastel.** Nada de coluna romana, telhado de período moderno nem alvenaria moderna. Sem cruz, sem obelisco, sem fiada de tijolo.
+- **Uma rocha só.** O avermelhado da montanha vale para a região inteira: paredão, cascalho, muralha, ponte e pedra solta saem dele, com basalto escuro no meio. A muralha e a ponte nascem de rocha viva; a pedra lavrada começa onde ela acaba.
+- **Casas:** basalto bruto com reboco de tufo gasto (cal suja, rosa, ocre pálido, lilás cinza, musgo), parede que engorda para o pé, laje fina de basalto ou terra em cima.
+- **Pilares:** basalto de seis lados, como nasce. A Coluna da praça é um feixe natural.
+- **Chão que se funde:** a terra sobe na parede em língua torta (o material lê a altura do terreno), saia de terra no pé, pedra caída, beira de rua que some.
+- **Estrada:** terra pisada com sulco de roda, mato no meio, pedra velha que aflora mais perto da ponte, marcos em pé e resto de muro.
+- **Vulcão adormecido:** brasa, fumaça e vapor desligados. A forma e o rio de pedra fria ficam.
 
 ## Medidas
 
