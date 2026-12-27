@@ -28,7 +28,9 @@ Atualizado em 27/12/2026, começo da tarde. Leia este arquivo primeiro. **Todas 
 7. Adiada por Felipe: a noite na rua de Ukhumar.
 8. **Itens de status, tecla E e espera entre usos (27/12).** Receitas de Felipe revistas (uma erva, um mal), quatro venenos com antídoto próprio, sujeira e sabão, 86 pontos de galho na beira das matas, onze lojas novas fora de Aldermere, saque por bioma e por tipo de inimigo. A tecla E mostra a ação mais urgente e, segurada, as outras. Fórmula, tabelas e limites: [STATUS-E-CINTO.md](STATUS-E-CINTO.md). Código: `89zzm` a `89zzp`. **Todo item novo passa por `tabela` no console**: ela acusa função, ícone, raridade, preço ou lugar que falte. Falta: pintura própria para os itens que ainda usam o retrato 3D (`V8.mesa().L`, campo `icone`), e Felipe sentir os números jogando.
 
-**Não mexer:** Vila do Nevoeiro inicial, Lagoa da Revelação (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
+8. **Capela da Espera (27/12):** a ruína da Lagoa da Revelação foi reformulada por ordem de Felipe: rocha, acessos, torre com piso alto, fogueira azul que acende a dez metros, nado e planícies ([ficha](../previas/capela-da-espera/LEIA.md)). **A textura da alvenaria da ruína não se muda.**
+
+**Não mexer:** Vila do Nevoeiro inicial, a Lagoa da Revelação além do que a ficha da Capela da Espera descreve (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
 
 ## Gente: cabeça, cabelo, barba, rosto e porte (26/12, noite)
 

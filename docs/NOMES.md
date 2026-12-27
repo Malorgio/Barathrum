@@ -17,6 +17,8 @@ Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São s
 
 **Lagoa da Revelação:** mantém o nome e muda de lugar, por ordem de Felipe em 23/12/2026: Vale Afogado, x −3690, z 660, começo do jogo. Ver [COMECO-NO-VALE.md](COMECO-NO-VALE.md).
 
+**Capela da Espera:** a ruína no promontório da Lagoa da Revelação, batizada em 27/12/2026. Ver [ficha](../previas/capela-da-espera/LEIA.md).
+
 **Falta trocar no jogo** a alcunha antiga de Aldermere, em `game-source.html` (linha 1577) e `src/v8/89k-titulo.js` (linha 133). Fazer junto com a entrada da vila nova.
 
 - **Basílica de Aurelia:** era a Casa dos Selos. Os sete selos das guildas continuam dentro dela: selo é elemento da cidade, não o nome dela.

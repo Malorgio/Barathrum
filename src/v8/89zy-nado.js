@@ -1,6 +1,6 @@
 /* ---------- V8.89zy — NADAR ----------
    Aprovado por Felipe em 26/12/2026. ?nado=velho volta ao nado antigo, para comparar. Vale na Lagoa da Revelação e no mar.
-   Nado de peito, cabeça fora d'água: o corpo anda aos impulsos e desliza. Agachar mergulha e, de novo, sobe; o rumo é o do olhar.
+   Nado de peito, cabeça fora d'água: o corpo anda aos impulsos e desliza. Agachar mergulha; embaixo, segurar pulo sobe, segurar agachar desce e um toque curto volta à tona. O rumo é o do olhar.
    Leve e sem fôlego, boia de costas e se recompõe. De placa ou carregado demais, não boia: afunda e anda no fundo enquanto houver ar. */
 if(!/[?&]nado=velho/.test(location.search)){
   const {ss,mix,clamp}=V8,PI=Math.PI,TAU=PI*2,hyp=Math.hypot,L=V8.lagoa2,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion();
@@ -9,9 +9,10 @@ if(!/[?&]nado=velho/.test(location.search)){
   const lago=(x,z)=>{const a=L&&L.agua(x,z);return a&&a[2]==='lago'?a[0]:0;};
   const daqui=()=>{if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
   /* o impulso manda no passo: a água segura, a perna empurra */
-  const pulso=ph=>.42+.95*Math.exp(-Math.pow((ph-.74)/.13,2))+.55*Math.exp(-Math.pow((ph-.30)/.12,2))+.25*ss(.98,.74,ph)*ss(.6,.74,ph);
+  /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
+  const pulso=ph=>.80+.36*Math.exp(-Math.pow((ph-.74)/.17,2))+.20*Math.exp(-Math.pow((ph-.30)/.16,2))+.14*ss(1.,.74,ph)*ss(.6,.74,ph);
   const _ta=terrainAt;terrainAt=function(zn,x,z){const t=_ta(zn,x,z);if(!N.on||!t||!t.water||x!==player.pos.x||z!==player.pos.z)return t;
-    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.62:N.costas>.5?.35:(pesado()?.95:N.d>.4?1.45:corre?2.15:1.5)*(corre&&N.d>.4?1.2:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
+    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.72:N.costas>.5?.45:(pesado()?1.05:N.d>.4?1.95:corre?2.75:1.9)*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
   const _ph=pisoH;pisoH=function(x,z){return N.on&&N.d>.25&&lago(x,z)>1.35?groundH(x,z):_ph(x,z);};
 
   /* ---- corpo: mãos e pés por cinemática inversa ---- */
@@ -75,7 +76,7 @@ if(!/[?&]nado=velho/.test(location.search)){
     N.w+=((N.on?1:0)-N.w)*Math.min(1,dt*(N.on?4.5:5.5));if(!N.on&&N.w<.004)N.w=0;
     if(N.on){N.nivel=nv;if(!(N.sobePier&&N.sobePier()))p.y=0;
       const m=moveDir(),anda=m.mag>.12?1:0,pes=pesado(),A=ARMORS[player.armor],chao=groundH(p.x,p.z),corre=keys.ShiftLeft&&anda;
-      if(V8.agachado){V8.agachado=false;if(pes&&N.d>.4&&N.st>5){N.quer=false;N.st-=4;N.vy=-2.2;som('nado',.4,.7);}else if(N.fundo||N.d>.4)N.quer=false;else if(pes&&N.st<=8&&N.d>.4){}else if(N.st>4){N.quer=true;N.vy=1.3;som('splash',.2,.8);anel(p.x,p.z,1);}}
+      if(V8.agachado){V8.agachado=false;if(pes&&N.d>.4&&N.st>5){N.quer=false;N.st-=4;N.vy=-2.2;som('nado',.4,.7);}else if(N.fundo)N.quer=false;else if(N.d>.4)N.toque=.26;else if(pes&&N.st<=8&&N.d>.4){}else if(N.st>4){N.quer=true;N.vy=1.3;som('splash',.2,.8);anel(p.x,p.z,1);}}
       /* vigor: leve se recompõe parado; placa cobra até quem não anda */
       const g0=N.fundo||pes&&N.quer&&N.d>.4?-5:N.costas>.5?-5:N.d>.4?(anda?1.6:.4):anda?(corre?6.5:1.9):-2.6,gasto=(g0>0?g0*A.stam:g0)+(pes&&!N.fundo&&!(N.quer&&N.d>.4)?2.0:0);
       N.st=clamp(N.st-gasto*dt,0,player.maxSt);player.st=N.st;
@@ -83,11 +84,15 @@ if(!/[?&]nado=velho/.test(location.search)){
       if(pes&&N.d<.4&&N.st<player.maxSt*.4)warnOnce('ferro','O ferro puxa para baixo. Volte para a margem.');else if(!pes||N.st>player.maxSt*.6)survWarn.ferro=false;const afunda=pes&&N.st<=.5;if(afunda)N.quer=true;
       /* fundura */
       const max=Math.max(0,nv-chao-(pes?1.05:.45)-.35),olha=Math.sin(camPitch-.18),v=hyp(player.vel.x,player.vel.z),fr=(player.vel.x*Math.sin(camYaw)+player.vel.z*Math.cos(camYaw));
-      let av=N.quer?(pes?.80:N.d<.9?1.1:clamp(olha*fr*1.1,-1.1,1.1)-.05):N.d>0?-(pes?.75:1.25):0;if(N.fundo&&!N.quer&&N.st<20)av=.2;
-      N.vy+=(av-N.vy)*Math.min(1,dt*2.6);const antes=N.d;N.d=clamp(N.d+N.vy*dt,0,max);if(N.d===0||N.d===max)N.vy=0;if(N.quer&&!pes&&N.vy<0&&N.d<.35)N.quer=false;
+      /* embaixo: o olhar aponta o rumo, a tecla de pulo sobe e a de agachar, segurada, desce; sem nada disso o corpo paira */
+      const cima=N.quer&&!pes&&V8.segurando('pular'),desce=N.quer&&!pes&&!cima&&N.d>.9&&V8.segurando('agachar')&&!(N.toque>0);
+      if(N.toque>0){N.toque-=dt;if(!V8.segurando('agachar')){N.toque=0;N.quer=false;}}/* toque curto: volta à tona */
+      if(N.quer&&!pes&&N.d>.5&&!N.disse){N.disse=1;flashPrompt(V8.tecla('pular')+' sobe · segurar '+V8.tecla('agachar')+' desce · o olhar aponta o rumo');}
+      let av=N.quer?(pes?.80:cima?-1.55:desce?1.45:N.d<.9?1.35:clamp(olha*fr*1.25,-1.5,1.5)-.03):N.d>0?-(pes?.75:1.55):0;if(N.fundo&&!N.quer&&N.st<20)av=.2;
+      N.vy+=(av-N.vy)*Math.min(1,dt*3.4);const antes=N.d;N.d=clamp(N.d+N.vy*dt,0,max);if(N.d===0||N.d===max)N.vy=0;if(N.quer&&!pes&&N.vy<0&&N.d<.35)N.quer=false;
       N.fundo=pes&&N.d>.4&&N.d>=max-.12&&N.quer;if(N.fundo&&N.st>45&&!V8.agachado&&max<1.9)N.quer=false;
       /* ar */
-      const sob=N.d>.42;if(sob){N.ar=Math.max(0,N.ar-dt/(anda?24:30)*(N.st<15?1.35:1));if((boT-=dt)<0){boT=N.ar<.3?.5:1.5+Math.random();bolha(N.ar<.3?7:3);if(Math.random()<.5)som('bolhas',.22);}
+      const sob=N.d>.42;if(sob){N.ar=Math.max(0,N.ar-dt/(anda?(corre?34:44):56)*(N.st<15?1.35:1));if((boT-=dt)<0){boT=N.ar<.3?.5:1.5+Math.random();bolha(N.ar<.3?7:3);if(Math.random()<.5)som('bolhas',.22);}
         if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Suba.');}}
         if(N.ar<=0){player.hp-=dt*9;camShake=Math.max(camShake,.05);if((coT-=dt)<0){coT=1.6;som('gargarejo',.6,1,{prio:1});}if(player.hp<=0){player.hp=0;die();return;}}}
       else{if(antes>.42){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
