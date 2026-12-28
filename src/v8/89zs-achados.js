@@ -75,6 +75,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
   /* ---- a obra só existe perto de quem anda ---- */
   const TER={};for(const[k,c]of Object.entries({areia:0xb39a68,gelo:0xaab4c0,cinza:0x45413e,mar:0x8a7f6a,mata:0x4a3f2c,campo:0x5a4d34})){TER[k]=terraM.clone();TER[k].color.set(c);TER[k].userData.v8a=true;}
   const MT={m:madF,p:pedF,f:ferF,b:barroM,c:panoM,o:ossoM};
+  A.TIPO=TIPO;A.MT=MT;/* o fundo do mar usa os mesmos baús (89zzs) */
   const ergue=q=>{const L={m:[],p:[],f:[],b:[],c:[],o:[],t:[],M:[],F:[]},g=new THREE.Group(),ab=A.aberto.has(q.i),ex=TIPO[q.t].eixo;g.userData.ab=ab;TIPO[q.t].obra(L,V8.rnd(q.i*71+9),ab);if(ex){const p=q.tampa=new THREE.Group();p.position.set(0,ex[0],ex[1]);p.rotation.x=q.ang=ab?ex[2]:0;g.add(p);for(const k of['M','F'])if(L[k].length){const o=V8.junta(L[k],MT[k.toLowerCase()],'achados');o.position.set(0,-ex[0],-ex[1]);p.add(o);}delete L.M;delete L.F;}for(const k in L)if(L[k].length){const o=V8.junta(L[k],k==='t'?TER[q.b]:MT[k],'achados',k!=='t');g.add(o);}const h=groundH(q.x,q.z),e=.9,n=V((groundH(q.x-e,q.z)-groundH(q.x+e,q.z))/(2*e),1,(groundH(q.x,q.z-e)-groundH(q.x,q.z+e))/(2*e)).normalize();g.position.set(q.x,h-.02,q.z);g.quaternion.setFromUnitVectors(V(0,1,0),n).multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),q.g));g.userData.keep=true;scene.add(g);q.g3=g;marca(q);};
   const tira=q=>{q.g3.traverse(m=>m.isMesh&&m.geometry.dispose());scene.remove(q.g3);q.g3=q.tampa=null;};
   let tp=0,bat=false;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);

@@ -396,3 +396,7 @@ Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [P
 `assets/leito/` (estradas) e `assets/teropolitata/` são cópias menores de fotos do Poly Haven, CC0, já listadas acima: sandstone_blocks_05 e 08, monastery_stone_floor, seaworn_stone_tiles, dark_wooden_planks, damaged_plaster, clay_roof_tiles_02, weathered_brown_planks, castle_wall_slates (`seco`), marble_01 e a terra da Europa esquecida.
 
 Para Elysum: [multicolored_pebble_floor](https://polyhaven.com/a/multicolored_pebble_floor), Poly Haven, CC0; duas fotos de 1024 px baixadas em 27/12/2026 (0,9 MB e 1,0 MB), comprimidas em `assets/elysum/`. A pedra das muralhas é a old_stone_wall já creditada acima (Poly Haven, CC0), copiada como `bruta-c` e `bruta-n`.
+
+## Fundo do Seixo (27/12/2026)
+
+Quatro matérias do [Poly Haven](https://polyhaven.com), CC0, em 1K, cor e relevo, reduzidas a 768 px em `assets/submerso/`: [coast_sand_04](https://polyhaven.com/a/coast_sand_04) (`areia`; baixados 1,0 e 1,3 MB), [shell_floor_01](https://polyhaven.com/a/shell_floor_01) (`concha`; 0,8 e 1,4 MB), [coral_mud_01](https://polyhaven.com/a/coral_mud_01) (`crosta`; 0,8 e 1,2 MB) e [seaworn_sandstone_brick](https://polyhaven.com/a/seaworn_sandstone_brick) (`cantaria`; 0,5 e 1,0 MB). A madeira da nau é a que o jogo já usa. Modelos, plantas e bichos são feitos no código. Nenhum som novo.

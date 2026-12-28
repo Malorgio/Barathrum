@@ -29,6 +29,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
 | Bioma frio | serra ao norte de Aldermere, Dentes Brancos e arredores de Hrafnvik refeitos e no jogo em 27/12 ([ficha](SERRA-DA-GEADA-VELHA.md)) | FPS correndo e em tela cheia; som próprio |
 | Mata sem Fundo | floresta antiga e trilhas aprovadas por Felipe e ligadas no jogo em 27/12 ([ficha](MATA-SEM-FUNDO.md)) | chão branco com neve; riacho e mirantes; som e bichos |
+| Fundo do Seixo, o mergulho | no jogo em 27/12: baía inteira, sete baús, ar preso, câmera e colisão; caráter próprio nas outras águas ([ficha](SUBMERSO.md)) | o olhar de Felipe; Felipe mergulhar com as mãos; ruína própria na Lagoa e em Hrafnvik, se ele quiser |
 | Charco das Vigias e Mata Afogada | no jogo em 27/12, provados a pé: chão, água, plantas, caminhos, fogos, nave afundada, fachos e sobrevivência por fundura ([ficha](CHARCO-E-MATA-AFOGADA.md)) | Felipe ver as fotos; sons próprios; quadro com o Mac livre |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; som, placas e mapa em 24/12; muros, portões, arrimo da horta e estrada do lago refeitos em 28/12 | controle de verdade; barranco acima da horta; FPS com os moradores, quando voltarem |
 | Moradores | tirados do jogo em 27/12 por ordem de Felipe; lojas viraram caixa | reconstruir o elenco, depois das cidades |
