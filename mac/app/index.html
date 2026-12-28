@@ -69122,8 +69122,8 @@ V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
   const bU={det:{value:detT},uTime:V8.uTime,uWet:{value:0}};V8.bodyU=bU;
   /* chama na mão fica a um palmo do braço: a queda da luz não pode ir ao infinito perto da fonte, senão a manga vira uma mancha laranja. De longe a conta é a mesma */
   V8.luzMansa=T3.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 26.0 * exp( -1.1 * lightDistance ) )');if(V8.luzMansa===T3.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
-  V8.bodyMat=function(){const m=new T3.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,side:T3.DoubleSide,envMapIntensity:1});m.userData.v8a=true;
-    const uH=V8.H.uni();m.userData.ex=uH;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,bU,uH);
+  V8.bodyMat=function(ex,pre){const m=new T3.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,side:T3.DoubleSide,envMapIntensity:1});m.userData.v8a=true;
+    const uH=ex||V8.H.uni();m.userData.ex=uH;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,bU,uH);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aS;attribute vec2 aFt;varying vec4 vS;varying vec2 vDu,vFt;varying vec3 vBp;uniform float uTime,uAnd;\n'+V8.H.GLSL)
         .replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nvec3 v8dp,v8dn;v8rosto(v8dp,v8dn);objectNormal=normalize(objectNormal+v8dn);')
         .replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -69193,7 +69193,12 @@ V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
         else if(fd>0.01){vec2 dux=dFdx(vDu),duy=dFdy(vDu);float hx=(dH(vDu+dux)-gH)*st*fd,hy=(dH(vDu+duy)-gH)*st*fd;if(gC<3.6){float mk=(gC<.5?.030:gC<1.6?.018:.006)*(1.-smoothstep(12.,26.,length(vViewPosition)));hx+=(mH(vDu+dux)-gM)*mk;hy+=(mH(vDu+duy)-gM)*mk;}if(gC>.2&&gC<.3){float q0=gQ(vFt);hx+=clamp(gQ(vFt+dFdx(vFt))-q0,-.5,.5)*.009*fd;hy+=clamp(gQ(vFt+dFdy(vFt))-q0,-.5,.5)*.009*fd;}
           vec3 sx=dFdx(-vViewPosition),sy=dFdy(-vViewPosition),r1=cross(sy,normal),r2=cross(normal,sx);float dt=dot(sx,r1)*faceDirection;
           vec3 gr=sign(dt)*(hx*r1+hy*r2);normal=normalize(abs(dt)*normal-gr);}}`);};
-    m.customProgramCacheKey=()=>'v8corpo22';return m;};
+    if(pre){/* só a profundidade: a mesma conta de vértice e os mesmos recortes, sem pintar nada */const f=m.onBeforeCompile,g='float roughnessFactor=gR';m.onBeforeCompile=sh=>{f(sh);if(sh.fragmentShader.split(g).length!==2)throw new Error('corpo: gancho da profundidade');sh.fragmentShader=sh.fragmentShader.replace(g,'gl_FragColor=vec4(0.);return;'+g);};m.colorWrite=false;m.polygonOffset=true;m.polygonOffsetFactor=1;m.polygonOffsetUnits=2;m.name='corpoPre';}
+    m.customProgramCacheKey=()=>pre?'v8corpo22pre':'v8corpo22';return m;};
+  /* 28/12: o corpo do jogador pintava também o que ele mesmo esconde (avesso, camada de baixo): 16 a 20 ms no M1. Primeiro a profundidade, depois a pintura só do que se vê. A peça segue o corpo sozinha: malha, ossos e camada são os dele */
+  V8.corpoPre=b=>{const m0=b.material,o=new T3.SkinnedMesh(b.geometry,V8.bodyMat(m0.userData.ex,1)),liga=(k,get)=>Object.defineProperty(o,k,{configurable:true,enumerable:true,get,set(){}});o.bind(b.skeleton,b.bindMatrix);
+    liga('geometry',()=>b.geometry);liga('skeleton',()=>b.skeleton);liga('layers',()=>b.layers);liga('boundingSphere',()=>b.boundingSphere);liga('castShadow',()=>false);liga('visible',()=>!V8.semPre&&b.material===m0);
+    o.renderOrder=-20;o.name='corpoPre';o.userData.keep=o.userData.pre=true;b.add(o);return o;};
 
   /* cicatrizes, no mesmo plano do rosto: [x1,y1,x2,y2,largura,queimadura] */
   const CIC=V8.CIC={olho:[[.022,.072,.033,-.030,.0017]],face:[[.064,.012,.030,-.046,.0019]],boca:[[.011,-.016,.020,-.074,.0015]],nariz:[[-.028,.022,.024,.004,.0015]],testa:[[-.020,.094,.032,.058,.0017]],queixo:[[-.012,-.060,.026,-.078,.0016]],garra:[[.014,.072,.030,-.044,.0015],[.028,.076,.047,-.040,.0018],[.044,.066,.064,-.030,.0015]],queimado:[[.072,.030,.060,-.050,.030,1]]};
@@ -69688,7 +69693,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     const geo=V8.buildBody(m,sp);
     if(k.body){k.body.geometry.dispose();k.body.geometry=geo;}
     else{const mesh=new T3.SkinnedMesh(geo,V8.bodyMat());mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=true;mesh.boundingSphere=geo.boundingSphere.clone();
-      mesh.userData.corpo=true;k.g.add(mesh);k.body=mesh;mesh.bind(new T3.Skeleton(bones,inv),new T3.Matrix4());reg.push(k);}
+      mesh.userData.corpo=true;k.g.add(mesh);k.body=mesh;mesh.bind(new T3.Skeleton(bones,inv),new T3.Matrix4());reg.push(k);if(k===P)V8.corpoPre(mesh);}
     k.body.skeleton.boneInverses=inv;
     if(k.chapa){k.g.remove(k.chapa);k.chapa.geometry.dispose();k.chapa=null;}
     if(geo.userData.chapa){const c=k.chapa=new T3.SkinnedMesh(geo.userData.chapa,k===P?V8.chapaDele:V8.chapaM);c.castShadow=!!sp.player;c.receiveShadow=true;c.userData.keep=c.userData.corpo=true;c.boundingSphere=geo.boundingSphere.clone();k.g.add(c);c.bind(k.body.skeleton,new T3.Matrix4());}
@@ -69786,7 +69791,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
    V8.fixBlade=G=>{fix(G);cabo(G);V8.empunha(G);};for(const k of reg)if(k.sword&&k!==P)V8.fixBlade(k.sword);}
 
   /* cópia para o retrato do inventário: religa a malha aos ossos da cópia */
-  P.g.clone=function(){const src=[],dst=[];const inner=new T3.Group();const copy=(a,b)=>{src.push(a);dst.push(b);for(const ch of a.children){if(ch.isLight)continue;let n;
+  P.g.clone=function(){const src=[],dst=[];const inner=new T3.Group();const copy=(a,b)=>{src.push(a);dst.push(b);for(const ch of a.children){if(ch.isLight||ch.userData.pre)continue;let n;
         if(ch.isSkinnedMesh){n=new T3.SkinnedMesh(ch.geometry,ch.material);n.userData.re=ch;n.frustumCulled=false;}else n=ch.clone(false);b.add(n);copy(ch,n);}};
     copy(P.g,inner);inner.traverse(o=>{if(o.isSkinnedMesh){const s=o.userData.re.skeleton;o.bind(new T3.Skeleton(s.bones.map(q=>dst[src.indexOf(q)]),s.boneInverses.map(q=>q.clone())),new T3.Matrix4());o.userData={};}});
     for(const [n,x,z] of[['armL',0,-0.14],['armR',0,0.14]]){const q=dst[src.indexOf(P[n])];q.rotation.set(x,0,z);}
