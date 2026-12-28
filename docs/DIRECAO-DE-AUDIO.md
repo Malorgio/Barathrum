@@ -99,6 +99,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 
 ## Música rara e primeira voz (28/12)
 
+- **Música aprovada por Felipe em 28/12**, pelos trechos.
 - **Cenas:** `antigo` (Círculo Ancestral, castelo, catedral, Vale do Rei Afogado), `luto` (cemitério, bosque morto, Mata Afogada, Derradeira), `fiorde` (Hrafnvik e terra do gelo), `deserto` (terra seca e Ukhumar) e `pressagio` (mata, brejo e Vila do Nevoeiro, só no escuro ou na névoa). Fora daí não há música.
 - **Quando:** primeira vez depois de dois a quatro minutos de calma; depois, de sete a catorze minutos. O perigo apaga em um segundo e meio.
 - **Instrumentos:** 28 notas em `assets/instrumentos/`, num pacote à parte que só abre na hora de tocar (cerca de 60 ms). Cortadas por `ferramentas/som/instrumentos.py`. O saltério de arco, tocado mais lento e grave, faz o papel da tagelharpa.
@@ -109,7 +110,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 
 ## Respiração, passos e corpo (28/12)
 
-- **Respiração aprovada por Felipe em 28/12**, pelo trecho da corrida.
+- **Respiração, passos, frio e dor aprovados por Felipe em 28/12**, pelos trechos.
 - **Quem respira:** ofego, tosse, suspiro e gemido contínuo são quase todos do mesmo homem (Drkvixn91). A respiração curta e a gasta são de outros dois; os gritos de esforço e dor, de qubodup.
 - **Escolha e corte:** pelo espectro e pela energia, não de ouvido. Três ventos ficaram de fora: um com pássaro que se repetiria, um quase só chiado, um curto demais.
 - **Passo por chão, andando:** neve, mata, lama, tábua, relva na chuva e pedra na chuva tocaram a família certa, 11 a 19 passos cada, de 1 a 4 dB acima do ambiente (relva na chuva fica 3 dB abaixo). Tábua e pedra foram medidas com o chão forçado no teste.
