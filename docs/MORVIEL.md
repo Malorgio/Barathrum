@@ -1,6 +1,6 @@
 # Morviel
 
-Cidade bizantina ao pé de um vulcão ativo, na Ilha da Caldeira. **Fase 1, planta cotada: feita em 27/12, ainda não vista por Felipe.** Nada no jogo ainda.
+Cidade bizantina ao pé de um vulcão ativo, na Ilha da Caldeira. **No jogo desde 28/12, ligada por ordem de Felipe**, que viu as fotos e aprovou as cores. `?morviel=0` desliga, para comparar. Faltam gente, sons, interiores e ponto de descanso.
 
 Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A planta (`previas/morviel/planta.js`) manda na obra. Os nomes de ruas e prédios são provisórios; só "Morviel" é definitivo.
 
@@ -61,7 +61,25 @@ Inspiração, não cópia: nenhum prédio repete monumento real.
 
 ## Conferido na planta, e o que falta
 
-`MORVIEL.confere()`, sem erro: ruas ligadas entre si, rampas, cortes, prédios que não se tocam nem invadem rua e que dão para uma rua. O relevo é o do jogo, medido em 27/12 a cada 10 m. **Nada foi medido em FPS**: só dá para medir com a prévia. Meta: 30 FPS estáveis no M1.
+`MORVIEL.confere()`, sem erro: ruas ligadas entre si, rampas, cortes, prédios que não se tocam nem invadem rua e que dão para uma rua. O relevo é o do jogo, medido em 27/12 a cada 10 m. O peso no jogo está abaixo.
+
+## Chão aprovado e peso (28/12)
+
+- **Referência de cor:** as fotos de 27/12, 13h58. Às 17h23 daquele dia o ruído do chão mudou na ilha inteira e tirou do lugar as manchas de ferrugem e oliva; à noite o deserto rochoso entrou por cima. Num raio de 800 m da cidade, sumindo até 1.180 m, vale o ruído de antes e o deserto não entra (`RUIDO` e `mvL` em `89x-ilha-chao.js`; pedras e moitas em `89y` e `89yb`). Água e copas não mudaram.
+- **Moitas do campo:** mais baixas que nas fotos aprovadas, pelo ajuste de 27/12, 14h06.
+- **Ao chegar de repente** aparece por segundos um corte reto no chão: é o quadro de perto ainda carregando. Com tudo montado não há corte.
+
+Peso no MacBook Air M1, 1920 × 1080, mediana por quadro, uma rodada de cada (a máquina varia uns 3 ms, e a vista do alto variou mais). Meta: 33 ms.
+
+| Lugar | Morviel ligada | desligada |
+|---|---|---|
+| Ponte | 29,9 ms (47 qps) | 29,4 ms |
+| Rua Coberta | 34,4 ms (37 qps) | 35,4 ms |
+| Praça | 21,2 ms (58 qps) | 28,2 ms |
+| Cais | 23,7 ms (57 qps) | 16,3 ms |
+| Do alto, a 95 m do chão | 34 a 41 ms (35 qps) | 18,9 ms |
+
+A Rua Coberta passa um pouco da meta com ou sem a cidade: o peso ali é da cena em volta, não das casas.
 
 Ao construir:
 
