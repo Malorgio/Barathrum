@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 27/12/2026, começo da tarde. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 28/12/2026, noite. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
@@ -60,6 +60,8 @@ Atualizado em 27/12/2026, começo da tarde. Leia este arquivo primeiro. **Todas 
     - [x] **Mão que segura a arma** (`punho`, em `89zzq-corpo-vivo.js`): o punho gira até o túnel dos dedos ficar na linha do cabo, nas duas vistas. O ponto onde o cabo passa é `V8.PALMA` (`41-armaria.js`), medido na malha.
     - [x] **Objetos lowpoly**, primeira leva: ossos, crânios, montes de terra e tijolo de turfa saem de `89ya-ossos.js` (use de lá, não de cilindro e bola); bichos com orelha em concha, um olho só e pata sem degrau (`45-bichos.js`); planta do charco some antes de encostar na câmera. pedra solta com forma quebrada e textura lida pelos três lados (`V8.rochaM` e `V8.tresLados`, em `20-territorio.js`; a foto `rock_wall_08` é de muro e não serve para pedra solta). **Falta:** varrer o resto do mapa.
     - [x] **Lua** redonda, menor e sempre atrás da serra (`89zj-ceu-noite.js`); **espuma** da costa sem degrau, em renda (`84f-costa.js`). **Litoral** (`89zzz3-litoral.js`): sargaço na linha da maré, tronco lavado e galho. **Falta:** barranco de textura esticada e poças.
+
+22. **Montarias voadoras (28/12, pedido de Felipe), só itens de teste e mecânica.** Drake, quimera e cavalo de chama azul: `voadora <nome>` no console ou o apito de cada um. Teclas, regras, arquivos e o que falta: [MONTARIAS-VOADORAS.md](MONTARIAS-VOADORAS.md). Sem missão, ninho ou venda, por ordem dele.
 
 **Não mexer:** a Lagoa da Revelação além do que a ficha da Capela da Espera descreve (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
 
@@ -188,7 +190,7 @@ Pedido: priorizar os sons, tirar os simples, focar em imersão. Só gravação; 
 - [x] **Memórias, Ecos e Remorso:** três tipos de fantasma translúcido, em lugar de morte, guerra e penitência. Repetem gesto e frase; atacam quem pega o item do lugar ou demora; somem ao amanhecer ou quando se devolve o que guardam. No jogo desde 26/12, com prova sem erro. No M1, à noite, 1280×720: em geral 30 a 55 FPS, com leituras isoladas de 19 (chegada) e 29
 - [x] **Tormento, o cavalo em chamas:** raro, à noite; rastro de fogo e som de casco levam para perto de um mausoléu. Sem marcador; perder o rastro perde o evento. No jogo desde 26/12, com prova sem erro. No M1, à noite, 1280×720: 28 a 37 FPS (31 a 34 sem ele)
 - [ ] **Nove reis e seus mausoléus:** manto, coroa e drake. Chefe raro; deixa drake, arma, armadura e manto com história. Inspiração, nunca cópia
-- [ ] **Drake de voo como montaria:** rara, com custo de sobrevivência e medo nas cidades
+- [x] **Drake de voo como montaria:** voa desde 28/12, para teste ([ficha](MONTARIAS-VOADORAS.md)); raridade, custo de sobrevivência e medo nas cidades não foram feitos, por ordem de Felipe
 - [ ] **Maldições:** o Penitente (morto-vivo) ou o Aceso (demônio), nunca os dois. Estágios mudam corpo e mundo; a cura custa nível, item único e penitência
 
 ### D. Sandbox e sistemas

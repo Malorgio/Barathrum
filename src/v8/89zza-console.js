@@ -36,6 +36,8 @@ console_:{
   G('Personagem','morrer','morre aqui e deixa o Lume no chão','',()=>{S.god=false;K.marca();K.fecha();player.rollT=player.hurtT=0;damagePlayer(99999,{trueDmg:true,attackerName:'o console'});});
   G('Personagem','cavalo','dá um cavalo ao seu lado','cavalo [aldeia | viagem | guerra]',a=>{const M=V8.montaria;if(!M)return diz('Sem abrigo de cavalos neste mundo.','e');const t=sem(a[0]||'viagem'),q=V8.saveExtra();if(!['aldeia','viagem','guerra','carga'].includes(t))return diz('Uso: cavalo aldeia, viagem, carga ou guerra','e');
     q.cavalo={...q.cavalo,tipo:t,morto:0,hp:200,conf:95,fome:100,sede:100,fol:1,montado:0,x:player.pos.x+Math.cos(player.yaw)*3,z:player.pos.z-Math.sin(player.yaw)*3,yaw:player.yaw};V8.applyExtra(q);diz(M.tipo?'Cavalo de '+M.tipo+'. O chama.':'Não existe cavalo de '+t+'.',M.tipo?'':'e');},()=>['aldeia','viagem','carga','guerra']);
+  G('Personagem','voadora','chama uma montaria voadora e põe o apito dela na bolsa','voadora <drake | quimera | azul | fora>',a=>{const M=V8.voadoras,t=sem(a[0]||'');if(!M)return diz('Sem montaria voadora neste mundo.','e');if(t==='fora'){M.some();return diz('Foi embora.');}const I={drake:'apDrake',quimera:'apQuimera',azul:'apChama'};if(!I[t])return diz('Uso: voadora drake, quimera, azul ou fora','e');
+    if(!(player.kit['con_'+I[t]]>0))V8.dar('k:con_'+I[t],1);M.chama(t);diz(M.F[t].n+'. Pular levanta voo, agachar desce, correr acelera.');},()=>['drake','quimera','azul','fora']);
 
   /* ================= MUNDO ================= */
   const CL=()=>WEATHERS.map(w=>({id:w.kind,n:w.label}));

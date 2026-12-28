@@ -24,7 +24,7 @@ sinais:{
   {const o=C.ruido;C.ruido=()=>Math.max(o(),player.shieldType&&TB[player.shieldType]||0);}
   const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;
     /* o pavês: andar com ele custa fôlego, correr custa mais */
-    if(player.shieldType==='torre'&&P.shield.visible&&!(V8.montaria&&V8.montaria.montado)){const v=Math.hypot(player.vel.x,player.vel.z);if(v>1.2)player.st=Math.max(0,player.st-dt*(v>5?5:1.4));}
+    if(player.shieldType==='torre'&&P.shield.visible&&!(V8.montado&&V8.montado())){const v=Math.hypot(player.vel.x,player.vel.z);if(v>1.2)player.st=Math.max(0,player.st-dt*(v>5?5:1.4));}
     if((t-=dt)>0)return;t=1;if(player.zone!=='vila'||player.armor!=='bandas'||F.dia===gameDay||dlgOpen||marketOpen||V8.fazendo())return;
     const c=capitao();if(!c||!c.g||!c.g.visible||c.hostile)return;const d=Math.hypot(c.pos.x-player.pos.x,c.pos.z-player.pos.z);if(d<(F.coberta()?1.8:5.5))F.pergunta();};
   const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),farda:{dia:F.dia,recusou:F.recusou}});

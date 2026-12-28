@@ -30,7 +30,7 @@
    {w:[1,0,0],k:[[0,.40,-.50,.40,.05,.40,.90],[.22,.46,-.24,-.05,-.08,.05,1],[.40,.12,-.10,1.02,-.05,-.01,1],[.54,.14,-.13,.96,-.05,0,1],[.76,.34,-.42,.46,0,.15,1],[1,.40,-.50,.40,.05,.40,.90]]}];/* 5 estocada */
   /* o tronco carrega o golpe: abre para trás, solta à frente da mão e volta devagar. [abre, fecha, curva para trás, curva para a frente, avanço] */
   const TRONCO=[[.46,-.42,-.10,.26,.13],[-.44,.38,-.04,.14,.08],[.42,-.46,-.08,.20,.12],[-.42,.40,-.03,.12,.08],[.18,-.12,-.18,.38,.14],[.44,-.50,-.04,.16,.19]],s_=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
-  V8.avanco=()=>{const em=P.em;if(!em||!(em.gol>.01)||!(player.atkT>0)||V8.montaria&&V8.montaria.montado)return 0;const t=em.fase,A=TRONCO[em.jeito||0][4];return em.gol*(-.35*A*s_(0,.22,t)*(1-s_(.24,.40,t))+A*s_(.24,.42,t)*(1-s_(.56,.96,t)));};
+  V8.avanco=()=>{const em=P.em;if(!em||!(em.gol>.01)||!(player.atkT>0)||V8.montado&&V8.montado())return 0;const t=em.fase,A=TRONCO[em.jeito||0][4];return em.gol*(-.35*A*s_(0,.22,t)*(1-s_(.24,.40,t))+A*s_(.24,.42,t)*(1-s_(.56,.96,t)));};
   const BORDAO=new Set(['bordao','cajado','remo','pa','enxada']);
   /* qual golpe: conforme a arma, o lugar na sequência e se as duas mãos estão livres */
   V8.jeitoGolpe=()=>{const M=V8.ARMAS[player.weapon];if(!M)return 0;const n=((player.combo||1)-1)%3,pes=player.atkHeavy||player.charging,fam=M[4],um=V8.tochaL||!V8.duasMaos(player.weapon);

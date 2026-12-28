@@ -11,7 +11,7 @@ estados:{
   const REL=V8.relevo,C=V8.camada||{};let tq=0,sol=0,sede0=null;
   const forca=()=>{if(player.zone!=='vila'||!REL)return 0;const x=player.pos.x,z=player.pos.z,q=n=>REL.peso(n,x,z)||0,h=dayCycle.hour,alto=Math.max(0,Math.min(1,(h-8)/2,(18.5-h)/2)),t=player.terrain||{};
     const cinza=q('cinza')*.38/* o chão da cinza é quente até de noite */,s=alto*Math.min(1,q('areia')+q('seco')*.7+q('cinza')*.35)*(1-Math.min(1,(weather.cur.rainAmt||0)*3));return t.water||t.shelter?0:Math.min(1,s+cinza);};
-  const calor=dt=>{if((tq-=dt)<0){tq=.5;sol=forca();}const v=H(player.vel.x,player.vel.z),monta=V8.montaria&&V8.montaria.montado;
+  const calor=dt=>{if((tq-=dt)<0){tq=.5;sol=forca();}const v=H(player.vel.x,player.vel.z),monta=V8.montado&&V8.montado();
     if(sede0!==null&&player.thirst-sede0>8)player.calor=Math.max(0,player.calor-38);sede0=player.thirst;
     const sobe=sol>.12?sol*(.20+.34*(C.abafa?Math.min(1.4,C.abafa()):0)+(v>5&&!monta?.20:0)):0,desce=(player.wet>30?2.4:0)+(sol<.12?.8:0)+(player.terrain&&player.terrain.shelter?.7:0)+(player.cold>45?.8:0);
     player.calor=clamp(player.calor+(sobe-desce)*dt,0,100);

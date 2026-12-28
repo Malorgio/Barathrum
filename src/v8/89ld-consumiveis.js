@@ -85,7 +85,11 @@ consumiveis:{
    antidoto:['Antídoto amargo',.15,120,64,'remédio',3,'Beber',1.4,()=>V8.apuro.antidoto(),'Corta o veneno que está correndo.','Dois dias de fôlego curto.','Carvão moído, losna e fel. Quem prova, lembra.'],
    venenoRato:['Veneno de rato',.2,0,16,'ofício',2,'Pôr na comida',2.6,()=>V8.apuro.isca(),'Misturado em comida, mata devagar quem comer.','Quem vende guarda a sua cara.','Pó cinza num saquinho com um rato riscado.'],
    corda:['Corda',2,0,36,'ofício',1,'Amarrar e descer',4,()=>V8.apuro.corda(),'Desce até dez metros, e fica para subir de volta.','Molhada, o nó cede.','Cânhamo de Salmoura, dez metros, cheiro de cais.'],
-   cola:['Cola de peixe',.2,30,16,'ofício',3,'Colar',5,()=>arma(w=>MAD.test(w),.45,'Fede, mas segura. Deixa secar.','Isso não se cola.'),'Conserta cabo, arco e haste até três quartos.','Fede.','Fede quente, segura flecha e cadeira.']};
+   cola:['Cola de peixe',.2,30,16,'ofício',3,'Colar',5,()=>arma(w=>MAD.test(w),.45,'Fede, mas segura. Deixa secar.','Isso não se cola.'),'Conserta cabo, arco e haste até três quartos.','Fede.','Fede quente, segura flecha e cadeira.'],
+   /* só para teste (89zlv): ninguém vende, ninguém larga */
+   apDrake:['Apito do drake',.05,0,0,'ofício',1,'Soprar',1.6,()=>{V8.voadoras&&V8.voadoras.chama('drake');return false;},'Chama o drake. Soprado de novo ao lado dele, manda embora.','Precisa de céu aberto e chão firme.','Osso de asa, oco de nascença.'],
+   apQuimera:['Apito da quimera',.1,0,0,'ofício',1,'Soprar',1.6,()=>{V8.voadoras&&V8.voadoras.chama('quimera');return false;},'Chama a quimera. Soprado de novo ao lado dela, manda embora.','Precisa de céu aberto e chão firme.','Ponta de chifre de carneiro.'],
+   apChama:['Apito do cavalo de chama',.1,0,0,'ofício',1,'Soprar',1.6,()=>{V8.voadoras&&V8.voadoras.chama('azul');return false;},'Chama o cavalo de chama azul. Soprado de novo ao lado dele, manda embora.','Precisa de céu aberto e chão firme.','Ferro queimado, morno em qualquer dia.']};
   for(const id in D){const d=D[id],k='con_'+id;player.kit[k]=player.kit[k]||0;KIT_KG[k]=d[1];KIT_NAME[k]=d[0];
     IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],d[0],d[4],[1,/tocha/.test(id)?2:1],d[5],d[2],d[3],d[11]];}
   IT['c:food'][1]='Pão preto';IT['c:bandage'][1]='Curativo de linho';IT['g:lenha']&&(IT['g:lenha'][1]='Lenha seca');
@@ -99,7 +103,7 @@ consumiveis:{
   const _th=tryHeal;tryHeal=function(){if(started&&!player.dead&&player.healT<=0&&player.bleed<=0&&C.cura>=17&&player.hp<player.maxHp)return fe('O pano ainda está trabalhando. Dá tempo a ele.');return _th();};
   /* ---- usar ---- */
   const _ue=V8.usoExtra;V8.usoExtra=k=>{const id=k.startsWith('k:con_')&&k.slice(6),d=id&&D[id];if(!d)return _ue?_ue(k):null;const kk='con_'+id;
-    return[d[6],it=>{if(conta(kk)<=0)return;const verbo={Comer:'comendo',Beber:'bebendo',Tomar:'tomando',Costurar:'costurando',Amolar:'amolando',Amarrar:'amarrando','Amarrar e descer':'amarrando a corda','Pôr na comida':'misturando',Acender:'acendendo'}[d[6]]||'usando',est=(it&&it.est)||(d[2]?['fresco','passado','podre'].find(q=>V8.soma(k,q)>0):'')||'';
+    return[d[6],it=>{if(conta(kk)<=0)return;const verbo={Comer:'comendo',Beber:'bebendo',Tomar:'tomando',Costurar:'costurando',Amolar:'amolando',Amarrar:'amarrando','Amarrar e descer':'amarrando a corda','Pôr na comida':'misturando',Acender:'acendendo',Soprar:'soprando o apito'}[d[6]]||'usando',est=(it&&it.est)||(d[2]?['fresco','passado','podre'].find(q=>V8.soma(k,q)>0):'')||'';
       V8.faz(verbo,d[7],()=>{if(conta(kk)<=0)return;const h=player.hunger,q=d[8]();if(q===false)return;
         if(d[12]){C.uso[kk]=(C.uso[kk]||0)+1;if(C.uso[kk]<d[12])return;C.uso[kk]=0;fe(d[0]+': acabou na sua mão.');}
         V8.tiraItem({k,est},1);

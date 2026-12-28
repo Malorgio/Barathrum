@@ -31,7 +31,7 @@ urgencia:{
     return L.sort((a,b)=>a.u-b.u);};
   /* ---- a falta, dita uma vez quando o mal começa ---- */
   const FALTA=[['sangue',()=>player.bleed>0,10,14,'Sem curativo. Pano rasgado também segura.'],['veneno',()=>A.E.ven>0,20,23,()=>'Sem antídoto. Isto é '+O.NOMEV[A.E.tipo]+'.'],['gelo',()=>player.cold>82,30,34,'Nada quente à mão. Ache fogo.'],['doente',()=>player.diseases.length>0,40,41,()=>'Doente, e sem o remédio. '+({febre:'Pede branca-de-cova.',infeccao:'Pede pano-verde.',pantano:'Pede salsa-d\'água.',tosse:'Pede fecha-cedo.'}[player.diseases[0].id]||'')],['sede',()=>player.thirst<SEDE,50,52,'Cantil vazio. Rio, poço ou taverna.'],['fome',()=>player.hunger<FOME,55,57,'Nada para comer na mochila.']],dito={};
-  const pausa_=()=>calmo<10||!!conv||!!V8.cena||player.dead||V8.carga||(V8.fazendo&&V8.fazendo())||player.healT>0||player.swimming&&!O.agua()||V8.montaria&&V8.montaria.montado;
+  const pausa_=()=>calmo<10||!!conv||!!V8.cena||player.dead||V8.carga||(V8.fazendo&&V8.fazendo())||player.healT>0||player.swimming&&!O.agua()||V8.montado&&V8.montado();
   let cache=[],tc=0,passa=false,base=null,main=null,resto=[];
   const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(passa||!started||player.dead)return b;base=b;
     if(pausa_()){main=b;resto=[];return b;}

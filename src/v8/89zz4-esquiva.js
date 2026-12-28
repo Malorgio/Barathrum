@@ -59,7 +59,7 @@
   const _tr=tryRoll,_md=moveDir;
   const comeca=()=>{
     if(started&&!player.dead&&!player.swimming&&preso()){fila={f:comeca,t:.32,d:dir()};return;}
-    if(!started||player.dead||player.swimming||player.healT>0||player.rollT>0||V8.montaria&&V8.montaria.montado)return V8.montaria&&V8.montaria.montado?_tr():undefined;
+    if(!started||player.dead||player.swimming||player.healT>0||player.rollT>0||V8.montado&&V8.montado())return V8.montado&&V8.montado()?_tr():undefined;
     if(player.atkT>0||player.hurtT>.18)return;/* o golpe dado é golpe pago: 70 guarda o toque por um instante */
     const f=fila&&fila.d||dir(),demais=encumbrance()>1.3,tipo=!f||demais?'passo':'rola',c=conta(tipo);
     if(player.st<c.custo*.30){flashPrompt('Sem fôlego.');return;}

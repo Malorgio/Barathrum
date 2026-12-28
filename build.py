@@ -93,6 +93,7 @@ dados['caes'] = pacote('caes', arquivos('assets/caes'))  # Matilha Pestilenta e 
 dados['feras'] = pacote('feras', arquivos('assets/feras'))  # Urso Faminto e Javali atroz, o covil e o roçado
 dados['mae'] = pacote('mae', arquivos('assets/mae'))  # Mãe do Charco e a cria
 dados['carmesim'] = pacote('carmesim', arquivos('assets/carmesim'))  # o primeiro dragão e a torre queimada
+dados['montarias'] = pacote('montarias', arquivos('assets/montarias'))  # drake, quimera e as asas do cavalo de chama
 dados['negro'] = pacote('negro', arquivos('assets/negro'))  # o Dragão Negro
 dados['ogro'] = pacote('ogro', arquivos('assets/ogro'))  # o Ogro e as peças da pedreira
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados

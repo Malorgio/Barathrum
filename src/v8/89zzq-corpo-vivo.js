@@ -14,7 +14,7 @@ corpoVivo:{
   const {clamp,mix,ss}=V8,TAU=Math.PI*2,V=(x,y,z)=>new THREE.Vector3(x,y,z),Q=()=>new THREE.Quaternion(),J=()=>P.J;
   const a=V(),b=V(),c=V(),d=V(),u=V(),q1=Q(),q2=Q(),E=new THREE.Euler(),M=new THREE.Matrix4(),I=new THREE.Matrix4(),QI=Q();
   const chega=(x,al,dt,v)=>x+(al-x)*(1-Math.exp(-dt*v));
-  const sela=()=>V8.montaria&&V8.montaria.modo&&!!V8.montaria.modo(),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),cria=()=>typeof creatorOpen!=='undefined'&&creatorOpen;
+  const sela=()=>V8.montado&&!!V8.montado(1),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),cria=()=>typeof creatorOpen!=='undefined'&&creatorOpen;
   const modoArma=()=>{const m=V8.ARMAS[player.weapon];return m?m[3]:player.weapon==='funda'?'funda':'baixo';},familia=()=>(V8.ARMAS[player.weapon]||[])[4]||'';
   const rola=()=>player.rollT>0||!!(V8.esquiva&&V8.esquiva.on);
 

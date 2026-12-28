@@ -5,7 +5,7 @@
 {
   const {clamp,mix,ss}=V8,G=13.5,S=V8.salto={ar:0,vy:0,dobra:0,mao:0,solta:0,prep:0,am:0,ult:null};
   let voa=false,pico=0,fy0=null,x0=0,z0=0,zona='',imp=0,A=0,t=9,D=.3,tar=0;
-  const folga=()=>{const m=V8.montaria;return player.dead||player.swimming||m&&m.montado||V8.cena||V8.capturado&&V8.capturado()||(V8.trapaca&&V8.trapaca.fly);};
+  const folga=()=>{return player.dead||player.swimming||V8.montado&&V8.montado()||V8.cena||V8.capturado&&V8.capturado()||(V8.trapaca&&V8.trapaca.fly);};
   const carga=()=>clamp(V8.peso?V8.peso.kg()/V8.peso.cap():.4,0,1.3);
   const at=k=>V8.prog&&player.at?V8.prog.ef(player.at[k]||10):10;
   /* altura que não machuca, em metros, e o dano em vida */

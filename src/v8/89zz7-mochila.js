@@ -26,7 +26,7 @@ mochila:{
   const _cw=cycleWeapon;cycleWeapon=function(){fimE();return _cw.apply(this,arguments);};
   /* o golpe: a conta do jogo lê a arma pela mão direita, então ela troca só enquanto o golpe dura */
   function fimE(){if(!G)return;const g=G;G=null;V8.armaD=null;if(player.weapon===g.id&&ownedWeapons.has(g.d))player.weapon=g.d;if(P.sword.userData.arma!==player.weapon&&V8.ARMAS[player.weapon])buildWeaponVisual(player.weapon);if(!ownedWeapons.has(V8.maoE))V8.maoE=null;veE();}
-  V8.golpeE=()=>{const id=V8.maoE;if(!id||!ownedWeapons.has(id)||longe(player.weapon)||V8.montaria&&V8.montaria.modo&&V8.montaria.modo())return false;
+  V8.golpeE=()=>{const id=V8.maoE;if(!id||!ownedWeapons.has(id)||longe(player.weapon)||V8.montado&&V8.montado(1))return false;
     if(G||player.atkT>0||player.rollT>0||player.hurtT>.1||V8.esquiva&&V8.esquiva.preso&&V8.esquiva.preso()||V8.fazendo&&V8.fazendo())return true;
     if(V8.arma&&V8.arma.fora){V8.arma.st='mao';V8.arma.sacar(true);return true;}
     const d=player.weapon;player.weapon=id;tryAttack(false);if(player.atkT>0){G={id,d};V8.armaD=d;}else player.weapon=d;return true;};
@@ -37,7 +37,7 @@ mochila:{
     w=G?Math.min(1,w+dt/.09):Math.max(0,w-dt/.16);
     if(w>0){OS.forEach((o,i)=>Q0[i].copy(o.quaternion));sujo=true;OS.forEach(o=>{q.copy(Q0[OS.indexOf(PAR.get(o)||o)]);q.y=-q.y;q.z=-q.z;o.quaternion.slerp(q,w);});}
     const id=V8.maoE,on=id&&!(typeof creatorOpen!=='undefined'&&creatorOpen)&&!(V8.cena&&V8.cena.maos);M.visible=!!on;
-    if(on){const A=V8.arma,g=A&&A.u<.5||V8.nado&&V8.nado.on||V8.montaria&&V8.montaria.modo&&V8.montaria.modo(),pai=g?P.hips:J.wristL;if(M.parent!==pai)pai.add(M);if(g){M.position.set(.235,.09,.03);M.rotation.set(.45,0,.08);}else V8.empunha(M,id,-1);}
+    if(on){const A=V8.arma,g=A&&A.u<.5||V8.nado&&V8.nado.on||V8.montado&&V8.montado(1),pai=g?P.hips:J.wristL;if(M.parent!==pai)pai.add(M);if(g){M.position.set(.235,.09,.03);M.rotation.set(.45,0,.08);}else V8.empunha(M,id,-1);}
     if(w>0||on)P.g.updateMatrixWorld(true);};
   let t=0;{const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);if(G&&(player.atkT<=0||player.dead||player.rollT>0))fimE();if((t-=dt)>0)return;t=.25;if(G)return;
     if(V8.maoE&&(!ownedWeapons.has(V8.maoE)||V8.maoE===player.weapon||player.shieldType!=='nenhum')){V8.maoE=null;veE();}};}

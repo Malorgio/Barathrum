@@ -30,7 +30,7 @@ gestos:{
     else if(l==='argola'){const h=M?-medida(id):.4;p.set(.245,.10-(h-.10),-.02);q.setFromEuler(E3.set(PI-.12,0,0));}
     else{o=P.torso;const f=M[4],m=M[3];if(m==='arco'){/* o arco deitado nas costas, pontas em diagonal */p.set(-.04,.08,-.25);tm.makeBasis(v6.set(0,0,1),v5.set(1,0,0),v4.set(0,1,0));q.setFromRotationMatrix(tm).premultiply(q4.setFromEuler(E3.set(0,0,.55)));}else if(m==='besta'){p.set(.02,.06,-.23);q.setFromEuler(E3.set(0,0,.5));}else if(f==='polearm'){p.set(.04,.02,-.205);q.setFromEuler(E3.set(0,0,PI-.30));}else{p.set(.20,.36,-.185);q.setFromEuler(E3.set(0,0,-.50));}}
     return o;};
-  const A={st:'mao',u:1,alvo:1,dur:.6,fora:false,aberta:false,ped:null,tmp:0,som:0},sp=V(),sq=Q(),hp=V(),hq=Q(),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),sela=()=>V8.montaria&&V8.montaria.modo&&!!V8.montaria.modo();
+  const A={st:'mao',u:1,alvo:1,dur:.6,fora:false,aberta:false,ped:null,tmp:0,som:0},sp=V(),sq=Q(),hp=V(),hq=Q(),nada=()=>V8.nado&&(V8.nado.on||V8.nado.w>.01),sela=()=>V8.montado&&!!V8.montado(1);
   /* u: 0 no lugar, 1 na mão */
   const PEGA=.44,ocupado=()=>player.dead||nada()||sela()||player.rollT>0||player.hurtT>.1||V8.cena;
   A.sacar=r=>{if(A.alvo===1)return;A.alvo=1;A.dur=r?.40:.72;A.som=0;};
