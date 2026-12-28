@@ -1,0 +1,97 @@
+{
+"antes": 1500,
+"passos": [
+{
+"n": "entra",
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<1600&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
+"t": 200
+},
+{
+"n": "ini",
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(13);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<300000){for(const k of['keydown','keyup'])if(V8.lendo&&V8.lendo())dispatchEvent(new KeyboardEvent(k,{code:'KeyE',key:'e',bubbles:true}));await w2(250);}await w2(5000);};\nwindow.quadros=async(ms,faz)=>{const Q=[];let u=await new Promise(r=>requestAnimationFrame(r));const t0=u;while(u-t0<ms){const k=await new Promise(r=>requestAnimationFrame(r));Q.push(k-u);faz&&faz((k-u)/1000);u=k;}const s=Q.reduce((a,b)=>a+b,0),n=Q.length,L=[...Q].sort((a,b)=>a-b);return{fps:+(1000*n/s).toFixed(1),p95:+L[n*.95|0].toFixed(1),pior:+L[n-1].toFixed(0),acima33:+(100*Q.filter(q=>q>34).length/n).toFixed(1)};};\nconst g=renderer.getContext(),d=g.getExtension('WEBGL_debug_renderer_info');return{placa:d&&g.getParameter(d.UNMASKED_RENDERER_WEBGL),tela:[innerWidth,innerHeight,renderer.getPixelRatio()],visivel:document.visibilityState}"
+},
+{
+"n": "p-lib",
+"js": "window.espera=async(m=60000)=>{const t=performance.now(),p=document.getElementById('pas');await w2(1200);while((V8.viajando()||p.classList.contains('on'))&&performance.now()-t<m){if(V8.lendo&&V8.lendo())dispatchEvent(new KeyboardEvent('keydown',{code:'KeyE',key:'e',bubbles:true}));await w2(250);}await w2(900);return Math.round(performance.now()-t);};\nwindow.porta=async k=>{const p=V8.porta.L.get(k),d=q=>+Math.hypot(player.pos.x-q[0],player.pos.z-q[1]).toFixed(2);await vaiA(p.out[0],p.out[1]);setDayHour(11);await w2(1500);const r={k:typeof k==='string'?k:k.fl,chegou:d(p.out),fora:p.dentro(player.pos.x,player.pos.z)};const it=interactables.filter(i=>i.porta===k)[0];r.cond=it.cond();r.perto=(nearestInteract()||{}).label;\nV8.porta.entra(k);r.tEntra=await espera();r.entrou=d(p.in);r.dentro=p.dentro(player.pos.x,player.pos.z);await w2(800);r.sair=(interactables.find(i=>i.label==='Sair'&&i.cond&&i.cond())||{}).label;r.titulo=document.querySelector('#pas h1').textContent;return r;};\nwindow.sai=async k=>{const p=V8.porta.L.get(k);V8.porta.sai(k);const t=await espera();return[t,+Math.hypot(player.pos.x-p.out[0],player.pos.z-p.out[1]).toFixed(2),p.dentro(player.pos.x,player.pos.z)];};\nconst n={};for(const k of V8.porta.L.keys()){const q=typeof k==='string'?k.slice(0,3):k.fl;n[q]=(n[q]||0)+1;}return [n,V8.porta.moveis.length,__er.slice(0,3)];"
+},
+{
+"n": "",
+"js": "\nwindow.tecla=async()=>{for(const t of['keydown','keyup'])dispatchEvent(new KeyboardEvent(t,{code:'KeyE',key:'e',bubbles:true}));};\nwindow.empurra=(a,b)=>{const q=new THREE.Vector3(a[0],player.pos.y,a[1]),dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz);for(let i=0;i<n/.1+10;i++){q.x+=dx/n*.1;q.z+=dz/n*.1;collide(q,.35,'vila');}return +Math.hypot(q.x-b[0],q.z-b[1]).toFixed(2);};\n/* ida e volta com a tecla E: [entrou a, dentro?, 'Sair' à mão, saiu a, fora?, a folha barra?] */\nwindow.volta=async k=>{const p=V8.porta.L.get(k),d=q=>+Math.hypot(player.pos.x-q[0],player.pos.z-q[1]).toFixed(2),ig=typeof k==='string'?k:'';await vaiA(p.out[0],p.out[1]);setDayHour(11);await w2(900);const l0=(nearestInteract()||{}).label;await tecla();const t1=await espera();const r=[ig,l0,d(p.in),p.dentro(player.pos.x,player.pos.z),(nearestInteract()||{}).label];const y=+player.pos.y.toFixed(2);const it=interactables.find(i=>i.label==='Sair'&&i.cond&&i.cond());r.push(!!it,empurra(p.in,p.out)>.6?'barra':'VAZA');\n V8.porta.sai(k);const t2=await espera();r.push(d(p.out),!p.dentro(player.pos.x,player.pos.z),empurra(p.out,p.in)>.6?'barra':'VAZA',y,t1,t2);return r;};\nwindow.olha=async(k,dentro)=>{const p=V8.porta.L.get(k),a=Math.atan2(p.out[0]-p.in[0],p.out[1]-p.in[1]);camPitch=.1;camYaw=dentro?a:a;await w2(2500);};return 1;",
+"t": 10
+},
+{
+"n": "censo",
+"js": "const F=[];for(const[k,p]of V8.porta.L)if(typeof k==='string'&&(!p.dentro(...p.in)||p.dentro(...p.out)))F.push(k);return [V8.porta.L.size,F];"
+},
+{
+"n": "hraigreja-fora",
+"js": "const p=V8.porta.L.get('hraigreja');await vaiA(p.out[0]*2-p.in[0]+0*1,p.out[1]*2-p.in[1]);setDayHour(11);await olha('hraigreja');return [V8.porta.passarela&&V8.porta.passarela()];"
+},
+{
+"n": "hraigreja-dentro",
+"js": "const p=V8.porta.L.get('hraigreja');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('hraigreja',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+},
+{
+"n": "",
+"js": "V8.porta.sai('hraigreja');await espera();return await volta('hraigreja');",
+"t": 10
+},
+{
+"n": "salarmazemB-fora",
+"js": "const p=V8.porta.L.get('salarmazemB');await vaiA(p.out[0]*2-p.in[0]+0*1,p.out[1]*2-p.in[1]);setDayHour(11);await olha('salarmazemB');return [V8.porta.passarela&&V8.porta.passarela()];"
+},
+{
+"n": "salarmazemB-dentro",
+"js": "const p=V8.porta.L.get('salarmazemB');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salarmazemB',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+},
+{
+"n": "",
+"js": "V8.porta.sai('salarmazemB');await espera();return await volta('salarmazemB');",
+"t": 10
+},
+{
+"n": "salcapela-fora",
+"js": "const p=V8.porta.L.get('salcapela');await vaiA(p.out[0]*2-p.in[0]+0*1,p.out[1]*2-p.in[1]);setDayHour(11);await olha('salcapela');return [V8.porta.passarela&&V8.porta.passarela()];"
+},
+{
+"n": "salcapela-dentro",
+"js": "const p=V8.porta.L.get('salcapela');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salcapela',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+},
+{
+"n": "",
+"js": "V8.porta.sai('salcapela');await espera();return await volta('salcapela');",
+"t": 10
+},
+{
+"n": "salfarol-fora",
+"js": "const p=V8.porta.L.get('salfarol');await vaiA(p.out[0]*2-p.in[0]+0*1,p.out[1]*2-p.in[1]);setDayHour(11);await olha('salfarol');return [V8.porta.passarela&&V8.porta.passarela()];"
+},
+{
+"n": "salfarol-dentro",
+"js": "const p=V8.porta.L.get('salfarol');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salfarol',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+},
+{
+"n": "",
+"js": "V8.porta.sai('salfarol');await espera();return await volta('salfarol');",
+"t": 10
+},
+{
+"n": "salafogada-fora",
+"js": "const p=V8.porta.L.get('salafogada');await vaiA(p.out[0]*2-p.in[0]+0*1,p.out[1]*2-p.in[1]);setDayHour(11);await olha('salafogada');return [V8.porta.passarela&&V8.porta.passarela()];"
+},
+{
+"n": "salafogada-dentro",
+"js": "const p=V8.porta.L.get('salafogada');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salafogada',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+},
+{
+"n": "",
+"js": "V8.porta.sai('salafogada');await espera();return await volta('salafogada');",
+"t": 10
+},
+{
+"n": "fim",
+"js": "return __er.slice(0,5)"
+}
+],
+"busca": "teste=1"
+}
