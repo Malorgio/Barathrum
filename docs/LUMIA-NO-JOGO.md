@@ -23,14 +23,27 @@ Vinte segundos depois de sair, geometria, fotos e sombras são devolvidas. A vol
 | Vento | empurra de leve para fora nos últimos 8 m da borda |
 | Queda | mata. Não há chão embaixo, então o corpo não para e o Lume se perde |
 | Frio | o da altura, maior na praça. Molhado não seca sozinho |
-| Tecla E | Profeta, caderno (um fragmento por vez), cântaro (mata a sede, de graça), tampa e volta. Nunca em luta |
+| Tecla E | Profeta, caderno (um fragmento por vez), cântaro (mata a sede, de graça), escotilha e volta. Nunca em luta |
 | Save | guarda o lugar de onde se veio. Quem continua acorda na ilha |
 
 `?lumia=0` desliga tudo.
 
+## A escotilha do nível -1
+
+Aprovada por Felipe em 28/12 atrás do Assento do Profeta, e pedida por ele como escotilha com escada de verdade.
+
+- Duas folhas de ferro de 1,7 por 2,8 m, rentes ao chão. `E` abre e fecha. Fechada, pisa-se nela.
+- Embaixo há 32 degraus contínuos, da praça ao piso da galeria, sem tela de carga. Desce-se andando para o sul, por baixo do assento.
+- No vão só se entra e sai pelo lado norte: não se cai pela lateral. Quem está em cima dela não a abre, e com alguém no vão ela não fecha por cima.
+- Por baixo também abre, para ninguém ficar preso.
+- O lance que na prévia aprovada subia a oeste e morria num alçapão fechado veio para o meio: é ele que agora chega à praça. O lance que desce para o nível -2 não mudou.
+- Provado no jogo aberto, duas vezes: pisar nela fechada; abrir; descer de 0 a -7 m e subir de volta andando; não fechar com alguém no vão; fechada com alguém embaixo, bate nas folhas e abre por baixo; sem erro no console.
+- Abre e fecha sem som: som novo espera Felipe. O peso no FPS com ela aberta não foi medido.
+- A marca pequena na planta de Lumia é ela.
+- O vão é cortado no chão da praça e na abóbada por descarte no shader (`materia.js`); a galeria só é desenhada junto com a praça quando a escotilha está aberta e perto.
+
 ## Escolhas que esperam Felipe
 
-- **Descida para o nível -1:** duas folhas de ferro no chão, atrás do assento, que de quem chega ficam escondidas pelo Profeta. A tecla E desce com tela de carga curta.
 - **Volta:** um ponto de E no canto da chegada devolve ao lugar de onde se veio. O documento não falava de saída.
 - **Câmara da haste:** não tem porta. Por enquanto só `tp lumia camara`.
 

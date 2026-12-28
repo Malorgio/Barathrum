@@ -76,7 +76,8 @@ plantas:{
     for(let i=0;i<12;i++){const t=(i===6?173.2:i*30)*PI/180,x=X(51*Math.sin(t)),y=Y(-51*Math.cos(t));arco(x,y,8.5,8.5,0,7,1.8,PAP);arco(x,y,3.6,3.6,0,7,0,RED);}
     /* a chegada e o assento */
     ln([[X(-5),Y(46)],[X(5),Y(46)],[X(5),Y(56)],[X(-5),Y(56)],[X(-5),Y(46)]],2.4,INK,PAP,.4);ln([[X(-4.2),Y(46.8)],[X(4.2),Y(46.8)],[X(4.2),Y(55.2)],[X(-4.2),Y(55.2)],[X(-4.2),Y(46.8)]],1.1,INK,null,.3);
-    ln([[X(-.8),Y(36.6)],[X(.8),Y(36.6)],[X(.8),Y(37.6)],[X(-.8),Y(37.6)],[X(-.8),Y(36.6)]],1.5,INK,INK,.2);yield;
+    ln([[X(-.8),Y(36.6)],[X(.8),Y(36.6)],[X(.8),Y(37.6)],[X(-.8),Y(37.6)],[X(-.8),Y(36.6)]],1.5,INK,INK,.2);
+    /* a escotilha do nível -1, atrás do assento: um quadro pequeno e a junta das folhas */ln([[X(-.95),Y(32.9)],[X(.95),Y(32.9)],[X(.95),Y(35.9)],[X(-.95),Y(35.9)],[X(-.95),Y(32.9)]],1.4,INK,PAP,.2);ln([[X(0),Y(32.9)],[X(0),Y(35.9)]],1,INK,null,.1);yield;
     const nome=(t,x,y,c=RED,h=31)=>{g.font='italic 500 '+h+'px Alegreya,Georgia,serif';g.textAlign='center';g.strokeStyle='rgba(230,217,182,.95)';g.lineWidth=h*.32;g.strokeText(t,x,y);g.fillStyle=c;g.fillText(t,x,y);};
     nome('Templo',X(0),Y(TZ+7.6));nome('Torre dos nomes',X(-32),Y(TZ+11.6),RED,28);nome('Torre do cântaro',X(32),Y(TZ+11.6),RED,28);nome('Assento do Profeta',X(0),Y(41.2),INK,27);nome('Chegada',X(0),Y(59)+18,INK,27);nome('Praça',X(0),Y(9),INK,34);
     limpo(g,W/2,92,420,96);limpo(g,(v.rosa[0]+v.rosa[2])/2,(v.rosa[1]+v.rosa[3])/2,135,140);limpo(g,70+10*s,H-84,190,60);
