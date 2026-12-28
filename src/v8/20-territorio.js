@@ -501,7 +501,11 @@ class V8Geo{
       /* em chão deitado o ruído miúdo virava disco escuro visto de lado (27/12): ali a mata é uma mancha larga e mais clara */
       pd=mix(pd,mix(vec3(0.026,0.037,0.024)*(0.45+n3*1.15),vec3(0.070,0.076,0.044)*(0.80+n3*0.4),dt)*(0.8+n2*0.5),ve.b*smoothstep(0.25,0.60,ve.b+(n3-0.5)*mix(0.7,0.10,dt)+(n1-0.5)*0.4*dt)*mix(1.0,0.60,dt));
       pd=mix(pd,${V8.PALETA.g('neve')}*(0.84+clamp(rl/0.085,0.6,1.4)*0.13)*mix(0.80,1.06,ve.g),smoothstep(0.28,0.62,pe.b+(n2-0.5)*0.34+(n3-0.5)*0.16));
-      diffuseColor.rgb=mix(cv,pd,pk);}`;
+      vec3 fim=mix(cv,pd,pk);
+      /* onde o rio de Aldermere cortou a malha, a escultura ainda diz que o chão é deitado e o capim escorria na parede: quem manda ali é a face de verdade */
+      {vec3 fx=dFdx(vWp),fy=dFdy(vWp),fn=cross(fx,fy);float ql=smoothstep(.60,.38,abs(fn.y)/max(1e-6,length(fn)))*max(dt,1.0-pk);
+       if(ql>.01){float rp=dot(texture2D(tR,vec2(vWp.x*.8+vWp.z*.6,vWp.y)/41.0).rgb,vec3(.333));fim=mix(fim,mix(vec3(.082,.077,.069),vec3(.128,.120,.107),smoothstep(.35,.65,texture2D(nzS,vec2(vWp.y*.021+n1*.3,.3)).r))*clamp(pow(rp/.085,1.2),.45,1.6),ql);}}
+      diffuseColor.rgb=fim;}`;
    const REL_N=SERRA_REL.replace('normal=normalize(normal+','{vec2 pu=(vWp.xz+1100.0)/2200.0;float k1=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x),abs(vWp.z))),k2=1.0-smoothstep(1040.0,1094.0,max(abs(vWp.x+300.0),abs(vWp.z-1700.0)));k1*=1.0-k2*smoothstep(1000.0,1060.0,length(vWp.xz));float pk=serOk*max(k1,k2);vec2 pv=(vWp.xz-vec2(-1400.0,600.0))/2200.0;if(pk>0.0){vec2 pe=mix(texture2D(tPele2,pv).rg,texture2D(tPele,pu).rg,k1)*2.0-1.0;normal=normalize(mix(normal,(viewMatrix*vec4(pe.x,sqrt(max(0.02,1.0-dot(pe,pe))),pe.y,0.0)).xyz,pk));}}\n      normal=normalize(normal+');
    V8.serraDet=DET_N;/* 89zl leva a mesma cor ao chão das células, de 150 m em diante */
    const faz=longe=>{const m=new THREE.MeshLambertMaterial({vertexColors:true,fog:true,side:THREE.DoubleSide});m.customProgramCacheKey=()=>'v8serra2'+longe;
