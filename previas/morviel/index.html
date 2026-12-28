@@ -1,10 +1,10 @@
-<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Morviel — planta cotada</title>
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Anathelion — planta cotada</title>
 <style>body{margin:0;background:#2a231a;display:flex;justify-content:center}canvas{width:100%;max-width:2400px;display:block}</style>
 <canvas id="c" width="2400" height="1990"></canvas>
 <script src="relevo-hoje.js"></script><script src="terra.js"></script><script src="planta.js"></script>
 <script>
 (async()=>{
-const P=MORVIEL,{mix,ss,clamp,ponto,comp,canto,hoje,novo,dentro}=P,cv=document.getElementById('c'),g=cv.getContext('2d'),hyp=Math.hypot,PI=Math.PI;
+const P=ANATHELION,{mix,ss,clamp,ponto,comp,canto,hoje,novo,dentro}=P,cv=document.getElementById('c'),g=cv.getContext('2d'),hyp=Math.hypot,PI=Math.PI;
 await document.fonts.ready;const SERIF='"IM Fell English SC","Cinzel","Hoefler Text",Garamond,Georgia,serif',TX='"Alegreya","Hoefler Text",Garamond,Georgia,serif';
 let sd=3;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647;};
 /* pergaminho */
@@ -76,7 +76,7 @@ function barco(p,r,l){g.save();g.translate(...p);g.rotate(r);g.fillStyle='#8a5f3
 /* ================= FOLHA ================= */
 const K=P.confere(),E=2.32,X0=5700,Z0=-500,W=720,H=615;
 const m=mapa(X0,Z0,W,H,60,170,E,1);
-txt('Morviel',70,82,92,{f:SERIF,h:0});txt('cidade das cúpulas, na Ilha da Caldeira · planta cotada, 27/12/2026',470,92,27,{i:1,h:0});
+txt('Anathelion',70,82,92,{f:SERIF,h:0});txt('cidade das cúpulas, na Ilha da Caldeira · planta cotada, 27/12/2026',470,92,27,{i:1,h:0});
 const rot=(s,x,z,t=19,o={})=>{const p=m(x,z);g.save();g.translate(...p);g.rotate(o.r||0);txt(s,0,0,t,{a:'center',i:1,...o});g.restore();};
 rot('O BRAÇO',6262,-352,25,{r:-.33,c:'#26424a',hc:'rgba(190,205,200,.6)'});rot('Rua Coberta, 20 m',6288,-172,16,{r:.12});rot('Rua do Vidro',6078,-275,15,{r:.12});rot('Ladeira dos Carros',6268,-18,15,{r:-.74});rot('Rua dos Jardins',6352,-62,14,{r:-1.45});rot('Rua do Cais Velho',5990,-325,14,{r:.1});rot('Escadaria das Cúpulas',6090,-84,15,{r:-1.03});rot('ao vulcão, 380 m',5735,-60,18);rot('Rua Alta',6022,-122,14);rot('Aqueduto',5795,-172,16);rot('lava fria',5800,-352,18,{r:.75,c:'#efe2c0',hc:'rgba(40,34,32,.7)'});rot('praia preta',6206,-497,15);rot('estrada da ponte',5800,-486,17);rot('Cais, 12 m',6190,-318,14,{r:-.35});
 const num=(n,x,z)=>{const p=m(x,z);g.fillStyle='#8e2f24';g.strokeStyle='#f0e4c4';g.lineWidth=2;g.beginPath();g.arc(p[0],p[1],14,0,7);g.fill();g.stroke();txt(''+n,p[0],p[1]+1,18,{a:'center',h:0,c:'#f6ecd2',b:1});};
@@ -88,7 +88,7 @@ const xs=P.MURO.map(p=>p[0]),zs=P.MURO.map(p=>p[1]);cota([Math.min(...xs),101],[
 {const p=m(6362,-470);g.strokeStyle=TIN;g.lineWidth=2;g.beginPath();g.arc(...p,26,0,7);g.stroke();pol([[p[0],p[1]-40],[p[0]+9,p[1]],[p[0],p[1]-8],[p[0]-9,p[1]]],TIN);pol([[p[0],p[1]+30],[p[0]+7,p[1]],[p[0]-7,p[1]]],'#efe2c0',TIN);txt('N',p[0],p[1]-54,22,{a:'center',f:SERIF});}
 /* ---------- coluna direita ---------- */
 const cx=1772;txt('A ilha',cx,186,30,{f:SERIF,h:0});const m2=mapa(5080,-1330,1700,1640,cx,210,.335,0);
-{const t=(s,x,z,q=17,o={})=>{const p=m2(x,z);txt(s,p[0],p[1],q,{a:'center',i:1,...o});};t('vulcão, 346 m',5520,60,17);t('MORVIEL',6140,130,19,{b:1,i:0});t('ponte da Caldeira',5270,-870,15);t('entrada do mar',6640,-160,15);t('farol',6690,-330,14);t('serra norte',6350,-1010,15);const a=m2(5700,-500),b=m2(6420,115);g.strokeStyle='#8e2f24';g.lineWidth=2;g.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);const p=m2(6180,270);g.fillStyle=TIN;g.fillRect(p[0],p[1],500*.335,4);txt('500 m',p[0]+84,p[1]-12,15,{a:'center'});}
+{const t=(s,x,z,q=17,o={})=>{const p=m2(x,z);txt(s,p[0],p[1],q,{a:'center',i:1,...o});};t('vulcão, 346 m',5520,60,17);t('ANATHELION',6140,130,19,{b:1,i:0});t('ponte da Caldeira',5270,-870,15);t('entrada do mar',6640,-160,15);t('farol',6690,-330,14);t('serra norte',6350,-1010,15);const a=m2(5700,-500),b=m2(6420,115);g.strokeStyle='#8e2f24';g.lineWidth=2;g.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);const p=m2(6180,270);g.fillStyle=TIN;g.fillRect(p[0],p[1],500*.335,4);txt('500 m',p[0]+84,p[1]-12,15,{a:'center'});}
 let y=786;txt('Lugares',cx,y,30,{f:SERIF,h:0});y+=36;const LG={};for(const o of P.M)if(o.n&&!LG[o.n])LG[o.n]=o.n===9?'Três igrejas de bairro':o.nome+(o.w?', '+o.w+' × '+o.d+' m':'');LG[10]='Porta da Ponte';LG[11]='Porta da Cinza, para o vulcão';LG[12]='Porta do Farol';LG[13]='Ponte das Sete Luzes, '+K.ponte_m+' m';LG[14]='Porta do Porto, desce ao cais';
 for(const n in LG){g.fillStyle='#8e2f24';g.beginPath();g.arc(cx+13,y,12,0,7);g.fill();txt(n,cx+13,y+1,16,{a:'center',h:0,c:'#f6ecd2',b:1});txt(LG[n],cx+36,y+1,22,{h:0});y+=30;}
 y+=14;txt('Medidas',cx,y,30,{f:SERIF,h:0});y+=36;for(const s of[K.casas+' casas · '+K.area_ha.toString().replace('.',',')+' ha · muro de '+K.muro_m+' m, '+K.torres+' torres','Estrada até a ponte: '+K.estrada[0]+', '+K.estrada[1].replace('.',','),'Cais −3,8 m · Rua Coberta 9 a 20 m · Adro 71 m','O Braço: 42 m de água na garganta, 150 m diante do arsenal']){txt(s,cx,y,20,{h:0});y+=28;}

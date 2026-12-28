@@ -1,4 +1,4 @@
-"""Traça as estradas até as três cidades pelo relevo do jogo, com o menor esforço, e limita a rampa do leito a 13% (15% na cratera de Morviel).
+"""Traça as estradas até as três cidades pelo relevo do jogo, com o menor esforço, e limita a rampa do leito a 13% (15% na cratera de Anathelion).
 python3 previas/cidades-novas/estradas.py grava estradas.json: [x, z, altura do leito] a cada 14 m, o mesmo formato de assets/ilha/trilhas.json."""
 import os, json, math, heapq
 AQ = os.path.dirname(os.path.abspath(__file__)); src = open(os.path.join(AQ, 'planta.py'), encoding='utf8').read().split('def seg(')[0]; exec(src)
@@ -43,7 +43,7 @@ R = []
 def faz(nome, a, b, R_=.13, traco={}, **k):
     o, h, g, s = leito(vai(a, b, **traco), R_); r = max(abs(h[i+1]-h[i])/14 for i in range(len(h)-1)); corte, aterro = max(x-y for x, y in zip(g, h)), max(y-x for x, y in zip(g, h))
     R.append(dict(nome=nome, larga=1, **k, p=[[round(p[0]*2)/2, round(p[1]*2)/2, round(y, 1)] for p, y in zip(o, h)])); print(f'{nome}: {s/1000:.2f} km, rampa {r*100:.0f}%, corte {corte:.1f} m, aterro {aterro:.1f} m, de {tuple(map(round, a))} a {tuple(map(round, b))}')
-t = porta('teropolitata', 0); faz('Teropolitata', perto(t, ['Aurelia a Ukhumar'])[:2], t, materia='terra batida', largura=7)
-e = porta('elysum', 0); faz('Elysum', perto(e, ['Derradeira a Salmoura, pelo brejo'])[:2], e, materia='seixo rolado', largura=5)
-m = PL['morviel']['O']; faz('Morviel', (5120, -760), (m[0]-400, m[1]+8), materia='basalto', largura=8, R_=.15, traco=dict(m=110, lim=.12, pen=900))
+t = porta('teropolitata', 0); faz('Leonathar', perto(t, ['Aurelia a Ukhumar'])[:2], t, materia='terra batida', largura=7)
+e = porta('elysum', 0); faz('Morkberath', perto(e, ['Derradeira a Salmoura, pelo brejo'])[:2], e, materia='seixo rolado', largura=5)
+m = PL['morviel']['O']; faz('Anathelion', (5120, -760), (m[0]-400, m[1]+8), materia='basalto', largura=8, R_=.15, traco=dict(m=110, lim=.12, pen=900))
 json.dump(R, open(os.path.join(AQ, 'estradas.json'), 'w', encoding='utf8'), ensure_ascii=False, separators=(',', ':'))

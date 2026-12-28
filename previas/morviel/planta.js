@@ -1,4 +1,4 @@
-/* MORVIEL — planta cotada. Metros, nas coordenadas do mundo (x para leste, z para o sul). Mar em -6.
+/* ANATHELION — planta cotada. Metros, nas coordenadas do mundo (x para leste, z para o sul). Mar em -6.
    Esta planta manda no desenho (index.html) e, depois de aprovada, na obra. Nomes de prédio são provisórios. */
 {
   const hyp=Math.hypot,mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
@@ -106,5 +106,5 @@
   const assa=()=>{const r1=v=>Math.round(v*10)/10,r2=v=>Math.round(v*100)/100,via=(L,P)=>P.map(q=>{const p=ponto(L,q[0]);return[r1(p[0]),r1(p[1]),r2(q[1])];});
     return JSON.stringify({AGUA:AGUA.map(p=>[r1(p[0]),r1(p[1]),p[2]]),BRACO:BRACO.map(p=>p.map(r1)),MURO:MURO.map(p=>p.map(r1)),MAR:MAR_M.length,TORRES:TORRES.map(p=>p.map(r1)),RUAS:RUAS.map(r=>({id:r.id,w:r.larga,po:r.portico,esc:r.escada||0,L:via(r.l,r.perfil)})),ESTRADA:{w:ESTRADA.larga,L:via(ESTRADA.p,ESTRADA.perfil)},
       M:M.map(({nome,n,nota,...m})=>m),CASAS:CASAS.map(c=>[r1(c.x),r1(c.z),r1(c.w),r1(c.d),Math.round(c.rot*1000)/1000,c.andar,c.t,c.f]),PORTAS:PORTAS.map(p=>[p.id,r1(p.x),r1(p.z)]),PONTE:{a:PONTE.p[0].map(r1),b:PONTE.p[1].map(r1),w:PONTE.larga,n:PONTE.arcos,y:PONTE.y},AQ:AQUEDUTO.p,BOCA:BOCA.torres,FAROL,VULCAO,CAIS});};
-  window.MORVIEL={assa,T,BRACO,braco,CAIS,beira,MURO,MAR_M,TERRA,TORRES,RUAS,M,PORTAS,PONTE,perfil,AQUEDUTO,BOCA,FAROL,VULCAO,ESTRADA,CASAS,hoje,novo,naLinha,comp,ponto,dentro,area,canto,confere,mix,ss,clamp,R};
+  window.ANATHELION={assa,T,BRACO,braco,CAIS,beira,MURO,MAR_M,TERRA,TORRES,RUAS,M,PORTAS,PONTE,perfil,AQUEDUTO,BOCA,FAROL,VULCAO,ESTRADA,CASAS,hoje,novo,naLinha,comp,ponto,dentro,area,canto,confere,mix,ss,clamp,R};
 }

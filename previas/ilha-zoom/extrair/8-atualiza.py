@@ -20,7 +20,7 @@ if 'H' in R:
             k=j*nx+i;h=H[k]/10
             if abs(h+16)<.4 and 5850<X0+i*st<6860 and -480<Z0+j*st<-150:h=-15# fundo plano bem em cima de uma curva de nível
             q=max(-300,round(h*5) if h>-12 else round(h)*5);d=(q-p)&65535;p=q;lo.append(d&255);hi.append(d>>8)
-            x=X0+i*st;z=Z0+j*st;ag=C[k]<14 or lago(x,z)<1.1 or (h<-6.3 and(1330<x<1960 and -3420<z<-2790 or 5850<x<6860 and -480<z<-150 or 400<x<620 and 2800<z<3340))# o fiorde de Hrafnvik, o Braço de Morviel e o Canal do Sal
+            x=X0+i*st;z=Z0+j*st;ag=C[k]<14 or lago(x,z)<1.1 or (h<-6.3 and(1330<x<1960 and -3420<z<-2790 or 5850<x<6860 and -480<z<-150 or 400<x<620 and 2800<z<3340))# o fiorde de Hrafnvik, o Braço de Anathelion e o Canal do Sal
             cl.append(B[k]|(8 if ag else 0)|((0 if ag else min(15,F[k]*15//255))<<4))
     D['lo'],D['hi'],D['cl']=gz(lo),gz(hi),gz(cl)
 for n,cx,cz,r in[('hrafnvik',1640,-3100,240),('ukhumar',4700,2650,330)]:
@@ -41,7 +41,7 @@ for n,cx,cz,r in[('hrafnvik',1640,-3100,240),('ukhumar',4700,2650,330)]:
         if len(G)>5:
             for k in G:bits[k>>3]|=1<<(k&7)
     D['pl']=[p for p in D['pl'] if p['n']!=n]+[{'n':n,'N':N,'x':cx-r,'z':cz-r,'s':1.5,'b':gz(bits)}]
-# Morviel sai da planta que manda na obra: casas, muralha, monumentos, cais e ponte
+# Anathelion sai da planta que manda na obra: casas, muralha, monumentos, cais e ponte
 PL=json.load(open('ferramentas/assados/morviel-planta.json',encoding='utf8'));r,N=300,401;X,Z=6140-r,-160-r;m=set()
 def pinta(f,x0,x1,z0,z1):
     for j in range(max(0,int((z0-Z)/1.5)),min(N,int((z1-Z)/1.5)+2)):
@@ -66,7 +66,7 @@ for x,z in PO:m-={k for k in m if math.hypot(X+k%N*1.5-x,Z+k//N*1.5-z)<4}
 bits=bytearray((N*N+7)//8)
 for k in m:bits[k>>3]|=1<<(k&7)
 D['pl']=[p for p in D['pl'] if p['n']!='morviel']+[{'n':'morviel','N':N,'x':X,'z':Z,'s':1.5,'b':gz(bits)}]
-# estradas: as que o jogo tem hoje, mais a de Morviel e as ruas dela
+# estradas: as que o jogo tem hoje, mais a de Anathelion e as ruas dela
 if 'eixos' in R:
     E={e['n']:e for e in R['eixos']['e']};fixa={'Ferrugal','Aurelia','Derradeira','Ukhumar','Salmoura'};print('eixos',[(n,e['L'],len(e['p'])) for n,e in E.items()])
     for t in D['estradas']:
@@ -78,14 +78,14 @@ if 'eixos' in R:
         if v:v[0]['p']=e['p']
         else:D['trilhas'].append({'n':n,'t':0,'p':e['p']})
     D['pousos']=R['eixos']['pousos']
-novas={'Ponte da Caldeira a Morviel','Entrada de Teropolitata','Entrada de Elysum'};D['trilhas']=[t for t in D['trilhas'] if t['n'] not in novas]
-D['trilhas'].append({'n':'Ponte da Caldeira a Morviel','t':0,'p':[[round(p[0]),round(p[1])] for p in PL['ESTRADA']['L'][::3]+[PL['PONTE']['b']+[0],PL['PONTE']['a']+[0]]]})
+novas={'Ponte da Caldeira a Anathelion','Entrada de Leonathar','Entrada de Morkberath'};D['trilhas']=[t for t in D['trilhas'] if t['n'] not in novas]
+D['trilhas'].append({'n':'Ponte da Caldeira a Anathelion','t':0,'p':[[round(p[0]),round(p[1])] for p in PL['ESTRADA']['L'][::3]+[PL['PONTE']['b']+[0],PL['PONTE']['a']+[0]]]})
 D['ruas']=[{'w':v['w'],'p':[[round(p[0],1),round(p[1],1)] for p in v['L'][::2]+v['L'][-1:]]} for v in PL['RUAS']]
 CN=json.load(open('previas/cidades-novas/estradas.json',encoding='utf8'))
 for e in CN:
-    if e['nome']!='Morviel':D['trilhas'].append({'n':'Entrada de '+e['nome'],'t':0,'p':[[round(p[0]),round(p[1])] for p in e['p']]})
+    if e['nome']!='Anathelion':D['trilhas'].append({'n':'Entrada de '+e['nome'],'t':0,'p':[[round(p[0]),round(p[1])] for p in e['p']]})
 D['canal']=[[452,2862],[468,2910],[477,2952],[480,2986],[483,3018],[491,3050],[502,3082],[517,3136],[532,3190],[543,3230],[552,3268]]# 16zh-canal-do-sal.js
-# Teropolitata e Elysum: também da planta que manda (a colisão só existe com a cidade montada)
+# Leonathar e Morkberath: também da planta que manda (a colisão só existe com a cidade montada)
 for n,arq,cz,r in[('teropolitata','16zi-teropolitata',-900,260),('elysum','16zk-elysum',3190,345)]:
     s=open('src/v8/'+arq+'-planta.js',encoding='utf8').read();Q=json.JSONDecoder().raw_decode(s[s.index('P:{')+2:])[0];ox,oz=Q['O'];N=int(2*r/1.5)+1;X,Z=ox-r,cz-r;m=set()
     for c in Q['casas']:caixa(ox+c[0],oz+c[1],c[2],c[3],math.radians(c[5]))
@@ -98,7 +98,7 @@ for n,arq,cz,r in[('teropolitata','16zi-teropolitata',-900,260),('elysum','16zk-
     for k in m:bits[k>>3]|=1<<(k&7)
     D['pl']=[p for p in D['pl'] if p['n']!=n]+[{'n':n,'N':N,'x':X,'z':Z,'s':1.5,'b':gz(bits)}]
     D['ruas']+=[{'w':v[1],'p':[[round(ox+a,1),round(oz+b,1)] for a,b in v[2]]} for v in Q['ruas']]
-# a subida que vem da ponte termina onde começa a estrada de Morviel
+# a subida que vem da ponte termina onde começa a estrada de Anathelion
 a=PL['ESTRADA']['L'][0]
 for t in D['trilhas']:
     if t['n']=='subida da caldeira':

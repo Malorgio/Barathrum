@@ -1,4 +1,4 @@
-/* ---------- V8.89zh6 — MORVIEL: A MONTANHA, A LAVA E O BASALTO ----------
+/* ---------- V8.89zh6 — ANATHELION: A MONTANHA, A LAVA E O BASALTO ----------
    A forma vem de previas/morviel/terra.js. Aqui entra o que se vê dela: camadas de escória e enxofre na montanha, o rio de
    pedra em blocos, as colunas de basalto da garganta, o vapor e a fumaça que se deita com o vento. */
 if(V8.MORV){
