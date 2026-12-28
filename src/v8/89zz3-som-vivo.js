@@ -20,7 +20,8 @@
         const B=realAudio.buffers,b=n==='rain'&&B.chuva1||n==='fire'&&B.fogo1||B[n],e=n==='fire'?L.g:t;if(n!=='fire')t.connect(L.g);V8.fio(b,e,1,L.g.gain);if(n!=='fire')V8.fio(b,e,LEITO[n][0],L.g.gain);W.leitos[n]=2;continue;}const[alt,peso,raj]=LEITO[n],b=V8.semEmenda(realAudio.buffers[n]);try{L.src.stop();}catch(e){}L.src.disconnect();const G=[];
       for(const[r,p]of[[1,1],[alt,peso]]){const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=b;s.loop=true;s.playbackRate.value=r;f.type='lowpass';f.frequency.value=9000;g.gain.value=p*.7;s.connect(f);f.connect(g);g.connect(L.g);s.start(0,R()*b.duration*.9);G.push({s,g,f,p,a:R()*9});if(r===1)L.src=s;}
       vivos.push({n,G,raj});W.leitos[n]=G.length;}
-    /* o laço de passos e o burburinho de bar saem de vez */for(const n of['steps','murmur'])if(Q[n]){try{Q[n].src.stop();}catch(e){}Q[n].g.disconnect();}};
+    /* o laço de passos e o burburinho de bar saem de vez */for(const n of['steps','murmur'])if(Q[n]){try{Q[n].src.stop();}catch(e){}Q[n].g.disconnect();}
+    /* as curtas que a chuva e o fogo longos aposentaram, e o burburinho, saem da memória */if(!SOM_ANTIGO)for(const[n,q]of[['rain','chuva1'],['fire','fogo1'],['murmur','wind']])if(realAudio.buffers[q])delete realAudio.buffers[n];};
   let tL=0;const sopra=dt=>{if((tL-=dt)>0)return;tL=.5;const t=audioCtx.currentTime,w=weather.cur?weather.cur.wind||0:0;
     for(const v of vivos)for(const[i,q]of v.G.entries()){/* duas ondas lentas que não se repetem juntas: a rajada chega e passa */const o=.5+.5*Math.sin(t*(.061+.017*i)+q.a)*Math.sin(t*(.023+.011*i)+q.a*1.7),k=1-v.raj+v.raj*2*o;q.g.gain.setTargetAtTime(q.p*.7*k,t,1.4);if(v.n==='wind')q.f.frequency.setTargetAtTime(700+3600*o*(.35+.65*clamp(w,0,1)),t,1.6);}};
 
