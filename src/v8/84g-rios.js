@@ -11,7 +11,7 @@
   const boca=(R,i,sg,av)=>{const e=R.P[i],b=R.P[Math.max(0,Math.min(R.n,i-5*sg))],a=Math.atan2(e[0]-b[0],e[1]-b[1]),y=R.A[i],w=R.W[i],s=new THREE.Shape();s.absellipse(0,0,w+.8,4.6,0,Math.PI);
    const v=new THREE.Mesh(new THREE.ShapeGeometry(s,20),new THREE.MeshBasicMaterial({color:0x040506,side:THREE.DoubleSide}));v.position.set(e[0]+Math.sin(a)*av,y-.3,e[1]+Math.cos(a)*av);v.rotation.y=a;v.userData.keep=true;G.add(v);
    const M=[],Q=new THREE.Quaternion(),E=new THREE.Euler();for(let k=0;k<13;k++){const t=k/12*Math.PI,r=1.7+V8.noise(k*3.1,5)*1.5;M.push(new THREE.Matrix4().compose(new THREE.Vector3(v.position.x+Math.cos(a)*Math.cos(t)*(w+1.7),y-.5+Math.sin(t)*5.6,v.position.z-Math.sin(a)*Math.cos(t)*(w+1.7)),Q.setFromEuler(E.set(k*1.3,k*2.1,k*.7)).clone(),new THREE.Vector3(r,r,r)));}
-   const p=new THREE.InstancedMesh(V8.boulder,V8.rockM,M.length);M.forEach((q,i)=>p.setMatrixAt(i,q));p.castShadow=p.receiveShadow=true;p.userData.keep=true;p.computeBoundingSphere();G.add(p);return v.position;};
+   const p=new THREE.InstancedMesh(V8.boulder,V8.rochaM,M.length);M.forEach((q,i)=>p.setMatrixAt(i,q));p.castShadow=p.receiveShadow=true;p.userData.keep=true;p.computeBoundingSphere();G.add(p);return v.position;};
   I.gruta=boca(I.RI[1],I.RI[1].n,1,I.RI[1].W[I.RI[1].n]-1);I.pontes=[];
   for(const R of I.RI)for(const u of R.X)if(u.ponte)for(const sg of[1,-1]){let i=u.i;while(i>2&&i<R.n-2&&groundH(...R.P[i])>R.A[i]+4)i-=sg;I.pontes.push(boca(R,i,sg,.5).toArray().map(Math.round));}
 }

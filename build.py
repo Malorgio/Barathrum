@@ -140,7 +140,7 @@ for n in _ic:
 html = html.replace('/*@PLANTAS@*/{}', open('assets/plantas/quadros.json', encoding='utf8').read().strip())
 html = html.replace('/*@ITENS@*/[]', json.dumps([n[:-4] for n in _ic]))
 os.makedirs('mac/app/dados/hud', exist_ok=True)
-for p in glob.glob('assets/hud/*.jpg'):
+for p in glob.glob('assets/hud/*.jpg') + glob.glob('assets/hud/*.png'):
     q = 'mac/app/dados/hud/' + p.split('/')[-1]
     if not os.path.exists(q) or not filecmp.cmp(p, q, shallow=False): shutil.copyfile(p, q)
 # O index.html da raiz usa a mesma pasta de dados, para não guardar tudo em dobro.

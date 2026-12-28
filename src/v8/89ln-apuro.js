@@ -7,7 +7,7 @@ apuro:{
   const quebrado=()=>E.osso>hoje();
   /* ---- osso ---- */
   const quebra=()=>{if(quebrado())return;E.osso=hoje()+8;E.tala=0;player.pain=Math.max(player.pain||0,60);fe('Alguma coisa estalou por dentro. A perna não responde direito.');};
-  const _dp=damagePlayer;damagePlayer=function(...a){const h=player.hp,r=_dp.apply(this,a),d=h-player.hp;if(!player.dead&&player.hp>0&&d>=player.maxHp*.36&&Math.random()<.4)quebra();return r;};
+  const _dp=damagePlayer;damagePlayer=function(...a){const h=player.hp,r=_dp.apply(this,a),d=h-player.hp;if(!player.dead&&player.hp>0&&d>=player.maxHp*.36&&Math.random()<.22)quebra();return r;};
   const _sm=survivalMul;survivalMul=function(){let m=_sm();if(quebrado()){const corre=(keys.ShiftLeft||keys.ShiftRight)&&player.st>1;m*=(E.tala?.82:.5)*(corre?.615:1);}return m;};
   /* ---- a corda no mundo ---- */
   let malha=null;const cord=new THREE.MeshStandardMaterial({color:0x8a7450,roughness:1}),its=[];

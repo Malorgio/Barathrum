@@ -54,9 +54,11 @@
       ${ON.map(o=>`h+=${f(o[3])}*cr(sin(${f(o[0])}*w.x+${f(o[1])}*w.z-${f(o[2])}*t));`).join('')}
       vC=h;h*=smoothstep(.4,5.,d)*(.75+.6*smoothstep(-60.,-500.,q.x));h+=.30*cr(sin(${f(KP)}*q.x-${f(WP)}*t))*smoothstep(.15,1.1,d)*smoothstep(-95.,-20.,q.x);
       w.y+=h*fr*smoothstep(900.,300.,length(position.xz));gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
-    fragmentShader:comum+`uniform sampler2D wn,nz,hT;uniform vec4 gJ;uniform vec3 hor,ceu,luz,sol,solC,nev;uniform float ak,dens;varying vec3 w;varying float vC;
-     void main(){vec2 u=w.xz,q=costa(u);if(q.x>70.)discard;vec3 E=w-cameraPosition;float d=length(E);E/=d;
-      float f=fundo(q);vec2 hu=(u-gJ.xy)/gJ.z+.5;vec2 hb=min(hu,1.-hu);float kh=smoothstep(0.,.08,min(hb.x,hb.y));if(kh>0.&&gJ.z<400.)f=mix(f,${f(MAR)}-texture2D(hT,hu).r,kh);
+    fragmentShader:comum+`/* a placa interpola textura em degraus de 1/256: a 35 m por ponto, a espuma saía em faixas. Aqui a conta é feita inteira */
+     vec4 liso(sampler2D s,vec2 u){vec2 n=vec2(textureSize(s,0)),q=u*n-.5,i=floor(q),k=q-i;ivec2 a=ivec2(i),m=ivec2(n)-1;return mix(mix(texelFetch(s,clamp(a,ivec2(0),m),0),texelFetch(s,clamp(a+ivec2(1,0),ivec2(0),m),0),k.x),mix(texelFetch(s,clamp(a+ivec2(0,1),ivec2(0),m),0),texelFetch(s,clamp(a+ivec2(1,1),ivec2(0),m),0),k.x),k.y);}
+     uniform sampler2D wn,nz,hT;uniform vec4 gJ;uniform vec3 hor,ceu,luz,sol,solC,nev;uniform float ak,dens;varying vec3 w;varying float vC;
+     void main(){vec2 u=w.xz,q=liso(sT,u/${f(LT)}+.5).rg;if(q.x>70.)discard;vec3 E=w-cameraPosition;float d=length(E);E/=d;
+      float f=fundo(q);vec2 hu=(u-gJ.xy)/gJ.z+.5;vec2 hb=min(hu,1.-hu);float kh=smoothstep(0.,.08,min(hb.x,hb.y));if(kh>0.&&gJ.z<400.)f=mix(f,${f(MAR)}-liso(hT,hu).r,kh);
       f+=w.y-(${f(MAR)});if(f<-.05&&kh>.9)discard;
       float n1=texture2D(nz,u*.013+t*.0012).r,n2=texture2D(nz,u*.071-t*.004).r,n3=texture2D(nz,u*.29+t*.011).r;
       /* a inclinação da onda, a mesma conta do vértice, e o miúdo por cima */
@@ -81,10 +83,12 @@
       c+=solC*(pow(max(dot(r,sol),0.),220.)*2.2+pow(max(dot(r,sol),0.),24.)*.10);
       /* espuma: a língua que sobe o seixo, a crista que quebra, carneiros com vento */
       float fd=smoothstep(260.,40.,d),n4=texture2D(nz,u*.93-t*.017).r,ph=sin(${f(KP)}*q.x-${f(WP)}*t+(n1-.5)*2.2),ren=n2*.30+n3*.38+n4*.32,fio=smoothstep(.10,.0,abs(n3-.5))*.6+smoothstep(.08,.0,abs(n4-.5))*.5;
-      float e1=smoothstep(.62,.0,f+(ren-.5)*.8-.12*ph)*smoothstep(-.05,.03,f);
+      /* a língua é renda: cheia na ponta, em fios para trás, com vãos onde a onda ainda não chegou. Em barranca a água só lambe */
+      float lg=smoothstep(.30,.62,texture2D(nz,u*.031+vec2(t*.006,0.)).r+.16*ph),n5=texture2D(nz,u*2.3+t*.03).r,fr_=max(0.,f+(ren-.5)*.55-.10*ph);
+      float e1=(smoothstep(.20,.0,fr_)*(.30+.55*smoothstep(.34,.60,n5*.5+n4*.5))+smoothstep(.95,.10,fr_)*fio*.75)*(.25+.75*lg)*smoothstep(-.03,.05,f);
       float e2=(smoothstep(.72,.98,ph+(n2-.5)*.5)+smoothstep(-.4,.8,ph)*fio*.55)*smoothstep(2.6,1.2,f)*smoothstep(.1,.5,f)*mix(.55,smoothstep(.38,.58,ren),fd);
       float e3=smoothstep(.40,.62,vC*fr+(n1-.5)*.25)*smoothstep(.54,.62,ren)*smoothstep(3.,8.,f)*smoothstep(420.,90.,d)*fr;
-      float e=clamp(max(max(e1*(.35+.8*ren),e2*.9),e3*.7),0.,1.);
+      float e=clamp(max(max(e1,e2*.8),e3*.7),0.,.86);
       c=mix(c,vec3(.66,.69,.68)*luz,e);
       float al=max(max(mix(.30,.99,smoothstep(0.,2.6,f)),F),e)*smoothstep(-.05,.10,f);
       float af=1.-exp(-max(d-90.,0.)*ak*.62);af=max(af,smoothstep(1250.,1840.,d));c=mix(c,hor,af);
@@ -105,7 +109,7 @@
     for(let i=0;i<mix(64,20,ks);i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks),q=r();if(s<-34||s>W+34||I.trilha(x,z)[0]<6||I.cidade&&I.cidade(x,z))continue;
       /* rochedo se junta: grupos de pedra, com vão para passar entre eles */if(noise(x*.045+3,z*.045)<mix(.50,.66,ks)||V8.morviel&&V8.morviel.semPedra(x,z))continue;
       const k=.45+q*q*q*mix(3.4,1.5,ks),y=groundH(x,z);{const t=.85+r()*.35;L.push([mt(x,y-.22*k,z,k,.7+r()*.4,r),[1.35*t,1.52*t,1.72*t]]);}if(k>.65)ob.push({x,z,r:k*.84});}
-    return{m:L.length?inst(V8.boulder,V8.rockM,L,true,true):null,ob};};
+    return{m:L.length?inst(V8.boulder,V8.rochaM,L,true,true):null,ob};};
   const fazSeixo=(a,b)=>{const r=rnd((a+90)*419+(b+90)*83+9),L=[[],[]],x0=a*TQ,z0=b*TQ,ks=I.sulK(x0+TQ/2,z0+TQ/2),n=mix(420,1050,ks);
     for(let i=0;i<n;i++){const x=x0+r()*TQ,z=z0+r()*TQ,s=I.costa(x,z),W=I.larg(ks);if(s<-7||s>W+4||V8.morviel&&V8.morviel.semPedra(x,z))continue;if(noise(x*.13,z*.13)<.32&&r()<.7)continue;
       const q=r(),k=.07+q*q*q*.30,v=.10+r()*.15,ton=r(),mo=ss(3,-1,s)*.45;/* cinza, ardósia, ocre e uns brancos de quartzo */
