@@ -122,6 +122,39 @@
   #hx .c4 kbd{position:absolute;left:0;right:0;top:calc(100% + var(--u)*.45);text-align:center;font:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
   #hx .c4 .fim img{opacity:.3}#hx .c4 .nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .c4 .on{box-shadow:inset 0 0 0 1px rgba(236,217,172,.95),0 0 0 1px rgba(0,0,0,.5)}
   body.v8con #hx .c4>div{background:rgba(0,0,0,.92)}
+  /* ---- pedido de 28/12: três barras iguais em calha de ferro com octógono e ponta; o tamanho só passa de 100% com nível ou item. Lume, cinto e montaria embaixo à direita; em cima à direita, o minimapa (89zzv) ---- */
+  #hx .vit{left:3vw;top:3.4vh;height:auto;--h:calc(var(--u)*4.7);--br:linear-gradient(160deg,#d9b777,#8a6836 28%,#3b2a17 58%,#a98148);--fe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='80'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .22' numOctaves='4' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .62 0 0 0 0 .55 0 0 0 0 .46 .9 0 0 0 -.36'/%3E%3C/filter%3E%3Crect width='160' height='80' filter='url(%23a)'/%3E%3C/svg%3E"),linear-gradient(#4a423a,#211c18 45%,#120f0d)}
+  #hx .vit .b.hp,#hx .vit .b.st,#hx .vit .b.arm,#hx .vit .b.to{left:calc(var(--h) - var(--u)*.35);height:calc(var(--u)*2.9);transition:width .7s}
+  #hx .vit .b.hp{top:calc(var(--h)*.5 - var(--u)*1.45)}#hx .vit .b.st{top:calc(var(--h)*1.5 + var(--u)*.45 - var(--u)*1.45)}#hx .vit .b.arm{top:calc(var(--h)*2.5 + var(--u)*.9 - var(--u)*1.45)}
+  #hx .vit .b.to{left:calc(var(--u)*3.1);top:calc(var(--h)*3 + var(--u)*1.75);height:calc(var(--u)*1.5)}
+  #hx .vit .b{--k:calc(var(--u)*.9);filter:drop-shadow(0 calc(var(--u)*.25) calc(var(--u)*.4) rgba(0,0,0,.8))}#hx .vit .b.to{--k:calc(var(--u)*.5)}
+  #hx .vit .b::before{background:var(--br);clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% 50%,calc(100% - var(--k)) 100%,0 100%)}
+  #hx .vit .b::after{content:'';position:absolute;inset:max(1px,calc(var(--u)*.13));background:var(--fe);clip-path:polygon(0 0,calc(100% - var(--k)) 0,100% 50%,calc(100% - var(--k)) 100%,0 100%)}
+  #hx .vit .ca,#hx .vit .b.arm .ca{z-index:1;inset:calc(var(--u)*.52) calc(var(--u)*1.05) calc(var(--u)*.52) calc(var(--u)*.75);--q:calc(var(--u)*.7);background:linear-gradient(#020202,#0d0b0a 55%,#1b1714);clip-path:polygon(var(--q) 0,calc(100% - var(--q)) 0,100% 50%,calc(100% - var(--q)) 100%,var(--q) 100%,0 50%)}
+  #hx .vit .b.to .ca{z-index:1;inset:calc(var(--u)*.32) calc(var(--u)*.62) calc(var(--u)*.32) calc(var(--u)*.4)}
+  #hx .vit .ca i s{border-right:max(1px,calc(var(--u)*.1)) solid rgba(255,240,215,.55);opacity:.4}#hx .vit .ca i::after{height:34%;background:linear-gradient(rgba(255,255,255,.26),transparent)}
+  /* a ponta de lança, mais alta que a calha */
+  #hx .vit .pt{position:absolute;z-index:2;right:calc(var(--u)*-1.15);top:50%;width:calc(var(--u)*2.1);height:calc(var(--u)*3.7);transform:translateY(-50%);background:var(--br);clip-path:polygon(0 0,100% 50%,0 100%,42% 50%)}
+  #hx .vit .pt::before,#hx .vit .pt::after{content:'';position:absolute;inset:0;clip-path:polygon(10% 9%,92% 50%,50% 50%);background:linear-gradient(120deg,#a39684,#574d43)}#hx .vit .pt::after{clip-path:polygon(10% 91%,92% 50%,50% 50%);background:linear-gradient(60deg,#1b1714,#4b4239)}#hx .vit .b.to .pt{display:none}
+  /* octógono do sinal */
+  #hx .vit .oc{--o:polygon(27% 0,73% 0,100% 27%,100% 73%,73% 100%,27% 100%,0 73%,0 27%);position:absolute;left:0;z-index:3;width:var(--h);height:var(--h);filter:drop-shadow(0 calc(var(--u)*.25) calc(var(--u)*.4) rgba(0,0,0,.8))}
+  #hx .vit .oc::before{content:'';position:absolute;inset:0;background:var(--br);clip-path:var(--o)}#hx .vit .oc::after{content:'';position:absolute;inset:max(1px,calc(var(--u)*.16));background:var(--fe);clip-path:var(--o)}
+  #hx .vit .oc b{position:absolute;z-index:1;inset:calc(var(--u)*.55);background:linear-gradient(145deg,#6b5330,#2a2016);clip-path:var(--o)}#hx .vit .oc b::after{content:'';position:absolute;inset:max(1px,calc(var(--u)*.1));background:radial-gradient(circle at 45% 38%,#2b2521,#0c0a09 75%);clip-path:var(--o)}
+  #hx .vit .oc svg{position:absolute;z-index:2;inset:19%;width:62%;height:62%;overflow:visible;filter:drop-shadow(0 1px 1.5px #000)}
+  #hx .vit .oc:nth-of-type(2){top:calc(var(--h) + var(--u)*.45)}#hx .vit .oc.o1{top:0}#hx .vit .oc.o2{top:calc(var(--h) + var(--u)*.45)}#hx .vit .oc.o3{top:calc(var(--h)*2 + var(--u)*.9)}
+  #hx .vit .tz{position:absolute;left:calc(var(--u)*.7);top:calc(var(--h)*3 + var(--u)*1.35);width:calc(var(--u)*2.3);height:calc(var(--u)*2.3)}#hx .vit .b.to.off+.tz{display:none}
+  #hx .hp{--c1:#bd1d18;--c2:#e2483c;--c3:#8d100e;--c4:#4a0606}#hx .st{--c1:#2f8f3c;--c2:#5cc065;--c3:#1c6a2a;--c4:#0b3513}#hx .arm,#hx .arm.meio{--c1:#7f858a;--c2:#b4babe;--c3:#575d62;--c4:#2b2f33}
+  #hx .vit .est{top:calc(var(--h)*3 + var(--u)*2)}#hx .vit .b.to:not(.off)~.est{top:calc(var(--h)*3 + var(--u)*4.6)}
+  #hx .cruz{left:calc(3vw + var(--u)*3.3);bottom:calc(var(--u)*7)}
+  #hx .c4{left:auto;right:calc(3vw + var(--u)*6.4);bottom:calc(var(--u)*5.4)}
+  #hx .mt{position:absolute;right:3vw;bottom:calc(var(--u)*5.4);width:calc(var(--u)*5);height:calc(var(--u)*5);background:rgba(8,7,6,.66);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.5);transition:box-shadow .5s,opacity .8s}
+  #hx .mt i{position:absolute;inset:6%;background:url(@DADOS@hud/montaria.jpg) 42% 40%/118% auto no-repeat;mix-blend-mode:screen;filter:brightness(3.2) contrast(1.1)}
+  #hx .mt em{position:absolute;right:8%;bottom:7%;font:500 calc(var(--u)*1.2)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(243,234,214,.82);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .mt kbd{position:absolute;left:0;right:0;top:calc(100% + var(--u)*.45);text-align:center;font:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
+  #hx .mt.nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .mt.nada i{opacity:.5;filter:brightness(2.6) grayscale(1)}#hx .mt.on{box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.17)) #d6a05a,0 0 calc(var(--u)*1.6) rgba(214,140,60,.35)}
+  #hx .alm{top:auto;bottom:calc(var(--u)*11.5);right:3vw}
+  #hx .vit .ca i::before{opacity:.2}
+  body.v8con #hx .mt{background:#000}
   `;document.head.appendChild(css);
 
   /* pictogramas desenhados a traço: nada de emoji */
@@ -141,13 +174,17 @@
   /* losango pintado: aro de latão gasto e a pintura dentro, sem a moldura oval dela */
   const los=(k,cor,c)=>'<div class="lz '+(c||'')+'" style="--g:'+cor+'"><b><b><b style="background-image:url(@DADOS@hud/'+k+'.jpg)"></b></b></b></div>';
   const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190'],envenenado:['envenenado','120,190,70'],imundo:['imundo','150,115,70']};
+  const OCT={o1:'<defs><linearGradient id="hxA" x2=".6" y2="1"><stop stop-color="#ff7a68"/><stop offset=".45" stop-color="#cf1f1b"/><stop offset="1" stop-color="#6d0909"/></linearGradient></defs><path d="M12 21.5C5 16 1.6 12.4 1.6 8A5.6 5.6 0 0 1 12 5.2 5.6 5.6 0 0 1 22.4 8c0 4.4-3.4 8-10.400 13.500z" fill="url(#hxA)" stroke="#e8cfc0" stroke-width=".9"/><path d="M4.600 8.200A3 3 0 0 1 8 5.300" fill="none" stroke="#ffd9cd" stroke-width="1.200" stroke-linecap="round" opacity=".75"/>',
+    o2:'<defs><linearGradient id="hxB" x2=".5" y2="1"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#c3c4c4"/><stop offset="1" stop-color="#6f7376"/></linearGradient></defs><path d="M15.500 0L4.500 13h5.700L7.600 24 19.500 9.600h-6z" fill="url(#hxB)" stroke="#2a2724" stroke-width=".6"/><path d="M15.500 0l-7 10.800h4z" fill="#fff" opacity=".45"/>',
+    o3:'<defs><linearGradient id="hxC" x2="1" y2="1"><stop stop-color="#eceff0"/><stop offset=".4" stop-color="#9aa1a6"/><stop offset=".7" stop-color="#5b6268"/><stop offset="1" stop-color="#8d9499"/></linearGradient></defs><path d="M7 2.200L1.200 4.600.4 10.200l4 1.200.6 5.200L6 21.600c4 1.900 8 1.900 12 0l1-5 .6-5.200 4-1.200-.8-5.600L17 2.200c-1.200 2.700-3 3.900-5 3.900S8.200 4.900 7 2.200z" fill="url(#hxC)" stroke="#23211f" stroke-width=".7" stroke-linejoin="round"/><path d="M12 6.100v16.600M5 16.600c4.400 1.700 9.600 1.700 14 0M4.400 11.400L5.800 5M19.600 11.400L18.200 5M6.600 12.600c1.900 1.300 3.900 1.100 5.400-.5 1.500 1.600 3.500 1.800 5.400.5" fill="none" stroke="#2b2a29" stroke-width=".7" opacity=".85"/><path d="M7.600 6.600c-.9 2-.9 3.300-.7 4.600" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".6"/>'};
+  const oct=k=>'<div class="oc '+k+'"><b></b><svg viewBox="0 0 24 24">'+OCT[k]+'</svg></div>';
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec">'+los('vida','190,50,40','cor')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura'],['to off','Chama da tocha']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'<div class="est"></div></div>'+
+  hx.innerHTML='<div class="vit rec">'+['o1','o2','o3'].map(oct).join('')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura'],['to off','Chama da tocha']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div><div class="pt"></div></div>').join('')+'<svg class="tz" viewBox="0 0 24 24" fill="none" stroke="#e2c08a" stroke-width="1.7">'+IC.tocha+'</svg><div class="est"></div></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
-    '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div>'+
+    '<div class="cruz"><div class="sl c"></div><div class="sl d"></div><div class="sl e"></div><div class="sl b"></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div><div class="mt" aria-label="Montaria"></div>'+
     '<div class="alm" aria-label="Lume">'+los('lume','240,180,90')+'<b class="n"><span>0</span></b><span class="fio"></span><small>Lume</small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),to:$('.to'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
   const SL={c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b')};
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
   const hp=barra(B.hp),st=barra(B.st),to=barra(B.to),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
@@ -160,14 +197,14 @@
     el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>'+(k.du!=null?'<div class="du'+(k.du<.25?' fim':k.du<.5?' meio':'')+'"><i style="transform:scaleX('+k.du+')"></i></div>':'');
     el.classList.toggle('vz',!!k.vz);el.classList.toggle('aceso',!!k.aceso);};
   const ESC={pequeno:'Escudo pequeno',broquel:'Broquel',grande:'Escudo grande',torre:'Pavês'};
-  let c4V=[],almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
-  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.c4,.alm')];for(const e of MAOS)e.classList.add('rec');
+  let mtV='',c4V=[],almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
+  let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.c4,.mt,.alm')];for(const e of MAOS)e.classList.add('rec');
   const estados=new Map();
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
-    const U=innerHeight/900*(settings.uiScale||1);larg(hp,U*Math.min(340,190+p.maxHp*.85));larg(st,U*Math.min(290,138+p.maxSt*.75));
-    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,U*150);enche(arm,af,dt);gasto(B.am,af);
+    const U=innerHeight/900*(settings.uiScale||1);/* 100% é o corpo com que a pessoa nasceu: as três começam iguais, e só nível e item esticam cada uma */const c0=CLASSES[p.classe]&&CLASSES[p.classe].at,A0=c0&&V8.prog?V8.prog.doze(c0):null,B0=265,cem=(v,b)=>U*B0*Math.max(.7,Math.min(1.9,v/(b||v)));larg(hp,cem(p.maxHp,A0?V8.prog.vida(A0):110));larg(st,cem(p.maxSt,A0?V8.prog.folego(A0):100));
+    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,cem(typeof armorMaxDur!=='undefined'&&ARMORS[p.armor]?armorMaxDur(p.armor):150,150));enche(arm,af,dt);gasto(B.am,af);
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
     const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';B.to.classList.toggle('off',!acesa);if(acesa){larg(to,U*118);enche(to,(p.torch||0)/240,dt);}
@@ -191,6 +228,8 @@
     if(cu)slot(SL.b,{key:'c'+cu.k+cu.n,ic:'vazio',img:cu.k,n:cu.n,vz:cu.n<=0});
     const CT=V8.cinto;if(CT)B.c4.forEach((el,i)=>{const c=CT[i],n=c&&c.k?c.n():0,on=(V8.cintoT||0)>0&&(V8.cintoI|0)===i,q=(c&&c.k||'')+'|'+n+'|'+on;if(c4V[i]===q)return;c4V[i]=q;
       el.className=(c&&c.k?n>0?'':'fim':'nada')+(on?' on':'');el.innerHTML=(c&&c.k&&V8.img?V8.img(c.k)+'<em>'+n+'</em>':'')+'<kbd>'+(i+1)+'</kbd>';});
+    /* montaria: apagada sem cavalo, metros quando ele está longe, acesa na sela */
+    const M=V8.montaria,tem=M&&M.ok&&M.tipo&&!M.morto,dm=tem&&!M.montado?Math.round(Math.hypot(M.x-p.pos.x,M.z-p.pos.z)/5)*5:0,mv=(tem?1:0)+'|'+(tem&&M.montado?1:0)+'|'+(dm>10?dm:0);if(mv!==mtV){mtV=mv;B.mt.className='mt rec'+(tem?M.montado?' on':'':' nada')+(maoF?' fora':'');B.mt.innerHTML='<i></i>'+(dm>10?'<em>'+(dm>995?'longe':dm+' m')+'</em>':'')+'<kbd>O</kbd>';}
     /* almas */
     if(p.souls!==almas){if(almas>=0&&p.souls>almas){B.al.classList.remove('ganha');void B.al.offsetWidth;B.al.classList.add('ganha');}almas=p.souls;B.alb.textContent=(p.souls|0).toLocaleString('pt-BR');}
     }

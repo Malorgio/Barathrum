@@ -25,7 +25,7 @@ if(V8.submerso&&V8.nado){
   N.fora=()=>{if(!S.est.sub)return;S.est.sub=0;U.uAg.value.x=0;S.ceu.visible=false;};
 
   /* ================= O CORPO CONTRA A PEDRA ================= */
-  const p3=[0,0,0];N.corpo=dt=>{N.passo=1.95;N.arAqui=false;S.bolsaAqui=null;const q=noFundo()||S.pertoBarco&&S.pertoBarco();if(!q)return;N.passo=2.3;if(!S.grades.length&&!S.contas.length)return;const p=player.pos,ce=clamp(N.pit-.30*N.pr,-1.4,1.7),yw=player.yaw,s=Math.sin(ce),c=Math.cos(ce),wx=Math.sin(yw)*s,wz=Math.cos(yw)*s;
+  const p3=[0,0,0];N.corpo=dt=>{N.passo=2.75;N.arAqui=false;S.bolsaAqui=null;const q=noFundo()||S.pertoBarco&&S.pertoBarco();if(!q)return;N.passo=3.0;if(!S.grades.length&&!S.contas.length)return;const p=player.pos,ce=clamp(N.pit-.30*N.pr,-1.4,1.7),yw=player.yaw,s=Math.sin(ce),c=Math.cos(ce),wx=Math.sin(yw)*s,wz=Math.cos(yw)*s;
     let yc=N.nivel-MAR+.13-.80*Math.max(.12,c)-N.d,a=q[0],b=q[1];const da=wx*cs+wz*sn,db=-wx*sn+wz*cs,y0=yc;let m=false;
     for(let v=0;v<2;v++)for(const k of[.62,.10,-.45]){p3[0]=a+da*k;p3[1]=yc+c*k;p3[2]=b+db*k;const A=p3[0],Y=p3[1],B=p3[2];if(!S.empurra(p3,.36,3))continue;m=true;a+=p3[0]-A;b+=p3[2]-B;const dy=p3[1]-Y;if(N.d-dy>=0||dy<0)yc+=dy;else{/* na tona não dá para subir: sai de lado */const X=S.obra(A+.2,Y,B)-S.obra(A-.2,Y,B),Z=S.obra(A,Y,B+.2)-S.obra(A,Y,B-.2),l=hyp(X,Z)||1;a+=X/l*.12;b+=Z/l*.12;}}
     if(m){const[x,z]=S.mapa(a,b);p.x=x;p.z=z;const dy=yc-y0;N.d=Math.max(0,N.d-dy);if(dy*N.vy>0)N.vy*=.3;S.tocou=(S.tocou||0)+1;}

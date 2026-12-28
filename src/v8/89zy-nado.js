@@ -10,9 +10,9 @@ if(!/[?&]nado=velho/.test(location.search)){
   const daqui=()=>{if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
   /* o impulso manda no passo: a água segura, a perna empurra */
   /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
-  const pulso=ph=>.80+.36*Math.exp(-Math.pow((ph-.74)/.17,2))+.20*Math.exp(-Math.pow((ph-.30)/.16,2))+.14*ss(1.,.74,ph)*ss(.6,.74,ph);
+  const pulso=ph=>.92+.17*Math.exp(-Math.pow((ph-.76)/.20,2))+.09*Math.exp(-Math.pow((ph-.30)/.18,2));
   const _ta=terrainAt;terrainAt=function(zn,x,z){const t=_ta(zn,x,z);if(!N.on||!t||!t.water||x!==player.pos.x||z!==player.pos.z)return t;
-    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.72:N.costas>.5?.45:(pesado()?1.05:N.d>.4?(N.passo||1.95):corre?2.75:1.9)*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
+    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.72:N.costas>.5?.45:(pesado()?1.25:N.d>.4?(N.passo||2.75):corre?3.7:2.55)*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
   const _ph=pisoH;pisoH=function(x,z){return N.on&&N.d>.25&&(lago(x,z)>1.35||V8.submerso&&V8.ilha.noMar(x,z))?groundH(x,z):_ph(x,z);};
 
   /* ---- corpo: mãos e pés por cinemática inversa ---- */
@@ -71,7 +71,7 @@ if(!/[?&]nado=velho/.test(location.search)){
   const surdo=k=>{if(!audioCtx||!realAudio.ready)return;if(!laco){const b=realAudio.buffers.submerso;if(!b||k<=0)return;const g=audioCtx.createGain();g.bus='corpo';g.gain.value=0;g.connect(audioCtx.destination);V8.fio(b,g);laco=g;}laco.gain.setTargetAtTime(k*.55*settings.volume,audioCtx.currentTime,.18);};
 
   const tique=dt=>{N.t+=dt;const p=player.pos,nv=daqui(),era=N.on;N.on=nv!==null;
-    if(N.on&&!era){N.st=player.st;N.quer=false;N.d=0;N.vy=0;N.ph=0;N.costas=0;V8.agachado=false;const f=hyp(player.vel.x,player.vel.z);som('splash',.22+.08*Math.min(3,f),1.1);anel(p.x,p.z,1.2);gota(p.x,nv+.05,p.z,10,.9);}
+    if(N.on&&!era){N.gx=N.gz=0;N.rol=0;N.ya=player.yaw;N.st=player.st;N.quer=false;N.d=0;N.vy=0;N.ph=0;N.costas=0;V8.agachado=false;const f=hyp(player.vel.x,player.vel.z);som('splash',.22+.08*Math.min(3,f),1.1);anel(p.x,p.z,1.2);gota(p.x,nv+.05,p.z,10,.9);}
     if(!N.on&&era){N.quer=false;N.fundo=false;som('splash',.16,1.3);}
     N.w+=((N.on?1:0)-N.w)*Math.min(1,dt*(N.on?4.5:5.5));if(!N.on&&N.w<.004)N.w=0;
     if(N.on){N.nivel=nv;if(!(N.sobePier&&N.sobePier()))p.y=0;
@@ -88,23 +88,23 @@ if(!/[?&]nado=velho/.test(location.search)){
       const cima=N.quer&&!pes&&V8.segurando('pular'),desce=N.quer&&!pes&&!cima&&N.d>.9&&V8.segurando('agachar')&&!(N.toque>0);
       if(N.toque>0){N.toque-=dt;if(!V8.segurando('agachar')){N.toque=0;N.quer=false;}}/* toque curto: volta à tona */
       if(N.quer&&!pes&&N.d>.5&&!N.disse){N.disse=1;flashPrompt(V8.tecla('pular')+' sobe · segurar '+V8.tecla('agachar')+' desce · o olhar aponta o rumo');}
-      let av=N.quer?(pes?.80:cima?-1.55:desce?1.45:N.d<.9?1.35:clamp(olha*fr*1.25,-1.5,1.5)-.03):N.d>0?-(pes?.75:1.55):0;if(N.fundo&&!N.quer&&N.st<20)av=.2;
-      N.vy+=(av-N.vy)*Math.min(1,dt*3.4);const antes=N.d;N.d=clamp(N.d+N.vy*dt,0,max);if(N.corpo)N.corpo(dt);/* a pedra do fundo e o ar preso (89zzs) */if(N.d===0||N.d===max)N.vy=0;if(N.quer&&!pes&&N.vy<0&&N.d<.35)N.quer=false;
+      let av=N.quer?(pes?.80:cima?-2.2:desce?2.1:N.d<.9?1.8:clamp(olha*fr*1.3,-2.2,2.2)-.02):N.d>0?-(pes?.75:2.1):0;if(N.fundo&&!N.quer&&N.st<20)av=.2;
+      N.vy+=(av-N.vy)*Math.min(1,dt*4.2);/* solta a tecla e o corpo ainda desliza; a curva leva o tronco junto */if(anda){N.gx=player.vel.x;N.gz=player.vel.z;}else if(N.gx||N.gz){const q=Math.exp(-dt*(N.d>.4?1.1:1.5));N.gx*=q;N.gz*=q;if(hyp(N.gx,N.gz)<.06)N.gx=N.gz=0;else{player.vel.x=N.gx;player.vel.z=N.gz;}}{let g=player.yaw-(N.ya??player.yaw);g=Math.atan2(Math.sin(g),Math.cos(g));N.ya=player.yaw;N.rol=(N.rol||0)+(clamp(g/Math.max(dt,.004)*.20,-.55,.55)*N.pr-(N.rol||0))*Math.min(1,dt*4);}const antes=N.d;N.d=clamp(N.d+N.vy*dt,0,max);if(N.corpo)N.corpo(dt);/* a pedra do fundo e o ar preso (89zzs) */if(N.d===0||N.d===max)N.vy=0;if(N.quer&&!pes&&N.vy<0&&N.d<.35)N.quer=false;
       N.fundo=pes&&N.d>.4&&N.d>=max-.12&&N.quer;if(N.fundo&&N.st>45&&!V8.agachado&&max<1.9)N.quer=false;
       /* ar */
       const sob=N.d>.42,semAr=sob&&!N.arAqui,vinha=N.semAr;N.semAr=semAr;if(semAr){N.ar=Math.max(0,N.ar-dt*(N.folego||1)/(anda?(corre?34:44):56)*(N.st<15?1.35:1));if((boT-=dt)<0){boT=N.ar<.3?.5:1.5+Math.random();bolha(N.ar<.3?7:3);if(Math.random()<.5)som('bolhas',.22);}
-        if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Suba.');}}
+        if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Sobe.');}}
         if(N.ar<=0){player.hp-=dt*9;camShake=Math.max(camShake,.05);if((coT-=dt)<0){coT=1.6;som('gargarejo',.6,1,{prio:1});}if(player.hp<=0){player.hp=0;die();return;}}}
       else{if(vinha){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);if(!sob){anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
       N.modo=N.fundo?'fundo':sob?'mergulho':N.costas>.5?'boia':pes?'pesado':anda?'peito':'parado';
       /* passada */
-      const nada=anda&&!N.fundo&&N.costas<.5?1:0;N.nd=(N.nd||0)+(nada-(N.nd||0))*Math.min(1,dt*3.2);const T=sob?2.15:pes?1.35:corre?1.18:1.75,p0=N.ph;
+      const nada=anda&&!N.fundo&&N.costas<.5?1:0;N.nd=(N.nd||0)+(nada-(N.nd||0))*Math.min(1,dt*4.4);const T=sob?2.0:pes?1.35:corre?1.12:1.6,p0=N.ph;
       if(N.nd>.05)N.ph=(N.ph+dt/T)%1;const em=x=>p0<x&&N.ph>=x&&nada;
       if(em(.20)&&!sob){som('nado',.26,1.15);for(const s of[-1,1])anel(p.x+Math.sin(player.yaw)*.6+Math.cos(player.yaw)*s*.42,p.z+Math.cos(player.yaw)*.6-Math.sin(player.yaw)*s*.42,.35);}
       if(em(.64)){som('nado',sob?.34:.40,sob?.72:.95);if(!sob){anel(p.x-Math.sin(player.yaw)*.7,p.z-Math.cos(player.yaw)*.7,.8);if(corre||pes)gota(p.x-Math.sin(player.yaw)*.9,nv,p.z-Math.cos(player.yaw)*.9,5,.55);}}
       if(!nada&&!sob&&(N.pa=(N.pa||0)-dt)<0){N.pa=pes?.5:1.6;anel(p.x+Math.sin(player.yaw)*.2,p.z+Math.cos(player.yaw)*.2,pes?.7:.4);if(pes){som('nado',.35,1.2);gota(p.x,nv,p.z,4,.6);}}
-      const alvo=N.costas>.5?0:sob?1:nada?(pes?.45:1):0;N.pr+=(alvo-N.pr)*Math.min(1,dt*2.4);
-      const cai=clamp(Math.atan2(N.vy,Math.max(.7,v)),-.8,.8);N.pit+=(mix(sob?(nada?PI/2-.06+cai:.95+cai*.5):nada?(pes?.62:1.12):.16,-1.38,N.costas)-N.pit)*Math.min(1,dt*2.6);
+      const alvo=N.costas>.5?0:sob?1:nada?(pes?.45:1):0;N.pr+=(alvo-N.pr)*Math.min(1,dt*3.6);
+      const cai=clamp(Math.atan2(N.vy,Math.max(.7,v)),-.8,.8);N.pit+=(mix(sob?(nada?PI/2-.06+cai:.95+cai*.5):nada?(pes?.62:1.12):.16,-1.38,N.costas)-N.pit)*Math.min(1,dt*3.8);
     }else{N.ar=Math.min(1,N.ar+dt*.5);N.d*=Math.max(0,1-dt*5);}
     bar.style.opacity=N.on&&(N.d>.42||N.ar<.98)?1:0;bar.firstChild.style.width=(N.ar*100).toFixed(1)+'%';bar.classList.toggle('pouco',N.ar<.3);
     /* anéis */
@@ -122,7 +122,7 @@ if(!/[?&]nado=velho/.test(location.search)){
     C.set(player.pos.x,N.nivel+(pes?.03:.13)+onda+sb*.05-(N.costas>.5?.19:.80*Math.max(.12,Math.cos(ce)))*sc-N.d,player.pos.z);
     const pw=N.fundo?w*(1-(N.pf=Math.min(1,(N.pf||0)+dt*2))):w*(1-(N.pf=Math.max(0,(N.pf||0)-dt*2)));
     if(pw>0)posa(pw,{nada:N.nd||0,baixo,luta:pes&&!baixo});
-    qg.setFromEuler(eg.set((N.pit-.16*sb)*(1-(N.pf||0)),player.yaw,Math.sin(N.t*.9)*.03*(1-N.pr)));pv.set(0,P.hips.position.y*sc,0).applyQuaternion(qg);
+    qg.setFromEuler(eg.set((N.pit-.16*sb)*(1-(N.pf||0)),player.yaw,Math.sin(N.t*.9)*.03*(1-N.pr)-(N.rol||0)*(1-(N.pf||0))));pv.set(0,P.hips.position.y*sc,0).applyQuaternion(qg);
     ys=P.g.position.y;const fy=N.on?C.y-pv.y:ys;P.g.quaternion.slerp(qg,w);
     if(N.pf>0){const h=groundH(player.pos.x,player.pos.z);P.g.position.y=mix(mix(ys,fy,w),h,N.pf);P.g.position.x=player.pos.x-pv.x*w*(1-N.pf);P.g.position.z=player.pos.z-pv.z*w*(1-N.pf);}
     else{P.g.position.set(player.pos.x-pv.x*w,mix(ys,fy,w),player.pos.z-pv.z*w);}
