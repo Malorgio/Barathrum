@@ -21,11 +21,13 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 | Volume medido de cada gravação (gerado) | `src/v8/59-som-medidas.js` |
 | Passos e chuva, fogo, grilo e água | `src/v8/89zz3-som-vivo.js` |
 | Música rara: cinco cenas tocadas nota por nota, só em calma | `src/v8/89zz3c-musica-rara.js` |
+| Material das armas, corpo que cai, fôlego de porco e urso, menus | `src/v8/89zz3d-materiais.js` |
 | Vento por terreno, silêncio, respiração e voz do corpo | `src/v8/89zz3b-direcao-de-audio.js` |
 
 - **Gravação nova:** pôr em `assets/sons/` com o nome da família e um número (`vozDor1`, `vozDor2`), medir com `ferramentas/som/mede.js`, gerar a tabela com `ferramentas/som/ganhos.py`, creditar em `CREDITOS.md` e montar. O motor acha pelo nome.
 - **Famílias da voz:** `respCurta`, `respGasta`, `respExausta` (um fôlego inteiro por arquivo), `vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozDorContinua`, `vozArFora`, `vozTosse`, `vozFrio`, `vozSuspiro`, `vozQueda`. Sem gravação própria, `vozEsquiva`, `vozPulo` e `vozPouso` usam `vozLeve`.
 - **Famílias do passo:** `passoNeve`, `correNeve`, `passoMata`, `correMata`, `passoLama`, `passoTabua`, `passoCapim` (relva na chuva), `passoPoca` (por cima de pedra e terra na chuva), `carga` (bolsa pesada) e `couro`.
+- **Famílias do golpe:** `golpeAr`, `golpeArPeso`, `corteCarne`, `quedaCorpo`, `quebraOsso`, `armaMadeira`, `armaPedra`, `armaMetal`, `armaMetalGrave`, `galhoParte`, `sacaLamina`, `pedra`. **Bicho:** `folegoPorco`, `bufoPorco`, `folegoVaca`, `gemidoVaca`. **Menu:** `pagina`, `papel`, `gaveta`, `moeda`. **Leito:** `ventoNeve`, `nevasca`, `chuvaGelo`, `ventoFresta`, `ventoLargo`.
 - **Comparar:** `?som=antigo` devolve o som de antes, no mesmo lugar.
 - **Console de testes:** `som` diz o que está soando e o que falta gravar; `som <nome>` toca uma gravação.
 
@@ -45,18 +47,15 @@ As 17 do Freesound pedidas antes deixaram de ser precisas: as sessenta do FSD50K
 | Para | Situação |
 |---|---|
 | Tremor de frio | duas gravações de mãos esfregando, com voz trêmula por baixo; falta queixo batendo. Melhor saída: gravar no celular |
-| Nevasca forte e mata que range | nevasca na leva 4, à espera do sim; mata que range sem gravação boa |
-| Material de cada arma e da armadura gasta | na leva 4, à espera do sim |
-| Corpo e fôlego das criaturas | na leva 4, à espera do sim |
-| Interface em madeira, pedra e papel | na leva 4, à espera do sim |
+| Mata que range | sem gravação boa |
 
 ### Leva 1: FSD50K (sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
 [FSD50K](https://zenodo.org/records/4060432) é um acervo de pesquisa com 51 mil gravações do Freesound, cada uma com autor e licença; [aqui](https://huggingface.co/datasets/Fhrozen/FSD50k) sai arquivo por arquivo. Só CC0 foi usada: 60 baixadas, 37 MB, e 117 cortes feitos por `ferramentas/som/fsd.py`. Quem é quem está em [CREDITOS.md](CREDITOS.md).
 
-### Leva 4: armas, criaturas, menus e vento (FSD50K, sem conta). **À espera do sim de Felipe**
+### Leva 4: armas, criaturas, menus e vento (FSD50K, sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
-65 gravações, 22,5 MB, todas CC0 na lista do acervo. Escolhidas pelo texto; ninguém ouviu.
+65 gravações baixadas, 22,5 MB, todas CC0 na lista do acervo; 60 usadas, em 97 cortes. Escolhidas pelo texto e cortadas pela energia; ninguém ouviu antes de Felipe. Fora: 390858, 378402 (baixas demais), 393003, 135780 e 182897 (curtas ou repetidas).
 
 | Para | Gravações |
 |---|---|
@@ -118,3 +117,14 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Trechos em [`previas/som`](../previas/som):** `corpo-corrida-e-descanso`, `corpo-frio-e-dor`, `passos-seis-chaos` (neve, mata, lama, tábua, relva na chuva, pedra na chuva).
 - **Memória e custo, dois pares em Aurelia andando, com outros testes no Mac:** gravações abertas, 62 a 64 MB no novo e 224 no antigo. Som por quadro, depois do primeiro trecho: 0,12 a 0,17 ms no novo e 0,04 a 0,08 no antigo. Isto substitui a medida anterior, de um par só.
 - **Tranco sem explicação:** em uma de três aberturas do som novo, um quadro gastou 43 ms no som; nas outras, o pior foi 1,8 e 3,2 ms. Converter as gravações longas no meio do jogo custava até 2,7 ms e passou para o carregamento (0,5 ms agora), mas não explica os 43. Medir de novo com o Mac livre.
+
+## Armas, criaturas, menus e neve (28/12)
+
+- **Golpe:** a arma (lâmina, ferro, pau, pedra) e o peso dela cruzam com quem leva (carne, osso, ferro, madeira). Os doze cruzamentos de espada, maça e bordão tocaram a família certa. Lâmina leve corta fino; quanto mais pesada, mais grave.
+- **Parede:** errar o corpo e bater na parede soa. O jogo não diz de que é a parede; o chão em volta escolhe entre madeira e pedra, então pode errar.
+- **Corpo que cai:** só ganha som quem morre sem um. Testado nos dois casos: quem já tinha não dobrou, e o javali que caía mudo ganhou o seu.
+- **Criaturas:** javali e urso respiram a menos de 16 m, mais rápido na briga, e bufam na virada para ela. Vem de porco e de vaca gravados de perto. Os sons da luta da névoa não foram tocados.
+- **Menus:** mapa e bestiário em pergaminho, diário em papel, mochila em couro, baú em gaveta, loja em moeda. `pagina`, `moeda` e `pedra` eram pedidos pelo jogo e saíam mudos.
+- **Neve:** assobio, nevasca, chuva que gela e fresta de casa. Testada só com o tempo forçado; a chuva que gela e a fresta não foram ouvidas nem medidas.
+- **Medido:** golpes com pico de 0,69, sem estourar; o trecho antigo, 0,75. Som por quadro, 0,12 a 0,16 ms, pior quadro 1,3 ms; 78 MB de gravações abertas, acima da meta de 60 do mapa sonoro.
+- **Trechos em [`previas/som`](../previas/som):** `golpes-antes`, `golpes-depois` (espada, maça e bordão contra carne, osso e ferro; depois escudo, aparo, golpe sofrido e arma quebrada), `criaturas` (javali, urso), `menus`, `nevasca`.
