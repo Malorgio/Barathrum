@@ -58,6 +58,7 @@
   const AJ=[['h','Imagem'],
     ['Qualidade','automática ajusta sozinha para o M1 não esquentar',()=>QL.indexOf(settings.quality),v=>{settings.quality=QL[v];applyQuality();},0,4,1,v=>QN[v]],
     ['Campo de visão','mais largo mostra mais e aproxima menos',()=>V8.cmd.fov,v=>{V8.cmd.fov=v;},50,80,1,v=>v+' graus'],
+    ['Câmera','a tecla '+(V8.tecla?V8.tecla('pessoa'):'F')+' também troca durante o jogo',()=>V8.fpOn?0:V8.cmd.vista==='ave'?2:1,v=>V8.poeVista([1,3,'ave'][v]),0,2,1,v=>['Primeira pessoa','Terceira pessoa','Vista de cima'][v]],
     ['h','Som'],
     ['Volume','tudo o que se ouve no vale',()=>settings.volume,v=>{settings.volume=v;},0,1,.05,v=>v?Math.round(v*100)+' em 100':'mudo'],
     ['Música','baixa ou muda, sem mexer no vento nem no golpe',()=>settings.musica??.8,v=>{settings.musica=v;},0,1,.05,v=>v?Math.round(v*100)+' em 100':'muda'],
