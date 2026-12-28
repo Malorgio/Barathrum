@@ -75,7 +75,7 @@
         vec3 pg=vec3(vWp.x*.86+vWp.z*.51,vWp.y*.62+vWp.x*.21,vWp.z*.86-vWp.x*.51);vec3 roc=mix(tri(tRoc,pg/61.0,bw),tri(tRoc,vWp/23.0,bw),0.34)*vec3(0.92,0.90,0.86);/* uma escala só, a 16 m, lia como parede de tijolo (27/12) */
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
-        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);cap=mix(cap,vec3(dot(cap,vec3(.36,.50,.14))),.22)*vec3(2.05,1.95,1.95);/* o chão de perto é palha clara; o de longe era quase três vezes mais escuro e a emenda aparecia (medido na foto, 27/12) */
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);cap=mix(cap,vec3(dot(cap,vec3(.36,.50,.14))),.55)*vec3(5.4,5.0,4.9);/* o chão de perto é palha clara; o de longe era quase três vezes mais escuro e a emenda aparecia (medido na foto, 27/12) */
         vec3 mat=tri(tMat,vWp/11.0,bw)*${V8.PALETA.g('valeMata')};
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
