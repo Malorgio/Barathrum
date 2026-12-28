@@ -8,6 +8,6 @@ r = open('previas/morviel/terra.js', encoding='utf8').read() + open('ferramentas
 open('src/v8/16zh-morviel-planta.js', 'w', encoding='utf8').write(
     '/* ---------- V8.16zh — MORVIEL: A PLANTA E O RELEVO ----------\n'
     '   GERADO por ferramentas/morviel.py (planta: previas/morviel/planta.js; montanha e água: previas/morviel/terra.js; relevo: ferramentas/morviel-relevo.js): não editar aqui.\n'
-    '   Prévia: só existe com ?morviel=1. */\n'
-    'if(V8.MORV=/[?&]morviel=1/.test(location.search)){\nconst PL=' + json.dumps(d, separators=(',', ':'), ensure_ascii=False) + ';\n' + r + '}\n')
+    '   Ligada em 28/12/2026 a pedido de Felipe; ?morviel=0 desliga, só para comparar. */\n'
+    'if(V8.MORV=!/[?&]morviel=0/.test(location.search)){\nconst PL=' + json.dumps(d, separators=(',', ':'), ensure_ascii=False) + ';\n' + r + '}\n')
 print('16zh gravado')

@@ -7,7 +7,7 @@
   /* a mesma foto não entra duas vezes na memória, seja quantos forem os bandos */
   const FT=new Map();V8.umaSo=(u,cor,rep=1)=>{const k=u.length+(cor?'c':'n')+(rep?'r':'')+u.slice(200,232)+u.slice(u.length>>1,(u.length>>1)+48)+u.slice(-40);let p=FT.get(k);if(!p){p=new THREE.TextureLoader().loadAsync(u);FT.set(k,p);}return p;};
   /* lugar de quem não tem lugar */
-  V8.nenhures=(o={})=>({X:1e8,Z:1e8,yaw:0,mundo:(x,z)=>({x:1e8+x,z:1e8+z}),local:(x,z)=>({x:x-1e8,z:z-1e8}),monta(){},...o});
+  V8.nenhures=(o={})=>({X:1e8,Z:1e8,yaw:0,mundo:(x,z)=>({x:1e8+x,z:1e8+z}),local:(x,z)=>({x:x-1e8,z:z-1e8}),monta(){},/* bando recolhido ainda pergunta pela água */seco:1,agua:()=>0,espirra:()=>false,onda(){},...o});
   /* ================= A COR DA TERRA ================= [vermelho, verde, azul, quanto pega]. Sem laranja: a areia é palha, a seca é barro velho */
   const COR=V8.corTerra={brejo:[.62,.68,.44,.50],gelo:[1.30,1.52,1.76,.74],areia:[1.78,1.52,1.08,.74],seco:[1.22,.96,.74,.64],cinza:[.82,.81,.83,.80],mata:[.54,.72,.38,.54],pinho:[.48,.64,.58,.58],capim:[1.16,1.08,.74,.48],costa:[.78,.94,.92,.50]};
   const DE={brejo:'do Charco',gelo:'do Gelo',areia:'das Areias',seco:'da Seca',cinza:'da Cinza',mata:'da Mata',pinho:'do Pinheiral',capim:'do Campo',costa:'da Costa'};

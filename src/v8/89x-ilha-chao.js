@@ -67,6 +67,8 @@
   /* ---- a função de cor, igual nos dois materiais ---- */
   /* em volta de Morviel a pedra tem ferro: o paredão e o cascalho puxam para o vermelho da montanha */
   const FE=V8.MORV?`{float mv=1.-smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));if(mv>0.){vec3 ver=mix(vec3(1.22,.90,.78),vec3(1.72,.82,.58),smoothstep(.40,.64,n1*.45+n3*.30+.25*fract(p.y/12.+n1*2.4)));c*=mix(vec3(1.),ver,mv*rk);c*=mix(vec3(1.),vec3(1.34,.92,.74),mv*cs*(1.-rk));/* relva queimada: palha, oliva e ferrugem em manchas largas, no lugar do verde da ilha */float lv=dot(c,vec3(.30,.55,.15));vec3 rv=mix(mix(vec3(1.42,.97,.52),vec3(1.22,1.00,.58),smoothstep(.45,.62,n3)),vec3(1.68,.80,.46),smoothstep(.44,.62,n1*.6+n2*.4));c=mix(c,lv*rv,mv*.96*(1.-rk)*(1.-cs));}}`:'';
+  /* o desenho das manchas de ferrugem e oliva foi aprovado em 27/12, 13h58; às 17h23 o ruído da ilha mudou (planície sem repetição) e as tirou do lugar. Em volta de Morviel vale o ruído de antes */
+  const RUIDO=(t,q)=>V8.MORV?`{float mq_=smoothstep(800.,1180.,length(${q}-vec2(5930.,-230.)));if(mq_<1.){n1=mix(texture2D(${t},${q}*.011).r,n1,mq_);n2=mix(texture2D(${t},${q}*.067+.3).r,n2,mq_);}}`:'';
   const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR,ilD;${PAREDAO}
     float ilH(vec2 a){a=fract(a*vec2(.1031,.1130));a+=dot(a,a.yx+33.33);return fract((a.x+a.y)*a.x*7.13);}float ilV(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(ilH(i),ilH(i+vec2(1,0)),f.x),mix(ilH(i+vec2(0,1)),ilH(i+1.),f.x),f.y);}
     vec3 ilT(int k,vec2 u,vec2 a,vec2 b){vec3 c=textureGrad(ar,vec3(u,float(k)),a,b).rgb;return min(c*c*gn[k],vec3(3.));}
@@ -76,7 +78,7 @@
     /* w posição, n normal, M mapa, n1 e n2 ruídos largo e curto, d distância do olho */
     vec3 ilhaCor(vec3 p,vec3 n,vec4 M,float n1,float n2,float n3,float d){
       ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);/* o chão inteiro lê as fotos num plano levemente torcido: a fileira de azulejo não fecha linha em lugar nenhum */w+=(vec2(ilV(w/34.+3.),ilV(w.yx/34.+17.))-.5)*11.+(vec2(ilV(w/9.+5.),ilV(w.yx/9.+11.))-.5)*1.8;float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d),pr=1.-smoothstep(9.,26.,d),lj=smoothstep(30.,120.,d);/* lj: ao longe o relevo da foto, de seis a vinte metros, virava fileira penteada na encosta: some, e fica o relevo do morro */
-      vec4 Q=texture(mq,w/${LT}.+.5);float se=clamp((seco-Q.b-.45*Q.r)/.65,0.,1.),ds=smoothstep(.2,.7,Q.b),de=max(ds,smoothstep(.2,.6,se));ilD=de;/* se: deserto rochoso; ds: areia; de: qualquer dos dois */
+      vec4 Q=texture(mq,w/${LT}.+.5);float se=clamp((seco-Q.b-.45*Q.r)/.65,0.,1.),ds=smoothstep(.2,.7,Q.b);${V8.MORV?'float mvL=smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));se*=mvL;/* a terra de ferro de Morviel, aprovada em 27/12, não é deserto: o chão pardo começa onde ela acaba */':'const float mvL=1.;'}float de=max(ds,smoothstep(.2,.6,se));ilD=de;/* se: deserto rochoso; ds: areia; de: qualquer dos dois */
       float sl=1.-n.y+(n2-.5)*.07+(n1-.5)*.05,rk=smoothstep(.17+.05*ds,.30+.06*ds,sl),cs=smoothstep(.09+.05*ds,.17+.05*ds,sl)*(1.-rk);
       cs=max(cs,cd*smoothstep(70.,120.,p.y+(n1-.5)*70.)*(1.-rk)*.85);
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);
@@ -88,9 +90,9 @@
       {float se=smoothstep(.42,.70,n3*.55+n1*.45),mu=smoothstep(.56,.34,n3*.6+n2*.4);re=mix(re,dot(re,vec3(.4,.5,.1))*vec3(1.30,1.10,.66),se*.55);re*=mix(vec3(1.),vec3(.66,.76,.62),mu*.7);
         float te=smoothstep(.585,.665,n2*.62+n1*.38+sl*.35)*(1.-rk);if(te>.01){vec3 e=ilT(3,w/3.7,gx/3.7,gy/3.7);/* a foto de 3,7 m era a fileira penteada das encostas: ao longe fica só a cor da terra, com a mancha do ruído */e=mix(e,vec3(.62+.60*n1),lj)*vec3(.112,.094,.062);re=mix(re,e,te*.80);ilN=mix(ilN,ilB(3,w/3.7,gx/3.7,gy/3.7),te*pt);}}
       /* a planície tem lugares, não um tapete: charneca de urze no lombo ventado, palha no alto seco, relva funda na dobra úmida. As manchas são largas, de borda rasgada, e nenhuma se repete */
-      {vec2 a=mat2(.86,.51,-.51,.86)*w;float z1=ilV(a/210.)*.62+ilV(a.yx/83.+7.)*.38+(n1-.5)*.22,z2=ilV(a/137.+31.)*.6+ilV(a.yx/46.+3.)*.4+(n2-.5)*.20,lu=dot(re,vec3(.35,.5,.15));
+      if(mvL>0.){vec2 a=mat2(.86,.51,-.51,.86)*w;float z1=ilV(a/210.)*.62+ilV(a.yx/83.+7.)*.38+(n1-.5)*.22,z2=ilV(a/137.+31.)*.6+ilV(a.yx/46.+3.)*.4+(n2-.5)*.20,lu=dot(re,vec3(.35,.5,.15));
         float ur=smoothstep(.56,.68,z1+(n2-.5)*.30)*(1.-smoothstep(.10,.2,sl)*.5),pa=smoothstep(.55,.70,z2)*(1.-ur),fu=smoothstep(.44,.30,z2)*(1.-ur);
-        vec3 uz=mix(vec3(1.02,.80,.66),vec3(.70,.72,.46),smoothstep(.35,.65,n2));re=mix(re,lu*uz*(.62+.45*n2),ur*.80);re=mix(re,lu*vec3(1.42,1.20,.74),pa*.55);re=mix(re,re*vec3(.60,.74,.58),fu*.65);}
+        vec3 uz=mix(vec3(1.02,.80,.66),vec3(.70,.72,.46),smoothstep(.35,.65,n2));re=mix(re,lu*uz*(.62+.45*n2),ur*.80*mvL);re=mix(re,lu*vec3(1.42,1.20,.74),pa*.55*mvL);re=mix(re,re*vec3(.60,.74,.58),fu*.65*mvL);}
       if(seco>0.){vec3 e=mix(ilP(2,w,1./5.5,gx,gy,n1),vec3(.64+.56*n1),lj)*vec3(.215,.185,.125)*(.8+.4*n3);re=mix(re,e,seco*smoothstep(.12,.42,n2+seco*.35));}
       c=re;
       /* brejo: turfa escura e encharcada, com poça; cinza: pó escuro com veio claro; areia: ondulada pelo vento */
@@ -143,13 +145,13 @@
         M.r=max(M.r,arK);/* a areia vai até o pé da cidade */
         /* paredão da terra antiga: a foto vinha de cima e esticava em risca. Ali entra a pedra em pé das terras novas; a vila e o entorno ficam como são */
         float paK=smoothstep(.10,.20,1.-normalize(vWN).y+(n2-.5)*.05)*smoothstep(420.,560.,length(w));M.r=max(M.r,paK);
-        if(M.r>.004){float n3=texture2D(nz,w*.0031).r;vec3 e=ilhaCor(vWP,normalize(vWN),M,n1,n2,n3,distance(vWP,cameraPosition));
+        if(M.r>.004){float n3=texture2D(nz,w*.0031).r;float n1_=n1,n2_=n2;${RUIDO('nz','w')}vec3 e=ilhaCor(vWP,normalize(vWN),M,n1,n2,n3,distance(vWP,cameraPosition));n1=n1_;n2=n2_;
         pW*=mix(1.,smoothstep(.10,.40,s.r+(n2-.5)*.2),smoothstep(0.,.5,M.r));float k=smoothstep(.0,.55,M.r)*(1.-smoothstep(1.02,1.75,vMix.z+(n2-.5)*.5)*(1.-rW*.8)*(1.-arK))*(1.-pW*.92);col=mix(col,e,k);nm.xy=mix(nm.xy,ilN,k);nm.z=mix(nm.z,.8,k);cW*=1.-k;}}
       `+a);sh.fragmentShader=f;};m.customProgramCacheKey=()=>'v8chaoL-ilha';m.needsUpdate=true;}
   /* ---- longe ---- */
   {const LG=V8.longeCosta,ad=LG.add;LG.add=function(o){const m=o.material;if(m&&!m.userData.ilhaF){m.userData.ilhaF=1;const oo=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{oo(sh,r);Object.assign(sh.uniforms,U);
       sh.fragmentShader=GL+`float ruF(sampler2D t,vec2 w,float f,float o){vec2 g=vec2(texture2D(t,w*.0017+.1).r,texture2D(t,w*.0017+.6).r)-.5;float a=texture2D(t,w*f+o+g*1.7).r,b=texture2D(t,mat2(.8,.6,-.6,.8)*w*f*.618+.41-g).r;return clamp((a+b-1.)*.72+.5,0.,1.);}`+sh.fragmentShader.replace('#include <specularmap_fragment>',`#include <specularmap_fragment>
-       {vec4 M=texture(mk,vWp.xz/${LT}.+.5);float n1=ruF(nzS,vWp.xz,.011,0.),n2=ruF(nzS,vWp.xz,.067,.3),n3=texture2D(nzS,vWp.xz*.0031).r;
+       {vec4 M=texture(mk,vWp.xz/${LT}.+.5);float n1,n2,n3=texture2D(nzS,vWp.xz*.0031).r;/* a conta cara do ruído novo só onde ele vale */${V8.MORV?'if(length(vWp.xz-vec2(5930.,-230.))>800.)':''}{n1=ruF(nzS,vWp.xz,.011,0.);n2=ruF(nzS,vWp.xz,.067,.3);}${V8.MORV?'else n1=n2=0.;':''}${RUIDO('nzS','vWp.xz')}
         vec3 e=ilhaCor(vWp,normalize(vWn),M,n1,n2,n3,vDs)*(.84+.32*n1);
         /* copa vista de longe: o bosque escurece e fica com grão de árvore */
         float bo=smoothstep(.2,.55,M.g)*smoothstep(500.,1000.,vDs);e=mix(e,vec3(.036,.047,.028)*(.55+n2),bo*.85);${V8.MORV?'{float mv=1.-smoothstep(800.,1180.,length(vWp.xz-vec2(5930.,-230.)));e=mix(e,mix(vec3(.052,.046,.028),vec3(.082,.046,.028),smoothstep(.45,.62,n2))*(.55+n2),bo*.85*mv);}':''}

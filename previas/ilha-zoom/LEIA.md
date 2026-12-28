@@ -19,7 +19,7 @@ Pedido de Felipe, 23/12/2026: mapa de relevo com biomas, em HTML, com a posiçã
 | Ruínas | posição final que o jogo escolhe, não a do código |
 | Construções | colisão do jogo a cada 1,5 m; em Salmoura, passarelas e casas |
 | Morviel, Teropolitata e Elysum: casas, muros e ruas | a planta que manda na obra (`ferramentas/assados/morviel-planta.json`, `16zi`, `16zk`), em 27/12 |
-| Morviel, o Vulcão e o Braço | relevo lido com `?morviel=1`; em prévia, desligados no jogo |
+| Morviel, o Vulcão e o Braço | relevo lido com `?morviel=1`, em prévia; ligados no jogo desde 28/12 |
 | Canal do Sal | eixo de `16zh-canal-do-sal.js` |
 | Vila do Nevoeiro e Descida do Ferro | planta da vila que está no jogo |
 | Charco dos Vazios e 14 lugares em volta de Ukhumar | posição no código do jogo (`16p-charco.js`, `16m-ukhumar-arredores.js`) |
