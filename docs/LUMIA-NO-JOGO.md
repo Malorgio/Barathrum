@@ -37,6 +37,9 @@ Aprovada por Felipe em 28/12 atrás do Assento do Profeta, e pedida por ele como
 - No vão só se entra e sai pelo lado norte: não se cai pela lateral. Quem está em cima dela não a abre, e com alguém no vão ela não fecha por cima.
 - Por baixo também abre, para ninguém ficar preso.
 - O lance que na prévia aprovada subia a oeste e morria num alçapão fechado veio para o meio: é ele que agora chega à praça. O lance que desce para o nível -2 não mudou.
+- Provado no jogo aberto, duas vezes: pisar nela fechada; abrir; descer de 0 a -7 m e subir de volta andando; não fechar com alguém no vão; fechada com alguém embaixo, bate nas folhas e abre por baixo; sem erro no console.
+- Abre e fecha sem som: som novo espera Felipe. O peso no FPS com ela aberta não foi medido.
+- A marca pequena na planta de Lumia é ela.
 - O vão é cortado no chão da praça e na abóbada por descarte no shader (`materia.js`); a galeria só é desenhada junto com a praça quando a escotilha está aberta e perto.
 
 ## Escolhas que esperam Felipe
