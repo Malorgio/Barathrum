@@ -40,7 +40,18 @@ dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)
 partes = [('base', m.group(1).replace("import * as THREE from 'three';", ''))]
 partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sorted(glob.glob('src/v8/*.js'))]
-names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', '\n'.join(t for _, t in partes))))
+# Lumia: os arquivos da prévia viram uma função só dentro do pacote; o que muda em previas/lumia muda no jogo.
+def lumia():
+    s = ''
+    for n in ('obra', 'torre-oeste', 'torre-leste', 'galeria', 'cisterna', 'haste', 'cidade', 'materia', 'profeta', 'mundo'):
+        t = open('previas/lumia/' + n + '.js', encoding='utf8').read()
+        t = re.sub(r"import\{([^}]*)\}from'\./([\w-]+)\.js';", lambda m: 'const{' + m.group(1) + '}=_["' + m.group(2) + '"];', t)
+        fora = re.findall(r'^export (?:const|async function|function) (\w+)', t, re.M)
+        assert 'import' not in re.sub(r'/\*.*?\*/', '', t, flags=re.S), n
+        s += '_["' + n + '"]=(()=>{' + re.sub(r'^export ', '', t, flags=re.M) + '\nreturn{' + ','.join(fora) + '};})();\n'
+    return 'function(THREE){const _={};\n' + s + 'return _.mundo.mundo;}'
+lum = lumia()
+names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', '\n'.join([t for _, t in partes] + [lum]))))
 pedaco = lambda n, t: '<script type="text/plain" data-p="' + n + '">' + t.replace('THREE.', 'T3.') + '</script>\n'
 peso = open('src/telas/tempos.json', encoding='utf8').read().strip()
 pacote = lambda nome, d: '(window.__PAC=window.__PAC||{})["' + nome + '"]=' + json.dumps(d) + ';\n'
@@ -89,11 +100,13 @@ dados['fantasmas'] = pacote('fantasmas', arquivos('assets/fantasmas'))  # Memór
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
+_lu = ['aurelia-nova/sandstone_blocks_05_', 'aurelia-nova/sandstone_blocks_08_', 'aurelia-nova/weathered_brown_planks_', 'ferrugal-nova/rocha-', 'ferrugal-nova/pedra-', 'ferrugal-nova/terra-', 'ferrugal-nova/ferro-']
+dados['lumia'] = pacote('lumia', {**{(p + k).split('/')[-1]: jpg('assets/' + p + k + '.jpg') for p in _lu for k in 'cn'}, 'ceu': jpg('previas/lumia/dados/ceu.jpg'), 'manto': b64('previas/lumia/dados/manto.bin')}) + 'window.__PAC.lumia.fabrica=' + lum + ';\n'  # a cidade do Profeta: abre em 'tp lumia'
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
 dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
     'marca': b64('assets/telas/logo/marca.png'), 'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'
 inline = '<script>window.__DADOS=' + json.dumps(sempre) + '</script>\n'
-inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};\n</script>\n'
+inline += '<script>\n' + three + '\nconst T3={' + ','.join(names) + '};window.__CHUNK0={...ShaderChunk};\n</script>\n'  # os pedaços originais de shader: Lumia desenha com eles
 inline += ''.join(pedaco(n, t) for n, t in partes) + '<script>__carga.monta(' + peso + ');</script>'
 html = re.sub(r'<script type="importmap">.*?</script>\s*', '', html, flags=re.S)
 m = re.search(r'<script type="module">.*?</script>', html, re.S)

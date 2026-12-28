@@ -1,14 +1,16 @@
 # Lumia, a cidade do Profeta: prévia
 
-**Nada daqui está no jogo.** Cada ambiente só entra depois do sim de Felipe às fotos, um de cada vez. | Ambiente | Situação em 28/12 |
+Todos os ambientes foram aprovados por Felipe em 28/12. **O jogo usa estes mesmos arquivos** ([`docs/LUMIA-NO-JOGO.md`](../../docs/LUMIA-NO-JOGO.md)): o que muda aqui muda lá depois do `build.py`.
+
+ | Ambiente | Situação em 28/12 |
 |---|---|
 | Exterior e praça | aprovados por Felipe |
 | Templo central | aprovado por Felipe |
 | Torre oeste | aprovada por Felipe |
-| Colunata e torre leste | Felipe mandou seguir antes de ver as fotos; a aparência espera a confirmação dele |
-| Nível -1, galeria | Felipe mandou seguir antes de ver as fotos; a aparência espera a confirmação dele |
-| Nível -2, cisterna e depósitos | Felipe mandou seguir antes de ver as fotos; a aparência espera a confirmação dele |
-| Nível -3, câmara da haste | pronta, espera o sim dele |
+| Colunata e torre leste | aprovadas por Felipe |
+| Nível -1, galeria | aprovado por Felipe |
+| Nível -2, cisterna e depósitos | aprovado por Felipe |
+| Nível -3, câmara da haste | aprovado por Felipe |
 
 ## Abrir
 
@@ -127,14 +129,14 @@ Provado por número: parede, coluna, canteiro, torre, lampião e Profeta barram;
 
 - `obra.js`: medidas e ferramentas de alvenaria. `cidade.js`: disco, cone, templo, torres, colunatas, canteiros, lampião e pinheiro.
 - `materia.js`: pedra, cobre, bronze, chão molhado com reflexo, luz das chamas em grade e sombra assada ao abrir.
+- `mundo.js`: céu, luz assada, espelho, piso e parede; é o que a prévia e o jogo chamam. `index.html` guarda só as câmeras, as teclas e a conferência.
 - `profeta.js`: cabeça do corpo do jogo e manto. O manto é pano simulado em `ferramentas/manto.mjs`; `zsh previas/lumia/ferramentas/manto.sh` refaz `dados/manto.bin` em uns 40 s.
 - `ceu.html`: faz `dados/ceu.jpg`. Abrir com `?w=6144&salva=1` pelo servidor; sai em `ferramentas/assados/lumia-ceu.bin`, que é um JPG.
 
 ## Falta
 
-- O sim de Felipe às fotos da torre leste, da galeria, da cisterna e da câmara da haste.
 - Decidir a saída da escada na praça (item 20) e abrir, por fora do cone, as janelas da cisterna e da câmara (itens 23 e 28).
 - Decidir como se chega à câmara da haste, ou se não se chega (item 30).
-- Entrada no jogo do que já foi aprovado (exterior, praça, templo e torre oeste) ainda não começou. No documento, cair da beira mata; na prévia, volta à chegada.
+- No jogo, cair da beira mata; na prévia, volta à chegada.
 - FPS no M1, na tomada e sem outro jogo aberto. As medidas tiradas até aqui, com o Mac em uso, não valem como prova.
 - Nenhum som foi posto.

@@ -38,7 +38,7 @@
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
     }`});
-  const lote=new THREE.Mesh(G,FM);lote.frustumCulled=false;lote.renderOrder=6;lote.userData.keep=true;scene.add(lote);
+  const lote=new THREE.Mesh(G,FM);lote.frustumCulled=false;lote.renderOrder=6;lote.userData.keep=true;scene.add(lote);V8.loteFogo=lote;/* Lumia desenha só o corpo e as chamas dele */
 
   /* ================= FUMAÇA E FAÍSCA ================= */
   const NS=8,NF=20,NK=26,N=NS*(NF+NK),pa=new Float32Array(N*3),S=Array.from({length:NS},()=>new THREE.Vector4(0,-900,0,0)),AZ=new Float32Array(NS),K=Array.from({length:NS},()=>new THREE.Vector4());
