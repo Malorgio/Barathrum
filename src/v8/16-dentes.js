@@ -116,7 +116,7 @@
         const a=vtx(x-dz*w,y+dy,z+dx*w,0,1,0,cor(i/(pts.length-1),0)),b=vtx(x+dz*w,y+dy,z-dx*w,0,1,0,cor(i/(pts.length-1),1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
     /* rio, cachoeira e chão do vale moram em 21-vale.js, numa malha própria */
     /* caixa com telhado de duas águas: casa, celeiro, capela */
-    const casa=(t,l,w,d,hp,ht,ry,cp,ct)=>{const[x,z]=VL.ponto(t,l),y0=alt(x,z)-1,cs=Math.cos(ry),sn=Math.sin(ry),P=(a,b,y)=>[x+a*cs-b*sn,y,z+a*sn+b*cs];
+    const casa=(t,l,w,d,hp,ht,ry,cp,ct)=>{const[x,z]=VL.ponto(t,l),cs=Math.cos(ry),sn=Math.sin(ry),P=(a,b,y)=>[x+a*cs-b*sn,y,z+a*sn+b*cs],ym=alt(x,z)-1;/* em ladeira a parede desce até o canto mais baixo: casa não fica no ar */let y0=ym;for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]]){const q=P(a*w/2,b*d/2,0);y0=Math.min(y0,alt(q[0],q[2])-.8);}y0=Math.max(y0,ym-9);hp+=ym-y0;
       /* uv em metros: na parede, o comprimento e a altura; no telhado, 1000 a mais. O desenho de pedra, janela e lousa sai dali */
       const face=(p,n,c,tel=0)=>{const b=g.count,h=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1],p[1][2]-p[0][2]),k=Math.hypot(p[2][0]-p[1][0],p[2][1]-p[1][1],p[2][2]-p[1][2]),U=tel?[[1000,0],[1000,h],[1000+k,h],[1000+k,0]]:[[0,0],[h,0],[h,k],[0,k]];p.forEach((q,i)=>vtx(q[0],q[1],q[2],n[0],n[1],n[2],c,U[i][0],U[i][1]));g.q(b,b+1,b+2,b+3);};
       const N=(a,b,y=0)=>[a*cs-b*sn,y,a*sn+b*cs],hw=w/2,hd=d/2,yt=y0+hp,yc=yt+ht;
@@ -128,7 +128,7 @@
       const e=.8,k=ht/(hw+e);face([P(0,hd+e,yc),P(-hw-e,hd+e,yt-e*k),P(-hw-e,-hd-e,yt-e*k),P(0,-hd-e,yc)],N(-k,0,1),ct,1);
       face([P(0,-hd-e,yc),P(hw+e,-hd-e,yt-e*k),P(hw+e,hd+e,yt-e*k),P(0,hd+e,yc)],N(k,0,1),ct,1);
       /* chaminé de pedra: quebra a caixa e dá escala de longe */
-      if(ht>3&&hp<6){const cx=hw*.25,cz=-hd*.55,r=.55,a=yc-1.6,b=yc+1.5;for(const[x0,z0,x1,z1,nx,nz]of[[-r,r,r,r,0,1],[r,-r,-r,-r,0,-1],[r,r,r,-r,1,0],[-r,-r,-r,r,-1,0]]){const f0=g.count;[[x0,z0,a],[x1,z1,a],[x1,z1,b],[x0,z0,b]].forEach((q,i)=>vtx(...P(cx+q[0],cz+q[1],q[2]),...N(nx,nz),cp,500+[0,1.1,1.1,0][i],q[2]-a));g.q(f0,f0+1,f0+2,f0+3);}}};
+      if(ht>3&&w>4.5){const cx=hw*.25,cz=-hd*.55,r=.55,a=yc-1.6,b=yc+1.5;for(const[x0,z0,x1,z1,nx,nz]of[[-r,r,r,r,0,1],[r,-r,-r,-r,0,-1],[r,r,r,-r,1,0],[-r,-r,-r,r,-1,0]]){const f0=g.count;[[x0,z0,a],[x1,z1,a],[x1,z1,b],[x0,z0,b]].forEach((q,i)=>vtx(...P(cx+q[0],cz+q[1],q[2]),...N(nx,nz),cp,500+[0,1.1,1.1,0][i],q[2]-a));g.q(f0,f0+1,f0+2,f0+3);}}};
     /* a aldeia na curva do rio: casas de pedra e madeira escura, telhado de lousa */
     const AL=[[452,30,8,11,4,4.6,.2],[462,44,7,9,3.6,4,.35],[474,28,9,12,4.2,5,.1],[486,40,7,8,3.4,3.8,.5],[444,52,10,14,4.6,5.4,.25],[498,24,6,8,3.2,3.6,.0],[470,62,12,16,5,5.2,.3],[506,50,7,9,3.6,4.2,.4]];
     for(const[t,l,w,d,hp,ht,ry]of AL){const s=.85+.3*fbm(t*.3,l*.3,2);casa(t,VL.rioLat(t)*.8+l,w,d,hp,ht,ry,C(.17*s,.15*s,.13*s),C(.075,.08,.09));}
@@ -143,8 +143,8 @@
     const M=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});M.customProgramCacheKey=()=>'v8aldeiaVale';M.userData.v8a=true;
     /* antes usava o material da serra, que de longe virava caixa cinza (Felipe, 27/12) */
     M.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;sh.uniforms.tR={value:V8.TX.rockD};
-      sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vM;varying float vDs;varying vec3 vWp;').replace('#include <project_vertex>','#include <project_vertex>\nvM=uv;vDs=length(mvPosition.xyz);vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+      sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aDel;varying vec2 vM;varying float vDs;varying vec3 vWp;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=aDel*smoothstep(230.0,390.0,distance(position.xz,cameraPosition.xz));').replace('#include <project_vertex>','#include <project_vertex>\nvM=uv;vDs=length(mvPosition.xyz);vWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+      sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','#include <normal_fragment_begin>\nnormal=normalize(vNormal);/* a face pode estar virada; a normal escrita é a que vale */').replace('#include <common>',`#include <common>
        varying vec2 vM;varying float vDs;varying vec3 vWp;uniform vec3 uHor;uniform float uAk;uniform sampler2D tR;float aH(vec2 p){p=fract(p*vec2(.1031,.1130));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x*7.13);}`)
        .replace('#include <color_fragment>',`#include <color_fragment>
        {float fw=max(fwidth(vM.x),fwidth(vM.y)),lj=smoothstep(.10,.45,fw);
@@ -152,7 +152,8 @@
          diffuseColor.rgb*=mix(.62+.80*h,1.,lj)*mix(vec3(1.),vec3(1.10,1.22,.74),step(.62,mu)*.8);diffuseColor.rgb*=mix(1.,.55,(1.-smoothstep(.03,.10,abs(fract(q.y/.42)-.02)))*(1.-lj));}
         else{float em=step(400.,vM.x);vec2 q=vec2(vM.x-500.*em,vM.y);vec3 t=texture2D(tR,q/2.6).rgb;diffuseColor.rgb*=mix(vec3(1.),t/.085,.55*(1.-lj*.5));diffuseColor.rgb*=mix(.50,1.12,smoothstep(0.,1.6,q.y+em*3.));
          if(em<.5){/* uma janela a cada três metros, e uma porta de vez em quando */float c=floor(q.x/3.1),x=abs(fract(q.x/3.1)-.5)*3.1,po=step(.72,aH(vec2(c,floor(vWp.y/9.))));float bu=mix((1.-smoothstep(.36,.36+fw+.02,x))*(1.-smoothstep(.50,.50+fw+.02,abs(q.y-2.7))),(1.-smoothstep(.55,.55+fw+.02,x))*(1.-smoothstep(3.0,3.0+fw+.02,q.y)),po);diffuseColor.rgb*=1.-.86*bu;}
-         else diffuseColor.rgb*=vec3(.62,.54,.46);}}`)
+         else diffuseColor.rgb*=vec3(.62,.54,.46);}
+        diffuseColor.rgb*=1.45;}`)
        .replace('#include <fog_fragment>',`float af=1.-exp(-max(vDs-150.,0.)*uAk*.35);af*=mix(1.,.80,smoothstep(40.,220.,vWp.y));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};
-    const m=new THREE.Mesh(g.build(false),M);m.frustumCulled=false;m.userData.keep=true;m.userData.tag='vale';return m;};
+    const m=new THREE.Mesh(g.build(false),M);m.frustumCulled=false;m.userData.keep=true;m.userData.tag='vale';m.userData.sobeLonge=1;return m;};
 }

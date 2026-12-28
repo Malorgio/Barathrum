@@ -72,7 +72,7 @@
         ${V8.JANELA}/* onde o chão de perto já está montado (estrada de Ferrugal), esta malha cede */
         vec3 n=normalize(vWn),bw=pow(abs(n),vec3(4.0));bw/=dot(bw,vec3(1.0));
         float mac=texture2D(tCap,vWp.xz/520.0).g*1.6+0.35;            /* mancha grande: quebra a repetição */
-        vec3 roc=tri(tRoc,vWp/16.0,bw)*vec3(0.92,0.90,0.86);
+        vec3 pg=vec3(vWp.x*.86+vWp.z*.51,vWp.y*.62+vWp.x*.21,vWp.z*.86-vWp.x*.51);vec3 roc=mix(tri(tRoc,pg/61.0,bw),tri(tRoc,vWp/23.0,bw),0.34)*vec3(0.92,0.90,0.86);/* uma escala só, a 16 m, lia como parede de tijolo (27/12) */
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
         vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
