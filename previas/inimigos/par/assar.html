@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><title>Assar o Conta-Olhos e O Que Puxa</title><base href="../../ferrugal/trecho/">
+<!-- Lê pronto/*.bin, simplifica em duas versões (perto e longe) e grava ferramentas/assados/par-jogo/. Depois: python3 ferramentas/par.py e python3 build.py. -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l,c)=>__e.push(m+' '+f+':'+l+':'+c);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const {THREE}=await import('/previas/chefes/corpo.js'),{pronto}=await import('/previas/inimigos/par/corpo.js'),{simplifica,empacota}=await import('/previas/chefes/simples.js');
+const ALVO={conta:[{pele:25000,pano:4200,osso:1500,fio:1700},{pele:5000,pano:1000,osso:400,fio:260}],puxa:[{pele:22000,pano:4200,couro:1200,fio:800},{pele:4600,pano:1000,couro:300,fio:140}],elo:[{pele:1300,pano:560,fio:240},{pele:320,pano:150,fio:60}],garra:[{pele:1700,pano:560,fio:240},{pele:420,pano:150,fio:60}]};
+const ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x);},PESO={conta:(x,y,z)=>1+3*ss(2.90,2.98,y)+2.2*ss(.27,.31,Math.abs(x))*ss(1.02,.92,y),puxa:(x,y,z)=>1+2.5*ss(.42,.52,z)+2*ss(.92,.84,y)*ss(.28,.32,Math.abs(x)),elo:()=>1,garra:()=>1};
+const m=new THREE.MeshBasicMaterial(),R={},f=(a,k)=>{const q=new Array(a.count*k);for(let i=0;i<a.count;i++)for(let c=0;c<k;c++)q[i*k+c]=a.getComponent(i,c);return q;};
+for(const n in ALVO){const K=await pronto({pele:m,osso:m,pano:m,couro:m,fio:m,corte:m},n),L=[];R[n]={};for(const h of K.malhas){const g=h.geometry.attributes,b={P:f(g.position,3),N:f(g.normal,3),S:f(g.skinIndex,4),W:f(g.skinWeight,4),C:f(g.aC,4),I:Array.from(h.geometry.index.array)},q=h.name,o={peso:PESO[n],ang:.10,borda:q==='fio'||q==='osso'?0:1};if(!ALVO[n][0][q])throw Error(n+' sem alvo para '+q);
+  const p=simplifica(b,ALVO[n][0][q],o),l=simplifica(p,ALVO[n][1][q],{...o,ang:.02,borda:0});L.push({m:q,l:0,b:p},{m:q,l:1,b:l});R[n][q]=[b.I.length/3,p.I.length/3,l.I.length/3];}
+  const c=await empacota(L),r=await fetch('/assado/par-jogo/'+n+'.bin',{method:'POST',body:c});if(!r.ok)throw Error('grava '+r.status);R[n].kb=c.size>>10;}
+window.R=R;window.pronto=1;
+</script>

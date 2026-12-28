@@ -76,6 +76,7 @@ dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
 dados['emboscada'] = pacote('emboscada', arquivos('assets/emboscada'))
 dados['mercenarios'] = pacote('mercenarios', arquivos('assets/mercenarios'))
 dados['nevoa'] = pacote('nevoa', arquivos('assets/nevoa'))  # O que Anda na Névoa
+dados['par'] = pacote('par', arquivos('assets/par'))  # o Conta-Olhos, O Que Puxa e a corda de braços
 dados['esqueletos'] = pacote('esqueletos', arquivos('assets/esqueletos'))  # os quatro esqueletos e o cemitério de estrada
 dados['caes'] = pacote('caes', arquivos('assets/caes'))  # Matilha Pestilenta e Bocas de fogo, a carniça e a casa queimada
 dados['feras'] = pacote('feras', arquivos('assets/feras'))  # Urso Faminto e Javali atroz, o covil e o roçado

@@ -21,6 +21,8 @@ Raros, um por território, nunca voltam. As dez fichas de base estão em [INIMIG
 | Criatura | A ideia do corpo | Tamanho | Território e sinal | Ataque | Fraqueza legível | Deixa |
 |---|---|---|---|---|---|---|
 | O que Anda na Névoa | escuta com a pele | 5,3 m | baixada de Aldermere | pisa onde ouviu | tornozelo | tendão longo |
+| O Conta-Olhos | é cego; as costelas são um ábaco de cinco varas, e as contas são olhos secos | 3,3 m | mata, pinheiral, cinza, gelo; alguém conta baixinho | cada olhar seu corre uma conta; cheias as cinco varas, pinça o rosto (26%) ou varre (20%) | virar o rosto antes de a conta fechar; ferro na vara durante a conta faz perder tudo | as contas no chão |
+| O Que Puxa | sirgador que nunca vira de frente; arrasta uma corda feita de braços | 1,9 m curvado, corda de 5 m | brejo, campo, dunas, estrada; ar entrando onde não há nariz | a corda no chão agarra o tornozelo e iça até o coice (29%); também a lança por cima do ombro | bater no punho corta a corda, e ele cai para a frente; rolar quando ela afrouxa | a corda |
 | Mãe do Charco | útero por fora: ovos translúcidos presos na lama do dorso | 3 m de largura | Vale Afogado; choro humano, sapos calam | puxa para baixo (0,9; 25%) | luz atrás dos ovos mostra qual está vivo; sem crias, ela recua | gordura que não apaga |
 | Corvo de Boca Humana | a boca do peito fala, a do bico não abre | 1,1 m | cercas e forcas; repete sua fala com atraso | bica olho (0,6; 14%), chama outros | asa molhada não levanta | dentes de gente |
 | Santo Afogado | reza em pé, com a água presa nos pulmões | 2,3 m | água rasa de Salmoura; ondas que vão contra o vento | abraço (1,1; 30%) | craca aberta nas costas, por onde respira | relicário rachado |
@@ -107,6 +109,7 @@ A cada passo: ficha, prévia em escala, jogo, testes e FPS. Começa pelo que dá
     - **Eco** (campo de batalha): repete os últimos golpes, até o que o matou. Cada corte volta duas vezes, no mesmo lugar. Pena: fincar a espada partida.
     - **Remorso** (lugar de penitência): arrasta a lápide de quem deixou morrer e a gira na corrente. Pena: quebrar a corrente e pôr a lápide de pé.
     - **Tormento**: o cavalo de guerra queimado junto com o rei, sela vazia. Noturno e raro. O rastro de fogo leva para perto de um mausoléu, sem marcador; perder o rastro perde o evento.
+    - **O Conta-Olhos** e **O Que Puxa**, recriados do zero em 28/12 a pedido de Felipe, no lugar das formas antigas. Prévia em `previas/inimigos/par/` (`montar.html`, `assar.html`, `gravura.html`); corpo em `88zn` (gerado por `ferramentas/par.py`), luta em `88zo`. São comuns no mapa, sem casa própria.
 11. **Três paladinos** e **nove reis**. Lutam como chefes, com ficha e prévia em escala mostradas antes; vão para a `main` depois de passar nos testes. A regra não vale para os chefes de [CHEFES.md](CHEFES.md), que seguem com aprovação própria.
 
 Nada aqui abre missão, objetivo ou marcador no mapa: o bicho conta a história pelo corpo, pelo lugar e pelo que deixa.

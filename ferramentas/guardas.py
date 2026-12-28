@@ -23,10 +23,10 @@ o += '  const G0=V8.gundar,KA=V8.cavaleiro,{V,Corpo,leva,doisOssos,eul,mix,clamp
 o += escopo('S0', base, 'const H=Math.hypot,PI=Math.PI;', 'junta,barro,materias')
 o += escopo('S1', sup, 'const{junta,barro}=S0,doCavaleiro=S0.materias;', 'materias')
 o += '  const DV=V8.vazio.OSSOS,OSSOS={...KA.OSSOS,mandibula:DV.mandibula,garraE:DV.garraE,escudo:DV.escudo,chapeu:[\'cabeca\',[0,1.70,.012]]};\n'
-assert "chapeu:['cabeca',[0,1.70,.012]]" in le(Q + 'corpo.js') and 'ESCALAS=[.978,1.022]' in le(Q + 'corpo.js')
+assert "chapeu:['cabeca',[0,1.70,.012]]" in le(Q + 'corpo.js') and 'ESCALAS=[1.045,1.080]' in le(Q + 'corpo.js')
 o += escopo('S2', cor + '\n' + cai, '', 'poseD,prende,CAI')
 o += escopo('S3', mov, 'const{GUARDA,PARADO,amostra,mov,DE,passo,respira}=KA,DO_CAVALEIRO=KA.MOV;', 'LUGAR,GE,GL,MOV,pose')
-o += '  V8.guarda={...S1,...S2,...S3,OSSOS,Corpo,ESCALAS:[.978,1.022],OLHOS:' + olhos + ',material};\n}\n'
+o += '  V8.guarda={...S1,...S2,...S3,OSSOS,Corpo,ESCALAS:[1.045,1.080],OLHOS:' + olhos + ',material};\n}\n'
 assert 'export ' not in o and 'import ' not in o
 open('src/v8/88y6-guardas-corpo.js', 'w', encoding='utf8').write(o)
 D = 'assets/guardas'; os.makedirs(D, exist_ok=True)

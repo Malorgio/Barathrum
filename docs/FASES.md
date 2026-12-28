@@ -25,7 +25,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Roupa dos povos | 1 feita (sete pranchas); 2 feita: os sete povos vestidos no jogo, na `main` (24/12); 3 feita, menos montar e nadar (24/12) | fase 4 quase fechada (24/12): falta medir o peso em Hrafnvik, montar e nadar |
 | Aldermere | **trocada em 26/12 pela Aldermere do rio**, no jogo normal: rio, ilha, seis pontes, porto, muralha e 431 casas ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)) | FPS na tomada; cripta; estradas e canais até as outras cidades |
 | Teropolitata e Elysum | 1, plantas cotadas, feita em 27/12 ([LEIA](../previas/cidades-novas/LEIA.md)); 2, Teropolitata: arquitetura, paisagem, terreno e colisão, feita em 27/12 ([LEIA](../previas/teropolitata/LEIA.md)); 2, Elysum: arquitetura, terreno e colisão, feita em 27/12 ([LEIA](../previas/elysum/LEIA.md)); muralhas e moinhos refeitos em 27/12 | Nas duas: gente, sons, FPS |
-| Morviel | 1, planta cotada, e 2, prévia no jogo (relevo, porto, vulcão, casas, vegetação, água e colisão), feitas em 27/12, desligada (`?morviel=1`) ([ficha](MORVIEL.md)) | sim de Felipe na matéria; FPS estável; gente, sons, interiores |
+| Morviel | 1, planta cotada, e 2, prévia no jogo (relevo, porto, vulcão, casas, vegetação, água e colisão), feitas em 27/12; **ligada no jogo em 28/12** (`?morviel=0` desliga) ([ficha](MORVIEL.md)) | aliviar a Rua Coberta e a vista do alto; gente, sons, interiores, ponto de descanso |
 | Lumia | 1, exterior e praça com a chegada: **aprovada** (28/12); 2, templo por dentro: **aprovada** (28/12); 3, torre oeste: **aprovada** (28/12); 4, colunata e torre leste, 5, nível -1, 6, nível -2 e 7, nível -3: **prontos, fotos esperam Felipe**. Tudo em prévia, fora do jogo ([LEIA](../previas/lumia/LEIA.md)) | sim de Felipe às fotos de 4 a 7; depois 8, integração (`tp lumia`, fogueira azul, vento, queda) e FPS na tomada |
 | Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
 | Bioma frio | serra ao norte de Aldermere, Dentes Brancos e arredores de Hrafnvik refeitos e no jogo em 27/12 ([ficha](SERRA-DA-GEADA-VELHA.md)) | FPS correndo e em tela cheia; som próprio |
@@ -69,7 +69,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | No jogo em 26/12, com classes, níveis e perigo por região ([PROGRESSAO.md](PROGRESSAO.md)); falta ajustar os números em luta |
 | 7 | HUD de 28/12: três barras finas e iguais, minimapa, duas mãos com segunda arma, tocha e cura antes do cinto, montaria e Lume | No jogo em 28/12; barras aprovadas por Felipe em 28/12; falta conferir na luta de chefe |
-| 8 | Mapa M a tinta e pena: Ilha, Região e Local, com as cidades como estão no jogo | No jogo em 28/12; falta Felipe aprovar o traço |
+| 8 | Mapa M a tinta e pena: Ilha, Região e Local, com as cidades como estão no jogo; Lumia sobre as nuvens na carta da Ilha; Morviel, Teropolitata e Elysum com as estradas | No jogo em 28/12; falta Felipe aprovar o traço |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
@@ -334,6 +334,7 @@ Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
 | 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12; falta medir a pé as paradas isoladas |
+| 7b | Fantasmas, Mãe do Charco e guardas das ruínas pela ilha; **O Conta-Olhos** e **O Que Puxa** recriados do zero | No jogo e na `main` desde 28/12 |
 | 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))

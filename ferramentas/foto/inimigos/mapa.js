@@ -3,7 +3,7 @@ const T=V8.territorio,I=V8.ilha,Q=T.Q,N=SORTEIOS,PX=30,X0=-8460,Z0=-6240,NX=564,
 let bandos=0,corpos=0,ruim=0,perto=1e9,dentro=0,pt50=0;const exemplos=[],t0=performance.now(),P=V8.lugaresDeGente.PT;
 const terraEm=(x,z)=>groundH(x,z)>I.MAR;const MASC=new Uint8Array(NX*NZ);for(let j=0;j<NZ;j++){for(let i=0;i<NX;i++){const x=X0+(i+.5)*PX,z=Z0+(j+.5)*PX;if(terraEm(x,z)){MASC[j*NX+i]=1;if(i%4===0&&j%4===0){const b=T.terra(x,z);area[b]=(area[b]||0)+(PX*4)**2/1e6;}}}if(j%16===0)await w2(0);}
 const LIM=ORC*1000;let feitos=0;
-for(let n=0;n<N&&performance.now()-t0<LIM;n++){T.outraSorte(1009+n*7919);for(let i=-36;i<36;i++){for(let j=-26;j<26;j++){const d=T.dono(i,j);if(!d)continue;const k=T.conta(d);bandos++;corpos+=k;conta[d.e]=conta[d.e]||[0,0];conta[d.e][0]++;conta[d.e][1]+=k;const pb=porB[d.b]=porB[d.b]||{};pb[d.e]=(pb[d.e]||0)+k;
+for(let n=0;n<N&&performance.now()-t0<LIM;n++){T.outraSorte(1009+n*7919);for(let i=-36;i<37;i++){/* a última volta é dos lugares marcados */for(let j=i<36?-26:0;j<(i<36?26:T.MARCA.length);j++){const d=i<36?T.dono(i,j):T.dono(5000+j,0);if(!d)continue;const k=T.conta(d);bandos++;corpos+=k;conta[d.e]=conta[d.e]||[0,0];conta[d.e][0]++;conta[d.e][1]+=k;const pb=porB[d.b]=porB[d.b]||{};pb[d.e]=(pb[d.e]||0)+k;
   const g=G[d.e]||(G[d.e]=new Float32Array(NX*NZ)),a=(d.x-X0)/PX|0,b=(d.z-Z0)/PX|0;if(a>=0&&b>=0&&a<NX&&b<NZ){g[b*NX+a]+=k;tot[b*NX+a]+=k;}
   /* prova: o centro e a beira do bando, contra o contorno e contra cada portão */
   for(let m=0;m<9;m++){const r=m?T.ESP[d.e].raio:0,x=d.x+Math.sin(m*.7854)*r,z=d.z+Math.cos(m*.7854)*r;if(V8.cidadeEm(x,z)){dentro++;if(exemplos.length<5)exemplos.push([d.e,x|0,z|0]);}for(const p of P){const q=Math.hypot(p.x-x,p.z-z);if(q<perto)perto=q;if(q<50)pt50++;}}}
