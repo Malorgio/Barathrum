@@ -29,7 +29,7 @@
   detT.minFilter=THREE.LinearMipmapLinearFilter;detT.generateMipmaps=true;detT.anisotropy=4;detT.needsUpdate=true;
   const bU={det:{value:detT},uTime:V8.uTime,uWet:{value:0}};V8.bodyU=bU;
   /* chama na mão fica a um palmo do braço: a queda da luz não pode ir ao infinito perto da fonte, senão a manga vira uma mancha laranja. De longe a conta é a mesma */
-  V8.luzMansa=THREE.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 15.0 * exp( -1.1 * lightDistance ) )');if(V8.luzMansa===THREE.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
+  V8.luzMansa=THREE.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 26.0 * exp( -1.1 * lightDistance ) )');if(V8.luzMansa===THREE.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
   V8.bodyMat=function(){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,side:THREE.DoubleSide,envMapIntensity:1});m.userData.v8a=true;
     const uH=V8.H.uni();m.userData.ex=uH;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,bU,uH);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aS;attribute vec2 aFt;varying vec4 vS;varying vec2 vDu,vFt;varying vec3 vBp;uniform float uTime,uAnd;\n'+V8.H.GLSL)

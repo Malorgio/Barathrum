@@ -66789,7 +66789,7 @@ const pontes=()=>{const pp=canalPontos();return[6,33,57.5,80.5].map(u=>{let bz=0
   const HORTA=[[40.5,163],[58,160],[62.5,176],[60,206],[50,206],[40.5,186]],CEMITERIO=[[122,128],[138,133],[153,151],[142,156],[126,148]],POMAR=[[136,182],[156,182],[147,205],[134,211]];
 
   /* o que fica no nível do claustro, no eixo da igreja: a faixa diante do celeiro e o chão da cozinha. Sem ela, as portas do celeiro abriam a quase três metros do chão. O arrimo segue esta linha */
-  const ARRIMO=[[-32.9,-1],[-32.9,33],[-40,33],[-40,47.6],[-29,47.6]];
+  const ARRIMO=[[-32.9,5.5],[-32.9,33],[-40,33],[-40,47.6],[-29,47.6]];
   /* ---- RELEVO ---- o do jogo, com os aterros propostos */
   let G=null;const poeRelevo=g=>G=g;
   const w4=t=>{const s=1-t;return[s*s*s/6,(3*t*t*t-6*t*t+4)/6,(3*s*s*s-6*s*s+4)/6,t*t*t/6];};
@@ -68786,7 +68786,12 @@ class V8Geo{
   const nor=(P,T,o)=>{const N=o||new Float32Array(P.length);for(let i=0;i<T.length;i+=3){const a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const q of[a,b,c]){N[q]+=x;N[q+1]+=y;N[q+2]+=z;}}
     for(let i=0;i<N.length;i+=3){const l=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l;}return N;};
   {const T=cr('triC'),N0=nor(base,T);H.ex.forEach((n,e)=>{const P=new Float32Array(base);soma(P,'e:'+n,1);const N=nor(P,T);for(let i=0;i<NC;i++)for(let a=0;a<3;a++){tx[(e*WT+i)*4+a]=P[i*3+a]-base[i*3+a];tx[((e+NE)*WT+i)*4+a]=N[i*3+a]-N0[i*3+a];}});
-   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
+   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];
+   /* o polegar do molde fica esticado para a frente: dobra em duas juntas e deita sobre os dedos. A distância é medida pela pele, a partir da ponta */
+   {let tip=0;for(let i=0;i<NM;i++)if(m[i*3+1]<0&&(m[tip*3+1]>=0||m[i*3]<m[tip*3]))tip=i;const D=new Float32Array(NM).fill(9);D[tip]=0;for(let muda=1,n=0;muda&&n<60;n++){muda=0;for(let t=0;t<TM.length;t+=3)for(let e=0;e<3;e++){const a=TM[t+e],b=TM[t+(e+1)%3],l=Math.hypot(m[a*3]-m[b*3],m[a*3+1]-m[b*3+1],m[a*3+2]-m[b*3+2]);if(D[a]+l<D[b]-1e-6){D[b]=D[a]+l;muda=1;}if(D[b]+l<D[a]-1e-6){D[a]=D[b]+l;muda=1;}}}
+    const v=new T3.Vector3(),q=new T3.Quaternion(),q0=new T3.Quaternion(),jun=(c,a,b,x0,x1)=>{const C=new T3.Vector3(...c),Q=new T3.Quaternion().setFromUnitVectors(new T3.Vector3(...a).normalize(),new T3.Vector3(...b).normalize());for(let i=0;i<NM;i++){const w=ss(x0,x1,D[i]);if(w<=0)continue;v.fromArray(P,i*3).sub(C).applyQuaternion(q.copy(q0).slerp(Q,w)).add(C).toArray(P,i*3);}};
+    jun([-.073,-.086,.038],[-.029,-.003,-.020],[-.017,-.028,-.022],.054,.034);jun([-.044,-.072,.043],[-.029,-.014,-.005],[-.018,-.025,-.008],.096,.070);for(let i=0;i<P.length;i++)d[i]=P[i]-m[i];}
+   const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
   const exT=new T3.DataTexture(tx,WT,ht,T3.RGBAFormat,T3.FloatType);exT.minFilter=exT.magFilter=T3.NearestFilter;exT.generateMipmaps=false;exT.needsUpdate=true;
   V8.H.GLSL=`attribute float aId;uniform sampler2D uExT;uniform vec4 uExI,uExW;uniform vec2 uPu,uOl;uniform float uExK;
     void v8rosto(out vec3 dp,out vec3 dn){dp=vec3(0.0);dn=vec3(0.0);if(aId<0.5)return;float id=aId-1.0,sx=1.0;
@@ -68983,7 +68988,7 @@ class V8Geo{
   detT.minFilter=T3.LinearMipmapLinearFilter;detT.generateMipmaps=true;detT.anisotropy=4;detT.needsUpdate=true;
   const bU={det:{value:detT},uTime:V8.uTime,uWet:{value:0}};V8.bodyU=bU;
   /* chama na mão fica a um palmo do braço: a queda da luz não pode ir ao infinito perto da fonte, senão a manga vira uma mancha laranja. De longe a conta é a mesma */
-  V8.luzMansa=T3.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 15.0 * exp( -1.1 * lightDistance ) )');if(V8.luzMansa===T3.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
+  V8.luzMansa=T3.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 26.0 * exp( -1.1 * lightDistance ) )');if(V8.luzMansa===T3.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
   V8.bodyMat=function(){const m=new T3.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,side:T3.DoubleSide,envMapIntensity:1});m.userData.v8a=true;
     const uH=V8.H.uni();m.userData.ex=uH;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,bU,uH);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aS;attribute vec2 aFt;varying vec4 vS;varying vec2 vDu,vFt;varying vec3 vBp;uniform float uTime,uAnd;\n'+V8.H.GLSL)
@@ -74052,7 +74057,7 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
       const c=k<.24?1:f.corpo||(f.h>.8?3:1);for(let j=0;j<c&&n<MAX-2;j++,n++){const a=j*2.2+f.s*6,r=c>1?f.h*.17:0,h=f.h*(c>1?[1,.78,.66,.55][j]:1)*(k<.24?.42:1)*(1+(f.fo&&f.fo.sobe||0)*.3);aO.setXYZW(n,f.px+Math.cos(a)*r*(j?1:.3),f.py,f.pz+Math.sin(a)*r*(j?1:.3),h);aE.setXYZW(n,ex,clamp(k,0,1),f.azul?3:f.tipo,(f.s+j*.29)%1);}}
     nF=n;const C=bra.userData.B;if(C){let i=0;for(const f of C)if(f.brasa){const k=forca(f);aK.setX(i++,k<.02?0:.45+.75*Math.sqrt(Math.max(0,k)));}aK.needsUpdate=true;}};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);V8.tickFogo(dt);};
-  const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();let n=nF;
+  const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();V8.chamaMao();};V8.chamaMao=()=>{let n=nF;
     /* a tocha carregada entra por último, já na mão do quadro */
     if(mao&&mao.visible&&fT>.03){const a=mao.geometry.attributes.o,k=fT*(.5+.5*ss(0,20,player.torch)),ex=player.zone==='vila'&&!(player.terrain&&player.terrain.shelter)?.9:.1,an=hyp(player.vel.x,player.vel.z);aO.setXYZW(n,a.getX(0),a.getY(0),a.getZ(0),a.getW(0)*1.12);aE.setXYZW(n++,ex+an*.03,k,1,.71);S[NS-1].set(a.getX(0),a.getY(0)+.05,a.getZ(0),.42*k);K[NS-1].set(player.zone==='vila'?.28:0,.34,ex,0);}else S[NS-1].w=0;
     G.instanceCount=n;aO.needsUpdate=aE.needsUpdate=true;};
@@ -97608,7 +97613,7 @@ corpoVivo:{
 
   /* a tocha usada como arma era um cabo de poste com um cone chapado: vira a mesma tocha da outra mão, com a mesma chama */
   const mansa=m=>{m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa);};m.needsUpdate=true;return m;};
-  const pauT=mansa(new T3.MeshStandardMaterial({color:0x3a281a,roughness:1})),panoT=mansa(new T3.MeshStandardMaterial({color:0x17100b,roughness:1}));
+  const pauT=mansa(new T3.MeshStandardMaterial({color:0x6a5038,map:woodD.map,bumpMap:woodD.map,bumpScale:.4,roughness:1})),panoT=mansa(new T3.MeshStandardMaterial({color:0x33241a,map:woodD.map,bumpMap:woodD.map,bumpScale:1.2,roughness:1,emissive:0x2a0d03}));
   for(const g of[handTorch,beltTorch])g.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial&&o.layers.mask)o.material=o.position.y>.5?panoT:pauT;});
   const _bw=buildWeaponVisual;buildWeaponVisual=function(id){const r=_bw(id),G=P.sword;G.userData.fogo=0;if(id==='tochaArma'){while(G.children.length)G.remove(G.children[0]);for(const[a,b,h,y,m]of[[.021,.028,.66,-.17,pauT],[.040,.050,.19,-.50,panoT]]){const o=new T3.Mesh(new T3.CylinderGeometry(a,b,h,9),m);o.position.y=y;o.castShadow=true;o.userData.keep=true;G.add(o);}G.userData.fogo=-.55;}return r;};if(player.weapon==='tochaArma')buildWeaponVisual('tochaArma');
 
@@ -97688,7 +97693,7 @@ corpoVivo:{
     if(toR){leva(alvo,.34+bx,-.34+by,.48);V8.alcanca(P,0,mundo(alvo),w);}
     if(tl||toR){V8.tochaInc[0]=mix(V8.tochaInc[0],.66,w);V8.tochaInc[1]=mix(V8.tochaInc[1],-.06,w);}
     P.g.updateMatrixWorld(true);if(esc&&V8.escudoPoe)V8.escudoPoe();vira(true);};
-  let lt=performance.now();const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;if(!started)return;const x=w1;olhos(dt);if(w1>.01||x>.01)V8.poeTocha();};
+  let lt=performance.now();const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;if(!started)return;const x=w1;olhos(dt);if(w1>.01||x>.01){V8.poeTocha();if(V8.chamaMao)V8.chamaMao();/* a chama desenhada copia o ponto: copia de novo, com o braço já no lugar */}};
 }
 </script>
 <script type="text/plain" data-p="89zzr-nevoeiro-muros">/* ---------- V8.89zzr — VILA DO NEVOEIRO: MUROS, ARRIMO E A ESTRADA DO LAGO ----------
@@ -97741,8 +97746,8 @@ if(V8.nevoeiro&&V8.nevoeiro.P&&V8.nevoeiro.P.LAGO&&V8.oficinaCidade){
   /* ================= A LADEIRA DOS ESCRIBAS ================= mureta dos dois lados, aberta onde chega a estrada do lago */
   LISTA.push(()=>{const p=PL.LADEIRA,F=compr(p);for(const l of[-1,1]){let tr=[];const fim=()=>{if(tr.length>4)lanco(tr,.72,.42,{pil:1.12});tr=[];};for(let s=compr(p.slice(0,3))+2;s<=F-6;s+=1.5){const a=fatia(p,s-1.5,s+1.5),b=a[a.length-1],o=a[0],k=hyp(b[0]-o[0],b[1]-o[1]),c=fatia(p,s-.01,s)[0]||a[1],x=c[0]-(b[1]-o[1])/k*3*l,z=c[1]+(b[0]-o[0])/k*3*l;if(PL.noLago(x,z)[0]<2.9||N.casa(x,z,.6)){fim();continue;}tr.push([x,z]);}fim();}});
   /* ================= O ARRIMO DA HORTA ================= segura o chão do celeiro e da cozinha; uma escada desce no meio */
-  LISTA.push(()=>{const A=PL.ARRIMO.map(q=>PL.doM(...q)),F=compr(A),y=OY+PL.M.y-.15,e=16,o={topo:()=>y+.62,fundo:.5};lanco(fatia(A,0,e-1),1,.5,{...o,pontas:['pilar','pilar'],pil:1.3});lanco(fatia(A,e+1,F),1,.5,{...o,pontas:['pilar','casa'],pil:1.3});
-    const a0=-32.9,b0=-1+e,g=-PL.M.g*PI/180;for(let k=0;k<9;k++){const q=PL.doM(a0+.1-k*.30,b0),f=new Fr(q[0],q[1],g);quadro(...q);S.NIV='corpo';const yy=T.alt(...q);caixa('pedra',f,-.17,.17,yy-.5,yy+.05,-.86,.86,.86+.2*noise(k*3,1));}});
+  LISTA.push(()=>{const A=PL.ARRIMO.map(q=>PL.doM(...q)),F=compr(A),y=OY+PL.M.y-.15,e=15-PL.ARRIMO[0][1],o={topo:()=>y+.62,fundo:.5};lanco(fatia(A,0,e-1),1,.5,{...o,pontas:['pilar','pilar'],pil:1.3});lanco(fatia(A,e+1,F),1,.5,{...o,pontas:['pilar','casa'],pil:1.3});
+    const a0=-32.9,b0=15,g=-PL.M.g*PI/180;for(let k=0;k<9;k++){const q=PL.doM(a0+.1-k*.30,b0),f=new Fr(q[0],q[1],g);quadro(...q);S.NIV='corpo';const yy=T.alt(...q);caixa('pedra',f,-.17,.17,yy-.5,yy+.05,-.86,.86,.86+.2*noise(k*3,1));}});
   /* ================= A ESTRADA DO LAGO ================= */
   const VI=(typeof ILHA_LAGOA_T==='function'?ILHA_LAGOA_T().vila:[]).map(p=>[310-p[1],340+p[0]]),SV=[0];for(let i=1;i<VI.length;i++)SV.push(SV[i-1]+hyp(VI[i][0]-VI[i-1][0],VI[i][1]-VI[i-1][1]));const LV=SV[SV.length-1];
   const em=s=>{let i=1;while(i<VI.length-1&&SV[i]<s)i++;const a=VI[i-1],b=VI[i],c=VI[min(VI.length-1,i+2)],d=VI[max(0,i-3)],t=clamp((s-SV[i-1])/(SV[i]-SV[i-1]),0,1),l=hyp(c[0]-d[0],c[1]-d[1])||1;return{x:mix(a[0],b[0],t),z:mix(a[1],b[1],t),tx:(c[0]-d[0])/l,tz:(c[1]-d[1])/l};},lado=(s,o)=>{const q=em(s);return[q.x-q.tz*o,q.z+q.tx*o];};/* o > 0: à direita de quem sobe para a vila é −; ver sinal em 'vale' */

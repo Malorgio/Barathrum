@@ -179,7 +179,7 @@
       const c=k<.24?1:f.corpo||(f.h>.8?3:1);for(let j=0;j<c&&n<MAX-2;j++,n++){const a=j*2.2+f.s*6,r=c>1?f.h*.17:0,h=f.h*(c>1?[1,.78,.66,.55][j]:1)*(k<.24?.42:1)*(1+(f.fo&&f.fo.sobe||0)*.3);aO.setXYZW(n,f.px+Math.cos(a)*r*(j?1:.3),f.py,f.pz+Math.sin(a)*r*(j?1:.3),h);aE.setXYZW(n,ex,clamp(k,0,1),f.azul?3:f.tipo,(f.s+j*.29)%1);}}
     nF=n;const C=bra.userData.B;if(C){let i=0;for(const f of C)if(f.brasa){const k=forca(f);aK.setX(i++,k<.02?0:.45+.75*Math.sqrt(Math.max(0,k)));}aK.needsUpdate=true;}};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);V8.tickFogo(dt);};
-  const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();let n=nF;
+  const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();V8.chamaMao();};V8.chamaMao=()=>{let n=nF;
     /* a tocha carregada entra por último, já na mão do quadro */
     if(mao&&mao.visible&&fT>.03){const a=mao.geometry.attributes.o,k=fT*(.5+.5*ss(0,20,player.torch)),ex=player.zone==='vila'&&!(player.terrain&&player.terrain.shelter)?.9:.1,an=hyp(player.vel.x,player.vel.z);aO.setXYZW(n,a.getX(0),a.getY(0),a.getZ(0),a.getW(0)*1.12);aE.setXYZW(n++,ex+an*.03,k,1,.71);S[NS-1].set(a.getX(0),a.getY(0)+.05,a.getZ(0),.42*k);K[NS-1].set(player.zone==='vila'?.28:0,.34,ex,0);}else S[NS-1].w=0;
     G.instanceCount=n;aO.needsUpdate=aE.needsUpdate=true;};

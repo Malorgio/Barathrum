@@ -88,7 +88,7 @@ export const CERCA=[[62.6,124.6],[84,123],[112,122],[140,130],[158,150],[162,178
 export const HORTA=[[40.5,163],[58,160],[62.5,176],[60,206],[50,206],[40.5,186]],CEMITERIO=[[122,128],[138,133],[153,151],[142,156],[126,148]],POMAR=[[136,182],[156,182],[147,205],[134,211]];
 
 /* o que fica no nível do claustro, no eixo da igreja: a faixa diante do celeiro e o chão da cozinha. Sem ela, as portas do celeiro abriam a quase três metros do chão. O arrimo segue esta linha */
-export const ARRIMO=[[-32.9,-1],[-32.9,33],[-40,33],[-40,47.6],[-29,47.6]];
+export const ARRIMO=[[-32.9,5.5],[-32.9,33],[-40,33],[-40,47.6],[-29,47.6]];
 /* ---- RELEVO ---- o do jogo, com os aterros propostos */
 let G=null;export const poeRelevo=g=>G=g;
 const w4=t=>{const s=1-t;return[s*s*s/6,(3*t*t*t-6*t*t+4)/6,(3*s*s*s-6*s*s+4)/6,t*t*t/6];};

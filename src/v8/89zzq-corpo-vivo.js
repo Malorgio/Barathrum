@@ -39,7 +39,7 @@ corpoVivo:{
 
   /* a tocha usada como arma era um cabo de poste com um cone chapado: vira a mesma tocha da outra mão, com a mesma chama */
   const mansa=m=>{m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa);};m.needsUpdate=true;return m;};
-  const pauT=mansa(new THREE.MeshStandardMaterial({color:0x3a281a,roughness:1})),panoT=mansa(new THREE.MeshStandardMaterial({color:0x17100b,roughness:1}));
+  const pauT=mansa(new THREE.MeshStandardMaterial({color:0x6a5038,map:woodD.map,bumpMap:woodD.map,bumpScale:.4,roughness:1})),panoT=mansa(new THREE.MeshStandardMaterial({color:0x33241a,map:woodD.map,bumpMap:woodD.map,bumpScale:1.2,roughness:1,emissive:0x2a0d03}));
   for(const g of[handTorch,beltTorch])g.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial&&o.layers.mask)o.material=o.position.y>.5?panoT:pauT;});
   const _bw=buildWeaponVisual;buildWeaponVisual=function(id){const r=_bw(id),G=P.sword;G.userData.fogo=0;if(id==='tochaArma'){while(G.children.length)G.remove(G.children[0]);for(const[a,b,h,y,m]of[[.021,.028,.66,-.17,pauT],[.040,.050,.19,-.50,panoT]]){const o=new THREE.Mesh(new THREE.CylinderGeometry(a,b,h,9),m);o.position.y=y;o.castShadow=true;o.userData.keep=true;G.add(o);}G.userData.fogo=-.55;}return r;};if(player.weapon==='tochaArma')buildWeaponVisual('tochaArma');
 
@@ -119,5 +119,5 @@ corpoVivo:{
     if(toR){leva(alvo,.34+bx,-.34+by,.48);V8.alcanca(P,0,mundo(alvo),w);}
     if(tl||toR){V8.tochaInc[0]=mix(V8.tochaInc[0],.66,w);V8.tochaInc[1]=mix(V8.tochaInc[1],-.06,w);}
     P.g.updateMatrixWorld(true);if(esc&&V8.escudoPoe)V8.escudoPoe();vira(true);};
-  let lt=performance.now();const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;if(!started)return;const x=w1;olhos(dt);if(w1>.01||x>.01)V8.poeTocha();};
+  let lt=performance.now();const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;if(!started)return;const x=w1;olhos(dt);if(w1>.01||x>.01){V8.poeTocha();if(V8.chamaMao)V8.chamaMao();/* a chama desenhada copia o ponto: copia de novo, com o braço já no lugar */}};
 }
