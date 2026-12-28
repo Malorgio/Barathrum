@@ -19,5 +19,5 @@ export const MOVQ={parado:{dur:8,laco:1,f:parado},passo:{dur:1.5,laco:1,v:2.9/1.
 /* só as asas, para o cavalo */const di=w=>({W:{E:{...w},D:{...w}}});
 export const MOVA={dobrada:t=>di({...WD,el:-4+1.2*sin(t*1.6)}),bate:t=>di(asa(frac(t/1.35))),plana:t=>di({el:10+2*sin(t*2.1),fx:4,sw:-3,tw:-3,ab:1})};
 
-/* o drake anda mais alto que o Carmesim, com os dedos da asa de pé em leque, como quem se apoia nos punhos */
-export const emPe=p=>{if(p.y||p.W.E.m<.5)return p;const w=o=>({...o,ex:.42});return{...p,r:[p.r[0],p.r[1]+.38,p.r[2]],W:{E:w(p.W.E),D:w(p.W.D)}};};
+/* o drake anda bem mais alto que o Carmesim: peito erguido sobre os punhos, ombros altos, pescoço estendido para a frente, dedos da asa de pé em leque */
+export const emPe=p=>{if(p.y||p.W.E.m<.5)return p;const w=o=>({...o,ex:.42});return{...p,r:[p.r[0],p.r[1]+.62,p.r[2]],b:[p.b[0]-9,p.b[1],p.b[2]],n:[p.n[0]-6,p.n[1],p.n[2]],c:[p.c[0]+29,p.c[1],p.c[2]],q:p.q+6,W:{E:w(p.W.E),D:w(p.W.D)}};};

@@ -25,10 +25,16 @@ Escopo dado por ele: drake e quimera (a gárgula foi pedida e depois cancelada p
 - Montado não se golpeia nem rola; acima de 3,2 m, golpe do chão não alcança. Sem queda enquanto se está na sela.
 - **Save:** guarda o bicho parado no chão. Salvo no ar, volta no último lugar em que ele pisou.
 
+## Sela e cavaleiro (28/12, correção pedida por Felipe)
+
+O cavaleiro afundava no corpo do bicho. Agora drake e quimera têm **sela de montaria** esculpida em `sela.js`: manta de feltro, assento alto de couro, patilha e cabeça com aro de ferro, estribos, cilhas, peitoral; no drake, também cabresto e rédea. Quem monta senta no assento, gira com o peito do bicho e põe os pés nos estribos. As medidas (`S`, `pe`) estão em `sela.js` e repetidas em `89zlv-voadoras.js`: mudou uma, mude a outra.
+
+**Ao montar, o escudo vai sempre para as costas** e volta ao braço ao desmontar, também no cavalo (`89zze1-escudo-montado.js`).
+
 ## Corpos
 
-- **Drake:** corpo de base do Carmesim (`manso` em `carmesim/corpo.js`), refeito em 28/12 pelas cinco referências de Felipe. Delas vieram só princípios: corpo enxuto cor de carvão, cabeça sem coroa com espinhos deitados, fileira de espinhos altos, sangue seco dos lados do pescoço, asa recortada em arcos com unha em gancho, clara e cheia de veias por baixo, apoio nos punhos. O desenho é do projeto; nada foi baixado nem copiado.
-- **Quimera:** esculpida do zero em `previas/inimigos/montarias/corpo.js` e refeita em 28/12 pelas quatro referências de Felipe: leão pesado rugindo, juba comprida de fios, cabeça de carneiro no ombro esquerdo e de dragão no direito, asa de couro cor de ferrugem com unhas negras, cauda de escama com espinhos. Só princípios; o desenho é do projeto.
+- **Drake:** corpo de base do Carmesim (`manso` em `carmesim/corpo.js`), refeito em 28/12 pelas cinco referências de Felipe. Delas vieram só princípios: corpo enxuto cor de carvão, cabeça sem coroa com espinhos deitados, fileira de espinhos altos, sangue seco dos lados do pescoço, asa recortada em arcos com unha em gancho, clara e cheia de veias por baixo, apoio nos punhos. O desenho é do projeto; nada foi baixado nem copiado. **Segunda volta (mais seis referências dele):** crânio bem maior e mais largo, olho âmbar de fenda, queixada pesada, chifres para trás, placas deitadas no pescoço e no braço da asa, antebraço grosso, lâmina de osso no punho e esporão no cotovelo, corpo maior (escala .52), peito erguido sobre os punhos. O Carmesim não muda: tudo é só do `manso` ou de `montarias/corpo.js`.
+- **Quimera:** esculpida do zero em `previas/inimigos/montarias/corpo.js` e refeita em 28/12 pelas quatro referências de Felipe: leão pesado rugindo, juba comprida de fios, cabeça de carneiro no ombro esquerdo e de dragão no direito, asa de couro cor de ferrugem com unhas negras, cauda de escama com espinhos. Na correção, o rosto do leão ganhou vincos, cicatrizes, orelha rasgada e bigodes, e a juba virou mechas finas que terminam antes da sela. Só princípios; o desenho é do projeto.
 - **Cavalo de chama azul:** o corpo e o fogo do Tormento com os canais de cor trocados; a asa vai presa ao tórax. Parado como está desde 28/12: Felipe mandou focar drake e quimera.
 
 ## Arquivos

@@ -146,7 +146,7 @@ gestos:{
     const alvo=n&&(G[n].perto||n==='pegar'||n==='encherPe'||n==='minerar')?perto():null;_faz(txt,dur,fim,som,passo);if(!n)return;const q=comeca(n,dur,alvo);if(q&&G[n].agua){const a=agua();if(a)q.vira=a.a;}};
   /* colher, cortar e minerar davam o fruto na hora: agora levam o tempo do gesto. Quem passa correndo arranca, como antes */
   const _tr=tryRest;tryRest=function(){if(!started||player.dead||transitioning)return _tr();if(V8.fazendo())return;const it=nearestInteract(),l=it&&it.label||'';const n=/^Colher/.test(l)?['colhendo',1.75]:/^Cortar lenha/.test(l)?['cortando lenha',4.3]:/^Minerar/.test(l)?['minerando',4.7]:null;
-    if(!n||it.once||it.respawn||sela()||nada()||V8.carga||Math.hypot(player.vel.x,player.vel.z)>4.2){if(n&&(it.once||it.respawn)&&Math.hypot(player.vel.x,player.vel.z)<4.2&&!sela()&&!nada())comeca('colher',1.75,perto());return _tr();}
+    if(!n||it.once||it.respawn||sela()||nada()||V8.carga||V8.ritmo()>4.2){if(n&&(it.once||it.respawn)&&V8.ritmo()<4.2&&!sela()&&!nada())comeca('colher',1.75,perto());return _tr();}
     V8.faz(n[0],n[1],()=>it.fn());};
 
   /* ---- um quadro de gesto ---- */

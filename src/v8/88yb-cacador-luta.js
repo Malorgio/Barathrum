@@ -82,7 +82,7 @@ V8.molde('cacador',COPIA=>{
 
     /* ================= DECIDIR ================= */
     nota(){if(this.est!=='paz'||this.clip==='aviso')return;this.est='avisa';this.alvo=null;this.esperaT=0;this.e.alert=1;this.segue('guarda',.35);},
-    pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip,vel=player.vel?H(player.vel.x,player.vel.z):0,r=H(player.pos.x-W.X,player.pos.z-W.Z);e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>2.5)e.posture=Math.min(PO,(e.posture??PO)+6*dt);
+    pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip,vel=player.vel?V8.ritmo():0,r=H(player.pos.x-W.X,player.pos.z-W.Z);e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>2.5)e.posture=Math.min(PO,(e.posture??PO)+6*dt);
       if(cl&&this.t>=MOV[cl].dur-.02){if(cl==='postura'||cl==='queda'){e.postureBroken=0;e.posture=PO;}if(cl==='aviso'){this.est='espera';this.esperaT=0;}if(cl!=='laco'||this.est!=='paz'||--this.voltas<=0)this.troca(null,this.est==='paz'?'parado':'guarda',0,.2);else this.t-=MOV.laco.dur;this.mede=sorte(.1,.4);if(this.est==='luta'&&(cl==='dano'||cl==='postura'||cl==='queda'||cl==='faca'||this.tiros>=2))this.muda();}
       else if(cl){if(MOV[cl].fl)this.atira(cl,dt);else if(cl==='faca')this.corta(dt);else if(cl==='laco'&&this.est!=='paz')this.troca(null,'guarda',0,.35);if(this.est==='paz'&&vivo)this.percebe(d,vel,dt);}
       else if(this.est==='paz'){e.state='patrol';this.rotina(dt);if(vivo)this.percebe(d,vel,dt);}

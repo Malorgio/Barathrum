@@ -6146,7 +6146,11 @@ function frame(){
     const mudSlip=(terr.mud&&weather.cur.rainAmt>0.15)?0.82:1;   // lama molhada escorrega
     const snowDrag=(terr.mountain||weather.cur.snow>0.4)?0.9:1;  // neve acumulada cansa
     const emLuta=(lockTarget&&!lockTarget.dead)||(window.__v8&&window.__v8.perigo>0);
-    /* andar é andar (3 m/s) e correr é correr; em luta o passo é mais vivo */const speed=(running?6.4:player.swimming||(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado)?4:emLuta?3.7:3.05)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
+    /* 28/12 (Felipe): andar tem a velocidade que era da corrida e correr passa dela. Agachado, em guarda, mirando ou de olho num inimigo, o passo continua curto.
+       player.fatorV devolve o ritmo antigo a quem mede barulho, fôlego e pressa pela velocidade (V8.ritmo) */
+    const v8_=window.__v8||{},fixo=player.swimming||(v8_.montaria&&v8_.montaria.montado),curto=v8_.agachado||player.blocking||player.charging||v8_.aponta,mira_=lockTarget&&!lockTarget.dead;
+    player.correndo=running&&md.mag>0.1;player.fatorV=fixo||curto?1:running?6.4/8.4:mira_?3.7/4.6:3.05/6.4;
+    const speed=(fixo?4:running?8.4:curto?(emLuta?3.7:3.05):mira_?4.6:6.4)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
       survivalMul()*slopeMul*mudSlip*snowDrag*(player.swimming?0.62*(window.__v8&&window.__v8.peso?window.__v8.peso.agora().nado:1):1);
     if(player.rollT>0){player.rollT-=dt;}
     else{
@@ -6476,7 +6480,7 @@ function frame(){
       floorYAt(lockTarget.zone,lockTarget.pos.x,lockTarget.pos.z)+0.18,lockTarget.pos.z);
     lockRing.rotation.z+=dt*1.6;
   }else if(lockTarget){lockTarget=null;lockRing.visible=false;}
-  const runFov=(keys.ShiftLeft||keys.ShiftRight)&&Math.hypot(player.vel.x,player.vel.z)>5?63:58;
+  const runFov=player.correndo&&Math.hypot(player.vel.x,player.vel.z)>5?64:58;
   if(Math.abs(camera.fov-runFov)>0.05){camera.fov+=(runFov-camera.fov)*Math.min(1,dt*4);
     camera.updateProjectionMatrix();}
   if(!dragging&&Math.abs(camVel)>0.0004){camYaw+=camVel;camVel*=Math.exp(-dt*7);} // inércia da câmera
@@ -6651,7 +6655,7 @@ updateSurvival=function(dt){
   _updateSurvival(dt);
   if(!started||player.dead)return;
   const moving=Math.hypot(player.vel.x,player.vel.z)>0.5;
-  const montado=(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado),running=moving&&!montado&&Math.hypot(player.vel.x,player.vel.z)>5;
+  const montado=(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado),running=moving&&!montado&&!!player.correndo;
   const enc=encumbrance();
   // cansaço: corpo cobra; resistência e descanso aliviam
   let fat=(moving?(running?0.14:0.03):-0.35)/* um dia tem 12 min: correr sem parar cansa em dez */*(1-spMod('E')*0.07);

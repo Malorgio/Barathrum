@@ -14,5 +14,5 @@ peso:{
   /* cada armadura responde pelo passo que daria se vestida: a comparação na mochila e o corpo leem o mesmo número */
   for(const id in ARMORS)for(const c of['move','atk','stam','roll'])Object.defineProperty(ARMORS[id],c,{configurable:true,enumerable:true,get(){return(id===player.armor?agora():de(id))[c];},set(){}});
   const N1=v=>v.toLocaleString('pt-BR',{maximumFractionDigits:1});
-  V8.peso={T,cap,de,agora,kg:()=>veste(player.armor),corre:()=>N1(6.5*agora().move),nada:()=>N1(4*.62*agora().move*agora().nado),texto:()=>agora().n+', '+N1(veste(player.armor))+' de '+N1(cap())+' kg'};
+  V8.peso={T,cap,de,agora,kg:()=>veste(player.armor),corre:()=>N1(8.4*agora().move),nada:()=>N1(4*.62*agora().move*agora().nado),texto:()=>agora().n+', '+N1(veste(player.armor))+' de '+N1(cap())+' kg'};
 }

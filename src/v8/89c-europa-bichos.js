@@ -29,7 +29,7 @@
       }`});
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(a,3));g.setAttribute('k',new THREE.BufferAttribute(k,3));const o=new THREE.Points(g,SM);o.frustumCulled=false;o.renderOrder=5;o.userData.keep=true;o.name='fumo '+P.id;scene.add(o);return o;};
   V8.fumoTelhado=fumo;V8.fumoAr=()=>{uD.value=scene.fog.density;uC.value.copy(scene.fog.color).multiplyScalar(.42);uH.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360));};
-  let cT=12;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);const na=player.zone==='vila',noite=dayCycle.isNight,px=player.pos.x,pz=player.pos.z,corre=H(player.vel.x,player.vel.z)>4;cT-=dt;
+  let cT=12;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);const na=player.zone==='vila',noite=dayCycle.isNight,px=player.pos.x,pz=player.pos.z,corre=V8.ritmo()>4;cT-=dt;
     for(const P of E.L){if(!P.ok||!P.B)continue;const D=H(px-P.x,pz-P.z);if(P.S&&P.S.length){if(!P.fumo&&na&&D<320)P.fumo=fumo(P);if(P.fumo){P.fumo.visible=na&&D<320;if(P.fumo.visible){uD.value=scene.fog.density;uC.value.copy(scene.fog.color).multiplyScalar(.42);uH.value=renderer.domElement.height/(2*Math.tan(camera.fov*Math.PI/360));}}}if(!P.bic){if(na&&D<150)nasce(P);continue;}
       const perto=na&&D<150;for(const a of P.bic){const v=perto&&!(noite&&!a.ov)&&!a.some;a.g.visible=v;if(!perto)continue;const d=H(px-a.x,pz-a.z);if(a.ov)anda(a,dt,d,corre);else corvo(a,dt,d);}
       if(perto&&cT<0&&!noite&&P.bic.length){const a=P.bic[R()*P.bic.length|0];cT=16+R()*30;V8.som(a.ov?'ovelha':'corvo',a.x,a.z,{v:.42,ref:14,max:100});}}};

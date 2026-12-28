@@ -84,7 +84,7 @@
   for(const e of ESP)pinta(e);
   /* ---- colher: gesto, cuidado, e o que a mão leva ---- */
   let cd=0;const colhe=m=>{const e=m.e,s=e.s;if(performance.now()<cd)return flashPrompt('Devagar. A mão ainda está suja da última.');
-    const corre=Math.hypot(player.vel.x,player.vel.z)>4.2;cd=performance.now()+1700;player.fatigue=Math.min(100,player.fatigue+2.5);
+    const corre=V8.ritmo()>4.2;cd=performance.now()+1700;player.fatigue=Math.min(100,player.fatigue+2.5);
     if(corre){m.k--;m.dia=hoje();pinta(e);return flashPrompt('Você arrancou correndo. Ficou só lama e talo quebrado.');}
     m.k--;m.dia=hoje();const n=player.classe==='druida'&&R()<.4?2:1;V8.dar('g:'+e.id,n,hoje());pinta(e);gainXp(e.id==='palida'?40:4);
     V8.som&&V8.som('passo',m.x,m.z,{v:.25,rate:1.6,ref:3});

@@ -48,7 +48,7 @@ direcao:{
   {const _s=V8.som;V8.som=function(n,x,z,o){if(n==='folego'&&Math.hypot(x-player.pos.x,z-player.pos.z)<.3&&(!o||!(o.rate>2))){if(tem('respExausta')){C.esf=Math.max(C.esf,.8);return true;}return _s.call(this,n,x,z,{...o,v:(o&&o.v||.5)*.35,bus:'corpo'});}return _s.apply(this,arguments);};}
   const cabe=ch=>R()<ch;/* nem todo gesto tem voz: gemido em todo golpe vira boneco */
   let ant={atk:0,hurt:0,roll:0,pulo:0,hp:null,dead:false,sub:0,swim:false},tFrio=0,tDor=6,tTosse=0,tCinza=50,chao='',tChao=0,calmo=0,braco=0;
-  const corpo=dt=>{const p=player,t=audioCtx.currentTime,vivo=!p.dead,st=p.maxSt?clamp(p.st/p.maxSt,0,1):1,hp=p.maxHp?p.hp/p.maxHp:1,vel=Math.hypot(p.vel.x,p.vel.z),carga=encumbrance(),sub=V8.nado&&V8.nado.sub>.5,mont=V8.montado&&V8.montado();
+  const corpo=dt=>{const p=player,t=audioCtx.currentTime,vivo=!p.dead,st=p.maxSt?clamp(p.st/p.maxSt,0,1):1,hp=p.maxHp?p.hp/p.maxHp:1,vel=V8.ritmo(),carga=encumbrance(),sub=V8.nado&&V8.nado.sub>.5,mont=V8.montado&&V8.montado();
     /* quanto o corpo pede de ar */
     const pede=clamp(Math.pow(1-st,.85)*.9+(!mont&&vel>4.4?.22:!mont&&vel>1?.05:0)+(p.swimming?.16:0)+Math.max(0,carga-.8)*.35*(vel>1?1:.3)+(1-hp)*.18+braco,0,1);
     braco=Math.max(0,braco-dt*.05);C.esf+=(pede-C.esf)*Math.min(1,dt*(pede>C.esf?.55:.13));const e=C.esf;C.periodo=mix(4.2,1.05,Math.pow(e,.75));

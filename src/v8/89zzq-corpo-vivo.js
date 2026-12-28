@@ -101,7 +101,7 @@ corpoVivo:{
   const olhos=dt=>{const G=P.sword,m=modoArma(),fam=familia(),S=P.gs||{v:0,ph:0,t:0},fora=!!(V8.arma&&V8.arma.fora),ge=V8.gesto&&V8.gesto.agora();
     const pode=V8.fp>.5&&V8.espelho&&!player.dead&&!rola()&&!nada()&&!sela()&&!cria()&&!V8.cena&&!V8.gestoOn&&!ge&&player.healT<=0&&P.g.visible;
     w1=pode?Math.min(1,w1+dt*6):Math.max(0,w1-dt*7);if(V8.fp<=.5||!P.g.visible){w1=0;ya=null;V8.mao2=false;return;}if(w1<.01){V8.mao2=false;return;}
-    const w=ss(0,1,w1)*ss(.5,.95,V8.fp),at=player.atkT>0,bl=player.blocking&&!at,car=player.charging&&!at,mv=ss(.1,1.6,S.v),run=ss(4,6,S.v),f=TAU*S.ph,um=V8.duasMaos(player.weapon),tl=V8.tochaL;
+    const w=ss(0,1,w1)*ss(.5,.95,V8.fp),at=player.atkT>0,bl=player.blocking&&!at,car=player.charging&&!at,mv=ss(.1,1.6,S.v),run=Math.max(.25*ss(4,6,S.v),S.cr||0),f=TAU*S.ph,um=V8.duasMaos(player.weapon),tl=V8.tochaL;
     /* o braço chega um pouco depois do olhar */
     if(ya===null){ya=camYaw;pa=camPitch;}let dy=camYaw-ya;dy=((dy+Math.PI)%TAU+TAU)%TAU-Math.PI;atr=chega(clamp(atr+dy,-.16,.16),0,dt,11);atp=chega(clamp(atp+camPitch-pa,-.12,.12),0,dt,11);ya=camYaw;pa=camPitch;
     const yw=camYaw-atr*.75,pt=(camPitch>0?camPitch*.66:camPitch*.92)-atp*.7,sn=Math.sin(yw),cs=Math.cos(yw),cp=Math.cos(pt),sp=Math.sin(pt);
