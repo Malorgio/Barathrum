@@ -3,16 +3,16 @@
    1. Ambiente: cada terreno tem o próprio vento, em camadas que entram e saem devagar, e de tempos em tempos o lugar quase cala.
    2. Corpo: um cansaço só manda na respiração. Fôlego curto, gasto e exaustão são três camadas; uma boca só, e a dor passa na frente.
       Camada sem gravação aprovada fica muda: nunca um substituto.
-   3. Saem o tinido de espada em todo golpe, o sino e o trovão lentos dos chefes, a segunda leva de passos e a trilha de orquestra. */
+   3. Saem o tinido de espada em todo golpe, o sino e o trovão lentos dos chefes, a segunda leva de passos e as camadas de orquestra da luta. A passagem calma do mundo voltou em 28/12, a pedido de Felipe. */
 direcao:{
-  const W=V8.direcaoSom={log:[],leitos:{},falta:{},respiro:1};if(SOM_ANTIGO)break direcao;
+  const W=V8.direcaoSom={log:[],leitos:{},falta:{},respiro:1,fase:Math.random()*6};if(SOM_ANTIGO)break direcao;
   const R=Math.random,{ss,mix}=V8,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),tem=n=>!!(realAudio.ready&&(realAudio.buffers[n]||realAudio.buffers[n+'1']));
 
   /* ---- 3: o que sai ---- */
   playReal=(n,vol=.4,rate=1)=>{if(!n||n==='sword'||n==='crow'||n==='dog'||n==='steps')return false;const p=player.pos,o={v:vol*1.6,rate,ref:9,livre:1};
     if(n==='thunder'){const a=R()*6.283,d=60+R()*50;return V8.som('trovao',p.x+Math.cos(a)*d,p.z+Math.sin(a)*d,{v:1,ref:70,max:200,prio:1,livre:1});}
     return V8.som(n,p.x,p.z,o);};
-  if(V8.tickTrilha)V8.tickTrilha=()=>{};/* a orquestra não toca mais; as peças ficam no disco só para ?som=antigo */
+  if(V8.trilha){V8.trilha.soMundo=1;V8.trilha.falta=18+R()*25;}
 
   /* ---- 1: ambiente ---- */
   const L={},P=(k,x,z)=>V8.relevo&&V8.relevo.peso?V8.relevo.peso(k,x,z)||0:0;
@@ -25,16 +25,14 @@ direcao:{
     /* o lugar cala: a cada 3 a 6 minutos de calma, meio minuto quase sem nada. Perigo ou temporal desfaz */
     if(V8.duck>.1||(weather.cur.storm||0)>.4){calma=0;calmaT=Math.max(calmaT,90);}else if(calma>0){calma-=q;}else if((calmaT-=q)<=0){calma=22+R()*20;calmaT=180+R()*180;}
     W.respiro+=((calma>0?.28:1)-W.respiro)*Math.min(1,q*.22);
-    if(!fora){for(const id in L)leito(id,'',0);return;}
-    const T=V8.terras?V8.terras(x,z):{},gelo=T.gelo||0,areia=T.areia||0,brejo=T.brejo||0,arv=clamp(P('pinho',x,z)+.7*P('mata',x,z),0,1)*(1-gelo*.4)*(1-areia),alto=ss(60,190,groundH(x,z)),k=W.respiro,f=(.62+.6*w)*(.7+.6*raj);
-    leito('campo','wind',k*f*(1-arv*.65)*(1-areia*.75)*(1-gelo*.5)*(1-brejo*.45)*(.75+.5*alto),1,900+3800*raj*(.4+.6*w));
-    leito('pinho','pinho1',k*arv*(.26+.5*w)*(.6+.6*raj),1,2600+6500*raj);
-    leito('gelo','wind',k*Math.max(gelo,alto*.6)*(.30+.55*w)*(.5+.8*raj)*(tem('ventoNeve')?.5:1),.68,520+1500*raj);
+    if(!fora){for(const id in L)leito(id,'',0);if(V8.ventos)V8.ventos.cala();return;}
+    const T=V8.terras?V8.terras(x,z):{},gelo=T.gelo||0,areia=T.areia||0,brejo=T.brejo||0,arv=clamp(P('pinho',x,z)+.7*P('mata',x,z),0,1)*(1-gelo*.4)*(1-areia),alto=ss(60,190,groundH(x,z)),k=W.respiro;
+    /* o vento de fora agora vem em sopros soltos, cada um diferente: 89zz3d */if(V8.ventos)V8.ventos.sopra(q,{w,gelo,areia,brejo,arv,alto,k,casa,storm:weather.cur.storm||0});
+    /* por baixo de tudo, um fio de ar surdo que vagueia: sem ele a pausa entre sopros vira silêncio de máquina */{const t=audioCtx.currentTime,o=.5+.5*Math.sin(t*.047+1)*Math.sin(t*.0191+W.fase);leito('ar',arv>.4?'pinho1':'ventodeserto',(.10+.16*o)*(.7+.5*w)*(.5+.5*k)*(1-.4*brejo),.8,260+620*o);}
     /* neve: o vento que assobia, a nevasca que enche e a chuva que gela ao cair; na casa, o vento da fresta */
-    if(tem('ventoNeve')){const n=clamp(weather.cur.snow||0,0,1),ch=clamp(weather.cur.rain||0,0,1),fr=Math.max(gelo,alto*.5);leito('assobio','ventoNeve',k*fr*(.10+.34*w)*(.3+raj),1,1800+5200*raj);leito('nevasca','nevasca',Math.max(n,fr*(weather.cur.storm||0))*(.15+.33*w)*(.6+.6*raj)*(casa?.3:1),1,casa?700:9000);
-      leito('gelada','chuvaGelo',fr*ch*.32*(casa?.3:1),1,casa?900:12000);leito('fresta','ventoFresta',casa?(.05+.3*w)*(.3+raj):0);leito('largo','ventoLargo',k*alto*(1-arv)*(.06+.3*w)*(.3+.9*raj),1,1500+4500*raj);}
-    leito('deserto','ventodeserto',k*areia*(.4+.45*w)*(.6+.6*raj));
-    leito('rajada','rajadadeserto',k*areia*ss(.45,.95,raj)*(.25+.4*w));};
+    if(tem('ventoNeve')){const n=clamp(weather.cur.snow||0,0,1),ch=clamp(weather.cur.rain||0,0,1),fr=Math.max(gelo,alto*.5);leito('nevasca','nevasca',Math.max(n,fr*(weather.cur.storm||0))*(.15+.33*w)*(.6+.6*raj)*(casa?.3:1),1,casa?700:9000);
+      leito('gelada','chuvaGelo',fr*ch*.32*(casa?.3:1),1,casa?900:12000);leito('fresta','ventoFresta',casa?(.05+.3*w)*(.3+raj):0);}
+    };
 
   /* ---- 2: corpo ---- */
   const C=V8.corpoSom={esf:0,fase:0,periodo:3.8,camada:'',boca:0,frio:0,n:{resp:0,voz:0}};
