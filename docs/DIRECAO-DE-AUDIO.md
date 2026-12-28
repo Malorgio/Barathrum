@@ -87,6 +87,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 
 - **Aurelia, andando, antes e depois:** [antes](../previas/som/aurelia-antes.m4a), [depois](../previas/som/aurelia-depois.m4a). Seis segundos parado e seis andando, mesma câmera.
 - **Volume:** parado, o jogo antigo saía a −20 dB em Aurelia, perto do volume de um golpe. No novo, o ambiente fica entre −25 e −35 dB depois de entrar, e entra devagar.
+- **Passo contra ambiente:** em areia, neve e pedra o passo passa do ambiente por 1 a 4 dB; os maiores, por mais. Na mata não deu para medir (o corpo andou um passo só). O cais de Salmoura desceu de −22 para −27 dB.
 - **Custo:** som por quadro, 0,36 ms no novo e 0,40 no antigo; procurar parede, 0,15 ms por som. Um par de medidas, com o Mac em uso.
 - **Memória:** as gravações abertas ocupam 211 MB. É demais para a meta de 60 MB do mapa sonoro; abrir só as do lugar é o próximo passo do motor.
 - **Respiração:** fôlego cheio, muda; na metade, camada gasta, um fôlego a cada 2,4 s; vazio, exaustão, a cada 1,3 s.
