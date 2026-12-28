@@ -10,7 +10,7 @@
      b gravação, dest para onde vai, rate altura, vol o ganho que manda (o de dest, se não disser) */
   /* gravação longa: abre quando vai tocar e fecha um minuto depois do último uso. Devolve a gravação aberta, ou nada enquanto abre */
   const LO={abertas:0,erros:0};V8.somLongo=LO;V8.abreSom=b=>{if(!b||!b.fechada)return b;b.uso=Math.max(b.uso,audioCtx.currentTime);if(b.buf)return b.buf;
-    if(!b.abre)b.abre=new OfflineAudioContext(1,1,44100).decodeAudioData(b64ToBuffer(b.b64)).then(q=>{b.buf=q;b.duration=q.duration;LO.abertas++;},e=>{LO.erros++;console.warn('som '+b.nome+': '+e.message);}).finally(()=>{b.abre=null;});return null;};
+    if(!b.abre)b.abre=new OfflineAudioContext(1,1,44100).decodeAudioData(b.bin.slice(0))/* já em bytes desde o carregamento: converter aqui custava até 2,7 ms no meio do jogo */.then(q=>{b.buf=q;b.duration=q.duration;LO.abertas++;},e=>{LO.erros++;console.warn('som '+b.nome+': '+e.message);}).finally(()=>{b.abre=null;});return null;};
   setInterval(()=>{if(audioCtx)for(const k in realAudio.buffers){const b=realAudio.buffers[k];if(b.fechada&&b.buf&&audioCtx.currentTime-b.uso>60)b.buf=null;}},5000);
   const fios=[],nomeB=new Map(),S0=new Float32Array(33),D0=new Float32Array(33);for(let i=0;i<33;i++){S0[i]=Math.sin(i/32*Math.PI/2);D0[i]=Math.cos(i/32*Math.PI/2);}
   const nomeDe=b=>{if(!nomeB.has(b))for(const k in realAudio.buffers)nomeB.set(realAudio.buffers[k],k);return nomeB.get(b);};

@@ -405,10 +405,32 @@ class V8Geo{
      const r=V8.rnd(8);for(let y=0;y<5;y++){const of=y%2?S/4:0;for(let x=-1;x<3;x++){g.fillStyle=r()<.5?'rgba(20,17,14,'+r()*.22+')':'rgba(190,180,160,'+r()*.12+')';g.fillRect(x*S/2+of,y*bh,S/2,bh);
        g.strokeStyle='rgba(16,13,11,.62)';g.lineWidth=3.2;g.strokeRect(x*S/2+of,y*bh,S/2,bh);}}
      texStone.needsUpdate=true;scene.traverse(o=>{const m=o.isMesh&&o.material&&o.material.map;if(m&&m!==texStone&&m.source===texStone.source)m.needsUpdate=true;});};im.src=V8_TEX['rock_wall_08_diff'];}
-  const boulder=(()=>{const g=new THREE.IcosahedronGeometry(1.15,3),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-      const n=V8.fbm(x*1.3+7+z*0.5,y*1.3+z*1.3+3,3),k=0.68+Math.floor(n*7)/7*0.62;p.setXYZ(i,x*k,y*k,z*k);const s=0.7+n*0.6;c.push(s,s,s);}
-    g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();return g;})();
-  gather(g=>g.type==='DodecahedronGeometry',o=>{o.geometry=V8.boulder=boulder;o.userData.tag='rocha';o.material=rockM;o.userData.keep=true;
+  const boulder=(()=>{const g=new THREE.IcosahedronGeometry(1.15,5),p=g.attributes.position,c=[];/* seis cortes chatos, como pedra partida; a normal é lisa e a quina vem da forma */const cR=V8.rnd(61),CT=Array.from({length:7},()=>[new THREE.Vector3(cR()-.5,(cR()-.4)*.9,cR()-.5).normalize(),.66+cR()*.20]),cv_=new THREE.Vector3();for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+      const n=V8.fbm(x*1.3+7+z*0.5,y*1.3+z*1.3+3,3),k=0.68+Math.floor(n*7)/7*0.62;cv_.set(x*k,y*k,z*k);for(const[q,d]of CT){const e=cv_.dot(q)-d;if(e>0)cv_.addScaledVector(q,-e*.86);}{const m=(V8.fbm(x*4.2+1,y*4.2+z*3.9,3)-.5)*.13;cv_.multiplyScalar(1+m);}p.setXYZ(i,cv_.x,cv_.y,cv_.z);const s=0.7+n*0.6;c.push(s,s,s);}
+    g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));
+    /* malha de vértice solto: sem somar as faces vizinhas a pedra saía facetada */{const N=new Map(),ch=i=>Math.round(p.getX(i)*2e3)+','+Math.round(p.getY(i)*2e3)+','+Math.round(p.getZ(i)*2e3),A=new THREE.Vector3(),B=new THREE.Vector3(),D=new THREE.Vector3(),n=new Float32Array(p.count*3);for(let i=0;i<p.count;i+=3){A.fromBufferAttribute(p,i);B.fromBufferAttribute(p,i+1).sub(A);D.fromBufferAttribute(p,i+2).sub(A);B.cross(D);for(let j=0;j<3;j++){const q=ch(i+j),v=N.get(q);v?v.add(B):N.set(q,B.clone());}}for(let i=0;i<p.count;i++){A.copy(N.get(ch(i))).normalize();n.set([A.x,A.y,A.z],i*3);}g.setAttribute('normal',new THREE.BufferAttribute(n,3));}return g;})();
+  /* pedra solta: a mesma foto da rocha, lida pelos três lados em escala de mundo. Com a da parede ela esticava na pedra grande */
+  const rochaM=V8.rochaM=rockM.clone();rochaM.userData.v8a=true;
+  /* a rocha de verdade é a camada 4 da pilha de fotos do chão (89x). A foto rock_wall_08 é muro de alvenaria: em pedra solta aparecia fileira de tijolo */
+  const AR3=(sh)=>{const u=V8.chaoU;sh.uniforms.arR={value:u?u.ar.value:null};sh.uniforms.gR=u?{get value(){return u.gn.value[4];}}:{value:new THREE.Vector3(1,1,1)};if(u)sh.uniforms.arR=u.ar;},VP3=v=>v.replace('#include <project_vertex>',`{vec4 w3=vec4(transformed,1.);vec3 n3=normal;
+      #ifdef USE_INSTANCING
+      w3=instanceMatrix*w3;n3=mat3(instanceMatrix)*n3;
+      #endif
+      vP3=(modelMatrix*w3).xyz;vN3=mat3(modelMatrix)*n3;}\n#include <project_vertex>`),
+    GL3=`varying vec3 vP3,vN3;uniform highp sampler2DArray arR;uniform vec3 gR;vec3 b3,q3;vec3 rT(vec2 u){vec3 c=texture(arR,vec3(u,4.)).rgb;return min(c*c*gR,vec3(3.));}vec3 r3(vec3 q){return rT(q.zy)*b3.x+rT(q.xz)*b3.y+rT(q.xy)*b3.z;}vec3 rN(vec2 u){return vec3(texture(arR,vec3(u,12.)).xy*2.-1.,0.);}\n`;
+  V8.tresLados=(M,base,id)=>{M.onBeforeCompile=function(sh,r){base&&base.call(this,sh,r);AR3(sh);sh.vertexShader='varying vec3 vP3,vN3;\n'+VP3(sh.vertexShader);
+    sh.fragmentShader=GL3+sh.fragmentShader.replace('#include <map_fragment>',`b3=pow(abs(normalize(vN3)),vec3(4.));b3/=b3.x+b3.y+b3.z;q3=vP3*.30;
+      {vec3 t3=r3(q3);float l3=dot(rT(q3.zx*.23+.4),vec3(.333)),d3p=distance(cameraPosition,vP3);diffuseColor.rgb*=t3*vec3(.122,.114,.103)*(.62+.38*l3);
+       if(d3p<14.)diffuseColor.rgb*=mix(1.,.50+.50*dot(r3(q3*4.7),vec3(.333)),1.-smoothstep(5.,14.,d3p));
+       /* limo e poeira no que olha para cima */float u3=smoothstep(.45,.95,normalize(vN3).y)*smoothstep(.75,1.35,l3);diffuseColor.rgb=mix(diffuseColor.rgb,dot(diffuseColor.rgb,vec3(.333))*vec3(.86,.96,.62),u3*.45);}`)
+     .replace('#include <normal_fragment_maps>',`{vec3 nx=rN(q3.zy),ny=rN(q3.xz),nz=rN(q3.xy);vec3 d3=vec3(0.,nx.y,nx.x)*b3.x+vec3(ny.x,0.,ny.y)*b3.y+vec3(nz.x,nz.y,0.)*b3.z;normal=normalize(normal+(viewMatrix*vec4(d3*1.1,0.)).xyz);}`);};M.customProgramCacheKey=()=>'rocha4'+id;};
+  /* rocha escaneada posta em tamanho de casa: a foto dela não chega. De perto, soma o grão da rocha do jogo, pelos três lados */
+  V8.graoPerto=M=>{if(M.userData.grao)return;M.userData.grao=1;const o=M.onBeforeCompile,k=M.customProgramCacheKey();M.onBeforeCompile=function(sh,r){o.call(this,sh,r);AR3(sh);sh.vertexShader='varying vec3 vP3,vN3;\n'+VP3(sh.vertexShader);
+    sh.fragmentShader=GL3+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      {float dG=distance(cameraPosition,vP3);if(dG<16.){b3=pow(abs(normalize(vN3)),vec3(4.));b3/=b3.x+b3.y+b3.z;q3=vP3*1.1;diffuseColor.rgb*=mix(1.,(.45+.55*dot(r3(q3),vec3(.333)))*(.62+.38*dot(r3(q3.yzx*3.7),vec3(.333))),1.-smoothstep(6.,16.,dG));}}`);};
+    M.customProgramCacheKey=()=>k+'|grao2';M.needsUpdate=true;};
+V8.tresLados(rochaM,function(sh,r){rockM.onBeforeCompile(sh,r);},'s');
+  gather(g=>g.type==='DodecahedronGeometry',o=>{o.geometry=V8.boulder=boulder;o.userData.tag='rocha';o.material=rochaM;o.userData.keep=true;
     /* rocha grande não invade estrada nem rua: recua pelo lado em que já está */
     if(!o.isInstancedMesh)return;const m=new THREE.Matrix4(),p=new THREE.Vector3(),q=new THREE.Quaternion(),s=new THREE.Vector3(),E=(x,z)=>Math.min(ruaD(x,z)+1.2,casaNovaD(x,z)+1.6);let mexeu=false;
     for(let i=0;i<o.count;i++){o.getMatrixAt(i,m);m.decompose(p,q,s);const r=Math.max(s.x,s.z)*1.2;if(r<.5||!(p.x>-112&&p.x<84&&p.z>-84&&p.z<190)||E(p.x,p.z)>r+1.7)continue;

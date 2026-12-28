@@ -60,7 +60,7 @@ oficio:{
   /* ================= VENENO TEM TIPO ================= quem morde, quem corta e quem já morreu */
   const FONTE=[['fera',/javali|urso|lobo|matilha|pestilent|c[ãa]o\b|m[ãa]e do charco|cria do|afogado/i],['lamina',/assassin|emboscad|mercen[aá]ri|bandid|ladr|batedor|contraband/i],['cova',/esquelet|enforcad|morto|vazio|cripta|sacrist/i]],
     DIZ={fera:'A mordida lateja. Tem veneno de fera.',lamina:'A lâmina vinha untada. O braço formiga.',cova:'Unha de morto. O frio sobe pela ferida.'};O.NOMEV={comum:'veneno',lamina:'veneno de lâmina',cova:'veneno de cova',fera:'veneno de fera'};O.CERTO={comum:'k:con_antidoto',lamina:'k:st_antLamina',cova:'k:st_antCova',fera:'k:st_antFera'};
-  {const o=damagePlayer;damagePlayer=function(d,q={}){const h=player.hp,r=o.apply(this,arguments);if(h-player.hp>0)O.golpe=performance.now();if(h-player.hp>=2&&!player.dead&&q&&q.attackerName){O.golpe=performance.now();const f=!(A.E.ven>0)&&FONTE.find(f=>f[1].test(q.attackerName));if(f&&R()<.10)setTimeout(()=>{if(!player.dead)A.pega(28,DIZ[f[0]],f[0]);},500);}else if(h-player.hp>=2)O.golpe=performance.now();return r;};}
+  {const o=damagePlayer;damagePlayer=function(d,q={}){const h=player.hp,r=o.apply(this,arguments);if(h-player.hp>0)O.golpe=performance.now();if(h-player.hp>=2&&!player.dead&&q&&q.attackerName){O.golpe=performance.now();const f=!(A.E.ven>0)&&FONTE.find(f=>f[1].test(q.attackerName));if(f&&R()<.05)setTimeout(()=>{if(!player.dead)A.pega(28,DIZ[f[0]],f[0]);},500);}else if(h-player.hp>=2)O.golpe=performance.now();return r;};}
 
   /* ================= IMUNDO ================= de 0 a 100; passa de 60 (mais com Carisma) e o povo nota */
   O.limite=a=>60+Math.min(25,.5*V8.prog.ef((a||player.at).car));O.imundo=()=>O.suj>=O.limite();
@@ -70,8 +70,8 @@ oficio:{
   {const o=V8.preco;V8.preco=function(k,vende,e){const q=o(k,vende,e);if(O.imundo()&&!vende){q.p=Math.max(1,Math.ceil(q.p*(1.15-.10*Math.min(1,ef('car')/40))));if(q.why==='preço de sempre')q.why='pelo cheiro que você traz';}return q;};}
   if(V8.cheiro){const o=V8.cheiro;V8.cheiro=()=>{const c=o();return c>0||!(V8.diversos&&V8.diversos.incenso>hoje())?c+(O.imundo()?.4:0):0;};}
   let hA=null,carA=0;const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;const h=hoje(),t=player.terrain;
-    if(hA!==null&&h-hA>.05&&h-hA<1.6){/* o tempo pulou: dormiu ou descansou. O corpo às vezes vence sozinho */if(player.diseases.length&&R()<.35){const d=player.diseases[0];sara(d.id);setTimeout(()=>fe(DISEASES[d.id].name+': o descanso venceu.'),2600);}O.suja(6*(h-hA)/.3);}hA=h;
-    O.suja(dt*(.012+(player.bleed>0?.55:0)+(t&&(t.name==='charco'||t.mud)?.9:0)));if(t&&t.water&&t.name!=='charco')O.suj=Math.max(0,O.suj-dt*.6);
+    if(hA!==null&&h-hA>.05&&h-hA<1.6){/* o tempo pulou: dormiu ou descansou. O corpo às vezes vence sozinho */if(player.diseases.length&&R()<.35){const d=player.diseases[0];sara(d.id);setTimeout(()=>fe(DISEASES[d.id].name+': o descanso venceu.'),2600);}O.suja(3*(h-hA)/.3);}hA=h;
+    O.suja(dt*(.005+(player.bleed>0?.25:0)+(t&&(t.name==='charco'||t.mud)?.16:0)));if(t&&t.water&&t.name!=='charco')O.suj=Math.max(0,O.suj-dt*.6);
     if(eco().length!==carA){if(eco().filter(c=>c.feita).length>(O.fe||0))O.suja(14);carA=eco().length;}O.fe=eco().filter(c=>c.feita).length;
     if(T.fol>0){T.fol-=dt;if(player.st<player.maxSt)player.st=Math.min(player.maxSt,player.st+dt*(T.k||7));if(T.fol<=0)fe('O elixir acabou. O fôlego volta a ser só o seu.');}
     if(player.cold>82&&!player.dead)player.st=Math.min(player.st,player.maxSt*.6);};

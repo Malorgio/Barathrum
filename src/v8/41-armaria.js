@@ -290,7 +290,7 @@ V8.duasMaos=id=>TWO_HAND.has(id);
 const _bw=buildWeaponVisual;
 buildWeaponVisual=function(id){const G_=P.sword;if(!M_[id]){G_.userData.arma=null;G_.userData.corda=null;return _bw(id);}
  while(G_.children.length)G_.remove(G_.children[0]);G_.userData.cabo=null;G_.userData.corda=null;G_.userData.arma=id;const vivo=G_.parent;G_.add(V8.armaMalha(id,{dele:!!vivo}));V8.armaCorda(G_,id);V8.empunha(G_,id);if(vivo)P.atkFamily=WEAPONS[id].family;};
-const _em=V8.empunha;V8.empunha=(G_,id,s=1)=>{if(!M_[id])return _em(G_,id,s);G_.position.set(-.012*s,-.088,.014);G_.rotation.set(M_[id][3]==='baixo'&&V8.armaGeo(id).boundingBox.min.y<-.78?-.95:-.62,0,0);};
+/* meio da palma do corpo novo, medido na malha em 28/12: para dentro, adiante do pulso, para o polegar */V8.PALMA=[.025,-.111,.005];const _em=V8.empunha;V8.empunha=(G_,id,s=1)=>{if(!M_[id])return _em(G_,id,s);{const g=G_===P.sword?V8.PALMA:[.012,-.088,.014];G_.position.set(-g[0]*s,g[1],g[2]);}G_.rotation.set(M_[id][3]==='baixo'&&V8.armaGeo(id).boundingBox.min.y<-.78?-.95:-.62,0,0);};
 buildWeaponVisual(player.weapon);
 
 /* os homens de armas não usam mais a mesma espada: cada um a sua, e bate do jeito dela */

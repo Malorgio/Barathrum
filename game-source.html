@@ -1796,7 +1796,7 @@ function damagePlayer(amount,opts={}){
   player.hp-=dmg;player.hurtT=0.35;
   if(player.healT>0){player.healT=0;flashPrompt('A cura foi interrompida.');}
   player.pain=Math.min(100,player.pain+dmg*0.85);
-  if(dmg>=14&&Math.random()<0.55)player.bleed=Math.max(player.bleed,7);
+  if(dmg>=16&&Math.random()<0.30)player.bleed=Math.max(player.bleed,7);
   noiseBurst(0.14,240,0.28);
   if(player.hp<=0){player.hp=0;die();}
 }
@@ -6134,23 +6134,26 @@ function frame(){
     const md=moveDir();
     player.reloadT=Math.max(0,player.reloadT-dt);
     const terr=terrainAt(player.zone,player.pos.x,player.pos.z);
-    const running=(keys.ShiftLeft||keys.ShiftRight||(md.mag>0.92&&Math.hypot(joy.x,joy.y)>0.92))/* tecla anda, Shift corre; analógico no fundo corre */&&player.st>1&&!player.swimming&&!(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado)/* montado, quem corre é o cavalo */;
+    const running=(keys.ShiftLeft||keys.ShiftRight||(md.mag>0.92&&Math.hypot(joy.x,joy.y)>0.92))/* tecla anda, Shift corre; analógico no fundo corre */&&!player.semFolego&&player.st>1&&!player.swimming&&!(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado)/* montado, quem corre é o cavalo */;
+    /* sem fôlego, anda até recuperar um quarto: antes a corrida ligava e desligava a cada quadro */if(player.st<=1.2)player.semFolego=true;else if(player.st>player.maxSt*.25)player.semFolego=false;
     let slopeMul=1;
     if(player.zone==='vila'&&md.mag>0.1){
       const ahead=groundH(player.pos.x+md.x*2,player.pos.z+md.z*2);
       const here=groundH(player.pos.x,player.pos.z);
-      slopeMul=THREE.MathUtils.clamp(1-(ahead-here)*0.16,0.62,1.28);
+      slopeMul=THREE.MathUtils.clamp(1-(ahead-here)*0.13,0.68,1.15);
+      /* cada pedra do chão mudava o passo: a ladeira conta, o calombo não */player.ladeira=(player.ladeira||1)+(slopeMul-(player.ladeira||1))*(1-Math.exp(-dt*3));slopeMul=player.ladeira;
     }
     const mudSlip=(terr.mud&&weather.cur.rainAmt>0.15)?0.82:1;   // lama molhada escorrega
     const snowDrag=(terr.mountain||weather.cur.snow>0.4)?0.9:1;  // neve acumulada cansa
-    const speed=(running?6.5:4)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
+    const emLuta=(lockTarget&&!lockTarget.dead)||(window.__v8&&window.__v8.perigo>0);
+    /* andar é andar (3 m/s) e correr é correr; em luta o passo é mais vivo */const speed=(running?6.4:player.swimming||(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado)?4:emLuta?3.7:3.05)*md.mag*terr.speed*ARMORS[player.armor].move*(player.healT>0?0.32:1)*
       survivalMul()*slopeMul*mudSlip*snowDrag*(player.swimming?0.62*(window.__v8&&window.__v8.peso?window.__v8.peso.agora().nado:1):1);
     if(player.rollT>0){player.rollT-=dt;}
     else{
       const acc=1-Math.exp(-dt*((terr.mud&&weather.cur.rainAmt>0.15)?2.6:(md.mag>0.1?7.5:10))); // escorrega: demora a parar
       player.vel.x+=(md.x*speed-player.vel.x)*acc;
       player.vel.z+=(md.z*speed-player.vel.z)*acc;
-      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*(((lockTarget&&!lockTarget.dead)||(window.__v8&&window.__v8.perigo>0))?3.33:1.67)/* 30 s em luta, 1 min fora dela */*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
+      if(running&&md.mag>0.1)player.st=Math.max(0,player.st-dt*(emLuta?2.9:.85)/* cem de fôlego: 35 s em luta, dois minutos fora dela */*terr.stam*ARMORS[player.armor].stam*(snowDrag<1?1.35:1));
       if(md.mag>0.1){const target=Math.atan2(md.x,md.z);
         let d=target-player.yaw;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
         player.yaw+=d*Math.min(1,dt*11);player.walkPh+=dt*speed*2.85;}
@@ -6487,9 +6490,9 @@ function frame(){
   if(promptTimer>0){promptTimer-=dt;if(promptTimer<=0)promptEl.style.opacity=0;}
   else if(started&&!player.dead){
     const it=nearestInteract();
-    if(it){const h8='<kbd>'+V8.tecla('interagir')+'</kbd><span>'+it.label+'</span>';if(promptEl._h!==h8||!promptEl.firstElementChild){promptEl._h=h8;promptEl.innerHTML=h8;}promptEl.style.opacity=1;}
+    if(it){const h8='<kbd>'+V8.tecla('interagir')+'</kbd>'+(V8.acaoHtml?V8.acaoHtml(it):'<span>'+it.label+'</span>');if(promptEl._h!==h8||!promptEl.firstElementChild){promptEl._h=h8;promptEl.innerHTML=h8;}promptEl.style.opacity=1;}
     else if(player.zone==='vila'&&player.pos.distanceTo(bonfire.position)<3.4){
-      promptEl.innerHTML='<kbd>'+V8.tecla('interagir')+'</kbd><span>Descansar na fogueira</span>';promptEl.style.opacity=1;}
+      const h8='<kbd>'+V8.tecla('interagir')+'</kbd>'+(V8.acaoHtml?V8.acaoHtml({label:'Descansar na fogueira'}):'<span>Descansar na fogueira</span>');if(promptEl._h!==h8){promptEl._h=h8;promptEl.innerHTML=h8;}promptEl.style.opacity=1;}
     else promptEl.style.opacity=0;
   }else promptEl.style.opacity=0;
 
@@ -6651,7 +6654,7 @@ updateSurvival=function(dt){
   const montado=(window.__v8&&window.__v8.montaria&&window.__v8.montaria.montado),running=moving&&!montado&&Math.hypot(player.vel.x,player.vel.z)>5;
   const enc=encumbrance();
   // cansaço: corpo cobra; resistência e descanso aliviam
-  let fat=(moving?(running?0.55:0.22):-0.35)*(1-spMod('E')*0.07);
+  let fat=(moving?(running?0.14:0.03):-0.35)/* um dia tem 12 min: correr sem parar cansa em dez */*(1-spMod('E')*0.07);
   if(enc>1)fat+=0.3*(enc-1)*3;
   if(player.zone==='vila'&&inSafe(player.pos.x,player.pos.z)&&!moving)fat-=0.5;
   player.fatigue=THREE.MathUtils.clamp(player.fatigue+fat*dt,0,100);
@@ -6669,7 +6672,7 @@ updateSurvival=function(dt){
       player.hunger=Math.max(0,player.hunger-dt*0.16*pressure);
       player.thirst=Math.max(0,player.thirst-dt*0.2*pressure);
       if(!player.lit)player.cold=Math.min(100,player.cold+dt*0.55*pressure);
-      player.fatigue=Math.min(100,player.fatigue+dt*0.18*pressure);
+      player.fatigue=Math.min(100,player.fatigue+dt*0.02*pressure);
       farWarnT-=dt;
       if(dist>120&&farWarnT<=0){farWarnT=45;
         flashPrompt(player.lit?'A névoa aperta, mas a luz segura. Continue preparado.'
@@ -7475,7 +7478,7 @@ updateSystems=function(dt){
     if(d.id==='tosse')player.st=Math.max(0,player.st-dt*1.1);
   }
   // contrair doença: água parada, ferimento aberto, cemitério à noite
-  if(player.zone==='vila'&&Math.random()<dt*0.004){
+  if(player.zone==='vila'&&Math.random()<dt*0.0014){
     const nearLake=Math.hypot(player.pos.x-34,player.pos.z-40)<16;
     const nearCem=Math.hypot(player.pos.x+56,player.pos.z-30)<15;
     if(nearLake)contractDisease('pantano');
@@ -8410,9 +8413,9 @@ updateSurvival=function(dt){
   _updateSurvival6(dt);
   const slow=(key,f)=>{const d=player[key]-before[key];
     if(d<0)player[key]=before[key]+d*f*(hasSkill('barriga')&&key!=='cold'?0.65:1);};
-  slow('hunger',0.32);slow('thirst',0.34);
+  /* 28/12: os estados vinham o tempo todo. Fome a cada meia hora de estrada, sede a cada vinte minutos */slow('hunger',0.18);slow('thirst',0.21);
   const dc=player.cold-before.cold;
-  if(dc>0)player.cold=before.cold+dc*0.52*(hasSkill('pele')?0.7:1)*
+  if(dc>0)player.cold=before.cold+dc*0.42*(hasSkill('pele')?0.7:1)*
     (1-spMod('E')*0.05);
 };
 const _playerAtkMod6b=playerAtkMod;
@@ -9759,7 +9762,7 @@ loadRealAudio=async function(){
   const offline=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
   await Promise.all(Object.entries(window.__V6_AUDIO||{}).map(async([name,b64])=>{
     /* 28/12: gravação de cinco segundos ou mais fica fechada até alguém precisar dela (V8.abreSom, em 60-som.js) */
-    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=5&&!/^(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],b64,buf:null,uso:0,abre:null};return;}
+    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=5&&!/^(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],bin:b64ToBuffer(b64),buf:null,uso:0,abre:null};return;}
     try{
       realAudio.buffers[name]=await Promise.race([
         offline.decodeAudioData(b64ToBuffer(b64)),

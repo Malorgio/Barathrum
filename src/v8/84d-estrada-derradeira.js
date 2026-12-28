@@ -39,7 +39,7 @@
         else if(a>.955-sl*.06){const k=.5+b*b*2.3;const cai=V8.assenta(x,z,k*1.1);if(cai<0)continue;ped.push(mtx(x,z,k,b*40,.7+c*.4,-.12*k-cai,c));if(k>.7)obs.push({x,z,r:k*.86});}
         else if(a>.84)mio.push(mtx(x,z,.12+b*.22,b*40,.8,0,c));}yield;}
     const L=[];for(let v=0;v<2;v++){if(pin[v].length)L.push(inst(B.pines[v].t,B.barkM,pin[v],'troncos',true),inst(B.pines[v].f,B.pineM,pin[v],'folhas',true));if(mor[v].length)L.push(inst(B.dead[v].g,B.barkM,mor[v],'troncos',true));}
-    if(ped.length)L.push(inst(V8.boulder,V8.rockM,ped,'rocha',true));if(mio.length)L.push(inst(pedrinha,V8.rockM,mio,'rocha',false));yield;
+    if(ped.length)L.push(inst(V8.boulder,V8.rochaM,ped,'rocha',true));if(mio.length)L.push(inst(pedrinha,V8.rockM,mio,'rocha',false));yield;
     return{L,obs};}
   /* ---- fila: o mundo se monta adiante do passo ---- */
   const cel=new Map(),key=(a,b)=>a+','+b,raiz=new THREE.Group();raiz.userData.keep=true;raiz.name='v8oeste';scene.add(raiz);

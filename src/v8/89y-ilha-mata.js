@@ -180,6 +180,7 @@
     cria('moitaR',[0,2],700,[alm(71,1.45,.46),o,0]);cria('moitaS',[0,2],500,[alm(83,1.20,.58),s,0]);}
   cria('moita',[0,2],900,[moita,ramoM,0]);cria('fern_02_a',[0,1],260,[MD.fern_02_a.g,MD.fern_02_a.m,0]);cria('fern_02_d',[0,1],260,[MD.fern_02_d.g,MD.fern_02_d.m,0]);
   /* em volta de Anathelion a pedra solta tem o ferro do morro */
+  for(const k in MD)if(/rock|boulder/.test(k))V8.graoPerto(MD[k].m);
   if(MORV){const fe=new Set([V8.rockM]);for(const k in MD)if(/rock|boulder/.test(k))fe.add(MD[k].m);for(const m of fe){const o=m.onBeforeCompile,k=m.customProgramCacheKey();m.onBeforeCompile=function(sh,r){o.call(this,sh,r);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vFe;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFe=vec3(0.);\n#ifdef USE_INSTANCING\n{vec2 q=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xz;vFe=vec3(1.-smoothstep(800.,1180.,length(q-vec2(5930.,-230.))),fract(sin(dot(floor(q),vec2(12.99,78.23)))*4375.5),0.);}\n#endif\n');
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vFe;').replace('#include <roughnessmap_fragment>','{float l=dot(diffuseColor.rgb,vec3(.33));diffuseColor.rgb=mix(diffuseColor.rgb,l*mix(vec3(1.30,.98,.82),vec3(1.95,.95,.66),vFe.y),vFe.x*.9);}\n#include <roughnessmap_fragment>');};m.customProgramCacheKey=()=>k+'-ferro';m.needsUpdate=true;}}
   for(const k in MD)if(!k.startsWith('fern')){const gr=k==='drone_rock_01'||k==='rock_face_01';const pl=/rooibos|iceplant|dry_br/.test(k);cria(k,[0,gr?5:pl?1:2],gr?150:/rooib/.test(k)?(MORV?150:56):pl?170:140,[MD[k].g,MD[k].m,pl?0:1]);}
@@ -189,7 +190,7 @@
   for(const id in ESP)if(/^(n:)?(boulder|rock|drone|dead_tree|tree_stump)/.test(id)&&ESP[id].al[1]>1)comLonge(id);
   {const m=comNeve(MD.dry_branches_medium_01_a.m,'.25,.6');cria('n:galho',[0,1],420,[MD.dry_branches_medium_01_a.g,m,0]);}
   CARV.forEach((e,i)=>cria('carv'+i,[0,5],46,[e.t,cascaM,1],[e.f,ramoB,1]));CMOR.forEach((e,i)=>{cria('cmor'+i,[0,5],46,[e.t,cascaM,1]);cria('cque'+i,[0,5],30,[e.t,cascaQ,1]);});
-  SECO.forEach((g,i)=>cria('queim'+i,[0,4],150,[g,cascaQ,1]));MENIR.forEach((g,i)=>cria('menir'+i,[0,5],90,[g,V8.rockM,1]));muroG.forEach((g,i)=>cria('muro'+i,[0,4],240,[g,V8.rockM,1]));
+  SECO.forEach((g,i)=>cria('queim'+i,[0,4],150,[g,cascaQ,1]));MENIR.forEach((g,i)=>cria('menir'+i,[0,5],90,[g,V8.rochaM,1]));muroG.forEach((g,i)=>cria('muro'+i,[0,4],240,[g,V8.rockM,1]));
   /* ================= RECANTOS =================
      Um lugar com assunto em cada quadra de 128 m. O baralho é do bioma, e a conta da quadra garante que dois vizinhos não tiram a mesma carta. */
   const EST=[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste],ruaVelha=(x,z)=>{let m=1e9;for(const R of EST){if(!R||!R.em)continue;if(R.box){const b=R.box;if(x<b[0]+100||z<b[1]+100||x>b[2]-100||z>b[3]-100)continue;}else if(x*x+z*z>1.3e7)continue;m=Math.min(m,R.em(x,z)[0]);}return m;};
