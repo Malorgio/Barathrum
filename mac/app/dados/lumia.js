@@ -916,7 +916,7 @@ async function profeta(THREE,{M,U,ler}){
   return G;}
 
 return{profeta};})();
-_["mundo"]=(()=>{/* LUMIA — o mundo pronto: céu, obra, luz assada, espelho, piso e parede. A prévia (index.html) e o jogo (src/v8/89zzz-lumia.js)
+_["mundo"]=(()=>{/* LUMIA — o mundo pronto: céu, obra, luz assada, espelho, piso e parede. A prévia (index.html) e o jogo (src/v8/89zzx-lumia.js)
    usam este mesmo arquivo: o que muda aqui muda nos dois. Quem chama traz a placa (R), a câmera, as fotos e os dados.
    folga: pausa entre um pedaço e outro da montagem. W: onde ficam as peças que a prévia mexe pela mesa. */
 const{P,semente,erguer}=_["obra"];const{cidade}=_["cidade"];const{materias,assaSombra,assaSala,RUIDO}=_["materia"];const{profeta}=_["profeta"];const{setor,escadaSul}=_["galeria"];const{cisterna}=_["cisterna"];const{camara,raioCamara}=_["haste"];

@@ -43,3 +43,9 @@ Decidido por Felipe em 28/12: estoque infinito, o item sai de Lumia, preço norm
 - **Piso de raridade** para arma, armadura e veste: incomum 28, raro 90, épico 300, único 700 Lume.
 - **Piso de revenda:** nunca custa menos do que a ilha paga pelo mesmo item, para o estoque infinito não virar Lume infinito.
 - **Ele não compra nada.**
+
+## Provado no jogo em 28/12
+
+Chegada, praça, templo, torre oeste, câmara, tampa, queda, morte, loja, volta à ilha e segunda visita, sem erro no console. A montagem levou de 3,5 a 9 s, conforme a carga do Mac. As torres, a galeria e a cisterna não foram todas revistas em foto dentro do jogo.
+
+**Desempenho: não provado.** Na bateria, com outros programas abertos, a praça deu 33,4 ms de mediana e 38,9 ms no pior 5%, em 1600x900. Falta medir na tomada, sem outro jogo aberto.

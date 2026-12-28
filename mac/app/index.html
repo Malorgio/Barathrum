@@ -99789,7 +99789,7 @@ lumia:{
   if(/[?&]lumia=0/.test(location.search))break lumia;
   const LU=V8.lumia={pronta:false,erro:null,sabe:false,cx,cz};
   /* onde se pisa: x, z, altura, para onde se olha */
-  const LUG={chegada:[1.6,54.6,0,Math.PI],praca:[0,20,0,Math.PI],templo:[2.6,-12,.6,Math.PI],oeste:[-28,-22.5,.6,-Math.PI/2],leste:[28,-22.5,.6,Math.PI/2],galeria:[-6.6,33.4,-4.45,0],cisterna:[0,17,-14,Math.PI],camara:[0,18,-21,Math.PI],tampa:[0,31.6,0,Math.PI]};LU.LUG=LUG;
+  const LUG={chegada:[1.6,54.6,0,Math.PI],praca:[0,20,0,Math.PI],templo:[2.6,-12,.6,Math.PI],oeste:[-28,-22.5,.6,-Math.PI/2],leste:[28,-22.5,.6,Math.PI/2],galeria:[-6.6,33.4,-4.45,0],cisterna:[0,17,-14,Math.PI],camara:[0,16,-21,Math.PI],tampa:[0,31.6,0,Math.PI]};LU.LUG=LUG;
   let O=null,fase=0,chega=null,y=0,caiu=0,fim=0,ux=0,uz=0,fora=0,volta=null,T=0;
 
   /* ================= MONTAR E DEVOLVER ================= */
@@ -99874,7 +99874,7 @@ lumia:{
     /* não há chão embaixo: o corpo não para, e o Lume vai com ele */const tinha=Math.floor(player.souls||0);player.souls=0;player.hp=0;die();LU.quedas=(LU.quedas||0)+1;const s=document.querySelector('#death .sub');if(s)s.textContent=tinha>0?'Embaixo de Lumia não há chão. O seu Lume caiu com você, e continua caindo.':'Embaixo de Lumia não há chão.';};
   let molhado=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone===Z;raizL.visible=on;
     if(on!==dentro){dentro=on;document.body.classList.toggle('emLumia',on);molhado=player.wet;}
-    if(!on){if(O&&!V8.viajando()&&(fora+=dt)>20)solta();return;}fora=0;if(!O){if(!LU.erro)monta();else if(!V8.viajando()&&!transitioning){/* não montou: ninguém fica no escuro */LU.volta();flashPrompt('O caminho para Lumia não abriu.');}return;}T+=dt;
+    if(!on){if(O&&!V8.viajando()){const n=performance.now();if(!fora)fora=n;else if(n-fora>20000){fora=0;solta();}}return;}fora=0;if(!O){if(!LU.erro)monta();else if(!V8.viajando()&&!transitioning){/* não montou: ninguém fica no escuro */LU.volta();flashPrompt('O caminho para Lumia não abriu.');}return;}T+=dt;
     if(player.dead)return;LU.sabe=true;
     /* molhado não seca sozinho; um pano ou o fogo tiram muito de uma vez, e isso vale */if(player.wet<molhado&&molhado-player.wet<1)player.wet=molhado;molhado=player.wet;
     const[x,z]=perto(),q=caiu?-1000:O.piso(x,z,y),py=P.g.position.y;if(q>-100)y+=(q-y)*Math.min(1,dt*14);else if(py<-.6)caiu=1;if(caiu){if(py<-26)morre();return;}vento(dt);};
