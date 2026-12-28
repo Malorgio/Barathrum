@@ -57,6 +57,8 @@ Só o que o jogo já tinha, contando a fundura (`89yh`).
 Em cópia isolada, com a personagem andando de verdade (27/12).
 
 - As cinco pranchas, ida e volta; os tufos; as raízes; um atalho molhado; a nave, da porta ao altar: tudo passou.
+- Numa rodada com o Mac sobrecarregado, a personagem ficou parada no começo dos tufos. Não se repetiu: depois, o mesmo trecho passou ida e volta. A causa não foi achada.
+- Facho aceso continua aceso depois de salvar e carregar.
 - 1.645 sólidos (pedra, tronco, parede, abrigo) testados: nenhum se atravessa.
 - As cinco trilhas inteiras, a cada meio metro: o maior degrau é de 0,50 m, em cima de tufo e de raiz. Nas três trilhas secas é de 0,15 m, e nenhuma passa por água.
 - Os 15 achados ficam em chão a que se chega.
