@@ -5,7 +5,13 @@
   const S=V8.hrafnvik,PL_=S.P,AG=-6,hyp=Math.hypot,{ss,clamp}=V8,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
   const raiz=new THREE.Group();raiz.userData.keep=true;raiz.position.set(PL_.O[0],AG,PL_.O[1]);raiz.rotation.y=-Math.PI/4;raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.grupo=raiz;S.tex=()=>[TX,U.tN];
   const NL=6,U={luz:{value:[...Array(NL)].map(()=>new THREE.Vector4(0,-99,0,0))},noite:{value:0},forca:{value:1},t:{value:0},tN:{value:null},ceu:{value:new THREE.Color(.5,.55,.6)}};
-  /* de longe a cidade usa o mesmo ar do terreno: com a névoa comum ela ficava cinza, em remendo, ao lado da rocha escura da ilha */const boia=s=>{const M=V8.morviel;if(M&&M.ar)M.ar(s);};
+  /* de longe a cidade usa o mesmo ar do terreno: com a névoa comum ela ficava cinza, em remendo, ao lado da rocha escura da ilha *//* (a mesma conta do Q.ar de Morviel, que só existe com ?morviel=1) */
+  V8.arLonge=s=>{const U=V8.serraU||{};Object.assign(s.uniforms,{arH:V8.aerial.hor,arK:V8.aerial.k,arF:U.uFn||{value:0},arC:U.uFecha||{value:1},arN:U.uNv||V8.aerial.hor});
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vArY;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nvArY=(modelMatrix*instanceMatrix*vec4(position,1.)).y;\n#else\nvArY=(modelMatrix*vec4(position,1.)).y;\n#endif\n');
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying float vArY;uniform vec3 arH,arN;uniform float arK,arF,arC;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
+      {float af=1.-exp(-max(vFogDepth-150.,0.)*arK*.35*mix(1.,.34,smoothstep(10.,190.,vArY)));af*=mix(1.,.80,smoothstep(40.,220.,vArY));float pe_=arF*(1.-smoothstep(12.,95.,vArY));gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(arH*mix(1.,arC,smoothstep(10.,125.,vArY)),arN,pe_),max(af,pe_*smoothstep(230.,340.,vFogDepth)*.94));}`)
+      .replace('#include <fog_fragment>','vec3 puroM=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puroM,smoothstep(230.,340.,vFogDepth));');};
+  const boia=s=>V8.arLonge(s);
   const TX={},LIM=[9,36],SOMBRA=new Set(['alcatrao','cinza','escama','turfa','pedra','casca','pinho']);let O=null,fase=0;S.U=U;
   /* ================= MATERIAIS ================= */
   /* o ruído da prévia, numa textura 3D de período 16: r = um sorteio liso, g = quatro oitavas somadas */
