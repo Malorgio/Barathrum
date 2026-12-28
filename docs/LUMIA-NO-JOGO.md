@@ -32,7 +32,7 @@ Vinte segundos depois de sair, geometria, fotos e sombras são devolvidas. A vol
 
 ## O defeito de 28/12: `tp lumia` não abria no app instalado
 
-A pele do Profeta era pedida em `../../assets/gente/`, pasta que só existe no projeto. Os testes rodavam de dentro dele e achavam o arquivo; o app instalado, não, e mostrava "O caminho para Lumia não abriu.". Agora a foto vem do pacote, `build.py` recusa qualquer caminho de fora em Lumia, e foto que falte diz o nome no erro. **Teste de pacote se faz numa cópia solta de `mac/app`, nunca de dentro do projeto.**
+A pele do Profeta era pedida em `../../assets/gente/`, pasta que só existe no projeto. Os testes rodavam de dentro dele e achavam o arquivo; o app instalado, não, e mostrava "O caminho para Lumia não abriu.". Agora a foto vem do pacote, `build.py` recusa qualquer caminho de fora em Lumia, e foto que falte diz o nome no erro. No mesmo dia caiu outro defeito: ir pela **fogueira azul** matava, porque a trava de quem está sentado puxava o corpo para as coordenadas da fogueira já em Lumia. A trava agora se solta quando a zona muda (`89s-fogueira.js`). **Teste de pacote se faz numa cópia solta de `mac/app`, nunca de dentro do projeto.**
 
 ## A escotilha do nível -1
 

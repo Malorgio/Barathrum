@@ -23,7 +23,7 @@
     const y=Math.atan2(dx,dz);player.yaw=y;if(P&&P.g)P.g.rotation.y=y;};
   /* sentar e levantar vêm dos clipes de referência (89r): GroundSit de Quaternius, CC0 */
   const A=()=>V8.anima;let sentado=false;
-  const senta=()=>{if(sentado)return;sentado=true;trava=player.pos.clone();viraProFogo();A().toca(P,'GroundSit_Enter',{depois:'GroundSit_Idle_Loop',entra:.35,vel:.9});};
+  const senta=()=>{if(sentado)return;sentado=true;trava=player.pos.clone();trava.em=player.zone;viraProFogo();A().toca(P,'GroundSit_Enter',{depois:'GroundSit_Idle_Loop',entra:.35,vel:.9});};
   const levanta=(vel=1,depois=0)=>{if(!sentado)return;setTimeout(()=>A().toca(P,'GroundSit_Exit',{entra:.15,vel,fim:()=>{A().solta(P,.35);sentado=false;setTimeout(()=>{if(!sentado)trava=null;},350);}}),depois*1000);};
   const estado=()=>A().ativo(P)?1:0;
   V8.fogueira={senta,levanta,estado,frase};
@@ -33,10 +33,10 @@
 
   /* morte: acorda sentado ao lado do fogo e levanta devagar */
   const _m=V8.morte;
-  if(_m)V8.morte=function(volta){_m(()=>{volta();sentado=true;trava=player.pos.clone();viraProFogo();A().toca(P,'GroundSit_Idle_Loop',{entra:.01});
+  if(_m)V8.morte=function(volta){_m(()=>{volta();sentado=true;trava=player.pos.clone();trava.em=player.zone;viraProFogo();A().toca(P,'GroundSit_Idle_Loop',{entra:.01});
     setTimeout(()=>{levanta(.75);frase('A Morte não garante fuga',4600);},900);});};
 
   /* enquanto houver pose, o corpo não sai do lugar */
   const _p=V8.poseAll;
-  V8.poseAll=function(dt){_p(dt);if(trava&&(sentado||A().ativo(P))){player.pos.x=trava.x;player.pos.z=trava.z;player.vel.set(0,0,0);for(const k of['KeyW','KeyA','KeyS','KeyD'])keys[k]=false;}};
+  V8.poseAll=function(dt){_p(dt);/* quem viaja pela fogueira levanta: sem isto o corpo era puxado para o lugar dela já na outra zona, e em Lumia caía */if(trava&&trava.em!==player.zone){trava=null;if(sentado||A().ativo(P))A().solta(P,.1);sentado=false;}if(trava&&(sentado||A().ativo(P))){player.pos.x=trava.x;player.pos.z=trava.z;player.vel.set(0,0,0);for(const k of['KeyW','KeyA','KeyS','KeyD'])keys[k]=false;}};
 }
