@@ -33,4 +33,13 @@ Vinte segundos depois de sair, geometria, fotos e sombras são devolvidas. A vol
 - **Descida para o nível -1:** duas folhas de ferro no chão, atrás do assento, que de quem chega ficam escondidas pelo Profeta. A tecla E desce com tela de carga curta.
 - **Volta:** um ponto de E no canto da chegada devolve ao lugar de onde se veio. O documento não falava de saída.
 - **Câmara da haste:** não tem porta. Por enquanto só `tp lumia camara`.
-- **Loja de teste:** não foi feita. Falta decidir se o item sai de Lumia, preço, estoque e reposição. O Profeta por ora só pergunta.
+
+## A loja do Profeta
+
+Decidido por Felipe em 28/12: estoque infinito, o item sai de Lumia, preço normal de mercado com equilíbrio entre poder e raridade.
+
+- **O que tem:** todos os itens da lista do jogo (`V8.catalogo.lista()`), em seis abas, do mais barato ao mais caro.
+- **Preço:** o mesmo da ficha do item. Não muda com estação, fama nem conversa, e comprar ali não mexe no preço da praça da ilha.
+- **Piso de raridade** para arma, armadura e veste: incomum 28, raro 90, épico 300, único 700 Lume.
+- **Piso de revenda:** nunca custa menos do que a ilha paga pelo mesmo item, para o estoque infinito não virar Lume infinito.
+- **Ele não compra nada.**

@@ -76,13 +76,13 @@ lumia:{
       scene.fog.density=.0012;scene.fog.color.setHex(0x2a2320);R.toneMappingExposure=1.18;};}
 
   /* ================= DESENHAR ================= */
-  const nada=()=>{},some=[];let lt=performance.now();
+  const nada=()=>{},some=[];LU.passa=3;/* 1 só Lumia, 2 só o corpo, 3 os dois */let lt=performance.now();
   const fica=o=>o===P.g||o.isLight||o===raizL||o===V8.loteFogo||o!==skyGroup&&o!==celestialGroup&&(o.position.x||o.position.z)&&hyp(o.position.x-player.pos.x,o.position.z-player.pos.z)<70&&!(o.geometry&&o.geometry.boundingSphere&&o.geometry.boundingSphere.radius>40);
   LU.fica=()=>scene.children.filter(o=>o.visible&&fica(o));
   const desenha=(rr)=>{const n=performance.now(),dt=(n-lt)/1000;lt=n;V8.poseAll(dt);V8.tickShadow();R.info.render.frame++;camera.updateMatrixWorld();
     cam.position.copy(camera.position).sub(off);cam.quaternion.copy(camera.quaternion);cam.scale.set(1,1,1);cam.fov=camera.fov;cam.aspect=camera.aspect;cam.near=camera.near;cam.far=camera.far;cam.projectionMatrix.copy(camera.projectionMatrix);cam.projectionMatrixInverse.copy(camera.projectionMatrixInverse);cam.updateMatrixWorld(true);
     const[x,z]=perto();O.pos.set(x,y,z);if(!V8.pausa)O.U.uT.value+=Math.min(.05,dt);O.pe.visible=!player.dead&&!caiu;const a=V8.pulo||0;O.pe.position.set(x,y+.02,z);O.pe.scale.setScalar(1+a*.4);
-    entra();try{O.espelha();R.render(O.cena,cam);sombra=0;}finally{sai();}
+    if(LU.passa&1){entra();try{O.espelha();R.render(O.cena,cam);sombra=0;}finally{sai();}}if(!(LU.passa&2))return;
     /* por cima, na mesma profundidade: o corpo, a chama da tocha, o que caiu no chão */
     some.length=0;for(const o of scene.children)if(o.visible&&!fica(o)){o.visible=false;some.push(o);}const bg=scene.background,ac=R.autoClear,pa=V8.poseAll,ts=V8.tickShadow;scene.background=null;R.autoClear=false;V8.poseAll=nada;V8.tickShadow=nada;
     try{rr();}finally{V8.poseAll=pa;V8.tickShadow=ts;R.autoClear=ac;scene.background=bg;for(const o of some)o.visible=true;}};
@@ -117,6 +117,26 @@ lumia:{
      nunca em luta; dez segundos depois dela, volta (89zzo) */
   const calmo=()=>!!O&&!caiu&&!lockTarget&&!(V8.perigo>0),E=(x,z,r,l,fn,cond)=>addInteract(Z,cx+x,cz+z,r,l,fn,{cond:()=>calmo()&&cond()}),noAlto=()=>y>-1&&y<3;
   E(0,37.1,2.8,'Falar com o Profeta',()=>showDialogue('O Profeta','O que você deve, e a quem, e desde quando?'),noAlto);
+  /* ================= A LOJA DO PROFETA =================
+     Decidido por Felipe em 28/12: todos os itens da lista, estoque infinito, o item sai de Lumia, preço normal de mercado pesado por poder e raridade.
+     O preço é o da ficha: sem estação, sem pechincha, igual para todos. Dois pisos: o da raridade e o que a ilha paga pelo mesmo item, para ninguém enriquecer revendendo */
+  if(V8.LOJAS&&V8.catalogo&&V8.abreLoja){const LO=V8.LOJAS,FALA='O que você deve, e a quem, e desde quando?',PISO={incomum:28,raro:90,epico:300,unico:700,lendario:700};
+    LO.profeta=['O Profeta',FALA,()=>false,[],0,[0,24]];let na=false,cat='w',praca=null;
+    const A=k=>k.split(':')[0],rar=k=>V8.raridadeItem?V8.raridadeItem(k):'comum',GR=[['w','Armas',k=>A(k)==='w'],['a','Armaduras',k=>A(k)==='a'],['p','Vestes e joias',k=>A(k)==='p'],['e','Escudos',k=>/^k:esc_/.test(k)],['m','Comida, cura e munição',k=>/^[cm]:|^k:(con_|prep_|st_|carne|sopa|racao|remedio|armadilha|sec_)/.test(k)],['d','Mercadoria e achados',()=>true]],grupo=k=>GR.find(g=>g[2](k))[0];
+    const revenda=k=>{let m=0;for(const id in LO){if(id==='profeta')continue;let ok=false;try{ok=LO[id][2](k);}catch(e){}if(!ok)continue;let f=id==='nevoa'?1.2:id==='receptador'?.7:1;for(const[re,x]of LO[id][6]||[])if(re.test(k)){f*=x;break;}m=Math.max(m,f);}return m?_pr(k,true).p*m*1.25:0;};
+    const _pr=V8.preco,justo=k=>{const r=rar(k),v=V8.valor(k);return Math.max(1,Math.round(v),/^[wap]:/.test(k)?PISO[r]||1:1,Math.ceil(revenda(k)));};
+    V8.preco=function(k,vende,e){return na&&!vende?{p:justo(k),why:'',t:0}:_pr(k,vende,e);};
+    const enche=()=>{V8.loja('profeta').st=Object.fromEntries(V8.catalogo.lista().filter(k=>grupo(k)===cat).sort((a,b)=>justo(a)-justo(b)).map(k=>[k,99]));};
+    const _al=V8.abreLoja;V8.abreLoja=function(id){na=id==='profeta';if(na){praca={...market.prices};V8.loja('profeta');enche();}return _al.apply(this,arguments);};
+    const _tm=toggleMarket;toggleMarket=function(){const r=_tm.apply(this,arguments);if(!marketOpen&&na){na=false;delete V8.lojas.profeta;}return r;};
+    /* quem pergunta não afirma */const DIZ=[[/^Falta Lume/,'E com que Lume você ia pagar?'],[/^É seu/,'É seu. De quem era?'],[/^Levou (\d+)/,'Levou $1. Vai fazer falta a quem?'],[/^Você já tem/,'Você já tem uma igual. Para que duas?'],[/^Não cabe/,'Não cabe. O que você larga?']];
+    const _rm=renderMarket;renderMarket=function(){if(na&&marketOpen){enche();/* comprar aqui não mexe no preço da praça da ilha */Object.assign(market.prices,praca);}_rm.apply(this,arguments);if(!na||!marketOpen)return;const el=document.getElementById('marketBox'),ab=el&&el.querySelector('.ab'),f=el&&el.querySelector('.ca p');if(!ab)return;
+      if(f)for(const[re,s]of DIZ){const m=f.textContent.match(re);if(m){f.textContent=s.replace('$1',m[1]||'');break;}}
+      for(const s of el.querySelectorAll('.v8l'))s.querySelectorAll('small').forEach((q,i)=>{q.textContent=i?'':NOMR[rar(s.dataset.k)]||'';});
+      ab.style.flexWrap='wrap';ab.innerHTML=GR.map(g=>'<button class="v8f'+(g[0]===cat?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>').join('');ab.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cat=b.dataset.g;renderMarket();const l=el.querySelector('.v8li');if(l)l.scrollTop=0;});};
+    const NOMR={comum:'comum',incomum:'incomum',raro:'raro',epico:'épico',unico:'único',lendario:'único'};
+    LU.loja={justo,grupo,GR,poe:c=>{cat=c;renderMarket();},revenda};
+    E(0,37.1,2.8,'Ver o que o Profeta tem',()=>V8.abreLoja('profeta'),noAlto);}
   E(0,33.7,1.6,'Descer',()=>LU.vai('galeria'),noAlto);
   E(-6.6,32.6,2.2,'Subir à praça',()=>LU.vai('tampa'),()=>y<-2&&y>-6);
   E(-3.6,55.4,1.6,'Voltar',()=>LU.volta(),noAlto);
