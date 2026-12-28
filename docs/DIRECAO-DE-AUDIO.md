@@ -116,4 +116,5 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Passo por chão, andando:** neve, mata, lama, tábua, relva na chuva e pedra na chuva tocaram a família certa, 11 a 19 passos cada, de 1 a 4 dB acima do ambiente (relva na chuva fica 3 dB abaixo). Tábua e pedra foram medidas com o chão forçado no teste.
 - **Tosse:** depois de voltar à tona quase sem ar, e de longe em longe para quem se cansa na cinza. **Frio:** só com o corpo quase parado.
 - **Trechos em [`previas/som`](../previas/som):** `corpo-corrida-e-descanso`, `corpo-frio-e-dor`, `passos-seis-chaos` (neve, mata, lama, tábua, relva na chuva, pedra na chuva).
-- **Memória e custo:** 117 cortes curtos a mais; memória e custo por quadro não foram medidos de novo.
+- **Memória e custo, dois pares em Aurelia andando, com outros testes no Mac:** gravações abertas, 62 a 64 MB no novo e 224 no antigo. Som por quadro, depois do primeiro trecho: 0,12 a 0,17 ms no novo e 0,04 a 0,08 no antigo. Isto substitui a medida anterior, de um par só.
+- **Tranco sem explicação:** em uma de três aberturas do som novo, um quadro gastou 43 ms no som; nas outras, o pior foi 1,8 e 3,2 ms. Converter as gravações longas no meio do jogo custava até 2,7 ms e passou para o carregamento (0,5 ms agora), mas não explica os 43. Medir de novo com o Mac livre.

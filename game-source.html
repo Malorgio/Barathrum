@@ -9762,7 +9762,7 @@ loadRealAudio=async function(){
   const offline=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
   await Promise.all(Object.entries(window.__V6_AUDIO||{}).map(async([name,b64])=>{
     /* 28/12: gravação de cinco segundos ou mais fica fechada até alguém precisar dela (V8.abreSom, em 60-som.js) */
-    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=5&&!/^(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],b64,buf:null,uso:0,abre:null};return;}
+    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=5&&!/^(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],bin:b64ToBuffer(b64),buf:null,uso:0,abre:null};return;}
     try{
       realAudio.buffers[name]=await Promise.race([
         offline.decodeAudioData(b64ToBuffer(b64)),
