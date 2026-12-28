@@ -255,3 +255,17 @@ Depois disso: FPS no M1, moradores, horários e missões nos endereços novos. A
 - **Falta:** fase 5; ligar a colisão ao jogo; baixio de lodo no terreno; depois FPS no M1, moradores, rotinas e missões.
 - **Ferramentas:** `ferramentas/salmoura/estudio/LEIA.md`.
 - **Regras dele:** prévia aprovada antes de implementar; modelagem e ambiente antes de FPS e gente; nada de desempenho declarado sem medição; não abrir o jogo instalado nem os saves.
+
+## Portas fechadas, com carregamento (27/12/2026)
+
+Vale sobre o que está acima: os 20 lugares com interior têm a folha fechada. `E` entra com a tela de carregamento e "Sair" devolve à mesma soleira. Armazém B, capela, farol e Capela Afogada ganharam folha de tábua. De fora, nenhum interior vai para a placa; dentro, só o da casa. A passarela da Capela Afogada é rua e fica sempre à vista.
+
+Medido no M1, 1440 × 900 a 0,67, em pares, com o Mac na bateria e outras conversas trabalhando:
+
+| Lugar | Antes | Porta fechada | Diferença no quadro |
+|---|---|---|---|
+| Chegada | cerca de 40 ms; 1,40 M triângulos, 473 desenhos | 1,27 M, 410 | de −1,8 a +2,6 ms, dentro da oscilação |
+| Porta das velas | cerca de 34 ms | | de −0,3 a +1,8 ms |
+| Armazém B | 38,5 ms; 1,57 M, 548 | 1,42 M, 554 | cerca de 2 ms |
+
+O peso da chegada está na cidade por fora: cerca de 25 dos 38 ms, a maior parte em geometria.

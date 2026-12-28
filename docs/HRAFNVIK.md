@@ -297,6 +297,18 @@ Janela de 1920×1080, resolução interna no piso de 0,6, personagem parada, uma
 - Na casa do jarl eles ficam de pé, não sentam.
 - Emenda da cidade com a ilha em toda a volta.
 
+### Portas fechadas, com carregamento (27/12/2026)
+Vale sobre a seção seguinte. As 15 casas e a igreja ficam fechadas de dia e de noite; `E` entra com a tela de carregamento e "Sair" devolve à soleira. Os armazéns do cais são passagem e seguem abertos.
+Medido no M1, 1440 × 900 a 0,67, em pares, com o Mac na bateria e outras conversas trabalhando:
+
+| Lugar | Antes | Porta fechada | Diferença no quadro |
+|---|---|---|---|
+| Cais | 42 a 45 ms | igual | nenhuma: os interiores já estavam fora da vista |
+| Porta de uma casa | 2,46 M triângulos, 347 desenhos | 2,11 M, 269 | cerca de 0,7 ms |
+| Salão do jarl | 28,6 ms; 1,92 M, 333 | 27,2 ms; 1,71 M, 263 | 1,4 ms |
+
+O peso do cais está na cidade por fora: cerca de 25 dos 43 ms.
+
 ### Portas que abrem e fecham (23/12/2026)
 - As 15 folhas giram na dobradiça, na mesma peça já assada: `S.folha` na obra (`ferramentas/hrafnvik-obra.js`), regras em `88v2-hrafnvik-gente.js`.
 - De dia, abertas. Fecham uma a uma às 20h e abrem às 5h24; na Boca fecham depois do aviso. Nenhuma tranca.
