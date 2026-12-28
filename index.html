@@ -96790,7 +96790,7 @@ direcao:{
       const ar=V8.nado?V8.nado.ar:1;if(sub)C.arMin=Math.min(C.arMin===undefined?1:C.arMin,ar);
       if(!sub&&ant.sub){diz('vozArFora',.45+.35*(1-C.arMin),3);if(C.arMin<.3)tTosse=1.1;C.arMin=1;}
       /* água engolida: uma ou duas tosses depois do ar. Cinza no fôlego de quem se cansa: uma, de longe em longe */
-      if(tTosse>0&&!sub&&(tTosse-=dt)<=0){diz('vozTosse',.55,3);if(R()<.5)tTosse=1.4+R();}
+      if(tTosse>0&&!sub&&(tTosse-=dt)<=0){if(tem('vozTosse')&&!diz('vozTosse',.55,3))tTosse=.3;/* a boca estava ocupada: espera */else if(R()<.5)tTosse=1.7+R();}
       if((tChao-=dt)<=0){tChao=2;chao=V8.somVivo&&V8.somVivo.chao||'';}if(chao==='cinza'&&e>.2&&(tCinza-=dt)<=0){tCinza=60+R()*80;diz('vozTosse',.35,2);}}
     else if(!ant.dead)diz('vozQueda',.9,9);
     /* frio: o queixo bate mais junto quanto maior o frio */
