@@ -23,7 +23,7 @@ O que continua recusando um ponto é contra erro, não é regra de jogo: água, 
 | Elysum | cidade, com o castelo | quatro portas, porta e barbacã do castelo |
 | Vila do Nevoeiro e mosteiro | povoado | quatro entradas |
 | Aldeia dos Celeiros Altos, Povoado da Estaca Baixa | povoados | sem portão |
-| Morviel | cidade, quando for ligada | cinco |
+| Morviel | cidade, ligada em 28/12 | cinco |
 
 **Lumia** ainda não tem lugar escrito na ilha. Quando tiver, entra uma linha em `CID`. Moradas isoladas, ruínas, pousos e capelas não são povoado: ali pode nascer inimigo.
 
