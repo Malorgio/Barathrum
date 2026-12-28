@@ -122,7 +122,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 
 - **Golpe:** a arma (lâmina, ferro, pau, pedra) e o peso dela cruzam com quem leva (carne, osso, ferro, madeira). Os doze cruzamentos de espada, maça e bordão tocaram a família certa. Lâmina leve corta fino; quanto mais pesada, mais grave.
 - **Parede:** errar o corpo e bater na parede soa. O jogo não diz de que é a parede; o chão em volta escolhe entre madeira e pedra, então pode errar.
-- **Corpo que cai:** só ganha som quem morre sem um. O bicho testado já tinha, e não dobrou.
+- **Corpo que cai:** só ganha som quem morre sem um. Testado nos dois casos: quem já tinha não dobrou, e o javali que caía mudo ganhou o seu.
 - **Criaturas:** javali e urso respiram a menos de 16 m, mais rápido na briga, e bufam na virada para ela. Vem de porco e de vaca gravados de perto. Os sons da luta da névoa não foram tocados.
 - **Menus:** mapa e bestiário em pergaminho, diário em papel, mochila em couro, baú em gaveta, loja em moeda. `pagina`, `moeda` e `pedra` eram pedidos pelo jogo e saíam mudos.
 - **Neve:** assobio, nevasca, chuva que gela e fresta de casa. Testada só com o tempo forçado; a chuva que gela e a fresta não foram ouvidas nem medidas.
