@@ -32,7 +32,12 @@
     #define PF_NEVE vec3(.47,.505,.55)
     #define PF_GELO vec3(.235,.315,.365)
     float pfH(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
-    float pfN(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(mix(pfH(i),pfH(i+vec3(1,0,0)),f.x),mix(pfH(i+vec3(0,1,0)),pfH(i+vec3(1,1,0)),f.x),f.y),mix(mix(pfH(i+vec3(0,0,1)),pfH(i+vec3(1,0,1)),f.x),mix(pfH(i+vec3(0,1,1)),pfH(i+vec3(1,1,1)),f.x),f.y),f.z);}
+    /* período 16 nos dois casos: quem tem lugar para mais uma textura (a cidade, 89yg) lê o sorteio pronto numa tabela de 16³; o chão da ilha, que não tem, faz a conta. O desenho é o mesmo */
+    #ifdef PF_TAB
+    float pfN(vec3 p){vec3 i=floor(p),f=p-i;return textureLod(tPf,(i+f*f*(3.-2.*f)+.5)*.0625,0.).r;}
+    #else
+    float pfN(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);i=mod(i,16.);vec3 j=mod(i+1.,16.);return mix(mix(mix(pfH(i),pfH(vec3(j.x,i.yz)),f.x),mix(pfH(vec3(i.x,j.y,i.z)),pfH(vec3(j.xy,i.z)),f.x),f.y),mix(mix(pfH(vec3(i.xy,j.z)),pfH(vec3(j.x,i.y,j.z)),f.x),mix(pfH(vec3(i.x,j.yz)),pfH(j),f.x),f.y),f.z);}
+    #endif
     void paredao(vec3 p,vec3 n,float D,out vec3 K,out vec3 T,out float ne,out float ge){
       float a1=pfN(p*vec3(.019,.013,.019)),a2=pfN(p*.087+9.),a3=D<240.?pfN(p*.47+3.):.5,pe=1.-abs(n.y);
       vec3 q=p+vec3(a1-.5,a2-.5,.5-a1)*vec3(16.,7.,16.);
