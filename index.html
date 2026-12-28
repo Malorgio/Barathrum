@@ -63022,8 +63022,8 @@ loadRealAudio=async function(){
   try{ac.resume();}catch(e){}
   const offline=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
   await Promise.all(Object.entries(window.__V6_AUDIO||{}).map(async([name,b64])=>{
-    /* 28/12: gravação de cinco segundos ou mais fica fechada até alguém precisar dela (V8.abreSom, em 60-som.js) */
-    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=5&&!/^(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],bin:b64ToBuffer(b64),buf:null,uso:0,abre:null};return;}
+    /* 28/12: gravação de um segundo e meio ou mais fica fechada até alguém precisar dela (V8.abreSom, em 60-som.js). Fôlego, voz e aviso de perigo ficam abertos: abrir na hora atrasa de 40 a 190 ms */
+    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=1.5&&!/^(resp|voz(?!es)|rosnado|urso|guincho|(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$)/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],bin:b64ToBuffer(b64),buf:null,uso:0,abre:null};return;}
     try{
       realAudio.buffers[name]=await Promise.race([
         offline.decodeAudioData(b64ToBuffer(b64)),
@@ -71159,10 +71159,10 @@ V8.medSom={"alcateia1":[-18.3,-11.5,0.84,8.51],"alcateia2":[-18.6,-11.8,0.78,9.4
     for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),e=o.getChannelData(c);e.set(d.subarray(0,L));for(let i=0;i<N;i++){const t=i/N;e[i]=d[i]*Math.sin(t*Math.PI/2)+d[L+i]*Math.cos(t*Math.PI/2);}}semE.set(b,o);return o;};
   /* leito longo: em vez de um laço, trechos sorteados da gravação, de 8 a 25 s, um entrando enquanto o outro sai. Nunca a mesma volta, e nada toca enquanto o volume está em zero.
      b gravação, dest para onde vai, rate altura, vol o ganho que manda (o de dest, se não disser) */
-  /* gravação longa: abre quando vai tocar e fecha um minuto depois do último uso. Devolve a gravação aberta, ou nada enquanto abre */
+  /* gravação longa: abre quando vai tocar e fecha 25 s depois do último uso. Devolve a gravação aberta, ou nada enquanto abre */
   const LO={abertas:0,erros:0};V8.somLongo=LO;V8.abreSom=b=>{if(!b||!b.fechada)return b;b.uso=Math.max(b.uso,audioCtx.currentTime);if(b.buf)return b.buf;
     if(!b.abre)b.abre=new OfflineAudioContext(1,1,44100).decodeAudioData(b.bin.slice(0))/* já em bytes desde o carregamento: converter aqui custava até 2,7 ms no meio do jogo */.then(q=>{b.buf=q;b.duration=q.duration;LO.abertas++;},e=>{LO.erros++;console.warn('som '+b.nome+': '+e.message);}).finally(()=>{b.abre=null;});return null;};
-  setInterval(()=>{if(audioCtx)for(const k in realAudio.buffers){const b=realAudio.buffers[k];if(b.fechada&&b.buf&&audioCtx.currentTime-b.uso>60)b.buf=null;}},5000);
+  setInterval(()=>{if(audioCtx)for(const k in realAudio.buffers){const b=realAudio.buffers[k];if(b.fechada&&b.buf&&audioCtx.currentTime-b.uso>25)b.buf=null;}},5000);
   const fios=[],nomeB=new Map(),S0=new Float32Array(33),D0=new Float32Array(33);for(let i=0;i<33;i++){S0[i]=Math.sin(i/32*Math.PI/2);D0[i]=Math.cos(i/32*Math.PI/2);}
   const nomeDe=b=>{if(!nomeB.has(b))for(const k in realAudio.buffers)nomeB.set(realAudio.buffers[k],k);return nomeB.get(b);};
   /* todas as gravações de leito chegam ao mesmo volume percebido; quem chama só diz o quanto quer */
@@ -96886,7 +96886,7 @@ direcao:{
     leito('gelo','wind',k*Math.max(gelo,alto*.6)*(.30+.55*w)*(.5+.8*raj)*(tem('ventoNeve')?.5:1),.68,520+1500*raj);
     /* neve: o vento que assobia, a nevasca que enche e a chuva que gela ao cair; na casa, o vento da fresta */
     if(tem('ventoNeve')){const n=clamp(weather.cur.snow||0,0,1),ch=clamp(weather.cur.rain||0,0,1),fr=Math.max(gelo,alto*.5);leito('assobio','ventoNeve',k*fr*(.10+.34*w)*(.3+raj),1,1800+5200*raj);leito('nevasca','nevasca',Math.max(n,fr*(weather.cur.storm||0))*(.15+.33*w)*(.6+.6*raj)*(casa?.3:1),1,casa?700:9000);
-      leito('gelada','chuvaGelo',fr*ch*.5*(casa?.3:1),1,casa?900:12000);leito('fresta','ventoFresta',casa?(.05+.3*w)*(.3+raj):0);leito('largo','ventoLargo',k*alto*(1-arv)*(.06+.3*w)*(.3+.9*raj),1,1500+4500*raj);}
+      leito('gelada','chuvaGelo',fr*ch*.32*(casa?.3:1),1,casa?900:12000);leito('fresta','ventoFresta',casa?(.05+.3*w)*(.3+raj):0);leito('largo','ventoLargo',k*alto*(1-arv)*(.06+.3*w)*(.3+.9*raj),1,1500+4500*raj);}
     leito('deserto','ventodeserto',k*areia*(.4+.45*w)*(.6+.6*raj));
     leito('rajada','rajadadeserto',k*areia*ss(.45,.95,raj)*(.25+.4*w));};
 

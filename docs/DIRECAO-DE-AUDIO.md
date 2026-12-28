@@ -126,6 +126,12 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Corpo que cai:** só ganha som quem morre sem um. Testado nos dois casos: quem já tinha não dobrou, e o javali que caía mudo ganhou o seu.
 - **Criaturas:** javali e urso respiram a menos de 16 m, mais rápido na briga, e bufam na virada para ela. Vem de porco e de vaca gravados de perto. Os sons da luta da névoa não foram tocados.
 - **Menus:** mapa e bestiário em pergaminho, diário em papel, mochila em couro, baú em gaveta, loja em moeda. `pagina`, `moeda` e `pedra` eram pedidos pelo jogo e saíam mudos.
-- **Neve:** assobio, nevasca, chuva que gela e fresta de casa. Testada só com o tempo forçado; a chuva que gela e a fresta não foram ouvidas nem medidas.
-- **Medido:** golpes com pico de 0,69, sem estourar; o trecho antigo, 0,75. Som por quadro, 0,12 a 0,16 ms, pior quadro 1,3 ms; 78 MB de gravações abertas, acima da meta de 60 do mapa sonoro.
+- **Neve:** assobio, nevasca, chuva que gela e fresta de casa. Medida com o tempo forçado: na chuva que gela, ambiente a −24 dB (depois baixada um terço, sem medir de novo); dentro de casa, −26 dB, com o vento da fresta por cima e o de fora abafado.
+- **Medido:** golpes com pico de 0,69, sem estourar; o trecho antigo, 0,75. Som por quadro, 0,12 a 0,16 ms, pior quadro 1,3 ms.
 - **Trechos em [`previas/som`](../previas/som):** `golpes-antes`, `golpes-depois` (espada, maça e bordão contra carne, osso e ferro; depois escudo, aparo, golpe sofrido e arma quebrada), `criaturas` (javali, urso), `menus`, `nevasca`.
+
+## Memória e lugares (28/12)
+
+- **Abrir só na hora:** vale agora para toda gravação de 1,5 s ou mais, e ela fecha 25 s depois do último uso. Ficam sempre abertos fôlego, voz, rosnado, urso e guincho, porque abrir na hora atrasou de 40 a 190 ms no teste.
+- **Medido:** perto de 60 MB num lugar só (eram 78; o som antigo, 256). Pulando por teletransporte entre quatro biomas em sequência chega a 106 e volta a 63 depois de 20 s parado. A meta é 60.
+- **Oito lugares, antes e depois,** em [`previas/som`](../previas/som): `lugar-aurelia`, `lugar-nevoeiro`, `lugar-salmoura`, `lugar-ferrugal`, `lugar-deserto`, `lugar-neve`, `lugar-mata`, `lugar-brejo`. Mesmo ponto, mesma câmera e mesmo vento; metade parado, metade andando. Primeiro o antigo, um segundo de silêncio, depois o novo. Ambiente novo entre −25 e −30 dB, sem erro em nenhum.

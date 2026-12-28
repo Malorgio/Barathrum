@@ -32,7 +32,7 @@ direcao:{
     leito('gelo','wind',k*Math.max(gelo,alto*.6)*(.30+.55*w)*(.5+.8*raj)*(tem('ventoNeve')?.5:1),.68,520+1500*raj);
     /* neve: o vento que assobia, a nevasca que enche e a chuva que gela ao cair; na casa, o vento da fresta */
     if(tem('ventoNeve')){const n=clamp(weather.cur.snow||0,0,1),ch=clamp(weather.cur.rain||0,0,1),fr=Math.max(gelo,alto*.5);leito('assobio','ventoNeve',k*fr*(.10+.34*w)*(.3+raj),1,1800+5200*raj);leito('nevasca','nevasca',Math.max(n,fr*(weather.cur.storm||0))*(.15+.33*w)*(.6+.6*raj)*(casa?.3:1),1,casa?700:9000);
-      leito('gelada','chuvaGelo',fr*ch*.5*(casa?.3:1),1,casa?900:12000);leito('fresta','ventoFresta',casa?(.05+.3*w)*(.3+raj):0);leito('largo','ventoLargo',k*alto*(1-arv)*(.06+.3*w)*(.3+.9*raj),1,1500+4500*raj);}
+      leito('gelada','chuvaGelo',fr*ch*.32*(casa?.3:1),1,casa?900:12000);leito('fresta','ventoFresta',casa?(.05+.3*w)*(.3+raj):0);leito('largo','ventoLargo',k*alto*(1-arv)*(.06+.3*w)*(.3+.9*raj),1,1500+4500*raj);}
     leito('deserto','ventodeserto',k*areia*(.4+.45*w)*(.6+.6*raj));
     leito('rajada','rajadadeserto',k*areia*ss(.45,.95,raj)*(.25+.4*w));};
 
