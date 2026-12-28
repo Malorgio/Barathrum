@@ -10,7 +10,7 @@
   /* braço de dois ossos até um ponto do mundo, cotovelo para baixo e para fora */
   const alcanca=(k,l,alvo,w)=>{const arm=l?k.armL:k.armR,el=l?k.J.elbowL:k.J.elbowR,wr=l?k.J.wristL:k.J.wristR;if(!arm||!el||!wr||w<.01)return;
     arm.updateWorldMatrix(true,false);S.setFromMatrixPosition(arm.matrixWorld);const L1=el.position.length(),L2=wr.position.length()+.085,h=n.copy(alvo).sub(S);let d=h.length();const mx=(L1+L2)*.995;d=Math.max(.12,Math.min(mx,d));h.normalize();
-    k.g.getWorldQuaternion(q2);pl.set(l?-.55:.55,-1,-.35).applyQuaternion(q2);pl.addScaledVector(h,-pl.dot(h)).normalize();
+    k.g.getWorldQuaternion(q2);const po=k===P&&V8.cotovelo||[.55,-1,-.35];/* em primeira pessoa o cotovelo abre para o lado (89zzq) */pl.set(l?-po[0]:po[0],po[1],po[2]).applyQuaternion(q2);pl.addScaledVector(h,-pl.dot(h)).normalize();
     const ca=Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),sa=Math.sqrt(1-ca*ca);const E=V().copy(S).addScaledVector(h,L1*ca).addScaledVector(pl,L1*sa),up=V().copy(E).sub(S).normalize(),fo=V().copy(S).addScaledVector(h,d).sub(E).normalize();
     arm.parent.getWorldQuaternion(q1).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);
     q2.setFromUnitVectors(dn,up);q3.copy(q2).invert();const lo=V().copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(Y,Math.atan2(lo.x,lo.z)));arm.quaternion.slerp(q2,w);

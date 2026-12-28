@@ -89720,7 +89720,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
   /* braço de dois ossos até um ponto do mundo, cotovelo para baixo e para fora */
   const alcanca=(k,l,alvo,w)=>{const arm=l?k.armL:k.armR,el=l?k.J.elbowL:k.J.elbowR,wr=l?k.J.wristL:k.J.wristR;if(!arm||!el||!wr||w<.01)return;
     arm.updateWorldMatrix(true,false);S.setFromMatrixPosition(arm.matrixWorld);const L1=el.position.length(),L2=wr.position.length()+.085,h=n.copy(alvo).sub(S);let d=h.length();const mx=(L1+L2)*.995;d=Math.max(.12,Math.min(mx,d));h.normalize();
-    k.g.getWorldQuaternion(q2);pl.set(l?-.55:.55,-1,-.35).applyQuaternion(q2);pl.addScaledVector(h,-pl.dot(h)).normalize();
+    k.g.getWorldQuaternion(q2);const po=k===P&&V8.cotovelo||[.55,-1,-.35];/* em primeira pessoa o cotovelo abre para o lado (89zzq) */pl.set(l?-po[0]:po[0],po[1],po[2]).applyQuaternion(q2);pl.addScaledVector(h,-pl.dot(h)).normalize();
     const ca=Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),sa=Math.sqrt(1-ca*ca);const E=V().copy(S).addScaledVector(h,L1*ca).addScaledVector(pl,L1*sa),up=V().copy(E).sub(S).normalize(),fo=V().copy(S).addScaledVector(h,d).sub(E).normalize();
     arm.parent.getWorldQuaternion(q1).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);
     q2.setFromUnitVectors(dn,up);q3.copy(q2).invert();const lo=V().copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(Y,Math.atan2(lo.x,lo.z)));arm.quaternion.slerp(q2,w);
@@ -99101,14 +99101,15 @@ corpoVivo:{
   /* o cabo saía atravessado: a arma apontava para onde devia e a mão seguia o antebraço. O punho agora gira até o túnel dos dedos
      (+z da mão, saindo pelo polegar) ficar na linha do cabo; a arma não sai do lugar em que estava apontada */
   const pB=new Map(),tz=V(0,0,1),tp=V(),eixo=V(),qP=Q(),qG=Q(),qI=Q(),LIM=1.2;
-  const solta_=()=>{for(const[o,q]of pB)o.quaternion.copy(q);pB.clear();},gira=(wr,mundo,k)=>{wr.updateWorldMatrix(true,false);wr.getWorldQuaternion(qI).invert();tp.copy(mundo).applyQuaternion(qI);const an=Math.acos(clamp(tp.z,-1,1));if(an<.02)return false;eixo.crossVectors(tz,tp);if(eixo.lengthSq()<1e-5)return false;eixo.normalize();if(!pB.has(wr))pB.set(wr,wr.quaternion.clone());wr.quaternion.multiply(qP.setFromAxisAngle(eixo,Math.min(an,LIM)*k));return true;};
+  const solta_=()=>{for(const[o,q]of pB)o.quaternion.copy(q);pB.clear();},gira=(wr,mundo,k,li=LIM)=>{wr.updateWorldMatrix(true,false);wr.getWorldQuaternion(qI).invert();tp.copy(mundo).applyQuaternion(qI);const an=Math.acos(clamp(tp.z,-1,1));if(an<.02)return false;eixo.crossVectors(tz,tp);if(eixo.lengthSq()<1e-5)return false;eixo.normalize();if(!pB.has(wr))pB.set(wr,wr.quaternion.clone());wr.quaternion.multiply(qP.setFromAxisAngle(eixo,Math.min(an,li)*k));return true;};
   /* a tocha também: o rumo dela é o de poeTocha (79-fogo), lido no corpo ainda sem espelho */
-  const eT=new T3.Euler(),punhoTocha=k=>{if(!handTorch.visible||torchMode()!=='hand'||k<.01)return;const D=V8.tochaMao?1:0,q=V8.tochaInc,wr=D?J().wristR:J().wristL;P.g.getWorldQuaternion(qG);u.set(0,1,0).applyEuler(eT.set(q[0],0,(D?-1:1)*q[1],'YXZ')).applyQuaternion(qG);gira(wr,u.clone(),k);P.g.updateMatrixWorld(true);};
+  const eT=new T3.Euler(),punhoTocha=(k,li)=>{if(!handTorch.visible||torchMode()!=='hand'||k<.01)return;const D=V8.tochaMao?1:0,q=V8.tochaInc,wr=D?J().wristR:J().wristL;P.g.getWorldQuaternion(qG);u.set(0,1,0).applyEuler(eT.set(q[0],0,(D?-1:1)*q[1],'YXZ')).applyQuaternion(qG);gira(wr,u.clone(),k,li);P.g.updateMatrixWorld(true);};
   /* em primeira pessoa a mão volta ao ponto pedido depois do giro: sem isso ela descia para fora do quadro */
   const cP=V(),volta=(l,al,k)=>{const wr=l?J().wristL:J().wristR;cP.set(0,-.088,.014).applyMatrix4(wr.matrixWorld);return cP.subVectors(al,cP).multiplyScalar(k).add(al);};
-  const punho=k=>{const G=P.sword,wr=J().wristR;if(!G||!G.visible||G.parent!==wr||(V8.arma&&V8.arma.fora)||k<.01||modoArma()==='funda')return;
+  /* li: até onde o pulso dobra. O que passar disso a arma acompanha, para o cabo nunca sair do túnel dos dedos */
+  const cabo_=V(),qS=Q(),punho=(k,li,segue)=>{const G=P.sword,wr=J().wristR;if(!G||!G.visible||G.parent!==wr||(V8.arma&&V8.arma.fora)||k<.01||modoArma()==='funda')return;
     G.updateWorldMatrix(true,false);G.getWorldQuaternion(qG);const d_=u.set(0,-1,0).applyQuaternion(qG).clone();
-    if(gira(wr,d_,k)){wr.updateWorldMatrix(true,false);wr.getWorldQuaternion(qI).invert();G.quaternion.copy(qI).multiply(qG);}
+    if(gira(wr,d_,k,li)){wr.updateWorldMatrix(true,false);wr.getWorldQuaternion(qI);if(segue){cabo_.set(0,0,1).applyQuaternion(qI);qG.premultiply(qS.setFromUnitVectors(d_,cabo_));d_.copy(cabo_);}qI.invert();G.quaternion.copy(qI).multiply(qG);}
     if(P.em&&P.em.duas>.3&&!V8.tochaL)gira(J().wristL,d_,k*P.em.duas);else if(V8.mao2)gira(J().wristL,d_,k);
     P.g.updateMatrixWorld(true);};
 
@@ -99149,7 +99150,7 @@ corpoVivo:{
   const pose=[.27,-.29,.46,-.2,.8,.5],esq=[-.30,-.30,.46],qd=[0,0,0,0,0,0];let w1=0,atr=0,atp=0,ya=null,pa=0,gw=0,eqw=0,corr=0,tomba=0;
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],D=B[0]-A[0],x=clamp((t-A[0])/D,0,1),x2=x*x,x3=x2*x;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*D:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*D:0;o[j-1]=(2*x3-3*x2+1)*A[j]+(x3-2*x2+x)*m0+(3*x2-2*x3)*B[j]+(x3-x2)*m1;}return o;};
-  const alR=V(),alL=V(),qR=Q(),olho=V(),fr=V(),di=V(),ci=V(),alvo=V();
+  const CO=[1,-.42,-.25],alR=V(),alL=V(),qR=Q(),olho=V(),fr=V(),di=V(),ci=V(),alvo=V();
   let solta=0;const leva=(o,x,y,z)=>o.copy(olho).addScaledVector(di,x).addScaledVector(ci,y).addScaledVector(fr,z),rumo=(o,x,y,z)=>o.set(0,0,0).addScaledVector(di,x).addScaledVector(ci,y).addScaledVector(fr,z).normalize();
   const olhos=dt=>{const G=P.sword,m=modoArma(),fam=familia(),S=P.gs||{v:0,ph:0,t:0},fora=!!(V8.arma&&V8.arma.fora),ge=V8.gesto&&V8.gesto.agora();
     const pode=V8.fp>.5&&V8.espelho&&!player.dead&&!rola()&&!nada()&&!sela()&&!cria()&&!V8.cena&&!V8.gestoOn&&!ge&&player.healT<=0&&P.g.visible;
@@ -99165,6 +99166,7 @@ corpoVivo:{
     corr=chega(corr,run&&!at&&!car&&!bl?run:0,dt,6);tomba=chega(tomba,clamp((S.turn||0)*.02,-.08,.08),dt,8);
     const bx=mv*(.008+.010*corr)*Math.sin(f),by=mv*(.007+.012*corr)*Math.cos(2*f-.5)+.004*Math.sin((S.t||0)*1.5),desce=-.055*corr;
     const mundo=v=>v.applyMatrix4(M),dirM=v=>v.transformDirection(M);
+    V8.cotovelo=CO;const calmo=!at&&!car&&gw<.1,lp=calmo?.62:LIM;
     const livre=!fora&&G.visible&&m!=='funda'&&G.parent;eqw=chega(eqw,livre?1:0,dt,10);let duasM=false;
     const arco=m==='arco',besta=m==='besta',haste=fam==='polearm',tiro=arco||besta;
     if(livre&&!arco){const n=fam==='dagger'?'adaga':m==='alto'?(haste||fam==='axe'&&!um?'haste':'pesada'):m==='mangual'?'mangual':besta?'besta':'baixo';
@@ -99187,8 +99189,8 @@ corpoVivo:{
     solta=chega(solta,tl||esc||V8.maoE||arco||duasM?0:1,dt,10);if(solta>.02){leva(alvo,-.30,-.66+by,.20);V8.alcanca(P,1,mundo(alvo),w*solta);}
     if(toR){leva(alvo,.34+bx,-.34+by,.48);V8.alcanca(P,0,mundo(alvo),w);}
     if(tl||toR){V8.tochaInc[0]=mix(V8.tochaInc[0],.66,w);V8.tochaInc[1]=mix(V8.tochaInc[1],-.06,w);}
-    pB.clear();P.g.updateMatrixWorld(true);if(livre){punho(w);if(!arco){P.sword.getWorldQuaternion(qR);V8.alcanca(P,0,volta(0,alR,w),w);J().wristR.updateWorldMatrix(true,false);J().wristR.getWorldQuaternion(qI).invert();P.sword.quaternion.copy(qI).multiply(qR);pB.clear();punho(w);}}
-    if(tl){punhoTocha(w);V8.alcanca(P,1,volta(1,alL,w),w);pB.delete(J().wristL);punhoTocha(w);}if(esc&&V8.escudoPoe)V8.escudoPoe();vira(true);};
+    pB.clear();P.g.updateMatrixWorld(true);if(livre){punho(w,lp,calmo&&!arco);if(!arco){P.sword.getWorldQuaternion(qR);V8.alcanca(P,0,volta(0,alR,w),w);J().wristR.updateWorldMatrix(true,false);J().wristR.getWorldQuaternion(qI).invert();P.sword.quaternion.copy(qI).multiply(qR);pB.clear();punho(w,lp,calmo);}}
+    if(tl){punhoTocha(w,.75);V8.alcanca(P,1,volta(1,alL,w),w);pB.delete(J().wristL);punhoTocha(w,.75);}V8.cotovelo=null;if(esc&&V8.escudoPoe)V8.escudoPoe();vira(true);};
   let lt=performance.now();const _ts=V8.tickShadow;V8.tickShadow=function(){_ts();const n=performance.now(),dt=Math.min(.05,(n-lt)/1000);lt=n;if(!started)return;const x=w1;olhos(dt);if(w1>.01||x>.01){V8.poeTocha();if(V8.chamaMao)V8.chamaMao();/* a chama desenhada copia o ponto: copia de novo, com o braço já no lugar */}};
 }
 </script>
