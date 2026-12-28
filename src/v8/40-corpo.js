@@ -504,7 +504,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     else coat(hem,yS+0.092,heavyLeg?0.004:A?0.010:0.018,c1,S_.pano,{n:sp.dress?22:17,seg:30,flare:sp.dress?0.22:heavyLeg?0.02:0.17,fold:sp.dress?0.12:A?0.02:0.08,dy:(a,q)=>sp.rag&&q<0.02?-hash2(Math.round(a*14),sp.seed*9)*0.10:0});
     if(sp.apron&&!TJ)coat(yL-0.32,yS-0.10,0.044,sp.apronC||C_.linho,S_.pano,{a0:-0.82,a1:0.82,n:18,seg:16,flare:sp.dress?0.23:0.18,fold:sp.dress?0.12:0.08});
     if(sp.vest){coat(yL-0.10,yS+0.06,0.036,c3,sp.vestS||S_.couro,{a0:0.30,a1:TAU-0.30,seg:30,n:16,fold:0.08,flare:0.19});}
-    if(!heavyLeg){if(!TJ)belt(yW-0.005,C_.couroE,S_.couro,C_.bronze);if(!sp.kid&&(!TJ||TJ.corpo==='tunica'&&!TJ.avental)){if(!AR_){pouch(1,yH+0.05);if(r()<0.5)pouch(-1,yH+0.05,0.8);}}}
+    if(!heavyLeg){if(!TJ)belt(yW-0.005,C_.couroE,S_.couro,C_.bronze);if(!sp.kid&&(!TJ||TJ.corpo==='tunica'&&!TJ.avental)){if(!AR_&&!sp.player){pouch(1,yH+0.05);if(r()<0.5)pouch(-1,yH+0.05,0.8);}}}
     if(sp.shawl){b.tube([0,1,2,3,4].map(i=>({y:yS+0.12-i*0.075,z:-0.012,rx:(0.10+i*0.060)*wd*dw,rz:0.10+i*0.026,c:mul(c3,0.9-0.12*(i%2)),s:S_.la})),SG(28),{w:(x,y)=>wT(x,y),f:(a,q)=>[1+0.04*Math.sin(a*7),-0.12*q*Math.pow(Math.max(0,Math.cos(a)),2)]});}
     if(sp.cloak&&!(TA&&TA.capa))cloakBack(sp.cloakC||c3,TJ?S_.pano:S_.la,sp.cloakL||0.95,{rag:sp.rag});if(TA&&TA.capa)cloakBack(TA.capa,TA.capaS||S_.la,TA.capaL||1.12,{rag:TA.capaS===S_.pelo,fora:TA.capaF});if(TA&&TA.gola)furCollar(TA.gola,TA.golaK||1.1,.026);
     /* ---- doze armaduras, cada uma com a sua geometria ---- */
@@ -643,7 +643,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     V8.dress(k,sp,[k.sword,k.shield,k.cape]);if(k.cape){k.torso.remove(k.cape);k.cape=null;}
     k.shield.position.set(-0.11,-0.16,0.02);k.joints={elbowL:k.J.elbowL,elbowR:k.J.elbowR};if(V8.fixBlade)V8.fixBlade(k.sword);return k;};
   V8.playerSpec=()=>{const id=player.armor,a=ARMORS[id]||{};const base={seed:0.4137,player:1,c1:toneOf(a.c??0x4a4034),girth:1.0,wide:1,mus:.92,skin:1,hairHex:0x3a281a,hairLen:0.07,beard:0.035,barba:'curta',armor:id==='trapos'?'':id,vest:id==='trapos',gaunt:0.6};
-    if(id==='trapos')Object.assign(base,{rolled:1,bare:1,ferida:1,c1:col(0x6e6250),c3:C_.couro,rag:1});return Object.assign(base,window.__v8look||{});};
+    if(id==='trapos')Object.assign(base,V8.roupa?{vest:0,bare:1,ferida:1,rag:1,traje:{povo:'trapos',corpo:'tunica',cor:[.118,.092,.064],manga:[.150,.122,.088],calca:[.060,.052,.043],camisa:[.200,.170,.125],longa:1.12,sand:2,lama:.42,remendo:1,sal:0}}:{rolled:1,bare:1,ferida:1,c1:col(0x6e6250),c3:C_.couro,rag:1});return Object.assign(base,window.__v8look||{});};
 
   /* vestir todos os que já existem e os que ainda vão nascer */
   {const all=new Set([...villagers,...residents]);if(merchant.npc&&merchant.npc.k)all.add(merchant.npc);for(const v of lifeKids)all.add(v);
