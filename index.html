@@ -87256,7 +87256,7 @@ sistemas:{
   #hx .cruz .sl.d,#hx .cruz .sl.e{left:0;top:0;width:var(--c);height:var(--c)}#hx .cruz .sl.s2{left:auto;right:0;top:auto;bottom:0;width:var(--c2);height:var(--c2)}
   #hx .sl .in{transform:none}#hx .sl img{width:84%;height:84%}#hx .sl.s2 img{filter:brightness(1.1) drop-shadow(0 1px 1px rgba(0,0,0,.8));opacity:.8}
   #hx .cruz .sl em{right:7%;top:auto;bottom:6%;left:auto}#hx .sl.cede .in{opacity:.32}
-  #hx .cruz kbd,#hx .c2 kbd{display:block!important;position:absolute;left:0!important;right:0!important;bottom:auto!important;top:calc(100% + var(--u)*.45)!important;transform:none!important;text-align:center;font:var(--kt)!important;color:rgba(220,207,174,.55)!important;text-shadow:0 1px 2px #000,0 0 4px #000}#hx .cruz kbd{width:var(--c)}
+  #hx .cruz kbd,#hx .c2 kbd{display:block!important;position:absolute;left:0!important;right:0!important;bottom:auto!important;top:calc(100% + var(--u)*.45)!important;transform:none!important;text-align:center;font:var(--kt)!important;color:rgba(220,207,174,.55)!important;text-shadow:0 1px 2px #000,0 0 4px #000}#hx .cruz kbd{width:var(--c)}#hx kbd.seta{font-size:calc(var(--u)*1.55)!important;margin-top:calc(var(--u)*-.25)}
   /* tocha e cura, com a tecla escolhida nas configurações; depois 1 a 4 e a montaria */
   #hx .c2{position:absolute;right:calc(3vw + var(--u)*29.1);bottom:calc(var(--u)*5.4);display:flex;gap:calc(var(--u)*.5)}#hx .c2 .cx{position:relative;width:calc(var(--u)*5);height:calc(var(--u)*5)}#hx .c2 .sl{inset:0;left:0;top:0;width:100%;height:100%}#hx .c2 .sl em{right:8%;left:auto;top:auto;bottom:7%;font-size:calc(var(--u)*1.2)}
   #hx .c4{left:auto;right:calc(3vw + var(--u)*6.4);bottom:calc(var(--u)*5.4)}
@@ -87338,7 +87338,7 @@ sistemas:{
     const s2=(el,k)=>{const n=!k;if(el.nd!==n){el.nd=n;el.classList.toggle('nada',n);}slot(el,{key:'2'+(k||''),ic:'vazio',img:k||null});},re=V8.eq&&V8.eq.reserva,mE=V8.maoEsq?V8.maoEsq():{};s2(SL.d2,re&&re!==wd&&ownedWeapons.has(re)?'w:'+re:null);s2(SL.e2,mE.outra);
     /* arma de duas mãos: a esquerda mostra a mesma arma, apagada, porque está ocupada */
     const sh=p.shieldType||'pequeno',me=V8.maoE,cede=!!mE.duas,de=me&&!cede?gas(me):null;SL.e.classList.toggle('nada',!me&&!cede&&sh==='nenhum');slot(SL.e,{key:'e'+(cede?'2'+wd:me||sh)+de,ic:'vazio',img:cede?'w:'+wd:me?'w:'+me:sh==='nenhum'?null:V8.escudos?'k:esc_'+sh:'s:'+sh,du:de});SL.e.classList.toggle('cede',cede);
-    KB.forEach((b,i)=>{const t=tec(KI[i]);if(b.t!==t)b.textContent=b.t=t;});
+    KB.forEach((b,i)=>{const t=tec(KI[i]);if(b.t!==t){b.textContent=b.t=t;b.classList.toggle('seta',/^[↑↓←→]$/.test(t));}});
     if(lz)slot(SL.c,{key:'l'+lz.k+lz.n+lz.on,ic:'tocha',img:lz.k,vz:lz.n<=0&&!lz.on,aceso:lz.on});
     if(cu)slot(SL.b,{key:'c'+cu.k+cu.n,ic:'vazio',img:cu.k,n:cu.n,vz:cu.n<=0});
     const CT=V8.cinto;if(CT)B.c4.forEach((el,i)=>{const c=CT[i],n=c&&c.k?c.n():0,on=(V8.cintoT||0)>0&&(V8.cintoI|0)===i,q=(c&&c.k||'')+'|'+n+'|'+on;if(c4V[i]===q)return;c4V[i]=q;
@@ -98705,7 +98705,7 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
         const o=(j*NC+i)*4,r=.95+.1*V8.hash2(Math.round(x*8),Math.round(z*8));im.data[o]=q[0]*s*r;im.data[o+1]=q[1]*s*r;im.data[o+2]=q[2]*s*r;im.data[o+3]=255;}
       c.j++;if(performance.now()>fim&&c.j<NC)return false;}
     let p=PD.get(c.k);if(!p){const a=document.createElement('canvas');a.width=a.height=NC;p={a,g:a.getContext('2d')};}else PD.delete(c.k);p.g.putImageData(im,0,0);p.s=c.s;p.t=performance.now();PD.set(c.k,p);if(PD.size>420)PD.delete(PD.keys().next().value);M.feitos++;sujo=true;cur=null;return true;};
-  let sujo=true,ux=1e9,uz=0,td=0,uzn='',tv=0;
+  let chegou=0,sujo=true,ux=1e9,uz=0,td=0,uzn='',tv=0;
   const escolhe=(zn,px,pz)=>{const a=Math.floor(px/PED),b=Math.floor(pz/PED),n=Math.ceil(RAIO/PED);let m=null,md=1e9,v=null,vt=performance.now()-15000;
     for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const x=(a+i)*PED,z=(b+j)*PED,d=hyp(x+PED/2-px,z+PED/2-pz);if(d>RAIO+PED*.7)continue;const k=zn+'|'+(a+i)+'|'+(b+j),p=PD.get(k);if(!p){if(d<md){md=d;m={k,x,z,zn,h:0,j:-1,s:new Uint8Array(NC*NC)};}}else if(p.t<vt){vt=p.t;v={k,x,z,zn,h:0,j:-1,s:new Uint8Array(NC*NC)};}}
     M.falta=!!m;return m||v;};
@@ -98727,9 +98727,9 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
     const c=t/2,e=c/RAIO,q=CEL*e;g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(bas,c-(px/CEL-x0)*q,c-(pz/CEL-z0)*q,W*q,W*q);sinais(px,pz,zn,e,c);};
   const graus=a=>(a*180/Math.PI).toFixed(1);
   M.tick=()=>{if(!started||!document.body.classList.contains('playing')||document.body.classList.contains('v8pag')||document.hidden)return;const zn=player.zone,px=player.pos.x,pz=player.pos.z,t=performance.now();
-    if(zn!==uzn){uzn=zn;sujo=true;cur=null;}
+    if(zn!==uzn||hyp(px-ux,pz-uz)>60&&ux<1e8){uzn=zn;chegou=t;sujo=true;cur=null;}
     if(!cur&&t>tv){cur=escolhe(zn,px,pz);if(!cur)tv=t+700;}
-    if(cur){const fim=t+(M.falta?ORC:.45);do{if(!anda(fim))break;cur=escolhe(zn,px,pz);}while(cur&&performance.now()<fim);}
+    if(cur){const fim=t+(M.falta?(PD.size&&t-chegou>9000?ORC:2.4):.45);do{if(!anda(fim))break;cur=escolhe(zn,px,pz);}while(cur&&performance.now()<fim);}
     if((sujo&&t-td>220)||hyp(px-ux,pz-uz)>.35&&t-td>45){desenha(zn,px,pz);sujo=false;ux=px;uz=pz;td=t;}
     lq.setAttribute('transform','rotate('+graus(Math.PI-camYaw)+')');se.setAttribute('transform','rotate('+graus(Math.PI-player.yaw)+')');
     M.ms+=(performance.now()-t-M.ms)*.02;M.n=PD.size;};
