@@ -12,7 +12,7 @@ if(!/[?&]nado=velho/.test(location.search)){
   /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
   const pulso=ph=>.92+.17*Math.exp(-Math.pow((ph-.76)/.20,2))+.09*Math.exp(-Math.pow((ph-.30)/.18,2));
   const _ta=terrainAt;terrainAt=function(zn,x,z){const t=_ta(zn,x,z);if(!N.on||!t||!t.water||x!==player.pos.x||z!==player.pos.z)return t;
-    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.72:N.costas>.5?.45:(pesado()?1.25:N.d>.4?(N.passo||2.75):corre?3.7:2.55)*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
+    const corre=keys.ShiftLeft&&player.st>14,v=N.fundo?.9:N.costas>.5?.6:(pesado()?1.7:N.d>.4?(N.passo||2.75)*1.25:corre?4.7:3.4)/* 28/12: nadar era lento demais */*(corre&&N.d>.4?1.28:1);return{...t,speed:v/2.48*(N.fundo||N.costas>.5?1:pulso(N.ph))};};
   const _ph=pisoH;pisoH=function(x,z){return N.on&&N.d>.25&&(lago(x,z)>1.35||V8.submerso&&V8.ilha.noMar(x,z))?groundH(x,z):_ph(x,z);};
 
   /* ---- corpo: mãos e pés por cinemática inversa ---- */
@@ -78,7 +78,7 @@ if(!/[?&]nado=velho/.test(location.search)){
       const m=moveDir(),anda=m.mag>.12?1:0,pes=pesado(),A=ARMORS[player.armor],chao=groundH(p.x,p.z),corre=keys.ShiftLeft&&anda;
       if(V8.agachado){V8.agachado=false;if(pes&&N.d>.4&&N.st>5){N.quer=false;N.st-=4;N.vy=-2.2;som('nado',.4,.7);}else if(N.fundo)N.quer=false;else if(N.d>.4)N.toque=.26;else if(pes&&N.st<=8&&N.d>.4){}else if(N.st>4){N.quer=true;N.vy=1.3;som('splash',.2,.8);anel(p.x,p.z,1);}}
       /* vigor: leve se recompõe parado; placa cobra até quem não anda */
-      const g0=N.fundo||pes&&N.quer&&N.d>.4?-5:N.costas>.5?-5:N.d>.4?(anda?1.6:.4):anda?(corre?6.5:1.9):-2.6,gasto=(g0>0?g0*A.stam:g0)+(pes&&!N.fundo&&!(N.quer&&N.d>.4)?2.0:0);
+      const g0=N.fundo||pes&&N.quer&&N.d>.4?-5:N.costas>.5?-5:N.d>.4?(anda?(corre?1.4:.55):-.5):anda?(corre?2.1:.45):-4.5/* cem de fôlego: quase um minuto a toda, quase quatro no ritmo; parado, volta */,gasto=(g0>0?g0*A.stam:g0)+(pes&&!N.fundo&&!(N.quer&&N.d>.4)?1.2:0);
       N.st=clamp(N.st-gasto*dt,0,player.maxSt);player.st=N.st;
       if(!pes&&N.st<=.5&&N.d<.4)N.boia=true;if(N.boia&&(N.st>32||pes))N.boia=false;N.costas+=((N.boia?1:0)-N.costas)*Math.min(1,dt*1.8);
       if(pes&&N.d<.4&&N.st<player.maxSt*.4)warnOnce('ferro','O ferro puxa para baixo. Volte para a margem.');else if(!pes||N.st>player.maxSt*.6)survWarn.ferro=false;const afunda=pes&&N.st<=.5;if(afunda)N.quer=true;

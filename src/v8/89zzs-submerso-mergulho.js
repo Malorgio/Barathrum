@@ -3,7 +3,7 @@
    o ar preso onde se respira; os baús. O nado é de 89zy e continua dele: aqui só se penduram os ganchos N.corpo, N.ver e N.arAqui. */
 if(V8.submerso&&V8.nado){
   const S=V8.submerso,N=V8.nado,{ss,mix,clamp}=V8,hyp=Math.hypot,PI=Math.PI,V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z),U=S.U,cu=S.ceuU,MAR=S.MAR,F=S.F,L=S.L,sn=Math.sin(F.g),cs=Math.cos(F.g);
-  N.folego=.66;/* de 44 a 66 s nadando: dá para ir a um lugar, olhar e voltar */
+  N.folego=.5;/* de 68 a 88 s nadando: dá para ir a um lugar, olhar e voltar */
   const perto=()=>player.zone==='vila'&&hyp(player.pos.x-F.x,player.pos.z-F.z)<620,noFundo=()=>{if(player.zone!=='vila')return null;const q=S.local(player.pos.x,player.pos.z);return q[1]>-30&&q[1]<430&&Math.abs(q[0])<190?q:null;};
 
   /* ================= COR DA ÁGUA ================= */
