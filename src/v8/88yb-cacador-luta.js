@@ -2,10 +2,10 @@
    Ficha em docs/INIMIGOS-COMBATE.md, seção 6. Corpo e movimentos saem da prévia aprovada (88y9); o mato, de 88ya.
    Vive da distância: avisa no chão, atira de trás de tronco e, a cada dois tiros, troca de árvore. Nunca vem para perto.
    Contra ele: tronco, escudo, zigue-zague, e correr atrás até faltar fôlego nele. */
-{
+V8.molde('cacador',COPIA=>{
   const G=V8.cacador,K=V8.cavaleiro,W=V8.mato,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,P0,AG,VE,CE,VC,CC,ESCALA:E0,TAM,poseA,estica,poeFlecha,largaArco,giroArco,empunha,naAljava}=G,GU=G.G,RG=V8.REGUA,S=E0*RG,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),HP=70,PO=25,VEL=48,LONGE=V(0,-60,0);
-  const L=V8.cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[],ativo:0};
+  const L=(COPIA?{}:V8).cacadores={ok:0,ms:0,morto:0,revistado:0,fugiu:0,amigo:0,L:[],ativo:0};
   /* dano em % da vida; tira = % do fôlego de quem bloqueia */
   const TIRO={mirado:{d:20,tira:.15,sangra:7},pesada:{d:28,tira:.45,sangra:9}},FACA=[.95,1.13,9];
   const RET=['bacia','peE','peD','maoD','maoE'],anda=(p,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[2]+=z;q[c]=a;}return q;},desl=(p,x,z)=>{const q={...p};for(const c of RET){const a=p[c].slice();a[0]+=x;a[2]+=z;q[c]=a;}return q;};
@@ -64,7 +64,7 @@
       else if(o&&o.encosta&&this.bl<=0)largaArco(c,V(.62,.80,.10),giroArco(V(.86,.28,-.42).normalize(),V(-.30,.94,.04).normalize()));
       if(o&&o.faca&&t>=o.faca)empunha(c);this.flecha();c.aplica();estica(c,treme);},
     nasce(){this.tira();const sumiu=L.morto||L.fugiu&&(gameDay||1)<=L.fugiu,h=ROTA[0];Object.assign(this,{x:h.x,z:h.z,yaw:Math.atan2(W.rx,W.rz),modo:'parado',clip:null,t:sorte(0,5),ant:null,bl:0,bd:.2,p:null,feito:{},solto:null,ponta:null,mede:1,tiros:0,corridas:0,folego:0,calmo:9,alvo:null,passo:0,esperaT:0,cego:0,travaT:0,mT:0,medoT:0,cd:{}});this.C.g.visible=!sumiu;if(sumiu){this.est='ausente';return;}this.est='paz';
-      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:HP,maxHp:HP,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:85,hitDone:false,zone:Zn,dmg:14,speed:1.5,alert:0,aggro:0,name:'Caçador dos Bosques',boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'cacador',zoneId:null,posture:PO,eco:true,ca:this,brain:(e,dt)=>this.pensa(e,dt)};
+      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:HP,maxHp:HP,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:85,hitDone:false,zone:Zn,dmg:14,speed:1.5,alert:0,aggro:0,name:V8.nomeTerra('Caçador dos Bosques',L.terra),baseName:'Caçador dos Bosques',boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'cacador',zoneId:null,posture:PO,eco:true,ca:this,brain:(e,dt)=>this.pensa(e,dt)};
       enemies.push(this.e);this.poe();},
     tira(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;},
 
@@ -131,12 +131,12 @@
     quadro(){const l=camera.position.distanceTo(this.C.g.position)<(this.perto?21:19);if(l!==this.perto){this.perto=l;this.C.detalhe(l?0:1);}}
   };L.C=C;L.L.push(C);
   const ofende=t=>{if(!C.vivo||C.est==='luta'||C.est==='foge')return;C.est='luta';L.amigo=0;visto=1;C.alvo=null;C.mede=.3;C.tiros=0;C.folego=0;C.e.alert=2;C.e.state='chase';if(!C.clip||C.clip==='laco'||C.clip==='aviso')C.troca(null,'guarda',0,.25);if(t)flashPrompt(t);};
-  const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.ca||e.ca.e!==e)return _de(e,dano,k);if(!e.dead)C.leva_(dano);};
+  const _de=COPIA?COPIA.de:damageEnemy;if(!COPIA)damageEnemy=function(e,dano,k){if(!e.ca||e.ca.e!==e)return _de(e,dano,k);if(!e.dead)e.ca.leva_(dano);};
 
   /* ================= MONTAR ================= vem quando alguém chega a 150 m; some a 240 */
   const ROTA=[],bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},folga=()=>new Promise(r=>setTimeout(r));
   raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);
-  const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[P,Q,R]=await Promise.all([__pacote('cacador'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),tx=async(u,cor,rep=1)=>{const x=await TL.loadAsync(u);if(rep)x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=cor?THREE.SRGBColorSpace:THREE.NoColorSpace;return x;},par=(D,n,c=1)=>Promise.all([tx(D[n+'-c'],c),tx(D[n+'-n'],0)]);
+  const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[P,Q,R]=await Promise.all([__pacote('cacador'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),tx=async(u,cor,rep=1)=>{const x=await V8.umaSo(u,cor,rep);if(rep)x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=cor?THREE.SRGBColorSpace:THREE.NoColorSpace;return x;},par=(D,n,c=1)=>Promise.all([tx(D[n+'-c'],c),tx(D[n+'-n'],0)]);
       const[aco,sarja,elos,couro,tabua,feltro,canhamo,linho,gente]=await Promise.all([par(Q,'aco',0),par(Q,'sarja'),par(Q,'elos',0),par(Q,'couro'),par(Q,'tabua'),par(R,'feltro'),par(R,'canhamo'),par(R,'linho'),tx(R.gente,1,0)]),TX={aco,sarja,elos,gente};for(const[n,t]of Object.entries({couro,tabua,feltro,canhamo,linho,viga:tabua,ferro:aco})){TX[n+'-c']=t[0];TX[n+'-n']=t[1];}await folga();
       const partes=await V8.gundar.desempacota(bytes(P.corpo)),E=new Int16Array(await new Response(new Blob([bytes(P.borda)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),n=E.length/4,c=C.C=new G.Corpo(G.OSSOS);for(const s of'ED'){c.polos['braco'+s]=V(0,0,-1);c.polos['coxa'+s]=V(0,0,1);}c.veste(partes,G.materias(TX,G.OLHOS));
       /* peça miúda não faz sombra que se veja */c.sombra.forEach((h,j)=>{if(/olho|fio|corda|bicho|pena|folha|pelo|pele|colete|bota/.test(c.longe[j].name))c.g.remove(h);});
@@ -144,7 +144,7 @@
       const gc=new THREE.CylinderGeometry(.0018,.0018,1,5,1);gc.translate(0,.5,0);const mc=new THREE.MeshStandardMaterial({color:0x9a8a68,roughness:.85});c.corda=[0,1].map(()=>{const m=new THREE.Mesh(gc,mc);m.frustumCulled=false;c.g.add(m);return m;});
       c.raiz=V(0,.96,0);c.g.scale.setScalar(S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);fazF();
       if(L.ativo)arma();
-      try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;fora=1;if(!L.ativo)guarda();})().catch(x=>{console.error('Caçador',x);L.erro=String(x&&x.stack||x);});};
+      V8.tinge(L,raiz,/olho|brasa|fogo|pele|rosto|cara|mao|barba|cabelo/);try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;fora=1;if(!L.ativo)guarda();})().catch(x=>{console.error('Caçador',x);L.erro=String(x&&x.stack||x);});};
   /* arma o mato: laços, sinos, riscos e a volta que ele faz entre eles */
   const LI=[],desarma=()=>{for(const q of LI.splice(0)){const i=interactables.indexOf(q);if(i>=0)interactables.splice(i,1);}ROTA.length=0;W.tira();},arma=()=>{W.monta(raiz);
       const vago=p=>!W.arv.some(o=>H(o.x-p.x,o.z-p.z)<o.r+.5),acha=(f,l)=>{for(let k=0;k<60;k++){const a=k*2.4,d=k*.12,p=W.ponto(f+Math.sin(a)*d,l+Math.cos(a)*d);if(vago(p))return p;}return W.ponto(f,l);},perto=l=>{for(let k=0;k<24;k++){const a=k*2.4,p={x:l.x+Math.sin(a)*.72,z:l.z+Math.cos(a)*.72,laco:l};if(vago(p))return p;}return{x:l.x+.7,z:l.z,laco:l};};
@@ -178,7 +178,8 @@
   IT.push(addInteract(Zn,W.X,W.Z,90,'Revistar o caçador',()=>{L.revistado=1;const n=4+(Math.random()*7|0);player.coins+=n;player.kit.carne=(player.kit.carne||0)+1;for(const l of W.lacos){l.armado=false;l.arma.visible=false;}showDialogue('Nos bolsos','Um pedaço de casca com riscos e cruzes: o mapa dos laços. Uma lebre magra, ainda morna, e '+n+' Lume.');saveGame();},{cond:()=>C.est==='morre'&&!!C.e&&C.mT>5&&!L.revistado&&C.dist()<2.2}));
 
   /* ================= GUARDAR ================= */
-  const CH=['morto','amigo'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),cacador:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.cacador||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;visto=0;};
+  const CH=['morto','amigo'],_se=V8.saveExtra;if(!COPIA)V8.saveExtra=()=>({..._se(),cacador:Object.fromEntries(CH.map(n=>[n,L[n]]))});
+  const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);const q=d&&d.cacador||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;visto=0;};
   /* para os testes */Object.assign(L,{monta,ofende,quem:()=>player,bate:(d,p)=>{player.atkHeavy=!!p;damageEnemy(C.e,d,0);player.atkHeavy=false;},FL,chao,preso:()=>preso,ROTA,falar:()=>interactables.find(q=>q.label==='Falar com o caçador')});
-}
+  return L;
+});

@@ -2765,7 +2765,7 @@ const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é 
 /* dentro de Aldermere, catedral incluída, nenhuma zona de perigo abre */
 const emAldermere=(x,z)=>!!(window.__v8&&window.__v8.aldermere&&window.__v8.aldermere.D(x,z)<4);
 const naCidadeRio=(x,z)=>!!(window.__v8&&window.__v8.ALDRIO&&window.__v8.planta&&window.__v8.planta.cidade(x,z));
-const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||naCidadeRio(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||naCidadeRio(x,z)||!!(window.__v8&&typeof window.__v8.abrigo==='function'&&window.__v8.abrigo(x,z))/* desde a direção de áudio, abrigo é um número */;
 /* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){

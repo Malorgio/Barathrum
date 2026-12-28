@@ -2,15 +2,15 @@
    Fichas em docs/CRIATURAS.md. Corpos e movimentos saem da prévia (88yp); os lugares, de 16z e 88yq.
    Matilha Pestilenta: a clara, de uivo fora do tom, conduz; morta ela, as outras se perdem. Bocas de fogo: procuram a luz e queimam ao morder;
    água na garganta apaga, e seca a Boca morre de frio, se não alcançar a brasa da lareira. Uma morde de cada vez. */
-if(V8.tocas){
-  const G=V8.caes,TO=V8.tocas,{V,mix,clamp,ss}=V8.gundar,{MOV,TIPOS,poseK,li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA;
+if(V8.tocas)V8.molde('caes',COPIA=>{
+  const G=V8.caes,TO=COPIA?{matilha:V8.nenhures(),fogo:V8.nenhures({tina:{x:1e8,z:1e8},lar:{x:1e8,z:1e8}}),monta(){}}:V8.tocas,{V,mix,clamp,ss}=V8.gundar,{MOV,TIPOS,poseK,li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),luz=()=>(player.torchOn||player.weapon==='tochaArma')&&player.torch>0;
   /* ve = a que distância acorda; R = raio do cerco */
   const T={pestilenta:{n:'Matilha Pestilenta',hp:38,souls:18,ve:9,R:3.5},rouca:{n:'A Desafinada',hp:72,souls:45,ve:12,R:6},fogo:{n:'Boca de fogo',hp:78,souls:42,ve:10,R:3.7}};
   const BANDOS={matilha:[['rouca',.2,3.1,2.6],['pestilenta',-2.3,1.4,1.1],['pestilenta',2.4,1.0,-1.9],['pestilenta',-1.9,-2.7,.4],['pestilenta',2.2,-3.0,-2.6]],fogo:[['fogo',-1.0,-.1,.5],['fogo',1.5,.7,-1.1],['fogo',-.3,2.6,2.0]]};
   /* [de, até, dano em % da vida, quanto tira do escudo] */
   const GOLPES={morde:[.50,.72,9,.12],bote:[.72,1.14,11,.20],queima:[.62,.86,12,.20]},SALTO=2.05;
-  const L=V8.caesLuta={ok:0,ms:0,B:{},L:[],acertos:0,balde:0,tina:4,mortos:0,revistados:0,visto:0};
+  const L=(COPIA?{}:V8).caesLuta={ok:0,ms:0,B:{},L:[],acertos:0,balde:0,tina:4,mortos:0,revistados:0,visto:0};
   let raiz=null,fase=0,emp=null,vj=0,px=0,pz=0,brasa=0,tB=0,P=null,olhoM=null;
 
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.28};};
@@ -23,14 +23,14 @@ if(V8.tocas){
 
   /* bando emprestado ao território (89zyb) guarda os próprios mortos: os da toca não mudam */const dono=b=>b.solto||L;
   class Cao{
-    constructor(b,i,[q,x,z,g]){Object.assign(this,{b,i,q,cx:x,cz:z,cg:g,S:TIPOS[q].es*RG,T:T[q]});this.bit=1<<(b.n==='fogo'?i+5:i);}
+    constructor(b,i,[q,x,z,g]){Object.assign(this,{fam:'cao',b,i,q,cx:x,cz:z,cg:g,S:TIPOS[q].es*RG,T:T[q]});this.bit=1<<(b.n==='fogo'?i+5:i);}
     get vivo(){return!!this.e&&!this.e.dead;}get luta(){return this.vivo&&this.est==='luta';}
     get ax(){return this.e.pos.x-player.pos.x;}get az(){return this.e.pos.z-player.pos.z;}
     dist(){return H(this.ax,this.az);}ang(){return volta(Math.atan2(-this.ax,-this.az)-this.yaw);}
     som(n,o){V8.som(n,this.e.pos.x,this.e.pos.z,o);}voz(n,v,r){this.som(n,{v,rate:r*(this.q==='fogo'?.72:this.q==='rouca'?.86:1)*sorte(.94,1.06),ref:6});}
     casa(){return{...this.b.P.mundo(this.cx,this.cz),yaw:volta(this.b.P.yaw+this.cg)};}
     nasce(){this.tira();const h=this.casa(),fora=!!(dono(this.b).mortos&this.bit);Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'deitado',clip:null,t:this.i*.9,ant:null,bl:0,bd:.3,p:null,feito:{},ponta:null,est:fora?'ausente':'posto',chama:0,quer:0,cd:{},cdD:0,sent:this.i%2?1:-1,tM:0,para:0,olha:0,fg:1,al:1,sal:1,sai:0,tS:0,tF:0,sono:0,gy:0,pula:this.i});this.C.g.visible=!fora;if(this.M.uFg){this.M.uFg.value=1;this.M.olho.emissiveIntensity=.55;}if(fora)return;
-      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:this.T.hp,maxHp:this.T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:this.T.souls,hitDone:false,zone:Zn,dmg:10,speed:3,alert:0,aggro:0,name:this.T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,posture:20,eco:true,eq:this,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);this.poe(0);}
+      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:this.T.hp,maxHp:this.T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:this.T.souls,hitDone:false,zone:Zn,dmg:10,speed:3,alert:0,aggro:0,name:V8.nomeTerra(this.T.n,L.terra),baseName:this.T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,posture:20,eco:true,eq:this,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);this.poe(0);}
     tira(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
 
     /* ================= POSE ================= */
@@ -105,7 +105,7 @@ if(V8.tocas){
   }
 
   /* ================= MONTAR ================= cada bando vem quando alguém chega a 150 m; some a 240 */
-  const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},folga=()=>new Promise(r=>setTimeout(r)),comum=()=>P||(P=(async()=>{const[A,Q,R]=await Promise.all([__pacote('caes'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),TX={};await Promise.all([[Q,'couro'],[Q,'pedra'],[R,'viga']].flatMap(([D,n])=>['c','n'].map(async s=>{const x=TX[n+'-'+s]=await TL.loadAsync(D[n+'-'+s]);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=s==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;})));return{A,TX,ruina:await V8.gundar.desempacota(bytes(A.ruina))};})());
+  const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},folga=()=>new Promise(r=>setTimeout(r)),comum=()=>P||(P=(async()=>{const[A,Q,R]=await Promise.all([__pacote('caes'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),TX={};await Promise.all([[Q,'couro'],[Q,'pedra'],[R,'viga']].flatMap(([D,n])=>['c','n'].map(async s=>{const x=TX[n+'-'+s]=await V8.umaSo(D[n+'-'+s],s==='c');x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=s==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;})));return{A,TX,ruina:await V8.gundar.desempacota(bytes(A.ruina))};})());
   /* outro do bando: mesma malha, esqueleto próprio */
   const irmao=(C0,mats)=>{const C=new G.Corpo(G.OSSOS),m=(a,mt)=>{const h=new THREE.SkinnedMesh(a.geometry,mt);h.bind(C.esq,new THREE.Matrix4());h.frustumCulled=false;h.castShadow=a.castShadow;h.receiveShadow=a.receiveShadow;h.name=a.name;C.g.add(h);return h;};C.malhas=C0.malhas.map(a=>m(a,mats[a.name]));C.longe=C0.longe.map(a=>m(a,mats[a.name]));C.sombra=C0.sombra.map(a=>m(a,a.material));C.detalhe(1);return C;};
   const troncos=b=>{const A=[],R=50,{X,Z}=b.P;for(const S of b.solto?[V8.solidosW,V8.solidosNE,V8.solidosNO,V8.solidosU,V8.solidosLonge,V8.solidosOrla]:[V8.solidosW,V8.solidosNE])for(const q of S?S.values():[]){if(q.x0>X+R||q.x1<X-R||q.z0>Z+R||q.z1<Z-R)continue;for(const o of q.l)if(o.r<.9&&H(o.x-X,o.z-Z)<R)A.push(o);}for(const o of obstacles)if(H(o.x-X,o.z-Z)<14)A.push(o);return b.arv=A;};
@@ -114,7 +114,7 @@ if(V8.tocas){
   const monta=n=>{const b=L.B[n];if(b.fase)return b.pronta;b.fase=1;const t0=performance.now();return b.pronta=(async()=>{const{A,TX,ruina}=await comum();await folga();const g=b.g=new THREE.Group();g.visible=false;g.userData.keep=true;raiz.add(g);TO.monta(n,g,TX,ruina);const C0={},M0={};
       for(const a of b.L){await folga();const q=a.q;/* cada Boca tem o fogo dela; a Matilha divide o material */const M=a.M=q==='fogo'||!M0[q]?G.materias(TX,{t:V8.uTime},q):M0[q];M0[q]=M;if(C0[q])a.C=irmao(C0[q],M);else{const c=a.C=C0[q]=new G.Corpo(G.OSSOS);c.veste(await V8.gundar.desempacota(bytes(A[q])),M);c.sombra=c.sombra.filter((h,j)=>{const s=c.longe[j].name==='couro';if(!s)c.g.remove(h);return s;});}
         a.C.tipo=q;a.perto=undefined;a.C.g.scale.setScalar(a.S);a.C.g.traverse(o=>{o.userData.keep=true;});g.add(a.C.g);}
-      if(n==='matilha')b.olhos=[M0.pestilenta.olho,M0.rouca.olho];for(let i=0;i<12&&troncos(b).length<4;i++)await new Promise(r=>setTimeout(r,150));renasce(b);try{await renderer.compileAsync(g,camera,scene);}catch(x){}b.ms=performance.now()-t0|0;L.ms=Math.max(L.ms,b.ms);b.ok=1;L.ok|=n==='fogo'?2:1;})().catch(x=>{console.error('Cães',x);L.erro=String(x&&x.stack||x);});};
+      if(n==='matilha')b.olhos=[M0.pestilenta.olho,M0.rouca.olho];for(let i=0;i<12&&troncos(b).length<4;i++)await new Promise(r=>setTimeout(r,150));renasce(b);if(COPIA)V8.tinge(L,g);try{await renderer.compileAsync(g,camera,scene);}catch(x){}b.ms=performance.now()-t0|0;L.ms=Math.max(L.ms,b.ms);b.ok=1;L.ok|=n==='fogo'?2:1;})().catch(x=>{console.error('Cães',x);L.erro=String(x&&x.stack||x);});};
   const renasce=b=>{b.briga=0;b.vez=0;b.coro=0;for(const a of b.L)a.nasce();if(b.n==='matilha'&&dono(b).mortos&1)for(const a of b.L)if(a.vivo){a.est='perdida';a.modo='perdida';}if(b.n==='fogo'&&TO.fogo.agua)TO.fogo.agua.visible=L.tina>0;};
 
   /* ================= TEMPO ================= */
@@ -137,7 +137,7 @@ if(V8.tocas){
   {const q=TO.fogo.tina;addInteract(Zn,q.x,q.z,1.9,'Encher o balde',()=>{L.balde=1;L.tina--;if(L.tina<=0)TO.fogo.agua.visible=false;V8.som('splash',q.x,q.z,{v:.5,rate:1.3});flashPrompt('Balde cheio. Chegue perto de uma boca aberta.');},{cond:()=>(L.ok&2)&&!L.balde&&L.tina>0});
     const alvo=()=>{if(!L.balde&&!(player.water>=1))return null;let m=null,w=3.1;for(const a of L.B.fogo.L)if(a.vivo&&a.est!=='seca'){const d=a.dist();if(d<w&&Math.abs(volta(Math.atan2(a.ax,a.az)-player.yaw))<.9){w=d;m=a;}}return m;};L.alvoBalde=alvo;
     L.B.fogo.it[1]=addInteract(Zn,TO.fogo.X,TO.fogo.Z,50,'Jogar a água',()=>{const a=alvo();if(!a)return;if(L.balde)L.balde=0;else player.water--;const p=player.pos,m=a.boca(),y=groundH(p.x,p.z)+1.1;V8.som('splash',p.x,p.z,{v:.9,rate:1.1});for(let i=0;i<30;i++){const k=sorte(1.6,2.4);V8.particula(p.x,y,p.z,{l:.55,v:[(m.x-p.x)*k+sorte(-.7,.7),(m.y-y)*k+sorte(.8,2.2),(m.z-p.z)*k+sorte(-.7,.7)],g:7,s:.10,s1:.05,a:.55,c:[.55,.62,.66]});}a.apagar();L.apagou=(L.apagou||0)+1;},{cond:()=>!!alvo()});}
-  const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.eq||e.eq.e!==e||!(e.eq instanceof Cao))return _de(e,dano,k);if(!e.dead)e.eq.leva_(dano);};
+  const _de=COPIA?COPIA.de:damageEnemy;if(!COPIA)damageEnemy=function(e,dano,k){if(!e.eq||e.eq.e!==e||e.eq.fam!=='cao')return _de(e,dano,k);if(!e.dead)e.eq.leva_(dano);};
 
   /* ================= EMPRESTAR ================= o território leva o bando para longe da toca: F = {X,Z,yaw,mundo,local,lar}; faltam = quem já não vem */
   const poeIt=b=>{for(const i of b.it||[]){i.x=b.P.X;i.z=b.P.Z;}};
@@ -145,7 +145,8 @@ if(V8.tocas){
   L.devolve=n=>{const b=L.B[n];if(!b||!b.solto)return;for(const a of b.L){a.tira();if(a.C)a.C.g.visible=false;}b.P=TO[n];b.solto=null;b.fora=1;b.briga=0;poeIt(b);};
 
   /* ================= GUARDAR ================= */
-  const CH=['mortos','revistados','tina'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),caes:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.caes||{};L.mortos=+q.mortos||0;L.revistados=+q.revistados||0;L.tina=q.tina===undefined?4:+q.tina||0;L.balde=0;emp=null;brasa=0;for(const n in L.B)if(L.B[n].ok&&!L.B[n].fora)renasce(L.B[n]);};
+  const CH=['mortos','revistados','tina'],_se=V8.saveExtra;if(!COPIA)V8.saveExtra=()=>({..._se(),caes:Object.fromEntries(CH.map(n=>[n,L[n]]))});
+  const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);const q=d&&d.caes||{};L.mortos=+q.mortos||0;L.revistados=+q.revistados||0;L.tina=q.tina===undefined?4:+q.tina||0;L.balde=0;emp=null;brasa=0;for(const n in L.B)if(L.B[n].ok&&!L.B[n].fora)renasce(L.B[n]);};
   /* para os testes */Object.assign(L,{tique,monta,quem:()=>player,bate:(a,d,p)=>{player.atkHeavy=!!p;damageEnemy(a.e,d,0);player.atkHeavy=false;},chao,GOLPES,renasce,brasa:()=>brasa,item:l=>interactables.filter(q=>q.label===l)});
-}
+  return L;
+});

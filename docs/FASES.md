@@ -322,16 +322,18 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 
 ## 16b. Criaturas e inimigos ([CRIATURAS.md](CRIATURAS.md))
 
-Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
+Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
 | 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
-| 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
-| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
+| 3 | Carmesim, o primeiro dragão | Pronto e **desligado em 28/12 por ordem de Felipe** (dragões fora desta etapa); `?dragoes` liga |
+| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?dragoes&negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
+| 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12 |
+| 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
 

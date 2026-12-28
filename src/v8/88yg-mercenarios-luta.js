@@ -3,15 +3,15 @@
    Três contratados guardam a passagem. O brutamontes cobra, o duelista só aceita duelo ao primeiro sangue, o caçador quer o jogador vivo.
    Dá para pagar, perguntar quem paga, duelar ou lutar. Cada um para no próprio limite. No máximo dois atacam ao mesmo tempo.
    Ligado no jogo normal em 25/12, com o sim de Felipe. */
-if(V8.pouso){
-  const G=V8.mercenario,K=V8.cavaleiro,CASA=V8.pouso,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,LACO,PRATA,corre,anda,VC,CC,VA,CA,ESCALAS,MACHADO,MACA,ESPADA,poseM,prende,junto,muda}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
+if(V8.pouso)V8.molde('mercenarios',COPIA=>{
+  const G=V8.mercenario,K=V8.cavaleiro,CASA=COPIA?V8.nenhures():V8.pouso,{V,eul,mix,clamp,ss,soma,respira}=K,{MOV,GD,LACO,PRATA,corre,anda,VC,CC,VA,CA,ESCALAS,MACHADO,MACA,ESPADA,poseM,prende,junto,muda}=G,RG=V8.REGUA,H=Math.hypot,PI=Math.PI,Zn='vila',GR=PI/180;
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),LONGE=V(0,-60,0),hoje=()=>gameDay||1;
   let P0=CASA,guardado=null;/* P0 muda quando o território leva os três para outro trecho */const O={x:P0.X,z:P0.Z};
   /* casa: [x, z, para onde olha] no referencial do pouso; de noite, perto do fogo. limite = fração da vida em que para */
   const TIPO=[{n:'Brutamontes de machado',hp:190,po:90,souls:120,limite:.20,preco:60,R:2.35,casa:[-.5,.2,0],noite:[-2.6,1.5,-.5],pontas:[.36,.47,.56]},
     {n:'Duelista de cidade',hp:100,po:40,souls:90,limite:.72,R:2.5,casa:[-2.6,3.9,.6],noite:[-3.6,4.2,2.6],pontas:[.55,.77,ESPADA]},
     {n:'Caçador de recompensa',hp:130,po:55,souls:100,limite:.30,R:3.5,casa:[-3.3,-1.7,1.2],noite:[-2.7,2.9,-1.9],pontas:[.30,.40,MACA+.06]}];
-  const L=V8.mercenarios={L:[],ok:0,ms:0,mortos:0,revistados:0,rendidos:0,pago:0,volta:0,duelo:0,solto:0,X:O.x,Z:O.z,arv:[]};
+  const L=(COPIA?{}:V8).mercenarios={L:[],ok:0,ms:0,mortos:0,revistados:0,rendidos:0,pago:0,volta:0,duelo:0,solto:0,X:O.x,Z:O.z,arv:[]};
   /* ================= GOLPES ================= de, até (s); dano em % da vida; tira = fôlego que o bloqueio custa */
   const GOLPES={pesado:[1.10,1.30,34,{joga:1.1,tira:.48}],varre:[.70,.92,24,{joga:.7,tira:.34}],cabo:[.45,.60,8,{joga:1.5,tira:.20}],estocada:[.45,.56,18,{sangra:4,apara:1,tira:.15}],apara:[.54,.66,18,{sangra:4,tira:.15}],finta:[.62,.84,12,{sangra:5,apara:1}],maca:[.55,.74,15,{joga:.6,apara:1,tira:.22}]};
   const MIRA={pesado:1.02,varre:.64,cabo:.42,estocada:.40,apara:.50,finta:.58,laco:.68,maca:.50},ATAQ=new Set(Object.keys(MIRA));
@@ -21,7 +21,7 @@ if(V8.pouso){
   const T_=.66,AP=.64;let raiz=null,fase=0,vez=0,ult=9,emp=null,preso=null,est='posto',avisoT=0,lado=1,duelo=null;
 
   const barra=(ax,az,bx,bz,f=0)=>{let m=2;const dx=bx-ax,dz=bz-az,l2=dx*dx+dz*dz||1;for(const o of L.arv){const r=o.r*.92+f,u=((o.x-ax)*dx+(o.z-az)*dz)/l2;if(u<=0||u>=1)continue;const d=H(ax+dx*u-o.x,az+dz*u-o.z);if(d<r)m=Math.min(m,u-Math.sqrt(r*r-d*d)/Math.sqrt(l2));}return m;};
-  const troncos=()=>{const T=[],R=46;for(const S of P0===CASA?[V8.solidosNE]:[V8.solidosNE,V8.solidosW,V8.solidosNO,V8.solidosU,V8.solidosLonge,V8.solidosOrla])for(const q of S?S.values():[]){if(!q.l)continue;if(q.x0>O.x+R||q.x1<O.x-R||q.z0>O.z+R||q.z1<O.z-R)continue;for(const o of q.l)if(o.r<.8&&H(o.x-O.x,o.z-O.z)<R)T.push(o);}for(const o of obstacles)if(H(o.x-O.x,o.z-O.z)<12)T.push(o);return L.arv=T;};
+  const troncos=()=>{const T=[],R=46;for(const S of P0===CASA&&!COPIA?[V8.solidosNE]:[V8.solidosNE,V8.solidosW,V8.solidosNO,V8.solidosU,V8.solidosLonge,V8.solidosOrla])for(const q of S?S.values():[]){if(!q.l)continue;if(q.x0>O.x+R||q.x1<O.x-R||q.z0>O.z+R||q.z1<O.z-R)continue;for(const o of q.l)if(o.r<.8&&H(o.x-O.x,o.z-O.z)<R)T.push(o);}for(const o of obstacles)if(H(o.x-O.x,o.z-O.z)<12)T.push(o);return L.arv=T;};
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.3};},faisca=(x,y,z,n)=>spawnBurst(x,chao(x,z)+y,z,0xffd9a0,n);
   const palma=C=>C.g.localToWorld(C.junta('maoE').add(V(.5,-.5,0).normalize().multiplyScalar(.09).applyQuaternion(C.rotDe('maoE'))));
 
@@ -86,7 +86,7 @@ if(V8.pouso){
       prende(C);C.aplica();}
     nasce(){this.tira();const T=this.T,D=hoje(),h=this.casa(),fora=L.mortos>>this.i&1||L.rendidos>>this.i&1&&D<L.volta;Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*1.7,t2:0,ant:null,bl:0,bd:.2,p:null,feito:{},solto:null,ponta:null,fase:0,gx:0,gz:0,giro:0,sent:Math.random()<.5?1:-1,mede:1,quer:0,calmo:9,mT:0,cd:{},travaT:0,rt:0,est:'posto'});
       this.C.g.visible=!fora;if(fora){this.est='ausente';return;}
-      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:T.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.souls,hitDone:false,zone:Zn,dmg:14,speed:1.6,alert:0,aggro:0,name:T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'mercenario',zoneId:null,posture:T.po,eco:true,me:this,brain:(e,dt)=>this.pensa(e,dt)};
+      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:T.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.souls,hitDone:false,zone:Zn,dmg:14,speed:1.6,alert:0,aggro:0,name:V8.nomeTerra(T.n,L.terra),baseName:T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'mercenario',zoneId:null,posture:T.po,eco:true,me:this,brain:(e,dt)=>this.pensa(e,dt)};
       enemies.push(this.e);this.poe();}
     tira(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
 
@@ -150,7 +150,7 @@ if(V8.pouso){
   /* ================= O CONTRATO ================= */
   const entra=(a,m)=>{a.est='luta';a.rt=0;a.e.alert=2;a.e.state='chase';a.mede=m;a.gx=a.gz=0;if(!a.clip||a.clip==='negocia')a.segue('guarda',.35);};
   const ataca=t=>{if(est==='luta')return;duelo=null;est='luta';vez=.9;let n=0;for(const a of L.L)if(a.vivo&&(a.est==='posto'||a.est==='luta'||a.duelou)){a.duelou=0;entra(a,[.8,1.6,.5][a.i]);n++;}if(t&&n)flashPrompt(t);const b=vivos()[0];if(b)V8.ameacaDe(b.e.pos.x,b.e.pos.z);};
-  const encerra=()=>{if(est!=='luta'||briga().length)return;est='fim';soltaLaco();L.volta=hoje()+3+(Math.random()*4|0);addKarma(L.traiu?0:3,'Abriu a passagem na estrada de Aurelia.');};
+  const encerra=()=>{if(est!=='luta'||briga().length)return;est='fim';soltaLaco();L.volta=hoje()+3+(Math.random()*4|0);addKarma(L.traiu?0:3,COPIA?'Abriu uma passagem na estrada.':'Abriu a passagem na estrada de Aurelia.');};
   const recolhe=()=>{soltaLaco();duelo=null;est='posto';for(const a of L.L)if(a.vivo&&a.est==='luta')a.nasce();};
   const paga=()=>{const a=L.L[0];player.coins-=TIPO[0].preco;L.pago=hoje();est='pago';a.toca('negocia',.9,.35);saveGame();setTimeout(()=>flashPrompt('Ele pesa a bolsa na mão. «Boa estrada. Lá na frente tem gente que não cobra, só toma.»'),2600);};
   const venceu=()=>{duelo=null;est='posto';L.duelo=hoje();player.coins+=25;addKarma(2,'Ganhou limpo um duelo.');flashPrompt('Primeiro sangue. Ele saúda e paga: 25 Lume.');saveGame();};
@@ -160,15 +160,15 @@ if(V8.pouso){
   /* ================= MONTAR ================= vem quando alguém chega a 150 m; some a 240 */
   const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},folga=()=>new Promise(r=>setTimeout(r));
   raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);
-  const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[P,Q,R]=await Promise.all([__pacote('mercenarios'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),tx=async(u,cor,rep=1)=>{const x=await TL.loadAsync(u);if(rep)x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=cor?THREE.SRGBColorSpace:THREE.NoColorSpace;return x;},par=(D,n,c=1)=>Promise.all([tx(D[n+'-c'],c),tx(D[n+'-n'],0)]);
+  const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[P,Q,R]=await Promise.all([__pacote('mercenarios'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),tx=async(u,cor,rep=1)=>{const x=await V8.umaSo(u,cor,rep);if(rep)x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=cor?THREE.SRGBColorSpace:THREE.NoColorSpace;return x;},par=(D,n,c=1)=>Promise.all([tx(D[n+'-c'],c),tx(D[n+'-n'],0)]);
       const[aco,sarja,elos,couro,tabua,pedra,feltro,canhamo,linho,viga,gente]=await Promise.all([par(Q,'aco',0),par(Q,'sarja'),par(Q,'elos',0),par(Q,'couro'),par(Q,'tabua'),par(Q,'pedra'),par(R,'feltro'),par(R,'canhamo'),par(R,'linho'),par(R,'viga'),tx(R.gente,1,0)]),TX={aco,sarja,elos,gente};for(const[n,t]of Object.entries({couro,tabua,pedra,feltro,canhamo,linho,viga,ferro:aco})){TX[n+'-c']=t[0];TX[n+'-n']=t[1];}await folga();
-      CASA.monta(raiz,TX,await V8.gundar.desempacota(bytes(P.pouso)));
+      if(!COPIA)CASA.monta(raiz,TX,await V8.gundar.desempacota(bytes(P.pouso)));
       for(let i=0;i<3;i++){await folga();const a=new Mercenario(i),partes=await V8.gundar.desempacota(bytes(P['corpo-'+i])),E=new Int16Array(await new Response(new Blob([bytes(P['borda-'+i])]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()),n=E.length/4,c=a.C=new G.Corpo(G.OSSOS);for(const s of'ED'){c.polos['braco'+s]=V(0,0,-1);c.polos['coxa'+s]=V(0,0,1);}c.q=i;c.solto={};c.veste(partes,G.materias(TX,G.OLHOS[i],i));
         /* peça miúda não faz sombra que se veja */c.sombra.forEach((h,j)=>{if(/olho|fio|corda|pena|pelo|pele|latao|placa|trapo|cabo|gola|gibao|bota|tranca|rolo|saco|laco|couro/.test(c.longe[j].name))c.g.remove(h);});
         let v=0;const k_=[0,0],J=[c.malhas,c.longe];for(const p of partes){const m=p.P.length/3,b=new Float32Array(m*4);for(let k=0;k<m;k++,v++)for(let s=0;s<4;s++)b[k*4+s]=E[s*n+v]/32767*3;J[p.l][k_[p.l]++].geometry.setAttribute('aE',new THREE.BufferAttribute(b,4));}
         c.raiz=V(0,.96,0);c.g.scale.setScalar(a.S);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);L.L.push(a);}
       fazCorda();for(let i=0;i<30&&troncos().length<12;i++)await new Promise(r=>setTimeout(r,200));
-      for(const a of L.L)a.nasce();try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Mercenários',x);L.erro=String(x&&x.stack||x);});};
+      for(const a of L.L)a.nasce();if(COPIA)V8.tinge(L,raiz,/olho|brasa|fogo|pele|rosto|cara|mao|barba|cabelo/);try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;})().catch(x=>{console.error('Mercenários',x);L.erro=String(x&&x.stack||x);});};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};let fora=1,tA=0,dia=0;
@@ -194,15 +194,16 @@ if(V8.pouso){
   const itF=addInteract(Zn,O.x,O.z,30,'Falar com o mercenário',()=>{const a=quem();if(a&&!a.clip)fala[a.i](a);},{cond:()=>{const a=quem();return!!a&&!a.clip;}});
   const ACHA=['Um contrato dobrado em oito. Quarenta de Lume por semana, selo de guilda raspado a faca. No verso, uma conta: quanto falta para comprar um moinho.','Um contrato limpo, sem mancha. O patrão assina com um selo raspado. Junto, uma carta que começa com «Mãe, em Aurelia todos me conhecem».','O cartaz, gasto de tanto comparar. Atrás, onze nomes riscados e a palavra «vivo» sublinhada em cada um.'],perto=()=>L.L.find(a=>a.est==='morre'&&a.e&&a.mT>6&&!(L.revistados>>a.i&1)&&H(player.pos.x-a.e.pos.x,player.pos.z-a.e.pos.z)<2.2);
   const itR=addInteract(Zn,O.x,O.z,90,'Revistar o corpo',()=>{const a=perto();if(!a)return;L.revistados|=1<<a.i;const n=[18,24,20][a.i]+(Math.random()*12|0);player.coins+=n;showDialogue('Nos bolsos',ACHA[a.i]+' E '+n+' Lume.');saveGame();},{cond:()=>!!perto()});
-  {const m=P0.mundo(-5,-1.6);addInteract(Zn,m.x,m.z,2.2,'Ler o mural',()=>showDialogue('Mural de contratos','«Precisa-se de braço para escolta até Salmoura. Paga na volta.» «Compro dentes de lobo.» «Perdeu-se um cão que atende por Bispo.» No meio, dois cartazes iguais: um rosto de capuz, trezentos de Lume, vivo.'));}
-  const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.me||e.me.e!==e||e.kind!=='mercenario')return _de(e,dano,k);if(!e.dead)e.me.leva_(dano);};
+  if(!COPIA){const m=P0.mundo(-5,-1.6);addInteract(Zn,m.x,m.z,2.2,'Ler o mural',()=>showDialogue('Mural de contratos','«Precisa-se de braço para escolta até Salmoura. Paga na volta.» «Compro dentes de lobo.» «Perdeu-se um cão que atende por Bispo.» No meio, dois cartazes iguais: um rosto de capuz, trezentos de Lume, vivo.'));}
+  const _de=COPIA?COPIA.de:damageEnemy;if(!COPIA)damageEnemy=function(e,dano,k){if(!e.me||e.me.e!==e||e.kind!=='mercenario')return _de(e,dano,k);if(!e.dead)e.me.leva_(dano);};
 
   /* ================= GUARDAR ================= */
-  const CH=['mortos','revistados','rendidos','pago','volta','duelo','solto'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),mercenarios:Object.fromEntries(CH.map(n=>[n,(guardado||L)[n]]))});
+  const CH=['mortos','revistados','rendidos','pago','volta','duelo','solto'],_se=V8.saveExtra;if(!COPIA)V8.saveExtra=()=>({..._se(),mercenarios:Object.fromEntries(CH.map(n=>[n,(guardado||L)[n]]))});
   /* ================= EMPRESTAR ================= F = pouso de passagem noutro trecho. As contas da casa ficam guardadas e voltam com eles */
   const muda_=F=>{soltaLaco();duelo=null;for(const a of L.L)a.tira();P0=F;O.x=F.X;O.z=F.Z;for(const i of[itF,itR]){i.x=O.x;i.z=O.z;}fora=1;est='posto';};
   L.leva=(F,faltam=0)=>{if(guardado||fase&&!L.ok||L.erro)return false;guardado=Object.fromEntries(CH.map(n=>[n,L[n]]));muda_(F);for(const n of CH)L[n]=0;L.mortos=faltam;if(!fase)monta();return L;};
-  L.devolve=()=>{if(!guardado)return;muda_(CASA);for(const n of CH)L[n]=guardado[n];guardado=null;for(const a of L.L)a.C.g.visible=false;};L.levado=()=>!!guardado;
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);L.devolve();const q=d&&d.mercenarios||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;if(L.ok)renasce();};
+  L.devolve=()=>{if(!guardado)return;muda_(CASA);for(const n of CH)L[n]=guardado[n];guardado=null;for(const a of L.L)a.C.g.visible=false;if(COPIA)raiz.visible=false;};L.levado=()=>!!guardado;
+  const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);L.devolve();const q=d&&d.mercenarios||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;if(L.ok)renasce();};
   /* para os testes */Object.assign(L,{tique,monta,ataca:t=>ataca(t||''),quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,LA,chao,mundo:P0.mundo,local:P0.local,renasce,fala,paga,duela:()=>{duelo=L.L[1];est='duelo';entra(duelo,.4);},falar:()=>interactables.find(q=>q.label==='Falar com o mercenário'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
-}
+  return L;
+});
