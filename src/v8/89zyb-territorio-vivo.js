@@ -72,11 +72,12 @@ territorio:{
     const b=terra(cx,cz),D=TERRA[b],nos=NO[i+'_'+j],p={...D.q};
     /* estrada é de gente: quem cobra passagem só existe onde alguém passa */if(nos&&nos.length>3){p.mercenario=12;if(b!=='gelo'&&b!=='areia'&&b!=='cinza'){/* emboscada precisa de mato que esconda; forca, de galho */p.assassino=13;p.enforcado=7;}}
     /* beira do mar */const beira=praia(i,j,R);if(beira)p.afogado=26;
+    const onde=e=>{const S=ESP[e];let P=null;for(let k=0;k<18&&!P;k++){let x,z,yaw,rua;if(e==='mercenario'||e==='assassino'||e==='enforcado'){const n=nos[R(20+k)*nos.length|0];[x,z,yaw,rua]=n;}else{x=(i+.04+R(20+k)*.92)*Q;z=(j+.04+R(40+k)*.92)*Q;yaw=R(60+k)*6.283;}
+      if(!semDono(x,z)||!firme(x,z,S.raio,rua?2.2:2.4)||!rua&&!firme(x,z,16,6.5)/* nem saliência de paredão */||e==='cacador'&&(I.bosque(x,z)<.35||V8.ambiente.propria&&[[0,0],[55,0],[-55,0],[0,55],[0,-55]].some(([a,b])=>V8.ambiente.propria(x+a,z+b)))/* na mata sem fundo os troncos são grossos demais para os laços dele */||e==='assassino'&&I.bosque(x+17,z)+I.bosque(x-17,z)+I.bosque(x,z+17)+I.bosque(x,z-17)<.8/* emboscada pede mato dos lados */||!livre(x,z,S.raio))continue;P={x,z,yaw,rua};}return P;};
+    /* estes dois cabem em pouco lugar: onde cabem, têm preferência */const lug={};for(const k of['assassino','cacador'])if(p[k]&&EXISTE[k]){const o=onde(k);if(o){lug[k]=o;p[k]=k==='cacador'?16:34;}else delete p[k];}
     for(const k in p)if(!EXISTE[k])delete p[k];if(c&&c.antes&&Object.keys(p).length>1)p[c.antes]=0;
     if(R(1)>D.dens)return memo[ch]=null;let s=0;for(const k in p)s+=p[k];let q=R(2)*s,e=null;for(const k in p){if((q-=p[k])<0){e=k;break;}}if(!e)return memo[ch]=null;
-    const S=ESP[e];let P=null;
-    if(e==='afogado')P=beira;else for(let k=0;k<18&&!P;k++){let x,z,yaw,rua;if(e==='mercenario'||e==='assassino'||e==='enforcado'){const n=nos[R(20+k)*nos.length|0];[x,z,yaw,rua]=n;}else{x=(i+.04+R(20+k)*.92)*Q;z=(j+.04+R(40+k)*.92)*Q;yaw=R(60+k)*6.283;}
-      if(!semDono(x,z)||!firme(x,z,S.raio,rua?2.2:2.4)||!rua&&!firme(x,z,16,6.5)/* nem saliência de paredão */||e==='cacador'&&I.bosque(x,z)<.35||!livre(x,z,S.raio))continue;P={x,z,yaw,rua};}
+    const P=e==='afogado'?beira:lug[e]||onde(e);
     if(!P)return memo[ch]=null;
     /* a névoa e a água só devolvem no escuro; gente da estrada trabalha de dia; dos outros, uns poucos esperam a noite */const h=R(3),hora=S.nevoa||e==='afogado'?'n':e==='mercenario'||e==='assassino'?'d':h<.18&&e!=='enforcado'&&e!=='cacador'?'n':'q';
     return memo[ch]={e,b,hora,...P,jeito:R(6)<.5?'espreita':'ronda',quantos:S.nevoa?Math.max(1,Math.ceil(S.nevoa[1]*(.4+.6*R(4)))):e==='esqueleto'?(R(4)>.35?3:2):0,troca:R(5)*8|0};};

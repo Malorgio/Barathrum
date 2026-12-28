@@ -1,0 +1,23 @@
+{
+ "antes": 2500,
+ "passos": [
+  {
+   "n": "titulo",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));window.w2=ms=>new Promise(r=>setTimeout(r,ms));const r=localStorage.getItem(SAVE_KEY);return JSON.stringify({save:!!r,tam:r&&r.length,botoes:[...document.querySelectorAll('button')].filter(b=>b.offsetParent).map(b=>b.textContent.trim().slice(0,20)).slice(0,12)})"
+  },
+  {
+   "n": "continua",
+   "t": 2000,
+   "js": "const b=[...document.querySelectorAll('button')].find(b=>b.offsetParent&&/continuar/i.test(b.textContent));if(b)b.click();else beginGame(true);const pq=document.getElementById('pas');for(let i=0;i<200&&(i<12||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w2(250);}return b?'clicou':'beginGame'",
+   "v": "return JSON.stringify({started,zona:player.zone,x:player.pos.x|0,z:player.pos.z|0,vida:player.hp,er:__er})"
+  },
+  {
+   "n": "joga",
+   "js": "let q=0;const f=()=>{q++;requestAnimationFrame(f)};requestAnimationFrame(f);const h=player.hp;await w2(15000);const s=V8.saveExtra();const c=V8.console&&V8.console.C;let conf='';try{const n=document.body.innerText.length;}catch(e){}return JSON.stringify({q,vida:[h,player.hp],bandos:V8.territorio.bandos.map(b=>b.e),cavaleiro:!!V8.cavaleiroErrante,terr:Object.keys(s.territorio.c).length,Q:s.territorio.q,er:__er})"
+  },
+  {
+   "n": "confere",
+   "js": "const K=V8.console;K.abre();await w2(300);K.roda('conferir');await w2(400);K.roda('regra');await w2(400);return JSON.stringify({sobra:K.sobra&&K.sobra(),er:__er})"
+  }
+ ]
+}

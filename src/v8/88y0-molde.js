@@ -17,7 +17,7 @@
   /* a potência levanta o escuro: sem ela, pele preta na areia continua preta */
   /* tinta por cima de qualquer material de corpo: guarda o claro e escuro, troca a cor. fora = o que não se tinge (olho, brasa, pele de gente viva) */
   V8.tinge=(L,raiz,fora=/olho|brasa|fogo|chama/)=>{const U=L.uTerra||(L.uTerra={value:new THREE.Vector4(1,1,1,0)}),feito=new Set();raiz.traverse(o=>{if(!o.isMesh&&!o.isSkinnedMesh||fora.test(o.name||''))return;for(const m of Array.isArray(o.material)?o.material:[o.material]){if(!m||!m.isMeshStandardMaterial||feito.has(m)||m.userData.terra)continue;feito.add(m);m.userData.terra=1;const f=m.onBeforeCompile,k=m.customProgramCacheKey?m.customProgramCacheKey():'';
-      m.onBeforeCompile=function(s,r){if(f)f.call(this,s,r);const q='#include <lights_physical_fragment>';if(!s.fragmentShader.includes(q))return;s.uniforms.uTerra=U;s.fragmentShader='uniform vec4 uTerra;\n'+s.fragmentShader.replace(q,'{float lt=dot(diffuseColor.rgb,vec3(.30,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb,uTerra.rgb*pow(max(lt,.004),.72),uTerra.a);}\n'+q);};m.customProgramCacheKey=()=>k+'-terra';m.needsUpdate=true;}});return U;};
+      m.onBeforeCompile=function(s,r){if(f)f.call(this,s,r);const q='#include <lights_physical_fragment>';if(!s.fragmentShader.includes(q))return;s.uniforms.uTerra=U;s.fragmentShader='uniform vec4 uTerra;\n'+s.fragmentShader.replace(q,'{float lt=dot(diffuseColor.rgb,vec3(.30,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb,uTerra.rgb*min(pow(max(lt,.004),.52)*.84,.58),uTerra.a);}\n'+q);};m.customProgramCacheKey=()=>k+'-terra';m.needsUpdate=true;}});return U;};
   /* ================= O MOLDE ================= */
   const M=V8.moldes={};
   V8.molde=(nome,f)=>{const m=M[nome]={nome,L:[],de:damageEnemy};m.casa=f(null);
