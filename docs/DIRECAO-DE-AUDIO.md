@@ -120,7 +120,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 
 ## Armas, criaturas, menus e neve (28/12)
 
-- **Golpes aprovados por Felipe em 28/12**, pelo trecho `golpes-depois`.
+- **Golpes, criaturas, menus e nevasca aprovados por Felipe em 28/12**, pelos trechos `golpes-depois`, `criaturas`, `menus` e `nevasca`.
 - **Golpe:** a arma (lâmina, ferro, pau, pedra) e o peso dela cruzam com quem leva (carne, osso, ferro, madeira). Os doze cruzamentos de espada, maça e bordão tocaram a família certa. Lâmina leve corta fino; quanto mais pesada, mais grave.
 - **Parede:** errar o corpo e bater na parede soa. O jogo não diz de que é a parede; o chão em volta escolhe entre madeira e pedra, então pode errar.
 - **Corpo que cai:** só ganha som quem morre sem um. Testado nos dois casos: quem já tinha não dobrou, e o javali que caía mudo ganhou o seu.
