@@ -44,9 +44,9 @@
       if(!aqui||d>13.5||(p.z<-256.4||p.z>-241.4)&&d>7){this.est='calmo';return;}
       if(this.cd<=0&&!this.solto&&(this.hp<T.hp*.55||L.trancos>=3)){this.muda('arranca',.2);this.som('esfola',{v:.8,rate:.5,ref:10});return;}
       if(Math.abs(a)>.5&&da<2.4){this.gira(this.yaw+a,95,dt);this.muda('espera',.3);return;}
-      if(this.cd<=0&&Math.abs(a)<.5){const s=Math.random();if(da<1.75){this.muda(s<.5?'prensa':'braco',.14);this.aviso();return;}if(da<2.35){this.muda('braco',.14);this.aviso();return;}if(this.solto&&da<3.7&&s<.6){this.muda('chicote',.14);this.aviso();return;}}
+      if(this.cd<=0&&Math.abs(a)<.5){const s=Math.random();if(da<1.75){this.muda(s<.5?'prensa':'braco',.14);this.aviso();return;}if(da<1.85){this.muda('braco',.14);this.aviso();return;}if(this.solto&&da<3.7&&s<.6){this.muda('chicote',.14);this.aviso();return;}}
       /* longe: precisa de chão para correr. Sem ele, recua de frente para quem o provoca */
-      const dx=(p.x-this.x)/d,dz=(p.z-this.z)/d;if(da>2.35){const rx=this.x-A0.X,rz=this.z-A0.Z,b=rx*dx+rz*dz,chaoLivre=-b+Math.sqrt(Math.max(0,b*b-rx*rx-rz*rz+LE*LE));
+      const dx=(p.x-this.x)/d,dz=(p.z-this.z)/d;if(da>1.85){const rx=this.x-A0.X,rz=this.z-A0.Z,b=rx*dx+rz*dz,chaoLivre=-b+Math.sqrt(Math.max(0,b*b-rx*rx-rz*rz+LE*LE));
         if(this.cd<=0&&Math.abs(a)<.35&&(chaoLivre>2.4||d<chaoLivre)){this.muda('toma',.18);this.aviso();return;}
         if(d<chaoLivre+1.0&&this.cd>.2)this.anda_(p.x,p.z,.95,dt);else if(chaoLivre<=3.2)this.anda_(A0.X-dx*1.6,A0.Z-dz*1.6,.85,dt,100,this.yaw+a);else{this.gira(this.yaw+a,110,dt);this.muda('espera',.35);}}
       else{this.gira(this.yaw+a,110,dt);if(da>1.45)this.anda_(p.x,p.z,.8,dt);else this.muda('espera',.35);}}
@@ -55,7 +55,7 @@
       if(t<i||t>f+dt||this.feito.h||!livre(Z))return;if(!this.feito.s){this.feito.s=1;this.som('espadaAr',{v:.7,rate:.5,ref:8});}const y=chao(p.x,p.z),lx=p.x-this.x,lz=p.z-this.z,fr=(lx*Math.sin(this.yaw)+lz*Math.cos(this.yaw))/RG,la=Math.abs(lx*Math.cos(this.yaw)-lz*Math.sin(this.yaw))/RG;let r=null;const bate=(pct,tira,forca,x,z)=>{this.feito.h=1;r=fere(L,this,pct,{tira,forca},x,z);};
       if(c==='prensa'){if(fr>.1&&fr<2.05&&la<.80)bate(31,.65,3.5,lx,lz);}
       else if(c==='braco'){const q=[this.ponto('anteD'),this.ponto('maoD'),this.ponto('pontaD')];for(let s=0;s<2&&!r;s++)for(let k=0;k<=4;k++){const w=q[s].clone().lerp(q[s+1],k/4);if(H(w.x-p.x,w.z-p.z)<.58&&w.y>y&&w.y<y+2.1){bate(20,.32,3,Math.cos(this.yaw)+Math.sin(this.yaw),Math.cos(this.yaw)-Math.sin(this.yaw));break;}}}
-      else{const K=this.gB;for(let k=11;k<=K.n;k++){const w=K.P[k];if(H(w.x-p.x,w.z-p.z)<.55&&w.y<y+1.9){bate(22,.38,3.6,lx,lz);break;}}}
+      else{/* a corrente varre o mesmo arco que extra() desenha; colado nele, ela passa por fora */const g=mix(-2.0,1.25,clamp((t-i+.12)/(f-i+.12),0,1)),d=H(lx,lz);if(Math.abs(g-this.ang())<.32&&d>1.5&&d<4.1)bate(22,.38,3.6,lx,lz);}
       if(r==='aparou')this.muda('dano',.08,.05);}
     leva_(dano){const c=this.clip,caido=c==='tranco'||c==='prensa'&&this.t>1.25,frente=Math.abs(this.ang())<1.0;let f=1.25;if(caido)f=c==='tranco'?1.6:1.3;else if(frente){f=player.atkHeavy?.45:.28;this.som('metal',{v:.8,rate:1.1,ref:7,prio:2});const g=this.yaw;spawnBurst(this.x+Math.sin(g)*.7,chao(this.x,this.z)+1.4,this.z+Math.cos(g)*.7,0xe8dcc0,9);if(!this.viu){this.viu=1;flashPrompt('O ferro da porta segura o golpe.');}V8.saber(T.ficha,2);}
       if(this.sangra(dano,f))return;if(this.est==='calmo'){this.est='luta';this.cd=.4;}if(!frente&&/espera|anda|toma/.test(c))this.muda('dano',.08);}
@@ -69,6 +69,8 @@
       else if(H(e.home.x-476,e.home.z+252)<.6){e.pos.x=e.home.x=476.5;e.pos.z=e.home.z=-239.6;}}if(L.ok)volta_();};
   const volta_=()=>{a.tira();L.fim=0;if(!vivo){a.est='longe';a.C.g.visible=a.fios.m.visible=a.elos.visible=a.naco.visible=false;return;}a.C.g.visible=a.elos.visible=true;a.casa();a.limpa();a.novo=1;a.perto=1;a.disse=a.viu=0;a.est='calmo';if(player.zone===Z){a.poe(0);a.nasce();}else a.posto=1;};
   {const _s=spawnZoneEnemies;spawnZoneEnemies=function(){_s();troca();};}troca();
+  /* fogo na parede da cela dele: sem ele não se lê a luta */
+  torchAt(Z,472.4,-250.5);
   /* a cela dele: a grade que falta */
   {const cx=473.6,cz=-254;for(const o of scene.children)if(o.isMesh&&Math.abs(o.position.z-cz)<.02&&Math.abs(o.position.x-cx)<1.9&&o.position.y>-15&&o.position.y<-12)o.visible=false;const W=wallsByZone[Z],i=W.findIndex(w=>Math.abs((w.minX+w.maxX)/2-cx)<.05&&Math.abs((w.minZ+w.maxZ)/2-cz)<.05);if(i>=0)W.splice(i,1);}
   const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[TX,P]=await Promise.all([texturas(),__pacote('par')]),pc=await V8.gundar.desempacota(bytes(P.preso));await folga();await a.monta(G.materias(TX),pc);a.C.g.scale.setScalar(RG);raiz.traverse(o=>{o.userData.keep=true;});a.casa();a.limpa();a.novo=a.perto=1;a.poe(0);raiz.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;volta_();})().catch(x=>{console.error('preso',x);L.erro=String(x&&x.stack||x);});};
