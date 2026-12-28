@@ -67,7 +67,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | No jogo em 26/12, com classes, níveis e perigo por região ([PROGRESSAO.md](PROGRESSAO.md)); falta ajustar os números em luta |
-| 7 | HUD de 28/12: três barras iguais, minimapa, Lume, cinto e montaria à direita | No jogo em 28/12; falta Felipe ver e medir na luta de chefe |
+| 7 | HUD de 28/12: três barras finas e iguais, minimapa, duas mãos com segunda arma, tocha e cura antes do cinto, montaria e Lume | No jogo em 28/12; falta Felipe ver e medir na luta de chefe |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
