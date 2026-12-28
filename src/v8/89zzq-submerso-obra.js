@@ -19,7 +19,7 @@ if(V8.submerso&&V8.submerso.F){
      /* craca: ponto miúdo em colônia */{vec3 q=abs(n);vec2 w=q.y>.62?p.xz:q.x>q.z?p.zy:p.xy;k=smoothstep(.74,.84,agN(w*24.)*.55+agN(w*1.7+8.)*.5)*quanto;}e=mix(e,vec3(.25,.24,.20),k*.5);return e;}`;
   const mats=[];S.mats=mats;
   /* tipo: pedra, cantaria, madeira ou osso. A cor do vértice leva a fresta (r), o céu que se vê dali (g) e a variação da peça (b) */
-  const materia=S.materia=(tipo,o={})=>{const m=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,side:o.dois?THREE.DoubleSide:THREE.FrontSide}),uv=tipo==='madeira';m.userData.v8a=true;
+  const materia=S.materia=(tipo,o={})=>{const m=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true,side:o.dois?THREE.DoubleSide:THREE.FrontSide}),uv=tipo==='madeira';m.userData.v8a=true;m.defines={...m.defines,AG_FOTO:''};
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,S.uni,{tA:{value:TX[{pedra:'crosta',cantaria:'cantaria',madeira:'madeira',osso:'crosta',coluna:'areia'}[tipo]][0]},tN:{value:TX[{pedra:'crosta',cantaria:'cantaria',madeira:'madeira',osso:'crosta',coluna:'areia'}[tipo]][1]},tB:{value:TX.crosta[0]},tS:{value:TX.areia[0]}});
       s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 sP,sN;varying vec2 sU;').replace('#include <begin_vertex>',`#include <begin_vertex>
        {vec4 q=vec4(position,1.);vec3 k=normal;
@@ -44,7 +44,7 @@ if(V8.submerso&&V8.submerso.F){
        /* luz: o que o céu alcança. Dentro da gruta e da cripta não entra sol nem claridade */
        .replace('#include <aomap_fragment>',`{float ce=vColor.g;reflectedLight.directDiffuse*=smoothstep(.10,.75,ce);reflectedLight.indirectDiffuse*=mix(.10,1.,ce)*mix(.5,1.,vColor.r);reflectedLight.indirectDiffuse+=diffuseColor.rgb*suAmb*mix(.05,1.,ce);}`);};
     m.customProgramCacheKey=()=>'submerso-'+tipo;mats.push(m);return m;};
-  S.uni={suAmb:{value:.0},suOlho:{value:V()},suVe:{value:.4}};
+  S.uni={...S.fotos(),suAmb:{value:.0},suOlho:{value:V()},suVe:{value:.4}};
 
   /* ================= DA GRADE À MALHA ================= */
   const casca=function*(G,mat,pai,o={}){const{nx,ny,nz,st,x0,y0,z0,F}=G,ID=new Int32Array(nx*ny*nz).fill(-1),P=[],Nn=[],C=[],I=[],q=nx,w=nx*ny,CA=[0,1,q,q+1,w,w+1,w+q,w+q+1],AR=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],local=G.quadro?(x,z)=>o.fora(x,z):(x,z)=>[x,z];
@@ -218,7 +218,7 @@ if(V8.submerso&&V8.submerso.F){
   /* ================= CHÃO DE PERTO ================= */
   /* o leito fino, em quadros de 20 m: areia com marca de onda, concha e cascalho nas beiras da rota, escuro no fundo */
   S.quadros=new Map();const TQ=20;let mCh=null;
-  const matChao=()=>{const m=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true});m.userData.v8a=true;m.onBeforeCompile=s=>{Object.assign(s.uniforms,S.uni,{tA:{value:TX.areia[0]},tN:{value:TX.areia[1]},tB:{value:TX.concha[0]},tM:{value:TX.concha[1]}});
+  const matChao=()=>{const m=new THREE.MeshLambertMaterial({color:0xffffff,vertexColors:true});m.userData.v8a=true;m.defines={...m.defines,AG_FOTO:''};m.onBeforeCompile=s=>{Object.assign(s.uniforms,S.uni,{tA:{value:TX.areia[0]},tN:{value:TX.areia[1]},tB:{value:TX.concha[0]},tM:{value:TX.concha[1]}});
       s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 sP,sN;').replace('#include <begin_vertex>','#include <begin_vertex>\nsP=(modelMatrix*vec4(position,1.)).xyz;sN=normal;');
       s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 sP,sN;uniform sampler2D tA,tN,tB,tM;uniform float suAmb;vec3 eN;').replace('#include <color_fragment>',`{vec2 w=sP.xz;float n1=agN(w*.055),n2=agN(w*.33+5.),n3=agN(w*1.7);mat2 R=mat2(.788,.616,-.616,.788);
         float q=smoothstep(.42,.58,n1);vec3 a=mix(texture2D(tA,w*.23).rgb,texture2D(tA,R*w*.17+.3).rgb,q);a=mix(vec3(dot(a,vec3(.33))),a,.6)*vec3(1.95,1.86,1.62);vec2 nx=mix(texture2D(tN,w*.23).xy,texture2D(tN,R*w*.17+.3).xy,q)*2.-1.;

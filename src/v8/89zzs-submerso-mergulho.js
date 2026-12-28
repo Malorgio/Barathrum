@@ -38,9 +38,10 @@ if(V8.submerso&&V8.nado){
   /* ================= SÓ O QUE A ÁGUA DEIXA VER ================= */
   /* debaixo d'água na baía a ilha não se desenha: nem chão grosso, nem mata, nem a folha do mar */
   const guarda=new Set(),esc=[];S.guarda=guarda;const fica=o=>o.isLight||o===P.g||o===S.raiz||o===S.ceu||guarda.has(o)||o.isPoints&&o.renderOrder===6||o.userData.submerso;
-  const _re=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!N.sub||!S.est.fundo)return _re.apply(this,arguments);esc.length=0;for(const o of scene.children)if(o.visible&&!fica(o)&&!S.solto(o)){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}};
+  const _re=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!N.sub||!S.est.sub)return _re.apply(this,arguments);esc.length=0;if(!S.est.fundo){/* nas outras águas a terra fica; só a folha d'água de fora é que não se vê por baixo */for(const o of scene.children)if(o.visible&&o.parent!==P.g&&(o===V8.mar||o===V8.lagoSul||o===V8.canalAgua||o.isMesh&&o.material&&(o.material.isShaderMaterial||o.material.side===THREE.BackSide)&&!o.userData.keep&&!o.userData.tag&&largo(o))){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}}for(const o of scene.children)if(o.visible&&!fica(o)&&!S.solto(o)){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}};
   /* peça pequena e perto de quem mergulha fica (o que ele largou, o que boia ali) */
-  S.solto=o=>{if(o.userData.tag||o.userData.keep)return false;const p=o.position;return(p.x||p.z)&&hyp(p.x-player.pos.x,p.z-player.pos.z)<40;};
+  const largo=o=>{if(!o.isMesh||!o.geometry)return false;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const b=o.geometry.boundingSphere;return!!b&&b.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>8;};
+  S.solto=o=>{if(o.userData.tag||o.userData.keep||largo(o))return false;const p=o.position;return(p.x||p.z)&&hyp(p.x-player.pos.x,p.z-player.pos.z)<40;};
 
   /* ================= BAÚS ================= */
   const A=V8.achados,E={aberto:new Set()},BA=S.baus=[
@@ -69,7 +70,7 @@ if(V8.submerso&&V8.nado){
   {const _s=V8.saveExtra;V8.saveExtra=()=>({..._s(),submerso:{aberto:[...E.aberto]}});const _a=V8.applyExtra;V8.applyExtra=v=>{_a(v);const e=v&&v.submerso;E.aberto.clear();if(e&&Array.isArray(e.aberto))for(const k of e.aberto)if(typeof k==='string')E.aberto.add(k);BA.forEach(poeTampa);};}
 
   /* a linha d'água das bolsas de ar */
-  const poeBolsas=()=>{const m=new THREE.ShaderMaterial({uniforms:{...cu,uCam:{value:0}},side:THREE.DoubleSide,fog:false,toneMapped:false,vertexShader:'varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}',fragmentShader:S.GLU+`varying vec3 vP;void main(){vec3 v=normalize(vP-cameraPosition);float t=uAg.w,a=agN(vP.xz*2.1+t*.35)+agN(vP.xz*5.3-t*.5)*.4;vec3 k;if(v.y>0.){k=agCor(vec3(v.x,-abs(v.y),v.z),vP.y)*(1.1+.9*smoothstep(.75,1.15,a))+uAr.xyz*.05;}else{float f=pow(1.-abs(v.y),3.);k=mix(uAf.xyz*(.5+.35*a),uAr.xyz*.10,f);}gl_FragColor=vec4(k,1.);}`});
+  const poeBolsas=()=>{const m=new THREE.ShaderMaterial({defines:{AG_FOTO:''},uniforms:{...cu,uCam:{value:0}},side:THREE.DoubleSide,fog:false,toneMapped:false,vertexShader:'varying vec3 vP;void main(){vP=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}',fragmentShader:S.GLU+`varying vec3 vP;void main(){vec3 v=normalize(vP-cameraPosition);float t=uAg.w,a=agN(vP.xz*2.1+t*.35)+agN(vP.xz*5.3-t*.5)*.4;vec3 k;if(v.y>0.){k=agCor(vec3(v.x,-abs(v.y),v.z),vP.y)*(1.1+.9*smoothstep(.75,1.15,a))+uAr.xyz*.05;}else{float f=pow(1.-abs(v.y),3.);k=mix(uAf.xyz*(.5+.35*a),uAr.xyz*.10,f);}gl_FragColor=vec4(k,1.);}`});
     for(const q of S.bolsas){let g,a=q.a,b=q.b,gi=0;if(q.nome==='gruta')g=new THREE.CircleGeometry(4.4,24);else if(q.nome==='torre'){g=new THREE.PlaneGeometry(4.9,4.9);[a,b]=S.doClaustro(13.8,-10.6);gi=-L.claustro.g;}else{g=new THREE.PlaneGeometry(5.9,5.6);const p=S.daNau3(-9.3,4.6,0);a=p.x;b=p.z;gi=-L.nau.g;}g.rotateX(-PI/2);const o=new THREE.Mesh(g,m);o.position.set(a,q.y,b);o.rotation.y=gi;S.poe(o,S.raiz,false);}};
 
   /* ================= LUGARES ================= */
