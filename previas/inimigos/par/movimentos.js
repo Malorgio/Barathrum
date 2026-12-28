@@ -1,9 +1,9 @@
 /* Movimentos do Conta-Olhos (MC) e do Que Puxa (MP). Metros, segundos, graus. f(t) devolve a pose inteira; pés e mãos são pontos no espaço do corpo.
    Conta-Olhos: lento e preciso; só a pinça é rápida. O Que Puxa: tudo é peso; ele nunca encara, sempre dá as costas a quem puxa. */
-const {sin,cos,min,max,PI}=Math,clamp=(x,a,b)=>max(a,min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},frac=x=>x-Math.floor(x);
+const {sin,cos,min,max,PI}=Math;export const clamp=(x,a,b)=>max(a,min(b,x)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},frac=x=>x-Math.floor(x);
 export const li=(a,b,k)=>{const o={};for(const n in a){const u=a[n],v=b[n]??u;o[n]=Array.isArray(u)?u.map((x,i)=>mix(x,v[i]??x,k)):mix(u,v,k);}return o;};
 const JE={s:k=>k*k*(3-2*k),q:k=>k*k*k,b:k=>1-(1-k)**3,l:k=>k};
-const chave=K=>t=>{let i=0;while(i<K.length-1&&t>=K[i+1][0])i++;if(i===K.length-1)return K[i][1];const[a,A]=K[i],[b,B,j]=K[i+1];return li(A,B,JE[j||'s'](clamp((t-a)/(b-a),0,1)));};
+export const chave=K=>t=>{let i=0;while(i<K.length-1&&t>=K[i+1][0])i++;if(i===K.length-1)return K[i][1];const[a,A]=K[i],[b,B,j]=K[i+1];return li(A,B,JE[j||'s'](clamp((t-a)/(b-a),0,1)));};
 /* ================= CONTA-OLHOS ================= olha = quanto os olhos secos viram para quem olha; treme = as varas chocalham */
 const C0={r:[0,-.13,0],b:[5,0,0],l:[7,0,0],p:[12,0,0],n:[20,0,0],c:[-6,0,0],maoE:[.46,.84,.30],maoD:[-.46,.84,.30],gE:[-8,0,5],gD:[-8,0,-5],dE:[16,22,8],dD:[16,22,8],kE:.40,kD:.40,uE:[.55,.75,-.25],uD:[-.55,.75,-.25],peE:[.17,0,.05,0,8],peD:[-.17,0,-.10,0,-8],vv:[0,0,0,0,0],ab:[0,2,.3],olha:0,treme:0};
 const c=o=>({...C0,...o}),vivoC=(p,t,k=1)=>({...p,r:[p.r[0]+.018*k*sin(t*.7),p.r[1]+.010*k*sin(t*1.3),p.r[2]+.012*k*sin(t*.5+1)],p:[p.p[0]+1.1*k*sin(t*1.3),p.p[1]+1.2*k*sin(t*.6),p.p[2]],n:[p.n[0]+1.6*k*sin(t*.9+.6),p.n[1]+2.4*k*sin(t*.41),p.n[2]+2.2*k*sin(t*.33)],c:[p.c[0]+1.2*k*sin(t*7.3)*ss(.2,.9,sin(t*.8)),p.c[1]+3*k*sin(t*.37),p.c[2]+3.5*k*sin(t*.29)]});
