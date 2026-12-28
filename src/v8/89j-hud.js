@@ -162,14 +162,11 @@
   /* a tocha acesa: só o contorno, e ele encurta com o que resta */
   #hx .c2 .sl.aceso{box-shadow:var(--qs)}#hx .arde{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .4s;z-index:2;pointer-events:none}#hx .arde path{fill:none;stroke:#e2ac5c;stroke-width:max(2px,calc(var(--u)*.26));vector-effect:non-scaling-stroke;stroke-dasharray:100 100;filter:drop-shadow(0 0 3px rgba(226,150,60,.55))}#hx .arde.on{opacity:1}#hx .arde.fim path{stroke:#cf5a34}
   #hx .vit .est{top:calc((var(--h) + var(--v))*3 + var(--u)*.4)!important}
-  /* Lume (28/12, à noite): uma casa igual às outras, acima da montaria, com o saco de moedas. O botão redondo na lateral recolhe e mostra */
-  #hx .alm{display:block;top:auto;right:3vw;bottom:calc(var(--u)*11.2);width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;background:var(--qf);box-shadow:var(--qs);transition:opacity .8s,background .25s}
+  /* Lume (28/12): casa igual às outras, à direita da montaria, com o mesmo vão que há entre a montaria e o cinto (1,4 u). Sempre à vista */
+  #hx .mt{right:calc(3vw + var(--u)*6.4)}#hx .c4{right:calc(3vw + var(--u)*12.8)}#hx .c2{right:calc(3vw + var(--u)*35.5)}
+  #hx .alm{display:block;top:auto;right:3vw;bottom:calc(var(--u)*5.4);width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;background:var(--qf);box-shadow:var(--qs);transition:opacity .8s}
   #hx .alm img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;filter:brightness(1.25);transition:opacity .25s}
   #hx .alm b.n{position:absolute;right:7%;bottom:6%;font:600 calc(var(--u)*1.25)/1 "Avenir Next",Alegreya Sans,sans-serif;letter-spacing:0;color:#f3e6c4;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 7px #000}
-  #hx .alm button{all:unset;pointer-events:auto;cursor:pointer;position:absolute;left:0;top:50%;width:calc(var(--u)*2.1);height:calc(var(--u)*2.1);transform:translate(-50%,-50%);border-radius:50%;background:#14110e;box-shadow:0 0 0 1px rgba(226,212,178,.62),0 0 0 2px rgba(0,0,0,.55)}
-  #hx .alm button:hover{box-shadow:0 0 0 1px #ecd9ac,0 0 0 2px rgba(0,0,0,.55),0 0 calc(var(--u)*.9) rgba(214,140,60,.5)}#hx .alm button svg{position:absolute;left:22%;top:22%;margin:0;width:56%;height:56%;fill:none;stroke:#e0d2ae;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-  #hx .alm button kbd{position:absolute;right:calc(100% + var(--u)*.45);top:50%;transform:translateY(-50%);font:var(--kt);color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
-  #hx .alm.rl{background:none;box-shadow:none}#hx .alm.rl :is(img,b.n){opacity:0}#hx .alm.rl button{left:auto;right:0;transform:translateY(-50%)}
   body.v8con #hx :is(.mt,.sl,.alm,.vit .oc){background:#000}
   /* ---- desenho das barras escolhido por Felipe em 28/12: casa comprida, no mesmo quadro do cinto ---- */
   #hx .vit .oc svg{fill:#d6c9a8!important;filter:drop-shadow(0 1px 1px #000)}#hx .vit .ca i::after{display:none}
@@ -207,13 +204,10 @@
   hx.innerHTML='<div class="vit rec dA">'+['o1','o2','o3'].map(oct).join('')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'<div class="est"></div></div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="mao" aria-label="Mão esquerda"><div class="sl e"></div><div class="sl s2 e2"></div><kbd></kbd></div><div class="mao" aria-label="Mão direita"><div class="sl d"></div><div class="sl s2 d2"></div><kbd></kbd></div><div class="mao" aria-label="Munição"><div class="sl mu"></div></div></div><div class="c2"><div class="cx" aria-label="Luz"><div class="sl c"></div><svg class="arde" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M50 1H99V99H1V1H50"/></svg><kbd></kbd></div><div class="cx" aria-label="Cura"><div class="sl b"></div><kbd></kbd></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div><div class="mt" aria-label="Montaria"></div>'+
-    '<div class="alm" aria-label="Lume"><img src="@DADOS@hud/saco.png" alt="" draggable="false"><b class="n"><span>0</span></b><button></button><small>Lume</small></div>';
+    '<div class="alm" aria-label="Lume"><img src="@DADOS@hud/saco.png" alt="" draggable="false"><b class="n"><span>0</span></b><small>Lume</small></div>';
   document.body.appendChild(hx);
   const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
   const SL={mu:$('.sl.mu'),ar:$('.arde'),arp:$('.arde path'),c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b'),e2:$('.e2'),d2:$('.d2')},KB=[...hx.querySelectorAll('.cruz kbd,.c2 kbd')],KI=['escudo','arma','tocha','curar'];
-  /* recolher o Lume: fica guardado nas configurações */
-  const bL=$('.alm button');let lmA='';const lumeCasa=()=>{const r=settings.lumeHud==='nada',k=(V8.tecla?V8.tecla('lumeRec'):'')||'',v=r+k;if(v===lmA)return;lmA=v;B.al.classList.toggle('rl',r);bL.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(r?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'"/></svg><kbd>'+k+'</kbd>';bL.setAttribute('aria-label',r?'Mostrar o Lume':'Recolher o Lume');};
-  const lumeTroca=()=>{settings.lumeHud=settings.lumeHud==='nada'?'normal':'nada';persistSettings();lumeCasa();};bL.onclick=e=>{e.stopPropagation();lumeTroca();bL.blur();};bL.onmousedown=bL.onpointerdown=e=>e.stopPropagation();
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
   const hp=barra(B.hp),st=barra(B.st),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
   const larg=(o,w)=>{w=Math.round(w);if(o.w!==w){o.el.style.width=w+'px';o.w=w;}};
@@ -263,9 +257,9 @@
       el.className=(c&&c.k?n>0?'':'fim':'nada')+(on?' on':'');el.innerHTML=(c&&c.k&&V8.img?V8.img(c.k)+'<em>'+n+'</em>':'')+'<kbd>'+(i+1)+'</kbd>';});
     /* montaria: apagada sem cavalo, metros quando ele está longe, acesa na sela */
     const M=V8.montaria,tem=M&&M.ok&&M.tipo&&!M.morto,dm=tem&&!M.montado?Math.round(Math.hypot(M.x-p.pos.x,M.z-p.pos.z)/5)*5:0,mv=(tem?1:0)+'|'+(tem&&M.montado?1:0)+'|'+(dm>10?dm:0);if(mv!==mtV){mtV=mv;B.mt.className='mt rec'+(tem?M.montado?' on':'':' nada')+(maoF?' fora':'');B.mt.innerHTML='<i></i>'+(dm>10?'<em>'+(dm>995?'longe':dm+' m')+'</em>':'')+'<kbd>O</kbd>';}
-    /* almas */lumeCasa();
+    /* almas */
     if(p.souls!==almas){if(almas>=0&&p.souls>almas){B.al.classList.remove('ganha');void B.al.offsetWidth;B.al.classList.add('ganha');}almas=p.souls;B.alb.textContent=(p.souls|0).toLocaleString('pt-BR');}
     }
   let t0=performance.now();const loop=()=>{const n=performance.now();try{tick(Math.min(.1,(n-t0)/1000));}catch(e){if(!V8.hxErr){V8.hxErr=e;console.error('hud',e);}}t0=n;requestAnimationFrame(loop);};requestAnimationFrame(loop);
-  V8.hud={tick,lume:lumeTroca,los:(k,c)=>EST[k]?los(...EST[k],c):''};
+  V8.hud={tick,los:(k,c)=>EST[k]?los(...EST[k],c):''};
 }
