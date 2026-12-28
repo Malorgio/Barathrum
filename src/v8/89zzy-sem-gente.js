@@ -11,7 +11,9 @@ semGente:{
     if(v.g.parent)v.g.parent.remove(v.g);Object.defineProperty(v.g,'visible',{get:()=>false,set(){},configurable:true});fora.tirados++;};
   /* o posto de trabalho do meio-dia, lido antes de esvaziar */
   const posto=id=>{const p=G[id],v=E[id];let s=null;for(const q of p.z||[])if(typeof q[1]==='number'&&typeof q[2]==='number'&&q[0]<=11)s=q;const q=s?[s[1],s[2],s[4]||0]:v&&v.home?[v.home.x,v.home.z,0]:null;if(q&&V8.muda)[q[0],q[1]]=V8.muda(q[0],q[1]);/* o elenco de Aldermere guarda o endereço da cidade antiga */return q;};
-  const L=[];for(const id in G){const s=G[id].s;if(typeof s==='string'&&s.startsWith('loja:')&&s!=='loja:nevoa'&&LO[s.slice(5)]&&E[id]&&(E[id].zone||'vila')==='vila'){const p=posto(id);if(p&&isFinite(p[0]+p[1]))L.push([s.slice(5),...p]);}}
+  /* posto que cai em cima de uma porta fechada: a caixa vai para outro canto da mesma varanda, e "Entrar" não cobre "Ver a banca" */
+  const CANTO={leocadia:()=>{const q=((V8.salmoura||{}).casasDentro||[]).find(q=>q.s.id==='credora');return q&&[...q.mundo(1.5,4.3),q.s.ry];}};
+  const L=[];for(const id in G){const s=G[id].s;if(typeof s==='string'&&s.startsWith('loja:')&&s!=='loja:nevoa'&&LO[s.slice(5)]&&E[id]&&(E[id].zone||'vila')==='vila'){const p=CANTO[id]&&CANTO[id]()||posto(id);if(p&&isFinite(p[0]+p[1]))L.push([s.slice(5),...p]);}}
   for(const v of villagers.splice(0))some(v);for(const v of residents.splice(0))some(v);for(const id in E)if(E[id].g.parent)some(E[id]);
   /* quem nascer depois (o comerciante da névoa) também não entra; os condenados da estrada são estátua, tiram o próprio corpo */
   villagers.push=function(...a){for(const v of a)if(v.name!=='Condenado')some(v);return 0;};
