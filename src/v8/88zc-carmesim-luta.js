@@ -2,7 +2,8 @@
    Ficha em docs/CRIATURAS.md. Corpo, movimento e fogo saem da prévia (88za); o lugar, de 16zd e 88zb.
    Um só, e não volta. Ninguém o encontra parado: quem fica na torre queimada ouve primeiro o que se cala. Quarenta segundos do sinal ao corpo.
    A bolsa sob a garganta incha antes do fogo. Cheia e furada, o óleo queima nele. De longe, flecha; de perto, corta-se a garganta quando o bote desce ao chão: a bolsa cortada não aguenta encher. */
-if(V8.torreQ&&V8.carmesim){
+/* DESLIGADO em 28/12/2026 por ordem de Felipe: nenhum dragão nesta etapa. Só volta com ?dragoes no endereço. */
+if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
   const G=V8.carmesim,P0=V8.torreQ,{V,mix,clamp,ss}=V8.gundar,{MOV,CV,poseK,li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA,NOME='Carmesim';
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z);
   const HP=1500,CORTE=110,LIM=25;/* CORTE: quanto a garganta aguenta; LIM: até onde ele anda, do meio do terreiro */

@@ -34,9 +34,10 @@
     float I=abs(dy)<.01?exp(-ya):(exp(-ya)-exp(-yb))/dy;
     float tau=uNa.x*d*I*(.45+n*1.1);
     float low=exp(-max(0.,wp.y-uNl.x-(n-.5)*.8)*uNl.y),px=min(d*.16,1.);
-    tau+=max(0.,(nvB(uB0,wp)+nvB(uB1,wp)+nvB(uB2,wp)+nvB(uB3,wp)+nvB(uB4,wp)+nvB(uB5,wp))*(.35+1.3*n))*low*px;
+    /* os seis bolsões uma vez só: a soma serve à névoa que entra e à que se abre */float bs=nvB(uB0,wp)+nvB(uB1,wp)+nvB(uB2,wp)+nvB(uB3,wp)+nvB(uB4,wp)+nvB(uB5,wp);
+    tau+=max(0.,bs*(.35+1.3*n))*low*px;
     if(uNb.w>0.){float r=length(wp.xz-vec2(0.,-2.));tau+=uNb.w*smoothstep(uNc.x,uNc.x+26.,r+n*7.)*exp(-max(0.,wp.y-uNl.x-2.)*.16);}
-    float op=min(nvB(uB0,wp)+nvB(uB1,wp)+nvB(uB2,wp)+nvB(uB3,wp)+nvB(uB4,wp)+nvB(uB5,wp),0.);
+    float op=min(bs,0.);
     tau*=exp(op*1.6);
     float f1=1.-exp(-tau),s=max(dot(vFogR/max(d,.001),uNc.yzw),0.);
     vec3 c=mix(fogColor,uNb.xyz,f1/(f1+f0*.9+.001));c+=uNs.xyz*(s*s*.22*uNg.w*2.+pow(s,5.)*.45+pow(s,24.)*.4)*(f0*.5+f1*.5);

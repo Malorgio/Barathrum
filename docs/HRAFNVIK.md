@@ -309,6 +309,11 @@ Medido no M1, 1440 × 900 a 0,67, em pares, com o Mac na bateria e outras conver
 
 O peso do cais está na cidade por fora: cerca de 25 dos 43 ms.
 
+### Paredões refeitos (28/12/2026)
+Pedido de Felipe de 27/12: estavam monótonos e com "texturas magnéticas". Aprovados por ele em 28/12, em fotos de antes e depois.
+A rocha é uma função só (`V8.paredaoGL`), igual na cidade e na ilha em volta, para a pedra continuar quando uma fura a outra. A cidade lê o ruído de uma tabela de 4 KB; o chão da ilha faz a conta, porque não tem lugar para mais uma textura.
+De longe, a cidade usa a mesma névoa do terreno (`V8.arLonge`, em `88v`). Medidas e o que sobrou: [VISTA-DE-LONGE.md](VISTA-DE-LONGE.md).
+
 ### Portas que abrem e fecham (23/12/2026)
 - As 15 folhas giram na dobradiça, na mesma peça já assada: `S.folha` na obra (`ferramentas/hrafnvik-obra.js`), regras em `88v2-hrafnvik-gente.js`.
 - De dia, abertas. Fecham uma a uma às 20h e abrem às 5h24; na Boca fecham depois do aviso. Nenhuma tranca.

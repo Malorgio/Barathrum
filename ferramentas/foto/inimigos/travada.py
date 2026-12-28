@@ -1,0 +1,10 @@
+# maior parada da tela quando cada espécie ganha corpo pela primeira vez, e pela segunda em outra terra. uso: python3 travada.py > roteiro.json
+import json,sys,subprocess,os
+D=os.path.dirname(os.path.abspath(__file__))
+ini=json.loads(subprocess.check_output([sys.executable,D+'/variacoes.py']))['passos'][0]['js'].rsplit('1',1)[0]
+ini+="""window.poe=async(E,B,n)=>{const T=V8.territorio,x=__c.x+n*7,z=__c.z+150,v=[];let on=1,a=performance.now(),t0=a;const q=()=>{const k=performance.now();v.push([Math.round(k-a),Math.round(k-t0)]);a=k;on&&requestAnimationFrame(q);};requestAnimationFrame(q);const L0=Object.fromEntries(Object.entries(V8.moldes).map(([k,m])=>[k,m.L.length]));
+ const ok=T.nasce({i:9000+n,j:9000,D:150,d:{e:E,b:B,hora:'q',x,z,yaw:0,rua:2.5,jeito:'espreita',quantos:2,troca:0}});await w2(3600);on=0;const b=T.bandos.find(b=>b.i===9000+n);const c=b?b.corpos().filter(q=>q&&q.e).length:0;v.sort((p,q)=>q[0]-p[0]);return E+'/'+B+(ok?'':' NAO')+' corpos '+c+' paradas '+JSON.stringify(v.slice(0,3));};
+const m=await(async()=>{const T=V8.territorio;for(let i=-20;i<20;i++)for(let j=-20;j<20;j++){const x=i*240,z=j*240;if(T.terra(x,z)==='capim'&&groundH(x,z)>V8.ilha.MAR+4&&!terrainAt('vila',x,z).water&&V8.ilha.costa(x,z)>500&&!V8.proibido(x,z,200))return{x,z};}})();window.__c=m;setDayHour(14);await vaiA(m.x,m.z);V8.territorio.recolheTudo();V8.territorio.perto=0;const _d=V8.territorio.dono;for(let i=-60;i<60;i++)for(let j=-60;j<60;j++)V8.territorio.cel(i,j).vz=1e9;camYaw=player.yaw=0;await w2(5000);return JSON.stringify(m)"""
+L=['vazio','esqueleto','matilha','urso','desertor','javali','fogo','ogro','afogado','condenado']  # mercenário e assassino precisam de estrada de verdade
+js="const r=[];let n=0;for(const B of ['brejo','areia']){for(const E of %s){r.push(await poe(E,B,n++));V8.territorio.recolheTudo();await w2(150);}}return r.join(' ; ')+' '+__er"
+json.dump({'antes':1200,'passos':[{'n':'ini','js':ini},{'n':'travada','js':js%json.dumps(L[:5])},{'n':'travada2','js':js%json.dumps(L[5:])}]},sys.stdout)

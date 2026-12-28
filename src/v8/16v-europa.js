@@ -9,12 +9,14 @@
   V8.europaChao=null;
   const NOS=[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste].filter(Boolean),via=E.via=(x,z)=>{let d=I.trilha(x,z)[0];for(const n of NOS)d=min(d,n.em(x,z)[0]);return d;};
   /* peso do lugar em cada ponto da grade: 1 dentro, 0 na beira e na estrada */
-  const peso=P=>{if(P.W)return P.W;const N=P.N,W=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=-P.Q+i*P.ST,z=-P.Q+j*P.ST;W[j*N+i]=ss(P.Q-.5,P.Q-9,max(abs(x),abs(z)))*ss(4.5,10,via(P.x+x,P.z+z));}return P.W=W;};
+  const peso=P=>{if(P.W)return P.W;const N=P.N,W=new Float32Array(N*N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=-P.Q+i*P.ST,z=-P.Q+j*P.ST;W[j*N+i]=(P.id==='anel'?ss(P.Q-2,P.Q-13,Math.hypot(x,z)):ss(P.Q-.5,P.Q-9,max(abs(x),abs(z))))*ss(4.5,10,via(P.x+x,P.z+z));}return P.W=W;};
   const le=(D,P,x,z)=>{const a=(x+P.Q)/P.ST,b=(z+P.Q)/P.ST,N=P.N,i=min(N-2,max(0,a|0)),j=min(N-2,max(0,b|0)),f=a-i,g=b-j,k=j*N+i;return mix(mix(D[k],D[k+1],f),mix(D[k+N],D[k+N+1],f),g);};
   const em=E.em=(X,Z)=>{for(const P of E.L)if(abs(X-P.x)<P.Q&&abs(Z-P.z)<P.Q)return P;return null;};
   E.alt=(P,x,z)=>le(P.H,P,x,z)/50;E.peso=(P,x,z)=>le(peso(P),P,x,z);
   /* entra depois do último relevo da ilha (89x): 89xb chama */
-  E.liga=()=>{const g0=E.g0=groundH;groundH=(X,Z)=>{const h=g0(X,Z),P=em(X,Z);if(!P)return h;const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);return w>0?mix(h,le(P.H,P,x,z)/50,w):h;};};
+  /* o Anel fica numa encosta: o quadrado gravado cortava o morro como caixa, com barranco reto de 30 m (Felipe, 27/12, foto 04). Uma saia redonda leva o morro até o fosso, e a estrada não se mexe */
+  const saia=(h,X,Z)=>{const P=E.de.anel;if(!P)return h;const x=X-P.x,z=Z-P.z,r=Math.hypot(x,z);if(r>=172)return h;const k=(1-ss(P.Q-14,150+20*Math.sin(Math.atan2(z,x)*3+1.3)+2*Math.sin(X*.11+Z*.07),r))*ss(5,42,via(X,Z));return k>0?mix(h,P.y0??=le(P.H,P,0,P.Q-3)/50,k):h;};
+  E.liga=()=>{const g0=E.g0=groundH;groundH=(X,Z)=>{const h=saia(g0(X,Z),X,Z),P=em(X,Z);if(!P)return h;const x=X-P.x,z=Z-P.z,w=le(peso(P),P,x,z);return w>0?mix(h,le(P.H,P,x,z)/50,w):h;};};
   const zc=(P,x,z)=>{const i=min(P.N-1,max(0,Math.round((x+P.Q)/P.ST))),j=min(P.N-1,max(0,Math.round((z+P.Q)/P.ST)));return P.Z[j*P.N+i];},cam=(P,x,z)=>(zc(P,x,z)>>4)/15,cap=(P,x,z)=>(zc(P,x,z)&15)/15;
   {const l=I.livre,b=I.bosque,p=I.pele,sc=V8.semCapim,perto=(P,X,Z,r)=>Math.hypot(X-P.x,Z-P.z)<r;
    I.livre=(X,Z)=>{const P=em(X,Z);return!(P&&perto(P,X,Z,P.Q-6))&&l(X,Z);};

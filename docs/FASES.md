@@ -42,7 +42,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, no jogo desde 22/12 | seis casas de pátio abertas em 26/12, com o sim de Felipe; falta mais vida na rua à noite |
 | Derradeira | 4 no jogo desde 25/12: estalagem por dentro, padre e noite de portão fechado; catedral que lembra Notre Dame em teste (`itens/ambiente`) | ver a catedral no jogo e medir FPS no pátio; móveis próprios |
 | Salmoura | no jogo, com maré; portas fechadas com carregamento (27/12); imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | portas fechadas com carregamento (27/12); 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
+| Hrafnvik | portas fechadas com carregamento (27/12); paredões e arredores refeitos (28/12, [medidas e sobras](VISTA-DE-LONGE.md)); 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | aliviar o peso: 38 a 49 ms por quadro, 2 a 6 a mais que antes dos paredões; prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); a vinha de Aurelia no jogo desde 25/12; Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; gente na vinha; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Europa esquecida | primeira leva, dez lugares, no jogo desde 25/12 ([EUROPA-ESQUECIDA.md](EUROPA-ESQUECIDA.md#no-jogo)) | gente e as recompensas que dependem dela; ouvir o som; prévia dos outros 33 |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
@@ -323,16 +323,18 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 
 ## 16b. Criaturas e inimigos ([CRIATURAS.md](CRIATURAS.md))
 
-Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
+Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
 | 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
-| 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
-| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
+| 3 | Carmesim, o primeiro dragão | Pronto e **desligado em 28/12 por ordem de Felipe** (dragões fora desta etapa); `?dragoes` liga |
+| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?dragoes&negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
+| 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12; falta medir a pé as paradas isoladas |
+| 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
 
