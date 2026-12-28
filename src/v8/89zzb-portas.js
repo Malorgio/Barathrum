@@ -36,7 +36,7 @@
   const FM=V8.oficina.madF.clone();FM.vertexColors=false;/* caixa sem cor de vértice sai preta */FM.color.multiplyScalar(.62);FM.emissiveMap=FM.map;FM.emissive=new THREE.Color(0);/* os lampiões de dentro só clareiam o material da obra: sem isto a folha é um buraco preto para quem está na sala */const FE=V8.oficina.ferF.clone();FE.vertexColors=false;const CX=new THREE.BoxGeometry(1,1,1),mt=new THREE.Matrix4();
   /* folhas de tábua em pé, travessas e ferragem, a base em y=0; tudo em três desenhos por porta. mais: caixas a mais [x,y,z,w,h,d] */
   const fol=(w,h,n=2,mais=[])=>{const g=new THREE.Group(),l=w/n,A=[...mais],B=[],poeL=(L,m)=>{const o=new THREE.InstancedMesh(CX,m,L.length);L.forEach((c,i)=>o.setMatrixAt(i,mt.makeScale(c[3],c[4],c[5]).setPosition(c[0],c[1],c[2])));g.add(o);};
-    for(let k=0;k<n;k++){const x0=-w/2+k*l,t=Math.max(3,Math.round(l/.26));for(let i=0;i<t;i++)A.push([x0+(i+.5)*l/t,h/2,((i*5+k)%3)*.006,l/t-.012,h-(i*7%3)*.012,.07]);
+    A.push([0,h/2,-.03,w,h-.02,.03]);/* forro: entre as tábuas não passa luz */for(let k=0;k<n;k++){const x0=-w/2+k*l,t=Math.max(3,Math.round(l/.26));for(let i=0;i<t;i++)A.push([x0+(i+.5)*l/t,h/2,((i*5+k)%3)*.006,l/t-.012,h-(i*7%3)*.012,.07]);
       for(const y of[.16,.5,.84]){A.push([x0+l/2,y*h,.06,l-.06,.15,.05]);if(y!==.5)B.push([x0+l*(n>1&&k?.62:.38),y*h,.095,l*.72,.05,.02]);}}
     poeL(A,FM);poeL(B,FE);const r=new THREE.Mesh(new THREE.TorusGeometry(.085,.016,6,14),FE);r.position.set(n>1?.13:w*.36,Math.min(1.1,h*.45),.1);g.add(r);g.traverse(o=>{if(o.isMesh)o.castShadow=o.receiveShadow=true;o.userData.keep=true;});return g;};
   const folhas=[];P.folhas=folhas;
