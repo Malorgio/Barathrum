@@ -387,6 +387,36 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 | couro | [Leather.wav](https://freesound.org/s/127555/) | romulofs |
 | tabuaRange | [Creak_floorboard 01.wav](https://freesound.org/s/164494/) | Adam_N |
 
+### Armas, criaturas, menus e vento (28/12, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
+
+| Som | Gravação | Autoria |
+|---|---|---|
+| quedaCorpo | [Body fall_04.wav](https://freesound.org/s/346692/), [Body fall_03.wav](https://freesound.org/s/346693/), [Body fall_02.wav](https://freesound.org/s/346694/), [Body fall_01.wav](https://freesound.org/s/346695/), [BodyFall.wav](https://freesound.org/s/187136/) | Adam_N, 000600 |
+| corteCarne | [slashkut.wav](https://freesound.org/s/35213/) | Abyssmal |
+| quebraOsso | [Small Bones Breaking.wav](https://freesound.org/s/234235/), [Bones Crack.wav](https://freesound.org/s/257926/), [BreakingNeck.wav](https://freesound.org/s/144159/) | ProductionNow, Kane53126, cinevid |
+| armaMadeira | [Clatter wood_04.wav](https://freesound.org/s/349263/), [Clatter wood_02.wav](https://freesound.org/s/349265/), [Clatter wood_08.wav](https://freesound.org/s/349267/), [Wood impact 1.wav](https://freesound.org/s/164587/), [Chopping Kindling.wav](https://freesound.org/s/320733/) | Adam_N, PapercutterJohn |
+| galhoParte | [Crack_of_branch_2.wav](https://freesound.org/s/144945/), [destruction of tree branch.wav](https://freesound.org/s/378292/) | Adam_N, 13GPanska_Langerova_Lucie |
+| armaPedra | [Tiny Hammer on Stone.wav](https://freesound.org/s/389692/) | meggiepie |
+| pedra | [Stone dropping to ground_northern87](https://freesound.org/s/369981/) | northern87 |
+| armaMetal | [Sword_Clash (12).wav](https://freesound.org/s/326782/), [Sword_Clash (46).wav](https://freesound.org/s/326795/), [Sword_Clash (50).wav](https://freesound.org/s/326800/), [Sword_Clash (22).wav](https://freesound.org/s/326838/), [Sword_Clash (40).wav](https://freesound.org/s/326848/), [Clink1.wav](https://freesound.org/s/96134/) | JohnBuhr, BMacZero |
+| armaMetalGrave | [Thud2.wav](https://freesound.org/s/96137/), [Thud3.wav](https://freesound.org/s/96138/) | BMacZero |
+| sacaLamina | [Machette drawn from a sheath](https://freesound.org/s/245204/), [Drawing a sword](https://freesound.org/s/394338/) | Mafon2, Denys |
+| golpeAr | [Woosh (stick swung in the air)](https://freesound.org/s/352719/), [Whoosh #1](https://freesound.org/s/427823/), [Short Swooshes.wav](https://freesound.org/s/181263/) | Dalesome, Kinoton, CapsLok |
+| golpeArPeso | [Metal pipe Swing-1.wav](https://freesound.org/s/421094/) | Deathscyp |
+| folegoPorco | [Pig - Breathing and chewing 1 - 96kHz.wav](https://freesound.org/s/233111/), [Pig - Breath 2 - 96kHz.wav](https://freesound.org/s/233114/), [Pig - Breath 1 - 96kHz.wav](https://freesound.org/s/233115/), [Pig - Breath 4 - 96kHz.wav](https://freesound.org/s/233116/), [Pig - Breath 3 - 96kHz.wav](https://freesound.org/s/233117/), [Pig - Breath 6 - 96kHz.wav](https://freesound.org/s/233118/), [Pig - Breath 5 - 96kHz.wav](https://freesound.org/s/233119/) | JarredGibb |
+| bufoPorco | [Pig - Snort 1 - 96kHz.wav](https://freesound.org/s/233147/), [Pig - Snort 10 - 96kHz.wav](https://freesound.org/s/233148/), [Pig - Snort 2 - 96kHz.wav](https://freesound.org/s/233156/), [Pig - Snort 3 - 96kHz.wav](https://freesound.org/s/233157/), [Pig - Snort 9 - 96kHz.wav](https://freesound.org/s/233158/) | JarredGibb |
+| folegoVaca | [Cow - Breath Multiple 1 - 96kHz.wav](https://freesound.org/s/233137/) | JarredGibb |
+| gemidoVaca | [Cow - Moan 1 - 96kHz.wav](https://freesound.org/s/233141/), [Cow - Moan 2 - 96kHz.wav](https://freesound.org/s/233146/) | JarredGibb |
+| papel | [paper - crumple 02.wav](https://freesound.org/s/398897/), [paper - crumple 01.wav](https://freesound.org/s/398898/) | Anthousai |
+| pagina | [Old Heavy Parchment.wav](https://freesound.org/s/112579/) | Dredile |
+| gaveta | [Large Drawer.wav](https://freesound.org/s/165110/) | Alvinwhatup2 |
+| moeda | [Coin on coins_04.wav](https://freesound.org/s/349274/), [Coin on coins_03.wav](https://freesound.org/s/349275/), [Coin on coins_02.wav](https://freesound.org/s/349276/), [Coin on coins_07.wav](https://freesound.org/s/349279/) | Adam_N |
+| ventoNeve | [whislingwind.WAV](https://freesound.org/s/45642/) | stomachache |
+| nevasca | [wind_gust.aif](https://freesound.org/s/352421/) | joseph.larralde |
+| chuvaGelo | [Ambience - Freezing Rain falling on snow-covered leaves](https://freesound.org/s/413854/) | jaegrover |
+| ventoFresta | [kitchen window 15 - 3.2.11.wav](https://freesound.org/s/182904/) | toiletrolltube |
+| ventoLargo | [wind1.wav](https://freesound.org/s/29530/) | eliasheuninck |
+
 ### Lago da Revelação (Freesound, CC0 1.0; em `previas/lago-da-revelacao/sons`)
 
 Desde 28/12, `chuva1`, `pinho1`, `fogo1`, `trovao1` a `trovao4`, `passo1` a `passo8` e `corre1` a `corre4` tocam também no jogo, em `assets/sons/`.
