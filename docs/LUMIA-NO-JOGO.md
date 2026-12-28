@@ -28,6 +28,12 @@ Vinte segundos depois de sair, geometria, fotos e sombras são devolvidas. A vol
 
 `?lumia=0` desliga tudo.
 
+**Acesso, decidido por Felipe em 28/12:** só `tp lumia` e a fogueira azul. A chegada voando chegou a ser feita e testada no mesmo dia, e saiu por ordem dele antes de entrar na `main`: não refazer sem ele pedir.
+
+## O defeito de 28/12: `tp lumia` não abria no app instalado
+
+A pele do Profeta era pedida em `../../assets/gente/`, pasta que só existe no projeto. Os testes rodavam de dentro dele e achavam o arquivo; o app instalado, não, e mostrava "O caminho para Lumia não abriu.". Agora a foto vem do pacote, `build.py` recusa qualquer caminho de fora em Lumia, e foto que falte diz o nome no erro. **Teste de pacote se faz numa cópia solta de `mac/app`, nunca de dentro do projeto.**
+
 ## A escotilha do nível -1
 
 Aprovada por Felipe em 28/12 atrás do Assento do Profeta, e pedida por ele como escotilha com escada de verdade.

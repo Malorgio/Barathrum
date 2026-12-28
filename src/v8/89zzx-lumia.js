@@ -24,7 +24,7 @@ lumia:{
   const bin=t=>{const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i);return a.buffer;};
   const respira=async()=>{sai();await new Promise(r=>setTimeout(r,0));await new Promise(r=>requestAnimationFrame(r));entra();};
   const monta=()=>{if(fase)return;fase=1;const t0=performance.now();return LU.vem=(async()=>{const A=await __pacote('lumia');LU.t=[Math.round(performance.now()-t0)];entra();const W={};
-      const q=await A.fabrica(T3)(T3,{R,cam,W,foto:u=>A[u.split('/').pop().replace('.jpg','')]||ILHA_TEX[u.split('/').pop().replace('.jpg','')],ler:async n=>bin(n==='manto'?A.manto:V8_GENTE),folga:respira});
+      const q=await A.fabrica(T3)(T3,{R,cam,W,foto:u=>{const n=u.split('/').pop().replace('.jpg',''),f=A[n]||ILHA_TEX[n]||V8_PELE[n];if(!f)throw new Error('foto que falta no pacote: '+u);return f;},ler:async n=>bin(n==='manto'?A.manto:V8_GENTE),folga:respira});
       q.W=W;
       /* cada material com chave própria: sem isto um programa do jogo, com outra névoa, serviria aqui */
       const vistos=new Set();q.cena.traverse(o=>{for(const m of o.material?[].concat(o.material):[])if(!vistos.has(m)){vistos.add(m);const k=m.customProgramCacheKey;m.customProgramCacheKey=function(){return'lumia|'+k.call(m);};}});q.mats=vistos;

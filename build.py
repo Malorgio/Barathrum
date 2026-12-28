@@ -51,6 +51,7 @@ def lumia():
         s += '_["' + n + '"]=(()=>{' + re.sub(r'^export ', '', t, flags=re.M) + '\nreturn{' + ','.join(fora) + '};})();\n'
     return 'function(THREE){const _={};\n' + s + 'return _.mundo.mundo;}'
 lum = lumia()
+assert '../' not in re.sub(r'/\*.*?\*/', '', lum, flags=re.S), 'Lumia pede arquivo de fora do pacote: no app instalado ele não existe'
 names = sorted(set(re.findall(r'THREE\.([A-Za-z0-9_]+)', '\n'.join([t for _, t in partes] + [lum]))))
 pedaco = lambda n, t: '<script type="text/plain" data-p="' + n + '">' + t.replace('THREE.', 'T3.') + '</script>\n'
 peso = open('src/telas/tempos.json', encoding='utf8').read().strip()
