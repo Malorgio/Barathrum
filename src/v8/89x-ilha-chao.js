@@ -36,7 +36,9 @@
     #ifdef PF_TAB
     float pfN(vec3 p){vec3 i=floor(p),f=p-i;return textureLod(tPf,(i+f*f*(3.-2.*f)+.5)*.0625,0.).r;}
     #else
-    float pfN(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);i=mod(i,16.);vec3 j=mod(i+1.,16.);return mix(mix(mix(pfH(i),pfH(vec3(j.x,i.yz)),f.x),mix(pfH(vec3(i.x,j.y,i.z)),pfH(vec3(j.xy,i.z)),f.x),f.y),mix(mix(pfH(vec3(i.xy,j.z)),pfH(vec3(j.x,i.y,j.z)),f.x),mix(pfH(vec3(i.x,j.yz)),pfH(j),f.x),f.y),f.z);}
+    /* os oito sorteios do cubo de uma vez: mesmo resultado de pfH em cada canto, com um terço da conta */
+    float pfN(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);i=mod(i,16.);vec3 j=mod(i+1.,16.);vec2 x=fract(vec2(i.x,j.x)*.1031),y=fract(vec2(i.y,j.y)*.1030),z=fract(vec2(i.z,j.z)*.0973);
+      vec4 a=x.xyxy,b=y.xxyy,s=a+b,e=a*(b+33.33)+b*(a+33.33),d0=e+z.x*(z.x+33.33),d1=e+z.y*(z.y+33.33);vec4 h=mix(fract((s+2.*d0)*(z.x+d0)),fract((s+2.*d1)*(z.y+d1)),f.z);vec2 g=mix(h.xz,h.yw,f.x);return mix(g.x,g.y,f.y);}
     #endif
     void paredao(vec3 p,vec3 n,float D,out vec3 K,out vec3 T,out float ne,out float ge){
       float a1=pfN(p*vec3(.019,.013,.019)),a2=pfN(p*.087+9.),a3=D<240.?pfN(p*.47+3.):.5,pe=1.-abs(n.y);
