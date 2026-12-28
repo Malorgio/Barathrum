@@ -49,7 +49,7 @@ Só o que o jogo já tinha, contando a fundura (`89yh`).
 | `89yi-mata-afogada.js` | árvores, nave, fachos, fogos e plantas da mata |
 
 - O Rio do Degelo agora acaba na Mata Afogada. Antes, seguia cavando uns 600 m de terra alta até (-2340, 1510).
-- Mudança pequena em arquivo partilhado: `89x-ilha-chao.js` (camadas a mais na lista de texturas), `84f-costa.js` (malha fina de longe), `89zg-ilha-viva.js` (nomes), `89zs-achados.js` e `89c-flora.js` (entradas novas no fim da lista, para o save antigo valer).
+- Mudança pequena em arquivo partilhado: `89x-ilha-chao.js` (camadas a mais na lista de texturas), `84f-costa.js` (malha fina de longe), `89zg-ilha-viva.js` (nomes), `89zs-achados.js` e `89c-flora.js` (entradas novas no fim da lista, para o save antigo valer), `89y-ilha-mata.js` (pedra e árvore não nascem nos caminhos), `12-ar.js` (o ar da mata).
 - Nada foi baixado. Folha e casca são fotos CC0 que o jogo já tinha.
 
 ## Provas no jogo
@@ -63,7 +63,19 @@ Em cópia isolada, com a personagem andando de verdade (27/12).
 
 ## Quadro
 
-@@QUADRO@@
+No M1, 1152 x 648, em cópia isolada, versões alternadas, com o Mac ocupado por outras conversas. Média de cada versão, em 2 rodadas:
+
+| | Antes | Agora |
+|---|---|---|
+| Charco, parado | 30,9 ms | 22,6 ms |
+| Charco, correndo | 26,5 ms | 26,6 ms |
+| Mata, parado | 16,6 ms | 24,0 ms |
+| Mata, correndo | 18,8 ms | 28,0 ms |
+| Mata, correndo, os 5% piores quadros | 27,0 ms | 37,3 ms |
+
+- O charco custa o mesmo. A mata custa 7 a 9 ms a mais que o campo vazio que havia ali: na média cabe nos 33 ms, mas os piores quadros passam.
+- O que baixou o custo da mata: copa distante mais leve, desenhada de perto para longe; debaixo da copa, nada além de 205 m; sombra só de perto.
+- As linhas do charco são de antes de tirar pedras da trilha e de juntar o bioma frio.
 
 ## Fotos
 
