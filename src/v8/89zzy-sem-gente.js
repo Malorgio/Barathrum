@@ -10,7 +10,7 @@ semGente:{
   const some=v=>{if(!v||!v.g)return;if(v.name)nomes.add(v.name);if(v.k)ks.add(v.k);v.dentro=true;v.gelo=true;v.parado=true;v.rt=null;
     if(v.g.parent)v.g.parent.remove(v.g);Object.defineProperty(v.g,'visible',{get:()=>false,set(){},configurable:true});fora.tirados++;};
   /* o posto de trabalho do meio-dia, lido antes de esvaziar */
-  const posto=id=>{const p=G[id],v=E[id];let s=null;for(const q of p.z||[])if(typeof q[1]==='number'&&typeof q[2]==='number'&&q[0]<=11)s=q;return s?[s[1],s[2],s[4]||0]:v&&v.home?[v.home.x,v.home.z,0]:null;};
+  const posto=id=>{const p=G[id],v=E[id];let s=null;for(const q of p.z||[])if(typeof q[1]==='number'&&typeof q[2]==='number'&&q[0]<=11)s=q;const q=s?[s[1],s[2],s[4]||0]:v&&v.home?[v.home.x,v.home.z,0]:null;if(q&&V8.muda)[q[0],q[1]]=V8.muda(q[0],q[1]);/* o elenco de Aldermere guarda o endereço da cidade antiga */return q;};
   const L=[];for(const id in G){const s=G[id].s;if(typeof s==='string'&&s.startsWith('loja:')&&s!=='loja:nevoa'&&LO[s.slice(5)]&&E[id]&&(E[id].zone||'vila')==='vila'){const p=posto(id);if(p&&isFinite(p[0]+p[1]))L.push([s.slice(5),...p]);}}
   for(const v of villagers.splice(0))some(v);for(const v of residents.splice(0))some(v);for(const id in E)if(E[id].g.parent)some(E[id]);
   /* quem nascer depois (o comerciante da névoa) também não entra; os condenados da estrada são estátua, tiram o próprio corpo */
@@ -30,5 +30,5 @@ semGente:{
     const D=LO[id],n=String(D[0]).replace(/^(O|A) /,(m,a)=>a.toLowerCase()+' ');LO[id]=[D[0],'Não há ninguém. Os preços estão a giz na tampa, e o Lume cai pela fenda.',...D.slice(2)];
     addInteract('vila',x,z,2.4,'Ver a banca: '+n,()=>V8.abreLoja(id));fora.lojas.push([id,x,z,g]);}
   let T=0;const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);if((T-=dt)>0)return;T=.7;if(visto<interactables.length)cala();
-    for(const q of fora.lojas)q[3].visible=player.zone==='vila'&&hyp(q[1]-player.pos.x,q[2]-player.pos.z)<70;};
+    for(const q of fora.lojas){const perto=player.zone==='vila'&&hyp(q[1]-player.pos.x,q[2]-player.pos.z)<70;q[3].visible=perto;if(perto)q[3].position.y=floorYAt('vila',q[1],q[2]);/* o piso da cidade só existe depois que ela monta */}};
 }
