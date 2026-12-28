@@ -90,7 +90,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Volume:** parado, o jogo antigo saía a −20 dB em Aurelia, perto do volume de um golpe. No novo, o ambiente fica entre −25 e −35 dB depois de entrar, e entra devagar.
 - **Passo contra ambiente:** em areia, neve e pedra o passo passa do ambiente por 1 a 4 dB; os maiores, por mais. Na mata não deu para medir (o corpo andou um passo só). O cais de Salmoura desceu de −22 para −27 dB.
 - **Custo:** som por quadro, 0,36 ms no novo e 0,40 no antigo; procurar parede, 0,15 ms por som. Um par de medidas, com o Mac em uso.
-- **Memória:** as gravações abertas ocupam 211 MB. É demais para a meta de 60 MB do mapa sonoro; abrir só as do lugar é o próximo passo do motor.
+- **Memória:** eram 211 MB de gravações abertas o tempo todo. Desde 28/12, as de cinco segundos ou mais abrem quando vão tocar e fecham um minuto depois: 44 MB ao entrar, até 90 MB viajando entre cidades, 53 MB depois de parar. A meta do mapa sonoro é 60 MB. O pontual que ainda não abriu toca um instante depois.
 - **Respiração:** fôlego cheio, muda; na metade, camada gasta, um fôlego a cada 2,4 s; vazio, exaustão, a cada 1,3 s.
 
 ## Música rara e primeira voz (28/12)
@@ -98,7 +98,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Cenas:** `antigo` (Círculo Ancestral, castelo, catedral, Vale do Rei Afogado), `luto` (cemitério, bosque morto, Mata Afogada, Derradeira), `fiorde` (Hrafnvik e terra do gelo), `deserto` (terra seca e Ukhumar) e `pressagio` (mata, brejo e Vila do Nevoeiro, só no escuro ou na névoa). Fora daí não há música.
 - **Quando:** primeira vez depois de dois a quatro minutos de calma; depois, de sete a catorze minutos. O perigo apaga em um segundo e meio.
 - **Instrumentos:** 28 notas em `assets/instrumentos/`, num pacote à parte que só abre na hora de tocar (cerca de 60 ms). Cortadas por `ferramentas/som/instrumentos.py`. O saltério de arco, tocado mais lento e grave, faz o papel da tagelharpa.
-- **Voz:** doze gravações (`vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozQueda`), cortadas por `ferramentas/som/voz.py`, divididas por medida e não de ouvido. Três ficaram de fora por serem agudas ou longas. Esquiva, pulo e pouso pegam emprestado o esforço leve.
+- **Voz (aprovada por Felipe em 28/12):** doze gravações (`vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozQueda`), cortadas por `ferramentas/som/voz.py`, divididas por medida e não de ouvido. Três ficaram de fora por serem agudas ou longas. Esquiva, pulo e pouso pegam emprestado o esforço leve.
 - **Medido em Hrafnvik:** ambiente -24,8 dB, música -31,8 dB. Som por quadro em Aurelia: 0,09 ms, com o Mac mais livre que na medida anterior.
 - **Trechos em [`previas/som`](../previas/som):** `aurelia-golpes-e-dor`, `hrafnvik-musica-no-jogo` e quatro cenas soltas (`musica-*`), estas até 10 dB acima do jogo para dar para ouvir.
 - **Console:** `musica <cena>` toca na hora; `musica` diz o que cabe ali.

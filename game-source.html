@@ -2765,7 +2765,7 @@ const SAFE_C={x:0,z:6},SAFE_R=54; // só tamanho de referência: quem decide é 
 /* dentro de Aldermere, catedral incluída, nenhuma zona de perigo abre */
 const emAldermere=(x,z)=>!!(window.__v8&&window.__v8.aldermere&&window.__v8.aldermere.D(x,z)<4);
 const naCidadeRio=(x,z)=>!!(window.__v8&&window.__v8.ALDRIO&&window.__v8.planta&&window.__v8.planta.cidade(x,z));
-const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||naCidadeRio(x,z)||!!(window.__v8&&window.__v8.abrigo&&window.__v8.abrigo(x,z));
+const inSafe=(x,z)=>noAnel(x,z)||emAldermere(x,z)||naCidadeRio(x,z)||!!(window.__v8&&typeof window.__v8.abrigo==='function'&&window.__v8.abrigo(x,z))/* desde a direção de áudio, abrigo é um número */;
 /* postes, sinos e portões são erguidos em src/v8/89-vila.js, sobre o mesmo ANEL */
 /* ---- ogros: brutos grandes e lentos, clava com esmagamento em área ---- */
 function makeOgreRig(big){
@@ -9758,6 +9758,8 @@ loadRealAudio=async function(){
   try{ac.resume();}catch(e){}
   const offline=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,44100);
   await Promise.all(Object.entries(window.__V6_AUDIO||{}).map(async([name,b64])=>{
+    /* 28/12: gravação de cinco segundos ou mais fica fechada até alguém precisar dela (V8.abreSom, em 60-som.js) */
+    const m=!SOM_ANTIGO&&V8.medSom&&V8.medSom[name];if(m&&m[3]>=5&&!/^(fire|crickets|wind|rain|murmur|water|steps|bell|thunder)$/.test(name)){realAudio.buffers[name]={fechada:1,nome:name,duration:m[3],b64,buf:null,uso:0,abre:null};return;}
     try{
       realAudio.buffers[name]=await Promise.race([
         offline.decodeAudioData(b64ToBuffer(b64)),

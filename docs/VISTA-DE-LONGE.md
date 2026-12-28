@@ -1,7 +1,7 @@
 # Vista de longe: defeitos, consertos e sobras
 
 Pedido de Felipe de 27/12/2026: texturas ruins de longe, ruas em ziguezague e buracos de modelagem.
-Estado em 28/12/2026: tudo abaixo está no ramo `cidades/portas-e-paredoes`. Só entra na `main` com o sim de Felipe.
+Estado em 28/12/2026: no jogo, com o sim de Felipe às fotos de antes e depois.
 Roteiros de foto em `ferramentas/foto/portas/`.
 
 ## Consertado

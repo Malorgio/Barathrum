@@ -19,5 +19,5 @@
   V8.charco=faz(-3980,930,15,[.42,.68]);V8.charcoMae=faz(-2366,2020,18,[.62,.84]);
   /* o lodaçal do Dragão Negro, 590 m a sudeste dos Vazios e a 119 m da estrada: mais largo e mais fundo, com ilhota até perto do meio */
   /* DESLIGADO no jogo normal: só com ?negro no endereço, até a luta à noite ficar em 30 FPS no M1 (26/12: 15 a 27). Para ligar de vez, tirar a condição. */
-  if(new URLSearchParams(location.search).has('negro')){V8.charcoNegro=faz(-3490,1265,32,[.16,.34],{LI:66,FU:.22,IL:.40,IF:.105,I0:.58});V8.negroLugar={X:V8.charcoNegro.X,Z:V8.charcoNegro.Z};}
+  if(new URLSearchParams(location.search).has('negro')&&new URLSearchParams(location.search).has('dragoes')){V8.charcoNegro=faz(-3490,1265,32,[.16,.34],{LI:66,FU:.22,IL:.40,IF:.105,I0:.58});V8.negroLugar={X:V8.charcoNegro.X,Z:V8.charcoNegro.Z};}
 }

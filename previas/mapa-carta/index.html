@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Carta à pena</title><link rel="stylesheet" href="letras.css"><style>body{margin:0;background:#120e0b}canvas{width:100vw;display:block}</style><canvas></canvas>
+<script>window.V8={};</script><script>
+(async()=>{const t=u=>fetch(u).then(r=>r.text()),b=new Uint8Array(await(await fetch('/assets/ilha/mapa.bin')).arrayBuffer()),D=await(await fetch('/previas/ilha-zoom/dados.json')).json(),TR=await(await fetch('/assets/ilha/trilhas.json')).json(),q=new URLSearchParams(location.search);
+let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));window.ILHA_MAPA=btoa(s);
+V8.mix=(a,b,t)=>a+(b-a)*t;V8.clamp=(v,a,b)=>Math.max(a,Math.min(b,v));V8.ss=(a,b,x)=>{x=V8.clamp((x-a)/(b-a),0,1);return x*x*(3-2*x);};V8.noise=()=>.5;
+for(const f of['16a-mapa','89zb-carta'])(0,eval)(await t('/src/v8/'+f+'.js'));
+await Promise.all(['400 60px Cinzel','600 30px Cinzel','italic 400 30px Alegreya','italic 500 30px Alegreya'].map(f=>document.fonts.load(f)));
+window.DD={D,TR};const C=V8.carta,cv=document.querySelector('canvas');cv.width=C.W;cv.height=C.H;const g=cv.getContext('2d');
+const MP=V8.relevo,lago=[];for(let i=0;i<60;i++){const a=i/60*6.2832,k=1/(1+.035*Math.sin(a*5+1)+.02*Math.sin(a*11));lago.push([-300+Math.cos(a)*1150*k,2625+Math.sin(a)*420*k]);}
+const dados={costa:MP.costa,alt:MP.alt,rios:D.rios.map(r=>({p:r.p})),lagos:[{p:lago},{p:D.lagoa.c[0]}],estradas:[...D.estradas.filter(e=>!/Morviel/.test(e.n)).map(e=>({p:e.p})),...TR.map(t=>({p:t.p,t:t.larga?0:1}))],
+cidades:[['aldermere','Aldermere',0,-60],['ferrugal','Ferrugal',-4250,-2700],['aurelia','Aurelia',4500,-2700],['derradeira','Derradeira',-6950,420],['ukhumar','Ukhumar',4600,2650],['salmoura','Salmoura',-298,2246],['hrafnvik','Hrafnvik',1450,-3400],['nevoeiro','Vila do Nevoeiro',-4000,320]].map(a=>({id:a[0],n:a[1],x:a[2],z:a[3]})),
+regioes:[['Dentes Brancos',-1900,-4750,1],['Mata sem Fundo',-3900,-1450,1],['Planície da Cinza',4300,-1500,1],['Vale Afogado',-3700,1750,1],['Brejo dos Devolvidos',-4400,2650],['Terra das Pedras em Pé',2700,1700],['Mata do Meio',-1900,900],['Dunas',6250,2050],['Baía de Hrafnvik',-700,-3950,0,1],['Baía de Seixo',600,3620,0,1],['Ilha da Caldeira',5800,-500]].map(a=>({n:a[0],x:a[1],z:a[2],g:a[3],mar:a[4]})),lugares:[...D.pousos,...D.abrigos].map(a=>({n:a[0],x:a[1],z:a[2],t:'fogo'}))};
+const m=q.get('v')||'ilha',ix=+(q.get('x')||0),iz=+(q.get('z')||0),v=m==='ilha'?{id:'ilha',nome:'BARATHRUM',sub:'',x0:-9500,z0:-6350,sc:C.W/19000,tx:C.W/2,ty:C.H-62,titulo:[800,C.H-120,1440,C.H-20],rosa:[C.W-230,C.H-260,C.W-50,C.H-50]}:{id:'r',nome:'Aldermere',sub:'',x0:ix-1800,z0:iz-1125,sc:C.W/3600,tx:C.W/2,ty:105,titulo:[700,40,1540,130],rosa:[C.W-210,C.H-240,C.W-50,C.H-50]};
+if(m==='ilha')dados.lugares=[];const t0=performance.now();let pi=0,l=performance.now();
+for(const _ of C.pinta(g,v,dados)){const n=performance.now();pi=Math.max(pi,n-l);l=n;}
+document.title='pronto '+Math.round(performance.now()-t0)+' ms, maior fatia '+Math.round(pi);})();
+</script>

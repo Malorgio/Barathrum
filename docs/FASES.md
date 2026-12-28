@@ -26,6 +26,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Aldermere | **trocada em 26/12 pela Aldermere do rio**, no jogo normal: rio, ilha, seis pontes, porto, muralha e 431 casas ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)) | FPS na tomada; cripta; estradas e canais até as outras cidades |
 | Teropolitata e Elysum | 1, plantas cotadas, feita em 27/12 ([LEIA](../previas/cidades-novas/LEIA.md)); 2, Teropolitata: arquitetura, paisagem, terreno e colisão, feita em 27/12 ([LEIA](../previas/teropolitata/LEIA.md)); 2, Elysum: arquitetura, terreno e colisão, feita em 27/12 ([LEIA](../previas/elysum/LEIA.md)); muralhas e moinhos refeitos em 27/12 | Nas duas: gente, sons, FPS |
 | Morviel | 1, planta cotada, e 2, prévia no jogo (relevo, porto, vulcão, casas, vegetação, água e colisão), feitas em 27/12, desligada (`?morviel=1`) ([ficha](MORVIEL.md)) | sim de Felipe na matéria; FPS estável; gente, sons, interiores |
+| Lumia | 1, exterior e praça com a chegada: **aprovada** (28/12); 2, templo por dentro: **espera Felipe**. Tudo em prévia, fora do jogo ([LEIA](../previas/lumia/LEIA.md)) | sim de Felipe às fotos do templo; depois 3, torre oeste; 4, colunata e torre leste; 5 a 7, níveis -1, -2 e -3; 8, integração (`tp lumia`, fogueira azul, vento, queda) e FPS na tomada |
 | Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
 | Bioma frio | serra ao norte de Aldermere, Dentes Brancos e arredores de Hrafnvik refeitos e no jogo em 27/12 ([ficha](SERRA-DA-GEADA-VELHA.md)) | FPS correndo e em tela cheia; som próprio |
 | Mata sem Fundo | floresta antiga e trilhas aprovadas por Felipe e ligadas no jogo em 27/12 ([ficha](MATA-SEM-FUNDO.md)) | chão branco com neve; riacho e mirantes; som e bichos |
@@ -41,7 +42,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Ukhumar | 3, no jogo desde 22/12 | seis casas de pátio abertas em 26/12, com o sim de Felipe; falta mais vida na rua à noite |
 | Derradeira | 4 no jogo desde 25/12: estalagem por dentro, padre e noite de portão fechado; catedral que lembra Notre Dame em teste (`itens/ambiente`) | ver a catedral no jogo e medir FPS no pátio; móveis próprios |
 | Salmoura | no jogo, com maré; portas fechadas com carregamento (27/12); imagem e colisão auditadas; falta o quadro | farol baixo ou alto; uma capela ou duas |
-| Hrafnvik | portas fechadas com carregamento (27/12); 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
+| Hrafnvik | portas fechadas com carregamento (27/12); paredões e arredores refeitos (28/12, [medidas e sobras](VISTA-DE-LONGE.md)); 5 feita: dez moradores, corvos e noite de Boca no jogo desde 23/12 | aliviar o peso: 38 a 49 ms por quadro, 2 a 6 a mais que antes dos paredões; prévia da rampa de carroça e do canal até Salmoura, decididos por Felipe em 23/12; sons (sino autorizado) |
 | Arredores | Ukhumar no jogo desde 23/12, com som e interiores ([ARREDORES-UKHUMAR.md](ARREDORES-UKHUMAR.md)); a vinha de Aurelia no jogo desde 25/12; Aldermere, Ferrugal e Salmoura em prévia | ouvir o som de Ukhumar; gente na vinha; levar os outros ao jogo; prévia de Derradeira e Hrafnvik |
 | Europa esquecida | primeira leva, dez lugares, no jogo desde 25/12 ([EUROPA-ESQUECIDA.md](EUROPA-ESQUECIDA.md#no-jogo)) | gente e as recompensas que dependem dela; ouvir o som; prévia dos outros 33 |
 | Masmorras | 2, cripta de Aldermere em 3D; fase 1 aprovada em 23/12 | modelar a cripta em prévia |
@@ -67,6 +68,8 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 4 | Mochila, mapa, diálogo, diário, mercado, baú, pausa, morte e telas de sistema na mesma identidade | No jogo desde 22/12, com criação e origem; o que falta testar está em `CONTINUAR.md`, item 2 |
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | No jogo em 26/12, com classes, níveis e perigo por região ([PROGRESSAO.md](PROGRESSAO.md)); falta ajustar os números em luta |
+| 7 | HUD de 28/12: três barras finas e iguais, minimapa, duas mãos com segunda arma, tocha e cura antes do cinto, montaria e Lume | No jogo em 28/12; barras aprovadas por Felipe em 28/12; falta conferir na luta de chefe |
+| 8 | Mapa M a tinta e pena: Ilha, Região e Local, com as cidades como estão no jogo | No jogo em 28/12; falta Felipe aprovar o traço |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
@@ -320,16 +323,18 @@ Prévia e relato do que falta: `previas/chefes/LEIA.md`. Gundar está na `main` 
 
 ## 16b. Criaturas e inimigos ([CRIATURAS.md](CRIATURAS.md))
 
-Estado em 26/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
+Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio em todas.
 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Cavaleiro, Vazios, Escudeiro e lanceiro, Caçador, Assassinos, Mercenários, O que Anda na Névoa, Cavalo | No jogo e na `main` |
 | 2 | Esqueletos, Matilha Pestilenta, Bocas de fogo, Urso Faminto, Javali atroz, Afogado, Enforcado, Mãe do Charco | No jogo e na `main` |
-| 3 | Carmesim, o primeiro dragão | No jogo e na `main` desde 26/12 |
-| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
+| 3 | Carmesim, o primeiro dragão | Pronto e **desligado em 28/12 por ordem de Felipe** (dragões fora desta etapa); `?dragoes` liga |
+| 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?dragoes&negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
+| 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12 |
+| 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
 

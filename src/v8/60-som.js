@@ -8,15 +8,19 @@
     for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),e=o.getChannelData(c);e.set(d.subarray(0,L));for(let i=0;i<N;i++){const t=i/N;e[i]=d[i]*Math.sin(t*Math.PI/2)+d[L+i]*Math.cos(t*Math.PI/2);}}semE.set(b,o);return o;};
   /* leito longo: em vez de um laço, trechos sorteados da gravação, de 8 a 25 s, um entrando enquanto o outro sai. Nunca a mesma volta, e nada toca enquanto o volume está em zero.
      b gravação, dest para onde vai, rate altura, vol o ganho que manda (o de dest, se não disser) */
+  /* gravação longa: abre quando vai tocar e fecha um minuto depois do último uso. Devolve a gravação aberta, ou nada enquanto abre */
+  const LO={abertas:0,erros:0};V8.somLongo=LO;V8.abreSom=b=>{if(!b||!b.fechada)return b;b.uso=Math.max(b.uso,audioCtx.currentTime);if(b.buf)return b.buf;
+    if(!b.abre)b.abre=new OfflineAudioContext(1,1,44100).decodeAudioData(b64ToBuffer(b.b64)).then(q=>{b.buf=q;b.duration=q.duration;LO.abertas++;},e=>{LO.erros++;console.warn('som '+b.nome+': '+e.message);}).finally(()=>{b.abre=null;});return null;};
+  setInterval(()=>{if(audioCtx)for(const k in realAudio.buffers){const b=realAudio.buffers[k];if(b.fechada&&b.buf&&audioCtx.currentTime-b.uso>60)b.buf=null;}},5000);
   const fios=[],nomeB=new Map(),S0=new Float32Array(33),D0=new Float32Array(33);for(let i=0;i<33;i++){S0[i]=Math.sin(i/32*Math.PI/2);D0[i]=Math.cos(i/32*Math.PI/2);}
   const nomeDe=b=>{if(!nomeB.has(b))for(const k in realAudio.buffers)nomeB.set(realAudio.buffers[k],k);return nomeB.get(b);};
   /* todas as gravações de leito chegam ao mesmo volume percebido; quem chama só diz o quanto quer */
   V8.trimLeito=n=>{const m=V8.medSom[n];return m?Math.max(.3,Math.min(3.2,Math.pow(10,(-28-m[0])/20))):1;};
   V8.fio=(b,dest,rate=1,vol)=>{const ac=audioCtx;if(SOM_ANTIGO){const s=ac.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;s.connect(dest);s.start(0,Math.random()*s.buffer.duration*.8);return{s};}
     const n=nomeDe(b),f={n,b,dest,rate,vol:vol||dest.gain,fim:0,de:-1,trim:V8.trimLeito(n),voltas:0,usa:[]};fios.push(f);costura(f);return f;};
-  const costura=f=>{const ac=audioCtx,t=ac.currentTime;if(f.vol.value<.0006)return;if(f.fim-f.x>t+.8)return;
+  const costura=f=>{const ac=audioCtx,t=ac.currentTime;if(f.vol.value<.0006||f.fim-f.x>t+1.2)return;const real=V8.abreSom(f.b);if(!real)return;
     const novo=!(f.fim-f.x>t+.04),D=f.b.duration-.1,L=Math.min(D*.72,12+Math.random()*13),x=Math.min(4,L*.3),livre=D-L;let de,k=0;do de=.05+Math.random()*livre;while(Math.abs(de-f.de)<livre*.22&&k++<8);
-    const r=f.rate*(.975+Math.random()*.05),T=novo?t+.02:f.fim-f.x,dur=L/r,s=ac.createBufferSource(),g=ac.createGain(),e=novo?Math.min(1.5,x/r):f.x;s.buffer=f.b;s.playbackRate.value=r;
+    const r=f.rate*(.975+Math.random()*.05),T=novo?t+.02:f.fim-f.x,dur=L/r,s=ac.createBufferSource(),g=ac.createGain(),e=novo?Math.min(1.5,x/r):f.x;s.buffer=real;f.b.uso=T+dur;s.playbackRate.value=r;
     const up=S0.map(v=>v*f.trim),dn=D0.map(v=>v*f.trim),xs=x/r;g.gain.value=0;g.gain.setValueCurveAtTime(up,T,e);g.gain.setValueCurveAtTime(dn,T+dur-xs-.01,xs);s.connect(g);g.connect(f.dest);s.start(T,de,L);s.onended=()=>g.disconnect();
     f.de=de;f.fim=T+dur;f.x=xs;f.voltas++;f.usa.push(+de.toFixed(1));if(f.usa.length>12)f.usa.shift();};
   V8.fios=fios;setInterval(()=>{if(audioCtx&&audioCtx.state==='running')for(const f of fios)costura(f);},400);
@@ -31,11 +35,12 @@
     verb=ac.createConvolver();verb.buffer=b;sendG=ac.createGain();sendG.gain.value=.2;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;sendG.connect(verb);verb.connect(lp);lp.connect(ac.destination);};
   V8.ecoDe=()=>{eco();return sendG;};
   /* o:{v,rate,ref,max,prio,aviso,y} */
-  V8.som=function(nome,x,z,o={}){if(!audioCtx||!realAudio.ready||!started)return false;const L=acha(nome);if(!L.length)return false;
+  const som1=V8.som=function(nome,x,z,o={}){if(!audioCtx||!realAudio.ready||!started)return false;const L=acha(nome);if(!L.length)return false;const nm=L[Math.random()*L.length|0],real=V8.abreSom(realAudio.buffers[nm]);
+    if(!real){const e=realAudio.buffers[nm].abre,t0=audioCtx.currentTime;/* chega um instante depois; se demorar, o momento já passou */if(!e||o.tardia)return false;e.then(()=>{if(audioCtx.currentTime-t0<.35)som1(nm,x,z,{...o,tardia:1});});return true;}
     const dx=x-player.pos.x,dz=z-player.pos.z,d=Math.hypot(dx,dz),max=o.max||70;if(d>max)return false;
     for(let i=vivo.length-1;i>=0;i--)if(vivo[i].fim<audioCtx.currentTime)vivo.splice(i,1);
     const pr=o.prio||0;if(vivo.length>=14){let k=-1,m=pr;vivo.forEach((q,i)=>{if(q.pr<m){m=q.pr;k=i;}});if(k<0)return false;try{vivo[k].s.stop();}catch(e){}vivo.splice(k,1);}
-    eco();const ac=audioCtx,s=ac.createBufferSource();nm=L[Math.random()*L.length|0],novo=!SOM_ANTIGO,bus=o.bus||(pr>=2?'perigo':'efeito'),oc=novo&&bus!=='corpo'&&bus!=='tela'&&!o.livre?V8.parede(x,z):0;s.buffer=realAudio.buffers[nm];s.playbackRate.value=(o.rate||1)*(.95+Math.random()*.10);
+    eco();const ac=audioCtx,s=ac.createBufferSource();novo=!SOM_ANTIGO,bus=o.bus||(pr>=2?'perigo':'efeito'),oc=novo&&bus!=='corpo'&&bus!=='tela'&&!o.livre?V8.parede(x,z):0;s.buffer=real;s.playbackRate.value=(o.rate||1)*(.95+Math.random()*.10);
     const ref=o.ref||5,mata=V8.bioma?V8.bioma.abafa||0:0,fog=player.zone==='vila'?Math.min(1,weather.cur.fog*40):0;
     const g=ac.createGain(),f=ac.createBiquadFilter(),p=ac.createPanner();f.type='lowpass';f.frequency.value=Math.max(420,15000*Math.exp(-d*(.020+mata*.022+fog*.008))*(1-.86*oc));
     /* dentro da névoa a distância mente: o longe soa perto */
