@@ -2,7 +2,7 @@
    Botão direito aproxima. Botão esquerdo: toque atira rápido; segurar puxa a corda.
    O retículo é um ponto e quatro riscos finos: abertos no tiro rápido, fechados na corda cheia. O tiro sai para onde ele está. */
 {
-  const css=document.createElement('style');css.textContent=`#v8ret{--w:max(1.5px,.2vh);--l:1.05vh;position:fixed;left:50%;top:50%;width:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s;--a:12px;--k:#efe6cf}#v8ret.on{opacity:.88}#v8ret.on.rec{opacity:.35}
+  const css=document.createElement('style');css.textContent=`#v8ret{--w:max(1.5px,.2vh);--l:1.05vh;position:fixed;left:50%;top:50%;width:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .18s;--a:12px;--k:#efe6cf}#v8ret.on{opacity:.88}#v8ret.on.rec{opacity:.35}#v8ret.on.so{opacity:.5;--w:max(1.25px,.16vh)}#v8ret.on.so.alvo{opacity:.85}#v8ret.so i:nth-child(n+2){display:none}
    #v8ret i{position:absolute;background:var(--k);box-shadow:0 0 0 1px rgba(0,0,0,.42),0 0 3px rgba(0,0,0,.7)}#v8ret i:nth-child(1){width:calc(var(--w)*2);height:calc(var(--w)*2);left:calc(var(--w)*-1);top:calc(var(--w)*-1);border-radius:50%}
    #v8ret i:nth-child(2),#v8ret i:nth-child(3){width:var(--w);height:var(--l);left:calc(var(--w)*-.5)}#v8ret i:nth-child(2){bottom:var(--a)}#v8ret i:nth-child(3){top:var(--a)}
    #v8ret i:nth-child(4),#v8ret i:nth-child(5){height:var(--w);width:var(--l);top:calc(var(--w)*-.5)}#v8ret i:nth-child(4){right:var(--a)}#v8ret i:nth-child(5){left:var(--a)}
@@ -28,7 +28,7 @@
   const _sp=shootProjectile;shootProjectile=function(w){const c=ult.h?clamp((T0+ult.c*TC)/(T0+TC),0,1):0;
     if(w.ammo==='stones'&&player._shot)player._shot.charge=.55+.6*c;/* a funda também tem volta curta e volta cheia */
     const n=projectiles.length;_sp(w);const p=projectiles[projectiles.length-1];if(projectiles.length<=n||!p)return;p.reta=1;
-    const tr=lockTarget&&!lockTarget.dead&&!mirando(),q=mirando()?ponto():tr?{x:lockTarget.pos.x,y:floorYAt(lockTarget.zone,lockTarget.pos.x,lockTarget.pos.z)+1.2,z:lockTarget.pos.z}:null;
+    const tr=lockTarget&&!lockTarget.dead,q=!tr&&mirando()?ponto():tr?{x:lockTarget.pos.x,y:floorYAt(lockTarget.zone,lockTarget.pos.x,lockTarget.pos.z)+1.2,z:lockTarget.pos.z}:null;
     if(q){const m=p.m.position,fy=floorYAt(player.zone,player.pos.x,player.pos.z)+1.5-V8.agacha*.5;player.yaw=Math.atan2(q.x-player.pos.x,q.z-player.pos.z);m.set(player.pos.x+Math.sin(player.yaw)*.45,fy,player.pos.z+Math.cos(player.yaw)*.45);
       const dx=q.x-m.x,dz=q.z-m.z,L=Math.max(.6,hyp(dx,dz)),V=hyp(p.vel.x,p.vel.z),t=L/V,g=9.5*(p.drop||1),e=tr?0:abre(c),a=Math.atan2(dx,dz)+(Math.random()-.5)*2*e;
       /* a mão compensa a queda; no tiro rápido só até meia distância, e depois a flecha cai antes */
@@ -38,7 +38,9 @@
   const _up=updateProjectiles;updateProjectiles=function(dt){for(const p of projectiles)if(p.reta){const m=p.m.position;if((p.vida=(p.vida||0)+dt)>.05&&solido(p.zone,m.x,m.y,m.z))p.life=0;}_up(dt);for(const p of projectiles)if(p.reta)vira(p);};
   const _tp=V8.tickPoderes;let era=false,aA=-1,cl='';V8.tickPoderes=function(dt){_tp(dt);if(player.charging&&!era)ini=performance.now();era=player.charging;
     const on=mirando();if(on&&V8.aponta&&player.rollT<=0){/* mirando se anda devagar */player.pos.x-=player.vel.x*dt*.45;player.pos.z-=player.vel.z*dt*.45;}
-    let k='';if(on){if((pontoT-=dt)<=0){pontoT=.1;alvo=ponto().quem;}const c=V8.puxada(),a=Math.round(7+innerHeight*(player.weapon.startsWith('besta')?.006:.022)*(1-c));if(a!==aA){aA=a;R.style.setProperty('--a',a+'px');}
+    /* 1ª pessoa sem arma de tiro: só um ponto pequeno; aquece quando o golpe alcança */
+    const so=!on&&V8.fp>.5&&V8.fpOn&&started&&!player.dead&&!V8.cena&&!V8.tela();
+    let k='';if(so){if((pontoT-=dt)<=0){pontoT=.1;alvo=ponto().quem;}k='on so'+(alvo?' alvo':'');}else if(on&&!lockTarget){if((pontoT-=dt)<=0){pontoT=.1;alvo=ponto().quem;}const c=V8.puxada(),a=Math.round(7+innerHeight*(player.weapon.startsWith('besta')?.006:.022)*(1-c));if(a!==aA){aA=a;R.style.setProperty('--a',a+'px');}
       k='on'+(player.reloadT>0||player.atkT>0||arma().ammo&&player[arma().ammo]<=0?' rec':'')+(alvo?' alvo':c>=1?' cheio':'');}else alvo=null;
     if(k!==cl)R.className=cl=k;};
   V8.miraEstado=()=>({on:cl,a:aA,alvo:alvo&&alvo.name,ponto:ponto(),fov:camera.fov,dist:+hyp(camera.position.x-player.pos.x,camera.position.z-player.pos.z).toFixed(2)});

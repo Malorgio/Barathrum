@@ -14,6 +14,17 @@ Atualizado em 27/12/2026, madrugada (cidades, corpos e combate; o resto é de 23
 
 Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer que entrou no jogo: a coluna "Onde está" diz isso.
 
+
+## Próxima frente, por ordem de Felipe (28/12): revisão gráfica e fluidez
+
+| Fase | O que entra | Estado |
+|---|---|---|
+| 1 | Limite de resolução do M1, que os saves desligavam | Feito em 28/12: de 11 a 15 para 23 a 26 FPS no campo |
+| 2 | Medir cidades, campo e litoral na tomada; achar o que mais pesa | Por fazer |
+| 3 | Chegar a 30 FPS no M1 | Por fazer |
+| 4 | Revisão gráfica: folhagem serrilhada ao longe, modelos pobres, emendas | Por fazer |
+| Prova | Rosto vivo na tela, reagindo aos estados | Pronta e desligada; espera Felipe |
+
 ## Resumo
 
 | Frente | Fase aberta agora | Próximo passo |

@@ -4699,7 +4699,8 @@ function applySave(d){
      prison.savedWeapon=WEAPONS[w.prison.savedWeapon]?w.prison.savedWeapon:null;
      prison.savedArmor=ARMORS[w.prison.savedArmor]?w.prison.savedArmor:null;}
    militiaHeat=svNum(w.militiaHeat,0,0,100);}
-  if(d.settings)applySettings(d.settings);
+  /* a qualidade é da máquina, não do save: um save antigo trazia 'alta' e desligava o limite do M1 */
+  if(d.settings)applySettings({...d.settings,quality:undefined});
   invPos={};if(d.invPos&&typeof d.invPos==='object')
     for(const k in d.invPos){const v=d.invPos[k];
       if(v&&Number.isFinite(v.x)&&Number.isFinite(v.y))invPos[k]={x:v.x|0,y:v.y|0};}
@@ -10715,9 +10716,10 @@ camera.far=1900;camera.updateProjectionMatrix();
   if(qSel&&![...qSel.options].some(o=>o.value==='m1')){
     const o=document.createElement('option');o.value='m1';
     o.textContent='Otimizado para M1';qSel.appendChild(o);}
-  if(!localStorage.getItem('barathrum-m1-preset')){
+  /* '2' (28/12/2026): os saves devolviam 'alta' a cada carregamento; volta uma vez ao preset do M1 */
+  if(localStorage.getItem('barathrum-m1-preset')!=='2'){
     settings.quality='m1';persistSettings();
-    localStorage.setItem('barathrum-m1-preset','1');}
+    localStorage.setItem('barathrum-m1-preset','2');}
   if(qSel)qSel.value=settings.quality;
   if(settings.quality==='m1')applyM1();
   const _applyQuality73=applyQuality;
@@ -10726,8 +10728,7 @@ camera.far=1900;camera.updateProjectionMatrix();
     _applyQuality73();};
   const _applySettings73=applySettings;
   applySettings=function(v){
-    if(v&&v.quality==='m1'){settings.quality='m1';persistSettings();
-      syncSettingsUI();applyM1();return;}
+    if(v&&v.quality==='m1')settings.quality='m1';
     _applySettings73(v);};
   /* culling mais justo no preset M1: detalhe longe não mantém draw call */
   const _updateCulling73=updateCulling;
@@ -10746,13 +10747,15 @@ camera.far=1900;camera.updateProjectionMatrix();
   updateSystems=function(dt){
     _updateSystems73(dt);
     const now=performance.now(),ms=now-perf.last;perf.last=now;
-    if(started&&ms>0&&ms<500){
+    /* os primeiros 20 s e os engasgos de carga não contam: baixavam a imagem à toa, e ela não voltava */
+    if(!started)perf.ini=0;else if(!perf.ini)perf.ini=now;
+    if(started&&now-perf.ini>20000&&ms>0&&ms<150){
       perf.frames.push(ms);if(perf.frames.length>900)perf.frames.shift();
       perf.acc+=ms;perf.n++;
       if(perf.acc>3000&&settings.quality==='m1'){
         const avg=perf.acc/perf.n;perf.acc=0;perf.n=0;
-        if(avg>36&&perf.scale>0.62){perf.scale*=0.88;applyM1();}
-        else if(avg<21&&perf.scale<1){perf.scale=Math.min(1,perf.scale*1.07);applyM1();}
+        if(avg>36&&perf.scale>0.72){perf.scale=Math.max(.72,perf.scale*0.88);applyM1();}
+        else if(avg<27&&perf.scale<1){perf.scale=Math.min(1,perf.scale*1.07);applyM1();}
       }
     }
   };
