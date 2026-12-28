@@ -1,0 +1,85 @@
+/* O de Fora, preso (28/12/2026). Ficou tanto tempo contra a grade que a grade ficou nele: a cabeça passou entre duas barras e não volta, os braços saem pelos vãos, a pele fechou por cima do ferro.
+   Metros reais, olha para +z. A porta é osso próprio, solidária ao peito. */
+import {THREE,V,Corpo,cone,ovo,leva,doisOssos,eul,vn,fb,ss,mix,clamp} from '../../chefes/corpo.js';import {relevoP,tronco,pernas,E,TIPOS} from './corpo.js';
+const PI=Math.PI,G=PI/180,H=Math.hypot,{abs,max,min,sin,cos}=Math;
+/* ================= OSSO ================= */
+const ladoR=(s,n)=>({['braco'+n]:['peito',[s*.262,1.500,.030]],['ante'+n]:['braco'+n,[s*.300,1.120,.010]],['mao'+n]:['ante'+n,[s*.305,.700,.040]],['dedos'+n]:['mao'+n,[s*.305,.588,.050]],['ponta'+n]:['dedos'+n,[s*.305,.505,.058]],['polegar'+n]:['mao'+n,[s*.262,.655,.066]],['coxa'+n]:['bacia',[s*.135,.95,-.17]],['canela'+n]:['coxa'+n,[s*.172,.52,-.09]],['pe'+n]:['canela'+n,[s*.187,.095,-.19]],['dedoP'+n]:['pe'+n,[s*.199,.035,-.025]]});
+export const OSSOR={bacia:[null,[0,.98,-.19]],lomba:['bacia',[0,1.14,-.17]],peito:['lomba',[0,1.32,-.04]],porta:['peito',[0,1.45,.300]],nuca:['peito',[0,1.585,.140]],cabeca:['nuca',[0,1.655,.360]],...ladoR(1,'E'),...ladoR(-1,'D')};
+/* barras: três vãos de cada lado do vão da cabeça */
+export const BX=[-.475,-.285,-.095,.095,.285,.475],PZ=.300,PW=.625,PY0=.72,PY1=2.05;
+/* ================= VOLUMES ================= */
+const presoL=()=>{const L=[],f=(b,F,k=.05,m='pele',o={})=>L.push({b,f:F,k,m,...o});
+  /* tronco: largo atrás, amassado na frente. As costas são a parte viva: sem ferro, abertas */
+  f('peito',ovo([0,1.43,.015],[.225,.215,.178],[-.25,0,0]),.08);f('peito',ovo([0,1.445,.145],[.232,.170,.150],[.10,0,0]),.09);f('peito',ovo([0,1.33,.0],[.190,.150,.165],[-.3,0,0]),.09);f('peito',ovo([0,1.575,.015],[.190,.095,.130],[-.2,0,0]),.09);f('lomba',ovo([0,1.17,-.115],[.150,.165,.120],[-.3,0,0]),.09);f('bacia',ovo([0,.985,-.19],[.170,.120,.135]),.08);
+  for(const s of[-1,1]){f('peito',cone([s*.05,1.615,.015],[s*.245,1.545,.020],.052,.058),.06);f('peito',cone([s*.035,1.50,-.155],[s*.215,1.545,-.060],.024,.036),.035);/* omoplata saltada, puxada para trás pelos braços */f('peito',cone([s*.205,1.555,-.070],[s*.115,1.315,-.185],.030,.017),.035);f('peito',cone([s*.050,1.500,-.165],[s*.115,1.315,-.185],.018,.016),.035);f('lomba',cone([s*.055,1.38,-.135],[s*.055,1.00,-.285],.036,.034),.045);f('peito',cone([s*.040,1.60,-.085],[s*.045,1.30,-.165],.034,.036),.045);f('bacia',ovo([s*.080,.975,-.275],[.082,.100,.075]),.05);f('peito',cone([s*.03,1.52,.185],[s*.235,1.565,.075],.017,.021),.028);}
+  for(let i=0;i<9;i++)for(const s of[-1,1]){let q=null;for(let k=0;k<=6;k++){const t=k/6,c=i/8,a=mix(.07,i<6?.72:.72-.13*(i-5),t)*PI,v=[s*sin(a)*(.216-.030*c),1.575-.290*c-.065*t,-.004-.100*c-cos(a)*(.166-.015*c)+.04*t];if(q)f(i<7?'peito':'lomba',cone(q,v,.0105,.0085),.030);q=v;}}
+  for(let i=0;i<17;i++){const t=i/16,y=mix(1.655,.955,t),z=mix(-.075,-.315,ss(-.2,1.1,t))-.050*sin(t*PI),b=y>1.30?'peito':y>1.09?'lomba':'bacia',h=.026+.018*Math.exp(-((t-.12)**2)/.02);f(b,cone([0,y,z+.02],[.006*sin(i*2.7),y-.012,z-h],.024,.0115),.024);}
+  L.push({b:'lomba',menos:1,m:'pele',f:ovo([0,1.12,.055],[.150,.110,.095]),k:.07});
+  /* o peito passou pelos vãos: três gomos de carne na frente da grade, e a pele que fechou por cima do ferro */
+  for(const[x,y,r,h]of[[0,1.440,.066,.105],[-.190,1.455,.062,.090],[.190,1.445,.064,.098]]){f('peito',ovo([x*.95,y,.262],[r,h*1.05,.062]),.050);/* a carne tomou a forma do vão: chata, com a costela marcada */for(let k=0;k<4;k++){const Y=y+h*(.62-.42*k),e=.86-.10*abs(k-1.4);f('peito',cone([x-r*.62*e,Y+.004,.311],[x+r*.62*e,Y-.006,.313],.0165,.0165),.026);}f('peito',ovo([x,y,.298],[r*.92,h*.88,.024]),.030);}
+  for(const[x,y,w]of[[-.095,1.500,.015],[-.095,1.445,.020],[-.095,1.392,.013],[.095,1.512,.013],[.095,1.462,.019],[.095,1.388,.017]]){const s=x<0?-1:1,o=abs(x)>.2;if(!o)f('peito',cone([x-.050,y+.006,.312],[x+.050,y-.004,.314],w,w*.95),.030);else f('peito',cone([x-s*.052,y,.306],[x+s*.012,y-.016,.314],w,w*.55),.026);}
+  /* pescoço: esticado para a frente, comido pela coleira */
+  f('nuca',cone([0,1.580,.075],[0,1.655,.345],.066,.050),.05);for(const s of[-1,1]){f('nuca',cone([s*.090,1.600,.050],[s*.043,1.665,.315],.026,.018),.03);f('nuca',cone([s*.030,1.535,.170],[s*.036,1.610,.340],.014,.013),.022);}for(let i=0;i<5;i++){const t=i/4;f('nuca',cone([0,1.635+.06*t,.06+.22*t],[0,1.662+.068*t,.045+.22*t],.019,.010),.018);}
+  /* cabeça: comprida e estreita, dois sulcos onde as barras a apertaram */
+  const Y=1.665,Z=.470;f('cabeca',ovo([0,Y+.050,Z-.020],[.077,.128,.108],[.18,0,0]),.04);f('cabeca',ovo([0,Y-.055,Z+.034],[.056,.105,.062]),.045);f('cabeca',cone([0,Y,Z-.12],[0,Y+.01,Z-.03],.050,.062),.04);f('cabeca',cone([-.050,Y+.028,Z+.074],[.050,Y+.028,Z+.074],.017,.017),.024);
+  for(const s of[-1,1]){f('cabeca',cone([s*.040,Y-.030,Z+.078],[s*.069,Y-.018,Z+.010],.0125,.011),.02);f('cabeca',cone([s*.070,Y-.030,Z+.005],[s*.060,Y-.115,Z+.002],.012,.012),.028);f('cabeca',cone([s*.060,Y-.115,Z+.002],[s*.020,Y-.172,Z+.066],.012,.014),.026);f('cabeca',cone([s*.075,Y+.018,Z-.035],[s*.070,Y-.028,Z-.028],.010,.007),.012);
+    L.push({b:'cabeca',menos:1,m:'pele',f:cone([s*.098,Y-.10,Z-.055],[s*.098,Y+.15,Z-.030],.028,.028),k:.020});L.push({b:'cabeca',menos:1,m:'pele',f:ovo([s*.031,Y-.004,Z+.090],[.0205,.0215,.026]),k:.016});L.push({b:'cabeca',menos:1,m:'pele',f:ovo([s*.050,Y-.075,Z+.062],[.016,.044,.026]),k:.026});}
+  f('cabeca',cone([0,Y+.014,Z+.082],[0,Y-.044,Z+.099],.010,.0135),.017);f('cabeca',cone([-.021,Y-.172,Z+.066],[.021,Y-.172,Z+.066],.0165,.0165),.02);f('cabeca',cone([-.021,Y-.078,Z+.084],[.021,Y-.078,Z+.084],.0095,.0095),.013);L.push({b:'cabeca',menos:1,m:'pele',f:ovo([0,Y-.112,Z+.082],[.0245,.029,.038]),k:.011});
+  for(const[s,n]of[[1,'E'],[-1,'D']]){const o=k=>OSSOR[k+n][1],P=(k,dx,dy,dz)=>{const q=o(k);return[q[0]+s*dx,q[1]+dy,q[2]+dz];};
+    /* braços: tudo o que ele tem de força. Antebraço comprido demais */
+    f('braco'+n,ovo(P('braco',.006,.004,0),[.068,.078,.072]),.055);f('braco'+n,cone(o('braco'),o('ante'),.044,.034),.05);f('braco'+n,ovo(P('braco',.014,-.17,.030),[.037,.125,.038]),.04);f('braco'+n,ovo(P('braco',.018,-.19,-.032),[.036,.140,.036]),.04);
+    f('ante'+n,ovo(o('ante'),[.039,.046,.042]),.032);f('ante'+n,ovo(P('ante',0,.010,-.036),[.020,.032,.017]),.022);f('ante'+n,cone(o('ante'),o('mao'),.036,.024),.045);f('ante'+n,ovo(P('ante',.018,-.105,.014),[.032,.115,.033]),.035);f('ante'+n,ovo(P('ante',-.012,-.120,-.010),[.028,.115,.030]),.035);f('ante'+n,cone(P('ante',.006,-.13,.032),P('mao',.004,.02,.016),.0085,.0095),.016);f('ante'+n,cone(P('ante',-.010,-.16,.026),P('mao',-.008,.02,.016),.0080,.0085),.016);
+    f('mao'+n,ovo(P('mao',.018,.012,0),[.016,.021,.016]),.018);f('mao'+n,ovo(P('mao',0,-.062,.004),[.047,.070,.021]),.03);
+    [[-.036,.083,.088,.0138],[-.012,.090,.098,.0136],[.012,.086,.092,.0130],[.035,.074,.076,.0118]].forEach(([w,a,c,r],i)=>{const A=P('mao',w*.85,-.050,.008),B=P('dedos',w,-.002+.004*abs(i-1.4)*-1,0),D=P('ponta',w*1.06,.083-a,0),F=[D[0]+s*w*.06,D[1]-c*.9,D[2]+.010];f('mao'+n,cone(A,B,.0120,.0145),.016);f('dedos'+n,ovo(B,[r*1.25,r*1.3,r*1.32]),.013);f('dedos'+n,cone(B,D,r,r*.92),.013);f('ponta'+n,ovo(D,[r*1.15,r*1.2,r*1.15]),.011);f('ponta'+n,cone(D,F,r*.94,r*.66),.011);/* unha partida */f('ponta'+n,cone([F[0],F[1]+.014,F[2]+.002],[F[0],F[1]-.016,F[2]+.004],r*.62,r*.34),.007);});
+    f('polegar'+n,cone(P('mao',-.020,-.018,.012),o('polegar'),.020,.017),.022);f('polegar'+n,cone(o('polegar'),P('polegar',-.020,-.052,.022),.0155,.0135),.013);f('polegar'+n,cone(P('polegar',-.020,-.052,.022),P('polegar',-.018,-.104,.030),.0130,.0078),.011);
+    /* pernas: finas para o peso que levam, joelho torto */
+    f('coxa'+n,cone(o('coxa'),o('canela'),.078,.050),.06);f('coxa'+n,ovo(P('coxa',.012,-.18,.040),[.057,.180,.055]),.05);f('coxa'+n,ovo(P('coxa',-.004,-.19,-.038),[.050,.165,.050]),.05);
+    f('canela'+n,ovo(P('canela',0,.004,.026),[.045,.052,.038]),.036);f('canela'+n,cone(o('canela'),o('pe'),.042,.029),.045);f('canela'+n,ovo(P('canela',.016,-.13,-.044),[.035,.120,.040]),.04);f('canela'+n,ovo(P('canela',-.018,-.14,-.040),[.032,.120,.038]),.04);f('canela'+n,cone(P('canela',0,-.24,-.062),P('pe',0,-.02,-.050),.014,.016),.022);
+    f('pe'+n,ovo(P('pe',.022,.012,0),[.017,.023,.019]),.02);f('pe'+n,ovo(P('pe',0,-.045,-.046),[.033,.042,.038]),.03);f('pe'+n,cone(P('pe',0,-.022,0),P('dedoP',0,.012,0),.036,.028),.04);f('pe'+n,ovo(P('dedoP',.004,.004,-.012),[.047,.025,.032]),.03);for(let i=0;i<5;i++){const w=-.039+.020*i,l=.080-.011*abs(i-.6);f('dedoP'+n,cone(P('dedoP',w,.004,.006),P('dedoP',w*1.3,.014,.040),.0150-.001*i,.0135-.001*i),.012);f('dedoP'+n,cone(P('dedoP',w*1.3,.014,.040),P('dedoP',w*1.45,-.022,.040+l*.55),.0135-.001*i,.0082),.010);}
+    const g=(F,k=.02)=>f('coxa'+n,F,k,'pano',{pr:.020});g(cone(P('coxa',.004,.02,0),P('coxa',.030,-.33,.062),.116,.086),.05);
+  }f('bacia',ovo([0,.985,-.19],[.206,.140,.172]),.05,'pano',{pr:.028});return L;};
+export const fazPreso=async M=>{const C=new Corpo(OSSOR),L=presoL(),mao=/^(mao|dedos|ponta|polegar)/;
+  C.esculpe({L:L.filter(q=>!mao.test(q.b)&&!/^cabeca/.test(q.b)),a:[-.48,-.04,-.50],b:[.48,1.80,.44],st:.0098,mole:.040,alcance:.13,relevo:relevoP});
+  C.esculpe({L:L.filter(q=>/^(cabeca|nuca)/.test(q.b)),a:[-.14,1.44,.27],b:[.14,1.89,.64],st:.0048,mole:.018,alcance:.09,relevo:(x,y,z)=>relevoP(x,y,z)*.45});
+  for(const[s,n]of[[1,'E'],[-1,'D']]){const X=s*.305;C.esculpe({L:L.filter(q=>q.b.endsWith(n)&&(mao.test(q.b)||/^ante/.test(q.b))),a:[X-.12,.36,-.06],b:[X+.12,.80,.16],st:.0052,mole:.013,alcance:.08,relevo:(x,y,z)=>relevoP(x,y,z)*.5});}
+  /* a porta: ferro batido à mão, rasgada embaixo, arrancada do batente */
+  C.peca('porta',o=>{const t=(a,b,r,n=8)=>o.tubo('ferro',a,b,r,n,{tom:.85+.3*vn(a[0]*9,a[1]*7,3)});
+    BX.forEach((x,i)=>{const y0=PY0+[.05,-.06,.16,.10,-.02,.07][i];let q=[x,PY1,PZ];const N=9;for(let k=1;k<=N;k++){const y=mix(PY1,y0,k/N),e=ss(1.10,PY0,y),v=[x+.010*sin(i*2.1+y*5)+[.03,-.05,.06,-.02,.05,-.03][i]*e,y,PZ+[.03,.09,-.04,.05,.10,-.02][i]*e*e];/* no vão da cabeça as barras cederam um dedo */if(abs(x)<.1)v[0]+=Math.sign(x)*.013*Math.exp(-((y-1.68)**2)/.02);t(q,[v[0]+(v[0]-q[0])*.03,v[1]+(v[1]-q[1])*.03,v[2]+(v[2]-q[2])*.03],.0172-.004*e*(k===N?1:0),10);q=v;}});
+    const faixa=y=>{o.caixa('ferro',0,y-.003,PZ-.021,PW*2,.044,.011,{b:.002,tom:.9});o.caixa('ferro',0,y,PZ+.021,PW*2,.046,.011,{b:.002,tom:.95});for(const x of BX)o.esfera('ferro',x,y,PZ+.029,.0135,{nu:8,nv:5,am:.1});};
+    faixa(1.985);faixa(1.165);/* a de baixo parou no meio */o.caixa('ferro',-.40,.865,PZ+.021,.45,.044,.011,{b:.002});
+    for(const s of[-1,1]){const y=s>0?.78:.66;o.caixa('ferro',s*PW,(PY1+.02+y)/2,PZ,.040,PY1+.02-y,.034,{b:.004,tom:.9});}
+    o.caixa('ferro',0,PY1+.02,PZ,PW*2+.04,.040,.034,{b:.004});
+    /* dobradiças com o pino, e a fechadura que ninguém abriu */for(const y of[1.86,1.02]){o.tubo('ferro',[PW+.035,y-.065,PZ],[PW+.035,y+.065,PZ],.021,10,{});o.caixa('ferro',PW-.07,y,PZ+.024,.21,.050,.010,{b:.002});}
+    o.caixa('ferro',-.545,1.375,PZ+.012,.150,.215,.062,{b:.006,tom:1.05});o.caixa('ferro',-.545,1.375,PZ+.046,.120,.180,.008,{b:.002,tom:.75});o.esfera('ferro',-.545,1.395,PZ+.052,.018,{nu:8,nv:5,am:0,tom:.2});for(const[a,b]of[[-1,-1],[1,-1],[1,1],[-1,1]])o.esfera('ferro',-.545+a*.048,1.375+b*.078,PZ+.051,.008,{nu:6,nv:4,am:0});});
+  /* coleira e algemas */
+  const anelF=(o,c,ex,ey,r1,r2,g,n=26)=>{let q=null;for(let k=0;k<=n;k++){const a=k/n*2*PI,p=[0,1,2].map(i=>c[i]+ex[i]*cos(a)*r1+ey[i]*sin(a)*r2);if(q)o.tubo('ferro',q,p,g,7,{});q=p;}};
+  C.peca('nuca',o=>{for(const d of[-.017,0,.017])anelF(o,[0,1.640+d*.25,.215+d],[1,0,0],[0,.962,-.272],.084,.088,.0125);for(let k=0;k<3;k++)o.tubo('ferro',[0,1.722,.196-.004*k],[0,1.755,.170-.004*k],.011,6,{});});
+  for(const[s,n]of[[1,'E'],[-1,'D']])C.peca('ante'+n,o=>{for(const d of[-.020,0,.020])anelF(o,[s*.305,.752+d,.036],[1,0,0],[0,0,1],.040,.038,.0095,20);});
+  /* olhos secos, dentes */
+  C.peca('cabeca',o=>{for(const s of[-1,1])o.esfera('osso',s*.031,1.659,.5395,.0122,{nu:12,nv:8,am:0,tom:.34});for(const[y,d]of[[1.572,1],[1.538,-1]])for(let i=0;i<7;i++){const x=(i-3)*.0062;if(d<0&&i===2)continue;o.caixa('osso',x,y,.549-.7*x*x*8,.0052,.013,.006,{b:.0015,tom:.75+.3*vn(i,d,2)});}});
+  C.peca('bacia',o=>{let q=null;for(let k=0;k<=30;k++){const a=k/30*2*PI,p=[sin(a)*.196,1.075+.008*sin(a*2)-.02*cos(a),-.18+cos(a)*.165];if(q)o.tubo('fio',q,p,.011,7,{});q=p;}});
+  polosR(C);C.fecha(M);C.tri|=0;return C;};
+export const polosR=C=>{for(const n in OSSOR)C.polos[n]=V(0,0,1);for(const n of'ED')C.polos['braco'+n]=V(0,0,-1);};
+/* ================= POSE DO PRESO ================= maos: ponto do punho; seg = quanto a mão está fechada na barra; dE/D = [dedos, pontas, polegar] */
+const PUNHO=V(0,-.086,.043);
+export const poseR=(C,p)=>{tronco(C,p,OSSOR,[['lomba','l'],['peito','p'],['nuca','n'],['cabeca','c']]);const Rp=C.rotDe('peito');C.gira('porta',Rp.clone());/* a cabeça não sai do vão: gira pouco e acompanha a porta */{const q=Rp.clone().multiply(E([p.n[0],p.n[1],p.n[2]]));C.gira('nuca',q);C.gira('cabeca',q.clone().multiply(E([p.c[0],p.c[1],p.c[2]])));}
+  let s=pernas(C,p,OSSOR);for(const[n,sg]of[['E',1],['D',-1]]){const k=p['s'+n]??0,T=V(...p['mao'+n]);let Q=E(p['g'+n]);const d=p['d'+n].slice(),polo=V(...p['po'+n]).applyAxisAngle(V(0,1,0),p.b[1]*G);
+    if(k>0){const q=leva(V(0,-1,0),V(0,0,1),V(-sg*.95,.30,0).applyQuaternion(Rp),V(0,.0,-1).applyQuaternion(Rp)),w=C.ponto('porta',[sg*.285,p.yb+(sg>0?.05:-.04),PZ]).sub(PUNHO.clone().applyQuaternion(q));T.lerp(w,k);Q.slerp(q,k);const F=[92,74,50];for(let i=0;i<3;i++)d[i]=mix(d[i],F[i],k);}
+    s=max(s,doisOssos(C,'braco'+n,'ante'+n,'mao'+n,T,polo).folga);C.gira('mao'+n,Q);C.gira('dedos'+n,Q.clone().multiply(E([-d[0],0,0])));C.gira('ponta'+n,Q.clone().multiply(E([-d[0]-d[1],0,0])));C.gira('polegar'+n,Q.clone().multiply(E([-d[2]*.6,0,sg*d[2]*.5])));}
+  C.aplica();return s;};
+/* ================= GRILHÕES ================= corrente com peso: ponta A presa ao corpo, ponta B presa ao mundo ou solta com um naco de pedra */
+export const ELO=.095;
+export class Grilhao{
+  constructor(n,chao,S=1){this.n=n;this.chao=chao;this.S=S;this.P=Array.from({length:n+1},()=>V(0,0,0));this.O=this.P.map(p=>p.clone());this.L=ELO*S;}
+  poe(a,b){for(let i=0;i<=this.n;i++){const k=i/this.n,p=this.P[i].copy(a).lerp(b,k);p.x+=.25*Math.sin(k*9)*Math.sin(k*PI);p.z+=.25*Math.cos(k*7)*Math.sin(k*PI);p.y=max(p.y,this.chao(p.x,p.z)+.02);this.O[i].copy(p);}for(let i=0;i<30;i++)this.anda(1/60,a,b);}
+  anda(dt,a,b){const h=min(dt,.034),P=this.P,n=this.n,d=V(0,0,0);if(h>0)for(let i=0;i<=n;i++){const p=P[i],o=this.O[i],y0=this.chao(p.x,p.z)+.018*this.S,c=p.y<=y0+.01?.62:.985,vx=(p.x-o.x)*c,vy=(p.y-o.y)*.985,vz=(p.z-o.z)*c;o.copy(p);p.x+=vx;p.y+=vy-9.8*h*h;p.z+=vz;}
+    /* vai e volta: a corrente comprida fecha em poucas passadas */for(let k=0;k<10;k++){P[0].copy(a);if(b)P[n].copy(b);for(let j=0;j<n;j++){const i=k%2?n-1-j:j,p=P[i],q=P[i+1];d.copy(q).sub(p);const l=d.length()||1e-6,e=(l-this.L)/l;if(e<0&&k<8&&l>this.L*.6)continue;const wa=i===0?0:1,wb=i+1===n?(b?0:.08):1,w=wa+wb||1;p.addScaledVector(d,e*wa/w);q.addScaledVector(d,-e*wb/w);}}
+    P[0].copy(a);for(let i=1;i<=n;i++){const p=P[i],y=this.chao(p.x,p.z)+(i===n&&!b?.09:.018)*this.S;if(p.y<y)p.y=y;}}
+  veste(M,i0){const m=new THREE.Matrix4(),X=V(0,0,0),Y=V(0,0,0),Z=V(0,0,0),c=V(0,0,0);for(let i=0;i<this.n;i++){const a=this.P[i],b=this.P[i+1];Z.copy(b).sub(a).normalize();X.copy(abs(Z.y)>.93?V(1,0,0):V(0,1,0)).cross(Z).normalize();Y.copy(Z).cross(X);if(i%2){c.copy(X);X.copy(Y);Y.copy(c).negate();}c.copy(a).add(b).multiplyScalar(.5);m.makeBasis(X.multiplyScalar(this.S),Y.multiplyScalar(this.S),Z.multiplyScalar(this.S)).setPosition(c);M.setMatrixAt(i0+i,m);}M.instanceMatrix.needsUpdate=true;}
+}
+/* um elo: anel esticado em z */
+export const geoElo=()=>{const P=[],N=[],I=[],m=14,k=6,r=.0125,A=.030,B=.0405;for(let i=0;i<=m;i++){const a=i/m*2*PI,sx=sin(a),cz=cos(a),x=sx*A,z=cz*.026+Math.sign(cz)*min(1,abs(cz)*3)*(B-.026);for(let j=0;j<=k;j++){const b=j/k*2*PI,nx=sx*cos(b),nz=cz*cos(b),ny=sin(b);P.push(x+nx*r,ny*r,z+nz*r);N.push(nx,ny,nz);if(i<m&&j<k){const u=i*(k+1)+j;I.push(u,u+k+1,u+1,u+1,u+k+1,u+k+2);}}}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setIndex(I);return g;};
+export const COLEIRA=[0,1.760,.160];
+/* cabelo e trapo */
+export const FIOSR=(()=>{let k=11;const r=()=>{k=(k*16807)%2147483647;return k/2147483647;},A=[];for(let i=0;i<46;i++){const s=r()<.5?-1:1,z=.40+.10*r();A.push(['cabeca',[s*(.020+.045*r()),1.765+.02*r(),z],.24+.36*r(),.0075,6]);}for(let i=0;i<14;i++)A.push(['cabeca',[(r()-.5)*.05,1.492,.535+.01*r()],.14+.16*r(),.007,5]);for(let i=0;i<12;i++){const a=r()*6.283;A.push(['bacia',[sin(a)*.185,.95,-.18+cos(a)*.15],.26+.32*r(),.045+.05*r(),6]);}for(const n of'ED')for(let i=0;i<3;i++)A.push(['coxa'+n,[(n==='E'?1:-1)*(.16+.04*r()),.63,-.10-.03*i],.14+.18*r(),.035+.03*r(),5]);return A;})();
+TIPOS.preso=[OSSOR,polosR];

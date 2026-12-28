@@ -5,15 +5,15 @@
    Nenhum dos dois tem casa: todas as peças são do território (89zyb). Não gravam nada. */
 {
   const G=V8.par,{V,mix,clamp,ss}=V8.gundar,{li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA;
-  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z);
+  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>player.zone===Zn?groundH(x,z):floorYAt(player.zone,x,z);
   /* empurrão no jogador, um para os dois */let emp=null;const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.32};};
   const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},folga=()=>new Promise(r=>setTimeout(r));
   /* fotos e materiais: uma vez só para todas as peças; a tinta da terra precisa de material próprio, então cada peça tem o seu */
   let fotos=null;const texturas=()=>fotos||(fotos=(async()=>{const[Q,R]=await Promise.all([__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),TX={};await Promise.all([['couro',Q],['feltro',R],['canhamo',R]].flatMap(([n,D])=>['c','n'].map(async c=>{const x=await TL.loadAsync(D[n+'-'+c]);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=c==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;TX[n+'-'+c]=x;})));return TX;})());
   let partes=null;const pecas=()=>partes||(partes=(async()=>{const P=await __pacote('par'),o={};for(const n of['conta','puxa','elo','garra'])o[n]=await V8.gundar.desempacota(bytes(P[n]));return o;})());
   /* o bestiário desenhava o corpo antigo: a gravura agora vem pronta (previas/inimigos/par/gravura.html). Até chegar, fica em branco */
-  const G_=V8.gravuraFixa=Object.assign(V8.gravuraFixa||{},{contaOlhos:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});G_.puxa=G_.contaOlhos;
-  {const _tb=toggleBestiary;let ja=0;toggleBestiary=function(...a){if(!ja){ja=1;__pacote('par').then(P=>{const v=G_.puxa;G_.contaOlhos='data:image/webp;base64,'+P['gravura-conta'];G_.puxa='data:image/webp;base64,'+P['gravura-puxa'];document.querySelectorAll('#v8bf img').forEach(i=>{if(i.src===v){const b=document.querySelector('#v8bl button.on');if(b)i.src=G_[b.dataset.k]||v;}});}).catch(e=>console.error('gravura',e));}return _tb.apply(this,a);};}
+  const G_=V8.gravuraFixa=Object.assign(V8.gravuraFixa||{},{contaOlhos:'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='});G_.puxa=G_.preso=G_.contaOlhos;
+  {const _tb=toggleBestiary;let ja=0;toggleBestiary=function(...a){if(!ja){ja=1;__pacote('par').then(P=>{const v=G_.puxa;G_.contaOlhos='data:image/webp;base64,'+P['gravura-conta'];G_.puxa='data:image/webp;base64,'+P['gravura-puxa'];G_.preso='data:image/webp;base64,'+P['gravura-preso'];document.querySelectorAll('#v8bf img').forEach(i=>{if(i.src===v){const b=document.querySelector('#v8bl button.on');if(b)i.src=G_[b.dataset.k]||v;}});}).catch(e=>console.error('gravura',e));}return _tb.apply(this,a);};}
   const pano=c=>new THREE.MeshStandardMaterial({color:c,roughness:.9,side:THREE.DoubleSide,vertexColors:true});
 
   /* golpe no jogador. o: tira = fôlego do escudo, solto = não se defende, forca */
@@ -21,12 +21,13 @@
     if(!o.solto&&parryT>0&&frente){damagePlayer(1,{attackerName:a.T.n});V8.som('tabua',p.x,p.z,{v:.9,rate:1.2});return'aparou';}parryT=0;V8.danoDe&&V8.danoDe(p.x-dx*5,p.z-dz*5);let d=V8.vidaRef()*pct/100;
     if(!o.solto&&player.blocking&&player.st>0&&frente){player.st-=player.maxSt*o.tira;V8.som('tabua',p.x,p.z,{v:.8,rate:.75});if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.7;d*=.5;}else d*=.14;}
     joga(dx,dz,o.forca||2);const b=player.blocking;player.blocking=false;if(d>=1)damagePlayer(d,{trueDmg:true,attackerName:a.T.n});player.blocking=b;hitStopT=Math.max(hitStopT,.045);camShake=Math.max(camShake,.08+pct*.008);V8.som('morde',p.x,p.z,{v:.6,rate:.7});return'feriu';};
-  const livre=()=>player.rollT<=0&&!player.dead&&player.zone===Zn;
+  const livre=(z=Zn)=>player.rollT<=0&&!player.dead&&player.zone===z;
 
   /* ================= O QUE OS DOIS TÊM EM COMUM ================= */
   class Bicho{
     constructor(L,T,MV){this.L=L;this.T=T;this.MV=MV;this.S=RG;this.est='longe';this.rel=0;}
-    get D(){return this.F&&player.zone===Zn?H(this.x-player.pos.x,this.z-player.pos.z):1e9;}
+    get Zn(){return this.T.zona||Zn;}
+    get D(){return this.F&&player.zone===this.Zn?H(this.x-player.pos.x,this.z-player.pos.z):1e9;}
     casa(){const F=this.F;Object.assign(this,{x:F.X,z:F.Z,yaw:F.yaw,clip:this.T.parado,t:sorte(0,4),p:null,ant:null,bl:0,bd:.3,feito:{},est:'calmo',cd:1.5,troca:sorte(4,10),alvo:null,mT:0,sT:sorte(4,12),hp:this.T.hp,ve_:0});}
     som(n,o){V8.som(n,this.x,this.z,o);}
     muda(c,bd=.3,t=0){if(this.clip===c&&this.MV[c].laco)return;this.ant=this.p;this.bl=this.bd=bd;this.clip=c;this.t=t;this.feito={};}
@@ -39,13 +40,13 @@
       if(terrainAt(Zn,X,Z).water||Math.abs(chao(X,Z)-chao(this.x,this.z))>1.1*Math.max(.05,v*dt)+.06||V8.proibido&&V8.proibido(X,Z,1)){this.alvo=null;return false;}const q=new THREE.Vector3(X,0,Z);collide(q,.6,Zn);this.x=q.x;this.z=q.z;return true;}
     passeia(dt,vel,raio){this.troca-=dt;if(this.alvo){if(H(this.alvo[0]-this.x,this.alvo[1]-this.z)<1||this.troca<-22){this.alvo=null;this.troca=sorte(9,22);}else{this.vai(this.alvo[0],this.alvo[1],vel,dt,40);return;}}this.muda(this.T.parado,.7);if(this.troca<0){const a=sorte(0,6.28),r=sorte(4,raio);this.alvo=[this.F.X+Math.sin(a)*r,this.F.Z+Math.cos(a)*r];this.troca=0;}}
     ponto(n,v){return this.C.pos[n].clone().add(v?v.clone().applyQuaternion(this.C.rotDe(n)):V(0,0,0)).applyMatrix4(this.C.g.matrixWorld);}
-    nasce(){if(this.e)return;const T=this.T;this.e={k:{g:this.C.g},pos:new THREE.Vector3(this.x,0,this.z),home:new THREE.Vector3(this.F.X,0,this.F.Z),yaw:this.yaw,hp:this.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.lume,hitDone:false,zone:Zn,dmg:18,speed:1.6,alert:0,aggro:0,name:V8.nomeTerra(T.n,this.L.terra),boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:T.k,baseName:T.n,zoneId:null,posture:1e6,eco:true,par:this,brain:()=>{}};enemies.push(this.e);}
+    nasce(){if(this.e)return;const T=this.T;this.e={k:{g:this.C.g},pos:new THREE.Vector3(this.x,0,this.z),home:new THREE.Vector3(this.F.X,0,this.F.Z),yaw:this.yaw,hp:this.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.lume,hitDone:false,zone:this.Zn,dmg:18,speed:1.6,alert:0,aggro:0,name:V8.nomeTerra(T.n,this.L.terra),boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:T.k,baseName:T.n,zoneId:null,posture:1e6,eco:true,par:this,brain:()=>{}};enemies.push(this.e);}
     tira(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
     poe(dt){this.posa();const C=this.C,g=chao(this.x,this.z);C.g.position.set(this.x,g,this.z);C.g.rotation.y=this.yaw;C.g.updateMatrixWorld(true);this.pose();C.g.updateMatrixWorld(true);if(this.perto){if(this.novo)this.fios.poe(C);else if(dt>0)this.fios.anda(C,dt);}this.extra(dt);this.novo=0;if(this.e&&!this.preso){this.e.pos.set(this.x,0,this.z);this.e.yaw=this.yaw;}}
     /* tira o dano e mostra; devolve true se era o fim */
     sangra(dano,f=1){const e=this.e,h=e.hp;let d=Math.max(1,Math.round(dano*f));e.hp=h+1e5;this.L._de(e,d,0);d=h+1e5-e.hp;e.hp=h;spawnBurst(e.pos.x,chao(e.pos.x,e.pos.z)+1.3,e.pos.z,0x3a1a16,7);e.hurtT=.12;if(h-d<=0){this.morre();return true;}e.hp=this.hp=h-d;return false;}
     morre(){const e=this.e;this.L.fim=1;this.est='morto';this.preso=0;this.mT=0;this.muda('morte',.15);e.pos.set(this.x,0,this.z);e.hp=1;this.L._de(e,9999,0);if(!e.dead)e.dead=true;e.state='idle';if(lockTarget===e)lockTarget=null;V8.saber(this.T.ficha,this.quebrou?4:3);this.morreu&&this.morreu();}
-    empurra(r=.62){const p=player.pos,dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);r*=RG;if(d<r&&d>.001&&player.zone===Zn){p.x+=dx/d*(r-d);p.z+=dz/d*(r-d);}}
+    empurra(r=.62){const p=player.pos,dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);r*=RG;if(d<r&&d>.001&&player.zone===this.Zn){p.x+=dx/d*(r-d);p.z+=dz/d*(r-d);}}
     quadro(dt){this.rel+=dt;const d=this.D;this.perto=camera.position.distanceTo(this.C.g.position)<60;const l=camera.position.distanceTo(this.C.g.position)<20;if(l!==this.fino){this.fino=l;this.C.detalhe(l?0:1);}if(!this.perto)this.novo=1;this.fios.m.visible=this.perto;
       if(this.e&&!this.e.dead&&!enemies.includes(this.e))enemies.push(this.e);if(dt<=0)return;this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.cd-=dt;if(this.e)this.e.hurtT=Math.max(0,this.e.hurtT-dt);
       if(this.est==='morto'){this.mT+=dt;if(this.mT<this.MV.morte.dur+3)this.poe(dt);return;}
@@ -55,6 +56,7 @@
       if((this.sT-=dt)<0){this.sT=sorte(9,17);if(d<40)this.som(this.T.voz[0],{v:this.T.voz[1],rate:this.T.voz[2],ref:8,max:46,prio:1,legenda:Math.random()<.4?this.T.voz[3]:null});}}
   }
 
+  V8.parBase={Bicho,fere,texturas,folga,bytes,pano,chao,livre,volta,sorte};/* O de Fora, preso (88zp), usa o mesmo esteio */
   /* ================= O MOLDE ================= */
   const faz=(nome,T,MV,Classe)=>V8.molde(nome,COPIA=>{const L={L:[],ok:0,ms:0,acertos:0,fim:0,levado:0,_de:COPIA?COPIA.de:damageEnemy};let fase=0,longe=1;const raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);const a=new Classe(L,T,MV);L.L.push(a);
     if(!COPIA)damageEnemy=function(e,dano,k){if(!e.par||e.par.e!==e||e.par.T!==T)return L._de(e,dano,k);if(!e.dead&&e.par.est!=='morto')e.par.leva_(dano);};
@@ -156,5 +158,5 @@
   }
   faz('contaolhos',{n:'O Conta-Olhos',k:'contaolhos',ficha:'contaOlhos',hp:270,lume:150,parado:'conta',passo:'anda',voz:['sussurro',.45,.62,'alguém conta baixinho']},G.MC,Conta);
   faz('puxa',{n:'O Que Puxa',k:'puxa',ficha:'puxa',hp:300,lume:160,parado:'espera',passo:'sirga',voz:['folego',.45,.5,'ar entrando onde não há nariz']},G.MP,Puxa);
-  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(dt>0&&emp){dt=Math.min(dt,.05);player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Zn);if((emp.t-=dt)<=0)emp=null;}};
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(dt>0&&emp){dt=Math.min(dt,.05);player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,player.zone);if((emp.t-=dt)<=0)emp=null;}};
 }

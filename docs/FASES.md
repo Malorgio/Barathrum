@@ -334,7 +334,7 @@ Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
 | 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12; falta medir a pé as paradas isoladas |
-| 7b | Fantasmas, Mãe do Charco e guardas das ruínas pela ilha; **O Conta-Olhos** e **O Que Puxa** recriados do zero | No jogo e na `main` desde 28/12 |
+| 7b | Fantasmas, Mãe do Charco e guardas das ruínas pela ilha; **O Conta-Olhos**, **O Que Puxa** e **O de Fora, preso** recriados do zero; areia das dunas sem xadrez | No jogo e na `main` desde 28/12 |
 | 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))
