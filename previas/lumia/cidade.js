@@ -114,10 +114,8 @@ export function cidade(THREE){
       const m=monte('terra'),K=60,J=6,b=m.p.length/3;for(let j=0;j<=K;j++)for(let i=0;i<=J;i++){const z=mix(z0-w,z1+w,j/K),t=z<z0?(z0-z)/w:z>z1?(z-z1)/w:0,e=(w-.1)*Math.sqrt(max(0,1-t*t)),q=mix(-1,1,i/J),y=.30+.16*(1-q*q)*(1-t*t)+.05*sin(z*2.3+q*4+s);vert(m,[x+q*e,y,z],[0,1,0],x+q*e,z,1);}for(let j=0;j<K;j++)for(let i=0;i<J;i++){const p=b+j*(J+1)+i,q=p+J+1;m.i.push(p,q,q+1,p,q+1,p+1);}CANT.push([x,z0,z1,w]);}};
   /* a chegada é rente ao chão: o piso desenha o quadrado de 10 m e a moldura */
   const assento=()=>{const{x,z}=P.profeta,f=new Reta(x,z,PI);/* bloco de pedra baixo e gasto: não é trono */prisma(f,'talhaI',0,0,[[.10,-.02],[.10,.08],[.05,.11]],.99,.69,.9);prisma(f,'talhaI',0,-.02,[[-.02,.10],[.0,.16],[-.01,.38],[.03,.42],[.03,.485],[-.02,.52]],.96,.66,.95);};
-  /* a descida para o nível -1: duas folhas de ferro rentes ao chão, atrás do assento. De quem chega, o Profeta a esconde */
-  const tampa=()=>{const f=new Reta(0,P.tampa.z,0),[w,d]=P.tampa.vao,b=.16;for(const s of[-1,1]){prisma(f,'talhaI',s*(w/2+b/2),0,[[.02,-.01],[.02,.018],[0,.03]],b,d+2*b,.8,1);prisma(f,'talhaI',0,s*(d/2+b/2),[[.02,-.01],[.02,.018],[0,.03]],w,b,.8,1);
-      /* a folha, as cintas rebitadas e a argola deitada */const c=s*w/4;prisma(f,'ferro',c,0,[[0,-.01],[0,.016]],w/2-.014,d-.012,3.2,1);for(const v of[-.40,0,.40]){prisma(f,'ferro',c,v*d,[[0,.014],[0,.026],[-.006,.030]],w/2-.05,.085,5,1);for(let k=0;k<4;k++)torno(c+(k-1.5)*w/9,P.tampa.z-v*d,'ferro',[[.020,.028],[.018,.036],[.002,.042]],6,{ton:6});}
-      const L=[];for(let k=0;k<=14;k++){const a=k/14*TAU;L.push([s*.15+.075*cos(a),.036,P.tampa.z-.2*d+.075*sin(a)]);}vara('ferro',L,.010,5,7);torno(s*.15,P.tampa.z-.2*d-.075,'ferro',[[.030,.016],[.026,.040],[.004,.048]],8);}};
+  /* a escotilha do nível -1, atrás do assento: aqui só a moldura de pedra. As folhas de ferro giram, e estão em galeria.js */
+  const tampa=()=>{const{x,z0,z1,vao:w}=P.tampa,f=new Reta(x,(z0+z1)/2,0),d=z1-z0,b=.16;for(const s of[-1,1]){prisma(f,'talhaI',s*(w/2+b/2),0,[[.02,-.01],[.02,.018],[0,.03]],b,d+2*b,.8,1);prisma(f,'talhaI',0,s*(d/2+b/2),[[.02,-.01],[.02,.018],[0,.03]],w,b,.8,1);}};
   /* ================= LAMPIÃO (um só, repetido) ================= */
   const lampiao=()=>{const L=erguer(THREE),o=new L.Reta(0,0,0),{torno,vara,prisma}=L,hex=(r,y)=>Array.from({length:7},(_,i)=>[r*sin(i*TAU/6),y,-r*cos(i*TAU/6)]);
     torno(0,0,'talha',[[.62,-.02],[.62,.12],[.56,.16],[.56,.30],[.48,.36],[.44,.52],[.36,.58]],8,{face:1});

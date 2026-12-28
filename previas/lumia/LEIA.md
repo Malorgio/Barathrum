@@ -16,7 +16,7 @@ Todos os ambientes foram aprovados por Felipe em 28/12. **O jogo usa estes mesmo
 
 `python3 ferramentas/servidor.py 8841` na raiz do repositório e, no navegador, `http://localhost:8841/previas/lumia/`.
 
-WASD anda, Shift corre, arrastar olha. As teclas 1 a 9 mostram as câmeras (exterior, praça, chegada, beira, templo, baixo, nave, nomes, cântaro) e 0 volta a andar. Níveis de baixo: G galeria, F fresta, C cisterna, L lenha e sal, V velas e rede, B escada em caracol, H câmara da haste, O o furo, P pilares. J põe a pessoa de pé na câmara, que não tem porta. `?cam=praca` abre direto numa câmera.
+WASD anda, Shift corre, arrastar olha. `K` abre e fecha a escotilha atrás do assento. As teclas 1 a 9 mostram as câmeras (exterior, praça, chegada, beira, templo, baixo, nave, nomes, cântaro) e 0 volta a andar. Níveis de baixo: G galeria, F fresta, C cisterna, L lenha e sal, V velas e rede, B escada em caracol, H câmara da haste, O o furo, P pilares. J põe a pessoa de pé na câmara, que não tem porta. `?cam=praca` abre direto numa câmera.
 
 ## Medidas
 
@@ -46,7 +46,7 @@ A origem é o eixo da haste, no nível da praça: `x` para leste, `z` para o sul
 | Colunatas, largura | 6 | 6 |
 | Nível -1: piso e diâmetro | -7 e 96 | -7 e 96 |
 | Nível -1: poço fechado, janelas | 46,2 e 12 | 46,2 e 12 |
-| Nível -1: quadro da escada | 16,2 x 15,3 | 16,64 x 15,02 |
+| Nível -1: quadro da escada | 16,2 x 15,3 | mudou em 28/12: o lance que sobe veio para o meio e chega à praça pela escotilha |
 | Nível -2: piso e diâmetro | -14 e 72 | -14 e 72 |
 | Nível -2: cisterna | 30,4 x 18,8 | 30,4 x 18,8 |
 | Nível -2: depósito, largura | 17,8 | 18,68 (com a cornija) |
