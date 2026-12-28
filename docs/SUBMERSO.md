@@ -62,8 +62,11 @@ Sete achados, só com itens e raridades que já existiam (`V8.achados.saque`) e 
 | `src/v8/89zzr2-submerso-ceu.js` | superfície vista de baixo e poeira viva |
 | `src/v8/89zzs-submerso-mergulho.js` | hora e tempo, colisão do corpo e da câmera, ar preso, baús, save |
 | `src/v8/89zzt-submerso-aguas.js` | a mesma linguagem nas outras águas |
+| `src/v8/89zzu-submerso-barcos.js` | os dois barcos afundados pequenos, com um achado cada |
 
-Em arquivos antigos só entraram ganchos: `89zy-nado.js`, `70-comandos.js`, `84f-costa.js`, `89zs-achados.js` e `build.py`.
+Em arquivos antigos só entraram ganchos: `89zy-nado.js`, `70-comandos.js`, `84f-costa.js`, `89zs-achados.js`, `89zzj-canal.js` (só dá nome à folha d'água) e `build.py`.
+
+**Custo da cor da água.** O pedaço de `12z` vai em todos os materiais do jogo, então ali só mora a perda de cor. Raio, rede de luz e ruído ficam atrás de `AG_FOTO`, que só os materiais do fundo ligam. Não ponha conta nova fora desse `#ifdef`: ela pesa também em terra.
 
 A obra só começa a ser feita a 600 m da baía, aos poucos, e debaixo d'água a ilha não se desenha.
 
@@ -78,6 +81,8 @@ Mesma luz e mesmo mergulho, caráter próprio. As plantas nascem em volta de que
 | Fiorde de Hrafnvik | azul fundo, a vista mais longa | alga alta, pedra escura, ouriço, bacalhau em cardume |
 | Mar do norte | azul frio | pedra, tufo vermelho, ouriço, estrela |
 | Resto da costa | verde do Seixo | relva marinha, pedra, prata em cardume |
+
+A lagoa chega a 30 m de fundo (medido em −3600, 670). Dois barcos pequenos afundados, um no fiorde e um no lago de Salmoura, guardam um achado cada.
 
 ## Provas na bancada (27/12/2026)
 

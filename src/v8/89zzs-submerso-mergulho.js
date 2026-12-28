@@ -38,7 +38,7 @@ if(V8.submerso&&V8.nado){
   /* ================= SÓ O QUE A ÁGUA DEIXA VER ================= */
   /* debaixo d'água na baía a ilha não se desenha: nem chão grosso, nem mata, nem a folha do mar */
   const guarda=new Set(),esc=[];S.guarda=guarda;const fica=o=>o.isLight||o===P.g||o===S.raiz||o===S.ceu||guarda.has(o)||o.isPoints&&o.renderOrder===6||o.userData.submerso;
-  const _re=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!N.sub||!S.est.sub)return _re.apply(this,arguments);esc.length=0;if(!S.est.fundo){/* nas outras águas a terra fica; só a folha d'água de fora é que não se vê por baixo */for(const o of scene.children)if(o.visible&&o.parent!==P.g&&(o===V8.mar||o===V8.lagoSul||o===V8.canalAgua||o.isMesh&&o.material&&(o.material.isShaderMaterial||o.material.side===THREE.BackSide)&&!o.userData.keep&&!o.userData.tag&&largo(o))){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}}for(const o of scene.children)if(o.visible&&!fica(o)&&!S.solto(o)){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}};
+  const _re=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!N.sub||!S.est.sub)return _re.apply(this,arguments);esc.length=0;if(!S.est.fundo){/* nas outras águas a terra fica; só a folha d'água de fora é que não se vê por baixo */for(const o of[V8.mar,V8.lagoSul,V8.canalAgua])if(o&&o.visible){o.visible=false;esc.push(o);}for(const o of scene.children)if(o.visible&&o.parent!==P.g&&(o.isMesh&&o.material&&(o.material.isShaderMaterial||o.material.side===THREE.BackSide)&&!o.userData.keep&&!o.userData.tag&&largo(o))){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}}for(const o of scene.children)if(o.visible&&!fica(o)&&!S.solto(o)){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}};
   /* peça pequena e perto de quem mergulha fica (o que ele largou, o que boia ali) */
   const largo=o=>{if(!o.isMesh||!o.geometry)return false;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const b=o.geometry.boundingSphere;return!!b&&b.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>8;};
   S.solto=o=>{if(o.userData.tag||o.userData.keep||largo(o))return false;const p=o.position;return(p.x||p.z)&&hyp(p.x-player.pos.x,p.z-player.pos.z)<40;};
@@ -78,7 +78,7 @@ if(V8.submerso&&V8.nado){
 
   /* ================= O TEMPO ================= */
   let tS=14,tN=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const pe=perto();S.est.perto=pe;if(!pe){S.raiz.visible=false;S.est.fundo=false;return;}
-    S.comeca();if(!S.pronta()){S.avanca(N.sub?9:4);if(S.pronta()){ergueBaus();poeBolsas();}S.raiz.visible=false;if(!S.pronta())return;}
+    S.comeca();if(!S.pronta()){S.avanca(N.on?10:hyp(player.pos.x-F.x,player.pos.z-F.z)<180?7:4);if(S.pronta()){ergueBaus();poeBolsas();}S.raiz.visible=false;if(!S.pronta())return;}
     const q=noFundo(),[a,b]=S.local(player.pos.x,player.pos.z),sub=!!N.sub&&!!q;S.est.fundo=sub;S.raiz.visible=true;
     if((tN-=dt)<=0||sub!==S.est.antes){tN=.25;S.est.antes=sub;for(const[m,x,z,r]of S.pecas){const d=hyp(x-a,z-b);m.visible=sub?d<r+(m.userData.longe||72):!!m.userData.alto&&d<420;}}
     if(sub||!S.est.chao||N.on){S.est.chao=S.chaoPerto(a,b,sub?66:44);}for(const o of S.quadros.values())if(!sub)o.m.visible=false;

@@ -31,6 +31,7 @@ Atualizado em 27/12/2026, começo da tarde. Leia este arquivo primeiro. **Todas 
 10. **Biomas com conversa própria, ainda fora da `main` em 27/12 à noite** (o Frio já entrou, `b0c107a9`): charco (`ambiente/charco`) e submerso (`ambiente/submerso`). Cada conversa envia a sua parte quando ela abrir sem erro.
 
 8. **Capela da Espera (27/12):** a ruína da Lagoa da Revelação foi reformulada por ordem de Felipe: rocha, acessos, torre com piso alto, fogueira azul que acende a dez metros, nado e planícies ([ficha](../previas/capela-da-espera/LEIA.md)). **A textura da alvenaria da ruína não se muda.**
+9. **Mergulho como bioma (27/12):** a baía de Seixo, no sul, tem fundo para explorar: Rochedo Vivo, Gruta da Luz, Claustro Afogado, Nau do Seixo e O Escuro, com sete baús, ar preso e cardumes; as outras águas ganharam cor, planta e bicho próprios, e dois barcos afundados. Ficha, regras, arquivos e provas em [SUBMERSO.md](SUBMERSO.md); fotos em [previas/fundo-do-seixo](../previas/fundo-do-seixo/LEIA.md). `?mergulho=velho` compara com o de antes.
 
 **Não mexer:** Vila do Nevoeiro inicial, a Lagoa da Revelação além do que a ficha da Capela da Espera descreve (`previas/lago-da-revelacao/` e `previas/lagoa-no-vale/`), O que Anda na Névoa e a fonte de Aurelia. `16zf-aldermere-planta.js` é gerado por `python3 ferramentas/aldermere-rio.py`: não editar à mão.
 

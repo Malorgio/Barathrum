@@ -65061,35 +65061,38 @@ if(!/[?&]mergulho=velho/.test(location.search)){
   const U={uAg:{value:v4()},uAf:{value:v4()},uAr:{value:v4()},uAs:{value:v4(0,1,0,1)}},K=T3.ShaderChunk;
   for(const k in T3.ShaderLib){const u=T3.ShaderLib[k].uniforms;if(u&&u.fogColor)for(const q in U)u[q]=U[q];}
   const GL=`
-   float agH(vec2 a){a=fract(a*vec2(.1031,.1130));a+=dot(a,a.yx+33.33);return fract((a.x+a.y)*a.x*7.13);}
    #ifdef AG_FOTO
    /* o mesmo ruído e a mesma rede, já prontos em foto: só nos materiais que são do fundo, os outros não têm lugar de sobra para textura */
    uniform sampler2D uNo,uRe;float agN(vec2 a){vec2 i=floor(a),f=a-i;f=f*f*(3.-2.*f);return texture2D(uNo,(i+f+.5)/256.).r;}
    float agC(vec2 p){float t=uAg.w*.022;vec2 q=p*.183+(vec2(agN(p*.21+t*2.),agN(p.yx*.21+7.-t*1.6))-.5)*.34;return min(texture2D(uRe,q+vec2(t,t*.6)).r,texture2D(uRe,vec2(q.y,-q.x)*.93+vec2(-t*.8,t*.9)).r)*2.3;}
-   #else
-   float agN(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(agH(i),agH(i+vec2(1,0)),f.x),mix(agH(i+vec2(0,1)),agH(i+1.),f.x),f.y);}
-   /* a rede de luz que a onda desenha no fundo */
-   float agC(vec2 p){float t=uAg.w*.55;p+=(vec2(agN(p*.21+t*.05),agN(p.yx*.21+7.-t*.04))-.5)*3.2;p=mod(p*1.15,6.2832)-250.;vec2 i=p;float c=1.;
-    for(int n=0;n<3;n++){float q=t*(1.-3.5/float(n+1));i=p+vec2(cos(q-i.x)+sin(q+i.y),sin(q-i.y)+cos(q+i.x));c+=1./length(vec2(p.x/(sin(i.x+q)*200.),p.y/(cos(i.y+q)*200.)));}
-    c=1.17-pow(c*.3333,1.4);return min(pow(abs(c),7.),1.6);}
    #endif
    /* a cor da água para onde se olha: v rumo, y altura do olho */
    vec3 agCorR(vec3 v,float y,float raio){float fu=max(0.,uAg.y-y);vec3 S=uAs.xyz;
     vec3 ra=uAr.xyz*exp(-fu*vec3(.100,.046,.040)),fd=uAf.xyz*exp(-fu*vec3(.030,.022,.018));
     float s=max(dot(v,S),0.),c=smoothstep(-.35,.95,v.y+.18*s);vec3 k=mix(fd,ra,c);k+=ra*(pow(s,3.)*.34+pow(s,14.)*.42)*uAs.w;
+    #ifdef AG_FOTO
     if(uAr.w*raio>.02){vec3 a=normalize(cross(S,vec3(.13,.05,1.))),b=cross(S,a);vec2 q=vec2(dot(v,a),dot(v,b));float g=abs(atan(q.y,q.x)),t=uAg.w,o=dot(cameraPosition,a)*.06;
      float r=agN(vec2(g*9.+o,t*.11))*(.35+.65*agN(vec2(g*31.-o*3.,4.-t*.17)))*(.6+.4*agN(vec2(g*73.+o*5.,t*.2)));r=smoothstep(.12,.72,r);
      k+=ra*r*uAr.w*raio*smoothstep(-.45,.55,dot(v,S))*smoothstep(1.02,.55,s)*exp(-fu*.045);}
+    #endif
     return k;}
    vec3 agCor(vec3 v,float y){return agCorR(v,y,1.);}
    /* o que sobra da cor de uma coisa em p, a d metros do olho */
    vec3 agVe(vec3 c,vec3 p,vec3 v,float d,float cima){float dp=max(0.,uAg.y-p.y);vec3 S=uAs.xyz;
+    #ifdef AG_FOTO
     if(uAf.w>0.&&cima>.02&&d<34.&&dp<30.)c*=1.+agC((p.xz+S.xz/max(S.y,.3)*dp)*.62)*uAf.w*cima*exp(-dp*.052)*smoothstep(34.,12.,d);
+    #endif
     c*=exp(-dp*vec3(.052,.018,.016)-d*vec3(.052,.014,.012)*uAg.z*18.);
     float a=exp(-d*uAg.z-d*d*uAg.z*uAg.z*.35);return mix(agCorR(v,cameraPosition.y,smoothstep(.04,.30,1.-a)),c,a);}`;
   K.fog_pars_fragment=K.fog_pars_fragment.replace(/#endif\s*$/,'uniform vec4 uAg,uAf,uAr,uAs;'+GL+'\n  #endif');
   K.fog_fragment=K.fog_fragment.replace('#ifdef USE_FOG',`#ifdef USE_FOG
-   if(uAg.x>.5){vec3 agP=cameraPosition+vFogR;float agD=length(vFogR);vec3 agF=cross(dFdx(agP),dFdy(agP));gl_FragColor.rgb=agVe(gl_FragColor.rgb,agP,vFogR/max(agD,.001),agD,smoothstep(.15,.75,abs(agF.y)/max(length(agF),1e-7)));}else`);
+   #ifdef AG_FOTO
+   if(uAg.x>.5){vec3 agP=cameraPosition+vFogR;float agD=length(vFogR);vec3 agF=cross(dFdx(agP),dFdy(agP));gl_FragColor.rgb=agVe(gl_FragColor.rgb,agP,vFogR/max(agD,.001),agD,smoothstep(.15,.75,abs(agF.y)/max(length(agF),1e-7)));}else
+   #else
+   /* os materiais do resto do jogo levam só a perda de cor: a conta inteira aqui, mesmo desligada, triplicava o quadro na tona (medido em 27/12) */
+   if(uAg.x>.5){float agD=length(vFogR);gl_FragColor.rgb=agVe(gl_FragColor.rgb,cameraPosition+vFogR,vFogR/max(agD,.001),agD,0.);}else
+   #endif
+   `);
   if(!/uAg\.x>\.5/.test(K.fog_fragment)||!/agVe/.test(K.fog_pars_fragment))console.error('Submerso: o gancho da névoa mudou');
   /* as duas fotos: o valor de cada canto da grade do ruído, e a rede de luz de um instante, que fecha em volta */
   let FO=null;const fotos=()=>{if(FO)return FO;const n=256,a=new Uint8Array(n*n*4),r=V8.rnd(90417);for(let i=0;i<n*n;i++){a[i*4]=a[i*4+1]=a[i*4+2]=r()*255;a[i*4+3]=255;}const no=new T3.DataTexture(a,n,n);no.wrapS=no.wrapT=T3.RepeatWrapping;no.minFilter=no.magFilter=T3.LinearFilter;no.needsUpdate=true;
@@ -97541,7 +97544,7 @@ if(V8.submerso&&V8.nado){
   /* ================= SÓ O QUE A ÁGUA DEIXA VER ================= */
   /* debaixo d'água na baía a ilha não se desenha: nem chão grosso, nem mata, nem a folha do mar */
   const guarda=new Set(),esc=[];S.guarda=guarda;const fica=o=>o.isLight||o===P.g||o===S.raiz||o===S.ceu||guarda.has(o)||o.isPoints&&o.renderOrder===6||o.userData.submerso;
-  const _re=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!N.sub||!S.est.sub)return _re.apply(this,arguments);esc.length=0;if(!S.est.fundo){/* nas outras águas a terra fica; só a folha d'água de fora é que não se vê por baixo */for(const o of scene.children)if(o.visible&&o.parent!==P.g&&(o===V8.mar||o===V8.lagoSul||o===V8.canalAgua||o.isMesh&&o.material&&(o.material.isShaderMaterial||o.material.side===T3.BackSide)&&!o.userData.keep&&!o.userData.tag&&largo(o))){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}}for(const o of scene.children)if(o.visible&&!fica(o)&&!S.solto(o)){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}};
+  const _re=renderer.render;renderer.render=function(sc,cam){if(sc!==scene||!N.sub||!S.est.sub)return _re.apply(this,arguments);esc.length=0;if(!S.est.fundo){/* nas outras águas a terra fica; só a folha d'água de fora é que não se vê por baixo */for(const o of[V8.mar,V8.lagoSul,V8.canalAgua])if(o&&o.visible){o.visible=false;esc.push(o);}for(const o of scene.children)if(o.visible&&o.parent!==P.g&&(o.isMesh&&o.material&&(o.material.isShaderMaterial||o.material.side===T3.BackSide)&&!o.userData.keep&&!o.userData.tag&&largo(o))){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}}for(const o of scene.children)if(o.visible&&!fica(o)&&!S.solto(o)){o.visible=false;esc.push(o);}try{return _re.apply(this,arguments);}finally{for(const o of esc)o.visible=true;}};
   /* peça pequena e perto de quem mergulha fica (o que ele largou, o que boia ali) */
   const largo=o=>{if(!o.isMesh||!o.geometry)return false;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const b=o.geometry.boundingSphere;return!!b&&b.radius*Math.max(o.scale.x,o.scale.y,o.scale.z)>8;};
   S.solto=o=>{if(o.userData.tag||o.userData.keep||largo(o))return false;const p=o.position;return(p.x||p.z)&&hyp(p.x-player.pos.x,p.z-player.pos.z)<40;};
@@ -97581,7 +97584,7 @@ if(V8.submerso&&V8.nado){
 
   /* ================= O TEMPO ================= */
   let tS=14,tN=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const pe=perto();S.est.perto=pe;if(!pe){S.raiz.visible=false;S.est.fundo=false;return;}
-    S.comeca();if(!S.pronta()){S.avanca(N.sub?9:4);if(S.pronta()){ergueBaus();poeBolsas();}S.raiz.visible=false;if(!S.pronta())return;}
+    S.comeca();if(!S.pronta()){S.avanca(N.on?10:hyp(player.pos.x-F.x,player.pos.z-F.z)<180?7:4);if(S.pronta()){ergueBaus();poeBolsas();}S.raiz.visible=false;if(!S.pronta())return;}
     const q=noFundo(),[a,b]=S.local(player.pos.x,player.pos.z),sub=!!N.sub&&!!q;S.est.fundo=sub;S.raiz.visible=true;
     if((tN-=dt)<=0||sub!==S.est.antes){tN=.25;S.est.antes=sub;for(const[m,x,z,r]of S.pecas){const d=hyp(x-a,z-b);m.visible=sub?d<r+(m.userData.longe||72):!!m.userData.alto&&d<420;}}
     if(sub||!S.est.chao||N.on){S.est.chao=S.chaoPerto(a,b,sub?66:44);}for(const o of S.quadros.values())if(!sub)o.m.visible=false;
