@@ -5,5 +5,5 @@ if(V8.hrafnvik&&V8.paredaoGL){
   V8.hrafnvik.pele=H=>{const a='vec3 rochaR(vec3 p,vec3 n,float D,out float H,out float mol){';if(!H.TX.includes(a))throw new Error('Hrafnvik: a rocha do pacote mudou');
     H.TX=H.TX.replace(a,'vec3 rochaV(vec3 p,vec3 n,float D,out float H,out float mol){')+'vec3 pfT=vec3(0.);'+V8.paredaoGL+`
     vec3 rochaR(vec3 p,vec3 n,float D,out float H,out float mol){float r=triL(p,abs(n),.11,D),r2=D<70.?triL(p+9.,abs(n),.62,99.):r;vec3 K,T;float ne;paredao(p,n,D,K,T,ne,mol);
-      vec3 c=K*(.50+5.4*r+3.*mix(r,r2,.6));c=mix(c,PF_NEVE*(.86+1.2*r),ne);c=mix(c,PF_GELO*(.85+1.5*r),mol);H=(r*.8+r2*.14)*(1.-.7*max(ne,mol)); /* a inclinação do bloco vai direto para a normal (88v): pela altura ela estourava em cada emenda, em pontinhos brancos */pfT=vec3((T.x-T.z)*.7071,T.y,(T.x+T.z)*.7071);return c;}`;};
+      /* a foto da rocha tem média .011: a soma dá perto de 1, a mesma pedra do chão da ilha ao lado. Com .6 o tratamento de imagem a afundava em preto */vec3 c=K*(.72+22.*r+9.*mix(r,r2,.6));c=mix(c,PF_NEVE*(.86+1.2*r),ne);c=mix(c,PF_GELO*(.85+1.5*r),mol);H=(r*.8+r2*.14)*(1.-.7*max(ne,mol)); /* a inclinação do bloco vai direto para a normal (88v): pela altura ela estourava em cada emenda, em pontinhos brancos */pfT=vec3((T.x-T.z)*.7071,T.y,(T.x+T.z)*.7071);return c;}`;};
 }
