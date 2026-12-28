@@ -235,7 +235,7 @@ vec3 mat(float k,vec3 p){
 const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,metalness:1,roughness:1,side:THREE.DoubleSide}),u={uT:{value:foto},uGasto:{value:0}};M.userData.v8a=true;M.userData.u=u;
  M.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lp,ln,c2,c3,ft;attribute vec4 ma;varying vec3 vL,vN0,vC2,vC3,vFq;varying vec2 vUu;varying vec4 vMa;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=lp*.15;vN0=ln;vUu=uv;vC2=c2;vC3=c3;vMa=ma;vFq=ft;');
-  s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+GL)
+  s.fragmentShader=s.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa||'#include <lights_pars_begin>').replace('#include <common>','#include <common>\n'+GL)
    .replace('#include <color_fragment>',`float kk=floor(vMa.z+.5),luz=step(19.5,kk);kk-=luz*20.;float vv=kk>2.5&&kk<3.5||kk>.5&&kk<1.5||kk>8.5?1.:0.;vec3 mm=mat(kk,vL);float fO=ftt(vL,normalize(vN0),vv),fer=(kk>.5&&kk<2.5?1.:0.)*(1.-luz)*smoothstep(.70-uGasto*.30,.82-uGasto*.24,fb(vL*2.1+11.))*min(1.,.5+uGasto)*step(.02,uGasto);
     diffuseColor.rgb=mix(vColor,vC2,mm.y);diffuseColor.rgb=mix(diffuseColor.rgb,vC3,mm.z*.75);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.046,.018)*(.6+.8*fO),fer*.9);diffuseColor.rgb*=(.8+.4*ns(vL*.7+20.))*max(.12,1.+(fO-.5)*3.2*vFq.y);`)
    .replace('#include <roughnessmap_fragment>','float metal=vMa.x,roughnessFactor=clamp(vMa.y+(mm.y-.4)*.10-(fO-.5)*.21+mm.z*mix(.12,.45,metal)+fer*.45,.06,1.);')

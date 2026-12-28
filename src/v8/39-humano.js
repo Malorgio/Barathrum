@@ -32,7 +32,12 @@
   const nor=(P,T,o)=>{const N=o||new Float32Array(P.length);for(let i=0;i<T.length;i+=3){const a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;for(const q of[a,b,c]){N[q]+=x;N[q+1]+=y;N[q+2]+=z;}}
     for(let i=0;i<N.length;i+=3){const l=Math.hypot(N[i],N[i+1],N[i+2])||1;N[i]/=l;N[i+1]/=l;N[i+2]/=l;}return N;};
   {const T=cr('triC'),N0=nor(base,T);H.ex.forEach((n,e)=>{const P=new Float32Array(base);soma(P,'e:'+n,1);const N=nor(P,T);for(let i=0;i<NC;i++)for(let a=0;a<3;a++){tx[(e*WT+i)*4+a]=P[i*3+a]-base[i*3+a];tx[((e+NE)*WT+i)*4+a]=N[i*3+a]-N0[i*3+a];}});
-   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
+   const m=vet('mao:HJ'),d=vet('punho:HJ'),TM=cr('maoC'),P=new Float32Array(m);for(let i=0;i<P.length;i++)P[i]+=d[i];
+   /* o polegar do molde fica esticado para a frente: dobra em duas juntas e deita sobre os dedos. A distância é medida pela pele, a partir da ponta */
+   {let tip=0;for(let i=0;i<NM;i++)if(m[i*3+1]<0&&(m[tip*3+1]>=0||m[i*3]<m[tip*3]))tip=i;const D=new Float32Array(NM).fill(9);D[tip]=0;for(let muda=1,n=0;muda&&n<60;n++){muda=0;for(let t=0;t<TM.length;t+=3)for(let e=0;e<3;e++){const a=TM[t+e],b=TM[t+(e+1)%3],l=Math.hypot(m[a*3]-m[b*3],m[a*3+1]-m[b*3+1],m[a*3+2]-m[b*3+2]);if(D[a]+l<D[b]-1e-6){D[b]=D[a]+l;muda=1;}if(D[b]+l<D[a]-1e-6){D[a]=D[b]+l;muda=1;}}}
+    const v=new THREE.Vector3(),q=new THREE.Quaternion(),q0=new THREE.Quaternion(),jun=(c,a,b,x0,x1)=>{const C=new THREE.Vector3(...c),Q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(...a).normalize(),new THREE.Vector3(...b).normalize());for(let i=0;i<NM;i++){const w=ss(x0,x1,D[i]);if(w<=0)continue;v.fromArray(P,i*3).sub(C).applyQuaternion(q.copy(q0).slerp(Q,w)).add(C).toArray(P,i*3);}};
+    jun([-.073,-.086,.038],[-.029,-.003,-.020],[-.017,-.028,-.022],.054,.034);jun([-.044,-.072,.043],[-.029,-.014,-.005],[-.018,-.025,-.008],.096,.070);for(let i=0;i<P.length;i++)d[i]=P[i]-m[i];}
+   const A=nor(m,TM),B=nor(P,TM);for(let i=0;i<NM;i++)for(let a=0;a<3;a++){tx[(NC+i)*4+a]=d[i*3+a];tx[(NE*WT+NC+i)*4+a]=B[i*3+a]-A[i*3+a];}}
   const exT=new THREE.DataTexture(tx,WT,ht,THREE.RGBAFormat,THREE.FloatType);exT.minFilter=exT.magFilter=THREE.NearestFilter;exT.generateMipmaps=false;exT.needsUpdate=true;
   V8.H.GLSL=`attribute float aId;uniform sampler2D uExT;uniform vec4 uExI,uExW;uniform vec2 uPu,uOl;uniform float uExK;
     void v8rosto(out vec3 dp,out vec3 dn){dp=vec3(0.0);dn=vec3(0.0);if(aId<0.5)return;float id=aId-1.0,sx=1.0;
