@@ -14,7 +14,7 @@ export const P={
     tochas:[11.25,33.75,56.25,123.75,146.25,168.75,213.75,236.25,258.75,281.25,343],braseiros:[[35,5.05],[145,5.05]]},
   /* nível -1: raios medidos na planta (4,32 px por metro). Altura da imposta e do fecho saem do corte: o disco acaba em -1,2 */
   galeria:{piso:-7,poco:23.1,aneis:[32.4,41.65],raio:48,imposta:-4.0,fecho:-1.65,candeias:44.9,candeia:[-3.95,-4.45],vao:8.7,janela:54.6,sobe:1.4,degraus:8,
-    escada:{x:8.1,largo:3,sobe:{n:30,h:.17,p:.4,z0:39.2},desce:{n:20,h:.175,p:.34,z0:38.8,fundo:25.1}}},
+    escada:{x:8.1,largo:3,sobe:{x:0,largo:2.18,n:32,h:.21875,p:.26,z0:41.32},desce:{n:20,h:.175,p:.34,z0:38.8,fundo:25.1}}},
   /* nível -2: disco, anel, cisterna, depósitos e escada medidos na planta (5,76 px por metro) */
   cisterna:{piso:-14,raio:36,anel:31.2,arco:25.5,poco:22.4,imposta:-10.9,fecho:-7.7,vao:4.7,nave:11.25,vaoN:8.5,zc:-14.4,a:15.2,b:9.4,nivel:-14.12,janela:{w:7,ys:-11.35,piso:-13.1,meia:5.2},
     dep:{x0:4.9,x1:22.7,z0:3.1,z1:16.7,e:.5,topo:-9.0,vao:2.6,porta:10.4},escada:{x:0,z:24.65,r:3.5,n:20,topo:-10.5,giro:200,pa:[104,160],pat:[1.2,4.87,26.95,29.75],porta:28.55}},
@@ -25,7 +25,7 @@ export const P={
   pinheiros:[-43,43].flatMap(x=>[-34.3,-24.1,-13.9,-3.7,6.4,16.6].map(z=>[x,z])),
   /* doze no anel de 51 m; o do sul cai no meio da chegada e foi para a beira dela, no mesmo anel */
   lampioes:Array.from({length:12},(_,i)=>{const a=(i===6?173.2:i*30)*Math.PI/180;return[51*Math.sin(a),-51*Math.cos(a)];}),
-  chegada:{x:0,z:51,lado:10},profeta:{x:0,z:37.1},tampa:{z:33.7,vao:[1.5,2.1]},
+  chegada:{x:0,z:51,lado:10},profeta:{x:0,z:37.1},tampa:{x:0,z0:33,z1:35.8,vao:1.7,labio:.12},
   niveis:[{y0:-1.2,y1:-7,r0:57.15,r1:48},{y0:-7,y1:-14,r0:44.3,r1:36},{y0:-14,y1:-21,r0:28.5,r1:22},{y0:-21,y1:-28,r0:13.4,r1:3.6}],
   base:.6};
 const PI=Math.PI,TAU=PI*2,G=PI/180,{sin,cos,hypot,max,min,abs,floor,ceil,round,sqrt}=Math;
