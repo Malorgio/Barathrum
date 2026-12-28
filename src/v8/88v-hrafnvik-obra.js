@@ -10,9 +10,9 @@
   V8.arLonge=(s,y)=>{const U=V8.serraU||{};Object.assign(s.uniforms,{arH:V8.aerial.hor,arK:V8.aerial.k,arF:U.uFn||{value:0},arC:U.uFecha||{value:1},arN:U.uNv||V8.aerial.hor});
     if(!y)s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vArY;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nvArY=(modelMatrix*instanceMatrix*vec4(position,1.)).y;\n#else\nvArY=(modelMatrix*vec4(position,1.)).y;\n#endif\n');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+(y?'':'varying float vArY;')+'uniform vec3 arH,arN;uniform float arK,arF,arC;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-      {${y?`float vArY=${y};`:''}float af=1.-exp(-max(vFogDepth-150.,0.)*arK*.35*mix(1.,.34,smoothstep(10.,190.,vArY)));af*=mix(1.,.80,smoothstep(40.,220.,vArY));float pe_=arF*(1.-smoothstep(12.,95.,vArY));gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(arH*mix(1.,arC,smoothstep(10.,125.,vArY)),arN,pe_),max(af,pe_*smoothstep(230.,340.,vFogDepth)*.94));}`)
-      .replace('#include <fog_fragment>','vec3 puroM=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puroM,smoothstep(230.,340.,vFogDepth));');};
-  const boia=(s,y)=>V8.arLonge(s,typeof y==='string'?y:'');
+      if(vFogDepth>150.){/* de perto o ar não muda nada: nem se faz a conta (em cada parede e telhado eram 2 a 4 ms) */${y?`float vArY=${y};`:''}float af=1.-exp(-max(vFogDepth-150.,0.)*arK*.35*mix(1.,.34,smoothstep(10.,190.,vArY)));af*=mix(1.,.80,smoothstep(40.,220.,vArY));float pe_=arF*(1.-smoothstep(12.,95.,vArY));gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(arH*mix(1.,arC,smoothstep(10.,125.,vArY)),arN,pe_),max(af,pe_*smoothstep(230.,340.,vFogDepth)*.94));}`)
+      .replace('#include <fog_fragment>','if(vFogDepth<340.){vec3 puroM=gl_FragColor.rgb;\n#include <fog_fragment>\nif(vFogDepth>230.)gl_FragColor.rgb=mix(gl_FragColor.rgb,puroM,smoothstep(230.,340.,vFogDepth));}');};
+  const boia=(s,y)=>V8.arLonge(s,typeof y==='string'?y:'12.'/* peça miúda da cidade: a altura não faz diferença */);
   const TX={},LIM=[9,36],SOMBRA=new Set(['alcatrao','cinza','escama','turfa','pedra','casca','pinho']);let O=null,fase=0;S.U=U;
   /* ================= MATERIAIS ================= */
   /* o ruído da prévia, numa textura 3D de período 16: r = um sorteio liso, g = quatro oitavas somadas */
