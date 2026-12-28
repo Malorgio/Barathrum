@@ -31,3 +31,20 @@ Roteiros de foto em `ferramentas/foto/portas/`.
 - Na praia de Hrafnvik, faixa branca de neve na beira d'água.
 - Emenda reta entre dois tons de chão perto de Aurelia e da Caldeira.
 - Perto de Ferrugal, árvores distantes viram lâminas cinza e a costa ao fundo tem borda em degraus.
+- No paredão de Hrafnvik, algumas placas de gelo têm borda reta.
+
+## Peso medido
+
+Mediana em milissegundos, câmera parada, duas rodadas da versão nova (`bc8dd047`) e uma da `main` de 28/12 no mesmo período.
+
+| Ponto | `main` | Nova |
+|---|---|---|
+| Paredão | 33,7 | 38,0 |
+| Vista da cidade | 43,3 | 48,9 |
+| Rua de Hrafnvik | 40,0 | 42,1 |
+| Rua de Salmoura | 35,1 | 35,5 |
+| Vale de Aldermere | 10,2 | 11,5 |
+
+A rocha nova custa cerca de 2,3 ms, espalhados entre ruído, fotos e gelo. O resto é a névoa de longe da cidade.
+Tentado sem ganho claro: ruído em tabela, sorteio reorganizado, névoa só além de 150 m, rocha desenhada depois das casas, soma única dos bolsões de névoa.
+Névoa calculada no vértice quebra os materiais: o jogo usa uma névoa própria (`12-ar.js`).
