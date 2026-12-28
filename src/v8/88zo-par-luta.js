@@ -137,18 +137,18 @@
       /* a corda sente antes dele */if(this.perto&&this.corda.n>4&&this.cd<=0&&this.pisou()){this.agarra();return;}
       if(this.est==='calmo'){if(d<26)V8.saber(T.ficha,1);const v=H(player.vel.x,player.vel.z);if(d<3.2*RG||v>4.4&&d<11&&!player.dead){this.est='luta';this.cd=Math.max(this.cd,.6);this.som('folego',{v:.7,rate:.45,ref:9,prio:2,legenda:'ar entrando onde não há nariz'});V8.ameacaDe(this.x,this.z);}else{this.passeia(dt,.85*RG,14);return;}}
       if(d>34||player.dead){this.est='calmo';this.troca=2;return;}
-      const da=d/RG;/* de perto: coice para trás, cotovelo para o lado */if(this.cd<=0&&da<2.0){this.muda(Math.abs(costas)<.75?'coice':'giro',.14);this.som('folego',{v:.6,rate:.7,ref:7});return;}
-      if(this.corda.n>4&&this.cd<=0&&d<this.alcance()+.8&&da>2.2){this.muda('lanca',.22);this.som('esfola',{v:.6,rate:.6,ref:8,prio:2});V8.ameacaDe(this.x,this.z);return;}
-      if(this.corda.n>4&&d<this.alcance()&&da>1.8){/* dá as costas e espera a vez */this.gira(this.yaw+costas,95,dt);this.muda('espera',.4);}
-      else if(da>1.9)this.vai(p.x,p.z,(this.corda.n>4?1.3:2.1)*RG,dt,110);else{this.gira(this.yaw+costas,100,dt);this.muda('espera',.35);}}
+      const da=d/RG;/* de perto: coice para trás, cotovelo para o lado */if(this.cd<=0&&da<1.62){this.muda(Math.abs(costas)<.75?'coice':'giro',.14);this.som('folego',{v:.6,rate:.7,ref:7});return;}
+      if(this.corda.n>4&&this.cd<=0&&d<this.alcance()+.8&&da>1.9){this.muda('lanca',.22);this.som('esfola',{v:.6,rate:.6,ref:8,prio:2});V8.ameacaDe(this.x,this.z);return;}
+      if(this.corda.n>4&&this.cd>.35&&d<this.alcance()&&da>1.55){/* dá as costas e espera a vez */this.gira(this.yaw+costas,95,dt);this.muda('espera',.4);}
+      else if(da>1.5)this.vai(p.x,p.z,(this.corda.n>4?1.3:2.1)*RG,dt,110);else{this.gira(this.yaw+costas,100,dt);this.muda('espera',.35);}}
     /* puxão a puxão. Entre um e outro a corda afrouxa: é a hora de rolar */
     iça(dt,d){const p=player.pos,m=this.MV.ica,t=this.t%m.dur,k=t>.20&&t<.64,costas=volta(Math.atan2(this.x-p.x,this.z-p.z)-this.yaw);this.durK+=dt;this.gira(this.yaw+costas,70,dt);if(player.dead||player.zone!==Zn||d>this.alcance()+5){this.larga(1);this.muda('espera',.3);return;}
       if(player.rollT>0&&!k){this.larga(2.2);this.muda('dano',.12);flashPrompt('A mão escorrega.');return;}
       const dx=(this.x-p.x)/d,dz=(this.z-p.z)/d;if(k){if(!this.feito['p'+(this.t/m.dur|0)]){this.feito['p'+(this.t/m.dur|0)]=1;this.som('esfola',{v:.7,rate:.5,ref:9});V8.som('esfola',p.x,p.z,{v:.5,rate:.8});camShake=Math.max(camShake,.07);}const v=3.9*Math.sin(PI*(t-.20)/.44)*dt;p.x+=dx*v;p.z+=dz*v;collide(p,.55,Zn);}
       else{/* a corda não deixa ir longe */const L_=this.alcance();if(d>L_){p.x+=dx*(d-L_);p.z+=dz*(d-L_);}}
-      if(d<1.75*RG){this.larga(.0);this.muda('coice',.12,.16);}else if(this.durK>9){this.larga(3);this.muda('espera',.3);}}
-    golpe(dt){const c=this.clip,t=this.t,[a,b]=this.MV[c].fases,p=player.pos;if(t<a-.12){const costas=volta(Math.atan2(this.x-p.x,this.z-p.z)-this.yaw);if(c==='coice')this.gira(this.yaw+costas,100,dt);}if(t<a||t>b+dt||this.feito.h||!livre())return;
-      const q=c==='coice'?[this.ponto('peD'),this.ponto('canelaD')]:[this.ponto('anteE'),this.ponto('maoE')],y=chao(p.x,p.z);for(let k=0;k<=4;k++){const w=q[0].clone().lerp(q[1],k/4);if(H(w.x-p.x,w.z-p.z)<.62&&w.y>y-.1&&w.y<y+2.1){this.feito.h=1;const r=fere(this.L,this,c==='coice'?29:21,{tira:c==='coice'?.55:.32,forca:c==='coice'?6.5:3},p.x-this.x,p.z-this.z);if(r==='aparou')this.muda('dano',.08,.1);return;}}}
+      if(d<1.42*RG){this.larga(.0);this.muda('coice',.12,.16);}else if(this.durK>9){this.larga(3);this.muda('espera',.3);}}
+    golpe(dt){const c=this.clip,t=this.t,[a,b]=this.MV[c].fases,p=player.pos;if(t<a-.12){const costas=volta(Math.atan2(this.x-p.x,this.z-p.z)-this.yaw);if(c==='coice'){this.gira(this.yaw+costas,100,dt);/* um pulo para trás, em cima de quem está perto */const d=H(p.x-this.x,p.z-this.z);if(t>.26&&d>1.25*RG&&d<2.4*RG){this.x+=(p.x-this.x)/d*1.8*dt;this.z+=(p.z-this.z)/d*1.8*dt;}}}if(t<a||t>b+dt||this.feito.h||!livre())return;
+      const q=c==='coice'?[this.ponto('peD'),this.ponto('canelaD')]:[this.ponto('anteE'),this.ponto('maoE')],y=chao(p.x,p.z);for(let k=0;k<=4;k++){const w=q[0].clone().lerp(q[1],k/4);if(H(w.x-p.x,w.z-p.z)<.66&&w.y>y-.1&&w.y<y+2.1){this.feito.h=1;const r=fere(this.L,this,c==='coice'?29:21,{tira:c==='coice'?.55:.32,forca:c==='coice'?6.5:3},p.x-this.x,p.z-this.z);if(r==='aparou')this.muda('dano',.08,.1);return;}}}
     leva_(dano){const c=this.clip;if(this.preso){/* o ferro vai no punho, não no corpo */this.punho=(this.punho||0)+dano;V8.som('esfola',player.pos.x,player.pos.z,{v:.7,rate:.9});if(this.sangra(dano,.35))return;if(player.atkHeavy||this.punho>=this.T.hp*.09){this.punho=0;this.corta();}return;}
       if(this.sangra(dano,c==='tomba'?1.6:1))return;if(this.est==='calmo'){this.est='luta';this.cd=Math.max(this.cd,.4);}if(!/coice|giro|lanca|tomba/.test(c)||player.atkHeavy&&/coice|giro/.test(c)&&this.t<this.MV[c].fases[0]-.15)this.muda('dano',.08);}
     morreu(){this.preso=0;this.som('queda',{v:.9,rate:.6,ref:10});}
