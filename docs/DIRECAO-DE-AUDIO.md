@@ -79,7 +79,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Passo contra ambiente:** em areia, neve e pedra o passo passa do ambiente por 1 a 4 dB; os maiores, por mais. Na mata não deu para medir (o corpo andou um passo só). O cais de Salmoura desceu de −22 para −27 dB.
 - **Custo:** som por quadro, 0,36 ms no novo e 0,40 no antigo; procurar parede, 0,15 ms por som. Um par de medidas, com o Mac em uso.
 - **Memória:** eram 211 MB de gravações abertas o tempo todo. Desde 28/12, as de cinco segundos ou mais abrem quando vão tocar e fecham um minuto depois: 44 MB ao entrar, até 90 MB viajando entre cidades, 53 MB depois de parar. A meta do mapa sonoro é 60 MB. O pontual que ainda não abriu toca um instante depois.
-- **Respiração:** fôlego cheio, muda; na metade, camada gasta, um fôlego a cada 2,4 s; vazio, exaustão, a cada 1,3 s.
+- **Respiração:** fôlego cheio, muda; daí curta, gasta e exausta, e a volta na mesma ordem. Correndo no vazio, um fôlego a cada 1,2 s. Anda pelo relógio do áudio: com poucos quadros o jogo atrasa, e antes o fôlego atrasava junto.
 
 ## Música rara e primeira voz (28/12)
 
@@ -90,3 +90,12 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Medido em Hrafnvik:** ambiente -24,8 dB, música -31,8 dB. Som por quadro em Aurelia: 0,09 ms, com o Mac mais livre que na medida anterior.
 - **Trechos em [`previas/som`](../previas/som):** `aurelia-golpes-e-dor`, `hrafnvik-musica-no-jogo` e quatro cenas soltas (`musica-*`), estas até 10 dB acima do jogo para dar para ouvir.
 - **Console:** `musica <cena>` toca na hora; `musica` diz o que cabe ali.
+
+## Respiração, passos e corpo (28/12)
+
+- **Quem respira:** ofego, tosse, suspiro e gemido contínuo são quase todos do mesmo homem (Drkvixn91). A respiração curta e a gasta são de outros dois; os gritos de esforço e dor, de qubodup.
+- **Escolha e corte:** pelo espectro e pela energia, não de ouvido. Três ventos ficaram de fora: um com pássaro que se repetiria, um quase só chiado, um curto demais.
+- **Passo por chão, andando:** neve, mata, lama, tábua, relva na chuva e pedra na chuva tocaram a família certa, 11 a 19 passos cada, de 1 a 4 dB acima do ambiente (relva na chuva fica 3 dB abaixo). Tábua e pedra foram medidas com o chão forçado no teste.
+- **Tosse:** depois de voltar à tona quase sem ar, e de longe em longe para quem se cansa na cinza. **Frio:** só com o corpo quase parado.
+- **Trechos em [`previas/som`](../previas/som):** `corpo-corrida-e-descanso`, `corpo-frio-e-dor`, `passos-seis-chaos` (neve, mata, lama, tábua, relva na chuva, pedra na chuva).
+- **Memória e custo:** 117 cortes curtos a mais; memória e custo por quadro não foram medidos de novo.
