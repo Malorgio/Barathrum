@@ -68,6 +68,8 @@ Em arquivos antigos só entraram ganchos: `89zy-nado.js`, `70-comandos.js`, `84f
 
 **Custo da cor da água.** O pedaço de `12z` vai em todos os materiais do jogo, então ali só mora a perda de cor. Raio, rede de luz e ruído ficam atrás de `AG_FOTO`, que só os materiais do fundo ligam. Não ponha conta nova fora desse `#ifdef`: ela pesa também em terra.
 
+**Vista curta.** Embaixo a câmera desenha só até 220 m. A serra e o retrato da mata devolvem a própria cor além de 230 m, e apareciam como cacos claros na água.
+
 A obra só começa a ser feita a 600 m da baía, aos poucos, e debaixo d'água a ilha não se desenha.
 
 ## As outras águas
@@ -99,6 +101,8 @@ A bancada carrega os mesmos arquivos do jogo, com luz e chão simples.
 - Os sete achados abriram debaixo d'água, com aviso, demora e Lume; o save guardou e devolveu os sete.
 - O fôlego voltou no ar preso da gruta. Poente, noite e volta à praia sem resto de cor da água em terra.
 - Do lado da praia, a obra ficou pronta em 5 a 13 s, conforme a carga do Mac.
+- **Barcos pequenos:** o do fiorde está em (1554, −3623), a 19 m de fundo; o de Salmoura em (−597, 2268), a 5 m. Os dois achados abriram.
+- **Capela da Espera:** a arca afogada continua ao alcance de quem mergulha.
 - Nenhum erro de JavaScript nas rodadas.
 
 **Custo no M1, em pares contra `?mergulho=velho`.** Tempo de desenho, em ms, na resolução que o jogo escolheu:
