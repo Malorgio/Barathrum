@@ -436,4 +436,4 @@ Quatro matérias do [Poly Haven](https://polyhaven.com), CC0, em 1K, cor e relev
 
 ## Prévia de Lumia (28/12/2026)
 
-`previas/lumia/` não baixou nada novo. Reaproveita, por caminho relativo, fotos já creditadas aqui, em CC0: `sandstone_blocks_05`, `sandstone_blocks_08` e `weathered_brown_planks` de Aurelia, pedra, rocha, terra e ferro de Ferrugal e o ramo da ilha (Poly Haven); cabeça e pele do Profeta, do MakeHuman. Céu, manto e toda a obra são feitos no próprio Barathrum.
+`previas/lumia/` e o pacote `dados/lumia.js` do jogo não baixaram nada novo. Reaproveita, por caminho relativo, fotos já creditadas aqui, em CC0: `sandstone_blocks_05`, `sandstone_blocks_08` e `weathered_brown_planks` de Aurelia, pedra, rocha, terra e ferro de Ferrugal e o ramo da ilha (Poly Haven); cabeça e pele do Profeta, do MakeHuman. Céu, manto e toda a obra são feitos no próprio Barathrum.

@@ -25,7 +25,7 @@ export const P={
   pinheiros:[-43,43].flatMap(x=>[-34.3,-24.1,-13.9,-3.7,6.4,16.6].map(z=>[x,z])),
   /* doze no anel de 51 m; o do sul cai no meio da chegada e foi para a beira dela, no mesmo anel */
   lampioes:Array.from({length:12},(_,i)=>{const a=(i===6?173.2:i*30)*Math.PI/180;return[51*Math.sin(a),-51*Math.cos(a)];}),
-  chegada:{x:0,z:51,lado:10},profeta:{x:0,z:37.1},
+  chegada:{x:0,z:51,lado:10},profeta:{x:0,z:37.1},tampa:{z:33.7,vao:[1.5,2.1]},
   niveis:[{y0:-1.2,y1:-7,r0:57.15,r1:48},{y0:-7,y1:-14,r0:44.3,r1:36},{y0:-14,y1:-21,r0:28.5,r1:22},{y0:-21,y1:-28,r0:13.4,r1:3.6}],
   base:.6};
 const PI=Math.PI,TAU=PI*2,G=PI/180,{sin,cos,hypot,max,min,abs,floor,ceil,round,sqrt}=Math;

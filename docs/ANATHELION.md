@@ -81,9 +81,9 @@ Peso no MacBook Air M1, 1920 × 1080, mediana por quadro, uma rodada de cada (a 
 
 A Rua Coberta passa um pouco da meta com ou sem a cidade.
 
-**Ao medir por partes, travar a sombra.** O jogo refaz a sombra do sol um quadro sim, um não (`V8.tickShadow`), e na Rua Coberta esse quadro custa uns 18 ms a mais. Medida que liga e desliga uma peça a cada quadro anda no mesmo ritmo e põe a conta da sombra na peça: em 28/12 isso acusou o corpo do jogador por engano (ele custa perto de 1,5 ms). Falta saber o que mais pesa dentro da sombra.
+**O que pesa ali ainda não está fechado.** Uma versão anterior deste texto culpava a sombra do sol: estava errado. Com a sombra travada, o quadro custa o mesmo com e sem ela (47,1 e 47,2 ms, com o Mac ocupado). O suspeito é o corpo do jogador, uns 14 ms na mesma rodada, mas as medidas dele não concordaram entre si. Medir de novo em ordem sorteada antes de mexer.
 
-**Criaturas fora da vista (28/12).** O corpo de longe das criaturas que usam `Corpo` (`88i3-gundar-corpo.js`, `detalhe`) não se desenha quando está fora da câmera; de perto, nada mudou. O jogo abriu sem erro com isso. Ganho e folga da bola ainda não medidos. Se uma criatura distante sumir na beira da tela, a causa a procurar é `bola`.
+**Criaturas fora da vista (28/12).** O corpo de longe das criaturas que usam `Corpo` (`88i3-gundar-corpo.js`, `detalhe`) não se desenha quando está fora da câmera; de perto, nada mudou. O jogo abriu sem erro com isso. Perto da cidade, 2.771 pontos dos corpos conferidos, nenhum fora da bola, folga mínima de 71%; 37 desenhos a menos, e o tempo quase não mudou (0,2 ms). Se uma criatura distante sumir na beira da tela, a causa a procurar é `bola`.
 
 Ao construir:
 
