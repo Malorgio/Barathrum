@@ -86807,6 +86807,8 @@ if(V8.cavalo&&V8.tormentoCorpo&&V8.ilha){
   const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[TX,P]=await Promise.all([texturas(),__pacote('par')]),pc=await V8.gundar.desempacota(bytes(P.preso));await folga();await a.monta(G.materias(TX),pc);a.C.g.scale.setScalar(RG);raiz.traverse(o=>{o.userData.keep=true;});a.casa();a.limpa();a.novo=a.perto=1;a.poe(0);raiz.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;volta_();})().catch(x=>{console.error('preso',x);L.erro=String(x&&x.stack||x);});};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const em=player.zone===Z;if(em&&!fase)monta();raiz.visible=em&&!!L.ok;if(!L.ok)return;if(!em){if(a.e){a.tira();a.posto=1;}return;}if(!vivo)return;
     if(a.posto){a.posto=0;if(!L.fim){a.casa();a.limpa();a.novo=1;a.nasce();}}a.quadro(Math.min(dt,.05));const lu=a.est==='luta';if(lu)V8.perigo=.4;else if(L.perigo)V8.perigo=0;L.perigo=lu;};
+  /* console de testes: ele não tem chave própria no save, a morte fica com a ecologia */
+  L.revive=()=>{delete V8.eco.mortos[CH];vivo=true;if(L.ok)volta_();};
   Object.assign(L,{monta,raiz,bate:(d,p)=>{player.atkHeavy=!!p;a.e&&damageEnemy(a.e,d,0);player.atkHeavy=false;}});
 }
 </script>
@@ -97620,7 +97622,9 @@ console_:{
   /* o Gundar mora numa sala fechada: a própria luta sabe entrar */
   if(V8.gundar&&V8.gundar.luta)criatura('gundar',{n:'Gundar, na Câmara Esquecida',obj:'gundar',chave:'gundar',entra:async()=>{const g=V8.gundar;if(g.sala&&g.sala.monta)await g.sala.monta();g.luta.vai();}});
 
-  const revive=ch=>{const q=V8.saveExtra();if(ch)delete q[ch];else for(const id in CR)delete q[CR[id].chave];V8.applyExtra(q);};
+  if(V8.preso)criatura('preso',{n:'O de Fora, preso, na masmorra do castelo',obj:'preso',chave:'preso',volta:()=>V8.preso.revive(),entra:()=>teleport('masmorra',482,-236,Math.PI,true)});
+
+  const revive=ch=>{const q=V8.saveExtra();if(ch)delete q[ch];else for(const id in CR)delete q[CR[id].chave];V8.applyExtra(q);for(const id in CR)if(CR[id].volta&&(!ch||CR[id].chave===ch))CR[id].volta();};
   const horaDe=(h,cl)=>{if(h!==undefined)setDayHour(h);if(cl)C.clima.f([cl]);};
   /* chega de costas, para ela ganhar corpo fora da vista, e depois vira para o lugar */
   const chega=(x,z,n,d,pronta)=>{let b=null;for(let k=0;k<16&&!b;k++){const a=k*.393,X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;if(groundH(X,Z)>V8.ilha.MAR+1&&!terrainAt(Zn,X,Z).water&&Math.abs(groundH(X,Z)-groundH(x,z))<d*.4)b=[X,Z];}const[X,Z]=b||[x+d,z],fr=Math.atan2(x-X,z-Z);if(!vai(X,Z,n+', '+Math.round(d)+' m à sua frente',0,fr+Math.PI))return;let n_=0;const i=setInterval(()=>{if(V8.viajando()||V8.pausa)return;if(pronta&&!pronta()&&n_++<70)return;clearInterval(i);setTimeout(()=>{camYaw=player.yaw=fr;},900);},300);};

@@ -74,5 +74,7 @@
   const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[TX,P]=await Promise.all([texturas(),__pacote('par')]),pc=await V8.gundar.desempacota(bytes(P.preso));await folga();await a.monta(G.materias(TX),pc);a.C.g.scale.setScalar(RG);raiz.traverse(o=>{o.userData.keep=true;});a.casa();a.limpa();a.novo=a.perto=1;a.poe(0);raiz.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}L.ms=performance.now()-t0|0;L.ok=1;volta_();})().catch(x=>{console.error('preso',x);L.erro=String(x&&x.stack||x);});};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const em=player.zone===Z;if(em&&!fase)monta();raiz.visible=em&&!!L.ok;if(!L.ok)return;if(!em){if(a.e){a.tira();a.posto=1;}return;}if(!vivo)return;
     if(a.posto){a.posto=0;if(!L.fim){a.casa();a.limpa();a.novo=1;a.nasce();}}a.quadro(Math.min(dt,.05));const lu=a.est==='luta';if(lu)V8.perigo=.4;else if(L.perigo)V8.perigo=0;L.perigo=lu;};
+  /* console de testes: ele não tem chave própria no save, a morte fica com a ecologia */
+  L.revive=()=>{delete V8.eco.mortos[CH];vivo=true;if(L.ok)volta_();};
   Object.assign(L,{monta,raiz,bate:(d,p)=>{player.atkHeavy=!!p;a.e&&damageEnemy(a.e,d,0);player.atkHeavy=false;}});
 }
