@@ -45,15 +45,15 @@
       T=vec3(h0-.5,(h1-.5)*.45,h2-.5)*.50+vec3(h3-.5,0.,.5-h3)*.24;T*=pe*mix(1.,.5,smoothstep(60.,380.,D));/* de longe o bloco não pode virar xadrez */
       K=mix(vec3(.100,.104,.110),vec3(.184,.182,.175),clamp(h0*.38+a2*.50+(h3-.5)*.18+(a3-.5)*.25,0.,1.));
       K*=.80+.42*a1;K*=mix(1.,.74,smoothstep(.80,.97,fy)*(1.-smoothstep(.97,1.,fy)));/* sombra debaixo da quina */
-      K*=1.-.62*max(fe*(.22+.78*smoothstep(.25,.80,pfN(p*vec3(.045,.10,.045)+17.))),fi*.55)*pe;/* fenda que abre e fecha, não coluna */
+      /* cada ruído custa oito sorteios: só se faz a conta onde ela muda a cor */K*=1.-.62*max(fe>.004?fe*(.22+.78*smoothstep(.25,.80,pfN(p*vec3(.045,.10,.045)+17.))):0.,fi*.55)*pe;/* fenda que abre e fecha, não coluna */
       /* água que marcou a pedra: poucas, finas, a partir da quina */
-      float ve=pfN(vec3(p.x*.42,p.y*.016+lv*3.,p.z*.42));K*=1.-.34*smoothstep(.70,.82,ve)*smoothstep(.05,.45,fy)*pe;
+      {float vk=smoothstep(.05,.45,fy)*pe;if(vk>.01)K*=1.-.34*smoothstep(.70,.82,pfN(vec3(p.x*.42,p.y*.016+lv*3.,p.z*.42)))*vk;}
       /* neve: no degrau, grossa aqui, ausente ali; e onde a face já olha para cima */
       float gn=pfN(vec3(p.x*.055,lv*3.7,p.z*.055)),th=max(.004,.30*smoothstep(.47,.82,gn+(pfH(vec3(lv,5.,11.))-.62)*.5)*(.40+.60*h0)*smoothstep(-.28,.24,n.y+.10*a2));/* há banco que quase não guarda neve *//* nunca zero: 0/0 pintava a pedra de preto */
       ne=(1.-smoothstep(th*.45,th,fy+(a3-.5)*.10+(a2-.5)*.08))*smoothstep(.045+D*.00012,.10+D*.00022,th);/* neve fina demais para a distância some: virava fio branco em volta do bloco. Na face a pique a faixa afina; antes ficava transparente e lia como remendo cinza */
-      ne=max(ne,smoothstep(.40,.60,n.y+(a2-.5)*.34+(a3-.5)*.14));ne=max(ne,(fe*.5+fi*.4)*smoothstep(.55,.75,gn)*step(.3,n.y+a3*.5)*.7);{/* a borda da neve segue o ruído, não o triângulo da malha */float nb=D<420.?pfN(p*.21+31.):.5;ne=smoothstep(.16,.78,ne+((a3-.5)*.55+(nb-.5)*.75)*4.*ne*(1.-ne));}
+      ne=max(ne,smoothstep(.40,.60,n.y+(a2-.5)*.34+(a3-.5)*.14));ne=max(ne,(fe*.5+fi*.4)*smoothstep(.55,.75,gn)*step(.3,n.y+a3*.5)*.7);if(ne>.002&&ne<.998){/* a borda da neve segue o ruído, não o triângulo da malha */float nb=D<420.?pfN(p*.21+31.):.5;ne=smoothstep(.16,.78,ne+((a3-.5)*.55+(nb-.5)*.75)*4.*ne*(1.-ne));}
       /* gelo: cortina que nasce debaixo da quina e desce em dedos de comprimento diferente */
-      float ic=pfN(vec3(p.x*.050+11.,lv*5.3,p.z*.050)),le=smoothstep(.64,.92,ic)*.95;ge=0.;
+      float ic=pe>.3?pfN(vec3(p.x*.050+11.,lv*5.3,p.z*.050)):0.,le=smoothstep(.64,.92,ic)*.95;ge=0.;
       if(le>.01&&pe>.3){/* o fio fino some antes de ficar menor que um ponto da tela */float lo=1.-smoothstep(35.,130.,D),r=pfN(vec3(p.x*.36,p.y*.030,p.z*.36)),r2=lo>0.?mix(.5,pfN(vec3(p.x*1.5,p.y*.06,p.z*1.5)),lo):.5;ge=smoothstep(-.04,.16+D*.0009,fy-(1.-le)-(r-.45)*.85-(r2-.5)*.20)*smoothstep(.3,.6,pe);T=mix(T,vec3(r2-.5,0.,.5-r2)*.55+vec3(r-.5,0.,.5-r)*.35,ge);ge*=(.62+.30*r2-.16*smoothstep(120.,420.,D))*(.18+.82*smoothstep(.30,.60,r));/* dedos com pedra entre eles, não placa inteira */}
       ge*=1.-ne;T*=1.-.8*ne;}
   `;
