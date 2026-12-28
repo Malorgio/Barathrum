@@ -92332,6 +92332,8 @@ mapa:{
   /* ---- onde se está: dentro de casa ou de caverna vale a última porta ---- */
   let fora=null,foco=null,ultimo='provincia';const aqui=()=>{if(player.zone==='vila')fora=[player.pos.x,player.pos.z];return fora;};
   const terra=(x,z)=>{const c=cidades.find(c=>hyp(c.x-x,c.z-z)<700);if(c)return c.n.replace('\n',' ');const n=V8.ilhaViva&&V8.ilhaViva.regiao&&V8.ilhaViva.regiao(x,z);return n||'Barathrum';};
+  /* o local leva o nome do lugar em que se está, se não for uma cidade */
+  const perto=(x,z)=>{if(cidades.some(c=>hyp(c.x-x,c.z-z)<330))return'';let m=150,n='';for(const p of PLACES){const d=hyp(p.x-x,p.z-z);if(d<m){m=d;n=p.name;}}return n&&n.replace(/^[oa]s? /,'');};
   /* ---- as folhas ---- */
   const folhas=new Map();let CT={},obra=null,atual=null;const ROSA=[W-210,H-240,W-50,H-50],TOPO=[700,40,1540,130];
   /* a cidade monta quando se chega perto: a folha tirada antes disso se refaz sozinha */
@@ -92339,7 +92341,7 @@ mapa:{
   const vista=(modo=mapMode)=>{const p=foco&&modo==='global'?foco:aqui()||[0,0];
     if(modo==='provincia')return{id:'ilha',k:'ilha|'+knownPlaces.size,nome:'BARATHRUM',x0:-9500,z0:-6350,sc:W/19000,tx:W/2,ty:H-62,titulo:[800,H-120,1440,H-20],rosa:[W-230,H-260,W-50,H-50]};
     const local=modo==='regional',L=local?380:3600,lim=local?80:700;let c=CT[modo];if(!c||hyp(c[0]-p[0],c[1]-p[1])>lim)c=CT[modo]=[Math.round(p[0]),Math.round(p[1])];
-    const sc=W/L;return{id:local?'local':'regiao',k:modo+c+(local?montada(c):'')+'|'+knownPlaces.size,nome:terra(...c),x0:c[0]-L/2,z0:c[1]-L*H/W/2,sc,tx:W/2,ty:105,titulo:TOPO,rosa:ROSA,c};};
+    const sc=W/L;return{id:local?'local':'regiao',k:modo+c+(local?montada(c):'')+'|'+knownPlaces.size,nome:local&&perto(...c)||terra(...c),x0:c[0]-L/2,z0:c[1]-L*H/W/2,sc,tx:W/2,ty:105,titulo:TOPO,rosa:ROSA,c};};
   /* o levantamento do local: uma vista de cima da cidade montada, num quadro só, com a altura no lugar da cor.
      Dela saem telhado, muro e copa como estão no jogo. O chão, o caminho e a água vêm do terreno. */
   const ALT=new T3.ShaderMaterial({side:T3.DoubleSide,blending:T3.NoBlending,toneMapped:false,uniforms:{b:{value:0}},

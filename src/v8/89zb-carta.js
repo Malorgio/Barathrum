@@ -153,9 +153,12 @@
     /* água riscada na horizontal */
     pinta1(agua,'rgba(104,112,98,.26)');for(let j=1;j<nz;j+=4)for(let i=0;i<nx;i++)if(agua[j*nx+i]>.6&&R()<.07){let b=i;const q=r(6,18);while(b<i+q&&b<nx-1&&agua[j*nx+b+1]>.6)b++;if(b-i>1)ln([[X(i),Y(j)],[X(b),Y(j)]],1.25,INK,null,.5);i=b+1;}enche(agua,null,2.6);yield;
     /* ---- o que tem altura: folhagem é copa, o resto é telhado ou muro ---- */
-    const U=A.U,Y0=A.Y;const id=new Int32Array(NN).fill(-1),FI=new Int32Array(NN),MC=[],S=new Uint8Array(NN);for(let j=1;j<nz-1;j++)for(let i=1;i<nx-1;i++){const k=j*nx+i;if(U[k]>1.7)S[k]=A.F[k]?2:1;}yield;
+    const U=A.U,Y0=A.Y;const id=new Int32Array(NN).fill(-1),FI=new Int32Array(NN),MC=[],S=new Uint8Array(NN);for(let j=1;j<nz-1;j++)for(let i=1;i<nx-1;i++){const k=j*nx+i;if(U[k]>1.7)S[k]=A.F[k]===2?3:A.F[k]?2:1;}yield;
     for(let k=0;k<NN;k++){if(id[k]>=0||!S[k])continue;const s=S[k],n0=MC.length,m={s,n:0,h:0,x0:1e9,x1:0,y0:1e9,y1:0,sx:0,sy:0};let a=0,b=0;FI[b++]=k;id[k]=n0;while(a<b){const q=FI[a++],i=q%nx,j=q/nx|0;m.n++;m.h+=U[q];m.sx+=i;m.sy+=j;m.x0=Math.min(m.x0,i);m.x1=Math.max(m.x1,i);m.y0=Math.min(m.y0,j);m.y1=Math.max(m.y1,j);for(const u of[i?q-1:-1,i<nx-1?q+1:-1,j?q-nx:-1,j<nz-1?q+nx:-1])if(u>=0&&id[u]<0&&S[u]===s){id[u]=n0;FI[b++]=u;}}MC.push(m);}yield;
-    for(const m of MC){const ar=m.n*c*c;m.t=m.s===2?(ar<4?'nada':'mata'):ar<5||m.n/((m.x1-m.x0+1)*(m.y1-m.y0+1))>.3/* muralha em volta da cidade é vazia por dentro */&&(ar>6000||ar>900&&(m.x0<3||m.y0<3||m.x1>nx-4||m.y1>nz-4))?'nada'/* serra e chão de longe não são telhado */:'casa';}
+    for(const m of MC){const ar=m.n*c*c;m.t=m.s===2?(ar<4?'nada':'mata'):m.s===3?(ar<6?'nada':'rocha'):ar<5||m.n/((m.x1-m.x0+1)*(m.y1-m.y0+1))>.3/* muralha em volta da cidade é vazia por dentro */&&(ar>6000||ar>900&&(m.x0<3||m.y0<3||m.x1>nx-4||m.y1>nz-4))?'nada'/* serra e chão de longe não são telhado */:'casa';}
+    /* rocha: beira grossa e riscos que descem dela para dentro; miolo limpo */
+    {const RO=campo(k=>id[k]>=0&&MC[id[k]].t==='rocha');pinta1(RO,'#dccba2');const O=contorno(RO,nx,nz,.5);g.strokeStyle=INK;g.beginPath();for(const l of O)if(l.length>5)traca(g,l,X,Y);g.lineWidth=1.9;g.stroke();
+     for(let j=3;j<nz-6;j++)for(let i=3;i<nx-4;i++){const k=j*nx+i;if(RO[k]<=.5)continue;if((RO[k+nx]<=.5||RO[k+2*nx]<=.5||RO[k+1]<=.5)&&R()<.5)ln([[X(i)+r(-2,2),Y(j)],[X(i)-r(3,8),Y(j)-r(10,24)]],1.15,INK,null,.5);else if(R()<.006)ln([[X(i),Y(j)],[X(i)+r(8,16),Y(j)+r(-8,-3)],[X(i)+r(19,28),Y(j)+r(-2,5)]],1.05,INK,null,.7);}yield;}
     const CA=campo(k=>id[k]>=0&&MC[id[k]].t==='casa');yield;
     g.save();g.translate(6,7);pinta1(CA,'rgba(44,30,21,.42)');g.restore();pinta1(CA,'#e6d8b3');
     /* telhado: hachura só na água que dá as costas ao sol; a cumeeira é onde a água vira */
