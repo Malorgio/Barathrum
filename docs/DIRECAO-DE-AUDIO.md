@@ -1,6 +1,6 @@
 # Direção de áudio
 
-Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Referência de clima: Wardruna. Ritual, respiração, madeira, pele, osso, corda grave e voz humana crua. Sem trilha de orquestra e sem coro épico.
+Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Referência de clima: Wardruna. Ritual, respiração, madeira, pele, osso, corda grave e voz humana crua. Sem trilha de orquestra e sem coro épico. **Volta parcial na noite de 28/12, por pedido de Felipe:** a música calma do mundo, que entra devagar e some sem ser notada.
 
 ## Regras
 
@@ -23,6 +23,8 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 | Música rara: cinco cenas tocadas nota por nota, só em calma | `src/v8/89zz3c-musica-rara.js` |
 | Material das armas, corpo que cai, fôlego de porco e urso, menus | `src/v8/89zz3d-materiais.js` |
 | Vento por terreno, silêncio, respiração e voz do corpo | `src/v8/89zz3b-direcao-de-audio.js` |
+| Música calma do mundo (`trilha-e1` a `e5`) | `src/v8/89zz2-trilha.js`, modo `soMundo` |
+| Vento em sopros soltos | `src/v8/89zz3d-vento.js` |
 
 - **Gravação nova:** pôr em `assets/sons/` com o nome da família e um número (`vozDor1`, `vozDor2`), medir com `ferramentas/som/mede.js`, gerar a tabela com `ferramentas/som/ganhos.py`, creditar em `CREDITOS.md` e montar. O motor acha pelo nome.
 - **Famílias da voz:** `respCurta`, `respGasta`, `respExausta` (um fôlego inteiro por arquivo), `vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozDorContinua`, `vozArFora`, `vozTosse`, `vozFrio`, `vozSuspiro`, `vozQueda`. Sem gravação própria, `vozEsquiva`, `vozPulo` e `vozPouso` usam `vozLeve`.
@@ -37,7 +39,7 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 - O tinido de espada em todo golpe, até em carne.
 - Uma segunda leva de passos, por cima da primeira.
 - O sino e o trovão em câmera lenta com os chefes.
-- A trilha de orquestra (os arquivos ficam para `?som=antigo`).
+- As camadas de luta da trilha de orquestra (os arquivos ficam para `?som=antigo`). As passagens calmas voltaram, ver abaixo.
 - A gravação de feira em Aurelia e Ukhumar e a de taverna na Vila do Nevoeiro, enquanto não há moradores.
 
 ## Gravações que faltam
@@ -136,3 +138,11 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Abrir só na hora:** vale agora para toda gravação de 1,5 s ou mais, e ela fecha 25 s depois do último uso. Ficam sempre abertos fôlego, voz, rosnado, urso e guincho, porque abrir na hora atrasou de 40 a 190 ms no teste.
 - **Medido:** perto de 60 MB num lugar só (eram 78; o som antigo, 256). Pulando por teletransporte entre quatro biomas em sequência chega a 106 e volta a 63 depois de 20 s parado. A meta é 60.
 - **Oito lugares aprovados por Felipe em 28/12.** Antes e depois em [`previas/som`](../previas/som): `lugar-aurelia`, `lugar-nevoeiro`, `lugar-salmoura`, `lugar-ferrugal`, `lugar-deserto`, `lugar-neve`, `lugar-mata`, `lugar-brejo`. Mesmo ponto, mesma câmera e mesmo vento; metade parado, metade andando. Primeiro o antigo, um segundo de silêncio, depois o novo. Ambiente novo entre −25 e −30 dB, sem erro em nenhum.
+
+## Música calma e vento novo (28/12, noite)
+
+Felipe: "sumiu a música ambiente que iniciava calma e sumia sem ser notada? o som do vento está cansativo, repetitivo e previsível".
+
+- **Música.** Tinha sido desligada no mesmo dia, em `da2f2f5d`, quando entrou a música rara. Voltou só a parte calma: uma peça por vez, 11 s para entrar e quase 15 s para sair, com 150 a 330 s de intervalo. Perigo por perto a cala em 2,5 s. Nunca toca junto com a música rara. No console: `musica mundo` começa já, `musica para` cala.
+- **Vento.** No campo e na neve era uma gravação só, de 16 s, em volta contínua. Agora são sopros separados: sete gravações que já estavam no jogo, escolhidas pelo terreno, sem repetir as três últimas, com trecho, altura, brilho, lado, força e duração próprios. O tempo alterna ao acaso entre parado, brisa e vento. Por baixo fica um fio de ar muito baixo, para a pausa não virar silêncio de máquina. Nada foi baixado.
+- **Medido no jogo (70 s):** ambiente entre −55 dB, parado, e −26 dB, nos sopros fortes; música perto de −32 dB, depois baixada em cerca de 2 dB. **Falta Felipe ouvir.**

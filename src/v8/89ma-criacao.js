@@ -54,7 +54,17 @@
     RC.position.set(0,H*(cam[0]+.05),H*cam[1]);RC.lookAt(0,H*cam[0],0);
     if(P.g.parent!==RS)RS.add(P.g);for(const o of TRALHA())o.visible=naOrigem&&(o===P.sword||o===P.shield&&player.shieldType!=='nenhum'||o===backBow&&player.weapon==='arco');
     P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);R.render(RS,RC);};
-  const liga=cv=>{retrato(cv);empresta();if(!vivo){vivo=true;desenha(cv);}},desliga=()=>{vivo=false;devolve();};
+  const foto=(d,escudo)=>{/* o retrato de um save: a pessoa dele, com a roupa e as armas dele (tela Carregar). Quem se joga volta inteiro em fotoFim */
+    if(vivo)return null;const p=d.player||{},v=d.v6||{},eq=(d.v8||{}).eq||{},g={ap:player.appearance,a:player.armor,w:player.weapon,s:player.shieldType,e:V8.eq};
+    const oc=[];try{player.appearance={...g.ap,...(v.appearance||{})};player.armor=ARMORS[p.armor]?p.armor:'trapos';player.weapon=WEAPONS[p.weapon]?p.weapon:'espada';player.shieldType=escudo||'nenhum';V8.eq={...eq};
+      applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);const R=retrato(cv);empresta();for(const o of TRALHA())o.visible=o===P.sword||o===P.shield&&player.shieldType!=='nenhum'||o===backBow&&player.weapon==='arco';
+      const H=1.85*P.g.scale.y,pr=R.getPixelRatio();R.setPixelRatio(1);V8.anima.posa(P,'Idle_Loop',.6);
+      for(const[w,h,al,dist,ry]of[[220,220,.875,.98,-.42],[620,1080,.52,2.75,-.34]]){R.setSize(w,h,false);RC.aspect=w/h;RC.updateProjectionMatrix();RC.position.set(0,H*(al+.03),H*dist);RC.lookAt(0,H*al,0);P.g.rotation.set(0,ry,0);P.g.updateMatrixWorld(true);R.render(RS,RC);
+        const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(cv,0,0);oc.push(c);}
+      R.setPixelRatio(pr);}catch(e){console.warn('retrato do save',e);}
+    devolve();player.appearance=g.ap;player.armor=g.a;player.weapon=g.w;player.shieldType=g.s;V8.eq=g.e;return oc.length===2?oc:null;},
+  fotoFim=()=>{if(vivo)return;applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);},
+  liga=cv=>{retrato(cv);empresta();if(!vivo){vivo=true;desenha(cv);}},desliga=()=>{vivo=false;devolve();};
 
   /* ---- desenho ---- */
   const css=document.createElement('style');css.textContent=`
@@ -127,7 +137,7 @@
   /* ---- "Quem acordou?" ---- */
   const cr=$('creator'),box=$('creatorBox');
   const rt=document.createElement('div');rt.className='v8crt';rt.innerHTML='<canvas></canvas>';cr.insertBefore(rt,box);
-  const cv=rt.querySelector('canvas');
+  const cv=rt.querySelector('canvas');V8.fotoVida=foto;V8.fotoVidaFim=fotoFim;
   const PE='<b>↑ ↓</b> escolhe &nbsp; <b>← →</b> muda &nbsp; <b>Esc</b> volta &nbsp; <b>Mouse</b> gira o corpo';{const p=document.createElement('div');p.className='pe';p.innerHTML=PE;cr.appendChild(p);}
   {const bb=document.createElement('div');bb.className='v8crb';bb.append($('crConfirm'),$('crBack'));box.appendChild(bb);$('crConfirm').textContent='Confirmar';}
   /* o que o corpo ou a origem muda, em palavras: "Força +1, Inteligência +1" */

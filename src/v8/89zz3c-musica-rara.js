@@ -42,5 +42,5 @@ musica:{
   let tq=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if((tq+=dt)<.25||!audioCtx||!realAudio.ready||!started)return;const q=tq;tq=0;const p=perigo();
     if(bus)bus.gain.setTargetAtTime(vol()*settings.volume*(V8.nado&&V8.nado.sub>.5?.3:1)*(V8.pausa?.35:1),audioCtx.currentTime,.4);
     if(M.toca){if(p&&vivos.length)apaga(1.5);else if(vivos.length===0&&fimT&&audioCtx.currentTime>fimT+.5){M.toca=null;fimT=0;M.falta=420+R()*420;}return;}
-    if(p){M.falta=Math.max(M.falta,75);return;}if(vol()<=.01)return;const n=daqui();if(!n)return;if((M.falta-=q)<=0)M.comeca(n);};
+    if(p){M.falta=Math.max(M.falta,75);return;}if(V8.trilha&&V8.trilha.toca){M.falta=Math.max(M.falta,90);return;}/* uma música por vez */if(vol()<=.01)return;const n=daqui();if(!n)return;if((M.falta-=q)<=0)M.comeca(n);};
 }
