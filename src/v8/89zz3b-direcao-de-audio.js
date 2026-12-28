@@ -44,7 +44,7 @@ direcao:{
   /* o jogo antigo punha um fôlego só, igual e alto, no protagonista sufocado: agora é a boca dele que respira, e baixo enquanto não há gravação própria */
   {const _s=V8.som;V8.som=function(n,x,z,o){if(n==='folego'&&Math.hypot(x-player.pos.x,z-player.pos.z)<.3&&(!o||!(o.rate>2))){if(tem('respExausta')){C.esf=Math.max(C.esf,.8);return true;}return _s.call(this,n,x,z,{...o,v:(o&&o.v||.5)*.35,bus:'corpo'});}return _s.apply(this,arguments);};}
   const cabe=ch=>R()<ch;/* nem todo gesto tem voz: gemido em todo golpe vira boneco */
-  let ant={atk:0,hurt:0,roll:0,pulo:0,hp:null,dead:false,sub:0,swim:false},tFrio=0,tDor=6,calmo=0,braco=0;
+  let ant={atk:0,hurt:0,roll:0,pulo:0,hp:null,dead:false,sub:0,swim:false},tFrio=0,tDor=6,tTosse=0,tCinza=50,chao='',tChao=0,calmo=0,braco=0;
   const corpo=dt=>{const p=player,t=audioCtx.currentTime,vivo=!p.dead,st=p.maxSt?clamp(p.st/p.maxSt,0,1):1,hp=p.maxHp?p.hp/p.maxHp:1,vel=Math.hypot(p.vel.x,p.vel.z),carga=encumbrance(),sub=V8.nado&&V8.nado.sub>.5,mont=V8.montaria&&V8.montaria.montado;
     /* quanto o corpo pede de ar */
     const pede=clamp(Math.pow(1-st,.85)*.9+(!mont&&vel>4.4?.22:!mont&&vel>1?.05:0)+(p.swimming?.16:0)+Math.max(0,carga-.8)*.35*(vel>1?1:.3)+(1-hp)*.18+braco,0,1);
@@ -56,18 +56,22 @@ direcao:{
       if(p.rollT>0&&ant.roll<=0&&cabe(.45+.3*carga))diz('vozEsquiva',f*.8,2);
       if(V8.pulo>.02&&ant.pulo<=.02&&!sub&&cabe(.6))diz('vozPulo',f*.8,2);
       if(V8.pulo<=.02&&ant.pulo>.9)diz('vozPouso',f,2);
-      if(p.swimming&&!sub&&ant.sub)diz('vozArFora',.7,3);}
+      const ar=V8.nado?V8.nado.ar:1;if(sub)C.arMin=Math.min(C.arMin===undefined?1:C.arMin,ar);
+      if(!sub&&ant.sub){diz('vozArFora',.45+.35*(1-C.arMin),3);if(C.arMin<.3)tTosse=1.1;C.arMin=1;}
+      /* água engolida: uma ou duas tosses depois do ar. Cinza no fôlego de quem se cansa: uma, de longe em longe */
+      if(tTosse>0&&!sub&&(tTosse-=dt)<=0){diz('vozTosse',.55,3);if(R()<.5)tTosse=1.4+R();}
+      if((tChao-=dt)<=0){tChao=2;chao=V8.somVivo&&V8.somVivo.chao||'';}if(chao==='cinza'&&e>.2&&(tCinza-=dt)<=0){tCinza=60+R()*80;diz('vozTosse',.35,2);}}
     else if(!ant.dead)diz('vozQueda',.9,9);
     /* frio: o queixo bate mais junto quanto maior o frio */
-    const fr=C.frio=vivo?ss(45,90,p.cold||0):0;if(fr>.05&&(tFrio-=dt)<=0){tFrio=mix(16,5,fr)*(.75+R()*.5);if(!sub)diz('vozFrio',.18+.35*fr,2);}
+    const quieto=vel<1&&p.atkT<=0,fr=C.frio=vivo?ss(45,90,p.cold||0):0;if(fr>.05&&(tFrio-=dt)<=0){tFrio=mix(16,5,fr)*(.75+R()*.5);if(!sub&&quieto)diz('vozFrio',.18+.35*fr,2);}
     /* dor que não passa */
     const dor=vivo?Math.max(ss(.38,.12,hp),(p.bleed>0?.45:0),ss(35,85,p.pain||0)):0;if(dor>.1&&(tDor-=dt)<=0){tDor=mix(17,6.5,dor)*(.7+R()*.6);if(!sub)diz('vozDorContinua',.2+.35*dor,2);}
     /* a respiração anda na fase do corpo; cada volta é um fôlego inteiro, escolhido pelo tamanho mais perto do ritmo */
-    C.fase+=dt/C.periodo;if(C.fase>=1){C.fase=t<C.boca?.999:C.fase%1;if(t>=C.boca&&vivo&&!sub&&!V8.pausa){const n=e>.66?'respExausta':e>.34?'respGasta':e>.12?'respCurta':'';C.camada=n;if(n){const ok=tem(n);if(ok){let k=null,m=9;for(let i=0;i<3;i++){const a=V8.saco(n),b=Math.abs(realAudio.buffers[a].duration-C.periodo*.85);if(a!==C.ultimo&&b<m){m=b;k=a;}}k=k||V8.saco(n);C.ultimo=k;const d=realAudio.buffers[k].duration;if(diz(k,.05+.42*Math.pow(e,1.2),1,clamp(d/(C.periodo*.92),.92,1.12)))C.n.resp++;}else nota(n,false);}}}
+    C.fase+=clamp(t-(C.t||t),0,.5)/C.periodo;C.t=t;/* pelo relógio do áudio: com poucos quadros, o jogo atrasa e o fôlego não */if(C.fase>=1){C.fase=t<C.boca?.999:C.fase%1;if(t>=C.boca&&vivo&&!sub&&!V8.pausa){const n=e>.66?'respExausta':e>.34?'respGasta':e>.12?'respCurta':'';C.camada=n;if(n){const ok=tem(n);if(ok){let k=null,m=9;for(let i=0;i<3;i++){const a=V8.saco(n),b=Math.abs(realAudio.buffers[a].duration-C.periodo*.85);if(a!==C.ultimo&&b<m){m=b;k=a;}}k=k||V8.saco(n);C.ultimo=k;const d=realAudio.buffers[k].duration;if(diz(k,.09+.41*Math.pow(e,1.2),1,clamp(d/(C.periodo*.92),.92,1.12)))C.n.resp++;}else nota(n,false);}}}
     ant={atk:p.atkT,hurt:p.hurtT,roll:p.rollT,pulo:V8.pulo||0,hp:p.hp,dead:!!p.dead,sub,swim:p.swimming};};
   /* sentar ao fogo: o ar que sai quando o corpo larga */
   const _r=restAt;restAt=function(){const r=_r.apply(this,arguments);if(audioCtx&&realAudio.ready)setTimeout(()=>diz('vozSuspiro',.45,3),900);return r;};
 
   let tq=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!audioCtx||!realAudio.ready||!started)return;if((tq+=dt)>=.25){const q=tq;tq=0;V8.abrigo=player.zone==='vila'&&V8.dentroDeCasa&&V8.dentroDeCasa()?1:0;ambiente(q);}if(dt>0)corpo(Math.min(dt,.1));};
-  W.tem=tem;W.SLOTS=['respCurta','respGasta','respExausta','vozLeve','vozPesado','vozDor','vozDorForte','vozDorContinua','vozEsquiva','vozPulo','vozPouso','vozArFora','vozFrio','vozSuspiro','vozQueda'];
+  W.tem=tem;W.SLOTS=['respCurta','respGasta','respExausta','vozLeve','vozPesado','vozDor','vozDorForte','vozDorContinua','vozEsquiva','vozPulo','vozPouso','vozArFora','vozTosse','vozFrio','vozSuspiro','vozQueda'];
 }

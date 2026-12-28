@@ -95,7 +95,7 @@ if(!/[?&]nado=velho/.test(location.search)){
       const sob=N.d>.42,semAr=sob&&!N.arAqui,vinha=N.semAr;N.semAr=semAr;if(semAr){N.ar=Math.max(0,N.ar-dt*(N.folego||1)/(anda?(corre?34:44):56)*(N.st<15?1.35:1));if((boT-=dt)<0){boT=N.ar<.3?.5:1.5+Math.random();bolha(N.ar<.3?7:3);if(Math.random()<.5)som('bolhas',.22);}
         if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Sobe.');}}
         if(N.ar<=0){player.hp-=dt*9;camShake=Math.max(camShake,.05);if((coT-=dt)<0){coT=1.6;som('gargarejo',.6,1,{prio:1});}if(player.hp<=0){player.hp=0;die();return;}}}
-      else{if(vinha){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);if(!sob){anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
+      else{if(vinha){if(SOM_ANTIGO||!realAudio.buffers.vozArFora1){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);}/* o ar e a tosse agora são da boca do protagonista, em 89zz3b */if(!sob){anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
       N.modo=N.fundo?'fundo':sob?'mergulho':N.costas>.5?'boia':pes?'pesado':anda?'peito':'parado';
       /* passada */
       const nada=anda&&!N.fundo&&N.costas<.5?1:0;N.nd=(N.nd||0)+(nada-(N.nd||0))*Math.min(1,dt*4.4);const T=sob?2.0:pes?1.35:corre?1.12:1.6,p0=N.ph;

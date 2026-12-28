@@ -24,7 +24,8 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 | Vento por terreno, silêncio, respiração e voz do corpo | `src/v8/89zz3b-direcao-de-audio.js` |
 
 - **Gravação nova:** pôr em `assets/sons/` com o nome da família e um número (`vozDor1`, `vozDor2`), medir com `ferramentas/som/mede.js`, gerar a tabela com `ferramentas/som/ganhos.py`, creditar em `CREDITOS.md` e montar. O motor acha pelo nome.
-- **Famílias da voz à espera de gravação:** `respCurta`, `respGasta`, `respExausta` (um fôlego inteiro por arquivo), `vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozDorContinua`, `vozEsquiva`, `vozPulo`, `vozPouso`, `vozArFora`, `vozFrio`, `vozSuspiro`, `vozQueda`.
+- **Famílias da voz:** `respCurta`, `respGasta`, `respExausta` (um fôlego inteiro por arquivo), `vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozDorContinua`, `vozArFora`, `vozTosse`, `vozFrio`, `vozSuspiro`, `vozQueda`. Sem gravação própria, `vozEsquiva`, `vozPulo` e `vozPouso` usam `vozLeve`.
+- **Famílias do passo:** `passoNeve`, `correNeve`, `passoMata`, `correMata`, `passoLama`, `passoTabua`, `passoCapim` (relva na chuva), `passoPoca` (por cima de pedra e terra na chuva), `carga` (bolsa pesada) e `couro`.
 - **Comparar:** `?som=antigo` devolve o som de antes, no mesmo lugar.
 - **Console de testes:** `som` diz o que está soando e o que falta gravar; `som <nome>` toca uma gravação.
 
@@ -39,32 +40,19 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 
 ## Gravações que faltam
 
-Lista de 28/12. **Nada foi baixado nem ouvido.** Licença e duração vêm da descrição na busca; a página de cada uma tem de ser conferida antes de baixar. O Freesound pede conta para o original e recusa robô: quem baixa é Felipe. O tamanho em MB só aparece na página.
+As 17 do Freesound pedidas antes deixaram de ser precisas: as sessenta do FSD50K (28/12) cobrem quase tudo, sem conta.
 
-### Leva 1: protagonista, passos e um lugar completo (mata fria e neve)
+| Para | Situação |
+|---|---|
+| Tremor de frio | duas gravações de mãos esfregando, com voz trêmula por baixo; falta queixo batendo. Melhor saída: gravar no celular |
+| Nevasca forte e mata que range | sem gravação própria. Candidatas no Freesound, com conta: [473815](https://freesound.org/people/guyburns/sounds/473815/) e [110919](https://freesound.org/people/felix.blume/sounds/110919/), CC0 |
+| Material de cada arma e da armadura gasta | por procurar no FSD50K |
+| Corpo e fôlego das criaturas | por procurar no FSD50K |
+| Interface em madeira, pedra e papel | por procurar no FSD50K |
 
-| Para | Gravação | Autor | Licença | Tamanho |
-|---|---|---|---|---|
-| Esforço, dor, pulo (**baixado por Felipe, no jogo desde 28/12**) | [15 vocal male strain/hurt/pain/jump](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup | CC0, vista na página | 1,4 MB |
-| Dor | [256603](https://freesound.org/people/Kodack/sounds/256603/) | Kodack | CC0 | na página |
-| Golpe leve e pesado | [511023](https://freesound.org/people/ale-batec/sounds/511023/) | ale-batec | CC0 | na página |
-| Golpe | [474651](https://freesound.org/people/Nox_Sound/sounds/474651/) | Nox_Sound | CC0 | na página |
-| Fôlego gasto, correndo | [456037](https://freesound.org/people/florianreichelt/sounds/456037/) | florianreichelt | CC0 | na página |
-| Exaustão | [321669](https://freesound.org/people/darranambler/sounds/321669/) | darranambler | CC0 | 11 s |
-| Exausto que se acalma | [33939](https://freesound.org/people/scarbelly25/sounds/33939/) | scarbelly25 | CC0 | 26 s |
-| Fôlego curto que acelera | [512741](https://freesound.org/people/exe2be/sounds/512741/) | exe2be | CC0 | na página |
-| Tosse de água | [482836](https://freesound.org/people/craigsmith/sounds/482836/) | craigsmith | CC0 | na página |
-| Voltar à tona | [157835](https://freesound.org/people/Tonsofpaperbrokenpen/sounds/157835/) | Tonsofpaperbrokenpen | CC0 | na página |
-| Tosse de fumaça | [171396](https://freesound.org/people/unfa/sounds/171396/) | unfa | CC0 | na página |
-| Passo na lama | [548384](https://freesound.org/people/Nox_Sound/sounds/548384/) | Nox_Sound | CC0 | na página |
-| Passo na madeira | [543685](https://freesound.org/people/Nox_Sound/sounds/543685/) | Nox_Sound | CC0 | na página |
-| Passo na neve | [215690](https://freesound.org/people/musicbrain/sounds/215690/) | musicbrain | CC0 | na página |
-| Passo em pedra molhada | [334519](https://freesound.org/people/cybergrrl/sounds/334519/) | cybergrrl | CC0 | na página |
-| Roupa e couro | [555307](https://freesound.org/people/Nox_Sound/sounds/555307/) | Nox_Sound | CC0 | na página |
-| Mata que range no vento | [110919](https://freesound.org/people/felix.blume/sounds/110919/) | felix.blume | CC0 | 3:01 |
-| Vento de nevasca | [473815](https://freesound.org/people/guyburns/sounds/473815/) | guyburns | CC0 | 3:28 |
+### Leva 1: FSD50K (sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
-**Sem gravação boa encontrada:** tremor de frio e suspiro de descanso, com licença livre. A saída mais fiel é uma pessoa gravar no celular.
+[FSD50K](https://zenodo.org/records/4060432) é um acervo de pesquisa com 51 mil gravações do Freesound, cada uma com autor e licença; [aqui](https://huggingface.co/datasets/Fhrozen/FSD50k) sai arquivo por arquivo. Só CC0 foi usada: 60 baixadas, 37 MB, e 117 cortes feitos por `ferramentas/som/fsd.py`. Quem é quem está em [CREDITOS.md](CREDITOS.md).
 
 ### Leva 2: instrumentos (GitHub, sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
@@ -91,7 +79,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Passo contra ambiente:** em areia, neve e pedra o passo passa do ambiente por 1 a 4 dB; os maiores, por mais. Na mata não deu para medir (o corpo andou um passo só). O cais de Salmoura desceu de −22 para −27 dB.
 - **Custo:** som por quadro, 0,36 ms no novo e 0,40 no antigo; procurar parede, 0,15 ms por som. Um par de medidas, com o Mac em uso.
 - **Memória:** eram 211 MB de gravações abertas o tempo todo. Desde 28/12, as de cinco segundos ou mais abrem quando vão tocar e fecham um minuto depois: 44 MB ao entrar, até 90 MB viajando entre cidades, 53 MB depois de parar. A meta do mapa sonoro é 60 MB. O pontual que ainda não abriu toca um instante depois.
-- **Respiração:** fôlego cheio, muda; na metade, camada gasta, um fôlego a cada 2,4 s; vazio, exaustão, a cada 1,3 s.
+- **Respiração:** fôlego cheio, muda; daí curta, gasta e exausta, e a volta na mesma ordem. Correndo no vazio, um fôlego a cada 1,2 s. Anda pelo relógio do áudio: com poucos quadros o jogo atrasa, e antes o fôlego atrasava junto.
 
 ## Música rara e primeira voz (28/12)
 
@@ -102,3 +90,12 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Medido em Hrafnvik:** ambiente -24,8 dB, música -31,8 dB. Som por quadro em Aurelia: 0,09 ms, com o Mac mais livre que na medida anterior.
 - **Trechos em [`previas/som`](../previas/som):** `aurelia-golpes-e-dor`, `hrafnvik-musica-no-jogo` e quatro cenas soltas (`musica-*`), estas até 10 dB acima do jogo para dar para ouvir.
 - **Console:** `musica <cena>` toca na hora; `musica` diz o que cabe ali.
+
+## Respiração, passos e corpo (28/12)
+
+- **Quem respira:** ofego, tosse, suspiro e gemido contínuo são quase todos do mesmo homem (Drkvixn91). A respiração curta e a gasta são de outros dois; os gritos de esforço e dor, de qubodup.
+- **Escolha e corte:** pelo espectro e pela energia, não de ouvido. Três ventos ficaram de fora: um com pássaro que se repetiria, um quase só chiado, um curto demais.
+- **Passo por chão, andando:** neve, mata, lama, tábua, relva na chuva e pedra na chuva tocaram a família certa, 11 a 19 passos cada, de 1 a 4 dB acima do ambiente (relva na chuva fica 3 dB abaixo). Tábua e pedra foram medidas com o chão forçado no teste.
+- **Tosse:** depois de voltar à tona quase sem ar, e de longe em longe para quem se cansa na cinza. **Frio:** só com o corpo quase parado.
+- **Trechos em [`previas/som`](../previas/som):** `corpo-corrida-e-descanso`, `corpo-frio-e-dor`, `passos-seis-chaos` (neve, mata, lama, tábua, relva na chuva, pedra na chuva).
+- **Memória e custo:** 117 cortes curtos a mais; memória e custo por quadro não foram medidos de novo.

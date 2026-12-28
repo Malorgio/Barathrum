@@ -25,7 +25,7 @@
     f.de=de;f.fim=T+dur;f.x=xs;f.voltas++;f.usa.push(+de.toFixed(1));if(f.usa.length>12)f.usa.shift();};
   V8.fios=fios;setInterval(()=>{if(audioCtx&&audioCtx.state==='running')for(const f of fios)costura(f);},400);
   /* cada gravação pontual entra no mesmo tamanho: a mais alta desce até 8 dB, a mais baixa sobe até 3 */
-  V8.trimSom=n=>{const m=V8.medSom[n];return SOM_ANTIGO||!m||m[2]<.5?1:Math.pow(10,Math.max(-8,Math.min(3,-13-m[1]))/20);};
+  V8.trimSom=n=>{const m=V8.medSom[n];if(m&&n.startsWith('resp'))return Math.pow(10,(-16-m[1])/20);/* fôlegos do mesmo tamanho: quem manda no volume é o esforço */return SOM_ANTIGO||!m||m[2]<.5?1:Math.pow(10,Math.max(-8,Math.min(3,-13-m[1]))/20);};
   /* parede entre o ouvido e o som: apalpa o chão perto de quem ouve e perto de quem soa, com a mesma colisão que segura o passo. 0 aberto, 1 parede */
   const pr0={x:0,y:0,z:0};V8.parede=(x,z)=>{const p=player.pos,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);if(d<2.2)return 0;let n=0;const L=d-1.1,a=Math.min(L,6),N=Math.min(7,Math.ceil(a/.7)),toca=u=>{const X=p.x+dx*u/d,Z=p.z+dz*u/d;pr0.x=X;pr0.y=p.y;pr0.z=Z;collide(pr0,.08,player.zone);return Math.abs(pr0.x-X)+Math.abs(pr0.z-Z)>.03?1:0;};
     try{for(let i=1;i<=N;i++)n+=toca(.5+(a-.5)*i/N);if(L>7){const b=Math.min(6,L-6),M=Math.min(6,Math.ceil(b/.8));for(let i=0;i<M;i++)n+=toca(L-b*i/M);}}catch(e){return 0;}return Math.min(1,n*.6);};
