@@ -33,7 +33,7 @@
   for(const q of Q)poe(q,{nome:'Dentro da casa',fora:FORA[q.fl],in:q.W(0,q.fh-1.25),out:q.W(0,q.bw+1.3),yaw:Math.atan2(-q.fx,-q.fz),fecha:noite,dentro:(x,z)=>V8.casaCidadeAqui()===q});
   /* ---- as salas que ainda tinham o vão aberto (27/12) ----
      Em Salmoura o armazém B, a capela, o farol e a capela dos afogados; em Hrafnvik a igreja. A folha fica fechada e barra o corpo. */
-  const FM=V8.oficina.madF.clone();FM.color.multiplyScalar(.62);const FE=V8.oficina.ferF,CX=new THREE.BoxGeometry(1,1,1),mt=new THREE.Matrix4();
+  const FM=V8.oficina.madF.clone();FM.vertexColors=false;/* caixa sem cor de vértice sai preta */FM.color.multiplyScalar(.62);FM.emissiveMap=FM.map;FM.emissive=new THREE.Color(0);/* os lampiões de dentro só clareiam o material da obra: sem isto a folha é um buraco preto para quem está na sala */const FE=V8.oficina.ferF.clone();FE.vertexColors=false;const CX=new THREE.BoxGeometry(1,1,1),mt=new THREE.Matrix4();
   /* folhas de tábua em pé, travessas e ferragem, a base em y=0; tudo em três desenhos por porta. mais: caixas a mais [x,y,z,w,h,d] */
   const fol=(w,h,n=2,mais=[])=>{const g=new THREE.Group(),l=w/n,A=[...mais],B=[],poeL=(L,m)=>{const o=new THREE.InstancedMesh(CX,m,L.length);L.forEach((c,i)=>o.setMatrixAt(i,mt.makeScale(c[3],c[4],c[5]).setPosition(c[0],c[1],c[2])));g.add(o);};
     for(let k=0;k<n;k++){const x0=-w/2+k*l,t=Math.max(3,Math.round(l/.26));for(let i=0;i<t;i++)A.push([x0+(i+.5)*l/t,h/2,((i*5+k)%3)*.006,l/t-.012,h-(i*7%3)*.012,.07]);
@@ -61,8 +61,9 @@
   const ondeH=()=>{if(!K||!K.grupo.visible||!K.corta)return null;const p=player.pos;for(const[k,q]of L)if(typeof k==='string'&&k.startsWith('hra')&&q.dentro(p.x,p.z))return k==='hraigreja'?MH.SV:MH.CASAS[+k.slice(3)];return null;};
   /* na capela dos afogados o arco agora tem folha: a câmera não passa por ele */
   {const q=T.get('dentro afogada'),_cb=V8.casasBatem;if(q)V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;return casaS===q&&q.local(x,z)[1]>4.65;};}
+  const luzF=()=>{const d=casaS||casaH;FM.emissive.setRGB(d?.16:0,d?.095:0,d?.05:0);};
   let am=null;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);if(P.curta&&!transitioning&&!V8.viajando())P.curta=0;const na=player.zone==='vila';
-    if(S&&S.casasDentro&&S.refaz){const lg=na?hyp(player.pos.x-S.OX,player.pos.z-S.OZ):1e9,q=lg<260&&S.casasDentro.find(q=>q.dentro(player.pos.x,player.pos.z,.1))||null;if(q!==casaS||S.lampadas&&!S.todasLamp){casaS=q;luzS();S.refaz();}if(lg<400)P.passarela();for(const f of folhas)f[0].visible=na&&hyp(player.pos.x-f[1],player.pos.z-f[2])<260;}
-    if(K&&K.corta){const c=na?ondeH():null;if(c!==casaH||K.lampadas&&!K.todasLamp){casaH=c;luzH();K.refaz();}}
+    if(S&&S.casasDentro&&S.refaz){const lg=na?hyp(player.pos.x-S.OX,player.pos.z-S.OZ):1e9,q=lg<260&&S.casasDentro.find(q=>q.dentro(player.pos.x,player.pos.z,.1))||null;if(q!==casaS||S.lampadas&&!S.todasLamp){casaS=q;luzS();luzF();S.refaz();}if(lg<400)P.passarela();for(const f of folhas)f[0].visible=na&&hyp(player.pos.x-f[1],player.pos.z-f[2])<260;}
+    if(K&&K.corta){const c=na?ondeH():null;if(c!==casaH||K.lampadas&&!K.todasLamp){casaH=c;luzH();luzF();K.refaz();}}
     const m=na&&!!V8.casaCidadeAqui();if(m!==am){am=m;for(const o of mov)o.visible=m;}};
 }

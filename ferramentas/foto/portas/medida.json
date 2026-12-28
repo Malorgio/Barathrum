@@ -17,7 +17,7 @@
 {
 "n": "",
 "t": 10,
-"js": "\nwindow.onde=async(x,z,yaw,p=.08)=>{await vaiA(x,z);camPitch=p;camYaw=yaw;await w2(3500);setPR(.67);};\nwindow.conta=()=>{renderer.shadowMap.needsUpdate=false;renderer.render(scene,camera);const i=renderer.info.render;return [+(i.triangles/1e6).toFixed(3),i.calls];};\nconst dentro=e=>e.n.startsWith('dentro');\nwindow.mede=(S,n=9)=>{const c0=S.corta,cor=f=>()=>{S.corta=f;S.refaz();},R={};\n for(const[k,f]of[['aberta',null],['hoje',c0],['fechada',dentro]]){cor(f)();R[k]=conta();}\n cor(null)();R.interiorVisto=S.pecas().filter(e=>dentro(e)&&e.nv<3).map(e=>e.n).join();\n R.msInterior=par(cor(dentro),cor(null),n);\n R.msHojeParaFechada=par(cor(dentro),cor(c0),n);S.corta=c0;S.refaz();return R;};\nwindow.familias=(S,L,n=5)=>{const c0=S.corta,R={};for(const f of L){const re=new RegExp(f);const tira=()=>{S.corta=e=>re.test(e.n)||!!(c0&&c0(e));S.refaz();},volta=()=>{S.corta=c0;S.refaz();};tira();const c=conta();volta();const d=conta();R[f]=[+(d[0]-c[0]).toFixed(2),d[1]-c[1],par(tira,volta,n)[1]];}S.corta=c0;S.refaz();return R;};\nwindow.portaVista=async(k)=>{const p=V8.porta.L.get(k);await onde(p.out[0],p.out[1],Math.atan2(p.out[0]-p.in[0],p.out[1]-p.in[1]));};\nreturn 1;"
+"js": "\nwindow.onde=async(x,z,yaw,p=.08)=>{await vaiA(x,z);camPitch=p;camYaw=yaw;await w2(3500);setPR(.67);};\nwindow.conta=()=>{renderer.shadowMap.needsUpdate=false;renderer.render(scene,camera);const i=renderer.info.render;return [+(i.triangles/1e6).toFixed(3),i.calls];};\nconst dentro=e=>e.n.startsWith('dentro');\nwindow.mede=(S,n=9)=>{const c0=S.corta,cor=f=>()=>{S.corta=f;S.refaz();},R={};\n for(const[k,f]of[['aberta',null],['hoje',c0],['fechada',dentro]]){cor(f)();R[k]=conta();}\n cor(null)();R.interiorVisto=S.pecas().filter(e=>dentro(e)&&e.nv<3).map(e=>e.n).join();\n R.msInterior=par(cor(dentro),cor(null),n);\n R.msHojeParaFechada=par(cor(dentro),cor(c0),n);S.corta=c0;S.refaz();return R;};\nwindow.familias=(S,L,n=5)=>{const c0=S.corta,R={};for(const f of L){const re=new RegExp(f);const tira=()=>{S.corta=e=>re.test(e.n)||!!(c0&&c0(e));S.refaz();},volta=()=>{S.corta=c0;S.refaz();};tira();const c=conta();volta();const d=conta();R[f]=[+(d[0]-c[0]).toFixed(2),d[1]-c[1],par(tira,volta,n)[1]];}S.corta=c0;S.refaz();return R;};\nwindow.portaVista=async(k)=>{const p=V8.porta.L.get(k);await onde(p.out[0],p.out[1],Math.atan2(p.in[0]-p.out[0],p.in[1]-p.out[1]));};\nreturn 1;"
 },
 {
 "n": "sal-chegada",
@@ -31,7 +31,7 @@
 },
 {
 "n": "sal-armazem",
-"js": "const a=V8.salmoura.casasDentro.find(q=>q.s.id==='armazemB'),b=a.mundo(a.s.px,a.s.d/2+4);await onde(b[0],b[1],a.s.ry);return mede(V8.salmoura);",
+"js": "const a=V8.salmoura.casasDentro.find(q=>q.s.id==='armazemB'),b=a.mundo(a.s.px,a.s.d/2+4);await onde(b[0],b[1],a.s.ry+Math.PI);return mede(V8.salmoura);",
 "t": 200
 },
 {
