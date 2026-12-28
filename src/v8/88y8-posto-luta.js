@@ -47,7 +47,7 @@ V8.molde('guardas',COPIA=>{
     casa(){const a=P0.mundo(...this.T.casa);return dayCycle.isNight?(({x,z})=>({x,z,yaw:P0.yaw+this.T.fogo[2]*.55}))(P0.mundo(this.T.fogo[0]+(this.i?.0:.55),this.T.fogo[1]+.35)):{...a,yaw:P0.yaw};}
     nasce(){this.tira();const T=this.T,morto=L.mortos>>this.i&1,h=this.casa();Object.assign(this,{x:h.x,z:h.z,yaw:h.yaw,modo:'parado',clip:null,t:this.i*2.3,t2:0,ant:null,bl:0,bd:.2,p:null,fase:0,gx:0,gz:0,giro:0,solto:{},bateu:{},feito:{},ponta:null,mede:1,sent:1,mT:0,calmo:9,alvo:null,troco:0,cedeT:0});
       this.C.g.visible=!morto;if(morto){this.est='ausente';return;}this.est='posto';
-      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:h.yaw,hp:T.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.souls,hitDone:false,zone:Z,dmg:14,speed:1.3,alert:0,aggro:0,name:V8.nomeTerra(T.n,L.terra),baseName:T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'guarda',zoneId:null,posture:T.po,eco:true,gd:this,brain:(e,dt)=>this.pensa(e,dt)};
+      this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:h.yaw,hp:T.hp,maxHp:T.hp,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:T.souls,hitDone:false,zone:Z,dmg:14,speed:1.3,alert:0,aggro:0,name:V8.nomeTerra(T.n,L.terra,L.posto),baseName:T.n,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'guarda',zoneId:null,posture:T.po,eco:true,gd:this,brain:(e,dt)=>this.pensa(e,dt)};
       enemies.push(this.e);this.poe();}
     tira(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
 
@@ -149,10 +149,10 @@ V8.molde('guardas',COPIA=>{
       q.push(['Mandar que saiam da estrada',()=>ofende()]);
       openChoice(g.T.n,L.pago?'«Pode passar. A panela lembra de você.»':dois?'«Posto da estrada. Quem passa, passa. Quem tem, deixa alguma coisa para a panela.» O outro não tira a mão da lança.':'«Éramos dois.» Ele não diz mais nada.',q);},{cond:()=>paz()&&!!vivoPerto()});
   const ACHA=['Uma ordem dobrada em oito: «Segurem o posto até a troca.» A data é de dois invernos atrás.','Uma colher de pau, com seis riscos no cabo. Um por mês sem soldo.'],caido=()=>L.L.find(g=>g.est==='morre'&&g.e&&g.mT>5&&!(L.revistados>>g.i&1)&&H(player.pos.x-g.e.pos.x,player.pos.z-g.e.pos.z)<2.2);
-  const itR=addInteract(Z,P0.X,P0.Z,40,COPIA?'Revistar o desertor':'Revistar o guarda',()=>{const g=caido();if(!g)return;L.revistados|=1<<g.i;const n=3+(Math.random()*6|0);player.coins+=n;showDialogue('Nos bolsos',(COPIA?['O emblema foi arrancado do escudo a faca.','Um pão duro e a ponta de uma vela.']:ACHA)[g.i]+' Com ela, '+n+' Lume.');saveGame();},{cond:()=>!!caido()});
+  const itR=addInteract(Z,P0.X,P0.Z,40,COPIA?'Revistar o desertor':'Revistar o guarda',()=>{const g=caido();if(!g)return;L.revistados|=1<<g.i;const n=3+(Math.random()*6|0);player.coins+=n;showDialogue('Nos bolsos',(COPIA&&!L.posto?['O emblema foi arrancado do escudo a faca.','Um pão duro e a ponta de uma vela.']:ACHA)[g.i]+' Com ela, '+n+' Lume.');saveGame();},{cond:()=>!!caido()});
 
   /* ================= EMPRESTAR ================= os que largaram o posto: mesma dupla, sem ordem nenhuma */
-  L.leva=(F,faltam=0)=>{if(!COPIA||L.levado||fase&&!L.ok||L.erro)return false;L.levado=1;for(const g of L.L)g.tira();P0=F;L.mortos=faltam;L.revistados=L.cedeu=0;fora=1;rota=0;espera=6;itR.x=F.X;itR.z=F.Z;if(!fase)monta();return L;};
+  /* posto = ainda guardam o lugar: nas ruínas */L.leva=(F,faltam=0,posto=0)=>{if(!COPIA||L.levado||fase&&!L.ok||L.erro)return false;L.levado=1;L.posto=posto;itR.label=posto?'Revistar o guarda':'Revistar o desertor';for(const g of L.L)g.tira();P0=F;L.mortos=faltam;L.revistados=L.cedeu=0;fora=1;rota=0;espera=6;itR.x=F.X;itR.z=F.Z;if(!fase)monta();return L;};
   L.devolve=()=>{if(!COPIA||!L.levado)return;L.levado=0;for(const g of L.L){g.tira();if(g.C)g.C.g.visible=false;}raiz.visible=false;P0=V8.nenhures();fora=1;itR.x=itR.z=1e8;};
 
   /* ================= GUARDAR ================= */

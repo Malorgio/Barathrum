@@ -2,13 +2,13 @@
    Ficha em docs/CRIATURAS.md. Corpo e movimento saem da prévia (88yy); o charco, de 16p e 88y4.
    Parece um monte de lama com ovos. Não enxerga: sente quem mexe a água. Parado, o jogador some para ela; fora da água, também.
    A frente quase não sente o golpe. O dorso sente: cada ovo vivo estourado é uma cria a menos. Sem ovo vivo, ela desiste e volta para a lama. */
-if(V8.charcoMae&&V8.mae){
-  const G=V8.mae,C0=V8.charcoMae,{V,mix,clamp,ss}=V8.gundar,{MOV:MV,OVOS,CENTRO,OV,poseK,poseC,li,lc}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA,NOME='Mãe do Charco';
+if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
+  let C0=V8.charcoMae;const G=V8.mae,{V,mix,clamp,ss}=V8.gundar,{MOV:MV,OVOS,CENTRO,OV,poseK,poseC,li,lc}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA,NOME='Mãe do Charco';
   const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),noCharco=(x,z)=>C0.agua(x,z)>.03;
   const HP=420,LIM=.58,NC=4;/* LIM: até onde ela vai, em fração do raio: além disso a lama sobe */
   /* dano em % da vida */
   const PUXA=[.93,1.12,25,.62],TAPA=[.92,1.03,18],MORDE=[.56,.72,7];
-  const L=V8.maeLuta={ok:0,ms:0,fim:0,revistado:0,acertos:0,estourou:0,crias:0,sentiu:0};
+  const L=(COPIA?{levado:0}:V8).maeLuta={ok:0,ms:0,fim:0,revistado:0,acertos:0,estourou:0,crias:0,sentiu:0};
   let raiz=null,fase=0,fora=1,emp=null,vj=0,px=0,pz=0,mae=null,preso=0;const CR=[];
 
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.32};};
@@ -36,7 +36,7 @@ if(V8.charcoMae&&V8.mae){
     /* gemido de choro, feito com os sons que o jogo já tem */
     chora(v=.8,r=1){this.som('gane',{v,rate:.42*r*sorte(.95,1.05),ref:10,prio:2,legenda:'um choro, na água'});this.som('gargarejo',{v:v*.6,rate:.6*r,ref:8});}
     nasce(){larga(this);const some=!!L.fim;Object.assign(this,{x:C0.X,z:C0.Z,yaw:2.4,est:some?'ausente':'ilha',clip:null,modo:'ilha',t:0,ant:null,bl:0,bd:.3,p:null,mo:{},feito:{},K:null,inc:99,cd:{chama:3},tP:0,soma:0,sen:0,longe:99,foge:0,ov:OVOS.map((o,i)=>({i,v:o[3],hp:42,s:o[3]}))});for(let i=0;i<OVOS.length;i++)OV.uOv.value[i]=OVOS[i][3];
-      this.C.g.visible=!some;if(some)return;this.e=entidade(this,{name:NOME,hp:HP,maxHp:HP,souls:320,posture:1e6});enemies.push(this.e);this.poe(0);}
+      this.C.g.visible=!some;if(some)return;this.e=entidade(this,{name:L.terra?V8.nomeTerra(NOME,L.terra):NOME,hp:HP,maxHp:HP,souls:320,posture:1e6});enemies.push(this.e);this.poe(0);}
     posa(){const m=this.MO[this.clip||this.modo],p=m.f(m.laco?this.t%m.dur:Math.min(this.t,m.dur));return this.bl>0&&this.ant?li(this.ant,p,ss(0,1,1-this.bl/this.bd)):p;}
     troca(clip,modo,t,bd){if(this.p){this.ant=this.p;this.bl=this.bd=bd;}this.clip=clip;if(modo)this.modo=modo;this.t=t;this.feito={};}
     toca(n,bd=.18){this.troca(n,null,0,bd);}segue(m,bd=.4){if(this.clip||this.modo!==m)this.troca(null,m,0,bd);}
@@ -138,14 +138,14 @@ if(V8.charcoMae&&V8.mae){
   const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},folga=()=>new Promise(r=>setTimeout(r));
   raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);
   const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[A,Q,R]=await Promise.all([__pacote('mae'),__pacote('cavaleiro'),__pacote('vazios')]),TL=new THREE.TextureLoader(),TX={};await Promise.all([[Q,'couro'],[R,'viga']].flatMap(([D,n])=>['c','n'].map(async s=>{const x=TX[n+'-'+s]=await TL.loadAsync(D[n+'-'+s]);x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=4;x.colorSpace=s==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;})));
-      await folga();C0.monta(raiz,TX);await folga();const M=G.materias(TX),MC={couro:M.larva,dente:M.dente},[pm,pc]=await Promise.all([V8.gundar.desempacota(bytes(A.mae)),V8.gundar.desempacota(bytes(A.cria))]);await folga();
+      await folga();if(!COPIA)C0.monta(raiz,TX);await folga();const M=G.materias(TX),MC={couro:M.larva,dente:M.dente},[pm,pc]=await Promise.all([V8.gundar.desempacota(bytes(A.mae)),V8.gundar.desempacota(bytes(A.cria))]);await folga();
       const corpo=(OS,P,m)=>{const c=new G.Corpo(OS);c.veste(P,m);c.sombra=c.sombra.filter((h,j)=>{const s=c.longe[j].name==='couro';if(!s)c.g.remove(h);return s;});for(const h of[...c.malhas,...c.longe])if(h.name==='ovo')h.renderOrder=3;c.g.scale.setScalar(RG);c.g.traverse(o=>{o.userData.keep=true;});raiz.add(c.g);return c;};
       mae=L.mae=new Mae();mae.C=corpo(G.OSSOS,pm,M);for(let i=0;i<NC;i++){const c=new Cria(i);c.C=corpo(G.OSSOC,pc,MC);c.C.g.visible=false;CR.push(c);await folga();}L.CR=CR;
-      mae.nasce();for(const c of CR)c.C.g.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}for(const c of CR)c.C.g.visible=c.est!=='nada';L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Mãe do Charco',x);L.erro=String(x&&x.stack||x);});};
+      mae.nasce();if(COPIA)V8.tinge(L,raiz,/ovo|feto|dente|junco|olho/);for(const c of CR)c.C.g.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}for(const c of CR)c.C.g.visible=c.est!=='nada';L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Mãe do Charco',x);L.erro=String(x&&x.stack||x);});};
 
   /* ================= TEMPO ================= */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
-  function tique(dt){const D=player.zone!==Zn?1e9:H(player.pos.x-C0.X,player.pos.z-C0.Z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;larga(mae);for(const c of CR)c.tira();}return;}if(fora){fora=0;mae.nasce();}if(dt<=0)return;dt=Math.min(dt,.05);
+  function tique(dt){const D=player.zone!==Zn||COPIA&&!L.levado?1e9:H(player.pos.x-C0.X,player.pos.z-C0.Z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;larga(mae);for(const c of CR)c.tira();}return;}if(fora){fora=0;mae.nasce();}if(dt<=0)return;dt=Math.min(dt,.05);
     vj=mix(vj,Math.min(9,H(player.pos.x-px,player.pos.z-pz)/dt),Math.min(1,dt*6));px=player.pos.x;pz=player.pos.z;
     for(const q of[mae,...CR]){if(!q.e)continue;if(!q.e.dead&&!enemies.includes(q.e))enemies.push(q.e);if(q.e.dead){if(q===mae?q.est!=='morto':q.est!=='morta')q===mae?q.morre():(q.est='morta',q.mT=0);q.cai(dt);}q.quadro(dt);}
     /* preso na lama: a mão segura o passo */if(preso>0){preso-=dt;player.hurtT=Math.max(player.hurtT,.05);}
@@ -153,11 +153,15 @@ if(V8.charcoMae&&V8.mae){
 
   /* ================= O QUE FICA ================= */
   const morta=()=>L.ok&&mae.est==='morto'&&mae.t>3.4&&!L.revistado&&H(player.pos.x-mae.x,player.pos.z-mae.z)<3.4;
-  addInteract(Zn,C0.X,C0.Z,22,'Tirar a gordura do dorso',()=>{if(!morta())return;const k='k:con_gordMae';if(V8.temLugar&&!V8.temLugar(k,1)){flashPrompt('Não cabe na mochila.');return;}L.revistado=1;V8.dar(k,2);if(!V8.temLugar||V8.temLugar('g:gordura',2))V8.dar('g:gordura',2);showDialogue(NOME,'Entre as covas a gordura é azul e não esfria. Você encosta a chama por descuido, e a água do charco não a apaga.');saveGame();},{cond:()=>!!morta()});
-  const _de=damageEnemy;damageEnemy=function(e,dano,k){if(!e.mc||e.mc.e!==e)return _de(e,dano,k);if(!e.dead)e.mc.leva_(dano);};
+  const itR=addInteract(Zn,COPIA?1e8:C0.X,COPIA?1e8:C0.Z,22,'Tirar a gordura do dorso',()=>{if(!morta())return;const k='k:con_gordMae';if(V8.temLugar&&!V8.temLugar(k,1)){flashPrompt('Não cabe na mochila.');return;}L.revistado=1;V8.dar(k,2);if(!V8.temLugar||V8.temLugar('g:gordura',2))V8.dar('g:gordura',2);showDialogue(NOME,'Entre as covas a gordura é azul e não esfria. Você encosta a chama por descuido, e a água do charco não a apaga.');saveGame();},{cond:()=>!!morta()});
+  const _de=COPIA?COPIA.de:damageEnemy;if(!COPIA)damageEnemy=function(e,dano,k){if(!e.mc||e.mc.e!==e)return _de(e,dano,k);if(!e.dead)e.mc.leva_(dano);};
 
   /* ================= GUARDAR ================= */
-  const CH=['fim','revistado'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),maeCharco:Object.fromEntries(CH.map(n=>[n,L[n]]))});
-  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.maeCharco||{};for(const n of CH)L[n]=+q[n]||0;emp=null;preso=0;if(L.ok&&!fora){for(const c of CR)c.tira();mae.nasce();}};
+  const CH=['fim','revistado'],_se=V8.saveExtra;if(!COPIA)V8.saveExtra=()=>({..._se(),maeCharco:Object.fromEntries(CH.map(n=>[n,L[n]]))});
+  const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);const q=d&&d.maeCharco||{};for(const n of CH)L[n]=+q[n]||0;emp=null;preso=0;if(L.ok&&!fora){for(const c of CR)c.tira();mae.nasce();}};
+  /* ================= EMPRESTAR ================= outro charco, a mesma Mãe. Os ovos são um desenho só na placa: por isso nunca há duas à vista */
+  L.leva=(C,fim=0)=>{if(!COPIA||L.levado||fase&&!L.ok||L.erro)return false;L.levado=1;C0=L.C0=C;L.fim=fim;L.revistado=0;emp=null;preso=0;fora=1;itR.x=C.X;itR.z=C.Z;if(!fase)monta();return L;};
+  L.devolve=()=>{if(!COPIA||!L.levado)return;L.levado=0;if(mae)larga(mae);for(const c of CR)c.tira();raiz.visible=false;fora=1;itR.x=itR.z=1e8;};
   /* para os testes */Object.assign(L,{monta,quem:()=>player,bate:(q,d)=>damageEnemy(q.e,d,0),chao,vj:()=>vj,C0,item:l=>interactables.filter(q=>q.label===l),hora:h=>{dayCycle.hour=h;}});
-}
+  return L;
+});

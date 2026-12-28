@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>Gravura do bestiário</title><base href="../../ferrugal/trecho/">
+<!-- a mesma tinta de 63-saber.js (gravura), feita aqui porque o corpo novo não cabe num quadro do jogo. Grava ferramentas/assados/par-jogo/gravura-*.bin (webp) -->
+<script type="module">
+window.__e=[];window.onerror=(m,f,l)=>__e.push(m+' '+f+':'+l);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const u=f=>new URL('../../inimigos/par/'+f,document.baseURI).href,{THREE}=await import(new URL('../../chefes/corpo.js',document.baseURI).href),c=await import(u('corpo.js')),sp=await import(u('superficies.js')),{Dupla}=await import(u('cena.js'));
+const TX={},L=new THREE.TextureLoader();for(const n of['couro','feltro','canhamo'])for(const b of'cn'){const x=TX[n+'-'+b]=await L.loadAsync(new URL('../../chefes/tex/'+n+'-'+b+'.jpg',document.baseURI).href);x.wrapS=x.wrapT=THREE.RepeatWrapping;}
+const RT=512,E=RT/256,ren=new THREE.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true});ren.setSize(RT,RT);ren.setClearColor(0,0);document.body.append(ren.domElement);const h2=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s);};
+for(const[t,mov,q,ol,al,f]of[['conta','fixa',1.2,[2.6,2.1,7.2],[0,1.55,0],27],['puxa','sirga',.6,[6.4,1.9,3.0],[0,.80,-.75],27]]){
+  const s=new THREE.Scene(),D=new Dupla(c,sp,sp.materias(TX),s);await D.abre(t);D.toca(mov,q);s.overrideMaterial=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide});const d=new THREE.DirectionalLight(0xffffff,3.4);d.position.set(-3,4,3);s.add(d,new THREE.AmbientLight(0xffffff,.28));
+  const cam=new THREE.PerspectiveCamera(f,1,.05,80);cam.position.set(...ol);cam.lookAt(...al);ren.render(s,cam);const k=document.createElement('canvas');k.width=k.height=RT;const g=k.getContext('2d',{willReadFrequently:true});g.drawImage(ren.domElement,0,0);const px=g.getImageData(0,0,RT,RT).data,im=g.createImageData(RT,RT),A=(x,y)=>px[(y*RT+x)*4+3],Lm=(x,y)=>Math.pow(px[(y*RT+x)*4]/255,2.0);
+  for(let y=2;y<RT-2;y++)for(let x=2;x<RT-2;x++){const i=(y*RT+x)*4;let v=0;if(A(x,y)>20){const l=Lm(x,y)+(h2(x,y)-.5)*.10,b=A(x-2,y)<20||A(x+2,y)<20||A(x,y-2)<20||A(x,y+2)<20||Math.abs(Lm(x+2,y)-Lm(x-2,y))+Math.abs(Lm(x,y+2)-Lm(x,y-2))>.34,w=Math.sin((x+y)/E*1.7+Math.sin(y/E*.11)*.6),z=Math.sin((x-y)/E*1.7);v=b?1:Math.max(l<.62&&w>.35-(.62-l)*1.7?.8:0,l<.30&&z>.15?.85:0,.10);}im.data[i]=206;im.data[i+1]=190;im.data[i+2]=158;im.data[i+3]=v*255;}
+  g.putImageData(im,0,0);const b=await new Promise(r=>k.toBlob(r,'image/webp',.7));await fetch('/assado/par-jogo/gravura-'+t+'.bin',{method:'POST',body:b});
+  const p=document.createElement('canvas');p.width=p.height=RT;const pg=p.getContext('2d');pg.fillStyle='#16130f';pg.fillRect(0,0,RT,RT);pg.drawImage(k,0,0);await fetch('/grava/par-gravura-'+t+'.jpg',{method:'POST',body:await new Promise(r=>p.toBlob(r,'image/jpeg',.85))});}
+window.pronto=1;document.title='pronto';
+</script>

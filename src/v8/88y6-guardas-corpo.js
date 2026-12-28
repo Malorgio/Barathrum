@@ -173,5 +173,5 @@
       morteL:{n:'Morte do lanceiro',dur:5.6,golpe:.08,E:K(fechaE),L:K(morreL),solta:[{},{espada:.50,chapeu:3.34}]}};
     const pose=(m,q,t)=>q?MOV[m].L(t):MOV[m].E(t);
     return{LUGAR,GE,GL,MOV,pose};})();
-  V8.guarda={...S1,...S2,...S3,OSSOS,Corpo,ESCALAS:[.978,1.022],OLHOS:[[[0.03094, 1.64399, 0.1115], [-0.03094, 1.64399, 0.1115]], [[0.02805, 1.64314, 0.10965], [-0.02805, 1.64314, 0.10965]]],material};
+  V8.guarda={...S1,...S2,...S3,OSSOS,Corpo,ESCALAS:[1.045,1.080],OLHOS:[[[0.03094, 1.64399, 0.1115], [-0.03094, 1.64399, 0.1115]], [[0.02805, 1.64314, 0.10965], [-0.02805, 1.64314, 0.10965]]],material};
 }

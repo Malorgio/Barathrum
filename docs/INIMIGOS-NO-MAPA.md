@@ -61,7 +61,14 @@ Cada território tem, ou não, um dono. A conta é a mesma sempre que se passa a
 | Estrada | mais mercenários; onde há mato, assassinos de emboscada e enforcados na árvore |
 | Praia | mais afogados |
 
-Ficam no lugar próprio, como estavam: O que Anda na Névoa, Mãe do Charco, Gundar, Tormento, Cavaleiro Errante, os três fantasmas e os chefes de cidade.
+Desde a segunda leva de 28/12, a pedido de Felipe:
+
+- **Fantasmas** em toda terra, no escuro ou na névoa, mais na beira de estrada.
+- **Mãe do Charco** em charcos próprios espalhados pela ilha (`V8.charcosMae`, `16p`), além do primeiro.
+- **Guardas** em dupla nas ruínas e torres, com a cor da terra de cada uma (`POSTOS` e a lista logo abaixo, em `89zyb`). O corpo cresceu 6 a 7% para acertar com o do jogador.
+- **O Conta-Olhos** em mata, pinheiral, cinza, gelo e deserto; **O Que Puxa** em brejo, campo, dunas e cinza. Corpo e luta novos. Os pontos antigos deles nas estradas viraram morada dos novos.
+
+Ficam no lugar próprio, como estavam: O que Anda na Névoa, Gundar, Tormento, Cavaleiro Errante e os chefes de cidade.
 
 ## A cor da terra
 
