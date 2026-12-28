@@ -61,22 +61,22 @@
   const moita=(()=>{const g=abeto(57,1.5,3,7,2).f,p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*2.1,p.getY(i)*.62,p.getZ(i)*2.1);return g;})();
   /* a pedra escaneada é pequena e aqui ela cresce: de perto, o grão da rocha entra em tamanho real, pelos três lados, e some a 45 m */
   /* pedra no deserto é da cor do deserto: clareia, esquenta e guarda areia no que olha para cima. Fora da areia não muda nada */
-  const naAreia=(P,N)=>`{float aQ=smoothstep(1500.,2050.,length(${P}.xz))*smoothstep(.2,.6,texture(mqA,${P}.xz/17920.+.5).b);if(aQ>.01){float aL=dot(diffuseColor.rgb,vec3(.33)),aU=smoothstep(.35,.85,normalize(${N}).y+(aL-.12)*1.2);diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.30,.225,.135)*(.45+aL*4.2),vec3(.46,.36,.215),aU*.75),aQ*.85);}}`;
-  {const M=V8.rockM,b0=M.onBeforeCompile;M.onBeforeCompile=function(sh){b0&&b0.apply(this,arguments);sh.uniforms.mqA=V8.chaoU.mq;
+  const naAreia=(P,N)=>`{vec4 aM=texture(mqA,${P}.xz/17920.+.5);float aS=smoothstep(.25,.65,clamp((clamp(1.-2.*texture(mkA,${P}.xz/17920.+.5).a,0.,1.)-aM.b-.45*aM.r)/.65,0.,1.)),aB=smoothstep(.2,.6,aM.b),aQ=smoothstep(1500.,2050.,length(${P}.xz))*max(aB,aS);if(aQ>.01){float aL=dot(diffuseColor.rgb,vec3(.33)),aU=smoothstep(.35,.85,normalize(${N}).y+(aL-.12)*1.2);diffuseColor.rgb=mix(diffuseColor.rgb,mix(mix(vec3(.205,.172,.132),vec3(.28,.225,.148),aB)*(.45+aL*4.2),mix(vec3(.25,.208,.152),vec3(.40,.325,.212),aB),aU*.70),aQ*.85);}}`;
+  {const M=V8.rockM,b0=M.onBeforeCompile;M.onBeforeCompile=function(sh){b0&&b0.apply(this,arguments);sh.uniforms.mqA=V8.chaoU.mq;sh.uniforms.mkA=V8.chaoU.mk;
     sh.vertexShader='varying vec3 vPa,vNa;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
      {vec4 q=vec4(transformed,1.);vec3 n=objectNormal;
      #ifdef USE_INSTANCING
      q=instanceMatrix*q;n=mat3(instanceMatrix)*n;
      #endif
      vPa=(modelMatrix*q).xyz;vNa=mat3(modelMatrix)*n;}`);
-    sh.fragmentShader='uniform sampler2D mqA;varying vec3 vPa,vNa;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+naAreia('vPa','vNa'));};M.customProgramCacheKey=()=>'rocha-areia';M.needsUpdate=true;}
-  const graoRocha=sh=>{sh.uniforms.ar=V8.chaoU.ar;sh.uniforms.mqA=V8.chaoU.mq;sh.vertexShader='varying vec3 vGr,vGn;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    sh.fragmentShader='uniform sampler2D mqA,mkA;varying vec3 vPa,vNa;\n'+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+naAreia('vPa','vNa'));};M.customProgramCacheKey=()=>'rocha-areia';M.needsUpdate=true;}
+  const graoRocha=sh=>{sh.uniforms.ar=V8.chaoU.ar;sh.uniforms.mqA=V8.chaoU.mq;sh.uniforms.mkA=V8.chaoU.mk;sh.vertexShader='varying vec3 vGr,vGn;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
      {vec4 q=vec4(transformed,1.);vec3 n=objectNormal;
      #ifdef USE_INSTANCING
      q=instanceMatrix*q;n=mat3(instanceMatrix)*n;
      #endif
      vGr=(modelMatrix*q).xyz;vGn=mat3(modelMatrix)*n;}`);
-    sh.fragmentShader='uniform highp sampler2DArray ar;uniform sampler2D mqA;varying vec3 vGr,vGn;vec3 grB=vec3(0.);\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+    sh.fragmentShader='uniform highp sampler2DArray ar;uniform sampler2D mqA,mkA;varying vec3 vGr,vGn;vec3 grB=vec3(0.);\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
      {float d=distance(vGr,cameraPosition),k=1.-smoothstep(22.,45.,d);vec3 X=dFdx(vGr),Y=dFdy(vGr);if(k>.01){vec3 b=pow(abs(normalize(vGn)),vec3(4.));b/=b.x+b.y+b.z;float s=1./1.6,l=0.;
        if(b.x>.06){vec2 u=vGr.zy*s,a=X.zy*s,c=Y.zy*s;l+=b.x*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.x*vec3(0.,q.y,q.x);}
        if(b.y>.06){vec2 u=vGr.xz*s,a=X.xz*s,c=Y.xz*s;l+=b.y*dot(textureGrad(ar,vec3(u,4.),a,c).rgb,vec3(.33));vec2 q=textureGrad(ar,vec3(u,12.),a,c).xy*2.-1.;grB+=b.y*vec3(q.x,0.,q.y);}
@@ -173,8 +173,9 @@
     const ix=g.index;for(let i=0;i<ix.count;i+=3){const a=ix.getX(i),e=ix.getX(i+1),f=ix.getX(i+2);if(cl[a]!==cl[e]&&cl[e]!==cl[f]&&cl[a]!==cl[f])I.push(rp[a],rp[e],rp[f]);}
     const X=[];for(const m of P){X.push(m[0]/m[6],m[1]/m[6],m[2]/m[6]);const l=Math.hypot(m[3],m[4],m[5])||1;N.push(m[3]/l,m[4]/l,m[5]/l);}
     const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(X,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));o.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));o.setIndex(I);return o;};
+  A.cria=cria;A.dunaM=dunaM;A.carv={CARV,ramoB,cascaM};A.semRuina=semRuina;
   A.magras={};const comLonge=id=>{const e=ESP[id],g=e.M[0].geometry,o=e.M[0].material,l=magra(g,/drone|face/.test(id)?18:9);if(l.index.count>g.index.count*.6)return;cria('L:'+id,[2,e.al[1]],e.max+110,[l,o,0]);e.L=ESP['L:'+id];A.magras[id]=[g.index.count/3,l.index.count/3];};
-  ESPEC.forEach((e,i)=>{cria('ab'+i,[0,1],420,[e.a.t,e.tm,1],[e.a.f,e.fm,1]);cria('am'+i,[2,2],700,[e.b.t,e.tm,0],[e.b.f,e.fm,0]);});
+  A.casca=cascaM;ESPEC.forEach((e,i)=>{cria('ab'+i,[0,1],420,[e.a.t,e.tm,1],[e.a.f,e.fm,1]);cria('am'+i,[2,2],700,[e.b.t,e.tm,0],[e.b.f,e.fm,0]);});
   if(MORV){const o=ramoM.clone();o.userData.v8a=true;o.onBeforeCompile=ramoM.onBeforeCompile;o.customProgramCacheKey=ramoM.customProgramCacheKey;o.color.setRGB(1.02,.44,.28);const s=o.clone();s.userData.v8a=true;s.onBeforeCompile=o.onBeforeCompile;s.customProgramCacheKey=o.customProgramCacheKey;s.color.setRGB(1.02,.70,.60);/* almofada fechada e redonda, e não ramo de abeto deitado */const alm=(sd,L,H)=>{const g=abeto(sd,1.25,6,8,2,{pe:.04,copa:(u,h)=>h*.62*Math.pow(Math.max(.02,Math.cos(u*1.35)),.5)+.16,inc:u=>mix(.02,.62,u),solto:.95,cai:.34,dentro:.42}).f,p=g.attributes.position;for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)*L,p.getY(i)*H,p.getZ(i)*L);return g;};
     cria('moitaR',[0,2],700,[alm(71,1.45,.46),o,0]);cria('moitaS',[0,2],500,[alm(83,1.20,.58),s,0]);}
   cria('moita',[0,2],900,[moita,ramoM,0]);cria('fern_02_a',[0,1],260,[MD.fern_02_a.g,MD.fern_02_a.m,0]);cria('fern_02_d',[0,1],260,[MD.fern_02_d.g,MD.fern_02_d.m,0]);
@@ -192,12 +193,12 @@
   /* ================= RECANTOS =================
      Um lugar com assunto em cada quadra de 128 m. O baralho é do bioma, e a conta da quadra garante que dois vizinhos não tiram a mesma carta. */
   const EST=[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste],ruaVelha=(x,z)=>{let m=1e9;for(const R of EST){if(!R||!R.em)continue;if(R.box){const b=R.box;if(x<b[0]+100||z<b[1]+100||x>b[2]-100||z>b[3]-100)continue;}else if(x*x+z*z>1.3e7)continue;m=Math.min(m,R.em(x,z)[0]);}return m;};
-  const BARALHO={verde:['carvalho','pedras','betulas','muro','tombo','morto','espinho'],gelo:['tortos','dentes','secos','morto','dentes2'],cinza:['queimada','lajes','carvao','muro','queimada2'],areia:['lajes','espinho2','secos','dentes3'],seco:['menires','pedras','morto','espinho','fila','muro'],brejo:['afogadas','betulas','morto','tombo','samambaia']};
+  const BARALHO={verde:['carvalho','pedras','betulas','muro','tombo','morto','espinho'],gelo:['tortos','dentes','secos','morto','dentes2'],cinza:['queimada','lajes','carvao','muro','queimada2'],areia:['lajes','espinho2','secos','dentes3'],seco:['menires','morto','fila','muro','dentes3'],brejo:['afogadas','betulas','morto','tombo','samambaia']};
   const recanto=(a,b)=>{const sa=Math.floor(a/2),sb=Math.floor(b/2),r=rnd((sa+300)*733+(sb+300)*2221+5),qual=r()*4|0;if((a-sa*2)+(b-sb*2)*2!==qual||r()>.90)return null;const x0=a*T,z0=b*T;let m=1e9,R=null;
     for(let t=0;t<9;t++){const x=x0+20+r()*24,z=z0+20+r()*24,h=groundH(x,z);if(hyp(x,z)<1150||I.costa(x,z)<I.larg(I.sulK(x,z))+26||h>430)continue;let c=0,p=0;for(const[i,j]of[[14,0],[-14,0],[0,14],[0,-14]]){const y=groundH(x+i,z+j);p+=Math.abs(y-h);c+=(y-h)*.35;if(!I.livre(x+i,z+j)||terrainAt('vila',x+i,z+j).water)c+=99;}
       if(!I.livre(x,z)||I.trilha(x,z)[0]<19||ruaVelha(x,z)<24||!semRuina(x,z,19)||V8.europa&&V8.europa.em(x,z)||I.cidade&&I.cidade(x,z)||V8.destino('vila',x,z)[0]!=='A província')c+=99;c+=p*.5;if(c<m){m=c;R={x,z,h,p};}}
     if(!R||m>40||A.propria&&A.propria(R.x,R.z))return null;const w=V8.relevo.peso,W=n=>w(n,R.x,R.z);const bi=W('gelo')>.45?'gelo':W('cinza')>.35?'cinza':W('areia')>.35?'areia':W('seco')>.5?'seco':W('brejo')>.4?'brejo':'verde',D=BARALHO[bi];R.bi=bi;R.t=D[(((sa+sb*2+(noise(sa*.31,sb*.29)*3|0))%D.length)+D.length)%D.length];R.g=r()*6.283;R.s=.85+r()*.4;R.r=r;return R;};
-  A.recanto=recanto;A.CMOR=CMOR;A.casca=cascaM;
+  A.recanto=recanto;A.CMOR=CMOR;
   /* monta o recanto com as peças que a mata já tem; (u,v) são metros a partir do centro, no rumo do lugar */
   const monta=(q,poe,R)=>{const{r,t,s}=R,co=Math.cos(R.g),si=Math.sin(R.g),nv=R.bi==='gelo',em=(u,v)=>[R.x+u*co+v*si,R.z-u*si+v*co],ok=(x,z)=>I.livre(x,z)&&I.trilha(x,z)[0]>7;
     const p=(id,u,v,e,o={})=>{const[x,z]=em(u,v);if(!ok(x,z))return null;poe(id,x,groundH(x,z)-(o.af||0)*e,z,e,e*(o.sy||1),(o.ry??r()*6.28)+(o.eixo?R.g:0),o.rx||0,o.rz||0,o.raio?o.raio*e:0);return[x,z];};
@@ -250,6 +251,7 @@
       const bo=I.bosque(x,z),[y,gx,gz]=inc(x,z),sl=hyp(gx,gz),cd=I.cordK(x,z),pz=V8.relevo.peso,ar=pz('areia',x,z),ci=pz('cinza',x,z),br=pz('brejo',x,z);
       /* cada bioma com o que é dele: cinza, tronco queimado e toco; areia, pedra e moita rala; brejo, samambaia, toco e tronco podre, pouca árvore */
       if(ci>.35){if(sl<.6&&c<.030){const es=.7+d*.7;if(e<.45)poe('dead_tree_trunk_02',x,y-.25,z,es,es,f*6.28,0,(d-.5)*.3,.6);else poe('tree_stump_01',x,y-.2,z,es,es*(1+f*.9),f*6.28,0,0,.5);}else if(c>.972){const es=.5+d*d*d*3;poe(e<.6?'boulder_02':'boulder_01',x,y-.25*es,z,es,es*(.8+f*.5),f*6.28,0,0,es>.65?.85*es:0);}continue;}
+      if(ar>.35&&sl<.85&&A.areia){A.areia(x,z,c,d,e,f,sl,y,poe,r);continue;}/* o que nasce no deserto mora em 89yd */
       if(ar>.35&&sl<.75){const mo=noise(x*.030+13,z*.030+2)*.65+noise(x*.11,z*.11+6)*.35;
         if(c<.62&&mo>.45){const n=1+(mo>.49)*2+(mo>.55)*2;for(let t=0;t<n;t++){const X=x+(r()-.5)*4.2,Z=z+(r()-.5)*4.2,es=.75+r()*.65,g=r()*6.28,yy=groundH(X,Z)-.05,qual=r()<.55?'duna0':'duna1';poe(qual,X,yy,Z,es,es*(.8+r()*.4),g);if(r()<.42)poe('duna2',X,yy,Z,es*1.5,es,g);}}
         else if(c<.65){const es=1.1+d*1.0;poe(e<.55?'wild_rooibos_bush_c':'wild_rooibos_bush_d',x,y-.04,z,es,es*(.85+f*.3),f*6.28);}
@@ -261,18 +263,19 @@
         else if(c<.088&&y<380){const es=.7+d*.6;poe(e<.5?'seco0':'seco1',x,y-.15,z,es,es,f*6.28,0,(d-.5)*.22,.22);}
         else if(c<.20&&mo>.40)for(let t=0;t<3;t++){const X=x+(r()-.5)*1.6,Z=z+(r()-.5)*1.6,es=.55+r()*.6;poe('n:galho',X,groundH(X,Z)-.12,Z,es,es,r()*6.28,-.9-r()*.5);}
         else if(c>.955){const es=.5+d*d*2.6;poe(e<.3?'n:boulder_02':e<.55?'n:boulder_01':e<.8?'n:rock_moss_set_01_rock02':'n:rock_moss_set_01_rock05',x,y-.28*es,z,es,es*(.75+f*.5),f*6.28,0,0,es>.65?.85*es:0);}continue;}
+      if(A.seco&&ge<.35&&y<380&&pz('seco',x,z)*(1-ferro(x,z))>.35){A.seco(x,z,c,d,e,f,sl,y,poe,r);continue;}
       if(br>.35&&sl<.5&&c>.08&&c<.34&&noise(x*.03+9,z*.03)>.42){if(c<.30)poe(e<.5?'fern_02_a':'fern_02_d',x,y-.05,z,.9+d*1.2,.9+d*1.1,f*6.28);else if(e<.35)poe('tree_stump_01',x,y-.3,z,.7+d*.6,.7+d,f*6.28,0,0,.5);else if(e<.5)poe('dead_tree_trunk_02',x,y-.3,z,.8+d*.7,.8+d*.6,f*6.28,0,0,.6);continue;}
       if(sl<.8&&!(cd>.2&&y>125)&&c<bo*.62+(sl<.5?.012*(1-ss(.1,.35,ar))*(1-.7*ss(.2,.6,br)):0)){const v=qualArv(x,z,bo,y,e,ar),es=(.62+d*.62)*(bo<.1?.85:1);q.arv.push([x,y-.15,z,es,v,f]);q.ob.push({x,z,r:.38*es});poe('ab'+v,x,y-.15,z,es,es*(.92+f*.2),f*40);poe('am'+v,x,y-.15,z,es,es*(.92+f*.2),f*40);continue;}
       if(bo>.25&&sl<.8){if(c>.93){const es=.45+d*d*1.1;poe(musgo[e*6|0],x,y-.32*es,z,es,es,f*6.28,0,0,es>.6?1.1*es:0);}else if(c>.918)poe('dead_tree_trunk_02',x,y-.12,z,.8+d*.6,.8+d*.6,f*6.28,0,Math.atan(gx*Math.cos(f*6.28)-gz*Math.sin(f*6.28))*.8,.6);else if(c>.90)poe('tree_stump_01',x,y-.24,z,.7+d*.6,.7+d*.8,f*6.28,0,0,.5);
         else if(c>.72)for(let n=0;n<2;n++){const X=x+(r()-.5)*2.6,Z=z+(r()-.5)*2.6,es=1.0+r()*1.1;poe(r()<.5?'fern_02_a':'fern_02_d',X,groundH(X,Z)-.03,Z,es,es*1.15,r()*6.28);}continue;}
-      if(sl>.5&&sl<1.6&&c<.035){const es=1.1+d*d*2;poe('rock_face_01',x,y-1.3*es,z,es,es,Math.atan2(-gx,-gz)+(e-.5)*.7,0,0,2*es);continue;}/* a pedra que rompe da encosta */
+      if(sl>.5&&sl<1.6&&c<.035&&!(A.areia&&ar>.2)){const es=1.1+d*d*2;poe('rock_face_01',x,y-1.3*es,z,es,es,Math.atan2(-gx,-gz)+(e-.5)*.7,0,0,2*es);continue;}/* a pedra que rompe da encosta */
       if(c>.965){const es=.5+d*d*d*3.2;poe(e<.5?'boulder_02':e<.75?'boulder_01':musgo[f*6|0],x,y-.25*es,z,es,es*(.8+f*.5),f*6.28,0,0,es>.65?.85*es:0);continue;}
       if(MORV&&ferro(x,z)>.5){/* o campo de Morviel: almofada ruiva e sálvia cinza em manchas, arbusto seco no meio */const mo=noise(x*.026+15,z*.026+3)*.7+noise(x*.13,z*.13)*.3;if(c<.62&&sl<.75&&mo>.47){const n=1+(mo>.54)+(mo>.6);for(let t=0;t<n;t++){const X=x+(r()-.5)*4,Z=z+(r()-.5)*4;if(d>.80&&!t)poe(e<.5?'wild_rooibos_bush_c':'wild_rooibos_bush_d',X,groundH(X,Z)-.04,Z,1+e*.9,.9+f*.6,f*6.28);else poe(noise(X*.04+40,Z*.04)>.48?'moitaR':'moitaS',X,groundH(X,Z)-.10,Z,.32+r()*.62,.38+r()*.75,r()*6.28);}}continue;}
       if(c<.20&&sl<.6&&!(cd>.2&&y>100)&&y<185&&noise(x*.022+5,z*.022+1)>.56+ar*.12)poe('moita',x,y-.12,z,.5+d*.75,.5+e*.7,f*6.28);}
     /* campo aberto não é tapete: em cada quadra sem recanto, dois ajuntamentos com pedra-mãe, filhas e o que cresce no abrigo dela */
     if(!RC)for(let n=0;n<2;n++){const x=x0+8+r()*(T-16),z=z0+8+r()*(T-16),y=groundH(x,z),sl=hyp(groundH(x+2,z)-y,groundH(x,z+2)-y)/2;if(I.costa(x,z)<60||sl>.55||I.trilha(x,z)[0]<9||I.bosque(x,z)>.5||!semRuina(x,z,12)||I.cidade&&I.cidade(x,z)||!I.livre(x,z)||terrainAt('vila',x,z).water)continue;{const o=I.rio(x,z);if(o[0]<o[2]+8)continue;}
       const pz=V8.relevo.peso,ge=pz('gelo',x,z)>.45,ci=pz('cinza',x,z)>.35,ar=pz('areia',x,z)>.35,g=r()*6.283,mae=.8+r()*r()*1.7,ps=(X,Z,e,sy)=>poe(ge?(r()<.5?'n:boulder_01':'n:boulder_02'):!ci&&!ar&&r()<.5?musgo[r()*6|0]:r()<.5?'boulder_01':'boulder_02',X,groundH(X,Z)-.30*e,Z,e,e*sy,r()*6.28,0,(r()-.5)*.3,e>.6?.85*e:0);
-      ps(x,z,mae,.8+r()*.7);const m=3+(r()*4|0);for(let i=0;i<m;i++){const a=g+(r()-.5)*2.6,d=mae*(1.1+r()*2.4);ps(x+Math.cos(a)*d,z+Math.sin(a)*d,mae*(.22+r()*.42),.7+r()*.5);}
+      if(A.seco&&(ar||pz('seco',x,z)>.35))continue;/* no deserto a pedra é a de 89yd */ps(x,z,mae,.8+r()*.7);const m=3+(r()*4|0);for(let i=0;i<m;i++){const a=g+(r()-.5)*2.6,d=mae*(1.1+r()*2.4);ps(x+Math.cos(a)*d,z+Math.sin(a)*d,mae*(.22+r()*.42),.7+r()*.5);}
       const ab=(id,k,e,af)=>{for(let i=0;i<k;i++){const a=g+Math.PI+(r()-.5)*2.2,d=mae*(.9+r()*1.3),X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d;poe(id,X,groundH(X,Z)-af,Z,e*(.7+r()*.6),e*(.7+r()*.6),r()*6.28);}};
       if(ge)ab('n:galho',2,.9,.05);else if(ci){if(r()<.6)ab('queim'+(r()<.5?0:1),1,.8,.2);}else if(ar)ab(r()<.5?'wild_rooibos_bush_c':'wild_rooibos_bush_d',2,1.2,.04);else{ab('moita',3,.65,.12);ab(r()<.5?'fern_02_a':'fern_02_d',3,1.3,.03);if(r()<.35)ab('cmor1',1,.55,.1);}}
     return q;}
@@ -287,7 +290,7 @@
   V8.sobe=(a,n)=>{if(!a||!n)return;a.clearUpdateRanges();a.addUpdateRange(0,Math.min(a.array.length,n*a.itemSize));a.needsUpdate=true;};
   const arruma=()=>{sujo=false;for(const id in ESP)ESP[id].n=ESP[id].cheio=0;let n=0;const a_=ia.array,b_=ib.array;
     const LQ=[...QU.values()];for(const q of LQ)q.d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));LQ.sort((p,q)=>p.d-q.d);/* o de perto primeiro */
-    for(const q of LQ){const d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));if(d<=5)for(const id in q.k){let e=ESP[id];if(d>1&&e.L)e=e.L;if(d<e.al[0]||d>e.al[1])continue;for(const m of q.k[id]){if(e.n>=e.max){e.cheio=1;break;}for(const o of e.M)o.instanceMatrix.array.set(m,e.n*16);e.n++;}}
+    for(const q of LQ){const d=Math.max(Math.abs(q.a-ca),Math.abs(q.b-cb));if(d<=15)for(const id in q.k){let e=ESP[id];if(d>1&&e.L)e=e.L;if(d<e.al[0]||d>e.al[1])continue;for(const m of q.k[id]){if(e.n>=e.max){e.cheio=1;break;}for(const o of e.M)o.instanceMatrix.array.set(m,e.n*16);e.n++;}}
       if(d>2)for(const t of q.arv){if(n>=CAP)break;a_[n*4]=t[0];a_[n*4+1]=t[1];a_[n*4+2]=t[2];a_[n*4+3]=t[3]*ESPEC[t[4]].h*1.16;b_[n*2]=t[4];b_[n*2+1]=.8+t[5]*.4;n++;}}
     for(const id in ESP)for(const o of ESP[id].M){o.count=ESP[id].n;o.visible=o.count>0;V8.sobe(o.instanceMatrix,o.count);}
     lg.instanceCount=n;longe.visible=n>0;V8.sobe(ia,n);V8.sobe(ib,n);A.conta={longe:n,quadros:QU.size,...Object.fromEntries(Object.entries(ESP).map(([k,e])=>[k,e.n+(e.cheio?'!':'')]))};};
@@ -301,7 +304,7 @@
   V8.mataPerto=(x,z,R)=>{const L=[];for(let a=Math.floor((x-R)/T);a<=Math.floor((x+R)/T);a++)for(let b=Math.floor((z-R)/T);b<=Math.floor((z+R)/T);b++){const q=QU.get(ch(a,b));if(q)for(const o of q.ob)if(hyp(o.x-x,o.z-z)<R)L.push(o);}return L;};
   A.miudezas={MD,moita,ramoM,galhoN:ESP['n:galho'].M[0].material,pedraN:pedraGelo('rock_moss_set_01_rock02')};
   /* a mata antiga (pinheiro desenhado) não nasce onde esta manda */
-  {const o=I.livre;I.livre=(x,z)=>o(x,z)&&I.tn(x,z)<=.3;}
+  {const o=I.livre;A.livre=o;I.livre=(x,z)=>o(x,z)&&I.tn(x,z)<=.3;}
   let tR=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila'&&hyp(p.x,p.z)>1100;raiz.visible=on;if(!on)return;
     if(tR<2&&ramoT.map.image&&ramoT.alphaMap.image&&cascaM.map.image){if(++tR===2)retrato();}
     lm.color.setScalar(1.7).multiplyScalar(1-.62*ss(.35,.85,dayCycle.darkness||0));A.anda(p.x,p.z,1.6);if(A.ruinas)A.ruinas(p.x,p.z);};
