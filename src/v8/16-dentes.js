@@ -153,7 +153,7 @@
         else{float em=step(400.,vM.x);vec2 q=vec2(vM.x-500.*em,vM.y);vec3 t=texture2D(tR,q/2.6).rgb;diffuseColor.rgb*=mix(vec3(1.),t/.085,.55*(1.-lj*.5));diffuseColor.rgb*=mix(.50,1.12,smoothstep(0.,1.6,q.y+em*3.));
          if(em<.5){/* uma janela a cada três metros, e uma porta de vez em quando */float c=floor(q.x/3.1),x=abs(fract(q.x/3.1)-.5)*3.1,po=step(.72,aH(vec2(c,floor(vWp.y/9.))));float bu=mix((1.-smoothstep(.36,.36+fw+.02,x))*(1.-smoothstep(.50,.50+fw+.02,abs(q.y-2.7))),(1.-smoothstep(.55,.55+fw+.02,x))*(1.-smoothstep(3.0,3.0+fw+.02,q.y)),po);diffuseColor.rgb*=1.-.86*bu;}
          else diffuseColor.rgb*=vec3(.62,.54,.46);}
-        diffuseColor.rgb*=1.45;}`)
+        diffuseColor.rgb*=2.4;}`)
        .replace('#include <fog_fragment>',`float af=1.-exp(-max(vDs-150.,0.)*uAk*.35);af*=mix(1.,.80,smoothstep(40.,220.,vWp.y));gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);`);};
     const m=new THREE.Mesh(g.build(false),M);m.frustumCulled=false;m.userData.keep=true;m.userData.tag='vale';m.userData.sobeLonge=1;return m;};
 }

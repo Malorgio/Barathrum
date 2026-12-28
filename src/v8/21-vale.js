@@ -75,7 +75,7 @@
         vec3 pg=vec3(vWp.x*.86+vWp.z*.51,vWp.y*.62+vWp.x*.21,vWp.z*.86-vWp.x*.51);vec3 roc=mix(tri(tRoc,pg/61.0,bw),tri(tRoc,vWp/23.0,bw),0.34)*vec3(0.92,0.90,0.86);/* uma escala só, a 16 m, lia como parede de tijolo (27/12) */
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
-        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);cap=mix(cap,vec3(dot(cap,vec3(.36,.50,.14))),.22)*vec3(2.05,1.95,1.95);/* o chão de perto é palha clara; o de longe era quase três vezes mais escuro e a emenda aparecia (medido na foto, 27/12) */
         vec3 mat=tri(tMat,vWp/11.0,bw)*${V8.PALETA.g('valeMata')};
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
@@ -122,8 +122,8 @@
    const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,3);
    const g=new V8Geo();let p0=-1;const pts=[];for(let t=812;t>=rioT1-2;t-=2.5){const l=rioL(t),[x,z]=VL.ponto(t,l);pts.push([x,V8.valeH(x,z),z,t]);}
    /* o veio grande abre em degraus, bate na rocha e se parte; dois fios mais finos descem ao lado e não vão até o fim */
-   const lx=-VL.DZ,lz=VL.DX,N=pts.length-1,veio=(de,ate,des,w0,w1,s0,lado)=>{p0=-1;for(let i=Math.round(de*N);i<=Math.round(ate*N);i++){const p=pts[i],u=i/N,f=u*5+s0,e=f-Math.floor(f),bate=Math.exp(-Math.pow((e-.06)*9,2)),fim=ate<1?Math.min(1,(ate-u)*9):1,w=mix(w0,w1,Math.pow(u,1.2))*(.72+.35*e+.55*bate)*fim+.05,o=des*(1+.5*Math.sin(u*7+s0))+lado*Math.sin(u*19+s0*3)*.9;
-     const a=g.v(p[0]+lx*(o-w),p[1]+1.1,p[2]+lz*(o-w),-VL.DX,0,-VL.DZ,0,u+s0*.37),b=g.v(p[0]+lx*(o+w),p[1]+1.1,p[2]+lz*(o+w),-VL.DX,0,-VL.DZ,1,u+s0*.37);if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
+   const lx=-VL.DZ,lz=VL.DX,yv=(p,o)=>Math.min(p[1]+6,Math.max(p[1],V8.valeH(p[0]+lx*o,p[2]+lz*o)))+1.3/* a água assenta na rocha de cada lado; antes o fio de fora sumia dentro dela */,N=pts.length-1,veio=(de,ate,des,w0,w1,s0,lado)=>{p0=-1;for(let i=Math.round(de*N);i<=Math.round(ate*N);i++){const p=pts[i],u=i/N,f=u*5+s0,e=f-Math.floor(f),bate=Math.exp(-Math.pow((e-.06)*9,2)),fim=ate<1?Math.min(1,(ate-u)*9):1,w=mix(w0,w1,Math.pow(u,1.2))*(.72+.35*e+.55*bate)*fim+.05,o=des*(1+.5*Math.sin(u*7+s0))+lado*Math.sin(u*19+s0*3)*.9;
+     const a=g.v(p[0]+lx*(o-w),yv(p,o-w),p[2]+lz*(o-w),-VL.DX,0,-VL.DZ,0,u+s0*.37),b=g.v(p[0]+lx*(o+w),yv(p,o+w),p[2]+lz*(o+w),-VL.DX,0,-VL.DZ,1,u+s0*.37);if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
    veio(0,1,0,2.6,7.5,0,1);veio(.16,.72,-7,.8,2.2,1.3,1);veio(.34,1,8.5,.7,3.2,2.6,-1);
    const m=new THREE.MeshBasicMaterial({color:0x9ea6aa,opacity:.8,alphaMap:tx,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false});
    const ca=new THREE.Mesh(g.build(false),m);ca.frustumCulled=false;ca.userData.keep=true;ca.userData.tag='vale';let tp=performance.now(),cQ=new THREE.Color(0x9ea6aa);ca.onBeforeRender=()=>{const t=performance.now();/* água não tem luz própria: de noite escurece com o céu */m.color.copy(cQ).multiplyScalar(1-.86*V8.ss(.15,.85,dayCycle.darkness||0));tx.offset.y-=(t-tp)/1000*1.1;tp=t;};G.add(ca);
