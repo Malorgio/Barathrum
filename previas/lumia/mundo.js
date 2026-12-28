@@ -1,4 +1,4 @@
-/* LUMIA — o mundo pronto: céu, obra, luz assada, espelho, piso e parede. A prévia (index.html) e o jogo (src/v8/89zzz-lumia.js)
+/* LUMIA — o mundo pronto: céu, obra, luz assada, espelho, piso e parede. A prévia (index.html) e o jogo (src/v8/89zzx-lumia.js)
    usam este mesmo arquivo: o que muda aqui muda nos dois. Quem chama traz a placa (R), a câmera, as fotos e os dados.
    folga: pausa entre um pedaço e outro da montagem. W: onde ficam as peças que a prévia mexe pela mesa. */
 import{P,semente,erguer}from'./obra.js';import{cidade}from'./cidade.js';import{materias,assaSombra,assaSala,RUIDO}from'./materia.js';import{profeta}from'./profeta.js';import{setor,escadaSul}from'./galeria.js';import{cisterna}from'./cisterna.js';import{camara,raioCamara}from'./haste.js';

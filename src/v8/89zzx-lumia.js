@@ -10,7 +10,7 @@ lumia:{
   if(/[?&]lumia=0/.test(location.search))break lumia;
   const LU=V8.lumia={pronta:false,erro:null,sabe:false,cx,cz};
   /* onde se pisa: x, z, altura, para onde se olha */
-  const LUG={chegada:[1.6,54.6,0,Math.PI],praca:[0,20,0,Math.PI],templo:[0,-9,.6,Math.PI],oeste:[-26.6,-22.5,.6,-Math.PI/2],leste:[26.6,-22.5,.6,Math.PI/2],galeria:[-6.6,33.4,-4.45,0],cisterna:[0,17,-14,Math.PI],camara:[0,18,-21,Math.PI],tampa:[0,31.6,0,Math.PI]};LU.LUG=LUG;
+  const LUG={chegada:[1.6,54.6,0,Math.PI],praca:[0,20,0,Math.PI],templo:[2.6,-12,.6,Math.PI],oeste:[-28,-22.5,.6,-Math.PI/2],leste:[28,-22.5,.6,Math.PI/2],galeria:[-6.6,33.4,-4.45,0],cisterna:[0,17,-14,Math.PI],camara:[0,18,-21,Math.PI],tampa:[0,31.6,0,Math.PI]};LU.LUG=LUG;
   let O=null,fase=0,chega=null,y=0,caiu=0,fim=0,ux=0,uz=0,fora=0,volta=null,T=0;
 
   /* ================= MONTAR E DEVOLVER ================= */
@@ -24,7 +24,7 @@ lumia:{
   const bin=t=>{const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i);return a.buffer;};
   const respira=async()=>{sai();await new Promise(r=>setTimeout(r,0));await new Promise(r=>requestAnimationFrame(r));entra();};
   const monta=()=>{if(fase)return;fase=1;const t0=performance.now();return LU.vem=(async()=>{const A=await __pacote('lumia');LU.t=[Math.round(performance.now()-t0)];entra();const W={};
-      const q=await A.fabrica(THREE)(THREE,{R,cam,W,foto:u=>A[u.split('/').pop().replace('.jpg','')]||ILHA_TEX[u.split('/').pop().replace('.jpg','')],ler:async n=>bin(n==='manto'?A.manto:V8_GENTE),folga:respira});
+      const q=await A.fabrica(T3)(T3,{R,cam,W,foto:u=>A[u.split('/').pop().replace('.jpg','')]||ILHA_TEX[u.split('/').pop().replace('.jpg','')],ler:async n=>bin(n==='manto'?A.manto:V8_GENTE),folga:respira});
       q.W=W;
       /* cada material com chave própria: sem isto um programa do jogo, com outra névoa, serviria aqui */
       const vistos=new Set();q.cena.traverse(o=>{for(const m of o.material?[].concat(o.material):[])if(!vistos.has(m)){vistos.add(m);const k=m.customProgramCacheKey;m.customProgramCacheKey=function(){return'lumia|'+k.call(m);};}});q.mats=vistos;
@@ -56,9 +56,9 @@ lumia:{
   (V8.camTeto=V8.camTeto||{})[Z]=()=>{const l=lugar();return l==='escada'?y+2.5:TETO[l];};Object.defineProperty(V8.camDist=V8.camDist||{},Z,{get:()=>LONGE[lugar()]});
   /* a câmera só para no que é alto: parede, coluna, torre. Banco, canteiro e mesa passam por baixo dela */
   (V8.camZ=V8.camZ||{})[Z]=(X,Q,h)=>{if(!O||caiu)return false;const x=X-cx,z=Q-cz,l=lugar(),c=.16;
-    if(l==='fora'||l==='colunata'||l==='templo'){const d=hyp(x,z+22.5);if(d>13.9&&d<16.4&&h<18&&!(z>-22.5&&Math.abs(x)<2.3&&h<5.4))return true;for(const s of[-32,32]){const q=hyp(x-s,z+22.5);if(q<8.4&&h<13)return true;}if(d<14)for(let k=0;k<12;k++){const a=k*Math.PI/6;if(hyp(x-11.35*Math.sin(a),z+22.5+11.35*Math.cos(a))<.72)return true;}
+    if(l==='fora'||l==='colunata'||l==='templo'){const d=hyp(x,z+22.5);/* corpo dentro, câmera dentro: da porta para fora a sala é vista como de fora, no escuro */if(l==='templo'&&d>14.6&&hyp(perto()[0],perto()[1]+22.5)<13)return true;if(d>13.9&&d<16.4&&h<18&&!(z>-22.5&&Math.abs(x)<2.3&&h<5.4))return true;for(const s of[-32,32]){const q=hyp(x-s,z+22.5);if(q<8.4&&h<13)return true;}if(d<14)for(let k=0;k<12;k++){const a=k*Math.PI/6;if(hyp(x-11.35*Math.sin(a),z+22.5+11.35*Math.cos(a))<.72)return true;}
       if(l!=='templo'&&Math.abs(x)>15&&Math.abs(x)<25)for(const u of[15.97,18.55,21.45,24.03])for(const w of[-2.4,2.4])if(hyp(Math.abs(x)-u,z+22.5-w)<.42&&h<4.6)return true;if(l==='fora'&&Math.abs(x)>15&&Math.abs(x)<25&&Math.abs(z+22.5)<3.2&&h>4.1&&h<6.4)return true;return hyp(x,z-37.1)<.7&&h<1.8;}
-    if(l[0]==='o'||l[0]==='l'){const s=l[0]==='o'?-32:32,q=hyp(x-s,z+22.5),dentro=Math.abs(x)<Math.abs(s);if(q>6.35&&!(dentro&&Math.abs(z+22.5)<.55&&h<3))return true;return hyp(x-s-Math.sign(-s)*3.73,z+22.5-Math.sign(-s)*3.8)<.42;}
+    if(l[0]==='o'||l[0]==='l'){const s=l[0]==='o'?-32:32,q=hyp(x-s,z+22.5),dentro=Math.abs(x)<Math.abs(s);if(q>6.35&&hyp(perto()[0]-s,perto()[1]+22.5)<5)return true;if(q>6.35&&!(dentro&&Math.abs(z+22.5)<.55&&h<3))return true;return hyp(x-s-Math.sign(-s)*3.73,z+22.5-Math.sign(-s)*3.8)<.42;}
     if(l==='cisterna'&&hyp(x/15.6,(z+14.4)/9.8)<1)return false;if(l==='camara'&&hyp(x,z)<8.7)return false;O.pos.set(...[perto()[0],y,perto()[1]]);return!O.livre(x,z,c);};
 
   /* ================= LUZ DO CORPO ================= */
@@ -70,6 +70,7 @@ lumia:{
     for(const c of q.U.uCis.value)if(c.y>-90)p(f,12,11,c.x,c.y,c.z);for(let k=0;k<12;k+=2){const a=(15+k*30)*G;p(f,14,12,20.2*Math.sin(a),-18.4,-20.2*Math.cos(a));}for(const a of P.camara.janelas)p(0xb9c8d4,26,17,13*Math.sin(a*G),-15.6,-13*Math.cos(a*G));};
   /* céu, chão, força, sol */
   const AMB={fora:[0x8d7a68,0x2a211a,.95,1.5],colunata:[0x8a735c,0x2c2219,.75,.35],templo:[0x7c6b58,0x2a2018,.62,0],oeste:[0x8a806f,0x2c241b,.6,0],oeste2:[0x8d7f6c,0x2c241b,.85,.5],leste:[0x9a8a70,0x33291d,.8,0],leste2:[0x8d7f6c,0x2c241b,.85,.5],galeria:[0x85705a,0x30241a,.62,0],escada:[0x7a6750,0x2a2018,.55,0],cisterna:[0x7d7a66,0x2a271c,.62,0],camara:[0x7f8486,0x2c2620,.7,0]};LU.AMB=AMB;
+  {const q=document.createElement('style');q.textContent='body.emLumia #dark{opacity:.04!important}';document.head.appendChild(q);}/* a noite do jogo escurece a tela; aqui a luz já vem pronta */
   const la={h:C(0),g:C(0),i:.8,s:1};function C(h){return new THREE.Color(h);}const cT=C(0);let dentro=false;
   {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const a=AMB[lugar()]||AMB.fora,k=Math.min(1,dt*3);la.h.lerp(cT.setHex(a[0]),k);la.g.lerp(cT.setHex(a[1]),k);la.i=mix(la.i,a[2],k);la.s=mix(la.s,a[3],k);
       hemi.color.copy(la.h);hemi.groundColor.copy(la.g);hemi.intensity=la.i;celestialLight.color.setHex(0xffb06a);celestialLight.intensity=la.s;celestialLight.position.set(player.pos.x-36,P.g.position.y+30,player.pos.z-84);celestialLight.target.position.copy(P.g.position);celestialLight.target.updateMatrixWorld();
@@ -94,7 +95,7 @@ lumia:{
     /* não há chão embaixo: o corpo não para, e o Lume vai com ele */const tinha=Math.floor(player.souls||0);player.souls=0;player.hp=0;die();LU.quedas=(LU.quedas||0)+1;const s=document.querySelector('#death .sub');if(s)s.textContent=tinha>0?'Embaixo de Lumia não há chão. O seu Lume caiu com você, e continua caindo.':'Embaixo de Lumia não há chão.';};
   let molhado=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone===Z;raizL.visible=on;
     if(on!==dentro){dentro=on;document.body.classList.toggle('emLumia',on);molhado=player.wet;}
-    if(!on){if(O&&!V8.viajando()&&(fora+=dt)>20)solta();return;}fora=0;if(!O){if(!LU.erro)monta();return;}T+=dt;
+    if(!on){if(O&&!V8.viajando()&&(fora+=dt)>20)solta();return;}fora=0;if(!O){if(!LU.erro)monta();else if(!V8.viajando()&&!transitioning){/* não montou: ninguém fica no escuro */LU.volta();flashPrompt('O caminho para Lumia não abriu.');}return;}T+=dt;
     if(player.dead)return;LU.sabe=true;
     /* molhado não seca sozinho; um pano ou o fogo tiram muito de uma vez, e isso vale */if(player.wet<molhado&&molhado-player.wet<1)player.wet=molhado;molhado=player.wet;
     const[x,z]=perto(),q=caiu?-1000:O.piso(x,z,y),py=P.g.position.y;if(q>-100)y+=(q-y)*Math.min(1,dt*14);else if(py<-.6)caiu=1;if(caiu){if(py<-26)morre();return;}vento(dt);};
