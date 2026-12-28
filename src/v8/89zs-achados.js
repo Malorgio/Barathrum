@@ -33,6 +33,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
     saco:{r:'Desenterrar o saco',t:3,fala:['A ponta da corda estava para fora de propósito.','Enterrado com cuidado, por quem pretendia voltar.'],obra(L,r){L.c.push([bola(.30,.26,.27),M4(0,.10,0),.95],[bola(.10,.11,.10,1),M4(.03,.36,0),.8]);L.t.push([bola(.62,.13,.55),M4(0,-.01,.05),1]);for(let i=0;i<5;i++)O.pedra(L.p,(r()-.5)*1.2,.03,(r()-.5)*1.1,.2,.11,.18,.75,r()*3);pau(L.m,V(.55,-.2,-.3),V(.62,.62,-.36),.045,.045,.6,{fim:.6,e:.02});}}};
   /* onde: a cada trecho de caminho, um passo para dentro. O tipo sai do lugar */
   const MONTE={mar:['casco','corpo','saco','bau'],gelo:['corpo','altar','cova','ninho'],cinza:['corpo','urna','cofre','altar'],areia:['urna','corpo','cofre','saco'],mata:['tronco','ninho','cova','corpo','bau','saco'],campo:['cova','tronco','altar','bau','urna','corpo','ninho','tronco']};
+  /* o número de cada achado mora no save: a lista nasce com o brejo como era (16zo), e os dos alagados entram no fim */if(V8.alagado)V8.alagado.cala(true);
   /* o número de cada achado mora no save: a lista nasce com a serra como era (16zn), e os da serra nova entram no fim */if(V8.frio)V8.frio.cala(true);
   {const r=V8.rnd(60413);let ord={};for(const T of I.TRI){let ac=170;for(let i=0;i<T.n-1;i++){const ax=T.X[i],az=T.Z[i],dx=T.X[i+1]-ax,dz=T.Z[i+1]-az,l=hyp(dx,dz)||1;ac+=l;if(ac<330)continue;let ok=0;for(let t=0;t<8&&!ok;t++){const s=r()<.5?1:-1,d=T.larga+15+r()*26,x=ax-dz/l*s*d+dx*r(),z=az+dx/l*s*d+dz*r();
         if(hyp(x,z)<700||I.costa(x,z)<14||!I.livre(x,z)||I.cidade&&I.cidade(x,z))continue;const h=groundH(x,z);if(Math.abs(groundH(x+1.4,z)-h)>.55||Math.abs(groundH(x,z+1.4)-h)>.55||A.L.some(q=>hyp(q.x-x,q.z-z)<150)||(V8.seteDegraus?V8.seteDegraus.L:[]).some(q=>hyp(q.x-x,q.z-z)<26))continue;
@@ -46,6 +47,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
   /* ---- fechadura: metade dos baús e cofres. Cada tranca tem uma chave só, no bolso do morto ou na cova mais perto ---- */
   for(const q of A.L)if((q.t==='bau'||q.t==='cofre')&&(q.longe||(q.q*53%1)<.5)){q.tranca=1;let m=1e9,D=null;for(const c of A.L)if((c.t==='corpo'||c.t==='cova')&&!c.dono){const d=hyp(c.x-q.x,c.z-q.z);if(d<m){m=d;D=c;}}if(D){D.dono=q.i;}}
   if(V8.frio){V8.frio.cala(false);for(const q of A.L)V8.frio.acomoda(q);for(const q of V8.frioAchados||[])A.L.push({i:A.L.length,...q});}
+  if(V8.alagado){V8.alagado.cala(false);for(const q of V8.alagado.achados||[])A.L.push({i:A.L.length,...q});}
   const RUMO=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'],rumo=(a,b)=>RUMO[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(PI/4))+8)%8];
   /* ---- o que sai: a raridade é do lugar e não muda com nova tentativa ---- */
   const IT=V8.ITENS||{},nomeDe=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&WEAPONS[b].name:a==='a'?ARMORS[b]&&ARMORS[b].name:a==='p'?V8.PECAS[b]&&V8.PECAS[b][0]:IT[k]&&IT[k][1];};
