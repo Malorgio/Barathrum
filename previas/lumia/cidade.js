@@ -1,5 +1,5 @@
 /* LUMIA — disco, cone, templo, torres, colunatas, canteiros, lampiões e pinheiros, no ofício de obra.js */
-import{P,erguer,semente}from'./obra.js';
+import{P,erguer,semente}from'./obra.js';import{torreOeste}from'./torre-oeste.js';
 export function cidade(THREE){
   const E=erguer(THREE),{Reta,Volta,quad,pano,corre,vao,arq,prisma,torno,vara,linha,coluna,balaustre,fila,entabl,degraus,cupula,agulha,ouro,lanterna,marca,monte,vert,COL,PI,TAU,G,mix,ss,clamp}=E,{sin,cos,hypot,max,min,abs,ceil,round,floor}=Math,r0=semente(41);
   const B=P.base;
@@ -86,16 +86,16 @@ export function cidade(THREE){
   };
   /* ================= TORRES ================= */
   const torre=({x,z,lado})=>{const{r,h}=P.torre,F=new Volta(x,z,r,lado>0?-PI/2:PI/2),g=a=>a*G*r;/* u=0 na porta da colunata */
-    degraus(x,z,r+.24,4,.15,.30);torno(x,z,'lajeado',[[r+.3,B],[.02,B]].reverse().map(q=>q).reverse(),48);const ya=5.55,y1=6.55,m=16,S=360/m;
-    corre(F,'talha',g(-180),g(180),[[.28,B],[.28,B+.5],[.18,B+.6],[.08,B+.70],[0,B+.74]]);
-    for(let i=0;i<m;i++){const a=(i>8?i-16:i)*S,c=g(a),e=g(S/2);if(i===0){vao(F,'silhar',c-e,c+e,B,ya,0,{w:1.7,yb:B,ys:3.2,prof:P.torre.parede,fundo:'escuro',intra:'talha',N:12});arq(F,'talha',c,3.2,.85,0,{l:.28,e:.1});continue;}const viva=i%4===2||i===8;vao(F,'silhar',c-e,c+e,B+.72,ya,0,{w:viva?1.05:1.3,yb:B+(viva?1.5:.95),ys:3.75,prof:viva?.6:.38,fundo:viva?'vidro':'liso',intra:'talha',N:10});arq(F,'talha',c,3.75,viva?.525:.65,0,{l:.22,e:.08});if(viva){for(const q of[-.18,.18])vara('ferro',[F.P(c+q,B+1.5,-.32),F.P(c+q,4.15,-.32)],.02,4);for(const q of[.45,.9,1.35])vara('ferro',linha(F.P(c-.5,B+1.5+q,-.32),F.P(c+.5,B+1.5+q,-.32)),.016,4);}}
+    degraus(x,z,r+.24,4,.15,.30);const oeste=lado<0;/* a oeste já tem o interior: porta, janela e piso de cima abertos */torno(x,z,'lajeado',[[r+.3,B],[oeste?7.3:.02,B]],48);const ya=5.55,y1=6.55,m=16,S=360/m;
+    corre(F,'talha',g(oeste?6.6:-180),g(oeste?353.4:180),[[.28,B],[.28,B+.5],[.18,B+.6],[.08,B+.70],[0,B+.74]]);
+    for(let i=0;i<m;i++){const a=(i>8?i-16:i)*S,c=g(a),e=g(S/2);if(i===0){vao(F,'silhar',c-e,c+e,B,ya,0,{w:1.7,yb:B,ys:3.2,prof:P.torre.parede,fundo:oeste?null:'escuro',intra:'talha',N:12});arq(F,'talha',c,3.2,.85,0,{l:.28,e:.1});continue;}const viva=i%4===2||i===8,aberta=oeste&&i===3;vao(F,'silhar',c-e,c+e,B+.72,ya,0,{w:viva?1.05:1.3,yb:B+(viva?1.5:.95),ys:3.75,prof:aberta?.5:viva?.6:.38,fundo:aberta?null:viva?'vidro':'liso',intra:aberta?'tpedra':'talha',N:aberta?16:10});arq(F,'talha',c,3.75,viva?.525:.65,0,{l:.22,e:.08});if(viva){for(const q of[-.18,.18])vara('ferro',[F.P(c+q,B+1.5,-.32),F.P(c+q,4.15,-.32)],.02,4);for(const q of[.45,.9,1.35])vara('ferro',linha(F.P(c-.5,B+1.5+q,-.32),F.P(c+.5,B+1.5+q,-.32)),.016,4);}}
     for(let i=0;i<m;i++){const c=g((i+.5)*S-180);coluna(F,c,.20,B+.74,ya,.20,{N:12});prisma(F,'talha',c,0,[[.02,B+.74],[.02,ya]],.56,.14,.98,0);}
     entabl(F,g(-180),g(180),ya,y1,.45,{dent:.27,cons:.8});
-    /* mirante: doze arcos abertos sob a cúpula, com balaustrada */const R=6.85,Q=new Volta(x,z,R,F.a),yb=y1+.05,yc=10.05,yd=10.85,q=a=>a*G*R;corre(Q,'liso',0,TAU*R,[[1.2,yb],[.2,yb+.1],[.2,yb+.35],[0,yb+.4]]);torno(x,z,'liso',[[R-.2,yb+.3],[.02,yb+.3]],40);
+    /* mirante: doze arcos abertos sob a cúpula, com balaustrada */const R=6.85,Q=new Volta(x,z,R,F.a),yb=y1+.05,yc=10.05,yd=10.85,q=a=>a*G*R;corre(Q,'liso',0,TAU*R,[[1.2,yb],[.2,yb+.1],[.2,yb+.35],[0,yb+.4]]);if(!oeste)torno(x,z,'liso',[[R-.2,yb+.3],[.02,yb+.3]],40);
     for(let i=0;i<12;i++){const c=q(i*30-180),e=q(15);vao(Q,'liso',c-e,c+e,yb+.3,yc,0,{w:2.25,yb:yb+.3,ys:8.75,prof:.62,intra:'talha',N:14,volta:1});arq(Q,'talha',c,8.75,1.125,0,{l:.24,e:.08});corre(Q,'talha',c-1.13,c+1.13,[[-.38,yb+1.18],[-.14,yb+1.18],[-.14,yb+1.30],[-.38,yb+1.30],[-.38,yb+1.18]]);fila(c-1.1,c+1.1,.32,u=>balaustre(Q,u,-.26,yb+.3,.88));coluna(Q,c-e,.12,yb+.4,yc,.17,{N:10});}
     entabl(Q,0,TAU*R,yc,yd,.42,{dent:.25});ouro(Q,0,TAU*R,yd-.02,.30,.09);corre(Q,'talha',0,TAU*R,[[.2,yd+.02],[-.2,yd+.08],[-.2,yd+.3],[-.4,yd+.32]]);cupula(x,z,6.62,yd+.28,h-yd-.28,{gomos:16,N:80,exp:.90});torno(x,z,'liso',[[.02,yd+3.8],[3.4,yd+2.8],[5.4,yd+1.2],[6.2,yd-.1],[6.3,yc]],40,{ton:.75});agulha(x,z,h-.08,3.8,.7);
     /* sobre a cimalha, vasos entre os arcos */for(let i=0;i<16;i++){const[a,,b]=F.P(g((i+.5)*S),0,-.10);torno(a,b,'talha',[[.20,y1],[.20,y1+.16],[.08,y1+.24],[.20,y1+.5],[.24,y1+.7],[.16,y1+.8],[.06,y1+.92],[.08,y1+1.0],[.01,y1+1.25]],8);}
-    lampada(F,g(12.2),.34,2.9);lampada(F,g(-12.2),.34,2.9);E.LUZ.push([x,yb+1.6,z,2.4]);E.CHAMA.push([x,yb+1.05,z,.34]);torno(x,z,'bronze',[[.32,yb+.3],[.28,yb+.38],[.10,yb+.5],[.09,yb+.8],[.34,yb+1.0],[.36,yb+1.08],[.30,yb+1.02],[.01,yb+.98]],12);};
+    lampada(F,g(12.2),.34,2.9);lampada(F,g(-12.2),.34,2.9);E.LUZ.push([x,yb+1.6,z,2.4]);E.CHAMA.push([x,yb+1.05,z,.34]);torno(x,z,'ferro',[[.32,yb+.3],[.28,yb+.38],[.10,yb+.5],[.09,yb+.8],[.34,yb+1.0],[.36,yb+1.08],[.30,yb+1.02],[.01,yb+.98]],20);};
   /* ================= COLUNATAS ================= */
   const colunata=s=>{const{x0,x1,larg}=P.colunata,z=P.templo.z,a=s>0?x0-.35:-x1-.35,b=s>0?x1+.35:-x0+.35,yt=4.55;for(let i=0;i<4;i++){const e=larg/2+.30*(3-i)+.02;for(const q of[-1,1]){const f=new Reta(0,z,q>0?PI:0),u0=q>0?-b:a,u1=q>0?-a:b;corre(f,'lajeado',u0,u1,[[e,i*.15-(i?0:.05)],[e,(i+1)*.15-.03],[e-.03,(i+1)*.15],[e-.36,(i+1)*.15]],1,1.2);}}
     for(let k=0;k<6;k++)for(let j=0;j<4;j++){const u=mix(a,b,k/6),v=mix(a,b,(k+1)/6),w=mix(-larg/2,larg/2,j/4),t=mix(-larg/2,larg/2,(j+1)/4);quad(new Reta(0,z,0),'lajeado',[u,B,w],[v,B,w],[v,B,t],[u,B,t],[0,1,0]);}
@@ -132,7 +132,7 @@ export function cidade(THREE){
       const nn=[ox*.8,.45,oz*.8];for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]]){const p=[0,1,2].map(j=>o[j]+d[j]*l*v+q[j]*W*(u-ce));L.vert(m,p,nn,mix(w[0],w[2],u),1-mix(w[3],w[1],v),esc*(.62+.45*v));}m.i.push(b,b+1,b+2,b,b+2,b+3);}
     return L;};
   const arbusto=sem=>{const r=semente(sem),L=erguer(THREE),m=L.monte('ramo'),TW=[[.31,.40,.645,.775,.475],[.635,.45,.955,.83,.79],[.65,.04,.94,.37,.808]];for(let i=0;i<34;i++){const a=r()*TAU,w=TW[r()*3|0],l=.35+.4*r(),up=.25+1.1*r(),ox=sin(a),oz=-cos(a),c=cos(up),s=sin(up),d=[ox*c,s,oz*c],q=[cos(a),0,sin(a)],W=l*(w[2]-w[0])/(w[3]-w[1]),b=m.p.length/3,ce=(w[4]-w[0])/(w[2]-w[0]),R=r()*.22;for(const[u,v]of[[0,0],[1,0],[1,1],[0,1]])L.vert(m,[0,1,2].map(j=>[ox*R,-.05,oz*R][j]+d[j]*l*v+q[j]*W*(u-ce)),[ox*.5,.85,oz*.5],mix(w[0],w[2],u),1-mix(w[3],w[1],v),.45+.6*v);m.i.push(b,b+1,b+2,b,b+2,b+3);}return L;};
-  marca('disco',disco);marca('cone',cone);marca('templo',templo);marca('nave',nave);P.torres.forEach((t,i)=>marca(i?'torre leste':'torre oeste',()=>torre(t)));marca('colunata oeste',()=>colunata(-1));marca('colunata leste',()=>colunata(1));marca('canteiros',canteiros);marca('assento',assento);
+  marca('disco',disco);marca('cone',cone);marca('templo',templo);marca('nave',nave);P.torres.forEach((t,i)=>marca(i?'torre leste':'torre oeste',()=>torre(t)));marca('nomes',()=>torreOeste(E));marca('colunata oeste',()=>colunata(-1));marca('colunata leste',()=>colunata(1));marca('canteiros',canteiros);marca('assento',assento);
   for(const[x,z]of P.lampioes){E.LUZ.push([x,5.35,z,9.5]);E.CHAMA.push([x,4.98,z,.62]);}
   return Object.assign(E,{lampiao,pinheiro,arbusto,CANT});
 }

@@ -1,12 +1,12 @@
 # Lumia, a cidade do Profeta: prévia
 
-**Nada daqui está no jogo.** Cada ambiente só entra depois do sim de Felipe às fotos, um de cada vez. **Exterior e praça: aprovados por Felipe em 28/12.** **Templo central: pronto, espera o sim dele.**
+**Nada daqui está no jogo.** Cada ambiente só entra depois do sim de Felipe às fotos, um de cada vez. **Exterior, praça e templo central: aprovados por Felipe em 28/12.** **Torre oeste: pronta, espera o sim dele.**
 
 ## Abrir
 
 `python3 ferramentas/servidor.py 8841` na raiz do repositório e, no navegador, `http://localhost:8841/previas/lumia/`.
 
-WASD anda, Shift corre, arrastar olha. As teclas 1 a 7 mostram as câmeras (exterior, praça, chegada, beira, templo, baixo, nave) e 0 volta a andar. `?cam=praca` abre direto numa câmera.
+WASD anda, Shift corre, arrastar olha. As teclas 1 a 8 mostram as câmeras (exterior, praça, chegada, beira, templo, baixo, nave, nomes) e 0 volta a andar. `?cam=praca` abre direto numa câmera.
 
 ## Medidas
 
@@ -25,6 +25,10 @@ A origem é o eixo da haste, no nível da praça: `x` para leste, `z` para o sul
 | Nave: octógono, janelas | 4,7 e 8 | 4,7 e 8 |
 | Torres, diâmetro e centro | 16, ±32 | 16, ±32 |
 | Torres, topo da cúpula | 17 | 17,17 |
+| Torre oeste, parede | 1,4 | 1,4 |
+| Torre oeste, mesa | 6,05 x 2,35 | 6,05 x 2,34 |
+| Torre oeste, escada, diâmetro | 3,9 | 3,92 |
+| Torre oeste, estantes | 11 | 10 (a 11ª cai na porta) |
 | Colunatas, largura | 6 | 6 |
 | Pinheiros e lampiões | 12 e 12 | 12 e 12 |
 | Anel dos lampiões, raio | 51 | 51 |
@@ -39,7 +43,7 @@ Vale a planta. Decisões tomadas, para Felipe confirmar:
 
 1. A planta desenha 11 lampiões e o texto pede 12. O décimo segundo cairia no meio da chegada; foi para a beira dela, no mesmo anel.
 2. Dois lampiões ficam a 1,8 m de um pinheiro. Os dois ficaram, com o pinheiro mais estreito.
-3. A planta das torres põe a "porta da colunata" do lado de fora; a da cidade põe a colunata do lado de dentro. A porta olha para a colunata. A confirmar na etapa das torres.
+3. A planta das torres põe a "porta da colunata" do lado de fora; a da cidade põe a colunata do lado de dentro. A porta olha para a colunata, como o texto pede; o resto da sala segue a planta da torre, sem espelhar.
 4. O corte desenha o fundo do nível -3 com cerca de 37 m; o texto diz 44. Vale 44.
 5. A imagem da praça mostra arcadas laterais, mais casas e lampiões grandes na frente, que a planta não tem. Não foram feitos.
 6. A escada baixa de quatro degraus (0,6 m) em volta do templo e das torres vem da imagem; a planta não a proíbe.
@@ -48,6 +52,15 @@ Vale a planta. Decisões tomadas, para Felipe confirmar:
 9. A altura das janelas do templo não está na planta, só o ângulo. Ficaram no tambor de cima, abaixo do anel das colunas.
 10. A imagem do templo mostra luminárias modernas. Aqui são tubos de bronze e ferro com chama dentro, abertos em cima e embaixo: a luz sai em dois cones.
 11. A planta desenha as colunas com 1,72 m. É a medida do plinto; o fuste tem 1,2 m, como na imagem.
+12. Torre oeste: a estante que a planta desenha a leste ficaria na frente da porta. São dez.
+13. Torre oeste: a escada, no ponto da planta e com 3,9 m, furaria a parede. Veio 60 cm para dentro e ganhou um recanto redondo escavado na parede.
+14. Torre oeste: a imagem tem uma janela aberta ao lado da escada. Um dos nichos cegos do sul virou janela de verdade, e por isso se vê também da praça. A vista é a praça e as nuvens, não a cidade de torres da imagem.
+15. A mesa da planta é bem mais larga que a da imagem. Vale a planta.
+16. Caneta moderna da imagem virou pena.
+
+## Torre oeste por dentro
+
+Fica em `torre-oeste.js`. Dez estantes em arco com livros, maços e rolos, mesa longa com o caderno aberto e a vela, escada caracol de 35 degraus gastos até o mirante, arca, armário, banco de pedra e tapete sem símbolo. A letra do caderno não se lê: o fragmento que o jogador lê fica para a integração. A luz da janela e a da vela são medidas em cada vértice ao abrir, com sombra (`assaSala` em `materia.js`); por quadro só custa a soma. Anda-se nos dois pisos; a grade não deixa cair pelo furo nem de lado da escada.
 
 ## Templo por dentro
 
@@ -66,8 +79,8 @@ Provado por número: parede, coluna, canteiro, torre, lampião e Profeta barram;
 
 ## Falta
 
-- O sim de Felipe ao templo; depois torre oeste, colunata e torre leste, níveis -1, -2 e -3, nessa ordem.
-- As torres por dentro e os três níveis de baixo são só casca.
-- Entrada no jogo do que já foi aprovado (exterior e praça) ainda não começou. No documento, cair da beira mata; na prévia, volta à chegada.
+- O sim de Felipe à torre oeste; depois colunata e torre leste, níveis -1, -2 e -3, nessa ordem.
+- A torre leste por dentro e os três níveis de baixo são só casca.
+- Entrada no jogo do que já foi aprovado (exterior, praça e templo) ainda não começou. No documento, cair da beira mata; na prévia, volta à chegada.
 - FPS no M1, na tomada e sem outro jogo aberto. As medidas tiradas até aqui, com o Mac em uso, não valem como prova.
 - Nenhum som foi posto.

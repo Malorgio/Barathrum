@@ -5,6 +5,9 @@ export const P={
   templo:{x:0,z:-22.5,r:16,h:26,parede:1.8,porta:5,janelas:[35,70,110,145,215,250,290,325]},
   torres:[{x:-32,z:-22.5,lado:-1},{x:32,z:-22.5,lado:1}],torre:{r:8,h:17,parede:1.4},
   /* por dentro: raio do anel de colunas, lado do plinto, raio do octógono, altura das arandelas */nave:{anel:11.35,plinto:1.72,octo:2.35,luz:4.3},
+  /* torre oeste: metros a partir do eixo dela, x leste, z sul. A planta põe o centro da escada em 4,13 e 4,21: com 3,9 m de diâmetro furaria a parede; veio 60 cm para dentro */
+  oeste:{piso2:6.9,mesa:[6.05,2.35],tampo:1.40,caderno:[-.62,.12,-.22],vela:[-1.62,1.80,-.22],janela:157.5,estante:{apotema:6.5,passo:18,vaos:[-90,-72,-54,-36,-18,0,18,36,54,72]},
+    escada:{x:3.73,z:3.80,r:1.95,passos:35,a0:265,giro:380,nicho:[120.9,150.1],arco:[77.3,192.7],furo:[245,425]},cadeiras:[[.35,1.62,.12],[-1.9,1.75,-.35],[2.2,-1.7,2.9]],tapete:[-.1,2.35,3.7,1.9],arca:[-.75,4.75,.25],armario:175},
   colunata:{x0:16,x1:24,larg:6},
   pinheiros:[-43,43].flatMap(x=>[-34.3,-24.1,-13.9,-3.7,6.4,16.6].map(z=>[x,z])),
   /* doze no anel de 51 m; o do sul cai no meio da chegada e foi para a beira dela, no mesmo anel */
