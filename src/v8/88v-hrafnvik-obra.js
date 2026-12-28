@@ -6,12 +6,13 @@
   const raiz=new THREE.Group();raiz.userData.keep=true;raiz.position.set(PL_.O[0],AG,PL_.O[1]);raiz.rotation.y=-Math.PI/4;raiz.visible=false;scene.add(raiz);raiz.updateMatrixWorld(true);S.grupo=raiz;S.tex=()=>[TX,U.tN];
   const NL=6,U={luz:{value:[...Array(NL)].map(()=>new THREE.Vector4(0,-99,0,0))},noite:{value:0},forca:{value:1},t:{value:0},tN:{value:null},ceu:{value:new THREE.Color(.5,.55,.6)}};
   /* de longe a cidade usa o mesmo ar do terreno: com a névoa comum ela ficava cinza, em remendo, ao lado da rocha escura da ilha *//* (a mesma conta do Q.ar de Morviel, que só existe com ?morviel=1) */
-  /* y: quem já leva a altura ao pixel com outro nome passa a expressão; um dado a mais por vértice custava 2 ms na cidade */
+  /* As duas névoas (a comum, que sai de 230 a 340 m, e o ar do terreno, que entra em 150 m) são contadas no vértice; no pixel ficam duas misturas de cor.
+     A cidade tem 40 mil peças miúdas empilhadas: pixel a pixel custava 2 a 3 ms. y: altura no mundo, na conta do vértice */
   V8.arLonge=(s,y)=>{const U=V8.serraU||{};Object.assign(s.uniforms,{arH:V8.aerial.hor,arK:V8.aerial.k,arF:U.uFn||{value:0},arC:U.uFecha||{value:1},arN:U.uNv||V8.aerial.hor});
-    if(!y)s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying float vArY;').replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\nvArY=(modelMatrix*instanceMatrix*vec4(position,1.)).y;\n#else\nvArY=(modelMatrix*vec4(position,1.)).y;\n#endif\n');
-    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+(y?'':'varying float vArY;')+'uniform vec3 arH,arN;uniform float arK,arF,arC;').replace('#include <opaque_fragment>',`#include <opaque_fragment>
-      if(vFogDepth>150.){/* de perto o ar não muda nada: nem se faz a conta (em cada parede e telhado eram 2 a 4 ms) */${y?`float vArY=${y};`:''}float af=1.-exp(-max(vFogDepth-150.,0.)*arK*.35*mix(1.,.34,smoothstep(10.,190.,vArY)));af*=mix(1.,.80,smoothstep(40.,220.,vArY));float pe_=arF*(1.-smoothstep(12.,95.,vArY));gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(arH*mix(1.,arC,smoothstep(10.,125.,vArY)),arN,pe_),max(af,pe_*smoothstep(230.,340.,vFogDepth)*.94));}`)
-      .replace('#include <fog_fragment>','if(vFogDepth<340.){vec3 puroM=gl_FragColor.rgb;\n#include <fog_fragment>\nif(vFogDepth>230.)gl_FragColor.rgb=mix(gl_FragColor.rgb,puroM,smoothstep(230.,340.,vFogDepth));}');};
+    s.vertexShader=s.vertexShader.replace('#include <fog_pars_vertex>','varying vec2 vAr;varying vec3 vArC;uniform vec3 arH,arN;uniform float fogDensity,arK,arF,arC;').replace('#include <fog_vertex>',`{float d=-mvPosition.z,y=${y},g=fogDensity*d,pe=arF*(1.-smoothstep(12.,95.,y));
+      vAr=vec2(0.,(1.-exp(-g*g))*(1.-smoothstep(230.,340.,d)));vArC=mix(arH*mix(1.,arC,smoothstep(10.,125.,y)),arN,pe);
+      if(d>150.){float af=1.-exp(-(d-150.)*arK*.35*mix(1.,.34,smoothstep(10.,190.,y)));af*=mix(1.,.80,smoothstep(40.,220.,y));vAr.x=max(af,pe*smoothstep(230.,340.,d)*.94);}}`);
+    s.fragmentShader=s.fragmentShader.replace('#include <fog_pars_fragment>','uniform vec3 fogColor;varying vec2 vAr;varying vec3 vArC;').replace('#include <opaque_fragment>','#include <opaque_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,vArC,vAr.x);').replace('#include <fog_fragment>','gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,vAr.y);');};
   const boia=(s,y)=>V8.arLonge(s,typeof y==='string'?y:'12.'/* peça miúda da cidade: a altura não faz diferença */);
   const TX={},LIM=[9,36],SOMBRA=new Set(['alcatrao','cinza','escama','turfa','pedra','casca','pinho']);let O=null,fase=0;S.U=U;
   /* ================= MATERIAIS ================= */
