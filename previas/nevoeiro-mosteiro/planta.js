@@ -10,6 +10,7 @@ export const SALMOURA=[[-276,52],[-256,104],[-234,156],[-212,208],[-190,258],[-1
 export const FERRO_JOGO=[[-122,-550],[-110,-496],[-73,-455],[-26,-424],[26,-406],[82,-400],[138,-400],[194,-400],[250,-400]];/* do jogo: passa 300 m ao norte e só encontra a estrada 500 m a leste */
 export const FERRO=[[40,-404],[10,-386],[-20,-352],[-28,-300],[-40,-245],[-56,-190],[-62,-130],[-60,-70],[-57,-15]];/* PROPOSTO: a Descida do Ferro */
 export const LADEIRA=[[6,-2],[12,16],[18.5,40],[30,74],[44,104],[55,122]];/* PROPOSTO: a Ladeira dos Escribas, do largo à portaria */
+export const LAGO=[[195.3,165.5,1.12],[192.5,161.6,1.5],[189.9,157.6,1.88],[187.3,153.5,2.25],[184.7,149.5,2.6],[182.1,145.5,2.93],[179.3,141.6,3.25],[176.4,137.8,3.56],[173.3,134.2,3.87],[170.0,130.7,4.16],[166.6,127.3,4.44],[163.2,124.0,4.69],[159.6,120.9,4.92],[155.8,117.8,5.12],[152.0,115.0,5.3],[148.1,112.3,5.46],[144.0,109.7,5.62],[139.9,107.3,5.75],[135.7,105.1,5.86],[131.4,103.0,5.94],[127.0,101.1,5.99],[122.5,99.3,6.02],[118.0,97.6,6.02],[113.5,96.0,5.99],[109.0,94.5,5.95],[104.4,93.0,5.88],[99.9,91.5,5.8],[95.3,90.1,5.7],[90.7,88.7,5.57],[86.1,87.3,5.43],[81.5,85.9,5.28],[77.0,84.6,5.11],[72.4,83.2,4.93],[67.8,81.9,4.74],[63.2,80.6,4.54],[58.6,79.2,4.34],[54.0,77.9,4.13],[49.3,76.6,3.92],[44.7,75.3,3.71],[40.2,74.1,3.52],[35.9,73.1,3.36],[31.6,72.1,3.09],[29.2,71.6,2.92]];/* a estrada do lago, do morro à Ladeira: [x,z,altura]; gravada por ferramentas/lagoa/estrada-vila.py */
 export const LARGO=[[21,-60],[22.5,-44],[23.4,-20],[22.6,-2],[21,10],[15,19],[6,17],[-8,8.5],[-22,-5],[-34,-16],[-45,-21],[-13,-39]];
 
 /* ---- CASAS ---- c = centro, w = frente, d = fundo, g = para onde a frente olha (graus: 0 sul, 90 leste, 180 norte, 270 oeste)
@@ -42,8 +43,29 @@ export const MERCADO={id:'mercado',n:'Mercado coberto',c:[-4,-16.6],w:12.4,d:7,g
 export const CRUZ=[10,-3],POCO=[-24.5,-19];
 /* bancas: x, z, giro, mercadoria */
 export const BANCAS=[[-17.5,-28,31,'sal'],[6.5,-35.5,20,'pano'],[9,-22.5,300,'queijo'],[11.5,-13.5,292,'fruta'],[15.5,-29,100,'fruta'],[17,-13.5,85,'ferro'],[-15,-6.5,205,'queijo'],[.5,1.5,160,'cesto'],[16,5,110,'livro']];
-/* muros de quintal, à mão: fecham as frentes e fazem a rua */
-export const MUROS=[[[24.6,-43],[34,-49.5]],[[24.8,-33.8],[24.6,-32.8]],[[33,-8],[46,-6],[50,8],[45,24],[33.6,25]],[[24.6,2.4],[25.2,15.6]],[[-37,-4.6],[-34.6,-2.8]],[[-27.6,6],[-24.6,7.6]],[[-16,14],[-12,24.6]],[[-34,6],[-38,22],[-24,36],[-9,30]],[[3.6,50.2],[-6,48],[-9,30]],[[-24.8,-52],[-26,-59]],[[-30,-72.8],[-38,-60],[-37,-42]],[[-12.4,-81],[-4,-82]],[[8.4,-61.4],[29.6,-82]],[[-46,-34],[-54,-36],[-54,-24]],[[-88,-14],[-100,-10]],[[32,24.4],[34,40],[42,60]]];
+/* muros de quintal: cada um sai da quina de uma casa e chega na de outra; onde se passa há portão. p = pontos, v = portões [metros desde o começo, largura],
+   a e b = o que há em cada ponta: 'casa' (entra na parede), 'muro' (encosta noutro muro) ou 'pilar'. A obra está em src/v8/89zzr-nevoeiro-muros.js */
+export const MUROS=[
+ {n:'padaria a cerieiro',p:[[25.2,-42.4],[30,-47.8],[36.8,-52.8]],v:[[7.5,1.9]],a:'casa',b:'casa'},
+ {n:'padaria a lãs',p:[[24.5,-35],[24.9,-32.2]],v:[],a:'casa',b:'casa'},
+ {n:'lãs a boticário',p:[[24.7,-22],[25,-15.9]],v:[[3,1.7]],a:'casa',b:'casa'},
+ {n:'boticário a esquina',p:[[26,-9],[25.4,-6]],v:[],a:'casa',b:'casa'},
+ {n:'esquina a pergaminho',p:[[25.8,1.8],[25.5,9.5],[24.6,17.8]],v:[[8,1.8]],a:'casa',b:'casa'},
+ {n:'fundo da fileira do leste',p:[[43.3,-57],[47.5,-46],[46.6,-29.5],[46,-9],[48.4,4],[45,17],[32.9,24.2]],v:[[52,2.6]],a:'casa',b:'casa'},
+ {n:'quintal da padaria',p:[[32,-33.2],[46.6,-29.5]],v:[],a:'casa',b:'muro'},
+ {n:'quintal do boticário',p:[[32,-10],[46,-9]],v:[],a:'casa',b:'muro'},
+ {n:'pesos a cervejaria',p:[[-34.6,-8.9],[-31.2,-5.2]],v:[],a:'casa',b:'casa'},
+ {n:'cervejaria a seleiro',p:[[-24.8,.9],[-20.8,5.4]],v:[[3,1.6]],a:'casa',b:'casa'},
+ {n:'seleiro a tecelã',p:[[-15.6,11.6],[-12.6,17],[-9.2,20.9]],v:[[6,1.7]],a:'casa',b:'casa'},
+ {n:'fundo da fileira do oeste',p:[[-40.4,-4.8],[-45,8],[-38,23],[-25,34],[-11.7,26.8]],v:[[36,2.4]],a:'casa',b:'casa'},
+ {n:'quintal da cervejaria',p:[[-25.5,9.4],[-34,26.4]],v:[],a:'casa',b:'muro'},
+ {n:'quintal dos panos, por baixo',p:[[-11.5,27],[-14,38],[-6,49],[5.4,50.9]],v:[],a:'casa',b:'casa'},
+ {n:'quintal dos panos, pela ladeira',p:[[-1.3,24.2],[4,33],[4.2,45]],v:[[13,1.8]],a:'casa',b:'casa'},
+ {n:'pátio da estalagem, oeste',p:[[-14.9,-55.8],[-28,-62.2]],v:[[7.2,3.4]],a:'casa',b:'casa'},
+ {n:'pátio da estalagem, fundo',p:[[-16.7,-76.9],[-12,-81.6],[-3.6,-79.2]],v:[],a:'casa',b:'casa'},
+ {n:'pátio do ferrador',p:[[-46.5,-38],[-53,-35.4],[-51.4,-28.6],[-43,-31.6]],v:[[14.5,2.4]],a:'casa',b:'casa'},
+ {n:'estalagem a cocheira',p:[[7.8,-59.8],[20,-69.4],[34.4,-79.5]],v:[[16,3]],a:'casa',b:'casa'},
+ {n:'rodeiro a muleteiros',p:[[-85,-10],[-93,-7.6],[-100.9,-5.2]],v:[[8.2,2.2]],a:'casa',b:'casa'}];
 
 /* ---- MOSTEIRO ---- medidas no eixo da igreja: a = leste, b = sul; M = centro, giro em graus */
 export const M={c:[92,160],g:-12,y:9.2};
@@ -65,6 +87,8 @@ export const SOLTOS=[
 export const CERCA=[[62.6,124.6],[84,123],[112,122],[140,130],[158,150],[162,178],[151,206],[126,224],[100,227],[72,222],[48,209],[37,186],[38,160],[45,139],[54.4,129.5]];
 export const HORTA=[[40.5,163],[58,160],[62.5,176],[60,206],[50,206],[40.5,186]],CEMITERIO=[[122,128],[138,133],[153,151],[142,156],[126,148]],POMAR=[[136,182],[156,182],[147,205],[134,211]];
 
+/* o que fica no nível do claustro, no eixo da igreja: a faixa diante do celeiro e o chão da cozinha. Sem ela, as portas do celeiro abriam a quase três metros do chão. O arrimo segue esta linha */
+export const ARRIMO=[[-32.9,-1],[-32.9,33],[-40,33],[-40,47.6],[-29,47.6]];
 /* ---- RELEVO ---- o do jogo, com os aterros propostos */
 let G=null;export const poeRelevo=g=>G=g;
 const w4=t=>{const s=1-t;return[s*s*s/6,(3*t*t*t-6*t*t+4)/6,(3*s*s*s-6*s*s+4)/6,t*t*t/6];};
@@ -77,12 +101,15 @@ const RL={};
 const suave=(L,n,k)=>{/* perfil do caminho: média corrida, para não haver degrau */const p=[],S=dLinha(L,...L[0])[2];for(let i=0;i<=n;i++){let r=i/n*S,x=L[0][0],z=L[0][1];for(let q=1;q<L.length;q++){const l=hyp(L[q][0]-L[q-1][0],L[q][1]-L[q-1][1]);if(r<=l){x=mix(L[q-1][0],L[q][0],r/l);z=mix(L[q-1][1],L[q][1],r/l);break;}r-=l;x=L[q][0];z=L[q][1];}p.push(cru(x,z));}return{S,h:p.map((_,i)=>{let s=0,c=0;for(let j=Math.max(0,i-k);j<=Math.min(n,i+k);j++){s+=p[j];c++;}return s/c;}),n};};
 export const prepara=()=>{RL.f=suave(FERRO,120,14);RL.l=suave(LADEIRA,40,5);const n=RL.l.h.length;for(let i=0;i<n;i++)RL.l.h[i]=mix(RL.l.h[i],M.y-1.2,ss(.55,1,i/(n-1)));};
 const noPerfil=(R,s)=>{const u=clamp(s/R.S*R.n,0,R.n-.001),i=u|0;return mix(R.h[i],R.h[i+1],u-i);};
+/* distância à estrada do lago e a altura do leito ali */
+export const noLago=(x,z)=>{let m=99,h=0;if(z<62||z>240||x<20)return[m,h];for(let i=1;i<LAGO.length;i++){const a=LAGO[i-1],b=LAGO[i],u=b[0]-a[0],v=b[1]-a[1],t=clamp(((x-a[0])*u+(z-a[1])*v)/(u*u+v*v||1),0,1),d=hyp(x-a[0]-u*t,z-a[1]-v*t);if(d<m){m=d;h=mix(a[2],b[2],t);}}return[m,h];};
 export const plat=[];/* preenchido por conferir(): chão de cada casa */
 export const chao=(x,z)=>{let h=cru(x,z);
   const f=dLinha(FERRO,x,z);if(f[0]<26&&z<-22)h=mix(h,noPerfil(RL.f,f[1]),ss(26,5,f[0])*ss(-22,-40,z));
   for(const p of plat){const u=x-p.x,v=z-p.z;if(u*u+v*v>p.r2)continue;const a=Math.abs(u*p.c-v*p.s)-p.w,b=Math.abs(u*p.s+v*p.c)-p.d,d=Math.max(a,b);if(d<5)h=mix(h,p.y,ss(5,.6,d));}
+  const g=noLago(x,z);if(g[0]<7)h=mix(h,g[1],ss(7,1.9,g[0]));/* o leito da estrada do lago */
   const l=dLinha(LADEIRA,x,z);if(l[0]<9)h=mix(h,noPerfil(RL.l,l[1]),ss(9,2.6,l[0])*ss(0,14,l[1]));
-  const dc=dPoli(CERCA,x,z);if(dc<0){/* terraço: corta o cume e completa a borda; a horta desce em três degraus */const[a,b]=aoM(x,z);let y=M.y-.15;const w=-38-a;if(dPoli(HORTA,x,z)<1.5&&b>-4)y-=clamp(Math.floor((b+3)/13)+1,1,3)*.9;h=mix(h,y,ss(0,-1.2,dc));}
+  const dc=dPoli(CERCA,x,z);if(dc<0){/* terraço: corta o cume e completa a borda; a horta desce em três degraus */const[a,b]=aoM(x,z);let y=M.y-.15;const w=-38-a;if(dPoli(HORTA,x,z)<1.5&&b>-4)y-=clamp(Math.floor((b+3)/13)+1,1,3)*.9*ss(.1,2.5,b<33?-32.9-a:Math.max(-40-a,b-47.6,a>-40?33-b:-9));h=mix(h,y,ss(0,-1.2,dc));}
   return h;};
 export const cantos=(c,w,d,g)=>{const s=Math.sin(g*PI/180),k=Math.cos(g*PI/180);return[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].map(([a,b])=>[c[0]+a*k+b*s,c[1]-a*s+b*k]);};
 export const assenta=()=>{prepara();plat.length=0;for(const c of[...CASAS,MERCADO]){const q=cantos(c.c,c.w,c.d,c.g).map(p=>cru(...p)),f=c.g*PI/180,fr=cru(c.c[0]+Math.sin(f)*c.d/2,c.c[1]+Math.cos(f)*c.d/2);c.y=+((fr*2+Math.max(...q)+Math.min(...q))/4+.12).toFixed(2);c.dh=Math.max(...q)-Math.min(...q);plat.push({x:c.c[0],z:c.c[1],w:c.w/2,d:c.d/2,c:Math.cos(f),s:Math.sin(f),y:c.y-.1,r2:(hyp(c.w,c.d)/2+6)**2});}};

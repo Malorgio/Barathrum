@@ -28,6 +28,8 @@
   const detT=new THREE.DataTexture(dd,DN,DN,THREE.RGBAFormat);detT.wrapS=detT.wrapT=THREE.RepeatWrapping;detT.magFilter=THREE.LinearFilter;
   detT.minFilter=THREE.LinearMipmapLinearFilter;detT.generateMipmaps=true;detT.anisotropy=4;detT.needsUpdate=true;
   const bU={det:{value:detT},uTime:V8.uTime,uWet:{value:0}};V8.bodyU=bU;
+  /* chama na mão fica a um palmo do braço: a queda da luz não pode ir ao infinito perto da fonte, senão a manga vira uma mancha laranja. De longe a conta é a mesma */
+  V8.luzMansa=THREE.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 2.6 )');if(V8.luzMansa===THREE.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
   V8.bodyMat=function(){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,side:THREE.DoubleSide,envMapIntensity:1});m.userData.v8a=true;
     const uH=V8.H.uni();m.userData.ex=uH;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,bU,uH);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aS;attribute vec2 aFt;varying vec4 vS;varying vec2 vDu,vFt;varying vec3 vBp;uniform float uTime,uAnd;\n'+V8.H.GLSL)
@@ -39,7 +41,7 @@
           if(aS.w>0.5){float bt=fract(uTime*0.21+floor(aS.w)*0.137);float bl=smoothstep(0.0,0.012,bt)*(1.0-smoothstep(0.022,0.040,bt));transformed.y-=fract(aS.w)*0.034*bl;transformed.z+=fract(aS.w)*0.006*bl;}`)
         /* canela debaixo da saia: a menos de 10 cm do pano, o pano ganha */
         .replace('#include <project_vertex>','#include <project_vertex>\nif(aFt.x<-6.){vec4 q=projectionMatrix*vec4(mvPosition.xy,mvPosition.z-.10,1.);gl_Position.z=q.z/q.w*gl_Position.w;}');
-      sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+      sh.fragmentShader=sh.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa).replace('#include <common>',`#include <common>
         varying vec4 vS;varying vec2 vDu,vFt;varying vec3 vBp;uniform sampler2D det,uPele,uFios;uniform vec3 uPm;uniform float uWet;
         /* o tempo no rosto: vinco de testa, pé de galinha, bolsa, sulco do nariz, canto da boca, pescoço. p é o rosto aberto num plano (m) */
         uniform vec4 uRo,uCic[3];uniform vec2 uCiw[3];
@@ -699,5 +701,5 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     for(const q of[P.legL,P.legR,P.J.kneeL,P.J.kneeR,P.J.ankleL,P.J.ankleR,P.hips,P.waist,P.torso])dst[src.indexOf(q)].rotation.set(0,0,0);dst[src.indexOf(P.hips)].position.y=P.m8.hips;
     /* com a câmera colada, o corpo vivo encolhe a cabeça e some para não tapar a vista: o retrato nunca herda isso */
     inner.visible=true;for(const q of[P.head,P.helm]){const c=q&&dst[src.indexOf(q)];if(c&&q===P.head){c.scale.setScalar(1);c.rotation.set(0,0,0);c.visible=true;}}
-    inner.scale.setScalar(0.94);inner.position.y=0.04;const out=new THREE.Group();out.add(inner);return out;};
+    inner.scale.set(-0.94,0.94,0.94);/* mão direita é a direita */inner.position.y=0.04;const out=new THREE.Group();out.add(inner);return out;};
 }

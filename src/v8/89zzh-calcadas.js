@@ -1,5 +1,5 @@
 /* ---------- V8.89zzh — O LEITO DAS ESTRADAS ----------
-   As dez estradas entre cidades tinham só cor no chão. Aqui cada uma ganha matéria, largura e gasto próprios: cantaria, laje,
+   As estradas entre cidades tinham só cor no chão. Aqui cada uma ganha matéria, largura e gasto próprios: cantaria, laje,
    paralelo, tijolo ou prancha, em foto, que falha por manchas e pela junta. Em volume, só o meio-fio e a pedra que se soltou para a beira.
    Uma janela de 110 m anda com quem anda; mais longe segue a fita pintada de 84.
    A idade vem do mapa aprovado (docs/ESTRADAS-E-RELEVO.md): inteira perto das cidades ricas, falhada no meio, improvisada nas pobres.
@@ -19,6 +19,8 @@ if(V8.ilha&&V8.sul){
     'Derradeira a Salmoura, pelo brejo':{f:'prancha',lado:2.7,larg:1.6,a:.35,b:.85,m:.52,alc:600,cor:[1.35,1.36,1.22],sat:.6},
     'Aurelia a Ukhumar':{f:'cantaria',lado:3.0,larg:2.8,a:.95,b:.95,m:.40,alc:1400,cor:[.90,.80,.67],sat:.55,fio:1},
     'Salmoura a Ukhumar':{f:'laje',lado:2.4,larg:1.8,a:.25,b:.78,m:.14,alc:900,cor:[2.1,1.85,1.5],sat:.5},
+    /* a que sobe da lagoa: falhada perto da água, inteira quando a vila aparece. Entra na vila (segue) e acaba na Ladeira dos Escribas */
+    'Lagoa a Nevoeiro':{f:'laje',lado:2.7,larg:1.5,a:.40,b:.98,m:.62,alc:230,cor:[1.42,1.50,1.44],sat:.22,segue:1,alto:.052},
     'Aurelia a Hrafnvik':{f:'laje',lado:3.3,larg:2.1,a:.92,b:.42,m:.28,alc:1000,cor:[1.65,1.75,1.85],sat:.12}};
   /* ---- os eixos, a cada metro e meio ---- */
   const PASSO=1.5,EIXOS=[];
@@ -26,6 +28,7 @@ if(V8.ilha&&V8.sul){
     EIXOS.push({nome,f,P:new Float32Array(P),n:P.length/2,L:s,k:EIXOS.length});};
   for(const[nome,R]of[['Ferrugal',V8.noroeste],['Aurelia',V8.nordeste],['Derradeira',V8.oeste],['Ukhumar',V8.sudeste],['Salmoura',V8.sul]])eixo(nome,R.PX,R.PZ,R.fim||R.N);
   for(const T of I.TRI)if(T.larga)eixo(T.nome,T.X,T.Z,T.n);
+  {const N=V8.nevoeiro,L=typeof ILHA_LAGOA_T==='function'&&ILHA_LAGOA_T().vila;if(L&&N){const G=L.slice(16);eixo('Lagoa a Nevoeiro',G.map(p=>-3690-p[1]),G.map(p=>660+p[0]),G.length);}}
   W.eixos=EIXOS;
   /* quadro de 40 m: longe de estrada a pergunta sai de graça */
   const QD=new Map(),kq=(a,b)=>(a+1000)*2048+b+1000;for(const E of EIXOS)for(let i=0;i<E.n;i++){const k=kq(Math.floor(E.P[i*2]/40),Math.floor(E.P[i*2+1]/40));let l=QD.get(k);if(!l)QD.set(k,l=[]);l.push(E.k*1e5+i);}
@@ -70,8 +73,8 @@ if(V8.ilha&&V8.sul){
   const TR=new Map(),PT=PQ/PASSO,LG=[-1.16,-1,-.82,-.5,-.36,-.16,.16,.36,.5,.82,1,1.16];
   const fora=(x,z)=>{if(V8.ALDRIO&&x*x+z*z<360000&&V8.planta.sdMuro(x,z)>-3)return true;const t=terrainAt('vila',x,z);return !!(t.water||t.deep||t.vadeia||t.name==='tábua');};
   const gera=(E,c)=>{const q=[],f=E.f,r=rnd(E.k*7919+c*131+5),i0=c*PT,o={q,m:null};if(i0+1>=E.n)return o;const g=(i,k)=>E.P[Math.max(0,Math.min(E.n-1,i))*2+k],NL=Math.min(PT,E.n-1-i0),W0=f.larg,W1=LG.length,P=[],N=[],T=[],D=[],X=[];let vivo=0;
-    for(let i=0;i<=NL;i++){const k=i0+i,x=g(k,0),z=g(k,1),dx=g(k+1,0)-g(k-1,0),dz=g(k+1,1)-g(k-1,1),l=hyp(dx,dz)||1,nx=-dz/l,nz=dx/l;const id=fora(x,z)||I.cidade&&I.cidade(x,z)?0:idade(E,k*PASSO);if(id>.06)vivo++;
-      for(const u of LG){const a=u*W0,px=x+nx*a,pz=z+nz*a,sul=Math.exp(-(((Math.abs(u)-.42)/.1)**2))*.018;const y=groundH(px,pz);P.push(px,y+.034-sul-(Math.abs(u)>1.1?.05:0),pz);const e=.5,gx=groundH(px+e,pz)-groundH(px-e,pz),gz=groundH(px,pz+e)-groundH(px,pz-e),m=hyp(gx,2*e,gz);N.push(-gx/m,2*e/m,-gz/m);T.push(a/f.lado,k*PASSO/f.lado);D.push(id,u);}}
+    for(let i=0;i<=NL;i++){const k=i0+i,x=g(k,0),z=g(k,1),dx=g(k+1,0)-g(k-1,0),dz=g(k+1,1)-g(k-1,1),l=hyp(dx,dz)||1,nx=-dz/l,nz=dx/l;const id=fora(x,z)||!f.segue&&I.cidade&&I.cidade(x,z)?0:idade(E,k*PASSO);if(id>.06)vivo++;
+      for(const u of LG){const a=u*W0,px=x+nx*a,pz=z+nz*a,sul=Math.exp(-(((Math.abs(u)-.42)/.1)**2))*.018;const y=groundH(px,pz);P.push(px,y+(f.alto||.034)-sul-(Math.abs(u)>1.1?.05:0),pz);const e=.5,gx=groundH(px+e,pz)-groundH(px-e,pz),gz=groundH(px,pz+e)-groundH(px,pz-e),m=hyp(gx,2*e,gz);N.push(-gx/m,2*e/m,-gz/m);T.push(a/f.lado,k*PASSO/f.lado);D.push(id,u);}}
     if(!vivo)return o;for(let i=0;i<NL;i++)for(let j=0;j<W1-1;j++){const a=i*W1+j;X.push(a,a+1,a+W1+1,a,a+W1+1,a+W1);}
     const G=new THREE.BufferGeometry();G.setAttribute('position',new THREE.Float32BufferAttribute(P,3));G.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));G.setAttribute('uv',new THREE.Float32BufferAttribute(T,2));G.setAttribute('aId',new THREE.Float32BufferAttribute(D,2));
     {const ax=P[3]-P[0],az=P[5]-P[2],bx=P[W1*3]-P[0],bz=P[W1*3+2]-P[2];if(az*bx-ax*bz<0)for(let i=0;i<X.length;i+=3){const t=X[i+1];X[i+1]=X[i+2];X[i+2]=t;}}G.setIndex(X);G.computeBoundingSphere();

@@ -5017,7 +5017,7 @@ handFlame.visible=false;
 function torchMode(){ // 'hand' | 'belt' | 'weapon' | 'off'
   if(player.weapon==='tochaArma')return player.torch>0?'weapon':'off';
   if(!player.torchOn||player.torch<=0)return 'off';
-  return TWO_HAND.has(player.weapon)?'belt':'hand';
+  return 'hand';
 }
 function updateTorch(dt){
   const mode=torchMode(),lit=mode!=='off';
@@ -5049,9 +5049,6 @@ function updateTorch(dt){
     P.armL.rotation.x=-1.02+Math.sin(player.walkPh)*0.08;
     P.armL.rotation.z=0.32;
   }
-  if(mode==='belt'&&started&&!player._beltWarned){player._beltWarned=true;
-    flashPrompt('Arma de duas mãos: a tocha vai para o cinto, luz menor.');}
-  if(mode==='hand')player._beltWarned=false;
 }
 
 /* ---------- inventário em grade (Diablo 2) ---------- */

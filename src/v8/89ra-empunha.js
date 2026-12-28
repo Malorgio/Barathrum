@@ -15,27 +15,41 @@
     arm.parent.getWorldQuaternion(q1).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);
     q2.setFromUnitVectors(dn,up);q3.copy(q2).invert();const lo=V().copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(Y,Math.atan2(lo.x,lo.z)));arm.quaternion.slerp(q2,w);
     const be=-Math.acos(Math.max(-1,Math.min(1,up.dot(fo))));el.quaternion.slerp(q1.setFromEuler(e.set(be,0,0)),w);wr.quaternion.slerp(q1.identity(),w);arm.updateMatrixWorld(true);};
-  V8.alcanca=alcanca;
+  V8.alcanca=alcanca;V8.mira=mira;
   const pega=(k,G,id,w,gol)=>{const M=V8.ARMAS[id],g=M[1];let r=M[2];if(!r)return;if(gol){const sg=r[0]+r[1]>2*g?1:-1,pe=g+sg*10;r=sg>0?[Math.min(pe,r[0]),r[1]]:[r[0],Math.max(pe,r[1])];}/* no golpe a mão corre pelo cabo até perto da outra */k.armL.updateWorldMatrix(true,false);S.setFromMatrixPosition(k.armL.matrixWorld);let m=9;for(let i=0;i<=6;i++){const y=r[0]+(r[1]-r[0])*i/6;F.set(0,-(y-g)*.01,0);G.localToWorld(F);const d=F.distanceTo(S);if(d<m){m=d;T.copy(F);}}alcanca(k,1,V().copy(T),w*(m<.75?1:Math.max(0,1-(m-.75)*5)));};
-  const vai=(o,k,alvo,dt,v)=>o[k]=(o[k]||0)+(alvo-(o[k]||0))*(1-Math.exp(-dt*v));
+  V8.pega=pega;const vai=(o,k,alvo,dt,v)=>o[k]=(o[k]||0)+(alvo-(o[k]||0))*(1-Math.exp(-dt*v));
   /* golpe de arma pesada, com as duas mãos: tempo, mão direita (a partir do meio dos ombros,
      em comprimentos de braço) e para onde vai a ponta. O fio segue sempre o giro. */
   const GOLPE=[
    {w:[1,-.35,0],k:[[0,.22,-.62,.50,.22,.80,.45],[.20,.36,.16,.16,.35,.62,-.70],[.30,.26,.20,.50,.12,1,.10],[.40,.04,-.26,.62,-.12,-.05,1],[.54,-.08,-.54,.46,-.40,-.72,.55],[.72,.02,-.60,.42,-.25,-.35,.80],[1,.22,-.62,.50,.22,.80,.45]]},/* de cima, do ombro direito ao quadril esquerdo */
-   {w:[0,1,.12],k:[[0,.10,-.62,.50,-.10,.80,.45],[.20,-.12,-.22,.42,-.86,.34,-.30],[.30,-.06,-.28,.62,-.80,.12,.55],[.40,.04,-.34,.60,-.02,-.02,1],[.54,.20,-.44,.48,.86,-.06,.36],[.72,.20,-.52,.44,.70,.30,.50],[1,.22,-.62,.50,.22,.80,.45]]}];/* de volta, da esquerda para a direita */
+   {w:[0,1,.12],k:[[0,.10,-.62,.50,-.10,.80,.45],[.20,-.12,-.22,.42,-.86,.34,-.30],[.30,-.06,-.28,.62,-.80,.12,.55],[.40,.04,-.34,.60,-.02,-.02,1],[.54,.20,-.44,.48,.86,-.06,.36],[.72,.20,-.52,.44,.70,.30,.50],[1,.22,-.62,.50,.22,.80,.45]]},/* de volta, da esquerda para a direita */
+   /* só o jogador: uma mão só */
+   {w:[1,-.6,0],k:[[0,.42,-.52,.42,.10,.55,.80],[.22,.62,.18,-.02,.45,.70,-.55],[.32,.50,.10,.42,.30,.75,.55],[.41,.12,-.16,.92,-.15,-.02,1],[.54,-.30,-.50,.62,-.80,-.45,.35],[.74,-.10,-.62,.52,-.45,-.10,.85],[1,.42,-.52,.42,.10,.55,.80]]},/* 2 diagonal, da direita alta à esquerda baixa */
+   {w:[0,1,.12],k:[[0,.42,-.52,.42,.10,.55,.80],[.20,-.34,-.16,.42,-.85,.35,-.30],[.31,-.20,-.16,.66,-.85,.10,.50],[.41,.16,-.20,.90,0,0,1],[.55,.66,-.24,.50,.90,0,.35],[.74,.56,-.42,.42,.50,.30,.70],[1,.42,-.52,.42,.10,.55,.80]]},/* 3 de volta */
+   {w:[1,0,0],k:[[0,.36,-.52,.42,.05,.60,.80],[.24,.34,.55,-.10,.05,.55,-.85],[.33,.30,.50,.40,0,.95,.25],[.42,.20,-.02,.94,-.05,.05,1],[.55,.14,-.55,.66,-.08,-.70,.70],[.74,.28,-.62,.50,0,-.10,1],[1,.36,-.52,.42,.05,.60,.80]]},/* 4 de cima */
+   {w:[1,0,0],k:[[0,.40,-.50,.40,.05,.40,.90],[.22,.46,-.24,-.05,-.08,.05,1],[.40,.12,-.10,1.02,-.05,-.01,1],[.54,.14,-.13,.96,-.05,0,1],[.76,.34,-.42,.46,0,.15,1],[1,.40,-.50,.40,.05,.40,.90]]}];/* 5 estocada */
+  /* o tronco carrega o golpe: abre para trás, solta à frente da mão e volta devagar. [abre, fecha, curva para trás, curva para a frente, avanço] */
+  const TRONCO=[[.46,-.42,-.10,.26,.13],[-.44,.38,-.04,.14,.08],[.42,-.46,-.08,.20,.12],[-.42,.40,-.03,.12,.08],[.18,-.12,-.18,.38,.14],[.44,-.50,-.04,.16,.19]],s_=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
+  V8.avanco=()=>{const em=P.em;if(!em||!(em.gol>.01)||!(player.atkT>0)||V8.montaria&&V8.montaria.montado)return 0;const t=em.fase,A=TRONCO[em.jeito||0][4];return em.gol*(-.35*A*s_(0,.22,t)*(1-s_(.24,.40,t))+A*s_(.24,.42,t)*(1-s_(.56,.96,t)));};
+  const BORDAO=new Set(['bordao','cajado','remo','pa','enxada']);
+  /* qual golpe: conforme a arma, o lugar na sequência e se as duas mãos estão livres */
+  V8.jeitoGolpe=()=>{const M=V8.ARMAS[player.weapon];if(!M)return 0;const n=((player.combo||1)-1)%3,pes=player.atkHeavy||player.charging,fam=M[4],um=V8.tochaL||!V8.duasMaos(player.weapon);
+    if(fam==='dagger')return n===1?3:5;if(fam==='polearm'&&!BORDAO.has(player.weapon))return pes&&!V8.tochaL?4:5;if(pes||n===2)return 4;return um?2+n:n;};
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],d=B[0]-A[0],u=Math.max(0,Math.min(1,(t-A[0])/d)),u2=u*u,u3=u2*u;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*d:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*d:0;o[j-1]=(2*u3-3*u2+1)*A[j]+(u3-2*u2+u)*m0+(3*u2-2*u3)*B[j]+(u3-u2)*m1;}return o;},qd=[0,0,0,0,0,0];
   const poe=(k,G,id,at,bl,morto,dt,fase=.5,jeito=0)=>{const M=V8.ARMAS[id];if(!M||!k.J||!G.visible)return;const modo=M[3],fam=M[4],em=k.em||(k.em={});
     const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);G.position.x=(esq?.012:-.012);}
     k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';if(tiro&&k===P&&V8.miraY){f.y=V8.miraY();f.normalize();}
-    const gd=!morto&&!at&&!bl&&k.gs&&k.gs.gu>.35&&k.gs.v<4.4&&!tiro;/* em guarda a arma pesada desce do ombro para as duas mãos; correndo, volta ao ombro */const alto=modo==='alto'&&!at&&!bl&&!morto&&!gd,ap=at||bl&&tiro||k===P&&tiro&&!!V8.aponta;em.arco=esq?1:0;vai(em,'alto',alto?1:0,dt,9);vai(em,'ap',ap&&(tiro||haste)?1:0,dt,at?26:10);vai(em,'duas',(at||bl||gd)&&M[2]&&!morto?1:0,dt,gd?7:16);
+    const EU=k===P,lume=EU&&V8.tochaL,gd=!lume&&!morto&&!at&&!bl&&k.gs&&k.gs.gu>.35&&k.gs.v<4.4&&!tiro;/* em guarda a arma pesada desce do ombro para as duas mãos; correndo, volta ao ombro */const alto=modo==='alto'&&!at&&!bl&&!morto&&!gd,ap=at||bl&&tiro||k===P&&tiro&&!!V8.aponta;em.arco=esq?1:0;vai(em,'alto',alto?1:0,dt,9);vai(em,'ap',ap&&(tiro||haste&&!EU)?1:0,dt,at?26:10);vai(em,'duas',(at||bl||gd)&&M[2]&&!morto&&!lume?1:0,dt,gd?7:16);
     /* descanso */
     if(em.alto>.01){k.armR.quaternion.slerp(q1.setFromEuler(e.set(.10+.35*k.armR.rotation.x*.5,0,.10)),em.alto);k.J.elbowR.quaternion.slerp(q1.setFromEuler(e.set(-1.22,0,0)),em.alto);k.J.wristR.quaternion.slerp(q1.identity(),em.alto);}
     if(em.ap>.01&&modo==='arco'){/* arco: braço esquerdo estica, direito traz a corda ao queixo */
       const pu=k===P&&V8.puxada?(player.atkT>0?.08:.30+.70*V8.puxada()):at&&k===P?Math.min(1,(1-player.atkT/player.atkDur)*2.2):.35;S.setFromMatrixPosition(k.armL.matrixWorld);const d=V().set(f.z,0,-f.x);/* direita → +x do corpo */
       alcanca(k,1,V().copy(S).addScaledVector(f,.62).addScaledVector(d,.10).setY(S.y+.02),em.ap);em.mao=V().copy(S).addScaledVector(f,.38-.28*pu).addScaledVector(d,.10).setY(S.y+.03);alcanca(k,0,em.mao,em.ap);}
     else if(em.ap>.01&&modo==='besta'){S.setFromMatrixPosition(k.armR.matrixWorld);const d=V().set(f.z,0,-f.x);alcanca(k,0,V().copy(S).addScaledVector(f,.22).addScaledVector(d,-.06).setY(S.y-.06),em.ap);}
-    const pesado=modo!=='mangual'&&!tiro&&!haste&&V8.duasMaos(id);vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
+    const pesado=modo!=='mangual'&&!tiro&&(EU||!haste&&V8.duasMaos(id));vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
+    if(EU&&em.gol>.01){const t=at?em.fase:1,A=TRONCO[em.jeito||0],ab=s_(0,.24,t),so=s_(.25,.43,t),vo=s_(.55,1,t),y=(A[0]*ab*(1-so)+A[1]*so)*(1-vo),x=(A[2]*ab*(1-so)+A[3]*so)*(1-vo);
+      k.waist.quaternion.slerp(q1.setFromEuler(e.set(x*.35,y*.38,0)),em.gol);k.torso.quaternion.slerp(q1.setFromEuler(e.set(x*.65,y*.62,0)),em.gol);if(k.neck)k.neck.quaternion.slerp(q1.setFromEuler(e.set(-x*.6,-y*.7,0)),em.gol);k.g.updateMatrixWorld(true);}
     const dg=V(),ug=V();if(em.gol>.01){const g=GOLPE[em.jeito||0],o=quadro(g.k,at?em.fase:1,qd);S.setFromMatrixPosition(k.armR.matrixWorld);T.setFromMatrixPosition(k.armL.matrixWorld);const L=k.J.elbowR.position.length()+k.J.wristR.position.length()+.085;k.g.getWorldScale(F);
       k.g.getWorldQuaternion(q2);const al=V().copy(S).add(T).multiplyScalar(.5).add(V().set(o[0],o[1],o[2]).multiplyScalar(L*F.y).applyQuaternion(q2));dg.set(o[3],o[4],o[5]).normalize();ug.set(...g.w).cross(dg).applyQuaternion(q2);dg.applyQuaternion(q2);alcanca(k,0,al,em.gol);}
     pai.updateWorldMatrix(true,false);
@@ -45,14 +59,14 @@
     if(em.ap>.01)qB.slerp(mira(G,V().copy(f).addScaledVector(Y,haste?-.06:0),Y,q1),em.ap);
     if(em.gol>.01)qB.slerp(mira(G,dg,ug,q1),em.gol);
     G.quaternion.copy(qB);G.updateMatrixWorld(true);
-    if(em.duas>.01)pega(k,G,id,em.duas,em.gol>.3);
+    if(em.duas>.01)pega(k,G,id,em.duas,em.gol>.3&&!haste);
     const co=G.userData.corda;if(co){if(em.ap>.5&&em.mao&&k===P){F.copy(em.mao);G.worldToLocal(F);co.poe([F.x,F.y,F.z]);co.f.visible=player.arrows>0&&!(player.atkT>0);co.f.position.copy(F);co.f.rotation.set(0,0,0);}else{co.poe(co.R0);co.f.visible=false;}}};
   /* o golpe do inimigo chega à frente no instante em que o dano dele conta (faltando .34 s) */
   const bate=(o,k)=>{if(!(o.atkT>0))return 1;const M=k.atM||o.atkT,f=1-o.atkT/M,h=Math.max(.2,1-.34/M);return f<h?f/h*.42:.42+(f-h)/(1-h)*.58;};
   const _p=V8.poseAll;
   V8.poseAll=function(dt){_p(dt);if(!(dt>0))return;dt=Math.min(dt,.05);
     if(V8.arma&&V8.arma.fora);/* guardada ou a caminho: quem a põe é 89zz4 */
-    else if(P.sword.userData.arma&&!(V8.cena&&V8.cena.maos)){const id=P.sword.userData.arma;poe(P,P.sword,id,player.atkT>0||player.charging,player.blocking,player.dead,dt,player.atkT>0?1-player.atkT/player.atkDur:.2,player.combo===2&&!player.atkHeavy?1:0);
+    else if(P.sword.userData.arma&&!(V8.cena&&V8.cena.maos)){const id=P.sword.userData.arma;poe(P,P.sword,id,player.atkT>0||player.charging,player.blocking,player.dead,dt,player.atkT>0?1-player.atkT/player.atkDur:.2,V8.jeitoGolpe());
       const u=V8.armaria.dele.userData.u.uGasto,mx=weaponMaxDur(id),q=durability[id]??mx;u.value=Math.max(0,Math.min(1,1-q/mx));}
     else if(P.sword.parent!==P.J.wristR&&P.J.wristR)P.J.wristR.add(P.sword);
     /* com as duas mãos ocupadas o escudo não fica no braço */
