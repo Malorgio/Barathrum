@@ -333,7 +333,7 @@ Estado em 28/12. A ordem e os lugares estão em CRIATURAS.md. Falta som próprio
 | 4 | Ogro e Dragão Negro | Ogro no jogo desde 26/12, 27 a 49 FPS no M1. Negro pronto e desligado (`?dragoes&negro`): 27 a 31 de dia, 15 a 27 à noite; falta chegar a 30 |
 | 5 | Os outros três dragões, Memórias, Ecos e Remorso, Tormento, drakes | Fantasmas e Tormento no jogo desde 26/12; o resto por fazer |
 | 6 | Três paladinos e nove reis | Por fazer |
-| 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12 |
+| 7 | **Povoar a ilha** com os que já existem, por bioma, com cor própria de cada terra ([INIMIGOS-NO-MAPA.md](INIMIGOS-NO-MAPA.md)) | No jogo e na `main` desde 28/12; falta medir a pé as paradas isoladas |
 | 8 | Visual próprio das variações por bioma, além da cor | Por fazer, se Felipe achar preciso ao ver as fotos |
 
 ## 17. Masmorras ([MASMORRAS.md](MASMORRAS.md))

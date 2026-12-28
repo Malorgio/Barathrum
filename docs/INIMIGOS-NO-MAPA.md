@@ -103,3 +103,19 @@ Um por inimigo e um do total, em [`previas/inimigos/mapa/`](../previas/inimigos/
 
 ![Todos os inimigos](../previas/inimigos/mapa/calor-total.jpg)
 
+## Custo e provas
+
+Medido em 28/12/2026 em pares alternados no mesmo lugar e hora, com outras conversas usando o mesmo Mac (`ferramentas/foto/inimigos/custo.py`). Tempo do meio, por quadro:
+
+| Lugar | Bandos / corpos | Com | Sem |
+|---|---|---|---|
+| Brejo | 4 / 7 | 34,0 ms | 35,5 ms |
+| Pinheiral | 3 / 4 | 26,0 ms | 25,1 ms |
+| Mata | 4 / 7 | 26,4 ms | 26,2 ms |
+| Areia | 4 / 12 | 29,5 ms | 28,9 ms |
+
+O que cada corpo custa para carregar: quase todos param a tela menos de 0,1 s; na primeira vez, vazio 0,5 s, condenado 0,4 s, bocas de fogo 0,3 s; mercenário e afogado, 0,1 a 0,15 s.
+
+**Em aberto:** nas medidas apareceram paradas isoladas de 1 a 14 s. As de código do jogo vieram logo depois de o teste viajar de um salto para outro canto da ilha. Nas outras o código quase não trabalhou (cerca de 10 ms), e algumas vieram sem nenhum inimigo com corpo. Uma, de 1,7 s, veio 2 s depois de os assassinos ficarem prontos, então não está provado que os inimigos não contribuam. Falta medir andando a pé, com o Mac livre.
+
+A cópia de um save abriu com a versão enviada, sem erro, e o `conferir` do console não acusou nada fora.
