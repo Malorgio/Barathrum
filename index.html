@@ -66745,23 +66745,23 @@ const pontes=()=>{const pp=canalPontos();return[6,33,57.5,80.5].map(u=>{let bz=0
   /* muros de quintal: cada um sai da quina de uma casa e chega na de outra; onde se passa há portão. p = pontos, v = portões [metros desde o começo, largura],
      a e b = o que há em cada ponta: 'casa' (entra na parede), 'muro' (encosta noutro muro) ou 'pilar'. A obra está em src/v8/89zzr-nevoeiro-muros.js */
   const MUROS=[
-   {n:'padaria a cerieiro',p:[[25.2,-42.4],[30,-47.8],[36.8,-52.8]],v:[[7.5,1.9]],a:'casa',b:'casa'},
+   {n:'padaria a cerieiro',p:[[25.2,-42.4],[30,-47.8],[37,-52.9]],v:[[7.5,1.9]],a:'casa',b:'casa'},
    {n:'padaria a lãs',p:[[24.5,-35],[24.9,-32.2]],v:[],a:'casa',b:'casa'},
    {n:'lãs a boticário',p:[[24.7,-22],[25,-15.9]],v:[[3,1.7]],a:'casa',b:'casa'},
    {n:'boticário a esquina',p:[[26,-9],[25.4,-6]],v:[],a:'casa',b:'casa'},
    {n:'esquina a pergaminho',p:[[25.8,1.8],[25.5,9.5],[24.6,17.8]],v:[[8,1.8]],a:'casa',b:'casa'},
    {n:'fundo da fileira do leste',p:[[43.3,-57],[47.5,-46],[46.6,-29.5],[46,-9],[48.4,4],[45,17],[32.9,24.2]],v:[[52,2.6]],a:'casa',b:'casa'},
-   {n:'quintal da padaria',p:[[32,-33.2],[46.6,-29.5]],v:[],a:'casa',b:'muro'},
+   {n:'quintal da padaria',p:[[31.4,-34.2],[46.6,-29.5]],v:[],a:'casa',b:'muro'},
    {n:'quintal do boticário',p:[[32,-10],[46,-9]],v:[],a:'casa',b:'muro'},
-   {n:'pesos a cervejaria',p:[[-34.6,-8.9],[-31.2,-5.2]],v:[],a:'casa',b:'casa'},
+   {n:'pesos a cervejaria',p:[[-34.9,-9.4],[-31.2,-5.2]],v:[],a:'casa',b:'casa'},
    {n:'cervejaria a seleiro',p:[[-24.8,.9],[-20.8,5.4]],v:[[3,1.6]],a:'casa',b:'casa'},
    {n:'seleiro a tecelã',p:[[-15.6,11.6],[-12.6,17],[-9.2,20.9]],v:[[6,1.7]],a:'casa',b:'casa'},
    {n:'fundo da fileira do oeste',p:[[-40.4,-4.8],[-45,8],[-38,23],[-25,34],[-11.7,26.8]],v:[[36,2.4]],a:'casa',b:'casa'},
    {n:'quintal da cervejaria',p:[[-25.5,9.4],[-34,26.4]],v:[],a:'casa',b:'muro'},
    {n:'quintal dos panos, por baixo',p:[[-11.5,27],[-14,38],[-6,49],[5.4,50.9]],v:[],a:'casa',b:'casa'},
    {n:'quintal dos panos, pela ladeira',p:[[-1.3,24.2],[4,33],[4.2,45]],v:[[13,1.8]],a:'casa',b:'casa'},
-   {n:'pátio da estalagem, oeste',p:[[-14.9,-55.8],[-28,-62.2]],v:[[7.2,3.4]],a:'casa',b:'casa'},
-   {n:'pátio da estalagem, fundo',p:[[-16.7,-76.9],[-12,-81.6],[-3.6,-79.2]],v:[],a:'casa',b:'casa'},
+   {n:'pátio da estalagem, oeste',p:[[-14.4,-55.7],[-27.9,-63]],v:[[7.2,3.4]],a:'casa',b:'casa'},
+   {n:'pátio da estalagem, fundo',p:[[-17.1,-76.7],[-12,-81.6],[-3.6,-79.2]],v:[],a:'casa',b:'casa'},
    {n:'pátio do ferrador',p:[[-46.5,-38],[-53,-35.4],[-51.4,-28.6],[-43,-31.6]],v:[[14.5,2.4]],a:'casa',b:'casa'},
    {n:'estalagem a cocheira',p:[[7.8,-59.8],[20,-69.4],[34.4,-79.5]],v:[[16,3]],a:'casa',b:'casa'},
    {n:'rodeiro a muleteiros',p:[[-85,-10],[-93,-7.6],[-100.9,-5.2]],v:[[8.2,2.2]],a:'casa',b:'casa'}];
@@ -97215,7 +97215,7 @@ if(V8.nevoeiro&&V8.nevoeiro.P&&V8.nevoeiro.P.LAGO&&V8.oficinaCidade){
     for(let k=0;k<n-1;k+=14){const k1=min(n-1,k+14),M=L[(k+k1)>>1];quadro(M.x,M.z);S.NIV='corpo';const m=monte('muralha');m.a=m.a||[];
       for(const l of[1,-1]){const b0=m.p.length/3,W=FIADA.length,pt=(i,j)=>{const q=L[clamp(i,0,n-1)],f=FIADA[j],y=mix(q.lo,q.t-.02,f),al=y-q.g[l>0?0:1],ba=E*(1+.30*(1-ss(-.2,1.5,al)))+ss(0,.2,f)*ss(1,.8,f)*((noise(q.s*.42+sem+l*9,y*.7)-.5)*.13+(noise(q.s*1.3+sem,y*1.7+l)-.5)*.06);return[q.x+q.nx*ba*l,y,q.z+q.nz*ba*l,al,q.t-y];};
         for(let i=k;i<=k1;i++)for(let j=0;j<W;j++){const c=pt(i,j),a=pt(i-1,j),b=pt(i+1,j),d=pt(i,max(0,j-1)),u=pt(i,min(W-1,j+1)),A=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],B=[u[0]-d[0],u[1]-d[1],u[2]-d[2]];let x=A[1]*B[2]-A[2]*B[1],y=A[2]*B[0]-A[0]*B[2],z=A[0]*B[1]-A[1]*B[0];const r=hyp(x,y,z)||1,q=L[i],g=(x*q.nx+z*q.nz)*l<0?-1:1,t=.88+.24*noise(q.s*.09+sem,l+4);m.p.push(c[0],c[1],c[2]);m.n.push(x/r*g,y/r*g,z/r*g);m.u.push(q.s*l+sem*7.3+(l>0?0:211),c[1]);m.c.push(t,t,t);m.a.push(c[3],c[4]);}
-        for(let i=0;i<k1-k;i++)for(let j=0;j<W-1;j++){const a=b0+i*W+j,b=a+1,c=a+W,d=c+1;/* de a para b sobe; de a para c anda: a face olha para l·normal */l>0?m.i.push(a,b,c,b,d,c):m.i.push(a,c,b,b,c,d);}}}
+        for(let i=0;i<k1-k;i++)for(let j=0;j<W-1;j++){const a=b0+i*W+j,b=a+1,c=a+W,d=c+1;/* de a para b sobe; de a para c anda: a face olha para l·normal */l>0?m.i.push(a,c,b,b,c,d):m.i.push(a,b,c,b,d,c);}}}
     /* a capa: pedra comprida, inclinada para os dois lados, uma encostada na outra, sem falha */
     {const em=s=>{let i=1;while(i<n-1&&L[i].s<s)i++;const a=L[i-1],b=L[i],t=clamp((s-a.s)/(b.s-a.s||1),0,1);return{x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),nx:mix(a.nx,b.nx,t),nz:mix(a.nz,b.nz,t),t:mix(a.t,b.t,t)};},r=rnd(sem*91|0),F=L[n-1].s,D=E+.07;let s=0;while(s<F-.02){let w=.62+r()*.55;if(F-s-w<.4)w=F-s;const a=em(s),b=em(min(F,s+w-.012)),dy=(r()-.5)*.035,tn=.80+r()*.30,al=.115+r()*.03,ch=.075;quadro((a.x+b.x)/2,(a.z+b.z)/2);S.NIV='corpo';
         const P=(q,o,y)=>[q.x+q.nx*o,q.t+y+dy,q.z+q.nz*o];for(const l of[1,-1]){quad('liso',P(a,l*D,-.03),P(b,l*D,-.03),P(b,l*D,al),P(a,l*D,al),[a.nx*l,.1,a.nz*l],tn);quad('liso',P(a,l*D,al),P(b,l*D,al),P(b,0,al+ch),P(a,0,al+ch),[a.nx*l*.5,1,a.nz*l*.5],tn*1.04);quad('liso',P(a,l*D,-.03),P(b,l*D,-.03),P(b,l*E*.9,-.03),P(a,l*E*.9,-.03),[0,-1,0],tn*.5);}
