@@ -90529,7 +90529,7 @@ V8.europa.liga();
   const longe=new T3.Mesh(lg,lm);longe.frustumCulled=false;longe.userData.keep=true;longe.userData.tag='mataLonge';raiz.add(longe);
   /* ================= ONDE NASCE CADA COISA ================= */
   const T=64,QU=new Map(),SOLT=A.livres=[];/* clareiras das ruínas: {x,z,r} */
-  const semRuina=(x,z,f=0)=>{for(const q of SOLT)if(hyp(q.x-x,q.z-z)<q.r+f)return false;return true;};
+  const semRuina=(x,z,f=0)=>{if(V8.alagado&&V8.alagado.trilha(x,z)[0]<3.4+f*.4)return false;/* os caminhos do charco e da mata afogada */for(const q of SOLT)if(hyp(q.x-x,q.z-z)<q.r+f)return false;return true;};
   const ESP={};/* espécie: malhas, alcance em quadros, máximo */
   const cria=(id,al,max,...pares)=>{ESP[id]={al,max,n:0,M:pares.map(([g,m,s])=>{const o=new T3.InstancedMesh(g,m,max);o.count=0;o.frustumCulled=false;o.castShadow=!!s;o.receiveShadow=true;o.userData.keep=true;o.userData.tag=id.startsWith('ab')?'folhas':'rocha';o.instanceMatrix.setUsage(T3.DynamicDrawUsage);raiz.add(o);return o;})};};
   /* pedra, tronco e toco além de 64 m: a mesma forma com um décimo dos triângulos, e sem sombra, que ali não chega. Os vértices de cada cubinho vão para o mesmo ponto; a foto continua separada por região, para não borrar */

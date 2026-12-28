@@ -51,3 +51,26 @@ Só o que o jogo já tinha, contando a fundura (`89yh`).
 - O Rio do Degelo agora acaba na Mata Afogada. Antes, seguia cavando uns 600 m de terra alta até (-2340, 1510).
 - Mudança pequena em arquivo partilhado: `89x-ilha-chao.js` (camadas a mais na lista de texturas), `84f-costa.js` (malha fina de longe), `89zg-ilha-viva.js` (nomes), `89zs-achados.js` e `89c-flora.js` (entradas novas no fim da lista, para o save antigo valer).
 - Nada foi baixado. Folha e casca são fotos CC0 que o jogo já tinha.
+
+## Provas no jogo
+
+Em cópia isolada, com a personagem andando de verdade (27/12).
+
+- As cinco pranchas, ida e volta; os tufos; as raízes; um atalho molhado; a nave, da porta ao altar: tudo passou.
+- 1.645 sólidos (pedra, tronco, parede, abrigo) testados: nenhum se atravessa.
+- As cinco trilhas inteiras, a cada meio metro: o maior degrau é de 0,50 m, em cima de tufo e de raiz. Nas três trilhas secas é de 0,15 m, e nenhuma passa por água.
+- Os 15 achados ficam em chão a que se chega.
+
+## Quadro
+
+@@QUADRO@@
+
+## Fotos
+
+Antes e depois, no mesmo lugar e câmera: [previas/charco-e-mata-afogada](../previas/charco-e-mata-afogada/LEIA.md).
+
+## O que falta
+
+- Sons próprios (rã, gota, lama): só com licença, e perguntando a Felipe antes.
+- Febre do brejo e capim de enxofre não foram criados: a sobrevivência usa só o que o jogo já tinha.
+- Não foi medido em luta, em tela cheia, nem com o Mac livre.
