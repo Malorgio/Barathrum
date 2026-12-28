@@ -44,7 +44,7 @@
     MIX[k*4]=pasto;MIX[k*4+1]=mata;MIX[k*4+2]=neve;MIX[k*4+3]=(D.campo||0)-.35*(D.sebe||0);
     /* a cor que o anel teria aqui (mesma conta de 20-territorio.js) */
     const sh=.60+D.rid*.55,sp=(.75+.5*V8.noise(x*.09,z*.09))*(1+.45*(D.campo||0)-.35*(D.sebe||0)),vv=D.verde,mt=D.mata;
-    const c0=[mix(mix(.105*sh,.096*sp,vv),.042*sp,mt),mix(mix(.108*sh,.108*sp,vv),.056*sp,mt),mix(mix(.112*sh,.056*sp,vv),.036*sp,mt)],sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80)*D.neve;
+    const c0=[mix(mix(.105*sh,.205*sp,vv),.042*sp,mt),mix(mix(.108*sh,.190*sp,vv),.056*sp,mt),mix(mix(.112*sh,.108*sp,vv),.036*sp,mt)],sn=ss(118,196,h+(V8.noise(x*.03,z*.03)-.5)*80)*D.neve;
     COR[k*3]=mix(c0[0],.62,sn);COR[k*3+1]=mix(c0[1],.66,sn);COR[k*3+2]=mix(c0[2],.72,sn);
     BORDA[k]=ss(0,70,Math.min(t-T0,T1-t,LM-Math.abs(l)));}}
   const idx=[];for(let i=0;i<NT;i++)for(let j=0;j<NL;j++){const a=i*(NL+1)+j;idx.push(a,a+NL+1,a+NL+2,a,a+NL+2,a+1);}
@@ -75,7 +75,7 @@
         vec3 pg=vec3(vWp.x*.86+vWp.z*.51,vWp.y*.62+vWp.x*.21,vWp.z*.86-vWp.x*.51);vec3 roc=mix(tri(tRoc,pg/61.0,bw),tri(tRoc,vWp/23.0,bw),0.34)*vec3(0.92,0.90,0.86);/* uma escala só, a 16 m, lia como parede de tijolo (27/12) */
         float est=vWp.y/7.3+texture2D(tCap,vWp.xz/140.0).r*2.2+texture2D(tCap,vWp.zx/37.0).g*0.6;
         roc*=0.90+0.14*smoothstep(0.2,0.8,fract(est))*(0.5+texture2D(tCap,vWp.xz/60.0).b);  /* estrato inclinado e quebrado, nunca régua */
-        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);cap=mix(cap,vec3(dot(cap,vec3(.36,.50,.14))),.55)*vec3(5.4,5.0,4.9);/* o chão de perto é palha clara; o de longe era quase três vezes mais escuro e a emenda aparecia (medido na foto, 27/12) */
+        vec3 cap=texture2D(tCap,vWp.xz/42.0).rgb*mix(${V8.PALETA.g('valeCapimA')},${V8.PALETA.g('valeCapimB')},clamp(vMix.w,0.0,1.0))*(0.92+0.30*vMix.w);cap=mix(cap,vec3(dot(cap,vec3(.36,.50,.14))),.55)*vec3(3.9,3.65,3.6);/* o chão de perto é palha clara; o de longe era quase três vezes mais escuro e a emenda aparecia (medido na foto, 27/12) */
         vec3 mat=tri(tMat,vWp/11.0,bw)*${V8.PALETA.g('valeMata')};
         vec3 nev=vec3(0.80,0.84,0.90)*(0.90+0.10*dot(roc,vec3(0.6)));
         vec3 c=roc;c=mix(c,cap,clamp(vMix.x,0.0,1.0));c=mix(c,mat,clamp(vMix.y,0.0,1.0));c=mix(c,nev,clamp(vMix.z,0.0,1.0));
@@ -92,10 +92,10 @@
   const chao=new THREE.Mesh(geo,chaoM);chao.frustumCulled=true;/* fora do quadro, não desenha */chao.userData.keep=true;chao.userData.tag='vale';chao.receiveShadow=false;
   const G=new THREE.Group();G.add(chao);
   /* ---- coníferas: cones em três andares, a mata que sobe e espaça ---- */
-  {const g=new V8Geo(),S=7,AND=[[0,2.7,1.0,8.4,.62],[1,2.05,5.2,12.6,.78],[2,1.35,9.4,16.6,.95]];
-   for(const[k,r,y0,y1,cl]of AND){const ap=g.v(0,y1,0,0,1,0,0,0,[.045*cl,.062*cl,.040*cl]);const b0=g.count;
-     for(let s=0;s<=S;s++){const a=s/S*6.2832;g.v(Math.cos(a)*r,y0,Math.sin(a)*r,Math.cos(a),.45,Math.sin(a),0,0,[.030*cl,.044*cl,.030*cl]);}
-     for(let s=0;s<S;s++)g.i.push(ap,b0+s+1,b0+s);}
+  {const g=new V8Geo(),S=5,AND=6;/* 28/12: três cones lisos liam como papel dobrado. Seis andares de galho caído, com ponta e recorte, cada um torto do seu jeito */
+   for(let k=0;k<AND;k++){const q=k/(AND-1),r=mix(2.75,.72,Math.pow(q,.85)),y0=mix(1.3,13.6,q),y1=y0+mix(4.6,3.2,q),cl=mix(.62,1,q),dx=Math.sin(k*2.4)*.16,dz=Math.cos(k*3.1)*.16,ap=g.v(dx*.4,y1,dz*.4,0,1,0,0,0,[.030*cl,.041*cl,.027*cl]),b0=g.count;
+     for(let s=0;s<S*2;s++){const po=s%2===0,a=s/(S*2)*6.2832+k*1.13,e=r*(po?1+.16*Math.sin(s*3.7+k*5.1):.50),c=po?1.22:.55;g.v(dx+Math.cos(a)*e,y0+(po?-.55:.75),dz+Math.sin(a)*e,Math.cos(a)*.8,.6,Math.sin(a)*.8,0,0,[.034*cl*c,.047*cl*c,.031*cl*c]);}
+     for(let s=0;s<S*2;s++)g.i.push(ap,b0+(s+1)%(S*2),b0+s);}
    const geoA=g.build(true),pos=[],R=V8.rnd(808);
    for(let i=0;i<=NT;i++)for(let j=0;j<=NL;j++){const k=i*(NL+1)+j,w=MIX[k*4+1];if(w<.3||R()>w*.42)continue;
      const x=P[k*3]+(R()-.5)*2.2,z=P[k*3+2]+(R()-.5)*2.2;pos.push([x,H[k]-.6,z,.75+R()*.75,R()*6.28,.8+R()*.4]);}
