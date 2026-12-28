@@ -3605,7 +3605,7 @@ function updateSurvival(dt){
   else if(weather.cur.rainAmt>0.1&&!terr.shelter)player.wet=Math.min(100,player.wet+dt*7*weather.cur.rainAmt);
   else player.wet=Math.max(0,player.wet-dt*(nearFire?7:1.1));
   // luz / tocha
-  const torchWeapon=player.weapon==='tochaArma';
+  const torchWeapon=player.weapon==='tochaArma'&&!(window.__v8&&window.__v8.arma&&window.__v8.arma.st==='guardada');
   if((player.torchOn||torchWeapon)&&player.torch>0){
     const exposed=!terr.shelter&&player.zone==='vila';
     player.torch-=dt*(1+(exposed?weather.cur.wind*0.55+weather.cur.rainAmt*1.5:0));

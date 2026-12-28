@@ -2,7 +2,7 @@
 grupos: olho (1a pessoa, sem tocha) · olhot (com tocha) · fora (3a pessoa com tocha) · mov (andar, correr, parar, virar, golpe em sequência)"""
 import json, sys
 saida, grupos = sys.argv[1], sys.argv[2].split(',')
-ARMAS = ['bordao', 'espada', 'espadaLonga', 'machado', 'lanca', 'adaga', 'dragaoGarra', 'arco', 'besta', 'tochaArma', 'funda', 'escudo']
+ARMAS = ['bordao', 'espada', 'espadaLonga', 'machado', 'lanca', 'adaga', 'dragaoGarra', 'arco', 'besta', 'tochaArma', 'maos', 'escudo']
 INI = r"""window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}if(!started)beginGame(false);
 window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;for(const t of['mousemove','pointermove'])addEventListener(t,e=>e.stopImmediatePropagation(),true);
 const pq=document.getElementById('pas');for(let i=0;i<240&&(i<4||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w2(250);}
@@ -13,7 +13,7 @@ window.limpa=()=>{k.style.display='none';G2.fillStyle='#111';G2.fillRect(0,0,192
 /* C colunas, L linhas; corte: fração da largura da tela que entra na célula */
 window.tira=(rot,C,Li)=>new Promise(ok=>{requestAnimationFrame(()=>{const S=renderer.domElement,w=1920/C,h=1200/Li,i=__i++,ar=w/h,sw=Math.min(S.width,S.height*ar),sh=sw/ar;G2.drawImage(S,(S.width-sw)/2,(S.height-sh)/2,sw,sh,(i%C)*w,Math.floor(i/C)*h,w,h);G2.fillStyle='#fff';G2.font='15px sans-serif';G2.fillText(rot,(i%C)*w+6,Math.floor(i/C)*h+18);ok();});});
 window.__an=null;const o=V8.tickCam;V8.tickCam=function(dt){o(dt);if(window.__an===null)return;const a=player.yaw+__an,D=window.__d||4.6,c=camera,y=P.g.position.y;c.position.set(player.pos.x+Math.sin(a)*D,y+1.45,player.pos.z+Math.cos(a)*D);c.fov=window.__f||30;c.near=.1;c.updateProjectionMatrix();c.lookAt(player.pos.x,y+1.02,player.pos.z);c.updateMatrixWorld();P.g.visible=true;P.head.scale.setScalar(1);};
-window.arma=async id=>{V8.escudos.poe(id==='escudo'?'redondo':'nenhum');const a=id==='escudo'?'espada':id;ownedWeapons.add(a);durability[a]=weaponMaxDur(a);equipWeapon(a);await w2(950);};
+window.arma=async id=>{id==='escudo'?V8.escudos.poe('redondo'):V8.escudos.guarda();if(id==='maos'){if(V8.arma.st==='mao')V8.arma.troca();await w2(1500);return;}if(V8.arma.st!=='mao')V8.arma.troca();const a=id==='escudo'?'espada':id;ownedWeapons.add(a);durability[a]=weaponMaxDur(a);equipWeapon(a);await w2(700);for(let i=0;i<30&&V8.arma.fora;i++)await w2(100);await w2(300);};
 window.tocha=on=>{player.torch=3000;player.torchOn=on;};window.solta=()=>{for(const k in keys)keys[k]=false;player.vel.set(0,0,0);};window.X0=player.pos.x;window.Z0=player.pos.z;window.casa=()=>{player.pos.x=X0;player.pos.z=Z0;};
 return [started,+X0.toFixed(0),+Z0.toFixed(0),P.g.scale.x]"""
 P = [{'js': INI.replace('HORA', '15'), 't': 1500}]

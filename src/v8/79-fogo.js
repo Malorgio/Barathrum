@@ -40,9 +40,9 @@
     const eu=new THREE.Euler(),lz=new THREE.Vector3();scene.add(handTorch);handTorch.userData.keep=true;{const c=makeTorchMesh(1);for(const m of[c.children[1],c.children[0]]){m.scale.set(.5,m===c.children[0]?1.15:.9,.5);handTorch.add(m);m.userData.keep=true;}}handFlame.layers.mask=0;    for(const tm of[handTorch,beltTorch])for(const k of['outer','inner'])tm.userData[k].layers.mask=0;
     const ts=V8.tickShadow;
     /* chama e luz saem do mesmo ponto, na ponta do cabo; V8.tochaMao diz em que mão ela vai (0 esquerda, 1 direita) */
-    V8.poeTocha=()=>{const tm=handTorch.visible?handTorch:beltTorch.visible?beltTorch:null;o.visible=!!tm&&P.g.visible;if(!o.visible){if(tm===handTorch)handTorch.position.y=-900;return;}
+    V8.poeTocha=()=>{const cb=P.sword.userData.fogo&&P.sword.visible&&player.torch>0&&!(V8.arma&&V8.arma.st==='guardada')&&P.sword;const tm=handTorch.visible?handTorch:beltTorch.visible?beltTorch:cb||null;o.visible=!!tm&&P.g.visible;if(!o.visible){if(tm===handTorch)handTorch.position.y=-900;return;}
       P.g.updateMatrixWorld();if(tm===handTorch){const D=V8.tochaMao?1:0,q=V8.tochaInc||[.22,.14];v.set(0,-.088,.016);(D?P.J.wristR:P.J.wristL).localToWorld(v);handTorch.position.copy(v);eu.set(q[0],P.g.rotation.y,(D?1:-1)*(V8.espelho?1:-1)*q[1],'YXZ');handTorch.quaternion.setFromEuler(eu);handTorch.updateMatrixWorld(true);}
-      v.set(0,.66,0);tm.localToWorld(v);lz.copy(v);lz.y+=.12;lz.x+=Math.sin(P.g.rotation.y)*.10;lz.z+=Math.cos(P.g.rotation.y)*.10;playerLight.position.copy(P.g.worldToLocal(lz));A4.setXYZW(0,v.x,v.y,v.z,tm===handTorch?.50:.34);A4.needsUpdate=true;};
+      v.set(0,cb&&tm===cb?cb.userData.fogo:.66,0);if(tm===cb)cb.updateWorldMatrix(true,false);tm.localToWorld(v);lz.copy(v);lz.y+=.12;lz.x+=Math.sin(P.g.rotation.y)*.10;lz.z+=Math.cos(P.g.rotation.y)*.10;playerLight.position.copy(P.g.worldToLocal(lz));A4.setXYZW(0,v.x,v.y,v.z,tm===beltTorch?.34:V8.fp>.5?.40:.50);A4.needsUpdate=true;};
     V8.tickShadow=function(){ts();V8.poeTocha();};}
   V8.tickWorld=(_t=>function(dt){_t(dt);V8.chamas.visible=player.zone==='vila';})(V8.tickWorld);
   /* ---- a mata que cobre a cabeceira do vale, onde era a bacia ---- */

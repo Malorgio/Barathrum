@@ -19,8 +19,8 @@ if(V8.ilha&&V8.sul){
     'Derradeira a Salmoura, pelo brejo':{f:'prancha',lado:2.7,larg:1.6,a:.35,b:.85,m:.52,alc:600,cor:[1.35,1.36,1.22],sat:.6},
     'Aurelia a Ukhumar':{f:'cantaria',lado:3.0,larg:2.8,a:.95,b:.95,m:.40,alc:1400,cor:[.90,.80,.67],sat:.55,fio:1},
     'Salmoura a Ukhumar':{f:'laje',lado:2.4,larg:1.8,a:.25,b:.78,m:.14,alc:900,cor:[2.1,1.85,1.5],sat:.5},
-    /* a que sobe da lagoa: falhada perto da água, inteira quando a vila aparece. Entra na vila (segue) e acaba na Ladeira dos Escribas */
-    'Lagoa a Nevoeiro':{f:'laje',lado:2.7,larg:1.5,a:.40,b:.98,m:.62,alc:230,cor:[1.42,1.50,1.44],sat:.22,segue:1,alto:.052},
+    /* a que sobe da lagoa: mais gasta perto da água, inteira quando a vila aparece. Entra na vila (segue) e acaba na Ladeira dos Escribas */
+    'Lagoa a Nevoeiro':{f:'laje',lado:2.7,larg:1.5,a:.62,b:.98,m:.86,alc:230,cor:[1.42,1.50,1.44],sat:.22,segue:1,alto:.052},
     'Aurelia a Hrafnvik':{f:'laje',lado:3.3,larg:2.1,a:.92,b:.42,m:.28,alc:1000,cor:[1.65,1.75,1.85],sat:.12}};
   /* ---- os eixos, a cada metro e meio ---- */
   const PASSO=1.5,EIXOS=[];

@@ -29,7 +29,7 @@
   detT.minFilter=THREE.LinearMipmapLinearFilter;detT.generateMipmaps=true;detT.anisotropy=4;detT.needsUpdate=true;
   const bU={det:{value:detT},uTime:V8.uTime,uWet:{value:0}};V8.bodyU=bU;
   /* chama na mão fica a um palmo do braço: a queda da luz não pode ir ao infinito perto da fonte, senão a manga vira uma mancha laranja. De longe a conta é a mesma */
-  V8.luzMansa=THREE.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 2.6 )');if(V8.luzMansa===THREE.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
+  V8.luzMansa=THREE.ShaderChunk.lights_pars_begin.replace('1.0 / max( pow( lightDistance, decayExponent ), 0.01 )','1.0 / ( pow( lightDistance, decayExponent ) + 15.0 * exp( -1.1 * lightDistance ) )');if(V8.luzMansa===THREE.ShaderChunk.lights_pars_begin)console.warn('luz da mão sem freio');
   V8.bodyMat=function(){const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:1,metalness:1,side:THREE.DoubleSide,envMapIntensity:1});m.userData.v8a=true;
     const uH=V8.H.uni();m.userData.ex=uH;m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,bU,uH);
       sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aS;attribute vec2 aFt;varying vec4 vS;varying vec2 vDu,vFt;varying vec3 vBp;uniform float uTime,uAnd;\n'+V8.H.GLSL)
@@ -229,7 +229,7 @@
     const plate=(c,s,o={})=>coat(o.y0??yW+0.02,yS+0.035,o.inf??0.034,c,s,{seg:28,fold:0,flare:0,n:11,f:(a,q,R)=>{const f=Math.cos(a);return 1+(f>0.5?(f-0.5)*(o.ridge??0.14)*ss(0,0.4,q)*ss(1.02,0.7,q):0)+(q<0.06?0.06:0);},c:(a,q,R)=>mul(c,(q<0.07||q>0.95?0.55:1)*(0.86+0.14*Math.cos(a*2)))});
     const pauld=(c,s,k=1,n=4)=>{for(const sx of[-1,1])for(let i=0;i<n;i++){const t=i/Math.max(1,n-1),rr=(0.128-0.004*i)*k*mix(1,G,0.6);
       b.ball([sx*(ax+0.006),yS-0.012-t*0.085*k,-0.004],[rr,rr*0.98,rr*1.10],{dir:[sx*0.62,0.80,0],p0:i?0.95:0,p1:i?1.42:1.18,sa:SG(16),sb:i?2:5,c,s,cf:(q)=>mul(c,(i?q>0.6:q>0.85)?0.52:0.95),wf:(x,y,z)=>{const q=0.35+0.65*t;return[[B.torso,1-q],[sx<0?B.armL:B.armR,q]];}});}};
-    const vamb=(c,s,inf=0.016)=>{for(const sx of[-1,1]){sleeve(sx,yE-0.05,yWr+0.035,inf,c,s,{n:6,flare:0.012,lip:1,f:(a)=>[1+0.05*Math.max(0,Math.cos(a))]});
+    const vamb=(c,s,inf=0.016)=>{for(const sx of[-1,1]){sleeve(sx,yE-0.05,yWr+0.035,inf,c,s,{n:6,flare:0.005,lip:1,f:(a)=>[1+0.05*Math.max(0,Math.cos(a))]});
       b.ball([sx*ax,yE,-0.004],[0.082,0.082,0.086],{dir:[0,0.1,-1],p1:1.5,sa:SG(12),sb:4,s,cf:q=>mul(c,q>0.8?0.5:1),w:[[sx<0?B.armL:B.armR,0.5],[sx<0?B.elbowL:B.elbowR,0.5]]});
       b.ball([sx*(ax+0.045),yE,0.0],[0.030,0.060,0.062],{dir:[sx,0,0],p1:1.5,sa:SG(10),sb:2,c:mul(c,0.8),s,w:[[sx<0?B.armL:B.armR,0.5],[sx<0?B.elbowL:B.elbowR,0.5]]});}};
     const rere=(c,s)=>{for(const sx of[-1,1])sleeve(sx,yS-0.07,yE+0.07,0.018,c,s,{n:5,lip:1,wr:0});};

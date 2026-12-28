@@ -50,7 +50,7 @@ u = le(D + 'leve/ruido.js'); u = u[u.index('const fr='):]; u = t(u, 'textura=THR
 g = le(D + 'trecho/mata.js'); av = g[g.index('const pose='):g.index('/* pin = [x,y,z,altura]')]; av = t(av, 'V(', 'V3(', av.count('V('))
 lg = re.search(r'for\(const\[x,z,h\]of(\[\[33,40,9\].*?\]\])\)', c)[1]
 av += """/* árvores da vila, do pomar e do claustro, nos lugares da prévia */
-const arvores=()=>{sem=5;const lg=[],dv=(x,z)=>min(PL.dLinha(PL.ESTRADA,x,z)[0],PL.dLinha(PL.FERRO,x,z)[0],PL.dLinha(PL.LADEIRA,x,z)[0]);for(const[x,z,h]of""" + lg + """)if(!N.casa(x,z,.35)&&dv(x,z)>3.5&&N.lado(x,z)<1)lg.push([x,N.alt(x,z)-.1,z,h,.25+.6*R()]);
+const arvores=()=>{sem=5;const lg=[],dv=(x,z)=>min(PL.dLinha(PL.ESTRADA,x,z)[0],PL.dLinha(PL.FERRO,x,z)[0],PL.dLinha(PL.LADEIRA,x,z)[0],PL.dLinha(PL.LAGO,x,z)[0]);for(const[x,z,h]of""" + lg + """)if(!N.casa(x,z,.35)&&dv(x,z)>3.5&&N.lado(x,z)<1)lg.push([x,N.alt(x,z)-.1,z,h,.25+.6*R()]);
   for(let i=0;i<4;i++)for(let k=0;k<4;k++){const x=138+k*5+i*.5,z=185+i*6;if(PL.dPoli([[136,182],[156,182],[147,205],[134,211]],x,z)<-1.5)lg.push([x,N.alt(x,z)-.05,z,r_(4.2,5.2),R()*.5]);}{const p=PL.doM(-11.5,18.4);lg.push([p[0],PL.M.y-.2,p[1],7,0]);}
   N.arv=lg.map(q=>[q[0],q[2],q[3]*.034+.1]);const nor=s=>{s.fragmentShader=s.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;');};
   const ft=new THREE.MeshStandardMaterial({map:folhaTex(),alphaTest:.4,side:THREE.DoubleSide,roughness:.85,vertexColors:true}),tr=new THREE.MeshStandardMaterial({color:0x4a3d30,roughness:.95});ft.onBeforeCompile=nor;ft.customProgramCacheKey=()=>'nev-folha';ft.userData.v8a=tr.userData.v8a=true;const C=new THREE.Color();
