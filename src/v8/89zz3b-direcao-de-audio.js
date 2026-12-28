@@ -37,9 +37,9 @@ direcao:{
   const C=V8.corpoSom={esf:0,fase:0,periodo:3.8,camada:'',boca:0,frio:0,n:{resp:0,voz:0}};
   const nota=(n,ok)=>{W.log.push([+(audioCtx?audioCtx.currentTime:0).toFixed(2),n,ok?1:0,+C.esf.toFixed(2)]);if(W.log.length>120)W.log.shift();if(!ok)W.falta[n]=(W.falta[n]||0)+1;};
   /* uma boca só: voz de peso maior corta a menor em quatro centésimos; a de peso menor espera calada */
-  let fonte=null,peso=0;
-  const diz=(n,v,p,rate=1)=>{const t=audioCtx.currentTime;if(t<C.boca&&p<=peso)return false;const ok=tem(n);nota(n,ok);if(!ok)return false;if(fonte&&t<C.boca)try{fonte.g.gain.cancelScheduledValues(t);fonte.g.gain.setTargetAtTime(0,t,.012);fonte.s.stop(t+.07);}catch(e){}
-    if(!V8.som(n,player.pos.x,player.pos.z,{v:clamp(v,.03,1),rate,ref:9,prio:p>3?1.9:1,bus:'corpo'}))return false;fonte=V8.ultimaFonte;peso=p;C.boca=t+fonte.dur;if(p>1)C.n.voz++;return true;};
+  let fonte=null,peso=0,ditas=-9;const EMPRESTA={vozEsquiva:'vozLeve',vozPulo:'vozLeve',vozPouso:'vozLeve'};/* o mesmo sopro de esforço serve, enquanto não há um próprio */
+  const diz=(n,v,p,rate=1)=>{const t=audioCtx.currentTime;if(t<C.boca&&p<=peso)return false;if(!tem(n)&&EMPRESTA[n])n=EMPRESTA[n];if(n.startsWith('voz')){/* o grito aberto desce um tom e meio: esforço contido, de adulto */rate*=.91;if(p<4&&t-ditas<1.6)return false;}const ok=tem(n);nota(n,ok);if(!ok)return false;if(fonte&&t<C.boca)try{fonte.g.gain.cancelScheduledValues(t);fonte.g.gain.setTargetAtTime(0,t,.012);fonte.s.stop(t+.07);}catch(e){}
+    if(!V8.som(n,player.pos.x,player.pos.z,{v:clamp(v,.03,1),rate,ref:9,prio:p>3?1.9:1,bus:'corpo'}))return false;fonte=V8.ultimaFonte;peso=p;C.boca=t+fonte.dur;if(p>1){C.n.voz++;ditas=t;}return true;};
   C.diz=diz;
   /* o jogo antigo punha um fôlego só, igual e alto, no protagonista sufocado: agora é a boca dele que respira, e baixo enquanto não há gravação própria */
   {const _s=V8.som;V8.som=function(n,x,z,o){if(n==='folego'&&Math.hypot(x-player.pos.x,z-player.pos.z)<.3&&(!o||!(o.rate>2))){if(tem('respExausta')){C.esf=Math.max(C.esf,.8);return true;}return _s.call(this,n,x,z,{...o,v:(o&&o.v||.5)*.35,bus:'corpo'});}return _s.apply(this,arguments);};}
@@ -51,7 +51,7 @@ direcao:{
     braco=Math.max(0,braco-dt*.05);C.esf+=(pede-C.esf)*Math.min(1,dt*(pede>C.esf?.55:.13));const e=C.esf;C.periodo=mix(4.2,1.05,Math.pow(e,.75));
     /* gestos */
     if(vivo){const f=.35+.45*e;
-      if(p.atkT>ant.atk+.05){braco=Math.min(.35,braco+(p.atkHeavy?.09:.04));if(cabe(p.atkHeavy?.85:.3+.35*e))diz(p.atkHeavy?'vozPesado':'vozLeve',(p.atkHeavy?.55:.32)+.25*e,2);}
+      if(p.atkT>ant.atk+.05){braco=Math.min(.35,braco+(p.atkHeavy?.09:.04));if(cabe(p.atkHeavy?.6:.16+.3*e))diz(p.atkHeavy?'vozPesado':'vozLeve',(p.atkHeavy?.55:.32)+.25*e,2);}
       if(ant.hp!==null&&ant.hp-p.hp>.8&&p.hurtT>ant.hurt){const d=(ant.hp-p.hp)/(p.maxHp||100);diz(d>.18?'vozDorForte':'vozDor',clamp(.4+d*2.2,.4,1),4);calmo=0;}
       if(p.rollT>0&&ant.roll<=0&&cabe(.45+.3*carga))diz('vozEsquiva',f*.8,2);
       if(V8.pulo>.02&&ant.pulo<=.02&&!sub&&cabe(.6))diz('vozPulo',f*.8,2);

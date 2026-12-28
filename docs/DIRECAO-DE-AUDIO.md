@@ -20,6 +20,7 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 | Som com direção, parede no meio, volume igualado, trechos longos cruzados (`V8.fio`) | `src/v8/60-som.js` |
 | Volume medido de cada gravação (gerado) | `src/v8/59-som-medidas.js` |
 | Passos e chuva, fogo, grilo e água | `src/v8/89zz3-som-vivo.js` |
+| Música rara: cinco cenas tocadas nota por nota, só em calma | `src/v8/89zz3c-musica-rara.js` |
 | Vento por terreno, silêncio, respiração e voz do corpo | `src/v8/89zz3b-direcao-de-audio.js` |
 
 - **Gravação nova:** pôr em `assets/sons/` com o nome da família e um número (`vozDor1`, `vozDor2`), medir com `ferramentas/som/mede.js`, gerar a tabela com `ferramentas/som/ganhos.py`, creditar em `CREDITOS.md` e montar. O motor acha pelo nome.
@@ -44,7 +45,7 @@ Lista de 28/12. **Nada foi baixado nem ouvido.** Licença e duração vêm da de
 
 | Para | Gravação | Autor | Licença | Tamanho |
 |---|---|---|---|---|
-| Esforço, dor, pulo | [15 vocal male strain/hurt/pain/jump](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup | CC0, vista na página | 1,4 MB |
+| Esforço, dor, pulo (**baixado por Felipe, no jogo desde 28/12**) | [15 vocal male strain/hurt/pain/jump](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup | CC0, vista na página | 1,4 MB |
 | Dor | [256603](https://freesound.org/people/Kodack/sounds/256603/) | Kodack | CC0 | na página |
 | Golpe leve e pesado | [511023](https://freesound.org/people/ale-batec/sounds/511023/) | ale-batec | CC0 | na página |
 | Golpe | [474651](https://freesound.org/people/Nox_Sound/sounds/474651/) | Nox_Sound | CC0 | na página |
@@ -65,7 +66,7 @@ Lista de 28/12. **Nada foi baixado nem ouvido.** Licença e duração vêm da de
 
 **Sem gravação boa encontrada:** tremor de frio e suspiro de descanso, com licença livre. A saída mais fiel é uma pessoa gravar no celular.
 
-### Leva 2: instrumentos (GitHub, sem conta)
+### Leva 2: instrumentos (GitHub, sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
 [VCSL](https://github.com/sgossner/VCSL), CC0, notas soltas gravadas de instrumentos de verdade; 77 MB em WAV, poucos MB depois do corte.
 
@@ -91,3 +92,13 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 - **Custo:** som por quadro, 0,36 ms no novo e 0,40 no antigo; procurar parede, 0,15 ms por som. Um par de medidas, com o Mac em uso.
 - **Memória:** as gravações abertas ocupam 211 MB. É demais para a meta de 60 MB do mapa sonoro; abrir só as do lugar é o próximo passo do motor.
 - **Respiração:** fôlego cheio, muda; na metade, camada gasta, um fôlego a cada 2,4 s; vazio, exaustão, a cada 1,3 s.
+
+## Música rara e primeira voz (28/12)
+
+- **Cenas:** `antigo` (Círculo Ancestral, castelo, catedral, Vale do Rei Afogado), `luto` (cemitério, bosque morto, Mata Afogada, Derradeira), `fiorde` (Hrafnvik e terra do gelo), `deserto` (terra seca e Ukhumar) e `pressagio` (mata, brejo e Vila do Nevoeiro, só no escuro ou na névoa). Fora daí não há música.
+- **Quando:** primeira vez depois de dois a quatro minutos de calma; depois, de sete a catorze minutos. O perigo apaga em um segundo e meio.
+- **Instrumentos:** 28 notas em `assets/instrumentos/`, num pacote à parte que só abre na hora de tocar (cerca de 60 ms). Cortadas por `ferramentas/som/instrumentos.py`. O saltério de arco, tocado mais lento e grave, faz o papel da tagelharpa.
+- **Voz:** doze gravações (`vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozQueda`), cortadas por `ferramentas/som/voz.py`, divididas por medida e não de ouvido. Três ficaram de fora por serem agudas ou longas. Esquiva, pulo e pouso pegam emprestado o esforço leve.
+- **Medido em Hrafnvik:** ambiente -24,8 dB, música -31,8 dB. Som por quadro em Aurelia: 0,09 ms, com o Mac mais livre que na medida anterior.
+- **Trechos em [`previas/som`](../previas/som):** `aurelia-golpes-e-dor`, `hrafnvik-musica-no-jogo` e quatro cenas soltas (`musica-*`), estas até 10 dB acima do jogo para dar para ouvir.
+- **Console:** `musica <cena>` toca na hora; `musica` diz o que cabe ali.

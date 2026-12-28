@@ -1275,5 +1275,19 @@
   "url": "https://freesound.org/people/Nox_Sound/sounds/556002/",
   "lic": "publicdomain/zero",
   "dur": "53.9771"
+ },
+ "voz": {
+  "titulo": "15 vocal male strain/hurt/pain/jump sounds",
+  "autor": "qubodup (Iwan Gabovitch)",
+  "url": "https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds",
+  "lic": "publicdomain/zero",
+  "usa": "vozLeve, vozPesado, vozDor, vozDorForte, vozQueda"
+ },
+ "instrumentos": {
+  "titulo": "Versilian Community Sample Library: Didgeridoo, Frame Drum, Bowed Psaltery, Tenor Recorder, Shakers",
+  "autor": "Versilian Studios e colaboradores",
+  "url": "https://github.com/sgossner/VCSL",
+  "lic": "publicdomain/zero",
+  "usa": "assets/instrumentos"
  }
 }
