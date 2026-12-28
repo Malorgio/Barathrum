@@ -45,14 +45,31 @@ As 17 do Freesound pedidas antes deixaram de ser precisas: as sessenta do FSD50K
 | Para | Situação |
 |---|---|
 | Tremor de frio | duas gravações de mãos esfregando, com voz trêmula por baixo; falta queixo batendo. Melhor saída: gravar no celular |
-| Nevasca forte e mata que range | sem gravação própria. Candidatas no Freesound, com conta: [473815](https://freesound.org/people/guyburns/sounds/473815/) e [110919](https://freesound.org/people/felix.blume/sounds/110919/), CC0 |
-| Material de cada arma e da armadura gasta | por procurar no FSD50K |
-| Corpo e fôlego das criaturas | por procurar no FSD50K |
-| Interface em madeira, pedra e papel | por procurar no FSD50K |
+| Nevasca forte e mata que range | nevasca na leva 4, à espera do sim; mata que range sem gravação boa |
+| Material de cada arma e da armadura gasta | na leva 4, à espera do sim |
+| Corpo e fôlego das criaturas | na leva 4, à espera do sim |
+| Interface em madeira, pedra e papel | na leva 4, à espera do sim |
 
 ### Leva 1: FSD50K (sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
 [FSD50K](https://zenodo.org/records/4060432) é um acervo de pesquisa com 51 mil gravações do Freesound, cada uma com autor e licença; [aqui](https://huggingface.co/datasets/Fhrozen/FSD50k) sai arquivo por arquivo. Só CC0 foi usada: 60 baixadas, 37 MB, e 117 cortes feitos por `ferramentas/som/fsd.py`. Quem é quem está em [CREDITOS.md](CREDITOS.md).
+
+### Leva 4: armas, criaturas, menus e vento (FSD50K, sem conta). **À espera do sim de Felipe**
+
+65 gravações, 22,5 MB, todas CC0 na lista do acervo. Escolhidas pelo texto; ninguém ouviu.
+
+| Para | Gravações |
+|---|---|
+| Corpo que cai | [346692](https://freesound.org/s/346692/) (Adam_N), [346693](https://freesound.org/s/346693/) (Adam_N), [346694](https://freesound.org/s/346694/) (Adam_N), [346695](https://freesound.org/s/346695/) (Adam_N), [187136](https://freesound.org/s/187136/) (000600) |
+| Carne e osso | [35213](https://freesound.org/s/35213/) (Abyssmal), [234235](https://freesound.org/s/234235/) (ProductionNow), [257926](https://freesound.org/s/257926/) (Kane53126), [144159](https://freesound.org/s/144159/) (cinevid) |
+| Arma em madeira | [349263](https://freesound.org/s/349263/) (Adam_N), [349265](https://freesound.org/s/349265/) (Adam_N), [349267](https://freesound.org/s/349267/) (Adam_N), [144945](https://freesound.org/s/144945/) (Adam_N), [164587](https://freesound.org/s/164587/) (Adam_N), [378292](https://freesound.org/s/378292/) (13GPanska_Langerova_Lucie), [320733](https://freesound.org/s/320733/) (PapercutterJohn) |
+| Arma em pedra | [389692](https://freesound.org/s/389692/) (meggiepie), [390858](https://freesound.org/s/390858/) (nickyg11p), [369981](https://freesound.org/s/369981/) (northern87) |
+| Metal pesado e lâmina | [96134](https://freesound.org/s/96134/) (BMacZero), [96137](https://freesound.org/s/96137/) (BMacZero), [96138](https://freesound.org/s/96138/) (BMacZero), [245204](https://freesound.org/s/245204/) (Mafon2), [394338](https://freesound.org/s/394338/) (Denys), [326782](https://freesound.org/s/326782/) (JohnBuhr), [326795](https://freesound.org/s/326795/) (JohnBuhr), [326800](https://freesound.org/s/326800/) (JohnBuhr), [326838](https://freesound.org/s/326838/) (JohnBuhr), [326848](https://freesound.org/s/326848/) (JohnBuhr) |
+| Golpe no ar | [352719](https://freesound.org/s/352719/) (Dalesome), [181263](https://freesound.org/s/181263/) (CapsLok), [427823](https://freesound.org/s/427823/) (Kinoton), [421094](https://freesound.org/s/421094/) (Deathscyp) |
+| Fôlego de criatura | [233111](https://freesound.org/s/233111/) (JarredGibb), [233114](https://freesound.org/s/233114/) (JarredGibb), [233115](https://freesound.org/s/233115/) (JarredGibb), [233116](https://freesound.org/s/233116/) (JarredGibb), [233117](https://freesound.org/s/233117/) (JarredGibb), [233118](https://freesound.org/s/233118/) (JarredGibb), [233119](https://freesound.org/s/233119/) (JarredGibb), [233137](https://freesound.org/s/233137/) (JarredGibb) |
+| Gemido e bufo | [233141](https://freesound.org/s/233141/) (JarredGibb), [233146](https://freesound.org/s/233146/) (JarredGibb), [233147](https://freesound.org/s/233147/) (JarredGibb), [233148](https://freesound.org/s/233148/) (JarredGibb), [233156](https://freesound.org/s/233156/) (JarredGibb), [233157](https://freesound.org/s/233157/) (JarredGibb), [233158](https://freesound.org/s/233158/) (JarredGibb) |
+| Menus | [112579](https://freesound.org/s/112579/) (Dredile), [398897](https://freesound.org/s/398897/) (Anthousai), [398898](https://freesound.org/s/398898/) (Anthousai), [378402](https://freesound.org/s/378402/) (13FPanska_Stranska_Michaela), [165110](https://freesound.org/s/165110/) (Alvinwhatup2), [349274](https://freesound.org/s/349274/) (Adam_N), [349275](https://freesound.org/s/349275/) (Adam_N), [349276](https://freesound.org/s/349276/) (Adam_N), [349279](https://freesound.org/s/349279/) (Adam_N) |
+| Nevasca e vento | [393003](https://freesound.org/s/393003/) (josecruz98), [135780](https://freesound.org/s/135780/) (echobones), [29530](https://freesound.org/s/29530/) (eliasheuninck), [45642](https://freesound.org/s/45642/) (stomachache), [182897](https://freesound.org/s/182897/) (toiletrolltube), [182904](https://freesound.org/s/182904/) (toiletrolltube), [352421](https://freesound.org/s/352421/) (joseph.larralde), [413854](https://freesound.org/s/413854/) (jaegrover) |
 
 ### Leva 2: instrumentos (GitHub, sem conta). **No jogo desde 28/12, com o sim de Felipe**
 
@@ -93,6 +110,7 @@ Brejo à noite ([321608](https://freesound.org/people/institutodosom/sounds/3216
 
 ## Respiração, passos e corpo (28/12)
 
+- **Respiração aprovada por Felipe em 28/12**, pelo trecho da corrida.
 - **Quem respira:** ofego, tosse, suspiro e gemido contínuo são quase todos do mesmo homem (Drkvixn91). A respiração curta e a gasta são de outros dois; os gritos de esforço e dor, de qubodup.
 - **Escolha e corte:** pelo espectro e pela energia, não de ouvido. Três ventos ficaram de fora: um com pássaro que se repetiria, um quase só chiado, um curto demais.
 - **Passo por chão, andando:** neve, mata, lama, tábua, relva na chuva e pedra na chuva tocaram a família certa, 11 a 19 passos cada, de 1 a 4 dB acima do ambiente (relva na chuva fica 3 dB abaixo). Tábua e pedra foram medidas com o chão forçado no teste.
