@@ -33,6 +33,8 @@ mapa:{
   /* ---- onde se está: dentro de casa ou de caverna vale a última porta ---- */
   let fora=null,foco=null,ultimo='provincia';const aqui=()=>{if(player.zone==='vila')fora=[player.pos.x,player.pos.z];return fora;};
   const terra=(x,z)=>{const c=cidades.find(c=>hyp(c.x-x,c.z-z)<700);if(c)return c.n.replace('\n',' ');const n=V8.ilhaViva&&V8.ilhaViva.regiao&&V8.ilhaViva.regiao(x,z);return n||'Barathrum';};
+  /* o local leva o nome do lugar em que se está, se não for uma cidade */
+  const perto=(x,z)=>{if(cidades.some(c=>hyp(c.x-x,c.z-z)<330))return'';let m=150,n='';for(const p of PLACES){const d=hyp(p.x-x,p.z-z);if(d<m){m=d;n=p.name;}}return n&&n.replace(/^[oa]s? /,'');};
   /* ---- as folhas ---- */
   const folhas=new Map();let CT={},obra=null,atual=null;const ROSA=[W-210,H-240,W-50,H-50],TOPO=[700,40,1540,130];
   /* a cidade monta quando se chega perto: a folha tirada antes disso se refaz sozinha */
@@ -40,7 +42,7 @@ mapa:{
   const vista=(modo=mapMode)=>{const p=foco&&modo==='global'?foco:aqui()||[0,0];
     if(modo==='provincia')return{id:'ilha',k:'ilha|'+knownPlaces.size,nome:'BARATHRUM',x0:-9500,z0:-6350,sc:W/19000,tx:W/2,ty:H-62,titulo:[800,H-120,1440,H-20],rosa:[W-230,H-260,W-50,H-50]};
     const local=modo==='regional',L=local?380:3600,lim=local?80:700;let c=CT[modo];if(!c||hyp(c[0]-p[0],c[1]-p[1])>lim)c=CT[modo]=[Math.round(p[0]),Math.round(p[1])];
-    const sc=W/L;return{id:local?'local':'regiao',k:modo+c+(local?montada(c):'')+'|'+knownPlaces.size,nome:terra(...c),x0:c[0]-L/2,z0:c[1]-L*H/W/2,sc,tx:W/2,ty:105,titulo:TOPO,rosa:ROSA,c};};
+    const sc=W/L;return{id:local?'local':'regiao',k:modo+c+(local?montada(c):'')+'|'+knownPlaces.size,nome:local&&perto(...c)||terra(...c),x0:c[0]-L/2,z0:c[1]-L*H/W/2,sc,tx:W/2,ty:105,titulo:TOPO,rosa:ROSA,c};};
   /* o levantamento do local: uma vista de cima da cidade montada, num quadro só, com a altura no lugar da cor.
      Dela saem telhado, muro e copa como estão no jogo. O chão, o caminho e a água vêm do terreno. */
   const ALT=new THREE.ShaderMaterial({side:THREE.DoubleSide,blending:THREE.NoBlending,toneMapped:false,uniforms:{b:{value:0}},
@@ -57,24 +59,24 @@ vec4 p=vec4(transformed,1.);
 p=instanceMatrix*p;
 #endif
 p=modelMatrix*p;a=p.y;gl_Position=projectionMatrix*viewMatrix*p;}`,
-    fragmentShader:'uniform float b;varying float a;void main(){float v=clamp((a-b)/300.,0.,.99999)*255.;float r=floor(v);v=(v-r)*255.;float g=floor(v);gl_FragColor=vec4(r/255.,g/255.,v-g,1.);}'}),CAMADA=30,VERDE=29,verde=(o,m)=>m.alphaTest>0||m.alphaHash||o.userData.tag==='folhas'||/^arv:|folha|copa|ramo|agulha/i.test(o.name+' '+(m.name||''));
+    fragmentShader:'uniform float b;varying float a;void main(){float v=clamp((a-b)/300.,0.,.99999)*255.;float r=floor(v);v=(v-r)*255.;float g=floor(v);gl_FragColor=vec4(r/255.,g/255.,v-g,1.);}'}),CAMADA=30,VERDE=29,PEDRA=28,rocha=(o,m)=>m===V8.rockM||o.userData.tag==='rocha'||/^rocha|promont|penhasco|matac|pedregulho/i.test(o.name),verde=(o,m)=>m.alphaTest>0||m.alphaHash||o.userData.tag==='folhas'||/^arv:|folha|copa|ramo|agulha/i.test(o.name+' '+(m.name||''));
   const deCima=(v,nx,nz,c,py)=>{const rt=new THREE.WebGLRenderTarget(nx,nz,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter}),cam=new THREE.OrthographicCamera(-nx*c/2,nx*c/2,nz*c/2,-nz*c/2,1,400),px=new Uint8Array(nx*nz*4),base=py-110,CR=V8.cidadeRio,inteira=liga=>{if(CR&&CR.ok&&CR.escolhe){CR.tudo=liga;CR.escolhe();}};inteira(true);
     cam.position.set(v.x0+(nx-1)*c/2,py+130,v.z0+(nz-1)*c/2);cam.up.set(0,0,-1);cam.lookAt(cam.position.x,0,cam.position.z);cam.updateMatrixWorld();
     /* só o que é sólido entra: nada de céu, água, névoa, luz, gente ou bicho */
-    const L=[],vai=o=>{if(!o.visible)return;if(o.isMesh&&!o.isSkinnedMesh&&o.geometry){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.visible!==false&&!m.isShaderMaterial&&!m.transparent&&m.depthWrite!==false&&m.colorWrite!==false){const q=verde(o,m)?VERDE:CAMADA;if(!(o.layers.mask>>>q&1)){o.layers.enable(q);L.push([o,q]);}}}for(const f of o.children)vai(f);};vai(scene);
+    const L=[],vai=o=>{if(!o.visible)return;if(o.isMesh&&!o.isSkinnedMesh&&o.geometry){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.visible!==false&&!/^(serra|chaoLonge|chao|estrada|silhueta)$/.test(o.userData.tag||'')/* o relevo já vem do terreno; o de longe é grosseiro e passa por cima */&&!m.isShaderMaterial&&!m.transparent&&m.depthWrite!==false&&m.colorWrite!==false){const q=verde(o,m)?VERDE:rocha(o,m)?PEDRA:CAMADA;if(!(o.layers.mask>>>q&1)){o.layers.enable(q);L.push([o,q]);}}}for(const f of o.children)vai(f);};vai(scene);
     const o={t:renderer.getRenderTarget(),m:scene.overrideMaterial,b:scene.background,f:scene.onBeforeRender,s:renderer.shadowMap.autoUpdate,n:renderer.shadowMap.needsUpdate,c:renderer.getClearColor(new THREE.Color()).clone(),a:renderer.getClearAlpha(),q:renderer.autoClear};
-    const passa=q=>{cam.layers.set(q);renderer.setRenderTarget(rt);renderer.clear();(V8.renderCru||renderer.render).call(renderer,scene,cam);renderer.readRenderTargetPixels(rt,0,0,nx,nz,px);const Y=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const k=((nz-1-j)*nx+i)*4;Y[j*nx+i]=px[k+3]?base+(px[k]+(px[k+1]+px[k+2]/255)/255)/255*300:-1e4;}return Y;};let Y,F;
-    try{ALT.uniforms.b.value=base;scene.overrideMaterial=ALT;scene.background=null;scene.onBeforeRender=()=>{};renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;renderer.autoClear=true;renderer.setClearColor(0,0);Y=passa(CAMADA);F=passa(VERDE);}
+    const passa=q=>{cam.layers.set(q);renderer.setRenderTarget(rt);renderer.clear();(V8.renderCru||renderer.render).call(renderer,scene,cam);renderer.readRenderTargetPixels(rt,0,0,nx,nz,px);const Y=new Float32Array(nx*nz);for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const k=((nz-1-j)*nx+i)*4;Y[j*nx+i]=px[k+3]?base+(px[k]+(px[k+1]+px[k+2]/255)/255)/255*300:-1e4;}return Y;};let Y,F,R;
+    try{ALT.uniforms.b.value=base;scene.overrideMaterial=ALT;scene.background=null;scene.onBeforeRender=()=>{};renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;renderer.autoClear=true;renderer.setClearColor(0,0);Y=passa(CAMADA);F=passa(VERDE);R=passa(PEDRA);}
     finally{for(const[q,n]of L)q.layers.disable(n);inteira(false);scene.overrideMaterial=o.m;scene.background=o.b;scene.onBeforeRender=o.f;renderer.shadowMap.autoUpdate=o.s;renderer.shadowMap.needsUpdate=o.n;renderer.autoClear=o.q;renderer.setClearColor(o.c,o.a);renderer.setRenderTarget(o.t);rt.dispose();}
-    M.pecas=L.length;return[Y,F];};
-  function*mede(v){const c=.8,nx=Math.ceil(W/v.sc/c/2)*2+1,nz=Math.ceil(H/v.sc/c/2)*2+1,N=nx*nz,A={nx,nz,c,x0:v.x0,z0:v.z0,H:new Float32Array(N),T:new Uint8Array(N),U:new Float32Array(N)},CAM=/caminho|cal[çc]|laje|rua|estrada|pedra|t[áa]bua|ponte|batid|sirga|cais|seixo|assoalho|terra[çc]o|degrau|paralelo|madeira/i,PL=V8.cidadeRio&&V8.cidadeRio.ok&&V8.planta&&V8.planta.naVia?V8.planta:null,nm=new Map(),eh=n=>{let q=nm.get(n);if(q===undefined)nm.set(n,q=CAM.test(n||'')&&!/mata/i.test(n)?1:0);return q;};
-    const t0=performance.now(),[Y,F]=deCima(v,nx,nz,c,groundH(...v.c));M.msCima=performance.now()-t0;yield;
+    M.pecas=L.length;return[Y,F,R];};
+  function*mede(v){const c=.8,nx=Math.ceil(W/v.sc/c/2)*2+1,nz=Math.ceil(H/v.sc/c/2)*2+1,N=nx*nz,A={nx,nz,c,x0:v.x0,z0:v.z0,H:new Float32Array(N),T:new Uint8Array(N),U:new Float32Array(N),F:new Uint8Array(N)},CAM=/caminho|cal[çc]|laje|rua|estrada|pedra|t[áa]bua|ponte|batid|sirga|cais|seixo|assoalho|terra[çc]o|degrau|paralelo|madeira/i,PL=V8.cidadeRio&&V8.cidadeRio.ok&&V8.planta&&V8.planta.naVia?V8.planta:null,nm=new Map(),eh=n=>{let q=nm.get(n);if(q===undefined)nm.set(n,q=CAM.test(n||'')&&!/mata/i.test(n)?1:0);return q;};
+    const t0=performance.now(),[Y,F,R]=deCima(v,nx,nz,c,groundH(...v.c));M.msCima=performance.now()-t0;yield;
     const meio=(F,j)=>{for(let i=1;i<nx;i+=2)F[j*nx+i]=(F[j*nx+i-1]+F[j*nx+i+1])/2;};
     for(let j=0;j<nz;j+=2){for(let i=0;i<nx;i+=2){const x=v.x0+i*c,z=v.z0+j*c,t=terrainAt('vila',x,z)||{};A.H[j*nx+i]=groundH(x,z);let w=t.water||t.vadeia?2:PL&&hyp(x,z)<330&&t.name!=='beira do rio'?(PL.naVia(x,z)>0||/laje|t[áa]bua|ponte/i.test(t.name||'')?1:0):eh(t.name);if(!w&&V8.leito){const l=V8.leito.de(x,z);if(l[1]&&l[0]<3)w=1;}for(let b=0;b<2&&j+b<nz;b++)for(let a=0;a<2&&i+a<nx;a++)A.T[(j+b)*nx+i+a]=w;if((i&31)===30)yield;}meio(A.H,j);}
     for(let j=1;j<nz;j+=2)for(let i=0;i<nx;i++)A.H[j*nx+i]=(A.H[(j-1)*nx+i]+A.H[(j+1)*nx+i])/2;
-    for(let k=0;k<N;k++)A.U[k]=Y[k]<-9e3?0:Math.max(0,Y[k]-A.H[k]);A.Y=Y;/* a folhagem é de quem estiver por cima */A.F=new Uint8Array(N);for(let k=0;k<N;k++)if(F[k]>Y[k]+.4&&F[k]-A.H[k]>1.7){A.F[k]=1;A.U[k]=F[k]-A.H[k];}return A;}
+    for(let k=0;k<N;k++){A.U[k]=Y[k]<-9e3?0:Math.max(0,Y[k]-A.H[k]);if(R[k]>Y[k]&&R[k]-A.H[k]>1.7){A.F[k]=2;A.U[k]=R[k]-A.H[k];}}A.Y=Y;/* a folhagem é de quem estiver por cima */for(let k=0;k<N;k++)if(F[k]>Y[k]+.4&&F[k]-A.H[k]>1.7){A.F[k]=1;A.U[k]=F[k]-A.H[k];}return A;}
   const sinaisDe=v=>{const x1=v.x0+W/v.sc,z1=v.z0+H/v.sc,d=(x,z)=>x>v.x0&&z>v.z0&&x<x1&&z<z1,L=[],ja=(x,z,r)=>L.some(q=>hyp(q.x-x,q.z-z)<r);
-    for(const p of PLACES)if(d(p.x,p.z)&&knownPlaces.has(p.id)&&!doCentro.has(p.id)&&!ja(p.x,p.z,5))L.push({t:TIPO[V8.lugarTipo&&V8.lugarTipo[p.id]]||'ponto',x:p.x,z:p.z,n:limpo(p.name)});
+    for(const p of PLACES)if(d(p.x,p.z)&&knownPlaces.has(p.id)&&!doCentro.has(p.id)&&!ja(p.x,p.z,5))L.push({t:TIPO[V8.lugarTipo&&V8.lugarTipo[p.id]]||'ponto',x:p.x,z:p.z,n:v.id==='local'&&p.name===v.nome?'':limpo(p.name)});/* o título já diz */
     for(const f of V8.fogueiras||[])if(d(f.x,f.z)&&!ja(f.x,f.z,14))L.push({t:'fogo',x:f.x,z:f.z,n:''});
     for(const q of V8.semGente&&V8.semGente.lojas||[])if(d(q[1],q[2])&&!ja(q[1],q[2],4))L.push({t:'ponto',x:q[1],z:q[2],n:typeof q[0]==='string'&&V8.LOJAS&&V8.LOJAS[q[0]]&&V8.LOJAS[q[0]].nome||''});
     for(const it of interactables){if(it.zone!=='vila'||it.used||!d(it.x,it.z)||ja(it.x,it.z,3))continue;const m=/^(?:Entrar|Abrir a porta)(?:\s*[—–-]\s*(.+))?/.exec(typeof it.label==='string'?it.label:'');if(m)L.push({t:'porta',x:it.x,z:it.z,n:m[1]?limpo(m[1]):''});}
