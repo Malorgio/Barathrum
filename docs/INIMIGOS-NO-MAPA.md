@@ -50,14 +50,14 @@ Cada território tem, ou não, um dono. A conta é a mesma sempre que se passa a
 
 | Terra | Donos |
 |---|---|
-| Brejo e charco | vazios, esqueletos, matilha, javali, O Que Puxa, condenados, desertores |
+| Brejo e charco | vazios, esqueletos, matilha, javali, O Que Puxa, condenados, desertores; caçador onde há bosque |
 | Planície da cinza | vazios, esqueletos, bocas de fogo, condenados, matilha, desertores, ogro |
 | Deserto rochoso | esqueletos, vazios, matilha, javali, desertores, O Enterrado, bocas de fogo, ogro |
 | Dunas de areia | esqueletos, vazios, matilha, O Enterrado, bocas de fogo, desertores |
 | Pinheiral | matilha, javali, urso, esqueletos, vazios, caçador, O Conta-Olhos, O Cão que Voltou, ogro |
 | Mata | javali, matilha, vazios, esqueletos, caçador, O Conta-Olhos, urso, ogro |
 | Gelo | esqueletos, vazios, matilha, urso, condenados, O Cão que Voltou, ogro |
-| Campo | javali, matilha, esqueletos, desertores, vazios, condenados |
+| Campo | javali, matilha, esqueletos, desertores, vazios, condenados, O Cão que Voltou; caçador onde há bosque |
 | Estrada | mais mercenários; onde há mato, assassinos de emboscada e enforcados na árvore |
 | Praia | mais afogados |
 

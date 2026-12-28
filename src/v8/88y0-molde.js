@@ -11,7 +11,7 @@
   /* ================= A COR DA TERRA ================= [vermelho, verde, azul, quanto pega]. Sem laranja: a areia é palha, a seca é barro velho */
   const COR=V8.corTerra={brejo:[.62,.68,.44,.50],gelo:[1.30,1.52,1.76,.74],areia:[1.78,1.52,1.08,.74],seco:[1.22,.96,.74,.64],cinza:[.82,.81,.83,.80],mata:[.54,.72,.38,.54],pinho:[.48,.64,.58,.58],capim:[1.16,1.08,.74,.48],costa:[.78,.94,.92,.50]};
   const DE={brejo:'do Charco',gelo:'do Gelo',areia:'das Areias',seco:'da Seca',cinza:'da Cinza',mata:'da Mata',pinho:'do Pinheiral',capim:'do Campo',costa:'da Costa'};
-  const CURTO={'Esqueleto de guarda':'Guarda morto','Esqueleto de aldeão':'Aldeão morto','Esqueleto de cavaleiro':'Cavaleiro morto','Esqueleto de monge':'Monge morto','Matilha Pestilenta':'Cão pestilento','A Desafinada':'Desafinada','Boca de fogo':'Boca de fogo','Javali atroz':'Javali atroz','Urso Faminto':'Urso faminto',
+  const CURTO={'Caçador dos Bosques':'Caçador','Esqueleto de guarda':'Guarda morto','Esqueleto de aldeão':'Aldeão morto','Esqueleto de cavaleiro':'Cavaleiro morto','Esqueleto de monge':'Monge morto','Matilha Pestilenta':'Cão pestilento','A Desafinada':'Desafinada','Boca de fogo':'Boca de fogo','Javali atroz':'Javali atroz','Urso Faminto':'Urso faminto',
     'Brutamontes de machado':'Brutamontes','Duelista de cidade':'Duelista','Caçador de recompensa':'Caçador de recompensa','Escudeiro':'Escudeiro desertor','Lanceiro':'Lanceiro desertor','Estranho na estrada':'Estranho na estrada'};
   V8.nomeTerra=(n,b)=>b&&DE[b]&&!/^Estranho/.test(n)?(CURTO[n]||n)+' '+DE[b]:n;
   /* a potência levanta o escuro: sem ela, pele preta na areia continua preta */
