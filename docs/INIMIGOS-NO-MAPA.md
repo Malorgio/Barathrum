@@ -67,3 +67,39 @@ Ficam no lugar próprio, como estavam: O que Anda na Névoa, Mãe do Charco, Gun
 
 Mesma malha, mesma foto de pele; muda uma tinta por cima, guardando claro e escuro. O nome acompanha: Vazio do Charco, das Areias, do Gelo, da Cinza, da Seca, da Mata, do Pinheiral, do Campo. Gente viva só muda a roupa, nunca a pele. A tabela é `V8.corTerra`.
 
+## Quantos, e onde
+
+Censo de 28/12/2026 pelo código do jogo (`V8.territorio.dono`), 40 sorteios inteiros da ilha, 41.232 bandos: **nenhum dentro de cidade ou povoado, nenhum a menos de 50 m de portão** (o mais perto, a 50,1 m). Média de 2.654 inimigos na ilha.
+
+Inimigos por km²:
+
+| Inimigo | Média na ilha | Brejo | Cinza | Areia | Pinheiral | Deserto rochoso | Campo | Gelo | Mata |
+|---|---|---|---|---|---|---|---|---|---|
+| **Todos** | **2.654** | **38,6** | **35,5** | **30,4** | **26,7** | **26,6** | **25,9** | **24,6** | **15,3** |
+| Vazios | 623 | 15,8 | 8,1 | 8,4 | 4,1 | 5,2 | 3,5 | 5,2 | 2,6 |
+| Esqueletos | 471 | 4,7 | 6,4 | 8,7 | 3,6 | 6,0 | 3,6 | 4,9 | 2,2 |
+| Matilha Pestilenta | 670 | 7,6 | 4,9 | 6,5 | 9,0 | 7,1 | 7,5 | 7,8 | 4,7 |
+| Javali atroz | 81 | 1,6 | · | · | 1,6 | 1,1 | 1,7 | · | 1,3 |
+| Urso Faminto | 45 | · | · | · | 1,3 | · | · | 1,2 | 0,6 |
+| Bocas de fogo | 137 | · | 7,9 | 2,4 | · | 2,3 | · | · | · |
+| Desertores | 119 | 1,2 | 1,6 | 1,3 | 1,2 | 2,1 | 2,6 | · | 0,6 |
+| Mercenários | 73 | 0,3 | 1,0 | 1,1 | 1,0 | 0,5 | 1,0 | 0,7 | 1,1 |
+| Assassinos de emboscada | 19 | 0,6 | · | · | 0,8 | · | 0,1 | · | · |
+| Caçador dos Bosques | 23 | 1,2 | · | · | 0,1 | · | 0,6 | · | 0,1 |
+| Ogro | 28 | · | 0,5 | · | 0,5 | 0,4 | · | 0,6 | 0,2 |
+| Afogados | 74 | 0,8 | 1,1 | 0,7 | 0,5 | 0,8 | 1,0 | 1,0 | · |
+| Enforcados | 17 | 0,1 | · | · | 0,4 | 0,2 | 0,5 | · | 0,4 |
+| Condenados | 144 | 3,1 | 4,1 | · | · | · | 2,4 | 2,0 | · |
+| O Conta-Olhos | 18 | · | · | · | 1,0 | · | · | · | 0,7 |
+| O Que Puxa | 17 | 1,5 | · | · | · | · | · | · | · |
+| O Enterrado | 24 | · | · | 1,3 | · | 1,0 | · | · | · |
+| O Cão que Voltou | 64 | · | · | · | 1,6 | · | 1,5 | 1,1 | 0,7 |
+
+O número menor na mata vem das encostas: muita mata está em morro, e em paredão ninguém nasce.
+
+## Mapas de calor
+
+Um por inimigo e um do total, em [`previas/inimigos/mapa/`](../previas/inimigos/mapa/): `calor-total.jpg`, `calor-vazio.jpg`, e assim por diante. Fotos das variações em `variacoes.jpg`.
+
+![Todos os inimigos](../previas/inimigos/mapa/calor-total.jpg)
+
