@@ -81,7 +81,9 @@ Peso no MacBook Air M1, 1920 × 1080, mediana por quadro, uma rodada de cada (a 
 
 A Rua Coberta passa um pouco da meta com ou sem a cidade.
 
-**O que pesa ali ainda não está fechado.** Uma versão anterior deste texto culpava a sombra do sol: estava errado. Com a sombra travada, o quadro custa o mesmo com e sem ela (47,1 e 47,2 ms, com o Mac ocupado). O suspeito é o corpo do jogador, uns 14 ms na mesma rodada, mas as medidas dele não concordaram entre si. Medir de novo em ordem sorteada antes de mexer.
+**O que pesava ali era a pintura do corpo do jogador**, não a cidade nem a sombra do sol (uma versão anterior deste texto culpava a sombra: errado). Em ordem sorteada, 36 repetições, com controles que batem: 42,7 ms com o corpo e 25,6 sem ele. Trocar o material por um simples dava quase o mesmo ganho de esconder o corpo, então são os pontos pintados. Ele pintava também o que ele mesmo esconde: o avesso da roupa e as camadas de baixo.
+
+**Aliviado em 28/12** (`V8.corpoPre`, em `40-corpo.js`): o corpo do jogador é desenhado primeiro só em profundidade, e a pintura cara cai só no que se vê. Na Rua Coberta, 40 repetições em ordem sorteada, com o Mac ocupado: antes 89,2 e 86,1 ms; agora 64,9 e 66,7; sem corpo nenhum 45,8. São uns 20 ms a menos nessa rodada; com o Mac livre o ganho é menor e ainda não foi medido. A imagem é a mesma, ponto a ponto, nas roupas testadas. `V8.semPre=true` no console desliga, para comparar. Só vale para o jogador; os moradores não têm a passada.
 
 **Criaturas fora da vista (28/12).** O corpo de longe das criaturas que usam `Corpo` (`88i3-gundar-corpo.js`, `detalhe`) não se desenha quando está fora da câmera; de perto, nada mudou. O jogo abriu sem erro com isso. Perto da cidade, 2.771 pontos dos corpos conferidos, nenhum fora da bola, folga mínima de 71%; 37 desenhos a menos, e o tempo quase não mudou (0,2 ms). Se uma criatura distante sumir na beira da tela, a causa a procurar é `bola`.
 
