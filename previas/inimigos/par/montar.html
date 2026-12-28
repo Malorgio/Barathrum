@@ -1,0 +1,6 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Oficina · Conta-Olhos e O Que Puxa</title><base href="../../ferrugal/trecho/"><p id="s">Esculpindo; leva alguns segundos.</p>
+<!-- ?t=conta,puxa,elo,garra faz só os pedidos -->
+<script type="module">window.__e=[];window.onerror=(m,f,l)=>__e.push(m+' '+f+':'+l);window.onunhandledrejection=e=>__e.push(String(e.reason?.stack||e.reason));
+const u=f=>new URL('../../inimigos/'+f,document.baseURI).href,{THREE}=await import(new URL('../../chefes/corpo.js',document.baseURI).href),c=await import(u('par/corpo.js')),r_=await import(u('par/preso.js')),{guarda}=await import(u('nevoa/corpo.js')),m=new THREE.MeshBasicMaterial(),t=performance.now(),M=Object.fromEntries(['pele','osso','pano','couro','fio','corte','ferro'].map(n=>[n,m])),R={},F={preso:()=>r_.fazPreso(M),conta:()=>c.fazConta(M),puxa:()=>c.fazPuxa(M),elo:()=>c.fazElo(M),garra:()=>c.fazElo(M,1)};
+for(const n of(new URLSearchParams(location.search).get('t')||'conta,puxa,elo,garra,preso').split(',')){const C=await F[n](),b=await guarda(C),r=await fetch('/assado/par/'+n+'.bin',{method:'POST',body:b});R[n]=[C.tri,+(b.length/1e6).toFixed(2),r.status,C.malhas.map(h=>h.name+':'+h.geometry.index.count/3).join(' ')];}
+window.info={ms:performance.now()-t|0,R};document.getElementById('s').textContent=JSON.stringify(info);window.pronto=1;</script></html>

@@ -8,6 +8,19 @@ export const P={
   /* torre oeste: metros a partir do eixo dela, x leste, z sul. A planta põe o centro da escada em 4,13 e 4,21: com 3,9 m de diâmetro furaria a parede; veio 60 cm para dentro */
   oeste:{piso2:6.9,mesa:[6.05,2.35],tampo:1.40,caderno:[-.62,.12,-.22],vela:[-1.62,1.80,-.22],janela:157.5,estante:{apotema:6.5,passo:18,vaos:[-90,-72,-54,-36,-18,0,18,36,54,72]},
     escada:{x:3.73,z:3.80,r:1.95,passos:35,a0:265,giro:380,nicho:[120.9,150.1],arco:[77.3,192.7],furo:[245,425]},cadeiras:[[.35,1.62,.12],[-1.9,1.75,-.35],[2.2,-1.7,2.9]],tapete:[-.1,2.35,3.7,1.9],arca:[-.75,4.75,.25],armario:175},
+  /* torre leste: a planta abre 3,1 m no lado de fora, e é a varanda; a porta fica na colunata. A escada é a da oeste girada meia volta. O cântaro foi 25 cm para leste, para a escada passar */
+  leste:{piso2:6.9,vao:3.1,ys:3.15,cantaro:[.25,-3.0],degrau:2.05,agua:1.15,sino:[0,4.25],boca:1.8,peanha:2.0,
+    baias:[0,22.5,45,135,157.5,180,202.5,225,247.5],colunas:[11.25,33.75,56.25,123.75,146.25,168.75,191.25,213.75,236.25,258.75],
+    tochas:[11.25,33.75,56.25,123.75,146.25,168.75,213.75,236.25,258.75,281.25,343],braseiros:[[35,5.05],[145,5.05]]},
+  /* nível -1: raios medidos na planta (4,32 px por metro). Altura da imposta e do fecho saem do corte: o disco acaba em -1,2 */
+  galeria:{piso:-7,poco:23.1,aneis:[32.4,41.65],raio:48,imposta:-4.0,fecho:-1.65,candeias:44.9,candeia:[-3.95,-4.45],vao:8.7,janela:54.6,sobe:1.4,degraus:8,
+    escada:{x:8.1,largo:3,sobe:{n:30,h:.17,p:.4,z0:39.2},desce:{n:20,h:.175,p:.34,z0:38.8,fundo:25.1}}},
+  /* nível -2: disco, anel, cisterna, depósitos e escada medidos na planta (5,76 px por metro) */
+  cisterna:{piso:-14,raio:36,anel:31.2,arco:25.5,poco:22.4,imposta:-10.9,fecho:-7.7,vao:4.7,nave:11.25,vaoN:8.5,zc:-14.4,a:15.2,b:9.4,nivel:-14.12,janela:{w:7,ys:-11.35,piso:-13.1,meia:5.2},
+    dep:{x0:4.9,x1:22.7,z0:3.1,z1:16.7,e:.5,topo:-9.0,vao:2.6,porta:10.4},escada:{x:0,z:24.65,r:3.5,n:20,topo:-10.5,giro:200,pa:[104,160],pat:[1.2,4.87,26.95,29.75],porta:28.55}},
+  /* nível -3: disco, círculo e pilares medidos na planta (9,41 px por metro). Janelas e arandelas vêm da imagem */
+  camara:{piso:-21,raio:22,prumo:-19,teto:-14.4,circulo:6.85,borda:1.8,fundo:-22.05,furo:1.0,escada:[97,112],laje:236,pilares:{r:13.2,base:3.5,topo:-16.9,angulos:[30,90,150,210,270,330]},
+    luz:{y:-18.55,sai:.42},janelas:[-30,0],janela:{w:1.7,yb:-17.75,ys:-16.65,fundo:6.2,sobe:3.0}},
   colunata:{x0:16,x1:24,larg:6},
   pinheiros:[-43,43].flatMap(x=>[-34.3,-24.1,-13.9,-3.7,6.4,16.6].map(z=>[x,z])),
   /* doze no anel de 51 m; o do sul cai no meio da chegada e foi para a beira dela, no mesmo anel */

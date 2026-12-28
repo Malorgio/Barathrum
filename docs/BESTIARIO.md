@@ -9,8 +9,9 @@ Custo medido no jogo: chamadas de desenho (peças separadas) e triângulos de um
 | Cervo | 14 / 352 | 1 / 1.952 | Refeito. Congela, depois salta. Sente vento e luz |
 | Coelho | 12 / 312 | 1 / 1.832 | Refeito. Foge em zigue-zague |
 | Urso | não existia | 1 peça | Novo. Ergue-se antes da patada |
-| O Conta-Olhos | corpo genérico de tentáculo | 2 / 4.786 | Refeito. O olhar sustentado congela |
-| O Que Puxa | corpo genérico | 1 / 2.084 | Refeito. Um braço laça e arrasta |
+| O Conta-Olhos | corpo genérico de tentáculo | 2 / 4.786 | Recriado em 28/12: cego, costelas de ábaco, conta os olhares ([CRIATURAS.md](CRIATURAS.md)) |
+| O Que Puxa | corpo genérico | 1 / 2.084 | Recriado em 28/12: sirgador de costas, corda feita de braços ([CRIATURAS.md](CRIATURAS.md)) |
+| O de Fora, preso | corpo genérico de tentáculo | · | Recriado em 28/12: preso à porta da própria cela, na masmorra do castelo ([CRIATURAS.md](CRIATURAS.md)) |
 | A Que Contou os Sinos | corpo genérico | 3 / 6.020 | Refeita. Imita voz, apaga chama, engrossa o ar |
 | O Enterrado sem Sino | corpo genérico | 1 / 2.838 | Refeito. Não anda; prende quem chega perto |
 | O Cão que Voltou | corpo genérico | 1 / 1.676 | Refeito. Segue sangue e não cruza a luz |

@@ -4,7 +4,7 @@ import {THREE,V,doisOssos,leva,eul,vn,ss,mix,clamp} from '../../chefes/corpo.js'
 import {Armado} from '../superficies.js';import {OSSOS as DO_CAVALEIRO,forma,chapa,cordao,roda,membro,poseC,amassa} from '../cavaleiro.js';import {OSSOS as DO_VAZIO} from '../vazio/corpo.js';import {materias} from './superficies.js';
 Object.assign(ESC,{faixa:1,gibao:1,tabardo:1,calca:1,capuz:1,bota:1,luva:1,cota:1,pintado:1,pele:1,olho:1,fio:1});
 const q2=Math.SQRT1_2,PI=Math.PI,{abs,max,min,sin,cos,exp}=Math;
-export const TIPOS=['Escudeiro','Lanceiro'],ESCALAS=[.978,1.022];
+export const TIPOS=['Escudeiro','Lanceiro'],ESCALAS=[1.045,1.080];
 export const OSSOS={...DO_CAVALEIRO,mandibula:DO_VAZIO.mandibula,garraE:DO_VAZIO.garraE,escudo:DO_VAZIO.escudo,chapeu:['cabeca',[0,1.70,.012]]};
 const abre=async u=>{const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);let b=new Uint8Array(await r.arrayBuffer());if(b[0]===31&&b[1]===139)b=new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());b=b.buffer;const n=new Uint32Array(b,0,1)[0],h=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n))),z=4+n;return{ossos:h.ossos,p:h.p.map(p=>({mat:p.mat,mi:p.mi,s:p.s,P:new Uint16Array(b,z+p.P[0],p.P[1]),N:new Int8Array(b,z+p.N[0],p.N[1]),S:new Uint8Array(b,z+p.S[0],p.S[1]),W:new Uint8Array(b,z+p.W[0],p.W[1]),U:new Uint16Array(b,z+p.U[0],p.U[1]),A:new Uint8Array(b,z+p.A[0],p.A[1]),I:new Uint32Array(b,z+p.I[0],p.I[1])}))};};
 export const carregaCorpos=()=>Promise.all([0,1].map(i=>abre(new URL('pronto/corpo-'+i+'.bin',import.meta.url))));

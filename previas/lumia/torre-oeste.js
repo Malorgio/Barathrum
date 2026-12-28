@@ -2,7 +2,8 @@
    Medidas em P.oeste. Ângulos de bússola, em graus: 0 norte, 90 leste (a porta da colunata), 180 sul. Tudo aqui usa matérias 't...',
    que recebem só a luz da janela e da vela, assada com sombra em materia.js. */
 import{P,semente}from'./obra.js';
-export function torreOeste(E){
+/* o que as duas torres têm em comum sai daqui: ferramentas, abóbada e escada */
+export function nucleo(E){
   const{Reta,quad,pano,corre,vao,arq,prisma,torno,vara,monte,vert,PI,TAU,G,mix,clamp,desloca}=E,{sin,cos,hypot,max,min,abs,sqrt}=Math,B=P.base,O=P.oeste,r=semente(77);
   const{x:X0,z:Z0}=P.torres[0],Ri=P.torre.r-P.torre.parede,S=[X0+O.escada.x,Z0+O.escada.z],piso2=O.piso2;
   const dentro=(cx,cz,R)=>({R,du:R>4?.42:.3,curva:1,P:(u,y,w)=>{const a=u/R,q=R-w;return[cx+q*sin(a),y,cz-q*cos(a)];},D:(u,p,q,t)=>{const a=u/R;return[p*cos(a)-t*sin(a),q,p*sin(a)+t*cos(a)];}});
@@ -44,12 +45,12 @@ export function torreOeste(E){
   const alcance=(f,R)=>{const a=f*G,d=[sin(a),-cos(a)],p=O.escada.x*d[0]+O.escada.z*d[1],c=O.escada.x**2+O.escada.z**2;return-p+sqrt(p*p-c+R*R);};
   const tampa=(mat,R,y,cima,raioMin)=>{const m=monte(mat),[h0,h1]=O.escada.furo,rf=O.escada.r+.05,N=30;/* dois leques: o do furo, que começa na borda, e o cheio */for(const[f0,f1,dentroR]of[[h0,h1,rf],[h1,h0+360,.2]]){const K=Math.ceil((f1-f0)/2.5),b=m.p.length/3;for(let i=0;i<=K;i++){const f=mix(f0,f1,i/K),a=f*G,fim=max(dentroR,raioMin,alcance(f,R));for(let j=0;j<=N;j++){const q=mix(dentroR,fim,(j/N)**1.15),x=S[0]+q*sin(a),z=S[1]-q*cos(a),d=hypot(x-X0,z-Z0),Y=y(d);const e=.02,k=(y(d+e)-Y)/e,nx=(x-X0)/max(d,.01),nz=(z-Z0)/max(d,.01),l=hypot(1,k),s=cima?1:-1;vert(m,[x,Y,z],[-s*k*nx/l,s/l,-s*k*nz/l],cima?x:d*1.2,cima?z:Math.atan2(nx,-nz)*5,1);}}
       for(let i=0;i<K;i++)for(let j=0;j<N;j++){const p=b+i*(N+1)+j,q=p+N+1;cima?m.i.push(p,p+1,q+1,p,q+1,q):m.i.push(p,q+1,p+1,p,q,q+1);}}};
-  const abobada=()=>{tampa('tpedra',Ri+.02,teto,0,O.escada.r+.06);/* o chão do mirante, com o furo da escada */tampa('liso',6.65,()=>piso2,1,0);
+  const abobada=(nerv=[0,45,90,180,225,270,315],gn=.13)=>{tampa('tpedra',Ri+.02,teto,0,O.escada.r+.06);/* o chão do mirante, com o furo da escada */tampa('liso',6.65,()=>piso2,1,0);
     /* a borda do furo */const[h0,h1]=O.escada.furo,J=dentro(S[0],S[1],O.escada.r+.05),K=72;for(let i=0;i<K;i++){const a=mix(h0,h1,i/K),b=mix(h0,h1,(i+1)/K),q=f=>teto(hypot(O.escada.x+J.R*sin(f*G),O.escada.z-J.R*cos(f*G)))-.07;quad(J,'tpedra',[a*G*J.R,q(a),0],[b*G*J.R,q(b),0],[b*G*J.R,piso2,0],[a*G*J.R,piso2,0],[0,0,1]);}
     for(const[f,s]of[[h0,1],[h1,-1]]){const F=new Reta(S[0],S[1],f*G-PI/2),q=d=>min(piso2-.05,teto(hypot(O.escada.x+d*sin(f*G),O.escada.z-d*cos(f*G)))-.02);for(let i=0;i<8;i++){const a=mix(.2,J.R,i/8),b=mix(.2,J.R,(i+1)/8);quad(F,'tpedra',[a,q(a),0],[b,q(b),0],[b,piso2,0],[a,piso2,0],[0,0,-s]);}}
-    /* nervuras que sobem da parede ao fecho */for(const a of[0,45,90,180,225,270,315]){const L=[];for(let k=0;k<=14;k++){const q=mix(Ri-.02,.35,k/14);L.push([X0+q*sin(a*G),teto(q)-.03,Z0-q*cos(a*G)]);}vara('tnerv',L,.13,7);prisma(I,'tpedra',g(a),.10,[[-.10,4.70],[-.02,4.86],[.03,4.95],[.03,5.10]],.34,.24);}
-    torno(X0,Z0,'tpedra',[[.02,6.20],[.20,6.22],[.30,6.30],[.42,6.34],[.46,6.46]],20);
-    /* o chão da sala: malha fina, para a sombra assada */{const m=monte('tlaje'),b=m.p.length/3,K=132,R=[.01];for(let q=.2;q<7.3;q+=.2)R.push(q);R.push(7.36);for(const q of R)for(let i=0;i<=K;i++){const a=i/K*TAU;vert(m,[X0+q*sin(a),B,Z0-q*cos(a)],[0,1,0],q*sin(a),q*cos(a),1);}for(let j=0;j<R.length-1;j++)for(let i=0;i<K;i++){const p=b+j*(K+1)+i,q=p+K+1;m.i.push(p,q+1,q,p,p+1,q+1);}}};
+    /* nervuras que sobem da parede ao fecho */for(const a of nerv){const L=[];for(let k=0;k<=14;k++){const q=mix(Ri-.02,.35,k/14);L.push([X0+q*sin(a*G),teto(q)-.03,Z0-q*cos(a*G)]);}vara('tnerv',L,gn,7);prisma(I,'tpedra',g(a),.10,[[-.10,4.70],[-.02,4.86],[.03,4.95],[.03,5.10]],.34,.24);}
+    torno(X0,Z0,'tpedra',[[.02,6.20],[.20,6.22],[.30,6.30],[.42,6.34],[.46,6.46]],20);};
+  const chao=()=>{/* o chão da sala: malha fina, para a sombra assada */{const m=monte('tlaje'),b=m.p.length/3,K=132,R=[.01];for(let q=.2;q<7.3;q+=.2)R.push(q);R.push(7.36);for(const q of R)for(let i=0;i<=K;i++){const a=i/K*TAU;vert(m,[X0+q*sin(a),B,Z0-q*cos(a)],[0,1,0],q*sin(a),q*cos(a),1);}for(let j=0;j<R.length-1;j++)for(let i=0;i<K;i++){const p=b+j*(K+1)+i,q=p+K+1;m.i.push(p,q+1,q,p,p+1,q+1);}}};
   /* ================= ESCADA CARACOL ================= */
   const escada=()=>{const{r:R,passos:n,a0,giro}=O.escada,da=giro/n,h=(piso2-B)/n,ri=.27,m='tmarm';/* gira para a esquerda de quem sobe: do oeste, pelo sul */
     for(let i=0;i<n;i++){const f0=a0-i*da,f1=f0-da-2.2,y=B+(i+1)*h,yb=max(B,y-h-.13),q=(f,rr,yy)=>[S[0]+rr*sin(f*G),yy,S[1]-rr*cos(f*G)],K=8,gasto=rr=>-.026*Math.exp(-(((rr-1.18)/.42)**2)),rd=(r()-.5)*.012,RR=R+rd;
@@ -96,7 +97,8 @@ export function torreOeste(E){
     /* maços e pergaminho no banco de pedra */for(const[a,l]of[[196,.34],[206,.30],[243,.32]]){const q=Ri-.27;maco([X0+q*sin(a*G),B+.512,Z0-q*cos(a*G)],a*G+.2,l,.09,.24);}for(const a of[190,212,238]){const q=Ri-.28;papel([X0+q*sin(a*G),B+.514,Z0-q*cos(a*G)],a*G+r(),.36,.27,{curva:.05});}{const a=184*G,q=Ri-.62;rolo([X0+q*sin(a),B+.01,Z0-q*cos(a)],[X0+(q+.10)*sin(a+.02),B+.62,Z0-(q+.10)*cos(a+.02)],.034);}
     /* folhas de porta, abertas dentro do vão */for(const s of[-1,1]){const w=.85*(P.torre.r-.7)/P.torre.r-.035;for(let i=0;i<3;i++)caixa('tmad',[X0+P.torre.r-.32-(i+.5)*.25,B+.02,Z0+s*(w-.0*i)],[[1,0,0],[0,1,0],[0,0,1]],.243,2.55,.05);for(const y of[.5,2.0])caixa('tferro',[X0+P.torre.r-.70,B+y,Z0+s*(w-.03)],eixo(0),.72,.06,.012);}
   };
-  const de={};for(const m in E.MT)de[m]=E.MT[m].i.length;
-  paredes();abobada();escada();estantes();mesa();resto();
-  /* a face de cada triângulo segue a normal que lhe demos */for(const m in E.MT){const q=E.MT[m],p=q.p,n=q.n;for(let t=de[m]||0;t<q.i.length;t+=3){const[a,b,c]=[q.i[t]*3,q.i[t+1]*3,q.i[t+2]*3],e=[0,1,2].map(k=>p[b+k]-p[a+k]),f=[0,1,2].map(k=>p[c+k]-p[a+k]);if((e[1]*f[2]-e[2]*f[1])*(n[a]+n[b]+n[c])+(e[2]*f[0]-e[0]*f[2])*(n[a+1]+n[b+1]+n[c+1])+(e[0]*f[1]-e[1]*f[0])*(n[a+2]+n[b+2]+n[c+2])<0){const k=q.i[t+1];q.i[t+1]=q.i[t+2];q.i[t+2]=k;}}}
+  /* a face de cada triângulo segue a normal que lhe demos */const vira=de=>{for(const m in E.MT){const q=E.MT[m],p=q.p,n=q.n;for(let t=de[m]||0;t<q.i.length;t+=3){const[a,b,c]=[q.i[t]*3,q.i[t+1]*3,q.i[t+2]*3],e=[0,1,2].map(k=>p[b+k]-p[a+k]),f=[0,1,2].map(k=>p[c+k]-p[a+k]);if((e[1]*f[2]-e[2]*f[1])*(n[a]+n[b]+n[c])+(e[2]*f[0]-e[0]*f[2])*(n[a+1]+n[b+1]+n[c+1])+(e[0]*f[1]-e[1]*f[0])*(n[a+2]+n[b+2]+n[c+2])<0){const k=q.i[t+1];q.i[t+1]=q.i[t+2];q.i[t+2]=k;}}}};
+  return{V,eixo,caixa,folha,dentro,teto,vira,paredes,abobada,chao,escada,estantes,mesa,resto};
 }
+export const onde=E=>{const de={};for(const m in E.MT)de[m]=E.MT[m].i.length;return de;};
+export function torreOeste(E){const n=nucleo(E),de=onde(E);n.paredes();n.abobada();n.chao();n.escada();n.estantes();n.mesa();n.resto();n.vira(de);}

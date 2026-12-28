@@ -1,4 +1,4 @@
-# Elysum: a obra
+# Morkberath: a obra
 
 Fase 2, começada em 27/12/2026: morro, muro, vila, castelo e liça. A planta que manda é a cotada em [`previas/cidades-novas/`](../cidades-novas/LEIA.md).
 
@@ -21,7 +21,7 @@ Esta página usa **o mesmo código do jogo** (`16zh2`, `16zk`, `16zl`, `89zzj9`,
 
 ## Mexer
 
-A planta muda em `previas/cidades-novas/planta.py`; depois, `python3 ferramentas/elysum.py` grava `16zk`. Paredes, telhados, colisão, matérias e chegada na ilha são do **ofício comum** (`16zh2` para o chão, `89zzj9` para a obra), o mesmo de Teropolitata: mexer lá mexe nas duas. O seixo é `multicolored_pebble_floor`, Poly Haven, CC0; o tijolo é o do calçamento.
+A planta muda em `previas/cidades-novas/planta.py`; depois, `python3 ferramentas/elysum.py` grava `16zk`. Paredes, telhados, colisão, matérias e chegada na ilha são do **ofício comum** (`16zh2` para o chão, `89zzj9` para a obra), o mesmo de Leonathar: mexer lá mexe nas duas. O seixo é `multicolored_pebble_floor`, Poly Haven, CC0; o tijolo é o do calçamento.
 
 ## Falta
 
@@ -31,5 +31,5 @@ Gente e rotina, sons, interior das casas e da torre de menagem, FPS medido.
 
 - **Não usar `muro` de foto repetida em muralha.** O pano é uma malha (`casca`, em `89zzl`): alarga no pé, faz barriga, muda de altura por lanço; cubos a distância desigual, contrafortes, ameias diferentes ou caídas, rocha aflorando no pé.
 - **Material `muralha`** (`89zzj9`): três alvenarias na mesma parede (bruta, remendo de lasca, fiadas grandes embaixo), escolhidas por ruído e casadas pela junta, mais furo de andaime, escorrido de chuva, líquen no alto, terra e musgo no pé. O atributo `alto` leva a altura do chão e a distância do topo.
-- **Cor do lugar:** `tom`, na chamada da oficina, puxa pedra, cal, tijolo e barro para o chão de cada região. Teropolitata usa a mesma regra, mais fraca.
+- **Cor do lugar:** `tom`, na chamada da oficina, puxa pedra, cal, tijolo e barro para o chão de cada região. Leonathar usa a mesma regra, mais fraca.
 - **Referência:** muralha de Ávila (3 m de largura e 12 m de altura em média, cubos semicirculares; assenta na rocha, face de pedra bruta). Dos moinhos da Mancha só achamos a altura (10 a 12 m) e a forma; diâmetro e pás são proporção nossa, e o corpo passa do real de propósito para não sumir contra o muro.

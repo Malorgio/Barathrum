@@ -19,11 +19,11 @@ O que continua recusando um ponto é contra erro, não é regra de jogo: água, 
 | Ukhumar | cidade | entrada da estrada |
 | Salmoura | cidade | rampa da estrada |
 | Hrafnvik | cidade | entrada da estrada e quatro píeres |
-| Teropolitata | cidade | quatro portas |
-| Elysum | cidade, com o castelo | quatro portas, porta e barbacã do castelo |
+| Leonathar | cidade | quatro portas |
+| Morkberath | cidade, com o castelo | quatro portas, porta e barbacã do castelo |
 | Vila do Nevoeiro e mosteiro | povoado | quatro entradas |
 | Aldeia dos Celeiros Altos, Povoado da Estaca Baixa | povoados | sem portão |
-| Morviel | cidade, ligada em 28/12 | cinco |
+| Anathelion | cidade, ligada em 28/12 | cinco |
 
 **Lumia** ainda não tem lugar escrito na ilha. Quando tiver, entra uma linha em `CID`. Moradas isoladas, ruínas, pousos e capelas não são povoado: ali pode nascer inimigo.
 
@@ -50,7 +50,7 @@ Cada território tem, ou não, um dono. A conta é a mesma sempre que se passa a
 
 | Terra | Donos |
 |---|---|
-| Brejo e charco | vazios, esqueletos, matilha, javali, O Que Puxa, condenados, desertores; caçador onde há bosque |
+| Brejo e charco | vazios, esqueletos, matilha, javali, O Que Puxa, condenados, desertores, fantasmas; caçador onde há bosque |
 | Planície da cinza | vazios, esqueletos, bocas de fogo, condenados, matilha, desertores, ogro |
 | Deserto rochoso | esqueletos, vazios, matilha, javali, desertores, O Enterrado, bocas de fogo, ogro |
 | Dunas de areia | esqueletos, vazios, matilha, O Enterrado, bocas de fogo, desertores |
@@ -61,7 +61,14 @@ Cada território tem, ou não, um dono. A conta é a mesma sempre que se passa a
 | Estrada | mais mercenários; onde há mato, assassinos de emboscada e enforcados na árvore |
 | Praia | mais afogados |
 
-Ficam no lugar próprio, como estavam: O que Anda na Névoa, Mãe do Charco, Gundar, Tormento, Cavaleiro Errante, os três fantasmas e os chefes de cidade.
+Desde a segunda leva de 28/12, a pedido de Felipe:
+
+- **Fantasmas** em toda terra, no escuro ou na névoa, mais na beira de estrada.
+- **Mãe do Charco** em charcos próprios espalhados pela ilha (`V8.charcosMae`, `16p`), além do primeiro.
+- **Guardas** em dupla nas ruínas e torres, com a cor da terra de cada uma (`POSTOS` e a lista logo abaixo, em `89zyb`). O corpo cresceu 6 a 7% para acertar com o do jogador.
+- **O Conta-Olhos** em mata, pinheiral, cinza, gelo e deserto; **O Que Puxa** em brejo, campo, dunas e cinza. Corpo e luta novos. Os pontos antigos deles nas estradas viraram morada dos novos.
+
+Ficam no lugar próprio, como estavam: O que Anda na Névoa, Gundar, Tormento, Cavaleiro Errante e os chefes de cidade.
 
 ## A cor da terra
 
@@ -69,31 +76,34 @@ Mesma malha, mesma foto de pele; muda uma tinta por cima, guardando claro e escu
 
 ## Quantos, e onde
 
-Censo de 28/12/2026 pelo código do jogo (`V8.territorio.dono`), 40 sorteios inteiros da ilha, 41.232 bandos: **nenhum dentro de cidade ou povoado, nenhum a menos de 50 m de portão** (o mais perto, a 50,1 m). Média de 2.654 inimigos na ilha.
+Censo de 28/12/2026 pelo código do jogo (`V8.territorio.dono`), 15 sorteios inteiros da ilha, 37.380 inimigos, já com os fantasmas, as Mães, os guardas e os dois recriados: **nenhum dentro de cidade ou povoado, nenhum a menos de 50 m de portão** (o mais perto, a 50,2 m). Média de 2.492 inimigos na ilha. O censo é de antes de Anathelion ser ligada; a regra já a inclui em `CID`.
 
 Inimigos por km²:
 
 | Inimigo | Média na ilha | Brejo | Cinza | Areia | Pinheiral | Deserto rochoso | Campo | Gelo | Mata |
 |---|---|---|---|---|---|---|---|---|---|
-| **Todos** | **2.654** | **38,6** | **35,5** | **30,4** | **26,7** | **26,6** | **25,9** | **24,6** | **15,3** |
-| Vazios | 623 | 15,8 | 8,1 | 8,4 | 4,1 | 5,2 | 3,5 | 5,2 | 2,6 |
-| Esqueletos | 471 | 4,7 | 6,4 | 8,7 | 3,6 | 6,0 | 3,6 | 4,9 | 2,2 |
-| Matilha Pestilenta | 670 | 7,6 | 4,9 | 6,5 | 9,0 | 7,1 | 7,5 | 7,8 | 4,7 |
-| Javali atroz | 81 | 1,6 | · | · | 1,6 | 1,1 | 1,7 | · | 1,3 |
-| Urso Faminto | 45 | · | · | · | 1,3 | · | · | 1,2 | 0,6 |
-| Bocas de fogo | 137 | · | 7,9 | 2,4 | · | 2,3 | · | · | · |
-| Desertores | 119 | 1,2 | 1,6 | 1,3 | 1,2 | 2,1 | 2,6 | · | 0,6 |
-| Mercenários | 73 | 0,3 | 1,0 | 1,1 | 1,0 | 0,5 | 1,0 | 0,7 | 1,1 |
+| **Todos** | **2.492** | **37,1** | **30,6** | **28,7** | **25,6** | **25,1** | **25,1** | **22,6** | **16,1** |
+| Vazios | 549 | 14,4 | 6,5 | 7,6 | 3,7 | 4,7 | 2,9 | 4,4 | 2,6 |
+| Esqueletos | 394 | 3,6 | 5,1 | 7,3 | 3,5 | 5,2 | 2,6 | 4,1 | 2,1 |
+| Matilha Pestilenta | 577 | 7,0 | 3,6 | 6,1 | 7,5 | 6,1 | 6,8 | 6,5 | 4,4 |
+| Javali atroz | 69 | 1,4 | · | · | 1,4 | 0,9 | 1,4 | · | 1,1 |
+| Urso Faminto | 40 | · | · | · | 1,1 | · | · | 1,1 | 0,6 |
+| Bocas de fogo | 107 | · | 6,3 | 1,7 | · | 1,8 | · | · | · |
+| Desertores | 102 | 1,1 | 1,0 | 1,0 | 1,0 | 1,9 | 2,5 | · | 0,7 |
+| Mercenários | 57 | 0,3 | 0,8 | 0,9 | 0,7 | 0,5 | 0,8 | 0,4 | 0,9 |
 | Assassinos de emboscada | 19 | 0,6 | · | · | 0,8 | · | 0,1 | · | · |
-| Caçador dos Bosques | 23 | 1,2 | · | · | 0,1 | · | 0,6 | · | 0,1 |
-| Ogro | 28 | · | 0,5 | · | 0,5 | 0,4 | · | 0,6 | 0,2 |
-| Afogados | 74 | 0,8 | 1,1 | 0,7 | 0,5 | 0,8 | 1,0 | 1,0 | · |
-| Enforcados | 17 | 0,1 | · | · | 0,4 | 0,2 | 0,5 | · | 0,4 |
-| Condenados | 144 | 3,1 | 4,1 | · | · | · | 2,4 | 2,0 | · |
-| O Conta-Olhos | 18 | · | · | · | 1,0 | · | · | · | 0,7 |
-| O Que Puxa | 17 | 1,5 | · | · | · | · | · | · | · |
-| O Enterrado | 24 | · | · | 1,3 | · | 1,0 | · | · | · |
-| O Cão que Voltou | 64 | · | · | · | 1,6 | · | 1,5 | 1,1 | 0,7 |
+| Caçador dos Bosques | 21 | 1,2 | · | · | 0,1 | · | 0,5 | · | 0,1 |
+| Ogro | 25 | · | 0,3 | · | 0,5 | 0,4 | · | 0,5 | 0,2 |
+| Afogados | 63 | 0,8 | 1,1 | 0,6 | 0,4 | 0,6 | 0,9 | 0,8 | · |
+| Enforcados | 15 | 0,1 | · | · | 0,4 | 0,1 | 0,5 | · | 0,2 |
+| Condenados | 116 | 2,8 | 2,9 | · | · | · | 2,0 | 1,7 | · |
+| Fantasmas | 110 | 1,5 | 1,7 | 0,9 | 1,3 | 1,1 | 1,1 | 0,9 | 0,8 |
+| Mãe do Charco | 20 | 0,1 | · | · | 0,4 | · | 0,8 | · | 0,8 |
+| Guardas das ruínas | 42 | 0,8 | · | 0,9 | 0,4 | 0,5 | 0,2 | 0,6 | · |
+| O Conta-Olhos | 45 | · | 0,8 | · | 1,0 | 0,6 | 0,1 | 0,5 | 0,5 |
+| O Que Puxa | 36 | 1,5 | 0,5 | 0,6 | · | · | 0,7 | · | · |
+| O Enterrado | 20 | · | · | 1,2 | · | 0,8 | · | · | · |
+| O Cão que Voltou | 56 | · | · | · | 1,4 | · | 1,3 | 0,9 | 1,0 |
 
 O número menor na mata vem das encostas: muita mata está em morro, e em paredão ninguém nasce.
 
@@ -119,3 +129,7 @@ O que cada corpo custa para carregar: quase todos param a tela menos de 0,1 s; n
 **Em aberto:** nas medidas apareceram paradas isoladas de 1 a 14 s. As de código do jogo vieram logo depois de o teste viajar de um salto para outro canto da ilha. Nas outras o código quase não trabalhou (cerca de 10 ms), e algumas vieram sem nenhum inimigo com corpo. Uma, de 1,7 s, veio 2 s depois de os assassinos ficarem prontos, então não está provado que os inimigos não contribuam. Falta medir andando a pé, com o Mac livre.
 
 A cópia de um save abriu com a versão enviada, sem erro, e o `conferir` do console não acusou nada fora.
+
+## Consertado em 28/12/2026
+
+`C0.agua is not a function`, repetido a cada quadro: um bando de vazios recolhido longe do jogador ainda perguntava pela água, e `V8.nenhures()` (`88y0-molde.js`) não sabia responder. Agora responde que é seco.
