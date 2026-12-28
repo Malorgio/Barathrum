@@ -62,6 +62,9 @@
   /* na capela dos afogados o arco agora tem folha: a câmera não passa por ele */
   {const q=T.get('dentro afogada'),_cb=V8.casasBatem;if(q)V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;return casaS===q&&q.local(x,z)[1]>4.65;};}
   const luzF=()=>{const d=casaS||casaH;FM.emissive.setRGB(d?.16:0,d?.095:0,d?.05:0);};
+  /* save de quando as portas viviam abertas, feito no vão: agora há folha ali. Acorda na soleira, do lado de fora */
+  P.vao=(x,z)=>{for(const q of L.values()){const dx=q.in[0]-q.out[0],dz=q.in[1]-q.out[1],n=hyp(dx,dz),t=((x-q.out[0])*dx+(z-q.out[1])*dz)/n;if(t>.15&&t<n-.15&&Math.abs((x-q.out[0])*dz-(z-q.out[1])*dx)/n<1.1)return q;}return null;};
+  {const _a=applySave;applySave=function(d,...r){const o=d&&d.player,q=o&&o.zone==='vila'&&P.vao(o.x,o.z);if(q){d=JSON.parse(JSON.stringify(d));[d.player.x,d.player.z]=q.out;}return _a.call(this,d,...r);};}
   let am=null;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);if(P.curta&&!transitioning&&!V8.viajando())P.curta=0;const na=player.zone==='vila';
     if(S&&S.casasDentro&&S.refaz){const lg=na?hyp(player.pos.x-S.OX,player.pos.z-S.OZ):1e9,q=lg<260&&S.casasDentro.find(q=>q.dentro(player.pos.x,player.pos.z,.1))||null;if(q!==casaS||S.lampadas&&!S.todasLamp){casaS=q;luzS();luzF();S.refaz();}if(lg<400)P.passarela();for(const f of folhas)f[0].visible=na&&hyp(player.pos.x-f[1],player.pos.z-f[2])<260;}
     if(K&&K.corta){const c=na?ondeH():null;if(c!==casaH||K.lampadas&&!K.todasLamp){casaH=c;luzH();luzF();K.refaz();}}
