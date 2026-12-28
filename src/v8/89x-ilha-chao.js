@@ -49,9 +49,9 @@
       /* água que marcou a pedra: poucas, finas, a partir da quina */
       float ve=pfN(vec3(p.x*.42,p.y*.016+lv*3.,p.z*.42));K*=1.-.34*smoothstep(.70,.82,ve)*smoothstep(.05,.45,fy)*pe;
       /* neve: no degrau, grossa aqui, ausente ali; e onde a face já olha para cima */
-      float gn=pfN(vec3(p.x*.055,lv*3.7,p.z*.055)),th=max(.004,.30*smoothstep(.47,.82,gn+(pfH(vec3(lv,5.,11.))-.62)*.5)*(.40+.60*h0));/* há banco que quase não guarda neve *//* nunca zero: 0/0 pintava a pedra de preto */
-      ne=(1.-smoothstep(th*.45,th,fy+(a3-.5)*.10+(a2-.5)*.08))*smoothstep(.045+D*.00012,.10+D*.00022,th)*/* neve fina demais para a distância some: virava fio branco em volta do bloco */smoothstep(-.10,.22,n.y+.10*a2);
-      ne=max(ne,smoothstep(.40,.60,n.y+(a2-.5)*.34+(a3-.5)*.14));ne=max(ne,(fe*.5+fi*.4)*smoothstep(.55,.75,gn)*step(.3,n.y+a3*.5)*.7);
+      float gn=pfN(vec3(p.x*.055,lv*3.7,p.z*.055)),th=max(.004,.30*smoothstep(.47,.82,gn+(pfH(vec3(lv,5.,11.))-.62)*.5)*(.40+.60*h0)*smoothstep(-.10,.30,n.y+.10*a2));/* há banco que quase não guarda neve *//* nunca zero: 0/0 pintava a pedra de preto */
+      ne=(1.-smoothstep(th*.45,th,fy+(a3-.5)*.10+(a2-.5)*.08))*smoothstep(.045+D*.00012,.10+D*.00022,th);/* neve fina demais para a distância some: virava fio branco em volta do bloco. Na face a pique a faixa afina; antes ficava transparente e lia como remendo cinza */
+      ne=max(ne,smoothstep(.40,.60,n.y+(a2-.5)*.34+(a3-.5)*.14));ne=max(ne,(fe*.5+fi*.4)*smoothstep(.55,.75,gn)*step(.3,n.y+a3*.5)*.7);ne=smoothstep(.22,.72,ne+(a3-.5)*.30);
       /* gelo: cortina que nasce debaixo da quina e desce em dedos de comprimento diferente */
       float ic=pfN(vec3(p.x*.050+11.,lv*5.3,p.z*.050)),le=smoothstep(.64,.92,ic)*.95;ge=0.;
       if(le>.01&&pe>.3){/* o fio fino some antes de ficar menor que um ponto da tela */float lo=1.-smoothstep(35.,130.,D),r=pfN(vec3(p.x*.36,p.y*.030,p.z*.36)),r2=lo>0.?mix(.5,pfN(vec3(p.x*1.5,p.y*.06,p.z*1.5)),lo):.5;ge=smoothstep(-.04,.16+D*.0009,fy-(1.-le)-(r-.45)*.85-(r2-.5)*.20)*smoothstep(.3,.6,pe);T=mix(T,vec3(r2-.5,0.,.5-r2)*.55+vec3(r-.5,0.,.5-r)*.35,ge);ge*=(.62+.30*r2-.16*smoothstep(120.,420.,D))*(.18+.82*smoothstep(.30,.60,r));/* dedos com pedra entre eles, não placa inteira */}
