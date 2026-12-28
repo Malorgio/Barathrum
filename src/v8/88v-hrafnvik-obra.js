@@ -60,7 +60,7 @@
 
   /* ================= ABRIR O PACOTE ================= */
   const respira=()=>new Promise(r=>setTimeout(r,0));
-  S.monta=()=>{if(fase)return S.pronta;fase=1;const t0=performance.now();return S.pronta=(async()=>{const A=await __pacote('hrafnvik'),b=(t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;})(A.obra),n=new DataView(b.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n)));
+  S.monta=()=>{if(fase)return S.pronta;fase=1;const t0=performance.now();return S.pronta=(async()=>{const A=await __pacote('hrafnvik'),b=(t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;})(A.obra),n=new DataView(b.buffer).getUint32(0,true),H=JSON.parse(new TextDecoder().decode(b.subarray(4,4+n)));S.pele&&S.pele(H);
       const z=new Uint8Array(await new Response(new Blob([b.subarray(4+n,4+n+H.gz)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());let q0=0;
       const le=(K,N)=>{const w=K.BYTES_PER_ELEMENT,o=new Uint8Array(N*w);for(let y=0;y<w;y++){const s=q0+y*N;for(let i=0;i<N;i++)o[i*w+y]=z[s+i];}q0+=N*w;return new K(o.buffer);};
       const p=le(Float32Array,H.V*3),nn=le(Int8Array,H.V*3);await respira();const uv=le(Float32Array,H.V*2),co=le(Float32Array,H.C),ix=le(Uint32Array,H.I);await respira();const m=le(Float32Array,H.N*12),r=le(Uint8Array,H.N),cc=le(Uint8Array,H.N*3);await respira();

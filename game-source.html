@@ -9030,7 +9030,7 @@ function currentArea(){
   if(player.zone!=='vila')return{id:player.zone,name:AREA_INDOOR[player.zone]||player.zone};
   const x=player.pos.x,z=player.pos.z;
   const inBox=a=>x>=a.x0&&x<=a.x1&&z>=a.z0&&z<=a.z1;
-  if(emAldermere(x,z)||!window.__v8?.aldermere&&inBox(AREAS[0]))return AREAS[0];
+  if(emAldermere(x,z)||naCidadeRio(x,z)||!window.__v8?.aldermere&&inBox(AREAS[0]))return AREAS[0];/* o lago velho virou quadra da cidade nova */
   for(const a of AREAS.slice(1))if(inBox(a))return a;
   return{id:'vale',name:'O Vale de Barathrum'};
 }

@@ -1,5 +1,5 @@
 /* ---------- V8.16b — O NOROESTE: CHÃO E TRAÇADO DA ESTRADA DE FERRUGAL ----------
-   A rua de Ferrugal sai do portão noroeste, sobe em zigue-zague uma rampa escavada
+   A rua de Ferrugal sai do portão noroeste, sobe em curvas largas uma rampa escavada
    entre o Covil e o Dente do Ferreiro, passa a sela do Colo da Forja e desce um vale
    próprio, o Vale da Fuligem, até a encosta da Bigorna, onde fica Ferrugal.
    Aqui moram só as contas: forma da terra, traçado e altura da estrada. O que se vê e
@@ -20,12 +20,10 @@
   const AX=K.x-A.x,AZ=K.z-A.z,AL=hyp(AX,AZ),ex=AX/AL,ez=AZ/AL,nx=-ez,nz=ex;/* n: lateral, para o lado do Ferreiro */
   const eixo=(x,z)=>{const dx=x-A.x,dz=z-A.z;return[dx*ex+dz*ez,dx*nx+dz*nz];};
   const doEixo=(t,l)=>[A.x+ex*t+nx*l,A.z+ez*t+nz*l];
-  const LE=96,LO=-58,RV=12;/* lances vão de LO (lado do Covil) a LE (lado do Ferreiro); curva de raio RV */
-  const ALVO=[0,LE,LO,LE,LO,0],nT=ALVO.length-2,span=[];let sp=0;for(let i=1;i<ALVO.length;i++){span.push(Math.abs(ALVO[i]-ALVO[i-1]));sp+=span[i-1];}
-  const TL=AL-nT*2*RV;/* o eixo que sobra para os lances */
-  const zig=[];{let t=0;for(let i=0;i<span.length;i++){const D=TL*span[i]/sp,l0=ALVO[i],l1=ALVO[i+1],L=hyp(D,l1-l0),n=Math.max(2,Math.round(L/2));
-      for(let k=i?1:0;k<=n;k++){const u=k/n;zig.push(doEixo(t+D*u,l0+(l1-l0)*u));}t+=D;
-      if(i<span.length-1){const s=Math.sign(l1-l0),n2=Math.round(Math.PI*RV/2);for(let k=1;k<=n2;k++){const a=k/n2*Math.PI;zig.push(doEixo(t+RV-RV*Math.cos(a),l1+s*RV*Math.sin(a)));}t+=2*RV;}}}
+  const LE=96,LO=-58,RV=12;/* até onde o morro foi alisado para a subida, dos dois lados do eixo */
+  /* 27/12, Felipe: "ruas em zigzag". Eram cinco lances retos com cotovelo de régua, que de longe riscavam um Z no morro.
+     Agora são três curvas largas e desiguais, pela mesma encosta: a altura vem do eixo, então o chão não muda. [fração do eixo, lateral] */
+  const zig=spline([[0,0],[.045,6],[.17,78],[.29,34],[.43,-48],[.57,0],[.71,68],[.86,40],[.965,4],[1,0]].map(([f,l])=>doEixo(AL*f,l)),2);
   /* ---- o Vale da Fuligem: do Colo a Ferrugal ---- */
   const F0={x:-1885,z:-1595};/* praça de baixo de Ferrugal */
   const UX=-.698/Math.hypot(.698,.716),UZ=-.716/Math.hypot(.698,.716);/* encosta acima: de Ferrugal para a Bigorna */

@@ -21,8 +21,8 @@ if(V8.frio){
   /* o chão da ilha passa a tratar a serra como terra nova e fria */
   {const tx=V8.chaoU.mk.value,B=tx.image.data,n=tx.image.width,q=V8.chaoU.mq.value,C=q.image.data;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=((i+.5)/n-.5)*17920,z=((j+.5)/n-.5)*17920,w=FR.peso(x,z);if(w<=0)continue;const o=(j*n+i)*4;B[o]=Math.max(B[o],w*255);B[o+1]*=1-w;B[o+3]=Math.max(B[o+3],128+127*w);C[o]*=1-w;C[o+1]*=1-w;C[o+2]*=1-w;C[o+3]=Math.max(C[o+3],w*255);}tx.needsUpdate=q.needsUpdate=true;}
   const TROCA=f=>{const a='nv*=1.-.88*smoothstep(',i=f.indexOf(a),b='if(nv>0.){float cr=',j=f.indexOf(b,i),c='c=mix(c,e,nv);ilN=mix(ilN,ilB(6',l=f.indexOf(c,j);if(i<0||j<0||l<0)throw new Error('serra fria: gancho da neve');
-    const MASC=`vec4 fq=vec4(0.);${FR.RG.map(R=>`{vec2 u=(w-vec2(${R.X0}.,${R.Z0}.))/vec2(${R.LX}.,${R.LZ}.);if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){vec4 q=textureLod(ar,vec3(u,${20+R.n}.),0.);if(q.r>fq.r)fq=q;}}`).join('')}float fk=fq.r;`,PE='if(rk>0.){/* pared',GR='float g=mix(1./13.,1./34.,smoothstep(70.,260.,d));';if(!f.includes(PE)||!f.includes(GR))throw new Error('serra fria: gancho da rocha');
-    return(f.slice(0,i).replace(PE,MASC+'\n      '+PE).replace(GR,'float g=fk>.02?1./15.:mix(1./13.,1./34.,smoothstep(70.,260.,d));/* escala que muda com a distância torce a foto em veio de madeira: aqui ela é fixa */')+`
+    const MASC=`vec4 fq=vec4(0.);${FR.RG.map(R=>`{vec2 u=(w-vec2(${R.X0}.,${R.Z0}.))/vec2(${R.LX}.,${R.LZ}.);if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){vec4 q=textureLod(ar,vec3(u,${20+R.n}.),0.);if(q.r>fq.r)fq=q;}}`).join('')}float fk=fq.r;`,PE='if(rk>0.){/* pared';if(!f.includes(PE))throw new Error('serra fria: gancho da rocha');
+    return(f.slice(0,i).replace(PE,MASC+'\n      '+PE)+`
       float nv0=nv*(1.-.88*smoothstep(.57,.70,n2*.62+n3*.30+.12*sin(w.x*.21+w.y*.34+n1*9.))*smoothstep(.02,.10,sl+.05*n1));
       if(fk>.004){/* onde a neve não assenta aparece a urze queimada, o cascalho e a laje */
         vec3 ur=ilP(2,w,1./4.6,gx,gy,n1)*mix(vec3(.124,.107,.083),vec3(.090,.081,.071),smoothstep(.35,.65,n2)),pe=ilP(7,w,1./5.,gx,gy,n2)*vec3(.112,.110,.108);

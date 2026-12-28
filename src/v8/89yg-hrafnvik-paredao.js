@@ -1,0 +1,9 @@
+/* ---------- V8.89yg — HRAFNVIK: O PAREDÃO ----------
+   Felipe, 27/12: "os paredoes e os arredores de Hrafnvik estao monotonos e com texturas magneticas".
+   A rocha da cidade era uma névoa lisa com risco preto de cima a baixo. Agora é a mesma função do chão da ilha em volta (89x, `paredao`). */
+if(V8.hrafnvik&&V8.paredaoGL){
+  V8.hrafnvik.pele=H=>{const a='vec3 rochaR(vec3 p,vec3 n,float D,out float H,out float mol){';if(!H.TX.includes(a))throw new Error('Hrafnvik: a rocha do pacote mudou');
+    H.TX=H.TX.replace(a,'vec3 rochaV(vec3 p,vec3 n,float D,out float H,out float mol){')+V8.paredaoGL+`
+    vec3 rochaR(vec3 p,vec3 n,float D,out float H,out float mol){float r=triL(p,abs(n),.11,D),r2=D<70.?triL(p+9.,abs(n),.62,99.):r;vec3 K,T;float ne;paredao(p,n,D,K,T,ne,mol);
+      vec3 c=K*(.50+5.4*r+3.*mix(r,r2,.6));c=mix(c,PF_NEVE*(.86+1.2*r),ne);c=mix(c,PF_GELO*(.85+1.5*r),mol);H=(r*.8+r2*.14)*(1.-.7*max(ne,mol))+dot(p,T)*.5;return c;}`;};
+}

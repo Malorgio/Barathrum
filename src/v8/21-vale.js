@@ -118,12 +118,15 @@
   /* ---- a cachoeira do Circo do Sino: lâmina que escorre o degrau, e o véu de água no pé ---- */
   {const cv=document.createElement('canvas');cv.width=64;cv.height=256;const c=cv.getContext('2d'),R=V8.rnd(91);c.fillStyle='#000';c.fillRect(0,0,64,256);
    for(let i=0;i<70;i++){const x=R()*64,w=1+R()*4;const gr=c.createLinearGradient(0,0,0,256);const a=.12+R()*.55;gr.addColorStop(0,`rgba(255,255,255,0)`);gr.addColorStop(R()*.5,`rgba(255,255,255,${a})`);gr.addColorStop(1,`rgba(255,255,255,${a*.6})`);c.fillStyle=gr;c.fillRect(x,0,w,256);}
-   const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2,3);
+   /* a borda morre em dente de serra: de borda reta a queda lia como fita de pano (Felipe, 27/12) */for(let y=0;y<256;y+=2)for(const l of[0,1]){const w=9+R()*13,g=c.createLinearGradient(l?64:0,0,l?64-w:w,0);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.35,'rgba(0,0,0,.85)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(l?64-w:0,y,w,2);}
+   const tx=new THREE.CanvasTexture(cv);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(1,3);
    const g=new V8Geo();let p0=-1;const pts=[];for(let t=812;t>=rioT1-2;t-=2.5){const l=rioL(t),[x,z]=VL.ponto(t,l);pts.push([x,V8.valeH(x,z),z,t]);}
-   pts.forEach((p,i)=>{const w=mix(2.2,6.5,Math.pow(i/(pts.length-1),1.5)),lx=VL.DZ*-1,lz=VL.DX;/* largura de lado, no sentido l */
-     const a=g.v(p[0]-lx*w,p[1]+1.1,p[2]-lz*w,-VL.DX,0,-VL.DZ,0,i/(pts.length-1)),b=g.v(p[0]+lx*w,p[1]+1.1,p[2]+lz*w,-VL.DX,0,-VL.DZ,1,i/(pts.length-1));if(p0>=0)g.q(p0,p0+1,b,a);p0=a;});
+   /* o veio grande abre em degraus, bate na rocha e se parte; dois fios mais finos descem ao lado e não vão até o fim */
+   const lx=-VL.DZ,lz=VL.DX,N=pts.length-1,veio=(de,ate,des,w0,w1,s0,lado)=>{p0=-1;for(let i=Math.round(de*N);i<=Math.round(ate*N);i++){const p=pts[i],u=i/N,f=u*5+s0,e=f-Math.floor(f),bate=Math.exp(-Math.pow((e-.06)*9,2)),fim=ate<1?Math.min(1,(ate-u)*9):1,w=mix(w0,w1,Math.pow(u,1.2))*(.72+.35*e+.55*bate)*fim+.05,o=des*(1+.5*Math.sin(u*7+s0))+lado*Math.sin(u*19+s0*3)*.9;
+     const a=g.v(p[0]+lx*(o-w),p[1]+1.1,p[2]+lz*(o-w),-VL.DX,0,-VL.DZ,0,u+s0*.37),b=g.v(p[0]+lx*(o+w),p[1]+1.1,p[2]+lz*(o+w),-VL.DX,0,-VL.DZ,1,u+s0*.37);if(p0>=0)g.q(p0,p0+1,b,a);p0=a;}};
+   veio(0,1,0,2.6,7.5,0,1);veio(.16,.72,-7,.8,2.2,1.3,1);veio(.34,1,8.5,.7,3.2,2.6,-1);
    const m=new THREE.MeshBasicMaterial({color:0x9ea6aa,opacity:.8,alphaMap:tx,transparent:true,depthWrite:false,side:THREE.DoubleSide,fog:false});
-   const ca=new THREE.Mesh(g.build(false),m);ca.frustumCulled=false;ca.userData.keep=true;ca.userData.tag='vale';let tp=performance.now();ca.onBeforeRender=()=>{const t=performance.now();tx.offset.y-=(t-tp)/1000*1.1;tp=t;};G.add(ca);
+   const ca=new THREE.Mesh(g.build(false),m);ca.frustumCulled=false;ca.userData.keep=true;ca.userData.tag='vale';let tp=performance.now(),cQ=new THREE.Color(0x9ea6aa);ca.onBeforeRender=()=>{const t=performance.now();/* água não tem luz própria: de noite escurece com o céu */m.color.copy(cQ).multiplyScalar(1-.86*V8.ss(.15,.85,dayCycle.darkness||0));tx.offset.y-=(t-tp)/1000*1.1;tp=t;};G.add(ca);
    /* véu de água no pé da queda */
    const vc=document.createElement('canvas');vc.width=vc.height=64;const v=vc.getContext('2d'),rg=v.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'rgba(255,255,255,.75)');rg.addColorStop(1,'rgba(255,255,255,0)');v.fillStyle=rg;v.fillRect(0,0,64,64);
    const[xp,zp]=VL.ponto(rioT1+4,rioL(rioT1+4)),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(vc),color:0xd6dade,opacity:.38,transparent:true,depthWrite:false,fog:false}));

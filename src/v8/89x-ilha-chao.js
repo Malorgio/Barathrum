@@ -23,10 +23,44 @@
   const pronto=Promise.all(Array.from({length:NC*2},(_,k)=>im(ILHA_TEX['chao'+(k%NC)+(k<NC?'-c':'-n')]))).then(L=>{const c=document.createElement('canvas');c.width=c.height=S;const g=c.getContext('2d',{willReadFrequently:true});
     L.forEach((q,k)=>{g.drawImage(q,0,0,S,S);const d=g.getImageData(0,0,S,S).data;D.set(d,k*S*S*4);if(k<NC){const m=[0,0,0];for(let i=0;i<d.length;i+=4)for(let e=0;e<3;e++)m[e]+=(d[i+e]/255)**2;gn.value[k].set(...m.map(v=>S*S/v));}});ar.needsUpdate=true;U.ok=1;}).catch(e=>{console.error('Chão da ilha',e);U.ok=1;});
   (V8.obras=V8.obras||[]).push({perto:()=>true,monta:()=>{},pronta:()=>!!U.ok});
+  /* ---- o paredão frio (27/12) ----
+     Uma função só para a rocha da cidade de Hrafnvik (88v) e para a da ilha em volta. Coordenada da cidade, em metros.
+     Bancos de 9 a 17 m que não fecham linha, juntas em dois rumos que trocam de lugar a cada banco, bloco com face e tom próprios,
+     neve só no degrau e gelo que escorre dele. Tudo em escala fixa: nada muda com a distância, só a largura mínima da fenda.
+     K cor, T inclinação da face, ne neve, ge gelo. */
+  const PAREDAO=V8.paredaoGL=`
+    #define PF_NEVE vec3(.47,.505,.55)
+    #define PF_GELO vec3(.235,.315,.365)
+    float pfH(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+    float pfN(vec3 p){vec3 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(mix(pfH(i),pfH(i+vec3(1,0,0)),f.x),mix(pfH(i+vec3(0,1,0)),pfH(i+vec3(1,1,0)),f.x),f.y),mix(mix(pfH(i+vec3(0,0,1)),pfH(i+vec3(1,0,1)),f.x),mix(pfH(i+vec3(0,1,1)),pfH(i+vec3(1,1,1)),f.x),f.y),f.z);}
+    void paredao(vec3 p,vec3 n,float D,out vec3 K,out vec3 T,out float ne,out float ge){
+      float a1=pfN(p*vec3(.019,.013,.019)),a2=pfN(p*.087+9.),a3=D<240.?pfN(p*.47+3.):.5,pe=1.-abs(n.y);
+      vec3 q=p+vec3(a1-.5,a2-.5,.5-a1)*vec3(16.,7.,16.);
+      float yb=q.y/13.+a1*2.2,lv=floor(yb),fy=yb-lv;/* 0 no pé do banco, 1 na quina de cima */
+      float k1=dot(q,vec3(.92,.13,.38))/9.+pfH(vec3(lv,3.,1.))*7.,k2=dot(q,vec3(-.42,.08,.90))/11.+pfH(vec3(lv,8.,2.))*7.;
+      vec3 id=vec3(floor(k1),floor(k2),lv);float f1=k1-id.x,f2=k2-id.y,h0=pfH(id+.5),h1=pfH(id+17.5),h2=pfH(id+41.5);
+      /* o bloco racha de novo, cada um do seu jeito */
+      float m1=abs(f1-.28-.44*h1)*9.,m2=abs(fy-.25-.5*h2)*13.,lado=step(f1,.28+.44*h1),h3=pfH(id+vec3(7.*lado,3.,29.));
+      float w=.05+D*.0011,jn=min(min(f1,1.-f1)*9.,min(f2,1.-f2)*11.),fe=1.-smoothstep(w,w*3.+.16,jn+(a3-.5)*.5),fi=max((1.-smoothstep(w*.6,w*1.8+.09,m1+(a3-.5)*.4))*step(.35,h2),(1.-smoothstep(w*.6,w*1.8+.09,m2+(a3-.5)*.5))*step(.45,h1))*smoothstep(320.,120.,D);
+      T=vec3(h0-.5,(h1-.5)*.55,h2-.5)*.85+vec3(h3-.5,0.,.5-h3)*.40;T*=pe;
+      K=mix(vec3(.082,.086,.092),vec3(.178,.176,.170),clamp(h0*.55+a2*.42+(h3-.5)*.35,0.,1.));
+      K*=.80+.42*a1;K*=mix(1.,.74,smoothstep(.80,.97,fy)*(1.-smoothstep(.97,1.,fy)));/* sombra debaixo da quina */
+      K*=1.-.66*max(fe,fi*.62)*pe;
+      /* água que marcou a pedra: poucas, finas, a partir da quina */
+      float ve=pfN(vec3(p.x*.42,p.y*.016+lv*3.,p.z*.42));K*=1.-.34*smoothstep(.70,.82,ve)*smoothstep(.05,.45,fy)*pe;
+      /* neve: no degrau, grossa aqui, ausente ali; e onde a face já olha para cima */
+      float gn=pfN(vec3(p.x*.055,lv*3.7,p.z*.055)),th=.30*smoothstep(.40,.80,gn)*(.55+.45*h0);
+      ne=smoothstep(th,th*.45,fy+(a3-.5)*.10+(a2-.5)*.08)*step(.012,th)*smoothstep(-.10,.22,n.y+.10*a2);
+      ne=max(ne,smoothstep(.40,.60,n.y+(a2-.5)*.34+(a3-.5)*.14));ne=max(ne,(fe*.5+fi*.4)*smoothstep(.55,.75,gn)*step(.3,n.y+a3*.5)*.7);
+      /* gelo: cortina que nasce debaixo da quina e desce em dedos de comprimento diferente */
+      float ic=pfN(vec3(p.x*.050+11.,lv*5.3,p.z*.050)),le=smoothstep(.60,.86,ic)*1.15;ge=0.;
+      if(le>.01&&pe>.3){float r=pfN(vec3(p.x*.85,p.y*.045,p.z*.85)),r2=pfN(vec3(p.x*2.7,p.y*.09,p.z*2.7));ge=smoothstep(.0,.10,fy-(1.-le)-(r-.42)*.75-(r2-.5)*.16)*smoothstep(.3,.6,pe);T=mix(T,vec3(r2-.5,0.,.5-r2)*1.1,ge);ge*=.72+.28*r2;}
+      ge*=1.-ne;T*=1.-.8*ne;}
+  `;
   /* ---- a função de cor, igual nos dois materiais ---- */
   /* em volta de Morviel a pedra tem ferro: o paredão e o cascalho puxam para o vermelho da montanha */
   const FE=V8.MORV?`{float mv=1.-smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));if(mv>0.){vec3 ver=mix(vec3(1.22,.90,.78),vec3(1.72,.82,.58),smoothstep(.40,.64,n1*.45+n3*.30+.25*fract(p.y/12.+n1*2.4)));c*=mix(vec3(1.),ver,mv*rk);c*=mix(vec3(1.),vec3(1.34,.92,.74),mv*cs*(1.-rk));/* relva queimada: palha, oliva e ferrugem em manchas largas, no lugar do verde da ilha */float lv=dot(c,vec3(.30,.55,.15));vec3 rv=mix(mix(vec3(1.42,.97,.52),vec3(1.22,1.00,.58),smoothstep(.45,.62,n3)),vec3(1.68,.80,.46),smoothstep(.44,.62,n1*.6+n2*.4));c=mix(c,lv*rv,mv*.96*(1.-rk)*(1.-cs));}}`:'';
-  const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR,ilD;
+  const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR,ilD;${PAREDAO}
     float ilH(vec2 a){a=fract(a*vec2(.1031,.1130));a+=dot(a,a.yx+33.33);return fract((a.x+a.y)*a.x*7.13);}float ilV(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(ilH(i),ilH(i+vec2(1,0)),f.x),mix(ilH(i+vec2(0,1)),ilH(i+1.),f.x),f.y);}
     vec3 ilT(int k,vec2 u,vec2 a,vec2 b){vec3 c=textureGrad(ar,vec3(u,float(k)),a,b).rgb;return min(c*c*gn[k],vec3(3.));}
     vec2 ilB(int k,vec2 u,vec2 a,vec2 b){return textureGrad(ar,vec3(u,float(k+8)),a,b).xy*2.-1.;}
@@ -72,7 +106,7 @@
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */
         vec3 bw=pow(abs(n),vec3(3.));bw.y*=.35;bw/=bw.x+bw.y+bw.z;vec3 e=vec3(0.);vec2 bb=vec2(0.);vec3 q=p,qx=dFdx(p),qy=dFdy(p);
-        float g=mix(1./13.,1./34.,smoothstep(70.,260.,d));/* longe a pedra se lê em bloco maior */
+        const float g=1./15.;/* escala que muda com a distância comprime a foto em linha ondulada, a "textura magnética" de 27/12: aqui ela é fixa, e longe entra a segunda leitura, de 40 m */
         int kp=cd>.5||de>.35?4:5;float lo=smoothstep(45.,170.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
         if(bw.x>.08){vec3 t=ilT(kp,q.zy*g,qx.zy*g,qy.zy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yz*g*.37+.3,qx.yz*g*.37,qy.yz*g*.37)*1.4)*.42,lo);e+=t*bw.x;bb+=ilB(kp,q.zy*g,qx.zy*g,qy.zy*g)*bw.x;}
         if(bw.z>.08){vec3 t=ilT(kp,q.xy*g,qx.xy*g,qy.xy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yx*g*.37+.6,qx.yx*g*.37,qy.yx*g*.37)*1.4)*.42,lo);e+=t*bw.z;bb+=ilB(kp,q.xy*g,qx.xy*g,qy.xy*g)*bw.z;}
@@ -80,10 +114,13 @@
         e/=max(.01,bw.x*step(.08,bw.x)+bw.y*step(.08,bw.y)+bw.z*step(.08,bw.z));
         if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;/* e a fratura miúda a um passo da pedra */if(pr>0.){u=u.yx*3.6+.21;a=a.yx*3.6;b=b.yx*3.6;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pr);bb+=ilB(4,u,a,b).yx*pr*.7;}}
         {/* encosta média não é paredão: ao longe a foto em pé virava hachura. O penhasco de verdade guarda o desenho */float me=lj*(1.-smoothstep(.34,.52,1.-n.y));bb*=1.-.92*me;e=mix(e,vec3(.62+.60*n1)*mix(vec3(1.),e,.18),me*.85);}
-        float gr=dot(e,vec3(.333));e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);
+        float gr=dot(e,vec3(.333)),gr0=gr;e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);
         /* paredão do deserto: arenito e granito pardos em camadas deitadas, sem limo */
         if(de>0.){float ca=ilV(vec2(p.y*.55+n1*4.+(p.x+p.z)*.03,3.))*.6+ilV(vec2(p.y*1.7+n2*2.,9.))*.4;vec3 t=mix(vec3(.236,.196,.148),vec3(.318,.258,.174),ds)*mix(1.,mix(.72,1.20,smoothstep(.32,.66,ca)),smoothstep(.32,.55,1.-n.y));e=mix(e,mix(vec3(1.),vec3(clamp(gr,.35,1.5)),mix(.62,.26,lj))*t,de);/* de longe a mancha escura da foto lia como sujeira */}
         e*=.82+.36*n1;
+        /* em volta de Hrafnvik o paredão é o mesmo da cidade: quando um fura o outro, a pedra continua */
+        {vec2 h=.7071068*vec2(p.x-1640.+p.z+3100.,p.z+3100.-p.x+1640.),q=abs(h-vec2(-40.,-20.));float hw=smoothstep(520.,400.,max(q.x,q.y*1.25));if(hw>0.){vec3 K,T;float ne,ge;paredao(vec3(h.x,p.y+6.,h.y),vec3(.7071068*(n.x+n.z),n.y,.7071068*(n.z-n.x)),d,K,T,ne,ge);
+          vec3 o=K*(.42+.62*clamp(gr0,0.,1.8));o=mix(o,PF_NEVE,ne);o=mix(o,PF_GELO,ge);e=mix(e,o,hw);ilR=mix(ilR,.42,ge*hw*rk);bb=mix(bb,bb*.5*(1.-max(ne,ge))-vec2(T.x-T.z,T.x+T.z)*.55,hw);}}
         c=mix(c,e,rk);ilN=mix(ilN,bb*1.3,rk);}
       ${FE}
       float hn=mix(p.y-70.,p.y,cd)+smoothstep(.28,.62,Q.a)*225./* a neve do chão chega onde a árvore e a pedra já estão nevadas */+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)))*(1.-ds)*(1.-de*smoothstep(430.,330.,p.y));/* e no deserto não neva *//* na cinza da caldeira a neve não para */
