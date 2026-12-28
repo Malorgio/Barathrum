@@ -452,12 +452,12 @@ const monta=async()=>{ren=renderer;cam=camera;
      showDialogue('O canal','Água escura e parada. Seu rosto aparece, cansado, e atrás dele, por um instante, outros rostos, de pedra, que não estão em volta.');}));
   /* ================= SONS: gravações (Freesound CC0) em laço ================= */
   const LACOS={ventodeserto:{},areia:{},bazar:{},fonte:{},rola:{}};
-  const laco=(n,alvo)=>{const L=LACOS[n];if(!L.g){if(alvo<=.001||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers[n+'1']);s.loop=true;
-      L.g=ac.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(typeof ambMaster!=='undefined'&&ambMaster?ambMaster:ac.destination);s.start(0,Math.random()*s.buffer.duration*.8);L.s=s;}
+  const laco=(n,alvo)=>{const L=LACOS[n];if(!L.g){if(alvo<=.001||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx;
+      L.g=ac.createGain();L.g.gain.value=0;L.g.connect(typeof ambMaster!=='undefined'&&ambMaster?ambMaster:ac.destination);V8.fio(realAudio.buffers[n+'1'],L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);};
   const sons=(on,p)=>{const[x,z]=local(p.x,p.z),fx=Math.max(-46-x,x-55,0),fz=Math.max(Math.abs(z)-24,0),f=hyp(fx,fz),r=hyp(x-28,z),dia=1-ss(.3,.75,dayCycle.darkness||0),vt=Math.min(1.4,.5+(weather.cur.wind||.4));
     laco('ventodeserto',on?.30*vt*(f<1?.45:1)*ss(370,190,r):0);laco('areia',on?.22*vt*ss(4,40,f)*ss(310,230,r):0);
-    laco('bazar',on?.42*dia*ss(34,4,hyp(Math.max(-34-x,x-34,0),z+18)):0);laco('fonte',on?.3*ss(20,3,hyp(Math.max(-26-x,x-30,0),z)):0);laco('rola',on?.16*dia*ss(30,0,f):0);};
+    laco('bazar',on&&!V8.semGente?.42*dia*ss(34,4,hyp(Math.max(-34-x,x-34,0),z+18)):0);laco('fonte',on?.3*ss(20,3,hyp(Math.max(-26-x,x-30,0),z)):0);laco('rola',on?.16*dia*ss(30,0,f):0);};
   /* do mais perto ao mais longe: o que está na frente poupa o que está atrás */
   let JT=null;const pv=new THREE.Vector3();
   const ordena=()=>{if(!JT){JT=[];raiz.traverse(o=>{if(!o.isMesh||!o.material.isMeshStandardMaterial||o.material.transparent)return;if(/^lod/.test(o.name))return;o.geometry.computeBoundingBox();const b=o.isInstancedMesh?(o.computeBoundingBox(),o.boundingBox):o.geometry.boundingBox;JT.push([o,b]);});for(const l of O.LODS)l.N.forEach((n,i)=>{const d=i?l.N[i-1].ate:0;for(const m of n.V)m.renderOrder=-500+Math.min(300,d+6);});}

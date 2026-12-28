@@ -4,7 +4,7 @@
 {
   const S=V8.salmoura,{OX,OZ}=S,hyp=Math.hypot,{ss}=V8,R=Math.random,BOIA=[OX-62,OZ+186],B=(S.vagas||[]).map(b=>[b.u+OX,b.v+OZ]);let L=null,tS=0,tc=4,tb=3,tr=25;
   const E=S.som={pier:0,n:{corda:0,boia:0,remo:0}};
-  const pier=(alvo,corte)=>{E.pier=alvo;if(!L){if(alvo<=.002||!audioCtx||!realAudio.ready||!started||!realAudio.buffers.pier1)return;const ac=audioCtx,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=V8.semEmenda(realAudio.buffers.pier1);s.loop=true;f.type='lowpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(ambMaster||ac.destination);s.start(0,R()*s.buffer.duration*.8);L={g,f};}
+  const pier=(alvo,corte)=>{E.pier=alvo;if(!L){if(alvo<=.002||!audioCtx||!realAudio.ready||!started||!realAudio.buffers.pier1)return;const ac=audioCtx,f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';g.gain.value=0;f.connect(g);g.connect(ambMaster||ac.destination);V8.fio(realAudio.buffers.pier1,f,1,g.gain);L={g,f};}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.7);L.f.frequency.setTargetAtTime(corte,audioCtx.currentTime,.4);};
   const toca=(n,x,z,o)=>{if(V8.som&&V8.som(n,x,z,o))E.n[n]++;};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((tS+=dt)<.25)return;const q=tS;tS=0;const p=player.pos,on=player.zone==='vila',d=on?hyp(p.x-OX,p.z-OZ-65):1e9;if(d>330){if(L)pier(0,900);return;}

@@ -356,7 +356,9 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 ## Texturas das armas, escudos e armaduras
 
 `assets/textures/item_madeira.jpg` e `item_ferro.jpg`: detalhe de matéria montado a partir de fotos CC0 que já estavam no repositório (madeira, basalto, pedra e ferro das cidades, `rough_wood` da Poly Haven e `Fabric087` do ambientCG). Origem anotada em `previas/itens/LEIA.md`, na branch `itens/concept`.
-### Lago da Revelação (Freesound, CC0 1.0; só na prévia, em `previas/lago-da-revelacao/sons`)
+### Lago da Revelação (Freesound, CC0 1.0; em `previas/lago-da-revelacao/sons`)
+
+Desde 28/12, `chuva1`, `pinho1`, `fogo1`, `trovao1` a `trovao4`, `passo1` a `passo8` e `corre1` a `corre4` tocam também no jogo, em `assets/sons/`.
 
 | Som | Gravação | Autoria |
 |---|---|---|

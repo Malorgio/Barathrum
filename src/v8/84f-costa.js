@@ -120,8 +120,8 @@
       else if(c.v&&n<2&&!c.s){c.s=fazSeixo(a,b);feito=1;}}};
   /* ================= SONS: gravações do Freesound (CC0), cada uma no seu lugar ================= */
   const LA={praia:{},rochedo:{},maraberto:{},gaivota:{}};I.som=LA;
-  const laco=(n,alvo)=>{const L=LA[n];L.alvo=alvo;if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers[n+'1']);s.loop=true;
-      L.g=ac.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||ac.destination);s.start(0,Math.random()*s.buffer.duration*.8);}
+  const laco=(n,alvo)=>{const L=LA[n];L.alvo=alvo;if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,b=realAudio.buffers[n+'1'];
+      L.g=ac.createGain();L.g.gain.value=0;L.g.connect(ambMaster||ac.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.8);};
   const sons=(on,s,p)=>{const k=I.sulK(p.x,p.z),beira=on?ss(230,12,s)*ss(-150,-15,s):0,v=.7+.5*forca,dia=1-ss(.25,.7,dayCycle.darkness||0);
     laco('praia',beira*k*.50*v);laco('rochedo',beira*(1-k)*.50*v);laco('maraberto',on?(ss(-25,-170,s)*.42+ss(460,140,s)*ss(10,90,s)*.12)*v:0);

@@ -204,5 +204,5 @@
       const a=sm.autoUpdate,n=sm.needsUpdate;l.updateMatrixWorld();l.shadow.needsUpdate=true;sm.needsUpdate=true;r0.call(sm,[l],raiz_,c);sm.autoUpdate=a;sm.needsUpdate=n&&false;V8.sombraFogo.n=raiz_.children.length;feito=true;};}
 
   /* o fogo aceso por perto se ouve: acampamento e fogueiras longe da praça */
-  const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!=='vila'||V8.submerso)return;let m=0;for(const f of FO)if(f!==praca)m=Math.max(m,f.k*(1-hyp(player.pos.x-f.x,player.pos.z-f.z)/13));if(m>0)L.g.gain.setTargetAtTime(m*.42,audioCtx.currentTime,.5);};
+  const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!=='vila'||V8.nado&&V8.nado.sub>.5)return;let m=0;for(const f of FO)if(f!==praca)m=Math.max(m,f.k*(1-hyp(player.pos.x-f.x,player.pos.z-f.z)/13));if(m>0)L.g.gain.setTargetAtTime(m*.42,audioCtx.currentTime,.5);};
 }

@@ -12,7 +12,7 @@
     ['galho',p('stecci',-6,-8),40,24,{v:.16}],['tabua',p('kulla',.1,4),30,21,{v:.18,rate:.66}],['ferroFundo',p('anel',0,-10),70,46,{v:.12,rate:.45}],
     ['gotaMina',v(-193,84),14,5,{v:.26}],['tabua',v(-226,96),28,17,{v:.18,rate:.75}],['galho',v(-190,12),30,23,{v:.16}]].map(q=>({q,t:2+A()*q[3]}));
   const laco=(i,n,alvo)=>{S.laco[n+i]=+alvo.toFixed(3);const L=LA[i]||(LA[i]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b){S.falta=n;return;}
-      const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
   const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');},cala=()=>LACO.forEach((q,i)=>{if(S.laco[q[0]+i])laco(i,q[0],0);});setInterval(()=>{if(passando())cala();},250);
   let ac=0;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);if((ac+=dt)<.25||passando())return;const q=ac;ac=0;if(player.zone!=='vila')return cala();const x=player.pos.x,z=player.pos.z;
