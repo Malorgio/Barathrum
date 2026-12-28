@@ -1,6 +1,6 @@
 /* ---------- V8.89zh5 — MORVIEL: A PRÉVIA EM VOLUMES ----------
    A planta cotada (16zh, gerada de previas/morviel/planta.js) manda em tudo. Aqui ela fica em pé com as medidas certas e
-   material de estudo; a obra de verdade, com cantaria, mosaico e gente, é a fase seguinte. Só existe com ?morviel=1. */
+   material de estudo; a obra de verdade, com cantaria, mosaico e gente, é a fase seguinte. Ligada em 28/12/2026; ?morviel=0 desliga. */
 if(V8.MORV){
   const Q=V8.morviel,PL=Q.PL,{ss,mix,clamp,noise}=V8,hyp=Math.hypot,PI=Math.PI,max=Math.max,min=Math.min,abs=Math.abs,sqrt=Math.sqrt,cos=Math.cos,sin=Math.sin;
   /* o mesmo véu do terreno da ilha (21-vale): névoa comum só até 230 m; dali em diante o ar leve do relevo. Sem isto a cidade e a montanha ficavam cinza diante do morro vermelho */
@@ -227,5 +227,6 @@ if(V8.MORV){
   const longe=(x,z)=>hyp(x-6130,z+150);
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>longe(x,z)<900,monta:()=>Q.monta(),pronta:()=>pronta});
   const passo=()=>{const p=player.pos,v=player.zone==='vila',d=v?longe(p.x,p.z):1e9;if(v&&d<1500&&!indo)Q.monta();raiz.visible=pronta&&d<1750;if(Q.fumo)Q.fumo.visible=d<1900;UF.noite.value=dayCycle.darkness||0;if(Q.anda)Q.anda(p);if(raiz.visible&&(!Q.lodX||hyp(p.x-Q.lodX[0],p.z-Q.lodX[1])>6||Q.lodX[2]!==LOD.length)){Q.lodX=[p.x,p.z,LOD.length];for(const[m,x,z,r,mi,so]of LOD){const e=hyp(p.x-x,p.z-z)-r;m.castShadow=so&&e<(mi?30:110);if(mi)m.visible=e<90;}if(Q.caidas)Q.caidas.visible=d<430;}if(d<400)olhaPonte();else baixo=false;};
+  /* no mapa e na bússola, como as outras cidades: a Praça da Coluna */{const F=porId('forum');if(F&&!PLACES.some(p=>p.id==='morviel')){PLACES.push({id:'morviel',name:'Morviel',x:F.x,z:F.z,r:170});V8.lugarTipo.morviel='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:'morviel',x:F.x,z:F.z});}}
   Q.passo=passo;{const A=V8.ambiente,_r=A.ruinas;A.ruinas=(x,z)=>{_r&&_r(x,z);passo();};}
 }
