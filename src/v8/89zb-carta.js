@@ -68,6 +68,23 @@
       torre=(x,y,w,h,p,f)=>{cx(x,y,w,h);ris(x,y,w,h);if(p)ln([[x-w*.18,y-h],[x+w/2,y-h-p],[x+w*1.18,y-h],[x-w*.18,y-h]],1.6,INK,f||INK,.3);else{for(let i=0;i<3;i++)cx(x+w*(i*.4-.02),y-h,w*.22,w*.24);}},
       muro=(x0,x1,y,h)=>{cx(x0,y,x1-x0,h);for(let a=x0;a<x1-4;a+=8)cx(a,y-h,4.4,4);},flama=(x,y,h)=>{ln([[x,y],[x,y-h]],1.4,INK,null,.2);ln([[x,y-h],[x+h*.75,y-h*.8],[x,y-h*.58]],1.1,RED,RED,.3);},cupula=(x,y,a)=>{arco(x,y,a,a*1.05,PI,2*PI,1.7,PAP);ln([[x+a*.35,y-a*.85],[x+a*.5,y-2]],1,INK,null,.3);ln([[x,y-a],[x,y-a*1.5]],1.3,INK,null,.2);};
     F.cidade={
+      /* Morviel: a basílica das três cúpulas no alto, o muro, o farol e a ponte de sete arcos sobre o Braço */
+      morviel(){ln([[-50,8],[-34,-6],[-8,-13],[26,-12],[44,-3],[54,8]],1.6,INK,PAP,.6);torre(-46,2,9,20,0);torre(38,0,9,27,0);flama(42.5,-31,12);
+        cx(-24,-9,50,13);for(let i=0;i<7;i++)arco(-20+i*7,-10,2,6,PI,2*PI,1.1,INK);cupula(-15,-22,9.5);cupula(17,-22,9.5);cx(-9,-22,20,6);cupula(1,-28,13);ln([[-3,-47.500],[5,-47.500]],1.2,INK,null,.1);
+        casa(-34,6,13,7);casa(-14,6,13,7);casa(8,6,13,7);casa(25,7,12,7);muro(-54,56,16,9);cx(-4,16,10,12);arco(1,16,3,7,PI,2*PI,1.3,INK);
+        for(let i=0;i<4;i++)ln([[-54+i*30,26+(i%2)*3],[-42+i*30,26+(i%2)*3]],1.1,INK,null,.4);},
+      /* Lumia não tem chão: disco, cone em camadas e a haste que desce no nevoeiro. O banco de nuvem apaga o mar por trás */
+      lumia(){const nuv=(x0,x1,y,h,n)=>{const q=(x1-x0)/n;g.beginPath();g.moveTo(x0,y);for(let i=0;i<n;i++){const t=(i+.5)/n,a=h*(.45+.55*Math.sin(t*PI))*r(.8,1.2);g.bezierCurveTo(x0+q*(i-.12),y-a,x0+q*(i+1.12),y-a,x0+q*(i+1),y+r(-1,1));}g.fillStyle=PAP;g.fill();g.strokeStyle=INK;g.lineWidth=1.5;g.stroke();for(let i=0;i<n;i++)if(i%2)arco(x0+q*(i+.55),y-h*.2,q*.26,h*.22,PI*1.05,PI*1.8,1);};
+        {const G=g.createRadialGradient(0,0,20,0,0,92);G.addColorStop(0,'rgba(228,213,177,.8)');G.addColorStop(.6,'rgba(228,213,177,.4)');G.addColorStop(1,'rgba(228,213,177,0)');g.save();g.translate(0,-6);g.scale(1,.66);g.fillStyle=G;g.fillRect(-92,-92,184,184);g.restore();}
+        nuv(-84,-22,6,15,5);nuv(26,86,2,14,5);
+        ln([[-1.8,8],[-.7,32],[.7,32],[1.8,8]],1.3,INK,INK,.1);
+        const A=[[50,-24],[47,-17],[39,-10],[28,-3],[14,4],[3,9]];for(let i=0;i<5;i++){const[a,y]=A[i],[b,w]=A[i+1];ln([[-a,y],[-b,w],[b,w],[a,y],[-a,y]],1.5,INK,PAP,.3);for(let j=0;j<5-i*.6;j++){const x=a*(.2+j*.17);if(x<b)ln([[x,y+1],[x-1.5,w-1]],1,INK,null,.25);}}
+        for(const x of[-22,-3,16])ln([[x,-14],[x+6,-14]],2,RED,null,.2);
+        arco(0,-24,50,7.5,0,2*PI,1.8,PAP);
+        for(const x of[-29,18]){cx(x,-26,11,12);ris(x,-26,11,12);cupula(x+5.5,-38,6.5);}
+        cx(-13,-23,26,17);for(let i=0;i<5;i++)ln([[-9+i*4.6,-24],[-9+i*4.6,-38]],1,INK,null,.2);ln([[-15,-40],[15,-40]],1.8,INK,null,.2);cupula(0,-40,14);ln([[0,-60],[0,-69]],1.5,INK,null,.1);ln([[-2,-23],[-2,-31],[2,-31],[2,-23],[-2,-23]],1,RED,RED,.1);
+        for(const[x,h]of[[-44,17],[-39,23],[-34,18],[34,18],[39,24],[44,16]])ln([[x-2.4,-23],[x,-23-h],[x+2.4,-23],[x-2.4,-23]],1.1,INK,INK,.3);
+        nuv(-62,-4,28,14,5);nuv(2,64,27,15,5);nuv(-34,36,37,13,6);},
       outra(){muro(-46,46,16,10);torre(-34,8,12,28,16);torre(22,8,12,32,18);cx(-14,6,28,18);torre(-6,4,13,40,24);casa(-52,24,16,9);casa(36,24,16,9);},
       aldermere(){casa(-46,2,16,9);casa(26,2,17,9);casa(-60,11,17,9);casa(44,12,16,8);cx(-8,0,30,17);ln([[-10,-17],[-4,-29],[18,-29],[24,-17],[-10,-17]],1.6,INK,PAP,.3);for(let i=0;i<5;i++)ln([[4+i*4,-18],[2+i*3.6,-28]],.95,INK,null,.2);torre(-22,2,13,36,30);flama(-15.5,-64,13);casa(-38,18,18,10);casa(-14,20,18,10);casa(12,19,18,10);
         g.beginPath();g.moveTo(-70,23);g.bezierCurveTo(-30,33,20,20,70,29);g.strokeStyle=INK;g.lineWidth=1.6;g.stroke();},
@@ -106,15 +123,15 @@
     const salto=P=>Math.max(1,Math.round(5/(hyp(P[1][0]-P[0][0],P[1][1]-P[0][1])*sc)));
     for(const A of D.rios){const s=salto(A.p),w=Math.max(ilha?3.4:4.5,(A.w||12)*sc);caminho(A.p,s);g.strokeStyle=INK;g.lineWidth=w+2.8;g.stroke();caminho(A.p,s);g.strokeStyle='#cfc5a6';g.lineWidth=w;g.stroke();passa(A.p,w/2+3,4);}yield;
     /* ---- estradas: tracejado de almagre; trilha em pontos ---- */
-    const TK=D.estradas.map(e=>({...e,s:salto(e.p)}));for(const e of TK){passa(e.p,ilha?5:8,2);}
+    const TK=D.estradas.map(e=>{const p=ilha&&e.pi||e.p;return{...e,p,s:salto(p)};});for(const e of TK){passa(e.p,ilha?5:8,2);}
     /* ---- nomes primeiro: o resto se arruma em volta ---- */
     const NO=[],tam=(t,f,sp)=>{g.font=f;g.letterSpacing=sp+'px';const w=g.measureText(t).width;g.letterSpacing='0px';return w;};
     const poe=(t,x,y,f,o={})=>{const h=parseFloat(/([\d.]+)px/.exec(f)[1]),sp=o.sp||0,L=t.split('\n'),w=Math.max(...L.map(q=>tam(q,f,sp)));NO.push({L,x,y,f,h,sp,cor:o.cor||INK,al:o.al||1});marca(x-w/2-7,y-h*.82,x+w/2+7,y+h*.3+(L.length-1)*h*1.05,8);return true;};
     const livre=(x0,y0,x1,y1)=>x0>46&&y0>46&&x1<W-46&&y1<H-46&&!ha(x0,y0,x1,y1,8|16);
-    const VC=D.cidades.filter(c=>{const x=X(c.x),y=Y(c.z);return x>30&&y>40&&x<W-30&&y<H-30;}),ck=ilha?1.2:1.9;
+    const VC=D.cidades.filter(c=>{if(c.ceu&&!ilha)return false;/* a que flutua não tem lugar no chão: só na carta da ilha */const x=X(c.x),y=Y(c.z);return x>30&&y>40&&x<W-30&&y<H-30;}),ck=ilha?1.2:1.9;
     marca(0,0,W,40,16);marca(...v.titulo,16);marca(...v.rosa,16);marca(40,H-130,90+(ilha?4000:800)*sc,H-40,16);
-    for(const c of VC){const x=X(c.x),y=Y(c.z);marca(x-60*ck,y-66*ck,x+60*ck,y+26*ck,16);}
-    for(const c of VC){const x=X(c.x),y=Y(c.z)+(26*ck)+(ilha?26:38);poe(c.n.toUpperCase(),clamp(x,150,W-150),y,(ilha?'600 29px':'600 42px')+' Cinzel,serif',{sp:ilha?2:4,cor:RED});}
+    for(const c of VC){const x=X(c.x),y=Y(c.z);marca(x-60*ck,y-66*ck,x+60*ck,y+26*ck,16);if(c.ceu)marca(x-90*ck,y-70*ck,x+90*ck,y+40*ck,16);}
+    for(const c of VC){const x=X(c.x),y=Y(c.z)+((c.ceu?38:26)*ck)+(ilha?26:38);poe(c.n.toUpperCase(),clamp(x,150,W-150),y,(ilha?'600 29px':'600 42px')+' Cinzel,serif',{sp:ilha?2:4,cor:RED});}
     for(const q of D.regioes){const x=X(q.x),y=Y(q.z);if(x<120||y<70||x>W-120||y>H-60)continue;const f=(q.mar?'italic 400 ':'italic 500 ')+((ilha?(q.mar?28:q.g?42:33):(q.mar?40:54)))+'px Alegreya,Georgia,serif';if(ilha||!ha(x-160,y-40,x+160,y+16,8|16))poe(q.n,x,y,f,{sp:ilha?(q.mar?2:5):7,al:q.mar?.85:1});}
     const LG=[];for(const p of D.lugares){const x=X(p.x),y=Y(p.z);if(x<60||y<60||x>W-60||y>H-60)continue;if(ha(x-12,y-16,x+12,y+6,16))continue;LG.push([p,x,y]);marca(x-13,y-19,x+13,y+7,ilha?64:16);}
     for(const[p,x,y]of LG){const h=ilha?21:31,f='italic 500 '+h+'px Alegreya,Georgia,serif',w=tam(p.n,f,0)/2;for(const[a,b]of[[0,h*1.15],[0,-h],[1,h*.25],[-1,h*.25],[.7,h*1.2],[-.7,h*1.2],[0,h*2]]){const px=x+a*(w+20),py=y+b;if(livre(px-w-4,py-h*.78,px+w+4,py+h*.28)){poe(p.n,px,py,f);p.ok=1;break;}}}
@@ -133,7 +150,7 @@
     {const d=ilha?25:44;let n=0;for(let y=50;y<H-40;y+=d*.72,n++)for(let x=44+(n%2)*d/2;x<W-40;x+=d){const a=x+r(-7,7)*k,b=y+r(-5,5)*k;if(mar(a,b)*sc<10*k||ha(a-9*k,b-12*k,a+9*k,b+5*k,2|4|8|16|32))continue;const q=R();
         if(pe('brejo',a,b)>.45){if(q<.62)T.push([b,q<.54?'junco':'seca',a,(q<.54?10:19)*k]);}else if(pe('areia',a,b)>.5){if(q<.55)T.push([b,q<.3?'duna':'pontos',a,12*k]);}else if(pe('cinza',a,b)>.45){if(q<.62)T.push([b,q<.13?'seca':'pontos',a,(q<.13?17:9)*k]);}else if(pe('seco',a,b)>.5){if(q<.36)T.push([b,q<.05?'pedra':'pontos',a,(q<.05?17:8)*k]);}else if(pe('capim',a,b)>.5&&q<.07)T.push([b,'copa',a,14*k]);}yield;}
     /* a estrada passa por baixo do que está na frente dela */
-    for(const e of TK){caminho(e.p,e.s);g.setLineDash(e.t?[1,6*k]:[9*k,6*k]);g.lineWidth=e.t?2.5*k:2.3*k;g.strokeStyle=e.t?INK:RED;g.stroke();}g.setLineDash([]);yield;
+    for(const e of TK){if(e.ponte){/* ponte de pedra: dois parapeitos e os pilares */const[a,b]=[e.p[0],e.p[e.p.length-1]],x0=X(a[0]),y0=Y(a[1]),x1=X(b[0]),y1=Y(b[1]),q=hyp(x1-x0,y1-y0)||1,ux=(x1-x0)/q,uy=(y1-y0)/q,l=3.4*k;g.setLineDash([]);ln([[x0-uy*l,y0+ux*l],[x1-uy*l,y1+ux*l],[x1+uy*l,y1-ux*l],[x0+uy*l,y0-ux*l],[x0-uy*l,y0+ux*l]],1.5*k,INK,PAP,.2);for(let i=9*k;i<q-3;i+=9*k)ln([[x0+ux*i-uy*l,y0+uy*i+ux*l],[x0+ux*i-uy*l,y0+uy*i+ux*l+3.5*k]],1.6*k,INK,null,.2);continue;}caminho(e.p,e.s);g.setLineDash(e.t?[1,6*k]:[9*k,6*k]);g.lineWidth=e.t?2.5*k:2.3*k;g.strokeStyle=e.t?INK:RED;g.stroke();}g.setLineDash([]);yield;
     T.sort((a,b)=>a[0]-b[0]);let n=0;for(const[y,t,x,h]of T){F[t](x,y,h);if(++n%60===0)yield;}
     const em=(x,y,s,f)=>{g.save();g.translate(x,y);g.scale(s,s);f();g.restore();};
     for(const c of VC)em(X(c.x),Y(c.z),ck*.86,()=>(F.cidade[c.id]||F.cidade.outra)());yield;

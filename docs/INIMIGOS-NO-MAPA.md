@@ -119,3 +119,7 @@ O que cada corpo custa para carregar: quase todos param a tela menos de 0,1 s; n
 **Em aberto:** nas medidas apareceram paradas isoladas de 1 a 14 s. As de código do jogo vieram logo depois de o teste viajar de um salto para outro canto da ilha. Nas outras o código quase não trabalhou (cerca de 10 ms), e algumas vieram sem nenhum inimigo com corpo. Uma, de 1,7 s, veio 2 s depois de os assassinos ficarem prontos, então não está provado que os inimigos não contribuam. Falta medir andando a pé, com o Mac livre.
 
 A cópia de um save abriu com a versão enviada, sem erro, e o `conferir` do console não acusou nada fora.
+
+## Consertado em 28/12/2026
+
+`C0.agua is not a function`, repetido a cada quadro: um bando de vazios recolhido longe do jogador ainda perguntava pela água, e `V8.nenhures()` (`88y0-molde.js`) não sabia responder. Agora responde que é seco.
