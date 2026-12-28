@@ -16,7 +16,7 @@
   const mb=new Uint8Array(NM*NM*4);for(let j=0;j<NM;j++)for(let i=0;i<NM;i++){const x=((i+.5)/NM-.5)*LT,z=((j+.5)/NM-.5)*LT;['cinza','brejo','areia','gelo'].forEach((n,q)=>mb[(j*NM+i)*4+q]=V8.relevo.peso(n,x,z)*255);}
   const mq=new THREE.DataTexture(mb,NM,NM,THREE.RGBAFormat);mq.minFilter=mq.magFilter=THREE.LinearFilter;mq.needsUpdate=true;
   /* camadas 0-7 cor, 8-15 relevo: urze com pedra, relva, capim seco, chão de bosque, rocha, falésia com musgo, neve, cascalho */
-  /* 16 a 19: pele e veio das serras (89zl) */const S=512,NC=8,D=new Uint8Array(S*S*4*(NC*2+4)),ar=new THREE.DataArrayTexture(D,S,S,NC*2+4);ar.wrapS=ar.wrapT=THREE.RepeatWrapping;ar.minFilter=THREE.LinearMipmapLinearFilter;ar.magFilter=THREE.LinearFilter;ar.generateMipmaps=true;ar.anisotropy=8;
+  /* 16 a 19: pele e veio das serras (89zl); 20 a 22: máscaras de neve das serras frias (89xa) */const S=512,NC=8,D=new Uint8Array(S*S*4*(NC*2+7)),ar=new THREE.DataArrayTexture(D,S,S,NC*2+7);ar.wrapS=ar.wrapT=THREE.RepeatWrapping;ar.minFilter=THREE.LinearMipmapLinearFilter;ar.magFilter=THREE.LinearFilter;ar.generateMipmaps=true;ar.anisotropy=8;
   D.fill(128);const gn={value:Array.from({length:NC},()=>new THREE.Vector3(4,4,4))};
   const U=V8.chaoU={ar:{value:ar},mk:{value:mk},mq:{value:mq},gn,neveK:{value:1}};
   const im=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=u;});
@@ -26,7 +26,7 @@
   /* ---- a função de cor, igual nos dois materiais ---- */
   /* em volta de Morviel a pedra tem ferro: o paredão e o cascalho puxam para o vermelho da montanha */
   const FE=V8.MORV?`{float mv=1.-smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));if(mv>0.){vec3 ver=mix(vec3(1.22,.90,.78),vec3(1.72,.82,.58),smoothstep(.40,.64,n1*.45+n3*.30+.25*fract(p.y/12.+n1*2.4)));c*=mix(vec3(1.),ver,mv*rk);c*=mix(vec3(1.),vec3(1.34,.92,.74),mv*cs*(1.-rk));/* relva queimada: palha, oliva e ferrugem em manchas largas, no lugar do verde da ilha */float lv=dot(c,vec3(.30,.55,.15));vec3 rv=mix(mix(vec3(1.42,.97,.52),vec3(1.22,1.00,.58),smoothstep(.45,.62,n3)),vec3(1.68,.80,.46),smoothstep(.44,.62,n1*.6+n2*.4));c=mix(c,lv*rv,mv*.96*(1.-rk)*(1.-cs));}}`:'';
-  const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR;
+  const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR,ilD;
     float ilH(vec2 a){a=fract(a*vec2(.1031,.1130));a+=dot(a,a.yx+33.33);return fract((a.x+a.y)*a.x*7.13);}float ilV(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(ilH(i),ilH(i+vec2(1,0)),f.x),mix(ilH(i+vec2(0,1)),ilH(i+1.),f.x),f.y);}
     vec3 ilT(int k,vec2 u,vec2 a,vec2 b){vec3 c=textureGrad(ar,vec3(u,float(k)),a,b).rgb;return min(c*c*gn[k],vec3(3.));}
     vec2 ilB(int k,vec2 u,vec2 a,vec2 b){return textureGrad(ar,vec3(u,float(k+8)),a,b).xy*2.-1.;}
@@ -35,7 +35,8 @@
     /* w posição, n normal, M mapa, n1 e n2 ruídos largo e curto, d distância do olho */
     vec3 ilhaCor(vec3 p,vec3 n,vec4 M,float n1,float n2,float n3,float d){
       ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);/* o chão inteiro lê as fotos num plano levemente torcido: a fileira de azulejo não fecha linha em lugar nenhum */w+=(vec2(ilV(w/34.+3.),ilV(w.yx/34.+17.))-.5)*11.+(vec2(ilV(w/9.+5.),ilV(w.yx/9.+11.))-.5)*1.8;float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d),pr=1.-smoothstep(9.,26.,d),lj=smoothstep(30.,120.,d);/* lj: ao longe o relevo da foto, de seis a vinte metros, virava fileira penteada na encosta: some, e fica o relevo do morro */
-      float sl=1.-n.y+(n2-.5)*.07+(n1-.5)*.05,rk=smoothstep(.17,.30,sl),cs=smoothstep(.09,.17,sl)*(1.-rk);
+      vec4 Q=texture(mq,w/${LT}.+.5);float se=clamp((seco-Q.b-.45*Q.r)/.65,0.,1.),ds=smoothstep(.2,.7,Q.b),de=max(ds,smoothstep(.2,.6,se));ilD=de;/* se: deserto rochoso; ds: areia; de: qualquer dos dois */
+      float sl=1.-n.y+(n2-.5)*.07+(n1-.5)*.05,rk=smoothstep(.17+.05*ds,.30+.06*ds,sl),cs=smoothstep(.09+.05*ds,.17+.05*ds,sl)*(1.-rk);
       cs=max(cs,cd*smoothstep(70.,120.,p.y+(n1-.5)*70.)*(1.-rk)*.85);
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);
       /* relva: a foto larga dá as manchas do morro, a miúda dá a folha de perto */
@@ -50,28 +51,42 @@
         float ur=smoothstep(.56,.68,z1+(n2-.5)*.30)*(1.-smoothstep(.10,.2,sl)*.5),pa=smoothstep(.55,.70,z2)*(1.-ur),fu=smoothstep(.44,.30,z2)*(1.-ur);
         vec3 uz=mix(vec3(1.02,.80,.66),vec3(.70,.72,.46),smoothstep(.35,.65,n2));re=mix(re,lu*uz*(.62+.45*n2),ur*.80);re=mix(re,lu*vec3(1.42,1.20,.74),pa*.55);re=mix(re,re*vec3(.60,.74,.58),fu*.65);}
       if(seco>0.){vec3 e=mix(ilP(2,w,1./5.5,gx,gy,n1),vec3(.64+.56*n1),lj)*vec3(.215,.185,.125)*(.8+.4*n3);re=mix(re,e,seco*smoothstep(.12,.42,n2+seco*.35));}
-      c=re;vec4 Q=texture(mq,w/${LT}.+.5);
+      c=re;
       /* brejo: turfa escura e encharcada, com poça; cinza: pó escuro com veio claro; areia: ondulada pelo vento */
       if(Q.g>.02){float k=smoothstep(.15,.6,Q.g+(n2-.5)*.4);vec3 e=mix(ilP(3,w,1./5.,gx,gy,n1),vec3(.60+.64*n1),lj)*vec3(.062,.060,.036);float po=smoothstep(.56,.66,n1*.6+n2*.4)*smoothstep(.06,.02,sl);e=mix(e,vec3(.030,.034,.028),po*.7);c=mix(c,mix(re*vec3(.72,.80,.60),e,smoothstep(.36,.60,n3*.5+n2*.5)+po*.5),k);ilR=mix(ilR,.35,po*k);}
       if(Q.r>.02){float k=smoothstep(.12,.6,Q.r+(n2-.5)*.4);vec3 e=mix(ilP(7,w,1./7.,gx,gy,n1),vec3(.60+.64*n1),lj*.8);e=vec3(dot(e,vec3(.333)))*mix(vec3(.040,.038,.038),vec3(.105,.100,.096),smoothstep(.45,.72,n1*.5+n3*.5));c=mix(c,e,k);ilN=mix(ilN,ilB(7,w/7.,gx/7.,gy/7.)*.8,k);}
-      if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4),o=sin((w.x*.8+w.y*.6)*5.2+n1*22.+n2*5.);vec3 e=vec3(.42,.31,.155)*(.84+.3*n1)*(1.+o*.05*pt);c=mix(c,e,k);ilN=mix(ilN,vec2(.8,.6)*o*.22*pt,k);}
+      /* deserto rochoso: planície de cascalho pardo, barro claro nas baixas, entulho ferroso ao pé das pedras e palha rala */
+      if(se>.02){float k=smoothstep(.12,.55,se+(n2-.5)*.4),z1=ilV(w/170.+4.)*.6+ilV(w.yx/61.+9.)*.4+(n1-.5)*.25,z2=ilV(w.yx/118.+21.)*.62+ilV(w/39.+2.)*.38+(n2-.5)*.22;
+        float ca=smoothstep(.42,.66,ilV(w/19.+6.)*.6+ilV(w.yx/7.3)*.4+(n2-.5)*.3)*.85+.08;/* o cascalho vem em mancha; no meio é barro batido com grão miúdo */vec3 e=mix(vec3(1.),mix(ilP(7,w,1./3.3,gx,gy,n1),vec3(.80+.36*n1),lj*.85),ca);e=mix(vec3(dot(e,vec3(.333))),e,.25);if(pr>0.)e*=mix(vec3(1.),ilT(7,w*1.27,gx*1.27,gy*1.27)*.38+.62,pr);
+        vec3 t=mix(vec3(.196,.162,.118),vec3(.262,.219,.158),smoothstep(.50,.68,z1));t=mix(t,vec3(.160,.128,.098),smoothstep(.55,.70,z2)*.75);t=mix(t,vec3(.232,.196,.118),smoothstep(.40,.28,z2)*.6);
+        c=mix(c,e*t*(.80+.40*n3),k);ilN=mix(ilN,ilB(7,w/3.3,gx/3.3,gy/3.3)*.75*ca*(1.-lj)+ilB(7,w*1.27,gx*1.27,gy*1.27)*.45*pr,k);}
+      /* areia: crista clara, baixa com cascalho escuro, mancha parda; a ondulação do vento é torcida, some em manchas e nunca fecha régua */
+      if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4);vec2 v=vec2(w.x*.8+w.y*.6,w.y*.8-w.x*.6);float z1=ilV(v/vec2(190.,120.)+3.)*.6+ilV(v.yx/57.+8.)*.4+(n1-.5)*.2,rg=smoothstep(.57,.70,ilV(w/150.+13.)*.6+ilV(w.yx/43.+5.)*.4+(n2-.5)*.18)*(1.-smoothstep(.03,.09,sl));
+        vec3 e=mix(vec3(.312,.248,.158),vec3(.398,.326,.216),smoothstep(.36,.64,z1));e=mix(e,vec3(.285,.212,.140),smoothstep(.60,.74,n3*.5+n2*.5)*.55);e*=.86+.28*n1;
+        float mi=(1.-smoothstep(12.,42.,d))*smoothstep(.26,.48,ilV(w/23.+1.)),me=(1.-smoothstep(50.,150.,d))*smoothstep(.38,.62,ilV(w/71.+6.)),f1=v.x*13.+ilV(v*vec2(.9,.35))*7.+ilV(v/6.)*11.,f2=v.x*2.1+ilV(v*vec2(.16,.07))*10.+n1*9.,o1=sin(f1),o2=sin(f2),f3=(w.x*.8+w.y*.6)*5.2+n1*22.+n2*5.+ilV(v/11.)*4.,o3=sin(f3),mm=(1.-smoothstep(55.,165.,d))*smoothstep(.24,.50,ilV(w/47.+17.));/* f3: a onda de um metro, que se lê a cem passos */
+        e*=1.+o1*.07*mi+o2*.05*me+o3*.06*mm;if(pt>0.){/* grão: sem ele a duna na sombra ficava lisa como cera */vec3 q=ilT(7,w*.57,gx*.57,gy*.57);e*=mix(1.,dot(q,vec3(.333))*.22+.78,pt);if(pr>0.)e*=mix(1.,dot(ilT(3,w*2.1,gx*2.1,gy*2.1),vec3(.333))*.26+.74,pr);}vec2 rn=vec2(.8,.6)*(cos(f1)*.34*mi+cos(f2)*.18*me+cos(f3)*.30*mm);if(pr>0.)rn+=ilB(3,w*2.1,gx*2.1,gy*2.1)*.22*pr;
+        if(rg>.01){vec3 g=mix(ilP(7,w,1./3.9,gx,gy,n2),vec3(.70+.5*n1),lj);g=mix(vec3(1.),mix(vec3(dot(g,vec3(.333))),g,.25),.7)*vec3(.246,.200,.138);e=mix(e,g,rg*.7);rn=mix(rn,ilB(7,w/3.9,gx/3.9,gy/3.9)*.45*(1.-lj),rg*.7);}
+        c=mix(c,e,k);ilN=mix(ilN,rn,k);}
       if(bo>0.){vec3 e=ilP(3,w,1./4.2,gx,gy,n1);/* de longe a foto de 4 m virava fileira no morro: entra a mesma foto maior e virada, com mancha de ruído */float lb=smoothstep(12.,48.,d);if(lb>0.)e=mix(e,ilP(3,w.yx,1./17.3,gx.yx,gy.yx,n2)*(.74+.52*n1),lb*.85);e*=vec3(.082,.074,.042);c=mix(c,e,bo);ilN=mix(ilN,ilB(3,w/4.2,gx/4.2,gy/4.2),bo*pt);}
-      if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);vec2 cb=ilB(7,w/6.,gx/6.,gy/6.);/* de perto, o cascalho em tamanho de mão */if(pr>0.){e*=mix(vec3(1.),ilT(7,w*.71,gx*.71,gy*.71)*.65+.35,pr);cb+=ilB(7,w*.71,gx*.71,gy*.71)*pr*.8;}if(lj>0.)e=mix(e,(ilP(4,w.yx,1./41.,gx.yx,gy.yx,n2)*.5+.5)*vec3(.132,.124,.110)*(.62+.76*n1),lj*.9);c=mix(c,e,cs*.9);ilN=mix(ilN,cb*(1.-lj),cs);}
+      if(cs>0.){vec3 e=ilP(7,w,1./6.,gx,gy,n1)*vec3(.132,.124,.110);vec2 cb=ilB(7,w/6.,gx/6.,gy/6.);/* de perto, o cascalho em tamanho de mão */if(pr>0.){e*=mix(vec3(1.),ilT(7,w*.71,gx*.71,gy*.71)*.65+.35,pr);cb+=ilB(7,w*.71,gx*.71,gy*.71)*pr*.8;}e*=mix(vec3(1.),mix(vec3(1.88,1.64,1.30),vec3(2.15,1.85,1.38),ds),de);if(lj>0.)e=mix(e,(ilP(4,w.yx,1./41.,gx.yx,gy.yx,n2)*.5+.5)*vec3(.132,.124,.110)*(.62+.76*n1)*mix(vec3(1.),mix(vec3(1.88,1.64,1.30),vec3(2.15,1.85,1.38),ds),de),lj*.9);c=mix(c,e,cs*.9*(1.-.5*de-.3*ds));ilN=mix(ilN,cb*(1.-lj),cs*(1.-.55*de-.3*ds));}
       ilR=min(ilR,.95);
       if(rk>0.){/* paredão: a foto em pé, dos dois lados, pelo rumo da encosta */
         vec3 bw=pow(abs(n),vec3(3.));bw.y*=.35;bw/=bw.x+bw.y+bw.z;vec3 e=vec3(0.);vec2 bb=vec2(0.);vec3 q=p,qx=dFdx(p),qy=dFdy(p);
         float g=mix(1./13.,1./34.,smoothstep(70.,260.,d));/* longe a pedra se lê em bloco maior */
-        int kp=cd>.5?4:5;float lo=smoothstep(45.,170.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
+        int kp=cd>.5||de>.35?4:5;float lo=smoothstep(45.,170.,d);/* longe, duas leituras em escala e giro diferentes: o paredão não vira azulejo */
         if(bw.x>.08){vec3 t=ilT(kp,q.zy*g,qx.zy*g,qy.zy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yz*g*.37+.3,qx.yz*g*.37,qy.yz*g*.37)*1.4)*.42,lo);e+=t*bw.x;bb+=ilB(kp,q.zy*g,qx.zy*g,qy.zy*g)*bw.x;}
         if(bw.z>.08){vec3 t=ilT(kp,q.xy*g,qx.xy*g,qy.xy*g);if(lo>0.)t=mix(t,(t+ilT(4,q.yx*g*.37+.6,qx.yx*g*.37,qy.yx*g*.37)*1.4)*.42,lo);e+=t*bw.z;bb+=ilB(kp,q.xy*g,qx.xy*g,qy.xy*g)*bw.z;}
         if(bw.y>.08){e+=ilT(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;bb+=ilB(4,q.xz*g,qx.xz*g,qy.xz*g)*bw.y;}
         e/=max(.01,bw.x*step(.08,bw.x)+bw.y*step(.08,bw.y)+bw.z*step(.08,bw.z));
         if(pt>0.){vec2 u=(bw.x>bw.z?q.zy:q.xy)*.28,a=(bw.x>bw.z?qx.zy:qx.xy)*.28,b=(bw.x>bw.z?qy.zy:qy.xy)*.28;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pt);bb+=ilB(4,u,a,b)*pt*.7;/* e a fratura miúda a um passo da pedra */if(pr>0.){u=u.yx*3.6+.21;a=a.yx*3.6;b=b.yx*3.6;e*=mix(vec3(1.),ilT(4,u,a,b)*.6+.4,pr);bb+=ilB(4,u,a,b).yx*pr*.7;}}
         {/* encosta média não é paredão: ao longe a foto em pé virava hachura. O penhasco de verdade guarda o desenho */float me=lj*(1.-smoothstep(.34,.52,1.-n.y));bb*=1.-.92*me;e=mix(e,vec3(.62+.60*n1)*mix(vec3(1.),e,.18),me*.85);}
-        float gr=dot(e,vec3(.333));e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);e*=.82+.36*n1;
+        float gr=dot(e,vec3(.333));e=mix(vec3(gr),e,mix(.55,.12,cd))*mix(vec3(.128,.126,.112),vec3(.118,.120,.126),cd);
+        /* paredão do deserto: arenito e granito pardos em camadas deitadas, sem limo */
+        if(de>0.){float ca=ilV(vec2(p.y*.55+n1*4.+(p.x+p.z)*.03,3.))*.6+ilV(vec2(p.y*1.7+n2*2.,9.))*.4;vec3 t=mix(vec3(.236,.196,.148),vec3(.318,.258,.174),ds)*mix(1.,mix(.72,1.20,smoothstep(.32,.66,ca)),smoothstep(.32,.55,1.-n.y));e=mix(e,mix(vec3(1.),vec3(clamp(gr,.35,1.5)),mix(.62,.26,lj))*t,de);/* de longe a mancha escura da foto lia como sujeira */}
+        e*=.82+.36*n1;
         c=mix(c,e,rk);ilN=mix(ilN,bb*1.3,rk);}
       ${FE}
-      float hn=mix(p.y-70.,p.y,cd)+smoothstep(.28,.62,Q.a)*225./* a neve do chão chega onde a árvore e a pedra já estão nevadas */+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)));/* na cinza da caldeira a neve não para */
+      float hn=mix(p.y-70.,p.y,cd)+smoothstep(.28,.62,Q.a)*225./* a neve do chão chega onde a árvore e a pedra já estão nevadas */+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)))*(1.-ds)*(1.-de*smoothstep(430.,330.,p.y));/* e no deserto não neva *//* na cinza da caldeira a neve não para */
       /* o vento raspa a neve do alto das ondas: aparece a terra gelada, em faixas */nv*=1.-.88*smoothstep(.57,.70,n2*.62+n3*.30+.12*sin(w.x*.21+w.y*.34+n1*9.))*smoothstep(.02,.10,sl+.05*n1);
       if(nv>0.){float cr=.5+.5*sin((w.x*.42+w.y*.91)*.62+n1*15.+n2*5.);/* o risco preto da foto some; ficam a crista que o vento deixa e o fundo azulado */vec3 e=mix(vec3(1.),ilP(6,w,1./9.,gx,gy,n1),.62)*mix(vec3(.36,.42,.51),vec3(.54,.565,.60),smoothstep(.25,.75,n3*.6+n2*.4))*(1.-.26*pt*smoothstep(.45,.95,cr))*(.80+.34*n2);c=mix(c,e,nv);ilN=mix(ilN,ilB(6,w/9.,gx/9.,gy/9.)*1.9+ilB(6,w/2.1,gx/2.1,gy/2.1)*1.2*pt+vec2(.42,.91)*(cos((w.x*.42+w.y*.91)*.62+n1*15.+n2*5.)*.46*pt+cos((w.x*.42+w.y*.91)*.13+n1*11.)*.34),nv);ilR=mix(ilR,.75,nv);}
       return c;}`;
@@ -79,8 +94,8 @@
   {const m=V8.chaoLonge,o=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{o(sh,r);Object.assign(sh.uniforms,U);let f=sh.fragmentShader;const a='float flatK=smoothstep(0.965';if(f.split(a).length!==2)throw new Error('chão de perto: gancho mudou');
     f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace('float pud=max(','float pud=(1.-ilSeca)*max(').replace(a,`float ilSeca=0.;{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);ilSeca=max(smoothstep(.10,.35,Qe.b),max(smoothstep(.2,.5,Qe.r),(1.-smoothstep(.15,.45,M.a))*smoothstep(0.,.3,M.r)))*(1.-uWet);/* terra seca não guarda poça */float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
         /* a estrada das terras novas é terra batida com cascalho, na cor do bioma, e não barro com folha */
-        {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);
-          vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.330,.245,.135),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
+        {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);e=mix(e,vec3(.9),.6*smoothstep(.15,.6,Qe.b));
+          vec3 t=mix(vec3(.150,.122,.092),vec3(.092,.086,.082),smoothstep(.15,.6,Qe.r));t=mix(t,vec3(.292,.236,.156),smoothstep(.15,.6,Qe.b));t=mix(t,vec3(.085,.078,.066),smoothstep(.2,.6,Qe.g));col=mix(col,e*t*(.78+.44*n1),ke);}}
         M.r=max(M.r,arK);/* a areia vai até o pé da cidade */
         /* paredão da terra antiga: a foto vinha de cima e esticava em risca. Ali entra a pedra em pé das terras novas; a vila e o entorno ficam como são */
         float paK=smoothstep(.10,.20,1.-normalize(vWN).y+(n2-.5)*.05)*smoothstep(420.,560.,length(w));M.r=max(M.r,paK);
@@ -96,8 +111,8 @@
         float bo=smoothstep(.2,.55,M.g)*smoothstep(500.,1000.,vDs);e=mix(e,vec3(.036,.047,.028)*(.55+n2),bo*.85);${V8.MORV?'{float mv=1.-smoothstep(800.,1180.,length(vWp.xz-vec2(5930.,-230.)));e=mix(e,mix(vec3(.052,.046,.028),vec3(.082,.046,.028),smoothstep(.45,.62,n2))*(.55+n2),bo*.85*mv);}':''}
         float su=smoothstep(3300.,3750.,vWp.z)*smoothstep(-2350.,-1750.,vWp.x)*smoothstep(3750.,3050.,vWp.x),y=vWp.y+1.5+(n2-.5)*1.2,sx=(1.-smoothstep(mix(-3.5,-1.4,su),mix(-2.3,.2,su),y))*step(M.b,.45);
         vec3 px=mix(vec3(.118,.112,.102),vec3(.052,.050,.047),1.-smoothstep(-6.,-5.1,y))*(.7+n2*.6);
-        e=mix(e,px,sx);float ck=max(smoothstep(0.,.55,M.r),smoothstep(.30,.12,1.-normalize(vWn).y)*step(4.2e6,dot(vWp.xz,vWp.xz)));e*=mix(1.45,1.,smoothstep(0.,.55,M.r));diffuseColor.rgb=mix(diffuseColor.rgb,e,ck);ilN*=ck;}`).replace('normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);','normal=normalize(normal+(viewMatrix*vec4(bp+vec3(ilN.x,0.,ilN.y)*.7*fdR,0.0)).xyz);');};m.customProgramCacheKey=()=>'v8serra-ilha';m.needsUpdate=true;}return ad.call(this,o);};}
+        e=mix(e,px,sx);float ck=max(smoothstep(0.,.55,M.r),smoothstep(.30,.12,1.-normalize(vWn).y)*step(4.2e6,dot(vWp.xz,vWp.xz)));e*=mix(1.45,1.,smoothstep(0.,.55,M.r));diffuseColor.rgb=mix(diffuseColor.rgb,e,ck);ilN*=ck;}`).replace('normal=normalize(normal+(viewMatrix*vec4(bp,0.0)).xyz);','normal=normalize(normal+(viewMatrix*vec4(bp*(1.-.74*ilD)+vec3(ilN.x,0.,ilN.y)*.7*fdR,0.0)).xyz);');};m.customProgramCacheKey=()=>'v8serra-ilha';m.needsUpdate=true;}return ad.call(this,o);};}
   /* capim vivo não nasce no paredão, no cascalho nem na neve da terra nova */
-  {const o=I.pele;I.pele=(R,x,z)=>{const s=I.costa(x,z);if(s>90&&I.trilha(x,z)[0]>8)R.t*=1-ss(.1,.6,I.tn(x,z));/* a terra nua do deserto antigo não invade a terra nova */o(R,x,z);if(R.g>.05&&x*x+z*z>4.2e6)R.g*=1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z));if(R.g>.05&&I.tn(x,z)>.3){R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y,b=groundH(x,z+1.5)-y,sl=Math.hypot(a,b)/1.5;R.g*=ss(.62,.38,sl)*(1-I.bosque(x,z)*.5);if(I.cordK(x,z)>.3)R.g*=ss(105,60,y);}return R;};}
+  {const o=I.pele;I.pele=(R,x,z)=>{const s=I.costa(x,z);if(s>90&&I.trilha(x,z)[0]>8)R.t*=1-ss(.1,.6,I.tn(x,z));/* a terra nua do deserto antigo não invade a terra nova */o(R,x,z);if(R.g>.05&&x*x+z*z>4.2e6)R.g*=1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z));if(R.g>.05)R.g*=1-.93*ss(.2,.6,V8.relevo.peso('seco',x,z)*ss(800,1180,Math.hypot(x-5930,z+230)));if(R.g>.05&&I.tn(x,z)>.3){R.g*=(1-.96*ss(.15,.5,V8.relevo.peso('areia',x,z)))*(1-.88*ss(.15,.5,V8.relevo.peso('cinza',x,z)));const y=groundH(x,z),a=groundH(x+1.5,z)-y,b=groundH(x,z+1.5)-y,sl=Math.hypot(a,b)/1.5;R.g*=ss(.62,.38,sl)*(1-I.bosque(x,z)*.5);if(I.cordK(x,z)>.3)R.g*=ss(105,60,y);}return R;};}
   V8.ambiente={U,pronto,mk};
 }

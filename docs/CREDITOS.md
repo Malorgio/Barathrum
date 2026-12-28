@@ -376,6 +376,8 @@ Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
 - [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
 - `assets/ilha/galho-c.jpg` e `galho-a.jpg` (Mata sem Fundo) são compostos por `ferramentas/mata/galhos.html` com as folhas de LeafSet003 acima, CC0. O leito das trilhas usa `brown_mud_leaves_01`, do Poly Haven, CC0.
 
+- Bioma frio (Serra da Geada Velha, Dentes Brancos, Altos de Hrafnvik): nada baixado. Pedra, gelo, árvores e obras são forma própria, com as fotos já creditadas neste arquivo.
+
 ## Arredores de Aldermere
 
 Só na prévia `previas/arredores-aldermere/tex/`, ainda fora do jogo. Tudo de [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`), em 1K: thatch_roof_angled, leafy_grass, farm_furrows, ganges_river_pebbles, grass_path_2, bark_willow (`casca`), tree_small_02 (`ramo`) e grass_medium_01 (`capim`).
