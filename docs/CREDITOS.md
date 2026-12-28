@@ -363,6 +363,30 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 | `assets/instrumentos/` (didgeridoo, tambor, saltério de arco, flauta tenor, chocalhos) | [Versilian Community Sample Library](https://github.com/sgossner/VCSL) | Versilian Studios e colaboradores |
 | vozLeve, vozPesado, vozDor, vozDorForte, vozQueda | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup |
 
+### Respiração, corpo e passos (28/12, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
+
+| Família | Gravação | Autoria |
+|---|---|---|
+| respCurta | [Male_Slow_Breathing_01](https://freesound.org/s/345459/) | Artmasterrich |
+| respGasta | [breathing](https://freesound.org/s/202271/) | dragdark |
+| respExausta | [Breathless Panting_1](https://freesound.org/s/317477/), [Breathless Panting_2](https://freesound.org/s/317478/) | Drkvixn91 |
+| vozTosse | [Breathless Coughing_2](https://freesound.org/s/317439/), [Breathless Coughing_1](https://freesound.org/s/318079/) | Drkvixn91 |
+| vozArFora | [Whimper_Gasp_1_Male](https://freesound.org/s/318077/), [Male Choking_2](https://freesound.org/s/317440/) | Drkvixn91 |
+| vozSuspiro | [Sigh_2_Male](https://freesound.org/s/318081/), [Sigh_1_Male](https://freesound.org/s/318083/), [Sigh_3_Male_Deep](https://freesound.org/s/318087/), [Sigh_5_Male](https://freesound.org/s/318091/) | Drkvixn91 |
+| vozDorContinua | [Male Choking_2](https://freesound.org/s/317440/), [Breathless Coughing_1](https://freesound.org/s/318079/) | Drkvixn91 |
+| vozFrio | [Person Rub Hands Together 1.MP3](https://freesound.org/s/361673/) | FunWithSound |
+| passoNeve | [walking in the deep snow](https://freesound.org/s/379212/) | 13F_Panska_Petruzelova_Anna |
+| correNeve | [småspring i djupsnö 1.wav](https://freesound.org/s/94345/) | Ryding |
+| passoLama | [mud of jungle footsteps by paul.wav](https://freesound.org/s/30934/) | aust_paul |
+| passoTabua | [WoodType_1_Footstep_LeatherBoot.wav](https://freesound.org/s/405112/) | monte32 |
+| passoMata | [Footsteps Undergrowth 01](https://freesound.org/s/264470/) | aglinder |
+| correMata | [Footsteps Undergrowth 01](https://freesound.org/s/264470/) | aglinder |
+| passoCapim | [footstepswetgrass.WAV](https://freesound.org/s/48248/) | stomachache |
+| passoPoca | [Running](https://freesound.org/s/173596/) | WarcakeStudios |
+| carga | [Running with leather bag filled with rocks](https://freesound.org/s/391882/) | Ephisus |
+| couro | [Leather.wav](https://freesound.org/s/127555/) | romulofs |
+| tabuaRange | [Creak_floorboard 01.wav](https://freesound.org/s/164494/) | Adam_N |
+
 ### Lago da Revelação (Freesound, CC0 1.0; em `previas/lago-da-revelacao/sons`)
 
 Desde 28/12, `chuva1`, `pinho1`, `fogo1`, `trovao1` a `trovao4`, `passo1` a `passo8` e `corre1` a `corre4` tocam também no jogo, em `assets/sons/`.
