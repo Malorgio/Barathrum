@@ -93,3 +93,23 @@ A bancada carrega os mesmos arquivos do jogo, com luz e chão simples.
 - **Câmera:** 10.871 posições em volta do corpo, nenhuma dentro da pedra.
 - **Caminho:** o corpo nadou da tona até os sete achados e as três bolsas de ar, ida e volta. A cripta não deixava passar; o vão da laje foi alargado de 2,4 para 3,5 m.
 - **Obra:** em passos pequenos, soma de 2 a 3 s; o passo mais longo medido foi de 78 ms.
+
+## Provas no jogo (27/12/2026)
+
+- Os sete achados abriram debaixo d'água, com aviso, demora e Lume; o save guardou e devolveu os sete.
+- O fôlego voltou no ar preso da gruta. Poente, noite e volta à praia sem resto de cor da água em terra.
+- Do lado da praia, a obra ficou pronta em 5 a 13 s, conforme a carga do Mac.
+- Nenhum erro de JavaScript nas rodadas.
+
+**Custo no M1, em pares contra `?mergulho=velho`.** Tempo de desenho, em ms, na resolução que o jogo escolheu:
+
+| Lugar | Antes | Agora |
+|---|---|---|
+| Na tona | 21,3 | 21,3 |
+| Campo de Fita | 18,5 | 13,7 |
+| Rochedo Vivo | 13,9 | 16,6 |
+| Claustro Afogado | 7,1 | 17,3 |
+| Nau do Seixo | 15,3 | 14,6 |
+| O Escuro | 7,4 | 13,0 |
+
+O quadro mediano ficou em 16,7 ms em todos. Numa segunda rodada, com o Mac ocupado por outros programas, ficou em 33 ms; à resolução cheia de 1080p, que o jogo não usa sozinho nesta máquina, o desenho foi de 28 a 71 ms, com a tona igual à de antes (67 e 71). Onde pesa mais que antes, antes não havia nada para desenhar.
