@@ -32,6 +32,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Fundo do Seixo, o mergulho | no jogo em 27/12: baía inteira, sete baús, ar preso, câmera e colisão; caráter próprio nas outras águas ([ficha](SUBMERSO.md)) | o olhar de Felipe; Felipe mergulhar com as mãos; ruína própria na Lagoa e em Hrafnvik, se ele quiser |
 | Charco das Vigias e Mata Afogada | no jogo em 27/12, provados a pé: chão, água, plantas, caminhos, fogos, nave afundada, fachos e sobrevivência por fundura ([ficha](CHARCO-E-MATA-AFOGADA.md)) | Felipe ver as fotos; sons próprios; quadro com o Mac livre |
 | Vila do Nevoeiro e mosteiro | 4, em andamento: exterior, cinco interiores e 22 livros no jogo desde 23/12; onze moradores, som, placas e mapa em 24/12, testados em 25/12 | controle de verdade; FPS com os moradores |
+| Moradores | tirados do jogo em 27/12 por ordem de Felipe; lojas viraram caixa | reconstruir o elenco, depois das cidades |
 | Deserto de areia e rochoso | no jogo em 27/12 ([notas](DESERTO.md)) | medir FPS junto com os outros testes; decidir sobre os recantos da mata |
 | Capela da Espera, a ruína da lagoa | refeita e no jogo em 27/12 ([ficha](../previas/capela-da-espera/LEIA.md)) | medir FPS junto com os outros testes |
 | Lagoa da Revelação no Vale Afogado | lugar, caminho e cena em prévia, 23/12; lagoa e abertura antigas fora do jogo, 24/12 | **readequar a geografia e os textos da missão** (`COMECO-NO-VALE.md`); depois, encaixe |
