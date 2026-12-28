@@ -409,3 +409,7 @@ Para Elysum: [multicolored_pebble_floor](https://polyhaven.com/a/multicolored_pe
 ## Fundo do Seixo (27/12/2026)
 
 Quatro matérias do [Poly Haven](https://polyhaven.com), CC0, em 1K, cor e relevo, reduzidas a 768 px em `assets/submerso/`: [coast_sand_04](https://polyhaven.com/a/coast_sand_04) (`areia`; baixados 1,0 e 1,3 MB), [shell_floor_01](https://polyhaven.com/a/shell_floor_01) (`concha`; 0,8 e 1,4 MB), [coral_mud_01](https://polyhaven.com/a/coral_mud_01) (`crosta`; 0,8 e 1,2 MB) e [seaworn_sandstone_brick](https://polyhaven.com/a/seaworn_sandstone_brick) (`cantaria`; 0,5 e 1,0 MB). A madeira da nau é a que o jogo já usa. Modelos, plantas e bichos são feitos no código. Nenhum som novo.
+
+## Prévia de Lumia (28/12/2026)
+
+`previas/lumia/` não baixou nada novo. Reaproveita, por caminho relativo, fotos já creditadas aqui, em CC0: `sandstone_blocks_05`, `sandstone_blocks_08` e `weathered_brown_planks` de Aurelia, pedra, rocha, terra e ferro de Ferrugal e o ramo da ilha (Poly Haven); cabeça e pele do Profeta, do MakeHuman. Céu, manto e toda a obra são feitos no próprio Barathrum.

@@ -1,0 +1,50 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Lumia: assar o céu</title>
+<style>html,body{margin:0;background:#111}canvas{width:100%;display:block}</style><canvas id="c"></canvas>
+<script type="module">
+/* Assa o céu de Lumia: entardecer parado, mar de nuvens embaixo e teto rasgado em cima, em volume, visto do centro da praça.
+   Sai uma imagem em volta inteira (equirretangular), norte a um quarto da largura, como o three espera. ?w=2048 para ver rápido; sem w, tamanho final.
+   Grava em ferramentas/assados/lumia-ceu.bin (é um JPG) pelo ferramentas/servidor.py. */
+const q=new URLSearchParams(location.search),W=+(q.get('w')||6144),H=W/2,cv=document.getElementById('c');cv.width=W;cv.height=H;
+const g=cv.getContext('webgl2',{preserveDrawingBuffer:true,antialias:false});
+/* ruído 3D que emenda: R = perlin com worley, G = worley miúdo */
+const N=96,D=new Uint8Array(N*N*N*2);{let s=7;const r=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};
+ const wor=n=>{const P=new Float32Array(n*n*n*3).map(r);return(x,y,z)=>{x*=n;y*=n;z*=n;const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);let m=9;for(let c=-1;c<2;c++)for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const o=((((k+c+n)%n)*n+(j+b+n)%n)*n+(i+a+n)%n)*3,u=i+a+P[o]-x,v=j+b+P[o+1]-y,w=k+c+P[o+2]-z;m=Math.min(m,u*u+v*v+w*w);}return 1-Math.min(1,Math.sqrt(m));};};
+ const val=n=>{const P=new Float32Array(n*n*n).map(r),f=(i,j,k)=>P[((k%n)*n+j%n)*n+i%n];return(x,y,z)=>{x*=n;y*=n;z*=n;const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z);let u=x-i,v=y-j,w=z-k;u=u*u*(3-2*u);v=v*v*(3-2*v);w=w*w*(3-2*w);const L=(a,b,t)=>a+(b-a)*t;return L(L(L(f(i,j,k),f(i+1,j,k),u),L(f(i,j+1,k),f(i+1,j+1,k),u),v),L(L(f(i,j,k+1),f(i+1,j,k+1),u),L(f(i,j+1,k+1),f(i+1,j+1,k+1),u),v),w);};};
+ const w1=wor(5),w2=wor(11),w3=wor(22),v1=val(5),v2=val(10),v3=val(20),v4=val(40);let o=0;for(let k=0;k<N;k++)for(let j=0;j<N;j++)for(let i=0;i<N;i++){const x=i/N,y=j/N,z=k/N,a=w1(x,y,z),b=w2(x,y,z),c=w3(x,y,z),p=v1(x,y,z)*.5+v2(x,y,z)*.27+v3(x,y,z)*.15+v4(x,y,z)*.08;D[o++]=255*Math.min(1,Math.max(0,p*.52+(a*.6+b*.28+c*.12)*.62-.06));D[o++]=255*(b*.62+c*.38);}}
+const t3=g.createTexture();g.bindTexture(g.TEXTURE_3D,t3);g.pixelStorei(g.UNPACK_ALIGNMENT,1);g.texImage3D(g.TEXTURE_3D,0,g.RG8,N,N,N,0,g.RG,g.UNSIGNED_BYTE,D);for(const p of[g.TEXTURE_WRAP_S,g.TEXTURE_WRAP_T,g.TEXTURE_WRAP_R])g.texParameteri(g.TEXTURE_3D,p,g.REPEAT);g.texParameteri(g.TEXTURE_3D,g.TEXTURE_MIN_FILTER,g.LINEAR);g.texParameteri(g.TEXTURE_3D,g.TEXTURE_MAG_FILTER,g.LINEAR);
+const FS=`#version 300 es
+precision highp float;precision highp sampler3D;uniform sampler3D T;uniform vec2 R;out vec4 o;
+#define PI 3.14159265
+const float AZ=-.40;/* o sol: 23 graus a oeste do norte, quase na linha */const float EL=.050;
+vec2 n3(vec3 p){return texture(T,p).rg;}
+float n2(vec2 p){return texture(T,vec3(p,.37)).r;}
+float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
+/* topo do mar de nuvens: ondas largas, e torres de cúmulo longe da cidade */
+float topo(vec2 p){float r=length(p),a=n2(p/5200.+.13),b=n2(p/1500.+.61),c=n2(p/520.+.29);float h=-150.+150.*(a-.45)+120.*(b-.45)+46.*(c-.45);
+ h+=520.*smoothstep(.50,.78,n2(p/6400.+vec2(.55,.21)))*smoothstep(700.,2600.,r);h+=150.*smoothstep(.52,.74,n2(p/2100.+vec2(.05,.77)))*smoothstep(420.,1300.,r);return h;}
+float mar(vec3 p,bool fino){float h=topo(p.xz)-p.y;if(h<-130.)return 0.;vec2 a=n3(p/430.+vec3(.2,.5,.1));float d=h/70.+(a.r-.47)*3.1;if(fino){vec2 b=n3(p/118.+a.r*.25);d+=(b.r-.5)*1.25+(n3(p/41.).g-.5)*.42;}return clamp(d*.9,0.,1.)*smoothstep(-900.,-300.,p.y+200.);}
+/* o teto: camada rasgada, mais aberta para o lado do sol */
+float teto(vec3 p,bool fino){float y=(p.y-620.)/620.;if(y<0.||y>1.)return 0.;vec2 s=vec2(sin(AZ),-cos(AZ));float ao=dot(normalize(p.xz+1e-3),s);
+ vec3 w=p;w.xz+=260.*(n2(p.zx/4100.)-.5);float a=n3(w/vec3(3900.,2300.,3300.)+vec3(.31,.0,.62)).r,b=n3(w/vec3(1300.,900.,1150.)).r;float cob=mix(.40,.545,smoothstep(.55,.99,ao)*smoothstep(1500.,6000.,length(p.xz)));
+ float d=a*.66+b*.40-cob-.10*abs(y-.35);if(fino){vec2 c=n3(w/vec3(410.,330.,410.)+b*.2);d+=(c.r-.5)*.17+(n3(w/132.).g-.5)*.055;}return clamp(d*5.,0.,1.)*smoothstep(0.,.10,y)*smoothstep(1.,.6,y);}
+float hg(float c,float k){return(1.-k*k)/(4.*PI*pow(1.+k*k-2.*k*c,1.5));}
+vec3 S;uniform int K;
+vec3 fundo(vec3 d){float c=max(0.,dot(d,S)),e=d.y;vec3 z=mix(vec3(.150,.124,.114),vec3(.050,.046,.052),smoothstep(-.02,.55,e));vec2 q=normalize(d.xz+1e-4),sh=normalize(S.xz);float az=max(0.,dot(q,sh));
+ z+=vec3(1.,.63,.31)*(.62*pow(az,7.)*exp(-abs(e-.03)*9.)+.55*pow(c,60.)+.20*pow(c,9.));z+=vec3(.42,.27,.17)*pow(az,2.)*exp(-abs(e)*7.)*.42;return z;}
+void main(){vec2 uv=gl_FragCoord.xy/R;float az=(uv.x-.25)*2.*PI,el=(uv.y-.5)*PI;vec3 d=vec3(sin(az)*cos(el),sin(el),-cos(az)*cos(el));S=normalize(vec3(sin(AZ)*cos(EL),sin(EL),-cos(AZ)*cos(EL)));
+ vec3 sol=vec3(1.,.60,.29)*8.6,F=fundo(d),L=vec3(0);float A=1.,mu=dot(d,S),fa=mix(hg(mu,.74),hg(mu,-.12),.42)+.012;float j=fract(h1(gl_FragCoord.xy)+float(K)*.25);
+ /* mar, depois teto: nunca se cruzam na mesma linha de vista */
+ for(int k=0;k<2;k++){float y0=k==0?-620.:620.,y1=k==0?330.:1240.,t0,t1;if(abs(d.y)<1e-4)d.y=1e-4;float a=y0/d.y,b=y1/d.y;if(k==0){t0=0.;t1=d.y>0.?b:a;}else{if(d.y<=0.)continue;t0=a;t1=b;}t1=min(t1,30000.);if(t0>=t1)continue;
+  float t=t0+j*(k==0?6.:t0*.012+8.);for(int i=0;i<300;i++){if(t>t1||A<.012)break;vec3 p=d*t;float dt=k==0?max(7.,t*.0125):max(22.,t*.010);float r=k==0?mar(p,true):teto(p,true);
+   if(r>.004){float tau=0.,s=k==0?9.:26.;vec3 l=p;for(int m=0;m<7;m++){l+=S*s;tau+=(k==0?mar(l,m<3):teto(l,m<3))*s;s*=1.75;}
+    float ex=k==0?.020:.0105,T1=exp(-tau*ex*1.15)*.72+exp(-tau*ex*.22)*.28,pw=1.-.72*exp(-r*ex*70.);float hh=k==0?smoothstep(-260.,40.,p.y):.0;
+    vec3 amb=k==0?mix(vec3(.020,.018,.021),vec3(.098,.084,.084),hh):mix(vec3(.040,.035,.038),vec3(.125,.110,.112),smoothstep(620.,1240.,p.y));
+    vec3 c=sol*fa*T1*pw+amb;/* luz que passou pela névoa e encosta em tudo */c+=vec3(.36,.20,.10)*.20*pow(max(0.,dot(normalize(p.xz),normalize(S.xz))),3.);
+    float nv=1.-exp(-t/(k==0?6200.:9000.));c=mix(c,F,nv*.94);float al=1.-exp(-r*ex*dt);L+=A*al*c;A*=1.-al;}
+   t+=r>.004?dt:dt*1.35;}}
+ vec3 c=L+A*F;/* filme: aperta o claro, segura o escuro */c=c*(1.+c*.10)/(1.+c*.62);c=pow(max(c,0.),vec3(1.16,1.17,1.18))*1.12;c=mix(12.92*c,1.055*pow(c,vec3(1./2.4))-.055,step(.0031308,c));o=vec4(c+(h1(gl_FragCoord.xy+17.+float(K)*31.)-.5)/255.*1.6,1./(float(K)+1.));}`;
+const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))console.error(g.getShaderInfoLog(x));return x;},P=g.createProgram();g.attachShader(P,sh(g.VERTEX_SHADER,`#version 300 es
+void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}`));g.attachShader(P,sh(g.FRAGMENT_SHADER,FS));g.linkProgram(P);g.useProgram(P);g.uniform2f(g.getUniformLocation(P,'R'),W,H);
+g.viewport(0,0,W,H);g.enable(g.SCISSOR_TEST);const B=256,uK=g.getUniformLocation(P,'K');g.enable(g.BLEND);g.blendFunc(g.SRC_ALPHA,g.ONE_MINUS_SRC_ALPHA);(async()=>{for(let y=0;y<H;y+=B)for(let x=0;x<W;x+=B){g.scissor(x,y,B,B);for(let k=0;k<4;k++){g.uniform1i(uK,k);g.drawArrays(g.TRIANGLES,0,3);}const u=new Uint8Array(4);g.readPixels(x,y,1,1,g.RGBA,g.UNSIGNED_BYTE,u);await new Promise(r=>setTimeout(r,0));}
+ const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.90));window.KB=b.size>>10;if(q.get('salva'))await fetch('/salva/lumia-ceu.bin',{method:'POST',body:b});window.PRONTO=1;})();
+</script>
