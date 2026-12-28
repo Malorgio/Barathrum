@@ -4,6 +4,7 @@ export const P={
   disco:60,anel:4,aneis:[16,32,46,56],raios:24,laje:1.2,
   templo:{x:0,z:-22.5,r:16,h:26,parede:1.8,porta:5,janelas:[35,70,110,145,215,250,290,325]},
   torres:[{x:-32,z:-22.5,lado:-1},{x:32,z:-22.5,lado:1}],torre:{r:8,h:17,parede:1.4},
+  /* por dentro: raio do anel de colunas, lado do plinto, raio do octógono, altura das arandelas */nave:{anel:11.35,plinto:1.72,octo:2.35,luz:4.3},
   colunata:{x0:16,x1:24,larg:6},
   pinheiros:[-43,43].flatMap(x=>[-34.3,-24.1,-13.9,-3.7,6.4,16.6].map(z=>[x,z])),
   /* doze no anel de 51 m; o do sul cai no meio da chegada e foi para a beira dela, no mesmo anel */

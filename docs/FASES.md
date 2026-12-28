@@ -26,7 +26,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Aldermere | **trocada em 26/12 pela Aldermere do rio**, no jogo normal: rio, ilha, seis pontes, porto, muralha e 431 casas ([LEIA](../previas/aldermere-rio-e-ilha/LEIA.md)) | FPS na tomada; cripta; estradas e canais até as outras cidades |
 | Teropolitata e Elysum | 1, plantas cotadas, feita em 27/12 ([LEIA](../previas/cidades-novas/LEIA.md)); 2, Teropolitata: arquitetura, paisagem, terreno e colisão, feita em 27/12 ([LEIA](../previas/teropolitata/LEIA.md)); 2, Elysum: arquitetura, terreno e colisão, feita em 27/12 ([LEIA](../previas/elysum/LEIA.md)); muralhas e moinhos refeitos em 27/12 | Nas duas: gente, sons, FPS |
 | Morviel | 1, planta cotada, e 2, prévia no jogo (relevo, porto, vulcão, casas, vegetação, água e colisão), feitas em 27/12, desligada (`?morviel=1`) ([ficha](MORVIEL.md)) | sim de Felipe na matéria; FPS estável; gente, sons, interiores |
-| Lumia | 1, exterior e praça com a chegada, em prévia fora do jogo (28/12): **espera Felipe** ([LEIA](../previas/lumia/LEIA.md)) | sim de Felipe às fotos; depois 2, templo; 3, torre oeste; 4, colunata e torre leste; 5 a 7, níveis -1, -2 e -3; 8, integração (`tp lumia`, fogueira azul, vento, queda) e FPS na tomada |
+| Lumia | 1, exterior e praça com a chegada: **aprovada** (28/12); 2, templo por dentro: **espera Felipe**. Tudo em prévia, fora do jogo ([LEIA](../previas/lumia/LEIA.md)) | sim de Felipe às fotos do templo; depois 3, torre oeste; 4, colunata e torre leste; 5 a 7, níveis -1, -2 e -3; 8, integração (`tp lumia`, fogueira azul, vento, queda) e FPS na tomada |
 | Ligações da ilha | calçamento próprio, onze pousos e Canal do Sal escritos em 27/12 | FPS na tomada; estradas das cidades novas |
 | Bioma frio | serra ao norte de Aldermere, Dentes Brancos e arredores de Hrafnvik refeitos e no jogo em 27/12 ([ficha](SERRA-DA-GEADA-VELHA.md)) | FPS correndo e em tela cheia; som próprio |
 | Mata sem Fundo | floresta antiga e trilhas aprovadas por Felipe e ligadas no jogo em 27/12 ([ficha](MATA-SEM-FUNDO.md)) | chão branco com neve; riacho e mirantes; som e bichos |
@@ -69,6 +69,7 @@ Documento: [AUDITORIA-TELAS.md](AUDITORIA-TELAS.md). Prévia: `previas/telas-fas
 | 5 | Limpeza: quatro HUDs antigos ainda ativos no código, estudos e prévias vencidos para `previas/arquivo/`, com registro e sem apagar o aprovado | Feita em 22/12 |
 | 6 | Mochila nova, topo do HUD pintado, ficha, fogueira azul e montaria | No jogo em 26/12, com classes, níveis e perigo por região ([PROGRESSAO.md](PROGRESSAO.md)); falta ajustar os números em luta |
 | 7 | HUD de 28/12: três barras finas e iguais, minimapa, duas mãos com segunda arma, tocha e cura antes do cinto, montaria e Lume | No jogo em 28/12; barras aprovadas por Felipe em 28/12; falta conferir na luta de chefe |
+| 8 | Mapa M a tinta e pena: Ilha, Região e Local, com as cidades como estão no jogo | No jogo em 28/12; falta Felipe aprovar o traço |
 | 6 | Auditoria repetida e desempenho medido no Mac de Felipe | Em parte, 22/12 |
 | 7 | Lago da Revelação em movimento no carregamento, no título e na criação; criação e origem refeitas | Na `main` desde 23/12; falta controle, mouse e medida com o Mac livre |
 | 8 | Conferência em 2880×1800, devolução pela névoa jogando, viagem entre cidades, bestiário | Feita em 23/12, na `main` |
