@@ -57,15 +57,20 @@
       const b=u<nk-1?[0]:u<nk+1?[0,1,(u-nk+1)/2]:u<hd-1?[1]:u<hd?[1,2,u-hd+1]:[2];R.push({p:[0,q[1]*H,q[0]*H],rx:q[2]*H,ry:q[3]*H,b});}
     const e=S[S.length-1];R.push({p:[0,e[1]*H,e[0]*H],rx:e[2]*H,ry:e[3]*H,b:[2]});
     /* carne sob o pelo: espádua e coxa cheias, flanco cavado, linha do lombo */if(!K.wool)for(const q of R){const z=q.p[2]/H;if(q.b[0]!==0)continue;q.rx*=1+.10*Math.exp(-Math.pow((z-.20)/.10,2))+.09*Math.exp(-Math.pow((z+.38)/.11,2))-.07*Math.exp(-Math.pow((z+.20)/.09,2));}
-    g.loft(R,24,(c,u,q)=>sh(u>0.965?drk:mix(top,c<-0.35?bel:c>0.75?mix(top,drk,0.45):top,V8.ss(0.3,0.9,Math.abs(c)))));
+    /* espádua e anca têm a cor da pata; o claro da barriga fica só entre elas */const zF=(S[4][0]-.02)*H,zT=(S[1][0]+.06)*H,junto=u=>{const z=R[Math.min(R.length-1,Math.round(u*(R.length-1)))].p[2];return Math.max(1-V8.ss(.09,.17,Math.abs(z-zF)/H),1-V8.ss(.11,.19,Math.abs(z-zT)/H));};
+    g.loft(R,24,(c,u,q)=>sh(u>0.965?drk:mix(top,c<-0.35?mix(bel,top,.92*junto(u)):c>0.75?mix(top,drk,0.45):top,V8.ss(0.3,0.9,Math.abs(c)))));
     /* patas: frente reta com carpo; trás com joelho e jarrete */
     const sx=S[3][2]*0.62,J=[];const legs=[[-1,1],[1,1],[-1,0],[1,0]];
     legs.forEach(([s,fr],i)=>{const b=3+i*2,x=s*(fr?sx:S[1][2]*0.72)*H,z0=(fr?S[4][0]-0.02:S[1][0]+0.06)*H,[a,t]=K.leg,w=a*H,n=t*H;
       const P=fr?[[.80,0,1.25,2.1],[.62,-.01,1.35,1.9],[.46,-.03,.95,1.15],[.33,0,.78,.82],[.22,0,.60,.62],[.08,0,.62,.66],[.035,.03,.95,1.3],[.0,.045,.90,1.35]]
         :[[.86,-.03,1.35,2.5],[.66,.05,1.45,2.3],[.50,.05,1.0,1.45],[.36,-.07,.66,.95],[.26,-.13,.62,.78],[.14,-.10,.56,.60],[.035,-.05,.95,1.3],[.0,-.03,.90,1.35]];
+      /* largura do corpo na altura y, medida nos anéis do próprio corpo: a pata nasce por dentro dela e só aflora como músculo */
+      const larg=(y,z,m)=>{let r=1e9;for(const o of[-m,0,m]){let q=null,d=1e9;for(const e of R)if(e.b[0]===0&&Math.abs(e.p[2]-z-o)<d){d=Math.abs(e.p[2]-z-o);q=e;}const v=(y-q.p[1])/q.ry;r=Math.min(r,Math.abs(v)<1?q.rx*Math.sqrt(1-v*v):0);}return r;},baixo=(()=>{let q=null,d=1e9;for(const e of R)if(e.b[0]===0&&Math.abs(e.p[2]-z0)<d){d=Math.abs(e.p[2]-z0);q=e;}return q.p[1]-q.ry;})();
+      const perna=([y,z,rx,ry],j)=>{let X=Math.abs(x)*(1-(1-y)*.10);const yy=y*H,k=V8.ss(baixo-.02*H,baixo+.10*H,yy);if(k>0){const lw=larg(Math.max(yy,baixo+.05*H),z0+z*H,ry*.75),fora=lw*(j<1?.70:j<2?.90:1.0);X=V8.mix(X,Math.min(X,fora-rx),k);}return s*X;};
       const hk=fr?.33:.26,hz=fr?0:-.13;J.push([[x,(fr?.66:.74)*H,z0],[x,hk*H,z0+hz*H]]);
       /* pata sem degrau: a mesma medida, com curva entre as juntas */const Pm=P.map(([y,z,rx,ry],k)=>[y,z,k<3?w*rx*.72:n*rx*1.25,k<3?w*ry*.80:n*ry*1.25]),PP=[];for(let k=0;k<Pm.length-1;k++)for(let t=0;t<3;t++){const e=k>=Pm.length-3,a=Pm[Math.max(0,k-1)],b_=Pm[k],c=Pm[k+1],d=Pm[Math.min(Pm.length-1,k+2)];PP.push([0,1,2,3].map(j=>e?b_[j]+(c[j]-b_[j])*t/3:cr(a[j],b_[j],c[j],d[j],t/3)));}PP.push(Pm[Pm.length-1]);
-      g.loft(PP.map(([y,z,rx,ry])=>({p:[x*(1-(1-y)*0.10),y*H+0.004,z0+z*H],rx,ry,b:y>hk+0.08?[b]:y<hk-0.05?[b+1]:[b,b+1,V8.clamp((hk+.08-y)/.13,0,1)]})),14,(c,u)=>sh(mix(mix(top,bel,0.42*(1-V8.ss(0.2,0.5,u))),drk,V8.ss(0.45,1,u)*0.75)));});
+      /* o alto da pata morre dentro do corpo: a boca aberta do tubo aparecia na coxa e na espádua */for(let j=0;j<4;j++){const f=[.30,.66,.88,1][j];PP[j]=[PP[j][0]-(3-j)*.006,PP[j][1],PP[j][2]*f,PP[j][3]*f];}
+      g.loft(PP.map(([y,z,rx,ry],j)=>({p:[perna([y,z,rx,ry],j),y*H+0.004,z0+z*H],rx,ry,b:y>hk+0.08?[b]:y<hk-0.05?[b+1]:[b,b+1,V8.clamp((hk+.08-y)/.13,0,1)]})),14,(c,u)=>sh(mix(mix(top,bel,0.22*V8.ss(.12,.30,u)*(1-V8.ss(0.2,0.5,u))),drk,V8.ss(0.45,1,u)*0.75)));});
     /* cauda */
     const [tl,tr,ta]=K.tail,tb=[0,S[0][1]*H,S[0][0]*H],T=[],dir=k=>ta-k*0.25;let ty=tb[1]+0.02*H,tz=tb[2]+0.05*H;
     for(let k=0;k<=6;k++){const u=k/6;T.push({p:[0,ty,tz],rx:tr*H*(0.55+Math.sin(Math.min(1,u*1.15)*Math.PI*0.85)*0.6)*(u>0.95?0.3:1),ry:tr*H*(0.55+Math.sin(Math.min(1,u*1.15)*Math.PI*0.85)*0.6)*(u>0.95?0.3:1),b:u<0.4?[11]:u<0.6?[11,12,0.5]:[12]});

@@ -51,7 +51,7 @@ corpoVivo:{
   /* a tocha também: o rumo dela é o de poeTocha (79-fogo), lido no corpo ainda sem espelho */
   const eT=new THREE.Euler(),punhoTocha=(k,li)=>{if(!handTorch.visible||torchMode()!=='hand'||k<.01)return;const D=V8.tochaMao?1:0,q=V8.tochaInc,wr=D?J().wristR:J().wristL;P.g.getWorldQuaternion(qG);u.set(0,1,0).applyEuler(eT.set(q[0],0,(D?-1:1)*q[1],'YXZ')).applyQuaternion(qG);gira(wr,u.clone(),k,li);P.g.updateMatrixWorld(true);};
   /* em primeira pessoa a mão volta ao ponto pedido depois do giro: sem isso ela descia para fora do quadro */
-  const cP=V(),volta=(l,al,k)=>{const wr=l?J().wristL:J().wristR;cP.set(0,-.088,.014).applyMatrix4(wr.matrixWorld);return cP.subVectors(al,cP).multiplyScalar(k).add(al);};
+  const cP=V(),volta=(l,al,k)=>{const wr=l?J().wristL:J().wristR;cP.set(l?V8.PALMA[0]:-V8.PALMA[0],V8.PALMA[1],V8.PALMA[2]).applyMatrix4(wr.matrixWorld);return cP.subVectors(al,cP).multiplyScalar(k).add(al);};
   /* li: até onde o pulso dobra. O que passar disso a arma acompanha, para o cabo nunca sair do túnel dos dedos */
   const cabo_=V(),qS=Q(),punho=(k,li,segue)=>{const G=P.sword,wr=J().wristR;if(!G||!G.visible||G.parent!==wr||(V8.arma&&V8.arma.fora)||k<.01||modoArma()==='funda')return;
     G.updateWorldMatrix(true,false);G.getWorldQuaternion(qG);const d_=u.set(0,-1,0).applyQuaternion(qG).clone();
@@ -96,7 +96,7 @@ corpoVivo:{
   const pose=[.27,-.29,.46,-.2,.8,.5],esq=[-.30,-.30,.46],qd=[0,0,0,0,0,0];let w1=0,atr=0,atp=0,ya=null,pa=0,gw=0,eqw=0,corr=0,tomba=0;
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],D=B[0]-A[0],x=clamp((t-A[0])/D,0,1),x2=x*x,x3=x2*x;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*D:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*D:0;o[j-1]=(2*x3-3*x2+1)*A[j]+(x3-2*x2+x)*m0+(3*x2-2*x3)*B[j]+(x3-x2)*m1;}return o;};
-  const CO=[1,-.42,-.25],alR=V(),alL=V(),qR=Q(),olho=V(),fr=V(),di=V(),ci=V(),alvo=V();
+  const rp=[0,0,0,0,0,0],CO=[1,-.42,-.25],alR=V(),alL=V(),qR=Q(),olho=V(),fr=V(),di=V(),ci=V(),alvo=V();
   let solta=0;const leva=(o,x,y,z)=>o.copy(olho).addScaledVector(di,x).addScaledVector(ci,y).addScaledVector(fr,z),rumo=(o,x,y,z)=>o.set(0,0,0).addScaledVector(di,x).addScaledVector(ci,y).addScaledVector(fr,z).normalize();
   const olhos=dt=>{const G=P.sword,m=modoArma(),fam=familia(),S=P.gs||{v:0,ph:0,t:0},fora=!!(V8.arma&&V8.arma.fora),ge=V8.gesto&&V8.gesto.agora();
     const pode=V8.fp>.5&&V8.espelho&&!player.dead&&!rola()&&!nada()&&!sela()&&!cria()&&!V8.cena&&!V8.gestoOn&&!ge&&player.healT<=0&&P.g.visible;
@@ -118,6 +118,7 @@ corpoVivo:{
     if(livre&&!arco){const n=fam==='dagger'?'adaga':m==='alto'?(haste||fam==='axe'&&!um?'haste':'pesada'):m==='mangual'?'mangual':besta?'besta':'baixo';
       const guarda=(S.gu||0)>.35&&!corr&&!(tl&&(n==='haste'||n==='pesada'))&&!besta;let o=besta&&(V8.aponta||car||at)?R.mira:bl&&!P.shield.visible&&!besta?R.b:guarda?R['g_'+n]||R[n]:R[n],vel=11,W=null;
       if((at||car)&&!besta){const jt=V8.jeitoGolpe(),K=GO[[0,1,0,1,2,3][jt]];o=quadro(K.k,at?1-player.atkT/player.atkDur:.22,qd);vel=at?60:9;W=K.w;gw=1;}else gw=chega(gw,0,dt,7);
+      /* em descanso a arma fica de pé: quase paralela ao antebraço, ela obrigava o pulso a quebrar e a manga tapava a mão */if(!at&&!car&&!bl&&!besta&&!haste){for(let i=0;i<3;i++)rp[i]=o[i];rp[3]=o[3]*.7;rp[4]=Math.max(.9,o[4]);rp[5]=Math.min(.10,o[5]);o=rp;}
       if(!at&&gw>.1&&!car)vel=9;for(let i=0;i<6;i++)pose[i]=chega(pose[i],o[i],dt,vel);
       leva(alvo,pose[0]+bx,pose[1]+.055+by+desce,pose[2]-.03*corr);mundo(alvo);if(besta&&at)alvo.addScaledVector(dirM(a.copy(fr)),-.05*Math.max(0,1-(1-player.atkT/player.atkDur)*5));
       alR.copy(alvo);V8.alcanca(P,0,alvo,w);J().wristR.updateWorldMatrix(true,false);

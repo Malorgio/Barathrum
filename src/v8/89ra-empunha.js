@@ -9,7 +9,7 @@
   const mira=(G,d,u,o)=>{const y=a.copy(d).negate().normalize(),z=b.copy(u).addScaledVector(y,-u.dot(y)).normalize(),x=c.crossVectors(y,z);m4.makeBasis(x,y,z);G.parent.getWorldQuaternion(q3).invert();return o.setFromRotationMatrix(m4).premultiply(q3);};
   /* braço de dois ossos até um ponto do mundo, cotovelo para baixo e para fora */
   const alcanca=(k,l,alvo,w)=>{const arm=l?k.armL:k.armR,el=l?k.J.elbowL:k.J.elbowR,wr=l?k.J.wristL:k.J.wristR;if(!arm||!el||!wr||w<.01)return;
-    arm.updateWorldMatrix(true,false);S.setFromMatrixPosition(arm.matrixWorld);const L1=el.position.length(),L2=wr.position.length()+.085,h=n.copy(alvo).sub(S);let d=h.length();const mx=(L1+L2)*.995;d=Math.max(.12,Math.min(mx,d));h.normalize();
+    arm.updateWorldMatrix(true,false);S.setFromMatrixPosition(arm.matrixWorld);const L1=el.position.length(),L2=wr.position.length()+(k===P?.111:.085),h=n.copy(alvo).sub(S);let d=h.length();const mx=(L1+L2)*.995;d=Math.max(.12,Math.min(mx,d));h.normalize();
     k.g.getWorldQuaternion(q2);const po=k===P&&V8.cotovelo||[.55,-1,-.35];/* em primeira pessoa o cotovelo abre para o lado (89zzq) */pl.set(l?-po[0]:po[0],po[1],po[2]).applyQuaternion(q2);pl.addScaledVector(h,-pl.dot(h)).normalize();
     const ca=Math.max(-1,Math.min(1,(L1*L1+d*d-L2*L2)/(2*L1*d))),sa=Math.sqrt(1-ca*ca);const E=V().copy(S).addScaledVector(h,L1*ca).addScaledVector(pl,L1*sa),up=V().copy(E).sub(S).normalize(),fo=V().copy(S).addScaledVector(h,d).sub(E).normalize();
     arm.parent.getWorldQuaternion(q1).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);
@@ -38,7 +38,7 @@
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],d=B[0]-A[0],u=Math.max(0,Math.min(1,(t-A[0])/d)),u2=u*u,u3=u2*u;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*d:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*d:0;o[j-1]=(2*u3-3*u2+1)*A[j]+(u3-2*u2+u)*m0+(3*u2-2*u3)*B[j]+(u3-u2)*m1;}return o;},qd=[0,0,0,0,0,0];
   const poe=(k,G,id,at,bl,morto,dt,fase=.5,jeito=0)=>{const M=V8.ARMAS[id];if(!M||!k.J||!G.visible)return;const modo=M[3],fam=M[4],em=k.em||(k.em={});
-    const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);G.position.x=(esq?.012:-.012);}
+    const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);{const g=k===P?V8.PALMA[0]:.012;G.position.x=esq?g:-g;}}
     k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';if(tiro&&k===P&&V8.miraY){f.y=V8.miraY();f.normalize();}
     const EU=k===P,lume=EU&&V8.tochaL,gd=!lume&&!morto&&!at&&!bl&&k.gs&&k.gs.gu>.35&&k.gs.v<4.4&&!tiro;/* em guarda a arma pesada desce do ombro para as duas mãos; correndo, volta ao ombro */const alto=modo==='alto'&&!at&&!bl&&!morto&&!gd,ap=at||bl&&tiro||k===P&&tiro&&!!V8.aponta;em.arco=esq?1:0;vai(em,'alto',alto?1:0,dt,9);vai(em,'ap',ap&&(tiro||haste&&!EU)?1:0,dt,at?26:10);vai(em,'duas',(at||bl||gd)&&M[2]&&!morto&&!lume?1:0,dt,gd?7:16);
     /* descanso */
