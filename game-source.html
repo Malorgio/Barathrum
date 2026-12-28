@@ -5695,6 +5695,8 @@ function updateVillageLife(dt){
 }
 
 /* ---------- som ambiente por lugar e clima ---------- */
+/* ?som=antigo devolve o som de antes de 28/12, para comparar no mesmo lugar */
+const SOM_ANTIGO=/[?&]som=antigo/.test(location.search);
 let ambMaster=null,ambLayers={},ambTimer=0,bellHourTimer=150,dripTimer=3,crowTimer=18;
 function ambNoise(ac,type,freq,q){
   const len=ac.sampleRate*3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
@@ -5813,23 +5815,8 @@ window.__barathrum2={settings,applySettings,invPos,invItems,renderEquip,onboardi
 const narration={active:false,i:0,timer:0};
 window.__barathrum2.narration=narration;
 const NARR_LINES=[];
-function narrSpeak(txt){
-  try{
-    if(!window.speechSynthesis||settings.volume<=0.01)return 0;
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(txt);
-    const voices=speechSynthesis.getVoices();
-    const v=voices.find(v=>/pt[-_]BR/i.test(v.lang)&&/male|mascul|daniel|ricardo|felipe/i.test(v.name))
-      ||voices.find(v=>/^pt/i.test(v.lang));
-    if(v)u.voice=v;
-    u.lang='pt-BR';u.rate=0.82;u.pitch=0.5;u.volume=settings.volume;
-    u.onend=()=>{if(narration.active&&narration.speaking){narration.speaking=false;
-      narration.timer=Math.max(narration.timer,0.7);}};
-    narration.speaking=true;
-    speechSynthesis.speak(u);
-    return txt.length*0.082;   // estimativa p/ legenda sem voz
-  }catch(e){return 0;}
-}
+/* 28/12: a voz do sistema (robô) saiu. A abertura é lida em silêncio até haver voz humana gravada. */
+function narrSpeak(txt){return txt.length*0.09;}
 function narrShow(i){
   const line=NARR_LINES[i];if(!line)return endNarration();
   const el=document.getElementById('narrTxt');
@@ -5845,13 +5832,11 @@ function startNarration(){
   document.getElementById('narr').classList.add('on');
   document.getElementById('tip').classList.remove('on');
   document.getElementById('tipSkip').classList.remove('on');
-  if(window.speechSynthesis)speechSynthesis.getVoices();
   narrShow(0);
 }
 function endNarration(){
   if(!narration.active)return;
   narration.active=false;narrOn=false;
-  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
   document.getElementById('narr').classList.remove('on');
   if(onboarding.active)showTip();
 }
@@ -8954,28 +8939,6 @@ noiseBurst=function(dur=0.18,freq=900,vol=0.2){
   if(freq<=110&&dur>1&&playReal('thunder',0.65))return; // trovão real
   if(freq>=1700&&freq<=2600&&dur<=0.2&&playReal('sword',vol*0.9))return;
   _noiseBurst6(dur,freq,vol);};
-const _narrSpeak6=narrSpeak;
-narrSpeak=function(txt){
-  try{
-    if(!window.speechSynthesis||settings.volume<=0.01)return txt.length*0.09;
-    speechSynthesis.cancel();
-    const voices=speechSynthesis.getVoices();
-    const v=voices.find(v=>/pt[-_]BR/i.test(v.lang)&&/male|mascul|daniel|ricardo|felipe/i.test(v.name))
-      ||voices.find(v=>/^pt/i.test(v.lang));
-    const parts=txt.split(/(?<=[.…])\s+/).filter(Boolean);
-    narration.speaking=true;
-    parts.forEach((part,i)=>{
-      const u=new SpeechSynthesisUtterance(part);
-      if(v)u.voice=v;u.lang='pt-BR';u.rate=0.68;u.pitch=0.32;
-      u.volume=settings.volume;
-      if(i===parts.length-1)u.onend=()=>{
-        if(narration.active&&narration.speaking){narration.speaking=false;
-          narration.timer=Math.max(narration.timer,0.9);}};
-      speechSynthesis.speak(u);});
-    return txt.length*0.105;
-  }catch(e){return txt.length*0.09;}
-};
-
 function gainKarma(n,why){addKarma(n,why?why+'.':null);}
 
 /* ---- endurance com bônus do Bispo ---- */
@@ -10560,7 +10523,7 @@ camera.far=1900;camera.updateProjectionMatrix();
     /* silêncio como composição: a textura respira em ciclos longos */
     audioState.silenceT+=dt;
     const breath=0.72+0.28*Math.sin(audioState.silenceT*0.045);
-    if(realAudio.ready&&realAudio.loops.wind&&audioCtx){
+    if(SOM_ANTIGO&&realAudio.ready&&realAudio.loops.wind&&audioCtx){
       const now=audioCtx.currentTime;
       const w=realAudio.loops.wind;
       w.g.gain.setTargetAtTime(
@@ -10573,7 +10536,7 @@ camera.far=1900;camera.updateProjectionMatrix();
     }
     /* foley: passos por superfície e assinatura da armadura */
     const moving=Math.hypot(player.vel.x,player.vel.z);
-    if(started&&moving>0.8&&player.zone==='vila'&&!player.swimming){
+    if(SOM_ANTIGO&&started&&moving>0.8&&player.zone==='vila'&&!player.swimming){
       audioState.stepAcc+=moving*dt;
       const stride=2.1;
       if(audioState.stepAcc>stride){

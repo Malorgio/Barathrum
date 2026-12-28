@@ -135,7 +135,7 @@ sistemas:{
   /* ================= 8. FÔLEGO DEBAIXO D'ÁGUA =================
      Sem HUD novo: o ar cai, o som avisa, o corpo cobra. */
   const AR={v:100,aviso:0};
-  const tickAr=dt=>{const embaixo=!!V8.submerso||(player.swimming&&camera.position.y<(V8.lagoaY??-1e9));
+  const tickAr=dt=>{/* V8.submerso virou, em 27/12, o nome do bioma do fundo do mar: perguntar por ele aqui afogava quem estava em terra */const embaixo=(player.swimming&&camera.position.y<(V8.lagoaY??-1e9));
     if(embaixo){AR.v=Math.max(0,AR.v-dt*(100/28)*(player.st<20?1.5:1));
       if(AR.v<35&&(AR.aviso-=dt)<=0){AR.aviso=2.2;V8.som&&V8.som('folego',player.pos.x,player.pos.z,{v:.6,rate:.8,prio:1});
         if(AR.v<18)flashPrompt('O peito pede ar. Sobe.');}

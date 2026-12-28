@@ -58956,6 +58956,8 @@ function updateVillageLife(dt){
 }
 
 /* ---------- som ambiente por lugar e clima ---------- */
+/* ?som=antigo devolve o som de antes de 28/12, para comparar no mesmo lugar */
+const SOM_ANTIGO=/[?&]som=antigo/.test(location.search);
 let ambMaster=null,ambLayers={},ambTimer=0,bellHourTimer=150,dripTimer=3,crowTimer=18;
 function ambNoise(ac,type,freq,q){
   const len=ac.sampleRate*3,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
@@ -59074,23 +59076,8 @@ window.__barathrum2={settings,applySettings,invPos,invItems,renderEquip,onboardi
 const narration={active:false,i:0,timer:0};
 window.__barathrum2.narration=narration;
 const NARR_LINES=[];
-function narrSpeak(txt){
-  try{
-    if(!window.speechSynthesis||settings.volume<=0.01)return 0;
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(txt);
-    const voices=speechSynthesis.getVoices();
-    const v=voices.find(v=>/pt[-_]BR/i.test(v.lang)&&/male|mascul|daniel|ricardo|felipe/i.test(v.name))
-      ||voices.find(v=>/^pt/i.test(v.lang));
-    if(v)u.voice=v;
-    u.lang='pt-BR';u.rate=0.82;u.pitch=0.5;u.volume=settings.volume;
-    u.onend=()=>{if(narration.active&&narration.speaking){narration.speaking=false;
-      narration.timer=Math.max(narration.timer,0.7);}};
-    narration.speaking=true;
-    speechSynthesis.speak(u);
-    return txt.length*0.082;   // estimativa p/ legenda sem voz
-  }catch(e){return 0;}
-}
+/* 28/12: a voz do sistema (robô) saiu. A abertura é lida em silêncio até haver voz humana gravada. */
+function narrSpeak(txt){return txt.length*0.09;}
 function narrShow(i){
   const line=NARR_LINES[i];if(!line)return endNarration();
   const el=document.getElementById('narrTxt');
@@ -59106,13 +59093,11 @@ function startNarration(){
   document.getElementById('narr').classList.add('on');
   document.getElementById('tip').classList.remove('on');
   document.getElementById('tipSkip').classList.remove('on');
-  if(window.speechSynthesis)speechSynthesis.getVoices();
   narrShow(0);
 }
 function endNarration(){
   if(!narration.active)return;
   narration.active=false;narrOn=false;
-  try{if(window.speechSynthesis)speechSynthesis.cancel();}catch(e){}
   document.getElementById('narr').classList.remove('on');
   if(onboarding.active)showTip();
 }
@@ -62215,28 +62200,6 @@ noiseBurst=function(dur=0.18,freq=900,vol=0.2){
   if(freq<=110&&dur>1&&playReal('thunder',0.65))return; // trovão real
   if(freq>=1700&&freq<=2600&&dur<=0.2&&playReal('sword',vol*0.9))return;
   _noiseBurst6(dur,freq,vol);};
-const _narrSpeak6=narrSpeak;
-narrSpeak=function(txt){
-  try{
-    if(!window.speechSynthesis||settings.volume<=0.01)return txt.length*0.09;
-    speechSynthesis.cancel();
-    const voices=speechSynthesis.getVoices();
-    const v=voices.find(v=>/pt[-_]BR/i.test(v.lang)&&/male|mascul|daniel|ricardo|felipe/i.test(v.name))
-      ||voices.find(v=>/^pt/i.test(v.lang));
-    const parts=txt.split(/(?<=[.…])\s+/).filter(Boolean);
-    narration.speaking=true;
-    parts.forEach((part,i)=>{
-      const u=new SpeechSynthesisUtterance(part);
-      if(v)u.voice=v;u.lang='pt-BR';u.rate=0.68;u.pitch=0.32;
-      u.volume=settings.volume;
-      if(i===parts.length-1)u.onend=()=>{
-        if(narration.active&&narration.speaking){narration.speaking=false;
-          narration.timer=Math.max(narration.timer,0.9);}};
-      speechSynthesis.speak(u);});
-    return txt.length*0.105;
-  }catch(e){return txt.length*0.09;}
-};
-
 function gainKarma(n,why){addKarma(n,why?why+'.':null);}
 
 /* ---- endurance com bônus do Bispo ---- */
@@ -63821,7 +63784,7 @@ camera.far=1900;camera.updateProjectionMatrix();
     /* silêncio como composição: a textura respira em ciclos longos */
     audioState.silenceT+=dt;
     const breath=0.72+0.28*Math.sin(audioState.silenceT*0.045);
-    if(realAudio.ready&&realAudio.loops.wind&&audioCtx){
+    if(SOM_ANTIGO&&realAudio.ready&&realAudio.loops.wind&&audioCtx){
       const now=audioCtx.currentTime;
       const w=realAudio.loops.wind;
       w.g.gain.setTargetAtTime(
@@ -63834,7 +63797,7 @@ camera.far=1900;camera.updateProjectionMatrix();
     }
     /* foley: passos por superfície e assinatura da armadura */
     const moving=Math.hypot(player.vel.x,player.vel.z);
-    if(started&&moving>0.8&&player.zone==='vila'&&!player.swimming){
+    if(SOM_ANTIGO&&started&&moving>0.8&&player.zone==='vila'&&!player.swimming){
       audioState.stepAcc+=moving*dt;
       const stride=2.1;
       if(audioState.stepAcc>stride){
@@ -71118,6 +71081,9 @@ V8.FICHAS_DIV=[["martelo","Martelo",0.8,24,"ferreiro","Ferramentas"],["serrote",
   V8.tickLaco=()=>{if(!le)return;const a=new T3.Vector3(le.pos.x,floorYAt(le.zone,le.pos.x,le.pos.z)+1.4,le.pos.z),b=new T3.Vector3(player.pos.x,floorYAt(player.zone,player.pos.x,player.pos.z)+1.1+Math.sin(t*21)*.05,player.pos.z),d=b.clone().sub(a);lm.position.copy(a);lm.scale.set(1,d.length(),1);lm.quaternion.setFromUnitVectors(up,d.normalize());};
 }
 </script>
+<script type="text/plain" data-p="59-som-medidas">/* gerado por ferramentas/som/ganhos.py: gravação → [volume percebido LUFS, maior décimo de segundo, pico]. Gravação nova: medir e gerar de novo. */
+V8.medSom={"alcateia1":[-18.3,-11.5,0.84],"alcateia2":[-18.6,-11.8,0.78],"amolar1":[-15.8,-9.5,0.85],"amolar2":[-13.9,-9.1,0.85],"apaga1":[-20.3,-14.4,0.8],"arco1":[-25.1,-19.1,0.71],"areia1":[-45.5,-36.3,0.06],"asas1":[-22.2,-17.2,0.81],"baleia1":[-10.3,-6.3,0.81],"bazar1":[-36.9,-24.2,0.2],"bell":[-28,-21.5,0.24],"bigorna1":[-25.8,-19.4,0.89],"bigorna2":[-25.4,-18.9,0.86],"bigorna3":[-24.9,-18.8,0.87],"boia1":[-19.5,-11.7,0.78],"boia2":[-23,-12.5,0.77],"boia3":[-18.3,-11.3,0.81],"boia4":[-18.7,-11.1,0.73],"bolhas1":[-22.9,-16.2,0.79],"bolhas2":[-19.8,-11.6,0.86],"bolhas3":[-19.3,-15.9,0.82],"bow":[-39.9,-30.5,0.35],"c1":[-23,-17.3,0.46],"c2":[-21.2,-15.3,0.72],"c3":[-19.3,-15.4,0.53],"c4":[-22.6,-15.5,0.73],"cabra1":[-14.2,-11.6,0.76],"cabra2":[-17.8,-13.7,0.81],"canto1":[-17,-9.3,0.91],"casco1":[-21.3,-15.8,0.86],"casco2":[-20.7,-15.3,0.81],"cavalo1":[-21.8,-15.3,0.76],"chapa1":[-17.6,-14.6,0.69],"chapa2":[-16.9,-12.7,0.72],"chapa3":[-15.5,-10.8,0.78],"chapa4":[-18.6,-12.4,0.67],"chicote1":[-23.4,-18.1,0.81],"chuva1":[-24.1,-20,0.8],"coracao1":[-21.2,-10.6,0.79],"coracao2":[-19.3,-10.9,0.82],"corda1":[-22.6,-18.1,0.77],"corda2":[-26.9,-20.6,0.71],"corda3":[-23.9,-19.2,0.74],"corda4":[-27.9,-20.1,0.72],"corre1":[-23.9,-17.9,0.59],"corre2":[-26.1,-20,0.63],"corre3":[-24,-18.1,0.6],"corre4":[-25.2,-19.2,0.64],"corrente1":[-19.9,-13.2,0.79],"corrente2":[-19,-10.8,0.68],"corrente3":[-15.1,-8.3,0.86],"correnteSolta":[-20.8,-14.3,0.76],"correnteTensa":[-18.9,-12.8,0.83],"coruja1":[-10.8,-6.5,0.84],"coruja2":[-12.8,-8.3,0.84],"corvo1":[-23.7,-19.2,0.79],"corvo2":[-24.4,-18.6,0.8],"corvos1":[-25.7,-19.2,0.79],"crickets":[-27.5,-24,0.29],"crossbow":[-20.2,-10.1,1],"crow":[-20,-15.2,0.5],"dog":[-30.9,-25.5,0.16],"e1":[-21.2,-17,0.55],"e2":[-22.7,-18,0.43],"e3":[-21.3,-16.8,0.55],"e4":[-21.8,-17.6,0.46],"e5":[-22.7,-16,0.48],"escudo1":[-18.7,-12.7,0.78],"escudo2":[-17,-11,0.82],"escudo3":[-19,-13,0.82],"escudo4":[-19.9,-13.9,0.74],"escudo5":[-21.6,-13.2,0.66],"escudo6":[-20.6,-12.9,0.7],"esfola1":[-26.5,-22.9,0.82],"espada1":[-19.8,-13.8,0.71],"espada10":[-22.8,-14.4,0.71],"espada2":[-23.8,-15.1,0.68],"espada3":[-18.5,-10.5,0.72],"espada4":[-19.3,-11.2,0.73],"espada5":[-21.3,-12.5,0.79],"espada6":[-27.6,-19.7,0.73],"espada7":[-24.4,-16.1,0.71],"espada8":[-21.1,-12.6,0.72],"espada9":[-22.7,-13.9,0.66],"espadaAr1":[-17.6,-12.5,0.75],"espadaAr2":[-17.9,-12.9,0.74],"espadaAr3":[-17,-12,0.71],"espadaAr4":[-17,-12.4,0.71],"espadaAr5":[-16.7,-11.7,0.74],"espadaAr6":[-16.2,-11.3,0.8],"espadaAr7":[-17,-12.1,0.75],"espadaAr8":[-14.2,-11.1,0.83],"ferroFundo1":[-15.5,-11.8,0.79],"ferroFundo2":[-17.2,-11.3,0.86],"ferroFundo3":[-17.8,-13.4,0.77],"fire":[-34.9,-23.1,0.48],"fogo1":[-27.3,-14.5,1.32],"fole1":[-18.7,-14,0.83],"fole2":[-16,-12,0.87],"fole3":[-18.1,-12.5,0.84],"folego1":[-16.4,-12.5,0.82],"fonte1":[-44.8,-38.6,0.11],"fornalha1":[-28.1,-17.4,0.98],"gaivota1":[-21.8,-7.2,0.88],"galho1":[-31.5,-25.5,0.74],"galinha1":[-19.1,-14.9,0.79],"galinha2":[-11.6,-7.1,0.82],"galinha3":[-10.7,-7.3,0.83],"galinhaSusto":[-16,-10.8,0.75],"gane1":[-13.5,-8.3,0.82],"gane2":[-13.3,-8.3,0.82],"gargarejo1":[-21.2,-13.1,0.84],"gargarejo2":[-17.1,-11.1,0.83],"gato1":[-8.8,-6.1,0.86],"gato2":[-14.5,-11.7,0.79],"golfada1":[-14.7,-11.2,0.75],"golfada2":[-16,-12,0.79],"gotaMina1":[-19.9,-13.1,0.88],"guincho1":[-16.2,-11.2,0.77],"guincho2":[-11.9,-5.2,0.84],"impact":[-26.2,-20.2,0.78],"late1":[-10.7,-6.5,1.1],"late2":[-14.7,-9.3,0.84],"late3":[-19.3,-12.4,0.8],"malha1":[-13.3,-9.5,1],"malha2":[-22.1,-16.7,0.54],"malha3":[-21,-16.2,0.62],"malha4":[-13.1,-8.7,0.91],"malha5":[-27.3,-22,0.28],"maraberto1":[-22.2,-15.9,0.82],"margem":[-18.5,-10.9,1.37],"marteloAgua1":[-18,-10.7,0.91],"marteloAgua2":[-22.8,-12.9,0.84],"metal1":[-16.5,-12.5,0.86],"morde1":[-27.5,-22.1,0.84],"mordeRosna":[-18,-10.7,0.8],"murmur":[-31,-20.6,0.27],"nado1":[-30.4,-19.6,0.62],"nado2":[-24,-16.4,0.81],"nado3":[-25.8,-19.3,0.54],"naveSilencio":[-17.1,-10,0.92],"ovelha1":[-17.6,-13.8,0.85],"paCarvao1":[-17.7,-11.2,0.86],"paCarvao2":[-22.2,-11.3,0.91],"paCarvao3":[-23.6,-11.8,0.89],"passo1":[-28,-22.3,0.61],"passo2":[-26.4,-18.5,0.54],"passo3":[-27.2,-20.6,0.66],"passo4":[-28,-20.8,0.62],"passo5":[-30.2,-23.6,0.6],"passo6":[-29.9,-23,0.61],"passo7":[-32.6,-25.2,0.57],"passo8":[-27.3,-18.5,0.58],"pata1":[-14.5,-11.4,0.73],"pata2":[-22.9,-20.6,0.56],"picareta1":[-25.4,-17,0.87],"picareta2":[-25.2,-14.3,1.01],"pier1":[-33.4,-21.7,0.54],"pinho1":[-18.7,-13.8,0.67],"porco1":[-19.5,-15.2,0.85],"porco2":[-18.5,-15,0.79],"praia1":[-26.4,-15.4,0.9],"queda1":[-24.5,-16.6,0.78],"rain":[-48.6,-41,0.04],"rajadadeserto1":[-20.5,-14.6,0.64],"rasga1":[-25.9,-18.5,0.79],"remo1":[-27.8,-19.3,0.47],"remo2":[-27.8,-16.3,0.57],"rochedo1":[-22.7,-13.2,0.94],"rodaLonge1":[-17.5,-12.1,0.78],"rodaPerto1":[-17.9,-15.3,0.68],"rola1":[-23.8,-18.9,0.36],"rosnado1":[-21.4,-14.9,0.81],"rosnado2":[-20.1,-15.5,0.77],"rosnado3":[-16.5,-13.5,0.8],"sangue1":[-15.7,-8.5,1.38],"sineta1":[-23,-12.9,0.89],"sinoIgreja1":[-19.7,-9.3,0.9],"sinoIgreja2":[-20.4,-10,0.9],"sinoTurno1":[-19.8,-10,0.85],"splash1":[-19.2,-13.2,0.83],"splash2":[-24.8,-16.7,0.91],"steps":[-46.1,-35.2,0.17],"submerso":[-22,-16.6,0.86],"sussurro1":[-20.7,-12.7,0.81],"sword":[-19.4,-10.5,1],"tabua1":[-18.8,-10.5,0.82],"tabua2":[-17,-13,0.84],"thunder":[-17.6,-7.8,1],"torce1":[-23.1,-14.6,1.13],"tosse1":[-22.9,-15,0.69],"tosse2":[-21.6,-14.5,0.82],"trovao1":[-23.4,-12.1,0.94],"trovao2":[-22,-13.8,0.91],"trovao3":[-21,-11.8,0.9],"trovao4":[-20.5,-10.8,0.92],"uivo1":[-17.9,-9.9,0.82],"uivo2":[-19.8,-13.2,0.71],"urso1":[-17.2,-11.7,0.81],"urso2":[-17.2,-11.6,0.82],"vagonete1":[-19.1,-15,0.86],"vagonete2":[-19.5,-14.3,0.86],"ventodeserto1":[-35,-30.2,0.13],"vozDor1":[-14.2,-8.7,0.84],"vozDor2":[-16.7,-11.8,0.83],"vozDorForte1":[-16.2,-11,0.85],"vozDorForte2":[-16.7,-11.8,0.85],"vozLeve1":[-18.5,-13.6,0.82],"vozLeve2":[-18.9,-13.5,0.84],"vozLeve3":[-17,-12.2,0.84],"vozPesado1":[-16.4,-10.8,0.84],"vozPesado2":[-15.2,-9.8,0.84],"vozPesado3":[-13.8,-9.3,0.85],"vozPesado4":[-15,-9.5,0.81],"vozQueda1":[-15.8,-11.5,0.83],"vozesCantina1":[-19.8,-14.4,0.74],"water":[-40.7,-38.5,0.09],"wind":[-16.7,-9.3,1]};
+</script>
 <script type="text/plain" data-p="60-som">/* ---------- V8.6 — SOM NO ESPAÇO ----------
    Toda criatura fala de um ponto do mundo: direção, distância, abafamento e eco.
    No máximo 14 vozes; quem ameaça tem prioridade e a trilha recua para ela. */
@@ -71126,20 +71092,40 @@ V8.FICHAS_DIV=[["martelo","Martelo",0.8,24,"ferreiro","Ferramentas"],["serrote",
      Funde o último meio segundo no começo (potência constante) e encurta o laço. Uma vez por gravação. */
   const semE=new Map();V8.semEmenda=b=>{if(!b||!audioCtx)return b;if(semE.has(b))return semE.get(b);const sr=b.sampleRate,N=Math.min(sr*.5|0,b.length/4|0),L=b.length-N,o=audioCtx.createBuffer(b.numberOfChannels,L,sr);
     for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c),e=o.getChannelData(c);e.set(d.subarray(0,L));for(let i=0;i<N;i++){const t=i/N;e[i]=d[i]*Math.sin(t*Math.PI/2)+d[L+i]*Math.cos(t*Math.PI/2);}}semE.set(b,o);return o;};
+  /* leito longo: em vez de um laço, trechos sorteados da gravação, de 8 a 25 s, um entrando enquanto o outro sai. Nunca a mesma volta, e nada toca enquanto o volume está em zero.
+     b gravação, dest para onde vai, rate altura, vol o ganho que manda (o de dest, se não disser) */
+  const fios=[],nomeB=new Map(),S0=new Float32Array(33),D0=new Float32Array(33);for(let i=0;i<33;i++){S0[i]=Math.sin(i/32*Math.PI/2);D0[i]=Math.cos(i/32*Math.PI/2);}
+  const nomeDe=b=>{if(!nomeB.has(b))for(const k in realAudio.buffers)nomeB.set(realAudio.buffers[k],k);return nomeB.get(b);};
+  /* todas as gravações de leito chegam ao mesmo volume percebido; quem chama só diz o quanto quer */
+  V8.trimLeito=n=>{const m=V8.medSom[n];return m?Math.max(.3,Math.min(3.2,Math.pow(10,(-28-m[0])/20))):1;};
+  V8.fio=(b,dest,rate=1,vol)=>{const ac=audioCtx;if(SOM_ANTIGO){const s=ac.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;s.connect(dest);s.start(0,Math.random()*s.buffer.duration*.8);return{s};}
+    const n=nomeDe(b),f={n,b,dest,rate,vol:vol||dest.gain,fim:0,de:-1,trim:V8.trimLeito(n),voltas:0,usa:[]};fios.push(f);costura(f);return f;};
+  const costura=f=>{const ac=audioCtx,t=ac.currentTime;if(f.vol.value<.0006)return;if(f.fim-f.x>t+.8)return;
+    const novo=!(f.fim-f.x>t+.04),D=f.b.duration-.1,L=Math.min(D*.72,12+Math.random()*13),x=Math.min(4,L*.3),livre=D-L;let de,k=0;do de=.05+Math.random()*livre;while(Math.abs(de-f.de)<livre*.22&&k++<8);
+    const r=f.rate*(.975+Math.random()*.05),T=novo?t+.02:f.fim-f.x,dur=L/r,s=ac.createBufferSource(),g=ac.createGain(),e=novo?Math.min(1.5,x/r):f.x;s.buffer=f.b;s.playbackRate.value=r;
+    const up=S0.map(v=>v*f.trim),dn=D0.map(v=>v*f.trim),xs=x/r;g.gain.value=0;g.gain.setValueCurveAtTime(up,T,e);g.gain.setValueCurveAtTime(dn,T+dur-xs-.01,xs);s.connect(g);g.connect(f.dest);s.start(T,de,L);s.onended=()=>g.disconnect();
+    f.de=de;f.fim=T+dur;f.x=xs;f.voltas++;f.usa.push(+de.toFixed(1));if(f.usa.length>12)f.usa.shift();};
+  V8.fios=fios;setInterval(()=>{if(audioCtx&&audioCtx.state==='running')for(const f of fios)costura(f);},400);
+  /* cada gravação pontual entra no mesmo tamanho: a mais alta desce até 8 dB, a mais baixa sobe até 3 */
+  V8.trimSom=n=>{const m=V8.medSom[n];return SOM_ANTIGO||!m||m[2]<.5?1:Math.pow(10,Math.max(-8,Math.min(3,-13-m[1]))/20);};
+  /* parede entre o ouvido e o som: apalpa o chão perto de quem ouve e perto de quem soa, com a mesma colisão que segura o passo. 0 aberto, 1 parede */
+  const pr0={x:0,y:0,z:0};V8.parede=(x,z)=>{const p=player.pos,dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);if(d<2.2)return 0;let n=0;const L=d-1.1,a=Math.min(L,6),N=Math.min(7,Math.ceil(a/.7)),toca=u=>{const X=p.x+dx*u/d,Z=p.z+dz*u/d;pr0.x=X;pr0.y=p.y;pr0.z=Z;collide(pr0,.08,player.zone);return Math.abs(pr0.x-X)+Math.abs(pr0.z-Z)>.03?1:0;};
+    try{for(let i=1;i<=N;i++)n+=toca(.5+(a-.5)*i/N);if(L>7){const b=Math.min(6,L-6),M=Math.min(6,Math.ceil(b/.8));for(let i=0;i<M;i++)n+=toca(L-b*i/M);}}catch(e){return 0;}return Math.min(1,n*.6);};
   const grupos={},vivo=[];let verb=null,sendG=null;V8.duck=0;V8.calaT=0;V8.ultimoSom=null;
   const acha=n=>{if(grupos[n]&&grupos[n].length)return grupos[n];const L=Object.keys(realAudio.buffers).filter(k=>k===n||k.replace(/\d+$/,'')===n);if(realAudio.ready)grupos[n]=L;return L;};
   const eco=()=>{if(verb)return;const ac=audioCtx,N=ac.sampleRate*2.2|0,b=ac.createBuffer(2,N,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<N;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/N,3.2)*(i<600?i/600:1);}
     verb=ac.createConvolver();verb.buffer=b;sendG=ac.createGain();sendG.gain.value=.2;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;sendG.connect(verb);verb.connect(lp);lp.connect(ac.destination);};
+  V8.ecoDe=()=>{eco();return sendG;};
   /* o:{v,rate,ref,max,prio,aviso,y} */
   V8.som=function(nome,x,z,o={}){if(!audioCtx||!realAudio.ready||!started)return false;const L=acha(nome);if(!L.length)return false;
     const dx=x-player.pos.x,dz=z-player.pos.z,d=Math.hypot(dx,dz),max=o.max||70;if(d>max)return false;
     for(let i=vivo.length-1;i>=0;i--)if(vivo[i].fim<audioCtx.currentTime)vivo.splice(i,1);
     const pr=o.prio||0;if(vivo.length>=14){let k=-1,m=pr;vivo.forEach((q,i)=>{if(q.pr<m){m=q.pr;k=i;}});if(k<0)return false;try{vivo[k].s.stop();}catch(e){}vivo.splice(k,1);}
-    eco();const ac=audioCtx,s=ac.createBufferSource();s.buffer=realAudio.buffers[L[Math.random()*L.length|0]];s.playbackRate.value=(o.rate||1)*(.95+Math.random()*.10);
+    eco();const ac=audioCtx,s=ac.createBufferSource();nm=L[Math.random()*L.length|0],novo=!SOM_ANTIGO,bus=o.bus||(pr>=2?'perigo':'efeito'),oc=novo&&bus!=='corpo'&&bus!=='tela'&&!o.livre?V8.parede(x,z):0;s.buffer=realAudio.buffers[nm];s.playbackRate.value=(o.rate||1)*(.95+Math.random()*.10);
     const ref=o.ref||5,mata=V8.bioma?V8.bioma.abafa||0:0,fog=player.zone==='vila'?Math.min(1,weather.cur.fog*40):0;
-    const g=ac.createGain(),f=ac.createBiquadFilter(),p=ac.createPanner();f.type='lowpass';f.frequency.value=Math.max(420,15000*Math.exp(-d*(.020+mata*.022+fog*.008)));
+    const g=ac.createGain(),f=ac.createBiquadFilter(),p=ac.createPanner();f.type='lowpass';f.frequency.value=Math.max(420,15000*Math.exp(-d*(.020+mata*.022+fog*.008))*(1-.86*oc));
     /* dentro da névoa a distância mente: o longe soa perto */
-    g.gain.value=Math.min(1,(o.v||.5)*ref/(ref+d*(1-.35*fog)))*settings.volume;
+    g.gain.value=Math.min(1,(o.v||.5)*ref/(ref+d*(1-.35*fog))*V8.trimSom(nm)*(1-.45*oc))*(novo&&o.g||1)*settings.volume;p.bus=bus;V8.ultimaParede=oc;
     p.panningModel=pr>=2?'HRTF':'equalpower';p.distanceModel='linear';p.refDistance=1;p.maxDistance=1e4;p.rolloffFactor=0;
     const sn=Math.sin(camYaw),cs=Math.cos(camYaw),fr=dx*sn+dz*cs,rt=-dx*cs+dz*sn,l=Math.max(d,.4),per=Math.min(1,d/1.6);
     if(p.positionX){p.positionX.value=rt/l*per;p.positionY.value=0;p.positionZ.value=-fr/l*per-.05;}else p.setPosition(rt/l*per,0,-fr/l*per-.05);
@@ -71147,6 +71133,7 @@ V8.FICHAS_DIV=[["martelo","Martelo",0.8,24,"ferreiro","Ferramentas"],["serrote",
     const q=ac.createGain();q.gain.value=(V8.ecoNave&&V8.ecoNave()?V8.ecoNave():player.zone==='catedral'?1.3:player.zone==='cripta'||player.zone==='mina'||player.zone==='masmorra'?.9:V8.bioma?V8.bioma.eco??.18:.18)*(.5+Math.min(1,d/40));g.connect(q);q.connect(sendG);
     /* de, dur: um pedaço da gravação, em segundos dela, sem estalo nas pontas */let du=s.buffer.duration;if(o.dur){du=Math.min(o.dur,du-(o.de||0));const T0=ac.currentTime+(o.atraso||0),L=du/s.playbackRate.value,v=g.gain.value;g.gain.setValueAtTime(o.sobe?0:v,T0);if(o.sobe)g.gain.linearRampToValueAtTime(v,T0+L*o.sobe);g.gain.setValueAtTime(v,T0+L*Math.max(o.sobe||0,.55));g.gain.linearRampToValueAtTime(0,T0+L);s.start(T0,o.de||0,du);}else s.start(ac.currentTime+(o.atraso||0));
     vivo.push({s,pr,fim:ac.currentTime+(o.atraso||0)+du/s.playbackRate.value});
+    V8.ultimaFonte={s,g,dur:du/s.playbackRate.value};
     if(pr>=2)V8.duck=Math.max(V8.duck,Math.min(1,.25+.75*(1-d/max)));
     if(o.legenda)V8.ouve(o.legenda,x,z,pr);V8.ultimoSom=[nome,Math.round(d)];return true;};
   /* legenda de som com direção: o aviso não depende só do ouvido */
@@ -71163,7 +71150,7 @@ V8.FICHAS_DIV=[["martelo","Martelo",0.8,24,"ferreiro","Ferramentas"],["serrote",
    .v8dir::after{content:'';position:absolute;left:-17vh;top:-46vh;width:34vh;height:5vh;border-radius:50%;filter:blur(9px)}
    .v8dir.dano::after{background:radial-gradient(ellipse,rgba(122,20,24,.85),transparent 70%)}
    .v8dir.ameaca::after{background:radial-gradient(ellipse,rgba(226,214,184,.34),transparent 70%)}`;document.head.appendChild(st);
-  V8.tickSom=function(dt){V8.duck=Math.max(0,V8.duck-dt*.45);V8.calaT=Math.max(0,V8.calaT-dt);
+  V8.tickSom=function(dt){V8.tickMesa(dt);V8.duck=Math.max(0,V8.duck-dt*.45);V8.calaT=Math.max(0,V8.calaT-dt);
     lt-=dt;if(lt>0){const a=V8.angTela(lx,lz),s=Math.abs(a)<.6?'▲':Math.abs(a)>2.4?'▼':a>0?'◄':'►';const b=el.dataset.s;if(b!==s){el.dataset.s=s;}el.style.opacity=Math.min(1,lt*2);el.style.setProperty('--s',s);}else el.style.opacity=0;
     dT=Math.max(0,dT-dt*1.3);aT=Math.max(0,aT-dt*1.6);dn.style.opacity=dT;am.style.opacity=aT*.9;if(dT)dn.style.transform='rotate('+(-V8.angTela(...dA))+'rad)';if(aT)am.style.transform='rotate('+(-V8.angTela(...aA))+'rad)';};
   {const c=document.createElement('style');c.textContent="#v8ouve::before{content:attr(data-s);font-style:normal;margin-right:.5em;opacity:.7;font-size:11px}";document.head.appendChild(c);}
@@ -71173,15 +71160,28 @@ V8.FICHAS_DIV=[["martelo","Martelo",0.8,24,"ferreiro","Ferramentas"],["serrote",
 }
 </script>
 <script type="text/plain" data-p="60b-mesa">/* ---------- V8.25 — MESA DE SOM ----------
-   Tudo que o jogo toca passa por aqui antes do alto-falante. O vento e o fogo
-   sobem até se ouvir; sino, golpe e trovão não estouram. Medido, não de ouvido. */
+   Tudo que o jogo toca passa por aqui antes do alto-falante. Medido, não de ouvido.
+   28/12: seis canais em vez de um. Antes o vento, o golpe e a música apertavam o mesmo freio, e o alto empurrava o baixo.
+     perigo (criatura que ameaça) > corpo (a voz e o passo do protagonista) > efeito > ambiente > musica; tela é a interface.
+   Perigo abre espaço: ambiente e música recuam. Cabeça debaixo d'água abafa tudo menos o corpo; dentro de casa abafa o ambiente. */
 {
-  const con=AudioNode.prototype.connect,mesas=new WeakMap();
+  const con=AudioNode.prototype.connect,mesas=new WeakMap(),A=SOM_ANTIGO;
+  const G={perigo:2.3,corpo:2.1,efeito:2.0,ambiente:3.0,musica:1.5,tela:1.7};
   const mesa=ac=>{let m=mesas.get(ac);if(m)return m;const ent=ac.createGain(),cp=ac.createDynamicsCompressor(),tr=ac.createDynamicsCompressor(),saida=ac.createGain();
-    ent.gain.value=3.2;cp.threshold.value=-20;cp.knee.value=14;cp.ratio.value=3.5;cp.attack.value=.006;cp.release.value=.28;
+    ent.gain.value=A?3.2:1;cp.threshold.value=A?-20:-15;cp.knee.value=A?14:12;cp.ratio.value=A?3.5:2.2;cp.attack.value=A?.006:.012;cp.release.value=.28;
     tr.threshold.value=-4;tr.knee.value=0;tr.ratio.value=20;tr.attack.value=.001;tr.release.value=.12;saida.gain.value=.82;
-    con.call(ent,cp);con.call(cp,tr);con.call(tr,saida);con.call(saida,ac.destination);m={ent,saida};mesas.set(ac,m);V8.mesa=m;return m;};
-  AudioNode.prototype.connect=function(d,...a){const ac=this.context;if(d===ac.destination&&!(ac instanceof OfflineAudioContext)){con.call(this,mesa(ac).ent,...a);return d;}return con.call(this,d,...a);};
+    con.call(ent,cp);con.call(cp,tr);
+    if(A)con.call(tr,saida);else{/* trava final: até .8 não mexe; daí para cima dobra devagar e nunca passa de .97 */const pre=ac.createGain(),w=ac.createWaveShaper(),K=new Float32Array(4097);for(let i=0;i<4097;i++){const x=(i/2048-1)*2,b=Math.abs(x);K[i]=Math.sign(x)*(b<.8?b:.8+.17*(1-Math.exp(-(b-.8)/.17)));}w.curve=K;pre.gain.value=.76/2;saida.gain.value=1;con.call(tr,pre);con.call(pre,w);con.call(w,saida);}con.call(saida,ac.destination);m={ent,saida,bus:{},agua:[],casa:null};
+    if(!A){for(const n in G){const g=m.bus[n]=ac.createGain();g.gain.value=G[n];let u=g;
+        if(n!=='corpo'&&n!=='tela'){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=20000;f.Q.value=.3;con.call(u,f);u=f;m.agua.push(f.frequency);if(n==='ambiente')m.casa=f.frequency;}
+        const r=ac.createGain();con.call(u,r);con.call(r,ent);g.recua=r.gain;}}
+    mesas.set(ac,m);V8.mesa=m;return m;};
+  V8.mesaDe=mesa;
+  AudioNode.prototype.connect=function(d,...a){const ac=this.context;if(d===ac.destination&&!(ac instanceof OfflineAudioContext)){const m=mesa(ac);con.call(this,A?m.ent:m.bus[this.bus||(this===ambMaster?'ambiente':'efeito')],...a);return d;}return con.call(this,d,...a);};
+  /* quem recua para quem; só mexe quando muda */
+  let tM=0,ult='';V8.tickMesa=dt=>{if(A||!V8.mesa||!audioCtx||(tM-=dt)>0)return;tM=.1;const m=V8.mesa,t=audioCtx.currentTime,sub=V8.nado&&V8.nado.sub>.5,casa=V8.abrigo||0,d=V8.duck>.02?Math.round(V8.duck*10)/10:0,k=[sub,casa.toFixed(1),d].join();if(k===ult)return;ult=k;
+    const fa=sub?430:20000;for(const f of m.agua)f.setTargetAtTime(f===m.casa&&!sub?20000*Math.pow(.035,casa):fa,t,sub?.05:.35);
+    m.bus.musica.recua.setTargetAtTime(1-.85*d,t,d?.12:1.4);m.bus.efeito.recua.setTargetAtTime(1-.22*d,t,d?.12:.8);m.bus.ambiente.recua.setTargetAtTime(1-.4*casa,t,.6);};
   /* a tela inicial também tem ar: começa no primeiro toque, que é quando o sistema deixa */
   const acorda=()=>{try{startAmbient();}catch(e){}ensureAudio();};for(const e of['pointerdown','keydown'])addEventListener(e,acorda,{capture:true});
   const tit=setInterval(()=>{if(!realAudio.ready||!realAudio.loops||!realAudio.loops.wind)return;const n=audioCtx.currentTime;if(started){clearInterval(tit);return;}
@@ -73580,8 +73580,8 @@ const V8dom=[];
       else if(c.v&&n<2&&!c.s){c.s=fazSeixo(a,b);feito=1;}}};
   /* ================= SONS: gravações do Freesound (CC0), cada uma no seu lugar ================= */
   const LA={praia:{},rochedo:{},maraberto:{},gaivota:{}};I.som=LA;
-  const laco=(n,alvo)=>{const L=LA[n];L.alvo=alvo;if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers[n+'1']);s.loop=true;
-      L.g=ac.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||ac.destination);s.start(0,Math.random()*s.buffer.duration*.8);}
+  const laco=(n,alvo)=>{const L=LA[n];L.alvo=alvo;if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,b=realAudio.buffers[n+'1'];
+      L.g=ac.createGain();L.g.gain.value=0;L.g.connect(ambMaster||ac.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.8);};
   const sons=(on,s,p)=>{const k=I.sulK(p.x,p.z),beira=on?ss(230,12,s)*ss(-150,-15,s):0,v=.7+.5*forca,dia=1-ss(.25,.7,dayCycle.darkness||0);
     laco('praia',beira*k*.50*v);laco('rochedo',beira*(1-k)*.50*v);laco('maraberto',on?(ss(-25,-170,s)*.42+ss(460,140,s)*ss(10,90,s)*.12)*v:0);
@@ -74204,7 +74204,7 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
       const a=sm.autoUpdate,n=sm.needsUpdate;l.updateMatrixWorld();l.shadow.needsUpdate=true;sm.needsUpdate=true;r0.call(sm,[l],raiz_,c);sm.autoUpdate=a;sm.needsUpdate=n&&false;V8.sombraFogo.n=raiz_.children.length;feito=true;};}
 
   /* o fogo aceso por perto se ouve: acampamento e fogueiras longe da praça */
-  const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!=='vila'||V8.submerso)return;let m=0;for(const f of FO)if(f!==praca)m=Math.max(m,f.k*(1-hyp(player.pos.x-f.x,player.pos.z-f.z)/13));if(m>0)L.g.gain.setTargetAtTime(m*.42,audioCtx.currentTime,.5);};
+  const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);const L=realAudio.loops&&realAudio.loops.fire;if(!L||player.zone!=='vila'||V8.nado&&V8.nado.sub>.5)return;let m=0;for(const f of FO)if(f!==praca)m=Math.max(m,f.k*(1-hyp(player.pos.x-f.x,player.pos.z-f.z)/13));if(m>0)L.g.gain.setTargetAtTime(m*.42,audioCtx.currentTime,.5);};
 }
 </script>
 <script type="text/plain" data-p="87-fotos">/* ---------- V8.87 — A OBRA SOBE AOS POUCOS ----------
@@ -74740,11 +74740,11 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
 {
   const S=V8.salmoura,{OX,OZ}=S,hyp=Math.hypot,{ss}=V8,R=Math.random,BOIA=[OX-62,OZ+186],B=(S.vagas||[]).map(b=>[b.u+OX,b.v+OZ]);let L=null,tS=0,tc=4,tb=3,tr=25;
   const E=S.som={pier:0,n:{corda:0,boia:0,remo:0}};
-  const pier=(alvo,corte)=>{E.pier=alvo;if(!L){if(alvo<=.002||!audioCtx||!realAudio.ready||!started||!realAudio.buffers.pier1)return;const ac=audioCtx,s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=V8.semEmenda(realAudio.buffers.pier1);s.loop=true;f.type='lowpass';g.gain.value=0;s.connect(f);f.connect(g);g.connect(ambMaster||ac.destination);s.start(0,R()*s.buffer.duration*.8);L={g,f};}
+  const pier=(alvo,corte)=>{E.pier=alvo;if(!L){if(alvo<=.002||!audioCtx||!realAudio.ready||!started||!realAudio.buffers.pier1)return;const ac=audioCtx,f=ac.createBiquadFilter(),g=ac.createGain();f.type='lowpass';g.gain.value=0;f.connect(g);g.connect(ambMaster||ac.destination);V8.fio(realAudio.buffers.pier1,f,1,g.gain);L={g,f};}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.7);L.f.frequency.setTargetAtTime(corte,audioCtx.currentTime,.4);};
   const toca=(n,x,z,o)=>{if(V8.som&&V8.som(n,x,z,o))E.n[n]++;};
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((tS+=dt)<.25)return;const q=tS;tS=0;const p=player.pos,on=player.zone==='vila',d=on?hyp(p.x-OX,p.z-OZ-65):1e9;if(d>330){if(L)pier(0,900);return;}
-    const casa=!!(S.casasDentro&&S.casasDentro.some(c=>c.vis&&c.s.id!=='afogada'&&c.dentro(p.x,p.z,.1))),k=ss(170,85,d);/* cheia bate na tábua; vazante só lambe a estaca */const mr=S.mare?S.mare.q:.5;pier(k*(casa?.12:.42)*(.55+.6*mr),casa?700:3800+5200*mr);
+    const casa=!!(S.casasDentro&&S.casasDentro.some(c=>c.vis&&c.s.id!=='afogada'&&c.dentro(p.x,p.z,.1))),k=ss(170,85,d);/* cheia bate na tábua; vazante só lambe a estaca */const mr=S.mare?S.mare.q:.5;pier(k*(casa?.12:SOM_ANTIGO?.42:.22)*(.55+.6*mr),casa?700:3800+5200*mr);
     if((tc-=q)<=0){tc=5+R()*8;const P=B.filter(b=>hyp(b[0]-p.x,b[1]-p.z)<24);if(P.length){const b=P[R()*P.length|0];toca('corda',b[0],b[1],{v:casa?.14:.38,ref:5,max:30,rate:.92});}}
     if((tb-=q)<=0){const h=dayCycle.hour,ruim=h>19.5||h<6||weather.kind==='nevoa'||weather.cur.storm>.3;tb=ruim?3.6+R()*3.4:24+R()*30;toca('boia',BOIA[0],BOIA[1],{v:(casa?.12:.5)*(ruim?1:.6),ref:34,max:320});}
     if((tr-=q)<=0){tr=45+R()*70;const h=dayCycle.hour;if(!casa&&h>5.5&&h<20.5&&weather.cur.storm<.4){const a=R()*1.6-.8;toca('remo',OX-10+Math.sin(a)*70,OZ+100+Math.cos(a)*50,{v:.4,ref:14,max:150});}}};
@@ -76396,8 +76396,8 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
    No portal da mina velha não soa nada: é isso que incomoda. */
 {
   const {ss}=V8,C=V8.ferrugal,{mundo,LUG}=C,hyp=Math.hypot,A=Math.random,PI=Math.PI,E=C.som={laco:{},n:{},log:[]},LA={};
-  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;
-      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g,rate);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
   /* na tela de passagem o mundo para, e com ele este relógio: quem cala os laços é o temporizador */
   const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');};setInterval(()=>{if(passando())for(const n in LA)if(E.laco[n])laco(n,0);},250);
@@ -76619,13 +76619,13 @@ for(const c of CASAS)if(c.FLn!==undefined)c.FL=c.FLn;
   {const[x,z]=mundo(PORTA.u-4.2,0);addInteract('vila',x,z,3.4,'Bater no portão',()=>{S.divida=(S.divida||0)+1;G.abre=14;showDialogue('A guarda da noite','Uma lanterna sobe atrás da grade. Capa cinza, a mesma de todos eles. «Depois do sino das dez e meia, quem entra assina.» Ele anota seu nome num livro grosso, com um número ao lado, e a grade sobe o suficiente para um.');bellTone(320,.3,.15);},{cond:()=>G.fechado&&G.abre<=0&&local(player.pos.x,player.pos.z)[0]<PORTA.u-1.9});}
   /* ================= SONS: gravações (Freesound CC0) em laço ================= */
   const LACOS={bazar:{},fonte:{}};
-  const laco=(n,alvo)=>{const L=LACOS[n];if(!L.g){if(alvo<=.001||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers[n+'1']);s.loop=true;L.g=ac.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(typeof ambMaster!=='undefined'&&ambMaster?ambMaster:ac.destination);s.start(0,Math.random()*s.buffer.duration*.8);L.s=s;}L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);};
+  const laco=(n,alvo)=>{const L=LACOS[n];if(!L.g){if(alvo<=.001||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx;L.g=ac.createGain();L.g.gain.value=0;L.g.connect(typeof ambMaster!=='undefined'&&ambMaster?ambMaster:ac.destination);V8.fio(realAudio.buffers[n+'1'],L.g);}L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);};
   /* ================= TEMPO ================= */
   const luz=new T3.PointLight(0xffa860,0,38,1.3);raiz.add(luz);
   let tt=0,horaV=-1,un=0;const sino=[],olho=V(1e9,0,0),oq=new T3.Quaternion(),lc=V(0,0,0);
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-S.F.x,p.z-S.F.z),on=player.zone==='vila'&&d<1500;if(on&&d<900&&!fase)S.monta();
     raiz.visible=on&&!!O;const[u,v]=local(p.x,p.z);
-    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300&&S.fonteCorre?.34*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
+    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300&&!V8.semGente?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300&&S.fonteCorre?.34*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
     if(!on)return;tt+=dt;VENTO.value=tt;uDia.value=Math.max(.04,1-(dayCycle.darkness||0));uNoite.value=ss(.3,.75,dayCycle.darkness||0)*(dayCycle.hour>1&&dayCycle.hour<5?.45:1);
     const h=dayCycle.hour;G.fechado=h>=22.5||h<5.5;if(G.abre>0)G.abre-=dt;{const alvo=G.fechado&&G.abre<=0?0:3.8;grade.position.y+=(alvo-grade.position.y)*Math.min(1,dt*1.6);grade.visible=grade.position.y<3.7;}
     if(O){camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);nivel(O.L,lc);}}
@@ -78464,12 +78464,12 @@ const monta=async()=>{ren=renderer;cam=camera;
      showDialogue('O canal','Água escura e parada. Seu rosto aparece, cansado, e atrás dele, por um instante, outros rostos, de pedra, que não estão em volta.');}));
   /* ================= SONS: gravações (Freesound CC0) em laço ================= */
   const LACOS={ventodeserto:{},areia:{},bazar:{},fonte:{},rola:{}};
-  const laco=(n,alvo)=>{const L=LACOS[n];if(!L.g){if(alvo<=.001||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx,s=ac.createBufferSource();s.buffer=V8.semEmenda(realAudio.buffers[n+'1']);s.loop=true;
-      L.g=ac.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(typeof ambMaster!=='undefined'&&ambMaster?ambMaster:ac.destination);s.start(0,Math.random()*s.buffer.duration*.8);L.s=s;}
+  const laco=(n,alvo)=>{const L=LACOS[n];if(!L.g){if(alvo<=.001||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started||!realAudio.buffers[n+'1'])return;const ac=audioCtx;
+      L.g=ac.createGain();L.g.gain.value=0;L.g.connect(typeof ambMaster!=='undefined'&&ambMaster?ambMaster:ac.destination);V8.fio(realAudio.buffers[n+'1'],L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);};
   const sons=(on,p)=>{const[x,z]=local(p.x,p.z),fx=Math.max(-46-x,x-55,0),fz=Math.max(Math.abs(z)-24,0),f=hyp(fx,fz),r=hyp(x-28,z),dia=1-ss(.3,.75,dayCycle.darkness||0),vt=Math.min(1.4,.5+(weather.cur.wind||.4));
     laco('ventodeserto',on?.30*vt*(f<1?.45:1)*ss(370,190,r):0);laco('areia',on?.22*vt*ss(4,40,f)*ss(310,230,r):0);
-    laco('bazar',on?.42*dia*ss(34,4,hyp(Math.max(-34-x,x-34,0),z+18)):0);laco('fonte',on?.3*ss(20,3,hyp(Math.max(-26-x,x-30,0),z)):0);laco('rola',on?.16*dia*ss(30,0,f):0);};
+    laco('bazar',on&&!V8.semGente?.42*dia*ss(34,4,hyp(Math.max(-34-x,x-34,0),z+18)):0);laco('fonte',on?.3*ss(20,3,hyp(Math.max(-26-x,x-30,0),z)):0);laco('rola',on?.16*dia*ss(30,0,f):0);};
   /* do mais perto ao mais longe: o que está na frente poupa o que está atrás */
   let JT=null;const pv=new T3.Vector3();
   const ordena=()=>{if(!JT){JT=[];raiz.traverse(o=>{if(!o.isMesh||!o.material.isMeshStandardMaterial||o.material.transparent)return;if(/^lod/.test(o.name))return;o.geometry.computeBoundingBox();const b=o.isInstancedMesh?(o.computeBoundingBox(),o.boundingBox):o.geometry.boundingBox;JT.push([o,b]);});for(const l of O.LODS)l.N.forEach((n,i)=>{const d=i?l.N[i-1].ate:0;for(const m of n.V)m.renderOrder=-500+Math.min(300,d+6);});}
@@ -78651,8 +78651,8 @@ const monta=async()=>{ren=renderer;cam=camera;
    tamareiras e o silêncio de dentro do mausoléu. O resto é som solto, no ponto de onde sai. */
 {
   const {ss,mix}=V8,AR=V8.arredU,F=V8.ukhumar.F,LU=AR.LU,hyp=Math.hypot,A=Math.random,E=AR.som={laco:{},n:{}},LA={};
-  const laco=(n,alvo)=>{E.laco[n]=alvo;const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;
-      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+  const laco=(n,alvo)=>{E.laco[n]=alvo;const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);};
   const noite=()=>dayCycle.hour>19.5||dayCycle.hour<5.5,sol=()=>1-ss(.3,.75,dayCycle.darkness||0),vento=()=>Math.min(1.4,.5+(weather.cur.wind||.4));
   /* som solto: [nome, x, z, alcance, espera de dia, espera à noite, opções]. Espera 0: não toca nessa hora */
@@ -79943,8 +79943,8 @@ nevoeiroGente:{
 nevoeiroSom:{
   const {ss}=V8,S=V8.nevoeiro;if(!S||!S.gente){console.warn('som sem vila');break nevoeiroSom;}
   const [OX,,OZ]=S.O,PL=S.P,hyp=Math.hypot,A=Math.random,E=S.som={laco:{},n:{}},LA={},casa=id=>PL.CASAS.find(c=>c.id===id).c;
-  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;s.playbackRate.value=rate;
-      L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+  const laco=(n,alvo,rate=1)=>{E.laco[n]=+alvo.toFixed(3);const L=LA[n]||(LA[n]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g,rate);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
   const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');},cala=()=>{for(const n in LA)if(E.laco[n])laco(n,0);};setInterval(()=>{if(passando())cala();},250);
   const toca=(n,x,z,o)=>{const ok=V8.som(n,OX+x,OZ+z,o);if(ok)E.n[n]=(E.n[n]||0)+1;return ok;};
@@ -79960,7 +79960,7 @@ nevoeiroSom:{
   let ac=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if((ac+=dt)<.2||passando())return;const q=ac;ac=0;const p=player.pos,u=p.x-OX,v=p.z-OZ,d=hyp(u,v-30);
     if(player.zone!=='vila'||d>=340){ha=null;bat.length=0;cala();return;}relogio(q);
     const L=(c,longe,perto)=>ss(longe,perto,hyp(u-c[0],v-c[1])),h=dayCycle.hour,noite=h>=17.5&&h<22?1:h>=12&&h<14?.5:.18;
-    laco('fonte',.24*L(LAV,30,4));laco('fornalha',S.gente.some(w=>w.p==='nvdamiao'&&!w.dentro&&!w.gelo)?.2*L(FER,18,3):0);laco('vozesCantina',.1*noite*L(EST,24,7));if(d>200)return;
+    laco('fonte',.24*L(LAV,30,4));laco('fornalha',S.gente.some(w=>w.p==='nvdamiao'&&!w.dentro&&!w.gelo)?.2*L(FER,18,3):0);laco('vozesCantina',V8.semGente?0:.1*noite*L(EST,24,7));if(d>200)return;
     for(const w of S.gente){const o=OF[w.p];if(!o||w.dead||w.dentro||w.gelo)continue;const x=w.pos.x,z=w.pos.z;if(hyp(x-p.x,z-p.z)>(o[2].max||45))continue;const s=w.sc;
       if(!s||s.mode!=='trabalho'||hyp(s.x-x,s.z-z)>1.6||V8.conversando===w&&dlgOpen){ESP[w.p]=.6+A();continue;}
       if((ESP[w.p]=(ESP[w.p]??A()*2)-q)<=0){ESP[w.p]=o[1]*(.75+A()*.5);toca(o[0],x-OX,z-OZ,{ref:5,max:45,...o[2]});}}
@@ -87049,7 +87049,7 @@ sistemas:{
   /* ================= 8. FÔLEGO DEBAIXO D'ÁGUA =================
      Sem HUD novo: o ar cai, o som avisa, o corpo cobra. */
   const AR={v:100,aviso:0};
-  const tickAr=dt=>{const embaixo=!!V8.submerso||(player.swimming&&camera.position.y<(V8.lagoaY??-1e9));
+  const tickAr=dt=>{/* V8.submerso virou, em 27/12, o nome do bioma do fundo do mar: perguntar por ele aqui afogava quem estava em terra */const embaixo=(player.swimming&&camera.position.y<(V8.lagoaY??-1e9));
     if(embaixo){AR.v=Math.max(0,AR.v-dt*(100/28)*(player.st<20?1.5:1));
       if(AR.v<35&&(AR.aviso-=dt)<=0){AR.aviso=2.2;V8.som&&V8.som('folego',player.pos.x,player.pos.z,{v:.6,rate:.8,prio:1});
         if(AR.v<18)flashPrompt('O peito pede ar. Sobe.');}
@@ -88426,7 +88426,7 @@ apuro:{
     ['galho',p('stecci',-6,-8),40,24,{v:.16}],['tabua',p('kulla',.1,4),30,21,{v:.18,rate:.66}],['ferroFundo',p('anel',0,-10),70,46,{v:.12,rate:.45}],
     ['gotaMina',v(-193,84),14,5,{v:.26}],['tabua',v(-226,96),28,17,{v:.18,rate:.75}],['galho',v(-190,12),30,23,{v:.16}]].map(q=>({q,t:2+A()*q[3]}));
   const laco=(i,n,alvo)=>{S.laco[n+i]=+alvo.toFixed(3);const L=LA[i]||(LA[i]={});if(!L.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b){S.falta=n;return;}
-      const s=audioCtx.createBufferSource();s.buffer=V8.semEmenda(b);s.loop=true;L.g=audioCtx.createGain();L.g.gain.value=0;s.connect(L.g);L.g.connect(ambMaster||audioCtx.destination);s.start(0,A()*s.buffer.duration*.8);}
+      L.g=audioCtx.createGain();L.g.gain.value=0;L.g.connect(ambMaster||audioCtx.destination);V8.fio(b,L.g);}
     L.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.5);};
   const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');},cala=()=>LACO.forEach((q,i)=>{if(S.laco[q[0]+i])laco(i,q[0],0);});setInterval(()=>{if(passando())cala();},250);
   let ac=0;const _t=V8.tickWorld;V8.tickWorld=function(dt){_t(dt);if((ac+=dt)<.25||passando())return;const q=ac;ac=0;if(player.zone!=='vila')return cala();const x=player.pos.x,z=player.pos.z;
@@ -95153,7 +95153,7 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
    const poeira=new T3.Points(pg,pm);poeira.frustumCulled=false;poeira.userData.keep=true;poeira.position.x=OX;scene.add(poeira);
    /* ---- som: eco de nave, silêncio de pedra, o sino da torre e o canto do coro ---- */
    let laco=null,lacoG=null,cantoT=40,cantoDia=-1;
-   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=ac.createBufferSource();laco.buffer=V8.semEmenda(realAudio.buffers.naveSilencio);laco.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;laco.connect(f);f.connect(lacoG);lacoG.connect(ac.destination);laco.start();};
+   const liga=()=>{if(laco||!audioCtx||!realAudio.ready||!realAudio.buffers.naveSilencio)return;const ac=audioCtx;laco=1;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=3200;lacoG=ac.createGain();lacoG.gain.value=0;f.connect(lacoG);lacoG.connect(ambMaster||ac.destination);V8.fio(realAudio.buffers.naveSilencio,f,1,lacoG.gain);};
    V8.naNave=()=>V8.naIgreja(player.pos.x,player.pos.z)&&player.zone==='vila';
    let t=0,eraD=false;const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);t+=dt;if(t<.1)return;const dd=t;t=0;
      const den=dentroCam(),pt=den||perto(),n=uLuz.value,dia=dayCycle.daylight||0;halos.visible=pt;feixes.visible=den&&dia>.3;poeira.visible=den;
@@ -95162,7 +95162,7 @@ if(V8.ilha&&V8.oficina&&V8.ambiente&&V8.rockM){
      pm.uniforms.uOp.value=den?.22+.35*fm.uniforms.uOp.value:0;
      /* luz indireta: de dia meia, à noite quase nada; a vela manda */uIn.value=den?1.25-.55*n:1;
      for(const l of LZ)l.intensity=l.userData.b*(.55+.45*n);
-     const na=V8.naNave();if(na)liga();if(lacoG){const alvo=na?.10*settings.volume:0;lacoG.gain.value+=(alvo-lacoG.gain.value)*Math.min(1,dd*1.5);}
+     const na=V8.naNave();if(na)liga();if(lacoG){const alvo=na?.10:0;lacoG.gain.value+=(alvo-lacoG.gain.value)*Math.min(1,dd*1.5);}
      /* o canto: o coro do ofício. Ao entrar pela primeira vez no dia, nas Vésperas (18h) e nas Completas (21h) */
      if(na){const h=dayCycle.hour,dn=dayCycle.day??Math.floor((performance.now()/1000)/600);cantoT-=dd;const hora=(Math.abs(h-18)<.08||Math.abs(h-21)<.08);
        if(!eraD&&cantoDia!==dn||hora&&cantoT<=0||cantoT<-150){cantoDia=dn;cantoT=60;V8.som('canto',OX,Zv(42),{v:.7,ref:14,max:60,prio:1});}}
@@ -95338,7 +95338,7 @@ if(!/[?&]nado=velho/.test(location.search)){
   /* ---- ar: barra sem número, só quando falta ---- */
   const bar=document.createElement('div');bar.className='bar';bar.id='v8ar';bar.innerHTML='<i></i>';{const c=document.createElement('style');c.textContent='#v8ar{position:fixed;left:50%;bottom:19%;transform:translateX(-50%);width:min(210px,40vw);height:6px;opacity:0;transition:opacity .5s;pointer-events:none;z-index:6}#v8ar i{display:block;height:100%;margin:0 auto;background:linear-gradient(#d9d6c4,#7f8c84)!important;transition:none}#v8ar.pouco i{background:linear-gradient(#c58a6a,#7a2f26)!important}';document.head.appendChild(c);document.body.appendChild(bar);}
   let laco=null,avT=0,coT=0,boT=0,feito=0;const som=(n,v,r=1,o={})=>V8.som(n,player.pos.x,player.pos.z,{v,rate:r,...o});
-  const surdo=k=>{if(!audioCtx||!realAudio.ready)return;if(!laco){const b=realAudio.buffers.submerso;if(!b||k<=0)return;const s=audioCtx.createBufferSource(),g=audioCtx.createGain();s.buffer=V8.semEmenda(b);s.loop=true;g.gain.value=0;s.connect(g);g.connect(audioCtx.destination);s.start();laco=g;}laco.gain.setTargetAtTime(k*.55*settings.volume,audioCtx.currentTime,.18);};
+  const surdo=k=>{if(!audioCtx||!realAudio.ready)return;if(!laco){const b=realAudio.buffers.submerso;if(!b||k<=0)return;const g=audioCtx.createGain();g.bus='corpo';g.gain.value=0;g.connect(audioCtx.destination);V8.fio(b,g);laco=g;}laco.gain.setTargetAtTime(k*.55*settings.volume,audioCtx.currentTime,.18);};
 
   const tique=dt=>{N.t+=dt;const p=player.pos,nv=daqui(),era=N.on;N.on=nv!==null;
     if(N.on&&!era){N.st=player.st;N.quer=false;N.d=0;N.vy=0;N.ph=0;N.costas=0;V8.agachado=false;const f=hyp(player.vel.x,player.vel.z);som('splash',.22+.08*Math.min(3,f),1.1);anel(p.x,p.z,1.2);gota(p.x,nv+.05,p.z,10,.9);}
@@ -95692,7 +95692,10 @@ territorio:{
   /* ---- 3: leitos ---- [segunda leitura: altura, peso; rajada: quanto o volume e o brilho andam] */
   const LEITO={wind:[.71,.75,.55],rain:[.87,.7,.22],crickets:[.93,.6,.35],water:[.84,.7,.18],fire:[.88,.6,.15]},vivos=[];
   const monta=()=>{const Q=realAudio.loops;if(!Q||!Q.wind||W.pronto||!audioCtx)return;W.pronto=1;const ac=audioCtx;
-    for(const n in LEITO){const L=Q[n];if(!L)continue;const[alt,peso,raj]=LEITO[n],b=V8.semEmenda(realAudio.buffers[n]);try{L.src.stop();}catch(e){}L.src.disconnect();const G=[];
+    for(const n in LEITO){const L=Q[n];if(!L)continue;
+      if(!SOM_ANTIGO){/* 28/12: trechos longos sorteados em vez de laço; chuva e fogo passam para as gravações longas; o vento é tocado por 89zz3b */try{L.src.stop();}catch(e){}L.src.disconnect();if(n==='wind'){L.g.disconnect();continue;}
+        const t=ac.createGain();t.gain.value={rain:2.3,crickets:1,water:1.3,fire:.9}[n];if(n==='fire'){L.g.disconnect();L.g.connect(t);t.connect(ac.destination);}
+        const B=realAudio.buffers,b=n==='rain'&&B.chuva1||n==='fire'&&B.fogo1||B[n],e=n==='fire'?L.g:t;if(n!=='fire')t.connect(L.g);V8.fio(b,e,1,L.g.gain);if(n!=='fire')V8.fio(b,e,LEITO[n][0],L.g.gain);W.leitos[n]=2;continue;}const[alt,peso,raj]=LEITO[n],b=V8.semEmenda(realAudio.buffers[n]);try{L.src.stop();}catch(e){}L.src.disconnect();const G=[];
       for(const[r,p]of[[1,1],[alt,peso]]){const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=b;s.loop=true;s.playbackRate.value=r;f.type='lowpass';f.frequency.value=9000;g.gain.value=p*.7;s.connect(f);f.connect(g);g.connect(L.g);s.start(0,R()*b.duration*.9);G.push({s,g,f,p,a:R()*9});if(r===1)L.src=s;}
       vivos.push({n,G,raj});W.leitos[n]=G.length;}
     /* o laço de passos e o burburinho de bar saem de vez */for(const n of['steps','murmur'])if(Q[n]){try{Q[n].src.stop();}catch(e){}Q[n].g.disconnect();}};
@@ -95705,8 +95708,11 @@ territorio:{
     const t=terrainAt('vila',x,z)||{},n=t.name||'';if(t.water||/água/.test(n))return'agua';if(/charco|brejo|lama/.test(n))return'lama';if(t.wood||/tábua|madeira|assoalho/.test(n))return'tabua';if(/pedra|laje|calça|ponte|piso/.test(n))return'pedra';if(/caminho|estrada/.test(n))return'terra';
     const P=V8.relevo?V8.relevo.peso:()=>0,y=groundH(x,z);if(P('gelo',x,z)>.45||y>185)return'neve';if(P('areia',x,z)>.45)return'areia';if(P('cinza',x,z)>.45)return'cinza';if(P('brejo',x,z)>.5)return'lama';if(P('pinho',x,z)+P('mata',x,z)>.5)return'mata';if(V8.destino&&V8.destino('vila',x,z)[0]!=='A província')return'terra';return'relva';};
   const CH={pedra:[1.10,1.0],terra:[.98,.8],tabua:[.90,.75],mata:[.88,.6],relva:[.84,.5],neve:[.70,.35],areia:[.76,.35],cinza:[.80,.45],lama:[.72,.5],agua:[.8,0]};
-  const pisa=v=>{const x=player.pos.x,z=player.pos.z,q=W.chao=chaoDe(),[alt,vol]=CH[q],f=clamp(.30+v*.085,.3,.85)*(V8.agachado&&(typeof V8.agachado==='function'?V8.agachado():V8.agachado)?.4:1)*(encumbrance()>1?1.2:1),S=(n,o)=>V8.som(n,x,z,{ref:9,max:20,prio:-1,...o});
-    let i;do i=R()*PASSO.length|0;while(i===ult);ult=i;pe^=1;const[de,g]=PASSO[i];if(vol)S('steps',{v:Math.min(1,f*g*vol),rate:alt*(pe?1:.96),de,dur:.34});
+  /* saco: todos saem uma vez, em ordem sorteada, antes de alguém voltar; e quem fechou um saco não abre o próximo */
+  const sacos={},fim={};const saco=V8.saco=n=>{let s=sacos[n];if(!s||!s.length){s=sacos[n]=Object.keys(realAudio.buffers).filter(k=>k===n||k.replace(/\d+$/,'')===n);for(let i=s.length-1;i>0;i--){const j=R()*(i+1)|0;[s[i],s[j]]=[s[j],s[i]];}if(s.length>1&&s[s.length-1]===fim[n])s.unshift(s.pop());}return fim[n]=s.pop();};
+  const pisa=v=>{const x=player.pos.x,z=player.pos.z,q=W.chao=chaoDe(),[alt,vol]=CH[q],f=clamp(.30+v*.085,.3,.85)*(V8.agachado&&(typeof V8.agachado==='function'?V8.agachado():V8.agachado)?.4:1)*(encumbrance()>1?1.2:1),S=(n,o)=>V8.som(n,x,z,{ref:9,max:20,prio:-1,bus:'corpo',g:n==='steps'?9:n==='areia1'?8:1,...o});/* g: as duas gravações baixas demais sobem até o tamanho das outras */
+    let i;do i=R()*PASSO.length|0;while(i===ult);ult=i;pe^=1;const[de,g]=PASSO[i],B=realAudio.buffers;
+    /* pedra, terra e cinza: bota de caminhada gravada no cascalho, um pé por vez; correndo, a bota que corre */if(!SOM_ANTIGO&&B.passo1&&(q==='pedra'||q==='terra'||q==='cinza')){const n=saco(v>4.6?'corre':'passo'),m=V8.medSom[n];S(n,{v:Math.min(1,f*(.55+.3*Math.max(0,encumbrance()-.5))*Math.pow(10,(-20-Math.max(m[1],-28))/20)),rate:(q==='pedra'?1.06:q==='cinza'?.86:.95)*(pe?1:.965)});}else if(vol)S('steps',{v:Math.min(1,f*g*vol),rate:alt*(pe?1:.96),de,dur:.34});
     const areia=(vv,r,d)=>S('areia1',{v:f*vv,rate:r*(.92+R()*.16),de:R()*30,dur:d,sobe:.22});
     if(q==='tabua')S(R()<.5?'tabua1':'tabua2',{v:f*.22,rate:.62+R()*.1,dur:.3});else if(q==='neve')areia(.75,.62,.30);else if(q==='areia'||q==='cinza')areia(.6,.95,.28);else if(q==='relva')areia(.13,1.7,.24);
     else if(q==='mata'){areia(.18,1.5,.26);if(R()<.07)S('galho1',{v:f*.3,rate:1.3,de:.4,dur:.25});}else if(q==='lama')S('splash1',{v:f*.35,rate:.62,dur:.3,sobe:.1});else if(q==='agua')S(R()<.5?'splash1':'nado1',{v:f*.55,rate:1.25+R()*.3,dur:.5,sobe:.08});
@@ -95720,13 +95726,134 @@ territorio:{
 
   /* ---- 4: distância e repetição ---- */
   const _s=V8.som,fam={},ultima={};V8.som=function(n,x,z,o){if(!realAudio.ready||!audioCtx)return _s.apply(this,arguments);let nome=n;const q={...o};
-    const L=fam[n]||(fam[n]=Object.keys(realAudio.buffers).filter(k=>k===n||k.replace(/\d+$/,'')===n));if(L.length>1){let k;do k=L[R()*L.length|0];while(k===ultima[n]);ultima[n]=nome=k;}
+    const L=fam[n]||(fam[n]=Object.keys(realAudio.buffers).filter(k=>k===n||k.replace(/\d+$/,'')===n));if(L.length>1&&!SOM_ANTIGO)nome=saco(n);else if(L.length>1){let k;do k=L[R()*L.length|0];while(k===ultima[n]);ultima[n]=nome=k;}
     const px=player.pos.x,pz=player.pos.z,d=H(x-px,z-pz);if(d>25){q.atraso=(q.atraso||0)+Math.min(1.2,d/340);
       /* morro no meio: perde corpo e fica de longe */if(player.zone==='vila'&&d>45){const a=groundH(px,pz)+1.7,b=groundH(x,z)+1.5;let m=0;for(let i=1;i<6;i++){const u=i/6;m=Math.max(m,groundH(px+(x-px)*u,pz+(z-pz)*u)-(a+(b-a)*u));}if(m>1.5)q.v=(q.v||.5)*clamp(1-m*.045,.35,1);}}
     return _s.call(this,nome,x,z,q);};
 
   const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!realAudio.ready||!started)return;monta();if(vivos.length)sopra(dt);if(dt>0)anda(Math.min(dt,.1));};
   W.pisa=pisa;W.chaoDe=chaoDe;
+}
+</script>
+<script type="text/plain" data-p="89zz3b-direcao-de-audio">/* ---------- V8.89zz3b — DIREÇÃO DE ÁUDIO ----------
+   Ordem de Felipe, 28/12/2026: som gravado, ambiente que manda, música rara, corpo que respira. Regras em docs/DIRECAO-DE-AUDIO.md.
+   1. Ambiente: cada terreno tem o próprio vento, em camadas que entram e saem devagar, e de tempos em tempos o lugar quase cala.
+   2. Corpo: um cansaço só manda na respiração. Fôlego curto, gasto e exaustão são três camadas; uma boca só, e a dor passa na frente.
+      Camada sem gravação aprovada fica muda: nunca um substituto.
+   3. Saem o tinido de espada em todo golpe, o sino e o trovão lentos dos chefes, a segunda leva de passos e a trilha de orquestra. */
+direcao:{
+  const W=V8.direcaoSom={log:[],leitos:{},falta:{},respiro:1};if(SOM_ANTIGO)break direcao;
+  const R=Math.random,{ss,mix}=V8,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),tem=n=>!!(realAudio.ready&&(realAudio.buffers[n]||realAudio.buffers[n+'1']));
+
+  /* ---- 3: o que sai ---- */
+  playReal=(n,vol=.4,rate=1)=>{if(!n||n==='sword'||n==='crow'||n==='dog'||n==='steps')return false;const p=player.pos,o={v:vol*1.6,rate,ref:9,livre:1};
+    if(n==='thunder'){const a=R()*6.283,d=60+R()*50;return V8.som('trovao',p.x+Math.cos(a)*d,p.z+Math.sin(a)*d,{v:1,ref:70,max:200,prio:1,livre:1});}
+    return V8.som(n,p.x,p.z,o);};
+  if(V8.tickTrilha)V8.tickTrilha=()=>{};/* a orquestra não toca mais; as peças ficam no disco só para ?som=antigo */
+
+  /* ---- 1: ambiente ---- */
+  const L={},P=(k,x,z)=>V8.relevo&&V8.relevo.peso?V8.relevo.peso(k,x,z)||0:0;
+  const leito=(id,n,alvo,rate=1,corte=0)=>{W.leitos[id]=+alvo.toFixed(3);let q=L[id];if(!q){if(alvo<=.002||!ambMaster)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();g.gain.value=0;f.type='lowpass';f.frequency.value=corte||16000;f.connect(g);g.connect(ambMaster);q=L[id]={g,f,fio:V8.fio(b,f,rate,g.gain)};}
+    const t=audioCtx.currentTime;q.g.gain.setTargetAtTime(alvo,t,alvo>q.g.gain.value?2.2:3.2);if(corte)q.f.frequency.setTargetAtTime(corte,t,1.6);};
+  /* rajada: chega, fica e passa; nunca no mesmo intervalo */
+  let raj=0,rajA=.3,rajT=0,calmaT=150+R()*160,calma=0;
+  const ambiente=q=>{if((rajT-=q)<=0){rajT=3+R()*11;rajA=Math.pow(R(),1.6);}raj+=(rajA-raj)*Math.min(1,q*.45);
+    const x=player.pos.x,z=player.pos.z,fora=player.zone==='vila',w=clamp(weather.cur.wind||0,0,1.4),casa=V8.abrigo;
+    /* o lugar cala: a cada 3 a 6 minutos de calma, meio minuto quase sem nada. Perigo ou temporal desfaz */
+    if(V8.duck>.1||(weather.cur.storm||0)>.4){calma=0;calmaT=Math.max(calmaT,90);}else if(calma>0){calma-=q;}else if((calmaT-=q)<=0){calma=22+R()*20;calmaT=180+R()*180;}
+    W.respiro+=((calma>0?.28:1)-W.respiro)*Math.min(1,q*.22);
+    if(!fora){for(const id in L)leito(id,'',0);return;}
+    const T=V8.terras?V8.terras(x,z):{},gelo=T.gelo||0,areia=T.areia||0,brejo=T.brejo||0,arv=clamp(P('pinho',x,z)+.7*P('mata',x,z),0,1)*(1-gelo*.4)*(1-areia),alto=ss(60,190,groundH(x,z)),k=W.respiro,f=(.62+.6*w)*(.7+.6*raj);
+    leito('campo','wind',k*f*(1-arv*.65)*(1-areia*.75)*(1-gelo*.5)*(1-brejo*.45)*(.75+.5*alto),1,900+3800*raj*(.4+.6*w));
+    leito('pinho','pinho1',k*arv*(.26+.5*w)*(.6+.6*raj),1,2600+6500*raj);
+    leito('gelo','wind',k*Math.max(gelo,alto*.6)*(.30+.55*w)*(.5+.8*raj),.68,520+1500*raj);
+    leito('deserto','ventodeserto',k*areia*(.4+.45*w)*(.6+.6*raj));
+    leito('rajada','rajadadeserto',k*areia*ss(.45,.95,raj)*(.25+.4*w));};
+
+  /* ---- 2: corpo ---- */
+  const C=V8.corpoSom={esf:0,fase:0,periodo:3.8,camada:'',boca:0,frio:0,n:{resp:0,voz:0}};
+  const nota=(n,ok)=>{W.log.push([+(audioCtx?audioCtx.currentTime:0).toFixed(2),n,ok?1:0,+C.esf.toFixed(2)]);if(W.log.length>120)W.log.shift();if(!ok)W.falta[n]=(W.falta[n]||0)+1;};
+  /* uma boca só: voz de peso maior corta a menor em quatro centésimos; a de peso menor espera calada */
+  let fonte=null,peso=0,ditas=-9;const EMPRESTA={vozEsquiva:'vozLeve',vozPulo:'vozLeve',vozPouso:'vozLeve'};/* o mesmo sopro de esforço serve, enquanto não há um próprio */
+  const diz=(n,v,p,rate=1)=>{const t=audioCtx.currentTime;if(t<C.boca&&p<=peso)return false;if(!tem(n)&&EMPRESTA[n])n=EMPRESTA[n];if(n.startsWith('voz')){/* o grito aberto desce um tom e meio: esforço contido, de adulto */rate*=.91;if(p<4&&t-ditas<1.6)return false;}const ok=tem(n);nota(n,ok);if(!ok)return false;if(fonte&&t<C.boca)try{fonte.g.gain.cancelScheduledValues(t);fonte.g.gain.setTargetAtTime(0,t,.012);fonte.s.stop(t+.07);}catch(e){}
+    if(!V8.som(n,player.pos.x,player.pos.z,{v:clamp(v,.03,1),rate,ref:9,prio:p>3?1.9:1,bus:'corpo'}))return false;fonte=V8.ultimaFonte;peso=p;C.boca=t+fonte.dur;if(p>1){C.n.voz++;ditas=t;}return true;};
+  C.diz=diz;
+  /* o jogo antigo punha um fôlego só, igual e alto, no protagonista sufocado: agora é a boca dele que respira, e baixo enquanto não há gravação própria */
+  {const _s=V8.som;V8.som=function(n,x,z,o){if(n==='folego'&&Math.hypot(x-player.pos.x,z-player.pos.z)<.3&&(!o||!(o.rate>2))){if(tem('respExausta')){C.esf=Math.max(C.esf,.8);return true;}return _s.call(this,n,x,z,{...o,v:(o&&o.v||.5)*.35,bus:'corpo'});}return _s.apply(this,arguments);};}
+  const cabe=ch=>R()<ch;/* nem todo gesto tem voz: gemido em todo golpe vira boneco */
+  let ant={atk:0,hurt:0,roll:0,pulo:0,hp:null,dead:false,sub:0,swim:false},tFrio=0,tDor=6,calmo=0,braco=0;
+  const corpo=dt=>{const p=player,t=audioCtx.currentTime,vivo=!p.dead,st=p.maxSt?clamp(p.st/p.maxSt,0,1):1,hp=p.maxHp?p.hp/p.maxHp:1,vel=Math.hypot(p.vel.x,p.vel.z),carga=encumbrance(),sub=V8.nado&&V8.nado.sub>.5,mont=V8.montaria&&V8.montaria.montado;
+    /* quanto o corpo pede de ar */
+    const pede=clamp(Math.pow(1-st,.85)*.9+(!mont&&vel>4.4?.22:!mont&&vel>1?.05:0)+(p.swimming?.16:0)+Math.max(0,carga-.8)*.35*(vel>1?1:.3)+(1-hp)*.18+braco,0,1);
+    braco=Math.max(0,braco-dt*.05);C.esf+=(pede-C.esf)*Math.min(1,dt*(pede>C.esf?.55:.13));const e=C.esf;C.periodo=mix(4.2,1.05,Math.pow(e,.75));
+    /* gestos */
+    if(vivo){const f=.35+.45*e;
+      if(p.atkT>ant.atk+.05){braco=Math.min(.35,braco+(p.atkHeavy?.09:.04));if(cabe(p.atkHeavy?.6:.16+.3*e))diz(p.atkHeavy?'vozPesado':'vozLeve',(p.atkHeavy?.55:.32)+.25*e,2);}
+      if(ant.hp!==null&&ant.hp-p.hp>.8&&p.hurtT>ant.hurt){const d=(ant.hp-p.hp)/(p.maxHp||100);diz(d>.18?'vozDorForte':'vozDor',clamp(.4+d*2.2,.4,1),4);calmo=0;}
+      if(p.rollT>0&&ant.roll<=0&&cabe(.45+.3*carga))diz('vozEsquiva',f*.8,2);
+      if(V8.pulo>.02&&ant.pulo<=.02&&!sub&&cabe(.6))diz('vozPulo',f*.8,2);
+      if(V8.pulo<=.02&&ant.pulo>.9)diz('vozPouso',f,2);
+      if(p.swimming&&!sub&&ant.sub)diz('vozArFora',.7,3);}
+    else if(!ant.dead)diz('vozQueda',.9,9);
+    /* frio: o queixo bate mais junto quanto maior o frio */
+    const fr=C.frio=vivo?ss(45,90,p.cold||0):0;if(fr>.05&&(tFrio-=dt)<=0){tFrio=mix(16,5,fr)*(.75+R()*.5);if(!sub)diz('vozFrio',.18+.35*fr,2);}
+    /* dor que não passa */
+    const dor=vivo?Math.max(ss(.38,.12,hp),(p.bleed>0?.45:0),ss(35,85,p.pain||0)):0;if(dor>.1&&(tDor-=dt)<=0){tDor=mix(17,6.5,dor)*(.7+R()*.6);if(!sub)diz('vozDorContinua',.2+.35*dor,2);}
+    /* a respiração anda na fase do corpo; cada volta é um fôlego inteiro, escolhido pelo tamanho mais perto do ritmo */
+    C.fase+=dt/C.periodo;if(C.fase>=1){C.fase=t<C.boca?.999:C.fase%1;if(t>=C.boca&&vivo&&!sub&&!V8.pausa){const n=e>.66?'respExausta':e>.34?'respGasta':e>.12?'respCurta':'';C.camada=n;if(n){const ok=tem(n);if(ok){let k=null,m=9;for(let i=0;i<3;i++){const a=V8.saco(n),b=Math.abs(realAudio.buffers[a].duration-C.periodo*.85);if(a!==C.ultimo&&b<m){m=b;k=a;}}k=k||V8.saco(n);C.ultimo=k;const d=realAudio.buffers[k].duration;if(diz(k,.05+.42*Math.pow(e,1.2),1,clamp(d/(C.periodo*.92),.92,1.12)))C.n.resp++;}else nota(n,false);}}}
+    ant={atk:p.atkT,hurt:p.hurtT,roll:p.rollT,pulo:V8.pulo||0,hp:p.hp,dead:!!p.dead,sub,swim:p.swimming};};
+  /* sentar ao fogo: o ar que sai quando o corpo larga */
+  const _r=restAt;restAt=function(){const r=_r.apply(this,arguments);if(audioCtx&&realAudio.ready)setTimeout(()=>diz('vozSuspiro',.45,3),900);return r;};
+
+  let tq=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!audioCtx||!realAudio.ready||!started)return;if((tq+=dt)>=.25){const q=tq;tq=0;V8.abrigo=player.zone==='vila'&&V8.dentroDeCasa&&V8.dentroDeCasa()?1:0;ambiente(q);}if(dt>0)corpo(Math.min(dt,.1));};
+  W.tem=tem;W.SLOTS=['respCurta','respGasta','respExausta','vozLeve','vozPesado','vozDor','vozDorForte','vozDorContinua','vozEsquiva','vozPulo','vozPouso','vozArFora','vozFrio','vozSuspiro','vozQueda'];
+}
+</script>
+<script type="text/plain" data-p="89zz3c-musica-rara">/* ---------- V8.89zz3c — A MÚSICA RARA ----------
+   Ordem de Felipe, 28/12/2026: referência Wardruna; ambiente manda, música é presságio, luto ou lugar antigo, nunca tapete.
+   Instrumentos de verdade, nota por nota (VCSL, CC0): didgeridoo, tambor de pele, corda de arco, flauta de madeira grave e semente.
+   Cinco cenas de vinte a cinquenta segundos, todas no dó sustenido grave do didgeridoo. O tempo de cada toque, a gravação e o caminho das notas mudam a cada vez.
+   Toca só em calma, com sete a catorze minutos entre uma e outra; o perigo apaga em um segundo e meio. Nada fica aberto na memória fora da cena. */
+musica:{
+  const M=V8.musicaRara={toca:null,falta:110+Math.random()*110,tocadas:[],ultima:'',erro:''};if(SOM_ANTIGO)break musica;
+  const R=Math.random,{ss}=V8,sorte=L=>L[R()*L.length|0],ST={C:0,D:2,E:4,Fs:6,Gs:8,As:10},midi=n=>ST[n.slice(0,-1)]+12*(+n.slice(-1)+1);
+  const ARC=['As3','C4','D4','E4','Fs4','Gs4'],FLA=['C3','D3','E3','Fs3','Gs3','C4'],AFINA={didge1:.996,didge2:.978,didge3:1.007,didge4:1.006,didge5:1.02};
+  /* graus sobre o dó sustenido (49 = dó sustenido 3): o segundo baixo é o que pesa */
+  const cs=49,ult={};
+  const nota=(fam,alvo,lo,hi)=>{const L=(fam==='arcada'?ARC:FLA).map(n=>[fam+n,Math.pow(2,(alvo-midi(n))/12)]).filter(q=>q[1]>=lo&&q[1]<=hi),q=L.filter(k=>k[0]!==ult[fam]),e=sorte(q.length?q:L);if(!e)return null;ult[fam]=e[0];return e;};
+  const um=(b,n)=>{let k;do k=b+(1+(R()*n|0));while(k===ult[b]&&n>1);ult[b]=k;return k;};
+  /* cada toque: [tempo, gravação, altura, volume, corte de agudo, lado, entrada] */
+  const corda=(t,g,v=.2)=>{const e=nota('arcada',cs+g,.42,.75);return e&&[t,e[0],e[1],v,1500,-.25+R()*.2,1.6];},flauta=(t,g,v=.13)=>{const e=nota('flauta',cs+g,.8,1.2);return e&&[t,e[0],e[1],v,2600,.15+R()*.25,.35];},
+    didge=(t,v=.42)=>{const n=um('didge',5);return[t,n,AFINA[n],v,1500,-.1,.8];},pele=(t,v=.5,seco)=>[t,seco?sorte(['pele3','pele4']):sorte(['pele1','pele2']),.80+R()*.03,v*(.85+R()*.3),1100,.1,0],semente=(t,v=.16)=>[t,um('semente',4),.85+R()*.1,v,4200,.45,0],rola=(t,v=.1)=>[t,'semente5',.8,v,3600,.5,.6];
+  const CENA={
+    antigo:()=>{const L=[didge(0),didge(10.5+R()*2,.36),semente(6.8),semente(17+R())];let t=4+R();for(let i=0;i<5;i++){L.push(pele(t,.44));if(R()<.4)L.push(pele(t+.55+R()*.12,.2,1));t+=4.1+R()*1.9;}L.push(corda(19+R()*2,0),corda(27,R()<.5?1:-5,.16));return L;},
+    luto:()=>{const a=sorte([[3,1,0],[5,3,1],[0,1,-2]]);let t=0;const L=[];for(const g of a){L.push(corda(t,g,.22));t+=8+R()*2.4;}L.push(flauta(12+R()*2,sorte([7,5])),flauta(17.5+R()*2,sorte([3,1])),flauta(t+1,0,.11));return L;},
+    pressagio:()=>{const t=5+R()*3;return[didge(0,.36),pele(t,.34),pele(t+3.4+R(),.38),pele(t+7.2+R()*1.5,.3),rola(t+9.5),R()<.5?corda(12+R()*3,1,.13):null];},
+    fiorde:()=>{const L=[];let t=1;const p=2.7+R()*.5;for(let i=0;i<9;i++){L.push(pele(t,.30+.03*Math.min(i,4)));if(i>3&&R()<.45)L.push(pele(t+p*.5,.16,1));t+=p*(.95+R()*.1);}L.push(corda(4,0,.2),corda(11.5+R(),sorte([7,5]),.16),corda(13,-5,.15),corda(21,1,.16),corda(27.5,0,.2),didge(9,.26));return L;},
+    deserto:()=>[flauta(0,0,.14),flauta(7+R(),1,.13),flauta(12.5+R(),sorte([3,5]),.12),flauta(20+R()*2,sorte([1,-2]),.11),semente(5),semente(5.9+R()*.2,.1),rola(16),semente(24,.12),corda(17,-5,.13)]};
+  const ONDE={antigo:['pedras','vale2','castelo','catedral'],luto:['cemiterio','morto','afogada','derradeira','estrada'],fiorde:['hrafnvik','gelo','montanha'],deserto:['areia','ukhumar'],pressagio:['bosque','mata','fundo','brejo','covil','cinza','nevoeiro']};
+  const daqui=()=>{const W=V8.pesos||{},p=player.pos;if(player.zone!=='vila')return'';let n='',m=.35;for(const c in ONDE)for(const b of ONDE[c]){const w=W[b]||0;if(w>m){m=w;n=c;}}
+    if(!n&&V8.terras){const T=V8.terras(p.x,p.z);if(T.gelo>.5)n='fiorde';else if(T.areia>.5)n='deserto';else if(T.brejo>.5||T.cinza>.5)n='pressagio';}
+    /* mata e vila só têm presságio no escuro ou na névoa; de dia quem fala é o lugar */if(n==='pressagio'&&(dayCycle.darkness||0)<.45&&(weather.cur.fog||0)*40<.8)return'';return n;};
+  M.daqui=daqui;M.CENA=CENA;
+  let bus=null,vivos=[],pack=null,fimT=0;const vol=()=>(settings.musica??.8)/.8;
+  const abre=()=>{if(bus)return;bus=audioCtx.createGain();bus.bus='musica';bus.gain.value=vol()*settings.volume;bus.connect(audioCtx.destination);const e=V8.ecoDe&&V8.ecoDe();if(e){const s=audioCtx.createGain();s.gain.value=.9;bus.connect(s);s.connect(e);}};
+  const apaga=d=>{const t=audioCtx.currentTime;for(const v of vivos){v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,d/3);try{v.s.stop(t+d*1.6);}catch(e){}}vivos=[];M.toca=null;M.falta=420+R()*420;};
+  M.para=()=>apaga(1.5);
+  M.abreNotas=async L=>{const P=await __pacote('instrumentos'),B={};await Promise.all([...new Set(L.map(q=>q[1]))].map(async k=>{const s=atob(P[k]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);B[k]=await audioCtx.decodeAudioData(u.buffer);}));return B;};
+  const poe=(ac,L,B,T,dest)=>{const V=[];let fim=T;
+      for(const[t,k,r,v,lp,pan,en]of L){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner(),a=Math.max(T,T+t+(R()-.5)*.16);s.buffer=B[k];s.playbackRate.value=r*(1+(R()-.5)*.004);f.type='lowpass';f.frequency.value=lp;f.Q.value=.4;p.pan.value=pan;
+        if(en){g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+en);}else g.gain.value=v;s.connect(f);f.connect(g);g.connect(p);p.connect(dest);s.start(a);const w={s,g};V.push(w);s.onended=()=>{p.disconnect();vivos=vivos.filter(q=>q!==w);};fim=Math.max(fim,a+B[k].duration/r);}
+      return{V,fim};};M.poe=poe;
+  M.comeca=async n=>{if(M.toca||!CENA[n])return false;M.toca=n;try{abre();const L=CENA[n]().filter(Boolean),B=await M.abreNotas(L);
+      if(M.toca!==n)return false;const T=audioCtx.currentTime+.3;M.partitura=L.map(q=>[+q[0].toFixed(1),q[1],+q[2].toFixed(3)]);
+      const q=poe(audioCtx,L,B,T,bus);vivos=q.V;fimT=q.fim;
+      M.tocadas.push(n);M.ultima=n;return true;}catch(e){M.erro=e.message;console.warn('música rara '+e.message);M.toca=null;M.falta=300;return false;}};
+  const perigo=()=>V8.duck>.15||player.atkT>0||player.hurtT>0||player.dead||V8.trilha&&V8.trilha.luta&&V8.trilha.luta()[0]>0;
+  let tq=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if((tq+=dt)<.25||!audioCtx||!realAudio.ready||!started)return;const q=tq;tq=0;const p=perigo();
+    if(bus)bus.gain.setTargetAtTime(vol()*settings.volume*(V8.nado&&V8.nado.sub>.5?.3:1)*(V8.pausa?.35:1),audioCtx.currentTime,.4);
+    if(M.toca){if(p&&vivos.length)apaga(1.5);else if(vivos.length===0&&fimT&&audioCtx.currentTime>fimT+.5){M.toca=null;fimT=0;M.falta=420+R()*420;}return;}
+    if(p){M.falta=Math.max(M.falta,75);return;}if(vol()<=.01)return;const n=daqui();if(!n)return;if((M.falta-=q)<=0)M.comeca(n);};
 }
 </script>
 <script type="text/plain" data-p="89zz4-esquiva">/* ---------- ROLAMENTO E PASSO ATRÁS ----------
@@ -96589,6 +96716,11 @@ console_:{
   /* o que tem luta no jogo e ninguém pôs aqui */
   const sobra=()=>{const t=new Set(Object.values(CR).map(c=>c.obj));return Object.keys(V8).filter(k=>{const o=V8[k];return o&&typeof o==='object'&&'ok'in o&&'ms'in o&&('morto'in o||'mortos'in o||'fim'in o||'REIS'in o)&&!t.has(k)&&!['assassinos','cacadores','montaria'].includes(k);});};
   G('Teste','cair','solta o corpo de uma altura, em metros, e diz o dano','cair <metros>',x=>{const h=Math.max(.2,Math.min(60,+(x&&x[0])||6));V8.salto.cai(h);diz('Queda de '+h+' m: segura até '+V8.salto.segura().toFixed(1)+' m, dano '+V8.salto.dano(h)+' de '+player.maxHp+' de vida.');});
+  G('Teste','som','toca uma gravação aqui, pelo nome; sem nome, diz o que está soando e o que falta gravar','som [nome]',a=>{if(!realAudio.ready)return diz('O som ainda não acordou. Clique na tela.','e');const F=[...new Set(Object.keys(realAudio.buffers).map(k=>k.replace(/\d+$/,'')))].sort(),D=V8.direcaoSom||{},M=V8.corpoSom;
+    if(a[0]){const f=F.find(k=>sem(k)===sem(a[0]))||F.find(k=>sem(k).startsWith(sem(a[0])));if(!f)return diz('Não tenho "'+a[0]+'". Tenho: '+F.join(', '),'e');V8.som(f,player.pos.x,player.pos.z,{v:.7,ref:9,prio:1,livre:1,bus:'tela'});return diz(f);}
+    diz('Ambiente: '+(Object.entries(D.leitos||{}).filter(q=>q[1]>.01).map(q=>q[0]+' '+Math.round(q[1]*100)).join(', ')||'quieto'));if(M)diz('Corpo: esforço '+Math.round(M.esf*100)+' em 100, um fôlego a cada '+M.periodo.toFixed(1)+' s');const falta=(D.SLOTS||[]).filter(n=>!D.tem(n));if(falta.length)diz('Sem gravação ainda: '+falta.join(', '),'m');},()=>[...new Set(Object.keys(realAudio.buffers||{}).map(k=>k.replace(/\d+$/,'')))]);
+  G('Teste','musica','toca uma cena da música rara; sem nome, diz qual cabe aqui e quanto falta','musica [antigo | luto | pressagio | fiorde | deserto | para]',a=>{const M=V8.musicaRara;if(!M||!M.CENA)return diz('A música rara está desligada.','e');if(a[0]==='para'){M.toca&&M.para();return diz('silêncio');}if(a[0]){const k=Object.keys(M.CENA).find(c=>c.startsWith(sem(a[0])));if(!k)return diz('Cenas: '+Object.keys(M.CENA).join(', '),'e');if(M.toca)M.para();M.comeca(k);return diz(k);}
+    diz(M.toca?'Tocando: '+M.toca:'Aqui cabe: '+(M.daqui()||'nenhuma')+'. Faltam '+Math.round(M.falta)+' s de calma.');},()=>Object.keys((V8.musicaRara||{}).CENA||{}));
   G('Teste','conferir','acusa conteúdo do jogo que ficou fora do console','',()=>{const s=sobra(),I=itens().filter(i=>!i.n||i.n===i.id);diz(itens().length+' itens, '+Object.keys(CR).length+' criaturas com lugar, '+especies().length+' bandos soltos, '+gente().length+' moradores, '+lugares().length+' lugares.');if(s.length)diz('Fora do console: '+s.join(', '),'e');if(I.length)diz('Item sem nome: '+I.map(i=>i.id).join(', '),'e');if(!s.length&&!I.length)diz('Nada ficou de fora.');});
 
   /* ================= AJUDA, ATALHOS E COMPLETAR ================= */
