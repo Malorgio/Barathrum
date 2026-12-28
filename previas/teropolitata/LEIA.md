@@ -1,4 +1,4 @@
-# Teropolitata: a obra
+# Leonathar: a obra
 
 Fase 2, começada em 27/12/2026: terreno, casas e os lugares de todos. A planta que manda é a cotada em [`previas/cidades-novas/`](../cidades-novas/LEIA.md).
 

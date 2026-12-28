@@ -1,8 +1,8 @@
-# Morviel
+# Anathelion
 
 Cidade bizantina ao pé de um vulcão ativo, na Ilha da Caldeira. **No jogo desde 28/12, ligada por ordem de Felipe**, que viu as fotos e aprovou as cores. `?morviel=0` desliga, para comparar. Faltam gente, sons, interiores e ponto de descanso.
 
-Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A planta (`previas/morviel/planta.js`) manda na obra. Os nomes de ruas e prédios são provisórios; só "Morviel" é definitivo.
+Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A planta (`previas/morviel/planta.js`) manda na obra. Os nomes de ruas e prédios são provisórios; só "Anathelion" é definitivo.
 
 ## O lugar
 
@@ -39,7 +39,7 @@ Desenho em [`previas/morviel/planta.jpg`](../previas/morviel/planta.jpg). A plan
 | Estrada nova | 5,5 m, pior rampa 16,1%, corte e aterro de até 5 m |
 | Basílica | 64 × 34 m, piso a 73,5 m, topo a 119 m |
 
-## O que faz dela Morviel
+## O que faz dela Anathelion
 
 - **Cinza.** Os pórticos da Rua Coberta existem para andar sem cinza na cabeça. Cinza acumulada em beiral, degrau e canto; gente varrendo telhado.
 - **Cúpulas e mosaico.** Tijolo em fiadas, pedra clara, cúpula de chumbo gasto, ouro só por dentro e pouco. Os mosaicos contam a história da cidade sem texto.
@@ -61,7 +61,7 @@ Inspiração, não cópia: nenhum prédio repete monumento real.
 
 ## Conferido na planta, e o que falta
 
-`MORVIEL.confere()`, sem erro: ruas ligadas entre si, rampas, cortes, prédios que não se tocam nem invadem rua e que dão para uma rua. O relevo é o do jogo, medido em 27/12 a cada 10 m. O peso no jogo está abaixo.
+`ANATHELION.confere()`, sem erro: ruas ligadas entre si, rampas, cortes, prédios que não se tocam nem invadem rua e que dão para uma rua. O relevo é o do jogo, medido em 27/12 a cada 10 m. O peso no jogo está abaixo.
 
 ## Chão aprovado e peso (28/12)
 
@@ -71,7 +71,7 @@ Inspiração, não cópia: nenhum prédio repete monumento real.
 
 Peso no MacBook Air M1, 1920 × 1080, mediana por quadro, uma rodada de cada (a máquina varia uns 3 ms, e a vista do alto variou mais). Meta: 33 ms.
 
-| Lugar | Morviel ligada | desligada |
+| Lugar | Anathelion ligada | desligada |
 |---|---|---|
 | Ponte | 29,9 ms (47 qps) | 29,4 ms |
 | Rua Coberta | 34,4 ms (37 qps) | 35,4 ms |

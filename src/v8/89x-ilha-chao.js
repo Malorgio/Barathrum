@@ -65,9 +65,9 @@
       ge*=1.-ne;T*=1.-.8*ne;}
   `;
   /* ---- a função de cor, igual nos dois materiais ---- */
-  /* em volta de Morviel a pedra tem ferro: o paredão e o cascalho puxam para o vermelho da montanha */
+  /* em volta de Anathelion a pedra tem ferro: o paredão e o cascalho puxam para o vermelho da montanha */
   const FE=V8.MORV?`{float mv=1.-smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));if(mv>0.){vec3 ver=mix(vec3(1.22,.90,.78),vec3(1.72,.82,.58),smoothstep(.40,.64,n1*.45+n3*.30+.25*fract(p.y/12.+n1*2.4)));c*=mix(vec3(1.),ver,mv*rk);c*=mix(vec3(1.),vec3(1.34,.92,.74),mv*cs*(1.-rk));/* relva queimada: palha, oliva e ferrugem em manchas largas, no lugar do verde da ilha */float lv=dot(c,vec3(.30,.55,.15));vec3 rv=mix(mix(vec3(1.42,.97,.52),vec3(1.22,1.00,.58),smoothstep(.45,.62,n3)),vec3(1.68,.80,.46),smoothstep(.44,.62,n1*.6+n2*.4));c=mix(c,lv*rv,mv*.96*(1.-rk)*(1.-cs));}}`:'';
-  /* o desenho das manchas de ferrugem e oliva foi aprovado em 27/12, 13h58; às 17h23 o ruído da ilha mudou (planície sem repetição) e as tirou do lugar. Em volta de Morviel vale o ruído de antes */
+  /* o desenho das manchas de ferrugem e oliva foi aprovado em 27/12, 13h58; às 17h23 o ruído da ilha mudou (planície sem repetição) e as tirou do lugar. Em volta de Anathelion vale o ruído de antes */
   const RUIDO=(t,q)=>V8.MORV?`{float mq_=smoothstep(800.,1180.,length(${q}-vec2(5930.,-230.)));if(mq_<1.){n1=mix(texture2D(${t},${q}*.011).r,n1,mq_);n2=mix(texture2D(${t},${q}*.067+.3).r,n2,mq_);}}`:'';
   const GL=`uniform highp sampler2DArray ar;uniform sampler2D mk,mq;uniform vec3 gn[8];vec2 ilN;float ilR,ilD;${PAREDAO}
     float ilH(vec2 a){a=fract(a*vec2(.1031,.1130));a+=dot(a,a.yx+33.33);return fract((a.x+a.y)*a.x*7.13);}float ilV(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(ilH(i),ilH(i+vec2(1,0)),f.x),mix(ilH(i+vec2(0,1)),ilH(i+1.),f.x),f.y);}
@@ -78,7 +78,7 @@
     /* w posição, n normal, M mapa, n1 e n2 ruídos largo e curto, d distância do olho */
     vec3 ilhaCor(vec3 p,vec3 n,vec4 M,float n1,float n2,float n3,float d){
       ilR=.95;vec2 w=p.xz,gx=dFdx(w),gy=dFdy(w);/* o chão inteiro lê as fotos num plano levemente torcido: a fileira de azulejo não fecha linha em lugar nenhum */w+=(vec2(ilV(w/34.+3.),ilV(w.yx/34.+17.))-.5)*11.+(vec2(ilV(w/9.+5.),ilV(w.yx/9.+11.))-.5)*1.8;float seco=clamp(1.-M.a*2.,0.,1.),cd=clamp(M.a*2.-1.,0.,1.),pt=1.-smoothstep(60.,170.,d),pr=1.-smoothstep(9.,26.,d),lj=smoothstep(30.,120.,d);/* lj: ao longe o relevo da foto, de seis a vinte metros, virava fileira penteada na encosta: some, e fica o relevo do morro */
-      vec4 Q=texture(mq,w/${LT}.+.5);float se=clamp((seco-Q.b-.45*Q.r)/.65,0.,1.),ds=smoothstep(.2,.7,Q.b);${V8.MORV?'float mvL=smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));se*=mvL;/* a terra de ferro de Morviel, aprovada em 27/12, não é deserto: o chão pardo começa onde ela acaba */':'const float mvL=1.;'}float de=max(ds,smoothstep(.2,.6,se));ilD=de;/* se: deserto rochoso; ds: areia; de: qualquer dos dois */
+      vec4 Q=texture(mq,w/${LT}.+.5);float se=clamp((seco-Q.b-.45*Q.r)/.65,0.,1.),ds=smoothstep(.2,.7,Q.b);${V8.MORV?'float mvL=smoothstep(800.,1180.,length(p.xz-vec2(5930.,-230.)));se*=mvL;/* a terra de ferro de Anathelion, aprovada em 27/12, não é deserto: o chão pardo começa onde ela acaba */':'const float mvL=1.;'}float de=max(ds,smoothstep(.2,.6,se));ilD=de;/* se: deserto rochoso; ds: areia; de: qualquer dos dois */
       float sl=1.-n.y+(n2-.5)*.07+(n1-.5)*.05,rk=smoothstep(.17+.05*ds,.30+.06*ds,sl),cs=smoothstep(.09+.05*ds,.17+.05*ds,sl)*(1.-rk);
       cs=max(cs,cd*smoothstep(70.,120.,p.y+(n1-.5)*70.)*(1.-rk)*.85);
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);

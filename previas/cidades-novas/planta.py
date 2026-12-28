@@ -1,4 +1,4 @@
-"""Plantas cotadas de Teropolitata, Elysum e Morviel. python3 previas/cidades-novas/planta.py
+"""Plantas cotadas de Leonathar, Morkberath e Anathelion. python3 previas/cidades-novas/planta.py
 Lê o relevo de previas/ilha-zoom/dados.json (15 m), assenta as casas ao longo das ruas sem sobrepor nada e grava plantas.json e um SVG por cidade.
 Metros. x para leste, z para sul, origem no centro da cidade. plantas.json manda na construção."""
 import json, math, gzip, base64, os, random
@@ -32,8 +32,8 @@ def bate(p, q):
     return True
 M = lambda n, x, z, w, d, h, r=0, t='marco', o='': dict(n=n, x=x, z=z, w=w, d=d, h=h, r=r, t=t, o=o)
 CID = {}
-# ---------------------------------------------------------------- TEROPOLITATA
-CID['teropolitata'] = dict(nome='Teropolitata', O=(3800, -900), lema='Cidade sem muro: a borda é um fosso raso e doze marcos de pedra.', chao='#d9c7a2', casa='#b98f63', marco='#8b5a3c', rua='#efe3c6',
+# ---------------------------------------------------------------- LEONATHAR
+CID['teropolitata'] = dict(nome='Leonathar', O=(3800, -900), lema='Cidade sem muro: a borda é um fosso raso e doze marcos de pedra.', chao='#d9c7a2', casa='#b98f63', marco='#8b5a3c', rua='#efe3c6',
     limite=[(-215, -120), (-120, -165), (40, -170), (170, -130), (225, -30), (215, 80), (130, 150), (-30, 165), (-160, 135), (-225, 40)], tlim='fosso',
     casas=dict(w=(11, 15), d=(10, 13), h=(3.6, 4.4), rec=1.6, vao=(2.2, 6)),
     ruas=[('Rua das Fileiras', 12, [(-330, 6), (-215, 4), (-45, 0), (45, 0), (222, -10)]), ('Rua do Ferro', 8, [(-60, -41), (-70, -90), (-80, -162)]), ('Rua do Pão', 8, [(60, 30), (72, 90), (86, 150)]), ('Rua dos Velhos', 7, [(45, -30), (90, -80), (120, -146)]), ('Rua da Água', 7, [(-45, 30), (-86, 84), (-110, 146)]),
@@ -46,8 +46,8 @@ CID['teropolitata'] = dict(nome='Teropolitata', O=(3800, -900), lema='Cidade sem
            [M('Mesa comum %d' % (i+1), x, z, 19, 7, 4.4, 0, 'mesa', '15 homens por mesa') for i, (x, z) in enumerate([(-125, 20), (-101, 20), (-125, -13), (-101, -13), (100, 18), (124, 18), (100, -19), (124, -20)])],
     portas=[('Entrada do poente', -219, 4), ('Entrada do mar', 222, -10), ('Entrada do norte', -80, -162), ('Entrada do sul', 86, 150)],
     liga=[('estrada Aurelia–Ukhumar', 'terra batida de 7 m com pedra só na testada; marcos sem nome', (3385, -905)), ('praia do leste', 'trilho de carro de 4 m', (4170, -880))])
-# ---------------------------------------------------------------- ELYSUM
-CID['elysum'] = dict(nome='Elysum', O=(-2160, 3090), lema='Vila de cal e telha no planalto; o castelo fica sozinho no morro, 45 m acima.', chao='#cfc79a', casa='#f0e6d2', marco='#b4683f', rua='#e9ddc0',
+# ---------------------------------------------------------------- MORKBERATH
+CID['elysum'] = dict(nome='Morkberath', O=(-2160, 3090), lema='Vila de cal e telha no planalto; o castelo fica sozinho no morro, 45 m acima.', chao='#cfc79a', casa='#f0e6d2', marco='#b4683f', rua='#e9ddc0',
     limite=[(-150, -170), (-40, -205), (90, -190), (180, -120), (205, -10), (190, 95), (130, 142), (20, 150), (-90, 146), (-160, 120), (-192, 60), (-200, -30)], tlim='muro 2,2 m de grossura, 8 m de altura',
     casas=dict(w=(6, 9), d=(8, 11), h=(5.5, 9), rec=.3, vao=(0, .6)),
     ruas=[('Rua Direita', 8, [(-300, -250), (-150, -120), (-100, -90), (-28, -52), (20, -20), (40, 60), (30, 118)]), ('Rua da Porta do Lago', 7, [(20, -20), (90, -70), (150, -132), (260, -215)]), ('Costanilha', 5, [(40, 60), (100, 40), (150, 62), (158, 92)]), ('Rua do Poço', 5, [(-28, -52), (-70, 10), (-120, 40), (-165, 44)]), ('Rua dos Oleiros', 5, [(-70, 10), (-60, 75), (-95, 130)]), ('Rua do Torneio', 6, [(-10, -110), (-14, -170), (-14, -218)]), ('Subida do Castelo', 6, [(30, 118), (50, 158), (165, 205), (173, 213), (80, 233), (-6, 252), (-34, 282), (0, 298)]), ('Travessa da Cal', 3.6, [(-28, -52), (-10, -110), (30, -160)]), ('Travessa do Forno', 3.6, [(90, -70), (110, -10), (100, 40)]), ('Ronda do poente', 4, [(-100, -90), (-140, -40), (-165, 44)])],
@@ -56,8 +56,8 @@ CID['elysum'] = dict(nome='Elysum', O=(-2160, 3090), lema='Vila de cal e telha n
             M('Aljibe', -108, 14, 16, 11, 3, 20, o='cisterna de doze colunas sob a praça pequena'), M('Praça de torneio', -62, -266, 124, 62, 0, 0, 'aberto', 'liça de 90 m com tela no meio'), M('Arquibancada', -66, -229, 70, 8, 6, 0, o='madeira pintada, desbotada'), M('Moinho 1', -218, 62, 11, 11, 17, 0, 'redondo'), M('Moinho 2', -238, 88, 11, 11, 17, 0, 'redondo'), M('Moinho 3', -210, 112, 11, 11, 17, 0, 'redondo')],
     portas=[('Porta do Brejo', -168, -139), ('Porta do Lago', 163, -143), ('Porta do Torneio', -14, -199), ('Porta do Castelo', 42, 146)],
     liga=[('estrada Derradeira–Salmoura', 'calçada de seixo rolado de 5 m, com guia de telha em pé', (-2300, 2098)), ('As Antas', 'caminho de rebanho de 3 m', (-3050, 3560))])
-# ---------------------------------------------------------------- MORVIEL
-CID['morviel'] = dict(nome='Morviel', O=(6380, -330), lema='Cidade de cúpulas entre a cratera e o mar; a muralha olha para o vulcão, não para gente.', chao='#b9b1a6', casa='#cfa98c', marco='#7a4b52', rua='#ded6c8',
+# ---------------------------------------------------------------- ANATHELION
+CID['morviel'] = dict(nome='Anathelion', O=(6380, -330), lema='Cidade de cúpulas entre a cratera e o mar; a muralha olha para o vulcão, não para gente.', chao='#b9b1a6', casa='#cfa98c', marco='#7a4b52', rua='#ded6c8',
     limite=[(-250, -170), (-120, -200), (60, -195), (230, -175), (330, -95), (355, 20), (330, 130), (230, 195), (60, 215), (-110, 210), (-240, 170), (-285, 0)], tlim='muralha tripla a oeste; muro do mar a leste',
     casas=dict(w=(9, 14), d=(10, 14), h=(8, 15), rec=.2, vao=(0, 1.6)),
     ruas=[('Via do Meio', 16, [(-400, 8), (-285, 4), (-150, 0), (-70, 6), (40, 0), (150, -10)]), ('Via do Porto', 12, [(40, 0), (120, 60), (215, 100), (300, 118)]), ('Via da Cinza', 10, [(-150, 0), (-140, -90), (-118, -198)]), ('Via dos Mosaicos', 9, [(-150, 0), (-136, 100), (-110, 208)]), ('Rua do Vidro', 6, [(-70, 6), (-60, 90), (-40, 160), (20, 212)]), ('Rua dos Cambistas', 6, [(40, 0), (30, -80), (10, -140), (50, -194)]), ('Rua de Baixo', 6, [(-136, 100), (-60, 90), (40, 110), (120, 60)]), ('Rua de Cima', 6, [(-140, -90), (-60, -84), (30, -80), (110, -100), (180, -88)]), ('Marginal', 9, [(180, -160), (262, -92), (292, 10), (300, 118), (210, 176)]), ('Beco das Cisternas', 4, [(-215, 2), (-206, 80), (-136, 100)]), ('Beco do Sal', 4, [(-215, 2), (-206, -80), (-140, -90)])],

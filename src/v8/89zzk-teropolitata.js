@@ -1,4 +1,4 @@
-/* ---------- V8.89zzk — TEROPOLITATA: A OBRA ----------
+/* ---------- V8.89zzk — LEONATHAR: A OBRA ----------
    Casa baixa de cal suja sobre pedra, telha de barro, porta cega para a rua e pátio murado. O que é de todos é maior: pórtico de
    madeira, banhos de água fria, templo sem estátua, casa dos anciãos, celeiro, casernas e oito mesas comuns. Nada escrito, nada dourado.
    Monta-se aos poucos quando alguém chega perto. Cada quadro de 64 m tem dois montes: o corpo, sempre à vista, e o miúdo, só de perto. */
@@ -100,9 +100,9 @@ if(V8.teropolitata&&V8.teropolitata.P){
   T.ergue=()=>ergue(LISTA);
   /* ---- no jogo ---- */
   if(typeof player!=='undefined'){const TEXTO={pedestal:['Pedestal vazio','A pedra de cima está gasta de mão. Ninguém aqui lembra de estátua.'],agua:['A água fria','Entra-se calado. Conta-se até cem. Sai-se calado.'],caldo:['O caldo preto','Sangue, vinagre e sal. A panela é uma só, e a colher também.']};
-    PLACES.push({id:'teropolitata',name:'Teropolitata',x:OX-200,z:OZ+2,r:150});V8.lugarTipo.teropolitata='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:'teropolitata',x:OX-200,z:OZ+2});
+    PLACES.push({id:'teropolitata',name:'Leonathar',x:OX-200,z:OZ+2,r:150});V8.lugarTipo.teropolitata='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:'teropolitata',x:OX-200,z:OZ+2});
     /* a interação da fogueira nasce já no carregar: a ordem delas não pode depender de quem chegou perto */
-    addInteract('vila',OX-229,OZ+13.5,2.8,'Descansar — Teropolitata',()=>restAt(OX-229,OZ+13.5,'Teropolitata'));
+    addInteract('vila',OX-229,OZ+13.5,2.8,'Descansar — Leonathar',()=>restAt(OX-229,OZ+13.5,'Leonathar'));
     {const f=new Fr(M.Templo.x,M.Templo.z,-PI/2).m(0,-9.4),b=new Fr(M['Casa de Banhos'].x,M['Casa de Banhos'].z,PI).m(-12.4,-1.9),c=new Fr(M['Mesa comum 1'].x,M['Mesa comum 1'].z,PI).m(-6.2,.2);for(const[k,p,t]of[['pedestal',f,'Olhar o pedestal'],['agua',b,'Olhar a água'],['caldo',c,'Olhar o caldo']])addInteract('vila',OX+p[0],OZ+p[1],2.2,t,()=>showDialogue(...TEXTO[k]));}
     K.naIlha(LISTA,[-450,262,-215,200]);
   }

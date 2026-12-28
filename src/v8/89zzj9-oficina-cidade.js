@@ -1,5 +1,5 @@
 /* ---------- V8.89zzj9 — O OFÍCIO DAS CIDADES NOVAS ----------
-   O que Teropolitata, Elysum e as próximas têm em comum: parede com vão, telhado de barro ou lasca, muro seco, poço, carroça,
+   O que Leonathar, Morkberath e as próximas têm em comum: parede com vão, telhado de barro ou lasca, muro seco, poço, carroça,
    o que segura o passo e a câmera, as matérias (uma cópia só para todas) e a chegada na ilha. A forma de cada cidade fica no arquivo dela.
    V8.oficinaCidade(T,{id,pacotes,fotos,seco}): T é a cidade, já com chão (V8.chaoCidade). S.NIV = 'corpo' (sempre à vista) ou 'miudo' (só de perto);
    S.COB = 'telha' ou 'laje'. o.so = lista das únicas fotos a abrir, para obra pequena. Monta-se aos poucos quando alguém chega perto, em quadros de 64 m. */

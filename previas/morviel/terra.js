@@ -1,4 +1,4 @@
-/* MORVIEL — a montanha e o Braço. Uma conta só: a planta (planta.js) e o jogo (16zh, por ferramentas/morviel.py) usam este arquivo.
+/* ANATHELION — a montanha e o Braço. Uma conta só: a planta (planta.js) e o jogo (16zh, por ferramentas/morviel.py) usam este arquivo.
    AG: contorno da água [x, z, 1 se é cais]. */
 const TERRENO=AG=>{
   const hyp=Math.hypot,mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>v<a?a:v>b?b:v,ss=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
