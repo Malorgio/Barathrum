@@ -140,7 +140,7 @@
         pW*=mix(1.,smoothstep(.10,.40,s.r+(n2-.5)*.2),smoothstep(0.,.5,M.r));float k=smoothstep(.0,.55,M.r)*(1.-smoothstep(1.02,1.75,vMix.z+(n2-.5)*.5)*(1.-rW*.8)*(1.-arK))*(1.-pW*.92);col=mix(col,e,k);nm.xy=mix(nm.xy,ilN,k);nm.z=mix(nm.z,.8,k);cW*=1.-k;}}
       `+a);sh.fragmentShader=f;};m.customProgramCacheKey=()=>'v8chaoL-ilha';m.needsUpdate=true;}
   /* ---- longe ---- */
-  {const LG=V8.longeCosta,ad=LG.add;let feito=null;LG.add=function(o){const m=o.material;if(m&&m!==feito){feito=m;const oo=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{oo(sh,r);Object.assign(sh.uniforms,U);
+  {const LG=V8.longeCosta,ad=LG.add;LG.add=function(o){const m=o.material;if(m&&!m.userData.ilhaF){m.userData.ilhaF=1;const oo=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{oo(sh,r);Object.assign(sh.uniforms,U);
       sh.fragmentShader=GL+`float ruF(sampler2D t,vec2 w,float f,float o){vec2 g=vec2(texture2D(t,w*.0017+.1).r,texture2D(t,w*.0017+.6).r)-.5;float a=texture2D(t,w*f+o+g*1.7).r,b=texture2D(t,mat2(.8,.6,-.6,.8)*w*f*.618+.41-g).r;return clamp((a+b-1.)*.72+.5,0.,1.);}`+sh.fragmentShader.replace('#include <specularmap_fragment>',`#include <specularmap_fragment>
        {vec4 M=texture(mk,vWp.xz/${LT}.+.5);float n1=ruF(nzS,vWp.xz,.011,0.),n2=ruF(nzS,vWp.xz,.067,.3),n3=texture2D(nzS,vWp.xz*.0031).r;
         vec3 e=ilhaCor(vWp,normalize(vWn),M,n1,n2,n3,vDs)*(.84+.32*n1);
