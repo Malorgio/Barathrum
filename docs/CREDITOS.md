@@ -375,6 +375,7 @@ Em `previas/arredores-aurelia/tex/`, baixadas em 22/12/2026 em 1K.
 - [Poly Haven](https://polyhaven.com), CC0 (`https://polyhaven.com/a/NOME`): burned_ground_01, farm_soil, stony_dirt_path, withered_grass, stacked_stone_wall, jolcham_oak_bark_01.
 - [ambientCG](https://ambientcg.com), CC0 (`https://ambientcg.com/a/NOME`): LeafSet029 (`parra_*`), LeafSet003 (`folha_*`).
 - `assets/ilha/galho-c.jpg` e `galho-a.jpg` (Mata sem Fundo) são compostos por `ferramentas/mata/galhos.html` com as folhas de LeafSet003 acima, CC0. O leito das trilhas usa `brown_mud_leaves_01`, do Poly Haven, CC0.
+- **Charco das Vigias e Mata Afogada** (27/12/2026): nada baixado. Formas por código do Barathrum; as árvores da mata usam o mesmo galho composto acima e a casca `bark_brown_02`, do Poly Haven, CC0, já no jogo.
 
 - Bioma frio (Serra da Geada Velha, Dentes Brancos, Altos de Hrafnvik): nada baixado. Pedra, gelo, árvores e obras são forma própria, com as fotos já creditadas neste arquivo.
 
@@ -395,3 +396,7 @@ Só na prévia `previas/arredores-ferrugal/tex/`, ainda fora do jogo. Tudo de [P
 `assets/leito/` (estradas) e `assets/teropolitata/` são cópias menores de fotos do Poly Haven, CC0, já listadas acima: sandstone_blocks_05 e 08, monastery_stone_floor, seaworn_stone_tiles, dark_wooden_planks, damaged_plaster, clay_roof_tiles_02, weathered_brown_planks, castle_wall_slates (`seco`), marble_01 e a terra da Europa esquecida.
 
 Para Elysum: [multicolored_pebble_floor](https://polyhaven.com/a/multicolored_pebble_floor), Poly Haven, CC0; duas fotos de 1024 px baixadas em 27/12/2026 (0,9 MB e 1,0 MB), comprimidas em `assets/elysum/`. A pedra das muralhas é a old_stone_wall já creditada acima (Poly Haven, CC0), copiada como `bruta-c` e `bruta-n`.
+
+## Fundo do Seixo (27/12/2026)
+
+Quatro matérias do [Poly Haven](https://polyhaven.com), CC0, em 1K, cor e relevo, reduzidas a 768 px em `assets/submerso/`: [coast_sand_04](https://polyhaven.com/a/coast_sand_04) (`areia`; baixados 1,0 e 1,3 MB), [shell_floor_01](https://polyhaven.com/a/shell_floor_01) (`concha`; 0,8 e 1,4 MB), [coral_mud_01](https://polyhaven.com/a/coral_mud_01) (`crosta`; 0,8 e 1,2 MB) e [seaworn_sandstone_brick](https://polyhaven.com/a/seaworn_sandstone_brick) (`cantaria`; 0,5 e 1,0 MB). A madeira da nau é a que o jogo já usa. Modelos, plantas e bichos são feitos no código. Nenhum som novo.

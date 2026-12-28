@@ -65,22 +65,27 @@ gestos:{
     e.userData.fora=1;const l=v1.copy(bE);if(lugar(P.sword.userData.arma)==='costas')l.z-=.06;P.torso.updateWorldMatrix(true,false);e.parent.updateWorldMatrix(true,false);wI.copy(e.parent.matrixWorld).invert();tm.compose(l,bQ,um).premultiply(P.torso.matrixWorld).premultiply(wI).decompose(eP,eQ,v2);e.position.copy(e.userData.casa).lerp(eP,k);e.quaternion.copy(e.userData.giro).slerp(eQ,k);};
   /* a mão vai até o cabo; a arma sai pela linha da lâmina e só depois gira para a guarda */
   const wI=new THREE.Matrix4(),pega=V(),fio=V();
+  /* a arma pende do pulso, mas o lugar dela é o cinto: refeito por 89zzq depois que o braço ganha peso, senão ela balança fora da bainha */
+  A.assenta=()=>{if(!A.fora||nada()||sela()||player.dead||P.sword.parent!==J().wristR)return;const id=P.sword.userData.arma,u=A.u,G=P.sword,o=poeLugar(id,sp,sq);o.updateWorldMatrix(true,false);const wr=J().wristR;wr.updateWorldMatrix(true,false);wI.copy(wr.matrixWorld).invert();tm.compose(sp,sq,um).premultiply(o.matrixWorld).premultiply(wI).decompose(hp,hq,v1);
+    const M=V8.ARMAS[id],b0=M&&M[3]==='baixo'&&medida(id)<-.78?-.95:-.62,a=ss(PEGA-.05,PEGA+.02,u),g=ss(.70,.97,u);v1.set(-.012,-.088,.014);
+    /* enquanto a lâmina está no couro ela só corre pela linha dele; o desvio da mão entra quando ela sai */
+    if(/^cinto/.test(lugar(id))&&u<.80){const L=-medida(id);v1.applyMatrix4(wI.copy(tm).invert());const c=Math.max(ss(.42*L,.62*L,v1.y),ss(.70,.80,u));v1.x*=c;v1.z*=c;v1.y=Math.max(v1.y,0);v1.applyMatrix4(tm);}
+    G.position.copy(hp).lerp(v1,a);G.quaternion.copy(hq).slerp(q4.setFromEuler(E3.set(b0,0,0)),g);};
   function arma(dt,gesto){const id=P.sword.userData.arma,G=P.sword;if(nada()||sela()||player.dead||P.sword.parent!==J().wristR){if(player.dead||nada()){A.fora=A.aberta=false;A.tmp=0;A.ped=null;}else if(sela())A.fora=A.aberta=false;return;}
     /* o golpe já começou por outro caminho: a arma está na mão */if(player.atkT>0&&A.fora){A.u=A.alvo=1;A.st='mao';A.fora=false;}
     if(!gesto&&A.st==='guardada'&&(player.charging||player.blocking||V8.aponta)){A.st='mao';A.sacar(true);}
     /* o gesto pede a mão livre: a arma vai para o lugar e volta quando ele acaba */
-    const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?.34:A.tmp?.50:.72;A.som=0;}A.tmp=gesto?1:A.u<1?A.tmp:0;
+    const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?.42:A.tmp?.50:.72;A.som=0;}A.tmp=gesto?1:A.u<1?A.tmp:0;
     A.u=A.alvo?Math.min(1,A.u+dt/A.dur):Math.max(0,A.u-dt/A.dur);A.fora=A.u<1;
     if(A.ped){A.ped.t-=dt;const p=A.ped;if(!A.fora){A.ped=null;_ta(p.h,p.c);}else if(p.t<0||player.hurtT>.1)A.ped=null;}
     A.aberta=A.fora&&A.u<PEGA&&!(gesto&&gesto.d.prop);if(!A.fora)return;
     const u=A.u,o=poeLugar(id,sp,sq),mv=A.u>0&&(A.alvo||A.u>0);G.visible=true;
-    o.updateWorldMatrix(true,false);if(u>0&&!gesto){/* o tronco ajuda */const l=lugar(id),k=ss(0,.36,u)*(1-ss(.60,1,u));P.torso.rotation.y+=(l==='costas'?.22:l==='cintoE'?-.34:.16)*k;P.torso.rotation.x+=(l==='costas'?-.02:.10)*k;P.neck&&(P.neck.rotation.x+=(l==='costas'?0:.18)*k);P.torso.updateMatrixWorld(true);
+    o.updateWorldMatrix(true,false);if(u>0){/* o tronco ajuda */const l=lugar(id),k=ss(0,.36,u)*(1-ss(.60,1,u));P.torso.rotation.y+=(l==='costas'?.22:l==='cintoE'?-.34:.16)*k;P.torso.rotation.x+=(l==='costas'?-.02:.10)*k;P.neck&&(P.neck.rotation.x+=(l==='costas'?0:.18)*k);P.torso.updateMatrixWorld(true);
       tm.compose(sp,sq,um).premultiply(o.matrixWorld);pega.set(0,0,0).applyMatrix4(tm).applyMatrix4(gI);fio.set(0,1,0).transformDirection(tm).applyQuaternion(gQi);
-      const curso=l==='costas'?.40:l==='argola'?.20:Math.min(.52,-(V8.ARMAS[id]?medida(id):-.4)*.62),puxa=ss(PEGA,.74,u)*curso;pega.addScaledVector(fio,puxa);if(l!=='costas')pega.z+=ss(.5,.8,u)*.16;
+      const curso=l==='costas'?.40:l==='argola'?.20:Math.min(.52,-(V8.ARMAS[id]?medida(id):-.4)*.62),puxa=ss(PEGA,.74,u)*curso;pega.addScaledVector(fio,puxa);if(l!=='costas')pega.z+=ss(.64,.86,u)*.16;
       const w=ss(0,.34,u)*(1-ss(.72,1,u));if(l==='costas')braco(1,pega.x,pega.y,pega.z,w,0,1,.55,.15);else braco(1,pega.x,pega.y,pega.z,w,0,.8,-.5,-.75);
       if(l==='cintoE')braco(0,-.25,1.20,.16,w*.85,0,.9,-.2,-1);/* a esquerda firma a boca da bainha */}
-    /* de onde a arma está para onde a mão a leva */const wr=J().wristR;wr.updateWorldMatrix(true,false);wI.copy(wr.matrixWorld).invert();tm.compose(sp,sq,um).premultiply(o.matrixWorld).premultiply(wI).decompose(hp,hq,v1);
-    const M=V8.ARMAS[id],b0=M&&M[3]==='baixo'&&medida(id)<-.78?-.95:-.62,a=ss(PEGA-.05,PEGA+.02,u),g=ss(.62,.96,u);G.position.copy(hp).lerp(v1.set(-.012,-.088,.014),a);G.quaternion.copy(hq).slerp(q4.setFromEuler(E3.set(b0,0,0)),g);
+    /* de onde a arma está para onde a mão a leva */A.assenta();
     if(P.em){P.em.alto=P.em.ap=P.em.duas=P.em.gol=0;}
     if(!A.som&&u>PEGA-.05&&u<PEGA+.2&&!gesto){A.som=1;V8.som('torce',player.pos.x,player.pos.z,{v:.16,rate:1.5});}}
 
@@ -159,7 +164,7 @@ gestos:{
     const x=X,n=CH.length,m=P.m8,LL=-(m.knee+m.ankle),AH=m.hips+m.leg[1]-LL,y0=P.g.position.y;moldura();
     if(!d.solto){/* bacia e pernas */P.hips.position.x=mix(P.hips.position.x,x[1],w);P.hips.position.z=mix(P.hips.position.z,x[2],w);P.hips.position.y=mix(P.hips.position.y,AH+LL*x[0]-m.leg[1],w);q1.setFromEuler(E3.set(x[4],x[3],0));P.hips.quaternion.slerp(q1,w);
       q2.copy(P.hips.quaternion).invert();const sy=Math.sin(p.yaw),cy=Math.cos(p.yaw),sc=P.g.scale.y||1;
-      for(const s of[0,1]){const o=n+8+s*4,fx=x[o],fz=x[o+2],wx=P.g.position.x+(fx*cy+fz*sy)*sc,wz=P.g.position.z+(-fx*sy+fz*cy)*sc,gr=p.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(P.g.position.x,P.g.position.z))/sc,-.30,.35):0;
+      for(const s of[0,1]){const o=n+8+s*4,fx=x[o],fz=x[o+2],mi=V8.espelho?-1:1,wx=P.g.position.x+(fx*mi*cy+fz*sy)*sc,wz=P.g.position.z+(-fx*mi*sy+fz*cy)*sc,gr=p.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(P.g.position.x,P.g.position.z))/sc,-.30,.35):0;
         /* o pé sai do chão para trocar de lugar */const sobe=.09*Math.sin(PI*clamp(g.e,0,1))*(s?1:.55);v1.set(fx,x[o+1]+AH+gr+sobe,fz).sub(P.hips.position).applyQuaternion(q2);v1.x-=(s?1:-1)*m.leg[0];v1.y-=m.leg[1];
         const L=s?[P.legR,J().kneeR,J().ankleR]:[P.legL,J().kneeL,J().ankleL];const q0=L.map((b,i)=>(L['q'+i]=b.quaternion.clone()));V8.perna(L[0],L[1],L[2],v1,-m.knee,-m.ankle,x[o+3],x[4]);if(w<1)L.forEach((b,i)=>{q3.copy(b.quaternion);b.quaternion.copy(q0[i]).slerp(q3,w);});}}
     const br=Math.sin(g.t*2.1)*.012;q1.setFromEuler(E3.set(x[5]*.42+(d.solto?P.waist.rotation.x:0),x[6]*.4,0));P.waist.quaternion.slerp(q1,w);q1.setFromEuler(E3.set(x[5]*.58+br+(d.solto?P.torso.rotation.x:0),x[6]*.6+(d.solto?P.torso.rotation.y:0),x[7]));P.torso.quaternion.slerp(q1,w);
@@ -168,7 +173,7 @@ gestos:{
     let Dx=mix(x[o+4],bx+.03,x[11]),Dy=mix(x[o+5],by-(g.pr?.09:.05),x[11]),Dz=mix(x[o+6],bz+(g.pr?.15:.07),x[11]),Ex=mix(x[o],bx-.03,x[10]),Ey=mix(x[o+1],by-.05,x[10]),Ez=mix(x[o+2],bz+.05,x[10]);const wk=x[o+19];
     const na=x[11]>.3,nb=x[10]>.3;braco(1,Dx,Dy,Dz,Math.max(x[o+7],x[11])*w,x[13],na?1:.7,na?-.55:-.8,na?.1:-.45);
     /* a ferramenta de duas mãos: a esquerda segura o cabo, mais atrás do fio */
-    if(g.pr){const wr=J().wristR,vis=(!d.vis||d.vis(g.u)||g.fim>0&&d.n!=='colher')&&g.e>.25&&!(g.fim&&g.e<.45);if(g.pr.parent!==wr)wr.add(g.pr);g.pr.visible=vis;g.pr.position.set(-.012,-.088,.014);if(g.pr.userData.nu)g.pr.rotation.set(-.62,0,0);
+    if(g.pr){const wr=J().wristR,vis=(!d.vis||d.vis(g.u)||g.fim>0&&d.n!=='colher')&&g.e>.25&&!(g.fim&&g.e<.45)&&(!A.fora||A.u<PEGA)/* a mão larga a arma antes de pegar a coisa */;if(g.pr.parent!==wr)wr.add(g.pr);g.pr.visible=vis;g.pr.position.set(-.012,-.088,.014);if(g.pr.userData.nu)g.pr.rotation.set(-.62,0,0);
       if(wk>.02){wr.updateWorldMatrix(true,false);const y=v1.set(x[o+16],x[o+17],x[o+18]).normalize().negate(),lx=v3.set(1,0,0);lx.addScaledVector(y,-lx.dot(y)).normalize();const z=v4.crossVectors(lx,y);tm.makeBasis(lx,y,z);q1.setFromRotationMatrix(tm);wr.getWorldQuaternion(q2).premultiply(gQi).invert();g.pr.quaternion.slerp(q1.premultiply(q2),Math.min(1,wk*1.2));
         maoEm(1,v5).applyMatrix4(gI);y.set(x[o+16],x[o+17],x[o+18]).normalize();Ex=mix(Ex,v5.x-y.x*d.duas,wk);Ey=mix(Ey,v5.y-y.y*d.duas,wk);Ez=mix(Ez,v5.z-y.z*d.duas,wk);}}
     braco(0,Ex,Ey,Ez,Math.max(x[o+3],x[10],wk)*w,x[12],nb?1:.7,nb?-.55:-.8,nb?.1:-.45);

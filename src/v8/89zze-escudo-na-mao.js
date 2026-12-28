@@ -22,7 +22,7 @@ escudoNaMao:{
     E.set(-.10*g+.04*b,yw,mix(.05,0,g));
     /* em primeira pessoa o escudo desce para a borda da vista */
     if(olho>0){d.set(-.10,-.30,.12).multiplyScalar(olho*Math.max(g*.6,b)).applyQuaternion(qA);e.parent.getWorldQuaternion(qB).invert();e.position.add(d.applyQuaternion(qB));}qA.multiply(qB.setFromEuler(E));e.parent.getWorldQuaternion(qB).invert();e.quaternion.copy(qB.multiply(qA));};
-  const est=new WeakMap(),_pa=V8.poseAll;
+  const est=new WeakMap(),_pa=V8.poseAll;V8.escudoPoe=()=>{const e=P.shield,s=est.get(P);if(s&&e.visible&&e.parent&&e.parent!==P.torso&&!e.userData.fora)poe(P,e,Math.max(.55,s.g),s.b);};
   V8.poseAll=function(dt){_pa(dt);if(!(dt>0))return;const e=P.shield,q=1-Math.exp(-Math.min(dt,.05)*11);
     const passo=(k,g,b)=>{let s=est.get(k);if(!s)est.set(k,s={g:0,b:0});s.g+=(g-s.g)*q;s.b+=(b-s.b)*q;return s;};
     if(e.visible&&e.parent&&e.parent!==P.torso&&!e.userData.fora&&!player.dead){const s=passo(P,Math.max(P.gs&&P.gs.gu||0,player.blocking?1:0)*(P.gs?1-.6*ss(3.6,6,P.gs.v||0):1),player.blocking?1:0);
