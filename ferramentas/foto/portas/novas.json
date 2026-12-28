@@ -16,7 +16,7 @@
 },
 {
 "n": "",
-"js": "\nwindow.tecla=async()=>{for(const t of['keydown','keyup'])dispatchEvent(new KeyboardEvent(t,{code:'KeyE',key:'e',bubbles:true}));};\nwindow.empurra=(a,b)=>{const q=new THREE.Vector3(a[0],player.pos.y,a[1]),dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz);for(let i=0;i<n/.1+10;i++){q.x+=dx/n*.1;q.z+=dz/n*.1;collide(q,.35,'vila');}return +Math.hypot(q.x-b[0],q.z-b[1]).toFixed(2);};\n/* ida e volta com a tecla E: [entrou a, dentro?, 'Sair' à mão, saiu a, fora?, a folha barra?] */\nwindow.volta=async k=>{const p=V8.porta.L.get(k),d=q=>+Math.hypot(player.pos.x-q[0],player.pos.z-q[1]).toFixed(2),ig=typeof k==='string'?k:'';await vaiA(p.out[0],p.out[1]);setDayHour(11);await w2(900);const l0=(nearestInteract()||{}).label;await tecla();const t1=await espera();const r=[ig,l0,d(p.in),p.dentro(player.pos.x,player.pos.z),(nearestInteract()||{}).label];const y=+player.pos.y.toFixed(2);const it=interactables.find(i=>i.label==='Sair'&&i.cond&&i.cond());r.push(!!it,empurra(p.in,p.out)>.6?'barra':'VAZA');\n V8.porta.sai(k);const t2=await espera();r.push(d(p.out),!p.dentro(player.pos.x,player.pos.z),empurra(p.out,p.in)>.6?'barra':'VAZA',y,t1,t2);return r;};\nwindow.olha=async(k,dentro)=>{const p=V8.porta.L.get(k),a=Math.atan2(p.out[0]-p.in[0],p.out[1]-p.in[1]);camPitch=.1;camYaw=dentro?a:a;await w2(2500);};return 1;",
+"js": "\nwindow.tecla=async()=>{for(const t of['keydown','keyup'])dispatchEvent(new KeyboardEvent(t,{code:'KeyE',key:'e',bubbles:true}));};\nwindow.empurra=(a,b)=>{const q=player.pos.clone().set(a[0],player.pos.y,a[1]),dx=b[0]-a[0],dz=b[1]-a[1],n=Math.hypot(dx,dz);for(let i=0;i<n/.1+10;i++){q.x+=dx/n*.1;q.z+=dz/n*.1;collide(q,.35,'vila');}return +Math.hypot(q.x-b[0],q.z-b[1]).toFixed(2);};\n/* ida e volta com a tecla E: [entrou a, dentro?, 'Sair' à mão, saiu a, fora?, a folha barra?] */\nwindow.volta=async k=>{const p=V8.porta.L.get(k),d=q=>+Math.hypot(player.pos.x-q[0],player.pos.z-q[1]).toFixed(2),ig=typeof k==='string'?k:'';await vaiA(p.out[0],p.out[1]);setDayHour(11);await w2(900);const l0=(nearestInteract()||{}).label;await tecla();const t1=await espera();const r=[ig,l0,d(p.in),p.dentro(player.pos.x,player.pos.z),(nearestInteract()||{}).label];const y=+player.pos.y.toFixed(2);const it=interactables.find(i=>i.label==='Sair'&&i.cond&&i.cond());r.push(!!it,empurra(p.in,p.out)>.6?'barra':'VAZA');\n V8.porta.sai(k);const t2=await espera();r.push(d(p.out),!p.dentro(player.pos.x,player.pos.z),empurra(p.out,p.in)>.6?'barra':'VAZA',y,t1,t2);return r;};\nwindow.olha=async(k,dentro)=>{const p=V8.porta.L.get(k),a=Math.atan2(p.out[0]-p.in[0],p.out[1]-p.in[1]);camPitch=.1;camYaw=dentro?a:a+Math.PI;await w2(2500);};return 1;",
 "t": 10
 },
 {
@@ -29,7 +29,7 @@
 },
 {
 "n": "hraigreja-dentro",
-"js": "const p=V8.porta.L.get('hraigreja');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('hraigreja',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+"js": "const p=V8.porta.L.get('hraigreja');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('hraigreja',1);return [p.dentro(player.pos.x,player.pos.z),(V8.salmoura.lampadas||[]).length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
 },
 {
 "n": "",
@@ -42,7 +42,7 @@
 },
 {
 "n": "salarmazemB-dentro",
-"js": "const p=V8.porta.L.get('salarmazemB');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salarmazemB',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+"js": "const p=V8.porta.L.get('salarmazemB');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salarmazemB',1);return [p.dentro(player.pos.x,player.pos.z),(V8.salmoura.lampadas||[]).length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
 },
 {
 "n": "",
@@ -55,7 +55,7 @@
 },
 {
 "n": "salcapela-dentro",
-"js": "const p=V8.porta.L.get('salcapela');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salcapela',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+"js": "const p=V8.porta.L.get('salcapela');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salcapela',1);return [p.dentro(player.pos.x,player.pos.z),(V8.salmoura.lampadas||[]).length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
 },
 {
 "n": "",
@@ -68,7 +68,7 @@
 },
 {
 "n": "salfarol-dentro",
-"js": "const p=V8.porta.L.get('salfarol');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salfarol',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+"js": "const p=V8.porta.L.get('salfarol');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salfarol',1);return [p.dentro(player.pos.x,player.pos.z),(V8.salmoura.lampadas||[]).length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
 },
 {
 "n": "",
@@ -81,7 +81,7 @@
 },
 {
 "n": "salafogada-dentro",
-"js": "const p=V8.porta.L.get('salafogada');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salafogada',1);return [p.dentro(player.pos.x,player.pos.z),V8.salmoura.lampadas.length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
+"js": "const p=V8.porta.L.get('salafogada');await vaiA(p.out[0],p.out[1]);await tecla();await espera();await olha('salafogada',1);return [p.dentro(player.pos.x,player.pos.z),(V8.salmoura.lampadas||[]).length,V8.hrafnvik.lampadas&&V8.hrafnvik.lampadas.length];"
 },
 {
 "n": "",
