@@ -31,7 +31,7 @@ if(V8.serraNova){
      quadro(bN,-1100,-1100,D2,pe,ve);quadro(bS,-1400,600,D3,pe2,ve2);}
     const um=(D2,x,z)=>{const a=(x+1100)/2200*256-.5,b=(z+1100)/2200*256-.5;if(a<0||b<0||a>=255||b>=255)return 0;const i=a|0,j=b|0,u=a-i,v=b-j,k=j*256+i;return((D2[k]*(1-u)+D2[k+1]*u)*(1-v)+(D2[k+256]*(1-u)+D2[k+257]*u)*v)/80;},del=S.del=(x,z)=>um(D2,x,z)+um(D3,x+300,z-1700);
     const P=new Float32Array(NV*3),N=new Float32Array(NV*3),C=new Float32Array(NV*3),E=new Float32Array(NV),A=new Float32Array(NV).fill(1),I=[];
-    for(let j=0;j<=NR;j++){const r=V8.mix(196,1050,Math.pow(j/NR,1.35));for(let i=0;i<=NA;i++){const a=i/NA*Math.PI*2,k=j*(NA+1)+i;P[k*3]=Math.cos(a)*r;P[k*3+1]=H[k]/80-60-(j?0:5);P[k*3+2]=Math.sin(a)*r;N[k*3+1]=1;const q=.8+.4*V8.noise(P[k*3]*.03,P[k*3+2]*.03);C[k*3]=.090*q;C[k*3+1]=.092*q;C[k*3+2]=.050*q;E[k]=DR[k]/80;}}
+    for(let j=0;j<=NR;j++){const r=V8.mix(196,1050,Math.pow(j/NR,1.35));for(let i=0;i<=NA;i++){const a=i/NA*Math.PI*2,k=j*(NA+1)+i;P[k*3]=Math.cos(a)*r;P[k*3+1]=H[k]/80-60-(j?0:5);P[k*3+2]=Math.sin(a)*r;N[k*3+1]=1;const q=.8+.4*V8.noise(P[k*3]*.03,P[k*3+2]*.03);/* 28/12: o pasto de longe tinha um sexto do brilho do de perto, e a emenda aparecia */C[k*3]=.205*q;C[k*3+1]=.190*q;C[k*3+2]=.108*q;E[k]=DR[k]/80;}}
     for(let j=0;j<NR;j++)for(let i=0;i<NA;i++){const a=j*(NA+1)+i;if(P[a*3+2]>240&&P[a*3+5]>240&&P[(a+NA+1)*3+2]>240&&P[(a+NA+2)*3+2]>240)continue;I.push(a,a+NA+2,a+1,a,a+NA+1,a+NA+2);}
     const g=new THREE.BufferGeometry(),at=(n,v,s)=>g.setAttribute(n,new THREE.BufferAttribute(v,s));at('position',P,3);at('normal',N,3);at('color',C,3);at('aDel',E,1);at('aNeve',A,1);g.setIndex(I);
     /* as outras malhas de longe ganham a mesma mudança */
