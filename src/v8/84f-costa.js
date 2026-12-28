@@ -76,7 +76,7 @@
       /* corpo da água: verde de fundo de seixo no raso, chumbo no fundo */
       vec3 raso=vec3(.105,.150,.128),fundoC=vec3(.018,.036,.042);vec3 co=mix(raso,fundoC,1.-exp(-max(f,0.)*.42))*luz;
       co+=vec3(.03,.075,.062)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);
-      ${V8.MORV?`/* o Braço de Morviel: água de ardósia com ferro em suspensão, barrenta no raso; clareia para o mar comum lá fora */{float mv=1.-smoothstep(760.,1180.,length(u-vec2(5930.,-230.)));if(mv>0.){vec3 cm=mix(vec3(.185,.132,.078),vec3(.026,.050,.042),1.-exp(-max(f,0.)*.30))*(.86+.28*n1)*luz+vec3(.050,.074,.050)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);co=mix(co,cm,mv);cr_=mix(cr_,mix(vec3(dot(cr_,vec3(.3,.5,.2))),cr_,.62)*vec3(.90,.95,.84),mv);}}`:''}
+      ${V8.MORV?`/* o Braço de Anathelion: água de ardósia com ferro em suspensão, barrenta no raso; clareia para o mar comum lá fora */{float mv=1.-smoothstep(760.,1180.,length(u-vec2(5930.,-230.)));if(mv>0.){vec3 cm=mix(vec3(.185,.132,.078),vec3(.026,.050,.042),1.-exp(-max(f,0.)*.30))*(.86+.28*n1)*luz+vec3(.050,.074,.050)*luz*smoothstep(.15,.6,vC)*max(0.,1.-abs(E.y)*2.)*smoothstep(1.,6.,f);co=mix(co,cm,mv);cr_=mix(cr_,mix(vec3(dot(cr_,vec3(.3,.5,.2))),cr_,.62)*vec3(.90,.95,.84),mv);}}`:''}
       vec3 c=mix(co,cr_,F);
       c+=solC*(pow(max(dot(r,sol),0.),220.)*2.2+pow(max(dot(r,sol),0.),24.)*.10);
       /* espuma: a língua que sobe o seixo, a crista que quebra, carneiros com vento */

@@ -1,4 +1,4 @@
-/* ---------- V8.89zzl — ELYSUM: A OBRA ----------
+/* ---------- V8.89zzl — MORKBERATH: A OBRA ----------
    Vila de cal, tijolo e telha dentro de um muro torto; praça de arcadas, igreja de tijolo com a torre solta, cisterna, mercado,
    liça fora do muro, três moinhos. No morro, o castelo: a Sala da Mesa, redonda, com vinte e quatro cadeiras e uma sempre vazia.
    O ofício (parede, telhado, colisão, câmera) é o de 89zzj9. */
@@ -180,7 +180,7 @@ if(V8.elysum&&V8.elysum.P){
   const LISTA=[pracaMaior,igreja,torre,claustro,mercado,aljibe,torneio,arquibancada,...[1,2,3].map(i=>()=>moinho(i)),murada,sala,menagem,capela,patio,muralha,portas,...P.casas.map((c,i)=>()=>casa(c,i)),fora,vida,()=>{T.nBeiras=beiras();},pas,calcada];T.LISTA=LISTA;T.ergue=()=>ergue(LISTA);
   T.gira=dt=>{if(T.velas)for(const e of T.velas){e.rotation.z-=dt*.34;e.updateMatrixWorld(true);}};
   if(typeof player!=='undefined'){const TX={vazia:['A cadeira vazia','A madeira é da mesma tábua das outras. Só o assento não tem marca de gente.'],agua:['A cisterna','A água está parada e limpa. No fundo, as colunas continuam.'],picota:['A picota','Sulcos de corda, na altura de um pulso. Alguém os encheu de cal.']};
-    PLACES.push({id:'elysum',name:'Elysum',x:OX-178,z:OZ-146,r:170});V8.lugarTipo.elysum='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:'elysum',x:OX-178,z:OZ-146});addInteract('vila',OX-186,OZ-138,2.8,'Descansar — Elysum',()=>restAt(OX-186,OZ-138,'Elysum'));
+    PLACES.push({id:'elysum',name:'Morkberath',x:OX-178,z:OZ-146,r:170});V8.lugarTipo.elysum='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:'elysum',x:OX-178,z:OZ-146});addInteract('vila',OX-186,OZ-138,2.8,'Descansar — Morkberath',()=>restAt(OX-186,OZ-138,'Morkberath'));
     {const a=new Fr(M.Aljibe.x,M.Aljibe.z,M.Aljibe.r*GR).m(0,3.9),m=M['Sala da Mesa'],N=28,kd=(Math.round(Math.atan2(-44,14)/(2*PI/N))+N)%N,c=(Math.round((kd/N*2*PI+PI)/(2*PI)*24)%24)/24*2*PI,v=[m.x+Math.cos(c)*6.3,m.z+Math.sin(c)*6.3];for(const[k,p,t]of[['vazia',v,'Olhar a cadeira'],['agua',a,'Olhar a água'],['picota',[12,-26],'Olhar a picota']])addInteract('vila',OX+p[0],OZ+p[1],1.9,t,()=>showDialogue(...TX[k]));}
     K.naIlha(LISTA,[-345,335,-345,440],{perto:520,longe:1500,some:2100,tique:(dt,d)=>{if(d<900)T.gira(dt);}});}
 }

@@ -19,11 +19,11 @@ O que continua recusando um ponto é contra erro, não é regra de jogo: água, 
 | Ukhumar | cidade | entrada da estrada |
 | Salmoura | cidade | rampa da estrada |
 | Hrafnvik | cidade | entrada da estrada e quatro píeres |
-| Teropolitata | cidade | quatro portas |
-| Elysum | cidade, com o castelo | quatro portas, porta e barbacã do castelo |
+| Leonathar | cidade | quatro portas |
+| Morkberath | cidade, com o castelo | quatro portas, porta e barbacã do castelo |
 | Vila do Nevoeiro e mosteiro | povoado | quatro entradas |
 | Aldeia dos Celeiros Altos, Povoado da Estaca Baixa | povoados | sem portão |
-| Morviel | cidade, ligada em 28/12 | cinco |
+| Anathelion | cidade, ligada em 28/12 | cinco |
 
 **Lumia** ainda não tem lugar escrito na ilha. Quando tiver, entra uma linha em `CID`. Moradas isoladas, ruínas, pousos e capelas não são povoado: ali pode nascer inimigo.
 
@@ -76,7 +76,7 @@ Mesma malha, mesma foto de pele; muda uma tinta por cima, guardando claro e escu
 
 ## Quantos, e onde
 
-Censo de 28/12/2026 pelo código do jogo (`V8.territorio.dono`), 15 sorteios inteiros da ilha, 37.380 inimigos, já com os fantasmas, as Mães, os guardas e os dois recriados: **nenhum dentro de cidade ou povoado, nenhum a menos de 50 m de portão** (o mais perto, a 50,2 m). Média de 2.492 inimigos na ilha. O censo é de antes de Morviel ser ligada; a regra já a inclui em `CID`.
+Censo de 28/12/2026 pelo código do jogo (`V8.territorio.dono`), 15 sorteios inteiros da ilha, 37.380 inimigos, já com os fantasmas, as Mães, os guardas e os dois recriados: **nenhum dentro de cidade ou povoado, nenhum a menos de 50 m de portão** (o mais perto, a 50,2 m). Média de 2.492 inimigos na ilha. O censo é de antes de Anathelion ser ligada; a regra já a inclui em `CID`.
 
 Inimigos por km²:
 

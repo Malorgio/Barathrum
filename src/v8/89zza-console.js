@@ -77,7 +77,9 @@ console_:{
   /* o Gundar mora numa sala fechada: a própria luta sabe entrar */
   if(V8.gundar&&V8.gundar.luta)criatura('gundar',{n:'Gundar, na Câmara Esquecida',obj:'gundar',chave:'gundar',entra:async()=>{const g=V8.gundar;if(g.sala&&g.sala.monta)await g.sala.monta();g.luta.vai();}});
 
-  const revive=ch=>{const q=V8.saveExtra();if(ch)delete q[ch];else for(const id in CR)delete q[CR[id].chave];V8.applyExtra(q);};
+  if(V8.preso)criatura('preso',{n:'O de Fora, preso, na masmorra do castelo',obj:'preso',chave:'preso',volta:()=>V8.preso.revive(),entra:()=>teleport('masmorra',482,-236,Math.PI,true)});
+
+  const revive=ch=>{const q=V8.saveExtra();if(ch)delete q[ch];else for(const id in CR)delete q[CR[id].chave];V8.applyExtra(q);for(const id in CR)if(CR[id].volta&&(!ch||CR[id].chave===ch))CR[id].volta();};
   const horaDe=(h,cl)=>{if(h!==undefined)setDayHour(h);if(cl)C.clima.f([cl]);};
   /* chega de costas, para ela ganhar corpo fora da vista, e depois vira para o lugar */
   const chega=(x,z,n,d,pronta)=>{let b=null;for(let k=0;k<16&&!b;k++){const a=k*.393,X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;if(groundH(X,Z)>V8.ilha.MAR+1&&!terrainAt(Zn,X,Z).water&&Math.abs(groundH(X,Z)-groundH(x,z))<d*.4)b=[X,Z];}const[X,Z]=b||[x+d,z],fr=Math.atan2(x-X,z-Z);if(!vai(X,Z,n+', '+Math.round(d)+' m à sua frente',0,fr+Math.PI))return;let n_=0;const i=setInterval(()=>{if(V8.viajando()||V8.pausa)return;if(pronta&&!pronta()&&n_++<70)return;clearInterval(i);setTimeout(()=>{camYaw=player.yaw=fr;},900);},300);};

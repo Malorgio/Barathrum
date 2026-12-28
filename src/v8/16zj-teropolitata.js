@@ -1,4 +1,4 @@
-/* ---------- V8.16zj — TEROPOLITATA: O CHÃO ----------
+/* ---------- V8.16zj — LEONATHAR: O CHÃO ----------
    Cidade sem muro. A borda é um fosso raso e doze marcos. Aqui moram a altura, as ruas de terra, o que não deixa planta nascer
    e o nome do chão que se pisa. A planta é a cotada (16zi); a obra está em 89zzk. x leste, z sul, metros a partir do centro. */
 {

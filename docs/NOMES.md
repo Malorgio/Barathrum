@@ -13,6 +13,16 @@ Ordem de Felipe, 22/12/2026. Barathrum é a **província**, nunca a vila. São s
 | Hrafnvik | a dos Corvos | cidade nova |
 | Vila do Nevoeiro | a do Cruzamento | lugar novo, no cruzamento (x −4000, z 320); no jogo desde 23/12 |
 
+**Trocados por Felipe em 28/12/2026:**
+
+| Nome | Era | No código |
+|---|---|---|
+| Leonathar | Teropolitata | `teropolitata` |
+| Anathelion | Morviel | `morviel` |
+| Morkberath | Elysum | `elysum` |
+
+A chave em minúscula fica no código, porque o jogo salvo guarda por ela os lugares conhecidos.
+
 **Decidido por Felipe em 23/12/2026:** "Vila do Nevoeiro" deixa de ser alcunha de Aldermere e passa a ser um lugar próprio, a vila do cruzamento, com o mosteiro dos escribas de Cuthbert. Aldermere não sai do lugar e passa a ser "a das Torres". Ver [VILA-MOSTEIRO.md](VILA-MOSTEIRO.md).
 
 **Lagoa da Revelação:** mantém o nome e muda de lugar, por ordem de Felipe em 23/12/2026: Vale Afogado, x −3690, z 660, começo do jogo. Ver [COMECO-NO-VALE.md](COMECO-NO-VALE.md).

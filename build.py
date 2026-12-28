@@ -126,6 +126,10 @@ for n in ('intro.mp4', 'lago.mp4'):
     if not os.path.exists('mac/app/dados/' + n) or not filecmp.cmp('assets/telas/' + n, 'mac/app/dados/' + n, shallow=False):
         shutil.copyfile('assets/telas/' + n, 'mac/app/dados/' + n)
 # Um PNG por item, solto: só o que aparece na tela é lido.
+os.makedirs('mac/app/dados/plantas', exist_ok=True)  # as plantas das cidades no mapa: folhas prontas, abertas só quando pedidas
+for p in glob.glob('assets/plantas/*.jpg'):
+    n = 'mac/app/dados/plantas/' + p.split('/')[-1]
+    if not os.path.exists(n) or not filecmp.cmp(p, n, shallow=False): shutil.copyfile(p, n)
 os.makedirs('mac/app/dados/itens', exist_ok=True)
 _ic = sorted(p.split('/')[-1] for p in glob.glob('assets/itens/*.png'))
 for p in glob.glob('mac/app/dados/itens/*'):
@@ -133,6 +137,7 @@ for p in glob.glob('mac/app/dados/itens/*'):
 for n in _ic:
     if not os.path.exists('mac/app/dados/itens/' + n) or not filecmp.cmp('assets/itens/' + n, 'mac/app/dados/itens/' + n, shallow=False):
         shutil.copyfile('assets/itens/' + n, 'mac/app/dados/itens/' + n)
+html = html.replace('/*@PLANTAS@*/{}', open('assets/plantas/quadros.json', encoding='utf8').read().strip())
 html = html.replace('/*@ITENS@*/[]', json.dumps([n[:-4] for n in _ic]))
 os.makedirs('mac/app/dados/hud', exist_ok=True)
 for p in glob.glob('assets/hud/*.jpg'):

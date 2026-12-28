@@ -15,12 +15,12 @@ Pedido de Felipe em 27/12/2026: auditar as duas terras secas como foi feito com 
 | Pedra, planta, bosque dourado, onde nasce cada um | `89yd-deserto.js` (`V8.deserto`) |
 | Cor do chão, onda do vento, paredão, sem neve | `89x-ilha-chao.js`, dentro de `ilhaCor`: `se` rochoso, `ds` areia, `de` os dois |
 | Quem chama `A.areia` e `A.seco`; pedra antiga na cor da terra | `89y-ilha-mata.js` |
-| Sem mata no bioma `seco`, menos em volta de Morviel | `16j-ilha.js` |
+| Sem mata no bioma `seco`, menos em volta de Anathelion | `16j-ilha.js` |
 
 - **Formações:** espigão, domo, pilha e degrau, nove no total, feitas de blocos fechados. A colisão sai dos mesmos blocos. Três níveis de detalhe: até 128 m, até 380 m e até 1 km.
 - **Bosque dourado:** só em baixa de duna, onde o chão sobe em volta. `V8.deserto.bosque(a,b)` diz onde.
 - **Para conferir:** `V8.deserto.postas` lista as formações plantadas; `V8.deserto.cta` conta por que uma quadra ficou vazia.
-- Teropolitata não entra: está na terra de cinza.
+- Leonathar não entra: está na terra de cinza.
 
 ## Falta
 
