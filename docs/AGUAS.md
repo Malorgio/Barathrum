@@ -80,6 +80,7 @@ Tudo somado: uns 4,4 mil triângulos e 8 desenhos. O FPS não foi medido: a jane
 - Limite: a partir de 760 m da costa vem um aviso, de 850 m em diante uma corrente empurra para a terra mais próxima e a névoa engrossa. Nadando contra ela o jogador para perto de 960 m.
 - Som: quatro gravações CC0 do Freesound (praia, rochedo, maraberto, gaivota), cada uma no seu lugar e com o vento.
 - Falta: mergulho, maré, fôlego e barco (fases 3, 4 e 8).
+- **27/12/2026:** o mergulho virou bioma, com lugares, baús e ar preso no Fundo do Seixo e caráter próprio em cada água ([ficha](SUBMERSO.md)).
 
 ## Publicação
 

@@ -159,7 +159,7 @@ gestos:{
     const x=X,n=CH.length,m=P.m8,LL=-(m.knee+m.ankle),AH=m.hips+m.leg[1]-LL,y0=P.g.position.y;moldura();
     if(!d.solto){/* bacia e pernas */P.hips.position.x=mix(P.hips.position.x,x[1],w);P.hips.position.z=mix(P.hips.position.z,x[2],w);P.hips.position.y=mix(P.hips.position.y,AH+LL*x[0]-m.leg[1],w);q1.setFromEuler(E3.set(x[4],x[3],0));P.hips.quaternion.slerp(q1,w);
       q2.copy(P.hips.quaternion).invert();const sy=Math.sin(p.yaw),cy=Math.cos(p.yaw),sc=P.g.scale.y||1;
-      for(const s of[0,1]){const o=n+8+s*4,fx=x[o],fz=x[o+2],wx=P.g.position.x+(fx*cy+fz*sy)*sc,wz=P.g.position.z+(-fx*sy+fz*cy)*sc,gr=p.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(P.g.position.x,P.g.position.z))/sc,-.30,.35):0;
+      for(const s of[0,1]){const o=n+8+s*4,fx=x[o],fz=x[o+2],mi=V8.espelho?-1:1,wx=P.g.position.x+(fx*mi*cy+fz*sy)*sc,wz=P.g.position.z+(-fx*mi*sy+fz*cy)*sc,gr=p.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(P.g.position.x,P.g.position.z))/sc,-.30,.35):0;
         /* o pé sai do chão para trocar de lugar */const sobe=.09*Math.sin(PI*clamp(g.e,0,1))*(s?1:.55);v1.set(fx,x[o+1]+AH+gr+sobe,fz).sub(P.hips.position).applyQuaternion(q2);v1.x-=(s?1:-1)*m.leg[0];v1.y-=m.leg[1];
         const L=s?[P.legR,J().kneeR,J().ankleR]:[P.legL,J().kneeL,J().ankleL];const q0=L.map((b,i)=>(L['q'+i]=b.quaternion.clone()));V8.perna(L[0],L[1],L[2],v1,-m.knee,-m.ankle,x[o+3],x[4]);if(w<1)L.forEach((b,i)=>{q3.copy(b.quaternion);b.quaternion.copy(q0[i]).slerp(q3,w);});}}
     const br=Math.sin(g.t*2.1)*.012;q1.setFromEuler(E3.set(x[5]*.42+(d.solto?P.waist.rotation.x:0),x[6]*.4,0));P.waist.quaternion.slerp(q1,w);q1.setFromEuler(E3.set(x[5]*.58+br+(d.solto?P.torso.rotation.x:0),x[6]*.6+(d.solto?P.torso.rotation.y:0),x[7]));P.torso.quaternion.slerp(q1,w);
