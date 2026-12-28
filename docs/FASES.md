@@ -18,7 +18,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 | Frente | Fase aberta agora | Próximo passo |
 |---|---|---|
-| Telas | 2 a 5, 7 e 8 feitas; 6 em parte; 28/12: título sem emblema e gestor de saves. Tudo na `main` | Felipe ver o gestor de saves; controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
+| Telas | 2 a 5, 7 e 8 feitas; 6 em parte; 28/12: título sem emblema e gestor de saves, aprovado por Felipe. Tudo na `main` | controle de verdade; medir na tomada e aliviar moradores, serra, troncos e sombra |
 | Ilha | 2 a 4 feitas; 5 em parte; tudo na `main` desde 23/12 | gente nas terras novas; medir andando (nomes, bichos, barco, mapa e estrada Aurelia–Hrafnvik em 25/12) |
 | Chefes | 3, Gundar no jogo, na `main` desde 23/12 | Felipe jogar contra Gundar e dizer se aprova; câmera que salta quando ele passa por cima do jogador; sons e trilha; os outros doze, um por vez, cada um com prévia |
 | Corpos, cabelo, rosto e escudos | 26/12: onze cortes de barba, cabelo em fios, corpos atléticos, poses de guarda e de repouso, idade e cicatriz no rosto e na criação, escudos em tamanho real na mão, funda nova, salto com queda e dano por altura, carga e atributos; 28/12: arma na mão direita, tocha na esquerda com a chama na ponta, braços próprios em primeira pessoa, andar, correr, parar e golpear refeitos | medir o FPS do cabelo e da pele na tomada |
