@@ -45,7 +45,7 @@
       T=vec3(h0-.5,(h1-.5)*.45,h2-.5)*.50+vec3(h3-.5,0.,.5-h3)*.24;T*=pe*mix(1.,.5,smoothstep(60.,380.,D));/* de longe o bloco não pode virar xadrez */
       K=mix(vec3(.100,.104,.110),vec3(.184,.182,.175),clamp(h0*.38+a2*.50+(h3-.5)*.18+(a3-.5)*.25,0.,1.));
       K*=.80+.42*a1;K*=mix(1.,.74,smoothstep(.80,.97,fy)*(1.-smoothstep(.97,1.,fy)));/* sombra debaixo da quina */
-      K*=1.-.66*max(fe,fi*.62)*pe;
+      K*=1.-.62*max(fe*(.22+.78*smoothstep(.25,.80,pfN(p*vec3(.045,.10,.045)+17.))),fi*.55)*pe;/* fenda que abre e fecha, não coluna */
       /* água que marcou a pedra: poucas, finas, a partir da quina */
       float ve=pfN(vec3(p.x*.42,p.y*.016+lv*3.,p.z*.42));K*=1.-.34*smoothstep(.70,.82,ve)*smoothstep(.05,.45,fy)*pe;
       /* neve: no degrau, grossa aqui, ausente ali; e onde a face já olha para cima */
