@@ -155,7 +155,7 @@
   #hx .mt.nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .mt.nada i{opacity:.5;filter:brightness(2.6) grayscale(1)}#hx .mt.on{box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.17)) #d6a05a,0 0 calc(var(--u)*1.6) rgba(214,140,60,.35)}
   #hx .alm{top:auto;bottom:calc(var(--u)*11.5);right:3vw}
   body.v8con #hx :is(.mt,.sl,.vit .oc){background:#000}
-  /* ---- os três desenhos das barras, à escolha de Felipe: A = casa comprida do cinto; B = ferro com octógono e ponta; C = fio ---- */
+  /* ---- desenho das barras escolhido por Felipe em 28/12: casa comprida, no mesmo quadro do cinto ---- */
   #hx .vit .oc svg{fill:#d6c9a8!important;filter:drop-shadow(0 1px 1px #000)}#hx .vit .ca i::after{display:none}
   #hx .vit .ca i::before{opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='24'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .11' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='420' height='24' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/auto 100%}
   #hx .vit .ca i{background:linear-gradient(var(--c1),var(--c2) 18%,var(--c1) 45%,var(--c3) 80%,var(--c4))}#hx .vit .ca i s{width:calc(var(--u)*.9);border-right:1px solid rgba(255,232,200,.75);opacity:.5}
@@ -164,15 +164,6 @@
   #hx .vit.dA .b:is(.hp,.st,.arm){left:0;height:var(--h)}#hx .vit.dA .b.hp{top:0}#hx .vit.dA .b.st{top:calc(var(--h) + var(--v))}#hx .vit.dA .b.arm{top:calc((var(--h) + var(--v))*2)}
   #hx .vit.dA .b::before{background:var(--qf);box-shadow:var(--qs);clip-path:none}#hx .vit.dA .b:is(.hp,.st,.arm) .ca{inset:calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--h) + var(--u)*.4);clip-path:none;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
   #hx .vit.dA .b.to{left:var(--h);height:calc(var(--u)*.9)}#hx .vit.dA .b.to .ca{clip-path:none;inset:2px}
-  #hx .vit.dB{--h:calc(var(--u)*3.3);--v:calc(var(--u)*.35);--br:linear-gradient(165deg,#c9b083,#6f5a36 40%,#3a2d1b 65%,#94794a);--fe:linear-gradient(#4d453c,#2a241f 40%,#15110f);--o:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%)}
-  #hx .vit.dB .oc{background:none;box-shadow:none;z-index:2}#hx .vit.dB .oc::before,#hx .vit.dB .oc::after{content:'';position:absolute;inset:0;background:var(--br);clip-path:var(--o)}#hx .vit.dB .oc::after{inset:max(1px,calc(var(--u)*.13));background:radial-gradient(circle at 45% 35%,#38302a,#100d0b 80%)}#hx .vit.dB .oc svg{z-index:1;inset:21%;width:58%;height:58%}
-  #hx .vit.dB .b:is(.hp,.st,.arm){--p:polygon(0 19%,calc(100% - var(--u)*1.25) 19%,calc(100% - var(--u)*1.6) 0,100% 50%,calc(100% - var(--u)*1.6) 100%,calc(100% - var(--u)*1.25) 81%,0 81%);left:calc(var(--h) - var(--u)*.2);height:calc(var(--u)*2.7)}
-  #hx .vit.dB .b.hp{top:calc(var(--h)*.5 - var(--u)*1.35)}#hx .vit.dB .b.st{top:calc(var(--h)*1.5 + var(--v) - var(--u)*1.35)}#hx .vit.dB .b.arm{top:calc(var(--h)*2.5 + var(--v)*2 - var(--u)*1.35)}
-  #hx .vit.dB .b:is(.hp,.st,.arm)::before{background:var(--br);clip-path:var(--p)}#hx .vit.dB .b:is(.hp,.st,.arm)::after{content:'';position:absolute;inset:max(1px,calc(var(--u)*.12));background:var(--fe);clip-path:var(--p)}
-  #hx .vit.dB .b:is(.hp,.st,.arm) .ca{z-index:1;--q:calc(var(--u)*.45);inset:calc(var(--u)*.8) calc(var(--u)*1.55) calc(var(--u)*.8) calc(var(--u)*.55);background:#060504;clip-path:polygon(var(--q) 0,calc(100% - var(--q)) 0,100% 50%,calc(100% - var(--q)) 100%,var(--q) 100%,0 50%)}
-  #hx .vit.dC{--h:calc(var(--u)*2.3);--v:calc(var(--u)*.25)}#hx .vit.dC .oc{background:none;box-shadow:none}#hx .vit.dC .oc svg{inset:12%;width:76%;height:76%}
-  #hx .vit.dC .b:is(.hp,.st,.arm){height:calc(var(--u)*.72);filter:drop-shadow(0 0 calc(var(--u)*.5) rgba(0,0,0,.75))}#hx .vit.dC .b.hp{top:calc(var(--h)*.5 - var(--u)*.36)}#hx .vit.dC .b.st{top:calc(var(--h)*1.5 + var(--v) - var(--u)*.36)}#hx .vit.dC .b.arm{top:calc(var(--h)*2.5 + var(--v)*2 - var(--u)*.36)}
-  #hx .vit.dC .b:is(.hp,.st,.arm)::before{background:rgba(8,7,6,.7);clip-path:none}#hx .vit.dC .b:is(.hp,.st,.arm) .ca{inset:1px;clip-path:none;background:rgba(0,0,0,.5)}#hx .vit.dC .b:is(.hp,.st,.arm)::after{content:'';position:absolute;right:calc(var(--u)*-.4);top:50%;width:calc(var(--u)*.8);height:calc(var(--u)*.8);transform:translateY(-50%) rotate(45deg);background:#14110e;box-shadow:inset 0 0 0 1px #b5a786}
   `;document.head.appendChild(css);
 
   /* pictogramas desenhados a traço: nada de emoji */

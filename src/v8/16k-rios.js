@@ -19,6 +19,7 @@
     /* onde a estrada cruza: vau quando ela passa rente, ponte natural de pedra quando passa alta */
     const X=[];for(let i=0;i<=n;i++){const d=dE(...P[i]);if(d>9)continue;const u=X[X.length-1];if(u&&i-u.f<12){u.f=i;if(d<u.d){u.d=d;u.i=i;}}else X.push({a:i,f:i,i,d});}for(const u of X){u.alto=b[u.i]-A[u.i];u.ponte=u.alto>5;}
     return{nome,E,n,A,W,F,gruta,P,X};});
+  V8.rios=RI;
   const o_=[1e9,0,0],q_={R:null,i:0};
   const rio=(x,z)=>{o_[0]=1e9;for(const R of RI){const b=R.E.box;if(x<b[0]+700-ALC||z<b[1]+700-ALC||x>b[2]-700+ALC||z>b[3]-700+ALC)continue;const e=R.E.perto(x,z);if(e[0]>=o_[0])continue;const u=clamp(e[1],0,R.n-.001),i=u|0,f=u-i;o_[0]=e[0];o_[1]=mix(R.A[i],R.A[i+1],f);o_[2]=mix(R.W[i],R.W[i+1],f);q_.R=R;q_.i=u;}return o_;};
   groundH=(x,z)=>{const h=g0(x,z),o=rio(x,z),d=o[0];if(d>ALC)return h;const R=q_.R,i=q_.i,w=o[2],y=o[1],fu=mix(R.F[i|0],R.F[Math.min(R.n,(i|0)+1)],i%1);
