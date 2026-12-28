@@ -31,4 +31,6 @@ if 'mov' in grupos:
     for a, t in (('espada', 'false'), ('bordao', 'true')):
         folha('mov-' + a, A.replace('TT', t).replace('AA', a) + "keys.KeyW=true;await w2(900);await T('anda',8,110);keys.ShiftLeft=true;await w2(800);await T('corre',8,75);solta();await T('para',8,70);window.__an=null;")
         folha('gol-' + a, A.replace('TT', t).replace('AA', a) + "await w2(500);for(let g=0;g<3;g++){player.st=player.maxSt;player.combo=g;tryAttack(g===2,0);await T('golpe'+g,8,75);await w2(700);}window.__an=null;")
+if 'usar' in grupos:
+    folha('usar', "V8.fpOn=false;await w2(500);window.__an=.9;tocha(false);await arma('espada');for(const [n,d] of[['beber',1.3],['comer',1.7],['curar',1.15]]){V8.gesto(n,{dur:d});for(let i=0;i<8;i++){await w2(i?(d+.5)*1000/8:60);await tira(n+' '+i,8,3);}await w2(900);}window.__an=null;")
 json.dump({'antes': 2500, 'passos': P}, open(saida, 'w'), ensure_ascii=False)
