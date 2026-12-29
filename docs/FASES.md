@@ -23,7 +23,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | 2 | Medir cidades, campo e litoral na tomada; achar o que mais pesa | Por fazer |
 | 3 | Chegar a 30 FPS no M1 | Por fazer |
 | 4 | Revisão gráfica: folhagem serrilhada ao longe, modelos pobres, emendas | Por fazer |
-| Prova | Rosto vivo na tela, reagindo aos estados | Pronta e desligada; espera Felipe |
+| Experiência | Rosto vivo na tela, reagindo aos estados | Guardada e fora do jogo, por ordem de Felipe; as barras e os estados de antes ficam |
 
 ## Resumo
 
