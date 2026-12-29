@@ -133,6 +133,7 @@
      recompilava todos os shaders (52 → 134 programas, engasgos de 100+ ms). */
   const POOL=6,pool=[],sources=[];
   function regLight(l){if(l.userData.src)return;l.userData.src=true;l.visible=false;sources.push(l);}
+  /* uma luz fora das vagas muda a conta de luzes, e todos os materiais são remontados: parada de 3 a 14 s (28/12) */V8.regLuz=regLight;V8.regLuzes=()=>scene.traverse(o=>{if(o.isPointLight&&!o.userData.pool)regLight(o);});
   for(let i=0;i<POOL;i++){const l=new THREE.PointLight(0xff8a3a,0,20,1.8);l.userData.pool=true;
     scene.add(l);pool.push({l,src:null,k:0,sombra:i===0});}V8.luzSombra=pool[0];
   const _wp=new THREE.Vector3();let selT=0;

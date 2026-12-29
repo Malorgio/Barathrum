@@ -21690,14 +21690,14 @@ function WebGLPrograms( renderer, cubemaps, cubeuvmaps, extensions, capabilities
 			morphTextureStride: morphTextureStride,
 
 			numDirLights: lights.directional.length,
-			numPointLights: lights.point.length,
+			numPointLights: ( material.v8SemPonto = material.v8SemPonto ?? renderer.v8SemPonto ) ? 0 : lights.point.length,
 			numSpotLights: lights.spot.length,
 			numSpotLightMaps: lights.spotLightMap.length,
 			numRectAreaLights: lights.rectArea.length,
 			numHemiLights: lights.hemi.length,
 
 			numDirLightShadows: lights.directionalShadowMap.length,
-			numPointLightShadows: lights.pointShadowMap.length,
+			numPointLightShadows: material.v8SemPonto ? 0 : lights.pointShadowMap.length,
 			numSpotLightShadows: lights.spotShadowMap.length,
 			numSpotLightShadowsWithMaps: lights.numSpotLightShadowsWithMaps,
 
@@ -30265,7 +30265,7 @@ class WebGLRenderer {
 						const materialProperties = properties.get( material );
 						const program = materialProperties.currentProgram;
 
-						if ( program.isReady() ) {
+						if ( ! program || program.isReady() ) {
 
 							// remove any programs that report they're ready to use from the list
 							materials.delete( material );
@@ -64569,6 +64569,42 @@ V8.REGUA=1.15;
         try{renderer.compile(um,camera,scene);espera.set(id,{t:t0,p:renderer.properties.get(e.m).currentProgram});}catch(x){console.warn('montagem',x);espera.set(id,{t:-1e9});}
         if(performance.now()-t0>4)break;}}
     return desenha.call(this,s,c);};
+
+  /* ---- duas versões de cada material: com e sem luz de chama ----
+     A placa pagava 13 ms por quadro em Salmoura, de dia, só por o cálculo das seis tochas estar escrito no material, mesmo com todas apagadas.
+     Sem chama acesa por perto vale a versão sem elas, e a imagem é a mesma. A outra versão é montada à parte, e só se troca quando está pronta. */
+  const cv=V8.semChama={liga:true,com:false,trocas:0,montados:0,vivos:new Map(),lista:[]},pend=[],pv=new T3.Vector3(),SEG=20000;let tLista=0,tCom=0,tVez=0;
+  const usa=m=>m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshToonMaterial;
+  const acesa=l=>{if(l.intensity*Math.max(l.color.r,l.color.g,l.color.b)<.02)return false;for(let p=l;p;p=p.parent){if(!p.visible)return false;if(p===scene)return true;}return false;};
+  const precisa=()=>{const t=performance.now();if(t>tLista){tLista=t+1000;const L=cv.lista;L.length=0;scene.traverseVisible(o=>{if(o.isPointLight)L.push(o);});}
+    /* de noite o clarão se vê de longe; de dia some a poucos metros do alcance */
+    const longe=dayCycle.daylight>.45&&player.zone==='vila'?14:80;for(const l of cv.lista)if(acesa(l)&&pv.setFromMatrixPosition(l.matrixWorld).distanceTo(camera.position)<(l.distance||60)+longe+(cv.com?6:0))return true;return false;};
+  const monta=(m,i,k,o,com)=>{const era=m.v8SemPonto;m.v8SemPonto=!com;try{renderer.compile({traverseVisible(){},traverse(f){f(Array.isArray(o.material)?{__proto__:o,material:m}:o);}},camera,scene);const p=renderer.properties.get(m).currentProgram;cv.montados++;pend.push({i,k,com,p,t:performance.now()});i[com?'a':'b'].set(k,0);}catch(x){console.warn('chama',x);i[com?'a':'b'].set(k,1);}m.v8SemPonto=era;m.needsUpdate=true;};
+  const pinta=renderer.renderBufferDirect;renderer.renderBufferDirect=function(c,s,g,m,o,gr){
+    if(s===scene&&c===camera&&usa(m)){let i=cv.vivos.get(m);const k=chave(o);if(!i)cv.vivos.set(m,i={ks:new Map(),a:new Map(),b:new Map(),t:0,u:m.v8SemPonto?2:1});i.t=agora;if(!i.ks.has(k)){i.ks.set(k,o);i[m.v8SemPonto?'b':'a'].set(k,1);}}
+    return pinta.call(this,c,s,g,m,o,gr);};
+  let agora=0;const faz=renderer.render;renderer.render=function(s,c){
+    if(s===scene&&c===camera&&!renderer.getRenderTarget()){agora=performance.now();
+      if(!cv.liga)cv.com=true;else{const q=precisa();if(q){tCom=agora;cv.com=true;}else if(agora-tCom>4000)cv.com=false;}
+      renderer.v8SemPonto=!cv.com;
+      for(let n=0;n<3&&pend.length;n++){const e=pend[0];if(agora-e.t<60)break;if(agora-e.t<PRAZO&&!(e.p&&e.p.isReady())){pend.push(pend.shift());continue;}e.i[e.com?'a':'b'].set(e.k,1);pend.shift();}
+      const t0=performance.now(),L=cv.com?'a':'b';tVez++;let folga=null,estreias=0;
+      for(const[m,i]of cv.vivos){if(agora-i.t>SEG){cv.vivos.delete(m);continue;}
+        const certo=!m.v8SemPonto===cv.com;let falta=null,ok=true;for(const[k,o]of i.ks){const e=i[certo?(cv.com?'b':'a'):L].get(k);if(e!==1)ok=false;if(e===undefined&&falta===null)falta=[k,o];}
+        if(certo){if(falta&&!folga)folga=[m,i,falta];continue;}
+        if(ok){/* a estreia de cada um custa à placa: dezenas no mesmo quadro davam parada de segundos */const u=cv.com?1:2;if(!(i.u&u)){if(estreias>=(solta()?2:12))continue;estreias++;i.u|=u;}m.v8SemPonto=!cv.com;m.needsUpdate=true;cv.trocas++;}
+        else if(falta&&pend.length<24&&performance.now()-t0<4)monta(m,i,falta[0],falta[1],cv.com);}
+      /* com tudo em dia, a outra versão vai sendo montada devagar, para a tocha acender na hora */
+      if(folga&&tVez%8===0&&!pend.length&&!lote.size&&!espera.size)monta(folga[0],folga[1],folga[2][0],folga[2][1],!cv.com);}
+    return faz.call(this,s,c);};
+
+  /* a placa só termina cada material quando ele é desenhado pela primeira vez: ao girar a câmera depois de uma viagem, dezenas estreavam juntos e o jogo parava de 3 a 14 s.
+     Ainda debaixo da tela de viagem, desenha-se em volta, uma direção por quadro, e espera-se a placa responder (a fila normal dela leva 0,34 s) */
+  const gl=renderer.getContext(),qa=camera.quaternion.clone(),qy=camera.quaternion.clone(),EY=new T3.Vector3(0,1,0);let mk=null,mt=0,boas=0,desde=0,ult=0,volta=0;
+  V8.placaPronta=max=>{const a=performance.now();if(a-ult>1500&&!mk){desde=a;boas=0;volta=0;}ult=a;const sai=()=>{if(mk)gl.deleteSync(mk);mk=null;ult=0;q.esperou=a-desde|0;q.voltas=volta;return true;};if(a-desde>max||gl.isContextLost())return sai();
+    if(mk){if(gl.getSyncParameter(mk,gl.SYNC_STATUS)!==gl.SIGNALED)return false;gl.deleteSync(mk);mk=null;if(volta>=6){boas=a-mt<600?boas+1:0;if(boas>=2)return sai();}}
+    if(volta<6){volta++;qa.copy(camera.quaternion);camera.quaternion.premultiply(qy.setFromAxisAngle(EY,volta*Math.PI/3));camera.updateMatrixWorld(true);try{V8.renderCru.call(renderer,scene,camera);}finally{camera.quaternion.copy(qa);camera.updateMatrixWorld(true);}}
+    mk=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();mt=a;return false;};
 }
 </script>
 <script type="text/plain" data-p="05-paleta">/* ---------- PALETA DO MUNDO DE FORA (fase 3 do ambiente) ----------
@@ -64731,6 +64767,7 @@ V8.REGUA=1.15;
      recompilava todos os shaders (52 → 134 programas, engasgos de 100+ ms). */
   const POOL=6,pool=[],sources=[];
   function regLight(l){if(l.userData.src)return;l.userData.src=true;l.visible=false;sources.push(l);}
+  /* uma luz fora das vagas muda a conta de luzes, e todos os materiais são remontados: parada de 3 a 14 s (28/12) */V8.regLuz=regLight;V8.regLuzes=()=>scene.traverse(o=>{if(o.isPointLight&&!o.userData.pool)regLight(o);});
   for(let i=0;i<POOL;i++){const l=new T3.PointLight(0xff8a3a,0,20,1.8);l.userData.pool=true;
     scene.add(l);pool.push({l,src:null,k:0,sombra:i===0});}V8.luzSombra=pool[0];
   const _wp=new T3.Vector3();let selT=0;
@@ -88491,8 +88528,8 @@ void main(){vec2 u=vec2(gl_FragCoord.x/R.x,1.-gl_FragCoord.y/R.y),p=vec2(u.x*R.x
     const[n,s,f]=destino(zone,x,z),D=V8_TELAS.dicas;let d;do d=Math.random()*D.length|0;while(d===ult);ult=d;pq('.foto').style.backgroundImage=f?'url('+f+')':'none';pq('h1').textContent=n;pq('h2').textContent=s;pq('p').textContent=D[d];if(V8.lePassagem)V8.lePassagem(zone==='vila'&&!(V8.porta&&V8.porta.curta)/* porta de casa não para para leitura */?n:'');pk=.12;chama(0);PS.classList.add('on');
     let pos=0,maior=1,ant=t0,meio=0,limpos=0,perto=0,assenta=0;V8.tapado=0;const passo=()=>{const a=performance.now(),dt=Math.min(.05,(a-ant)/1000);ant=a;if(transitioning)pos=0;else if(!pos)pos=a;
       let alvo=.35;if(pos){if(!meio&&!era){meio=1;V8.pausa=true;V8.montaChao=1;}for(const o of ob)o.monta();const nob=ob.filter(o=>!o.pronta()).length;/* o horizonte também se monta aqui dentro, e não na cara de quem chega */let lg=0;if(zone==='vila'&&Math.hypot(x,z)>700&&V8.andaLonge&&!(V8.porta&&V8.porta.curta)/* pela porta o horizonte é o mesmo */&&a-t0<15000){V8.andaLonge(x,z,24);lg=V8.faltaLonge();}const cu=V8.porta&&V8.porta.curta&&!nob,r=cu?0:falta()+nob*6+lg;/* pela porta o chão já é o de antes */maior=Math.max(maior,r);const u=(a-pos)/900;alvo=Math.min(u,1-r/maior*.8);if(a-t0>1900&&(r===0&&u>1||a-t0>(nob?120000:lg?16000:9000))&&!(V8.lendo&&V8.lendo())){/* com o mundo parado, a câmera e a escolha do que aparece ficavam no lugar de onde se saiu, e o lugar novo surgia inteiro no primeiro quadro solto. Doze quadros soltos aqui dentro, já com a câmera atrás de quem chega */
-      if(meio&&assenta<12){if(!assenta){const y=camYaw;V8.pausa=false;camera.position.set(player.pos.x-Math.sin(y)*5,player.pos.y+3,player.pos.z-Math.cos(y)*5);}V8.tapado=0;if(++assenta===12)V8.pausa=true;chama(dt);requestAnimationFrame(passo);return;}
-      /* o que está à volta sobe e compila aqui dentro */if(!perto&&V8.aquecePerto&&!(V8.porta&&V8.porta.curta)){perto=1;V8.aquecePerto(x,z).catch(e=>console.warn('perto',e)).then(()=>{perto=2;});}if(perto===1&&V8.montaChao){pk+=(1-pk)*Math.min(1,dt*2);chama(dt);requestAnimationFrame(passo);return;}/* antes de abrir, seis quadros inteiros já com tudo no lugar */V8.tapado=0;if(limpos++<6){chama(dt);requestAnimationFrame(passo);return;}pk=1;chama(dt);on=false;if(forja)setTimeout(()=>{if(!on)forja.postMessage({apaga:1});},900);V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
+      if(meio&&assenta<12){if(!assenta){V8.regLuzes&&V8.regLuzes();const y=camYaw;V8.pausa=false;camera.position.set(player.pos.x-Math.sin(y)*5,player.pos.y+3,player.pos.z-Math.cos(y)*5);}V8.tapado=0;if(++assenta===12)V8.pausa=true;chama(dt);requestAnimationFrame(passo);return;}
+      /* o que está à volta sobe e compila aqui dentro */if(!perto&&V8.aquecePerto&&!(V8.porta&&V8.porta.curta)){perto=1;V8.aquecePerto(x,z).catch(e=>console.warn('perto',e)).then(()=>{perto=2;});}if(perto===1&&V8.montaChao){pk+=(1-pk)*Math.min(1,dt*2);chama(dt);requestAnimationFrame(passo);return;}/* antes de abrir, seis quadros inteiros já com tudo no lugar */V8.tapado=0;if(limpos++<6||V8.placaPronta&&!V8.placaPronta(V8.porta&&V8.porta.curta?2500:20000)){chama(dt);requestAnimationFrame(passo);return;}pk=1;chama(dt);on=false;if(forja)setTimeout(()=>{if(!on)forja.postMessage({apaga:1});},900);V8.montaChao=0;if(meio)V8.pausa=false;PS.classList.remove('on');return;}}
       pk+=(Math.max(.12,Math.min(1,.12+.88*alvo))-pk)*Math.min(1,dt*4);chama(dt);if(meio&&!limpos&&a-pos>600)V8.tapado=1;requestAnimationFrame(passo);};requestAnimationFrame(passo);
     _tp(zone,x,z,yaw,true);V8.fila&&V8.fila.esquece();};
 }
@@ -98208,7 +98245,7 @@ progressao:{
     for(let i=0;i<6;i++){const a=i*1.047+R()*.5,c=new T3.CylinderGeometry(.045,.075,.72,7);mad.push([c,M(Math.cos(a)*.27,.17,Math.sin(a)*.27,0,-a,1.12),.10+R()*.08]);}
     for(const[L,m]of[[ped,V8.rockM],[mad,V8.toraM||V8.rockM]]){const o=V8.junta(L,m,'fogo');scene.remove(o);g.add(o);}
     const br=new T3.Mesh(new T3.CircleGeometry(.42,18),azM);br.rotation.x=-Math.PI/2;br.position.y=.07;g.add(br);const f=new T3.Mesh(fg,FM);f.renderOrder=6;g.add(f);
-    const li=new T3.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
+    const li=new T3.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;V8.regLuz&&V8.regLuz(li);g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
   let forte=0,tv=0;const poeAzul=q=>{const g=faz(q);grupos.push({q,g,certo:false});BONFIRES.push({x:q.x,z:q.z,name:NOMEF,azul:true});addInteract('vila',q.x,q.z,3.4,'Sentar junto do fogo azul',()=>restAt(q.x,q.z,NOMEF));obstacles.push({x:q.x,z:q.z,r:.75});};
   AZ.forEach(poeAzul);
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);forte=Math.max(0,forte-dt*.5);FM.uniforms.g.value=1+forte*2;if((tv-=dt)>0)return;tv=.4;for(const f of grupos){const d=player.zone==='vila'?H(player.pos.x-f.q.x,player.pos.z-f.q.z):1e9;f.g.visible=d<420;if(d<90&&!f.certo){f.g.position.y=floorYAt('vila',f.q.x,f.q.z);f.certo=true;}for(const c of f.g.children)if(c.isMesh&&c.material!==FM)c.visible=d<140;f.g.userData.li.intensity=15*(1+forte*1.5);}};}

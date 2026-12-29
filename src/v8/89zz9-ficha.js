@@ -106,7 +106,7 @@ progressao:{
     for(let i=0;i<6;i++){const a=i*1.047+R()*.5,c=new THREE.CylinderGeometry(.045,.075,.72,7);mad.push([c,M(Math.cos(a)*.27,.17,Math.sin(a)*.27,0,-a,1.12),.10+R()*.08]);}
     for(const[L,m]of[[ped,V8.rockM],[mad,V8.toraM||V8.rockM]]){const o=V8.junta(L,m,'fogo');scene.remove(o);g.add(o);}
     const br=new THREE.Mesh(new THREE.CircleGeometry(.42,18),azM);br.rotation.x=-Math.PI/2;br.position.y=.07;g.add(br);const f=new THREE.Mesh(fg,FM);f.renderOrder=6;g.add(f);
-    const li=new THREE.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
+    const li=new THREE.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;V8.regLuz&&V8.regLuz(li);g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
   let forte=0,tv=0;const poeAzul=q=>{const g=faz(q);grupos.push({q,g,certo:false});BONFIRES.push({x:q.x,z:q.z,name:NOMEF,azul:true});addInteract('vila',q.x,q.z,3.4,'Sentar junto do fogo azul',()=>restAt(q.x,q.z,NOMEF));obstacles.push({x:q.x,z:q.z,r:.75});};
   AZ.forEach(poeAzul);
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);forte=Math.max(0,forte-dt*.5);FM.uniforms.g.value=1+forte*2;if((tv-=dt)>0)return;tv=.4;for(const f of grupos){const d=player.zone==='vila'?H(player.pos.x-f.q.x,player.pos.z-f.q.z):1e9;f.g.visible=d<420;if(d<90&&!f.certo){f.g.position.y=floorYAt('vila',f.q.x,f.q.z);f.certo=true;}for(const c of f.g.children)if(c.isMesh&&c.material!==FM)c.visible=d<140;f.g.userData.li.intensity=15*(1+forte*1.5);}};}

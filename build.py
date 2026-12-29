@@ -5,6 +5,13 @@ import base64, filecmp, glob, json, os, re, shutil
 html = open('game-source.html', encoding='utf8').read()
 three = open('three.module.js', encoding='utf8').read()
 three = re.sub(r'\nexport \{[^}]*\};?\s*$', '\n', three)
+# material sem luz de chama (00c-quadro.js): o cálculo das seis tochas custava 13 ms por quadro mesmo com todas apagadas
+# material descartado durante o aquecimento derrubava a espera, que nunca terminava
+for de, para in (('if ( program.isReady() ) {', 'if ( ! program || program.isReady() ) {'),
+                 ('numPointLights: lights.point.length,', 'numPointLights: ( material.v8SemPonto = material.v8SemPonto ?? renderer.v8SemPonto ) ? 0 : lights.point.length,'),
+                 ('numPointLightShadows: lights.pointShadowMap.length,', 'numPointLightShadows: material.v8SemPonto ? 0 : lights.pointShadowMap.length,')):
+    assert three.count(de) == 1, de
+    three = three.replace(de, para)
 
 tex = {}
 for p in sorted(glob.glob('assets/textures/*.jpg')):

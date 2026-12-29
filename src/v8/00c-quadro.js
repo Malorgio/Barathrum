@@ -29,4 +29,40 @@
         try{renderer.compile(um,camera,scene);espera.set(id,{t:t0,p:renderer.properties.get(e.m).currentProgram});}catch(x){console.warn('montagem',x);espera.set(id,{t:-1e9});}
         if(performance.now()-t0>4)break;}}
     return desenha.call(this,s,c);};
+
+  /* ---- duas versões de cada material: com e sem luz de chama ----
+     A placa pagava 13 ms por quadro em Salmoura, de dia, só por o cálculo das seis tochas estar escrito no material, mesmo com todas apagadas.
+     Sem chama acesa por perto vale a versão sem elas, e a imagem é a mesma. A outra versão é montada à parte, e só se troca quando está pronta. */
+  const cv=V8.semChama={liga:true,com:false,trocas:0,montados:0,vivos:new Map(),lista:[]},pend=[],pv=new THREE.Vector3(),SEG=20000;let tLista=0,tCom=0,tVez=0;
+  const usa=m=>m.isMeshStandardMaterial||m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshToonMaterial;
+  const acesa=l=>{if(l.intensity*Math.max(l.color.r,l.color.g,l.color.b)<.02)return false;for(let p=l;p;p=p.parent){if(!p.visible)return false;if(p===scene)return true;}return false;};
+  const precisa=()=>{const t=performance.now();if(t>tLista){tLista=t+1000;const L=cv.lista;L.length=0;scene.traverseVisible(o=>{if(o.isPointLight)L.push(o);});}
+    /* de noite o clarão se vê de longe; de dia some a poucos metros do alcance */
+    const longe=dayCycle.daylight>.45&&player.zone==='vila'?14:80;for(const l of cv.lista)if(acesa(l)&&pv.setFromMatrixPosition(l.matrixWorld).distanceTo(camera.position)<(l.distance||60)+longe+(cv.com?6:0))return true;return false;};
+  const monta=(m,i,k,o,com)=>{const era=m.v8SemPonto;m.v8SemPonto=!com;try{renderer.compile({traverseVisible(){},traverse(f){f(Array.isArray(o.material)?{__proto__:o,material:m}:o);}},camera,scene);const p=renderer.properties.get(m).currentProgram;cv.montados++;pend.push({i,k,com,p,t:performance.now()});i[com?'a':'b'].set(k,0);}catch(x){console.warn('chama',x);i[com?'a':'b'].set(k,1);}m.v8SemPonto=era;m.needsUpdate=true;};
+  const pinta=renderer.renderBufferDirect;renderer.renderBufferDirect=function(c,s,g,m,o,gr){
+    if(s===scene&&c===camera&&usa(m)){let i=cv.vivos.get(m);const k=chave(o);if(!i)cv.vivos.set(m,i={ks:new Map(),a:new Map(),b:new Map(),t:0,u:m.v8SemPonto?2:1});i.t=agora;if(!i.ks.has(k)){i.ks.set(k,o);i[m.v8SemPonto?'b':'a'].set(k,1);}}
+    return pinta.call(this,c,s,g,m,o,gr);};
+  let agora=0;const faz=renderer.render;renderer.render=function(s,c){
+    if(s===scene&&c===camera&&!renderer.getRenderTarget()){agora=performance.now();
+      if(!cv.liga)cv.com=true;else{const q=precisa();if(q){tCom=agora;cv.com=true;}else if(agora-tCom>4000)cv.com=false;}
+      renderer.v8SemPonto=!cv.com;
+      for(let n=0;n<3&&pend.length;n++){const e=pend[0];if(agora-e.t<60)break;if(agora-e.t<PRAZO&&!(e.p&&e.p.isReady())){pend.push(pend.shift());continue;}e.i[e.com?'a':'b'].set(e.k,1);pend.shift();}
+      const t0=performance.now(),L=cv.com?'a':'b';tVez++;let folga=null,estreias=0;
+      for(const[m,i]of cv.vivos){if(agora-i.t>SEG){cv.vivos.delete(m);continue;}
+        const certo=!m.v8SemPonto===cv.com;let falta=null,ok=true;for(const[k,o]of i.ks){const e=i[certo?(cv.com?'b':'a'):L].get(k);if(e!==1)ok=false;if(e===undefined&&falta===null)falta=[k,o];}
+        if(certo){if(falta&&!folga)folga=[m,i,falta];continue;}
+        if(ok){/* a estreia de cada um custa à placa: dezenas no mesmo quadro davam parada de segundos */const u=cv.com?1:2;if(!(i.u&u)){if(estreias>=(solta()?2:12))continue;estreias++;i.u|=u;}m.v8SemPonto=!cv.com;m.needsUpdate=true;cv.trocas++;}
+        else if(falta&&pend.length<24&&performance.now()-t0<4)monta(m,i,falta[0],falta[1],cv.com);}
+      /* com tudo em dia, a outra versão vai sendo montada devagar, para a tocha acender na hora */
+      if(folga&&tVez%8===0&&!pend.length&&!lote.size&&!espera.size)monta(folga[0],folga[1],folga[2][0],folga[2][1],!cv.com);}
+    return faz.call(this,s,c);};
+
+  /* a placa só termina cada material quando ele é desenhado pela primeira vez: ao girar a câmera depois de uma viagem, dezenas estreavam juntos e o jogo parava de 3 a 14 s.
+     Ainda debaixo da tela de viagem, desenha-se em volta, uma direção por quadro, e espera-se a placa responder (a fila normal dela leva 0,34 s) */
+  const gl=renderer.getContext(),qa=camera.quaternion.clone(),qy=camera.quaternion.clone(),EY=new THREE.Vector3(0,1,0);let mk=null,mt=0,boas=0,desde=0,ult=0,volta=0;
+  V8.placaPronta=max=>{const a=performance.now();if(a-ult>1500&&!mk){desde=a;boas=0;volta=0;}ult=a;const sai=()=>{if(mk)gl.deleteSync(mk);mk=null;ult=0;q.esperou=a-desde|0;q.voltas=volta;return true;};if(a-desde>max||gl.isContextLost())return sai();
+    if(mk){if(gl.getSyncParameter(mk,gl.SYNC_STATUS)!==gl.SIGNALED)return false;gl.deleteSync(mk);mk=null;if(volta>=6){boas=a-mt<600?boas+1:0;if(boas>=2)return sai();}}
+    if(volta<6){volta++;qa.copy(camera.quaternion);camera.quaternion.premultiply(qy.setFromAxisAngle(EY,volta*Math.PI/3));camera.updateMatrixWorld(true);try{V8.renderCru.call(renderer,scene,camera);}finally{camera.quaternion.copy(qa);camera.updateMatrixWorld(true);}}
+    mk=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();mt=a;return false;};
 }

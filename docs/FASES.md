@@ -20,8 +20,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Limite de resolução do M1, que os saves desligavam | Feito em 28/12: de 11 a 15 para 23 a 26 FPS no campo |
-| 2 | Medir cidades, campo e litoral na tomada; achar o que mais pesa | Em parte: campo, Salmoura e Aldermere medidos em 28/12; faltam as outras cidades e o litoral |
-| 3 | Chegar a 30 FPS no M1 | Campo: feito, 35 a 40 FPS e sem paradas longas. Cidades: por fazer, 16 a 17,5 FPS |
+| 2 | Medir cidades, campo e litoral na tomada; achar o que mais pesa | Feito em 29/12: as doze cidades, menos Lumia, o campo e dois pontos do litoral, de dia; noite só em Salmoura |
+| 3 | Chegar a 30 FPS no M1 | Feito de dia, em 29/12: 29 a 43 FPS nas cidades, no campo e no litoral, sem as paradas longas de chegada. Falta medir noite, luta e Lumia |
 | 4 | Revisão gráfica: folhagem serrilhada ao longe, modelos pobres, emendas | Por fazer |
 | Experiência | Rosto vivo na tela, reagindo aos estados | Guardada e fora do jogo, por ordem de Felipe; as barras e os estados de antes ficam |
 
