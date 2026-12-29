@@ -33,9 +33,8 @@ casaFogo:{
   try{const it=addInteract('salasnevoeiro',1900+70-5.4,-420-10+.1,2.4,'Aquecer-se na lareira',()=>{if(player.wet>40)secar();else aquecer();});
     Object.defineProperty(it,'label',{get:()=>player.wet>40?'Secar roupa na lareira':'Aquecer-se na lareira',configurable:true});}catch(e){}
 
-  /* 11) quarto da estalagem: saída sempre destrancada e alcançável da cama */
-  try{addInteract('salasnevoeiro',1900+70-1.5,-420+12+1.75,3.1,'Sair do quarto',()=>{
-    teleport('salasnevoeiro',1900+70-6.2,-420-10+1.7,Math.PI/2);});}catch(e){}
+  /* 11) quarto da estalagem: a saída é o 'Descer ao salão' original, incondicional,
+        agora na porta (x=+1,52), sem duplicata no meio da parede */
 
   /* 2) dentro: arma e escudo guardados já; tecla, ataque e aparo não sacam */
   const A=V8.arma;
