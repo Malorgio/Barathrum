@@ -65,4 +65,18 @@
     if(mk){if(gl.getSyncParameter(mk,gl.SYNC_STATUS)!==gl.SIGNALED)return false;gl.deleteSync(mk);mk=null;if(volta>=6){boas=a-mt<600?boas+1:0;if(boas>=2)return sai();}}
     if(volta<6){volta++;qa.copy(camera.quaternion);camera.quaternion.premultiply(qy.setFromAxisAngle(EY,volta*Math.PI/3));camera.updateMatrixWorld(true);try{V8.renderCru.call(renderer,scene,camera);}finally{camera.quaternion.copy(qa);camera.updateMatrixWorld(true);}}
     mk=gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE,0);gl.flush();mt=a;return false;};
+
+  /* ---- folha recortada sem degrau ----
+     O recorte por transparência era tudo ou nada em cada ponto, e a copa ao longe virava serrilha que pisca. O quadro já tem quatro amostras por ponto:
+     agora a borda da folha ocupa uma, duas ou três delas. O alfa do quadro fica como estava, por isso a mistura própria */
+  {const a='if ( diffuseColor.a < alphaTest ) discard;',b='#ifdef OPAQUE';
+    if(!C.alphatest_fragment.includes(a)||!C.opaque_fragment.includes(b)){console.warn('quadro: o recorte da folha mudou');V8.bordaEm=m=>m;V8.recorteLonge=l=>'if(q.a<('+l+'))discard;';}
+    else{C.alphatest_fragment=C.alphatest_fragment.replace(a,'\n#ifdef V8_BORDA\n\tdiffuseColor.a = clamp( ( diffuseColor.a - alphaTest ) / max( fwidth( diffuseColor.a ), 0.0001 ) + 0.5, 0.0, 1.0 );\n\tif ( diffuseColor.a < 0.05 ) discard;\n#else\n\t'+a+'\n#endif\n');
+      C.opaque_fragment=C.opaque_fragment.replace(b,'#if defined( OPAQUE ) && ! defined( V8_BORDA )');
+      const vi=new WeakSet();V8.borda={liga:!/[?&]semborda/.test(location.search),n:0};
+      V8.bordaEm=m=>{if(!V8.borda.liga)return m;m.alphaToCoverage=true;m.defines={...(m.defines||{}),V8_BORDA:''};m.blending=THREE.CustomBlending;m.blendSrc=THREE.OneFactor;m.blendDst=THREE.ZeroFactor;m.blendSrcAlpha=THREE.ZeroFactor;m.blendDstAlpha=THREE.OneFactor;V8.borda.n++;return m;};
+      /* o retrato das árvores de longe: mesma borda, e o branco da casca não passa do tom da mata */
+      V8.recorteLonge=lim=>'\n#ifdef V8_BORDA\n{float qa=clamp((q.a-('+lim+'))/max(fwidth(q.a),.0001)+.5,0.,1.);if(qa<.05)discard;diffuseColor.a=qa;}\n#else\nif(q.a<('+lim+'))discard;\n#endif\n{float lq=dot(q.rgb,vec3(.3,.6,.1))/max(q.a,.3);q.rgb*=min(1.,mix(1.,.17,smoothstep(40.,220.,vD))/max(lq,.001));}\n';
+      renderer.v8Prepara=(m,s,o)=>{if(vi.has(m)||s!==scene)return;vi.add(m);if(!V8.borda.liga||!(m.alphaTest>0)||m.transparent||m.alphaToCoverage||m.blending!==THREE.NormalBlending||!usa(m)||o&&meu(o))return;
+        V8.bordaEm(m);};}}
 }

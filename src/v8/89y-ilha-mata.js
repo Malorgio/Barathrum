@@ -151,11 +151,11 @@
     renderer.setRenderTarget(o);renderer.setClearColor(cc,ca);renderer.autoClear=ac;};
   const CAP=26000,lg=new THREE.InstancedBufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute([-.5,0,0,.5,0,0,.5,1,0,-.5,1,0],3));lg.setAttribute('normal',new THREE.Float32BufferAttribute([0,1,0,0,1,0,0,1,0,0,1,0],3));lg.setIndex([0,1,2,0,2,3]);
   const ia=new THREE.InstancedBufferAttribute(new Float32Array(CAP*4),4),ib=new THREE.InstancedBufferAttribute(new Float32Array(CAP*2),2);ia.setUsage(THREE.DynamicDrawUsage);ib.setUsage(THREE.DynamicDrawUsage);lg.setAttribute('aP',ia);lg.setAttribute('aV',ib);lg.instanceCount=0;
-  const lm=new THREE.MeshLambertMaterial({fog:true,side:THREE.DoubleSide});lm.userData.v8a=true;
+  const lm=V8.bordaEm(new THREE.MeshLambertMaterial({fog:true,side:THREE.DoubleSide}));lm.userData.v8a=true;
   lm.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;sh.uniforms.rt={value:rt.texture};
     sh.vertexShader='attribute vec4 aP;attribute vec2 aV;varying vec2 vR;varying float vD,vT;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','vec2 dd=cameraPosition.xz-aP.xz;dd/=max(.001,length(dd));vec3 objectNormal=normalize(vec3(dd.x*.45+dd.y*position.x*1.2,.72,dd.y*.45-dd.x*position.x*1.2));')
       .replace('#include <begin_vertex>','vec3 transformed=aP.xyz+vec3(dd.y,0.,-dd.x)*position.x*aP.w*.5+vec3(0.,position.y*aP.w,0.);vR=vec2((position.x+.5+aV.x)/'+NV+'.,position.y);vT=aV.y;').replace('#include <project_vertex>','#include <project_vertex>\nvD=length(mvPosition.xyz);');
-    sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform sampler2D rt;varying vec2 vR;varying float vD,vT;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 q=texture2D(rt,vR);if(q.a<mix(.30,.13,smoothstep(150.,700.,vD)))discard;diffuseColor.rgb*=q.rgb/max(q.a,.3)*vT;')
+    sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform sampler2D rt;varying vec2 vR;varying float vD,vT;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 q=texture2D(rt,vR);'+V8.recorteLonge('mix(.30,.13,smoothstep(150.,700.,vD))')+'diffuseColor.rgb*=q.rgb/max(q.a,.3)*vT;')
       .replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')
       .replace('#include <opaque_fragment>','#include <opaque_fragment>\nfloat af=1.-exp(-max(vD-150.,0.)*uAk*.35);gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);')
       /* sobre a malha de perto, a mesma névoa do chão; dali em diante, a do relevo de longe. Sem isso a árvore ficava preta em cima de um chão enevoado */

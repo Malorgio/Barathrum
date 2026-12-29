@@ -7,7 +7,8 @@ three = open('three.module.js', encoding='utf8').read()
 three = re.sub(r'\nexport \{[^}]*\};?\s*$', '\n', three)
 # material sem luz de chama (00c-quadro.js): o cálculo das seis tochas custava 13 ms por quadro mesmo com todas apagadas
 # material descartado durante o aquecimento derrubava a espera, que nunca terminava
-for de, para in (('if ( program.isReady() ) {', 'if ( ! program || program.isReady() ) {'),
+for de, para in (('function getParameters( material, lights, shadows, scene, object ) {', 'function getParameters( material, lights, shadows, scene, object ) {\n\t\tif ( renderer.v8Prepara ) renderer.v8Prepara( material, scene, object );'),
+                 ('if ( program.isReady() ) {', 'if ( ! program || program.isReady() ) {'),
                  ('numPointLights: lights.point.length,', 'numPointLights: ( material.v8SemPonto = material.v8SemPonto ?? renderer.v8SemPonto ) ? 0 : lights.point.length,'),
                  ('numPointLightShadows: lights.pointShadowMap.length,', 'numPointLightShadows: material.v8SemPonto ? 0 : lights.pointShadowMap.length,')):
     assert three.count(de) == 1, de
