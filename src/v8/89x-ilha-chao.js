@@ -85,12 +85,15 @@
       cs=max(cs,cd*smoothstep(70.,120.,p.y+(n1-.5)*70.)*(1.-rk)*.85);
       float bo=smoothstep(.25,.6,M.g+(n2-.5)*.35)*(1.-rk);
       /* relva: a foto larga dá as manchas do morro, a miúda dá a folha de perto */
-      vec3 lg=ilP(0,w,1./19.,gx,gy,n1),c;ilN=ilB(0,w/19.,gx/19.,gy/19.)*.9*(1.-lj);
+      /* camada que vai ficar inteira debaixo de outra não é pintada: areia, cascalho, charco e paredão cobrem a relva (28/12, um terço do custo do chão) */
+      float ka=0.;/*CHARCO*/float sb=step(Q.g,.02)/* a poça do brejo muda o brilho mesmo por baixo */,kSe=smoothstep(.12,.55,se+(n2-.5)*.4)*step(.02,se)*sb,kAr=smoothstep(.12,.55,Q.b+(n2-.5)*.4)*step(.02,Q.b)*sb,cobA=max(ka,rk*sb*step(ka,.001)),cobB=max(cobA,kAr);
+      vec3 c=vec3(0.);ilN=vec2(0.);if(max(cobB,kSe)<.999){
+      vec3 lg=ilP(0,w,1./19.,gx,gy,n1);if(lj<1.)ilN=ilB(0,w/19.,gx/19.,gy/19.)*.9*(1.-lj);
       lg=mix(vec3(dot(lg,vec3(.333))),lg,.45);lg=mix(vec3(1.),lg,.16);/* a mancha clara da foto lia como camuflagem: fica só um resto dela */vec3 re=lg*vec3(.124,.134,.072);if(pt>0.){vec3 f=ilT(1,w/2.6,gx/2.6,gy/2.6);f=mix(vec3(dot(f,vec3(.333))),f,.35);re*=mix(vec3(1.),f*.55+.45,pt);ilN=mix(ilN,ilB(1,w/2.6,gx/2.6,gy/2.6),pt*.6);}
       re*=mix(vec3(.80,.86,.80),vec3(1.24,1.12,.98),smoothstep(.30,.70,n3));
       /* quem varia o gramado é o lugar: palha no lombo, musgo escuro na baixa, e terra nua em clareira de borda rasgada */
       {float se=smoothstep(.42,.70,n3*.55+n1*.45),mu=smoothstep(.56,.34,n3*.6+n2*.4);re=mix(re,dot(re,vec3(.4,.5,.1))*vec3(1.30,1.10,.66),se*.55);re*=mix(vec3(1.),vec3(.66,.76,.62),mu*.7);
-        float te=smoothstep(.585,.665,n2*.62+n1*.38+sl*.35)*(1.-rk);if(te>.01){vec3 e=ilT(3,w/3.7,gx/3.7,gy/3.7);/* a foto de 3,7 m era a fileira penteada das encostas: ao longe fica só a cor da terra, com a mancha do ruído */e=mix(e,vec3(.62+.60*n1),lj)*vec3(.112,.094,.062);re=mix(re,e,te*.80);ilN=mix(ilN,ilB(3,w/3.7,gx/3.7,gy/3.7),te*pt);}}
+        float te=smoothstep(.585,.665,n2*.62+n1*.38+sl*.35)*(1.-rk);if(te>.01){vec3 e=lj<1.?ilT(3,w/3.7,gx/3.7,gy/3.7):vec3(0.);/* a foto de 3,7 m era a fileira penteada das encostas: ao longe fica só a cor da terra, com a mancha do ruído */e=mix(e,vec3(.62+.60*n1),lj)*vec3(.112,.094,.062);re=mix(re,e,te*.80);if(pt>0.)ilN=mix(ilN,ilB(3,w/3.7,gx/3.7,gy/3.7),te*pt);}}
       /* a planície tem lugares, não um tapete: charneca de urze no lombo ventado, palha no alto seco, relva funda na dobra úmida. As manchas são largas, de borda rasgada, e nenhuma se repete */
       if(mvL>0.){vec2 a=mat2(.86,.51,-.51,.86)*w;float z1=ilV(a/210.)*.62+ilV(a.yx/83.+7.)*.38+(n1-.5)*.22,z2=ilV(a/137.+31.)*.6+ilV(a.yx/46.+3.)*.4+(n2-.5)*.20,lu=dot(re,vec3(.35,.5,.15));
         float ur=smoothstep(.56,.68,z1+(n2-.5)*.30)*(1.-smoothstep(.10,.2,sl)*.5),pa=smoothstep(.55,.70,z2)*(1.-ur),fu=smoothstep(.44,.30,z2)*(1.-ur);
@@ -100,13 +103,14 @@
       /* brejo: turfa escura e encharcada, com poça; cinza: pó escuro com veio claro; areia: ondulada pelo vento */
       if(Q.g>.02){float k=smoothstep(.15,.6,Q.g+(n2-.5)*.4);vec3 e=mix(ilP(3,w,1./5.,gx,gy,n1),vec3(.60+.64*n1),lj)*vec3(.062,.060,.036);float po=smoothstep(.56,.66,n1*.6+n2*.4)*smoothstep(.06,.02,sl);e=mix(e,vec3(.030,.034,.028),po*.7);c=mix(c,mix(re*vec3(.72,.80,.60),e,smoothstep(.36,.60,n3*.5+n2*.5)+po*.5),k);ilR=mix(ilR,.35,po*k);}
       if(Q.r>.02){float k=smoothstep(.12,.6,Q.r+(n2-.5)*.4);vec3 e=mix(ilP(7,w,1./7.,gx,gy,n1),vec3(.60+.64*n1),lj*.8);e=vec3(dot(e,vec3(.333)))*mix(vec3(.040,.038,.038),vec3(.105,.100,.096),smoothstep(.45,.72,n1*.5+n3*.5));c=mix(c,e,k);ilN=mix(ilN,ilB(7,w/7.,gx/7.,gy/7.)*.8,k);}
+      }
       /* deserto rochoso: planície de cascalho pardo, barro claro nas baixas, entulho ferroso ao pé das pedras e palha rala */
-      if(se>.02){float k=smoothstep(.12,.55,se+(n2-.5)*.4),z1=ilV(w/170.+4.)*.6+ilV(w.yx/61.+9.)*.4+(n1-.5)*.25,z2=ilV(w.yx/118.+21.)*.62+ilV(w/39.+2.)*.38+(n2-.5)*.22;
+      if(se>.02&&cobB<.999){float k=smoothstep(.12,.55,se+(n2-.5)*.4),z1=ilV(w/170.+4.)*.6+ilV(w.yx/61.+9.)*.4+(n1-.5)*.25,z2=ilV(w.yx/118.+21.)*.62+ilV(w/39.+2.)*.38+(n2-.5)*.22;
         float ca=smoothstep(.42,.66,ilV(w/19.+6.)*.6+ilV(w.yx/7.3)*.4+(n2-.5)*.3)*.85+.08;/* o cascalho vem em mancha; no meio é barro batido com grão miúdo */vec3 e=mix(vec3(1.),mix(ilP(7,w,1./3.3,gx,gy,n1),vec3(.80+.36*n1),lj*.85),ca);e=mix(vec3(dot(e,vec3(.333))),e,.25);if(pr>0.)e*=mix(1.,ilG(7,w,1.27,gx,gy)*.38+.62,pr);
         vec3 t=mix(vec3(.196,.162,.118),vec3(.262,.219,.158),smoothstep(.50,.68,z1));t=mix(t,vec3(.160,.128,.098),smoothstep(.55,.70,z2)*.75);t=mix(t,vec3(.232,.196,.118),smoothstep(.40,.28,z2)*.6);
         c=mix(c,e*t*(.80+.40*n3),k);ilN=mix(ilN,ilB(7,w/3.3,gx/3.3,gy/3.3)*.75*ca*(1.-lj)+ilB(7,w*1.27,gx*1.27,gy*1.27)*.45*pr,k);}
       /* areia: crista clara, baixa com cascalho escuro, mancha parda; a ondulação do vento é torcida, some em manchas e nunca fecha régua */
-      if(Q.b>.02){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4);vec2 v=vec2(w.x*.8+w.y*.6,w.y*.8-w.x*.6);float z1=ilV(v/vec2(190.,120.)+3.)*.6+ilV(v.yx/57.+8.)*.4+(n1-.5)*.2,rg=smoothstep(.57,.70,ilV(w/150.+13.)*.6+ilV(w.yx/43.+5.)*.4+(n2-.5)*.18)*(1.-smoothstep(.03,.09,sl));
+      if(Q.b>.02&&cobA<.999){float k=smoothstep(.12,.55,Q.b+(n2-.5)*.4);vec2 v=vec2(w.x*.8+w.y*.6,w.y*.8-w.x*.6);float z1=ilV(v/vec2(190.,120.)+3.)*.6+ilV(v.yx/57.+8.)*.4+(n1-.5)*.2,rg=smoothstep(.57,.70,ilV(w/150.+13.)*.6+ilV(w.yx/43.+5.)*.4+(n2-.5)*.18)*(1.-smoothstep(.03,.09,sl));
         vec3 e=mix(vec3(.312,.248,.158),vec3(.398,.326,.216),smoothstep(.36,.64,z1));e=mix(e,vec3(.285,.212,.140),smoothstep(.60,.74,n3*.5+n2*.5)*.55);e*=.86+.28*n1;
         float mi=(1.-smoothstep(12.,42.,d))*smoothstep(.26,.48,ilV(w/23.+1.)),me=(1.-smoothstep(50.,150.,d))*smoothstep(.38,.62,ilV(w/71.+6.)),/* as três ondas seguem a mesma linha torcida: com torção própria elas se cruzavam em xadrez */li=v.x+(ilV(v/31.+2.)*.6+ilV(v.yx/14.+9.)*.4-.5)*7.,f1=li*13.+ilV(v/vec2(1.7,4.))*2.6,f2=li*2.1+1.3,o1=sin(f1),o2=sin(f2),f3=li*5.2+ilV(v/vec2(5.,9.))*2.4,o3=sin(f3),/* a crista quebra no comprimento e some em clareiras */qb=.30+1.05*smoothstep(.22,.78,ilV(vec2(li*.55,v.y*.16)+4.)),mm=(1.-smoothstep(55.,165.,d))*smoothstep(.34,.66,ilV(w/47.+17.)*.6+ilV(w.yx/17.+3.)*.4)*qb;/* f3: a onda de um metro, que se lê a cem passos */
         e*=1.+o1*.07*mi+o2*.022*me+o3*.06*mm;if(pt>0.){/* grão: sem ele a duna na sombra ficava lisa como cera */e*=mix(1.,ilG(7,w,.57,gx,gy)*.24+.76,pt);if(pr>0.)e*=mix(1.,ilG(3,w,1.7,gx,gy)*.26+.74,pr);}vec2 rn=vec2(.8,.6)*(cos(f1)*.34*mi+cos(f2)*.07*me+cos(f3)*.30*mm);if(pr>0.)rn+=ilB(3,w*2.1,gx*2.1,gy*2.1)*.22*pr;
@@ -140,6 +144,12 @@
       return c;}`;
   /* ---- perto ---- */
   {const m=V8.chaoLonge,o=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{o(sh,r);Object.assign(sh.uniforms,U);let f=sh.fragmentShader;const a='float flatK=smoothstep(0.965';if(f.split(a).length!==2)throw new Error('chão de perto: gancho mudou');
+    /* onde a terra nova cobre tudo, o barro, o capim, a laje e a rocha da terra antiga não são lidos */
+    const cob=(x,y)=>{if(f.split(x).length!==2)throw new Error('chão de perto: gancho da cobertura: '+x.slice(0,40));f=f.replace(x,()=>y);};
+    cob('vec2 gx=dFdx(w),gy=dFdy(w);vec3 md=texture2D(mD,w*0.23).rgb,gd=vec3(0.1);if(s.g<0.92)',`vec2 gx=dFdx(w),gy=dFdy(w);bool cobre=s.r<.004&&s.g<.004&&vMix.z<.6&&texture(mk,w/${LT}.+.5).r>.56;vec3 md=vec3(.16),gd=vec3(0.1);if(!cobre)md=textureGrad(mD,w*0.23,gx*0.23,gy*0.23).rgb;if(!cobre&&s.g<0.92)`);
+    cob('if(s.b+(n2-0.5)*0.5>0.17&&s.g<0.92)','if(!cobre&&s.b+(n2-0.5)*0.5>0.17&&s.g<0.92)');
+    cob('hasR=vMix.x>0.06;','hasR=!cobre&&vMix.x>0.06;');
+    cob('vec3 nm=texture2D(mN,w*0.23).xyz;','vec3 nm=vec3(.5,.5,1.);if(!cobre)nm=textureGrad(mN,w*0.23,gx*0.23,gy*0.23).xyz;');
     f=f.replace('varying vec3 vMix;',GL+'varying vec3 vMix;').replace('float pud=max(','float pud=(1.-ilSeca)*max(').replace(a,`float ilSeca=0.;{vec4 M=texture(mk,w/${LT}.+.5),Qe=texture(mq,w/${LT}.+.5);ilSeca=max(smoothstep(.10,.35,Qe.b),max(smoothstep(.2,.5,Qe.r),(1.-smoothstep(.15,.45,M.a))*smoothstep(0.,.3,M.r)))*(1.-uWet);/* terra seca não guarda poça */float fora=smoothstep(1500.,2050.,length(w)),arK=fora*smoothstep(.2,.6,Qe.b);
         /* a estrada das terras novas é terra batida com cascalho, na cor do bioma, e não barro com folha */
         {float ke=max(smoothstep(0.,.55,M.r),fora)*pW*(1.-cW)*(1.-rW)*.94;if(ke>.01){vec3 e=ilP(7,w,1./3.4,dFdx(w),dFdy(w),n1);e=mix(vec3(dot(e,vec3(.333))),e,.35);e=mix(e,vec3(.9),.6*smoothstep(.15,.6,Qe.b));

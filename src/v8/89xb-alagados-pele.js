@@ -9,10 +9,10 @@ if(V8.alagado&&V8.chaoU){
     P.grava=function*(){const D=new Uint8Array(T*T*4);for(let j=0;j<T;j++){for(let i=0;i<T;i++){const x=x0+(i+.5)/T*LX,z=z0+(j+.5)/T*LZ,k=j*T+i,d=P.beira(x,z);if(d>26){D[k*4+2]=255;P.H[k]=9;continue;}
           const h=groundH(x,z)-P.L,t=A.trilha(x,z);P.H[k]=h;D[k*4]=ss(24,-2,d)*255;D[k*4+1]=t[1]===0?ss(2.9,.7,t[0])*255:t[1]===1?ss(1.8,.6,t[0])*90:0;D[k*4+2]=clamp((h+1.6)/2.55,0,1)*255;D[k*4+3]=clamp(fbm(x*.031+40,z*.031+P.L,3)*1.5-.25,0,1)*255;}if(j%6===5)yield;}
       tx.image.data.set(D,P.camada*T*T*4);if(tx.addLayerUpdate)tx.addLayerUpdate(P.camada);tx.needsUpdate=true;P.pele=true;};}
-  const{LUG}=A,cod=`{vec4 q=vec4(0.);float LV=0.,mt=0.;${LUG.map((P,i)=>`{vec2 u=(w-vec2(${P.box[0]}.,${P.box[1]}.))/vec2(${P.box[2]-P.box[0]}.,${P.box[3]-P.box[1]}.);if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){q=textureLod(ar,vec3(u,${23+i}.),0.);LV=${P.L.toFixed(2)};mt=${P.mata?'1.':'0.'};}}`).join('')}
+  const{LUG}=A,masc=`vec4 q=vec4(0.);float LV=0.,mt=0.;${LUG.map((P,i)=>`{vec2 u=(w-vec2(${P.box[0]}.,${P.box[1]}.))/vec2(${P.box[2]-P.box[0]}.,${P.box[3]-P.box[1]}.);if(u.x>0.&&u.y>0.&&u.x<1.&&u.y<1.){q=textureLod(ar,vec3(u,${23+i}.),0.);LV=${P.L.toFixed(2)};mt=${P.mata?'1.':'0.'};}}`).join('')}if(q.r>.004)ka=smoothstep(.02,.75,q.r+(n2-.5)*.30);`,cod=`{
       if(q.r>.004){/* w vem torcido para a foto; a máscara é macia o bastante para isso */
-        float k=smoothstep(.02,.75,q.r+(n2-.5)*.30),hm=q.b*2.55-1.6,h=mix(p.y-LV,hm,max(smoothstep(60.,130.,d),smoothstep(.18,.45,abs(p.y-LV-hm))))+(n2-.5)*.05,ba=smoothstep(.03,.10,sl);
-        vec3 fo=ilP(3,w,1./2.9,gx,gy,n1),fg=ilP(7,w,1./3.3,gx,gy,n2);fo=mix(fo,vec3(.8),lj);fg=mix(fg,vec3(.8),lj);
+        float k=ka,hm=q.b*2.55-1.6,h=mix(p.y-LV,hm,max(smoothstep(60.,130.,d),smoothstep(.18,.45,abs(p.y-LV-hm))))+(n2-.5)*.05,ba=smoothstep(.03,.10,sl);
+        vec3 fo=vec3(.8),fg=vec3(.8);if(lj<1.){fo=mix(ilP(3,w,1./2.9,gx,gy,n1),fo,lj);fg=mix(ilP(7,w,1./3.3,gx,gy,n2),fg,lj);}
         /* palha e capim velho deitado, com ferrugem em mancha */
         vec3 pa=fo*mix(mix(vec3(.128,.104,.064),vec3(.150,.094,.050),smoothstep(.42,.66,n3*.5+n2*.5)),vec3(.074,.066,.040),mt);
         /* esfagno: almofada verde-oliva no úmido, vinho no alto. É a planta que faz a turfa */
@@ -26,9 +26,9 @@ if(V8.alagado&&V8.chaoU){
         e=mix(e,vec3(.150,.072,.030)*(.6+.6*n1),(1.-mt)*smoothstep(.62,.80,n2*.55+q.a*.5)*smoothstep(-.14,-.02,h)*smoothstep(.09,.02,h)*.55);
         /* caminho: turfa batida, seca em cima, com palha pisada */
         float ca=smoothstep(.20,.75,q.g+(n2-.5)*.45)*smoothstep(-.05,.10,h);vec3 cm=mix(fg,fo,.45)*mix(vec3(.142,.118,.086),vec3(.084,.074,.054),mt);e=mix(e,cm,ca*.92);r_=mix(r_,.93,ca);
-        c=mix(c,e,k);ilR=mix(ilR,r_,k);ilN=mix(ilN,ilB(3,w/2.9,gx/2.9,gy/2.9)*(1.-lj)*mix(1.,.45,nu),k);bo*=1.-k;}}
+        c=mix(c,e,k);ilR=mix(ilR,r_,k);ilN=mix(ilN,lj<1.?ilB(3,w/2.9,gx/2.9,gy/2.9)*(1.-lj)*mix(1.,.45,nu):vec2(0.),k);bo*=1.-k;}}
       `;
-  const troca=f=>{const a='if(bo>0.){vec3 e=ilP(3,w,1./4.2';if(f.split(a).length!==2)throw new Error('alagados: gancho do chão');return f.replace(a,cod+a);};
+  const troca=f=>{const a='if(bo>0.){vec3 e=ilP(3,w,1./4.2';if(f.split(a).length!==2)throw new Error('alagados: gancho do chão');const c='/*CHARCO*/';if(f.split(c).length!==2)throw new Error('alagados: gancho da máscara');return f.replace(c,()=>masc).replace(a,()=>cod+a);};
   const liga=m=>{if(m.userData.alag)return;m.userData.alag=1;const o=m.onBeforeCompile,k=m.customProgramCacheKey.bind(m)();m.onBeforeCompile=(sh,r)=>{o.call(m,sh,r);sh.fragmentShader=troca(sh.fragmentShader);};m.customProgramCacheKey=()=>k+'-alagado';m.needsUpdate=true;};
   liga(V8.chaoLonge);{const L=V8.longeCosta,ad=L.add;L.add=function(o){const r=ad.call(this,o);if(o.material)liga(o.material);return r;};}
   /* perto, ordem de gravar; quem chega de repente grava depressa */
