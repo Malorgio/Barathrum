@@ -166,7 +166,7 @@
 
   const orig=V8.icone;V8.icone=function(k,e){if(FAB[k]&&!e){if(CACHE[k])return CACHE[k];if(!fila.includes(k))fila.push(k);return'';}return orig.apply(this,arguments);};
   V8.estudio={FAB,CACHE,fotografa,fecha,refaz(){for(const k in CACHE)delete CACHE[k];}};
-  setInterval(()=>{if(fila.length){ocioso=0;const k=fila.shift();try{fotografa(k);}catch(e){CACHE[k]=orig(k)||'data:,';console.warn('estudio',k,e);}}else if(R&&++ocioso>250)fecha();},40);
+  setInterval(()=>{if(fila.length){ocioso=0;const k=fila.shift();try{fotografa(k);}catch(e){CACHE[k]=orig(k)||'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';document.querySelectorAll('img[data-ic="'+k+'"]').forEach(e=>e.src=CACHE[k]);console.warn('estudio',k,e);}}else if(R&&++ocioso>250)fecha();},40);
   /* a munição da cruz usa c:arrows/c:bolts/c:stones: os nomes antigos m:* passam a ter o mesmo retrato */
   for(const a of['arrows','bolts','stones'])FAB['m:'+a]=FAB['c:'+a];
 }

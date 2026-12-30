@@ -18,14 +18,16 @@ casaFogo:{
   const fogo=()=>lareira()||noCamp()||(player.zone==='vila'&&V8.pertoFogo&&!!V8.pertoFogo());
 
   /* som de mãos esfregando: ruído filtrado, só chamado pelo Aquecer-se junto do fogo */
-  const maos=()=>{try{const ac=typeof audioCtx!=='undefined'&&audioCtx;if(!ac||!fogo())return;
+  let maosAte=0,maosNos=[];
+  const maos=()=>{try{const ac=typeof audioCtx!=='undefined'&&audioCtx;if(!ac||!fogo()||performance.now()<maosAte)return;maosAte=performance.now()+4200;
     const t0=ac.currentTime,len=ac.sampleRate*.45,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
     for(let k=0;k<7;k++){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=t0+k*.55;
       s.buffer=buf;f.type='bandpass';f.Q.value=1.1;f.frequency.setValueAtTime(k%2?900:1500,t);
       f.frequency.exponentialRampToValueAtTime(k%2?1600:850,t+.4);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.linearRampToValueAtTime(0,t+.45);
-      s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);}}catch(e){}};
+      s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);maosNos.push(s);}
+    const vigia=setInterval(()=>{if(fogo()&&performance.now()<maosAte)return;clearInterval(vigia);for(const n of maosNos){try{n.stop();}catch(e){}}maosNos=[];},200);}catch(e){}};
   const aquecer=()=>{if(!fogo())return;maos();V8.faz('aquecendo as mãos',4,()=>{player.cold=Math.max(0,player.cold-45);player.wet=Math.max(0,player.wet-30);flashPrompt('A mão volta a ser sua, dedo por dedo.');});};
   const secar=()=>{if(!fogo())return;V8.faz('secando a roupa',5,()=>{player.wet=0;player.cold=Math.max(0,player.cold-15);flashPrompt('O pano estala de seco.');});};
 
@@ -65,7 +67,7 @@ casaFogo:{
     for(const q of L)if(q.txt==='Aquecer-se'&&!q._maos){q._maos=1;const f=q.fn;q.fn=()=>{maos();f();};}
     if(fogo()&&(lareira()||noCamp())){
       if(player.wet>40&&!L.some(q=>q.txt==='Secar-se'||q.txt==='Secar roupa'))L.push({u:60,txt:'Secar roupa',fn:secar});
-      if(player.cold>20&&!L.some(q=>q.txt==='Aquecer-se'))L.push({u:62,txt:'Aquecer-se',fn:aquecer});
+      if(player.cold>20&&!L.some(q=>q.txt==='Aquecer-se'))L.push({u:62,txt:'Aquecer-se',fn:aquecer,_maos:1});
       L.sort((a,b)=>a.u-b.u);}};
 
   /* 6) andar/correr 15% mais lentos na base: corta 15% do deslocamento a pé
