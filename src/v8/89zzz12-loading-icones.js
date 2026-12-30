@@ -8,14 +8,21 @@
 {
   const origPacote = window.__pacote;
   if (origPacote && !origPacote.__dedup) {
-    const emCurso = new Map(), falhouEm = new Map();
+    const emCurso = new Map();
     const dedup = n => {
       if (emCurso.has(n)) return emCurso.get(n);
-      const t = falhouEm.get(n) || 0;
-      if (Date.now() - t < 20000) return Promise.reject(new Error('falta dados/' + n + '.js'));
-      const p = origPacote(n).then(
-        v => { emCurso.delete(n); falhouEm.delete(n); return v; },
-        e => { emCurso.delete(n); falhouEm.set(n, Date.now()); throw e; });
+      /* falha nunca é permanente: Lagoa/Lumia marcavam erro na sessão e o
+         píer, a ruína e a Capela sumiam; tenta por dentro até chegar */
+      const p = (async () => {
+        let erro;
+        for (let vez = 0; vez < 24; vez++) {
+          try { return await origPacote(n); }
+          catch (e) { erro = e; await new Promise(r => setTimeout(r, Math.min(20000, 1000 * Math.pow(2, vez)))); }
+        }
+        throw erro;
+      })().then(
+        v => { emCurso.delete(n); return v; },
+        e => { emCurso.delete(n); throw e; });
       emCurso.set(n, p);
       return p;
     };
