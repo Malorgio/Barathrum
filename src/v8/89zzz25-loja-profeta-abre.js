@@ -78,11 +78,16 @@ lojaProfetaAbre:{
 
   /* prova no app: colado no Profeta, nenhum prompt e E nao abria nada
      (menu E/transitioning presos). E perto dele abre a banca direto. */
-  addEventListener('keydown',e=>{
-    if(e.code!=='KeyE'||e.repeat||player.zone!=='lumia'||marketOpen)return;
+  /* tecla() captura keydown e para a propagacao: escuta nao recebe.
+     Vigia o estado da tecla interagir, que o jogo ja mantem. */
+  let ultimoE=0;
+  setInterval(()=>{
+    if(player.zone!=='lumia'||marketOpen||!V8.segurando)return;
+    if(!V8.segurando('interagir'))return;
+    const agora=performance.now();if(agora-ultimoE<1500)return;ultimoE=agora;
     const LU3=V8.lumia,d=Math.hypot(player.pos.x-LU3.cx,player.pos.z-(LU3.cz+37.1));
     console.log('loja profeta: tecla E em Lumia dist='+d.toFixed(1));
-    if(d<4.5){e.preventDefault();e.stopImmediatePropagation();V8.abreLoja('profeta');}
-  },true);
+    if(d<4.5)V8.abreLoja('profeta');
+  },120);
   console.log('loja profeta: entrada Lumia destravada, banca com log');
 }
