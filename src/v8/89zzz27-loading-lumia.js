@@ -7,7 +7,7 @@
    Nada novo na tela: a passagem (#pas) e a mesma, com o filtro, os
    gradientes, o nome em Cinzel, a dica e o emblema do olho que ja
    existem. So entra a foto certa no fundo, alternando a cada chegada
-   a Lumia (tp lumia ou fogueira azul, os dois passam por teleport).
+   a Lumia (tp lumia ou fogueira azul, os dois abrem a passagem).
    O rodizio continua entre sessoes pelo localStorage do perfil. */
 (function () {
   if (window.__loadingLumia) return;
@@ -3147,20 +3147,34 @@
     return f;
   }
 
-  /* o rodizio anda no teleport, nao no destino: destino tambem e
-     chamado pela pausa e pelo nome do lugar, e nao pode girar a foto */
-  var _tp = window.teleport;
-  if (typeof _tp === 'function' && !_tp.__loadingLumia) {
-    var tp = function (zone) {
-      if (zone === 'lumia') gira();
-      return _tp.apply(this, arguments);
-    };
-    tp.__loadingLumia = true;
-    window.teleport = tp;
+  /* o rodizio anda quando a passagem abre para Lumia: teleport nao e
+     global no bundle (embrulhar window.teleport nao pega a chamada
+     interna) e destino tambem e chamado pela pausa. A abertura do
+     #pas com o titulo Lumia e o momento exato da tela; o observador
+     roda antes da pintura e troca o fundo da foto. */
+  function observa() {
+    var PS = document.getElementById('pas');
+    if (!PS) return false;
+    if (PS.__loadingLumia) return true;
+    PS.__loadingLumia = true;
+    var aberta = PS.classList.contains('on');
+    new MutationObserver(function () {
+      var on = PS.classList.contains('on');
+      if (on && !aberta) {
+        var h1 = PS.querySelector('h1');
+        if (h1 && h1.textContent.trim() === 'Lumia') {
+          var f = gira();
+          var foto = PS.querySelector('.foto');
+          if (foto) foto.style.backgroundImage = 'url(' + f.url + ')';
+        }
+      }
+      aberta = on;
+    }).observe(PS, { attributes: true, attributeFilter: ['class'] });
+    return true;
   }
 
-  if (!registra()) {
-    var t = setInterval(function () { if (registra()) clearInterval(t); }, 500);
+  if (!registra() || !observa()) {
+    var t = setInterval(function () { if (registra() && observa()) clearInterval(t); }, 500);
     setTimeout(function () { clearInterval(t); }, 30000);
   }
 
