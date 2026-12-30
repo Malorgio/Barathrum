@@ -113,7 +113,7 @@
       const M=V8.ARMAS&&V8.ARMAS[player.weapon];
       if(!M||M[3]!=='arco'||!P||!P.sword||!P.sword.visible)return;
       if(V8.arma&&V8.arma.fora)return;
-      const w=Math.min(1,V8.fp)*((V8.aponta||player.charging||player.atkT>0)?1:.72);
+      const w=Math.min(1,V8.fp)*((V8.aponta||player.charging||player.atkT>0)?1:.92);
       if(w<.05)return;
       const yaw=player.yaw;
       F.set(Math.sin(yaw),V8.miraY?V8.miraY():0,Math.cos(yaw)).normalize();
@@ -121,15 +121,15 @@
       const pu=V8.puxada?V8.puxada():0;
       /* mão esquerda: grip à esquerda e abaixo do centro, braço esticado sem cruzar a mira */
       P.armL.updateWorldMatrix(true,false);S.setFromMatrixPosition(P.armL.matrixWorld);
-      T.copy(S).addScaledVector(F,.60).addScaledVector(D,-.24);T.y=S.y-.10;
+      T.copy(S).addScaledVector(F,.58).addScaledVector(D,-.40);T.y=S.y-.16;
       V8.alcanca(P,1,T,w);
       /* mão direita: corda perto do queixo, à direita do centro, nunca sobre o retículo */
       P.armR.updateWorldMatrix(true,false);S.setFromMatrixPosition(P.armR.matrixWorld);
-      const mao=T.copy(S).addScaledVector(F,.34-.20*pu).addScaledVector(D,.05);mao.y=S.y-.04;
+      const mao=T.copy(S).addScaledVector(F,.34-.20*pu).addScaledVector(D,.10);mao.y=S.y-.06;
       if(P.em)P.em.mao=mao.clone();
       V8.alcanca(P,0,mao,w);
       /* arco inclinado: ponta de cima cai para a esquerda, fora do ponto de mira */
-      U.set(0,1,0).addScaledVector(D,-.34).normalize();
+      U.set(0,1,0).addScaledVector(D,-.58).normalize();
       const G=P.sword;
       if(G.parent){
         const q=V8.mira(G,F,U,new T3.Quaternion());
