@@ -27,8 +27,8 @@ casaFogo:{
       f.frequency.exponentialRampToValueAtTime(k%2?1600:850,t+.4);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.linearRampToValueAtTime(0,t+.45);
       s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);maosNos.push(s);}
-    const vigia=setInterval(()=>{if(fogo()&&performance.now()<maosAte)return;clearInterval(vigia);for(const n of maosNos){try{n.stop();}catch(e){}}maosNos=[];},200);}catch(e){}};
-  const aquecer=()=>{if(!fogo())return;maos();V8.faz('aquecendo as mãos',4,()=>{player.cold=Math.max(0,player.cold-45);player.wet=Math.max(0,player.wet-30);flashPrompt('A mão volta a ser sua, dedo por dedo.');});};
+    const vigia=setInterval(()=>{if(fogo()&&performance.now()<maosAte&&performance.now()<=aquecendoAte)return;console.log('maos: parou');clearInterval(vigia);for(const n of maosNos){try{n.stop();}catch(e){}}maosNos=[];},200);}catch(e){}};
+  const aquecer=()=>{if(!fogo())return;aquecendoAte=performance.now()+4500;maos();V8.faz('aquecendo as mãos',4,()=>{player.cold=Math.max(0,player.cold-45);player.wet=Math.max(0,player.wet-30);flashPrompt('A mão volta a ser sua, dedo por dedo.');});};
   const secar=()=>{if(!fogo())return;V8.faz('secando a roupa',5,()=>{player.wet=0;player.cold=Math.max(0,player.cold-15);flashPrompt('O pano estala de seco.');});};
 
   /* 1) lareira da estalagem: uma interação no fogão da sopa, rótulo pelo estado */
@@ -64,7 +64,7 @@ casaFogo:{
   /* 5) Aquecer-se da urgência ganha o som das mãos; lareira/acampamento entram na lista */
   const mexeLista=now=>{const L=V8.menuE&&V8.menuE.lista&&V8.menuE.lista();if(!Array.isArray(L))return;
     for(let i=L.length-1;i>=0;i--){if(L[i].txt==='Trocar de roupa'&&!roupaOk(now))L.splice(i,1);}
-    for(const q of L)if(q.txt==='Aquecer-se'&&!q._maos){q._maos=1;const f=q.fn;q.fn=()=>{maos();f();};}
+    for(const q of L)if(q.txt==='Aquecer-se'&&!q._maos){q._maos=1;const f=q.fn;q.fn=()=>{if(fogo()){aquecendoAte=performance.now()+4500;maos();}else console.log('maos: bloqueado, Aquecer-se longe do fogo');f();};}
     if(fogo()&&(lareira()||noCamp())){
       if(player.wet>40&&!L.some(q=>q.txt==='Secar-se'||q.txt==='Secar roupa'))L.push({u:60,txt:'Secar roupa',fn:secar});
       if(player.cold>20&&!L.some(q=>q.txt==='Aquecer-se'))L.push({u:62,txt:'Aquecer-se',fn:aquecer,_maos:1});
