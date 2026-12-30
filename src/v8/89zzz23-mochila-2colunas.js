@@ -109,7 +109,7 @@
   /* ícones pintam depois (ponte): sincroniza o preview quando a grade pintar */
   setInterval(function () {
     var equip = document.getElementById('equip');
-    if (equip && equip.classList.contains('open')) { vigia(); poePreview(); }
+    if (equip && equip.classList.contains('open')) { reorganiza(); vigia(); }
   }, 700);
 
   console.log('mochila 2 colunas: inventario esquerda, preview item direita, sem personagem, fonte do jogo');
