@@ -107,7 +107,8 @@
 
   if (!instala() || !observaEquip()) {
     var t = setInterval(function () { if (instala() && observaEquip()) clearInterval(t); }, 500);
-    setTimeout(function () { clearInterval(t); }, 30000);
+    /* o boot com dados pode passar de 30s: a espera e longa */
+    setTimeout(function () { clearInterval(t); }, 600000);
   }
   console.log('pausa/inventario: sem vida/lume, sem mapa, sair, tela unica, bau de madeira');
 })();
