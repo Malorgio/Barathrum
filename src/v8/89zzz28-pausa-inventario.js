@@ -72,6 +72,12 @@
 
   /* inventário: título e baú de madeira ao abrir, tampa ao fechar.
      Observa a classe da tela: toggleEquip interno não é global. */
+  function tituloInventario() {
+    /* a tela real e .mz (89zzz23), nao #equip: titulo em h1/h2 */
+    document.querySelectorAll('.mz h1,.mz h2,#equip h1,#equip h2').forEach(function (h) {
+      if (h.textContent.trim() === 'Mochila') { h.textContent = 'Inventário'; console.log('inventario: titulo Inventario'); }
+    });
+  }
   function observaEquip() {
     var el = document.getElementById('equip');
     if (!el) return false;
@@ -96,17 +102,10 @@
       var on = el.classList.contains('open');
       if (on !== aberta) bau(on);
       aberta = on;
-      if (on) {
-        var h2 = el.querySelector('h2');
-        if (h2 && h2.textContent.trim() === 'Mochila') h2.textContent = 'Inventário';
-      }
+      if (on) tituloInventario();
     }).observe(el, { attributes: true, attributeFilter: ['class'], childList: true, subtree: false });
     /* o título nasce no render depois da classe: vigia leve enquanto aberta */
-    setInterval(function () {
-      if (!el.classList.contains('open')) return;
-      var h2 = el.querySelector('h2');
-      if (h2 && h2.textContent.trim() === 'Mochila') h2.textContent = 'Inventário';
-    }, 400);
+    setInterval(tituloInventario, 400);
     return true;
   }
 
