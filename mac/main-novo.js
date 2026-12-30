@@ -13,7 +13,7 @@ const MANIFESTO=[["hud/exausto.jpg", 7310], ["hud/quebrado.jpg", 7486], ["hud/ca
 const TAM=new Map(MANIFESTO);
 let app=null,win=null,baseCache=null,baseLocal=path.join(__dirname,'dados');
 const emCurso=new Map(),fila=[],naFila=new Set();
-let ativos=0,baixados=0,bytesBaixados=0,inicio=Date.now();
+let ativos=0,urgentes=0,baixados=0,bytesBaixados=0,inicio=Date.now();
 const MAX=3; /* pré-busca leve: não roubar CPU/rede do jogo (23 FPS na Lagoa) */
 function log(m){try{fs.appendFileSync(path.join(__dirname,'..','barathroll-log.txt'),m+'\n');}catch(e){}}
 function destino(rel){return path.join(baseCache,rel);}
@@ -58,12 +58,16 @@ async function baixaComRetry(rel){
   return false;
 }
 function bombeia(){
-  while(fila.length&&(ativos<MAX||fila[0].urgente)){
-    const rel=fila.shift().rel;naFila.delete(rel);
+  /* pedido do jogo (ex.: aldermere.js, 41 MB, com o jogador já na cidade)
+     não disputa banda com a pré-busca: enquanto houver urgente baixando,
+     nenhum arquivo de fundo novo começa. Sem isso a cidade esperava atrás
+     de vídeos e pacotes que ninguém pediu e abria a vila antiga embutida. */
+  while(fila.length&&(fila[0].urgente||(ativos<MAX&&!urgentes))){
+    const item=fila.shift(),rel=item.rel;naFila.delete(rel);
     if(completo(rel)){const p=emCurso.get(rel);if(p)p.resolve(true);emCurso.delete(rel);continue;}
-    ativos++;
+    ativos++;if(item.urgente)urgentes++;
     baixaComRetry(rel).then(ok=>{
-      ativos--;
+      ativos--;if(item.urgente)urgentes--;
       if(ok){baixados++;bytesBaixados+=TAM.get(rel)||0;
         if(baixados%50===0)log('dados: '+baixados+' arquivos, '+Math.round(bytesBaixados/1048576)+' MB em '+Math.round((Date.now()-inicio)/1000)+'s');}
       else log('dados: falhou de vez '+rel);
@@ -114,7 +118,12 @@ function createWindow(){
 }
 if(electron&&electron.app){
   app=electron.app;app.setName('Barathrum'); /* mesmo perfil do instalado: save preservado */
-  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio\n');}catch(e){}preBusca();createWindow();});
+  /* uma instância só: abrir de novo com a antiga rodando mantinha o main.js
+     velho em memória (foi assim que Aldermere abriu a vila antiga mesmo com
+     a correção já gravada no disco) e duas instâncias brigavam pelo cache */
+  if(!app.requestSingleInstanceLock()){app.quit();}
+  else app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus();}});
+  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo aldermere-v2\n');}catch(e){}preBusca();createWindow();});
   app.on('window-all-closed',()=>app.quit());
   app.on('activate',()=>{if(electron.BrowserWindow.getAllWindows().length===0)createWindow();});
 }

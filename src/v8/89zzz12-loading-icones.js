@@ -12,14 +12,15 @@
     const dedup = n => {
       if (emCurso.has(n)) return emCurso.get(n);
       /* falha nunca é permanente: Lagoa/Lumia marcavam erro na sessão e o
-         píer, a ruína e a Capela sumiam; tenta por dentro até chegar */
+         píer, a ruína e a Capela sumiam; Aldermere caía na vila antiga
+         embutida e a obra marcava fase=1 para sempre. Quem monta a cidade
+         espera esta promessa uma única vez, então ela NÃO pode desistir:
+         tenta até o pacote chegar, com espera crescente até 20s. */
       const p = (async () => {
-        let erro;
-        for (let vez = 0; vez < 24; vez++) {
+        for (let vez = 0; ; vez++) {
           try { return await origPacote(n); }
-          catch (e) { erro = e; await new Promise(r => setTimeout(r, Math.min(20000, 1000 * Math.pow(2, vez)))); }
+          catch (e) { await new Promise(r => setTimeout(r, Math.min(20000, 1000 * Math.pow(2, vez)))); }
         }
-        throw erro;
       })().then(
         v => { emCurso.delete(n); return v; },
         e => { emCurso.delete(n); throw e; });
