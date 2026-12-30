@@ -17,9 +17,16 @@ casaFogo:{
   const lareira=()=>player.zone==='salasnevoeiro'&&hyp(player.pos.x-(1900+70-5.4),player.pos.z-(-420-10+.1))<3.2;
   const fogo=()=>lareira()||noCamp()||(player.zone==='vila'&&V8.pertoFogo&&!!V8.pertoFogo());
 
-  /* som de mãos esfregando: ruído filtrado, só chamado pelo Aquecer-se junto do fogo */
-  let maosAte=0,maosNos=[];
-  const maos=()=>{try{const ac=typeof audioCtx!=='undefined'&&audioCtx;if(!ac||!fogo()||performance.now()<maosAte)return;maosAte=performance.now()+4200;
+  /* som de mãos esfregando: trava definitiva. Só a ação Aquecer-se, com o jogo
+     iniciado e fogo perto, pode chamar. Frio, abertura, menu e recarregar nunca chamam. */
+  let maosAte=0,maosNos=[],maosVigia=0,aquecendoAte=0;
+  const paraMaos=motivo=>{if(maosVigia){clearInterval(maosVigia);maosVigia=0;}
+    if(maosNos.length)console.log('maos: parou ('+motivo+')');
+    for(const n of maosNos){try{n.stop();}catch(e){}}maosNos=[];maosAte=0;};
+  const maos=origem=>{try{const ac=typeof audioCtx!=='undefined'&&audioCtx,agora=performance.now();
+    if(origem!=='aquecer-se'||!started||player.dead||!fogo()||agora>aquecendoAte){
+      console.log('maos: bloqueado origem='+(origem||'nenhuma')+' iniciado='+!!started+' fogo='+!!fogo());return;}
+    if(!ac||agora<maosAte)return;maosAte=agora+4200;console.log('maos: tocando so no Aquecer-se junto ao fogo');
     const t0=ac.currentTime,len=ac.sampleRate*.45,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
     for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
     for(let k=0;k<7;k++){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),t=t0+k*.55;
@@ -27,8 +34,8 @@ casaFogo:{
       f.frequency.exponentialRampToValueAtTime(k%2?1600:850,t+.4);
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.16,t+.12);g.gain.linearRampToValueAtTime(0,t+.45);
       s.connect(f);f.connect(g);g.connect(ac.destination);s.start(t);maosNos.push(s);}
-    const vigia=setInterval(()=>{if(fogo()&&performance.now()<maosAte&&performance.now()<=aquecendoAte)return;console.log('maos: parou');clearInterval(vigia);for(const n of maosNos){try{n.stop();}catch(e){}}maosNos=[];},200);}catch(e){}};
-  const aquecer=()=>{if(!fogo())return;aquecendoAte=performance.now()+4500;maos();V8.faz('aquecendo as mãos',4,()=>{player.cold=Math.max(0,player.cold-45);player.wet=Math.max(0,player.wet-30);flashPrompt('A mão volta a ser sua, dedo por dedo.');});};
+    maosVigia=setInterval(()=>{if(started&&!player.dead&&fogo()&&performance.now()<maosAte&&performance.now()<=aquecendoAte)return;paraMaos(!fogo()?'saiu do fogo':'fim do Aquecer-se');},100);}catch(e){}};
+  const aquecer=()=>{if(!started||player.dead||!fogo()){console.log('maos: bloqueado, Aquecer-se sem fogo ou fora do jogo');return;}aquecendoAte=performance.now()+4500;maos('aquecer-se');V8.faz('aquecendo as mãos',4,()=>{player.cold=Math.max(0,player.cold-45);player.wet=Math.max(0,player.wet-30);flashPrompt('A mão volta a ser sua, dedo por dedo.');});};
   const secar=()=>{if(!fogo())return;V8.faz('secando a roupa',5,()=>{player.wet=0;player.cold=Math.max(0,player.cold-15);flashPrompt('O pano estala de seco.');});};
 
   /* 1) lareira da estalagem: uma interação no fogão da sopa, rótulo pelo estado */
@@ -64,7 +71,7 @@ casaFogo:{
   /* 5) Aquecer-se da urgência ganha o som das mãos; lareira/acampamento entram na lista */
   const mexeLista=now=>{const L=V8.menuE&&V8.menuE.lista&&V8.menuE.lista();if(!Array.isArray(L))return;
     for(let i=L.length-1;i>=0;i--){if(L[i].txt==='Trocar de roupa'&&!roupaOk(now))L.splice(i,1);}
-    for(const q of L)if(q.txt==='Aquecer-se'&&!q._maos){q._maos=1;const f=q.fn;q.fn=()=>{if(fogo()){aquecendoAte=performance.now()+4500;maos();}else console.log('maos: bloqueado, Aquecer-se longe do fogo');f();};}
+    for(const q of L)if(q.txt==='Aquecer-se'&&!q._maos){q._maos=1;const f=q.fn;q.fn=()=>{if(!started||player.dead||!fogo()){console.log('maos: bloqueado, Aquecer-se longe do fogo');return;}aquecendoAte=performance.now()+4500;maos('aquecer-se');f();};}
     if(fogo()&&(lareira()||noCamp())){
       if(player.wet>40&&!L.some(q=>q.txt==='Secar-se'||q.txt==='Secar roupa'))L.push({u:60,txt:'Secar roupa',fn:secar});
       if(player.cold>20&&!L.some(q=>q.txt==='Aquecer-se'))L.push({u:62,txt:'Aquecer-se',fn:aquecer,_maos:1});
@@ -109,5 +116,6 @@ casaFogo:{
     if(v>.2&&v<9&&player.rollT<=0&&!player.swimming&&!(V8.montado&&V8.montado())&&!(V8.pulo>.05)){
       player.pos.x-=player.vel.x*dt*.15;player.pos.z-=player.vel.z*dt*.15;}
     mexeLista(agora);};
-  V8.casaFogo={dentro,lareira,noCamp,fogo,aquecer,secar,camp:()=>camp};
+  V8.casaFogo={dentro,lareira,noCamp,fogo,aquecer,secar,paraMaos,camp:()=>camp};
+  console.log('maos: trava ativa, so Aquecer-se junto ao fogo');
 }
