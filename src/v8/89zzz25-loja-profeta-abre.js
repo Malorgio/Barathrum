@@ -75,5 +75,14 @@ lojaProfetaAbre:{
       }
     }
   }catch(e){console.warn('loja profeta interacao',e);}
+
+  /* prova no app: colado no Profeta, nenhum prompt e E nao abria nada
+     (menu E/transitioning presos). E perto dele abre a banca direto. */
+  addEventListener('keydown',e=>{
+    if(e.code!=='KeyE'||e.repeat||player.zone!=='lumia'||marketOpen)return;
+    const LU3=V8.lumia,d=Math.hypot(player.pos.x-LU3.cx,player.pos.z-(LU3.cz+37.1));
+    console.log('loja profeta: tecla E em Lumia dist='+d.toFixed(1));
+    if(d<4.5){e.preventDefault();e.stopImmediatePropagation();V8.abreLoja('profeta');}
+  },true);
   console.log('loja profeta: entrada Lumia destravada, banca com log');
 }
