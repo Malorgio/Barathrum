@@ -121,15 +121,15 @@
       const pu=V8.puxada?V8.puxada():0;
       /* mão esquerda: grip à esquerda e abaixo do centro, braço esticado sem cruzar a mira */
       P.armL.updateWorldMatrix(true,false);S.setFromMatrixPosition(P.armL.matrixWorld);
-      T.copy(S).addScaledVector(F,.58).addScaledVector(D,-.40);T.y=S.y-.16;
+      T.copy(S).addScaledVector(F,.85).addScaledVector(D,-.48);T.y=S.y-.22;
       V8.alcanca(P,1,T,w);
       /* mão direita: corda perto do queixo, à direita do centro, nunca sobre o retículo */
       P.armR.updateWorldMatrix(true,false);S.setFromMatrixPosition(P.armR.matrixWorld);
-      const mao=T.copy(S).addScaledVector(F,.34-.20*pu).addScaledVector(D,.10);mao.y=S.y-.06;
+      const mao=T.copy(S).addScaledVector(F,.30-.18*pu).addScaledVector(D,.12);mao.y=S.y-.06;
       if(P.em)P.em.mao=mao.clone();
       V8.alcanca(P,0,mao,w);
       /* arco inclinado: ponta de cima cai para a esquerda, fora do ponto de mira */
-      U.set(0,1,0).addScaledVector(D,-.58).normalize();
+      U.set(0,1,0).addScaledVector(D,-1.05).normalize();
       const G=P.sword;
       if(G.parent){
         const q=V8.mira(G,F,U,new T3.Quaternion());
@@ -143,6 +143,66 @@
       }
       if(!logou){logou=true;console.log('arco fp: postura fora da mira, grip a esquerda e arco inclinado');}
     };
+  }
+
+
+  /* ---- imagens de item em toda a interface (mochila, cinto, loja, aviso) ----
+     Mesmo defeito da carta: o PNG existe no cache, mas o <img> file://
+     redirecionado falha e o onerror troca por um gif vazio. A ponte do app
+     entrega data URL; aqui todo img[data-ic] quebrado é repintado por ela. */
+  if(window.barathrumDados&&V8.iconeDe){
+    const cache=new Map();let pintados=0,logouIcones=false;
+    const pede=rel=>{
+      if(!cache.has(rel))cache.set(rel,window.barathrumDados.dataUrl(rel).catch(()=>null));
+      return cache.get(rel);
+    };
+    const varre=()=>{
+      document.querySelectorAll('img[data-ic]').forEach(img=>{
+        if(img.complete&&img.naturalWidth>1&&!img.src.startsWith('data:image/gif'))return;
+        const k=(img.dataset.ic||'').replace(/[!~]$/,'');
+        const u=V8.iconeDe(k);if(!u||!u.includes('dados/itens/'))return;
+        const rel=u.slice(u.indexOf('dados/'));
+        if(img.dataset.ponte===rel)return;
+        img.dataset.ponte=rel;img.onerror=null;
+        pede(rel).then(d=>{
+          if(!d)return;
+          document.querySelectorAll('img[data-ic]').forEach(e=>{
+            if(e.dataset.ponte===rel&&e.src!==d){e.onerror=null;e.src=d;pintados++;}
+          });
+          if(!logouIcones){logouIcones=true;console.log('icones itens: repintando via ponte, primeiro '+k);}
+        });
+      });
+    };
+    setInterval(varre,700);varre();
+    console.log('icones itens: vigia da ponte ativa');
+  }
+
+  /* ---- Lagoa: píer, ruína e Capela não somem em silêncio ---- */
+  {
+    let logouLagoa=false,tentouObra=false;
+    setInterval(()=>{
+      try{
+        if(!started||!player||player.zone!=='vila')return;
+        const L=V8.lagoa2;if(!L)return;
+        const d=Math.hypot(player.pos.x-L.X,player.pos.z-L.Z);
+        if(d>600)return;
+        const pecas=L.pecas||[];
+        if(!pecas.length&&!tentouObra){
+          tentouObra=true;
+          (V8.obras||[]).forEach(o=>{try{if(o.perto(player.pos.x,player.pos.z)&&!o.pronta())o.monta();}catch(e){console.warn('obra lagoa',e);}});
+          console.log('lagoa: pecas ausentes, obra chamada de novo d='+Math.round(d));
+        }
+        let vis=0;
+        for(const[h,q]of pecas){
+          if(q>=220&&d<500)h.visible=true; /* píer/ruína/barco: longe, mas dentro da Lagoa */
+          if(h.visible)vis++;
+        }
+        if(pecas.length&&!logouLagoa){
+          logouLagoa=true;
+          console.log('lagoa: pecas='+pecas.length+' visiveis='+vis+' pronta='+!!L.pronta+' erro='+(L.erro||'nenhum')+' d='+Math.round(d));
+        }
+      }catch(e){console.warn('lagoa vigia',e);}
+    },1500);
   }
 
   /* ---- pausa util, mesma cara: estado real, atalhos diretos, navegacao simples ---- */
