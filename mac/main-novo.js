@@ -111,6 +111,10 @@ function createWindow(){
   session.defaultSession.webRequest.onErrorOccurred({urls:['file://*/dados/*']},det=>{
     log('dados erro: '+det.error+' '+det.resourceType+' '+det.url.split('/dados/').pop());
   });
+  session.defaultSession.webRequest.onCompleted({urls:['file://*/dados/*.js']},det=>{
+    const rel=det.url.split('/dados/').pop().split('?')[0];
+    if(rel&&!rel.includes('/'))log('dados js: '+rel+' status='+det.statusCode);
+  });
   session.defaultSession.webRequest.onBeforeRequest({urls:['file://*/dados/*']},(det,cb)=>{
     let rel,reqPath;try{reqPath=decodeURIComponent(new URL(det.url).pathname);rel=reqPath.split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
     if(!rel||rel.includes('..'))return cb({});
@@ -142,7 +146,7 @@ if(electron&&electron.app){
      a correção já gravada no disco) e duas instâncias brigavam pelo cache */
   if(!app.requestSingleInstanceLock()){app.quit();}
   else app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus();}});
-  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo prova-real-v4\n');}catch(e){}preBusca();createWindow();});
+  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo prova-real-v5\n');}catch(e){}preBusca();createWindow();});
   app.on('window-all-closed',()=>app.quit());
   app.on('activate',()=>{if(electron.BrowserWindow.getAllWindows().length===0)createWindow();});
 }

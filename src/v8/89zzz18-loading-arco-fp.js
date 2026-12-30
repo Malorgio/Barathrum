@@ -179,7 +179,7 @@
 
   /* ---- Lagoa: píer, ruína e Capela não somem em silêncio ---- */
   {
-    let logouLagoa=false,tentouObra=false;
+    let logouLagoa=false,tentouObra=0,diagLagoa=false;
     setInterval(()=>{
       try{
         if(!started||!player||player.zone!=='vila')return;
@@ -188,9 +188,15 @@
         if(d>600)return;
         const pecas=L.pecas||[];
         if(!pecas.length&&!tentouObra){
-          tentouObra=true;
+          tentouObra=Date.now();
           (V8.obras||[]).forEach(o=>{try{if(o.perto(player.pos.x,player.pos.z)&&!o.pronta())o.monta();}catch(e){console.warn('obra lagoa',e);}});
-          console.log('lagoa: pecas ausentes, obra chamada de novo d='+Math.round(d));
+          const ob=(V8.obras||[]).filter(o=>{try{return o.perto(player.pos.x,player.pos.z);}catch(e){return false;}});
+          console.log('lagoa: pecas ausentes, obra chamada de novo d='+Math.round(d)+' obras perto='+ob.length+' prontas='+ob.map(o=>{try{return o.pronta()?1:0;}catch(e){return 'x';}}).join(''));
+        }
+        if(!pecas.length&&tentouObra&&!diagLagoa&&Date.now()-tentouObra>8000){
+          diagLagoa=true;
+          try{__pacote('lagoa').then(A=>console.log('lagoa pacote: chegou chaves='+Object.keys(A||{}).join(',')+' obra='+(A&&A.obra?A.obra.length:0))).catch(e=>console.log('lagoa pacote: falhou '+e));}
+          catch(e){console.log('lagoa pacote: erro '+e);}
         }
         let vis=0;
         for(const[h,q]of pecas){
