@@ -96,7 +96,7 @@ function preBusca(){
 function createWindow(){
   const {BrowserWindow,Menu,shell,session}=electron;
   session.defaultSession.webRequest.onBeforeRequest({urls:['file://*/dados/*']},(det,cb)=>{
-    let rel;try{rel=decodeURIComponent(new URL(det.url).pathname).split('/dados/').pop();}catch(e){return cb({});}
+    let rel;try{rel=decodeURIComponent(new URL(det.url).pathname).split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
     if(!rel||rel.includes('..'))return cb({});
     const local=completo(rel);
     if(local)return cb(local===path.join(baseLocal,rel)?{}:{redirectURL:pathToFileURL(local).href});
@@ -123,7 +123,7 @@ if(electron&&electron.app){
      a correção já gravada no disco) e duas instâncias brigavam pelo cache */
   if(!app.requestSingleInstanceLock()){app.quit();}
   else app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus();}});
-  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo aldermere-v2\n');}catch(e){}preBusca();createWindow();});
+  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo prova-real-v3\n');}catch(e){}preBusca();createWindow();});
   app.on('window-all-closed',()=>app.quit());
   app.on('activate',()=>{if(electron.BrowserWindow.getAllWindows().length===0)createWindow();});
 }
