@@ -70,10 +70,7 @@ casaFogo:{
 
   /* 6) andar/correr 15% mais lentos na base: corta 15% do deslocamento a pé
         (andar 4 -> 3,4; correr 6,5 -> 5,525, antes de qualquer progressão) */
-  /* 7) Lume raro: comum cai forte por faixa; chefe grande (faixa 4) fica */
-  try{const P=V8.prog&&V8.prog.PERIGO;if(P){const novo=[12,30,80,220];for(let i=0;i<4;i++)if(P[i])P[i][2]=novo[i];}}catch(e){}
-  try{if(V8.achados&&V8.achados.saque){const _sq=V8.achados.saque;V8.achados.saque=q=>{const o=_sq(q);
-    if(o&&o.lume){const r=o[0]&&o[0][2];o.lume=Math.max(1,Math.round(o.lume*(r==='epico'||r==='unico'?1:r==='raro'?.55:r==='incomum'?.4:.3)));}return o;};}}catch(e){}
+  /* 7) Lume: redução 12/30/80/220 removida no balanceamento 30/12 (fixo 40/110/320/950 na ficha) */
 
   /* 8+9) item Tenda: reusa modelo/ícone do linho; usar arma o acampamento */
   try{const IT=V8.ITENS;
