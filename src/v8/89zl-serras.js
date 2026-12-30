@@ -8,7 +8,7 @@ if(V8.serraNova){
   /* a escultura: anel fino com o chão de verdade, mais o quanto a pedra muda de longe */
   const EM={tDel:{value:(()=>{const t=new THREE.DataTexture(new Uint16Array(2),1,1,THREE.RGFormat,THREE.HalfFloatType);t.needsUpdate=true;return t;})()}};
   const S=V8.serras={},NA=1080,NR=88,NV=(NA+1)*(NR+1);
-  S.pronta=(async()=>{const t0=performance.now(),D=await __pacote('serras'),b=Uint8Array.from(atob(D.relevo),c=>c.charCodeAt(0)).buffer,H=new Uint16Array(b,0,NV),DR=new Int16Array(b,NV*2,NV),D2=new Int16Array(b,NV*4,65536),D3=new Int16Array(Uint8Array.from(atob(D.relevo2),c=>c.charCodeAt(0)).buffer);
+  const montaSerras=async()=>{const t0=performance.now(),D=await __pacote('serras'),b=Uint8Array.from(atob(D.relevo),c=>c.charCodeAt(0)).buffer,H=new Uint16Array(b,0,NV),DR=new Int16Array(b,NV*2,NV),D2=new Int16Array(b,NV*4,65536),D3=new Int16Array(Uint8Array.from(atob(D.relevo2),c=>c.charCodeAt(0)).buffer);
     const foto=u=>new Promise((ok,ruim)=>new THREE.TextureLoader().load(u,t=>{t.flipY=false;t.colorSpace=THREE.NoColorSpace;t.anisotropy=8;t.generateMipmaps=true;t.minFilter=THREE.LinearMipmapLinearFilter;t.needsUpdate=true;ok(t);},undefined,ruim));
     const[pe,ve,pe2,ve2]=await Promise.all([foto(D.pele),foto(D.veio),foto(D.pele2),foto(D.veio2)]);
     /* 27/12, Felipe: os picos vistos de longe eram cones lisos. Da metade para cima ganham costela, canaleta e degrau de rocha: na altura (só de longe, como o resto da escultura),
@@ -44,7 +44,17 @@ if(V8.serraNova){
      /* pele e veio dos dois quadrados entram como camadas da textura do chão: o chão de perto já usa as 16 texturas que a placa aceita */
      const ar=V8.chaoU.ar.value,Q=ar.image.width,cv=document.createElement('canvas');cv.width=cv.height=Q;const g2=cv.getContext('2d',{willReadFrequently:true});g2.imageSmoothingQuality='high';[pe,ve,pe2,ve2].forEach((x,i)=>{g2.drawImage(x.image,0,0,Q,Q);ar.image.data.set(g2.getImageData(0,0,Q,Q).data,(16+i)*Q*Q*4);});ar.needsUpdate=true;}
     const velha=V8.range.geometry;V8.range.geometry=g;velha.dispose();V8.serraU.tPele.value=pe;V8.serraU.tVeio.value=ve;V8.serraU.tPele2.value=pe2;V8.serraU.tVeio2.value=ve2;V8.serraU.serOk.value=1;S.ok=1;S.tri=I.length/3;S.ms=Math.round(performance.now()-t0);
-  })().catch(e=>{console.error('Serras',e);S.erro=String(e&&e.stack||e);});
+  };
+  /* a primeira chamada sai antes da ponte de pacotes existir (módulo cedo
+     no boot) e o script file:// redirecionado para o cache falha:
+     'falta dados/serras.js' com o pacote completo no disco. Tenta de novo
+     depois do boot, quando __pacote já é a ponte; só desiste na segunda. */
+  S.pronta=montaSerras().catch(async e=>{
+    console.log('serras: primeira tentativa falhou ('+e.message+'), retry via ponte');
+    await new Promise(r=>setTimeout(r,4000));
+    try{const r=await montaSerras();delete S.erro;console.log('serras: escultura pronta via ponte, tri='+S.tri+' ms='+S.ms);return r;}
+    catch(e2){console.error('Serras',e2);S.erro=String(e2&&e2.stack||e2);}
+  });
   /* a tela de carga espera as fotos do horizonte: antes elas chegavam com o jogador já olhando */
   (V8.obras=V8.obras||[]).push({perto:()=>true,monta:()=>{},pronta:()=>!!S.ok||!!S.erro});
   /* ---- a emenda com as células de perto (215 m, até 645 m do jogador) ----

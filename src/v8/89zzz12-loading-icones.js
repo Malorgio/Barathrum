@@ -34,6 +34,10 @@
   document.addEventListener('error', e => {
     const el = e.target;
     if (!el || el.tagName !== 'IMG') return;
+    /* ícone de item com ponte do app: quem repinta é a ponte (data URL).
+       Este listener punha opacity 0 e re-tentava o file:// por cima do
+       data URL já pintado, e a mochila ficava vazia para sempre. */
+    if (el.dataset && el.dataset.ic && window.barathrumDados) return;
     const src = el.getAttribute('src') || '';
     if (!src.includes('dados/')) return;
     const vez = (el.__tentativas || 0) + 1;
