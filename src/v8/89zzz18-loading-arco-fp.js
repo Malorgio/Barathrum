@@ -131,4 +131,50 @@
       if(!logou){logou=true;console.log('arco fp: postura fora da mira, grip a esquerda e arco inclinado');}
     };
   }
+
+  /* ---- pausa util, mesma cara: estado real, atalhos diretos, navegacao simples ---- */
+  if(V8.montaPausa){
+    const _monta=V8.montaPausa;
+    V8.montaPausa=function(pa,opts){
+      _monta(pa,opts);
+      const c=pa.firstChild;if(!c)return;
+      const h=c.querySelector('h2');if(h)h.textContent='Pausa';
+      const gd=c.querySelector('.guarda');
+      if(gd){
+        const salvo=/Tudo guardado/.test(gd.textContent);
+        const lugar=(V8.destino&&player&&player.pos)?V8.destino(player.zone,player.pos.x,player.pos.z)[0]:'';
+        const vida=player?Math.max(0,Math.round(player.hp))+'/'+Math.round(player.maxHp):'';
+        gd.textContent=[lugar,vida&&('Vida '+vida),player&&('Lume '+Math.round(player.souls||0)),salvo?'Salvo agora':'Sem save aqui'].filter(Boolean).join('  ·  ');
+      }
+      const botoes=[...c.querySelectorAll('button.o')];
+      const atalho=(b,t)=>{if(b)b.textContent=t;};
+      atalho(botoes.find(b=>/^Continuar/.test(b.textContent)),'Continuar');
+      atalho(botoes.find(b=>/^Configura/.test(b.textContent)),'Configurações');
+      atalho(botoes.find(b=>/^Comandos/.test(b.textContent)),'Comandos');
+      const fecha=opts&&opts.fecha;
+      const abre=(fn)=>()=>{if(fecha)fecha();setTimeout(()=>{try{fn&&fn();}catch(e){console.warn('pausa atalho',e);}},60);};
+      const insere=(texto,fn)=>{
+        const b=document.createElement('button');b.className='o v8f';b.textContent=texto;b.onclick=abre(fn);
+        const ref=[...c.querySelectorAll('button.o')].find(x=>/^Configura/.test(x.textContent));
+        if(ref)c.insertBefore(b,ref);else c.appendChild(b);return b;
+      };
+      if(typeof toggleEquip==='function')insere('Mochila e equipamento',()=>toggleEquip(true));
+      if(typeof toggleMap==='function')insere('Mapa',()=>toggleMap(true));
+      if(typeof toggleSpecial==='function')insere('Personagem',()=>toggleSpecial(true));
+      const lista=[...c.querySelectorAll('button.o')];
+      lista.forEach((b,i)=>{b.dataset.pausaAtalho=String(i+1);b.title='Tecla '+(i+1);});
+      if(!pa.dataset.pausaTeclas){
+        pa.dataset.pausaTeclas='1';
+        pa.addEventListener('keydown',e=>{
+          if(!pa.classList.contains('open'))return;
+          if(/^[1-9]$/.test(e.key)){
+            const b=pa.querySelector('[data-pausa-atalho="'+e.key+'"]');
+            if(b){e.preventDefault();e.stopPropagation();b.click();}
+          }
+        },true);
+      }
+      const primeiro=c.querySelector('button.o');if(primeiro)primeiro.focus();
+      console.log('pausa: estado util, atalhos mochila mapa personagem, teclas 1-'+lista.length);
+    };
+  }
 }
