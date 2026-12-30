@@ -163,50 +163,5 @@ lockParryCooldown:{
   {const o=V8.poseAll;V8.poseAll=function(dt){o(dt);if(!(dt>0))return;encara();poseCombate(Math.min(dt,.05));};}
   V8.parryEstado=()=>({segurado:parrySegurado,parryT,blocking:player.blocking,cargaT,
     alvo:alvo()?alvo().name:null,angulo:alvo()?+anguloPara(alvo()).toFixed(4):null});
-  /* ---- telegraph inimigo simples (Felipe: "simplifique o Telegraph") ----
-     Um sinal so: o corpo anuncia. Arma recua, tronco torce, golpe sai.
-     Sem categorias comum/pesado/projetil para o jogador decorar: golpe
-     pesado e so preparacao mais longa e recuo maior, na mesma leitura.
-     Nenhum indicador visual novo aqui: o concept simplificado aguarda
-     aprovacao de Felipe. O estado fica pronto, sem visual final:
-     V8.telegraph() = [{nome,u}] com u 0..1 ate o golpe. */
-  const estadoTelegraph=new WeakMap();
-  const preparando=e=>{
-    if(!e||e.dead||e.gone||e.zone!==player.zone)return null;
-    if(e.slamT>0)return clamp(1-e.slamT/(e.slamDur||.9),0,1);
-    if(e.grabT>0)return clamp(1-e.grabT/.75,0,1);
-    if(e.breathT>0)return clamp(1-e.breathT/1.15,0,1);
-    if(e.m==='prep')return clamp(1-Math.max(0,e.tm||0)/.85,0,1);
-    if(e.atkT>0){
-      let st=estadoTelegraph.get(e);
-      if(!st||e.atkT>st.max+.02){st={max:e.atkT};estadoTelegraph.set(e,st);}
-      return clamp((st.max-e.atkT)/Math.max(.01,st.max-.34),0,1);
-    }
-    return null;
-  };
-  let telegraphAtivos=[];
-  const atkAnterior=new WeakMap();
-  const preparaCorpo=()=>{
-    telegraphAtivos=[];
-    for(const e of enemies){
-      if(e.dead||e.zone!==player.zone)continue;
-      const antes=atkAnterior.get(e)||0;
-      /* +0,12 s antes do instante que ja acertava: tempo de ler e reagir */
-      if(!e.brain&&e.atkT>antes+.05&&e.atkT>.45&&e.atkT<1.0)e.atkT+=.12;
-      atkAnterior.set(e,e.atkT||0);
-      const u=preparando(e);
-      if(u===null)continue;
-      if(Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<=42)
-        telegraphAtivos.push({nome:e.name,u:+u.toFixed(2)});
-      if(e.brain||!(e.atkT>.34)||!e.k||!e.k.armR)continue;
-      const k=Math.sin(Math.PI*Math.min(1,u));
-      e.k.armR.rotation.x-=1.05*k;
-      e.k.armR.rotation.z+=.38*k;
-      if(e.k.torso)e.k.torso.rotation.y+=.34*k;
-      if(e.k.waist)e.k.waist.rotation.y+=.16*k;
-    }
-  };
-  {const o=V8.poseAll;V8.poseAll=function(dt){o(dt);if(!(dt>0))return;preparaCorpo();};}
-  V8.telegraph=()=>telegraphAtivos.slice();
-  console.log('lock/parry/cooldown: frontal sempre, parry 0.15s no botao direito, poses distintas, cooldown do jogador, telegraph simples so no corpo; indicador visual aguardando aprovacao');
+  console.log('lock/parry/cooldown: frontal sempre, parry 0.15s no botao direito, poses distintas, cooldown do jogador; telegraph cancelado por Felipe');
 }
