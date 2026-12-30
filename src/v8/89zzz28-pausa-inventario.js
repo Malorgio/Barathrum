@@ -23,7 +23,7 @@
       _monta(pa, opts);
       var c = pa.firstChild; if (!c) return;
       var gd = c.querySelector('.guarda');
-      if (gd) gd.textContent = gd.textContent.split('  ·  ')
+      if (gd) gd.textContent = gd.textContent.split(/\s*·\s*/)
         .filter(function (t) { return !/^Vida /.test(t) && !/^Lume /.test(t); })
         .join('  ·  ');
       var botoes = Array.prototype.slice.call(c.querySelectorAll('button.o'));
@@ -119,7 +119,7 @@
     var c = pa.firstChild; if (!c) return;
     var gd = c.querySelector('.guarda');
     if (gd && /Vida |Lume /.test(gd.textContent)) {
-      gd.textContent = gd.textContent.split('  ·  ')
+      gd.textContent = gd.textContent.split(/\s*·\s*/)
         .filter(function (t) { return !/^Vida /.test(t) && !/^Lume /.test(t); })
         .join('  ·  ');
       console.log('pausa: ' + gd.textContent);
@@ -161,8 +161,9 @@
   }
 
   instala(); observaEquip();
-  /* vigia: boot longo e embrulho tardio do 89zzz18 */
-  var t = setInterval(function () { instala(); observaEquip(); transformaPausa(); }, 700);
-  setTimeout(function () { clearInterval(t); }, 600000);
+  /* vigia permanente: boot longo, embrulho tardio do 89zzz18 e pausa
+     aberta muito depois (provincia/Aldermere) — sem prazo, senao a
+     pausa antiga volta apos 10 minutos de jogo */
+  setInterval(function () { instala(); observaEquip(); transformaPausa(); }, 700);
   console.log('pausa/inventario: sem vida/lume, sem mapa, sair, tela unica, bau de madeira');
 })();
