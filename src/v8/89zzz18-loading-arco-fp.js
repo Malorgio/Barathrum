@@ -62,9 +62,11 @@
         if(tentativas===1&&k&&V8.iconeDe){
           img.src=V8.iconeDe(k)+'?r='+Date.now();
           log('loading carta: imagem falhou, retry icone '+k);
-        }else if(tentativas===2&&k&&V8.estudio&&V8.estudio.FAB[k]){
-          try{img.src=V8.estudio.fotografa(k,900);log('loading carta: retry retrato do estudio '+k);}
-          catch(e){console.warn('loading carta retrato',k,e);}
+        }else if(tentativas===2&&k){
+          try{
+            if(V8.estudio&&V8.estudio.FAB[k]){img.src=V8.estudio.fotografa(k,900);log('loading carta: retry retrato do estudio '+k);}
+            else if(V8.icone){const u=V8.icone(k);if(u&&u.startsWith('data:')){img.src=u;log('loading carta: retry desenho interno '+k);}else tentativas=1;}
+          }catch(e){console.warn('loading carta retrato',k,e);}
         }else if(tentativas>2){
           log('loading carta: imagem central NAO pintou '+(k||src));
           if(vigia){clearInterval(vigia);vigia=null;}

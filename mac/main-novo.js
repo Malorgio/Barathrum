@@ -96,9 +96,12 @@ function preBusca(){
 function createWindow(){
   const {BrowserWindow,Menu,shell,session}=electron;
   session.defaultSession.webRequest.onBeforeRequest({urls:['file://*/dados/*']},(det,cb)=>{
-    let rel;try{rel=decodeURIComponent(new URL(det.url).pathname).split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
+    let rel,reqPath;try{reqPath=decodeURIComponent(new URL(det.url).pathname);rel=reqPath.split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
     if(!rel||rel.includes('..'))return cb({});
     const local=completo(rel);
+    /* pedido ja apontando para o cache/local: redirecionar para ele mesmo quebrava
+       a imagem central do loading (icone existia, o img falhava em loop) */
+    if(local&&(reqPath===local||reqPath.startsWith(baseCache+path.sep)||reqPath.startsWith(baseLocal+path.sep)))return cb({});
     if(local)return cb(local===path.join(baseLocal,rel)?{}:{redirectURL:pathToFileURL(local).href});
     garante(rel,true).then(ok=>cb(ok?{redirectURL:pathToFileURL(destino(rel)).href}:{}));
   });
