@@ -66,7 +66,7 @@ balanceamento:{
     return o.call(this,e,d,k);};}
 
   /* ===== marcos e não-combate: estado persistente ===== */
-  const estado={fontes:{},rep:{},bal30:false};
+  const estado={fontes:{},rep:{},bal30:false,pendente:false};
   V8.bal.estado=estado;
   const umaVez=(chave,mult)=>{if(estado.fontes[chave])return 0;estado.fontes[chave]=1;
     const v=Math.round(F[faixaLocal()]*clamp(mult,0,6));if(v>0)grantSouls(v);return v;};
@@ -79,18 +79,21 @@ balanceamento:{
     if(o&&o.lume)o.lume=Math.min(o.lume,2*F[faixaLocal()]);return o;};}}catch(e){}
 
   /* ===== migração + save ===== */
-  {const s=V8.saveExtra;V8.saveExtra=()=>({...(s?s():{}),bal30:{fontes:estado.fontes,rep:estado.rep,migrado:estado.bal30}});}
+  {const s=V8.saveExtra;V8.saveExtra=()=>({...(s?s():{}),bal30:{fontes:estado.fontes,rep:estado.rep,migrado:estado.bal30,pendente:estado.pendente}});}
   {const a=V8.applyExtra;V8.applyExtra=v=>{if(a)a(v);
     const b=v&&v.bal30;
-    if(b){estado.fontes=b.fontes||{};estado.rep=b.rep||{};estado.bal30=!!b.migrado;return;}
-    /* save antigo sem marca: respec gratuito único, nível/Lume intactos */
-    if(v&&v.prog&&v.prog.at&&player.level>1){const c=CLASSES[player.classe];
-      if(c&&c.at)player.at=G.doze(c.at);
-      player.pontos=5*(player.level-1)+(player.pontos||0);
-      estado.bal30=true;recalcEndurance();player.hp=player.maxHp;player.st=player.maxSt;
-      setTimeout(()=>flashPrompt('O fogo azul devolve o que você aprendeu. Redistribua.'),4500);}
+    if(b){estado.fontes=b.fontes||{};estado.rep=b.rep||{};estado.bal30=!!b.migrado;estado.pendente=!!b.pendente;return;}
+    /* save antigo sem marca: respec gratuito único na primeira fogueira azul, nível/Lume intactos */
+    if(v&&v.prog&&v.prog.at&&player.level>1)estado.pendente=true;
     else estado.bal30=true;};}
-  {const o=resetNewGameState;resetNewGameState=function(){estado.fontes={};estado.rep={};estado.bal30=true;o.apply(this,arguments);};}
+  {const o=resetNewGameState;resetNewGameState=function(){estado.fontes={};estado.rep={};estado.bal30=true;estado.pendente=false;o.apply(this,arguments);};}
+
+  if(V8.fogoAzul&&V8.fogoAzul.abre){const o=V8.fogoAzul.abre;V8.fogoAzul.abre=function(){
+    if(estado.pendente){const c=CLASSES[player.classe];if(c&&c.at)player.at=G.doze(c.at);
+      player.pontos=5*(player.level-1);estado.pendente=false;estado.bal30=true;
+      recalcEndurance();player.hp=player.maxHp;player.st=player.maxSt;
+      setTimeout(()=>flashPrompt('O fogo azul devolve o que você aprendeu. Redistribua.'),600);}
+    return o.apply(this,arguments);};}
 
   /* ===== varredura por quadro: IA, token, regen, marcos passivos ===== */
   let tAcc=0,ultimoSt=null;

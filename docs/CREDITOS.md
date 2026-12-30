@@ -1,4 +1,8 @@
-# Créditos de sons e texturas
+# Créditos
+
+Roteiro, Criação e Direção por Felipe Malorgio.
+
+Créditos no jogo (Quem fez) listam só material presente no jogo. CC0 usado: sons gravados do Freesound, texturas Poly Haven/ambientCG, MakeHuman e Universal Animation Library, conforme seções abaixo. Material só de prévia, futuro ou removido não entra nos créditos do jogo.
 
 ## Sons
 
