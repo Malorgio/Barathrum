@@ -57,5 +57,23 @@ lojaProfetaAbre:{
     };
     V8.abreLoja.__profeta=true;
   }
+
+  /* a interação E do Profeta exige calmo+noAlto; na prova no app, colado
+     nele, nenhum prompt aparecia. Em Lumia, perto dele, a banca abre. */
+  try{
+    const LU2=V8.lumia;
+    for(const i of interactables){
+      if(/Profeta/.test(String(i.label||''))&&!i.__profeta){
+        const cond0=i.cond;
+        i.cond=()=>{
+          if(player.zone!=='lumia')return cond0?cond0():true;
+          const d=Math.hypot(player.pos.x-LU2.cx,player.pos.z-(LU2.cz+37.1));
+          return d<4.5;
+        };
+        i.__profeta=true;
+        console.log('loja profeta: interacao liberada em Lumia: '+i.label);
+      }
+    }
+  }catch(e){console.warn('loja profeta interacao',e);}
   console.log('loja profeta: entrada Lumia destravada, banca com log');
 }
