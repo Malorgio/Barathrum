@@ -110,9 +110,60 @@
     return true;
   }
 
+  /* caminho direto no DOM: se o embrulho nao ficar por cima (ordem de
+     avaliacao dos modulos), a pausa aberta e corrigida na tela.
+     Idempotente; o botao de comandos fica escondido para ser clicado
+     pela tela unica. */
+  function transformaPausa() {
+    var pa = document.getElementById('v8pausa');
+    if (!pa || !pa.classList.contains('open')) return;
+    var c = pa.firstChild; if (!c) return;
+    var gd = c.querySelector('.guarda');
+    if (gd && /Vida |Lume /.test(gd.textContent)) {
+      gd.textContent = gd.textContent.split('  ·  ')
+        .filter(function (t) { return !/^Vida /.test(t) && !/^Lume /.test(t); })
+        .join('  ·  ');
+      console.log('pausa: ' + gd.textContent);
+    }
+    var botoes = Array.prototype.slice.call(c.querySelectorAll('button.o'));
+    var acha = function (re) { return botoes.find(function (b) { return re.test(b.textContent); }); };
+    var inv = acha(/^Mochila/); if (inv) inv.textContent = 'Inventário';
+    var mapa = acha(/^Mapa$/); if (mapa) mapa.remove();
+    var sair = acha(/^Voltar ao título$/); if (sair) sair.textContent = 'Sair';
+    var cfg = acha(/^Configura/);
+    var cmd = acha(/^Comandos$/);
+    if (cmd) cmd.style.display = 'none';
+    if (cfg && cmd && !cfg.dataset.telaUnica) {
+      cfg.dataset.telaUnica = '1';
+      cfg.textContent = 'Configurações e comandos';
+      cfg.onclick = function () {
+        cmd.click();
+        var h2 = pa.querySelector('h2');
+        if (h2) h2.textContent = 'Configurações e comandos';
+        var L = pa.querySelector('#v8cl');
+        if (L && V8.ajustes && !L.querySelector('[data-ajustes-juntos]')) {
+          var h3 = document.createElement('h3');
+          h3.textContent = 'Configurações';
+          h3.setAttribute('data-ajustes-juntos', '1');
+          L.appendChild(h3);
+          var caixa = document.createElement('div');
+          V8.ajustes(caixa);
+          while (caixa.firstChild) L.appendChild(caixa.firstChild);
+        }
+        if (L) Array.prototype.forEach.call(L.querySelectorAll('.v8r > span'), function (sp) {
+          if (/^Mochila/.test(sp.textContent) && sp.firstChild) sp.firstChild.textContent = sp.firstChild.textContent.replace(/^Mochila/, 'Inventário');
+        });
+        console.log('pausa: configuracoes e comandos numa tela so');
+      };
+    }
+    Array.prototype.forEach.call(c.querySelectorAll('button.o'), function (b, i) {
+      if (b.style.display !== 'none') { b.dataset.pausaAtalho = String(i + 1); b.title = 'Tecla ' + (i + 1); }
+    });
+  }
+
   instala(); observaEquip();
   /* vigia: boot longo e embrulho tardio do 89zzz18 */
-  var t = setInterval(function () { instala(); observaEquip(); }, 700);
+  var t = setInterval(function () { instala(); observaEquip(); transformaPausa(); }, 700);
   setTimeout(function () { clearInterval(t); }, 600000);
   console.log('pausa/inventario: sem vida/lume, sem mapa, sair, tela unica, bau de madeira');
 })();
