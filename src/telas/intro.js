@@ -48,13 +48,13 @@ raf(anda);}
   intro.addEventListener('ended',()=>{if(E!=='intro')return;E='lago';lago.play().catch(()=>{});cg.classList.add('corta','lago');logo();libera();poe(CH,'1');});
   let tentativasVideo=0;intro.addEventListener('error',()=>{if(E!=='intro'&&E!=='preto')return;erro='vídeo';console.log('abertura: erro de video, tentativa '+tentativasVideo);if(tentativasVideo<2&&E==='preto'){tentativasVideo++;st(()=>{try{intro.load();}catch(e){}},350);}else if(E==='preto')direto('erro de video');});
   async function comeca(){if(teste){E='fora';cg.classList.add('lago');libera();return;}
-    liga();const vai=!!intro.canPlayType('video/mp4');
-    console.log('abertura: comeca estado='+E+' video='+(vai?'mp4':'sem mp4'));
+    liga();const vai=!!(intro.canPlayType('video/webm; codecs="vp9"')||intro.canPlayType('video/mp4; codecs="avc1.640028"'));
+    console.log('abertura: comeca estado='+E+' video='+(vai?'webm/mp4':'sem codec')+' src='+(intro.currentSrc||intro.src));
     if(!vai)cg.classList.add('corta','lago');
     /* som e logo abrem em paralelo: nunca seguram o vídeo nem liberam o menu antes da hora */
     const som=(async()=>{try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});const l=LOGO.abre();if(ac)await abre(['musica','pedra','ferro','final','tabua','agua','vento']);await l;
       if(E==='intro'){toca(intro.currentTime,0);if(intro.currentTime>=T.agua){cama();sopra(1,1);}}else if(E==='lago'){toca(T.ambiente,1.2);cama();sopra(1,1);}}catch(e){erro=e.message;console.warn('introdução: '+e.message);}})();
-    if(!vai){await som;if(E==='preto')direto('sem mp4');return;}
+    if(!vai){await som;if(E==='preto')direto('sem codec de video');return;}
     for(let vez=0;vez<3&&E==='preto';vez++){await pronto(intro);if(E!=='preto')return;
       try{intro.muted=true;await intro.play();break;}catch(e){erro='vídeo: '+e.message;console.log('abertura: play recusado vez '+vez+' '+e.message);if(vez<2){tentativasVideo++;try{intro.load();}catch(_){}await new Promise(r=>st(r,350));}else{direto('play recusado');return;}}}
     if(E!=='preto')return;
