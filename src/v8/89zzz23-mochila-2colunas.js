@@ -40,7 +40,16 @@
     '.v8pvbig img{max-width:100%;max-height:250px;object-fit:contain;',
     'filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}',
     '@media(max-width:980px){.v8inv{grid-template-columns:1fr!important}',
-    '.v8inv .v8fi{border-left:0;padding-left:0}}'
+    '.v8inv .v8fi{border-left:0;padding-left:0}}',
+    /* tela real da mochila (.mz, 1440x900): grade+cinto esquerda, ficha direita */
+    '.mz{font-family:var(--cm-f-serif)!important}',
+    '.mz .pj{display:none!important}',
+    '.mz .fi{left:792px!important;width:500px!important}',
+    '.mz::before{content:"";position:absolute;left:700px;top:56px;bottom:56px;width:1px;',
+    'background:rgba(201,162,94,.28)}',
+    '.mz::after{content:"";position:absolute;left:696px;top:50%;width:9px;height:9px;',
+    'transform:rotate(45deg);border:1px solid var(--cm-gold,#c9a25e);background:#e89646;',
+    'box-shadow:inset 0 0 0 2.5px #171310}'
   ].join('');
   document.head.appendChild(css);
 
