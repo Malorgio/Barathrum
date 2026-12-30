@@ -88,7 +88,7 @@ function garante(rel,urgente){
 }
 function preBusca(){
   let faltam=0,bytes=0;
-  const ordem=[...MANIFESTO].sort((a,b)=>{const g=r=>r.endsWith('.js')&&!r.includes('/')?0:r.startsWith('hud/')?1:r.startsWith('itens/')?2:r.startsWith('plantas/')?3:4;return g(a[0])-g(b[0])||a[1]-b[1];});
+  const ordem=[...MANIFESTO].sort((a,b)=>{const g=r=>r.startsWith('hud/')?0:r.startsWith('itens/')?1:r.startsWith('plantas/')?2:r.endsWith('.js')&&!r.includes('/')?3:4; /* ícone primeiro: mochila não espera pacote de região */return g(a[0])-g(b[0])||a[1]-b[1];});
   for(const [rel,tam] of ordem)if(!completo(rel)){faltam++;bytes+=tam;garante(rel,false);}
   log('dados: pré-busca de '+faltam+' arquivos ('+Math.round(bytes/1048576)+' MB); resto já local');
   return {faltam,bytes};
