@@ -21,7 +21,7 @@
       const m=(img.getAttribute('src')||'').match(/dados\/itens\/([a-z]+)_(.+?)\.png/);
       return m?m[1]+':'+m[2]:null;
     };
-    let vigia=null,tentativas=0,ultimoLog='';
+    let vigia=null,tentativas=0,ultimoLog='',pontePedida='';
     const DICAS=[
       'Frio e roupa molhada derrubam você: seque-se e aqueça-se junto a uma fogueira.',
       'Com arco, botão direito mira e segurar o esquerdo puxa a corda. Corda cheia acerta mais firme.',
@@ -51,6 +51,17 @@
       if(!img||!PS.classList.contains('item'))return;
       img.style.display='block';img.style.opacity='1';img.style.visibility='visible';
       const k=chaveDe(img),src=img.getAttribute('src')||'';
+      /* ponte do app de teste: lê o PNG no processo principal e devolve data URL.
+         O pedido file:// redirecionado para o cache falhava no <img> mesmo com o
+         arquivo completo no disco (prova: a:placa e p:grevasPlaca quebrados). */
+      if(k&&window.barathrumDados&&src.includes('dados/itens/')&&pontePedida!==k){
+        pontePedida=k;
+        const rel=src.slice(src.indexOf('dados/')).split('?')[0];
+        window.barathrumDados.dataUrl(rel).then(u=>{
+          if(u&&PS.classList.contains('item')){img.src=u;log('loading carta: imagem via ponte '+k);}
+          else log('loading carta: ponte sem imagem '+k);
+        }).catch(e=>console.warn('loading carta ponte',k,e));
+      }
       if(img.complete&&img.naturalWidth>1){
         log('loading carta: imagem central pronta '+(k||src.slice(0,60))+' '+img.naturalWidth+'x'+img.naturalHeight);
         if(vigia){clearInterval(vigia);vigia=null;}
@@ -68,7 +79,7 @@
             else if(V8.icone){const u=V8.icone(k);if(u&&u.startsWith('data:')){img.src=u;log('loading carta: retry desenho interno '+k);}else tentativas=1;}
           }catch(e){console.warn('loading carta retrato',k,e);}
         }else if(tentativas>2){
-          log('loading carta: imagem central NAO pintou '+(k||src));
+          log('loading carta: imagem central NAO pintou '+(k||src)+' atual='+(img.currentSrc||'').slice(0,90));
           if(vigia){clearInterval(vigia);vigia=null;}
         }
       }
@@ -76,7 +87,7 @@
     const _le=V8.lePassagem;
     if(_le)V8.lePassagem=function(nome){
       const r=_le.apply(this,arguments);
-      tentativas=0;ultimoLog='';rodape();
+      tentativas=0;ultimoLog='';pontePedida='';rodape();
       if(vigia)clearInterval(vigia);
       garante();
       vigia=setInterval(garante,250);

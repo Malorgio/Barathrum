@@ -94,7 +94,23 @@ function preBusca(){
   return {faltam,bytes};
 }
 function createWindow(){
-  const {BrowserWindow,Menu,shell,session}=electron;
+  const {BrowserWindow,Menu,shell,session,ipcMain}=electron;
+  /* imagem central do loading: o PNG existe completo no cache, mas o pedido
+     file:// redirecionado falhava no <img>. A ponte lê o arquivo no processo
+     principal e devolve data URL; rel validado, só dentro de dados/. */
+  ipcMain.removeHandler('barathrum-dados-data-url');
+  ipcMain.handle('barathrum-dados-data-url',async(_e,rel)=>{
+    rel=String(rel||'').replace(/^dados\//,'').split('?')[0].split('#')[0];
+    if(!rel||rel.includes('..')||!TAM.has(rel))return null;
+    if(!completo(rel))await garante(rel,true);
+    const local=completo(rel);if(!local)return null;
+    const mime=rel.endsWith('.png')?'image/png':rel.endsWith('.jpg')?'image/jpeg':rel.endsWith('.webm')?'video/webm':'application/octet-stream';
+    try{const b=fs.readFileSync(local);log('dados ponte: '+rel+' '+b.length+' bytes');return 'data:'+mime+';base64,'+b.toString('base64');}
+    catch(err){log('dados ponte falhou: '+rel+' '+err.message);return null;}
+  });
+  session.defaultSession.webRequest.onErrorOccurred({urls:['file://*/dados/*']},det=>{
+    log('dados erro: '+det.error+' '+det.resourceType+' '+det.url.split('/dados/').pop());
+  });
   session.defaultSession.webRequest.onBeforeRequest({urls:['file://*/dados/*']},(det,cb)=>{
     let rel,reqPath;try{reqPath=decodeURIComponent(new URL(det.url).pathname);rel=reqPath.split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
     if(!rel||rel.includes('..'))return cb({});
@@ -107,7 +123,7 @@ function createWindow(){
   });
   win=new BrowserWindow({width:1440,height:900,minWidth:960,minHeight:600,
     backgroundColor:'#0a0705',title:'BARATHRUM',fullscreenable:true,autoHideMenuBar:true,
-    webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true}});
+    webPreferences:{nodeIntegration:false,contextIsolation:true,sandbox:true,preload:path.join(__dirname,'preload.js')}});
   win.webContents.on('console-message',(e,l,m)=>{try{fs.appendFileSync(path.join(__dirname,'..','barathroll-log.txt'),l+' '+m+'\n');}catch(_){}});
   win.webContents.on('did-fail-load',(e,c,d,u)=>log('fail '+c+' '+d+' '+u));
   win.loadFile(path.join(__dirname,'index.html'));
@@ -126,7 +142,7 @@ if(electron&&electron.app){
      a correção já gravada no disco) e duas instâncias brigavam pelo cache */
   if(!app.requestSingleInstanceLock()){app.quit();}
   else app.on('second-instance',()=>{if(win){if(win.isMinimized())win.restore();win.focus();}});
-  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo prova-real-v3\n');}catch(e){}preBusca();createWindow();});
+  app.whenReady().then(()=>{baseCache=path.join(app.getPath('userData'),'dados');inicio=Date.now();try{fs.writeFileSync(path.join(__dirname,'..','barathroll-log.txt'),'inicio main-novo prova-real-v4\n');}catch(e){}preBusca();createWindow();});
   app.on('window-all-closed',()=>app.quit());
   app.on('activate',()=>{if(electron.BrowserWindow.getAllWindows().length===0)createWindow();});
 }
