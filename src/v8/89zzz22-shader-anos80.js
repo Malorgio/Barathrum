@@ -224,9 +224,14 @@
     pronto = false;
     console.log('shader80s: desligado, cena como antes');
   }
-  V8.shader80s = { liga, desliga, uniforms: S80,
-    fps: () => fpsAtual,
-    get ligado() { return S80.ligado && pronto; } };
+  /* V8 nasce nos módulos data-p, depois deste overlay: registra quando existir */
+  const registra = setInterval(() => {
+    if (typeof V8 === 'undefined') return;
+    clearInterval(registra);
+    V8.shader80s = { liga, desliga, uniforms: S80,
+      fps: () => fpsAtual,
+      get ligado() { return S80.ligado && pronto; } };
+  }, 250);
 
   /* espera o mundo existir; overlay tardio, sem tocar no loop */
   const espera = setInterval(() => {
