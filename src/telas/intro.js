@@ -1,6 +1,6 @@
 /* INTRODUÇÃO E SOM DO TÍTULO (aprovada por Felipe em 24/12/2026; prévia e medidas em previas/introducao/ROTEIRO.md).
    Estúdio, logo na forja, lago e menu, com a marcha. A imagem é vídeo e o som corre no próprio relógio: os dois seguem mesmo com o código do jogo montando.
-   Primeira vez: passa inteira. Depois: qualquer tecla pula. Voltar ao título, recarregar ou pedir menos movimento: vai direto ao lago.
+   Enter corta a espera e vai direto ao menu, sempre. Depois de vista: qualquer tecla pula. Voltar ao título, recarregar ou pedir menos movimento: vai direto ao lago.
    Usa os relógios de verdade do navegador, guardados aqui antes de carga.html trocar por uma fila. */
 window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTimeout.bind(W),si=W.setInterval.bind(W),ci=W.clearInterval.bind(W),$=s=>document.querySelector(s),cg=$('#cg'),intro=$('#cg .in'),lago=$('#cg .la');
   /* segundos. O laço da música recomeça num ponto em que as duas voltas são idênticas */
@@ -61,7 +61,7 @@ window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTi
   for(const t of['pointerdown','keydown'])W.addEventListener(t,acorda,true);
   const I={dados:'',T,ui:UI,comeca,sai,chega,avisa:f=>menu?f():avisos.push(f),
     /* carga.html entrega aqui o que ela tranca: devolve true enquanto a tecla for da introdução */
-    tecla(e){if(E==='intro'&&!menu&&vista&&!e.repeat&&(e.type==='keydown'||e.type==='pointerdown'))pula();return!menu;},
+    tecla(e){if(!menu&&!e.repeat&&e.type==='keydown'&&(e.key==='Enter'||e.code==='Enter'||e.code==='NumpadEnter')){console.log('abertura: Enter cortou a espera, menu direto');if(E==='intro')pula();else if(E==='preto'){pulou=true;direto();}return true;}if(E==='intro'&&!menu&&vista&&!e.repeat&&(e.type==='keydown'||e.type==='pointerdown'))pula();return!menu;},
     volume(v){volume=v;if(ac)mestre.gain.setTargetAtTime(nivel(),ac.currentTime,.04);},
     fecha(){E='fora';LOGO.fecha();poe(CH,'1');cala(.3);for(const v of[intro,lago]){v.pause();v.removeAttribute('src');v.load();}for(const k in B)delete B[k];},
     get menu(){return menu;},get estado(){return{E,menu,vista,pulou,nasce,erro,t:+intro.currentTime.toFixed(2),lago:+lago.currentTime.toFixed(2),som:ac&&ac.state,tSom:I.tSom,maior:I.maior&&Math.round(I.maior*1000),toca:!!fonte,desvio:ac&&fonte?Math.round((ac.currentTime-zero-intro.currentTime)*1000):null};}};
