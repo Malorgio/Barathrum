@@ -29,7 +29,7 @@ lockParryCooldown:{
   let parrySegurado=false;
   const abreParry=()=>{
     encara();
-    if(player.st>=14&&parryT<=0&&player.atkT<=0&&player.rollT<=0&&!player.dead){
+    if(player.st>=14&&player.atkT<=0&&player.rollT<=0&&!player.dead){
       parryT=.15;parrySegurado=true;
       console.log('parry: botao direito apertado, janela 0.15s, guarda segurada'+(alvo()?', de frente para '+alvo().name:''));
     }
@@ -101,9 +101,13 @@ lockParryCooldown:{
     resta:Math.max(0,proximoAtaque-performance.now()/1000),familia:familia()});
 
   /* ---- tempo de carga e orientação contínua ---- */
-  let cargaT=0;
+  let cargaT=0,guardava=false;
   {const o=V8.tickPoderes;V8.tickPoderes=function(dt){o(dt);
     if(player.charging&&player.atkT<=0)cargaT+=dt;else cargaT=0;
+    /* input real nao passa por V8.acao: vigia a subida da guarda */
+    if(player.blocking&&!guardava&&WEAPONS[player.weapon]&&WEAPONS[player.weapon].type!=='ranged')abreParry();
+    if(!player.blocking)parrySegurado=false;
+    guardava=!!player.blocking;
     encara();
   };}
 
