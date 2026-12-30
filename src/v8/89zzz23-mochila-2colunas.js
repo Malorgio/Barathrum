@@ -25,12 +25,9 @@
     '.v8inv .v8re{max-width:624px;margin:14px auto 0;grid-template-columns:repeat(5,auto);',
     'justify-content:space-between;gap:2px 18px;font-family:var(--cm-f-serif)}',
     '.v8inv .v8re dt,.v8inv .v8re dd{display:inline}',
-    /* coluna direita: divisor fino dourado com losango de chama, como o preview */
-    '.v8inv .v8fi{position:relative;border-left:1px solid rgba(201,162,94,.28);',
-    'padding-left:36px;text-align:center;font-family:var(--cm-f-serif)}',
-    '.v8inv .v8fi::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;',
-    'transform:rotate(45deg);border:1px solid var(--cm-gold,#c9a25e);background:#e89646;',
-    'box-shadow:inset 0 0 0 2.5px #171310}',
+    /* coluna direita sem linha divisoria (Felipe, 30/12): so o respiro */
+    '.v8inv .v8fi{position:relative;padding-left:36px;text-align:center;',
+    'font-family:var(--cm-f-serif)}',
     '.v8inv .v8fi h3{font-size:30px!important;margin-top:10px}',
     '.v8inv .v8fi dl{text-align:left;margin-top:18px}',
     '.v8inv .v8fi .fl{max-width:340px;margin:16px auto}',
@@ -44,12 +41,7 @@
     /* tela real da mochila (.mz, 1440x900): grade+cinto esquerda, ficha direita */
     '.mz{font-family:var(--cm-f-serif)!important}',
     '.mz .pj{display:none!important}',
-    '.mz .fi{left:792px!important;width:500px!important}',
-    '.mz::before{content:"";position:absolute;left:700px;top:56px;bottom:56px;width:1px;',
-    'background:rgba(201,162,94,.28)}',
-    '.mz::after{content:"";position:absolute;left:696px;top:50%;width:9px;height:9px;',
-    'transform:rotate(45deg);border:1px solid var(--cm-gold,#c9a25e);background:#e89646;',
-    'box-shadow:inset 0 0 0 2.5px #171310}'
+    '.mz .fi{left:792px!important;width:500px!important}'
   ].join('');
   document.head.appendChild(css);
 
