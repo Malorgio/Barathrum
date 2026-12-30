@@ -11,9 +11,13 @@
   if (window.__pausaInventario) return;
   window.__pausaInventario = true;
 
+  var montaAtual = null;
   function instala() {
     if (!window.V8 || !V8.montaPausa) return false;
-    if (V8.montaPausa.__pausaInventario) return true;
+    /* o overlay da pausa util (89zzz18) embrulha montaPausa depois
+       deste script: se o embrulho de cima nao e o nosso, embrulha de
+       novo por cima, senao ele re-adiciona Vida/Lume/Mapa */
+    if (V8.montaPausa === montaAtual) return true;
     var _monta = V8.montaPausa;
     var monta = function (pa, opts) {
       _monta(pa, opts);
@@ -61,6 +65,7 @@
         Array.prototype.map.call(c.querySelectorAll('button.o'), function (b) { return b.textContent; }).join(', '));
     };
     monta.__pausaInventario = true;
+    montaAtual = monta;
     V8.montaPausa = monta;
     return true;
   }
@@ -105,10 +110,9 @@
     return true;
   }
 
-  if (!instala() || !observaEquip()) {
-    var t = setInterval(function () { if (instala() && observaEquip()) clearInterval(t); }, 500);
-    /* o boot com dados pode passar de 30s: a espera e longa */
-    setTimeout(function () { clearInterval(t); }, 600000);
-  }
+  instala(); observaEquip();
+  /* vigia: boot longo e embrulho tardio do 89zzz18 */
+  var t = setInterval(function () { instala(); observaEquip(); }, 700);
+  setTimeout(function () { clearInterval(t); }, 600000);
   console.log('pausa/inventario: sem vida/lume, sem mapa, sair, tela unica, bau de madeira');
 })();
