@@ -1,11 +1,14 @@
-/* ---------- LOJAS EM GRID + DISPLAY DO ITEM (Felipe, 30/12, branch Muse) ----------
+/* ---------- LOJAS EM GRID + DISPLAY + CONFIRMAÇÃO (Felipe, 30/12, branch Muse) ----------
    Felipe: "as lojas precisam ser em grid de itens igual a mochila" +
    display de informações do item inspirado no layout Diablo, com
-   tipografia e design do Barathrum. Só diagramar: nenhum elemento,
-   fonte ou forma nova — slot, divisor com losango de chama, serifada
-   (--cm-f-serif) e cores de raridade são os que já existem no jogo.
+   tipografia e design do Barathrum + modal pequeno de confirmação de
+   compra/venda inspirado em Dark Souls, sem cobrir a tela. Só
+   diagramar: nenhum elemento, fonte ou forma nova — slot, divisor com
+   losango de chama, serifada (--cm-f-serif), botão .v8b, fundo do
+   painel da banca e cores de raridade são os que já existem no jogo.
    Overlay tardio: embrulha renderMarket e reorganiza o DOM já ligado
-   (clique escolhe, duplo clique compra/vende, abas e conserto intactos). */
+   (clique escolhe, abas e conserto intactos; comprar/vender, pelo
+   botão ou duplo clique, passa antes pela confirmação). */
 (function () {
   if (window.__lojasGrid) return;
   window.__lojasGrid = true;
@@ -63,10 +66,133 @@
     '.v8m .v8fi .fl{max-width:340px;margin:16px auto;font-style:italic}',
     '.v8m .v8ac{justify-content:center;position:sticky;bottom:0;padding:10px 0 4px;',
     'background:linear-gradient(0deg,rgba(6,5,4,.96) 70%,transparent)}',
+    /* confirmação compra/venda: caixa pequena centrada, sem véu sobre a tela;
+       fundo/botão/fonte/losango são os da banca e da mochila aprovada */
+    '#marketBox .v8conf{position:fixed;left:50%;top:50%;z-index:40;width:min(380px,88vw);',
+    'transform:translate(-50%,-50%);text-align:center;padding:24px 28px 20px;',
+    'font-family:var(--cm-f-serif)!important;color:var(--cm-text);',
+    'border:1px solid var(--cm-line-hi);',
+    'background:linear-gradient(180deg,#1a1513,#120e0d 40%,#0b0908);',
+    'box-shadow:0 24px 70px rgba(0,0,0,.85),inset 0 1px 0 var(--cm-spec)}',
+    '#marketBox .v8conf::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;',
+    'transform:translateX(-50%) rotate(45deg);border:1px solid var(--cm-gold,#c9a25e);',
+    'background:#e89646;box-shadow:inset 0 0 0 2.5px #171310}',
+    '#marketBox .v8conf-ic{height:72px;display:flex;align-items:center;justify-content:center}',
+    '#marketBox .v8conf-ic img{max-width:100%;max-height:72px;object-fit:contain;',
+    'filter:drop-shadow(0 8px 10px rgba(0,0,0,.65))}',
+    '#marketBox .v8conf-q{font-size:20px;line-height:1.4;color:var(--cm-title);margin:10px 0 18px}',
+    '#marketBox .v8conf-ac{display:flex;justify-content:center;gap:14px}',
+    '#marketBox .v8conf-ac .v8b{min-width:104px;font-family:var(--cm-f-serif)!important}',
     '@media(max-width:980px){.v8m{grid-template-columns:1fr!important}',
     '.v8m .v8fi{border-left:0;padding-left:0}.v8m .v8li{grid-template-columns:repeat(4,minmax(0,1fr))}}'
   ].join('');
   document.head.appendChild(css);
+
+  /* modal pequeno de confirmação, à maneira Dark Souls: pergunta curta,
+     Sim/Não, Esc ou clique fora volta sem mexer em nada */
+  function confirma(el, pergunta, icone, aoConfirmar, voltaFoco) {
+    var velho = el.querySelector('.v8conf');
+    if (velho) velho.remove();
+    var caixa = document.createElement('div');
+    caixa.className = 'v8conf';
+    caixa.setAttribute('role', 'alertdialog');
+    caixa.setAttribute('aria-label', pergunta);
+    if (icone) {
+      var ic = document.createElement('div');
+      ic.className = 'v8conf-ic';
+      var img = document.createElement('img');
+      img.alt = '';
+      img.draggable = false;
+      img.src = icone;
+      ic.appendChild(img);
+      caixa.appendChild(ic);
+    }
+    var q = document.createElement('p');
+    q.className = 'v8conf-q';
+    q.textContent = pergunta;
+    caixa.appendChild(q);
+    var ac = document.createElement('div');
+    ac.className = 'v8conf-ac';
+    var sim = document.createElement('button');
+    sim.className = 'v8b';
+    sim.textContent = 'Sim';
+    var nao = document.createElement('button');
+    nao.className = 'v8b';
+    nao.textContent = 'Não';
+    ac.appendChild(sim);
+    ac.appendChild(nao);
+    caixa.appendChild(ac);
+    el.appendChild(caixa);
+
+    function fecha() {
+      document.removeEventListener('pointerdown', fora, true);
+      caixa.remove();
+    }
+    function cancela() {
+      fecha();
+      if (voltaFoco && voltaFoco.focus) voltaFoco.focus();
+    }
+    function fora(e) {
+      if (!caixa.contains(e.target)) {
+        e.preventDefault();
+        e.stopPropagation();
+        cancela();
+      }
+    }
+    sim.onclick = function () { fecha(); aoConfirmar(); };
+    nao.onclick = cancela;
+    caixa.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancela(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault(); e.stopPropagation();
+        (document.activeElement === sim ? nao : sim).focus();
+      } else if (e.key === 'Enter' || e.key === ' ') e.stopPropagation();
+    });
+    document.addEventListener('pointerdown', fora, true);
+    sim.focus();
+    console.log('lojas grid: confirmação aberta — ' + pergunta);
+  }
+
+  /* comprar/vender pede confirmação antes; sem estoque, podre ou sem
+     Lume para um, o aviso do jogo aparece direto, sem modal inútil */
+  function ligaConfirmacao(el) {
+    var botoes = el.querySelectorAll('.v8ac [data-n]');
+    var principal = botoes[0];
+    if (!principal) return;
+    var verbo = /Vender/.test(principal.textContent) ? 'Vender' : 'Comprar';
+    var unit = parseInt((principal.textContent.match(/(\d+)/) || [])[1], 10) || 0;
+    var h3 = el.querySelector('.v8fi h3');
+    var nome = h3 ? h3.textContent : '';
+    var pv = el.querySelector('.v8pvbig img');
+    var icone = pv && (pv.src || pv.getAttribute('src'));
+    var semLume = verbo === 'Comprar' && window.player &&
+      typeof player.coins === 'number' && unit > 0 && player.coins < unit;
+
+    function pergunta(n) {
+      var total = unit * n;
+      return verbo + ' ' + (n > 1 ? n + ' × ' : '') + nome +
+        (total ? ' por ' + total + ' Lume' : '') + '?';
+    }
+    botoes.forEach(function (b) {
+      var orig = b.onclick;
+      if (!orig || b.__conf) return;
+      b.__conf = true;
+      b.onclick = function (ev) {
+        if (semLume) return orig.call(b, ev);
+        var n = parseInt(b.dataset.n, 10) || 1;
+        confirma(el, pergunta(n), icone, function () { orig.call(b, ev); }, b);
+      };
+    });
+    el.querySelectorAll('.v8li .v8l').forEach(function (b) {
+      var orig = b.ondblclick;
+      if (!orig || b.__conf) return;
+      b.__conf = true;
+      b.ondblclick = function (ev) {
+        if (semLume || b.classList.contains('no')) return orig.call(b, ev);
+        confirma(el, pergunta(1), icone, function () { orig.call(b, ev); }, b);
+      };
+    });
+  }
 
   function transforma() {
     var el = document.getElementById('marketBox');
@@ -143,6 +269,8 @@
         if (alvo) { e.preventDefault(); alvo.focus(); alvo.click(); }
       });
     }
+
+    ligaConfirmacao(el);
 
     console.log('lojas grid: ' + slots.length + ' itens em grade, display do item a direita');
   }
