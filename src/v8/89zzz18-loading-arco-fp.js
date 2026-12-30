@@ -102,13 +102,46 @@
     console.log('loading carta: vigia da imagem central ativa; rodape com dica util, emblema menor');
   }
 
-  /* ---- arco em primeira pessoa: fora do retículo ---- */
+  /* ---- pacotes de cenário pela ponte: script file:// redirecionado para o
+     cache falhava em silêncio e a Lagoa ficava sem píer/ruína/Capela, com o
+     pedido repetindo para sempre. Pacote até 12 MB vem pela ponte do app
+     (arquivo completo no disco, data URL) e é executado aqui; maior que isso
+     segue pelo script normal. Sem ponte (navegador), nada muda. ---- */
+  if(window.barathrumDados&&window.__pacote&&!window.__pacote.__ponte){
+    const orig=window.__pacote,cachePac=new Map();
+    const viaPonte=n=>{
+      if(cachePac.has(n))return cachePac.get(n);
+      const p=(async()=>{
+        const u=await window.barathrumDados.dataUrl(n+'.js');
+        if(!u)throw new Error('ponte sem '+n+'.js');
+        const b64=u.slice(u.indexOf(',')+1);
+        if(b64.length>16*1024*1024)throw new Error('pacote grande demais para ponte: '+n);
+        const bin=atob(b64),bytes=new Uint8Array(bin.length);
+        for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+        const txt=new TextDecoder('utf-8').decode(bytes);
+        (0,eval)(txt);
+        const A=(window.__PAC||{})[n];
+        if(!A)throw new Error('pacote '+n+' nao registrou __PAC');
+        delete window.__PAC[n];
+        console.log('pacote via ponte: '+n+' '+txt.length+' chars');
+        return A;
+      })().catch(e=>{cachePac.delete(n);console.log('pacote via ponte falhou: '+n+' '+e.message+', script normal');return orig(n);});
+      cachePac.set(n,p);return p;
+    };
+    viaPonte.__ponte=true;
+    window.__pacote=viaPonte;
+    console.log('pacotes: ponte ativa para cenario (lagoa, lumia, serras)');
+  }
+
+  /* ---- arco em primeira pessoa: fora do retículo ----
+     Prova de tela 30/12: a correção rodava, mas módulo posterior de mãos em
+     primeira pessoa repunha o arco no centro (grip sobre o retículo, flecha
+     solta). Por isso a correção se registra por último: qualquer poseAll
+     atribuído depois é envolvido e a postura do arco é reaplicada no fim. */
   if(V8.poseAll&&V8.alcanca&&V8.mira){
     const V=()=>new T3.Vector3(),S=V(),T=V(),F=V(),D=V(),U=V();
     let logou=false;
-    const _pose=V8.poseAll;
-    V8.poseAll=function(dt){
-      _pose(dt);
+    const corrigeArco=function(dt){
       if(!(dt>0)||!started||player.dead||!(V8.fp>.5))return;
       const M=V8.ARMAS&&V8.ARMAS[player.weapon];
       if(!M||M[3]!=='arco'||!P||!P.sword||!P.sword.visible)return;
@@ -119,13 +152,15 @@
       F.set(Math.sin(yaw),V8.miraY?V8.miraY():0,Math.cos(yaw)).normalize();
       D.set(F.z,0,-F.x).normalize(); /* direita do corpo */
       const pu=V8.puxada?V8.puxada():0;
-      /* mão esquerda: grip à esquerda e abaixo do centro, braço esticado sem cruzar a mira */
+      /* mão esquerda: grip bem à esquerda e abaixo do centro, como nas
+         referências: braço esticado sem cruzar a mira */
       P.armL.updateWorldMatrix(true,false);S.setFromMatrixPosition(P.armL.matrixWorld);
-      T.copy(S).addScaledVector(F,.85).addScaledVector(D,-.48);T.y=S.y-.22;
+      T.copy(S).addScaledVector(F,.72).addScaledVector(D,-.62);T.y=S.y-.34;
       V8.alcanca(P,1,T,w);
-      /* mão direita: corda perto do queixo, à direita do centro, nunca sobre o retículo */
+      /* mão direita: corda baixa à direita, longe da câmera para não virar
+         mão gigante sobre o centro */
       P.armR.updateWorldMatrix(true,false);S.setFromMatrixPosition(P.armR.matrixWorld);
-      const mao=T.copy(S).addScaledVector(F,.30-.18*pu).addScaledVector(D,.12);mao.y=S.y-.06;
+      const mao=T.copy(S).addScaledVector(F,.48-.20*pu).addScaledVector(D,.34);mao.y=S.y-.28;
       if(P.em)P.em.mao=mao.clone();
       V8.alcanca(P,0,mao,w);
       /* arco inclinado: ponta de cima cai para a esquerda, fora do ponto de mira */
@@ -143,6 +178,16 @@
       }
       if(!logou){logou=true;console.log('arco fp: postura fora da mira, grip a esquerda e arco inclinado');}
     };
+    let atual=V8.poseAll;
+    const envolve=fn=>function(dt){const r=fn.call(this,dt);corrigeArco(dt);return r;};
+    atual=envolve(atual);
+    try{
+      Object.defineProperty(V8,'poseAll',{
+        configurable:true,enumerable:true,
+        get:()=>atual,
+        set:fn=>{atual=envolve(fn);}
+      });
+    }catch(e){V8.poseAll=atual;console.warn('arco fp: poseAll sem trava de ordem',e);}
   }
 
 
