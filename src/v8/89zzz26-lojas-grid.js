@@ -120,6 +120,16 @@
       fi.insertBefore(caixa, fi.firstChild);
     }
 
+    /* ícone pinta depois (ponte/estúdio): sincroniza o preview com o slot */
+    var sincroniza = function () {
+      var pv = el.querySelector('.v8pvbig img');
+      var orig = el.querySelector('.v8li .v8l.on img, .v8li .v8l img');
+      if (pv && orig && orig.getAttribute('src') && pv.getAttribute('src') !== orig.getAttribute('src'))
+        pv.src = orig.getAttribute('src');
+    };
+    sincroniza();
+    [300, 900, 2000].forEach(function (t) { setTimeout(sincroniza, t); });
+
     /* setas andam na grade (5 colunas), Enter escolhe pelo botão mesmo */
     if (!el.__gridKeys) {
       el.__gridKeys = true;
