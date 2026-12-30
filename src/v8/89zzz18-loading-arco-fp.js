@@ -10,7 +10,7 @@
   const PS=document.getElementById('pas');
   if(PS){
     const css=document.createElement('style');
-    css.textContent=`#pas.item .peca{z-index:4;opacity:1!important;visibility:visible!important;background:radial-gradient(ellipse at 50% 50%,rgba(88,68,44,.34),rgba(0,0,0,0) 68%)}
+    css.textContent=`#pas canvas{height:13vh!important;bottom:2.2vh;right:2.4vw;opacity:.88}#pas.item canvas{height:11vh!important;left:2.2vw;bottom:2vh}#pas p{max-width:min(62vw,92vh);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}#pas.item .peca{z-index:4;opacity:1!important;visibility:visible!important;background:radial-gradient(ellipse at 50% 50%,rgba(88,68,44,.34),rgba(0,0,0,0) 68%)}
       #pas.item h1,#pas.item h2,#pas.item .fx,#pas.item .segue{z-index:5}`;
     document.head.appendChild(css);
     const GUERRA={'A Guerra das Medidas':'w:alabarda','O Cerco dos Afilhados':'w:lanca',
@@ -22,6 +22,29 @@
       return m?m[1]+':'+m[2]:null;
     };
     let vigia=null,tentativas=0,ultimoLog='';
+    const DICAS=[
+      'Frio e roupa molhada derrubam você: seque-se e aqueça-se junto a uma fogueira.',
+      'Com arco, botão direito mira e segurar o esquerdo puxa a corda. Corda cheia acerta mais firme.',
+      'Bloqueio só protege de frente. Aparar no instante do golpe abre o inimigo.',
+      'Comida de monstro pode vir infectada: cozinhar na fogueira mata a infecção.',
+      'Armadura tirada de morto pode vir imunda. Lavar-se com sabão limpa corpo e peça.',
+      'Lume sobe nível na fogueira azul. Morrer deixa o Lume onde você caiu.',
+      'Dentro de casa a arma fica guardada. Na chuva, teto mantém você seco.',
+      'Peso demais cansa e atrasa a esquiva. Jogue fora o que não vale o caminho.',
+      'Tenda e lenha fazem acampamento: fogo mantém você quente e seco na estrada.',
+      'Menu E sugere o remédio pela urgência e pelo que há na mochila. Em combate ele não abre.'
+    ];
+    let dicaI=0;try{dicaI=(+localStorage.getItem('barathrum-dica-loading')||0)%DICAS.length;}catch(e){}
+    const rodape=()=>{
+      const p=PS.querySelector('p');if(!p)return;
+      const t=(p.textContent||'').trim();
+      if(!DICAS.includes(t)){
+        p.textContent=DICAS[dicaI%DICAS.length];
+        dicaI++;try{localStorage.setItem('barathrum-dica-loading',String(dicaI%DICAS.length));}catch(e){}
+        console.log('loading rodape: dica util no lugar do texto vazio');
+      }
+    };
+
     const log=(m)=>{if(m!==ultimoLog){ultimoLog=m;console.log(m);}};
     const garante=()=>{
       const img=PS.querySelector('img.peca');
@@ -51,7 +74,7 @@
     const _le=V8.lePassagem;
     if(_le)V8.lePassagem=function(nome){
       const r=_le.apply(this,arguments);
-      tentativas=0;ultimoLog='';
+      tentativas=0;ultimoLog='';rodape();
       if(vigia)clearInterval(vigia);
       garante();
       vigia=setInterval(garante,250);
@@ -63,7 +86,7 @@
       const u=V8.iconeDe&&V8.iconeDe(k);
       if(u){const i=new Image();i.src=u;}
     }
-    console.log('loading carta: vigia da imagem central ativa');
+    console.log('loading carta: vigia da imagem central ativa; rodape com dica util, emblema menor');
   }
 
   /* ---- arco em primeira pessoa: fora do retículo ---- */
