@@ -15,17 +15,11 @@
   const SKI=[3,0,5,1,2,4];
   const HC=[0x17120e,0x2a1d14,0x4a3220,0x6b4a2c,0x7a3f22,0x8b8378];
   for(const o of CREATOR_OPTS){if(o[0]==='skin')o[2]=SK;if(o[0]==='hairColor')o[2]=HC;}
-  /* cabelos da criação: masculino sem ondulado/repartido/queixo/para trás/cuia/trança/coque/tonsura;
-     feminino é a mesma lista nova, mais trança e na altura do queixo */
-  const CAB_M=[['longo','Longo'],['curto','Curto'],['picado','Picado'],['repicado','Repicado'],['raspado','Raspado'],['viking','Lados raspados'],['moicano','Moicano'],['rabo','Rabo de cavalo'],['entradas','Entradas'],['careca','Careca']];
-  const CAB_F=[['longo','Longo'],['queixo','Na altura do queixo'],['curto','Curto'],['picado','Picado'],['repicado','Repicado'],['raspado','Raspado'],['viking','Lados raspados'],['moicano','Moicano'],['tranca','Trança'],['rabo','Rabo de cavalo'],['entradas','Entradas'],['careca','Careca']];
-  const cabLista=sex=>sex==='feminino'?CAB_F:CAB_M;
-  const cabValido=a=>{const L=cabLista(a.sex);if(!L.some(([v])=>v===a.hair))a.hair='curto';return a.hair;};
   const perto=(v,L)=>{if(L.includes(v))return v;const c=new THREE.Color(v);let b=L[0],bd=9;for(const q of L){const d=c.clone().sub(new THREE.Color(q));const s=hyp(d.r,d.g,d.b);if(s<bd){bd=s;b=q;}}return b;};
   const ap=player.appearance;ap.skin=perto(ap.skin,SK);ap.hairColor=perto(ap.hairColor,HC);
 
   /* ---- a aparência vai para o corpo que se vê ---- */
-  const look=a=>{cabValido(a);const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.hairColor,
+  const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.hairColor,
       girth:{magro:.92,normal:1,forte:1.06,pesado:1.2}[a.build]||1,wide:{magro:.95,normal:1,forte:1.08,pesado:1.1}[a.build]||1,
       hairLen:{longo:fem?.24:.18,tranca:.12,coque:.1,rabo:.12,repartido:.16,ondulado:.18,viking:.12,queixo:.12,careca:0,raspado:.01,moicano:.03}[a.hair]??.05,bald:a.hair==='careca'?1:0,cabe:{longo:'long01',curto:'short02',picado:'short01',repicado:'short04',queixo:'bob01',tranca:'braid01',rabo:'ponytail01'}[a.hair]||(a.hair==='careca'?undefined:a.hair)||'short02',
       beard:fem||a.beard==='nenhuma'?0:a.beard==='curta'||!a.beard?.12:.2,barba:a.beard||'curta',stub:fem||a.beard!=='nenhuma'?0:.25,
@@ -149,8 +143,7 @@
   /* o que o corpo ou a origem muda, em palavras: "Força +1, Inteligência +1" */
   const muda=b=>SPECIAL_DEFS.filter(([k])=>b[k]).map(([k,n])=>n+' '+(b[k]>0?'+':'−')+Math.abs(b[k]));
   const _rc=renderCreator;
-  renderCreator=function(){const f=document.activeElement,fk=f&&f.dataset&&f.dataset.cr?[f.dataset.cr,f.dataset.val]:f&&f.id;
-    cabValido(player.appearance);for(const o of CREATOR_OPTS)if(o[0]==='hair')o[2]=cabLista(player.appearance.sex);_rc();
+  renderCreator=function(){const f=document.activeElement,fk=f&&f.dataset&&f.dataset.cr?[f.dataset.cr,f.dataset.val]:f&&f.id;_rc();
     box.querySelectorAll('.crRow').forEach(r=>{const b=r.querySelector('[data-cr]');if(b&&b.dataset.cr==='hair')r.classList.add('hair');if(b&&b.dataset.cr==='beard'){const f=player.appearance.sex==='feminino';r.style.opacity=f?.35:'';r.querySelectorAll('button').forEach(q=>q.disabled=f);}});
     box.querySelectorAll('.crRow .opts').forEach(o=>{if(o.querySelector('.swatch'))return;for(const[c,d]of[['a',-1],['d',1]]){const e=document.createElement('span');e.className='seta '+c;e.onclick=()=>{const L=[...o.querySelectorAll('.crBtn')],i=L.findIndex(b=>b.classList.contains('sel')),t=L[(i+d+L.length)%L.length];if(t.disabled)return;t.focus({preventScroll:true});t.click();};o.appendChild(e);}});
     {const m=muda(appearanceBonus(player.appearance));$('crSpecial').textContent='';}

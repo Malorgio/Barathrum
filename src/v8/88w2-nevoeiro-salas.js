@@ -70,8 +70,7 @@
   it('salao',5.1,-.7,1.7,'Deixar '+PRATA+' Lume e pegar uma chave',()=>paga(PRATA,()=>{pago=1;flashPrompt('A chave é a do fim do corredor. A cama fica lá em cima.');}),{cond:()=>!pago});
   it('salao',-7.4,1.2,1.7,'Subir ao quarto',()=>pago?vai('quarto'):flashPrompt('As portas lá de cima estão trancadas. As chaves ficam atrás do balcão.'));
   it('salao',-5.4,.1,1.6,'Tomar sopa com pão, 4 Lume',()=>paga(4,()=>{player.hunger=Math.min(100,player.hunger+45);player.cold=Math.max(0,player.cold-20);flashPrompt('Cevada, osso e cebola. A tigela é funda e o pão é de hoje.');}));
-  /* a folha da porta fica em x=+1,52 na parede sul (vão espelhado pela rotação da parede) */
-  it('quarto',1.52,2.05,1.4,'Descer ao salão',()=>vai('salao',[-6.2,1.7],PI/2));
+  it('quarto',-1.5,1.75,1.2,'Descer ao salão',()=>vai('salao',[-6.2,1.7],PI/2));
   it('quarto',-1,-.7,1.5,'Dormir até de manhã',()=>{if(!pago)return flashPrompt('A cama está feita para outra pessoa. As chaves ficam no balcão.');const h=dayCycle.hour,n=dayCycle.hour<6?6.6-h:30.6-h,b=document.getElementById('fade');pago=0;b.style.opacity=1;setTimeout(()=>{if(h+n>=24)lastHourSeen=23.9;setDayHour((h+n)%24);player.fatigue=0;player.cold=0;player.wet=0;player.hp=Math.min(player.maxHp,player.hp+40);player.hunger=Math.max(8,player.hunger-18);saveGame();b.style.opacity=0;flashPrompt('Amanheceu. Alguém varreu o corredor sem fazer barulho.');},900);});
   {const _p=V8.paraSave;V8.paraSave=(...a)=>({..._p(...a),quarto:pago});const _a=applySave;applySave=function(d){_a(d);pago=d&&d.v8&&d.v8.quarto?1:0;};}
   /* ================= TEMPO ================= */

@@ -6,17 +6,9 @@ progressao:{
   const G=V8.prog,{AT,ef,NOME}=G,H=Math.hypot,N1=(v,c=1)=>v.toLocaleString('pt-BR',{maximumFractionDigits:c}),$=id=>document.getElementById(id);
 
   /* ================= O INIMIGO É DO LUGAR ================= */
-  /* BALANCEAMENTO 30/12: Lume fixo por faixa local, anti-farm local, vida do comum é a desenhada */
-  let pendente=null;
-  const PATAMAR=[10,20,32,45,45];
-  const classeE=e=>{const f=G.de(e);if(f>=4)return['grande',f];if(e&&(e.boss||e.bossId))return['chefe',f];if(e&&(e.elite||e.mini||e.minichefe))return['elite',f];return['comum',f];};
-  const lumeDe=e=>{const[c,f]=classeE(e),F=G.PERIGO[Math.min(f,3)][2];let v=c==='grande'?31200:c==='chefe'?F*12:c==='elite'?F*3:F;
-    if(c==='comum'||c==='elite'){const dif=player.level-PATAMAR[f];if(dif>=20)v*=.25;else if(dif>=10)v*=.5;}return Math.round(v);};
-  const vidaDe=e=>{const[c,f]=classeE(e);if(c==='chefe'||c==='grande')return Math.max(1,e.maxHp||e.hp||G.PERIGO[f][0]);return G.PERIGO[f][0]*(c==='elite'?2:1);};
-  V8.bal={lumeDe,vidaDe,classeE,PATAMAR,custoPonto:v=>v<30?1:v<50?2:v<70?3:5};
-  {const o=damageEnemy;damageEnemy=function(e,d,k){const alvo=vidaDe(e),interno=Math.max(1,e.maxHp||e.hp||alvo),m=pendente;pendente=lumeDe(e);
-    try{return o.call(this,e,Math.max(1,d*interno/alvo),k);}finally{pendente=m;}};}
-  {const o=grantSouls;grantSouls=function(n){return o.call(this,pendente!=null?pendente:Math.round(n));};}
+  let morte=1;
+  {const o=damageEnemy;damageEnemy=function(e,d,k){const q=G.PERIGO[G.de(e)],m=morte;morte=q[2]/40;try{return o.call(this,e,Math.max(1,d*130/q[0]),k);}finally{morte=m;}};}
+  {const o=grantSouls;grantSouls=function(n){return o.call(this,Math.round(n*morte));};}
   /* a Inteligência barateia o conserto e rende no curativo */
   {const o=repairCost;repairCost=function(){return Math.ceil(o()*(1-.007*ef(player.at.int)));};}
   {const o=V8.curativo;V8.curativo=function(){const h=player.hp,r=o&&o.apply(this,arguments);player.hp=Math.min(player.maxHp,player.hp+Math.round(player.maxHp*.004*ef(player.at.int)));return r;};}
@@ -50,7 +42,7 @@ progressao:{
 
   /* ================= A TELA ================= */
   let sel='for',az=false,novo=null,canv=null;
-  const total=a=>G.K.reduce((s,k)=>s+a[k],0),custoPonto=v=>v<30?1:v<50?2:v<70?3:5,postos=()=>{if(!novo)return 0;let t=0;for(const k of G.K)for(let v=player.at[k];v<novo[k];v++)t+=custoPonto(v);return t;};
+  const total=a=>G.K.reduce((s,k)=>s+a[k],0),postos=()=>novo?total(novo)-total(player.at):0;
   /* com pontos guardados (save antigo) o fogo não pede nada; sem eles, um nível de cada vez */
   const livre=()=>player.pontos>0,cabe=()=>livre()?player.pontos:player.level<99?5:0,preco=()=>livre()?0:G.custo(player.level);
   const mais=(a,k)=>({...a,[k]:Math.min(99,a[k]+1)});
@@ -62,7 +54,7 @@ progressao:{
     if(k==='int')L.push(linha('','Conserto','desconto ao reparar',vai(N1(.7*ef(a.int)),N1(.7*ef(b.int)),'%'),'sq'),linha('','Curativo','vida a mais em cada um',vai(N1(.4*ef(a.int)),N1(.4*ef(b.int)),'%'),'sq'));
     if(V8.recarga&&(k==='int'||k==='agi'))L.push(...V8.recarga.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
     if(k==='car')L.push(linha('','Preços','desconto na conversa de balcão',vai(N1(clampV((ef(a.car)-10)*.48,-15,45)),N1(clampV((ef(b.car)-10)*.48,-15,45)),'%'),'sq'));
-    if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.16*ef(a.sor)),N1(3+.16*ef(b.sor)),'%'),'sq'));
+    if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.3*ef(a.sor)),N1(3+.3*ef(b.sor)),'%'),'sq'));
     const W=[...ownedWeapons].filter(w=>WEAPONS[w]&&(G.regra(w).p===k||G.regra(w).g[k])).sort((x,y)=>mao.includes(y)-mao.includes(x)||(G.falta(x,a)>0)-(G.falta(y,a)>0)||G.dano(y,a)-G.dano(x,a));
     for(const w of W.slice(0,4-L.length)){const r=G.regra(w),f=G.falta(w,a),on=w===player.weapon?'na mão direita':w===V8.maoE?'na mão esquerda':'na mochila',n=WEAPONS[w].name.split(', ')[0]+(V8.reforco[w]?' +'+V8.reforco[w]:'');
       L.push(linha(V8.img('w:'+w),n,on,f?'<span class="p">pede '+r.n+'</span><small class="p2_">'+(f===1?'falta 1':'faltam '+f)+' de '+NOME[r.p]+'</small>':vai(G.dano(w,a),G.dano(w,b)),(mao.includes(w)?'us':'')+(f?' ap':'')));}
@@ -71,12 +63,12 @@ progressao:{
   const corpo=a=>{const p=V8.peso,kg=p.kg(),cap=G.veste(a),f=kg/cap,i=f<=.4?0:f<=.7?1:2,t=p.T[i],alvo=i?kg/[.4,.7][i-1]:0;let fol=0;if(i)for(let v=a.fol+1;v<=99;v++)if(28+1.5*ef(v)>=alvo){fol=v;break;}
     const prot=Math.min(.9,ARMORS[player.armor].prot*armorEff()+(V8.bon?V8.bon('golpe'):0)),E=V8.escudos,s=E&&E.F[player.shieldType],d=G.PERIGO[G.aqui()][1];
     return'<div class="cb" style="top:302px"><span>Peso vestido</span><i>'+N1(kg)+' de '+N1(cap)+' kg</i></div><div class="fx" style="top:340px">'+[['leve',0,.4],['média',.4,.7],['pesada',.7,1]].map(([n,x,y],j)=>'<span class="'+(j===i?'on':'')+'" style="left:'+x*100+'%;width:'+(y-x)*100+'%">'+n+'</span>').join('')+'<u style="left:'+(Math.min(1,f)*99).toFixed(1)+'%"></u></div>'+
-      gn(388,[[N1(5.5*t.move),'m/s','Corrida'],[N1(3.4*t.move*t.nado),'m/s','Natação'],[Math.round(t.roll*100),'%','Rolamento'],[Math.round(t.atk*100),'%','Ritmo do golpe']])+(i?'<div class="no" style="top:454px">'+(fol?'Com Fôlego '+fol+' este peso passa a '+['leve','médio'][i-1]+'.':'Só tirando peso para andar mais leve.')+'</div>':'')+
+      gn(388,[[N1(6.4*t.move),'m/s','Corrida'],[N1(3.4*t.move*t.nado),'m/s','Natação'],[Math.round(t.roll*100),'%','Rolamento'],[Math.round(t.atk*100),'%','Ritmo do golpe']])+(i?'<div class="no" style="top:454px">'+(fol?'Com Fôlego '+fol+' este peso passa a '+['leve','médio'][i-1]+'.':'Só tirando peso para andar mais leve.')+'</div>':'')+
       '<div class="cb" style="top:502px"><span>Quando te acertam</span></div>'+gn(544,[[Math.round(prot*100),'%','Armadura tira'],s?[Math.round((1-E.PASSA[s[2]])*100),'%','Escudo segura']:['—','','Sem escudo'],[Math.max(1,Math.ceil(G.vida(a)/Math.max(1,Math.round(d*(1-prot))))),'','Golpes até cair']])+'<div class="no" style="top:612px">contra um inimigo comum deste lugar</div>';};
   function desenha(){const box=$('specialBox');if(!box)return;const el=document.activeElement,foco=el&&box.contains(el)?el.dataset.a?'[data-a="'+el.dataset.a+'"]':el.dataset.m?'[data-m="'+el.dataset.m+'"]':el.classList.contains('da')?'.da':'':'';
-    const a=az&&novo?novo:player.at,p=postos(),max=cabe(),pr=preco(),L=Math.floor(player.souls),z=Math.min(innerWidth/1440,innerHeight/900),nome=(player.appearance&&player.appearance.name||'').trim()||'Sem nome',cl=player.classe?CLASSES[player.classe].name:'Devolvido',pode=livre()?p>0:p>0&&p<=5&&L>=pr;
-    let h='<div class="fc'+(az?' az':'')+'" style="zoom:'+z.toFixed(4)+'"><div class="t1">'+(az?'Fogueira azul':'Personagem')+'</div><div class="co" style="left:96px;top:118px"><div class="cb" style="top:0"><span>Atributos</span>'+(az&&max?'<i class="pt">'+(livre()?(max-p)+' de '+max+' pontos guardados':(max-p)+' de '+max+' pontos neste fogo')+'</i>':'')+'</div>';
-    AT.forEach(([k,n,d],i)=>{const v=a[k],m=v-player.at[k],on=k===sel;h+='<div class="lt'+(on?' on':'')+'" data-a="'+k+'" tabindex="0" role="button" aria-label="'+n+' '+v+'" style="top:'+(38+i*72)+'px"><b>'+n+'</b><small>'+d+(az&&v<99?' · próximo +1 custa '+custoPonto(v)+(custoPonto(v)===1?' ponto':' pontos'):'')+'</small>'+barra(v/99,on?'fo':'')+'<span class="v'+(m?' vd':'')+'">'+v+'</span>'+(az?'<button class="me" data-m="-'+k+'" aria-label="Tirar de '+n+'"'+(m?'':' disabled')+'>−</button><button class="ma" data-m="+'+k+'" aria-label="Pôr em '+n+'"'+(p+custoPonto(v)<=max&&v<99?'':' disabled')+'>+</button>':'')+'</div>';});
+    const a=az&&novo?novo:player.at,p=postos(),max=cabe(),pr=preco(),L=Math.floor(player.souls),z=Math.min(innerWidth/1440,innerHeight/900),nome=(player.appearance&&player.appearance.name||'').trim()||'Sem nome',cl=player.classe?CLASSES[player.classe].name:'Devolvido',pode=livre()?p>0:p===5&&L>=pr;
+    let h='<div class="fc'+(az?' az':'')+'" style="zoom:'+z.toFixed(4)+'"><div class="t1">'+(az?'Fogueira azul':'Personagem')+'</div><div class="co" style="left:96px;top:118px"><div class="cb" style="top:0"><span>Atributos</span>'+(az&&max?'<i class="pt">'+(livre()?(max-p)+' de '+max+' pontos guardados':(max-p?max-p===1?'falta 1 ponto':'faltam '+(max-p)+' pontos':'5 pontos neste fogo'))+'</i>':'')+'</div>';
+    AT.forEach(([k,n,d],i)=>{const v=a[k],m=v-player.at[k],on=k===sel;h+='<div class="lt'+(on?' on':'')+'" data-a="'+k+'" tabindex="0" role="button" aria-label="'+n+' '+v+'" style="top:'+(38+i*72)+'px"><b>'+n+'</b><small>'+d+'</small>'+barra(v/99,on?'fo':'')+'<span class="v'+(m?' vd':'')+'">'+v+'</span>'+(az?'<button class="me" data-m="-'+k+'" aria-label="Tirar de '+n+'"'+(m?'':' disabled')+'>−</button><button class="ma" data-m="+'+k+'" aria-label="Pôr em '+n+'"'+(p<max&&v<99?'':' disabled')+'>+</button>':'')+'</div>';});
     h+='</div><div class="av">'+(az?(max?'Volte atrás à vontade antes de entregar.':'Não há mais o que aprender aqui.'):'Até 30 cada ponto rende inteiro. Depois, menos.')+'</div><div class="pj"></div><div class="me nm">'+esc(nome)+'</div><div class="me ep">'+cl+', nível '+player.level+'</div>'+
       '<div class="vt" style="top:732px">'+barra(player.hp/player.maxHp,'vi')+'<b class="'+(a.vig!==player.at.vig?'vd':'')+'">'+G.vida(a)+'</b></div><div class="vt f" style="top:752px">'+barra(player.st/player.maxSt,'fg')+'<b class="'+(a.fol!==player.at.fol?'vd':'')+'">'+G.folego(a)+'</b></div>';
     if(az)h+=max?'<button class="da"'+(pode?'':' disabled')+'>'+(livre()?'Guardar no corpo':'O fogo pede '+pr.toLocaleString('pt-BR')+' Lume')+'</button><div class="me te">'+(livre()?'já pago, em outro tempo':'você tem '+L.toLocaleString('pt-BR'))+'</div>':'';
@@ -87,8 +79,8 @@ progressao:{
     if(foco){const q=box.querySelector(foco);if(q)(q.disabled?q.closest('.lt'):q).focus({preventScroll:true});}}
   renderSpecial=function(){desenha();};
   const box=$('specialBox');
-  const poe=(k,s)=>{if(!az||!novo)return;const v=novo[k]+s;if(s>0&&(postos()+custoPonto(novo[k])>cabe()||v>99)||s<0&&v<player.at[k])return;novo[k]=v;sel=k;desenha();};
-  const entrega=()=>{const p=postos(),pr=preco(),lv=livre();if(!p||!lv&&player.souls<pr)return;player.at={...novo};if(lv)player.pontos-=p;else{player.souls-=pr;player.level++;player.pontos+=5-p;}
+  const poe=(k,s)=>{if(!az||!novo)return;const v=novo[k]+s;if(s>0&&(postos()>=cabe()||v>99)||s<0&&v<player.at[k])return;novo[k]=v;sel=k;desenha();};
+  const entrega=()=>{const p=postos(),pr=preco(),lv=livre();if(!p||!lv&&(p!==5||player.souls<pr))return;player.at={...novo};if(lv)player.pontos-=p;else{player.souls-=pr;player.level++;}
     recalcEndurance();player.hp=player.maxHp;player.st=player.maxSt;novo={...player.at};V8.fogoAzul&&V8.fogoAzul.clarao();V8.som&&V8.som('fogo',player.pos.x,player.pos.z,{v:.7,rate:.8});saveGame();desenha();};
   box.addEventListener('click',e=>{if(!box.querySelector('.fc'))return;const m=e.target.closest('[data-m]'),a=e.target.closest('[data-a]');if(m){if(!m.disabled)poe(m.dataset.m.slice(1),m.dataset.m[0]==='+'?1:-1);return;}if(e.target.closest('.da'))return entrega();if(a){sel=a.dataset.a;desenha();}});
   box.addEventListener('focusin',e=>{const a=e.target.closest('.lt');if(a&&a===e.target&&a.matches(':focus-visible')&&a.dataset.a!==sel){sel=a.dataset.a;desenha();}});
@@ -98,7 +90,7 @@ progressao:{
 
   /* ================= FOGUEIRA AZUL ================= */
   const AZ=[{x:-4095.9,z:387.7,em:'Vila do Nevoeiro'},{...(V8.ALDRIO?{x:-151,z:-40}:{x:120.8,z:-101.9}),em:'Aldermere'},{x:-293.9,z:2117.1,em:'Salmoura'},{x:-6951.3,z:318.1,em:'Derradeira'},{x:-4138,z:-2720.6,em:'Ferrugal'},{x:4389.6,z:-2662.6,em:'Aurelia'},{x:1712.9,z:-3125.1,em:'Hrafnvik'},{x:4603.6,z:2540.1,em:'Ukhumar'}],NOMEF='a fogueira azul',grupos=[];
-  const FM=new T3.ShaderMaterial({transparent:true,depthWrite:false,blending:T3.AdditiveBlending,uniforms:{t:V8.uTime,g:{value:1}},vertexShader:`attribute vec4 o;varying vec2 u;varying float s,q;void main(){u=uv;s=o.w;q=o.z;vec4 m=viewMatrix*modelMatrix*vec4(o.x,o.y,0.,1.);vec3 up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;float h=q>.5?5.5:o.w;m.xyz+=vec3(1.,0.,0.)*position.x*h*(q>.5?1.:.95)+up*(position.y+(q>.5?0.:.5))*h*(q>.5?1.:1.5);gl_Position=projectionMatrix*m;}`,
+  const FM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:V8.uTime,g:{value:1}},vertexShader:`attribute vec4 o;varying vec2 u;varying float s,q;void main(){u=uv;s=o.w;q=o.z;vec4 m=viewMatrix*modelMatrix*vec4(o.x,o.y,0.,1.);vec3 up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;float h=q>.5?5.5:o.w;m.xyz+=vec3(1.,0.,0.)*position.x*h*(q>.5?1.:.95)+up*(position.y+(q>.5?0.:.5))*h*(q>.5?1.:1.5);gl_Position=projectionMatrix*m;}`,
    fragmentShader:`varying vec2 u;varying float s,q;uniform float t,g;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
     void main(){if(q>.5){float r=length(u-.5)*2.,a=pow(max(0.,1.-r),2.4)*(.30+.05*sin(t*2.3));gl_FragColor=vec4(vec3(.10,.30,.95)*a*g,a);}else{
      vec2 p=vec2((u.x-.5)*2.,u.y);float tt=t*1.35+s*31.;float k=n(vec2(p.x*2.6+s*9.,p.y*2.2-tt))*.62+n(vec2(p.x*5.6,p.y*4.6-tt*1.6))*.38;p.x+=(k-.5)*.85*p.y;float w=mix(.62,.05,pow(p.y,.8))*(.75+.5*k),b=smoothstep(w,w*.25,abs(p.x))*smoothstep(1.02,.35,p.y+k*.42)*smoothstep(0.,.07,p.y);
@@ -106,15 +98,15 @@ progressao:{
      #include <tonemapping_fragment>
      #include <colorspace_fragment>
     }`});
-  const fg=new T3.InstancedBufferGeometry();{const q=new T3.PlaneGeometry(1,1);fg.setIndex(q.index);fg.setAttribute('position',q.attributes.position);fg.setAttribute('uv',q.attributes.uv);fg.setAttribute('o',new T3.InstancedBufferAttribute(new Float32Array([0,.10,0,1.45, .20,.08,0,.85, -.22,.08,0,.95, 0,.8,1,1]),4));fg.instanceCount=4;fg.boundingSphere=new T3.Sphere(new T3.Vector3(0,.8,0),4);}
-  const azM=new T3.MeshBasicMaterial({color:0x2f6bd8});
-  const faz=q=>{const g=new T3.Group(),R=V8.rnd(Math.round(Math.abs(q.x)*7+Math.abs(q.z))+5),ped=[],mad=[],M=(x,y,z,a=0,b=0,c=0,s=1,u=1,v=1)=>new T3.Matrix4().compose(new T3.Vector3(x,y,z),new T3.Quaternion().setFromEuler(new T3.Euler(a,b,c)),new T3.Vector3(s,u,v));
+  const fg=new THREE.InstancedBufferGeometry();{const q=new THREE.PlaneGeometry(1,1);fg.setIndex(q.index);fg.setAttribute('position',q.attributes.position);fg.setAttribute('uv',q.attributes.uv);fg.setAttribute('o',new THREE.InstancedBufferAttribute(new Float32Array([0,.10,0,1.45, .20,.08,0,.85, -.22,.08,0,.95, 0,.8,1,1]),4));fg.instanceCount=4;fg.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.8,0),4);}
+  const azM=new THREE.MeshBasicMaterial({color:0x2f6bd8});
+  const faz=q=>{const g=new THREE.Group(),R=V8.rnd(Math.round(Math.abs(q.x)*7+Math.abs(q.z))+5),ped=[],mad=[],M=(x,y,z,a=0,b=0,c=0,s=1,u=1,v=1)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(a,b,c)),new THREE.Vector3(s,u,v));
     for(let i=0;i<11;i++){const a=i/11*6.283+R()*.2,s=.20+R()*.12;ped.push([V8.boulder,M(Math.cos(a)*.95,s*.3,Math.sin(a)*.95,R()*.5,R()*6,R()*.5,s*1.1,s*.82,s),.30+R()*.3]);}
     /* uma laje em pé, sem letra: quem acendeu não assinou */ped.push([V8.boulder,M(-.15,.34,-1.55,.10,1.1,.05,.36,.78,.19),.26]);
-    for(let i=0;i<6;i++){const a=i*1.047+R()*.5,c=new T3.CylinderGeometry(.045,.075,.72,7);mad.push([c,M(Math.cos(a)*.27,.17,Math.sin(a)*.27,0,-a,1.12),.10+R()*.08]);}
+    for(let i=0;i<6;i++){const a=i*1.047+R()*.5,c=new THREE.CylinderGeometry(.045,.075,.72,7);mad.push([c,M(Math.cos(a)*.27,.17,Math.sin(a)*.27,0,-a,1.12),.10+R()*.08]);}
     for(const[L,m]of[[ped,V8.rockM],[mad,V8.toraM||V8.rockM]]){const o=V8.junta(L,m,'fogo');scene.remove(o);g.add(o);}
-    const br=new T3.Mesh(new T3.CircleGeometry(.42,18),azM);br.rotation.x=-Math.PI/2;br.position.y=.07;g.add(br);const f=new T3.Mesh(fg,FM);f.renderOrder=6;g.add(f);
-    const li=new T3.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;V8.regLuz&&V8.regLuz(li);g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
+    const br=new THREE.Mesh(new THREE.CircleGeometry(.42,18),azM);br.rotation.x=-Math.PI/2;br.position.y=.07;g.add(br);const f=new THREE.Mesh(fg,FM);f.renderOrder=6;g.add(f);
+    const li=new THREE.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;V8.regLuz&&V8.regLuz(li);g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
   let forte=0,tv=0;const poeAzul=q=>{const g=faz(q);grupos.push({q,g,certo:false});BONFIRES.push({x:q.x,z:q.z,name:NOMEF,azul:true});addInteract('vila',q.x,q.z,3.4,'Sentar junto do fogo azul',()=>restAt(q.x,q.z,NOMEF));obstacles.push({x:q.x,z:q.z,r:.75});};
   AZ.forEach(poeAzul);
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);forte=Math.max(0,forte-dt*.5);FM.uniforms.g.value=1+forte*2;if((tv-=dt)>0)return;tv=.4;for(const f of grupos){const d=player.zone==='vila'?H(player.pos.x-f.q.x,player.pos.z-f.q.z):1e9;f.g.visible=d<420;if(d<90&&!f.certo){f.g.position.y=floorYAt('vila',f.q.x,f.q.z);f.certo=true;}for(const c of f.g.children)if(c.isMesh&&c.material!==FM)c.visible=d<140;f.g.userData.li.intensity=15*(1+forte*1.5);}};}
@@ -126,7 +118,7 @@ progressao:{
   const FJ=V8.muda?V8.muda(25,-6):[25,-6],forjaPerto=()=>player.zone==='vila'&&(H(player.pos.x-FJ[0],player.pos.z-FJ[1])<9||villagers.some(v=>!v.dead&&/ferreir|forja/i.test((v.name||'')+(v.oficio||''))&&H(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<6));
   const pedeRef=n=>[n,150*n*n];
   {const o=renderEquip;renderEquip=function(){o.apply(this,arguments);const m=document.querySelector('#equipList .mz');if(!m||m.querySelector('.mo'))return;const T=V8.montaria,tem=T&&T.ok&&T.tipo&&!T.morto;
-    m.insertAdjacentHTML('beforeend','<div class="mt">Montaria</div><button class="c mo'+(tem?'':' vz')+'" aria-label="'+(tem?'Chamar o cavalo':'Sem montaria')+'">'+(tem?'<img src="dados/hud/montaria.jpg" alt=""><kbd>O</kbd>':'')+'</button>');
+    m.insertAdjacentHTML('beforeend','<div class="mt">Montaria</div><button class="c mo'+(tem?'':' vz')+'" aria-label="'+(tem?'Chamar o cavalo':'Sem montaria')+'">'+(tem?'<img src="@DADOS@hud/montaria.jpg" alt=""><kbd>O</kbd>':'')+'</button>');
     m.querySelector('.mo').onclick=e=>{e.stopPropagation();if(!tem)return flashPrompt('Você não tem montaria.');toggleEquip(false);T.assobia();};
     const w=V8.mochila.escolhido&&V8.mochila.escolhido(),id=w&&w.slice(0,2)==='w:'?w.slice(2):null;if(id&&forjaPerto()&&(V8.reforco[id]||0)<5&&WEAPONS[id]&&!WEAPONS[id].improv){const n=(V8.reforco[id]||0)+1,[mi,lu]=pedeRef(n);let f=m.querySelector('.fo');if(!f){m.insertAdjacentHTML('beforeend','<div class="fo"></div>');f=m.querySelector('.fo');}
       f.insertAdjacentHTML('beforeend','<button data-ref="1">Reforçar a +'+n+', '+mi+' de minério e '+lu.toLocaleString('pt-BR')+' Lume</button>');f.querySelector('[data-ref]').onclick=e=>{e.stopPropagation();if((player.goods.minerio||0)<mi)return flashPrompt('Falta minério.');if(player.souls<lu)return flashPrompt('Falta Lume.');player.goods.minerio-=mi;player.souls-=lu;V8.reforco[id]=n;V8.som&&V8.som('metal',player.pos.x,player.pos.z,{v:.7});saveGame();renderEquip();};}};}

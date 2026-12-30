@@ -1,6 +1,6 @@
 /* ---------- A PROGRESSÃO APROVADA (Felipe, 26/12): ATRIBUTOS, CLASSES, NÍVEL E PERIGO ----------
    Regras e tabelas em docs/PROGRESSAO.md. Oito atributos de 1 a 99, todo mundo nasce no nível 1 com 80 pontos.
-   Nível só em fogueira azul: 5 pontos, custo 300 × 1,10^(n-1) (balanceamento 30/12). Não há experiência nem melhoria avulsa.
+   Nível só em fogueira azul: 5 pontos, custo 200 × 1,06^(n-1). Não há experiência nem melhoria avulsa.
    Os atributos antigos (S P E C I A L) viram leitura dos novos: preço, frio, achado e conversa seguem na conta deles.
    O perigo é do lugar: dano, vida e Lume do inimigo saem da região, nunca do jogador. */
 {
@@ -17,18 +17,18 @@
   appearanceBonus=function(){return{};};/* o corpo é aparência: quem dá atributo é a classe */
   gainXp=function(){};buyUpgrade=function(){};
 
-  const custo=n=>Math.round(300*Math.pow(1.10,n-1));
-  const vida=(a=player.at)=>Math.round(70+4*ef(a.vig))+(defeatedBosses.has('bispo')?25:0),folego=(a=player.at)=>Math.round(70+3*ef(a.fol)),veste=(a=player.at)=>28+1.5*ef(a.fol);
+  const custo=n=>Math.round(200*Math.pow(1.06,n-1));
+  const vida=(a=player.at)=>Math.round(50+6*ef(a.vig))+(defeatedBosses.has('bispo')?25:0),folego=(a=player.at)=>Math.round(70+3*ef(a.fol)),veste=(a=player.at)=>28+1.5*ef(a.fol);
   recalcEndurance=function(){const h=player.maxHp?player.hp/player.maxHp:1,s=player.maxSt?player.st/player.maxSt:1;player.maxHp=vida();player.maxSt=folego();player.hp=clamp(Math.round(player.maxHp*h),1,player.maxHp);player.st=clamp(Math.round(player.maxSt*s),0,player.maxSt);};
 
-  /* ================= ARMAS ================= nota por ponto efetivo: A 2,2%, B 1,6%, C 1,1%, D 0,6%, base 0,85 */
-  const NOTA={A:.022,B:.016,C:.011,D:.006},NOME=Object.fromEntries(AT),LEVE=/adaga|punhal|misericordia|seax|sabre|khopesh|falcione|rapier|estoque|foice$|garrafa/i,BASE=.85,EXTRA={raro:5,epico:11,lendario:18},REQ={raro:35,epico:50,lendario:65},FIXO={alabarda:28,machado:32,mangual:24,besta:16};
+  /* ================= ARMAS ================= nota por ponto efetivo: A 3%, B 2,2%, C 1,6%, D 0,9% */
+  const NOTA={A:.03,B:.022,C:.016,D:.009},NOME=Object.fromEntries(AT),LEVE=/adaga|punhal|misericordia|seax|sabre|khopesh|falcione|rapier|estoque|foice$|garrafa/i,BASE=.75,EXTRA={raro:5,epico:11,lendario:18},FIXO={alabarda:28,machado:32,mangual:24,besta:16};
   const regra=id=>{const w=WEAPONS[id];if(!w)return null;if(w.regra)return w.regra;const kg=weaponKg(id),x=EXTRA[w.rarity]||0;let g,p,n;
     if(id==='funda'){g={per:'B',agi:'D'};p='per';n=5;}else if(w.type==='ranged'){g=/besta/i.test(id)?{per:'B',for:'C'}:{per:'A',for:'D'};p=/besta/i.test(id)?'for':'per';n=11+x;}
     else if(LEVE.test(id)||kg<1.3){g={agi:'A',for:'D'};p='agi';n=Math.round(kg*4)+3+x;}
     else if(kg>=2.9||V8.duasMaos&&V8.duasMaos(id)&&kg>2){g={for:'A',vig:'D'};p='for';n=Math.round(kg*8)+(w.rarity?x*.5|0:0);}
     else{g={for:'B',agi:'D'};p='for';n=Math.round(kg*4.5)+x;}
-    n=FIXO[id]||clamp(n,4,60);if(REQ[w.rarity])n=Math.max(n,REQ[w.rarity]);Object.defineProperty(w,'regra',{value:{g,p,n},enumerable:false});return w.regra;};
+    n=FIXO[id]||clamp(n,4,60);Object.defineProperty(w,'regra',{value:{g,p,n},enumerable:false});return w.regra;};
   V8.reforco={};
   const falta=(id,a=player.at)=>{const r=regra(id);return r?Math.max(0,r.n-a[r.p]):0;};
   const mult=(id,a=player.at)=>{const r=regra(id);if(!r)return 1;let s=1;for(const k in r.g)s+=NOTA[r.g[k]]*ef(a[k]);return BASE*s*(1+.08*(V8.reforco[id]||0))*(falta(id,a)?.6:1);};
@@ -37,12 +37,12 @@
 
   /* o golpe que encosta fere: sem sorteio de acerto. O crítico vem da Sorte; do inimigo, nunca */
   let deles=false;
-  rollToHit=function(){const crit=!deles&&Math.random()<.03+.0016*ef(player.at.sor);return{nat:10,mod:0,total:20,ac:0,hit:true,crit,fumble:false,label:''};};
-  {const o=damagePlayer;damagePlayer=function(q,op){deles=true;/* a criatura antiga diz o golpe em número do Nevoeiro: o lugar corrige */if(op&&op.atkMod!==undefined&&!op.trueDmg)q*=PERIGO[aqui()][1]/16.8;try{return o.call(this,q,op);}finally{deles=false;}};}
+  rollToHit=function(){const crit=!deles&&Math.random()<.03+.003*ef(player.at.sor);return{nat:10,mod:0,total:20,ac:0,hit:true,crit,fumble:false,label:''};};
+  {const o=damagePlayer;damagePlayer=function(q,op){deles=true;/* a criatura antiga diz o golpe em número do Nevoeiro: o lugar corrige */if(op&&op.atkMod!==undefined&&!op.trueDmg)q*=PERIGO[aqui()][1]/28;try{return o.call(this,q,op);}finally{deles=false;}};}
   rollWeaponDamage=function(w,mul=1,crit=false){const id=WEAPONS[player.weapon]===w?player.weapon:Object.keys(WEAPONS).find(k=>WEAPONS[k]===w)||player.weapon;const d=w.dmg*mult(id)*mul*(.95+Math.random()*.1)*(crit?1.5:1);return{dmg:Math.max(1,Math.round(d)),roll:0,crit:!!crit,fumble:false,label:''};};
 
   /* ================= PERIGO POR REGIÃO ================= [vida, dano, Lume] do inimigo comum */
-  const PERIGO=[[130,28,40],[270,45,110],[370,70,320],[470,95,950],[5640,171,31200]],FAIXA={nevoeiro:0,lagoaRevelacao:0,salmouraCais:1,derradeira:2,ferrugal:2,aurelia:2,hrafnvik:3,ukhumar:3},GRANDE=/^(carmesim|negro|dragao|tormento|rei|gundar)/i;
+  const PERIGO=[[130,28,40],[270,50,110],[370,64,320],[470,76,950],[620,95,2600]],FAIXA={nevoeiro:0,lagoaRevelacao:0,salmouraCais:1,derradeira:2,ferrugal:2,aurelia:2,hrafnvik:3,ukhumar:3},GRANDE=/^(carmesim|negro|dragao|tormento|rei|gundar)/i;
   let fx=0,PT=null;
   const faixa=(x=player.pos.x,z=player.pos.z)=>{if(!PT){PT=[[0,0,1]];for(const p of PLACES)if(FAIXA[p.id]!==undefined)PT.push([p.x,p.z,FAIXA[p.id]]);}let b=1,bd=1e12;for(const[X,Z,f]of PT){const d=(x-X)*(x-X)+(z-Z)*(z-Z);if(d<bd){bd=d;b=f;}}return b;};
   /* dentro de casa, cripta ou mina vale a região da porta por onde se entrou */

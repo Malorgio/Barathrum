@@ -368,9 +368,8 @@
       coroa:{m:(X,Y,Z)=>ss(.080,.062,Y+.35*Math.max(0,Z)),L:()=>.006,d:(x,y,z)=>[x*3,-1,-.5],vo:.07,on:0,rente:1,fi:2600,W:.0011,seg:3},
 entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y),L:(X,Y,Z)=>Y>.07?.040:.012,d:(x,y,z)=>[x*3,-.2,-1],vo:.20,on:.06,rente:1,fi:3000,W:.0014,seg:4},
       jogado:{m:()=>1,L:(X,Y,Z)=>Y>.055?.105:.030,d:(x,y,z)=>[x*3.2,-.10,-1.1],vo:.55,on:.09,fi:2800,W:.0019,seg:6},
-      /* lados raspados e moicano refeitos SEM fios: só o couro tingido de raspado e a massa sólida de massaC */
-      viking:{semFios:1,m:(X,Y,Z)=>1,L:(X,Y,Z)=>TOPO(X,Y,Z)>.5?.20:.0045,d:(x,y,z,X)=>TOPO(X,y,z)>.5?[-x*2.4,-.05,-1.2]:[x*3,-.6,-.4],vo:.42,on:.06,fi:4200,W:.0018,seg:8,mis:(X,Y,Z)=>TOPO(X,Y,Z)>.5},
-      moicano:{semFios:1,m:()=>1,L:(X,Y,Z)=>X<.017&&Y>.0?.050*(.75+.5*ss(-.02,.06,Z)):.004,d:(x,y,z,X)=>X<.017?[x*2,1.0,-.35]:[x*3,-.6,-.3],vo:1.6,on:.04,fi:4600,W:.0014,seg:3,ergue:1,mis:(X,Y)=>X<.017&&Y>0},
+      viking:{m:(X,Y,Z)=>1,L:(X,Y,Z)=>TOPO(X,Y,Z)>.5?.20:.0045,d:(x,y,z,X)=>TOPO(X,y,z)>.5?[-x*2.4,-.05,-1.2]:[x*3,-.6,-.4],vo:.42,on:.06,fi:4200,W:.0018,seg:8,mis:(X,Y,Z)=>TOPO(X,Y,Z)>.5},
+      moicano:{m:()=>1,L:(X,Y,Z)=>X<.017&&Y>.0?.050*(.75+.5*ss(-.02,.06,Z)):.004,d:(x,y,z,X)=>X<.017?[x*2,1.0,-.35]:[x*3,-.6,-.3],vo:1.6,on:.04,fi:4600,W:.0014,seg:3,ergue:1,mis:(X,Y)=>X<.017&&Y>0},
       repartido:{m:()=>1,L:(X,Y,Z)=>.10+.10*ss(.0,.10,Y),d:(x,y,z)=>[(x<0?-1:1)*(1.1-.6*ss(.0,.05,Math.abs(x))),-.30,-.12],vo:.34,on:.12,fi:3200,W:.0020,seg:8},
       ondulado:{m:()=>1,L:(X,Y,Z)=>.15+.09*ss(0,.10,Y),d:(x,y,z)=>[(x+.012<0?-1:1)*1.0,-.30,-.30],vo:.55,on:.42,fi:3300,W:.0020,seg:9},
       coque:{m:()=>1,L:()=>.17,no:[0,.112,-.088],d:()=>[0,0,-1],vo:.16,on:.04,fi:3000,W:.0017,seg:6}};V8.FC=Object.keys(FC);
@@ -409,18 +408,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
       return(le??.06)>.12?tira(['long01','repartido','viking','ondulado','bob01','coque']):tira(['short02','cuia','short01','jogado','raspado','short01','jogado','cuia','entradas','short02']);})());
     /* o couro debaixo dos fios toma a cor deles: entre um fio e outro não se vê careca */
     const couroC=(E,c)=>{const Q=V8.H.base;for(const[n,v]of b._cab||[]){const X=Math.abs(Q[v*3]),Y=Q[v*3+1],Z=Q[v*3+2],m=clamp(couroM(v,0)*E.m(X,Y,Z),0,1);if(m<.02)continue;const w=m*(E.L(X,Y,Z)<.012?.68:.92);for(let j=0;j<3;j++)b.c[n*3+j]=mix(b.c[n*3+j],c[j]*.55,w);}};
-    /* massa sólida, sem um fio sequer: elipsoides sobrepostos na linha do crânio */
-    const massaC=(nome,c)=>{const oz=hu.m.headZ;
-      const bola=(y,z,rx,ry,rz)=>b.ball([0,yHd+y*hk,oz+z*hk],[rx*hx,ry*hk,rz*hk],
-        {sa:16,sb:10,f:(a,q)=>1+.05*Math.sin(a*3+q*7),cf:q=>mul(c,.52+.48*q),s:S_.cabelo,
-         w:y<-.10?[[B.head,.55],[B.torso,.45]]:y<-.03?[[B.head,.8],[B.neck,.2]]:wH});
-      if(nome==='moicano'){/* crista fina e alta, da testa à nuca, afina nas pontas */
-        for(const[z,y,h]of[[.078,.098,.020],[.052,.120,.036],[.026,.132,.046],[0,.136,.050],[-.026,.132,.048],[-.052,.122,.042],[-.078,.104,.032],[-.098,.080,.020]])
-          bola(y+h*.55,z,.0105,h,.030);}
-      else{/* lados raspados: massa larga só no topo, puxada para trás e caindo comprida na nuca */
-        for(const[y,z,rx,ry,rz]of[[.122,.048,.050,.034,.048],[.134,.002,.055,.037,.054],[.124,-.048,.053,.039,.050],[.090,-.084,.049,.044,.044],[.032,-.104,.045,.054,.039],[-.038,-.110,.041,.059,.035],[-.118,-.104,.035,.054,.031],[-.188,-.094,.027,.044,.027]])
-          bola(y,z,rx,ry,rz);}};
-    const penteia=()=>{const c=mul(hairC,1.25);const n=CABE();if(FC[n]){couroC(FC[n],c);if(FC[n].semFios)massaC(n,c);else if(!FC[n].rente)fiosC(n,c);}else pelo(n,c,{solto:1});};
+    const penteia=()=>{const c=mul(hairC,1.25);const n=CABE();if(FC[n]){couroC(FC[n],c);if(!FC[n].rente)fiosC(n,c);}else pelo(n,c,{solto:1});};
     const hairShell=(len,o={})=>{if(hu){const Q=V8.H.base,P=hu.cab,T=V8.H.tri(HL>1?1150:HL?2500:4600),M=new Map(),rec=(o.rec||0)+(fem?0:0.35*(hash2(sp.seed*97,3))),fc=!o.rec&&FC[CABE()],me=v=>{let q=M.get(v);if(q===undefined){const X=Math.abs(Q[v*3]),Y=Q[v*3+1],Z=Q[v*3+2];M.set(v,q=couroM(v,rec)*(o.rec?ss(0.105,0.055,Y):1)*(fc?clamp(fc.m(X,Y,Z),0,1)*(fc.L(X,Y,Z)<.012?.34:1):1));}return q;},sel=[];
         for(let i=0;i<T.length;i+=3)if(me(T[i])+me(T[i+1])+me(T[i+2])>0.12)sel.push(T[i],T[i+1],T[i+2]);
         const NL=HL>1?1:o.rec?2:HL?3:4,vol=o.vol??1,risca=(sp.seed*13%1-0.5)*0.05;
