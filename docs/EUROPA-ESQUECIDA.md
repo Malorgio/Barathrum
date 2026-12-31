@@ -1,6 +1,6 @@
 # Europa esquecida: lugares entre as cidades
 
-**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). Os outros 33 lugares ainda não têm prévia e continuam exigindo o sim dele antes de entrar.
+**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). **Segunda leva (31/12):** os 18 lugares têm prévia em 3D, fora do jogo, esperando o sim dele ([Segunda leva](#segunda-leva)). A terceira leva (15 lugares) ainda não tem prévia.
 
 São lugares pequenos, inspirados na Europa medieval pouco conhecida, que dão dono, trabalho e perigo ao caminho entre as sete cidades. Não há oitava cidade.
 
@@ -27,9 +27,38 @@ As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. 
 
 **Bichos e fogo (25/12):** ovelhas que pastam e fogem, corvos que levantam voo e voltam, lareira na casa de turfa, velas e fumaça nas chaminés (`89c-europa-bichos.js`).
 
-**Falta:** gente e o cavalo do Anel; Felipe ouvir os volumes do som (`89lp-som-lugares.js`, só gravações que o jogo já tinha); as recompensas que pedem gente (cama, sopa, trabalho, encaixe); FPS na tomada.
+**Cavalo do Anel (31/12):** sem dono, pasta dentro do anel, levanta a cabeça quando alguém chega, se afasta a passo se a pessoa chega perto demais ou corre, e nunca sai do anel. Ninguém consegue pegar. Perto dele, "Olhar o cavalo" (`89lq-europa-cavalo.js`, usa o corpo e os gestos da montaria).
+
+**Falta:** gente (a ordem de 27/12 tirou todos os moradores do jogo; volta quando eles voltarem); Felipe ouvir os volumes do som (`89lp-som-lugares.js`, só gravações que o jogo já tinha); as recompensas que pedem gente (cama, sopa, trabalho, encaixe); FPS na tomada.
 
 **Escolhas (25/12):** uma vez só, guardadas no save: o âmbar do morto na Estrada de Tábua, o barquinho da Capela, o saco de grão dos Celeiros e os pregos do Anel (`89lo-europa-achados.js`).
+
+## Segunda leva
+
+Prévias de 31/12/2026, fora do jogo. Nada delas entrou em `src/`. Abrir: `index.html?l=<id>` (como em [`LEIA.md`](../previas/europa-esquecida/LEIA.md)). Fotos em [`fotos/`](../previas/europa-esquecida/fotos/), com o id na frente do nome.
+
+| Nº | Lugar | id |
+|---|---|---|
+| 1b | Torre Partida | `torrep` |
+| 4a | Anel dos Garran | `garran` |
+| 4b | Ilha dos Banidos | `banidos` |
+| 5 | A Laje | `laje` |
+| 11 | Pátio dos Mortos | `patio` |
+| 14 | Parede do Juízo | `juizo` |
+| 16 | Salina do Fundo | `salina` |
+| 18 | Degraus do Desertor | `desertor` |
+| 21 | Celas do Vale da Sede | `sede` |
+| 22 | O Cavaleiro | `cavaleiro` |
+| 25 | Mosteiro da Horta Fria | `hortafria` |
+| 26 | Cidade Cavada | `cavada` |
+| 27 | As Cinco Torres | `cincotorres` |
+| 29 | Aldeia da Tora | `tora` |
+| 36 | Igreja do Gado Fora | `gadofora` |
+| 37 | Praça do Imposto | `imposto` |
+| 38 | Aldeia que Cai | `cai` |
+| 39 | Fazenda dos Cones | `cones` |
+
+Peças novas em [`kit2.js`](../previas/europa-esquecida/kit2.js): luz e chão por bioma, casa redonda de colmo, paredão de rocha contínuo com vãos cavados, paredes em fiadas, torres de pedra bruta, pintura de parede gasta pela chuva.
 
 ## Ver
 
@@ -139,7 +168,8 @@ As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e compar
 ## Levas
 
 1. **Primeira:** 1a, 3, 6, 9, 13, 19, 20, 30, 31, 33. É a que tem prévia.
-2. **Segunda e terceira:** na tabela acima. Só começam depois da aprovação da primeira.
+2. **Segunda:** prévias prontas em 31/12/2026 ([Segunda leva](#segunda-leva)), esperando aprovação.
+3. **Terceira:** 1c, 2, 7, 8, 10, 12, 15, 17, 23, 24, 28, 32, 34, 35, 40. Sem prévia ainda.
 
 ## Fichas
 
