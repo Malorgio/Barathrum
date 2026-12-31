@@ -70,6 +70,8 @@ Console do jogo (com o modo deus desligado, que cura o corpo a cada quadro):
 
 Todos os ícones de estado, não só os cinco: sangrando, envenenado, osso quebrado, calor, exausto e furtivo também foram para a ficha. O que ainda avisa cada um na hora: sangue e dor escurecem a beira em vermelho; veneno, em verde; calor, em âmbar; osso quebrado diz uma frase e trava o passo. **Exausto não tem sinal nenhum fora da ficha.** A barra de integridade da armadura também saiu: o número exato continua no inventário. A barra de vida e fôlego também deixou de ficar presa na tela só porque há um estado ligado.
 
+Vida e fôlego, que sobraram, foram para o canto de baixo à esquerda (versão 1 de três, escolhida por Felipe em 31/12): cor lisa e fio fino, sem ícone, textura nem sombra. O desenho está em `src/v8/89j-hud.js`.
+
 ## Textos da ficha corrigidos
 
 Os números agora seguem a conta do jogo: a fome moderada tira 20% da força (dizia 10%) e a extrema 30% (dizia 20%); frio, sede e doença também tiram força, e não diziam; a febre da névoa se cura com infusão de branca-de-cova (dizia chá de amarga).
