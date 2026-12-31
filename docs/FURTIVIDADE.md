@@ -1,6 +1,6 @@
 # Furtividade: o olho e o termômetro
 
-Pedido de Felipe em 31/12/2026: um termômetro que diga se os inimigos ouvem ou não, pelos atributos e pela carga, com um olho na mira. Código em `src/v8/89zzzz-furtividade.js`. **O desenho espera a aprovação dele.**
+Pedido de Felipe em 31/12/2026: um termômetro que diga se os inimigos ouvem ou não, pelos atributos e pela carga, com um olho na mira. Código em `src/v8/89zzzz-furtividade.js`. **O desenho espera a aprovação dele.** Fotos em `previas/furtividade/`.
 
 ## Em palavras simples
 
