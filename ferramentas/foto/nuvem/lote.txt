@@ -1,5 +1,3 @@
-enterrados2-terr-0
-enterrados2-terr-1
-enterrados2-lutas
 enterrados2-itens
 enterrados-lugares-0
+enterrados2-terr-1
