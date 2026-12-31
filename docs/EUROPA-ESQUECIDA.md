@@ -1,6 +1,6 @@
 # Europa esquecida: lugares entre as cidades
 
-**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). **Segunda leva (31/12):** os 18 lugares têm prévia em 3D, fora do jogo, esperando o sim dele ([Segunda leva](#segunda-leva)). A terceira leva (15 lugares) ainda não tem prévia.
+**Ponto de retomada (23/12/2026).** Mapa, 43 fichas e prévias em 3D da primeira leva estão prontos na branch `lugares/europa-esquecida`. **Felipe aprovou os dez lugares da primeira leva em 25/12/2026;** e os dez estão no jogo em versão leve desde o mesmo dia ([No jogo](#no-jogo)). **Segunda e terceira levas (31/12):** os 33 lugares que faltavam têm prévia em 3D, fora do jogo, esperando o sim dele ([Segunda leva](#segunda-leva), [Terceira leva](#terceira-leva)).
 
 São lugares pequenos, inspirados na Europa medieval pouco conhecida, que dão dono, trabalho e perigo ao caminho entre as sete cidades. Não há oitava cidade.
 
@@ -59,6 +59,30 @@ Prévias de 31/12/2026, fora do jogo. Nada delas entrou em `src/`. Abrir: `index
 | 39 | Fazenda dos Cones | `cones` |
 
 Peças novas em [`kit2.js`](../previas/europa-esquecida/kit2.js): luz e chão por bioma, casa redonda de colmo, paredão de rocha contínuo com vãos cavados, paredes em fiadas, torres de pedra bruta, pintura de parede gasta pela chuva.
+
+## Terceira leva
+
+Prévias de 31/12/2026, fora do jogo, como as da segunda leva. Abrir com `index.html?l=<id>`.
+
+| Nº | Lugar | id |
+|---|---|---|
+| 1c | Torre dos Corvos | `torrec` |
+| 2 | Celas da Ilhota | `celas` |
+| 7 | Cruz das Três Estradas | `cruz` |
+| 8 | Torre Sem Porta | `broch` |
+| 10 | Pedra do Espelho | `espelho` |
+| 12 | As Filas e o Corredor | `filas` |
+| 15 | Igreja das Colunas Emprestadas | `colunas` |
+| 17 | Aldeia dos Treze Ferrolhos | `ferrolhos` |
+| 23 | Aldeia da Cisterna | `cisterna` |
+| 24 | Encosta das Janelas | `janelas` |
+| 28 | Morro da Estaca | `estaca` |
+| 32 | Pavilhão do Rei Nenhum | `pavilhao` |
+| 34 | Aldeia Debaixo da Pedra | `debaixo` |
+| 35 | Ermida dos Dois Lados | `ermida` |
+| 40 | A Rocha do Império | `rocha` |
+
+Nos lugares de costa (1c, 2, 8, 10, 40) e no 24, o mar ou o lago foram desenhados à mão para a prévia; a costa do jogo é outra e precisa ser conferida quando o lugar entrar.
 
 ## Ver
 
@@ -169,7 +193,7 @@ As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e compar
 
 1. **Primeira:** 1a, 3, 6, 9, 13, 19, 20, 30, 31, 33. É a que tem prévia.
 2. **Segunda:** prévias prontas em 31/12/2026 ([Segunda leva](#segunda-leva)), esperando aprovação.
-3. **Terceira:** 1c, 2, 7, 8, 10, 12, 15, 17, 23, 24, 28, 32, 34, 35, 40. Sem prévia ainda.
+3. **Terceira:** prévias prontas em 31/12/2026 ([Terceira leva](#terceira-leva)), esperando aprovação.
 
 ## Fichas
 

@@ -69,7 +69,7 @@ As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e compar
 
 1. **Primeira:** 1a, 3, 6, 9, 13, 19, 20, 30, 31, 33. É a que tem prévia.
 2. **Segunda:** prévias prontas em 31/12/2026 ([Segunda leva](#segunda-leva)), esperando aprovação.
-3. **Terceira:** 1c, 2, 7, 8, 10, 12, 15, 17, 23, 24, 28, 32, 34, 35, 40. Sem prévia ainda.
+3. **Terceira:** prévias prontas em 31/12/2026 ([Terceira leva](#terceira-leva)), esperando aprovação.
 
 ## Fichas
 
