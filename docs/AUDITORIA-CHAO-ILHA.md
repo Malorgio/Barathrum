@@ -51,3 +51,5 @@ Varredura das peças em instância (árvore, pedra, miúdo) num raio de 150 m de
 | Aldermere (3 vistas) | 0,027 a 0,049 | 0,044 a 0,074 | 0% |
 
 Nenhuma cor forte fora da bíblia. O único desvio é para menos: a neve fica entre 0,004 e 0,018, abaixo dos 0,015 a 0,04 que a bíblia pede para os frios, a mesma "neve sem cor" que `COR.md` já apontava na montanha. Não mexido, porque a bíblia ainda aguarda aprovação.
+
+**As outras cidades, sem desenhar a tela.** Com a tela desligada, as cidades montam (Aldermere em 4 minutos, Aurelia em 5). O medidor rodou em Ukhumar, Aurelia, Hrafnvik, Salmoura, Ferrugal, Derradeira e Nevoeiro. O que sai alto do chão é ave (corvos em Hrafnvik, gaivotas em Salmoura), copa de árvore (Derradeira), sino e andaime em torre (Ferrugal), telhado e cumeeira (Nevoeiro, Aurelia) e coluna em patamar de zigurate (Ukhumar). Fotografado de perto em Aurelia (laje de mármore a 8,6 m: é a cobertura de um prédio) e em Ukhumar (colunas a 10 m: estão no patamar de cima). Nenhuma peça solta confirmada. O medidor não separa peça fundida por material, então um olhar no Mac ainda vale, mas não há caso apontado.
