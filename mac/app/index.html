@@ -68238,9 +68238,11 @@ class V8Geo{
       let dR=9;if(x*x+z*z>84*84)for(const R of[V8.sul,V8.noroeste,V8.nordeste,V8.oeste,V8.sudeste])if(R)dR=Math.min(dR,R.em(x,z)[0]);
       g.v(x,h-.17*V8.ss(4.4,2.9,dR),z,nx/l,1/l,nz/l);
       const slope=1-1/l,md=Math.hypot(x+132,z+112);
-      const rock=V8.clamp(slope*3.6+V8.ss(178,206,Math.hypot(x,z))*0.7*(z>120?V8.ss(16,80,V8.sul.d(x,z)):1),0,1);
-      const snow=V8.clamp(V8.ss(7,15,h)*V8.ss(96,62,md)+V8.ss(60,30,Math.hypot(x+126,z+104))*0.6,0,1);
-      const ashen=V8.ss(92,34,Math.hypot(x-112,z-108));
+      /* 31/12: na cidade do rio não valem as manchas pintadas para a vila velha: o anel de pedra da borda dela (r 178 a 206), a neve da
+         "montanha" em (-126, -104) e a cinza em (112, 108). Elas punham neve no calçamento do portão de Ferrugal e pedra fora de encosta. Fica a pedra da encosta */
+      const RIO=V8.ALDRIO,rock=V8.clamp(slope*3.6+(RIO?0:V8.ss(178,206,Math.hypot(x,z))*0.7*(z>120?V8.ss(16,80,V8.sul.d(x,z)):1)),0,1);
+      const snow=RIO?0:V8.clamp(V8.ss(7,15,h)*V8.ss(96,62,md)+V8.ss(60,30,Math.hypot(x+126,z+104))*0.6,0,1);
+      const ashen=RIO?0:V8.ss(92,34,Math.hypot(x-112,z-108));
       g.x.aMix.a.push(rock,snow,ashen);}
     for(let j=0;j<cs;j++)for(let i=0;i<cs;i++){const a=j*(cs+1)+i;g.q(a,a+cs+1,a+cs+2,a+1);}
     const m=new T3.Mesh(g.build(),tMat);m.receiveShadow=true;m.castShadow=false;m.matrixAutoUpdate=false;m.userData.keep=true;m.userData.tag='chao';
