@@ -7,7 +7,17 @@ if(V8.ALDRIO){
   let sem=90210;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;};
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
   /* ================= CHÃO QUE SE PISA ================= */
-  const g0=groundH;groundH=(x,z)=>{if(!P.cidade(x,z))return g0(x,z);const h=P.alto(x,z),d=AL.D(x,z);return d<3?mix(g0(x,z),h,ss(-2,3,d)):h;};/* debaixo da igreja vale o chão da obra dela */
+  /* 31/12: a terra batida dentro dos muros era plano exato (50 a 68% do miolo). Onda baixa, até 23 cm e só para cima, que some a zero
+     perto de casa, calçamento, muro, água e igreja: nada que a obra assentou na planta fica no ar nem enterrado. Grade de 2 m feita uma vez */
+  let OG=null;const OX0=-372,OZ0=-252,OST=2,ONX=373,ONZ=248;
+  const ondaK=()=>{const K=new Float32Array(ONX*ONZ);for(let j=0;j<ONZ;j++)for(let i=0;i<ONX;i++){const x=OX0+i*OST,z=OZ0+j*OST;let k=1;if(!P.cidade(x,z)){K[j*ONX+i]=0;continue;}
+      const mu=P.sdMuro(x,z);k*=ss(1.5,5,mu);if(k>0)k*=ss(1.5,5,P.sdAgua(x,z));if(k>0)k*=ss(.5,-2.5,P.naVia(x,z));if(k>0)k*=ss(3,8,AL.D(x,z));K[j*ONX+i]=k;}
+    for(const l of P.L){if(!l.casa)continue;const R=Math.hypot(l.d,l.w)/2+6,i0=Math.max(0,Math.floor((l.x-R-OX0)/OST)),i1=Math.min(ONX-1,Math.ceil((l.x+R-OX0)/OST)),j0=Math.max(0,Math.floor((l.z-R-OZ0)/OST)),j1=Math.min(ONZ-1,Math.ceil((l.z+R-OZ0)/OST));
+      for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=OX0+i*OST-l.x,dz=OZ0+j*OST-l.z,u=abs(dx*l.fx+dz*l.fz)-l.d/2,v=abs(-dx*l.fz+dz*l.fx)-l.w/2,d=u>0||v>0?hyp(max(u,0),max(v,0)):max(u,v),k=j*ONX+i;K[k]=min(K[k],ss(1.5,5,d));}}
+    return K;};
+  const onda=(x,z)=>{if(!OG)OG=ondaK();const u=(x-OX0)/OST,v=(z-OZ0)/OST;if(u<0||v<0||u>=ONX-1||v>=ONZ-1)return 0;const i=u|0,j=v|0,f=u-i,g=v-j,k=j*ONX+i,K=(OG[k]*(1-f)+OG[k+1]*f)*(1-g)+(OG[k+ONX]*(1-f)+OG[k+ONX+1]*f)*g;
+    return K<=0?0:K*(.17*V8.noise(x*.085+5,z*.085+2)+.06*V8.noise(x*.29+3,z*.29+9));};
+  const g0=groundH;groundH=(x,z)=>{if(!P.cidade(x,z))return g0(x,z);const h=P.alto(x,z)+onda(x,z),d=AL.D(x,z);return d<3?mix(g0(x,z),h,ss(-2,3,d)):h;};/* debaixo da igreja vale o chão da obra dela */
   /* ================= MONTADOR: faces por material, com sombra de canto (aA.x), pé (aA.z) e tom ================= */
   const TOM={silhar:.46,lisa:.50,telha:.62,entulhoU:.62,rebocoU:.66,pedraRua:.40,madeira:.78,porta:.7,tijolo:.7};/* a obra assada traz a sombra na cor; aqui o tom vem mais baixo */
   const Obra=()=>{const L={},F=(mt)=>L[mt]||(L[mt]={p:[],n:[],u:[],a:[],l:[],i:[]});
