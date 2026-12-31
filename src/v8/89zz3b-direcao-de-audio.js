@@ -64,7 +64,7 @@ direcao:{
       if((tChao-=dt)<=0){tChao=2;chao=V8.somVivo&&V8.somVivo.chao||'';}if(chao==='cinza'&&e>.2&&(tCinza-=dt)<=0){tCinza=60+R()*80;diz('vozTosse',.35,2);}}
     else if(!ant.dead)diz('vozQueda',.9,9);
     /* frio: o queixo bate mais junto quanto maior o frio */
-    const quieto=vel<1&&p.atkT<=0,fr=C.frio=vivo?ss(45,90,p.cold||0):0;if(fr>.05&&(tFrio-=dt)<=0){tFrio=mix(16,5,fr)*(.75+R()*.5);if(!sub&&quieto)diz('vozFrio',.18+.35*fr,2);}
+    const quieto=vel<1&&p.atkT<=0,fr=C.frio=vivo?ss(45,90,p.cold||0):0;/* o frio que se ouve mora em 89zzzz-corpo-na-tela.js: a gravação de mãos se esfregando cansava (Felipe, 31/12) */
     /* dor que não passa */
     const dor=vivo?Math.max(ss(.38,.12,hp),(p.bleed>0?.45:0),ss(35,85,p.pain||0)):0;if(dor>.1&&(tDor-=dt)<=0){tDor=mix(17,6.5,dor)*(.7+R()*.6);if(!sub)diz('vozDorContinua',.2+.35*dor,2);}
     /* a respiração anda na fase do corpo; cada volta é um fôlego inteiro, escolhido pelo tamanho mais perto do ritmo */

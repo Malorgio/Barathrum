@@ -107,7 +107,7 @@
     var u = usados(), peso = '';
     try {
       if (typeof carryWeight === 'function' && typeof carryCap === 'function')
-        peso = ' · Peso ' + carryWeight().toFixed(1) + '/' + carryCap() + ' kg';
+        peso = ' · Peso ' + V8ui.num(carryWeight()) + ' de ' + V8ui.num(carryCap()) + ' kg';
     } catch (e) {}
     var txt = 'Espaço ' + u + '/' + CAP + peso + (u >= CAP ? ' · sem espaço: largue algo' : '');
     if (ca.dataset.espaco !== txt) { ca.dataset.espaco = txt; ca.textContent = txt; }
