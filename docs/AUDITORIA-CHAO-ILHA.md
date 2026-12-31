@@ -19,13 +19,17 @@ Medida: `groundH` a cada 2 m num raio de 140 m de cada lugar de `PLACES` (120 lu
 
 A onda nova é a mesma nos dois lugares: até 23 cm, só para cima, comprimento de 12 m com um miúdo de 3,5 m, e some a zero perto de muro, degrau, calçada e beira d'água, para nenhuma base ficar no ar e nenhuma poça nova aparecer.
 
-## Achados que ficaram para o Mac
+## Achados e o que foi feito (31/12, segunda passada)
 
-1. **Borda da neve em linha seca** (perto de 460, −3680): a neve acaba numa curva limpa sobre o capim, sem faixa de neve rala. Não é a máscara da serra fria (89xa): mexer nela não mudou a foto. Suspeita: o `nv` do chão da ilha (89x), no termo de `Q.a`.
-2. **Cacos nos picos** (perto de −4040, −3140, a 469 m): lâminas e pontas de malha, e uma folha solta no céu na mesma vista. A crista dos picos (89x: `(a*a-.62)*78+(b-.5)*17` acima de 112 m) faz faces de 50 a 60 graus a cada 15 m. Picos com crista foram aprovados em 28/12: decidir junto antes de mudar.
-3. **Paredões com foto esticada** em vários pontos da serra fria e dos Dentes: a textura escorre em listras nas faces verticais.
-4. **Faixa clara na serra** vista da planície da Cinza (perto de 3070, −2690).
+1. **Borda da neve em linha seca** (perto de 460, −3680). Separando termo a termo no shader (89x), o corte vinha de `smoothstep(118,190,hn)`: uma faixa de 72 m de altura efetiva. Agora `smoothstep(84,224,hn)`, mesmo centro, e um ruído `n3` a mais na borda. A neve passa a sumir numa faixa rala.
+2. **Cacos nos picos** (perto de −4040, −3140). Arredondar a crista de 89x mudou pouco. A causa era o estrato em degrau das serras novas (16j, `(ss(.5,.85,fr)-.5)*6`) e das paredes dos vales (16b, 16d, 16f, 16h, `*5.5`): um dente de serra que fazia o chão cair 5,5 a 6 m num passo. Agora `(ss-fr)`, escada contínua com o mesmo degrau médio. Chão com vinco forte no pico de 50% para 30%; saltos de mais de 2,5 m por metro de 37 para 18 no eixo x. A crista de 89x também ficou arredondada (pedido de Felipe).
+3. **Paredões com listras** (perto de 2800, −3590). A malha de longe (84f, foto deitada) ficava 1,5 m abaixo do chão, o que no paredão é um palmo atrás da face, e furava a malha de perto. Agora afunda 1,5 m mais 5 m por unidade de inclinação, até 20 m. Ali ela passa de coincidente para 6 a 7 m atrás da face, e as listras somem.
+4. **Faixa clara na serra** (perto de 3070, −2690): não refeita nesta passada.
 
 ## Flutuantes, low poly e faces abertas
 
 Medidor novo (fora do repositório): caixa e raio para baixo em cada peça até 4 m, low poly abaixo de 40 triângulos acima de 2 m, faces abertas acima de 25% de borda. Rodado em Ukhumar e Aurelia, com a cidade montada. Nas obras assadas as peças vêm fundidas por material: copa de laranjeira e laje de varanda aparecem soltas porque o tronco e a parede estão noutro lote. Deu só falso positivo; a triagem precisa de foto de perto, lugar por lugar, e fica para a próxima passada.
+
+### Natureza fora das cidades (31/12)
+
+Varredura das peças em instância (árvore, pedra, miúdo) num raio de 150 m de 10 pontos da serra fria, da cinza e da costa, com raio para baixo até a malha de perto. O que sai acima de 0,45 m é quase todo copa de pinheiro (a geometria começa a 9 m da raiz) e pedra em encosta íngreme, onde o lado de baixo fica no ar por menos de 2 m. Fotografado de perto em (2925, −3501): pinhal no chão, nada solto. Nenhuma peça da natureza solta de verdade nos pontos medidos.
