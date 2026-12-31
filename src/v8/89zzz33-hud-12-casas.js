@@ -18,6 +18,7 @@
   st.textContent =
     '#hx .barra12{position:absolute;left:50%;bottom:calc(var(--u)*7.4);transform:translateX(-50%);display:flex;gap:calc(var(--u)*.5);transition:opacity .8s}' +
     '#hx .barra12.fora{opacity:0}' +
+    '#hx .barra12:not(.fora)>*{opacity:1!important;transform:none!important}' +
     '#hx .barra12>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;flex:none;width:calc(var(--u)*5)!important;height:calc(var(--u)*5)!important}' +
     '#hx .barra12 .casa-vazia{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}' +
     'body.v8con #hx .barra12 .casa-vazia{background:#000}' +
@@ -61,6 +62,7 @@
     var recipientes = [hx.querySelector('.cruz'), hx.querySelector('.c2'), hx.querySelector('.c4')];
     setInterval(function () {
       rotula();
+      casas.forEach(function (el) { el.classList.remove('fora'); });
       var fora = recipientes.every(function (r) { return !r || r.classList.contains('fora'); });
       barra.classList.toggle('fora', fora);
     }, 300);
