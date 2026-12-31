@@ -67,7 +67,7 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 
 Mesmo peso, mesma luz (de cima à esquerda), mesmo enquadramento (o objeto ocupa 82 a 86 % da casa), sem emoji, sem pictograma chapado. Casa vazia não mostra glifo (o × da munição e a cruzinha da segunda mão saíram da barra).
 
-### Figuras do minimapa (31/12/2026, visual esperando a aprovação de Felipe)
+### Figuras do minimapa (aprovadas por Felipe em 31/12/2026, com a cidade conhecida presa na borda)
 
 Desenho em `src/v8/89zzv-icones-mapa.js`; quem cola é `src/v8/89zzv-minimapa.js`. Folha: `previas/minimapa-icones/`.
 
