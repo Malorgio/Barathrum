@@ -1,8 +1,9 @@
-"""Assa as três folhas dos efeitos do corpo na tela (src/v8/89zzzz-corpo-na-tela.js). Tudo desenhado aqui, sem foto de fora.
+"""Assa as quatro folhas dos efeitos do corpo na tela (src/v8/89zzzz-corpo-na-tela.js). Tudo desenhado aqui, sem foto de fora.
    python3 ferramentas/efeitos/assa.py      precisa de numpy, scipy e pillow
    gelo.jpg   R quando o ponto congela (0 na beira, 1 no meio)  G altura do cristal  B quando a película entre os cristais chega
    agua.png   R,G inclinação da gota  B em que grau a gota aparece (0 = sem gota)
-   corpo.jpg  R lama (quando suja)  G veia  B rachadura"""
+   corpo.jpg  R lama (quando suja)  G veia  B rachadura
+   ferrugem.jpg  R quando o ponto enferruja (0 na beira)  G crosta: 0 buraco, 1 lasca solta  B escorrido e, acima de .5, trinca do metal"""
 import numpy as np, os
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
@@ -135,6 +136,35 @@ def placas(n, seed, l):
 RA = np.maximum(placas(190, 41, 4.2), .62 * placas(900, 51, 2.2)) * (.55 + .45 * ruido(120, 3, 61))
 corpo = np.stack([LM, VE, np.clip(RA, 0, 1)], -1)
 
+# ---------- ferrugem: a armadura que se desfaz. Mancha que come da beira para dentro, crosta em lasca, escorrido para baixo ----------
+g1, g2, g3 = ruido(260, 5, 71), ruido(64, 4, 72), ruido(15, 3, 73); g4 = ruido(6, 2, 77)
+ilha = beira * 1.32 + (g1 - .5) * .34 + (g2 - .5) * .15 + (g3 - .5) * .13 + (g4 - .5) * .10 + .05
+# salpico: pontos soltos à frente da mancha, como ferrugem começa de verdade
+for _ in range(1500):
+    x, y = R.uniform(4, W - 4), R.uniform(4, H - 4); b = beira[int(y), int(x)]
+    if R.random() > 1.05 - b * 1.7: continue
+    r = min(11, 1.1 + R.pareto(2.0) * 1.3); p = int(r * 2 + 2); sub = (slice(max(0, int(y) - p), min(H, int(y) + p)), slice(max(0, int(x) - p), min(W, int(x) + p)))
+    dd = np.hypot(X[sub] - x, Y[sub] - y) / r * (1 + .35 * (g3[sub] - .5) * 2); ilha[sub] = np.where(dd < 1, np.minimum(ilha[sub], ilha[int(y), int(x)] - .16 * (1 - dd * .5)), ilha[sub])
+ilha = np.clip(ilha, 0, 1)
+fino = ruido(4, 2, 74); crosta = np.clip(.50 + (g2 - .5) * .62 + (g3 - .5) * .38 + (g4 - .5) * .42 + (fino - .5) * .45, 0, 1)
+furo = ss(.62, .74, norm(nd.gaussian_filter(R.random((H, W)).astype(np.float32), 2.0))) * ss(.35, .6, g2); crosta = np.clip(crosta * (1 - .8 * furo), 0, 1)
+fonte = ss(.34, .20, ilha) * ss(.52, .70, ruido(20, 3, 75, ax=1.6, ay=.6)); desce = np.zeros((H, W), np.float32); ac = np.zeros(W, np.float32)
+for y in range(H): ac = np.maximum(ac * .9885, fonte[y]); desce[y] = ac
+desce = nd.gaussian_filter(desce * (1 - ss(.6, 1, fonte)) * ruido(30, 3, 76, ax=2.4, ay=.35), (3, .9))
+ri = Image.new('L', (W * S, H * S), 0); dr = ImageDraw.Draw(ri)
+def trinca(x, y, a, L, g):                                # o metal que abre: anda em trechos retos e quebra de repente
+    p = 0
+    while p < L:
+        q = R.uniform(9, 34); a += R.normal(0, .42); nx_, ny_ = x + np.cos(a) * q, y + np.sin(a) * q; k = 1 - p / L
+        dr.line((x * S, y * S, nx_ * S, ny_ * S), fill=int(120 + 135 * k), width=max(1, int(g * k * S))); x, y = nx_, ny_; p += q
+        if R.random() < .20: trinca(x, y, a + R.choice([-1, 1]) * R.uniform(.5, 1.1), (L - p) * R.uniform(.3, .6), g * .6 * k)
+for i in range(15):
+    d = (i + R.uniform(-.3, .3)) / 15 * per % per
+    x, y = (d, 0) if d < W else (W, d - W) if d < W + H else (2 * W + H - d, H) if d < 2 * W + H else (0, per - d)
+    trinca(x, y, np.arctan2(H / 2 - y, W / 2 - x) + R.normal(0, .3), R.uniform(120, 330), R.uniform(2.2, 3.6))
+RI = np.asarray(ri.resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+ferr = np.stack([ilha, crosta, np.clip(np.maximum(desce * .55, RI * .5 + .5 * (RI > .12)), 0, 1)], -1)      # até .5 é escorrido; acima, trinca
+
 os.makedirs(OUT, exist_ok=True); im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
-im(gelo).save(OUT + '/gelo.jpg', quality=88, subsampling=0, optimize=True); im(corpo).save(OUT + '/corpo.jpg', quality=86, subsampling=0, optimize=True); im(agua).save(OUT + '/agua.png', optimize=True)
-for f in ('gelo.jpg', 'corpo.jpg', 'agua.png'): print(f, os.path.getsize(OUT + '/' + f) // 1024, 'KB')
+im(gelo).save(OUT + '/gelo.jpg', quality=88, subsampling=0, optimize=True); im(corpo).save(OUT + '/corpo.jpg', quality=86, subsampling=0, optimize=True); im(ferr).save(OUT + '/ferrugem.jpg', quality=84, subsampling=0, optimize=True); im(agua).save(OUT + '/agua.png', optimize=True)
+for f in ('gelo.jpg', 'corpo.jpg', 'ferrugem.jpg', 'agua.png'): print(f, os.path.getsize(OUT + '/' + f) // 1024, 'KB')

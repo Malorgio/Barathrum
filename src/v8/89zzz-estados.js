@@ -23,12 +23,14 @@ estados:{
   /* ================= AS CINCO COISAS QUE O CORPO SENTE =================
      Cada uma com três fases. LIM: onde cada fase começa, contado de 0 (nada) a 100 (o pior). A fase 2 e a 3 são os limites em que o efeito já valia.
      tela: o mesmo em número contínuo, de 0 a 3, para a imagem crescer sem degrau. */
-  const LIM={frio:[45,62,82],falta:[68,80,94]/* fome e sede: abaixo de 32, 20 e 6 */,agua:[15,40],lama:25,doenca:[240,540]/* segundos de jogo sem tratar */},FASE=['','Inicial','Moderada','Crítica'];
+  const LIM={frio:[45,62,82],falta:[68,80,94]/* fome e sede: abaixo de 32, 20 e 6 */,agua:[15,40],lama:25,doenca:[240,540]/* segundos de jogo sem tratar */,ferro:[50,75,99.9]/* quanto a armadura do corpo já perdeu; a proteção cai nos mesmos 75 e 100 de armorEff() */},FASE=['','Inicial','Moderada','Crítica'];
   const fase=(v,l)=>v>l[2]?3:v>l[1]?2:v>l[0]?1:0,grau=(v,l)=>{const f=fase(v,l);return f?f-.65+(f<3?(v-l[f-1])/(l[f]-l[f-1]):.65*(v-l[2])/(100-l[2])):0;};
-  const corpo=()=>{const p=player,falta1=100-p.hunger,falta2=100-p.thirst,w=p.wet||0,sj=O.suj||0,lim=O.limite(),mo=w>LIM.agua[1],im=O.imundo(),D=p.diseases||[],t=D.reduce((a,d)=>Math.max(a,d.t||0),0),dois=D.length>1?1:0,ld=LIM.doenca;
+  /* a armadura que se gasta: era uma barra na HUD, virou estado em 31/12. Trapo não protege nada, então não conta */
+  const ferro=()=>{const id=player.armor,a=ARMORS[id];if(!a||!(a.prot>0))return{id,v:0,metal:false};const m=armorMaxDur(id);return{id,v:clamp(100-(armorDur[id]??m)/m*100,0,100),metal:a.metal>=.5,leve:a.weight==='leve',nome:a.name};};
+  const corpo=()=>{const p=player,ar=ferro(),falta1=100-p.hunger,falta2=100-p.thirst,w=p.wet||0,sj=O.suj||0,lim=O.limite(),mo=w>LIM.agua[1],im=O.imundo(),D=p.diseases||[],t=D.reduce((a,d)=>Math.max(a,d.t||0),0),dois=D.length>1?1:0,ld=LIM.doenca;
     const fd=D.length?Math.min(3,(t>ld[1]?3:t>ld[0]?2:1)+dois):0,junto=mo&&im?.65:0;
-    return{frio:fase(p.cold,LIM.frio),agua:mo&&im?3:mo||im?2:w>LIM.agua[0]||sj>=LIM.lama?1:0,fome:fase(falta1,LIM.falta),sede:fase(falta2,LIM.falta),doenca:fd,molhado:mo,imundo:im,
-      tela:{frio:grau(p.cold,LIM.frio),fome:grau(falta1,LIM.falta),sede:grau(falta2,LIM.falta),
+    return{frio:fase(p.cold,LIM.frio),agua:mo&&im?3:mo||im?2:w>LIM.agua[0]||sj>=LIM.lama?1:0,fome:fase(falta1,LIM.falta),sede:fase(falta2,LIM.falta),doenca:fd,ferro:fase(ar.v,LIM.ferro),armadura:ar,molhado:mo,imundo:im,
+      tela:{frio:grau(p.cold,LIM.frio),fome:grau(falta1,LIM.falta),sede:grau(falta2,LIM.falta),ferro:grau(ar.v,LIM.ferro),
         agua:w>LIM.agua[0]?Math.min(3,(mo?1.35+(w-LIM.agua[1])/(100-LIM.agua[1]):.35+(w-LIM.agua[0])/(LIM.agua[1]-LIM.agua[0]))+junto):0,
         lama:sj>=LIM.lama?Math.min(3,(im?1.35+(sj-lim)/Math.max(1,100-lim):.35+(sj-LIM.lama)/(lim-LIM.lama))+junto):0,
         doenca:D.length?Math.min(3,(t>ld[1]?2.35+Math.min(.65,(t-ld[1])/400):t>ld[0]?1.35+(t-ld[0])/(ld[1]-ld[0]):.35+t/ld[0])+dois):0}};};
@@ -50,6 +52,8 @@ estados:{
     if(B.fome)p_('faminto','Fome',B.fome>2,['',SO,'O passo cai 12% e os golpes perdem 20% da força.','O passo cai 12% e os golpes perdem 30%. No zero, o fôlego se gasta sozinho.'][B.fome],'Comida',B.fome,['','ainda não pesa','passo −12%, golpes −20%','passo −12%, golpes −30%'][B.fome]);
     if(B.sede)p_('sede','Sede',B.sede>2,['',SO,'O fôlego volta 40% mais devagar. Passo e golpes caem 10%.','O fôlego volta pela metade. Passo e golpes caem 10%. No zero, a vida se perde.'][B.sede],'Água',B.sede,['','ainda não pesa','fôlego −40%, passo e golpes −10%','fôlego −50%, passo e golpes −10%'][B.sede]);
     for(const d of p.diseases||[]){const q=DO[d.id];if(q)p_('doente',q[0],B.doenca>2,q[1]+' Passo e golpes caem 10%.',q[2],B.doenca,q[3]+', passo −10%');}
+    if(B.ferro){const a=B.armadura,q=a.metal?['','A ferrugem começou. Ainda segura o golpe inteiro.','Chapa frouxa e comida. Segura 40% menos do golpe.','Quebrou. Segura menos de um terço do golpe.']:['','O couro ressecou. Ainda segura o golpe inteiro.','Costura aberta. Segura 40% menos do golpe.','Rasgou. Segura menos de um terço do golpe.'];
+      p_('armadura',a.metal?'Armadura enferrujada':'Armadura gasta',B.ferro>2,q[B.ferro],a.metal?'Ferreiro ou martelo de reparo':a.leve?'Agulha e linha, remendo ou ferreiro':'Ferreiro',B.ferro,['','ainda segura inteira','proteção −40%','proteção −70%'][B.ferro]);}
     if(p.fatigue>85)p_('exausto','Exausto',0,'O fôlego se gasta sozinho e volta pela metade.','Descanso numa fogueira');
     if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Quase ninguém ouve.','');
     return L;};
@@ -82,7 +86,7 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
   /* ================= NA FICHA ================= os atributos ficam um pouco mais juntos e o corpo fala embaixo deles */
   const ficha=()=>{const f=document.querySelector('#specialBox .fc');if(!f||f.classList.contains('az'))return;const co=f.querySelector('.co');if(!co||co.querySelector('.eb'))return;f.classList.add('es');const av=f.querySelector('.av');if(av)av.remove();
     /* com cinco estados ou mais, os atributos se juntam para o corpo caber inteiro; de nove em diante, uma linha curta para cada um */
-    const L=agora().sort((a,b)=>b.grave-a.grave||b.fase-a.fase),n=L.length,ap=n>4,y0=ap?372:512,vao=ap?370:232,h=Math.min(ap?66:62,Math.floor(vao/Math.max(1,n))),curto=h<46,mt=ap?curto?' mt5':' mt4':'';
+    const L=agora().sort((a,b)=>b.grave-a.grave||b.fase-a.fase),n=L.length,ap=n>4,y0=ap?372:512,vao=ap?370:232,h=Math.min(ap?66:62,Math.floor(vao/Math.max(1,n))),curto=n>7,mt=ap?curto?' mt5':' mt4':'';
     f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
     let t='<div class="cb" style="top:'+y0+'px"><span>Estados</span><i>'+(n?'o que o corpo sente agora':'')+'</i></div>';
     if(player.rested>0&&n<4)L.push({k:'',nome:'Descansado',fx:'Você anda 5% mais depressa.',cura:'',fase:0});
