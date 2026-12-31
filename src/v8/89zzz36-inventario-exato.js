@@ -60,7 +60,13 @@
     '.mz .c.vz{background:rgba(7,7,6,.16)!important}' +
     '.mz .ci .c.vz{background:rgba(7,7,6,.18)!important}' +
     '#hx .barra12 .nada,#hx .barra12 .casa-vazia{background:rgba(8,7,6,.3)!important}' +
-    '#hx .barra12>*:has(>.sl.nada){background:rgba(0,0,0,.35)!important}';
+    '#hx .barra12>*:has(>.sl.nada){background:rgba(0,0,0,.35)!important}' +
+    '.mz .ci .c.reserva-montaria img{filter:brightness(1.7) contrast(1.05)!important}' +
+    /* resto de massa: telas fechadas não vazam para a HUD em jogo */
+    'body.playing #pas:not(.on){display:none!important}' +
+    'body.playing #tt{display:none!important}' +
+    '#equip:not(.open){visibility:hidden!important}' +
+    '#hx .barra12 .alm .lz{display:none!important}';
   (document.head || document.documentElement).appendChild(st);
 
   function lume() {
