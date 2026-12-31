@@ -2,7 +2,7 @@
    Ferramenta, casa, papel, chave, mercadoria, religioso, pessoal e estranho. Todos têm peso, preço,
    desenho e quem compra; só diz "Faz" o que já faz alguma coisa no jogo de hoje. Valor: prata vezes 4. */
 diversos:{
-  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,FD=V8.FICHAS_DIV,R=Math.random,hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
+  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,FD=V8.FICHAS_DIV,R=Math.random,hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,fe=t=>flashPrompt(t);
   if(!IT||!CO||!FD||!V8.coisas.de){console.warn('diversos sem mochila ou sem desenho');break diversos;}
   /* as duas que não pedem missão: ficam aqui porque a lista gerada as deixa de fora */
   FD.push(['prataFalsa','Lume falso',.005,1,'receptador','Mercadoria'],['chaveFerro','Chave de ferro',.35,2,'ninguém','Chaves']);

@@ -192,11 +192,13 @@
   updateSky=function(dt){
     _us(dt);
     const indoor=player.zone!=='vila',w=weather.cur,h=dayCycle.hour;
+    /* a tabela das oito fases do ciclo de 90 minutos (05b) manda; a tabela por hora fica para ?ciclo=antes */
+    if(V8.ciclo&&V8.ciclo.ativo)V8.ciclo.amostra(S);else{
     let i=0;while(i<KEYS.length-2&&h>KEYS[i+1].h)i++;
     const a=KEYS[i],b=KEYS[i+1],f=V8.ss(0,1,(h-a.h)/(b.h-a.h));
     for(const k of['dir','sky','gnd','top','mid','hor'])S[k].copy(a[k]).lerp(b[k],f);
     for(const k of['dirI','hemiI','exp'])S[k]=V8.mix(a[k],b[k],f);
-    S.dens=V8.mix(a.fog,b.fog,f);
+    S.dens=V8.mix(a.fog,b.fog,f);}
     const cover=indoor?0.5:V8.clamp(0.30+w.fog*9+w.rainAmt*0.45+w.storm*0.5+w.snow*0.35+w.dark*0.12-w.clear*0.34,0.04,1);
     V8.cover=cover;
     if(!indoor){

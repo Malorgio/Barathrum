@@ -2,7 +2,7 @@
    Comer, beber, tratar, acender e consertar, com preço no corpo. Ferida fecha devagar, nunca na hora.
    Valor em cobres de hoje: prata da ficha vezes 4. O retrato e o chão usam o desenho da prancha (41c). */
 consumiveis:{
-  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
+  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,fe=t=>flashPrompt(t);
   if(!IT||!CO){console.warn('consumíveis sem mochila ou sem desenho');break consumiveis;}
   const Z=()=>({cura:0,calor:0,beb:0,coragem:0,limpo:0,cata:0,opio:0,opN:0,opD:0,liso:0,oleo:0,graxa:0,fedor:0,racao:[],uso:{},luz:null,luzOn:false});
   let C=V8.consumo=Z();
