@@ -93,6 +93,8 @@ corpoVivo:{
    {w:[0,1,.12],k:[[0,.24,-.26,.48,-.24,.72,.65],[.20,-.20,-.14,.38,-.88,.42,.10],[.31,-.10,-.12,.52,-.72,.16,.68],[.41,.08,-.15,.58,.02,.04,1],[.54,.38,-.22,.42,.90,.02,.42],[.74,.36,-.32,.40,.40,.35,.80],[1,.24,-.26,.48,-.24,.72,.65]]},
    {w:[1,0,0],k:[[0,.24,-.26,.48,-.24,.72,.65],[.24,.20,.12,.26,.08,.80,-.60],[.33,.17,.10,.44,.02,.98,.20],[.42,.10,-.06,.57,-.04,.25,.97],[.55,.08,-.34,.48,-.06,-.62,.78],[.76,.17,-.40,.44,-.10,.15,.98],[1,.24,-.26,.48,-.24,.72,.65]]},
    {w:[1,0,0],k:[[0,.24,-.28,.42,-.14,.22,.97],[.22,.29,-.24,.20,-.10,.08,1],[.40,.09,-.15,.64,-.05,.02,1],[.54,.11,-.17,.59,-.05,.03,1],[.76,.24,-.29,.40,-.12,.14,.98],[1,.24,-.28,.42,-.14,.22,.97]]}];
+  /* qual destes cada jeito de golpe usa; as variações (89zzzz-golpes) entram no fim das duas listas */
+  const DE=[0,1,0,1,2,3];V8.golpesFP={GO,DE};
   const pose=[.27,-.29,.46,-.2,.8,.5],esq=[-.30,-.30,.46],qd=[0,0,0,0,0,0];let w1=0,atr=0,atp=0,ya=null,pa=0,gw=0,eqw=0,corr=0,tomba=0;
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],D=B[0]-A[0],x=clamp((t-A[0])/D,0,1),x2=x*x,x3=x2*x;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*D:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*D:0;o[j-1]=(2*x3-3*x2+1)*A[j]+(x3-2*x2+x)*m0+(3*x2-2*x3)*B[j]+(x3-x2)*m1;}return o;};
@@ -117,7 +119,7 @@ corpoVivo:{
     const arco=m==='arco',besta=m==='besta',haste=fam==='polearm',tiro=arco||besta;
     if(livre&&!arco){const n=fam==='dagger'?'adaga':m==='alto'?(haste||fam==='axe'&&!um?'haste':'pesada'):m==='mangual'?'mangual':besta?'besta':'baixo';
       const guarda=(S.gu||0)>.35&&!corr&&!(tl&&(n==='haste'||n==='pesada'))&&!besta;let o=besta&&(V8.aponta||car||at)?R.mira:bl&&!P.shield.visible&&!besta?R.b:guarda?R['g_'+n]||R[n]:R[n],vel=11,W=null;
-      if((at||car)&&!besta){const jt=V8.jeitoGolpe(),K=GO[[0,1,0,1,2,3][jt]];o=quadro(K.k,at?1-player.atkT/player.atkDur:.22,qd);vel=at?60:9;W=K.w;gw=1;}else gw=chega(gw,0,dt,7);
+      if((at||car)&&!besta){const jt=V8.jeitoGolpe(),K=GO[DE[jt]];o=quadro(K.k,at?1-player.atkT/player.atkDur:.22,qd);vel=at?60:9;W=K.w;gw=1;}else gw=chega(gw,0,dt,7);
       /* em descanso a arma fica de pé: quase paralela ao antebraço, ela obrigava o pulso a quebrar e a manga tapava a mão */if(!at&&!car&&!bl&&!besta&&!haste){for(let i=0;i<3;i++)rp[i]=o[i];rp[3]=o[3]*.7;rp[4]=Math.max(.9,o[4]);rp[5]=Math.min(.10,o[5]);o=rp;}
       if(!at&&gw>.1&&!car)vel=9;for(let i=0;i<6;i++)pose[i]=chega(pose[i],o[i],dt,vel);
       leva(alvo,pose[0]+bx,pose[1]+.055+by+desce,pose[2]-.03*corr);mundo(alvo);if(besta&&at)alvo.addScaledVector(dirM(a.copy(fr)),-.05*Math.max(0,1-(1-player.atkT/player.atkDur)*5));
@@ -125,7 +127,7 @@ corpoVivo:{
       rumo(d,pose[3]+tomba,pose[4]-.10*corr,pose[5]+.12*corr);const rx=d.dot(di),ry=d.dot(ci),rz=d.dot(fr);
       if(W){b.set(...W).cross(c.set(rx,ry,rz));rumo(u,b.x,b.y,b.z);}else if(besta)u.copy(ci);else rumo(u,-.25,-.35,.9);
       dirM(d);dirM(u);G.quaternion.slerp(V8.mira(G,d,u,q2),w);G.updateMatrixWorld(true);
-      const cabo=V8.ARMAS[player.weapon]&&V8.ARMAS[player.weapon][2],duas=cabo&&!tl&&(um||haste)&&(at||car||bl||besta);duasM=!!duas;if(duas)V8.pega(P,G,player.weapon,w,(at||car)&&!haste);}
+      const cabo=V8.ARMAS[player.weapon]&&V8.ARMAS[player.weapon][2],duas=cabo&&!tl&&(um||haste)&&(at||car||bl||besta);duasM=!!duas;if(duas)V8.pega(P,G,player.weapon,w,(at||car)&&(!haste||!V8.golpes.GOLPE[V8.jeitoGolpe()].est));}
     if(livre&&arco){const mi=V8.aponta||car||at,pu=mi?at?.08:.30+.70*(V8.puxada?V8.puxada():0):0,o=mi?[-.02,-.075,.60,0,0,1]:[-.23,-.30,.46,.30,.06,.95];for(let i=0;i<6;i++)pose[i]=chega(pose[i],o[i],dt,mi?14:9);
       leva(alvo,pose[0]+bx,pose[1]+by+desce,pose[2]);V8.alcanca(P,1,mundo(alvo),w);J().wristL.updateWorldMatrix(true,false);rumo(d,pose[3],pose[4],pose[5]);if(mi)rumo(u,.14,1,0);else rumo(u,.62,.78,.1);dirM(d);dirM(u);G.quaternion.slerp(V8.mira(G,d,u,q2),w);G.updateMatrixWorld(true);
       if(mi){leva(alvo,.075,-.085,.40-.24*pu);mundo(alvo);V8.alcanca(P,0,alvo,w);const co=G.userData.corda;if(co&&!at){a.copy(alvo);G.worldToLocal(a);co.poe([a.x,a.y,a.z]);co.f.position.copy(a);}}}
