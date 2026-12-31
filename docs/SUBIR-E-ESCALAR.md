@@ -15,7 +15,7 @@ Pedido de Felipe em 31/12/2026. Código em `src/v8/89zzp1-subir.js`; ligações 
 
 ## Regras
 
-- **Altura limite:** `V8.escala.max` (1,80 m), escolhida aqui e à espera da palavra de Felipe. Da água, `maxAgua` (1,60 m).
+- **Altura limite:** `V8.escala.max` (1,80 m), confirmada por Felipe em 31/12/2026. Da água, `maxAgua` (1,60 m).
 - A altura é lida na malha desenhada, num corte à frente do corpo, e só quando se aperta a tecla. Muralha, porta e casa passam do limite e seguem fechadas.
 - Só começa com lugar firme, seco e livre do outro lado, e queda de no máximo 2 m. Sem isso, a tecla salta como sempre.
 - Só do lado de fora. Dentro de casas e masmorras vale só a suavização da escada.
