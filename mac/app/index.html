@@ -115228,7 +115228,7 @@ corpoNaTela:{
     /* ---- armadura danificada: tudo aqui multiplica a cena, então a paleta fica ---- */
     if(uR>.01){float l=dot(c,vec3(.27,.60,.13)),ma=max(min(dn.r/.3,1.)*d2,min(dn.g/.3,1.)*d3)*(.35+.65*ru(u*vec2(uAsp,1.)*58.));
       c=mix(c,mix(c,l*vec3(1.05,.95,.84),.45)*.66,ma*.80);                                                       /* em volta da trinca o metal cansa: um pouco mais escuro, quase sem cor */
-      c+=(c*.85+.040)*dn.b*K(uR,.60,.75,.85);c*=1.-.82*tk;c+=max(0.,tl-tk)*(l*.95+.075);                         /* risco claro; trinca funda, com o fio de cima aceso */
+      float cl=1.-.80*smoothstep(.12,.55,l);c+=(c*.62+.030)*dn.b*K(uR,.60,.75,.85)*cl;c*=1.-.74*tk;c+=max(0.,tl-tk)*(l*.62+.055)*cl;                         /* risco claro; trinca funda, com o fio de cima aceso; no céu claro os dois quase somem */
       c*=1.-smoothstep(.55,1.28,b)*K(uR,.08,.20,.36);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
