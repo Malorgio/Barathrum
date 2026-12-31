@@ -2,14 +2,16 @@
 
 Pedido de Felipe, 31/12/2026, com uma prancha de conceito: congelamento, água e sujeira, fome, sede e doença, cada um em três fases, sentidos na imagem e no som. **A HUD não tem ícone de estado**: severidade e efeito ficam na ficha do personagem (C).
 
-No mesmo dia a barra de integridade da armadura saiu da HUD e o desgaste virou o sexto estado, com ferrugem na tela e som de item quebrando.
+No mesmo dia a barra de integridade da armadura saiu da HUD e o desgaste virou o sexto estado, com som de item quebrando e linha na ficha. A primeira imagem dela, uma moldura de ferrugem, foi recusada por Felipe em 31/12: forte demais, quebrava a imersão e a paleta. Os outros cinco estão aprovados.
 
 | Parte | Arquivo |
 |---|---|
 | Fase de cada estado, texto da ficha | `src/v8/89zzz-estados.js` (`V8.estados.corpo()` e `.agora()`) |
 | Imagem e som | `src/v8/89zzzz-corpo-na-tela.js` |
-| Folhas de gelo, gota, lama, veia, rachadura e ferrugem | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
+| Folhas de gelo, gota, lama, veia e rachadura | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
 | Cortes de som | `ferramentas/som/corpo.py` |
+
+O bloco de estados da ficha é separado do resto: `V8.estados.bloco(topo, altura)` devolve o título e a lista prontos. Quem mudar a ficha só muda onde ele é chamado (`ficha()`, no mesmo arquivo).
 
 ## Onde começa cada fase
 
@@ -34,8 +36,8 @@ A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá s
 | Fome | cor desbota, beira escurece; ronco leve | quase sem cor, canto fechado; ronco | visão de túnel, meio lavado; coração surdo, zumbido baixo |
 | Sede | âmbar, tremor de calor leve; fôlego seco | onda de calor, contraste queimado; fôlego seco e forte | claro que estoura, visão dupla, barro rachado na beira; coração acelerado |
 | Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses, calafrio | visão ondulada, cores separadas; tosse em cadeia, zumbido, sussurro, mundo abafado |
-| Armadura de metal | ferrugem nos cantos; chapa que estala | ferrugem pela beira e metal trincado; chapa e corrente que soltam, chacoalho a cada golpe levado | moldura de ferrugem trincada; a peça parte e cai, malha solta no passo |
-| Couro e pano | couro ressecado nos cantos; costura que range | beira gasta; rasgo | moldura de couro rachado; rasgo fundo e fivela que cai |
+| Armadura de metal | chapa que estala | chapa e corrente que soltam, chacoalho a cada golpe levado | a peça parte e cai, malha solta no passo |
+| Couro e pano | costura que range | rasgo | rasgo fundo e fivela que cai |
 
 A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Os estados somam. No perigo os sons do corpo calam, para a criatura ser ouvida.
 

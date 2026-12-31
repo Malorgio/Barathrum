@@ -1,5 +1,5 @@
 /* ---------- V8.89zzzz — O CORPO NA TELA ----------
-   Pedido de Felipe em 31/12/2026, com prancha: frio, água e sujeira, fome, sede e doença (e, no mesmo dia, a armadura que se gasta) aparecem no próprio olhar e no som,
+   Pedido de Felipe em 31/12/2026, com prancha: frio, água e sujeira, fome, sede e doença aparecem no próprio olhar e no som,
    cada um em três fases (inicial, moderada, crítica). A HUD não mostra ícone de estado: severidade e efeito ficam na ficha (C).
    Quem diz a fase é V8.estados.corpo() (89zzz-estados.js); aqui só se desenha e se toca. Documento: docs/EFEITOS-DO-CORPO.md.
 
@@ -8,14 +8,14 @@
    "Reduzir movimento" para a onda de calor, a pulsação e a visão dupla; a cor e a beira continuam. */
 corpoNaTela:{
   const E=V8.estados;if(!E||!E.corpo){console.warn('corpo na tela sem estados');break corpoNaTela;}
-  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0,ferro:0},couro:0,quadros:0,erro:null,pronto:false};
+  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0},quadros:0,erro:null,pronto:false};
 
   /* ================= O DESENHO ================= */
   const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const FRAG=/*GLSL*/`
   varying vec2 u;
-  uniform sampler2D tQ,tG,tA,tC,tR;            /* o quadro; gelo; gotas; lama, veia e rachadura; ferrugem */
-  uniform float uF,uA,uL,uH,uS,uD,uR,uC,uT,uAsp,uMov,uAlt;
+  uniform sampler2D tQ,tG,tA,tC;            /* o quadro; gelo; gotas; lama, veia e rachadura */
+  uniform float uF,uA,uL,uH,uS,uD,uT,uAsp,uMov,uAlt;
   float K(float s,float a,float b,float c){return s<1.?s*a:s<2.?mix(a,b,s-1.):mix(b,c,min(s,3.)-2.);}   /* valor em cada fase, sem degrau entre elas */
   float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
   float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -79,18 +79,6 @@ corpoNaTela:{
       vec3 co=mix(vec3(.122,.108,.078),vec3(.315,.280,.205),clamp(cs.r*x,0.,1.));c=mix(c,co*(.55+.75*clamp(dot(c,vec3(.33))*1.6,0.,1.)),m);
       float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.16,.16,.12);c=mix(c,vec3(.34,.31,.25),po*.8);
       c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
-    /* ---- armadura gasta: ferrugem que come da beira para dentro; em couro e pano (uC), a mesma folha vira couro ressecado ---- */
-    if(uR>.01){vec3 f=texture2D(tR,u).rgb;float q=K(uR,.18,.32,.47),lu=.50+1.25*clamp(dot(c,vec3(.30)),0.,.62);
-      float ha=smoothstep(q+.26,q,f.r),m=smoothstep(q+.012,q-.035,f.r),fu=smoothstep(q-.02,q-.24,f.r);        /* halo, mancha, miolo comido */
-      vec3 t1=mix(vec3(.470,.255,.125),vec3(.36,.275,.185),uC),t2=mix(vec3(.205,.108,.066),vec3(.175,.118,.075),uC),t3=mix(vec3(.052,.030,.022),vec3(.045,.032,.024),uC);
-      c=mix(c,c*mix(vec3(1.02,.74,.50),vec3(.95,.82,.64),uC),ha*K(uR,.45,.65,.80));
-      float es=min(f.b*2.,1.)*step(f.b,.52)*smoothstep(q+.34,q,f.r);c=mix(c,t1*lu*.62,es*K(uR,.40,.70,.85)*(1.-uC*.6));
-      vec3 co=mix(t2,t1,smoothstep(.38,.86,f.g+.10*(1.-fu)));co=mix(co,t3,max(.8*smoothstep(.34,.08,f.g),fu*.45*smoothstep(.80,.30,f.g)));
-      float re=clamp((f.g-texture2D(tR,u+vec2(1.6/1280.,-1.8/720.)).g)*1.35,-.30,.42);co*=1.+re;                 /* a lasca pega luz de cima */
-      float bo=smoothstep(q-.030,q-.004,f.r)*m;co=mix(co,t3,bo*.55);c=mix(c,co*lu*1.18,m*K(uR,.80,.90,.96));
-      if(uR>1.){float al=K(uR,0.,.42,.80),tr=smoothstep(.52,.74,f.b)*smoothstep(al+.10,al-.06,1.-b*.77),lz=smoothstep(.52,.74,texture2D(tR,u+vec2(-1.6/1280.,1.8/720.)).b);   /* a trinca: funda, com o fio de cima aceso */
-        c=mix(c,vec3(.018,.013,.011),tr*.92);c+=max(0.,lz-smoothstep(.52,.74,f.b))*smoothstep(al+.10,al-.06,1.-b*.77)*mix(vec3(.36,.30,.24),vec3(.20,.16,.11),uC);}
-      c*=1.-smoothstep(.55,1.25,b)*K(uR,.06,.18,.34);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
       /* película leitosa, depois a pena de gelo, que brilha na nervura e deixa ver por trás */float lu=.50+.62*smoothstep(0.,.55,l);
@@ -99,15 +87,15 @@ corpoNaTela:{
     gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
   /*FIM-GLSL*/
   const vaz=(r,g,b)=>{const t=new THREE.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t;};
-  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(255,128,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uC:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
+  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
   const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:VERT,fragmentShader:FRAG,depthTest:false,depthWrite:false,toneMapped:false,fog:false}),cena=new THREE.Scene(),olho=new THREE.Camera(),folha=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);folha.frustumCulled=false;cena.add(folha);
   let copia=null;const T0=new THREE.Vector2(),Z0=new THREE.Vector2();
-  /* as quatro folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
+  /* as três folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
   let pedindo=false;const pede=()=>{if(pedindo||!window.__pacote)return;pedindo=true;__pacote('corpo-tela').then(async p=>{const abre=async(n,mi)=>{const s=/^data:/.test(p[n])?p[n]:'data:image/png;base64,'+p[n],i=new Image();i.src=s;await i.decode();const t=new THREE.Texture(i);t.colorSpace=THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;renderer.initTexture(t);return t;};
-      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');U.tR.value=await abre('ferrugem');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
-  const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca+s.ferro>.02;};
+      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
+  const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca>.02;};
   const pinta=mesmo=>{const g=renderer.getDrawingBufferSize(Z0),w=g.x,h=g.y;if(!copia||copia.image.width!==w||copia.image.height!==h){if(copia)copia.dispose();copia=new THREE.FramebufferTexture(w,h);copia.minFilter=copia.magFilter=THREE.LinearFilter;copia.colorSpace=THREE.NoColorSpace;U.tQ.value=copia;}
-    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uR.value=s.ferro;U.uC.value=W.couro;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
+    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
     if(!mesmo)renderer.copyFramebufferToTexture(T0.set(0,0),copia);
     const ac=renderer.autoClear,sa=renderer.shadowMap.autoUpdate,sn=renderer.shadowMap.needsUpdate,ar=renderer.info.autoReset;renderer.autoClear=false;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;renderer.info.autoReset=false;
     try{V8.renderCru.call(renderer,cena,olho);}finally{renderer.autoClear=ac;renderer.shadowMap.autoUpdate=sa;renderer.shadowMap.needsUpdate=sn;renderer.info.autoReset=ar;}W.quadros++;};
@@ -117,9 +105,9 @@ corpoNaTela:{
 
   /* ================= QUANTO DE CADA UM ================= a fase muda por limite; a imagem vai atrás devagar, sem degrau */
   W.repinta=()=>pinta(true);/* só para as fotos de teste: outro estado sobre o mesmo quadro */
-  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* o ferro quebra de uma vez */}if(C.ferro)W.couro=C.armadura.metal?0:1;
+  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?.55:.9));}
     if(!pedindo&&(desde>6||ativo()))pede();};
-  W.ja=()=>{const C=E.corpo();W.couro=C.armadura.metal?0:1;for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
+  W.ja=()=>{const C=E.corpo();for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);segue(Math.min(dt,.2));};}
   /* ================= O QUE SE OUVE =================
      Só gravação que o jogo já tinha, ou corte dela (ferramentas/som/corpo.py). A boca é uma só: tosse, frio e fôlego passam por V8.corpoSom.diz,

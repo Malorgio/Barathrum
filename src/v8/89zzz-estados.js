@@ -52,8 +52,8 @@ estados:{
     if(B.fome)p_('faminto','Fome',B.fome>2,['',SO,'O passo cai 12% e os golpes perdem 20% da força.','O passo cai 12% e os golpes perdem 30%. No zero, o fôlego se gasta sozinho.'][B.fome],'Comida',B.fome,['','ainda não pesa','passo −12%, golpes −20%','passo −12%, golpes −30%'][B.fome]);
     if(B.sede)p_('sede','Sede',B.sede>2,['',SO,'O fôlego volta 40% mais devagar. Passo e golpes caem 10%.','O fôlego volta pela metade. Passo e golpes caem 10%. No zero, a vida se perde.'][B.sede],'Água',B.sede,['','ainda não pesa','fôlego −40%, passo e golpes −10%','fôlego −50%, passo e golpes −10%'][B.sede]);
     for(const d of p.diseases||[]){const q=DO[d.id];if(q)p_('doente',q[0],B.doenca>2,q[1]+' Passo e golpes caem 10%.',q[2],B.doenca,q[3]+', passo −10%');}
-    if(B.ferro){const a=B.armadura,q=a.metal?['','A ferrugem começou. Ainda segura o golpe inteiro.','Chapa frouxa e comida. Segura 40% menos do golpe.','Quebrou. Segura menos de um terço do golpe.']:['','O couro ressecou. Ainda segura o golpe inteiro.','Costura aberta. Segura 40% menos do golpe.','Rasgou. Segura menos de um terço do golpe.'];
-      p_('armadura',a.metal?'Armadura enferrujada':'Armadura gasta',B.ferro>2,q[B.ferro],a.metal?'Ferreiro ou martelo de reparo':a.leve?'Agulha e linha, remendo ou ferreiro':'Ferreiro',B.ferro,['','ainda segura inteira','proteção −40%','proteção −70%'][B.ferro]);}
+    if(B.ferro){const a=B.armadura,q=a.metal?['','Amassada e riscada. Ainda segura o golpe inteiro.','Chapa frouxa e trincada. Segura 40% menos do golpe.','Quebrou. Segura menos de um terço do golpe.']:['','O couro ressecou. Ainda segura o golpe inteiro.','Costura aberta. Segura 40% menos do golpe.','Rasgou. Segura menos de um terço do golpe.'];
+      p_('armadura','Armadura danificada',B.ferro>2,q[B.ferro],a.metal?'Ferreiro ou martelo de reparo':a.leve?'Agulha e linha, remendo ou ferreiro':'Ferreiro',B.ferro,['','ainda segura inteira','proteção −40%','proteção −70%'][B.ferro]);}
     if(p.fatigue>85)p_('exausto','Exausto',0,'O fôlego se gasta sozinho e volta pela metade.','Descanso numa fogueira');
     if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Quase ninguém ouve.','');
     return L;};
@@ -83,16 +83,17 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
   const mk=id=>{const e=document.createElement('div');e.id=id;e.className='v8sente';document.body.appendChild(e);return e;},CA=mk('v8sCalor'),VE=mk('v8sVen'),op=(e,v)=>{v=v<.02?0:+v.toFixed(2);if(e.v!==v){e.v=v;e.style.opacity=v;}};
   setInterval(()=>{if(!started)return;const p=player,d=p.dead?0:1;op(CA,d*ss(45,92,p.calor)*(1-.35*Math.min(2,corpo().tela.sede))/* a sede já deixa a vista âmbar: as duas não somam */);op(VE,d*(A.E.ven>0?.85:0));},400);
 
-  /* ================= NA FICHA ================= os atributos ficam um pouco mais juntos e o corpo fala embaixo deles */
-  const ficha=()=>{const f=document.querySelector('#specialBox .fc');if(!f||f.classList.contains('az'))return;const co=f.querySelector('.co');if(!co||co.querySelector('.eb'))return;f.classList.add('es');const av=f.querySelector('.av');if(av)av.remove();
-    /* com cinco estados ou mais, os atributos se juntam para o corpo caber inteiro; de nove em diante, uma linha curta para cada um */
-    const L=agora().sort((a,b)=>b.grave-a.grave||b.fase-a.fase),n=L.length,ap=n>4,y0=ap?372:512,vao=ap?370:232,h=Math.min(ap?66:62,Math.floor(vao/Math.max(1,n))),curto=n>7,mt=ap?curto?' mt5':' mt4':'';
-    f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
-    let t='<div class="cb" style="top:'+y0+'px"><span>Estados</span><i>'+(n?'o que o corpo sente agora':'')+'</i></div>';
+  /* ================= NA FICHA ================= o corpo fala num bloco só, que não sabe o que há em volta.
+     V8.estados.bloco(topo, altura) devolve título e lista prontos; quem redesenhar a ficha chama isto onde quiser, dentro de um .fc, numa coluna posicionada de 384 px.
+     De oito estados em diante, uma linha curta para cada um */
+  const bloco=(y0,vao)=>{const L=agora().sort((a,b)=>b.grave-a.grave||b.fase-a.fase),n=L.length,ap=n>4,h=Math.min(ap?66:62,Math.floor(vao/Math.max(1,n))),curto=n>7,mt=ap?curto?' mt5':' mt4':'';
     if(player.rested>0&&n<4)L.push({k:'',nome:'Descansado',fx:'Você anda 5% mais depressa.',cura:'',fase:0});
     const sv=e=>e.fase?'<em class="sv s'+e.fase+'" aria-label="Severidade '+e.fase+' de 3, '+e.sev.toLowerCase()+'"><u></u><u></u><u></u>'+e.sev+' '+e.fase+'/3</em>':'';
-    t+=L.length?'<div class="eb'+mt+'" style="top:'+(y0+36)+'px;height:'+vao+'px">'+L.map((e,i)=>'<div class="'+(e.grave?'gr':'')+'" style="top:'+i*h+'px">'+(e.k?V8.hud.los(e.k):'')+'<b class="n"'+(e.k?'':' style="left:0"')+'>'+e.nome+'</b>'+sv(e)+'<small'+(e.k?'':' style="left:0"')+'>'+(curto?e.curto:e.fx+(e.cura?' <i>'+e.cura+'.</i>':''))+'</small></div>').join('')+'</div>':'<div class="no" style="top:550px;text-align:left">Corpo inteiro. Nada pesa em você.</div>';
-    co.insertAdjacentHTML('beforeend',t);};
+    return'<div class="cb" style="top:'+y0+'px"><span>Estados</span><i>'+(n?'o que o corpo sente agora':'')+'</i></div>'+(L.length?'<div class="eb'+mt+'" style="top:'+(y0+36)+'px;height:'+vao+'px">'+L.map((e,i)=>'<div class="'+(e.grave?'gr':'')+'" style="top:'+i*h+'px">'+(e.k?V8.hud.los(e.k):'')+'<b class="n"'+(e.k?'':' style="left:0"')+'>'+e.nome+'</b>'+sv(e)+'<small'+(e.k?'':' style="left:0"')+'>'+(curto?e.curto:e.fx+(e.cura?' <i>'+e.cura+'.</i>':''))+'</small></div>').join('')+'</div>':'<div class="no" style="top:'+(y0+38)+'px;text-align:left">Corpo inteiro. Nada pesa em você.</div>');};
+  /* o lugar dele na ficha de hoje: embaixo dos atributos, que se juntam com cinco estados ou mais */
+  const ficha=()=>{const f=document.querySelector('#specialBox .fc');if(!f||f.classList.contains('az'))return;const co=f.querySelector('.co');if(!co||co.querySelector('.eb'))return;f.classList.add('es');const av=f.querySelector('.av');if(av)av.remove();
+    const ap=agora().length>4;f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
+    co.insertAdjacentHTML('beforeend',ap?bloco(372,370):bloco(512,232));};
   const cx=document.getElementById('specialBox');if(cx)new MutationObserver(ficha).observe(cx,{childList:true});
-  V8.estados={agora,corpo,volta,forca,ficha,LIM,FASE};
+  V8.estados={agora,corpo,volta,forca,bloco,ficha,LIM,FASE};
 }
