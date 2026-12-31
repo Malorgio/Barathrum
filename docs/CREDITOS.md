@@ -360,7 +360,7 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 
 | Som | Gravação | Autoria |
 |---|---|---|
-| `assets/instrumentos/` (didgeridoo, tambor, saltério de arco, flauta tenor, chocalhos) | [Versilian Community Sample Library](https://github.com/sgossner/VCSL) | Versilian Studios e colaboradores |
+| `assets/instrumentos/` (didgeridoo, tambor, saltério de arco, flauta tenor, chocalhos), na música rara e na da luta | [Versilian Community Sample Library](https://github.com/sgossner/VCSL) | Versilian Studios e colaboradores |
 | vozLeve, vozPesado, vozDor, vozDorForte, vozQueda | [15 vocal male strain/hurt/pain/jump sounds](https://opengameart.org/content/15-vocal-male-strainhurtpainjump-sounds) | qubodup |
 
 ### Respiração, corpo e passos (28/12, CC0 1.0, gravações do Freesound pelo acervo [FSD50K](https://zenodo.org/records/4060432))
