@@ -23,6 +23,7 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 | Música rara: cinco cenas tocadas nota por nota, só em calma | `src/v8/89zz3c-musica-rara.js` |
 | Material das armas, corpo que cai, fôlego de porco e urso, menus | `src/v8/89zz3d-materiais.js` |
 | Vento por terreno, silêncio, respiração e voz do corpo | `src/v8/89zz3b-direcao-de-audio.js` |
+| Música da luta: quatro degraus e tema de chefe | `src/v8/89zz3e-musica-da-luta.js` |
 | Música calma do mundo (`trilha-e1` a `e5`) | `src/v8/89zz2-trilha.js`, modo `soMundo` |
 | Vento em sopros soltos | `src/v8/89zz3d-vento.js` |
 
@@ -146,3 +147,28 @@ Felipe: "sumiu a música ambiente que iniciava calma e sumia sem ser notada? o s
 - **Música.** Tinha sido desligada no mesmo dia, em `da2f2f5d`, quando entrou a música rara. Voltou só a parte calma: uma peça por vez, 11 s para entrar e quase 15 s para sair, com 150 a 330 s de intervalo. Perigo por perto a cala em 2,5 s. Nunca toca junto com a música rara. No console: `musica mundo` começa já, `musica para` cala.
 - **Vento.** No campo e na neve era uma gravação só, de 16 s, em volta contínua. Agora são sopros separados: sete gravações que já estavam no jogo, escolhidas pelo terreno, sem repetir as três últimas, com trecho, altura, brilho, lado, força e duração próprios. O tempo alterna ao acaso entre parado, brisa e vento. Por baixo fica um fio de ar muito baixo, para a pausa não virar silêncio de máquina. Nada foi baixado.
 - **Medido no jogo (70 s):** ambiente entre −55 dB, parado, e −26 dB, nos sopros fortes; música perto de −32 dB, depois baixada em cerca de 2 dB. **Falta Felipe ouvir.**
+
+## Música da luta (31/12)
+
+Pedido de Felipe: "Uma mais dramática para combate". Desde 28/12 a luta não tinha música: as camadas de orquestra saíram e nada entrou no lugar. **Proposta, falta Felipe ouvir.**
+
+- **Material:** o tambor de pele, o didgeridoo, o saltério de arco e os chocalhos da VCSL (CC0) que já estão em `assets/instrumentos/`, e dois golpes de ferro que já estão em `assets/sons/` (`armaMetalGrave`). Nenhum arquivo novo, nada sintetizado, sem orquestra e sem coro. É montada nota por nota na hora, como a música rara: nunca toca duas vezes igual.
+- **Degraus:** todos no dó sustenido grave do didgeridoo, em pulso de três.
+
+| Degrau | Quando | O que se ouve |
+|---|---|---|
+| 1 cerco | alguém viu você e ainda está longe | sopro grave e um coração de tambor |
+| 2 luta | houve golpe, ou o inimigo está a menos de 7 m | tambor a galope, chocalho, sopro que pulsa |
+| 3 aperto | três ou mais, um inimigo grande, menos de 35% de vida no meio da briga, ou briga de mais de 28 s | tambores dobrados, viradas e corda de arco |
+| 4 chefe | chefe em luta (e dragão, só depois que a luta começa) | três golpes, pausa, três; ferro grave por baixo; corda em quinta. Abaixo de metade da vida do chefe o pulso aperta |
+
+- **Entrada e saída:** entra com uma pancada, cerca de meio segundo depois de o inimigo partir para cima. Sobe em até dois segundos e só desce depois de quatro. Vitória: um golpe no tempo e a corda que some em seis segundos. Fuga: o tambor se afasta em cinco. Morte: corta, e fica uma corda só.
+- **Fôlego:** uma frase de corda em quatro é só tambor, para luta longa não cansar.
+- **Perigo primeiro:** a cada ameaça ela cede 6 dB, como pede a ficha de chefes. Vai pelo canal `tela` da mesa porque o canal `musica` recua 16 dB e ela sumiria a cada golpe.
+- **Ambiente:** a música do mundo e a rara continuam se calando sozinhas pela regra de antes (`V8.trilha.luta()`).
+- **Volume:** obedece à barra Música das configurações. Console: `combate 1`, `2`, `3`, `chefe`, `raiva`, `venceu`, `fugiu`; `combate nao` desliga e `combate sim` religa.
+- **Bancada:** `ferramentas/som/luta/toca.js` roda o módulo fora do jogo e anota cada toque; `mistura.py` transforma em som. Roteiro no jogo: `ferramentas/foto/nuvem/musica-luta.json`.
+- **Provado no jogo (nuvem, macOS, 4 a 20 quadros por segundo, campo aberto):** condenado visto de longe (degrau 1), golpes (2), mais três inimigos (3), todos mortos (vitória); chefe de prova até a raiva e a morte; fuga; morte do jogador. Nenhum erro. Com quadro travado por mais de 0,6 s a música pula para o tempo seguinte: aconteceu duas ou três vezes em cada passada, nesse computador lento.
+- **Medido no jogo, na saída, sem golpes, antes de baixar a música em 2,6 dB:** ambiente −34 a −36 dB; degrau 1, −26; 2, −21; 3, −18; chefe, −17. Pela conta, agora: −29, −23, −21 e −19. A música rara ficava em −32.
+- **Trechos gravados no jogo, com os golpes:** [`luta-comum`](../previas/som/luta-comum.m4a) (sobe do degrau 1 ao 3 e vence) e [`luta-de-chefe`](../previas/som/luta-de-chefe.m4a) (a raiva entra perto dos 14 s). Os inimigos morrem por comando, por isso quatro caem quase juntos no fim.
+- **Falta:** Felipe ouvir; custo por quadro no M1; as lutas com corpo próprio (Cavaleiro, Gundar, Ogro, Mãe do Charco e as outras) foram ligadas pelo estado que cada uma já informa e não foram jogadas com a música.
