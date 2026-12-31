@@ -73218,7 +73218,7 @@ let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye
   /* ---- o desenho ---- */
   const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   const FS=`precision highp float;
-uniform vec2 R;uniform float t,K,J,F;uniform vec4 B;uniform sampler2D M,N;
+uniform vec2 R;uniform float t,K,J,F,Z;uniform vec4 B;uniform vec3 C;uniform sampler2D M,N;
 vec4 n4(vec2 p){return texture2D(N,p);}
 float ruido(vec2 p){return n4(p*.13).r*.62+n4(p*.31+.37).g*.38;}
 vec3 mascara(vec2 p){vec2 c=(p-B.xy)/B.zw+.5;return(c.x<=0.||c.y<=0.||c.x>=1.||c.y>=1.)?vec3(0.):texture2D(M,c).rgb;}
@@ -73228,7 +73228,7 @@ void main(){
   vec2 w=vec2(px.x,px.y)/R.y;vec2 dv=n4(w*.22+vec2(t*.011,-t*.007)).rg-.5;
   float nv=ruido(w*2.1+dv*1.6+vec2(t*.05,-t*.035));
   float beira=clamp(length((s-.5)*vec2(1.05,1.25))*1.5,0.,1.);
-  float a=smoothstep(0.,1.,clamp(K*2.35-(1.-beira)*.62-nv*.73,0.,1.));
+  float a=Z*smoothstep(0.,1.,clamp(K*2.35-(1.-beira)*.62-nv*.73,0.,1.));
   vec3 fundo=vec3(.30,.30,.29)*(.25+nv)*pow(1.-K,1.25)*a;
   /* a letra: cada pedaço se solta na sua hora; o que se solta sobe e se enrosca */
   float txt=0.;vec3 cor=vec3(0.);
@@ -73247,42 +73247,47 @@ void main(){
     /* mesmo parada, a letra solta um fio de fumaça */
     vec2 h=u;float f=0.;for(int i=0;i<6;i++){vec2 v=(n4(h*.21+vec2(t*.012,-t*.045)).rg-.5)*2.4;h-=(v*vec2(.8,.35)+vec2(.10,.62))*.13;f+=mascara(B.xy+h*H).g*(1.-float(i)*.13);}
     f*=.24*smoothstep(.36,.70,ruido(h*1.7+vec2(t*.05,-t*.26)))*J*(1.-smoothstep(0.,.5,F));
-    vec3 brasa=vec3(.851,.345,.290),cinza=vec3(.72,.68,.62);
+    vec3 brasa=C,cinza=vec3(.72,.68,.62);
     cor=mix(brasa,cinza,smoothstep(.04,.50,l));
     float halo=c0.b*.15*(1.-l),r=1.-clamp(d,0.,1.);d=clamp(d,0.,1.);cor=(cor*d+vec3(.62,.50,.45)*f*r+brasa*.55*halo*r)/max(d+(f+halo)*r,.0001);txt=clamp(d+(f+halo)*r,0.,1.);
   }
   gl_FragColor=vec4(fundo*(1.-txt)+cor*txt,a*(1.-txt)+txt);
 }`.replace(/\bH\b/g,'B2');
-  let G=null,falhou=false;
   /* ruído que se repete sem emenda, quatro campos, feito uma vez */
   const campo=()=>{const S=256,o=new Uint8Array(S*S*4),s=new Float32Array(S*S);let sem=7;const al=()=>(sem=(sem*16807)%2147483647)/2147483647;
     for(let c=0;c<4;c++){s.fill(0);let pe=1,lo=9,hi=-9;for(let n=4;n<=128;n*=2,pe*=.55){const g=new Float32Array(n*n).map(al),e=n/S;
         for(let y=0;y<S;y++){const v=y*e,j=v|0,b=v-j,fy=b*b*(3-2*b),j1=(j+1)%n;for(let x=0;x<S;x++){const q=x*e,i=q|0,a=q-i,fx=a*a*(3-2*a),i1=(i+1)%n,A=g[j*n+i],B=g[j1*n+i];s[y*S+x]+=pe*((A+(g[j*n+i1]-A)*fx)*(1-fy)+(B+(g[j1*n+i1]-B)*fx)*fy);}}}
       for(const v of s){if(v<lo)lo=v;if(v>hi)hi=v;}for(let i=0;i<s.length;i++)o[i*4+c]=clamp((s[i]-lo)/(hi-lo))*255;}
     return[S,o];};
-  const monta=()=>{const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});if(!gl)throw new Error('sem WebGL');
-    const pr=gl.createProgram();for(const[tp,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS.replace('uniform vec2 R;','uniform vec2 R;uniform float B2;')]]){const h=gl.createShader(tp);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h)||'shader');gl.attachShader(pr,h);}
-    gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr)||'programa');gl.useProgram(pr);
-    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
-    const U={};for(const n of['R','B2','t','K','J','F','B','M','N'])U[n]=gl.getUniformLocation(pr,n);
-    const tex=(un,rep)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(gl.TEXTURE_2D,x);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,rep],[gl.TEXTURE_WRAP_T,rep]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x;};
-    tex(1,gl.REPEAT);const[S,o]=campo();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,S,S,0,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.uniform1i(U.N,1);tex(0,gl.CLAMP_TO_EDGE);gl.uniform1i(U.M,0);
-    cv.addEventListener('webglcontextlost',()=>{cv.remove();if(G&&G.cv===cv)G=null;});veu.replaceChildren(cv);return{cv,gl,U,w:0,h:0};};
-  /* a frase em três nitidezes: letra, bafo e nuvem, uma por canal */
-  const escreve=()=>{const{cv,gl,U}=G,W=innerWidth,Hh=innerHeight,k=Math.min(devicePixelRatio||1,1.5,2200/W);G.w=W;G.h=Hh;cv.width=Math.round(W*k);cv.height=Math.round(Hh*k);
-    const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),fonte=q=>{g.font='600 '+q+'px Cinzel,serif';g.letterSpacing=(q*.06).toFixed(2)+'px';};fonte(100);const larg=g.measureText(FRASE).width/100,q=Math.min(Hh*.11,W*.86/larg)*k,fumo=q*1.136/* a fumaça segue o tamanho aprovado, que era o da letra anterior */,pad=fumo*1.2;
-    c.width=Math.ceil(larg*q+pad*2);c.height=Math.ceil(q*1.2+pad*2);const X=c.width/2+q*.03,Y=c.height/2+q*.35/* meio da maiúscula */,o=new Uint8Array(c.width*c.height*4);
-    [0,.10,.34].forEach((b,i)=>{g.fillStyle='#000';g.shadowColor='transparent';g.fillRect(0,0,c.width,c.height);fonte(q);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff';
-      if(b){/* só a sombra entra no quadro: borrão que todo navegador tem */g.shadowColor='#fff';g.shadowBlur=fumo*b;g.shadowOffsetX=c.width*2;g.fillText(FRASE,X-c.width*2,Y);if(i===2)g.fillText(FRASE,X-c.width*2,Y);g.shadowOffsetX=0;g.shadowBlur=0;}else g.fillText(FRASE,X,Y);
-      const d=g.getImageData(0,0,c.width,c.height).data;for(let p=0;p<d.length;p+=4)o[p+i]=d[p];});
-    gl.activeTexture(gl.TEXTURE0);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,c.width,c.height,0,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.B2,fumo);gl.uniform4f(U.B,cv.width/2,cv.height/2,c.width,c.height);};
-  /* t: tempo da morte; sai: quando a letra começou a se desfazer; leva: em quanto tempo; claro: 0 a 1, a vista voltando */
-  const pinta=(t,sai=T.desfaz,leva=T.leva,claro=0)=>{const K=Math.max(clamp((t-T.preto[0])/(T.preto[1]-T.preto[0])),t>=sai?ss(sai,sai+leva*.5,t):0)*(1-claro),J=clamp((t-T.junta[0])/(T.junta[1]-T.junta[0])),F=clamp((t-sai)/leva),calmo=document.body.classList.contains('v8cal');
-    if(!falhou&&!calmo)try{if(!G)G=monta();if(G.w!==innerWidth||G.h!==innerHeight)escreve();const{gl,U}=G;veu.style.background='none';gl.uniform1f(U.t,t);gl.uniform1f(U.K,K);gl.uniform1f(U.J,F>=1?0:J);gl.uniform1f(U.F,F);gl.drawArrays(gl.TRIANGLES,0,3);return;}
-      catch(e){falhou=true;console.warn('névoa: '+e.message);}
-    /* sem placa ou com movimento reduzido: a mesma frase, só aparecendo e sumindo */
-    G=null;let p=veu.querySelector('p');if(!p){p=document.createElement('p');p.textContent=FRASE;veu.replaceChildren(p);}veu.style.background='rgba(0,0,0,'+K.toFixed(3)+')';const o=J*(1-F);p.style.opacity=o.toFixed(3);p.style.filter=calmo||o>.99?'none':'blur('+((1-o)*.16).toFixed(3)+'em)';};
+  /* uma letra de fumaça. A da morte (com a névoa que fecha a vista) e a da fogueira, em cor de osso e sem névoa,
+     saem do mesmo desenho: frase, cor da letra inteira, névoa ligada ou não, tempos e o lugar onde pinta */
+  const cria=({frase,cor=[.851,.345,.290],nevoa=1,T,veu})=>{let G=null,falhou=false;
+    const monta=()=>{const cv=document.createElement('canvas'),gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});if(!gl)throw new Error('sem WebGL');
+      const pr=gl.createProgram();for(const[tp,s]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS.replace('uniform vec2 R;','uniform vec2 R;uniform float B2;')]]){const h=gl.createShader(tp);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(h)||'shader');gl.attachShader(pr,h);}
+      gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(pr)||'programa');gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const a=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+      const U={};for(const n of['R','B2','t','K','J','F','B','M','N'])U[n]=gl.getUniformLocation(pr,n);gl.uniform3f(gl.getUniformLocation(pr,'C'),...cor);gl.uniform1f(gl.getUniformLocation(pr,'Z'),nevoa);
+      const tex=(un,rep)=>{const x=gl.createTexture();gl.activeTexture(gl.TEXTURE0+un);gl.bindTexture(gl.TEXTURE_2D,x);for(const[k,v]of[[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,rep],[gl.TEXTURE_WRAP_T,rep]])gl.texParameteri(gl.TEXTURE_2D,k,v);return x;};
+      tex(1,gl.REPEAT);const[S,o]=campo();gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,S,S,0,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.uniform1i(U.N,1);tex(0,gl.CLAMP_TO_EDGE);gl.uniform1i(U.M,0);
+      cv.addEventListener('webglcontextlost',()=>{cv.remove();if(G&&G.cv===cv)G=null;});veu.replaceChildren(cv);return{cv,gl,U,w:0,h:0};};
+    /* a frase em três nitidezes: letra, bafo e nuvem, uma por canal */
+    const escreve=()=>{const{cv,gl,U}=G,W=innerWidth,Hh=innerHeight,k=Math.min(devicePixelRatio||1,1.5,2200/W);G.w=W;G.h=Hh;cv.width=Math.round(W*k);cv.height=Math.round(Hh*k);
+      const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),fonte=q=>{g.font='600 '+q+'px Cinzel,serif';g.letterSpacing=(q*.06).toFixed(2)+'px';};fonte(100);const larg=g.measureText(frase).width/100,q=Math.min(Hh*.11,W*.86/larg)*k,fumo=q*1.136/* a fumaça segue o tamanho aprovado, que era o da letra anterior */,pad=fumo*1.2;
+      c.width=Math.ceil(larg*q+pad*2);c.height=Math.ceil(q*1.2+pad*2);const X=c.width/2+q*.03,Y=c.height/2+q*.35/* meio da maiúscula */,o=new Uint8Array(c.width*c.height*4);
+      [0,.10,.34].forEach((b,i)=>{g.fillStyle='#000';g.shadowColor='transparent';g.fillRect(0,0,c.width,c.height);fonte(q);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff';
+        if(b){/* só a sombra entra no quadro: borrão que todo navegador tem */g.shadowColor='#fff';g.shadowBlur=fumo*b;g.shadowOffsetX=c.width*2;g.fillText(frase,X-c.width*2,Y);if(i===2)g.fillText(frase,X-c.width*2,Y);g.shadowOffsetX=0;g.shadowBlur=0;}else g.fillText(frase,X,Y);
+        const d=g.getImageData(0,0,c.width,c.height).data;for(let p=0;p<d.length;p+=4)o[p+i]=d[p];});
+      gl.activeTexture(gl.TEXTURE0);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,c.width,c.height,0,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+      gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.B2,fumo);gl.uniform4f(U.B,cv.width/2,cv.height/2,c.width,c.height);};
+    /* t: tempo da morte; sai: quando a letra começou a se desfazer; leva: em quanto tempo; claro: 0 a 1, a vista voltando */
+    const pinta=(t,sai=T.desfaz,leva=T.leva,claro=0)=>{const K=nevoa?Math.max(clamp((t-T.preto[0])/(T.preto[1]-T.preto[0])),t>=sai?ss(sai,sai+leva*.5,t):0)*(1-claro):0,J=clamp((t-T.junta[0])/(T.junta[1]-T.junta[0])),F=clamp((t-sai)/leva),calmo=document.body.classList.contains('v8cal');
+      if(!falhou&&!calmo)try{if(!G)G=monta();if(G.w!==innerWidth||G.h!==innerHeight)escreve();const{gl,U}=G;veu.style.background='none';gl.uniform1f(U.t,t);gl.uniform1f(U.K,K);gl.uniform1f(U.J,F>=1?0:J);gl.uniform1f(U.F,F);gl.drawArrays(gl.TRIANGLES,0,3);return;}
+        catch(e){falhou=true;console.warn('névoa: '+e.message);}
+      /* sem placa ou com movimento reduzido: a mesma frase, só aparecendo e sumindo */
+      G=null;let p=veu.querySelector('p');if(!p){p=document.createElement('p');p.textContent=frase;veu.replaceChildren(p);}veu.style.background='rgba(0,0,0,'+K.toFixed(3)+')';const o=J*(1-F);p.style.opacity=o.toFixed(3);p.style.filter=calmo||o>.99?'none':'blur('+((1-o)*.16).toFixed(3)+'em)';};
+    return{pinta,refaz(){if(G)G.w=0;},get modo(){return falhou?'simples':G?'fumaça':'parado';}};};
+  const L=cria({frase:FRASE,T,veu}),pinta=L.pinta;
+  V8.letraDeFumaca=cria;
 
   /* ---- o som ---- [gravação, altura, volume, corte de agudo no começo e no auge, atraso, lado, entrada] */
   const CAMA=[['ventodeserto',.62,1.3,260,700,0,-.25,1.6],['ventoNeve',.58,.95,480,1700,.3,.35,2.2],['ventoFresta',.66,1.05,420,1500,.2,-.4,1.2],['sussurro',.56,.20,1000,2600,1.3,.45,1.4]];
@@ -73313,8 +73318,8 @@ void main(){
     /* o relógio de reserva acorda o jogador mesmo que a janela pare de desenhar */
     const iv=setInterval(()=>{const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean),b=!!(g&&g.buttons.some(q=>q&&q.pressed));if(b&&!pad)adianta();pad=b;if(!acordou&&agora()>=sai+leva+1)quadro();},60);
     addEventListener('keydown',tecla,true);addEventListener('pointerdown',toque,true);corre={fim};veu.style.pointerEvents='auto';veu.style.display='block';laco();};
-  V8.nevoaLevou={T,CAMA,pinta,sopra,veu,FRASE,get modo(){return falhou?'simples':G?'fumaça':'parado';}};
-  if(document.fonts&&document.fonts.load)document.fonts.load('600 40px Cinzel',FRASE).then(()=>{if(G)G.w=0;}).catch(()=>{});
+  V8.nevoaLevou={T,CAMA,pinta,sopra,veu,FRASE,get modo(){return L.modo;}};
+  if(document.fonts&&document.fonts.load)document.fonts.load('600 40px Cinzel',FRASE).then(()=>L.refaz()).catch(()=>{});
 }
 </script>
 <script type="text/plain" data-p="83b-paineis">/* ---------- V8.22 — PAINÉIS NA MESMA MÃO ----------
@@ -90552,6 +90557,26 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
   const fr=document.createElement('div');fr.id='v8frase';fr.innerHTML='<b></b><i></i>';document.body.appendChild(fr);
   const frase=(t,ms)=>{fr.firstChild.textContent=t;fr.classList.add("ve");document.body.classList.add("v8frase");clearTimeout(fr._t);fr._t=setTimeout(()=>{fr.classList.remove("ve");setTimeout(()=>document.body.classList.remove("v8frase"),1400);},ms);};
 
+  /* "A Morte não garante fuga" (pedido de Felipe, 31/12): a mesma letra de fumaça de "A névoa te levou", em Cinzel
+     caixa alta, mas em cor de osso e sem a névoa que fecha a vista: junta, fica e evapora por cima do mundo.
+     Sem placa ou com movimento reduzido, a frase de antes, só aparecendo e sumindo. */
+  const TF={preto:[0,1],junta:[.25,1.85],desfaz:3.5,leva:2.3},OSSO=[.89,.85,.76];
+  const fumo=document.createElement('div');fumo.id='v8fumo';fumo.setAttribute('aria-hidden','true');document.body.appendChild(fumo);
+  {const c=document.createElement('style');c.textContent=`#v8fumo{position:fixed;inset:0;z-index:40;display:none;pointer-events:none}
+  #v8fumo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #v8fumo p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:600 min(8vh,5.4vw)/1.1 Cinzel,serif;letter-spacing:.06em;text-indent:.06em;color:#e3d9c2}`;document.head.appendChild(c);}
+  let LF=null,fumando=0;
+  const fumaca=(t_,ms)=>{const F=t_.toLocaleUpperCase('pt-BR');
+    if(!V8.letraDeFumaca||document.body.classList.contains('v8cal'))return frase(t_,ms);
+    if(!LF||LF.frase!==F){LF=V8.letraDeFumaca({frase:F,cor:OSSO,nevoa:0,T:TF,veu:fumo});LF.frase=F;}
+    const t0=performance.now(),eu=++fumando;fumo.style.display='block';document.body.classList.add('v8frase');
+    const laco=()=>{if(eu!==fumando)return;const t=(performance.now()-t0)/1000;LF.pinta(t);
+      if(t<TF.desfaz+TF.leva+.15)requestAnimationFrame(laco);else{fumo.style.display='none';document.body.classList.remove('v8frase');}};
+    laco();};
+  /* para a prova sem tela: pinta um instante fixo, sem correr o relógio */
+  fumaca.instante=(t_,t)=>{const F=t_.toLocaleUpperCase('pt-BR');if(!LF||LF.frase!==F){LF=V8.letraDeFumaca({frase:F,cor:OSSO,nevoa:0,T:TF,veu:fumo});LF.frase=F;}fumando++;fumo.style.display='block';LF.pinta(t);return LF.modo;};
+  V8.fumacaDaFogueira=fumaca;
+
   const fogo=()=>{const b=typeof bfSpot!=='undefined'?bfSpot:{x:0,z:0};return b;};
   const viraProFogo=()=>{const b=fogo(),dx=b.x-player.pos.x,dz=b.z-player.pos.z;if(Math.hypot(dx,dz)<.2)return;
     const y=Math.atan2(dx,dz);player.yaw=y;if(P&&P.g)P.g.rotation.y=y;};
@@ -90568,7 +90593,7 @@ V8.ANIMA_DADOS={juntas:["raiz", "col1", "ombl", "cotl", "punl", "maol", "ombr", 
   /* morte: acorda sentado ao lado do fogo e levanta devagar */
   const _m=V8.morte;
   if(_m)V8.morte=function(volta){_m(()=>{volta();sentado=true;trava=player.pos.clone();trava.em=player.zone;viraProFogo();A().toca(P,'GroundSit_Idle_Loop',{entra:.01});
-    setTimeout(()=>{levanta(.75);frase('A Morte não garante fuga',4600);},900);});};
+    setTimeout(()=>{levanta(.75);fumaca('A Morte não garante fuga',4600);},900);});};
 
   /* enquanto houver pose, o corpo não sai do lugar */
   const _p=V8.poseAll;
@@ -113529,7 +113554,8 @@ cartaLojaProfeta:{
       var k = el.querySelector(':scope > kbd');
       if (!k) { k = document.createElement('kbd'); el.appendChild(k); }
       if (k.textContent !== TECLAS[i]) k.textContent = TECLAS[i];
-      k.classList.remove('seta');
+      if (k.classList.contains('seta')) k.classList.remove('seta');
+      if (el.classList.contains('fora')) el.classList.remove('fora');
     });
   }
   function instala() {
@@ -113551,9 +113577,12 @@ cartaLojaProfeta:{
     rotula();
     /* recolhimento imersivo: segue os recipientes antigos */
     var recipientes = [hx.querySelector('.cruz'), hx.querySelector('.c2'), hx.querySelector('.c4')];
+    /* a barra piscava: o desenho antigo (89j) refaz a casa do cavalo e as do cinto com a tecla velha ("1" em vez de "6")
+       e sem a tecla, e até 0,3 s depois este arquivo punha a certa de volta. Agora a correção vem na mesma hora, antes
+       de a tela ser desenhada, sempre que alguém mexe numa casa. */
+    if (window.MutationObserver) new MutationObserver(rotula).observe(barra, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     setInterval(function () {
       rotula();
-      casas.forEach(function (el) { el.classList.remove('fora'); });
       var fora = recipientes.every(function (r) { return !r || r.classList.contains('fora'); });
       barra.classList.toggle('fora', fora);
     }, 300);
@@ -114934,6 +114963,11 @@ html body #marketBox .v8m .v8fi .fl{margin:12px auto!important;font-size:17px!im
 html body #marketBox .v8fi dd u,html body .mz .fi dd u{position:static!important;display:block!important;width:120px!important;height:2px!important;margin:5px 0 0 auto!important;background:rgba(205,191,159,.16)!important;border:0!important}
 html body #marketBox .v8fi dd u b,html body .mz .fi dd u b{display:block!important;height:100%!important;background:#a98755!important;margin:0!important}
 html body #marketBox .v8m .v8ac{margin:0 -33px;padding:14px 33px 18px}
+/* minimapa: os dois botões saem do aro e ficam no canto direito, na linha do N, com a tecla embaixo de cada um.
+   Ficam no mesmo lugar com o mapa pequeno, grande ou escondido. */
+html body #hx .mm .bt{left:auto!important;bottom:auto!important;right:calc(14px - 3vw)!important;top:calc(var(--u)*-.9)!important;width:auto;height:auto;display:flex;gap:calc(var(--u)*1)}
+html body #hx .mm .bt button,html body #hx.mmN .mm .bt button:nth-child(2){position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;flex:0 0 auto}
+html body #hx .mm .bt b{right:auto!important;left:50%!important;top:calc(100% + var(--u)*.45)!important;transform:translateX(-50%)!important;font:500 calc(var(--u)*1.2)/1 var(--b-f-num),sans-serif!important}
 `;
   (document.head || document.documentElement).appendChild(st);
   if (window.V8ui) V8ui.porUltimo(st);
@@ -115245,14 +115279,14 @@ html body #marketBox .v8m .v8ac{margin:0 -33px;padding:14px 33px 18px}
    "Reduzir movimento" para a onda de calor, a pulsação e a visão dupla; a cor e a beira continuam. */
 corpoNaTela:{
   const E=V8.estados;if(!E||!E.corpo){console.warn('corpo na tela sem estados');break corpoNaTela;}
-  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0},quadros:0,erro:null,pronto:false};
+  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0,ferro:0},quadros:0,erro:null,pronto:false};
 
   /* ================= O DESENHO ================= */
   const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const FRAG=/*GLSL*/`
   varying vec2 u;
-  uniform sampler2D tQ,tG,tA,tC;            /* o quadro; gelo; gotas; lama, veia e rachadura */
-  uniform float uF,uA,uL,uH,uS,uD,uT,uAsp,uMov,uAlt;
+  uniform sampler2D tQ,tG,tA,tC,tR;            /* o quadro; gelo; gotas; lama, veia e rachadura; ferrugem da armadura */
+  uniform float uF,uA,uL,uH,uS,uD,uR,uT,uAsp,uMov,uAlt;
   float K(float s,float a,float b,float c){return s<1.?s*a:s<2.?mix(a,b,s-1.):mix(b,c,min(s,3.)-2.);}   /* valor em cada fase, sem degrau entre elas */
   float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
   float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -115316,6 +115350,12 @@ corpoNaTela:{
       vec3 co=mix(vec3(.122,.108,.078),vec3(.315,.280,.205),clamp(cs.r*x,0.,1.));c=mix(c,co*(.55+.75*clamp(dot(c,vec3(.33))*1.6,0.,1.)),m);
       float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.16,.16,.12);c=mix(c,vec3(.34,.31,.25),po*.8);
       c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
+    /* ---- armadura danificada: ferrugem apagada, só nos cantos e na luz da cena. Escolha de Felipe em 31/12, depois de recusar a moldura forte e a trinca ---- */
+    if(uR>.01){vec2 f=texture2D(tR,u).rg;float l=dot(c,vec3(.27,.60,.13)),ct=clamp((abs(p.x*p.y)-.42)/.5,0.,1.),q=K(uR,.17,.26,.33),v=f.r+(1.-smoothstep(0.,.35,ct))*.5;
+      if(v<q+.35){vec2 r=vec2(.021,.033);float lb=.25*dot(texture2D(tQ,q0+r).rgb+texture2D(tQ,q0-r).rgb+texture2D(tQ,q0+vec2(r.x,-r.y)).rgb+texture2D(tQ,q0+vec2(-r.x,r.y)).rgb,vec3(.27,.60,.13)),lu=l*.55+lb*.45;lu=1.3*lu/(1.+1.7*lu)+.02;      /* a luz em volta, freada: a mancha não brilha no escuro nem clareia no sol */
+        c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.22,.32,.42));
+        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*lu*1.10,smoothstep(q+.07,q-.07,v)*K(uR,.46,.58,.68));}
+      c*=1.-smoothstep(.6,1.3,b)*K(uR,.05,.12,.20);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
       /* película leitosa, depois a pena de gelo, que brilha na nervura e deixa ver por trás */float lu=.50+.62*smoothstep(0.,.55,l);
@@ -115324,15 +115364,15 @@ corpoNaTela:{
     gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
   /*FIM-GLSL*/
   const vaz=(r,g,b)=>{const t=new T3.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t;};
-  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
+  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(255,128,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
   const mat=new T3.ShaderMaterial({uniforms:U,vertexShader:VERT,fragmentShader:FRAG,depthTest:false,depthWrite:false,toneMapped:false,fog:false}),cena=new T3.Scene(),olho=new T3.Camera(),folha=new T3.Mesh(new T3.PlaneGeometry(2,2),mat);folha.frustumCulled=false;cena.add(folha);
   let copia=null;const T0=new T3.Vector2(),Z0=new T3.Vector2();
-  /* as três folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
+  /* as quatro folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
   let pedindo=false;const pede=()=>{if(pedindo||!window.__pacote)return;pedindo=true;__pacote('corpo-tela').then(async p=>{const abre=async(n,mi)=>{const s=/^data:/.test(p[n])?p[n]:'data:image/png;base64,'+p[n],i=new Image();i.src=s;await i.decode();const t=new T3.Texture(i);t.colorSpace=T3.NoColorSpace;t.wrapS=t.wrapT=T3.ClampToEdgeWrapping;t.minFilter=T3.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;renderer.initTexture(t);return t;};
-      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
-  const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca>.02;};
+      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');U.tR.value=await abre('ferrugem');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
+  const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca+s.ferro>.02;};
   const pinta=mesmo=>{const g=renderer.getDrawingBufferSize(Z0),w=g.x,h=g.y;if(!copia||copia.image.width!==w||copia.image.height!==h){if(copia)copia.dispose();copia=new T3.FramebufferTexture(w,h);copia.minFilter=copia.magFilter=T3.LinearFilter;copia.colorSpace=T3.NoColorSpace;U.tQ.value=copia;}
-    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
+    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uR.value=s.ferro;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
     if(!mesmo)renderer.copyFramebufferToTexture(T0.set(0,0),copia);
     const ac=renderer.autoClear,sa=renderer.shadowMap.autoUpdate,sn=renderer.shadowMap.needsUpdate,ar=renderer.info.autoReset;renderer.autoClear=false;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;renderer.info.autoReset=false;
     try{V8.renderCru.call(renderer,cena,olho);}finally{renderer.autoClear=ac;renderer.shadowMap.autoUpdate=sa;renderer.shadowMap.needsUpdate=sn;renderer.info.autoReset=ar;}W.quadros++;};
@@ -115342,7 +115382,7 @@ corpoNaTela:{
 
   /* ================= QUANTO DE CADA UM ================= a fase muda por limite; a imagem vai atrás devagar, sem degrau */
   W.repinta=()=>pinta(true);/* só para as fotos de teste: outro estado sobre o mesmo quadro */
-  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?.55:.9));}
+  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* a armadura cede de uma vez */}
     if(!pedindo&&(desde>6||ativo()))pede();};
   W.ja=()=>{const C=E.corpo();for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);segue(Math.min(dt,.2));};}

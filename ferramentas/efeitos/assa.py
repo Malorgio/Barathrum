@@ -1,13 +1,14 @@
-"""Assa as três folhas dos efeitos do corpo na tela (src/v8/89zzzz-corpo-na-tela.js). Tudo desenhado aqui, sem foto de fora.
+"""Assa as quatro folhas dos efeitos do corpo na tela (src/v8/89zzzz-corpo-na-tela.js). Tudo desenhado aqui, sem foto de fora.
    python3 ferramentas/efeitos/assa.py      precisa de numpy, scipy e pillow
    gelo.jpg   R quando o ponto congela (0 na beira, 1 no meio)  G altura do cristal  B quando a película entre os cristais chega
    agua.png   R,G inclinação da gota  B em que grau a gota aparece (0 = sem gota)
-   corpo.jpg  R lama (quando suja)  G veia  B rachadura"""
+   corpo.jpg  R lama (quando suja)  G veia  B rachadura
+   ferrugem.jpg  armadura danificada: R quando o ponto enferruja (0 na beira)  G crosta, 0 buraco e 1 lasca"""
 import numpy as np, os
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 W, H = 1280, 720
-OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'corpo-tela')
+OUT = os.environ.get('SAIDA') or os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'corpo-tela')
 R = np.random.default_rng(3112)
 Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
 norm = lambda a: (a - a.min()) / (a.max() - a.min() + 1e-9)
@@ -135,6 +136,20 @@ def placas(n, seed, l):
 RA = np.maximum(placas(190, 41, 4.2), .62 * placas(900, 51, 2.2)) * (.55 + .45 * ruido(120, 3, 61))
 corpo = np.stack([LM, VE, np.clip(RA, 0, 1)], -1)
 
+# ---------- ferrugem: a armadura que se gasta. Mancha que come da beira para dentro e crosta em lasca; a cor e a força são do shader ----------
+g1, g2, g3 = ruido(260, 5, 71), ruido(64, 4, 72), ruido(15, 3, 73); g4 = ruido(6, 2, 77)
+ilha = beira * 1.32 + (g1 - .5) * .34 + (g2 - .5) * .15 + (g3 - .5) * .13 + (g4 - .5) * .10 + .05
+# salpico: pontos soltos à frente da mancha, como ferrugem começa de verdade
+for _ in range(1500):
+    x, y = R.uniform(4, W - 4), R.uniform(4, H - 4); b = beira[int(y), int(x)]
+    if R.random() > 1.05 - b * 1.7: continue
+    r = min(11, 1.1 + R.pareto(2.0) * 1.3); p = int(r * 2 + 2); sub = (slice(max(0, int(y) - p), min(H, int(y) + p)), slice(max(0, int(x) - p), min(W, int(x) + p)))
+    dd = np.hypot(X[sub] - x, Y[sub] - y) / r * (1 + .35 * (g3[sub] - .5) * 2); ilha[sub] = np.where(dd < 1, np.minimum(ilha[sub], ilha[int(y), int(x)] - .16 * (1 - dd * .5)), ilha[sub])
+ilha = np.clip(ilha, 0, 1)
+fino = ruido(4, 2, 74); crosta = np.clip(.50 + (g2 - .5) * .62 + (g3 - .5) * .38 + (g4 - .5) * .42 + (fino - .5) * .45, 0, 1)
+furo = ss(.62, .74, norm(nd.gaussian_filter(R.random((H, W)).astype(np.float32), 2.0))) * ss(.35, .6, g2); crosta = np.clip(crosta * (1 - .8 * furo), 0, 1)
+ferr = np.stack([ilha, crosta, np.zeros_like(ilha)], -1)
+
 os.makedirs(OUT, exist_ok=True); im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
-im(gelo).save(OUT + '/gelo.jpg', quality=88, subsampling=0, optimize=True); im(corpo).save(OUT + '/corpo.jpg', quality=86, subsampling=0, optimize=True); im(agua).save(OUT + '/agua.png', optimize=True)
-for f in ('gelo.jpg', 'corpo.jpg', 'agua.png'): print(f, os.path.getsize(OUT + '/' + f) // 1024, 'KB')
+im(gelo).save(OUT + '/gelo.jpg', quality=88, subsampling=0, optimize=True); im(corpo).save(OUT + '/corpo.jpg', quality=86, subsampling=0, optimize=True); im(ferr).save(OUT + '/ferrugem.jpg', quality=84, optimize=True); im(agua).save(OUT + '/agua.png', optimize=True)
+for f in ('gelo.jpg', 'corpo.jpg', 'ferrugem.jpg', 'agua.png'): print(f, os.path.getsize(OUT + '/' + f) // 1024, 'KB')
