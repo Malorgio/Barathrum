@@ -21,7 +21,7 @@ Investida de escudo: quem esquenta é a face do escudo, não o gume. Bicho grand
 
 ## Onde está ligado
 
-O módulo lê a tabela de golpes de cada luta (`GOLPES` nos moldes, `avisos` nos chefes, `golpe` nos clipes de Gundar). Nenhum tempo novo foi inventado. Para isso, seis lutas passaram a mostrar a tabela que já tinham: emboscada e mercenários (`golpes`), ogro, mãe, Carmesim e Dragão Negro (`avisos`, com os mesmos números das constantes).
+O módulo lê a tabela de golpes de cada luta (`GOLPES` nos moldes, `avisos` nos chefes, `golpe` nos clipes de Gundar). Nenhum tempo novo foi inventado. Para isso, nove lutas passaram a mostrar a tabela que já tinham: emboscada e mercenários (`golpes`), ogro, mãe, Carmesim, Dragão Negro, fantasmas, o par e o preso (`avisos`, com os mesmos números das constantes).
 
 | Luta | Lampejo | Brasa | Chão |
 |---|---|---|---|
@@ -39,8 +39,12 @@ O módulo lê a tabela de golpes de cada luta (`GOLPES` nos moldes, `avisos` nos
 | Carmesim | — | morde, pancada, cauda, sopro | morde e sopro (faixa), pancada (disco), cauda (disco atrás) |
 | Dragão Negro | — | cabeça, cauda, sopro | cabeça e sopro (faixa), cauda (disco atrás), ameaça (disco grande, só chão) |
 | Gundar | — | golpe de 24% ou mais | martelo (disco onde cai), cabo (disco em volta) |
+| Fantasmas | Eco (espada) | Memória (névoa: o escudo não segura), Remorso (pedra na corrente) | Remorso (disco onde a pedra cai) |
+| Conta-olhos e o que puxa | — | pinça, coice | — |
+| O de Fora, preso | — | prensa | prensa (disco), chicote (disco grande em volta, só chão) |
+| Tormento | — | coice, empinar | coice (disco atrás), empinar (disco à frente) |
 
-Ficam sem sinal, porque não têm tabela de tempos: fantasmas, o par, o preso, o Tormento. Ligar cada um pede ler a luta e expor os tempos como as outras.
+Fantasmas, o par e o preso passaram a expor os tempos que o corpo já tinha (`fases` de cada movimento) com o dano de cada golpe; o Tormento é lido direto (`V8.tormento.A`), com os mesmos números de 88zm. A investida em linha reta do preso (`toma`) e o Tormento correndo não têm fase no clipe e ficam sem sinal.
 
 Outra luta entra com `V8.avisoGolpe.liga(fonte)`; `SINAIS` no módulo corrige a regra automática golpe a golpe. No console, `V8.avisoGolpe.lista()` mostra quem está golpeando agora.
 
@@ -51,4 +55,4 @@ Outra luta entra com `V8.avisoGolpe.liga(fonte)`; `SINAIS` no módulo corrige a 
 ## Falta
 
 - Testar no Mac, em movimento e no FPS: visto só no SwiftShader, a 0,4 quadro por segundo, com o jogo parado no meio do golpe. Custo esperado: até 11 sprites e 1 plano, só durante um preparo.
-- Conferido em foto: Cavaleiro (lampejo, brasa com a fresta, investida com o escudo, chão) e Ogro (golpe de cima). As outras lutas foram ligadas pela tabela e não foram fotografadas. O arco da borda não apareceu na foto feita de costas para o Cavaleiro: conferir no Mac.
+- Conferido em foto: Cavaleiro (lampejo, brasa com a fresta, investida com o escudo, chão) e Ogro (golpe de cima). As outras lutas foram ligadas pela tabela e não foram fotografadas. O arco da borda ficava fora da tela (o centro do círculo estava na beira); corrigido em 31/12, com o centro para dentro. O preso foi reconhecido no meio da prensa, mas a foto não saiu; fantasmas, par e Tormento foram ligados pela tabela, sem teste no jogo.

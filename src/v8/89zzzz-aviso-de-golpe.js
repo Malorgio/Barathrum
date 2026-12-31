@@ -9,6 +9,7 @@
    Modo: localStorage 'b-aviso' = 'forte' | 'sutil' | 'nao'. Console: aviso forte|sutil|nao. */
 {
   const H=Math.hypot,V=(x,y,z)=>new THREE.Vector3(x,y,z),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),RG=V8.REGUA||1,PI=Math.PI;
+  /* chão da zona onde se luta: ilha, masmorra, câmara do Gundar */const chaoZ=(x,z)=>typeof floorYAt==='function'?floorYAt(player.zone,x,z):groundH(x,z);
   const ss=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
   let MODO=(()=>{try{return localStorage.getItem('b-aviso')||'forte';}catch(e){return'forte';}})();
   const FORCA={forte:1,sutil:.6,nao:0};
@@ -62,7 +63,7 @@
   /* ================= QUE SINAL CADA GOLPE PEDE ================= [tipo, chão, medida, à frente]
      tipo: 'lampejo' | 'brasa' | null (só chão). chão: 'faixa' (comprimento) | 'disco' (raio, distância à frente; negativa = atrás) */
   const FAIXA=/^(investe|bote|salto|agarra|puxa|sopro|golfa|cospe|queima)$/,DISCO=/^(cima|pesado|martelo|pancada)$/;
-  const regra=(nome,w)=>{const o=w.o;let t=null;if(o.apara)t='lampejo';else if(o.prende||o.abre||w.dano>=24||(o.joga||0)>=1)t='brasa';
+  const regra=(nome,w)=>{const o=w.o;let t=null;if(o.apara)t='lampejo';else if(o.prende||o.abre||o.nevoa||w.dano>=24||(o.joga||0)>=1)t='brasa';
     const c=FAIXA.test(nome)?['faixa',3.2]:DISCO.test(nome)?['disco',1.2,2.2]:null;return t||c?[t,...(c||[])]:null;};
   /* por luta, quando a regra não basta (o nome do molde, ou o da fonte) */
   const SINAIS={
@@ -72,6 +73,8 @@
     ogro:{cima:[['brasa','disco',1.5,2.4]],varre:[['brasa','disco',2.8,0]],agarra:[['brasa','faixa',3]]},
     mae:{puxa:[['brasa','faixa',4]],tapa:[null]},
     carmesim:{morde:[['brasa','faixa',5]],pancada:[['brasa','disco',2,2.6]],cauda:[['brasa','disco',4.5,-3]],sopro:[['brasa','faixa',11]]},
+    fantasmas:{r_golpe:[['brasa','disco',1.0,2.0]]},
+    preso:{prensa:[['brasa','disco',1.3,1.6]],chicote:[[null,'disco',3.7,0]]},
     negro:{cabeca:[['brasa','faixa',9.7]],cauda:[['brasa','disco',4.5,-3]],sopro:[['brasa','faixa',10]],ameaca:[[null,'disco',6.4,0]]}};
   /* toda tabela vira [{a, b, dano, o}]: um golpe só ou uma lista; o dano é o primeiro número depois do fim; o efeito é o objeto no fim */
   const norma=v=>{if(!Array.isArray(v))return[];return(Array.isArray(v[0])?v:[v]).map(w=>({a:w[0],b:w[1],dano:+w.slice(2).find(x=>typeof x==='number')||0,o:typeof w[w.length-1]==='object'&&w[w.length-1]||{},w}));};
@@ -84,12 +87,16 @@
   const primeiro=(C,L)=>{for(const n of L){const p=ossoW(C,n);if(p)return p;}return null;};
   const fontes=[];
   /* uma peça de luta: L.L com os corpos do bando, ou um corpo só (ogro, mãe, dragão) */
-  const deL=(nome,L,lista)=>{const tab=L.golpes||L.GOLPES||L.avisos;if(!tab)return;const um=[...(Array.isArray(L.L)?L.L:[]),L.ogro,L.mae,L.D];
+  const deL=(nome,L,lista)=>{const tab=L.golpes||L.GOLPES||L.avisos;if(!tab)return;const um=new Set([...(Array.isArray(L.L)?L.L:[]),L.ogro,L.mae,L.D,...(typeof L.vivos==='function'?L.vivos():[])]);
     for(const q of um){if(!q||!q.e||q.e.dead||!q.clip||typeof q.clip!=='string')continue;const T=Array.isArray(tab)?tab[q.q??q.i]:tab;const W=T&&normaDe(T[q.clip]);if(!W||!W.length)continue;lista.push({fonte:nome,nome:q.clip,t:q.t,e:q.e,W,C:q.C,yaw:q.yaw??q.e.yaw});}};
   /* lutas de molde: a peça de casa e as cópias do território */
   fontes.push(lista=>{const M=V8.moldes||{};for(const nome in M){const m=M[nome];for(const L of[m.casa,...m.L]){if(!L||L.livre)continue;deL(nome,L,lista);}}});
   /* dragões: fora do molde */
-  fontes.push(lista=>{for(const[nome,L]of[['carmesim',V8.carmesimLuta],['negro',V8.negroLuta]])if(L&&L.D)deL(nome,L,lista);});
+  fontes.push(lista=>{for(const[nome,L]of[['carmesim',V8.carmesimLuta],['negro',V8.negroLuta],['preso',V8.preso]])if(L&&(L.D||L.vivos))deL(nome,L,lista);});
+  /* Tormento: não se mata e não tem corpo de luta; o coice cai atrás, o empinar cai à frente (os mesmos números de 88zm) */
+  const TORM={coice:[[.52,.74,26]],empinar:[[1.7,2.0,26]]},tormE={pos:V(0,0,0),yaw:0};
+  fontes.push(lista=>{const L=V8.tormento,A=L&&L.A;if(!A||L.est==='nada'||!TORM[A.clip])return;tormE.pos.set(A.x,0,A.z);tormE.yaw=A.yaw;
+    lista.push({fonte:'tormento',nome:A.clip,t:A.t,e:tormE,W:normaDe(TORM[A.clip]),C:null,yaw:A.yaw,sinal:()=>A.clip==='coice'?['brasa','disco',1.25,-2.3]:['brasa','disco',1.25,2.0]});});
   /* Gundar: o golpe está no próprio clipe (golpe: [de, até, forma, dano, fôlego]); martelo de cabeça cai num ponto, o cabo varre em volta */
   fontes.push(lista=>{const L=V8.gundar&&V8.gundar.luta;if(!L||!L.e||L.e.dead||!L.an)return;const an=L.an();if(!an||!an.clip||!an.clip.golpe)return;const alc=an.clip.alc||5;
     lista.push({fonte:'gundar',nome:'',t:an.t,e:L.e,W:normaDe(an.clip.golpe),C:null,yaw:L.e.yaw,sinal:w=>w.dano<24?null:w.w[2]==='cabo'?['brasa','disco',alc*.9,0]:['brasa','disco',1.8,alc*.8]});});
@@ -107,7 +114,7 @@
     if(!melhor)return;const{c,sinal,p,depois}=melhor,e=c.e,y=c.yaw||0,sx=Math.sin(y),cz=Math.cos(y);
     /* acende devagar, chega ao máximo no instante do golpe, apaga em 0,14 s */
     const sobe=ss(0,1,p),fim=1-clamp(depois/.14,0,1),I=k*fim,agora=performance.now();
-    const ponta=()=>c.ponta?c.ponta():primeiro(c.C,PONTA)||V(e.pos.x+sx*.6*RG,groundH(e.pos.x,e.pos.z)+1.5*RG,e.pos.z+cz*.6*RG);
+    const ponta=()=>c.ponta?c.ponta():primeiro(c.C,PONTA)||V(e.pos.x+sx*.6*RG,chaoZ(e.pos.x,e.pos.z)+1.5*RG,e.pos.z+cz*.6*RG);
     if(sinal[0]==='lampejo'){const W0=ponta(),pulso=p>=1?1.35:.35+.75*sobe*sobe;
       lamp.visible=lampNucleo.visible=true;lamp.position.copy(W0);lampNucleo.position.copy(W0);lamp.scale.setScalar(1.25*RG*pulso*(MODO==='sutil'?.7:1));lampNucleo.scale.setScalar(.42*RG*pulso);
       lamp.material.rotation=.18*Math.sin(agora/333)+(p>=1?.4:0);lamp.material.opacity=I*(.35+.65*sobe);lampNucleo.material.opacity=I*(.5+.5*sobe);}
@@ -119,12 +126,13 @@
       if(c.fonte!=='carmesim'&&c.fonte!=='negro'&&c.fonte!=='gundar'){let ch=c.olhos?c.olhos():null;if(!ch&&(ch=ossoW(c.C,'cabeca'))){ch.x+=sx*.10*RG;ch.z+=cz*.10*RG;ch.y+=.03*RG;}
         if(ch){fresta.visible=true;fresta.position.copy(ch);const l=RG*(.10+.03*sobe);fresta.scale.set(l,l,1);fresta.material.opacity=I*(.45+.55*sobe);}}}
     if(sinal[1]){chaoMat.uniforms.uP.value=p;chaoMat.uniforms.uA.value=k*fim*ss(0,.12,p);disco.visible=true;
-      if(sinal[1]==='faixa'){const L=(sinal[2]||3)*RG,Lg=1.3*RG;chaoMat.uniforms.uForma.value=1;disco.scale.set(Lg,L,1);const x=e.pos.x+sx*L*.5,z=e.pos.z+cz*L*.5;chaoG.position.set(x,groundH(x,z)+.05,z);chaoG.rotation.y=y+PI;}
-      else{const r=(sinal[2]||1.1)*RG,fr=(sinal[3]??2.2)*RG,x=e.pos.x+sx*fr,z=e.pos.z+cz*fr;chaoMat.uniforms.uForma.value=0;disco.scale.set(r*2,r*2,1);chaoG.position.set(x,groundH(x,z)+.05,z);chaoG.rotation.y=0;}}
+      if(sinal[1]==='faixa'){const L=(sinal[2]||3)*RG,Lg=1.3*RG;chaoMat.uniforms.uForma.value=1;disco.scale.set(Lg,L,1);const x=e.pos.x+sx*L*.5,z=e.pos.z+cz*L*.5;chaoG.position.set(x,chaoZ(x,z)+.05,z);chaoG.rotation.y=y+PI;}
+      else{const r=(sinal[2]||1.1)*RG,fr=(sinal[3]??2.2)*RG,x=e.pos.x+sx*fr,z=e.pos.z+cz*fr;chaoMat.uniforms.uForma.value=0;disco.scale.set(r*2,r*2,1);chaoG.position.set(x,chaoZ(x,z)+.05,z);chaoG.rotation.y=0;}}
     /* fora da tela: arco na beira, do lado de quem ataca */
-    const v=e.pos.clone();v.y=groundH(v.x,v.z)+1.3*RG;v.project(camera);const atras=v.z>1,dentro=!atras&&Math.abs(v.x)<.92&&Math.abs(v.y)<.92;
+    const v=e.pos.clone();v.y=chaoZ(v.x,v.z)+1.3*RG;v.project(camera);const atras=v.z>1,dentro=!atras&&Math.abs(v.x)<.92&&Math.abs(v.y)<.92;
     if(!dentro){let x=v.x,yv=v.y;if(atras){x=-x;yv=-Math.abs(yv)-.5;}const g=Math.max(Math.abs(x),Math.abs(yv))||1;x/=g;yv/=g;const cor=sinal[0]==='lampejo'?'255,236,196':'255,70,30',ang=Math.atan2(-yv,x)*180/PI;
-      Object.assign(arco.style,{left:((x*.5+.5)*innerWidth)+'px',top:((-yv*.5+.5)*innerHeight)+'px',background:`conic-gradient(from ${ang+90-22}deg, rgba(${cor},0) 0deg, rgba(${cor},${.55*I}) 22deg, rgba(${cor},0) 44deg, transparent 44deg)`,WebkitMask:'radial-gradient(circle, transparent 60%, #000 62%, #000 66%, transparent 70%)',mask:'radial-gradient(circle, transparent 60%, #000 62%, #000 66%, transparent 70%)',opacity:String(.4+.6*sobe)});}}
+      const m=Math.min(innerWidth,innerHeight),ux=x,uy=-yv,un=Math.hypot(ux,uy)||1,dentro_=.165*m;
+      Object.assign(arco.style,{left:((x*.5+.5)*innerWidth-ux/un*dentro_)+'px',top:((-yv*.5+.5)*innerHeight-uy/un*dentro_)+'px',background:`conic-gradient(from ${ang+90-30}deg, rgba(${cor},0) 0deg, rgba(${cor},${.85*I}) 30deg, rgba(${cor},0) 60deg, transparent 60deg)`,WebkitMask:'radial-gradient(circle, transparent 50%, #000 55%, #000 65%, transparent 69%)',mask:'radial-gradient(circle, transparent 50%, #000 55%, #000 65%, transparent 69%)',opacity:String(.4+.6*sobe)});}}
 
   /* ================= O CAVALEIRO ERRANTE ================= o gume inteiro, a ponta exata, a fresta do elmo */
   const K=V8.cavaleiroErrante;
