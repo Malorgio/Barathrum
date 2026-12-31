@@ -16,7 +16,7 @@
      for(let j=0;j<=NQ;j++){for(let i=0;i<=NQ;i++){const x=X+i*st,z=Z+j*st,k=(j+1)*W+i+1,h=H[k],s=I.costa(x,z),nx=(H[k-1]-H[k+1])/(2*st),nz=(H[k-W]-H[k+W])/(2*st),l=hyp(nx,1,nz),gg=hyp(nx,nz),rr=.72+fbm(x*.02,z*.02,3)*.5;
        const pe=ss(.42,.85,gg),nor=I.cordK(x,z),alto=nor>0?0:ss(150,250,h+(noise(x*.03,z*.03)-.5)*80),or=s<420?Math.min(1,I.cinza(x,z)):0,ma=I.bosque(x,z)*(1-pe),tw=I.tn(x,z),seco=tw*I.secoK(x,z),cl=1+tw*.85*(1-ma)*(1-pe);
        let c=[mix(mix(.090*mix(1,1.12,seco),.040,ma),.108,pe)*rr*cl,mix(mix(.092*mix(1,.74,seco),.050,ma),.110,pe)*rr*cl,mix(mix(.054,.034,ma),.114,pe)*rr*cl];c=c.map((v,q)=>mix(v,[.120,.117,.110][q]*rr,or));c=c.map((v,q)=>mix(v,[.62,.66,.72][q],alto));
-       g.x.aNeve.a.push(nor>0?1:0);g.v(x,h-1.5,z,nx/l,1/l,nz/l,0,0,c);meu.push([I.longeMeu(x,z,40)||!dono(x,z),s,x,z]);}if(j%3===2)yield;}
+       g.x.aNeve.a.push(nor>0?1:0);g.v(x,h-1.5-Math.min(gg,4)*5,z,nx/l,1/l,nz/l,0,0,c);/* 31/12: no paredão 1,5 m para baixo é só um palmo atrás da face: a malha de longe, de foto deitada, furava a de perto em listras. Quanto mais a pique, mais funda */meu.push([I.longeMeu(x,z,40)||!dono(x,z),s,x,z]);}if(j%3===2)yield;}
      let n=0;for(let j=0;j<NQ;j++)for(let i=0;i<NQ;i++){const p=j*(NQ+1)+i,q=[p,p+NQ+1,p+NQ+2,p+1],m=meu[p];if(hyp(m[2],m[3])<1090||!q.some(k=>meu[k][0]))continue;
        if(q.every(k=>meu[k][1]<-200)&&!I.ILH.some(o=>hyp(o.x-m[2],o.z-m[3])<o.r+90))continue;g.q(...q);n++;}
      if(!n)return null;const m=new THREE.Mesh(g.build(),mat);m.userData.keep=true;m.userData.tag='serra';m.geometry.computeBoundingSphere();return m;}
