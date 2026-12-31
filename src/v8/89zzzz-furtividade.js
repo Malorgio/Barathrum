@@ -53,7 +53,7 @@ furtividade:{
    /* de fora, logo acima da cabeça, para não cobrir o corpo; em primeira pessoa e mirando, em volta da mira */#v8fu.mira{top:50%}
    body.v8pag #v8fu,body.dlg #v8fu,body:not(.playing) #v8fu{opacity:0!important}
    #v8fu svg{position:absolute;overflow:visible;left:calc(var(--u)*-3.5);top:calc(var(--u)*-3.5);width:calc(var(--u)*7);height:calc(var(--u)*7);filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(0,0,0,.5))}
-   #v8fu path{fill:none;stroke-linecap:round;stroke-linejoin:round}#v8fu .t0{stroke:rgba(8,7,6,.62);stroke-width:6.4}#v8fu .t1{stroke:rgba(227,217,194,.32);stroke-width:1.4}
+   #v8fu path{fill:none;stroke-linecap:round;stroke-linejoin:round}#v8fu .t0{stroke:rgba(8,7,6,.46);stroke-width:5}#v8fu .t1{stroke:rgba(227,217,194,.55);stroke-width:1.5}
    #v8fu .tb{stroke:var(--o2);stroke-width:3.4;transition:stroke .2s,stroke-width .2s}#v8fu.ouve .tb{stroke:var(--o3);stroke-width:5.4}
    #v8fu .s{opacity:0;transition:opacity .25s}#v8fu .s.on{opacity:1}#v8fu .s path{stroke:#080706;stroke-width:4.8;stroke-linecap:butt}#v8fu .s path+path{stroke:var(--o3);stroke-width:2.4}
    #v8fu .p{stroke:var(--o2);stroke-width:2.1;fill:rgba(8,6,5,.42);transition:fill .2s}#v8fu .i{fill:var(--o1)}#v8fu .g{fill:#120e0a}

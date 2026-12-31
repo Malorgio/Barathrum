@@ -1,6 +1,6 @@
 # Furtividade: o olho e o termômetro
 
-Pedido de Felipe em 31/12/2026: um termômetro que diga se os inimigos ouvem ou não, pelos atributos e pela carga, com um olho na mira. Código em `src/v8/89zzzz-furtividade.js`. **O desenho espera a aprovação dele.** Fotos em `previas/furtividade/`.
+Pedido de Felipe em 31/12/2026: um termômetro que diga se os inimigos ouvem ou não, pelos atributos e pela carga, com um olho na mira. Código em `src/v8/89zzzz-furtividade.js`. Desenho escolhido por ele em 31/12: **Arco, em tons de osso** (de três versões: Limpo, Arco e Entalhado). Fotos em `previas/furtividade/`.
 
 ## Em palavras simples
 
@@ -62,8 +62,9 @@ Também em 28/12 o passo ficou mais rápido (6,4 m/s) e as lutas continuaram a o
 
 ## O olho e o termômetro
 
-- **Olho costurado**: fechado, ninguém está perto de notar. Abre à medida que o mais próximo de notar chega lá, e os pontos rebentam. Âmbar: falta pouco. Vermelho, aberto: notaram.
-- **Termômetro**: o fio cheio é o barulho de agora. O risco claro é o ponto em que o inimigo mais perto de ouvir ouviria: antes do risco, não ouve; passou, ouve, e o fio esquenta.
+- **Olho**, no meio do arco: fechado, uma linha, ninguém está perto de notar. Abre à medida que o mais próximo de notar chega lá. Quase: o osso clareia. Notaram: o branco do olho se enche de osso e a íris fica escura.
+- **Termômetro**: o barulho de agora sobe pelo arco em volta do olho. O dente claro é o ponto em que o inimigo mais perto de ouvir ouviria: antes dele, não ouve; passou, ouve, e o arco engrossa e clareia.
+- **Cor**: só osso (`--o1` #a0967f, `--o2` #e3d9c2, `--o3` #fbf6e8). Nenhum aviso em laranja ou vermelho: o estado se lê pela forma e pelo brilho.
 - **Quando aparece**: agachado. De pé, só quando alguém está para notar. Notado e de pé, o olho abre, fica um segundo e meio e sai da frente da luta.
 - **Onde**: por fora, logo acima da cabeça; em primeira pessoa e mirando, em volta da mira.
 - Console: `furtivo` mostra a conta e quem está para notar; `furtivo so-agachado`, `sempre` ou `nao` muda quando aparece.
@@ -74,5 +75,4 @@ Medido na nuvem, só processador: conta do jogador 0,02 ms, cinco vezes por segu
 
 ## Em aberto, com Felipe
 
-- Aprovar o desenho do olho e do termômetro.
 - Golpe furtivo (dano extra em quem não notou): **não foi feito**, porque muda o equilíbrio e ele não pediu. Matilha dormindo e feras no posto já levam dano maior, como antes.

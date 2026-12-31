@@ -115407,30 +115407,29 @@ furtividade:{
       if((tK-=dt)<0){tK=.2;F.conta();}F.p=vj<.05?0:vj*(player.fatorV||1)*F.K;}
     return _tw.apply(this,arguments);};
 
-  /* ================= O OLHO E O TERMÔMETRO ================= um olho costurado: a linha rebenta à medida que ele abre, e a íris é uma brasa */
+  /* ================= O OLHO E O TERMÔMETRO ================= um olho dentro de um arco, tudo em tons de osso: o barulho sobe pelo arco, e o dente claro é o ponto em que ouvem.
+     Sem cor de aviso: quase, o osso clareia; ouviram, o arco engrossa; notaram, o branco do olho se enche de osso e a íris fica escura */
   const css=document.createElement('style');css.textContent=`
-   #v8fu{--u:calc(1vh*var(--b-ui,1));position:fixed;left:50%;top:34%;width:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .35s}#v8fu.on{opacity:.9}
+   #v8fu{--u:calc(1vh*var(--b-ui,1));--o1:#a0967f;--o2:#e3d9c2;--o3:#fbf6e8;position:fixed;left:50%;top:34%;width:0;height:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .35s}#v8fu.on{opacity:.92}
    /* de fora, logo acima da cabeça, para não cobrir o corpo; em primeira pessoa e mirando, em volta da mira */#v8fu.mira{top:50%}
    body.v8pag #v8fu,body.dlg #v8fu,body:not(.playing) #v8fu{opacity:0!important}
-   #v8fu svg{position:absolute;overflow:visible;left:calc(var(--u)*-4);top:calc(var(--u)*-4);width:calc(var(--u)*8);height:calc(var(--u)*8);filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(0,0,0,.55))}
-   #v8fu .p{fill:none;stroke:var(--b-texto,#e6ddcb);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}#v8fu .c{fill:none;stroke:var(--b-ouro,#c9a36a);stroke-width:1.7;stroke-linecap:round}
-   #v8fu .f{fill:rgba(10,8,6,.34)}#v8fu .i{fill:#cbb27e}#v8fu .g{fill:#120c08}
-   #v8fu.quase .p{stroke:#f0d3a0}#v8fu.quase .i{fill:#e0913f}#v8fu.visto .p{stroke:#e8a27e}#v8fu.visto .i{fill:#e0532c}#v8fu.visto svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 5px rgba(214,70,30,.65))}
-   #v8fu .te{position:absolute;left:calc(var(--u)*-5);top:calc(var(--u)*3.4);width:calc(var(--u)*10);height:max(4px,calc(var(--u)*.5))}
-   #v8fu .te b{position:absolute;inset:0;border-radius:9px;background:rgba(8,7,6,.62);box-shadow:0 0 0 1px rgba(226,212,178,.34),0 1px 3px rgba(0,0,0,.7);overflow:hidden}
-   #v8fu .te b i{position:absolute;inset:0;transform-origin:left;transform:scaleX(0);background:linear-gradient(90deg,#8d8468,#d9caa0)}
-   #v8fu .te u{position:absolute;left:calc(var(--u)*-.62);top:50%;width:calc(var(--u)*1.05);height:calc(var(--u)*1.05);transform:translateY(-50%);border-radius:50%;background:#a99b78;box-shadow:0 0 0 1px rgba(226,212,178,.45),0 0 0 2px rgba(8,7,6,.6)}
-   #v8fu .te s{position:absolute;top:calc(var(--u)*-.55);bottom:calc(var(--u)*-.55);width:max(2px,calc(var(--u)*.24));margin-left:calc(var(--u)*-.12);background:#f4ecd9;box-shadow:0 0 0 1px rgba(8,7,6,.75);opacity:0;transition:opacity .25s;border-radius:1px}#v8fu .te s.on{opacity:1}
-   #v8fu .te.ouve b i{background:linear-gradient(90deg,#a4502c,#e8743a)}#v8fu .te.ouve u{background:#d9602f}
-   body.v8con #v8fu .te b{background:#000}`;document.head.appendChild(css);
+   #v8fu svg{position:absolute;overflow:visible;left:calc(var(--u)*-3.5);top:calc(var(--u)*-3.5);width:calc(var(--u)*7);height:calc(var(--u)*7);filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 3px rgba(0,0,0,.5))}
+   #v8fu path{fill:none;stroke-linecap:round;stroke-linejoin:round}#v8fu .t0{stroke:rgba(8,7,6,.46);stroke-width:5}#v8fu .t1{stroke:rgba(227,217,194,.55);stroke-width:1.5}
+   #v8fu .tb{stroke:var(--o2);stroke-width:3.4;transition:stroke .2s,stroke-width .2s}#v8fu.ouve .tb{stroke:var(--o3);stroke-width:5.4}
+   #v8fu .s{opacity:0;transition:opacity .25s}#v8fu .s.on{opacity:1}#v8fu .s path{stroke:#080706;stroke-width:4.8;stroke-linecap:butt}#v8fu .s path+path{stroke:var(--o3);stroke-width:2.4}
+   #v8fu .p{stroke:var(--o2);stroke-width:2.1;fill:rgba(8,6,5,.42);transition:fill .2s}#v8fu .i{fill:var(--o1)}#v8fu .g{fill:#120e0a}
+   #v8fu.quase .p{stroke:var(--o3)}#v8fu.quase .i{fill:var(--o2)}
+   #v8fu.visto .p{stroke:var(--o3);fill:var(--o2)}#v8fu.visto .i{fill:#120e0a}#v8fu.visto .g{fill:var(--o3)}#v8fu.visto svg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 5px rgba(251,246,232,.55))}
+   body.v8con #v8fu .t0{stroke:#000}body.v8con #v8fu .t1{stroke:var(--o1)}`;document.head.appendChild(css);
   const el=document.createElement('div');el.id='v8fu';el.setAttribute('aria-hidden','true');
-  el.innerHTML='<svg viewBox="-36 -36 72 72"><path class="f"/><g class="n"><circle class="i" r="8"/><path class="g"/></g><path class="p a"/><path class="p b"/><path class="c"/></svg><div class="te"><u></u><b><i></i></b><s></s></div>';document.body.appendChild(el);
-  const $=s=>el.querySelector(s),D={f:$('.f'),n:$('.n'),g:$('.g'),a:$('.p.a'),b:$('.p.b'),c:$('.c'),te:$('.te'),i:$('.te i'),s:$('.te s')};
-  /* a de 0 (costurado) a 1 (escancarado). A pálpebra de cima tem a quina fora do meio; a de baixo é mais rasa e cai no canto de dentro */
-  const N1=v=>v.toFixed(1),PT=[-15,-7.5,0,7.5,15];
-  const desenha=a=>{const y=mix(2.2,-15,a),w=mix(3.6,9.5,a),A='M-26 2.5Q-15 '+N1(y*.92)+' -5 '+N1(y)+'Q10 '+N1(y*.98)+' 26 -1.5',B='M26 -1.5Q11 '+N1(w)+' -3 '+N1(w)+'Q-16 '+N1(w*.9)+' -26 2.5l-3.5 3';D.a.setAttribute('d',A);D.b.setAttribute('d',B);D.f.setAttribute('d',A+B.slice(B.indexOf('Q'),B.indexOf('l'))+'Z');
-    /* a íris só aparece com fenda para ela, e nunca passa das pálpebras */const h=(w-y)/2,s=clamp((a-.12)/.5,0,1);D.n.setAttribute('opacity',N1(s));D.n.setAttribute('transform','translate(0 '+N1((w+y)/2)+') scale('+(clamp(h/9.5,.3,1.12)).toFixed(2)+')');D.g.setAttribute('d','M0 -3.6A3.6 3.6 0 1 1 0 3.6A3.6 3.6 0 1 1 0 -3.6Z');
-    /* pontos: os do meio rebentam primeiro; rebentado, sobra o toco em cada pálpebra */let c='';PT.forEach((x,i)=>{const e=Math.abs(x)/26,k=1-e*e*.9,t=y*k*.86+1.4*e,b=w*k*.8+1.2*e,lim=[.92,.62,.34,.5,.8][i],m=x+(i%2?1.6:-1.2);if(a<lim)c+='M'+N1(x)+' '+N1(t-3)+'L'+N1(m)+' '+N1(b+3);else c+='M'+N1(x)+' '+N1(t-3)+'l.8 4.6M'+N1(m)+' '+N1(b+3)+'l-1.4 -3.4';});D.c.setAttribute('d',c);};
+  /* o arco vai de -222° a 42°, com a abertura embaixo; pathLength 100 deixa o barulho em porcentagem */
+  const AC='M-22.29 20.07A30 30 0 1 1 22.29 20.07';
+  el.innerHTML='<svg viewBox="-36 -36 72 72"><clipPath id="v8fuk"><path class="k"/></clipPath><path class="t0" d="'+AC+'"/><path class="t1" d="'+AC+'"/><path class="tb" pathLength="100" stroke-dasharray="0 200" d="'+AC+'"/><g class="s"><path d="M24 0H36"/><path d="M24.8 0H35.2"/></g><path class="p"/><g clip-path="url(#v8fuk)"><g class="n"><circle class="i" r="6.6"/><circle class="g" r="2.6"/></g></g></svg>';document.body.appendChild(el);
+  const $=s=>el.querySelector(s),D={k:$('.k'),p:$('.p'),n:$('.n'),b:$('.tb'),s:$('.s')};
+  /* a de 0 (fechado, uma linha) a 1 (escancarado). A pálpebra de cima tem a quina fora do meio; a de baixo é mais rasa */
+  const N1=v=>v.toFixed(1);
+  const desenha=a=>{const h=mix(.6,12.5,a),b=mix(.6,10,a),d='M-17 0C-8.5 '+N1(-h)+' 4.8 '+N1(-h*1.06)+' 17 0C7.1 '+N1(b)+' -6.5 '+N1(b*1.04)+' -17 0Z';D.p.setAttribute('d',d);D.k.setAttribute('d',d);
+    D.n.setAttribute('opacity',N1(clamp((a-.06)/.3,0,1)));D.n.setAttribute('transform','translate(0 -.8)');};
   const esc=p=>1-Math.exp(-Math.max(0,p)/3.2);
   let abre=0,qA=-1,qI=-1,qS='',on=false,tV=0,tM=0,vis=0,cls='';
   const MODO=()=>{try{return localStorage.getItem('b-furtivo')||'agachado';}catch(e){return'agachado';}};let modo=MODO();F.modo=m=>{if(m){modo=m;try{localStorage.setItem('b-furtivo',m);}catch(e){}}return modo;};
@@ -115448,9 +115447,9 @@ furtividade:{
     if(!on&&abre<.02)return;
     const al=L.visto?1:L.r<.35?0:mix(.10,.86,clamp((L.r-.35)/.65,0,1));abre+=(al-abre)*Math.min(1,dt*(al>abre?9:4));
     const a=Math.round(abre*30);if(a!==qA){qA=a;desenha(a/30);}
-    const c=(on?'on ':'')+(V8.fp>.5||V8.aponta?'mira ':'')+(L.visto?'visto':quase?'quase':'');if(c!==cls)el.className=cls=c;
-    vis+=(esc(F.p)-vis)*Math.min(1,dt*10);const i=Math.round(vis*100);if(i!==qI){qI=i;D.i.style.transform='scaleX('+i/100+')';}
-    const l=!L.visto&&L.lim<16?Math.round(esc(L.lim)*100):-1,s=l+'|'+(l>=0&&F.p>=L.lim||L.ouve);if(s!==qS){qS=s;D.s.classList.toggle('on',l>=0);if(l>=0)D.s.style.left=l+'%';D.te.classList.toggle('ouve',s.endsWith('true'));}};
+    const c=(on?'on ':'')+(V8.fp>.5||V8.aponta?'mira ':'')+(L.visto?'visto':quase?'quase ':'')+(!L.visto&&(L.lim<16&&F.p>=L.lim||L.ouve)?'ouve':'');if(c!==cls)el.className=cls=c;
+    vis+=(esc(F.p)-vis)*Math.min(1,dt*10);const i=Math.round(vis*100);if(i!==qI){qI=i;D.b.setAttribute('stroke-dasharray',i+' 200');}
+    const l=!L.visto&&L.lim<16?Math.round(esc(L.lim)*100):-1,s=''+l;if(s!==qS){qS=s;D.s.classList.toggle('on',l>=0);if(l>=0)D.s.setAttribute('transform','rotate('+N1(-222+2.64*l)+')');}};
   let t0=performance.now();const roda=()=>{requestAnimationFrame(roda);const n=performance.now(),dt=(n-t0)/1000;if(dt<.08)return;t0=n;if(!started)return;try{tela(Math.min(.25,dt));}catch(e){if(!F.erro){F.erro=e;console.error('furtividade',e);}}};requestAnimationFrame(roda);desenha(0);F.tela=tela;F.desenha=desenha;F.esc=esc;
 
   /* ================= A FICHA ================= */
