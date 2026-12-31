@@ -6,6 +6,11 @@ if(V8.ALDRIO){
   /* 31/12, Felipe: a chegada de Aldermere (teleport e captura) era a praça da vila velha, (0, 7), que na cidade do rio cai dentro de uma casa e prende o jogador e o cão.
      Agora é o cais da margem norte, de frente para St. Cuthbert do outro lado do rio, com a ponte à esquerda */
   V8.chegadaAldermere={x:83,z:-92,yaw:Math.atan2(9,110),n:'o cais de Aldermere, de frente para St. Cuthbert'};
+  /* 31/12: o chão de pisar ainda era o da vila velha. Dentro dos muros do rio valiam a "neve da montanha" em (-126, -104), a "floresta densa",
+     o "rio do vale" em z 122 e o Círculo na ilha da igreja: passo lento, fôlego, barulho e pegadas de neve em plena rua.
+     Dentro da cidade do rio agora é calçamento na rua e terra batida fora dela; a água segue com quem já cuida dela */
+  {const _t=terrainAt,RUA={name:'calçamento de pedra',speed:1,stam:1,noise:1.3},TER={name:'terra batida',speed:1,stam:1,noise:1};
+   terrainAt=function(zn,x,z){if(zn==='vila'&&P.cidade(x,z)&&P.sdAgua(x,z)>=0)return P.naVia(x,z)>0?RUA:TER;return _t(zn,x,z);};}
   const raiz=new THREE.Group();raiz.name='aldermereRio';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);CR.raiz=raiz;
   let sem=90210;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;};
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
