@@ -18,7 +18,7 @@ cartaLojaProfeta:{
   const _le=V8.lePassagem;
   if(_le&&!_le.__carta31){
     V8.lePassagem=function(nome){
-      dispensada=false;
+      dispensada=false;PS.style.opacity='';
       const r=_le.apply(this,arguments);
       console.log('carta31: passagem aberta nome='+(nome||'')+
         ' item='+PS.classList.contains('item')+' hist='+PS.classList.contains('hist'));
