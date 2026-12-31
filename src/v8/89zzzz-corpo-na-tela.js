@@ -81,9 +81,9 @@ corpoNaTela:{
       c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
     /* ---- armadura danificada: ferrugem apagada, só nos cantos e na luz da cena. Escolha de Felipe em 31/12, depois de recusar a moldura forte e a trinca ---- */
     if(uR>.01){vec2 f=texture2D(tR,u).rg;float l=dot(c,vec3(.27,.60,.13)),ct=clamp((abs(p.x*p.y)-.42)/.5,0.,1.),q=K(uR,.17,.26,.33),v=f.r+(1.-smoothstep(0.,.35,ct))*.5;
-      if(v<q+.35){vec2 r=vec2(.021,.033);float lb=.25*dot(texture2D(tQ,q0+r).rgb+texture2D(tQ,q0-r).rgb+texture2D(tQ,q0+vec2(r.x,-r.y)).rgb+texture2D(tQ,q0+vec2(-r.x,r.y)).rgb,vec3(.27,.60,.13));      /* a luz em volta, para a mancha não brilhar no escuro */
+      if(v<q+.35){vec2 r=vec2(.021,.033);float lb=.25*dot(texture2D(tQ,q0+r).rgb+texture2D(tQ,q0-r).rgb+texture2D(tQ,q0+vec2(r.x,-r.y)).rgb+texture2D(tQ,q0+vec2(-r.x,r.y)).rgb,vec3(.27,.60,.13)),lu=l*.55+lb*.45;lu=1.3*lu/(1.+1.7*lu)+.02;      /* a luz em volta, freada: a mancha não brilha no escuro nem clareia no sol */
         c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.22,.32,.42));
-        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*(l*.55+lb*.45+.02)*1.15,smoothstep(q+.05,q-.05,v)*K(uR,.58,.72,.82));}
+        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*lu*1.10,smoothstep(q+.07,q-.07,v)*K(uR,.46,.58,.68));}
       c*=1.-smoothstep(.6,1.3,b)*K(uR,.05,.12,.20);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
