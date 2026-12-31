@@ -109,15 +109,50 @@ lockParryCooldown:{
     if(!player.blocking)parrySegurado=false;
     guardava=!!player.blocking;
     encara();
+    /* vista de cima: a guarda encara a camera como na 1a/3a pessoa.
+       Sem isto o movimento base virava o corpo para o passo e, andando
+       para tras de escudo erguido, o personagem dava as costas (31/12) */
+    if(!alvo()&&(player.blocking||player.charging||parryT>0)&&V8.ave>.5&&player.rollT<=0&&player.atkT<=0&&!player.dead)
+      player.yaw+=wrap(camYaw-player.yaw)*Math.min(1,dt*16);
   };}
 
   /* ---- poses: Parry cruza à frente; carregado puxa para trás/acima ---- */
   const V=()=>new THREE.Vector3();
+  /* escudo fechado de frente, guarda cheia, sem esperar o suavizado:
+     mesma conta de poe() em 89zze com g=1,b=1, olho=0 (3a pessoa e
+     vista de cima; na 1a quem manda e olhos(), que ja esta otima) */
+  const escudoFecha=()=>{
+    const e=P.shield,w=P.J&&P.J.wristL;if(!e||!w||!e.parent||e.parent===P.torso||e.userData.fora)return;
+    const v=V(),el=V(),d=V(),qA=new THREE.Quaternion(),qB=new THREE.Quaternion(),mi=new THREE.Matrix4();
+    w.updateWorldMatrix(true,false);e.parent.updateWorldMatrix(true,false);
+    v.set(0,-.082,.018).applyMatrix4(w.matrixWorld);
+    e.position.copy(v.applyMatrix4(mi.copy(e.parent.matrixWorld).invert()));
+    P.g.getWorldQuaternion(qA);
+    let yw=1.2;
+    if(P.J.elbowL){P.J.elbowL.getWorldPosition(el);w.getWorldPosition(d);
+      d.sub(el).applyQuaternion(qB.copy(qA).invert());
+      const h=Math.hypot(d.x,d.z);
+      if(h>.02)yw=(1.2)*(1-ss(.05,.14,h))+clamp(Math.atan2(d.x,d.z)+.24,-.25,1.95)*ss(.05,.14,h);}
+    qA.multiply(qB.setFromEuler(new THREE.Euler(-.06,yw,0,'YXZ')));
+    e.parent.getWorldQuaternion(qB).invert();
+    e.quaternion.copy(qB.multiply(qA));
+  };
   const poseCombate=dt=>{
     if(player.dead||!P||!P.J||!V8.alcanca||!V8.mira)return;
     const w=WEAPONS[player.weapon]||{};if(w.type==='ranged')return;
     const aparando=parryT>0,guardando=player.blocking&&player.atkT<=0,carregando=player.charging&&player.atkT<=0;
     if(!aparando&&!guardando&&!carregando)return;
+    /* a pose anterior (89zzq) termina com o corpo espelhado; resolver o
+       parry nesse espelho punha as maos atras do peito em 3a pessoa e na
+       vista de cima. Na 1a pessoa olhos() refaz sem espelho e fica otimo:
+       aqui igual, desespelha, resolve, reespelha (31/12) */
+    const espelhado=!V8.fpOn&&P.g.scale.x<0;
+    if(espelhado){P.g.scale.x=Math.abs(P.g.scale.x);}
+    try{poseCombateCrua(aparando,guardando,carregando);}
+    finally{if(espelhado){P.g.scale.x=-Math.abs(P.g.scale.x);P.g.updateMatrixWorld(true);}}
+  };
+  const poseCombateCrua=(aparando,guardando,carregando)=>{
+    const w=WEAPONS[player.weapon]||{};
     P.g.updateMatrixWorld(true);
     const q=new THREE.Quaternion();P.g.getWorldQuaternion(q);
     const f=V().set(0,0,1).applyQuaternion(q),dir=V().set(1,0,0).applyQuaternion(q),cima=V().set(0,1,0);
@@ -159,7 +194,7 @@ lockParryCooldown:{
     if(P.shield&&P.shield.visible&&player.shieldType!=='nenhum'){
       const maoE=centro.clone().addScaledVector(f,.46).addScaledVector(dir,-.10).addScaledVector(cima,-.04);
       V8.alcanca(P,1,maoE,Math.max(k,.40));
-      if(V8.escudoPoe)V8.escudoPoe();
+      if(V8.fpOn){if(V8.escudoPoe)V8.escudoPoe();}else escudoFecha();
     }
     if(P.torso)P.torso.rotation.y-=.22*k;
     if(P.waist)P.waist.rotation.y-=.10*k;
