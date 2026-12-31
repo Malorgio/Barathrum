@@ -161,10 +161,25 @@
       const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));g.setAttribute('normal',new THREE.BufferAttribute(N,4,true));g.setAttribute('uv',new THREE.BufferAttribute(U,2));g.setAttribute('color',new THREE.BufferAttribute(C,4,true));g.setIndex(new THREE.BufferAttribute(X,1));g.computeBoundingSphere();g.computeBoundingBox();
       const o=new THREE.Mesh(g,m);o.name=b.n;o.userData={keep:true,nv:b.nv,cu:b.cu,cw:b.cw};o.matrixAutoUpdate=false;o.castShadow=!(m.transparent||b.n==='agua'||b.n==='terra'||b.n==='calcada'||b.nv==='a'||b.nv==='b'||b.nv==='i');o.receiveShadow=true;raiz.add(o);L.push(o);
       if(performance.now()-t0>14){await folga();t0=performance.now();}}
+    /* a sétima boca (31/12): a obra traz os seis jatos da prévia aprovada, que correm desde o começo; o sétimo é a cópia do jato vizinho,
+       um passo adiante, e só aparece com o sétimo selo quebrado (S.fonteCorre). O lado sai do tanque: o meio das sete bocas é o meio dele. */
+    try{const J=L.find(o=>o.userData.nv==='w'&&/^jato/.test(o.name)),A=L.find(o=>o.userData.nv==='w'&&o.name==='agua');
+      if(J&&A){const g=J.geometry,P=g.attributes.position.array,n=P.length/3;let mx=0,mz=0;for(let i=0;i<n;i++){mx+=P[i*3];mz+=P[i*3+2];}mx/=n;mz/=n;
+        let a=0,b=0,c=0;for(let i=0;i<n;i++){const dx=P[i*3]-mx,dz=P[i*3+2]-mz;a+=dx*dx;b+=dx*dz;c+=dz*dz;}const th=.5*Math.atan2(2*b,a-c),ax=Math.cos(th),az=Math.sin(th),pr=i=>(P[i*3]-mx)*ax+(P[i*3+2]-mz)*az;
+        const ord=[...Array(n).keys()].sort((p,q)=>pr(p)-pr(q)),gaps=[];for(let k=1;k<n;k++)gaps.push([pr(ord[k])-pr(ord[k-1]),k]);gaps.sort((p,q)=>q[0]-p[0]);
+        const cortes=gaps.slice(0,5).map(x=>x[1]).sort((p,q)=>p-q),G=[];let s0=0;for(const k of[...cortes,n]){G.push(ord.slice(s0,k));s0=k;}
+        const cs=G.map(gr=>gr.reduce((t,i)=>t+pr(i),0)/gr.length),passo=(cs[5]-cs[0])/5,Q=A.geometry.attributes.position.array,m=Q.length/3;let bx=0,bz=0;for(let i=0;i<m;i++){bx+=Q[i*3];bz+=Q[i*3+2];}
+        const pb=(bx/m-mx)*ax+(bz/m-mz)*az,meio=(cs[0]+cs[5])/2,folga_=Math.abs(pb-meio)/Math.abs(passo);
+        if(gaps.length>5&&gaps[4][0]>.25&&folga_>.2&&folga_<.8){const lado=Math.sign(pb-meio),base=lado>0?G[5]:G[0],d=lado*Math.abs(passo),novo=new Map(base.map((v,i)=>[v,i]));
+          const h=new THREE.BufferGeometry();for(const nm in g.attributes){const at=g.attributes[nm],k=at.itemSize,arr=new at.array.constructor(base.length*k);base.forEach((v,i)=>{for(let j=0;j<k;j++)arr[i*k+j]=at.array[v*k+j];});if(nm==='position')for(let i=0;i<base.length;i++){arr[i*3]+=d*ax;arr[i*3+2]+=d*az;}h.setAttribute(nm,new THREE.BufferAttribute(arr,k,at.normalized));}
+          const X=g.index.array,ix=[];for(let i=0;i<X.length;i+=3)if(novo.has(X[i])&&novo.has(X[i+1])&&novo.has(X[i+2]))ix.push(novo.get(X[i]),novo.get(X[i+1]),novo.get(X[i+2]));h.setIndex(ix);h.computeBoundingSphere();h.computeBoundingBox();
+          const o=new THREE.Mesh(h,J.material);o.name='jato7';o.userData={keep:true,nv:'w7',cu:J.userData.cu,cw:J.userData.cw};o.matrixAutoUpdate=false;o.matrix.copy(J.matrix);o.receiveShadow=true;o.visible=!!S.fonteCorre;raiz.add(o);L.push(o);
+          console.log('aurelia fonte: seis jatos correm, a setima boca espera o selo ('+ix.length/3+' tri, passo '+Math.abs(passo).toFixed(2)+' m, meio '+folga_.toFixed(2)+')');}
+        else console.warn('aurelia fonte: sétima boca não achada',gaps.length>4?gaps[4][0].toFixed(2):gaps.length,folga_.toFixed(2));}}catch(e){console.warn('aurelia fonte',e);}
     return{L};}
   /* perto: miúdo até 48 m, pequeno até 80, estátua e capitel de perto até 40; dentro da nave e do claustro só para quem está lá ou à porta */
   const nivel=(L,c)=>{const nave=c.x>57&&c.x<153&&Math.abs(c.z-BAS.v)<34&&c.y<24,cla=c.y>20||c.x>70&&c.x<130&&c.z>-1&&c.z<50;
-    for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=!!S.fonteCorre;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
+    for(const o of L){const d=o.userData,n=d.nv;let v=true;if(n==='w')v=true;else if(n==='w7')v=!!S.fonteCorre;else if(n==='i')v=nave;else if(n==='c')v=cla;else if(n){const r=hyp(d.cu-c.x,d.cw-c.z);v=n==='a'?r<48:n==='b'?r<80:n==='p'?r<40:r>=40;}o.visible=v;
       if(v&&!o.material.transparent)o.renderOrder=-500+Math.min(300,o.geometry.boundingBox.distanceToPoint(c));}};
   (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-S.F.x,z-S.F.z)<420,monta:()=>S.monta(),pronta:()=>!!V8.aureliaPronta||!!S.erro});
   S.monta=()=>{if(fase)return S.pronta;fase=1;return S.pronta=(async()=>{const t0=performance.now();ATIVO=await __pacote('aurelia');const q=await obra();ATIVO=null;S.aqueceMs=await V8.aquece(raiz);raiz.visible=true;O=q;S.ms=performance.now()-t0;V8.aureliaPronta=1;})().catch(e=>{console.error('Aurelia',e);S.erro=String(e&&e.stack||e);});};
@@ -187,7 +202,7 @@
   let tt=0,horaV=-1,un=0;const sino=[],olho=V(1e9,0,0),oq=new THREE.Quaternion(),lc=V(0,0,0);
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,d=hyp(p.x-S.F.x,p.z-S.F.z),on=player.zone==='vila'&&d<1500;if(on&&d<900&&!fase)S.monta();
     raiz.visible=on&&!!O;const[u,v]=local(p.x,p.z);
-    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300&&!V8.semGente?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300&&S.fonteCorre?.34*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
+    {const f=hyp(Math.max(-14-u,u-56,0),Math.max(Math.abs(v)-36,0)),dia=1-ss(.3,.75,dayCycle.darkness||0);try{laco('bazar',on&&d<300&&!V8.semGente?.36*dia*ss(40,3,f):0);laco('fonte',on&&d<300?(S.fonteCorre?.34:.29)*ss(26,3,hyp(u-22,v+19)):0);}catch(e){}}
     if(!on)return;tt+=dt;VENTO.value=tt;uDia.value=Math.max(.04,1-(dayCycle.darkness||0));uNoite.value=ss(.3,.75,dayCycle.darkness||0)*(dayCycle.hour>1&&dayCycle.hour<5?.45:1);
     const h=dayCycle.hour;G.fechado=h>=22.5||h<5.5;if(G.abre>0)G.abre-=dt;{const alvo=G.fechado&&G.abre<=0?0:3.8;grade.position.y+=(alvo-grade.position.y)*Math.min(1,dt*1.6);grade.visible=grade.position.y<3.7;}
     if(O){camera.updateMatrixWorld();raiz.worldToLocal(lc.setFromMatrixPosition(camera.matrixWorld));un-=dt;if(un<=0||olho.distanceTo(lc)>.7){un=.5;olho.copy(lc);nivel(O.L,lc);}}
