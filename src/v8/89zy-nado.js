@@ -7,7 +7,7 @@ if(!/[?&]nado=velho/.test(location.search)){
   const N=V8.nado={on:false,w:0,ph:0,d:0,vy:0,quer:false,ar:1,st:100,pr:0,pit:.2,costas:0,fundo:false,modo:'',nivel:0,sub:0,t:0};
   const pesado=()=>V8.peso?V8.peso.agora().i>1||encumbrance()>1.3:ARMORS[player.armor].weight==='pesado';
   const lago=(x,z)=>{const a=L&&L.agua(x,z);return a&&a[2]==='lago'?a[0]:0;};
-  const daqui=()=>{if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
+  const daqui=()=>{if(V8.escala&&V8.escala.agua!=null&&!player.dead)return V8.escala.agua;/* a meio da subida ainda é água: a espada só volta à mão lá em cima */if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
   /* o impulso manda no passo: a água segura, a perna empurra */
   /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
   const pulso=ph=>.92+.17*Math.exp(-Math.pow((ph-.76)/.20,2))+.09*Math.exp(-Math.pow((ph-.30)/.18,2));
@@ -74,7 +74,7 @@ if(!/[?&]nado=velho/.test(location.search)){
     if(N.on&&!era){N.gx=N.gz=0;N.rol=0;N.ya=player.yaw;N.st=player.st;N.quer=false;N.d=0;N.vy=0;N.ph=0;N.costas=0;V8.agachado=false;const f=hyp(player.vel.x,player.vel.z);som('splash',.22+.08*Math.min(3,f),1.1);anel(p.x,p.z,1.2);gota(p.x,nv+.05,p.z,10,.9);}
     if(!N.on&&era){N.quer=false;N.fundo=false;som('splash',.16,1.3);}
     N.w+=((N.on?1:0)-N.w)*Math.min(1,dt*(N.on?4.5:5.5));if(!N.on&&N.w<.004)N.w=0;
-    if(N.on){N.nivel=nv;if(!(N.sobePier&&N.sobePier()))p.y=0;
+    if(N.on){N.nivel=nv;p.y=0;
       const m=moveDir(),anda=m.mag>.12?1:0,pes=pesado(),A=ARMORS[player.armor],chao=groundH(p.x,p.z),corre=keys.ShiftLeft&&anda;
       if(V8.agachado){V8.agachado=false;if(pes&&N.d>.4&&N.st>5){N.quer=false;N.st-=4;N.vy=-2.2;som('nado',.4,.7);}else if(N.fundo)N.quer=false;else if(N.d>.4)N.toque=.26;else if(pes&&N.st<=8&&N.d>.4){}else if(N.st>4){N.quer=true;N.vy=1.3;som('splash',.2,.8);anel(p.x,p.z,1);}}
       /* vigor: leve se recompõe parado; placa cobra até quem não anda */
@@ -130,7 +130,7 @@ if(!/[?&]nado=velho/.test(location.search)){
 
   /* ---- câmera: em cima ou embaixo, nunca cortada pela linha d'água ---- */
   const _tc=V8.tickCam,fc=new THREE.Color();
-  V8.tickCam=function(dt){const w=ss(0,1,N.w),g=P.g.position,y=g.y;if(w>0&&N.on){const alvo=N.d>.42?C.y+.45:N.nivel+.42;g.y=mix(y,alvo-1.62,w);if(V8.fp>.5)g.y=y;}_tc(dt);g.y=y;if(w>0)P.g.updateMatrixWorld(true);
+  V8.tickCam=function(dt){const w=ss(0,1,N.w),g=P.g.position,y=g.y;if(w>0&&N.on&&!(V8.escala&&V8.escala.on)){const alvo=N.d>.42?C.y+.45:N.nivel+.42;g.y=mix(y,alvo-1.62,w);if(V8.fp>.5)g.y=y;}_tc(dt);g.y=y;if(w>0)P.g.updateMatrixWorld(true);
     const c=camera.position;if(N.on&&!V8.foto){const cima=N.nivel+.16,baixo=N.nivel-.14;N.emb=N.d>.62?1:N.d<.50?0:N.emb||0;if(V8.fp>.5)N.emb=c.y<N.nivel?1:0;if(N.emb){const y0=c.y;c.y=clamp(c.y,groundH(c.x,c.z)+.2,baixo);if(V8.fp<.5&&Math.abs(c.y-y0)>.02){_a.set(player.pos.x,C.y+.45,player.pos.z);camera.lookAt(_a);}}else c.y=Math.max(c.y,cima);camera.updateMatrixWorld();}
     N.olho&&N.olho();
     const s=N.on&&camera.position.y<N.nivel;if(s!==!!N.sub){N.sub=s;if(s)som('bolhas',.4);}surdo(s?1:0);const meu=s&&N.ver?N.ver():(N.fora&&N.fora(),false);teto.visible=muro.visible=s&&!meu;
@@ -139,11 +139,7 @@ if(!/[?&]nado=velho/.test(location.search)){
       if(Math.random()<.35&&V8.particula){const a=Math.random()*TAU,r=.8+Math.random()*3;V8.particula(camera.position.x+Math.cos(a)*r,camera.position.y+(Math.random()-.5)*2,camera.position.z+Math.sin(a)*r,{l:3,v:[.05,-.02,.03],g:0,s:.012,a:.22*d,c:[.30,.34,.24]});}}};
   const luz=[];const dirApaga=k=>{if(!luz.length)scene.traverse(o=>{if(o.isDirectionalLight)luz.push(o);});for(const o of luz)o.intensity*=k;};
 
-  /* ---- subir no píer ---- */
-  if(L){const pt=t=>L.mapa(6.6-t*Math.sin(-.30),-4.2-t*Math.cos(-.30)),[X,Z]=pt(21.6);let sobe=null;
-    addInteract('vila',X,Z,2.8,'Subir no píer',()=>{const[a,b]=pt(19.6);sobe={t:0,x:player.pos.x,z:player.pos.z,y:P.g.position.y,a,b};player.yaw=Math.atan2(a-player.pos.x,b-player.pos.z);som('splash',.3,1.2);som('pier',.4);},{cond:()=>N.on&&!sobe&&N.d<.4});
-    const _p2=V8.poseAll;V8.poseAll=function(dt){if(sobe){player.vel.set(0,0,0);player.pos.y=_ph(sobe.a,sobe.b);const u=Math.min(1,sobe.t/1.5);player.pos.x=mix(sobe.x,sobe.a,ss(.45,1,u));player.pos.z=mix(sobe.z,sobe.b,ss(.45,1,u));}_p2(dt);if(!sobe||!(dt>0))return;sobe.t+=Math.min(dt,.05);const u=Math.min(1,sobe.t/1.5),y=_ph(sobe.a,sobe.b),k=ss(1,.6,u);
-      P.g.quaternion.setFromEuler(eg.set(.55*ss(.2,.5,u)*k,player.yaw,0));P.g.position.set(player.pos.x,mix(N.nivel-1.45,y,ss(.08,.72,u)),player.pos.z);const m=P.m8;
-      for(const s of[-1,1]){membro(s>0?P.armR:P.armL,s>0?P.J.elbowR:P.J.elbowL,V(s*.10,mix(.42,-.55,ss(.1,.7,u)),.38),V(s,.1,-.8),-m.elbow,-m.wrist,1,k);membro(s>0?P.legR:P.legL,s>0?P.J.kneeR:P.J.kneeL,V(s*.04,s>0?mix(-.95,-.45,ss(.35,.65,u)):-.98,s>0?.34*ss(.35,.65,u):-.1),V(s*.2,0,1),-m.knee,-m.ankle,-1,k);}
-      P.g.updateMatrixWorld(true);if(u>=1){sobe=null;gota(player.pos.x,y+1,player.pos.z,12,.5);}};N.sobePier=()=>!!sobe;}
+  /* ---- subir no píer: o gesto é de 89zzp1, que serve a qualquer beira baixa. Este ponto fica pelo aviso na tela e pela ordem dos objetos no save ---- */
+  if(L){const pt=t=>L.mapa(6.6-t*Math.sin(-.30),-4.2-t*Math.cos(-.30)),[X,Z]=pt(21.6);
+    addInteract('vila',X,Z,2.8,'Subir no píer',()=>{const[a,b]=pt(19.6),d=hyp(a-player.pos.x,b-player.pos.z)||1;if(V8.escala)V8.escala.daAgua((a-player.pos.x)/d,(b-player.pos.z)/d);},{cond:()=>N.on&&!(V8.escala&&V8.escala.on)&&N.d<.4});}
 }
