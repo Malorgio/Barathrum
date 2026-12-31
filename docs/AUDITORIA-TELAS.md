@@ -502,7 +502,7 @@ Medido na praça, às 11 h, imagem em 1600×900, com o Mac na bateria entre 20% 
 
 ### 34. Morte — média
 
-- **Onde vive:** `89m-telas.js`
+- **Onde vive:** `83b-nevoa-te-levou.js`
 - **Estado:** vigente, refeita a seu pedido
 - **Defeitos:**
   - O título não está entre duas linhas.
@@ -510,6 +510,7 @@ Medido na praça, às 11 h, imagem em 1600×900, com o Mac na bateria entre 20% 
 - **Preservar:** a frase "A névoa te levou"
 - **Custo e risco:** Baixo.
 - **Prova:** [35-morte 1920](../previas/auditoria-telas/1920/35-morte.jpg), [35-morte 2880](../previas/auditoria-telas/2880/35-morte.jpg)
+- **Refeita em 31/12/2026, a pedido de Felipe:** só a frase, em Alegreya, que se junta da fumaça e se desfaz nela; a névoa fecha a vista até o preto. Saíram o aviso do Lume, a história da pena e o botão de acordar. O personagem acorda sozinho em 6,7 s; depois de 1,2 s, qualquer tecla adianta. Som: ventodeserto, ventoNeve, ventoFresta e sussurro, já creditados em [CREDITOS.md](CREDITOS.md).
 
 ### 35. Acordar — baixa
 
