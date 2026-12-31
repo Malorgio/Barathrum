@@ -54,8 +54,8 @@ luta:{
 
   /* ================= TOCAR ================= */
   let bus=null,ch={},B=null,abrindo=null,vivos=[],sop=null,sopT=0,sopFim=0;
-  const abre=()=>{if(bus)return;const ac=audioCtx;bus=ac.createGain();bus.gain.value=0;/* canal da tela: o da música recua 16 dB a cada ameaça e a luta viraria soluço; aqui o recuo é o da ficha, 6 dB */bus.bus='tela';bus.connect(ac.destination);const e=V8.ecoDe&&V8.ecoDe();
-    for(const f in FAM){const[,lp,pan,eco]=FAM[f],i=ac.createGain(),q=ac.createBiquadFilter(),p=ac.createStereoPanner();q.type='lowpass';q.frequency.value=lp;q.Q.value=.4;p.pan.value=pan;i.connect(q);q.connect(p);p.connect(bus);ch[f]=i;if(e){const z=ac.createGain();z.gain.value=eco;p.connect(z);z.connect(L.saidaEco||(L.saidaEco=ac.createGain()));}}
+  const abre=()=>{if(bus)return;const ac=audioCtx;bus=ac.createGain();bus.gain.value=0;/* canal da tela: o da música recua 16 dB a cada ameaça e a luta viraria soluço; aqui o recuo é o da ficha, 6 dB */bus.bus='tela';bus.connect(ac.destination);L.saidaEco=null;const e=V8.ecoDe&&V8.ecoDe();
+    for(const f in FAM){const[,lp,pan,eco]=FAM[f],i=ac.createGain(),q=ac.createBiquadFilter(),p=ac.createStereoPanner();q.type='lowpass';q.frequency.value=lp;q.Q.value=.4;p.pan.value=pan;i.connect(q);q.connect(p);p.connect(bus);ch[f]=i;if(e){const z=ac.createGain();z.gain.value=eco;p.connect(z);if(!L.saidaEco){L.saidaEco=ac.createGain();L.saidaEco.gain.value=0;}z.connect(L.saidaEco);}}
     if(e)L.saidaEco.connect(e);};
   const carrega=()=>B?Promise.resolve(B):abrindo||(abrindo=(async()=>{try{const P=await __pacote('instrumentos'),N={};await Promise.all(NOTAS.map(async k=>{const s=atob(P[k]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);N[k]=await audioCtx.decodeAudioData(u.buffer);}));return B=N;}catch(e){L.erro=e.message;console.warn('música da luta: '+e.message);return null;}finally{abrindo=null;}})());
   const nota=(f,k,t,r,v,en=0,du=0,de=0,sai=.09)=>{v*=FAM[f][4]*(IGUALA[k]||1);const b=B[k]||FERRO.includes(k)&&V8.abreSom(realAudio.buffers[k]);if(!b)return null;const ac=audioCtx,s=ac.createBufferSource(),G=ac.createGain();s.buffer=b;s.playbackRate.value=r;const A=G.gain;
@@ -74,7 +74,7 @@ luta:{
 
   const comeca=async()=>{if(L.toca||L.pede)return;L.pede=1;const ok=await carrega();L.pede=0;if(!ok||L.toca||!(L.nivel>0))return;abre();for(const k of FERRO)V8.abreSom(realAudio.buffers[k]);
     if(V8.trilha&&V8.trilha.para)V8.trilha.para();if(V8.musicaRara&&V8.musicaRara.toca)V8.musicaRara.para();
-    L.toca=true;L.lutas++;L.fim='';batida=0;M.frase='';M.pad0=-1;sopT=0;sopFim=0;ch.sopro.gain.cancelScheduledValues(0);ch.sopro.gain.value=1;const t=audioCtx.currentTime+.04;ganho(0);bus.gain.cancelScheduledValues(0);bus.gain.value=bus.alvo||0;
+    L.toca=true;L.lutas++;L.fim='';batida=0;M.frase='';M.pad0=-1;sopT=0;sopFim=0;ch.sopro.gain.cancelScheduledValues(0);ch.sopro.gain.value=1;const t=audioCtx.currentTime+.04;ganho(0);for(const G of[bus,L.saidaEco])if(G){G.gain.cancelScheduledValues(0);G.gain.value=bus.alvo||0;}
     /* a pancada que abre, com a sacudida das sementes por baixo */for(const e of[...funda(0,.95),x(0,.2)])nota(e.f,e.k,t+e.t,e.r,e.v);prox=t+.004;};
   const acaba=como=>{if(!L.toca)return;L.toca=false;L.fim=como;const t=audioCtx.currentTime,p=pulso;
     if(como==='morte'){some(.35);nota('arco','arcadaAs3',t+.5,.297*.944,.34,.9,5,.75,3.2);}/* um dó grave, meio tom abaixo do resto */
@@ -83,7 +83,7 @@ luta:{
       nota('arco','arcadaAs3',q+.05,.297,.42,.12,6.2,.75,5);nota('arcoAlto','arcadaAs3',q+.1,.595,.15,.3,3.4,.7,2.8);nota('arco','arcadaE4',q+.05,.315,.2,.12,5.2,.8,4.2);}
     else{/* fugiu, ou perdeu você de vista: o tambor se afasta */calaFuturo(t+.02);some(4.5);for(let i=0;i<4;i++)nota('grave',outra('grave'),prox+i*p*2,.82,.40*Math.pow(.6,i));}
     L.solta=t+14;};
-  const ganho=()=>{if(!bus)return;const d=V8.duck>.02?Math.min(1,V8.duck):0,v=VOL*DEGRAU[L.nivel||3]*vol()*settings.volume*(V8.pausa?.3:1)*(V8.nado&&V8.nado.sub>.5?.3:1)*(typeof narration!=='undefined'&&narration&&narration.active?.35:1)*(V8.calaT>0?.05:1)*(1-.5*d);bus.alvo=v;bus.gain.setTargetAtTime(v,audioCtx.currentTime,d?.09:.45);};
+  const ganho=()=>{if(!bus)return;const d=V8.duck>.02?Math.min(1,V8.duck):0,v=VOL*DEGRAU[L.nivel||3]*vol()*settings.volume*(V8.pausa?.3:1)*(V8.nado&&V8.nado.sub>.5?.3:1)*(typeof narration!=='undefined'&&narration&&narration.active?.35:1)*(V8.calaT>0?.05:1)*(1-.5*d);bus.alvo=v;for(const G of[bus,L.saidaEco])/* o eco sai antes do volume geral: anda junto */if(G)G.gain.setTargetAtTime(v,audioCtx.currentTime,d?.09:.45);};
 
   /* ================= QUANTO PERIGO ================= devolve [degrau, chefe, raiva] */
   let quente=0,visto=new Set(),matou=0;
