@@ -2,11 +2,13 @@
 
 Pedido de Felipe, 31/12/2026, com uma prancha de conceito: congelamento, água e sujeira, fome, sede e doença, cada um em três fases, sentidos na imagem e no som. **A HUD não tem ícone de estado**: severidade e efeito ficam na ficha do personagem (C).
 
+No mesmo dia a barra de integridade da armadura saiu da HUD e o desgaste virou o sexto estado, com ferrugem na tela e som de item quebrando.
+
 | Parte | Arquivo |
 |---|---|
 | Fase de cada estado, texto da ficha | `src/v8/89zzz-estados.js` (`V8.estados.corpo()` e `.agora()`) |
 | Imagem e som | `src/v8/89zzzz-corpo-na-tela.js` |
-| Folhas de gelo, gota, lama, veia e rachadura | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
+| Folhas de gelo, gota, lama, veia, rachadura e ferrugem | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
 | Cortes de som | `ferramentas/som/corpo.py` |
 
 ## Onde começa cada fase
@@ -19,6 +21,7 @@ Nenhuma regra mudou. As fases 2 e 3 são os limites em que o jogo já cobrava al
 | Fome e sede (100 é cheio) | abaixo de 32 | abaixo de 20 | abaixo de 6 |
 | Água e sujeira | roupa úmida (15) ou sujeira 25 | molhado (40) **ou** imundo | molhado **e** imundo |
 | Doença | até 4 min sem tratar | de 4 a 9 min | depois de 9 min; duas doenças sobem uma fase |
+| Armadura do corpo (100 é nova) | abaixo de 50 | abaixo de 25: segura 40% menos | em 0: segura 30% do que devia |
 
 A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá só mancha. Por isso atravessar um rio limpo nunca chega à fase 3.
 
@@ -31,12 +34,14 @@ A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá s
 | Fome | cor desbota, beira escurece; ronco leve | quase sem cor, canto fechado; ronco | visão de túnel, meio lavado; coração surdo, zumbido baixo |
 | Sede | âmbar, tremor de calor leve; fôlego seco | onda de calor, contraste queimado; fôlego seco e forte | claro que estoura, visão dupla, barro rachado na beira; coração acelerado |
 | Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses, calafrio | visão ondulada, cores separadas; tosse em cadeia, zumbido, sussurro, mundo abafado |
+| Armadura de metal | ferrugem nos cantos; chapa que estala | ferrugem pela beira e metal trincado; chapa e corrente que soltam, chacoalho a cada golpe levado | moldura de ferrugem trincada; a peça parte e cai, malha solta no passo |
+| Couro e pano | couro ressecado nos cantos; costura que range | beira gasta; rasgo | moldura de couro rachado; rasgo fundo e fivela que cai |
 
 A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Os estados somam. No perigo os sons do corpo calam, para a criatura ser ouvida.
 
 ## Custo
 
-Com o corpo inteiro, nada. Com qualquer estado, uma cópia do quadro e um desenho de tela cheia, um só para os cinco; estado ausente não é calculado. **Não medido no M1**: o jogo é limitado pela placa, ponto a ponto da tela, então é a primeira coisa a medir. `V8.corpoTela.liga=false` desliga na hora, para comparar.
+Com o corpo inteiro, nada. Com qualquer estado, uma cópia do quadro e um desenho de tela cheia, um só para todos; estado ausente não é calculado. **Não medido no M1**: o jogo é limitado pela placa, ponto a ponto da tela, então é a primeira coisa a medir. `V8.corpoTela.liga=false` desliga na hora, para comparar.
 
 "Reduzir movimento", nos ajustes, para a onda de calor, a pulsação, o balanço da febre, a água que escorre e a visão dupla.
 
@@ -45,11 +50,12 @@ Com o corpo inteiro, nada. Com qualquer estado, uma cópia do quadro e um desenh
 Console do jogo (com o modo deus desligado, que cura o corpo a cada quadro):
 
 - `corpo fome 2`, `corpo frio 3`, `corpo agua 1`, `corpo sede 3`, `corpo doenca 2`
-- `corpo tudo 1` põe os cinco; `corpo limpo` tira tudo; `corpo` diz em que fase cada um está
+- `corpo armadura 3` quebra a armadura que está no corpo (trapo não protege nada e não conta como estado)
+- `corpo tudo 1` põe todos; `corpo limpo` tira tudo; `corpo` diz em que fase cada um está
 
 ## O que saiu da HUD
 
-Todos os ícones de estado, não só os cinco: sangrando, envenenado, osso quebrado, calor, exausto e furtivo também foram para a ficha. O que ainda avisa cada um na hora: sangue e dor escurecem a beira em vermelho; veneno, em verde; calor, em âmbar; osso quebrado diz uma frase e trava o passo. **Exausto não tem sinal nenhum fora da ficha.** A barra de vida e fôlego também deixou de ficar presa na tela só porque há um estado ligado.
+Todos os ícones de estado, não só os cinco: sangrando, envenenado, osso quebrado, calor, exausto e furtivo também foram para a ficha. O que ainda avisa cada um na hora: sangue e dor escurecem a beira em vermelho; veneno, em verde; calor, em âmbar; osso quebrado diz uma frase e trava o passo. **Exausto não tem sinal nenhum fora da ficha.** A barra de integridade da armadura também saiu: o número exato continua no inventário. A barra de vida e fôlego também deixou de ficar presa na tela só porque há um estado ligado.
 
 ## Textos da ficha corrigidos
 
@@ -63,5 +69,7 @@ A prancha dá a cada estado um efeito que o jogo não tem. Nada disto foi posto:
 - **Fome:** sem regeneração de vigor. Hoje a fome não mexe na volta do fôlego.
 - **Sede:** fadiga extrema. Hoje a sede atrasa o fôlego, mas não cansa.
 - **Sujeira:** risco de infecção. Hoje a sujeira só muda preço e cheiro.
+
+O desgaste em si não mudou: um ponto por golpe levado e 15% ao morrer. Trocar de armadura ou consertar não faz som de quebra.
 
 Som sem gravação própria: queixo batendo (feito de estalos de pedra) e estômago (feito do gargarejo). Se não convencerem, o melhor é gravar no celular.

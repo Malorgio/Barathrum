@@ -88452,8 +88452,7 @@ sistemas:{
   #v8ouve{bottom:36%!important}
   /* ---- fase 3: medidas em proporção da tela; arma em cima, escudo à esquerda, munição à direita, cinto embaixo ---- */
   #hx{--u:calc(var(--v8esc,1)*1vh);font-size:calc(var(--u)*1.6)}
-  #hx .vit{left:3vw;top:4.4vh}#hx .vit .b{margin:0 0 calc(var(--u)*.55)}#hx .hp{height:calc(var(--u)*.62)}#hx .st{height:calc(var(--u)*.46)}#hx .to,#hx .arm{height:calc(var(--u)*.3)}
-  #hx .arm i{background:#a98755}#hx .arm.meio i{background:#d0963a}#hx .arm.fim i{background:#a8322a}
+  #hx .vit{left:3vw;top:4.4vh}#hx .vit .b{margin:0 0 calc(var(--u)*.55)}#hx .hp{height:calc(var(--u)*.62)}#hx .st{height:calc(var(--u)*.46)}#hx .to{height:calc(var(--u)*.3)}
   #hx .cruz{--c:calc(var(--u)*5.2);--p:calc(var(--u)*6.5);left:calc(3vw + var(--u)*2.6);bottom:8.6vh;width:calc(var(--c) + var(--p));height:calc(var(--c) + var(--p))}
   #hx .sl{width:var(--c);height:var(--c);background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.45)}
   #hx .sl.d{left:var(--p)}#hx .sl.e{top:var(--p)}#hx .sl.b{left:var(--p);top:var(--p)}
@@ -88473,14 +88472,14 @@ sistemas:{
   #bossName{font:400 2vh/1 Cinzel,serif!important;text-align:left!important;margin:0 0 .9vh!important}
   /* ---- topo aprovado em 26/12: coração que ancora as barras, calha de ferro com bico, líquido com volume ---- */
   #hx .vit{top:3.8vh;height:calc(var(--u)*16)}#hx .vit .b{position:absolute;margin:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85))}
-  #hx .vit .b.hp{left:calc(var(--u)*6.2);top:calc(var(--u)*1.55);height:calc(var(--u)*1.45)}#hx .vit .b.st{left:calc(var(--u)*7.2);top:calc(var(--u)*3.67);height:calc(var(--u)*1)}#hx .vit .b.arm{left:calc(var(--u)*6.2);top:calc(var(--u)*5.33);height:calc(var(--u)*.74)}#hx .vit .b.to{left:calc(var(--u)*5.2);top:calc(var(--u)*6.67);height:calc(var(--u)*.6)}
+  #hx .vit .b.hp{left:calc(var(--u)*6.2);top:calc(var(--u)*1.55);height:calc(var(--u)*1.45)}#hx .vit .b.st{left:calc(var(--u)*7.2);top:calc(var(--u)*3.67);height:calc(var(--u)*1)}#hx .vit .b.to{left:calc(var(--u)*5.2);top:calc(var(--u)*6.67);height:calc(var(--u)*.6)}
   #hx .vit .b,#hx .vit .ca{--b:calc(var(--u)*.8);clip-path:none}#hx .vit .b::before{content:'';position:absolute;inset:0;background:linear-gradient(#e9cf94,#86683a 30%,#3a2c19 75%,#9c7c45);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}
-  #hx .vit .ca{position:absolute;inset:max(1px,calc(var(--u)*.2));overflow:hidden;background:linear-gradient(#000,#0e0b0a 60%,#241d18);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}#hx .vit .b.arm .ca,#hx .vit .b.to .ca{inset:max(1px,calc(var(--u)*.13))}
+  #hx .vit .ca{position:absolute;inset:max(1px,calc(var(--u)*.2));overflow:hidden;background:linear-gradient(#000,#0e0b0a 60%,#241d18);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}#hx .vit .b.to .ca{inset:max(1px,calc(var(--u)*.13))}
   #hx .vit .ca u{background:rgba(217,189,132,.5)}#hx .vit .ca i{background:linear-gradient(var(--c2),var(--c1) 22%,var(--c3) 55%,var(--c4));box-shadow:none}
   #hx .vit .ca i::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='14'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .2' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='300' height='14' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/auto 100%;opacity:.55}
   #hx .vit .ca i::after{content:'';position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(rgba(255,255,255,.45),transparent)}
   #hx .vit .ca i s{position:absolute;right:0;top:0;bottom:0;width:calc(var(--u)*1.2);background:linear-gradient(90deg,transparent,var(--c2));opacity:.55;border-right:max(1px,calc(var(--u)*.14)) solid #fff0d0}
-  #hx .hp{--c1:#b5302a;--c2:#e8705c;--c3:#7d1716;--c4:#3a0808}#hx .st{--c1:#8a9b52;--c2:#c3d08a;--c3:#56662f;--c4:#232b12}#hx .arm{--c1:#9a9284;--c2:#d8d0bf;--c3:#5d574d;--c4:#26231f}#hx .to{--c1:#d08a3a;--c2:#f6c878;--c3:#8a4d18;--c4:#3a1c07}#hx .arm.meio{--c1:#b98a45;--c2:#e6c07c;--c3:#75521f;--c4:#30200b}#hx .arm.fim{--c1:#a8322a;--c2:#dd7060;--c3:#6d1a17;--c4:#300a09}
+  #hx .hp{--c1:#b5302a;--c2:#e8705c;--c3:#7d1716;--c4:#3a0808}#hx .st{--c1:#8a9b52;--c2:#c3d08a;--c3:#56662f;--c4:#232b12}#hx .to{--c1:#d08a3a;--c2:#f6c878;--c3:#8a4d18;--c4:#3a1c07}
   #hx .lz{--q:calc(var(--u)*4.4);flex:none;position:relative;width:var(--q);height:var(--q);filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.07) rgba(var(--g),.35))}#hx .lz b{position:absolute;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
   #hx .lz>b{inset:0;background:linear-gradient(135deg,#f0d9a0,#8c6d3a 35%,#4d3a1f 60%,#c9a562)}#hx .lz>b>b{inset:max(1.5px,calc(var(--q)*.036));background:#0b0a09}#hx .lz>b>b>b{inset:1px;background-size:100% 100%;filter:brightness(1.55) contrast(1.05) saturate(1.12);-webkit-mask:radial-gradient(closest-side,#fff 74%,transparent 90%);mask:radial-gradient(closest-side,#fff 74%,transparent 90%)}
   #hx .lz.cor{--q:calc(var(--u)*8);position:absolute;left:0;top:0;z-index:1}
@@ -88500,18 +88499,18 @@ sistemas:{
   /* ---- pedidos de 28/12: três barras iguais e enxutas, no mesmo quadro fino do cinto; só passam de 100% com nível ou item. Embaixo à esquerda, as duas mãos, cada uma com a principal e a segunda; à direita, tocha, cura, cinto de 1 a 4, montaria e Lume. O minimapa mora em 89zzv ---- */
   #hx{--qf:rgba(8,7,6,.66);--ql:rgba(226,212,178,.5);--qs:inset 0 0 0 1px var(--ql),0 0 0 1px rgba(0,0,0,.5);--kt:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif}
   #hx .vit{left:3vw;top:3.6vh;height:auto;--h:calc(var(--u)*2.7);--v:calc(var(--u)*.55)}
-  #hx .vit .b.hp,#hx .vit .b.st,#hx .vit .b.arm,#hx .vit .b.to{left:calc(var(--h) + var(--u)*.5);height:calc(var(--u)*1.3);transition:width .7s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-  #hx .vit .b.hp{top:calc(var(--h)*.5 - var(--u)*.65)}#hx .vit .b.st{top:calc(var(--h)*1.5 + var(--v) - var(--u)*.65)}#hx .vit .b.arm{top:calc(var(--h)*2.5 + var(--v)*2 - var(--u)*.65)}
+  #hx .vit .b.hp,#hx .vit .b.st,#hx .vit .b.to{left:calc(var(--h) + var(--u)*.5);height:calc(var(--u)*1.3);transition:width .7s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+  #hx .vit .b.hp{top:calc(var(--h)*.5 - var(--u)*.65)}#hx .vit .b.st{top:calc(var(--h)*1.5 + var(--v) - var(--u)*.65)}
   #hx .vit .b.to{top:calc(var(--h)*3 + var(--v)*3 + var(--u)*.35);height:calc(var(--u)*.8)}
   #hx .vit .b{--k:calc(var(--u)*.65);--p:polygon(0 0,calc(100% - var(--k)) 0,100% 50%,calc(100% - var(--k)) 100%,0 100%)}#hx .vit .b.to{--k:calc(var(--u)*.4)}
   #hx .vit .b::before{background:#8f866f;clip-path:var(--p)}
-  #hx .vit .ca,#hx .vit .b.arm .ca,#hx .vit .b.to .ca{inset:1px;background:#0d0b0a;clip-path:var(--p)}
+  #hx .vit .ca,#hx .vit .b.to .ca{inset:1px;background:#0d0b0a;clip-path:var(--p)}
   #hx .vit .ca i::before{opacity:.12}#hx .vit .ca i::after{height:36%;background:linear-gradient(rgba(255,255,255,.16),transparent)}#hx .vit .ca i s{border-right:1px solid rgba(255,240,215,.6);opacity:.35}
   #hx .vit .oc{position:absolute;left:0;width:var(--h);height:var(--h);background:var(--qf);box-shadow:var(--qs)}
   #hx .vit .oc svg{position:absolute;inset:17%;width:66%;height:66%;overflow:visible;filter:drop-shadow(0 1px 1px #000)}
-  #hx .vit .oc.o1{top:0}#hx .vit .oc.o2{top:calc(var(--h) + var(--v))}#hx .vit .oc.o3{top:calc(var(--h)*2 + var(--v)*2)}
+  #hx .vit .oc.o1{top:0}#hx .vit .oc.o2{top:calc(var(--h) + var(--v))}
   #hx .vit .tz{position:absolute;left:calc(var(--u)*.6);top:calc(var(--h)*3 + var(--v)*3 - var(--u)*.05);width:calc(var(--u)*1.6);height:calc(var(--u)*1.6)}#hx .vit .b.to.off+.tz{display:none}
-  #hx .hp{--c1:#a3261f;--c2:#c2453a;--c3:#811713;--c4:#560c0b}#hx .st{--c1:#4d8445;--c2:#74a566;--c3:#386632;--c4:#20411e}#hx .arm,#hx .arm.meio{--c1:#83878a;--c2:#abafb1;--c3:#63676a;--c4:#404447}
+  #hx .hp{--c1:#a3261f;--c2:#c2453a;--c3:#811713;--c4:#560c0b}#hx .st{--c1:#4d8445;--c2:#74a566;--c3:#386632;--c4:#20411e}
   /* as mãos: a principal grande, a segunda pequena ao lado, no pé */
   #hx .cruz{--c:calc(var(--u)*7);--c2:calc(var(--u)*3.4);left:3vw;bottom:calc(var(--u)*5.4);width:auto;height:auto;transform:none;display:flex;gap:calc(var(--u)*1.5)}
   #hx .mao{position:relative;width:calc(var(--c) + var(--c2) + var(--u)*.45);height:var(--c)}
@@ -88546,10 +88545,10 @@ sistemas:{
   #hx .vit .oc svg{fill:#d6c9a8!important;filter:drop-shadow(0 1px 1px #000)}#hx .vit .ca i::after{display:none}
   #hx .vit .ca i::before{opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='24'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .11' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='420' height='24' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/auto 100%}
   #hx .vit .ca i{background:linear-gradient(var(--c1),var(--c2) 18%,var(--c1) 45%,var(--c3) 80%,var(--c4))}#hx .vit .ca i s{width:calc(var(--u)*.9);border-right:1px solid rgba(255,232,200,.75);opacity:.5}
-  #hx .hp{--c1:#8e1b17;--c2:#b03a2f;--c3:#6b100f;--c4:#3d0707}#hx .st{--c1:#5c7040;--c2:#83975c;--c3:#43552d;--c4:#253217}#hx .arm,#hx .arm.meio{--c1:#75736d;--c2:#9c9a92;--c3:#565450;--c4:#33322f}
+  #hx .hp{--c1:#8e1b17;--c2:#b03a2f;--c3:#6b100f;--c4:#3d0707}#hx .st{--c1:#5c7040;--c2:#83975c;--c3:#43552d;--c4:#253217}
   #hx .vit.dA{--h:calc(var(--u)*2.15);--v:calc(var(--u)*.5)}#hx .vit.dA .oc{background:none;box-shadow:none;border-right:1px solid rgba(226,212,178,.28);box-sizing:border-box;z-index:1}
-  #hx .vit.dA .b:is(.hp,.st,.arm){left:0;height:var(--h)}#hx .vit.dA .b.hp{top:0}#hx .vit.dA .b.st{top:calc(var(--h) + var(--v))}#hx .vit.dA .b.arm{top:calc((var(--h) + var(--v))*2)}
-  #hx .vit.dA .b::before{background:var(--qf);box-shadow:var(--qs);clip-path:none}#hx .vit.dA .b:is(.hp,.st,.arm) .ca{inset:calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--h) + var(--u)*.4);clip-path:none;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+  #hx .vit.dA .b:is(.hp,.st){left:0;height:var(--h)}#hx .vit.dA .b.hp{top:0}#hx .vit.dA .b.st{top:calc(var(--h) + var(--v))}
+  #hx .vit.dA .b::before{background:var(--qf);box-shadow:var(--qs);clip-path:none}#hx .vit.dA .b:is(.hp,.st) .ca{inset:calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--h) + var(--u)*.4);clip-path:none;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
   #hx .vit.dA .b.to{left:var(--h);height:calc(var(--u)*.9)}#hx .vit.dA .b.to .ca{clip-path:none;inset:2px}
   `;document.head.appendChild(css);
 
@@ -88571,19 +88570,18 @@ sistemas:{
   const los=(k,cor,c)=>'<div class="lz '+(c||'')+'" style="--g:'+cor+'"><b><b><b style="background-image:url(mac/app/dados/hud/'+k+'.jpg)"></b></b></b></div>';
   const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190'],envenenado:['envenenado','120,190,70'],imundo:['imundo','150,115,70'],calor:['calor','235,150,60'],quebrado:['quebrado','205,195,170'],exausto:['exausto','170,140,90']};
   const OCT={o1:'<path d="M12 21.6C5.2 16.2 1.8 12.6 1.8 8.300A5.5 5.5 0 0 1 12 5.4a5.5 5.5 0 0 1 10.2 2.9c0 4.300-3.4 7.900-10.2 13.300z"/><path d="M12 8.2c-2 2.600-2.9 4-2.9 5.5a2.9 2.9 0 0 0 5.8 0c0-1.500-.9-2.900-2.900-5.500z" fill="#15110e" opacity=".8"/>',
-    o2:'<path d="M15.200.8L5 13.200h5.600L8.4 23.4 19.2 9.800h-6z"/>',
-    o3:'<path d="M7.4 2.600L1.6 4.800.9 10.400l3.7 1.100.5 5.300.9 4.6c4 1.9 8 1.9 12 0l.9-4.600.5-5.3 3.700-1.100-.7-5.600-5.800-2.200C15.4 5 13.9 6.3 12 6.300S8.6 5 7.4 2.600z"/><path d="M12 7v15M5.2 16.6c4.3 1.7 9.3 1.7 13.6 0M7 12.4c1.8 1.3 3.7 1.1 5-.4 1.3 1.5 3.2 1.7 5 .4" fill="none" stroke="#15110e" stroke-width="1.1" opacity=".85"/>'};
+    o2:'<path d="M15.200.8L5 13.200h5.600L8.4 23.4 19.2 9.800h-6z"/>'};
   const oct=k=>'<div class="oc '+k+'"><svg viewBox="0 0 24 24">'+OCT[k]+'</svg></div>';
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec dA">'+['o1','o2','o3'].map(oct).join('')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'</div>'+
+  hx.innerHTML='<div class="vit rec dA">'+['o1','o2'].map(oct).join('')+[['hp','Vida'],['st','Fôlego']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'</div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="mao" aria-label="Mão esquerda"><div class="sl e"></div><div class="sl s2 e2"></div><kbd></kbd></div><div class="mao" aria-label="Mão direita"><div class="sl d"></div><div class="sl s2 d2"></div><kbd></kbd></div><div class="mao" aria-label="Munição"><div class="sl mu"></div></div></div><div class="c2"><div class="cx" aria-label="Luz"><div class="sl c"></div><svg class="arde" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M50 1H99V99H1V1H50"/></svg><kbd></kbd></div><div class="cx" aria-label="Cura"><div class="sl b"></div><kbd></kbd></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div><div class="mt" aria-label="Montaria"></div>'+
     '<div class="alm" aria-label="Lume"><img src="mac/app/dados/hud/saco.png" alt="" draggable="false"><b class="n"><span>0</span></b><small>Lume</small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),am:$('.arm'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
   const SL={mu:$('.sl.mu'),ar:$('.arde'),arp:$('.arde path'),c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b'),e2:$('.e2'),d2:$('.d2')},KB=[...hx.querySelectorAll('.cruz kbd,.c2 kbd')],KI=['escudo','arma','tocha','curar'];
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
-  const hp=barra(B.hp),st=barra(B.st),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
+  const hp=barra(B.hp),st=barra(B.st);
   const larg=(o,w)=>{w=Math.round(w);if(o.w!==w){o.el.style.width=w+'px';o.w=w;}};
   const enche=(o,f,dt)=>{f=Math.max(0,Math.min(1,f));if(f<o.f-.002)o.t=.6;o.f=f;o.v.style.transform='translateX('+(f*100-100).toFixed(2)+'%)';
     if(!o.r)return;if(o.rv<f)o.rv=f;else if((o.t-=dt)<=0)o.rv=Math.max(f,o.rv-dt*.45);o.r.style.transform='translateX('+(o.rv*100-100).toFixed(2)+'%)';};
@@ -88598,8 +88596,7 @@ sistemas:{
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
-    const U=innerHeight/900*(settings.uiScale||1);/* 100% é o corpo com que a pessoa nasceu: as três começam iguais, e só nível e item esticam cada uma */const c0=CLASSES[p.classe]&&CLASSES[p.classe].at,A0=c0&&V8.prog?V8.prog.doze(c0):null,B0=265,cem=(v,b)=>U*B0*Math.max(.7,Math.min(1.9,v/(b||v)));larg(hp,cem(p.maxHp,A0?V8.prog.vida(A0):110));larg(st,cem(p.maxSt,A0?V8.prog.folego(A0):100));
-    const af=typeof armorDur!=='undefined'&&ARMORS[p.armor]?(armorDur[p.armor]??armorMaxDur(p.armor))/armorMaxDur(p.armor):1;larg(arm,cem(typeof armorMaxDur!=='undefined'&&ARMORS[p.armor]?armorMaxDur(p.armor):150,150));enche(arm,af,dt);gasto(B.am,af);
+    const U=innerHeight/900*(settings.uiScale||1);/* 100% é o corpo com que a pessoa nasceu: as duas começam iguais, e só nível e item esticam cada uma */const c0=CLASSES[p.classe]&&CLASSES[p.classe].at,A0=c0&&V8.prog?V8.prog.doze(c0):null,B0=265,cem=(v,b)=>U*B0*Math.max(.7,Math.min(1.9,v/(b||v)));larg(hp,cem(p.maxHp,A0?V8.prog.vida(A0):110));larg(st,cem(p.maxSt,A0?V8.prog.folego(A0):100));
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
     const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';
@@ -88629,7 +88626,8 @@ sistemas:{
     if(p.souls!==almas){if(almas>=0&&p.souls>almas){B.al.classList.remove('ganha');void B.al.offsetWidth;B.al.classList.add('ganha');}almas=p.souls;B.alb.textContent=(p.souls|0).toLocaleString('pt-BR');}
     }
   let t0=performance.now();const loop=()=>{const n=performance.now();try{tick(Math.min(.1,(n-t0)/1000));}catch(e){if(!V8.hxErr){V8.hxErr=e;console.error('hud',e);}}t0=n;requestAnimationFrame(loop);};requestAnimationFrame(loop);
-  V8.hud={tick,los:(k,c)=>EST[k]?los(...EST[k],c):''};
+  /* a armadura gasta usa o retrato dela mesma, o do inventário */
+  V8.hud={tick,los:(k,c)=>{if(k==='armadura'){const u=V8.icone&&V8.icone('a:'+player.armor);return los('vida','170,110,70',c).replace(/background-image:url\([^)]*\)/,u?'background-image:url('+u+');background-size:92% 92%;background-position:50%;background-repeat:no-repeat;filter:brightness(1.35)':'');}return EST[k]?los(...EST[k],c):'';}};
 }
 </script>
 <script type="text/plain" data-p="89ja-personagens">/* ---------- AS VIDAS: MAIS DE UM PERSONAGEM (menu principal, 25/12/2026) ----------
@@ -101658,12 +101656,14 @@ estados:{
   /* ================= AS CINCO COISAS QUE O CORPO SENTE =================
      Cada uma com três fases. LIM: onde cada fase começa, contado de 0 (nada) a 100 (o pior). A fase 2 e a 3 são os limites em que o efeito já valia.
      tela: o mesmo em número contínuo, de 0 a 3, para a imagem crescer sem degrau. */
-  const LIM={frio:[45,62,82],falta:[68,80,94]/* fome e sede: abaixo de 32, 20 e 6 */,agua:[15,40],lama:25,doenca:[240,540]/* segundos de jogo sem tratar */},FASE=['','Inicial','Moderada','Crítica'];
+  const LIM={frio:[45,62,82],falta:[68,80,94]/* fome e sede: abaixo de 32, 20 e 6 */,agua:[15,40],lama:25,doenca:[240,540]/* segundos de jogo sem tratar */,ferro:[50,75,99.9]/* quanto a armadura do corpo já perdeu; a proteção cai nos mesmos 75 e 100 de armorEff() */},FASE=['','Inicial','Moderada','Crítica'];
   const fase=(v,l)=>v>l[2]?3:v>l[1]?2:v>l[0]?1:0,grau=(v,l)=>{const f=fase(v,l);return f?f-.65+(f<3?(v-l[f-1])/(l[f]-l[f-1]):.65*(v-l[2])/(100-l[2])):0;};
-  const corpo=()=>{const p=player,falta1=100-p.hunger,falta2=100-p.thirst,w=p.wet||0,sj=O.suj||0,lim=O.limite(),mo=w>LIM.agua[1],im=O.imundo(),D=p.diseases||[],t=D.reduce((a,d)=>Math.max(a,d.t||0),0),dois=D.length>1?1:0,ld=LIM.doenca;
+  /* a armadura que se gasta: era uma barra na HUD, virou estado em 31/12. Trapo não protege nada, então não conta */
+  const ferro=()=>{const id=player.armor,a=ARMORS[id];if(!a||!(a.prot>0))return{id,v:0,metal:false};const m=armorMaxDur(id);return{id,v:clamp(100-(armorDur[id]??m)/m*100,0,100),metal:a.metal>=.5,leve:a.weight==='leve',nome:a.name};};
+  const corpo=()=>{const p=player,ar=ferro(),falta1=100-p.hunger,falta2=100-p.thirst,w=p.wet||0,sj=O.suj||0,lim=O.limite(),mo=w>LIM.agua[1],im=O.imundo(),D=p.diseases||[],t=D.reduce((a,d)=>Math.max(a,d.t||0),0),dois=D.length>1?1:0,ld=LIM.doenca;
     const fd=D.length?Math.min(3,(t>ld[1]?3:t>ld[0]?2:1)+dois):0,junto=mo&&im?.65:0;
-    return{frio:fase(p.cold,LIM.frio),agua:mo&&im?3:mo||im?2:w>LIM.agua[0]||sj>=LIM.lama?1:0,fome:fase(falta1,LIM.falta),sede:fase(falta2,LIM.falta),doenca:fd,molhado:mo,imundo:im,
-      tela:{frio:grau(p.cold,LIM.frio),fome:grau(falta1,LIM.falta),sede:grau(falta2,LIM.falta),
+    return{frio:fase(p.cold,LIM.frio),agua:mo&&im?3:mo||im?2:w>LIM.agua[0]||sj>=LIM.lama?1:0,fome:fase(falta1,LIM.falta),sede:fase(falta2,LIM.falta),doenca:fd,ferro:fase(ar.v,LIM.ferro),armadura:ar,molhado:mo,imundo:im,
+      tela:{frio:grau(p.cold,LIM.frio),fome:grau(falta1,LIM.falta),sede:grau(falta2,LIM.falta),ferro:grau(ar.v,LIM.ferro),
         agua:w>LIM.agua[0]?Math.min(3,(mo?1.35+(w-LIM.agua[1])/(100-LIM.agua[1]):.35+(w-LIM.agua[0])/(LIM.agua[1]-LIM.agua[0]))+junto):0,
         lama:sj>=LIM.lama?Math.min(3,(im?1.35+(sj-lim)/Math.max(1,100-lim):.35+(sj-LIM.lama)/(lim-LIM.lama))+junto):0,
         doenca:D.length?Math.min(3,(t>ld[1]?2.35+Math.min(.65,(t-ld[1])/400):t>ld[0]?1.35+(t-ld[0])/(ld[1]-ld[0]):.35+t/ld[0])+dois):0}};};
@@ -101685,6 +101685,8 @@ estados:{
     if(B.fome)p_('faminto','Fome',B.fome>2,['',SO,'O passo cai 12% e os golpes perdem 20% da força.','O passo cai 12% e os golpes perdem 30%. No zero, o fôlego se gasta sozinho.'][B.fome],'Comida',B.fome,['','ainda não pesa','passo −12%, golpes −20%','passo −12%, golpes −30%'][B.fome]);
     if(B.sede)p_('sede','Sede',B.sede>2,['',SO,'O fôlego volta 40% mais devagar. Passo e golpes caem 10%.','O fôlego volta pela metade. Passo e golpes caem 10%. No zero, a vida se perde.'][B.sede],'Água',B.sede,['','ainda não pesa','fôlego −40%, passo e golpes −10%','fôlego −50%, passo e golpes −10%'][B.sede]);
     for(const d of p.diseases||[]){const q=DO[d.id];if(q)p_('doente',q[0],B.doenca>2,q[1]+' Passo e golpes caem 10%.',q[2],B.doenca,q[3]+', passo −10%');}
+    if(B.ferro){const a=B.armadura,q=a.metal?['','A ferrugem começou. Ainda segura o golpe inteiro.','Chapa frouxa e comida. Segura 40% menos do golpe.','Quebrou. Segura menos de um terço do golpe.']:['','O couro ressecou. Ainda segura o golpe inteiro.','Costura aberta. Segura 40% menos do golpe.','Rasgou. Segura menos de um terço do golpe.'];
+      p_('armadura',a.metal?'Armadura enferrujada':'Armadura gasta',B.ferro>2,q[B.ferro],a.metal?'Ferreiro ou martelo de reparo':a.leve?'Agulha e linha, remendo ou ferreiro':'Ferreiro',B.ferro,['','ainda segura inteira','proteção −40%','proteção −70%'][B.ferro]);}
     if(p.fatigue>85)p_('exausto','Exausto',0,'O fôlego se gasta sozinho e volta pela metade.','Descanso numa fogueira');
     if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Quase ninguém ouve.','');
     return L;};
@@ -101717,7 +101719,7 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
   /* ================= NA FICHA ================= os atributos ficam um pouco mais juntos e o corpo fala embaixo deles */
   const ficha=()=>{const f=document.querySelector('#specialBox .fc');if(!f||f.classList.contains('az'))return;const co=f.querySelector('.co');if(!co||co.querySelector('.eb'))return;f.classList.add('es');const av=f.querySelector('.av');if(av)av.remove();
     /* com cinco estados ou mais, os atributos se juntam para o corpo caber inteiro; de nove em diante, uma linha curta para cada um */
-    const L=agora().sort((a,b)=>b.grave-a.grave||b.fase-a.fase),n=L.length,ap=n>4,y0=ap?372:512,vao=ap?370:232,h=Math.min(ap?66:62,Math.floor(vao/Math.max(1,n))),curto=h<46,mt=ap?curto?' mt5':' mt4':'';
+    const L=agora().sort((a,b)=>b.grave-a.grave||b.fase-a.fase),n=L.length,ap=n>4,y0=ap?372:512,vao=ap?370:232,h=Math.min(ap?66:62,Math.floor(vao/Math.max(1,n))),curto=n>7,mt=ap?curto?' mt5':' mt4':'';
     f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
     let t='<div class="cb" style="top:'+y0+'px"><span>Estados</span><i>'+(n?'o que o corpo sente agora':'')+'</i></div>';
     if(player.rested>0&&n<4)L.push({k:'',nome:'Descansado',fx:'Você anda 5% mais depressa.',cura:'',fase:0});
@@ -114722,23 +114724,23 @@ sonsPurgatorio:{
 }
 </script>
 <script type="text/plain" data-p="89zzzz-corpo-na-tela">/* ---------- V8.89zzzz — O CORPO NA TELA ----------
-   Pedido de Felipe em 31/12/2026, com prancha: frio, água e sujeira, fome, sede e doença aparecem no próprio olhar e no som,
+   Pedido de Felipe em 31/12/2026, com prancha: frio, água e sujeira, fome, sede e doença (e, no mesmo dia, a armadura que se gasta) aparecem no próprio olhar e no som,
    cada um em três fases (inicial, moderada, crítica). A HUD não mostra ícone de estado: severidade e efeito ficam na ficha (C).
    Quem diz a fase é V8.estados.corpo() (89zzz-estados.js); aqui só se desenha e se toca. Documento: docs/EFEITOS-DO-CORPO.md.
 
-   Custo: nada enquanto o corpo está inteiro. Com algum estado, uma cópia do quadro e um desenho de tela cheia, um só para os cinco.
+   Custo: nada enquanto o corpo está inteiro. Com algum estado, uma cópia do quadro e um desenho de tela cheia, um só para todos.
    As contas de cada estado ficam atrás de um "if" do seu valor: estado que não existe não é calculado.
    "Reduzir movimento" para a onda de calor, a pulsação e a visão dupla; a cor e a beira continuam. */
 corpoNaTela:{
   const E=V8.estados;if(!E||!E.corpo){console.warn('corpo na tela sem estados');break corpoNaTela;}
-  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0},quadros:0,erro:null,pronto:false};
+  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0,ferro:0},couro:0,quadros:0,erro:null,pronto:false};
 
   /* ================= O DESENHO ================= */
   const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const FRAG=/*GLSL*/`
   varying vec2 u;
-  uniform sampler2D tQ,tG,tA,tC;            /* o quadro; gelo; gotas; lama, veia e rachadura */
-  uniform float uF,uA,uL,uH,uS,uD,uT,uAsp,uMov,uAlt;
+  uniform sampler2D tQ,tG,tA,tC,tR;            /* o quadro; gelo; gotas; lama, veia e rachadura; ferrugem */
+  uniform float uF,uA,uL,uH,uS,uD,uR,uC,uT,uAsp,uMov,uAlt;
   float K(float s,float a,float b,float c){return s<1.?s*a:s<2.?mix(a,b,s-1.):mix(b,c,min(s,3.)-2.);}   /* valor em cada fase, sem degrau entre elas */
   float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
   float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -114802,6 +114804,18 @@ corpoNaTela:{
       vec3 co=mix(vec3(.122,.108,.078),vec3(.315,.280,.205),clamp(cs.r*x,0.,1.));c=mix(c,co*(.55+.75*clamp(dot(c,vec3(.33))*1.6,0.,1.)),m);
       float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.16,.16,.12);c=mix(c,vec3(.34,.31,.25),po*.8);
       c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
+    /* ---- armadura gasta: ferrugem que come da beira para dentro; em couro e pano (uC), a mesma folha vira couro ressecado ---- */
+    if(uR>.01){vec3 f=texture2D(tR,u).rgb;float q=K(uR,.18,.32,.47),lu=.50+1.25*clamp(dot(c,vec3(.30)),0.,.62);
+      float ha=smoothstep(q+.26,q,f.r),m=smoothstep(q+.012,q-.035,f.r),fu=smoothstep(q-.02,q-.24,f.r);        /* halo, mancha, miolo comido */
+      vec3 t1=mix(vec3(.470,.255,.125),vec3(.36,.275,.185),uC),t2=mix(vec3(.205,.108,.066),vec3(.175,.118,.075),uC),t3=mix(vec3(.052,.030,.022),vec3(.045,.032,.024),uC);
+      c=mix(c,c*mix(vec3(1.02,.74,.50),vec3(.95,.82,.64),uC),ha*K(uR,.45,.65,.80));
+      float es=min(f.b*2.,1.)*step(f.b,.52)*smoothstep(q+.34,q,f.r);c=mix(c,t1*lu*.62,es*K(uR,.40,.70,.85)*(1.-uC*.6));
+      vec3 co=mix(t2,t1,smoothstep(.38,.86,f.g+.10*(1.-fu)));co=mix(co,t3,max(.8*smoothstep(.34,.08,f.g),fu*.45*smoothstep(.80,.30,f.g)));
+      float re=clamp((f.g-texture2D(tR,u+vec2(1.6/1280.,-1.8/720.)).g)*1.35,-.30,.42);co*=1.+re;                 /* a lasca pega luz de cima */
+      float bo=smoothstep(q-.030,q-.004,f.r)*m;co=mix(co,t3,bo*.55);c=mix(c,co*lu*1.18,m*K(uR,.80,.90,.96));
+      if(uR>1.){float al=K(uR,0.,.42,.80),tr=smoothstep(.52,.74,f.b)*smoothstep(al+.10,al-.06,1.-b*.77),lz=smoothstep(.52,.74,texture2D(tR,u+vec2(-1.6/1280.,1.8/720.)).b);   /* a trinca: funda, com o fio de cima aceso */
+        c=mix(c,vec3(.018,.013,.011),tr*.92);c+=max(0.,lz-smoothstep(.52,.74,f.b))*smoothstep(al+.10,al-.06,1.-b*.77)*mix(vec3(.36,.30,.24),vec3(.20,.16,.11),uC);}
+      c*=1.-smoothstep(.55,1.25,b)*K(uR,.06,.18,.34);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
       /* película leitosa, depois a pena de gelo, que brilha na nervura e deixa ver por trás */float lu=.50+.62*smoothstep(0.,.55,l);
@@ -114810,15 +114824,15 @@ corpoNaTela:{
     gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
   /*FIM-GLSL*/
   const vaz=(r,g,b)=>{const t=new T3.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t;};
-  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
+  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(255,128,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uC:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
   const mat=new T3.ShaderMaterial({uniforms:U,vertexShader:VERT,fragmentShader:FRAG,depthTest:false,depthWrite:false,toneMapped:false,fog:false}),cena=new T3.Scene(),olho=new T3.Camera(),folha=new T3.Mesh(new T3.PlaneGeometry(2,2),mat);folha.frustumCulled=false;cena.add(folha);
   let copia=null;const T0=new T3.Vector2(),Z0=new T3.Vector2();
-  /* as três folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
+  /* as quatro folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
   let pedindo=false;const pede=()=>{if(pedindo||!window.__pacote)return;pedindo=true;__pacote('corpo-tela').then(async p=>{const abre=async(n,mi)=>{const s=/^data:/.test(p[n])?p[n]:'data:image/png;base64,'+p[n],i=new Image();i.src=s;await i.decode();const t=new T3.Texture(i);t.colorSpace=T3.NoColorSpace;t.wrapS=t.wrapT=T3.ClampToEdgeWrapping;t.minFilter=T3.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;renderer.initTexture(t);return t;};
-      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
-  const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca>.02;};
+      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');U.tR.value=await abre('ferrugem');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
+  const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca+s.ferro>.02;};
   const pinta=mesmo=>{const g=renderer.getDrawingBufferSize(Z0),w=g.x,h=g.y;if(!copia||copia.image.width!==w||copia.image.height!==h){if(copia)copia.dispose();copia=new T3.FramebufferTexture(w,h);copia.minFilter=copia.magFilter=T3.LinearFilter;copia.colorSpace=T3.NoColorSpace;U.tQ.value=copia;}
-    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
+    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uR.value=s.ferro;U.uC.value=W.couro;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
     if(!mesmo)renderer.copyFramebufferToTexture(T0.set(0,0),copia);
     const ac=renderer.autoClear,sa=renderer.shadowMap.autoUpdate,sn=renderer.shadowMap.needsUpdate,ar=renderer.info.autoReset;renderer.autoClear=false;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;renderer.info.autoReset=false;
     try{V8.renderCru.call(renderer,cena,olho);}finally{renderer.autoClear=ac;renderer.shadowMap.autoUpdate=sa;renderer.shadowMap.needsUpdate=sn;renderer.info.autoReset=ar;}W.quadros++;};
@@ -114828,9 +114842,9 @@ corpoNaTela:{
 
   /* ================= QUANTO DE CADA UM ================= a fase muda por limite; a imagem vai atrás devagar, sem degrau */
   W.repinta=()=>pinta(true);/* só para as fotos de teste: outro estado sobre o mesmo quadro */
-  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?.55:.9));}
+  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* o ferro quebra de uma vez */}if(C.ferro)W.couro=C.armadura.metal?0:1;
     if(!pedindo&&(desde>6||ativo()))pede();};
-  W.ja=()=>{const C=E.corpo();for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
+  W.ja=()=>{const C=E.corpo();W.couro=C.armadura.metal?0:1;for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);segue(Math.min(dt,.2));};}
   /* ================= O QUE SE OUVE =================
      Só gravação que o jogo já tinha, ou corte dela (ferramentas/som/corpo.py). A boca é uma só: tosse, frio e fôlego passam por V8.corpoSom.diz,
@@ -114849,12 +114863,18 @@ corpoNaTela:{
     sede(f){return f===1?diz('respSeca',.15,1,.95):f===2?diz('respSeca',.30,2):R()<.25?diz('vozTosse',.24,2,1.06):diz('respSeca',.44,2,1.08);},
     doenca(f){if(f===1)return diz('vozTosse',.34,2);const n=f===2?2:3,ok=diz('vozTosse',f===2?.52:.66,3,f===2?1:.94);if(ok)for(let i=1;i<n;i++)setTimeout(()=>{if(started&&!player.dead&&!V8.pausa)toca('vozTosse',.42,{rate:(.92+R()*.1)*.91});/* a tosse em cadeia não espera a trava de 1,6 s da voz */},620*i+R()*160);if(ok&&R()<.5)setTimeout(()=>{if(started&&!player.dead&&!V8.pausa)diz('vozFrio',.26,2);},620*n+900);return ok;},
     agua(f){if(B.molhado||player.wet>15)toca('gotaMina1',[0,.16,.26,.36][f],{de:R()*12,dur:.7});if(f>1&&R()<.3)diz('respGasta',.16,1,.88);return true;}};
+  /* o item que quebra: [gravação, volume, altura, atraso em ms]. Metal: chapa que estala, depois a que solta, depois a que parte e cai. Couro e pano: costura que abre e rasga */
+  const QUEBRA={metal:[0,[['chapa1',.42,.84,0],['malha2',.30,.9,70]],[['chapa4',.62,.70,0],['corrente2',.30,.92,110],['chapa2',.26,1.05,330]],[['armaMetalGrave1',.85,.78,0],['chapa3',.80,.60,25],['correnteSolta',.42,.9,240],['chapa1',.46,1.12,520],['chapa2',.30,1.22,760]]],
+    couro:[0,[['couro2',.46,.8,0],['tabuaRange1',.16,1.3,60]],[['rasga1',.72,1.05,0],['couro4',.34,.8,220]],[['rasga1',.95,.80,0],['galhoParte2',.42,.8,40],['couro1',.44,.7,300],['corrente1',.16,1.25,420]]]};
+  const quebra=W.quebra=(f,metal)=>{for(const[n,v,r,at]of QUEBRA[metal?'metal':'couro'][f]||[]){const vai=()=>{if(started&&!V8.pausa)toca(n,v,{rate:r*(.97+R()*.06),prio:2});};at?setTimeout(vai,at):vai();}};W.QUEBRA=QUEBRA;let ferroId=null,ferroV=0,ferroF=0;
   const ouve=dt=>{if(!X.liga||!audioCtx||!realAudio.ready||!started)return;const vivo=!player.dead,sub=V8.nado&&V8.nado.sub>.5;
     if((tq-=dt)<=0){tq=.3;B=E.corpo();const m=vivo&&!sub?1:0;laco('ventoFresta',m*[0,.05,.10,.17][B.frio],.9,1500);laco('zumbido',m*Math.max([0,0,0,.045][B.fome],[0,0,.012,.05][B.doenca]),B.fome>2?.5:1,9000,'corpo');laco('sussurro',m*[0,0,0,.07][B.doenca],.7,1500,'corpo');abaf=m*(B.doenca>2?1:0);}
     if(!vivo||sub||!B)return;const perigo=V8.duck>.25;folga-=dt;
     /* o coração: devagar e fraco no gelo, depressa na sede, surdo na fome. Anda pelo relógio do jogo */
     const co=B.sede>2?[.62,.34,1.18]:B.fome>2?[1.05,.30,.92]:B.frio>2?[1.75,.32,.80]:null;if(co&&!perigo&&(pulso-=dt)<=0){pulso=co[0]*(.95+R()*.1);toca('coracao',co[1],{rate:co[2],prio:-1});}
-    /* pé molhado e pé enlameado: por cima do passo do chão */const P=V8.somVivo?V8.somVivo.passos|0:0;if(P!==passos){passos=P;if(B.agua>1){if(B.molhado&&R()<.8)toca('passoPoca',.16+.08*(B.agua>2),{prio:-1,rate:.94});if(B.imundo)toca('passoLama',.15+.13*(B.agua>2),{prio:-1,rate:B.agua>2?.82:.92});}}
+    /* a armadura: estala quando muda de fase, chacoalha quando leva golpe já frouxa, range no passo depois de quebrar. Trocar ou consertar não faz barulho aqui */
+    {const a=B.armadura,v=a.v;if(a.id===ferroId&&v>ferroV+.01){if(B.ferro>ferroF)quebra(B.ferro,a.metal);else if(B.ferro>1)toca(a.metal?'chapa':'couro',.24+.08*(B.ferro>2),{rate:a.metal?.72+R()*.2:.8,prio:1});}ferroId=a.id;ferroV=v;ferroF=B.ferro;}
+    /* pé molhado e pé enlameado: por cima do passo do chão */const P=V8.somVivo?V8.somVivo.passos|0:0;if(P!==passos){passos=P;if(B.ferro>2&&P%3===0)toca(B.armadura.metal?'malha5':'couro',B.armadura.metal?.17:.13,{prio:-1,rate:.8+R()*.15});if(B.agua>1){if(B.molhado&&R()<.8)toca('passoPoca',.16+.08*(B.agua>2),{prio:-1,rate:.94});if(B.imundo)toca('passoLama',.15+.13*(B.agua>2),{prio:-1,rate:B.agua>2?.82:.92});}}
     for(const k in FAZ){const f=B[k];if(!f){t[k]=Math.min(t[k],VEZ[k][1]*.25);continue;}t[k]=Math.min(t[k],VEZ[k][f]*1.4)-dt;if(t[k]>0||folga>0||perigo)continue;if(FAZ[k](f)){t[k]=var_(VEZ[k][f]);folga=k==='agua'?.4:2.2;}else t[k]=1.2;}};
   {const o=updateAmbient;updateAmbient=function(dt){o(dt);if(dt>0)ouve(Math.min(dt,.1));};}
   /* febre alta: o mundo fica do outro lado da parede. A voz e o golpe perto continuam inteiros */
@@ -114862,10 +114882,11 @@ corpoNaTela:{
 
   /* ================= PARA TESTAR ================= "corpo fome 2", "corpo tudo 1", "corpo limpo". Mexe nos valores de verdade: a ficha, a tela, o som e o efeito vão juntos */
   const O=V8.oficio,POE={frio:f=>{player.cold=[0,54,72,96][f];},agua:f=>{player.wet=[0,30,85,100][f];O.suj=[0,O.limite()*.7,O.limite()*.9,100][f];},fome:f=>{player.hunger=[100,26,13,1.5][f];},sede:f=>{player.thirst=[100,26,13,1.5][f];},
-    doenca:f=>{player.diseases.length=0;if(f){const c=player.classe;player.classe=null;contractDisease('febre');player.classe=c;for(const d of player.diseases)d.t=[0,120,400,800][f];}}},SIN={agua:'agua','água':'agua',sujeira:'agua',lama:'agua',gelo:'frio',congelamento:'frio','doença':'doenca',febre:'doenca'};
+    doenca:f=>{player.diseases.length=0;if(f){const c=player.classe;player.classe=null;contractDisease('febre');player.classe=c;for(const d of player.diseases)d.t=[0,120,400,800][f];}},
+    armadura:f=>{const id=player.armor;armorDur[id]=armorMaxDur(id)*[1,.36,.14,0][f];}},SIN={agua:'agua','água':'agua',sujeira:'agua',lama:'agua',gelo:'frio',congelamento:'frio','doença':'doenca',febre:'doenca',ferrugem:'armadura',ferro:'armadura'};
   W.poe=(k,f)=>{for(const n of k==='tudo'?Object.keys(POE):[k])POE[n](f);};
-  if(V8.console&&V8.console.C)V8.console.C.corpo={g:'Personagem',d:'põe frio, água e sujeira, fome, sede ou doença na fase que você quiser',u:'corpo <frio | agua | fome | sede | doenca | tudo | limpo> <0-3>',op:()=>[...Object.keys(POE),'tudo','limpo'],f:a=>{const D=V8.console.diz,k=SIN[a[0]]||a[0];if(k==='limpo'){W.poe('tudo',0);return D('Corpo inteiro.');}
-    if(!k||!(POE[k]||k==='tudo')){const C=E.corpo();return D('frio '+C.frio+'/3  ·  água e sujeira '+C.agua+'/3  ·  fome '+C.fome+'/3  ·  sede '+C.sede+'/3  ·  doença '+C.doenca+'/3','m');}const f=Math.max(0,Math.min(3,a[1]===undefined?2:+a[1]|0));if(V8.console.S.god)D('O modo deus cura o corpo a cada quadro. Desligue com "god".','e');W.poe(k,f);D(k+' na fase '+f+'. A imagem chega em alguns segundos.');}};
+  if(V8.console&&V8.console.C)V8.console.C.corpo={g:'Personagem',d:'põe frio, água e sujeira, fome, sede, doença ou armadura gasta na fase que você quiser',u:'corpo <frio | agua | fome | sede | doenca | armadura | tudo | limpo> <0-3>',op:()=>[...Object.keys(POE),'tudo','limpo'],f:a=>{const D=V8.console.diz,k=SIN[a[0]]||a[0];if(k==='limpo'){W.poe('tudo',0);return D('Corpo inteiro.');}
+    if(!k||!(POE[k]||k==='tudo')){const C=E.corpo();return D('frio '+C.frio+'/3  ·  água e sujeira '+C.agua+'/3  ·  fome '+C.fome+'/3  ·  sede '+C.sede+'/3  ·  doença '+C.doenca+'/3  ·  armadura '+C.ferro+'/3','m');}const f=Math.max(0,Math.min(3,a[1]===undefined?2:+a[1]|0));if(V8.console.S.god)D('O modo deus cura o corpo a cada quadro. Desligue com "god".','e');W.poe(k,f);D(k+' na fase '+f+'. A imagem chega em alguns segundos.');}};
 }
 </script>
 <script type="text/plain" data-p="90-fim">/* ---------- V8.9 — ligação final e bancada de cena ---------- */
