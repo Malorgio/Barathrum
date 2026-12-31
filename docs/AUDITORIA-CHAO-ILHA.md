@@ -33,3 +33,21 @@ Medidor novo (fora do repositório): caixa e raio para baixo em cada peça até 
 ### Natureza fora das cidades (31/12)
 
 Varredura das peças em instância (árvore, pedra, miúdo) num raio de 150 m de 10 pontos da serra fria, da cinza e da costa, com raio para baixo até a malha de perto. O que sai acima de 0,45 m é quase todo copa de pinheiro (a geometria começa a 9 m da raiz) e pedra em encosta íngreme, onde o lado de baixo fica no ar por menos de 2 m. Fotografado de perto em (2925, −3501): pinhal no chão, nada solto. Nenhuma peça da natureza solta de verdade nos pontos medidos.
+
+## Terceira passada (31/12): Aldermere e paleta
+
+**Aldermere, chão plano.** Antes, o miolo dentro dos muros tinha 50 a 68% de chão plano exato (fogueira 51%, poço 54%, capela 62%, catedral 68%, castelo 16%), quase todo terra batida. Depois da onda baixa em 89zh3 (a mesma de Ukhumar, que some perto de casa, calçamento, muro, água e igreja): fogueira 9%, poço 8%, capela 13%, catedral 15%, castelo 3%. O que sobra é calçamento.
+
+**Aldermere, degraus.** As quebras de mais de 0,9 m no chão dentro dos muros ficam todas na beira do rio, onde o patamar desce ao leito; ali o muro do cais cobre o degrau. Nenhum degrau solto na terra batida.
+
+**Aldermere, peças.** O medidor sem desenhar a tela (a cidade monta em 4 minutos) acusou painéis de 0,8 × 1,3 m a 33 cm do chão perto do cemitério. Na foto de perto, ficam dentro de casa, sobre o assoalho, que é mais alto que a terra: falso positivo. O fogo a 6 m (-104, -82) é braseiro alto. Os "low poly" são lotes fundidos (telhado, breu, praça) que têm poucos triângulos por serem planos: falso positivo.
+
+**Paleta.** Medido em OKLab no chão das 14 passagens de bioma e em 3 vistas de rua de Aldermere, contra a bíblia de `docs/COR.md`:
+
+| Região | Croma médio | Croma alto (p98) | Pixels acima de 0,12 |
+|---|---|---|---|
+| Gelo (10 pontos) | 0,004 a 0,018 | 0,009 a 0,053 | 0% |
+| Cinza (3 pontos) | 0,013 a 0,028 | 0,024 a 0,038 | 0% |
+| Aldermere (3 vistas) | 0,027 a 0,049 | 0,044 a 0,074 | 0% |
+
+Nenhuma cor forte fora da bíblia. O único desvio é para menos: a neve fica entre 0,004 e 0,018, abaixo dos 0,015 a 0,04 que a bíblia pede para os frios, a mesma "neve sem cor" que `COR.md` já apontava na montanha. Não mexido, porque a bíblia ainda aguarda aprovação.
