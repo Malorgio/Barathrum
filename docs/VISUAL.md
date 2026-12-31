@@ -29,7 +29,7 @@ Pontos de câmera: campo da mata (-1343, -1002), gelo (-603, -1695), cais norte 
 |---|---|---|
 | Campo da mata | 675 peças do chão miúdo (pedra solta, graveto, urze), entre 47 e 62 m | 1 |
 | Serra da Cinza | 303 peças do miúdo, a partir de 46 m; 110 pedras e árvores da serra a 77 a 262 m | miúdo 0; serra igual |
-| Gelo | 34 árvores trocando de retrato para modelo de uma vez a 117 m; 12 plantas da serra a 196 a 260 m | a troca das árvores agora é em trama (abaixo); plantas iguais |
+| Gelo | 29 árvores trocando de retrato para modelo de uma vez a 117 m; 12 plantas da serra a 196 a 260 m | a troca das árvores agora é em trama (abaixo); plantas iguais |
 | Cais de Aldermere | 50 pedras e 20 troncos da mata a 200 a 290 m | igual (próxima etapa) |
 
 **Mudado: o miúdo cresce em vez de pipocar** (`src/v8/89yb-miudo.js`). A janela do chão miúdo é feita de quadras de 10 m em volta do pé, e uma quadra nova pode entrar a 40 m de distância. Agora cada peça tem a escala multiplicada, no vértice, por um fator que vai de 1 a 30 m até 0 a 40 m (distância em quadrado, como a janela). A quadra nova entra com tudo em escala zero e cresce conforme o jogador se aproxima.
