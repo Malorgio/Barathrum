@@ -5515,11 +5515,11 @@ function updateSky(dt){
     hemi.groundColor.copy(dayCycle.hemiGround);
     hemi.intensity=dayCycle.hemiI*(1-cover*0.18)+cover*dayCycle.daylight*0.14;
     const useSun=dayCycle.sunElev>-0.04;
-    const dirVec=useSun?dayCycle.sunDir:dayCycle.moonDir;
+    const dirVec=dayCycle.luzDe?dayCycle.luzDe():useSun?dayCycle.sunDir:dayCycle.moonDir; // ciclo de 90 min (05b): sol com sombra presa a 8°, lua de 15 a 55°
     celestialLight.color.copy(dayCycle.dir);
     celestialLight.intensity=dayCycle.dirI*(1-cover*0.68);
     celestialLight.position.set(player.pos.x+dirVec.x*95,
-      Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
+      dayCycle.luzDe?dirVec.y*95:Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
     celestialLight.target.position.copy(player.pos);
     celestialLight.target.updateMatrixWorld();
     renderer.toneMappingExposure=dayCycle.exp-cover*0.05;
