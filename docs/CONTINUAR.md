@@ -2,6 +2,17 @@
 
 Atualizado em 28/12/2026, noite. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
+## Branch Muse (29 e 30/12): o que tem e o que conferir
+
+A Muse é a `main` de 29/12 mais o trabalho de 29 e 30/12 (`src/v8/89zzz05` a `89zzz30`, `mac/main-novo.js` e `mac/preload-novo.js` do app de teste Barathrum-novo). O `index.html` da branch não foi refeito: rodar `python3 build.py` antes de abrir.
+
+- **Regra da ordem (31/12):** os módulos entram em ordem alfabética. `89zzz5` entrava depois de `89zzz30` e desfazia o que os mais novos trocaram: a mochila mostrava o flavour antigo (névoa, sino), e a espera entre golpes era calculada antes da velocidade por arma (punhal 0,42 s em vez de 0,36; machado 0,92 em vez de 1,12). Agora os números têm dois dígitos (`89zzz02` a `89zzz09`), e o `build.py` recusa módulo `89zzzN` de um dígito. Módulo novo: `89zzz31-...`.
+- **Vender ao Profeta:** a aba "Vender do seu" dava erro de raridade com a chave `w:funda#` (`89zzx-lumia.js`, `89zzm-oficio.js`). Corrigido.
+- **Conferido sem tela, em Electron (31/12):** carga sem erro, mochila, pausa, loja e venda em Lumia, golpe, rolamento, aparo e dano. Os nomes de som do `89zzz09` existem no banco.
+- **Divergências com [PROGRESSAO.md](PROGRESSAO.md), para Felipe decidir:** andar mede 4,7 m/s e correr cerca de 6, contra 3,4 e 5,5 no documento (o corte de 15% do `89zzz05` e o de 14% do `89zzz07` se somam); a vida dos inimigos foi triplicada depois da tabela (`89zzz13`), que segue com os números de antes.
+- **Arco em primeira pessoa:** a pose antiga (`89zzz18`) ainda roda por baixo da nova (`89zzz20`) em todo quadro, e a nova roda duas vezes. A imagem aprovada saiu assim; mexer só olhando no Mac.
+- **Imagens embutidas:** o chifre (`89zzz30`, 513 KB) e as duas fotos de Lumia (`89zzz27`, 250 KB) estão em base64 no código porque o Barathrum-novo baixa `dados/` da `main`. Quando a Muse for para a `main`, passar para `assets/`.
+
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
 **A frente de agora é a ilha: Aldermere nova e o que a liga às outras cidades.** O pedido inteiro de Felipe está no repositório particular, em `PEDIDO-26-12-ALDERMERE-E-CIDADES-NOVAS.md`. Nele, Felipe manda trabalhar sem pedir aprovação a cada etapa, com o GitHub sempre em dia e o app atualizado no fim da sessão.
