@@ -38,7 +38,7 @@ cartaLojaProfeta:{
     const sg=PS.querySelector('.segue');
     if(sg)sg.classList.remove('ve');
     PS.classList.remove('item','hist','cena');PS.style.opacity='0';
-    console.log('carta31: dispensada por '+origem+' zona='+(window.player?player.zone:'?'));
+    console.log('carta31: dispensada por '+origem+' zona='+(typeof player!=='undefined'?player.zone:'?'));
     return true;
   };
   V8.dispensaCarta=dispensa;
@@ -70,15 +70,15 @@ cartaLojaProfeta:{
   /* ---- Loja do Profeta ---- */
   const LU=V8.lumia;
   const pontoProfeta=()=>{
-    const it=(window.interactables||[]).find(i=>/Ver o que o Profeta tem/.test(String(i.label||'')));
+    const it=(typeof interactables!=='undefined'?interactables:[]).find(i=>/Ver o que o Profeta tem/.test(String(i.label||'')));
     if(it&&typeof it.x==='number'&&typeof it.z==='number')return{x:it.x,z:it.z,fonte:'interactable'};
     if(LU)return{x:LU.cx,z:LU.cz+37.1,fonte:'fixo'};
     return{x:-8000,z:8037.1,fonte:'padrao'};
   };
   let ultimoE=-9999,ultimoAviso=0;
   const tentaAbrir=origem=>{
-    if(window.marketOpen)return true;
-    if(!window.player||player.dead)return false;
+    if(typeof marketOpen!=='undefined'&&marketOpen)return true;
+    if(typeof player==='undefined'||player.dead)return false;
     const p=pontoProfeta();
     const d=Math.hypot(player.pos.x-p.x,player.pos.z-p.z);
     const emLumia=player.zone==='lumia'||d<80;
@@ -87,7 +87,7 @@ cartaLojaProfeta:{
       ultimoLog=agora;
       console.log('loja31: E origem='+origem+' zona='+player.zone+
         ' distProfeta='+d.toFixed(1)+' fonte='+p.fonte+
-        ' emLumia='+emLumia+' marketOpen='+!!window.marketOpen);
+        ' emLumia='+emLumia+' marketOpen='+!!(typeof marketOpen!=='undefined'&&marketOpen));
     }
     if(!emLumia||d>7)return false;
     if(agora-ultimoE<1200)return false;
@@ -99,13 +99,13 @@ cartaLojaProfeta:{
     }catch(err){
       console.warn('loja31: abreLoja falhou',err);
     }
-    console.log('loja31: apos abreLoja marketOpen='+!!window.marketOpen+
+    console.log('loja31: apos abreLoja marketOpen='+!!(typeof marketOpen!=='undefined'&&marketOpen)+
       ' dist='+d.toFixed(1)+' zona='+player.zone);
     if(!window.marketOpen&&agora-ultimoAviso>3000){
       ultimoAviso=agora;
       if(typeof flashPrompt==='function')flashPrompt('A banca do Profeta não abriu. Tenta de novo.');
     }
-    return !!window.marketOpen;
+    return !!(typeof marketOpen!=='undefined'&&marketOpen);
   };
   V8.abreProfeta31=tentaAbrir;
   addEventListener('keydown',e=>{
@@ -114,7 +114,7 @@ cartaLojaProfeta:{
     tentaAbrir('keydown');
   },true);
   setInterval(()=>{
-    if(window.marketOpen||PS.classList.contains('on'))return;
+    if((typeof marketOpen!=='undefined'&&marketOpen)||PS.classList.contains('on'))return;
     if(V8.segurando&&V8.segurando('interagir'))tentaAbrir('segurando');
   },120);
   console.log('carta31: dispensa imediata ativa; loja31: E perto do Profeta abre banca');
