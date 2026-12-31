@@ -17,8 +17,12 @@
        const pe=ss(.42,.85,gg),nor=I.cordK(x,z),alto=nor>0?0:ss(150,250,h+(noise(x*.03,z*.03)-.5)*80),or=s<420?Math.min(1,I.cinza(x,z)):0,ma=I.bosque(x,z)*(1-pe),tw=I.tn(x,z),seco=tw*I.secoK(x,z),cl=1+tw*.85*(1-ma)*(1-pe);
        let c=[mix(mix(.090*mix(1,1.12,seco),.040,ma),.108,pe)*rr*cl,mix(mix(.092*mix(1,.74,seco),.050,ma),.110,pe)*rr*cl,mix(mix(.054,.034,ma),.114,pe)*rr*cl];c=c.map((v,q)=>mix(v,[.120,.117,.110][q]*rr,or));c=c.map((v,q)=>mix(v,[.62,.66,.72][q],alto));
        g.x.aNeve.a.push(nor>0?1:0);g.v(x,h-1.5-Math.min(gg,4)*5,z,nx/l,1/l,nz/l,0,0,c);/* 31/12: no paredão 1,5 m para baixo é só um palmo atrás da face: a malha de longe, de foto deitada, furava a de perto em listras. Quanto mais a pique, mais funda */meu.push([I.longeMeu(x,z,40)||!dono(x,z),s,x,z]);}if(j%3===2)yield;}
-     let n=0;for(let j=0;j<NQ;j++)for(let i=0;i<NQ;i++){const p=j*(NQ+1)+i,q=[p,p+NQ+1,p+NQ+2,p+1],m=meu[p];if(hyp(m[2],m[3])<1090||!q.some(k=>meu[k][0]))continue;
-       if(q.every(k=>meu[k][1]<-200)&&!I.ILH.some(o=>hyp(o.x-m[2],o.z-m[3])<o.r+90))continue;g.q(...q);n++;}
+     let n=0;const feito=new Uint8Array(NQ*NQ);for(let j=0;j<NQ;j++)for(let i=0;i<NQ;i++){const p=j*(NQ+1)+i,q=[p,p+NQ+1,p+NQ+2,p+1],m=meu[p];if(hyp(m[2],m[3])<1090||!q.some(k=>meu[k][0]))continue;
+       if(q.every(k=>meu[k][1]<-200)&&!I.ILH.some(o=>hyp(o.x-m[2],o.z-m[3])<o.r+90))continue;g.q(...q);n++;feito[j*NQ+i]=1;}
+     /* 31/12: saia na borda do quadro. Quadro fino (7 m) ao lado de um de 28 m não fecha a emenda: abria uma fresta clara, em linha reta, na divisa de 448 m */
+     if(n){const SA=30,cp={},bx=k=>{if(cp[k]!=null)return cp[k];g.x.aNeve.a.push(g.x.aNeve.a[k]);return cp[k]=g.v(g.p[k*3],g.p[k*3+1]-SA,g.p[k*3+2],g.n[k*3],g.n[k*3+1],g.n[k*3+2],0,0,[g.c[k*3],g.c[k*3+1],g.c[k*3+2]]);},V_=(i,j)=>j*(NQ+1)+i;
+       const saia=(a,b)=>{const c=bx(b),d=bx(a);g.q(a,b,c,d);g.q(d,c,b,a);};
+       for(let i=0;i<NQ;i++){if(feito[i])saia(V_(i,0),V_(i+1,0));if(feito[(NQ-1)*NQ+i])saia(V_(i,NQ),V_(i+1,NQ));if(feito[i*NQ])saia(V_(0,i),V_(0,i+1));if(feito[i*NQ+NQ-1])saia(V_(NQ,i),V_(NQ,i+1));}}
      if(!n)return null;const m=new THREE.Mesh(g.build(),mat);m.userData.keep=true;m.userData.tag='serra';m.geometry.computeBoundingSphere();return m;}
    const plano=(x,z)=>{ox=x;oz=z;const R=2060+TL*.7;for(const[k,q]of QL)if(hyp(q.x-x,q.z-z)>R+500){if(q.m){LG.remove(q.m);q.m.geometry.dispose();}QL.delete(k);}
      fila=[];for(let b=Math.floor((z-R)/TL);b<=Math.floor((z+R)/TL);b++)for(let a=Math.floor((x-R)/TL);a<=Math.floor((x+R)/TL);a++){const cx=(a+.5)*TL,cz=(b+.5)*TL,d=hyp(cx-x,cz-z),k=a+','+b;if(d>R||QL.has(k)||I.costa(cx,cz)<-560&&!I.ILH.some(o=>hyp(o.x-cx,o.z-cz)<o.r+420))continue;fila.push([d,a,b,k,cx,cz]);}fila.sort((p,q)=>p[0]-q[0]);};

@@ -24,7 +24,7 @@ A onda nova é a mesma nos dois lugares: até 23 cm, só para cima, comprimento 
 1. **Borda da neve em linha seca** (perto de 460, −3680). Separando termo a termo no shader (89x), o corte vinha de `smoothstep(118,190,hn)`: uma faixa de 72 m de altura efetiva. Agora `smoothstep(84,224,hn)`, mesmo centro, e um ruído `n3` a mais na borda. A neve passa a sumir numa faixa rala.
 2. **Cacos nos picos** (perto de −4040, −3140). Arredondar a crista de 89x mudou pouco. A causa era o estrato em degrau das serras novas (16j, `(ss(.5,.85,fr)-.5)*6`) e das paredes dos vales (16b, 16d, 16f, 16h, `*5.5`): um dente de serra que fazia o chão cair 5,5 a 6 m num passo. Agora `(ss-fr)`, escada contínua com o mesmo degrau médio. Chão com vinco forte no pico de 50% para 30%; saltos de mais de 2,5 m por metro de 37 para 18 no eixo x. A crista de 89x também ficou arredondada (pedido de Felipe).
 3. **Paredões com listras** (perto de 2800, −3590). A malha de longe (84f, foto deitada) ficava 1,5 m abaixo do chão, o que no paredão é um palmo atrás da face, e furava a malha de perto. Agora afunda 1,5 m mais 5 m por unidade de inclinação, até 20 m. Ali ela passa de coincidente para 6 a 7 m atrás da face, e as listras somem.
-4. **Faixa clara na serra** (perto de 3070, −2690): não refeita nesta passada.
+4. **Faixa clara na serra** (perto de 3070, −2690). Era uma fresta na divisa x = 3136 dos quadros de longe de 448 m (84f): quadro fino, de 7 m, ao lado de um de 28 m não fecha a emenda. Cada quadro ganhou uma saia de 30 m na borda; a fresta some.
 
 ## Flutuantes, low poly e faces abertas
 
