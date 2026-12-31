@@ -65217,7 +65217,7 @@ if(!/[?&]mergulho=velho/.test(location.search)){
    serra abre numa estrada de 2,4 km até o lago de Salmoura. Aqui moram só as
    contas: forma da terra, traçado, o que segura o passo. As malhas são em 84. */
 {
-  V8.ALDRIO=!/[?&]aldermere=(antiga|torres)/.test(location.search);/* a cidade do rio (16zf, 89zh3), no jogo desde 26/12; as estradas saem dos portões dela. A das torres, de antes, só abre com ?aldermere=torres e a vila velha com ?aldermere=antiga, para comparar */
+  V8.ALDRIO=true;/* 31/12: Aldermere do rio, a da ilha com St. Cuthbert, é a única. A chave ?aldermere=antiga|torres saiu *//* a cidade do rio (16zf, 89zh3), no jogo desde 26/12; as estradas saem dos portões dela. A das torres, de antes, só abre com ?aldermere=torres e a vila velha com ?aldermere=antiga, para comparar */
   const {mix,ss,clamp,fbm}=V8,hyp=Math.hypot;
   const _g0=groundH,LIM=WORLD/2;
   /* a serra: a mesma conta da malha de horizonte, agora também chão de verdade */
@@ -65294,7 +65294,7 @@ if(!/[?&]mergulho=velho/.test(location.search)){
 <script type="text/plain" data-p="15c-aldermere-casas">/* ---------- V8.15c — AS CASAS DE ALDERMERE NO LUGAR NOVO ---------- GERADO por ferramentas/aldermere.py
    Só na cidade de antes, com ?aldermere=torres. Interior, morador e porta nascem da posição da casa: mudando aqui, cedo, tudo vai junto.
    [nome, x e z de antes, x, z, giro, largura, fundo, piso] */
-if(/[?&]aldermere=torres/.test(location.search)){
+if(false){/* 31/12: a cidade de antes saiu; Aldermere do rio é a única */
   for(const[n,ax,az,x,z,ry,w,d,y]of [["sobrado",-21.5,-37.5,23.3,-15,-1.501,9.6,7.2,1.059],["taverna",31,24,12.9,21.4,3.562,11,8,0.132],["lavadeira",40.4,-1.6,34.882,2.446,-2.473,6.912,8.322,1.328],["curtume",43.4,-13,32.239,-24.717,0.522,7.619,8.176,1.474],["borda",-47,-2.6,-46.383,-16.43,2.473,7.365,7.412,-0.261],["lenhador",-32,48.5,-27.484,37.297,2.799,6.627,7.928,-0.434],["borda",43.6,20.6,42.615,18.689,-2.791,7.668,7.837,2.189],["aprendizes",-47,-11,-33.213,-19.371,-0.141,7.49,7.982,-0.924],["padaria",-30.5,-35.5,-19.817,-8.01,0.701,6.696,7.546,-0.186],["cervejaria",13,33.4,12.517,35.207,-1.088,6.405,7.562,-0.303],["pescador",14.6,41.5,11.982,46.199,-2.149,7.769,8.49,-0.867],["sineiro",21,-30.5,38.758,-14.25,-1.037,6.408,8.444,1.631],["ferreiro",21,4,25.395,4.32,-2.967,7.501,5,1.024],["coveiro",-37.6,20,-26.572,-25.448,1.138,5.4,7.814,0.224],["ervas",29.6,4,23.603,22.93,-1.867,6.569,7.57,0.215],["moleiro",15,-15,23.196,-27.741,-0.112,6.4,5,0.749],["cabana",-8,27,-10.475,26.08,-0.191,6.519,8.084,0.222],["vazia",-13,17,-9.688,12.992,2.229,6.4,8.579,-0.5],["guarita",11,54.6,11,54.6,-1.5,4.8,4.8,-1.445],["guarita",24.4,-40.6,24.6,-40.6,-1.3,4.8,4.8,-0.394],["",-27,-22,-22.793,-14.135,-1.033,4.6,7.911,-0.699],["",0,30,-3.46,26.422,0.627,5.4,5,0.187],["",14,18,20.798,14.038,-2.293,4.6,8.595,0.414],["",28,-26,39.062,-27.913,0.828,5.4,6.2,1.26],["",-21,3,-20.246,2.584,-3.126,4.6,6.2,-0.312]]){const c=CASAS.find(q=>abs2(q.x-ax)&&abs2(q.z-az));function abs2(v){return Math.abs(v)<.01;}if(!c){console.warn('Aldermere: casa sem par',n);continue;}
     const v=CASAS_NOVAS.find(q=>q[1]===c.x&&q[2]===c.z);if(v){v[1]=x;v[2]=z;v[3]=ry;v[4]=w;v[5]=d;}Object.assign(c,{x,z,ry,w,d,h:Math.min(c.h,2.85),FLn:y,movida:[ax,az]});}
   /* cerca, árvore e pedra da vila antiga não seguram o passo nem aparecem na nova */
@@ -94248,7 +94248,7 @@ viva:{
    GERADO por ferramentas/aldermere.py (molde: ferramentas/aldermere-obra.js). A cidade da prévia
    (previas/vila-nevoeiro/cidade), assada por cidade/assar.html. Em montagem: abre sempre; a vila antiga só com ?aldermere=antiga.
    A vila antiga não aparece no jogo. */
-if(!/[?&]aldermere=antiga/.test(location.search)){
+if(true){/* 31/12: sempre; dela a cidade do rio usa os materiais e St. Cuthbert */
   const FE=V8.ferrugal,{ss}=V8,max=Math.max,abs=Math.abs,hyp=Math.hypot,M={},AL=V8.aldermere={M};
   const raiz=new T3.Group();raiz.name='aldermere';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);AL.raiz=raiz;
 /* dentro da cidade (negativo): o anel de sinos e St. Cuthbert, que sai dele */
@@ -94426,7 +94426,17 @@ if(V8.ALDRIO){
   let sem=90210;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;};
   const V=(x,y,z)=>new T3.Vector3(x,y,z);
   /* ================= CHÃO QUE SE PISA ================= */
-  const g0=groundH;groundH=(x,z)=>{if(!P.cidade(x,z))return g0(x,z);const h=P.alto(x,z),d=AL.D(x,z);return d<3?mix(g0(x,z),h,ss(-2,3,d)):h;};/* debaixo da igreja vale o chão da obra dela */
+  /* 31/12: a terra batida dentro dos muros era plano exato (50 a 68% do miolo). Onda baixa, até 23 cm e só para cima, que some a zero
+     perto de casa, calçamento, muro, água e igreja: nada que a obra assentou na planta fica no ar nem enterrado. Grade de 2 m feita uma vez */
+  let OG=null;const OX0=-372,OZ0=-252,OST=2,ONX=373,ONZ=248;
+  const ondaK=()=>{const K=new Float32Array(ONX*ONZ);for(let j=0;j<ONZ;j++)for(let i=0;i<ONX;i++){const x=OX0+i*OST,z=OZ0+j*OST;let k=1;if(!P.cidade(x,z)){K[j*ONX+i]=0;continue;}
+      const mu=P.sdMuro(x,z);k*=ss(1.5,5,mu);if(k>0)k*=ss(1.5,5,P.sdAgua(x,z));if(k>0)k*=ss(.5,-2.5,P.naVia(x,z));if(k>0)k*=ss(3,8,AL.D(x,z));K[j*ONX+i]=k;}
+    for(const l of P.L){if(!l.casa)continue;const R=Math.hypot(l.d,l.w)/2+6,i0=Math.max(0,Math.floor((l.x-R-OX0)/OST)),i1=Math.min(ONX-1,Math.ceil((l.x+R-OX0)/OST)),j0=Math.max(0,Math.floor((l.z-R-OZ0)/OST)),j1=Math.min(ONZ-1,Math.ceil((l.z+R-OZ0)/OST));
+      for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=OX0+i*OST-l.x,dz=OZ0+j*OST-l.z,u=abs(dx*l.fx+dz*l.fz)-l.d/2,v=abs(-dx*l.fz+dz*l.fx)-l.w/2,d=u>0||v>0?hyp(max(u,0),max(v,0)):max(u,v),k=j*ONX+i;K[k]=min(K[k],ss(1.5,5,d));}}
+    return K;};
+  const onda=(x,z)=>{if(!OG)OG=ondaK();const u=(x-OX0)/OST,v=(z-OZ0)/OST;if(u<0||v<0||u>=ONX-1||v>=ONZ-1)return 0;const i=u|0,j=v|0,f=u-i,g=v-j,k=j*ONX+i,K=(OG[k]*(1-f)+OG[k+1]*f)*(1-g)+(OG[k+ONX]*(1-f)+OG[k+ONX+1]*f)*g;
+    return K<=0?0:K*(.17*V8.noise(x*.085+5,z*.085+2)+.06*V8.noise(x*.29+3,z*.29+9));};
+  const g0=groundH;groundH=(x,z)=>{if(!P.cidade(x,z))return g0(x,z);const h=P.alto(x,z)+onda(x,z),d=AL.D(x,z);return d<3?mix(g0(x,z),h,ss(-2,3,d)):h;};/* debaixo da igreja vale o chão da obra dela */
   /* ================= MONTADOR: faces por material, com sombra de canto (aA.x), pé (aA.z) e tom ================= */
   const TOM={silhar:.46,lisa:.50,telha:.62,entulhoU:.62,rebocoU:.66,pedraRua:.40,madeira:.78,porta:.7,tijolo:.7};/* a obra assada traz a sombra na cor; aqui o tom vem mais baixo */
   const Obra=()=>{const L={},F=(mt)=>L[mt]||(L[mt]={p:[],n:[],u:[],a:[],l:[],i:[]});
@@ -94657,6 +94667,11 @@ if(V8.ALDRIO){
     const _a=applySave;applySave=function(d,...r){if(d&&d.player&&!(d.v8&&d.v8.aldermere==='rio')){const q=JSON.parse(JSON.stringify(d));for(const o of[q.player,q.respawn])if(o&&(o.zone||'vila')==='vila'&&P.cidade(o.x,o.z)){[o.x,o.z]=naRua(o.x,o.z);}d=q;}return _a.call(this,d,...r);};}
   /* as fogueiras do mapa acompanham as do chão */
   for(const f of BONFIRES)if(!f.azul)[f.x,f.z]=V8.muda(f.x,f.z);
+  /* 31/12: Aldermere do rio é a única. A vila velha aparecia no fundo do título e na chegada até a cidade terminar de montar.
+     Agora a limpeza do que era dela roda já na carga (de novo ao fim da montagem, para o que nasceu depois), o que ela some fica
+     escondido em todo quadro, e a cidade começa a montar logo, sem esperar o primeiro passo */
+  {limpa();const o=scene.onBeforeRender;scene.onBeforeRender=function(...q){for(const c of CR.some)c.visible=false;if(pronta&&(player.zone||'vila')==='vila'&&hyp(player.pos.x,player.pos.z)<1300)raiz.visible=true;if(o)o.apply(this,q);};
+   if(!fase&&(player.zone||'vila')==='vila'&&hyp(player.pos.x,player.pos.z)<1300)setTimeout(()=>{if(!fase)CR.monta();},0);}
 }
 </script>
 <script type="text/plain" data-p="89zh5-morviel">/* ---------- V8.89zh5 — ANATHELION: A PRÉVIA EM VOLUMES ----------
