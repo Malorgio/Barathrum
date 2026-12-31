@@ -1,0 +1,1655 @@
+{
+ "antes": 2500,
+ "busca": "cena=4500,-2700&hora=11",
+ "passos": [
+  {
+   "js": "\nwindow.__er=[];addEventListener('error',e=>__er.push(String(e.message).slice(0,200)));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;\nteleport(\"vila\",-3766,1314,0,true);await w2(500);{const p=document.getElementById(\"pas\"),t=performance.now();while(p&&p.classList.contains(\"on\")&&performance.now()-t<90000)await w2(150);}\nawait w2(2500);setDayHour(11);weather.kind='limpo';player.torchOn=false;setInterval(()=>{player.hp=player.maxHp;player.st=player.maxSt;},50);\nconst k=document.createElement('canvas');k.width=1920;k.height=1080;k.style.cssText='position:fixed;inset:0;width:100vw;height:100vh;z-index:99999;display:none;background:#14110e';document.body.appendChild(k);window.__k=k;\nwindow.__an=null;{const t=V8.tickCam;V8.tickCam=d=>{t(d);if(__an===null)return;const c=camera,a=player.yaw+__an,r=5.4,y=P.g.position.y;c.fov=30;c.near=.1;c.updateProjectionMatrix();c.position.set(player.pos.x+Math.sin(a)*r,y+1.5,player.pos.z+Math.cos(a)*r);c.lookAt(player.pos.x+Math.sin(player.yaw)*.25,y+1.12,player.pos.z+Math.cos(player.yaw)*.25);c.updateMatrixWorld();};}\nwindow.__arma=async id=>{ownedWeapons.add(id);if(durability[id]===undefined)durability[id]=weaponMaxDur(id);for(let i=0;i<5&&player.weapon!==id;i++){try{equipWeapon(id);}catch(e){__er.push('equipar '+id+': '+String(e.stack).slice(0,500));}await w2(500);}for(let i=0;i<60&&V8.arma&&V8.arma.fora;i++){if(V8.arma.st==='guardada')V8.arma.troca();await w2(100);}await w2(500);player.weapon===id||__er.push('sem '+id);return player.weapon;};\n/* c: lugar na sequência; pes: pesado; T: instantes */\nwindow.__folha=async(tit,c,pes,T,an)=>{const G=V8.golpesSorteados,g=k.getContext('2d'),S=renderer.domElement,W=1920/T.length,H=340,fam=V8.animArma.familia(),dur=(WEAPONS[player.weapon].dur||.5)*(pes?1.5:1)*V8.animArma.fator();\n k.style.display='none';g.fillStyle='#14110e';g.fillRect(0,0,1920,1080);g.fillStyle='#e8dcc0';g.font='26px Alegreya,serif';g.fillText(tit,16,34);\n const raf=window.requestAnimationFrame,agora=performance.now.bind(performance);let rel=agora(),guard=null;window.requestAnimationFrame=f=>{guard=f;return 0;};await w2(120);performance.now=()=>rel;__an=an;const nomes=[];\n try{const passo=(dt,pinta)=>{rel+=dt*1000;animatePlayerRig(dt);if(pinta)renderer.render(scene,camera);else{V8.poseAll(dt);V8.tickShadow();}};\n  for(let v=1;v<=3;v++){G.prende(v);player.atkT=0;player.atkHeavy=false;player.charging=false;for(let i=0;i<24;i++)passo(1/30);\n   player.combo=c;player.atkHeavy=!!pes;player.hitDone=true;P.atkFamily=fam==='sword'?'slash':fam;player.atkDur=dur;let t=0,q=0;\n   while(q<T.length){t=Math.min(t+1/30/dur,T[q]);const p=t>=T[q]-1e-6;player.atkT=Math.max(1e-4,dur*(1-t));passo(1/30,p);\n    if(p){const h=S.height,w=Math.min(S.width,h*W/H);g.drawImage(S,(S.width-w)/2,0,w,h,q*W+1,50+(v-1)*(H+2),W-2,H);g.fillStyle='rgba(0,0,0,.55)';g.fillRect(q*W+1,50+(v-1)*(H+2),q?52:W-2,24);g.fillStyle='#fff';g.font='16px sans-serif';g.fillText(q?Math.round(T[q]*100)+'%':v+'. '+G.NOME[G.atual()]+(v===1?' (a de hoje)':''),q*W+7,50+(v-1)*(H+2)+18);if(!q)nomes.push(G.atual());q++;}}\n   player.atkT=0;}\n }catch(e){__er.push(String(e.stack).slice(0,900));throw e;}finally{performance.now=agora;window.requestAnimationFrame=raf;__an=null;G.prende(0);player.atkHeavy=false;guard&&raf(guard);}\n k.style.display='block';{const m=document.createElement('canvas');m.width=1600;m.height=900;m.getContext('2d').drawImage(k,0,0,1600,900);window.__img=m.toDataURL('image/jpeg',.74).split(',')[1];}\n return[player.weapon,V8.duasMaos(player.weapon),V8.golpesSorteados.TRIO&&nomes,+dur.toFixed(2),__er.slice(0,3)];};\nreturn[Math.round(player.pos.x),Math.round(player.pos.z),!!V8.golpesSorteados,player.weapon,V8.arma&&V8.arma.st,__er]",
+   "n": "0-ini",
+   "t": 500
+  },
+  {
+   "js": "__k.style.display='none';V8.poeVista(3);player.yaw=camYaw;await w2(2500);return[V8.fp,V8.fpOn]",
+   "t": 300
+  },
+  {
+   "js": "window.__filme=async(c,pes,an,v)=>{__k.style.display='none';const G=V8.golpesSorteados,S=renderer.domElement,W=300,H=320,fam=V8.animArma.familia(),dur=(WEAPONS[player.weapon].dur||.5)*(pes?1.5:1)*V8.animArma.fator(),N=Math.ceil(dur*30)+7,m=document.createElement('canvas');m.width=W*10;m.height=H*Math.ceil(N/10);const g=m.getContext('2d');\n const raf=window.requestAnimationFrame,agora=performance.now.bind(performance);let rel=agora(),guard=null;window.requestAnimationFrame=f=>{guard=f;return 0;};await w2(120);performance.now=()=>rel;__an=an;\n try{const passo=(dt,pinta)=>{rel+=dt*1000;animatePlayerRig(dt);if(pinta)renderer.render(scene,camera);else{V8.poseAll(dt);V8.tickShadow();}};G.prende(v);player.atkT=0;player.atkHeavy=false;player.charging=false;for(let i=0;i<24;i++)passo(1/30);\n  player.combo=c;player.atkHeavy=!!pes;player.hitDone=true;P.atkFamily=fam==='sword'?'slash':fam;player.atkDur=dur;for(let i=0;i<N;i++){player.atkT=Math.max(0,dur-(i+1)/30);passo(1/30,true);const h=S.height,w=h*W/H;g.drawImage(S,(S.width-w)/2,0,w,h,(i%10)*W,Math.floor(i/10)*H,W,H);}\n }finally{performance.now=agora;window.requestAnimationFrame=raf;__an=null;G.prende(0);player.atkT=0;player.atkHeavy=false;guard&&raf(guard);}\n window.__img=m.toDataURL('image/jpeg',.62).split(',')[1];return[player.weapon,N,G.NOME[G.atual()],Math.round(__img.length/60000)];};",
+   "t": 50
+  },
+  {
+   "js": "await __arma('espada');return await __filme(1,0,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f01-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f01-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f01-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f01-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f01-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f01-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f01-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f01-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f01-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f01-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f01-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f01-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f01-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f01-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f01-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f01-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(1,0,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f01-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f01-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f01-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f01-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f01-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f01-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f01-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f01-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f01-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f01-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f01-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f01-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f01-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f01-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f01-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f01-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(1,0,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f01-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f01-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f01-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f01-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f01-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f01-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f01-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f01-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f01-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f01-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f01-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f01-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f01-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f01-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f01-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f01-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(2,0,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f02-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f02-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f02-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f02-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f02-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f02-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f02-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f02-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f02-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f02-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f02-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f02-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f02-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f02-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f02-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f02-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(2,0,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f02-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f02-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f02-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f02-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f02-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f02-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f02-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f02-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f02-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f02-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f02-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f02-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f02-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f02-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f02-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f02-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(2,0,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f02-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f02-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f02-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f02-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f02-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f02-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f02-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f02-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f02-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f02-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f02-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f02-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f02-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f02-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f02-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f02-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(3,0,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f03-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f03-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f03-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f03-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f03-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f03-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f03-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f03-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f03-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f03-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f03-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f03-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f03-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f03-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f03-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f03-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(3,0,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f03-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f03-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f03-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f03-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f03-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f03-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f03-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f03-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f03-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f03-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f03-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f03-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f03-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f03-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f03-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f03-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(3,0,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f03-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f03-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f03-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f03-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f03-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f03-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f03-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f03-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f03-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f03-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f03-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f03-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f03-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f03-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f03-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f03-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(1,1,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f04-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f04-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f04-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f04-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f04-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f04-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f04-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f04-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f04-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f04-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f04-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f04-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f04-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f04-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f04-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f04-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(1,1,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f04-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f04-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f04-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f04-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f04-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f04-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f04-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f04-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f04-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f04-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f04-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f04-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f04-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f04-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f04-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f04-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('espada');return await __filme(1,1,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f04-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f04-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f04-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f04-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f04-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f04-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f04-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f04-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f04-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f04-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f04-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f04-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f04-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f04-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f04-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f04-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('machado');return await __filme(1,0,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f07-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f07-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f07-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f07-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f07-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f07-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f07-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f07-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f07-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f07-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f07-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f07-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f07-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f07-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f07-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f07-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('machado');return await __filme(1,0,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f07-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f07-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f07-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f07-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f07-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f07-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f07-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f07-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f07-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f07-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f07-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f07-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f07-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f07-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f07-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f07-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('machado');return await __filme(1,0,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f07-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f07-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f07-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f07-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f07-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f07-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f07-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f07-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f07-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f07-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f07-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f07-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f07-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f07-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f07-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f07-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('machado');return await __filme(1,1,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f08-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f08-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f08-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f08-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f08-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f08-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f08-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f08-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f08-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f08-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f08-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f08-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f08-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f08-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f08-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f08-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('machado');return await __filme(1,1,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f08-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f08-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f08-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f08-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f08-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f08-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f08-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f08-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f08-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f08-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f08-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f08-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f08-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f08-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f08-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f08-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('machado');return await __filme(1,1,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f08-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f08-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f08-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f08-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f08-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f08-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f08-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f08-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f08-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f08-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f08-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f08-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f08-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f08-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f08-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f08-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('lanca');return await __filme(1,0,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f09-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f09-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f09-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f09-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f09-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f09-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f09-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f09-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f09-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f09-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f09-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f09-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f09-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f09-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f09-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f09-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('lanca');return await __filme(1,0,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f09-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f09-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f09-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f09-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f09-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f09-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f09-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f09-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f09-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f09-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f09-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f09-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f09-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f09-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f09-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f09-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('lanca');return await __filme(1,0,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f09-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f09-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f09-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f09-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f09-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f09-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f09-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f09-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f09-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f09-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f09-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f09-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f09-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f09-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f09-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f09-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('lanca');return await __filme(1,1,-.85,1)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f10-1 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f10-1 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f10-1 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f10-1 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f10-1 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f10-1 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f10-1 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f10-1 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f10-1 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f10-1 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f10-1 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f10-1 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f10-1 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f10-1 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f10-1 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f10-1 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('lanca');return await __filme(1,1,-.85,2)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f10-2 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f10-2 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f10-2 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f10-2 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f10-2 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f10-2 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f10-2 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f10-2 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f10-2 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f10-2 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f10-2 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f10-2 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f10-2 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f10-2 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f10-2 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f10-2 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "await __arma('lanca');return await __filme(1,1,-.85,3)",
+   "t": 60
+  },
+  {
+   "js": "const s=__img.slice(0*60000,1*60000);return s?'IMG f10-3 0 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(1*60000,2*60000);return s?'IMG f10-3 1 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(2*60000,3*60000);return s?'IMG f10-3 2 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(3*60000,4*60000);return s?'IMG f10-3 3 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(4*60000,5*60000);return s?'IMG f10-3 4 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(5*60000,6*60000);return s?'IMG f10-3 5 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(6*60000,7*60000);return s?'IMG f10-3 6 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(7*60000,8*60000);return s?'IMG f10-3 7 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(8*60000,9*60000);return s?'IMG f10-3 8 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(9*60000,10*60000);return s?'IMG f10-3 9 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(10*60000,11*60000);return s?'IMG f10-3 10 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(11*60000,12*60000);return s?'IMG f10-3 11 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(12*60000,13*60000);return s?'IMG f10-3 12 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(13*60000,14*60000);return s?'IMG f10-3 13 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(14*60000,15*60000);return s?'IMG f10-3 14 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "const s=__img.slice(15*60000,16*60000);return s?'IMG f10-3 15 '+s+' FIM':''",
+   "t": 20
+  },
+  {
+   "js": "return __er",
+   "n": "fim"
+  }
+ ]
+}

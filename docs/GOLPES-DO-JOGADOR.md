@@ -1,0 +1,35 @@
+# Golpes do jogador: três animações por golpe
+
+Pedido de Felipe em 31/12/2026: três animações diferentes para cada golpe, em ordem sorteada, para o combate não cansar. Código: `src/v8/89zzzz-golpes-sorteados.js`. Quem desenha a pose continua sendo `89ra-empunha.js` (corpo inteiro) e `89zzq-corpo-vivo.js` (primeira pessoa).
+
+## O que não muda
+
+- **A sequência de três golpes leves** (abre, volta, fecha por cima): o lugar decide o dano (1; 1,14; 1,28) e o tempo. O sorteio troca o desenho dentro do lugar, nunca o lugar.
+- **Tempo, dano, alcance, fôlego e som.** O dano sai aos 38% do golpe, por distância e ângulo, sem ler a animação. Toda variação chega à frente entre 40% e 43%, como a original, e volta à mesma guarda.
+
+## Os trios
+
+A primeira de cada trio é a que já existia.
+
+| Golpe | Armas | 1 | 2 | 3 |
+|---|---|---|---|---|
+| Leve, abre | espada; bordão | diagonal que desce | sobe da direita | reto da direita |
+| Leve, volta | espada; adaga (2º golpe) | volta reta | desce da esquerda | sobe da esquerda |
+| Leve, de cima | fecho da espada; machado, maça e mangual (todos) | de cima | por cima, vindo da esquerda | moinho, a arma dá a volta por baixo |
+| Pesado | todas, menos adaga | de cima | giro sobre a cabeça | varrida larga |
+| Estocada | lança (leve); adaga (1º, 3º e pesado) | reta | alta | baixa |
+
+Uma mão e duas mãos têm desenho próprio nos dois primeiros. A lança com tocha na outra mão estoca também no pesado. Garrafa, pedra, tocha e corrente usam as mesmas novas.
+
+## O sorteio
+
+Um saco por golpe: as três saem em ordem sorteada antes de qualquer uma voltar. Não repete a última daquele golpe nem a que acabou de passar na tela. O desenho é escolhido quando o golpe começa, e apertar de novo no meio dele não troca mais a pose, como acontecia.
+
+## Fora
+
+Arco, besta e funda (atiram), golpe em cima do cavalo e inimigos seguem com a animação que tinham.
+
+## Provar
+
+- Console: `golpe 1`, `golpe 2` e `golpe 3` prendem numa das três; `golpe sorteio` volta ao normal.
+- Fotos: `ferramentas/foto/gestos/golpes.py` gera os roteiros `golpes-3p` e `golpes-1p` em `ferramentas/foto/nuvem/`. O relógio é de mentira, então a pose sai certa mesmo em máquina lenta.
