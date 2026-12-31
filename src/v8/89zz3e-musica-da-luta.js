@@ -16,7 +16,7 @@ luta:{
   /* ================= INSTRUMENTOS ================= família: [gravações, corte de agudo, lado, eco, volume].
      O alto-falante do Mac quase não toca abaixo de 150 Hz: por isso o couro fundo anda sempre com um corpo mais agudo junto */
   const FAM={grave:[['pele1','pele2'],2800,0,.45,.62],alto:[['pele5','pele6'],3200,.26,.5,1.05],seco:[['pele3','pele4'],3600,-.24,.3,2.6],semente:[['semente1','semente2'],7000,.45,.2,3.4],arrasta:[['semente3','semente4'],6000,-.45,.25,3],
-    sopro:[['didge1','didge3','didge4'],1700,-.08,.3,1.35],arco:[['arcadaAs3','arcadaC4','arcadaD4','arcadaE4','arcadaFs4','arcadaGs4'],2200,-.18,.55,1.8],arcoAlto:[[],3000,.2,.8,2.4],ferro:[['armaMetalGrave1','armaMetalGrave2'],2400,.12,.75,1.6]};
+    sopro:[['didge1','didge3','didge4'],1700,-.08,.3,1.35],arco:[['arcadaAs3','arcadaC4','arcadaD4','arcadaE4','arcadaFs4','arcadaGs4'],1700,-.18,.55,1.6],arcoAlto:[[],2300,.2,.8,2.1],ferro:[['armaMetalGrave1','armaMetalGrave2'],2400,.12,.75,1.6]};
   const AFINA={didge1:.996,didge3:1.007,didge4:1.006},/* os três sopros no mesmo tamanho */IGUALA={didge1:1,didge3:2.7,didge4:2.1},ARC={arcadaAs3:58,arcadaC4:60,arcadaD4:62,arcadaE4:64,arcadaFs4:66,arcadaGs4:68},FERRO=FAM.ferro[0],NOTAS=Object.entries(FAM).filter(q=>q[0]!=='ferro').flatMap(q=>q[1][0]);
   const ult={},outra=f=>{const q=FAM[f][0];let k;do k=sorte(q);while(q.length>1&&k===ult[f]);return ult[f]=k;};
   /* corda de arco: a gravação mais perto da nota, tocada mais lenta e por isso mais grave. grau 0 = dó sustenido, o do sopro */
@@ -53,10 +53,11 @@ luta:{
   L.trecho=trecho;L.PULSO=(n,raiva)=>n>=4?(raiva?.56:.66):n===3?.585:n===2?.61:.72;
 
   /* ================= TOCAR ================= */
+  const EQ=[['highpass',46,0,.7],['lowshelf',100,-7,.7],['peaking',520,-2,.9],['peaking',1700,-1.5,1],['highshelf',3200,4,.7]];
   let bus=null,ch={},B=null,abrindo=null,vivos=[],sop=null,sopT=0,sopFim=0;
-  const abre=()=>{if(bus)return;const ac=audioCtx;bus=ac.createGain();bus.gain.value=0;/* canal da tela: o da música recua 16 dB a cada ameaça e a luta viraria soluço; aqui o recuo é o da ficha, 6 dB */bus.bus='tela';bus.connect(ac.destination);L.saidaEco=null;const e=V8.ecoDe&&V8.ecoDe();
+  const abre=()=>{if(bus)return;const ac=audioCtx;bus=ac.createGain();bus.gain.value=0;/* canal da tela: o da música recua 16 dB a cada ameaça e a luta viraria soluço; aqui o recuo é o da ficha, 6 dB */{/* equalização medida (31/12): menos subgrave, que tapa o golpe e o Mac nem toca; menos barro no meio; um fio de pele e semente em cima */let u=bus;for(const[tp,hz,db,Q]of EQ){const q=ac.createBiquadFilter();q.type=tp;q.frequency.value=hz;q.Q.value=Q;q.gain.value=db;u.connect(q);u=q;}u.bus='tela';u.connect(ac.destination);}L.saidaEco=null;const e=V8.ecoDe&&V8.ecoDe();
     for(const f in FAM){const[,lp,pan,eco]=FAM[f],i=ac.createGain(),q=ac.createBiquadFilter(),p=ac.createStereoPanner();q.type='lowpass';q.frequency.value=lp;q.Q.value=.4;p.pan.value=pan;i.connect(q);q.connect(p);p.connect(bus);ch[f]=i;if(e){const z=ac.createGain();z.gain.value=eco;p.connect(z);if(!L.saidaEco){L.saidaEco=ac.createGain();L.saidaEco.gain.value=0;}z.connect(L.saidaEco);}}
-    if(e)L.saidaEco.connect(e);};
+    if(e){/* grave não vai para o eco: embola */const q=ac.createBiquadFilter();q.type='highpass';q.frequency.value=170;q.Q.value=.5;L.saidaEco.connect(q);q.connect(e);}};
   const carrega=()=>B?Promise.resolve(B):abrindo||(abrindo=(async()=>{try{const P=await __pacote('instrumentos'),N={};await Promise.all(NOTAS.map(async k=>{const s=atob(P[k]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);N[k]=await audioCtx.decodeAudioData(u.buffer);}));return B=N;}catch(e){L.erro=e.message;console.warn('música da luta: '+e.message);return null;}finally{abrindo=null;}})());
   const nota=(f,k,t,r,v,en=0,du=0,de=0,sai=.09)=>{v*=FAM[f][4]*(IGUALA[k]||1);const b=B[k]||FERRO.includes(k)&&V8.abreSom(realAudio.buffers[k]);if(!b)return null;const ac=audioCtx,s=ac.createBufferSource(),G=ac.createGain();s.buffer=b;s.playbackRate.value=r;const A=G.gain;
     if(en){A.setValueAtTime(0,t);A.linearRampToValueAtTime(v,t+en);}else A.setValueAtTime(v,t);
@@ -70,7 +71,7 @@ luta:{
   const calaFuturo=t=>{for(const w of vivos)if(w.t>t){try{w.s.stop();}catch(e){}}};
   const some=(d)=>{const t=audioCtx.currentTime;for(const w of vivos){const A=w.g.gain;if(A.cancelAndHoldAtTime)A.cancelAndHoldAtTime(t);else A.cancelScheduledValues(t);A.setTargetAtTime(0,t,d/3);try{w.s.stop(t+d*1.7);}catch(e){}}};
   const vol=()=>(settings.musica??.8)/.8;
-  const VOL=.46,DEGRAU=[.6,.6,.85,1,1.06];/* medido em ferramentas/som/luta: ver DIRECAO-DE-AUDIO.md */
+  const VOL=.46,DEGRAU=[1.2,1.2,1.23,1.11,1.05];/* medido em ferramentas/som/luta: ver DIRECAO-DE-AUDIO.md */
 
   const comeca=async()=>{if(L.toca||L.pede)return;L.pede=1;const ok=await carrega();L.pede=0;if(!ok||L.toca||!(L.nivel>0))return;abre();for(const k of FERRO)V8.abreSom(realAudio.buffers[k]);
     if(V8.trilha&&V8.trilha.para)V8.trilha.para();if(V8.musicaRara&&V8.musicaRara.toca)V8.musicaRara.para();

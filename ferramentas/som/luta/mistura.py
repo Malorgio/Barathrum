@@ -34,6 +34,19 @@ def passa(x, f0, Q=.4):
     """passa-baixa do Web Audio (Q em dB), pela resposta em frequência"""
     w0 = 2 * np.pi * f0 / SR; al = np.sin(w0) / (2 * 10 ** (Q / 20)); c = np.cos(w0); b = np.array([(1 - c) / 2, 1 - c, (1 - c) / 2]); a = np.array([1 + al, -2 * c, 1 - al])
     n = len(x) + 8192; w = np.exp(-2j * np.pi * np.arange(n // 2 + 1) / n); H = (b[0] + b[1] * w + b[2] * w * w) / (a[0] + a[1] * w + a[2] * w * w); return np.fft.irfft(np.fft.rfft(x, n) * H, n)[:len(x)]
+def filtra(x, n):
+    """qualquer filtro do Web Audio em série: highpass, lowshelf, peaking, highshelf"""
+    w0 = 2 * np.pi * n['f'] / SR; c, sn = np.cos(w0), np.sin(w0); A = 10 ** (n['db'] / 40); tp = n['ft']
+    if tp == 'highpass': al = sn / (2 * 10 ** (n['q'] / 20)); b = [(1 + c) / 2, -(1 + c), (1 + c) / 2]; a = [1 + al, -2 * c, 1 - al]
+    elif tp == 'peaking': al = sn / (2 * n['q']); b = [1 + al * A, -2 * c, 1 - al * A]; a = [1 + al / A, -2 * c, 1 - al / A]
+    else:
+        al = sn / 2 * 2 ** .5; k = 2 * A ** .5 * al; g = 1 if tp == 'lowshelf' else -1
+        b = [A * ((A + 1) - g * (A - 1) * c + k), g * 2 * A * ((A - 1) - g * (A + 1) * c), A * ((A + 1) - g * (A - 1) * c - k)]; a = [(A + 1) + g * (A - 1) * c + k, -g * 2 * ((A - 1) + g * (A + 1) * c), (A + 1) + g * (A - 1) * c - k]
+    m = x.shape[-1] + 16384; w = np.exp(-2j * np.pi * np.arange(m // 2 + 1) / m); H = (b[0] + b[1] * w + b[2] * w * w) / (a[0] + a[1] * w + a[2] * w * w); return np.fft.irfft(np.fft.rfft(x, m) * H, m)[..., :x.shape[-1]]
+def serie(x, i):
+    n = nos[i]
+    while n['para'] and nos[n['para'][0]]['tipo'] == 'filtro': n = nos[n['para'][0]]; x = filtra(x, n)
+    return x
 grupos = {}
 for n in D['nos']:
     if n['tipo'] != 'fonte' or 'b' not in n: continue
@@ -44,11 +57,11 @@ for n in D['nos']:
 seco = np.zeros((2, N)); molha = np.zeros((2, N)); partes = {}
 for g, x in grupos.items():
     x = x * curva(nos[g]['g'], 0, N); q = nos[nos[g]['para'][0]]; x = passa(x, q['f']); p = nos[q['para'][0]]; an = (p['p'] + 1) * np.pi / 4; y = np.stack([x * np.cos(an), x * np.sin(an)]); seco += y; bus = p['para'][0]
-    if len(p['para']) > 1: molha += y * nos[p['para'][1]]['g'][-1][2]
-B = curva([e for e in nos[bus]['g']], 0, N); rng = np.random.default_rng(3); M = int(SR * 2.2)
+    if len(p['para']) > 1: molha += y * nos[p['para'][1]]['g'][-1][2]; me = nos[p['para'][1]]['para'][0]
+B = curva([e for e in nos[bus]['g']], 0, N); molha = serie(molha, me); rng = np.random.default_rng(3); M = int(SR * 2.2)
 IR = rng.uniform(-1, 1, (2, M)) * (1 - np.arange(M) / M) ** 3.2 * np.minimum(1, np.arange(M) / 600); IR /= np.sqrt((IR ** 2).sum() / 2) / 1  # o ConvolverNode normaliza a energia
 ec = np.stack([passa(fir(molha[c], IR[c]), 2600) for c in (0, 1)]) * .2 * B
-ent = seco * B * 1.7 + ec * 2.0 * 1.0
+ent = serie(seco * B, bus) * 1.7 + ec * 2.0 * 1.0
 """mesa de 60b: dois compressores (com o ganho de volta do Chrome) e a trava"""
 def comp(x, thr, knee, ratio, at, rel):
     lv = np.abs(x).max(0); m = N // 64; pk = lv[:m * 64].reshape(m, 64).max(1); db = 20 * np.log10(pk + 1e-9); over = db - thr
