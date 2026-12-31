@@ -55,7 +55,12 @@
     '#hx:has(.barra12) .cruz,#hx:has(.barra12) .c2,#hx:has(.barra12) .c4{display:none!important}' +
     '#hx .barra12 .alm{background:#000!important;padding:0!important;overflow:hidden}' +
     '#hx .barra12 .alm small{display:none!important}' +
-    '#hx .barra12 .alm img{position:absolute!important;inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important}';
+    '#hx .barra12 .alm img{position:absolute!important;inset:4%!important;width:92%!important;height:92%!important;object-fit:contain!important}' +
+    /* casas sem item levemente mais translúcidas (número/borda ficam) */
+    '.mz .c.vz{background:rgba(7,7,6,.16)!important}' +
+    '.mz .ci .c.vz{background:rgba(7,7,6,.18)!important}' +
+    '#hx .barra12 .nada,#hx .barra12 .casa-vazia{background:rgba(8,7,6,.3)!important}' +
+    '#hx .barra12>*:has(>.sl.nada){background:rgba(0,0,0,.35)!important}';
   (document.head || document.documentElement).appendChild(st);
 
   function lume() {
