@@ -18,6 +18,26 @@
   const fr=document.createElement('div');fr.id='v8frase';fr.innerHTML='<b></b><i></i>';document.body.appendChild(fr);
   const frase=(t,ms)=>{fr.firstChild.textContent=t;fr.classList.add("ve");document.body.classList.add("v8frase");clearTimeout(fr._t);fr._t=setTimeout(()=>{fr.classList.remove("ve");setTimeout(()=>document.body.classList.remove("v8frase"),1400);},ms);};
 
+  /* "A Morte não garante fuga" (pedido de Felipe, 31/12): a mesma letra de fumaça de "A névoa te levou", em Cinzel
+     caixa alta, mas em cor de osso e sem a névoa que fecha a vista: junta, fica e evapora por cima do mundo.
+     Sem placa ou com movimento reduzido, a frase de antes, só aparecendo e sumindo. */
+  const TF={preto:[0,1],junta:[.25,1.85],desfaz:3.5,leva:2.3},OSSO=[.89,.85,.76];
+  const fumo=document.createElement('div');fumo.id='v8fumo';fumo.setAttribute('aria-hidden','true');document.body.appendChild(fumo);
+  {const c=document.createElement('style');c.textContent=`#v8fumo{position:fixed;inset:0;z-index:40;display:none;pointer-events:none}
+  #v8fumo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #v8fumo p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:600 min(8vh,5.4vw)/1.1 Cinzel,serif;letter-spacing:.06em;text-indent:.06em;color:#e3d9c2}`;document.head.appendChild(c);}
+  let LF=null,fumando=0;
+  const fumaca=(t_,ms)=>{const F=t_.toLocaleUpperCase('pt-BR');
+    if(!V8.letraDeFumaca||document.body.classList.contains('v8cal'))return frase(t_,ms);
+    if(!LF||LF.frase!==F){LF=V8.letraDeFumaca({frase:F,cor:OSSO,nevoa:0,T:TF,veu:fumo});LF.frase=F;}
+    const t0=performance.now(),eu=++fumando;fumo.style.display='block';document.body.classList.add('v8frase');
+    const laco=()=>{if(eu!==fumando)return;const t=(performance.now()-t0)/1000;LF.pinta(t);
+      if(t<TF.desfaz+TF.leva+.15)requestAnimationFrame(laco);else{fumo.style.display='none';document.body.classList.remove('v8frase');}};
+    laco();};
+  /* para a prova sem tela: pinta um instante fixo, sem correr o relógio */
+  fumaca.instante=(t_,t)=>{const F=t_.toLocaleUpperCase('pt-BR');if(!LF||LF.frase!==F){LF=V8.letraDeFumaca({frase:F,cor:OSSO,nevoa:0,T:TF,veu:fumo});LF.frase=F;}fumando++;fumo.style.display='block';LF.pinta(t);return LF.modo;};
+  V8.fumacaDaFogueira=fumaca;
+
   const fogo=()=>{const b=typeof bfSpot!=='undefined'?bfSpot:{x:0,z:0};return b;};
   const viraProFogo=()=>{const b=fogo(),dx=b.x-player.pos.x,dz=b.z-player.pos.z;if(Math.hypot(dx,dz)<.2)return;
     const y=Math.atan2(dx,dz);player.yaw=y;if(P&&P.g)P.g.rotation.y=y;};
@@ -34,7 +54,7 @@
   /* morte: acorda sentado ao lado do fogo e levanta devagar */
   const _m=V8.morte;
   if(_m)V8.morte=function(volta){_m(()=>{volta();sentado=true;trava=player.pos.clone();trava.em=player.zone;viraProFogo();A().toca(P,'GroundSit_Idle_Loop',{entra:.01});
-    setTimeout(()=>{levanta(.75);frase('A Morte não garante fuga',4600);},900);});};
+    setTimeout(()=>{levanta(.75);fumaca('A Morte não garante fuga',4600);},900);});};
 
   /* enquanto houver pose, o corpo não sai do lugar */
   const _p=V8.poseAll;
