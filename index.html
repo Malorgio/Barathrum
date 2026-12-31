@@ -114828,6 +114828,11 @@ html body #marketBox .v8m .v8fi .fl{margin:12px auto!important;font-size:17px!im
 html body #marketBox .v8fi dd u,html body .mz .fi dd u{position:static!important;display:block!important;width:120px!important;height:2px!important;margin:5px 0 0 auto!important;background:rgba(205,191,159,.16)!important;border:0!important}
 html body #marketBox .v8fi dd u b,html body .mz .fi dd u b{display:block!important;height:100%!important;background:#a98755!important;margin:0!important}
 html body #marketBox .v8m .v8ac{margin:0 -33px;padding:14px 33px 18px}
+/* minimapa: os dois botões saem do aro e ficam no canto direito, na linha do N, com a tecla embaixo de cada um.
+   Ficam no mesmo lugar com o mapa pequeno, grande ou escondido. */
+html body #hx .mm .bt{left:auto!important;bottom:auto!important;right:calc(14px - 3vw)!important;top:calc(var(--u)*-.9)!important;width:auto;height:auto;display:flex;gap:calc(var(--u)*1)}
+html body #hx .mm .bt button,html body #hx.mmN .mm .bt button:nth-child(2){position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;flex:0 0 auto}
+html body #hx .mm .bt b{right:auto!important;left:50%!important;top:calc(100% + var(--u)*.45)!important;transform:translateX(-50%)!important;font:500 calc(var(--u)*1.2)/1 var(--b-f-num),sans-serif!important}
 `;
   (document.head || document.documentElement).appendChild(st);
   if (window.V8ui) V8ui.porUltimo(st);
