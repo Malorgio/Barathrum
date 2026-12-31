@@ -31,15 +31,26 @@ A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá s
 
 | Estado | 1 | 2 | 3 |
 |---|---|---|---|
-| Frio | azul pálido, gelo nos cantos; calafrio, vento na roupa | penas de gelo pela beira, beira turva; dente batendo | moldura grossa de gelo, meio mais escuro; fôlego fraco, coração lento |
-| Água e sujeira | gotas finas e pó; pingo | fios que escorrem, respingo de lama embaixo; passo em poça | lama esfregada nos cantos, beira borrada; passo pesado na lama |
+| Frio | azul pálido, gelo nos cantos; um fôlego gelado, vento na roupa | penas de gelo pela beira, beira turva; dente batendo | moldura grossa de gelo, meio mais escuro; fôlego fraco, coração lento |
+| Água e sujeira | gotas finas e pó; pingo | fios que escorrem, respingo de lama embaixo; pingo, passo em poça ou na lama | lama esfregada nos cantos, beira borrada; passo pesado na lama |
 | Fome | cor desbota, beira escurece; ronco leve | quase sem cor, canto fechado; ronco | visão de túnel, meio lavado; coração surdo, zumbido baixo |
 | Sede | âmbar, tremor de calor leve; fôlego seco | onda de calor, contraste queimado; fôlego seco e forte | claro que estoura, visão dupla, barro rachado na beira; coração acelerado |
-| Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses, calafrio | visão ondulada, cores separadas; tosse em cadeia, zumbido, sussurro, mundo abafado |
+| Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses | visão ondulada, cores separadas; duas tosses, sussurro, mundo abafado |
 | Armadura de metal | chapa que estala | chapa e corrente que soltam, chacoalho a cada golpe levado | a peça parte e cai, malha solta no passo |
 | Couro e pano | costura que range | rasgo | rasgo fundo e fivela que cai |
 
-A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Os estados somam. No perigo os sons do corpo calam, para a criatura ser ouvida.
+A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Na imagem os estados somam. No som, não.
+
+### Regra do som (Felipe, 31/12): ilustra e não cansa
+
+1. **Um sinal quando a fase piora.** Na fase 1 é o único.
+2. **Depois, só o dono fala.** Dono é o estado de fase mais alta; no empate, doença, frio, sede, fome, água e sujeira. Os outros dão um sinal baixo ao piorar e calam; com o dono na fase 3, nem isso.
+3. **Volta cada vez mais rara.** De 55 a 110 s na primeira vez, até o triplo disso enquanto nada muda. Nunca dois sinais em menos de 22 s.
+4. **Nada fica tocando.** O coração dá umas nove batidas ao entrar na fase 3 e cinco quando o sinal volta; vento, zumbido e sussurro baixam para um quinto em meio minuto; o abafado da febre dura 40 s.
+5. **No pé, um som só**, o mais forte entre lama, poça e malha solta: dez passos para dar a notícia, depois um em sete (um em dezesseis na malha).
+6. **No perigo, silêncio**, para a criatura ser ouvida.
+
+A gravação de mãos se esfregando saiu do frio, inclusive do calafrio antigo. Em simulação de 10 minutos parado, doença 3 foi de 156 sinais para 10, e frio, fome e sede juntos de 81 para 5 (`X.log` em `V8.corpoTela.som` mostra o que tocou).
 
 ## Custo
 
