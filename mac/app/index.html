@@ -97835,7 +97835,7 @@ trilhas:{
     if(bus)bus.gain.setTargetAtTime(vol()*(V8.nado&&V8.nado.sub>.5?.3:1)*(V8.pausa?.35:1)*(narration&&narration.active?.35:1)*(V8.calaT>0?.05:1),t,.4);
     if(L.toca){if(vivos.length&&(p||player.dead))apaga(1.5);else if(vivos.length&&(M.toca||T&&T.toca))apaga(4);else if(fim&&t>fim+.4){vivos=[];solta();}
       /* as outras duas esperam esta acabar e um silêncio depois dela */if(T)T.falta=Math.max(T.falta,60);M.falta=Math.max(M.falta,75);return;}
-    if(p){L.falta=Math.max(L.falta,50);return;}if(M.toca||T&&T.toca){L.falta=Math.max(L.falta,50);acabou=t;return;}if(vol()<=.01||V8.pausa)return;
+    if(p){L.falta=Math.max(L.falta,50);return;}/* o som de descoberta (89zz3e-descoberta) toca primeiro; a trilha da cidade vem depois dele */if(V8.descoberta&&V8.descoberta.toca){L.falta=Math.max(L.falta,20);return;}if(M.toca||T&&T.toca){L.falta=Math.max(L.falta,50);acabou=t;return;}if(vol()<=.01||V8.pausa)return;
     const n=L.daqui(),h=L.agora(dayCycle.hour);if(!n){L.lugar='';return;}
     /* chegar a uma cidade e virar a hora chamam a trilha mais cedo, nunca em cima da anterior */
     if(n!==L.lugar){if(LUGAR[n]&&Object.values(CIDADE).includes(n)&&!(t-visto[n]<600)){L.falta=Math.min(L.falta,Math.max(10+R()*10,60-(t-acabou)));visto[n]=t;}L.lugar=n;}
