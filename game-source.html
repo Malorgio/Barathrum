@@ -1379,7 +1379,7 @@ function capture(){
   const el=document.getElementById('capture');el.classList.remove('hidden');
   setTimeout(()=>{
     player.souls=0;soulEl.textContent='0';
-    player.zone='vila';player.pos.set(0,0,7);player.yaw=Math.PI;camYaw=Math.PI;
+    player.zone='vila';{const c=(window.__v8&&window.__v8.chegadaAldermere)||{x:0,z:7,yaw:Math.PI};player.pos.set(c.x,0,c.z);player.yaw=c.yaw;camYaw=c.yaw;}
     player.hp=player.maxHp;player.st=player.maxSt;player.pain=20;player.bleed=0;player.wet=0;
     spawnEnemies();spawnZoneEnemies();
     setTimeout(()=>{el.classList.add('hidden');capturing=false;
@@ -6650,7 +6650,7 @@ addEventListener('keydown',e=>{
  b.onclick=()=>toggleSpecial();document.body.appendChild(b);}
 
 /* ---- exploração por condições + cansaço (sem captura automática) ---- */
-let entityStrikeT=20,farWarnT=0;
+let farWarnT=0;
 const _updateSurvival=updateSurvival;
 updateSurvival=function(dt){
   _updateSurvival(dt);
@@ -6682,16 +6682,6 @@ updateSurvival=function(dt){
       if(dist>120&&farWarnT<=0){farWarnT=45;
         flashPrompt(player.lit?'A névoa aperta, mas a luz segura. Continue preparado.'
           :'Sem luz, o frio e as coisas da névoa chegam perto.');}
-      // entidades são perigo, não muro: atacam quem está exposto na borda
-      entityStrikeT-=dt;
-      if(dist>145&&entityStrikeT<=0){
-        entityStrikeT=16+Math.random()*14;
-        const exposed=!player.lit||player.cold>70||player.fatigue>75;
-        if(exposed){dryThud();damagePlayer(9+far*7,{trueDmg:false});
-          player.pain=Math.min(100,player.pain+14);
-          flashPrompt('Algo na névoa te alcançou. Luz, calor e descanso — ou volte.');}
-        else flashPrompt('Vultos recuam da sua luz. Por enquanto.');
-      }
     }
   }
 };
@@ -8554,7 +8544,7 @@ function resetNewGameState(){
   player.socialDiscount=1;player.trust=0;player.souls=0;
   player.hp=100;player.maxHp=100;player.st=100;player.maxSt=100;
   player.hunger=88;player.thirst=86;player.cold=18;player.pain=0;player.bleed=0;
-  player.fatigue=12;player.zone='vila';player.pos.set(0,0,7);player.yaw=Math.PI;camYaw=Math.PI;
+  player.fatigue=12;player.zone='vila';{const c=(window.__v8&&window.__v8.chegadaAldermere)||{x:0,z:7,yaw:Math.PI};player.pos.set(c.x,0,c.z);player.yaw=c.yaw;camYaw=c.yaw;}
   ownedWeapons.clear();ownedWeapons.add('espada');ownedWeapons.add('funda');
   ownedArmors.clear();ownedArmors.add('trapos');
   player.weapon='espada';player.armor='trapos';

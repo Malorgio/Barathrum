@@ -134,7 +134,12 @@ lumia:{
     const _rm=renderMarket;renderMarket=function(){if(na&&marketOpen){enche();/* comprar aqui não mexe no preço da praça da ilha */Object.assign(market.prices,praca);}_rm.apply(this,arguments);if(!na||!marketOpen)return;const el=document.getElementById('marketBox'),ab=el&&el.querySelector('.ab'),f=el&&el.querySelector('.ca p');if(!ab)return;
       if(f)for(const[re,s]of DIZ){const m=f.textContent.match(re);if(m){f.textContent=s.replace('$1',m[1]||'');break;}}
       for(const s of el.querySelectorAll('.v8l'))s.querySelectorAll('small').forEach((q,i)=>{q.textContent=i?'':NOMR[rar(s.dataset.k)]||'';});
-      ab.style.flexWrap='wrap';ab.innerHTML=GR.map(g=>'<button class="v8f'+(g[0]===cat?' on':'')+'" data-g="'+g[0]+'">'+g[1]+'</button>').join('');ab.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{cat=b.dataset.g;renderMarket();const l=el.querySelector('.v8li');if(l)l.scrollTop=0;});};
+      /* preserva as abas Na banca / Vender do seu (nos com handler do
+         renderMarket); categorias entram depois, so no lado comprar */
+      ab.style.flexWrap='wrap';const vendendo=!!ab.querySelector('[data-l="v"].on');
+      if(!vendendo&&!ab.querySelector('[data-g]')){const sep=document.createElement('span');sep.textContent='·';sep.style.opacity='.5';ab.appendChild(sep);
+        for(const g of GR){const b=document.createElement('button');b.className='v8f'+(g[0]===cat?' on':'');b.dataset.g=g[0];b.textContent=g[1];
+          b.onclick=()=>{cat=g[0];renderMarket();const l=el.querySelector('.v8li');if(l)l.scrollTop=0;};ab.appendChild(b);}}};
     const NOMR={comum:'comum',incomum:'incomum',raro:'raro',epico:'épico',unico:'único',lendario:'único'};
     LU.loja={justo,grupo,GR,poe:c=>{cat=c;renderMarket();},revenda};
     E(0,37.1,2.8,'Ver o que o Profeta tem',()=>V8.abreLoja('profeta'),noAlto);}

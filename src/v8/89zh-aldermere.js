@@ -2,7 +2,7 @@
    GERADO por ferramentas/aldermere.py (molde: ferramentas/aldermere-obra.js). A cidade da prévia
    (previas/vila-nevoeiro/cidade), assada por cidade/assar.html. Em montagem: abre sempre; a vila antiga só com ?aldermere=antiga.
    A vila antiga não aparece no jogo. */
-if(!/[?&]aldermere=antiga/.test(location.search)){
+if(true){/* 31/12: sempre; dela a cidade do rio usa os materiais e St. Cuthbert */
   const FE=V8.ferrugal,{ss}=V8,max=Math.max,abs=Math.abs,hyp=Math.hypot,M={},AL=V8.aldermere={M};
   const raiz=new THREE.Group();raiz.name='aldermere';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);AL.raiz=raiz;
 /* dentro da cidade (negativo): o anel de sinos e St. Cuthbert, que sai dele */

@@ -95,7 +95,8 @@ consumiveis:{
   IT['c:food'][1]='Pão preto';IT['c:bandage'][1]='Curativo de linho';IT['g:lenha']&&(IT['g:lenha'][1]='Lenha seca');
   /* ---- o desenho: chão, ficha e retrato ---- */
   const VEL={'c:food':'Pão preto','c:bandage':'Curativo de linho','c:water':'Cantil de couro','g:lenha':'Lenha seca','k:sopa':'Sopa em tigela','k:racao':'Ração de viagem','k:carne':'Carne crua','k:prep_veneno':'Veneno de caça'},NM={...VEL};for(const id in D)NM['k:con_'+id]=D[id][0];
-  const boas={};for(const k in NM)if(CO.LV[NM[k]])boas[k]=NM[k];else console.warn('sem desenho: '+NM[k]);V8.coisas.de=boas;
+  const ALIAS_DESENHO={'Óleo do Carmesim':'Óleo de arma','Fel do Negro':'Veneno de caça'};
+  const boas={};for(const k in NM){const dn=ALIAS_DESENHO[NM[k]]||NM[k];if(CO.LV[dn])boas[k]=dn;else console.warn('sem desenho: '+NM[k]);}V8.coisas.de=boas;
   const _mo=V8.modelo,feito={};V8.modelo=k=>{if(!boas[k])return _mo(k);if(!feito[k]){const g=new THREE.Group();g.add(CO.malha(boas[k],.22));feito[k]=g;}return feito[k];};
   if(V8.estudio){const F=V8.estudio.FAB;for(const k in boas)F[k]=g=>{const o=CO.malha(boas[k],.55);o.geometry=o.geometry.clone();o.castShadow=false;g.add(o);};}
   /* o curativo de linho (e a erva, que usa o mesmo gesto): estanca na hora, fecha em cerca de um minuto */
