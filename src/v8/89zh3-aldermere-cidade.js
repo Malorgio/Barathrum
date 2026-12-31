@@ -3,6 +3,9 @@
    muralha, casa e praça. No jogo desde 26/12. Materiais e St. Cuthbert vêm da obra de 89zh. */
 if(V8.ALDRIO){
   const P=V8.planta,{ss,mix,clamp}=V8,AL=V8.aldermere,M=AL.M,hyp=Math.hypot,abs=Math.abs,max=Math.max,min=Math.min,PI=Math.PI,CR=V8.cidadeRio={};
+  /* 31/12, Felipe: a chegada de Aldermere (teleport e captura) era a praça da vila velha, (0, 7), que na cidade do rio cai dentro de uma casa e prende o jogador e o cão.
+     Agora é o cais da margem norte, de frente para St. Cuthbert do outro lado do rio, com a ponte à esquerda */
+  V8.chegadaAldermere={x:83,z:-92,yaw:Math.atan2(9,110),n:'o cais de Aldermere, de frente para St. Cuthbert'};
   const raiz=new THREE.Group();raiz.name='aldermereRio';raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);CR.raiz=raiz;
   let sem=90210;const R=()=>{sem=(Math.imul(sem,1664525)+1013904223)>>>0;return sem/4294967296;};
   const V=(x,y,z)=>new THREE.Vector3(x,y,z);
