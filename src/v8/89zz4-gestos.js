@@ -11,8 +11,8 @@ gestos:{
   const DN=V(0,-1,0),CY=V(0,1,0),gI=new THREE.Matrix4(),gQi=Q(),tm=new THREE.Matrix4(),q1=Q(),q2=Q(),q3=Q(),q4=Q(),v1=V(),v2=V(),v3=V(),v4=V(),v5=V(),v6=V(),um=V(1,1,1);
   const J=()=>P.J,moldura=()=>{P.g.updateMatrixWorld(true);gI.copy(P.g.matrixWorld).invert();P.g.getWorldQuaternion(gQi).invert();};
   /* braço até um ponto (no espaço do corpo). polo: para onde vai o cotovelo */
-  function braco(dir,x,y,z,w,punho=0,px=.55,py=-1,pz=-.35){if(w<.005)return;const j=J(),arm=dir?P.armR:P.armL,el=dir?j.elbowR:j.elbowL,wr=dir?j.wristR:j.wristL,s=dir?1:-1;arm.updateWorldMatrix(true,false);
-    const S=v1.setFromMatrixPosition(arm.matrixWorld).applyMatrix4(gI),L1=el.position.length(),L2=wr.position.length()+.085,h=v2.set(x,y,z).sub(S),d=clamp(h.length(),.16,(L1+L2)*.995);h.normalize();
+  function braco(dir,x,y,z,w,punho=0,px=.55,py=-1,pz=-.35,macio=0){if(w<.005)return;const j=J(),arm=dir?P.armR:P.armL,el=dir?j.elbowR:j.elbowL,wr=dir?j.wristR:j.wristL,s=dir?1:-1;arm.updateWorldMatrix(true,false);
+    const S=v1.setFromMatrixPosition(arm.matrixWorld).applyMatrix4(gI),L1=el.position.length(),L2=wr.position.length()+.085,h=v2.set(x,y,z).sub(S),al=h.length(),mx=L1+L2,fo_=mx*macio,/* macio: perto do alcance o braço estica aos poucos, sem estalar o cotovelo */d=macio&&al>mx-fo_?mx*.998-fo_*Math.exp(-(al-mx+fo_)/fo_):clamp(al,.16,mx*.995);h.normalize();
     const pl=v3.set(px*s,py,pz);pl.addScaledVector(h,-pl.dot(h)).normalize();const ca=clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1),sa=Math.sqrt(1-ca*ca);
     const up=v4.copy(h).multiplyScalar(L1*ca).addScaledVector(pl,L1*sa),fo=v5.copy(h).multiplyScalar(d).sub(up).normalize();up.normalize();
     arm.parent.getWorldQuaternion(q1).premultiply(gQi).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);q2.setFromUnitVectors(DN,up);q3.copy(q2).invert();const lo=v6.copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(CY,Math.atan2(lo.x,lo.z)));
@@ -77,7 +77,7 @@ gestos:{
     /* o golpe já começou por outro caminho: a arma está na mão */if(player.atkT>0&&A.fora){A.u=A.alvo=1;A.st='mao';A.fora=false;}
     if(!gesto&&A.st==='guardada'&&(player.charging||player.blocking||V8.aponta)){A.st='mao';A.sacar(true);}
     /* o gesto pede a mão livre: a arma vai para o lugar e volta quando ele acaba */
-    const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?.42:A.tmp?.50:.72;A.som=0;}A.tmp=gesto?1:A.u<1?A.tmp:0;
+    const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?gesto.d.dur||.42:A.tmp?A.tmp>1?.85:.50:.72;A.som=0;}A.tmp=gesto?gesto.d.dur?2:1:A.u<1?A.tmp:0;
     A.u=A.alvo?Math.min(1,A.u+dt/A.dur):Math.max(0,A.u-dt/A.dur);A.fora=A.u<1;
     if(A.ped){A.ped.t-=dt;const p=A.ped;if(!A.fora){A.ped=null;_ta(p.h,p.c);}else if(p.t<0||player.hurtT>.1)A.ped=null;}
     A.aberta=A.fora&&A.u<PEGA&&!(gesto&&gesto.d.prop);if(!A.fora)return;
