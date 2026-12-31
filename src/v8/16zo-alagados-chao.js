@@ -66,7 +66,7 @@ alagados:{
   const natural=groundH;
   const chao=(P,x,z,d)=>{if(d<=0){const h=P.L+dentro(P,x,z,d);if(d<-5)return h;return mix(P.L+.10,h,ss(0,-5,d));}
     /* fora: a terra desce mansa até a água, e a encosta natural volta aos poucos. A estrada não se mexe */
-    const g=natural(x,z),r=I.trilha(x,z)[0],up=P.L+.10+Math.min(d,14)*.035+Math.max(0,d-8)*.17,dn=P.L+.10+Math.min(d,30)*.022;let h=clamp(g,dn,up);h=mix(h,g,ss(70,150,d));h=mix(g,h,ss(9,34,r));return h;};
+    const g=natural(x,z),r=I.trilha(x,z)[0],up=P.L+.10+Math.min(d,14)*.035+Math.max(0,d-8)*.17,dn=P.L+.10+Math.min(d,30)*.022;let h=clamp(g,dn,up);/* onde a margem foi nivelada pela conta (h longe de g), a terra ganha onda baixa, só para cima, e nunca na beira d'água (31/12: nenhum chão perfeitamente plano) */h+=ss(0,.25,Math.abs(h-g))*ss(1.5,9,d)*(.16*noise(x*.07+1,z*.07+4)+.06*noise(x*.23+7,z*.23+2));h=mix(h,g,ss(70,150,d));h=mix(g,h,ss(9,34,r));return h;};
   /* {P, d, h}: lugar, metros até a beira e altura acima da água */
   const ver=(x,z)=>{const P=lug(x,z);if(!P)return null;const d=P.beira(x,z);return d>150?null:[P,d];};
   const A=V8.alagado={LUG,natural,antes:natural,cala:v=>{calado.v=v;},lug,
