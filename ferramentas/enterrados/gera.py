@@ -16,7 +16,7 @@ donos = r"""const T=V8.territorio;if(!window.__DON){const L=[];for(let i=-56;i<5
 
 def terr(s, b, S=None, NL=None, TOP=0):
     js = donos + r"""
-const S=%d,FA=%d,B0=%d,NL=%d,TOP=%d;const meus=(TOP?__DON.slice(0,TOP):__DON).filter((_,k)=>k%%S===FA).slice(B0*NL,B0*NL+NL);const out=[];
+const S=%d,FA=%d,B0=%d,NL=%d,TOP=%d,SO=window.__SO||'';const meus=(TOP?__DON.slice(0,TOP):__DON).filter(d=>!SO||d.e===SO).filter((_,k)=>k%%S===FA).slice(B0*NL,B0*NL+NL);const out=[];
 for(const d of meus){try{T.recolheTudo();const c=T.cel(d.i,d.j);c.vz=0;c.m=0;T.andou=1e4;for(const h of[d.hora==='n'?23.2:11,11,23.2,6.5,19]){setDayHour(h);if(!T.naHora||T.naHora(d))break;}
  let p=null;for(let k=0;k<16&&!p;k++){const a=k*.393,X=d.x+Math.sin(a)*118,Z=d.z+Math.cos(a)*118;if(groundH(X,Z)>V8.ilha.MAR+1&&!terrainAt('vila',X,Z).water)p=[X,Z];}
  if(!p){out.push({d:d.e,i:d.i,j:d.j,nada:'sem lugar para chegar'});continue;}const yaw=Math.atan2(p[0]-d.x,p[1]-d.z);await vaiA(p[0],p[1],yaw);camYaw=player.yaw=yaw;camPitch=.1;
@@ -67,6 +67,8 @@ for(const[x,z]of G.slice(%d,%d)){setDayHour(11);await vaiA(x+2,z+2,0);await w2(7
         R['enterrados2-terr-%d' % s2] = [ini()] + [terr(s2, b, S=2, NL=5, TOP=44) for b in range(5)] + [resumo()]
     R['enterrados2-lutas'] = [ini()] + [fixo(b) for b in range(6)] + [resumo()] + [foto(k) for k in range(4)]
     R['enterrados2-itens'] = [ini()] + [itens(b) for b in range(5)] + [resumo()] + [foto(k) for k in range(8)] + [ukh('ukh-oasis', 4010, 2230), ukh('ukh-cova', 4215, 2485)]
+if '3' in sys.argv[1:]:
+    R['enterrados3-vazio'] = [ini(), {'js': "window.__SO='vazio';return 1", 't': 50}] + [terr(0, b, S=1, NL=3) for b in range(2)] + [resumo()]
 for s in (range(TS) if not R else []):
     R['enterrados-terr-%d' % s] = [ini()] + [terr(s, b) for b in range(6)] + [resumo()]
 if not R or 'enterrados-terr-0' in R: R['enterrados-lutas'] = [ini()] + [fixo(b) for b in range(6)] + [resumo()] + [foto(k) for k in range(6)]
