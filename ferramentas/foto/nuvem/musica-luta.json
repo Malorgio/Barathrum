@@ -11,7 +11,7 @@
   },
   {
    "n": "1-luta",
-   "js": "window.__log=[];const b=await grava(async()=>{const t0=performance.now(),nota=n=>__log.push([n,+((performance.now()-t0)/1000).toFixed(1),est().toca,L.nivel,+V8.duck.toFixed(2)]);\nawait w2(3000);nota('antes');let d=16;const e=bicho(16);prende(e,()=>d);await w2(900);nota('visto');await w2(7000);nota('cerco');d=2.2;for(let i=0;i<9;i++){await w2(1300);damageEnemy(e,8);V8.som('corteCarne',player.pos.x+1.5,player.pos.z,{v:.8});player.hurtT=.1;}nota('luta');\nconst m=[bicho(5),bicho(-5),bicho(6)];m.forEach(x=>prende(x,()=>3));for(let i=0;i<9;i++){await w2(1300);damageEnemy(m[i%3],8);player.hurtT=.1;}nota('aperto');for(const x of[e,...m]){damageEnemy(x,9999);await w2(350);}nota('mortos');await w2(1500);nota('fim');await w2(7500);nota('depois');});window.__b1=b;return{log:__log,n:b.length,...est(),er:__er,quem:por()}"
+   "js": "window.__log=[];const b=await grava(async()=>{const t0=performance.now(),nota=n=>__log.push([n,+((performance.now()-t0)/1000).toFixed(1),est().toca,L.nivel,+V8.duck.toFixed(2)]);\nawait w2(3000);nota('antes');let d=16;const e=bicho(16);prende(e,()=>d);await w2(900);nota('visto');await w2(7000);nota('cerco');d=2.2;for(let i=0;i<9;i++){await w2(1300);damageEnemy(e,5);V8.som('corteCarne',player.pos.x+1.5,player.pos.z,{v:.8});player.hurtT=.1;}nota('luta');\nconst m=[bicho(5),bicho(-5),bicho(6)];m.forEach(x=>prende(x,()=>3));for(let i=0;i<9;i++){await w2(1300);damageEnemy(m[i%3],8);player.hurtT=.1;}nota('aperto');for(const x of[e,...m]){damageEnemy(x,9999);await w2(350);}nota('mortos');await w2(1500);nota('fim');await w2(7500);nota('depois');});window.__b1=b;return{log:__log,n:b.length,...est(),er:__er,quem:por()}"
   },
   {
    "n": "2-chefe",

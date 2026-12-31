@@ -97631,7 +97631,7 @@ ventos:{
    Quatro degraus, no mesmo pulso de três em três:
      1 cerco    sopro grave e um coração de tambor: alguém viu você
      2 luta     o tambor galopa, o chocalho marca, o sopro pulsa
-     3 aperto   tambores dobrados, viradas e a corda de arco: muitos contra um, inimigo grande ou pouca vida
+     3 aperto   tambores dobrados, viradas e a corda de arco: muitos contra um, inimigo grande, pouca vida ou briga que se arrasta
      4 chefe    três golpes, pausa, três; ferro por baixo, corda em quinta. Com o chefe abaixo da metade da vida o pulso aperta
    Entra com uma pancada, sobe e desce de degrau a cada dois tempos, e acaba no tempo: vitória fecha com um golpe e a corda que some;
    quem foge ouve o tambor se afastar; na morte tudo corta. Aviso de golpe por cima dela sempre: a música cede 6 dB (docs/CHEFES.md). */
@@ -97697,7 +97697,7 @@ luta:{
   const calaFuturo=t=>{for(const w of vivos)if(w.t>t){try{w.s.stop();}catch(e){}}};
   const some=(d)=>{const t=audioCtx.currentTime;for(const w of vivos){const A=w.g.gain;if(A.cancelAndHoldAtTime)A.cancelAndHoldAtTime(t);else A.cancelScheduledValues(t);A.setTargetAtTime(0,t,d/3);try{w.s.stop(t+d*1.7);}catch(e){}}};
   const vol=()=>(settings.musica??.8)/.8;
-  const VOL=.62,DEGRAU=[.6,.6,.85,1,1.06];/* medido em ferramentas/som/luta: ver DIRECAO-DE-AUDIO.md */
+  const VOL=.46,DEGRAU=[.6,.6,.85,1,1.06];/* medido em ferramentas/som/luta: ver DIRECAO-DE-AUDIO.md */
 
   const comeca=async()=>{if(L.toca||L.pede)return;L.pede=1;const ok=await carrega();L.pede=0;if(!ok||L.toca||!(L.nivel>0))return;abre();for(const k of FERRO)V8.abreSom(realAudio.buffers[k]);
     if(V8.trilha&&V8.trilha.para)V8.trilha.para();if(V8.musicaRara&&V8.musicaRara.toca)V8.musicaRara.para();
@@ -97713,15 +97713,15 @@ luta:{
   const ganho=()=>{if(!bus)return;const d=V8.duck>.02?Math.min(1,V8.duck):0,v=VOL*DEGRAU[L.nivel||3]*vol()*settings.volume*(V8.pausa?.3:1)*(V8.nado&&V8.nado.sub>.5?.3:1)*(typeof narration!=='undefined'&&narration&&narration.active?.35:1)*(V8.calaT>0?.05:1)*(1-.5*d);bus.alvo=v;for(const G of[bus,L.saidaEco])/* o eco sai antes do volume geral: anda junto */if(G)G.gain.setTargetAtTime(v,audioCtx.currentTime,d?.09:.45);};
 
   /* ================= QUANTO PERIGO ================= devolve [degrau, chefe, raiva] */
-  let quente=0,visto=new Set(),matou=0;
+  let quente=0,arrasta=0,visto=new Set(),matou=0;
   const perigo=q=>{if(player.dead||!started)return[0,0,0];if(player.atkT>0||player.hurtT>0)quente=5;else quente-=q;let n=0,peso=0,perto=1e9,chefe=null;
     for(const e of visto)if(e.dead||e.hp<=0){matou=2.5;visto.delete(e);}
     for(const e of enemies){if(e.dead||e.gone||e.zone!==player.zone)continue;if(!(e.state==='chase'||e.atkT>0||e.slamT>0||e.grabT>0))continue;
       const bicho=e.animal;if(bicho&&!/lobo|urso|javali|cão|cao|cães|porco/i.test((e.name||'')+(e.kind||'')))continue;
       /* dragão: só depois que a luta é luta; a espreita e a chegada são do silêncio */const D=e.cr||e.ng;if(D&&!/^(luta|voo)$/.test(D.est))continue;
-      const boss=e.boss||!!D,d=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);if(d>(boss?60:30))continue;n++;visto.add(e);perto=Math.min(perto,d);peso+=bicho?.5:clamp((e.maxHp||100)/130,.7,3);if(boss)chefe=e;}
-    if(!n)return[0,0,0];if(chefe)return[4,1,chefe.hp/(chefe.maxHp||1)<.5?1:0];const vida=player.hp/(player.maxHp||1);
-    if(peso>=3||quente>0&&vida<.35)return[3,0,0];return[quente>0||perto<7?2:1,0,0];};
+      const boss=e.boss||!!D,d=Math.hypot(e.pos.x-player.pos.x,e.pos.z-player.pos.z);if(d>(boss?60:30))continue;n++;visto.add(e);perto=Math.min(perto,d);peso+=bicho?.5:e.eco?clamp((e.maxHp||100)/140,.7,3):/^(ogro|tentac)/.test(e.kind||'')?3:1;/* a vida dos soltos cresce com a região e não diz o tamanho; a de luta própria (eco) diz */if(boss)chefe=e;}
+    if(!n){arrasta=0;return[0,0,0];}if(quente>0)arrasta+=q;if(chefe)return[4,1,chefe.hp/(chefe.maxHp||1)<.5?1:0];const vida=player.hp/(player.maxHp||1);
+    if(peso>=3||quente>0&&(vida<.35||arrasta>28))/* duelo que se arrasta também sobe */return[3,0,0];return[quente>0||perto<7?2:1,0,0];};
   let tq=0,sobra=0,entra=0,desce=0,o={raiva:0};
   L.tick=dt=>{if(!audioCtx||audioCtx.state!=='running'||!realAudio.ready)return;if((tq+=dt)>=.2){const q=tq;tq=0;if(matou>0)matou-=q;
       let[n,c,r]=L.forca?[L.forca,L.forca>3?1:0,L.raiva||0]:perigo(q);if(!L.ligada||vol()<=.01)n=0;ganho();
