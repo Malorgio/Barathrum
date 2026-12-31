@@ -7,7 +7,7 @@
      3 aperto   tambores dobrados, viradas e a corda de arco: muitos contra um, inimigo grande, pouca vida ou briga que se arrasta
      4 chefe    três golpes, pausa, três; ferro por baixo, corda em quinta. Com o chefe abaixo da metade da vida o pulso aperta
    Entra com uma pancada, sobe e desce de degrau a cada dois tempos, e acaba no tempo: vitória fecha com um golpe e a corda que some;
-   quem foge ouve o tambor se afastar; na morte tudo corta. Aviso de golpe por cima dela sempre: a música cede 6 dB (docs/CHEFES.md). */
+   quem foge ouve o tambor se afastar; na morte tudo corta e fica a névoa. Aviso de golpe por cima dela sempre: a música cede 6 dB (docs/CHEFES.md). */
 luta:{
   const L=V8.musicaLuta={nivel:0,chefe:0,toca:false,forca:null,batida:0,lutas:0,atrasos:0,fim:'',erro:'',ligada:true};if(SOM_ANTIGO)break luta;
   try{L.ligada=localStorage.getItem('b-luta')!=='nao';}catch(e){}
@@ -77,7 +77,7 @@ luta:{
     L.toca=true;L.lutas++;L.fim='';batida=0;M.frase='';M.pad0=-1;sopT=0;sopFim=0;ch.sopro.gain.cancelScheduledValues(0);ch.sopro.gain.value=1;const t=audioCtx.currentTime+.04;ganho(0);for(const G of[bus,L.saidaEco])if(G){G.gain.cancelScheduledValues(0);G.gain.value=bus.alvo||0;}
     /* a pancada que abre, com a sacudida das sementes por baixo */for(const e of[...funda(0,.95),x(0,.2)])nota(e.f,e.k,t+e.t,e.r,e.v);prox=t+.004;};
   const acaba=como=>{if(!L.toca)return;L.toca=false;L.fim=como;const t=audioCtx.currentTime,p=pulso;
-    if(como==='morte'){some(.35);nota('arco','arcadaAs3',t+.5,.297*.944,.34,.9,5,.75,3.2);}/* um dó grave, meio tom abaixo do resto */
+    if(como==='morte')some(.35);/* só corta: dali em diante quem soa é a névoa (83b) */
     else if(como==='venceu'){/* fecha no próximo tempo */let q=prox-2*p;while(q<t+.06)q+=p;calaFuturo(q-.02);const z=vivos.filter(w=>w.t<=q);for(const w of z){const A=w.g.gain;A.cancelScheduledValues(q);A.setTargetAtTime(0,q,.5);try{w.s.stop(q+2.6);}catch(e){}}
       for(const e of funda(0,1))nota(e.f,e.k,q+e.t,e.r,e.v);if(L.chefe)nota('ferro','armaMetalGrave1',q,.44,.22);ch.sopro.gain.cancelScheduledValues(q);ch.sopro.gain.setValueAtTime(1,q);nota('sopro','didge4',q,1.006,.34,.05,4.6,0,4);
       nota('arco','arcadaAs3',q+.05,.297,.42,.12,6.2,.75,5);nota('arcoAlto','arcadaAs3',q+.1,.595,.15,.3,3.4,.7,2.8);nota('arco','arcadaE4',q+.05,.315,.2,.12,5.2,.8,4.2);}

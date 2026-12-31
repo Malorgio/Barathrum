@@ -162,7 +162,7 @@ Pedido de Felipe: "Uma mais dramática para combate". Desde 28/12 a luta não ti
 | 3 aperto | três ou mais, um inimigo grande, menos de 35% de vida no meio da briga, ou briga de mais de 28 s | tambores dobrados, viradas e corda de arco |
 | 4 chefe | chefe em luta (e dragão, só depois que a luta começa) | três golpes, pausa, três; ferro grave por baixo; corda em quinta. Abaixo de metade da vida do chefe o pulso aperta |
 
-- **Entrada e saída:** entra com uma pancada, cerca de meio segundo depois de o inimigo partir para cima. Sobe em até dois segundos e só desce depois de quatro. Vitória: um golpe no tempo e a corda que some em seis segundos. Fuga: o tambor se afasta em cinco. Morte: corta, e fica uma corda só.
+- **Entrada e saída:** entra com uma pancada, cerca de meio segundo depois de o inimigo partir para cima. Sobe em até dois segundos e só desce depois de quatro. Vitória: um golpe no tempo e a corda que some em seis segundos. Fuga: o tambor se afasta em cinco. Morte: corta, e fica só o som da névoa da tela de morte.
 - **Fôlego:** uma frase de corda em quatro é só tambor, para luta longa não cansar.
 - **Perigo primeiro:** a cada ameaça ela cede 6 dB, como pede a ficha de chefes. Vai pelo canal `tela` da mesa porque o canal `musica` recua 16 dB e ela sumiria a cada golpe.
 - **Ambiente:** a música do mundo e a rara continuam se calando sozinhas pela regra de antes (`V8.trilha.luta()`).

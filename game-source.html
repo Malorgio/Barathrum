@@ -36,8 +36,6 @@
   #saveMsg:empty{display:none}
   #saveMsg.erro{color:#e08a7d}
   .controls{margin-top:28px;font-size:12px;line-height:1.9;letter-spacing:.14em;color:rgba(216,210,196,.6);text-align:center;text-transform:uppercase;padding:0 20px}
-  #death{background:rgba(0,0,0,.55)}
-  #death .logo{color:#8f1622;letter-spacing:.3em;text-shadow:0 0 44px rgba(143,22,34,.6)}
   /* Mobile */
   #joy{position:fixed;left:26px;bottom:74px;width:118px;height:118px;border:1px solid rgba(216,210,196,.28);border-radius:50%;z-index:6;display:none;touch-action:none}
   #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(216,210,196,.16);border:1px solid rgba(216,210,196,.4)}
@@ -352,7 +350,6 @@ html,body{background:var(--cm-void);color:var(--cm-text);font-family:var(--cm-f-
 #narrTxt{color:var(--cm-title);font-family:var(--cm-f-ui);line-height:1.6;text-shadow:var(--cm-carve)}
 #tip span{color:var(--cm-text)}
 .overlay{background:radial-gradient(60% 46% at 50% 100%,rgb(94 22 24/.30),transparent),radial-gradient(ellipse at 50% 62%,rgba(26,16,16,.35),rgba(6,5,4,.92) 78%)}
-#death .logo{color:var(--cm-blush);text-shadow:0 0 26px rgb(122 29 31/.6),var(--cm-carve)}
 #saveMsg{color:var(--cm-meta);font-family:var(--cm-f-ui)}#saveMsg.erro{color:var(--cm-blush)}
 
 /* toque: placas redondas de ferro, foco carmesim só no ataque */
@@ -598,8 +595,7 @@ body{font-family:var(--cm-f-ui)}
 <div id="narr"><div class="barTop"></div><div id="narrTitle">BARATHRUM</div>
 <button id="narrSkip">PULAR ▸▸</button>
 <div class="barBot"><div id="narrTxt"></div></div></div>
-<div class="overlay hidden" id="death"><div class="logo">A névoa te levou</div>
-<div class="sub">e a fogueira te espera, como espera todos</div></div>
+<div class="overlay hidden" id="death" role="status"><div class="logo">A névoa te levou</div></div>
 <div class="overlay hidden" id="capture" style="background:#000;transition:opacity .18s">
   <div class="sub" style="color:#6e675a">você acorda onde a fogueira ainda arde</div>
 </div>
@@ -4536,12 +4532,10 @@ document.getElementById('continueBtn').addEventListener('click',()=>{
   beginGame(!!data);});
 function die(){
   player.dead=true;player.souls=0;soulEl.textContent='0';
-  const d=document.getElementById('death');d.classList.remove('hidden');
-  const sub=d.querySelector('.sub');
+  const d=document.getElementById('death');d.classList.remove('hidden');/* só a frase: quem desenha é 83b-nevoa-te-levou */
   /* morrer gasta o que se veste e o que se empunha; o Lume fica no chão (89zq) */
   durability[player.weapon]=Math.max(0,(durability[player.weapon]??weaponMaxDur(player.weapon))-weaponMaxDur(player.weapon)*.15);
   armorDur[player.armor]=Math.max(0,(armorDur[player.armor]??armorMaxDur(player.armor))-armorMaxDur(player.armor)*.15);
-  if(sub)sub.textContent='O seu Lume ficou onde você caiu. Cair de novo antes de buscar apaga ele.';
   lockTarget=null;lockRing.visible=false;
   const volta=()=>{d.classList.add('hidden');
     player.zone='vila';player.pos.set(respawnPoint.x,0,respawnPoint.z);
