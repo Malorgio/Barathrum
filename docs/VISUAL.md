@@ -1,0 +1,68 @@
+# Visual sólido no mesmo custo: piscar, surgir do nada e pontos brancos
+
+Pedido de Felipe em 31/12/2026, 15h46: paisagem, arquitetura e natureza mais sólidas, sem aumentar o processamento. Esta é a primeira etapa: o que ele mais nota em jogo (piscar, pontos brancos, coisa surgindo do nada). Engine: **Three.js r160** (WebGL 2), num app Electron no MacBook Air M1.
+
+Medido na nuvem (SwiftShader, sem placa de vídeo), com dois medidores novos, `ferramentas/foto/visual/medidores.js`:
+- **piscar:** dois quadros com o mundo parado e a câmera meio ponto ao lado; conta os pontos da tela que mudam mais de 18% de brilho, e desenha esses pontos em vermelho por cima da foto;
+- **surgir:** anda 50 m em frente, de 2 em 2 m, e conta o que aparece no miolo da tela (o que não pode ter entrado pelo lado), com a distância. Troca de detalhe (a mesma árvore em versão mais leve, no mesmo lugar) não conta.
+
+Pontos de câmera: campo da mata (-1343, -1002), gelo (-603, -1695), cais norte de Aldermere (83, -92), serra da Cinza (3070, -2690), 10h30, tempo calmo.
+
+## A lista de Felipe contra o que o jogo já faz
+
+| Item | O jogo já faz | Falta | Nesta etapa |
+|---|---|---|---|
+| Mipmap e anisotrópico | mipmap em todas as fotos; anisotrópico 8× nas texturas do chão e numa passada na carga (game-source, bloco 7) | as texturas criadas depois da carga ficam em 1× ou 4× | não mexido: custo de banda na placa, só se mede no M1 |
+| LOD | serra fria com perto, longe e retrato (`89yd`); cidades em três níveis; malhas grandes em pedaços (`89zd-leve`) | troca sempre seca, sem transição | **miúdo cresce em vez de pipocar** (abaixo) |
+| Z-fighting | perto 0,06 a 0,1 m, longe 1.900 m; `polygonOffset` em 63 lugares (marcas, placas, chão) | — | **nenhum z-fighting achado nos quatro pontos** |
+| Brilho que pisca | o three r160 já soma à rugosidade a variação da normal na tela; folha com alpha-to-coverage (`00c-quadro`) | — | a causa do piscar era outra (abaixo) |
+| Faces e normais | culling de trás ligado no padrão | — | nada achado |
+| Névoa de altura | névoa própria com altura e ar de longe (`12-ar`, `V8.aerial`, `V8.arLonge`) | — | etapa 2 |
+| Color grading | ACES, exposição e oito paletas pela hora (`10-luz`, `05b`) | — | etapa 2 (a paleta de `COR.md` espera o sim de Felipe) |
+| Aterramento | auditado em 31/12 (PR #32 e Aldermere): nada solto de verdade | — | etapa 3 |
+| Anti-tiling | mancha grande, triplanar e ruído sem repetição no chão (`21-vale`, `89x`) | — | etapa 3 |
+| Instancing com variação | mata, miúdo e serra fria instanciados, com escala, giro e tom por instância | — | — |
+
+## O que surgia do nada (antes e depois, 50 m andados em cada ponto)
+
+| Ponto | O que surgia no miolo da tela, antes | Depois |
+|---|---|---|
+| Campo da mata | 675 peças do chão miúdo (pedra solta, graveto, urze), entre 47 e 62 m | 1 |
+| Serra da Cinza | 303 peças do miúdo, a partir de 46 m; 110 pedras e árvores da serra a 77 a 262 m | miúdo 0; serra igual |
+| Gelo | 68 pedras e troncos da serra fria a 29 a 260 m; 29 copas a 117 m | igual (próxima etapa) |
+| Cais de Aldermere | 50 pedras e 20 troncos da mata a 200 a 290 m | igual (próxima etapa) |
+
+**Mudado: o miúdo cresce em vez de pipocar** (`src/v8/89yb-miudo.js`). A janela do chão miúdo é feita de quadras de 10 m em volta do pé, e uma quadra nova pode entrar a 40 m de distância. Agora cada peça tem a escala multiplicada, no vértice, por um fator que vai de 1 a 30 m até 0 a 40 m (distância em quadrado, como a janela). A quadra nova entra com tudo em escala zero e cresce conforme o jogador se aproxima.
+
+```glsl
+// no vértice, só nas malhas instanciadas do miúdo (uMiC = posição do jogador)
+#ifdef USE_INSTANCING
+{ vec2 q = (modelMatrix * instanceMatrix * vec4(0.,0.,0.,1.)).xz - uMiC;
+  transformed *= 1. - smoothstep(30., 40., max(abs(q.x), abs(q.y))); }
+#endif
+```
+
+- **Ganho visual:** some o pipocar de pedrinha e graveto a uns 50 m, que é o que mais aparece andando no campo. Na foto parada não muda nada (a 35 m uma pedra de 20 cm tem 3 pontos de tela).
+- **Custo:** três contas por vértice e nenhuma por pixel; as peças entre 30 e 40 m ficam menores, então a placa pinta até um pouco menos. Os materiais do miúdo viraram cópias próprias (a pedra, o galho e a samambaia originais servem também à mata, que não pode encolher), o que soma cerca de nove programas aos ~330 do jogo, montados uma vez.
+
+## O que pisca
+
+Com a cena assentada, a câmera meio ponto ao lado muda de 0,01 a 0,09% da tela: campo 0,092%, Aldermere 0,025%, poente em Aldermere 0,028%. Quase tudo é borda de folha recortada ao longe, que já tem alpha-to-coverage. **Nenhum z-fighting** e **nenhum ponto branco** nos pontos medidos, de dia, no poente e à noite.
+
+Achado do caminho: os primeiros 40 s depois de chegar numa cidade mudam até 3,8% da tela de um quadro para o outro com tudo parado (a cidade ainda montando). Por isso o medidor agora espera dois quadros parados iguais antes de medir.
+
+A sombra do sol é refeita em quadros alternados (`10-luz`), para pagar metade. Com a câmera andando, isso responde pela maior parte do que ainda pisca: no campo, 0,092% da tela com a sombra alternada contra 0,010% refazendo todo quadro; em Aldermere, 0,025% contra 0,000%. **Não mexido, porque refazer todo quadro dobra o custo da sombra** (53 a 110 chamadas a mais por quadro). Fica como escolha de Felipe depois do teste do teto de 30 no Mac: se sobrar folga, a sombra de todo quadro é o próximo passo contra o piscar.
+
+## Não vale a pena aqui (por enquanto)
+
+- **Anisotrópico 16× em tudo:** já está em 8× nas texturas grandes, e o custo é banda da placa, que só o M1 mede.
+- **Profundidade logarítmica contra z-fighting:** escreve a profundidade no pixel e desliga o descarte antecipado da placa do M1; sem z-fighting medido, só custaria.
+- **TAA/SMAA:** o jogo já usa MSAA de quatro amostras com alpha-to-coverage; um passe a mais na tela inteira teria de combinar com os efeitos de tela de sobrevivência, que estão em outra frente.
+
+## Próximas etapas
+
+1. Pedras, troncos e copas da serra fria (`89yd`) e da mata em volta de Aldermere, que ainda surgem a 30 a 290 m.
+2. Paisagem distante: névoa de altura e cor (com fotos para Felipe escolher onde a imagem aprovada mudar).
+3. Aterramento e repetição do chão.
+
+Medidores: `ferramentas/foto/visual/medidores.js` (cole no passo inicial de um roteiro; `pisca(n, limite, passo)`, `mascara(true)`, `surge(passos, metros)`), roteiro `ferramentas/foto/visual/etapa1.json`.
