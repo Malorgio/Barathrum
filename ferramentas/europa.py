@@ -28,6 +28,11 @@ os.makedirs(D + 'fotos', exist_ok=True)
 for f in glob.glob(D + 'fotos/*'):
     if f.split('/f_')[-1].rsplit('_', 1)[0] not in fotos: os.remove(f)
 for k in sorted(fotos):
+    if k not in PAR and os.path.exists(A + 'pint-%s.jpg' % k):  # pintura feita na prévia: a tela vira a foto, e o relevo é liso
+        from PIL import Image
+        im = Image.open(A + 'pint-%s.jpg' % k).convert('RGB'); im.thumbnail((1024, 1024)); im.save(D + 'fotos/f_%s_c.jpg' % k, quality=82)
+        Image.new('RGB', (8, 8), (128, 128, 255)).save(D + 'fotos/f_%s_n.jpg' % k, quality=95)
+        continue
     for t, f in zip('cn', PAR[k]):
         out = D + 'fotos/f_%s_%s.jpg' % (k, t)
         if os.path.exists(out): continue

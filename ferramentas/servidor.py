@@ -16,7 +16,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8'); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b); return
         super().do_GET()
     def do_POST(self):
-        m = re.fullmatch(r'/salva/([a-z0-9-]+\.(?:bin|json))', self.path)
+        m = re.fullmatch(r'/salva/([a-z0-9-]+\.(?:bin|json|jpg))', self.path)
         if not m: return self.send_error(404)
         open(os.path.join('ferramentas/assados', m.group(1)), 'wb').write(self.rfile.read(int(self.headers['Content-Length'])))
         self.send_response(204); self.end_headers()

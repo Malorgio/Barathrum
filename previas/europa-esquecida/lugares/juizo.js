@@ -2,7 +2,7 @@
    A fachada é o Juízo do Barathrum: a árvore no alto julga, o rio de fogo, os condenados, e no meio deles uma família de Aurelia que já pagou
    três vezes para ser coberta. Andaime podre. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
-import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,pintura,painel,telhadoPlano,escada,muroSeco}from'../kit2.js';
+import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,pintura,painel,telhadoPlano,escada,muroSeco,pintMat}from'../kit2.js';
 /* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
 const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const L=16,W=8.4,H=8.0,RY=-.35,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];
@@ -30,12 +30,12 @@ export default{p:[3432,-1482],quem:7,ondas:.7,sombra:[26,50],luz:{...LUZ.cinza,s
   await chaoDe(K,'cinza',(x,z)=>[Math.max(ss(.6,-.5,caminho(x,z)),ss(1.5,-.5,igreja(x,z))*.6),0,0,.45]);
   /* o corpo da igreja: paredes de cal; a pintura em painéis por cima, cada face com a sua */
   const y0=Math.min(...[[-L/2,-W/2],[L/2,-W/2],[-L/2,W/2],[L/2,W/2]].map(([u,w])=>K.alt(...mun(u,w))))-.25,em=(u,y,w,a=0)=>m4(...[mun(u,w)[0],y0+y,mun(u,w)[1]],RY+a);
-  K.poe(caixa(L,H,W),rb,em(0,H/2,0));{const g=new THREE.CylinderGeometry(W/2,W/2,H,32,1,true,0,PI);const t=pintura(PI*W/2,H,SANTOS(7,'#8c4a2e'),{chuva:.5}),q=new THREE.MeshStandardMaterial({map:t,roughness:.95,side:THREE.DoubleSide}),o=new THREE.Mesh(g,q);o.applyMatrix4(em(L/2,H/2,0,0));o.castShadow=o.receiveShadow=true;K.c.add(o);}
+  K.poe(caixa(L,H,W),rb,em(0,H/2,0));{const g=new THREE.CylinderGeometry(W/2,W/2,H,32,1,true,0,PI);const t=pintura(PI*W/2,H,SANTOS(7,'#8c4a2e'),{chuva:.5});K.poe(g,pintMat(K,t,1),em(L/2,H/2,0,0));}
   for(const[u,w,a]of[[-L/2+.3,W/2,0],[-L/2+.3,-W/2,PI],[L/2-.6,W/2,0],[L/2-.6,-W/2,PI],[-1,W/2,0],[-1,-W/2,PI]])for(let k=0;k<3;k++)K.poe(caixa(.9,3.2-k*.9,.5+.35*(2-k)),rb,em(u,(3.2-k*.9)/2,w+(a?-1:1)*(.25+.17*(2-k)),a).multiply(m4(0,0,0,0,1,1,1,-.06*(a?-1:1),0)));
   K.parede('plinto',pd,{y0:-.4,y1:.55,L:2*(L+W)+2.4,hh:[.22,.4],ll:[.4,1.0],esp:.4,sem:3,de:(s,yy)=>{const P=2*(L+W)+2.4,q=[[L+.6,(t)=>[-L/2-.3+t,W/2+.3,0]],[W+.6,(t)=>[L/2+.3,W/2+.3-t,PI/2]],[L+.6,(t)=>[L/2+.3-t,-W/2-.3,PI]],[W+.6,(t)=>[-L/2-.3,-W/2-.3+t,-PI/2]]];let t=s;for(const[l,f]of q){if(t<=l){const[u,w,a]=f(t),[x,z]=mun(u,w);return{p:[x,y0+yy,z],ry:RY+a};}t-=l;}return{p:[0,-99,0],ry:0};}});
   /* a fachada do Juízo, do lado da estrada (oeste); o lado da chuva (norte) quase apagado */
   painel(K,pintura(W,H,JUIZO,{chuva:.35}),em(-L/2-.02,H/2,0,-PI/2),W,H);
-  painel(K,pintura(L,H,SANTOS(3,'#2f5a8c'),{chuva:.25}),em(0,H/2,W/2+.02,0),L,H);
+  painel(K,pintura(L,H,SANTOS(3,'#86492c'),{chuva:.25}),em(0,H/2,W/2+.02,0),L,H);
   painel(K,pintura(L,H,SANTOS(5,'#7e4630'),{chuva:1.1}),em(0,H/2,-W/2-.02,PI),L,H);
   /* telhado largo de tabuinha, beiral fundo que protege a pintura; a abside com cone baixo */
   telhadoPlano(K,sh,em(0,H-.05,0),L+.4,W,5.2,{beiral:1.7,quatro:1});{const g=new THREE.ConeGeometry(W/2+1.6,3.4,24,1,true,0,PI);K.poe(g,sh,em(L/2+.2,H+1.6,0,PI/2));}
