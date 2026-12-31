@@ -67,6 +67,16 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 
 Mesmo peso, mesma luz (de cima à esquerda), mesmo enquadramento (o objeto ocupa 82 a 86 % da casa), sem emoji, sem pictograma chapado. Casa vazia não mostra glifo (o × da munição e a cruzinha da segunda mão saíram da barra).
 
+### Figuras do minimapa (31/12/2026, visual esperando a aprovação de Felipe)
+
+Desenho em `src/v8/89zzv-icones-mapa.js`; quem cola é `src/v8/89zzv-minimapa.js`. Folha: `previas/minimapa-icones/`.
+
+- Casa de 32 × 32, contorno escuro de 3,6, luz de cima à esquerda, cor apagada (o vivo fica para fogo e perigo).
+- A silhueta diz o que é, sem depender da cor: folha, toras, pedra, peixe, caveira, arco, muro com torres, capuz.
+- Tamanho em u (1 u = 1 px na janela de 900): recurso 16, inimigo 16, em luta 20, chefe 23, masmorra 19, cidade 23, gente 18.
+- Cada figura é pintada uma vez por tamanho e guardada; no quadro, só `drawImage`. Figura nova entra na lista `F` e em `LADO`.
+- O mapa do M é outra mão: tinta em pergaminho (`89zb-carta.js`). Não usa estas figuras.
+
 ## Texto
 
 Português direto. Número com vírgula (`1,6 kg`), sem decimal quando é inteiro. Peso sempre como "8,5 de 43 kg". Um preço só por lugar: na loja vale o que está no botão.
