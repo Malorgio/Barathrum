@@ -33,7 +33,7 @@ cartaLojaProfeta:{
   };
   const dispensa=origem=>{
     if(!PS.classList.contains('on'))return false;
-    if(dispensada)return true;
+    if(dispensada)return false;
     dispensada=true;
     const sg=PS.querySelector('.segue');
     if(sg)sg.classList.remove('ve');
@@ -111,11 +111,11 @@ cartaLojaProfeta:{
   V8.abreProfeta31=tentaAbrir;
   addEventListener('keydown',e=>{
     if(e.repeat||e.code!=='KeyE')return;
-    if(PS.classList.contains('on'))return; /* carta tem prioridade */
+    if(PS.classList.contains('on')&&!dispensada)return; /* carta tem prioridade */
     if(tentaAbrir('keydown')){e.preventDefault();e.stopImmediatePropagation();}
   },true);
   setInterval(()=>{
-    if((typeof marketOpen!=='undefined'&&marketOpen)||PS.classList.contains('on'))return;
+    if((typeof marketOpen!=='undefined'&&marketOpen)||(PS.classList.contains('on')&&!dispensada))return;
     if(V8.segurando&&V8.segurando('interagir'))tentaAbrir('segurando');
   },120);
   console.log('carta31: dispensa imediata ativa; loja31: E perto do Profeta abre banca');
