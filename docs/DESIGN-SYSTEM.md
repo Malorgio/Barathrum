@@ -43,7 +43,7 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 | Casa de item | 92 px, intervalo de 9 px, grade de 6 colunas: 597 px |
 | Ficha | 526 × 722 px, alinhada em cima com a grade (125) e embaixo com o cinto (847) |
 | Casa da HUD | 5 u (u = 1 % da altura da janela: 45 px em 900), intervalo de 0,5 u; 10 casas, de 1 a 0 |
-| Título de página | Alegreya 38/44 |
+| Título de página | Alegreya 38/44 em todas as telas (decisão de Felipe, 31/12); Cinzel só no logo, no nome do lugar do loading e nas cartas |
 | Nome na ficha | Alegreya 42/48 (inventário), 38/44 (loja, que tem mais linhas) |
 | Corpo | Alegreya 17 |
 | Legenda | Alegreya 13 |
@@ -57,10 +57,10 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 | Casa reservada (montaria, Lume) | a casa do cinto, com o mesmo contorno dourado; não arrasta, não recebe, não esvazia |
 | Casa da HUD | a mesma casa em 5 u; ícone em 82 %; quantidade no canto de baixo à direita; número da tecla embaixo, fora da casa e nunca cortado |
 | Ficha | painel `--b-painel`; arte em cima, nome, linha de raridade e jeito, números ou linhas, fio, texto de história; ação presa embaixo |
-| Modal de compra e venda | caixa pequena no centro, sem véu; Sim e Não; Esc, Não e clique fora cancelam sem mexer em nada |
+| Modal de compra e venda | caixa pequena no centro, sem véu e sem losango; Sim e Não, o botão em foco com fio dourado; Esc, Não e clique fora cancelam sem mexer em nada |
 | Aba | texto com fio dourado embaixo da escolhida |
 | Botão de texto (`.v8b`) | texto, fio embaixo no foco; destrutivo só com confirmação |
-| Legenda e fala | sem caixa, sobre gradiente de baixo, sempre acima da barra da HUD |
+| Legenda e fala | sem caixa; o texto fica acima da barra da HUD e o escurecido nasce na base da tela, por trás de toda a interface |
 | Prompt de interação | tecla mais verbo, centro de baixo, acima da barra |
 
 ## Ícones

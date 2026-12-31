@@ -53,9 +53,10 @@ html body #hx .barra12 .alm b.n{z-index:2}
 html body #hx .barra12 .mt i{overflow:hidden}
 /* casa vazia é só a casa: sem o × da munição nem a cruzinha da segunda mão */
 html body #hx .barra12 .sl:is(.nada,.vz)>svg,html body #hx .barra12 .sl:is(.nada,.vz) .in>svg,html body #hx .barra12 .sl.s2:is(.nada,.vz){display:none!important}
-/* legenda e fala solta acima da barra (a barra começa a 9,2 u da base) */
-html body #dialogue{bottom:calc(var(--b-u,1vh)*10.4)!important;padding-bottom:10px!important}
-body.v8chefe #dialogue{bottom:18.6vh!important}
+/* legenda e fala solta: o texto fica acima da barra (que começa a 9,2 u da base), e o escurecido nasce na
+   base da tela e passa por trás de toda a interface, só para garantir a leitura (Felipe, 31/12) */
+html body #dialogue{bottom:0!important;padding-bottom:calc(var(--b-u,1vh)*10.4 + 10px)!important;z-index:1!important}
+body.v8chefe #dialogue{bottom:0!important;padding-bottom:18.6vh!important}
 
 /* ===== 4. a loja cabe na janela, como o inventário e a Personagem (que já se escalam pelo zoom em linha) ===== */
 #marketBox .v8m{zoom:var(--b-escala,1)}
@@ -70,7 +71,14 @@ html body .mz .fi .fz,html body .mz .fi .lo{max-width:460px!important}
 html body .mz .ci .c.reserva-montaria::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1.5px rgba(211,176,108,.6);pointer-events:none;z-index:2}
 html body .mz .c .q,html body .mz .ci .c.reserva-lume .q{right:6px;bottom:4px;font:600 16px/18px var(--b-f-num)!important;color:#f4ecd9;text-shadow:0 0 4px #000,0 1px 2px #000}
 
+/* ===== títulos de tela em Alegreya (Felipe escolheu em 31/12, entre Alegreya e Cinzel): a mesma letra
+   e o mesmo corpo do título do Inventário. O nome do lugar no loading, o logo e as cartas não são títulos de tela. */
+html body #v8pausa h2,html body :is(#specialBox,#skillBox,#journalBox,#bestBox,#recipesBox,#chestBox,#bonfireBox) h2,html body #v8bf h3{font:400 38px/44px var(--b-f-titulo)!important;letter-spacing:0!important;text-transform:none!important;font-variant:normal!important;text-indent:0!important}
+html body #tt h1.h{font:400 4.2vh/1.15 var(--b-f-titulo)!important;letter-spacing:0!important;text-transform:none!important}
+
 /* modal pequeno: o botão em foco aparece (antes Sim e Não ficavam iguais, e o foco não se via) */
+html body .v8conf::before{display:none!important;content:none!important}/* sem o losango em cima (Felipe, 31/12) */
+html body .v8conf{width:min(460px,88vw)!important}html body .v8conf-q{text-wrap:balance}/* a pergunta não deixa uma palavra sozinha na segunda linha */
 html body .v8conf .v8b:focus{outline:none;color:#f4ecd9!important;border-color:rgba(201,163,106,.85)!important;box-shadow:inset 0 0 0 1px rgba(201,163,106,.55),0 0 14px rgba(201,163,106,.2)!important}
 
 /* ===== 6. loja nas medidas do inventário ===== */

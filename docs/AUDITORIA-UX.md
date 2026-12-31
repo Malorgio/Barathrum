@@ -20,11 +20,11 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 | 8 | Lojas e ferreiros | 4 | 8 | grade e ficha do inventário, preço único, vírgula, sem rolagem do navegador |
 | 9 | Diálogo e fala solta | 4 | 7,5 | a fala caía em cima da barra; agora fica acima |
 | 10 | Mapa | 7,5 | 7,5 | não mexido |
-| 11 | Pausa | 8 | 8 | sem Vida, Lume e Mapa duplicados, como pedido; título em Cinzel (ver Decisões) |
+| 11 | Pausa | 8 | 8,5 | sem Vida, Lume e Mapa duplicados, como pedido; título passa à Alegreya |
 | 12 | Configurações e comandos | 6,5 | 6,5 | campo de busca com cara de formulário; "Voltar" maior que "Restaurar padrão" (etapa 2) |
 | 13 | Loading e carta de item | — | — | etapa 2 |
-| 14 | Fogueira | 7 | 7 | lista clara; título em Cinzel |
-| 15 | Fragmentos (diário) | 7 | 7 | título em Cinzel; tecla "J fechar" no pé |
+| 14 | Fogueira | 7 | 7,5 | lista clara; título passa à Alegreya |
+| 15 | Fragmentos (diário) | 7 | 7,5 | título passa à Alegreya; tecla "J fechar" no pé |
 | 16 | Bestiário, receitas, morte, créditos | — | — | fotografados em parte; etapa 2 |
 
 ## Traços de amadorismo e funções sem papel
@@ -36,7 +36,9 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 | Números 0 e - sumiam: as casas da montaria e do Lume cortavam o que passava da borda | `antes/hud.jpg` | corrigir | número inteiro embaixo de todas |
 | × grande na casa da munição vazia e cruzinha de segunda mão na espada e no escudo | `depois/hud-1.jpg` (primeira passada) | remover | casa vazia é só a casa |
 | A barra prendia - e = e o minimapa nunca recebia as teclas | código de `89zzz33`, teste no jogo: `-` esconde o minimapa sem acionar casa | corrigir (pedido de Felipe, 31/12) | 10 casas, de 1 a 0; o Lume sai da barra e fica no cinto do inventário |
-| Fala solta escrita por cima das casas | `antes/dialogo.jpg` | corrigir | a legenda sobe para acima da barra |
+| Fala solta escrita por cima das casas | `antes/dialogo.jpg` | corrigir | o texto fica acima da barra; o escurecido nasce na base da tela e passa por trás de toda a interface (pedido de Felipe, 31/12; `depois/fala-escurecido-da-base.jpg`) |
+| Losango em cima do modal de compra e venda | `depois/inventario-jogar-fora.jpg` | remover (pedido de Felipe, 31/12) | modal sem o losango; a pergunta não deixa palavra sozinha na segunda linha (`depois/modal-sem-losango.jpg`) |
+| Título da Fogueira em minúscula ("a fogueira da vila") quando sai do Cinzel | `depois/titulo-fogueira.jpg` | corrigir | começa com maiúscula no título; o nome segue em minúscula no meio das frases |
 | Loja em 5 colunas com rolagem, barra de rolagem cinza do navegador à direita, botão Comprar cortado na base | `antes/loja.jpg` | corrigir para as medidas do inventário | 6 colunas, casas de 92 px, ficha 526×722 no mesmo painel |
 | Preço duplicado na loja: "Preço 72 Lume" na ficha e "Comprar por 79" no botão | `antes/loja.jpg` | remover o valor-base na loja | na loja vale só o preço do botão; no inventário continua "vale N Lume" |
 | "1.6 kg" com ponto, enquanto o inventário escreve "2,2 kg" | `antes/loja.jpg` | corrigir | vírgula em todo peso da ficha e da carga ("12,3 de 43 kg") |
@@ -54,7 +56,7 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 
 ## Decisões que são suas
 
-1. **Títulos das telas.** Hoje há duas letras: Alegreya no Inventário, Personagem e lojas; Cinzel na Pausa, Fogueira, Fragmentos e Configurações. Prévia em tamanho real: `previas/auditoria-ux/previa-titulos.jpg`.
+1. **Títulos das telas.** Havia duas letras: Alegreya no Inventário, Personagem e lojas; Cinzel na Pausa, Fogueira, Fragmentos e Configurações. Prévia em `previas/auditoria-ux/previa-titulos.jpg`. **Decidido por Felipe em 31/12: Alegreya.** Aplicado na Pausa, Configurações e comandos, Fogueira, Fragmentos, Bestiário, Receitas, Baú e nas telas de dentro do título (Carregar, Vídeo, Áudio...). Ficam em Cinzel, por não serem títulos de tela: o logo, o nome do lugar no loading, as cartas de item e os rótulos pequenos de grupo nas Configurações.
 2. **Nomes do menu principal.** O jogo tem Continuar (com save), Novo Jogo, Carregar, Opções (Vídeo, Áudio, Controles, Acessibilidade e Quem fez) e Sair. O pedido lista Personagem, Configurações e Créditos. Renomear Opções para Configurações e pôr Créditos na primeira lista é uma mudança pequena; "Personagem" no menu principal precisa de definição (hoje a escolha de vida fica em Carregar).
 
 ## Pendências honestas
