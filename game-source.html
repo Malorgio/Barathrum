@@ -7544,8 +7544,10 @@ const SEASONS=[
    price:{fruto:0.65,cogumelo:0.75,ervaMercado:0.8,peixe:0.9},yield:1.6,cold:0.75},
   {id:'cinzas',name:'estação das cinzas',desc:'névoa espessa, corvos, doença no ar',
    price:{ervaMercado:1.35,peixeRaro:1.2,gema:1.15},yield:0.8,cold:1.1}];
-function season(){return SEASONS[Math.floor((gameDay-1)/6)%4];}
-function seasonDay(){return ((gameDay-1)%6)+1;}
+/* com o dia de 90 minutos (05b, 31/12), cada estação dura um dia: o ano de quatro dias fica perto do ritmo de antes (estação de 6 dias de 12 min) */
+const DIAS_ESTACAO=typeof location!=='undefined'&&/[?&]ciclo=antes/.test(location.search)?6:1;
+function season(){return SEASONS[Math.floor((gameDay-1)/DIAS_ESTACAO)%4];}
+function seasonDay(){return ((gameDay-1)%DIAS_ESTACAO)+1;}
 const _driftMarket5=driftMarket;
 driftMarket=function(boost){
   const s=season(),saved={};

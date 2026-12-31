@@ -150,7 +150,7 @@ sistemas:{
     {id:'conta',nome:'A Conta',rumo:90,meses:[9,10,11,0],historia:'Fileira certa demais de estrelas iguais. A benzedeira não fala dela. O padre finge que não vê.'},
     {id:'lampiao',nome:'O Lampião',rumo:45,meses:[1,2,3,4],historia:'Quem se perde na estrada procura o Lampião e anda na direção contrária à dele.'},
     {id:'rosto',nome:'O Rosto',rumo:135,meses:[5,6,7,8],historia:'Os guardiões de Ukhumar dizem que o céu copiou a pedra, não o contrário.'}];
-  const constelacoesVisiveis=()=>{const mes=Math.floor((gameDay-1)/6)%12,h=dayCycle.hour;
+  const constelacoesVisiveis=()=>{const mes=Math.floor((gameDay-1)/(V8.ciclo&&V8.ciclo.ativo?1:6))%12,/* mês de 1 dia com o ciclo de 90 min (05b) */h=dayCycle.hour;
     if(h>5.5&&h<19.5)return[];
     return CONSTELACOES.filter(c=>c.meses.includes(mes)).map(c=>({...c,
       altura:Math.round(20+55*Math.abs(Math.sin((h-0)/24*Math.PI)))}));};
