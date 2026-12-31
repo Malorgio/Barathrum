@@ -83,3 +83,9 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 4. Loja: abrir o ferreiro. Seis colunas, preço no canto da casa, sem barra cinza, "1,6 kg", um preço só. Comprar abre o modal; Esc cancela sem gastar.
 5. Janela: tirar o app da tela cheia e abrir a loja. Ela encolhe inteira como o inventário, com o botão Comprar à vista.
 6. Modal: na loja, clicar Comprar e apertar Esc. O modal some e a loja continua aberta; um segundo Esc fecha a loja.
+
+## Controles e Fogueira (pedidos de 31/12)
+
+- **Controles** (antes "Configurações e comandos"): duas abas, Comandos e Ajustes, trocadas por clique ou Q/E. Três colunas de 330 px com 56 px entre elas; cada linha tem nome, tecla principal (58 px) e segunda tecla (84 px), todas na mesma coluna. A explicação miúda de cada linha saiu da lista e aparece no pé quando o mouse ou o foco passa por ela, para cada aba caber numa página sem rolar (provado em 1440×900: rolagem 649 de 649). Nota 5 → 8.
+- **Fogueira**: cada opção virou uma placa com painel, borda fina e sombra interna; no foco, a placa esquenta, a borda fica dourada e uma faixa de brasa de 3 px aparece à esquerda; ao clicar, desce 1 px. Nota 7,5 → 8,5.
+- O foco é repetido na classe `f` só para as fotos de prova (a nuvem não marca `:focus` com a janela em segundo plano); no Mac o foco real aparece igual.

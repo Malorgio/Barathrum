@@ -80,10 +80,66 @@ html body #recipesBox .rd h3{font-family:var(--b-f-titulo)!important;letter-spac
 /* criação: o nome e a classe na mesma letra do nome na tela de Personagem */
 html body #crName,html body #classPanel .v8cl h3,html body #classPanel .v8cf h4{font-family:var(--b-f-titulo)!important;letter-spacing:0!important}
 
+/* ===== Controles (Felipe, 31/12: "Configurações e comandos vira Controles", "mais bem diagramada, não uma
+   lista corrida desalinhada"). A mesma lista, sem rolagem lateral: três colunas de grupos que não se partem,
+   cada linha com o nome à esquerda e as duas teclas em colunas fixas de 58 px; ajustes com o controle
+   alinhado à direita. A busca saiu: com tudo numa página, procurar não tinha mais papel. */
+html body #v8pausa[data-sub] .cx.l{width:min(1178px,92vw)!important;height:94vh!important;max-height:none!important;gap:8px!important}
+html body #v8pausa[data-sub] .cx.l h2{font:400 38px/44px var(--b-f-titulo)!important;padding-bottom:12px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--b-fio),transparent 80%) 1}
+html body #v8pausa[data-sub] #v8bc{display:none!important}
+html body #v8pausa[data-sub] #v8av{min-height:20px;font:italic 400 15px var(--b-f-serif);color:var(--b-ouro)}
+html body #v8pausa[data-sub] #v8cl{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;columns:3 330px;column-gap:56px;column-fill:balance;padding:0!important;border:0!important;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
+html body #v8pausa[data-sub] #v8cl::-webkit-scrollbar{display:none}
+html body #v8pausa[data-sub] #v8cl h3{position:static!important;background:none!important;break-after:avoid;break-inside:avoid;margin:0!important;padding:15px 0 6px!important;font:400 13px/1 Cinzel,serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--b-ouro)!important;border-bottom:1px solid rgba(205,191,159,.14)!important}
+html body #v8pausa[data-sub] #v8cl h3:first-child{padding-top:2px!important}
+html body #v8pausa[data-sub] #v8cl .v8r{display:grid!important;grid-template-columns:minmax(0,1fr) 58px 84px!important;align-items:center;column-gap:8px!important;padding:3px 0!important;min-height:31px!important;break-inside:avoid;border:0!important;border-bottom:1px solid rgba(205,191,159,.05)!important;font:400 16px/1.25 var(--b-f-serif)!important;color:var(--b-texto)}
+html body #v8pausa[data-sub] #v8cl .v8r::before,html body #v8pausa[data-sub] #v8cl .v8r::after{display:none!important}
+html body #v8pausa[data-sub] #v8cl .v8r>span:first-child small{display:none!important}
+html body #v8pausa[data-sub] #v8cl .v8k{box-sizing:border-box;width:100%!important;min-width:0!important;height:24px;padding:0 4px!important;justify-self:stretch;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/22px var(--b-f-num)!important;color:#e6ddcb!important;background:rgba(7,7,6,.45)!important;border:1px solid rgba(205,191,159,.24)!important;border-radius:0!important}
+html body #v8pausa[data-sub] #v8cl .v8k.v{color:var(--b-texto-off)!important;border-color:rgba(205,191,159,.08)!important;background:none!important}
+html body #v8pausa[data-sub] #v8cl .v8k.c{color:#f4ecd9!important;border-color:var(--b-ouro)!important}
+html body #v8pausa[data-sub] #v8cl .v8k:hover,html body #v8pausa[data-sub] #v8cl .v8k:focus-visible{border-color:rgba(201,163,106,.85)!important;outline:none}
+html body #v8pausa[data-sub] #v8cl .v8r.s{grid-template-columns:minmax(0,1fr) 150px!important;padding-left:0!important}
+html body #v8pausa[data-sub] #v8cl .v8r.s>span:last-child>.v8k{width:84px!important}
+html body #v8pausa[data-sub] #v8cl .v8r.s>span:last-child{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+html body #v8pausa[data-sub] #v8cl .v8r.s input[type=range]{width:78px!important;margin:0}
+html body #v8pausa[data-sub] #v8cl .v8r.s output{min-width:62px;white-space:nowrap;text-align:right;font:500 13px var(--b-f-num);font-variant-numeric:tabular-nums;color:var(--b-texto-2)}
+html body #v8pausa[data-sub] #v8cl .v8r.s .v8aj{width:150px!important}
+html body #v8pausa[data-sub] #v8cl [data-ajustes-juntos]{display:none!important}
+/* duas abas: comandos e ajustes, cada uma numa página só */
+html body #v8pausa[data-sub] .abas{display:flex;gap:26px;margin:2px 0 0}
+html body #v8pausa[data-sub] .abas button{all:unset;cursor:pointer;font:400 19px var(--b-f-serif);color:var(--b-texto-3);padding:4px 0 6px;border-bottom:2px solid transparent}
+html body #v8pausa[data-sub] .abas button.on{color:#f4ecd9;border-bottom-color:var(--b-ouro)}
+html body #v8pausa[data-sub] .abas button:is(:hover,:focus-visible,.f){color:#f4ecd9}
+html body #v8pausa[data-sub] #v8cl[data-aba=comandos] .aj,html body #v8pausa[data-sub] #v8cl[data-aba=ajustes] .cm{display:none!important}
+html body #v8pausa[data-sub] .v8pe{display:flex;align-items:center;gap:20px;padding-top:12px;border-top:1px solid rgba(205,191,159,.12)}
+html body #v8pausa[data-sub] .v8pe :is(#v8fab,#v8volta){font:400 17px var(--b-f-serif)!important;min-height:0!important;padding:6px 0!important;width:auto!important;background:none!important;border:0!important;color:var(--b-texto-2)!important;height:auto!important}
+html body #v8pausa[data-sub] .v8pe :is(#v8fab,#v8volta):is(:hover,:focus-visible){color:#f4ecd9!important;box-shadow:0 1px 0 var(--b-ouro)}
+html body #v8pausa[data-sub] .v8pe #v8te{font:italic 400 15px var(--b-f-serif)!important;color:var(--b-texto-3)!important}
+
+/* (a classe f repete o estado de foco: as fotos de prova a usam, porque sem a janela em primeiro plano o
+   navegador não marca :focus) */
+/* ===== Fogueira com peso (Felipe, 31/12: "sem peso visual, precisa ser mais tátil"). Cada escolha vira uma
+   placa: painel escuro com fio de cima claro, borda gasta e sombra por dentro; no foco, a borda esquenta, uma
+   brasa acende na beira esquerda e a placa afunda 1 px ao apertar. O fundo escurece mais do lado da lista e
+   guarda um calor baixo, de fogo perto. Sem ícone novo: os glifos antigos continuam fora. */
+html body #bonfireUI.open{background:radial-gradient(60vw 70vh at 8% 92%,rgba(120,58,22,.20),transparent 60%),linear-gradient(90deg,rgba(5,4,3,.94) 0%,rgba(5,4,3,.82) 30%,rgba(5,4,3,.38) 62%,rgba(5,4,3,.18))!important}
+html body #bonfireBox{width:min(36vw,560px)!important;min-width:480px}
+html body #bonfireBox #bfSub{margin-bottom:22px!important;font:400 16px var(--b-f-serif)!important;color:var(--b-texto-3)!important}
+html body #bonfireBox #bfList{display:flex!important;flex-direction:column;gap:10px}
+html body #bonfireBox .bfBtn{position:relative;box-sizing:border-box;display:flex!important;align-items:center!important;gap:16px;min-height:72px;padding:14px 20px 14px 22px!important;margin:0!important;text-align:left;background:linear-gradient(180deg,rgba(30,24,20,.86),rgba(13,11,9,.88))!important;border:1px solid rgba(205,191,159,.16)!important;border-radius:0!important;box-shadow:inset 0 1px 0 rgba(234,226,210,.07),inset 0 -10px 18px rgba(0,0,0,.35),0 2px 0 rgba(0,0,0,.55),0 10px 22px -14px #000!important;color:var(--b-texto-2)!important;cursor:pointer;transition:border-color var(--b-d-rapido),background var(--b-d-rapido),transform 60ms,box-shadow var(--b-d-rapido)}
+html body #bonfireBox .bfBtn .ic{display:none!important}
+html body #bonfireBox .bfBtn b{display:block;font:400 23px/1.15 var(--b-f-serif)!important;color:#e6ddcb!important}
+html body #bonfireBox .bfBtn small{display:block;margin-top:4px;font:400 14.5px/1.3 var(--b-f-serif)!important;color:var(--b-texto-3)!important}
+html body #bonfireBox .bfBtn .cost{font:600 15px var(--b-f-num)!important;color:var(--b-lume)!important;white-space:nowrap}
+html body #bonfireBox .bfBtn:is(:hover,:focus,:focus-visible,.f){outline:none;border-color:rgba(201,163,106,.78)!important;background:linear-gradient(180deg,rgba(54,38,26,.9),rgba(22,16,12,.9))!important;box-shadow:inset 3px 0 0 #c98a4a,inset 0 1px 0 rgba(255,214,160,.12),inset 0 -10px 18px rgba(0,0,0,.3),0 2px 0 rgba(0,0,0,.55),0 0 26px -6px rgba(214,120,50,.32)!important}
+html body #bonfireBox .bfBtn:is(:hover,:focus,:focus-visible,.f) b{color:#f4ecd9!important}
+html body #bonfireBox .bfBtn:active{transform:translateY(1px);box-shadow:inset 3px 0 0 #c98a4a,inset 0 3px 10px rgba(0,0,0,.6)!important}
+
 /* modal pequeno: o botão em foco aparece (antes Sim e Não ficavam iguais, e o foco não se via) */
 html body .v8conf::before{display:none!important;content:none!important}/* sem o losango em cima (Felipe, 31/12) */
 html body .v8conf{width:min(460px,88vw)!important}html body .v8conf-q{text-wrap:balance}/* a pergunta não deixa uma palavra sozinha na segunda linha */
-html body .v8conf .v8b:focus{outline:none;color:#f4ecd9!important;border-color:rgba(201,163,106,.85)!important;box-shadow:inset 0 0 0 1px rgba(201,163,106,.55),0 0 14px rgba(201,163,106,.2)!important}
+html body .v8conf .v8b:is(:focus,.f){outline:none;color:#f4ecd9!important;border-color:rgba(201,163,106,.85)!important;box-shadow:inset 0 0 0 1px rgba(201,163,106,.55),0 0 14px rgba(201,163,106,.2)!important}
 
 /* ===== 6. loja nas medidas do inventário ===== */
 html body #market:has(.v8m){background:rgba(9,9,8,.46)!important;-webkit-backdrop-filter:blur(20px) brightness(.62) saturate(.8);backdrop-filter:blur(20px) brightness(.62) saturate(.8)}
@@ -135,6 +191,54 @@ html body #marketBox .v8m .v8ac{margin:0 -33px;padding:14px 33px 18px}
     };
     toggleMarket.__modal = true;
   }
+
+  /* ===== 8. Controles em duas abas. O painel é refeito a cada mudança (tecla capturada, ajuste): a cada vez,
+     cada linha ganha a marca do grupo (cm comandos, aj ajustes) e as abas voltam no lugar escolhido. */
+  let aba = 'comandos';
+  const AJUSTES = /^(Mouse e câmera|Esquiva e conforto|Imagem, som e acesso|Imagem|Som|Áudio|Vídeo|Interface|Acessibilidade|Tela|Legendas|Jogo)$/i;
+  const arrumaControles = () => {
+    const pa = document.getElementById('v8pausa'), L = pa && pa.dataset.sub && pa.querySelector('#v8cl');
+    if (!L) return;
+    let g = 'cm', viuAj = false;
+    for (const e of L.children) {
+      if (e.tagName === 'H3') { if (AJUSTES.test(e.textContent.trim()) || e.hasAttribute('data-ajustes-juntos')) viuAj = true; g = viuAj ? 'aj' : 'cm'; }
+      e.classList.toggle('aj', g === 'aj'); e.classList.toggle('cm', g === 'cm');
+    }
+    L.dataset.aba = aba;
+    let ab = pa.querySelector('.abas');
+    if (!ab) {
+      ab = document.createElement('div'); ab.className = 'abas'; ab.setAttribute('role', 'tablist');
+      for (const [k, t] of [['comandos', 'Comandos'], ['ajustes', 'Ajustes']]) {
+        const b = document.createElement('button'); b.dataset.aba = k; b.textContent = t; b.setAttribute('role', 'tab');
+        b.onclick = () => { aba = k; arrumaControles(); L.scrollTop = 0; };
+        ab.appendChild(b);
+      }
+      const h2 = pa.querySelector('.cx.l h2'); if (h2) h2.after(ab);
+    }
+    for (const b of ab.children) { const on = b.dataset.aba === aba; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }
+  };
+  { const pa = document.getElementById('v8pausa');
+    if (pa && window.MutationObserver) new MutationObserver(() => { if (pa.dataset.sub) arrumaControles(); }).observe(pa, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-sub'] }); }
+  /* Q e E trocam de aba, como nas outras telas com abas */
+  addEventListener('keydown', e => {
+    const pa = document.getElementById('v8pausa');
+    if (!pa || !pa.dataset.sub || !pa.classList.contains('open') || (e.code !== 'KeyQ' && e.code !== 'KeyE')) return;
+    const a = document.activeElement; if (a && /INPUT|TEXTAREA/.test(a.tagName) && a.type !== 'range') return;
+    aba = aba === 'comandos' ? 'ajustes' : 'comandos'; arrumaControles();
+  }, true);
+
+  /* a explicação de cada linha (o texto miúdo) aparece no pé quando o mouse ou o foco passa por ela: assim cada
+     linha ocupa uma altura só e as duas abas cabem numa página, sem rolar */
+  const pe = () => document.querySelector('#v8pausa[data-sub] #v8te');
+  const explica = e => {
+    const r = e.target && e.target.closest && e.target.closest('#v8pausa[data-sub] #v8cl .v8r'), t = pe();
+    if (!t) return;
+    if (!t.dataset.padrao) t.dataset.padrao = t.textContent;
+    const sm = r && r.querySelector('span:first-child small');
+    t.textContent = sm && sm.textContent.trim() ? r.querySelector('span:first-child').firstChild.textContent.trim() + ': ' + sm.textContent.trim() : t.dataset.padrao;
+  };
+  addEventListener('mouseover', explica, true);
+  addEventListener('focusin', explica, true);
 
   /* ===== 7. inventário: Delete e Backspace jogavam a pilha inteira no chão sem perguntar =====
      Agora pergunta antes, no mesmo modal pequeno da loja (.v8conf): Sim joga fora, Não, Esc ou clique

@@ -78,3 +78,9 @@ Durações `--b-d-rapido` 120 ms, `--b-d-abre` 220 ms, `--b-d-fecha` 160 ms, `--
 ## Folhas de estilo
 
 Uma folha que precisa ficar por último chama `V8ui.porUltimo(folha)`. Proibido reenviar folha num relógio: cada reenvio refaz o estilo da página inteira.
+
+## Listas de comandos e placas de escolha
+
+- **Linha de comando**: grade `1fr 58px 84px`, altura mínima 31 px, fio de 1 px entre linhas; tecla como chip de 24 px de altura em Alegreya Sans 13 px. Rótulo de grupo em Cinzel 13 px dourado, caixa alta.
+- **Abas**: Alegreya 19 px, ativa em claro com fio dourado de 2 px embaixo; Q/E alternam.
+- **Placa de escolha** (fogueira): painel escuro em gradiente, borda 1 px rgba(205,191,159,.16), título 23 px, texto 14,5 px; foco com borda dourada e faixa de brasa de 3 px à esquerda; pressionado desce 1 px.
