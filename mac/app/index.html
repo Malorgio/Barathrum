@@ -94017,7 +94017,7 @@ mapa:{
   const cv=document.getElementById('mapCv');cv.width=W;cv.height=H;
   /* ---- o que a carta mostra ---- */
   const CID=[['aldermere','Aldermere',-60,-110],['ferrugal','Ferrugal'],['aurelia','Aurelia'],['derradeira','Derradeira'],['ukhumar','Ukhumar'],['salmoura','Salmoura','salmouraCais'],['hrafnvik','Hrafnvik'],['nevoeiro','Vila do\nNevoeiro'],['teropolitata','Leonathar'],['elysum','Morkberath'],['morviel','Anathelion'],/* Lumia flutua acima do nevoeiro e não tem lugar no chão: a carta a põe sobre as nuvens, ao largo do noroeste; se um dia ganhar lugar em PLACES, vale o lugar */['lumia','Lumia',{x:-7720,z:-4480}]];
-  /* algumas cidades se registram depois deste arquivo: a lista é feita na hora de abrir o mapa */let cidades=[];const acha=()=>cidades=CID.map(([id,n,a,b])=>{if(typeof a==='number')return{id,n,x:a,z:b};const p=PLACES.find(q=>q.id===(typeof a==='string'?a:id));if(!p&&a&&a.x)return{id,n,x:a.x,z:a.z,ceu:1};return p&&{id,n,x:p.x,z:p.z};}).filter(Boolean);
+  /* algumas cidades se registram depois deste arquivo: a lista é feita na hora de abrir o mapa */let cidades=[];const acha=()=>cidades=CID.map(([id,n,a,b])=>{if(typeof a==='number')return{id,n,x:a,z:b};const p=PLACES.find(q=>q.id===(typeof a==='string'?a:id));if(!p&&a&&a.x)return{id,n,x:a.x,z:a.z,ceu:1};return p&&{id,n,x:p.x,z:p.z,p:p.id};}).filter(Boolean);
   const REG=[['Dentes Brancos',-1900,-4750,1],['Mata sem Fundo',-3700,-1500,1],['Planície da Cinza',3950,-1500,1],['Vale Afogado',-3700,1750,1],['Brejo dos Devolvidos',-4400,2650],['Terra das Pedras em Pé',2700,1700],['Mata do Meio',-1900,900],['Dunas',6250,2050],['Baía de Hrafnvik',-700,-3950,0,1],['Baía de Seixo',600,3620,0,1],['Ilha da Caldeira',6050,1010]].map(a=>({n:a[0],x:a[1],z:a[2],g:a[3],mar:a[4]}));
   const TIPO={fogo:'fogo',torre:'torre',igreja:'igreja',pico:'pico',ruina:'ruina'},limpo=n=>{n=n.replace(/^(a|o|as|os) (?=\S)/i,'');return n.charAt(0).toUpperCase()+n.slice(1);};
   const doCentro=new Set(CID.map(c=>typeof c[2]==='string'?c[2]:c[0]));
@@ -94110,7 +94110,7 @@ p=modelMatrix*p;a=p.y;gl_Position=projectionMatrix*viewMatrix*p;}`,
   let tr=0;document.getElementById('map').addEventListener('wheel',e=>{e.preventDefault();e.stopPropagation();const t=performance.now();if(t-tr<350||Math.abs(e.deltaY)<4)return;tr=t;const i=NIV.indexOf(mapMode)+(e.deltaY<0?1:-1);if(i<0||i>2)return;
     if(mapMode==='provincia'){const r=cv.getBoundingClientRect(),q=mundo((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5);/* em cima de uma cidade, abre a folha dela */const c=q&&cidades.map(c=>[hyp(c.x-q.x,(c.z-(c.ceu?0:150))-q.z),c]).sort((a,b)=>a[0]-b[0])[0];if(c&&c[0]<750)foca(c[1]);else foco=q&&I.costa(q.x,q.z)>-900?[q.x,q.z]:null;}else if(mapMode==='global'&&i===2){/* sobre o retrato da cidade: a planta dela; no resto da folha, o local */const v=vista();if(!(foco&&foco.id)&&v.alvo&&PLT[v.alvo]){const r=cv.getBoundingClientRect(),q=mundo((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5),c=cidades.find(c=>c.id===v.alvo);if(q&&hyp(q.x-c.x,q.z-c.z+60)<480)foca(c);}}vai(NIV[i]);},{passive:false});
   /* a folha regional de uma cidade, centrada nela, de onde quer que se esteja */const cidade=id=>{acha();const c=cidades.find(c=>c.id===id);if(!c)return false;foca(c);mapMode=ultimo='global';if(mapOpen)drawMap();return c.n;};
-  const M=V8.mapa={mede,sinais:v=>sinaisDe(v),vista,nivel,mundo,dica,folhas,vai,cidade,planta:id=>{if(!cidade(id)||!PLT[id])return false;vai('regional');return true;},PLT,get cidades(){acha();return cidades.map(c=>c.id);}};
+  const M=V8.mapa={mede,sinais:v=>sinaisDe(v),vista,nivel,mundo,dica,folhas,vai,cidade,planta:id=>{if(!cidade(id)||!PLT[id])return false;vai('regional');return true;},PLT,get cidades(){acha();return cidades.map(c=>c.id);},get lugares(){acha();return cidades;}};
 }
 </script>
 <script type="text/plain" data-p="89zc-ponte-caldeira">/* ---------- V8.89zc — A PONTE DA CALDEIRA ----------
@@ -101323,12 +101323,80 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);if(!N.sub||S.est.fundo||player.zone!=='vila'||!S.TX)return;const t=S.tipoAgua(player.pos.x,player.pos.z);for(const q of BARCOS){if(!q.feito&&q.tipo===t){ergue(q);return;}if(q.g_)q.g_.visible=hyp(q.x-player.pos.x,q.z-player.pos.z)<70;if(q.sobe&&q.tampa){q.tampa.rotation.x=Math.max(q.eixo[2],q.tampa.rotation.x-dt*.9);if(q.tampa.rotation.x<=q.eixo[2])q.sobe=0;}}};
 }
 </script>
+<script type="text/plain" data-p="89zzv-icones-mapa">/* ---------- V8.89zzv — ÍCONES DO MINIMAPA ----------
+   Pedido de Felipe, 31/12/2026: ícones mais elaborados para recurso de coleta, inimigo, masmorra, cidade e gente.
+   Cada desenho mora numa casa de 32 por 32, com o meio em 0,0, a luz de cima à esquerda e um contorno escuro que o
+   solta do chão. A forma diz o que é; a cor só ajuda (muda a silhueta de um para o outro, não só o tom).
+   Custo: cada ícone é pintado uma vez por tamanho de tela e guardado; no quadro, o minimapa só cola a figura pronta.
+   V8.icMapa.pega(nome,lado) devolve a figura; V8.icMapa.LADO diz o tamanho de cada um, em u do minimapa. */
+{
+  const INK='#0e0a07',TAU=Math.PI*2;let g=null;
+  const p=s=>new Path2D(s),D=(c1,c2,x0=-9,y0=-11,x1=9,y1=11)=>{const q=g.createLinearGradient(x0,y0,x1,y1);q.addColorStop(0,c1);q.addColorStop(1,c2);return q;};
+  /* a silhueta inteira ganha o contorno antes de qualquer cor: as peças se juntam numa figura só */
+  const sombra=(...L)=>{g.strokeStyle=g.fillStyle=INK;g.lineWidth=3.6;for(const s of L){g.stroke(p(s));g.fill(p(s));}},
+    cor=(s,c1,c2,...a)=>{g.fillStyle=c2?D(c1,c2,...a):c1;g.fill(p(s));},
+    fio=(s,c,l=1.1)=>{g.strokeStyle=c;g.lineWidth=l;g.stroke(p(s));};
+  const disco=(x,y,rx,ry=rx)=>`M${x-rx} ${y}a${rx} ${ry} 0 1 0 ${rx*2} 0a${rx} ${ry} 0 1 0 ${-rx*2} 0z`;
+  const FOLHA_E='M-1 7C-10 8-14 2-13-5C-6-5-1-1-1 7z',FOLHA_D='M1 7C9 9 14 4 13-3C6-4 1 0 1 7z',FOLHA_M='M0 5C-6-2-5-10 0-14.500C5-10 6-2 0 5z';
+  const CRANIO='M0-12.500C-7.500-12.500-11-7.500-11-2.500C-11 1-9.500 3-7.500 4.500L-7 9.500C-4 11.500 4 11.500 7 9.500L7.500 4.500C9.500 3 11 1 11-2.500C11-7.500 7.500-12.500 0-12.500z';
+  const LAM='M-13.500-13.500L-9.500-12.500L12 9L9 12L-12.500-9.500z',LAM2='M13.500-13.500L9.500-12.500L-12 9L-9 12L12.500-9.500z';
+  const cranio=(a,b,olho)=>{sombra(CRANIO);cor(CRANIO,a,b,-7,-12,7,11);fio('M-7.500-6.500C-6-9.500-3-10.800 0-10.800','rgba(255,236,214,.6)',1.5);
+    cor('M-8-2.500C-7.500-5-3-5-2-2.500C-1.500 0-3 2.500-5 2.500C-7.200 2.500-8.300 0-8-2.500z',INK);cor('M8-2.500C7.500-5 3-5 2-2.500C1.500 0 3 2.500 5 2.500C7.200 2.500 8.300 0 8-2.500z',INK);
+    if(olho){cor(disco(-4.7,-.9,1.7),olho);cor(disco(4.7,-.9,1.7),olho);}cor('M0 1.500L-1.900 5L1.900 5z',INK);fio('M-3.200 7.200V11M0 7.200V11.200M3.200 7.200V11',INK,1.3);};
+  const F={
+    /* ---- o que se colhe ---- */
+    planta(){sombra(FOLHA_E,FOLHA_D,FOLHA_M,'M-1 2h2v12h-2z');fio('M0 0C0 6 .5 10-.5 14','#5b6f3a',2.4);cor(FOLHA_E,'#8c9f62','#3c4c2c',-12,-5,0,8);cor(FOLHA_D,'#73884c','#303f24',0,-5,12,8);cor(FOLHA_M,'#b9c68c','#5b6e40',-5,-13,5,5);
+      fio('M0 3V-10.500','rgba(40,56,24,.75)',1.1);fio('M-2.500 5.500L-9.800-2M3 6L9.800-.5','rgba(30,44,20,.7)',1.1);fio('M-2.400-8.500C-3.400-6-3.200-3.500-2.400-1.500','rgba(246,255,206,.65)',1.1);},
+    lenha(){const A='M-7-10.500L10-7.500C13-6.800 13-.6 10-.4L-7-3z',B='M-9 1L9 3.500C12.500 4.200 12.500 11.200 9 11.500L-9 9z',a=disco(-7,-6.700,4,4.300),b=disco(-9,5,4.400,4.700);sombra(A,B,a,b);
+      cor(A,'#7f5c3a','#40291a',0,-10,2,0);cor(B,'#8f673f','#3f2a19',0,1,2,12);fio('M0-7L8-5.700M3-3.600L9-2.900M-1 4.800L8 6M1 8.200L7 8.900','rgba(38,22,10,.75)',1);fio('M-4-9L9-6.700M-5 2.300L8 4.200','rgba(255,214,150,.35)',1);
+      for(const[x,y,s,k]of[[-7,-6.7,a,1],[-9,5,b,1.1]]){cor(s,'#dcc094','#a07c4c',x-4,y-4,x+4,y+4);fio(disco(x,y,2.500*k),'rgba(104,66,30,.85)',1);cor(disco(x,y,.9),'#6b4320');}},
+    minerio(){const R='M-13 9L-10-3L-3-11L6-9L13 1L12 9L4 12L-7 12z';sombra(R);cor(R,'#aeb2b6','#4c5057');cor('M-10-3L-3-11L0-3L-5 3z','#d3d6d8','#a2a7ac',-8,-10,0,3);cor('M-3-11L6-9L7-1L0-3z','#bdc1c5','#8d9298',-3,-10,6,0);cor('M6-9L13 1L12 9L6 6L7-1z','#6d7279','#43474e',6,-8,12,8);cor('M-5 3L0-3L7-1L6 6L-1 9z','#898e95','#666b72',-4,-2,6,9);
+      /* o veio: cobre vivo, para não ler pedra de chão */for(const s of['M-6-6L-2.500-4.500L-4 0L-7.500-1z','M1.500 0L5 1.500L3.500 6L0 4z','M8-3L11 1.500L9.500 4L7.500 1z'])cor(s,'#e9bd7e','#96582a',-6,-6,8,5);fio('M-9.500-3L-3-10.300L5.500-8.400','rgba(255,255,255,.6)',1);},
+    peixe(){const C='M-13 1C-9-7 1-8.500 7-1.500C1 8-9 8-13 1z',R='M5-.8L14-8C12.500-3 12.500 2.500 14 7.500L5 0z',N='M-5-5.500C-2-11 3-10 4.500-4.500z',V='M-3 5C-2 9 2 9.500 3 4z';sombra(C,R,N,V);cor(R,'#89a9b2','#33515b',5,-8,12,8);cor(N,'#7e9da7','#395a64');cor(V,'#7e9da7','#304b54');cor(C,'#cfdcdc','#3d626e',-4,-7,0,7);
+      fio('M-7.500-3.600C-5.900-1-6 2.300-7.500 4.500','rgba(22,48,58,.75)',1.2);fio('M-3-3.200C-1.800-1-1.800 1.500-3 3.600M.8-3C1.900-1 1.900 1 .8 2.900','rgba(22,48,58,.45)',1);cor(disco(-9.500,-.3,1.300),INK);},
+    /* ---- inimigo: caveira; em luta, as lâminas se cruzam atrás dela; chefe tem chifres e coroa de ferro ---- */
+    inimigo(){cranio('#d0594a','#5e130e');},
+    luta(){sombra(LAM,LAM2);cor(LAM,'#f2ebe0','#8d8a86',-13,-13,10,10);cor(LAM2,'#f2ebe0','#6f6c69',13,-13,-10,10);g.save();g.scale(.8,.8);cranio('#e8604a','#8c1810','#f6c56a');g.restore();},
+    chefe(){const E='M-7-6C-15-4-18-11-14.500-18C-13.500-12.500-9.500-11.500-5-11.500z',O='M7-6C15-4 18-11 14.500-18C13.500-12.500 9.500-11.500 5-11.500z',H='M-10-3.500C-10.500-10-6-14-0-14C6-14 10.500-10 10-3.500L5.500-5.200L1.700-4.800L1.300 2.500L0 4.500L-1.300 2.500L-1.700-4.800L-5.500-5.200z';g.scale(.92,.92);g.translate(0,3);sombra(E,O);cor(E,'#e6d8b8','#64543a',-15,-17,-5,-7);cor(O,'#cfc0a0','#4d4030',6,-17,15,-7);cranio('#b8402f','#3f0a08','#f2a94a');
+      sombra(H);cor(H,'#a9a7a2','#3c3a38',-8,-13,9,2);fio('M-7.800-6.500C-7.500-9.500-4.500-12-1-12.300','rgba(255,250,240,.6)',1.200);fio('M0-13.500V-5','rgba(16,12,10,.8)',1.200);for(const[x,y]of[[-6.800,-6.600],[-3.600,-7.200],[3.600,-7.200],[6.800,-6.600]])cor(disco(x,y,.8),'#1a1512');},
+    /* fora do mapa: ponta de lança presa no aro, virada para onde o inimigo está (aponta para cima; quem cola é que gira) */
+    beira(){const S='M0-10L7.500 5L0 1.500L-7.500 5z';sombra(S);cor(S,'#e2553f','#7d1810',-5,-9,5,5);cor('M0-10L0 1.500L-7.500 5z','rgba(255,190,160,.35)');},
+    /* ---- masmorra: arco de pedra, boca preta e degraus que descem ---- */
+    masmorra(){const A='M-13 13V-1C-13-9-7-14 0-14C7-14 13-9 13-1V13z',B='M-7.500 13V0C-7.500-5-4.500-8 0-8C4.500-8 7.500-5 7.500 0V13z';sombra(A);cor(A,'#c3b8a2','#5d554a',-10,-13,11,12);
+      fio('M-13 6H-7.500M-13 0H-7.500M7.500 6H13M7.500 0H13M-11.500-7L-6.700-4M11.500-7L6.700-4M-5.500-12.500L-3.300-7.600M5.500-12.500L3.300-7.600','rgba(34,28,20,.85)',1.200);cor('M-2.700-14.300L2.700-14.300L1.900-7.400L-1.900-7.400z','#e4d9c0','#94886f',-2,-14,2,-8);fio('M-11.500 4V-1C-11.500-4.500-10.500-7-8.500-9','rgba(255,248,226,.5)',1.200);
+      cor(B,'#050403');cor('M-7.500 13V10.300H7.500V13z','#8f826b');cor('M-5.900 10.300V7.500H5.900V10.300z','#5f5545');cor('M-4.400 7.500V4.900H4.400V7.500z','#383127');fio(B,INK,1.200);},
+    /* ---- cidade: muro com ameias, portão e três torres; a do meio leva a bandeira ---- */
+    cidade(){const M='M-14 13V2H-12V0H-9.500V2H9.500V0H12V2H14V13z',E='M-13.500 13V-4H-6V13z',DI='M6 13V-4H13.500V13z',T='M-4.500 6V-7H4.500V6z',te='M-15-4L-9.700-11.500L-4.500-4z',td='M4.500-4L9.700-11.500L15-4z',tm='M-6.500-7L0-15.500L6.500-7z';sombra(T,tm,M,E,DI,te,td);
+      cor(T,'#dccfae','#8a7a58',-4,-7,4,6);cor(M,'#c4b693','#6f6045',-10,0,10,13);cor(E,'#ddd1b2','#908060',-13,-4,-6,13);cor(DI,'#b5a683','#60523a',6,-4,13,13);
+      cor(tm,'#9d5a44','#4a231a',-5,-14,5,-7);cor(te,'#93533f','#452118',-14,-11,-5,-4);cor(td,'#834937','#3a1b14',5,-11,14,-4);fio('M-5-7.600L0-14.300M-13.700-4.600L-9.800-10.300','rgba(255,206,170,.55)',1);
+      cor('M-3.300 13V7.500C-3.300 3.200 3.300 3.200 3.300 7.500V13z',INK);for(const[x,y]of[[-9.75,1.5],[9.75,1.5],[0,-3.600]])cor(`M${x-1.100} ${y+2.200}V${y-1}a1.100 1.300 0 0 1 2.200 0V${y+2.200}z`,INK);fio('M-14 5.300H-6M6 5.300H14','rgba(50,36,18,.4)',1);},
+    /* ---- gente: capuz, rosto e manto; o peito largo o separa da caveira ---- */
+    gente(){const M='M-13 14C-13 6-8.500 2.500-4 1.500H4C8.500 2.500 13 6 13 14z',C='M.5-15C-6-15-9-9.500-8.500-4C-8 0-5 4 0 6.500C5 4 8 0 8.500-4C9-9 6.500-13 .5-15z',R='M0-10C-4-10-5.500-7-5.200-3.500C-4.900-.5-2.500 2.200 0 3.400C2.500 2.200 4.900-.5 5.200-3.500C5.500-7 4-10 0-10z';sombra(M,C);
+      cor(M,'#8a9ea6','#2c3e46',-10,2,10,14);cor(C,'#aebfc4','#384c55',-7,-13,8,5);cor(R,'#120d09');cor('M-1-7.200C-3.600-6.500-4.300-5-4-3C-3.800-.4-2 1.800 0 2.600C1.500 2 2.800.6 3.300-1.200C1.200-1.500-.6-3.800-1-7.200z','#dcb88c','#7e5a3c',-4,-6,3,3);
+      fio('M-7-5C-7.200-9.500-4.500-12.900 0-13.300','rgba(240,248,250,.55)',1.200);fio('M0 7V14M-6.500 8L-7.500 14M6.500 8L7.500 14','rgba(12,22,27,.6)',1.200);cor(disco(0,7.300,1.800),'#d8bd84','#79592a',-1,6,1,9);},
+    /* ---- os que já existiam, na mesma mão ---- */
+    fogo(){const L='M-11 9.500L9 14L10 11L-10 6.500z',L2='M11 9.500L-9 14L-10 11L10 6.500z',C='M0-14.500C2-9 9-6 8 2C7.500 7 4 9.500 0 9.500C-4 9.500-7.500 7-8 2C-8.500-2-5.500-3.500-5-8C-3-6.500-1.500-9.500 0-14.500z';sombra(L,L2,C);cor(L,'#8d6238','#4a2f19');cor(L2,'#a06f3f','#54361d');cor(C,'#f0a04a','#9e3216',0,-13,0,9);cor('M.5-6C1.500-2 5-1 4.500 3.500C4 7 2 8.500 0 8.500C-2.500 8.500-4.500 7-4.500 3.500C-4.500 .5-1.500-1.500 .5-6z','#ffe6a8','#e98a34',0,-5,0,8);},
+    banca(){const T='M-11-12H11L14-2H-14z',B='M-11 3H11V8H-11z';sombra(T,B,'M-10-2h2v15h-2z','M8-2h2v15h-2z');cor('M-10-2h2v15h-2zM8-2h2v15h-2z','#9a7046','#543619');cor(T,'#d6caaa','#968660',-8,-12,8,-2);for(const s of['M-6.600-12H-2.200L-2.800-2H-8.400z','M2.200-12H6.600L8.400-2H2.800z'])cor(s,'#8f4a38','#592a1f',0,-12,0,-2);
+      fio('M-14-2C-13 1.200-9.400 1.200-8.400-2C-7.600 1.200-3.600 1.200-2.800-2C-2 1.200 2 1.200 2.800-2C3.600 1.200 7.600 1.200 8.400-2C9.400 1.200 13 1.200 14-2','#d8c69a',1.700);cor(B,'#a87a4a','#583a1e',0,3,0,8);cor(disco(-5,2.300,1.900),'#d9c79c');cor(disco(0,2.200,2),'#8fa65c');cor(disco(5,2.300,1.900),'#b86a3c');},
+    porta(){const A='M-10 13V-4C-10-10-5.500-13.500 0-13.500C5.500-13.500 10-10 10-4V13z',B='M-6.500 13V-3.500C-6.500-7.500-3.500-10 0-10C3.500-10 6.500-7.500 6.500-3.500V13z';sombra(A);cor(A,'#c2b697','#6c6049',-8,-13,9,12);cor(B,'#83603c','#3a2616',-5,-9,6,12);fio('M-2.200-9V13M2.200-9V13','rgba(30,17,8,.75)',1.100);fio('M-6.500-2.500H6.500M-6.500 7H6.500','#2b2019',1.900);fio(B,INK,1.100);cor(disco(4,2.800,1.200),'#f1d692');fio('M-8.500 10V-4C-8.500-8-6-11 -2.500-11.900','rgba(255,250,232,.5)',1.100);},
+    cavalo(){g.lineCap='butt';const A='M-6.500 11.500C-13-1-8.500-11.500 0-11.500C8.500-11.500 13-1 6.500 11.500';fio(A,INK,9.600);fio('M-9 11.700H-3.500M3.500 11.700H9',INK,5);g.strokeStyle=D('#eceae2','#77756f');g.lineWidth=5.600;g.stroke(p(A));fio('M-8.600 11.500H-3.800M3.800 11.500H8.600','#b9b6ac',2.400);fio('M-8.300 0C-8.300-6.500-5-10.800 0-11.200','rgba(255,255,255,.65)',1.100);for(const[x,y]of[[-8.300,2.500],[-7.800,-4],[-3.800,-9.700],[3.800,-9.700],[7.800,-4],[8.300,2.500]])cor(disco(x,y,1.050),INK);}
+  };
+  /* tamanho de cada figura, em u do minimapa (1 u = 1 px na tela de 900 de altura) */
+  const LADO={planta:16,lenha:16,minerio:16,peixe:17,inimigo:16,luta:20,chefe:23,beira:14,masmorra:19,cidade:23,gente:18,fogo:17,banca:18,porta:14,cavalo:15};
+  const pronto=new Map();
+  const pega=(n,lado)=>{const k=n+'|'+lado;let c=pronto.get(k);if(c)return c;if(pronto.size>90)pronto.clear();c=document.createElement('canvas');c.width=c.height=lado;g=c.getContext('2d');g.translate(lado/2,lado/2);g.scale(lado/34,lado/34);g.lineJoin=g.lineCap='round';F[n]();g=null;pronto.set(k,c);return c;};
+  V8.icMapa={pega,LADO,nomes:Object.keys(F)};
+}
+</script>
 <script type="text/plain" data-p="89zzv-minimapa">/* ---------- V8.89zzv — MINIMAPA ----------
    Pedido de 28/12/2026: um mapa redondo em cima à direita. O norte fica em cima; a seta é quem joga, e o leque é o olhar.
    Nada é desenhado à mão: cada pedaço de 20 m lê o jogo de verdade. O relevo vem do chão, a água e os caminhos do terreno,
    e os muros e as casas da própria colisão, então toda cidade aparece como está. Os pedaços nascem do centro para fora,
-   Ponto vermelho é inimigo; folha, madeira, pedra e peixe são o que se colhe. O que está logo além da borda aparece preso nela, menor.
    com tempo contado por quadro, e os velhos são relidos (a cidade só monta quando se chega perto).
+   As figuras (caveira, folha, lenha, minério, peixe, arco de masmorra, cidade, gente, banca, porta, fogo, ferradura) moram em
+   89zzv-icones-mapa.js, prontas: aqui só são coladas. Inimigo logo além da borda é uma ponta de lança no aro, virada para ele.
+   Emboscada fica escondida até se mostrar (OCULTO), como antes. Cidade conhecida fica presa no aro até CIDLONGE metros, apontando
+   o caminho; 0 = só aparece quando já está dentro do mapa.
    V8.minimapa.ms = custo por quadro. */
 {
   const NC=16,CEL=1.25,PED=NC*CEL,ORC=1.6,MX=224,hyp=Math.hypot,R=V8.relevo,clamp=V8.clamp,M=V8.minimapa={ms:0,n:0,feitos:0};
@@ -101375,21 +101443,35 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
     for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const x=(a+i)*PED,z=(b+j)*PED,d=hyp(x+PED/2-px,z+PED/2-pz);if(d>RAIO+PED*.7)continue;const k=zn+'|'+(a+i)+'|'+(b+j),p=PD.get(k);if(!p){if(d<md){md=d;m={k,x,z,zn,h:0,j:-1,s:new Uint8Array(NC*NC)};}}else if(p.t<vt){vt=p.t;v={k,x,z,zn,h:0,j:-1,s:new Uint8Array(NC*NC)};}}
     M.falta=!!m;return m||v;};
   /* ---- o que se colhe: a planta diz o seu nome no uso, o resto se conhece pelo verbo ---- */
-  const REC=[[/^(Colher|Apanhar)/,'#9db36a',[[0,-6],[4.4,-1.5],[3.2,3.4],[0,6],[-3.2,3.4],[-4.4,-1.5]]],[/^(Coletar|Cortar lenha)/,'#b58a58',[[-6,1],[4,-4.500],[6,-1],[-4,4.500]]],[/^(Minerar|Colher minério)/,'#b9bcc0',[[-5,4],[-3,-3],[1,-5],[5,-1],[5,4]]],[/^Pescar/,'#8fb6c4',[[-6,0],[-1,-3.500],[3,0],[6,-3],[6,3],[3,0],[-1,3.500]]]];
+  const REC=[[/^(Colher|Apanhar)/,'planta'],[/^(Coletar|Cortar lenha)/,'lenha'],[/^(Minerar|Colher minério)/,'minerio'],[/^Pescar/,'peixe']],IC=V8.icMapa;
   const rot8=new Map(),rec=l=>{let q=rot8.get(l);if(q===undefined){q=null;if(typeof l==='string')for(const r of REC)if(r[0].test(l))q=r;if(/^(Colher minério)/.test(l||''))q=REC[2];rot8.set(l,q);}return q;};
-  let RL=[],rt=0;const recursos=(px,pz,zn)=>{const t=performance.now();if(t<rt)return RL;rt=t+900;RL=[];for(const it of interactables){if(it.zone!==zn||it.used||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const q=rec(it.label);if(!q)continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}RL.push([it.x,it.z,q]);}return RL;};
+  let RL=[],rt=0;const recursos=(px,pz,zn)=>{const t=performance.now();if(t<rt)return RL;rt=t+900;RL=[];for(const it of interactables){if(it.zone!==zn||it.used||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const q=rec(it.label);if(!q)continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}RL.push([it.x,it.z,q[1]]);}return RL;};
   /* ---- quem está vivo e quer mal: quem arma emboscada só aparece depois que se mostra ---- */
   const OCULTO=/^(assassino|afogado)$/,EN=[];let enT=0,enZn='';const inimigos=(px,pz,zn)=>{const agora=performance.now();if(agora<enT&&zn===enZn)return EN;enT=agora+120;enZn=zn;EN.length=0;const oc=new Set(),T=V8.territorio;if(T)for(const b of T.bandos)if(OCULTO.test(b.e)&&!b.luta&&!b.brigou)for(const a of b.corpos())if(a&&a.e)oc.add(a.e);
     for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss,e.state==='chase'||e.atkT>0]);}
     for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0,1]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
-  /* sinais: fogo, porta, banca e o cavalo */
-  const sinais=(px,pz,zn,e,c)=>{const pinta=(x,z,f)=>{const a=(x-px)*e,b=(z-pz)*e;if(hyp(a,b)>c-7*u)return;g.save();g.translate(c+a,c+b);g.scale(u,u);g.lineWidth=2.4;g.strokeStyle='rgba(12,9,7,.9)';g.lineJoin='round';f();g.restore();},u=innerHeight*Math.min(devicePixelRatio||1,2)/900,forma=(cor,pts)=>{g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.stroke();g.fillStyle=cor;g.fill();};
-    if(zn==='vila'){for(const f of V8.fogueiras||[])if(Math.abs(f.x-px)<RAIO&&Math.abs(f.z-pz)<RAIO)pinta(f.x,f.z,()=>forma('#e59a4a',[[0,-7],[4,-1],[3,4],[0,6],[-3,4],[-4,-1]]));
-      for(const q of V8.semGente&&V8.semGente.lojas||[])if(Math.abs(q[1]-px)<RAIO&&Math.abs(q[2]-pz)<RAIO)pinta(q[1],q[2],()=>{forma('#d9cba8',[[-5,-1],[5,-1],[4,5],[-4,5]]);forma('#d9cba8',[[-5,-5],[5,-5],[6,-1],[-6,-1]]);});
-      const L=V8.montaria;if(L&&L.ok&&L.tipo&&!L.morto&&!L.montado)pinta(L.x,L.z,()=>{g.beginPath();g.arc(0,0,4.6,Math.PI*.8,Math.PI*2.2);g.lineWidth=5.5;g.stroke();g.lineWidth=2.8;g.strokeStyle='#d9cba8';g.stroke();});}
-    for(const it of interactables){if(it.zone!==zn||it.used||Math.abs(it.x-px)>RAIO||Math.abs(it.z-pz)>RAIO||!/^(Entrar|Sair|Abrir a porta)/.test(typeof it.label==='string'?it.label:''))continue;pinta(it.x,it.z,()=>forma('#cdbb8e',[[-3,4],[-3,-2],[0,-5],[3,-2],[3,4]]));}
-    for(const[x,z,q]of recursos(px,pz,zn))pinta(x,z,()=>forma(q[1],q[2]));
-    for(const[x,z,d,boss,luta]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-6*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}g.beginPath();g.arc(c+a,c+b,(boss?6.5:fora?3:4.4)*u,0,6.2832);g.lineWidth=2*u;g.strokeStyle='rgba(14,6,5,.92)';g.stroke();g.fillStyle=fora?'#a3382c':luta?'#ff4a33':'#d8321f';g.fill();}};
+  /* ---- masmorra é a porta que leva para baixo da terra: arco no lugar da porta comum ---- */
+  const PORTA=/^(Entrar|Sair|Abrir a porta)/,FUNDO=/^Descer à (cripta|masmorra)|^Descer pela galeria|^Entrar na mina|^Entrar no arco sob/;let PL=[],pt=0,pk='';
+  const portas=(px,pz,zn)=>{const t=performance.now();if(t<pt&&pk===zn)return PL;pt=t+900;pk=zn;PL=[];for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const f=FUNDO.test(it.label);if(!f&&!PORTA.test(it.label))continue;PL.push([it.x,it.z,f?'masmorra':'porta']);}return PL;};
+  /* ---- gente de paz: morador que anda, e quem espera parado para falar. Bando armado que fala antes de lutar é inimigo, e segue a regra dele ---- */
+  const FALA=/^Falar com (?!o estranho|o caçador|o mercenário|o cavaleiro|os guardas)/;let GL=[],gt=0,gk='';
+  const gente=(px,pz,zn)=>{const t=performance.now();if(t<gt&&gk===zn)return GL;gt=t+300;gk=zn;GL=[];const pe=(x,z)=>Math.abs(x-px)<RAIO&&Math.abs(z-pz)<RAIO;
+    for(const v of villagers)if(!v.dead&&v.zone===zn&&v.state!=='hostile'&&!v.dentro&&v.pos&&pe(v.pos.x,v.pos.z))GL.push([v.pos.x,v.pos.z]);
+    for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||!pe(it.x,it.z)||!FALA.test(it.label))continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}if(!GL.some(q=>hyp(q[0]-it.x,q[1]-it.z)<2.5))GL.push([it.x,it.z]);}return GL;};
+  /* ---- cidade conhecida: só quem já esteve nela a vê aqui (o mapa do M mostra todas, sempre). No centro dela a figura some: já se chegou ---- */
+  const CIDLONGE=600;let CL=[],ct=0;const cidades=()=>{const t=performance.now();if(t<ct)return CL;ct=t+3000;CL=(V8.mapa&&V8.mapa.lugares||[]).filter(c=>!c.ceu&&(!c.p||knownPlaces.has(c.p)));return CL;};
+  /* as figuras, de baixo para cima: lugar, coisa, gente, perigo */
+  const sinais=(px,pz,zn,e,c)=>{const u=innerHeight*Math.min(devicePixelRatio||1,2)/900,cola=(n,a,b,gira)=>{const L=Math.round(IC.LADO[n]*u),q=IC.pega(n,L);if(gira===undefined)g.drawImage(q,Math.round(c+a-L/2),Math.round(c+b-L/2));else{g.save();g.translate(c+a,c+b);g.rotate(gira);g.drawImage(q,-L/2,-L/2);g.restore();}},
+      pinta=(x,z,n)=>{const a=(x-px)*e,b=(z-pz)*e;if(hyp(a,b)<=c-7*u)cola(n,a,b);},perto=(x,z)=>Math.abs(x-px)<RAIO&&Math.abs(z-pz)<RAIO;
+    if(zn==='vila')for(const p of cidades()){let a=(p.x-px)*e,b=(p.z-pz)*e;const l=hyp(a,b),mx=c-(b<0&&Math.abs(a)<l*.2?30:13)*u;/* ao norte, desce para não ficar atrás do N */if(l/e<60)continue;if(l>mx){if(l/e>CIDLONGE)continue;a*=mx/l;b*=mx/l;}cola('cidade',a,b);}
+    const P=portas(px,pz,zn);for(const[x,z,n]of P)if(n==='porta'&&perto(x,z))pinta(x,z,n);
+    if(zn==='vila'){for(const f of V8.fogueiras||[])if(perto(f.x,f.z))pinta(f.x,f.z,'fogo');for(const q of V8.semGente&&V8.semGente.lojas||[])if(perto(q[1],q[2]))pinta(q[1],q[2],'banca');}
+    /* na boca da mina também se minera: o recurso encosta ao lado do arco, para um não tapar o outro */
+    const F=P.filter(q=>q[2]==='masmorra'),lado=17*u/e;for(const[x,z,n]of recursos(px,pz,zn)){let X=x;for(const q of F)if(hyp(x-q[0],z-q[1])<lado*.7)X=q[0]+(x>q[0]+.1?lado:-lado);pinta(X,z,n);}
+    for(const[x,z,n]of F)if(perto(x,z))pinta(x,z,n);
+    if(zn==='vila'){const L=V8.montaria;if(L&&L.ok&&L.tipo&&!L.morto&&!L.montado)pinta(L.x,L.z,'cavalo');}
+    for(const[x,z]of gente(px,pz,zn))pinta(x,z,'gente');
+    for(const[x,z,d,boss,luta]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(boss?11:7)*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}if(boss)cola('chefe',a,b);else if(fora)cola('beira',a,b,Math.atan2(a,-b));else cola(luta?'luta':'inimigo',a,b);}};
   /* casa é o que a parede fecha: o que não se alcança a pé, nem de fora nem de onde se está, ganha telhado */
   const SO=new Uint8Array(MX*MX),FI=new Int32Array(MX*MX);let bx=1e9,bz=0,bk='';
   const inunda=(q,v)=>{let a=0,b=0;const poe=k=>{if(!SO[k]){SO[k]=v;FI[b++]=k;}};for(const k of q)poe(k);while(a<b){const k=FI[a++],i=k%W;if(i)poe(k-1);if(i<W-1)poe(k+1);if(k>=W)poe(k-W);if(k<W*W-W)poe(k+W);}return b;};
