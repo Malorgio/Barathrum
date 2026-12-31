@@ -165,7 +165,7 @@
     var nome = h3 ? h3.textContent : '';
     var pv = el.querySelector('.v8pvbig img');
     var icone = pv && (pv.src || pv.getAttribute('src'));
-    var semLume = verbo === 'Comprar' && window.player &&
+    var semLume = verbo === 'Comprar' && typeof player !== 'undefined' &&
       typeof player.coins === 'number' && unit > 0 && player.coins < unit;
 
     function pergunta(n) {
@@ -214,7 +214,7 @@
       /* raridade pela mesma função do jogo; canto colorido do slot */
       try {
         var k = String(b.dataset.k || '').split('#')[0];
-        var rar = window.V8 && V8.raridadeItem ? V8.raridadeItem(k) : '';
+        var rar = typeof V8 !== 'undefined' && V8.raridadeItem ? V8.raridadeItem(k) : '';
         if (rar) b.classList.add('r-' + rar);
       } catch (e) { /* sem raridade, slot fica como o comum */ }
       /* quantidade/estoque: reaproveita o texto que a linha já trazia */
@@ -275,13 +275,14 @@
     console.log('lojas grid: ' + slots.length + ' itens em grade, display do item a direita');
   }
 
-  var _rm = window.renderMarket;
-  if (typeof _rm === 'function') {
-    window.renderMarket = function () {
+  if (typeof renderMarket === 'function' && !renderMarket.__grid) {
+    var _rm = renderMarket;
+    renderMarket = function () {
       var r = _rm.apply(this, arguments);
       transforma();
       return r;
     };
+    renderMarket.__grid = true;
   }
   /* loja já aberta quando o overlay entra */
   transforma();
