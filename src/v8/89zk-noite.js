@@ -9,6 +9,8 @@
   /* uma noite só: céu, névoa, serra e luz do chão puxados para o mesmo azul-ardósia, e mais escuros; o brilho relativo entre eles não muda de ordem */
   const DU=skyGroup.userData.dome.material.uniforms,ARD=[.66,1.02,1.62],LUZ=[.70,.94,1.72],claro=new THREE.Color(),tinta=new THREE.Vector3(),BR=new THREE.Vector3(1,1,1),
     ard=(c,k,e,A=ARD)=>{const L=V8.lum(c);c.r+=(L*A[0]-c.r)*k;c.g+=(L*A[1]-c.g)*k;c.b+=(L*A[2]-c.b)*k;return c.multiplyScalar(e);};
+  /* a placa de vídeo reiniciou: a lua e a Via Láctea são assadas uma vez e voltavam vazias (lua preta). Assa de novo */
+  renderer.domElement.addEventListener('webglcontextrestored',()=>setTimeout(()=>{try{N.assa();}catch(e){console.warn('noite',e);}},0));
   let prox=120+Math.random()*300;
   const _us=updateSky;updateSky=function(dt){_us(dt);const on=N.liga&&player.zone==='vila';N.raiz.visible=on;for(const v of velhas)v.visible=!on;moonMesh.scale.setScalar(on?1e-4:1);if(!on)return;
     const l=N.lua||N.luaDe(gameDay,dayCycle.hour),cob=V8.cover||0,noite=ss(.04,-.24,dayCycle.sunElev),limpo=1-ss(.30,.80,cob);
