@@ -120,6 +120,6 @@
   /* lampião aceso do fim da tarde até o dia firmar */
   /* gente longe não projeta sombra: ninguém vê e custa um corpo inteiro */
   {const t0=V8.tickPoderes;let T=0;V8.tickPoderes=function(dt){t0(dt);if((T-=dt)>0)return;T=.4;for(const v of villagers){if(!v.g)continue;const s=!v.dentro&&hyp(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<17;if(v.somb===s)continue;v.somb=s;v.g.traverse(m=>{if(m.isMesh){if(m.userData.cs===undefined)m.userData.cs=m.castShadow;m.castShadow=s&&m.userData.cs;}});}};}
-  const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);const h=dayCycle.hour,a=Math.max(ss(17.2,18.6,h),ss(7.4,6.2,h));glM.opacity=a*(.82+.12*Math.sin(performance.now()*.011)+.06*Math.sin(performance.now()*.027));const v=a>.02&&player.zone==='vila';for(const s of luzes)s.visible=v;};
+  const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);const h=dayCycle.hour,a=V8.ciclo&&V8.ciclo.ativo?V8.ciclo.luzes:Math.max(ss(17.2,18.6,h),ss(7.4,6.2,h));glM.opacity=a*(.82+.12*Math.sin(performance.now()*.011)+.06*Math.sin(performance.now()*.027));const v=a>.02&&player.zone==='vila';for(const s of luzes)s.visible=v;};
   V8.placaFim();
 }

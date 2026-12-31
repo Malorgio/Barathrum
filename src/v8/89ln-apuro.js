@@ -3,7 +3,7 @@
    O veneno no próprio corpo tira vida até quase o fim, nunca mata sozinho. A corda amarrada fica no lugar e serve para subir. */
 apuro:{
   if(!V8.con){console.warn('apuro sem consumíveis');break apuro;}
-  const hyp=Math.hypot,fe=t=>flashPrompt(t),hoje=()=>gameDay+dayCycle.hour/24,E={osso:0,tala:0,ven:0,tipo:'comum',curto:0,no:null};
+  const hyp=Math.hypot,fe=t=>flashPrompt(t),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,E={osso:0,tala:0,ven:0,tipo:'comum',curto:0,no:null};
   const quebrado=()=>E.osso>hoje();
   /* ---- osso ---- */
   const quebra=()=>{if(quebrado())return;E.osso=hoje()+8;E.tala=0;player.pain=Math.max(player.pain||0,60);fe('Alguma coisa estalou por dentro. A perna não responde direito.');};

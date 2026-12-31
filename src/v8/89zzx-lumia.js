@@ -92,7 +92,7 @@ lumia:{
   /* ================= O QUE ACONTECE LÁ ================= */
   const vento=dt=>{const[x,z]=perto(),r=hyp(x,z);if(y<-.5||r<52)return;const k=clamp((r-52)/8,0,1),b=(hyp(player.vel.x,player.vel.z)>.4?1:.35)*(.18+.55*Math.max(0,Math.sin(T*.7)*Math.sin(T*.31+1)));player.pos.x+=x/r*k*b*dt;player.pos.z+=z/r*k*b*dt;};
   const morre=()=>{fim=P.g.position.y;V8.pulo=0;caiu=0;y=fim;if(V8.trapaca&&V8.trapaca.god||player.god){LU.vai('chegada');return;}
-    /* não há chão embaixo: o corpo não para, e o Lume vai com ele */const tinha=Math.floor(player.souls||0);player.souls=0;player.hp=0;die();LU.quedas=(LU.quedas||0)+1;const s=document.querySelector('#death .sub');if(s)s.textContent=tinha>0?'Embaixo de Lumia não há chão. O seu Lume caiu com você, e continua caindo.':'Embaixo de Lumia não há chão.';};
+    /* não há chão embaixo: o corpo não para, e o Lume vai com ele */player.souls=0;player.hp=0;die();LU.quedas=(LU.quedas||0)+1;};
   let molhado=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const on=player.zone===Z;raizL.visible=on;
     if(on!==dentro){dentro=on;document.body.classList.toggle('emLumia',on);molhado=player.wet;}
     if(!on){if(O&&!V8.viajando()){const n=performance.now();if(!fora)fora=n;else if(n-fora>20000){fora=0;solta();}}return;}fora=0;if(!O){if(!LU.erro)monta();else if(!V8.viajando()&&!transitioning){/* não montou: ninguém fica no escuro */LU.volta();flashPrompt('O caminho para Lumia não abriu.');}return;}T+=dt;

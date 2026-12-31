@@ -44,7 +44,7 @@ escudos:{
   /* ---- comprar, vender, saquear ---- */
   if(LO){for(const id in LO)if(typeof LO[id][2]==='function'){const f=LO[id][2];LO[id][2]=k=>k==='k:esc_porta'?false:id==='ferreiro'&&k.startsWith('k:esc_')||f(k);}
     const VD=['redondo','grande','pequeno','broquel'];
-    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),s=Math.floor((gameDay+dayCycle.hour/24)/7);if(L.esc!==s){L.esc=s;for(const v of VD)delete L.st['k:esc_'+v];L.st['k:esc_'+VD[s%4]]=1;L.st['k:esc_barril']=1;}}return _al(id);};}
+    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),s=Math.floor(V8.agoraR()/7);if(L.esc!==s){L.esc=s;for(const v of VD)delete L.st['k:esc_'+v];L.st['k:esc_'+VD[s%4]]=1;L.st['k:esc_barril']=1;}}return _al(id);};}
   const larga=(id,z,x,zz)=>{const it=dropLoot(z,x,zz,F[id][0].toLowerCase(),()=>{if(tem(id)){E.gasto[id]=0;return fe(F[id][0]+': trocado pelo mais inteiro.');}player.kit[K(id)]=1;E.gasto[id]=Math.floor(F[id][3]*(.25+Math.random()*.45));acerta();if(player.shieldType===id)poe(id);else fe('Pegou: '+F[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();if(it.mesh.material)it.mesh.material.visible=false;const m=V8.escudoMalha(id,.22);m.scale.setScalar(.7);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};
   {const o=rollDrop;rollDrop=function(e){o(e);const c=e&&!e.isVillager&&!e.boss&&!e.animal&&!e.especie&&e.k&&e.k.shield;if(!c||Math.random()>.16)return;const t=(c.children&&c.children[0]&&c.children[0].userData.tipo)||['redondo','barril','grande','broquel'][Math.random()*4|0];if(F[t])larga(t,e.zone,e.pos.x+.8,e.pos.z+.8);};}
   /* ---- Derradeira: encostado por dentro na porta da igreja ---- */

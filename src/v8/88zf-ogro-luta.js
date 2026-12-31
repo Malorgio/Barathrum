@@ -120,6 +120,6 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
   /* ================= GUARDAR ================= */
   const CH=['fim','revistado','aviso','dica'],_se=V8.saveExtra;if(!COPIA)V8.saveExtra=()=>({..._se(),ogroPedreira:Object.fromEntries(CH.map(n=>[n,+L[n]||0]))});
   const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);const q=d&&d.ogroPedreira||{};for(const n of CH)L[n]=+q[n]||0;emp=null;if(ar){ar=null;V8.pulo=0;}if(L.ok&&!fora){O.tem=0;O.nasce();}};
-  /* para os testes */Object.assign(L,{monta,quem:()=>player,bate:(q,d)=>damageEnemy(q.e,d,0),chao,P0,ar:()=>ar,item:l=>interactables.filter(q=>q.label===l)});
+  /* para os testes */Object.assign(L,{avisos:{cima:[CIMA],varre:[VARRE],agarra:[PEGA]},monta,quem:()=>player,bate:(q,d)=>damageEnemy(q.e,d,0),chao,P0,ar:()=>ar,item:l=>interactables.filter(q=>q.label===l)});
   return L;
 });

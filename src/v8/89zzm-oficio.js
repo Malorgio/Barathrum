@@ -3,7 +3,7 @@
    Amarga: veneno. Mel-de-sino: frio. Raiz-de-ferro: fôlego. Nada aqui é mágico, e nada serve para tudo. */
 oficio:{
   const IT=V8.ITENS,LO=V8.LOJAS,A=V8.apuro,EFE=V8.efeitos,PP=V8.preparos;if(!IT||!LO||!A||!EFE||!PP||!V8.catalogo||!V8.con){console.warn('ofício sem base');break oficio;}
-  const R=Math.random,hyp=Math.hypot,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t),C=()=>V8.consumo,ef=k=>V8.prog.ef(player.at[k]),conta=V8.conta,gasta=(k,n=1)=>V8.tiraItem({k,est:['fresco','passado','podre'].find(q=>IT[k][5]&&V8.soma&&V8.soma(k,q)>0)||''},n);
+  const R=Math.random,hyp=Math.hypot,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,fe=t=>flashPrompt(t),C=()=>V8.consumo,ef=k=>V8.prog.ef(player.at[k]),conta=V8.conta,gasta=(k,n=1)=>V8.tiraItem({k,est:['fresco','passado','podre'].find(q=>IT[k][5]&&V8.soma&&V8.soma(k,q)>0)||''},n);
   const sara=id=>{const t=player.diseases.some(d=>d.id===id);player.diseases=player.diseases.filter(d=>d.id!==id);return t;},fogo=()=>player.zone==='vila'&&!!V8.pertoFogo();
   /* Vigor: o corpo forte segura mais o que bebe */
   const T=V8.tonico={dura:a=>1+Math.min(.60,.012*V8.prog.ef((a||player.at).vig)),forca:a=>1+Math.min(.30,.006*V8.prog.ef((a||player.at).vig)),fol:0};
