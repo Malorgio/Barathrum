@@ -127,7 +127,8 @@
   body.v8con #hx :is(.mt,.sl,.alm){background:#000}
   /* ---- vida e fôlego: canto de baixo, na linha dos atalhos (escolha de Felipe em 31/12, entre três). Sem ícone, textura nem sombra: só cor lisa e fio fino.
      A largura cresce com nível e item (tick), e para antes da barra de atalhos ---- */
-  #hx .vit{position:absolute;left:3vw;bottom:calc(var(--u)*7.4);height:calc(var(--u)*2.75);width:calc(50vw - 3vw - var(--u)*28.5)}
+  /* o topo da vida é o topo das casas: elas sobem 4,2 u e têm 5 u (89zzz38); a conta desce a altura das barras */
+  #hx .vit{position:absolute;left:3vw;bottom:calc(var(--u)*(4.2 + 5 - 2.75));height:calc(var(--u)*2.75);width:calc(50vw - 3vw - var(--u)*28.5)}
   #hx .vit .b{position:absolute;left:0;max-width:100%;transition:width .7s;background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.3),0 0 0 1px rgba(0,0,0,.5)}
   #hx .vit .hp{top:0;height:calc(var(--u)*1.4);--c1:#97281f;--c2:#b8433a;--c3:#741813}#hx .vit .st{top:calc(var(--u)*1.95);height:calc(var(--u)*.8);--c1:#84a052;--c2:#a6c176;--c3:#66803e}
   #hx .vit .ca{position:absolute;inset:max(1px,calc(var(--u)*.2));overflow:hidden;background:rgba(6,5,4,.72)}#hx .vit .st .ca{inset:max(1px,calc(var(--u)*.12))}

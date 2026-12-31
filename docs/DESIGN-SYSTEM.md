@@ -55,7 +55,7 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 |---|---|
 | Casa de item | `--b-casa`, contorno 1 px `--b-casa-borda`; ícone em 86 % (7 % de respiro); vazia em `--b-casa-vazia`; escolhida com contorno 2 px `--b-casa-sel` e brilho de 22 px |
 | Casa reservada (montaria, Lume) | a casa do cinto, com o mesmo contorno dourado; não arrasta, não recebe, não esvazia |
-| Vida e fôlego | canto de baixo à esquerda, na linha das casas: vida de 23 × 1,4 u, fôlego de 18,4 × 0,8 u, 0,55 u entre elas. Cor lisa, fio de 1 px, sem ícone, textura ou sombra. Crescem com nível e item até 1,9 vez e param antes das casas. Armadura e estados ficam na ficha (C) |
+| Vida e fôlego | canto de baixo à esquerda, com o topo da vida no topo das casas: vida de 23 × 1,4 u, fôlego de 18,4 × 0,8 u, 0,55 u entre elas. Cor lisa, fio de 1 px, sem ícone, textura ou sombra. Crescem com nível e item até 1,9 vez e param antes das casas. Armadura e estados ficam na ficha (C) |
 | Casa da HUD | a mesma casa em 5 u; ícone em 82 %; quantidade no canto de baixo à direita; número da tecla embaixo, fora da casa e nunca cortado |
 | Ficha | painel `--b-painel`; arte em cima, nome, linha de raridade e jeito, números ou linhas, fio, texto de história; ação presa embaixo |
 | Modal de compra e venda | caixa pequena no centro, sem véu e sem losango; Sim e Não, o botão em foco com fio dourado; Esc, Não e clique fora cancelam sem mexer em nada |
