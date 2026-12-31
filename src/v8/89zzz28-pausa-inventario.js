@@ -86,17 +86,17 @@
     var aberta = el.classList.contains('open');
     var bau = function (abrindo) {
       try {
-        if (!window.V8 || !V8.som || !window.player) return;
-        var x = player.pos.x, z = player.pos.z;
+        console.log('inventario: bau ' + (abrindo ? 'abrindo' : 'fechando') + ' pedido'); if (!window.V8 || !V8.som) { console.log('inventario: bau sem V8.som'); return; }
+        var pp = window.__player; var x = pp ? pp.pos.x : 0, z = pp ? pp.pos.z : 0;
         if (abrindo) {
-          V8.som('tabua', x, z, { v: .5, rate: .55 });
+          console.log('inventario: bau abrindo som=' + V8.som('tabua', x, z, { v: .5, rate: .55, bus: 'tela', livre: 1 }));
           setTimeout(function () { V8.som('correnteSolta', x, z, { v: .22, rate: .7 }); }, 150);
           console.log('inventario: bau de madeira abrindo');
         } else {
-          V8.som('tabua', x, z, { v: .38, rate: .45 });
+          console.log('inventario: bau fechando som=' + V8.som('tabua', x, z, { v: .38, rate: .45, bus: 'tela', livre: 1 }));
           console.log('inventario: tampa do bau fechando');
         }
-      } catch (e) { /* som é enfeite: nunca quebra a tela */ }
+      } catch (e) { console.log('inventario: bau erro ' + (e && e.message)); }
     };
     new MutationObserver(function () {
       var on = el.classList.contains('open');
@@ -165,5 +165,7 @@
      aberta muito depois (provincia/Aldermere) — sem prazo, senao a
      pausa antiga volta apos 10 minutos de jogo */
   setInterval(function () { instala(); observaEquip(); transformaPausa(); }, 700);
+  var stTri=document.createElement('style');stTri.id='triangulos-pontas';
+  stTri.textContent='.mz .c u{display:none!important}';document.head.appendChild(stTri);
   console.log('pausa/inventario: sem vida/lume, sem mapa, sair, tela unica, bau de madeira');
 })();

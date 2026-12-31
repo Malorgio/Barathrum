@@ -37,7 +37,7 @@
     /* quantidade/estoque no canto, como o número da pilha na mochila */
     '.v8m .v8l .qtd{position:absolute;top:5px;right:8px;font-size:13px;color:var(--cm-meta)}',
     /* canto de raridade: mesma forma e cores já usadas no jogo */
-    '.v8m .v8l::before{content:"";position:absolute;left:0;bottom:0;width:0;height:0;',
+    '.v8m .v8l::before{content:none!important;display:none!important;',
     'border-style:solid;border-width:0 0 14px 14px;border-color:transparent}',
     '.v8m .v8l.r-incomum::before{border-bottom-color:#5fae74}',
     '.v8m .v8l.r-raro::before{border-bottom-color:#6d9be8}',
