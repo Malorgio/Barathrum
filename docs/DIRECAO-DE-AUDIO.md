@@ -6,7 +6,7 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 
 1. **Só gravação licenciada.** Quem não tem gravação fica mudo; nunca um substituto feito por código.
 2. **Ordem de volume:** perigo e diálogo, corpo do protagonista, efeito, ambiente, música. Perigo faz ambiente e música recuarem.
-3. **O ambiente manda.** Música é rara: presságio, luto, lugar antigo. O silêncio também compõe.
+3. **O ambiente manda.** A música fica por baixo dele, e entre uma e outra sempre há silêncio. As cenas de presságio, luto e lugar antigo seguem raras. Desde 31/12, a pedido de Felipe, há mais trilhas de lugar: "discretas mas presentes".
 4. **Uma boca só.** Respiração, esforço, dor, tosse e frio disputam a mesma boca, e a dor passa na frente. Nem todo golpe tem voz.
 5. **Nada se repete em seguida.** Cada família de gravações roda inteira, em ordem sorteada, antes de alguém voltar.
 6. **Sem voz de gente em cidade vazia:** feira e taverna só soam quando houver moradores.
@@ -25,6 +25,8 @@ Ordem de Felipe, 28/12/2026: som gravado, nunca de robô nem de sintetizador. Re
 | Vento por terreno, silêncio, respiração e voz do corpo | `src/v8/89zz3b-direcao-de-audio.js` |
 | Música calma do mundo (`trilha-e1` a `e5`) | `src/v8/89zz2-trilha.js`, modo `soMundo` |
 | Vento em sopros soltos | `src/v8/89zz3d-vento.js` |
+| Trilhas do lugar: vinte lugares, quatro horas do dia | `src/v8/89zz3e-trilhas-do-lugar.js` |
+| Sons soltos por terra e hora; fundo de Leonathar, Morkberath e Anathelion | `src/v8/89zz3f-fundo-do-lugar.js` |
 
 - **Gravação nova:** pôr em `assets/sons/` com o nome da família e um número (`vozDor1`, `vozDor2`), medir com `ferramentas/som/mede.js`, gerar a tabela com `ferramentas/som/ganhos.py`, creditar em `CREDITOS.md` e montar. O motor acha pelo nome.
 - **Famílias da voz:** `respCurta`, `respGasta`, `respExausta` (um fôlego inteiro por arquivo), `vozLeve`, `vozPesado`, `vozDor`, `vozDorForte`, `vozDorContinua`, `vozArFora`, `vozTosse`, `vozFrio`, `vozSuspiro`, `vozQueda`. Sem gravação própria, `vozEsquiva`, `vozPulo` e `vozPouso` usam `vozLeve`.
@@ -146,3 +148,28 @@ Felipe: "sumiu a música ambiente que iniciava calma e sumia sem ser notada? o s
 - **Música.** Tinha sido desligada no mesmo dia, em `da2f2f5d`, quando entrou a música rara. Voltou só a parte calma: uma peça por vez, 11 s para entrar e quase 15 s para sair, com 150 a 330 s de intervalo. Perigo por perto a cala em 2,5 s. Nunca toca junto com a música rara. No console: `musica mundo` começa já, `musica para` cala.
 - **Vento.** No campo e na neve era uma gravação só, de 16 s, em volta contínua. Agora são sopros separados: sete gravações que já estavam no jogo, escolhidas pelo terreno, sem repetir as três últimas, com trecho, altura, brilho, lado, força e duração próprios. O tempo alterna ao acaso entre parado, brisa e vento. Por baixo fica um fio de ar muito baixo, para a pausa não virar silêncio de máquina. Nada foi baixado.
 - **Medido no jogo (70 s):** ambiente entre −55 dB, parado, e −26 dB, nos sopros fortes; música perto de −32 dB, depois baixada em cerca de 2 dB. **Falta Felipe ouvir.**
+
+## Trilhas do lugar (31/12)
+
+Felipe: "sinto falta de mais trilhas de ambiente, discretas mas presentes".
+
+**O que havia.** Uma peça calma de 50 s, a mesma escolha em toda a ilha, e depois 2,5 a 5,5 minutos sem música. As cinco cenas raras cabem só em alguns lugares, com 7 a 14 minutos entre elas; mata, brejo e Vila do Nevoeiro só as têm no escuro ou na névoa. Campo, costa, lago, Aldermere, Aurelia, Ferrugal, Salmoura, Leonathar, Morkberath, Anathelion e Lumia não tinham nada próprio. Leonathar, Morkberath e Anathelion não tinham nem som de fundo.
+
+**O que entrou.** Nada foi baixado nem sintetizado.
+
+| Parte | Como é | Origem |
+|---|---|---|
+| Trilhas do lugar | uma frase para cada um de vinte lugares, tocada nota por nota | os 28 toques de `assets/instrumentos/` (VCSL, CC0, aprovados em 28/12) |
+| Hora do dia | manhã: flauta sozinha; dia: corda pergunta, flauta responde; tarde: a frase ao contrário, mais lenta; noite: grave e espaçada | a mesma |
+| Sons soltos | um por vez, a cada 25 a 70 s, conforme a terra e a hora: coruja, tronco que range, bolha, pedra, areia, margem | gravações CC0 que já estavam em `assets/sons/`. A coruja nunca tinha sido tocada |
+| Três cidades | Leonathar: água dos banhos, madeira. Morkberath: moinhos que rangem, gota na cisterna, sino às 6, 12 e 18. Anathelion: corrente do porto, cisterna, banhos, pedra rolando do vulcão. Vento de fresta nas três | a mesma |
+| Grilo | cala em neve, areia e cinza | a mesma |
+
+- **Lugares:** campo, mata, brejo, gelo, areia, cinza, costa, lago, Aldermere, Vila do Nevoeiro, Aurelia, Ferrugal, Ukhumar, Derradeira, Salmoura, Hrafnvik, Leonathar, Morkberath, Anathelion e Lumia.
+- **Quando:** 75 a 150 s depois da música anterior, 100 a 190 à noite. Chegar a uma cidade ou virar a hora adianta a trilha, nunca a menos de um minuto da anterior. Uma música por vez; o perigo cala em um segundo e meio.
+- **Quanto:** numa hora simulada de calma com os três relógios do jogo, a música sobe de 18% para perto de 45% do tempo, e o maior silêncio desce de uns 5 minutos para uns 2,5 (`node ferramentas/som/horas.js campo`).
+- **Volume:** cada par de lugar e hora foi medido e igualado 1,5 dB abaixo da média das cenas raras; à noite, mais 1 dB abaixo (`ferramentas/som/trilhas.js`).
+- **Ciclo de 90 minutos (PR #37):** as horas são lidas do relógio do jogo, que os dois ciclos usam. Funciona antes e depois dele.
+- **Comparar:** `?trilhas=antes` devolve o de antes. No console: `musica lugar`, `musica lugar aurelia noite`, `musica para`.
+- **Trechos:** [`previas/som/trilhas`](../previas/som/trilhas), até 10 dB acima do jogo para dar para ouvir.
+- **Falta Felipe ouvir.** Escolhido por nota e por medida, não de ouvido.

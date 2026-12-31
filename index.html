@@ -97413,7 +97413,7 @@ territorio:{
     if(!T.tocadas.length)return'e1';/* a primeira lembra o tema da abertura */if(h<5||h>20){P.e5=2.2;P.e3=1.2;P.e4=0;P.e1=.6;}else if(h<9){P.e4=2.4;}else if(h>16.5)P.e2=2;if(te.gelo>.4||te.cinza>.4){P.e3=3;P.e4*=.3;}
     for(const n of T.tocadas.slice(-2))P[n]=0;let s=0;for(const n in P)s+=P[n];let r=Math.random()*s;for(const n in P)if((r-=P[n])<=0&&P[n])return n;return'e3';};
   let mundo=null,pede=false;const sossega=(a,b)=>{T.falta=a+Math.random()*(b-a);};
-  const comeca=async()=>{if(pede||mundo)return;pede=true;const n=escolhe(),b=await pega(n);pede=false;if(!b){sossega(60,90);return;}if(T.modo!=='mundo'||T.soMundo&&(P[0]>0||V8.musicaRara&&V8.musicaRara.toca)){sossega(60,90);return;}T.toca=T.ultima=n;T.tocadas.push(n);const m=mundo=fio(b,0),t=audioCtx.currentTime,V=T.soMundo?T.volume:.55;/* chega como quem já estava ali, e vai embora antes de a peça acabar */if(T.soMundo){const sobe=new Float32Array(33),cai=new Float32Array(33);for(let i=0;i<33;i++){sobe[i]=V*Math.pow(i/32,1.7);cai[i]=V*Math.pow(1-i/32,1.7);}m.g.gain.setValueCurveAtTime(sobe,t,11);m.g.gain.setValueCurveAtTime(cai,t+b.duration-15,14.8);}else{m.g.gain.setValueAtTime(0,t);m.g.gain.linearRampToValueAtTime(V,t+7);}m.s.onended=()=>{if(mundo===m){mundo=null;T.toca=null;sossega(150,330);}delete buf[n];};};
+  const comeca=async()=>{if(pede||mundo)return;pede=true;const n=escolhe(),b=await pega(n);pede=false;if(!b){sossega(60,90);return;}if(T.modo!=='mundo'||T.soMundo&&(P[0]>0||V8.musicaRara&&V8.musicaRara.toca||V8.trilhaLugar&&V8.trilhaLugar.toca)){sossega(60,90);return;}T.toca=T.ultima=n;T.tocadas.push(n);const m=mundo=fio(b,0),t=audioCtx.currentTime,V=T.soMundo?T.volume:.55;/* chega como quem já estava ali, e vai embora antes de a peça acabar */if(T.soMundo){const sobe=new Float32Array(33),cai=new Float32Array(33);for(let i=0;i<33;i++){sobe[i]=V*Math.pow(i/32,1.7);cai[i]=V*Math.pow(1-i/32,1.7);}m.g.gain.setValueCurveAtTime(sobe,t,11);m.g.gain.setValueCurveAtTime(cai,t+b.duration-15,14.8);}else{m.g.gain.setValueAtTime(0,t);m.g.gain.linearRampToValueAtTime(V,t+7);}m.s.onended=()=>{if(mundo===m){mundo=null;T.toca=null;sossega(150,330);}delete buf[n];};};
 
   /* ---- a luta ---- */
   let cam=null,t0=0,calmo=0,livre=0,abrindo=false;
@@ -97609,15 +97609,15 @@ musica:{
   const daqui=()=>{const W=V8.pesos||{},p=player.pos;if(player.zone!=='vila')return'';let n='',m=.35;for(const c in ONDE)for(const b of ONDE[c]){const w=W[b]||0;if(w>m){m=w;n=c;}}
     if(!n&&V8.terras){const T=V8.terras(p.x,p.z);if(T.gelo>.5)n='fiorde';else if(T.areia>.5)n='deserto';else if(T.brejo>.5||T.cinza>.5)n='pressagio';}
     /* mata e vila só têm presságio no escuro ou na névoa; de dia quem fala é o lugar */if(n==='pressagio'&&(dayCycle.darkness||0)<.45&&(weather.cur.fog||0)*40<.8)return'';return n;};
-  M.daqui=daqui;M.CENA=CENA;
+  M.daqui=daqui;M.CENA=CENA;M.nota=nota;M.um=um;M.AFINA=AFINA;/* 89zz3e toca com os mesmos instrumentos */
   let bus=null,vivos=[],pack=null,fimT=0;const vol=()=>(settings.musica??.8)/.8;
   const abre=()=>{if(bus)return;bus=audioCtx.createGain();bus.bus='musica';bus.gain.value=vol()*settings.volume;bus.connect(audioCtx.destination);const e=V8.ecoDe&&V8.ecoDe();if(e){const s=audioCtx.createGain();s.gain.value=.9;bus.connect(s);s.connect(e);}};
   const apaga=d=>{const t=audioCtx.currentTime;for(const v of vivos){v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,d/3);try{v.s.stop(t+d*1.6);}catch(e){}}vivos=[];M.toca=null;M.falta=420+R()*420;};
   M.para=()=>apaga(1.5);
   M.abreNotas=async L=>{const P=await __pacote('instrumentos'),B={};await Promise.all([...new Set(L.map(q=>q[1]))].map(async k=>{const s=atob(P[k]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);B[k]=await audioCtx.decodeAudioData(u.buffer);}));return B;};
   const poe=(ac,L,B,T,dest)=>{const V=[];let fim=T;
-      for(const[t,k,r,v,lp,pan,en]of L){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner(),a=Math.max(T,T+t+(R()-.5)*.16);s.buffer=B[k];s.playbackRate.value=r*(1+(R()-.5)*.004);f.type='lowpass';f.frequency.value=lp;f.Q.value=.4;p.pan.value=pan;
-        if(en){g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+en);}else g.gain.value=v;s.connect(f);f.connect(g);g.connect(p);p.connect(dest);s.start(a);const w={s,g};V.push(w);s.onended=()=>{p.disconnect();vivos=vivos.filter(q=>q!==w);};fim=Math.max(fim,a+B[k].duration/r);}
+      for(const[t,k,r,v,lp,pan,en,sai]of L){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner(),a=Math.max(T,T+t+(R()-.5)*.16);s.buffer=B[k];s.playbackRate.value=r*(1+(R()-.5)*.004);f.type='lowpass';f.frequency.value=lp;f.Q.value=.4;p.pan.value=pan;
+        if(en){g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+en);}else g.gain.value=v;if(sai){/* a nota se desfaz em vez de parar */const z=a+B[k].duration/r;g.gain.setValueAtTime(v,z-sai);g.gain.linearRampToValueAtTime(0,z);}s.connect(f);f.connect(g);g.connect(p);p.connect(dest);s.start(a);const w={s,g};V.push(w);s.onended=()=>{p.disconnect();vivos=vivos.filter(q=>q!==w);};fim=Math.max(fim,a+B[k].duration/r);}
       return{V,fim};};M.poe=poe;
   M.comeca=async n=>{if(M.toca||!CENA[n])return false;M.toca=n;try{abre();const L=CENA[n]().filter(Boolean),B=await M.abreNotas(L);
       if(M.toca!==n)return false;const T=audioCtx.currentTime+.3;M.partitura=L.map(q=>[+q[0].toFixed(1),q[1],+q[2].toFixed(3)]);
@@ -97850,6 +97850,142 @@ descoberta:{
     if(q==='esquece'){D.achadas.clear();for(const k in visto)delete visto[k];return z('Todas as terras voltaram a ser novas.');}if(q==='volta'||TERRA[q]){V8.console.fecha&&V8.console.fecha();D.anuncia(q==='volta'?tipo(aqui||''):q,q==='volta');return;}
     z('Aqui: '+(aqui||'sem nome')+(aqui?' ('+tipo(aqui)+')':'')+'. Descobertas: '+([...D.achadas].join(', ')||'nenhuma')+'.');},op:()=>[...Object.keys(TERRA),'volta','esquece']};
   {const s=V8.saveExtra;V8.saveExtra=()=>({...(s?s():{}),descobertas:[...D.achadas]});const a=V8.applyExtra;V8.applyExtra=v=>{a&&a(v);D.achadas.clear();aqui='';for(const k in visto)delete visto[k];const L=v&&v.descobertas;if(Array.isArray(L))for(const n of L.slice(0,200))if(typeof n==='string'&&n.length<60)D.achadas.add(n);};}
+}
+</script>
+<script type="text/plain" data-p="89zz3e-trilhas-do-lugar">/* ---------- V8.89zz3e — AS TRILHAS DO LUGAR ----------
+   Pedido de Felipe, 31/12/2026: "sinto falta de mais trilhas de ambiente, discretas mas presentes".
+   Antes: uma peça calma de 50 s, igual em toda parte, e depois 2,5 a 5,5 minutos sem nada; as cenas raras só existiam em alguns lugares. Campo, mata de dia, costa e quase toda cidade não tinham música própria.
+   Agora cada terra e cada cidade tem a sua frase, tocada nota por nota com os instrumentos já aprovados (VCSL, CC0, 28/12), e a hora do dia decide como ela sai:
+     manhã: flauta sozinha · dia: corda pergunta, flauta responde · tarde: a frase de trás para a frente, mais lenta · noite: grave, três notas e muito espaço.
+   Continua valendo: uma música por vez, o perigo cala, e entre uma e outra sempre há silêncio (75 a 150 s; à noite, até 190). Nenhuma gravação nova. ?trilhas=antes desliga, para comparar. */
+trilhas:{
+  const M=V8.musicaRara,R=Math.random,L=V8.trilhaLugar={toca:null,falta:70+R()*40,ultima:'',tocadas:[],erro:'',lugar:'',parte:'',LUGAR:null};if(SOM_ANTIGO||!M||!M.poe||/[?&]trilhas=antes/.test(location.search))break trilhas;
+  const sorte=l=>l[R()*l.length|0],{ss}=V8;
+  /* r: a nota de repouso (49 = dó sustenido 3). m: as frases, em semitons a partir dela. p: segundos entre notas. b: o que segura o fundo (didge, corda ou quinta).
+     par: segunda voz paralela, como canto de igreja velha. s: semente. q: pele, [intervalo, toques, volume]. onda: chocalho que rola como água */
+  const LUGAR={
+    campo:{r:50,m:[[0,3,5,7,5],[7,5,3,2,0],[0,5,3,-2,0]],p:5.2,b:'quinta'},
+    mata:{r:47,m:[[0,3,2,0],[7,3,5,2,0],[0,-2,3,2]],p:5.8,b:'corda',s:1},
+    brejo:{r:49,m:[[0,1,0,-2],[3,1,0],[0,-2,1,0]],p:6.6,b:'didge',onda:1},
+    gelo:{r:47,m:[[0,7,12,10],[12,7,5,0],[0,7,14,12]],p:6.4,b:'quinta'},
+    areia:{r:49,m:[[0,1,3,1,0],[5,3,1,0],[0,-2,1,0]],p:5.6,b:'corda',s:1},
+    cinza:{r:49,m:[[0,3,1],[-2,1,0],[5,1,0]],p:7.2,b:'didge',q:[9.5,4,.2]},
+    costa:{r:45,m:[[0,7,9,7],[9,7,5,2,0],[0,5,7,5]],p:5.4,b:'corda',onda:1},
+    lago:{r:50,m:[[7,5,7,3],[0,7,5,3],[3,2,0,-2]],p:6.2,b:'corda',onda:1},
+    aldermere:{r:50,m:[[0,2,3,2,0],[3,5,3,2,0],[0,-2,0,3,2]],p:5,b:'corda',par:7},
+    nevoeiro:{r:48,m:[[0,-2,0,3,2],[3,2,0,-2,0],[0,3,5,3,2]],p:5.6,b:'corda',par:7},
+    aurelia:{r:50,m:[[0,2,5,7,9,7],[9,7,5,2,0],[7,9,7,5,2]],p:4.6,b:'quinta',s:1},
+    ferrugal:{r:49,m:[[0,3,0,-2],[-2,0,3,5],[3,0,-2,0]],p:5.4,b:'didge',q:[2.9,14,.26]},
+    ukhumar:{r:49,m:[[0,1,3,5,3,1],[5,3,1,0],[7,5,3,1,0]],p:4.8,b:'corda',s:1},
+    derradeira:{r:49,m:[[0,-2,-4],[3,0,-2],[3,2,0]],p:7.6,b:'corda',q:[14,3,.22]},
+    salmoura:{r:45,m:[[7,9,7,5],[0,5,7,5,0],[12,9,7,5]],p:5.2,b:'quinta',onda:1},
+    hrafnvik:{r:47,m:[[0,7,5,0],[7,5,3,0],[0,3,5,7]],p:5.8,b:'quinta',q:[2.8,12,.24]},
+    leonathar:{r:50,m:[[0,3,5,3],[7,5,3,0],[0,5,7,5]],p:5.2,b:'quinta',q:[4.4,9,.26]},
+    morkberath:{r:49,m:[[0,1,0,-4],[3,1,0],[7,8,7,3]],p:6,b:'didge',par:7},
+    anathelion:{r:48,m:[[0,1,4,5,4,1,0],[7,5,4,1,0],[4,5,7,5,4]],p:4.2,b:'quinta'},
+    lumia:{r:52,m:[[0,7,9,7],[9,7,2,0],[2,7,9,2]],p:6.4,b:'quinta'}};
+  /* medido: cada par lugar e hora toca de verdade pela mesma mesa e chega ao mesmo volume percebido (ferramentas/som/trilhas.js) */
+  const GANHO=L.GANHO={campo:{manha:0.93,dia:0.92,tarde:0.97,noite:0.89},mata:{manha:0.99,dia:1.03,tarde:1.07,noite:1.02},brejo:{manha:0.99,dia:0.99,tarde:1.01,noite:0.95},gelo:{manha:1.03,dia:1.06,tarde:1.06,noite:1.05},areia:{manha:0.96,dia:0.98,tarde:1.04,noite:0.99},cinza:{manha:0.99,dia:0.98,tarde:1.01,noite:0.93},costa:{manha:0.97,dia:1.01,tarde:1.05,noite:1},lago:{manha:1,dia:0.99,tarde:1.03,noite:1.02},aldermere:{manha:0.93,dia:0.94,tarde:0.98,noite:0.94},nevoeiro:{manha:0.96,dia:0.98,tarde:1.01,noite:1},aurelia:{manha:0.93,dia:0.97,tarde:0.98,noite:0.96},ferrugal:{manha:0.91,dia:0.88,tarde:0.9,noite:0.87},ukhumar:{manha:0.92,dia:0.92,tarde:0.95,noite:0.96},derradeira:{manha:1.03,dia:1.05,tarde:1.06,noite:1},salmoura:{manha:0.96,dia:0.99,tarde:0.99,noite:1.01},hrafnvik:{manha:0.98,dia:0.95,tarde:0.97,noite:1.01},leonathar:{manha:0.95,dia:0.92,tarde:0.9,noite:0.94},morkberath:{manha:0.97,dia:0.95,tarde:1,noite:0.94},anathelion:{manha:0.88,dia:0.9,tarde:0.91,noite:0.97},lumia:{manha:1.03,dia:1.05,tarde:1.06,noite:1.01}};
+  const CIDADE={'Aldermere':'aldermere','Aurelia':'aurelia','Ferrugal':'ferrugal','Ukhumar':'ukhumar','Derradeira':'derradeira','Salmoura':'salmoura','Hrafnvik':'hrafnvik','Vila do Nevoeiro':'nevoeiro','Leonathar':'leonathar','Morkberath':'morkberath','Anathelion':'anathelion'};
+  const cabe=n=>{while(n<43)n+=12;while(n>63)n-=12;return n;};
+  /* medido nota por nota: no pacote, a flauta e o didgeridoo variam até 9 dB de uma nota para outra; aqui a melodia sai lisa */
+  const IGUAL={didge1:.56,didge2:1,didge3:1.6,didge4:1.1,didge5:1.1,flautaC3:1.41,flautaC4:1.26,flautaD3:1.12,flautaE3:.75,flautaFs3:.63,flautaGs3:.67,arcadaAs3:1,arcadaC4:.8,arcadaD4:.63,arcadaE4:1.6,arcadaFs4:1.1,arcadaGs4:1.9};
+  const corda=(t,n,v=.2,lado=-.2)=>{const e=M.nota('arcada',cabe(n),.42,.75);return e&&[t,e[0],e[1],v,1700,lado+(R()-.5)*.2,1.7,2];},flauta=(t,n,v=.13)=>{const e=M.nota('flauta',cabe(n),.8,1.22);return e&&[t,e[0],e[1],v,2600,.15+R()*.25,.6,2.4];},
+    didge=(t,r,v=.32)=>{const n=M.um('didge',5);return[t,n,M.AFINA[n]*Math.pow(2,(r-49)/12),v,1300,-.1,1.6,3];},pele=(t,v)=>[t,sorte(['pele1','pele2']),.78+R()*.05,v*(.8+R()*.35),950,.1,0],
+    semente=(t,v=.1)=>[t,M.um('semente',4),.82+R()*.12,v,3800,.45,0],onda=(t,v=.07)=>[t,'semente5',.62+R()*.12,v,2400,(R()-.5)*1.1,1.4];
+  const usou={},frase=n=>{const F=LUGAR[n].m;let k;do k=R()*F.length|0;while(F.length>1&&k===usou[n]);usou[n]=k;return F[k];};
+  /* a peça inteira: lista de toques [tempo, gravação, altura, volume, corte, lado, entrada], a mesma forma da música rara */
+  const PARTES={
+    manha:C=>{const l=[],p=C.p*1.05;let t=2.5;l.push(corda(0,C.r,.10));for(const g of C.f){l.push(flauta(t,C.r+g,.135));t+=p*(.9+R()*.25);}t+=2.5;l.push(corda(t-3,C.r,.11));for(const g of C.f2.slice(-3)){l.push(flauta(t,C.r+g,.115));t+=p*1.15;}l.push(corda(t,C.r,.13));return[l,t];},
+    dia:C=>{const l=[],p=C.p;let t=3;for(const g of C.f){l.push(corda(t,C.r+g,.19));if(C.par)l.push(corda(t+.12,C.r+g+C.par,.11,.2));t+=p*(.92+R()*.2);}t+=1.5;const v=C.f2.slice(0,3);v.forEach(g=>{l.push(flauta(t,C.r+g,.12));t+=p*1.1;});l.push(corda(t,C.r,.17));if(C.par)l.push(corda(t+.15,C.r+C.par,.09,.2));return[l,t];},
+    tarde:C=>{const l=[],p=C.p*1.25;let t=2.5;const f=[...C.f].reverse();if(f[f.length-1]!==0)f.push(0);for(const g of f){l.push(corda(t,C.r+g-(g>4?12:0),.20));if(C.par)l.push(corda(t+.15,C.r+g+C.par,.09,.2));t+=p*(.95+R()*.2);}l.push(flauta(t-p*.4,C.r+sorte([3,5,7]),.10),corda(t+2,C.r,.15));return[l,t+2];},
+    noite:C=>{const l=[];let t=5+R()*2;const f=C.f,g=[f[0],f[f.length>>1],f[f.length-1]];for(const q of g){l.push(corda(t,C.r+q-(q>2?12:0),.21));t+=9+R()*4;}if(R()<.5)l.push(flauta(t-6,C.r+sorte([0,3]),.08));l.push(corda(t,C.r,.14));return[l,t];}};
+  const peca=L.peca=(n,parte)=>{const C={...LUGAR[n],f:frase(n)};C.f2=frase(n);const[l,fim]=PARTES[parte](C),noite=parte==='noite',manha=parte==='manha';
+    /* o fundo segura a peça inteira; de manhã quase não aparece */const fv=manha?.5:noite?1:.8;
+    if(C.b==='didge'&&!manha)for(let t=0;t<fim-6;t+=11+R()*5)l.push(didge(t,C.r,.30*fv));else for(let t=0;t<fim-5;t+=8.5+R()*2.5){l.push(corda(t,C.r-12,.13*fv,-.35));if(C.b==='quinta')l.push(corda(t+3.5+R(),C.r-5,.09*fv,.3));}
+    if(C.q&&!manha){const[iv,k,v]=C.q,x=noite?2:1;let t=4;for(let i=0;i<k/x&&t<fim+2;i++){l.push(pele(t,v*(noite?.8:1)*Math.min(1,.5+i*.17)));t+=iv*x*(.95+R()*.1);}}
+    if(C.s&&!noite)for(let t=6+R()*4;t<fim;t+=9+R()*6){l.push(semente(t));if(R()<.5)l.push(semente(t+.7+R()*.2,.06));}
+    if(C.onda)for(let t=1+R()*3;t<fim;t+=7+R()*5)l.push(onda(t));
+    const g=GANHO[n]&&GANHO[n][parte]||1;return l.filter(Boolean).map(q=>{q[3]*=g*(IGUAL[q[1]]||1);return q;});};
+  L.LUGAR=LUGAR;L.PARTES=Object.keys(PARTES);
+  /* ---- onde e quando ---- o relógio do jogo é o mesmo com o dia curto ou com o ciclo de 90 minutos */
+  L.agora=h=>h>=4.9&&h<8?'manha':h>=8&&h<16.8?'dia':h>=16.8&&h<19.5?'tarde':'noite';
+  L.daqui=()=>{const p=player.pos;if(player.zone==='lumia')return'lumia';if(player.zone!=='vila')return'';const c=V8.cidadeEm&&V8.cidadeEm(p.x,p.z);if(c&&CIDADE[c.nome])return CIDADE[c.nome];
+    const W=V8.pesos||{};for(const k of['aurelia','derradeira','nevoeiro','ferrugal','hrafnvik','salmoura','ukhumar'])if((W[k]||0)>1.4)return k;
+    if((W.lago||0)>.4)return'lago';if((W.montanha||0)>.4)return'gelo';if((W.bosque||0)>.4||(W.morto||0)>.4)return'mata';
+    const T=V8.terras?V8.terras(p.x,p.z):{};if(V8.ilha&&V8.ilha.costa&&V8.ilha.costa(p.x,p.z)<150)return'costa';
+    let n='campo',m=.42;for(const[k,q]of[['gelo','gelo'],['areia','areia'],['cinza','cinza'],['brejo','brejo'],['afogada','brejo'],['mata','mata']])if((T[k]||0)>m){m=T[k];n=q;}
+    return n==='campo'&&groundH(p.x,p.z)>170?'gelo':n;};
+  let bus=null,vivos=[],fim=0,acabou=-99,visto={};const vol=()=>(settings.musica??.8)/.8*settings.volume;
+  const abre=()=>{if(bus)return;bus=audioCtx.createGain();bus.bus='musica';bus.gain.value=0;bus.connect(audioCtx.destination);const e=V8.ecoDe&&V8.ecoDe();if(e){const s=audioCtx.createGain();s.gain.value=.9;bus.connect(s);s.connect(e);}};
+  const solta=()=>{L.toca=null;fim=0;acabou=audioCtx?audioCtx.currentTime:0;const n=L.parte==='noite';L.falta=(n?100:75)+R()*(n?90:75);};
+  const apaga=d=>{const t=audioCtx.currentTime;for(const v of vivos){const a=v.g.gain;if(a.cancelAndHoldAtTime)a.cancelAndHoldAtTime(t);else a.cancelScheduledValues(t);a.setTargetAtTime(0,t,d/3);try{v.s.stop(t+d*1.6);}catch(e){}}vivos=[];solta();};
+  L.para=()=>{if(L.toca)apaga(2);};
+  L.comeca=async(n,parte)=>{if(L.toca||!LUGAR[n])return false;const id=L.toca=n+' '+(parte=parte||L.agora(dayCycle.hour));try{abre();const l=peca(n,parte),B=await M.abreNotas(l);
+      /* outra música entrou, ou o perigo chegou, enquanto as notas abriam */if(L.toca!==id)return false;if(M.toca||V8.trilha&&V8.trilha.toca){solta();return false;}
+      const q=M.poe(audioCtx,l,B,audioCtx.currentTime+.3,bus);vivos=q.V;fim=q.fim;L.ultima=id;L.tocadas.push(id);if(L.tocadas.length>40)L.tocadas.shift();return true;}
+    catch(e){L.erro=e.message;console.warn('trilha do lugar '+e.message);L.toca=null;L.falta=300;return false;}};
+  const perigo=()=>V8.duck>.15||player.atkT>0||player.hurtT>0||player.dead||V8.trilha&&V8.trilha.luta&&V8.trilha.luta()[0]>0;
+  let tq=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if((tq+=dt)<.25||!audioCtx||!realAudio.ready||!started)return;const q=Math.min(tq,1);tq=0;const t=audioCtx.currentTime,T=V8.trilha,p=perigo();
+    if(bus)bus.gain.setTargetAtTime(vol()*(V8.nado&&V8.nado.sub>.5?.3:1)*(V8.pausa?.35:1)*(narration&&narration.active?.35:1)*(V8.calaT>0?.05:1),t,.4);
+    if(L.toca){if(vivos.length&&(p||player.dead))apaga(1.5);else if(vivos.length&&(M.toca||T&&T.toca))apaga(4);else if(fim&&t>fim+.4){vivos=[];solta();}
+      /* as outras duas esperam esta acabar e um silêncio depois dela */if(T)T.falta=Math.max(T.falta,60);M.falta=Math.max(M.falta,75);return;}
+    if(p){L.falta=Math.max(L.falta,50);return;}/* o som de descoberta (89zz3e-descoberta) toca primeiro; a trilha da cidade vem depois dele */if(V8.descoberta&&V8.descoberta.toca){L.falta=Math.max(L.falta,20);return;}if(M.toca||T&&T.toca){L.falta=Math.max(L.falta,50);acabou=t;return;}if(vol()<=.01||V8.pausa)return;
+    const n=L.daqui(),h=L.agora(dayCycle.hour);if(!n){L.lugar='';return;}
+    /* chegar a uma cidade e virar a hora chamam a trilha mais cedo, nunca em cima da anterior */
+    if(n!==L.lugar){if(LUGAR[n]&&Object.values(CIDADE).includes(n)&&!(t-visto[n]<600)){L.falta=Math.min(L.falta,Math.max(10+R()*10,60-(t-acabou)));visto[n]=t;}L.lugar=n;}
+    if(h!==L.parte){if(L.parte)L.falta=Math.min(L.falta,Math.max(12+R()*18,60-(t-acabou)));L.parte=h;}
+    if((L.falta-=q)<=0)L.comeca(n,h);};
+}
+</script>
+<script type="text/plain" data-p="89zz3f-fundo-do-lugar">/* ---------- V8.89zz3f — O FUNDO DO LUGAR ----------
+   Pedido de Felipe, 31/12/2026: trilhas de ambiente discretas mas presentes. A outra metade: o que se ouve por baixo da música, conforme a terra e a hora.
+   1. Sons soltos: um por vez, de longe, de um lado qualquer, 25 a 70 s entre um e outro. Terra e hora escolhem quais. Onde tinha pouco, continua tendo pouco.
+   2. Leonathar, Morkberath e Anathelion estavam sem som nenhum: água dos banhos, moinho que range, gota na cisterna, corrente do porto, vento nas frestas, e o sino da igreja de Morkberath.
+   3. Grilo não canta em neve, areia nem cinza.
+   Só gravações que o jogo já tinha (docs/CREDITOS.md). A coruja estava no banco desde sempre e nada a tocava. Sem gente, nada de ofício nem de voz. ?trilhas=antes desliga. */
+fundo:{
+  const F=V8.fundoLugar={n:{},laco:{},log:[],prox:18,ult:''};if(SOM_ANTIGO||!V8.trilhaLugar||/[?&]trilhas=antes/.test(location.search))break fundo;
+  const R=Math.random,H=Math.hypot,{ss}=V8,L=V8.trilhaLugar;
+  /* [gravação, peso, opções]; de/dur em segundos quando só um pedaço serve. longe: distância mínima */
+  const SOLTO={
+    mata:{noite:[['coruja',3,{v:.34,ref:26,max:120,longe:45}],['tabuaRange',1.4,{v:.3,rate:.55,ref:12}],['galho',1,{v:.2}]],tarde:[['coruja',1,{v:.24,ref:26,max:120,longe:55}],['tabuaRange',1.5,{v:.3,rate:.6,ref:12}],['galho',1,{v:.2}]],dia:[['tabuaRange',2,{v:.28,rate:.62,ref:12}],['galho',1.6,{v:.2}],['corvo',.8,{v:.2,ref:22,longe:50}]]},
+    campo:{noite:[['coruja',1.4,{v:.24,rate:.95,ref:26,max:120,longe:60}]],manha:[['corvo',1.4,{v:.22,ref:22,longe:50}]],dia:[['corvo',1,{v:.2,ref:22,longe:50}]]},
+    brejo:{noite:[['bolhas',2,{v:.24,rate:.6,ref:9}],['coruja',1,{v:.2,rate:.82,ref:24,max:120,longe:55}],['splash',.7,{v:.14,rate:.7,ref:10}]],dia:[['bolhas',2,{v:.2,rate:.72,ref:9}],['tabuaRange',1,{v:.26,rate:.55,ref:12}]]},
+    gelo:{noite:[['ferroFundo',1,{v:.11,rate:.36,ref:26,longe:50}],['rola',1.2,{v:.3,rate:.7,ref:20,trecho:[30,5]}]],dia:[['rola',1.6,{v:.3,rate:.8,ref:20,trecho:[30,5]}],['corvo',.5,{v:.18,ref:22,longe:55}]]},
+    areia:{noite:[['pedra',1.4,{v:.14,rate:.7,ref:10}],['rola',1,{v:.26,rate:.75,ref:16,trecho:[30,4]}]],dia:[['areia',1.6,{v:.34,rate:.8,ref:14,trecho:[35,4]}],['rola',1,{v:.26,rate:.85,ref:16,trecho:[30,4]}]]},
+    cinza:{noite:[['tabuaRange',1,{v:.28,rate:.45,ref:12}],['pedra',.6,{v:.12,rate:.6,ref:10}]],dia:[['corvo',1.6,{v:.24,rate:.9,ref:24,longe:45}],['tabuaRange',1,{v:.26,rate:.5,ref:12}]]},
+    lago:{noite:[['splash',1,{v:.16,rate:.8,ref:12}],['margem',1.5,{v:.3,rate:.85,ref:12,trecho:[20,5]}]],dia:[['margem',1.5,{v:.28,ref:12,trecho:[20,5]}],['corvo',.5,{v:.18,ref:22,longe:50}]]},
+    cidade:{noite:[['tabua',1.4,{v:.16,rate:.6,ref:9}],['ventoFresta',1.2,{v:.22,rate:.85,ref:12}]],dia:[['tabua',1.4,{v:.15,rate:.66,ref:9}],['corvo',1,{v:.18,ref:22,longe:45}],['ventoFresta',.6,{v:.18,rate:.9,ref:12}]]}};
+  const TERRA=n=>SOLTO[n]?n:n==='costa'||n===''||n==='lumia'?'':'cidade';
+  const solta=()=>{const n=TERRA(L.daqui());if(!n)return false;const h=L.agora(dayCycle.hour),S=SOLTO[n],l=S[h]||S[h==='manha'?'dia':h==='tarde'?'dia':h]||[],B=realAudio.buffers,c=l.filter(q=>q[0]!==F.ult&&(B[q[0]]||B[q[0]+'1']));if(!c.length){F.ult='';return false;}
+    let s=0;for(const q of c)s+=q[1];let r=R()*s,e=c[0];for(const q of c)if((r-=q[1])<=0){e=q;break;}const{longe=26,trecho,...o}=e[2],a=R()*6.283,d=longe+R()*24,x=player.pos.x+Math.sin(a)*d,z=player.pos.z+Math.cos(a)*d;
+    if(trecho){const D=Math.min(trecho[0],(B[e[0]]||B[e[0]+'1']).duration||trecho[0]);o.dur=Math.min(trecho[1],D*.8);o.de=R()*Math.max(0,D-o.dur-.2);o.sobe=.35;}
+    const ok=V8.som(e[0],x,z,{max:100,prio:-1,bus:'ambiente',...o,rate:(o.rate||1)*(.94+R()*.12)});if(ok){F.ult=e[0];F.n[e[0]]=(F.n[e[0]]||0)+1;F.log.push([n,h,e[0]]);if(F.log.length>60)F.log.shift();}return ok;};
+  F.solta=solta;
+
+  /* ================= AS TRÊS CIDADES MUDAS ================= laço: [gravação, x, z, longe, perto, volume, altura] · avulso: [gravação, x, z, alcance, espera, opções] */
+  const LE=(x,z)=>[3800+x,-900+z],MO=(x,z)=>[-2160+x,3090+z],LACO=[['fonte',LE(-4,57),46,14,.13,1],['gotaMina',MO(-108,14),26,7,.22,.9],['gotaMina',[6000,-168],40,14,.24,.8],['fonte',[5922,-72],42,14,.12,.95]],
+    AV=[['corda',MO(-218,62),70,9,{v:.34,rate:.62,ref:12}],['tabuaRange',MO(-238,88),70,12,{v:.4,rate:.5,ref:12}],['corda',MO(-210,112),70,13,{v:.3,rate:.7,ref:12}],['tabua',MO(-50,-94),34,19,{v:.18,rate:.7}],
+      ['corrente',[6370,-262],80,17,{v:.16,rate:.6,ref:12}],['corda',[6172,-300],60,11,{v:.28,rate:.8,ref:10}],['tabua',[6350,-252],50,14,{v:.14,rate:.6,ref:9}],['rola',[5760,-20],520,58,{v:.8,rate:.42,ref:90,dur:7,sobe:.5}],
+      ['corda',LE(-120,4),50,16,{v:.2,rate:.75,ref:8}],['tabua',LE(120,0),46,21,{v:.17,rate:.62,ref:8}]].map(q=>({q,t:3+R()*q[3]})),CID=[[3800,-900,300],[-2160,3090,420],[6140,-150,460]],TORRE=MO(58,-36),SINO=[6,12,18],bat=[];
+  const G={},laco=(i,n,alvo,rate)=>{F.laco[n+i]=+alvo.toFixed(3);let q=G[i];if(!q){if(alvo<=.002||!ambMaster)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;const g=audioCtx.createGain(),f=audioCtx.createBiquadFilter();g.gain.value=0;f.type='lowpass';f.frequency.value=n==='ventoFresta'?1900:9000;f.connect(g);g.connect(ambMaster);q=G[i]={g,fio:V8.fio(b,f,rate||1,g.gain)};}q.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.8);};
+  const passando=()=>{const e=document.getElementById('pas');return!!e&&e.classList.contains('on');},cala=()=>{for(let i=0;i<LACO.length;i++)if(F.laco[LACO[i][0]+i])laco(i,LACO[i][0],0);if(F.laco.ventoFresta99)laco(99,'ventoFresta',0);};setInterval(()=>{if(audioCtx&&passando())cala();},250);
+  let ha=null;const cidades=q=>{const p=player.pos,na=player.zone==='vila'&&CID.some(c=>H(p.x-c[0],p.z-c[1])<c[2]);if(!na){ha=null;bat.length=0;cala();return;}
+    LACO.forEach(([n,[x,z],longe,perto,v,r],i)=>laco(i,n,v*ss(longe,perto,H(p.x-x,p.z-z)),r));
+    /* o vento que passa entre as casas: só dentro dos muros, e anda com o tempo */const c=V8.cidadeEm&&V8.cidadeEm(p.x,p.z),w=Math.min(1.3,weather.cur.wind||0),t=audioCtx.currentTime;laco(99,'ventoFresta',c&&!V8.abrigo?(.05+.11*w)*(.45+.55*Math.abs(Math.sin(t*.043)*Math.sin(t*.0177+2))):0,.8);
+    for(const e of AV){const[n,[x,z],al,esp,o]=e.q;if(H(p.x-x,p.z-z)>al)continue;if((e.t-=q)<=0){e.t=esp*(.7+R()*.7);if(V8.som(n,x,z,{max:al+10,prio:-1,bus:'ambiente',ref:7,...o}))F.n[n]=(F.n[n]||0)+1;}}
+    const h=dayCycle.hour;if(ha!==null){const d=((h-ha)%24+24)%24;if(d>0&&d<.5&&H(p.x-TORRE[0],p.z-TORRE[1])<420)for(const T of SINO)if(((T-ha)%24+24)%24<=d&&T!==ha)for(let k=0;k<3;k++)bat.push([k*4.6,k]);}ha=h;
+    for(let i=bat.length-1;i>=0;i--)if((bat[i][0]-=q)<=0){const k=bat.splice(i,1)[0][1];if(V8.som('sinoIgreja',...TORRE,{v:.55,rate:.82,ref:32,max:430,prio:1})&&!k&&V8.ouve)V8.ouve('o sino de Morkberath',...TORRE,0);}};
+
+  let tq=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if(!audioCtx||!realAudio.ready||!started)return;
+    /* o grilo é da relva e da mata */const c=realAudio.loops&&realAudio.loops.crickets;if((tq+=dt)<.25)return;const q=Math.min(tq,1);tq=0;
+    if(c&&player.zone==='vila'){const T=V8.terras?V8.terras(player.pos.x,player.pos.z):{},k=1-Math.min(1,(T.gelo||0)+(T.areia||0)*.85+(T.cinza||0)+ss(150,210,groundH(player.pos.x,player.pos.z)));F.grilo=+k.toFixed(2);}else F.grilo=1;
+    if(passando()||V8.pausa)return;cidades(q);
+    if(V8.duck>.1||player.zone!=='vila'||V8.abrigo||(weather.cur.rainAmt||0)>.5){F.prox=Math.max(F.prox,12);return;}
+    if((F.prox-=q)<=0)F.prox=solta()?(L.agora(dayCycle.hour)==='noite'?30:25)+R()*40:9;};
+  /* o volume do grilo é mandado a cada quadro pelo jogo base; um ganho próprio, depois dele, fica com a terra */
+  const liga=setInterval(()=>{const c=realAudio.loops&&realAudio.loops.crickets,W=V8.somVivo;if(!realAudio.ready||!W||!W.pronto||!c)return;clearInterval(liga);const g=audioCtx.createGain();c.g.disconnect();c.g.connect(g);g.connect(ambMaster);F.gGrilo=g;setInterval(()=>g.gain.setTargetAtTime(F.grilo??1,audioCtx.currentTime,1.2),700);},500);
 }
 </script>
 <script type="text/plain" data-p="89zz4-esquiva">/* ---------- ROLAMENTO E PASSO ATRÁS ----------
@@ -98724,8 +98860,8 @@ console_:{
   G('Teste','som','toca uma gravação aqui, pelo nome; sem nome, diz o que está soando e o que falta gravar','som [nome]',a=>{if(!realAudio.ready)return diz('O som ainda não acordou. Clique na tela.','e');const F=[...new Set(Object.keys(realAudio.buffers).map(k=>k.replace(/\d+$/,'')))].sort(),D=V8.direcaoSom||{},M=V8.corpoSom;
     if(a[0]){const f=F.find(k=>sem(k)===sem(a[0]))||F.find(k=>sem(k).startsWith(sem(a[0])));if(!f)return diz('Não tenho "'+a[0]+'". Tenho: '+F.join(', '),'e');V8.som(f,player.pos.x,player.pos.z,{v:.7,ref:9,prio:1,livre:1,bus:'tela'});return diz(f);}
     diz('Ambiente: '+(Object.entries(D.leitos||{}).filter(q=>q[1]>.01).map(q=>q[0]+' '+Math.round(q[1]*100)).join(', ')||'quieto'));if(M)diz('Corpo: esforço '+Math.round(M.esf*100)+' em 100, um fôlego a cada '+M.periodo.toFixed(1)+' s');const falta=(D.SLOTS||[]).filter(n=>!D.tem(n));if(falta.length)diz('Sem gravação ainda: '+falta.join(', '),'m');},()=>[...new Set(Object.keys(realAudio.buffers||{}).map(k=>k.replace(/\d+$/,'')))]);
-  G('Teste','musica','toca uma cena da música rara; sem nome, diz qual cabe aqui e quanto falta','musica [mundo | antigo | luto | pressagio | fiorde | deserto | para]',a=>{const M=V8.musicaRara;if(!M||!M.CENA)return diz('A música rara está desligada.','e');if(a[0]==='mundo'){const T=V8.trilha;T.ja();return diz('a passagem calma do mundo entra agora, bem de leve');}if(a[0]==='para'){V8.trilha&&V8.trilha.para&&V8.trilha.para();M.toca&&M.para();return diz('silêncio');}if(a[0]){const k=Object.keys(M.CENA).find(c=>c.startsWith(sem(a[0])));if(!k)return diz('Cenas: '+Object.keys(M.CENA).join(', '),'e');if(M.toca)M.para();M.comeca(k);return diz(k);}
-    diz(M.toca?'Tocando: '+M.toca:'Aqui cabe: '+(M.daqui()||'nenhuma')+'. Faltam '+Math.round(M.falta)+' s de calma.');},()=>Object.keys((V8.musicaRara||{}).CENA||{}));
+  G('Teste','musica','toca uma cena da música rara; sem nome, diz qual cabe aqui e quanto falta','musica [mundo | lugar [terra ou cidade] [manha | dia | tarde | noite] | antigo | luto | pressagio | fiorde | deserto | para]',a=>{if(a[0]==='lugar'){const L=V8.trilhaLugar;if(!L||!L.LUGAR)return diz('As trilhas do lugar estão desligadas.','e');const h=a.slice(1).map(sem).find(q=>L.PARTES.includes(q))||L.agora(dayCycle.hour),q=a.slice(1).map(sem).find(q=>!L.PARTES.includes(q)),k=q?Object.keys(L.LUGAR).find(c=>c.startsWith(q)):L.daqui();if(!k)return diz('Trilhas: '+Object.keys(L.LUGAR).join(', ')+'. Horas: '+L.PARTES.join(', '),'e');V8.trilha&&V8.trilha.para&&V8.trilha.para();V8.musicaRara.toca&&V8.musicaRara.para();L.para();setTimeout(()=>L.comeca(k,h),600);return diz(k+', '+h);}const M=V8.musicaRara;if(!M||!M.CENA)return diz('A música rara está desligada.','e');if(a[0]==='mundo'){const T=V8.trilha;T.ja();return diz('a passagem calma do mundo entra agora, bem de leve');}if(a[0]==='para'){V8.trilha&&V8.trilha.para&&V8.trilha.para();M.toca&&M.para();V8.trilhaLugar&&V8.trilhaLugar.para&&V8.trilhaLugar.para();return diz('silêncio');}if(a[0]){const k=Object.keys(M.CENA).find(c=>c.startsWith(sem(a[0])));if(!k)return diz('Cenas: '+Object.keys(M.CENA).join(', '),'e');if(M.toca)M.para();M.comeca(k);return diz(k);}
+    diz(M.toca?'Tocando: '+M.toca:'Aqui cabe: '+(M.daqui()||'nenhuma')+'. Faltam '+Math.round(M.falta)+' s de calma.');const L=V8.trilhaLugar;if(L&&L.LUGAR)diz(L.toca?'Trilha do lugar: '+L.toca:'Trilha do lugar: '+(L.daqui()||'nenhuma')+', '+L.agora(dayCycle.hour)+', em '+Math.round(L.falta)+' s.');},()=>['mundo','lugar','para',...Object.keys((V8.musicaRara||{}).CENA||{})]);
   G('Teste','conferir','acusa conteúdo do jogo que ficou fora do console','',()=>{const s=sobra(),I=itens().filter(i=>!i.n||i.n===i.id);diz(itens().length+' itens, '+Object.keys(CR).length+' criaturas com lugar, '+especies().length+' bandos soltos, '+gente().length+' moradores, '+lugares().length+' lugares.');if(s.length)diz('Fora do console: '+s.join(', '),'e');if(I.length)diz('Item sem nome: '+I.map(i=>i.id).join(', '),'e');if(!s.length&&!I.length)diz('Nada ficou de fora.');});
 
   /* ================= AJUDA, ATALHOS E COMPLETAR ================= */
