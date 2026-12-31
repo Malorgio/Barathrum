@@ -89,7 +89,8 @@ cartaLojaProfeta:{
         ' distProfeta='+d.toFixed(1)+' fonte='+p.fonte+
         ' emLumia='+emLumia+' marketOpen='+!!(typeof marketOpen!=='undefined'&&marketOpen));
     }
-    if(!emLumia||d>7)return false;
+    const promptProfeta=/Profeta/.test((document.getElementById('prompt')||{}).textContent||'');
+    if(!emLumia||(!promptProfeta&&d>7))return false;
     if(agora-ultimoE<1200)return false;
     ultimoE=agora;
     /* perigo/lock não calam a banca do Profeta em Lumia */
@@ -111,7 +112,7 @@ cartaLojaProfeta:{
   addEventListener('keydown',e=>{
     if(e.repeat||e.code!=='KeyE')return;
     if(PS.classList.contains('on'))return; /* carta tem prioridade */
-    tentaAbrir('keydown');
+    if(tentaAbrir('keydown')){e.preventDefault();e.stopImmediatePropagation();}
   },true);
   setInterval(()=>{
     if((typeof marketOpen!=='undefined'&&marketOpen)||PS.classList.contains('on'))return;
