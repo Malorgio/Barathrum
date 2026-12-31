@@ -58789,11 +58789,11 @@ function updateSky(dt){
     hemi.groundColor.copy(dayCycle.hemiGround);
     hemi.intensity=dayCycle.hemiI*(1-cover*0.18)+cover*dayCycle.daylight*0.14;
     const useSun=dayCycle.sunElev>-0.04;
-    const dirVec=useSun?dayCycle.sunDir:dayCycle.moonDir;
+    const dirVec=dayCycle.luzDe?dayCycle.luzDe():useSun?dayCycle.sunDir:dayCycle.moonDir; // ciclo de 90 min (05b): sol com sombra presa a 8°, lua de 15 a 55°
     celestialLight.color.copy(dayCycle.dir);
     celestialLight.intensity=dayCycle.dirI*(1-cover*0.68);
     celestialLight.position.set(player.pos.x+dirVec.x*95,
-      Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
+      dayCycle.luzDe?dirVec.y*95:Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
     celestialLight.target.position.copy(player.pos);
     celestialLight.target.updateMatrixWorld();
     renderer.toneMappingExposure=dayCycle.exp-cover*0.05;
@@ -60185,7 +60185,9 @@ window.__barathrum3={carryWeight,carryCap,encumbrance,skillValues,toggleSpecial,
 /* ================= CLASSES, DOENÇAS, ECONOMIA, CARMA, CRIME ================= */
 player.classe=null;player.karma=0;player.coins=24;player.diseases=[];
 player.goods={peixe:0,peixeRaro:0,minerio:0,gema:0,ervaMercado:0,cogumelo:0,fruto:0,lenha:0};
-let gameDay=1,lastHourSeen=6.75;
+let gameDay=1,lastHourSeen=6.75,diaRVisto=null;
+/* dia das esperas (05b, V8.diaR): anda um dia a cada 12 minutos reais, como o dia antigo. Loja, comerciante, mercado e doença contam por ele */
+const diaR=()=>typeof V8!=='undefined'&&V8.diaR?V8.diaR():gameDay;
 const CLASSES={
   guerreiro:{name:'Guerreiro',desc:'Força e Resistência. Bloqueio e postura de ferro.',
     bonus:{S:2,E:1},gear:()=>{gainArmor('couro');equipArmor('couro');player.bandage+=2;}},
@@ -60447,7 +60449,7 @@ function rotateSmithStock(announce){
     smith.stock.push({id,price:Math.ceil((WEAPONS[id]?260:340)*
       ({comum:1,incomum:1.6,raro:2.6,epico:4.5,lendario:8}[rar]||1)*weatherPriceMul())});
   }
-  smith.nextDay=gameDay+2;
+  smith.nextDay=diaR()+2;
   if(announce)flashPrompt('A forja tem coisa nova. Estoque renovado.');
 }
 rotateSmithStock(false);
@@ -60473,7 +60475,7 @@ const MERCHANT_SPOTS=[['praça do mercado',12.4,12.4],['poço',9.5,11],['capela'
 function spawnMerchantAt(place){spawnMerchant(MERCHANT_SPOTS.find(x=>x[0]===place));}
 function spawnMerchant(forced){
   const spot=forced||MERCHANT_SPOTS[Math.floor(Math.random()*MERCHANT_SPOTS.length)];
-  merchant.active=true;merchant.place=spot[0];merchant.untilDay=gameDay+1;
+  merchant.active=true;merchant.place=spot[0];merchant.untilDay=diaR()+1;
   /* peça única tem dono e não se compra */
   merchant.stock=['falcione','espadaArmar','seax','besta']
     .filter(id=>WEAPONS[id]&&!ownedWeapons.has(id)).slice(0,3)
@@ -60490,7 +60492,7 @@ function spawnMerchant(forced){
   driftMarket(1.12);
 }
 function despawnMerchant(){
-  merchant.active=false;merchant.nextDay=gameDay+3;
+  merchant.active=false;merchant.nextDay=diaR()+3;
   if(merchant.npc)merchant.npc.g.visible=false;
   flashPrompt('O Comerciante da Névoa sumiu. A praça volta ao preço de sempre.');
   driftMarket(0.94);
@@ -60716,14 +60718,6 @@ updateSystems=function(dt){
   if(!started)return;
   if(dayCycle.hour<lastHourSeen-12){ // virou o dia
     gameDay++;
-    driftMarket(1);
-    if(gameDay>=smith.nextDay)rotateSmithStock(true);
-    if(!merchant.active&&gameDay>=merchant.nextDay)spawnMerchant();
-    else if(merchant.active&&gameDay>merchant.untilDay)despawnMerchant();
-    for(const d of player.diseases)d.left--;
-    const cured=player.diseases.filter(d=>d.left<=0);
-    player.diseases=player.diseases.filter(d=>d.left>0);
-    for(const d of cured)flashPrompt(DISEASES[d.id].name+' passou. O corpo venceu desta vez.');
     if(prison.active){prison.ritualIn--;
       if(prison.ritualIn<=0){
         prison.active=false;
@@ -60737,6 +60731,16 @@ updateSystems=function(dt){
     saveGame();
   }
   lastHourSeen=dayCycle.hour;
+  {const r=diaR();if(diaRVisto===null)diaRVisto=r;else if(r>diaRVisto){diaRVisto=r; // virou o dia das esperas
+    driftMarket(1);
+    if(r>=smith.nextDay)rotateSmithStock(true);
+    if(!merchant.active&&r>=merchant.nextDay)spawnMerchant();
+    else if(merchant.active&&r>merchant.untilDay)despawnMerchant();
+    for(const d of player.diseases)d.left--;
+    const cured=player.diseases.filter(d=>d.left<=0);
+    player.diseases=player.diseases.filter(d=>d.left>0);
+    for(const d of cured)flashPrompt(DISEASES[d.id].name+' passou. O corpo venceu desta vez.');
+  }else if(r<diaRVisto)diaRVisto=r;}
   // doenças cobram
   for(const d of player.diseases){
     if(d.id==='febre'){player.thirst=Math.max(0,player.thirst-dt*0.14);
@@ -60814,8 +60818,10 @@ const SEASONS=[
    price:{fruto:0.65,cogumelo:0.75,ervaMercado:0.8,peixe:0.9},yield:1.6,cold:0.75},
   {id:'cinzas',name:'estação das cinzas',desc:'névoa espessa, corvos, doença no ar',
    price:{ervaMercado:1.35,peixeRaro:1.2,gema:1.15},yield:0.8,cold:1.1}];
-function season(){return SEASONS[Math.floor((gameDay-1)/6)%4];}
-function seasonDay(){return ((gameDay-1)%6)+1;}
+/* com o dia de 90 minutos (05b, 31/12), cada estação dura um dia: o ano de quatro dias fica perto do ritmo de antes (estação de 6 dias de 12 min) */
+const DIAS_ESTACAO=typeof location!=='undefined'&&/[?&]ciclo=antes/.test(location.search)?6:1;
+function season(){return SEASONS[Math.floor((gameDay-1)/DIAS_ESTACAO)%4];}
+function seasonDay(){return ((gameDay-1)%DIAS_ESTACAO)+1;}
 const _driftMarket5=driftMarket;
 driftMarket=function(boost){
   const s=season(),saved={};
@@ -64700,6 +64706,181 @@ V8.REGUA=1.15;
   P.g=k=>'vec3('+P[k].map(v=>v.toFixed(3)).join(',')+')';
 }
 </script>
+<script type="text/plain" data-p="05b-ciclo-dia-noite">/* ---------- CICLO DE DIA E NOITE DE 90 MINUTOS (DayNightCycleManager) ----------
+   Pedido de Felipe em 31/12/2026. Um dia inteiro passa em 90 minutos reais, em oito fases:
+   dia pleno 40 min, hora dourada 9, poente 5, hora azul 6, noite plena 15, hora azul da manhã 5,
+   nascer do sol 4 e hora dourada da manhã 6.
+
+   O relógio lógico continua sendo dayCycle.hour: rotina dos moradores, sino, janelas, save e
+   constelações seguem lendo a hora como sempre. O que muda:
+   - a hora anda em velocidade diferente em cada fase (o dia de 9,8 h passa em 40 min, a noite de
+     9,4 h em 15 min, o poente de 0,6 h em 5 min);
+   - a altura do sol sai de uma curva cúbica monótona sobre os quadros-chave, e não do seno da hora:
+     o sol desacelera perto do horizonte e acelera no meio do dia, sem parar e sem dente;
+   - a cor da luz, do céu, do hemisfério e da névoa sai de uma tabela de oito fases (aqui embaixo),
+     que 10-luz.js lê no lugar da tabela por hora; clima, bioma e noite estrelada continuam por cima;
+   - o sol apaga na hora azul e a lua acende depois, com a troca de direção no ponto em que as duas
+     forças são zero (sem estalo);
+   - a sombra do sol nunca fica abaixo de 8 graus, mesmo com o disco a -2;
+   - janelas e lampiões acendem na hora azul e apagam na hora azul da manhã.
+   Nada aqui aloca memória por quadro.
+   Controle de teste: F8 abre a régua do tempo; console: "ciclo 60", "ciclo t 0.4", "ciclo fase poente";
+   endereço: ?ciclo=60&cicloT=0.4. ?ciclo=antes volta ao relógio antigo de 12 minutos. */
+{
+  const {ss,mix}=V8,clamp=V8.clamp,C=h=>new T3.Color(h),RAD=Math.PI/180;
+  const DUR=5400;
+  /* id, nome, duração (s), hora em que começa (horas corridas a partir das 7h12; passam de 24 de madrugada) */
+  const FASES=[
+    ['dia','Dia pleno',2400,7.2],
+    ['douradaTarde','Hora dourada',540,17.0],
+    ['poente','Poente',300,18.0],
+    ['azulTarde','Hora azul',360,18.6],
+    ['noite','Noite plena',900,19.5],
+    ['azulManha','Hora azul da manhã',300,28.9],
+    ['nascente','Nascer do sol',240,29.7],
+    ['douradaManha','Hora dourada da manhã',360,30.4]
+  ].map(([id,nome,dur,h0],i)=>({id,nome,dur,h0,i}));
+  {let t=0;for(let i=0;i<FASES.length;i++){const f=FASES[i];f.t0=t;t+=f.dur;f.t1=t;f.h1=i<FASES.length-1?FASES[i+1].h0:FASES[0].h0+24;}}
+
+  /* altura do sol em graus, por tempo do ciclo. Na noite o sol desce até -38 (ninguém vê) e volta */
+  const EL=[[0,15],[1200,75],[2400,15],[2940,4],[3240,-2],[3600,-12],[4050,-38],[4500,-12],[4800,-2],[5040,4],[5400,15]];
+  /* curva cúbica de Hermite monótona (Fritsch-Butland), periódica: sem ultrapassar os quadros-chave */
+  const nE=EL.length,tE=new Float64Array(nE),yE=new Float64Array(nE),mE=new Float64Array(nE);
+  for(let i=0;i<nE;i++){tE[i]=EL[i][0];yE[i]=EL[i][1];}
+  {const d=i=>(yE[i+1]-yE[i])/(tE[i+1]-tE[i]),h=i=>tE[i+1]-tE[i];
+   const tan=(d0,d1,h0,h1)=>d0*d1<=0?0:(3*(h0+h1))/((2*h1+h0)/d0+(h1+2*h0)/d1);
+   for(let i=1;i<nE-1;i++)mE[i]=tan(d(i-1),d(i),h(i-1),h(i));
+   mE[0]=mE[nE-1]=tan(d(nE-2),d(0),h(nE-2),h(0));}
+  function elevacao(t){t=((t%DUR)+DUR)%DUR;let i=0;while(i<nE-2&&t>tE[i+1])i++;
+    const h=tE[i+1]-tE[i],u=(t-tE[i])/h,u2=u*u,u3=u2*u;
+    return (2*u3-3*u2+1)*yE[i]+(u3-2*u2+u)*h*mE[i]+(-2*u3+3*u2)*yE[i+1]+(u3-u2)*h*mE[i+1];}
+
+  /* ---- paleta das oito fases (cores em sRGB, como o resto do jogo escreve) ----
+     t: segundo do ciclo · dir/dirI: cor e força do sol ou da lua · ceu/chao/hemiI: hemisfério ·
+     top/mid/hor: zênite, meio e horizonte do céu · glow: halo do sol no horizonte · exp: exposição · dens: névoa
+     Direção de arte: fantasia sombria dos anos 80. Terra, ocre, ouro velho, sombra funda e azul de noite de cinema.
+     A noite é a aprovada em 25/12 (89zj/89zk mexem por cima); o meio-dia é o de antes, um pouco mais quente. */
+  const PAL=[
+    /* t     dir      dirI  ceu      chao     hemiI top      mid      hor      glow     exp   dens   — fase que começa aqui */
+    [   0, 0xffd2a0,2.85,0xaab8c4,0x4e3f2e,1.02,0x3e5c7a,0x8e9ca6,0xcab494,0x4a3420,1.03,0.0066],/* dia pleno: sol a 15°, manhã */
+    [1200, 0xfff0d6,3.90,0xbccad2,0x64543e,1.26,0x55758f,0xa0aeb4,0xbdbfb6,0x2c2a26,0.96,0.0044],/* meio-dia, 75°: Kodak 5247, névoa azul-cinza ao longe */
+    [2400, 0xffcf98,3.05,0xaab2b8,0x56432e,1.08,0x44607c,0x939a9e,0xccae88,0x5a3a1e,1.04,0.0054],/* fim do dia, 15° */
+    [2940, 0xffa458,2.45,0x9c9aa0,0x4a3624,0.98,0x304a66,0x857c78,0xd69458,0xa0561e,1.16,0.0064],/* hora dourada → poente: âmbar, poeira quente */
+    [3240, 0xd8683a,1.15,0x7a7890,0x3a2a22,1.16,0x1e2a46,0x5a4854,0xa45436,0xc04a24,1.46,0.0074],/* poente → hora azul: laranja queimado, ocre e vermelho escuro */
+    [3600, 0x8ba4cc,1.50,0x5e7298,0x262226,1.35,0x081026,0x1a2442,0x483648,0x3a1a2c,1.50,0.0074],/* hora azul → noite: cobalto e violeta, resto magenta baixo */
+    [4050, 0x8fabd6,1.90,0x5f7699,0x262226,1.35,0x04070f,0x0c1626,0x1d2a3c,0x000000,1.48,0.0064],/* meia-noite (a aprovada) */
+    [4500, 0x92add4,1.80,0x63789a,0x282326,1.35,0x060b16,0x122036,0x2b3646,0x0c0a12,1.46,0.0072],/* noite → hora azul da manhã */
+    [4800, 0xff9a78,1.00,0x7c86a0,0x2c231e,0.86,0x1b2c48,0x5a6078,0xae8a8e,0x6a3a40,1.20,0.0090],/* hora azul → nascer: ardósia, horizonte rosa-lavanda */
+    [5040, 0xffb48c,2.00,0x98a4b8,0x3e3226,0.94,0x2c4a6a,0x7c8a9a,0xd4a088,0x7a4430,1.08,0.0084] /* nascer → hora dourada da manhã: luz rasante rosada, névoa fria */
+  ].map(k=>({t:k[0],dir:C(k[1]),dirI:k[2],sky:C(k[3]),gnd:C(k[4]),hemiI:k[5],top:C(k[6]),mid:C(k[7]),hor:C(k[8]),glow:C(k[9]),exp:k[10],dens:k[11]}));
+  PAL.push(Object.assign({},PAL[0],{t:DUR}));
+  const CORES=['dir','sky','gnd','top','mid','hor','glow']/* glow sempre por último */,NUMS=['dirI','hemiI','exp','dens'];
+
+  /* a lua e o sol trocam de direção onde as duas forças são zero */
+  const TROCA=-4.5;
+  /* quando a lua é a luz: do primeiro ao último instante abaixo de TROCA (achado na curva, uma vez) */
+  let luaT0=0,luaT1=0;{let a=false;for(let t=0;t<DUR;t+=1){const b=elevacao(t)<TROCA;if(b&&!a)luaT0=t;if(!b&&a)luaT1=t;a=b;}if(luaT1<luaT0)luaT1+=DUR;}
+  /* janelas e lampiões: sobem no começo da hora azul, descem durante a hora azul da manhã */
+  const AZ=FASES[3],AM=FASES[5];
+
+  class DayNightCycleManager{
+    constructor(){
+      this.ativo=!/[?&]ciclo=antes/.test(location.search);
+      this.duracao=DUR;this.fases=FASES;this.paleta=PAL;
+      this.timeScale=1;this.t=0;this.fase=FASES[0];this.luzes=0;this.luzesOn=false;
+      this.elev=15;this.azim=0;this.pesoSol=1;this.pesoLua=0;
+      this.estado={glow:new T3.Color(),solDir:new T3.Vector3(0,.26,-1)};
+      this._fase=[];this._luz=[];this._dirLuz=new T3.Vector3();
+      this._ultFase=null;this._ultLuz=null;
+    }
+    /* hora (0-24) → segundo do ciclo, e o contrário: reta dentro de cada fase */
+    tDaHora(h){h=((h%24)+24)%24;if(h<FASES[0].h0)h+=24;
+      for(let i=0;i<FASES.length;i++){const f=FASES[i];if(h<f.h1)return f.t0+(h-f.h0)/(f.h1-f.h0)*f.dur;}return 0;}
+    horaDoT(t){t=((t%DUR)+DUR)%DUR;for(let i=0;i<FASES.length;i++){const f=FASES[i];if(t<f.t1)return (f.h0+(t-f.t0)/f.dur*(f.h1-f.h0))%24;}return FASES[0].h0;}
+    faseDoT(t){t=((t%DUR)+DUR)%DUR;for(let i=0;i<FASES.length;i++)if(t<FASES[i].t1)return FASES[i];return FASES[0];}
+    elevacao(t){return elevacao(t);}
+    /* rumo do sol: nasce a leste, passa pelo sul e se põe a oeste; de noite volta por baixo */
+    azimute(t){const a=FASES[6].t0-(FASES[6].t0-FASES[5].t0)*.5;/* ~ -6°, no meio da hora azul da manhã */
+      const dia=FASES[3].t0+(FASES[3].t1-FASES[3].t0)*.5+DUR-a;/* até o meio da hora azul da tarde */
+      let u=((t-a)%DUR+DUR)%DUR;return u<dia?u/dia*Math.PI:Math.PI+(u-dia)/(DUR-dia)*Math.PI;}
+    /* direção de um astro com altura el (graus) e rumo az, no mesmo desenho do jogo antigo (leste = +x, sul = -z) */
+    direcao(el,az,out){const hx=Math.cos(az),hz=-.38-.20*Math.sin(az),m=Math.hypot(hx,hz)||1,ce=Math.cos(el*RAD);
+      return out.set(hx/m*ce,Math.sin(el*RAD),hz/m*ce);}
+    /* chamado depois do sampleDay antigo: sol, luz do dia e fase saem do ciclo */
+    aplica(dc){if(!this.ativo)return;
+      const t=this.t=this.tDaHora(dc.hour);this.fase=this.faseDoT(t);
+      const el=this.elev=elevacao(t),az=this.azim=this.azimute(t);
+      this.direcao(el,az,dc.sunDir);this.estado.solDir.copy(dc.sunDir);
+      dc.sunElev=dc.sunDir.y;dc.daylight=ss(-.06,.28,dc.sunElev);
+      this.pesoSol=ss(TROCA,1,el);this.pesoLua=ss(TROCA,-11,el);
+      dc.fase8=this.fase.id;
+      const l=t>=AZ.t0&&t<AM.t0?ss(AZ.t0,AZ.t0+AZ.dur*.6,t):t>=AM.t0&&t<AM.t1?1-ss(AM.t0,AM.t1,t):0;
+      this.luzes=l;V8.luzesArtificiais=l;}
+    /* a luz direcional: o sol, com a sombra presa a 8 graus; ou a lua, de 15 a 55 graus ao longo da noite */
+    luzDe(dc){const o=this._dirLuz;
+      if(this.elev>TROCA)return this.direcao(Math.max(8,this.elev),this.azim,o);
+      let u=this.t;if(u<luaT0)u+=DUR;u=clamp((u-luaT0)/(luaT1-luaT0),0,1);
+      const el=15+40*Math.sin(u*Math.PI),md=dc.moonDir;let hx=md.x,hz=md.z;const m=Math.hypot(hx,hz);
+      if(m<1e-4){hx=-1;hz=.38;}const k=Math.cos(el*RAD)/(Math.hypot(hx,hz));return o.set(hx*k,Math.sin(el*RAD),hz*k);}
+    /* a tabela das oito fases no estado da luz (V8.S de 10-luz.js); força do astro já com a troca */
+    amostra(S){const t=this.t;let i=0;while(i<PAL.length-2&&t>PAL[i+1].t)i++;
+      const a=PAL[i],b=PAL[i+1],f=ss(0,1,(t-a.t)/(b.t-a.t));
+      for(let j=0;j<CORES.length-1;j++){const k=CORES[j];S[k].copy(a[k]).lerp(b[k],f);}/* glow é o último: fica no estado do ciclo */
+      this.estado.glow.copy(a.glow).lerp(b.glow,f);
+      S.dirI=mix(a.dirI,b.dirI,f)*(this.elev>TROCA?this.pesoSol:this.pesoLua);S.hemiI=mix(a.hemiI,b.hemiI,f);
+      S.exp=mix(a.exp,b.exp,f);S.dens=mix(a.dens,b.dens,f);}
+    /* eventos: só disparam no quadro em que algo muda */
+    tick(){if(!this.ativo)return;
+      if(this.fase!==this._ultFase){const de=this._ultFase;this._ultFase=this.fase;if(de)for(let i=0;i<this._fase.length;i++)try{this._fase[i](this.fase,de);}catch(e){console.warn(e);}}
+      const on=this.luzes>.5;if(on!==this._ultLuz){const ini=this._ultLuz===null;this._ultLuz=on;this.luzesOn=on;if(!ini)for(let i=0;i<this._luz.length;i++)try{this._luz[i](on);}catch(e){console.warn(e);}}}
+    /* ---- controle público ---- */
+    setTimeNormalized(x){setDayHour(this.horaDoT(clamp(+x||0,0,1)*DUR));return this;}
+    getTimeNormalized(){return this.t/DUR;}
+    setTimeScale(k){this.timeScale=clamp(+k||0,0,3600);return this;}
+    setPhase(id){const f=FASES.find(f=>f.id===id||f.nome.toLowerCase()===String(id).toLowerCase());if(f)setDayHour(this.horaDoT(f.t0+1));return f||null;}
+    onPhaseChange(fn){this._fase.push(fn);return this;}
+    onArtificialLightsToggle(fn){this._luz.push(fn);fn(this.luzes>.5);return this;}
+  }
+  const ciclo=V8.ciclo=new DayNightCycleManager();
+  V8.DayNightCycleManager=DayNightCycleManager;
+  {const q=new URLSearchParams(location.search),v=q.get('ciclo');if(v&&isFinite(+v))ciclo.setTimeScale(+v);}
+
+  if(ciclo.ativo){
+    /* o sol do ciclo entra logo depois do sampleDay antigo (89zk põe a lua por cima, depois) */
+    const _sd=sampleDay;sampleDay=function(){const r=_sd();ciclo.aplica(dayCycle);return r;};
+    dayCycle.luzDe=()=>ciclo.luzDe(dayCycle);
+    /* o relógio: a hora anda o que o ciclo andou. O advanceDay antigo continua tocando o sino e virando o dia */
+    const _ad=advanceDay;advanceDay=function(dt){if(dt<=0)return;
+      const t0=ciclo.tDaHora(dayCycle.hour),t1=t0+Math.min(dt*ciclo.timeScale,DUR*.45);
+      let dh=ciclo.horaDoT(t1)-dayCycle.hour;dh=((dh%24)+24)%24;if(dh>12&&ciclo.timeScale<=0)dh=0;
+      _ad(dh*DAY_LENGTH/24);ciclo.tick();};
+    sampleDay();
+  }
+
+  /* ---- RITMO: o relógio das esperas ----
+     O dia ficou 7,5 vezes mais longo, mas fome, sede e cansaço já contam segundos de verdade. As esperas
+     que contavam dias (inimigo que volta, bicho que repovoa, loja que repõe, doença, osso quebrado, toxina,
+     comida que estraga, brasa, lenha, fogueira, frio) foram afinadas com o dia de 12 minutos. Elas passam a
+     ler este relógio, que anda um dia a cada 12 minutos reais, como antes; dormir e esperar somam as horas
+     puladas, como antes. O calendário (gameDay, hora, estação, lua, caravana, conversa do dia) não muda.
+     V8.agoraR(): dias, com fração · V8.diaR(): dia inteiro · com ?ciclo=antes os dois são o calendário. */
+  {const DIA_VELHO=720;let R=null,ultDia=gameDay,proprio=false;
+   const cal=()=>gameDay+dayCycle.hour/24;
+   if(ciclo.ativo){
+     V8.agoraR=()=>{if(R===null)R=cal();if(gameDay<ultDia)R=cal();ultDia=gameDay;return R;};
+     V8.diaR=()=>Math.floor(V8.agoraR());
+     /* o tempo que corre, na velocidade da régua de teste também */
+     const _ad=advanceDay;advanceDay=function(dt){if(dt>0){V8.agoraR();R+=Math.min(dt*ciclo.timeScale,DUR*.45)/DIA_VELHO;}return _ad(dt);};
+     /* as horas puladas (dormir, descansar, esperar) contam como antes; a régua e o console de teste não */
+     const _sh=setDayHour;setDayHour=function(h){V8.agoraR();const de=dayCycle.hour,r=_sh(h);if(!proprio&&typeof started!=='undefined'&&started){R+=(((dayCycle.hour-de)%24)+24)%24/24;}return r;};
+     const _tn=ciclo.setTimeNormalized,_tp=ciclo.setPhase;
+     ciclo.setTimeNormalized=function(x){proprio=true;try{return _tn.call(this,x);}finally{proprio=false;}};
+     ciclo.setPhase=function(id){proprio=true;try{return _tp.call(this,id);}finally{proprio=false;}};
+   }else{V8.agoraR=cal;V8.diaR=()=>gameDay;}
+   const _se=V8.saveExtra;V8.saveExtra=()=>({...(_se?_se():{}),ritmo:+V8.agoraR().toFixed(4)});
+   const _ax=V8.applyExtra;V8.applyExtra=v=>{if(_ax)_ax(v);if(!ciclo.ativo)return;const q=+(v&&v.ritmo);ultDia=gameDay;R=Number.isFinite(q)&&q>=cal()-1e-6?q:cal();};}
+}
+</script>
 <script type="text/plain" data-p="10-luz">/* ---------- V8.1 — LUZ: uma só autoridade ----------
    As camadas V6.1/V7/V7.2 multiplicavam exposição, hemisfério e névoa umas
    sobre as outras e os presets eram refeitos a cada quadro (efeito nulo).
@@ -64894,11 +65075,13 @@ V8.REGUA=1.15;
   updateSky=function(dt){
     _us(dt);
     const indoor=player.zone!=='vila',w=weather.cur,h=dayCycle.hour;
+    /* a tabela das oito fases do ciclo de 90 minutos (05b) manda; a tabela por hora fica para ?ciclo=antes */
+    if(V8.ciclo&&V8.ciclo.ativo)V8.ciclo.amostra(S);else{
     let i=0;while(i<KEYS.length-2&&h>KEYS[i+1].h)i++;
     const a=KEYS[i],b=KEYS[i+1],f=V8.ss(0,1,(h-a.h)/(b.h-a.h));
     for(const k of['dir','sky','gnd','top','mid','hor'])S[k].copy(a[k]).lerp(b[k],f);
     for(const k of['dirI','hemiI','exp'])S[k]=V8.mix(a[k],b[k],f);
-    S.dens=V8.mix(a.fog,b.fog,f);
+    S.dens=V8.mix(a.fog,b.fog,f);}
     const cover=indoor?0.5:V8.clamp(0.30+w.fog*9+w.rainAmt*0.45+w.storm*0.5+w.snow*0.35+w.dark*0.12-w.clear*0.34,0.04,1);
     V8.cover=cover;
     if(!indoor){
@@ -71677,10 +71860,10 @@ const V8dom=[];
   const _sa=spawnAnimal;spawnAnimal=function(kind,x,z,P){const e=_sa(kind,x,z);e.eco=true;e.brain=V8.BR[kind];e.ax=x;e.az=z;if(kind==='lobo'){const Q=P||novaMatilha(x,z);e.pack=Q;Q.m.push(e);Q.ini=Math.max(Q.ini,Q.m.length);}return e;};
   const livre=(x,z)=>!inSafe(x,z)&&hyp(x-POND.x,z-POND.z)>POND.r+2;
   function povoa(){const px=player.pos.x,pz=player.pos.z;for(const[id,k,x,z]of GR){const G=eco.g[id],d=hyp(px-x,pz-z);
-      if(!G.on&&d<96&&G.v>0&&player.zone==='vila'){/* nasce longe do olho */if(d<48&&G.visto)continue;if(d<24)continue;G.on=true;G.visto=true;const P=k==='lobo'?novaMatilha(x,z,{id,fome:clamp(.25+(gameDay-(G.comeu||0))*.16,0,1),r:id==='matF'?44:32}):null;for(let i=0;i<G.v;i++){let a=0,b=0;for(let q=0;q<8;q++){a=x+(R()-.5)*10;b=z+(R()-.5)*10;if(livre(a,b))break;}const e=spawnAnimal(k,a,b,P);e.gr=id;e.calmo=0;}}
-      else if(G.on&&(d>128||player.zone!=='vila')){const L=enemies.filter(e=>e.gr===id&&!e.dead);if(L.every(e=>hyp(e.pos.x-px,e.pos.z-pz)>80)||player.zone!=='vila'){const P=L[0]&&L[0].pack;if(P){G.comeu=gameDay-Math.round(P.fome*5);V8.packs.splice(V8.packs.indexOf(P),1);}for(const e of L)tira(e);G.on=false;}}}}
-  V8.viraDia=function(){const inv=season().id==='inverno',ver=season().id==='colheita';for(const[id,k,,,n]of GR){const G=eco.g[id];if(!G.on)G.visto=false;if(G.v<G.max&&gameDay-G.ult>=(k==='urso'?12:k==='lobo'?5:3)&&R()<(inv?.25:ver?.8:.55)){G.v++;G.ult=gameDay-1;}else if(G.v>=G.max&&G.max<n&&gameDay-G.ult>14)G.max++;if(inv&&k==='cervo'&&G.v>1&&R()<.12)G.v--;}
-    for(const P of V8.packs)P.fome=Math.min(1,P.fome+(inv?.3:.18));for(const k in eco.mortos)if(eco.mortos[k]<=gameDay)delete eco.mortos[k];for(const k in eco.hp)eco.hp[k]=Math.min(1,eco.hp[k]+.34);};
+      if(!G.on&&d<96&&G.v>0&&player.zone==='vila'){/* nasce longe do olho */if(d<48&&G.visto)continue;if(d<24)continue;G.on=true;G.visto=true;const P=k==='lobo'?novaMatilha(x,z,{id,fome:clamp(.25+(V8.diaR()-(G.comeu||0))*.16,0,1),r:id==='matF'?44:32}):null;for(let i=0;i<G.v;i++){let a=0,b=0;for(let q=0;q<8;q++){a=x+(R()-.5)*10;b=z+(R()-.5)*10;if(livre(a,b))break;}const e=spawnAnimal(k,a,b,P);e.gr=id;e.calmo=0;}}
+      else if(G.on&&(d>128||player.zone!=='vila')){const L=enemies.filter(e=>e.gr===id&&!e.dead);if(L.every(e=>hyp(e.pos.x-px,e.pos.z-pz)>80)||player.zone!=='vila'){const P=L[0]&&L[0].pack;if(P){G.comeu=V8.diaR()-Math.round(P.fome*5);V8.packs.splice(V8.packs.indexOf(P),1);}for(const e of L)tira(e);G.on=false;}}}}
+  V8.viraDia=function(){const inv=season().id==='inverno',ver=season().id==='colheita';for(const[id,k,,,n]of GR){const G=eco.g[id];if(!G.on)G.visto=false;if(G.v<G.max&&V8.diaR()-G.ult>=(k==='urso'?12:k==='lobo'?5:3)&&R()<(inv?.25:ver?.8:.55)){G.v++;G.ult=V8.diaR()-1;}else if(G.v>=G.max&&G.max<n&&V8.diaR()-G.ult>14)G.max++;if(inv&&k==='cervo'&&G.v>1&&R()<.12)G.v--;}
+    for(const P of V8.packs)P.fome=Math.min(1,P.fome+(inv?.3:.18));for(const k in eco.mortos)if(eco.mortos[k]<=V8.diaR())delete eco.mortos[k];for(const k in eco.hp)eco.hp[k]=Math.min(1,eco.hp[k]+.34);};
 
   /* ---- criaturas da névoa no lugar dos modelos antigos ---- */
   const TIPO={tentacular:'tentacular',agarrador:'agarrador',tentacularMaior:'tentacularMaior',raizViva:'raizViva'};let tipo=null;
@@ -71690,8 +71873,8 @@ const V8dom=[];
     if(k.startsWith('tentacular')||k==='agarrador'){const sp=q==='cao'?'cao':V8.ESPECIE[q||k]||'contaOlhos';e.especie=sp;e.brain=V8.nevoaBrain;e.ax=x;e.az=z;e.m='habita';e.sp=0;e.souls=Math.round(e.souls*.6);const N=V8.NEV[sp];e.name=e.zone==='vila'||e.boss?N.nome:e.name;if(e.ring){scene.remove(e.ring);e.ring=null;}if(q==='raizViva')e.k.g.scale.setScalar(1);}
     const h=eco.hp[e.chZ];if(h)e.hp=Math.max(1,Math.round(e.maxHp*h));return e;};
   const _zs=zoneEnemySpec;zoneEnemySpec=function(kind,x,z,hz){if(kind==='raizViva')tipo='raizViva';if(kind==='agarrador')tipo='agarrador';if(kind==='caoNevoa'){tipo='cao';return makeEnemy('vila',x,z,{zone:'vila',zoneId:hz.id,kind:'tentacular',hp:130,dmg:19,speed:5,aggro:16,souls:480,name:'O Cão que Voltou'});}const e=_zs(kind,x,z,hz);tipo=null;if(e&&e.especie)V8.sopro(x,z,10);return e;};
-  const _az=activateZone;activateZone=function(hz,force){const era=hz.active;_az(hz,force);if(!era)hz.pending=hz.pending.filter(([k,x,z])=>!(eco.mortos['vila@'+Math.round(x)+','+Math.round(z)]>gameDay)&&!(k==='reiAfogado'&&defeatedZoneBosses.has('reiAfogado')));};
-  const _sz=spawnZoneEnemies;spawnZoneEnemies=function(){_sz();for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(e.zone!=='vila'&&!e.boss&&eco.mortos[e.chZ]>gameDay){scene.remove(e.k.g);enemies.splice(i,1);}}};
+  const _az=activateZone;activateZone=function(hz,force){const era=hz.active;_az(hz,force);if(!era)hz.pending=hz.pending.filter(([k,x,z])=>!(eco.mortos['vila@'+Math.round(x)+','+Math.round(z)]>V8.diaR())&&!(k==='reiAfogado'&&defeatedZoneBosses.has('reiAfogado')));};
+  const _sz=spawnZoneEnemies;spawnZoneEnemies=function(){_sz();for(let i=enemies.length-1;i>=0;i--){const e=enemies[i];if(e.zone!=='vila'&&!e.boss&&eco.mortos[e.chZ]>V8.diaR()){scene.remove(e.k.g);enemies.splice(i,1);}}};
   V8.vaiEmbora=e=>{if(e.animal){e.state='patrol';return false;}/* volta à névoa; a ferida fica */eco.hp[e.chZ]=e.hp/e.maxHp;if(V8.px.laco===e)V8.solta();V8.sopro(e.pos.x,e.pos.z,22);tira(e);return true;};
 
   /* ---- espólio coerente ---- */
@@ -71708,9 +71891,9 @@ const V8dom=[];
   /* ================= CARCAÇAS ================= */
   V8.carcacas=[];const CORTE={coelho:{t:3,carne:1,pele:1},cervo:{t:7,carne:4,pele:1,osso:2,gordura:1},javali:{t:8,carne:4,pele:1,presa:2,gordura:2,osso:1},lobo:{t:6,carne:1,pele:1,presa:2,osso:1},urso:{t:12,carne:7,couroUrso:1,gordura:4,presa:2,osso:2},galinha:{t:2,carne:1,pena:3},porco:{t:8,carne:5,gordura:3},cabra:{t:6,carne:3,pele:1},ovelha:{t:6,carne:3,pele:1},mula:{t:9,carne:4,pele:1},cachorro:{t:5,osso:1},gato:{t:3,osso:1},corvo:{t:1,pena:4}};
   V8.morre=(e,por)=>{if(e.dead)return;e.hp=0;e.dead=true;e.porOutro=por||1;V8.som('gane',e.pos.x,e.pos.z,{v:.5});};
-  const registra=(e,host)=>{const c={x:e.pos.x,z:e.pos.z,zone:e.zone||'vila',k:e.especie||e.animal||e.kind,esp:!!e.especie,boss:!!e.boss,bid:e.bossId,dia:gameDay+dayCycle.hour/24,host,feita:false,e};V8.carcacas.push(c);if(V8.carcacas.length>14){const i=V8.carcacas.findIndex(q=>q!==V8.carga&&hyp(q.x-player.pos.x,q.z-player.pos.z)>30);if(i>=0)some(V8.carcacas.splice(i,1)[0]);}return c;};
+  const registra=(e,host)=>{const c={x:e.pos.x,z:e.pos.z,zone:e.zone||'vila',k:e.especie||e.animal||e.kind,esp:!!e.especie,boss:!!e.boss,bid:e.bossId,dia:V8.agoraR(),host,feita:false,e};V8.carcacas.push(c);if(V8.carcacas.length>14){const i=V8.carcacas.findIndex(q=>q!==V8.carga&&hyp(q.x-player.pos.x,q.z-player.pos.z)>30);if(i>=0)some(V8.carcacas.splice(i,1)[0]);}return c;};
   const some=c=>{if(c.host)scene.remove(c.host);if(c.e){c.e.gone=true;c.e.dead=true;}if(V8.carga===c)V8.carga=null;};
-  const idade=c=>gameDay+dayCycle.hour/24-c.dia;V8.estado=c=>idade(c)<1?'fresca':idade(c)<2?'passada':'podre';
+  const idade=c=>V8.agoraR()-c.dia;V8.estado=c=>idade(c)<1?'fresca':idade(c)<2?'passada':'podre';
   const LAM=['adaga','facao','foice','machado','espada','machadoLenha'];const lamina=()=>LAM.find(id=>ownedWeapons.has(id));
   V8.carga=null;let faz=null;const bar=document.createElement('div');bar.id='v8faz';bar.innerHTML='<span></span><i><b></b></i>';document.body.appendChild(bar);
   {const s=document.createElement('style');s.textContent="#v8faz{position:fixed;left:50%;bottom:27%;transform:translateX(-50%);opacity:0;transition:opacity .25s;pointer-events:none;z-index:7;text-align:center;font:italic 16px Alegreya,serif;color:#d8ccb0;text-shadow:0 1px 6px #000}#v8faz i{display:block;width:210px;height:3px;margin:8px auto 0;background:rgba(216,204,176,.18)}#v8faz b{display:block;height:100%;width:100%;transform-origin:0 50%;background:#a08a5c}";document.head.appendChild(s);}
@@ -71728,8 +71911,8 @@ const V8dom=[];
   const larga=()=>{const c=V8.carga;if(!c)return;V8.carga=null;c.x=player.pos.x+Math.sin(player.yaw)*1.1;c.z=player.pos.z+Math.cos(player.yaw)*1.1;c.zone=player.zone;if(c.host){c.host.position.set(c.x,floorYAt(c.zone,c.x,c.z),c.z);c.host.rotation.set(0,player.yaw+1.5,0);}V8.som('queda',c.x,c.z,{v:.5});};V8.larga=larga;
   function tickCarc(dt){for(const e of enemies)if(e.dead&&!e.gone&&!e.reg){e.reg=1;if(V8.px.laco===e)V8.solta();
         if(e.animal||e.especie){e.alt=0;e.k.g.position.y=floorYAt(e.zone,e.pos.x,e.pos.z);registra(e,e.k.g);V8.som('queda',e.pos.x,e.pos.z,{v:.5});for(let i=0;i<3;i++)V8.sangra(e.pos.x,e.pos.z,1.4,e.especie?1:0);}
-        if(e.animal&&e.gr){const G=eco.g[e.gr];G.v=Math.max(0,G.v-1);G.ult=gameDay;if(e.animal==='lobo')G.max=Math.max(1,G.max-(R()<.6?1:0));if(!e.porOutro)V8.saber(e.animal,2);}
-        else if(!e.animal&&!e.isVillager&&!e.boss&&e.chZ){eco.mortos[e.chZ]=gameDay+(e.especie?6:4)+(R()*3|0);delete eco.hp[e.chZ];if(e.especie)V8.saber(e.especie,3);}}
+        if(e.animal&&e.gr){const G=eco.g[e.gr];G.v=Math.max(0,G.v-1);G.ult=V8.diaR();if(e.animal==='lobo')G.max=Math.max(1,G.max-(R()<.6?1:0));if(!e.porOutro)V8.saber(e.animal,2);}
+        else if(!e.animal&&!e.isVillager&&!e.boss&&e.chZ){eco.mortos[e.chZ]=V8.diaR()+(e.especie?6:4)+(R()*3|0);delete eco.hp[e.chZ];if(e.especie)V8.saber(e.especie,3);}}
     let b=null,bd=2.6;for(let i=V8.carcacas.length-1;i>=0;i--){const c=V8.carcacas[i],d=hyp(c.x-player.pos.x,c.z-player.pos.z);if(idade(c)>(c.esp?1:c.feita?1.5:4)&&d>32){some(c);V8.carcacas.splice(i,1);continue;}if(c!==V8.carga&&c.zone===player.zone&&d<bd&&!(c.feita)){bd=d;b=c;}}
     it.c=b;if(V8.carga){const c=V8.carga;it.x=player.pos.x;it.z=player.pos.z;it.zone=player.zone;it.label='Largar a carcaça';c.x=player.pos.x;c.z=player.pos.z;if(c.host){c.host.position.set(player.pos.x-Math.sin(player.yaw)*.28,P.g.position.y+1.22,player.pos.z-Math.cos(player.yaw)*.28);c.host.rotation.set(0,player.yaw+Math.PI/2,0);}if(player.hurtT>.2||player.rollT>0)larga();if((c.pg=(c.pg||0)-dt)<0){c.pg=2.2;V8.pinga(c.x,c.z);}}
     else if(b){it.x=b.x;it.z=b.z;it.zone=b.zone;it.label=b.esp?'Recolher resíduo':'Carcaça — '+V8.estado(b);}else it.z=-999;}
@@ -71763,7 +71946,7 @@ const V8dom=[];
   V8.conta=0;function tickDom(dt){if(player.zone!=='vila'){return;}const h=dayCycle.hour,chuva=weather.cur.rainAmt>.2,px=player.pos.x,pz=player.pos.z,pv=hyp(player.vel.x,player.vel.z);
     let nev=null,nd=52;for(const e of enemies)if(e.especie&&!e.dead&&e.zone==='vila'){const d=hyp(e.pos.x,e.pos.z);if(d<nd+20&&hyp(e.pos.x-px,e.pos.z-pz)<70){nev=e;break;}}const tenso=!!nev||weather.cur.fog>.028&&dayCycle.isNight;
     for(const a of V8dom){if(a.morto)continue;const p=a.pz.p,d=hyp(px-a.pos.x,pz-a.pos.z);a.t-=dt;a.med=Math.max(0,a.med-dt);for(const k of['deita','senta','coca','sacode','rosna','fareja','agacha'])p[k]=0;a.pz.pasta=0;a.pz.alert=false;a.pz.orelha=0;let vx=null,vz=null,v=0;if(d>75){continue;}
-      const noite=h>a.pr+18.6||h<5.4+a.pr*.5,ruim=player.karma<-20||a.lembra>gameDay,ameaca=(pv>5||player.atkT>0||ruim||V8.carga)&&d<(MED[a.kind]||0)*(player.atkT>0?2.2:1.35);
+      const noite=h>a.pr+18.6||h<5.4+a.pr*.5,ruim=player.karma<-20||a.lembra>V8.diaR(),ameaca=(pv>5||player.atkT>0||ruim||V8.carga)&&d<(MED[a.kind]||0)*(player.atkT>0?2.2:1.35);
       if(ameaca&&a.med<=0){a.med=2+R()*1.6;a.fa=Math.atan2(a.pos.x-px,a.pos.z-pz);if(a.kind==='galinha'){V8.som('galinhaSusto',a.pos.x,a.pos.z,{v:.5,max:30});for(const b of V8dom)if(b.kind==='galinha'&&b!==a&&!b.morto&&hyp(b.pos.x-a.pos.x,b.pos.z-a.pos.z)<4){b.med=1.6;b.fa=a.fa+(R()-.5)*2;}}else{const ag=performance.now()*.001;if(a.kind==='gato'){if(d<1.8&&!(ag<(a.vozT||0))){a.vozT=ag+40+R()*30;V8.som('gato2',a.pos.x,a.pos.z,{v:.28,max:18});}}else if(R()<.5&&!(ag<(a.vozT||0))){a.vozT=ag+12+R()*10;V8.som(voz_(a.kind),a.pos.x,a.pos.z,{v:.45,rate:1.1});}}}
       if(a.med>0){if(a.kind==='galinha'&&R()<dt*5)a.fa+=(R()-.5)*2.6;vx=a.pos.x+Math.sin(a.fa)*5;vz=a.pos.z+Math.cos(a.fa)*5;v=a.kind==='galinha'?3.4:a.kind==='gato'?6:3.2;}
       else if(tenso&&a.kind==='cachorro'){const A=nev?Math.atan2(nev.pos.x-a.pos.x,nev.pos.z-a.pos.z):Math.atan2(a.pos.x,a.pos.z);a.yaw+=clamp(wrap(A-a.yaw),-4*dt,4*dt);p.rosna=1;a.pz.alert=true;if(a.t<0){a.t=2.5+R()*5;V8.som(R()<.4?'rosnado':'late',a.pos.x,a.pos.z,{v:.6,ref:10,prio:1,legenda:nev&&R()<.5?'os cães latem para o '+V8.rumo(nev):null});}}
@@ -71781,12 +71964,12 @@ const V8dom=[];
       if(a.sp>.03){a.pos.x+=Math.sin(a.yaw)*a.sp*dt;a.pos.z+=Math.cos(a.yaw)*a.sp*dt;if(!a.pen)collide(a.pos,.3,'vila');}if(a.pen){a.pos.x=clamp(a.pos.x,CUR.x-CUR.w/2+.7,CUR.x+CUR.w/2-.7);a.pos.z=clamp(a.pos.z,CUR.z-CUR.d/2+.8,CUR.z+CUR.d/2-.7);if(a.pos.z<CUR.z-1.6&&Math.abs(a.pos.x-CUR.x-2)<1.5)a.pos.z=CUR.z-1.6;for(const b of V8dom)if(b.pen&&b!==a&&!b.morto){const x=a.pos.x-b.pos.x,z=a.pos.z-b.pos.z,q=hyp(x,z);if(q<.95&&q>.01){a.pos.x+=x/q*dt*.8;a.pos.z+=z/q*dt*.8;}}}
       a.g.position.set(a.pos.x,groundH(a.pos.x,a.pos.z),a.pos.z);a.g.rotation.y=a.yaw;}
     /* ferir o que é dos outros tem dono */
-    if(player.atkT>0&&player.hitDone&&!V8.golpeou){V8.golpeou=true;const w=WEAPONS[player.weapon];if(w.type!=='ranged')for(const a of V8dom){if(a.morto)continue;const d=hyp(a.pos.x-px,a.pos.z-pz);if(d<w.range&&Math.abs(wrap(Math.atan2(a.pos.x-px,a.pos.z-pz)-player.yaw))<w.arc*.8){a.hp-=w.dmg;a.med=5;a.fa=player.yaw;a.lembra=gameDay+4;a.conf=0;V8.esguicho(a.pos.x,groundH(a.pos.x,a.pos.z)+.4,a.pos.z,8);V8.sangra(a.pos.x,a.pos.z,1);V8.som(a.kind==='cachorro'?'gane':voz_(a.kind),a.pos.x,a.pos.z,{v:.8,rate:1.2,prio:2});player.trust-=2;
+    if(player.atkT>0&&player.hitDone&&!V8.golpeou){V8.golpeou=true;const w=WEAPONS[player.weapon];if(w.type!=='ranged')for(const a of V8dom){if(a.morto)continue;const d=hyp(a.pos.x-px,a.pos.z-pz);if(d<w.range&&Math.abs(wrap(Math.atan2(a.pos.x-px,a.pos.z-pz)-player.yaw))<w.arc*.8){a.hp-=w.dmg;a.med=5;a.fa=player.yaw;a.lembra=V8.diaR()+4;a.conf=0;V8.esguicho(a.pos.x,groundH(a.pos.x,a.pos.z)+.4,a.pos.z,8);V8.sangra(a.pos.x,a.pos.z,1);V8.som(a.kind==='cachorro'?'gane':voz_(a.kind),a.pos.x,a.pos.z,{v:.8,rate:1.2,prio:2});player.trust-=2;
             const dono=villagers.find(v=>!v.dead&&v.zone==='vila'&&!v.isKid&&hyp(v.pos.x-px,v.pos.z-pz)<22);if(a.hp<=0){a.morto=true;a.g.userData.morto=true;registra({pos:a.pos,zone:'vila',animal:a.kind,kind:'animal'},a.g);player.trust-=5;addKarma(-12,'Você matou um bicho da vila.');}else addKarma(-3);if(dono)showDialogue(dono.name||'Um aldeão',a.morto?'Esse bicho tinha nome. O seu, a gente vai esquecer.':'Larga o animal! Ele não fez nada contra você.');break;}}}
     if(player.atkT<=0)V8.golpeou=false;}
 
   /* ================= passo do mundo ================= */
-  let pT=0,ud=gameDay;const _us=updateSystems;updateSystems=function(dt){_us(dt);if(!started)return;if(gameDay!==ud){if(gameDay>ud)V8.viraDia();ud=gameDay;}pT-=dt;if(pT<0){pT=.5;povoa();V8.cheiroT=Math.max(0,(V8.cheiroT||0)-.5);}
+  let pT=0,ud=V8.diaR();const _us=updateSystems;updateSystems=function(dt){_us(dt);if(!started)return;if(V8.diaR()!==ud){if(V8.diaR()>ud)V8.viraDia();ud=V8.diaR();}pT-=dt;if(pT<0){pT=.5;povoa();V8.cheiroT=Math.max(0,(V8.cheiroT||0)-.5);}
     for(const P of V8.packs)alc(P,dt);for(let i=V8.packs.length-1;i>=0;i--)if(!V8.packs[i].m.some(e=>!e.dead&&!e.gone))V8.packs.splice(i,1);
     tickCarc(dt);tickCorvos(dt);tickDom(dt);tickFaz(dt);if(V8.sinoT>0)V8.nev.sino=1;V8.tickAr(dt);V8.tickPoderes(dt);V8.tickSom(dt);V8.tickPart(dt);V8.tickSangue(dt);V8.tickMarca(dt);V8.tickLaco();
     for(const e of enemies){if(e.ring)V8.semAnel(e);if(e.k.F&&e.zone===player.zone&&hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<75)V8.poseFiend(e.k.F,e.dead?0:e.sp||0,dt,e.dead?{cai:1}:e.st||{});if((e.animal||e.especie)&&!e.dead&&e.hurtT>.2)V8.saber(V8.chave(e),2);else if((e.animal||e.especie)&&!e.dead&&!eco.know[V8.chave(e)]){const d=hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z);if(d<22&&Math.abs(V8.angTela(e.pos.x,e.pos.z))<.6)V8.saber(V8.chave(e),1);}}};
@@ -71795,7 +71978,7 @@ const V8dom=[];
   /* ---- salvar e recuperar ---- */
   const _sg=saveGame;saveGame=function(){const ok=_sg();if(ok)try{const d=JSON.parse(localStorage.getItem(SAVE_KEY));d.v8=V8.paraSave();localStorage.setItem(SAVE_KEY,JSON.stringify(d));}catch(e){console.warn('v8 save',e);}return ok;};
   V8.paraSave=()=>({v:1,g:Object.fromEntries(Object.entries(eco.g).map(([k,q])=>[k,[q.v,q.max,q.ult]])),mortos:eco.mortos,hp:eco.hp,know:eco.know,unico:eco.unico,carc:V8.carcacas.filter(c=>c.zone==='vila').map(c=>({x:+c.x.toFixed(1),z:+c.z.toFixed(1),k:c.k,dia:+c.dia.toFixed(2),f:c.feita?1:0,esp:c.esp?1:0})),goods:Object.fromEntries(Object.keys(GOODS).map(k=>[k,player.goods[k]||0])),dom:V8dom.map(a=>[a.morto?1:0,+a.conf.toFixed(2),a.lembra||0]),...(V8.saveExtra?V8.saveExtra():{})});
-  const _as=applySave;applySave=function(d){_as(d);const v=d.v8;for(const e of enemies)if(e.gr)tira(e);V8.packs.length=0;for(const c of V8.carcacas.splice(0))some(c);for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};eco.mortos={};eco.hp={};eco.know={};eco.unico={};ud=gameDay;
+  const _as=applySave;applySave=function(d){_as(d);const v=d.v8;for(const e of enemies)if(e.gr)tira(e);V8.packs.length=0;for(const c of V8.carcacas.splice(0))some(c);for(const[id,,,,n]of GR)eco.g[id]={v:n,max:n,ult:0};eco.mortos={};eco.hp={};eco.know={};eco.unico={};ud=V8.diaR();
     if(v){const num=(x,a,b,q=0)=>Number.isFinite(+x)?clamp(+x,a,b):q;for(const id in eco.g)if(v.g&&Array.isArray(v.g[id])){const[a,b,c]=v.g[id];eco.g[id]={v:num(a,0,6),max:num(b,0,6,1),ult:num(c,0,1e5)};}
       for(const k in v.mortos||{})eco.mortos[k]=num(v.mortos[k],0,1e6);for(const k in v.hp||{})eco.hp[k]=num(v.hp[k],.01,1,1);for(const k in v.know||{})eco.know[k]=num(v.know[k],0,4);Object.assign(eco.unico,v.unico);
       for(const k in GOODS)if(v.goods&&v.goods[k]!==undefined)player.goods[k]=num(v.goods[k],0,999);
@@ -72185,7 +72368,7 @@ let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye
    Bíblia de itens, bolsa em grade, corpo com dezessete encaixes, comida que estraga
    e coisas que caem no chão como coisas: peso, pouso, ficam onde ficaram. */
 {
-  const {clamp,mix}=V8,hyp=Math.hypot,R=Math.random,hoje=()=>gameDay+dayCycle.hour/24;
+  const {clamp,mix}=V8,hyp=Math.hypot,R=Math.random,hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   /* ================= PEÇAS DO CORPO ================= */
   /* nome, encaixe, kg, valor, proteção, calor, raridade, forma no corpo, carga, fala do vale */
   const PE=V8.PECAS={
@@ -72389,7 +72572,7 @@ let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye
    Sem seta mágica: o dono diz por que hoje custa isso. */
 {
   const R=Math.random,IT=V8.ITENS,PE=V8.PECAS,rnd=s=>{let a=s*2654435761>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};};
-  const dia=()=>gameDay,A=k=>k.split(':')[0],B=k=>k.split(':')[1],cat=k=>IT[k]?IT[k][2]:A(k)==='w'?'armas':'vestes';
+  const dia=()=>V8.diaR()/* dia das esperas (05b) */,A=k=>k.split(':')[0],B=k=>k.split(':')[1],cat=k=>IT[k]?IT[k][2]:A(k)==='w'?'armas':'vestes';
   const nomeDe=V8.nomeDe=k=>{const b=B(k);return A(k)==='w'?WEAPONS[b].name:A(k)==='a'?ARMORS[b].name:A(k)==='p'?PE[b][0]:IT[k][1];};
   const rarDe=k=>A(k)==='w'?WEAPONS[B(k)].rarity:A(k)==='a'?ARMORS[B(k)].rarity||'comum':A(k)==='p'?PE[B(k)][6]:'comum';
   const ferro=['coifa','nasal','celada','gorjal','ombFerro','cotovel','bracFerro','joelheiras'];V8.pecasFerro=ferro;
@@ -72445,7 +72628,7 @@ let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye
   for(const i of interactables){const l=String(i.label||'');if(/^Quadro de preços/.test(l)){i.label='Ver a banca da praça';i.fn=()=>V8.abreLoja('feirante');}else if(/^Estoque dos anões/.test(l)){i.label='Ver o que Borin forjou';i.fn=()=>V8.abreLoja('ferreiro');}else if(/omerciante da [Nn]évoa/.test(l))i.fn=()=>V8.abreLoja('nevoa');}
   /* casa arrombada: sai com coisa que tem dono */
   V8.rouba=()=>{const p=['g:gema','k:remedio','p:capaLa','p:gorro','p:luvasLa','w:adaga','g:sal','p:botasPele'].filter(k=>!(V8.saiu&&V8.saiu(k))).filter(k=>A(k)==='w'?!ownedWeapons.has(B(k)):A(k)==='p'?!V8.posse.includes(B(k)):true),k=p[Math.floor(R()*p.length)];if(!k||!V8.temLugar(k))return'';V8.dar(k,1);V8.furto[k]=1;return nomeDe(k);};
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),lojas:V8.lojas});const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);V8.lojas={};for(const id in v.lojas||{}){const L=v.lojas[id];if(LO[id]&&L&&L.st&&typeof L.st==='object'){const st={};for(const k in L.st){const t=A(k),b=B(k);if(t==='w'?WEAPONS[b]:t==='a'?ARMORS[b]:t==='p'?PE[b]:IT[k])st[k]=Math.max(0,Math.min(99,+L.st[k]||0));}V8.lojas[id]={st,bolso:Math.max(0,Math.min(5000,+L.bolso||0)),dia:+L.dia||gameDay,sem:+L.sem||0};}}};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),lojas:V8.lojas});const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);V8.lojas={};for(const id in v.lojas||{}){const L=v.lojas[id];if(LO[id]&&L&&L.st&&typeof L.st==='object'){const st={};for(const k in L.st){const t=A(k),b=B(k);if(t==='w'?WEAPONS[b]:t==='a'?ARMORS[b]:t==='p'?PE[b]:IT[k])st[k]=Math.max(0,Math.min(99,+L.st[k]||0));}V8.lojas[id]={st,bolso:Math.max(0,Math.min(5000,+L.bolso||0)),dia:+L.dia||V8.diaR(),sem:+L.sem||0};}}};
 }
 </script>
 <script type="text/plain" data-p="76-gente">/* ---------- V8.13b — GENTE QUE LEMBRA ----------
@@ -74356,8 +74539,8 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const VILA={x:cx+(-cw/2-2.2)*co+1.0*si,z:cz-(-cw/2-2.2)*si+1.0*co},SAL={x:OX+.2,z:2197.5};
   const CHEGA_VILA={x:VILA.x+1.6,z:VILA.z+1.2,yaw:0},CHEGA_SAL={x:OX+.4,z:2204,yaw:0};
   const HORAS=9,SAI=[6,10],BASE=12;
-  const ciclo=()=>((gameDay%3)+3)%3,deOnde=()=>ciclo()===0?'vila':ciclo()===1?'sal':null;
-  const proxima=()=>{for(let d=0;d<4;d++){const c=((gameDay+d)%3+3)%3,h=dayCycle.hour;if(c===2)continue;if(d===0&&h>=SAI[1])continue;return[d,c===0?'da vila para Salmoura':'de Salmoura para a vila'];}return[0,''];};
+  /* com o dia de 90 minutos (05b) a carroça sai todo dia, um dia de cada lado; antes descansava um dia em três */const CI=V8.ciclo&&V8.ciclo.ativo?2:3,ciclo=()=>((gameDay%CI)+CI)%CI,deOnde=()=>ciclo()===0?'vila':ciclo()===1?'sal':null;
+  const proxima=()=>{for(let d=0;d<4;d++){const c=((gameDay+d)%CI+CI)%CI,h=dayCycle.hour;if(c===2)continue;if(d===0&&h>=SAI[1])continue;return[d,c===0?'da vila para Salmoura':'de Salmoura para a vila'];}return[0,''];};
   const frete=()=>BASE+Math.ceil(carryWeight());
   const aqui=lado=>deOnde()===lado&&dayCycle.hour>=SAI[0]&&dayCycle.hour<SAI[1];
   /* atraso: névoa fechada ou tempestade seguram a carroça */
@@ -74499,11 +74682,12 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const estado=f=>f.k>.8?'chama alta':f.k>.5?'fogo firme':f.k>.24?'fogo baixo':f.k>.02?'só brasa':'apagada';V8.estadoFogo=estado;
   V8.poeLenha=f=>{if((player.goods.lenha||0)<1){flashPrompt('Sem lenha. O monte fica no bosque, a oeste.');return false;}if(f.u>f.max-1){flashPrompt('Não cabe mais lenha.');return false;}
     player.goods.lenha--;f.u=Math.min(f.max,Math.max(0,f.u)+3.5);f.sobe=1;V8.som('galho',f.x,f.z,{v:.5,legenda:'a lenha estala'});flashPrompt('A lenha pegou.');return true;};
-  let hora=null;
-  function queima(dt){const h=dayCycle.hour;if(hora===null)hora=h;let d=h-hora;if(d<-12)d+=24;if(d<0||d>12)d=0;hora=h;const w=weather.cur;
+  let hora=null,horaR=null;
+  function queima(dt){const h=dayCycle.hour;if(hora===null)hora=h;let dh=h-hora;if(dh<-12)dh+=24;if(dh<0||dh>12)dh=0;hora=h;const w=weather.cur;
+    /* a lenha queima em horas do ritmo do dia antigo (05b); a hora do mundo só decide quando a vila alimenta */const hr=V8.agoraR()*24;if(horaR===null)horaR=hr;let d=hr-horaR;if(d<0||d>12)d=0;horaR=hr;
     for(const f of FO){const chu=1+w.rainAmt*1.6+w.wind*.35+w.storm*1.5;f.u=Math.max(f.piso>0?0:-2,f.u-d*chu);
       /* a vila não deixa a fogueira da praça morrer: alimenta ao anoitecer e ao amanhecer */
-      if(f.povo&&d>0&&(h-d<18&&h>=18||h-d<6&&h>=6||f.u<1.2))f.u=f.max;
+      if(f.povo&&(dh>0&&(h-dh<18&&h>=18||h-dh<6&&h>=6)||d>0&&f.u<1.2))f.u=f.max;
       const alvo=V8.forcaFogo(f)*Math.max(.34,1-w.rainAmt*.5-w.storm*.15);f.k+=(alvo-f.k)*Math.min(1,dt*.8);f.sobe=Math.max(0,(f.sobe||0)-dt*.6);
       if(f.li){f.li.intensity=f.base*f.k*V8.treme(f.x*.13+f.z*.07+.4);f.li.position.x=(ruido(t*4+f.x)-.5)*.10;f.li.position.z=(ruido(t*4.6+f.z+9)-.5)*.10;}}}
   V8.fogoPerto=(x,z,r=3.6)=>{let m=0;for(const f of FO)if(f.vivo!==false)m=Math.max(m,f.k*ss(r*1.35,r*.7,hyp(x-f.x,z-f.z)));return m;};
@@ -74894,7 +75078,7 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   const cx=(w,h,d,a=1,b=1,c=1)=>{const g=new T3.BoxGeometry(w,h,d,a,b,c),u=g.attributes.uv,n=g.attributes.normal,o=Math.random()*3;for(let i=0;i<u.count;i++){const X=Math.abs(n.getX(i))>.5,Y=Math.abs(n.getY(i))>.5;u.setXY(i,u.getX(i)*(X?d:w)*.42+o,u.getY(i)*(Y?d:h)*.42+o*.7);}return g;};
   /* vidro de vela: três turnos. 0 apaga cedo, 1 depois da ceia, 2 vela a noite toda */
   const JAN=[0,1,2].map(()=>{const m=new T3.MeshBasicMaterial({color:0xffffff,vertexColors:true});m.userData.v8a=true;return m;}),vidro=k=>{const g=new T3.PlaneGeometry(.60,.74,4,5),p=g.attributes.position,c=[];for(let i=0;i<p.count;i++){const x=p.getX(i)/.3,y=p.getY(i)/.37,f=Math.exp(-(x*x*.8+(y+.45)*(y+.45)*1.1)),m=.18+1.0*f;c.push(m,m*mix(.36,.56,f),m*mix(.07,.20,f));}g.setAttribute('color',new T3.Float32BufferAttribute(c,3));return g;};
-  {const t0=V8.tickPoderes,APAGA=[21.3,23,99];V8.janelas=JAN;V8.tickPoderes=function(dt){t0(dt);if(player.zone!=='vila')return;const h=dayCycle.hour,n=performance.now()*.001;JAN.forEach((m,k)=>{const no=ss(16.6,18.6,h)+ss(7.2,5.8,h),sono=k<2?(h>12?ss(APAGA[k]+.15,APAGA[k],h):ss(4.6+k*.3,5.1+k*.3,h)):1,tr=.93+.05*Math.sin(n*7.3+k*2)+.02*Math.sin(n*17+k);m.color.setScalar(.055+clamp(no,0,1)*sono*.44*tr);});};}
+  {const t0=V8.tickPoderes,APAGA=[21.3,23,99];V8.janelas=JAN;V8.tickPoderes=function(dt){t0(dt);if(player.zone!=='vila')return;const h=dayCycle.hour,n=performance.now()*.001;JAN.forEach((m,k)=>{const no=V8.ciclo&&V8.ciclo.ativo?V8.ciclo.luzes:ss(16.6,18.6,h)+ss(7.2,5.8,h),/* acendem na hora azul (05b) */sono=k<2?(h>12?ss(APAGA[k]+.15,APAGA[k],h):ss(4.6+k*.3,5.1+k*.3,h)):1,tr=.93+.05*Math.sin(n*7.3+k*2)+.02*Math.sin(n*17+k);m.color.setScalar(.055+clamp(no,0,1)*sono*.44*tr);});};}
   const SOMB=[];V8.casaConta={};
   CASAS.forEach((c0,ix)=>{YF=c0.y??null;
     if(c0.x===-15&&c0.z===-13)return;const{x:CX,z:CZ,ry:RY,w:W,d:D}=c0,R=V8.rnd(900+ix*37),r_=(a,b)=>a+(b-a)*R(),co=Math.cos(RY),si=Math.sin(RY);
@@ -85513,7 +85697,7 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
         if(!f.j&&f.t>1.7){f.j=1;this.som('fornalha',{v:1,rate:.6,ref:26,prio:3});}this.jato=f.t>1.7&&f.t<4.4?1:0;
         if(L.corte>=CORTE&&f.t>1.5&&f.t<1.9){this.fura();return;}
         if(f.t>4.9){this.jato=0;f.pas++;L.passou++;if(f.pas<f.n)prox('longe',{b:0,ten:0});else prox('pousa');}return;}
-      if(f.k==='foge'){if(this.rumo(f.x,f.z,70*RG,22,dt,26)<30||f.t>26){L.depois=gameDay+(dayCycle.hour||0)/24+.6;this.zera();}return;}
+      if(f.k==='foge'){if(this.rumo(f.x,f.z,70*RG,22,dt,26)<30||f.t>26){L.depois=V8.agoraR()+.6;this.zera();}return;}
       /* pousa: chega de longe, de frente para quem o espera, e desce a 15 m dele */
       if(!f.p){const a=Math.atan2(P0.X-p.x,P0.Z-p.z),far=H(P0.X-p.x,P0.Z-p.z);let x=p.x+Math.sin(a)*17,z=p.z+Math.cos(a)*17;if(far<6||far>40){const g=Math.atan2(this.x-P0.X,this.z-P0.Z);x=P0.X+Math.sin(g)*(far>40?0:9);z=P0.Z+Math.cos(g)*(far>40?0:9);}const r=H(x-P0.X,z-P0.Z);if(r>18){x=P0.X+(x-P0.X)*18/r;z=P0.Z+(z-P0.Z)*18/r;}
         const b=Math.atan2(x-p.x,z-p.z);f.p=[x,z];f.w=[x+Math.sin(b)*62,z+Math.cos(b)*62];f.ida=Math.abs(this.para(x,z))<.35&&H(x-this.x,z-this.z)>45?1:0;}
@@ -85563,7 +85747,7 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
       D.zera();c.g.visible=sombra.visible=fogo.o.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}c.g.visible=sombra.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Carmesim',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
 
   /* ================= TEMPO ================= */
-  const agora=()=>gameDay+(dayCycle.hour||0)/24;
+  const agora=()=>V8.agoraR();/* a volta depois de fugir conta no ritmo do dia antigo (05b) */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
   function tique(dt){const d=player.zone!==Zn?1e9:H(player.pos.x-P0.X,player.pos.z-P0.Z);if(!fase){if(d<260)monta();return;}if(!L.ok)return;raiz.visible=d<420;if(d>=420){if(!fora){fora=1;D.zera();vento=abre=0;poças.length=0;fogo.limpa();}return;}fora=0;if(dt<=0)return;dt=Math.min(dt,.05);sombra.visible=false;escuro=Math.max(0,escuro-dt*1.6);L.lamina=Math.max(0,L.lamina-dt);
     const u=fogo.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.14,1,dayCycle.daylight);u.uE.value=.62/Math.max(.6,renderer.toneMappingExposure);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);
@@ -86129,7 +86313,7 @@ if(V8.charcoNegro&&V8.negro){
       D.zera();c.g.visible=acido.o.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}c.g.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Negro',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
 
   /* ================= TEMPO ================= */
-  const agora=()=>gameDay+(dayCycle.hour||0)/24;
+  const agora=()=>V8.agoraR();/* a volta depois de fugir conta no ritmo do dia antigo (05b) */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
   function tique(dt){const d=player.zone!==Zn?1e9:dC(player.pos.x,player.pos.z);if(!fase){if(d<230)monta();return;}L.lamina=Math.max(0,L.lamina-dt);if(!L.ok)return;raiz.visible=d<380;if(d>=380){if(!fora){fora=1;D.zera();vento=abre=0;acido.limpa();}return;}fora=0;if(dt<=0)return;dt=Math.min(dt,.05);
     const u=acido.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.12,1,dayCycle.daylight);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);
@@ -87409,7 +87593,7 @@ if(V8.carmesim){
   /* lampião aceso do fim da tarde até o dia firmar */
   /* gente longe não projeta sombra: ninguém vê e custa um corpo inteiro */
   {const t0=V8.tickPoderes;let T=0;V8.tickPoderes=function(dt){t0(dt);if((T-=dt)>0)return;T=.4;for(const v of villagers){if(!v.g)continue;const s=!v.dentro&&hyp(v.pos.x-player.pos.x,v.pos.z-player.pos.z)<17;if(v.somb===s)continue;v.somb=s;v.g.traverse(m=>{if(m.isMesh){if(m.userData.cs===undefined)m.userData.cs=m.castShadow;m.castShadow=s&&m.userData.cs;}});}};}
-  const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);const h=dayCycle.hour,a=Math.max(ss(17.2,18.6,h),ss(7.4,6.2,h));glM.opacity=a*(.82+.12*Math.sin(performance.now()*.011)+.06*Math.sin(performance.now()*.027));const v=a>.02&&player.zone==='vila';for(const s of luzes)s.visible=v;};
+  const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);const h=dayCycle.hour,a=V8.ciclo&&V8.ciclo.ativo?V8.ciclo.luzes:Math.max(ss(17.2,18.6,h),ss(7.4,6.2,h));glM.opacity=a*(.82+.12*Math.sin(performance.now()*.011)+.06*Math.sin(performance.now()*.027));const v=a>.02&&player.zone==='vila';for(const s of luzes)s.visible=v;};
   V8.placaFim();
 }
 </script>
@@ -87588,7 +87772,7 @@ if(V8.carmesim){
    A mancha tem número: colhida, fica o talo cortado e volta em dias. Colher correndo estraga.
    Uma InstancedMesh por espécie: até 12 chamadas de desenho, só as que estão perto. */
 {
-  const V=(x,y,z)=>new T3.Vector3(x,y,z),hyp=Math.hypot,R=V8.rnd(7171),r_=(a,b)=>a+(b-a)*R(),hoje=()=>gameDay+dayCycle.hour/24;
+  const V=(x,y,z)=>new T3.Vector3(x,y,z),hyp=Math.hypot,R=V8.rnd(7171),r_=(a,b)=>a+(b-a)*R(),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   const est=()=>season().id,hora=()=>dayCycle.hour,noite=(a,b)=>{const h=hora();return a<b?h>=a&&h<b:h>=a||h<b;};
   let chuvaDia=-9;/* último dia com chuva de verdade: os fungos nascem depois dela */
   const depoisChuva=()=>hoje()-chuvaDia<1.6;
@@ -87920,7 +88104,7 @@ preparos:{
    isca, vela e pálida ficam para a fase 8 e depois: dependem de golpe, fera, luz e névoa. */
 efeitos:{
   const P=V8.preparos;if(!P||!V8.ITENS){console.warn('efeitos sem preparos');break efeitos;}
-  const hoje=()=>gameDay+dayCycle.hour/24,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   /* toxicidade: valor e quando foi medida; baixa 15 por dia */
   const T=V8.tox={v:0,t:0,ult:{}};const tox=()=>Math.max(0,T.v-15*(hoje()-T.t));
   const somaTox=n=>{T.v=tox()+n;T.t=hoje();};
@@ -87996,7 +88180,7 @@ veneno:{
    olho. Nenhum visual, modelo, textura ou HUD novo: só regra, texto e input. */
 sistemas:{
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),hyp=Math.hypot,R=Math.random;
-  const hoje=()=>gameDay+dayCycle.hour/24;
+  const hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   const det=(a,b)=>{let x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);};
 
   /* ================= 1. PRAÇAS: SOBRA, FALTA, ESTAÇÃO, REPUTAÇÃO =================
@@ -88013,7 +88197,7 @@ sistemas:{
   const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},degelo:{peixe:.9,sal:.9},cinzas:{erva:1.1}};
   const categoria=k=>/peixe/.test(k)?'peixe':/sal/.test(k)?'sal':/grao|farinha|pao/.test(k)?'comida':/^(k:)?(sec_|prep_)/.test(k)?'erva':null;
   /* estoque da praça anda com o dia, determinístico: mesma praça, mesmo dia, mesmo preço */
-  const estoquePraca=(cidade,k)=>{const p=PRACAS[cidade];if(!p)return 6;let e=4+Math.floor(det(gameDay,k.length*7+k.charCodeAt(2))*8);
+  const estoquePraca=(cidade,k)=>{const p=PRACAS[cidade];if(!p)return 6;let e=4+Math.floor(det(V8.diaR(),k.length*7+k.charCodeAt(2))*8);
     if(p.sobra.test(k))e+=6;if(p.falta.test(k))e-=4;return clamp(e,0,16);};
   const precoPraca=(cidade,k,vende,e)=>{
     const p=PRACAS[cidade]||PRACAS.vila;const q=V8.preco(k,vende,e);let m=p.base;const motivos=[];
@@ -88141,7 +88325,7 @@ sistemas:{
     {id:'conta',nome:'A Conta',rumo:90,meses:[9,10,11,0],historia:'Fileira certa demais de estrelas iguais. A benzedeira não fala dela. O padre finge que não vê.'},
     {id:'lampiao',nome:'O Lampião',rumo:45,meses:[1,2,3,4],historia:'Quem se perde na estrada procura o Lampião e anda na direção contrária à dele.'},
     {id:'rosto',nome:'O Rosto',rumo:135,meses:[5,6,7,8],historia:'Os guardiões de Ukhumar dizem que o céu copiou a pedra, não o contrário.'}];
-  const constelacoesVisiveis=()=>{const mes=Math.floor((gameDay-1)/6)%12,h=dayCycle.hour;
+  const constelacoesVisiveis=()=>{const mes=Math.floor((gameDay-1)/(V8.ciclo&&V8.ciclo.ativo?1:6))%12,/* mês de 1 dia com o ciclo de 90 min (05b) */h=dayCycle.hour;
     if(h>5.5&&h<19.5)return[];
     return CONSTELACOES.filter(c=>c.meses.includes(mes)).map(c=>({...c,
       altura:Math.round(20+55*Math.abs(Math.sin((h-0)/24*Math.PI)))}));};
@@ -88907,7 +89091,7 @@ for(const id of['broquel','pequeno','grande','torre','redondo','barril'])F['s:'+
    Comer, beber, tratar, acender e consertar, com preço no corpo. Ferida fecha devagar, nunca na hora.
    Valor em cobres de hoje: prata da ficha vezes 4. O retrato e o chão usam o desenho da prancha (41c). */
 consumiveis:{
-  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
+  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,R=Math.random,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,fe=t=>flashPrompt(t);
   if(!IT||!CO){console.warn('consumíveis sem mochila ou sem desenho');break consumiveis;}
   const Z=()=>({cura:0,calor:0,beb:0,coragem:0,limpo:0,cata:0,opio:0,opN:0,opD:0,liso:0,oleo:0,graxa:0,fedor:0,racao:[],uso:{},luz:null,luzOn:false});
   let C=V8.consumo=Z();
@@ -89087,7 +89271,7 @@ consumiveis:{
    Ferramenta, casa, papel, chave, mercadoria, religioso, pessoal e estranho. Todos têm peso, preço,
    desenho e quem compra; só diz "Faz" o que já faz alguma coisa no jogo de hoje. Valor: prata vezes 4. */
 diversos:{
-  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,FD=V8.FICHAS_DIV,R=Math.random,hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t);
+  const IT=V8.ITENS,LO=V8.LOJAS,CO=V8.coisas,FD=V8.FICHAS_DIV,R=Math.random,hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,fe=t=>flashPrompt(t);
   if(!IT||!CO||!FD||!V8.coisas.de){console.warn('diversos sem mochila ou sem desenho');break diversos;}
   /* as duas que não pedem missão: ficam aqui porque a lista gerada as deixa de fora */
   FD.push(['prataFalsa','Lume falso',.005,1,'receptador','Mercadoria'],['chaveFerro','Chave de ferro',.35,2,'ninguém','Chaves']);
@@ -89331,7 +89515,7 @@ escudos:{
   /* ---- comprar, vender, saquear ---- */
   if(LO){for(const id in LO)if(typeof LO[id][2]==='function'){const f=LO[id][2];LO[id][2]=k=>k==='k:esc_porta'?false:id==='ferreiro'&&k.startsWith('k:esc_')||f(k);}
     const VD=['redondo','grande','pequeno','broquel'];
-    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),s=Math.floor((gameDay+dayCycle.hour/24)/7);if(L.esc!==s){L.esc=s;for(const v of VD)delete L.st['k:esc_'+v];L.st['k:esc_'+VD[s%4]]=1;L.st['k:esc_barril']=1;}}return _al(id);};}
+    const _al=V8.abreLoja;V8.abreLoja=id=>{if(id==='ferreiro'&&V8.loja){const L=V8.loja(id),s=Math.floor(V8.agoraR()/7);if(L.esc!==s){L.esc=s;for(const v of VD)delete L.st['k:esc_'+v];L.st['k:esc_'+VD[s%4]]=1;L.st['k:esc_barril']=1;}}return _al(id);};}
   const larga=(id,z,x,zz)=>{const it=dropLoot(z,x,zz,F[id][0].toLowerCase(),()=>{if(tem(id)){E.gasto[id]=0;return fe(F[id][0]+': trocado pelo mais inteiro.');}player.kit[K(id)]=1;E.gasto[id]=Math.floor(F[id][3]*(.25+Math.random()*.45));acerta();if(player.shieldType===id)poe(id);else fe('Pegou: '+F[id][0]+'.');});if(it&&it.mesh){it.mesh.clear();if(it.mesh.material)it.mesh.material.visible=false;const m=V8.escudoMalha(id,.22);m.scale.setScalar(.7);it.mesh.add(m);it.mesh.scale.setScalar(1);}return it;};
   {const o=rollDrop;rollDrop=function(e){o(e);const c=e&&!e.isVillager&&!e.boss&&!e.animal&&!e.especie&&e.k&&e.k.shield;if(!c||Math.random()>.16)return;const t=(c.children&&c.children[0]&&c.children[0].userData.tipo)||['redondo','barril','grande','broquel'][Math.random()*4|0];if(F[t])larga(t,e.zone,e.pos.x+.8,e.pos.z+.8);};}
   /* ---- Derradeira: encostado por dentro na porta da igreja ---- */
@@ -89486,7 +89670,7 @@ gelo:{
   const passa=S.passa=h=>{if(!(player.water>0)){S.h=0;S.duro=0;return;}if(S.duro)return;if(!branca()||quente()||abrigado()){S.h=Math.max(0,S.h-h*2);return;}
     S.h+=h;if(S.h<S.HORAS)return;S.duro=1;S.h=0;const cheio=player.water>=A.cabe()-1&&(player.kit[ODRE]||0)>0;
     if(cheio&&Math.random()<.35){player.kit[ODRE]--;A.odres=player.kit[ODRE];player.water=Math.min(player.water,A.cabe());return fe('O odre rachou de cima a baixo. O resto da água é pedra.');}fe('A água gelou no cantil. Não sai nem uma gota.');};
-  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;const a=gameDay*24+dayCycle.hour,d=ant===null?0:a-ant;if(ant===null){ant=a;return;}if((tq+=dt)<1)return;tq=0;ant=a;if(d>0)passa(Math.min(d,12));};
+  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;const a=V8.agoraR()*24/* horas no ritmo do dia antigo (05b) */,d=ant===null?0:a-ant;if(ant===null){ant=a;return;}if((tq+=dt)<1)return;tq=0;ant=a;if(d>0)passa(Math.min(d,12));};
   const _co=consume;consume=function(k){if(k==='water'&&S.duro&&player.water>0&&started&&!player.dead)return fe('Gelo. Precisa de fogo.');return _co(k);};
   /* o fogo: primeiro a água de volta, depois a neve */
   const I1={label:'',fn:null},_ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b&&b.label!=='Ferver a água'||!started||player.dead||V8.fazendo()||player.zone!=='vila')return b;
@@ -89506,7 +89690,7 @@ gelo:{
    Itens em 89ld. Sem nada na bolsa acende-se como sempre; o isqueiro encurta a demora, a caixa a tira.
    A brasa da caixa vive um dia por sopro. Lenha cortada na chuva vem molhada e seca ao pé de um fogo em doze horas. */
 {
-  const n=k=>player.kit['con_'+k]||0,fe=t=>flashPrompt(t),hoje=()=>gameDay+dayCycle.hour/24,E={brasa:0,seca:0,ult:0,teve:0,aviso:0};
+  const n=k=>player.kit['con_'+k]||0,fe=t=>flashPrompt(t),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,E={brasa:0,seca:0,ult:0,teve:0,aviso:0};
   const fogo=()=>V8.pertoFogo&&V8.pertoFogo(),viva=()=>n('caixaFogo')>0&&E.brasa>hoje();
   V8.fogoMao={E,viva,
     demora:()=>viva()?0:n('isqueiro')>0&&player.wet<45?.4:1,
@@ -89531,7 +89715,7 @@ gelo:{
    O veneno no próprio corpo tira vida até quase o fim, nunca mata sozinho. A corda amarrada fica no lugar e serve para subir. */
 apuro:{
   if(!V8.con){console.warn('apuro sem consumíveis');break apuro;}
-  const hyp=Math.hypot,fe=t=>flashPrompt(t),hoje=()=>gameDay+dayCycle.hour/24,E={osso:0,tala:0,ven:0,tipo:'comum',curto:0,no:null};
+  const hyp=Math.hypot,fe=t=>flashPrompt(t),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,E={osso:0,tala:0,ven:0,tipo:'comum',curto:0,no:null};
   const quebrado=()=>E.osso>hoje();
   /* ---- osso ---- */
   const quebra=()=>{if(quebrado())return;E.osso=hoje()+8;E.tala=0;player.pain=Math.max(player.pain||0,60);fe('Alguma coisa estalou por dentro. A perna não responde direito.');};
@@ -91652,6 +91836,99 @@ V8_PEDRAS={"m1":{"s":0.23569670554899116,"v":"0EeyRMxUs1QPRHhPclavR2BN8UlZSKJSKC
     /* sombra no chão: só com sol aberto entre cúmulos */
     const sol=ss(.02,.18,dayCycle.sunElev||0),forca=clamp(Q.z*2.2,0,1)*(1-st)*sol*.55*(player.zone==='vila'?1:0);
     const sv=CS.uCs.value;sv.y=tw*.0016*.62;sv.z=tw*.0006*.62;sv.w=forca;};
+}
+</script>
+<script type="text/plain" data-p="89x2-ceu-domo">/* ---------- CICLO DE 90 MINUTOS: O CÉU (SkyDomeShader) E A RÉGUA DO TEMPO ----------
+   O domo continua sendo um só (o de 10-luz, com as nuvens do 89x e a noite do 89zj por cima).
+   Aqui entra o começo do shader, antes das nuvens:
+   - gradiente de três pontos: horizonte, meio e zênite (top/mid/hor), como antes;
+   - Rayleigh barato: o céu claro fica um pouco mais claro de lado para o sol e no horizonte;
+   - Mie barato (fase de Schlick, g ≈ 0,72): o halo para a frente do sol;
+   - faixa do sol no horizonte (glow), na cor da fase: dourada à tarde, laranja queimado no poente,
+     magenta baixo na hora azul, rosa-lavanda na hora azul da manhã. Ela segue o sol de verdade mesmo
+     abaixo do horizonte, e é ela que faz o "pico" do poente (o jogo não tem bloom, de propósito: COR.md);
+   - disco do sol com borda macia e borda do disco mais escura. As nuvens do 89x passam na frente dele.
+     O disco chapado antigo (sunMesh) some. A lua continua sendo a do 89zj, com fase.
+   Custo: umas 25 contas por pixel do céu, sem textura nova, sem malha nova, sem passo novo. */
+{
+  const C=V8.ciclo;
+  const dome=skyGroup.userData.dome,U=dome&&dome.material.uniforms;
+  if(C&&C.ativo&&U){
+    U.solDir={value:C.estado.solDir};U.glowCol={value:C.estado.glow};U.discoCol={value:new T3.Color()};U.discoK={value:0};U.cobK={value:0};
+    const de='vec3 c=mix(hor,mid,smoothstep(-0.02,0.26,h));c=mix(c,top,smoothstep(0.20,0.75,h));';
+    const fs=dome.material.fragmentShader;
+    if(fs.includes(de)){
+      dome.material.fragmentShader='uniform vec3 solDir,glowCol,discoCol;uniform float discoK,cobK;\n'+
+`vec3 v8CeuDomo(vec3 d,float h,vec3 hor,vec3 mid,vec3 top){
+  vec3 c=mix(hor,mid,smoothstep(-0.02,0.26,h));c=mix(c,top,smoothstep(0.20,0.75,h));
+  float mu=dot(d,solDir),acima=smoothstep(-0.30,-0.02,solDir.y),dia=smoothstep(-0.02,0.30,solDir.y);
+  float hz=1.0-smoothstep(0.0,0.42,max(h,0.0));
+  /* Rayleigh: fase (1+mu²) e o horizonte do lado do sol mais claro, só com o sol em cima */
+  c*=1.0+(0.75*(1.0+mu*mu)-1.0)*0.10*dia;
+  /* Mie (Schlick): halo para a frente do sol */
+  float k=0.72,q=1.0-k*mu,mie=(1.0-k*k)/(12.566*q*q);
+  /* faixa do horizonte no rumo do sol: larga quando ele está baixo */
+  vec2 a=normalize(d.xz+vec2(1e-4)),b=normalize(solDir.xz+vec2(1e-4));float ru=max(dot(a,b),0.0);
+  float faixa=hz*(0.12+0.88*ru*ru*ru)*(1.0-0.55*dia);
+  c+=glowCol*(faixa*(1.25+1.1*(1.0-dia))+min(mie,2.0)*0.30*(0.35+0.65*hz))*acima*(1.0-cobK*0.85);
+  /* disco: borda macia, centro mais claro */
+  float r=acos(clamp(mu,-1.0,1.0))*57.2958;
+  float disco=(1.0-smoothstep(1.75,2.15,r))*(0.62+0.38*sqrt(max(0.0,1.0-r*r/4.6)));
+  c+=discoCol*disco*discoK*smoothstep(-0.03,0.01,h);
+  return c;
+}
+`+fs.replace(de,'vec3 c=v8CeuDomo(d,h,hor,mid,top);');
+      dome.material.needsUpdate=true;V8.ceuDomo=true;
+    }else{console.warn('ciclo: o começo do céu mudou, o domo novo não entrou');V8.ceuDomo=false;}
+
+    /* a cada quadro, depois da luz (10-luz), do ar (12-ar) e das nuvens (89x) */
+    const _us=updateSky;updateSky=function(dt){_us(dt);if(player.zone!=='vila'){U.discoK.value=0;return;}
+      const ck=V8.ss(.35,1,V8.cover||0),el=C.elev,dia=V8.ss(-2.5,.5,el);
+      U.cobK.value=ck;
+      /* o disco é da cor da luz do sol (sem a nuvem), mais quente e mais fraco perto do horizonte */
+      U.discoCol.value.copy(V8.S.dir).multiplyScalar(1.4+2.6*V8.ss(0,30,el));
+      U.discoK.value=dia*(1-ck*.9)*(1-(V8.nuvens?V8.nuvens.cl.w*.9:0));
+      sunMesh.visible=false;sunHalo.visible=false;
+      /* o ar (12-ar) sobe a exposição para a noite assim que a luz do dia cai; no poente e no começo da hora azul
+         o céu ainda tem cor própria, e a subida inteira lavava o laranja em creme. Corta até 45% nessa janela; noite fechada fica igual */
+      renderer.toneMappingExposure*=1-.45*V8.ss(-11,-3,el)*V8.ss(6,0,el);};
+  }
+
+  /* ---- régua do tempo: F8. Para testar as transições sem esperar 90 minutos ---- */
+  if(C&&C.ativo){
+    const el=document.createElement('div');el.id='reguaCiclo';
+    el.style.cssText='position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:none;'+
+      'background:rgba(10,8,6,.82);color:#d8cdb2;border:1px solid rgba(190,170,140,.4);padding:8px 12px;'+
+      'font:12px/1.5 Georgia,serif;min-width:420px;user-select:none';
+    el.innerHTML='<div style="display:flex;justify-content:space-between;gap:12px"><b id="rcFase"></b><span id="rcHora"></span></div>'+
+      '<input id="rcT" type="range" min="0" max="1" step="0.0005" style="width:100%;margin:6px 0">'+
+      '<div id="rcVel" style="display:flex;gap:6px;flex-wrap:wrap"></div>';
+    document.body.appendChild(el);
+    for(const ev of['pointerdown','mousedown','wheel','keydown'])el.addEventListener(ev,e=>e.stopPropagation());
+    const $=id=>el.querySelector('#'+id),rT=$('rcT'),rF=$('rcFase'),rH=$('rcHora'),rV=$('rcVel');
+    const VEL=[[0,'parado'],[1,'1×'],[60,'60× (90 s)'],[300,'300×'],[1200,'1200×']],bts=[];
+    for(const[v,n]of VEL){const b=document.createElement('button');b.textContent=n;
+      b.style.cssText='background:#2a2218;color:#d8cdb2;border:1px solid #6b5a44;padding:2px 8px;font:12px Georgia,serif;cursor:pointer';
+      b.onclick=()=>{C.setTimeScale(v);marca();};rV.appendChild(b);bts.push([v,b]);}
+    const marca=()=>{for(const[v,b]of bts)b.style.background=C.timeScale===v?'#6b4a26':'#2a2218';};
+    let arrasta=false;rT.addEventListener('input',()=>{arrasta=true;C.setTimeNormalized(+rT.value);});rT.addEventListener('change',()=>{arrasta=false;});
+    let on=false,T=0;
+    addEventListener('keydown',e=>{if(e.code!=='F8')return;e.preventDefault();on=!on;el.style.display=on?'block':'none';marca();});
+    const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);if(!on||(T-=dt)>0)return;T=.15;
+      if(!arrasta)rT.value=C.getTimeNormalized().toFixed(4);
+      const f=C.fase,rest=Math.max(0,(f.t1-C.t)/Math.max(C.timeScale,1e-6));
+      rF.textContent=f.nome+' · sol '+C.elev.toFixed(1)+'°'+(C.luzes>.5?' · luzes acesas':'');
+      rH.textContent=formatClock()+(C.timeScale>0?' · próxima fase em '+(rest>=60?Math.round(rest/60)+' min':Math.round(rest)+' s'):'');};
+
+    /* console (crase): ciclo, ciclo 60, ciclo t 0.4, ciclo fase poente */
+    setTimeout(()=>{const K=V8.console;if(!K||!K.C)return;
+      K.C.ciclo={g:'mundo',d:'ciclo de 90 min: velocidade, ponto do ciclo (0-1) ou fase',u:'ciclo [vel] | ciclo t <0-1> | ciclo fase <nome>',
+        op:()=>['t','fase',...C.fases.map(f=>f.id)],
+        f:a=>{if(a[0]==='t'&&a[1]!==undefined)C.setTimeNormalized(+a[1]);else if(a[0]==='fase'){if(!C.setPhase(a.slice(1).join(' ')))K.diz('Fases: '+C.fases.map(f=>f.id).join(', '),'e');}
+          else if(a[0]!==undefined&&isFinite(+a[0]))C.setTimeScale(+a[0]);
+          K.diz(C.fase.nome+' · '+formatClock()+' · ponto '+C.getTimeNormalized().toFixed(3)+' · velocidade '+C.timeScale+'×');}};},0);
+    {const q=new URLSearchParams(location.search);if(q.has('cicloT'))setTimeout(()=>C.setTimeNormalized(+q.get('cicloT')),400);}
+  }
 }
 </script>
 <script type="text/plain" data-p="89xa-frio-pele">/* ---------- V8.89xa — A SERRA DA GEADA VELHA: A PELE DO CHÃO ----------
@@ -94260,15 +94537,15 @@ viva:{
   /* com o Canal do Sal (16zh) o casco entra no lago: espera na boca do canal, e a canoa deixa a gente no cais de Salmoura */const CS=V8.canalSal&&V8.salmoura?V8.canalSal:null;
   if(CS){const q=CS.ponto(CS.s0+16,-(CS.W-1.7));mar=[q[0],q[1]];pt[0]=-q[2];pt[1]=-q[3];}
   const PORTO={hrafnvik:{x:cais[0],z:cais[1]},seixo:CS?{x:V8.salmoura.OX+2.4,z:2213.2}:{x:mar[0]+pt[0]*4,z:mar[1]+pt[1]*4}},HORAS=16,BASE=22;W.porto=PORTO;
-  /* três dias: sai de Hrafnvik, volta do Seixo, descansa */
-  const ciclo=()=>((gameDay%3)+3)%3,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
+  /* três dias: sai de Hrafnvik, volta do Seixo, descansa. Com o dia de 90 minutos (05b), sai todo dia, um dia de cada lado */
+  const CI=V8.ciclo&&V8.ciclo.ativo?2:3,ciclo=()=>((gameDay%CI)+CI)%CI,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
   const nevoa=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105,aqui=l=>onde()===l&&dayCycle.hour>=6&&dayCycle.hour<11;
   const viaja=W.viaja=l=>{const f=frete();if(nevoa())return showDialogue('O barco do mar','Com névoa a Boca chama. Ninguém solta a corda.');if(weather.cur.storm>.4)return showDialogue('O barco do mar','Com esse mar, não. Nem por Lume.');if(V8.carga)return showDialogue('O barco do mar','Isso aí fica em terra.');
     if(player.coins<f)return showDialogue('O barco do mar','São '+f+' Lume. O mar não fia.');player.coins-=f;V8.som&&V8.som('remo',player.pos.x,player.pos.z,{v:.55,ref:6,legenda:'remo na água'});
     const p=PORTO[l==='seixo'?'hrafnvik':'seixo'];teleport('vila',p.x,p.z,0);
     setTimeout(()=>{const h=dayCycle.hour+HORAS;if(h>=24)lastHourSeen=23.9;setDayHour(h%24);player.fatigue=Math.min(100,player.fatigue+14);player.hunger=Math.max(0,player.hunger-18);player.thirst=Math.max(0,player.thirst-18);player.cold=Math.min(100,player.cold+22);
       showDialogue('O barco do mar',l==='seixo'?'Hrafnvik. Os corvos avisaram antes de nós.':CS?'Salmoura. O casco ficou na boca do canal; a canoa trouxe o resto.':'Baía de Seixo. Daqui até o lago, só a pé.');saveGame();},900);};
-  const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%3)+3)%3===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
+  const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%CI)+CI)%CI===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
   const para={hrafnvik:CS?'Salmoura':'a Baía de Seixo',seixo:'Hrafnvik'};
   for(const l in PORTO){const p=PORTO[l];
     addInteract('vila',p.x,p.z,3,'Embarcar para '+para[l],()=>openChoice('O barco do mar','Dá a volta por fora da ilha. Um dia de sal na cara, umas '+HORAS+' horas. Frete, com o que você carrega: '+frete()+' Lume.',[['Embarcar, '+frete()+' Lume',()=>setTimeout(()=>viaja(l),0)],['Ficar em terra',null]]),{cond:()=>aqui(l)});
@@ -95050,7 +95327,7 @@ if(V8.lagoa2&&V8.vagaTome&&V8.nevoeiro){
    e se põem. Uma nuvem de pontos, um domo com a Via Láctea assada uma vez, a lua com fase, as nuvens da noite e a estrela cadente.
    Não depende do jogo: quem liga é o 89zk. Eixos: leste +x, norte -z. Ano de 72 dias (12 meses de 6), lua de 12 dias. */
 V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
-  const R=Math.PI/180,V=(x,y,z)=>new T3.Vector3(x,y,z),LAT=38*R,ANO=72,LUA=12;
+  const R=Math.PI/180,V=(x,y,z)=>new T3.Vector3(x,y,z),LAT=38*R,CICLO90=!/[?&]ciclo=antes/.test(location.search),ANO=CICLO90?12:72,LUA=CICLO90?4:12;/* com o dia de 90 minutos (05b, 31/12): mês de 1 dia e lua de 4, perto do ritmo de antes */
   let sm=20261225;const rnd=()=>{sm=sm+0x6D2B79F5|0;let t=Math.imul(sm^sm>>>15,1|sm);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   /* giro do céu: polo ao norte, a 38 graus de altura */
   const INC=new T3.Quaternion().setFromAxisAngle(V(1,0,0),LAT-Math.PI/2),Y=V(0,1,0),qa=new T3.Quaternion();
@@ -97276,10 +97553,10 @@ territorio:{
   const escondido=T.escondido=(x,z,d)=>d>(escuro()?130:205)||d>72&&(Math.abs(V8.angTela(x,z))>1.05||tapado(x,z));
 
   /* ================= FIM DE UM DONO ================= */
-  const limpa=(b,como)=>{const c=cel(b.i,b.j),S_=ESP[b.e],r=dado(b.i,b.j,c.ep,9);c.vz=gameDay+Math.round(S_.dias[0]+(S_.dias[1]-S_.dias[0])*r);c.antes=b.e;c.ep++;c.m=0;/* quem vem depois sabe o que houve ali: ou tem medo, ou tem fome */c.modo=r<.5?-1:1;T.limpos++;
+  const limpa=(b,como)=>{const c=cel(b.i,b.j),S_=ESP[b.e],r=dado(b.i,b.j,c.ep,9);c.vz=V8.diaR()+Math.round(S_.dias[0]+(S_.dias[1]-S_.dias[0])*r);c.antes=b.e;c.ep++;c.m=0;/* quem vem depois sabe o que houve ali: ou tem medo, ou tem fome */c.modo=r<.5?-1:1;T.limpos++;
     anota(como,b.e,b.i,b.j,'vazio até',c.vz);};
   const recolhe=b=>{const m=b.mortos(),c=cel(b.i,b.j);T.bandos.splice(T.bandos.indexOf(b),1);tiraCorpo(b);
-    if((m&b.cheio)===b.cheio||b.e==='matilha'&&m&1)limpa(b,'limpo');else{if(m!==c.m){c.m=m;c.md=gameDay;}anota('recolhe',b.e,b.i,b.j,m);}};
+    if((m&b.cheio)===b.cheio||b.e==='matilha'&&m&1)limpa(b,'limpo');else{if(m!==c.m){c.m=m;c.md=V8.diaR();}anota('recolhe',b.e,b.i,b.j,m);}};
   T.recolheTudo=()=>{for(const b of[...T.bandos])recolhe(b);};
 
   /* ================= TEMPO ================= */
@@ -97292,11 +97569,11 @@ territorio:{
   const perto=()=>{const px=player.pos.x,pz=player.pos.z,i0=Math.floor(px/Q),j0=Math.floor(pz/Q);
     if(T.bandos.length>=MAXB){let p=null,m=-.15;for(const b of T.bandos){const D=H(b.F.X-px,b.F.Z-pz),a=adiante(b.F.X,b.F.Z);if(b.luta||D<85||a>m||b.corpos().some(q=>q.e&&!escondido(q.e.pos.x,q.e.pos.z,H(q.e.pos.x-px,q.e.pos.z-pz))))continue;m=a;p=b;}if(!p)return;recolhe(p);}
     const L=[];
-    for(let i=i0-2;i<=i0+2;i++)for(let j=j0-2;j<=j0+2;j++){/* a ilha é grande: um território vizinho que já foi visto custa nada, e um novo custa pouco */const c=T.c[i+'_'+j];if(c&&c.vz>gameDay)continue;const d=dono(i,j);if(!d||!naHora(d))continue;if(T.bandos.some(b=>b.i===i&&b.j===j))continue;
+    for(let i=i0-2;i<=i0+2;i++)for(let j=j0-2;j<=j0+2;j++){/* a ilha é grande: um território vizinho que já foi visto custa nada, e um novo custa pouco */const c=T.c[i+'_'+j];if(c&&c.vz>V8.diaR())continue;const d=dono(i,j);if(!d||!naHora(d))continue;if(T.bandos.some(b=>b.i===i&&b.j===j))continue;
       const D=H(d.x-px,d.z-pz);if(D>262||D<72)continue;if(!escondido(d.x,d.z,D))continue;const q=e_lugar(d,px,pz);if(q)L.push({i,j,d:q,D:D-130*adiante(q.x,q.z)});}
-    for(let k=0;k<MARCA.length;k++){const m=MARCA[k],D=H(m.x-px,m.z-pz);if(D>250||D<95)continue;const i=5000+k,c=T.c[i+'_0'];if(c&&c.vz>gameDay||T.bandos.some(b=>b.i===i)||!escondido(m.x,m.z,D))continue;L.push({i,j:0,d:marcado(i,0),D:D-60-130*adiante(m.x,m.z)/* o lugar é deles: passam na frente */});}
+    for(let k=0;k<MARCA.length;k++){const m=MARCA[k],D=H(m.x-px,m.z-pz);if(D>250||D<95)continue;const i=5000+k,c=T.c[i+'_0'];if(c&&c.vz>V8.diaR()||T.bandos.some(b=>b.i===i)||!escondido(m.x,m.z,D))continue;L.push({i,j:0,d:marcado(i,0),D:D-60-130*adiante(m.x,m.z)/* o lugar é deles: passam na frente */});}
     /* o mais perto primeiro; se o corpo dele está ocupado, o seguinte tem a vez */L.sort((a,b)=>a.D-b.D);for(const m of L)if(nasce(m))return;};
-  const nasce=m=>{const w=m.D,c=T.c[m.i+'_'+m.j],b={...m.d,i:m.i,j:m.j,m:c&&gameDay-c.md<4?c.m:0,modo:c?c.modo:0,F:moldura(m.d.x,m.d.z,m.d.yaw),t:0,nasceu:H(m.d.x-player.pos.x,m.d.z-player.pos.z)};if(!poeCorpo(b))return false;T.bandos.push(b);T.soltos++;anota('chega',b.e,b.i,b.j,w|0);
+  const nasce=m=>{const w=m.D,c=T.c[m.i+'_'+m.j],b={...m.d,i:m.i,j:m.j,m:c&&V8.diaR()-c.md<4?c.m:0,modo:c?c.modo:0,F:moldura(m.d.x,m.d.z,m.d.yaw),t:0,nasceu:H(m.d.x-player.pos.x,m.d.z-player.pos.z)};if(!poeCorpo(b))return false;T.bandos.push(b);T.soltos++;anota('chega',b.e,b.i,b.j,w|0);
     /* ouve-se antes de ver */const s=ESP[b.e].som;if(s)V8.som(s[0],b.F.X,b.F.Z,{v:s[1],rate:s[2],ref:20,max:260});return true;};
   const PARADO=/^(mae|guarda|fantasma|mercenario|assassino|cacador|afogado|enforcado|condenado|contaolhos|puxa|enterrado|cao)$/;
   /* o bando anda pelo território: o posto dele se move devagar e os corpos vão atrás, a pé */
@@ -97324,19 +97601,19 @@ territorio:{
      Ferido, continua ferido e só sara com os dias; perto dele, e perto do que é raro, as aves calam */
   const M=T.memoria={cav:{f:1,d:0,n:0}};let vk=null,fk=1,lk=0;
   const lembra=()=>{const K=V8.cavaleiroErrante;if(!K)return;const m=M.cav;
-    if(K.e!==vk){if(vk&&!K.morto&&fk<1){m.f=fk;m.d=gameDay;if(lk)m.n++;}vk=K.e;if(vk&&!vk.dead&&!K.morto&&m.f<1){m.f=Math.min(1,m.f+.10*(gameDay-m.d));m.d=gameDay;vk.hp=Math.max(1,Math.round(vk.maxHp*m.f));}}
+    if(K.e!==vk){if(vk&&!K.morto&&fk<1){m.f=fk;m.d=V8.diaR();if(lk)m.n++;}vk=K.e;if(vk&&!vk.dead&&!K.morto&&m.f<1){m.f=Math.min(1,m.f+.10*(V8.diaR()-m.d));m.d=V8.diaR();vk.hp=Math.max(1,Math.round(vk.maxHp*m.f));}}
     if(vk&&!vk.dead){fk=vk.hp/vk.maxHp;lk=player.zone===Zn&&H(vk.pos.x-player.pos.x,vk.pos.z-player.pos.z)<40?1:0;}
     V8.quietoA=0;if(player.zone!==Zn)return;const px=player.pos.x,pz=player.pos.z;let q=T.bandos.some(b=>ESP[b.e].classe==='raro'&&!b.luta&&H(b.F.X-px,b.F.Z-pz)<115);
     if(!K.morto&&H(K.posto.x-px,K.posto.z-pz)<95||V8.charcoMae&&!(V8.maeLuta&&V8.maeLuta.fim)&&H(V8.charcoMae.X-px,V8.charcoMae.Z-pz)<120)q=true;V8.quietoA=q?1:0;};
 
   /* ================= OS BICHOS DO VALE TAMBÉM ANDAM ================= o grupo (62) muda de pasto a cada poucos dias, sempre fora da vista */
   if(V8.gruposBicho){const base=new Map();for(const g of V8.gruposBicho)base.set(g,[g[2],g[3]]);
-    const muda=()=>{V8.gruposBicho.forEach((g,n)=>{const G=V8.eco.g[g[0]];if(!G||G.on||H(g[2]-player.pos.x,g[3]-player.pos.z)<220)return;if(!base.has(g))base.set(g,[g[2],g[3]]);const[x,z]=base.get(g),ep=Math.floor((gameDay+n%4)/4);
+    const muda=()=>{V8.gruposBicho.forEach((g,n)=>{const G=V8.eco.g[g[0]];if(!G||G.on||H(g[2]-player.pos.x,g[3]-player.pos.z)<220)return;if(!base.has(g))base.set(g,[g[2],g[3]]);const[x,z]=base.get(g),ep=Math.floor((V8.diaR()+n%4)/4);
       if(H(x,z)<520)return;/* o vale antigo é apertado: lá ficam onde estão */for(let k=0;k<5;k++){const a=dado(n,77,ep,k)*6.283,r=30+dado(n,78,ep,k)*130,u=x+Math.sin(a)*r,v=z+Math.cos(a)*r;if(firme(u,v,8,4)&&livre(u,v,12)&&H(u-player.pos.x,v-player.pos.z)>200){g[2]=Math.round(u);g[3]=Math.round(v);return;}}});};
     const _vd=V8.viraDia;V8.viraDia=function(){_vd();muda();};T.mudaPasto=muda;}
 
   /* ================= GUARDAR ================= */
-  const _se=V8.saveExtra;V8.saveExtra=()=>{const c={};for(const b of T.bandos){const q=cel(b.i,b.j),m=b.mortos();if(m!==q.m){q.m=m;q.md=gameDay;}}for(const k in T.c){const q=T.c[k];if(q.ep||q.m||q.vz>gameDay)c[k]=[q.ep,q.vz,q.m,q.md,q.antes,q.modo];}const k=M.cav;return{..._se(),territorio:{s:T.semente,q:Q,c,cav:vk&&!vk.dead?[+fk.toFixed(3),gameDay,k.n]:[k.f,k.d,k.n]}};};
+  const _se=V8.saveExtra;V8.saveExtra=()=>{const c={};for(const b of T.bandos){const q=cel(b.i,b.j),m=b.mortos();if(m!==q.m){q.m=m;q.md=V8.diaR();}}for(const k in T.c){const q=T.c[k];if(q.ep||q.m||q.vz>V8.diaR())c[k]=[q.ep,q.vz,q.m,q.md,q.antes,q.modo];}const k=M.cav;return{..._se(),territorio:{s:T.semente,q:Q,c,cav:vk&&!vk.dead?[+fk.toFixed(3),V8.diaR(),k.n]:[k.f,k.d,k.n]}};};
   const _ax=V8.applyExtra;V8.applyExtra=d=>{/* devolve os corpos antes de cada espécie ler o que é dela */for(const b of T.bandos.splice(0))tiraCorpo(b);_ax(d);const q=d&&d.territorio||{};for(const k in memo)delete memo[k];T.c={};T.semente=(+q.s||(Math.random()*2147483647|0)+1)|0;T.andou=1e4;ax=null;{const v=Array.isArray(q.cav)?q.cav:[1,0,0];M.cav={f:clamp(+v[0]||1,.02,1),d:+v[1]||0,n:v[2]|0};vk=null;fk=1;}
     /* save de antes, com territórios de 480 m: a conta das células não serve mais */if(q.q===Q)for(const k in q.c||{}){const v=q.c[k],[i,j]=k.split('_').map(Number);if(!isFinite(i)||!isFinite(j)||!Array.isArray(v))continue;T.c[k]={i,j,ep:Math.max(0,v[0]|0),vz:+v[1]||0,m:v[2]|0,md:+v[3]||0,antes:ESP[v[4]]?v[4]:'',modo:clamp(v[5]|0,-1,1)};}};
   T.semente=(Math.random()*2147483647|0)+1;T.ESP=ESP;T.TERRA=TERRA;T.cel=cel;T.limpa=limpa;T.naHora=naHora;T.FIXOS=FIXOS;
@@ -98360,7 +98637,7 @@ catalogo:{
   if(V8.faro){const o=V8.faro;V8.faro=(b,e)=>o(b,e)*(player.armor==='cacador'||player.armor==='vigilia'?.85:1);}
   {const o=contractDisease;contractDisease=function(...a){if(V8.eq.cabeca==='mascara'&&R()<.5)return;return o.apply(this,a);};}
   /* a aguardente também lava ferida: evita a infecção por um dia. Curar a que já pegou é do pano-verde */
-  if(V8.usoExtra){const o=V8.usoExtra,fere=()=>player.bleed>0||player.hp<player.maxHp*.7;V8.usoExtra=k=>{const u=o(k);if(!u||k!=='k:con_aguard'||!V8.consumo)return u;return[fere()?'Lavar a ferida':u[0],it=>{if(fere())V8.faz('lavando a ferida',2,()=>{V8.tiraItem({k,est:''},1);player.bleed=0;V8.consumo.limpo=gameDay+dayCycle.hour/24+1;player.pain=Math.min(100,player.pain+18);flashPrompt('Arde até o osso. Hoje isso não apodrece.');});else u[1](it);}];};}
+  if(V8.usoExtra){const o=V8.usoExtra,fere=()=>player.bleed>0||player.hp<player.maxHp*.7;V8.usoExtra=k=>{const u=o(k);if(!u||k!=='k:con_aguard'||!V8.consumo)return u;return[fere()?'Lavar a ferida':u[0],it=>{if(fere())V8.faz('lavando a ferida',2,()=>{V8.tiraItem({k,est:''},1);player.bleed=0;V8.consumo.limpo=V8.agoraR()+1;player.pain=Math.min(100,player.pain+18);flashPrompt('Arde até o osso. Hoje isso não apodrece.');});else u[1](it);}];};}
   const ficha=V8.ficha;V8.ficha=it=>{let h=ficha(it);const k=it.k,N=NOME[k];if(N&&!/<dt>Faz<\/dt>/.test(h))h=h.replace('</dl>','<dt>Faz</dt><dd>'+N[2]+'</dd></dl>');const v=V8.valor(k);if(v>0&&it.cat!=='missão')h=h.replace('</dl>','<dt>Preço</dt><dd>'+Math.round(v)+' Lume</dd></dl>');return h;};
   /* ---- ícone pintado: o mesmo na mochila, na loja, no cinto, na carga e no aviso ---- */
   const url=V8.iconeDe=k=>{const f=k.replace(':','_');return PNG.has(f)?BASE+f+'.png':PNG.has('k_'+f.slice(2))&&k.startsWith('k:sec_')?BASE+'k_'+f.slice(2)+'.png':k.startsWith('k:sec_')&&PNG.has('g_'+k.slice(6))?BASE+'g_'+k.slice(6)+'.png':'';};
@@ -99843,7 +100120,7 @@ if(V8.elysum&&V8.elysum.P){
    Amarga: veneno. Mel-de-sino: frio. Raiz-de-ferro: fôlego. Nada aqui é mágico, e nada serve para tudo. */
 oficio:{
   const IT=V8.ITENS,LO=V8.LOJAS,A=V8.apuro,EFE=V8.efeitos,PP=V8.preparos;if(!IT||!LO||!A||!EFE||!PP||!V8.catalogo||!V8.con){console.warn('ofício sem base');break oficio;}
-  const R=Math.random,hyp=Math.hypot,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>gameDay+dayCycle.hour/24,fe=t=>flashPrompt(t),C=()=>V8.consumo,ef=k=>V8.prog.ef(player.at[k]),conta=V8.conta,gasta=(k,n=1)=>V8.tiraItem({k,est:['fresco','passado','podre'].find(q=>IT[k][5]&&V8.soma&&V8.soma(k,q)>0)||''},n);
+  const R=Math.random,hyp=Math.hypot,cl=(v,a,b)=>Math.min(b,Math.max(a,v)),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,fe=t=>flashPrompt(t),C=()=>V8.consumo,ef=k=>V8.prog.ef(player.at[k]),conta=V8.conta,gasta=(k,n=1)=>V8.tiraItem({k,est:['fresco','passado','podre'].find(q=>IT[k][5]&&V8.soma&&V8.soma(k,q)>0)||''},n);
   const sara=id=>{const t=player.diseases.some(d=>d.id===id);player.diseases=player.diseases.filter(d=>d.id!==id);return t;},fogo=()=>player.zone==='vila'&&!!V8.pertoFogo();
   /* Vigor: o corpo forte segura mais o que bebe */
   const T=V8.tonico={dura:a=>1+Math.min(.60,.012*V8.prog.ef((a||player.at).vig)),forca:a=>1+Math.min(.30,.006*V8.prog.ef((a||player.at).vig)),fol:0};
@@ -101250,7 +101527,7 @@ semGente:{
    Quem mudar um número aqui muda o texto junto. */
 estados:{
   const O=V8.oficio,A=V8.apuro;if(!V8.hud||!O||!A){console.warn('estados sem base');break estados;}
-  const {clamp,ss}=V8,H=Math.hypot,hoje=()=>gameDay+dayCycle.hour/24,falta=d=>{const h=Math.max(1,Math.round((d-hoje())*24));return h>=24?Math.round(h/24)+(Math.round(h/24)===1?' dia':' dias'):h+(h===1?' hora':' horas');};
+  const {clamp,ss}=V8,H=Math.hypot,hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,falta=d=>{const h=Math.max(1,Math.round((d-hoje())*24));return h>=24?Math.round(h/24)+(Math.round(h/24)===1?' dia':' dias'):h+(h===1?' hora':' horas');};
   if(!Number.isFinite(player.calor))player.calor=0;
 
   /* ================= CALOR ================= dunas, deserto rochoso e planície da cinza. Sobe com sol, corrida e roupa quente; sombra, água e noite tiram */
