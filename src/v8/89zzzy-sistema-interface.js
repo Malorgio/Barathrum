@@ -88,24 +88,43 @@ html body #v8pausa[data-sub] .cx.l{width:min(1178px,92vw)!important;height:94vh!
 html body #v8pausa[data-sub] .cx.l h2{font:400 38px/44px var(--b-f-titulo)!important;padding-bottom:12px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--b-fio),transparent 80%) 1}
 html body #v8pausa[data-sub] #v8bc{display:none!important}
 html body #v8pausa[data-sub] #v8av{min-height:20px;font:italic 400 15px var(--b-f-serif);color:var(--b-ouro)}
-html body #v8pausa[data-sub] #v8cl{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;columns:3 330px;column-gap:56px;column-fill:balance;padding:0!important;border:0!important;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
+html body #v8pausa[data-sub] #v8cl{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;display:flex!important;gap:22px;align-items:flex-start;padding:0!important;border:0!important;-webkit-mask:linear-gradient(#000 calc(100% - 22px),transparent);mask:linear-gradient(#000 calc(100% - 22px),transparent)}
 html body #v8pausa[data-sub] #v8cl::-webkit-scrollbar{display:none}
 html body #v8pausa[data-sub] #v8cl h3{position:static!important;background:none!important;break-after:avoid;break-inside:avoid;margin:0!important;padding:15px 0 6px!important;font:400 13px/1 Cinzel,serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--b-ouro)!important;border-bottom:1px solid rgba(205,191,159,.14)!important}
 html body #v8pausa[data-sub] #v8cl h3:first-child{padding-top:2px!important}
-html body #v8pausa[data-sub] #v8cl .v8r{display:grid!important;grid-template-columns:minmax(0,1fr) 58px 84px!important;align-items:center;column-gap:8px!important;padding:3px 0!important;min-height:31px!important;break-inside:avoid;border:0!important;border-bottom:1px solid rgba(205,191,159,.05)!important;font:400 16px/1.25 var(--b-f-serif)!important;color:var(--b-texto)}
+html body #v8pausa[data-sub] #v8cl .v8r{display:grid!important;grid-template-columns:minmax(0,1fr) 96px 84px!important;align-items:center;column-gap:8px!important;padding:2px 0!important;min-height:29px!important;break-inside:avoid;border:0!important;border-bottom:1px solid rgba(205,191,159,.05)!important;font:400 16px/1.2 var(--b-f-serif)!important;color:var(--b-texto)}
 html body #v8pausa[data-sub] #v8cl .v8r::before,html body #v8pausa[data-sub] #v8cl .v8r::after{display:none!important}
 html body #v8pausa[data-sub] #v8cl .v8r>span:first-child small{display:none!important}
-html body #v8pausa[data-sub] #v8cl .v8k{box-sizing:border-box;width:100%!important;min-width:0!important;height:24px;padding:0 4px!important;justify-self:stretch;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/22px var(--b-f-num)!important;color:#e6ddcb!important;background:rgba(7,7,6,.45)!important;border:1px solid rgba(205,191,159,.24)!important;border-radius:0!important}
+html body #v8pausa[data-sub] #v8cl .v8k{box-sizing:border-box;width:100%!important;min-width:0!important;height:24px!important;min-height:0!important;display:inline-flex!important;align-items:center;justify-content:center;padding:0 4px!important;justify-self:stretch;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 13px/1 var(--b-f-num)!important;color:#e6ddcb!important;background:rgba(7,7,6,.45)!important;border:1px solid rgba(205,191,159,.24)!important;border-radius:0!important}
 html body #v8pausa[data-sub] #v8cl .v8k.v{color:var(--b-texto-off)!important;border-color:rgba(205,191,159,.08)!important;background:none!important}
 html body #v8pausa[data-sub] #v8cl .v8k.c{color:#f4ecd9!important;border-color:var(--b-ouro)!important}
 html body #v8pausa[data-sub] #v8cl .v8k:hover,html body #v8pausa[data-sub] #v8cl .v8k:focus-visible{border-color:rgba(201,163,106,.85)!important;outline:none}
-html body #v8pausa[data-sub] #v8cl .v8r.s{grid-template-columns:minmax(0,1fr) 150px!important;padding-left:0!important}
+html body #v8pausa[data-sub] #v8cl .v8r.s{grid-template-columns:minmax(0,1fr) 176px!important;padding-left:0!important}
 html body #v8pausa[data-sub] #v8cl .v8r.s>span:last-child>.v8k{width:84px!important}
 html body #v8pausa[data-sub] #v8cl .v8r.s>span:last-child{display:flex;align-items:center;justify-content:flex-end;gap:8px}
-html body #v8pausa[data-sub] #v8cl .v8r.s input[type=range]{width:78px!important;margin:0}
-html body #v8pausa[data-sub] #v8cl .v8r.s output{min-width:62px;white-space:nowrap;text-align:right;font:500 13px var(--b-f-num);font-variant-numeric:tabular-nums;color:var(--b-texto-2)}
-html body #v8pausa[data-sub] #v8cl .v8r.s .v8aj{width:150px!important}
+html body #v8pausa[data-sub] #v8cl .v8r.s input[type=range]:not(.sn){width:72px!important;flex:0 0 72px;margin:0}
+html body #v8pausa[data-sub] #v8cl .v8r.s output{width:96px;flex:0 0 96px;min-width:0;white-space:nowrap;text-align:right;font:500 13px var(--b-f-num);font-variant-numeric:tabular-nums;color:var(--b-texto-2)}
+html body #v8pausa[data-sub] #v8cl .v8r.s .v8aj{width:176px!important}
 html body #v8pausa[data-sub] #v8cl [data-ajustes-juntos]{display:none!important}
+html body #v8pausa[data-sub] #v8av:empty{display:none!important}
+html body #v8pausa[data-sub] #v8cl .v8r.s.um>span:last-child>.v8k{display:flex!important}
+/* três colunas de verdade: cada bloco (título e linhas) fica inteiro numa coluna */
+html body #v8pausa[data-sub] #v8cl>.col{flex:1 1 0;min-width:0;display:flex;flex-direction:column}
+html body #v8pausa[data-sub] #v8cl .grp>h3:first-child{padding-top:5px!important}
+html body #v8pausa[data-sub] #v8cl .grp+.grp>h3{padding-top:12px!important}
+/* uma linha só de tecla (Olhar em volta: Mouse) ocupa as duas casas, com o texto no meio */
+html body #v8pausa[data-sub] #v8cl .v8r.s.um{grid-template-columns:minmax(0,1fr) 188px!important}
+html body #v8pausa[data-sub] #v8cl .v8r.s.um>span:last-child>.v8k{width:100%!important}
+/* um só desenho de deslizante: o da ponta de lança, em todas as linhas */
+html body #v8pausa[data-sub] #v8cl input[type=range]{-webkit-appearance:none;appearance:none;height:22px;background:linear-gradient(90deg,#b49a6a var(--p,50%),rgba(205,191,159,.22) var(--p,50%)) left center/100% 2px no-repeat!important;outline:none;cursor:pointer;accent-color:auto}
+html body #v8pausa[data-sub] #v8cl input[type=range]::-webkit-slider-runnable-track{background:none;height:22px}
+html body #v8pausa[data-sub] #v8cl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:22px;background:linear-gradient(#e6d9b8,#8f7a55);clip-path:polygon(0 0,100% 0,100% 66%,50% 100%,0 66%);border:0;box-shadow:none}
+html body #v8pausa[data-sub] #v8cl input[type=range]:focus::-webkit-slider-thumb{background:linear-gradient(#f7c78b,#c4512f)}
+/* sim e não: sempre na ponta direita, com maiúscula, na mesma letra dos números */
+html body #v8pausa[data-sub] #v8cl input[type=checkbox]{-webkit-appearance:none;appearance:none;display:block!important;vertical-align:top;width:96px!important;height:22px!important;margin:0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;text-align:right;cursor:pointer;outline:none}
+html body #v8pausa[data-sub] #v8cl input[type=checkbox]::before{display:block!important;font:500 13px/22px var(--b-f-num)!important;color:var(--b-texto-2)!important}
+html body #v8pausa[data-sub] #v8cl input[type=checkbox]:focus-visible::before{color:#f4ecd9!important}
+html body #v8pausa[data-sub] #v8cl input.sn+output{text-transform:capitalize}
 /* duas abas: comandos e ajustes, cada uma numa página só */
 html body #v8pausa[data-sub] .abas{display:flex;gap:26px;margin:2px 0 0}
 html body #v8pausa[data-sub] .abas button{all:unset;cursor:pointer;font:400 19px var(--b-f-serif);color:var(--b-texto-3);padding:4px 0 6px;border-bottom:2px solid transparent}
@@ -200,10 +219,51 @@ html body #marketBox .v8m .v8ac{margin:0 -33px;padding:14px 33px 18px}
     const pa = document.getElementById('v8pausa'), L = pa && pa.dataset.sub && pa.querySelector('#v8cl');
     if (!L) return;
     let g = 'cm', viuAj = false;
-    for (const e of L.children) {
+    if (!L.querySelector(':scope>.col')) for (const e of L.children) {
       if (e.tagName === 'H3') { if (AJUSTES.test(e.textContent.trim()) || e.hasAttribute('data-ajustes-juntos')) viuAj = true; g = viuAj ? 'aj' : 'cm'; }
       e.classList.toggle('aj', g === 'aj'); e.classList.toggle('cm', g === 'cm');
     }
+    /* blocos inteiros em três colunas, repartidos para a coluna mais alta ser a menor possível; cada aba se reparte
+       sozinha, então a coluna i guarda a parte i dos comandos e a parte i dos ajustes */
+    if (!L.querySelector(':scope>.col')) {
+      const grupos = []; let cur = null;
+      for (const e of [...L.children]) {
+        if (e.tagName === 'H3' && !e.hasAttribute('data-ajustes-juntos') || !cur) {
+          cur = document.createElement('div'); cur.className = 'grp ' + (e.classList.contains('aj') ? 'aj' : 'cm'); grupos.push(cur);
+        }
+        cur.appendChild(e);
+      }
+      const cols = [0, 1, 2].map(() => { const c = document.createElement('div'); c.className = 'col'; return c; });
+      /* mede a altura real de cada bloco na largura da coluna, com as duas abas à mostra */
+      L.dataset.aba = ''; L.replaceChildren(...cols); grupos.forEach(g => cols[0].appendChild(g));
+      const alt = new Map(grupos.map(g => [g, g.getBoundingClientRect().height]));
+      const peso = g => alt.get(g);
+      for (const k of ['cm', 'aj']) {
+        const gs = grupos.filter(g => g.classList.contains(k)), w = gs.map(peso), n = gs.length;
+        let best = null;
+        for (let a = 0; a <= n; a++) for (let b = a; b <= n; b++) {
+          const sum = (i, j) => w.slice(i, j).reduce((t, x) => t + x, 0), m = Math.max(sum(0, a), sum(a, b), sum(b, n));
+          if (!best || m < best[0]) best = [m, a, b];
+        }
+        gs.forEach((g, i) => cols[i < best[1] ? 0 : i < best[2] ? 1 : 2].appendChild(g));
+      }
+      L.replaceChildren(...cols);
+      /* linha com uma tecla só (Mouse) e deslizantes no desenho único */
+      L.querySelectorAll('.v8r.s').forEach(r => { const u = r.lastElementChild; if (u && u.children.length === 1 && u.firstElementChild.matches('span.v8k')) r.classList.add('um'); });
+      L.querySelectorAll('input[type=range]:not(.v8g)').forEach(i => {
+        const pin = () => i.style.setProperty('--p', (i.value - i.min) / (i.max - i.min) * 100 + '%');
+        pin(); i.addEventListener('input', pin);
+        const o = i.nextElementSibling; if (o && o.tagName === 'OUTPUT') o.dataset.u = (o.textContent.match(/[\d.,]+\s*(.*)$/) || [, ''])[1];
+      });
+    }
+    /* números com vírgula, sem zeros sobrando, e a unidade de volta quando o próprio painel a apaga ao mexer */
+    L.querySelectorAll('output').forEach(o => {
+      const t = o.textContent, m = t.match(/^(-?\d+)\.(\d+)(.*)$/);
+      if (!m) { if (o.dataset.u && /^-?\d+$/.test(t)) o.textContent = t + ' ' + o.dataset.u.trim(); return; }
+      let n = (+(m[1] + '.' + m[2])).toFixed(2).replace(/0+$/, '').replace(/\.$/, '').replace('.', ',');
+      const u = (m[3] || '').trim() || (o.dataset.u || '').trim();
+      o.textContent = n + (u ? ' ' + u : '');
+    });
     L.dataset.aba = aba;
     let ab = pa.querySelector('.abas');
     if (!ab) {
