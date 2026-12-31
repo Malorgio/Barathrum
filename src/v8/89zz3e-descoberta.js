@@ -63,16 +63,18 @@ descoberta:{
   const tipo=D.tipo=n=>{/* o nome da cidade manda; os Altos de Hrafnvik são serra */if(QUAL[8][1].test(n)&&!/^altos/i.test(n))return'cidade';const q=QUAL.find(q=>q[1].test(n));if(q)return q[0];const T=V8.terras&&player.zone==='vila'?V8.terras(player.pos.x,player.pos.z):{};return T.gelo>.5?'serra':T.areia>.5||T.cinza>.5||T.seco>.5?'seco':T.brejo>.5?'agua':T.mata>.5||T.pinho>.5?'mata':'campo';};
 
   /* ================= TOCAR ================= */
-  let bus=null,sala=null,vivos=[];const vez={},vol=()=>D.nivel*(settings.musica??.8)/.8*settings.volume;
+  let bus=null,vivos=[];const vez={},vol=()=>D.nivel*(settings.musica??.8)/.8*settings.volume;
   /* sala funda, de quatro segundos: escurece enquanto morre. É só o eco; som próprio não tem */
   const fazSala=ac=>{const N=ac.sampleRate*4|0,b=ac.createBuffer(2,N,ac.sampleRate),pre=ac.sampleRate*.03|0;for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=pre;i<N;i++){const u=(i-pre)/N,a=.42-.36*Math.sqrt(u);y+=((R()*2-1)-y)*a;d[i]=y*Math.exp(-5.2*u)*Math.min(1,(i-pre)/400);}}const v=ac.createConvolver();v.buffer=b;return v;};
+  /* a sala custa uns 20 ms para nascer: nasce uma vez só, no carregamento, e fica */
+  const salas=new WeakMap(),salaDe=(ac,dest)=>{let v=salas.get(ac);if(!v){v=fazSala(ac);v.connect(dest);salas.set(ac,v);}return v;};
   /* monta tudo num contexto qualquer: o do jogo ou o de gravar a prévia (ferramentas/som/descoberta) */
-  const poe=D.poe=(ac,L,B,T,dest)=>{const seco=ac.createGain(),v=fazSala(ac),e=ac.createGain(),V=[];e.gain.value=.55;seco.connect(dest);e.connect(v);v.connect(dest);let fim=T;
+  const poe=D.poe=(ac,L,B,T,dest)=>{const seco=ac.createGain(),v=salaDe(ac,dest),e=ac.createGain(),V=[];e.gain.value=.55;seco.connect(dest);e.connect(v);let fim=T;
     for(const q of L){const b=B[q.k];if(!b)continue;const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner(),m=ac.createGain(),a=Math.max(T,T+q.t+(q.t>.05?(R()-.5)*.03:0)),de=Math.min(q.de||0,b.duration*.5),ha=(b.duration-de)/q.r,du=Math.min(ha,(q.du?q.du+(q.sai||0):ha)),sai=q.du?Math.min(q.sai||.5,du*.6):.05;
       s.buffer=b;s.playbackRate.value=q.r;f.type='lowpass';f.frequency.value=q.lp;f.Q.value=.35;p.pan.value=q.pan||0;m.gain.value=q.eco??.6;
       const en=Math.min(q.en||.002,du-sai-.02);g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(q.v,a+en);g.gain.setValueAtTime(q.v,a+du-sai);g.gain.linearRampToValueAtTime(0,a+du);
       s.connect(f);f.connect(g);g.connect(p);p.connect(seco);p.connect(m);m.connect(e);s.start(a,de);s.stop(a+du+.02);V.push({s,g});fim=Math.max(fim,a+du);}
-    return{V,fim,solta(){try{seco.disconnect();v.disconnect();e.disconnect();}catch(x){}}};};
+    return{V,fim,solta(){try{seco.disconnect();e.disconnect();}catch(x){}}};};
   const abreNotas=D.abreNotas=async(ac,L,P)=>{const B={};await Promise.all([...new Set(L.map(q=>q.k))].map(async k=>{try{
       if(k.startsWith('s:')){const b=realAudio.buffers[k.slice(2)];if(!b)return;let r=V8.abreSom(b);if(!r&&b.abre){await b.abre;r=b.buf;}if(r)B[k]=r;return;}
       const s=atob(P[k]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);B[k]=await ac.decodeAudioData(u.buffer);}catch(x){D.erro=k+': '+x.message;}}));return B;};
@@ -81,9 +83,9 @@ descoberta:{
   const canal={},abaixa=d=>{const b=V8.mesa&&V8.mesa.bus;if(!b)return;const t=audioCtx.currentTime;for(const[n,k]of[['musica',.22],['ambiente',.6]]){const g=b[n]&&b[n].gain;if(!g)continue;canal[n]=canal[n]||g.value;g.cancelScheduledValues(t);g.setTargetAtTime(canal[n]*k,t,.25);g.setTargetAtTime(canal[n],t+d,1.6);}
     if(V8.musicaRara&&!V8.musicaRara.toca)V8.musicaRara.falta=Math.max(V8.musicaRara.falta||0,60);if(V8.trilha&&!V8.trilha.toca)V8.trilha.falta=Math.max(V8.trilha.falta||0,35);};
   const cala=d=>{if(!audioCtx)return;const t=audioCtx.currentTime;for(const v of vivos){v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,d/3);try{v.s.stop(t+d*1.5);}catch(e){}}vivos=[];D.toca=null;};D.cala=cala;
-  let conta=0;
+  let conta=0;const abre=()=>{if(bus)return;bus=audioCtx.createGain();bus.bus='efeito';bus.connect(audioCtx.destination);salaDe(audioCtx,bus);};
   D.anuncia=async(q,volta)=>{const eu=++conta;if(vivos.length)cala(.8);D.toca=q;try{
-      if(!bus){bus=audioCtx.createGain();bus.bus='efeito';bus.connect(audioCtx.destination);}bus.gain.setTargetAtTime(vol(),audioCtx.currentTime,.02);
+      abre();bus.gain.setTargetAtTime(vol(),audioCtx.currentTime,.02);
       const L=faz(q,volta),B=await abreNotas(audioCtx,L,await __pacote('instrumentos'));if(eu!==conta)return false;
       const o=poe(audioCtx,L,B,audioCtx.currentTime+.04,bus);vivos=o.V;abaixa(o.fim-audioCtx.currentTime);
       setTimeout(()=>{o.solta();if(eu===conta){vivos=[];D.toca=null;}},(o.fim-audioCtx.currentTime+4.5)*1000);
@@ -97,7 +99,7 @@ descoberta:{
   /* o nome acabou de aparecer (89za-fila) ou a passagem abriu sobre um lugar */
   D.entra=n=>{if(!n||!pronto()||vol()<=.001)return false;const t=agora(),nova=!D.achadas.has(n),longe=t-(visto[n]??-1e9);aqui=n;visto[n]=t;if(luta())return false;/* em luta quem fala é o perigo; a terra fica por descobrir */
     if(nova){D.achadas.add(n);somou=t;D.anuncia(tipo(n),false);return true;}if(longe<FORA||t-somou<FOLGA)return false;somou=t;D.anuncia(tipo(n),true);return true;};
-  let tq=0,ia=false,guarda='',gt=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if((tq+=dt)<.5||!started)return;const q=tq;tq=0;
+  let tq=0,ia=false,guarda='',gt=0;const _ua=updateAmbient;updateAmbient=function(dt){_ua(dt);if((tq+=dt)<.5||!started)return;const q=tq;tq=0;if(!bus&&pronto())abre();
     if(bus&&vivos.length){if(luta()&&!player.dead?V8.duck>.5:player.dead)cala(1.2);}
     const vai=!!(V8.viajando&&V8.viajando());if(vai){ia=true;return;}const n=player.zone==='vila'?currentArea().name:player.zone==='lumia'?'Lumia':'';
     /* a passagem já disse o nome na tela dela e o jogo não o repete: a terra nova soa quando o mundo abre */

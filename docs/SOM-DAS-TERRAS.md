@@ -43,7 +43,7 @@ Nada foi baixado e nada é sintetizado. São as notas de `assets/instrumentos` (
 
 - **Afinação:** a altura de cada gravação foi medida; saltério e flauta soam uma oitava acima do nome do arquivo.
 - **Volume:** na saída do jogo, o fecho chega a 0,7 de pico (um golpe chega a 0,69). Da primeira versão para a de mais peso, as batidas subiram até 5 dB (na maioria, 2 a 4) na faixa de 120 a 500 Hz, a que caixa pequena mostra, e a faixa grave subiu de 2 a 4 dB na média; corda, flauta e didgeridoo não subiram. A volta não mudou.
-- **No jogo aberto na nuvem, sem desenhar o mundo:** andando da Planície da Cinza para a Ilha da Caldeira, daí para a Terra das Pedras em Pé e para os Dentes Brancos, cada som começou no mesmo instante do nome. Voltar logo depois ficou em silêncio, o save guardou as terras e não houve erro. Quadros por segundo e a escuta ficam para o Mac.
+- **No jogo aberto na nuvem, sem desenhar o mundo:** andando da Planície da Cinza para a Ilha da Caldeira, daí para a Terra das Pedras em Pé e para os Dentes Brancos, cada som começou no mesmo instante do nome. Voltar logo depois ficou em silêncio, o save guardou as terras e não houve erro. Montar um som custa perto de 5 ms, medido aqui; a sala do eco (uns 25 ms) nasce uma vez só, no carregamento. Quadros por segundo e a escuta ficam para o Mac.
 
 ## Onde está
 
