@@ -1,13 +1,14 @@
-"""Assa as três folhas dos efeitos do corpo na tela (src/v8/89zzzz-corpo-na-tela.js). Tudo desenhado aqui, sem foto de fora.
+"""Assa as quatro folhas dos efeitos do corpo na tela (src/v8/89zzzz-corpo-na-tela.js). Tudo desenhado aqui, sem foto de fora.
    python3 ferramentas/efeitos/assa.py      precisa de numpy, scipy e pillow
    gelo.jpg   R quando o ponto congela (0 na beira, 1 no meio)  G altura do cristal  B quando a película entre os cristais chega
    agua.png   R,G inclinação da gota  B em que grau a gota aparece (0 = sem gota)
-   corpo.jpg  R lama (quando suja)  G veia  B rachadura"""
+   corpo.jpg  R lama (quando suja)  G veia  B rachadura
+   dano.png   armadura danificada: R trinca da fase 2  G trinca da fase 3  B risco de lâmina"""
 import numpy as np, os
 from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 W, H = 1280, 720
-OUT = os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'corpo-tela')
+OUT = os.environ.get('SAIDA') or os.path.join(os.path.dirname(__file__), '..', '..', 'assets', 'corpo-tela')
 R = np.random.default_rng(3112)
 Y, X = np.mgrid[0:H, 0:W].astype(np.float32)
 norm = lambda a: (a - a.min()) / (a.max() - a.min() + 1e-9)
@@ -135,6 +136,30 @@ def placas(n, seed, l):
 RA = np.maximum(placas(190, 41, 4.2), .62 * placas(900, 51, 2.2)) * (.55 + .45 * ruido(120, 3, 61))
 corpo = np.stack([LM, VE, np.clip(RA, 0, 1)], -1)
 
+# ---------- dano: a armadura que cede. Trinca fina que nasce no ponto do golpe, só na beira, e risco de lâmina. Sem cor própria ----------
+def desenha(lista, larg):
+    im_ = Image.new('L', (W * S, H * S), 0); d_ = ImageDraw.Draw(im_)
+    for x0, y0, x1, y1, g, f in lista: d_.line((x0 * S, y0 * S, x1 * S, y1 * S), fill=int(255 * f), width=max(1, int(round(g * S * larg))))
+    return np.asarray(im_.resize((W, H), Image.LANCZOS)).astype(np.float32) / 255
+def trinca(L_, x, y, a, L, g):                              # anda em trechos retos, vira de repente, afina até sumir
+    p = 0
+    while p < L:
+        q = R.uniform(8, 30); a += R.normal(0, .36); k = 1 - p / L; x1, y1 = x + np.cos(a) * q, y + np.sin(a) * q
+        L_.append((x, y, x1, y1, g * (.35 + .65 * k), .30 + .70 * k)); x, y = x1, y1; p += q
+        if R.random() < .24: trinca(L_, x, y, a + R.choice([-1, 1]) * R.uniform(.5, 1.0), (L - p) * R.uniform(.25, .55), g * .6)
+f2, f3, rs_ = [], [], []
+def borda(L_, d, L, g):                                     # nasce fora da tela e entra torta
+    d = d % per; x, y, a = (d, -6, np.pi / 2) if d < W else (W + 6, d - W, np.pi) if d < W + H else (2 * W + H - d, H + 6, -np.pi / 2) if d < 2 * W + H else (-6, per - d, 0)
+    c = np.arctan2(H / 2 - y, W / 2 - x); trinca(L_, x, y, a + .45 * np.arctan2(np.sin(c - a), np.cos(c - a)) + R.normal(0, .30), L, g)
+for i in range(7): borda(f2, (i + R.uniform(-.3, .3)) / 7 * per + 130, R.uniform(150, 270), R.uniform(2.0, 2.9))
+for i in range(11): borda(f3, (i + R.uniform(-.35, .35)) / 11 * per + 60, R.uniform(170, 370), R.uniform(2.2, 3.4))
+for cx, cy in ((150, 120), (W - 190, 90), (170, H - 130), (W - 160, H - 150), (W - 70, H * .46), (60, H * .5)):          # três ou quatro riscos juntos, como lâmina deixa
+    a = R.uniform(.35, 1.0) * R.choice([-1, 1])
+    for i in range(R.integers(4, 7)):
+        x, y = cx + R.normal(0, 42), cy + R.normal(0, 34); L = R.uniform(50, 170); b = a + R.normal(0, .07); rs_.append((x, y, x + np.cos(b) * L, y + np.sin(b) * L, R.uniform(.7, 1.3), R.uniform(.45, 1)))
+fio_ = lambda l: (lambda n: np.clip(np.maximum(nd.gaussian_filter(n, .45) * 1.1, np.clip(nd.gaussian_filter(n, 13) * 3.4, 0, .30)), 0, 1))(desenha(l, 1))   # até .3 é a mancha em volta; acima, a trinca
+dano = np.stack([fio_(f2), fio_(f3), np.clip(nd.gaussian_filter(desenha(rs_, 1), .4), 0, 1)], -1)
+
 os.makedirs(OUT, exist_ok=True); im = lambda a: Image.fromarray((np.clip(a, 0, 1) * 255 + .5).astype(np.uint8))
-im(gelo).save(OUT + '/gelo.jpg', quality=88, subsampling=0, optimize=True); im(corpo).save(OUT + '/corpo.jpg', quality=86, subsampling=0, optimize=True); im(agua).save(OUT + '/agua.png', optimize=True)
-for f in ('gelo.jpg', 'corpo.jpg', 'agua.png'): print(f, os.path.getsize(OUT + '/' + f) // 1024, 'KB')
+im(gelo).save(OUT + '/gelo.jpg', quality=88, subsampling=0, optimize=True); im(corpo).save(OUT + '/corpo.jpg', quality=86, subsampling=0, optimize=True); im(dano).save(OUT + '/dano.png', optimize=True); im(agua).save(OUT + '/agua.png', optimize=True)
+for f in ('gelo.jpg', 'corpo.jpg', 'dano.png', 'agua.png'): print(f, os.path.getsize(OUT + '/' + f) // 1024, 'KB')
