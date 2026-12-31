@@ -3,7 +3,7 @@
    serra abre numa estrada de 2,4 km até o lago de Salmoura. Aqui moram só as
    contas: forma da terra, traçado, o que segura o passo. As malhas são em 84. */
 {
-  V8.ALDRIO=!/[?&]aldermere=(antiga|torres)/.test(location.search);/* a cidade do rio (16zf, 89zh3), no jogo desde 26/12; as estradas saem dos portões dela. A das torres, de antes, só abre com ?aldermere=torres e a vila velha com ?aldermere=antiga, para comparar */
+  V8.ALDRIO=true;/* 31/12: Aldermere do rio, a da ilha com St. Cuthbert, é a única. A chave ?aldermere=antiga|torres saiu *//* a cidade do rio (16zf, 89zh3), no jogo desde 26/12; as estradas saem dos portões dela. A das torres, de antes, só abre com ?aldermere=torres e a vila velha com ?aldermere=antiga, para comparar */
   const {mix,ss,clamp,fbm}=V8,hyp=Math.hypot;
   const _g0=groundH,LIM=WORLD/2;
   /* a serra: a mesma conta da malha de horizonte, agora também chão de verdade */
