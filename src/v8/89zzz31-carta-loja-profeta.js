@@ -11,7 +11,9 @@
    de distância a coordenada fixa: perto do ponto do Profeta em
    Lumia, E abre a banca direto, com log de zona/distância/estado. */
 cartaLojaProfeta:{
+  const instala=()=>{
   const PS=document.getElementById('pas');
+  if(!PS||!window.V8||!V8.lePassagem||!V8.lendo||!V8.abreLoja)return false;
   let dispensada=false,ultimoLog=0;
   const _le=V8.lePassagem;
   if(_le&&!_le.__carta31){
@@ -116,4 +118,7 @@ cartaLojaProfeta:{
     if(V8.segurando&&V8.segurando('interagir'))tentaAbrir('segurando');
   },120);
   console.log('carta31: dispensa imediata ativa; loja31: E perto do Profeta abre banca');
+  return true;
+  };
+  if(!instala()){const t=setInterval(()=>{if(instala())clearInterval(t);},250);setTimeout(()=>clearInterval(t),120000);}
 }
