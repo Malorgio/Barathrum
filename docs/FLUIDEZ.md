@@ -71,3 +71,7 @@ Exemplo:
 ```bash
 LIMITE=1500000 APP=/caminho/Teste.app/Contents/MacOS/Barathrum zsh ferramentas/foto/fila.sh sl mac/app/index.html ferramentas/foto/fps/sessao-longa.json /tmp/sl "cena=-1343,-1002&hora=11&teto=30&min=20"
 ```
+
+## Quadro demorado não vira câmera lenta (31/12)
+
+O laço do jogo prendia cada quadro em 0,05 s. Abaixo de 20 quadros o resto do tempo se perdia, e tudo andava devagar: a 15 quadros, 75% da velocidade; a 12, 60%. Agora `frame()` divide o quadro demorado em até três passos de 0,05 s (`passoDoJogo`) e desenha uma vez só. O tempo do jogo segue o real até perto de 7 quadros por segundo. Medido na nuvem, sem desenhar: o passo a mais custa cerca de 2 ms num quadro de 67. A conta de quadros atrasados do teto ignora os passos do meio (`V8.meioPasso`).

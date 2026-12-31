@@ -11,7 +11,7 @@ const V8dom=[];
   V8.cheiro=()=>(player.bleed>0?1:0)+(V8.carga?1:0);          // sangue e carcaça
   /* alcance em que o jogador é notado: luz, pressa, mato, névoa e sangue contam */
   V8.faro=(base,e)=>{const v=hyp(player.vel.x,player.vel.z),T=player.terrain;return base*(V8.tocha()?1.2:1)*(v>5?1.3:v<.4?.8:1)*(T&&T.hide?.5:1)*(1-.3*Math.min(1,(weather.cur.fog||0)*34))*(1+.55*V8.cheiro())*(V8.vento?V8.vento(e):1);};
-  const anda=(e,tx,tz,vel,giro,dt,o={})=>{const w=para(e,tx,tz),d=wrap(w-e.yaw);e.yaw+=clamp(d,-giro*dt,giro*dt);const al=Math.cos(d),q=vel*(al>.3?1:al>-.2?.55:.25)*(o.manca?.62:1);
+  const anda=(e,tx,tz,vel,giro,dt,o={})=>{if(vel>=5&&!e.prey)vel*=V8.PRESSA;/* quem caça corre na proporção do jogador (00b) */const w=para(e,tx,tz),d=wrap(w-e.yaw);e.yaw+=clamp(d,-giro*dt,giro*dt);const al=Math.cos(d),q=vel*(al>.3?1:al>-.2?.55:.25)*(o.manca?.62:1);
       e.sp=(e.sp||0)+(q-(e.sp||0))*(1-Math.exp(-dt*(o.ac||5)));passo(e,e.sp,dt,o);};
   const passo=(e,v,dt,o={})=>{if(Math.abs(v)<.01)return true;const tr=e.zone==='vila'?terrainAt('vila',e.pos.x,e.pos.z).speed:1,nx=e.pos.x+Math.sin(e.yaw)*v*tr*dt,nz=e.pos.z+Math.cos(e.yaw)*v*tr*dt;
       if(e.zone==='vila'){if(!e.domestic&&!e.ousa&&inSafe(nx,nz)&&!inSafe(e.pos.x,e.pos.z)){e.sp*=.3;return false;}if(hyp(nx-POND.x,nz-POND.z)<POND.r-.8)  {e.yaw+=dt*3;return false;}
@@ -107,7 +107,7 @@ const V8dom=[];
       case'aviso':vira(e,paraP(e),2.2,dt);q.rosna=1;q.agacha=.3;e.k.R.bn[3].rotation.x+=Math.sin(t*9)*.4;if((e.f2=(e.f2||0)-dt)<0){e.f2=.8;V8.som('porco',e.pos.x,e.pos.z,{v:.8,rate:.62,prio:2,ref:8});V8.poeira(e.pos.x,e.pos.z,5);}
         if(d>v*1.25||!perto)e.m='';else if(e.tm<0||d<4||furia&&e.tm<1.5){e.m='prep';e.tm=furia?.6:.85;avisa(e,'guincho',{rate:.6,legenda:'o javali abaixa a cabeça'});}break;
       case'prep':vira(e,paraP(e),3,dt);q.agacha=.7;q.rosna=1;if(e.tm<0){e.m='carga';e.tm=1.75;e.hitDone=false;e.yaw=paraP(e);e.sp=3;}break;
-      case'carga':{e.yaw+=clamp(wrap(paraP(e)-e.yaw),-.5*dt,.5*dt);e.sp+=(10.5-e.sp)*(1-Math.exp(-dt*3));q.rosna=.8;const ok=passo(e,e.sp,dt,{r:.6});if(R()<dt*14)V8.poeira(e.pos.x,e.pos.z,3);if((e.cs=(e.cs||0)-dt)<0){e.cs=.19;V8.som('casco',e.pos.x,e.pos.z,{v:.5,rate:1.15,prio:1});}
+      case'carga':{e.yaw+=clamp(wrap(paraP(e)-e.yaw),-.5*dt,.5*dt);e.sp+=(10.5*V8.PRESSA-e.sp)*(1-Math.exp(-dt*3));q.rosna=.8;const ok=passo(e,e.sp,dt,{r:.6});if(R()<dt*14)V8.poeira(e.pos.x,e.pos.z,3);if((e.cs=(e.cs||0)-dt)<0){e.cs=.19;V8.som('casco',e.pos.x,e.pos.z,{v:.5,rate:1.15,prio:1});}
         if(!e.hitDone&&d<1.5&&Math.abs(wrap(paraP(e)-e.yaw))<.9){e.hitDone=true;V8.fere(e,e.dmg*1.35,{empurra:2.1,derruba:.7,tremor:.4,som:'queda'});}
         if(!ok&&e.sp>5){e.m='tonto';e.tm=2.1;e.sp=0;V8.som('queda',e.pos.x,e.pos.z,{v:.9});camShake=Math.max(camShake,d<12?.15:0);V8.poeira(e.pos.x,e.pos.z,10);}else if(e.tm<0){e.m='freia';e.tm=.9;}}break;
       case'freia':passo(e,e.sp*=Math.exp(-dt*3),dt);if(e.tm<0){e.m=perto&&d<16&&!(e.hp<e.maxHp*.22)?'aviso':'';e.tm=furia?.5:1.8;if(e.hp<e.maxHp*.22){e.m='foge';e.tm=8;}}break;
