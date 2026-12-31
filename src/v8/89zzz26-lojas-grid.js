@@ -17,7 +17,7 @@
   css.textContent = [
     /* mesma largura/respiro da mochila aprovada, fonte do jogo */
     '#marketBox{width:min(1240px,97vw)!important;font-family:var(--cm-f-serif)!important}',
-    '.v8m{grid-template-columns:506px 444px!important;column-gap:42px!important;justify-content:center;',
+    '.v8m{grid-template-columns:506px 500px!important;column-gap:42px!important;justify-content:center;',
     'font-family:var(--cm-f-serif)!important}',
     '.v8m h2,.v8m .ca p,.v8m .ab,.v8m .co{font-family:var(--cm-f-serif)!important}',
     /* esquerda: grade de itens igual à mochila (5 colunas, slot quadrado) */
@@ -51,13 +51,13 @@
     '.v8m .v8l.no{opacity:.45}',
     /* direita: display do item — divisor e losango da mochila aprovada */
     '.v8m .v8fi{position:relative;border-left:0;padding-left:0;text-align:center;',
-    'font-family:var(--cm-f-serif)!important;width:444px;max-height:790px;overflow:auto;scrollbar-width:none}',
+    'font-family:var(--cm-f-serif)!important;width:500px;max-height:790px;overflow:auto;scrollbar-width:none}',
     /* preview grande, nome e raridade centrados (display), stats embaixo */
-    '#marketBox .v8pvbig{width:444px;height:330px;display:flex;align-items:center;justify-content:center;',
+    '#marketBox .v8pvbig{width:500px;height:250px;display:flex;align-items:center;justify-content:center;',
     'background:radial-gradient(closest-side,rgba(196,166,112,.17),transparent)}',
-    '#marketBox .v8pvbig img{width:330px;height:330px;object-fit:contain;',
+    '#marketBox .v8pvbig img{max-width:100%;max-height:250px;object-fit:contain;',
     'filter:brightness(1.3) contrast(1.04) drop-shadow(0 18px 20px rgba(0,0,0,.75))}',
-    '.v8m .v8fi h3{font-size:46px!important;line-height:50px;margin-top:12px;text-transform:none!important;',
+    '.v8m .v8fi h3{font-size:30px!important;margin-top:10px;text-transform:none!important;',
     'letter-spacing:0!important;font-family:var(--cm-f-serif)!important}',
     '.v8m .v8fi .rr{font-style:italic}',
     '.v8m .v8fi dl{text-align:left;margin-top:18px}',
@@ -270,7 +270,14 @@
       }
     };
     sincroniza();
-    [300, 900, 2000].forEach(function (t) { setTimeout(sincroniza, t); });
+    /* vigia continuo, como o inventario: troca de selecao e pintura
+       tardia do icone do slot refletem na direita sem esperar render */
+    if (!el.__pvVigia && window.MutationObserver) {
+      el.__pvVigia = true;
+      new MutationObserver(function () { sincroniza(); })
+        .observe(el, { subtree: true, childList: true, attributes: true,
+          attributeFilter: ['src', 'class', 'data-ic'] });
+    }
 
     /* setas andam na grade (5 colunas), Enter escolhe pelo botão mesmo */
     if (!el.__gridKeys) {
