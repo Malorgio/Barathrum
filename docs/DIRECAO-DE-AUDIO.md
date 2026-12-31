@@ -152,7 +152,7 @@ Felipe: "sumiu a música ambiente que iniciava calma e sumia sem ser notada? o s
 
 ## Música da luta (31/12)
 
-Pedido de Felipe: "Uma mais dramática para combate". Desde 28/12 a luta não tinha música: as camadas de orquestra saíram e nada entrou no lugar. **Proposta, falta Felipe ouvir.**
+Pedido de Felipe: "Uma mais dramática para combate". Desde 28/12 a luta não tinha música: as camadas de orquestra saíram e nada entrou no lugar. **Na `main` por ordem de Felipe em 31/12.**
 
 - **Material:** o tambor de pele, o didgeridoo, o saltério de arco e os chocalhos da VCSL (CC0) que já estão em `assets/instrumentos/`, e dois golpes de ferro que já estão em `assets/sons/` (`armaMetalGrave`). Nenhum arquivo novo, nada sintetizado, sem orquestra e sem coro. É montada nota por nota na hora, como a música rara: nunca toca duas vezes igual.
 - **Degraus:** todos no dó sustenido grave do didgeridoo, em pulso de três.
@@ -171,9 +171,10 @@ Pedido de Felipe: "Uma mais dramática para combate". Desde 28/12 a luta não ti
 - **Volume:** obedece à barra Música das configurações. Console: `combate 1`, `2`, `3`, `chefe`, `raiva`, `venceu`, `fugiu`; `combate nao` desliga e `combate sim` religa.
 - **Bancada:** `ferramentas/som/luta/toca.js` roda o módulo fora do jogo e anota cada toque; `mistura.py` transforma em som. Roteiro no jogo: `ferramentas/foto/nuvem/musica-luta.json`.
 - **Provado no jogo (nuvem, macOS, 4 a 20 quadros por segundo, campo aberto):** condenado visto de longe (degrau 1), golpes (2), mais três inimigos (3), todos mortos (vitória); chefe de prova até a raiva e a morte; fuga; morte do jogador. Nenhum erro. Com quadro travado por mais de 0,6 s a música pula para o tempo seguinte: aconteceu duas ou três vezes em cada passada, nesse computador lento.
-- **Medido no jogo, na saída, sem golpes, antes de baixar a música em 2,6 dB:** ambiente −34 a −36 dB; degrau 1, −26; 2, −21; 3, −18; chefe, −17. Pela conta, agora: −29, −23, −21 e −19. A música rara ficava em −32.
+- **Equalizada em 31/12, a pedido de Felipe, por medida e não de ouvido:** cinco filtros na saída (corte abaixo de 46 Hz, menos 7 dB no subgrave, menos 2 dB no meio, mais 4 dB acima de 3,2 kHz), corda mais escura e grave fora do eco. As faixas de 30 a 1.250 Hz ficam a cerca de 5 dB umas das outras. Entre o degrau 1 e o chefe a diferença caiu de 12 para 6 dB.
+- **Medido no jogo, na saída, com os golpes e as vozes por cima:** ambiente −40 dB; degrau 1, −26; 2, −23; 3, −20; chefe, −17. A música de chefe sozinha fica perto de −20, pela conta.
 - **Trechos gravados no jogo, com os golpes:** [`luta-comum`](../previas/som/luta-comum.m4a) (sobe do degrau 1 ao 3 e vence) e [`luta-de-chefe`](../previas/som/luta-de-chefe.m4a) (a raiva entra perto dos 14 s). Os inimigos morrem por comando, por isso quatro caem quase juntos no fim.
-- **Falta:** Felipe ouvir; custo por quadro no M1; as lutas com corpo próprio (Cavaleiro, Gundar, Ogro, Mãe do Charco e as outras) foram ligadas pelo estado que cada uma já informa e não foram jogadas com a música.
+- **Falta:** ouvir no Mac dele; custo por quadro no M1; as lutas com corpo próprio (Cavaleiro, Gundar, Ogro, Mãe do Charco e as outras) foram ligadas pelo estado que cada uma já informa e não foram jogadas com a música.
 
 ## Trilhas do lugar (31/12)
 
