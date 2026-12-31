@@ -13,7 +13,7 @@
 cartaLojaProfeta:{
   const instala=()=>{
   const PS=document.getElementById('pas');
-  if(!PS||!window.V8||!V8.lePassagem||!V8.lendo||!V8.abreLoja)return false;
+  if(!PS||typeof V8==='undefined'||!V8.lePassagem||!V8.lendo||!V8.abreLoja)return false;
   let dispensada=false,ultimoLog=0;
   const _le=V8.lePassagem;
   if(_le&&!_le.__carta31){
