@@ -30,6 +30,8 @@
    {w:[1,0,0],k:[[0,.40,-.50,.40,.05,.40,.90],[.22,.46,-.24,-.05,-.08,.05,1],[.40,.12,-.10,1.02,-.05,-.01,1],[.54,.14,-.13,.96,-.05,0,1],[.76,.34,-.42,.46,0,.15,1],[1,.40,-.50,.40,.05,.40,.90]]}];/* 5 estocada */
   /* o tronco carrega o golpe: abre para trás, solta à frente da mão e volta devagar. [abre, fecha, curva para trás, curva para a frente, avanço] */
   const TRONCO=[[.46,-.42,-.10,.26,.13],[-.44,.38,-.04,.14,.08],[.42,-.46,-.08,.20,.12],[-.42,.40,-.03,.12,.08],[.18,-.12,-.18,.38,.14],[.44,-.50,-.04,.16,.19]],s_=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);};
+  /* as variações do jogador (89zzzz-golpes) entram no fim destas duas listas */
+  GOLPE[5].est=1;V8.golpes={GOLPE,TRONCO};
   V8.avanco=()=>{const em=P.em;if(!em||!(em.gol>.01)||!(player.atkT>0)||V8.montado&&V8.montado())return 0;const t=em.fase,A=TRONCO[em.jeito||0][4];return em.gol*(-.35*A*s_(0,.22,t)*(1-s_(.24,.40,t))+A*s_(.24,.42,t)*(1-s_(.56,.96,t)));};
   const BORDAO=new Set(['bordao','cajado','remo','pa','enxada']);
   /* qual golpe: conforme a arma, o lugar na sequência e se as duas mãos estão livres */
@@ -37,6 +39,15 @@
     if(fam==='dagger')return n===1?3:5;if(fam==='polearm'&&!BORDAO.has(player.weapon))return pes&&!V8.tochaL?4:5;if(pes||n===2)return 4;return um?2+n:n;};
   const quadro=(K,t,o)=>{let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const A=K[i],B=K[i+1],A0=K[Math.max(0,i-1)],B1=K[Math.min(K.length-1,i+2)],d=B[0]-A[0],u=Math.max(0,Math.min(1,(t-A[0])/d)),u2=u*u,u3=u2*u;
     for(let j=1;j<7;j++){const m0=i?(B[j]-A0[j])/(B[0]-A0[0])*d:0,m1=i<K.length-2?(B1[j]-A[j])/(B1[0]-A[0])*d:0;o[j-1]=(2*u3-3*u2+1)*A[j]+(u3-2*u2+u)*m0+(3*u2-2*u3)*B[j]+(u3-u2)*m1;}return o;},qd=[0,0,0,0,0,0];
+  /* o corpo e o braço no golpe desenhado; devolve para onde vão a ponta e o fio */
+  const dg=V(),ug=V(),golpeia=(k,em,at,tronco)=>{const t=at?em.fase:1;
+    if(tronco){const A=TRONCO[em.jeito||0],ab=s_(0,.24,t),so=s_(.25,.43,t),vo=s_(.55,1,t),y=(A[0]*ab*(1-so)+A[1]*so)*(1-vo),x=(A[2]*ab*(1-so)+A[3]*so)*(1-vo);
+      k.waist.quaternion.slerp(q1.setFromEuler(e.set(x*.35,y*.38,0)),em.gol);k.torso.quaternion.slerp(q1.setFromEuler(e.set(x*.65,y*.62,0)),em.gol);if(k.neck)k.neck.quaternion.slerp(q1.setFromEuler(e.set(-x*.6,-y*.7,0)),em.gol);k.g.updateMatrixWorld(true);}
+    const g=GOLPE[em.jeito||0],o=quadro(g.k,t,qd);S.setFromMatrixPosition(k.armR.matrixWorld);T.setFromMatrixPosition(k.armL.matrixWorld);const L=k.J.elbowR.position.length()+k.J.wristR.position.length()+.085;k.g.getWorldScale(F);
+    k.g.getWorldQuaternion(q2);const al=V().copy(S).add(T).multiplyScalar(.5).add(V().set(o[0],o[1],o[2]).multiplyScalar(L*F.y).applyQuaternion(q2));dg.set(o[3],o[4],o[5]).normalize();ug.set(...g.w).cross(dg).applyQuaternion(q2);dg.applyQuaternion(q2);alcanca(k,0,al,em.gol);};
+  /* arma sem ficha na armaria (garrafa, pedra, tocha, corrente): fora do golpe quem manda é o esqueleto antigo */
+  const semFicha=(k,G,at,dt,fase,jeito)=>{const em=k.em||(k.em={}),usa=at&&!player.dead&&V8.golpes.nua&&V8.golpes.nua(player.weapon,jeito);if(!(em.gol>.01)){if(em.q0v){G.quaternion.copy(em.q0);em.q0v=0;}else(em.q0||(em.q0=Q())).copy(G.quaternion);}else em.q0v=1;
+    vai(em,'gol',usa?1:0,dt,usa?28:9);if(at)em.fase=fase,em.jeito=jeito;if(!(em.gol>.01)||!k.J||!G.visible)return;k.g.updateMatrixWorld(true);golpeia(k,em,at,true);G.parent.updateWorldMatrix(true,false);G.quaternion.copy(em.q0||q1.identity()).slerp(mira(G,dg,ug,q1),em.gol);G.updateMatrixWorld(true);};
   const poe=(k,G,id,at,bl,morto,dt,fase=.5,jeito=0)=>{const M=V8.ARMAS[id];if(!M||!k.J||!G.visible)return;const modo=M[3],fam=M[4],em=k.em||(k.em={});
     const esq=modo==='arco',pai=esq?k.J.wristL:k.J.wristR;if(G.parent!==pai&&pai){pai.add(G);{const g=k===P?V8.PALMA[0]:.012;G.position.x=esq?g:-g;}}
     k.g.updateMatrixWorld(true);k.g.getWorldQuaternion(q2);const f=V().set(0,0,1).applyQuaternion(q2),tiro=modo==='arco'||modo==='besta',haste=fam==='polearm';if(tiro&&k===P&&V8.miraY){f.y=V8.miraY();f.normalize();}
@@ -47,11 +58,9 @@
       const pu=k===P&&V8.puxada?(player.atkT>0?.08:.30+.70*V8.puxada()):at&&k===P?Math.min(1,(1-player.atkT/player.atkDur)*2.2):.35;S.setFromMatrixPosition(k.armL.matrixWorld);const d=V().set(f.z,0,-f.x);/* direita → +x do corpo */
       alcanca(k,1,V().copy(S).addScaledVector(f,.62).addScaledVector(d,.10).setY(S.y+.02),em.ap);em.mao=V().copy(S).addScaledVector(f,.38-.28*pu).addScaledVector(d,.10).setY(S.y+.03);alcanca(k,0,em.mao,em.ap);}
     else if(em.ap>.01&&modo==='besta'){S.setFromMatrixPosition(k.armR.matrixWorld);const d=V().set(f.z,0,-f.x);alcanca(k,0,V().copy(S).addScaledVector(f,.22).addScaledVector(d,-.06).setY(S.y-.06),em.ap);}
-    const pesado=modo!=='mangual'&&!tiro&&(EU||!haste&&V8.duasMaos(id));vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
-    if(EU&&em.gol>.01){const t=at?em.fase:1,A=TRONCO[em.jeito||0],ab=s_(0,.24,t),so=s_(.25,.43,t),vo=s_(.55,1,t),y=(A[0]*ab*(1-so)+A[1]*so)*(1-vo),x=(A[2]*ab*(1-so)+A[3]*so)*(1-vo);
-      k.waist.quaternion.slerp(q1.setFromEuler(e.set(x*.35,y*.38,0)),em.gol);k.torso.quaternion.slerp(q1.setFromEuler(e.set(x*.65,y*.62,0)),em.gol);if(k.neck)k.neck.quaternion.slerp(q1.setFromEuler(e.set(-x*.6,-y*.7,0)),em.gol);k.g.updateMatrixWorld(true);}
-    const dg=V(),ug=V();if(em.gol>.01){const g=GOLPE[em.jeito||0],o=quadro(g.k,at?em.fase:1,qd);S.setFromMatrixPosition(k.armR.matrixWorld);T.setFromMatrixPosition(k.armL.matrixWorld);const L=k.J.elbowR.position.length()+k.J.wristR.position.length()+.085;k.g.getWorldScale(F);
-      k.g.getWorldQuaternion(q2);const al=V().copy(S).add(T).multiplyScalar(.5).add(V().set(o[0],o[1],o[2]).multiplyScalar(L*F.y).applyQuaternion(q2));dg.set(o[3],o[4],o[5]).normalize();ug.set(...g.w).cross(dg).applyQuaternion(q2);dg.applyQuaternion(q2);alcanca(k,0,al,em.gol);}
+    /* o mangual gira pelo esqueleto antigo; as variações dele (mg) são desenhadas */
+    const pesado=(modo!=='mangual'||EU&&!!GOLPE[jeito].mg)&&!tiro&&(EU||!haste&&V8.duasMaos(id));vai(em,'gol',at&&pesado&&!morto?1:0,dt,at?28:9);if(at)em.fase=fase,em.jeito=jeito;
+    if(em.gol>.01)golpeia(k,em,at,EU);
     pai.updateWorldMatrix(true,false);
     /* para onde aponta */
     const b0=modo==='arco'?-.25:modo==='baixo'&&V8.armaGeo(id,k===P?.42:.24).boundingBox.min.y<-.78?-.95:modo==='besta'?-1.05:-.62;qB.setFromEuler(e.set(b0,0,0));
@@ -59,7 +68,7 @@
     if(em.ap>.01)qB.slerp(mira(G,V().copy(f).addScaledVector(Y,haste?-.06:0),Y,q1),em.ap);
     if(em.gol>.01)qB.slerp(mira(G,dg,ug,q1),em.gol);
     G.quaternion.copy(qB);G.updateMatrixWorld(true);
-    if(em.duas>.01)pega(k,G,id,em.duas,em.gol>.3&&!haste);
+    /* haste que corta em vez de estocar: a esquerda chega perto da direita, senão ela soltava o cabo e ficava no ar */if(em.duas>.01)pega(k,G,id,em.duas,em.gol>.3&&(!haste||!GOLPE[em.jeito||0].est));
     const co=G.userData.corda;if(co){if(em.ap>.5&&em.mao&&k===P){F.copy(em.mao);G.worldToLocal(F);co.poe([F.x,F.y,F.z]);co.f.visible=player.arrows>0&&!(player.atkT>0);co.f.position.copy(F);co.f.rotation.set(0,0,0);}else{co.poe(co.R0);co.f.visible=false;}}};
   /* o golpe do inimigo chega à frente no instante em que o dano dele conta (faltando .34 s) */
   const bate=(o,k)=>{if(!(o.atkT>0))return 1;const M=k.atM||o.atkT,f=1-o.atkT/M,h=Math.max(.2,1-.34/M);return f<h?f/h*.42:.42+(f-h)/(1-h)*.58;};
@@ -68,7 +77,7 @@
     if(V8.arma&&V8.arma.fora);/* guardada ou a caminho: quem a põe é 89zz4 */
     else if(P.sword.userData.arma&&!(V8.cena&&V8.cena.maos)){const id=P.sword.userData.arma;poe(P,P.sword,id,player.atkT>0||player.charging,player.blocking,player.dead,dt,player.atkT>0?1-player.atkT/player.atkDur:.2,V8.jeitoGolpe());
       const u=V8.armaria.dele.userData.u.uGasto,mx=weaponMaxDur(id),q=durability[id]??mx;u.value=Math.max(0,Math.min(1,1-q/mx));}
-    else if(P.sword.parent!==P.J.wristR&&P.J.wristR)P.J.wristR.add(P.sword);
+    else if(P.J.wristR){if(P.sword.parent!==P.J.wristR)P.J.wristR.add(P.sword);if(!(V8.cena&&V8.cena.maos))semFicha(P,P.sword,player.atkT>0,dt,player.atkT>0?1-player.atkT/player.atkDur:1,V8.jeitoGolpe());}
     /* com as duas mãos ocupadas o escudo não fica no braço */
     const es=P.shield.children[0];if(es)es.visible=!V8.duasMaos(player.weapon);
     for(const o of enemies){const k=o.k;if(!k||!k.armaId||!k.g.visible||!k.g.parent||o.zone!==player.zone)continue;if(Math.hypot(k.g.position.x-player.pos.x,k.g.position.z-player.pos.z)>26)continue;if(k.shield&&V8.ARMAS[k.armaId]&&V8.ARMAS[k.armaId][2]&&V8.duasMaos(k.armaId))k.shield.visible=false;if(o.atkT>(k.at0||0))k.atM=o.atkT;k.at0=o.atkT;poe(k,k.sword,k.armaId,o.atkT>0,false,o.dead,dt,bate(o,k));}};
