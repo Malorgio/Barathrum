@@ -166,7 +166,7 @@ A noite é a aprovada em 25/12 (mesmos valores da tabela antiga às 19h36, 0h e 
 | Comida que estraga, brasa da caixa (1 dia), lenha molhada (12 h), fogueira que queima, frio que conta horas, galho e erva que rebrotam | 72-inventario, 89lm, 86-fogo, 89ll, 89zzm, 89c | dias × 12 min | dias × 90 min |
 
 - **Calendário, em dias de 90 minutos.** Felipe escolheu encurtar (31/12): cada estação dura 1 dia (antes 6), o mês das constelações 1 dia e o ano do céu 12 (antes 72), a lua dá a volta em 4 dias (antes 12: agora cada noite mostra outra fase), e a caravana e o barco do mar saem todo dia, um dia de cada lado (antes descansavam um dia em três). O barco do rio já saía todo dia. Ficam como estavam: conversa e favor "uma vez por dia", pagamento do dia, luto, boato, prisão e ritual, Tormento (a cada 3 e 9 noites) e fantasmas que voltam "na outra noite". Com `?ciclo=antes` tudo volta aos números antigos.
-- **Carmesim e Dragão Negro:** depois de fugir voltam em meio dia do ritmo antigo (6 a 7 minutos reais, como antes), não em meio dia de 90 minutos. Entrou depois do merge do PR #33.
+- **Carmesim e Dragão Negro** (ainda não estão no jogo, só no projeto): quando entrarem, depois de fugir voltam em meio dia do ritmo antigo (6 a 7 minutos reais, como antes), não em meio dia de 90 minutos. Entrou depois do merge do PR #33.
 
 **Ainda falta:** medir o FPS no M1 (a conta nova é pequena: umas 25 operações por pixel do céu e nenhuma malha ou passo novo); conferir no Mac o Dragão Negro e Aldermere à noite e na hora azul.
 
