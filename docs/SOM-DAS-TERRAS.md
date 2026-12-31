@@ -1,10 +1,10 @@
 # O som da terra nova
 
-Pedido de Felipe, 31/12/2026: som épico na entrada de região nova, quando o nome aparece na tela ("Ilha da Caldeira"), para que explorar seja agradável. **Falta Felipe ouvir.**
+Pedido de Felipe, 31/12/2026: som épico na entrada de região nova, quando o nome aparece na tela ("Ilha da Caldeira"), para que explorar seja agradável. No mesmo dia ele escolheu o **ritual com mais peso**. **Falta Felipe ouvir esta versão.**
 
 ## O que toca
 
-Um mesmo gesto em todas: a batida cai com o nome, um motivo de três notas anda por cima do didgeridoo, a segunda batida fecha e a sala apaga. De oito a dez segundos.
+Um mesmo gesto em todas: a batida cai com o nome, um motivo de três notas anda por cima do didgeridoo, um rufo de dois tambores aperta e o fecho cai: dois golpes de braço, a batida inteira e o mesmo tambor respondendo duas vezes de mais longe. De oito a dez segundos.
 
 | Terra | Quais nomes | O que a separa das outras | Ouvir |
 |---|---|---|---|
@@ -37,12 +37,12 @@ A Ilha da Caldeira fica dentro da Planície da Cinza, e quem chegava a pé pela 
 
 ## Origem
 
-Nada foi baixado e nada é sintetizado. São as 28 notas de `assets/instrumentos` (VCSL) e quatro gravações de `assets/sons` (`sinoIgreja2`, `trovao3`, `ventoNeve1`, `sussurro1`), todas CC0 e já em [CREDITOS.md](CREDITOS.md). O ruído gerado no código é só a resposta da sala (o eco), como o eco que o jogo já usa.
+Nada foi baixado e nada é sintetizado. São as notas de `assets/instrumentos` (VCSL) e quatro gravações de `assets/sons` (`sinoIgreja2`, `trovao3`, `ventoNeve1`, `sussurro1`), todas CC0 e já em [CREDITOS.md](CREDITOS.md). O ruído gerado no código é só a resposta da sala (o eco), como o eco que o jogo já usa.
 
 ## Medido, sem ninguém ouvir
 
 - **Afinação:** a altura de cada gravação foi medida; saltério e flauta soam uma oitava acima do nome do arquivo.
-- **Volume:** na saída do jogo, a batida chega a 0,65 de pico (um golpe chega a 0,69) e perto de −17 dB; o meio fica entre −20 e −25 dB. A volta fica perto de −29 dB, com pico de 0,3.
+- **Volume:** na saída do jogo, o fecho chega a 0,7 de pico (um golpe chega a 0,69). Da primeira versão para a de mais peso, as batidas subiram até 5 dB (na maioria, 2 a 4) na faixa de 120 a 500 Hz, a que caixa pequena mostra, e a faixa grave subiu de 2 a 4 dB na média; corda, flauta e didgeridoo não subiram. A volta não mudou.
 - **No jogo aberto na nuvem, sem desenhar o mundo:** andando da Planície da Cinza para a Ilha da Caldeira, daí para a Terra das Pedras em Pé e para os Dentes Brancos, cada som começou no mesmo instante do nome. Voltar logo depois ficou em silêncio, o save guardou as terras e não houve erro. Quadros por segundo e a escuta ficam para o Mac.
 
 ## Onde está
