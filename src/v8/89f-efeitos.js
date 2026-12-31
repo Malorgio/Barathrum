@@ -5,7 +5,7 @@
    isca, vela e pálida ficam para a fase 8 e depois: dependem de golpe, fera, luz e névoa. */
 efeitos:{
   const P=V8.preparos;if(!P||!V8.ITENS){console.warn('efeitos sem preparos');break efeitos;}
-  const hoje=()=>gameDay+dayCycle.hour/24,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  const hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
   /* toxicidade: valor e quando foi medida; baixa 15 por dia */
   const T=V8.tox={v:0,t:0,ult:{}};const tox=()=>Math.max(0,T.v-15*(hoje()-T.t));
   const somaTox=n=>{T.v=tox()+n;T.t=hoje();};

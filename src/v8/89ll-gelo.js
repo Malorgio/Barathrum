@@ -9,7 +9,7 @@ gelo:{
   const passa=S.passa=h=>{if(!(player.water>0)){S.h=0;S.duro=0;return;}if(S.duro)return;if(!branca()||quente()||abrigado()){S.h=Math.max(0,S.h-h*2);return;}
     S.h+=h;if(S.h<S.HORAS)return;S.duro=1;S.h=0;const cheio=player.water>=A.cabe()-1&&(player.kit[ODRE]||0)>0;
     if(cheio&&Math.random()<.35){player.kit[ODRE]--;A.odres=player.kit[ODRE];player.water=Math.min(player.water,A.cabe());return fe('O odre rachou de cima a baixo. O resto da água é pedra.');}fe('A água gelou no cantil. Não sai nem uma gota.');};
-  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;const a=gameDay*24+dayCycle.hour,d=ant===null?0:a-ant;if(ant===null){ant=a;return;}if((tq+=dt)<1)return;tq=0;ant=a;if(d>0)passa(Math.min(d,12));};
+  const _us=updateSurvival;updateSurvival=function(dt){_us(dt);if(!started||player.dead)return;const a=V8.agoraR()*24/* horas no ritmo do dia antigo (05b) */,d=ant===null?0:a-ant;if(ant===null){ant=a;return;}if((tq+=dt)<1)return;tq=0;ant=a;if(d>0)passa(Math.min(d,12));};
   const _co=consume;consume=function(k){if(k==='water'&&S.duro&&player.water>0&&started&&!player.dead)return fe('Gelo. Precisa de fogo.');return _co(k);};
   /* o fogo: primeiro a água de volta, depois a neve */
   const I1={label:'',fn:null},_ni=nearestInteract;nearestInteract=function(){const b=_ni();if(b&&b.label!=='Ferver a água'||!started||player.dead||V8.fazendo()||player.zone!=='vila')return b;

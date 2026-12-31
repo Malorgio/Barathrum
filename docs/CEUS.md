@@ -105,6 +105,71 @@ Aprovada por Felipe em 25/12, depois de duas voltas de prévia (`previas/noite-e
 
 **Ainda falta:** eclipse; serras velhas de Aldermere, chapadas e meio transparentes (já eram assim); significado da estrela cadente na história; morador que aponta a constelação; relva menos verde longe da lua; nuvem baixa que às vezes parece mancha.
 
+## Fase 2: ciclo de dia e noite de 90 minutos (31/12/2026)
+
+Pedido de Felipe em 31/12. Código: `src/v8/05b-ciclo-dia-noite.js` (o relógio, a curva do sol, a tabela das oito fases e os eventos) e `src/v8/89x2-ceu-domo.js` (o começo do shader do céu e a régua de teste). Fotos de cada fase, antes e depois: `previas/ciclo-90-minutos/`.
+
+**O dia inteiro passa em 90 minutos reais** (antes, 12). A hora do jogo (`dayCycle.hour`) continua sendo o relógio de tudo: rotina dos moradores, sino, save, constelações e lua seguem lendo a hora. O que muda é a velocidade dela em cada fase:
+
+| Fase | Duração | Hora do jogo | Sol |
+|---|---:|---|---|
+| Dia pleno | 40 min | 7h12 a 17h00 | 15° → 75° → 15° |
+| Hora dourada | 9 min | 17h00 a 18h00 | 15° → 4° |
+| Poente | 5 min | 18h00 a 18h36 | 4° → -2° |
+| Hora azul | 6 min | 18h36 a 19h30 | -2° → -12°; janelas e lampiões acendem |
+| Noite plena | 15 min | 19h30 a 4h54 | lua (luz) de 15° a 55° |
+| Hora azul da manhã | 5 min | 4h54 a 5h42 | -12° → -2°; luzes apagam aos poucos |
+| Nascer do sol | 4 min | 5h42 a 6h24 | -2° → 4° |
+| Hora dourada da manhã | 6 min | 6h24 a 7h12 | 4° → 15° |
+
+**O sol** sai de uma curva cúbica monótona sobre os quadros-chave (não do seno da hora): anda uns 4° por minuto no meio da manhã e 1,1 a 1,4° por minuto perto do horizonte, sem parar e sem dente na troca de fase. Nasce a leste, passa pelo sul e se põe a oeste.
+
+**A luz em três camadas**, da tabela das oito fases (cores em sRGB, as mesmas que o jogo escreve):
+
+| Começa em | Fase | Sol/lua | Força | Hemisfério céu | Chão | Zênite | Meio | Horizonte | Halo do sol | Exposição | Névoa |
+|---|---|---|---:|---|---|---|---|---|---|---:|---:|
+| 0 s | dia, 15° | #ffd2a0 | 2,85 | #aab8c4 | #4e3f2e | #3e5c7a | #8e9ca6 | #cab494 | #4a3420 | 1,03 | 0,0066 |
+| 1200 s | meio-dia, 75° | #fff0d6 | 3,90 | #bccad2 | #64543e | #55758f | #a0aeb4 | #bdbfb6 | #2c2a26 | 0,96 | 0,0044 |
+| 2400 s | fim do dia, 15° | #ffcf98 | 3,05 | #aab2b8 | #56432e | #44607c | #939a9e | #ccae88 | #5a3a1e | 1,04 | 0,0054 |
+| 2940 s | fim da hora dourada, 4° | #ffa458 | 2,45 | #9c9aa0 | #4a3624 | #304a66 | #857c78 | #d69458 | #a0561e | 1,16 | 0,0064 |
+| 3240 s | fim do poente, -2° | #d8683a | 1,15 | #7a7890 | #3a2a22 | #1e2a46 | #5a4854 | #a45436 | #c04a24 | 1,46 | 0,0074 |
+| 3600 s | fim da hora azul, -12° | #8ba4cc | 1,50 | #5e7298 | #262226 | #081026 | #1a2442 | #483648 | #3a1a2c | 1,50 | 0,0074 |
+| 4050 s | meia-noite | #8fabd6 | 1,90 | #5f7699 | #262226 | #04070f | #0c1626 | #1d2a3c | — | 1,48 | 0,0064 |
+| 4500 s | fim da noite, -12° | #92add4 | 1,80 | #63789a | #282326 | #060b16 | #122036 | #2b3646 | #0c0a12 | 1,46 | 0,0072 |
+| 4800 s | fim da hora azul da manhã, -2° | #ff9a78 | 1,00 | #7c86a0 | #2c231e | #1b2c48 | #5a6078 | #ae8a8e | #6a3a40 | 1,20 | 0,0090 |
+| 5040 s | fim do nascer, 4° | #ffb48c | 2,00 | #98a4b8 | #3e3226 | #2c4a6a | #7c8a9a | #d4a088 | #7a4430 | 1,08 | 0,0084 |
+
+A noite é a aprovada em 25/12 (mesmos valores da tabela antiga às 19h36, 0h e 4h36); o 89zk continua puxando céu, névoa e luz para o azul-ardósia por cima, e a lua continua sendo a do 89zj, com fase. Clima (10-luz), bioma (12-ar) e nuvens (89x) continuam por cima da tabela, como antes.
+
+- **Sol e lua sem estalo:** o sol apaga na hora azul e a lua acende depois; a direção troca a -4,5°, onde as duas forças são zero.
+- **Sombra:** a luz do sol nunca desce abaixo de 8°, mesmo com o disco a -2°. A da lua fica entre 15° e 55°.
+- **Céu (89x2):** gradiente de três pontos (horizonte, meio, zênite), Rayleigh barato (mais claro do lado do sol), Mie barato (halo para a frente do sol) e uma faixa no horizonte na cor da fase, que segue o sol mesmo abaixo da linha do horizonte. É ela que faz o pico do poente e o resto magenta da hora azul; o jogo continua sem bloom (COR.md). O disco do sol passou para o shader, com borda macia, e as nuvens passam na frente dele; o disco chapado antigo sumiu.
+- **Luzes:** janelas da vila e lampiões do 89-vila acendem no começo da hora azul (meio aceso aos 2 minutos dela) e apagam ao longo da hora azul da manhã. As luzes de Aldermere seguem a escuridão da hora (89zh3), que cai na mesma faixa; o arquivo não foi mexido.
+- **Névoa:** a densidade da tabela sobe no poente e na hora azul e é mais densa no nascer; a névoa baixa da manhã nos vales continua a do 12-ar (4h36 a 9h36), que agora cai na hora azul da manhã, no nascer e no começo do dia.
+
+**Testar:** F8 abre a régua do tempo (arrastar para qualquer ponto do ciclo; botões parado, 1×, 60× = ciclo em 90 s, 300×, 1200×). No console (crase): `ciclo 60`, `ciclo t 0.57`, `ciclo fase poente`. No endereço: `?ciclo=60&cicloT=0.57`. `?ciclo=antes` volta ao relógio de 12 minutos e à tabela por hora, para comparar.
+
+**Para o código:** `V8.ciclo` é o `DayNightCycleManager`: `setTimeNormalized(0..1)`, `setTimeScale(k)`, `setPhase(id)`, `onPhaseChange(fn)`, `onArtificialLightsToggle(fn)`, `luzes` (0 a 1). Nada aloca memória por quadro.
+
+**Efeito no jogo (revisado em 31/12).** O dia ficou 7,5 vezes mais longo. O que conta segundos não mudou: fome, sede, cansaço, frio do corpo, sangramento e a troca de clima (4 a 8 minutos reais). O que contava dias foi separado em dois relógios:
+
+- **Esperas, no ritmo de antes** (`V8.agoraR()` e `V8.diaR()`, em 05b: um dia a cada 12 minutos reais; dormir e esperar somam as horas puladas, a régua de teste não). Continuam com a mesma duração real de antes:
+
+| O quê | Arquivo | Antes, em tempo real | Sem o ritmo seria |
+|---|---|---|---|
+| Inimigo morto volta (4 a 8 dias) | 62-ecologia | 48 a 96 min | 6 a 12 h |
+| Bicho repovoa (cervo 3, lobo 5, urso 12 dias), fome da matilha, carcaça fresca/passada/podre | 62-ecologia | 36 min a 2,4 h | 4,5 a 18 h |
+| Território limpo fica vazio, bando muda de lugar a cada 4 dias, cavaleiro errante se cura | 89zyb | dias × 12 min | dias × 90 min |
+| Ferreiro troca o estoque (2 dias), mascate vem a cada 3 e fica 1, mercado oscila por dia, lojas repõem por dia, escudos por semana, estoque das praças | game-source, 74-mercado, 89lh, 89h, 89zzm | 24 min a 84 min | 3 a 10,5 h |
+| Doença dura N dias (a infecção tira vida por segundo) | game-source | N × 12 min | N × 90 min |
+| Osso quebrado (8 dias), toxina (cai 15 por dia), curativo, isca, vela, pálida, incenso | 89ln, 89f, 89ld, 89le, 89h, 89zzm, 89zz5 | 96 min o osso | 12 h o osso |
+| Comida que estraga, brasa da caixa (1 dia), lenha molhada (12 h), fogueira que queima, frio que conta horas, galho e erva que rebrotam | 72-inventario, 89lm, 86-fogo, 89ll, 89zzm, 89c | dias × 12 min | dias × 90 min |
+
+- **Calendário, em dias de 90 minutos.** Felipe escolheu encurtar (31/12): cada estação dura 1 dia (antes 6), o mês das constelações 1 dia e o ano do céu 12 (antes 72), a lua dá a volta em 4 dias (antes 12: agora cada noite mostra outra fase), e a caravana e o barco do mar saem todo dia, um dia de cada lado (antes descansavam um dia em três). O barco do rio já saía todo dia. Ficam como estavam: conversa e favor "uma vez por dia", pagamento do dia, luto, boato, prisão e ritual, Tormento (a cada 3 e 9 noites) e fantasmas que voltam "na outra noite". Com `?ciclo=antes` tudo volta aos números antigos.
+- **Carmesim e Dragão Negro** (ainda não estão no jogo, só no projeto): quando entrarem, depois de fugir voltam em meio dia do ritmo antigo (6 a 7 minutos reais, como antes), não em meio dia de 90 minutos. Entrou depois do merge do PR #33.
+
+**Ainda falta:** medir o FPS no M1 (a conta nova é pequena: umas 25 operações por pixel do céu e nenhuma malha ou passo novo); conferir no Mac o Dragão Negro e Aldermere à noite e na hora azul.
+
 ## Publicação
 
 Segue a mesma regra decidida para as águas em 20/12/2026: cada etapa testada vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.
