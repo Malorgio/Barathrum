@@ -87,7 +87,8 @@
   groundH=function(x,z){if(!noW(x,z))return _gl(x,z);const r=hyp(x,z);
     if(r<215&&Math.abs(x)<215&&Math.abs(z)<215){const o=E.perto(x,z);if(o[0]>40&&r<196)return _gl(x,z);
       const k=Math.max(ss(40,16,o[0])*ss(120,150,r),ss(186,214,r)*setor(rumo(x,z)));if(k<=0)return _gl(x,z);return mix(_gl(x,z),fora(x,z),k);}
-    if(setor(rumo(x,z))<=0&&r<1050)return _gl(x,z);
+    /* 31/12: na beira do setor a conta de cá caía no anel cru e a de lá era o chão de base: paredão de até 15 m numa linha só. Agora as duas se misturam pelo peso do setor */
+    if(r<1050){const s=setor(rumo(x,z));if(s<=0)return _gl(x,z);if(s<1)return mix(_gl(x,z),fora(x,z),s);}
     return fora(x,z);};
   /* o anel do horizonte lê V8.dentes: no setor ele passa a desenhar a rampa, o passo e o vale */
   V8.dentes=function(x,z){const D=_den(x,z),r=hyp(x,z),b=rumo(x,z);if(setor(b)<=0||r<120)return D;const q=qR(r);

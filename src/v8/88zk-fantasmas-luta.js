@@ -133,6 +133,6 @@ if(V8.penas&&V8.fantasma)V8.molde('fantasmas',COPIA=>{
   const solta=()=>{for(const a of L.L){a.tira();a.enche();a.pres=0;a.est='longe';a.rastro=[];a.ve(false);}for(const m of baixa)m.visible=false;raiz.visible=false;if(L.perigo){V8.perigo=0;L.perigo=false;}emp=null;longe=1;};
   L.leva=F=>{if(!COPIA||L.levado||fase&&!L.ok||L.erro)return false;L.levado=1;L.feito_=0;L['volta'+qual]=0;F.A=groundH(F.X,F.Z);PL[qual]=F;if(L.ok){solta();L.L[0].P=F;baixa[0].position.set(F.X,F.A,F.Z);}else if(!fase)monta();return L;};
   L.devolve=()=>{if(!COPIA||!L.levado)return;L.levado=0;if(L.ok)solta();PL[qual]=V8.nenhures({A:0,R:8});};
-  /* para os testes */Object.assign(L,{monta,tique,PL,TIPO,quem:()=>player,bate:(i,d,p)=>{const a=L.L[i];player.atkHeavy=!!p;a.e&&damageEnemy(a.e,d,0);player.atkHeavy=false;},item:l=>interactables.filter(q=>q.label===l)});
+  /* para os testes */Object.assign(L,{avisos:TIPO.map((T,q)=>({[T.golpe]:[[...MOV[T.golpe].fases,[14,20,27][q],[{nevoa:1},{apara:1},{pedra:1}][q]]]})),monta,tique,PL,TIPO,quem:()=>player,bate:(i,d,p)=>{const a=L.L[i];player.atkHeavy=!!p;a.e&&damageEnemy(a.e,d,0);player.atkHeavy=false;},item:l=>interactables.filter(q=>q.label===l)});
   return L;
 });
