@@ -1,8 +1,4 @@
-enterrados-terr-0
-enterrados-terr-1
-enterrados-terr-2
-enterrados-terr-3
-enterrados-lutas
-enterrados-lugares-0
-enterrados-lugares-1
-enterrados-lugares-2
+enterrados2-terr-0
+enterrados2-terr-1
+enterrados2-lutas
+enterrados2-itens
