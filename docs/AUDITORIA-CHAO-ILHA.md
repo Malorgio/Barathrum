@@ -28,7 +28,7 @@ A onda nova é a mesma nos dois lugares: até 23 cm, só para cima, comprimento 
 
 ## Flutuantes, low poly e faces abertas
 
-Medidor novo (fora do repositório): caixa e raio para baixo em cada peça até 4 m, low poly abaixo de 40 triângulos acima de 2 m, faces abertas acima de 25% de borda. Rodado em Ukhumar e Aurelia, com a cidade montada. Nas obras assadas as peças vêm fundidas por material: copa de laranjeira e laje de varanda aparecem soltas porque o tronco e a parede estão noutro lote. Deu só falso positivo; a triagem precisa de foto de perto, lugar por lugar, e fica para a próxima passada.
+Medidor novo (fora do repositório): caixa e raio para baixo em cada peça até 4 m, low poly abaixo de 40 triângulos acima de 2 m, faces abertas acima de 25% de borda. Rodado em Ukhumar e Aurelia, com a cidade montada. Nas obras assadas as peças vêm fundidas por material: copa de laranjeira e laje de varanda aparecem soltas porque o tronco e a parede estão noutro lote. Deu só falso positivo; a triagem precisa de foto de perto, lugar por lugar, e fica para a próxima passada. Tentado de novo em 31/12 (terceira passada) com as sete cidades fora Aldermere e Anathelion: no teste sem tela, com SwiftShader em 4 núcleos, nenhuma cidade terminou de montar em 7 minutos e a placa não entregou um quadro em 15 s. A triagem das cidades fica para o Mac.
 
 ### Natureza fora das cidades (31/12)
 
