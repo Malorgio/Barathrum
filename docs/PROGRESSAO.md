@@ -1,7 +1,7 @@
 # Progressão do Barathrum — balanceamento de 30/12/2026
 
-Números fechados em `89m0-atributos.js`, `89zz9-ficha.js`, `89zzz5-casa-fogo.js` e
-`89zzz7-balanceamento.js`. Documento e código dizem o mesmo; divergência é bug.
+Números fechados em `89m0-atributos.js`, `89zz9-ficha.js`, `89zzz05-casa-fogo.js` e
+`89zzz07-balanceamento.js`. Documento e código dizem o mesmo; divergência é bug.
 
 ## Lume e nível
 - Comum paga fixo por faixa local: **40/110/320/950**. Elite ×3, chefe de região ×12,

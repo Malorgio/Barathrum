@@ -48,6 +48,10 @@ dados['telas'] = 'const V8_TELAS=' + json.dumps({**json.load(open('assets/telas/
 m = re.search(r'<script type="module">(.*?)</script>', html, re.S)
 partes = [('base', m.group(1).replace("import * as THREE from 'three';", ''))]
 partes += [(p.split('/')[-1][:-3], open(p, encoding='utf8').read()) for p in sorted(glob.glob('src/v8/*.js'))]
+# Os módulos entram em ordem alfabética: 89zzz5 entrava depois de 89zzz30 e desfazia o que os mais novos trocaram
+# (flavour humano, espera entre golpes). Número de módulo com zero à esquerda, até 99: a ordem do número é a da carga.
+_num = [int(m.group(1)) for n, _ in partes for m in [re.match(r'89zzz(\d+)-', n)] if m]
+assert _num == sorted(_num) and all(len(re.match(r'89zzz(\d+)', n).group(1)) >= 2 for n, _ in partes if re.match(r'89zzz\d', n)), 'módulo 89zzzN fora de ordem: use dois dígitos (89zzz05, não 89zzz5)'
 # Lumia: os arquivos da prévia viram uma função só dentro do pacote; o que muda em previas/lumia muda no jogo.
 def lumia():
     s = ''
