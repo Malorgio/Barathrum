@@ -15,7 +15,7 @@ viva:{
     ['Mata sem Fundo',(x,z)=>x<-1500&&z<-250?w('pinho',x,z)+w('mata',x,z):0],['Mata do Meio',(x,z)=>x<-600&&x>-3000&&z>-250&&z<1900?w('mata',x,z)+w('pinho',x,z):0]];
   let reg=-1;
   /* entra com peso .6 e só sai abaixo de .4: na divisa o nome não pisca */
-  const regiao=W.regiao=(x,z)=>{for(const[n,a,b]of RUI)if(hyp(x-a,z-b)<120)return n;if(reg>=0&&REG[reg][1](x,z)>=.4)return REG[reg][0];reg=REG.findIndex(r=>r[1](x,z)>=.6);return reg<0?'':REG[reg][0];};
+  const regiao=W.regiao=(x,z)=>{for(const[n,a,b]of RUI)if(hyp(x-a,z-b)<120)return n;const f=REG.findIndex(r=>r[1](x,z)>=.6);/* a terra de dentro (antes na lista) toma o nome da de fora: quem vinha da Cinza chegava à Caldeira sem ler o nome dela */if(reg>=0&&REG[reg][1](x,z)>=.4&&(f<0||f>=reg))return REG[reg][0];reg=f;return reg<0?'':REG[reg][0];};
   const _ca=currentArea;currentArea=function(){const a=_ca();if(player.zone!=='vila'||a.id!=='fora')return a;const n=regiao(player.pos.x,player.pos.z);return n?{id:'terra-'+n,name:n}:a;};
   /* ================= BICHOS ================= */
   const VIVE={gelo:[['lobo',2],['cervo',2],null,['urso',1],['coelho',2]],pinho:[['cervo',3],['javali',2],['lobo',2],['coelho',2],['urso',1]],mata:[['coelho',2],['cervo',3],['javali',2],['cervo',2],['lobo',2]],
