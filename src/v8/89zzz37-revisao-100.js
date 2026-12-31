@@ -34,7 +34,10 @@
     '#cg .q .lg{transform:scale(.92)!important;transform-origin:50% 21%!important}';
   (document.head || document.documentElement).appendChild(st);
   /* modulos da carga injetam CSS depois: reaplica por cima */
-  setInterval(function(){ if(st.parentNode) st.parentNode.appendChild(st); },1500);
+  /* reaplica por cima só quando outro estilo entra depois deste: o reenvio
+     a cada 1,5 s refazia o estilo da página inteira mesmo sem mudança (auditoria 31/12) */
+  if (window.V8ui) V8ui.porUltimo(st);
+  else setInterval(function(){ if(st.parentNode && st.parentNode.lastElementChild!==st) st.parentNode.appendChild(st); },1500);
 
   /* loja: se a seleção mudou e o preview não acompanhou, repinta */
   var ultimoSel = '';

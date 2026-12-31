@@ -3,7 +3,7 @@
    Sem seta mágica: o dono diz por que hoje custa isso. */
 {
   const R=Math.random,IT=V8.ITENS,PE=V8.PECAS,rnd=s=>{let a=s*2654435761>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};};
-  const dia=()=>gameDay,A=k=>k.split(':')[0],B=k=>k.split(':')[1],cat=k=>IT[k]?IT[k][2]:A(k)==='w'?'armas':'vestes';
+  const dia=()=>V8.diaR()/* dia das esperas (05b) */,A=k=>k.split(':')[0],B=k=>k.split(':')[1],cat=k=>IT[k]?IT[k][2]:A(k)==='w'?'armas':'vestes';
   const nomeDe=V8.nomeDe=k=>{const b=B(k);return A(k)==='w'?WEAPONS[b].name:A(k)==='a'?ARMORS[b].name:A(k)==='p'?PE[b][0]:IT[k][1];};
   const rarDe=k=>A(k)==='w'?WEAPONS[B(k)].rarity:A(k)==='a'?ARMORS[B(k)].rarity||'comum':A(k)==='p'?PE[B(k)][6]:'comum';
   const ferro=['coifa','nasal','celada','gorjal','ombFerro','cotovel','bracFerro','joelheiras'];V8.pecasFerro=ferro;
@@ -59,5 +59,5 @@
   for(const i of interactables){const l=String(i.label||'');if(/^Quadro de preços/.test(l)){i.label='Ver a banca da praça';i.fn=()=>V8.abreLoja('feirante');}else if(/^Estoque dos anões/.test(l)){i.label='Ver o que Borin forjou';i.fn=()=>V8.abreLoja('ferreiro');}else if(/omerciante da [Nn]évoa/.test(l))i.fn=()=>V8.abreLoja('nevoa');}
   /* casa arrombada: sai com coisa que tem dono */
   V8.rouba=()=>{const p=['g:gema','k:remedio','p:capaLa','p:gorro','p:luvasLa','w:adaga','g:sal','p:botasPele'].filter(k=>!(V8.saiu&&V8.saiu(k))).filter(k=>A(k)==='w'?!ownedWeapons.has(B(k)):A(k)==='p'?!V8.posse.includes(B(k)):true),k=p[Math.floor(R()*p.length)];if(!k||!V8.temLugar(k))return'';V8.dar(k,1);V8.furto[k]=1;return nomeDe(k);};
-  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),lojas:V8.lojas});const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);V8.lojas={};for(const id in v.lojas||{}){const L=v.lojas[id];if(LO[id]&&L&&L.st&&typeof L.st==='object'){const st={};for(const k in L.st){const t=A(k),b=B(k);if(t==='w'?WEAPONS[b]:t==='a'?ARMORS[b]:t==='p'?PE[b]:IT[k])st[k]=Math.max(0,Math.min(99,+L.st[k]||0));}V8.lojas[id]={st,bolso:Math.max(0,Math.min(5000,+L.bolso||0)),dia:+L.dia||gameDay,sem:+L.sem||0};}}};
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),lojas:V8.lojas});const _ax=V8.applyExtra;V8.applyExtra=v=>{_ax(v);V8.lojas={};for(const id in v.lojas||{}){const L=v.lojas[id];if(LO[id]&&L&&L.st&&typeof L.st==='object'){const st={};for(const k in L.st){const t=A(k),b=B(k);if(t==='w'?WEAPONS[b]:t==='a'?ARMORS[b]:t==='p'?PE[b]:IT[k])st[k]=Math.max(0,Math.min(99,+L.st[k]||0));}V8.lojas[id]={st,bolso:Math.max(0,Math.min(5000,+L.bolso||0)),dia:+L.dia||V8.diaR(),sem:+L.sem||0};}}};
 }

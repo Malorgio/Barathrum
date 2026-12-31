@@ -4,7 +4,7 @@
    e se põem. Uma nuvem de pontos, um domo com a Via Láctea assada uma vez, a lua com fase, as nuvens da noite e a estrela cadente.
    Não depende do jogo: quem liga é o 89zk. Eixos: leste +x, norte -z. Ano de 72 dias (12 meses de 6), lua de 12 dias. */
 V8.ceuNoite=function(THREE,rr,{raio=1600}={}){
-  const R=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),LAT=38*R,ANO=72,LUA=12;
+  const R=Math.PI/180,V=(x,y,z)=>new THREE.Vector3(x,y,z),LAT=38*R,CICLO90=!/[?&]ciclo=antes/.test(location.search),ANO=CICLO90?12:72,LUA=CICLO90?4:12;/* com o dia de 90 minutos (05b, 31/12): mês de 1 dia e lua de 4, perto do ritmo de antes */
   let sm=20261225;const rnd=()=>{sm=sm+0x6D2B79F5|0;let t=Math.imul(sm^sm>>>15,1|sm);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   /* giro do céu: polo ao norte, a 38 graus de altura */
   const INC=new THREE.Quaternion().setFromAxisAngle(V(1,0,0),LAT-Math.PI/2),Y=V(0,1,0),qa=new THREE.Quaternion();

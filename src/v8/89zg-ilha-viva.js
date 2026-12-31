@@ -40,15 +40,15 @@ viva:{
   /* com o Canal do Sal (16zh) o casco entra no lago: espera na boca do canal, e a canoa deixa a gente no cais de Salmoura */const CS=V8.canalSal&&V8.salmoura?V8.canalSal:null;
   if(CS){const q=CS.ponto(CS.s0+16,-(CS.W-1.7));mar=[q[0],q[1]];pt[0]=-q[2];pt[1]=-q[3];}
   const PORTO={hrafnvik:{x:cais[0],z:cais[1]},seixo:CS?{x:V8.salmoura.OX+2.4,z:2213.2}:{x:mar[0]+pt[0]*4,z:mar[1]+pt[1]*4}},HORAS=16,BASE=22;W.porto=PORTO;
-  /* três dias: sai de Hrafnvik, volta do Seixo, descansa */
-  const ciclo=()=>((gameDay%3)+3)%3,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
+  /* três dias: sai de Hrafnvik, volta do Seixo, descansa. Com o dia de 90 minutos (05b), sai todo dia, um dia de cada lado */
+  const CI=V8.ciclo&&V8.ciclo.ativo?2:3,ciclo=()=>((gameDay%CI)+CI)%CI,onde=W.onde=()=>ciclo()===0?'hrafnvik':ciclo()===1?'seixo':null,frete=()=>BASE+Math.ceil(carryWeight()*.6);
   const nevoa=()=>weather.kind==='nevoa'&&weather.cur.fog>.0105,aqui=l=>onde()===l&&dayCycle.hour>=6&&dayCycle.hour<11;
   const viaja=W.viaja=l=>{const f=frete();if(nevoa())return showDialogue('O barco do mar','Com névoa a Boca chama. Ninguém solta a corda.');if(weather.cur.storm>.4)return showDialogue('O barco do mar','Com esse mar, não. Nem por Lume.');if(V8.carga)return showDialogue('O barco do mar','Isso aí fica em terra.');
     if(player.coins<f)return showDialogue('O barco do mar','São '+f+' Lume. O mar não fia.');player.coins-=f;V8.som&&V8.som('remo',player.pos.x,player.pos.z,{v:.55,ref:6,legenda:'remo na água'});
     const p=PORTO[l==='seixo'?'hrafnvik':'seixo'];teleport('vila',p.x,p.z,0);
     setTimeout(()=>{const h=dayCycle.hour+HORAS;if(h>=24)lastHourSeen=23.9;setDayHour(h%24);player.fatigue=Math.min(100,player.fatigue+14);player.hunger=Math.max(0,player.hunger-18);player.thirst=Math.max(0,player.thirst-18);player.cold=Math.min(100,player.cold+22);
       showDialogue('O barco do mar',l==='seixo'?'Hrafnvik. Os corvos avisaram antes de nós.':CS?'Salmoura. O casco ficou na boca do canal; a canoa trouxe o resto.':'Baía de Seixo. Daqui até o lago, só a pé.');saveGame();},900);};
-  const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%3)+3)%3===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
+  const quando=l=>{for(let d=0;d<4;d++)if((((gameDay+d)%CI)+CI)%CI===(l==='hrafnvik'?0:1)&&(d||dayCycle.hour<11))return d===0?'hoje':d===1?'amanhã':'em '+d+' dias';return'em 3 dias';};
   const para={hrafnvik:CS?'Salmoura':'a Baía de Seixo',seixo:'Hrafnvik'};
   for(const l in PORTO){const p=PORTO[l];
     addInteract('vila',p.x,p.z,3,'Embarcar para '+para[l],()=>openChoice('O barco do mar','Dá a volta por fora da ilha. Um dia de sal na cara, umas '+HORAS+' horas. Frete, com o que você carrega: '+frete()+' Lume.',[['Embarcar, '+frete()+' Lume',()=>setTimeout(()=>viaja(l),0)],['Ficar em terra',null]]),{cond:()=>aqui(l)});

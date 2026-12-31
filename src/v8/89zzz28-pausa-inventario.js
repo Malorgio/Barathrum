@@ -36,15 +36,15 @@
       var cfg = acha(/^Configura/);
       var cmd = acha(/^Comandos$/);
       if (cfg && opts && opts.comandos) {
-        cfg.textContent = 'Configurações e comandos';
+        cfg.textContent = 'Controles'; /* Felipe, 31/12: a tela se chama Controles */
         cfg.onclick = function () {
           opts.comandos();
           var h2 = pa.querySelector('h2');
-          if (h2) h2.textContent = 'Configurações e comandos';
+          if (h2) h2.textContent = 'Controles';
           var L = pa.querySelector('#v8cl');
           if (L && V8.ajustes && !L.querySelector('[data-ajustes-juntos]')) {
             var h3 = document.createElement('h3');
-            h3.textContent = 'Configurações';
+            h3.textContent = 'Imagem, som e acesso';
             h3.setAttribute('data-ajustes-juntos', '1');
             L.appendChild(h3);
             var caixa = document.createElement('div');
@@ -54,7 +54,7 @@
           if (L) Array.prototype.forEach.call(L.querySelectorAll('.v8r > span'), function (sp) {
             if (/^Mochila/.test(sp.textContent)) sp.firstChild.textContent = sp.firstChild.textContent.replace(/^Mochila/, 'Inventário');
           });
-          console.log('pausa: configuracoes e comandos numa tela so');
+          console.log('pausa: controles numa tela so');
         };
       }
       if (cmd) cmd.remove();
@@ -134,15 +134,15 @@
     if (cmd) cmd.style.display = 'none';
     if (cfg && cmd && !cfg.dataset.telaUnica) {
       cfg.dataset.telaUnica = '1';
-      cfg.textContent = 'Configurações e comandos';
+      cfg.textContent = 'Controles'; /* Felipe, 31/12: a tela se chama Controles */
       cfg.onclick = function () {
         cmd.click();
         var h2 = pa.querySelector('h2');
-        if (h2) h2.textContent = 'Configurações e comandos';
+        if (h2) h2.textContent = 'Controles';
         var L = pa.querySelector('#v8cl');
         if (L && V8.ajustes && !L.querySelector('[data-ajustes-juntos]')) {
           var h3 = document.createElement('h3');
-          h3.textContent = 'Configurações';
+          h3.textContent = 'Imagem, som e acesso';
           h3.setAttribute('data-ajustes-juntos', '1');
           L.appendChild(h3);
           var caixa = document.createElement('div');
@@ -152,7 +152,7 @@
         if (L) Array.prototype.forEach.call(L.querySelectorAll('.v8r > span'), function (sp) {
           if (/^Mochila/.test(sp.textContent) && sp.firstChild) sp.firstChild.textContent = sp.firstChild.textContent.replace(/^Mochila/, 'Inventário');
         });
-        console.log('pausa: configuracoes e comandos numa tela so');
+        console.log('pausa: controles numa tela so');
       };
     }
     Array.prototype.forEach.call(c.querySelectorAll('button.o'), function (b, i) {

@@ -5278,7 +5278,7 @@ let bfSpot={x:0,z:0,name:'a fogueira da vila'};
 const _restAt=restAt;
 restAt=function(x,z,name){bfSpot={x,z,name};openBonfire();};
 function openBonfire(){
-  document.getElementById('bfTitle').textContent=bfSpot.name;
+  document.getElementById('bfTitle').textContent=bfSpot.name.charAt(0).toUpperCase()+bfSpot.name.slice(1);/* o nome serve no meio da frase ("a fogueira da vila"); no título começa com maiúscula */
   document.getElementById('bfSub').textContent=
     'Lume '+player.souls+' · vida '+Math.ceil(player.hp)+'/'+player.maxHp+
     ' · o fogo lembra de você';
@@ -5521,11 +5521,11 @@ function updateSky(dt){
     hemi.groundColor.copy(dayCycle.hemiGround);
     hemi.intensity=dayCycle.hemiI*(1-cover*0.18)+cover*dayCycle.daylight*0.14;
     const useSun=dayCycle.sunElev>-0.04;
-    const dirVec=useSun?dayCycle.sunDir:dayCycle.moonDir;
+    const dirVec=dayCycle.luzDe?dayCycle.luzDe():useSun?dayCycle.sunDir:dayCycle.moonDir; // ciclo de 90 min (05b): sol com sombra presa a 8°, lua de 15 a 55°
     celestialLight.color.copy(dayCycle.dir);
     celestialLight.intensity=dayCycle.dirI*(1-cover*0.68);
     celestialLight.position.set(player.pos.x+dirVec.x*95,
-      Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
+      dayCycle.luzDe?dirVec.y*95:Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
     celestialLight.target.position.copy(player.pos);
     celestialLight.target.updateMatrixWorld();
     renderer.toneMappingExposure=dayCycle.exp-cover*0.05;
@@ -6923,7 +6923,9 @@ window.__barathrum3={carryWeight,carryCap,encumbrance,skillValues,toggleSpecial,
 /* ================= CLASSES, DOENÇAS, ECONOMIA, CARMA, CRIME ================= */
 player.classe=null;player.karma=0;player.coins=24;player.diseases=[];
 player.goods={peixe:0,peixeRaro:0,minerio:0,gema:0,ervaMercado:0,cogumelo:0,fruto:0,lenha:0};
-let gameDay=1,lastHourSeen=6.75;
+let gameDay=1,lastHourSeen=6.75,diaRVisto=null;
+/* dia das esperas (05b, V8.diaR): anda um dia a cada 12 minutos reais, como o dia antigo. Loja, comerciante, mercado e doença contam por ele */
+const diaR=()=>typeof V8!=='undefined'&&V8.diaR?V8.diaR():gameDay;
 const CLASSES={
   guerreiro:{name:'Guerreiro',desc:'Força e Resistência. Bloqueio e postura de ferro.',
     bonus:{S:2,E:1},gear:()=>{gainArmor('couro');equipArmor('couro');player.bandage+=2;}},
@@ -7048,7 +7050,7 @@ function buyGood(id){
 function renderMarket(){
   const el=document.getElementById('marketBox');if(!el)return;
   let html='<h2>Praça do Mercado</h2><div class="sub2">10 Lume = 1 alma · você tem '+
-    player.coins+' Lume · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    player.coins+' Lume · carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg</div>';
   for(const id in GOODS){
     const p=market.prices[id],tr=market.trend[id]>0?'▲':market.trend[id]<0?'▼':'—';
     html+='<div class="spRow"><span class="spName">'+GOODS[id].name+
@@ -7185,7 +7187,7 @@ function rotateSmithStock(announce){
     smith.stock.push({id,price:Math.ceil((WEAPONS[id]?260:340)*
       ({comum:1,incomum:1.6,raro:2.6,epico:4.5,lendario:8}[rar]||1)*weatherPriceMul())});
   }
-  smith.nextDay=gameDay+2;
+  smith.nextDay=diaR()+2;
   if(announce)flashPrompt('A forja tem coisa nova. Estoque renovado.');
 }
 rotateSmithStock(false);
@@ -7211,7 +7213,7 @@ const MERCHANT_SPOTS=[['praça do mercado',12.4,12.4],['poço',9.5,11],['capela'
 function spawnMerchantAt(place){spawnMerchant(MERCHANT_SPOTS.find(x=>x[0]===place));}
 function spawnMerchant(forced){
   const spot=forced||MERCHANT_SPOTS[Math.floor(Math.random()*MERCHANT_SPOTS.length)];
-  merchant.active=true;merchant.place=spot[0];merchant.untilDay=gameDay+1;
+  merchant.active=true;merchant.place=spot[0];merchant.untilDay=diaR()+1;
   /* peça única tem dono e não se compra */
   merchant.stock=['falcione','espadaArmar','seax','besta']
     .filter(id=>WEAPONS[id]&&!ownedWeapons.has(id)).slice(0,3)
@@ -7228,7 +7230,7 @@ function spawnMerchant(forced){
   driftMarket(1.12);
 }
 function despawnMerchant(){
-  merchant.active=false;merchant.nextDay=gameDay+3;
+  merchant.active=false;merchant.nextDay=diaR()+3;
   if(merchant.npc)merchant.npc.g.visible=false;
   flashPrompt('O Comerciante da Névoa sumiu. A praça volta ao preço de sempre.');
   driftMarket(0.94);
@@ -7294,7 +7296,7 @@ function renderChest(){
   const el=document.getElementById('chestBox');if(!el)return;
   const cons=['food','water','bandage','herb','arrows','bolts','stones'];
   const names={food:'Comida',water:'Água',bandage:'Curativo',herb:'Erva',arrows:'Flechas',bolts:'Virotes',stones:'Pedras'};
-  let html='<h2>Baú da Cabana</h2><div class="sub2">carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg — o baú resolve o peso</div>';
+  let html='<h2>Baú da Cabana</h2><div class="sub2">carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg — o baú resolve o peso</div>';
   for(const k of cons)
     html+='<div class="spRow"><span class="spName">'+names[k]+'<small>você '+player[k]+' · baú '+chest[k]+'</small></span>'+
       '<button class="eqBtn" data-dep="'+k+'" style="min-width:110px">Guardar</button>'+
@@ -7454,14 +7456,6 @@ updateSystems=function(dt){
   if(!started)return;
   if(dayCycle.hour<lastHourSeen-12){ // virou o dia
     gameDay++;
-    driftMarket(1);
-    if(gameDay>=smith.nextDay)rotateSmithStock(true);
-    if(!merchant.active&&gameDay>=merchant.nextDay)spawnMerchant();
-    else if(merchant.active&&gameDay>merchant.untilDay)despawnMerchant();
-    for(const d of player.diseases)d.left--;
-    const cured=player.diseases.filter(d=>d.left<=0);
-    player.diseases=player.diseases.filter(d=>d.left>0);
-    for(const d of cured)flashPrompt(DISEASES[d.id].name+' passou. O corpo venceu desta vez.');
     if(prison.active){prison.ritualIn--;
       if(prison.ritualIn<=0){
         prison.active=false;
@@ -7475,6 +7469,16 @@ updateSystems=function(dt){
     saveGame();
   }
   lastHourSeen=dayCycle.hour;
+  {const r=diaR();if(diaRVisto===null)diaRVisto=r;else if(r>diaRVisto){diaRVisto=r; // virou o dia das esperas
+    driftMarket(1);
+    if(r>=smith.nextDay)rotateSmithStock(true);
+    if(!merchant.active&&r>=merchant.nextDay)spawnMerchant();
+    else if(merchant.active&&r>merchant.untilDay)despawnMerchant();
+    for(const d of player.diseases)d.left--;
+    const cured=player.diseases.filter(d=>d.left<=0);
+    player.diseases=player.diseases.filter(d=>d.left>0);
+    for(const d of cured)flashPrompt(DISEASES[d.id].name+' passou. O corpo venceu desta vez.');
+  }else if(r<diaRVisto)diaRVisto=r;}
   // doenças cobram
   for(const d of player.diseases){
     if(d.id==='febre'){player.thirst=Math.max(0,player.thirst-dt*0.14);
@@ -7552,8 +7556,10 @@ const SEASONS=[
    price:{fruto:0.65,cogumelo:0.75,ervaMercado:0.8,peixe:0.9},yield:1.6,cold:0.75},
   {id:'cinzas',name:'estação das cinzas',desc:'névoa espessa, corvos, doença no ar',
    price:{ervaMercado:1.35,peixeRaro:1.2,gema:1.15},yield:0.8,cold:1.1}];
-function season(){return SEASONS[Math.floor((gameDay-1)/6)%4];}
-function seasonDay(){return ((gameDay-1)%6)+1;}
+/* com o dia de 90 minutos (05b, 31/12), cada estação dura um dia: o ano de quatro dias fica perto do ritmo de antes (estação de 6 dias de 12 min) */
+const DIAS_ESTACAO=typeof location!=='undefined'&&/[?&]ciclo=antes/.test(location.search)?6:1;
+function season(){return SEASONS[Math.floor((gameDay-1)/DIAS_ESTACAO)%4];}
+function seasonDay(){return ((gameDay-1)%DIAS_ESTACAO)+1;}
 const _driftMarket5=driftMarket;
 driftMarket=function(boost){
   const s=season(),saved={};
@@ -7854,7 +7860,7 @@ function cook(r){
 function renderRecipes(){
   const el=document.getElementById('recipesBox');if(!el)return;
   let html='<h2>Receitas e Ofício</h2><div class="sub2">estação de '+season().name+
-    ' · '+season().desc+' · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    ' · '+season().desc+' · carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg</div>';
   for(const r of RECIPES)
     html+='<div class="spRow"><span class="spName">'+r.name+'<small>'+r.desc+
       ' · você tem '+(player.kit[r.id]||0)+'</small></span>'+
