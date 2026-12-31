@@ -6340,12 +6340,13 @@ function passoDoJogo(dt){
       if(e.boss&&e.state==='chase')showBossBar(e);
       continue;
     }
-    const hideMul=(player.terrain&&player.terrain.hide)?0.45:1;
+    const furto=window.__v8&&window.__v8.furtivo; // passo, carga, postura e mato: 89zzzz-furtividade
     const darkMul=(!player.lit&&(player.darkness||0)>0.4)?1.35:1; // no escuro, o perigo volta
     const nightMul=1+dayCycle.danger*0.28; // à noite eles percebem e caçam melhor
     const fogMul=player.zone==='vila'?Math.max(0.45,1.25-weather.cur.fog*26+weather.cur.clear*0.25):1;
     if(started&&!player.dead&&e.state!=='chase'){
-      if(dist<(e.aggro||11)*hideMul*darkMul*fogMul*nightMul*(window.__v8&&window.__v8.denuncia?window.__v8.denuncia(e):1)){
+      const alcance=(e.aggro||11)*darkMul*fogMul*nightMul*(window.__v8&&window.__v8.denuncia?window.__v8.denuncia(e):1);
+      if(furto?furto.antigo(e,alcance,dist):dist<alcance){
         e.alert=(e.alert||0)+dt*(dist<4?2.2:1.1)*nightMul; // demora a perceber
         if(e.alert>(e.boss?0.35:0.95))e.state='chase';
       }else e.alert=Math.max(0,(e.alert||0)-dt*0.7);

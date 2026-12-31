@@ -69,7 +69,7 @@ if(V8.cemiterio)V8.molde('esqueletos',COPIA=>{
 
     /* ================= DECIDIR ================= */
     acorda(){if(!this.vivo||this.est!=='posto')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.3,1);this.chocalha(.5,1.3);if(this.i===3)this.toca('levanta',.5,.25);for(const o of L.L)if(o!==this&&o.i!==3&&o.vivo&&o.est==='posto'&&!(o.chama>0))o.chama=sorte(.5,1.8);}
-    percebe(d){const a=Math.abs(this.ang());if(d<1.6)return true;/* de frente vê; de costas, só o barulho do passo */return d<this.T.ve*(V8.faro?V8.faro('esqueleto'):1)*(a<1.2?1:.35+.12*Math.min(4,vj));}
+    percebe(d){const a=Math.abs(this.ang());if(d<1.6)return true;/* de frente vê; de costas, só o barulho do passo */const v=this.T.ve;return!!v&&V8.furtivo.sente(this.e,d,a<1.2?v:0,v*.35,v*.12,v*.95,V8.faro('esqueleto'))>0;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip;
       if(this.est==='monte'){this.monte(dt);return;}
       e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;this.giro=0;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>3)e.posture=Math.min(this.T.po,(e.posture??this.T.po)+7*dt);

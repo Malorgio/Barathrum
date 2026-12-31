@@ -15,7 +15,7 @@ if(V8.baixada){
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.35};};
 
   /* o que ele ouve: 0 parado, 1 correndo, rolando ou batendo */
-  const ruido=()=>{const v=V8.ritmo(),n=(player.terrain&&player.terrain.noise)||1;return player.rollT>0?1:player.atkT>0?.75:v>4.2?.9*n:v>1.9?.42*n:v>.4?.15*n:0;};
+  const ruido=()=>player.rollT>0?1:player.atkT>0?.75:Math.min(1.25,.14*V8.furtivo.p);
   const tocha=()=>(player.torchOn||player.weapon==='tochaArma')&&player.torch>0;
   const pisoteia=(pct,x,z,o)=>{const p=player.pos,q=H(p.x-x,p.z-z)||1,dx=(p.x-x)/q,dz=(p.z-z)/q;V8.danoDe&&V8.danoDe(x,z);L.acertos++;let d=V8.vidaRef()*pct/100;parryT=0;
     if(player.blocking&&player.st>0){player.st-=player.maxSt*(o.tira||.3);V8.som('tabua',p.x,p.z,{v:.8,rate:.7});if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;d*=.6;}else d*=.3;}
@@ -51,7 +51,7 @@ if(V8.baixada){
 
   /* ================= DECIDIR ================= */
   const pensa=(_,dt)=>{const b=B;if(!C||dt<=0||!e||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=longeDele(),vivo=!player.dead&&player.zone===Zn;b.t+=dt;b.tM+=dt;b.bl=Math.max(0,b.bl-dt);b.tO+=dt;b.tS+=dt;b.cdP-=dt;b.cdF-=dt;b.cdT-=dt;b.foge-=dt;if(b.est==='espera')b.tE+=dt;e.hurtT=Math.max(0,e.hurtT-dt);
-    /* ouvir: longe o som erra o lugar */const r=vivo?ruido():0;if(r*34>d&&b.clip!=='sino'){const er=Math.min(1.4,d*.045);if(!b.ouv||b.tO>.12){b.ouv={x:p.x+sorte(-er,er),z:p.z+sorte(-er,er)};b.tO=0;}if(b.est!=='caca'){if(b.est==='calmo'){L.visto=1;flashPrompt('O passo parou. Ele ouviu você.');V8.ameacaDe(b.x,b.z);if(b.modo==='parado'||!b.clip)b.cdP=Math.max(b.cdP,1.1);}b.est='caca';}}
+    /* ouvir: longe o som erra o lugar */const r=vivo?ruido():0;if(vivo&&b.est==='calmo')V8.furtivo.anota(e,r*34/Math.max(.1,d),d/4.76,0,r*34/Math.max(.1,d));if(r*34>d&&b.clip!=='sino'){const er=Math.min(1.4,d*.045);if(!b.ouv||b.tO>.12){b.ouv={x:p.x+sorte(-er,er),z:p.z+sorte(-er,er)};b.tO=0;}if(b.est!=='caca'){if(b.est==='calmo'){L.visto=1;flashPrompt('O passo parou. Ele ouviu você.');V8.ameacaDe(b.x,b.z);if(b.modo==='parado'||!b.clip)b.cdP=Math.max(b.cdP,1.1);}b.est='caca';}}
     if(!vivo||H(p.x-P0.X,p.z-P0.Z)>62){if(b.est!=='calmo'){b.est='calmo';b.ouv=null;b.alvo=null;b.troca=6;}}
     e.state=b.est==='caca'?'chase':'patrol';
     if(b.clip){golpe(dt);const m=MOV[b.clip];if(b.t>=m.dur-.02){const era=b.clip;if(era==='fogo'){/* o corpo recuou de verdade */const[x,z]=rot(b,0,-.70);b.x=x;b.z=z;b.p={...b.p,r:[b.p.r[0],b.p.r[1],b.p.r[2]+.70]};b.foge=3.5;}b.mira=null;muda(null,'parado',.45);b.vx=b.vz=b.om=0;if(era==='escuta')b.troca=sorte(6,14);}}

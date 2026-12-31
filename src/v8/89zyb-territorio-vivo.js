@@ -106,11 +106,12 @@ territorio:{
   /* ================= O QUE O JOGADOR MOSTRA ================= cada sinal chama quem ele chama, e o fogo aceso afasta */
   const S=T.sinais={};
   const le=()=>{S.luz=(player.torchOn||player.weapon==='tochaArma')&&player.torch>0?1:0;S.sangue=Math.min(1.5,V8.cheiro?V8.cheiro():0);S.ferido=player.hp<player.maxHp*.4?1:0;S.peso=encumbrance()>1?1:0;
-    S.barulho=clamp((H(player.vel.x,player.vel.z)-3)/3,0,1)*(V8.agachado&&(typeof V8.agachado==='function'?V8.agachado():V8.agachado)?0:1);S.chuva=clamp(weather.cur?weather.cur.rainAmt||0:0,0,1);S.lume=clamp((player.coins-150)/600,0,1);
+    S.barulho=clamp((V8.furtivo.p-3)/3,0,1);S.chuva=clamp(weather.cur?weather.cur.rainAmt||0:0,0,1);S.lume=clamp((player.coins-150)/600,0,1);
     S.fogo=V8.pertoFogo&&V8.pertoFogo()?1:0;S.noite=dayCycle.isNight?1:0;S.farto=player.rested>0&&player.hunger>60?1:0;};
   const FARO={esqueleto:s=>1+.30*s.luz*s.noite+.25*s.barulho+.10*s.sangue,matilha:s=>1+.45*s.sangue+.30*s.ferido+.15*s.barulho-.30*s.luz-.15*s.chuva,javali:s=>1+.35*s.barulho+.15*s.sangue-.20*s.luz,
     urso:s=>1+.50*s.sangue+.15*s.peso-.20*s.luz-.20*s.chuva,fogo:s=>1+.25*s.noite+.15*s.sangue-.35*s.chuva,mercenario:s=>1+.40*s.lume+.20*s.peso};
-  V8.faro=n=>{const f=FARO[n];if(!f||!T.ligado||S.luz===undefined)return 1;const b=T.bandos.find(q=>q.e===n);return clamp(f(S)*(1-.45*S.fogo)*(1-.08*S.farto)*(b?b.modo>0?1.2:b.modo<0?.8:1:1),.45,1.9);};
+  /* por nome, o que a espécie soma; por número, a conta de alcance de 61-vida. De 28 a 31/12 o número caía aqui e dava 1: lobo, urso e criatura da névoa só notavam a um metro */
+  const _faro=V8.faro;V8.faro=(n,e)=>{if(typeof n==='number')return _faro(n,e);const f=FARO[n];if(!f||!T.ligado||S.luz===undefined)return 1;const b=T.bandos.find(q=>q.e===n);return clamp(f(S)*(1-.45*S.fogo)*(1-.08*S.farto)*(b?b.modo>0?1.2:b.modo<0?.8:1:1),.45,1.9);};
 
   /* ================= CORPO ================= */
   const moldura=(x,z,yaw)=>{const F={X:x,Z:z,yaw,rua:null};F.mundo=(a,b)=>{const s=Math.sin(F.yaw),c=Math.cos(F.yaw);return{x:F.X+a*c+b*s,z:F.Z-a*s+b*c};};F.local=(a,b)=>{const s=Math.sin(F.yaw),c=Math.cos(F.yaw);return{x:(a-F.X)*c-(b-F.Z)*s,z:(a-F.X)*s+(b-F.Z)*c};};Object.defineProperty(F,'lar',{get:()=>F.mundo(0,-1)});return F;};
