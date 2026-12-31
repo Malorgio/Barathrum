@@ -108,6 +108,7 @@ dados['negro'] = pacote('negro', arquivos('assets/negro'))  # o Dragão Negro
 dados['ogro'] = pacote('ogro', arquivos('assets/ogro'))  # o Ogro e as peças da pedreira
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
 dados['fantasmas'] = pacote('fantasmas', arquivos('assets/fantasmas'))  # Memória, Eco e Remorso, e as peças dos três lugares
+for _b in sorted(glob.glob('assets/fauna/*.bin')): dados['fauna-' + _b.split('/')[-1][:-4]] = pacote('fauna-' + _b.split('/')[-1][:-4], {'corpo': b64(_b)})  # um bicho por pacote: abre quando o primeiro aparece
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
 dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-salas'))
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
