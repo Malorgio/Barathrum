@@ -1,4 +1,5 @@
 /* ---------- HUD 12 CASAS CENTRALIZADAS (Felipe aprovou 31/12, branch Muse) ----------
+   31/12, depois: ficou com 10 casas (1 a 0); - e = são do minimapa e o Lume sai da barra.
    As caixas quadradas que ja existem (mao esquerda, mao direita, municao,
    tocha, cura, cinto 1-4, montaria, Lume) juntadas lado a lado no centro da
    barra inferior, todas na mesma distancia, mesmo tamanho e mesmo desenho.
@@ -10,8 +11,10 @@
 (function () {
   if (window.__hud12) return;
   window.__hud12 = true;
-  var TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
-  var CODIGOS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal'];
+  /* 10 casas, de 1 a 0 (Felipe, 31/12): - e = ficam com o minimapa (ampliar e esconder, 70-comandos).
+     Antes a barra prendia as duas teclas e o minimapa nunca as recebia. */
+  var TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+  var CODIGOS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'];
 
   var st = document.createElement('style');
   st.id = 'hud-12-casas';
@@ -50,11 +53,9 @@
     barra = document.createElement('div');
     barra.className = 'barra12 rec';
     barra.setAttribute('aria-label', 'Barra de atalhos');
-    casas = [maos[0], maos[1], maos[2], c2[0], c2[1], c4[0], c4[1], c4[2], c4[3], mt, alm];
-    var vazia = document.createElement('div');
-    vazia.className = 'casa-vazia nada';
-    vazia.setAttribute('aria-label', 'Casa vazia');
-    casas.push(vazia);
+    casas = [maos[0], maos[1], maos[2], c2[0], c2[1], c4[0], c4[1], c4[2], c4[3], mt];
+    /* o Lume sai da barra: continua no cinto do inventário. Fora da barra ele voltaria ao canto antigo */
+    alm.style.display = 'none';
     casas.forEach(function (el) { barra.appendChild(el); });
     hx.appendChild(barra);
     rotula();
@@ -87,7 +88,7 @@
     else if (typeof flashPrompt === 'function') flashPrompt('Nada nesse espaço do cinto.');
   }
   function aciona(i) {
-    var nome = ['mao esquerda', 'mao direita', 'municao', 'tocha', 'cura', 'cinto 1', 'cinto 2', 'cinto 3', 'cinto 4', 'montaria', 'lume', 'casa vazia'][i];
+    var nome = ['mao esquerda', 'mao direita', 'municao', 'tocha', 'cura', 'cinto 1', 'cinto 2', 'cinto 3', 'cinto 4', 'montaria'][i];
     console.log('hud12: tecla ' + TECLAS[i] + ' -> ' + nome);
     try {
       if (i === 0) { if (V8.trocaE) V8.trocaE(); else legado('KeyG'); }
@@ -97,7 +98,6 @@
       else if (i === 4) { if (V8.maos4) V8.maos4.usa('curar'); }
       else if (i >= 5 && i <= 8) cinto(i - 5);
       else if (i === 9) legado('KeyO');
-      /* 10 Lume e 11 casa vazia: sem acao, so a casa na barra */
     } catch (err) { console.warn('hud12: acao falhou', err); }
   }
   addEventListener('keydown', function (e) {
@@ -112,10 +112,10 @@
     e.stopImmediatePropagation();
     aciona(i);
   }, true);
-  if (window.V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
+  if (window.V8) V8.hud12 = { casas: 10, atalhos: TECLAS.slice(), aciona: aciona };
   else {
     var tv = setInterval(function () {
-      if (window.V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
+      if (window.V8) { V8.hud12 = { casas: 10, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
     }, 250);
     setTimeout(function () { clearInterval(tv); }, 120000);
   }
