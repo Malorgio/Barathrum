@@ -75,6 +75,10 @@ html body .mz .c .q,html body .mz .ci .c.reserva-lume .q{right:6px;bottom:4px;fo
    e o mesmo corpo do título do Inventário. O nome do lugar no loading, o logo e as cartas não são títulos de tela. */
 html body #v8pausa h2,html body :is(#specialBox,#skillBox,#journalBox,#bestBox,#recipesBox,#chestBox,#bonfireBox) h2,html body #v8bf h3{font:400 38px/44px var(--b-f-titulo)!important;letter-spacing:0!important;text-transform:none!important;font-variant:normal!important;text-indent:0!important}
 html body #tt h1.h{font:400 4.2vh/1.15 var(--b-f-titulo)!important;letter-spacing:0!important;text-transform:none!important}
+/* receitas: o nome da receita escolhida na letra dos nomes da ficha */
+html body #recipesBox .rd h3{font-family:var(--b-f-titulo)!important;letter-spacing:0!important;text-transform:none!important}
+/* criação: o nome e a classe na mesma letra do nome na tela de Personagem */
+html body #crName,html body #classPanel .v8cl h3,html body #classPanel .v8cf h4{font-family:var(--b-f-titulo)!important;letter-spacing:0!important}
 
 /* modal pequeno: o botão em foco aparece (antes Sim e Não ficavam iguais, e o foco não se via) */
 html body .v8conf::before{display:none!important;content:none!important}/* sem o losango em cima (Felipe, 31/12) */

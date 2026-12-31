@@ -1,4 +1,4 @@
-# Auditoria de UX/UI e game design, etapa 1
+# Auditoria de UX/UI e game design, etapas 1 e 2
 
 31/12/2026, branch `interface/auditoria-ux` (a partir da `main` fe49434, com o teto de 30 quadros). O Mac estava desconectado: as fotos são do jogo rodando na nuvem (Electron 33, swiftshader) em 1440×900 a 2x, o tamanho do MacBook Air M1 em tela cheia, e em 1440×847, a área útil de uma janela do app no mesmo Mac. Fotos de antes e depois em `previas/auditoria-ux/`. Design system em `docs/DESIGN-SYSTEM.md`.
 
@@ -12,7 +12,7 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 |---|---|---:|---:|---|
 | 1 | Abertura (Malorgio Games, logo em brasa, lago) | 8 | 8 | não mexida; o vídeo tem Malorgio Games de 0 a 5,5 s e o lago a partir de 12,5 s; a sincronia do logo vivo só se prova no Mac |
 | 2 | Menu principal | 7,5 | 7,5 | foco legível e calmo; nomes do menu diferem do pedido (ver Decisões) |
-| 3 | Criação de personagem | — | — | etapa 2 |
+| 3 | Criação de personagem | 7,5 | 8 | lista à esquerda, corpo no centro, teclas no pé; nome e classe passam à Alegreya |
 | 4 | HUD de exploração | 3 | 8,5 | casas sem desenho, massa no canto, números cortados, × nas vazias: corrigido; 10 casas |
 | 5 | HUD de combate | — | — | etapa 2 (o PR #33 mexe no aviso de golpe) |
 | 6 | Inventário | 7 | 8,5 | ficha alinhada, montaria com borda, quantidades numa letra, Delete pergunta antes |
@@ -25,7 +25,10 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 | 13 | Loading e carta de item | — | — | etapa 2 |
 | 14 | Fogueira | 7 | 7,5 | lista clara; título passa à Alegreya |
 | 15 | Fragmentos (diário) | 7 | 7,5 | título passa à Alegreya; tecla "J fechar" no pé |
-| 16 | Bestiário, receitas, morte, créditos | — | — | fotografados em parte; etapa 2 |
+| 16 | Receitas e ofício | 6,5 | 7,5 | "carga 17.9/90kg" virou "carga 17,9 de 90 kg" (também no baú e na mochila antiga); nome da receita em Alegreya |
+| 17 | Bestiário | 7 | 7 | estado vazio claro; não mexido |
+| 18 | Telas do título (Carregar, Vídeo, Áudio, Controles, Quem fez) | 7 | 7,5 | títulos em Alegreya; Controles em quatro colunas de letra pequena (ver Pendências) |
+| 19 | Morte ("A névoa te levou") | — | — | refeita no PR #41, em Cinzel e caixa alta a pedido de Felipe: exceção à regra dos títulos; não mexida aqui |
 
 ## Traços de amadorismo e funções sem papel
 
@@ -60,6 +63,11 @@ Nota de 0 a 10, contra o piso de Dark Souls Remastered. "—" quer dizer que a t
 2. **Nomes do menu principal.** O jogo tem Continuar (com save), Novo Jogo, Carregar, Opções (Vídeo, Áudio, Controles, Acessibilidade e Quem fez) e Sair. O pedido lista Personagem, Configurações e Créditos. Renomear Opções para Configurações e pôr Créditos na primeira lista é uma mudança pequena; "Personagem" no menu principal precisa de definição (hoje a escolha de vida fica em Carregar).
 
 ## Pendências honestas
+
+- Etapa 2 feita só em parte: HUD de combate (aviso de golpe no PR #33), loading e carta de item (a foto chega depois da passagem: o swiftshader é lento demais para pegar a carta), livros, baús e estados de frio, fome e doença ainda sem prova em tela.
+- Controles no título: quatro colunas com letra de 11 a 12 px; no Mac conferir se lê bem.
+- Números da barra sobre areia clara: legíveis pela sombra, mas fracos; conferir no deserto no Mac.
+- O PR #41 também mexe em `game-source.html`, em outras linhas (título da Fogueira e textos de carga aqui).
 
 - Não provado em tela nesta etapa: criação de personagem, HUD de combate, loading e carta de item, livros e baús, morte, frio e doença, créditos.
 - Não testado com mouse de verdade: arrastar no inventário, no cinto e na barra. O código de arrastar não mudou.
