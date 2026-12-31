@@ -151,7 +151,22 @@ A noite é a aprovada em 25/12 (mesmos valores da tabela antiga às 19h36, 0h e 
 
 **Para o código:** `V8.ciclo` é o `DayNightCycleManager`: `setTimeNormalized(0..1)`, `setTimeScale(k)`, `setPhase(id)`, `onPhaseChange(fn)`, `onArtificialLightsToggle(fn)`, `luzes` (0 a 1). Nada aloca memória por quadro.
 
-**Efeito no jogo:** o dia ficou 7,5 vezes mais longo. Tudo o que conta horas ou dias anda mais devagar em tempo real: a lua troca de fase a cada 1,5 h de jogo (ciclo de 12 dias = 18 h), a caravana de três dias leva 4,5 h, fome e fogo que contam horas duram mais.
+**Efeito no jogo (revisado em 31/12).** O dia ficou 7,5 vezes mais longo. O que conta segundos não mudou: fome, sede, cansaço, frio do corpo, sangramento e a troca de clima (4 a 8 minutos reais). O que contava dias foi separado em dois relógios:
+
+- **Esperas, no ritmo de antes** (`V8.agoraR()` e `V8.diaR()`, em 05b: um dia a cada 12 minutos reais; dormir e esperar somam as horas puladas, a régua de teste não). Continuam com a mesma duração real de antes:
+
+| O quê | Arquivo | Antes, em tempo real | Sem o ritmo seria |
+|---|---|---|---|
+| Inimigo morto volta (4 a 8 dias) | 62-ecologia | 48 a 96 min | 6 a 12 h |
+| Bicho repovoa (cervo 3, lobo 5, urso 12 dias), fome da matilha, carcaça fresca/passada/podre | 62-ecologia | 36 min a 2,4 h | 4,5 a 18 h |
+| Território limpo fica vazio, bando muda de lugar a cada 4 dias, cavaleiro errante se cura | 89zyb | dias × 12 min | dias × 90 min |
+| Ferreiro troca o estoque (2 dias), mascate vem a cada 3 e fica 1, mercado oscila por dia, lojas repõem por dia, escudos por semana, estoque das praças | game-source, 74-mercado, 89lh, 89h, 89zzm | 24 min a 84 min | 3 a 10,5 h |
+| Doença dura N dias (a infecção tira vida por segundo) | game-source | N × 12 min | N × 90 min |
+| Osso quebrado (8 dias), toxina (cai 15 por dia), curativo, isca, vela, pálida, incenso | 89ln, 89f, 89ld, 89le, 89h, 89zzm, 89zz5 | 96 min o osso | 12 h o osso |
+| Comida que estraga, brasa da caixa (1 dia), lenha molhada (12 h), fogueira que queima, frio que conta horas, galho e erva que rebrotam | 72-inventario, 89lm, 86-fogo, 89ll, 89zzm, 89c | dias × 12 min | dias × 90 min |
+
+- **Calendário, em dias de 90 minutos** (não mudou): estações (6 dias cada), fase da lua (ciclo de 12 dias), caravana e barco que saem em dias certos, conversa e favor "uma vez por dia", pagamento do dia, luto, boato, prisão e ritual, Tormento (a cada 3 e 9 noites), fantasmas que voltam "na outra noite", constelação do mês. Em tempo real ficaram 7,5 vezes mais longos: estação de 9 h, lua de 18 h, caravana a cada 4,5 h.
+- **Ficou de fora de propósito:** o Carmesim e o Dragão Negro voltam meio dia depois de fugir (`88zc`, `88zh`); agora são uns 50 minutos reais em vez de 6. Os dois arquivos estão no PR #33 (aviso de golpe); mexer agora daria conflito.
 
 **Ainda falta:** medir o FPS no M1 (a conta nova é pequena: umas 25 operações por pixel do céu e nenhuma malha ou passo novo); conferir no Mac o Dragão Negro e Aldermere à noite e na hora azul.
 

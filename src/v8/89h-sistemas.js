@@ -5,7 +5,7 @@
    olho. Nenhum visual, modelo, textura ou HUD novo: só regra, texto e input. */
 sistemas:{
   const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),hyp=Math.hypot,R=Math.random;
-  const hoje=()=>gameDay+dayCycle.hour/24;
+  const hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   const det=(a,b)=>{let x=Math.sin(a*127.1+b*311.7)*43758.5453;return x-Math.floor(x);};
 
   /* ================= 1. PRAÇAS: SOBRA, FALTA, ESTAÇÃO, REPUTAÇÃO =================
@@ -22,7 +22,7 @@ sistemas:{
   const ESTACAO_FATOR={inverno:{comida:1.35,peixe:1.2,sal:1.15},colheita:{comida:.8,grao:.7},degelo:{peixe:.9,sal:.9},cinzas:{erva:1.1}};
   const categoria=k=>/peixe/.test(k)?'peixe':/sal/.test(k)?'sal':/grao|farinha|pao/.test(k)?'comida':/^(k:)?(sec_|prep_)/.test(k)?'erva':null;
   /* estoque da praça anda com o dia, determinístico: mesma praça, mesmo dia, mesmo preço */
-  const estoquePraca=(cidade,k)=>{const p=PRACAS[cidade];if(!p)return 6;let e=4+Math.floor(det(gameDay,k.length*7+k.charCodeAt(2))*8);
+  const estoquePraca=(cidade,k)=>{const p=PRACAS[cidade];if(!p)return 6;let e=4+Math.floor(det(V8.diaR(),k.length*7+k.charCodeAt(2))*8);
     if(p.sobra.test(k))e+=6;if(p.falta.test(k))e-=4;return clamp(e,0,16);};
   const precoPraca=(cidade,k,vende,e)=>{
     const p=PRACAS[cidade]||PRACAS.vila;const q=V8.preco(k,vende,e);let m=p.base;const motivos=[];

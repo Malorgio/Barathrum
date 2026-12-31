@@ -148,4 +148,27 @@
       _ad(dh*DAY_LENGTH/24);ciclo.tick();};
     sampleDay();
   }
+
+  /* ---- RITMO: o relógio das esperas ----
+     O dia ficou 7,5 vezes mais longo, mas fome, sede e cansaço já contam segundos de verdade. As esperas
+     que contavam dias (inimigo que volta, bicho que repovoa, loja que repõe, doença, osso quebrado, toxina,
+     comida que estraga, brasa, lenha, fogueira, frio) foram afinadas com o dia de 12 minutos. Elas passam a
+     ler este relógio, que anda um dia a cada 12 minutos reais, como antes; dormir e esperar somam as horas
+     puladas, como antes. O calendário (gameDay, hora, estação, lua, caravana, conversa do dia) não muda.
+     V8.agoraR(): dias, com fração · V8.diaR(): dia inteiro · com ?ciclo=antes os dois são o calendário. */
+  {const DIA_VELHO=720;let R=null,ultDia=gameDay,proprio=false;
+   const cal=()=>gameDay+dayCycle.hour/24;
+   if(ciclo.ativo){
+     V8.agoraR=()=>{if(R===null)R=cal();if(gameDay<ultDia)R=cal();ultDia=gameDay;return R;};
+     V8.diaR=()=>Math.floor(V8.agoraR());
+     /* o tempo que corre, na velocidade da régua de teste também */
+     const _ad=advanceDay;advanceDay=function(dt){if(dt>0){V8.agoraR();R+=Math.min(dt*ciclo.timeScale,DUR*.45)/DIA_VELHO;}return _ad(dt);};
+     /* as horas puladas (dormir, descansar, esperar) contam como antes; a régua e o console de teste não */
+     const _sh=setDayHour;setDayHour=function(h){V8.agoraR();const de=dayCycle.hour,r=_sh(h);if(!proprio&&typeof started!=='undefined'&&started){R+=(((dayCycle.hour-de)%24)+24)%24/24;}return r;};
+     const _tn=ciclo.setTimeNormalized,_tp=ciclo.setPhase;
+     ciclo.setTimeNormalized=function(x){proprio=true;try{return _tn.call(this,x);}finally{proprio=false;}};
+     ciclo.setPhase=function(id){proprio=true;try{return _tp.call(this,id);}finally{proprio=false;}};
+   }else{V8.agoraR=cal;V8.diaR=()=>gameDay;}
+   const _se=V8.saveExtra;V8.saveExtra=()=>({...(_se?_se():{}),ritmo:+V8.agoraR().toFixed(4)});
+   const _ax=V8.applyExtra;V8.applyExtra=v=>{if(_ax)_ax(v);if(!ciclo.ativo)return;const q=+(v&&v.ritmo);ultDia=gameDay;R=Number.isFinite(q)&&q>=cal()-1e-6?q:cal();};}
 }

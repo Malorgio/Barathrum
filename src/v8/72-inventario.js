@@ -2,7 +2,7 @@
    Bíblia de itens, bolsa em grade, corpo com dezessete encaixes, comida que estraga
    e coisas que caem no chão como coisas: peso, pouso, ficam onde ficaram. */
 {
-  const {clamp,mix}=V8,hyp=Math.hypot,R=Math.random,hoje=()=>gameDay+dayCycle.hour/24;
+  const {clamp,mix}=V8,hyp=Math.hypot,R=Math.random,hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   /* ================= PEÇAS DO CORPO ================= */
   /* nome, encaixe, kg, valor, proteção, calor, raridade, forma no corpo, carga, fala do vale */
   const PE=V8.PECAS={

@@ -2,7 +2,7 @@
    Itens em 89ld. Sem nada na bolsa acende-se como sempre; o isqueiro encurta a demora, a caixa a tira.
    A brasa da caixa vive um dia por sopro. Lenha cortada na chuva vem molhada e seca ao pé de um fogo em doze horas. */
 {
-  const n=k=>player.kit['con_'+k]||0,fe=t=>flashPrompt(t),hoje=()=>gameDay+dayCycle.hour/24,E={brasa:0,seca:0,ult:0,teve:0,aviso:0};
+  const n=k=>player.kit['con_'+k]||0,fe=t=>flashPrompt(t),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,E={brasa:0,seca:0,ult:0,teve:0,aviso:0};
   const fogo=()=>V8.pertoFogo&&V8.pertoFogo(),viva=()=>n('caixaFogo')>0&&E.brasa>hoje();
   V8.fogoMao={E,viva,
     demora:()=>viva()?0:n('isqueiro')>0&&player.wet<45?.4:1,

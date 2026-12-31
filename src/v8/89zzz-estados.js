@@ -4,7 +4,7 @@
    Quem mudar um número aqui muda o texto junto. */
 estados:{
   const O=V8.oficio,A=V8.apuro;if(!V8.hud||!O||!A){console.warn('estados sem base');break estados;}
-  const {clamp,ss}=V8,H=Math.hypot,hoje=()=>gameDay+dayCycle.hour/24,falta=d=>{const h=Math.max(1,Math.round((d-hoje())*24));return h>=24?Math.round(h/24)+(Math.round(h/24)===1?' dia':' dias'):h+(h===1?' hora':' horas');};
+  const {clamp,ss}=V8,H=Math.hypot,hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */,falta=d=>{const h=Math.max(1,Math.round((d-hoje())*24));return h>=24?Math.round(h/24)+(Math.round(h/24)===1?' dia':' dias'):h+(h===1?' hora':' horas');};
   if(!Number.isFinite(player.calor))player.calor=0;
 
   /* ================= CALOR ================= dunas, deserto rochoso e planície da cinza. Sobe com sol, corrida e roupa quente; sombra, água e noite tiram */
