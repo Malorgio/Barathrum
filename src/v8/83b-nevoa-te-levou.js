@@ -8,13 +8,13 @@
 {
   const T={preto:[.1,2.6],junta:[.7,2.4],desfaz:4.4,leva:2.2,adianta:1.2,escuro:.45,abre:1.5},COR='#d9584a';
   const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ss=(a,b,v)=>{v=clamp((v-a)/(b-a));return v*v*(3-2*v);};
-  const D=document.getElementById('death'),letra=D.querySelector('.logo'),FRASE=letra.textContent.trim();
+  const D=document.getElementById('death'),letra=D.querySelector('.logo'),FRASE=letra.textContent.trim().toLocaleUpperCase('pt-BR');/* Cinzel em caixa alta: escolha de Felipe, 31/12 */
   const css=document.createElement('style');css.textContent=`
   body #death{background:none!important;transition:none;pointer-events:none}
   body #death .logo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);font-size:1px!important}
   #v8nevoa{position:fixed;inset:0;z-index:70;display:none;cursor:none;touch-action:none}
   #v8nevoa canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  #v8nevoa p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:400 min(12.5vh,11.5vw)/1.1 Alegreya,Georgia,serif;color:${COR}}`;
+  #v8nevoa p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;text-align:center;font:600 min(11vh,7.4vw)/1.1 Cinzel,serif;letter-spacing:.06em;text-indent:.06em;color:${COR}}`;
   document.head.appendChild(css);
   const veu=document.createElement('div');veu.id='v8nevoa';veu.setAttribute('aria-hidden','true');document.body.appendChild(veu);
 
@@ -73,13 +73,13 @@ void main(){
     cv.addEventListener('webglcontextlost',()=>{cv.remove();if(G&&G.cv===cv)G=null;});veu.replaceChildren(cv);return{cv,gl,U,w:0,h:0};};
   /* a frase em três nitidezes: letra, bafo e nuvem, uma por canal */
   const escreve=()=>{const{cv,gl,U}=G,W=innerWidth,Hh=innerHeight,k=Math.min(devicePixelRatio||1,1.5,2200/W);G.w=W;G.h=Hh;cv.width=Math.round(W*k);cv.height=Math.round(Hh*k);
-    const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),fonte=q=>'400 '+q+'px Alegreya,Georgia,serif';g.font=fonte(100);const larg=g.measureText(FRASE).width/100,q=Math.min(Hh*.125,W*.86/larg)*k,pad=q*1.2;
-    c.width=Math.ceil(larg*q+pad*2);c.height=Math.ceil(q*1.2+pad*2);const X=c.width/2,Y=c.height/2,o=new Uint8Array(c.width*c.height*4);
-    [0,.10,.34].forEach((b,i)=>{g.fillStyle='#000';g.shadowColor='transparent';g.fillRect(0,0,c.width,c.height);g.font=fonte(q);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';
-      if(b){/* só a sombra entra no quadro: borrão que todo navegador tem */g.shadowColor='#fff';g.shadowBlur=q*b;g.shadowOffsetX=c.width*2;g.fillText(FRASE,X-c.width*2,Y);if(i===2)g.fillText(FRASE,X-c.width*2,Y);g.shadowOffsetX=0;g.shadowBlur=0;}else g.fillText(FRASE,X,Y);
+    const c=document.createElement('canvas'),g=c.getContext('2d',{willReadFrequently:true}),fonte=q=>{g.font='600 '+q+'px Cinzel,serif';g.letterSpacing=(q*.06).toFixed(2)+'px';};fonte(100);const larg=g.measureText(FRASE).width/100,q=Math.min(Hh*.11,W*.86/larg)*k,fumo=q*1.136/* a fumaça segue o tamanho aprovado, que era o da letra anterior */,pad=fumo*1.2;
+    c.width=Math.ceil(larg*q+pad*2);c.height=Math.ceil(q*1.2+pad*2);const X=c.width/2+q*.03,Y=c.height/2+q*.35/* meio da maiúscula */,o=new Uint8Array(c.width*c.height*4);
+    [0,.10,.34].forEach((b,i)=>{g.fillStyle='#000';g.shadowColor='transparent';g.fillRect(0,0,c.width,c.height);fonte(q);g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle='#fff';
+      if(b){/* só a sombra entra no quadro: borrão que todo navegador tem */g.shadowColor='#fff';g.shadowBlur=fumo*b;g.shadowOffsetX=c.width*2;g.fillText(FRASE,X-c.width*2,Y);if(i===2)g.fillText(FRASE,X-c.width*2,Y);g.shadowOffsetX=0;g.shadowBlur=0;}else g.fillText(FRASE,X,Y);
       const d=g.getImageData(0,0,c.width,c.height).data;for(let p=0;p<d.length;p+=4)o[p+i]=d[p];});
     gl.activeTexture(gl.TEXTURE0);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,c.width,c.height,0,gl.RGBA,gl.UNSIGNED_BYTE,o);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
-    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.B2,q);gl.uniform4f(U.B,cv.width/2,cv.height/2,c.width,c.height);};
+    gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.B2,fumo);gl.uniform4f(U.B,cv.width/2,cv.height/2,c.width,c.height);};
   /* t: tempo da morte; sai: quando a letra começou a se desfazer; leva: em quanto tempo; claro: 0 a 1, a vista voltando */
   const pinta=(t,sai=T.desfaz,leva=T.leva,claro=0)=>{const K=Math.max(clamp((t-T.preto[0])/(T.preto[1]-T.preto[0])),t>=sai?ss(sai,sai+leva*.5,t):0)*(1-claro),J=clamp((t-T.junta[0])/(T.junta[1]-T.junta[0])),F=clamp((t-sai)/leva),calmo=document.body.classList.contains('v8cal');
     if(!falhou&&!calmo)try{if(!G)G=monta();if(G.w!==innerWidth||G.h!==innerHeight)escreve();const{gl,U}=G;veu.style.background='none';gl.uniform1f(U.t,t);gl.uniform1f(U.K,K);gl.uniform1f(U.J,F>=1?0:J);gl.uniform1f(U.F,F);gl.drawArrays(gl.TRIANGLES,0,3);return;}
@@ -117,5 +117,5 @@ void main(){
     const iv=setInterval(()=>{const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean),b=!!(g&&g.buttons.some(q=>q&&q.pressed));if(b&&!pad)adianta();pad=b;if(!acordou&&agora()>=sai+leva+1)quadro();},60);
     addEventListener('keydown',tecla,true);addEventListener('pointerdown',toque,true);corre={fim};veu.style.pointerEvents='auto';veu.style.display='block';laco();};
   V8.nevoaLevou={T,CAMA,pinta,sopra,veu,FRASE,get modo(){return falhou?'simples':G?'fumaça':'parado';}};
-  if(document.fonts&&document.fonts.load)document.fonts.load('400 40px Alegreya',FRASE).then(()=>{if(G)G.w=0;}).catch(()=>{});
+  if(document.fonts&&document.fonts.load)document.fonts.load('600 40px Cinzel',FRASE).then(()=>{if(G)G.w=0;}).catch(()=>{});
 }
