@@ -14,18 +14,18 @@ donos = r"""const T=V8.territorio;if(!window.__DON){const L=[];for(let i=-56;i<5
 (T.MARCA||[]).forEach((q,k)=>{const d=T.dono(5000+k,0);if(d)L.push({i:5000+k,j:0,e:d.e,x:d.x,z:d.z,hora:d.hora,b:d.b});});
 /* ordem que espalha espécie e lugar: por espécie, um de cada vez */const G={};for(const d of L)(G[d.e]=G[d.e]||[]).push(d);for(const k in G)G[k].sort((a,b)=>((a.i*7919+a.j*104729)%997)-((b.i*7919+b.j*104729)%997));const O=[];for(let r=0;O.length<L.length;r++)for(const k of Object.keys(G).sort())if(G[k][r])O.push(G[k][r]);window.__DON=O;}"""
 
-def terr(s, b):
+def terr(s, b, S=None, NL=None, TOP=0):
     js = donos + r"""
-const S=%d,FA=%d,B0=%d,NL=%d;const meus=__DON.filter((_,k)=>k%%S===FA).slice(B0*NL,B0*NL+NL);const out=[];
-for(const d of meus){try{T.recolheTudo();const c=T.cel(d.i,d.j);c.vz=0;c.m=0;T.andou=1e4;setDayHour(d.hora==='n'?23.2:11);
+const S=%d,FA=%d,B0=%d,NL=%d,TOP=%d;const meus=(TOP?__DON.slice(0,TOP):__DON).filter((_,k)=>k%%S===FA).slice(B0*NL,B0*NL+NL);const out=[];
+for(const d of meus){try{T.recolheTudo();const c=T.cel(d.i,d.j);c.vz=0;c.m=0;T.andou=1e4;for(const h of[d.hora==='n'?23.2:11,11,23.2,6.5,19]){setDayHour(h);if(!T.naHora||T.naHora(d))break;}
  let p=null;for(let k=0;k<16&&!p;k++){const a=k*.393,X=d.x+Math.sin(a)*118,Z=d.z+Math.cos(a)*118;if(groundH(X,Z)>V8.ilha.MAR+1&&!terrainAt('vila',X,Z).water)p=[X,Z];}
  if(!p){out.push({d:d.e,i:d.i,j:d.j,nada:'sem lugar para chegar'});continue;}const yaw=Math.atan2(p[0]-d.x,p[1]-d.z);await vaiA(p[0],p[1],yaw);camYaw=player.yaw=yaw;camPitch=.1;
- let t=performance.now(),b=null;while(!(b=T.bandos.find(q=>q.i===d.i&&q.j===d.j))&&performance.now()-t<12000){T.andou=1e4;await w2(300);}
+ let t=performance.now(),b=null;while(!(b=T.bandos.find(q=>q.i===d.i&&q.j===d.j))&&performance.now()-t<16000){T.andou=1e4;await w2(300);}
  if(!b){out.push({d:d.e,i:d.i,j:d.j,x:d.x|0,z:d.z|0,nada:'nao nasceu',bandos:T.bandos.map(q=>q.e)});continue;}
  t=performance.now();while(!b.corpos().some(q=>q&&q.e)&&performance.now()-t<15000)await w2(250);await w2(2500);
  const so=b.corpos().filter(q=>q&&q.e).map(q=>q.e);window.__TERR=1;const r=mede('terr '+d.e+' '+d.i+','+d.j,230,so);window.__TERR=0;
  out.push({d:d.e,b:d.b,i:d.i,j:d.j,x:d.x|0,z:d.z|0,corpos:so.length,n:r.n,sus:r.sus,mira:r.mira,nova:r.nova,er:r.er});}catch(e){out.push({d:d.e,i:d.i,j:d.j,erro:String(e.message||e).slice(0,160)});}}
-T.recolheTudo();return JSON.stringify({total:__DON.length,fatia:FA,lote:B0,out});""" % (TS, s, b, LOTE)
+T.recolheTudo();return JSON.stringify({total:__DON.length,fatia:FA,lote:B0,out});""" % (S or TS, s, b, NL or LOTE, TOP)
     return {'js': js, 't': 100}
 
 fixos = r"""const pt=p=>p&&isFinite(p.X)?[p.X,p.Z]:p&&isFinite(p.x)?[p.x,p.z]:null;const F=[];const add=(n,p,h)=>{const q=pt(p);if(q)F.push([n,q[0],q[1],h]);};
@@ -54,11 +54,23 @@ def foto(k):
 def resumo():
     return {'js': "return JSON.stringify({mira:__MIRA,sus:__SUS.length,tipos:__SUS.reduce((a,s)=>(a[s.tipo+(s.terr?'-terr':'')]=(a[s.tipo+(s.terr?'-terr':'')]||0)+1,a),{}),er:__er.slice(0,5)});", 't': 100}
 
+import sys
 R = {}
-for s in range(TS):
+if '2' in sys.argv[1:]:
+    ITENS = r"""const L=interactables.filter(it=>it.zone==='vila'&&it.mesh&&!it.loot&&Math.hypot(it.x,it.z)<700).map(it=>[it.x,it.z]);const G=[];for(const p of L)if(!G.some(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<60))G.push(p);const out=[];
+for(const[x,z]of G.slice(%d,%d)){setDayHour(11);await vaiA(x+2,z+2,0);await w2(7000);out.push(mede('itens '+Math.round(x)+','+Math.round(z),70));}return JSON.stringify({grupos:G.length,reassentados:V8.itensReassentados,out});"""
+    def itens(b, n=4):
+        return {'js': ITENS % (b * n, b * n + n), 't': 100}
+    def ukh(nome, x, z):
+        return {'n': nome, 'js': 'setDayHour(11);await vaiA(%d,%d,0.6);camYaw=player.yaw=0.6;camPitch=.25;await w2(4000);const r=mede("%s",40);return JSON.stringify(r);' % (x, z, nome), 't': 400}
+    for s2 in range(2):
+        R['enterrados2-terr-%d' % s2] = [ini()] + [terr(s2, b, S=2, NL=5, TOP=44) for b in range(5)] + [resumo()]
+    R['enterrados2-lutas'] = [ini()] + [fixo(b) for b in range(6)] + [resumo()] + [foto(k) for k in range(4)]
+    R['enterrados2-itens'] = [ini()] + [itens(b) for b in range(5)] + [resumo()] + [foto(k) for k in range(8)] + [ukh('ukh-oasis', 4010, 2230), ukh('ukh-cova', 4215, 2485)]
+for s in (range(TS) if not R else []):
     R['enterrados-terr-%d' % s] = [ini()] + [terr(s, b) for b in range(6)] + [resumo()]
-R['enterrados-lutas'] = [ini()] + [fixo(b) for b in range(6)] + [resumo()] + [foto(k) for k in range(6)]
-for s in range(LS):
+if not R or 'enterrados-terr-0' in R: R['enterrados-lutas'] = [ini()] + [fixo(b) for b in range(6)] + [resumo()] + [foto(k) for k in range(6)]
+for s in (range(LS) if 'enterrados-lutas' in R else []):
     R['enterrados-lugares-%d' % s] = [ini()] + [lugar(s, b) for b in range(8)] + [resumo()] + [foto(k) for k in range(6)]
 for nome, passos in R.items():
     json.dump({'antes': 2500, 'busca': 'cena=4500,-2700&hora=11', 'passos': passos}, open(os.path.join(N, nome + '.json'), 'w', encoding='utf8'), ensure_ascii=False)
