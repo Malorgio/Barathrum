@@ -33,7 +33,7 @@
     const B=window.__barathrum73,P=B&&B.perf,m1=settings.quality==='m1'&&T.liga&&P;
     if(m1){P.acc=0;P.n=0;}/* a regra antiga (média < 27 ms para subir) fica parada enquanto o teto vale */
     _us(dt);
-    if(!m1)return;
+    if(!m1||V8.meioPasso)return;/* quadro demorado anda em vários passos: conta uma vez */
     const now=performance.now(),ms=gT?now-gT:0;gT=now;
     if(!started){ini=0;return;}if(!ini)ini=now;
     if(now-ini<20000||ms<=0||ms>150)return;/* carga e os primeiros 20 s não contam, como na regra antiga */
