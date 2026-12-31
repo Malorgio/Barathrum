@@ -17,18 +17,18 @@
   css.textContent = [
     /* mesma largura/respiro da mochila aprovada, fonte do jogo */
     '#marketBox{width:min(1240px,97vw)!important;font-family:var(--cm-f-serif)!important}',
-    '.v8m{grid-template-columns:minmax(0,1fr) 400px!important;column-gap:72px!important;',
+    '.v8m{grid-template-columns:506px 444px!important;column-gap:42px!important;justify-content:center;',
     'font-family:var(--cm-f-serif)!important}',
     '.v8m h2,.v8m .ca p,.v8m .ab,.v8m .co{font-family:var(--cm-f-serif)!important}',
     /* esquerda: grade de itens igual à mochila (5 colunas, slot quadrado) */
     '.v8m .v8li{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));',
-    'gap:10px;max-height:calc(94vh - 210px)!important;overflow:auto;padding:2px 6px 2px 2px}',
+    'grid-template-columns:repeat(5,92px)!important;grid-auto-rows:92px;gap:8px;max-height:500px!important;overflow:auto;padding:4px}',
     '.v8m .v8li>p{grid-column:1/-1}',
     '.v8m .v8l{position:relative;display:flex!important;align-items:center;justify-content:center;',
     'aspect-ratio:1;min-height:0!important;width:auto!important;padding:10px 10px 26px!important;',
-    'background:rgba(9,8,7,.58)!important;border:0!important;',
-    'box-shadow:inset 0 0 0 1px rgba(161,139,101,.17)!important;font-family:var(--cm-f-serif)!important}',
-    '.v8m .v8l img{width:auto!important;height:auto!important;max-width:88%;max-height:88%;object-fit:contain}',
+    'background:rgba(7,7,6,.5)!important;border:0!important;',
+    'box-shadow:inset 0 0 0 1px rgba(205,191,159,.1)!important;font-family:var(--cm-f-serif)!important}',
+    '.v8m .v8l img{position:absolute;inset:7%;width:86%!important;height:86%!important;object-fit:contain;filter:brightness(1.12) drop-shadow(0 2px 3px #000)}',
     /* nome sai do slot (fica no display); preço vira rodapé do slot */
     '.v8m .v8l>span:not(.pr){display:none!important}',
     '.v8m .v8l .pr{position:absolute;left:0;right:0;bottom:5px;text-align:center!important;',
@@ -44,22 +44,20 @@
     '.v8m .v8l.r-epico::before{border-bottom-color:#e08a34}',
     '.v8m .v8l.r-lendario::before,.v8m .v8l.r-unico::before{border-bottom-color:#d0263c}',
     /* escolhido: moldura clara como o slot selecionado da mochila */
-    '.v8m .v8l:hover,.v8m .v8l:focus-visible{background:radial-gradient(ellipse at 50% 60%,rgba(150,128,96,.17),rgba(20,15,12,.55))!important;outline:none}',
-    '.v8m .v8l.on{background:radial-gradient(ellipse at 50% 60%,rgba(190,164,120,.34),rgba(34,26,20,.7))!important;',
-    'box-shadow:inset 0 0 0 2px var(--cm-title)!important}',
+    '.v8m .v8l:hover,.v8m .v8l:focus-visible{background:rgba(48,43,34,.55)!important;outline:none}',
+    '.v8m .v8l.on{background:rgba(70,62,48,.5)!important;',
+    'box-shadow:0 0 0 2px #f4ecd9,0 0 22px rgba(244,236,217,.22)!important}',
+    '.v8m .v8l.on img{filter:brightness(1.3) drop-shadow(0 2px 3px #000)}',
     '.v8m .v8l.no{opacity:.45}',
     /* direita: display do item — divisor e losango da mochila aprovada */
-    '.v8m .v8fi{position:relative;border-left:1px solid rgba(201,162,94,.28);',
-    'padding-left:36px;text-align:center;font-family:var(--cm-f-serif)!important;',
-    'max-height:calc(94vh - 150px);overflow:auto;scrollbar-width:thin}',
-    '.v8m .v8fi::before{content:"";position:absolute;left:-5px;top:50%;width:9px;height:9px;',
-    'transform:rotate(45deg);border:1px solid var(--cm-gold,#c9a25e);background:#e89646;',
-    'box-shadow:inset 0 0 0 2.5px #171310}',
+    '.v8m .v8fi{position:relative;border-left:0;padding-left:0;text-align:center;',
+    'font-family:var(--cm-f-serif)!important;width:444px;max-height:790px;overflow:auto;scrollbar-width:none}',
     /* preview grande, nome e raridade centrados (display), stats embaixo */
-    '#marketBox .v8pvbig{height:230px;display:flex;align-items:center;justify-content:center}',
-    '#marketBox .v8pvbig img{max-width:100%;max-height:230px;object-fit:contain;',
-    'filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}',
-    '.v8m .v8fi h3{font-size:30px!important;margin-top:10px;text-transform:none!important;',
+    '#marketBox .v8pvbig{width:444px;height:330px;display:flex;align-items:center;justify-content:center;',
+    'background:radial-gradient(closest-side,rgba(196,166,112,.17),transparent)}',
+    '#marketBox .v8pvbig img{width:330px;height:330px;object-fit:contain;',
+    'filter:brightness(1.3) contrast(1.04) drop-shadow(0 18px 20px rgba(0,0,0,.75))}',
+    '.v8m .v8fi h3{font-size:46px!important;line-height:50px;margin-top:12px;text-transform:none!important;',
     'letter-spacing:0!important;font-family:var(--cm-f-serif)!important}',
     '.v8m .v8fi .rr{font-style:italic}',
     '.v8m .v8fi dl{text-align:left;margin-top:18px}',
@@ -68,21 +66,21 @@
     'background:linear-gradient(0deg,rgba(6,5,4,.96) 70%,transparent)}',
     /* confirmação compra/venda: caixa pequena centrada, sem véu sobre a tela;
        fundo/botão/fonte/losango são os da banca e da mochila aprovada */
-    '#marketBox .v8conf{position:fixed;left:50%;top:50%;z-index:40;width:min(380px,88vw);',
+    '.v8conf{position:fixed;left:50%;top:50%;z-index:90;width:min(380px,88vw);',
     'transform:translate(-50%,-50%);text-align:center;padding:24px 28px 20px;',
     'font-family:var(--cm-f-serif)!important;color:var(--cm-text);',
     'border:1px solid var(--cm-line-hi);',
     'background:linear-gradient(180deg,#1a1513,#120e0d 40%,#0b0908);',
     'box-shadow:0 24px 70px rgba(0,0,0,.85),inset 0 1px 0 var(--cm-spec)}',
-    '#marketBox .v8conf::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;',
+    '.v8conf::before{content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;',
     'transform:translateX(-50%) rotate(45deg);border:1px solid var(--cm-gold,#c9a25e);',
     'background:#e89646;box-shadow:inset 0 0 0 2.5px #171310}',
-    '#marketBox .v8conf-ic{height:72px;display:flex;align-items:center;justify-content:center}',
-    '#marketBox .v8conf-ic img{max-width:100%;max-height:72px;object-fit:contain;',
+    '.v8conf-ic{height:72px;display:flex;align-items:center;justify-content:center}',
+    '.v8conf-ic img{max-width:100%;max-height:72px;object-fit:contain;',
     'filter:drop-shadow(0 8px 10px rgba(0,0,0,.65))}',
-    '#marketBox .v8conf-q{font-size:20px;line-height:1.4;color:var(--cm-title);margin:10px 0 18px}',
-    '#marketBox .v8conf-ac{display:flex;justify-content:center;gap:14px}',
-    '#marketBox .v8conf-ac .v8b{min-width:104px;font-family:var(--cm-f-serif)!important}',
+    '.v8conf-q{font-size:20px;line-height:1.4;color:var(--cm-title);margin:10px 0 18px}',
+    '.v8conf-ac{display:flex;justify-content:center;gap:14px}',
+    '.v8conf-ac .v8b{min-width:104px;font-family:var(--cm-f-serif)!important}',
     '@media(max-width:980px){.v8m{grid-template-columns:1fr!important}',
     '.v8m .v8fi{border-left:0;padding-left:0}.v8m .v8li{grid-template-columns:repeat(4,minmax(0,1fr))}}'
   ].join('');
@@ -91,7 +89,7 @@
   /* modal pequeno de confirmação, à maneira Dark Souls: pergunta curta,
      Sim/Não, Esc ou clique fora volta sem mexer em nada */
   function confirma(el, pergunta, icone, aoConfirmar, voltaFoco) {
-    var velho = el.querySelector('.v8conf');
+    var velho = document.querySelector('.v8conf');
     if (velho) velho.remove();
     var caixa = document.createElement('div');
     caixa.className = 'v8conf';
@@ -122,7 +120,7 @@
     ac.appendChild(sim);
     ac.appendChild(nao);
     caixa.appendChild(ac);
-    el.appendChild(caixa);
+    document.body.appendChild(caixa); /* fora do painel: overflow/transform do marketBox nao corta o modal */
 
     function fecha() {
       document.removeEventListener('pointerdown', fora, true);
@@ -156,42 +154,56 @@
   /* comprar/vender pede confirmação antes; sem estoque, podre ou sem
      Lume para um, o aviso do jogo aparece direto, sem modal inútil */
   function ligaConfirmacao(el) {
-    var botoes = el.querySelectorAll('.v8ac [data-n]');
-    var principal = botoes[0];
-    if (!principal) return;
-    var verbo = /Vender/.test(principal.textContent) ? 'Vender' : 'Comprar';
-    var unit = parseInt((principal.textContent.match(/(\d+)/) || [])[1], 10) || 0;
-    var h3 = el.querySelector('.v8fi h3');
-    var nome = h3 ? h3.textContent : '';
-    var pv = el.querySelector('.v8pvbig img');
-    var icone = pv && (pv.src || pv.getAttribute('src'));
-    var semLume = verbo === 'Comprar' && typeof player !== 'undefined' &&
-      typeof player.coins === 'number' && unit > 0 && player.coins < unit;
-
-    function pergunta(n) {
-      var total = unit * n;
-      return verbo + ' ' + (n > 1 ? n + ' × ' : '') + nome +
-        (total ? ' por ' + total + ' Lume' : '') + '?';
+    /* delegacao em captura no marketBox: renderMarket substitui os
+       botoes a cada escolha, entao onclick/dblclick ligados no no
+       morriam com ele e o modal nao abria (31/12) */
+    if (el.__confDelegado) return;
+    el.__confDelegado = true;
+    function dados() {
+      var principal = el.querySelector('.v8ac [data-n]');
+      if (!principal) return null;
+      var verbo = /Vender/.test(principal.textContent) ? 'Vender' : 'Comprar';
+      var unit = parseInt((principal.textContent.match(/(\d+)/) || [])[1], 10) || 0;
+      var h3 = el.querySelector('.v8fi h3');
+      var selImg = el.querySelector('.v8li .v8l.on img');
+      return {
+        verbo: verbo, unit: unit, nome: h3 ? h3.textContent : '',
+        icone: selImg && selImg.getAttribute('src'),
+        semLume: verbo === 'Comprar' && typeof player !== 'undefined' &&
+          typeof player.coins === 'number' && unit > 0 && player.coins < unit
+      };
     }
-    botoes.forEach(function (b) {
-      var orig = b.onclick;
-      if (!orig || b.__conf) return;
-      b.__conf = true;
-      b.onclick = function (ev) {
-        if (semLume) return orig.call(b, ev);
-        var n = parseInt(b.dataset.n, 10) || 1;
-        confirma(el, pergunta(n), icone, function () { orig.call(b, ev); }, b);
-      };
-    });
-    el.querySelectorAll('.v8li .v8l').forEach(function (b) {
-      var orig = b.ondblclick;
-      if (!orig || b.__conf) return;
-      b.__conf = true;
-      b.ondblclick = function (ev) {
-        if (semLume || b.classList.contains('no')) return orig.call(b, ev);
-        confirma(el, pergunta(1), icone, function () { orig.call(b, ev); }, b);
-      };
-    });
+    function pede(botao, n) {
+      var d = dados();
+      if (!d || d.semLume) return false;
+      var total = d.unit * n;
+      confirma(el, d.verbo + ' ' + (n > 1 ? n + ' \u00d7 ' : '') + d.nome +
+        (total ? ' por ' + total + ' Lume' : '') + '?', d.icone, function () {
+          botao.__confOk = true;
+          botao.click();
+          botao.__confOk = false;
+        }, botao);
+      return true;
+    }
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.v8ac [data-n]');
+      if (!b || b.__confOk) return;
+      if (pede(b, parseInt(b.dataset.n, 10) || 1)) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    }, true);
+    el.addEventListener('dblclick', function (e) {
+      var b = e.target.closest && e.target.closest('.v8li .v8l');
+      if (!b || b.classList.contains('no')) return;
+      var principal = el.querySelector('.v8ac [data-n]');
+      if (principal && pede(principal, 1)) {
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+      }
+    }, true);
   }
 
   function transforma() {
@@ -250,9 +262,12 @@
     /* ícone pinta depois (ponte/estúdio): sincroniza o preview com o slot */
     var sincroniza = function () {
       var pv = el.querySelector('.v8pvbig img');
-      var orig = el.querySelector('.v8li .v8l.on img, .v8li .v8l img');
-      if (pv && orig && orig.getAttribute('src') && pv.getAttribute('src') !== orig.getAttribute('src'))
-        pv.src = orig.getAttribute('src');
+      var orig = el.querySelector('.v8li .v8l.on img');
+      if (pv && orig) {
+        if (orig.dataset.ic) pv.dataset.ic = orig.dataset.ic;
+        if (orig.getAttribute('src') && pv.getAttribute('src') !== orig.getAttribute('src'))
+          pv.src = orig.getAttribute('src');
+      }
     };
     sincroniza();
     [300, 900, 2000].forEach(function (t) { setTimeout(sincroniza, t); });
