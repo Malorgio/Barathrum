@@ -178,7 +178,7 @@ Pedido de Felipe em 31/12: "O sol e a lua parecem artificiais e não contribuem 
 
 - O sol era um círculo de 4° de borda dura, branco e igual a qualquer hora, sem clarão em volta.
 - A lua era desenhada por cima das nuvens do domo. Atrás da nuvem da noite ela ficava marrom.
-- O domo e o céu da noite ficavam presos à altura zero. No alto da serra o sol e a lua desciam no céu (a 580 m de altura, a lua aparecia 22° abaixo do lugar), e a luz do chão vinha de outro ponto.
+- O domo e o céu da noite seguiam o personagem, presos à altura zero, e não a câmera. No alto da serra o sol e a lua desciam no céu (a 580 m de altura, a lua aparecia 22° abaixo do lugar), e a luz do chão vinha de outro ponto.
 - Ao pôr do sol a lua já aparecia no leste e sumia de repente às 18h24, para nascer de novo.
 
 **O que mudou**
@@ -189,9 +189,11 @@ Pedido de Felipe em 31/12: "O sol e a lua parecem artificiais e não contribuem 
 - **Lua:** a parte acesa brilha, a nuvem passa na frente, e o clarão no céu segue a fase. Baixa, ela fica cor de mel e um pouco maior. Com o céu ainda claro, soma com ele e fica pálida.
 - **Altura:** o céu acompanha a câmera, e o sol e a lua ficam no rumo da luz que bate no chão.
 
-**O que não mudou:** a tabela das oito fases, a força da luz no chão, a névoa e a exposição. Continua sem bloom (COR.md). O céu perto do sol baixo ganha um pouco mais de âmbar (`V8.astros.solT`, força 0,40). A versão mais forte, `(.55,.30,.12,1)`, muda o poente aprovado e ficou como opção em foto.
+**O que não mudou:** a tabela das oito fases, a força da luz no chão, a névoa e a exposição. Continua sem bloom (COR.md). O céu perto do sol baixo ganha um pouco mais de âmbar (`V8.astros.solT`, força 0,40). A versão mais forte, `(.55,.30,.12,1)`, muda o poente aprovado e está desligada.
 
-**Custo:** nenhuma malha, textura ou passo novo. As contas do sol só rodam a até 37° dele e as da lua a até 45° dela. O FPS no M1 não foi medido.
+**Custo:** nenhuma malha, textura ou passo novo. As contas do sol só rodam a até 37° dele e as da lua a até 45° dela. Na nuvem, o céu sozinho a 1280×720 deu o mesmo tempo antes e depois, dentro da variação da medida (uns 15%). O FPS no M1 não foi medido.
+
+**Placa de vídeo:** a lua e a Via Láctea são assadas uma vez na placa e voltavam vazias (lua preta) quando ela reiniciava. O 89zk agora assa de novo.
 
 **Comparar:** `?astros=antes` no endereço volta ao sol e à lua de antes. F8 abre a régua do tempo.
 

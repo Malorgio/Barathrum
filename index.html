@@ -95855,7 +95855,7 @@ if(!/[?&]astros=antes/.test(location.search)){
 
     const LUZ=new T3.Color(),BRANCO=new T3.Color(1,.985,.95),MEL=new T3.Color(1,.80,.52),PRATA=new T3.Color(.70,.82,1);
     const _us=updateSky;updateSky=function(dt){_us(dt);const S=A.sol.value,F=A.solF.value,M=A.luaC.value;U.discoK.value=0;
-      skyGroup.position.y=camera.position.y;/* no alto da serra o domo ficava preso à altura zero, e o sol e a lua afundavam: o céu não tem altura */
+      skyGroup.position.copy(camera.position);/* o domo seguia o personagem, na altura zero: no alto da serra o sol e a lua afundavam, e o clarão saía de lado do disco */
       if(player.zone!=='vila'){S.w=M.w=0;return;}
       const el=C.elev,ck=ss(.35,1,V8.cover||0),e=renderer.toneMappingExposure||1,baixo=1-ss(2,17,el);
       /* o sol. A força desconta a exposição do quadro: no poente ela dobra, e o clarão não pode dobrar junto */
@@ -95864,7 +95864,7 @@ if(!/[?&]astros=antes/.test(location.search)){
       F.set(mix(.95,1.45,baixo),mix(1,1.13,1-ss(0,6,el)),baixo,1-ss(6,16,el));
       /* a lua: a mesma direção do disco, com a força da fase */
       const l=N.lua;if(!l||!N.raiz.visible){M.w=0;return;}
-      N.raiz.position.y=camera.position.y;
+      N.raiz.position.copy(camera.position);
       const alto=l.dir.y,fr=ss(-.03,.10,alto)*Math.pow(l.luz,1.5)*(1-ss(.40,.90,V8.cover||0)*.8)*ss(2,-9,el),am=1-ss(.05,.42,alto);
       A.luaD.value.copy(l.dir);LUZ.copy(PRATA).lerp(MEL,am*.75);M.set(LUZ.r,LUZ.g,LUZ.b,fr*4.6/Math.max(1,e));A.luaCeu.value=1-.80*ss(-13,-6,el);A.luaF.value=(1-ss(.14,.30,alto))*ss(2,-6,el);
       N.disco.scale.multiplyScalar(1.12+.20*am);};
