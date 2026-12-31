@@ -222,6 +222,6 @@ V8.molde('assassinos',COPIA=>{
   /* ================= GUARDAR ================= */
   const CH=['mortos','revistados','pago','fugiu','levado'];/* quem guarda é o território: mortos e trecho resolvido */
   const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);emp=preso=null;cego=0;};
-  /* para os testes */Object.assign(L,{tique,monta,ataca,quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,cego:()=>cego,RD,VI,chao,pt,renasce,poe_:n=>{est=n;},falar:()=>interactables.find(q=>q.label==='Falar com o estranho'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
+  /* para os testes */Object.assign(L,{golpes:GOLPES,tique,monta,ataca,quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,cego:()=>cego,RD,VI,chao,pt,renasce,poe_:n=>{est=n;},falar:()=>interactables.find(q=>q.label==='Falar com o estranho'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
   return L;
 });

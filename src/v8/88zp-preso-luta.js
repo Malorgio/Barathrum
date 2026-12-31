@@ -78,5 +78,5 @@
     if(a.posto){a.posto=0;if(!L.fim){a.casa();a.limpa();a.novo=1;a.nasce();}}a.quadro(Math.min(dt,.05));const lu=a.est==='luta';if(lu)V8.perigo=.4;else if(L.perigo)V8.perigo=0;L.perigo=lu;};
   /* console de testes: ele não tem chave própria no save, a morte fica com a ecologia */
   L.revive=()=>{delete V8.eco.mortos[CH];vivo=true;if(L.ok)volta_();};
-  Object.assign(L,{monta,raiz,bate:(d,p)=>{player.atkHeavy=!!p;a.e&&damageEnemy(a.e,d,0);player.atkHeavy=false;}});
+  Object.assign(L,{avisos:{prensa:[[...G.MR.prensa.fases,31]],braco:[[...G.MR.braco.fases,20]],chicote:[[...G.MR.chicote.fases,22]]},vivos:()=>a?[a]:[],monta,raiz,bate:(d,p)=>{player.atkHeavy=!!p;a.e&&damageEnemy(a.e,d,0);player.atkHeavy=false;}});
 }

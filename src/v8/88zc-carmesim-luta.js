@@ -180,5 +180,5 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
   /* ================= GUARDAR ================= */
   const CH=['fim','revistado','visto','hp','depois','voos'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),carmesim:Object.fromEntries(CH.map(n=>[n,L[n]]))});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.carmesim||{};for(const n of CH)L[n]=+q[n]||0;L.corte=L.lamina=0;emp=null;brasa=0;poças.length=0;if(L.ok){D.zera();fogo.limpa();P0.refaz();}};
-  /* para os testes */Object.assign(L,{monta,HP,CORTE,quem:()=>player,bate:(d,k)=>{if(k)D.parte=k;D.e&&D.leva_(d);},chao,P0,ar:()=>({vento,abre,escuro}),brasa:()=>brasa,poças,item:l=>interactables.filter(q=>q.label===l),hora:h=>{dayCycle.hour=h;}});
+  /* para os testes */Object.assign(L,{avisos:{morde:[MORDE],pancada:[PANCADA],cauda:[CAUDA],sopro:[[2.05,2.05+JATO,0]]},monta,HP,CORTE,quem:()=>player,bate:(d,k)=>{if(k)D.parte=k;D.e&&D.leva_(d);},chao,P0,ar:()=>({vento,abre,escuro}),brasa:()=>brasa,poças,item:l=>interactables.filter(q=>q.label===l),hora:h=>{dayCycle.hour=h;}});
 }
