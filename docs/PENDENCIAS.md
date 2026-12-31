@@ -117,7 +117,7 @@ Lista viva, atualizada a cada etapa concluída. Um item só é marcado depois de
 ## Céus: nuvens, noite estrelada e constelações (`CEUS.md`)
 
 - [x] 1. Auditoria do céu atual por hora e clima (21/12; estação e bioma por fazer; lua que atravessava a chuva corrigida)
-- [ ] 2. Ciclo do dia e luz casados com arco solar, lampião e névoa
+- [x] 2. Ciclo do dia e luz casados com lampião e névoa: ciclo de 90 minutos em oito fases (31/12, `CEUS.md`; FPS no M1 por medir)
 - [x] 3. Nuvem com corpo: camada, borda, sombra andando e tempestade (22/12; volume real e sombra casada com a forma do céu por fazer; FPS por medir)
 - [ ] 4. Nublado, chuva e trovão com som real e atraso honesto
 - [x] 5. Noite estrelada: Via Láctea, poeira estelar, lua com fase, estrela cadente (25/12; eclipse por fazer)

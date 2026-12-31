@@ -117,11 +117,12 @@
   const estado=f=>f.k>.8?'chama alta':f.k>.5?'fogo firme':f.k>.24?'fogo baixo':f.k>.02?'só brasa':'apagada';V8.estadoFogo=estado;
   V8.poeLenha=f=>{if((player.goods.lenha||0)<1){flashPrompt('Sem lenha. O monte fica no bosque, a oeste.');return false;}if(f.u>f.max-1){flashPrompt('Não cabe mais lenha.');return false;}
     player.goods.lenha--;f.u=Math.min(f.max,Math.max(0,f.u)+3.5);f.sobe=1;V8.som('galho',f.x,f.z,{v:.5,legenda:'a lenha estala'});flashPrompt('A lenha pegou.');return true;};
-  let hora=null;
-  function queima(dt){const h=dayCycle.hour;if(hora===null)hora=h;let d=h-hora;if(d<-12)d+=24;if(d<0||d>12)d=0;hora=h;const w=weather.cur;
+  let hora=null,horaR=null;
+  function queima(dt){const h=dayCycle.hour;if(hora===null)hora=h;let dh=h-hora;if(dh<-12)dh+=24;if(dh<0||dh>12)dh=0;hora=h;const w=weather.cur;
+    /* a lenha queima em horas do ritmo do dia antigo (05b); a hora do mundo só decide quando a vila alimenta */const hr=V8.agoraR()*24;if(horaR===null)horaR=hr;let d=hr-horaR;if(d<0||d>12)d=0;horaR=hr;
     for(const f of FO){const chu=1+w.rainAmt*1.6+w.wind*.35+w.storm*1.5;f.u=Math.max(f.piso>0?0:-2,f.u-d*chu);
       /* a vila não deixa a fogueira da praça morrer: alimenta ao anoitecer e ao amanhecer */
-      if(f.povo&&d>0&&(h-d<18&&h>=18||h-d<6&&h>=6||f.u<1.2))f.u=f.max;
+      if(f.povo&&(dh>0&&(h-dh<18&&h>=18||h-dh<6&&h>=6)||d>0&&f.u<1.2))f.u=f.max;
       const alvo=V8.forcaFogo(f)*Math.max(.34,1-w.rainAmt*.5-w.storm*.15);f.k+=(alvo-f.k)*Math.min(1,dt*.8);f.sobe=Math.max(0,(f.sobe||0)-dt*.6);
       if(f.li){f.li.intensity=f.base*f.k*V8.treme(f.x*.13+f.z*.07+.4);f.li.position.x=(ruido(t*4+f.x)-.5)*.10;f.li.position.z=(ruido(t*4.6+f.z+9)-.5)*.10;}}}
   V8.fogoPerto=(x,z,r=3.6)=>{let m=0;for(const f of FO)if(f.vivo!==false)m=Math.max(m,f.k*ss(r*1.35,r*.7,hyp(x-f.x,z-f.z)));return m;};

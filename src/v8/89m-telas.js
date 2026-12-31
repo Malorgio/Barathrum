@@ -21,8 +21,6 @@
   /* legenda solta e fala: gradiente de baixo, sem moldura */
   body #dialogue{left:0!important;right:0!important;bottom:0!important;transform:none!important;width:auto!important;max-width:none!important;margin:0!important;padding:40px 18% 46px!important;
     background:var(--base)!important;border:0!important;box-shadow:none!important;border-radius:0!important;text-align:center!important}
-  /* morte: faixa escura atravessando o meio */
-  body #death{background:radial-gradient(ellipse 120% 60% at 50% 50%,rgba(0,0,0,.35),rgba(0,0,0,.7))!important}
   /* diálogo: a fala vira legenda embaixo; as escolhas, uma lista à direita sobre gradiente lateral */
   body #dlgTree{left:0!important;right:0!important;bottom:0!important;top:0!important;width:auto!important;max-width:none!important;transform:none!important;margin:0!important;padding:0!important;
     background:transparent none!important;max-height:none!important;height:auto!important;border:0!important;box-shadow:none!important;border-radius:0!important;pointer-events:none;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}

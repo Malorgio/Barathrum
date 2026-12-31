@@ -12,8 +12,7 @@
   #pas.item.cena .peca{height:58vh;width:min(76vw,82vh);object-fit:cover;filter:contrast(1.06);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 52%,transparent 100%)}
   #pas .fx,#pas .lm{display:none}#pas.item .fx{display:block;position:absolute;left:50%;bottom:6.6vh;transform:translateX(-50%);width:min(74vw,130vh);text-align:center;font:400 1.75vh/1.4 Alegreya Sans,sans-serif;letter-spacing:.03em;color:#9c8f76}#pas.item .fx b{font-weight:400;color:#cbbd9d}
   #pas.item:not(.cena) h2{bottom:12.5vh}#pas.item .segue{bottom:2.6vh}
-  #pas.item canvas{left:2.4vw;right:auto;bottom:2.4vh;height:21vh}#pas.item .embl{left:3.4vw;right:auto!important}#pas.item .lz{left:-14vw;right:auto;bottom:-20vh;opacity:.55}#pas.item .lm{display:none;/* o emblema do canto já é a marca */position:absolute;left:calc(3.4vw + 8.6vh);bottom:4.6vh;height:8vh;opacity:.62}
-  #v8penaM{margin-top:5vh;max-width:min(70vw,96vh);text-align:center;font:400 19px/1.5 Alegreya,serif;color:#a99b80}`;document.head.appendChild(css);
+  #pas.item canvas{left:2.4vw;right:auto;bottom:2.4vh;height:21vh}#pas.item .embl{left:3.4vw;right:auto!important}#pas.item .lz{left:-14vw;right:auto;bottom:-20vh;opacity:.55}#pas.item .lm{display:none;/* o emblema do canto já é a marca */position:absolute;left:calc(3.4vw + 8.6vh);bottom:4.6vh;height:8vh;opacity:.62}`;document.head.appendChild(css);
   const fx=document.createElement('div');fx.className='fx';PS.appendChild(fx);const lm=new Image();lm.className='lm';lm.alt='';PS.appendChild(lm);const im=new Image();im.className='peca';im.alt='';PS.insertBefore(im,PS.querySelector('h1'));
   const FO={};const texto=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&[WEAPONS[b].name,WEAPONS[b].desc]:a==='a'?ARMORS[b]&&[ARMORS[b].name,ARMORS[b].desc]:a==='p'?V8.PECAS[b]&&[V8.PECAS[b][0],V8.PECAS[b][9]]:V8.ITENS[k]&&[V8.ITENS[k][1],V8.ITENS[k][7]];};
   /* a linha miúda: raridade, peso, o que faz e o preço, lidos da mesma ficha da mochila */
@@ -41,7 +40,5 @@
   /* a leitura pede o texto antes: aqui só se troca o que ela mostra */
   const _l=V8.lePassagem;V8.lePassagem=function(nome){PS.classList.remove('item','cena');_l.apply(this,arguments);if(!nome)return;const q=mem.n=((mem.n|0)+1)%ORDEM.length,forca=V8.cargaItem.forca;let c=null;try{for(let i=0;i<ORDEM.length&&!c;i++){const tp=forca||ORDEM[(q+i)%ORDEM.length];if(tp==='cidade')break;c=carta(tp,nome);if(forca)break;}if(c){im.src=c.f||imagem(c.k);fx.innerHTML=c.k&&c.t[0]===texto(c.k)[0]?linha(c.k):'';if(!lm.src){const m=document.querySelector('#tt .marca');if(m&&m.src)lm.src=m.src;}}}catch(e){console.warn('carta',e);c=null;}
     guarda();if(!c)return;PS.classList.add('item','hist');PS.classList.toggle('cena',!!c.f);PS.querySelector('h1').textContent=c.t[0];PS.querySelector('h2').textContent=c.t[1];};
-  /* a morte também conta uma história, a da pena mais perto de onde se caiu */
-  const sub=document.querySelector('#death .sub');if(sub&&S7&&S7.L.length){const h=document.createElement('div');h.id='v8penaM';sub.after(h);const _d=die;die=function(){const p=player.pos,na=player.zone==='vila';_d.apply(this,arguments);let P=null,m=1e9;if(na)for(const q of S7.L)if(q.pena){const d=Math.hypot(q.x-p.x,q.z-p.z);if(d<m&&q.id!==mem.mu){m=d;P=q;}}if(!P){const L=S7.L.filter(q=>q.pena&&q.id!==mem.mu);P=L[Math.random()*L.length|0];}if(P){mem.mu=P.id;guarda();h.textContent=P.nome+'. '+P.pena;}};}
   V8.cargaItem={DE,FO,linha,mostravel};
 }

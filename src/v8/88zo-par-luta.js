@@ -58,7 +58,8 @@
 
   V8.parBase={Bicho,fere,texturas,folga,bytes,pano,chao,livre,volta,sorte};/* O de Fora, preso (88zp), usa o mesmo esteio */
   /* ================= O MOLDE ================= */
-  const faz=(nome,T,MV,Classe)=>V8.molde(nome,COPIA=>{const L={L:[],ok:0,ms:0,acertos:0,fim:0,levado:0,_de:COPIA?COPIA.de:damageEnemy};let fase=0,longe=1;const raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);const a=new Classe(L,T,MV);L.L.push(a);
+  const DANO_={belisca:26,varre:20,coice:29,giro:21};
+  const faz=(nome,T,MV,Classe)=>V8.molde(nome,COPIA=>{const L={L:[],ok:0,ms:0,acertos:0,fim:0,levado:0,_de:COPIA?COPIA.de:damageEnemy};let fase=0,longe=1;const raiz=new THREE.Group();raiz.userData.keep=true;raiz.visible=false;scene.add(raiz);const a=new Classe(L,T,MV);L.L.push(a);/* tempos de golpe para o aviso (89zzzz): as fases que o corpo já tem, com o dano de cada golpe */L.avisos=Object.fromEntries(Object.entries(MV).filter(([k,m])=>m.fases&&DANO_[k]).map(([k,m])=>[k,[[...m.fases,DANO_[k]]]]));
     if(!COPIA)damageEnemy=function(e,dano,k){if(!e.par||e.par.e!==e||e.par.T!==T)return L._de(e,dano,k);if(!e.dead&&e.par.est!=='morto')e.par.leva_(dano);};
     const monta=()=>{if(fase)return L.pronta;fase=1;const t0=performance.now();return L.pronta=(async()=>{const[TX,P]=await Promise.all([texturas(),pecas()]);await folga();const M=G.materias(TX);await a.monta(raiz,M,P);a.C.g.scale.setScalar(RG);raiz.traverse(o=>{o.userData.keep=true;});L.tinta=.55;/* pele à mostra: a cor da terra entra pela metade */V8.tinge(L,raiz);
         a.F=a.F||{X:player.pos.x,Z:player.pos.z,yaw:0};a.casa();a.novo=1;a.perto=1;a.poe(0);raiz.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}raiz.visible=false;L.ms=performance.now()-t0|0;L.ok=1;if(L.levado)poe();})().catch(x=>{console.error(nome,x);L.erro=String(x&&x.stack||x);});};
