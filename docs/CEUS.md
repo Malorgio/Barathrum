@@ -170,6 +170,31 @@ A noite é a aprovada em 25/12 (mesmos valores da tabela antiga às 19h36, 0h e 
 
 **Ainda falta:** medir o FPS no M1 (a conta nova é pequena: umas 25 operações por pixel do céu e nenhuma malha ou passo novo); conferir no Mac o Dragão Negro e Aldermere à noite e na hora azul.
 
+## Fase 3: sol e lua dentro do céu (31/12/2026)
+
+Pedido de Felipe em 31/12: "O sol e a lua parecem artificiais e não contribuem para a paisagem imersiva". Código: `src/v8/89zk2-sol-e-lua.js`, mais uma correção em `luaDe` (`89zj-ceu-noite.js`). Fotos no mesmo ponto e na mesma hora: `previas/sol-e-lua/`.
+
+**O que estava errado**
+
+- O sol era um círculo de 4° de borda dura, branco e igual a qualquer hora, sem clarão em volta.
+- A lua era desenhada por cima das nuvens do domo. Atrás da nuvem da noite ela ficava marrom.
+- O domo e o céu da noite ficavam presos à altura zero. No alto da serra o sol e a lua desciam no céu (a 580 m de altura, a lua aparecia 22° abaixo do lugar), e a luz do chão vinha de outro ponto.
+- Ao pôr do sol a lua já aparecia no leste e sumia de repente às 18h24, para nascer de novo.
+
+**O que mudou**
+
+- **Sol alto:** miolo que estoura e clarão que cai com a distância, sem borda.
+- **Sol baixo:** disco maior, um pouco achatado, mais quente embaixo (a luz atravessa mais ar) e faixas finas de bruma na frente.
+- **Nuvens:** o que passa na frente filtra o disco e o clarão, e a borda fina acende.
+- **Lua:** a parte acesa brilha, a nuvem passa na frente, e o clarão no céu segue a fase. Baixa, ela fica cor de mel e um pouco maior. Com o céu ainda claro, soma com ele e fica pálida.
+- **Altura:** o céu acompanha a câmera, e o sol e a lua ficam no rumo da luz que bate no chão.
+
+**O que não mudou:** a tabela das oito fases, a força da luz no chão, a névoa e a exposição. Continua sem bloom (COR.md). O céu perto do sol baixo ganha um pouco mais de âmbar (`V8.astros.solT`, força 0,40). A versão mais forte, `(.55,.30,.12,1)`, muda o poente aprovado e ficou como opção em foto.
+
+**Custo:** nenhuma malha, textura ou passo novo. As contas do sol só rodam a até 37° dele e as da lua a até 45° dela. O FPS no M1 não foi medido.
+
+**Comparar:** `?astros=antes` no endereço volta ao sol e à lua de antes. F8 abre a régua do tempo.
+
 ## Publicação
 
 Segue a mesma regra decidida para as águas em 20/12/2026: cada etapa testada vai para o GitHub (branch `v8/corpo-luz-territorio`), e o app do Mac instalado é atualizado em seguida. Isso substitui a frase da fase 10 do pedido, que pedia para esperar a ordem a cada vez.
