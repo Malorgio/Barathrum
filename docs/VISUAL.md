@@ -29,7 +29,7 @@ Pontos de câmera: campo da mata (-1343, -1002), gelo (-603, -1695), cais norte 
 |---|---|---|
 | Campo da mata | 675 peças do chão miúdo (pedra solta, graveto, urze), entre 47 e 62 m | 1 |
 | Serra da Cinza | 303 peças do miúdo, a partir de 46 m; 110 pedras e árvores da serra a 77 a 262 m | miúdo 0; serra igual |
-| Gelo | 68 pedras e troncos da serra fria a 29 a 260 m; 29 copas a 117 m | igual (próxima etapa) |
+| Gelo | 34 árvores trocando de retrato para modelo de uma vez a 117 m; 12 plantas da serra a 196 a 260 m | a troca das árvores agora é em trama (abaixo); plantas iguais |
 | Cais de Aldermere | 50 pedras e 20 troncos da mata a 200 a 290 m | igual (próxima etapa) |
 
 **Mudado: o miúdo cresce em vez de pipocar** (`src/v8/89yb-miudo.js`). A janela do chão miúdo é feita de quadras de 10 m em volta do pé, e uma quadra nova pode entrar a 40 m de distância. Agora cada peça tem a escala multiplicada, no vértice, por um fator que vai de 1 a 30 m até 0 a 40 m (distância em quadrado, como a janela). A quadra nova entra com tudo em escala zero e cresce conforme o jogador se aproxima.
@@ -44,6 +44,19 @@ Pontos de câmera: campo da mata (-1343, -1002), gelo (-603, -1695), cais norte 
 
 - **Ganho visual:** some o pipocar de pedrinha e graveto a uns 50 m, que é o que mais aparece andando no campo. Na foto parada não muda nada (a 35 m uma pedra de 20 cm tem 3 pontos de tela).
 - **Custo:** três contas por vértice e nenhuma por pixel; as peças entre 30 e 40 m ficam menores, então a placa pinta até um pouco menos. Os materiais do miúdo viraram cópias próprias (a pedra, o galho e a samambaia originais servem também à mata, que não pode encolher), o que soma cerca de nove programas aos ~330 do jogo, montados uma vez.
+
+**Mudado: a árvore da serra fria troca de modelo para retrato em trama** (`src/v8/00f-cruza.js`, `src/v8/89yd-frio.js`). Antes, aos 120 m a árvore passava de uma vez de modelo 3D a retrato (um cartão com a foto da árvore). Agora, de 104 a 120 m, ela existe nas duas formas, e cada ponto da tela mostra uma ou outra numa trama 4×4 que muda com a distância: o modelo vai rareando enquanto o retrato vai enchendo. As duas tramas são complementares, então a soma cobre a tela sem buraco e sem pintar duas vezes.
+
+```glsl
+// modelo (copa, casca, geada): some aos poucos de 104 a 120 m
+float czF = smoothstep(104., 120., vCzH);      // vCzH: distância da árvore à câmera, no chão
+if (czB4(gl_FragCoord.xy) < czF) discard;      // czB4: trama de Bayer 4×4, de 0 a 1
+// retrato: o mesmo teste ao contrário, aparece aos poucos
+if (czB4(gl_FragCoord.xy) >= czF) discard;
+```
+
+- **Ganho visual:** a árvore não estala mais ao passar dos 120 m; a troca se espalha por 16 m.
+- **Custo:** o modelo continua só até 120 m (no gelo, 103 a 119 modelos de árvore antes e 104 a 117 depois, nas três direções medidas); a mais, só retratos de dois triângulos entre 104 e 120 m (de 188 para 572 retratos num ponto, menos de mil triângulos). A copa já recortava folha, então o descarte por pixel não muda nada para ela; o tronco passa a ter descarte.
 
 ## O que pisca
 
@@ -61,7 +74,7 @@ A sombra do sol é refeita em quadros alternados (`10-luz`), para pagar metade. 
 
 ## Próximas etapas
 
-1. Pedras, troncos e copas da serra fria (`89yd`) e da mata em volta de Aldermere, que ainda surgem a 30 a 290 m.
+1. Plantas da serra fria que surgem a 196 a 260 m (`pb6`) e a mata em volta de Aldermere, a 200 a 290 m, já dentro da névoa.
 2. Paisagem distante: névoa de altura e cor (com fotos para Felipe escolher onde a imagem aprovada mudar).
 3. Aterramento e repetição do chão.
 
