@@ -55,3 +55,14 @@ Nenhuma cor forte fora da bíblia. O único desvio é para menos: a neve fica en
 **As outras cidades, sem desenhar a tela.** Com a tela desligada, as cidades montam (Aldermere em 4 minutos, Aurelia em 5). O medidor rodou em Ukhumar, Aurelia, Hrafnvik, Salmoura, Ferrugal, Derradeira e Nevoeiro. O que sai alto do chão é ave (corvos em Hrafnvik, gaivotas em Salmoura), copa de árvore (Derradeira), sino e andaime em torre (Ferrugal), telhado e cumeeira (Nevoeiro, Aurelia) e coluna em patamar de zigurate (Ukhumar). Fotografado de perto em Aurelia (laje de mármore a 8,6 m: é a cobertura de um prédio) e em Ukhumar (colunas a 10 m: estão no patamar de cima). Nenhuma peça solta confirmada. O medidor não separa peça fundida por material, então um olhar no Mac ainda vale, mas não há caso apontado.
 
 **Aldermere, manchas de borda seca.** Nas primeiras vistas de rua apareciam manchas claras de borda seca sobre capim avermelhado e uma calçada redonda. Não é capim, lama nem o chão da cidade do rio: é o chão da vila velha, que continua desenhado por baixo. Com a cidade do rio montada (3 minutos sem tela), o chão dela cobre tudo e as manchas somem; escondendo o `chaoRio`, elas voltam. Só aparecem enquanto a cidade ainda não montou. Não mexido; vale ver no Mac se aparecem ao chegar em Aldermere.
+
+## Aldermere do rio instalada (31/12)
+
+Desde o commit 6702c3a1 na `main`, a Aldermere do rio é a única: as chaves da antiga saíram, a vila velha é limpa já na carga, a foto da passagem é St. Cuthbert na ilha e o índice de prévias aponta para ela.
+
+Revisão com ela instalada, em 8 pontos (cais, Praça da Fonte, adro da ilha, rua do norte, porto, muralha sul, fora do muro, rio a leste):
+
+- **Relevo:** a terra batida ondula (8 a 15% plano no miolo, o resto é calçamento). Os trechos de "terra batida" abaixo da água ficam debaixo das pontes, onde se anda no tabuleiro, ou na beira de até 20 cm: não é chão afogado.
+- **Paleta:** chão com croma de 0,023 a 0,040 e fachada de 0,013 a 0,025, matiz quente de 70 a 88°, nada acima de 0,12. Dentro da bíblia de `COR.md`.
+- **Materiais e texturas:** pedra de rua, cais, muralha e torres coerentes entre si. O reboco das casas da ilha e da muralha sul tem mancha escura forte e repetida; é o que mais chama atenção, mas é escolha de material, não corte.
+- **Bioma em volta:** fora do muro o campo é relva lisa, sem corte com o chão da cidade.
