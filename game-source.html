@@ -5278,7 +5278,7 @@ let bfSpot={x:0,z:0,name:'a fogueira da vila'};
 const _restAt=restAt;
 restAt=function(x,z,name){bfSpot={x,z,name};openBonfire();};
 function openBonfire(){
-  document.getElementById('bfTitle').textContent=bfSpot.name;
+  document.getElementById('bfTitle').textContent=bfSpot.name.charAt(0).toUpperCase()+bfSpot.name.slice(1);/* o nome serve no meio da frase ("a fogueira da vila"); no título começa com maiúscula */
   document.getElementById('bfSub').textContent=
     'Lume '+player.souls+' · vida '+Math.ceil(player.hp)+'/'+player.maxHp+
     ' · o fogo lembra de você';
@@ -7044,7 +7044,7 @@ function buyGood(id){
 function renderMarket(){
   const el=document.getElementById('marketBox');if(!el)return;
   let html='<h2>Praça do Mercado</h2><div class="sub2">10 Lume = 1 alma · você tem '+
-    player.coins+' Lume · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    player.coins+' Lume · carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg</div>';
   for(const id in GOODS){
     const p=market.prices[id],tr=market.trend[id]>0?'▲':market.trend[id]<0?'▼':'—';
     html+='<div class="spRow"><span class="spName">'+GOODS[id].name+
@@ -7290,7 +7290,7 @@ function renderChest(){
   const el=document.getElementById('chestBox');if(!el)return;
   const cons=['food','water','bandage','herb','arrows','bolts','stones'];
   const names={food:'Comida',water:'Água',bandage:'Curativo',herb:'Erva',arrows:'Flechas',bolts:'Virotes',stones:'Pedras'};
-  let html='<h2>Baú da Cabana</h2><div class="sub2">carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg — o baú resolve o peso</div>';
+  let html='<h2>Baú da Cabana</h2><div class="sub2">carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg — o baú resolve o peso</div>';
   for(const k of cons)
     html+='<div class="spRow"><span class="spName">'+names[k]+'<small>você '+player[k]+' · baú '+chest[k]+'</small></span>'+
       '<button class="eqBtn" data-dep="'+k+'" style="min-width:110px">Guardar</button>'+
@@ -7854,7 +7854,7 @@ function cook(r){
 function renderRecipes(){
   const el=document.getElementById('recipesBox');if(!el)return;
   let html='<h2>Receitas e Ofício</h2><div class="sub2">estação de '+season().name+
-    ' · '+season().desc+' · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    ' · '+season().desc+' · carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg</div>';
   for(const r of RECIPES)
     html+='<div class="spRow"><span class="spName">'+r.name+'<small>'+r.desc+
       ' · você tem '+(player.kit[r.id]||0)+'</small></span>'+
