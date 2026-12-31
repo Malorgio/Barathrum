@@ -88485,16 +88485,9 @@ sistemas:{
   body.playing #hx{opacity:var(--v8op,1)}body.v8pag #hx,body.dlg #hx{opacity:0}
   /* a passagem do título para o jogo é limpa: a HUD só entra quando a foto acabou de sair */body.v8entra :is(#hx,#prompt,#fila,#lugar){opacity:0!important}
   #hx .rec{transition:opacity .8s}#hx .rec.fora{opacity:0}
-  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx .vit .b{background:#000;box-shadow:0 0 0 2px #000}body.v8con #hx :is(.nome .it,.alm b,.obj2 p){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
+  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx :is(.nome .it,.alm b,.obj2 p){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
   /* vitais */
-  #hx .vit{position:absolute;left:34px;top:30px}
   /* barras finas: cor chapada, 1 px de contorno escuro, nada de material */
-  #hx .vit .b{position:relative;height:5px;margin:0 0 5px;background:rgba(10,9,8,.55);box-shadow:0 0 0 1px rgba(0,0,0,.75)}
-  #hx .vit .b i,#hx .vit .b u{position:absolute;left:0;top:0;bottom:0;width:100%;transform-origin:0 50%}
-  #hx .vit .b u{background:rgba(232,214,180,.55)}
-  #hx .hp{height:6px}#hx .hp i{background:#9c2f26}
-  #hx .st{height:4px}#hx .st i{background:#7d8f55}
-  #hx .to{height:3px}#hx .to i{background:#c48a42}#hx .to.off{display:none}
   #hx .hp.bate{animation:hxBate .3s}@keyframes hxBate{0%{filter:brightness(2.2)}100%{filter:none}}
   #hx .hp.pouco i{animation:hxPulso 1.1s infinite}@keyframes hxPulso{50%{filter:brightness(1.6)}}
   #hx .st.vazio{animation:hxVazio .5s}@keyframes hxVazio{30%{box-shadow:0 0 0 1px #c8b070}}
@@ -88524,7 +88517,6 @@ sistemas:{
   #hx .nome .it{font-size:15px;color:#e8e0cc}#hx .nome .it small{font-size:12px;color:#cfc3a6;margin-left:8px}
   #hx .nome .ar{display:none;position:absolute;left:0;right:0;bottom:100%;margin-bottom:180px;font-size:13.5px;color:#cdbf9f;transition:opacity 1.2s}#hx .nome .ar.calmo{opacity:0}
   /* cada barra tem o seu sinal ao lado */
-  #hx .vit .b{margin-left:calc(var(--u)*2.7)!important}#hx .vit .b svg{position:absolute;right:calc(100% + var(--u)*.7);top:50%;width:calc(var(--u)*1.7);height:calc(var(--u)*1.7);transform:translateY(-50%);fill:none;stroke:#d9cba8;stroke-width:1.9;filter:drop-shadow(0 1px 1px #000)}#hx .vit .b{margin-bottom:calc(var(--u)*1.25)!important}
   #hx .alm svg{width:1.05em;height:1.05em;margin-right:.42em;vertical-align:-.12em;fill:none;stroke:#d8c79c;stroke-width:1.5}#hx .alm svg .ch{fill:#e6c987;stroke:none}
   /* almas */
   #hx .alm{position:absolute;right:36px;bottom:36px;text-align:right;padding:6px 0 6px 70px;background:linear-gradient(90deg,transparent,rgba(4,3,3,.45))}
@@ -88540,7 +88532,6 @@ sistemas:{
   #v8ouve{bottom:36%!important}
   /* ---- fase 3: medidas em proporção da tela; arma em cima, escudo à esquerda, munição à direita, cinto embaixo ---- */
   #hx{--u:calc(var(--v8esc,1)*1vh);font-size:calc(var(--u)*1.6)}
-  #hx .vit{left:3vw;top:4.4vh}#hx .vit .b{margin:0 0 calc(var(--u)*.55)}#hx .hp{height:calc(var(--u)*.62)}#hx .st{height:calc(var(--u)*.46)}#hx .to{height:calc(var(--u)*.3)}
   #hx .cruz{--c:calc(var(--u)*5.2);--p:calc(var(--u)*6.5);left:calc(3vw + var(--u)*2.6);bottom:8.6vh;width:calc(var(--c) + var(--p));height:calc(var(--c) + var(--p))}
   #hx .sl{width:var(--c);height:var(--c);background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.45)}
   #hx .sl.d{left:var(--p)}#hx .sl.e{top:var(--p)}#hx .sl.b{left:var(--p);top:var(--p)}
@@ -88558,21 +88549,10 @@ sistemas:{
   #bossBar,body #bossBar{width:40vw!important;bottom:13vh!important;text-align:left!important}
   #bossBar .bar{height:max(5px,.62vh)!important;padding:0!important;background:rgba(10,9,8,.6)!important;box-shadow:0 0 0 1px rgba(0,0,0,.8)!important}#bossBar #bossHp{background:#9c2f26!important}
   #bossName{font:400 2vh/1 Cinzel,serif!important;text-align:left!important;margin:0 0 .9vh!important}
-  /* ---- topo aprovado em 26/12: coração que ancora as barras, calha de ferro com bico, líquido com volume ---- */
-  #hx .vit{top:3.8vh;height:calc(var(--u)*16)}#hx .vit .b{position:absolute;margin:0!important;background:none!important;box-shadow:none!important;filter:drop-shadow(0 2px 3px rgba(0,0,0,.85))}
-  #hx .vit .b.hp{left:calc(var(--u)*6.2);top:calc(var(--u)*1.55);height:calc(var(--u)*1.45)}#hx .vit .b.st{left:calc(var(--u)*7.2);top:calc(var(--u)*3.67);height:calc(var(--u)*1)}#hx .vit .b.to{left:calc(var(--u)*5.2);top:calc(var(--u)*6.67);height:calc(var(--u)*.6)}
-  #hx .vit .b,#hx .vit .ca{--b:calc(var(--u)*.8);clip-path:none}#hx .vit .b::before{content:'';position:absolute;inset:0;background:linear-gradient(#e9cf94,#86683a 30%,#3a2c19 75%,#9c7c45);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}
-  #hx .vit .ca{position:absolute;inset:max(1px,calc(var(--u)*.2));overflow:hidden;background:linear-gradient(#000,#0e0b0a 60%,#241d18);clip-path:polygon(0 0,calc(100% - var(--b)) 0,100% 50%,calc(100% - var(--b)) 100%,0 100%)}#hx .vit .b.to .ca{inset:max(1px,calc(var(--u)*.13))}
-  #hx .vit .ca u{background:rgba(217,189,132,.5)}#hx .vit .ca i{background:linear-gradient(var(--c2),var(--c1) 22%,var(--c3) 55%,var(--c4));box-shadow:none}
-  #hx .vit .ca i::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='14'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035 .2' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 0 0 0 -.72'/%3E%3C/filter%3E%3Crect width='300' height='14' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/auto 100%;opacity:.55}
-  #hx .vit .ca i::after{content:'';position:absolute;left:0;right:0;top:0;height:28%;background:linear-gradient(rgba(255,255,255,.45),transparent)}
-  #hx .vit .ca i s{position:absolute;right:0;top:0;bottom:0;width:calc(var(--u)*1.2);background:linear-gradient(90deg,transparent,var(--c2));opacity:.55;border-right:max(1px,calc(var(--u)*.14)) solid #fff0d0}
-  #hx .hp{--c1:#b5302a;--c2:#e8705c;--c3:#7d1716;--c4:#3a0808}#hx .st{--c1:#8a9b52;--c2:#c3d08a;--c3:#56662f;--c4:#232b12}#hx .to{--c1:#d08a3a;--c2:#f6c878;--c3:#8a4d18;--c4:#3a1c07}
   #hx .lz{--q:calc(var(--u)*4.4);flex:none;position:relative;width:var(--q);height:var(--q);filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.07) rgba(var(--g),.35))}#hx .lz b{position:absolute;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
   #hx .lz>b{inset:0;background:linear-gradient(135deg,#f0d9a0,#8c6d3a 35%,#4d3a1f 60%,#c9a562)}#hx .lz>b>b{inset:max(1.5px,calc(var(--q)*.036));background:#0b0a09}#hx .lz>b>b>b{inset:1px;background-size:100% 100%;filter:brightness(1.55) contrast(1.05) saturate(1.12);-webkit-mask:radial-gradient(closest-side,#fff 74%,transparent 90%);mask:radial-gradient(closest-side,#fff 74%,transparent 90%)}
   #hx .lz.cor{--q:calc(var(--u)*8);position:absolute;left:0;top:0;z-index:1}
   #hx .alm{display:flex;align-items:center;gap:calc(var(--u)*.6);top:3.8vh}#hx .alm .lz{--q:calc(var(--u)*3.2);--g:0,0,0!important;opacity:.85}#hx .alm .lz>b>b>b{filter:brightness(1.15) saturate(.85)}#hx .alm b.n{font:400 calc(var(--u)*2.1)/1 Alegreya,serif;letter-spacing:0;color:#cbbb95}
-  body.v8con #hx .vit .b{background:none!important}
   /* ---- embaixo, aprovado em 26/12: ↑ luz · ← mão esquerda · → mão direita · ↓ cura; os quatro do cinto em quadrados, 1 a 4 ---- */
   #hx .cruz{--c:calc(var(--u)*7.16);--p:calc(var(--u)*8.7);left:calc(var(--u)*10.57);bottom:calc(var(--u)*18.5)}
   #hx .sl,#hx .c4>div{background:rgba(8,7,6,.66);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.5)}
@@ -88584,21 +88564,8 @@ sistemas:{
   #hx .c4 kbd{position:absolute;left:0;right:0;top:calc(100% + var(--u)*.45);text-align:center;font:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif;color:rgba(220,207,174,.55);text-shadow:0 1px 2px #000,0 0 4px #000}
   #hx .c4 .fim img{opacity:.3}#hx .c4 .nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx .c4 .on{box-shadow:inset 0 0 0 1px rgba(236,217,172,.95),0 0 0 1px rgba(0,0,0,.5)}
   body.v8con #hx .c4>div{background:rgba(0,0,0,.92)}
-  /* ---- pedidos de 28/12: três barras iguais e enxutas, no mesmo quadro fino do cinto; só passam de 100% com nível ou item. Embaixo à esquerda, as duas mãos, cada uma com a principal e a segunda; à direita, tocha, cura, cinto de 1 a 4, montaria e Lume. O minimapa mora em 89zzv ---- */
+  /* ---- pedidos de 28/12. Embaixo à esquerda, as duas mãos, cada uma com a principal e a segunda; à direita, tocha, cura, cinto de 1 a 4, montaria e Lume. O minimapa mora em 89zzv ---- */
   #hx{--qf:rgba(8,7,6,.66);--ql:rgba(226,212,178,.5);--qs:inset 0 0 0 1px var(--ql),0 0 0 1px rgba(0,0,0,.5);--kt:500 calc(var(--u)*1.05)/1 "Avenir Next",Alegreya Sans,sans-serif}
-  #hx .vit{left:3vw;top:3.6vh;height:auto;--h:calc(var(--u)*2.7);--v:calc(var(--u)*.55)}
-  #hx .vit .b.hp,#hx .vit .b.st,#hx .vit .b.to{left:calc(var(--h) + var(--u)*.5);height:calc(var(--u)*1.3);transition:width .7s;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
-  #hx .vit .b.hp{top:calc(var(--h)*.5 - var(--u)*.65)}#hx .vit .b.st{top:calc(var(--h)*1.5 + var(--v) - var(--u)*.65)}
-  #hx .vit .b.to{top:calc(var(--h)*3 + var(--v)*3 + var(--u)*.35);height:calc(var(--u)*.8)}
-  #hx .vit .b{--k:calc(var(--u)*.65);--p:polygon(0 0,calc(100% - var(--k)) 0,100% 50%,calc(100% - var(--k)) 100%,0 100%)}#hx .vit .b.to{--k:calc(var(--u)*.4)}
-  #hx .vit .b::before{background:#8f866f;clip-path:var(--p)}
-  #hx .vit .ca,#hx .vit .b.to .ca{inset:1px;background:#0d0b0a;clip-path:var(--p)}
-  #hx .vit .ca i::before{opacity:.12}#hx .vit .ca i::after{height:36%;background:linear-gradient(rgba(255,255,255,.16),transparent)}#hx .vit .ca i s{border-right:1px solid rgba(255,240,215,.6);opacity:.35}
-  #hx .vit .oc{position:absolute;left:0;width:var(--h);height:var(--h);background:var(--qf);box-shadow:var(--qs)}
-  #hx .vit .oc svg{position:absolute;inset:17%;width:66%;height:66%;overflow:visible;filter:drop-shadow(0 1px 1px #000)}
-  #hx .vit .oc.o1{top:0}#hx .vit .oc.o2{top:calc(var(--h) + var(--v))}
-  #hx .vit .tz{position:absolute;left:calc(var(--u)*.6);top:calc(var(--h)*3 + var(--v)*3 - var(--u)*.05);width:calc(var(--u)*1.6);height:calc(var(--u)*1.6)}#hx .vit .b.to.off+.tz{display:none}
-  #hx .hp{--c1:#a3261f;--c2:#c2453a;--c3:#811713;--c4:#560c0b}#hx .st{--c1:#4d8445;--c2:#74a566;--c3:#386632;--c4:#20411e}
   /* as mãos: a principal grande, a segunda pequena ao lado, no pé */
   #hx .cruz{--c:calc(var(--u)*7);--c2:calc(var(--u)*3.4);left:3vw;bottom:calc(var(--u)*5.4);width:auto;height:auto;transform:none;display:flex;gap:calc(var(--u)*1.5)}
   #hx .mao{position:relative;width:calc(var(--c) + var(--c2) + var(--u)*.45);height:var(--c)}
@@ -88628,16 +88595,17 @@ sistemas:{
   #hx .alm{display:block;top:auto;right:3vw;bottom:calc(var(--u)*5.4);width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;background:var(--qf);box-shadow:var(--qs);transition:opacity .8s}
   #hx .alm img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;filter:brightness(1.25);transition:opacity .25s}
   #hx .alm b.n{position:absolute;right:7%;bottom:6%;font:600 calc(var(--u)*1.25)/1 "Avenir Next",Alegreya Sans,sans-serif;letter-spacing:0;color:#f3e6c4;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 7px #000}
-  body.v8con #hx :is(.mt,.sl,.alm,.vit .oc){background:#000}
-  /* ---- desenho das barras escolhido por Felipe em 28/12: casa comprida, no mesmo quadro do cinto ---- */
-  #hx .vit .oc svg{fill:#d6c9a8!important;filter:drop-shadow(0 1px 1px #000)}#hx .vit .ca i::after{display:none}
-  #hx .vit .ca i::before{opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='24'%3E%3Cfilter id='a' x='0' y='0' width='1' height='1'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .11' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.2 0 0 0 -.85'/%3E%3C/filter%3E%3Crect width='420' height='24' filter='url(%23a)'/%3E%3C/svg%3E") 0 0/auto 100%}
-  #hx .vit .ca i{background:linear-gradient(var(--c1),var(--c2) 18%,var(--c1) 45%,var(--c3) 80%,var(--c4))}#hx .vit .ca i s{width:calc(var(--u)*.9);border-right:1px solid rgba(255,232,200,.75);opacity:.5}
-  #hx .hp{--c1:#8e1b17;--c2:#b03a2f;--c3:#6b100f;--c4:#3d0707}#hx .st{--c1:#5c7040;--c2:#83975c;--c3:#43552d;--c4:#253217}
-  #hx .vit.dA{--h:calc(var(--u)*2.15);--v:calc(var(--u)*.5)}#hx .vit.dA .oc{background:none;box-shadow:none;border-right:1px solid rgba(226,212,178,.28);box-sizing:border-box;z-index:1}
-  #hx .vit.dA .b:is(.hp,.st){left:0;height:var(--h)}#hx .vit.dA .b.hp{top:0}#hx .vit.dA .b.st{top:calc(var(--h) + var(--v))}
-  #hx .vit.dA .b::before{background:var(--qf);box-shadow:var(--qs);clip-path:none}#hx .vit.dA .b:is(.hp,.st) .ca{inset:calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--u)*.4) calc(var(--h) + var(--u)*.4);clip-path:none;background:rgba(0,0,0,.6);box-shadow:0 0 0 1px rgba(0,0,0,.6)}
-  #hx .vit.dA .b.to{left:var(--h);height:calc(var(--u)*.9)}#hx .vit.dA .b.to .ca{clip-path:none;inset:2px}
+  body.v8con #hx :is(.mt,.sl,.alm){background:#000}
+  /* ---- vida e fôlego: canto de baixo, na linha dos atalhos (escolha de Felipe em 31/12, entre três). Sem ícone, textura nem sombra: só cor lisa e fio fino.
+     A largura cresce com nível e item (tick), e para antes da barra de atalhos ---- */
+  /* o topo da vida é o topo das casas: elas sobem 4,2 u e têm 5 u (89zzz38); a conta desce a altura das barras */
+  #hx .vit{position:absolute;left:3vw;bottom:calc(var(--u)*(4.2 + 5 - 2.75));height:calc(var(--u)*2.75);width:calc(50vw - 3vw - var(--u)*28.5)}
+  #hx .vit .b{position:absolute;left:0;max-width:100%;transition:width .7s;background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.3),0 0 0 1px rgba(0,0,0,.5)}
+  #hx .vit .hp{top:0;height:calc(var(--u)*1.4);--c1:#97281f;--c2:#b8433a;--c3:#741813}#hx .vit .st{top:calc(var(--u)*1.95);height:calc(var(--u)*.8);--c1:#84a052;--c2:#a6c176;--c3:#66803e}
+  #hx .vit .ca{position:absolute;inset:max(1px,calc(var(--u)*.2));overflow:hidden;background:rgba(6,5,4,.72)}#hx .vit .st .ca{inset:max(1px,calc(var(--u)*.12))}
+  #hx .vit .ca :is(i,u){position:absolute;inset:0;transform-origin:0 50%}#hx .vit .ca u{background:rgba(217,189,132,.5)}
+  #hx .vit .ca i{background:linear-gradient(var(--c2),var(--c1) 30%,var(--c3));border-right:1px solid rgba(255,232,200,.6);box-sizing:border-box}
+  body.v8con #hx .vit .b{background:#000;box-shadow:0 0 0 1px #000,0 0 0 2px #d9cba8}
   `;document.head.appendChild(css);
 
   /* pictogramas desenhados a traço: nada de emoji */
@@ -88657,11 +88625,8 @@ sistemas:{
   /* losango pintado: aro de latão gasto e a pintura dentro, sem a moldura oval dela */
   const los=(k,cor,c)=>'<div class="lz '+(c||'')+'" style="--g:'+cor+'"><b><b><b style="background-image:url(dados/hud/'+k+'.jpg)"></b></b></b></div>';
   const EST={molhado:['molhado','90,150,220'],gelando:['frio','130,190,235'],sangrando:['sangue','200,40,30'],faminto:['fome','205,150,80'],sede:['sede','90,150,220'],doente:['doente','150,170,70'],furtivo:['furtivo','190,190,190'],envenenado:['envenenado','120,190,70'],imundo:['imundo','150,115,70'],calor:['calor','235,150,60'],quebrado:['quebrado','205,195,170'],exausto:['exausto','170,140,90']};
-  const OCT={o1:'<path d="M12 21.6C5.2 16.2 1.8 12.6 1.8 8.300A5.5 5.5 0 0 1 12 5.4a5.5 5.5 0 0 1 10.2 2.9c0 4.300-3.4 7.900-10.2 13.300z"/><path d="M12 8.2c-2 2.600-2.9 4-2.9 5.5a2.9 2.9 0 0 0 5.8 0c0-1.500-.9-2.900-2.900-5.500z" fill="#15110e" opacity=".8"/>',
-    o2:'<path d="M15.200.8L5 13.200h5.600L8.4 23.4 19.2 9.800h-6z"/>'};
-  const oct=k=>'<div class="oc '+k+'"><svg viewBox="0 0 24 24">'+OCT[k]+'</svg></div>';
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec dA">'+['o1','o2'].map(oct).join('')+[['hp','Vida'],['st','Fôlego']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'</div>'+
+  hx.innerHTML='<div class="vit rec">'+[['hp','Vida'],['st','Fôlego']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i></i></div></div>').join('')+'</div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="mao" aria-label="Mão esquerda"><div class="sl e"></div><div class="sl s2 e2"></div><kbd></kbd></div><div class="mao" aria-label="Mão direita"><div class="sl d"></div><div class="sl s2 d2"></div><kbd></kbd></div><div class="mao" aria-label="Munição"><div class="sl mu"></div></div></div><div class="c2"><div class="cx" aria-label="Luz"><div class="sl c"></div><svg class="arde" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M50 1H99V99H1V1H50"/></svg><kbd></kbd></div><div class="cx" aria-label="Cura"><div class="sl b"></div><kbd></kbd></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div><div class="mt" aria-label="Montaria"></div>'+
     '<div class="alm" aria-label="Lume"><img src="dados/hud/saco.png" alt="" draggable="false"><b class="n"><span>0</span></b><small>Lume</small></div>';
@@ -88684,7 +88649,7 @@ sistemas:{
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
-    const U=innerHeight/900*(settings.uiScale||1);/* 100% é o corpo com que a pessoa nasceu: as duas começam iguais, e só nível e item esticam cada uma */const c0=CLASSES[p.classe]&&CLASSES[p.classe].at,A0=c0&&V8.prog?V8.prog.doze(c0):null,B0=265,cem=(v,b)=>U*B0*Math.max(.7,Math.min(1.9,v/(b||v)));larg(hp,cem(p.maxHp,A0?V8.prog.vida(A0):110));larg(st,cem(p.maxSt,A0?V8.prog.folego(A0):100));
+    const U=innerHeight/900*(settings.uiScale||1);/* 100% é o corpo com que a pessoa nasceu: a vida começa em 23 u e o fôlego em 18,4 u, e só nível e item esticam cada uma */const c0=CLASSES[p.classe]&&CLASSES[p.classe].at,A0=c0&&V8.prog?V8.prog.doze(c0):null,cem=(L,v,b)=>U*L*Math.max(.7,Math.min(1.9,v/(b||v)));larg(hp,cem(207,p.maxHp,A0?V8.prog.vida(A0):110));larg(st,cem(166,p.maxSt,A0?V8.prog.folego(A0):100));
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
     const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';
