@@ -23,7 +23,7 @@
   V8.bon=k=>{let v=0;if(k==='prot'||k==='golpe')for(const[s,id]of Object.entries(V8.eq))if(PE[id]&&!cobre(s)){const g=V8.gasto[id]??60;v+=PE[id][4]*(g<=0?.3:1);if(k==='golpe'&&R()<.10)V8.gasto[id]=Math.max(0,g-1);}if(k==='warm')for(const p of vest())v+=p[5];if(k==='cap')for(const p of vest())v+=p[8];return v;};
   const _ps=V8.playerSpec;V8.playerSpec=()=>{const s=_ps(),f={};for(const p of vest())Object.assign(f,p[7]);const{hood,cap,hat,helm,pack,...pc}=f;if(hood)s.hood=1;if(cap)s.cap=1;if(hat)s.hat=hat;if(helm)s.helm=helm;if(pack)s.pack=1;if(pc.pes)s.bare=0;/* bota calçada: pé coberto */if(player.armor==='trapos'&&V8.eq.roupa==='tunica'){s.rag=0;s.rolled=0;if(s.traje)s.traje={...s.traje,cor:[.092,.062,.040],manga:[.092,.062,.040],lama:.1,remendo:0};s.c1=new THREE.Color(.092,.062,.040);if(Array.isArray(_ps().c1))s.c1=s.c1.toArray();}s.pecas=pc;return s;};
   const reveste=()=>equipArmor(player.armor);
-  const _cc=carryCap;carryCap=()=>_cc()+V8.bon('cap');const _fr=V8.faro;V8.faro=(b,e)=>_fr(b,e)*(V8.eq.pes==='botasMato'&&!cobre('pes')?.82:1);
+  const _cc=carryCap;carryCap=()=>_cc()+V8.bon('cap');
   V8.ganhaPeca=id=>{if(!PE[id])return;if(V8.posse.includes(id))player.coins+=Math.round(PE[id][3]*.3);else V8.posse.push(id);flashPrompt('Pegou: '+PE[id][0]+'.');};
 
   /* ================= CONTADOS: comida, ofício, mercadoria ================= */

@@ -4,7 +4,7 @@
    Javali: raspa, aponta e corre em linha reta. Não faz curva: tronco grosso prende a presa, e preso ele leva o dobro. Cerca não segura. */
 if(V8.tocaF)V8.molde('feras',COPIA=>{
   const G=V8.feras,TO=COPIA?Object.fromEntries(Object.keys(V8.tocaF).map(n=>[n,V8.nenhures({ob:[],quebra:[],derruba(){},tique(){}})])):V8.tocaF,{V,mix,clamp,ss}=V8.gundar,{MOV,TIPOS,poseK,li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA;/* tudo do corpo é contado na régua; avanca() leva dela para o mundo */
-  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),abaixado=()=>typeof V8.agachado==='function'?V8.agachado():!!V8.agachado;
+  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z);
   /* cor = meia largura do corpo; fr e tr = até onde ele vai, para a frente e para trás */
   const T={urso:{n:'Urso Faminto',hp:340,souls:160,cor:.46*RG,fr:1.05*RG,tr:.95*RG,voz:.58},javali:{n:'Javali atroz',hp:190,souls:80,cor:.34*RG,fr:.95*RG,tr:.70*RG,voz:.62}};
   /* [de, até, dano em % da vida, quanto tira do escudo, alcance do toque] */
@@ -54,8 +54,8 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
     /* ================= DECIDIR ================= */
     acorda(){if(!this.vivo||this.est!=='posto')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.voz(1,.9);V8.ameacaDe&&V8.ameacaDe(this.x,this.z);if(this.q==='urso'){this.segue('alerta',.4);this.tP=1.1;}else{this.segue('parado');this.tP=.35;}}
     /* ouvido e faro do Urso; vista curta do Javali */
-    sente(d,dt){const ag=abaixado();if(this.q==='javali')return d<(this.est==='posto'?12:26)*(ag?.55:1)*(V8.faro?V8.faro('javali'):1);
-      const ouve=(vj>.4?2.2+vj*2.5:0)*(ag?.45:1),vt=V8.vt||[0,0],w=H(vt[0],vt[1]),c=w>.05?(this.ax*vt[0]+this.az*vt[1])/(d*RG*w||1):0,faro=c>.45?17:c>-.2?5:2;L.faro=faro;const fv=(V8.faro?V8.faro('urso'):1);return d<1.7||d<ouve*fv||d<faro*fv*(this.est==='posto'?.8:1);}
+    sente(d,dt){if(this.q==='javali')return V8.furtivo.sente(this.e,d,this.est==='posto'?12:26,3,1.4,14,V8.faro('javali'))>0;
+      const vt=V8.vt||[0,0],w=H(vt[0],vt[1]),c=w>.05?(this.ax*vt[0]+this.az*vt[1])/(d*RG*w||1):0,faro=c>.45?17:c>-.2?5:2;L.faro=faro;return V8.furtivo.sente(this.e,d,0,2.2,2.5,24,V8.faro('urso'),faro*(this.est==='posto'?.8:1))>0||d<1.7;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*6);for(const n in this.cd)this.cd[n]-=dt;
       const nota=vivo&&this.sente(d,dt);if(nota){this.K={x:player.pos.x,z:player.pos.z};this.inc=0;}else this.inc+=dt;
       if(cl){this.golpe(cl,dt,d);if(this.clip===cl&&this.t>=this.M_[cl].dur-.02)this.fim(cl);}

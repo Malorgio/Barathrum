@@ -10,7 +10,8 @@ const V8dom=[];
   V8.tocha=()=>!!(player.torchOn&&player.torch>0);
   V8.cheiro=()=>(player.bleed>0?1:0)+(V8.carga?1:0);          // sangue e carcaça
   /* alcance em que o jogador é notado: luz, pressa, mato, névoa e sangue contam */
-  V8.faro=(base,e)=>{const v=hyp(player.vel.x,player.vel.z),T=player.terrain;return base*(V8.tocha()?1.2:1)*(v>5?1.3:v<.4?.8:1)*(T&&T.hide?.5:1)*(1-.3*Math.min(1,(weather.cur.fog||0)*34))*(1+.55*V8.cheiro())*(V8.vento?V8.vento(e):1);};
+  /* passo, roupa, carga e postura vêm de 89zzzz-furtividade */
+  V8.faro=(base,e)=>{const S=V8.furtivo;return base*(V8.tocha()?1.2:1)*S.passo()*S.vista*(1-.3*Math.min(1,(weather.cur.fog||0)*34))*(1+.55*V8.cheiro())*(V8.vento?V8.vento(e):1);};
   const anda=(e,tx,tz,vel,giro,dt,o={})=>{if(vel>=5&&!e.prey)vel*=V8.PRESSA;/* quem caça corre na proporção do jogador (00b) */const w=para(e,tx,tz),d=wrap(w-e.yaw);e.yaw+=clamp(d,-giro*dt,giro*dt);const al=Math.cos(d),q=vel*(al>.3?1:al>-.2?.55:.25)*(o.manca?.62:1);
       e.sp=(e.sp||0)+(q-(e.sp||0))*(1-Math.exp(-dt*(o.ac||5)));passo(e,e.sp,dt,o);};
   const passo=(e,v,dt,o={})=>{if(Math.abs(v)<.01)return true;const tr=e.zone==='vila'?terrainAt('vila',e.pos.x,e.pos.z).speed:1,nx=e.pos.x+Math.sin(e.yaw)*v*tr*dt,nz=e.pos.z+Math.cos(e.yaw)*v*tr*dt;
@@ -63,7 +64,7 @@ const V8dom=[];
     P.medo=(V8.tocha()?.34:0)+fogo+mort*.26+fer*.13+(olha?.07:0);P.garra=.14+.145*n+P.fome*.42+(noite?.14:0)+(inverno?.14:0)+.22*V8.cheiro()+(player.hp<player.maxHp*.35?.2:0);
     for(const e of P.m){e.ousa=inverno&&P.fome>.85&&V8.cheiro()>0;/* só a fome de inverno, com sangue no ar, atravessa a luz */if(e.ousa&&!e.ousaFogo&&fg&&!P.avisou){P.avisou=1;V8.som('alcateia',e.pos.x,e.pos.z,{v:.5,prio:3,legenda:'a fome venceu o medo do fogo'});}e.ousaFogo=e.ousa;}
     if(fg&&!L.ousaFogo&&(P.modo==='segue'||P.modo==='cerca')){P.modo='borda';P.fg=fg;P.t=28+R()*26;for(const e of P.m)e.at=null;V8.som('rosnado',L.pos.x,L.pos.z,{v:.5,prio:2,legenda:'a alcateia para na borda da luz'});}
-    const nota=emCampo()&&(!seguro()||L.ousa)&&d<V8.faro(P.modo==='segue'||P.modo==='cerca'?38:25,L);
+    const nota=emCampo()&&(!seguro()||L.ousa)&&V8.furtivo.faro(L,V8.faro(P.modo==='segue'||P.modo==='cerca'?38:25,L),d);
     if(P.modo==='ronda'||P.modo==='come'||P.modo==='caca'){
       P.dorme=!noite&&dayCycle.hour>10&&dayCycle.hour<16&&P.fome<.7;
       if(nota){P.modo='segue';P.t=5+R()*5;P.ang=Math.atan2(L.pos.x-player.pos.x,L.pos.z-player.pos.z);if(d>15)V8.uiva(P,1);}
@@ -101,7 +102,7 @@ const V8dom=[];
     if(co)e.alt=Math.abs(Math.sin(t*(6+(e.sp||0))+e.home.x))*Math.min(.16,(e.sp||0)*.05);poe(e);}
 
   /* ================= JAVALI — carga em linha reta ================= */
-  function javali(e,dt){if(recua(e,dt))return;const d=pd(e),q=(e.pz=e.pz||{p:{}}).p,furia=e.hp<e.maxHp*.5;e.hurtT=Math.max(0,e.hurtT-dt);e.tm=(e.tm||0)-dt;q.rosna=q.agacha=q.fareja=q.deita=0;e.pz.alert=false;const v=V8.faro(11,e),perto=emCampo()&&!seguro()&&!V8.noFogo();
+  function javali(e,dt){if(recua(e,dt))return;const d=pd(e),q=(e.pz=e.pz||{p:{}}).p,furia=e.hp<e.maxHp*.5;e.hurtT=Math.max(0,e.hurtT-dt);e.tm=(e.tm||0)-dt;q.rosna=q.agacha=q.fareja=q.deita=0;e.pz.alert=false;const v=V8.faro(11,e),perto=emCampo()&&!seguro()&&!V8.noFogo();if(perto)V8.furtivo.faro(e,v,d);
     if(e.hp<e.maxHp*.5&&(e.gota=(e.gota||0)-dt)<0){e.gota=.6;V8.pinga(e.pos.x,e.pos.z);}
     switch(e.m){
       case'aviso':vira(e,paraP(e),2.2,dt);q.rosna=1;q.agacha=.3;e.k.R.bn[3].rotation.x+=Math.sin(t*9)*.4;if((e.f2=(e.f2||0)-dt)<0){e.f2=.8;V8.som('porco',e.pos.x,e.pos.z,{v:.8,rate:.62,prio:2,ref:8});V8.poeira(e.pos.x,e.pos.z,5);}
@@ -126,7 +127,7 @@ const V8dom=[];
       case'prep':vira(e,paraP(e),2,dt);q.ergue=.35;q.rosna=1;if(e.tm<0){V8.som('rasga',e.pos.x,e.pos.z,{v:.8,prio:3});if(d<3.1&&Math.abs(wrap(paraP(e)-e.yaw))<1.15)V8.fere(e,e.dmg,{empurra:1.2,derruba:.45,som:'rasga',sangue:2});e.m='rec';e.tm=1.2;}break;
       case'rec':e.sp=0;q.agacha=.35;if(e.tm<0){e.m=e.hp<e.maxHp*.25?'foge':'segue';e.tm=9;}break;
       case'foge':anda(e,e.home.x,e.home.z,5,2,dt,{manca:1});if(hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<4||e.tm<-20)e.m='';break;
-      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||d<V8.faro(12,e)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,legenda:'respiração funda, pesada'});}
+      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,legenda:'respiração funda, pesada'});}
         else{if(e.tm<0){e.tm=9+R()*9;const a=R()*TAU;e.ax=e.home.x+Math.cos(a)*13;e.az=e.home.z+Math.sin(a)*13;}if(hyp(e.ax-e.pos.x,e.az-e.pos.z)>1.5){anda(e,e.ax,e.az,1.2,1.2,dt,{r:.9});pes();}else{e.sp=0;q.fareja=1;}}}
     poe(e);}
   V8.BR={lobo,cervo:presa,coelho:presa,javali,urso};
@@ -148,7 +149,7 @@ const V8dom=[];
     if(!ativo){if(V8.px.laco===e)V8.solta();if(e.m&&e.m!=='habita'){fim('habita',3);}}
     switch(e.m||'habita'){
       case'habita':{/* não patrulha: está. Some quando ninguém olha e reaparece mais perto */
-        s.olha=0;const v=V8.faro(N.porte===2&&luz?30:20,e);if(ativo&&(d<v||e.hurtT>0)){fim('testa',2.5+R()*3);e.testes=e.hurtT>0?0:e.boss?0:1+(R()*2|0);V8.saber(V8.chave(e),1);if(d>9)V8.som(R()<.5?'galho':'pata',e.pos.x,e.pos.z,{v:.5,rate:.7,prio:1});}
+        s.olha=0;const v=V8.faro(N.porte===2&&luz?30:20,e);if(ativo&&(V8.furtivo.faro(e,v,d)||e.hurtT>0)){fim('testa',2.5+R()*3);e.testes=e.hurtT>0?0:e.boss?0:1+(R()*2|0);V8.saber(V8.chave(e),1);if(d>9)V8.som(R()<.5?'galho':'pata',e.pos.x,e.pos.z,{v:.5,rate:.7,prio:1});}
         else if(e.tm<0){e.tm=7+R()*9;const a=R()*TAU;e.ax=e.home.x+Math.cos(a)*6;e.az=e.home.z+Math.sin(a)*6;}else if(hyp(e.ax-e.pos.x,e.az-e.pos.z)>1&&e.especie!=='raiz')anda(e,e.ax,e.az,.7,1,dt);}break;
       case'testa':{vira(e,an,2,dt);s.olha=.8;if(e.hurtT>0)e.testes=0;if(e.tm<0||d<6){if(e.testes>0&&d>7&&e.especie!=='raiz'){e.testes--;const fora=Math.abs(V8.angTela(e.pos.x,e.pos.z))>.9,a=Math.atan2(e.pos.x-player.pos.x,e.pos.z-player.pos.z)+(R()<.5?-1:1)*(.8+R()*.9),r=Math.max(9,d-3);
             V8.sopro(e.pos.x,e.pos.z,fora?6:16);const x=player.pos.x+Math.sin(a)*r,z=player.pos.z+Math.cos(a)*r;if(!(e.zone==='vila'&&inSafe(x,z))&&e.zone==='vila'){e.pos.x=x;e.pos.z=z;collide(e.pos,.9,e.zone);V8.sopro(e.pos.x,e.pos.z,12);}

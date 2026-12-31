@@ -94,6 +94,7 @@
   /* ================= TRAVA NO ALVO ================= */
   const visada=e=>{const dx=e.pos.x-player.pos.x,dz=e.pos.z-player.pos.z,d=hyp(dx,dz);if(player.zone!=='vila'){for(let i=1;i<10;i++){const x=player.pos.x+dx*i/10,z=player.pos.z+dz*i/10;if((wallsByZone[player.zone]||[]).some(w=>x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ&&w.maxX-w.minX+w.maxZ-w.minZ>5))return false;}return true;}
     for(const o of obstacles){if(o.r<1.8)continue;const k=((o.x-player.pos.x)*dx+(o.z-player.pos.z)*dz)/(d*d);if(k>.05&&k<.95&&hyp(player.pos.x+dx*k-o.x,player.pos.z+dz*k-o.z)<o.r*.85)return false;}return true;};
+  V8.visada=visada;/* o inimigo olha pela mesma linha: 89zzzz-furtividade */
   const alvos=()=>enemies.filter(e=>!e.dead&&e.zone===player.zone&&hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z)<24&&!(e.prey&&hyp(e.pos.x-player.pos.x,e.pos.z-player.pos.z)>14)&&visada(e)).concat(villagers.filter(v=>!v.dead&&v.state==='hostile'&&v.zone===player.zone&&v.pos.distanceTo(player.pos)<16));
   const pino=new THREE.Sprite(new THREE.SpriteMaterial({color:0xd8ccb0,transparent:true,opacity:.75,depthTest:false,map:(()=>{const c=document.createElement('canvas');c.width=c.height=32;const g=c.getContext('2d');g.fillStyle='#fff';g.beginPath();g.arc(16,16,7,0,7);g.fill();return new THREE.CanvasTexture(c);})()}));pino.scale.setScalar(.16);pino.visible=false;pino.userData.keep=true;pino.renderOrder=20;scene.add(pino);lockRing.material.opacity=0;lockRing.layers.set(31);
   toggleLock=function(){if(V8.fpOn){lockTarget=null;flashPrompt('Na primeira pessoa a mira é solta.');return;}if(lockTarget){lockTarget=null;return;}let b=null,bs=1e9;for(const e of alvos()){const a=Math.abs(wrap(Math.atan2(e.pos.x-player.pos.x,e.pos.z-player.pos.z)-camYaw)),s=e.pos.distanceTo(player.pos)+a*9;if(a<1.7&&s<bs){bs=s;b=e;}}if(b)lockTarget=b;else flashPrompt('Nada à vista.');};
@@ -140,7 +141,6 @@ let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye
   const _sh=V8.tickShadow;let ltC=performance.now();V8.tickShadow=()=>{const n=performance.now();V8.tickCam(Math.min(.05,(n-ltC)/1000));ltC=n;_sh();};
 
   /* ================= CORPO ================= */
-  const _faro=V8.faro;V8.faro=(b,e)=>_faro(b,e)*(V8.agachado?.55:1);
   const _tp=V8.tickPoderes;V8.tickPoderes=function(dt){_tp(dt);mouseX=innerWidth/2;mouseY=innerHeight*.46;
     if(flickT>0&&(flickT-=dt)<=0)flick=0;if(buffer){buffer.t-=dt;if(player.atkT<=0&&player.rollT<=0&&player.hurtT<=.1){const f=buffer.f;buffer=null;f();}else if(buffer.t<=0)buffer=null;}
     /* salto e queda: arco, pouso e dano em 89zzg */if(V8.salto&&V8.salto.tick)V8.salto.tick(dt);

@@ -137,7 +137,7 @@ V8.molde('guardas',COPIA=>{
   function tique(dt){const D=player.zone!==Z?1e9:H(player.pos.x-P0.X,player.pos.z-P0.Z);if(!fase){if(D<150)monta();return;}if(!L.ok)return;raiz.visible=D<240;if(D>=240){if(!fora){fora=1;for(const g of L.L)g.tira();}return;}if(fora){fora=0;for(const g of L.L)g.nasce();}
     if(dt<=0)return;dt=Math.min(dt,.05);vez-=dt;const[E,l]=L.L;
     if(emp){player.pos.x+=emp.x*dt;player.pos.z+=emp.z*dt;emp.x*=1-dt*4;emp.z*=1-dt*4;collide(player.pos,.55,Z);if((emp.t-=dt)<=0)emp=null;}
-    /* desertor não conversa: quem chega perto virou caça */if(COPIA&&!player.dead&&D<16&&(E.vivo&&E.est==='posto'&&E.dist()<12||l.vivo&&l.est==='posto'&&l.dist()<12))ofende();
+    /* desertor não conversa: quem chega perto virou caça */if(COPIA&&!player.dead&&D<30){let n=0;for(const g of[E,l])if(g.vivo&&g.est==='posto'&&V8.furtivo.sente(g.e,g.dist(),Math.abs(g.ang())<1.2?12:0,1.6,2.4,12))n=1;if(n)ofende();}
     /* longe, abrem em arco; perto, fecham a parede */if(E.vivo){const d=E.dist(),q=d>4.4&&d<11?1:d<3.6?0:abre>.5?1:0;abre+=clamp(q-abre,-dt*1.6,dt*.8);}
     /* de dia, a cada tanto, os dois vão até a curva e voltam */if(E.vivo&&l.vivo&&E.est==='posto'&&l.est==='posto'&&!dayCycle.isNight){if((espera-=dt)<0){rota=(rota+1)%3;espera=rota?sorte(14,20):sorte(30,55);const r=rota?RONDA[rota-1]:null;E.alvo=r?P0.mundo(r[0]-.4,r[1]):null;l.alvo=r?P0.mundo(r[0]+.65,r[1]-.35):null;}}else if(E.alvo||l.alvo){E.alvo=l.alvo=null;rota=0;espera=20;}
     for(const g of L.L){if(!g.e)continue;/* outro sistema refez a lista de inimigos */if(!g.e.dead&&!enemies.includes(g.e))enemies.push(g.e);if(g.e.dead){if(g.est!=='morre')g.morre();g.acaba(dt);}g.quadro();}}
