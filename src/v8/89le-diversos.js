@@ -31,7 +31,7 @@ diversos:{
   /* ---- entrada na mochila ---- */
   for(const[id,n,kg,val,quem,cat]of FD){const k='div_'+id;D[id]={n,quem,cat};player.kit[k]=player.kit[k]||0;KIT_KG[k]=kg;KIT_NAME[k]=n;
     IT['k:'+k]=[[()=>player.kit[k]||0,v=>{player.kit[k]=v;}],n,/Ferramentas|ofício|Chaves/.test(cat)?'ofício':'mercadoria',kg>12?[3,3]:kg>=4?[2,2]:/Ancinho|Vassoura|Serrote|Alaúde/.test(n)?[1,3]:[1,1],kg>=4?1:kg>.6?3:8,0,val,frase(n)];}
-  const V={'g:minerio':'Minério de ferro','g:osso':'Osso','g:pena':'Pena','g:presa':'Dente de fera','g:gema':'Pedras preciosas','g:sal':'Sal em bloco','k:armadilha':'Armadilha de caça'};for(const id in D)V['k:div_'+id]=D[id].n;
+  const V={'g:minerio':'Minério de ferro','g:osso':'Osso','g:pena':'Pena','g:presa':'Dente de fera','g:gema':'Pedras preciosas','g:sal':'Sal em bloco','k:armadilha':'Armadilha de caça'};for(const id in D)V['k:div_'+id]=D[id].n;V['k:div_prataFalsa']='Prata falsa';/* Lume falso usa o desenho da prata falsa, que já existe */
   const F=V8.estudio&&V8.estudio.FAB;for(const k in V){if(!CO.LV[V[k]]||!IT[k]){console.warn('diverso sem desenho: '+V[k]);continue;}V8.coisas.de[k]=V[k];if(F)F[k]=g=>{const o=CO.malha(V[k],.5);o.geometry=o.geometry.clone();o.castShadow=false;g.add(o);};}
   /* ---- usar e ficha ---- */
   const _ue=V8.usoExtra;V8.usoExtra=k=>{const u=k.startsWith('k:div_')&&USO[k.slice(6)];if(!u)return _ue(k);return[u[0],()=>{if(conta(k.slice(6))>0)V8.faz(u[0].toLowerCase(),u[1],()=>{if(conta(k.slice(6))>0)u[2]();});}];};

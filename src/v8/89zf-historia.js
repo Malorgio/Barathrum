@@ -57,6 +57,11 @@
   /* a passagem pergunta aqui antes de abrir, já com o lugar pronto */
   V8.lendo=()=>{if(pulou||performance.now()>=ate)return false;if(!sg.classList.contains('ve')){sg.innerHTML=document.body.classList.contains('touch')?'Toque para seguir':'<span class="v8t">'+V8.tecla('interagir')+'</span> seguir';sg.classList.add('ve');}
     const g=navigator.getGamepads&&[...navigator.getGamepads()].find(Boolean);if(g&&g.buttons[0]&&g.buttons[0].pressed)pulou=true;return !pulou;};
-  const pula=e=>{if(!sg.classList.contains('ve')||!PS.classList.contains('on')||e.repeat||pulou)return;pulou=true;e.preventDefault();e.stopImmediatePropagation();};
+  /* prioridade da carta: com a passagem aberta, tecla/clique dispensa a
+     leitura mesmo antes do aviso aparecer e mesmo com a pausa aberta
+     atras; Esc aqui nao abre pausa por cima da carta */
+  const pula=e=>{if(!PS.classList.contains('on')||e.repeat)return;if(e.type==='keydown'&&!/^(KeyE|Enter|NumpadEnter|Escape|Space)$/.test(e.code||''))return;
+    if(pulou&&e.code!=='Escape')return;pulou=true;sg.classList.remove('ve');e.preventDefault();e.stopImmediatePropagation();
+    console.log('carta: dispensada por '+(e.type==='keydown'?e.code:'clique'));};
   addEventListener('keydown',pula,true);PS.addEventListener('pointerdown',pula,true);
 }
