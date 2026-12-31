@@ -48,8 +48,8 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
     /* ================= ANDAR ================= */
     gira(a,max,dt){const d=clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt);this.yaw=volta(this.yaw+d);return Math.abs(volta(a-this.yaw));}
     /* cão só anda para onde aponta: desvia de tronco e faz a curva */
-    anda(a,modo,dt,giro=190){const x=this.x,z=this.z,fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),v=MOV[modo].v*this.S,fr=modo==='galope'?3:1.5;let pior=null,m=9;for(const o of this.b.arv){const ox=o.x-x,oz=o.z-z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.42&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
-      const q=this.gira(a,giro,dt);this.segue(modo);const k=q>1.1?.45:1;this.t-=dt*(1-k);this.avanca(v*k*dt);}
+    anda(a,modo,dt,giro=190){const x=this.x,z=this.z,fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),pr=modo==='galope'||modo==='trote'?V8.PRESSA:1,v=MOV[modo].v*this.S*pr,fr=(modo==='galope'?3:1.5)*pr;let pior=null,m=9;for(const o of this.b.arv){const ox=o.x-x,oz=o.z-z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.42&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
+      const q=this.gira(a,giro*pr,dt);this.segue(modo);/* na curva fechada o corpo freia, mas a pata de quem corre não para */const k=q>1.1?.45:1,c=k<1&&pr>1?.8:k;this.t+=dt*(c*pr-1);this.avanca(v*k*dt);}
     vai(p,modo,dt){const dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);if(d>.25)this.anda(Math.atan2(dx,dz),modo,dt);return d;}
 
     /* ================= DECIDIR ================= */
@@ -71,9 +71,9 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
       /* a vez de morder: vai direto, salta de longe ou morde de perto */
       if(this.quer>0){this.quer-=dt;const A=MOV.morde.alvo*this.S,perto=this.q==='fogo'?'queima':'morde';if(d<A+.42){if(Math.abs(a)<.4){this.ataca(perto);return;}this.gira(ca,260,dt);this.segue('rosna');return;}
         if(!(this.cd.bote>0)&&d>2.3*RG&&d<3.3*RG&&Math.abs(a)<.22){this.cd.bote=sorte(5,8);this.ataca('bote');this.al=clamp((d-.72*this.S)/(SALTO*this.S),.35,1.05);this.sal=this.al;return;}
-        this.anda(ca,d>4.5?'galope':'trote',dt,260);if(this.quer<=0)b.vez=sorte(.3,.8);return;}
+        this.anda(ca,d>4.5||vj>4?'galope':'trote',dt,260);if(this.quer<=0)b.vez=sorte(.3,.8);return;}
       if(this.sai>0){/* mordeu: recua de cara para a presa */this.sai-=dt;this.gira(ca,150,dt);this.segue('recuo');this.avanca(MOV.recuo.v*this.S*dt);return;}
-      if(d>R+4){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'galope',dt);return;}
+      /* atrás de quem anda depressa, trote não alcança: galopa até o cerco */if(d>R+4||d>R+1.6&&vj>4){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'galope',dt);return;}
       if(d>R+1.6){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'trote',dt);return;}
       if(d<R*.55){this.gira(ca,170,dt);this.segue('recuo');this.avanca(MOV.recuo.v*this.S*dt);return;}
       if((this.tM-=dt)<0){this.para=Math.random()<.35;this.tM=this.para?sorte(.7,1.6):sorte(1.6,3.6);if(!this.para&&Math.random()<.25)this.sent=-this.sent;if(Math.random()<.45)this.voz('rosnado',.55,1);}

@@ -59385,7 +59385,14 @@ const clock=new T3.Clock();let t=0;
 function frame(){
   requestAnimationFrame(frame);
   updateAdaptiveQuality(performance.now());
-  let dt=Math.min(clock.getDelta(),0.05);if(window.__v8&&window.__v8.pausa)dt=0;
+  /* 31/12: abaixo de 20 quadros o teto de 0,05 s por quadro jogava tempo fora e o jogo inteiro andava em câmera lenta (a 15 quadros, 75%; a 12, 60%).
+     O quadro demorado agora anda em até três passos curtos e desenha uma vez só, no último. */
+  const real=Math.min(clock.getDelta(),0.15),n=window.__v8&&window.__v8.pausa?1:Math.max(1,Math.ceil(real/0.052));
+  for(let i=1;i<=n;i++){if(window.__v8)window.__v8.meioPasso=i<n;passoDoJogo(real/n);}
+  renderer.render(scene,camera);
+}
+function passoDoJogo(dt){
+  if(window.__v8&&window.__v8.pausa)dt=0;
   if(hitStopT>0){hitStopT-=dt;dt*=0.12;}
   t+=dt;parryT=Math.max(0,parryT-dt);camShake=Math.max(0,camShake-dt*1.6);
   updateLoot(dt);updateBursts(dt);
@@ -59777,7 +59784,6 @@ function frame(){
 
   updateSystems(dt);
   updateNarration(dt);
-  renderer.render(scene,camera);
 }
 frame();
 
@@ -64546,6 +64552,12 @@ const V8={
    O protagonista e a gente do jogo são maiores que os corpos das prévias. Um número só leva todo inimigo à altura deles: corpo, arma, passada,
    raio do corpo e as distâncias em que cada um decide. Quem luta conta a distância nesta régua (dist() já vem dividida por ela). */
 V8.REGUA=1.15;
+/* ---------- PRESSA DE QUEM CORRE ----------
+   Em 28/12 o jogador passou a correr a 8,4 m/s (eram 6,4), e quem o persegue ficou com o passo antigo: o cão trotava a metade da velocidade
+   de quem só andava, e lia como câmera lenta. Um número só devolve a proporção de antes a quem corre (matilha, bocas de fogo, urso, javali,
+   assassinos, mercenários, caçador, lobo). Vale para o chão andado e para o relógio do movimento juntos, senão o pé escorrega.
+   Golpe, aviso, passo de ronda e quem é lento de propósito ficam como estavam. */
+V8.PRESSA=8.4/6.4;
 </script>
 <script type="text/plain" data-p="00c-quadro">/* ---------- V8.00c — O QUADRO SEM DESPERDÍCIO ----------
    Medido em 28/12/2026 no M1: o tempo do quadro é da placa, ponto a ponto da tela. Aqui sai o que era calculado e não aparecia. */
@@ -64665,7 +64677,7 @@ V8.REGUA=1.15;
     const B=window.__barathrum73,P=B&&B.perf,m1=settings.quality==='m1'&&T.liga&&P;
     if(m1){P.acc=0;P.n=0;}/* a regra antiga (média < 27 ms para subir) fica parada enquanto o teto vale */
     _us(dt);
-    if(!m1)return;
+    if(!m1||V8.meioPasso)return;/* quadro demorado anda em vários passos: conta uma vez */
     const now=performance.now(),ms=gT?now-gT:0;gT=now;
     if(!started){ini=0;return;}if(!ini)ini=now;
     if(now-ini<20000||ms<=0||ms>150)return;/* carga e os primeiros 20 s não contam, como na regra antiga */
@@ -71708,7 +71720,7 @@ const V8dom=[];
   V8.cheiro=()=>(player.bleed>0?1:0)+(V8.carga?1:0);          // sangue e carcaça
   /* alcance em que o jogador é notado: luz, pressa, mato, névoa e sangue contam */
   V8.faro=(base,e)=>{const v=hyp(player.vel.x,player.vel.z),T=player.terrain;return base*(V8.tocha()?1.2:1)*(v>5?1.3:v<.4?.8:1)*(T&&T.hide?.5:1)*(1-.3*Math.min(1,(weather.cur.fog||0)*34))*(1+.55*V8.cheiro())*(V8.vento?V8.vento(e):1);};
-  const anda=(e,tx,tz,vel,giro,dt,o={})=>{const w=para(e,tx,tz),d=wrap(w-e.yaw);e.yaw+=clamp(d,-giro*dt,giro*dt);const al=Math.cos(d),q=vel*(al>.3?1:al>-.2?.55:.25)*(o.manca?.62:1);
+  const anda=(e,tx,tz,vel,giro,dt,o={})=>{if(vel>=5&&!e.prey)vel*=V8.PRESSA;/* quem caça corre na proporção do jogador (00b) */const w=para(e,tx,tz),d=wrap(w-e.yaw);e.yaw+=clamp(d,-giro*dt,giro*dt);const al=Math.cos(d),q=vel*(al>.3?1:al>-.2?.55:.25)*(o.manca?.62:1);
       e.sp=(e.sp||0)+(q-(e.sp||0))*(1-Math.exp(-dt*(o.ac||5)));passo(e,e.sp,dt,o);};
   const passo=(e,v,dt,o={})=>{if(Math.abs(v)<.01)return true;const tr=e.zone==='vila'?terrainAt('vila',e.pos.x,e.pos.z).speed:1,nx=e.pos.x+Math.sin(e.yaw)*v*tr*dt,nz=e.pos.z+Math.cos(e.yaw)*v*tr*dt;
       if(e.zone==='vila'){if(!e.domestic&&!e.ousa&&inSafe(nx,nz)&&!inSafe(e.pos.x,e.pos.z)){e.sp*=.3;return false;}if(hyp(nx-POND.x,nz-POND.z)<POND.r-.8)  {e.yaw+=dt*3;return false;}
@@ -71804,7 +71816,7 @@ const V8dom=[];
       case'aviso':vira(e,paraP(e),2.2,dt);q.rosna=1;q.agacha=.3;e.k.R.bn[3].rotation.x+=Math.sin(t*9)*.4;if((e.f2=(e.f2||0)-dt)<0){e.f2=.8;V8.som('porco',e.pos.x,e.pos.z,{v:.8,rate:.62,prio:2,ref:8});V8.poeira(e.pos.x,e.pos.z,5);}
         if(d>v*1.25||!perto)e.m='';else if(e.tm<0||d<4||furia&&e.tm<1.5){e.m='prep';e.tm=furia?.6:.85;avisa(e,'guincho',{rate:.6,legenda:'o javali abaixa a cabeça'});}break;
       case'prep':vira(e,paraP(e),3,dt);q.agacha=.7;q.rosna=1;if(e.tm<0){e.m='carga';e.tm=1.75;e.hitDone=false;e.yaw=paraP(e);e.sp=3;}break;
-      case'carga':{e.yaw+=clamp(wrap(paraP(e)-e.yaw),-.5*dt,.5*dt);e.sp+=(10.5-e.sp)*(1-Math.exp(-dt*3));q.rosna=.8;const ok=passo(e,e.sp,dt,{r:.6});if(R()<dt*14)V8.poeira(e.pos.x,e.pos.z,3);if((e.cs=(e.cs||0)-dt)<0){e.cs=.19;V8.som('casco',e.pos.x,e.pos.z,{v:.5,rate:1.15,prio:1});}
+      case'carga':{e.yaw+=clamp(wrap(paraP(e)-e.yaw),-.5*dt,.5*dt);e.sp+=(10.5*V8.PRESSA-e.sp)*(1-Math.exp(-dt*3));q.rosna=.8;const ok=passo(e,e.sp,dt,{r:.6});if(R()<dt*14)V8.poeira(e.pos.x,e.pos.z,3);if((e.cs=(e.cs||0)-dt)<0){e.cs=.19;V8.som('casco',e.pos.x,e.pos.z,{v:.5,rate:1.15,prio:1});}
         if(!e.hitDone&&d<1.5&&Math.abs(wrap(paraP(e)-e.yaw))<.9){e.hitDone=true;V8.fere(e,e.dmg*1.35,{empurra:2.1,derruba:.7,tremor:.4,som:'queda'});}
         if(!ok&&e.sp>5){e.m='tonto';e.tm=2.1;e.sp=0;V8.som('queda',e.pos.x,e.pos.z,{v:.9});camShake=Math.max(camShake,d<12?.15:0);V8.poeira(e.pos.x,e.pos.z,10);}else if(e.tm<0){e.m='freia';e.tm=.9;}}break;
       case'freia':passo(e,e.sp*=Math.exp(-dt*3),dt);if(e.tm<0){e.m=perto&&d<16&&!(e.hp<e.maxHp*.22)?'aviso':'';e.tm=furia?.5:1.8;if(e.hp<e.maxHp*.22){e.m='foge';e.tm=8;}}break;
@@ -82037,8 +82049,8 @@ V8.molde('cacador',COPIA=>{
     /* ================= ANDAR ================= */
     gira(a,max,dt){this.yaw=volta(this.yaw+clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt));return Math.abs(volta(a-this.yaw));},
     /* vai a um ponto; true quando chega. Tronco no caminho: desvia para o lado mais curto */
-    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),cor=modo==='corre',v=cor?VC:VE;if(d<(cor?.45:.25))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,cor?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of W.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.36&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
-      const q=this.gira(a,cor?420:140,dt);this.segue(modo,.22);const k=q>1.2?.25:1,x0=e.pos.x,z0=e.pos.z;if(k<1)this.t-=dt*(1-k);this.leva(0,v*k*dt);/* preso num tronco: desiste do lugar */if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;},
+    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),cor=modo==='corre',pr=cor?V8.PRESSA:1,v=cor?VC*pr:VE;if(d<(cor?.45:.25))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,cor?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of W.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.36&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
+      const q=this.gira(a,cor?420:140,dt);this.segue(modo,.22);const k=q>1.2?.25:1,c=k<1&&pr>1?.8:k,x0=e.pos.x,z0=e.pos.z;this.t+=dt*(c*pr-1);this.leva(0,v*k*dt);/* preso num tronco: desiste do lugar */if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;},
     /* atrás de tronco, meio corpo de fora, com linha até o jogador */
     lugar(){const e=this.e,px=player.pos.x,pz=player.pos.z,L_=[],x0=e.pos.x,z0=e.pos.z;for(const o of W.arv){const dp=H(o.x-px,o.z-pz);if(dp<10||dp>25)continue;const cam=H(o.x-x0,o.z-z0);if(cam<3.5||cam>24||H(o.x-W.X,o.z-W.Z)>50)continue;const ax=(o.x-px)/dp,az=(o.z-pz)/dp;
         for(const s of[-1,1]){const x=o.x+ax*(o.r+.10)+az*s*(o.r+.34),z=o.z+az*(o.r+.10)-ax*s*(o.r+.34);if(W.arv.some(q=>q!==o&&H(q.x-x,q.z-z)<q.r+.45))continue;if(W.barra(x,z,px,pz,.10)<=1)continue;
@@ -82515,8 +82527,8 @@ V8.molde('assassinos',COPIA=>{
     move(vx,vz,dt){this.segue('guarda',.22);const k=Math.min(1,dt*7);this.gx+=(vx-this.gx)*k;this.gz+=(vz-this.gz)*k;const v=H(this.gx,this.gz),r=Math.min(1.35,.75+v*.35);if(v>.05||Math.abs(this.giro)>.4)this.fase+=dt/T_*r;this.leva(this.gx*dt/this.S*r,this.gz*dt/this.S*r);}
     /* velocidade dada no mundo */
     moveM(wx,wz,dt){const s=Math.sin(this.yaw),c=Math.cos(this.yaw);this.move(wx*c-wz*s,wx*s+wz*c,dt);}
-    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),v={corre:VC,rente:VR,caminha:1.15}[modo];if(d<(modo==='corre'?.5:.28))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,modo==='corre'?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of L.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.36&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
-      const q=this.gira(a,modo==='corre'?460:170,dt);this.segue(modo,.2);const k=q>1.2?.25:1,x0=e.pos.x,z0=e.pos.z;if(k<1)this.t-=dt*(1-k);this.leva(0,v*k*dt);if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*this.S*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;}
+    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),pr=modo==='corre'?V8.PRESSA:1,v={corre:VC,rente:VR,caminha:1.15}[modo]*pr;if(d<(modo==='corre'?.5:.28))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,modo==='corre'?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of L.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.36&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
+      const q=this.gira(a,modo==='corre'?460:170,dt);this.segue(modo,.2);const k=q>1.2?.25:1,c=k<1&&pr>1?.8:k,x0=e.pos.x,z0=e.pos.z;this.t+=dt*(c*pr-1);this.leva(0,v*k*dt);if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*this.S*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;}
 
     /* ================= DECIDIR ================= */
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip;e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.t2=this.t;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;this.giro=0;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>2.5)e.posture=Math.min(PO,(e.posture??PO)+6*dt);
@@ -83011,8 +83023,8 @@ if(V8.pouso)V8.molde('mercenarios',COPIA=>{
     gira(a,max,dt){const d=clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt);this.yaw=volta(this.yaw+d);this.giro=d/dt;return Math.abs(volta(a-this.yaw));}
     move(vx,vz,dt){this.segue('guarda',.22);const k=Math.min(1,dt*6);this.gx+=(vx-this.gx)*k;this.gz+=(vz-this.gz)*k;const v=H(this.gx,this.gz),r=Math.min(1.35,.75+v*.35);if(v>.05||Math.abs(this.giro)>.4)this.fase+=dt/T_*r;this.leva(this.gx*dt/this.S*r,this.gz*dt/this.S*r);}
     moveM(wx,wz,dt){const s=Math.sin(this.yaw),c=Math.cos(this.yaw);this.move(wx*c-wz*s,wx*s+wz*c,dt);}
-    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),v=modo==='corre'?VC[this.q]:VA;if(d<(modo==='corre'?.5:.25))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,modo==='corre'?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of L.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.38&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
-      const q=this.gira(a,modo==='corre'?380:170,dt);this.segue(modo,.22);const k=q>1.2?.25:1,x0=e.pos.x,z0=e.pos.z;if(k<1)this.t-=dt*(1-k);this.leva(0,v*k*dt);if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*this.S*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;}
+    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),pr=modo==='corre'?V8.PRESSA:1,v=modo==='corre'?VC[this.q]*pr:VA;if(d<(modo==='corre'?.5:.25))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,modo==='corre'?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of L.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.38&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
+      const q=this.gira(a,modo==='corre'?380:170,dt);this.segue(modo,.22);const k=q>1.2?.25:1,c=k<1&&pr>1?.8:k,x0=e.pos.x,z0=e.pos.z;this.t+=dt*(c*pr-1);this.leva(0,v*k*dt);if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*this.S*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;}
 
     /* ================= DECIDIR ================= */
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip;e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.t2=this.t;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;this.giro=0;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>3)e.posture=Math.min(this.T.po,(e.posture??this.T.po)+7*dt);
@@ -84153,8 +84165,8 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
     /* ================= ANDAR ================= */
     gira(a,max,dt){const d=clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt);this.yaw=volta(this.yaw+d);return Math.abs(volta(a-this.yaw));}
     /* cão só anda para onde aponta: desvia de tronco e faz a curva */
-    anda(a,modo,dt,giro=190){const x=this.x,z=this.z,fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),v=MOV[modo].v*this.S,fr=modo==='galope'?3:1.5;let pior=null,m=9;for(const o of this.b.arv){const ox=o.x-x,oz=o.z-z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.42&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
-      const q=this.gira(a,giro,dt);this.segue(modo);const k=q>1.1?.45:1;this.t-=dt*(1-k);this.avanca(v*k*dt);}
+    anda(a,modo,dt,giro=190){const x=this.x,z=this.z,fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),pr=modo==='galope'||modo==='trote'?V8.PRESSA:1,v=MOV[modo].v*this.S*pr,fr=(modo==='galope'?3:1.5)*pr;let pior=null,m=9;for(const o of this.b.arv){const ox=o.x-x,oz=o.z-z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.42&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
+      const q=this.gira(a,giro*pr,dt);this.segue(modo);/* na curva fechada o corpo freia, mas a pata de quem corre não para */const k=q>1.1?.45:1,c=k<1&&pr>1?.8:k;this.t+=dt*(c*pr-1);this.avanca(v*k*dt);}
     vai(p,modo,dt){const dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);if(d>.25)this.anda(Math.atan2(dx,dz),modo,dt);return d;}
 
     /* ================= DECIDIR ================= */
@@ -84176,9 +84188,9 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
       /* a vez de morder: vai direto, salta de longe ou morde de perto */
       if(this.quer>0){this.quer-=dt;const A=MOV.morde.alvo*this.S,perto=this.q==='fogo'?'queima':'morde';if(d<A+.42){if(Math.abs(a)<.4){this.ataca(perto);return;}this.gira(ca,260,dt);this.segue('rosna');return;}
         if(!(this.cd.bote>0)&&d>2.3*RG&&d<3.3*RG&&Math.abs(a)<.22){this.cd.bote=sorte(5,8);this.ataca('bote');this.al=clamp((d-.72*this.S)/(SALTO*this.S),.35,1.05);this.sal=this.al;return;}
-        this.anda(ca,d>4.5?'galope':'trote',dt,260);if(this.quer<=0)b.vez=sorte(.3,.8);return;}
+        this.anda(ca,d>4.5||vj>4?'galope':'trote',dt,260);if(this.quer<=0)b.vez=sorte(.3,.8);return;}
       if(this.sai>0){/* mordeu: recua de cara para a presa */this.sai-=dt;this.gira(ca,150,dt);this.segue('recuo');this.avanca(MOV.recuo.v*this.S*dt);return;}
-      if(d>R+4){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'galope',dt);return;}
+      /* atrás de quem anda depressa, trote não alcança: galopa até o cerco */if(d>R+4||d>R+1.6&&vj>4){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'galope',dt);return;}
       if(d>R+1.6){this.vai({x:player.pos.x+ox*R,z:player.pos.z+oz*R},'trote',dt);return;}
       if(d<R*.55){this.gira(ca,170,dt);this.segue('recuo');this.avanca(MOV.recuo.v*this.S*dt);return;}
       if((this.tM-=dt)<0){this.para=Math.random()<.35;this.tM=this.para?sorte(.7,1.6):sorte(1.6,3.6);if(!this.para&&Math.random()<.25)this.sent=-this.sent;if(Math.random()<.45)this.voz('rosnado',.55,1);}
@@ -84450,8 +84462,8 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
 
     /* ================= ANDAR ================= */
     gira(a,max,dt){const d=clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt);this.yaw=volta(this.yaw+d);return Math.abs(volta(a-this.yaw));}
-    anda(a,modo,dt,giro){const fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),v=this.M_[modo].v,fr=modo==='corre'?4:2;let pior=null,m=9;for(const o of this.b.arv){if(o.fina)continue;const ox=o.x-this.x,oz=o.z-this.z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+this.T.cor+.12&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
-      const q=this.gira(a,giro,dt);this.segue(modo);const k=q>1?.4:1;this.t-=dt*(1-k);this.avanca(v*k*dt);if(modo==='corre')this.parte(1.25);this.passos(modo,dt*k);}
+    anda(a,modo,dt,giro){const fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),pr=modo==='corre'?V8.PRESSA:1,v=this.M_[modo].v*pr,fr=modo==='corre'?4*pr:2;let pior=null,m=9;for(const o of this.b.arv){if(o.fina)continue;const ox=o.x-this.x,oz=o.z-this.z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+this.T.cor+.12&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
+      const q=this.gira(a,giro*pr,dt);this.segue(modo);const k=q>1?.4:1,c=k<1&&pr>1?.8:k;this.t+=dt*(c*pr-1);this.avanca(v*k*dt);if(modo==='corre')this.parte(1.25);this.passos(modo,dt*c*pr);}
     passos(modo,dt){const m=this.M_[modo];this.and+=dt/m.dur*(modo==='passo'?2:1);if(this.and>1){this.and-=1;this.som(this.q==='urso'?'pata':'casco',{v:modo==='passo'?.35:.8,rate:this.q==='urso'?.6:.9,ref:6});if(modo!=='passo'&&this.dist()<9)camShake=Math.max(camShake,.05);}}
     /* o que é fino quebra: árvore para o Urso, cerca para o Javali */
     parte(f){for(const o of this.b.P.quebra){if(o.caiu||(this.q==='urso')!==!!o.fina)continue;const s=Math.sin(this.yaw),c=Math.cos(this.yaw),x=this.x+s*f*.6*RG-o.x,z=this.z+c*f*.6*RG-o.z,d=o.fina?H(x,z)-o.r:Math.max(Math.abs(x*Math.cos(o.g)-z*Math.sin(o.g))-1.2,Math.abs(x*Math.sin(o.g)+z*Math.cos(o.g))-.1);if(d>.72)continue;this.b.P.derruba(o,this.yaw+(o.fina?sorte(-.4,.4):0));L.quebrou++;V8.som('galho',o.x,o.z,{v:1,rate:o.fina?.6:.85,ref:14,prio:2});V8.som('tabua',o.x,o.z,{v:.8,rate:.6,ref:12});const y=chao(o.x,o.z);for(let i=0;i<14;i++)V8.particula(o.x+sorte(-.3,.3),y+sorte(.5,1.3),o.z+sorte(-.3,.3),{l:sorte(.6,1.2),v:[s*sorte(1,4)+sorte(-1,1),sorte(.5,2.6),c*sorte(1,4)+sorte(-1,1)],g:8,s:.05,s1:.03,a:1,c:[.30,.23,.14]});}}
@@ -84487,7 +84499,7 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
       if(d>3.4&&Math.abs(a)<.16&&!(this.cd.carga>0)&&d<17){this.toca('raspa',.14);this.voz(.9,.8);return;}
       if(d<=3.4){/* perto demais para correr: abre distância */this.anda(volta(ca+PI*(.72)*(this.lado||(this.lado=1))),'passo',dt,150);if(d>3.2)this.lado=-this.lado;return;}
       if(d>=17){this.anda(ca,'passo',dt,120);return;}this.gira(ca,150,dt);this.segue('parado');}
-    corre_(dt,d){const v=this.M_.carga.v,F=this.feito;this.yaw=F.y;this.avanca(v*dt);this.passos('carga',dt);this.parte(1.3);const s=Math.sin(this.yaw),c=Math.cos(this.yaw),fx=this.x+s*1.12*RG,fz=this.z+c*1.12*RG;
+    corre_(dt,d){const v=this.M_.carga.v*V8.PRESSA,F=this.feito;this.yaw=F.y;this.t+=dt*(V8.PRESSA-1);this.avanca(v*dt);this.passos('carga',dt*V8.PRESSA);this.parte(1.3);const s=Math.sin(this.yaw),c=Math.cos(this.yaw),fx=this.x+s*1.12*RG,fz=this.z+c*1.12*RG;
       if(!F.b&&player.rollT<=0&&player.zone===Zn){const p=player.pos,dx=p.x-this.x,dz=p.z-this.z,k=clamp(dx*s+dz*c,-.2,1.25*RG);if(H(dx-s*k,dz-c*k)<this.T.cor+.28){F.b=1;const r=fere(this,CARGA[0],CARGA[1],4.2);if(r==='aparou'){this.toca('dano',.05);this.tP=1.4;return;}}}
       for(const o of this.b.arv){const q=H(o.x-fx,o.z-fz)-o.r;if(q<.20&&(o.x-this.x)*s+(o.z-this.z)*c>0){camShake=Math.max(camShake,d<14?.2:0);if(o.r>.6){this.som('pedra',{v:1,rate:.7});this.toca('dano',.05);this.tP=1.8;return;}
           L.cravou++;this.som('tabua',{v:1,rate:.55,ref:14,prio:2});this.voz(1,1.5,'guincho');this.avanca((q-.02)/RG);this.troca(null,'preso',0,.08);this.tP=3.4;return;}}
@@ -84496,7 +84508,7 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
     ataca(n){this.toca(n,.14);this.voz(1,n==='abraco'?.8:1);}
     golpe(cl,dt,d){const t=this.t,K=this.K||player.pos;
       if(cl==='raspa'){if(t<.62)this.gira(this.yaw+this.ang(),120,dt);if(!this.feito.s&&t>.2){this.feito.s=1;this.som('rasga',{v:.5,rate:.7,ref:6});}return;}
-      if(cl==='freia'){this.avanca(this.M_.carga.v*Math.max(0,1-t/.75)**1.6*dt*.7);return;}
+      if(cl==='freia'){this.avanca(this.M_.carga.v*V8.PRESSA*Math.max(0,1-t/.75)**1.6*dt*.7);return;}
       if(cl==='ergue'){if(this.inc<.3&&t>1.2&&t<3){const k=H(K.x-this.x,K.z-this.z)/RG;if(k<3.2&&Math.abs(this.para(K.x,K.z))<.7){this.cd.abraco=8;const p=this.p;this.toca('abraco',.25);this.t=.70;}}return;}
       const w=GOLPES[cl];if(!w)return;const[a,b,pct,tira,raio]=w;if(t<a-.18)this.gira(this.yaw+this.para(K.x,K.z),cl==='patada'?95:80,dt);
       if(t>a-.10&&t<b){const f=H(K.x-this.x,K.z-this.z)/RG-this.M_[cl].alvo;if(f>0)this.avanca(Math.min((cl==='abraco'?3.2:2.4)*dt,f));}
