@@ -1,0 +1,16 @@
+{
+ "busca": "cena=4000,-2350&hora=9",
+ "antes": 6000,
+ "passos": [
+  {
+   "n": "0-vivo",
+   "t": 3000
+  },
+  {
+   "n": "1-morte",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){};window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.souls=120;player.hp=0;die();await w2(2800);",
+   "t": 600,
+   "v": "return [document.getElementById('death').innerText,__er]"
+  }
+ ]
+}
