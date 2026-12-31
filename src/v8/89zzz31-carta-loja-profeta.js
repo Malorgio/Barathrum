@@ -37,7 +37,7 @@ cartaLojaProfeta:{
     dispensada=true;
     const sg=PS.querySelector('.segue');
     if(sg)sg.classList.remove('ve');
-    PS.classList.remove('on','item','hist','cena');
+    PS.classList.remove('item','hist','cena');PS.style.opacity='0';
     console.log('carta31: dispensada por '+origem+' zona='+(window.player?player.zone:'?'));
     return true;
   };
