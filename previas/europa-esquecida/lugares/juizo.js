@@ -3,13 +3,15 @@
    três vezes para ser coberta. Andaime podre. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,pintura,painel,telhadoPlano,escada,muroSeco}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const L=16,W=8.4,H=8.0,RY=-.35,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];
 const igreja=(x,z)=>{const[u,w]=loc(x,z);return Math.max(Math.abs(u)-L/2-3.2,Math.abs(w)-W/2-.8);};
 const caminho=(x,z)=>{const[u,w]=loc(x,z);return u<-L/2-1?Math.abs(w+1.2*Math.sin(u*.08))-1.1:9;};
 /* figuras pintadas: corpo, cabeça, auréola */
 const fig=(g,x,y,s,cor,halo=1,vira=0)=>{g.fillStyle=cor;g.beginPath();g.moveTo(x-.20*s,y);g.quadraticCurveTo(x-.19*s,y-.5*s,x-.12*s,y-.72*s);g.lineTo(x+.12*s,y-.72*s);g.quadraticCurveTo(x+.19*s,y-.5*s,x+.20*s,y);g.closePath();g.fill();g.strokeStyle='rgba(20,14,10,.45)';g.lineWidth=.018*s;for(const k of[-.08,0,.08]){g.beginPath();g.moveTo(x+k*s,y-.62*s);g.lineTo(x+k*1.5*s,y-.02*s);g.stroke();}g.fillStyle='rgba(235,220,190,.35)';g.beginPath();g.moveTo(x-.12*s,y-.72*s);g.lineTo(x+.04*s,y-.72*s);g.lineTo(x+.18*s*(vira?-1:1),y-.25*s);g.lineTo(x-.02*s,y-.35*s);g.closePath();g.fill();if(halo){g.fillStyle='#c9a24a';g.beginPath();g.arc(x,y-.84*s,.13*s,0,7);g.fill();}g.fillStyle='#d8b896';g.beginPath();g.arc(x,y-.83*s,.08*s,0,7);g.fill();g.strokeStyle='rgba(30,20,15,.6)';g.lineWidth=.012*s*10;g.beginPath();g.moveTo(x-.16*s,y-.3*s);g.lineTo(x+.16*s*(vira?-1:1),y-.45*s);g.stroke();};
 const JUIZO=(g,w,h)=>{g.fillStyle='#8c4a2e';g.fillRect(0,0,w,h);const faixa=y=>{g.fillStyle='#b8873e';g.fillRect(0,y,w,.09);};semente(14);
-  /* em cima: o juiz na amêndoa, apóstolos sentados */g.strokeStyle='#e8d9a8';g.lineWidth=.16;g.beginPath();g.moveTo(w/2,2.2);g.lineTo(w/2,.9);g.stroke();for(const[dx,dy]of[[-.7,.35],[.7,.35],[-.45,.15],[.45,.15],[0,.1]]){g.lineWidth=.08;g.beginPath();g.moveTo(w/2,1.25);g.quadraticCurveTo(w/2+dx*.5,1.0,w/2+dx,dy);g.stroke();}g.fillStyle='#e8d9a8';for(const dx of[-.8,-.5,-.2,.2,.5,.8]){g.beginPath();g.moveTo(w/2,2.15);g.quadraticCurveTo(w/2+dx*.6,2.2,w/2+dx,2.25);g.lineTo(w/2+dx,2.2);g.fill();}fig(g,w/2,2.1,.9,'#2a4a3a');faixa(2.25);
+  /* em cima: a árvore que julga, apóstolos sentados */g.strokeStyle='#e8d9a8';g.lineWidth=.16;g.beginPath();g.moveTo(w/2,2.2);g.lineTo(w/2,.9);g.stroke();for(const[dx,dy]of[[-.7,.35],[.7,.35],[-.45,.15],[.45,.15],[0,.1]]){g.lineWidth=.08;g.beginPath();g.moveTo(w/2,1.25);g.quadraticCurveTo(w/2+dx*.5,1.0,w/2+dx,dy);g.stroke();}g.fillStyle='#e8d9a8';for(const dx of[-.8,-.5,-.2,.2,.5,.8]){g.beginPath();g.moveTo(w/2,2.15);g.quadraticCurveTo(w/2+dx*.6,2.2,w/2+dx,2.25);g.lineTo(w/2+dx,2.2);g.fill();}fig(g,w/2,2.1,.9,'#2a4a3a');faixa(2.25);
   for(let i=0;i<12;i++){const x=.6+i*(w-1.2)/11;if(Math.abs(x-w/2)<1)continue;fig(g,x,2.15,.7,['#7a2a20','#3f6a3a','#a87a2e','#5a3a5e'][i%4]);}
   /* faixas dos que sobem, à esquerda, e o rio de fogo descendo para a direita */
   for(let r=0;r<4;r++){const y=3.1+r*1.15;faixa(y+.15);for(let i=0;i<7;i++)fig(g,.5+i*.62,y+.05,.75,['#7a2a20','#3f6a3a','#a87a2e','#5a3a5e','#2a4a6a'][(i+r)%5],r<2);}
@@ -20,8 +22,8 @@ const JUIZO=(g,w,h)=>{g.fillStyle='#8c4a2e';g.fillRect(0,0,w,h);const faixa=y=>{
   /* a família de Aurelia: três rostos cobertos de cal mais nova, cada vez de um tom */for(const[k,c]of[[0,'#ddd3bf'],[1,'#d2c6ad'],[2,'#e4dcc9']]){g.fillStyle=c;g.fillRect(w*.66+k*.42-.2,h-2.15,.42,.85);}
   /* embaixo à esquerda: o paraíso, jardim e portão */g.fillStyle='#4f6a34';g.fillRect(0,h-1.2,w*.45,1.2);for(let i=0;i<9;i++){g.fillStyle='#2e4a24';g.beginPath();g.arc(.3+i*.5,h-.9,.18,0,7);g.fill();}g.fillStyle='#c9a24a';g.fillRect(w*.42,h-1.6,.25,1.6);};
 const SANTOS=(n,fundo)=>(g,w,h)=>{g.fillStyle=fundo;g.fillRect(0,0,w,h);semente(n);g.fillStyle='#8a2c22';g.fillRect(0,h-.9,w,.9);for(let i=0;i<w/.5;i++){g.fillStyle=i%2?'#a8742e':'#6a2a20';g.fillRect(i*.5,h-.9,.25,.9);}for(let r=0;r<4;r++){const y=1.3+r*1.5,n2=Math.floor(w/1.05);g.fillStyle='#b8873e';g.fillRect(0,y+.12,w,.07);for(let i=0;i<n2;i++){const x=.55+i*1.05;g.strokeStyle='#c9a24a';g.lineWidth=.04;g.beginPath();g.moveTo(x-.45,y+.1);g.lineTo(x-.45,y-.95);g.arc(x,y-.95,.45,PI,0);g.lineTo(x+.45,y+.1);g.stroke();fig(g,x,y,.95+(R()-.5)*.1,['#7a2a20','#3f6a3a','#a87a2e','#5a3a5e','#d8c8a8'][(i*3+r+n)%5],1,i%2);}}};
-export default{p:[3250,-1300],quem:7,ondas:.7,sombra:[26,50],luz:{...LUZ.cinza,sol:[-.70,.42,-.25]},
- terra:(x,z,h)=>{const d=igreja(x,z);return mix(.2+(fbm(x*.15,z*.15,3)-.5)*.3,h*.5,ss(2,50,d));},
+export default{p:[3432,-1482],quem:7,ondas:.7,sombra:[26,50],luz:{...LUZ.cinza,sol:[-.70,.42,-.25]},
+ terra:(x,z,h)=>borda(x,z,h,22,34,(x,z,h)=>{const d=igreja(x,z);return mix(.2+(fbm(x*.15,z*.15,3)-.5)*.3,h*.5,ss(2,50,d));}),
  async monta(K){
   const rb=await mat('reboco',{esc:1.0,cor:[.82,.78,.70],escorre:.5,musgo:.08}),pd=await mat('pedra',{esc:1.5,cor:[.58,.55,.52],sat:.35,liquen:.6,musgo:.1}),
    sh=await mat('tabua',{esc:.5,tri:0,cor:[.42,.38,.34],sat:.4,musgo:.3,lado:1}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.40,.34,.30],sat:.5,musgo:.4}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),md=await mat('madeira',{esc:1.2,tri:0,cor:[.5,.45,.40]});

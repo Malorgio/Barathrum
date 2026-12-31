@@ -3,10 +3,12 @@
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{paredeTora}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,telhadoPlano,sino,cerca}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const CASAS=[[-14,-8,.3,8,6],[-2,-14,-.1,7,5.6],[11,-10,-.4,8.5,6],[15,5,-1.5,7,5.4],[-15,7,1.6,7.5,5.8],[2,12,3.0,8,6]],QUEIMADA=[0,0,.2,7.5,6];
 const rua=(x,z)=>Math.abs(hyp(x,z)-6.5)-1.6;
-export default{p:[-1800,-760],quem:15,ondas:1.0,sombra:[28,56],luz:{...LUZ.pinho,sol:[-.62,.38,.62]},
- terra:(x,z,h)=>{const d=hyp(x,z);return h*ss(24,70,d)*.8+(fbm(x*.12,z*.12,3)-.5)*.6+.04*z;},
+export default{p:[-1436,-1026],quem:15,ondas:1.0,sombra:[28,56],luz:{...LUZ.pinho,sol:[-.62,.38,.62]},
+ terra:(x,z,h)=>borda(x,z,h,22,34,(x,z,h)=>{const d=hyp(x,z);return h*ss(24,70,d)*.8+(fbm(x*.12,z*.12,3)-.5)*.6+.04*z;}),
  async monta(K){
   const tr=await mat('casca',{esc:.6,tri:0,cor:[.55,.46,.38]}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.50,.42,.36],sat:.5}),sh=await mat('tabua',{esc:.4,tri:0,cor:[.46,.42,.38],sat:.4,musgo:.25,lado:1}),
    br=await mat('reboco',{esc:.4,cor:[.58,.50,.40],sat:.6}),ca=await mat('viga',{esc:1.0,tri:0,cor:[.10,.09,.08],sat:.3}),cin=await mat('lama',{esc:.7,cor:[.14,.13,.12]}),

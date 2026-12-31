@@ -2,14 +2,16 @@
    metade da frente caiu num tremor e deixou os quartos à vista, com o leque de pedra embaixo. Fugidos, monges e um bando, cada um num andar. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,rochaVertical,escada,telhadoPlano}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const P=[[-200,6],[-40,-4],[-14,-10],[12,-8],[40,-12],[200,0]],HC=s=>30+3*Math.sin(s*.05)+2*noise(s*.1,3),S0=hyp(160,10);
 const cz=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const t=(x-P[i-1][0])/(P[i][0]-P[i-1][0]);return mix(P[i-1][1],P[i][1],t);}return P[P.length-1][1];};
 /* andares: janelas pequenas e portas; a parte caída (s entre 28 e 44) abre quartos inteiros */
 const VAOS=(()=>{semente(26);const L=[];for(let a=0;a<5;a++){const y=1.2+a*4.6;for(let s=4;s<74;s+=r_(3.2,6.5)){if(s>27&&s<45&&a>=1&&a<=3)continue;const porta=R()<.35;L.push([S0+s,y+(porta?0:1.1),porta?1.2:.8,porta?2.1:.9,porta?4.2:2.4]);}}
   for(const[s,a]of[[30,1],[36,1],[42,1],[31,2],[38,2],[34,3]])L.push([S0+s,1.2+a*4.6,5.2,3.4,4.6]);L.push([S0+56,0,3.2,4.2,8]);return L;})();
-export default{p:[3300,1900],quem:13,ondas:.6,sombra:[30,60],luz:{...LUZ.areia,sol:[-.50,.50,.70]},
- terra:(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.4+(fbm(x*.06,z*.06,3)-.5)*1.4+.5*ss(24,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-3.6,-6,d));
-   /* o leque de pedra caída na frente da parte que ruiu */const q=hyp((x-(-6))/1.6,(d-3)/1.0);y+=2.6*Math.max(0,1-q/10)**1.4;return y+h*.12*ss(30,80,Math.abs(d));},
+export default{p:[4182,2152],quem:13,ondas:.6,sombra:[30,60],luz:{...LUZ.areia,sol:[-.50,.50,.70]},
+ terra:(x,z,h)=>borda(x,z,h,30,54,(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.4+(fbm(x*.06,z*.06,3)-.5)*1.4+.5*ss(24,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-3.6,-6,d));
+   /* o leque de pedra caída na frente da parte que ruiu */const q=hyp((x-(-6))/1.6,(d-3)/1.0);y+=2.6*Math.max(0,1-q/10)**1.4;return y+h*.12*ss(30,80,Math.abs(d));}),
  async monta(K){
   const ar=await mat('rocha',{esc:1.6,cor:[1.0,.84,.64],sat:.5,escorre:.25,liquen:.15}),ard=await mat('rocha',{esc:1.0,cor:[.66,.52,.40],sat:.5,escorre:0,lado:1}),
    md=await mat('madeira',{esc:1.3,tri:0,cor:[.58,.50,.42]}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.60,.54,.46]}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),pano=await mat('reboco',{esc:.5,cor:[.56,.40,.28],sat:.8,lado:1});

@@ -3,13 +3,15 @@
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{casaPedra}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,telhadoPlano,cerca}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const BOCA=[0,-14],RYB=0,/* a galeria entra para -z */PATIO=(x,z)=>Math.max(Math.abs(x)-14,Math.abs(z+3)-11);
 const encosta=(x,z)=>{const d=hyp(x*.75,z+36);return 15*ss(40,6,d)*(1+.25*(fbm(x*.05,z*.05,3)-.5));};
 const rejeito=(x,z)=>{const d=hyp((x-15)/1.3,(z+4)/1.0);return 3.4*Math.max(0,1-(d/9)**1.6);};
 const trilho=(x,z)=>Math.abs(x-.3*Math.sin(z*.1))-.8;
-export default{p:[920,2150],quem:8,ondas:.8,sombra:[24,48],luz:{...LUZ.mata,sol:[-.55,.42,.70],cobre:.70,bruma:.0016},
- terra:(x,z,h)=>{const p=PATIO(x,z);let y=mix(.1+(fbm(x*.2,z*.2,3)-.5)*.3,h*.4,ss(0,45,p));y+=encosta(x,z)+rejeito(x,z);
-   const bx=Math.abs(x-BOCA[0]),k=ss(6.5,3.6,bx)*ss(BOCA[1]-1.4,BOCA[1]-.7,z)*ss(BOCA[1]+22,BOCA[1]+12,z);y=mix(y,.1+(z-BOCA[1])*.03+(fbm(x*.3,z*.3,2)-.5)*.12,k);return y;},
+export default{p:[570,2318],quem:8,ondas:.8,sombra:[24,48],luz:{...LUZ.mata,sol:[-.55,.42,.70],cobre:.70,bruma:.0016},
+ terra:(x,z,h)=>borda(x,z,h,30,54,(x,z,h)=>{const p=PATIO(x,z);let y=mix(.1+(fbm(x*.2,z*.2,3)-.5)*.3,h*.4,ss(0,45,p));y+=encosta(x,z)+rejeito(x,z);
+   const bx=Math.abs(x-BOCA[0]),k=ss(6.5,3.6,bx)*ss(BOCA[1]-1.4,BOCA[1]-.7,z)*ss(BOCA[1]+22,BOCA[1]+12,z);y=mix(y,.1+(z-BOCA[1])*.03+(fbm(x*.3,z*.3,2)-.5)*.12,k);return y;}),
  async monta(K){
   const sal=await mat('rocha',{esc:1.0,cor:[.66,.66,.66],sat:.1,escorre:.6,liquen:.1}),sald=await mat('rocha',{esc:.9,cor:[.40,.40,.41],sat:.1,escorre:.7,lado:1}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.42,.36,.30],sat:.5,musgo:.2}),
    tb=await mat('tabua',{esc:1.1,tri:0,cor:[.55,.50,.44],sat:.4}),pd=await mat('pedra',{esc:1.5,cor:[.58,.56,.52],sat:.35,liquen:.6,musgo:.25}),br=await mat('alven',{esc:2,cor:[.30,.30,.29]}),te=await mat('tabua',{esc:.5,tri:0,cor:[.40,.36,.32],sat:.4,musgo:.3,lado:1}),

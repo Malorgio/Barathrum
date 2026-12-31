@@ -3,15 +3,18 @@
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{casaPedra}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,arco,telhadoPlano,cerca}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const LOTE=8,RUA=4.5,Q=LOTE*2+RUA,/* quadra de 2x2 lotes */RY=.1,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];
 const PRACA=11;/* meia largura da praça */
 /* lotes: 40, de 8 em 8 m, em volta da praça; true = tem casa */
 const LOTES=(()=>{semente(37);const L=[];for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){const u=i*(LOTE+1.5)+(i>0?1:i<0?-1:0)*(PRACA-4),w=j*(LOTE+1.5)+(j>0?1:j<0?-1:0)*(PRACA-4);if(Math.abs(i)<1&&Math.abs(j)<1)continue;if(Math.abs(u)<PRACA&&Math.abs(w)<PRACA)continue;const praca=Math.max(Math.abs(i),Math.abs(j))===1;L.push([u,w,praca,0]);}
   L.sort((a,b)=>hyp(a[0],a[1])-hyp(b[0],b[1]));L.length=Math.min(L.length,40);for(let k=0;k<L.length;k++)L[k][3]=(L[k][2]||R()<.38)?1:0;let n=L.filter(q=>q[3]).length;for(const q of L){if(n<=20)break;if(q[3]&&!q[2]){q[3]=0;n--;}}for(const q of L){if(n>=20)break;if(!q[3]){q[3]=1;n++;}}return L;})();
 const naRua=(x,z)=>{const[u,w]=loc(x,z);if(Math.abs(u)<PRACA&&Math.abs(w)<PRACA)return true;const fu=((Math.abs(u)-PRACA+4)%(LOTE+1.5)),fw=((Math.abs(w)-PRACA+4)%(LOTE+1.5));return Math.abs(u)<PRACA+3*9.5&&Math.abs(w)<PRACA+3*9.5&&(fu<1.6||fw<1.6||Math.abs(u)<1.6||Math.abs(w)<1.6);};
-export default{p:[3280,-2220],quem:17,ondas:.5,sombra:[30,60],luz:{...LUZ.cinza,sol:[-.58,.48,.64],cobre:.55},
- terra:(x,z,h)=>{const[u,w]=loc(x,z),d=Math.max(Math.abs(u),Math.abs(w));return mix(.2+(fbm(x*.06,z*.06,3)-.5)*.6+.012*u,h*.4,ss(45,90,d));},
+export default{p:[3392,-2094],quem:17,ondas:.5,sombra:[30,60],luz:{...LUZ.cinza,sol:[-.58,.48,.64],cobre:.55},
+ terra:(x,z,h)=>borda(x,z,h,34,46,(x,z,h)=>{const[u,w]=loc(x,z),d=Math.max(Math.abs(u),Math.abs(w));return mix(.2+(fbm(x*.06,z*.06,3)-.5)*.6+.012*u,h*.4,ss(45,90,d));}),
  async monta(K){
+  K.escPedra=1.8;/* pedras maiores: menos peças no jogo */
   const pd=await mat('pedra',{esc:1.4,cor:[.84,.80,.72],sat:.35,liquen:.4,musgo:.05,escorre:.4}),br=await mat('alven',{esc:2,cor:[.46,.44,.40]}),te=await mat('alven',{esc:.5,cor:[.70,.40,.28],sat:.9}),
    vi=await mat('viga',{esc:1.2,tri:0,cor:[.50,.44,.38],sat:.5}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.56,.50,.44],sat:.4}),md=await mat('madeira',{esc:1.2,tri:0,cor:[.5,.45,.40]}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),
    fe=await mat('ferro',{esc:.5,cor:[.36,.32,.28],metal:.5,rug:.6}),ms={pd,vi,tb,br,te,arg:br,id:'bas'};

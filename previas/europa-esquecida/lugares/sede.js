@@ -2,12 +2,14 @@
    potes onde pinga a água; numa sala que desabou para fora, o teto pintado continua no ar. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,rochaVertical,escada,pintura,painel}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const P=[[-200,0],[-40,-6],[-18,-11],[2,-10],[22,-13],[44,-9],[200,0]],HC=s=>15+3*Math.sin(s*.06)+2*noise(s*.1,3);
 const cz=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const t=(x-P[i-1][0])/(P[i][0]-P[i-1][0]);return mix(P[i-1][1],P[i][1],t);}return P[P.length-1][1];};
 const leito=(x,z)=>Math.abs(z-12-3*Math.sin(x*.05))-2.4;
 const S0=hyp(160,6),CELAS=[[S0+10,1.4,1.3,2.0],[S0+16,1.2,1.5,2.2],[S0+24,5.6,1.3,2.0],[S0+33,5.2,4.6,3.0,4.2],[S0+41,9.4,1.3,1.9],[S0+50,1.5,1.1,1.9],[S0+58,5.8,1.3,2.0],[S0+66,1.3,1.6,2.3]];
-export default{p:[2410,2890],quem:10,ondas:.6,sombra:[28,54],luz:{...LUZ.areia,sol:[-.55,.55,.62]},
- terra:(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.4+(fbm(x*.07,z*.07,3)-.5)*1.2+.25*ss(20,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-2.6,-4.6,d));y-=.9*ss(.4,-1.6,leito(x,z));return y+h*.15*ss(30,80,Math.abs(d));},
+export default{p:[2074,2918],quem:10,ondas:.6,sombra:[28,54],luz:{...LUZ.areia,sol:[-.55,.55,.62]},
+ terra:(x,z,h)=>borda(x,z,h,30,54,(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.4+(fbm(x*.07,z*.07,3)-.5)*1.2+.25*ss(20,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-2.6,-4.6,d));y-=.9*ss(.4,-1.6,leito(x,z));return y+h*.15*ss(30,80,Math.abs(d));}),
  async monta(K){
   const ar=await mat('rocha',{esc:1.6,cor:[.98,.80,.60],sat:.55,escorre:.25,liquen:.2}),ard=await mat('rocha',{esc:1.0,cor:[.62,.48,.36],sat:.5,escorre:0,lado:1}),
    md=await mat('madeira',{esc:1.3,tri:0,cor:[.58,.50,.42]}),bar=await mat('reboco',{esc:.4,cor:[.70,.46,.32],sat:.8}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7});

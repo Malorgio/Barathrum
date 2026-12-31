@@ -2,13 +2,16 @@
    Na planície não há onde esconder; o gado fica do lado de fora, no curral de varas, e o ladrão sabe. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,caixaFaixas,torreRedonda,telhadoPlano,cerca,muroSeco}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const RY=.4,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];
 const igreja=(x,z)=>{const[u,w]=loc(x,z);return Math.max(Math.abs(u)-10,Math.abs(w)-6);};
 const CURRAL=[[14,-8],[30,-6],[32,10],[16,12],[14,-8]].map(([u,w])=>mun(u,w));
 const caminho=(x,z)=>{const[u,w]=loc(x,z);return w>6?Math.abs(u+1+1.2*Math.sin(w*.07))-1.2:9;};
-export default{p:[2060,-1230],quem:16,ondas:.6,sombra:[28,56],luz:{...LUZ.seco,sol:[-.62,.40,.62],cobre:.55,bruma:.0012},
- terra:(x,z,h)=>mix(.2+(fbm(x*.08,z*.08,3)-.5)*.5,h*.4,ss(10,80,igreja(x,z))),
+export default{p:[1948,-1076],quem:16,ondas:.6,sombra:[28,56],luz:{...LUZ.seco,sol:[-.62,.40,.62],cobre:.55,bruma:.0012},
+ terra:(x,z,h)=>borda(x,z,h,30,42,(x,z,h)=>mix(.2+(fbm(x*.08,z*.08,3)-.5)*.5,h*.4,ss(10,80,igreja(x,z)))),
  async monta(K){
+  K.escPedra=1.8;/* pedras maiores: menos peças no jogo */
   const pd=await mat('pedra',{esc:1.5,cor:[.70,.66,.58],sat:.4,liquen:.4,musgo:.05}),tj=await mat('alven',{esc:.9,cor:[.72,.44,.32],sat:.8}),te=await mat('alven',{esc:.4,cor:[.62,.34,.24],sat:.9,lado:1}),
    vi=await mat('viga',{esc:1.2,tri:0,cor:[.50,.44,.38],sat:.5}),md=await mat('madeira',{esc:1.2,tri:0,cor:[.5,.45,.40]}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),lm=await mat('lama',{esc:.8,cor:[.36,.28,.20]});
   await chaoDe(K,'seco',(x,z)=>{const[u,w]=loc(x,z),cu=u>14&&u<31&&w>-7&&w<11;return[Math.max(ss(.6,-.5,caminho(x,z)),ss(1.4,-.5,igreja(x,z))*.5),cu?.8:0,0,.45];});

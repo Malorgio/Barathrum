@@ -2,12 +2,14 @@
    Um foragido dorme no toco. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,torreRedonda,pedras,muroSeco,hera,sino,ninho,corvo,gente}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const QUEDA=.62,CX=Math.cos(QUEDA),CZ=Math.sin(QUEDA);/* a torre caiu para o nordeste */
 const linha=(x,z)=>{const u=x*CX+z*CZ,w=-x*CZ+z*CX;return[u,w];};
 const monte=(x,z)=>{const[u,w]=linha(x,z);if(u<2||u>24)return 0;const e=1.9*(1-.25*ss(14,24,u));return Math.max(0,1-(w/e)**2)*(.75-.35*ss(6,24,u))*(1-ss(21,24,u));};
 const caminho=(x,z)=>Math.abs(z-6.5*Math.sin(x*.045)-14)-1.0;
-export default{p:[-5660,240],quem:2,ondas:1.2,sombra:[22,44],luz:{...LUZ.capim,sol:[-.70,.38,.56],cobre:.62},
- terra:(x,z,h)=>{const d=hyp(x,z);return h*ss(5,40,d)+.4*(1-ss(4,22,d))+monte(x,z)*1.2+(fbm(x*.18,z*.18,3)-.5)*.45*ss(3.4,8,d);},
+export default{p:[-5800,170],quem:2,ondas:1.2,sombra:[22,44],luz:{...LUZ.capim,sol:[-.70,.38,.56],cobre:.62},
+ terra:(x,z,h)=>borda(x,z,h,18,30,(x,z,h)=>{const d=hyp(x,z);return h*ss(5,40,d)+.4*(1-ss(4,22,d))+monte(x,z)*1.2+(fbm(x*.18,z*.18,3)-.5)*.45*ss(3.4,8,d);}),
  async monta(K){
   const pd=await mat('pedra',{esc:1.7,cor:[.60,.61,.59],sat:.45,liquen:.75,musgo:.35,escorre:.42,rel:1.2}),arg=await mat('alven',{esc:2,cor:[.34,.33,.30],sat:.4,musgo:.3}),
    br=await mat('ferro',{esc:.5,cor:[.50,.60,.44],metal:.25,rug:.6,sat:.7}),gl=await mat('casca',{esc:.3,cor:[.30,.25,.20]}),pano=await mat('reboco',{esc:.6,cor:[.30,.24,.18],sat:.6,lado:1}),cin=await mat('lama',{esc:.6,cor:[.12,.11,.10]}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7});

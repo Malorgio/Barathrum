@@ -2,11 +2,13 @@
    curral, meda de feno. À noite tudo entra. O vizinho a quem o avô fechou o portão está enterrado debaixo da soleira. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,casaRedonda,barranco,pali,cerca,muroSeco,pedras,lapide,colmo,corvo,gente,meda}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const R0=21,PORTA=-1.95,/* ângulo do portão, para a estrada do sul */GX=Math.cos(PORTA),GZ=Math.sin(PORTA);
 const ang=(x,z)=>Math.atan2(z,x),rua=(x,z)=>{const u=x*GX+z*GZ,w=-x*GZ+z*GX;return u>0&&u<R0+30?Math.abs(w+1.6*Math.sin(u*.08))-1.3:9;};
 const CASAS=[[-5,4,3.6,.6],[6.5,6.8,3.0,2.4]],CURRAL=[[3,-9],[11,-6],[12.5,1],[8,-1.5],[3,-3]];
-export default{p:[-3500,-370],quem:3,ondas:1.0,sombra:[26,52],luz:{...LUZ.capim,sol:[-.58,.42,.70],cobre:.64},
- terra:(x,z,h)=>{const d=hyp(x,z),a=ang(x,z),pl=h*.06+(fbm(x*.15,z*.15,3)-.5)*.35;let y=mix(pl,h*.55,ss(R0+14,R0+60,d));y+=barranco(d,R0,4.2,2.3,[PORTA],a);y-=1.5*(1-cl(Math.abs(d-R0-6.5)/2.6))**.9*ss(2,4.5,Math.abs(Math.atan2(Math.sin(a-PORTA),Math.cos(a-PORTA)))*d);return y;},
+export default{p:[-3584,22],quem:3,ondas:1.0,sombra:[26,52],luz:{...LUZ.capim,sol:[-.58,.42,.70],cobre:.64},
+ terra:(x,z,h)=>borda(x,z,h,30,42,(x,z,h)=>{const d=hyp(x,z),a=ang(x,z),pl=h*.06+(fbm(x*.15,z*.15,3)-.5)*.35;let y=mix(pl,h*.55,ss(R0+14,R0+60,d));y+=barranco(d,R0,4.2,2.3,[PORTA],a);y-=1.5*(1-cl(Math.abs(d-R0-6.5)/2.6))**.9*ss(2,4.5,Math.abs(Math.atan2(Math.sin(a-PORTA),Math.cos(a-PORTA)))*d);return y;}),
  async monta(K){
   const pd=await mat('rocha',{esc:1.0,cor:[.60,.60,.58],sat:.25,liquen:.7,musgo:.4}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.55,.48,.42],sat:.5,musgo:.2}),
    br=await mat('reboco',{esc:.6,cor:[.62,.52,.40],sat:.7,escorre:.55,musgo:.15}),co=await mat('junco',{esc:.8,cor:[.62,.54,.38],musgo:.30,sat:.8}),cf=await mat('junco',{esc:.3,cor:[.92,.78,.52]}),

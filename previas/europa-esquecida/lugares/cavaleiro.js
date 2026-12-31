@@ -4,6 +4,8 @@
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{talha}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,rochaVertical}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const P=[[-200,0],[-30,-9],[0,-12],[28,-10],[200,-2]],HC=s=>26+4*Math.sin(s*.05)+3*noise(s*.08,2),S0=hyp(170,9)+hyp(30,3);/* s do relevo */
 const cz=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const t=(x-P[i-1][0])/(P[i][0]-P[i-1][0]);return mix(P[i-1][1],P[i][1],t);}return P[P.length-1][1];};
 const trilha=(x,z)=>Math.abs(z-14-4*Math.sin(x*.04))-1.1;
@@ -23,8 +25,8 @@ const RELEVO=(g,w,h)=>{const poly=(P)=>{g.beginPath();g.moveTo(...P[0]);for(cons
   /* o corvo em cima, asas abertas */poly([[-.62,-1.52],[-.36,-1.62],[-.20,-1.80],[-.30,-1.58],[-.12,-1.56],[-.34,-1.50],[-.30,-1.36],[-.44,-1.50]]);
   /* o rosto tirado: buraco irregular onde era a cara */g.fillStyle='#000';g.beginPath();for(let i=0;i<14;i++){const a=i/14*6.28,r=.10+.03*Math.sin(i*2.7);g.lineTo(.02+Math.cos(a)*r,-1.30+Math.sin(a)*r);}g.fill();g.restore();
   g.fillStyle='#fff';g.globalAlpha=.35;for(let i=0;i<3;i++)for(let k=0;k<5+i*2;k++)g.fillRect(w*(.04+k*.022),h*(.10+i*.08),w*.006,h*.05);g.globalAlpha=1;};
-export default{p:[1120,1230],quem:11,ondas:.8,sombra:[30,60],luz:{...LUZ.mata,sol:[-.62,.42,.66],cobre:.62},
- terra:(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.3+(fbm(x*.06,z*.06,3)-.5)*1.4+.6*ss(24,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-3.4,-5.8,d));return y+h*.15*ss(30,80,Math.abs(d));},
+export default{p:[1456,726],quem:11,ondas:.8,sombra:[30,60],luz:{...LUZ.mata,sol:[-.62,.42,.66],cobre:.62},
+ terra:(x,z,h)=>borda(x,z,h,30,54,(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.3+(fbm(x*.06,z*.06,3)-.5)*1.4+.6*ss(24,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-3.4,-5.8,d));return y+h*.15*ss(30,80,Math.abs(d));}),
  async monta(K){
   const rc=await mat('rocha',{esc:1.8,cor:[.86,.82,.74],sat:.3,escorre:.4,liquen:.6,musgo:.15}),rd=await mat('rocha',{esc:1.2,cor:[.84,.80,.72],sat:.3,liquen:.5,musgo:.1}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7});
   await chaoDe(K,'mata',(x,z)=>[ss(.6,-.5,trilha(x,z)),0,ss(5,.5,z-cz(x))*.8,.5]);

@@ -35,7 +35,7 @@ As prévias usaram o mapa da ilha; o relevo do jogo é outro em vários pontos. 
 
 ## Segunda leva
 
-Prévias de 31/12/2026, fora do jogo. Nada delas entrou em `src/`. Abrir: `index.html?l=<id>` (como em [`LEIA.md`](../previas/europa-esquecida/LEIA.md)). Fotos em [`fotos/`](../previas/europa-esquecida/fotos/), com o id na frente do nome.
+Prévias de 31/12/2026. Abrir: `index.html?l=<id>` (como em [`LEIA.md`](../previas/europa-esquecida/LEIA.md)). Fotos em [`fotos/`](../previas/europa-esquecida/fotos/), com o id na frente do nome.
 
 | Nº | Lugar | id |
 |---|---|---|
@@ -60,6 +60,28 @@ Prévias de 31/12/2026, fora do jogo. Nada delas entrou em `src/`. Abrir: `index
 
 Peças novas em [`kit2.js`](../previas/europa-esquecida/kit2.js): luz e chão por bioma, casa redonda de colmo, paredão de rocha contínuo com vãos cavados, paredes em fiadas, torres de pedra bruta, pintura de parede gasta pela chuva.
 
+**No jogo (31/12/2026):** Felipe aprovou todos menos a Fazenda dos Cones, a Aldeia que Cai e a Horta Fria, que voltam para ajuste. Os 15 entraram como homenagem própria do Barathrum, sem copiar o lugar real. Mudanças de forma: o Cavaleiro ergue um galho de três pontas, com o cão na frente e um corvo em cima (sem lança e sem leão); a Parede do Juízo é pintada sobre ocre vermelho, com a árvore que julga no alto; as Cinco Torres têm um andar de vigia de tábua em balanço. Os outros só perderam a linha de referência a um lugar real. No jogo o chão de cada lugar volta ao chão da ilha antes da beira; os cinco de paredão ficam onde o chão da ilha já sobe atrás e a frente é plana. O poço da Ilha dos Banidos tem água (disco até a margem, como o brejo da Estrada de Tábua).
+
+| Lugar (id) | Posição no jogo |
+|---|---|
+| Torre Partida (`torrep`) | −5800, 170 |
+| Anel dos Garran (`garran`) | −3584, 22 |
+| Ilha dos Banidos (`banidos`) | −3056, 2180 |
+| A Laje (`laje`) | −3014, 406 |
+| Pátio dos Mortos (`patio`) | −322, 1420 |
+| Parede do Juízo (`juizo`) | 3432, −1482 |
+| Salina do Fundo (`salina`) | 570, 2318 |
+| Degraus do Desertor (`desertor`) | −2622, −1120 |
+| Celas do Vale da Sede (`sede`) | 2074, 2918 |
+| O Cavaleiro (`cavaleiro`) | 1456, 726 |
+| Cidade Cavada (`cavada`) | 4182, 2152 |
+| As Cinco Torres (`cincotorres`) | 1514, −1816 |
+| Aldeia da Tora (`tora`) | −1436, −1026 |
+| Igreja do Gado Fora (`gadofora`) | 1948, −1076 |
+| Praça do Imposto (`imposto`) | 3392, −2094 |
+
+Assar (`G`/`raio`): 40/60 na Torre Partida; 44/60 no Pátio, Juízo e Tora; 48/64 nas Cinco Torres; 52/66 no Anel, Banidos, Laje e Gado Fora; 56/72 na Praça do Imposto e na Cisterna; 64/80 nos cinco de paredão.
+
 ## Terceira leva
 
 Prévias de 31/12/2026, fora do jogo, como as da segunda leva. Abrir com `index.html?l=<id>`.
@@ -83,6 +105,23 @@ Prévias de 31/12/2026, fora do jogo, como as da segunda leva. Abrir com `index.
 | 40 | A Rocha do Império | `rocha` |
 
 Nos lugares de costa (1c, 2, 8, 10, 40) e no 24, o mar ou o lago foram desenhados à mão para a prévia; a costa do jogo é outra e precisa ser conferida quando o lugar entrar.
+
+**No jogo (31/12/2026):** Felipe aprovou todos menos 17, 24 e 40, que voltam para ajuste. Os 12 entraram no jogo como homenagem própria do Barathrum, sem copiar o lugar real (Felipe, 31/12: "Tome a liberdade para reinterpretar essas construções"). Mudanças de forma: a cruz virou pedra alta de três braços, um por povo, com a quarta face lisa; o cone de pedra da Torre dos Corvos virou uma coroa de postes e poleiros; as espirais do corredor viraram a árvore deitada e riscos de conta; a porta da ermida é metade em ferradura, metade em ogiva; a Pedra do Espelho tem a árvore de raiz para cima; as Celas ganharam a parede dos nomes; a torre da igreja das colunas fica ao lado; o pavilhão termina num arco só com varandas de tábua; a cisterna ganhou a tábua da água. O mar e o lago desenhados para a prévia saíram: no jogo o chão do lugar volta ao chão da ilha na beira.
+
+| Lugar (id) | Posição no jogo | Motivo da mudança |
+|---|---|---|
+| Torre dos Corvos (`torrec`) | −682, −5380 | encosta de mais de 100 m na aprovada |
+| Celas da Ilhota (`celas`) | 700, −4000 | |
+| Cruz das Três Estradas (`cruz`) | −4406, 402 | caía dentro de outro lugar com nome |
+| Torre Sem Porta (`broch`) | 2356, −4000 | |
+| Pedra do Espelho (`espelho`) | −1472, −3544 | |
+| As Filas e o Corredor (`filas`) | 1890, −1708 | |
+| Igreja das Colunas Emprestadas (`colunas`) | 3594, 66 | |
+| Aldeia da Cisterna (`cisterna`) | 2264, 1928 | desnível de 22 m |
+| Morro da Estaca (`estaca`) | −2080, 1518 | encosta |
+| Pavilhão do Rei Nenhum (`pavilhao`) | 948, −948 | encosta |
+| Aldeia Debaixo da Pedra (`debaixo`) | 2140, 572 | desnível de 43 m |
+| Ermida dos Dois Lados (`ermida`) | 2974, 2938 | desnível de 36 m |
 
 ## Ver
 

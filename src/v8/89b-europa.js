@@ -46,11 +46,12 @@
   /* água do brejo: um disco no nível das poças; a terra mais alta o recorta. As do lago de Salmoura já têm a água do jogo */
   const uV={value:0},poca=P=>{const m=new THREE.MeshStandardMaterial({color:0x17120b,roughness:.14,transparent:true,opacity:.93,envMapIntensity:.7});m.userData.v8a=true;m.onBeforeCompile=s=>{s.uniforms.tV=uV;s.uniforms.nz={value:V8.noiseTex};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>','#include <begin_vertex>\nvW=position;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float tV;uniform sampler2D nz;varying vec3 vW;').replace('#include <normal_fragment_maps>','{vec2 p=vW.xz*.09+tV*.006,e=vec2(.012,0.);float a=texture2D(nz,p).r;vec2 g=vec2(texture2D(nz,p+e.xy).r-a,texture2D(nz,p+e.yx).r-a);normal=normalize(normal+(viewMatrix*vec4(-g.x,0.,-g.y,0.)).xyz*.5*exp(length(vViewPosition)*-.02));}');};m.customProgramCacheKey=()=>'europaPoca';
-    const o=new THREE.Mesh(new THREE.CircleGeometry(33,40).rotateX(-Math.PI/2),m);o.position.y=E.POCA[P.id];o.receiveShadow=true;o.renderOrder=2;o.userData.keep=true;P.raiz.add(o);};
+    const o=new THREE.Mesh(new THREE.CircleGeometry(E.POCAR&&E.POCAR[P.id]||33,48).rotateX(-Math.PI/2),m);o.position.y=E.POCA[P.id];o.receiveShadow=true;o.renderOrder=2;o.userData.keep=true;P.raiz.add(o);};
   E.monta=P=>P.vai||(P.vai=monta(P).catch(e=>{console.error('Europa esquecida: '+P.id,e);P.erro=String(e&&e.stack||e);}));
   /* ---- nome, e o que se lê ---- */
   const NOME={torre:'Torre do Sino Torto',horreos:'Aldeia dos Celeiros Altos',oratorio:'Capela do Barco Virado',lacustre:'Povoado da Estaca Baixa',turfa:'Estrada de Tábua',casaturfa:'Casa da Fumaça Baixa',anel:'O Anel Vazio',igreja:'Igreja do Machado',kulla:'Kulla dos Dremi',stecci:'Campo dos Sem-Povo',
-    torrec:'Torre dos Corvos',celas:'Celas da Ilhota',cruz:'Cruz das Três Estradas',broch:'Torre Sem Porta',espelho:'Pedra do Espelho',filas:'As Filas e o Corredor',colunas:'Igreja das Colunas Emprestadas',cisterna:'Aldeia da Cisterna',estaca:'Morro da Estaca',pavilhao:'Pavilhão do Rei Nenhum',debaixo:'Aldeia Debaixo da Pedra',ermida:'Ermida dos Dois Lados'};
+    torrec:'Torre dos Corvos',celas:'Celas da Ilhota',cruz:'Cruz das Três Estradas',broch:'Torre Sem Porta',espelho:'Pedra do Espelho',filas:'As Filas e o Corredor',colunas:'Igreja das Colunas Emprestadas',cisterna:'Aldeia da Cisterna',estaca:'Morro da Estaca',pavilhao:'Pavilhão do Rei Nenhum',debaixo:'Aldeia Debaixo da Pedra',ermida:'Ermida dos Dois Lados',
+    torrep:'Torre Partida',garran:'Anel dos Garran',banidos:'Ilha dos Banidos',laje:'A Laje',patio:'Pátio dos Mortos',juizo:'Parede do Juízo',salina:'Salina do Fundo',desertor:'Degraus do Desertor',sede:'Celas do Vale da Sede',cavaleiro:'O Cavaleiro',cavada:'Cidade Cavada',cincotorres:'As Cinco Torres',tora:'Aldeia da Tora',gadofora:'Igreja do Gado Fora',imposto:'Praça do Imposto'};
   /* x, z, alcance, convite, título, texto */
   const LER={
     torre:[[9.4,7.6,2.6,'Ler a cruz','A cruz alta','Quatro cenas. Os três que trouxeram o sino. O ano da febre. Dois homens jurando. Um cavaleiro que vai embora.'],
@@ -94,7 +95,26 @@
       [4.8,-.4,2.4,'Olhar o feno','O feno','Um pastor guarda feno embaixo. A vila diz que o de cima é de Aurelia, e Aurelia diz que é da vila.']],
     debaixo:[[.9,4.9,2.2,'Olhar o palito','O palito partido','Medem com um palito se a pedra desce. O palito está partido no meio, e ninguém quis pôr outro.']],
     ermida:[[-1.5,4.8,2.4,'Olhar a porta','Duas fechaduras','Metade do arco de um jeito, metade de outro. Cada povo guarda uma chave; o casal guarda as duas.'],
-      [4.5,9.5,2.2,'Olhar o poço','A água','O balde está sempre cheio. Ninguém pergunta de onde você vem.']]};
+      [4.5,9.5,2.2,'Olhar o poço','A água','O balde está sempre cheio. Ninguém pergunta de onde você vem.']],
+    /* segunda leva (31/12/2026) */
+    torrep:[[1.5,-2.5,2.6,'Olhar o toco','O toco','Cinza de fogo e uma manta dobrada. Quem dorme aqui foge de alguém, e escolheu o único lugar de onde se vê a estrada inteira.'],
+      [16.5,14.5,2.8,'Olhar o sino','O sino debaixo da pedra','Só a boca aparece, verde. Quando venta forte, ele toca uma vez, debaixo da torre que caiu em cima dele.']],
+    garran:[[-7.7,-19.5,3,'Olhar a soleira','A soleira','Todos pisam a laje da entrada. Embaixo está o vizinho a quem o avô fechou o portão numa noite de lobo.']],
+    banidos:[[-14,0,2.8,'Olhar a passarela','O vão','Falta um pedaço da passarela, de propósito, e uma tábua está solta. Quem mora na ilha sabe onde pisar. Quem vem atrás, não.']],
+    laje:[[-8,5.6,2.4,'Olhar a fenda','O poço da fenda','A água fica escondida numa rachadura da pedra. Só acha quem já sabe, ou quem segue os panos.'],
+      [3,-1,2.8,'Olhar o portal','Mais velho que a estrada','Três pedras de pé e uma deitada por cima. Ninguém lembra quem fez, e todo mundo desvia a estrada dele.']],
+    patio:[[2.4,13.3,3,'Olhar o arco','A vila mudou','A vila se mudou para perto da estrada. Os mortos ficaram aqui, e alguém ainda escreve o nome deles nas caixas.']],
+    juizo:[[-9.4,-3.4,3.5,'Olhar a fachada','O Juízo','A árvore no alto julga, o rio de fogo desce. No meio dos condenados, três rostos de Aurelia cobertos de cal, cada vez de um tom.']],
+    salina:[[0,-11,3,'Olhar a boca','A boca da salina','Lá dentro, numa capela cavada no sal, o turno de sessenta anos atrás ainda está sentado. O sal não deixa apodrecer.']],
+    desertor:[[1.2,18,3,'Olhar a cancela','O pedágio','A cancela ainda fecha a estrada. O pano vermelho era bandeira; agora é só pano.'],
+      [-1,-24,3,'Olhar o posto','O último','Braseiro, tábua de dormir, a lança encostada. Um ainda monta guarda lá em cima, para um reino que já acabou.']],
+    sede:[[5,-6,3,'Olhar os potes','Onde pinga','Potes de barro onde pinga a água do paredão. Ao anoitecer as escadas sobem, e quem ficou embaixo dorme com os potes.']],
+    cavaleiro:[[0,-6,4,'Olhar o paredão','O Cavaleiro','Lá no alto, um homem a cavalo ergue um galho de três pontas, com o cão na frente e um corvo em cima. O rosto foi tirado a talhadeira.']],
+    cavada:[[0,-2,4,'Olhar o paredão','A cidade cavada','Cinco andares abertos na pedra. Metade da frente caiu num tremor. Em cada andar mora um tipo de gente, e nenhum desce.']],
+    cincotorres:[[-7.4,11.5,2.6,'Olhar a porta murada','A quinta torre','A porta foi murada. Quem morre no inverno espera lá em cima até o degelo, quando a terra amolece para a cova.']],
+    tora:[[0,4,2.8,'Olhar a casa queimada','A casa do meio','A casa do meio queimou e nunca foi refeita. Quem começou o fogo dorme ali, debaixo de uma lona, e toca o sino quando vê fumaça.']],
+    gadofora:[[22,-7.1,3,'Olhar o curral','O gado fora','Na planície não há onde esconder. A gente entra na igreja; o gado fica no curral de varas, e o ladrão sabe.']],
+    imposto:[[2.5,0,2.8,'Olhar o peso','O peso público','Quarenta lotes riscados no chão e vinte casas em pé. A cidade grande cobra pelos quarenta.']]};
   for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=['torre','kulla','torrec','broch','pavilhao','torrep','cincotorres'].includes(P.id)?'torre':['igreja','oratorio','colunas','ermida','celas','juizo','gadofora','patio'].includes(P.id)?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
     for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>{if(!(E.acha&&E.acha(P.id,t,h,s)))showDialogue(h,s);});}
   /* ---- a obra entra quando se chega perto ---- */

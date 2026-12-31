@@ -2,11 +2,13 @@
    de contrabando debaixo de couro. A passarela tem um vão de propósito e uma tábua solta. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,casaRedonda,pali,pedras,corvo,gente,meda}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const RI=7.5,RP=38,AG=0,/* água no zero do lugar */PX=-44,/* a passarela sai da margem oeste */VAO=[-12.2,-10.9];
 const ilha=(x,z)=>hyp(x*1.0,z*1.12)-RI-1.2*(noise(Math.atan2(z,x)*2,4)-.5);
 const poco=(x,z)=>hyp(x*.92,z*1.18)-RP-6*(fbm(x*.04,z*.04,3)-.5);
-export default{p:[-3000,2250],quem:4,ondas:.6,sombra:[24,46],luz:{...LUZ.brejo,sol:[-.62,.36,-.55]},
- terra:(x,z,h)=>{const pc=poco(x,z),il=ilha(x,z);let y=mix(.55,h*.35+.55,ss(6,90,pc));y=mix(-1.7+(fbm(x*.2,z*.2,3)-.5)*.5,y,ss(-6,2,pc));y=mix(.65+(fbm(x*.5,z*.5,3)-.5)*.18,y,ss(-.4,1.6,il));return y+(fbm(x*.13,z*.13,3)-.5)*.3*ss(0,8,pc);},
+export default{p:[-3056,2180],quem:4,ondas:.6,sombra:[24,46],luz:{...LUZ.brejo,sol:[-.62,.36,-.55]},
+ terra:(x,z,h)=>borda(x,z,h,30,42,(x,z,h)=>{const pc=poco(x,z),il=ilha(x,z);let y=mix(.55,h*.35+.55,ss(6,90,pc));y=mix(-1.7+(fbm(x*.2,z*.2,3)-.5)*.5,y,ss(-6,2,pc));y=mix(.65+(fbm(x*.5,z*.5,3)-.5)*.18,y,ss(-.4,1.6,il));return y+(fbm(x*.13,z*.13,3)-.5)*.3*ss(0,8,pc);}),
  async monta(K){
   K.ag=AG;const pd=await mat('rocha',{esc:1.0,cor:[.50,.50,.47],sat:.25,liquen:.5,musgo:.6,molha:.4}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.42,.37,.32],sat:.5,musgo:.4,molha:.3}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.62,.56,.48],sat:.4,musgo:.3}),
    br=await mat('reboco',{esc:.6,cor:[.42,.36,.28],sat:.7,escorre:.6,musgo:.3}),co=await mat('junco',{esc:.8,cor:[.44,.40,.33],musgo:.75,sat:.6}),cf=await mat('junco',{esc:.2,cor:[.55,.47,.34]}),tu=await mat('lama',{esc:.7,cor:[.30,.22,.15]}),

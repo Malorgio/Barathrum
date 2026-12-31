@@ -2,12 +2,14 @@
    a cancela de pedágio embaixo e o posto em cima, onde um ainda monta guarda. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,cerca,telhadoPlano}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const CR=(x)=>-28+6*Math.sin(x*.035)+3*Math.sin(x*.09+1),/* z da crista */ALTO=19;
 const crista=(x,z)=>z-CR(x);/* <0 atrás, >0 do lado da estrada */
 const escada=z=>2.2*Math.sin(z*.07)-1;/* x da escadaria em função de z */
-export default{p:[-2860,-1470],quem:9,ondas:1.0,sombra:[30,60],luz:{...LUZ.pinho,sol:[-.66,.40,.62]},
- terra:(x,z,h)=>{const c=crista(x,z);let y=ALTO*ss(26,-2,c)*(1-.35*ss(-2,-24,c))+(fbm(x*.08,z*.08,3)-.5)*2.2*ss(28,8,c);y+=h*.25*ss(30,70,Math.abs(c));
-   const ex=Math.abs(x-escada(z));if(z>CR(x)-1&&z<20)y=mix(y,ALTO*ss(26,-2,c)*(1-.35*ss(-2,-24,c)),ss(3,1.4,ex));return y;},
+export default{p:[-2622,-1120],quem:9,ondas:1.0,sombra:[30,60],luz:{...LUZ.pinho,sol:[-.66,.40,.62]},
+ terra:(x,z,h)=>borda(x,z,h,30,54,(x,z,h)=>{const c=crista(x,z);let y=ALTO*ss(26,-2,c)*(1-.35*ss(-2,-24,c))+(fbm(x*.08,z*.08,3)-.5)*2.2*ss(28,8,c);y+=h*.25*ss(30,70,Math.abs(c));
+   const ex=Math.abs(x-escada(z));if(z>CR(x)-1&&z<20)y=mix(y,ALTO*ss(26,-2,c)*(1-.35*ss(-2,-24,c)),ss(3,1.4,ex));return y;}),
  async monta(K){
   const pd=await mat('pedra',{esc:1.5,cor:[.58,.55,.50],sat:.4,liquen:.6,musgo:.3,escorre:.4}),tj=await mat('alven',{esc:.9,cor:[.70,.40,.30],sat:.8,musgo:.15}),rc=await mat('rocha',{esc:1.0,cor:[.55,.54,.52],sat:.25,liquen:.6,musgo:.3}),
    vi=await mat('viga',{esc:1.2,tri:0,cor:[.45,.40,.36],sat:.5,musgo:.2}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.55,.50,.44],sat:.4}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),pn=await mat('reboco',{esc:.5,cor:[.48,.18,.14],sat:.8,lado:1});

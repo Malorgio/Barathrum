@@ -2,11 +2,13 @@
    o poço escondido numa fenda; o espinheiro com pano amarrado. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente,nua}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,arvores}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const RL=40,/* raio do calcário */DOL=[3,-4,.35],POCO=[-9,7],ESP=[-12.5,9.5];
 const laje=(x,z)=>hyp(x,z*1.15)-RL-8*(fbm(x*.03,z*.03,3)-.5);
 const degrau=(x,z)=>{const u=x*.92+z*.38;return Math.floor(u/9)*.55+ss(0,1.2,(u%9+9)%9)*.0;};
-export default{p:[-3000,420],quem:5,ondas:.8,sombra:[24,48],luz:{...LUZ.capim,sol:[-.70,.36,.50],cobre:.60,hor:[.64,.63,.60]},
- terra:(x,z,h)=>{const l=laje(x,z);let y=mix(degrau(x,z)*.8+h*.05,h*.6,ss(-2,40,l));const dp=hyp(x-POCO[0],z-POCO[1]);return y+(fbm(x*.11,z*.11,3)-.5)*.6*ss(-4,6,l)-.95*(1-ss(.55,1.25,dp));},
+export default{p:[-3014,406],quem:5,ondas:.8,sombra:[24,48],luz:{...LUZ.capim,sol:[-.70,.36,.50],cobre:.60,hor:[.64,.63,.60]},
+ terra:(x,z,h)=>borda(x,z,h,30,42,(x,z,h)=>{const l=laje(x,z);let y=mix(degrau(x,z)*.8+h*.05,h*.6,ss(-2,40,l));const dp=hyp(x-POCO[0],z-POCO[1]);return y+(fbm(x*.11,z*.11,3)-.5)*.6*ss(-4,6,l)-.95*(1-ss(.55,1.25,dp));}),
  async monta(K){
   const cal=await mat('rocha',{esc:1.6,cor:[1.02,1.01,.98],sat:.12,liquen:.30,escorre:.55}),cd=await mat('rocha',{esc:1.2,cor:[.82,.82,.80],sat:.15,liquen:.6,musgo:.1}),
    ag=await mat('lama',{esc:.5,cor:[.07,.07,.06],molha:1}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),fe=await mat('ferro',{esc:.4,cor:[.70,.55,.36],metal:.6,rug:.4});
@@ -24,7 +26,7 @@ export default{p:[-3000,420],quem:5,ondas:.8,sombra:[24,48],luz:{...LUZ.capim,so
   {const[x,z]=POCO,y=K.alt(x,z);const g=new THREE.CircleGeometry(.80,24);g.rotateX(-PI/2);K.poe(g,ag,m4(x,y+.22,z));for(let i=0;i<14;i++){const a=i/14*6.28,s=r_(.28,.42);K.inst('sei'+(i%5),K.Gs[i%5],cd,m4(x+Math.cos(a)*1.4,K.alt(x+Math.cos(a)*1.4,z+Math.sin(a)*1.4)-.08,z+Math.sin(a)*1.4,R()*6,s*1.4,s*.9,s*1.2),[1,1,1]);}
    for(let i=0;i<9;i++)K.poe(new THREE.CylinderGeometry(.012,.012,.003,10),fe,m4(x+r_(-.4,.4),y+.18,z+r_(-.4,.4),0,1,1,1,r_(-.2,.2),r_(-.2,.2)));}
   /* o espinheiro torto e os panos */
-  {const[x,z]=ESP;await arvores(K,[[x,z,4.2,7,.7]],{cor:[.40,.36,.32]});const cs=[[.55,.18,.14],[.70,.66,.58],[.24,.30,.42],[.62,.52,.26],[.30,.22,.18]];const m=new THREE.MeshStandardMaterial({roughness:.9,side:THREE.DoubleSide,vertexColors:false});
+  {const[x,z]=ESP;await arvores(K,[[x,z,4.2,7,.7]],{cor:[.40,.36,.32]});const cs=[[.55,.18,.14],[.70,.66,.58],[.24,.30,.42],[.62,.52,.26],[.30,.22,.18]];const m=await mat('reboco',{esc:.4,cor:[.9,.9,.9],sat:.5,lado:1});
    const tg=nua(7,4.2,.7),tp=tg.attributes.position,y0=K.alt(x,z)-.12,pts=[];for(let i=0;i<tp.count;i+=3){const yy=tp.getY(i);if(yy>1.4&&yy<3.6)pts.push([tp.getX(i),yy,tp.getZ(i)]);}
    semente(5);for(let i=0;i<80;i++){const q=pts[Math.floor(R()*pts.length)],c=cs[i%5],g=new THREE.PlaneGeometry(r_(.05,.10),r_(.22,.45),1,4),p=g.attributes.position;for(let k=0;k<p.count;k++)p.setZ(k,(p.getY(k)+.25)**2*.35*Math.sin(i));g.translate(0,-.22,0);const t=r_(.7,1.1);K.inst('pano'+(i%5),g,m,m4(x+q[0],y0+q[1],z+q[2],R()*6,1,1,1,r_(-.15,.15),r_(-.2,.2)),[c[0]*t,c[1]*t,c[2]*t]);}}
   pedras(K,cd,180,()=>{const a=R()*6.28,d=RL+R()*30;return[Math.cos(a)*d,Math.sin(a)*d];},[.15,.9],7);

@@ -3,11 +3,13 @@
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{casaPedra}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,lapide,corvo,gente,arco,muroSeco,hera}from'../kit2.js';
+/* no jogo o chão do lugar volta ao chão da ilha antes da beira do quadrado gravado */
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 const A=17,B=12.5,RY=.18,C=Math.cos(RY),S=Math.sin(RY),loc=(x,z)=>[x*C-z*S,x*S+z*C],mun=(u,w)=>[u*C+w*S,-u*S+w*C];
 const dentro=(x,z)=>{const[u,w]=loc(x,z);return Math.max(Math.abs(u)-A,Math.abs(w)-B);};
 const caminho=(x,z)=>{const[u,w]=loc(x,z);return w>B-1?Math.abs(u-1.2*Math.sin(w*.1))-1.2:u>-2&&u<2&&w>-3?Math.abs(u)-1.0:9;};
-export default{p:[-350,1350],quem:6,ondas:.8,sombra:[24,48],luz:{...LUZ.mata,sol:[-.66,.36,.56],cobre:.72,bruma:.0014},
- terra:(x,z,h)=>{const d=dentro(x,z);return mix(.25+(fbm(x*.2,z*.2,3)-.5)*.25,h*.5,ss(0,40,d))+.12*Math.exp(-((d+.6)**2)/.6);},
+export default{p:[-322,1420],quem:6,ondas:.8,sombra:[24,48],luz:{...LUZ.mata,sol:[-.66,.36,.56],cobre:.72,bruma:.0014},
+ terra:(x,z,h)=>borda(x,z,h,22,34,(x,z,h)=>{const d=dentro(x,z);return mix(.25+(fbm(x*.2,z*.2,3)-.5)*.25,h*.5,ss(0,40,d))+.12*Math.exp(-((d+.6)**2)/.6);}),
  async monta(K){
   const gr=await mat('pedra',{esc:1.5,cor:[.46,.46,.47],sat:.25,liquen:.85,musgo:.35,escorre:.5,rel:1.2}),gl=await mat('rocha',{esc:1.0,cor:[.52,.52,.53],sat:.2,liquen:.9,musgo:.4}),
    vi=await mat('viga',{esc:1.2,tri:0,cor:[.45,.40,.36]}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.55,.50,.44]}),br=await mat('alven',{esc:2,cor:[.30,.30,.29],sat:.4}),te=await mat('rocha',{esc:.6,cor:[.30,.31,.34],sat:.3,liquen:.6}),
@@ -28,7 +30,8 @@ export default{p:[-350,1350],quem:6,ondas:.8,sombra:[24,48],luz:{...LUZ.mata,sol
   /* o calvário: base alta, três cruzes e o povo de pedra em volta */
   {const[x,z]=mun(4.5,3),y=K.alt(x,z)-.1,em=(u,yy,w,a=0)=>m4(x,y,z,RY).multiply(m4(u,yy,w,a));K.parede('cv',gr,{y0:0,y1:2.6,L:4*4.2,hh:[.24,.42],ll:[.45,1.1],esp:.55,sem:9,de:(s,yy)=>{const f=Math.floor(s/4.2),t=s-f*4.2-2.1,Q=[[t,-2.1,0],[2.1,t,PI/2],[-t,2.1,PI],[-2.1,-t,-PI/2]][f%4],p=new THREE.Vector3(Q[0],yy,Q[1]).applyAxisAngle(V(0,1,0),RY);return{p:[x+p.x,y+p.y,z+p.z],ry:RY+Q[2]+PI};}});
    K.poe(caixa(4.0,2.6,4.0),br,em(0,1.3,0));K.poe(caixa(4.6,.28,4.6),gr,em(0,2.72,0));for(const[u,h]of[[0,6.4],[-1.3,4.6],[1.3,4.6]]){K.poe(caixa(.26,h,.26),gr,em(u,2.86+h/2,0));K.poe(caixa(1.3*(h/6.4),.24,.24),gr,em(u,2.86+h*.82,0));}
-   const fig=(i,u,w,a,s=1)=>{const g=K.GE[i%K.GE.length],b=g.boundingBox,k=1.1*s/(b.max.y-b.min.y),o=new THREE.Mesh(g,K.mPedra||(K.mPedra=gl));o.scale.setScalar(k);const p=new THREE.Vector3(u,2.86-b.min.y*k,w).applyAxisAngle(V(0,1,0),RY);o.position.set(x+p.x,y+p.y,z+p.z);o.rotation.y=a+RY;o.castShadow=o.receiveShadow=true;K.c.add(o);};
+   /* o povo de pedra: corpo, braços juntos e cabeça, talhados na mesma pedra do calvário */
+   const fig=(i,u,w,a,s=1)=>{const p=new THREE.Vector3(u,2.86,w).applyAxisAngle(V(0,1,0),RY),X=x+p.x,Y=y+p.y,Z=z+p.z,ry=a+RY;K.poe(new THREE.CylinderGeometry(.12*s,.20*s,.80*s,10),gl,m4(X,Y+.40*s,Z,ry));K.poe(new THREE.CylinderGeometry(.13*s,.12*s,.16*s,10),gl,m4(X,Y+.86*s,Z,ry));K.poe(new THREE.SphereGeometry(.105*s,12,9),gl,m4(X,Y+1.04*s,Z,ry));K.poe(new THREE.CylinderGeometry(.05*s,.05*s,.34*s,6),gl,m4(X+Math.sin(ry)*.13*s,Y+.66*s,Z+Math.cos(ry)*.13*s,ry,1,1,1,1.3,0));};
    semente(4);for(let i=0;i<16;i++){const a=i/16*2*PI,r=1.75;fig(i,Math.cos(a)*r,Math.sin(a)*r,-a-PI/2,r_(.85,1.05));}fig(3,0,.45,0,1.0);fig(5,-.5,-.4,PI,.9);}
   /* as covas: apertadas, tortas, umas recém-abertas para tirar os ossos */
   semente(77);for(let i=-13;i<=13;i++)for(let j=-9;j<=9;j++){const u=i*1.25+r_(-.25,.25),w=j*1.25+r_(-.25,.25);if(Math.abs(u-4.5)<3.6&&Math.abs(w-3)<3.6||Math.abs(u+4)<6&&w<-B+8.2||u>5.5&&w<-B+4.8||Math.abs(u)<1.6&&w>-4||R()<.35)continue;const[x,z]=mun(u,w);lapide(K,R()<.6?gr:gl,x,z,RY+r_(-.1,.1),r_(.45,1.05),r_(.4,.65),r_(.10,.16),R()<.08?1.3:0);}
