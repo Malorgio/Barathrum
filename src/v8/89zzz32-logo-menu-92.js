@@ -11,7 +11,7 @@
   var st = document.createElement('style');
   st.id = 'logo-menu-92';
   st.textContent =
-    '#cg .q .lg{transform:scale(.92);transform-origin:50% 21%}' +
+    '#cg.fundo .q .lg{transform:scale(.92);transform-origin:50% 21%}' +
     '#title .logo{font-size:clamp(40.48px,6.624vw,95.68px)!important}';
   (document.head || document.documentElement).appendChild(st);
   console.log('logo menu: titulo a 92% scale(.92) origem 50% 21%');
