@@ -143,5 +143,5 @@ if(V8.charcoNegro&&V8.negro){
   /* ================= GUARDAR ================= */
   const CH=['fim','revistado','visto','hp','depois'],_se=V8.saveExtra;V8.saveExtra=()=>({..._se(),negro:Object.fromEntries(CH.map(n=>[n,L[n]]))});
   const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.negro||{};for(const n of CH)L[n]=+q[n]||0;L.papo=L.lamina=0;emp=null;fel=0;if(L.ok){D.zera();acido.limpa();}};
-  /* para os testes */Object.assign(L,{monta,HP,PAPO,quem:()=>player,bate:(d,k)=>{if(k)D.parte=k;D.e&&D.leva_(d);},chao,P0,ar:()=>({vento,abre}),fel:()=>fel,item:l=>interactables.filter(q=>q.label===l)});
+  /* para os testes */Object.assign(L,{avisos:{cabeca:[CABECA],cauda:[CAUDA],sopro:[[2.0,2.0+JATO,0]],ameaca:[[1.3,1.45,9]]},monta,HP,PAPO,quem:()=>player,bate:(d,k)=>{if(k)D.parte=k;D.e&&D.leva_(d);},chao,P0,ar:()=>({vento,abre}),fel:()=>fel,item:l=>interactables.filter(q=>q.label===l)});
 }

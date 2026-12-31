@@ -204,6 +204,6 @@ if(V8.pouso)V8.molde('mercenarios',COPIA=>{
   L.leva=(F,faltam=0)=>{if(guardado||fase&&!L.ok||L.erro)return false;guardado=Object.fromEntries(CH.map(n=>[n,L[n]]));muda_(F);for(const n of CH)L[n]=0;L.mortos=faltam;if(!fase)monta();return L;};
   L.devolve=()=>{if(!guardado)return;muda_(CASA);for(const n of CH)L[n]=guardado[n];guardado=null;for(const a of L.L)a.C.g.visible=false;if(COPIA)raiz.visible=false;};L.levado=()=>!!guardado;
   const _ax=V8.applyExtra;if(!COPIA)V8.applyExtra=d=>{_ax(d);L.devolve();const q=d&&d.mercenarios||{};for(const n of CH)L[n]=+q[n]||0;emp=preso=null;if(L.ok)renasce();};
-  /* para os testes */Object.assign(L,{tique,monta,ataca:t=>ataca(t||''),quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,LA,chao,mundo:P0.mundo,local:P0.local,renasce,fala,paga,duela:()=>{duelo=L.L[1];est='duelo';entra(duelo,.4);},falar:()=>interactables.find(q=>q.label==='Falar com o mercenário'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
+  /* para os testes */Object.assign(L,{golpes:GOLPES,tique,monta,ataca:t=>ataca(t||''),quem:()=>player,bate:(i,d,p)=>{player.atkHeavy=!!p;damageEnemy(L.L[i].e,d,0);player.atkHeavy=false;},est:()=>est,preso:()=>preso,LA,chao,mundo:P0.mundo,local:P0.local,renasce,fala,paga,duela:()=>{duelo=L.L[1];est='duelo';entra(duelo,.4);},falar:()=>interactables.find(q=>q.label==='Falar com o mercenário'),rev:()=>interactables.findLast(q=>q.label==='Revistar o corpo'&&q.x===O.x)});
   return L;
 });
