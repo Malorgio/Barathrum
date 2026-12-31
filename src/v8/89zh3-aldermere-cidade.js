@@ -248,4 +248,9 @@ if(V8.ALDRIO){
     const _a=applySave;applySave=function(d,...r){if(d&&d.player&&!(d.v8&&d.v8.aldermere==='rio')){const q=JSON.parse(JSON.stringify(d));for(const o of[q.player,q.respawn])if(o&&(o.zone||'vila')==='vila'&&P.cidade(o.x,o.z)){[o.x,o.z]=naRua(o.x,o.z);}d=q;}return _a.call(this,d,...r);};}
   /* as fogueiras do mapa acompanham as do chão */
   for(const f of BONFIRES)if(!f.azul)[f.x,f.z]=V8.muda(f.x,f.z);
+  /* 31/12: Aldermere do rio é a única. A vila velha aparecia no fundo do título e na chegada até a cidade terminar de montar.
+     Agora a limpeza do que era dela roda já na carga (de novo ao fim da montagem, para o que nasceu depois), o que ela some fica
+     escondido em todo quadro, e a cidade começa a montar logo, sem esperar o primeiro passo */
+  {limpa();const o=scene.onBeforeRender;scene.onBeforeRender=function(...q){for(const c of CR.some)c.visible=false;if(pronta&&(player.zone||'vila')==='vila'&&hyp(player.pos.x,player.pos.z)<1300)raiz.visible=true;if(o)o.apply(this,q);};
+   if(!fase&&(player.zone||'vila')==='vila'&&hyp(player.pos.x,player.pos.z)<1300)setTimeout(()=>{if(!fase)CR.monta();},0);}
 }
