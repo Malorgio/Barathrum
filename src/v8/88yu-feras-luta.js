@@ -45,8 +45,8 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
 
     /* ================= ANDAR ================= */
     gira(a,max,dt){const d=clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt);this.yaw=volta(this.yaw+d);return Math.abs(volta(a-this.yaw));}
-    anda(a,modo,dt,giro){const fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),v=this.M_[modo].v,fr=modo==='corre'?4:2;let pior=null,m=9;for(const o of this.b.arv){if(o.fina)continue;const ox=o.x-this.x,oz=o.z-this.z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+this.T.cor+.12&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
-      const q=this.gira(a,giro,dt);this.segue(modo);const k=q>1?.4:1;this.t-=dt*(1-k);this.avanca(v*k*dt);if(modo==='corre')this.parte(1.25);this.passos(modo,dt*k);}
+    anda(a,modo,dt,giro){const fx=Math.sin(this.yaw),fz=Math.cos(this.yaw),pr=modo==='corre'?V8.PRESSA:1,v=this.M_[modo].v*pr,fr=modo==='corre'?4*pr:2;let pior=null,m=9;for(const o of this.b.arv){if(o.fina)continue;const ox=o.x-this.x,oz=o.z-this.z,f=ox*fx+oz*fz,l=ox*fz-oz*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+this.T.cor+.12&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.8:.8));
+      const q=this.gira(a,giro*pr,dt);this.segue(modo);const k=q>1?.4:1,c=k<1&&pr>1?.8:k;this.t+=dt*(c*pr-1);this.avanca(v*k*dt);if(modo==='corre')this.parte(1.25);this.passos(modo,dt*c*pr);}
     passos(modo,dt){const m=this.M_[modo];this.and+=dt/m.dur*(modo==='passo'?2:1);if(this.and>1){this.and-=1;this.som(this.q==='urso'?'pata':'casco',{v:modo==='passo'?.35:.8,rate:this.q==='urso'?.6:.9,ref:6});if(modo!=='passo'&&this.dist()<9)camShake=Math.max(camShake,.05);}}
     /* o que é fino quebra: árvore para o Urso, cerca para o Javali */
     parte(f){for(const o of this.b.P.quebra){if(o.caiu||(this.q==='urso')!==!!o.fina)continue;const s=Math.sin(this.yaw),c=Math.cos(this.yaw),x=this.x+s*f*.6*RG-o.x,z=this.z+c*f*.6*RG-o.z,d=o.fina?H(x,z)-o.r:Math.max(Math.abs(x*Math.cos(o.g)-z*Math.sin(o.g))-1.2,Math.abs(x*Math.sin(o.g)+z*Math.cos(o.g))-.1);if(d>.72)continue;this.b.P.derruba(o,this.yaw+(o.fina?sorte(-.4,.4):0));L.quebrou++;V8.som('galho',o.x,o.z,{v:1,rate:o.fina?.6:.85,ref:14,prio:2});V8.som('tabua',o.x,o.z,{v:.8,rate:.6,ref:12});const y=chao(o.x,o.z);for(let i=0;i<14;i++)V8.particula(o.x+sorte(-.3,.3),y+sorte(.5,1.3),o.z+sorte(-.3,.3),{l:sorte(.6,1.2),v:[s*sorte(1,4)+sorte(-1,1),sorte(.5,2.6),c*sorte(1,4)+sorte(-1,1)],g:8,s:.05,s1:.03,a:1,c:[.30,.23,.14]});}}
@@ -82,7 +82,7 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
       if(d>3.4&&Math.abs(a)<.16&&!(this.cd.carga>0)&&d<17){this.toca('raspa',.14);this.voz(.9,.8);return;}
       if(d<=3.4){/* perto demais para correr: abre distância */this.anda(volta(ca+PI*(.72)*(this.lado||(this.lado=1))),'passo',dt,150);if(d>3.2)this.lado=-this.lado;return;}
       if(d>=17){this.anda(ca,'passo',dt,120);return;}this.gira(ca,150,dt);this.segue('parado');}
-    corre_(dt,d){const v=this.M_.carga.v,F=this.feito;this.yaw=F.y;this.avanca(v*dt);this.passos('carga',dt);this.parte(1.3);const s=Math.sin(this.yaw),c=Math.cos(this.yaw),fx=this.x+s*1.12*RG,fz=this.z+c*1.12*RG;
+    corre_(dt,d){const v=this.M_.carga.v*V8.PRESSA,F=this.feito;this.yaw=F.y;this.t+=dt*(V8.PRESSA-1);this.avanca(v*dt);this.passos('carga',dt*V8.PRESSA);this.parte(1.3);const s=Math.sin(this.yaw),c=Math.cos(this.yaw),fx=this.x+s*1.12*RG,fz=this.z+c*1.12*RG;
       if(!F.b&&player.rollT<=0&&player.zone===Zn){const p=player.pos,dx=p.x-this.x,dz=p.z-this.z,k=clamp(dx*s+dz*c,-.2,1.25*RG);if(H(dx-s*k,dz-c*k)<this.T.cor+.28){F.b=1;const r=fere(this,CARGA[0],CARGA[1],4.2);if(r==='aparou'){this.toca('dano',.05);this.tP=1.4;return;}}}
       for(const o of this.b.arv){const q=H(o.x-fx,o.z-fz)-o.r;if(q<.20&&(o.x-this.x)*s+(o.z-this.z)*c>0){camShake=Math.max(camShake,d<14?.2:0);if(o.r>.6){this.som('pedra',{v:1,rate:.7});this.toca('dano',.05);this.tP=1.8;return;}
           L.cravou++;this.som('tabua',{v:1,rate:.55,ref:14,prio:2});this.voz(1,1.5,'guincho');this.avanca((q-.02)/RG);this.troca(null,'preso',0,.08);this.tP=3.4;return;}}
@@ -91,7 +91,7 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
     ataca(n){this.toca(n,.14);this.voz(1,n==='abraco'?.8:1);}
     golpe(cl,dt,d){const t=this.t,K=this.K||player.pos;
       if(cl==='raspa'){if(t<.62)this.gira(this.yaw+this.ang(),120,dt);if(!this.feito.s&&t>.2){this.feito.s=1;this.som('rasga',{v:.5,rate:.7,ref:6});}return;}
-      if(cl==='freia'){this.avanca(this.M_.carga.v*Math.max(0,1-t/.75)**1.6*dt*.7);return;}
+      if(cl==='freia'){this.avanca(this.M_.carga.v*V8.PRESSA*Math.max(0,1-t/.75)**1.6*dt*.7);return;}
       if(cl==='ergue'){if(this.inc<.3&&t>1.2&&t<3){const k=H(K.x-this.x,K.z-this.z)/RG;if(k<3.2&&Math.abs(this.para(K.x,K.z))<.7){this.cd.abraco=8;const p=this.p;this.toca('abraco',.25);this.t=.70;}}return;}
       const w=GOLPES[cl];if(!w)return;const[a,b,pct,tira,raio]=w;if(t<a-.18)this.gira(this.yaw+this.para(K.x,K.z),cl==='patada'?95:80,dt);
       if(t>a-.10&&t<b){const f=H(K.x-this.x,K.z-this.z)/RG-this.M_[cl].alvo;if(f>0)this.avanca(Math.min((cl==='abraco'?3.2:2.4)*dt,f));}

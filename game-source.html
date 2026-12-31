@@ -6117,7 +6117,14 @@ const clock=new THREE.Clock();let t=0;
 function frame(){
   requestAnimationFrame(frame);
   updateAdaptiveQuality(performance.now());
-  let dt=Math.min(clock.getDelta(),0.05);if(window.__v8&&window.__v8.pausa)dt=0;
+  /* 31/12: abaixo de 20 quadros o teto de 0,05 s por quadro jogava tempo fora e o jogo inteiro andava em câmera lenta (a 15 quadros, 75%; a 12, 60%).
+     O quadro demorado agora anda em até três passos curtos e desenha uma vez só, no último. */
+  const real=Math.min(clock.getDelta(),0.15),n=window.__v8&&window.__v8.pausa?1:Math.max(1,Math.ceil(real/0.052));
+  for(let i=1;i<=n;i++){if(window.__v8)window.__v8.meioPasso=i<n;passoDoJogo(real/n);}
+  renderer.render(scene,camera);
+}
+function passoDoJogo(dt){
+  if(window.__v8&&window.__v8.pausa)dt=0;
   if(hitStopT>0){hitStopT-=dt;dt*=0.12;}
   t+=dt;parryT=Math.max(0,parryT-dt);camShake=Math.max(0,camShake-dt*1.6);
   updateLoot(dt);updateBursts(dt);
@@ -6509,7 +6516,6 @@ function frame(){
 
   updateSystems(dt);
   updateNarration(dt);
-  renderer.render(scene,camera);
 }
 frame();
 

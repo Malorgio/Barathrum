@@ -6,6 +6,7 @@ Fase 2, 24/12/2026. Vem do [estudo dos vídeos](ESTUDO-INIMIGOS-COMBATE.md), apr
 
 - **Tamanho no jogo:** medido no jogo em 25/12, o protagonista tem 2,05 m no topo da cabeça. Todo inimigo da prévia (corpo de 1,78 m) é multiplicado por `V8.REGUA`=1,15, um número só, em `src/v8/00b-regua.js`: corpo, arma, passada, raio e distâncias de decisão. Gundar fica fora (6,47 m).
 - **Jogador na prévia:** 1,78 m, vida 100, fôlego 300, anda a 4 m/s, corre a 6,5 m/s, golpe leve de 0,46 s, esquiva de 0,52 s (mais longa com placa), aparar com janela de 0,3 s.
+- **Pressa de quem corre (31/12):** as velocidades de corrida destas fichas são da prévia, com o jogador correndo a 6,5 m/s. No jogo ele corre a 8,4 desde 28/12, então quem corre é multiplicado por `V8.PRESSA`=8,4/6,4, em `src/v8/00b-regua.js`: matilha e bocas de fogo (trote e galope), urso, javali, assassinos, mercenários, caçador e os lobos, javalis e ursos do vale. Chão e movimento sobem juntos, para o pé não escorregar. Golpe, aviso, ronda, vazios, esqueletos, ogro e cavaleiro ficam como estão.
 - **Tempos** em segundos: aviso (antecipação) · ativo · recuperação. **Dano** em % da vida cheia do jogador, sem armadura. **Fôlego** é o que o bloqueio cobra, em % do total.
 - **Origem do tempo:** V1 a V4 são os vídeos do estudo; "próprio" é proposta sem referência em vídeo.
 
