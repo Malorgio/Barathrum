@@ -73,7 +73,7 @@ if(!/[?&]nado=velho/.test(location.search)){
   const tique=dt=>{N.t+=dt;const p=player.pos,nv=daqui(),era=N.on;N.on=nv!==null;
     if(N.on&&!era){N.gx=N.gz=0;N.rol=0;N.ya=player.yaw;N.st=player.st;N.quer=false;N.d=0;N.vy=0;N.ph=0;N.costas=0;V8.agachado=false;const f=hyp(player.vel.x,player.vel.z);som('splash',.22+.08*Math.min(3,f),1.1);anel(p.x,p.z,1.2);gota(p.x,nv+.05,p.z,10,.9);}
     if(!N.on&&era){N.quer=false;N.fundo=false;som('splash',.16,1.3);}
-    N.w+=((N.on?1:0)-N.w)*Math.min(1,dt*(N.on?4.5:5.5));if(!N.on&&N.w<.004)N.w=0;
+    const nada=N.on&&!(V8.escala&&V8.escala.on&&V8.escala.u>.3);/* saindo da água, a braçada some no meio da subida, senão os braços ficam esticados em cima do píer */N.w+=((nada?1:0)-N.w)*Math.min(1,dt*(nada?4.5:5.5));if(!N.on&&N.w<.004)N.w=0;
     if(N.on){N.nivel=nv;p.y=0;
       const m=moveDir(),anda=m.mag>.12?1:0,pes=pesado(),A=ARMORS[player.armor],chao=groundH(p.x,p.z),corre=keys.ShiftLeft&&anda;
       if(V8.agachado){V8.agachado=false;if(pes&&N.d>.4&&N.st>5){N.quer=false;N.st-=4;N.vy=-2.2;som('nado',.4,.7);}else if(N.fundo)N.quer=false;else if(N.d>.4)N.toque=.26;else if(pes&&N.st<=8&&N.d>.4){}else if(N.st>4){N.quer=true;N.vy=1.3;som('splash',.2,.8);anel(p.x,p.z,1);}}
@@ -116,7 +116,7 @@ if(!/[?&]nado=velho/.test(location.search)){
       if(g.parent!==P.torso){P.torso.add(g);}g.position.set(.15,.30,-.150);g.rotation.set(0,0,-.55);}
     else if(esc){esc.p.add(e);e.position.copy(esc.v);e.quaternion.copy(esc.q);esc=null;if(g.parent===P.torso&&P.J.wristR){P.J.wristR.add(g);g.position.x=-.012;g.position.y=g.position.z=0;}}};
   const _pa=V8.poseAll,C=V(),qg=Q(),eg=new THREE.Euler(0,0,0,'YXZ'),pv=V();let ys=0;
-  V8.poseAll=function(dt){if(P.g.rotation.order!=='YXZ')P.g.rotation.order='YXZ';if(N.w>0||N.on){P.g.rotation.x=0;P.g.rotation.z=0;}_pa(dt);if(!(dt>0))return;dt=Math.min(dt,.05);tique(dt);guarda(N.on&&N.w>.25&&!player.dead);
+  V8.poseAll=function(dt){if(P.g.rotation.order!=='YXZ')P.g.rotation.order='YXZ';if(N.w>0||N.on){P.g.rotation.x=0;P.g.rotation.z=0;}_pa(dt);if(!(dt>0))return;dt=Math.min(dt,.05);tique(dt);guarda(N.on&&(N.w>.25||!!(V8.escala&&V8.escala.on))&&!player.dead);
     const w=ss(0,1,N.w);if(w<=0||player.dead)return;const m=P.m8,sc=P.g.scale.y||1,pes=pesado(),baixo=N.d>.42,ce=clamp(N.pit-.30*N.pr,-1.4,1.7),onda=Math.sin(N.t*1.6)*.025,sb=Math.exp(-Math.pow((N.ph-.38)/.14,2))*(N.nd||0)*(baixo?0:1);
     /* a cabeça marca a linha d'água; o quadril vai para onde a inclinação manda */
     C.set(player.pos.x,N.nivel+(pes?.03:.13)+onda+sb*.05-(N.costas>.5?.19:.80*Math.max(.12,Math.cos(ce)))*sc-N.d,player.pos.z);
