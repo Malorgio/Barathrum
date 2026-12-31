@@ -1,13 +1,13 @@
 /* 34. Aldeia Debaixo da Pedra: blocos de granito maiores que as casas, e as casas metidas entre eles, com parede só onde falta pedra.
    A casa do meio tem um bloco por telhado: desceu numa noite, e medem com um palito que está partido. Oito famílias de cabreiro, queijo
-   na sombra, cabras no curral de pedra, uma passagem estreita entre dois blocos que serve de atalho. Referência: Monsanto. */
+   na sombra, cabras no curral de pedra, uma passagem estreita entre dois blocos que serve de atalho. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente,solda}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,muroSeco}from'../kit2.js';
 import{casaPedra,ovelha}from'../pecas.js';
 const BL=[[0,0,7.5,5.2,.3],[-13,-4,8,6,1.2],[12,-6,9,6.4,2.3],[-6,-15,10,7,.7],[9,-18,7,5.5,1.9],[-20,10,6,4.5,2.8],[18,9,6.5,4.6,.2],[-2,-28,12,8,1.5],[24,-24,8,6,2.6],[-26,-20,9,6,.9]],/* x, z, raio, altura, giro */
  rua=(x,z)=>Math.abs(x-3*Math.sin(z*.1)+2)-1.2,livre=(x,z,m=0)=>BL.every(([bx,bz,r])=>hyp(x-bx,z-bz)>r+m);
-export default{p:[2350,600],quem:18,ondas:1.1,sombra:[30,60],luz:{...LUZ.seco,sol:[-.70,.46,.54]},
- terra:(x,z,h)=>{const d=hyp(x,z);return h*ss(14,70,d)*.8-z*.12+(fbm(x*.1,z*.1,3)-.5)*.9+(noise(x*.3,z*.3)-.5)*.15;},
+export default{p:[2140,572],quem:18,ondas:1.1,sombra:[30,60],luz:{...LUZ.seco,sol:[-.70,.46,.54]},
+ terra:(x,z,h)=>{const d=hyp(x,z);return h+(fbm(x*.1,z*.1,3)-.5)*.9*(1-ss(30,40,d))+(noise(x*.3,z*.3)-.5)*.15;},
  async monta(K){
   const gr=await mat('rocha',{esc:2.2,cor:[.74,.70,.64],sat:.25,liquen:.75,musgo:.08,escorre:.35,rel:1.3}),pd=await mat('pedra',{esc:1.1,cor:[.72,.68,.60],sat:.3,liquen:.5,escorre:.4}),
    tl=await mat('alven',{esc:.6,cor:[.70,.42,.30],sat:.65,musgo:.12}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.40,.34,.28],sat:.5}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.48,.42,.34]}),br=await mat('reboco',{esc:.8,cor:[.86,.82,.74],sat:.4,escorre:.5}),

@@ -1,13 +1,13 @@
 /* 12. As Filas e o Corredor: fileiras de pedra bruta que descem de altas a baixas pelo campo seco e acabam num monte de terra com
-   corredor de lajes. A entrada tem a pedra de soleira gravada em espiral e uma fresta por cima, por onde a luz de um amanhecer de
-   inverno chega ao fundo. Um pastor conta as pedras uma vez por ano, e a conta sobe. Referência: Carnac e Newgrange. */
+   corredor de lajes. A entrada tem a pedra de soleira gravada com uma árvore deitada e uma fresta por cima, por onde a luz de um amanhecer de
+   inverno chega ao fundo. Um pastor conta as pedras uma vez por ano, e a conta sobe. Forma própria do Barathrum, da família das filas de pedra e dos montes de corredor. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente}from'../kit2.js';
 import{talha,ovelha}from'../pecas.js';
 const MX=0,MZ=-34,RM=15,HM=5.6,ENT=PI*.32,/* a boca do corredor olha para o sudeste */
  monte=(x,z)=>{const d=hyp(x-MX,z-MZ);return d<RM?HM*Math.pow(1-(d/RM)**4,.55):0;},
  FIL=[...Array(7)].map((_,i)=>-15+i*5);/* fileiras ao longo de z, do sul para o monte */
-export default{p:[1750,-1750],quem:11,ondas:1.1,sombra:[30,60],luz:{...LUZ.seco,sol:[-.75,.24,.62],forca:3.9,cor:[1,.80,.58],cobre:.5},
+export default{p:[1890,-1708],quem:11,ondas:1.1,sombra:[30,60],luz:{...LUZ.seco,sol:[-.75,.24,.62],forca:3.9,cor:[1,.80,.58],cobre:.5},
  terra:(x,z,h)=>{const d=hyp(x,z-10);return h*ss(30,110,d)*.6+(fbm(x*.08,z*.08,3)-.5)*.9+monte(x,z)+(z+40)*.012;},
  async monta(K){
   const pb=await mat('rocha',{esc:1.0,cor:[.62,.60,.56],sat:.2,liquen:.85,musgo:.15}),pg=await mat('pedra',{esc:1.3,cor:[.70,.68,.64],sat:.25,liquen:.6,rel:1.2}),
@@ -25,7 +25,7 @@ export default{p:[1750,-1750],quem:11,ondas:1.1,sombra:[30,60],luz:{...LUZ.seco,
    for(const f of[-1,1])K.inst('es',bloco(520,.08,.04),pg,E(f*.72,.95,-.1,.5,1.9,.7),[.95,.95,.92]);K.inst('es',bloco(521,.08,.04),pg,E(0,2.05,-.1,2.1,.36,1.0),[1,1,1]);
    K.inst('es',bloco(522,.08,.04),pg,E(0,2.62,-.5,1.6,.3,.9),[.95,.95,.9]);for(const f of[-1,1])K.inst('es',bloco(523,.08,.04),pg,E(f*.62,2.4,-.5,.36,.4,.8),[.95,.95,.9]);K.poe(caixa(.9,.26,.05),esc,E(0,2.4,-.04,1,1,1));
    K.poe(caixa(.98,1.8,.05),esc,E(0,.9,-.08,1,1,1));
-   const g=talha(3.0,1.1,.06,(q,w,h)=>{q.lineWidth=.06;for(const[cx,r]of[[.7,.42],[1.5,.36],[2.3,.42]]){q.beginPath();for(let a=0;a<PI*7;a+=.1){const rr=r*a/(PI*7);q.lineTo(cx+Math.cos(a)*rr,h/2+Math.sin(a)*rr);}q.stroke();}for(let i=0;i<5;i++){q.beginPath();q.moveTo(.1,.1+i*.2);q.lineTo(.3,.2+i*.2);q.stroke();}},110);
+   const g=talha(3.0,1.1,.06,(q,w,h)=>{q.lineWidth=.05;/* a árvore deitada: o tronco ao longo da pedra, raízes de um lado e galhos do outro, e as marcas da conta do pastor */q.beginPath();q.moveTo(.5,h/2);q.lineTo(2.5,h/2);q.stroke();for(let k=0;k<5;k++){const a=-.9+k*.45;q.beginPath();q.moveTo(.5,h/2);q.quadraticCurveTo(.3,h/2+Math.sin(a)*.2,.08,h/2+Math.sin(a)*.42);q.stroke();q.beginPath();q.moveTo(2.5,h/2);q.lineTo(2.5+Math.cos(a)*.36,h/2+Math.sin(a)*.4);q.stroke();}for(let k=0;k<14;k++){q.fillRect(.7+k*.12,.08,.035,.16);}},110);
    K.poe(g,pg,E(0,.5,2.1,1,1,1));K.inst('es',bloco(524,.06,.03),pg,E(0,.42,1.85,3.1,.95,.5),[.95,.95,.92]);}
   /* ovelhas do pastor que conta, corvos */
   for(const[x,z,r]of[[16,18,.4],[19,22,1.8],[22,16,3],[-20,24,.9]])ovelha(K,la,pele,x,z,r,1,1);

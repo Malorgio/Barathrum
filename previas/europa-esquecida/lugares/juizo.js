@@ -1,5 +1,6 @@
-/* 14. Parede do Juízo: igreja de mosteiro caído, pintada por fora para quem não lê. A fachada é o Juízo: o rio de fogo, os condenados,
-   e no meio deles uma família de Aurelia que já pagou três vezes para ser coberta. Andaime podre. Referência: Voroneț, Sucevița, Humor. */
+/* 14. Parede do Juízo: igreja de mosteiro caído, pintada por fora para quem não lê, sobre fundo de ocre vermelho.
+   A fachada é o Juízo do Barathrum: a árvore no alto julga, o rio de fogo, os condenados, e no meio deles uma família de Aurelia que já pagou
+   três vezes para ser coberta. Andaime podre. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,pintura,painel,telhadoPlano,escada,muroSeco}from'../kit2.js';
 const L=16,W=8.4,H=8.0,RY=-.35,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];
@@ -7,8 +8,8 @@ const igreja=(x,z)=>{const[u,w]=loc(x,z);return Math.max(Math.abs(u)-L/2-3.2,Mat
 const caminho=(x,z)=>{const[u,w]=loc(x,z);return u<-L/2-1?Math.abs(w+1.2*Math.sin(u*.08))-1.1:9;};
 /* figuras pintadas: corpo, cabeça, auréola */
 const fig=(g,x,y,s,cor,halo=1,vira=0)=>{g.fillStyle=cor;g.beginPath();g.moveTo(x-.20*s,y);g.quadraticCurveTo(x-.19*s,y-.5*s,x-.12*s,y-.72*s);g.lineTo(x+.12*s,y-.72*s);g.quadraticCurveTo(x+.19*s,y-.5*s,x+.20*s,y);g.closePath();g.fill();g.strokeStyle='rgba(20,14,10,.45)';g.lineWidth=.018*s;for(const k of[-.08,0,.08]){g.beginPath();g.moveTo(x+k*s,y-.62*s);g.lineTo(x+k*1.5*s,y-.02*s);g.stroke();}g.fillStyle='rgba(235,220,190,.35)';g.beginPath();g.moveTo(x-.12*s,y-.72*s);g.lineTo(x+.04*s,y-.72*s);g.lineTo(x+.18*s*(vira?-1:1),y-.25*s);g.lineTo(x-.02*s,y-.35*s);g.closePath();g.fill();if(halo){g.fillStyle='#c9a24a';g.beginPath();g.arc(x,y-.84*s,.13*s,0,7);g.fill();}g.fillStyle='#d8b896';g.beginPath();g.arc(x,y-.83*s,.08*s,0,7);g.fill();g.strokeStyle='rgba(30,20,15,.6)';g.lineWidth=.012*s*10;g.beginPath();g.moveTo(x-.16*s,y-.3*s);g.lineTo(x+.16*s*(vira?-1:1),y-.45*s);g.stroke();};
-const JUIZO=(g,w,h)=>{g.fillStyle='#35608f';g.fillRect(0,0,w,h);const faixa=y=>{g.fillStyle='#b8873e';g.fillRect(0,y,w,.09);};semente(14);
-  /* em cima: o juiz na amêndoa, apóstolos sentados */g.fillStyle='#e8d9a8';g.beginPath();g.ellipse(w/2,1.15,.65,1.0,0,0,7);g.fill();fig(g,w/2,1.9,1.2,'#8a2c22');faixa(2.25);
+const JUIZO=(g,w,h)=>{g.fillStyle='#8c4a2e';g.fillRect(0,0,w,h);const faixa=y=>{g.fillStyle='#b8873e';g.fillRect(0,y,w,.09);};semente(14);
+  /* em cima: o juiz na amêndoa, apóstolos sentados */g.strokeStyle='#e8d9a8';g.lineWidth=.16;g.beginPath();g.moveTo(w/2,2.2);g.lineTo(w/2,.9);g.stroke();for(const[dx,dy]of[[-.7,.35],[.7,.35],[-.45,.15],[.45,.15],[0,.1]]){g.lineWidth=.08;g.beginPath();g.moveTo(w/2,1.25);g.quadraticCurveTo(w/2+dx*.5,1.0,w/2+dx,dy);g.stroke();}g.fillStyle='#e8d9a8';for(const dx of[-.8,-.5,-.2,.2,.5,.8]){g.beginPath();g.moveTo(w/2,2.15);g.quadraticCurveTo(w/2+dx*.6,2.2,w/2+dx,2.25);g.lineTo(w/2+dx,2.2);g.fill();}fig(g,w/2,2.1,.9,'#2a4a3a');faixa(2.25);
   for(let i=0;i<12;i++){const x=.6+i*(w-1.2)/11;if(Math.abs(x-w/2)<1)continue;fig(g,x,2.15,.7,['#7a2a20','#3f6a3a','#a87a2e','#5a3a5e'][i%4]);}
   /* faixas dos que sobem, à esquerda, e o rio de fogo descendo para a direita */
   for(let r=0;r<4;r++){const y=3.1+r*1.15;faixa(y+.15);for(let i=0;i<7;i++)fig(g,.5+i*.62,y+.05,.75,['#7a2a20','#3f6a3a','#a87a2e','#5a3a5e','#2a4a6a'][(i+r)%5],r<2);}
@@ -27,13 +28,13 @@ export default{p:[3250,-1300],quem:7,ondas:.7,sombra:[26,50],luz:{...LUZ.cinza,s
   await chaoDe(K,'cinza',(x,z)=>[Math.max(ss(.6,-.5,caminho(x,z)),ss(1.5,-.5,igreja(x,z))*.6),0,0,.45]);
   /* o corpo da igreja: paredes de cal; a pintura em painéis por cima, cada face com a sua */
   const y0=Math.min(...[[-L/2,-W/2],[L/2,-W/2],[-L/2,W/2],[L/2,W/2]].map(([u,w])=>K.alt(...mun(u,w))))-.25,em=(u,y,w,a=0)=>m4(...[mun(u,w)[0],y0+y,mun(u,w)[1]],RY+a);
-  K.poe(caixa(L,H,W),rb,em(0,H/2,0));{const g=new THREE.CylinderGeometry(W/2,W/2,H,32,1,true,0,PI);const t=pintura(PI*W/2,H,SANTOS(7,'#35608f'),{chuva:.5}),q=new THREE.MeshStandardMaterial({map:t,roughness:.95,side:THREE.DoubleSide}),o=new THREE.Mesh(g,q);o.applyMatrix4(em(L/2,H/2,0,0));o.castShadow=o.receiveShadow=true;K.c.add(o);}
+  K.poe(caixa(L,H,W),rb,em(0,H/2,0));{const g=new THREE.CylinderGeometry(W/2,W/2,H,32,1,true,0,PI);const t=pintura(PI*W/2,H,SANTOS(7,'#8c4a2e'),{chuva:.5}),q=new THREE.MeshStandardMaterial({map:t,roughness:.95,side:THREE.DoubleSide}),o=new THREE.Mesh(g,q);o.applyMatrix4(em(L/2,H/2,0,0));o.castShadow=o.receiveShadow=true;K.c.add(o);}
   for(const[u,w,a]of[[-L/2+.3,W/2,0],[-L/2+.3,-W/2,PI],[L/2-.6,W/2,0],[L/2-.6,-W/2,PI],[-1,W/2,0],[-1,-W/2,PI]])for(let k=0;k<3;k++)K.poe(caixa(.9,3.2-k*.9,.5+.35*(2-k)),rb,em(u,(3.2-k*.9)/2,w+(a?-1:1)*(.25+.17*(2-k)),a).multiply(m4(0,0,0,0,1,1,1,-.06*(a?-1:1),0)));
   K.parede('plinto',pd,{y0:-.4,y1:.55,L:2*(L+W)+2.4,hh:[.22,.4],ll:[.4,1.0],esp:.4,sem:3,de:(s,yy)=>{const P=2*(L+W)+2.4,q=[[L+.6,(t)=>[-L/2-.3+t,W/2+.3,0]],[W+.6,(t)=>[L/2+.3,W/2+.3-t,PI/2]],[L+.6,(t)=>[L/2+.3-t,-W/2-.3,PI]],[W+.6,(t)=>[-L/2-.3,-W/2-.3+t,-PI/2]]];let t=s;for(const[l,f]of q){if(t<=l){const[u,w,a]=f(t),[x,z]=mun(u,w);return{p:[x,y0+yy,z],ry:RY+a};}t-=l;}return{p:[0,-99,0],ry:0};}});
   /* a fachada do Juízo, do lado da estrada (oeste); o lado da chuva (norte) quase apagado */
   painel(K,pintura(W,H,JUIZO,{chuva:.35}),em(-L/2-.02,H/2,0,-PI/2),W,H);
   painel(K,pintura(L,H,SANTOS(3,'#2f5a8c'),{chuva:.25}),em(0,H/2,W/2+.02,0),L,H);
-  painel(K,pintura(L,H,SANTOS(5,'#3a6488'),{chuva:1.1}),em(0,H/2,-W/2-.02,PI),L,H);
+  painel(K,pintura(L,H,SANTOS(5,'#7e4630'),{chuva:1.1}),em(0,H/2,-W/2-.02,PI),L,H);
   /* telhado largo de tabuinha, beiral fundo que protege a pintura; a abside com cone baixo */
   telhadoPlano(K,sh,em(0,H-.05,0),L+.4,W,5.2,{beiral:1.7,quatro:1});{const g=new THREE.ConeGeometry(W/2+1.6,3.4,24,1,true,0,PI);K.poe(g,sh,em(L/2+.2,H+1.6,0,PI/2));}
   for(let i=0;i<L/.55;i++)for(const f of[-1,1])K.poe(caixa(.12,.14,1.7),vi,em(-L/2+.3+i*.55,H-.06,f*(W/2+.75)));

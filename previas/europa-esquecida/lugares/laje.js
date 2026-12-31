@@ -1,5 +1,5 @@
 /* 5. A Laje: calcário em lajes, rachado em fendas onde a erva rara se esconde; o túmulo de portal mais velho que a estrada;
-   o poço escondido numa fenda; o espinheiro com pano amarrado. Referências: The Burren, Poulnabrone, holy well, clootie well. */
+   o poço escondido numa fenda; o espinheiro com pano amarrado. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente,nua}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,arvores}from'../kit2.js';
 const RL=40,/* raio do calcário */DOL=[3,-4,.35],POCO=[-9,7],ESP=[-12.5,9.5];

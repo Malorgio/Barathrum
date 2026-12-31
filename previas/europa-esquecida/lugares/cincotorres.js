@@ -1,5 +1,6 @@
-/* 27. As Cinco Torres: cinco torres de pedra escura, uma por família, com as casas baixas encostadas; neve no beiral, lenha empilhada,
-   a quinta torre com a porta murada. Quem morre no inverno espera lá em cima até o degelo. Referência: torres de Svaneti (Ushguli, Mestia). */
+/* 27. As Cinco Torres: cinco torres de pedra escura, uma por família, com as casas baixas encostadas; no alto de cada uma, um andar de vigia
+   de tábua em balanço; neve no beiral, lenha empilhada, a quinta torre com a porta murada. Quem morre no inverno espera lá em cima até o degelo.
+   Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,muroSeco,torreQuadrada,caixaFaixas,telhadoPlano}from'../kit2.js';
 const T=[[-14,-6,.15,22,1],[-3,-12,-.1,24,2],[8,-7,.3,21,3],[16,4,.05,23,4],[-8,8,.2,20,5]];/* x, z, giro, altura, família */
@@ -12,15 +13,18 @@ export default{p:[1220,-2180],quem:14,ondas:.9,sombra:[30,60],luz:{...LUZ.gelo,s
   await chaoDe(K,'gelo',(x,z)=>[ss(.6,-.5,rua(x,z))*.7,0,0,.35]);
   for(const[x,z,ry,h,f]of T){const fech=f===5;const{y0,em}=torreQuadrada(K,pd,{x,z,ry,l0:5.4,l1:4.4,h,sem:f,
      jan:[[0,0,1.0,1.0,1.9],[0,-.9,h-4.2,.55,1.1],[0,.9,h-4.2,.55,1.1],[1,0,h-4.2,.55,1.1],[2,0,h-4.2,.55,1.1],[3,0,h-4.2,.55,1.1],[0,0,h*.55,.3,.6],[2,0,h*.4,.3,.6]].filter(q=>!(fech&&q[2]<2))});
-   /* o alto: arcos cegos e o telhado de lajes em quatro águas, com neve */
-   telhadoPlano(K,te,em(0,h-.05,0),4.4,4.4,1.6,{beiral:.25,quatro:1});
+   /* o alto: um andar de vigia de tábua em balanço, sobre mãos-francesas, e o telhado de lajes em quatro águas por cima */
+   K.poe(caixa(5.8,2.3,5.8),tb,em(0,h+1.15,0));K.poe(caixa(6.0,.22,6.0),vi,em(0,h+.02,0));
+   for(let s=0;s<4;s++)for(const o of[-1.6,0,1.6]){const a=s*PI/2,cx=Math.cos(a),cz=Math.sin(a);K.poe(caixa(.16,.16,1.3),vi,em(cx*2.5+(-cz)*o,h-.42,cz*2.5+cx*o,PI/2-a).multiply(m4(0,0,0,0,1,1,1,.62,0)));}
+   for(let s=0;s<4;s++){const a=s*PI/2,cx=Math.cos(a),cz=Math.sin(a);K.poe(caixa(.9,.5,.06),pt,em(cx*2.93,h+1.3,cz*2.93,-a+PI/2));}
+   telhadoPlano(K,te,em(0,h+2.28,0),6.2,6.2,2.0,{beiral:.35,quatro:1});
    if(!fech){K.poe(caixa(1.0,1.9,.06),md,em(0,1.95,2.55));}else{K.parede('mu'+f,pd,{y0:1,y1:2.9,L:1.0,hh:[.18,.3],ll:[.3,.5],esp:.5,sem:f+40,de:(q,y)=>{const p=V(q-.5,y,2.6).applyAxisAngle(V(0,1,0),ry);return{p:[x+p.x,y0+p.y,z+p.z],ry};}});}
    /* a casa baixa encostada, de pedra, telhado de laje */
    {const u=0,w=-5.5,cx=x+Math.sin(ry)*w,cz=z+Math.cos(ry)*w;const{em:e2}=caixaFaixas(K,pd,pd,{x:cx,z:cz,ry,L:7.5,W:5.8,h:3.2,ft:0,empena:1.6,sem:f+10,nome:'ca',vaos:[[2.4,0,1.1,2.0],[5.6,1.2,.6,.7]]});telhadoPlano(K,te,e2(0,3.15,0),7.7,5.8,1.6,{beiral:.45});
     /* lenha empilhada contra a parede */for(let i=0;i<40;i++){const a=(i%10)*.32-1.5,b=Math.floor(i/10)*.3;K.poe(tora(.9,.13,7,2),cs,e2(-3.3,.15+b,a+.4,PI/2).multiply(m4(0,0,0,0,1,1,1,PI/2,0)));}}}
   muroSeco(K,pd,[[-26,-18],[-20,-20],[-6,-22],[10,-20],[24,-14]],1.1,.7,{sem:3});muroSeco(K,pd,[[26,10],[22,18],[8,22]],1.1,.7,{sem:4});
   pedras(K,pd,110,()=>{const a=R()*6.28,d=24+R()*40;return[Math.cos(a)*d,Math.sin(a)*d];},[.15,.7],7);
-  for(let i=0;i<5;i++)corvo(K,pt,r_(-20,20),K.alt(0,0)+r_(26,34),r_(-16,16),R()*6,1);{const[x,z,ry,h]=T[1];corvo(K,pt,x+.4,K.alt(x,z)-.4+h+1.65,z,1);}
+  for(let i=0;i<5;i++)corvo(K,pt,r_(-20,20),K.alt(0,0)+r_(26,34),r_(-16,16),R()*6,1);{const[x,z,ry,h]=T[1];corvo(K,pt,x+.4,K.alt(x,z)-.4+h+4.2,z,1);}
   await mataDe(K,'gelo',(x,z)=>hyp(x,z)>30&&rua(x,z)>3,{n:120,r0:32,r1:150});
   gente(K,[[2,2.4,1.8,-2.8]]);
   capimDe(K,'gelo',(x,z)=>{if(T.some(([tx,tz])=>hyp(x-tx,z-tz)<4.2))return 0;return ss(-.1,1,rua(x,z))*ss(.35,.65,fbm(x*.1,z*.1,3));},{n:50000,r:64,h:.26});},

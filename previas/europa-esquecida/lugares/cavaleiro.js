@@ -1,24 +1,28 @@
-/* 22. O Cavaleiro: no alto do paredão, um homem a cavalo, um leão debaixo das patas e um cão atrás, talhados na rocha e gastos de chuva.
-   O rosto do homem não gastou: foi tirado a talhadeira. Embaixo, pedra caída e ninguém acampado; em cima, a trilha do bando. Referência: Cavaleiro de Madara. */
+/* 22. O Cavaleiro: no alto do paredão, um homem a cavalo com um galho de três pontas erguido, o cão correndo na frente e um corvo em cima,
+   talhados na rocha e gastos de chuva. O rosto do homem não gastou: foi tirado a talhadeira. Embaixo, pedra caída e ninguém acampado;
+   em cima, a trilha do bando. Forma própria do Barathrum: o galho é a árvore do povo, e ninguém sabe quem o ergueu. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{talha}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,rochaVertical}from'../kit2.js';
 const P=[[-200,0],[-30,-9],[0,-12],[28,-10],[200,-2]],HC=s=>26+4*Math.sin(s*.05)+3*noise(s*.08,2),S0=hyp(170,9)+hyp(30,3);/* s do relevo */
 const cz=x=>{for(let i=1;i<P.length;i++)if(x<=P[i][0]){const t=(x-P[i-1][0])/(P[i][0]-P[i-1][0]);return mix(P[i-1][1],P[i][1],t);}return P[P.length-1][1];};
 const trilha=(x,z)=>Math.abs(z-14-4*Math.sin(x*.04))-1.1;
-/* o relevo: cavaleiro para a direita, lança no leão, cão correndo atrás; o rosto é um buraco irregular */
+/* o relevo: cavaleiro para a direita com o galho de três pontas erguido, o cão na frente, o corvo em cima; o rosto é um buraco irregular */
 const RELEVO=(g,w,h)=>{const poly=(P)=>{g.beginPath();g.moveTo(...P[0]);for(const q of P.slice(1))g.lineTo(...q);g.closePath();g.fill();},perna=(x0,y0,x1,y1,x2,y2,l=.10)=>{g.lineWidth=l;g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(x1,y1,x2,y2);g.stroke();};
-  g.save();g.translate(w*.45,h*.92);g.scale(h*.60,h*.60);
+  g.save();g.translate(w*.36,h*.92);g.scale(h*.58,h*.58);
   /* cavalo a passo para a direita */g.beginPath();g.ellipse(0,-.56,.46,.20,0,0,7);g.fill();g.beginPath();g.ellipse(.30,-.60,.20,.19,0,0,7);g.fill();g.beginPath();g.ellipse(-.30,-.58,.21,.20,0,0,7);g.fill();
   poly([[.30,-.70],[.42,-.98],[.52,-1.06],[.60,-1.02],[.52,-.80],[.46,-.56]]);g.beginPath();g.ellipse(.66,-1.0,.17,.075,.55,0,7);g.fill();poly([[.55,-1.1],[.58,-1.18],[.62,-1.08]]);
   perna(.36,-.48,.42,-.25,.50,-.02);perna(.24,-.46,.22,-.24,.30,-.40,.10);perna(.30,-.40,.36,-.22,.30,0,.09);perna(-.30,-.45,-.40,-.25,-.36,0);perna(-.18,-.45,-.08,-.25,-.16,-.02,.09);
   g.lineWidth=.08;g.beginPath();g.moveTo(-.46,-.62);g.quadraticCurveTo(-.72,-.55,-.66,-.20);g.stroke();
   /* o homem: tronco, perna no flanco, braço com a lança; a cabeça sem rosto */poly([[-.10,-.74],[.10,-.74],[.12,-1.10],[.04,-1.18],[-.06,-1.18],[-.12,-1.08]]);perna(.02,-.76,.12,-.60,.06,-.38,.10);
-  g.beginPath();g.arc(.0,-1.30,.11,0,7);g.fill();perna(.08,-1.08,.24,-1.0,.30,-1.02,.07);g.lineWidth=.05;g.beginPath();g.moveTo(.30,-1.06);g.lineTo(1.02,-.20);g.stroke();
-  /* o leão caído debaixo das patas, a lança no peito */g.beginPath();g.ellipse(.86,-.12,.30,.11,-.12,0,7);g.fill();g.beginPath();g.arc(1.14,-.20,.12,0,7);g.fill();for(let i=0;i<8;i++){const a=i/8*6.28;g.beginPath();g.arc(1.14+Math.cos(a)*.11,-.20+Math.sin(a)*.11,.05,0,7);g.fill();}perna(.62,-.10,.50,-.05,.44,0,.06);
-  /* o cão correndo atrás */g.beginPath();g.ellipse(-.98,-.30,.24,.08,.12,0,7);g.fill();g.beginPath();g.arc(-.72,-.38,.08,0,7);g.fill();perna(-1.12,-.28,-1.22,-.18,-1.30,-.10,.05);perna(-1.0,-.26,-.94,-.14,-1.02,-.02,.05);perna(-.86,-.30,-.78,-.16,-.70,-.06,.05);
+  g.beginPath();g.arc(.0,-1.30,.11,0,7);g.fill();
+  /* o braço erguido com o galho de três pontas, a árvore do povo */perna(.06,-1.06,.20,-1.20,.22,-1.42,.07);g.lineWidth=.08;g.beginPath();g.moveTo(.22,-1.36);g.lineTo(.24,-1.86);g.stroke();g.lineWidth=.06;
+  for(const[dx,dy,y0]of[[-.30,-1.88,-1.56],[.32,-1.92,-1.60],[-.20,-2.10,-1.74],[.22,-2.12,-1.78]]){g.beginPath();g.moveTo(.24,y0);g.quadraticCurveTo(.24+dx*.3,y0-.16,.24+dx,dy);g.stroke();}
+  /* o cão correndo na frente do cavalo */g.beginPath();g.ellipse(.98,-.30,.24,.09,-.10,0,7);g.fill();g.beginPath();g.arc(1.22,-.40,.09,0,7);g.fill();poly([[1.24,-.47],[1.30,-.58],[1.33,-.44]]);
+  perna(.84,-.28,.78,-.18,.72,-.06,.07);perna(.94,-.26,1.0,-.14,.94,-.02,.07);perna(1.08,-.30,1.16,-.16,1.22,-.04,.07);g.lineWidth=.06;g.beginPath();g.moveTo(.76,-.32);g.quadraticCurveTo(.66,-.42,.62,-.30);g.stroke();
+  /* o corvo em cima, asas abertas */poly([[-.62,-1.52],[-.36,-1.62],[-.20,-1.80],[-.30,-1.58],[-.12,-1.56],[-.34,-1.50],[-.30,-1.36],[-.44,-1.50]]);
   /* o rosto tirado: buraco irregular onde era a cara */g.fillStyle='#000';g.beginPath();for(let i=0;i<14;i++){const a=i/14*6.28,r=.10+.03*Math.sin(i*2.7);g.lineTo(.02+Math.cos(a)*r,-1.30+Math.sin(a)*r);}g.fill();g.restore();
-  g.fillStyle='#fff';g.globalAlpha=.4;g.font=`${h*.06}px serif`;for(let i=0;i<3;i++)g.fillText('ΙΧΛΙΟΝΗΙ'.slice(i*2,i*2+5),w*.04,h*(.14+i*.08));g.globalAlpha=1;};
+  g.fillStyle='#fff';g.globalAlpha=.35;for(let i=0;i<3;i++)for(let k=0;k<5+i*2;k++)g.fillRect(w*(.04+k*.022),h*(.10+i*.08),w*.006,h*.05);g.globalAlpha=1;};
 export default{p:[1120,1230],quem:11,ondas:.8,sombra:[30,60],luz:{...LUZ.mata,sol:[-.62,.42,.66],cobre:.62},
  terra:(x,z,h)=>{const c=cz(x),d=z-c;let y=mix(.3+(fbm(x*.06,z*.06,3)-.5)*1.4+.6*ss(24,2,d),HC(x+200)-.2+(fbm(x*.05,z*.05,3)-.5)*1.2,ss(-3.4,-5.8,d));return y+h*.15*ss(30,80,Math.abs(d));},
  async monta(K){

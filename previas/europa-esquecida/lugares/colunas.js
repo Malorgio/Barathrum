@@ -1,12 +1,12 @@
 /* 15. Igreja das Colunas Emprestadas: igreja baixa feita do que sobrou do império: tambores de coluna deitados na parede, lápides,
    degraus de mármore, um nome imperial de cabeça para baixo sobre a porta. Em cima, uma torre grande demais para ela. Perto, as casas
-   da aldeia de quarenta pessoas e as colunas que ainda esperam no capim, porque a igreja também é pedreira. Referência: Densuș. */
+   da aldeia de quarenta pessoas e as colunas que ainda esperam no capim, porque a igreja também é pedreira. Forma própria do Barathrum: a torre ficou ao lado, maior que a igreja inteira. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,muroSeco,caixaFaixas,telhadoPlano,torreQuadrada}from'../kit2.js';
 import{talha,casaPedra}from'../pecas.js';
 const GI=.25,L=9.6,W=8.2,HN=4.6,estrada=(x,z)=>Math.abs(z-30-4*Math.sin(x*.03))-2.2,patio=(x,z)=>hyp((x-1)*.8,z-8)-9;
 const CASAS=[[-19,4,.6],[-16,-12,1.9],[18,-8,-1.3],[21,9,-.9]];
-export default{p:[3650,150],quem:12,ondas:1.0,sombra:[26,52],luz:{...LUZ.seco,sol:[-.62,.50,.60]},
+export default{p:[3594,66],quem:12,ondas:1.0,sombra:[26,52],luz:{...LUZ.seco,sol:[-.62,.50,.60]},
  terra:(x,z,h)=>{const d=hyp(x,z);return h*ss(14,70,d)*.8+(fbm(x*.1,z*.1,3)-.5)*.7*ss(7,12,d)+(noise(x*.3,z*.3)-.5)*.12;},
  async monta(K){
   const pd=await mat('pedra',{esc:1.3,cor:[.70,.62,.50],sat:.5,liquen:.5,musgo:.05,escorre:.45,rel:1.2}),mm=await mat('pedra',{esc:.7,cor:[.92,.90,.86],sat:.2,liquen:.35,escorre:.4}),
@@ -26,8 +26,8 @@ export default{p:[3650,150],quem:12,ondas:1.0,sombra:[26,52],luz:{...LUZ.seco,so
   for(let k=0;k<3;k++)K.inst('dg',bloco(540+k,.05,.03),mm,face(0,r_(-.15,.15),-.05+k*.17,W*0+.9-k*.32).multiply(m4(0,0,0,r_(-.06,.06),2.6-k*.4+r_(-.2,.2),.2,.55)),[.95,.95,.92]);
   /* o telhado de lajes e a torre grande demais em cima da nave */
   telhadoPlano(K,te,em(0,HN-.05,0),L,W,1.4,{beiral:.35,quatro:1});
-  const{em:et}=torreQuadrada(K,pd,{x:0,z:0,ry:GI,l0:5.3,l1:5.0,h:7.6,y0:y0+HN+.5,sem:7,nome:'tor',jan:[[0,0,5.2,.6,1.3],[1,0,5.2,.6,1.3],[2,0,5.2,.6,1.3],[3,0,5.2,.6,1.3],[0,0,2.4,.3,.7]]});
-  telhadoPlano(K,te,et(0,7.55,0),5.0,5.0,2.2,{beiral:.3,quatro:1});
+  const tx=(L/2+2.3)*Math.cos(GI),tz=-(L/2+2.3)*Math.sin(GI);const{em:et}=torreQuadrada(K,pd,{x:tx,z:tz,ry:GI,l0:5.6,l1:4.6,h:15.5,sem:7,nome:'tor',jan:[[0,0,12.6,.6,1.3],[1,0,12.6,.6,1.3],[2,0,12.6,.6,1.3],[3,0,12.6,.6,1.3],[0,0,6.4,.3,.7],[3,0,0,1.2,2.4]]});
+  telhadoPlano(K,te,et(0,15.45,0),4.6,4.6,2.6,{beiral:.3,quatro:1});
   /* a abside no leste: meia-volta com telhado de lajes em meia-pirâmide */
   {const ax=-L/2,R0=2.6;K.parede('ab',pd,{y0:-.5,y1:3.4,L:PI*R0,hh:[.22,.36],ll:[.35,.9],esp:.55,sem:41,de:(s,y)=>{const a=s/R0+PI/2;const p=V(ax+Math.cos(a)*R0,y,Math.sin(a)*R0).applyAxisAngle(V(0,1,0),GI);return{p:[p.x,y0+p.y,p.z],ry:PI/2-a+GI};}});
    const g=new THREE.ConeGeometry(R0+.35,1.4,16,1,true,PI,PI);K.poe(g,te,em(ax,3.4+.7,0,PI/2));}
@@ -39,6 +39,6 @@ export default{p:[3650,150],quem:12,ondas:1.0,sombra:[26,52],luz:{...LUZ.seco,so
   K.poe(caixa(.8,.4,.8),mm,m4(-4.4,K.alt(-4.4,16)+.15,16,.3,1,1,1,.06,.1));
   pedras(K,pd,140,()=>{const a=R()*6.28,d=14+R()*50,x=Math.cos(a)*d,z=Math.sin(a)*d;return estrada(x,z)<1?0:[x,z];},[.12,.7],7);
   await mataDe(K,'seco',(x,z)=>estrada(x,z)>3&&hyp(x,z)>30,{n:14,r0:30,r1:130});
-  for(let i=0;i<4;i++)corvo(K,pt,r_(-20,20),y0+r_(18,26),r_(-20,20),R()*6,1);corvo(K,pt,0,y0+HN+.5+7.6+2.3,0,1);
+  for(let i=0;i<4;i++)corvo(K,pt,r_(-20,20),y0+r_(18,26),r_(-20,20),R()*6,1);corvo(K,pt,tx,K.alt(tx,tz)+18.2,tz,1);
   capimDe(K,'seco',(x,z)=>{if(patio(x,z)<0||CASAS.some(([cx,cz])=>hyp(x-cx,z-cz)<5.5))return 0;return ss(-.2,1,estrada(x,z))*(.5+.5*ss(.3,.6,fbm(x*.1,z*.1,3)));},{n:80000,r:62,h:.32});},
  vistas:{chegada:{de:[6,1.72,24],para:[0,5,0],fov:56,jog:[3,19,PI+.1]},porta:{de:[1.5,1.6,9.2],para:[.9,2.4,3.6],fov:56},torre:{de:[-12,1.6,10],para:[0,9,0],fov:56},longe:{de:[40,10,-30],para:[0,5,0],fov:42}}};

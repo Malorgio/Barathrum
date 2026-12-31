@@ -1,6 +1,5 @@
 /* 26. Cidade Cavada: paredão de arenito aberto em cinco andares de janelas, portas e túneis; a fachada da igreja talhada no fundo;
-   metade da frente caiu num tremor e deixou os quartos à vista, com o leque de pedra embaixo. Fugidos, monges e um bando, cada um num andar.
-   Referência: Vardzia, Uplistsikhe, Derinkuyu. */
+   metade da frente caiu num tremor e deixou os quartos à vista, com o leque de pedra embaixo. Fugidos, monges e um bando, cada um num andar. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,rochaVertical,escada,telhadoPlano}from'../kit2.js';
 const P=[[-200,6],[-40,-4],[-14,-10],[12,-8],[40,-12],[200,0]],HC=s=>30+3*Math.sin(s*.05)+2*noise(s*.1,3),S0=hyp(160,10);

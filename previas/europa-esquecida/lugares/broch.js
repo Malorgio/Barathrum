@@ -1,19 +1,18 @@
 /* 8. Torre Sem Porta: torre de pedra seca em parede dupla, larga embaixo, cintura fina e boca alargada, perto do mar entre pinheiros.
    A única entrada tem meio metro de altura. O alto caiu e mostra as duas paredes e a escada entre elas. Fora, varal de peixe e fogo de
-   defumar: quem está no inverno é a família de Hrafnvik; no resto do ano, a loba. Referência: broch de Mousa (Shetland). */
+   defumar: quem está no inverno é a família de Hrafnvik; no resto do ano, a loba. Forma própria do Barathrum, da família das torres de pedra seca do norte. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente}from'../kit2.js';
 import{fumaca}from'../pecas.js';
 const AG=-5.2,H=13.4,raio=y=>7.4-2.6*(y/H)+1.5*(y/H)**2.6,TOPO=a=>H-4.6*ss(.3,1.4,Math.abs(Math.atan2(Math.sin(a-.6),Math.cos(a-.6))))+.7*(noise(a*3,2)-.5)-1.0*(noise(a*7,5)>.62?1:0),ENT=-1.9;/* a entrada olha para o sul-oeste */
-const mar=(x,z)=>z+40+9*(fbm(x*.03,3,3)-.5)+6*Math.sin(x*.025);
-export default{p:[2370,-4000],quem:9,ondas:.9,sombra:[28,56],luz:{...LUZ.pinho,sol:[-.58,.36,.72],forca:3.4,bruma:.0022},
- terra:(x,z,h)=>{const m=mar(x,z),d=hyp(x,z);let y=.4*(1-ss(8,24,d))+(fbm(x*.12,z*.12,3)-.5)*.6*ss(7.6,12,d)+h*.25*ss(30,90,d);return mix(AG-2.2+(fbm(x*.08,z*.08,3)-.5)*1.4,y,ss(-4,8,m))+(noise(x*.2,z*.2)-.5)*.5*ss(10,0,Math.abs(m-2));},
+const mar=(x,z)=>99;/* no jogo o mar fica a uns 80 m: o chão segue o da ilha */
+export default{p:[2356,-4000],quem:9,ondas:.9,sombra:[28,56],luz:{...LUZ.pinho,sol:[-.58,.36,.72],forca:3.4,bruma:.0022},
+ terra:(x,z,h)=>{const d=hyp(x,z);return h*ss(10,34,d)+.4*(1-ss(8,24,d))+(fbm(x*.12,z*.12,3)-.5)*.6*ss(7.6,12,d)*(1-ss(26,34,d));},
  async monta(K){
-  K.ag=AG;K.costa=(x,z)=>mar(x,z)*2;const pd=await mat('pedra',{esc:1.3,cor:[.52,.50,.46],sat:.3,liquen:.85,musgo:.35,escorre:.35,rel:1.25}),ro=await mat('rocha',{esc:1.0,cor:[.42,.41,.39],sat:.2,liquen:.5,musgo:.3,molha:.3}),
+  const pd=await mat('pedra',{esc:1.3,cor:[.52,.50,.46],sat:.3,liquen:.85,musgo:.35,escorre:.35,rel:1.25}),ro=await mat('rocha',{esc:1.0,cor:[.42,.41,.39],sat:.2,liquen:.5,musgo:.3,molha:.3}),
    esc=await mat('lama',{esc:1,cor:[.035,.03,.03]}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.40,.36,.32],sat:.5}),cs=await mat('casca',{esc:.5,cor:[.42,.36,.30]}),pt=await mat('ferro',{esc:.5,cor:[.08,.08,.09],rug:.7}),
    pe=await mat('reboco',{esc:.3,cor:[.55,.48,.36],sat:.6,lado:1}),cin=await mat('lama',{esc:.6,cor:[.10,.09,.08]});
-  await chaoDe(K,'pinho',(x,z)=>{const d=hyp(x,z),y=K.alt(x,z),pa=hyp(x+11,z+9.5)-3;return[Math.max(ss(9.2,7.6,d)*.8,ss(.8,-.6,pa)*.7,ss(1.2,.4,Math.abs(x-6+z*.25)-.0)*ss(-6,-14,z)*.6),ss(AG+1.2,AG+.2,y),0,.62+.3*ss(AG+2,AG+.4,y)];});
-  K.agua(AG,{cor:[.022,.032,.036],op:.94,ond:.75});
+  await chaoDe(K,'pinho',(x,z)=>{const d=hyp(x,z),y=K.alt(x,z),pa=hyp(x+11,z+9.5)-3;return[Math.max(ss(9.2,7.6,d)*.8,ss(.8,-.6,pa)*.7,ss(1.2,.4,Math.abs(x-6+z*.25)-.0)*ss(-6,-14,z)*.6),0,0,.62];});
   const y0=K.alt(0,0)-.3,ab=(s,y,l,t)=>{let d=s/raio(y)-ENT;d=Math.atan2(Math.sin(d),Math.cos(d))*raio(y);return Math.abs(d)<.48+l*.42&&y<.62;};
   /* parede de fora: pedra lisa de mar, sem argamassa; topo quebrado */
   K.parede('br',pd,{y0:-.5,y1:H,L:y=>2*PI*raio(y),hh:[.12,.26],ll:[.3,.85],esp:.55,junta:.02,red:.16,tor:.07,tom:.2,salto:.035,gira:.03,sem:11,de:(s,y)=>{const r=raio(y),a=s/r,k=(raio(y+.2)-r)/.2;return{p:[Math.cos(a)*r,y0+y,Math.sin(a)*r],ry:PI/2-a,rx:Math.atan(k)};},pula:(s,y,l,t)=>ab(s,y,l,t)||y+t*.3>TOPO(s/raio(y))});
@@ -39,4 +38,4 @@ export default{p:[2370,-4000],quem:9,ondas:.9,sombra:[28,56],luz:{...LUZ.pinho,s
   await mataDe(K,'pinho',(x,z)=>mar(x,z)>14&&hyp(x,z)>26,{n:90,r0:28,r1:150});
   for(let i=0;i<6;i++)corvo(K,pt,r_(-24,24),y0+r_(16,28),r_(-24,24),R()*6,1);
   capimDe(K,'pinho',(x,z)=>{const d=hyp(x,z);if(d<8.4)return 0;return mar(x,z)<1.5?0:.6*ss(.3,.6,fbm(x*.11,z*.11,3));},{n:60000,r:58,h:.30});},
- vistas:{chegada:{de:[-20,1.72,-14],para:[0,5,0],fov:56,jog:[-15.5,-12.2,.8]},entrada:{de:[-5.2,1.1,-8.5],para:[-2.4,.6,-6.9],fov:52},alto:{de:[9.5,19,7,1],para:[0,8,0,1],fov:56},mar:{de:[-8,1.65,-31],para:[0,6,0],fov:50}}};
+ vistas:{chegada:{de:[-20,1.72,-14],para:[0,5,0],fov:56,jog:[-15.5,-12.2,.8]},entrada:{de:[-5.2,1.1,-8.5],para:[-2.4,.6,-6.9],fov:52},alto:{de:[9.5,19,7,1],para:[0,8,0,1],fov:56},costa:{de:[-8,1.65,-31],para:[0,6,0],fov:50}}};

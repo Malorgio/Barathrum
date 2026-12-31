@@ -1,5 +1,5 @@
 /* 1b. Torre Partida: a mesma torre redonda da estrada, quebrada a um terço; o corpo caído em linha no capim, o sino debaixo dele.
-   Um foragido dorme no toco. Referência: Irish round tower (as que caíram: Kilkenny, Clones). */
+   Um foragido dorme no toco. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,torreRedonda,pedras,muroSeco,hera,sino,ninho,corvo,gente}from'../kit2.js';
 const QUEDA=.62,CX=Math.cos(QUEDA),CZ=Math.sin(QUEDA);/* a torre caiu para o nordeste */

@@ -1,5 +1,5 @@
 /* 18. Degraus do Desertor: uma crista com muralha quebrada de pedra e tijolo em faixas, a escadaria longa que sobe da estrada,
-   a cancela de pedágio embaixo e o posto em cima, onde um ainda monta guarda. Referência: fortalezas bizantinas da Macedônia e Bulgária (Samuel, Tsarevets). */
+   a cancela de pedágio embaixo e o posto em cima, onde um ainda monta guarda. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,cerca,telhadoPlano}from'../kit2.js';
 const CR=(x)=>-28+6*Math.sin(x*.035)+3*Math.sin(x*.09+1),/* z da crista */ALTO=19;

@@ -1,14 +1,14 @@
 /* 23. Aldeia da Cisterna: aldeia de pedra clara que cabe toda dentro do muro, no alto de um morro seco. Uma rua de pedra, uma praça
    com a boca da cisterna, uma torre de sino, casas de telha de barro encostadas umas nas outras. A água é contada por balde.
-   Dezessete pessoas e um conselho; ninguém nasceu ali em onze anos. Referência: Hum e Motovun, na Ístria. */
+   Dezessete pessoas e um conselho; ninguém nasceu ali em onze anos. Junto da cisterna, a tábua da água: um risco por balde, por casa, por dia. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,muroSeco,torreQuadrada,telhadoPlano}from'../kit2.js';
 import{casaPedra}from'../pecas.js';
 import{arvores}from'../pecas.js';
 const A=30,B=22,dentro=(x,z)=>(x/A)**2+(z/B)**2,rua=(x,z)=>Math.abs(z-2.2*Math.sin(x*.09))-1.6,PR=[4,1],praca=(x,z)=>hyp(x-PR[0],z-PR[1])-5.5,
  CASAS=[[-20,-6,.1],[-13,-9,-.1],[-6,-10,.05],[12,-9,-.1],[19,-6,.25],[-21,7,PI-.1],[-14,8.5,PI],[-7,9,PI+.05],[13,8,PI-.15],[20,6,PI-.3],[-2,-15.5,0],[6,-15,.1],[-9,15,PI],[3,15,PI]];
-export default{p:[1970,2110],quem:14,ondas:.9,sombra:[30,60],luz:{...LUZ.seco,sol:[-.66,.48,.58]},
- terra:(x,z,h)=>{const q=dentro(x,z);return 7.5*(1-ss(.9,4,q))+h*ss(1.5,6,q)*.5+(fbm(x*.09,z*.09,3)-.5)*1.2*ss(1.05,1.6,q)+(fbm(x*.3,z*.3,3)-.5)*.12-1.2*ss(1.2,3.5,q)*(noise(x*.03,z*.03)-.3);},
+export default{p:[2264,1928],quem:14,ondas:.9,sombra:[30,60],luz:{...LUZ.seco,sol:[-.66,.48,.58]},
+ terra:(x,z,h)=>{const q=dentro(x,z);return 7.5*(1-ss(.9,2.6,q))+h*ss(1.2,2.6,q)+(fbm(x*.09,z*.09,3)-.5)*1.2*ss(1.05,1.6,q)*(1-ss(2.2,2.8,q))+(fbm(x*.3,z*.3,3)-.5)*.12;},
  async monta(K){
   const pd=await mat('pedra',{esc:1.2,cor:[.86,.82,.74],sat:.3,liquen:.45,musgo:.03,escorre:.4,rel:1.1}),tl=await mat('alven',{esc:.6,cor:[.72,.44,.32],sat:.65,musgo:.08}),
    vi=await mat('viga',{esc:1.2,tri:0,cor:[.44,.38,.32],sat:.5}),tb=await mat('tabua',{esc:1.1,tri:0,cor:[.52,.46,.38]}),br=await mat('reboco',{esc:.8,cor:[.86,.80,.70],sat:.4,escorre:.5}),arg=await mat('alven',{esc:2,cor:[.50,.46,.40]}),
@@ -24,7 +24,9 @@ export default{p:[1970,2110],quem:14,ondas:.9,sombra:[30,60],luz:{...LUZ.seco,so
   /* a praça: cisterna de pedra com tampa de ferro, balde e corda, os degraus gastos */
   {const[cx,cz]=PR,y=K.alt(cx,cz)-.08;K.parede('ci',pd,{y0:-.2,y1:.85,L:2*PI*1.05,hh:[.25,.32],ll:[.5,.8],esp:.3,red:.08,tor:.03,sem:9,de:(s,yy)=>({p:[cx+Math.cos(s/1.05)*1.05,y+yy,cz+Math.sin(s/1.05)*1.05],ry:PI/2-s/1.05})});
    K.poe(new THREE.CylinderGeometry(1.2,1.2,.12,24),pd,m4(cx,y+.9,cz));K.poe(new THREE.CylinderGeometry(.55,.55,.05,20),fe,m4(cx,y+.98,cz));for(const f of[-1,1])K.poe(tora(1.6,.05,6,2),fe,m4(cx+f*.9,y+1.7,cz));K.poe(tora(1.8,.04,6,2),fe,m4(cx,y+2.5,cz,0,1,1,1,0,PI/2));
-   K.poe(new THREE.CylinderGeometry(.16,.13,.28,12,1,true),tb,m4(cx+.4,y+1.12,cz+.3));for(let k=0;k<3;k++)K.inst('dc',bloco(560+k,.05,.03),pd,m4(cx,y-.02-k*.12,cz,0,4-k*.3,.18,4-k*.3).multiply(m4(0,0,0)),[.95,.95,.9]);}
+   K.poe(new THREE.CylinderGeometry(.16,.13,.28,12,1,true),tb,m4(cx+.4,y+1.12,cz+.3));/* a tábua da água: um poste com a tábua de riscos, cada coluna uma casa */
+   K.poe(tora(2.2,.07,6,2),vi,m4(cx+2.2,y+1.1,cz-.8));K.poe(caixa(1.3,.8,.05),tb,m4(cx+2.2,y+1.6,cz-.75));for(let i=0;i<17;i++)for(let k=0;k<1+(i*7)%5;k++)K.poe(caixa(.012,.07,.01),fe,m4(cx+2.2-.6+i*.07,y+1.85-k*.1,cz-.72));
+   for(let k=0;k<3;k++)K.inst('dc',bloco(560+k,.05,.03),pd,m4(cx,y-.02-k*.12,cz,0,4-k*.3,.18,4-k*.3).multiply(m4(0,0,0)),[.95,.95,.9]);}
   /* lá fora: oliveiras em socalco, muros de pedra seca */
   const L=[];semente(8);for(let i=0;i<60&&L.length<26;i++){const a=R()*6.28,d=1.45+R()*1.2,x=Math.cos(a)*A*d,z=Math.sin(a)*B*d;L.push([x,z,3.4+R()*1.6,i,.35]);}await arvores(K,L,{cor:[.55,.52,.44]});
   for(const k of[1.6,2.1])muroSeco(K,pd,[...Array(30)].map((_,i)=>{const a=-PI*.2+i/29*PI*1.1;return[Math.cos(a)*A*k,Math.sin(a)*B*k];}),.9,.6,{sem:k*10|0});

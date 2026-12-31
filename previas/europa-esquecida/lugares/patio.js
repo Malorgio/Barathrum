@@ -1,5 +1,5 @@
 /* 11. Pátio dos Mortos: cercado de granito escuro com arco de entrada, ossário de nichos com os crânios de nome, calvário de muitas figuras,
-   covas apertadas e a capela. A vila mudou de lugar; os mortos ficaram. Referência: enclos paroissial (Guimiliau, Plougastel), ossuário de Hallstatt. */
+   covas apertadas e a capela. A vila mudou de lugar; os mortos ficaram. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{casaPedra}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,lapide,corvo,gente,arco,muroSeco,hera}from'../kit2.js';

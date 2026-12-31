@@ -1,5 +1,5 @@
 /* 36. Igreja do Gado Fora: igreja de tijolo e pedra que vira fortaleza; torre redonda no canto, fresta em vez de janela, andar de cima com forno e cama.
-   Na planície não há onde esconder; o gado fica do lado de fora, no curral de varas, e o ladrão sabe. Referência: igrejas fortificadas da Transilvânia e da Turíngia (Biertan, Prejmer). */
+   Na planície não há onde esconder; o gado fica do lado de fora, no curral de varas, e o ladrão sabe. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,caixaFaixas,torreRedonda,telhadoPlano,cerca,muroSeco}from'../kit2.js';
 const RY=.4,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];

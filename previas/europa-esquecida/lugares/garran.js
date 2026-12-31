@@ -1,5 +1,5 @@
 /* 4a. Anel dos Garran: forte de terra redondo, muro seco por cima do barranco e estacas por dentro; duas casas de barro e palha,
-   curral, meda de feno. À noite tudo entra. O vizinho a quem o avô fechou o portão está enterrado debaixo da soleira. Referência: ringfort. */
+   curral, meda de feno. À noite tudo entra. O vizinho a quem o avô fechou o portão está enterrado debaixo da soleira. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,casaRedonda,barranco,pali,cerca,muroSeco,pedras,lapide,colmo,corvo,gente,meda}from'../kit2.js';
 const R0=21,PORTA=-1.95,/* ângulo do portão, para a estrada do sul */GX=Math.cos(PORTA),GZ=Math.sin(PORTA);

@@ -1,14 +1,14 @@
-/* 32. Pavilhão do Rei Nenhum: salão de arenito dourado em dois andares, na encosta entre pinheiros. Contrafortes, escada de fora até
-   a sala de cima, que se abre nas duas pontas em três arcos para as duas estradas. Dentro, um trono de pedra e nenhuma porta de palácio.
-   Embaixo, o feno de um pastor. Referência: Santa María del Naranco e San Miguel de Lillo. */
+/* 32. Pavilhão do Rei Nenhum: salão de arenito dourado em dois andares, entre pinheiros. Escada de fora até a sala
+   de cima, que se abre nas duas pontas em arcos largos, com varanda, para as duas estradas. Dentro, um trono de pedra e nenhuma porta de palácio.
+   Embaixo, o feno de um pastor. Forma própria do Barathrum: um arco só em cada ponta e varanda de madeira. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,caixaFaixas,telhadoPlano,arco,meda}from'../kit2.js';
 let Y0=0;const GI=.5,L=16,W=6.2,H1=3.4,H2=4.6,HC=2.2,trilha=(x,z)=>Math.abs(z-9-3*Math.sin(x*.06))-1.0;
-export default{p:[1340,-570],quem:17,ondas:1.0,sombra:[28,56],luz:{...LUZ.pinho,sol:[-.72,.40,.56],forca:3.9,cor:[1,.84,.60]},
+export default{p:[948,-948],quem:17,ondas:1.0,sombra:[28,56],luz:{...LUZ.pinho,sol:[-.72,.40,.56],forca:3.9,cor:[1,.84,.60]},
  terra:(x,z,h)=>{const d=hyp(x*.8,z);return h*ss(12,60,d)*.7+(-x*.06-z*.10)*ss(10,24,d)+.2*(1-ss(6,14,d))+(fbm(x*.12,z*.12,3)-.5)*.6*ss(9,14,d);},
  async monta(K){
   const ar=await mat('pedra',{esc:1.1,cor:[.90,.72,.48],sat:.65,liquen:.4,musgo:.08,escorre:.45,rel:1.15}),te=await mat('alven',{esc:.6,cor:[.66,.40,.30],sat:.6,musgo:.15,lado:1}),
-   arg=await mat('alven',{esc:2,cor:[.55,.44,.32]}),esc=await mat('lama',{esc:1,cor:[.05,.045,.04]}),fn=await mat('palha',{esc:.5,cor:[.72,.64,.44],sat:.6}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.42,.36,.30],sat:.5}),pt=await mat('ferro',{esc:.5,cor:[.08,.08,.09],rug:.7});
+   arg=await mat('alven',{esc:2,cor:[.55,.44,.32]}),esc=await mat('lama',{esc:1,cor:[.05,.045,.04]}),tb=await mat('tabua',{esc:1.0,tri:0,cor:[.46,.38,.30],sat:.5}),fn=await mat('palha',{esc:.5,cor:[.72,.64,.44],sat:.6}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.42,.36,.30],sat:.5}),pt=await mat('ferro',{esc:.5,cor:[.08,.08,.09],rug:.7});
   await chaoDe(K,'pinho',(x,z)=>[Math.max(ss(.6,-.5,trilha(x,z)),ss(1.2,-1,hyp((x)*.6,z)-6.5)*.7),0,0,.55],{tons:{base:[.56,.48,.34]}});
   /* o corpo: térreo fechado, de arenito; em cima, paredes compridas com a porta da escada, e as pontas abertas em três arcos */
   const{y0,em}=caixaFaixas(K,ar,ar,{x:0,z:0,ry:GI,L,W,h:H1,ft:0,sem:5,nome:'pv',vaos:[[L/2-3.6,0,1.1,2.0],[L/2+3.6,0,1.1,2.0],[3,1.0,.25,.9],[L-3,1.0,.25,.9]]});
@@ -16,11 +16,10 @@ export default{p:[1340,-570],quem:17,ondas:1.0,sombra:[28,56],luz:{...LUZ.pinho,
   const P=(u,y,w)=>new THREE.Vector3().setFromMatrixPosition(em(u,y,w));
   for(const w of[-1,1])K.parede('cm',ar,{y0:H1,y1:H1+H2,L:L,hh:[.22,.36],ll:[.35,.9],esp:.6,red:.12,tor:.05,tom:.15,sem:w>0?11:12,de:(q,y)=>{const p=P(-L/2+q,y,w*W/2);return{p:[p.x,p.y,p.z],ry:GI+(w>0?0:PI)};},pula:(q,y,d,t)=>w>0&&Math.abs(q-L/2)<.6+d*.42&&y-t*.4<H1+2.6});
   K.poe(caixa(1.15,2.6,.05),esc,em(0,H1+1.3,W/2-.05));
-  for(const f of[-1,1]){const u=f*(L/2-.3);for(const k of[-1,0,1])arco(K,ar,em(u,H1,k*1.9,PI/2),1.5,2.2,.55,7+k+f*3);
-   K.parede('pt',ar,{y0:H1+2.2+1.0,y1:H1+H2+HC,L:W,pula:(q,y)=>y>H1+H2+HC*(1-Math.abs(q-W/2)/(W/2))-.1,hh:[.22,.34],ll:[.35,.8],esp:.55,sem:f>0?21:22,de:(q,y)=>{const p=P(u,y,-W/2+q);return{p:[p.x,p.y,p.z],ry:GI+PI/2*f};}});}
-  /* os contrafortes nas paredes compridas */
-  for(const w of[-1,1])for(let k=0;k<5;k++){const u=-L/2+1.2+k*(L-2.4)/4;if(w>0&&k===2)continue;K.parede('ct',ar,{y0:-.5,y1:H1+H2-.2,L:.7,hh:[.24,.36],ll:[.3,.5],esp:.6,sem:k*5+(w>0?1:2),de:(q,y)=>{const p=P(u+q-.35,y,w*(W/2+.32));return{p:[p.x,p.y,p.z],ry:GI+(w>0?0:PI)};}});}
-  /* telhado de telha em duas águas, beiral fundo */
+  /* as pontas: um arco largo só, e uma varanda de madeira para fora, de onde se vêem as duas estradas */
+  for(const f of[-1,1]){const u=f*(L/2-.3);arco(K,ar,em(u,H1,0,PI/2),3.4,2.0,.55,7+f*3);
+   K.parede('pt',ar,{y0:H1,y1:H1+H2+HC,L:W,hh:[.22,.34],ll:[.35,.8],esp:.55,sem:f>0?21:22,pula:(q,y)=>{const s=Math.abs(q-W/2);return y>H1+H2+HC*(1-s/(W/2))-.1||(s<2.15&&(y<H1+2.0||Math.hypot(s,y-H1-2.0)<2.15));},de:(q,y)=>{const p=P(u,y,-W/2+q);return{p:[p.x,p.y,p.z],ry:GI+PI/2*f};}});
+   K.poe(caixa(1.5,.14,4.2),tb,em(f*(L/2+.5),H1+.1,0));for(const s of[-1,1])K.poe(tora(1.6,.1,6,2),tb,em(f*(L/2+1.1),H1-.75,s*1.9,0));for(let k=0;k<7;k++)K.poe(tora(1.0,.04,5,2),tb,em(f*(L/2+1.18),H1+.65,-1.95+k*.65));K.poe(caixa(.08,.08,4.2),tb,em(f*(L/2+1.18),H1+1.15,0));}
   telhadoPlano(K,te,em(0,H1+H2-.03,0),L,W,HC,{beiral:.5});
   /* escada de fora até a porta de cima, de lajes sobre um muro */
   for(let k=0;k<17;k++){const t=k/16;K.inst('es',bloco(600+k%5,.06,.03),ar,em(0,H1*t+.08,W/2+.55+(1-t)*3.4).multiply(m4(0,0,0,0,1.6,.2,.46)),[.96,.96,.92]);}

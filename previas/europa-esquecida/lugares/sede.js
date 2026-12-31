@@ -1,5 +1,5 @@
 /* 21. Celas do Vale da Sede: paredão de arenito com celas cavadas em três alturas, escadas de mão que se recolhem ao anoitecer,
-   potes onde pinga a água; numa sala que desabou para fora, o teto pintado continua no ar. Referência: Göreme, Ivanovo, David Gareja. */
+   potes onde pinga a água; numa sala que desabou para fora, o teto pintado continua no ar. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,rochaVertical,escada,pintura,painel}from'../kit2.js';
 const P=[[-200,0],[-40,-6],[-18,-11],[2,-10],[22,-13],[44,-9],[200,0]],HC=s=>15+3*Math.sin(s*.06)+2*noise(s*.1,3);

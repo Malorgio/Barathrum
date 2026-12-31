@@ -1,5 +1,5 @@
 /* 16. Salina do Fundo: a boca da galeria de sal na encosta, escorada de tora; escada de tora descendo, trilho e carrinho, monte de rejeito cinza,
-   o barracão do capataz e a capela cavada lá dentro, com o turno de sessenta anos atrás ainda sentado. Referência: Wieliczka, Hallstatt, Bochnia. */
+   o barracão do capataz e a capela cavada lá dentro, com o turno de sessenta anos atrás ainda sentado. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{casaPedra}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,telhadoPlano,cerca}from'../kit2.js';

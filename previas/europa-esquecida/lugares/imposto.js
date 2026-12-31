@@ -1,6 +1,5 @@
 /* 37. Praça do Imposto: vila nova traçada a régua por quem cobra, ruas em grade, praça com arcada e o peso público no meio.
-   A grade tem quarenta lotes e vinte casas; a cidade grande cobra pelos quarenta. Feira de oito em oito dias: vinho, mula e ferro.
-   Referência: bastides do sudoeste da França (Monpazier, Villeréal). */
+   A grade tem quarenta lotes e vinte casas; a cidade grande cobra pelos quarenta. Feira de oito em oito dias: vinho, mula e ferro. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{casaPedra}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,arco,telhadoPlano,cerca}from'../kit2.js';

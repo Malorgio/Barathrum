@@ -49,7 +49,8 @@
     const o=new THREE.Mesh(new THREE.CircleGeometry(33,40).rotateX(-Math.PI/2),m);o.position.y=E.POCA[P.id];o.receiveShadow=true;o.renderOrder=2;o.userData.keep=true;P.raiz.add(o);};
   E.monta=P=>P.vai||(P.vai=monta(P).catch(e=>{console.error('Europa esquecida: '+P.id,e);P.erro=String(e&&e.stack||e);}));
   /* ---- nome, e o que se lê ---- */
-  const NOME={torre:'Torre do Sino Torto',horreos:'Aldeia dos Celeiros Altos',oratorio:'Capela do Barco Virado',lacustre:'Povoado da Estaca Baixa',turfa:'Estrada de Tábua',casaturfa:'Casa da Fumaça Baixa',anel:'O Anel Vazio',igreja:'Igreja do Machado',kulla:'Kulla dos Dremi',stecci:'Campo dos Sem-Povo'};
+  const NOME={torre:'Torre do Sino Torto',horreos:'Aldeia dos Celeiros Altos',oratorio:'Capela do Barco Virado',lacustre:'Povoado da Estaca Baixa',turfa:'Estrada de Tábua',casaturfa:'Casa da Fumaça Baixa',anel:'O Anel Vazio',igreja:'Igreja do Machado',kulla:'Kulla dos Dremi',stecci:'Campo dos Sem-Povo',
+    torrec:'Torre dos Corvos',celas:'Celas da Ilhota',cruz:'Cruz das Três Estradas',broch:'Torre Sem Porta',espelho:'Pedra do Espelho',filas:'As Filas e o Corredor',colunas:'Igreja das Colunas Emprestadas',cisterna:'Aldeia da Cisterna',estaca:'Morro da Estaca',pavilhao:'Pavilhão do Rei Nenhum',debaixo:'Aldeia Debaixo da Pedra',ermida:'Ermida dos Dois Lados'};
   /* x, z, alcance, convite, título, texto */
   const LER={
     torre:[[9.4,7.6,2.6,'Ler a cruz','A cruz alta','Quatro cenas. Os três que trouxeram o sino. O ano da febre. Dois homens jurando. Um cavaleiro que vai embora.'],
@@ -73,8 +74,28 @@
       [11.2,12.6,2.8,'Olhar a horta','A horta','As mulheres lavram e carregam a água. Ninguém atira em quem lavra. Ainda.']],
     stecci:[[1.35,3.0,2.2,'Olhar a mão','A mão erguida','A palma aberta tem o tamanho da minha. Não sei se chama ou se manda parar.'],
       [3.4,.4,2.2,'Olhar a roda','A roda','Seis pessoas de mãos dadas. Um povo inteiro enterrado, e nenhuma casa dele em toda a ilha.'],
-      [7.4,3.4,2.2,'Olhar a pedra virada','A pedra do lado errado','Todas olham para o mesmo lado. Esta foi virada.']]};
-  for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=P.id==='torre'||P.id==='kulla'?'torre':P.id==='igreja'||P.id==='oratorio'?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
+      [7.4,3.4,2.2,'Olhar a pedra virada','A pedra do lado errado','Todas olham para o mesmo lado. Esta foi virada.']],
+    /* terceira leva (31/12/2026) */
+    torrec:[[-2.5,3.5,2.4,'Olhar a escada','Escada de gelo','A escada está presa com corda nova. Alguém sobe uma vez por mês, conta os corvos e desce sem dizer o número.'],
+      [0,6.2,2.8,'Olhar o alto','A coroa dos corvos','Os corvos guardam lá em cima o que acham: anel, chave, moeda. Quem mexe no ninho desce arranhado.']],
+    celas:[[6.0,-3.5,2.2,'Olhar a porta murada','A cela fechada','A porta foi murada por fora, com pedra miúda e cuidado. De dentro, alguém pediu que fosse assim.'],
+      [9.9,-4.3,2.4,'Ler a parede','A parede dos nomes','Uma linha por barco que não voltou. Alguns nomes foram riscados de novo, por cima, para não apagarem.']],
+    cruz:[[2.5,1.0,2.6,'Ler as faces','Três povos','Três faces contam três povos fazendo as pazes, e cada braço aponta uma estrada. A quarta face está lisa, e ninguém diz de quem é.']],
+    broch:[[-2.7,-7.8,2.4,'Olhar a entrada','Meio metro','Para entrar é preciso passar de joelhos e de cabeça baixa. Quem fez sabia de quem fugia, e não deixou escrito.'],
+      [-11,-9.5,2.6,'Olhar o varal','Peixe seco','Peixe aberto ao vento e fogo baixo embaixo. Neste inverno é uma família de Hrafnvik; no outro, foi a loba.']],
+    espelho:[[-.8,-1.4,2.2,'Olhar a pedra','A Pedra do Espelho','Um bicho que não existe na ilha, uma árvore de raiz para cima e um espelho virado para o mar. Os pastores não encostam.']],
+    filas:[[9.2,-19.7,2.6,'Olhar a soleira','A árvore deitada','Na pedra da soleira, uma árvore deitada e catorze riscos. O pastor conta as pedras uma vez por ano, e a conta sobe.'],
+      [-14,10,2.6,'Contar as pedras','As filas','Você conta uma fila inteira. Na volta, dá uma pedra a mais.']],
+    colunas:[[1.4,5.4,2.4,'Ler a porta','O nome de cabeça para baixo','Um nome imperial, de cabeça para baixo, sobre a porta. Ninguém aqui sabe ler, e todos sabem que está errado.'],
+      [6.5,14,2.6,'Olhar as colunas','A pedreira','As colunas esperam no capim. A igreja também é pedreira: cada conserto leva um pedaço do império.']],
+    cisterna:[[6.2,.2,2.2,'Ler a tábua','A tábua da água','Um risco por balde, por casa. Dezessete colunas. A décima oitava está em branco.']],
+    estaca:[[0,3.2,2.4,'Olhar o fogo','Fogo de caçador','Cinza de ontem e osso de lebre. Quem acampa aqui vigia o brejo e não dorme de costas para ele.']],
+    pavilhao:[[-1.2,-2.2,2.4,'Olhar o trono','O trono','Um trono de pedra virado para as duas estradas. Não há porta de palácio nem lugar de guarda. Fizeram para olhar.'],
+      [4.8,-.4,2.4,'Olhar o feno','O feno','Um pastor guarda feno embaixo. A vila diz que o de cima é de Aurelia, e Aurelia diz que é da vila.']],
+    debaixo:[[.9,4.9,2.2,'Olhar o palito','O palito partido','Medem com um palito se a pedra desce. O palito está partido no meio, e ninguém quis pôr outro.']],
+    ermida:[[-1.5,4.8,2.4,'Olhar a porta','Duas fechaduras','Metade do arco de um jeito, metade de outro. Cada povo guarda uma chave; o casal guarda as duas.'],
+      [4.5,9.5,2.2,'Olhar o poço','A água','O balde está sempre cheio. Ninguém pergunta de onde você vem.']]};
+  for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=['torre','kulla','torrec','broch','pavilhao','torrep','cincotorres'].includes(P.id)?'torre':['igreja','oratorio','colunas','ermida','celas','juizo','gadofora','patio'].includes(P.id)?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
     for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>{if(!(E.acha&&E.acha(P.id,t,h,s)))showDialogue(h,s);});}
   /* ---- a obra entra quando se chega perto ---- */
   const VER={torre:900};(V8.obras=V8.obras||[]).push({perto:(x,z)=>E.L.some(P=>Math.hypot(x-P.x,z-P.z)<90),monta:()=>Promise.all(E.L.filter(P=>Math.hypot(player.pos.x-P.x,player.pos.z-P.z)<90).map(E.monta)),pronta:()=>E.L.every(P=>P.ok||P.erro||Math.hypot(player.pos.x-P.x,player.pos.z-P.z)>=90)});

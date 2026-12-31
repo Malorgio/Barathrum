@@ -1,5 +1,5 @@
 /* 29. Aldeia da Tora: casas de tora com barro na junta e telhado de tabuinha, o sino de incêndio no cavalete do meio, pilhas de tábua e baldes de resina.
-   A casa do meio queimou e nunca foi refeita; ali mora quem começou o fogo. Referência: aldeias de madeira da Rússia do norte e dos Cárpatos. */
+   A casa do meio queimou e nunca foi refeita; ali mora quem começou o fogo. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{paredeTora}from'../pecas.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,telhadoPlano,sino,cerca}from'../kit2.js';

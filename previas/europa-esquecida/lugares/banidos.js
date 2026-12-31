@@ -1,5 +1,5 @@
 /* 4b. Ilha dos Banidos: ilha feita de pedra, turfa e estaca no meio de um poço do brejo; uma casa redonda, paliçada baixa, sacos
-   de contrabando debaixo de couro. A passarela tem um vão de propósito e uma tábua solta. Referência: crannog (Craggaunowen, Lough Gara). */
+   de contrabando debaixo de couro. A passarela tem um vão de propósito e uma tábua solta. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,casaRedonda,pali,pedras,corvo,gente,meda}from'../kit2.js';
 const RI=7.5,RP=38,AG=0,/* água no zero do lugar */PX=-44,/* a passarela sai da margem oeste */VAO=[-12.2,-10.9];
