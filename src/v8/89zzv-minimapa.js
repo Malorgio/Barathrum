@@ -6,7 +6,7 @@
    com tempo contado por quadro, e os velhos são relidos (a cidade só monta quando se chega perto).
    V8.minimapa.ms = custo por quadro. */
 {
-  const NC=16,CEL=1.25,PED=NC*CEL,ORC=.9,MX=224,hyp=Math.hypot,R=V8.relevo,clamp=V8.clamp,M=V8.minimapa={ms:0,n:0,feitos:0};
+  const NC=16,CEL=1.25,PED=NC*CEL,ORC=1.6,MX=224,hyp=Math.hypot,R=V8.relevo,clamp=V8.clamp,M=V8.minimapa={ms:0,n:0,feitos:0};
   const css=document.createElement('style');css.textContent=`
   #hx .mm{--d:calc(var(--u)*var(--mm));transition:width .25s,height .25s;position:absolute;right:3vw;top:3.4vh;width:var(--d);height:var(--d);border-radius:50%;filter:drop-shadow(0 calc(var(--u)*.3) calc(var(--u)*.6) rgba(0,0,0,.8))}
   #hx .mm>div:not(.bt){position:absolute;z-index:1;inset:0;border-radius:50%;overflow:hidden;background:#17140f;box-shadow:0 0 0 1px rgba(226,212,178,.62),0 0 0 2px rgba(0,0,0,.55)}
@@ -54,7 +54,7 @@
   const rot8=new Map(),rec=l=>{let q=rot8.get(l);if(q===undefined){q=null;if(typeof l==='string')for(const r of REC)if(r[0].test(l))q=r;if(/^(Colher minério)/.test(l||''))q=REC[2];rot8.set(l,q);}return q;};
   let RL=[],rt=0;const recursos=(px,pz,zn)=>{const t=performance.now();if(t<rt)return RL;rt=t+900;RL=[];for(const it of interactables){if(it.zone!==zn||it.used||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const q=rec(it.label);if(!q)continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}RL.push([it.x,it.z,q]);}return RL;};
   /* ---- quem está vivo e quer mal: quem arma emboscada só aparece depois que se mostra ---- */
-  const OCULTO=/^(assassino|afogado)$/,EN=[],inimigos=(px,pz,zn)=>{EN.length=0;const oc=new Set(),T=V8.territorio;if(T)for(const b of T.bandos)if(OCULTO.test(b.e)&&!b.luta&&!b.brigou)for(const a of b.corpos())if(a&&a.e)oc.add(a.e);
+  const OCULTO=/^(assassino|afogado)$/,EN=[];let enT=0,enZn='';const inimigos=(px,pz,zn)=>{const agora=performance.now();if(agora<enT&&zn===enZn)return EN;enT=agora+120;enZn=zn;EN.length=0;const oc=new Set(),T=V8.territorio;if(T)for(const b of T.bandos)if(OCULTO.test(b.e)&&!b.luta&&!b.brigou)for(const a of b.corpos())if(a&&a.e)oc.add(a.e);
     for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss,e.state==='chase'||e.atkT>0]);}
     for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0,1]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
   /* sinais: fogo, porta, banca e o cavalo */
@@ -85,10 +85,14 @@
   const graus=a=>(a*180/Math.PI).toFixed(1);
   M.tick=()=>{if(!started||!document.body.classList.contains('playing')||document.body.classList.contains('v8pag')||document.hidden)return;rotula();if(settings.minimapa==='nada')return;const zn=player.zone,px=player.pos.x,pz=player.pos.z,t=performance.now();
     if(zn!==uzn||hyp(px-ux,pz-uz)>60&&ux<1e8){uzn=zn;chegou=t;sujo=true;cur=null;}
-    if(!cur&&t>tv){cur=escolhe(zn,px,pz);if(!cur)tv=t+700;}
-    if(cur){const fim=t+(M.falta?(PD.size&&t-chegou>9000?ORC:settings.minimapa==='grande'?4.5:2.4):.45);do{if(!anda(fim))break;cur=escolhe(zn,px,pz);}while(cur&&performance.now()<fim);}
-    if((sujo&&t-td>220)||hyp(px-ux,pz-uz)>.35&&t-td>45||t-td>(EN.length?110:600)){desenha(zn,px,pz);sujo=false;ux=px;uz=pz;td=t;}
+    const vx=(player.vel&&player.vel.x)||0,vz=(player.vel&&player.vel.z)||0;
+    if(!cur&&t>tv){cur=escolhe(zn,px+vx*2.2,pz+vz*2.2);if(!cur)tv=t+400;}
+    if(cur){const fim=t+(M.falta?(PD.size&&t-chegou>9000?ORC:settings.minimapa==='grande'?5.5:3.2):.8);do{if(!anda(fim))break;cur=escolhe(zn,px+vx*2.2,pz+vz*2.2);}while(cur&&performance.now()<fim);}
+    if((sujo&&t-td>90)||hyp(px-ux,pz-uz)>.2&&t-td>33||t-td>(EN.length?90:250)){desenha(zn,px,pz);sujo=false;ux=px;uz=pz;td=t;M.desenhos=(M.desenhos||0)+1;}
     lq.setAttribute('transform','rotate('+graus(Math.PI-camYaw)+')');se.setAttribute('transform','rotate('+graus(Math.PI-player.yaw)+')');
-    M.ms+=(performance.now()-t-M.ms)*.02;M.n=PD.size;};
+    M.ms+=(performance.now()-t-M.ms)*.02;M.n=PD.size;
+    if(t-(M.logT||0)>10000){const dt=(t-(M.logT||t))/1000;M.logT=t;
+      console.log('minimapa: '+Math.round((M.desenhos||0)/Math.max(1,dt))+' desenhos/s tiles='+PD.size+
+        ' feitos10s='+(M.feitos-(M.feitosLog||0))+' falta='+!!M.falta+' ms='+M.ms.toFixed(2));M.desenhos=0;M.feitosLog=M.feitos;}};
   ajusta(['grande','nada'].includes(settings.minimapa)?settings.minimapa:'normal');const loop=()=>{try{M.tick();}catch(e){if(!M.erro){M.erro=e.message;console.error('minimapa',e);}}requestAnimationFrame(loop);};requestAnimationFrame(loop);
 }

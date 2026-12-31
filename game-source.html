@@ -6650,7 +6650,7 @@ addEventListener('keydown',e=>{
  b.onclick=()=>toggleSpecial();document.body.appendChild(b);}
 
 /* ---- exploração por condições + cansaço (sem captura automática) ---- */
-let entityStrikeT=20,farWarnT=0;
+let farWarnT=0;
 const _updateSurvival=updateSurvival;
 updateSurvival=function(dt){
   _updateSurvival(dt);
@@ -6682,16 +6682,6 @@ updateSurvival=function(dt){
       if(dist>120&&farWarnT<=0){farWarnT=45;
         flashPrompt(player.lit?'A névoa aperta, mas a luz segura. Continue preparado.'
           :'Sem luz, o frio e as coisas da névoa chegam perto.');}
-      // entidades são perigo, não muro: atacam quem está exposto na borda
-      entityStrikeT-=dt;
-      if(dist>145&&entityStrikeT<=0){
-        entityStrikeT=16+Math.random()*14;
-        const exposed=!player.lit||player.cold>70||player.fatigue>75;
-        if(exposed){dryThud();damagePlayer(9+far*7,{trueDmg:false});
-          player.pain=Math.min(100,player.pain+14);
-          flashPrompt('Algo na névoa te alcançou. Luz, calor e descanso — ou volte.');}
-        else flashPrompt('Vultos recuam da sua luz. Por enquanto.');
-      }
     }
   }
 };

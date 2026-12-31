@@ -1,16 +1,16 @@
 /* INTRODUÇÃO E SOM DO TÍTULO (aprovada por Felipe em 24/12/2026; prévia e medidas em previas/introducao/ROTEIRO.md).
    Estúdio, logo na forja, lago e menu, com a marcha. A imagem é vídeo e o som corre no próprio relógio: os dois seguem mesmo com o código do jogo montando.
-   Primeira vez: passa inteira. Depois: qualquer tecla pula. Voltar ao título, recarregar ou pedir menos movimento: vai direto ao lago.
+   Abertura toca sempre ao abrir ou recarregar: estúdio Malorgio, logo Barathrum aquecendo, lago e só então o menu. Enter, e só Enter, corta a espera.
    Usa os relógios de verdade do navegador, guardados aqui antes de carga.html trocar por uma fila. */
 window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTimeout.bind(W),si=W.setInterval.bind(W),ci=W.clearInterval.bind(W),$=s=>document.querySelector(s),cg=$('#cg'),intro=$('#cg .in'),lago=$('#cg .la');
   /* segundos. O laço da música recomeça num ponto em que as duas voltas são idênticas */
   const T={menu:17.2,agua:13.2,ambiente:39.6,lA:48,lB:105.6},CH='barathrum-introducao';
   const le=k=>{try{return localStorage.getItem(k);}catch(e){return null;}},poe=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
-  const nav=(performance.getEntriesByType('navigation')[0]||{}).type,parado=matchMedia('(prefers-reduced-motion:reduce)').matches,teste=/[?&](cena|foto|auto)=/.test(location.search);
+  const parado=matchMedia('(prefers-reduced-motion:reduce)').matches,teste=/[?&](cena|foto|auto)=/.test(location.search);
   let volume=.85;try{volume=JSON.parse(le('barathrum-settings-v1')).volume??.85;}catch(e){}
   /* E: preto, intro, lago, saindo, fora */
   let E='preto',vista=le(CH)==='1',menu=false,nasce=null,pulou=false,erro=null;const avisos=[];
-  const libera=()=>{if(menu)return;menu=true;for(const f of avisos)f();};
+  const libera=()=>{if(menu)return;menu=true;console.log('abertura: menu liberado em '+intro.currentTime.toFixed(1)+'s estado='+E);for(const f of avisos)f();};
 
   /* ---- som: tudo gravado ---- */
   let ac=null,mestre,mus,ar,ui,fonte=null,ganho=null,camas=[],zero=0,quer=null;const B={};
@@ -36,24 +36,30 @@ window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTi
   /* ---- a sequência ---- */
   const pronto=v=>new Promise(r=>v.readyState>=3?r():(v.addEventListener('canplay',r,{once:true}),v.addEventListener('error',r,{once:true}),st(r,6000)));
   /* o logo vivo acompanha os vídeos */
-  const logo=()=>{if(E==='intro')LOGO.diz('intro',intro.currentTime,0,intro.paused?0:intro.playbackRate);else if(E==='lago')LOGO.diz('lago',intro.currentTime,lago.currentTime,lago.paused?0:1,parado);};si(()=>{if(E==='lago')logo();},700);
+  const logo=()=>{try{if(E==='intro')LOGO.diz('intro',intro.currentTime,0,intro.paused?0:intro.playbackRate);else if(E==='lago')LOGO.diz('lago',intro.currentTime,lago.currentTime,lago.paused?0:1,parado);}catch(e){}};si(()=>{if(E==='lago')logo();},700);
   const noLago=()=>{E='lago';cg.classList.add('lago');logo();if(!parado)lago.play().catch(()=>{});};
   /* pular: o lago cobre em meio segundo, um tambor marca a passagem e a música cruza para o laço */
   function pula(){if(E!=='intro'||menu)return;pulou=true;UI.fim();toca(T.ambiente,1.4);cama();sopra(1,.8);noLago();st(()=>intro.pause(),600);libera();}
-  function direto(){noLago();toca(T.ambiente,2.5);cama();sopra(1,1.2);libera();}
+  function direto(motivo){console.log('abertura: direto ao lago, motivo='+(motivo||'sem video'));noLago();toca(T.ambiente,2.5);cama();sopra(1,1.2);libera();}
   let pa=false;/* a música manda: com o Mac pesado o vídeo pode ficar para trás, e então ele corre um pouco até alcançar */
   const acerta=()=>{if(!fonte||ac.state!=='running'||intro.seeking)return;const d=ac.currentTime-zero-intro.currentTime;I.maior=Math.max(I.maior||0,Math.abs(d));if(d>1.2&&intro.currentTime+d<36){intro.currentTime+=d+.12;intro.playbackRate=1;}else{const v=Math.abs(d)<.03?1:Math.min(1.25,Math.max(.8,1+d*.8));if(Math.abs(v-intro.playbackRate)>.01)intro.playbackRate=v;}};
   function anda(){if(E!=='intro')return;acerta();logo();const t=intro.currentTime;if(t>=T.agua&&!camas.length){cama();sopra(1,2.2);}if(t>=T.menu)libera();
-    if(vista&&!menu){const p=[...navigator.getGamepads()].some(g=>g&&g.buttons.some(b=>b.pressed));if(p&&!pa)pula();pa=p;}raf(anda);}
+raf(anda);}
   intro.addEventListener('ended',()=>{if(E!=='intro')return;E='lago';lago.play().catch(()=>{});cg.classList.add('corta','lago');logo();libera();poe(CH,'1');});
-  intro.addEventListener('error',()=>{if(E==='intro'||E==='preto'){erro='vídeo';direto();}});
+  let tentativasVideo=0;intro.addEventListener('error',()=>{if(E!=='intro'&&E!=='preto')return;erro='vídeo';console.log('abertura: erro de video, tentativa '+tentativasVideo);if(tentativasVideo<2&&E==='preto'){tentativasVideo++;st(()=>{try{intro.load();}catch(e){}},350);}else if(E==='preto')direto('erro de video');});
   async function comeca(){if(teste){E='fora';cg.classList.add('lago');libera();return;}
-    liga();const vai=!parado&&nav!=='reload'&&intro.canPlayType('video/mp4');
-    if(!vai)cg.classList.add('corta','lago');/* a foto do lago já na tela enquanto o som abre */
-    try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});const l=LOGO.abre();if(ac)await abre(['musica','pedra','ferro','final','tabua','agua','vento']);await l;}catch(e){erro=e.message;console.warn('introdução: '+e.message);}
-    if(E==='fora'||E==='saindo')return;if(!vai||erro==='vídeo'){direto();return;}
-    await pronto(intro);if(E!=='preto')return;try{await intro.play();}catch(e){erro='vídeo: '+e.message;direto();return;}
-    E='intro';nasce=performance.now()|0;cg.classList.add('toca');toca(intro.currentTime,0);anda();}
+    liga();const vai=!!(intro.canPlayType('video/webm; codecs="vp9"')||intro.canPlayType('video/mp4; codecs="avc1.640028"'));
+    console.log('abertura: comeca estado='+E+' video='+(vai?'webm/mp4':'sem codec')+' src='+(intro.currentSrc||intro.src));
+    if(!vai)cg.classList.add('corta','lago');
+    /* som e logo abrem em paralelo: nunca seguram o vídeo nem liberam o menu antes da hora */
+    const som=(async()=>{try{await new Promise((ok,ruim)=>{const e=document.createElement('script');e.src=I.dados+'intro.js';e.onload=ok;e.onerror=()=>ruim(new Error('falta dados/intro.js'));document.head.appendChild(e);});const l=LOGO.abre();if(ac)await abre(['musica','pedra','ferro','final','tabua','agua','vento']);await l;
+      if(E==='intro'){toca(intro.currentTime,0);if(intro.currentTime>=T.agua){cama();sopra(1,1);}}else if(E==='lago'){toca(T.ambiente,1.2);cama();sopra(1,1);}}catch(e){erro=e.message;console.warn('introdução: '+e.message);}})();
+    if(!vai){await som;if(E==='preto')direto('sem codec de video');return;}
+    for(let vez=0;vez<3&&E==='preto';vez++){await pronto(intro);if(E!=='preto')return;
+      try{intro.muted=true;await intro.play();break;}catch(e){erro='vídeo: '+e.message;console.log('abertura: play recusado vez '+vez+' '+e.message);if(vez<2){tentativasVideo++;try{intro.load();}catch(_){}await new Promise(r=>st(r,350));}else{direto('play recusado');return;}}}
+    if(E!=='preto')return;
+    E='intro';nasce=performance.now()|0;cg.classList.remove('corta','lago');cg.classList.add('toca');console.log('abertura: tocando Malorgio e logo Barathrum, menu so aos '+T.menu+'s ou Enter');
+    if(B.musica)toca(intro.currentTime,0);anda();}
   /* começar o jogo: a música cala, um tambor fecha e a névoa cobre. Quem chamou troca a cena por trás e chama chega() */
   async function sai(){if(E==='saindo'||E==='fora')return;E='saindo';poe(CH,'1');UI.fim();cala(.45);await nevoa(1,1500);intro.pause();lago.pause();E='fora';}
   const chega=()=>nevoa(0,1700).then(()=>po.remove());
@@ -61,7 +67,7 @@ window.INTRO=(()=>{const W=window,raf=W.requestAnimationFrame.bind(W),st=W.setTi
   for(const t of['pointerdown','keydown'])W.addEventListener(t,acorda,true);
   const I={dados:'',T,ui:UI,comeca,sai,chega,avisa:f=>menu?f():avisos.push(f),
     /* carga.html entrega aqui o que ela tranca: devolve true enquanto a tecla for da introdução */
-    tecla(e){if(E==='intro'&&!menu&&vista&&!e.repeat&&(e.type==='keydown'||e.type==='pointerdown'))pula();return!menu;},
+    tecla(e){if(!menu&&!e.repeat&&e.type==='keydown'&&(e.key==='Enter'||e.code==='Enter'||e.code==='NumpadEnter')){console.log('abertura: Enter cortou a espera, menu direto');if(E==='intro')pula();else if(E==='preto'){pulou=true;direto();}return true;}return!menu;},
     volume(v){volume=v;if(ac)mestre.gain.setTargetAtTime(nivel(),ac.currentTime,.04);},
     fecha(){E='fora';LOGO.fecha();poe(CH,'1');cala(.3);for(const v of[intro,lago]){v.pause();v.removeAttribute('src');v.load();}for(const k in B)delete B[k];},
     get menu(){return menu;},get estado(){return{E,menu,vista,pulou,nasce,erro,t:+intro.currentTime.toFixed(2),lago:+lago.currentTime.toFixed(2),som:ac&&ac.state,tSom:I.tSom,maior:I.maior&&Math.round(I.maior*1000),toca:!!fonte,desvio:ac&&fonte?Math.round((ac.currentTime-zero-intro.currentTime)*1000):null};}};
