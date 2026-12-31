@@ -57,7 +57,7 @@
     let h=f+.03*la+Math.pow(sobe,1.35)*(110+160*big)*(.7+.5*rid)+(fbm(nx*.03,nz*.03,3)-.5)*3*ss(10,60,la);
     /* a parede não é lisa: espigões, estrato em degrau e cascalho no pé */
     const cr=1-Math.abs(fbm(nx*.011+3,nz*.011+8,4)*2-1),pa=ss(.04,.35,sobe),es=h/8.5+fbm(nx*.006+1,nz*.006+6,3)*1.6,fr=es-Math.floor(es);
-    h+=pa*((cr-.5)*44+(ss(.55,.8,fr)-.5)*5.5*ss(.3,.7,sobe))+(1-pa)*(fbm(nx*.08+2,nz*.08+5,2)-.5)*1.4*ss(8,40,la);
+    h+=pa*((cr-.5)*44+(ss(.55,.8,fr)-fr)*5.5*ss(.3,.7,sobe))+(1-pa)*(fbm(nx*.08+2,nz*.08+5,2)-.5)*1.4*ss(8,40,la);
     /* a cabeceira: a encosta da Bigorna, onde Ferrugal sobe em terraços */
     h+=Math.pow(ss(tF-40,tF+340,t),1.3)*290*(.85+.3*big);
     return{h:Math.max(h,f+macico(x,z,nx,nz)*ss(w*.35,w+120,la)),t,la,w};};

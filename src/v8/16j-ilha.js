@@ -58,9 +58,10 @@
   const tn=(x,z)=>x*x+z*z<4.2e6?0:pesoN(x,z,2060,2900);
   const tnH=(x,z)=>{const k=z>0?ss(.8,.55,x/z)*ss(0,300,z):0;return pesoN(x,z,mix(1120,2060,k),mix(1480,2900,k));};
   /* o relevo do mapa, mais o que 30 m não mostram: aresta na serra, ondulação no plano, duna na areia */
+  /* 31/12: o estrato em degrau era um dente de serra (fr-.5): a cada banco o chão caía 6 m num passo, e a malha virava parede lisa com foto esticada. Agora é escada contínua (fr sai da conta), com o mesmo degrau médio */
   const terra=(x,z,s)=>{const h=MP.alt(x,z),ar=MP.peso('areia',x,z),pl=Math.max(ar,MP.peso('cinza',x,z),MP.peso('brejo',x,z)),al=ss(45,260,h);
     let d=(fbm(x*.011+2,z*.011,3)-.5)*mix(8,3,pl)+(noise(x*.05,z*.05)-.5)*.9;
-    if(al>0){const wx=x+(noise(x*.007,z*.007+4)-.5)*70,wz=z+(noise(x*.007+8,z*.007)-.5)*70,rv=1-Math.abs(fbm(wx*.0062+7,wz*.0062+3,5)*2-1),es=h/13+fbm(x*.008,z*.008+6,3)*2.4,fr=es-Math.floor(es);d+=al*((rv-.62)*105+(ss(.5,.85,fr)-.5)*6);}
+    if(al>0){const wx=x+(noise(x*.007,z*.007+4)-.5)*70,wz=z+(noise(x*.007+8,z*.007)-.5)*70,rv=1-Math.abs(fbm(wx*.0062+7,wz*.0062+3,5)*2-1),es=h/13+fbm(x*.008,z*.008+6,3)*2.4,fr=es-Math.floor(es);d+=al*((rv-.62)*105+(ss(.5,.85,fr)-fr)*6);}
     if(ar>.02){/* a duna: dorso manso do lado do vento (noroeste), queda curta do outro */const u=(x*.8+z*.6)*.0066+fbm(x*.0017,z*.0017+9,3)*6.2+noise(x*.006,z*.006)*.35,f=u-Math.floor(u),c=f<.72?ss(0,.72,f):ss(1,.72,f);d+=ar*ss(.2,.7,ar)*c*(3+17*ss(.30,.75,fbm(x*.0023+3,z*.0023,2)))*ss(140,420,s);}
     if(V8.rioCala)d*=V8.rioCala(x,z);return Math.max(MAR+1.5,MAR+h+d);};
   const chaoT=(x,z,s)=>{const w=tnH(x,z);if(w<=0)return _g(x,z);const n=terra(x,z,s);return w>=1?n:mix(_g(x,z),n,w);};

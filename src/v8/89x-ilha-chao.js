@@ -4,9 +4,10 @@
    Só pesa onde a terra é nova; cidades, estradas e o miolo antigo ficam como são. */
 {
   const {ss,clamp}=V8,I=V8.ilha,NM=512,LT=17920;
-  /* os picos ganham aresta e canaleta: só acima de 120 m, dentro da cordilheira; vale, trilha e cidade não mudam */
+  /* os picos ganham aresta e canaleta: só acima de 120 m, dentro da cordilheira; vale, trilha e cidade não mudam.
+     31/12: a aresta é arredondada (valor absoluto suave) e a canaleta miúda baixou de 17 para 10 m, porque o vinco seco virava lâminas na malha de 7 a 28 m */
   {const g=groundH,{fbm,noise}=V8;groundH=(x,z)=>{const h=g(x,z);if(h<112||z>-1500)return h;const k=I.cordK(x,z)*ss(112,230,h);if(k<=0)return h;const t=ss(60,120,I.trilha(x,z)[0])*ss(70,170,I.rio(x,z)[0]);if(t<=0)return h;
-    const wx=x+(noise(x*.013,z*.013+4)-.5)*46,wz=z+(noise(x*.013+8,z*.013)-.5)*46,a=1-Math.abs(fbm(wx*.0105+3,wz*.0105+9,3)*2-1),b=1-Math.abs(noise(wx*.034+1,wz*.034+6)*2-1);return h+k*t*((a*a-.62)*78+(b-.5)*17);};}
+    const wx=x+(noise(x*.013,z*.013+4)-.5)*46,wz=z+(noise(x*.013+8,z*.013)-.5)*46,ua=fbm(wx*.0105+3,wz*.0105+9,3)*2-1,ub=noise(wx*.034+1,wz*.034+6)*2-1,a=1-(Math.sqrt(ua*ua+.0625)-.25)/.781,b=1-(Math.sqrt(ub*ub+.09)-.3)/.744;return h+k*t*((a*a-.62)*78+(b-.5)*10);};}
   /* mapa da ilha: R quanto a terra é nova, G bosque, B metros até a água /510, A .5 + cordilheira/2 − secura/2 */
   const md=new Uint8Array(NM*NM*4);
   for(let j=0;j<NM;j++)for(let i=0;i<NM;i++){const x=((i+.5)/NM-.5)*LT,z=((j+.5)/NM-.5)*LT,k=(j*NM+i)*4;md[k+3]=128;const s=I.costa(x,z);if(s<-90)continue;let pc=1;for(const c of[V8.noroeste.F,V8.nordeste.F,V8.oeste.F,V8.sudeste.F])pc*=ss(330,600,Math.hypot(x-c.x,z-c.z));
