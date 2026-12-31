@@ -52,7 +52,7 @@ if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
 
     /* ================= DECIDIR ================= */
     /* 0 a 1: quanto a água conta de quem pisa nela */
-    sente(d){const p=player.pos;if(player.dead||player.zone!==Zn||!noCharco(p.x,p.z))return false;const ag=typeof V8.agachado==='function'?V8.agachado():!!V8.agachado;return vj>.35&&d<(3+vj*4)*(ag?.5:1);}
+    sente(d){const p=player.pos;if(player.dead||player.zone!==Zn||!noCharco(p.x,p.z))return false;return V8.furtivo.sente(this.e,d,0,3,4,40)>0;}
     acorda(){if(this.est!=='ilha'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.toca('desperta',.3);V8.calaT=2.5;V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=H(p.x-this.x,p.z-this.z)/RG,cl=this.clip;this.longe=d*RG;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*8);for(const n in this.cd)this.cd[n]-=dt;
       const s=this.sente(d);if(s){this.K={x:p.x,z:p.z};this.inc=0;L.sentiu++;}else this.inc+=dt;

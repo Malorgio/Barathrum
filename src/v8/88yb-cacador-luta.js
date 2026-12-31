@@ -93,7 +93,7 @@ V8.molde('cacador',COPIA=>{
       if(this.vivo){/* ferro no ar perto dele é desafio */if(vivo&&(this.est==='paz'||this.est==='espera')&&d<3&&player.atkT>0&&Math.abs(volta(Math.atan2(e.pos.x-player.pos.x,e.pos.z-player.pos.z)-player.yaw))<.9)ofende('Ele salta para trás. O arco vem junto.');
         if(vivo&&d<.65&&d>.001){const k=(.65-d)/d;player.pos.x+=(player.pos.x-e.pos.x)*k;player.pos.z+=(player.pos.z-e.pos.z)*k;}this.poe();}},
     /* conhecido passa; estranho é visto de longe, ouvido de perto */
-    percebe(d,vel,dt){if(L.amigo||visto)return;const olho=(dayCycle.isNight?17:30)*(V8.agachado?.55:1),ouve=(vel>5?20:vel>.5?9:3)*(V8.agachado?.4:1);if(d<ouve||d<olho&&Math.abs(this.ang())<1.15&&this.ve())this.nota();},
+    percebe(d,vel,dt){if(L.amigo||visto)return;const olho=dayCycle.isNight?17:30;if(d<2||V8.furtivo.sente(this.e,d,d<olho&&Math.abs(this.ang())<1.15&&this.ve()?olho:0,1.5,2.9,22))this.nota();},
     /* confere o laço, escuta, vai agachado para o próximo ponto */
     rotina(dt){const p=ROTA[this.passo%ROTA.length];if(this.modo==='parado'&&!this.alvo){if((this.mede-=dt)<0){this.passo++;this.alvo=ROTA[this.passo%ROTA.length];}return;}
       if(!this.alvo)this.alvo=p;const longe=H(this.alvo.x-this.e.pos.x,this.alvo.z-this.e.pos.z);if(this.vai(this.alvo,longe>13?'corre':'espreita',dt)){const l=this.alvo.laco;this.alvo=null;this.mede=sorte(8,15);if(l){l.armado=true;l.arma.visible=true;this.voltas=2;this.yaw=volta(this.yaw);this.toca('laco',0,.45);}else this.segue('parado',.5);}},

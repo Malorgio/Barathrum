@@ -73,8 +73,7 @@ camadas:{
     const W=[...uso(),'a:'+player.armor,'s:'+player.shieldType];for(const v of villagers){if(!v.pos||!v.g||!v.g.visible||v.hostile)continue;const dx=v.pos.x-player.pos.x,dz=v.pos.z-player.pos.z;if(dx*dx+dz*dz>16)continue;const q=POVO(v);
       for(const id of W){const k=q+id,l=V8.camada.repara(id,q);if(!l||visto[k]&&t-visto[k]<12e5)continue;visto[k]=ult=t;fe((v.named&&v.name?v.name.split(',')[0]:'Alguém')+' '+l);return;}}};
   V8.camada.repara=repara;
-  /* quem faz barulho é ouvido de mais longe; calado, de mais perto */
-  const _fa=V8.faro;V8.faro=(b,e)=>_fa(b,e)*[.94,1,1.1,1.22][V8.camada.ruido()]*(V8.eq.costas==='capaNevoa'&&!cobre('costas')?.88:1);
+  /* quem faz barulho é ouvido de mais longe; calado, de mais perto: V8.camada.ruido entra na conta de 89zzzz-furtividade */
   if(V8.cheiro){const c=V8.cheiro;V8.cheiro=()=>c()*(V8.eq.cabeca==='mascara'&&!cobre('cabeca')?.6:1);}
   {const o=V8.preco;V8.preco=function(k,vende,e){const q=o(k,vende,e);if(!vende&&V8.eq.periapto==='brincos')q.p=Math.max(1,Math.round(q.p*1.05));if(!vende&&['anel1','anel2','anel3','anel4'].some(s=>V8.eq[s]==='aneis'))q.p=Math.max(1,Math.round(q.p*.97));if(vende&&k.startsWith('p:')&&FOL[k.slice(2)])q.p=Math.max(1,Math.round(q.p*.7));return q;};}
   /* ---- ficha ---- */
