@@ -198,7 +198,8 @@
     var el = document.getElementById('marketBox');
     if (!el) return;
     var m = el.querySelector('.v8m');
-    if (!m || m.dataset.grid) return;
+    if (!m) return;
+    if (m.dataset.grid) { ligaConfirmacao(el); return; }
     m.dataset.grid = '1';
 
     var slots = el.querySelectorAll('.v8li .v8l');
@@ -284,8 +285,14 @@
     };
     renderMarket.__grid = true;
   }
-  /* loja já aberta quando o overlay entra */
+  /* loja já aberta quando o overlay entra; observador cobre render
+     que troca o DOM sem passar pelo embrulho acima */
   transforma();
+  var caixaLoja = document.getElementById('marketBox');
+  if (caixaLoja && window.MutationObserver) {
+    new MutationObserver(function () { transforma(); })
+      .observe(caixaLoja, { childList: true });
+  }
 
   console.log('lojas grid: grade igual a mochila, display do item, fonte do jogo');
 })();
