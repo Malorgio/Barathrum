@@ -2,13 +2,13 @@
 
 Pedido de Felipe, 31/12/2026, com uma prancha de conceito: congelamento, água e sujeira, fome, sede e doença, cada um em três fases, sentidos na imagem e no som. **A HUD não tem ícone de estado**: severidade e efeito ficam na ficha do personagem (C).
 
-No mesmo dia a barra de integridade da armadura saiu da HUD e o desgaste virou o sexto estado, com som de item quebrando e linha na ficha. A primeira imagem dela, uma moldura de ferrugem, foi recusada por Felipe em 31/12: forte demais, quebrava a imersão e a paleta. Os outros cinco estão aprovados. A segunda é trinca fina na beira e risco de lâmina: tudo multiplica a cena, sem cor própria.
+No mesmo dia a barra de integridade da armadura saiu da HUD e o desgaste virou o sexto estado, com som de item quebrando e linha na ficha. A primeira imagem dela, uma moldura de ferrugem, foi recusada por Felipe em 31/12: forte demais, quebrava a imersão e a paleta. Os outros cinco estão aprovados. A segunda, trinca fina, também foi recusada. A que ficou, escolhida por ele entre três: ferrugem apagada, só nos cantos, na luz da cena.
 
 | Parte | Arquivo |
 |---|---|
 | Fase de cada estado, texto da ficha | `src/v8/89zzz-estados.js` (`V8.estados.corpo()` e `.agora()`) |
 | Imagem e som | `src/v8/89zzzz-corpo-na-tela.js` |
-| Folhas de gelo, gota, lama, veia, rachadura e trinca | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
+| Folhas de gelo, gota, lama, veia, rachadura e ferrugem | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
 | Cortes de som | `ferramentas/som/corpo.py` |
 
 O bloco de estados da ficha é separado do resto: `V8.estados.bloco(topo, altura)` devolve o título e a lista prontos. Quem mudar a ficha só muda onde ele é chamado (`ficha()`, no mesmo arquivo).
@@ -36,8 +36,8 @@ A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá s
 | Fome | cor desbota, beira escurece; ronco leve | quase sem cor, canto fechado; ronco | visão de túnel, meio lavado; coração surdo, zumbido baixo |
 | Sede | âmbar, tremor de calor leve; fôlego seco | onda de calor, contraste queimado; fôlego seco e forte | claro que estoura, visão dupla, barro rachado na beira; coração acelerado |
 | Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses | visão ondulada, cores separadas; duas tosses, sussurro, mundo abafado |
-| Armadura de metal | riscos finos de lâmina; chapa que estala | trincas curtas na beira, que entortam a luz; chapa e corrente que soltam, chacoalho quando leva golpe | mais trincas, beira um pouco mais escura; a peça parte e cai, malha solta no passo |
-| Couro e pano | os mesmos riscos; costura que range | as mesmas trincas; rasgo | rasgo fundo e fivela que cai |
+| Armadura de metal | ferrugem apagada na ponta dos cantos; chapa que estala | ela avança um pouco; chapa e corrente que soltam, chacoalho quando leva golpe | cantos tomados, centro e lados livres; a peça parte e cai, malha solta no passo |
+| Couro e pano | a mesma mancha; costura que range | a mesma mancha; rasgo | a mesma mancha; rasgo fundo e fivela que cai |
 
 A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Na imagem os estados somam. No som, não.
 

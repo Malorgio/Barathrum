@@ -14,7 +14,7 @@ corpoNaTela:{
   const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const FRAG=/*GLSL*/`
   varying vec2 u;
-  uniform sampler2D tQ,tG,tA,tC,tR;            /* o quadro; gelo; gotas; lama, veia e rachadura; trinca da armadura */
+  uniform sampler2D tQ,tG,tA,tC,tR;            /* o quadro; gelo; gotas; lama, veia e rachadura; ferrugem da armadura */
   uniform float uF,uA,uL,uH,uS,uD,uR,uT,uAsp,uMov,uAlt;
   float K(float s,float a,float b,float c){return s<1.?s*a:s<2.?mix(a,b,s-1.):mix(b,c,min(s,3.)-2.);}   /* valor em cada fase, sem degrau entre elas */
   float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
@@ -45,9 +45,6 @@ corpoNaTela:{
     if(uS>.01){float w=smoothstep(.10,1.,b)*.75+.25*smoothstep(.30,-.6,p.y);
       float o=sin(u.y*74.-uT*3.1+sin(u.x*13.+uT*.9)*2.2)+.6*sin(u.y*131.-uT*4.7+u.x*21.);d+=vec2(o,.35*o)*.00135*K(uS,.55,1.5,2.1)*w*uMov;
       bl+=smoothstep(.62,1.2,b)*K(uS,0.,1.4,3.4);kdv=K(uS,0.,.10,.34)*uMov;dv=vec2(.0085+.003*sin(uT*.7),.0025*sin(uT*.53));}
-    /* armadura danificada: trinca que entorta a luz, sem cor própria. dn: trinca da fase 2, da fase 3, risco de lâmina */
-    vec3 dn=vec3(0.);float d2=smoothstep(1.,2.,uR),d3=smoothstep(2.,3.,uR),tk=0.,tl=0.;
-    if(uR>.01){dn=texture2D(tR,u).rgb;vec3 a=texture2D(tR,u+vec2(-1.3/1280.,1.5/720.)).rgb;tk=max(smoothstep(.34,.85,dn.r)*d2,smoothstep(.34,.85,dn.g)*d3);tl=max(smoothstep(.34,.85,a.r)*d2,smoothstep(.34,.85,a.g)*d3);d+=vec2(tk-tl,tl-tk)*.006;}
     float pu=.5+.5*sin(uT*2.1)*uMov;
     if(uD>.01){float w=smoothstep(.15,1.1,b);d+=vec2(sin(u.y*7.+uT*.83)+.5*sin(u.y*15.-uT*1.3),cos(u.x*6.+uT*.71))*.0040*K(uD,.10,.75,1.9)*uMov*(.35+.65*w);
       ca=(p*vec2(1.,.55)+vec2(.35,-.12))*.0052*K(uD,.34,.95,2.5)*(.25+w);bl+=w*w*K(uD,0.,2.6,5.);}
@@ -82,11 +79,12 @@ corpoNaTela:{
       vec3 co=mix(vec3(.122,.108,.078),vec3(.315,.280,.205),clamp(cs.r*x,0.,1.));c=mix(c,co*(.55+.75*clamp(dot(c,vec3(.33))*1.6,0.,1.)),m);
       float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.16,.16,.12);c=mix(c,vec3(.34,.31,.25),po*.8);
       c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
-    /* ---- armadura danificada: tudo aqui multiplica a cena, então a paleta fica ---- */
-    if(uR>.01){float l=dot(c,vec3(.27,.60,.13)),ma=max(min(dn.r/.3,1.)*d2,min(dn.g/.3,1.)*d3)*(.35+.65*ru(u*vec2(uAsp,1.)*58.));
-      c=mix(c,mix(c,l*vec3(1.05,.95,.84),.45)*.66,ma*.80);                                                       /* em volta da trinca o metal cansa: um pouco mais escuro, quase sem cor */
-      float cl=1.-.80*smoothstep(.12,.55,l);c+=(c*.62+.030)*dn.b*K(uR,.60,.75,.85)*cl;c*=1.-.74*tk;c+=max(0.,tl-tk)*(l*.62+.055)*cl;                         /* risco claro; trinca funda, com o fio de cima aceso; no céu claro os dois quase somem */
-      c*=1.-smoothstep(.55,1.28,b)*K(uR,.08,.20,.36);}
+    /* ---- armadura danificada: ferrugem apagada, só nos cantos e na luz da cena. Escolha de Felipe em 31/12, depois de recusar a moldura forte e a trinca ---- */
+    if(uR>.01){vec2 f=texture2D(tR,u).rg;float l=dot(c,vec3(.27,.60,.13)),ct=clamp((abs(p.x*p.y)-.42)/.5,0.,1.),q=K(uR,.17,.26,.33),v=f.r+(1.-smoothstep(0.,.35,ct))*.5;
+      if(v<q+.35){vec2 r=vec2(.021,.033);float lb=.25*dot(texture2D(tQ,q0+r).rgb+texture2D(tQ,q0-r).rgb+texture2D(tQ,q0+vec2(r.x,-r.y)).rgb+texture2D(tQ,q0+vec2(-r.x,r.y)).rgb,vec3(.27,.60,.13));      /* a luz em volta, para a mancha não brilhar no escuro */
+        c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.22,.32,.42));
+        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*(l*.55+lb*.45+.02)*1.15,smoothstep(q+.05,q-.05,v)*K(uR,.58,.72,.82));}
+      c*=1.-smoothstep(.6,1.3,b)*K(uR,.05,.12,.20);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
       /* película leitosa, depois a pena de gelo, que brilha na nervura e deixa ver por trás */float lu=.50+.62*smoothstep(0.,.55,l);
@@ -95,12 +93,12 @@ corpoNaTela:{
     gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
   /*FIM-GLSL*/
   const vaz=(r,g,b)=>{const t=new THREE.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t;};
-  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(0,0,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
+  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(255,128,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
   const mat=new THREE.ShaderMaterial({uniforms:U,vertexShader:VERT,fragmentShader:FRAG,depthTest:false,depthWrite:false,toneMapped:false,fog:false}),cena=new THREE.Scene(),olho=new THREE.Camera(),folha=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mat);folha.frustumCulled=false;cena.add(folha);
   let copia=null;const T0=new THREE.Vector2(),Z0=new THREE.Vector2();
   /* as quatro folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
   let pedindo=false;const pede=()=>{if(pedindo||!window.__pacote)return;pedindo=true;__pacote('corpo-tela').then(async p=>{const abre=async(n,mi)=>{const s=/^data:/.test(p[n])?p[n]:'data:image/png;base64,'+p[n],i=new Image();i.src=s;await i.decode();const t=new THREE.Texture(i);t.colorSpace=THREE.NoColorSpace;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;t.minFilter=THREE.LinearFilter;t.generateMipmaps=false;t.needsUpdate=true;renderer.initTexture(t);return t;};
-      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');U.tR.value=await abre('dano');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
+      U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');U.tR.value=await abre('ferrugem');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
   const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca+s.ferro>.02;};
   const pinta=mesmo=>{const g=renderer.getDrawingBufferSize(Z0),w=g.x,h=g.y;if(!copia||copia.image.width!==w||copia.image.height!==h){if(copia)copia.dispose();copia=new THREE.FramebufferTexture(w,h);copia.minFilter=copia.magFilter=THREE.LinearFilter;copia.colorSpace=THREE.NoColorSpace;U.tQ.value=copia;}
     const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uR.value=s.ferro;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
@@ -113,7 +111,7 @@ corpoNaTela:{
 
   /* ================= QUANTO DE CADA UM ================= a fase muda por limite; a imagem vai atrás devagar, sem degrau */
   W.repinta=()=>pinta(true);/* só para as fotos de teste: outro estado sobre o mesmo quadro */
-  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* o metal cede de uma vez */}
+  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* a armadura cede de uma vez */}
     if(!pedindo&&(desde>6||ativo()))pede();};
   W.ja=()=>{const C=E.corpo();for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);segue(Math.min(dt,.2));};}
