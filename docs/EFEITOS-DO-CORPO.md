@@ -1,0 +1,67 @@
+# Efeitos do corpo: na tela, no som e na ficha
+
+Pedido de Felipe, 31/12/2026, com uma prancha de conceito: congelamento, água e sujeira, fome, sede e doença, cada um em três fases, sentidos na imagem e no som. **A HUD não tem ícone de estado**: severidade e efeito ficam na ficha do personagem (C).
+
+| Parte | Arquivo |
+|---|---|
+| Fase de cada estado, texto da ficha | `src/v8/89zzz-estados.js` (`V8.estados.corpo()` e `.agora()`) |
+| Imagem e som | `src/v8/89zzzz-corpo-na-tela.js` |
+| Folhas de gelo, gota, lama, veia e rachadura | `assets/corpo-tela/`, desenhadas por `ferramentas/efeitos/assa.py` |
+| Cortes de som | `ferramentas/som/corpo.py` |
+
+## Onde começa cada fase
+
+Nenhuma regra mudou. As fases 2 e 3 são os limites em que o jogo já cobrava alguma coisa; a fase 1 é aviso novo, sem custo no corpo.
+
+| Estado | 1, inicial | 2, moderada | 3, crítica |
+|---|---|---|---|
+| Frio (0 a 100) | acima de 45 | acima de 62 | acima de 82 |
+| Fome e sede (100 é cheio) | abaixo de 32 | abaixo de 20 | abaixo de 6 |
+| Água e sujeira | roupa úmida (15) ou sujeira 25 | molhado (40) **ou** imundo | molhado **e** imundo |
+| Doença | até 4 min sem tratar | de 4 a 9 min | depois de 9 min; duas doenças sobem uma fase |
+
+A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá só mancha. Por isso atravessar um rio limpo nunca chega à fase 3.
+
+## O que se vê e se ouve
+
+| Estado | 1 | 2 | 3 |
+|---|---|---|---|
+| Frio | azul pálido, gelo nos cantos; calafrio, vento na roupa | penas de gelo pela beira, beira turva; dente batendo | moldura grossa de gelo, meio mais escuro; fôlego fraco, coração lento |
+| Água e sujeira | gotas finas e pó; pingo | fios que escorrem, respingo de lama embaixo; passo em poça | lama esfregada nos cantos, beira borrada; passo pesado na lama |
+| Fome | cor desbota, beira escurece; ronco leve | quase sem cor, canto fechado; ronco | visão de túnel, meio lavado; coração surdo, zumbido baixo |
+| Sede | âmbar, tremor de calor leve; fôlego seco | onda de calor, contraste queimado; fôlego seco e forte | claro que estoura, visão dupla, barro rachado na beira; coração acelerado |
+| Doença | verde de bile na beira; uma tosse | mancha escura que pulsa, veias nos cantos, beira tonta; duas tosses, calafrio | visão ondulada, cores separadas; tosse em cadeia, zumbido, sussurro, mundo abafado |
+
+A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Os estados somam. No perigo os sons do corpo calam, para a criatura ser ouvida.
+
+## Custo
+
+Com o corpo inteiro, nada. Com qualquer estado, uma cópia do quadro e um desenho de tela cheia, um só para os cinco; estado ausente não é calculado. **Não medido no M1**: o jogo é limitado pela placa, ponto a ponto da tela, então é a primeira coisa a medir. `V8.corpoTela.liga=false` desliga na hora, para comparar.
+
+"Reduzir movimento", nos ajustes, para a onda de calor, a pulsação, o balanço da febre, a água que escorre e a visão dupla.
+
+## Testar
+
+Console do jogo (com o modo deus desligado, que cura o corpo a cada quadro):
+
+- `corpo fome 2`, `corpo frio 3`, `corpo agua 1`, `corpo sede 3`, `corpo doenca 2`
+- `corpo tudo 1` põe os cinco; `corpo limpo` tira tudo; `corpo` diz em que fase cada um está
+
+## O que saiu da HUD
+
+Todos os ícones de estado, não só os cinco: sangrando, envenenado, osso quebrado, calor, exausto e furtivo também foram para a ficha. O que ainda avisa cada um na hora: sangue e dor escurecem a beira em vermelho; veneno, em verde; calor, em âmbar; osso quebrado diz uma frase e trava o passo. **Exausto não tem sinal nenhum fora da ficha.** A barra de vida e fôlego também deixou de ficar presa na tela só porque há um estado ligado.
+
+## Textos da ficha corrigidos
+
+Os números agora seguem a conta do jogo: a fome moderada tira 20% da força (dizia 10%) e a extrema 30% (dizia 20%); frio, sede e doença também tiram força, e não diziam; a febre da névoa se cura com infusão de branca-de-cova (dizia chá de amarga).
+
+## A decidir
+
+A prancha dá a cada estado um efeito que o jogo não tem. Nada disto foi posto:
+
+- **Doença:** perda contínua de vida. Hoje só a ferida infeccionada tira vida.
+- **Fome:** sem regeneração de vigor. Hoje a fome não mexe na volta do fôlego.
+- **Sede:** fadiga extrema. Hoje a sede atrasa o fôlego, mas não cansa.
+- **Sujeira:** risco de infecção. Hoje a sujeira só muda preço e cheiro.
+
+Som sem gravação própria: queixo batendo (feito de estalos de pedra) e estômago (feito do gargarejo). Se não convencerem, o melhor é gravar no celular.

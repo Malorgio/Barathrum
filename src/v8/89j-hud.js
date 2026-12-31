@@ -1,6 +1,6 @@
 /* ---------- HUD: UMA SÓ, LIMPA ----------
    Como em Demon's Souls, cada informação num lugar só, nada por cima de nada:
-   · topo esquerdo: vida, fôlego e (se acesa) a tocha; embaixo, os estados em pictograma
+   · topo esquerdo: vida, fôlego e (se acesa) a tocha. Estado do corpo não tem ícone aqui desde 31/12: mora na ficha (C) e se sente na tela (89zzzz-corpo-na-tela)
    · topo direito: almas (e cobres); embaixo, o objetivo, que acende quando muda e some
    · baixo esquerdo: a cruz de losangos de Demon's Souls (munição/tocha, escudo, arma, cinto),
      com o próximo item do cinto no losango pequeno e o nome embaixo
@@ -14,7 +14,7 @@
   body.playing #hx{opacity:var(--v8op,1)}body.v8pag #hx,body.dlg #hx{opacity:0}
   /* a passagem do título para o jogo é limpa: a HUD só entra quando a foto acabou de sair */body.v8entra :is(#hx,#prompt,#fila,#lugar){opacity:0!important}
   #hx .rec{transition:opacity .8s}#hx .rec.fora{opacity:0}
-  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx .vit .b{background:#000;box-shadow:0 0 0 2px #000}body.v8con #hx :is(.nome .it,.alm b,.obj2 p,.est){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
+  body.v8con #hx{color:#fff}body.v8con #hx .sl,body.v8con #hx .prox{background:rgba(0,0,0,.92)}body.v8con #hx .vit .b{background:#000;box-shadow:0 0 0 2px #000}body.v8con #hx :is(.nome .it,.alm b,.obj2 p){background:rgba(0,0,0,.8);box-shadow:0 0 0 .5vh rgba(0,0,0,.8)}body.v8con #hx .sl kbd{color:#fff}
   /* vitais */
   #hx .vit{position:absolute;left:34px;top:30px}
   /* barras finas: cor chapada, 1 px de contorno escuro, nada de material */
@@ -27,11 +27,6 @@
   #hx .hp.bate{animation:hxBate .3s}@keyframes hxBate{0%{filter:brightness(2.2)}100%{filter:none}}
   #hx .hp.pouco i{animation:hxPulso 1.1s infinite}@keyframes hxPulso{50%{filter:brightness(1.6)}}
   #hx .st.vazio{animation:hxVazio .5s}@keyframes hxVazio{30%{box-shadow:0 0 0 1px #c8b070}}
-  #hx .est{display:flex;gap:7px;margin-top:4px;height:22px;align-items:center}
-  #hx .est span{display:flex;align-items:center;gap:5px;font-size:14px;color:#d9cfb7}
-  #hx .est svg{width:17px;height:17px;fill:none;stroke:#e2d6b8;stroke-width:1.6;filter:drop-shadow(0 1px 1.5px #000)}
-  #hx .est em{font-style:normal;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .6s}
-  #hx .est span.novo em{max-width:120px}
   /* objetivo */
   #hx .obj2{position:absolute;right:34px;top:30px;max-width:300px;text-align:right;transition:opacity 1.2s}
   #hx .obj2 small{display:block;font:600 10.5px Cinzel,serif;letter-spacing:.22em;color:#c7ad78;margin-bottom:4px}
@@ -76,7 +71,6 @@
   #hx{--u:calc(var(--v8esc,1)*1vh);font-size:calc(var(--u)*1.6)}
   #hx .vit{left:3vw;top:4.4vh}#hx .vit .b{margin:0 0 calc(var(--u)*.55)}#hx .hp{height:calc(var(--u)*.62)}#hx .st{height:calc(var(--u)*.46)}#hx .to,#hx .arm{height:calc(var(--u)*.3)}
   #hx .arm i{background:#a98755}#hx .arm.meio i{background:#d0963a}#hx .arm.fim i{background:#a8322a}
-  #hx .est{gap:calc(var(--u)*.9);margin-top:calc(var(--u)*.7);height:calc(var(--u)*2.4)}#hx .est svg{width:calc(var(--u)*2);height:calc(var(--u)*2)}#hx .est span{font-size:calc(var(--u)*1.7);gap:0}#hx .est em{padding-left:0}#hx .est span.novo em{padding-left:.4em}
   #hx .cruz{--c:calc(var(--u)*5.2);--p:calc(var(--u)*6.5);left:calc(3vw + var(--u)*2.6);bottom:8.6vh;width:calc(var(--c) + var(--p));height:calc(var(--c) + var(--p))}
   #hx .sl{width:var(--c);height:var(--c);background:rgba(8,7,6,.62);box-shadow:inset 0 0 0 1px rgba(226,212,178,.5),0 0 0 1px rgba(0,0,0,.45)}
   #hx .sl.d{left:var(--p)}#hx .sl.e{top:var(--p)}#hx .sl.b{left:var(--p);top:var(--p)}
@@ -107,8 +101,6 @@
   #hx .lz{--q:calc(var(--u)*4.4);flex:none;position:relative;width:var(--q);height:var(--q);filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.07) rgba(var(--g),.35))}#hx .lz b{position:absolute;display:block;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
   #hx .lz>b{inset:0;background:linear-gradient(135deg,#f0d9a0,#8c6d3a 35%,#4d3a1f 60%,#c9a562)}#hx .lz>b>b{inset:max(1.5px,calc(var(--q)*.036));background:#0b0a09}#hx .lz>b>b>b{inset:1px;background-size:100% 100%;filter:brightness(1.55) contrast(1.05) saturate(1.12);-webkit-mask:radial-gradient(closest-side,#fff 74%,transparent 90%);mask:radial-gradient(closest-side,#fff 74%,transparent 90%)}
   #hx .lz.cor{--q:calc(var(--u)*8);position:absolute;left:0;top:0;z-index:1}
-  #hx .vit .est{position:absolute;left:0;top:calc(var(--u)*8.8);margin:0;height:auto;gap:calc(var(--u)*.6);align-items:flex-start}#hx .est span{position:relative;display:block}#hx .est em{position:absolute;left:50%;top:100%;max-width:none;overflow:visible;transform:translateX(-50%);padding:0!important;font-size:calc(var(--u)*1.4);color:#d9cfb7;opacity:0;transition:opacity .7s;text-shadow:0 1px 3px #000,0 0 6px #000}#hx .est span.novo em{opacity:1;max-width:none}
-  #hx .est .grave .lz{filter:drop-shadow(0 2px 3px rgba(0,0,0,.8)) drop-shadow(0 0 calc(var(--q)*.16) rgba(var(--g),.8))}#hx .est .grave em{color:#f4ecd9}
   #hx .alm{display:flex;align-items:center;gap:calc(var(--u)*.6);top:3.8vh}#hx .alm .lz{--q:calc(var(--u)*3.2);--g:0,0,0!important;opacity:.85}#hx .alm .lz>b>b>b{filter:brightness(1.15) saturate(.85)}#hx .alm b.n{font:400 calc(var(--u)*2.1)/1 Alegreya,serif;letter-spacing:0;color:#cbbb95}
   body.v8con #hx .vit .b{background:none!important}
   /* ---- embaixo, aprovado em 26/12: ↑ luz · ← mão esquerda · → mão direita · ↓ cura; os quatro do cinto em quadrados, 1 a 4 ---- */
@@ -137,7 +129,6 @@
   #hx .vit .oc.o1{top:0}#hx .vit .oc.o2{top:calc(var(--h) + var(--v))}#hx .vit .oc.o3{top:calc(var(--h)*2 + var(--v)*2)}
   #hx .vit .tz{position:absolute;left:calc(var(--u)*.6);top:calc(var(--h)*3 + var(--v)*3 - var(--u)*.05);width:calc(var(--u)*1.6);height:calc(var(--u)*1.6)}#hx .vit .b.to.off+.tz{display:none}
   #hx .hp{--c1:#a3261f;--c2:#c2453a;--c3:#811713;--c4:#560c0b}#hx .st{--c1:#4d8445;--c2:#74a566;--c3:#386632;--c4:#20411e}#hx .arm,#hx .arm.meio{--c1:#83878a;--c2:#abafb1;--c3:#63676a;--c4:#404447}
-  #hx .vit .est{top:calc(var(--h)*3 + var(--v)*3 + var(--u)*.6)}#hx .vit .b.to:not(.off)~.est{top:calc(var(--h)*3 + var(--v)*3 + var(--u)*2.6)}
   /* as mãos: a principal grande, a segunda pequena ao lado, no pé */
   #hx .cruz{--c:calc(var(--u)*7);--c2:calc(var(--u)*3.4);left:3vw;bottom:calc(var(--u)*5.4);width:auto;height:auto;transform:none;display:flex;gap:calc(var(--u)*1.5)}
   #hx .mao{position:relative;width:calc(var(--c) + var(--c2) + var(--u)*.45);height:var(--c)}
@@ -161,7 +152,7 @@
   #hx :is(.cruz,.c2) .sl:not(.s2).nada{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}#hx :is(.cruz,.c2) .sl.vz .in{opacity:.3}#hx :is(.cruz,.c2) .sl.vz img{opacity:1}#hx .sl.vz .in em{opacity:1}
   /* a tocha acesa: só o contorno, e ele encurta com o que resta */
   #hx .c2 .sl.aceso{box-shadow:var(--qs)}#hx .arde{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:0;transition:opacity .4s;z-index:2;pointer-events:none}#hx .arde path{fill:none;stroke:#e2ac5c;stroke-width:max(2px,calc(var(--u)*.26));vector-effect:non-scaling-stroke;stroke-dasharray:100 100;filter:drop-shadow(0 0 3px rgba(226,150,60,.55))}#hx .arde.on{opacity:1}#hx .arde.fim path{stroke:#cf5a34}
-  #hx .vit .est{top:calc((var(--h) + var(--v))*3 + var(--u)*.4)!important}
+  
   /* Lume (28/12): casa igual às outras, à direita da montaria, com o mesmo vão que há entre a montaria e o cinto (1,4 u). Sempre à vista */
   #hx .mt{right:calc(3vw + var(--u)*6.4)}#hx .c4{right:calc(3vw + var(--u)*12.8)}#hx .c2{right:calc(3vw + var(--u)*35.5)}
   #hx .alm{display:block;top:auto;right:3vw;bottom:calc(var(--u)*5.4);width:calc(var(--u)*5);height:calc(var(--u)*5);padding:0;background:var(--qf);box-shadow:var(--qs);transition:opacity .8s}
@@ -201,12 +192,12 @@
     o3:'<path d="M7.4 2.600L1.6 4.800.9 10.400l3.7 1.100.5 5.300.9 4.6c4 1.9 8 1.9 12 0l.9-4.600.5-5.3 3.700-1.100-.7-5.600-5.800-2.200C15.4 5 13.9 6.3 12 6.300S8.6 5 7.4 2.600z"/><path d="M12 7v15M5.2 16.6c4.3 1.7 9.3 1.7 13.6 0M7 12.4c1.8 1.3 3.7 1.1 5-.4 1.3 1.5 3.2 1.7 5 .4" fill="none" stroke="#15110e" stroke-width="1.1" opacity=".85"/>'};
   const oct=k=>'<div class="oc '+k+'"><svg viewBox="0 0 24 24">'+OCT[k]+'</svg></div>';
   const hx=document.createElement('div');hx.id='hx';
-  hx.innerHTML='<div class="vit rec dA">'+['o1','o2','o3'].map(oct).join('')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'<div class="est"></div></div>'+
+  hx.innerHTML='<div class="vit rec dA">'+['o1','o2','o3'].map(oct).join('')+[['hp','Vida'],['st','Fôlego'],['arm','Armadura']].map(([c,n])=>'<div class="b '+c+'" aria-label="'+n+'"><div class="ca"><u></u><i><s></s></i></div></div>').join('')+'</div>'+
     '<div class="obj2 vazio"><small>Objetivo</small><p></p></div>'+
     '<div class="cruz"><div class="mao" aria-label="Mão esquerda"><div class="sl e"></div><div class="sl s2 e2"></div><kbd></kbd></div><div class="mao" aria-label="Mão direita"><div class="sl d"></div><div class="sl s2 d2"></div><kbd></kbd></div><div class="mao" aria-label="Munição"><div class="sl mu"></div></div></div><div class="c2"><div class="cx" aria-label="Luz"><div class="sl c"></div><svg class="arde" viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="100" d="M50 1H99V99H1V1H50"/></svg><kbd></kbd></div><div class="cx" aria-label="Cura"><div class="sl b"></div><kbd></kbd></div></div><div class="c4">'+'<div></div>'.repeat(4)+'</div><div class="mt" aria-label="Montaria"></div>'+
     '<div class="alm" aria-label="Lume"><img src="@DADOS@hud/saco.png" alt="" draggable="false"><b class="n"><span>0</span></b><small>Lume</small></div>';
   document.body.appendChild(hx);
-  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),am:$('.arm'),est:$('.est'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
+  const $=s=>hx.querySelector(s),B={vit:$('.vit'),hp:$('.hp'),st:$('.st'),am:$('.arm'),ob:$('.obj2'),obp:$('.obj2 p'),c4:[...hx.querySelectorAll('.c4>div')],mt:$('.mt'),al:$('.alm'),alb:$('.alm b.n span'),als:$('.alm small')};
   const SL={mu:$('.sl.mu'),ar:$('.arde'),arp:$('.arde path'),c:$('.sl.c'),e:$('.sl.e'),d:$('.sl.d'),b:$('.sl.b'),e2:$('.e2'),d2:$('.d2')},KB=[...hx.querySelectorAll('.cruz kbd,.c2 kbd')],KI=['escudo','arma','tocha','curar'];
   const barra=el=>({el,v:el.querySelector('i'),r:el.querySelector('u'),f:1,rv:1,t:0,w:0});
   const hp=barra(B.hp),st=barra(B.st),arm=barra(B.am);const gasto=(el,f)=>{el.classList.toggle('meio',f<.5&&f>=.25);el.classList.toggle('fim',f<.25);};
@@ -219,9 +210,8 @@
     el.innerHTML='<div class="in">'+(k.img&&V8.img?V8.img(k.img):svg(k.ic))+(k.n!=null?'<em>'+k.n+'</em>':'')+(k.kbd?'<kbd>'+k.kbd+'</kbd>':'')+'</div>'+(k.du!=null?'<div class="du'+(k.du<.25?' fim':k.du<.5?' meio':'')+'"><i style="transform:scaleX('+k.du+')"></i></div>':'');
     el.classList.toggle('vz',!!k.vz);el.classList.toggle('aceso',!!k.aceso);};
   const ESC={pequeno:'Escudo pequeno',broquel:'Broquel',grande:'Escudo grande',torre:'Pavês'};
-  let arV='',mtV='',c4V=[],almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,estAnt='',objAnt='',objT=0,armaAnt='',armaT=0;
+  let arV='',mtV='',c4V=[],almas=-1,hpA=1,bateT=0,ultSt=1,calmoT=0,objAnt='',objT=0,armaAnt='',armaT=0;
   let maoAnt='',maoT=4,maoF=false;const MAOS=[...hx.querySelectorAll('.cruz,.c2,.c4,.mt,.alm')];for(const e of MAOS)e.classList.add('rec');
-  const estados=new Map();
 
   function tick(dt){if(!started||typeof player==='undefined')return;const p=player;
     /* vitais: crescem com o corpo */
@@ -230,14 +220,9 @@
     const f=p.hp/p.maxHp;if(f<hpA-.004){bateT=.3;B.hp.classList.remove('bate');void B.hp.offsetWidth;B.hp.classList.add('bate');}hpA=f;enche(hp,f,dt);B.hp.classList.toggle('pouco',f<.25&&!p.dead);
     const sf=p.st/p.maxSt;enche(st,sf,dt);if(sf<.05&&ultSt>=.05){B.st.classList.remove('vazio');void B.st.offsetWidth;B.st.classList.add('vazio');}ultSt=sf;
     const acesa=p.torchOn||(V8.armaD||p.weapon)==='tochaArma';
-    /* estados: pictograma sempre, palavra só quando acabou de aparecer */
-    /* a lista, os limites e os efeitos moram em 89zzz-estados */const ES=V8.estados?V8.estados.agora():[],L=[...new Set(ES.map(e=>e.k))],nm=k=>ES.find(e=>e.k===k).nome.toLowerCase(),grave=k=>ES.some(e=>e.k===k&&e.grave);
-    const now=performance.now();for(const k of L)if(!estados.has(k))estados.set(k,now);for(const k of[...estados.keys()])if(!L.includes(k))estados.delete(k);
-    const chave=L.map(k=>k+(now-estados.get(k)<2600?'+':'')+(grave(k)?'!':'')).join();if(chave!==estAnt){estAnt=chave;
-      B.est.innerHTML=L.map(k=>'<span class="'+(now-estados.get(k)<2600?'novo':'')+(grave(k)?' grave':'')+'" aria-label="'+k+'">'+los(...EST[k])+'<em>'+nm(k)+'</em></span>').join('');}
     /* fora de luta e inteiro, as barras se recolhem */
     const luta=(typeof lockTarget!=='undefined'&&lockTarget&&!lockTarget.dead)||p.atkT>0||p.blocking||(V8.perigo&&V8.perigo>0);
-    if(luta||f<.999||sf<.98||acesa||L.length)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
+    if(luta||f<.999||sf<.98||acesa)calmoT=0;else calmoT+=dt;const md=settings.hudMode||'padrao';B.vit.classList.toggle('fora',calmoT>({imersivo:2,expandido:1/0}[md]||5));
     /* imersivo: as mãos também se recolhem; voltam na luta, no perigo e quando o que se leva muda */
     const m4=V8.maos4,lz=m4&&m4.luz(),cu=m4&&m4.cura();const mao=(V8.armaD||p.weapon)+(V8.cintoI|0)+(p.shieldType||'')+(V8.maoE||'')+(lz?lz.k+lz.on:'')+(cu?cu.k:'');if(mao!==maoAnt){maoAnt=mao;maoT=4;}else maoT-=dt;const fm=md==='imersivo'&&maoT<=0&&calmoT>2;if(fm!==maoF){maoF=fm;for(const e of MAOS)e.classList.toggle('fora',fm);}
     /* objetivo: acende quando muda, esmaece depois */

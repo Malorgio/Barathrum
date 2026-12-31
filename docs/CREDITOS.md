@@ -375,6 +375,10 @@ Três texturas do [Poly Haven](https://polyhaven.com), CC0, em 1K, em `previas/c
 | vozSuspiro | [Sigh_2_Male](https://freesound.org/s/318081/), [Sigh_1_Male](https://freesound.org/s/318083/), [Sigh_3_Male_Deep](https://freesound.org/s/318087/), [Sigh_5_Male](https://freesound.org/s/318091/) | Drkvixn91 |
 | vozDorContinua | [Male Choking_2](https://freesound.org/s/317440/), [Breathless Coughing_1](https://freesound.org/s/318079/) | Drkvixn91 |
 | vozFrio | [Person Rub Hands Together 1.MP3](https://freesound.org/s/361673/) | FunWithSound |
+| dentes | cortes de `armaPedra` ([Tiny Hammer on Stone.wav](https://freesound.org/s/389692/)), por `ferramentas/som/corpo.py` | meggiepie |
+| roncoFome | cortes de `gargarejo` ([Gargling Underwater.aif](https://freesound.org/people/ftpalad/sounds/119915/)), por `ferramentas/som/corpo.py` | ftpalad |
+| respSeca | `respGasta` filtrada, por `ferramentas/som/corpo.py` | os mesmos de respGasta |
+| zumbido | a nota da `sineta` esticada, por `ferramentas/som/corpo.py` | o mesmo da sineta |
 | passoNeve | [walking in the deep snow](https://freesound.org/s/379212/) | 13F_Panska_Petruzelova_Anna |
 | correNeve | [småspring i djupsnö 1.wav](https://freesound.org/s/94345/) | Ryding |
 | passoLama | [mud of jungle footsteps by paul.wav](https://freesound.org/s/30934/) | aust_paul |
