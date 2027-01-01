@@ -36,7 +36,29 @@ bacia (hips)
 
 Modelo de medida: aparência adulta, porte normal. Entre parênteses, a fração da altura.
 
-@TABELA@
+| Alder, em metros | homem antes | homem depois | mulher antes | mulher depois | gente |
+|---|---|---|---|---|---|
+| altura | 2,083 | 2,051 | 1,913 | 1,901 | — |
+| cabeça | 0,282 (0,136) | 0,282 (0,138) | 0,242 (0,127) | 0,242 (0,127) | 0,130 |
+| ombro, de junta a junta | 0,489 (0,235) | 0,481 (0,235) | 0,376 (0,197) | 0,396 (0,208) | 0,259 |
+| ombro, por fora | 0,649 (0,311) | 0,639 (0,312) | 0,517 (0,270) | 0,536 (0,282) | — |
+| peito | 0,537 (0,258) | 0,469 (0,229) | 0,419 (0,219) | 0,413 (0,217) | — |
+| cintura | 0,292 (0,140) | 0,316 (0,154) | 0,240 (0,125) | 0,252 (0,133) | — |
+| quadril | 0,394 (0,189) | 0,392 (0,191) | 0,416 (0,217) | 0,426 (0,224) | 0,191 |
+| braço | 0,323 (0,155) | 0,349 (0,170) | 0,296 (0,155) | 0,319 (0,168) | 0,186 (do alto do ombro) |
+| antebraço | 0,328 (0,157) | 0,296 (0,144) | 0,269 (0,141) | 0,267 (0,141) | 0,146 |
+| mão | 0,225 (0,108) | 0,221 (0,108) | 0,181 (0,095) | 0,200 (0,105) | 0,108 |
+| coxa | 0,510 (0,245) | 0,497 (0,242) | 0,437 (0,229) | 0,443 (0,233) | 0,245 |
+| canela | 0,525 (0,252) | 0,512 (0,249) | 0,470 (0,246) | 0,459 (0,241) | 0,246 |
+| pé | 0,312 (0,150) | 0,308 (0,150) | 0,249 (0,130) | 0,274 (0,144) | 0,152 |
+
+| Depois, por povo | altura H / M | ombro H / M | braço H / M | antebraço H / M | coxa + canela H / M |
+|---|---|---|---|---|---|
+| Alder | 2,05 / 1,90 | 0,48 / 0,40 | 0,35 / 0,32 | 0,30 / 0,27 | 1,01 / 0,90 |
+| Aûre | 2,09 / 1,94 | 0,48 / 0,39 | 0,35 / 0,32 | 0,30 / 0,27 | 1,04 / 0,93 |
+| Hrafir | 2,13 / 1,97 | 0,52 / 0,42 | 0,36 / 0,33 | 0,31 / 0,28 | 1,06 / 0,95 |
+| Rugl | 1,99 / 1,85 | 0,48 / 0,40 | 0,34 / 0,31 | 0,29 / 0,26 | 0,97 / 0,87 |
+| Ukhùr | 2,11 / 1,95 | 0,49 / 0,40 | 0,35 / 0,32 | 0,31 / 0,28 | 1,06 / 0,95 |
 
 A coluna "gente" traz frações clássicas da altura (Drillis e Contini, 1966, tabela repetida no livro de Winter). **Foram postas de memória**: a busca achou o estudo, não a tabela. Conferir antes de citar.
 A largura do peito do jogo inclui o começo do braço; por isso passa da de gente.
