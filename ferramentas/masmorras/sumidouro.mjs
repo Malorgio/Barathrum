@@ -7,7 +7,7 @@ const PASSA = [{ p: [[5.2, -6, .7], [5.4, 14, .7], [7.5, 30, .9], [14, 42, 1.3],
 const PRACA = [[36, 58, 10.5, 2.2], [47, 111, 5.5, 10], [-46, 106, 11, 9.5], [-20, 46, 6, .55], [0, 150, 7.5, 6]], trilha = rede(PASSA, PRACA);
 const zA = x => 111 + x / AX, yA = x => 10 + 2.4 * Math.cos(PI * x / (2 * AX));
 export const PLANTA = {
-  caixa: [-92, 72, -5, 162], cor: { dia: 0xb6ccbe, fogo: 0xffb066, nev: 0x0b1210 }, dens: .0068, amb: .085,
+  caixa: [-92, 72, -5, 162], cor: { dia: 0xb6ccbe, fogo: 0xffb066, nev: 0x0b1210 }, dens: .0068, amb: .15,
   mats: { rocha: { tom: [1.25, 1.2, 1.08], musgo: 1.05, limo: .7, nor: 1.1 }, pedra: { musgo: 1.1 }, lisa: { musgo: 1 }, casca: { tom: [1.1, 1.0, .8], musgo: .7 }, madeira: { musgo: .5 }, barro: { tom: [.62, .46, .38], musgo: .6 }, pano: { tom: [.80, .68, .52], sat: .35, limo: .2 } },
   chama: [], luzes: [], barra: [],
   quedas: [[2, 37, 127, 13, 37, PI, 'gruta', 1], [24, 52, 99, 8, 52, -2.2, 'gruta', .95], [-19, 54, 80, 4.5, 54, 1.9, 'gruta', .85], [-37, 13.3, 96.2, 1.5, 6.5, 0, 'gruta', .75], [58, 24, 86, .6, 17, -1.6, 'gruta', .5]],

@@ -413,7 +413,7 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["serras.js", 3438223],
 ["sons.js", 15141524],
 ["submerso.js", 2860404],
-["sumidouro-fundo.js", 3945857],
+["sumidouro-fundo.js", 3945745],
 ["sumidouro-porta.js", 761362],
 ["telas.js", 6968479],
 ["teropolitata.js", 5965718],
