@@ -19,7 +19,7 @@ A nota de antes é a da auditoria. **A nota de depois é de Felipe**; aqui fica 
 | Quem fez | 4 | "Roteiro, Criação e Direção por Felipe Malorgio" | `89k-titulo.js`, `game-source.html` |
 | HUD | 8 | dez casas, 1 a 0; `-` e `=` são do minimapa | `89zzz33-hud-10-casas.js` |
 | Loja | 8 | igual ao inventário, com a mesma comparação | `74-mercado.js` |
-| Criação | 8,5; rosto 3 | povo e ofício prontos; o rosto está em `teste/rosto` | `89ma-criacao.js` |
+| Criação | 8,5; rosto 3 | povo, ofício e rosto com as cabeças dos modelos de Felipe | `89ma-criacao.js` |
 | Mapa | 8 | o mesmo mapa, com as abas no alto | `89zzzy4` |
 | Abertura, morte, passagem, livro | 7 a 8 | sem mudança | |
 
@@ -61,5 +61,5 @@ A nota de antes é a da auditoria. **A nota de depois é de Felipe**; aqui fica 
 - FPS com as telas abertas, medido no M1 na tomada, com o jogo de Felipe fechado.
 - Passar todas as telas com um controle de verdade. A navegação foi provada só por teclado e clique.
 - "Vozes" não virou ajuste: no jogo elas não têm canal próprio de som. Está em "Passos e golpes".
-- O rosto com as cabeças dos modelos (`teste/rosto`) e o esqueleto (`teste/esqueleto`) estão em outras conversas, com branch próprio.
+- A cabeça escolhida ainda não aparece no corpo durante o jogo: espera o esqueleto novo (`teste/esqueleto`).
 - **Nada disto vai à `main` sem ordem de Felipe.**

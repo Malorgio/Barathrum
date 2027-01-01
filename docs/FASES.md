@@ -17,7 +17,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 ## Status em 01/01/2027
 
-App instalado: `58acdb22`, em 01/01/2027, 17h04.
+App instalado: `71dd5e04`, do branch `interface/redesenho`, em 01/01/2027, 19h29. A `main` ainda não tem a interface nova nem o rosto novo.
 
 ### O que entrou desde o app de 29/12 (`5851a786`)
 

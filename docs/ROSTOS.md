@@ -1,6 +1,6 @@
 # Rostos da criação de personagem
 
-Branch `teste/rosto`. Prévias em `previas/rostos/`. **A tela da criação ainda não mudou: espera o sim de Felipe.**
+Branch `teste/rosto`. Prévias em `previas/rostos/`. **Aprovado por Felipe em 01/01/2027; junto em `interface/redesenho` e no app instalado.** No corpo, dentro do jogo, espera o esqueleto novo.
 
 ## O que existe
 
