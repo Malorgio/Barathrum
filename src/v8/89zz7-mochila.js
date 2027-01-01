@@ -99,7 +99,7 @@ mochila:{
   const montaria=()=>{const T=V8.montaria;return T&&T.ok&&T.tipo&&!T.morto?T:null;};
   /* o cinto: quatro casas e as duas reservadas, montaria e Lume, que não se arrastam nem se trocam */
   const cintoDe=(vivo,alvo)=>{const t=vivo?'button':'span',T=montaria();return V8.cinto.slice(0,4).map((c,j)=>{const n=c.k?c.n():0;return'<'+t+' class="ca'+(c.k?n>0?'':' ap':' v')+(alvo&&c.k!==alvo?' alvo':'')+'"'+(vivo?' data-c="'+j+'"':'')+' aria-label="Cinto '+(j+1)+(c.k?', '+esc(typeof c.nome==='function'?c.nome():c.nome):', vazio')+'">'+(c.k?V8.img(c.k)+(n>1?'<em>'+n+'</em>':''):'')+'</'+t+'>';}).join('')+
-    '<'+t+' class="ca mt'+(T?'':' v')+'"'+(vivo?' data-m="1"':'')+' aria-label="'+(T?'Montaria: chamar':'Sem montaria')+'">'+(T?'<img src="@DADOS@hud/montaria.jpg" alt="" draggable="false">':'')+'</'+t+'><span class="ca fx" aria-label="Lume, '+Math.floor(player.coins)+'"><img src="@DADOS@hud/saco.png" alt="" draggable="false"><em>'+Math.floor(player.coins).toLocaleString('pt-BR')+'</em></span>';};
+    '<'+t+' class="ca mt'+(T?'':' v ap')+'"'+(vivo?' data-m="1"':'')+' aria-label="'+(T?'Montaria: chamar':'Sem montaria')+'">'+'<img src="@DADOS@hud/montaria.jpg" alt="" draggable="false">'+'</'+t+'><span class="ca fx" aria-label="Lume, '+Math.floor(player.coins)+'"><img src="@DADOS@hud/saco.png" alt="" draggable="false"><em>'+Math.floor(player.coins).toLocaleString('pt-BR')+'</em></span>';};
   const folhas=(p,t)=>t>1?'<div class="pg"><button data-p="-1" aria-label="Página anterior">‹</button>'+(p+1)+' de '+t+'<button data-p="1" aria-label="Página seguinte">›</button></div>':'';
   V8.telaItens={casaDe,vazias,cintoDe,folhas,esc,CASAS};
 
@@ -120,10 +120,10 @@ mochila:{
     if(foco){const n=el.querySelector('.tl '+foco);if(n)n.focus({preventScroll:true});}liga(el.firstElementChild);};
   const mostra=i=>{const f=document.querySelector('.iv .fi');if(f&&i&&f.dataset.k!==i.key){f.dataset.k=i.key;f.innerHTML=ficha(i,acao(i));}};
   const jogaFora=(i,um)=>{if(!i)return;if(i.cat==='missão')return fala('Isso fica com você.');V8ui.pergunta({texto:n=>'Jogar fora '+(n>1?n+' de ':'')+i.nome+'?',sub:'Fica no chão, perto de você.',img:V8.img(i.k,i.est),sim:'Jogar fora',max:um?1:i.n,perigo:true,faz:n=>{V8.larga2(i,n);pinta();},volta:()=>{const e=document.querySelector('.iv [data-k="'+CSS.escape(i.key)+'"]');if(e)e.focus({preventScroll:true});}});};
-  const vira=d=>{const t=Math.ceil(L.length/CASAS),p=Math.max(0,Math.min(t-1,pag+d));if(p!==pag){pag=p;pinta();}};
+  const vira=d=>{const t=Math.ceil(L.length/CASAS),p=Math.max(0,Math.min(t-1,pag+d));if(p!==pag){pag=p;sel=L[p*CASAS].key;pinta();}};
   function liga(m){let arr=null,mudo=false;const gr=m.querySelector('.gr'),age=i=>{if(i)clica(i);};
     m.onpointerover=e=>{if(arr&&arr.g)return;const n=e.target.closest('.gr [data-k]');if(n)mostra(de(n.dataset.k));};gr.onpointerleave=()=>{if(!arr||!arr.g)mostra(de(sel));};
-    m.onfocusin=e=>{const n=e.target.closest('.gr [data-k]');if(n){sel=n.dataset.k;gr.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));n.classList.add('s');mostra(de(sel));}};
+    m.addEventListener('focusin',e=>{const n=e.target.closest('.gr [data-k]');if(n){sel=n.dataset.k;gr.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));n.classList.add('s');mostra(de(sel));}});
     m.onclick=e=>{if(mudo){mudo=false;return;}const n=e.target.closest('button');if(!n)return;const d=n.dataset;
       if(d.a){const i=de(m.querySelector('.fi').dataset.k);if(!i)return;if(d.a==='usa')V8.usaItem(i);else{ult={k:null,t:0,antes:null};clica(i);}}
       else if(d.k)age(de(d.k));else if(d.p)vira(+d.p);

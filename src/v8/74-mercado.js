@@ -64,7 +64,7 @@
       '<div class="av" role="status">'+aviso+'</div>'+t.folhas(pag,tot)+'<div class="ci">'+t.cintoDe(false)+'</div><div class="fi">'+(it?fichaL(it):'')+'</div></div>';
     const m=el.firstElementChild;if(foco){const n=m.querySelector(foco);if(n)n.focus({preventScroll:true});}
     const escolhe=k=>{if(k===sel)return;sel=k;m.querySelectorAll('.gr .s').forEach(x=>x.classList.remove('s'));const b=[...m.querySelectorAll('.gr [data-k]')].find(x=>x.dataset.k===k);if(b)b.classList.add('s');const i=lista().find(x=>x.key===k);if(i)m.querySelector('.fi').innerHTML=fichaL(i);};
-    m.onfocusin=e=>{const n=e.target.closest('.gr [data-k]');if(n)escolhe(n.dataset.k);};
+    m.addEventListener('focusin',e=>{const n=e.target.closest('.gr [data-k]');if(n)escolhe(n.dataset.k);});
     /* um clique escolhe; clicar de novo no escolhido, ou no botão, abre a janela pequena */
     m.onpointerdown=e=>{const n=e.target.closest('.gr [data-k]');m.era=n?n.dataset.k===sel:null;};
     m.onclick=e=>{const n=e.target.closest('button');if(!n)return;const d=n.dataset;if(d.k){const era=e.detail===0?d.k===sel:m.era;if(era)pede();else escolhe(d.k);}else if(d.a)pede();else if(d.l)aba(d.l);else if(d.g){cats.poe(d.g);pag=0;sel=null;renderMarket();}else if(d.p)vira(+d.p);};

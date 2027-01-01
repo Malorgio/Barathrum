@@ -3,8 +3,8 @@
 "antes": 1500,
 "passos": [
 {
-"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<1600&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
-"t": 200
+"js": "window.__er=[];window.w2=ms=>new Promise(r=>setTimeout(r,ms));await w2(1500);const d=JSON.parse(localStorage.getItem('barathrum-save-v1'));const b=[...document.querySelectorAll('button,[role=button],#title *')].filter(e=>/^Continuar/i.test((e.textContent||'').trim())&&e.children.length<3).pop();const m=b?'clique':'sem botao';if(b)b.click();for(let i=0;i<240;i++){await w2(250);const p=document.getElementById('pas');if(p&&p.classList.contains('on'))p.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));if(i>24&&started&&!(p&&p.classList.contains('on')))break;}await w2(2500);return [m,started,player.level,player.maxHp,Math.round(player.pos.x),Math.round(player.pos.z),player.zone,__er.slice(0,3)]",
+"t": 300
 },
 {
 "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.tec=(c,k,o={})=>{const alvo=document.activeElement||document.body;for(const t of['keydown','keyup'])alvo.dispatchEvent(new KeyboardEvent(t,Object.assign({code:c,key:k||c,bubbles:true,cancelable:true},o)));};\nwindow.cl=(s,n=1)=>{const e=typeof s==='string'?document.querySelector(s):s;if(!e)return'sem '+s;const r=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:0,detail:1,pointerId:1};for(let i=0;i<n;i++){const q=document.querySelector(typeof s==='string'?s:'x')||e;q.dispatchEvent(new PointerEvent('pointerdown',o));window.dispatchEvent(new PointerEvent('pointerup',o));q.dispatchEvent(new MouseEvent('click',o));}return'ok';};\nwindow.arr=(s,d)=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),p=(t,x,y,q)=>q.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,pointerId:1}));p('pointerdown',r.x+20,r.y+20,e);let x=5,y=innerHeight/2;if(d){const k=document.querySelector(d).getBoundingClientRect();x=k.x+k.width/2;y=k.y+k.height/2;}p('pointermove',x,y,window);p('pointermove',x,y,window);p('pointerup',x,y,window);};\nwindow.med=s=>[...document.querySelectorAll(s)].map(e=>{const r=e.getBoundingClientRect();return[r.x,r.y,r.width,r.height].map(v=>+v.toFixed(1)).join(' ');});\nplayer.god=true;return{n:V8.bolsa().length,nivel:player.level,lume:player.souls,hp:player.maxHp,armas:ownedWeapons.size,roupas:ownedArmors.size,posse:V8.posse.length}",
@@ -32,8 +32,8 @@
 "n": "s-vende"
 },
 {
-"js": "tec('Escape');await w2(300);return{conf:V8.console&&V8.console.C.conferir?String(await V8.console.C.conferir.f([])).slice(0,600):'sem',er:__er}",
-"t": 500
+"js": "tec('Escape');await w2(300);const r=[];for(let i=0;i<5;i++){const t=performance.now();toggleEquip(true);document.querySelector('.iv').offsetHeight;r.push(Math.round(performance.now()-t));await w2(120);toggleEquip(false);await w2(120);}return{abreMs:r,er:__er}",
+"t": 300
 }
 ]
 }

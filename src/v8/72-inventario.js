@@ -98,7 +98,7 @@
   /* ================= FICHA ================= */
   const palavraDur=f=>f>.75?'inteira':f>.5?'usada':f>.25?'gasta':f>0?'por um fio':'quebrada';V8.palavraDur=palavraDur;
   const durDe=k=>{const[a,b]=k.split(':');return a==='w'?(durability[b]??weaponMaxDur(b))/weaponMaxDur(b):a==='a'?(armorDur[b]??armorMaxDur(b))/armorMaxDur(b):a==='p'?(V8.gasto[b]??60)/60:null;};V8.durDe=durDe;
-  const TIPO=id=>/maca|martelo|mangual|pedraMao|bordao|corrente|funda/.test(id)?'esmaga':/lanca|arco|besta|forcado|adaga/i.test(id)?'perfura':/tocha/.test(id)?'queima':'corta';
+  const TIPO=id=>/maca|clava|porrete|martelo|mangual|pedraMao|bordao|corrente|funda/.test(id)?'esmaga':/lanca|arco|besta|forcado|adaga/i.test(id)?'perfura':/tocha/.test(id)?'queima':'corta';
   /* abaixo do que a arma pede, o golpe cansa mais (o dano menor está em 89m0) */const forca=id=>V8.prog?V8.prog.regra(id).n:0,_ta=tryAttack;tryAttack=function(h,c){const a=player.atkT;_ta(h,c);if(a<=0&&player.atkT>0&&V8.prog&&V8.prog.falta(player.weapon))player.st=Math.max(0,player.st-(WEAPONS[player.weapon].stam||20)*.4);};
   const cmp=(v,b,mais,u='')=>{if(b===undefined||b===null||Math.abs(v-b)<.06)return'';const d=v-b,bom=d>0===mais;return'<i class="'+(bom?'b':'r')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(d).toFixed(Math.abs(d)<3&&d%1?1:0)+u+', '+(bom?'melhor':'pior')+'</i>';};
   V8.ficha=function(it){const k=it.k,[a,b]=k.split(':'),L=[],l=(x,y,c='')=>L.push('<dt>'+x+'</dt><dd>'+y+' '+c+'</dd>');let d=it.d||'';
