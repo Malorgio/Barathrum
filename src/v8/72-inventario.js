@@ -92,7 +92,7 @@
     for(const[k,f,nome,size,d,mo]of CHAVE)if(f()){MO[k]=MO[mo];L.push({key:k,k,cat:'missão',nome,rar:'raro',size,n:1,d});}return L;};
   const H=()=>Math.max(6,alt()),cabe=(L,it,x,y)=>{const[w,h]=it.size;if(x<0||y<0||x+w>LW||y+h>H())return false;for(const o of L){if(o===it||o.eq||!invPos[o.key])continue;const p=invPos[o.key];if(x<p.x+o.size[0]&&x+w>p.x&&y<p.y+o.size[1]&&y+h>p.y)return false;}return true;};
   const assenta=L=>{for(const it of L){if(it.eq)continue;const p=invPos[it.key];if(p&&cabe(L,it,p.x,p.y))continue;delete invPos[it.key];a:for(let y=0;y<H();y++)for(let x=0;x<LW;x++)if(cabe(L,it,x,y)){invPos[it.key]={x,y};break a;}}};
-  /* 36 casas, uma por pilha (01/01/2027): é a grade que a tela mostra */V8.CASAS=36;V8.temLugar=(k,n=1)=>{const B=V8.bolsa(),I=IT[k];if(!I)return B.length<V8.CASAS;const t=B.filter(i=>i.k===k&&i.est!=='podre'&&i.est!=='passado').reduce((s,i)=>s+I[4]-i.n,0);return B.length+Math.ceil(Math.max(0,n-t)/I[4])<=V8.CASAS;};
+  /* 36 casas, uma por pilha (01/01/2027): é a grade que a tela mostra */V8.CASAS=36;V8.temLugar=(k,n=1)=>{const B=(V8.naMochila||V8.bolsa)(),I=IT[k];/* munição da arma em uso vai na aljava */if(k.startsWith('m:')&&V8.noCorpo&&V8.noCorpo(k))return true;if(!I)return B.length<V8.CASAS;const t=B.filter(i=>i.k===k&&i.est!=='podre'&&i.est!=='passado').reduce((s,i)=>s+I[4]-i.n,0);return B.length+Math.ceil(Math.max(0,n-t)/I[4])<=V8.CASAS;};
   const arruma=V8.arruma=()=>{const L=V8.bolsa(),o=['armas','vestes','munição','cura','comida','ofício','mercadoria','missão'];for(const i of L)delete invPos[i.key];L.sort((a,b)=>b.size[0]*b.size[1]-a.size[0]*a.size[1]||o.indexOf(a.cat)-o.indexOf(b.cat)||a.nome.localeCompare(b.nome));assenta(L);};
 
   /* ================= FICHA ================= */
