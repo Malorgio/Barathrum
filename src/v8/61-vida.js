@@ -32,7 +32,7 @@ const V8dom=[];
     if(ok){V8.danoDe(e.pos.x,e.pos.z);camShake=Math.max(camShake,o.tremor||.22);if(!bl){V8.som(o.som||'morde',player.pos.x,player.pos.z,{v:.7,prio:3});V8.sangra(player.pos.x,player.pos.z,o.sangue??1);if(o.empurra){const a=para(e,player.pos.x,player.pos.z);player.pos.x+=Math.sin(a)*o.empurra;player.pos.z+=Math.cos(a)*o.empurra;collide(player.pos,.5,player.zone);}if(o.derruba)player.hurtT=Math.max(player.hurtT,o.derruba);}
       if(e.especie||e.animal)V8.saber(V8.chave(e),3);}return ok;};
   /* preparo: som + postura; fora da tela, o aviso ganha direção */
-  const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));V8.ameacaDe(e.pos.x,e.pos.z);if(Math.abs(V8.angTela(e.pos.x,e.pos.z))>.8&&pd(e)<9)camShake=Math.max(camShake,.07);};
+  const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));if(o.nota)return;/* notar é só som */V8.ameacaDe(e.pos.x,e.pos.z);if(Math.abs(V8.angTela(e.pos.x,e.pos.z))>.8&&pd(e)<9)camShake=Math.max(camShake,.07);};
 
   /* ================= LOBOS ================= */
   V8.packs=[];
@@ -127,7 +127,7 @@ const V8dom=[];
       case'prep':vira(e,paraP(e),2,dt);q.ergue=.35;q.rosna=1;if(e.tm<0){V8.som('rasga',e.pos.x,e.pos.z,{v:.8,prio:3});if(d<3.1&&Math.abs(wrap(paraP(e)-e.yaw))<1.15)V8.fere(e,e.dmg,{empurra:1.2,derruba:.45,som:'rasga',sangue:2});e.m='rec';e.tm=1.2;}break;
       case'rec':e.sp=0;q.agacha=.35;if(e.tm<0){e.m=e.hp<e.maxHp*.25?'foge':'segue';e.tm=9;}break;
       case'foge':anda(e,e.home.x,e.home.z,5,2,dt,{manca:1});if(hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<4||e.tm<-20)e.m='';break;
-      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,legenda:'respiração funda, pesada'});}
+      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,nota:1,legenda:'respiração funda, pesada'});}
         else{if(e.tm<0){e.tm=9+R()*9;const a=R()*TAU;e.ax=e.home.x+Math.cos(a)*13;e.az=e.home.z+Math.sin(a)*13;}if(hyp(e.ax-e.pos.x,e.az-e.pos.z)>1.5){anda(e,e.ax,e.az,1.2,1.2,dt,{r:.9});pes();}else{e.sp=0;q.fareja=1;}}}
     poe(e);}
   V8.BR={lobo,cervo:presa,coelho:presa,javali,urso};

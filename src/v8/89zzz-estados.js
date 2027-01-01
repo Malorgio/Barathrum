@@ -55,7 +55,7 @@ estados:{
     if(B.ferro){const a=B.armadura,q=a.metal?['','Amassada e riscada. Ainda segura o golpe inteiro.','Chapa frouxa e trincada. Segura 40% menos do golpe.','Quebrou. Segura menos de um terço do golpe.']:['','O couro ressecou. Ainda segura o golpe inteiro.','Costura aberta. Segura 40% menos do golpe.','Rasgou. Segura menos de um terço do golpe.'];
       p_('armadura','Armadura danificada',B.ferro>2,q[B.ferro],a.metal?'Ferreiro ou martelo de reparo':a.leve?'Agulha e linha, remendo ou ferreiro':'Ferreiro',B.ferro,['','ainda segura inteira','proteção −40%','proteção −70%'][B.ferro]);}
     if(p.fatigue>85)p_('exausto','Exausto',0,'O fôlego se gasta sozinho e volta pela metade.','Descanso numa fogueira');
-    if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Você faz menos barulho e é visto de mais perto.','');
+    if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Você faz menos barulho, é visto de mais perto, e o primeiro golpe em quem não notou fere mais.','');
     return L;};
   /* fôlego que volta e força do golpe: o que está escrito acima, em número */
   const volta=()=>{const p=player;let f=1;if(p.calor>50)f*=.5;if(p.cold>62)f*=.75;if(p.thirst<6)f*=.5;else if(p.thirst<20)f*=.6;if(p.fatigue>85)f*=.5;return Math.max(.2,f);};

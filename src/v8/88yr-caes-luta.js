@@ -53,7 +53,7 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
     vai(p,modo,dt){const dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);if(d>.25)this.anda(Math.atan2(dx,dz),modo,dt);return d;}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(!this.vivo||this.est!=='posto')return;const b=this.b;this.est='luta';this.e.state='chase';this.e.alert=2;this.toca('levanta',.25);this.tM=1;this.voz('rosnado',.8,1);if(this.q==='rouca')this.vaiUivar=1;if(!b.briga){b.briga=1;b.vez=b.n==='matilha'?3.2:1.8;if(!L.visto){L.visto=1;}V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(!this.vivo||this.est!=='posto')return;const b=this.b;this.est='luta';this.e.state='chase';this.e.alert=2;this.toca('levanta',.25);this.tM=1;this.voz('rosnado',.8,1);if(this.q==='rouca')this.vaiUivar=1;if(!b.briga){b.briga=1;b.vez=b.n==='matilha'?3.2:1.8;if(!L.visto){L.visto=1;}}
       for(const o of b.L)if(o!==this&&o.vivo&&o.est==='posto'&&!(o.chama>0))o.chama=sorte(.25,1.1);}
     percebe(d){const l=luz()?(this.q==='fogo'?2:1.3):1,v=this.T.ve;return V8.furtivo.sente(this.e,d,v*.45,v*.45,v*.14,v*1.1,l*V8.faro(this.q==='fogo'?'fogo':'matilha'))>0||d<2;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,b=this.b,cl=this.clip;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.cdD-=dt;for(const n in this.cd)this.cd[n]-=dt;

@@ -42,10 +42,30 @@ furtividade:{
   F.antigo=(e,al,d)=>{const m=Math.max(F.vista,Math.min(1.2,.3*Math.min(1,F.p)+.12*F.p)),q=al*m;anota(e,q/Math.max(.1,d),d>al*1.2?99:(d/al-.3)/.12,0,0);return d<q;};
 
   /* ================= TEMPO ================= */
-  let ax=null,az=0,tK=0,vj=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){if(dt>0&&started){const x=player.pos.x,z=player.pos.z;
+  let ax=null,az=0,tK=0,tC=0,vj=0,rel=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){if(dt>0&&started){rel+=dt;const x=player.pos.x,z=player.pos.z;
       if(ax!==null){const d=H(x-ax,z-az);if(d<3)vj=mix(vj,Math.min(12,d/dt),Math.min(1,dt*6));}ax=x;az=z;
-      if((tK-=dt)<0){tK=.2;F.conta();}F.p=vj<.05?0:vj*(player.fatorV||1)*F.K;}
+      if((tK-=dt)<0){tK=.2;F.conta();}if(V8.agachado&&(tC-=dt)<0){tC=.1;for(const e of enemies)if(!e.dead&&H(e.pos.x-x,e.pos.z-z)<6&&F.distraido(e))e._cego=rel;}F.p=vj<.05?0:vj*(player.fatorV||1)*F.K;}
     return _tw.apply(this,arguments);};
+
+  /* ================= O GOLPE FURTIVO ================= agachado, o primeiro golpe em quem ainda não notou fere mais; soma por cima do golpe pelas costas, que já existia.
+     Arma curta ganha mais que arma grande; Agilidade aumenta. Quem notou há menos de quatro décimos ainda conta: o corpo não teve tempo.
+     Nada aparece na tela: o golpe soa mais fundo e a câmera treme um pouco */
+  const FERE={dagger:2,sword:1.6,bow:1.8,crossbow:1.8,aim:1.5};
+  const fere=F.fere=(w,a=player.at)=>{const q=WEAPONS[w]||{},b=FERE[q.type==='ranged'&&!FERE[q.family]?'aim':q.family]||1.4;return Math.min(3,b*clamp(1+.01*(V8.prog.ef(a.agi)-10),.95,1.5));};
+  const CALMO=new Set(['posto','paz','vaga','deita','ilha','calmo','caido']),dono=e=>e.eq||e.vz||e.og||e.mc||e.ca||e.gd||e.mt||e.nv||e.me||e.as||e.par||e.fan||e.cr||e.ng;
+  /* não notou. Mercenário e guarda que param você para falar já o viram: não medem o passo, e por isso não têm anotação */
+  F.distraido=e=>{if(!e||e.dead||e.gone||e.isVillager||e.state==='chase'||e.hurtT>0||e.atkT>0)return false;const c=e._fu,agora=c&&c.t&&performance.now()-c.t<1500;
+    if(e.eq)return CALMO.has(e.eq.est);if(e.nv)return!!agora&&c.r<1;const o=dono(e);if(o)return!!agora&&CALMO.has(o.est);
+    if(e.pack)return/^(ronda|come|caca)$/.test(e.pack.modo||'ronda');if(e.especie)return!e.m||e.m==='habita';if(e.prey||e.animal)return!e.m;return true;};
+  /* o que a luta de cada um já dava a mais no golpe em quem dormia ou não esperava: vale o maior dos dois, sem multiplicar um pelo outro */
+  const DELE=e=>e.vz||e.mt?1.5:e.eq&&e.eq.fam==='fera'?1.8:e.eq&&e.eq.fam==='cao'&&e.eq.modo==='deitado'?2:1;
+  const alvos=R=>{const S=new Map(),x=player.pos.x,z=player.pos.z;for(const e of enemies){if(e.dead||e.zone!==player.zone||H(e.pos.x-x,e.pos.z-z)>R)continue;if(F.distraido(e)||e._cego&&rel-e._cego<.4&&!(e.hurtT>0))S.set(e,DELE(e));}return S;};
+  let mao=null;
+  F.golpe=(e,p)=>{e._cego=0;const S=p?p.furto:mao;if(!S||!S.has(e))return 1;const d=S.get(e);S.delete(e);let g=p?p.fere:fere(player.weapon);if(e.boss)g=Math.min(g,1.25);g=Math.max(1,g/d);F.ultimo={nome:e.name,x:g,dele:d};
+    V8.som('rasga',e.pos.x,e.pos.z,{v:1,rate:.7,ref:6,prio:3});camShake=Math.max(camShake,.3);return g;};
+  /* a vantagem é tirada no começo do golpe, no miolo de tryAttack: o passo à frente que ele dá já não conta, e o golpe que saca a arma antes também vale */
+  F.comeca=w=>{mao=V8.agachado&&!montado()&&!player.swimming?alvos(WEAPONS[w].type==='ranged'?70:6):null;};
+  const _sp=shootProjectile;shootProjectile=function(w){const n=projectiles.length,r=_sp.apply(this,arguments);if(mao)for(let i=n;i<projectiles.length;i++){projectiles[i].furto=mao;projectiles[i].fere=fere(player.weapon);}return r;};
 
   /* ================= O CONSOLE: furtivo ================= */
   const C=V8.console;if(C&&C.C)C.C.furtivo={g:'Teste',d:'mostra a conta do barulho e quem está para notar',u:'furtivo',f:()=>{const P=F.conta(),N=v=>v.toFixed(2).replace('.',',');C.diz('Barulho × '+N(F.K)+': '+Object.entries(P).map(([k,v])=>k+' '+N(v)).join(' · ')+'. Passo ouvido '+N(F.p)+'. Vista × '+N(F.vista)+'.');

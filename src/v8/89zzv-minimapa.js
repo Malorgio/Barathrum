@@ -58,8 +58,8 @@
   let RL=[],rt=0;const recursos=(px,pz,zn)=>{const t=performance.now();if(t<rt)return RL;rt=t+900;RL=[];for(const it of interactables){if(it.zone!==zn||it.used||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const q=rec(it.label);if(!q)continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}RL.push([it.x,it.z,q[1]]);}return RL;};
   /* ---- quem está vivo e quer mal: quem arma emboscada só aparece depois que se mostra ---- */
   const OCULTO=/^(assassino|afogado)$/,EN=[];let enT=0,enZn='';const inimigos=(px,pz,zn)=>{const agora=performance.now();if(agora<enT&&zn===enZn)return EN;enT=agora+120;enZn=zn;EN.length=0;const oc=new Set(),T=V8.territorio;if(T)for(const b of T.bandos)if(OCULTO.test(b.e)&&!b.luta&&!b.brigou)for(const a of b.corpos())if(a&&a.e)oc.add(a.e);
-    for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss,e.state==='chase'||e.atkT>0]);}
-    for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0,1]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
+    for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss]);}
+    for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
   /* ---- masmorra é a porta que leva para baixo da terra: arco no lugar da porta comum ---- */
   const PORTA=/^(Entrar|Sair|Abrir a porta)/,FUNDO=/^Descer à (cripta|masmorra)|^Descer pela galeria|^Entrar na mina|^Entrar no arco sob/;let PL=[],pt=0,pk='';
   const portas=(px,pz,zn)=>{const t=performance.now();if(t<pt&&pk===zn)return PL;pt=t+900;pk=zn;PL=[];for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const f=FUNDO.test(it.label);if(!f&&!PORTA.test(it.label))continue;PL.push([it.x,it.z,f?'masmorra':'porta']);}return PL;};
@@ -81,7 +81,7 @@
     for(const[x,z,n]of F)if(perto(x,z))pinta(x,z,n);
     if(zn==='vila'){const L=V8.montaria;if(L&&L.ok&&L.tipo&&!L.morto&&!L.montado)pinta(L.x,L.z,'cavalo');}
     for(const[x,z]of gente(px,pz,zn))pinta(x,z,'gente');
-    for(const[x,z,d,boss,luta]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(boss?11:7)*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}if(boss)cola('chefe',a,b);else if(fora)cola('beira',a,b,Math.atan2(a,-b));else cola(luta?'luta':'inimigo',a,b);}};
+    for(const[x,z,d,boss]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(boss?11:7)*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}if(boss)cola('chefe',a,b);else if(fora)cola('beira',a,b,Math.atan2(a,-b));else cola('inimigo',a,b);/* uma marca só: quem notou não se distingue de quem não notou */}};
   /* casa é o que a parede fecha: o que não se alcança a pé, nem de fora nem de onde se está, ganha telhado */
   const SO=new Uint8Array(MX*MX),FI=new Int32Array(MX*MX);let bx=1e9,bz=0,bk='';
   const inunda=(q,v)=>{let a=0,b=0;const poe=k=>{if(!SO[k]){SO[k]=v;FI[b++]=k;}};for(const k of q)poe(k);while(a<b){const k=FI[a++],i=k%W;if(i)poe(k-1);if(i<W-1)poe(k+1);if(k>=W)poe(k-W);if(k<W*W-W)poe(k+W);}return b;};

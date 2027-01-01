@@ -56998,7 +56998,8 @@ function updateProjectiles(dt){
         if(!hr.hit){p.passed.add(e);
           spawnDmgNum(e,0,false,false,hr.label);
           flashPrompt('O tiro errou — '+hr.label);continue;}
-        const dmg2=hr.crit?Math.round(p.dmg*1.35):p.dmg;
+        const furto=window.__v8&&window.__v8.furtivo;
+        const dmg2=Math.round(p.dmg*(hr.crit?1.35:1)*(furto?furto.golpe(e,p):1));
         spawnDmgNum(e,Math.max(1,dmg2-enemyArmorFlat(e)),p.crit||hr.crit,false,hr.label+' · '+p.rollLabel);
         
         damageEnemy(e,dmg2,0.35);hit=true;break;}
@@ -57553,6 +57554,7 @@ function tryAttack(heavy=false,charge=0){
   if(w.type!=='ranged')setTimeout(()=>noiseBurst(0.13,P.atkFamily==='overhead'?520:950,0.13),
     player.atkDur*330);   // vento do golpe no arco, junto do dano
   player.atkT=player.atkDur;player.st-=cost;player.hitDone=false;
+  {const f=window.__v8&&window.__v8.furtivo;if(f)f.comeca(player.weapon);} // quem ainda não notou, no começo do golpe
   player.hunger=Math.max(0,player.hunger-0.14);
   if(w.type==='ranged'){
     if(player[w.ammo]<=0){flashPrompt('Sem '+(w.ammo==='arrows'?'flechas':w.ammo==='bolts'?'virotes':'pedras')+'.');player.atkT=0;player.st+=cost;return;}
@@ -59478,6 +59480,7 @@ function passoDoJogo(dt){
             let fd=facing;while(fd>Math.PI)fd-=6.283;while(fd<-Math.PI)fd+=6.283;
             const backstab=Math.abs(fd)>2.35&&!e.boss;
             if(backstab){dmg=Math.round(dmg*2.25);}
+            const furto=window.__v8&&window.__v8.furtivo;if(furto)dmg=Math.round(dmg*furto.golpe(e)); // agachado, em quem não notou: 89zzzz-furtividade
             if(e.postureBroken>0){dmg=Math.round(dmg*2.4);e.postureBroken=0;
               hitStopT=0.09;camShake=Math.max(camShake,0.4);}
             e.posture=(e.posture??(e.boss?420:120))-dmg*(w.poise||1)*(player.atkHeavy?1.9:1);
@@ -71742,7 +71745,7 @@ const V8dom=[];
     if(ok){V8.danoDe(e.pos.x,e.pos.z);camShake=Math.max(camShake,o.tremor||.22);if(!bl){V8.som(o.som||'morde',player.pos.x,player.pos.z,{v:.7,prio:3});V8.sangra(player.pos.x,player.pos.z,o.sangue??1);if(o.empurra){const a=para(e,player.pos.x,player.pos.z);player.pos.x+=Math.sin(a)*o.empurra;player.pos.z+=Math.cos(a)*o.empurra;collide(player.pos,.5,player.zone);}if(o.derruba)player.hurtT=Math.max(player.hurtT,o.derruba);}
       if(e.especie||e.animal)V8.saber(V8.chave(e),3);}return ok;};
   /* preparo: som + postura; fora da tela, o aviso ganha direção */
-  const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));V8.ameacaDe(e.pos.x,e.pos.z);if(Math.abs(V8.angTela(e.pos.x,e.pos.z))>.8&&pd(e)<9)camShake=Math.max(camShake,.07);};
+  const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));if(o.nota)return;/* notar é só som */V8.ameacaDe(e.pos.x,e.pos.z);if(Math.abs(V8.angTela(e.pos.x,e.pos.z))>.8&&pd(e)<9)camShake=Math.max(camShake,.07);};
 
   /* ================= LOBOS ================= */
   V8.packs=[];
@@ -71837,7 +71840,7 @@ const V8dom=[];
       case'prep':vira(e,paraP(e),2,dt);q.ergue=.35;q.rosna=1;if(e.tm<0){V8.som('rasga',e.pos.x,e.pos.z,{v:.8,prio:3});if(d<3.1&&Math.abs(wrap(paraP(e)-e.yaw))<1.15)V8.fere(e,e.dmg,{empurra:1.2,derruba:.45,som:'rasga',sangue:2});e.m='rec';e.tm=1.2;}break;
       case'rec':e.sp=0;q.agacha=.35;if(e.tm<0){e.m=e.hp<e.maxHp*.25?'foge':'segue';e.tm=9;}break;
       case'foge':anda(e,e.home.x,e.home.z,5,2,dt,{manca:1});if(hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<4||e.tm<-20)e.m='';break;
-      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,legenda:'respiração funda, pesada'});}
+      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,nota:1,legenda:'respiração funda, pesada'});}
         else{if(e.tm<0){e.tm=9+R()*9;const a=R()*TAU;e.ax=e.home.x+Math.cos(a)*13;e.az=e.home.z+Math.sin(a)*13;}if(hyp(e.ax-e.pos.x,e.az-e.pos.z)>1.5){anda(e,e.ax,e.az,1.2,1.2,dt,{r:.9});pes();}else{e.sp=0;q.fareja=1;}}}
     poe(e);}
   V8.BR={lobo,cervo:presa,coelho:presa,javali,urso};
@@ -83361,7 +83364,7 @@ if(V8.baixada){
 
   /* ================= DECIDIR ================= */
   const pensa=(_,dt)=>{const b=B;if(!C||dt<=0||!e||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=longeDele(),vivo=!player.dead&&player.zone===Zn;b.t+=dt;b.tM+=dt;b.bl=Math.max(0,b.bl-dt);b.tO+=dt;b.tS+=dt;b.cdP-=dt;b.cdF-=dt;b.cdT-=dt;b.foge-=dt;if(b.est==='espera')b.tE+=dt;e.hurtT=Math.max(0,e.hurtT-dt);
-    /* ouvir: longe o som erra o lugar */const r=vivo?ruido():0;if(vivo&&b.est==='calmo')V8.furtivo.anota(e,r*34/Math.max(.1,d),d/4.76,0,r*34/Math.max(.1,d));if(r*34>d&&b.clip!=='sino'){const er=Math.min(1.4,d*.045);if(!b.ouv||b.tO>.12){b.ouv={x:p.x+sorte(-er,er),z:p.z+sorte(-er,er)};b.tO=0;}if(b.est!=='caca'){if(b.est==='calmo'){L.visto=1;flashPrompt('O passo parou. Ele ouviu você.');V8.ameacaDe(b.x,b.z);if(b.modo==='parado'||!b.clip)b.cdP=Math.max(b.cdP,1.1);}b.est='caca';}}
+    /* ouvir: longe o som erra o lugar */const r=vivo?ruido():0;if(vivo&&b.est==='calmo')V8.furtivo.anota(e,r*34/Math.max(.1,d),d/4.76,0,r*34/Math.max(.1,d));if(r*34>d&&b.clip!=='sino'){const er=Math.min(1.4,d*.045);if(!b.ouv||b.tO>.12){b.ouv={x:p.x+sorte(-er,er),z:p.z+sorte(-er,er)};b.tO=0;}if(b.est!=='caca'){if(b.est==='calmo'){L.visto=1;flashPrompt('O passo parou.');if(b.modo==='parado'||!b.clip)b.cdP=Math.max(b.cdP,1.1);}b.est='caca';}}
     if(!vivo||H(p.x-P0.X,p.z-P0.Z)>62){if(b.est!=='calmo'){b.est='calmo';b.ouv=null;b.alvo=null;b.troca=6;}}
     e.state=b.est==='caca'?'chase':'patrol';
     if(b.clip){golpe(dt);const m=MOV[b.clip];if(b.t>=m.dur-.02){const era=b.clip;if(era==='fogo'){/* o corpo recuou de verdade */const[x,z]=rot(b,0,-.70);b.x=x;b.z=z;b.p={...b.p,r:[b.p.r[0],b.p.r[1],b.p.r[2]+.70]};b.foge=3.5;}b.mira=null;muda(null,'parado',.45);b.vx=b.vz=b.om=0;if(era==='escuta')b.troca=sorte(6,14);}}
@@ -84177,7 +84180,7 @@ if(V8.tocas)V8.molde('caes',COPIA=>{
     vai(p,modo,dt){const dx=p.x-this.x,dz=p.z-this.z,d=H(dx,dz);if(d>.25)this.anda(Math.atan2(dx,dz),modo,dt);return d;}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(!this.vivo||this.est!=='posto')return;const b=this.b;this.est='luta';this.e.state='chase';this.e.alert=2;this.toca('levanta',.25);this.tM=1;this.voz('rosnado',.8,1);if(this.q==='rouca')this.vaiUivar=1;if(!b.briga){b.briga=1;b.vez=b.n==='matilha'?3.2:1.8;if(!L.visto){L.visto=1;}V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(!this.vivo||this.est!=='posto')return;const b=this.b;this.est='luta';this.e.state='chase';this.e.alert=2;this.toca('levanta',.25);this.tM=1;this.voz('rosnado',.8,1);if(this.q==='rouca')this.vaiUivar=1;if(!b.briga){b.briga=1;b.vez=b.n==='matilha'?3.2:1.8;if(!L.visto){L.visto=1;}}
       for(const o of b.L)if(o!==this&&o.vivo&&o.est==='posto'&&!(o.chama>0))o.chama=sorte(.25,1.1);}
     percebe(d){const l=luz()?(this.q==='fogo'?2:1.3):1,v=this.T.ve;return V8.furtivo.sente(this.e,d,v*.45,v*.45,v*.14,v*1.1,l*V8.faro(this.q==='fogo'?'fogo':'matilha'))>0||d<2;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,b=this.b,cl=this.clip;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.cdD-=dt;for(const n in this.cd)this.cd[n]-=dt;
@@ -84476,7 +84479,7 @@ if(V8.tocaF)V8.molde('feras',COPIA=>{
     parte(f){for(const o of this.b.P.quebra){if(o.caiu||(this.q==='urso')!==!!o.fina)continue;const s=Math.sin(this.yaw),c=Math.cos(this.yaw),x=this.x+s*f*.6*RG-o.x,z=this.z+c*f*.6*RG-o.z,d=o.fina?H(x,z)-o.r:Math.max(Math.abs(x*Math.cos(o.g)-z*Math.sin(o.g))-1.2,Math.abs(x*Math.sin(o.g)+z*Math.cos(o.g))-.1);if(d>.72)continue;this.b.P.derruba(o,this.yaw+(o.fina?sorte(-.4,.4):0));L.quebrou++;V8.som('galho',o.x,o.z,{v:1,rate:o.fina?.6:.85,ref:14,prio:2});V8.som('tabua',o.x,o.z,{v:.8,rate:.6,ref:12});const y=chao(o.x,o.z);for(let i=0;i<14;i++)V8.particula(o.x+sorte(-.3,.3),y+sorte(.5,1.3),o.z+sorte(-.3,.3),{l:sorte(.6,1.2),v:[s*sorte(1,4)+sorte(-1,1),sorte(.5,2.6),c*sorte(1,4)+sorte(-1,1)],g:8,s:.05,s1:.03,a:1,c:[.30,.23,.14]});}}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(!this.vivo||this.est!=='posto')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.voz(1,.9);V8.ameacaDe&&V8.ameacaDe(this.x,this.z);if(this.q==='urso'){this.segue('alerta',.4);this.tP=1.1;}else{this.segue('parado');this.tP=.35;}}
+    acorda(){if(!this.vivo||this.est!=='posto')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.voz(1,.9);if(this.q==='urso'){this.segue('alerta',.4);this.tP=1.1;}else{this.segue('parado');this.tP=.35;}}
     /* ouvido e faro do Urso; vista curta do Javali */
     sente(d,dt){if(this.q==='javali')return V8.furtivo.sente(this.e,d,this.est==='posto'?12:26,3,1.4,14,V8.faro('javali'))>0;
       const vt=V8.vt||[0,0],w=H(vt[0],vt[1]),c=w>.05?(this.ax*vt[0]+this.az*vt[1])/(d*RG*w||1):0,faro=c>.45?17:c>-.2?5:2;L.faro=faro;return V8.furtivo.sente(this.e,d,0,2.2,2.5,24,V8.faro('urso'),faro*(this.est==='posto'?.8:1))>0||d<1.7;}
@@ -84810,7 +84813,7 @@ if(V8.lugarM)V8.molde('mortos',COPIA=>{
       if((this.pas=(this.pas||0)+dt*f)>(this.q?.30:.57)){this.pas=0;this.som(this.q?'esfola':funda(this.e.pos.x,this.e.pos.z)>.05?'splash':'marteloAgua',{v:this.q?.12:.16,rate:this.q?1.3:.8,ref:3});}}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(this.est==='luta')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.2,.7);V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(this.est==='luta')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.2,.7);}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const vivo=!player.dead&&player.zone===Zn,d=this.dist(),cl=this.clip;this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.mede-=dt;e.hurtT=Math.max(0,e.hurtT-dt);for(const n in this.cd)this.cd[n]-=dt;
       if(this.est==='luta'&&(this.fala-=dt)<0){this.fala=sorte(5,11);if(!cl)this.geme(.3);}
       this.q?this.enforca(e,dt,d,vivo,cl):this.afoga(e,dt,d,vivo,cl);if(!this.e||e.dead)return;
@@ -85101,7 +85104,7 @@ if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
     /* ================= DECIDIR ================= */
     /* 0 a 1: quanto a água conta de quem pisa nela */
     sente(d){const p=player.pos;if(player.dead||player.zone!==Zn||!noCharco(p.x,p.z))return false;return V8.furtivo.sente(this.e,d,0,3,4,40)>0;}
-    acorda(){if(this.est!=='ilha'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.toca('desperta',.3);V8.calaT=2.5;V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(this.est!=='ilha'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.toca('desperta',.3);V8.calaT=2.5;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=H(p.x-this.x,p.z-this.z)/RG,cl=this.clip;this.longe=d*RG;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*8);for(const n in this.cd)this.cd[n]-=dt;
       const s=this.sente(d);if(s){this.K={x:p.x,z:p.z};this.inc=0;L.sentiu++;}else this.inc+=dt;
       if(cl){this.golpe(cl,dt,d);if(this.clip===cl&&this.t>=this.MO[cl].dur-.02)this.fim(cl);}
@@ -86049,7 +86052,7 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
 
     /* ================= PERCEBER ================= rosto pequeno, no fundo: olho fraco, ouvido de pedreiro */
     sente(d,a){if(player.dead||player.zone!==Zn)return 0;const k=faro(this.e);if(d<2.6*k)return 3;let s=0;const p=V8.furtivo.p,n=V8.furtivo.sente(this.e,d,Math.abs(a)<1.0?(player.lit?16:dayCycle.isNight?8:13):0,4,2.2,22,k);if(n&2)s+=Math.max(.35,1.1-d/22);if(n&1)s+=.4+p*.10;return s;}
-    acorda(){if(this.est==='luta'||this.est==='ausente'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.perde=0;this.tP=1.15;L.viu++;if(!bestSeen.has('ogro')){bestSeen.add('ogro');V8.saber&&V8.saber('ogro',1);}this.voz(1,1);V8.calaT=2.5;V8.ameacaDe&&V8.ameacaDe(this.x,this.z);if(!L.aviso){L.aviso=1;flashPrompt('Ele tira o mourão do ombro devagar.');}}
+    acorda(){if(this.est==='luta'||this.est==='ausente'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.perde=0;this.tP=1.15;L.viu++;if(!bestSeen.has('ogro')){bestSeen.add('ogro');V8.saber&&V8.saber('ogro',1);}this.voz(1,1);V8.calaT=2.5;if(!L.aviso){L.aviso=1;flashPrompt('Ele tira o mourão do ombro devagar.');}}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=H(p.x-this.x,p.z-this.z)/RG,cl=this.clip,a=this.para(p.x,p.z);this.longe=d*RG;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*9);this.joe=Math.max(0,this.joe-dt*2.2);for(const n in this.cd)this.cd[n]-=dt;
       if(cl){this.golpe(cl,dt,d);if(this.clip===cl&&this.t>=MOV[cl].dur-.02)this.fim(cl);}
       else if(this.est==='posto'){e.state='patrol';const s=this.sente(d,a);this.sus=clamp(this.sus+(s>0?s*dt*1.3:-dt*.35),0,1);if(this.sus>=.8)this.acorda();else if(this.sus>.3){this.segue('vigia');this.gira(this.yaw+a,28,dt);}else this.ronda(dt);}
@@ -99230,6 +99233,7 @@ progressao:{
     if(V8.recarga&&(k==='int'||k==='agi'))L.push(...V8.recarga.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
     if(k==='car')L.push(linha('','Preços','desconto na conversa de balcão',vai(N1(clampV((ef(a.car)-10)*.48,-15,45)),N1(clampV((ef(b.car)-10)*.48,-15,45)),'%'),'sq'));
     if((k==='agi'||k==='per')&&V8.furtivo)L.push(linha('','Barulho do passo','quanto os inimigos ouvem',vai(Math.round(V8.furtivo.porAtributo(a)*100),Math.round(V8.furtivo.porAtributo(b)*100),'%'),'sq'));
+    if(k==='agi'&&V8.furtivo)L.push(linha('','Golpe furtivo','agachado, em quem não notou',vai('×'+N1(V8.furtivo.fere(player.weapon,a)),'×'+N1(V8.furtivo.fere(player.weapon,b))),'sq'));
     if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.3*ef(a.sor)),N1(3+.3*ef(b.sor)),'%'),'sq'));
     const W=[...ownedWeapons].filter(w=>WEAPONS[w]&&(G.regra(w).p===k||G.regra(w).g[k])).sort((x,y)=>mao.includes(y)-mao.includes(x)||(G.falta(x,a)>0)-(G.falta(y,a)>0)||G.dano(y,a)-G.dano(x,a));
     for(const w of W.slice(0,4-L.length)){const r=G.regra(w),f=G.falta(w,a),on=w===player.weapon?'na mão direita':w===V8.maoE?'na mão esquerda':'na mochila',n=WEAPONS[w].name.split(', ')[0]+(V8.reforco[w]?' +'+V8.reforco[w]:'');
@@ -101463,7 +101467,7 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
       /* o veio: cobre vivo, para não ler pedra de chão */for(const s of['M-6-6L-2.500-4.500L-4 0L-7.500-1z','M1.500 0L5 1.500L3.500 6L0 4z','M8-3L11 1.500L9.500 4L7.500 1z'])cor(s,'#e9bd7e','#96582a',-6,-6,8,5);fio('M-9.500-3L-3-10.300L5.500-8.400','rgba(255,255,255,.6)',1);},
     peixe(){const C='M-13 1C-9-7 1-8.500 7-1.500C1 8-9 8-13 1z',R='M5-.8L14-8C12.500-3 12.500 2.500 14 7.500L5 0z',N='M-5-5.500C-2-11 3-10 4.500-4.500z',V='M-3 5C-2 9 2 9.500 3 4z';sombra(C,R,N,V);cor(R,'#89a9b2','#33515b',5,-8,12,8);cor(N,'#7e9da7','#395a64');cor(V,'#7e9da7','#304b54');cor(C,'#cfdcdc','#3d626e',-4,-7,0,7);
       fio('M-7.500-3.600C-5.900-1-6 2.300-7.500 4.500','rgba(22,48,58,.75)',1.2);fio('M-3-3.200C-1.800-1-1.800 1.500-3 3.600M.8-3C1.900-1 1.900 1 .8 2.900','rgba(22,48,58,.45)',1);cor(disco(-9.500,-.3,1.300),INK);},
-    /* ---- inimigo: caveira; em luta, as lâminas se cruzam atrás dela; chefe tem chifres e coroa de ferro ---- */
+    /* ---- inimigo: caveira; as lâminas cruzadas de quem está em luta saíram do mapa em 31/12 (Felipe: nada que conte quem notou); chefe tem chifres e coroa de ferro ---- */
     inimigo(){cranio('#d0594a','#5e130e');},
     luta(){sombra(LAM,LAM2);cor(LAM,'#f2ebe0','#8d8a86',-13,-13,10,10);cor(LAM2,'#f2ebe0','#6f6c69',13,-13,-10,10);g.save();g.scale(.8,.8);cranio('#e8604a','#8c1810','#f6c56a');g.restore();},
     chefe(){const E='M-7-6C-15-4-18-11-14.500-18C-13.500-12.500-9.500-11.500-5-11.500z',O='M7-6C15-4 18-11 14.500-18C13.500-12.500 9.500-11.500 5-11.500z',H='M-10-3.500C-10.500-10-6-14-0-14C6-14 10.500-10 10-3.500L5.500-5.200L1.700-4.800L1.300 2.500L0 4.500L-1.300 2.500L-1.700-4.800L-5.500-5.200z';g.scale(.92,.92);g.translate(0,3);sombra(E,O);cor(E,'#e6d8b8','#64543a',-15,-17,-5,-7);cor(O,'#cfc0a0','#4d4030',6,-17,15,-7);cranio('#b8402f','#3f0a08','#f2a94a');
@@ -101557,8 +101561,8 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
   let RL=[],rt=0;const recursos=(px,pz,zn)=>{const t=performance.now();if(t<rt)return RL;rt=t+900;RL=[];for(const it of interactables){if(it.zone!==zn||it.used||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const q=rec(it.label);if(!q)continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}RL.push([it.x,it.z,q[1]]);}return RL;};
   /* ---- quem está vivo e quer mal: quem arma emboscada só aparece depois que se mostra ---- */
   const OCULTO=/^(assassino|afogado)$/,EN=[];let enT=0,enZn='';const inimigos=(px,pz,zn)=>{const agora=performance.now();if(agora<enT&&zn===enZn)return EN;enT=agora+120;enZn=zn;EN.length=0;const oc=new Set(),T=V8.territorio;if(T)for(const b of T.bandos)if(OCULTO.test(b.e)&&!b.luta&&!b.brigou)for(const a of b.corpos())if(a&&a.e)oc.add(a.e);
-    for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss,e.state==='chase'||e.atkT>0]);}
-    for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0,1]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
+    for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss]);}
+    for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
   /* ---- masmorra é a porta que leva para baixo da terra: arco no lugar da porta comum ---- */
   const PORTA=/^(Entrar|Sair|Abrir a porta)/,FUNDO=/^Descer à (cripta|masmorra)|^Descer pela galeria|^Entrar na mina|^Entrar no arco sob/;let PL=[],pt=0,pk='';
   const portas=(px,pz,zn)=>{const t=performance.now();if(t<pt&&pk===zn)return PL;pt=t+900;pk=zn;PL=[];for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const f=FUNDO.test(it.label);if(!f&&!PORTA.test(it.label))continue;PL.push([it.x,it.z,f?'masmorra':'porta']);}return PL;};
@@ -101580,7 +101584,7 @@ if(V8.submerso&&V8.submerso.tipoAgua&&V8.submerso.pau){
     for(const[x,z,n]of F)if(perto(x,z))pinta(x,z,n);
     if(zn==='vila'){const L=V8.montaria;if(L&&L.ok&&L.tipo&&!L.morto&&!L.montado)pinta(L.x,L.z,'cavalo');}
     for(const[x,z]of gente(px,pz,zn))pinta(x,z,'gente');
-    for(const[x,z,d,boss,luta]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(boss?11:7)*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}if(boss)cola('chefe',a,b);else if(fora)cola('beira',a,b,Math.atan2(a,-b));else cola(luta?'luta':'inimigo',a,b);}};
+    for(const[x,z,d,boss]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(boss?11:7)*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}if(boss)cola('chefe',a,b);else if(fora)cola('beira',a,b,Math.atan2(a,-b));else cola('inimigo',a,b);/* uma marca só: quem notou não se distingue de quem não notou */}};
   /* casa é o que a parede fecha: o que não se alcança a pé, nem de fora nem de onde se está, ganha telhado */
   const SO=new Uint8Array(MX*MX),FI=new Int32Array(MX*MX);let bx=1e9,bz=0,bk='';
   const inunda=(q,v)=>{let a=0,b=0;const poe=k=>{if(!SO[k]){SO[k]=v;FI[b++]=k;}};for(const k of q)poe(k);while(a<b){const k=FI[a++],i=k%W;if(i)poe(k-1);if(i<W-1)poe(k+1);if(k>=W)poe(k-W);if(k<W*W-W)poe(k+W);}return b;};
@@ -101952,7 +101956,7 @@ estados:{
     if(B.ferro){const a=B.armadura,q=a.metal?['','Amassada e riscada. Ainda segura o golpe inteiro.','Chapa frouxa e trincada. Segura 40% menos do golpe.','Quebrou. Segura menos de um terço do golpe.']:['','O couro ressecou. Ainda segura o golpe inteiro.','Costura aberta. Segura 40% menos do golpe.','Rasgou. Segura menos de um terço do golpe.'];
       p_('armadura','Armadura danificada',B.ferro>2,q[B.ferro],a.metal?'Ferreiro ou martelo de reparo':a.leve?'Agulha e linha, remendo ou ferreiro':'Ferreiro',B.ferro,['','ainda segura inteira','proteção −40%','proteção −70%'][B.ferro]);}
     if(p.fatigue>85)p_('exausto','Exausto',0,'O fôlego se gasta sozinho e volta pela metade.','Descanso numa fogueira');
-    if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Você faz menos barulho e é visto de mais perto.','');
+    if(V8.agachado)p_('furtivo','Furtivo',0,'Metade do passo. Você faz menos barulho, é visto de mais perto, e o primeiro golpe em quem não notou fere mais.','');
     return L;};
   /* fôlego que volta e força do golpe: o que está escrito acima, em número */
   const volta=()=>{const p=player;let f=1;if(p.calor>50)f*=.5;if(p.cold>62)f*=.75;if(p.thirst<6)f*=.5;else if(p.thirst<20)f*=.6;if(p.fatigue>85)f*=.5;return Math.max(.2,f);};
@@ -115557,10 +115561,30 @@ furtividade:{
   F.antigo=(e,al,d)=>{const m=Math.max(F.vista,Math.min(1.2,.3*Math.min(1,F.p)+.12*F.p)),q=al*m;anota(e,q/Math.max(.1,d),d>al*1.2?99:(d/al-.3)/.12,0,0);return d<q;};
 
   /* ================= TEMPO ================= */
-  let ax=null,az=0,tK=0,vj=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){if(dt>0&&started){const x=player.pos.x,z=player.pos.z;
+  let ax=null,az=0,tK=0,tC=0,vj=0,rel=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){if(dt>0&&started){rel+=dt;const x=player.pos.x,z=player.pos.z;
       if(ax!==null){const d=H(x-ax,z-az);if(d<3)vj=mix(vj,Math.min(12,d/dt),Math.min(1,dt*6));}ax=x;az=z;
-      if((tK-=dt)<0){tK=.2;F.conta();}F.p=vj<.05?0:vj*(player.fatorV||1)*F.K;}
+      if((tK-=dt)<0){tK=.2;F.conta();}if(V8.agachado&&(tC-=dt)<0){tC=.1;for(const e of enemies)if(!e.dead&&H(e.pos.x-x,e.pos.z-z)<6&&F.distraido(e))e._cego=rel;}F.p=vj<.05?0:vj*(player.fatorV||1)*F.K;}
     return _tw.apply(this,arguments);};
+
+  /* ================= O GOLPE FURTIVO ================= agachado, o primeiro golpe em quem ainda não notou fere mais; soma por cima do golpe pelas costas, que já existia.
+     Arma curta ganha mais que arma grande; Agilidade aumenta. Quem notou há menos de quatro décimos ainda conta: o corpo não teve tempo.
+     Nada aparece na tela: o golpe soa mais fundo e a câmera treme um pouco */
+  const FERE={dagger:2,sword:1.6,bow:1.8,crossbow:1.8,aim:1.5};
+  const fere=F.fere=(w,a=player.at)=>{const q=WEAPONS[w]||{},b=FERE[q.type==='ranged'&&!FERE[q.family]?'aim':q.family]||1.4;return Math.min(3,b*clamp(1+.01*(V8.prog.ef(a.agi)-10),.95,1.5));};
+  const CALMO=new Set(['posto','paz','vaga','deita','ilha','calmo','caido']),dono=e=>e.eq||e.vz||e.og||e.mc||e.ca||e.gd||e.mt||e.nv||e.me||e.as||e.par||e.fan||e.cr||e.ng;
+  /* não notou. Mercenário e guarda que param você para falar já o viram: não medem o passo, e por isso não têm anotação */
+  F.distraido=e=>{if(!e||e.dead||e.gone||e.isVillager||e.state==='chase'||e.hurtT>0||e.atkT>0)return false;const c=e._fu,agora=c&&c.t&&performance.now()-c.t<1500;
+    if(e.eq)return CALMO.has(e.eq.est);if(e.nv)return!!agora&&c.r<1;const o=dono(e);if(o)return!!agora&&CALMO.has(o.est);
+    if(e.pack)return/^(ronda|come|caca)$/.test(e.pack.modo||'ronda');if(e.especie)return!e.m||e.m==='habita';if(e.prey||e.animal)return!e.m;return true;};
+  /* o que a luta de cada um já dava a mais no golpe em quem dormia ou não esperava: vale o maior dos dois, sem multiplicar um pelo outro */
+  const DELE=e=>e.vz||e.mt?1.5:e.eq&&e.eq.fam==='fera'?1.8:e.eq&&e.eq.fam==='cao'&&e.eq.modo==='deitado'?2:1;
+  const alvos=R=>{const S=new Map(),x=player.pos.x,z=player.pos.z;for(const e of enemies){if(e.dead||e.zone!==player.zone||H(e.pos.x-x,e.pos.z-z)>R)continue;if(F.distraido(e)||e._cego&&rel-e._cego<.4&&!(e.hurtT>0))S.set(e,DELE(e));}return S;};
+  let mao=null;
+  F.golpe=(e,p)=>{e._cego=0;const S=p?p.furto:mao;if(!S||!S.has(e))return 1;const d=S.get(e);S.delete(e);let g=p?p.fere:fere(player.weapon);if(e.boss)g=Math.min(g,1.25);g=Math.max(1,g/d);F.ultimo={nome:e.name,x:g,dele:d};
+    V8.som('rasga',e.pos.x,e.pos.z,{v:1,rate:.7,ref:6,prio:3});camShake=Math.max(camShake,.3);return g;};
+  /* a vantagem é tirada no começo do golpe, no miolo de tryAttack: o passo à frente que ele dá já não conta, e o golpe que saca a arma antes também vale */
+  F.comeca=w=>{mao=V8.agachado&&!montado()&&!player.swimming?alvos(WEAPONS[w].type==='ranged'?70:6):null;};
+  const _sp=shootProjectile;shootProjectile=function(w){const n=projectiles.length,r=_sp.apply(this,arguments);if(mao)for(let i=n;i<projectiles.length;i++){projectiles[i].furto=mao;projectiles[i].fere=fere(player.weapon);}return r;};
 
   /* ================= O CONSOLE: furtivo ================= */
   const C=V8.console;if(C&&C.C)C.C.furtivo={g:'Teste',d:'mostra a conta do barulho e quem está para notar',u:'furtivo',f:()=>{const P=F.conta(),N=v=>v.toFixed(2).replace('.',',');C.diz('Barulho × '+N(F.K)+': '+Object.entries(P).map(([k,v])=>k+' '+N(v)).join(' · ')+'. Passo ouvido '+N(F.p)+'. Vista × '+N(F.vista)+'.');
