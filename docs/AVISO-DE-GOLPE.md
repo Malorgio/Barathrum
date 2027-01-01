@@ -37,7 +37,7 @@ Tempo, alcance, dano, fôlego e aparo não mudaram: nenhuma tabela de golpes foi
 
 ## Prova
 
-Jogado na nuvem em 01/01, na main (d23fc54) e sem os avisos, com o mesmo roteiro. Fotos em `previas/golpe-sem-aviso/` (as de `previas/aviso-de-golpe/` são do sistema antigo).
+Jogado na nuvem em 01/01, na main (d23fc54) e nesta versão, com o mesmo roteiro, e de novo com o chão escuro de volta. Fotos em `previas/golpe-sem-aviso/` (as de `previas/aviso-de-golpe/` são do sistema antigo).
 
 | Golpe | Dano antes e depois | Instante antes / depois |
 |---|---|---|
@@ -50,5 +50,6 @@ Jogado na nuvem em 01/01, na main (d23fc54) e sem os avisos, com o mesmo roteiro
 | Ogro: de cima, varrida | 90, 65 | 1,62 · 1,20 / 1,62 · 1,21 s |
 | Urso: patada, peso do corpo | 64, 96 | no fim do preparo, igual |
 | A Que Contou os Sinos: golpe; peso da névoa | 64; pega | igual |
+| Guardião da Cripta: esmaga o chão | 84, só medido nesta versão | no fim do preparo |
 
-A diferença de até 0,02 s é o tamanho do quadro. Nenhum erro nas duas versões. Não jogados: as outras lutas (só a legenda e o brilho saíram delas), nem FPS e sensação no Mac.
+A diferença de até 0,02 s é o tamanho do quadro. Nenhum erro nas duas versões. Não jogados: as outras lutas (delas saíram só os sinais, as legendas e o brilho), nem FPS e sensação no Mac.
