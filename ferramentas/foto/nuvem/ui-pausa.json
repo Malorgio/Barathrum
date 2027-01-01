@@ -1,0 +1,76 @@
+{
+"busca": "teste=1",
+"antes": 1500,
+"passos": [
+{
+"n": null,
+"t": 300,
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.tec=(c,k)=>{for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{code:c,key:k||c,bubbles:true,cancelable:true}));};window.cl=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(!e)throw Error('sem '+q);e.click();return e;};await w2(2500);['w:gladio','w:maca','w:arco','w:machado','a:camisaMalha','a:placaEnferrujada','a:couro','p:nasal','p:capuz','p:luvasCouro','p:botasMato','p:capaLa','p:anMula','p:anGuarda','p:gorjal','k:esc_redondo'].forEach(k=>{try{V8.dar(k,1)}catch(e){__er.push(k+e.message)}});for(const[k,n]of[['c:bandage',3],['k:con_curMel',2],['g:lenha',4],['g:minerio',3],['k:carne',2],['c:food',2]])V8.dar(k,n);gainAmmo('arrows','comum',20);gainAmmo('arrows','incendiaria',5);equipWeapon('machado');V8.eq.reserva='arco';equipArmor('camisaMalha');for(const p of['nasal','luvasCouro','botasMato','capaLa','anMula'])if(!V8.emUso(p))V8.vestePeca(p);player.souls=1840;toggleEquip(true);await w2(900);return{corpo:V8.mochila.CORPO().map(c=>c[0]+'='+c[2]).join(' '),mochila:V8.naMochila().length,tudo:V8.bolsa().length,er:__er}"
+},
+{
+"n": null,
+"t": 300,
+"js": "window.pronto=async()=>{const q=document.getElementById('pas');let n=0;for(let i=0;i<220&&(i<6||q&&q.classList.contains('on')||V8.cena||narration.active);i++){n=i;if(q)q.dispatchEvent(new Event('click'));V8.cena=null;await w2(150);}return n};toggleEquip(false);await pronto();return __er"
+},
+{
+"n": "pausa",
+"t": 450,
+"js": "tec('Escape');await w2(500);return{t:document.getElementById('v8pausa').innerText.replace(/\\n+/g,' | '),f:document.activeElement.innerText,er:__er}"
+},
+{
+"n": "ajustes",
+"t": 450,
+"js": "cl('.pz [data-m=ajus]');await w2(300);const r={};const i=document.activeElement;r.f=i.getAttribute('aria-label');const v0=settings.volume;i.value=.5;i.dispatchEvent(new Event('input',{bubbles:true}));r.vol=[v0,settings.volume];tec('ArrowDown');await w2(100);r.f2=document.activeElement.getAttribute('aria-label');V8.poeMix('efeito',.4);r.mix=[V8.mix('efeito'),settings.mix];tec('KeyR','r');await w2(300);r.pad=[settings.volume,V8.mix('efeito')];r.er=__er;return r"
+},
+{
+"n": "ajustes-jogo",
+"t": 450,
+"js": "tec('KeyE','e');tec('KeyE','e');tec('KeyE','e');await w2(200);const r={a:document.querySelector('.pz .ab .on').innerText};const c0=V8.cmd.segura.correr;tec('Enter');r.cor=[c0,V8.cmd.segura.correr];cl('.pz .aj .ln');r.cor.push(V8.cmd.segura.correr);r.t=document.querySelector('.pz .aj').innerText.replace(/\\n+/g,' | ')+[...document.querySelectorAll('.aj output')].map(o=>o.textContent);V8.cmd.segura.correr=true;r.er=__er;return r"
+},
+{
+"n": "teclas",
+"t": 450,
+"js": "tec('Escape');await w2(300);const r={sub:document.getElementById('v8pausa').dataset.sub||0,f:document.activeElement.innerText};cl('.pz [data-m=tecl]');await w2(300);tec('KeyE','e');tec('KeyE','e');await w2(300);r.t=document.querySelector('.tk').innerText.replace(/\\n+/g,' | ');r.h=document.querySelector('.tk').scrollHeight;r.er=__er;return r"
+},
+{
+"n": "teclas-troca",
+"t": 450,
+"js": "const r={};cl('.tk [data-b=armadilha][data-i=\"0\"]');await w2(200);r.p=document.querySelector('.tc.c').innerText;tec('KeyV','v');await w2(200);r.av=document.getElementById('v8av').innerText;cl([...document.querySelectorAll('#v8av button')][0]);await w2(200);r.b=V8.tecla('armadilha')+V8.tecla('acampar');tec('KeyR','r');await w2(200);r.b2=V8.tecla('armadilha')+V8.tecla('acampar');tec('Escape');await w2(200);tec('Escape');await w2(200);r.ab=document.getElementById('v8pausa').classList.contains('open');r.er=__er;return r"
+},
+{
+"n": "caderno-gente",
+"t": 450,
+"js": "for(const id of Object.keys(V8.GENTE).slice(0,9)){const m=V8.memDe(id);m.c=1;}for(const k of Object.keys(LORE).slice(0,5))loreFound.add(k);V8.lidos.add(Object.keys(V8.livros)[1]);for(const k of['lobo','javali','puxa','ogro'])V8.saber&&V8.saber(k,3);V8.saber('h:amarga',3);V8.precosVistos.Aldermere={d:gameDay,p:{peixe:[18,0,gameDay],sal:[19,0,gameDay],minerio:[17,1,gameDay]}};tec('KeyJ','j');await w2(400);tec('ArrowRight');await w2(300);return{pg:V8.caderno.pg(),n:V8.caderno.lista().length,t:document.querySelector('.cad .fi').innerText,er:__er}"
+},
+{
+"n": "caderno-bichos",
+"t": 450,
+"js": "tec('ArrowRight');await w2(2200);return{pg:V8.caderno.pg(),L:V8.caderno.lista().map(q=>q.n+' '+q.r),t:document.querySelector('.cad .fi').innerText.slice(0,300),ov:(f=>[f.scrollHeight,f.clientHeight])(document.querySelector('.cad .fi')),er:__er}"
+},
+{
+"n": "caderno-precos",
+"t": 450,
+"js": "const r={};tec('ArrowRight');await w2(200);r.pr=document.querySelector('.cad .fi').innerText;r.er=__er;return r"
+},
+{
+"n": "caderno-li",
+"t": 450,
+"js": "const r={};tec('ArrowRight');await w2(200);r.pg=V8.caderno.pg();tec('ArrowDown');await w2(200);r.s=document.querySelector('.cad .ln.s').innerText;r.er=__er;return r"
+},
+{
+"n": "mapa",
+"t": 450,
+"js": "tec('KeyE','e');await w2(900);const r={m:document.getElementById('map').classList.contains('open'),ab:document.querySelector('.mpa').innerText};r.er=__er;return r"
+},
+{
+"n": "conversa",
+"t": 450,
+"js": "const r={};toggleMap(false);tec('KeyN','n');await w2(300);r.n=V8.caderno.pg()+document.getElementById('journal').classList.contains('open');tec('KeyN','n');await w2(300);r.n2=document.getElementById('journal').classList.contains('open');openChoice('Marta da Praça','Peixe de hoje. O de ontem eu já comi.',[['Ver o que ela vende',()=>{window.__esc=1}],['[Carisma] Pedir desconto',()=>{window.__esc=2}],['Perguntar da estrada',null],['Ir embora',null]]);await w2(500);r.er=__er;return r"
+},
+{
+"n": null,
+"t": 450,
+"js": "tec('Digit2','2');await w2(200);return{e:window.__esc,ab:document.getElementById('dlgTree').classList.contains('open'),er:__er}"
+}
+]
+}

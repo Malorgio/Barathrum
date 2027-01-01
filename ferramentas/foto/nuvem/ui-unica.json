@@ -1,0 +1,54 @@
+{
+"busca": "teste=1",
+"antes": 1500,
+"passos": [
+{
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.tec=(c,k)=>{for(const t of['keydown','keyup'])(document.activeElement||document.body).dispatchEvent(new KeyboardEvent(t,{code:c,key:k||c,bubbles:true,cancelable:true}));};window.cl=q=>{const e=typeof q==='string'?document.querySelector(q):q;if(!e)throw Error('sem '+q);e.click();return e;};await w2(2500);['w:gladio','w:maca','w:arco','w:machado','a:camisaMalha','a:placaEnferrujada','a:couro','p:nasal','p:capuz','p:luvasCouro','p:botasMato','p:capaLa','p:anMula','p:anGuarda','p:gorjal','k:esc_redondo'].forEach(k=>{try{V8.dar(k,1)}catch(e){__er.push(k+e.message)}});for(const[k,n]of[['c:bandage',3],['k:con_curMel',2],['g:lenha',4],['g:minerio',3],['k:carne',2],['c:food',2]])V8.dar(k,n);gainAmmo('arrows','comum',20);gainAmmo('arrows','incendiaria',5);equipWeapon('machado');V8.eq.reserva='arco';equipArmor('camisaMalha');for(const p of['nasal','luvasCouro','botasMato','capaLa','anMula'])if(!V8.emUso(p))V8.vestePeca(p);player.souls=1840;toggleEquip(true);await w2(900);return{corpo:V8.mochila.CORPO().map(c=>c[0]+'='+c[2]).join(' '),mochila:V8.naMochila().length,tudo:V8.bolsa().length,er:__er}",
+"t": 300,
+"n": "abre"
+},
+{
+"t": 300,
+"js": "window.pronto=async()=>{const q=document.getElementById('pas');let n=0;for(let i=0;i<220&&(i<6||q&&q.classList.contains('on')||V8.cena||narration.active);i++){n=i;if(q)q.dispatchEvent(new Event('click'));V8.cena=null;await w2(150);}return n};const a=document.getElementById('equip').classList.contains('open');await pronto();if(!document.getElementById('equip').classList.contains('open'))toggleEquip(true);await w2(300);return __er"
+},
+{
+"js": "const e=document.querySelector('.iv .gr [data-k=\"a:placaEnferrujada\"]');e.focus();await w2(300);return document.querySelector('.iv .fi').innerText",
+"t": 300,
+"n": "item"
+},
+{
+"js": "V8.invSel('k:con_curMel');await w2(200);tec('Digit9','9');await w2(200);const a=V8.cinto.slice(0,4).map(c=>c.k);tec('Digit7','7');await w2(150);return{a,b:V8.cinto.slice(0,4).map(c=>c.k)}",
+"t": 300,
+"n": "cinto"
+},
+{
+"js": "cl('.iv .co [data-b=\"a2\"]');await w2(200);const t=document.querySelector('.iv .fi').innerText;const n=document.querySelectorAll('.iv .gr .rx').length;return{t,n}",
+"t": 300,
+"n": "casa-vazia"
+},
+{
+"js": "cl('.iv .gr [data-k=\"p:anGuarda\"]');await w2(200);const a=[V8.eq.anel1,V8.eq.anel2];cl('.iv .co [data-b=\"costas\"]');await w2(100);cl('.iv .gr [data-k=\"w:maca\"]');await w2(200);const r=V8.eq.reserva,w=player.weapon;cl('.iv .co [data-b=\"costas\"]');await w2(100);cl('.iv .fi [data-a=\"tira\"]');await w2(150);const r2=V8.eq.reserva||null;const k0=V8.naMochila().length;cl('.iv .gr [data-k=\"a:placaEnferrujada\"]');await w2(200);return{a,r,w,r2,arm:player.armor,mesmoN:k0===V8.naMochila().length,er:__er}",
+"t": 300,
+"n": "vestiu"
+},
+{
+"js": "tec('KeyC','c');await w2(900);const m=V8.mochila.modo();return{m,t:document.querySelector('.iv .fi').innerText,ov:(f=>[f.scrollHeight,f.clientHeight])(document.querySelector('.iv .fi')),er:__er}",
+"t": 300,
+"n": "pessoa"
+},
+{
+"js": "player.hunger=5;player.thirst=5;await w2(1500);cl('.iv .at [data-t=\"agi\"]');await w2(200);return{es:document.querySelector('.iv .es').innerText,ov:(f=>[f.scrollHeight,f.clientHeight])(document.querySelector('.iv .fi'))}",
+"t": 300,
+"n": "pessoa-mal"
+},
+{
+"js": "const r={};const on=()=>['equip','map','journal','special'].filter(i=>document.getElementById(i).classList.contains('open')).join()+'/'+V8.mochila.modo();tec('KeyE','e');await w2(600);r.e1=on();tec('KeyE','e');await w2(600);r.e2=on();tec('KeyE','e');await w2(600);r.e3=on();tec('KeyC','c');await w2(400);r.c=on();tec('KeyI','i');await w2(300);r.i=on();tec('KeyI','i');await w2(400);r.i2=on();tec('KeyC','c');await w2(400);r.c2=on();tec('KeyC','c');await w2(400);r.c3=on();toggleEquip(true);await w2(300);tec('Escape');await w2(300);r.esc=on();r.er=__er;return r",
+"t": 300
+},
+{
+"js": "V8.fogoAzul.abre();await w2(900);return{on:document.getElementById('special').classList.contains('open'),er:__er}",
+"t": 300,
+"n": "azul"
+}
+]
+}

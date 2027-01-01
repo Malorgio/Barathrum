@@ -1,5 +1,7 @@
 # Interface: diagnóstico, proposta e custo
 
+**Este arquivo é história.** O que vale desde 01/01/2027 está em [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md), com a auditoria em [AUDITORIA-INTERFACE.md](AUDITORIA-INTERFACE.md) e as medidas em [DESIGN-SYSTEM.md](DESIGN-SYSTEM.md).
+
 Auditoria feita no jogo rodando, janela de 1280 × 765 pontos (2560 × 1530 pixels). Imagens em `previas/04` e `previas/05` (hoje) e `previas/06` a `10` (proposta). As propostas são estudos em HTML (`docs/estudos`), ainda fora do jogo.
 
 ## O que está errado hoje

@@ -573,8 +573,7 @@ body{font-family:var(--cm-f-ui)}
   </div>
   <div class="menuPanel" id="creditsPanel"><h3>Créditos</h3>
     <p><b>BARATHRUM</b> — um vale que a névoa fechou.</p>
-    <p>Direção, mundo e história: <b>Felipe</b>.<br>
-    Construção: Sascha Vykos, em código e névoa.<br>
+    <p>Roteiro, Criação e Direção por Felipe Malorgio<br>
     Som sintetizado ao vivo. Nenhum feitiço foi usado — só crença, medo e superstição.</p>
     <button class="menuBtn panelBack" style="margin-top:16px">Voltar</button>
   </div>
@@ -8145,8 +8144,7 @@ const wrapAngle=a=>{while(a>Math.PI)a-=Math.PI*2;while(a<-Math.PI)a+=Math.PI*2;r
 /* ---- textos do título ---- */
 {
   const credits=document.querySelector('#creditsPanel p:nth-of-type(2)');
-  if(credits)credits.innerHTML='Direção, mundo e história: <b>Felipe</b>.<br>'+
-    'Construção: Sascha Vykos, em código e névoa.<br>'+
+  if(credits)credits.innerHTML='Roteiro, Criação e Direção por Felipe Malorgio<br>'+
     'Som de gravações reais CC0 (Freesound, creditado no README). '+
     'Fontes Cinzel e Alegreya (OFL). Nenhum feitiço foi usado — só crença, medo e superstição.';
   const how=document.querySelector('#howPanel ul');
