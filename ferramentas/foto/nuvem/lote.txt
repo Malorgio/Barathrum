@@ -1,5 +1,4 @@
-ficha-montaria
-funda
-cabelos
-mira
-comeco
+pega-1p
+pega-3p
+pega-busto
+pega-gente
