@@ -51,7 +51,7 @@ comportas:{
   const ceuD=C3(0xa6c6cc),ceuT=C3(0xd9a070),ceuN=C3(0x6c88b8),cor=C3(0),amb=C3(0),key=C3(0);let kx=0,ky=1,kz=0;
   const AR={galeria:[.9,.012],ossos:[1.25,.006],cisterna:[.62,.0085],fornalha:[1.0,.008],subida:[.9,.010],rodas:[1.1,.007],lodo:[.8,.011],cela:[.8,.010],tunel:[.35,.016]};
   {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const O=T.O,[x,z]=eu(),s=sala(),a=AR[s]||AR.cisterna,d=clamp(dayCycle.daylight??1,0,1),h=dayCycle.hour||12,por=clamp(1-Math.abs(h-18.1)/1.3,0,1)+clamp(1-Math.abs(h-6.3)/1,0,1);
-      cor.copy(ceuN).multiplyScalar(.13).lerp(amb.copy(ceuD).lerp(ceuT,clamp(por,0,1)*.8),ss(0,.75,d));
+      cor.copy(ceuN).multiplyScalar(.19).lerp(amb.copy(ceuD).lerp(ceuT,clamp(por,0,1)*.8),ss(0,.75,d));
       /* o corpo recebe a luz mais forte de perto, do lado de onde ela vem */
       let m=0,bx=0,by=1,bz=0,f=0;const y=P.g.position.y+1.2;if(O)for(const c of O.PL.chama){if(c[3]<4)continue;const dx=c[0]-x,dy=c[1]-y,dz=c[2]-z,l2=dx*dx+dy*dy+dz*dz;if(l2>900)continue;const q=c[3]*O.fogo/(Math.pow(l2,.78)+2);f+=q;bx+=dx*q;by+=dy*q;bz+=dz*q;}
       const rb=hyp(x-PL.rombo[0],z-PL.rombo[1]),dia=s==='cisterna'?2.4*ss(16,4,rb)+.25*ss(60,10,rb):s==='galeria'?1.2*ss(16,0,z):s==='lodo'?.5:0;
