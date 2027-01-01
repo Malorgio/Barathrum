@@ -18,4 +18,4 @@ const perfila=async()=>{const{profile:q}=await d.sendCommand('Profiler.stop');co
  const top=(o,n)=>Object.entries(o).filter(e=>!/^\((root|program|idle)/.test(e[0])).sort((x,y)=>y[1]-x[1]).slice(0,n).map(e=>e[0]+' '+Math.round(e[1])).join(' | ');log('PROPRIO '+top(A,16));log('COM FILHOS '+top(B,40));};
 for(const p of P.passos){let r=null;try{if(p.perfil){await d.sendCommand('Profiler.enable');await d.sendCommand('Profiler.setSamplingInterval',{interval:1000});await d.sendCommand('Profiler.start');}if(p.js)r=await js('(async()=>{'+p.js+'})().catch(e=>"ERRO "+e.message)');if(p.perfil)await perfila();if(p.tecla)await tecla(p.tecla,p.ms);}catch(e){r='FALHA '+e.message;}
  await dorme(p.t||700);if(p.n)await foto(p.n);if(p.v){try{r=await js('(async()=>{'+p.v+'})().catch(e=>"ERRO "+e.message)');}catch(e){r='FALHA '+e.message;}}if(typeof r==='string'&&/^data:image\/png;base64,/.test(r)){fs.writeFileSync(D+'/'+p.g+'.png',Buffer.from(r.slice(22),'base64'));r='png '+r.length;}log((p.n||'-')+' '+(r==null?'':typeof r==='string'?r:JSON.stringify(r)));}
-}catch(e){log('ERRO '+e.stack);}app.quit();});
+log('fim');}catch(e){log('ERRO '+e.stack);}app.quit();});

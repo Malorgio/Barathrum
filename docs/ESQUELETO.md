@@ -145,13 +145,17 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 | cabeça nova no corpo: 4 cabeças, cabeça virada, elmo e capuz | sem vão no pescoço; conferido a olho | bancada |
 | montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
 | fotos e vídeos de antes e depois | na fila da nuvem, lote 53208743385 | falta |
-| draw calls e triângulos | no mesmo lote | falta |
+| corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas tiradas, sem erro no console; **fotos ainda não conferidas** | jogo, nuvem |
+| quadro inteiro | 194 a 196 chamadas de desenho, 868 a 879 mil triângulos; conta do esqueleto, 0,06 a 0,08 ms (sem comparação com o antes) | jogo, nuvem |
 | quadros por segundo | só na tomada | falta |
 
 Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
 
 ## Pendências
 
+- **Da prova conjunta 1 (`previas/conjunto/`), por corrigir:** calça da mulher em farpas por dentro da coxa (achar se é peso da virilha ou a malha da calça); mesma pose de braço com machado, espada e lança; pescoço com gola de malha.
+- **Mão no cabo:** ligar a grossura de `V8.armaCabo(id, y)` (`teste/itens-raros`, 14601ac5) ao fecho dos dedos.
+- **Cabeça nova, por conferir no jogo:** sombra, primeira pessoa, elmos, capuzes e memória ao trocar de rosto.
 - **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
 - Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. O roteiro da prévia está pronto (`joias`, em `gera.py`).
