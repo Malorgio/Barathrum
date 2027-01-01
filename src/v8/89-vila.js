@@ -50,7 +50,7 @@
   const placaM=new THREE.MeshStandardMaterial({map:placaT,roughness:.94,vertexColors:true});
   const luzes=[],gl=tela(64,64,g=>{const q=g.createRadialGradient(32,32,1,32,32,31);q.addColorStop(0,'rgba(255,205,130,1)');q.addColorStop(.2,'rgba(255,150,60,.55)');q.addColorStop(1,'rgba(255,110,30,0)');g.fillStyle=q;g.fillRect(0,0,64,64);}),glM=new THREE.SpriteMaterial({map:gl,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:0});
   const poeObj=(id,x,y,z,ry=0,s=1,rx=0)=>{for(const m of V8.objeto(id).children)em(x,z,m.material).push([m.geometry,M4(x,y,z,rx,ry,0,s,s,s),1]);};
-  const lampiao=(x,y,z,ry)=>{poeObj('lampiao',x,y-.42,z,ry,.9);const s=new THREE.Sprite(glM);s.position.set(x,y-.24,z);s.scale.setScalar(.9);s.userData.keep=true;scene.add(s);luzes.push(s);};
+  const lampiao=(x,y,z,ry)=>{if(V8.planta&&V8.planta.fora(x,z))return;poeObj('lampiao',x,y-.42,z,ry,.9);const s=new THREE.Sprite(glM);s.position.set(x,y-.24,z);s.scale.setScalar(.9);s.userData.keep=true;scene.add(s);luzes.push(s);};
   for(const g of PORTOES){const fx=Math.sin(g.ry),fz=Math.cos(g.ry),lx=fz,lz=-fx,H=g.w/2+1.05,P=(a,f=0)=>[g.x+lx*a+fx*f,g.z+lz*a+fz*f],y0=h_(g.x,g.z),mad=em(g.x,g.z,madF),lado=V(lx,0,lz),frente=V(fx,0,fz);
     const pe=(a,f,y)=>{const[x,z]=P(a,f);return V(x,y,z);};
     const pilar=(a,alt,l=1.0)=>{const[x,z]=P(a),b=h_(x,z)-.35,n=Math.round((alt+.35)/.38);for(let j=0;j<n;j++){const q=j%2,o=l*.25;for(const s of[-1,1]){const[u,w]=q?[P(a+s*o),[l*.5,l]]:[P(a,s*o),[l,l*.5]];bl(u[0],b+(j+.5)*.38,u[1],w[0],.38,w[1],g.ry,.66+.28*j/n);}}bloqueia(x,z,l*.58);return b+n*.38;};
@@ -66,7 +66,7 @@
     else if(g.id==='ukhumar'){for(const s of[-1,1]){const[x,z]=P(s*(H+.25));mega(x,z,1.25,4.4,.95,g.ry,0,s*.03,.8);bloqueia(x,z,.72);}const[x,z]=P(0);em(x,z,megaM).push([V8.blocoG,M4(x,y0+3.45,z,0,g.ry,.02,H*2+2.0,.85,1.05),.86]);pende(0,y0+3.02,1.4);const p=pe(H-.5,0,y0+2.9);lampiao(p.x,p.y,p.z,g.ry);}
     else{for(const s of[-1,1]){const[x,z]=P(s*(H+.2));mega(x,z,1.1,s>0?4.6:2.6,.85,g.ry,0,s>0?-.07:.12,.75);bloqueia(x,z,.66);}const[x,z]=P(-H-2.2,1.2);em(x,z,megaM).push([V8.blocoG,M4(x,h_(x,z)+.25,z,.12,g.ry+.5,1.45,.8,2.6,.8),.7]);bloqueia(x,z,.8);const p=pe(H-.25,.5,y0+2.4);pau(mad,pe(H+.3,.5,y0+2.45),pe(H-.45,.5,y0+2.45),.09,.09,.7,{lado:V(0,1,0)});lampiao(p.x,p.y,p.z,g.ry);}
     /* o nome do caminho, na altura do olho, do lado de dentro e de fora */
-    {const cand=[1,-1].flatMap(sd=>[3.2,4.4].map(f=>pe(sd*(g.w/2+1.9),f,0))),livre=q=>!casaPerto(q.x,q.z,1.8)&&!noMuro(q.x,q.z)&&!bate(q.x,q.z,.9)&&ruaD(q.x,q.z)>.9,p=cand.find(livre)||cand[0];V8.placa(p.x,p.z,[{nome:NOME[g.id],para:g.ry},{nome:'A Fogueira',para:g.ry+Math.PI}],{ry:g.ry});}}
+    {const cand=[1,-1].flatMap(sd=>[3.2,4.4].map(f=>pe(sd*(g.w/2+1.9),f,0))),livre=q=>!casaPerto(q.x,q.z,1.8)&&!noMuro(q.x,q.z)&&!bate(q.x,q.z,.9)&&ruaD(q.x,q.z)>.9,p=cand.find(livre)||cand[0];if(!(V8.planta&&V8.planta.fora(p.x,p.z)))/* portão da vila velha: no meio da cidade nova não aponta para nada */V8.placa(p.x,p.z,[{nome:NOME[g.id],para:g.ry},{nome:'A Fogueira',para:g.ry+Math.PI}],{ry:g.ry});}}
 
   /* ================= O ANEL: POSTE, BRAÇO, SINO ================= */
   {const L=[];for(let i=0;i<ANEL.length;i++){const a=ANEL[i],b=ANEL[(i+1)%ANEL.length],n=Math.max(1,Math.round(hyp(b[0]-a[0],b[1]-a[1])/1.2));for(let k=0;k<n;k++)L.push([mix(a[0],b[0],k/n),mix(a[1],b[1],k/n),Math.atan2(b[0]-a[0],b[1]-a[1])]);}

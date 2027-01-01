@@ -17,7 +17,7 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 ## Status em 01/01/2027
 
-App instalado: `3171a7fc`, em 01/01/2027.
+App instalado: `58acdb22`, em 01/01/2027, 17h04.
 
 ### O que entrou desde o app de 29/12 (`5851a786`)
 
@@ -27,13 +27,14 @@ App instalado: `3171a7fc`, em 01/01/2027.
 - **Mundo:** ciclo de dia e noite de 90 minutos em oito fases; sol e lua dentro do céu; Aldermere do rio é a única; relevo sem paredão na beira dos setores; Portão das Pedras em morro baixo; chão de Aldermere sem manchas da vila velha.
 - **Som:** trilha por lugar e hora, música de luta em quatro degraus com tema de chefe, som de descoberta de terra nova.
 - **Fluidez:** teto de 30 quadros, para a placa esquentar menos (falta medir no M1).
-- **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. Falta medir o FPS no M1. Ainda não está no app instalado.
+- **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. A da capela ficou sem espada, por ordem dele. No app instalado desde 01/01. Falta medir o FPS no M1.
 - **Consertos de 01/01:** as construções da Vila do Nevoeiro voltaram a aparecer; `V8.casas`, a lista de casas da cidade, tinha sido coberta pela ficha nova e quebrava o minimapa e a checagem de casa em Aldermere (`89zt2`; a tabela da ficha agora é `V8.casasFicha`).
 
 ### Em obra, em rascunho no GitHub (não pegar; fora da `main`)
 
 | Pedido | O que traz | Falta |
 |---|---|---|
+| `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): inventário, loja, janela pequena e barra de 12 casas, com o visual aprovado por ele | Provas em foto e teclas; prévia da criação e das outras telas; só vai à `main` por ordem dele |
 | #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
 | #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
 | #48 `visual/anti-pisca` | chão miúdo e árvores que crescem em vez de pipocar | olhar no Mac |
