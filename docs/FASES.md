@@ -17,6 +17,8 @@ Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer 
 
 ## Status em 01/01/2027
 
+App instalado: `3171a7fc`, em 01/01/2027.
+
 ### O que entrou desde o app de 29/12 (`5851a786`)
 
 - **Interface:** HUD de dez casas sem massa; vida, fôlego e armadura no canto de baixo; minimapa com botões e ícones próprios; loja igual ao inventário; ficha com 13 casas de equipamento no lugar do boneco; tela de morte só com a frase e a névoa.
