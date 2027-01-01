@@ -1,2 +1,1 @@
-nev-espera
-nev-volta
+novo-nevoeiro
