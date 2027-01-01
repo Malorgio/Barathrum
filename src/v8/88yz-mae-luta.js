@@ -34,7 +34,7 @@ if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
     para(x,z){return volta(Math.atan2(x-this.x,z-this.z)-this.yaw);}
     som(n,o){V8.som(n,this.x,this.z,o);}
     /* gemido de choro, feito com os sons que o jogo já tem */
-    chora(v=.8,r=1){this.som('gane',{v,rate:.42*r*sorte(.95,1.05),ref:10,prio:2,legenda:'um choro, na água'});this.som('gargarejo',{v:v*.6,rate:.6*r,ref:8});}
+    chora(v=.8,r=1,leg='um choro, na água'){this.som('gane',{v,rate:.42*r*sorte(.95,1.05),ref:10,prio:2,legenda:leg});this.som('gargarejo',{v:v*.6,rate:.6*r,ref:8});}
     nasce(){larga(this);const some=!!L.fim;Object.assign(this,{x:C0.X,z:C0.Z,yaw:2.4,est:some?'ausente':'ilha',clip:null,modo:'ilha',t:0,ant:null,bl:0,bd:.3,p:null,mo:{},feito:{},K:null,inc:99,cd:{chama:3},tP:0,soma:0,sen:0,longe:99,foge:0,ov:OVOS.map((o,i)=>({i,v:o[3],hp:42,s:o[3]}))});for(let i=0;i<OVOS.length;i++)OV.uOv.value[i]=OVOS[i][3];
       this.C.g.visible=!some;if(some)return;this.e=entidade(this,{name:L.terra?V8.nomeTerra(NOME,L.terra):NOME,hp:HP,maxHp:HP,souls:320,posture:1e6});enemies.push(this.e);this.poe(0);}
     posa(){const m=this.MO[this.clip||this.modo],p=m.f(m.laco?this.t%m.dur:Math.min(this.t,m.dur));return this.bl>0&&this.ant?li(this.ant,p,ss(0,1,1-this.bl/this.bd)):p;}
@@ -53,7 +53,7 @@ if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
     /* ================= DECIDIR ================= */
     /* 0 a 1: quanto a água conta de quem pisa nela */
     sente(d){const p=player.pos;if(player.dead||player.zone!==Zn||!noCharco(p.x,p.z))return false;return V8.furtivo.sente(this.e,d,0,3,4,40)>0;}
-    acorda(){if(this.est!=='ilha'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.toca('desperta',.3);V8.calaT=2.5;V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(this.est!=='ilha'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.K={x:player.pos.x,z:player.pos.z};this.inc=0;this.toca('desperta',.3);V8.calaT=2.5;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=H(p.x-this.x,p.z-this.z)/RG,cl=this.clip;this.longe=d*RG;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*8);for(const n in this.cd)this.cd[n]-=dt;
       const s=this.sente(d);if(s){this.K={x:p.x,z:p.z};this.inc=0;L.sentiu++;}else this.inc+=dt;
       if(cl){this.golpe(cl,dt,d);if(this.clip===cl&&this.t>=this.MO[cl].dur-.02)this.fim(cl);}
@@ -69,7 +69,7 @@ if(V8.charcoMae&&V8.mae)V8.molde('mae',COPIA=>{
       if(this.inc<1.6&&dk<3.9){if(Math.abs(a)>.5){this.gira(ca,62,dt);this.segue('vigia');return;}const perto=dk<2.75;if(perto){this.ataca('tapa');return;}if(!(this.cd.puxa>0)){this.cd.puxa=3.2;this.ataca('puxa');return;}}
       if(dk<2.3||this.inc>5){this.segue('vigia');return;}
       this.anda(ca,dk>6&&this.inc<2.5?'surto':'arrasta',dt,dk>6?58:46);}
-    ataca(n){this.toca(n,.16);if(n==='tapa')this.chora(.7,1.15);else this.som('bolhas',{v:.7,rate:.7,ref:6});}
+    ataca(n){this.toca(n,.16);if(n==='tapa')this.chora(.7,1.15,'');else this.som('bolhas',{v:.7,rate:.7,ref:6});}
     pt(n){return this.C.pos[n].clone().applyMatrix4(this.C.g.matrixWorld);}
     golpe(cl,dt,d){const t=this.t,F=this.feito,K=this.K||player.pos,p=player.pos;
       if(cl==='desperta'){if(!F.a&&t>.8){F.a=1;this.som('golfada',{v:.9,rate:.55,ref:9});}if(!F.b&&t>1.75){F.b=1;this.chora(1,.9);camShake=Math.max(camShake,d<9?.12:0);}if(t>.8&&t<2.2&&Math.random()<dt*22){const a=sorte(0,6.28),[x,z]=this.mun(Math.cos(a)*1.4,Math.sin(a)*1.6-.3);C0.espirra(x,z,.35);}return;}

@@ -18,9 +18,8 @@ lugares:if(V8.alagado&&V8.alagado.forma&&V8.junta){
   const solta=(id,ob)=>{if(!ob.length)return;let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const o of ob){a=Math.min(a,o.x-o.r);b=Math.max(b,o.x+o.r);c=Math.min(c,o.z-o.r);d=Math.max(d,o.z+o.r);}V8.solidosLonge.set('alag:'+id,{x0:a,x1:b,z0:c,z1:d,l:ob});};
   const lugar=(L,tipo,r)=>{PLACES.push({id:L.id,name:L.n,x:L.x,z:L.z,r:r||16});V8.lugarTipo[L.id]=tipo;if(V8.lugaresBussola)V8.lugaresBussola.push({id:L.id,x:L.x,z:L.z});};
   const SX=[0,1,2,3].map(i=>pedra(1501+i*31,[.5,.42,.46],{n:3,topo:.8,cortes:7,musgo:.15}));
-  const fogo=(L,x,z,ped,mad)=>{const y=groundH(x,z),r=rnd(Math.abs(L.x|0));for(let k=0;k<10;k++){const a=(k+r()*.4)/10*6.283;ped.push([SX[k%4],M4(V(x+Math.cos(a)*.60,y-.08,z+Math.sin(a)*.60),0,r()*6,0,.62,.62,.62),.5+r()*.2]);}
-    for(let k=0;k<6;k++){const a=k*1.047+r()*.4;mad.push(viga(V(x+Math.cos(a)*.42,y+.05,z+Math.sin(a)*.42),V(x-Math.cos(a)*.04,y+.30+r()*.08,z-Math.sin(a)*.04),.065,.045,.14));}
-    const f={id:L.id,x,z,g:null,h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1};V8.fogueiras.push(f);V8.chama({x,y:y+.10,z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});L.fogo=f;
+  const fogo=(L,x,z,ped,mad)=>{const y=groundH(x,z);const g=V8.corpoFogueira(.64,Math.abs(L.x|0)+31,{alt:V8.chaoFogueira(x,z,y)});g.position.set(x,y,z);raiz.add(g);
+    const f={id:L.id,x,z,g:null,h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1,y0:y};V8.fogueiras.push(f);V8.chama({x,y:y+.10,z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});L.fogo=f;
     addInteract('vila',x,z,2.8,'Descansar — '+L.n[0].toUpperCase()+L.n.slice(1),()=>restAt(x,z,L.n));return f;};
   const lados=L=>{const c=Math.cos(L.yaw),s=Math.sin(L.yaw);return(x,y,z)=>{const X=L.x+x*c+z*s,Z=L.z-x*s+z*c;return V(X,groundH(X,Z)+y,Z);};};
   const ACH=A.achados=[];/* 89zs põe no fim da lista: o save guarda o número de cada um */

@@ -55,6 +55,7 @@ progressao:{
     if(V8.recarga&&(k==='int'||k==='agi'))L.push(...V8.recarga.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
     if(k==='car')L.push(linha('','Preços','desconto na conversa de balcão',vai(N1(clampV((ef(a.car)-10)*.48,-15,45)),N1(clampV((ef(b.car)-10)*.48,-15,45)),'%'),'sq'));
     if((k==='agi'||k==='per')&&V8.furtivo)L.push(linha('','Barulho do passo','quanto os inimigos ouvem',vai(Math.round(V8.furtivo.porAtributo(a)*100),Math.round(V8.furtivo.porAtributo(b)*100),'%'),'sq'));
+    if(k==='agi'&&V8.furtivo)L.push(linha('','Golpe furtivo','agachado, em quem não notou',vai('×'+N1(V8.furtivo.fere(player.weapon,a)),'×'+N1(V8.furtivo.fere(player.weapon,b))),'sq'));
     if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.3*ef(a.sor)),N1(3+.3*ef(b.sor)),'%'),'sq'));
     const W=[...ownedWeapons].filter(w=>WEAPONS[w]&&(G.regra(w).p===k||G.regra(w).g[k])).sort((x,y)=>mao.includes(y)-mao.includes(x)||(G.falta(x,a)>0)-(G.falta(y,a)>0)||G.dano(y,a)-G.dano(x,a));
     for(const w of W.slice(0,4-L.length)){const r=G.regra(w),f=G.falta(w,a),on=w===player.weapon?'na mão direita':w===V8.maoE?'na mão esquerda':'na mochila',n=WEAPONS[w].name.split(', ')[0]+(V8.reforco[w]?' +'+V8.reforco[w]:'');
@@ -91,26 +92,17 @@ progressao:{
 
   /* ================= FOGUEIRA AZUL ================= */
   const AZ=[{x:-4095.9,z:387.7,em:'Vila do Nevoeiro'},{...(V8.ALDRIO?{x:-151,z:-40}:{x:120.8,z:-101.9}),em:'Aldermere'},{x:-293.9,z:2117.1,em:'Salmoura'},{x:-6951.3,z:318.1,em:'Derradeira'},{x:-4138,z:-2720.6,em:'Ferrugal'},{x:4389.6,z:-2662.6,em:'Aurelia'},{x:1712.9,z:-3125.1,em:'Hrafnvik'},{x:4603.6,z:2540.1,em:'Ukhumar'}],NOMEF='a fogueira azul',grupos=[];
-  const FM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{t:V8.uTime,g:{value:1}},vertexShader:`attribute vec4 o;varying vec2 u;varying float s,q;void main(){u=uv;s=o.w;q=o.z;vec4 m=viewMatrix*modelMatrix*vec4(o.x,o.y,0.,1.);vec3 up=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;float h=q>.5?5.5:o.w;m.xyz+=vec3(1.,0.,0.)*position.x*h*(q>.5?1.:.95)+up*(position.y+(q>.5?0.:.5))*h*(q>.5?1.:1.5);gl_Position=projectionMatrix*m;}`,
-   fragmentShader:`varying vec2 u;varying float s,q;uniform float t,g;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-    void main(){if(q>.5){float r=length(u-.5)*2.,a=pow(max(0.,1.-r),2.4)*(.30+.05*sin(t*2.3));gl_FragColor=vec4(vec3(.10,.30,.95)*a*g,a);}else{
-     vec2 p=vec2((u.x-.5)*2.,u.y);float tt=t*1.35+s*31.;float k=n(vec2(p.x*2.6+s*9.,p.y*2.2-tt))*.62+n(vec2(p.x*5.6,p.y*4.6-tt*1.6))*.38;p.x+=(k-.5)*.85*p.y;float w=mix(.62,.05,pow(p.y,.8))*(.75+.5*k),b=smoothstep(w,w*.25,abs(p.x))*smoothstep(1.02,.35,p.y+k*.42)*smoothstep(0.,.07,p.y);
-     vec3 c=mix(vec3(.02,.10,.75),vec3(.16,.48,1.),smoothstep(.15,.75,b));c=mix(c,vec3(.50,.76,1.),smoothstep(.78,1.,b)*smoothstep(.5,.1,p.y));gl_FragColor=vec4(c*b*1.15*g,b);}
-     #include <tonemapping_fragment>
-     #include <colorspace_fragment>
-    }`});
-  const fg=new THREE.InstancedBufferGeometry();{const q=new THREE.PlaneGeometry(1,1);fg.setIndex(q.index);fg.setAttribute('position',q.attributes.position);fg.setAttribute('uv',q.attributes.uv);fg.setAttribute('o',new THREE.InstancedBufferAttribute(new Float32Array([0,.10,0,1.45, .20,.08,0,.85, -.22,.08,0,.95, 0,.8,1,1]),4));fg.instanceCount=4;fg.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,.8,0),4);}
-  const azM=new THREE.MeshBasicMaterial({color:0x2f6bd8});
-  const faz=q=>{const g=new THREE.Group(),R=V8.rnd(Math.round(Math.abs(q.x)*7+Math.abs(q.z))+5),ped=[],mad=[],M=(x,y,z,a=0,b=0,c=0,s=1,u=1,v=1)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(a,b,c)),new THREE.Vector3(s,u,v));
-    for(let i=0;i<11;i++){const a=i/11*6.283+R()*.2,s=.20+R()*.12;ped.push([V8.boulder,M(Math.cos(a)*.95,s*.3,Math.sin(a)*.95,R()*.5,R()*6,R()*.5,s*1.1,s*.82,s),.30+R()*.3]);}
-    /* uma laje em pé, sem letra: quem acendeu não assinou */ped.push([V8.boulder,M(-.15,.34,-1.55,.10,1.1,.05,.36,.78,.19),.26]);
-    for(let i=0;i<6;i++){const a=i*1.047+R()*.5,c=new THREE.CylinderGeometry(.045,.075,.72,7);mad.push([c,M(Math.cos(a)*.27,.17,Math.sin(a)*.27,0,-a,1.12),.10+R()*.08]);}
-    for(const[L,m]of[[ped,V8.rockM],[mad,V8.toraM||V8.rockM]]){const o=V8.junta(L,m,'fogo');scene.remove(o);g.add(o);}
-    const br=new THREE.Mesh(new THREE.CircleGeometry(.42,18),azM);br.rotation.x=-Math.PI/2;br.position.y=.07;g.add(br);const f=new THREE.Mesh(fg,FM);f.renderOrder=6;g.add(f);
-    const li=new THREE.PointLight(0x4c8cff,15,17,1.6);li.position.y=1;li.userData.sombra=true;V8.regLuz&&V8.regLuz(li);g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
-  let forte=0,tv=0;const poeAzul=q=>{const g=faz(q);grupos.push({q,g,certo:false});BONFIRES.push({x:q.x,z:q.z,name:NOMEF,azul:true});addInteract('vila',q.x,q.z,3.4,'Sentar junto do fogo azul',()=>restAt(q.x,q.z,NOMEF));obstacles.push({x:q.x,z:q.z,r:.75});};
+  let forte=0,tv=0;
+  const faz=q=>{const g=new THREE.Group(),R=V8.rnd(Math.round(Math.abs(q.x)*7+Math.abs(q.z))+5),ped=[],M=(x,y,z,a=0,b=0,c=0,s=1,u=1,v=1)=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(a,b,c)),new THREE.Vector3(s,u,v));
+    
+    /* uma laje em pé, sem letra: quem acendeu não assinou */ped.push([V8.boulder,M(-.22,.42,-1.72,.10,1.1,.05,.34,.86,.15),.42]);
+    {const o=V8.junta(ped,V8.rochaM,'fogo');scene.remove(o);g.add(o);}
+    const y=floorYAt('vila',q.x,q.z),cf=V8.corpoFogueira(.95,Math.round(Math.abs(q.x)*7+Math.abs(q.z))+5,{az:true,alt:V8.chaoFogueira(q.x,q.z,y)});g.add(cf);
+    V8.chama({o:cf,dy:.12,h:1.05,tipo:2,fumo:.12,brasa:true,corpo:4,azul:true,forca:()=>1+forte*.35,exp:.7,fo:null});
+    const li=new THREE.PointLight(0x5c92ff,7.5,16,1.5);li.position.y=1.15;li.userData.sombra=true;V8.regLuz&&V8.regLuz(li);g.add(li);g.traverse(o=>{o.userData.keep=true;});g.userData.li=li;g.position.set(q.x,floorYAt('vila',q.x,q.z),q.z);g.visible=false;scene.add(g);return g;};
+  const poeAzul=q=>{const g=faz(q);grupos.push({q,g,certo:false});BONFIRES.push({x:q.x,z:q.z,name:NOMEF,azul:true});addInteract('vila',q.x,q.z,3.4,'Sentar junto do fogo azul',()=>restAt(q.x,q.z,NOMEF));obstacles.push({x:q.x,z:q.z,r:.75});};
   AZ.forEach(poeAzul);
-  {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);forte=Math.max(0,forte-dt*.5);FM.uniforms.g.value=1+forte*2;if((tv-=dt)>0)return;tv=.4;for(const f of grupos){const d=player.zone==='vila'?H(player.pos.x-f.q.x,player.pos.z-f.q.z):1e9;f.g.visible=d<420;if(d<90&&!f.certo){f.g.position.y=floorYAt('vila',f.q.x,f.q.z);f.certo=true;}for(const c of f.g.children)if(c.isMesh&&c.material!==FM)c.visible=d<140;f.g.userData.li.intensity=15*(1+forte*1.5);}};}
+  {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);forte=Math.max(0,forte-dt*.5);if((tv-=dt)>0)return;tv=.4;for(const f of grupos){const d=player.zone==='vila'?H(player.pos.x-f.q.x,player.pos.z-f.q.z):1e9;f.g.visible=d<420;if(d<90&&!f.certo){f.g.position.y=floorYAt('vila',f.q.x,f.q.z);f.certo=true;}for(const c of f.g.children)if(!c.isLight)c.visible=d<140;f.g.userData.li.intensity=4.6*(1+forte*1.5)*V8.treme(f.q.x*.1);}};}
   const aqui=()=>typeof bfSpot!=='undefined'&&BONFIRES.some(b=>b.azul&&H(b.x-bfSpot.x,b.z-bfSpot.z)<1);
   {const o=openBonfire;openBonfire=function(){o();if(!aqui())return;const L=$('bfList'),b=document.createElement('button');b.className='bfBtn';b.dataset.bf='azul';b.innerHTML='<span class="ic">✦</span><span><b>'+(player.pontos?'Lembrar o que aprendeu':'Oferecer Lume ao fogo')+'</b><small>'+(player.pontos?player.pontos+' pontos esperam por você.':player.level<99?'Ele pede '+G.custo(player.level).toLocaleString('pt-BR')+'. Você tem '+Math.floor(player.souls).toLocaleString('pt-BR')+'.':'Não há mais o que aprender.')+'</small></span>';b.onclick=()=>V8.fogoAzul.abre();L.insertBefore(b,L.firstElementChild);b.focus();};}
   V8.fogoAzul={lista:AZ,poe:poeAzul,/* ensaio: mostra a fogueira noutro ponto, sem mexer na lista */move(i,x,z){const f=grupos[i];f.g.position.set(x,floorYAt('vila',x,z),z);f.q={x,z};f.certo=true;},abre(){closeBonfire();az=true;novo={...player.at};toggleSpecial(true);},clarao(){forte=1;},poePonto:poe,entrega,estado:()=>({az,novo,postos:postos(),pode:cabe(),preco:preco()}),sel:k=>{sel=k;desenha();}};
