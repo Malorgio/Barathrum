@@ -31,9 +31,11 @@ jobs:
           cp mac/preload-novo.js "$N/app/preload.js"; cp mac/app/index.html "$N/app/index.html"
           echo '{"name":"barathrum","version":"6.0.0","main":"app/main.js"}' > "$N/package.json"
           ls -a "$N/app"; ls "$HOME/Library/Application Support/Barathrum" 2>/dev/null || echo '>> sem perfil anterior'
+          if [ "${{ matrix.nome }}" = pagina ]; then DIAG="$RUNNER_TEMP/diag" "$RUNNER_TEMP/e/node_modules/.bin/electron" ferramentas/foto/padroes.js 2>/dev/null | grep '^>>' || true; fi
           for vez in 1 2; do
-            "$RUNNER_TEMP/e/node_modules/.bin/electron" "$N" --remote-debugging-port=9333 --use-mock-keychain >/dev/null 2>&1 & P=$!
+            "$RUNNER_TEMP/e/node_modules/.bin/electron" "$N" --remote-debugging-port=9333 --use-mock-keychain >"$RUNNER_TEMP/saida.txt" 2>&1 & P=$!
             node ferramentas/foto/zero.js "${{ matrix.nome }}-$vez" 240 $([ $vez = 2 ] && echo mundo) || true
             pkill -P $P || true; kill $P 2>/dev/null || true; wait $P 2>/dev/null || true; sleep 2
+            sed 's/^/>> SAIDA /' "$RUNNER_TEMP/saida.txt" | cut -c1-240 | head -12
             sed "s/^/>> LOG$vez /" "$N/barathroll-log.txt" | grep -v 'itens/' | cut -c1-300 | head -70
           done

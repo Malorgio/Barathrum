@@ -516,17 +516,20 @@ function createWindow(){
     try{const b=fs.readFileSync(local);log('dados ponte: '+rel+' '+b.length+' bytes');return 'data:'+mime+';base64,'+b.toString('base64');}
     catch(err){log('dados ponte falhou: '+rel+' '+err.message);return null;}
   });
-  /* em file:// o Chromium lê o primeiro trecho como máquina e o ignora: com
-     'file://*/dados/*' só casava uma pasta /dados na raiz do disco, nenhum
-     pedido do jogo passava por aqui e nada do cache chegava à página */
-  session.defaultSession.webRequest.onErrorOccurred({urls:['file:///*/dados/*']},det=>{
+  /* sem filtro de endereço: com 'file://*/dados/*' nenhum pedido do jogo
+     passava por aqui, e nada do cache chegava à página. Quem separa é doJogo */
+  const doJogo=u=>u.startsWith('file:')&&u.includes('/dados/');
+  session.defaultSession.webRequest.onErrorOccurred(det=>{
+    if(!doJogo(det.url))return;
     log('dados erro: '+det.error+' '+det.resourceType+' '+det.url.split('/dados/').pop());
   });
-  session.defaultSession.webRequest.onCompleted({urls:['file:///*/dados/*.js']},det=>{
+  session.defaultSession.webRequest.onCompleted(det=>{
+    if(!doJogo(det.url))return;
     const rel=det.url.split('/dados/').pop().split('?')[0];
-    if(rel&&!rel.includes('/'))log('dados js: '+rel+' status='+det.statusCode);
+    if(rel.endsWith('.js')&&!rel.includes('/'))log('dados js: '+rel+' status='+det.statusCode);
   });
-  session.defaultSession.webRequest.onBeforeRequest({urls:['file:///*/dados/*']},(det,cb)=>{
+  session.defaultSession.webRequest.onBeforeRequest((det,cb)=>{
+    if(!doJogo(det.url))return cb({});
     let rel,reqPath;try{reqPath=decodeURIComponent(new URL(det.url).pathname);rel=reqPath.split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
     if(!rel||rel.includes('..'))return cb({});
     const local=completo(rel);
