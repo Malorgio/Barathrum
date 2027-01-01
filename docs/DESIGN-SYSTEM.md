@@ -1,5 +1,7 @@
 # Design system do Barathrum
 
+**01/01/2027:** inventário, loja, janela pequena e barra de 12 casas seguem a prévia aprovada por Felipe ([fotos](../previas/interface-total/)). Peças e medidas em `src/v8/89zzzy2-telas.js`. Está no branch de teste `interface/redesenho`; as outras telas ainda esperam prévia.
+
 31/12/2026. Tirado das telas que Felipe aprovou (inventário de 31/12, HUD da barra inferior, título e pausa). Nada aqui é desenho novo: são os valores que já estavam espalhados pelos módulos, com nome. Tokens em `src/v8/00e-ui.js` (variáveis `--b-*`); componentes em `src/v8/89zzzy-sistema-interface.js`, que carrega depois de todos os `89zzz*`.
 
 Regra: tela nova ou ajuste lê os tokens. Número solto numa tela (cor, espaço, tamanho) é defeito.
@@ -40,25 +42,27 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 |---|---|
 | Tela de página (inventário, personagem, loja) | 1440 × 900, encolhe ou cresce inteira com a janela (`--b-escala`) |
 | Margem lateral da página | 131 px dos dois lados |
-| Casa de item | 92 px, intervalo de 9 px, grade de 6 colunas: 597 px |
+| Casa de item (`.tl .ca`) | vidro escuro em gradiente, fio de 1 px, sombra por dentro; ícone em 86 %. Vazia: mais clara e sem nada dentro. Foco e escolhida: contorno de 2 px e brasa atrás. Sem uso agora: ícone a 38 % |
+| Fita de uso | 3 px dourados na borda da casa: direita = mão direita, esquerda = mão esquerda, embaixo = cinto, em cima = vestido |
 | Ficha | 526 × 722 px, alinhada em cima com a grade (125) e embaixo com o cinto (847) |
-| Casa da HUD | 5 u (u = 1 % da altura da janela: 45 px em 900), intervalo de 0,5 u; 10 casas, de 1 a 0 |
+| Casa da HUD | 48 px (5,33 u; 1 u = 1 % da altura da janela), intervalo de 5 px, a 46 px da base; 12 casas: `1234567890-=` |
 | Título de página | Alegreya 38/44 em todas as telas (decisão de Felipe, 31/12); Cinzel só no logo, no nome do lugar do loading e nas cartas |
-| Nome na ficha | Alegreya 42/48 (inventário), 38/44 (loja, que tem mais linhas) |
+| Nome na ficha | Alegreya 40/46; 32/37 quando passa de 24 letras |
 | Corpo | Alegreya 17 |
 | Legenda | Alegreya 13 |
-| Número em casa (quantidade, preço) | Alegreya Sans 600, 16 (14 no preço da loja) |
+| Número em casa (quantidade, preço) | Alegreya Sans 600, 16/18, igual no inventário e na loja |
 
 ## Componentes
 
 | Componente | Como é |
 |---|---|
 | Casa de item | `--b-casa`, contorno 1 px `--b-casa-borda`; ícone em 86 % (7 % de respiro); vazia em `--b-casa-vazia`; escolhida com contorno 2 px `--b-casa-sel` e brilho de 22 px |
-| Casa reservada (montaria, Lume) | a casa do cinto, com o mesmo contorno dourado; não arrasta, não recebe, não esvazia |
-| Vida e fôlego | canto de baixo à esquerda, com o topo da vida no topo das casas: vida de 23 × 1,4 u, fôlego de 18,4 × 0,8 u, 0,55 u entre elas. Cor lisa, fio de 1 px, sem ícone, textura ou sombra. Crescem com nível e item até 1,9 vez e param antes das casas. Armadura e estados ficam na ficha (C) |
-| Casa da HUD | a mesma casa em 5 u; ícone em 82 %; quantidade no canto de baixo à direita; número da tecla embaixo, fora da casa e nunca cortado |
-| Ficha | painel `--b-painel`; arte em cima, nome, linha de raridade e jeito, números ou linhas, fio, texto de história; ação presa embaixo |
-| Modal de compra e venda | caixa pequena no centro, sem véu e sem losango; Sim e Não, o botão em foco com fio dourado; Esc, Não e clique fora cancelam sem mexer em nada |
+| Casa reservada (montaria, Lume) | as duas últimas do cinto, no inventário, na loja e nas teclas `-` e `=`; não arrasta, não recebe, não esvazia. Clicar na montaria chama |
+| Vida, fôlego e armadura | canto de baixo à esquerda: 250 × 11, 200 × 8 e 160 × 6 px em 900; crescem com nível e item e param antes da barra |
+| Estado do corpo | círculo de 32 px em cima da vida, até sete, o grave primeiro e com anel vermelho |
+| Casa da HUD | vidro escuro; vazia mais translúcida; o que está em uso tem contorno claro; número da tecla embaixo, nunca cortado |
+| Ficha (`.tl .fi`) | uma só para inventário e loja: arte, nome, tipo, três números com a diferença para o que está em uso (verde ganha, vermelho perde), uma linha prática, a história e um botão. A arte cede altura quando o texto é longo |
+| Janela pequena (`V8ui.pergunta`) | uma só para comprar, vender, consertar, reforçar e jogar fora. Diz quanto custa e quanto sobra; em pilha, − e + ou ↑ ↓. Esc, Cancelar e clique fora desistem. Quando o ato é perda, o foco nasce no Cancelar |
 | Aba | texto com fio dourado embaixo da escolhida |
 | Botão de texto (`.v8b`) | texto, fio embaixo no foco; destrutivo só com confirmação |
 | Legenda e fala | sem caixa; o texto fica acima da barra da HUD e o escurecido nasce na base da tela, por trás de toda a interface |

@@ -231,7 +231,7 @@ statusItens: {
     if (V8.icone) V8.icone(k); /* recoloca na fila do retrato */
   };
   setInterval(() => {
-    document.querySelectorAll('.mz img[data-ic]').forEach(img => {
+    document.querySelectorAll('.tl img[data-ic]').forEach(img => {
       const src = img.getAttribute('src') || '';
       const vazio = src === VAZIO || src === 'data:,' || (img.complete && img.naturalWidth === 0 && src.includes('dados/'));
       if (vazio) tentaIcone(img);

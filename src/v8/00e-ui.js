@@ -45,17 +45,39 @@
   addEventListener('keydown', e => {
     const m = document.querySelector('.v8conf');
     if (!m) return;
-    const bs = Array.prototype.slice.call(m.querySelectorAll('button'));
+    const bs = Array.prototype.slice.call(m.querySelectorAll('button:not([data-m])'));
     if (!bs.length) return;
-    const nao = bs.find(b => /^N[aã]o\b/i.test(b.textContent.trim())) || bs[bs.length - 1];
+    const nao = m.nao || bs[bs.length - 1];
     const k = e.key;
     if (k === 'Escape') nao.click();
     else if (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'Tab') { const i = bs.indexOf(document.activeElement); bs[(i + (k === 'ArrowLeft' ? bs.length - 1 : 1)) % bs.length].focus(); }
+    else if ((k === 'ArrowUp' || k === 'ArrowDown') && m.muda) m.muda((k === 'ArrowUp' ? 1 : -1) * (e.shiftKey ? 10 : 1));
     else if (k === 'Enter' || k === ' ') (m.contains(document.activeElement) && document.activeElement.tagName === 'BUTTON' ? document.activeElement : nao).click();
     else return;
     e.preventDefault(); e.stopImmediatePropagation();
   }, true);
+  /* A janela pequena do jogo, uma só: comprar, vender, jogar fora. o = {texto, sub, img, sim, nao, max, faz, volta, perigo}
+     texto e sub podem ser função da quantidade; com max > 1 aparecem − e +, e as setas ↑ ↓ mudam a conta.
+     Em perigo, o foco começa no Não: Enter por engano não joga nada fora. */
+  const pergunta = o => {
+    fechaPergunta();
+    const cx = document.createElement('div'), veu = document.createElement('div'), t = (v, n) => typeof v === 'function' ? v(n) : v || '';
+    let n = 1; veu.className = 'v8veu'; cx.className = 'v8conf' + (o.img ? '' : ' so'); cx.setAttribute('role', 'alertdialog');
+    cx.innerHTML = (o.img ? '<div class="ic">' + o.img + '</div>' : '') + '<div class="tx"><p></p><span></span>' + (o.max > 1 ? '<div class="qt"><button tabindex="-1" data-m="-1" aria-label="Menos">−</button><b></b><button tabindex="-1" data-m="1" aria-label="Mais">+</button></div>' : '') + '</div><div class="ac"><button class="bt sim"></button><button class="bt nao"></button></div>';
+    const q = s => cx.querySelector(s), sim = q('.sim'), nao = q('.nao');
+    const diz = () => { q('.tx p').textContent = t(o.texto, n); q('.tx span').textContent = t(o.sub, n); cx.setAttribute('aria-label', t(o.texto, n)); if (o.max > 1) q('.qt b').textContent = n; };
+    cx.muda = d => { if (!(o.max > 1)) return false; n = Math.max(1, Math.min(o.max, n + d)); diz(); return true; };
+    sim.textContent = o.sim || 'Sim'; nao.textContent = o.nao || 'Cancelar'; diz();
+    const fim = () => { veu.remove(); cx.remove(); };
+    nao.onclick = veu.onpointerdown = e => { if (e) { e.preventDefault(); e.stopPropagation(); } fim(); if (o.volta) o.volta(); };
+    sim.onclick = () => { const k = n; fim(); o.faz(k); };
+    cx.querySelectorAll('[data-m]').forEach(b => b.onclick = e => cx.muda(+b.dataset.m * (e.shiftKey ? 10 : 1)));
+    cx.onpointerdown = e => e.stopPropagation(); cx.nao = nao;
+    document.body.append(veu, cx); (o.perigo ? nao : sim).focus({ focusVisible: true });
+  };
+  const fechaPergunta = () => document.querySelectorAll('.v8conf,.v8veu').forEach(e => e.remove());
   window.V8ui = {
+    pergunta, fechaPergunta,
     porUltimo(e) {
       if (fila.indexOf(e) < 0) fila.push(e);
       if (!obs && window.MutationObserver && e.parentNode) {

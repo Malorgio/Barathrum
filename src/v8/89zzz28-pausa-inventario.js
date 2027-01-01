@@ -73,7 +73,7 @@
   /* inventário: título e baú de madeira ao abrir, tampa ao fechar.
      Observa a classe da tela: toggleEquip interno não é global. */
   function tituloInventario() {
-    /* a tela real e .mz (89zzz23), nao #equip: titulo em h1/h2 */
+    /* a tela real e .tl.iv (89zz7), nao #equip: titulo em h1/h2 */
     document.querySelectorAll('.mz h1,.mz h2,#equip h1,#equip h2').forEach(function (h) {
       if (h.textContent.trim() === 'Mochila') { h.textContent = 'Inventário'; console.log('inventario: titulo Inventario'); }
     });
@@ -166,6 +166,6 @@
      pausa antiga volta apos 10 minutos de jogo */
   setInterval(function () { instala(); observaEquip(); transformaPausa(); }, 700);
   var stTri=document.createElement('style');stTri.id='triangulos-pontas';
-  stTri.textContent='.mz .c u{display:none!important}';document.head.appendChild(stTri);
+  stTri.textContent='';
   console.log('pausa/inventario: sem vida/lume, sem mapa, sair, tela unica, bau de madeira');
 })();

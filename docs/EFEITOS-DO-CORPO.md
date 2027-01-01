@@ -1,5 +1,7 @@
 # Efeitos do corpo: na tela, no som e na ficha
 
+**Mudou em 01/01/2027, no branch `interface/redesenho`:** na interface nova aprovada por Felipe, os estados voltam à HUD como círculos pequenos em cima da vida, e a armadura como terceira barra. O que segue descreve a `main`.
+
 Pedido de Felipe, 31/12/2026, com uma prancha de conceito: congelamento, água e sujeira, fome, sede e doença, cada um em três fases, sentidos na imagem e no som. **A HUD não tem ícone de estado**: severidade e efeito ficam na ficha do personagem (C).
 
 No mesmo dia a barra de integridade da armadura saiu da HUD e o desgaste virou o sexto estado, com som de item quebrando e linha na ficha. A primeira imagem dela, uma moldura de ferrugem, foi recusada por Felipe em 31/12: forte demais, quebrava a imersão e a paleta. Os outros cinco estão aprovados. A segunda, trinca fina, também foi recusada. A que ficou, escolhida por ele entre três: ferrugem apagada, só nos cantos, na luz da cena.

@@ -1,32 +1,17 @@
-/* ---------- HUD 12 CASAS CENTRALIZADAS (Felipe aprovou 31/12, branch Muse) ----------
-   31/12, depois: ficou com 10 casas (1 a 0); - e = são do minimapa e o Lume sai da barra.
-   As caixas quadradas que ja existem (mao esquerda, mao direita, municao,
-   tocha, cura, cinto 1-4, montaria, Lume) juntadas lado a lado no centro da
-   barra inferior, todas na mesma distancia, mesmo tamanho e mesmo desenho.
-   A 12a e a caixa vazia ja existente repetida. Numeros embaixo mantidos,
-   mesmo tamanho e cor de fonte de antes (--kt), sequencia 1234567890-=,
-   e as teclas acionam a casa correspondente. Texto da coluna central
-   (#v8col) e barra do alvo mais altos, sem encostar na HUD.
-   Inventario nao entra: aguardando Felipe. */
+/* ---------- HUD DE 12 CASAS (Felipe aprovou a prévia em 01/01/2027) ----------
+   Uma barra só, no centro: 1 mão esquerda, 2 mão direita, 3 munição, 4 luz, 5 cura, 6 a 9 cinto,
+   0 arma de reserva, - montaria, = Lume. Todas do mesmo tamanho e com a mesma distância.
+   O minimapa, que usava - e =, passou para , e . (70-comandos). O desenho das casas mora em
+   89zzzy2-telas.js; aqui fica só a ordem, a tecla e o que cada uma faz. */
 (function () {
   if (window.__hud12) return;
   window.__hud12 = true;
-  /* 10 casas, de 1 a 0 (Felipe, 31/12): - e = ficam com o minimapa (ampliar e esconder, 70-comandos).
-     Antes a barra prendia as duas teclas e o minimapa nunca as recebia. */
-  var TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
-  var CODIGOS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'];
+  var TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
+  var CODIGOS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal'];
 
   var st = document.createElement('style');
   st.id = 'hud-12-casas';
   st.textContent =
-    '#hx .barra12{position:absolute;left:50%;bottom:calc(var(--u)*7.4);transform:translateX(-50%);display:flex;gap:calc(var(--u)*.5);transition:opacity .8s}' +
-    '#hx .barra12.fora{opacity:0}' +
-    '#hx .barra12:not(.fora)>*{opacity:1!important;transform:none!important}' +
-    '#hx .barra12>*{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;flex:none;width:calc(var(--u)*5)!important;height:calc(var(--u)*5)!important}' +
-    '#hx .barra12 .casa-vazia{background:rgba(8,7,6,.42);box-shadow:inset 0 0 0 1px rgba(226,212,178,.28),0 0 0 1px rgba(0,0,0,.4)}' +
-    'body.v8con #hx .barra12 .casa-vazia{background:#000}' +
-    /* numeros embaixo: mesmo tamanho e cor de antes (--kt do cinto) */
-    '#hx .barra12 kbd{display:block!important;position:absolute;left:0!important;right:0!important;top:calc(100% + var(--u)*.45)!important;bottom:auto!important;width:auto!important;transform:none!important;text-align:center;font:var(--kt)!important;color:rgba(220,207,174,.55)!important;text-shadow:0 1px 2px #000,0 0 4px #000}' +
     /* texto da coluna central mais alto, sem encostar na HUD */
     '#v8col{bottom:19.6vh!important}body.v8chefe #v8col{bottom:23.9vh!important}' +
     'body.dlg #v8col,body.v8fala #v8col{bottom:22.4vh!important}' +
@@ -54,9 +39,10 @@
     barra = document.createElement('div');
     barra.className = 'barra12 rec';
     barra.setAttribute('aria-label', 'Barra de atalhos');
-    casas = [maos[0], maos[1], maos[2], c2[0], c2[1], c4[0], c4[1], c4[2], c4[3], mt];
-    /* o Lume sai da barra: continua no cinto do inventário. Fora da barra ele voltaria ao canto antigo */
-    alm.style.display = 'none';
+    var res = document.createElement('div');
+    res.className = 'rv nada';
+    res.setAttribute('aria-label', 'Arma de reserva');
+    casas = [maos[0], maos[1], maos[2], c2[0], c2[1], c4[0], c4[1], c4[2], c4[3], res, mt, alm];
     casas.forEach(function (el) { barra.appendChild(el); });
     hx.appendChild(barra);
     rotula();
@@ -71,7 +57,7 @@
       var fora = recipientes.every(function (r) { return !r || r.classList.contains('fora'); });
       barra.classList.toggle('fora', fora);
     }, 300);
-    console.log('hud12: 12 casas centralizadas, mesma distancia, atalhos 1234567890-=, coluna central mais alta');
+    console.log('hud12: 12 casas, atalhos 1234567890-=');
     return true;
   }
   if (!instala()) {
@@ -92,7 +78,7 @@
     else if (typeof flashPrompt === 'function') flashPrompt('Nada nesse espaço do cinto.');
   }
   function aciona(i) {
-    var nome = ['mao esquerda', 'mao direita', 'municao', 'tocha', 'cura', 'cinto 1', 'cinto 2', 'cinto 3', 'cinto 4', 'montaria'][i];
+    var nome = ['mao esquerda', 'mao direita', 'municao', 'tocha', 'cura', 'cinto 1', 'cinto 2', 'cinto 3', 'cinto 4', 'arma de reserva', 'montaria', 'Lume'][i];
     console.log('hud12: tecla ' + TECLAS[i] + ' -> ' + nome);
     try {
       if (i === 0) { if (V8.trocaE) V8.trocaE(); else legado('KeyG'); }
@@ -101,7 +87,13 @@
       else if (i === 3) { if (V8.maos4) V8.maos4.usa('tocha'); }
       else if (i === 4) { if (V8.maos4) V8.maos4.usa('curar'); }
       else if (i >= 5 && i <= 8) cinto(i - 5);
-      else if (i === 9) legado('KeyO');
+      else if (i === 9) {
+        var r = V8.eq && V8.eq.reserva;
+        if (r && typeof ownedWeapons !== 'undefined' && ownedWeapons.has(r)) cycleWeapon();
+        else if (typeof flashPrompt === 'function') flashPrompt('Sem arma de reserva.');
+      }
+      else if (i === 10) legado('KeyO');
+      else if (i === 11 && typeof flashPrompt === 'function') flashPrompt((player.souls | 0).toLocaleString('pt-BR') + ' de Lume.');
     } catch (err) { console.warn('hud12: acao falhou', err); }
   }
   addEventListener('keydown', function (e) {
@@ -116,10 +108,10 @@
     e.stopImmediatePropagation();
     aciona(i);
   }, true);
-  if (window.V8) V8.hud12 = { casas: 10, atalhos: TECLAS.slice(), aciona: aciona };
+  if (window.V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
   else {
     var tv = setInterval(function () {
-      if (window.V8) { V8.hud12 = { casas: 10, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
+      if (window.V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
     }, 250);
     setTimeout(function () { clearInterval(tv); }, 120000);
   }

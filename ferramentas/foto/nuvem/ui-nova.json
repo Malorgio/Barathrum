@@ -1,0 +1,87 @@
+{
+"busca": "teste=1",
+"antes": 1500,
+"passos": [
+{
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<1600&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
+"t": 200
+},
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.tec=(c,k,o={})=>{const alvo=document.activeElement||document.body;for(const t of['keydown','keyup'])alvo.dispatchEvent(new KeyboardEvent(t,Object.assign({code:c,key:k||c,bubbles:true,cancelable:true},o)));};\nwindow.cl=(s,n=1)=>{const e=typeof s==='string'?document.querySelector(s):s;if(!e)return'sem '+s;const r=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:0,detail:1,pointerId:1};for(let i=0;i<n;i++){const q=document.querySelector(typeof s==='string'?s:'x')||e;q.dispatchEvent(new PointerEvent('pointerdown',o));window.dispatchEvent(new PointerEvent('pointerup',o));q.dispatchEvent(new MouseEvent('click',o));}return'ok';};\nwindow.arr=(s,d)=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),p=(t,x,y,q)=>q.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,pointerId:1}));p('pointerdown',r.x+20,r.y+20,e);let x=5,y=innerHeight/2;if(d){const k=document.querySelector(d).getBoundingClientRect();x=k.x+k.width/2;y=k.y+k.height/2;}p('pointermove',x,y,window);p('pointermove',x,y,window);p('pointerup',x,y,window);};\nwindow.med=s=>[...document.querySelectorAll(s)].map(e=>{const r=e.getBoundingClientRect();return[r.x,r.y,r.width,r.height].map(v=>+v.toFixed(1)).join(' ');});\nplayer.god=true;player.souls=1840;for(const w of['machado','lanca','arcoCurto','gladio','khopesh','maca'])if(WEAPONS[w])gainWeapon(w);for(const k of Object.keys(ARMORS).slice(0,4))gainArmor(k);for(const k of['c:food','c:water','c:bandage','c:herb','k:remedio','k:carne','m:arrows','m:stones','g:minerio','g:lenha','g:sal'])V8.dar(k,7);return{n:V8.bolsa().length,armas:[...ownedWeapons],tela:[innerWidth,innerHeight]}",
+"t": 500,
+"n": "hud"
+},
+{
+"js": "return{casas:med('#hx .barra12>*'),num:[...document.querySelectorAll('#hx .barra12 kbd')].map(k=>k.textContent).join(''),vit:med('#hx .vit'),er:__er}",
+"t": 500
+},
+{
+"js": "toggleEquip(true);await w2(900);return{n:document.querySelectorAll('.iv .gr .ca').length,tit:med('.tl h2'),gr:med('.tl .gr'),ci:med('.tl .ci'),fi:med('.tl .fi'),foco:document.activeElement.className,rola:[document.documentElement.scrollHeight,innerHeight],sobra:[...document.querySelectorAll('.fi')].map(f=>f.scrollHeight-f.clientHeight),er:__er}",
+"t": 500,
+"n": "inv"
+},
+{
+"js": "const b=[...document.querySelectorAll('.iv .gr [data-k]')],o=b.filter(x=>/^w:/.test(x.dataset.k)&&x.dataset.k!=='w:'+player.weapon)[0];const k=o.dataset.k;const antes=player.weapon;cl(o);await w2(500);const um=player.weapon;const s='.iv .gr [data-k=\"'+k+'\"]';await w2(600);cl(s);await w2(80);cl(s);await w2(500);return{k,antes,um,depois:player.weapon,esq:V8.maoE}",
+"t": 500,
+"n": "inv-arma"
+},
+{
+"js": "const r=[];for(const b of[...document.querySelectorAll('.iv .gr [data-k]')].map(x=>x.dataset.k)){const e=document.querySelector('.iv .gr [data-k=\"'+b+'\"]');e.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));const f=document.querySelector('.iv .fi'),h=f.querySelector('.bt'),u=[...f.children].filter(c=>!c.matches('.bt')).pop().getBoundingClientRect().bottom,t=h?h.getBoundingClientRect().top:f.getBoundingClientRect().bottom;if(u>t+1||f.scrollWidth>f.clientWidth+1)r.push([b,Math.round(u-t)]);}return{estouram:r}",
+"t": 500
+},
+{
+"js": "const e=document.querySelector('.iv .gr [data-k^=\"a:\"]');e.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));return e.dataset.k",
+"t": 500,
+"n": "inv-vestes"
+},
+{
+"js": "arr('.iv .gr [data-k^=\"c:bandage\"]','.iv [data-c=\"1\"]');await w2(500);return V8.cinto.slice(0,4).map(c=>c.k)",
+"t": 500,
+"n": "inv-cinto"
+},
+{
+"js": "const n=V8.bolsa().length;arr('.iv .gr [data-k^=\"k:carne\"]');await w2(400);const t=document.querySelector('.v8conf');return{abriu:!!t,txt:t&&t.innerText,foco:document.activeElement.textContent,n}",
+"t": 500,
+"n": "inv-fora"
+},
+{
+"js": "tec('ArrowUp');const q=document.querySelector('.v8conf .qt b').textContent;tec('Escape');await w2(300);const a=!!document.querySelector('.v8conf'),ab=document.getElementById('equip').classList.contains('open');arr('.iv .gr [data-k^=\"k:carne\"]');await w2(200);const n=V8.conta?V8.conta('k:carne'):0;document.querySelector('.v8conf .sim').click();await w2(400);return{q,modalDepoisEsc:a,inventarioAberto:ab,chao:V8.chao.length,er:__er}",
+"t": 500
+},
+{
+"js": "tec('Escape');await w2(400);const fechou=!document.getElementById('equip').classList.contains('open');setDayHour(11);player.souls=124;V8.abreLoja('ferreiro');await w2(900);return{fechou,n:document.querySelectorAll('.lj .gr [data-k]').length,ab:med('.lj .ab'),gr:med('.lj .gr'),fi:med('.lj .fi'),foco:document.activeElement.className,er:__er}",
+"t": 500,
+"n": "loja"
+},
+{
+"js": "player.souls=1840;renderMarket();const c=[...document.querySelectorAll('.lj .gr .ca:not(.ap):not(.v)')].pop();cl(c);await w2(200);const s=player.coins,k=document.querySelector('.lj .ca.s').dataset.k;cl('.lj .fi .bt');await w2(400);const m=document.querySelector('.v8conf');return{k,s,txt:m&&m.innerText,med:med('.v8conf')}",
+"t": 500,
+"n": "loja-modal"
+},
+{
+"js": "tec('Escape');await w2(300);const esc=!document.querySelector('.v8conf')&&marketOpen;const s=player.coins;cl('.lj .fi .bt');await w2(200);const m=document.querySelector('.v8conf .sim');m&&m.click();await w2(500);return{esc,antes:s,depois:player.coins,av:document.querySelector('.lj .av').textContent,er:__er}",
+"t": 500,
+"n": "loja-comprou"
+},
+{
+"js": "tec('KeyE','e');await w2(500);return{aba:document.querySelector('.lj .ab .on').textContent,n:document.querySelectorAll('.lj .gr [data-k]').length}",
+"t": 500,
+"n": "loja-vende"
+},
+{
+"js": "tec('KeyE','e');await w2(500);return{aba:document.querySelector('.lj .ab .on').textContent,bt:(document.querySelector('.lj .fi .bt')||{}).textContent}",
+"t": 500,
+"n": "loja-forja"
+},
+{
+"js": "tec('Escape');await w2(400);const f=!marketOpen;V8.abreLoja('profeta');await w2(900);return{f,ab:marketOpen,ct:document.querySelectorAll('.lj .ct button').length,er:__er}",
+"t": 500,
+"n": "loja-profeta"
+},
+{
+"js": "toggleMarket(false);await w2(500);const w=player.weapon;V8.eq.reserva=[...ownedWeapons].find(x=>x!==w);tec('Digit0','0');await w2(900);const d=player.weapon;player.hunger=5;player.thirst=5;player.god=false;player.hp=Math.round(player.maxHp*.4);await w2(1500);return{w,d,est:V8.estados?V8.estados.agora().map(e=>e.k):0,vit:med('#hx .vit>*'),er:__er}",
+"t": 500,
+"n": "hud-estados"
+}
+]
+}
