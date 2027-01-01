@@ -29,7 +29,7 @@ A ideia: o portão da névoa fica embaixo, onde a estrada já chega pela baixada
 | Poço, estalagem e quadro | cerca de 57,5 m | rua abre no meio da ladeira |
 | Largo do cruzeiro | 63,7 a 64,7 m | rua abre para cerca de 20 m |
 | Caminho entre os muros | 65,2 m | fortaleza de 112 × 82 m |
-| Pátio e nave | 66,5 m | rampa mansa na frente da igreja |
+| Pátio e nave | 66,5 m | rampa mansa em volta da igreja |
 | Caminho de ronda | 72,2 m | 7 m acima do caminho entre os muros |
 
 - **Rua:** 160 m, com 9,4 m de fachada a fachada. Valeta de 1,24 m, com 0,55 m de fundo.
@@ -50,10 +50,9 @@ A ideia: o portão da névoa fica embaixo, onde a estrada já chega pela baixada
 O jogo guarda uma só altura de piso por ponto, então nada andável pode ficar por cima de outro andável.
 
 - **Ronda:** corre sobre a muralha de fora, que é maciça. O piso é o topo do muro. Ela se interrompe na torre da porta, porque ali se passa por baixo. As escadas são maciças, encostadas por dentro. **As escadas ainda não estão na cena.**
-- **Celeiros:** ficam no térreo, encostados no muro de dentro, com pegada própria. O segundo andar é só visual.
 - **Torre de vigia:** base fechada; anda-se só no topo, por escada externa.
 - **Tábuas sobre a valeta:** levantam o piso; ninguém passa por baixo.
-- **Entrada na igreja:** largo, arco com grade, adro aberto em rampa e a porta da nave. Tudo contínuo, sem troca de mapa. Até 1/1/2027 o muro de dentro fechava a frente, com a porta a 38° ao norte; a torre dela encostava na igreja, e da rua à nave sobrava uma volta de 253 m por trás. Felipe pediu para tirar esse muro. Ficou só o trecho que segura os celeiros (`FRENTE` em `relevo.js`).
+- **Entrada na igreja:** largo, arco com grade, adro aberto em rampa e a porta da nave. Tudo contínuo, sem troca de mapa. Até 1/1/2027 o muro de dentro fechava a frente, com a porta a 38° ao norte; a torre dela encostava na igreja, e da rua à nave sobrava uma volta de 253 m por trás. Felipe pediu para tirar o muro de dentro inteiro e deixar só a muralha com as torres; os celeiros, que se apoiavam nele, saíram junto.
 - **Câmera:** debaixo do telhado da ronda, a câmera a 5,6 m não cabe. Precisa de solução na fase 4.
 
 ## Custo da prévia, medido
