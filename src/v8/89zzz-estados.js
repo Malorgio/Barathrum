@@ -81,7 +81,9 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
   .fc .eb.mt5 .lz{--q:30px;top:2px}.fc .eb.mt5 b.n,body #special .fc .eb.mt5 small{left:40px}.fc .eb.mt5 b.n{font-size:15.5px;line-height:18px}body #special .fc .eb.mt5 small{top:18px;font:400 13.5px/15px Alegreya Sans,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   `;document.head.appendChild(css);
   const mk=id=>{const e=document.createElement('div');e.id=id;e.className='v8sente';document.body.appendChild(e);return e;},CA=mk('v8sCalor'),VE=mk('v8sVen'),op=(e,v)=>{v=v<.02?0:+v.toFixed(2);if(e.v!==v){e.v=v;e.style.opacity=v;}};
-  setInterval(()=>{if(!started)return;const p=player,d=p.dead?0:1;op(CA,d*ss(45,92,p.calor)*(1-.35*Math.min(2,corpo().tela.sede))/* a sede já deixa a vista âmbar: as duas não somam */);op(VE,d*(A.E.ven>0?.85:0));},400);
+  /* com o corpo já na tela, veneno e calor recuam até um terço: a beira é uma só (01/01/2027). beira() diz quanto dela os dois já tomam */
+  setInterval(()=>{if(!started)return;const p=player,d=p.dead?0:1,T=corpo().tela,cede=1-.35*Math.min(1,Math.max(...Object.values(T))/1.5),ve=A.E.ven>0;op(CA,d*ss(45,92,p.calor)*(1-.35*Math.min(2,T.sede))/* a sede já deixa a vista âmbar: as duas não somam */*cede*(ve?.6:1));op(VE,ve?d*.85*cede:0);},400);
+  const beira=()=>(CA.v||0)+(VE.v||0);
 
   /* ================= NA FICHA ================= o corpo fala num bloco só, que não sabe o que há em volta.
      V8.estados.bloco(topo, altura) devolve título e lista prontos; quem redesenhar a ficha chama isto onde quiser, dentro de um .fc, numa coluna posicionada de 384 px.
@@ -95,5 +97,5 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
     const ap=agora().length>4;f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
     co.insertAdjacentHTML('beforeend',ap?bloco(372,370):bloco(512,232));};
   const cx=document.getElementById('specialBox');if(cx)new MutationObserver(ficha).observe(cx,{childList:true});
-  V8.estados={agora,corpo,volta,forca,bloco,ficha,LIM,FASE};
+  V8.estados={agora,corpo,beira,volta,forca,bloco,ficha,LIM,FASE};
 }

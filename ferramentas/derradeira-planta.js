@@ -1,6 +1,6 @@
 /* ---------- V8.42a — DERRADEIRA, A DA FRONTEIRA: A PLANTA ----------
    A última cidade antes da névoa: uma rua só, de lama, sobe com a valeta no meio do portão da névoa
-   até a igreja fortificada, dois anéis de muralha e a torre do sino rachado. À direita de quem chega, o cemitério.
+   até a igreja fortificada, a muralha com as torres e a torre do sino rachado. À direita de quem chega, o cemitério.
    u segue a estrada (de quem chega para dentro), v vai à esquerda; as alturas são as da prévia, e
    DH as leva para a cota da ilha. Medidas de previas/derradeira/relevo.js. A obra está em 88m.
    Gerado por ferramentas/derradeira.py a partir de ferramentas/derradeira-planta.js. */
@@ -52,5 +52,5 @@
   {const p=(u,v,y,h,l,a)=>{const[x,z]=mundo(u,v);V8.fogosLonge.push([x,y+DH,z,h,l,a]);};for(const[u,v,y,l,a]of/*LUZES*/)p(u,v,y,.01,l,a);}
   Object.assign(V8.BIOMAS.derradeira,{x:mundo(MU,MV)[0],z:mundo(MU,MV)[1],r:430});
   /* pedra, urze e árvore da charneca não nascem na cidade nem dentro de parede (84d) */V8.derradeiraLivre=(X,Z)=>{const[u,v]=local(X,Z);return hyp((u-44)/60,(v-4)/46)>1&&sd(u,v)>2.5;};
-  V8.derradeira={F,H0:PATIO+DH,DH,UX,UZ,mundo,local,ang,K,piso,sd,solta,d2,MU,MV,CASAS,RECEBE,CEM,TORRE,ADRO:CRUZ,IG:{...NAVE,e:1.2,porta:2.2,piso:K.LAJE}};
+  V8.derradeira={noAdro:(x,z)=>K.el(K.FORA,...local(x,z))<1,F,H0:PATIO+DH,DH,UX,UZ,mundo,local,ang,K,piso,sd,solta,d2,MU,MV,CASAS,RECEBE,CEM,TORRE,ADRO:CRUZ,IG:{...NAVE,e:1.2,porta:2.2,piso:K.LAJE}};
 }
