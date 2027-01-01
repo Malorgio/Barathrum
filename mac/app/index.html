@@ -53868,7 +53868,7 @@ if ( typeof window !== 'undefined' ) {
 }
 
 
-const T3={ACESFilmicToneMapping,AddEquation,AdditiveBlending,AmbientLight,BackSide,Bone,Box3,BoxGeometry,BufferAttribute,BufferGeometry,Camera,CanvasTexture,CapsuleGeometry,CatmullRomCurve3,CircleGeometry,ClampToEdgeWrapping,Clock,Color,ConeGeometry,CubeCamera,CustomBlending,CylinderGeometry,Data3DTexture,DataArrayTexture,DataTexture,DataUtils,DepthTexture,DirectionalLight,DodecahedronGeometry,DoubleSide,DynamicDrawUsage,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FloatType,FogExp2,FramebufferTexture,FrontSide,Frustum,GLSL3,Group,HalfFloatType,HemisphereLight,IcosahedronGeometry,InstancedBufferAttribute,InstancedBufferGeometry,InstancedMesh,InterleavedBuffer,InterleavedBufferAttribute,LatheGeometry,Layers,LessEqualDepth,Line,LineBasicMaterial,LineCurve3,LineSegments,LinearFilter,LinearMipmapLinearFilter,MathUtils,Matrix3,Matrix4,Mesh,MeshBasicMaterial,MeshDepthMaterial,MeshLambertMaterial,MeshPhysicalMaterial,MeshStandardMaterial,MirroredRepeatWrapping,MultiplyBlending,NearestFilter,NoBlending,NoColorSpace,NoToneMapping,NormalBlending,Object3D,OctahedronGeometry,OneFactor,OneMinusSrcAlphaFactor,OrthographicCamera,PCFShadowMap,PCFSoftShadowMap,PMREMGenerator,Path,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,RGBADepthPacking,RGBAFormat,RGFormat,Raycaster,RedFormat,RepeatWrapping,RingGeometry,SRGBColorSpace,Scene,ShaderChunk,ShaderLib,ShaderMaterial,Shape,ShapeGeometry,Skeleton,SkinnedMesh,Sphere,SphereGeometry,SplineCurve,SpotLight,Sprite,SpriteMaterial,TetrahedronGeometry,Texture,TextureLoader,TorusGeometry,TubeGeometry,Uint16BufferAttribute,UnsignedByteType,UnsignedIntType,Vector2,Vector3,Vector4,WebGLCubeRenderTarget,WebGLRenderTarget,WebGLRenderer,ZeroFactor};window.__CHUNK0={...ShaderChunk};
+const T3={ACESFilmicToneMapping,AddEquation,AdditiveBlending,AmbientLight,BackSide,Bone,Box3,BoxGeometry,BufferAttribute,BufferGeometry,Camera,CanvasTexture,CapsuleGeometry,CatmullRomCurve3,CircleGeometry,ClampToEdgeWrapping,Clock,Color,ConeGeometry,CubeCamera,CustomBlending,CylinderGeometry,Data3DTexture,DataArrayTexture,DataTexture,DataUtils,DepthTexture,DirectionalLight,DodecahedronGeometry,DoubleSide,DynamicDrawUsage,EquirectangularReflectionMapping,Euler,ExtrudeGeometry,Float32BufferAttribute,FloatType,FogExp2,FramebufferTexture,FrontSide,Frustum,GLSL3,Group,HalfFloatType,HemisphereLight,IcosahedronGeometry,InstancedBufferAttribute,InstancedBufferGeometry,InstancedMesh,InterleavedBuffer,InterleavedBufferAttribute,LatheGeometry,Layers,LessEqualDepth,Line,LineBasicMaterial,LineCurve3,LineSegments,LinearFilter,LinearMipmapLinearFilter,Material,MathUtils,Matrix3,Matrix4,Mesh,MeshBasicMaterial,MeshDepthMaterial,MeshLambertMaterial,MeshPhysicalMaterial,MeshStandardMaterial,MirroredRepeatWrapping,MultiplyBlending,NearestFilter,NoBlending,NoColorSpace,NoToneMapping,NormalBlending,Object3D,OctahedronGeometry,OneFactor,OneMinusSrcAlphaFactor,OrthographicCamera,PCFShadowMap,PCFSoftShadowMap,PMREMGenerator,Path,PerspectiveCamera,Plane,PlaneGeometry,PointLight,Points,PointsMaterial,Quaternion,RGBADepthPacking,RGBAFormat,RGFormat,Raycaster,RedFormat,RepeatWrapping,RingGeometry,SRGBColorSpace,Scene,ShaderChunk,ShaderLib,ShaderMaterial,Shape,ShapeGeometry,Skeleton,SkinnedMesh,Sphere,SphereGeometry,SplineCurve,SpotLight,Sprite,SpriteMaterial,TetrahedronGeometry,Texture,TextureLoader,TorusGeometry,TubeGeometry,Uint16BufferAttribute,UnsignedByteType,UnsignedIntType,Vector2,Vector3,Vector4,WebGLCubeRenderTarget,WebGLRenderTarget,WebGLRenderer,ZeroFactor};window.__CHUNK0={...ShaderChunk};
 </script>
 <script type="text/plain" data-p="base">
 
@@ -64766,6 +64766,116 @@ V8.PRESSA=8.4/6.4;
   };
 })();
 </script>
+<script type="text/plain" data-p="00f-cruza">/* ---------- V8.00f — TROCA EM TRAMA (screen-door cross-fade) ----------
+   Quando uma coisa passa de modelo a retrato (ou de uma versão a outra) numa distância, a troca seca se vê: a árvore "estala".
+   Aqui os dois existem numa faixa de distância, e cada ponto da tela mostra um ou outro, numa trama 4×4 que muda com a distância:
+   o modelo vai rareando enquanto o retrato vai enchendo. As duas tramas são complementares: a soma cobre a tela inteira sem pintar
+   duas vezes, e não precisa de transparência nem de ordem de desenho.
+   Custo: uma conta por vértice e duas por pixel; o descarte por pixel tira da placa do M1 o descarte antecipado só nesses materiais
+   (as copas já recortavam folha, então para elas não muda nada).
+   Uso: V8.cruzaFrio(material, ehRetrato). O retrato precisa do atributo aP (posição da árvore); o modelo, de instanceMatrix. */
+{
+  const R=V8.CRUZA_FRIO=[104,120];
+  const BAYER='float czB4(vec2 a){a=floor(a);vec2 h=floor(a*.5);return fract(h.x*.5+h.y*h.y*.75)*.25+fract(a.x*.5+a.y*a.y*.75)+.03125;}\n';
+  V8.cruzaFrio=(m,retrato)=>{const ob=m.onBeforeCompile,ck=m.customProgramCacheKey;
+    m.onBeforeCompile=function(sh,r){if(ob&&ob!==T3.Material.prototype.onBeforeCompile)ob.call(this,sh,r);
+      const pos=retrato?'aP.xyz':'(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz';
+      sh.vertexShader='varying float vCzH;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n'+(retrato?'':'#ifdef USE_INSTANCING\n')+'vCzH=length(cameraPosition.xz-'+pos+'.xz);'+(retrato?'':'\n#else\nvCzH=0.;\n#endif')+'\n');
+      sh.fragmentShader='varying float vCzH;\n'+BAYER+sh.fragmentShader.replace('void main() {','void main() {\n{float czF=smoothstep('+R[0]+'.,'+R[1]+'.,vCzH),czB=czB4(gl_FragCoord.xy);if('+(retrato?'czB>=czF':'czB<czF')+')discard;}');};
+    m.customProgramCacheKey=function(){return(ck?ck.call(this):'')+(retrato?'|czR':'|czM');};m.needsUpdate=true;return m;};
+
+  /* ---- SOME AO LONGE (grow-out) ----
+     Onde uma peça tem distância de corte seca (a pedra some a 260 m, o seixo a 90 m), ela encolhe nos últimos metros antes do corte
+     e chega ao corte do tamanho de um ponto: ninguém vê ela sumir. Não precisa de descarte nem de trama, então não tira o descarte
+     antecipado da placa. Custo: três contas por vértice, nenhuma por pixel.
+     Uso: V8.someLonge(material, corte, faixa) devolve uma cópia do material; a cópia leva junto o onBeforeCompile do original. */
+  const SL=new Map();
+  V8.someLonge=(m0,g,W)=>{const k=m0.uuid+'|'+g+'|'+W;if(SL.has(k))return SL.get(k);
+    const m=m0.clone(),ob=m0.onBeforeCompile,ck=m0.customProgramCacheKey;m.userData={...m0.userData};
+    m.onBeforeCompile=function(sh,r){if(ob&&ob!==T3.Material.prototype.onBeforeCompile)ob.call(this,sh,r);
+      sh.vertexShader=sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n{vec3 slO=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;transformed*=1.-smoothstep('+(g-W).toFixed(1)+','+g.toFixed(1)+',length(cameraPosition.xz-slO.xz));}\n#endif');};
+    m.customProgramCacheKey=function(){return(ck?ck.call(m0):'')+'|sl'+g+'-'+W;};m.userData.cresceEm=(x,z)=>1-V8.ss(g-W,g,Math.hypot(x-camera.position.x,z-camera.position.z));/* para o medidor surge() */SL.set(k,m);return m;};
+
+  /* ---- CRESCE AO ENTRAR (grow-in no tempo) ----
+     A mata e as pedras das estradas chegam numa célula inteira de uma vez, a 220–320 m: dezenas de árvores estalavam juntas na borda da névoa.
+     Por distância não dá (encolheria a mata que já estava lá adiante); então cada peça nasce com tamanho quase zero e cresce do chão em 1,4 s,
+     contados do primeiro quadro em que a célula é desenhada. Debaixo da tela de viagem a placa já desenha, então na chegada isso passa escondido.
+     Custo: só na entrada da célula, uma composição de matriz por peça por quadro durante 1,4 s; depois, nada (a matriz original volta inteira). */
+  V8.cresceAoEntrar=(o,ms=1400)=>{if(!o||!o.isInstancedMesh||!(o.count>0))return o;
+    const n=o.count,A=o.instanceMatrix.array,ori=A.slice(0,n*16),M=new T3.Matrix4(),S=new T3.Vector3(),L=[];
+    for(let i=0;i<n;i++){const p=new T3.Vector3(),q=new T3.Quaternion(),s=new T3.Vector3();M.fromArray(ori,i*16).decompose(p,q,s);L.push([p,q,s]);}
+    const poe=k=>{for(let i=0;i<n;i++){const[p,q,s]=L[i];M.compose(p,q,S.copy(s).multiplyScalar(k)).toArray(A,i*16);}o.instanceMatrix.needsUpdate=true;};
+    poe(.001);let t0=0;const ob=o.onBeforeRender;
+    o.onBeforeRender=function(){const t=performance.now();if(!t0)t0=t;const u=Math.min(1,(t-t0)/ms);
+      if(u>=1){A.set(ori);o.instanceMatrix.needsUpdate=true;o.onBeforeRender=ob;return;}poe(.001+.999*u*u*(3-2*u));};
+    return o;};
+}
+</script>
+<script type="text/plain" data-p="00g-oclusao">/* ---------- V8.00g — RECORTE DO QUE ESTÁ ATRÁS (occlusion culling) ----------
+   Medido em 01/01 em Aldermere (5 pontos de rua, 4 direções): de 35% a 70% das chamadas de desenho e de 21% a 63% dos triângulos
+   eram de coisas inteiras escondidas atrás de casa e muralha. As maiores: o vale, o trigo e a mata das estradas do lado de fora dos muros.
+   Como funciona: a cada desenho de uma dessas peças (uma célula de mata, um campo de trigo), a placa conta se algum ponto dela passou
+   no teste de profundidade. Duas respostas seguidas de "nenhum ponto" e a peça deixa de ser desenhada; no lugar dela vai só a caixa que a
+   envolve, invisível (sem cor e sem gravar profundidade), e a mesma pergunta. Quando a caixa aparece, a peça volta no quadro seguinte.
+   A sombra não muda: a passada da sombra não passa por aqui, então o que está atrás da casa ainda projeta sombra na rua.
+   Custo: uma caixa de 12 triângulos por peça escondida, no lugar de milhares; a pergunta à placa é de graça no WebGL2.
+   ?semoclusao desliga, para comparar. */
+{
+  const gl=renderer.getContext(),A=gl.ANY_SAMPLES_PASSED_CONSERVATIVE;
+  const O=V8.oclusao={liga:!/[?&]semoclusao/.test(location.search),pulados:0,testes:0,voltas:0,pronto:false};
+  const TAGS=new Set(['troncos','folhas','rocha','vale','trigo']);
+  const E=new WeakMap(),bb=new T3.Box3(),M=new T3.Matrix4(),sz=new T3.Vector3(),ct=new T3.Vector3();
+  const caixaM=new T3.MeshBasicMaterial({colorWrite:false,depthWrite:false});caixaM.userData.v8a=true;
+  const caixaO=new T3.Mesh(new T3.BoxGeometry(1,1,1),caixaM);caixaO.matrixAutoUpdate=false;caixaO.frustumCulled=false;
+  /* só peças paradas: instâncias que não andam (a mata das estradas, o vale, o trigo). O miúdo e a serra fria mudam de lugar a cada passo e ficam de fora */
+  const serve=o=>o.isInstancedMesh&&o.count>0&&TAGS.has(o.userData.tag)&&o.instanceMatrix.usage!==T3.DynamicDrawUsage;
+  /* caixa justa: a soma das caixas de cada instância, com 1,5 m de folga */
+  const caixa=(o,e)=>{if(e.b&&e.ver===o.instanceMatrix.version&&e.n===o.count)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+    e.b=e.b||new T3.Box3();e.b.makeEmpty();for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);e.b.union(bb.copy(g.boundingBox).applyMatrix4(M));}
+    e.b.applyMatrix4(o.matrixWorld).expandByScalar(1.5);e.ver=o.instanceMatrix.version;e.n=o.count;};
+  const le=e=>{if(!e.q||!gl.getQueryParameter(e.q,gl.QUERY_RESULT_AVAILABLE))return;const viu=gl.getQueryParameter(e.q,gl.QUERY_RESULT)>0,vale=e.vale;gl.deleteQuery(e.q);e.q=null;
+    if(!vale)return;/* pergunta feita antes da caixa estar montada: não vale */
+    if(viu){if(e.oculto)O.voltas++;e.oculto=false;e.seg=0;}else if(++e.seg>=2)e.oculto=true;};
+  const pergunta=(e,f)=>{e.q=gl.createQuery();gl.beginQuery(A,e.q);try{return f();}finally{gl.endQuery(A);}};
+  const cru=renderer.renderBufferDirect;
+  renderer.renderBufferDirect=function(c,s,g,m,o,gr){
+    if(!O.liga||s!==scene||c!==camera||scene.overrideMaterial||!serve(o))return cru.call(this,c,s,g,m,o,gr);
+    let e=E.get(o);if(!e)E.set(o,e={q:null,oculto:false,seg:0});le(e);caixa(o,e);
+    /* com a câmera dentro (ou rente) da caixa a pergunta não serve: desenha */
+    if(e.b.distanceToPoint(camera.position)<2){e.oculto=false;e.seg=0;return cru.call(this,c,s,g,m,o,gr);}
+    if(e.oculto){O.pulados++;
+      if(!e.q&&O.pronto){e.b.getSize(sz);e.b.getCenter(ct);caixaO.matrixWorld.compose(ct,caixaO.quaternion,sz);caixaO.modelViewMatrix.multiplyMatrices(camera.matrixWorldInverse,caixaO.matrixWorld);caixaO.normalMatrix.getNormalMatrix(caixaO.modelViewMatrix);
+        e.vale=true;O.testes++;pergunta(e,()=>cru.call(this,c,s,caixaO.geometry,caixaM,caixaO,null));}
+      else if(!O.pronto){e.oculto=false;e.seg=0;return cru.call(this,c,s,g,m,o,gr);}
+      return;}
+    if(e.q)return cru.call(this,c,s,g,m,o,gr);
+    e.vale=O.pronto;return pergunta(e,()=>cru.call(this,c,s,g,m,o,gr));};
+  /* a caixa é montada uma vez, fora do desenho; até lá nada se esconde */
+  const faz=renderer.render;renderer.render=function(s,c){if(!O.pronto&&s===scene&&c===camera&&!renderer.getRenderTarget()){try{renderer.compile(caixaO,camera,scene);}catch(x){}const p=renderer.properties.get(caixaM).currentProgram;O.pronto=!!(p&&(!p.isReady||p.isReady()));}return faz.call(this,s,c);};
+}
+
+/* ---------- CONTRALUZ NA FOLHA (subsurface scattering barato) ----------
+   Olhando para o sol através da copa, a folha fina deixa passar luz e brilha na cor dela. Aqui: quanto mais a câmera olha na direção do sol
+   através daquele ponto da folha, mais luz do sol, tingida pela cor da folha, se soma. Só nas folhas (material recortado e de dois lados).
+   Custo: cinco contas por ponto de folha, só onde há sol. Nada muda de costas para o sol.
+   A marca é posta no material antes de ele ser montado pela primeira vez, então nada é recompilado. ?semcontraluz desliga. */
+{
+  const C=T3.ShaderChunk,K=.55,b='#include <opaque_fragment>';
+  const Z=V8.contraluz={liga:!/[?&]semcontraluz/.test(location.search),n:0,mats:[],
+    /* para comparar no mesmo lugar: tira ou devolve a marca (os materiais são remontados) */
+    troca(on){for(const m of Z.mats){const d={...(m.defines||{})};if(on)d.V8_FOLHA='';else delete d.V8_FOLHA;m.defines=d;m.needsUpdate=true;}}};
+  if(!C.opaque_fragment)console.warn('contraluz: o fim do material mudou');
+  else{
+    const T='\n#if defined( V8_FOLHA ) && NUM_DIR_LIGHTS > 0\n{float czS=pow(clamp(dot(normalize(-vViewPosition),directionalLights[0].direction),0.,1.),8.);outgoingLight+=diffuseColor.rgb*directionalLights[0].color*czS*'+K.toFixed(2)+';}\n#endif\n';
+    C.opaque_fragment=T+C.opaque_fragment;
+    const visto=new WeakSet(),folha=m=>m.alphaTest>0&&m.side===T3.DoubleSide&&(m.isMeshLambertMaterial||m.isMeshStandardMaterial);
+    const cru=renderer.renderBufferDirect;
+    renderer.renderBufferDirect=function(c,s,g,m,o,gr){
+      if(Z.liga&&m&&!visto.has(m)){visto.add(m);if(folha(m)&&!renderer.properties.get(m).currentProgram){m.defines={...(m.defines||{}),V8_FOLHA:''};Z.n++;Z.mats.push(m);}}
+      return cru.call(this,c,s,g,m,o,gr);};
+  }
+}
+</script>
 <script type="text/plain" data-p="05-paleta">/* ---------- PALETA DO MUNDO DE FORA (fase 3 do ambiente) ----------
    Uma tabela só para o que cobre o chão e as paredes. Cores em linear (o que o
    shader recebe), sempre terrosas: o verde do capim puxa para oliva e palha,
@@ -73432,7 +73542,7 @@ void main(){
   const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosLonge.delete(k);cel.delete(k);};
   function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
-    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(V8.cresceAoEntrar(o));yield;}/* 01/01: a célula cresce do chão em vez de estalar (00f) */
       V8.solidosLonge.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   const LX0=-78,LX1=80,LZ1=78;/* a ilha inteira ao sul de z 215 (16j) */
   const dona=(a,b)=>b>=0&&b<=LZ1&&a>=LX0&&a<=LX1&&!(V8.sudeste&&V8.sudeste.noU(X0+(a+.5)*CL,Z0+(b+.5)*CL)||V8.oeste.noW(X0+(a+.5)*CL,Z0+(b+.5)*CL));
@@ -73592,7 +73702,7 @@ void main(){
   const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosNO.delete(k);cel.delete(k);};
   function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
-    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(V8.cresceAoEntrar(o));yield;}/* 01/01: a célula cresce do chão em vez de estalar (00f) */
       V8.solidosNO.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?V8.finura&&V8.finura(X0+(a+.5)*CL,Z0+(b+.5)*CL)||N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
@@ -73732,7 +73842,7 @@ void main(){
   const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosNE.delete(k);cel.delete(k);};
   function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
-    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(V8.cresceAoEntrar(o));yield;}/* 01/01: a célula cresce do chão em vez de estalar (00f) */
       V8.solidosNE.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?V8.finura&&V8.finura(X0+(a+.5)*CL,Z0+(b+.5)*CL)||N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
@@ -73872,7 +73982,7 @@ void main(){
   const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosW.delete(k);cel.delete(k);};
   function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
-    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(V8.cresceAoEntrar(o));yield;}/* 01/01: a célula cresce do chão em vez de estalar (00f) */
       V8.solidosW.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?V8.finura&&V8.finura(X0+(a+.5)*CL,Z0+(b+.5)*CL)||N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
@@ -74014,7 +74124,7 @@ void main(){
   const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosU.delete(k);cel.delete(k);};
   function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
-    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(V8.cresceAoEntrar(o));yield;}/* 01/01: a célula cresce do chão em vez de estalar (00f) */
       V8.solidosU.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?V8.finura&&V8.finura(X0+(a+.5)*CL,Z0+(b+.5)*CL)||N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;
@@ -92592,7 +92702,14 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
     /* bacia */for(const s of[-1,1])L.push([B.cor(B.tubo([V(-.70,.09,.02),V(-.80,.13+.05*s,.02+s*.09),V(-.93,.08+.03*s,.03+s*.07)],u=>[.030*(1-u*.5),.012],8,7),()=>.95),new T3.Matrix4(),1]);
     B.bicho(L,1.05,.085,.17,1.25,.12,1.15,1);return forma(L,osM);})();
   /* ---- malhas ---- */
-  const E={},cria=(id,g,m,max,cor)=>{const o=new T3.InstancedMesh(g,m,max);o.count=0;o.frustumCulled=false;o.receiveShadow=true;o.castShadow=false;o.userData.keep=true;o.userData.tag='miudo';o.instanceMatrix.setUsage(T3.DynamicDrawUsage);if(cor){o.instanceColor=new T3.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);o.instanceColor.setUsage(T3.DynamicDrawUsage);}raiz.add(o);E[id]={o,max,n:0};};
+  /* 31/12: o que nasce na borda da janela cresce em vez de pipocar. A janela é de quadras de 10 m em volta do pé (RL=5), e uma quadra
+     nova pode entrar a 40 m; o miúdo some de 30 a 40 m pela escala, no próprio vértice. Custo: três contas por vértice, nada no pixel.
+     Cada material vira uma cópia própria, porque o original (pedra, galho, samambaia) serve também à mata e não pode encolher lá */
+  const uC={value:new T3.Vector2(1e9,1e9)},C0=30,C1=40,cresce=new Map(),seu=m=>{if(cresce.has(m))return cresce.get(m);const c=m.clone();c.userData={...m.userData};const ob=m.onBeforeCompile,ck=m.customProgramCacheKey;
+      c.onBeforeCompile=(sh,r)=>{if(ob&&ob!==T3.Material.prototype.onBeforeCompile)ob.call(c,sh,r);sh.uniforms.uMiC=uC;sh.vertexShader='uniform vec2 uMiC;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n#ifdef USE_INSTANCING\n{vec2 q=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xz-uMiC;transformed*=1.-smoothstep('+C0+'.,'+C1+'.,max(abs(q.x),abs(q.y)));}\n#endif');};
+      c.customProgramCacheKey=()=>(ck?ck.call(m):'')+'|miudoCresce';c.userData.cresceEm=(x,z)=>1-ss(C0,C1,Math.max(Math.abs(x-uC.value.x),Math.abs(z-uC.value.y)));cresce.set(m,c);return c;};
+  W.cresce={C0,C1,uC};
+  const E={},cria=(id,g,m,max,cor)=>{const o=new T3.InstancedMesh(g,seu(m),max);o.count=0;o.frustumCulled=false;o.receiveShadow=true;o.castShadow=false;o.userData.keep=true;o.userData.tag='miudo';o.instanceMatrix.setUsage(T3.DynamicDrawUsage);if(cor){o.instanceColor=new T3.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);o.instanceColor.setUsage(T3.DynamicDrawUsage);}raiz.add(o);E[id]={o,max,n:0};};
   SEIXO.forEach((g,i)=>cria('p'+i,g,V8.rockM,620,1));GRAV.forEach((g,i)=>cria('g'+i,g,madM,260,1));cria('osso',ossada,osM,24);
   const urzeM=ramoM.clone();urzeM.userData.v8a=true;urzeM.onBeforeCompile=ramoM.onBeforeCompile;urzeM.customProgramCacheKey=ramoM.customProgramCacheKey;urzeM.color.set(0xc4ab90);cria('urze',moita,urzeM,300,V8.MORV?1:0);cria('musgo',moita,ramoM,300);
   cria('feto',MD.fern_02_a.g,MD.fern_02_a.m,150);cria('nev',MD.rock_moss_set_01_rock02.g,pedraN,150);cria('ramoN',MD.dry_branches_medium_01_b.g,galhoN,70);cria('ramo',MD.dry_branches_medium_01_b.g,MD.dry_branches_medium_01_b.m,70);
@@ -92625,7 +92742,7 @@ if(V8.ambiente&&V8.ambiente.miudezas&&V8.ilha){
     const t0=performance.now();while(fila.length&&performance.now()-t0<ms){const[,i,j]=fila.shift();QU.set(k_(i,j),{a:i,b:j,d:Math.max(Math.abs(i-ca),Math.abs(j-cb)),q:gera(i,j)});sujo=true;}
     const t=performance.now();if(sujo&&(t-tU>350||!fila.length)){tU=t;arruma();}};
   W.refaz=()=>{QU.clear();ca=1e9;};W.fila=()=>fila.length;
-  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila'&&hyp(p.x,p.z)>1000;raiz.visible=on;if(on)W.anda(p.x,p.z,V8.montaChao?6:.9);};
+  const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const p=player.pos,on=player.zone==='vila'&&hyp(p.x,p.z)>1000;raiz.visible=on;if(on){uC.value.set(p.x,p.z);W.anda(p.x,p.z,V8.montaChao?6:.9);}};
 }
 </script>
 <script type="text/plain" data-p="89yc-mata-funda">/* ---------- V8.89yc — A MATA SEM FUNDO ----------
@@ -93065,18 +93182,24 @@ fria:{
   const MF=V8.mataFunda,EM=MF&&MF.E,ESP=[];
   if(EM){const lf=MF.malhas.a5.M[1].material,cs=MF.malhas.a5.M[0].material,gl=MF.malhas.a7.M[1].material;
     const agN=comNeve(lf,{k:'ag',lamb:1,lim:'.30,.86',up:'(vNw.y*.45+vColor.r*.55)',ru:'.9',max:'.92',esc:'.80',e:'.21'}),caN=comNeve(cs,{k:'ca',lim:'.42,.95',up:'max(vNw.y*1.1,dot(vNw,vec3(-.62,.1,-.60)))',ru:'.8',max:'.85',esc:'.95',e:'.19'}),geN=comNeve(gl,{k:'ge',lamb:1,lim:'-.6,.35',up:'(vNw.y*.4+vColor.r*.5)',ru:'.5',max:'.94',esc:'.7',e:'.3'});
+    /* 31/12: a árvore passava de modelo a retrato de uma vez, aos 120 m. Agora, de 104 a 120 m, os dois existem e cada ponto da tela
+       mostra um ou outro, numa trama 4×4 (screen-door): o modelo vai rareando enquanto o retrato vai enchendo, e a soma cobre a tela inteira
+       sem pintar duas vezes. Custo: o retrato já era de dois triângulos; o modelo continua só até 120 m, como antes */
+    for(const m of[agN,caN,geN])V8.cruzaFrio(m,false);
     const arv=(e,s,o={})=>({s,h:e.h*s,lg:e.lg*s,R:e.R0*s*(o.g||1),g:o.g||1,a:o.nu?[[e.a.t,caN]]:[[e.a.t,caN],[o.geada?e.b.f:e.a.f,o.geada?geN:agN,1]],b:o.nu?[[e.b.t,caN]]:[[e.b.t,caN],[e.b.f,o.geada?geN:agN,1]],nu:!!o.nu,geada:!!o.geada,e});
     /* o que morreu de pé perde a ponta: o tronco acaba em lasca, e não em agulha */const quebra=(g,h,k)=>{const o=g.clone(),p=o.attributes.position;for(let i=0;i<p.count;i++){const y=p.getY(i),x=p.getX(i),z=p.getZ(i),T=h*(k+.075*Math.sin(Math.atan2(z,x)*3+1)+.03*Math.sin(Math.atan2(z,x)*7));if(y>T)p.setXYZ(i,x*.8,T-(y-T)*.02,z*.8);}o.computeVertexNormals();return o;},E5q={...EM[5],h:EM[5].h*.60,a:{t:quebra(EM[5].a.t,EM[5].h,.56)},b:{t:quebra(EM[5].b.t,EM[5].h,.56)}};
     /* 0 abeto alto, 1 abeto médio, 2 tronco nu, 3 abeto novo, 4 muda, 5 morta de galho, 6 morta torta, 7 geada */
     ESP.push(arv(EM[4],.46,{g:1.25}),arv(EM[5],.40,{g:1.3}),arv(E5q,.44,{nu:1,g:1.35}),arv(EM[9],.95),arv(EM[10],.85),arv(EM[7],.62,{nu:1,g:1.3}),arv(EM[8],.66,{nu:1,g:1.5}),arv(EM[8],.60,{geada:1,g:1.2}));}
   /* ================= MALHAS ================= */
-  const L_={},cria=(id,max,pares)=>{L_[id]={max,n:0,M:pares.map(([g,m,cor,som])=>{const o=new T3.InstancedMesh(g,m,max);o.count=0;o.visible=false;o.frustumCulled=false;o.castShadow=som!==0;o.receiveShadow=true;o.userData.keep=true;o.userData.tag=cor?'folhas':'rocha';o.instanceMatrix.setUsage(T3.DynamicDrawUsage);o.instanceColor=new T3.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);o.instanceColor.setUsage(T3.DynamicDrawUsage);raiz.add(o);return o;})};};
+  const L_={},cria=(id,max,pares)=>{L_[id]={max,n:0,M:pares.map(([g,m,cor,som])=>{const o=new T3.InstancedMesh(g,m,max);o.count=0;o.visible=false;o.frustumCulled=false;o.castShadow=som!==0;o.receiveShadow=true;o.userData.keep=true;o.userData.tag=cor?'folhas':'rocha';o.name=id;o.instanceMatrix.setUsage(T3.DynamicDrawUsage);o.instanceColor=new T3.InstancedBufferAttribute(new Float32Array(max*3).fill(1),3);o.instanceColor.setUsage(T3.DynamicDrawUsage);raiz.add(o);return o;})};};
   ESP.forEach((e,i)=>{cria('ta'+i,260,e.a);cria('tb'+i,900,e.b.map(q=>[q[0],q[1],q[2],1]));});
-  PE.forEach((e,i)=>{cria('pa'+i,i>6?500:220,[[e.a,pedraM]]);cria('pb'+i,i>6?600:700,[[e.b,pedraM,0,i<5?1:0]]);});
+  /* 01/01: o matacão pequeno (6) some a 260 m e o seixo grande (7) a 90 m (ver olha). Antes do corte eles encolhem (V8.someLonge), em vez de sumir de uma vez */
+  const pedraDe=i=>i===6?V8.someLonge(pedraM,260,40):i===7?V8.someLonge(pedraM,90,15):pedraM;
+  PE.forEach((e,i)=>{cria('pa'+i,i>6?500:220,[[e.a,pedraDe(i)]]);cria('pb'+i,i>6?600:700,[[e.b,pedraDe(i),0,i<5?1:0]]);});
   GE.forEach((e,i)=>{cria('ga'+i,i>2?300:80,[[e.a,geloM]]);cria('gb'+i,i>2?300:160,[[e.b,geloM]]);});
-  const RK=['rock_moss_set_01_rock01','rock_moss_set_01_rock03','rock_moss_set_01_rock05','boulder_02','namaqualand_boulder_02'].filter(k=>MD[k]),RKm=RK.map((k,i)=>comNeve(MD[k].m,{k:'mk'+i,lim:'.42,.80',ru:'.7',esc:'1.45'}));RK.forEach((k,i)=>cria('rk'+i,260,[[MD[k].g,RKm[i]]]));
+  const RK=['rock_moss_set_01_rock01','rock_moss_set_01_rock03','rock_moss_set_01_rock05','boulder_02','namaqualand_boulder_02'].filter(k=>MD[k]),RKm=RK.map((k,i)=>comNeve(MD[k].m,{k:'mk'+i,lim:'.42,.80',ru:'.7',esc:'1.45'}));/* 01/01: as rochas somem a 190 m (ver olha): encolhem nos últimos 40 */RK.forEach((k,i)=>cria('rk'+i,260,[[MD[k].g,V8.someLonge(RKm[i],190,40)]]));
   if(MF){const tm=comNeve(MF.malhas.tombado.M[0].material,{k:'tm',lim:'.45,.85',ru:'.6'});cria('tombado',40,[[MF.malhas.tombado.M[0].geometry,tm]]);cria('partido',60,[[MF.malhas.partido.M[0].geometry,tm]]);}
-  if(MD.dry_branches_medium_01_a)cria('galho',260,[[MD.dry_branches_medium_01_a.g,comNeve(MD.dry_branches_medium_01_a.m,{k:'gl',lim:'.35,.8'}),0,0]]);
+  if(MD.dry_branches_medium_01_a)cria('galho',260,[[MD.dry_branches_medium_01_a.g,V8.someLonge(comNeve(MD.dry_branches_medium_01_a.m,{k:'gl',lim:'.35,.8'}),60,12),0,0]]);/* o galho some a 60 m: encolhe nos últimos 12 */
   /* urze queimada de frio: tufo de palha escura que fura a neve */
   const urze=(()=>{const P=[],N=[],C=[],J=[],r=rnd(5);for(let i=0;i<26;i++){const a=r()*6.283,el=.75+r()*.65,l=.22+r()*.34,x=(r()-.5)*.34,z=(r()-.5)*.34,dx=Math.cos(a)*Math.cos(el),dz=Math.sin(a)*Math.cos(el),dy=Math.sin(el),w=.010+r()*.010,b=P.length/3,t=.7+r()*.6;for(let k=0;k<3;k++){const u=k/2,q=w*(1-u*.8);for(const s of[-1,1]){P.push(x+dx*l*u*(1+u*.35)-dz*q*s,-.03+dy*l*u*(1-u*.18),z+dz*l*u*(1+u*.35)+dx*q*s);N.push(dx*.3,.9,dz*.3);const v=mix(.55,1.15,u)*t;C.push(v,v*.93,v*.82);}}J.push(b,b+1,b+2,b+1,b+3,b+2,b+2,b+3,b+4,b+3,b+5,b+4);}const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('normal',new T3.Float32BufferAttribute(N,3));g.setAttribute('color',new T3.Float32BufferAttribute(C,3));g.setIndex(J);return g;})(),urzeM=new T3.MeshLambertMaterial({color:0x6e5a40,vertexColors:true,side:T3.DoubleSide});urzeM.userData.v8a=true;cria('urze',3200,[[urze,urzeM,0,0]]);
   /* ================= PLANTIO ================= */
@@ -93126,7 +93249,7 @@ fria:{
   const lm=V8.bordaEm(new T3.MeshLambertMaterial({fog:true,side:T3.DoubleSide}));lm.userData.v8a=true;lm.onBeforeCompile=sh=>{sh.uniforms.uHor=V8.aerial.hor;sh.uniforms.uAk=V8.aerial.k;sh.uniforms.rt={value:rt.texture};
     sh.vertexShader='attribute vec4 aP;attribute vec3 aV;varying vec2 vR;varying float vD,vT;\n'+sh.vertexShader.replace('#include <beginnormal_vertex>','vec2 dd=cameraPosition.xz-aP.xz;dd/=max(.001,length(dd));vec3 objectNormal=normalize(vec3(dd.x*.45+dd.y*position.x*1.5,.40+position.y*.5,dd.y*.45-dd.x*position.x*1.5));').replace('#include <begin_vertex>','vec3 transformed=aP.xyz+vec3(dd.y,0.,-dd.x)*position.x*aV.y+vec3(0.,position.y*aP.w,0.);vR=vec2((position.x+.5+aV.x)/'+NV+'.,position.y);vT=aV.z;').replace('#include <project_vertex>','#include <project_vertex>\nvD=length(mvPosition.xyz);');
     sh.fragmentShader='uniform vec3 uHor;uniform float uAk;uniform sampler2D rt;varying vec2 vR;varying float vD,vT;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 q=texture2D(rt,vR);'+V8.recorteLonge('mix(.24,.09,smoothstep(120.,500.,vD))')+'diffuseColor.rgb*=q.rgb/max(q.a,.3)*vT*1.35;').replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')
-      .replace('#include <opaque_fragment>','#include <opaque_fragment>\nfloat af=1.-exp(-max(vD-120.,0.)*uAk*.45);gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);').replace('#include <fog_fragment>','vec3 puro=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puro,smoothstep(260.,700.,vD)*.45);');};lm.customProgramCacheKey=()=>'frio-retrato'+M.vez;
+      .replace('#include <opaque_fragment>','#include <opaque_fragment>\nfloat af=1.-exp(-max(vD-120.,0.)*uAk*.45);gl_FragColor.rgb=mix(gl_FragColor.rgb,uHor,af);').replace('#include <fog_fragment>','vec3 puro=gl_FragColor.rgb;\n#include <fog_fragment>\ngl_FragColor.rgb=mix(gl_FragColor.rgb,puro,smoothstep(260.,700.,vD)*.45);');};lm.customProgramCacheKey=()=>'frio-retrato'+M.vez;V8.cruzaFrio(lm,true);
   const longe=new T3.Mesh(lg,lm);longe.frustumCulled=false;longe.userData.keep=true;longe.userData.tag='mataLonge';raiz.add(longe);
   /* ================= O GELO DE PISAR ================= */
   const faixa=(P,J,G,C)=>{const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(P,3));g.setAttribute('aG',new T3.Float32BufferAttribute(G,2));g.setAttribute('color',new T3.Float32BufferAttribute(new Float32Array(P.length).fill(1),3));g.setIndex(J);g.computeVertexNormals();if(g.attributes.normal.getY(0)<0){for(let i=0;i<J.length;i+=3){const t=J[i];J[i]=J[i+1];J[i+1]=t;}g.setIndex(J);g.computeVertexNormals();}return g;};
@@ -93143,11 +93266,11 @@ fria:{
   /* ================= PÕE E TIRA ================= */
   let ca=1e9,cb=1e9,fila=[],sujo=false,refaz=true,tU=0;const fr=new T3.Frustum(),es=new T3.Sphere(),mv=new T3.Matrix4(),cO=V(1e9,0,0),cD=V(0,0,0),dN=V(0,0,0),ids=Object.keys(L_);
   const poe=(id,m,c)=>{const e=L_[id];if(!e||e.n>=e.max)return;for(const o of e.M){o.instanceMatrix.array.set(m,e.n*16);o.instanceColor.array.set(c,e.n*3);}e.n++;};
-  const RET=120,PTO=48;
+  const RET=120,RET0=V8.CRUZA_FRIO[0],PTO=48;/* de 104 a 120 m a árvore existe como retrato e como modelo, cada um num ponto da trama (V8.cruzaFrio) */
   const olha=()=>{const c=camera;c.updateMatrixWorld();c.getWorldDirection(dN);if(!refaz&&dN.dot(cD)>.9993&&c.position.distanceToSquared(cO)<2)return;const t0=performance.now();refaz=false;cO.copy(c.position);cD.copy(dN);fr.setFromProjectionMatrix(mv.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse));for(const id of ids)L_[id].n=0;const X=cO.x,Z=cO.z,XA=ia.array,XB=ib.array;let n=0;
     const Lq=[];for(const q of QU.values()){if(!q.L.length&&!q.U.length)continue;const cx=q.a*T+32,cz=q.b*T+32,d=hyp(cx-X,cz-Z);es.center.set(cx,(q.y0+q.y1)/2,cz);es.radius=52+(q.y1-q.y0)/2;const v=fr.intersectsSphere(es);if(!v&&d>110)continue;Lq.push([d,q,v]);}Lq.sort((a,b)=>a[0]-b[0]);
     for(const[dq,q,v]of Lq){for(const o of q.L){const d=hyp(o.x-X,o.z-Z),k=o.id.charCodeAt(0),h=o.h||o.e*3;let vi=v;if(v&&d<260){es.center.set(o.x,o.y+h*.45,o.z);es.radius=h*.75+3+d*.05;vi=fr.intersectsSphere(es);}if(!vi&&d>46)continue;
-          if(k===116&&L_['ta'+o.id.slice(1)]){const i=+o.id.slice(1);if(d>RET&&vi){if(n<CAP){const E=ESP[i],s=o.h/E.h;XA[n*4]=o.x;XA[n*4+1]=o.y;XA[n*4+2]=o.z;XA[n*4+3]=E.h*1.05*s;XB[n*3]=i;XB[n*3+1]=(E.l||E.lg)*2*s;XB[n*3+2]=o.t[1];n++;}}else poe((vi&&d<PTO*(i<2?1.1:.8)?'ta':'tb')+i,o.m,o.t);}
+          if(k===116&&L_['ta'+o.id.slice(1)]){const i=+o.id.slice(1);if(d>RET0&&vi){if(n<CAP){const E=ESP[i],s=o.h/E.h;XA[n*4]=o.x;XA[n*4+1]=o.y;XA[n*4+2]=o.z;XA[n*4+3]=E.h*1.05*s;XB[n*3]=i;XB[n*3+1]=(E.l||E.lg)*2*s;XB[n*3+2]=o.t[1];n++;}}if(!(d>RET&&vi))poe((vi&&d<PTO*(i<2?1.1:.8)?'ta':'tb')+i,o.m,o.t);}
           else if(k===112&&o.id[1]<'9'&&o.id.length===2){const g=o.id==='p7'?90:o.id==='p6'?260:900;if(d<g)poe((d<85*Math.min(1.6,o.e)?'pa':'pb')+o.id[1],o.m,o.t);}
           else if(k===103&&o.id.length===2){if(d<900)poe((d<110?'ga':'gb')+o.id[1],o.m,o.t);}
           else if(d<(o.id==='galho'?60:o.id.startsWith('rk')?190:420))poe(o.id,o.m,o.t);}
