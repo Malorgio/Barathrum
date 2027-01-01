@@ -39,7 +39,7 @@ float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
   /* d = osso, la = eixo de lado da perna: coxa dobrada até a linha do polo não vira do avesso */const base=(m,d,la)=>{_y.copy(la).addScaledVector(d,-la.dot(d)).normalize();_x.crossVectors(_y,d);return m.makeBasis(d,_x,_y);};
   /* pescoço esticado para baixo fica mais comprido: a espádua desce com ele */const estica=(D,a)=>(D.E.estica??.16)*ss(35,100,a);
   class Corpo{
-    constructor(D){this.D=D;const h=D.h,o=NOMES.map(n=>h.O[n][1]);this.R=o.map(v=>new THREE.Vector3(...v));this.P=this.R.map(v=>v.clone());this.Q=o.map(()=>new THREE.Quaternion());this.g=new THREE.Group();
+    constructor(D,NM=NOMES){this.D=D;const h=D.h,o=NM.map(n=>h.O[n][1]);this.R=o.map(v=>new THREE.Vector3(...v));this.P=this.R.map(v=>v.clone());this.Q=o.map(()=>new THREE.Quaternion());this.g=new THREE.Group();
       this.b=o.map((v,i)=>{const b=new THREE.Bone();b.position.copy(this.R[i]);this.g.add(b);return b;});this.g.updateMatrixWorld(true);
       const m=this.m=new THREE.SkinnedMesh(D.G,D.M[0]);m.castShadow=m.receiveShadow=true;this.g.add(m);this.sk=new THREE.Skeleton(this.b);m.bind(this.sk,new THREE.Matrix4());m.boundingSphere=new THREE.Sphere(new THREE.Vector3(0,h.H*.6,0),h.H*2.1);m.userData.keep=true;this.l=0;
       const poe=l=>{const[a,n]=D.I[l];D.G.setDrawRange(a,n);};m.onBeforeRender=()=>poe(this.l);m.onBeforeShadow=()=>poe(max(1,this.l));}
@@ -56,7 +56,7 @@ float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
     poe(p){const f=(n,k,e)=>this.filho(n,p[k],p[k+1],p[k+2],e),es=1+estica(this.D,p[DE.n1]+p[DE.n2]);eul(this.Q[0],p[3],p[4],p[5]);this.P[0].set(this.R[0].x+p[0],this.R[0].y+p[1],this.R[0].z+p[2]);f(1,DE.l);f(2,DE.t);f(3,DE.n1);f(4,DE.n2,es);f(5,DE.c,es);this.filho(6,p[21],0,0);f(7,DE.oE);f(8,DE.oD);f(9,DE.r0);f(10,DE.r1);f(11,DE.r2);
       for(let i=0;i<4;i++)this.perna(i,p);for(let i=0;i<30;i++){this.b[i].position.copy(this.P[i]);this.b[i].quaternion.copy(this.Q[i]);}}
   }
-  F.Corpo=Corpo;
+  Object.assign(F,{Corpo,eul,base});
   /* medidas que a pose usa: comprimento dos ossos, base de cada um no repouso, e quanto o pescoço desce para o focinho achar o chão */
   const mede=D=>{const R=NOMES.map(n=>new THREE.Vector3(...D.h.O[n][1]));D.L=[];D.B=[];for(let i=0;i<4;i++){const T=i>1,a=T?(i===2?22:26):(i===0?13:18),l1=R[a].distanceTo(R[a+1]),l2=R[a+1].distanceTo(R[a+2]);D.L.push([l1,l2]);
       const polo=new THREE.Vector3(0,0,T?1:-1),dir=R[a+2].clone().sub(R[a]).normalize(),p2=dir.clone().cross(polo).normalize(),b=(p,q)=>base(new THREE.Matrix4(),q.clone().sub(p).normalize(),p2).clone().transpose();D.B.push([b(R[a],R[a+1]),b(R[a+1],R[a+2])]);}
@@ -91,7 +91,7 @@ float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
     x.al+=((o.alert?1:0)-x.al)*(1-Math.exp(-dt*7));};
   const novoX=()=>({t:Math.random()*9,q:Object.fromEntries(nomes.map(n=>[n,0])),lt:1,ly:0,lx:0,yl:0,o0:2,o1:3,ab:0,al:0,cans:0,cl:null,ct:0,dor:0,dt:9,p:new Float32Array(NP),n:0,man:0});
   /* ---- pose do quadro ---- vel no mundo; o = {p:{postura:0..1}, alert, slope, manca, rabo, olha, dor, atk, pasta} */
-  F.pose=(R,vel,dt,o)=>{const D=R.F&&R.F.D;if(!D)return;const C=R.F,E=D.E,x=R.x,q=x.q,h=D.h.H,p=x.p,al=o.p||{},FM=FAM[E.fam];
+  F.pose=(R,vel,dt,o)=>{const D=R.F&&R.F.D;if(!D)return;if(D.E.ave)return F.poseAve(R,vel,dt,o);/* 44c */const C=R.F,E=D.E,x=R.x,q=x.q,h=D.h.H,p=x.p,al=o.p||{},FM=FAM[E.fam];
     R.v+=(min(vel,14)-R.v)*(1-Math.exp(-dt*10));const mv=ss(.05,.40,R.v/R.esc/h);x.cans+=((R.v/R.esc>h*4?1:0)-x.cans)*(1-Math.exp(-dt*(R.v>1?.25:.12)));
     /* parado e sem ordem, pasta ou olha */R.gt-=dt;if(R.gt<0){R.gt=3+Math.random()*7;R.gr=Math.random()<(o.alert?0:o.pasta??E.pasta??0)?1:0;}
     const parado=o.alert||al.deita||al.rosna||al.agacha||al.senta||al.enrosca?0:(R.gr||0)*(1-mv);
@@ -101,17 +101,17 @@ float mn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(h
     /* golpe que levou: encolhe e volta */if(o.dor&&!x.dor)x.dt=0;x.dor=o.dor;if(x.dt<.55){x.dt+=dt;const k=ss(0,.07,x.dt)*(1-ss(.25,.55,x.dt)),l=R.seed%2<1?1:-1;p[1]-=.07*h*k;p[2]-=.05*h*k;p[4]+=8*l*k;p[10]+=9*l*k;p[13]+=22*l*k;p[12]-=10*k;p[21]+=18*k;p[22]-=34*k;p[25]-=34*k;p[28]+=26*k;}
     C.g.rotation.x=o.slope||0;C.poe(p);};
   /* ---- morte ---- as pernas cedem, tomba de lado, um último esforço, fica */
-  F.cai=(R,dt)=>{const D=R.F&&R.F.D;if(!D||R.fim)return;R.dt=(R.dt||0)+dt;const E=D.E,h=D.h.H,x=R.x,T=R.dt,s=R.seed%2<1?1:-1,Q=D.morte||(D.morte={});const M=Q[s]||(Q[s]=(()=>{const L=E.largo||.15*h,yb=D.h.O.bacia[1][1],a=E.cai||[.02,.16,-.10,.10],f=(x,y,z,a,sd)=>({x,y,z,a,s:sd,d:1});
+  F.cai=(R,dt)=>{const D=R.F&&R.F.D;if(!D||R.fim)return;if(D.E.ave)return F.caiAve(R,dt);R.dt=(R.dt||0)+dt;const E=D.E,h=D.h.H,x=R.x,T=R.dt,s=R.seed%2<1?1:-1,Q=D.morte||(D.morte={});const M=Q[s]||(Q[s]=(()=>{const L=E.largo||.15*h,yb=D.h.O.bacia[1][1],a=E.cai||[.02,.16,-.10,.10],f=(x,y,z,a,sd)=>({x,y,z,a,s:sd,d:1});
         const J=po({r:[0,-.30*h,.05*h],b:[7,0,-8*s],l:[3,0,0],t:[8,0,-5*s],n1:[26,-10*s,0],n2:[8,0,0],c:[-6,0,8*s],q:10,oE:[-20,0,0],oD:[-20,0,0],r0:[20,0,0],F:[{x:.03*h,z:.10*h,a:30,s:20},{x:.02*h,z:-.12*h,a:50,s:30},{x:.05*h,z:.10*h},{x:-.02*h,z:.05*h}]});
         const K=(y,rx,n,q)=>po({r:[-.12*h*s,y,0],b:[0,0,-86*s*rx],n1:[n,0,-7*s],n2:[n*.4,0,-8*s],c:[4,0,-6*s],q,oE:[-14,0,0],oD:[-14,0,0],r0:[14,6*s,0],r1:[8,8*s,0],F:(b=>[f(b[0],a[1]*h,a[3]*h,34,26),f(b[1],(a[1]-.03)*h,-.02*h,46,30),f(b[0],(a[1]-.06)*h,-a[2]*h,14,22),f(b[1],(a[1]-.08)*h,.01*h,20,26)])(s>0?[-.085*h*rx,-.03*h]:[-.03*h,-.085*h*rx])/* as patas de baixo ficam por cima do chão */});
         return chave([[0,ZE],[.20,J,'b'],[.62,J],[.98,K(mix(yb*.35,L,.4)-yb,.55,18,12),'q'],[1.22,K(L-yb,1,14,8),'q'],[1.9,K(L-yb-.006,1,28,7)]]);})());
     M(T,x.p);const k=ss(1.5,1.7,T)*(1-ss(2.6,3.3,T));if(k>0){x.p[9]+=2.4*k*sin(T*3);for(let i=0;i<4;i++)x.p[DE.F+i*8+2]+=.05*h*k*sin(T*(13+i*2.3));}R.F.g.rotation.x*=1-min(1,dt*3);R.F.poe(x.p);R.fim=T>=4;};
   /* ================= NOVO BICHO ================= o corpo chega depois; até lá não há nada para ver */
   const bytes=t=>{const s=atob(t),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},espera={};
-  F.traz=k=>espera[k]||(espera[k]=(async()=>{const A=F.fonte?await F.fonte(k):bytes((await __pacote('fauna-'+k)).corpo),D=await F.abre(A);D.E=F.esp[k];D.k=k;D.M=(D.E.tons||[[1,1,1]]).map(t=>material(D.h.H,t));mede(D);F.n++;return F.D[k]=D;})().catch(x=>{F.erro=String(x&&x.stack||x);console.error('fauna',k,x);return null;}));
+  F.traz=k=>espera[k]||(espera[k]=(async()=>{const A=F.fonte?await F.fonte(k):bytes((await __pacote('fauna-'+k)).corpo),D=await F.abre(A);D.E=F.esp[k];D.k=k;D.M=(D.E.tons||[[1,1,1]]).map(t=>material(D.h.H,t));if(!D.E.ave)mede(D);F.n++;return F.D[k]=D;})().catch(x=>{F.erro=String(x&&x.stack||x);console.error('fauna',k,x);return null;}));
   F.D={};F.tem=k=>!!F.esp[k];F.corpo=(k,o={})=>F.esp[k].corpo?F.esp[k].corpo(o):k;
   F.novo=(k,o={})=>{const E=F.esp[k],g=new THREE.Group(),R={g,m:new THREE.Object3D(),kind:k,F:null,x:novoX(),D:{H:E.H,leg:E.H*.7,bird:0},ph:Math.random(),v:0,lx:undefined,graze:0,gt:Math.random()*5,seed:Math.random()*9,esc:1,tom:o.tone||0};
-    const chega=D=>{if(!D)return;const C=R.F=new Corpo(D);C.m.material=D.M[(R.tom||0)%D.M.length];R.m=C.m;const v=1+(R.seed%1-.5)*.06;C.g.scale.set(v,1,v);g.add(C.g);if(R.dt)F.cai(R,.01);else F.pose(R,0,.01,{});if(o.pronto)o.pronto(R);},n=F.corpo(k,o);/* se já veio, veste na hora */if(F.D[n])chega(F.D[n]);else F.traz(n).then(chega);return R;};
+    const chega=D=>{if(!D)return;const C=R.F=new(D.E.ave?F.CorpoAve:Corpo)(D);C.m.material=D.M[(R.tom||0)%D.M.length];R.m=C.m;const v=1+(R.seed%1-.5)*.06;C.g.scale.set(v,1,v);g.add(C.g);if(R.dt)F.cai(R,.01);else F.pose(R,0,.01,{});if(o.pronto)o.pronto(R);},n=F.corpo(k,o);/* se já veio, veste na hora */if(F.D[n])chega(F.D[n]);else F.traz(n).then(chega);return R;};
   /* distância da câmera em alturas do bicho: 16 perto, 52 meio; a troca tem folga para não piscar */
   F.dist=(R,d)=>{const C=R.F;if(!C)return;const h=max(.45,C.D.h.H),u=d/h,l=C.l;C.l=u<(l>0?15:17)?0:u<(l>1?48:54)?1:2;};
 }

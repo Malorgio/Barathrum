@@ -5,7 +5,7 @@
 import * as T from '../../three.module.js';window.THREE=T;
 window.V8={clamp:(x,a,b)=>Math.max(a,Math.min(b,x)),mix:(a,b,t)=>a+(b-a)*t,ss:(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}};
 const F0=async n=>(await (await fetch('../../src/v8/'+n+'.js',{cache:'no-store'})).text());
-(0,eval)('{const V8=window.V8,THREE=window.THREE;'+await F0('44-fauna')+'\n'+await F0('44b-fauna-posturas')+'}');
+(0,eval)('{const V8=window.V8,THREE=window.THREE;'+await F0('44-fauna')+'\n'+await F0('44b-fauna-posturas')+'\n'+await F0('44c-fauna-aves')+'}');
 const F=V8.fauna;F.fonte=async k=>new Uint8Array(await (await fetch('../../assets/fauna/'+k+'.bin',{cache:'no-store'})).arrayBuffer());
 const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.0;document.body.appendChild(r.domElement);
 const s=new T.Scene();s.background=new T.Color(0x9aa3a4);s.fog=new T.FogExp2(0x9aa3a4,.012);const c=new T.PerspectiveCamera(32,innerWidth/innerHeight,.05,200);

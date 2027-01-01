@@ -2,7 +2,7 @@
    node ferramentas/fauna.mjs [bicho ...]   sem nome, faz todos, quatro por vez. Depois: python3 build.py
    Arquivo: [tamanho do cabeçalho][json][gzip dos planos]. Um vértice serve às três distâncias; só o índice muda. */
 import fs from 'node:fs';import zlib from 'node:zlib';import {spawnSync,spawn} from 'node:child_process';import {fileURLToPath} from 'node:url';
-import {esculpe,pelo,Pecas,ss} from '../previas/fauna/escultura.js';import {simplifica} from '../previas/chefes/simples.js';import {B} from '../previas/fauna/bichos.js';
+import {esculpe,pelo,Pecas,ss} from '../previas/fauna/escultura.js';import {simplifica} from '../previas/chefes/simples.js';import {B} from '../previas/fauna/bichos.js';import {A} from '../previas/fauna/aves.js';Object.assign(B,A);
 const AQUI=fileURLToPath(new URL('.',import.meta.url)),SAI=AQUI+'../assets/fauna/';fs.mkdirSync(SAI,{recursive:true});
 const planos=(A,c)=>{const b=new Uint8Array(A.buffer),w=A.BYTES_PER_ELEMENT,n=A.length/c,o=new Uint8Array(b.length);let q=0;for(let k=0;k<c;k++)for(let y=0;y<w;y++)for(let i=0;i<n;i++)o[q++]=b[(i*c+k)*w+y];return o;};
 const faz=k=>{const t0=Date.now(),T=B[k],E=T.monta?T.monta():esculpe(T),{b,O,nomes,id}=E,alvo=T.alvo||[8600,2400,620],N=T.fios||[4200,900],t1=Date.now();
