@@ -1,6 +1,8 @@
-# Golpe do inimigo: sem aviso na tela
+# Golpe do inimigo: só o chão escuro, sem luz
 
-Pedido de Felipe em 01/01/2027: o telegraph visual fica invisível, "nenhuma dica que facilite o combate", do mesmo jeito que a [furtividade](FURTIVIDADE.md): a mecânica continua por trás, sem indicador. **Não volte a desenhar sinal de golpe**, nem como opção.
+Pedido de Felipe em 01/01/2027: o telegraph visual fica invisível, "nenhuma dica que facilite o combate", do mesmo jeito que a [furtividade](FURTIVIDADE.md): a mecânica continua por trás, sem indicador.
+
+No mesmo dia, depois de ver as fotos, ele mudou um ponto: "Mantenha o aviso que nao tem luzes", "O chao escuro esta aprovado". A marca escura no chão ficou, só onde já existia. **Não volte a desenhar sinal com luz ou cor**, nem como opção, e não leve o chão escuro a outras lutas sem ele pedir.
 
 O corpo do inimigo é o aviso de todo golpe (regra 1 de [INIMIGOS-COMBATE](INIMIGOS-COMBATE.md)), e o som do preparo continua.
 
@@ -9,17 +11,21 @@ O corpo do inimigo é o aviso de todo golpe (regra 1 de [INIMIGOS-COMBATE](INIMI
 | Saiu | Onde morava |
 |---|---|
 | Lampejo na arma, brasa no gume e na fresta do elmo, cinza que enche o chão, arco na beira da tela; o comando `aviso` do console e o modo `b-aviso` | `89zzzz-aviso-de-golpe.js`, módulo apagado (entrou pelo PR #33, em 31/12) |
-| Marca de terra no lugar do impacto: urso, criaturas da névoa, anéis de ogro, dragão e guardiões antigos | `V8.marca` e `V8.semAnel`, em `58-marcas.js` |
 | Brilho claro na borda da tela, do lado de onde o golpe vem | `V8.ameacaDe`, em `60-som.js` |
 | Tremor da câmera quando um bicho prepara o golpe fora da vista | `avisa`, em `61-vida.js` |
 | Legenda de som do preparo ("o urso se ergue", "uma corda se estica", "a garganta enche") | `61-vida.js` e as lutas `88y…` e `88z…` |
 | Resposta escrita ao poder ("Desvie o olhar", "Saia da linha") | `63-saber.js` |
 | Frases que anunciam o golpe ("levanta o braço", "Orbelkampaxis inspira", "Suba no altar") | `game-source.html`, `88f`, `88y8`, `88zf`, `88zo` |
 
-`V8.marca` e `V8.ameacaDe` ficaram como funções vazias: as lutas ainda dizem onde o golpe cai, e ninguém desenha.
+`V8.ameacaDe` ficou como função vazia, porque as lutas ainda a chamam.
 
 ## O que ficou
 
+- **O chão escuro** (`V8.marca`, em `58-marcas.js`), terra que escurece no lugar do impacto:
+  - Urso pardo, quando se ergue para cair com o peso.
+  - Criaturas da névoa (`nevoa`, em `61-vida.js`): golpe em volta, os golpes de chefe de A Que Contou os Sinos, o braço que laça, o falso chamado e o peso da névoa, que continua marcado enquanto dura.
+  - Chefes antigos, que usavam o anel: Guardião da Cripta, Capataz Cego, Carcereiro-Mor, Bispo Oco, Ogro da Passagem, Rei Afogado e Orbelkampaxis.
+- As lutas que só tinham a marca de brasa ficam sem marca nenhuma: Cavaleiro Errante, Vazios, emboscada, Mercenários, cães, mortos, Ogro da pedreira, Mãe do Charco, Carmesim, Dragão Negro, Gundar, Remorso, o Preso e Tormento.
 - O corpo: postura, arma erguida, olhos e garganta acesa de quem cospe fogo. São do bicho, não da interface.
 - O som do preparo, com a direção.
 - O que já aconteceu: brilho vermelho do lado de onde o golpe **feriu**, tremor do impacto, "Postura quebrada", "Aparou".

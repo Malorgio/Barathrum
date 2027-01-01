@@ -31,7 +31,7 @@ const V8dom=[];
     damagePlayer(dano,{atkMod:enemyAtkMod(e)+(o.mod||0),attackerName:e.name});const ok=player.hp<h;
     if(ok){V8.danoDe(e.pos.x,e.pos.z);camShake=Math.max(camShake,o.tremor||.22);if(!bl){V8.som(o.som||'morde',player.pos.x,player.pos.z,{v:.7,prio:3});V8.sangra(player.pos.x,player.pos.z,o.sangue??1);if(o.empurra){const a=para(e,player.pos.x,player.pos.z);player.pos.x+=Math.sin(a)*o.empurra;player.pos.z+=Math.cos(a)*o.empurra;collide(player.pos,.5,player.zone);}if(o.derruba)player.hurtT=Math.max(player.hurtT,o.derruba);}
       if(e.especie||e.animal)V8.saber(V8.chave(e),3);}return ok;};
-  /* preparo: só som e postura. Sem legenda, sem brilho e sem tremor: nada na tela diz que o golpe vem (Felipe, 01/01) */
+  /* preparo: som e postura, mais o chão escuro nos golpes de área (V8.marca). Sem legenda, sem brilho e sem tremor (Felipe, 01/01) */
   const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));};
 
   /* ================= LOBOS ================= */

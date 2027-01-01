@@ -3016,7 +3016,7 @@ function makeEnemy(zone,x,z,o={}){
   if(e.boss||kind.startsWith('ogro')||kind.startsWith('tentacular')||kind==='agarrador'||kind==='dragao'){
     const ring=new THREE.Mesh(new THREE.TorusGeometry(1,0.07,6,36),
       new THREE.MeshBasicMaterial({color:0x8f1622,transparent:true,opacity:0}));
-    ring.rotation.x=Math.PI/2;ring.visible=false;scene.add(ring);e.ring=ring;
+    ring.rotation.x=Math.PI/2;scene.add(ring);e.ring=ring;
   }
   e.armorColor=o.armor||null;nameHostile(e,x,z);
   enemies.push(e);return e;
