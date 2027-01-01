@@ -154,7 +154,7 @@ const {ss,mix,S,eixo,meia,base,chao}=K,hyp=Math.hypot;
 const dados={};
 /* zonas: o que some quando a câmera está onde aquilo não se vê */
 const naRuaC=(u,v,y)=>u>-172&&u<-46&&Math.abs(v-eixo(u))<8.5&&y<S(u)+5;
-const zCem=(u,v,y)=>naRuaC(u,v,y)||u<=-178&&Math.abs(v-5)<30&&y<56,zDentro=(u,v,y)=>K.el(K.FORA,u,v)>-1.4&&y<78.5,zQuintal=(u,v,y)=>naRuaC(u,v,y),zPal=(u,v,y,s)=>naRuaC(u,v,y)&&s.center.x>-150,zRonda=(u,v,y,s)=>u<-16&&y<80&&s.center.x>52;
+const zCem=(u,v,y)=>naRuaC(u,v,y)||u<=-178&&Math.abs(v-5)<30&&y<56,zQuintal=(u,v,y)=>naRuaC(u,v,y),zPal=(u,v,y,s)=>naRuaC(u,v,y)&&s.center.x>-150,zRonda=(u,v,y,s)=>u<-16&&y<80&&s.center.x>52;
 const cena=raiz;
 const P=(u,v,y)=>V(u,y,-v);
 /* quadro local: +z olha para (du,dv) */
@@ -267,7 +267,7 @@ const salao=()=>{const l=K.LOTES.find(l=>l.tipo==='estalagem'),s=l.s,w=l.u1-l.u0
   for(const[x,z]of[[-3.6,-2.7],[2.75,-6.6]])lampiao(pt(B,X(x),2.78,z));
   /* o postigo à noite: a lamparina de Custódia do lado de fora, na altura de quem chega; e a tranca, que o jogo só põe com o portão fechado */
   {const v=eixo(K.PORTAO),G=Q(K.PORTAO,v,S(K.PORTAO),-1,0);lampiao(pt(G,-4.28,2.0,1.0),V(-1,0,0));if(OPC.jogo){grupo('tranca',400);for(const y of[1.25,2.95])poe(M.tronco,viga(pt(G,-2.95,y,-.30),pt(G,2.95,y+.03,-.30),.24,.22,0),null,.8,null,0);}}};
-const FUM=[],TB=[],TBq=[],TBr=[],TBd=[],CORVO=[];
+const FUM=[],TB=[],TBq=[],TBr=[],CORVO=[];
 /* ================= A FORTALEZA ================= */
 const anel=(q,g0,g1,passo_)=>{const o=[];let g=g0;while(g<g1){o.push(K.noAnel(q,g));const a=K.noAnel(q,g+1),b=K.noAnel(q,g);g+=passo_/hyp(a[0]-b[0],a[1]-b[1]);}o.push(K.noAnel(q,g1));return o;};
 const normais=A=>A.map((p,i)=>{const a=A[Math.max(0,i-1)],b=A[Math.min(A.length-1,i+1)],l=hyp(b[0]-a[0],b[1]-a[1]);let n=[(b[1]-a[1])/l,-(b[0]-a[0])/l];if(n[0]*(p[0]-K.C.u)+n[1]*(p[1]-K.C.v)<0)n=[-n[0],-n[1]];return n;});
@@ -304,18 +304,8 @@ const fortaleza=()=>{
    for(const s of[-1,1]){const q=pt(B,s*2.75,2.9,4.95);lampiao(q,V(-1,0,0));}
    /* cruz e nicho sobre o arco */poe(M.mad,viga(pt(B,0,6.4,4.72),pt(B,0,8.6,4.62),.16,.12),null,.4);poe(M.mad,viga(pt(B,-.55,7.9,4.66),pt(B,.55,7.9,4.66),.14,.12),null,.4);}
   for(const[g,t]of[[47,'q'],[-47,'r'],[98,'r'],[-101,'q'],[146,'q'],[-150,'r']]){const[u,v]=K.noAnel(K.FORA,g),du=u-K.C.u,dw=v-K.C.v;t==='r'?torreR(u,v,3.5,10.4,7.4):torreQ(u,v,6.4,10.8,7,du,dw);}
-  /* anel de dentro: mais alto, sem ronda, celeiros encostados. Só existe atrás deles: a frente da igreja é aberta (K.FRENTE), e cada ponta do muro acaba num pilar */
-  grupo('dentro',60,zDentro);{const y=K.PATIO,[ga,gb]=K.FRENTE,A=anel(K.DENTRO,gb-1,361+ga,2.4);varre(A,normais(A),[[1.5,K.ZW-1.5],[1.05,K.ZW+2],[.8,y+8.2],[0,y+8.8],[-.8,y+8.2],[-.85,y-1.5]],M.cal);
-   for(const g of[gb-1.5,ga+1.5]){const[u,v]=K.noAnel(K.DENTRO,g),n=normais([K.noAnel(K.DENTRO,g-1),[u,v],K.noAnel(K.DENTRO,g+1)])[1],B=Q(u,v,y,...n);poe(M.cal,new THREE.BoxGeometry(1.7,10.9,2.5),em(B,0,3.55,.05));poe(M.cal,new THREE.BoxGeometry(2.1,3.4,3.1),em(B,0,-.4,.1),.9);poe(M.pedra,new THREE.BoxGeometry(2.0,.28,2.8),em(B,0,9.1,.05),.9);poe(M.pedra,new THREE.BoxGeometry(1.3,.3,2.0),em(B,0,9.35,.05),.9);}
-   /* o sorteio segue o do anel inteiro com a torre da porta (7332 tirados por ela), para o resto da cidade sair igual */
-   const T=anel(K.DENTRO,45,391,2.4),N=normais(T);for(let i=0;i<T.length;i++)for(let k=0;k<2;k++)if(R()<.9){pd(P(T[i][0]+N[i][0]*(k-.5)*.8,T[i][1]+N[i][1]*(k-.5)*.8,y+8.45),.95,.14,.5,.9,k);const g=K.grau(K.DENTRO,...T[i]);if(g>ga&&g<gb)PED[k].pop();}for(let k=0;k<7332;k++)R();
-   /* celeiros de refúgio: dois andares de tábua, cada porta é de uma família */
-   const cel=(g0,g1)=>{const C=anel(K.DENTRO,g0,g1,3.3),Nn=normais(C);varre(C,Nn,[[-4.45,K.PATIO+5.3],[-4.45,K.PATIO-.3]],M.breu);varre(C,Nn,[[-4.45,K.PATIO-.3],[-4.45,K.PATIO+5.3]],M.breu);const at=(i,d,h)=>P(C[i][0]+Nn[i][0]*d,C[i][1]+Nn[i][1]*d,h),f=-4.7,h1=2.75,h2=5.3;for(let i=0;i<C.length;i++){poe(M.mad,viga(at(i,f,y-.2),at(i,f,y+h2),.2,.2),null,.55);poe(M.mad,viga(at(i,f-1.15,y-.2),at(i,f-1.15,y+h1+1),.14,.14),null,.6);poe(M.mad,viga(at(i,f,y+h1-.05),at(i,f-1.3,y+h1-.05),.14,.16),null,.55);
-       if(i<C.length-1){const j=i+1;for(const[d,h,q]of[[f,h1,.2],[f,h2,.2],[f-1.15,h1,.14],[f-1.15,h1+1,.1],[f-1.15,h1+.55,.07]])poe(M.mad,viga(at(i,d,y+h),at(j,d,y+h),q,q),null,.55);const a=Math.atan2(-Nn[i][0],Nn[i][1]),n=12;for(const[h,t]of[[0,h1-.1],[h1+.05,h2-h1-.1]])for(let k=0;k<n;k++){const pr=k>=5&&k<8,b=at(i,f+(pr?.10:0),y+h).lerp(at(j,f+(pr?.10:0),y+h),(k+.5)/n);TBd.push([m4(b.x,b.y,b.z,a,0,(R()-.5)*.02,V(1.24,t/2.0*(pr?.82:1),1)),(pr?.36:.62)*(.8+R()*.4)]);}
-         for(let k=0;k<4;k++)poe(M.mad,viga(at(i,f-.2-k*.29,y+h1+.06),at(j,f-.2-k*.29,y+h1+.06),.26,.05),null,.6);
-         telhas(at(i,f-1.75,y+h2-.35),at(j,f-1.75,y+h2-.35),at(j,-.7,y+h2+2.1),at(i,-.7,y+h2+2.1),{bar:.05,e:1.1});
-         if(i%4===2){const e0=at(i,f-1.5,y+h1).lerp(at(j,f-1.5,y+h1),.35),e1=at(i,f-2.6,y).lerp(at(j,f-2.6,y),.35);const tz=at(j,0,0).sub(at(i,0,0)).normalize();for(const s of[-.26,.26])poe(M.mad,viga(e1.clone().addScaledVector(tz,s),e0.clone().addScaledVector(tz,s).add(V(0,.5,0)),.08,.08),null,.7);for(let k=1;k<10;k++){const c=e1.clone().lerp(e0,k/10);poe(M.mad,viga(c.clone().addScaledVector(tz,-.27),c.clone().addScaledVector(tz,.27),.06,.05),null,.8);}}}}
-     lampiao(at(2,f-1.3,y+2.5));};cel(62,168);cel(-168,-52);}
+  /* aqui ficava o muro de dentro, com a torre da porta e os celeiros. Os 42387 sorteios dele seguem tirados, para o resto da cidade sair igual */
+  for(let k=0;k<42387;k++)R();grupo('patio',60);
   /* poço protegido do pátio */poco(28,24,K.PATIO,1);};
 const poco=(u,v,y,gr)=>{const r=1.1;for(let f=0;f<4;f++)for(let k=0;k<13;k++){const a=(k+f%2*.5)/13*6.283;pdR(V(u+Math.cos(a)*r,y+f*.25+.05,-v+Math.sin(a)*r),-a+Math.PI/2,.30,.16,.20,1.05,f%3);}poe(M.breu,new THREE.CircleGeometry(r-.1,18).rotateX(-Math.PI/2),m4(u,y+.35,-v));for(const s of[-1,1]){poe(M.mad,viga(V(u+s*1.35,y-.3,-v),V(u+s*1.35,y+2.6,-v),.18,.18),null,.6);poe(M.mad,viga(V(u+s*1.35,y+1.9,-v),V(u+s*1.35,y+2.5,-v+.75),.1,.1),null,.6);poe(M.mad,viga(V(u+s*1.35,y+1.9,-v),V(u+s*1.35,y+2.5,-v-.75),.1,.1),null,.6);}
   poe(M.tronco,viga(V(u-1.5,y+1.75,-v),V(u+1.6,y+1.75,-v),.2,.2),null);poe(M.mad,viga(V(u-1.7,y+3.05,-v),V(u+1.7,y+3.05,-v),.14,.14),null,.6);telhas(V(u-1.8,y+2.3,-v+1.15),V(u+1.8,y+2.3,-v+1.15),V(u+1.8,y+3.15,-v),V(u-1.8,y+3.15,-v));telhas(V(u+1.8,y+2.3,-v-1.15),V(u-1.8,y+2.3,-v-1.15),V(u-1.8,y+3.15,-v),V(u+1.8,y+3.15,-v));poe(M.tronco,tubo([V(u,y+1.65,-v),V(u+.02,y+1.0,-v)],.025,.025,5),null);obj('balde',m4(u,y+.68,-v));obj('balde',m4(u+1.7,y+.02,-v+1.1,2));};
@@ -465,7 +455,7 @@ const veus=()=>{const A=[],C=[];const p=(x,y,z,w,h,a)=>{A.push(x,y,z,w/2);C.push
 const passos=()=>{const g=(n,f,cel=40,z=null)=>()=>{grupo(n,cel,z);f();},L=[g('terreno',terreno)];
   K.LOTES.forEach((l,i)=>L.push(g('casas',()=>casa(l,i))));L.push(g('fortaleza',fortaleza),g('igreja',igreja,300),g('palicada',palicada,100,zPal),g('portao',portao),g('vigia',vigia),g('rua',rua),g('cemiterio',()=>dados.covas=cemiterio(),60,zCem));
   const ta=tabua(.20,2,.045,.08),tl=new THREE.BoxGeometry(.20,1.95,.045).translate(0,.97,0);
-  for(const[Lx,z,h]of[[TB,null,1e9],[TBq,zQuintal,90],[TBr,zRonda,1e9],[TBd,zDentro,1e9]])L.push(()=>copias(cena,[[ta,0,20],[tl,20,h]],M.mad,Lx,{zona:z,cel:28}));
+  for(const[Lx,z,h]of[[TB,null,1e9],[TBq,zQuintal,90],[TBr,zRonda,1e9]])L.push(()=>copias(cena,[[ta,0,20],[tl,20,h]],M.mad,Lx,{zona:z,cel:28}));
   L.push(natureza,()=>copias(cena,[[tronco(4.6,.19,9),0,24],[troncoL(4.6,.19),24,1e9]],M.tronco,PAU.flat().filter(q=>!noPostigo(q)),{zona:zPal,cel:34}));
   L.push(()=>copias(cena,[[pedra(1),0,LOD.pedra],[pedraL(),LOD.pedra,LOD.pedraFim]],M.seixo,[...PED[0],...PED[1],...PED[2]],{cel:18}),()=>copias(cena,[[bloco(),0,LOD.pedra],[blocoL(),LOD.pedra,150]],M.seixo,PED[3],{cel:40,sombra:false}),g('casas',salao),
    ()=>{for(const id of new Set(OB.map(q=>q[0])))for(const p of O[id])copias(cena,[[p.g,0,34]],p.m,OB.filter(q=>q[0]===id).map(q=>[q[1],1]),{cel:46,cru:1});},

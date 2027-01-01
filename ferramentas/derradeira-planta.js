@@ -1,6 +1,6 @@
 /* ---------- V8.42a — DERRADEIRA, A DA FRONTEIRA: A PLANTA ----------
    A última cidade antes da névoa: uma rua só, de lama, sobe com a valeta no meio do portão da névoa
-   até a igreja fortificada, dois anéis de muralha e a torre do sino rachado. À direita de quem chega, o cemitério.
+   até a igreja fortificada, a muralha com as torres e a torre do sino rachado. À direita de quem chega, o cemitério.
    u segue a estrada (de quem chega para dentro), v vai à esquerda; as alturas são as da prévia, e
    DH as leva para a cota da ilha. Medidas de previas/derradeira/relevo.js. A obra está em 88m.
    Gerado por ferramentas/derradeira.py a partir de ferramentas/derradeira-planta.js. */

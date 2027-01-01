@@ -20,15 +20,11 @@ export const S=u=>{if(u<=NIV[0][0])return NIV[0][1];const n=NIV.length;if(u>=NIV
 export const eixo=u=>{const t=(u-PORTAO)/(-16-PORTAO);if(t<=0||t>=1)return 4.5;return 4.5+7.2*Math.sin(t*Math.PI*2)*Math.sin(t*Math.PI);};
 export const MEIA=4.7;/* meia largura da rua, de fachada ao eixo */
 export const meia=u=>MEIA+3.6*ss(-109,-103,u)*ss(-85,-91,u)+5.5*ss(-41,-34,u);/* abre no poço e no largo do cruzeiro */
-/* ---- a fortaleza da igreja: dois anéis ---- */
+/* ---- a fortaleza da igreja: a muralha das torres (FORA) e a borda do adro alto (DENTRO), onde até 1/1/2027 havia um segundo muro ---- */
 export const C={u:42,v:4},FORA={a:56,b:41},DENTRO={a:42,b:28.5},NAVE={u:44,v:4,hu:28,hv:12,h:21,rh:13},TORRE={u:11.5,v:-4,l:7.6,fuste:33,h:61};
 export const PATIO=66.5,ZW=65.2,RONDA=7.0;/* piso da ronda acima do caminho entre muros */
 export const el=(q,u,v)=>{const dx=u-C.u,dy=v-C.v,r=Math.hypot(dx/q.a,dy/q.b);return r<1e-6?-q.b:Math.hypot(dx,dy)*(1-1/r);};/* distância ao anel no rumo do centro, + para fora */
 export const noAnel=(q,g)=>{const a=Math.PI-g*Math.PI/180;return[C.u+q.a*Math.cos(a),C.v+q.b*Math.sin(a)];};/* graus a partir da porta, + à esquerda (norte) */
-export const grau=(q,u,v)=>{const g=180-Math.atan2((v-C.v)/q.b,(u-C.u)/q.a)*180/Math.PI;return g>180?g-360:g;};/* o contrário de noAnel */
-/* o anel de dentro é aberto na frente da igreja, de um celeiro ao outro: a porta torta que havia ali encostava na fachada e ninguém chegava à nave */
-export const FRENTE=[-52,62];
-const naFrente=(u,v)=>{const g=grau(DENTRO,u,v);return ss(FRENTE[0],FRENTE[0]+10,g)*ss(FRENTE[1],FRENTE[1]-10,g);};
 /* ---- o cemitério e a paliçada ---- */
 export const CEM={u0:-70,u1:80,v0:-114,v1:-46,porta:-30};
 export const PAL=[[[-176,10],[-174,24],[-166,36],[-140,40],[-104,41],[-70,40],[-40,40],[-12,33]],[[-176,-1],[-175,-14],[-168,-25],[-140,-30],[-108,-32],[-84,-34],[-72,-46]]];
@@ -43,7 +39,7 @@ export const base=(u,v)=>{
   const d=longe(u,v),n=d>0?natural(u,v):h;let g=mix(h,n,ss(0,64,d));
   if(u<-170){const e=Math.abs(v-mix(eixo(u),eixoEstrada(u),ss(-178,-215,u)));g=mix(S(u),g,ss(5,34,e)*1);g=mix(g,mix(S(u),n,ss(4,30,e)),ss(-178,-190,u));g=mix(g,n,ss(-235,-262,u));}
   const eo=el(FORA,u,v),ei=el(DENTRO,u,v);
-  g=mix(g,ZW,ss(5,0,eo));if(ei<4.5)g=mix(g,PATIO,mix(ss(1.2,-.4,ei),ss(4.5,-3,ei),ei>-3?naFrente(u,v):0));/* sem o muro, o chão sobe em rampa mansa até o pátio */return g;};
+  g=mix(g,ZW,ss(5,0,eo));if(ei<4.5)g=mix(g,PATIO,ss(4.5,-3,ei));/* rampa mansa até o pátio */return g;};
 let EST=null;export const poeEstrada=e=>{EST=e;};
 export const eixoEstrada=u=>{const E=EST||A.est;for(let i=0;i<E.length-1;i++)if(u<=E[i][0]&&u>=E[i+1][0])return mix(E[i][1],E[i+1][1],(u-E[i][0])/(E[i+1][0]-E[i][0]));return 5;};
 /* ---- as casas: frente estreita para a rua, portão de carroça ao lado, corpo comprido para o fundo ---- */
@@ -74,7 +70,7 @@ export const CASAS=[];
    CASAS.push({id:rec?'receber':est?'estalagem':quem[k++],l,u:l.uc,v:l.vf+l.s*(.42+f/2),du:0,dv:-l.s,ih:[w/2-.42+.2,f/2+.2],w,d:f,h:est?3.35:l.h-.15,piso:l.piso,aberta:1,morada:rec||est?0:1,pu:l.uc+px,pv:l.vf-l.s*1.1});}}
 /* ---- a escada da ronda, encostada na muralha por dentro, do lado norte da porta ---- */
 export const ESC={g0:13,g1:27.5,g2:31.2,d0:-2.75,d1:-1.25,n:35};
-export const angulo=(u,v)=>grau(FORA,u,v);
+export const angulo=(u,v)=>{const a=Math.atan2((v-C.v)/FORA.b,(u-C.u)/FORA.a);let g=180-a*180/Math.PI;return g>180?g-360:g;};
 export const PONTES=[-164,-152,-139,-127,-114,-100,-91,-78,-66,-54,-43,-32];
 /* ---- por onde se anda: o chão mais tábua, degrau, ronda, guarita e soalho ---- */
 export const piso=(u,v)=>{
