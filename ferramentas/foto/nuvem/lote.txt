@@ -1,3 +1,6 @@
 esq-corpo
 esq-move
 esq-luta
+ant-corpo
+ant-move
+ant-luta
