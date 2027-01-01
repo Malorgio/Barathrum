@@ -194,9 +194,9 @@
     /* objetivo: acende quando muda, esmaece depois */
     const qt=document.getElementById('questTxt'),ot=(qt&&qt.textContent||'').trim();if(ot!==objAnt){objAnt=ot;objT=5;B.obp.textContent=ot;}/* o objetivo é o último da fila: espera a tela calar */const vez=!V8.fila||V8.fila.livre;if(vez)objT-=dt;B.ob.classList.toggle('vazio',!ot);B.ob.classList.toggle('calmo',objT<=0||!vez);
     /* losangos por função; o gasto só aparece quando preocupa */
-    const wd=V8.armaD||p.weapon,w=WEAPONS[wd]||{},am=w.ammo?(p[w.ammo]|0):null,gas=id=>{if(typeof durability==='undefined'||durability[id]==null||typeof weaponMaxDur!=='function')return null;const f=Math.max(0,Math.min(1,durability[id]/weaponMaxDur(id)));return f<.5?f.toFixed(2):null;};
+    const wd=V8.armaD||p.weapon,w=WEAPONS[wd]||{},mun=w.ammo?(p[w.ammo]|0):null,gas=id=>{if(typeof durability==='undefined'||durability[id]==null||typeof weaponMaxDur!=='function')return null;const f=Math.max(0,Math.min(1,durability[id]/weaponMaxDur(id)));return f<.5?f.toFixed(2):null;};
     const du=gas(wd);slot(SL.d,{key:'d'+wd+du,ic:'vazio',img:'w:'+wd,du});
-    /* munição: só tem o que mostrar com arma que atira */const mk=w.ammo&&{arrows:'c:arrows',bolts:'c:bolts',stones:'c:stones'}[w.ammo]||null;SL.mu.classList.toggle('nada',!mk);slot(SL.mu,{key:'m'+mk+am,ic:'vazio',img:mk,n:mk?am:null,vz:!!mk&&am<=0});
+    /* munição: só tem o que mostrar com arma que atira */const mk=w.ammo&&{arrows:'c:arrows',bolts:'c:bolts',stones:'c:stones'}[w.ammo]||null;SL.mu.classList.toggle('nada',!mk);slot(SL.mu,{key:'m'+mk+mun,ic:'vazio',img:mk,n:mk?mun:null,vz:!!mk&&mun<=0});
     const re=V8.eq&&V8.eq.reserva,mE=V8.maoEsq?V8.maoEsq():{};{const k=re&&re!==wd&&ownedWeapons.has(re)?'w:'+re:'',el=B.rv||(B.rv=hx.querySelector('.rv'));if(el&&el.rk!==k){el.rk=k;el.classList.toggle('nada',!k);el.innerHTML=k?V8.img(k):'';}}
     /* arma de duas mãos: a esquerda mostra a mesma arma, apagada, porque está ocupada */
     const sh=p.shieldType||'pequeno',me=V8.maoE,cede=!!mE.duas,de=me&&!cede?gas(me):null;SL.e.classList.toggle('nada',!me&&!cede&&sh==='nenhum');slot(SL.e,{key:'e'+(cede?'2'+wd:me||sh)+de,ic:'vazio',img:cede?'w:'+wd:me?'w:'+me:sh==='nenhum'?null:V8.escudos?'k:esc_'+sh:'s:'+sh,du:de});SL.e.classList.toggle('cede',cede);

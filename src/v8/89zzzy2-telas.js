@@ -2,21 +2,21 @@
    Um desenho só para inventário, loja e barra de atalhos. As telas usam classes próprias (.tl), que as
    camadas antigas não alcançam; por isso aqui quase não há !important, a não ser contra as regras gerais de
    #equipBox e #marketBox. Medidas em 1440×900, escaladas por --b-escala. Números e cores: docs/DESIGN-SYSTEM.md.
-   Peças: .ca casa de item (.v vazia, .s escolhida, fitas .fd direita .fe esquerda .fc cinto .fw vestido),
+   Peças: .ca casa de item (.v vazia, .s escolhida, fitas .xd direita .xe esquerda .xc cinto .xw vestido),
    .fi ficha, .bt botão de ação, .ab abas, .v8conf janela pequena (V8ui.pergunta). */
 (function () {
   const st = document.createElement('style');
   st.id = 'interface-telas';
   st.textContent = `
 :root{--n-osso:#ece3d0;--n-claro:#f4ecdb;--n-t2:#c9bea8;--n-t3:#a0957f;--n-off:#6b6255;--n-ouro:#c69a5b;--n-mau:#d9806f;--n-bom:#9cc18a;--n-fio:rgba(206,178,126,.34)}
-body #equip:has(.tl),body #market:has(.tl){padding:0!important;background:radial-gradient(120% 90% at 50% 42%,rgba(9,7,5,.62),rgba(6,5,4,.9))!important;-webkit-backdrop-filter:blur(9px) brightness(.5) saturate(.65)!important;backdrop-filter:blur(9px) brightness(.5) saturate(.65)!important}
+body #equip:has(.tl),body #market:has(.tl){padding:0!important;background:radial-gradient(120% 90% at 50% 42%,rgba(12,9,7,.3),rgba(7,6,5,.78))!important;-webkit-backdrop-filter:blur(9px) brightness(.5) saturate(.65)!important;backdrop-filter:blur(9px) brightness(.5) saturate(.65)!important}
 html body #equip #equipBox:has(.tl),html body #market #marketBox:has(.tl){position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;margin:0!important;padding:0!important;transform:none!important;overflow:hidden!important;display:flex!important;align-items:center;justify-content:center;background:none!important;border:0!important;box-shadow:none!important}
 body #equipBox:has(.tl)>:not(#equipList){display:none!important}
 body #equipList:has(.tl){display:block!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important;max-height:none!important;overflow:visible!important}
 body:has(#equip.open) #hx,body:has(#market.open) #hx{display:none!important}
 
 .tl{position:relative;flex:none;width:1440px;height:900px;zoom:var(--b-escala,1);color:var(--n-osso);font:400 17px/24px var(--b-f-serif);text-align:left;letter-spacing:0;user-select:none;-webkit-user-select:none}
-.tl *{box-sizing:border-box}
+.tl *{box-sizing:border-box;font-variant-numeric:lining-nums!important}
 .tl>*{position:absolute}
 html body .tl h2{left:131px;top:54px;margin:0!important;padding:0!important;border:0!important;font:400 38px/44px var(--b-f-serif)!important;letter-spacing:0!important;text-transform:none!important;text-indent:0!important;color:#f2ead9!important;white-space:nowrap}
 .tl .gr{left:131px;top:125px;display:grid;grid-template-columns:repeat(6,92px);grid-auto-rows:92px;gap:9px}
@@ -31,7 +31,7 @@ html body .tl h2{left:131px;top:54px;margin:0!important;padding:0!important;bord
 .tl .ca em.mau{color:#e28c7c}.tl .ca em.q{top:5px;bottom:auto;font-size:14px;line-height:16px;color:var(--n-t2)}
 .tl .ca.ap img{opacity:.38}
 .tl .ca i{position:absolute;z-index:2;pointer-events:none;background:linear-gradient(#e9c98a,#a8783c);box-shadow:0 0 6px rgba(224,170,90,.45)}
-.tl .ca .fd{right:0;top:14px;bottom:14px;width:3px}.tl .ca .fe{left:0;top:14px;bottom:14px;width:3px}.tl .ca .fc{bottom:0;left:14px;right:14px;height:3px}.tl .ca .fw{top:0;left:14px;right:14px;height:3px}
+.tl .ca .xd{right:0;top:14px;bottom:14px;width:3px}.tl .ca .xe{left:0;top:14px;bottom:14px;width:3px}.tl .ca .xc{bottom:0;left:14px;right:14px;height:3px}.tl .ca .xw{top:0;left:14px;right:14px;height:3px}
 .tl .ca u{position:absolute;left:9px;right:9px;bottom:6px;height:2px;background:rgba(0,0,0,.55);z-index:1;pointer-events:none}.tl .ca u b{display:block;height:2px;background:#a98755}.tl .ca u.x b{background:#c9583c}
 .tl .ca .sem-ic{position:absolute;inset:12% 8%;display:flex;align-items:center;justify-content:center;text-align:center;font:500 12px/1.25 var(--b-f-num);color:rgba(226,212,178,.75);pointer-events:none;overflow:hidden}
 .tl .ca.mt img{mix-blend-mode:screen;filter:brightness(2.1) contrast(1.05)}.tl .ca.mt.v{cursor:default}.tl .ca.fx:hover{box-shadow:inset 0 0 0 1px rgba(206,178,126,.16),inset 0 2px 7px rgba(0,0,0,.75)}
@@ -86,8 +86,8 @@ html body #hx .barra12 :is(.nada,.vz)>svg,html body #hx .barra12 .sl:is(.nada,.v
 html body #hx .barra12 img{position:absolute;inset:7%;width:86%;height:86%;object-fit:contain;opacity:1;filter:brightness(1.3) drop-shadow(0 1px 2px rgba(0,0,0,.8))}
 html body #hx .barra12 :is(.fim,.sl.vz,.sl.cede) img{opacity:.32}
 html body #hx .barra12 .sem-ic{display:none}
-html body #hx .barra12 em,html body #hx .barra12 .sl em,html body #hx .barra12 .sl.b em,html body #hx .barra12 .alm b.n{position:absolute!important;right:calc(var(--u)*.45)!important;bottom:calc(var(--u)*.3)!important;left:auto!important;top:auto!important;font:600 calc(var(--u)*1.45)/1 var(--b-f-num)!important;font-variant-numeric:lining-nums;color:#f3ead6;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000;z-index:2}
-html body #hx .barra12 kbd{display:block!important;position:absolute;left:0!important;right:0!important;top:calc(100% + var(--u)*.45)!important;bottom:auto!important;width:auto!important;margin:0!important;transform:none!important;text-align:center;font:500 calc(var(--u)*1.33)/1.3 var(--b-f-num)!important;font-variant-numeric:lining-nums;color:rgba(236,227,208,.72)!important;text-shadow:0 1px 2px #000,0 0 4px #000;opacity:1!important}
+html body #hx .barra12 em,html body #hx .barra12 .sl em,html body #hx .barra12 .sl.b em,html body #hx .barra12 .alm b.n{position:absolute!important;right:calc(var(--u)*.45)!important;bottom:calc(var(--u)*.3)!important;left:auto!important;top:auto!important;font:600 calc(var(--u)*1.45)/1 var(--b-f-num)!important;font-variant-numeric:lining-nums!important;color:#f3ead6;text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px #000;z-index:2}
+html body #hx .barra12 kbd{display:block!important;position:absolute;left:0!important;right:0!important;top:calc(100% + var(--u)*.45)!important;bottom:auto!important;width:auto!important;margin:0!important;transform:none!important;text-align:center;font:500 calc(var(--u)*1.33)/1.3 var(--b-f-num)!important;font-variant-numeric:lining-nums!important;color:rgba(236,227,208,.72)!important;text-shadow:0 1px 2px #000,0 0 4px #000;opacity:1!important}
 html body #hx .barra12 .alm{display:block}html body #hx .barra12 .alm small{display:none}
 html body #hx .barra12 .mt i{inset:1px;overflow:hidden}
 html body #hx .barra12 .arde{z-index:3}

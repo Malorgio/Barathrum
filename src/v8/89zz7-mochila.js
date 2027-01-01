@@ -94,7 +94,7 @@ mochila:{
 
   /* ================= PEÇAS DE TELA ================= usadas também pela loja (74-mercado) */
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
-  const casaDe=(i,o={})=>{const w=i.banca?[]:onde(i),d=i.banca?null:V8.durDe(i.k);return'<button class="ca'+(o.sel?' s':'')+(o.apaga?' ap':'')+'" data-k="'+esc(i.key)+'" aria-label="'+esc(i.nome)+(w.length?', em uso':'')+(i.n>1?', '+i.n:'')+(o.preco!==undefined?', '+o.preco+' de Lume':'')+'">'+V8.img(i.k,i.est)+w.map(x=>'<i class="'+{d:'fd',e:'fe',c:'fc',v:'fw'}[x]+'"></i>').join('')+(o.preco!==undefined?(i.n>1&&!o.semN?'<em class="q">'+i.n+'</em>':'')+'<em'+(o.caro?' class="mau"':'')+'>'+o.preco+'</em>':i.n>1?'<em>'+i.n+'</em>':d!==null&&d!==undefined&&d<.75?'<u'+(d<.26?' class="x"':'')+'><b style="width:'+Math.round(d*100)+'%"></b></u>':'')+'</button>';};
+  const casaDe=(i,o={})=>{const w=i.banca?[]:onde(i),d=i.banca?null:V8.durDe(i.k);return'<button class="ca'+(o.sel?' s':'')+(o.apaga?' ap':'')+'" data-k="'+esc(i.key)+'" aria-label="'+esc(i.nome)+(w.length?', em uso':'')+(i.n>1?', '+i.n:'')+(o.preco!==undefined?', '+o.preco+' de Lume':'')+'">'+V8.img(i.k,i.est)+w.map(x=>'<i class="'+{d:'xd',e:'xe',c:'xc',v:'xw'}[x]+'"></i>').join('')+(o.preco!==undefined?(i.n>1&&!o.semN?'<em class="q">'+i.n+'</em>':'')+'<em'+(o.caro?' class="mau"':'')+'>'+o.preco+'</em>':i.n>1?'<em>'+i.n+'</em>':d!==null&&d!==undefined&&d<.75?'<u'+(d<.26?' class="x"':'')+'><b style="width:'+Math.round(d*100)+'%"></b></u>':'')+'</button>';};
   const vazias=n=>'<span class="ca v"></span>'.repeat(Math.max(0,n));
   const montaria=()=>{const T=V8.montaria;return T&&T.ok&&T.tipo&&!T.morto?T:null;};
   /* o cinto: quatro casas e as duas reservadas, montaria e Lume, que não se arrastam nem se trocam */
@@ -123,7 +123,7 @@ mochila:{
   const vira=d=>{const t=Math.ceil(L.length/CASAS),p=Math.max(0,Math.min(t-1,pag+d));if(p!==pag){pag=p;pinta();}};
   function liga(m){let arr=null,mudo=false;const gr=m.querySelector('.gr'),age=i=>{if(i)clica(i);};
     m.onpointerover=e=>{if(arr&&arr.g)return;const n=e.target.closest('.gr [data-k]');if(n)mostra(de(n.dataset.k));};gr.onpointerleave=()=>{if(!arr||!arr.g)mostra(de(sel));};
-    m.onfocusin=e=>{const n=e.target.closest('.gr [data-k]');if(n&&n.matches(':focus-visible')){sel=n.dataset.k;gr.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));n.classList.add('s');mostra(de(sel));}};
+    m.onfocusin=e=>{const n=e.target.closest('.gr [data-k]');if(n){sel=n.dataset.k;gr.querySelectorAll('.s').forEach(x=>x.classList.remove('s'));n.classList.add('s');mostra(de(sel));}};
     m.onclick=e=>{if(mudo){mudo=false;return;}const n=e.target.closest('button');if(!n)return;const d=n.dataset;
       if(d.a){const i=de(m.querySelector('.fi').dataset.k);if(!i)return;if(d.a==='usa')V8.usaItem(i);else{ult={k:null,t:0,antes:null};clica(i);}}
       else if(d.k)age(de(d.k));else if(d.p)vira(+d.p);
@@ -141,6 +141,6 @@ mochila:{
         else if(a.j>=0)V8.poeCinto(a.j,null);else if(!dentro)return jogaFora(a.i);if(a.j<0)sel=a.i.key;pinta();};
       addEventListener('pointermove',anda,true);addEventListener('pointerup',fim,true);addEventListener('pointercancel',fim,true);};}
   {const o=toggleEquip;toggleEquip=function(f){const era=aberta();if(!era){sel=null;pag=0;}V8ui.fechaPergunta();const r=o.apply(this,arguments);if(!era&&aberta()){const e=document.querySelector('.iv .ca.s');if(e)e.focus({preventScroll:true});}return r;};}
-  addEventListener('keydown',e=>{if(aberta()&&(e.code==='PageDown'||e.code==='PageUp')){e.preventDefault();vira(e.code==='PageDown'?1:-1);}});
+  V8.teclas.push(e=>{if(!aberta()||document.querySelector('.v8conf')||e.code!=='PageDown'&&e.code!=='PageUp')return false;vira(e.code==='PageDown'?1:-1);return true;});
   V8.invSel=k=>{const i=L.findIndex(q=>q.key===k||q.k===k);sel=i>=0?L[i].key:k;if(i>=0)pag=Math.floor(i/CASAS);pinta();};V8.mochila={clica:k=>{const i=V8.bolsa().find(q=>q.k===k);if(i)clica(i);},onde:k=>onde({k}),poeE,golpe:()=>G,peso:()=>w,M,escolhido:()=>{const i=de(sel);return i&&i.k;},joga:k=>jogaFora(L.find(q=>q.k===k))};
 }

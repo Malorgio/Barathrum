@@ -96,18 +96,18 @@
       else if (i === 11 && typeof flashPrompt === 'function') flashPrompt((player.souls | 0).toLocaleString('pt-BR') + ' de Lume.');
     } catch (err) { console.warn('hud12: acao falhou', err); }
   }
-  addEventListener('keydown', function (e) {
+  (window.V8 || V8).teclas.push(function (e) {
     var i = CODIGOS.indexOf(e.code);
-    if (i < 0 || e.repeat || e.metaKey || e.ctrlKey || e.altKey) return;
-    if (!document.body.classList.contains('playing')) return;
-    if (document.body.classList.contains('dlg') || document.body.classList.contains('v8pag')) return;
-    if (typeof marketOpen !== 'undefined' && marketOpen) return;
+    if (i < 0 || e.repeat) return false;
+    if (!document.body.classList.contains('playing')) return false;
+    if (document.body.classList.contains('dlg') || document.body.classList.contains('v8pag')) return false;
+    if (typeof marketOpen !== 'undefined' && marketOpen) return false;
     var a = document.activeElement;
-    if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName || '')) return;
-    e.preventDefault();
-    e.stopImmediatePropagation();
+    if (a && /INPUT|TEXTAREA|SELECT/.test(a.tagName || '')) return false;
+    if (V8.tela && V8.tela()) return false;
     aciona(i);
-  }, true);
+    return true;
+  });
   if (window.V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
   else {
     var tv = setInterval(function () {

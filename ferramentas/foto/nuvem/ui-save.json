@@ -1,0 +1,39 @@
+{
+"busca": "teste=1",
+"antes": 1500,
+"passos": [
+{
+"js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<1600&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
+"t": 200
+},
+{
+"js": "window.__er=[];addEventListener('error',e=>__er.push(e.message+' '+(e.filename||'').slice(-20)+':'+e.lineno));window.w2=ms=>new Promise(r=>setTimeout(r,ms));window.tec=(c,k,o={})=>{const alvo=document.activeElement||document.body;for(const t of['keydown','keyup'])alvo.dispatchEvent(new KeyboardEvent(t,Object.assign({code:c,key:k||c,bubbles:true,cancelable:true},o)));};\nwindow.cl=(s,n=1)=>{const e=typeof s==='string'?document.querySelector(s):s;if(!e)return'sem '+s;const r=e.getBoundingClientRect(),o={bubbles:true,cancelable:true,clientX:r.x+r.width/2,clientY:r.y+r.height/2,button:0,detail:1,pointerId:1};for(let i=0;i<n;i++){const q=document.querySelector(typeof s==='string'?s:'x')||e;q.dispatchEvent(new PointerEvent('pointerdown',o));window.dispatchEvent(new PointerEvent('pointerup',o));q.dispatchEvent(new MouseEvent('click',o));}return'ok';};\nwindow.arr=(s,d)=>{const e=document.querySelector(s),r=e.getBoundingClientRect(),p=(t,x,y,q)=>q.dispatchEvent(new PointerEvent(t,{bubbles:true,cancelable:true,clientX:x,clientY:y,button:0,pointerId:1}));p('pointerdown',r.x+20,r.y+20,e);let x=5,y=innerHeight/2;if(d){const k=document.querySelector(d).getBoundingClientRect();x=k.x+k.width/2;y=k.y+k.height/2;}p('pointermove',x,y,window);p('pointermove',x,y,window);p('pointerup',x,y,window);};\nwindow.med=s=>[...document.querySelectorAll(s)].map(e=>{const r=e.getBoundingClientRect();return[r.x,r.y,r.width,r.height].map(v=>+v.toFixed(1)).join(' ');});\nplayer.god=true;return{n:V8.bolsa().length,nivel:player.level,lume:player.souls,hp:player.maxHp,armas:ownedWeapons.size,roupas:ownedArmors.size,posse:V8.posse.length}",
+"t": 800,
+"n": "s-hud"
+},
+{
+"js": "const c=JSON.stringify(V8.bolsa().map(i=>[i.k,i.n]));const t=performance.now();toggleEquip(true);const ab=performance.now()-t;await w2(800);window.__c=c;return{abre:Math.round(ab),paginas:(document.querySelector('.iv .pg')||{}).textContent,foco:document.activeElement.className}",
+"t": 500,
+"n": "s-inv"
+},
+{
+"js": "const r=[];for(let p=0;p<4;p++){for(const b of[...document.querySelectorAll('.iv .gr [data-k]')]){b.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));const f=document.querySelector('.iv .fi'),h=f.querySelector('.bt'),u=[...f.children].filter(c=>!c.matches('.bt')).pop().getBoundingClientRect().bottom,t=h?h.getBoundingClientRect().top:f.getBoundingClientRect().bottom;if(u>t+1)r.push([b.dataset.k,Math.round(u-t)]);}V8.teclas.some(f=>f({code:'PageDown'}));}return{estouram:r}",
+"t": 500,
+"n": "s-inv2"
+},
+{
+"js": "tec('ArrowRight');await w2(200);const a=document.activeElement.dataset.k;tec('ArrowDown');await w2(200);const b=document.activeElement.dataset.k,s=document.querySelector('.iv .ca.s').dataset.k;tec('Escape');await w2(300);const igual=JSON.stringify(V8.bolsa().map(i=>[i.k,i.n]))===__c;equipArmor([...ownedArmors].sort((x,y)=>ARMORS[y].prot-ARMORS[x].prot)[0]);await w2(1500);return{a,b,s,igual,am:med('#hx .vit .am'),fechou:!V8.tela(),er:__er}",
+"t": 700,
+"n": "s-placa"
+},
+{
+"js": "setDayHour(11);V8.abreLoja('feirante');await w2(700);tec('KeyE','e');await w2(500);return{aba:document.querySelector('.lj .ab .on').textContent,n:document.querySelectorAll('.lj .gr [data-k]').length,er:__er}",
+"t": 500,
+"n": "s-vende"
+},
+{
+"js": "tec('Escape');await w2(300);return{conf:V8.console&&V8.console.C.conferir?String(await V8.console.C.conferir.f([])).slice(0,600):'sem',er:__er}",
+"t": 500
+}
+]
+}

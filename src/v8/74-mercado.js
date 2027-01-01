@@ -59,12 +59,12 @@
     const ag=document.activeElement,foco=ag&&el.contains(ag)?ag.dataset.k?'.ca.s':ag.dataset.l?'[data-l="'+ag.dataset.l+'"]':ag.dataset.g?'[data-g="'+ag.dataset.g+'"]':ag.dataset.a?'.bt':ag.dataset.p?'[data-p="'+ag.dataset.p+'"]':'':'',cats=V8.lojaCats&&lado==='c'?V8.lojaCats():null;
     el.innerHTML='<div class="tl lj"><h2>'+D[0]+'</h2><div class="ab" role="tablist">'+[['c','Comprar'],['v','Vender'],...(aberta==='ferreiro'?[['o','Forja']]:[])].map(([k,n])=>'<button role="tab" aria-selected="'+(k===lado)+'" class="'+(k===lado?'on':'')+'" data-l="'+k+'">'+n+'</button>').join('')+'</div>'+
       (cats?'<div class="ct">'+cats.L.map(([k,n])=>'<button class="'+(k===cats.cat?'on':'')+'" data-g="'+k+'">'+n+'</button>').join('')+'</div>':'')+
-      '<div class="gr">'+V.map(i=>{const nao=nega(i);return t.casaDe(i,{sel:i.key===sel,preco:i.est==='podre'?'nada':precoI(i).toLocaleString('pt-BR'),caro:/^Faltam/.test(nao),apaga:!!nao&&!/^Faltam/.test(nao),semN:lado==='c'&&i.n>=99});}).join('')+t.vazias(C-V.length)+'</div>'+
+      '<div class="gr">'+V.map(i=>{const nao=nega(i);return t.casaDe(i,{sel:i.key===sel,preco:i.est==='podre'?'nada':precoI(i).toLocaleString('pt-BR'),caro:/^Faltam/.test(nao),apaga:/^(Acabou|Você já|Ninguém)/.test(nao),semN:lado==='c'&&i.n>=99});}).join('')+t.vazias(C-V.length)+'</div>'+
       (L.length?'':'<div class="vazio">'+({v:'Nada do que você traz interessa aqui.',o:'Nada seu pede forja agora.',c:'A banca está vazia hoje.'}[lado])+'</div>')+
       '<div class="av" role="status">'+aviso+'</div>'+t.folhas(pag,tot)+'<div class="ci">'+t.cintoDe(false)+'</div><div class="fi">'+(it?fichaL(it):'')+'</div></div>';
     const m=el.firstElementChild;if(foco){const n=m.querySelector(foco);if(n)n.focus({preventScroll:true});}
     const escolhe=k=>{if(k===sel)return;sel=k;m.querySelectorAll('.gr .s').forEach(x=>x.classList.remove('s'));const b=[...m.querySelectorAll('.gr [data-k]')].find(x=>x.dataset.k===k);if(b)b.classList.add('s');const i=lista().find(x=>x.key===k);if(i)m.querySelector('.fi').innerHTML=fichaL(i);};
-    m.onfocusin=e=>{const n=e.target.closest('.gr [data-k]');if(n&&n.matches(':focus-visible'))escolhe(n.dataset.k);};
+    m.onfocusin=e=>{const n=e.target.closest('.gr [data-k]');if(n)escolhe(n.dataset.k);};
     /* um clique escolhe; clicar de novo no escolhido, ou no botão, abre a janela pequena */
     m.onpointerdown=e=>{const n=e.target.closest('.gr [data-k]');m.era=n?n.dataset.k===sel:null;};
     m.onclick=e=>{const n=e.target.closest('button');if(!n)return;const d=n.dataset;if(d.k){const era=e.detail===0?d.k===sel:m.era;if(era)pede();else escolhe(d.k);}else if(d.a)pede();else if(d.l)aba(d.l);else if(d.g){cats.poe(d.g);pag=0;sel=null;renderMarket();}else if(d.p)vira(+d.p);};
@@ -77,7 +77,7 @@
   const pede=()=>{const i=lista().find(x=>x.key===sel);if(!i)return;const nao=nega(i);if(nao)return diz(nao+'.');const p=precoI(i),N=v=>Math.floor(v).toLocaleString('pt-BR'),pilha=!/^[wap]:/.test(i.k)&&lado!=='o';let max=1;
     if(pilha&&lado==='c'){max=Math.min(i.n,Math.floor(player.coins/Math.max(1,p)),99);while(max>1&&!V8.temLugar(i.k,max))max--;}else if(pilha)max=Math.min(i.n,Math.max(1,Math.ceil(loja(aberta).bolso/Math.max(1,p))));
     V8ui.pergunta({img:V8.img(i.k,i.est||''),texto:verbo(i)+' '+i.nome+'?',sim:verbo(i),max,sub:n=>lado==='v'?'Você recebe '+N(Math.min(p*n,loja(aberta).bolso)*(player.classe==='bardo'?1.15:1))+'.':'Custa '+N(p*n)+'. Sobram '+N(player.coins-p*n)+'.',faz:n=>age(n),volta:foca});};
-  addEventListener('keydown',e=>{if(!marketOpen||document.querySelector('.v8conf'))return;const A_=['c','v',...(aberta==='ferreiro'?['o']:[])],i=A_.indexOf(lado);if(e.code==='KeyQ'||e.code==='KeyE'){e.preventDefault();e.stopImmediatePropagation();const n=A_[i+(e.code==='KeyE'?1:-1)];if(n)aba(n);}else if(e.code==='PageDown'||e.code==='PageUp'){e.preventDefault();vira(e.code==='PageDown'?1:-1);}},true);
+  V8.teclas.push(e=>{if(!marketOpen||document.querySelector('.v8conf'))return false;const A_=['c','v',...(aberta==='ferreiro'?['o']:[])],i=A_.indexOf(lado);if(e.code==='KeyQ'||e.code==='KeyE'){const n=A_[i+(e.code==='KeyE'?1:-1)];if(n){aba(n);foca();}return true;}else if(e.code==='PageDown'||e.code==='PageUp'){vira(e.code==='PageDown'?1:-1);return true;}return false;});
   V8.maiu=s=>s?s[0].toUpperCase()+s.slice(1):'';
   V8.lojaAge=(l,k,n)=>{lado=l;sel=k;renderMarket();age(n||1);return aviso;};
   /* pontos antigos passam a abrir a banca certa */
