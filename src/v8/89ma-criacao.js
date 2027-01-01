@@ -1,7 +1,7 @@
 /* ---------- CRIAÇÃO DE PERSONAGEM: POVO, OFÍCIO E ROSTO (prévia aprovada por Felipe em 01/01/2027) ----------
    Uma decisão por tela. No povo e no ofício as figuras são pintura em camadas (pacote 'criacao'), que andam devagar com o
    mouse; no rosto aparece a cabeça dos modelos de Felipe (V8.rostos,
-   pacotes 'rosto-*'); só em Altura e Porte se vê o corpo vivo, o próprio P.g, cortado no pescoço até o esqueleto novo receber a cabeça. ← → escolhe, Enter segue, Esc volta.
+   pacotes 'rosto-*'); em Altura e Porte se vê o corpo vivo, o próprio P.g, com a cabeça escolhida posta no pescoço só nesta vista, até o esqueleto novo receber a cabeça. ← → escolhe, Enter segue, Esc volta.
    O povo muda roupa e aparência, sem bônus. O jogo guardado só é trocado em "Começar": desistir não apaga nada.
    Medidas em 1440×900, escaladas por --b-escala. */
 {
@@ -42,7 +42,7 @@
   let LB=[],LC=[];const luz=v=>{for(const l of LB)l.visible=!v;for(const l of LC)l.visible=v;};
   let RR=null,RS=null,RC=null,ryaw=-.45,arr=null,emp=null,vivo=false,quadro='busto';
   /* a câmera chega perto do que está sendo escolhido: [altura do olhar, distância], em alturas do corpo */
-  const PLANOS={corpo:[.42,2.02]},cam=[.42,2.02];
+  const PLANOS={corpo:[.40,3.72]},cam=[.40,3.72],PESC=new THREE.Vector3();/* de pé inteiro: a tela se apaga no quarto de baixo, e os pés ficam acima disso */
   const DE={height:'corpo',build:'corpo'};
   /* o busto: [altura do olhar, distância], em metros a partir dos olhos */
   const BUSTO={meio:[-.06,1.42],rosto:[-.035,1.12],barba:[-.105,1.28]},PERTO={rosto:'rosto',hairColor:'rosto',skin:'rosto',corte:'barba',beardColor:'barba'},cb=[-.06,1.42];
@@ -74,7 +74,10 @@
     const H=1.85*P.g.scale.y,t=performance.now()/1000,al=PLANOS[quadro],k=1-Math.exp(-Math.min(.1,t-(desenha.t||t))*4.5);desenha.t=t;for(const i of[0,1])cam[i]+=(al[i]-cam[i])*k;
     RC.position.set(0,H*(cam[0]-.01),H*cam[1]);RC.lookAt(0,H*cam[0],0);
     if(P.g.parent!==RS)RS.add(P.g);for(const o of TRALHA())o.visible=false;
-    P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);R.clippingPlanes=[CORTE.set(BAIXO,H*.862)];semPre(()=>R.render(RS,RC));R.clippingPlanes=[];};
+    P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);const e=P.g.scale.y,yP=P.head.getWorldPosition(PESC).y-.149*e;/* o corte segue o pescoço de cada corpo: homem e mulher têm alturas diferentes */R.clippingPlanes=[CORTE.set(BAIXO,yP)];semPre(()=>R.render(RS,RC));R.clippingPlanes=[];
+    /* a cabeça escolhida entra no corte do pescoço, só nesta vista; no jogo ela espera o esqueleto novo */
+    if(busto){const g=P.g.rotation.y,q=busto.userData.pescoco;busto.scale.setScalar(e);busto.rotation.y=g;const z=-q.c[2]*e;busto.position.set(PESC.x+Math.sin(g)*z,yP+.118*e,PESC.z+Math.cos(g)*z);
+      R.autoClear=false;R.render(CS,RC);R.autoClear=true;busto.position.set(0,0,0);busto.scale.setScalar(1);}};
   const BAIXO=new THREE.Vector3(0,-1,0),CORTE=new THREE.Plane();
   const foto=(d,escudo)=>{/* o retrato de um save: a pessoa dele, com a roupa e as armas dele (tela Carregar). Quem se joga volta inteiro em fotoFim */
     if(vivo)return null;const p=d.player||{},v=d.v6||{},eq=(d.v8||{}).eq||{},g={ap:player.appearance,a:player.armor,w:player.weapon,s:player.shieldType,e:V8.eq};
