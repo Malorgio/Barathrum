@@ -6,12 +6,15 @@
 {
   const con=AudioNode.prototype.connect,mesas=new WeakMap(),A=SOM_ANTIGO;
   const G={perigo:2.3,corpo:2.1,efeito:2.0,ambiente:3.0,musica:1.5,tela:1.7};
+  /* o que cada um regula nos Ajustes: ambiente, e efeito junto com o corpo */
+  const volDe=n=>{const m=settings.mix||{};return n==='ambiente'?m.ambiente??1:n==='efeito'||n==='corpo'?m.efeito??1:1;};
+  V8.mix=k=>(settings.mix||{})[k]??1;V8.poeMix=(k,v)=>{settings.mix={...settings.mix,[k]:v};if(!A&&V8.mesa)for(const n in V8.mesa.bus)V8.mesa.bus[n].gain.setTargetAtTime(G[n]*volDe(n),V8.mesa.bus[n].context.currentTime,.05);};
   const mesa=ac=>{let m=mesas.get(ac);if(m)return m;const ent=ac.createGain(),cp=ac.createDynamicsCompressor(),tr=ac.createDynamicsCompressor(),saida=ac.createGain();
     ent.gain.value=A?3.2:1;cp.threshold.value=A?-20:-15;cp.knee.value=A?14:12;cp.ratio.value=A?3.5:2.2;cp.attack.value=A?.006:.012;cp.release.value=.28;
     tr.threshold.value=-4;tr.knee.value=0;tr.ratio.value=20;tr.attack.value=.001;tr.release.value=.12;saida.gain.value=.82;
     con.call(ent,cp);con.call(cp,tr);
     if(A)con.call(tr,saida);else{/* trava final: até .8 não mexe; daí para cima dobra devagar e nunca passa de .97 */const pre=ac.createGain(),w=ac.createWaveShaper(),K=new Float32Array(4097);for(let i=0;i<4097;i++){const x=(i/2048-1)*2,b=Math.abs(x);K[i]=Math.sign(x)*(b<.8?b:.8+.17*(1-Math.exp(-(b-.8)/.17)));}w.curve=K;pre.gain.value=.76/2;saida.gain.value=1;con.call(tr,pre);con.call(pre,w);con.call(w,saida);}con.call(saida,ac.destination);m={ent,saida,bus:{},agua:[],casa:null};
-    if(!A){for(const n in G){const g=m.bus[n]=ac.createGain();g.gain.value=G[n];let u=g;
+    if(!A){for(const n in G){const g=m.bus[n]=ac.createGain();g.gain.value=G[n]*volDe(n);let u=g;
         if(n!=='corpo'&&n!=='tela'){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=20000;f.Q.value=.3;con.call(u,f);u=f;m.agua.push(f.frequency);if(n==='ambiente')m.casa=f.frequency;}
         const r=ac.createGain();con.call(u,r);con.call(r,ent);g.recua=r.gain;}}
     mesas.set(ac,m);V8.mesa=m;return m;};

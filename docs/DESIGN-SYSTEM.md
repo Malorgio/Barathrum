@@ -99,6 +99,7 @@ Uma folha que precisa ficar por último chama `V8ui.porUltimo(folha)`. Proibido 
 
 ## Listas de comandos e placas de escolha
 
-- **Linha de comando**: grade `1fr 58px 84px`, altura mínima 31 px, fio de 1 px entre linhas; tecla como chip de 24 px de altura em Alegreya Sans 13 px. Rótulo de grupo em Cinzel 13 px dourado, caixa alta.
-- **Abas**: Alegreya 19 px, ativa em claro com fio dourado de 2 px embaixo; Q/E alternam.
-- **Placa de escolha** (fogueira): painel escuro em gradiente, borda 1 px rgba(205,191,159,.16), título 23 px, texto 14,5 px; foco com borda dourada e faixa de brasa de 3 px à esquerda; pressionado desce 1 px.
+- **Lista** (`.rl .ln`, `.pz .ln`, `.bfl`): linha de 45 a 58 px com fio embaixo; a escolhida tem a faixa dourada que morre à direita. Vale para ofício, caderno, fogueira, pausa e conversa.
+- **Legenda do pé** (`.pe`): tecla numa moldura de 1 px, verbo ao lado. Toda tela tem.
+- **Abas de tela** (`V8.abasTela`): Equipamento, Personagem, Caderno e Mapa; Q e E passam de uma a outra. Páginas de dentro do caderno andam com ← e →.
+- **Comparação** (`.cmp`): o que se usa, o que se escolheu e a diferença. Verde ganha, vermelho perde.

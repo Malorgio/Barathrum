@@ -34,7 +34,9 @@ App instalado: `58acdb22`, em 01/01/2027, 17h04.
 
 | Pedido | O que traz | Falta |
 |---|---|---|
-| `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): inventário, loja, janela pequena e barra de 10 casas, com o visual aprovado por ele | Provas em foto e teclas; prévia da criação e das outras telas; só vai à `main` por ordem dele |
+| `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): todas as telas, com I e C numa só, pelos protótipos aprovados por ele. Já contém `muse-revisao` (#31) e o que estava no Barathrum-novo | Provas em foto e teclas; controle de verdade e FPS no Mac; entrega em [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md); só vai à `main` por ordem dele |
+| `teste/esqueleto`, sem pull request | Esqueleto, postura e movimento dos corpos (pedido de 01/01) | em andamento, em outra conversa |
+| `teste/rosto`, sem pull request | Rosto da criação com as cabeças dos modelos de Felipe, cor de cabelo e de barba | em andamento, em outra conversa |
 | #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
 | #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
 | #48 `visual/anti-pisca` | chão miúdo e árvores que crescem em vez de pipocar | olhar no Mac |

@@ -2,6 +2,10 @@
 
 Atualizado em 01/01/2027. Leia este arquivo primeiro. **Status do dia, o que está em obra e a lista do que falta:** [FASES.md, "Status em 01/01/2027"](FASES.md#status-em-01012027). **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
+## Um projeto só (01/01/2027, ordem de Felipe)
+
+Tudo se trabalha aqui e se instala no **Barathrum**; o Barathrum-novo e o Muse não recebem mais nada. O trabalho do Muse (`muse-revisao`) já está dentro de `interface/redesenho`. Três conversas andam ao mesmo tempo, cada uma no seu branch e nos seus arquivos: a interface (`interface/redesenho`, a única que instala o app), o esqueleto (`teste/esqueleto`) e o rosto (`teste/rosto`). Juntar os branches, e levar à `main`, só por ordem de Felipe. Interface: [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md).
+
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
 **A frente de agora é a ilha: Aldermere nova e o que a liga às outras cidades.** O pedido inteiro de Felipe está no repositório particular, em `PEDIDO-26-12-ALDERMERE-E-CIDADES-NOVAS.md`. Nele, Felipe manda trabalhar sem pedir aprovação a cada etapa, com o GitHub sempre em dia e o app atualizado no fim da sessão.
