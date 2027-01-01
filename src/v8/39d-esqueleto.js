@@ -115,7 +115,12 @@
   /* ================= PRENDER =================
      comando: os 17 Object3D; raiz: o grupo da pessoa. Devolve ossos para THREE.Skeleton e as inversas do repouso. */
   const VIRT=new Set([5,6,8,9]);
-  V8.esq72={N,IX,NB,MAO,reparte,ossoDe,
+  /* casa de equipamento -> osso e lugar, em metros, no espaço do osso em repouso. Uma peça nova prende aqui e acompanha o corpo. lado: +1 direita, -1 esquerda */
+  const CASAS={maoD:['wristR',0,-.09,0],maoE:['wristL',0,-.09,0],costas:['torso',0,.20,-.20],cabeca:['head',0,.12,0],diadema:['head',0,.17,0],armadura:['torso',0,.15,0],luvas:['punhoR','punhoL'],botas:['ankleR','ankleL'],capa:['torso',0,.30,-.13],cinto:['waist',0,-.02,0],periapto:['torso',0,.20,.17],anel1:['dedo30R',0,-.014,0],anel2:['dedo30L',0,-.014,0]};
+  V8.esq72={N,IX,NB,CASAS,
+    /* matriz no mundo do lugar de uma casa; a tela e as peças de fora usam esta, nunca o índice do osso */
+    casa(k,n,out=new THREE.Matrix4()){const c=CASAS[n],B=k.body.skeleton.bones[IX[c[0]]];out.copy(B.matrixWorld);return typeof c[1]==='number'?out.multiply(ml.makeTranslation(c[1],c[2],c[3])):out;},
+    MAO,reparte,ossoDe,
     prende(c,raiz,k,m,hu,wd){const{p}=ossoDe(m,hu,wd),B=[],inv=[];for(let i=0;i<NB;i++){B.push(i<17&&!VIRT.has(i)?c[i]:{matrixWorld:new THREE.Matrix4(),deduzido:N[i]});inv.push(new THREE.Matrix4().makeTranslation(-p[i*3],-p[i*3+1],-p[i*3+2]));}return{r:{c,raiz,k,B,p},inv};},
     /* um esqueleto do three que deduz antes de mandar à placa */
     esqueleto(r,inv){const s=new THREE.Skeleton(r.B,inv),_u=s.update;s.r=r;s.update=function(){deduz(this.r);_u.call(this);};return s;},deduz};
