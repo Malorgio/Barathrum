@@ -1,6 +1,6 @@
 """Gera index.html e mac/app/index.html (código) e mac/app/dados/*.js (texturas, modelos, sons) a partir de
 game-source.html + src/telas + src/v8/*.js + assets/ + three.module.js."""
-import base64, filecmp, glob, json, os, re, shutil
+import base64, filecmp, glob, gzip, json, os, re, shutil
 
 html = open('game-source.html', encoding='utf8').read()
 three = open('three.module.js', encoding='utf8').read()
@@ -118,8 +118,13 @@ _cp = {'pedra': ('teropolitata/pedra-c', 'teropolitata/pedra-n'), 'lisa': ('ferr
 _cd = {'tijoloc': ('teropolitata/barro-c', 'teropolitata/barro-n'), 'rocha': ('ferrugal-nova/rocha-c', 'ferrugal-nova/rocha-n'), 'lodo': ('salmoura-nova/brown_mud_03_c', 'salmoura-nova/brown_mud_03_n'), 'madeira': ('leito/prancha-c', 'leito/prancha-n')}
 _ft = lambda d: {k + s: jpg('assets/' + a[i] + '.jpg') for k, a in d.items() for i, s in enumerate(('-c', '-n'))}
 dados['comportas-fotos'] = pacote('comportas-fotos', _ft(_cp))  # Casa das Comportas: fotos que a porta e o fundo dividem
-dados['comportas-porta'] = pacote('comportas-porta', {'porta': b64('assets/comportas-porta/porta.bin')})
-dados['comportas-fundo'] = pacote('comportas-fundo', {**_ft(_cd), 'obra': b64('assets/comportas/obra.bin')})
+# A obra de cada masmorra grande vai comprimida: o jogo abre com DecompressionStream (89zzy4-masmorra-zona.js)
+gz = lambda p: base64.b64encode(gzip.compress(open(p, 'rb').read(), 9, mtime=0)).decode()
+dados['masmorra-fotos'] = pacote('masmorra-fotos', _ft(_cd))  # o resto das fotos, que só o lado de dentro usa
+for _m in ('comportas', 'degelo', 'aures', 'riscado', 'igreja-de-baixo', 'sumidouro'):
+    if os.path.exists(f'assets/{_m}/obra.bin'):
+        dados[_m + '-porta'] = pacote(_m + '-porta', {'porta': gz(f'assets/{_m}-porta/porta.bin')})
+        dados[_m + '-fundo'] = pacote(_m + '-fundo', {'obra': gz(f'assets/{_m}/obra.bin')})
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
 dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
     'marca': b64('assets/telas/logo/marca.png'), 'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'

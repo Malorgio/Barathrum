@@ -56,7 +56,7 @@ export class Obra {
     const n = pts.length; let L = 0; const S = [0]; for (let i = 1; i < n; i++) S.push(L += H(...sub(pts[i], pts[i - 1]))); let ref = [0, 0, 1]; const Q = [];
     for (let i = 0; i < n; i++) { const t = uni(sub(pts[Math.min(n - 1, i + 1)], pts[Math.max(0, i - 1)])); let a = cruz(t, ref); if (H(...a) < .05) a = cruz(t, [1, 0, 0]); a = uni(a); const b = cruz(t, a); ref = cruz(a, t); Q.push([a, b]); }
     this.sup(mat, lados, n - 1, (u, v) => { const i = Math.round(v * (n - 1)), [a, b] = Q[i], w = u * 2 * PI, k = raio(i / (n - 1), i) * (1 + liso * (ruido(pts[i][0] * 3 + Math.cos(w) * 1.4 + sd, pts[i][1] * 3, pts[i][2] * 3 + Math.sin(w) * 1.4) - .5)); return [0, 1, 2].map(j => pts[i][j] + (a[j] * Math.cos(w) + b[j] * Math.sin(w)) * k); },
-      (u, v) => { const i = Math.round(v * (n - 1)); return [u * Math.max(.5, Math.round(2 * PI * raio(0, 0) / esc * 2) / 2) * esc, S[i]]; }, { esc, inv: fura ? 0 : 1, fechaU: 1, tom: () => [tom, 0, 0] });
+      (u, v) => { const i = Math.round(v * (n - 1)); return [u * Math.max(.5, Math.round(2 * PI * raio(0, 0) / esc * 2) / 2) * esc, S[i]]; }, { esc, inv: fura ? 1 : 0, fechaU: 1, tom: () => [tom, 0, 0] });
   }
   /* parede reta de a para b (planta), vista pelo lado esquerdo de quem anda de a para b se lado=1. vaos: aberturas em arco. */
   parede(mat, a, b, y0, y1, { vaos = [], passo = 1, esc = 4, lado = 1, relevo = .05, sd = 0, tom = null, fora = null, olha = null } = {}) {
