@@ -107,7 +107,7 @@
       /* ---- dedos ---- */
       const Mw=wr.matrixWorld,g=ex?(s?ex.uPu.value.y:ex.uPu.value.x):0,wi=L.w*3;for(let k=0;k<5;k++){const a=SOLTO[k],t=clamp(a+(1-a)*clamp(g*(1+.10*(k-1))+.06*(k-2)*g*(1-g)*4,0,1),0,1);let pai=Mw,b=wi;for(let j=0;j<3;j++){const i=L.ded+k*3+j,o3=i*3,F=MAO.fecha[k*3+j];v3.set(p[o3]-p[b],p[o3+1]-p[b+1],p[o3+2]-p[b+2]);if(s)q2.copy(F);else q2.set(F.x,-F.y,-F.z,F.w);filho(W(i),pai,v3,q3.copy(I).slerp(q2,t));pai=W(i);b=o3;}}
       /* ---- perna ---- */
-      const le=c[L.l],kn=c[L.k],an=c[L.t];filho(W(L.virilha),c[0].matrixWorld,le.position,meia(le.quaternion));const kx=Math.min(1.57,2*Math.acos(Math.min(1,Math.abs(kn.quaternion.w))));filho(W(L.joelho),le.matrixWorld,v3.copy(kn.position).addScaledVector(EZ,.007*Math.sin(kx)),meia(kn.quaternion));filho(W(L.tornoz),kn.matrixWorld,an.position,meia(an.quaternion));
+      const le=c[L.l],kn=c[L.k],an=c[L.t];filho(W(L.virilha),c[0].matrixWorld,le.position,meia(le.quaternion));const kx=Math.min(1.57,2*Math.acos(Math.min(1,Math.abs(kn.quaternion.w))));filho(W(L.joelho),le.matrixWorld,v3.copy(kn.position).addScaledVector(EZ,.003*Math.sin(kx)),meia(kn.quaternion));filho(W(L.tornoz),kn.matrixWorld,an.position,meia(an.quaternion));
       /* ---- artelhos: o calcanhar sobe, a ponta fica no chão ---- */
       const Ma=an.matrixWorld,ai=L.artelho*3,ti=L.t*3;v3.set(p[ai]-p[ti],p[ai+1]-p[ti+1],p[ai+2]-p[ti+2]);mi.copy(r.raiz?r.raiz.matrixWorld:ml.identity()).invert().multiply(Ma);const Em=mi.elements,be=Math.atan2(-Em[9],Math.hypot(Em[8],Em[10])),al=v5.copy(v3).applyMatrix4(mi).y;
       filho(W(L.artelho),Ma,v3,q2.setFromAxisAngle(EX,-clamp(be,0,1.0)*(1-.75*ss(.05,.16,al))));}};
