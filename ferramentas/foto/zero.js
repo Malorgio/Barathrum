@@ -1,0 +1,13 @@
+/* Instalação do zero: abre o app que baixa os dados e olha a tela, sem tocar na página. Uso: node zero.js <etapa> <segundos> [mundo] */
+const fs=require('fs'),dorme=ms=>new Promise(r=>setTimeout(r,ms)),[,,etapa,lim,mundo]=process.argv,log=s=>console.log('>> '+etapa+' '+s);
+(async()=>{let alvo;for(let i=0;i<120&&!alvo;i++){try{alvo=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(t=>t.type==='page'&&/index\.html/.test(t.url));}catch(e){}await dorme(500);}
+ if(!alvo){log('sem janela');process.exit(1);}
+ const w=new WebSocket(alvo.webSocketDebuggerUrl),esp=new Map();let n=0;await new Promise((ok,ruim)=>{w.onopen=ok;w.onerror=ruim;});w.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&esp.has(m.id)){esp.get(m.id)(m);esp.delete(m.id);}};
+ const cmd=(method,params={})=>Promise.race([dorme(60000).then(()=>({})),new Promise(ok=>{const id=++n;esp.set(id,ok);w.send(JSON.stringify({id,method,params}));})]),js=async s=>{const r=await cmd('Runtime.evaluate',{expression:s,returnByValue:true,userGesture:true});return r.result&&r.result.result&&r.result.result.value;};
+ const foto=async nome=>{const r=await cmd('Page.captureScreenshot',{format:'jpeg',quality:72});const d=r.result&&r.result.data;if(!d)return log('SEM FOTO '+nome);for(let i=0,k=0;i<d.length;i+=30000,k++)log('IMG '+etapa+'-'+nome+' '+k+' '+d.slice(i,i+30000));};
+ const estado=()=>js(`JSON.stringify({fase:window.__carga&&__carga.fase,aviso:(document.querySelector('#cg p')||{}).textContent||'',falta:window.__falta||null,titulo:document.body.classList.contains('v8tit'),menu:[...document.querySelectorAll('#tt .menu .i')].map(e=>e.textContent.trim()).join('|'),hud:[...document.images].filter(i=>/dados\\//.test(i.src)).map(i=>i.src.split('/dados/').pop()+':'+i.naturalWidth).join(' ')})`);
+ await cmd('Page.enable');const t0=Date.now();let ant='',s={};
+ while(Date.now()-t0<lim*1000){const e=await estado();if(e&&e!==ant){ant=e;s=JSON.parse(e);log(((Date.now()-t0)/1000).toFixed(1)+'s '+e.slice(0,700));}if(s.fase==='erro'||s.fase==='pronto')break;await dorme(500);}
+ await dorme(s.fase==='erro'?1500:9000);log('fim da carga '+(await estado()||'').slice(0,700));await foto('abertura');
+ if(mundo&&s.fase==='pronto'){await cmd('Page.navigate',{url:alvo.url.split('?')[0]+'?cena=4500,-2700&hora=11'});const t1=Date.now();await dorme(3000);while(Date.now()-t1<240000&&await js('!!(window.__v8&&__v8.ready)')!==true)await dorme(500);log('mundo em '+((Date.now()-t1)/1000|0)+'s '+(await estado()||'').slice(0,500));await dorme(12000);await foto('mundo');}
+ process.exit(0);})().catch(e=>{log('ERRO '+e.stack);process.exit(1);});

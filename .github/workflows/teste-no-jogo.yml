@@ -8,48 +8,32 @@ concurrency:
   group: ${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  lote:
-    runs-on: ubuntu-latest
-    outputs:
-      nomes: ${{ steps.l.outputs.nomes }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: ferramentas/foto/nuvem
-      - id: l
-        run: echo "nomes=$(grep -v '^$' ferramentas/foto/nuvem/lote.txt | jq -R . | jq -sc .)" >> "$GITHUB_OUTPUT"
-  jogo:
-    needs: lote
+  zero:
     runs-on: macos-15
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        nome: ${{ fromJSON(needs.lote.outputs.nomes) }}
-    env:
-      NOME: ${{ matrix.nome }}
+        nome: [hoje, conserto]
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            mac/app
-            ferramentas/foto
+            /mac/*.js
+            /mac/app/index.html
+            /ferramentas/foto/*.js
+          sparse-checkout-cone-mode: false
       - run: npm install --prefix "$RUNNER_TEMP/e" --no-audit --no-fund electron@33.4.11
-      - name: Abrir o jogo e fotografar
+      - name: Instalar do zero e abrir duas vezes
         run: |
-          export TAM=1920x1080x1 PERFIL=nuvem PAGINA="$PWD/mac/app/index.html" ROTEIRO="$PWD/ferramentas/foto/nuvem/$NOME.json" DEST="$RUNNER_TEMP/f" BUSCA="$(jq -r '.busca // "cena=4500,-2700&hora=11"' "$PWD/ferramentas/foto/nuvem/$NOME.json")" LIMITE=1200000
-          mkdir -p "$DEST"
-          "$RUNNER_TEMP/e/node_modules/.bin/electron" "$PWD/ferramentas/foto" 2>/dev/null | grep '^>>' | tee "$DEST/resultado.txt" || true
-          grep -q '>> fim' "$DEST/resultado.txt"
-      - name: Folha de fotos
-        if: always()
-        run: |
-          cd "$RUNNER_TEMP/f" && mkdir -p m && for f in *.jpg; do sips -Z 800 "$f" --out "m/$f" >/dev/null; done
-          osascript -l JavaScript "$GITHUB_WORKSPACE/ferramentas/foto/junta.js" "$PWD/folha.jpg" 800 3 "$PWD"/m/*.jpg || true
-          rm -r m
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: ${{ matrix.nome }}
-          path: ${{ runner.temp }}/f
-          retention-days: 7
+          N="$RUNNER_TEMP/novo"; mkdir -p "$N/app"
+          if [ "${{ matrix.nome }}" = hoje ]; then cp ferramentas/foto/main-novo-hoje.js "$N/app/main.js"; else cp mac/main-novo.js "$N/app/main.js"; fi
+          cp mac/preload-novo.js "$N/app/preload.js"; cp mac/app/index.html "$N/app/index.html"
+          echo '{"name":"barathrum","version":"6.0.0","main":"app/main.js"}' > "$N/package.json"
+          ls -a "$N/app"; ls "$HOME/Library/Application Support/Barathrum" 2>/dev/null || echo '>> sem perfil anterior'
+          for vez in 1 2; do
+            "$RUNNER_TEMP/e/node_modules/.bin/electron" "$N" --remote-debugging-port=9333 --use-mock-keychain >/dev/null 2>&1 & P=$!
+            node ferramentas/foto/zero.js "${{ matrix.nome }}-$vez" 240 $([ $vez = 2 ] && echo mundo) || true
+            pkill -P $P || true; kill $P 2>/dev/null || true; wait $P 2>/dev/null || true; sleep 2
+            sed "s/^/>> LOG$vez /" "$N/barathroll-log.txt" | grep -v 'itens/' | cut -c1-300 | head -70
+          done
