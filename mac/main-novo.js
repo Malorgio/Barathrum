@@ -11,6 +11,7 @@ const path=require('path'),fs=require('fs'),https=require('https'),{pathToFileUR
 let electron=null;try{electron=require('electron');}catch(e){}
 /* gerado por build.py a partir de mac/app/dados: não editar à mão */
 const MANIFESTO=[/*@MANIFESTO@*/
+["aldermere-casas.js", 6302083],
 ["aldermere.js", 41094168],
 ["aurelia-arredores.js", 2043023],
 ["aurelia.js", 30572874],
