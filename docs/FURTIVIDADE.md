@@ -2,7 +2,7 @@
 
 Pedido de Felipe em 31/12/2026: ser ouvido ou não pelos inimigos, pelos atributos e pela carga. Código em `src/v8/89zzzz-furtividade.js`.
 
-**Sem indicador na tela.** O PR #49 entrou com um olho e um termômetro; no mesmo dia ele pediu o funcionamento sem o ícone, "no feeling, sem indicador facilitando". Olho e termômetro saíram de todas as câmeras. Pouco depois pediu de novo: remover "o indicador de furtivo/notado", sem ícones facilitando. Saíram também a marca de "em luta" do minimapa (uma caveira só para todos), o brilho na borda da tela quando alguém nota e o texto "Ele ouviu você" da criatura da névoa. O brilho continua nos golpes que vêm de fora da vista. Não volte a pôr olho, barra, marca ou aviso de furtividade.
+**Sem indicador na tela.** O PR #49 entrou com um olho e um termômetro; no mesmo dia ele pediu o funcionamento sem o ícone, "no feeling, sem indicador facilitando". Olho e termômetro saíram de todas as câmeras. Pouco depois pediu de novo: remover "o indicador de furtivo/notado", sem ícones facilitando. Saíram também a marca de "em luta" do minimapa (uma caveira só para todos), o brilho na borda da tela quando alguém nota e o texto "Ele ouviu você" da criatura da névoa. Em 01/01 saiu também o brilho dos golpes que vêm de fora da vista ([AVISO-DE-GOLPE](AVISO-DE-GOLPE.md)). Não volte a pôr olho, barra, marca ou aviso de furtividade.
 
 ## Em palavras simples
 

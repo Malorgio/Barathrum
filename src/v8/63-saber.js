@@ -1,6 +1,6 @@
 /* ---------- V8.9 — BESTIÁRIO COMO CONHECIMENTO ----------
    1 avistado · 2 observado · 3 testado · 4 aberto. Cada degrau muda o jogo:
-   2: o som ganha nome. 3: o aviso do poder diz a resposta. 4: você sabe onde bater. */
+   2: o som ganha nome. 3: a ficha conta como ataca e como responder. 4: você sabe onde bater. */
 {
   const eco=V8.eco,F={
    lobo:['Lobo do vale','Bosque a oeste, campos, colinas do nordeste','Caça do fim da tarde à manhã. Dorme na toca ao sol alto.','Segue de longe, fecha o cerco e morde pelas costas. Metade das investidas é mentira.','Tocha, fogueira, e encarar quem está na frente. Vire-se para o rosnado.','O inverno o faz ousado; a perda o faz pensar. Mate um e os outros contam.','Pele, presas, pouca carne','"Cinco olhavam. Eu só tinha visto um." — caçador, sem nome'],
@@ -29,9 +29,9 @@
   markBestSeen=function(e){const k=bestKey(e);if(BESTIARY[k])bestSeen.add(k);if(!e.especie&&!e.animal)V8.saber(k,1);};
   V8.aoSaber=(k,n)=>{if(!F[k]||!started)return;flashPrompt(['','Você nunca tinha visto: ','Você já conhece o jeito: ','Você sabe como cai: ','Nada mais a esconder: '][n]+F[k][0]+'.');};
   const _de=damageEnemy;damageEnemy=function(e,d,k){const c=V8.chave(e);if(grau(c)>=4&&!e.boss)d=Math.round(d*1.12);_de(e,d,k);if(e.dead&&!e.isVillager&&!e.animal&&!e.especie)V8.saber(c,e.boss?4:3);};
-  /* aviso com nome e resposta conforme o que se sabe */
-  const _ou=V8.ouve,QUEM=[[/uivo/,'lobo'],[/javali|grunhido/,'javali'],[/urso|respiração funda/,'urso'],[/conta baixinho|Os olhos param/,'contaOlhos'],[/nariz|O braço recua/,'puxa'],[/metal rangendo|chama o seu|chama encolhe/,'sinos'],[/madeira que geme/,'raiz'],[/fôlego de cão|sentiu o seu/,'cao']],RESP={'Os olhos param':'Desvie o olhar.','O braço recua':'Saia da linha.','Alguém chama':'Não responda.','A chama encolhe':'T reacende.','O ar engrossa':'Saia do círculo.','Ele sentiu':'Estanque o sangue.'};
-  V8.ouve=(x,...a)=>{for(const[r,k]of QUEM)if(r.test(x)){const g=grau(k);if(g>=3)for(const q in RESP)if(x.startsWith(q)){x=x.replace(/ ?Não encare\./,'')+' '+RESP[q];break;}if(g>=2&&!/lobo|uivo|urso|javali/.test(x))x=F[k][0]+': '+x;break;}_ou(x,...a);};
+  /* o som ganha o nome de quem o faz, conforme o que se sabe. Não responde ao golpe: isso fica na ficha do bestiário (Felipe, 01/01) */
+  const _ou=V8.ouve,QUEM=[[/uivo/,'lobo'],[/javali|grunhido/,'javali'],[/urso/,'urso'],[/conta baixinho/,'contaOlhos'],[/nariz/,'puxa'],[/metal rangendo/,'sinos'],[/madeira que geme/,'raiz'],[/fôlego de cão/,'cao']];
+  V8.ouve=(x,...a)=>{for(const[r,k]of QUEM)if(r.test(x)){const g=grau(k);if(g>=2&&!/lobo|uivo|urso|javali/.test(x))x=F[k][0]+': '+x;break;}_ou(x,...a);};
   /* gravura: o próprio modelo, luz lateral, hachurado em tinta */
   const grav={};let cena=null;const RT=640,E=RT/256;
   function modelo(k){const g0=()=>new THREE.Group(),g=g0();if(V8.NEV[k]&&k!=='cao'){const f=V8.fiend(k);V8.poseFiend(f,0,.5,{olha:1});g.add(f.g);return[g,f.D.H,1.15];}if(k==='corvo'||V8.eco&&['lobo','javali','urso','cervo','coelho','cao'].includes(k)){const R=V8.beast(k==='cao'?'caoNevoa':k,{});g.add(R.g);const H=R.D.H||.3;return[g,H*1.75,k==='corvo'?2.2:1.35];}

@@ -58,20 +58,19 @@
   /* legenda de som com direção: o aviso não depende só do ouvido */
   const el=document.createElement('div');el.id='v8ouve';document.body.appendChild(el);let lt=0,lx=0,lz=0;
   V8.ouve=(txt,x,z,pr)=>{if(settings.soundCaptions===false)return;el.textContent=txt;lx=x;lz=z;lt=pr>=2?2.6:2.0;el.classList.toggle('perigo',pr>=2);};
-  /* borda da tela: de onde veio o golpe e de onde vem a ameaça */
-  const mk=c=>{const e=document.createElement('div');e.className='v8dir '+c;document.body.appendChild(e);return e;},dn=mk('dano'),am=mk('ameaca');let dT=0,aT=0,dA=[0,0],aA=[0,0];
-  V8.danoDe=(x,z)=>{dA=[x,z];dT=1;};V8.ameacaDe=(x,z)=>{const a=V8.angTela(x,z);if(Math.abs(a)<.75)return;aA=[x,z];aT=1;};
+  /* borda da tela: de onde veio o golpe que já feriu. O que ainda vem não se mostra: ameacaDe ficou sem desenho (Felipe, 01/01; docs/AVISO-DE-GOLPE.md) */
+  const mk=c=>{const e=document.createElement('div');e.className='v8dir '+c;document.body.appendChild(e);return e;},dn=mk('dano');let dT=0,dA=[0,0];
+  V8.danoDe=(x,z)=>{dA=[x,z];dT=1;};V8.ameacaDe=()=>{};
   V8.angTela=(x,z)=>{let a=Math.atan2(x-player.pos.x,z-player.pos.z)-camYaw;while(a>Math.PI)a-=6.2832;while(a<-Math.PI)a+=6.2832;return a;};
   const st=document.createElement('style');st.textContent=`
    #v8ouve{position:fixed;left:50%;bottom:27.5%;transform:translateX(-50%);font:italic 15px Alegreya,serif;color:#cfc4aa;opacity:0;transition:opacity .35s;text-shadow:0 1px 6px #000;pointer-events:none;z-index:6;white-space:nowrap}
    #v8ouve.perigo{color:#e6d9bd}
    .v8dir{position:fixed;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:5;opacity:0}
    .v8dir::after{content:'';position:absolute;left:-17vh;top:-46vh;width:34vh;height:5vh;border-radius:50%;filter:blur(9px)}
-   .v8dir.dano::after{background:radial-gradient(ellipse,rgba(122,20,24,.85),transparent 70%)}
-   .v8dir.ameaca::after{background:radial-gradient(ellipse,rgba(226,214,184,.34),transparent 70%)}`;document.head.appendChild(st);
+   .v8dir.dano::after{background:radial-gradient(ellipse,rgba(122,20,24,.85),transparent 70%)}`;document.head.appendChild(st);
   V8.tickSom=function(dt){V8.tickMesa(dt);V8.duck=Math.max(0,V8.duck-dt*.45);V8.calaT=Math.max(0,V8.calaT-dt);
     lt-=dt;if(lt>0){const a=V8.angTela(lx,lz),s=Math.abs(a)<.6?'▲':Math.abs(a)>2.4?'▼':a>0?'◄':'►';const b=el.dataset.s;if(b!==s){el.dataset.s=s;}el.style.opacity=Math.min(1,lt*2);el.style.setProperty('--s',s);}else el.style.opacity=0;
-    dT=Math.max(0,dT-dt*1.3);aT=Math.max(0,aT-dt*1.6);dn.style.opacity=dT;am.style.opacity=aT*.9;if(dT)dn.style.transform='rotate('+(-V8.angTela(...dA))+'rad)';if(aT)am.style.transform='rotate('+(-V8.angTela(...aA))+'rad)';};
+    dT=Math.max(0,dT-dt*1.3);dn.style.opacity=dT;if(dT)dn.style.transform='rotate('+(-V8.angTela(...dA))+'rad)';};
   {const c=document.createElement('style');c.textContent="#v8ouve::before{content:attr(data-s);font-style:normal;margin-right:.5em;opacity:.7;font-size:11px}";document.head.appendChild(c);}
   crowTimer=dogTimer=1e9; // corvo e cão agora são bichos, não relógio
   const _ua=updateAmbient;/* quieto: perto de quem é raro o mato vai calando aos poucos (89zyb) */V8.quietoA=V8.quieto=0;updateAmbient=function(dt){_ua(dt);V8.quieto+=(V8.quietoA-V8.quieto)*Math.min(1,dt*.35);if(ambMaster)ambMaster.gain.value=settings.volume*(1-.62*V8.duck)*(1-.72*V8.quieto)*(V8.calaT>0?.04:1);};

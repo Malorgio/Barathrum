@@ -72,7 +72,7 @@ App instalado: `3171a7fc`, em 01/01/2027.
 | 1 | Limite de resolução do M1, que os saves desligavam | Feito em 28/12: de 11 a 15 para 23 a 26 FPS no campo |
 | 2 | Medir cidades, campo e litoral na tomada; achar o que mais pesa | Feito em 29/12: as doze cidades, menos Lumia, o campo e dois pontos do litoral, de dia; noite só em Salmoura |
 | 3 | Chegar a 30 FPS no M1 | Em parte. De dia, em 29/12: 29 a 43 FPS nas cidades, no campo e no litoral, sem as paradas longas de chegada; com a máquina quente cai para 21 a 26. Falta folga para sessão longa, e medir noite, luta e Lumia . **31/12:** teto de 30 quadros para a placa esquentar menos (`00d-teto.js`) e roteiros de sessão longa e de noite, luta e Lumia, todos à espera da medida no M1 ([FLUIDEZ](FLUIDEZ.md)) |
-| 4 | Revisão gráfica: folhagem serrilhada ao longe, modelos pobres, emendas | Em parte: folhagem ao longe feita em 29/12; faltam modelos pobres e emendas |
+| 4 | Revisão gráfica: folhagem serrilhada ao longe, modelos pobres, emendas | Em parte: folhagem ao longe feita em 29/12; faltam modelos pobres e emendas . **31/12, visual etapa 1 ([VISUAL](VISUAL.md)):** miúdo cresce em vez de pipocar; sem z-fighting nem ponto branco medidos |
 | Experiência | Rosto vivo na tela, reagindo aos estados | Guardada e fora do jogo, por ordem de Felipe; as barras e os estados de antes ficam |
 
 ## Resumo
