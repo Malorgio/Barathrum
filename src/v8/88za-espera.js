@@ -143,7 +143,7 @@ if(V8.lagoa2&&V8.espera){
   /* é fogueira azul como as das cidades (89zz9): nela se oferece Lume e se sobe de nível. Só entra na lista depois de acesa */
   let F=null;const alista=()=>{if(!F||!S_.acesa||BONFIRES.some(b=>b.espera))return;BONFIRES.push({x:F.x,z:F.z,name:'a fogueira azul',azul:true,espera:true});if(V8.fogoAzul)V8.fogoAzul.lista.push({x:F.x,z:F.z,em:E.nome});};
   const acende=()=>{if(S_.acesa||!F)return;S_.acesa=true;alista();F.sobe=1.6;V8.som('apaga',F.x,F.z,{v:.55,rate:.55,prio:2,legenda:'um fogo se acende sozinho'});setTimeout(()=>V8.som('galho',F.x,F.z,{v:.4,rate:.8}),500);saveGame();};
-  const fogueira=()=>{const[fx,fy,fz]=L.fogo,[X,Z]=L.mapa(fx,fz),g=new THREE.Group();g.position.set(X,L.Y+fy,Z);scene.add(g);const li=new THREE.PointLight(0x4c8cff,0,19,1.5);li.position.y=.95;li.userData.sombra=true;g.add(li);
+  const fogueira=()=>{const[fx,fy,fz]=L.fogo,[X,Z]=L.mapa(fx,fz),g=new THREE.Group();g.position.set(X,L.Y+fy,Z);scene.add(g);const li=new THREE.PointLight(0x4c8cff,0,19,1.5);li.position.y=.95;li.userData.sombra=true;g.add(li);g.add(V8.corpoFogueira(.82,733,{az:true,alt:V8.chaoFogueira(X,Z,L.Y+fy)}));
     F={id:'capelaEspera',x:X,z:Z,g,h:.95,piso:0,max:9,li,base:6,u:9,k:S_.acesa?1:0,azul:true};V8.fogueiras.push(F);V8.chama({x:X,y:L.Y+fy+.10,z:Z,h:1.15,tipo:2,fumo:.18,brasa:true,fo:F,corpo:4,azul:true});E.fogo=F;
     addInteract('vila',X,Z,2.8,'Sentar junto do fogo azul',()=>restAt(X,Z,'a fogueira azul'),{cond:()=>S_.acesa});alista();};
   {const _f=V8.forcaFogo;V8.forcaFogo=f=>f.azul?(S_.acesa?1:0):_f(f);const _p=V8.poeLenha;V8.poeLenha=f=>f.azul?(flashPrompt('Este fogo não pede lenha.'),false):_p(f);}
