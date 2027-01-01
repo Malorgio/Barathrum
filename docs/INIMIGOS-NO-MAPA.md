@@ -4,6 +4,15 @@
 
 Código: `88y0-molde.js` (cópias e cor da terra), `89zya2-lugares-de-gente.js` (a regra), `89zyb-territorio-vivo.js` (quem mora onde). Provas e mapas: `ferramentas/foto/inimigos/`.
 
+## Longe de casa (01/01/2027)
+
+Felipe viu o Javali atroz travado no chão, sem atacar. Dois defeitos, os dois desde 28/12:
+
+- **O lugar copiado:** Urso Faminto e Javali atroz guardavam o ponto em que nasceram, mas o território anda com eles. A mais de 60 m dali, acordavam e desistiam sem parar (66 vezes em 20 s, nenhum golpe). Agora leem o lugar vivo.
+- **Uma medida só para brigar e para desistir:** na beira do território, as feras, os cães, os esqueletos e os vazios ligavam e desligavam a briga no mesmo ponto. Agora `redea()` diz até que distância do jogador cada um briga longe de casa, e para voltar a brigar é preciso chegar a 60% dela. Perto de casa nada mudou.
+
+O Javali atroz também cravava sem fim no mesmo tronco quando o jogador ficava atrás dele. Com tronco ou pedra a uns 2 m do focinho, ele contorna antes de correr; tronco mais longe continua servindo de armadilha. Urso e javali que não saem do lugar por meio segundo, contra encosta ou parede, tentam pelo lado.
+
 ## A regra, uma só
 
 Inimigo não nasce **dentro de cidade ou povoado, nem a menos de 50 m de portão**. Vale o contorno de verdade (muro, planta, rua), e o bando inteiro, não só o centro. `V8.proibido(x,z,raio)` responde; no console, `regra` diz se pode nascer onde você está.
