@@ -85,9 +85,33 @@ A sombra do sol é refeita em quadros alternados (`10-luz`), para pagar metade. 
 - **Variação por instância:** o miúdo e a serra fria já sorteiam escala, giro e tom (`instanceColor`) por peça.
 - **Pontinhos pretos na mata, já na main:** a urze rente (copa de abeto encolhida a 20–30 cm, cor `c4ab90`), vista de perto e de lado, aparece como grade de pontinhos escuros. Testei desligar a borda da folha, o alfa por cobertura e um alfa que cresce com o nível da textura: nenhum muda. É a forma da urze, não um erro de desenho; trocá-la é trabalho de arte, fica para Felipe decidir.
 
+## Etapa 4: o que surgia ao longe (01/01)
+
+Medido com `surge(25, 2)` (50 m andados, peças novas no meio da tela):
+
+| Ponto | Antes | Depois |
+|---|---|---|
+| Aldermere, olhando a mata da estrada | 86 rochas, 43 troncos, 24 copas surgindo de 223 a 313 m | 0 (455 peças entraram ainda invisíveis e cresceram) |
+| Gelo (-603, -1695) | 68 rochas de 29 a 190 m | 9 matacões a 196–219 m; troncos a 117 m já trocam em trama (etapa 1) |
+
+- **Mata das cinco estradas (`84*-estrada*.js`):** chega por célula, inteira, a 220–320 m. Distância não serve (encolheria a mata que já estava lá), então cada célula nasce quase sem tamanho e cresce do chão em 1,4 s, a contar do primeiro quadro desenhado (`V8.cresceAoEntrar` em `00f-cruza.js`). Depois disso a matriz original volta inteira: a foto parada é a mesma de antes. Custo: uma composição de matriz por peça por quadro, só durante os 1,4 s da entrada.
+- **Serra fria (`89yd-frio.js`):** rochas somem a 190 m, o matacão pequeno a 260 m, o seixo grande a 90 m e o galho a 60 m. Agora encolhem nos últimos 40, 40, 15 e 12 m (`V8.someLonge`). Custo: três contas por vértice, nenhuma por pixel, sem descarte.
+- **O que sobra:** 9 matacões no gelo aparecem a 196–219 m, antes da faixa de corte; não é o corte, e não achei a causa ainda.
+
+```js
+/* 00f-cruza.js — cresce do chão ao entrar (resumo) */
+V8.cresceAoEntrar=(o,ms=1400)=>{ /* guarda a matriz de cada peça, põe escala .001 */
+  o.onBeforeRender=function(){ const u=min(1,(agora-t0)/ms);
+    if(u>=1){ /* devolve as matrizes originais e some o gancho */ }
+    else poe(.001+.999*u*u*(3-2*u)); /* cresce com suavidade, pelo pé da peça */ };
+};
+/* 00f-cruza.js — encolhe antes do corte, no vértice */
+transformed*=1.-smoothstep(corte-faixa, corte, length(cameraPosition.xz-origemDaPeca.xz));
+```
+
 ## Próximas etapas
 
-1. Plantas da serra fria que surgem a 196 a 260 m (`pb6`) e a mata em volta de Aldermere, a 200 a 290 m, já dentro da névoa.
+1. Os 9 matacões do gelo que ainda surgem a 196–219 m.
 2. Urze da mata com outra forma, se Felipe quiser.
 3. Sombra do sol refeita em todo quadro (piscar 0,092% → 0,010% no campo), depois do teste do teto de 30 no Mac.
 

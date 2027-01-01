@@ -21,7 +21,7 @@ window.mascara=(on=true)=>{let cv=document.getElementById('__mask');if(!on){if(c
 window.surge=async(passos=30,m=2)=>{const rbd=R.renderBufferDirect,vis=new Map();let on=false;const T=new (camera.position.constructor)();
   const K=(x,z)=>Math.round(x*2)+','+Math.round(z*2);
   R.renderBufferDirect=function(c,s,g,mat,o,gr){if(on&&c===camera&&!vis.has(o.id)){const L=[];
-      if(o.isInstancedMesh){const a=o.instanceMatrix.array,n=o.count,e=o.matrixWorld.elements;for(let i=0;i<n;i++){const x=a[i*16+12],y=a[i*16+13],z=a[i*16+14];L.push([e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14]]);}}
+      if(o.isInstancedMesh){const a=o.instanceMatrix.array,n=o.count,e=o.matrixWorld.elements;for(let i=0;i<n;i++){const x=a[i*16+12],y=a[i*16+13],z=a[i*16+14];L.push([e[0]*x+e[4]*y+e[8]*z+e[12],e[1]*x+e[5]*y+e[9]*z+e[13],e[2]*x+e[6]*y+e[10]*z+e[14],0,Math.hypot(a[i*16],a[i*16+1],a[i*16+2])]);}}
       else if(g.isInstancedBufferGeometry){let at=null;for(const k in g.attributes){const q=g.attributes[k];if(q.isInstancedBufferAttribute&&q.itemSize>=3){at=q;break;}}if(at){const n=Math.min(g.instanceCount,at.count);for(let i=0;i<n;i++)L.push([at.getX(i),at.getY(i),at.getZ(i)]);}}
       else{if(!g.boundingSphere)try{g.computeBoundingSphere();}catch(x){}const bs=g.boundingSphere;if(bs){T.copy(bs.center).applyMatrix4(o.matrixWorld);const r=bs.radius*o.matrixWorld.getMaxScaleOnAxis();if(r>=.3&&r<=400)L.push([T.x,T.y,T.z,r]);}}
       vis.set(o.id,{o,L});}return rbd.apply(this,arguments);};
@@ -32,7 +32,7 @@ window.surge=async(passos=30,m=2)=>{const rbd=R.renderBufferDirect,vis=new Map()
   for(let k=0;k<=passos;k++){vis.clear();on=true;await raf();await raf();on=false;const glob=new Set(),items=[];
     for(const[id,e]of vis)for(const p of e.L){const kk=K(p[0],p[2]);glob.add(kk);items.push([e.o,p,kk]);}
     if(prev){for(const[o,p,kk]of items){if(prev.has(kk)||prev2&&prev2.has(kk))continue;const[x,y,z]=p;
-        /* o mesmo objeto, com força de surgir: o fator que o próprio material usa (V8.cresce) */const f=o.material&&o.material.userData&&o.material.userData.cresceEm?o.material.userData.cresceEm(x,z):1;if(f<.05){trocas++;continue;}
+        /* o mesmo objeto, com força de surgir: o fator que o próprio material usa (V8.cresce) */const f=o.material&&o.material.userData&&o.material.userData.cresceEm?o.material.userData.cresceEm(x,z):1;if(f<.05||p[4]!==undefined&&p[4]<.05){trocas++;continue;}/* p[4]: escala da peça (V8.cresceAoEntrar nasce com .001) */
         const d=Math.hypot(x-camera.position.x,z-camera.position.z);if(d>420)continue;const q=proj(x,y,z);if(q.z>1||Math.abs(q.x)>.55||Math.abs(q.y)>.7)continue;
         const b=d<50?0:d<100?1:d<200?2:3;B[b]++;total++;const t=tag(o);S[t]=S[t]||[0,0,1e9];S[t][0]++;S[t][1]+=d;S[t][2]=Math.min(S[t][2],d);}}
     prev2=prev;prev=glob;player.pos.x+=dx*m;player.pos.z+=dz*m;}
