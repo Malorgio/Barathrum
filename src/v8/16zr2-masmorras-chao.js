@@ -18,4 +18,7 @@
   MM.chao('riscado',{X:-6480,Z:1180,yaw:0,A:35,lt:17,ft:16,mo:12,tras:5.6,R:46});
   /* 8. a Igreja de Baixo: o telhado que sobrou, numa bacia de lama no meio do vale */
   {const X=-3500,Z=1750,A=50.1;MM.chao('igreja-de-baixo',{X,Z,yaw:.35,A,lt:27,ft:16,tras:9,R:52,forma:(w,d,h,n,m)=>{const q=H(w*.8,(d+6)*1.05)+5*n;return mix(A+.18*m-.5*ss(16,4,Math.abs(w)+Math.max(0,d-6))-.35*ss(.5,.7,noise(w*.15+3,d*.15)),h,ss(26,50,q));}});}
+  /* 3. o Sumidouro: o arco por onde o Rio do Maciço some. O leito fica como está; sobem as margens */
+  {const R=I.RI&&I.RI[1];if(R&&R.gruta){const n=R.n,e=R.P[n],b=R.P[n-4],l=H(e[0]-b[0],e[1]-b[1]),yaw=Math.atan2((b[0]-e[0])/l,(b[1]-e[1])/l),A=R.A[n];
+    MM.chao('sumidouro',{X:e[0],Z:e[1],yaw,A,lt:16,ft:16,tras:5,R:44,nu:.5,forma:(w,d,h,n,m)=>{const a=Math.abs(w),leito=Math.min(h,A-.9),dir=w>0?1:0,marg=A+.62+.10*m,mu=A+(15+4*n)*ss(-3.5,-9,d)*ss(40,20,a),boca=a<12&&d>-14;let y=a<5.3?mix(leito,marg,ss(4.5,5.3,a)):mix(marg,Math.max(h,marg),ss(dir?10.5:8,dir?17:14,a+2*n));if(boca&&d<-3)return y;if(d<-3.5)y=Math.max(h,mu);return mix(y,h,Math.max(ss(18,42,d),ss(26,44,a),ss(-24,-42,d)));}});}}
 }

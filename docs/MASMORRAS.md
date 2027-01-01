@@ -286,13 +286,29 @@ Pedido de Felipe, com dezesseis imagens de referência: masmorras e cavernas col
 | Ordem | Masmorra | O que ela tem de colossal | Tamanho | Estado |
 |---|---|---|---|---|
 | 1 | Casa das Comportas (9) | Cisterna com água que espelha, raízes e um rombo no teto; sala dos ossos; casa das rodas; fornalha | 210 x 168 m, 34 m de altura, 20 m de desnível | No jogo, neste branch |
-| 2 | Mina do Degelo (4) | Gruta de gelo azul com ponte sobre o vazio e a casa da roda no fundo | 300 x 200 m, 60 m de altura | Proposta |
-| 3 | Catacumba dos Aûre (6) | Nave de túmulos em andares, altar e estátuas de dez metros | 260 x 120 m, 40 m de altura | Proposta |
-| 4 | Casa do Nome Riscado (14) | Poço de celas em espiral dentro da falésia, com a sala de tormento embaixo | 120 m de boca, 70 m de fundo | Proposta |
-| 5 | Igreja de Baixo (8) | Igreja inteira tomada por raiz, com água verde até o altar | 180 x 90 m, 45 m de altura | Proposta |
-| 6 | O Sumidouro (3) | Arco de pedra na mata e cachoeiras que caem para dentro da gruta | 220 x 160 m, 55 m de altura | Proposta |
+| 2 | Mina do Degelo (4) | Gruta de gelo azul com ponte sobre o vazio, ilha da roda e lago gelado | 250 x 290 m, uns 60 m do fundo ao teto | No jogo, neste branch |
+| 3 | Catacumba dos Aûre (6) | Nave de túmulos em andares, altar e estátuas de dez metros | 185 x 235 m, 40 m de altura | No jogo, neste branch |
+| 4 | Casa do Nome Riscado (14) | Poço de celas em espiral dentro da falésia, com a sala de tormento embaixo | poço de 106 m de boca e 60 m de fundo | No jogo, neste branch |
+| 5 | Igreja de Baixo (8) | Igreja inteira tomada por raiz, com água verde até o altar | 95 x 185 m, 40 m de altura | No jogo, neste branch |
+| 6 | O Sumidouro (3) | Arco de pedra na mata e três quedas que caem para dentro da gruta | 160 x 165 m, uns 70 m até o céu | No jogo, neste branch |
 
-Os tamanhos das propostas são alvos. A cripta (1) espera a frente que cuida da Aldermere antiga.
+O clima escuro da primeira foi aprovado por Felipe em 01/01/2027 ("Neste clima") e vale para as seis. A cripta (1) espera a frente que cuida da Aldermere antiga.
+
+### As cinco que vieram depois
+
+Todas usam o mesmo motor, `V8.masmorra.zona` em `src/v8/89zzy4-masmorra-zona.js`: zona, porta, colisão, inimigos, chefe, saída, save e console. O chão de cada porta está em `src/v8/16zr2-masmorras-chao.js`. A malha sai de `ferramentas/masmorras/NOME.mjs` e a luz de `assa.mjs`.
+
+- **Mina do Degelo** (`89zzy5`): porta em -2250, -2430, na serra. Galeria, mirante, ponte sobre o vazio, ilha da roda, gaiolas dos presos, veio de prata, lago de gelo e esgoto de saída. Chefe: o Capataz da Roda; na metade da vida ele solta a trava e o contador entra na luta.
+- **Catacumba dos Aûre** (`89zzy6`): entra pelo mausoléu que já existia na vinha. Nave com túmulos em andares, oito estátuas de dez metros, altar, sala dos bustos, ossário e saída pelo aqueduto. Chefe: o Herdeiro sem Nicho.
+- **Casa do Nome Riscado** (`89zzy7`): porta em -6480, 1180, na falésia. Rampa em espiral com celas dos dois lados e, no fundo, a sala do inventário. Chefe: o Capitão que Ficou. Vencido, abre a calha dos mortos, que sai no pé da falésia.
+- **Igreja de Baixo** (`89zzy8`): -3500, 1750. Fora só se vê o telhado; desce-se pela corda do sino. Nave alagada, braços, coro e altar. Chefe: a Coisa do Altar, um dos dois lugares do além. Com a água da Casa das Comportas baixada, a porta grande abre.
+- **O Sumidouro** (`89zzy9`): onde o Rio do Maciço entra na pedra. Lago com três quedas, arco de pedra que se atravessa, moinho escondido, acampamento e um oco atrás da queda do fundo. Não há luta, a menos que se risque um nome do livro: aí vem o Cobrador do Fórum.
+
+**Sem gente à vista.** A ordem de 27/12 tirou as pessoas do jogo. Presos, doentes e fugitivos destas fichas aparecem só pelo que deixaram: gaiola vazia, sopa quente, lista na parede. Quando as pessoas voltarem, os lugares delas já estão prontos.
+
+**Ainda não feito:** as missões completas das fichas (quem tirar, quem avisar), frio que mata no lago do Degelo, e a água do vale subindo e descendo de vista.
+
+**No console:** `tp degelo`, `tp aures`, `tp riscado`, `tp igreja-de-baixo`, `tp sumidouro`; com `fora`, para na porta.
 
 ### Casa das Comportas: o que está feito
 
@@ -301,7 +317,7 @@ Os tamanhos das propostas são alvos. A cripta (1) espera a frente que cuida da 
 - **Caminho:** arco, escadaria, sala dos ossos, mirante, passadiço, largo da régua, última comporta, escada da parede, casa das rodas. Fornalha a leste e câmara do lodo a oeste. Da câmara do lodo sai a cela escondida, com a ordem escrita.
 - **Atalho:** girada a manivela, a água da cisterna desce 2,2 m e a grade do túnel de descarga cai. O túnel sai ao lado do arco da entrada.
 - **Luta:** o Neto, na casa das rodas. Na metade da vida ele solta a corrente, o vento deita as chamas e dois Devolvidos se levantam.
-- **Ainda não feito:** a água do vale não muda de nível, porque a Igreja de Baixo ainda não existe; lodo que prende o pé; túnel que volta a encher.
+- **Ainda não feito:** a água do vale não muda de nível, embora a porta grande da Igreja de Baixo já responda à manivela; lodo que prende o pé; túnel que volta a encher.
 - **Luz:** calculada antes, por vértice, em três canais: dia, chama e brasa. O dia muda com a hora do jogo; à noite o rombo só tem lua.
 - **Custo, medido no Mac da nuvem em 01/01/2027:** de 140 mil a 1,2 milhão de triângulos por quadro dentro, contra 1,6 milhão do lado de fora, na porta. Quadro típico de 33 ms, que é o teto de 30 do jogo. A placa de lá é virtual: no M1 falta medir.
 - **Arquivos:** `ferramentas/masmorras/` (`malha.mjs`, `comportas.mjs`, `assa.mjs`), `src/v8/16zr`, `89zzy2` e `89zzy3`, `assets/comportas*`. Refazer: `node ferramentas/masmorras/assa.mjs comportas 64 3` e `python3 build.py`.
