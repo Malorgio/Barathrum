@@ -303,6 +303,7 @@ Os tamanhos das propostas são alvos. A cripta (1) espera a frente que cuida da 
 - **Luta:** o Neto, na casa das rodas. Na metade da vida ele solta a corrente, o vento deita as chamas e dois Devolvidos se levantam.
 - **Ainda não feito:** a água do vale não muda de nível, porque a Igreja de Baixo ainda não existe; lodo que prende o pé; túnel que volta a encher.
 - **Luz:** calculada antes, por vértice, em três canais: dia, chama e brasa. O dia muda com a hora do jogo; à noite o rombo só tem lua.
+- **Custo, medido no Mac da nuvem em 01/01/2027:** de 140 mil a 1,2 milhão de triângulos por quadro dentro, contra 1,6 milhão do lado de fora, na porta. Quadro típico de 33 ms, que é o teto de 30 do jogo. A placa de lá é virtual: no M1 falta medir.
 - **Arquivos:** `ferramentas/masmorras/` (`malha.mjs`, `comportas.mjs`, `assa.mjs`), `src/v8/16zr`, `89zzy2` e `89zzy3`, `assets/comportas*`. Refazer: `node ferramentas/masmorras/assa.mjs comportas 64 3` e `python3 build.py`.
 - **No console:** `tp comportas`, com `fora`, `ossos`, `cisterna`, `largo`, `comporta`, `fornalha`, `rodas`, `lodo`, `cela` ou `tunel`.
 
