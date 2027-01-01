@@ -1,2 +1,2 @@
-nev-passagem
-nev-andando
+nev-espera
+nev-volta
