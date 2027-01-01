@@ -72,10 +72,23 @@ A sombra do sol é refeita em quadros alternados (`10-luz`), para pagar metade. 
 - **Profundidade logarítmica contra z-fighting:** escreve a profundidade no pixel e desliga o descarte antecipado da placa do M1; sem z-fighting medido, só custaria.
 - **TAA/SMAA:** o jogo já usa MSAA de quatro amostras com alpha-to-coverage; um passe a mais na tela inteira teria de combinar com os efeitos de tela de sobrevivência, que estão em outra frente.
 
+## Etapa 2: paisagem distante (31/12, nada mudado)
+
+- **Montanhas flutuando (foto da Ilha dos Banidos, PR 34):** não se repetem. Na main em (-3056, 2105) e no PR 34 em (-3000, 2180), olhando a mesma serra a oeste, com calmaria, vento, chuva e névoa, os picos têm base; na névoa a base some aos poucos, sem corte. Na main, de 0 a 87 s depois de chegar, a base está lá. A foto deve ter pegado a malha de longe ainda carregando (as notas da Europa falam de "chão ainda carregando").
+- **Névoa por altura e perspectiva aérea:** já existe em `12-ar.js` (distância, altura em relação ao olho, seis bolsões, luz do sol na névoa, poeira que tinge o longe) e, nas serras novas, um teto por altitude. Custo: uma conta por pixel dentro do shader que já roda.
+- **Cor e luz:** ACES com exposição por bioma, luz do céu (HemisphereLight em 6 módulos). A paleta de `COR.md` espera a escolha de Felipe, por isso nada mudou aqui. Céu e névoa: nenhum arquivo nem valor alterado.
+
+## Etapa 3: aterramento e repetição (01/01, nada mudado)
+
+- **Aterramento, medido:** para 7.257 peças a menos de 150 m do jogador em Aldermere, na mata (-1343, -1002) e no gelo (-603, -1695), comparei a base de cada peça com a altura do chão. Troncos, pedras, gravetos, miúdo e casas assentam. O que fica acima de 25 cm são copas, vidros, telhados, pano e olhos de bicho, que são feitos para ficar acima. Medidor: `assenta(raio)` em `ferramentas/foto/visual/medidores.js`.
+- **Repetição do chão:** o shader do chão (`20-territorio.js`) já mistura ruído em duas escalas (`col*=0.84+0.32*n1`) e uma segunda leitura girada da textura de seixo (`mat2(0.8,0.6,-0.6,0.8)`); nas fotos de campo, mata e gelo não aparece quadriculado.
+- **Variação por instância:** o miúdo e a serra fria já sorteiam escala, giro e tom (`instanceColor`) por peça.
+- **Pontinhos pretos na mata, já na main:** a urze rente (copa de abeto encolhida a 20–30 cm, cor `c4ab90`), vista de perto e de lado, aparece como grade de pontinhos escuros. Testei desligar a borda da folha, o alfa por cobertura e um alfa que cresce com o nível da textura: nenhum muda. É a forma da urze, não um erro de desenho; trocá-la é trabalho de arte, fica para Felipe decidir.
+
 ## Próximas etapas
 
 1. Plantas da serra fria que surgem a 196 a 260 m (`pb6`) e a mata em volta de Aldermere, a 200 a 290 m, já dentro da névoa.
-2. Paisagem distante: névoa de altura e cor (com fotos para Felipe escolher onde a imagem aprovada mudar).
-3. Aterramento e repetição do chão.
+2. Urze da mata com outra forma, se Felipe quiser.
+3. Sombra do sol refeita em todo quadro (piscar 0,092% → 0,010% no campo), depois do teste do teto de 30 no Mac.
 
 Medidores: `ferramentas/foto/visual/medidores.js` (cole no passo inicial de um roteiro; `pisca(n, limite, passo)`, `mascara(true)`, `surge(passos, metros)`), roteiro `ferramentas/foto/visual/etapa1.json`.

@@ -39,3 +39,18 @@ window.surge=async(passos=30,m=2)=>{const rbd=R.renderBufferDirect,vis=new Map()
   R.renderBufferDirect=rbd;
   return{andou:passos*m,total,invisiveis:trocas,ate50:B[0],a100:B[1],a200:B[2],a420:B[3],quem:Object.entries(S).sort((a,b)=>b[1][0]-a[1][0]).slice(0,10).map(([t,v])=>t+': '+v[0]+' (media '+Math.round(v[1]/v[0])+' m, mais perto '+Math.round(v[2])+' m)')};};
 }
+window.assenta=(R=150)=>{const cp=player.pos,V=camera.position.constructor,M=new camera.matrixWorld.constructor(),v=new V(),out={},mal=[];
+scene.updateMatrixWorld(true);
+scene.traverse(o=>{if(!o.visible)return;let p=o;while(p){if(!p.visible)return;p=p.parent;}
+ const nm=(o.name||(o.material&&o.material.name)||o.geometry&&o.geometry.type||'?').slice(0,18);
+ if(o.isInstancedMesh){const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const y0=g.boundingBox.min.y;
+  for(let i=0;i<o.count;i++){o.getMatrixAt(i,M);M.premultiply(o.matrixWorld);v.set(0,y0,0).applyMatrix4(M);const dx=v.x-cp.x,dz=v.z-cp.z;if(dx*dx+dz*dz>R*R)continue;
+   const sy=Math.hypot(M.elements[4],M.elements[5],M.elements[6]),h=groundH(v.x,v.z),d=v.y-h,k=out[nm]||(out[nm]={n:0,flut:0,enterra:0,pior:0});k.n++;
+   if(d>.25){k.flut++;if(d>k.pior){k.pior=+d.toFixed(2);k.onde=[v.x|0,v.z|0];}}if(d<-1.5*Math.max(sy,.3))k.enterra++;}}
+ else if(o.isMesh&&!o.isSkinnedMesh&&o.geometry&&o.geometry.attributes.position&&o.geometry.attributes.position.count>40){const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+  const b=g.boundingBox,cs=[[b.min.x,b.min.z],[b.max.x,b.min.z],[b.min.x,b.max.z],[b.max.x,b.max.z]];let ymin=1e9,hmax=-1e9,hmin=1e9,cx=0,cz=0;
+  for(const[x,z]of cs){v.set(x,b.min.y,z).applyMatrix4(o.matrixWorld);ymin=Math.min(ymin,v.y);const h=groundH(v.x,v.z);hmax=Math.max(hmax,h);hmin=Math.min(hmin,h);cx+=v.x/4;cz+=v.z/4;}
+  const dx=cx-cp.x,dz=cz-cp.z,sz=Math.hypot(b.max.x-b.min.x,b.max.z-b.min.z);if(dx*dx+dz*dz>R*R||sz>60||sz<.5)return;
+  const k=out['M:'+nm]||(out['M:'+nm]={n:0,flut:0,enterra:0,pior:0});k.n++;const d=ymin-hmax;if(d>.25){k.flut++;if(d>k.pior){k.pior=+d.toFixed(2);k.onde=[cx|0,cz|0];}}}});
+const L=Object.entries(out).filter(([k,o])=>o.flut>0).sort((a,b)=>b[1].flut-a[1].flut).slice(0,14).map(([k,o])=>k+' '+o.flut+'/'+o.n+' pior '+o.pior+'@'+(o.onde||''));
+const tot=Object.values(out).reduce((s,o)=>[s[0]+o.n,s[1]+o.flut,s[2]+o.enterra],[0,0,0]);return {tot,L};};
