@@ -39,7 +39,20 @@ A água e a lama são duas camadas: chuva sem lama dá só gota, lama seca dá s
 | Armadura de metal | ferrugem apagada na ponta dos cantos; chapa que estala | ela avança um pouco; chapa e corrente que soltam, chacoalho quando leva golpe | cantos tomados, centro e lados livres; a peça parte e cai, malha solta no passo |
 | Couro e pano | a mesma mancha; costura que range | a mesma mancha; rasgo | a mesma mancha; rasgo fundo e fivela que cai |
 
-A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Na imagem os estados somam. No som, não.
+A imagem cresce sem degrau (0 a 3) e segue o corpo com atraso de uns segundos. Sozinho, cada estado aparece inteiro, como foi aprovado em 31/12.
+
+### Regra da imagem com mais de um estado (Felipe, 01/01/2027): não quebrar a imersão
+
+Até 31/12 os estados somavam inteiros, e três moderados já cobriam a beira e tiravam a cor do meio. Agora vale na tela a mesma ideia do som, um dono só (`V8.corpoTela.reparte`):
+
+1. **O dono é o mais forte**; no empate, doença, frio, sede, fome, água e sujeira, armadura. Acompanhado, ele cede até 22%. Só perde a vez para quem passar dele com folga, e a troca leva alguns segundos.
+2. **O segundo fica com 45%**, e nunca passa do desenho da fase 1. O terceiro com 28% e os outros com 18%: resto de cor, sem desenho.
+3. **Cada marca no seu lugar:** onde há gelo não entra gota, lama, rachadura, veia nem ferrugem; onde há lama não entram as três últimas.
+4. **O meio da tela volta a ser o mundo**, com cor e sem gota na frente do personagem. A beira não fecha em preto: guarda ao menos 42% da luz da cena.
+5. **Gelo mais transparente** quando divide a tela.
+6. **Dor, veneno e calor contam** na divisão, porque pintam a mesma beira. Veneno e calor recuam até um terço quando o corpo já está na tela. A dor do golpe não muda.
+
+Água e lama contam como um estado só. Nada disto mexe em regra, ficha ou som: a severidade certa de cada um está na ficha (C).
 
 ### Regra do som (Felipe, 31/12): ilustra e não cansa
 
