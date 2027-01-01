@@ -73110,7 +73110,7 @@ let camSo=0,camAl=0,camTs=0,dz=5.6,ob=[],obT=0,vx=0,vy=0,apT=0,cegoT=0;const eye
   {const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');for(let i=0;i<26;i++){const a=Math.sin(i*7.3)*12+32,b=Math.cos(i*4.1)*12+32,r=9+Math.abs(Math.sin(i*2.7))*10,g=x.createRadialGradient(a,b,0,a,b,r);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,64,64);}const t=new T3.CanvasTexture(c);smoke.material.map=t;smoke.material.size=2.1;smoke.material.needsUpdate=true;smoke.frustumCulled=false;}
 
   /* ---- acampamento nas ruínas: caldeirão de Baltasar ---- */
-  {const x=59.4,z=-38.3,y=groundH(x,z),g=new T3.Group(),fe=ironMat(),A=(geo,m,px,py,pz,rx=0,rz=0)=>{const o=new T3.Mesh(geo,m);o.position.set(px,py,pz);o.rotation.set(rx,0,rz);o.castShadow=true;g.add(o);return o;};for(let i=0;i<3;i++){const a=i*2.094;A(new T3.CylinderGeometry(.03,.045,1.9,6),woodD,Math.cos(a)*.5,.86,Math.sin(a)*.5,-Math.sin(a)*.5,Math.cos(a)*.5);}A(new T3.SphereGeometry(.34,14,10,0,6.3,1.2,1.95),fe,0,.62,0);A(new T3.TorusGeometry(.31,.03,6,18),fe,0,.74,0,Math.PI/2);for(let i=0;i<5;i++)A(new T3.CylinderGeometry(.055,.07,.75,6),woodD,Math.cos(i*1.26)*.22,.09,Math.sin(i*1.26)*.22,Math.sin(i*1.26)*1.35,-Math.cos(i*1.26)*1.35);for(const[a,b,s]of[[2.2,.6,.62],[2.7,-.3,.5],[-2.1,-.9,.55]])A(new T3.BoxGeometry(s*1.3,s,s),woodD,a,s/2,b);g.position.set(x,y,z);scene.add(g);obstacles.push({x,z,r:.7});if(V8.candelaria)V8.candelaria(x,y+.3,z);}
+  if(!(V8.planta&&V8.planta.fora(59.4,-38.3))){const x=59.4,z=-38.3,y=groundH(x,z),g=new T3.Group(),fe=ironMat(),A=(geo,m,px,py,pz,rx=0,rz=0)=>{const o=new T3.Mesh(geo,m);o.position.set(px,py,pz);o.rotation.set(rx,0,rz);o.castShadow=true;g.add(o);return o;};for(let i=0;i<3;i++){const a=i*2.094;A(new T3.CylinderGeometry(.03,.045,1.9,6),woodD,Math.cos(a)*.5,.86,Math.sin(a)*.5,-Math.sin(a)*.5,Math.cos(a)*.5);}A(new T3.SphereGeometry(.34,14,10,0,6.3,1.2,1.95),fe,0,.62,0);A(new T3.TorusGeometry(.31,.03,6,18),fe,0,.74,0,Math.PI/2);for(let i=0;i<5;i++)A(new T3.CylinderGeometry(.055,.07,.75,6),woodD,Math.cos(i*1.26)*.22,.09,Math.sin(i*1.26)*.22,Math.sin(i*1.26)*1.35,-Math.cos(i*1.26)*1.35);for(const[a,b,s]of[[2.2,.6,.62],[2.7,-.3,.5],[-2.1,-.9,.55]])A(new T3.BoxGeometry(s*1.3,s,s),woodD,a,s/2,b);g.position.set(x,y,z);scene.add(g);obstacles.push({x,z,r:.7});if(V8.candelaria)V8.candelaria(x,y+.3,z);}
 }
 </script>
 <script type="text/plain" data-p="79-fogo">/* ---------- V8.15 — FOGO, FUNDIR PEÇAS E A MATA DO SUL ----------
@@ -75301,13 +75301,13 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   /* ================= PAREDE QUE PARA GENTE, BICHO E CÂMERA ================= */
   const PAR=[[-x1,-z1,x1,-z1],[-x1,-z1,-x1,z1],[x1,-z1,x1,z1],[-x1,z1,PX-PL,z1],[PX+PL,z1,x1,z1]].map(([a,b,c,d])=>({a:Math.min(a,c)-.10,b:Math.max(a,c)+.10,c:Math.min(b,d)-.10,d:Math.max(b,d)+.10}));
   const MOV=[[MX,MZ,.72,.42],[CAx,CAz,.48,1.0],[LX,LZ,.42,.72],[1.45,1.50,.36,.40],[1.55,-2.05,.58,.28]].map(([x,z,w,d])=>({a:x-w,b:x+w,c:z-d,d:z+d})),FO_={a:PX-PL,b:PX+PL,c:z1-.09,d:z1+.09};
-  let ang=0,alvo=0;const aberta=()=>ang>.9;
-  const _col=collide;collide=function(pos,r,zone='vila'){_col(pos,r,zone);if(zone!=='vila')return;let[x,z]=local(pos.x,pos.z);if(Math.abs(x)>x1+1.6||Math.abs(z)>z1+1.6)return;const q=Math.min(r,.30);let mex=false;const bate=w=>{const cx=clamp(x,w.a,w.b),cz=clamp(z,w.c,w.d),dx=x-cx,dz=z-cz,d=hyp(dx,dz);if(d>=q)return;mex=true;if(d>.0005){x=cx+dx/d*q;z=cz+dz/d*q;}else{const e=[x-w.a,w.b-x,z-w.c,w.d-z],m=Math.min(...e);if(m===e[0])x=w.a-q;else if(m===e[1])x=w.b+q;else if(m===e[2])z=w.c-q;else z=w.d+q;}};
+  let ang=0,alvo=0,saiu=false;/* V8.casa.sai(): esta casa não tem lugar na Aldermere do rio */const aberta=()=>ang>.9;
+  const _col=collide;collide=function(pos,r,zone='vila'){_col(pos,r,zone);if(zone!=='vila'||saiu)return;let[x,z]=local(pos.x,pos.z);if(Math.abs(x)>x1+1.6||Math.abs(z)>z1+1.6)return;const q=Math.min(r,.30);let mex=false;const bate=w=>{const cx=clamp(x,w.a,w.b),cz=clamp(z,w.c,w.d),dx=x-cx,dz=z-cz,d=hyp(dx,dz);if(d>=q)return;mex=true;if(d>.0005){x=cx+dx/d*q;z=cz+dz/d*q;}else{const e=[x-w.a,w.b-x,z-w.c,w.d-z],m=Math.min(...e);if(m===e[0])x=w.a-q;else if(m===e[1])x=w.b+q;else if(m===e[2])z=w.c-q;else z=w.d+q;}};
     for(let k=0;k<2;k++){for(const w of PAR)bate(w);if(!aberta())bate(FO_);for(const w of MOV)bate(w);}if(mex){[pos.x,pos.z]=mundo(x,z);}};
   const noPiso=(x,z)=>Math.abs(x)<x1+.05&&Math.abs(z)<z1+.12;
-  const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(Math.abs(x-CX)>4.6||Math.abs(z-CZ)>4.6)return h;const[a,b]=local(x,z);if(noPiso(a,b))return Math.max(h,FL);if(Math.abs(a-PX)<.75&&b<z1+1.15&&b>0)return Math.max(h,mix(FL-.02,h,ss(z1+.12,z1+1.15,b)));return h;};
-  const _ta=terrainAt;terrainAt=function(zone,x,z){if(zone==='vila'&&Math.abs(x-CX)<4.6&&Math.abs(z-CZ)<4.6){const[a,b]=local(x,z);if(noPiso(a,b))return{name:'assoalho',speed:.94,stam:1,noise:1.25,wood:true,shelter:true,casa:true};}return _ta(zone,x,z);};
-  V8.casaBate=(x,y,z)=>{if(Math.abs(x-CX)>5||Math.abs(z-CZ)>5||y>FL+CUM+.4)return false;const[a,b]=local(x,z),h=y-FL;if(V8.dentro)return Math.abs(a)>x1-.24||Math.abs(b)>z1-.24&&!(aberta()&&Math.abs(a-PX)<PL-.1&&h<1.95)||h>teto(b)-.35||a>x1-1.0&&Math.abs(b-LZ)<.85||h>H-.28&&h<H+.22&&Math.abs(Math.abs(a+.05)-1.3)<.18;return Math.abs(a)<x1+.25&&Math.abs(b)<z1+.25&&h<teto(b)+.2;};
+  const _ph=pisoH;pisoH=function(x,z){const h=_ph(x,z);if(saiu||Math.abs(x-CX)>4.6||Math.abs(z-CZ)>4.6)return h;const[a,b]=local(x,z);if(noPiso(a,b))return Math.max(h,FL);if(Math.abs(a-PX)<.75&&b<z1+1.15&&b>0)return Math.max(h,mix(FL-.02,h,ss(z1+.12,z1+1.15,b)));return h;};
+  const _ta=terrainAt;terrainAt=function(zone,x,z){if(!saiu&&zone==='vila'&&Math.abs(x-CX)<4.6&&Math.abs(z-CZ)<4.6){const[a,b]=local(x,z);if(noPiso(a,b))return{name:'assoalho',speed:.94,stam:1,noise:1.25,wood:true,shelter:true,casa:true};}return _ta(zone,x,z);};
+  V8.casaBate=(x,y,z)=>{if(saiu||Math.abs(x-CX)>5||Math.abs(z-CZ)>5||y>FL+CUM+.4)return false;const[a,b]=local(x,z),h=y-FL;if(V8.dentro)return Math.abs(a)>x1-.24||Math.abs(b)>z1-.24&&!(aberta()&&Math.abs(a-PX)<PL-.1&&h<1.95)||h>teto(b)-.35||a>x1-1.0&&Math.abs(b-LZ)<.85||h>H-.28&&h<H+.22&&Math.abs(Math.abs(a+.05)-1.3)<.18;return Math.abs(a)<x1+.25&&Math.abs(b)<z1+.25&&h<teto(b)+.2;};
 
   /* ================= PORTA: ABRIR, TRANCAR, BATER ================= */
   const pd=mundo(PX,z1),som=(n,v,r,l)=>V8.som(n,pd[0],pd[1],{v,rate:r,ref:4,legenda:l});let bateu=0,espera=0,tr=false;
@@ -75326,7 +75326,7 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   /* arrombar agora abre esta porta, e o resto é com quem entrou */
   const arr=interactables.find(i=>/^Arrombar/.test(i.label)&&hyp(i.x-pd[0],i.z-pd[1])<1.2);if(arr){arr.x=pd[0];arr.z=pd[1];arr.r=1.6;arr.cond=()=>noite()&&alvo===0&&!V8.dentro&&!!V8.agachado;arr.fn=()=>{const q=stealthRoll();if(q.ok){addKarma(-4);alvo=1.78;som('tabua',.16,.45,null);flashPrompt('A tranca cede. A casa respira, e dorme.');}else{som('impact',.7,.8,'a tranca estala');player.trust=Math.max(-10,player.trust-3);addKarma(-10,'Barulho. Ela acordou.');militiaHeat=Math.min(100,militiaHeat+45);showDialogue('Uma voz atrás da porta','Eu conheço o peso desse passo. E amanhã a vila também.');}};}
   /* de frente para a porta, a porta responde: quem passa atrás espera */
-  const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(!ent||player.zone!=='vila')return b;const dx=pd[0]-player.pos.x,dz=pd[1]-player.pos.z,d=hyp(dx,dz);if(d>1.75||d>.5&&(Math.sin(player.yaw)*dx+Math.cos(player.yaw)*dz)/d<.55)return b;return arr&&arr.cond()?arr:ent;};
+  const _ni=nearestInteract;nearestInteract=function(){const b=_ni();if(!ent||saiu||player.zone!=='vila')return b;const dx=pd[0]-player.pos.x,dz=pd[1]-player.pos.z,d=hyp(dx,dz);if(d>1.75||d>.5&&(Math.sin(player.yaw)*dx+Math.cos(player.yaw)*dz)/d<.55)return b;return arr&&arr.cond()?arr:ent;};
   /* ela tem hora para cada canto da casa */
   const CAN=[[5.5,.72,1.05,.9],[11.5,1.35,.55,1.6],[13,.72,1.05,.9],[18,MX-.3,MZ+.75,Math.PI],[19.5,1.45,-.35,1.57],[22,-1.55,-1.0,-1.57]];let eu=null;
   if(E){E.zone='vila';E.semPasso=true;eu={x:1.2,z:.6};const[a,b]=mundo(eu.x,eu.z);E.pos.set(a,0,b);E.home.copy(E.pos);}
@@ -75335,12 +75335,12 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
 
   /* ================= QUADRO ================= */
   /* o miolo da casa sobe para a placa de vídeo aos poucos, antes de a porta abrir */
-  let pre=null;const prepara=(d,vila)=>{if(!vila||d>70)return;if(!pre){pre=[];const v=new Set();dentro.traverse(o=>{if(o.isMesh)for(const k of['map','normalMap','bumpMap']){const x=o.material[k];if(x&&!v.has(x)){v.add(x);pre.push(x);}}});pre.unshift(0,1);}
+  let pre=null;const prepara=(d,vila)=>{if(saiu||!vila||d>70)return;if(!pre){pre=[];const v=new Set();dentro.traverse(o=>{if(o.isMesh)for(const k of['map','normalMap','bumpMap']){const x=o.material[k];if(x&&!v.has(x)){v.add(x);pre.push(x);}}});pre.unshift(0,1);}
     if(!pre.length)return;const x=pre[pre.length-1];if(x===1||x===0){pre.pop();const c=dentro.visible;dentro.visible=true;if(x===1)renderer.compile(raiz,camera,scene);else{const f=[];dentro.traverse(o=>{if(o.isMesh&&o.frustumCulled){o.frustumCulled=false;f.push(o);}});requestAnimationFrame(()=>{for(const o of f)o.frustumCulled=true;});}return;}
     if(x.image&&(x.image.complete===undefined||x.image.complete&&x.image.width)){pre.pop();renderer.initTexture(x);}else pre.unshift(pre.pop());};
   V8.dentro=null;let hora=null,adT=0;const cN=new T3.Color(0x0b0d12),cQ=new T3.Color(0xffa24a),cv=new T3.Color();
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const vila=player.zone==='vila',d=hyp(player.pos.x-CX,player.pos.z-CZ);raiz.visible=vila&&d<170;
-    let din=null;if(vila&&d<5){const[a,b]=local(player.pos.x,player.pos.z);if(Math.abs(a)<x1&&b>-z1&&b<z1-.02)din='viuva';}
+    let din=null;if(!saiu&&vila&&d<5){const[a,b]=local(player.pos.x,player.pos.z);if(Math.abs(a)<x1&&b>-z1&&b<z1-.02)din='viuva';}
     if(din!==V8.dentro){V8.dentro=din;if(din&&showLocation)try{V8.chegou&&V8.chegou();}catch(e){}if(din&&noite())tr=true;}
     if(espera>0&&(espera-=dt)<=0&&alvo===0&&!V8.dentro){if(frio()){abre(true);showDialogue('A Viúva','Entra, entra. Morto de frio na minha porta é trabalho dobrado.');}else if((player.trust||0)>=3){abre(true);showDialogue('A Viúva','É você. Limpa o pé.');}else{showDialogue('Uma voz atrás da porta',bateu>2?'Eu ouvi da primeira vez. Volta com sol.':'Quem bate a essa hora não é gente. Volta com sol.');som('tabua',.35,1.2,'a tranca corre');}}
     const p0=ang;ang+=clamp(alvo-ang,-dt*2.3,dt*1.9)*(.35+.65*Math.min(1,Math.abs(alvo-ang)*2));if(p0>.04&&ang<=.04&&alvo===0){ang=0;som('impact',.22,.6,null);}porta.rotation.y=ang;
@@ -75356,7 +75356,10 @@ function camera(u,h,v,rumo,inc=.34,braco=8.2){const dx=-Math.cos(rumo)*Math.cos(
   V8.sombraFogo.extra.push(Object.assign(new T3.Group(),{zona:'vila'}));{const s=V8.sombraFogo.extra.pop();for(const o of[...dentro.children,porta]){o.zona='vila';V8.sombraFogo.extra.push(o);}for(const o of fora)if(o){o.zona='vila';V8.sombraFogo.extra.push(o);}}
   /* quem salvou dentro da casa antiga acorda à porta */
   const _as=applySave;applySave=function(d){_as(d);hora=null;if(player.zone==='casa0'){player.zone='vila';const[a,b]=mundo(PX,z1+1.6);player.pos.set(a,0,b);player.yaw=camYaw=RY+Math.PI;}};
-  V8.casa={abre,raiz,porta,mundo,local,FL,fogo,PX,z1,ang:()=>ang};
+  V8.casa={abre,raiz,porta,mundo,local,FL,fogo,PX,z1,ang:()=>ang,
+    /* tira a casa inteira: corpo, parede, piso, luz, sombra, fogo e pontos de uso (mudos: o save conta os objetos pela ordem) */
+    sai(){if(saiu)return;saiu=true;scene.remove(raiz);for(const l of[lF,lV,lJ])scene.remove(l);const X=V8.sombraFogo.extra,F=V8.fontesFogo;for(let i=X.length-1;i>=0;i--)if(X[i]===porta||dentro.children.includes(X[i])||fora.includes(X[i]))X.splice(i,1);
+      for(let i=F.length-1;i>=0;i--)if([pL,pV,pC].some(p=>hyp(F[i].x-p.x,F[i].z-p.z)<.02))F.splice(i,1);for(const i of interactables)if(i===ent||i===arr||i.zone==='vila'&&hyp(i.x-CX,i.z-CZ)<4.5&&/viúva|mesa posta|lareira|casaco/i.test(i.label))i.cond=()=>false;}};
   V8.sweep();
 }
 </script>
@@ -87823,7 +87826,7 @@ if(V8.carmesim){
   const placaM=new T3.MeshStandardMaterial({map:placaT,roughness:.94,vertexColors:true});
   const luzes=[],gl=tela(64,64,g=>{const q=g.createRadialGradient(32,32,1,32,32,31);q.addColorStop(0,'rgba(255,205,130,1)');q.addColorStop(.2,'rgba(255,150,60,.55)');q.addColorStop(1,'rgba(255,110,30,0)');g.fillStyle=q;g.fillRect(0,0,64,64);}),glM=new T3.SpriteMaterial({map:gl,blending:T3.AdditiveBlending,depthWrite:false,transparent:true,opacity:0});
   const poeObj=(id,x,y,z,ry=0,s=1,rx=0)=>{for(const m of V8.objeto(id).children)em(x,z,m.material).push([m.geometry,M4(x,y,z,rx,ry,0,s,s,s),1]);};
-  const lampiao=(x,y,z,ry)=>{poeObj('lampiao',x,y-.42,z,ry,.9);const s=new T3.Sprite(glM);s.position.set(x,y-.24,z);s.scale.setScalar(.9);s.userData.keep=true;scene.add(s);luzes.push(s);};
+  const lampiao=(x,y,z,ry)=>{if(V8.planta&&V8.planta.fora(x,z))return;poeObj('lampiao',x,y-.42,z,ry,.9);const s=new T3.Sprite(glM);s.position.set(x,y-.24,z);s.scale.setScalar(.9);s.userData.keep=true;scene.add(s);luzes.push(s);};
   for(const g of PORTOES){const fx=Math.sin(g.ry),fz=Math.cos(g.ry),lx=fz,lz=-fx,H=g.w/2+1.05,P=(a,f=0)=>[g.x+lx*a+fx*f,g.z+lz*a+fz*f],y0=h_(g.x,g.z),mad=em(g.x,g.z,madF),lado=V(lx,0,lz),frente=V(fx,0,fz);
     const pe=(a,f,y)=>{const[x,z]=P(a,f);return V(x,y,z);};
     const pilar=(a,alt,l=1.0)=>{const[x,z]=P(a),b=h_(x,z)-.35,n=Math.round((alt+.35)/.38);for(let j=0;j<n;j++){const q=j%2,o=l*.25;for(const s of[-1,1]){const[u,w]=q?[P(a+s*o),[l*.5,l]]:[P(a,s*o),[l,l*.5]];bl(u[0],b+(j+.5)*.38,u[1],w[0],.38,w[1],g.ry,.66+.28*j/n);}}bloqueia(x,z,l*.58);return b+n*.38;};
@@ -87839,7 +87842,7 @@ if(V8.carmesim){
     else if(g.id==='ukhumar'){for(const s of[-1,1]){const[x,z]=P(s*(H+.25));mega(x,z,1.25,4.4,.95,g.ry,0,s*.03,.8);bloqueia(x,z,.72);}const[x,z]=P(0);em(x,z,megaM).push([V8.blocoG,M4(x,y0+3.45,z,0,g.ry,.02,H*2+2.0,.85,1.05),.86]);pende(0,y0+3.02,1.4);const p=pe(H-.5,0,y0+2.9);lampiao(p.x,p.y,p.z,g.ry);}
     else{for(const s of[-1,1]){const[x,z]=P(s*(H+.2));mega(x,z,1.1,s>0?4.6:2.6,.85,g.ry,0,s>0?-.07:.12,.75);bloqueia(x,z,.66);}const[x,z]=P(-H-2.2,1.2);em(x,z,megaM).push([V8.blocoG,M4(x,h_(x,z)+.25,z,.12,g.ry+.5,1.45,.8,2.6,.8),.7]);bloqueia(x,z,.8);const p=pe(H-.25,.5,y0+2.4);pau(mad,pe(H+.3,.5,y0+2.45),pe(H-.45,.5,y0+2.45),.09,.09,.7,{lado:V(0,1,0)});lampiao(p.x,p.y,p.z,g.ry);}
     /* o nome do caminho, na altura do olho, do lado de dentro e de fora */
-    {const cand=[1,-1].flatMap(sd=>[3.2,4.4].map(f=>pe(sd*(g.w/2+1.9),f,0))),livre=q=>!casaPerto(q.x,q.z,1.8)&&!noMuro(q.x,q.z)&&!bate(q.x,q.z,.9)&&ruaD(q.x,q.z)>.9,p=cand.find(livre)||cand[0];V8.placa(p.x,p.z,[{nome:NOME[g.id],para:g.ry},{nome:'A Fogueira',para:g.ry+Math.PI}],{ry:g.ry});}}
+    {const cand=[1,-1].flatMap(sd=>[3.2,4.4].map(f=>pe(sd*(g.w/2+1.9),f,0))),livre=q=>!casaPerto(q.x,q.z,1.8)&&!noMuro(q.x,q.z)&&!bate(q.x,q.z,.9)&&ruaD(q.x,q.z)>.9,p=cand.find(livre)||cand[0];if(!(V8.planta&&V8.planta.fora(p.x,p.z)))/* portão da vila velha: no meio da cidade nova não aponta para nada */V8.placa(p.x,p.z,[{nome:NOME[g.id],para:g.ry},{nome:'A Fogueira',para:g.ry+Math.PI}],{ry:g.ry});}}
 
   /* ================= O ANEL: POSTE, BRAÇO, SINO ================= */
   {const L=[];for(let i=0;i<ANEL.length;i++){const a=ANEL[i],b=ANEL[(i+1)%ANEL.length],n=Math.max(1,Math.round(hyp(b[0]-a[0],b[1]-a[1])/1.2));for(let k=0;k<n;k++)L.push([mix(a[0],b[0],k/n),mix(a[1],b[1],k/n),Math.atan2(b[0]-a[0],b[1]-a[1])]);}
@@ -115238,27 +115241,49 @@ sonsPurgatorio:{
 }
 </script>
 <script type="text/plain" data-p="89zzzx-aldermere-sem-restos">/* ---------- V8.89zzzx — ALDERMERE SEM OS RESTOS DA VILA VELHA ----------
-   Felipe, 01/01/2027: na cidade do rio ainda sobravam a fogueira no ar, itens no chão e "Ouvir a praça".
-   Causa: 16zf muda de lugar todo ponto de uso do vale antigo em vez de tirar, e a fogueira ficou em (0, 0), na altura do chão antigo.
+   Felipe, 01/01/2027: na cidade do rio ainda sobravam fogueira no ar, itens no chão e "Ouvir a praça".
+   Causa: 16zf muda de lugar todo ponto de uso do vale antigo em vez de tirar, e as fogueiras ficaram na altura do chão antigo.
    Aqui, depois de todo mundo, sai o que era da vila velha e ficou dentro dos muros ou no leito do rio.
    O ponto de uso continua na lista, mudo: o save conta os objetos pela ordem. */
 if(V8.ALDRIO&&V8.planta){
-  const P=V8.planta,hyp=Math.hypot,dentro=(x,z)=>P.cidade(x,z)||P.rioEm(x,z),R=V8.aldSemRestos={pontos:[],coisas:[],chamas:0};
+  const P=V8.planta,hyp=Math.hypot,dentro=P.fora,R=V8.aldSemRestos={pontos:[],fogueiras:[],chamas:0};
   const AZ=(V8.fogoAzul&&V8.fogoAzul.lista||[]).find(q=>q.em==='Aldermere');
+  /* ================= A CASA DA VIÚVA ================= */
+  /* ficou em pé no endereço antigo, no meio da cidade nova (88) */
+  const CV=V8.casa&&dentro(...V8.casa.mundo(0,0));if(CV)V8.casa.sai();
   /* ================= PONTOS DE USO ================= */
-  const SAI=/^(Ouvir a praça|Acalmar a praça|Ler a placa|Ler o que foi gravado|Rezar pelos que tentaram sair|Participar do funeral|Comerciante da Névoa|Estoque dos anões|Minerar |Colher (ervas )?na plantação|Colher n[ao] (bosque|floresta)|Colher minério|Cortar lenha|Pescar no lago|Pedra da rota|Abrir o baú|Falar com o guarda|Pegar |Vestir )/,
+  const SAI=new RegExp('^('+[
+    /* a praça, a placa, as leituras e os lugares que não existem mais */
+    'Ouvir a (praça|forja)','Acalmar a praça','Ler (a placa|o que foi gravado|o livro da capela|o aviso da mina|a porta da catedral)','Olhar (o poço|para o covil)','Rezar pelos que tentaram sair','Participar do funeral','Examinar: ','Pedra da rota','Falar com o guarda',
+    /* bancas repetidas: cada loja já tem a sua caixa ("Ver a banca: …") */
+    'Ver a banca da praça','Ver o que Borin forjou','Comerciante da Névoa',
+    /* a cripta se desce pela Santa Caução (89zwa) */
+    'Descer à cripta',
+    /* armas, roupas, feixes e baús largados */
+    'Pegar ','Vestir ','Abrir o baú',
+    /* colheita, lenha, minério e pesca do vale antigo; fora dos muros tudo isso continua */
+    'Minerar ','Colher (ervas )?na plantação','Colher n[ao] (bosque|floresta)','Colher minério','Cortar lenha','Pescar no lago'].join('|')+')'),
     /* estes eram passo de missão: quem carrega um save com ela aberta ainda consegue fechar */
-    MISSAO=[[/^Deixar comida na porta/,()=>quests.food===1],[/^Colher erva amarga/,()=>quests.herb===1&&!quests.qherb]];
+    MISSAO=[[/^Deixar comida na porta/,()=>quests.food===1],[/^Colher erva( amarga)?$/,()=>quests.herb===1&&!quests.qherb],[/^Acender a vela/,()=>quests.candles===1]];
   for(const it of interactables){if(it.zone!=='vila'||it.loot||!dentro(it.x,it.z))continue;let l='';try{l=String(typeof it.label==='function'?it.label():it.label);}catch(e){continue;}
     const q=MISSAO.find(q=>q[0].test(l));if(q){const c=it.cond;it.cond=()=>q[1]()&&(!c||c());R.pontos.push([l,it.x,it.z,'só com a missão aberta']);continue;}
     if(!SAI.test(l))continue;it.cond=()=>false;if(it.mesh){if(it.mesh.parent)it.mesh.parent.remove(it.mesh);it.mesh=null;}R.pontos.push([l,it.x,it.z]);}
-  /* ================= A FOGUEIRA DA PRAÇA ================= */
-  /* descansar, melhorar e reparar em Aldermere é no fogo azul da Praça da Fonte, que já faz os três */
-  {const F=V8.fontesFogo||[],FO=V8.fogueiras||[],f=FO.find(f=>f.id==='praca');if(f){FO.splice(FO.indexOf(f),1);for(let i=F.length-1;i>=0;i--)if(F[i].fo===f){F.splice(i,1);R.chamas++;}}
-   fireLight.intensity=0;scene.remove(bonfire);bonfire.position.set(0,-9000,0);/* quem mede a distância até ela nunca chega */const b=BONFIRES.findIndex(b=>b.name==='a fogueira da vila');if(b>=0)BONFIRES.splice(b,1);
+  /* ================= AS FOGUEIRAS ================= */
+  /* a da praça e as três do vale (rio, clareira e refúgio da montanha) ficaram dentro dos muros, no ar ou enterradas.
+     Descansar, melhorar e reparar em Aldermere é no fogo azul da Praça da Fonte, que já faz os três */
+  {const F=V8.fontesFogo||[],FO=V8.fogueiras||[],velhas=[[0,0]];
+   for(let i=BONFIRES.length-1;i>=0;i--){const b=BONFIRES[i];if(b.azul||!dentro(b.x,b.z))continue;velhas.push([b.x,b.z]);R.fogueiras.push(b.name);BONFIRES.splice(i,1);
+     for(const it of interactables)if(it.zone==='vila'&&it.label==='Descansar — '+b.name){it.cond=()=>false;R.pontos.push([it.label,it.x,it.z]);}}
+   for(let i=FO.length-1;i>=0;i--){const f=FO[i];if(!velhas.some(v=>hyp(v[0]-f.x,v[1]-f.z)<1))continue;FO.splice(i,1);if(f.li)f.li.intensity=0;if(f.g&&f.g.parent)f.g.parent.remove(f.g);for(let k=F.length-1;k>=0;k--)if(F[k].fo===f){F.splice(k,1);R.chamas++;}}
+   fireLight.intensity=0;scene.remove(bonfire);bonfire.position.set(0,-9000,0);/* quem mede a distância até ela nunca chega */
+   /* velas da igreja, da capela e do cemitério velhos, e qualquer chama que ficou debaixo do chão novo */
+   const v=new T3.Vector3();
+   for(let k=F.length-1;k>=0;k--){const f=F[k];if(f.o)f.o.getWorldPosition(v);else v.set(f.x??1e6,f.y??0,f.z??1e6);if(!dentro(v.x,v.z)||AZ&&hyp(v.x-AZ.x,v.z-AZ.z)<3)continue;
+     if(velhas.some(q=>hyp(q[0]-v.x,q[1]-v.z)<1.5)||v.y<groundH(v.x,v.z)-.35){if(f.o&&f.o.parent)f.o.parent.remove(f.o);F.splice(k,1);R.chamas++;}}
    if(AZ){const p=PLACES.find(p=>p.id==='fogueira');if(p){p.x=AZ.x;p.z=AZ.z;p.name='a fogueira azul';}
-     /* quem descansou nela acorda junto do fogo azul, e não dentro de uma casa */
-     const acerta=()=>{const r=respawnPoint;if(r&&hyp(r.x-1.5,r.z-2)<.6)respawnPoint={x:AZ.x+1.5,z:AZ.z+2,yaw:Math.PI};},_a=applySave;applySave=function(...a){const r=_a.apply(this,a);acerta();return r;};acerta();}}
+     /* quem descansou numa delas, ou salvou dentro da casa da viúva, acorda junto do fogo azul, e não dentro de uma parede */
+     const acerta=()=>{const r=respawnPoint;if(r&&velhas.some(v=>hyp(r.x-1.5-v[0],r.z-2-v[1])<.6))respawnPoint={x:AZ.x+1.5,z:AZ.z+2,yaw:Math.PI};},
+       _a=applySave;applySave=function(d,...a){const casa0=CV&&d&&d.player&&d.player.zone==='casa0',r=_a.call(this,d,...a);acerta();if(casa0)player.pos.set(AZ.x+1.5,0,AZ.z+2);return r;};acerta();}}
 }
 </script>
 <script type="text/plain" data-p="89zzzy-sistema-interface">/* ---------- SISTEMA DE INTERFACE: COMPONENTES (auditoria de UX/UI, 31/12/2026) ----------
