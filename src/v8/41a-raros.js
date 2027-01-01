@@ -6,13 +6,13 @@
 {
 const B_=V8.banca,{m,G,L,C,S,O,X,B,U,W,F,K,r,rep,A,d_,haste}=B_,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max,V=(x,y,z=0)=>new THREE.Vector3(x,y,z);
 /* cores lidas no ícone, clareadas para a luz do jogo (medido na praça, 13 h) */
-const CLARO={metal:2.3,gravado:2.5,forja:2.1,couro:2,pano:2,madeira:1.9,crosta:2.2,liso:1.7,pelo:1.3},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),f=CLARO[k]||1;a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(f*.8);return a;};
+const CLARO={metal:1.15,gravado:1.25,forja:1.35,couro:1.4,pano:1.6,madeira:1.4,crosta:1.6,liso:1.3,pelo:1.2},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),f=CLARO[k]||1;a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(k==='gravado'?.7:f*.8);a.m*=.82;/* metal velho: um pouco da cor aparece também na sombra */return a;};
 const gv=(c,c2,c3,o={})=>mt('gravado',c,c2,c3,{m:1,r:.4,b:1,vc:1,...o});
 /* as matérias dos ícones: escuras, gastas, com o fundo do lavrado sujo */
 const M={
  aco:mt('metal',0x5c5d60,0x3c3a39,0x2a1c14,{m:1,r:.36,b:.7,vc:1}),claro:mt('metal',0x7c7870,0x565046,0x302218,{m:1,r:.40,b:.6,vc:1}),fio:mt('metal',0x86878a,0x545250,0x3a2419,{m:1,r:.40,b:.6,vc:1}),
- gAco:gv(0x4e4e51,0x343230,0x0a0807,{r:.5}),gFerro:gv(0x3a322d,0x28201c,0x090605,{r:.54}),gNegro:gv(0x262528,0x19191b,0x050505,{r:.42}),gOuro:gv(0x735526,0x4e3714,0x0e0803,{r:.46}),gBronze:gv(0x665028,0x453418,0x0e0904,{r:.44}),gAreia:gv(0x8c6e40,0x624826,0x1c1108,{r:.50,m:.8}),
- ferro:mt('forja',0x2e2723,0x211815,0x3a160c,{m:.85,r:.54,b:1,vc:1}),negro:mt('forja',0x191819,0x101010,0x24120c,{m:.85,r:.48,b:.8,vc:1}),ouro:mt('metal',0x785826,0x4e3614,0x1a0f07,{m:1,r:.42,b:.6,vc:1}),bronze:mt('metal',0x6c5228,0x483418,0x180f07,{m:1,r:.38,b:.7,vc:1}),
+ gAco:gv(0x444447,0x2e2c2b,0x0a0807,{r:.5}),gFerro:gv(0x3a322d,0x28201c,0x090605,{r:.54}),gNegro:gv(0x262528,0x19191b,0x050505,{r:.42}),gOuro:gv(0x735526,0x4e3714,0x0e0803,{r:.46}),gBronze:gv(0x5c4c30,0x3c3020,0x0e0904,{r:.44}),gAreia:gv(0x8c6e40,0x624826,0x1c1108,{r:.50,m:.8}),
+ ferro:mt('forja',0x2e2723,0x211815,0x3a160c,{m:.85,r:.54,b:1,vc:1}),negro:mt('forja',0x191819,0x101010,0x24120c,{m:.85,r:.48,b:.8,vc:1}),ouro:mt('metal',0x785826,0x4e3614,0x1a0f07,{m:1,r:.42,b:.6,vc:1}),bronze:mt('metal',0x604e30,0x403220,0x180f07,{m:1,r:.38,b:.7,vc:1}),
  gMadeira:gv(0x3e2a1a,0x281a10,0x080503,{m:0,r:.72}),madeira:mt('madeira',0x34241a,0x1f150e,0x0e0906,{r:.76,b:1}),crua:mt('madeira',0x46321f,0x2c1e12,0x120b06,{r:.82,b:1.1}),
  couro:mt('couro',0x2e1b10,0x1c1009,0x0b0704,{r:.68,b:.9}),couroN:mt('couro',0x14110f,0x0c0a09,0x1e1610,{r:.62,b:.8}),couroA:mt('couro',0x141a26,0x0d1119,0x060709,{r:.62,b:.8}),trapoC:mt('pano',0x43362a,0x2c231a,0x15100b,{r:1,b:.5}),
  osso:mt('crosta',0x121112,0x0a0909,0x1e1a18,{r:.58,b:.9,m:.3}),pena:mt('liso',0x08090d,0x0e1017,0x040405,{r:.78,b:.3}),

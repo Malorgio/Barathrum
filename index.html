@@ -70383,7 +70383,7 @@ const KIND={liso:0,metal:1,forja:2,madeira:3,couro:4,pano:5,malha:6,pedra:7,veio
 const FT={liso:[.12,.14,.012],metal:[.34,.10,.0001],forja:[.15,.34,.0045],madeira:[.16,.62,.010],couro:[.20,.46,.008],pano:[.34,.20,.004],malha:[.15,.1,0],pedra:[.13,.5,.03],veio:[.1,.1,.003],crosta:[.2,.45,.03],tinta:[.13,.36,.012],gravado:[.34,.20,.0012],pelo:[.26,.4,.02]};
 const mt=(k,c,c2,c3,o={})=>({k:KIND[k],ft:FT[k],c:new T3.Color(c).multiplyScalar(k==='forja'?1.75:1.12),c2:new T3.Color(c2??c).multiplyScalar(k==='forja'?1.7:1.1),c3:new T3.Color(c3||c2||c),m:(o.m||0)*(k==='forja'?.72:.86),r:o.r??.8,b:o.b??.5,vertexColors:!!o.vc,e:o.ei?1:0});
 const A={
- acoN:mt('metal',0x9ea4a9,0x949a9f,0x8e9498,{m:1,r:.24,b:.03,vc:1,fc:.35}), aco:mt('metal',0x8c9092,0x686b6c,0x4e4238,{m:1,r:.3,b:.35,vc:1}),acoB:mt('metal',0xaeb2b5,0x8e9396,0x6c6e6e,{m:1,r:.16,b:.12,vc:1}),
+ acoN:mt('metal',0x9ea4a9,0x949a9f,0x8e9498,{m:1,r:.40,b:.08,vc:1,fc:.35}), aco:mt('metal',0x86898a,0x686a6a,0x4e4238,{m:1,r:.47,b:.42,vc:1}),acoB:mt('metal',0x9da1a3,0x83878a,0x6c6e6e,{m:1,r:.35,b:.2,vc:1}),
  ferro:mt('forja',0x6c6a66,0x4a4744,0x5e4230,{m:.95,r:.48,b:.6,vc:1}),negro:mt('forja',0x4c4a47,0x343230,0x4a3a2e,{m:.9,r:.45,b:.25,vc:1}),
  velho:mt('forja',0x5c5148,0x5e402c,0x70452a,{m:.65,r:.62,b:.9,vc:1}),bronze:mt('metal',0xa87a40,0x7a5428,0x3e5244,{m:1,r:.36,b:.4}),latao:mt('metal',0xc49a4c,0x9a7434,0x54441e,{m:1,r:.3,b:.3}),
  prata:mt('metal',0xd8d6ce,0xa8a69e,0x4a4640,{m:1,r:.24,b:.3}),ouro:mt('metal',0xd8a848,0xb08030,0x6a4818,{m:1,r:.24,b:.25}),estanho:mt('metal',0x9a9890,0x75736c,0x4c4a44,{m:.9,r:.45,b:.5}),chumbo:mt('forja',0x6c6e72,0x54565a,0x8a8a86,{m:.6,r:.65,b:.4}),cobre:mt('metal',0xb0643c,0x844426,0x4a7060,{m:1,r:.35,b:.4}),
@@ -70391,7 +70391,7 @@ const A={
  pau:mt('madeira',0x7a5534,0x4e3420,0x2e2016,{r:.68,b:.7}),freixo:mt('madeira',0xa8845a,0x7c5c3a,0x46321f,{r:.66,b:.55}),escura:mt('madeira',0x4a3222,0x2c1e15,0x17110c,{r:.6,b:.7}),cinza:mt('madeira',0x6e6456,0x4c453a,0x2a2620,{r:.9,b:.7,rs:1}),nobre:mt('madeira',0x6c3a22,0x43210f,0x25120a,{r:.36,b:.3,cc:.4}),clara:mt('madeira',0xc4a474,0x9c7a4c,0x6a5032,{r:.7,b:.45}),
  couro:mt('couro',0x6a452a,0x42291a,0x23170f,{r:.62,b:.55}),couroE:mt('couro',0x33231a,0x1e1510,0x4a3a2c,{r:.55,b:.5}),couroC:mt('couro',0x9c7448,0x74512e,0x3e2a1a,{r:.7,b:.5}),cru:mt('couro',0xc0a888,0x9a7e5c,0x6a4c38,{r:.85,b:.7}),
  linho:mt('pano',0xa89c7e,0x8a7e60,0x5e543e,{r:.95,b:.22,f:90}),la:mt('pano',0x585142,0x3f392e,0x2a251d,{r:1,b:.4,f:60,sh:.3}),laE:mt('pano',0x2c2926,0x1e1b19,0x131110,{r:1,b:.35,f:60,sh:.2}),laV:mt('pano',0x4e2019,0x361612,0x1e0f0c,{r:1,b:.35,f:60,sh:.3}),laM:mt('pano',0x523824,0x3a2718,0x23180f,{r:1,b:.4,f:60,sh:.2}),laA:mt('pano',0x28374a,0x1c2632,0x11161c,{r:1,b:.35,f:60,sh:.2}),laG:mt('pano',0x394230,0x292f23,0x191d15,{r:1,b:.35,f:60,sh:.2}),
- corda:mt('madeira',0xa88e60,0x7c6440,0x4c3c26,{r:.95,b:1}),malha:mt('malha',0x8e8d88,0x5c5852,0x2e2a26,{m:.9,r:.38,b:1.6,f:46}),
+ corda:mt('madeira',0xa88e60,0x7c6440,0x4c3c26,{r:.95,b:1}),malha:mt('malha',0x8e8d88,0x5c5852,0x2e2a26,{m:.9,r:.52,b:1.1,f:46}),
  osso:mt('liso',0xd8ccaa,0xb8a67c,0x7a6644,{r:.48,b:.5}),chifre:mt('madeira',0x8a7450,0x3e3022,0x1e1712,{r:.32,b:.3,cc:.4}),marfim:mt('liso',0xe8dfc6,0xd2c39c,0xa28c60,{r:.32,b:.25,cc:.3}),
  pedra:mt('pedra',0x8a877e,0x68655d,0x4a4840,{r:.92,b:1}),pedraE:mt('pedra',0x4c4a47,0x33312f,0x625e56,{r:.85,b:1}),marmore:mt('veio',0xddd8cc,0x7c7870,0,{r:.3,b:.2}),
  barro:mt('liso',0xa4603c,0x7c4428,0x4a2a1c,{r:.85,b:.5}),louca:mt('liso',0xb8a888,0x968464,0x5e4c36,{r:.35,b:.3,cc:.5}),
@@ -70593,7 +70593,7 @@ float px(vec2 u,float v){vec4 q=texture2D(uT,u);return v>.5?q.r:q.g;}
 float ftt(vec3 p,vec3 n,float v){p*=vFq.x;n=abs(n);n=n*n*n*n;n/=n.x+n.y+n.z;if(v>.5)return mix(px(vec2(p.y*.42,p.x),v),px(vec2(p.y*.42+.37,p.z),v),n.x/max(n.x+n.z,.001));return px(p.zy,v)*n.x+px(p.xz,v)*n.y+px(p.xy,v)*n.z;}
 /* altura, mistura de gasto e sujeira de cada matéria */
 vec3 mat(float k,vec3 p){
- if(k>9.5){float n=ns(p*4.6+ns(p*2.3+5.)*2.2)*3.,e=fwidth(n),l=smoothstep(.52,.9,abs(fract(n)-.5)*2.)*(1.-smoothstep(.15,.7,e));return vec3((1.-l)*.10+fb(p*2.)*.05,smoothstep(.3,.7,fb(p*1.3)),max(l*.62,smoothstep(.50,.80,fb(p*2.4+4.))*.75));}
+ if(k>9.5){float n=ns(p*2.7+ns(p*1.9+5.)*1.9)*2.3,e=length(fwidth(p))*9.,l=smoothstep(.46,.82,abs(fract(n)-.5)*2.)*(1.-smoothstep(.3,1.1,e));return vec3((1.-l)*.16+fb(p*2.)*.05,smoothstep(.3,.7,fb(p*1.3)),max(l*1.15,smoothstep(.50,.80,fb(p*2.4+4.))*.75));}
  if(k<.5)return vec3(fb(p*3.)*.35,smoothstep(.3,.65,fb(p*1.1)),0.);
  if(k<1.5)return vec3(fb(vec3(p.x*7.,p.y*.5,p.z*7.))*.05,smoothstep(.3,.7,fb(p*1.3)),smoothstep(.60,.78,fb(p*2.4+4.))*.5);
  if(k<2.5)return vec3(fb(p*2.)*.08,smoothstep(.38,.62,fb(p*1.5+2.)),smoothstep(.52,.72,fb(p*2.6+1.))*.6);
@@ -70610,9 +70610,9 @@ const material=()=>{const M=new T3.MeshStandardMaterial({vertexColors:true,metal
   s.fragmentShader=s.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa||'#include <lights_pars_begin>').replace('#include <common>','#include <common>\n'+GL)
    .replace('#include <color_fragment>',`float kk=floor(vMa.z+.5),luz=step(19.5,kk);kk-=luz*20.;float vv=kk>2.5&&kk<3.5||kk>.5&&kk<1.5||kk>8.5?1.:0.,gv=step(9.5,kk);vec3 mm=mat(kk,vL);float fO=ftt(vL,normalize(vN0),vv),fer=(kk>.5&&kk<2.5||gv>.5?1.:0.)*step(.3,vMa.x)*(1.-luz)*smoothstep(.70-uGasto*.30,.82-uGasto*.24,fb(vL*2.1+11.))*min(1.,.5+uGasto)*step(.02,uGasto);
     diffuseColor.rgb=mix(vColor,vC2,mm.y);diffuseColor.rgb=mix(diffuseColor.rgb,vC3,mm.z*.75);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.046,.018)*(.6+.8*fO),fer*.9);diffuseColor.rgb*=(.8+.4*ns(vL*.7+20.))*max(.12,1.+(fO-.5)*3.2*vFq.y);`)
-   .replace('#include <roughnessmap_fragment>','float metal=vMa.x,roughnessFactor=clamp(vMa.y+(mm.y-.4)*.10-(fO-.5)*.21+mm.z*mix(.12,.45,metal)+fer*.45,.06,1.);')
+   .replace('#include <roughnessmap_fragment>','float metal=vMa.x,roughnessFactor=clamp(vMa.y+(mm.y-.4)*.10-(fO-.5)*.21+mm.z*mix(.12,.45,metal)+fer*.45,mix(.06,.27,metal*(1.-luz)),1.);')
    .replace('#include <metalnessmap_fragment>','float metalnessFactor=metal*(1.-mm.z*.8)*(1.-fer*.85);')
-   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float lg=1.-smoothstep(2.5,7.,-vViewPosition.z*-1.);if(lg>.01){vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P);float H=(mm.x*vMa.w*.32+(fO-.5)*vFq.z*min(1.4,.35+vMa.w))*.045*lg,dx=dFdx(H),dy=dFdy(H);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float dt=dot(sx,R1);vec3 g=sign(dt)*(dx*R1+dy*R2);normal=normalize(abs(dt)*normal-g);}}')
+   .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float lg=1.-smoothstep(2.5,7.,-vViewPosition.z*-1.);if(lg>.01){vec3 P=-vViewPosition,sx=dFdx(P),sy=dFdy(P);float H=(mm.x*vMa.w*.32+(fO-.5)*vFq.z*min(1.4,.35+vMa.w))*.045*lg,dx=dFdx(H),dy=dFdy(H);vec3 R1=cross(sy,normal),R2=cross(normal,sx);float dt=dot(sx,R1);vec3 g=sign(dt)*(dx*R1+dy*R2);normal=normalize(abs(dt)*normal-g);}\n/* relevo menor que um ponto da tela vira aspereza: sem isso o metal pisca em branco */vec3 dn=fwidth(normal);roughnessFactor=min(1.,roughnessFactor+metal*min(.3,max(dn.x,max(dn.y,dn.z))*.55));}')
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=luz*vec3(.34,.58,.50)*.55;');};
  M.customProgramCacheKey=()=>'armaria';return M;};
 const comum=material(),dele=material();V8.chapaM=material();V8.chapaDele=material();
@@ -70632,9 +70632,14 @@ M_.remo[2]=[8,30];
 const ARC={arco:[-17,0,55,0],arcoLongo:[-24,0,92,0],arcoComposto:[-11.5,7,50,7]};/* pega x, ponta x, ponta y */
 const memo=new Map();
 V8.armaGeo=(id,ql=.42)=>{const k=id+'|'+ql;if(memo.has(k))return memo.get(k);const e=M_[id],a=e[3]==='arco',g=a?[ARC[id][0],0,0]:e[3]==='gancho'?[0,12,0]:[0,e[1],0];const h=assa(e[0],ql,a?'arco':e[3]==='besta'?'besta':'lamina',g);memo.set(k,h);return h;};
+/* grossura do cabo onde a mão fecha, em metros: {x,z} são as meias-larguras no sentido do fio e no da face.
+   Corta a malha em três alturas da pegada e usa a do meio. y move a pegada, para a segunda mão. */
+const cabos=new Map();V8.armaCabo=(id,y=0)=>{const ch=id+'|'+y;if(cabos.has(ch))return cabos.get(ch);if(!M_[id]||/arco|besta|gancho/.test(M_[id][3]))return null;/* não têm cabo reto */const g=V8.armaGeo(id),p=g.attributes.position,pd=g.attributes.pd,ix=g.index,L=[];
+ for(const c of[y-.025,y,y+.025]){let X=0,Z=0;for(let i=0;i<ix.count;i+=3)for(let e=0;e<3;e++){const a=ix.getX(i+e),b=ix.getX(i+(e+1)%3);if(pd&&pd.getX(a)>.5)continue;const ya=p.getY(a)-c,yb=p.getY(b)-c;if(ya*yb>=0)continue;const t=ya/(ya-yb),x=Math.abs(p.getX(a)+(p.getX(b)-p.getX(a))*t),z=Math.abs(p.getZ(a)+(p.getZ(b)-p.getZ(a))*t);if(x<.06&&z<.06){X=Math.max(X,x);Z=Math.max(Z,z);}}if(X&&Z)L.push([X,Z]);}
+ const o=(k)=>L.map(v=>v[k]).sort((a,b)=>a-b)[L.length>>1]||.016,r={x:o(0),z:o(1)};cabos.set(ch,r);return r;};
 V8.armaMalha=(id,o={})=>{const m=new T3.Mesh(V8.armaGeo(id,o.ql||.42),o.dele?dele:comum);m.castShadow=m.receiveShadow=true;m.userData.arma=id;return m;};
 /* quem ganha corpo novo (41a): troca o modelo, esquece o assado e refaz quem já está com ele na mão */
-const troca=(id,f,pega,g2,arc)=>{const e=M_[id];if(!e)return console.warn('armaria: sem '+id);e[0]=f;if(pega!==undefined)e[1]=pega;if(g2!==undefined)e[2]=g2;if(arc)ARC[id]=arc;for(const k of[...memo.keys()])if(k.startsWith(id+'|')){memo.get(k).dispose();memo.delete(k);}if(P.sword&&P.sword.userData.arma===id)buildWeaponVisual(id);for(const k of V8.bodies)if(k.armaId===id)V8.armaDe(k,id);};
+const troca=(id,f,pega,g2,arc)=>{const e=M_[id];if(!e)return console.warn('armaria: sem '+id);e[0]=f;if(pega!==undefined)e[1]=pega;if(g2!==undefined)e[2]=g2;if(arc)ARC[id]=arc;for(const k of[...memo.keys()])if(k.startsWith(id+'|')){memo.get(k).dispose();memo.delete(k);}for(const k of[...cabos.keys()])if(k.startsWith(id+'|'))cabos.delete(k);if(P.sword&&P.sword.userData.arma===id)buildWeaponVisual(id);for(const k of V8.bodies)if(k.armaId===id)V8.armaDe(k,id);};
 V8.armaria={troca,LIVRO,assa,comum,dele,ARC,semMao:new Set(['corrente','garrafa','pedraMao','tochaArma','funda'])};
 /* corda do arco e a flecha posta: duas pernas que seguem os dedos */
 V8.armaCorda=(G,id)=>{const a=ARC[id];if(!a)return;const g=new T3.BufferGeometry();g.setAttribute('position',new T3.Float32BufferAttribute(new Float32Array(9),3));const c=new T3.Line(g,new T3.LineBasicMaterial({color:0xb8ab8c}));c.frustumCulled=false;
@@ -70683,13 +70688,13 @@ const _dk=V8.dressKnight;V8.dressKnight=(...a)=>{const id=a[0]&&a[0].armaId,k=_d
 {
 const B_=V8.banca,{m,G,L,C,S,O,X,B,U,W,F,K,r,rep,A,d_,haste}=B_,PI=Math.PI,cos=Math.cos,sin=Math.sin,abs=Math.abs,min=Math.min,max=Math.max,V=(x,y,z=0)=>new T3.Vector3(x,y,z);
 /* cores lidas no ícone, clareadas para a luz do jogo (medido na praça, 13 h) */
-const CLARO={metal:2.3,gravado:2.5,forja:2.1,couro:2,pano:2,madeira:1.9,crosta:2.2,liso:1.7,pelo:1.3},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),f=CLARO[k]||1;a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(f*.8);return a;};
+const CLARO={metal:1.15,gravado:1.25,forja:1.35,couro:1.4,pano:1.6,madeira:1.4,crosta:1.6,liso:1.3,pelo:1.2},mt=(k,c,c2,c3,o)=>{const a=B_.mt(k,c,c2,c3,o),f=CLARO[k]||1;a.c.multiplyScalar(f);a.c2.multiplyScalar(f);a.c3.multiplyScalar(k==='gravado'?.7:f*.8);a.m*=.82;/* metal velho: um pouco da cor aparece também na sombra */return a;};
 const gv=(c,c2,c3,o={})=>mt('gravado',c,c2,c3,{m:1,r:.4,b:1,vc:1,...o});
 /* as matérias dos ícones: escuras, gastas, com o fundo do lavrado sujo */
 const M={
  aco:mt('metal',0x5c5d60,0x3c3a39,0x2a1c14,{m:1,r:.36,b:.7,vc:1}),claro:mt('metal',0x7c7870,0x565046,0x302218,{m:1,r:.40,b:.6,vc:1}),fio:mt('metal',0x86878a,0x545250,0x3a2419,{m:1,r:.40,b:.6,vc:1}),
- gAco:gv(0x4e4e51,0x343230,0x0a0807,{r:.5}),gFerro:gv(0x3a322d,0x28201c,0x090605,{r:.54}),gNegro:gv(0x262528,0x19191b,0x050505,{r:.42}),gOuro:gv(0x735526,0x4e3714,0x0e0803,{r:.46}),gBronze:gv(0x665028,0x453418,0x0e0904,{r:.44}),gAreia:gv(0x8c6e40,0x624826,0x1c1108,{r:.50,m:.8}),
- ferro:mt('forja',0x2e2723,0x211815,0x3a160c,{m:.85,r:.54,b:1,vc:1}),negro:mt('forja',0x191819,0x101010,0x24120c,{m:.85,r:.48,b:.8,vc:1}),ouro:mt('metal',0x785826,0x4e3614,0x1a0f07,{m:1,r:.42,b:.6,vc:1}),bronze:mt('metal',0x6c5228,0x483418,0x180f07,{m:1,r:.38,b:.7,vc:1}),
+ gAco:gv(0x444447,0x2e2c2b,0x0a0807,{r:.5}),gFerro:gv(0x3a322d,0x28201c,0x090605,{r:.54}),gNegro:gv(0x262528,0x19191b,0x050505,{r:.42}),gOuro:gv(0x735526,0x4e3714,0x0e0803,{r:.46}),gBronze:gv(0x5c4c30,0x3c3020,0x0e0904,{r:.44}),gAreia:gv(0x8c6e40,0x624826,0x1c1108,{r:.50,m:.8}),
+ ferro:mt('forja',0x2e2723,0x211815,0x3a160c,{m:.85,r:.54,b:1,vc:1}),negro:mt('forja',0x191819,0x101010,0x24120c,{m:.85,r:.48,b:.8,vc:1}),ouro:mt('metal',0x785826,0x4e3614,0x1a0f07,{m:1,r:.42,b:.6,vc:1}),bronze:mt('metal',0x604e30,0x403220,0x180f07,{m:1,r:.38,b:.7,vc:1}),
  gMadeira:gv(0x3e2a1a,0x281a10,0x080503,{m:0,r:.72}),madeira:mt('madeira',0x34241a,0x1f150e,0x0e0906,{r:.76,b:1}),crua:mt('madeira',0x46321f,0x2c1e12,0x120b06,{r:.82,b:1.1}),
  couro:mt('couro',0x2e1b10,0x1c1009,0x0b0704,{r:.68,b:.9}),couroN:mt('couro',0x14110f,0x0c0a09,0x1e1610,{r:.62,b:.8}),couroA:mt('couro',0x141a26,0x0d1119,0x060709,{r:.62,b:.8}),trapoC:mt('pano',0x43362a,0x2c231a,0x15100b,{r:1,b:.5}),
  osso:mt('crosta',0x121112,0x0a0909,0x1e1a18,{r:.58,b:.9,m:.3}),pena:mt('liso',0x08090d,0x0e1017,0x040405,{r:.78,b:.3}),
