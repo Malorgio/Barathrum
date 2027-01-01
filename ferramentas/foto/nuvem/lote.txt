@@ -1,5 +1,2 @@
-ficha-montaria
-funda
-cabelos
-mira
-comeco
+comp-3
+comp-4
