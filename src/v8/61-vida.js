@@ -31,8 +31,8 @@ const V8dom=[];
     damagePlayer(dano,{atkMod:enemyAtkMod(e)+(o.mod||0),attackerName:e.name});const ok=player.hp<h;
     if(ok){V8.danoDe(e.pos.x,e.pos.z);camShake=Math.max(camShake,o.tremor||.22);if(!bl){V8.som(o.som||'morde',player.pos.x,player.pos.z,{v:.7,prio:3});V8.sangra(player.pos.x,player.pos.z,o.sangue??1);if(o.empurra){const a=para(e,player.pos.x,player.pos.z);player.pos.x+=Math.sin(a)*o.empurra;player.pos.z+=Math.cos(a)*o.empurra;collide(player.pos,.5,player.zone);}if(o.derruba)player.hurtT=Math.max(player.hurtT,o.derruba);}
       if(e.especie||e.animal)V8.saber(V8.chave(e),3);}return ok;};
-  /* preparo: som + postura; fora da tela, o aviso ganha direção */
-  const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));if(o.nota)return;/* notar é só som */V8.ameacaDe(e.pos.x,e.pos.z);if(Math.abs(V8.angTela(e.pos.x,e.pos.z))>.8&&pd(e)<9)camShake=Math.max(camShake,.07);};
+  /* preparo: som e postura, mais o chão escuro nos golpes de área (V8.marca). Sem legenda, sem brilho e sem tremor (Felipe, 01/01) */
+  const avisa=(e,som,o={})=>{V8.som(som,e.pos.x,e.pos.z,Object.assign({v:.85,ref:9,prio:3},o));};
 
   /* ================= LOBOS ================= */
   V8.packs=[];
@@ -106,7 +106,7 @@ const V8dom=[];
     if(e.hp<e.maxHp*.5&&(e.gota=(e.gota||0)-dt)<0){e.gota=.6;V8.pinga(e.pos.x,e.pos.z);}
     switch(e.m){
       case'aviso':vira(e,paraP(e),2.2,dt);q.rosna=1;q.agacha=.3;e.k.R.bn[3].rotation.x+=Math.sin(t*9)*.4;if((e.f2=(e.f2||0)-dt)<0){e.f2=.8;V8.som('porco',e.pos.x,e.pos.z,{v:.8,rate:.62,prio:2,ref:8});V8.poeira(e.pos.x,e.pos.z,5);}
-        if(d>v*1.25||!perto)e.m='';else if(e.tm<0||d<4||furia&&e.tm<1.5){e.m='prep';e.tm=furia?.6:.85;avisa(e,'guincho',{rate:.6,legenda:'o javali abaixa a cabeça'});}break;
+        if(d>v*1.25||!perto)e.m='';else if(e.tm<0||d<4||furia&&e.tm<1.5){e.m='prep';e.tm=furia?.6:.85;avisa(e,'guincho',{rate:.6});}break;
       case'prep':vira(e,paraP(e),3,dt);q.agacha=.7;q.rosna=1;if(e.tm<0){e.m='carga';e.tm=1.75;e.hitDone=false;e.yaw=paraP(e);e.sp=3;}break;
       case'carga':{e.yaw+=clamp(wrap(paraP(e)-e.yaw),-.5*dt,.5*dt);e.sp+=(10.5*V8.PRESSA-e.sp)*(1-Math.exp(-dt*3));q.rosna=.8;const ok=passo(e,e.sp,dt,{r:.6});if(R()<dt*14)V8.poeira(e.pos.x,e.pos.z,3);if((e.cs=(e.cs||0)-dt)<0){e.cs=.19;V8.som('casco',e.pos.x,e.pos.z,{v:.5,rate:1.15,prio:1});}
         if(!e.hitDone&&d<1.5&&Math.abs(wrap(paraP(e)-e.yaw))<.9){e.hitDone=true;V8.fere(e,e.dmg*1.35,{empurra:2.1,derruba:.7,tremor:.4,som:'queda'});}
@@ -114,7 +114,7 @@ const V8dom=[];
       case'freia':passo(e,e.sp*=Math.exp(-dt*3),dt);if(e.tm<0){e.m=perto&&d<16&&!(e.hp<e.maxHp*.22)?'aviso':'';e.tm=furia?.5:1.8;if(e.hp<e.maxHp*.22){e.m='foge';e.tm=8;}}break;
       case'tonto':e.sp=0;q.deita=.35;if(e.tm<0){e.m='aviso';e.tm=1;}break;
       case'foge':anda(e,e.pos.x*2-player.pos.x,e.pos.z*2-player.pos.z,6,4,dt,{manca:1});if(e.tm<0)e.m='';break;
-      default:e.pz.pasta=.9;if(perto&&(d<v*.7||e.hurtT>0)){e.m='aviso';e.tm=3.2;avisa(e,'porco',{rate:.55,legenda:'um grunhido grave, perto'});}
+      default:e.pz.pasta=.9;if(perto&&(d<v*.7||e.hurtT>0)){e.m='aviso';e.tm=3.2;avisa(e,'porco',{rate:.55});}
         else{if(e.tm<0){e.tm=6+R()*8;const a=R()*TAU;e.ax=e.home.x+Math.cos(a)*8;e.az=e.home.z+Math.sin(a)*8;if(d<40&&R()<.5)V8.som('porco',e.pos.x,e.pos.z,{v:.45,rate:.7});}if(hyp(e.ax-e.pos.x,e.az-e.pos.z)>1)anda(e,e.ax,e.az,1.1,2,dt);else{e.sp=0;q.fareja=1;}}}
     poe(e);}
   /* ================= URSO — ergue-se antes de esmagar ================= */
@@ -122,12 +122,12 @@ const V8dom=[];
     const pes=()=>{if(e.sp<.6||d>40)return;if((e.cs=(e.cs||0)-dt*e.sp)<0){e.cs=1.1;V8.som('queda',e.pos.x,e.pos.z,{v:.3,rate:.7,ref:6,max:45,prio:1});if(d<9)camShake=Math.max(camShake,.05);}};
     switch(e.m){
       case'aviso':vira(e,paraP(e),1.6,dt);q.ergue=1;if(e.tm<0){if(d>15||!perto||V8.tocha()&&e.hp===e.maxHp&&R()<.5){e.m='';e.calmo=14;}else{e.m='segue';e.tm=9;}}break;
-      case'segue':anda(e,player.pos.x,player.pos.z,5.2,2.1,dt,{ac:2,r:.9});pes();q.rosna=.6;if(d<3.2){if(R()<.5){e.m='ergue';e.tm=1.15;avisa(e,'urso',{rate:.8,legenda:'o urso se ergue'});}else{e.m='prep';e.tm=.7;avisa(e,'urso',{rate:1.05});}}else if(e.tm<0||d>30||!perto){e.m='';e.calmo=8;}break;
+      case'segue':anda(e,player.pos.x,player.pos.z,5.2,2.1,dt,{ac:2,r:.9});pes();q.rosna=.6;if(d<3.2){if(R()<.5){e.m='ergue';e.tm=1.15;avisa(e,'urso',{rate:.8});}else{e.m='prep';e.tm=.7;avisa(e,'urso',{rate:1.05});}}else if(e.tm<0||d>30||!perto){e.m='';e.calmo=8;}break;
       case'ergue':vira(e,paraP(e),1.2,dt);q.ergue=1;V8.marca(e.pos.x+Math.sin(e.yaw)*1.7,e.pos.z+Math.cos(e.yaw)*1.7,0,2.7,7,1-e.tm/1.15);if(e.tm<0){V8.som('queda',e.pos.x,e.pos.z,{v:1,rate:.6,prio:3});camShake=Math.max(camShake,.5);V8.poeira(e.pos.x+Math.sin(e.yaw)*1.8,e.pos.z+Math.cos(e.yaw)*1.8,22);if(hyp(player.pos.x-e.pos.x-Math.sin(e.yaw)*1.7,player.pos.z-e.pos.z-Math.cos(e.yaw)*1.7)<2.8)V8.fere(e,e.dmg*1.5,{empurra:1.6,derruba:.9,tremor:.6,som:'queda'});e.m='rec';e.tm=1.7;}break;
       case'prep':vira(e,paraP(e),2,dt);q.ergue=.35;q.rosna=1;if(e.tm<0){V8.som('rasga',e.pos.x,e.pos.z,{v:.8,prio:3});if(d<3.1&&Math.abs(wrap(paraP(e)-e.yaw))<1.15)V8.fere(e,e.dmg,{empurra:1.2,derruba:.45,som:'rasga',sangue:2});e.m='rec';e.tm=1.2;}break;
       case'rec':e.sp=0;q.agacha=.35;if(e.tm<0){e.m=e.hp<e.maxHp*.25?'foge':'segue';e.tm=9;}break;
       case'foge':anda(e,e.home.x,e.home.z,5,2,dt,{manca:1});if(hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<4||e.tm<-20)e.m='';break;
-      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1,nota:1,legenda:'respiração funda, pesada'});}
+      default:e.calmo=(e.calmo||0)-dt;if(dayCycle.isNight&&hyp(e.home.x-e.pos.x,e.home.z-e.pos.z)<3&&d>14){q.deita=1;e.sp=0;break;}if(perto&&(e.hurtT>0||V8.furtivo.faro(e,V8.faro(12,e),d)&&e.calmo<0)){e.m='aviso';e.tm=2.4;avisa(e,'urso',{v:1});}
         else{if(e.tm<0){e.tm=9+R()*9;const a=R()*TAU;e.ax=e.home.x+Math.cos(a)*13;e.az=e.home.z+Math.sin(a)*13;}if(hyp(e.ax-e.pos.x,e.az-e.pos.z)>1.5){anda(e,e.ax,e.az,1.2,1.2,dt,{r:.9});pes();}else{e.sp=0;q.fareja=1;}}}
     poe(e);}
   V8.BR={lobo,cervo:presa,coelho:presa,javali,urso};
@@ -173,11 +173,11 @@ const V8dom=[];
     e.cool-=dt;if(e.boss&&ativo&&e.m&&e.m!=='habita')showBossBar(e);
     if(e.hurtT>.26&&e.m==='cerca'&&R()<.25&&!e.boss)fim('recua',.7);poe(e);}
 
-  /* ---- poderes: sempre som e corpo antes; sempre há resposta ---- */
+  /* ---- poderes: sempre som e corpo antes, sem nada escrito; sempre há resposta ---- */
   function poder(e,qual){if(e.especie==='sinos'){qual=['chamado','apagao','peso'][(e.np=(e.np||0)+1)%3];if(qual==='apagao'&&!V8.tocha())qual='chamado';}
     e.q=qual;e.m='poder';e.f=0;V8.px.dono=e;e.tm={olhar:1.6,toque:1.05,chamado:1.2,apagao:1.5,peso:1.4,sangue:.1}[qual];V8.saber(V8.chave(e),2);
-    const diz={olhar:['Os olhos param de vagar. Não encare.','folego',.5],toque:['O braço recua inteiro antes de vir.','chicote',.4],chamado:['Alguém chama o seu nome. A voz erra o fim.','sussurro',.8],apagao:['A chama encolhe antes do vento.','apaga',.6],peso:['O ar engrossa como água.','baleia',.6],sangue:['Ele sentiu o seu sangue.','folego',1.2]}[qual];
-    V8.som(diz[1],e.pos.x,e.pos.z,{v:1,rate:diz[2],ref:12,prio:3,legenda:diz[0]});V8.ameacaDe(e.pos.x,e.pos.z);if(qual==='olhar')V8.calaT=1.9;}
+    const diz={olhar:['folego',.5],toque:['chicote',.4],chamado:['sussurro',.8],apagao:['apaga',.6],peso:['baleia',.6],sangue:['folego',1.2]}[qual];
+    V8.som(diz[0],e.pos.x,e.pos.z,{v:1,rate:diz[1],ref:12,prio:3});if(qual==='olhar')V8.calaT=1.9;}
   function solta(e,c){e.m='rec';e.tm=1.5;e.pw=c||11+R()*6;e.cool=1.4;if(V8.px.dono===e)V8.px.dono=null;}
   V8.solta=()=>{const e=V8.px.laco;V8.px.laco=null;V8.lacoVis(null);if(e&&e.m==='poder')solta(e);};
   function usa(e,dt,s,d,an){const X=V8.px;

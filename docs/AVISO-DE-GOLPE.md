@@ -1,58 +1,55 @@
-# Aviso de golpe do inimigo (telegraph)
+# Golpe do inimigo: só o chão escuro, sem luz
 
-Proposta de 31/12/2026, **aprovada por Felipe em 31/12** ("Aprovo"). Código em `src/v8/89zzzz-aviso-de-golpe.js`. Fotos em `previas/aviso-de-golpe/`.
+Pedido de Felipe em 01/01/2027: o telegraph visual fica invisível, "nenhuma dica que facilite o combate", do mesmo jeito que a [furtividade](FURTIVIDADE.md): a mecânica continua por trás, sem indicador.
 
-## Ideia
+No mesmo dia, depois de ver as fotos, ele mudou um ponto: "Mantenha o aviso que nao tem luzes", "O chao escuro esta aprovado". A marca escura no chão ficou, só onde já existia. **Não volte a desenhar sinal com luz ou cor**, nem como opção, e não leve o chão escuro a outras lutas sem ele pedir.
 
-O corpo continua sendo o aviso de todo golpe (regra 1 de [INIMIGOS-COMBATE](INIMIGOS-COMBATE.md): aviso mínimo de 0,45 s, sempre visível no corpo). O sinal extra só aparece quando **a resposta certa não é bloquear**. Golpe comum, que o escudo segura, fica sem sinal: o jogador lê a postura, como sempre.
+O corpo do inimigo é o aviso de todo golpe (regra 1 de [INIMIGOS-COMBATE](INIMIGOS-COMBATE.md)), e o som do preparo continua.
 
-Cada sinal dura exatamente o preparo do golpe (da tabela de golpes que cada luta já tem) e chega ao máximo no instante em que a arma passa a ferir. Por isso também ensina o golpe atrasado: quem rola quando o sinal ainda está crescendo, rola cedo.
+## O que saiu
 
-| Sinal | O que se vê | O que pede | Quando aparece |
-|---|---|---|---|
-| **Lampejo** | um ponto de luz fria, quase branco, na ponta da arma; abre em quatro raios no instante do golpe | aparar (ou bloquear) | golpe com `apara` |
-| **Brasa** | o gume (ou a mão, a boca) esquenta em vermelho e a fresta do elmo acende numa linha fina | não bloquear: esquivar ou sair do eixo | golpe que prende, quebra a guarda (`abre`), derruba (`joga` ≥ 1), atrasado, ou com dano de 24% ou mais |
-| **Chão** | cinza escura com brasa nas rachaduras, que se enche do pé de quem ataca até a borda | sair de cima | investida, salto, agarrão, sopro, golpe que cai num ponto, golpe de área |
-| **Borda** | arco fino na beira da tela, do lado de quem ataca, na cor do sinal | virar ou rolar | quem ataca está fora da tela; soma ao som de 0,5 s que a ficha já pede |
+| Saiu | Onde morava |
+|---|---|
+| Lampejo na arma, brasa no gume e na fresta do elmo, cinza que enche o chão, arco na beira da tela; o comando `aviso` do console e o modo `b-aviso` | `89zzzz-aviso-de-golpe.js`, módulo apagado (entrou pelo PR #33, em 31/12) |
+| Brilho claro na borda da tela, do lado de onde o golpe vem | `V8.ameacaDe`, em `60-som.js` |
+| Tremor da câmera quando um bicho prepara o golpe fora da vista | `avisa`, em `61-vida.js` |
+| Legenda de som do preparo ("o urso se ergue", "uma corda se estica", "a garganta enche") | `61-vida.js` e as lutas `88y…` e `88z…` |
+| Resposta escrita ao poder ("Desvie o olhar", "Saia da linha") | `63-saber.js` |
+| Frases que anunciam o golpe ("levanta o braço", "Orbelkampaxis inspira", "Suba no altar") | `game-source.html`, `88f`, `88y8`, `88zf`, `88zo` |
 
-Investida de escudo: quem esquenta é a face do escudo, não o gume. Bicho grande (dragões, Gundar) não tem fresta de elmo. Bando: só o atacante mais perto acende.
+`V8.ameacaDe` ficou como função vazia, porque as lutas ainda a chamam.
 
-**Por que essas cores:** o jogo já usa brasa e cinza (fogueira, Estação das Cinzas). O lampejo é a única luz fria em luta: lê-se de longe, de noite, na névoa. Nada de barra, texto, ícone ou símbolo na HUD: segue a [auditoria da interface](AUDITORIA-INTERFACE.md) ("o mundo vem primeiro").
+## O que ficou
 
-## Onde está ligado
+- **O chão escuro** (`V8.marca`, em `58-marcas.js`), terra que escurece no lugar do impacto:
+  - Urso pardo, quando se ergue para cair com o peso.
+  - Criaturas da névoa (`nevoa`, em `61-vida.js`): golpe em volta, os golpes de chefe de A Que Contou os Sinos, o braço que laça, o falso chamado e o peso da névoa, que continua marcado enquanto dura.
+  - Chefes antigos, que usavam o anel: Guardião da Cripta, Capataz Cego, Carcereiro-Mor, Bispo Oco, Ogro da Passagem, Rei Afogado e Orbelkampaxis.
+- As lutas que só tinham a marca de brasa ficam sem marca nenhuma: Cavaleiro Errante, Vazios, emboscada, Mercenários, cães, mortos, Ogro da pedreira, Mãe do Charco, Carmesim, Dragão Negro, Gundar, Remorso, o Preso e Tormento.
+- O corpo: postura, arma erguida, olhos e garganta acesa de quem cospe fogo. São do bicho, não da interface.
+- O som do preparo, com a direção.
+- O que já aconteceu: brilho vermelho do lado de onde o golpe **feriu**, tremor do impacto, "Postura quebrada", "Aparou".
+- As frases de quando algo já pegou o jogador (laço, rede, corda, fogo no corpo).
+- As legendas do que não é golpe: uivo, passo, sino, voz. Desligam em Configurações, "Som por escrito".
+- A ficha do bestiário, que conta como cada um ataca depois de enfrentado.
 
-O módulo lê a tabela de golpes de cada luta (`GOLPES` nos moldes, `avisos` nos chefes, `golpe` nos clipes de Gundar). Nenhum tempo novo foi inventado. Para isso, nove lutas passaram a mostrar a tabela que já tinham: emboscada e mercenários (`golpes`), ogro, mãe, Carmesim, Dragão Negro, fantasmas, o par e o preso (`avisos`, com os mesmos números das constantes).
+Tempo, alcance, dano, fôlego e aparo não mudaram: nenhuma tabela de golpes foi tocada.
 
-| Luta | Lampejo | Brasa | Chão |
-|---|---|---|---|
-| Cavaleiro Errante | corte, 1º dos três tempos | 3º (atrasado), pesado, chute, avanço (escudo) | pesado (disco onde a espada cai), avanço (faixa) |
-| Vazios | desce | agarra, investe, tornozelo | agarra, investe, cospe (faixa) |
-| Guardas do posto | curta, estocada | empurrão | — |
-| Assassinos da emboscada | corte, dois, machadinha | salto, golpe nas costas | salto (faixa) |
-| Mercenários | estocada, finta, maça | pesado, varre, cabo | pesado (disco) |
-| Esqueletos | curta, largo, fura, corte, 1º dos três | empurrão, 3º dos três (atrasado) | — |
-| Cães | — | — | bote, queima (faixa) |
-| Feras | — | patada, abraço | — |
-| Mortos | — | martelo, varre, desce, enlaça, tornozelo | martelo (disco), golfa (faixa) |
-| Ogro | — | de cima, varre, agarra | de cima (disco à frente), varre (disco em volta), agarra (faixa) |
-| Mãe do Charco | — | puxa | puxa (faixa) |
-| Carmesim | — | morde, pancada, cauda, sopro | morde e sopro (faixa), pancada (disco), cauda (disco atrás) |
-| Dragão Negro | — | cabeça, cauda, sopro | cabeça e sopro (faixa), cauda (disco atrás), ameaça (disco grande, só chão) |
-| Gundar | — | golpe de 24% ou mais | martelo (disco onde cai), cabo (disco em volta) |
-| Fantasmas | Eco (espada) | Memória (névoa: o escudo não segura), Remorso (pedra na corrente) | Remorso (disco onde a pedra cai) |
-| Conta-olhos e o que puxa | — | pinça, coice | — |
-| O de Fora, preso | — | prensa | prensa (disco), chicote (disco grande em volta, só chão) |
-| Tormento | — | coice, empinar | coice (disco atrás), empinar (disco à frente) |
+## Prova
 
-Fantasmas, o par e o preso passaram a expor os tempos que o corpo já tinha (`fases` de cada movimento) com o dano de cada golpe; o Tormento é lido direto (`V8.tormento.A`), com os mesmos números de 88zm. A investida em linha reta do preso (`toma`) e o Tormento correndo não têm fase no clipe e ficam sem sinal.
+Jogado na nuvem em 01/01, na main (d23fc54) e nesta versão, com o mesmo roteiro, e de novo com o chão escuro de volta. Fotos em `previas/golpe-sem-aviso/` (as de `previas/aviso-de-golpe/` são do sistema antigo).
 
-Outra luta entra com `V8.avisoGolpe.liga(fonte)`; `SINAIS` no módulo corrige a regra automática golpe a golpe. No console, `V8.avisoGolpe.lista()` mostra quem está golpeando agora.
+| Golpe | Dano antes e depois | Instante antes / depois |
+|---|---|---|
+| Cavaleiro: corte | 50 | 0,68 / 0,69 s |
+| Cavaleiro: três tempos | 40, 40, 65 | 0,68 · 1,67 · 3,43 / 0,69 · 1,67 · 3,45 s |
+| Cavaleiro: pesado | 85 | 1,55 / 1,53 s |
+| Cavaleiro: investida | 35 | 1,03 / 1,04 s |
+| Cavaleiro: chute | 15 | 0,50 / 0,51 s |
+| Cavaleiro: corte aparado | 0, abre a resposta e tira 45 de postura | igual |
+| Ogro: de cima, varrida | 90, 65 | 1,62 · 1,20 / 1,62 · 1,21 s |
+| Urso: patada, peso do corpo | 64, 96 | no fim do preparo, igual |
+| A Que Contou os Sinos: golpe; peso da névoa | 64; pega | igual |
+| Guardião da Cripta: esmaga o chão | 84, só medido nesta versão | no fim do preparo |
 
-## Opção do jogador
-
-`localStorage['b-aviso']`: `forte` (padrão), `sutil` (menor e mais fraco) ou `nao`. No console: `aviso forte|sutil|nao`. Proposta: virar linha nas opções de interface.
-
-## Falta
-
-- Testar no Mac, em movimento e no FPS: visto só no SwiftShader, a 0,4 quadro por segundo, com o jogo parado no meio do golpe. Custo esperado: até 11 sprites e 1 plano, só durante um preparo.
-- Conferido em foto: Cavaleiro (lampejo, brasa com a fresta, investida com o escudo, chão) e Ogro (golpe de cima). As outras lutas foram ligadas pela tabela e não foram fotografadas. O arco da borda ficava fora da tela (o centro do círculo estava na beira); corrigido em 31/12, com o centro para dentro. O preso foi reconhecido no meio da prensa, mas a foto não saiu; fantasmas, par e Tormento foram ligados pela tabela, sem teste no jogo.
+A diferença de até 0,02 s é o tamanho do quadro. Nenhum erro nas duas versões. Não jogados: as outras lutas (delas saíram só os sinais, as legendas e o brilho), nem FPS e sensação no Mac.

@@ -3793,7 +3793,6 @@ function updateBosses(dt){
       }
     }else if(dist<5.2&&e.slamCool<=0){
       e.slamT=0.85;bellTone(147,0.9,0.18);
-      dicaUmaVez('braco',e.name+' levanta o braço.');
     }
   }
   if(!shown)document.getElementById('bossBar').style.opacity=0;
@@ -6323,8 +6322,7 @@ function passoDoJogo(dt){
           showDialogue(e.name,'Isso é do monte.');
           noiseBurst(0.7,110,0.5);camShake=0.6;}
         else if(dist>9&&dist<24&&e.breathCool<=0){
-          e.breathT=1.15;bellTone(55,1.6,0.4);
-          dicaUmaVez('sopro','Orbelkampaxis inspira.');}
+          e.breathT=1.15;bellTone(55,1.6,0.4);}
         else if(dist>6.2)dsp=e.speed;
         else if(e.cool<=0){e.atkT=0.8;e.cool=2.0;e.hitDone=false;
           noiseBurst(0.3,200,0.4);}

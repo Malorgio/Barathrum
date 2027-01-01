@@ -66,7 +66,7 @@ if(V8.baixada){
     else passeia(dt);
     if(b.est==='caca')b.baixou=0;corpoACorpo(p,vivo);poeAlvo(p);pinta(b,dt);};
   const passeia=dt=>{const b=B;b.troca-=dt;if(b.alvo){const dx=b.alvo.x-b.x,dz=b.alvo.z-b.z,d=H(dx,dz);if(d<1.2||b.troca<-30){b.alvo=null;b.troca=sorte(10,26);}else{const a=Math.atan2(dx,dz),g=Math.abs(volta(a-b.yaw));const s=Math.sin(b.yaw),c=Math.cos(b.yaw);anda(s,c,a,g>1.1?.2:.68,dt);}}else{para(dt);if(b.troca<0){const a=sorte(0,6.28),r=sorte(4,12);b.alvo={x:P0.X+Math.cos(a)*r,z:P0.Z+Math.sin(a)*r};}}};
-  const pisa=()=>{const b=B;b.cdP=sorte(5.2,6.6);b.vx=b.vz=b.om=0;b.mira=[0,0];muda('pisa',null,.3);L.pisoes++;som('torce',{v:.7,rate:.5,ref:9,prio:2,legenda:'juntas estalam lá em cima'});V8.ameacaDe(b.x,b.z);};
+  const pisa=()=>{const b=B;b.cdP=sorte(5.2,6.6);b.vx=b.vz=b.om=0;b.mira=[0,0];muda('pisa',null,.3);L.pisoes++;som('torce',{v:.7,rate:.5,ref:9,prio:2});V8.ameacaDe(b.x,b.z);};
   const golpe=dt=>{const b=B,t=b.t;if(b.clip==='pisa'){/* mira no último som até travar o golpe */if(t<1.06&&b.ouv){const a=volta(Math.atan2(b.ouv.x-b.x,b.ouv.z-b.z)+.17-b.yaw);b.yaw=volta(b.yaw+clamp(a,-.55*dt,.55*dt));const[x,z]=rot(b,...CAI),dx=b.ouv.x-x,dz=b.ouv.z-z,d=H(dx,dz),k=Math.min(1,1.15*RG/(d||1));b.mira=[dx*k,dz*k];}
       if(t>=1.47&&!b.feito.b){b.feito.b=1;const w=b.W.FD;w.y=0;w.ar=0;baque('FD',1.6,1);const p=player.pos,d=H(p.x-w.x,p.z-w.z);if(!player.dead&&player.zone===Zn&&player.rollT<=0){if(d<.85*RG)pisoteia(38,w.x,w.z,{joga:4.2,tira:.62});else if(d<2.1*RG){player.st=Math.max(0,player.st-player.maxSt*.16);joga((p.x-w.x)/d,(p.z-w.z)/d,1.6);L.tremeu=(L.tremeu||0)+1;}}}}
     else if(b.clip==='tornozelo'){if(t>.62&&!b.feito.b){b.feito.b=1;baque(b.esp,1.1);som('folego',{v:.8,rate:.35,ref:12,prio:2});}}

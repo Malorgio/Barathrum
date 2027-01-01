@@ -41,7 +41,8 @@
   let pg_=0;V8.tickSangue=function(dt){if(player.bleed>0&&started&&!player.dead&&(pg_-=dt*Math.max(.4,Math.hypot(player.vel.x,player.vel.z)))<0){pg_=1.5;V8.pinga(player.pos.x,player.pos.z);}
     bt-=dt;if(bt>0)return;bt=1;const ch=player.zone==='vila'?weather.cur.rainAmt:0;man.forEach((o,i)=>{if(!o)return;o.t+=1+ch*9;if(o.t>420){man[i]=null;bl.setMatrixAt(i,z0);bl.instanceMatrix.needsUpdate=true;}else if(o.t>60){if(!o.esc)bl.setColorAt(i,cc.setRGB(.085*Math.max(.35,1-o.t/500),.008,.008));if(o.t>300)pinta(o,i,1-(o.t-300)/120);}});bl.instanceColor.needsUpdate=true;};
 
-  /* ---- área de choque: terra que escurece e poeira que se levanta na borda ---- */
+  /* ---- área de choque: terra que escurece e poeira que se levanta na borda. É o único aviso de golpe na tela: o chão escuro, sem luz,
+     aprovado por Felipe em 01/01. Nada de brilho, brasa ou cor aqui (docs/AVISO-DE-GOLPE.md) ---- */
   const mm=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,uniforms:{k:{value:0},an:{value:7},t:V8.uTime,uL:U.uL,ln:{value:0}},
     vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader:`varying vec2 u;uniform float k,an,t,uL,ln;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}

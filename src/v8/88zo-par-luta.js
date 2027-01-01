@@ -87,10 +87,10 @@
     pensa(dt,d){const T=this.T,p=player.pos,ve=this.visto(d),N=G.NV*G.NO;this.info=ve?0:this.info+dt;if(ve||d<1.7){this.sabe=[p.x,p.z];}
       const c=this.clip;if(c==='belisca'||c==='varre'){this.golpe(dt,d);if(this.acabou()){this.muda('conta',.35);this.cd=sorte(.7,1.4);}return;}
       if(c==='perde'||c==='dano'){if(this.acabou()){this.muda('conta',.4);if(this.est!=='luta'){this.est=this.inteiras()?'calmo':'luta';this.troca=sorte(3,6);}}return;}
-      if(this.est==='calmo'){if(ve){this.enc=(this.enc||0)+dt;if(this.enc>.35){this.est='conta';this.muda('fixa',.6);this.som('sussurro',{v:.7,rate:.62,ref:9,prio:2,legenda:'alguém conta baixinho'});V8.saber(T.ficha,1);if(!this.L.avisou){this.L.avisou=1;flashPrompt('Os olhos param em você. Ele começa a contar.');}}}else this.enc=0;
+      if(this.est==='calmo'){if(ve){this.enc=(this.enc||0)+dt;if(this.enc>.35){this.est='conta';this.muda('fixa',.6);this.som('sussurro',{v:.7,rate:.62,ref:9,prio:2,legenda:'alguém conta baixinho'});V8.saber(T.ficha,1);}}else this.enc=0;
         if(this.n>0&&(this.vT=(this.vT||0)+dt)>.5){this.vT=0;this.n--;}this.passeia(dt,1.0*RG,9);return;}
       if(this.est==='conta'){/* quanto mais perto o olhar, mais depressa a conta */if(ve){this.gira(this.yaw+this.ang(),55,dt);this.vT=(this.vT||0)+dt*mix(1.7,.8,clamp(d/24,0,1));while(this.vT>.17){this.vT-=.17;while(this.n<N&&this.vq[this.n/G.NO|0])this.n+=G.NO;if(this.n<N){this.n++;if(this.n%G.NO===1)V8.som('galho',this.x,this.z,{v:.35,rate:1.9,ref:7,prio:1});}}
-          if(this.n>=N){this.est='luta';this.fA=sorte(9,13);this.som('sussurro',{v:1,rate:.42,ref:12,prio:3,legenda:'a conta fechou'});V8.ameacaDe(this.x,this.z);V8.saber(T.ficha,2);this.cd=.2;}}
+          if(this.n>=N){this.est='luta';this.fA=sorte(9,13);this.som('sussurro',{v:1,rate:.42,ref:12,prio:3});V8.ameacaDe(this.x,this.z);V8.saber(T.ficha,2);this.cd=.2;}}
         else if(this.info>1.6){this.est='calmo';this.enc=0;this.muda('conta',.8);this.troca=sorte(2,5);V8.saber(T.ficha,2);}return;}
       /* veio. Sabe onde você estava na última vez que o olhou */
       this.fA-=dt;if(!this.sabe||this.info>5.5&&d>2.2||this.fA<-14||d>46){/* perdeu quem contava: começa do zero */this.est='calmo';this.sabe=null;this.n=0;this.enc=-1.2;this.muda('conta',.6);if(!this.inteiras())this.n=0;return;}

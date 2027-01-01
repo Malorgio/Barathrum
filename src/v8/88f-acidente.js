@@ -77,7 +77,7 @@
     const mul=(1+.12*apagadas())*(A.fase===3?1.35:1)*(C.c===3?1.1:1)*(s.lento>0?.45:1);
     /* a maré da terceira fase: só o altar fica seco */
     if(A.fase===3){s.mare-=dt;const sobe=s.mare<2.4?1-Math.max(0,s.mare)/2.4:Math.max(0,1-(10-s.mare)/1.2);mar.position.y=AG+.1+sobe*(YC-AG-.04);
-      if(s.mare<=2.4&&!s.avisou){s.avisou=1;flashPrompt('A água sobe pela passarela. Suba no altar.');noiseBurst(1.2,90,.3);}
+      if(s.mare<=2.4&&!s.avisou){s.avisou=1;noiseBurst(1.2,90,.3);}
       if(s.mare<=0){s.mare=10;s.avisou=0;if(!noAltar()&&!player.dead&&player.rollT<=0){damagePlayer(Math.round(e.dmg*.7),{attackerName:NOME});flashPrompt('A água fria leva o fôlego.');}}}
     let sp=0;
     switch(s.m){
