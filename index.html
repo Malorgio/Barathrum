@@ -72394,7 +72394,7 @@ const V8dom=[];
    ['atacar','Combate','Ataque leve — segurar: ataque pesado','gasta fôlego; com arco, toque atira rápido e segurar puxa a corda','Mouse0',''],['bloquear','Combate','Bloquear — no tempo certo, apara','com arco, besta ou funda, mira de perto','Mouse2',''],['travar','Combate','Travar no alvo','mova o mouse de lado para trocar','Mouse1','KeyQ'],['arma','Combate','Trocar a arma (mão direita)','','ArrowRight',''],['bainha','Combate','Guardar ou sacar a arma','atacar também saca','Digit0','Backslash'],['escudo','Combate','Trocar o escudo (mão esquerda)','','ArrowLeft','KeyG'],['municao','Combate','Trocar munição','','KeyY',''],
    ['interagir','Mundo','Usar, falar, pegar','','KeyE',''],['usar','Mundo','Usar o item escolhido do cinto','1 a 4 usam direto; leva tempo, dano interrompe','KeyR',''],['cintoProx','Mundo','Escolher o próximo do cinto','','WheelDown',''],['cintoAnt','Mundo','Escolher o anterior do cinto','','WheelUp',''],['tocha','Mundo','Luz: acender ou apagar','segurar: trocar de luz','ArrowUp','KeyT'],['curar','Mundo','Cura: usar','segurar: trocar de cura','ArrowDown',''],['armadilha','Mundo','Armar armadilha','','KeyZ',''],['acampar','Mundo','Montar acampamento','2 lenhas','KeyV',''],['receitas','Mundo','Preparar comida','','KeyX',''],
    ['pessoa','Câmera','Trocar a câmera: primeira pessoa, terceira pessoa, vista de cima','na vista de cima, a roda do mouse aproxima e afasta','KeyF',''],
-   ['mochila','Telas','Mochila','','KeyI','KeyB'],['mapa','Telas','Mapa','','KeyM',''],['mmAmplia','Telas','Minimapa: ampliar ou voltar','','Period',''],['mmEsconde','Telas','Minimapa: esconder ou mostrar','','Comma',''],['personagem','Telas','Personagem','','Tab','KeyC'],['diario','Telas','Diário','','KeyJ','KeyL'],['bestiario','Telas','Bestiário','','KeyN',''],['ajuda','Telas','Comandos','','KeyH',''],['hud','Telas','Modo da HUD','','KeyU',''],['pausa','Telas','Pausa','','Escape','']];
+   ['mochila','Telas','Mochila','','KeyI','KeyB'],['mapa','Telas','Mapa','','KeyM',''],['mmAmplia','Telas','Minimapa: ampliar ou voltar','','Equal',''],['mmEsconde','Telas','Minimapa: esconder ou mostrar','','Minus',''],['personagem','Telas','Personagem','','Tab','KeyC'],['diario','Telas','Diário','','KeyJ','KeyL'],['bestiario','Telas','Bestiário','','KeyN',''],['ajuda','Telas','Comandos','','KeyH',''],['hud','Telas','Modo da HUD','','KeyU',''],['pausa','Telas','Pausa','','Escape','']];
   const porId=Object.fromEntries(A.map(a=>[a[0],a])),vinc=id=>cfg.b[id]||[porId[id][4],porId[id][5]];
   const NOME={Space:'Espaço',ShiftLeft:'Shift',ShiftRight:'Shift direito',ControlLeft:'Control',ControlRight:'Control direito',AltLeft:'Option',AltRight:'Option direito',MetaLeft:'Command',MetaRight:'Command direito',Escape:'Esc',Enter:'Return',Backspace:'Delete',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Mouse0:'Clique esquerdo',Mouse1:'Clique do meio',Mouse2:'Clique direito',WheelUp:'Roda ↑',WheelDown:'Roda ↓',Backquote:'`',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backslash:'\\'};
   const PADN={interagir:'A',rolar:'B',correr:'B (segurar)',usar:'X',pular:'Y',atacar:'RB',bloquear:'LB',travar:'R3',tocha:'↑',curar:'↓',cintoProx:'X (segurar)',escudo:'←',arma:'→',agachar:'L3',mochila:'Select',pausa:'Start'};let disp='tecla';
@@ -114439,16 +114439,15 @@ cartaLojaProfeta:{
   console.log('logo menu: titulo a 92% scale(.92) origem 50% 21%');
 })();
 </script>
-<script type="text/plain" data-p="89zzz33-hud-12-casas">/* ---------- HUD DE 12 CASAS (Felipe aprovou a prévia em 01/01/2027) ----------
-   Uma barra só, no centro: 1 mão esquerda, 2 mão direita, 3 munição, 4 luz, 5 cura, 6 a 9 cinto,
-   0 arma de reserva, - montaria, = Lume. Todas do mesmo tamanho e com a mesma distância.
-   O minimapa, que usava - e =, passou para , e . (70-comandos). O desenho das casas mora em
-   89zzzy2-telas.js; aqui fica só a ordem, a tecla e o que cada uma faz. */
+<script type="text/plain" data-p="89zzz33-hud-10-casas">/* ---------- HUD DE 10 CASAS (Felipe, 31/12; confirmado em 01/01/2027) ----------
+   Uma barra só, no centro: 1 mão esquerda, 2 mão direita, 3 munição, 4 luz, 5 cura, 6 a 9 cinto, 0 montaria.
+   As teclas - e = são do minimapa. O Lume fica no cinto do inventário, fora da barra. Não voltar a 12: o texto antigo
+   do pedido de interface dizia 12 casas, e Felipe corrigiu. O desenho das casas mora em 89zzzy2-telas.js. */
 (function () {
   if (window.__hud12) return;
   window.__hud12 = true;
-  var TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='];
-  var CODIGOS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0', 'Minus', 'Equal'];
+  var TECLAS = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+  var CODIGOS = ['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5', 'Digit6', 'Digit7', 'Digit8', 'Digit9', 'Digit0'];
 
   var st = document.createElement('style');
   st.id = 'hud-12-casas';
@@ -114480,12 +114479,10 @@ cartaLojaProfeta:{
     barra = document.createElement('div');
     barra.className = 'barra12 rec';
     barra.setAttribute('aria-label', 'Barra de atalhos');
-    var res = document.createElement('div');
-    res.className = 'rv nada';
-    res.setAttribute('aria-label', 'Arma de reserva');
-    casas = [maos[0], maos[1], maos[2], c2[0], c2[1], c4[0], c4[1], c4[2], c4[3], res, mt, alm];
+    casas = [maos[0], maos[1], maos[2], c2[0], c2[1], c4[0], c4[1], c4[2], c4[3], mt];
     casas.forEach(function (el) { barra.appendChild(el); });
     hx.appendChild(barra);
+    alm.style.setProperty('display', 'none', 'important');
     rotula();
     /* recolhimento imersivo: segue os recipientes antigos */
     var recipientes = [hx.querySelector('.cruz'), hx.querySelector('.c2'), hx.querySelector('.c4')];
@@ -114498,7 +114495,7 @@ cartaLojaProfeta:{
       var fora = recipientes.every(function (r) { return !r || r.classList.contains('fora'); });
       barra.classList.toggle('fora', fora);
     }, 300);
-    console.log('hud12: 12 casas, atalhos 1234567890-=');
+    console.log('hud12: 10 casas, atalhos 1234567890');
     return true;
   }
   if (!instala()) {
@@ -114519,7 +114516,7 @@ cartaLojaProfeta:{
     else if (typeof flashPrompt === 'function') flashPrompt('Nada nesse espaço do cinto.');
   }
   function aciona(i) {
-    var nome = ['mao esquerda', 'mao direita', 'municao', 'tocha', 'cura', 'cinto 1', 'cinto 2', 'cinto 3', 'cinto 4', 'arma de reserva', 'montaria', 'Lume'][i];
+    var nome = ['mao esquerda', 'mao direita', 'municao', 'tocha', 'cura', 'cinto 1', 'cinto 2', 'cinto 3', 'cinto 4', 'montaria'][i];
     console.log('hud12: tecla ' + TECLAS[i] + ' -> ' + nome);
     try {
       if (i === 0) { if (V8.trocaE) V8.trocaE(); else legado('KeyG'); }
@@ -114528,13 +114525,7 @@ cartaLojaProfeta:{
       else if (i === 3) { if (V8.maos4) V8.maos4.usa('tocha'); }
       else if (i === 4) { if (V8.maos4) V8.maos4.usa('curar'); }
       else if (i >= 5 && i <= 8) cinto(i - 5);
-      else if (i === 9) {
-        var r = V8.eq && V8.eq.reserva;
-        if (r && typeof ownedWeapons !== 'undefined' && ownedWeapons.has(r)) cycleWeapon();
-        else if (typeof flashPrompt === 'function') flashPrompt('Sem arma de reserva.');
-      }
-      else if (i === 10) legado('KeyO');
-      else if (i === 11 && typeof flashPrompt === 'function') flashPrompt((player.souls | 0).toLocaleString('pt-BR') + ' de Lume.');
+      else if (i === 9) legado('KeyO');
     } catch (err) { console.warn('hud12: acao falhou', err); }
   }
   V8.teclas.push(function (e) {
@@ -114549,10 +114540,10 @@ cartaLojaProfeta:{
     aciona(i);
     return true;
   });
-  if (V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
+  if (V8) V8.hud12 = { casas: 10, atalhos: TECLAS.slice(), aciona: aciona };
   else {
     var tv = setInterval(function () {
-      if (V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
+      if (V8) { V8.hud12 = { casas: 10, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
     }, 250);
     setTimeout(function () { clearInterval(tv); }, 120000);
   }
@@ -115166,7 +115157,7 @@ html body .v8conf.so{grid-template-columns:1fr;text-align:center}
 html body .v8conf .bt.nao:not(:focus-visible):not(.f):not(:hover){background:none;color:var(--n-t2);border-color:transparent;border-image:none}
 .tlarr{position:fixed;z-index:95;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none}.tlarr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #000)}.tlarr .sem-ic{display:none}
 
-/* ===== barra de atalhos: 12 casas de 48 px, 5 px entre elas ===== */
+/* ===== barra de atalhos: 10 casas de 48 px, 5 px entre elas ===== */
 html body #hx .barra12{position:absolute;left:50%;right:auto;bottom:calc(var(--u)*5.1);transform:translateX(-50%);display:flex;gap:calc(var(--u)*.56);z-index:2;transition:opacity .8s;--c:calc(var(--u)*5.33)}
 html body #hx .barra12.fora{opacity:0}
 html body #hx .barra12>*{position:relative!important;inset:auto!important;flex:none;width:var(--c)!important;height:var(--c)!important;margin:0;padding:0;opacity:1!important;transform:none!important;overflow:visible!important;background:rgba(9,8,7,.62);box-shadow:inset 0 0 0 1px rgba(226,205,160,.34),0 2px 8px rgba(0,0,0,.45);pointer-events:auto;touch-action:none}

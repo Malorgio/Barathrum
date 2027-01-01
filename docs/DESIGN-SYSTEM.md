@@ -1,6 +1,6 @@
 # Design system do Barathrum
 
-**01/01/2027:** inventário, loja, janela pequena e barra de 12 casas seguem a prévia aprovada por Felipe ([fotos](../previas/interface-total/)). Peças e medidas em `src/v8/89zzzy2-telas.js`. Está no branch de teste `interface/redesenho`; as outras telas ainda esperam prévia.
+**01/01/2027:** inventário, loja, janela pequena e barra de 10 casas seguem a prévia aprovada por Felipe ([fotos](../previas/interface-total/)). Peças e medidas em `src/v8/89zzzy2-telas.js`. Está no branch de teste `interface/redesenho`; as outras telas ainda esperam prévia.
 
 31/12/2026. Tirado das telas que Felipe aprovou (inventário de 31/12, HUD da barra inferior, título e pausa). Nada aqui é desenho novo: são os valores que já estavam espalhados pelos módulos, com nome. Tokens em `src/v8/00e-ui.js` (variáveis `--b-*`); componentes em `src/v8/89zzzy-sistema-interface.js`, que carrega depois de todos os `89zzz*`.
 
@@ -45,7 +45,7 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 | Casa de item (`.tl .ca`) | vidro escuro em gradiente, fio de 1 px, sombra por dentro; ícone em 86 %. Vazia: mais clara e sem nada dentro. Foco e escolhida: contorno de 2 px e brasa atrás. Sem uso agora: ícone a 38 % |
 | Fita de uso | 3 px dourados na borda da casa: direita = mão direita, esquerda = mão esquerda, embaixo = cinto, em cima = vestido |
 | Ficha | 526 × 722 px, alinhada em cima com a grade (125) e embaixo com o cinto (847) |
-| Casa da HUD | 48 px (5,33 u; 1 u = 1 % da altura da janela), intervalo de 5 px, a 46 px da base; 12 casas: `1234567890-=` |
+| Casa da HUD | 48 px (5,33 u; 1 u = 1 % da altura da janela), intervalo de 5 px, a 46 px da base; 10 casas: `1234567890`; `-` e `=` são do minimapa, e o Lume fica no cinto do inventário |
 | Título de página | Alegreya 38/44 em todas as telas (decisão de Felipe, 31/12); Cinzel só no logo, no nome do lugar do loading e nas cartas |
 | Nome na ficha | Alegreya 40/46; 32/37 quando passa de 24 letras |
 | Corpo | Alegreya 17 |

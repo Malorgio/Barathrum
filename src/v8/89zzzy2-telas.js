@@ -72,7 +72,7 @@ html body .v8conf.so{grid-template-columns:1fr;text-align:center}
 html body .v8conf .bt.nao:not(:focus-visible):not(.f):not(:hover){background:none;color:var(--n-t2);border-color:transparent;border-image:none}
 .tlarr{position:fixed;z-index:95;width:92px;height:92px;margin:-46px 0 0 -46px;pointer-events:none}.tlarr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 12px #000)}.tlarr .sem-ic{display:none}
 
-/* ===== barra de atalhos: 12 casas de 48 px, 5 px entre elas ===== */
+/* ===== barra de atalhos: 10 casas de 48 px, 5 px entre elas ===== */
 html body #hx .barra12{position:absolute;left:50%;right:auto;bottom:calc(var(--u)*5.1);transform:translateX(-50%);display:flex;gap:calc(var(--u)*.56);z-index:2;transition:opacity .8s;--c:calc(var(--u)*5.33)}
 html body #hx .barra12.fora{opacity:0}
 html body #hx .barra12>*{position:relative!important;inset:auto!important;flex:none;width:var(--c)!important;height:var(--c)!important;margin:0;padding:0;opacity:1!important;transform:none!important;overflow:visible!important;background:rgba(9,8,7,.62);box-shadow:inset 0 0 0 1px rgba(226,205,160,.34),0 2px 8px rgba(0,0,0,.45);pointer-events:auto;touch-action:none}
