@@ -2,7 +2,7 @@
 
 **25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
 
-Atualizado em 27/12/2026, madrugada (cidades, corpos e combate; o resto é de 23/12). Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
+Atualizado em 01/01/2027. **O status que vale é o quadro abaixo;** as tabelas por frente guardam o histórico, e algumas linhas são de 23/12. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).
 
 **Como ler o estado**
 - **Aprovada:** Felipe aprovou.
@@ -13,6 +13,56 @@ Atualizado em 27/12/2026, madrugada (cidades, corpos e combate; o resto é de 23
 **Desde 22/12 à tarde a aprovação é automática:** onde está "Espera Felipe", siga a opção recomendada (regra em `CONTINUAR.md`).
 
 Cada fase só começa com a anterior aprovada. Prévia aprovada não quer dizer que entrou no jogo: a coluna "Onde está" diz isso.
+
+
+## Status em 01/01/2027
+
+App instalado: `3171a7fc`, em 01/01/2027.
+
+### O que entrou desde o app de 29/12 (`5851a786`)
+
+- **Interface:** HUD de dez casas sem massa; vida, fôlego e armadura no canto de baixo; minimapa com botões e ícones próprios; loja igual ao inventário; ficha com 13 casas de equipamento no lugar do boneco; tela de morte só com a frase e a névoa.
+- **Combate:** três animações por golpe, em ordem sorteada; golpe furtivo sem indicador na tela; inimigos rápidos sem câmera lenta; Javali Atroz volta a atacar longe de onde nasceu; aviso de golpe em todas as lutas (#33, com mudança em obra: ver "Em obra").
+- **Corpo:** cinco estados em três fases na tela; cabelo por sexo na criação.
+- **Mundo:** ciclo de dia e noite de 90 minutos em oito fases; sol e lua dentro do céu; Aldermere do rio é a única; relevo sem paredão na beira dos setores; Portão das Pedras em morro baixo; chão de Aldermere sem manchas da vila velha.
+- **Som:** trilha por lugar e hora, música de luta em quatro degraus com tema de chefe, som de descoberta de terra nova.
+- **Fluidez:** teto de 30 quadros, para a placa esquentar menos (falta medir no M1).
+- **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. Falta medir o FPS no M1. Ainda não está no app instalado.
+- **Consertos de 01/01:** as construções da Vila do Nevoeiro voltaram a aparecer; `V8.casas`, a lista de casas da cidade, tinha sido coberta pela ficha nova e quebrava o minimapa e a checagem de casa em Aldermere (`89zt2`; a tabela da ficha agora é `V8.casasFicha`).
+
+### Em obra, em rascunho no GitHub (não pegar; fora da `main`)
+
+| Pedido | O que traz | Falta |
+|---|---|---|
+| #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
+| #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
+| #48 `visual/anti-pisca` | chão miúdo e árvores que crescem em vez de pipocar | olhar no Mac |
+| #34 `europa/cavalo-e-previas` | 27 lugares da Europa esquecida e o cavalo do Anel | terminar a visita aos lugares; FPS |
+| #32 `auditoria/chao-da-ilha` | chão sem régua, serras sem parede rasgada, saque por raridade e Sorte | olhar no Mac |
+| #31 `muse-revisao` | ordem de carga dos módulos, textos dos itens e venda ao Profeta | olhar no Mac; duas divergências com `PROGRESSAO.md` a decidir |
+| `consertos/derradeira-igreja` | sai o muro de dentro de Derradeira | prova |
+| `combate/golpe-sem-aviso` | tira o aviso visual de golpe | prova |
+
+### O que falta, por ordem de prioridade (gráfico e fluidez primeiro)
+
+1. **Fluidez no M1, na tomada:** sessão longa com o teto de 30, noite, luta, Lumia, praça cheia e Aldermere do rio; aliviar Hrafnvik; tranco ao chegar no gelo; primeira entrada.
+2. **Gráfico:** modelos pobres e emendas; sobrancelha serrilhada de perto; pano com caimento; cabelo que molha e balança; barranco de textura esticada e poças; barranco acima da horta no Nevoeiro; borda da lama em Salmoura.
+3. **Itens:** modelo 3D de cada raro igual ao ícone; catálogo em PDF atualizado.
+4. **Inimigos:** pantera, aves, bestas abissais e andarilho; afogados de margem e enforcados de estrada; os lovecraftianos e dragões que faltam; Dragão Negro a 30 FPS na luta à noite.
+5. **Chefes:** os três paladinos e a jura de vingança; os nove reis com mausoléu; Gundar à espera de Felipe jogar; os doze antigos, cada um com prévia e o sim dele.
+6. **Maldições** do Penitente e do Aceso; tirar a regra de prisão, que depende da jura.
+7. **Gente:** reconstruir os moradores, tirados do jogo em 27/12; depois rotina, falas e as lojas com dono.
+8. **Cidades:** sons e vida em Leonathar, Morkberath e Anathelion; cripta de Aldermere; rampa de carroça de Hrafnvik; auditoria de Derradeira e Ukhumar; móveis de Derradeira.
+9. **Som:** mata que range, queixo batendo de frio, som próprio das montarias voadoras e do bioma frio; Felipe ouvir as trilhas e acertar volumes.
+10. **Começo do jogo:** Lagoa da Revelação com geografia e textos readequados.
+11. **Conferir:** queda na água e golpe do Ogro com a regra de queda; controle de verdade; tempos de espera, velocidade de andar e mergulho com Felipe jogando.
+
+### Espera Felipe
+
+- Ligar o Mac na tomada, com o jogo fechado, para medir.
+- Jogar contra Gundar; ouvir as trilhas; ver a escotilha de Lumia.
+- Salmoura: farol baixo ou alto, uma capela ou duas.
+- Recantos da mata nas terras novas: ligar ou não.
 
 
 ## Próxima frente, por ordem de Felipe (28/12): revisão gráfica e fluidez

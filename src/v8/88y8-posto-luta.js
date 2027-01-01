@@ -116,7 +116,7 @@ V8.molde('guardas',COPIA=>{
   }
   const q0=d=>d<1?150:95,sorteia=w=>{let s=0;for(const n in w)s+=w[n];let q=Math.random()*s;for(const n in w)if((q-=w[n])<=0)return n;return null;};
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.3};},faisca=(x,y,z,n)=>spawnBurst(x,chao(x,z)+y,z,0xffd9a0,n);
-  const ofende=()=>{let n=0;for(const g of L.L)if(g.vivo&&(g.est==='posto'||g.est==='volta')){g.est='luta';g.alvo=null;g.mede=sorte(.5,1);g.e.alert=2;g.e.state='chase';g.gx=g.gz=0;if(!g.clip)g.segue('guarda',.35);n++;}if(n){vez=.8;avisou=0;L.L[0].vivo&&L.L[0].som('corrente',{v:.5,rate:1.2});if(n>1&&!COPIA)flashPrompt('«Fecha!» O escudo desce, a lança vem por cima.');}};
+  const ofende=()=>{let n=0;for(const g of L.L)if(g.vivo&&(g.est==='posto'||g.est==='volta')){g.est='luta';g.alvo=null;g.mede=sorte(.5,1);g.e.alert=2;g.e.state='chase';g.gx=g.gz=0;if(!g.clip)g.segue('guarda',.35);n++;}if(n){vez=.8;avisou=0;L.L[0].vivo&&L.L[0].som('corrente',{v:.5,rate:1.2});if(n>1&&!COPIA)flashPrompt('«Fecha!»');}};
   const _de=COPIA?COPIA.de:damageEnemy;if(!COPIA)damageEnemy=function(e,dano,k){if(!e.gd||e.gd.e!==e)return _de(e,dano,k);if(!e.dead)e.gd.leva_(dano);};
 
   /* ================= MONTAR ================= vem quando alguém chega a 150 m; some a 240 */

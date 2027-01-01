@@ -51,12 +51,12 @@ V8.molde('vazios',COPIA=>{
     ataca(n){this.cd[n]={agarra:3,desce:1.6,investe:6,cospe:8,tornozelo:9}[n];vez=sorte(.55,1.0);this.toca(n,0,.18);this.acordaBando();this.som(n==='cospe'?'tosse':'gargarejo',{v:.45,rate:n==='cospe'?.7:sorte(.8,1.05),ref:4,prio:1});}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;const d=this.dist(),vivo=!player.dead&&player.zone===Z,cl=this.clip;e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.bl=Math.max(0,this.bl-dt);if(this.chama&&(this.chama-=dt)<=0){this.chama=0;if(vivo)this.acorda(1);}for(const n in this.cd)this.cd[n]-=dt;
       if((this.fala-=dt)<0){this.fala=sorte(6,16);if(d<22&&!cl)this.som(Math.random()<.6?'gargarejo':'bolhas',{v:.22,rate:sorte(.65,.85),ref:4});}
-      const eu=H(player.pos.x-C0.X,player.pos.z-C0.Z);
+      const eu=H(player.pos.x-C0.X,player.pos.z-C0.Z),/* longe do lugar dele só briga com quem está perto; para voltar a brigar é preciso chegar mais perto do que para desistir, senão ele acorda e desiste no mesmo ponto */redea=eu>TERR*2.4?4:eu>TERR?10:1e9;
       if(this.est==='deita'){this.t=Math.min(this.t,.02);if(vivo&&d<1.35&&d>.35&&Math.abs(this.ang())<1.2){this.est='caca';e.state='chase';e.alert=2;this.ataca('tornozelo');}else if(vivo&&(d<1.0||this.percebe(d)&&L.L.some(o=>o!==this&&o.est==='caca'&&o.e)&&d<5))this.acorda(1);}
-      else if(this.est==='vaga'){e.state='patrol';const q=vivo?this.percebe(d):0;if(q)this.acorda(q>1);
+      else if(this.est==='vaga'){e.state='patrol';const q=vivo&&d<redea*.6?this.percebe(d):0;if(q)this.acorda(q>1);
         else if(this.alvo){if(H(this.alvo.x-e.pos.x,this.alvo.z-e.pos.z)<.4){this.alvo=null;this.espera=sorte(7,18);this.segue('parado',.6);}else this.vai(this.alvo.x,this.alvo.z,dt,'andar',1);}
         else if((this.espera-=dt)<0){const a=sorte(0,6.3),r=sorte(.8,2.8);this.alvo={x:this.home.x+Math.cos(a)*r,z:this.home.z+Math.sin(a)*r};}else if(this.clip)this.segue('parado',.5);}
-      else if(this.est==='caca'){if(!vivo||eu>TERR){if(!cl){this.est='vaga';this.alvo={...this.home};e.state='patrol';}}
+      else if(this.est==='caca'){if(!vivo||d>redea){if(!cl){this.est='vaga';this.alvo={...this.home};e.state='patrol';}}
         else if(cl)this.golpe(cl,dt);
         else{const luz=(player.torchOn||player.weapon==='tochaArma')&&player.torch>0||V8.fogoDe&&V8.fogoDe(e.pos.x,e.pos.z,1);this.mede-=dt;
           if(luz&&d<4){/* só o fogo o segura: recua de frente, sem tirar o olho */this.gira(this.yaw+this.ang(),80,dt);this.segue('andar',.3);this.t-=dt*1.75;this.leva(0,-VEL.andar*.75*dt);if(d<1.1&&this.mede<0&&!(vez>0))this.ataca('desce');}
