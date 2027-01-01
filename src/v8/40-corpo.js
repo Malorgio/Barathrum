@@ -224,9 +224,9 @@
     const hand=(s,c,S,o={})=>{const W=s<0?B.wristL:B.wristR,x=s*ax,k=dw*(fem?0.9:1),w=[[W,1]],y=yWr;
       if(CH_){const P=hu.mao,A=s<0?B.elbowL:B.elbowR,k=dw,gl=S!==S_.pele,La=-hu.m.wrist/1.05,Lb=-hu.m.elbow/1.06,lim=!gl&&sp.rolled?La+0.07:0.07;
         cheia(V8.H.cheia.mao,v=>{const X=P[v*3]*k,Y=P[v*3+1],Z=P[v*3+2]*k,y1=Y<0?yWr+Y*k:Y<La?yWr+Y/La*(yE-yWr):yE+(Y-La)/Lb*(yS-yE),q=ss(-0.01,0.05,Y),un=ss(-0.15,-0.19,Y);
-          const n=b.v(x+s*X*(gl?1.10:1),y1,Z*(gl?1.10:1),X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(lerpC(c,[c[0]*1.05,c[1]*0.86,c[2]*0.82],un*0.3),[0.26,0.045,0.032],sp.ferida?0.75*ss(0.0,0.022,Y)*ss(0.112,0.075,Y)*ss(0.36,0.62,fbm(X*46+3,Y*60+Z*46,3)):0),gl?S:SP,Y>0.05?armW(s,y1):[[W,1-q],[A,q]]);b.id[n]=1+V8.H.NC+v+(s<0?V8.H.NM:0);return n;},s<0,v=>P[v*3+1]<lim);return;}
+          const n=b.v(x+s*X*(gl?1.10:1),y1,Z*(gl?1.10:1),X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(lerpC(c,[c[0]*1.05,c[1]*0.86,c[2]*0.82],un*0.3),[0.26,0.045,0.032],sp.ferida?0.75*ss(0.0,0.022,Y)*ss(0.112,0.075,Y)*ss(0.36,0.62,fbm(X*46+3,Y*60+Z*46,3)):0),gl?S:SP,Y>0.05?armW(s,y1):[[W,1-q],[A,q]]);(b.dd=b.dd||[]).push([n,v,s]);return n;},s<0,v=>P[v*3+1]<lim);return;}
       if(hu){const P=hu.mao,A=s<0?B.elbowL:B.elbowR,k=dw,gl=S!==S_.pele,inf=gl?1.10:1;malha(V8.H.mao(sp.player?820:420),v=>{const X=P[v*3]*k,Y=P[v*3+1]*k,Z=P[v*3+2]*k,q=ss(-0.01,0.05,Y),un=ss(-0.15,-0.19,Y);
-          const n=b.v(x+s*X*inf,y+Y,Z*inf,X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(mul(c,0.97),[c[0]*1.05,c[1]*0.80,c[2]*0.74],un*0.35+0.12*ss(0.02,-0.09,Y)),S,[[W,1-q],[A,q]]);b.id[n]=1+V8.H.NC+v+(s<0?V8.H.NM:0);return n;},s<0);return;}
+          const n=b.v(x+s*X*inf,y+Y,Z*inf,X*6+0.3,Y*6,gl?mul(c,0.8+0.3*ss(-0.1,0,Y)):lerpC(mul(c,0.97),[c[0]*1.05,c[1]*0.80,c[2]*0.74],un*0.35+0.12*ss(0.02,-0.09,Y)),S,[[W,1-q],[A,q]]);(b.dd=b.dd||[]).push([n,v,s]);return n;},s<0);return;}
       b.tube([[0.02,0.034,0.026],[-0.03,0.036,0.026],[-0.065,0.044,0.024],[-0.095,0.043,0.020],[-0.108,0.036,0.014]].map(f=>({x,y:y+f[0]*k,z:0.004,rx:f[2]*k,rz:f[1]*k,c,s:S,w})),SG(10));
       if(sp.lo>1)return;for(let i=0;i<4;i++){const z=(-0.030+i*0.0205)*k,l=[0.068,0.082,0.086,0.074][i]*k,cu=o.curl??0.55;
         b.tube([0,0.34,0.68,1].map((q,j)=>({x:x-s*Math.sin(q*cu*1.6)*l*0.62,y:y-0.10*k-Math.cos(q*cu)*q*l,z,rx:(0.0112-q*0.0030)*k,rz:(0.0110-q*0.0028)*k,c:mul(c,j===3?1.1:0.94),s:S,w})),6);}
@@ -584,7 +584,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
         for(let i=0;i<q.count;i++){const x=q.getX(i),y=q.getY(i),z=q.getZ(i)-M_.T(y).z,j=Math.floor((y-Y0)/DY);if(j<0||j>=NY||y>yS+.04||Math.abs(x)>ax-.01||z>.03)continue;const g=ang(x,z)+j*NA;G[g]=Math.max(G[g],Math.hypot(x,z));}
         const H=new Float32Array(NA*NY);for(let j=NY-1;j>=0;j--)for(let a=0;a<NA;a++){let m=j<NY-1?H[a+(j+1)*NA]:0;for(let v=-2;v<=2;v++)for(let u=-1;u<=1;u++){const jj=j+v;if(jj>=0&&jj<NY)m=Math.max(m,G[(a+u+NA)%NA+jj*NA]);}H[a+j*NA]=m;}
         for(const[i0,i1]of CAPA)for(let i=i0;i<i1;i++){const y=P0[i*3+1],c=M_.T(y).z,x=P0[i*3],z=P0[i*3+2]-c,h=Math.hypot(x,z),j=clamp(Math.floor((y-Y0)/DY),0,NY-1),f=H[ang(x,z)+j*NA];if(f&&h<f+.014){const k=(f+.014)/h;P0[i*3]=x*k;P0[i*3+2]=c+z*k;}}}}
-    const gB=b.build();gB.userData.chapa=CH0;return gB;};
+    V8.esq72.reparte(b,V8.esq72.ossoDe(m,hu,wd).medidas);const gB=b.build();gB.userData.chapa=CH0;return gB;};
 
   /* ---- vestir um rig antigo com o corpo novo ---- */
   const reg=[];V8.bodies=reg;
@@ -596,14 +596,13 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
     if(!k.body)strip(k,keep);reprop(k,J,m,sp.wide);
     const pose=[];const bones=bonesOf(k,J);for(const b of bones){pose.push([b,b.rotation.clone(),b.position.clone(),b.scale.clone()]);b.rotation.set(0,0,0);b.scale.setScalar(1);}
     k.hips.position.set(0,m.hips,0);k.torso.position.y=m.torso;
-    /* inversas no espaço da raiz */
-    const inv=[];const world=new Map();const mat=b=>{if(world.has(b))return world.get(b);b.updateMatrix();const p=b.parent===k.g?b.matrix.clone():mat(b.parent).clone().multiply(b.matrix);world.set(b,p);return p;};
-    for(const b of bones)inv.push(mat(b).clone().invert());
+    /* os 17 de comando viram 72 de pele (39d-esqueleto) */
+    const{r,inv}=V8.esq72.prende(bones,k.g,k,m,sp.hum,sp.wide);
     const geo=V8.buildBody(m,sp);
     if(k.body){k.body.geometry.dispose();k.body.geometry=geo;}
     else{const mesh=new THREE.SkinnedMesh(geo,V8.bodyMat());mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=true;mesh.boundingSphere=geo.boundingSphere.clone();
-      mesh.userData.corpo=true;k.g.add(mesh);k.body=mesh;mesh.bind(new THREE.Skeleton(bones,inv),new THREE.Matrix4());reg.push(k);if(k===P)V8.corpoPre(mesh);}
-    k.body.skeleton.boneInverses=inv;
+      mesh.userData.corpo=true;k.g.add(mesh);k.body=mesh;mesh.bind(V8.esq72.esqueleto(r,inv),new THREE.Matrix4());reg.push(k);if(k===P)V8.corpoPre(mesh);}
+    {const s=k.body.skeleton;s.boneInverses=inv;s.bones=r.B;s.r=r;s.frame=-1;}
     if(k.chapa){k.g.remove(k.chapa);k.chapa.geometry.dispose();k.chapa=null;}
     if(geo.userData.chapa){const c=k.chapa=new THREE.SkinnedMesh(geo.userData.chapa,k===P?V8.chapaDele:V8.chapaM);c.castShadow=!!sp.player;c.receiveShadow=true;c.userData.keep=c.userData.corpo=true;c.boundingSphere=geo.boundingSphere.clone();k.g.add(c);c.bind(k.body.skeleton,new THREE.Matrix4());}
     for(const [b,ro,po,sc] of pose){b.rotation.copy(ro);}
@@ -702,7 +701,7 @@ entradas:{m:(X,Y,Z)=>1-.97*ss(.012,.052,Z+.25*Math.max(0,X-.03))*ss(.064,.082,Y)
   /* cópia para o retrato do inventário: religa a malha aos ossos da cópia */
   P.g.clone=function(){const src=[],dst=[];const inner=new THREE.Group();const copy=(a,b)=>{src.push(a);dst.push(b);for(const ch of a.children){if(ch.isLight||ch.userData.pre)continue;let n;
         if(ch.isSkinnedMesh){n=new THREE.SkinnedMesh(ch.geometry,ch.material);n.userData.re=ch;n.frustumCulled=false;}else n=ch.clone(false);b.add(n);copy(ch,n);}};
-    copy(P.g,inner);inner.traverse(o=>{if(o.isSkinnedMesh){const s=o.userData.re.skeleton;o.bind(new THREE.Skeleton(s.bones.map(q=>dst[src.indexOf(q)]),s.boneInverses.map(q=>q.clone())),new THREE.Matrix4());o.userData={};}});
+    copy(P.g,inner);inner.traverse(o=>{if(o.isSkinnedMesh){const s=o.userData.re.skeleton;const r=s.r,B=r.B.map((q,i)=>q.deduzido?{matrixWorld:new THREE.Matrix4(),deduzido:q.deduzido}:dst[src.indexOf(q)]);o.bind(V8.esq72.esqueleto({c:r.c.map(q=>dst[src.indexOf(q)]),raiz:inner,k:r.k,B,p:r.p},s.boneInverses.map(q=>q.clone())),new THREE.Matrix4());o.userData={};}});
     for(const [n,x,z] of[['armL',0,-0.14],['armR',0,0.14]]){const q=dst[src.indexOf(P[n])];q.rotation.set(x,0,z);}
     for(const q of[P.legL,P.legR,P.J.kneeL,P.J.kneeR,P.J.ankleL,P.J.ankleR,P.hips,P.waist,P.torso])dst[src.indexOf(q)].rotation.set(0,0,0);dst[src.indexOf(P.hips)].position.y=P.m8.hips;
     /* com a câmera colada, o corpo vivo encolhe a cabeça e some para não tapar a vista: o retrato nunca herda isso */
