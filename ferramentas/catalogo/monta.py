@@ -1,4 +1,4 @@
-import json,re,html,base64,sys
+import json,re,html,base64,sys,os
 S=(sys.argv[1] if len(sys.argv)>1 else '.')+'/'  # pasta com saida.txt, o que o roteiro.json imprime pela fila.sh;J=[];CH=None;ini=None
 for l in open(S+'saida.txt',encoding='utf8'):
     m=re.match(r'>> \S+ (FICHAS|CHAVES) (.*)',l)
@@ -60,6 +60,9 @@ def card(o):
     sub=o['rarN']+((' · '+o['slot'].lower()) if o.get('slot') else '')
     gu=GUER.get(o['k']);g='<p class="gu"><b>%s.</b> %s</p>'%(e(gu[0]),e(gu[1])) if gu else ''
     im='<img src="%s">'%o['img'] if o.get('img') else '<div class="sem">sem imagem no jogo</div>'
+    # raros: o modelo fotografado no jogo, perto e no chão (recortes feitos por recorta.py)
+    a,b=o['k'].split(':');mo=[ 'previas/itens/modelos/%s_%s-%s.jpg'%(a,b,q) for q in('mao','chao')];mo=[p for p in mo if os.path.exists(p)]
+    if mo:im+='<div class="mo">%s</div>'%''.join('<img src="data:image/jpeg;base64,%s">'%base64.b64encode(open(p,'rb').read()).decode() for p in mo)
     return '<article><div class="e">%s<div class="pv">%s</div></div><div class="d"><h3>%s</h3><p class="r" style="color:%s">%s</p><p class="fl">%s</p><dl>%s</dl>%s</div></article>'%(im,''.join('<div><span>%s</span>%s</div>'%v for v in vis),e(o['nome']),COR[o['rarN']],e(sub),e(o['fl']),dl,g)
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 sec=[];tot=0
@@ -79,7 +82,7 @@ H='''<!doctype html><html lang="pt-BR"><meta charset="utf8"><title>Barathrum: ca
 .pg:last-child{page-break-after:auto}.cab{font:600 17pt Cinzel;color:#e2d5b6;height:11mm;letter-spacing:.04em}.cab small{font:9pt Alegreya;color:#8d8169;letter-spacing:0;margin-left:3mm}
 .pe{position:absolute;bottom:5.5mm;left:11mm;right:11mm;display:flex;justify-content:space-between;font-size:8pt;color:#7d725d}
 .li{display:flex;gap:5mm;margin-bottom:4.5mm}article{width:91.5mm;display:flex;gap:3.5mm;border-top:.25mm solid #3a3226;padding-top:2.5mm}
-.e{width:34mm;flex:none}.e img{width:34mm;height:34mm;display:block}.sem{height:34mm;background:#1b1713;display:flex;align-items:center;justify-content:center;font-size:8pt;color:#7d725d}
+.e{width:34mm;flex:none}.e img{width:34mm;height:34mm;display:block}.e .mo{display:flex;gap:1mm;margin-top:1mm}.e .mo img{width:16.5mm;height:15.5mm;object-fit:cover}.sem{height:34mm;background:#1b1713;display:flex;align-items:center;justify-content:center;font-size:8pt;color:#7d725d}
 .pv{display:flex;justify-content:space-between;margin-top:1.6mm;font:600 9.6pt Alegreya;color:#e2d5b6}.pv span{display:block;font:7.6pt Alegreya;color:#8d8169}
 .d{flex:1;min-width:0}h3{font:600 11pt/1.15 Cinzel;color:#eadfc3}.r{font-size:8.6pt;margin:.5mm 0 1mm}.fl{font-style:italic;color:#d9ceb4;margin-bottom:1.6mm}
 dl{display:grid;grid-template-columns:19mm 1fr;gap:.35mm 2mm;font-size:8.6pt;line-height:1.25}dt{color:#8d8169}dd{color:#cfc4ac}.gu{margin-top:1.6mm;font-size:8.6pt;color:#a99b80}

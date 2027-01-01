@@ -9,8 +9,8 @@ const PI=Math.PI,cos=Math.cos,sin=Math.sin;
 let sd=7;const semente=s=>{sd=s;};const r=(a=1,b)=>{sd=(sd*16807)%2147483647;const q=sd/2147483647;return b===undefined?q*a:a+q*(b-a);};
 const V=(a)=>new THREE.Vector3(...a);
 /* mt(tipo, cor, cor do gasto, cor da sujeira, {m metal, r rugosidade, b relevo}) — aqui só anota; a cor vai para os vértices */
-const KIND={liso:0,metal:1,forja:2,madeira:3,couro:4,pano:5,malha:6,pedra:7,veio:7,crosta:8,tinta:9,pelo:5};
-const FT={liso:[.12,.14,.012],metal:[.34,.10,.0001],forja:[.15,.34,.0045],madeira:[.16,.62,.010],couro:[.20,.46,.008],pano:[.34,.20,.004],malha:[.15,.1,0],pedra:[.13,.5,.03],veio:[.1,.1,.003],crosta:[.2,.45,.03],tinta:[.13,.36,.012],pelo:[.26,.4,.02]};
+const KIND={liso:0,metal:1,forja:2,madeira:3,couro:4,pano:5,malha:6,pedra:7,veio:7,crosta:8,tinta:9,gravado:10,pelo:5};
+const FT={liso:[.12,.14,.012],metal:[.34,.10,.0001],forja:[.15,.34,.0045],madeira:[.16,.62,.010],couro:[.20,.46,.008],pano:[.34,.20,.004],malha:[.15,.1,0],pedra:[.13,.5,.03],veio:[.1,.1,.003],crosta:[.2,.45,.03],tinta:[.13,.36,.012],gravado:[.34,.20,.0012],pelo:[.26,.4,.02]};
 const mt=(k,c,c2,c3,o={})=>({k:KIND[k],ft:FT[k],c:new THREE.Color(c).multiplyScalar(k==='forja'?1.75:1.12),c2:new THREE.Color(c2??c).multiplyScalar(k==='forja'?1.7:1.1),c3:new THREE.Color(c3||c2||c),m:(o.m||0)*(k==='forja'?.72:.86),r:o.r??.8,b:o.b??.5,vertexColors:!!o.vc,e:o.ei?1:0});
 const A={
  acoN:mt('metal',0x9ea4a9,0x949a9f,0x8e9498,{m:1,r:.24,b:.03,vc:1,fc:.35}), aco:mt('metal',0x8c9092,0x686b6c,0x4e4238,{m:1,r:.3,b:.35,vc:1}),acoB:mt('metal',0xaeb2b5,0x8e9396,0x6c6e6e,{m:1,r:.16,b:.12,vc:1}),
@@ -201,14 +201,15 @@ const novas=[
 const LIVRO={};for(const L_ of[curtas,espadas,machados,impacto,hastes,distancia,municao,lutaFerr,escudos,unicas,novas])for(const e of L_)LIVRO[e.n]=e;
 const EIXO={lamina:[[0,0,1],[0,-1,0],[1,0,0]],arco:[[0,1,0],[0,0,1],[1,0,0]],besta:[[-1,0,0],[0,-1,0],[0,0,1]],escudo:[[0,0,1],[0,1,0],[-1,0,0]],corpo:[[1,0,0],[0,1,0],[0,0,1]]};
 const assa=(nome,ql,eixo='lamina',g=[0,0,0],esc=.01)=>{const E=typeof nome==='string'?LIVRO[nome]:nome,q0=QL;nome=E.n;QL=ql;semente(nome.length*977+nome.charCodeAt(1)*31+3);let R;try{R=G([E.f()]);}finally{QL=q0;}R.updateMatrixWorld(true);
- const p=[],n=[],c=[],c2=[],c3=[],ma=[],ft=[],lp=[],ln=[],uv=[],ix=[],si=[],sw=[],v=new THREE.Vector3(),nm=new THREE.Matrix3(),X_=EIXO[eixo];
- R.traverse(o=>{if(!o.isMesh||!o.userData.a)return;let W_=null;for(let q=o;q&&!W_;q=q.parent)W_=q.userData.w;const a=o.userData.a,ge=o.geometry,P_=ge.attributes.position,N_=ge.attributes.normal,L_=ge.attributes.lp,M_=ge.attributes.ln,U_=ge.attributes.uv,K_=a.vertexColors&&ge.attributes.color,b=p.length/3,inv=o.matrixWorld.determinant()<0;nm.getNormalMatrix(o.matrixWorld);
+ const p=[],n=[],c=[],c2=[],c3=[],ma=[],ft=[],lp=[],ln=[],uv=[],ix=[],si=[],sw=[],pd=[],v=new THREE.Vector3(),nm=new THREE.Matrix3(),X_=EIXO[eixo];
+ R.traverse(o=>{if(!o.isMesh||!o.userData.a)return;let W_=null,Pd=null;for(let q=o;q;q=q.parent){if(!W_)W_=q.userData.w;if(q.userData.pende&&!Pd){const[x,y,z,a]=q.userData.pende,w=new THREE.Vector3(x,y,z).applyMatrix4(q.matrixWorld).toArray();Pd=[1+((a||0)%(PI*2)+PI*2)%(PI*2)];for(let j=0;j<3;j++)Pd.push((w[0]-g[0])*esc*X_[0][j]+(w[1]-g[1])*esc*X_[1][j]+(w[2]-g[2])*esc*X_[2][j]);}}const a=o.userData.a,ge=o.geometry,P_=ge.attributes.position,N_=ge.attributes.normal,L_=ge.attributes.lp,M_=ge.attributes.ln,U_=ge.attributes.uv,K_=a.vertexColors&&ge.attributes.color,b=p.length/3,inv=o.matrixWorld.determinant()<0;nm.getNormalMatrix(o.matrixWorld);
   for(let i=0;i<P_.count;i++){v.fromBufferAttribute(P_,i).applyMatrix4(o.matrixWorld);const x=(v.x-g[0])*esc,y=(v.y-g[1])*esc,z=(v.z-g[2])*esc;for(let j=0;j<3;j++)p.push(x*X_[0][j]+y*X_[1][j]+z*X_[2][j]);if(W_){const w=W_(x,y,z).filter(e=>e[1]>.001).sort((a,b)=>b[1]-a[1]).slice(0,4),t=w.reduce((a,e)=>a+e[1],0)||1;for(let j=0;j<4;j++){si.push(w[j]?w[j][0]:0);sw.push(w[j]?w[j][1]/t:0);}}
+   if(Pd&&!pd.length)for(let j=0,t=p.length/3-1;j<t;j++)pd.push(0,0,0,0);if(Pd)pd.push(...Pd);else if(pd.length)pd.push(0,0,0,0);
    v.fromBufferAttribute(N_,i).applyMatrix3(nm).normalize();for(let j=0;j<3;j++)n.push(v.x*X_[0][j]+v.y*X_[1][j]+v.z*X_[2][j]);
    const k=K_?K_.getX(i):1;c.push(a.c.r*k,a.c.g*k,a.c.b*k);c2.push(a.c2.r*k,a.c2.g*k,a.c2.b*k);c3.push(a.c3.r,a.c3.g,a.c3.b);ma.push(a.m,Math.min(1,Math.max(.06,a.r-(k-1)*.35)),a.k+(a.e?20:0),a.b);ft.push(...a.ft);
    lp.push(L_.getX(i),L_.getY(i),L_.getZ(i));ln.push(M_.getX(i),M_.getY(i),M_.getZ(i));uv.push(U_.getX(i),U_.getY(i));}
   const I=ge.index,t=I?I.count:P_.count;for(let i=0;i<t;i+=3){const A_=I?I.getX(i):i,B_=I?I.getX(i+1):i+1,C_=I?I.getX(i+2):i+2;if(A_===B_||B_===C_||A_===C_)continue;inv?ix.push(b+A_,b+C_,b+B_):ix.push(b+A_,b+B_,b+C_);}ge.dispose();});
- const h=new THREE.BufferGeometry(),at=(k,a,s)=>h.setAttribute(k,new THREE.Float32BufferAttribute(a,s));at('position',p,3);at('normal',n,3);at('color',c,3);at('c2',c2,3);at('c3',c3,3);at('ma',ma,4);at('ft',ft,3);at('lp',lp,3);at('ln',ln,3);at('uv',uv,2);if(si.length){h.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));at('skinWeight',sw,4);}h.setIndex(ix);h.computeBoundingSphere();h.computeBoundingBox();return h;};
+ const h=new THREE.BufferGeometry(),at=(k,a,s)=>h.setAttribute(k,new THREE.Float32BufferAttribute(a,s));at('position',p,3);at('normal',n,3);at('color',c,3);at('c2',c2,3);at('c3',c3,3);at('ma',ma,4);at('ft',ft,3);at('lp',lp,3);at('ln',ln,3);at('uv',uv,2);if(si.length){h.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(si,4));at('skinWeight',sw,4);}if(pd.length)at('pd',pd,4);h.setIndex(ix);h.computeBoundingSphere();h.computeBoundingBox();return h;};
 
 /* um material para tudo que sai da armaria */
 const foto=(()=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d',{willReadFrequently:true}),t=new THREE.CanvasTexture(c);x.fillStyle='#808080';x.fillRect(0,0,512,512);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;t.colorSpace=THREE.NoColorSpace;
@@ -222,6 +223,7 @@ float px(vec2 u,float v){vec4 q=texture2D(uT,u);return v>.5?q.r:q.g;}
 float ftt(vec3 p,vec3 n,float v){p*=vFq.x;n=abs(n);n=n*n*n*n;n/=n.x+n.y+n.z;if(v>.5)return mix(px(vec2(p.y*.42,p.x),v),px(vec2(p.y*.42+.37,p.z),v),n.x/max(n.x+n.z,.001));return px(p.zy,v)*n.x+px(p.xz,v)*n.y+px(p.xy,v)*n.z;}
 /* altura, mistura de gasto e sujeira de cada matéria */
 vec3 mat(float k,vec3 p){
+ if(k>9.5){float n=ns(p*4.6+ns(p*2.3+5.)*2.2)*3.,e=fwidth(n),l=smoothstep(.52,.9,abs(fract(n)-.5)*2.)*(1.-smoothstep(.15,.7,e));return vec3((1.-l)*.10+fb(p*2.)*.05,smoothstep(.3,.7,fb(p*1.3)),max(l*.62,smoothstep(.50,.80,fb(p*2.4+4.))*.75));}
  if(k<.5)return vec3(fb(p*3.)*.35,smoothstep(.3,.65,fb(p*1.1)),0.);
  if(k<1.5)return vec3(fb(vec3(p.x*7.,p.y*.5,p.z*7.))*.05,smoothstep(.3,.7,fb(p*1.3)),smoothstep(.60,.78,fb(p*2.4+4.))*.5);
  if(k<2.5)return vec3(fb(p*2.)*.08,smoothstep(.38,.62,fb(p*1.5+2.)),smoothstep(.52,.72,fb(p*2.6+1.))*.6);
@@ -232,11 +234,11 @@ vec3 mat(float k,vec3 p){
  if(k<7.5)return vec3(fb(p*2.2)*.8+ns(p*11.)*.08,smoothstep(.3,.6,fb(p*1.6)),smoothstep(.62,.66,ns(p*9.))*.6);
  if(k<8.5)return vec3(fb(p*2.4)*.75+ns(p*9.)*.09,smoothstep(.35,.62,fb(p*1.7+1.)),smoothstep(.5,.72,fb(p*3.4+6.)));
  float q=fb(p*4.2+3.)*.62+fb(p*vec3(9.,1.6,9.)+8.)*.38;return vec3(fb(p*2.)*.1-smoothstep(.60,.64,q)*.05,smoothstep(.3,.7,fb(p*.8+6.)),smoothstep(.60,.66,q)*.9);}`;
-const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,metalness:1,roughness:1,side:THREE.DoubleSide}),u={uT:{value:foto},uGasto:{value:0}};M.userData.v8a=true;M.userData.u=u;
+const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,metalness:1,roughness:1,side:THREE.DoubleSide}),u={uT:{value:foto},uGasto:{value:0},uB:{value:new THREE.Vector3(0,-1,0)}};M.userData.v8a=true;M.userData.u=u;
  M.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
-  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lp,ln,c2,c3,ft;attribute vec4 ma;varying vec3 vL,vN0,vC2,vC3,vFq;varying vec2 vUu;varying vec4 vMa;').replace('#include <begin_vertex>','#include <begin_vertex>\nvL=lp*.15;vN0=ln;vUu=uv;vC2=c2;vC3=c3;vMa=ma;vFq=ft;');
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 lp,ln,c2,c3,ft;attribute vec4 ma,pd;uniform vec3 uB;\n/* pano, corrente e pena caem para o chão do mundo, seja qual for a posição da arma */\nvec3 pende(vec3 o){vec3 a=vec3(0.,cos(pd.x-1.),sin(pd.x-1.)),b=normalize(uB*mat3(modelMatrix)),v=cross(a,b);float c=dot(a,b);if(c<-.995)return vec3(o.x,-o.y,-o.z);return o*c+cross(v,o)+v*dot(v,o)/(1.+c);}\nvarying vec3 vL,vN0,vC2,vC3,vFq;varying vec2 vUu;varying vec4 vMa;').replace('#include <beginnormal_vertex>','#include <beginnormal_vertex>\nif(pd.x>.5)objectNormal=pende(objectNormal);').replace('#include <begin_vertex>','#include <begin_vertex>\nif(pd.x>.5)transformed=pd.yzw+pende(position-pd.yzw);vL=lp*.15;vN0=ln;vUu=uv;vC2=c2;vC3=c3;vMa=ma;vFq=ft;');
   s.fragmentShader=s.fragmentShader.replace('#include <lights_pars_begin>',V8.luzMansa||'#include <lights_pars_begin>').replace('#include <common>','#include <common>\n'+GL)
-   .replace('#include <color_fragment>',`float kk=floor(vMa.z+.5),luz=step(19.5,kk);kk-=luz*20.;float vv=kk>2.5&&kk<3.5||kk>.5&&kk<1.5||kk>8.5?1.:0.;vec3 mm=mat(kk,vL);float fO=ftt(vL,normalize(vN0),vv),fer=(kk>.5&&kk<2.5?1.:0.)*(1.-luz)*smoothstep(.70-uGasto*.30,.82-uGasto*.24,fb(vL*2.1+11.))*min(1.,.5+uGasto)*step(.02,uGasto);
+   .replace('#include <color_fragment>',`float kk=floor(vMa.z+.5),luz=step(19.5,kk);kk-=luz*20.;float vv=kk>2.5&&kk<3.5||kk>.5&&kk<1.5||kk>8.5?1.:0.,gv=step(9.5,kk);vec3 mm=mat(kk,vL);float fO=ftt(vL,normalize(vN0),vv),fer=(kk>.5&&kk<2.5||gv>.5?1.:0.)*step(.3,vMa.x)*(1.-luz)*smoothstep(.70-uGasto*.30,.82-uGasto*.24,fb(vL*2.1+11.))*min(1.,.5+uGasto)*step(.02,uGasto);
     diffuseColor.rgb=mix(vColor,vC2,mm.y);diffuseColor.rgb=mix(diffuseColor.rgb,vC3,mm.z*.75);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.115,.046,.018)*(.6+.8*fO),fer*.9);diffuseColor.rgb*=(.8+.4*ns(vL*.7+20.))*max(.12,1.+(fO-.5)*3.2*vFq.y);`)
    .replace('#include <roughnessmap_fragment>','float metal=vMa.x,roughnessFactor=clamp(vMa.y+(mm.y-.4)*.10-(fO-.5)*.21+mm.z*mix(.12,.45,metal)+fer*.45,.06,1.);')
    .replace('#include <metalnessmap_fragment>','float metalnessFactor=metal*(1.-mm.z*.8)*(1.-fer*.85);')
@@ -244,7 +246,7 @@ const material=()=>{const M=new THREE.MeshStandardMaterial({vertexColors:true,me
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=luz*vec3(.34,.58,.50)*.55;');};
  M.customProgramCacheKey=()=>'armaria';return M;};
 const comum=material(),dele=material();V8.chapaM=material();V8.chapaDele=material();
-V8.banca={m,G,L,C,S,O,X,B,U,W,F,K,cunha,r,cor,crosta,pano,rebite,rep,A,mt,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
+V8.banca={m,G,L,C,S,O,X,B,U,W,F,K,cunha,r,cor,crosta,pano,rebite,rep,A,mt,d_,cabo,haste,pomo,golpes,face,aro,tinta:(c,c2)=>mt('tinta',c,c2,c2,{r:.7,b:.5}),assa};
 
 /* ================= QUEM É QUEM =================
    id: [modelo, pega cm, mão esquerda [de,até] ou 0, modo, família de golpe, eixo] */
@@ -261,7 +263,9 @@ const ARC={arco:[-17,0,55,0],arcoLongo:[-24,0,92,0],arcoComposto:[-11.5,7,50,7]}
 const memo=new Map();
 V8.armaGeo=(id,ql=.42)=>{const k=id+'|'+ql;if(memo.has(k))return memo.get(k);const e=M_[id],a=e[3]==='arco',g=a?[ARC[id][0],0,0]:e[3]==='gancho'?[0,12,0]:[0,e[1],0];const h=assa(e[0],ql,a?'arco':e[3]==='besta'?'besta':'lamina',g);memo.set(k,h);return h;};
 V8.armaMalha=(id,o={})=>{const m=new THREE.Mesh(V8.armaGeo(id,o.ql||.42),o.dele?dele:comum);m.castShadow=m.receiveShadow=true;m.userData.arma=id;return m;};
-V8.armaria={LIVRO,assa,comum,dele,ARC,semMao:new Set(['corrente','garrafa','pedraMao','tochaArma','funda'])};
+/* quem ganha corpo novo (41a): troca o modelo, esquece o assado e refaz quem já está com ele na mão */
+const troca=(id,f,pega,g2,arc)=>{const e=M_[id];if(!e)return console.warn('armaria: sem '+id);e[0]=f;if(pega!==undefined)e[1]=pega;if(g2!==undefined)e[2]=g2;if(arc)ARC[id]=arc;for(const k of[...memo.keys()])if(k.startsWith(id+'|')){memo.get(k).dispose();memo.delete(k);}if(P.sword&&P.sword.userData.arma===id)buildWeaponVisual(id);for(const k of V8.bodies)if(k.armaId===id)V8.armaDe(k,id);};
+V8.armaria={troca,LIVRO,assa,comum,dele,ARC,semMao:new Set(['corrente','garrafa','pedraMao','tochaArma','funda'])};
 /* corda do arco e a flecha posta: duas pernas que seguem os dedos */
 V8.armaCorda=(G,id)=>{const a=ARC[id];if(!a)return;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(9),3));const c=new THREE.Line(g,new THREE.LineBasicMaterial({color:0xb8ab8c}));c.frustumCulled=false;
  const f=new THREE.Mesh(memo.get('flecha')||(memo.set('flecha',assa('Flecha de caça',.35,'lamina',[0,-19,0])),memo.get('flecha')),comum);f.visible=false;f.scale.set(1,1.7,1);G.add(c,f);
