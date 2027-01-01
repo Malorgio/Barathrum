@@ -9,12 +9,13 @@ concurrency:
   cancel-in-progress: true
 jobs:
   zero:
-    runs-on: macos-15
+    runs-on: ${{ matrix.so }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         nome: [conserto]
+        so: [macos-15, ubuntu-latest]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -32,7 +33,8 @@ jobs:
           echo '{"name":"barathrum","version":"6.0.0","main":"app/main.js"}' > "$N/package.json"
           ls -a "$N/app"; ls "$HOME/Library/Application Support/Barathrum" 2>/dev/null || echo '>> sem perfil anterior'
           for vez in 1; do
-            "$RUNNER_TEMP/e/node_modules/.bin/electron" "$N" --remote-debugging-port=9333 --use-mock-keychain >"$RUNNER_TEMP/saida.txt" 2>&1 & P=$!
+            [ "$RUNNER_OS" = Linux ] && ANTES="xvfb-run -a -s -screen\ 0\ 1440x900x24" EXTRA="--no-sandbox --enable-unsafe-swiftshader --use-gl=angle --use-angle=swiftshader" || ANTES= EXTRA=
+            eval $ANTES "$RUNNER_TEMP/e/node_modules/.bin/electron" "$N" $EXTRA --remote-debugging-port=9333 --use-mock-keychain >"$RUNNER_TEMP/saida.txt" 2>&1 & P=$!
             node ferramentas/foto/zero.js "${{ matrix.nome }}-$vez" 240 $([ $vez = 2 ] && echo mundo) || true
             pkill -P $P || true; kill $P 2>/dev/null || true; wait $P 2>/dev/null || true; sleep 2
             sed 's/^/>> SAIDA /' "$RUNNER_TEMP/saida.txt" | cut -c1-240 | head -12
