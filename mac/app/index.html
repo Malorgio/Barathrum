@@ -103742,7 +103742,7 @@ comportas:{
     tp:{nave:[0,56,0],altar:[0,186,0],bustos:[29,121,PI/2],ossario:[-29,121,-PI/2],aqueduto:[28,201.4,PI/2]},
     chefe:{nome:'O Herdeiro sem Nicho',at:[65,121],r:3,rotulo:'Falar com quem esculpe',nasce:[60,118],corpo:{hp:920,dmg:27,speed:2.45,scale:1.18,armor:0x5a5348,cloth:0x3a1f26},area:['bustos','nave'],larga:'Ele não sai da sala. Alguém precisa tomar conta do lugar vago.',sino:55,
       fala:'Ele não para de bater no mármore. «Vinte e oito, e um vago. Sabe por que um vago?» Sopra o pó do rosto que está fazendo. É o dele. «Porque me riscaram vivo. Então vou enterrar todos, e a conta fecha.»',
-      metade(T,gente){T.O.fogo=.16;const a=gente(40,106),b=gente(40,136);for(const q of[a,b]){q.state='chase';q.alert=3;}T.mais.push(a,b);showDialogue('O Herdeiro sem Nicho','Ele corta a corda do caldeirão. O fogo cai, se espalha e morre no chão. No escuro, os bustos parecem virar o rosto. «Agora você também não tem nome», diz, de algum lugar perto.');},
+      metade(T,gente){T.O.fogo=.27;const a=gente(40,106),b=gente(40,136);for(const q of[a,b]){q.state='chase';q.alert=3;}T.mais.push(a,b);showDialogue('O Herdeiro sem Nicho','Ele corta a corda do caldeirão. O fogo cai, se espalha e morre no chão. No escuro, os bustos parecem virar o rosto. «Agora você também não tem nome», diz, de algum lugar perto.');},
       fim(T){T.v.anel=1;},ultima:'Ele escorrega até o pedestal vago e fica sentado nele, do tamanho certo. Na mão, um anel de selo com a casa raspada. Por dentro, letra miúda: «a Aûre o que é de Aûre, e a conta a quem ficar».'},
     monta(T,{E,L}){
       const M=(k,v)=>{T.v[k]=v;saveGame();};
