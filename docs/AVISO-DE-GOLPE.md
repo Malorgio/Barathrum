@@ -28,3 +28,21 @@ O corpo do inimigo é o aviso de todo golpe (regra 1 de [INIMIGOS-COMBATE](INIMI
 - A ficha do bestiário, que conta como cada um ataca depois de enfrentado.
 
 Tempo, alcance, dano, fôlego e aparo não mudaram: nenhuma tabela de golpes foi tocada.
+
+## Prova
+
+Jogado na nuvem em 01/01, na main (d23fc54) e sem os avisos, com o mesmo roteiro. Fotos em `previas/golpe-sem-aviso/` (as de `previas/aviso-de-golpe/` são do sistema antigo).
+
+| Golpe | Dano antes e depois | Instante antes / depois |
+|---|---|---|
+| Cavaleiro: corte | 50 | 0,68 / 0,69 s |
+| Cavaleiro: três tempos | 40, 40, 65 | 0,68 · 1,67 · 3,43 / 0,69 · 1,67 · 3,45 s |
+| Cavaleiro: pesado | 85 | 1,55 / 1,53 s |
+| Cavaleiro: investida | 35 | 1,03 / 1,04 s |
+| Cavaleiro: chute | 15 | 0,50 / 0,51 s |
+| Cavaleiro: corte aparado | 0, abre a resposta e tira 45 de postura | igual |
+| Ogro: de cima, varrida | 90, 65 | 1,62 · 1,20 / 1,62 · 1,21 s |
+| Urso: patada, peso do corpo | 64, 96 | no fim do preparo, igual |
+| A Que Contou os Sinos: golpe; peso da névoa | 64; pega | igual |
+
+A diferença de até 0,02 s é o tamanho do quadro. Nenhum erro nas duas versões. Não jogados: as outras lutas (só a legenda e o brilho saíram delas), nem FPS e sensação no Mac.
