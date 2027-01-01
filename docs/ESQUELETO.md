@@ -116,7 +116,17 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 
 ## Provas
 
-@PROVAS@
+**Estado: relatório aberto.** Só a primeira versão do esqueleto foi vista no jogo, sem erro no console. Proporções, roupa, posturas, giro parado e luva passaram na bancada, mas ainda não foram vistos no jogo.
+
+| Prova | Resultado | Onde |
+|---|---|---|
+| repouso | a pele sai no máximo 1,5 mm do lugar, fora dos dedos | bancada |
+| pulso | 1.000 poses sorteadas, separação zero | bancada |
+| pé de apoio, quase morte e guarda | 0 a 2 cm/s durante o apoio | bancada |
+| montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
+| fotos e vídeos de antes e depois | na fila da nuvem, lote 53208743385 | falta |
+| draw calls e triângulos | no mesmo lote | falta |
+| quadros por segundo | só na tomada | falta |
 
 Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
 
