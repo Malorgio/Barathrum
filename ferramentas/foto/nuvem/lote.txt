@@ -1,1 +1,7 @@
-ui-classes
+esq-arma
+esq-golpe
+esq-guarda
+esq-junta
+esq-passo
+esq-peso
+esq-povo
