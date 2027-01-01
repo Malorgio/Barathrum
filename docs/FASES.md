@@ -1,5 +1,7 @@
 # Todas as fases que faltam
 
+> **Aberto, 01/01/2027:** câmera presa no corpo na versão instalada; reproduzido, sem conserto. Ver o topo de [CONTINUAR.md](CONTINUAR.md).
+
 **25/12: Felipe tirou itens da lista** (recriação total, céu e noite estrelada, entre outros) **e decidiu que não haverá missões, para sempre**. A lista que vale está em [CONTINUAR.md](CONTINUAR.md), "Lista de trabalho decidida por Felipe".
 
 Atualizado em 01/01/2027. **O status que vale é o quadro abaixo;** as tabelas por frente guardam o histórico, e algumas linhas são de 23/12. Tudo o que está pronto fica na `main` (regra em `CONTINUAR.md`, "Uma versão só"). Uma tabela por frente, com o estado real de cada fase. Para começar a trabalhar, leia antes [CONTINUAR.md](CONTINUAR.md).

@@ -1,5 +1,15 @@
 # Continuar daqui
 
+## PRIMEIRO AO RETOMAR: câmera presa no corpo (01/01/2027, 20h30)
+
+Felipe relatou no app instalado. **Reproduzido na nuvem, causa ainda não achada, nada consertado.**
+
+- Teste `ferramentas/foto/nuvem/camera.json`, rodada 53211030541, versão `2d5f3e7a`: em terceira pessoa a câmera fica a 1,14 m com a distância em 4,3; na vista de cima, a 0,54 m. Nas três vistas ela olha para o chão mesmo com a mira reta. Sem erro de script.
+- Foto boa: HUD de 01/01 18h22. Fotos ruins: da versão `bad2ed09` (18h50) em diante. O código de `V8.tickCam` não mudou entre elas.
+- Para achar onde entrou: o mesmo teste foi enviado em `teste/camera-b4e19a4f`, `teste/camera-bad2ed09` e `teste/camera-main`. Comparar o `camCorpo` e as fotos. A nuvem é lenta: conferir se o defeito não é só dela.
+- O jogo de Felipe estava gravado em primeira pessoa (`vista:1`); F troca a vista.
+- Só instalar com o conserto provado em foto e o jogo fechado.
+
 Atualizado em 01/01/2027. Leia este arquivo primeiro. **Status do dia, o que está em obra e a lista do que falta:** [FASES.md, "Status em 01/01/2027"](FASES.md#status-em-01012027). **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Um projeto só (01/01/2027, ordem de Felipe)
