@@ -1,6 +1,6 @@
 # Continuar daqui
 
-Atualizado em 28/12/2026, noite. Leia este arquivo primeiro. **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
+Atualizado em 01/01/2027. Leia este arquivo primeiro. **Status do dia, o que está em obra e a lista do que falta:** [FASES.md, "Status em 01/01/2027"](FASES.md#status-em-01012027). **Todas as fases que faltam, frente por frente, estão em [FASES.md](FASES.md).** O detalhe miúdo está em [PENDENCIAS.md](PENDENCIAS.md).
 
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
