@@ -92,6 +92,7 @@ dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
 dados['cavaleiro'] = pacote('cavaleiro', arquivos('assets/cavaleiro'))
 dados['vazios'] = pacote('vazios', arquivos('assets/vazios'))
+dados['criacao'] = pacote('criacao', {p.split('/')[-1][:-5]: b64(p) for p in sorted(glob.glob('assets/criacao/*.webp'))})  # pinturas da criação de personagem: só abrem no Novo Jogo
 dados['guardas'] = pacote('guardas', arquivos('assets/guardas'))
 dados['cacador'] = pacote('cacador', arquivos('assets/cacador'))
 dados['emboscada'] = pacote('emboscada', arquivos('assets/emboscada'))

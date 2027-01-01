@@ -21,6 +21,7 @@ const MANIFESTO=[/*@MANIFESTO@*/
 ["cavalo.js", 2587089],
 ["corpo-tela.js", 1524494],
 ["corpos.js", 13028172],
+["criacao.js", 2925487],
 ["derradeira.js", 6615463],
 ["elysum.js", 2107056],
 ["emboscada.js", 1732257],
