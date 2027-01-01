@@ -111,6 +111,8 @@ dados['carmesim'] = pacote('carmesim', arquivos('assets/carmesim'))  # o primeir
 dados['montarias'] = pacote('montarias', arquivos('assets/montarias'))  # drake, quimera e as asas do cavalo de chama
 dados['negro'] = pacote('negro', arquivos('assets/negro'))  # o Dragão Negro
 dados['ogro'] = pacote('ogro', arquivos('assets/ogro'))  # o Ogro e as peças da pedreira
+for _v in sorted(glob.glob('assets/vestes/*.json')):  # armaduras feitas dos modelos: um pacote por peça, só abre quando se veste
+    _n = _v.split('/')[-1][:-5]; dados['veste-' + _n] = pacote('veste-' + _n, {'dados': json.load(open(_v)), 'bin': b64(_v[:-5] + '.bin'), **{k: jpg(_v[:-5] + '-' + k + '.jpg') for k in ('cor', 'nor', 'orm') if os.path.exists(_v[:-5] + '-' + k + '.jpg')}})
 dados['mortos'] = pacote('mortos', arquivos('assets/mortos'))  # Afogado de margem e Enforcado de estrada, a árvore dos enforcados
 dados['fantasmas'] = pacote('fantasmas', arquivos('assets/fantasmas'))  # Memória, Eco e Remorso, e as peças dos três lugares
 dados['cavalo'] = pacote('cavalo', arquivos('assets/cavalo'))  # o Cavalo, quatro tipos, e o abrigo
