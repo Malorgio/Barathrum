@@ -24,6 +24,7 @@ if(V8.leito&&V8.junta&&V8.boulder){
       if(!B||B.n>2.2){console.warn('pouso sem chão',nm);return;}
       W.push({id:'pouso'+E.k+'_'+k,nome:nm,via:nome,x:B.x,z:B.z,s:B.s,decl:+B.n.toFixed(2),yaw:Math.atan2(B.ex-B.x,B.ez-B.z),C});});}
   /* nem mato nem árvore dentro do pouso */
+  if(V8.ambiente&&V8.ambiente.livres)for(const q of W)V8.ambiente.livres.push({x:q.x,z:q.z,r:5.2});
   {const em=(x,z,r)=>{for(const q of W){const a=q.x-x,b=q.z-z;if(a*a+b*b<r*r)return true;}return false;},s=V8.semCapim,l=I.livre;V8.semCapim=(x,z)=>em(x,z,5.4)||!!(s&&s(x,z));if(l)I.livre=(x,z)=>!em(x,z,8)&&l(x,z);}
   /* a frente (+z local) olha a estrada; o fogo fica no meio, a coberta atrás dele */
   W.forEach((q,n)=>{const ob=[],r=rnd(311+n*17),ped=[],mad=[],tel=[],T=q.C.teto,c=Math.cos(q.yaw),s=Math.sin(q.yaw),y0=groundH(q.x,q.z),P=(x,y,z)=>{const X=q.x+x*c+z*s,Z=q.z-x*s+z*c;return V(X,groundH(X,Z)+y,Z);},N=(x,y,z)=>{const p=P(x,0,z);p.y=yb+y;return p;};
@@ -42,15 +43,13 @@ if(V8.leito&&V8.junta&&V8.boulder){
     for(const x of[-1.75,1.6]){for(let k=0;k<4;k++)mad.push([new THREE.BoxGeometry(.21,.045,1.85),M4(P(x-.34+k*.225,.36,-2.85),0,q.yaw+(r()-.5)*.03,0),.55+r()*.3]);for(const z of[-3.5,-2.2])mad.push(viga(P(x-.45,.28,z),P(x+.45,.28,z),.05,.05,.45),viga(P(x-.38,-.1,z),P(x-.38,.30,z),.045,.045,.45),viga(P(x+.38,-.1,z),P(x+.38,.30,z),.045,.045,.45));}
     for(let f=0;f<4;f++)for(let k=0;k<6-f;k++){const x=-.42+k*.155+f*.077,l=.42+r()*.06;mad.push(viga(P(x,.08+f*.135,-3.55),P(x+(r()-.5)*.02,.08+f*.135,-3.55+l*1.3),.07,.065,.4+r()*.35,8));}
     mad.push(viga(P(-1.55,.24,.95),P(-1.35,.26,-.75),.17,.15,.5,10));ob.push({x:P(-1.45,0,.1).x,z:P(-1.45,0,.1).z,r:.5});
-    const toras=[];for(let k=0;k<10;k++){const a=(k+r()*.4)/10*6.283,p=P(Math.cos(a)*.60,.05,Math.sin(a)*.60);pd(p,.17+r()*.06,.62);}
-    for(let k=0;k<6;k++){const a=k*1.047+r()*.4;toras.push(viga(P(Math.cos(a)*.40,.06,Math.sin(a)*.40),P(-Math.cos(a)*.04,.30+r()*.08,-Math.sin(a)*.04),.065,.045,.14));}
-    mad.push(...toras);
+    {const c=V8.corpoFogueira(.64,Math.abs(Math.round(q.x))+17,{alt:V8.chaoFogueira(q.x,q.z,y0)});c.position.set(q.x,y0,q.z);scene.add(c);q.lareira=c;}
     const g=[V8.junta(ped,V8.rockM,'pouso'),V8.junta(mad,madM,'pouso'),V8.junta(tel,telM[T],'pouso')];for(const m of g)if(m){m.castShadow=m.receiveShadow=true;m.userData.keep=true;}q.malhas=g;
     /* corpo: três lados e os esteios da frente; a boca da coberta fica livre */
     for(let x=-2.7;x<=2.7;x+=.6){const p=P(x,0,-3.95);ob.push({x:p.x,z:p.z,r:.36});}for(const l of[-1,1])for(const z of[-3.4,-2.8,-2.2]){const p=P(l*2.8,0,z);ob.push({x:p.x,z:p.z,r:.34});}for(const x of[-2.6,0,2.6]){const p=P(x,0,-1.35);ob.push({x:p.x,z:p.z,r:.13});}
     for(const x of[-1.75,1.6])for(const z of[-3.3,-2.5]){const p=P(x,0,z);ob.push({x:p.x,z:p.z,r:.42});}ob.push({x:q.x,z:q.z,r:.6});
     if(V8.solidosOrla)V8.solidosOrla.set(q.id,{x0:q.x-8,x1:q.x+8,z0:q.z-8,z1:q.z+8,l:ob});else obstacles.push(...ob);
-    const f={id:q.id,x:q.x,z:q.z,g:g[1],h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1};V8.fogueiras.push(f);V8.chama({x:q.x,y:y0+.10,z:q.z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});q.fogo=f;
+    const f={id:q.id,x:q.x,z:q.z,g:g[1],h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1,y0:y0};V8.fogueiras.push(f);V8.chama({x:q.x,y:y0+.10,z:q.z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});q.fogo=f;
     addInteract('vila',q.x,q.z,2.8,'Descansar — '+q.nome.replace(/^o /,'O '),()=>restAt(q.x,q.z,q.nome));
     PLACES.push({id:q.id,name:q.nome,x:q.x,z:q.z,r:16});V8.lugarTipo[q.id]='fogo';if(V8.lugaresBussola)V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});});
 }
