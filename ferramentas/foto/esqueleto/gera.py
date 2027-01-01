@@ -1,6 +1,8 @@
 """Prova do esqueleto: python3 gera.py saida.json grupo[,grupo...]
 grupos: medida (tabela por povo e sexo) · povo (frente, lado e costas) · passo (andar, correr, parar, virar) · guarda (arma guardada e sacada)
-        golpe · arma (armaduras) · junta (dobras de perto) · mao · video (sequência curta, quadro a quadro) · peso (draw calls e triângulos)"""
+        golpe · arma (armaduras) · junta (dobras de perto) · estado (carga, doença, frio, ferida) · oficio
+        video-passo, video-luta (quadro a quadro; monta.swift faz o filme) · peso (draw calls e triângulos)
+O tempo é simulado (relogio/quadro): a foto sai igual em máquina rápida ou lenta."""
 import json, sys
 saida, grupos = sys.argv[1], sys.argv[2].split(',')
 INI = r"""window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}if(!started)beginGame(false);
@@ -15,6 +17,10 @@ window.tira=(rot,C,Li)=>new Promise(ok=>{requestAnimationFrame(()=>{const S=rend
 window.__an=null;const o=V8.tickCam,vv=new V8.V3();V8.tickCam=function(dt){o(dt);if(window.__an===null)return;const a=player.yaw+__an,D=window.__d||6.2,c=camera;let x=player.pos.x,y=P.g.position.y+(window.__y??.93),z=player.pos.z;if(window.__o){__o().getWorldPosition(vv);x=vv.x;y=vv.y+(window.__y||0);z=vv.z;}c.position.set(x+Math.sin(a)*D,y+(window.__h??.25),z+Math.cos(a)*D);c.fov=window.__f||20;c.near=.1;c.updateProjectionMatrix();c.lookAt(x,y,z);c.updateMatrixWorld();P.g.visible=true;P.head.scale.setScalar(1);};
 window.arma=async id=>{V8.escudos.guarda();if(/\+/.test(id))V8.escudos.poe('redondo');id=id.replace('+','');if(V8.arma.st!=='mao')V8.arma.troca();ownedWeapons.add(id);durability[id]=weaponMaxDur(id);equipWeapon(id);await w2(700);for(let i=0;i<90&&(V8.arma.fora||V8.gestoOn);i++)await w2(100);await w2(400);};
 window.guarda=async()=>{if(V8.arma.st==='mao')V8.arma.troca();for(let i=0;i<40&&V8.arma.u>0;i++)await w2(80);await w2(1400);};
+/* relógio simulado: cada quadro do jogo vale dt segundos, leve o que levar para desenhar */
+window.relogio=()=>{if(window.__rl)return;const raf=requestAnimationFrame.bind(window),now=performance.now.bind(performance);let F=[];const R=window.__rl={t:now(),raf,now};window.requestAnimationFrame=f=>{F.push(f);return 0;};performance.now=()=>R.t;R.passo=dt=>{R.t+=dt*1000;const L=F;F=[];for(const f of L)f(R.t);};R.fim=()=>{window.requestAnimationFrame=raf;performance.now=now;window.__rl=null;for(const f of F)raf(f);F=[];};};
+window.quadro=async(n,dt=1/30)=>{for(let i=0;i<n;i++){__rl.passo(dt);if(i%4===3)await w2(0);}};
+window.foto=(rot,C,Li)=>{const S=renderer.domElement,w=1920/C,h=1200/Li,i=__i++,ar=w/h,sw=Math.min(S.width,S.height*ar),sh=sw/ar;G2.drawImage(S,(S.width-sw)/2,(S.height-sh)/2,sw,sh,(i%C)*w,Math.floor(i/C)*h,w,h);if(rot){G2.fillStyle='#fff';G2.font='15px sans-serif';G2.fillText(rot,(i%C)*w+6,Math.floor(i/C)*h+18);}};
 window.solta=()=>{for(const k in keys)keys[k]=false;player.vel.set(0,0,0);};window.X0=player.pos.x;window.Z0=player.pos.z;window.casa=()=>{player.pos.x=X0;player.pos.z=Z0;};
 window.TR={alder:{povo:'alder',corpo:'tunica',cor:[.13,.12,.07],manga:[.30,.26,.19],calca:[.08,.07,.055],camisa:[.32,.29,.22],longa:1.2,lama:.25},aure:{povo:'aure',corpo:'tunica',cor:[.20,.035,.05],manga:[.45,.40,.31],calca:[.16,.15,.09],camisa:[.45,.40,.31],longa:1.25,fita:[.50,.40,.20],lama:.04},hrafir:{povo:'hrafir',corpo:'tunica',cor:[.045,.075,.135],manga:[.34,.31,.24],calca:[.07,.065,.06],camisa:[.34,.31,.24],longa:1.3,fita:[.36,.30,.19],pele:1,lama:.1},rugl:{povo:'rugl',corpo:'tunica',cor:[.10,.095,.09],manga:[.16,.15,.135],calca:[.05,.047,.045],camisa:[.2,.19,.17],longa:1.15,avental:'couro',pele:1,lama:.3},ukhur:{povo:'ukhur',corpo:'tunica',cor:[.36,.20,.065],manga:[.42,.37,.27],calca:[.38,.33,.24],camisa:[.42,.37,.27],longa:1.2,sand:1,bufante:1,lama:.08}};
 window.AP={alder:[0xd09c77,0x4a3220],aure:[0xc39a7c,0x2a1d14],hrafir:[0xd09c77,0x6b4a2c],rugl:[0xc39a7c,0x7a3f22],ukhur:[0x6d4a36,0x17120e]};
@@ -38,10 +44,26 @@ if 'guarda' in grupos:
     folha('guarda', "await veste('alder','masculino');for(const a of['espada','espada+','espadaLonga','lanca','machado','arco']){await arma(a);for(const [n,g] of[['frente',.5],['lado',1.57]]){window.__an=g;await w2(200);await tira(a+' sacada '+n,8,3);}await guarda();for(const [n,g] of[['frente',.5],['lado',1.57]]){window.__an=g;await w2(200);await tira(a+' guardada '+n,8,3);}}")
 if 'passo' in grupos:
     for s in ('masculino', 'feminino'):
-        folha('passo-' + s, "await veste('alder','%s');await guarda();window.__an=1.57;window.__d=6.8;const T=async(r,n,ms)=>{for(let i=0;i<n;i++){await w2(ms);await tira(r+' '+i,8,3);}};casa();keys.KeyW=true;await w2(900);await T('anda',8,110);keys.ShiftLeft=true;await w2(900);await T('corre',8,70);solta();await T('para',8,80);window.__d=0;casa()" % s)
+        folha('passo-' + s, "await veste('alder','%s');await guarda();window.__an=1.57;window.__d=6.8;await w2(300);relogio();try{const T=async(r,n,q)=>{for(let i=0;i<n;i++){await quadro(q);foto(r+' '+i,8,4);}};casa();keys.KeyW=true;await quadro(40);await T('anda',8,4);keys.ShiftLeft=true;await quadro(40);await T('corre',8,2);solta();await T('para',8,3);window.__an=.5;const y0=player.yaw;for(let i=0;i<8;i++){for(let q=0;q<4;q++){player.yaw+=.055;await quadro(1);}foto('vira '+i,8,4);}player.yaw=y0;}finally{__rl.fim();}window.__d=0;casa()" % s)
 if 'golpe' in grupos:
     for a in ('espada', 'machado', 'lanca'):
-        folha('golpe-' + a, "await veste('alder','masculino');await arma('%s');window.__an=.9;window.__d=7;casa();const T=async(r,n,ms)=>{for(let i=0;i<n;i++){await w2(ms);await tira(r+' '+i,8,3);}};for(let g=0;g<3;g++){player.st=player.maxSt;player.combo=g;tryAttack(g===2,0);await T('golpe'+g,8,75);await w2(900);}window.__d=0" % a)
+        folha('golpe-' + a, "await veste('alder','masculino');await arma('%s');window.__an=.9;window.__d=7;casa();relogio();try{for(let g=0;g<3;g++){player.st=player.maxSt;player.combo=g;tryAttack(g===2,0);for(let i=0;i<8;i++){await quadro(3);foto('golpe'+g+' '+i,8,3);}await quadro(40);}}finally{__rl.fim();}window.__d=0" % a)
+if 'estado' in grupos:
+    folha('estado', "await veste('alder','masculino');await guarda();const se=V8.sente,g0=V8.gait;let Q={};V8.gait=(k,o,d)=>g0(k,k===P?{...o,...Q}:o,d);relogio();try{for(const [n,q] of[['normal',{}],['carga',{peso:1,weight:1}],['doente',{doente:1}],['faminto',{fraco:1}],['frio',{gelo:1}],['molhado',{molhado:1}],['exausto',{cansa:1}],['ferido',{ferido:1}],['morrendo',{morre:1,ferido:1}]]){Q=q;solta();casa();await quadro(75);for(const a of[.5,1.57]){window.__an=a;await quadro(1);foto(n,9,3);}casa();keys.KeyW=true;await quadro(36);foto(n+' anda',9,3);solta();}}finally{__rl.fim();V8.gait=g0;}casa()")
+if 'oficio' in grupos:
+    folha('oficio', "await veste('alder','masculino');await guarda();const c0=player.classe;relogio();try{for(const c of['cavaleiro','guerreiro','cacador','ladrao','penitente','coveiro','druida','bruxo','bardo']){player.classe=c;solta();casa();for(const a of[.5,1.57]){window.__an=a;await quadro(45);foto(c,9,2);}}}finally{__rl.fim();player.classe=c0;}")
+def filme(nome, prep, atos, total):
+    """atos: {quadro: js}; 15 quadros por segundo, 12 por folha"""
+    P.append({'js': prep + ";await w2(300);relogio();window.__f0=0;window.__atos={" + ','.join('%d:()=>{%s}' % kv for kv in atos.items()) + "};return __er.slice(0,4)", 't': 50})
+    for f in range(total // 12):
+        P.append({'js': "limpa();for(let i=0;i<12;i++){const a=__atos[__f0++];if(a)a();await quadro(2);foto('',4,3);}mostra();return __er.slice(0,4)", 't': 200, 'n': '%s-%02d' % (nome, f)})
+    P.append({'js': "__rl.fim();solta();window.__d=0;casa();return 0", 't': 200})
+if 'video-passo' in grupos:
+    for s in ('masculino', 'feminino'):
+        filme('video-passo-' + s, "await veste('alder','%s');await guarda();window.__an=1.35;window.__d=7.4;casa()" % s, {8: 'keys.KeyW=true', 32: 'keys.ShiftLeft=true', 56: 'solta()', 64: 'window.__an=null', 65: 'window.__an=.6'}, 72)
+if 'video-luta' in grupos:
+    filme('video-luta', "await veste('alder','masculino');await arma('espada+');await guarda();window.__an=.8;window.__d=8.2;casa()",
+          {6: 'V8.arma.troca()', 26: 'player.st=player.maxSt;player.combo=0;tryAttack(false,0)', 38: 'player.combo=1;tryAttack(false,0)', 52: 'tryAttack(true,0)', 72: 'player.blocking=true;V8.__bl=1', 86: 'player.blocking=false;V8.__bl=0;player.st=player.maxSt;keys.KeyW=true;tryRoll()', 92: 'keys.KeyW=false', 106: 'V8.arma.troca()'}, 120)
 if 'arma' in grupos:
     for n, an in (('frente', .45), ('costas', 2.7)):
         folha('armadura-' + n, "window.__an=%s;await guarda();for(const s of %s)for(const a of['couro','malha','peitoral','placa','completa']){await veste('alder',s,a);await w2(300);await tira(a+' '+s[0],5,2);}" % (an, SEXOS))

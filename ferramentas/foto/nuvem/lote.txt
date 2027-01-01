@@ -1,7 +1,3 @@
-esq-arma
-esq-golpe
-esq-guarda
-esq-junta
-esq-passo
-esq-peso
-esq-povo
+esq-corpo
+esq-move
+esq-luta
