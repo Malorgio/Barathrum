@@ -52,5 +52,5 @@
   {const p=(u,v,y,h,l,a)=>{const[x,z]=mundo(u,v);V8.fogosLonge.push([x,y+DH,z,h,l,a]);};for(const[u,v,y,l,a]of/*LUZES*/)p(u,v,y,.01,l,a);}
   Object.assign(V8.BIOMAS.derradeira,{x:mundo(MU,MV)[0],z:mundo(MU,MV)[1],r:430});
   /* pedra, urze e árvore da charneca não nascem na cidade nem dentro de parede (84d) */V8.derradeiraLivre=(X,Z)=>{const[u,v]=local(X,Z);return hyp((u-44)/60,(v-4)/46)>1&&sd(u,v)>2.5;};
-  V8.derradeira={F,H0:PATIO+DH,DH,UX,UZ,mundo,local,ang,K,piso,sd,solta,d2,MU,MV,CASAS,RECEBE,CEM,TORRE,ADRO:CRUZ,IG:{...NAVE,e:1.2,porta:2.2,piso:K.LAJE}};
+  V8.derradeira={noAdro:(x,z)=>K.el(K.FORA,...local(x,z))<1,F,H0:PATIO+DH,DH,UX,UZ,mundo,local,ang,K,piso,sd,solta,d2,MU,MV,CASAS,RECEBE,CEM,TORRE,ADRO:CRUZ,IG:{...NAVE,e:1.2,porta:2.2,piso:K.LAJE}};
 }
