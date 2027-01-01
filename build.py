@@ -113,6 +113,12 @@ dados['nevoeiro-salas'] = pacote('nevoeiro-salas', arquivos('assets/nevoeiro-sal
 dados['ferrugal-salas'] = pacote('ferrugal-salas', arquivos('assets/ferrugal-salas'))
 _lu = ['aurelia-nova/sandstone_blocks_05_', 'aurelia-nova/sandstone_blocks_08_', 'aurelia-nova/weathered_brown_planks_', 'ferrugal-nova/rocha-', 'ferrugal-nova/pedra-', 'ferrugal-nova/terra-', 'ferrugal-nova/ferro-']
 dados['lumia'] = pacote('lumia', {**{(p + k).split('/')[-1]: jpg('assets/' + p + k + '.jpg') for p in _lu for k in 'cn'}, 'ceu': jpg('previas/lumia/dados/ceu.jpg'), 'manto': b64('previas/lumia/dados/manto.bin')}) + 'window.__PAC.lumia.fabrica=' + lum + ';\n'  # a cidade do Profeta: abre em 'tp lumia'
+_cp = {'pedra': ('teropolitata/pedra-c', 'teropolitata/pedra-n'), 'lisa': ('ferrugal-nova/pedra-c', 'ferrugal-nova/pedra-n'), 'laje': ('leito/laje-c', 'leito/laje-n'), 'tijolo': ('ferrugal-nova/tijolo-c', 'ferrugal-nova/tijolo-n'), 'ferro': ('ferrugal-nova/ferro-c', 'ferrugal-nova/ferro-n')}
+_cd = {'tijoloc': ('teropolitata/barro-c', 'teropolitata/barro-n'), 'rocha': ('ferrugal-nova/rocha-c', 'ferrugal-nova/rocha-n'), 'lodo': ('salmoura-nova/brown_mud_03_c', 'salmoura-nova/brown_mud_03_n'), 'madeira': ('leito/prancha-c', 'leito/prancha-n')}
+_ft = lambda d: {k + s: jpg('assets/' + a[i] + '.jpg') for k, a in d.items() for i, s in enumerate(('-c', '-n'))}
+dados['comportas-fotos'] = pacote('comportas-fotos', _ft(_cp))  # Casa das Comportas: fotos que a porta e o fundo dividem
+dados['comportas-porta'] = pacote('comportas-porta', {'porta': b64('assets/comportas-porta/porta.bin')})
+dados['comportas-fundo'] = pacote('comportas-fundo', {**_ft(_cd), 'obra': b64('assets/comportas/obra.bin')})
 # Sons da introdução e do título: carga.html pede este arquivo antes de todos os outros.
 dados['intro'] = 'window.__INTRO=' + json.dumps({**{p.split('/')[-1].split('.')[0]: b64(p) for p in sorted(glob.glob('assets/telas/intro/*.*'))},
     'marca': b64('assets/telas/logo/marca.png'), 'logoBrasa': b64('assets/telas/logo/brasa.png'), 'logoBranco': b64('assets/telas/logo/branco.svg')}) + ';\n'

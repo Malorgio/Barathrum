@@ -1,6 +1,6 @@
 # As masmorras da ilha
 
-**Fase 1 aprovada por Felipe em 23/12/2026. Fase 2 começada: a cripta de Aldermere em 3D, em prévia. Nada daqui está no jogo.**
+**Fase 1 aprovada por Felipe em 23/12/2026. Em 01/01/2027, a pedido dele, seis das quinze passam a ser colossais. A primeira, a Casa das Comportas (9), está montada no jogo, no branch `masmorras/colossais`, à espera do gosto dele antes das outras cinco.**
 
 Imagens em `previas/masmorras/`: `1-mapa.jpg`, `2-quadro.jpg`, `3-cripta-planta.jpg`, `4-cripta-corte.jpg`, `5-cripta-concept.jpg`. Como refazer: `previas/masmorras/LEIA.md`.
 
@@ -279,6 +279,33 @@ Posições conferidas no relevo, na costa e nos biomas que o jogo lê (`assets/i
 - **Tamanho:** 150 m de caminho, 6 m de desnível (alvo), uns 8 min (alvo).
 <!-- fim fichas -->
 
+## As seis colossais (01/01/2027)
+
+Pedido de Felipe, com dezesseis imagens de referência: masmorras e cavernas colossais pelo mapa. As imagens serviram de clima, escala e planta; nenhuma foi copiada e nenhuma entra no repositório. As seis saem da lista aprovada: muda o tamanho, não a história, e as regras do começo desta página continuam valendo, com o além só na 8 e na 13.
+
+| Ordem | Masmorra | O que ela tem de colossal | Tamanho | Estado |
+|---|---|---|---|---|
+| 1 | Casa das Comportas (9) | Cisterna com água que espelha, raízes e um rombo no teto; sala dos ossos; casa das rodas; fornalha | 210 x 168 m, 34 m de altura, 20 m de desnível | No jogo, neste branch |
+| 2 | Mina do Degelo (4) | Gruta de gelo azul com ponte sobre o vazio e a casa da roda no fundo | 300 x 200 m, 60 m de altura | Proposta |
+| 3 | Catacumba dos Aûre (6) | Nave de túmulos em andares, altar e estátuas de dez metros | 260 x 120 m, 40 m de altura | Proposta |
+| 4 | Casa do Nome Riscado (14) | Poço de celas em espiral dentro da falésia, com a sala de tormento embaixo | 120 m de boca, 70 m de fundo | Proposta |
+| 5 | Igreja de Baixo (8) | Igreja inteira tomada por raiz, com água verde até o altar | 180 x 90 m, 45 m de altura | Proposta |
+| 6 | O Sumidouro (3) | Arco de pedra na mata e cachoeiras que caem para dentro da gruta | 220 x 160 m, 55 m de altura | Proposta |
+
+Os tamanhos das propostas são alvos. A cripta (1) espera a frente que cuida da Aldermere antiga.
+
+### Casa das Comportas: o que está feito
+
+- **Onde:** -4412, 3044, na ponta sul do Brejo dos Devolvidos. A ficha dizia -4300, 2900; mudou 180 m para ficar ao pé de uma encosta, a 60 m da ria.
+- **O que mudou da ficha:** de 220 m de caminho e 12 m de desnível para uns 600 m e 20 m. A entrada virou um arco na encosta, com muro de arrimo. A ordem escrita traz o cunho de um anel no lugar do nome, para o nome poder ser achado depois. História, dono, luta e atalho são os da ficha.
+- **Caminho:** arco, escadaria, sala dos ossos, mirante, passadiço, largo da régua, última comporta, escada da parede, casa das rodas. Fornalha a leste e câmara do lodo a oeste. Da câmara do lodo sai a cela escondida, com a ordem escrita.
+- **Atalho:** girada a manivela, a água da cisterna desce 2,2 m e a grade do túnel de descarga cai. O túnel sai ao lado do arco da entrada.
+- **Luta:** o Neto, na casa das rodas. Na metade da vida ele solta a corrente, o vento deita as chamas e dois Devolvidos se levantam.
+- **Ainda não feito:** a água do vale não muda de nível, porque a Igreja de Baixo ainda não existe; lodo que prende o pé; túnel que volta a encher.
+- **Luz:** calculada antes, por vértice, em três canais: dia, chama e brasa. O dia muda com a hora do jogo; à noite o rombo só tem lua.
+- **Arquivos:** `ferramentas/masmorras/` (`malha.mjs`, `comportas.mjs`, `assa.mjs`), `src/v8/16zr`, `89zzy2` e `89zzy3`, `assets/comportas*`. Refazer: `node ferramentas/masmorras/assa.mjs comportas 64 3` e `python3 build.py`.
+- **No console:** `tp comportas`, com `fora`, `ossos`, `cisterna`, `largo`, `comporta`, `fornalha`, `rodas`, `lodo`, `cela` ou `tunel`.
+
 ## O que já existe no jogo
 
 <!-- existentes -->
@@ -330,6 +357,7 @@ O concept é uma imagem parada, calculada raio a raio com estas medidas. Não é
 | Fase | O que entra | Estado |
 |---|---|---|
 | 1 | Mapa, fichas, planta, corte e concept da cripta | Aprovada em 23/12 |
+| 2a | Seis colossais, a começar pela Casa das Comportas | Comportas no jogo, no branch; as outras cinco esperam o gosto de Felipe |
 | 2 | Uma prova por bioma, nesta ordem: cripta, mina, catacumba, igreja afogada, templo, gruta de maré, prisão | Cripta começada em 23/12, ainda sem modelo; as outras não começadas |
 | 3 | Travessia inteira em vídeo | Não começada |
 | 4 | Auditoria com veto | Não começada |

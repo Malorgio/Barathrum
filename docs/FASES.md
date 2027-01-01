@@ -28,6 +28,7 @@ App instalado: `3171a7fc`, em 01/01/2027.
 - **Som:** trilha por lugar e hora, música de luta em quatro degraus com tema de chefe, som de descoberta de terra nova.
 - **Fluidez:** teto de 30 quadros, para a placa esquentar menos (falta medir no M1).
 - **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. Falta medir o FPS no M1. Ainda não está no app instalado.
+- **Masmorras colossais (01/01, pedido de Felipe com dezesseis imagens; em obra, branch `masmorras/colossais`):** a Casa das Comportas, no Brejo dos Devolvidos, é a primeira de seis. Detalhe em [MASMORRAS.md](MASMORRAS.md#as-seis-colossais-01012027).
 - **Consertos de 01/01:** as construções da Vila do Nevoeiro voltaram a aparecer; `V8.casas`, a lista de casas da cidade, tinha sido coberta pela ficha nova e quebrava o minimapa e a checagem de casa em Aldermere (`89zt2`; a tabela da ficha agora é `V8.casasFicha`).
 
 ### Em obra, em rascunho no GitHub (não pegar; fora da `main`)
