@@ -74,6 +74,25 @@ Antes, os cinco povos tinham exatamente o mesmo corpo. Agora cada um tem porte p
 - **Estado:** carga, doença, chuva no corpo e quase morte entram em 1,1 s e saem em 2,2 s. Ferida, frio, fome e cansaço já existiam; agora o ombro sobe no frio e cai no cansaço.
 - **Arma:** sacada é guarda (entra em 0,34 s); guardada volta ao repouso em 1,15 s. Já era assim e foi mantido.
 
+## Cabeça e pescoço
+
+`89mc-cabeca` prende ao corpo as cabeças de `V8.rostos` (`docs/ROSTOS.md`). Vale para quem joga; moradores e inimigos ficam com a cabeça de antes.
+
+- **Escala:** a cabeça foi medida para 1,85 m e cresce com a altura: ×1,11 no homem, ×1,03 na mulher.
+- **Emenda:** a barra da malha pousa na superfície do pescoço do corpo e herda os pesos dela. As duas dobram juntas. O pescoço de baixo entra um pouco por dentro.
+- **Cor:** rosto, pescoço, mãos e pés usam a mesma conta de `V8.rostos.tinge`.
+- **Barba e trança:** pousam por cima da roupa. Só a ponta comprida vai com o peito.
+- **Elmo, coifa, capuz e gorro:** o cabelo assenta no volume do crânio antigo. A passagem fina é da frente das armaduras.
+- **Troca:** a cabeça antiga só sai quando a nova já carregou.
+- **Custo:** 24 mil triângulos e uma chamada de desenho a mais. O encaixe leva 80 a 250 ms na bancada, só ao trocar de roupa ou de rosto.
+- **Limite:** o rosto ainda é uma máscara. Piscar e mover os olhos é da frente do rosto.
+
+## Corpo e pano em tempos diferentes
+
+- **Arrancada e freada:** a bacia sente primeiro, o tronco uns 0,11 s depois e o braço por último.
+- **Curva:** a cabeça olha antes, o tronco segue e a bacia chega no fim.
+- **Saia, túnica e capa:** três molas (lado, giro e frente) atrasam, passam um pouco do ponto e assentam em menos de um segundo.
+
 ## Animações
 
 | Movimento | Tipo | Duração | IK |
@@ -116,13 +135,14 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 
 ## Provas
 
-**Estado: relatório aberto.** Só a primeira versão do esqueleto foi vista no jogo, sem erro no console. Proporções, roupa, posturas, giro parado e luva passaram na bancada, mas ainda não foram vistos no jogo.
+**Estado: relatório aberto.** Só a primeira versão do esqueleto foi vista no jogo, sem erro no console. Proporções, roupa, posturas, giro parado, luva, cabeça nova e molas do pano passaram na bancada, mas ainda não foram vistos no jogo.
 
 | Prova | Resultado | Onde |
 |---|---|---|
 | repouso | a pele sai no máximo 1,5 mm do lugar, fora dos dedos | bancada |
 | pulso | 1.000 poses sorteadas, separação zero | bancada |
 | pé de apoio, quase morte e guarda | 0 a 2 cm/s durante o apoio | bancada |
+| cabeça nova no corpo: 4 cabeças, cabeça virada, elmo e capuz | sem vão no pescoço; conferido a olho | bancada |
 | montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
 | fotos e vídeos de antes e depois | na fila da nuvem, lote 53208743385 | falta |
 | draw calls e triângulos | no mesmo lote | falta |
@@ -133,8 +153,8 @@ Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila
 ## Pendências
 
 - **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
-- A capa ainda é uma tábua de pano sem osso próprio; saia, bainha e cabelo também. Pede desenho novo.
-- Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada.
+- A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
+- Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. O roteiro da prévia está pronto (`joias`, em `gera.py`).
 - Arte das armaduras: as chapas acompanham o corpo novo, mas a forma delas é a mesma; coxotes e elmos pedem remodelagem.
 - Ofício só muda a postura do jogador; os moradores estão fora do jogo.
 - A postura dos inimigos herda sexo, idade e povo quando a ficha deles diz; o resto não mudou.
