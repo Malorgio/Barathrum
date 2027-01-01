@@ -30,7 +30,7 @@
      #include <colorspace_fragment>
     }`});
   const fogos=[];V8.fogo=(x,y,z,h,luz=0,al=16)=>{fogos.push([x,y,z,h]);if(luz){const l=new THREE.PointLight(0xff8136,luz,al,1.7);l.position.set(x,y+h*.75,z);l.userData.b=luz;scene.add(l);return l;}};
-  V8.pertoFogo=()=>hyp(player.pos.x-59.4,player.pos.z+38.3)<3.4;
+  V8.pertoFogo=()=>!(V8.planta&&V8.planta.fora(59.4,-38.3))&&hyp(player.pos.x-59.4,player.pos.z+38.3)<3.4;
   /* o caldeirão dos ladrões enfim tem brasa */V8.fogo(59.4,groundH(59.4,-38.3)+.05,-38.3,.5,12,13);
   for(const f of V8.fogosLonge||[])V8.fogo(...f);
 

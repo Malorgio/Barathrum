@@ -39,9 +39,11 @@ if(V8.ALDRIO&&V8.planta){
    for(let i=FO.length-1;i>=0;i--){const f=FO[i];if(!velhas.some(v=>hyp(v[0]-f.x,v[1]-f.z)<1))continue;FO.splice(i,1);if(f.li)f.li.intensity=0;if(f.g&&f.g.parent)f.g.parent.remove(f.g);for(let k=F.length-1;k>=0;k--)if(F[k].fo===f){F.splice(k,1);R.chamas++;}}
    fireLight.intensity=0;scene.remove(bonfire);bonfire.position.set(0,-9000,0);/* quem mede a distância até ela nunca chega */
    /* velas da igreja, da capela e do cemitério velhos, e qualquer chama que ficou debaixo do chão novo */
-   const v=new THREE.Vector3();
-   for(let k=F.length-1;k>=0;k--){const f=F[k];if(f.o)f.o.getWorldPosition(v);else v.set(f.x??1e6,f.y??0,f.z??1e6);if(!dentro(v.x,v.z)||AZ&&hyp(v.x-AZ.x,v.z-AZ.z)<3)continue;
-     if(velhas.some(q=>hyp(q[0]-v.x,q[1]-v.z)<1.5)||v.y<groundH(v.x,v.z)-.35){if(f.o&&f.o.parent)f.o.parent.remove(f.o);F.splice(k,1);R.chamas++;}}
+   const v=new THREE.Vector3(),velha=()=>dentro(v.x,v.z)&&!(AZ&&hyp(v.x-AZ.x,v.z-AZ.z)<3)&&(velhas.some(q=>hyp(q[0]-v.x,q[1]-v.z)<1.5)||v.y<groundH(v.x,v.z)-.35);velhas.push([59.4,-38.3]);/* o caldeirão dos ladrões (78 e 79) */
+   /* a chama ainda por adotar mora em torchFlames; a já adotada, em fontesFogo */
+   for(let k=torchFlames.length-1;k>=0;k--){const m=torchFlames[k];m.getWorldPosition(v);if(velha()){if(m.parent)m.parent.remove(m);torchFlames.splice(k,1);R.chamas++;}}
+   for(let k=F.length-1;k>=0;k--){const f=F[k];if(f.o)f.o.getWorldPosition(v);else v.set(f.x??1e6,f.y??0,f.z??1e6);if(velha()){if(f.o&&f.o.parent)f.o.parent.remove(f.o);F.splice(k,1);R.chamas++;}}
+   for(const l of scene.children.filter(l=>l.isPointLight&&hyp(l.position.x-59.4,l.position.z+38.3)<.5))scene.remove(l);
    if(AZ){const p=PLACES.find(p=>p.id==='fogueira');if(p){p.x=AZ.x;p.z=AZ.z;p.name='a fogueira azul';}
      /* quem descansou numa delas, ou salvou dentro da casa da viúva, acorda junto do fogo azul, e não dentro de uma parede */
      const acerta=()=>{const r=respawnPoint;if(r&&velhas.some(v=>hyp(r.x-1.5-v[0],r.z-2-v[1])<.6))respawnPoint={x:AZ.x+1.5,z:AZ.z+2,yaw:Math.PI};},
