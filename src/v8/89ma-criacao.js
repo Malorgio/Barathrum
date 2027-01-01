@@ -21,7 +21,7 @@
   const acerta=a=>{const f=a.sex==='feminino';if(!ROSTOS[a.rosto]||(a.rosto[0]!=='h')!==f)a.rosto=(PADRAO[a.povo]||PADRAO.alder)[f?1:0];
     if(a.corte!=='aparada')a.corte='inteira';if(!HC.includes(a.beardColor))a.beardColor=perto(a.hairColor,HC);
     const R=ROSTOS[a.rosto];a.hair=R[1];a.beard=f?'nenhuma':a.corte==='aparada'?'curta':R[2];a.face='sereno';a.scar='nenhuma';return a;};
-  V8.rostoDe=a=>({rosto:ROSTOS[a.rosto]?a.rosto:a.sex==='feminino'?'r2':'h1',cabelo:a.hairColor,barba:a.beardColor,pele:a.skin,aparada:a.corte==='aparada'});/* o que o esqueleto novo precisa para pôr a cabeça */
+  V8.rostoDe=a=>({rosto:ROSTOS[a.rosto]?a.rosto:a.sex==='feminino'?'r2':'h1',cabelo:a.hairColor,barba:a.beardColor??a.hairColor,pele:a.skin,aparada:a.corte==='aparada'});/* o que o esqueleto novo precisa para pôr a cabeça */
 
   /* ---- a aparência vai para o corpo que se vê ---- */
   const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.beardColor??a.hairColor,

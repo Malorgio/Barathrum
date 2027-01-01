@@ -6,6 +6,8 @@ Atualizado em 01/01/2027. Leia este arquivo primeiro. **Status do dia, o que est
 
 Tudo se trabalha aqui e se instala no **Barathrum**; o Barathrum-novo e o Muse não recebem mais nada. O trabalho do Muse (`muse-revisao`) já está dentro de `interface/redesenho`. Três conversas andam ao mesmo tempo, cada uma no seu branch e nos seus arquivos: a interface (`interface/redesenho`, a única que instala o app), o esqueleto (`teste/esqueleto`) e o rosto (`teste/rosto`). Juntar os branches, e levar à `main`, só por ordem de Felipe. Interface: [INTERFACE-ENTREGA.md](INTERFACE-ENTREGA.md).
 
+**Padrão comum (ordem de Felipe, 01/01):** corpo, rosto, armas e armaduras têm de casar em modelagem, textura e movimento. Regras, donos e a prova conjunta em [PADRAO-VISUAL.md](PADRAO-VISUAL.md). Conversas de modelo: `teste/esqueleto`, `teste/rosto`, `teste/itens-raros` e `teste/armaduras`. O rosto já está junto de `interface/redesenho`.
+
 ## Passagem para a outra conta (26/12, 22h50): comece por aqui
 
 **A frente de agora é a ilha: Aldermere nova e o que a liga às outras cidades.** O pedido inteiro de Felipe está no repositório particular, em `PEDIDO-26-12-ALDERMERE-E-CIDADES-NOVAS.md`. Nele, Felipe manda trabalhar sem pedir aprovação a cada etapa, com o GitHub sempre em dia e o app atualizado no fim da sessão.
