@@ -285,12 +285,12 @@ Pedido de Felipe, com dezesseis imagens de referência: masmorras e cavernas col
 
 | Ordem | Masmorra | O que ela tem de colossal | Tamanho | Estado |
 |---|---|---|---|---|
-| 1 | Casa das Comportas (9) | Cisterna com água que espelha, raízes e um rombo no teto; sala dos ossos; casa das rodas; fornalha | 210 x 168 m, 34 m de altura, 20 m de desnível | No jogo, neste branch |
-| 2 | Mina do Degelo (4) | Gruta de gelo azul com ponte sobre o vazio, ilha da roda e lago gelado | 250 x 290 m, uns 60 m do fundo ao teto | No jogo, neste branch |
-| 3 | Catacumba dos Aûre (6) | Nave de túmulos em andares, altar e estátuas de dez metros | 185 x 235 m, 40 m de altura | No jogo, neste branch |
-| 4 | Casa do Nome Riscado (14) | Poço de celas em espiral dentro da falésia, com a sala de tormento embaixo | poço de 106 m de boca e 60 m de fundo | No jogo, neste branch |
-| 5 | Igreja de Baixo (8) | Igreja inteira tomada por raiz, com água verde até o altar | 95 x 185 m, 40 m de altura | No jogo, neste branch |
-| 6 | O Sumidouro (3) | Arco de pedra na mata e três quedas que caem para dentro da gruta | 160 x 165 m, uns 70 m até o céu | No jogo, neste branch |
+| 1 | Casa das Comportas (9) | Cisterna com água que espelha, raízes e um rombo no teto; sala dos ossos; casa das rodas; fornalha | 210 x 168 m, 34 m de altura, 20 m de desnível | No jogo |
+| 2 | Mina do Degelo (4) | Gruta de gelo azul com ponte sobre o vazio, ilha da roda e lago gelado | 250 x 290 m, uns 60 m do fundo ao teto | No jogo |
+| 3 | Catacumba dos Aûre (6) | Nave de túmulos em andares, altar e estátuas de dez metros | 185 x 235 m, 40 m de altura | No jogo |
+| 4 | Casa do Nome Riscado (14) | Poço de celas em espiral dentro da falésia, com a sala de tormento embaixo | poço de 106 m de boca e 60 m de fundo | No jogo |
+| 5 | Igreja de Baixo (8) | Igreja inteira tomada por raiz, com água verde até o altar | 95 x 185 m, 40 m de altura | No jogo |
+| 6 | O Sumidouro (3) | Arco de pedra na mata e três quedas que caem para dentro da gruta | 160 x 165 m, uns 70 m até o céu | No jogo |
 
 O clima escuro da primeira foi aprovado por Felipe em 01/01/2027 ("Neste clima") e vale para as seis. A cripta (1) espera a frente que cuida da Aldermere antiga.
 
