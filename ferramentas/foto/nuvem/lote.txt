@@ -1,5 +1,4 @@
 nev-fotos
-nev-diag
 cid-a
 cid-b
 cid-c
