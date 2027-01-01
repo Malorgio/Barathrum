@@ -1,0 +1,103 @@
+{
+ "antes": 1500,
+ "busca": "teste=1",
+ "passos": [
+  {
+   "n": "entra",
+   "js": "V8.cena=null;try{endOnboarding()}catch(e){}beginGame(false);player.god=true;setDayHour(11);const pq=document.getElementById('pas'),w=ms=>new Promise(r=>setTimeout(r,ms));for(let i=0;i<1600&&(i<8||pq.classList.contains('on'));i++){pq.dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true}));await w(250);}await w(2500);weather.kind='limpo';return [started,!!V8.P.gs]",
+   "t": 200
+  },
+  {
+   "n": "ini",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));V8.cena=null;try{endOnboarding()}catch(e){}window.w2=ms=>new Promise(r=>setTimeout(r,ms));player.god=true;setDayHour(13);\nwindow.vaiA=async(x,z)=>{teleport('vila',x,z,0,true);await w2(400);const p=document.getElementById('pas'),t=performance.now();while(p.classList.contains('on')&&performance.now()-t<300000){for(const k of['keydown','keyup'])if(V8.lendo&&V8.lendo())dispatchEvent(new KeyboardEvent(k,{code:'KeyE',key:'e',bubbles:true}));await w2(250);}await w2(5000);};\nwindow.quadros=async(ms,faz)=>{const Q=[];let u=await new Promise(r=>requestAnimationFrame(r));const t0=u;while(u-t0<ms){const k=await new Promise(r=>requestAnimationFrame(r));Q.push(k-u);faz&&faz((k-u)/1000);u=k;}const s=Q.reduce((a,b)=>a+b,0),n=Q.length,L=[...Q].sort((a,b)=>a-b);return{fps:+(1000*n/s).toFixed(1),p95:+L[n*.95|0].toFixed(1),pior:+L[n-1].toFixed(0),acima33:+(100*Q.filter(q=>q>34).length/n).toFixed(1)};};\nconst g=renderer.getContext(),d=g.getExtension('WEBGL_debug_renderer_info');return{placa:d&&g.getParameter(d.UNMASKED_RENDERER_WEBGL),tela:[innerWidth,innerHeight,renderer.getPixelRatio()],visivel:document.visibilityState}"
+  },
+  {
+   "n": "m0",
+   "js": "setDayHour(12);window.w3=w2;const id='arcoLongo';ownedWeapons.add(id);ownedWeapons.add('bestaLeve');equipWeapon(id);gainAmmo('arrows','comum',60);gainAmmo('bolts','comum',20);await vaiA(-3987,306);await w2(1500);V8.arma&&V8.arma.fora&&V8.acao('bainha');await w2(1200);window.sol=()=>{V8.acao('bloquear',true);};\n/* alvo parado, a N metros na direção da câmera */\nwindow.poe=async n=>{for(const e of enemies)if(e.tst){e.dead=true;e.pos.y=-99;}V8.console.roda('criatura lobo 1');await w2(500);return enemies.length;};\nreturn [player.weapon,V8.arma&&V8.arma.fora,player.arrows,V8.console.roda.length];"
+  },
+  {
+   "n": "f1-fov60",
+   "js": "V8.acao('bloquear',true);V8.aponta=false;camPitch=.12;V8.cmd.fov=60;const f=async()=>{await w2(2500);return +camera.fov.toFixed(2);};window.R={};R.f60=await f();return R;"
+  },
+  {
+   "n": "f2-fov75",
+   "js": "V8.cmd.fov=75;const f=async()=>{await w2(2500);return +camera.fov.toFixed(2);};R.f75=await f();return R;"
+  },
+  {
+   "n": "f3-fov80",
+   "js": "V8.cmd.fov=80;const f=async()=>{await w2(2500);return +camera.fov.toFixed(2);};R.f80=await f();V8.cmd.fov=60;return R;"
+  },
+  {
+   "n": "f4-mira",
+   "js": "const f=async()=>{await w2(2500);return +camera.fov.toFixed(2);};V8.acao('bloquear');R.mira=await f();return [R,V8.aponta,V8.miraEstado()];"
+  },
+  {
+   "n": "f5-primeira",
+   "js": "const f=async()=>{await w2(2500);return +camera.fov.toFixed(2);};V8.acao('bloquear',true);V8.aponta=false;V8.poeVista(1);R.primeira=await f();return [R,V8.fp];"
+  },
+  {
+   "n": "f6-volta",
+   "js": "const f=async()=>{await w2(2500);return +camera.fov.toFixed(2);};V8.poeVista(3);R.volta=await f();return [R,V8.fp];"
+  },
+  {
+   "n": "r1-pequena",
+   "janela": [
+    960,
+    600,
+    2
+   ],
+   "t": 2500,
+   "v": "const c=renderer=>[innerWidth,innerHeight,devicePixelRatio,c0.width,c0.height];const c0=V8.renderer.domElement;const e=__barathrum73.perf.scale;return {janela:[innerWidth,innerHeight,devicePixelRatio],desenha:[c0.width,c0.height],escala:+e.toFixed(3),quer:+__barathrum73.m1PixelRatio().toFixed(4),tem:+V8.renderer.getPixelRatio().toFixed(4),qualidade:settings.quality,erros:__er.slice(0,5)};"
+  },
+  {
+   "n": "r2-tela-cheia",
+   "janela": [
+    1440,
+    900,
+    2
+   ],
+   "t": 2500,
+   "v": "const c=renderer=>[innerWidth,innerHeight,devicePixelRatio,c0.width,c0.height];const c0=V8.renderer.domElement;const e=__barathrum73.perf.scale;return {janela:[innerWidth,innerHeight,devicePixelRatio],desenha:[c0.width,c0.height],escala:+e.toFixed(3),quer:+__barathrum73.m1PixelRatio().toFixed(4),tem:+V8.renderer.getPixelRatio().toFixed(4),qualidade:settings.quality,erros:__er.slice(0,5)};"
+  },
+  {
+   "n": "r3-media",
+   "janela": [
+    1200,
+    750,
+    2
+   ],
+   "t": 2500,
+   "v": "const c=renderer=>[innerWidth,innerHeight,devicePixelRatio,c0.width,c0.height];const c0=V8.renderer.domElement;const e=__barathrum73.perf.scale;return {janela:[innerWidth,innerHeight,devicePixelRatio],desenha:[c0.width,c0.height],escala:+e.toFixed(3),quer:+__barathrum73.m1PixelRatio().toFixed(4),tem:+V8.renderer.getPixelRatio().toFixed(4),qualidade:settings.quality,erros:__er.slice(0,5)};"
+  },
+  {
+   "n": "r4-volta",
+   "janela": [
+    1440,
+    900,
+    2
+   ],
+   "t": 2500,
+   "v": "const c=renderer=>[innerWidth,innerHeight,devicePixelRatio,c0.width,c0.height];const c0=V8.renderer.domElement;const e=__barathrum73.perf.scale;return {janela:[innerWidth,innerHeight,devicePixelRatio],desenha:[c0.width,c0.height],escala:+e.toFixed(3),quer:+__barathrum73.m1PixelRatio().toFixed(4),tem:+V8.renderer.getPixelRatio().toFixed(4),qualidade:settings.quality,erros:__er.slice(0,5)};"
+  },
+  {
+   "n": "p1-antes",
+   "js": "player.pos.x+=1;await w2(1000);const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}');return {antes:s.at,pos:[+player.pos.x.toFixed(2),+player.pos.z.toFixed(2)]};"
+  },
+  {
+   "n": "p2-caiu",
+   "js": "window.__q=0;const conta=()=>{__q++;requestAnimationFrame(conta);};requestAnimationFrame(conta);await w2(600);const q0=__q,a=Date.now();window.__p0=[player.pos.x,player.pos.z,dayCycle.hour];V8.renderer.getContext().getExtension('WEBGL_lose_context').loseContext();await w2(1500);const q1=__q;dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW',key:'w',bubbles:true,cancelable:true}));await w2(1500);const s=JSON.parse(localStorage.getItem(SAVE_KEY)||'{}'),d=document.getElementById('v8placa');return {aviso:d&&d.innerText,foco:document.activeElement.textContent,lost:V8.lost,salvouNaQueda:s.at>=a,salvo:s.player&&[s.player.x,s.player.z],quadrosAntes:q0,quadrosDepois:__q-q1,andou:[player.pos.x-__p0[0],player.pos.z-__p0[1],dayCycle.hour-__p0[2]],erros:__er.slice(0,5)};",
+   "t": 1500
+  },
+  {
+   "n": "p3-clicou",
+   "js": "setTimeout(()=>document.querySelector('#v8placa button').click(),50);return 1;",
+   "t": 20000,
+   "v": "for(let i=0;i<1200&&!(window.__v8&&__v8.ready);i++)await new Promise(r=>setTimeout(r,250));await new Promise(r=>setTimeout(r,3000));return {abriu:!!(window.__v8&&__v8.ready),aviso:!!document.getElementById('v8placa'),temSave:!!readSave(),comecou:started};"
+  },
+  {
+   "n": "p4-continuou",
+   "js": "window.__er=[];addEventListener('error',e=>__er.push(e.message));window.w2=ms=>new Promise(r=>setTimeout(r,ms));document.getElementById('continueBtn').click();await w2(3000);const p=document.getElementById('pas');for(let i=0;i<1200&&p.classList.contains('on');i++)await w2(250);await w2(5000);return {comecou:started,pos:[+player.pos.x.toFixed(2),+player.pos.z.toFixed(2)],zona:player.zone,lost:V8.lost||0,erros:__er.slice(0,5)};",
+   "t": 1500
+  }
+ ]
+}
