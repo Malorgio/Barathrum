@@ -102104,7 +102104,9 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
   .fc .eb.mt5 .lz{--q:30px;top:2px}.fc .eb.mt5 b.n,body #special .fc .eb.mt5 small{left:40px}.fc .eb.mt5 b.n{font-size:15.5px;line-height:18px}body #special .fc .eb.mt5 small{top:18px;font:400 13.5px/15px Alegreya Sans,sans-serif!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   `;document.head.appendChild(css);
   const mk=id=>{const e=document.createElement('div');e.id=id;e.className='v8sente';document.body.appendChild(e);return e;},CA=mk('v8sCalor'),VE=mk('v8sVen'),op=(e,v)=>{v=v<.02?0:+v.toFixed(2);if(e.v!==v){e.v=v;e.style.opacity=v;}};
-  setInterval(()=>{if(!started)return;const p=player,d=p.dead?0:1;op(CA,d*ss(45,92,p.calor)*(1-.35*Math.min(2,corpo().tela.sede))/* a sede já deixa a vista âmbar: as duas não somam */);op(VE,d*(A.E.ven>0?.85:0));},400);
+  /* com o corpo já na tela, veneno e calor recuam até um terço: a beira é uma só (01/01/2027). beira() diz quanto dela os dois já tomam */
+  setInterval(()=>{if(!started)return;const p=player,d=p.dead?0:1,T=corpo().tela,cede=1-.35*Math.min(1,Math.max(...Object.values(T))/1.5),ve=A.E.ven>0;op(CA,d*ss(45,92,p.calor)*(1-.35*Math.min(2,T.sede))/* a sede já deixa a vista âmbar: as duas não somam */*cede*(ve?.6:1));op(VE,ve?d*.85*cede:0);},400);
+  const beira=()=>(CA.v||0)+(VE.v||0);
 
   /* ================= NA FICHA ================= o corpo fala num bloco só, que não sabe o que há em volta.
      V8.estados.bloco(topo, altura) devolve título e lista prontos; quem redesenhar a ficha chama isto onde quiser, dentro de um .fc, numa coluna posicionada de 384 px.
@@ -102118,7 +102120,7 @@ body #special .fc .eb small{position:absolute;left:56px;right:0;top:20px;font:40
     const ap=agora().length>4;f.classList.toggle('ap',ap);co.querySelectorAll('.lt').forEach((e,i)=>{e.style.top=(ap?34+i*40:34+i*58)+'px';});
     co.insertAdjacentHTML('beforeend',ap?bloco(372,370):bloco(512,232));};
   const cx=document.getElementById('specialBox');if(cx)new MutationObserver(ficha).observe(cx,{childList:true});
-  V8.estados={agora,corpo,volta,forca,bloco,ficha,LIM,FASE};
+  V8.estados={agora,corpo,beira,volta,forca,bloco,ficha,LIM,FASE};
 }
 </script>
 <script type="text/plain" data-p="89zzz10-drops-loja-profeta">/* ---------- DROPS COERENTES + LOJA DO PROFETA (30/12, branch Muse) ----------
@@ -115481,14 +115483,14 @@ html body #hx .mm .bt b{right:auto!important;left:50%!important;top:calc(100% + 
    "Reduzir movimento" para a onda de calor, a pulsação e a visão dupla; a cor e a beira continuam. */
 corpoNaTela:{
   const E=V8.estados;if(!E||!E.corpo){console.warn('corpo na tela sem estados');break corpoNaTela;}
-  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0,ferro:0},quadros:0,erro:null,pronto:false};
+  const {clamp,ss,mix}=V8,W=V8.corpoTela={liga:true,s:{frio:0,agua:0,lama:0,fome:0,sede:0,doenca:0,ferro:0},junto:0,dono:null,quadros:0,erro:null,pronto:false};
 
   /* ================= O DESENHO ================= */
   const VERT='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const FRAG=/*GLSL*/`
   varying vec2 u;
   uniform sampler2D tQ,tG,tA,tC,tR;            /* o quadro; gelo; gotas; lama, veia e rachadura; ferrugem da armadura */
-  uniform float uF,uA,uL,uH,uS,uD,uR,uT,uAsp,uMov,uAlt;
+  uniform float uF,uA,uL,uH,uS,uD,uR,uT,uAsp,uMov,uAlt,uC;      /* uC: quanto os estados dividem a tela, de 0 (um só) a 1 */
   float K(float s,float a,float b,float c){return s<1.?s*a:s<2.?mix(a,b,s-1.):mix(b,c,min(s,3.)-2.);}   /* valor em cada fase, sem degrau entre elas */
   float h1(float n){return fract(sin(n*12.9898)*43758.5453);}
   float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -115510,11 +115512,13 @@ corpoNaTela:{
       float fr=ru(u*vec2(uAsp,1.)*34.)*.55+ru(u*vec2(uAsp,1.)*11.+7.)*.45;fl=smoothstep(q+.05,q-.34,g.b)*(.35+.65*fr);br=smoothstep(q-.10,q-.42,g.b+.10*fr)*K(uF,0.,.45,1.);
       gn=vec2(texture2D(tG,u+vec2(e.x,0.)).g-texture2D(tG,u-vec2(e.x,0.)).g,texture2D(tG,u+vec2(0.,e.y)).g-texture2D(tG,u-vec2(0.,e.y)).g)*smoothstep(q,q-.10,g.r);
       d-=gn*.012;bl+=fl*K(uF,2.,4.5,7.)+smoothstep(.55,1.2,b)*K(uF,0.,2.2,3.);}
+    float li=1.-uC*clamp(gl*1.3+br*.6+fl*.5,0.,1.);                     /* onde há gelo, as outras marcas não entram: cada uma no seu canto */
     float ag=0.;vec2 an=vec2(0.);
     if(uA>.01){vec3 a=texture2D(tA,u).rgb;float q=K(uA,.34,.66,1.);ag=smoothstep(.06,.11,a.b)*smoothstep(q+.02,q-.02,a.b);an=(a.rg*2.-1.)*ag;
-      if(uA>1.02){float w=min(1.,uA-1.);vec3 f=fio(u,9.,uT*uMov,.55*w);vec3 f2=fio(u+vec2(.37,.2),15.,uT*uMov*1.25,.42*w);if(f2.z>f.z)f=f2;f.z*=smoothstep(.22,.55,b)*.6+.4;if(f.z>ag){an=f.xy;ag=max(ag,f.z);}}
+      if(uA>1.02){float w=min(1.,uA-1.);vec3 f=fio(u,9.,uT*uMov,.55*w);vec3 f2=fio(u+vec2(.37,.2),15.,uT*uMov*1.25,.42*w);if(f2.z>f.z)f=f2;f.z*=smoothstep(.22,.55,b)*.6+.4;if(f.z>ag){an=f.xy;ag=max(ag,f.z);}}float la=li*(1.-uC*.75*(1.-smoothstep(.30,.80,b)));ag*=la;an*=la;
       d-=an*vec2(1./uAsp,1.)*.060;bl+=(1.-ag)*smoothstep(.45,1.15,b)*K(uA,0.,1.8,4.5);}
     vec3 cs=vec3(0.);if(uL+uS+uD>.01)cs=texture2D(tC,u).rgb;
+    float mL=0.;if(uL>.01){float q=K(uL,.86,.50,.17);mL=smoothstep(q,q+.16,cs.r)*K(uL,.62,.88,.97)*li;li*=1.-uC*mL;}
     if(uS>.01){float w=smoothstep(.10,1.,b)*.75+.25*smoothstep(.30,-.6,p.y);
       float o=sin(u.y*74.-uT*3.1+sin(u.x*13.+uT*.9)*2.2)+.6*sin(u.y*131.-uT*4.7+u.x*21.);d+=vec2(o,.35*o)*.00135*K(uS,.55,1.5,2.1)*w*uMov;
       bl+=smoothstep(.62,1.2,b)*K(uS,0.,1.4,3.4);kdv=K(uS,0.,.10,.34)*uMov;dv=vec2(.0085+.003*sin(uT*.7),.0025*sin(uT*.53));}
@@ -115525,6 +115529,7 @@ corpoNaTela:{
     vec2 q0=clamp(u+d,.001,.999);vec3 c=texture2D(tQ,q0).rgb;
     if(bl>.35){vec2 r=vec2(1./uAsp,1.)*bl/900.;float g=h2(gl_FragCoord.xy)*6.283;mat2 M=mat2(cos(g),sin(g),-sin(g),cos(g));vec3 s=c;
       s+=texture2D(tQ,q0+M*vec2(.35,.0)*r).rgb+texture2D(tQ,q0+M*vec2(-.25,.55)*r).rgb+texture2D(tQ,q0+M*vec2(-.40,-.62)*r).rgb+texture2D(tQ,q0+M*vec2(.52,-.70)*r).rgb+texture2D(tQ,q0+M*vec2(.86,.45)*r).rgb+texture2D(tQ,q0+M*vec2(-.95,.10)*r).rgb;c=s/7.;}
+    vec3 c0=c;
     if(kdv>.01)c=mix(c,max(c*.55,.5*texture2D(tQ,q0+dv).rgb+.5*texture2D(tQ,q0-dv*.8).rgb),kdv);
     if(uD>.01){c.r=mix(c.r,texture2D(tQ,q0+ca).r,.85);c.b=mix(c.b,texture2D(tQ,q0-ca*.8).b,.85);}
     float gr=h2(gl_FragCoord.xy+floor(uT*uMov*18.)*17.3)-.5;
@@ -115537,36 +115542,38 @@ corpoNaTela:{
     if(uS>.01){float l=dot(c,vec3(.27,.60,.13));float k=K(uS,.30,.62,.86);c=mix(c,mix(c,vec3(l),.45)*vec3(1.17,1.,.735)+vec3(.030,.014,0.),k);
       float g=K(uS,.12,.32,.78);c+=g*smoothstep(mix(.34,.20,clamp(uS-2.,0.,1.)),.80,l)*vec3(.46,.37,.22);c=mix(c,c*.86+.10*vec3(1.,.83,.56),k*.6);
       float w=smoothstep(.55,1.18,b);c=mix(c,c*vec3(.70,.50,.30),w*K(uS,.18,.55,.72));
-      float ra=cs.b*smoothstep(.66,1.12,b)*K(uS,0.,.20,1.);c*=1.-.80*ra;
+      float ra=cs.b*smoothstep(.66,1.12,b)*K(uS,0.,.20,1.)*li;c*=1.-.80*ra;li*=1.-uC*min(1.,ra*1.5);
       if(uS>2.){float s=(uS-2.)*(.85+.15*sin(uT*1.7)*uMov);c+=s*.30*exp(-3.2*length(vec2(p.x*uAsp*.6,p.y-.62)))*vec3(1.,.9,.68);}}
     /* ---- doença: verde de bile, veia no canto, mancha que pulsa ---- */
     if(uD>.01){float l=dot(c,vec3(.27,.60,.13)),w=smoothstep(.22,1.12,b);c=mix(c,l*vec3(.90,.98,.56)*1.02,K(uD,.12,.24,.40)+w*K(uD,.38,.42,.42));
       float m=ru(p*vec2(uAsp,1.)*2.6+vec2(uT*.05*uMov,3.))*.6+ru(p*vec2(uAsp,1.)*6.1+9.)*.4,v=smoothstep(K(uD,1.02,.74,.50),1.26,b+(m-.5)*K(uD,.12,.42,.62)+.05*pu*K(uD,.3,1.,1.));
       c=mix(c,c*vec3(.22,.21,.10),v*K(uD,.42,.72,.90));
-      float ve=cs.g*smoothstep(.50,1.02,b+.06*pu)*K(uD,0.,.70,1.);c=mix(c,vec3(.150,.040,.045)+c*.12,ve*(.72+.28*pu));c+=gr*K(uD,.0,.030,.045);}
+      float ve=cs.g*smoothstep(.50,1.02,b+.06*pu)*K(uD,0.,.70,1.)*li;c=mix(c,vec3(.150,.040,.045)+c*.12,ve*(.72+.28*pu));c+=gr*K(uD,.0,.030,.045);}
     /* ---- água na lente ---- */
     if(uA>.01){float n2=dot(an,an);c=mix(c,c*1.22+.035,ag);c*=1.-ag*.42*smoothstep(.30,1.,n2)*smoothstep(-.2,.7,an.y);c+=ag*vec3(.93,.98,1.)*(.55*pow(max(0.,dot(normalize(vec3(an,.45)),normalize(vec3(-.42,.72,.42)))),26.)+.16*smoothstep(.35,.95,n2)*smoothstep(.1,-.8,an.y));
       float l=dot(c,vec3(.27,.60,.13));c=mix(c,vec3(l)*vec3(.94,1.,1.02),.05*uA);c*=1.-smoothstep(.55,1.25,b)*K(uA,.04,.14,.26);}
     /* ---- lama ---- */
-    if(uL>.01){float q=K(uL,.86,.50,.17),m=smoothstep(q,q+.16,cs.r)*K(uL,.62,.88,.97);float x=.75+.5*ru(u*vec2(uAsp,1.)*46.);
+    if(uL>.01){float m=mL,x=.75+.5*ru(u*vec2(uAsp,1.)*46.);
       vec3 co=mix(vec3(.122,.108,.078),vec3(.315,.280,.205),clamp(cs.r*x,0.,1.));c=mix(c,co*(.55+.75*clamp(dot(c,vec3(.33))*1.6,0.,1.)),m);
       float po=smoothstep(.72,.98,h2(floor(u*vec2(uAsp,1.)*210.)))*smoothstep(.25,.95,b)*K(uL,.16,.16,.12);c=mix(c,vec3(.34,.31,.25),po*.8);
       c=mix(c,c*vec3(.66,.61,.52),smoothstep(.45,1.2,b)*K(uL,.06,.24,.52));}
     /* ---- armadura danificada: ferrugem apagada, só nos cantos e na luz da cena. Escolha de Felipe em 31/12, depois de recusar a moldura forte e a trinca ---- */
     if(uR>.01){vec2 f=texture2D(tR,u).rg;float l=dot(c,vec3(.27,.60,.13)),ct=clamp((abs(p.x*p.y)-.42)/.5,0.,1.),q=K(uR,.17,.26,.33),v=f.r+(1.-smoothstep(0.,.35,ct))*.5;
       if(v<q+.35){vec2 r=vec2(.021,.033);float lb=.25*dot(texture2D(tQ,q0+r).rgb+texture2D(tQ,q0-r).rgb+texture2D(tQ,q0+vec2(r.x,-r.y)).rgb+texture2D(tQ,q0+vec2(-r.x,r.y)).rgb,vec3(.27,.60,.13)),lu=l*.55+lb*.45;lu=1.3*lu/(1.+1.7*lu)+.02;      /* a luz em volta, freada: a mancha não brilha no escuro nem clareia no sol */
-        c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.22,.32,.42));
-        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*lu*1.10,smoothstep(q+.07,q-.07,v)*K(uR,.46,.58,.68));}
+        c=mix(c,l*vec3(1.03,.94,.84),smoothstep(q+.30,q,v)*K(uR,.22,.32,.42)*li);
+        c=mix(c,(.12+1.30*f.g)*vec3(1.,.74,.53)*lu*1.10,smoothstep(q+.07,q-.07,v)*K(uR,.46,.58,.68)*li);}
       c*=1.-smoothstep(.6,1.3,b)*K(uR,.05,.12,.20);}
     /* ---- gelo, por cima de tudo ---- */
     if(uF>.01){float l=dot(c,vec3(.27,.60,.13));c=mix(c,l*vec3(.80,.93,1.10)+vec3(.012,.026,.045),K(uF,.24,.42,.60));c*=1.-K(uF,0.,.05,.24)*(1.-smoothstep(.2,1.,b));
       /* película leitosa, depois a pena de gelo, que brilha na nervura e deixa ver por trás */float lu=.50+.62*smoothstep(0.,.55,l);
-      c=mix(c,vec3(.62,.735,.835)*lu,fl*K(uF,.26,.40,.50));c=mix(c,vec3(.66,.775,.87)*lu,br*.55);
-      float lz=clamp(dot(gn,vec2(-.7,1.)),-1.,1.);c=mix(c,vec3(.86,.935,1.)*(lu+.14),clamp(pow(gl,.8)*K(uF,.72,.86,.92),0.,.95));c*=1.+lz*.34;c+=pow(gl,4.)*.12;}
+      c=mix(c,vec3(.62,.735,.835)*lu,fl*K(uF,.26,.40,.50)*(1.-.30*uC));c=mix(c,vec3(.66,.775,.87)*lu,br*.55*(1.-.35*uC));
+      float lz=clamp(dot(gn,vec2(-.7,1.)),-1.,1.);c=mix(c,vec3(.86,.935,1.)*(lu+.14),clamp(pow(gl,.8)*K(uF,.72,.86,.92),0.,.95)*(1.-.40*uC));c*=1.+lz*.34;c+=pow(gl,4.)*.12;}
+    /* ---- mais de um estado: o meio volta a ser o mundo e a beira não fecha em preto ---- */
+    if(uC>.01){c=mix(c,c0,uC*.55*(1.-smoothstep(.30,1.,b)));vec3 y=vec3(.27,.60,.13);c+=c0*max(0.,.42*uC-dot(c,y)/(dot(c0,y)+.002));}
     gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
   /*FIM-GLSL*/
   const vaz=(r,g,b)=>{const t=new T3.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t;};
-  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(255,128,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uAlt:{value:900}};
+  const U={tQ:{value:null},tG:{value:vaz(255,0,0)},tA:{value:vaz(128,128,0)},tC:{value:vaz(0,0,0)},tR:{value:vaz(255,128,0)},uF:{value:0},uA:{value:0},uL:{value:0},uH:{value:0},uS:{value:0},uD:{value:0},uR:{value:0},uT:{value:0},uAsp:{value:1.6},uMov:{value:1},uC:{value:0},uAlt:{value:900}};
   const mat=new T3.ShaderMaterial({uniforms:U,vertexShader:VERT,fragmentShader:FRAG,depthTest:false,depthWrite:false,toneMapped:false,fog:false}),cena=new T3.Scene(),olho=new T3.Camera(),folha=new T3.Mesh(new T3.PlaneGeometry(2,2),mat);folha.frustumCulled=false;cena.add(folha);
   let copia=null;const T0=new T3.Vector2(),Z0=new T3.Vector2();
   /* as quatro folhas chegam uma vez, quando o corpo começa a sentir alguma coisa (ou seis segundos depois de entrar no jogo) */
@@ -115574,7 +115581,7 @@ corpoNaTela:{
       U.tG.value=await abre('gelo');U.tA.value=await abre('agua');U.tC.value=await abre('corpo');U.tR.value=await abre('ferrugem');W.pronto=true;}).catch(e=>{W.erro=e.message;console.warn('corpo na tela',e);});};
   const ativo=()=>{const s=W.s;return s.frio+s.agua+s.lama+s.fome+s.sede+s.doenca+s.ferro>.02;};
   const pinta=mesmo=>{const g=renderer.getDrawingBufferSize(Z0),w=g.x,h=g.y;if(!copia||copia.image.width!==w||copia.image.height!==h){if(copia)copia.dispose();copia=new T3.FramebufferTexture(w,h);copia.minFilter=copia.magFilter=T3.LinearFilter;copia.colorSpace=T3.NoColorSpace;U.tQ.value=copia;}
-    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uR.value=s.ferro;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
+    const s=W.s;U.uF.value=s.frio;U.uA.value=s.agua;U.uL.value=s.lama;U.uH.value=s.fome;U.uS.value=s.sede;U.uD.value=s.doenca;U.uR.value=s.ferro;U.uC.value=W.junto;U.uAsp.value=w/h;U.uAlt.value=h;U.uMov.value=settings.reduceMotion?0:1;U.uT.value=(performance.now()/1000)%3600;
     if(!mesmo)renderer.copyFramebufferToTexture(T0.set(0,0),copia);
     const ac=renderer.autoClear,sa=renderer.shadowMap.autoUpdate,sn=renderer.shadowMap.needsUpdate,ar=renderer.info.autoReset;renderer.autoClear=false;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=false;renderer.info.autoReset=false;
     try{V8.renderCru.call(renderer,cena,olho);}finally{renderer.autoClear=ac;renderer.shadowMap.autoUpdate=sa;renderer.shadowMap.needsUpdate=sn;renderer.info.autoReset=ar;}W.quadros++;};
@@ -115584,9 +115591,17 @@ corpoNaTela:{
 
   /* ================= QUANTO DE CADA UM ================= a fase muda por limite; a imagem vai atrás devagar, sem degrau */
   W.repinta=()=>pinta(true);/* só para as fotos de teste: outro estado sobre o mesmo quadro */
-  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const C=E.corpo(),s=W.s,vivo=player.dead?0:1;for(const k in s){const a=vivo*(C.tela[k]||0),v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* a armadura cede de uma vez */}
+  /* Regra de Felipe em 01/01/2027: estados empilhados não podem quebrar a imersão. É a mesma do som, um dono só.
+     O dono é o mais forte; no empate, a ordem de VEZ. Acompanhado, ele cede um pouco; o segundo nunca passa do desenho da fase 1 e os outros, um resto de cor. Sozinho, nada muda.
+     Água e lama contam como um. fora: o que também pinta a beira e não passa por aqui (dor, veneno, calor). O número certo de cada um continua na ficha. */
+  const VEZ={doenca:.05,frio:.04,sede:.03,fome:.02,agua:.01,ferro:0},PARTE=[[1,3],[.45,1],[.28,.75],[.18,.45]];
+  W.reparte=(t,fora=0)=>{const q={};for(const k in W.s){const g=k==='lama'?'agua':k;q[g]=Math.max(q[g]||0,t[k]||0);}
+    const pesa=k=>q[k]+VEZ[k]+(k===W.dono?.15:0)/* quem manda só passa a vez a quem for claramente pior */,L=Object.keys(q).filter(k=>q[k]>.02).sort((a,b)=>pesa(b)-pesa(a));W.dono=L[0]||null;let soma=fora;for(const k of L.slice(1))soma+=Math.min(1,q[k]);const junto=L.length?Math.min(1,soma/1.5):0,r={};
+    for(const k in W.s){const g=k==='lama'?'agua':k,i=Math.min(L.indexOf(g),3),v=t[k]||0;r[k]=i<0?0:i?Math.min(v*PARTE[i][0],PARTE[i][1]):v*(1-.22*junto);}return{s:r,junto};};
+  const beira=()=>clamp((player.pain||0)/100,0,1)+(V8.estados.beira?V8.estados.beira():0);
+  let desde=0;const segue=dt=>{if(!started)return;desde+=dt;const s=W.s,vivo=player.dead?0:1,P=W.reparte(E.corpo().tela,beira());W.junto+=(P.junto-W.junto)*Math.min(1,dt*.7);if(W.junto<.004)W.junto=0;for(const k in s){const a=vivo*P.s[k],v=s[k];s[k]=Math.abs(a-v)<.004?a:v+(a-v)*Math.min(1,dt*(a>v?k==='ferro'?2.2:.55:.9));/* a armadura cede de uma vez */}
     if(!pedindo&&(desde>6||ativo()))pede();};
-  W.ja=()=>{const C=E.corpo();for(const k in W.s)W.s[k]=C.tela[k]||0;pede();};/* testes e console: sem esperar a imagem chegar */
+  W.ja=()=>{const P=W.reparte(E.corpo().tela,beira());Object.assign(W.s,P.s);W.junto=P.junto;pede();};/* testes e console: sem esperar a imagem chegar */
   {const o=V8.tickWorld;V8.tickWorld=function(dt){o(dt);segue(Math.min(dt,.2));};}
   /* ================= O QUE SE OUVE =================
      Regra de Felipe em 31/12: o som ilustra o estado e não cansa. Um sinal quando a fase piora; depois, só de vez em quando, e cada vez mais raro enquanto nada muda.
