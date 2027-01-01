@@ -107,7 +107,7 @@ V8.molde('cacador',COPIA=>{
       else if((this.cego+=dt)>.9)this.muda();},
     /* mira até um instante antes de soltar; dali em diante a flecha vai para onde o jogador ia */
     atira(cl,dt){const o=MOV[cl],f=o.fl,t=this.t;if(t<f.solta-.12)this.gira(this.yaw+this.ang(),t<f.noca?230:95,dt);else if(!this.feito.mira){this.feito.mira=1;const d=this.dist(),T=d*RG/VEL,k=cl==='aviso'?0:.7;this.mira=V(player.pos.x+(player.vel?player.vel.x:0)*(T+.12)*k,0,player.pos.z+(player.vel?player.vel.z:0)*(T+.12)*k);}
-      if(t>=f.noca&&!this.feito.corda){this.feito.corda=1;this.som('torce',{v:.5,rate:1.5,ref:9,prio:2,legenda:cl==='aviso'?'':'uma corda se estica'});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}
+      if(t>=f.noca&&!this.feito.corda){this.feito.corda=1;this.som('torce',{v:.5,rate:1.5,ref:9,prio:2});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}
       if(t<f.solta||this.feito.solta)return;this.feito.solta=1;const c=this.C;c.livre={};poseA(c,o.f(f.solta-1e-3));this.C.g.updateMatrixWorld(true);const p0=c.g.localToWorld(c.arq.fio.clone()),al=this.mira;
       if(cl==='aviso'){const d=H(al.x-p0.x,al.z-p0.z),k=Math.max(.45,1-1.9/d);al.set(mix(p0.x,al.x,k),0,mix(p0.z,al.z,k));al.y=chao(al.x,al.z)-.02;}else al.y=chao(al.x,al.z)+(V8.agachado?.80:1.18);
       /* o corpo não acompanhou: a flecha sai por onde o arco aponta */const D=H(al.x-p0.x,al.z-p0.z),q=Math.atan2(al.x-p0.x,al.z-p0.z),er=clamp(volta(q-this.yaw),-.16,.16),erro=cl==='aviso'?0:(Math.random()-.5)*.012;al.x=p0.x+Math.sin(this.yaw+er+erro)*D;al.z=p0.z+Math.cos(this.yaw+er+erro)*D;
