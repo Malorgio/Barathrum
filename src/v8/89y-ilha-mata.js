@@ -235,7 +235,7 @@
   const Q=new THREE.Quaternion(),E_=new THREE.Euler(),M_=new THREE.Matrix4(),P_=V(0,0,0),S_=V(1,1,1);
   function gera(a,b){const r=rnd((a+400)*977+(b+400)*331+17),x0=a*T,z0=b*T,q={a,b,k:{},arv:[],ob:[]};
     if(I.costa(x0+T/2,z0+T/2)<-60)return q;const RC=recanto(a,b),velha=I.tn(x0+T/2,z0+T/2)<.02&&I.costa(x0+T/2,z0+T/2)>420&&I.cordK(x0+T/2,z0+T/2)<=0;if(velha&&!RC)return q;
-    const poe=(id,x,y,z,sx,sy,ry,rx=0,rz=0,raio=0)=>{
+    const poe=(id,x,y,z,sx,sy,ry,rx=0,rz=0,raio=0)=>{if(V8.derradeira&&V8.derradeira.noAdro(x,z))return;/* o adro murado de Derradeira é limpo: o sorteio segue, a peça não entra */
       /* pedra grande na encosta: apoiada pelo centro, a borda de baixo ficava no ar. Mede o chão em volta, afunda o que falta; em paredão que não segura pedra ela não fica */
       if(sx>.4&&/^(n:)?(boulder|rock_moss)/.test(id)){const c=CORPO[id],cai=V8.assenta(x,z,Math.max(.3,(c?c[0]:.8)*sx*.85));if(cai<0)return;y-=cai;}
       (q.k[id]||(q.k[id]=[])).push(M_.compose(P_.set(x,y,z),Q.setFromEuler(E_.set(rx,ry,rz,'YXZ')),S_.set(sx,sy,sx)).toArray());if(raio){const c=CORPO[id];q.ob.push(c?{x,z,r:c[0]*sx,h:y+c[1]*sy}:{x,z,r:raio});}};

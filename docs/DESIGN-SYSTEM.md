@@ -68,14 +68,17 @@ Escala de 4: `--b-e1` 4, `--b-e2` 8, `--b-e3` 12, `--b-e4` 16, `--b-e5` 24, `--b
 
 Mesmo peso, mesma luz (de cima à esquerda), mesmo enquadramento (o objeto ocupa 82 a 86 % da casa), sem emoji, sem pictograma chapado. Casa vazia não mostra glifo (o × da munição e a cruzinha da segunda mão saíram da barra).
 
-### Figuras do minimapa (aprovadas por Felipe em 31/12/2026, com a cidade conhecida presa na borda)
+### Figuras do minimapa (aprovadas por Felipe em 01/01/2027)
 
-Desenho em `src/v8/89zzv-icones-mapa.js`; quem cola é `src/v8/89zzv-minimapa.js`. Folha: `previas/minimapa-icones/`.
+Desenho em `src/v8/89zzv-icones-mapa.js`; quem cola é `src/v8/89zzv-minimapa.js`. Folha: `previas/minimapa-icones/4-folha-entalhe.jpg`.
 
-- Casa de 32 × 32, contorno escuro de 3,6, luz de cima à esquerda, cor apagada (o vivo fica para fogo e perigo).
-- A silhueta diz o que é, sem depender da cor: folha, toras, pedra, peixe, caveira, arco, muro com torres, capuz.
-- Tamanho em u (1 u = 1 px na janela de 900): recurso 16, inimigo 16, em luta 20, chefe 23, masmorra 19, cidade 23, gente 18.
-- Cada figura é pintada uma vez por tamanho e guardada; no quadro, só `drawImage`. Figura nova entra na lista `F` e em `LADO`.
+- Peça entalhada em osso, sem placa e sem vermelho: cheia, luz de cima à esquerda, detalhes em sulcos escuros, contorno escuro de 2,6 em 24.
+- Oito figuras: banca, masmorra, fogueira, cidade, estalagem, poço, coletável e ameaça.
+- Coletável é uma figura só, em cinza, para planta, lenha, minério e peixe.
+- Inimigo não aparece um a um: os que andam a menos de 18 m uns dos outros são um grupo, marcado no meio por uma ameaça. Longe demais, a ameaça encosta na borda.
+- Gente, montaria, porta comum e chefe não aparecem no minimapa.
+- Tamanho em u (1 u = 1 px na janela de 900): coletável 19, banca, fogueira e poço 20, masmorra, estalagem e ameaça 21, cidade 24.
+- Cada figura é pintada uma vez por tamanho e guardada; no quadro, só `drawImage`.
 - O mapa do M é outra mão: tinta em pergaminho (`89zb-carta.js`). Não usa estas figuras.
 
 ## Texto
