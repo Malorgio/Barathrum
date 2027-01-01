@@ -44,7 +44,7 @@
       if(id>=20000.0){dp.xy=uOl*(id-20000.0)*0.01;return;}
       if(id>=${NC}.0){float g=uPu.y;if(id>=${NC+NM}.0){id-=${NM}.0;sx=-1.0;g=uPu.x;}if(g<0.01)return;dp=texelFetch(uExT,ivec2(int(id),0),0).xyz*g;dn=texelFetch(uExT,ivec2(int(id),${NE}),0).xyz*g;dp.x*=sx;dn.x*=sx;dp*=uExK;return;}
       for(int i=0;i<4;i++){float w=uExW[i];if(w>0.004){int r=int(uExI[i]+0.5);dp+=texelFetch(uExT,ivec2(int(id),r),0).xyz*w;dn+=texelFetch(uExT,ivec2(int(id),r+${NE}),0).xyz*w;}}dp*=uExK;}`;
-  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uAnd:{value:0},uRo:{value:new THREE.Vector4(.027,.03,0,.5)},uCic:{value:[0,1,2].map(()=>new THREE.Vector4(9,9,9.1,9))},uCiw:{value:[0,1,2].map(()=>new THREE.Vector2())},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
+  V8.H.uni=()=>({uExT:{value:exT},uExI:{value:new THREE.Vector4()},uExW:{value:new THREE.Vector4()},uPu:{value:new THREE.Vector2()},uOl:{value:new THREE.Vector2()},uExK:{value:1},uAnd:{value:0},uPano:{value:new THREE.Vector3()},uRo:{value:new THREE.Vector4(.027,.03,0,.5)},uCic:{value:[0,1,2].map(()=>new THREE.Vector4(9,9,9.1,9))},uCiw:{value:[0,1,2].map(()=>new THREE.Vector2())},uPele:{value:V8.H.pele.h},uPm:{value:V8.H.pele.hm},uFios:{value:V8.H.fios}});
 
   /* ---- regiões do rosto, lidas uma vez na forma base ---- */
   const ol=H.med.HJ.olho,reg=new Uint8Array(NC),RG=V8.H.RG={lab:1,sob:2,pal:3,bar:4,dente:5,ore:6};

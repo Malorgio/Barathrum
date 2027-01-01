@@ -19,7 +19,9 @@
     const ag=o.ag||0,eu=o.eu?1-ag:0,E=V8.postura(k,o,dt);
     const mi=k===P&&V8.espelho?-1:1;/* o corpo do jogador é desenhado no espelho (89zzq): o lado e a curva entram trocados */const J=k.J,m=k.m8,g=k.g,S=k.gs||(k.gs={ph:Math.random(),v:0,dx:0,dz:1,lean:0,yaw:o.yaw,t:Math.random()*9,by:0,turn:0,sit:0});
     const sc=g.scale.y||1,sp=Math.hypot(o.vx,o.vz)/sc,e=1-Math.exp(-dt*10);
-    S.v+=(sp-S.v)*e;S.t+=dt;if(k.ex&&k.ex.uAnd)k.ex.uAnd.value+=(S.v-k.ex.uAnd.value)*(1-Math.exp(-dt*5));/* o pano chega atrasado */const v=S.v,/* cr: 0 no passo ligeiro, 1 na corrida de verdade; er: tudo que é só do jogador correndo */cr=(S.cr=(S.cr||0)+clamp((o.corre?1:0)-(S.cr||0),-dt/.38,dt/.30))*ss(4.6,6.6,v)*eu,mv=ss(0.06,0.7,v),run=ss(3.4,5.8,v),sy=Math.sin(o.yaw),cy=Math.cos(o.yaw);
+    S.v+=(sp-S.v)*e;S.t+=dt;if(k.ex&&k.ex.uAnd)k.ex.uAnd.value+=(S.v-k.ex.uAnd.value)*(1-Math.exp(-dt*5));/* o pano chega atrasado */
+    if(k.ex&&k.ex.uPano){/* três molas: lado, giro e frente. Seguem a aceleração do corpo, passam um pouco do ponto e assentam em menos de um segundo */const M=S.mo||(S.mo=[0,0,0,0,0,0]),fq=[clamp(-S.turn*S.v*.010,-.09,.09),clamp(-S.turn*.045,-.16,.16),clamp(-(S.ac||0)*S.dz*.011,-.11,.11)],hh=Math.min(dt,.033);for(let i=0;i<3;i++){M[i+3]+=((fq[i]-M[i])*95-M[i+3]*6.2)*hh;M[i]=clamp(M[i]+M[i+3]*hh,-.2,.2);}k.ex.uPano.value.set(M[0],M[1],M[2]);}
+    const v=S.v,/* cr: 0 no passo ligeiro, 1 na corrida de verdade; er: tudo que é só do jogador correndo */cr=(S.cr=(S.cr||0)+clamp((o.corre?1:0)-(S.cr||0),-dt/.38,dt/.30))*ss(4.6,6.6,v)*eu,mv=ss(0.06,0.7,v),run=ss(3.4,5.8,v),sy=Math.sin(o.yaw),cy=Math.cos(o.yaw);
     if(sp>0.15){const lx=mi*(o.vx*cy-o.vz*sy)/sc/sp,lz=(o.vx*sy+o.vz*cy)/sc/sp;S.dx+=(lx-S.dx)*e;S.dz+=(lz-S.dz)*e;}
     let dy=o.yaw-S.yaw;while(dy>Math.PI)dy-=TAU;while(dy<-Math.PI)dy+=TAU;S.yaw=o.yaw;S.turn+=(clamp(mi*dy/Math.max(dt,0.004),-6,6)-S.turn)*(1-Math.exp(-dt*6));
     /* GUARDA: arma na mão é joelho dobrado, ombro do escudo à frente, passo curto. Entra depressa e sai devagar, quando a arma volta ao lugar.
@@ -31,6 +33,8 @@
     const s1=Math.sin(TAU*ph),c1=Math.cos(TAU*ph),s2=Math.sin(TAU*2*ph),c2=Math.cos(TAU*2*ph);
     /* arrancada, freada e curva: o corpo inclina antes, e devolve depois */
     S.ac=(S.ac||0)+(clamp((sp-(S.vp??sp))/Math.max(dt,0.004),-14,14)-(S.ac||0))*(1-Math.exp(-dt*7));S.vp=sp;const arr=eu*clamp(S.ac*0.022,-0.17,0.20),cur=eu*clamp(S.turn*v*0.010,-0.17,0.17);
+    /* nada começa nem para junto: a bacia sente a arrancada primeiro, o tronco um pouco depois, o braço por último. Na curva é o contrário: a cabeça olha antes e a bacia chega no fim */
+    const seg=(n,q,t)=>S[n]=(S[n]||0)+(q-(S[n]||0))*(1-Math.exp(-dt/t)),ac0=clamp(S.ac*S.dz*.020,-.13,.13)*(1-eu*run)*(1-ag*.6),acT=seg('acT',ac0,.11),acB=seg('acB',acT,.13),gi0=clamp(S.turn*.055,-.24,.24)*(1-ag*.4),giC=seg('giC',gi0,.05),giT=seg('giT',gi0,.14),giB=seg('giB',giT,.12);
     /* bacia */
     /* repouso: o peso passa de uma perna para a outra, para e volta; o peito enche mais depressa do que esvazia */
     const idle=1-mv,sh0=Math.sin(S.t*0.36+Math.sin(S.t*0.13)*1.4),shift=sh0*(1.5-0.5*sh0*sh0)*idle,bw=S.t*(1.45+w*0.35),br=Math.sin(bw+0.35*Math.sin(bw)),olha=(Math.sin(S.t*0.23)+0.5*Math.sin(S.t*0.61+1.7))*idle;
@@ -58,6 +62,7 @@
     const lean=mix(mv*(0.035+0.02*v)*S.dz+run*0.06,mix(.125,.235,cr)*S.dz,er)+w*0.03;S.lean+=(lean-S.lean)*e;
     k.hips.position.set(shift*0.046-s1*0.016*mv*(1-run),hy-(o.av?Math.abs(o.av)*.22:0),o.av||0);
     k.hips.rotation.set(S.lean*0.35+arr*0.4+ag*0.26,-s1*0+c1*(0.10+run*0.10)*mv*S.dz*mix(E.quad,1,run),(shift*0.058+s1*0.045*mv*(1-run*0.4))*E.quad+clamp(S.turn*0.012*v*0.3,-0.12,0.12)+cur*0.45);
+    if(!o.atk&&!o.roll){k.hips.rotation.x+=ac0*.45;k.hips.rotation.y-=giT*.35;}
     if(gu>0&&!o.atk){k.hips.rotation.y+=gu*0.24*(1-mv*0.5);k.hips.rotation.x+=gu*0.025;k.hips.position.z+=gu*0.015;}if(fe>0)k.hips.rotation.z-=fe*0.035;
     k.hips.updateMatrix();_q.copy(k.hips.quaternion).invert();
     const A=[[k.legL,J.kneeL,J.ankleL],[k.legR,J.kneeR,J.ankleR]];
@@ -70,6 +75,7 @@
       k.torso.rotation.set(S.lean*0.40+br*(0.012+0.016*idle)*(1-mv*0.5)*(1+1.8*(o.cansa||0))+(o.stoop||0)+arr*0.3+ag*0.26+0.16*(o.cansa||0)*idle,-c1*(0.09+run*0.10*(1+0.7*eu))*mv*S.dz*(1-0.5*ag)+olha*(0.045+0.10*ag),-k.hips.rotation.z*0.45+cur*0.35);
       /* porte: peito aberto, ombro atrás, queixo no horizonte */const po=(k.porte??(k.porte=k.spec8&&(k.spec8.player?1:k.spec8.vida?.75:0)||0))*(1-ag)*(1-fe)*(1-fq)*(1-.7*run)*(1-.6*(o.cansa||0));if(po>0){k.torso.rotation.x-=po*.060;k.waist.rotation.x-=po*.018;}
       {const h=(1-.6*run)*(1-.7*ag);k.torso.rotation.x+=E.tronco*.62*h;k.waist.rotation.x+=E.tronco*.38*h;if(k.neck)k.neck.rotation.x+=(E.cabeca-E.tronco*.55)*h;/* o olhar volta ao horizonte */}
+      k.waist.rotation.x+=acT*.25;k.torso.rotation.x+=(acT-ac0*.35)*.45;k.waist.rotation.y+=giT*.15;k.torso.rotation.y+=giC*.30;if(k.neck){k.neck.rotation.y+=giC*.75;k.neck.rotation.x-=(ac0*.45+acT*.55)*.6;}
       k.ombroAlto=clamp(E.ombro+fr*.17+fe*.05+ag*.07-(o.cansa||0)*.05+br*.012*(1+2*(o.cansa||0)),-.10,.26);
       const lag=Math.cos(TAU*ph-0.35),sw=(0.30+run*0.42)*ss(0,1.6,v)*S.dz*mix(E.braco,1,run*.7),tj=k.spec8&&k.spec8.traje,out=0.075+E.fora+w*0.06+(dwarf?0.10:0)+(tj?tj.corpo==='vestido'?0.11:tj.corpo==='habito'?0.07:0.03:0);
       if(o.cold){k.armL.rotation.set(-0.62,0.35,0.30);k.armR.rotation.set(-0.62,-0.35,-0.30);J.elbowL.rotation.set(-1.75,0,0.35);J.elbowR.rotation.set(-1.75,0,-0.35);}
@@ -78,6 +84,8 @@
         if(o.block){k.armR.rotation.set(-1.05,0.0,-0.42);J.elbowR.rotation.set(-1.25,0,0);k.armL.rotation.set(-0.95,0.25,0.12);J.elbowL.rotation.set(-1.45,0,0.35);k.torso.rotation.y=0.30;}
         else if(!o.charge){const c=o.carry||0;k.armR.rotation.set(-lag*sw*(1-c*0.5)+0.04-run*0.10-c*0.30+idle*(-shift*0.04-br*0.018),0,out+run*0.08+idle*(0.012+br*0.016));J.elbowR.rotation.set(-(0.24+E.cotov+run*0.95+c*0.5)-Math.max(0,lag)*0.35*mv-br*0.01,0,-0.05-run*0.14);}
         if(o.light){k.armL.rotation.set(-1.15+lag*0.06,0,-0.22);J.elbowL.rotation.set(-0.85,0,0.10);}}
+      /* o braço solto fica para trás na arrancada e passa à frente na freada */
+      if(!o.block&&!o.charge&&!o.cold){const h=(1-gq)*(1-ag);if(!o.light){k.armL.rotation.x+=(acB*1.5+giB*.35)*h;k.armL.rotation.z-=Math.abs(giB)*.10*h;J.elbowL.rotation.x-=Math.max(0,-acB)*.9*h;}k.armR.rotation.x+=(acB*1.5-giB*.35)*h;k.armR.rotation.z+=Math.abs(giB)*.10*h;}
       /* corrida: cotovelo fechado, a mão sobe até o peito e o cotovelo passa atrás das costelas. Arma na mão direita encurta esse braço */
       if(eu*run>0&&!o.block&&!o.charge&&!o.cold){const h=er,am=mix(.56,1.02,cr),q=(a,x,y,z)=>a.rotation.set(mix(a.rotation.x,x,h),mix(a.rotation.y,y,h),mix(a.rotation.z,z,h)),r=o.livre?1:0.58;
         if(!o.light){q(k.armL,mix(.10,.12,cr)+lag*am*S.dz,mix(.08,.16,cr),-out-0.10-Math.max(0,-lag)*0.10);q(J.elbowL,mix(-1.38,-1.66,cr)+lag*mix(.18,.36,cr),0,0.30);}

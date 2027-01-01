@@ -1,6 +1,6 @@
 """Prova do esqueleto: python3 gera.py saida.json grupo[,grupo...]
 grupos: medida (tabela por povo e sexo) · povo (frente, lado e costas) · passo (andar, correr, parar, virar) · guarda (arma guardada e sacada)
-        golpe · arma (armaduras) · junta (dobras de perto) · estado (carga, doença, frio, ferida) · oficio
+        golpe · arma (armaduras) · junta (dobras de perto) · cabeca (cabeças novas no corpo) · estado (carga, doença, frio, ferida) · oficio
         video-passo, video-luta (quadro a quadro; monta.swift faz o filme) · peso (draw calls e triângulos)
 O tempo é simulado (relogio/quadro): a foto sai igual em máquina rápida ou lenta."""
 import json, sys
@@ -25,7 +25,7 @@ window.solta=()=>{for(const k in keys)keys[k]=false;player.vel.set(0,0,0);};wind
 window.TR={alder:{povo:'alder',corpo:'tunica',cor:[.13,.12,.07],manga:[.30,.26,.19],calca:[.08,.07,.055],camisa:[.32,.29,.22],longa:1.2,lama:.25},aure:{povo:'aure',corpo:'tunica',cor:[.20,.035,.05],manga:[.45,.40,.31],calca:[.16,.15,.09],camisa:[.45,.40,.31],longa:1.25,fita:[.50,.40,.20],lama:.04},hrafir:{povo:'hrafir',corpo:'tunica',cor:[.045,.075,.135],manga:[.34,.31,.24],calca:[.07,.065,.06],camisa:[.34,.31,.24],longa:1.3,fita:[.36,.30,.19],pele:1,lama:.1},rugl:{povo:'rugl',corpo:'tunica',cor:[.10,.095,.09],manga:[.16,.15,.135],calca:[.05,.047,.045],camisa:[.2,.19,.17],longa:1.15,avental:'couro',pele:1,lama:.3},ukhur:{povo:'ukhur',corpo:'tunica',cor:[.36,.20,.065],manga:[.42,.37,.27],calca:[.38,.33,.24],camisa:[.42,.37,.27],longa:1.2,sand:1,bufante:1,lama:.08}};
 window.AP={alder:[0xd09c77,0x4a3220],aure:[0xc39a7c,0x2a1d14],hrafir:[0xd09c77,0x6b4a2c],rugl:[0xc39a7c,0x7a3f22],ukhur:[0x6d4a36,0x17120e]};
 const _ps=V8.playerSpec;V8.playerSpec=()=>{const s=_ps();if(window.__tr){s.armor='';s.traje=window.__tr;s.helm=0;s.hood=0;s.bare=0;s.ferida=0;s.rag=0;}return s;};
-window.veste=async(povo,sexo,armor)=>{window.__tr=armor?null:TR[povo];if(armor){V8.dar('a:'+armor,1);equipArmor(armor);}else if(player.armor!=='couro'){V8.dar('a:couro',1);equipArmor('couro');}Object.assign(player.appearance,{povo,sex:sexo,skin:AP[povo][0],hairColor:AP[povo][1],face:'sereno',scar:'nenhuma',age:'adulto',build:'normal',beard:sexo==='feminino'||povo==='ukhur'?'nenhuma':'curta',hair:sexo==='feminino'?'coque':'curto'});applyAppearance();await w2(500);};
+window.veste=async(povo,sexo,armor)=>{window.__tr=armor?null:TR[povo];if(armor){V8.dar('a:'+armor,1);equipArmor(armor);}else if(player.armor!=='couro'){V8.dar('a:couro',1);equipArmor('couro');}Object.assign(player.appearance,{povo,sex:sexo,skin:AP[povo][0],hairColor:AP[povo][1],face:'sereno',scar:'nenhuma',age:'adulto',build:'normal',beard:sexo==='feminino'||povo==='ukhur'?'nenhuma':'curta',hair:sexo==='feminino'?'coque':'curto'});player.appearance.rosto=window.__rosto&&(window.__rosto[0]==='h')===(sexo!=='feminino')?window.__rosto:sexo==='feminino'?'r2':'h1';applyAppearance();if(V8.cabeca)for(let i=0;i<120&&V8.cabeca.nome!==player.appearance.rosto;i++)await w2(100);await w2(500);};
 await veste('alder','masculino');return [started,+X0.toFixed(0),+Z0.toFixed(0),P.g.scale.x]"""
 P = [{'js': INI, 't': 1500}]
 def folha(nome, js): P.append({'js': 'limpa();' + js + ';mostra();return __er.slice(0,4)', 't': 250, 'n': nome})
@@ -67,6 +67,11 @@ if 'video-luta' in grupos:
 if 'arma' in grupos:
     for n, an in (('frente', .45), ('costas', 2.7)):
         folha('armadura-' + n, "window.__an=%s;await guarda();for(const s of %s)for(const a of['couro','malha','peitoral','placa','completa']){await veste('alder',s,a);await w2(300);await tira(a+' '+s[0],5,2);}" % (an, SEXOS))
+if 'cabeca' in grupos:
+    for nome, L in (('homens', ['h1', 'h2', 'h3', 'h4']), ('mulheres', ['r2', 'l2', 'r4', 'r7'])):
+        folha('cabeca-' + nome, "window.__f=16;window.__d=3.6;window.__o=()=>P.head;window.__y=-.02;window.__h=.06;await guarda();for(const n of %s){window.__rosto=n;await veste(n==='r4'||n==='h3'?'ukhur':'alder',n[0]==='h'?'masculino':'feminino');for(const a of[0,.8,1.57,2.5,3.14]){window.__an=a;await w2(250);await tira(n+' '+a,5,4);}}window.__rosto=null" % json.dumps(L))
+    folha('cabeca-veste', "window.__f=16;window.__d=3.6;window.__o=()=>P.head;window.__y=-.02;window.__h=.06;for(const [n,ar] of[['h1','malha'],['h4','placa'],['l2','couroBatido'],['r2','completa']]){window.__rosto=n;await veste('alder',n[0]==='h'?'masculino':'feminino',ar);for(const a of[0,.8,1.57,3.14]){window.__an=a;await w2(250);await tira(n+' '+ar,4,4);}}window.__rosto=null")
+    P.append({'js': "window.__f=20;window.__d=0;window.__o=null;window.__y=.93;window.__h=.25;return [V8.cabeca&&V8.cabeca.nome,__er]", 't': 100})
 if 'junta' in grupos:
     folha('junta', r"""await veste('alder','masculino','trapos');await guarda();const J=P.J,poses={};window.__f=20;
 const _p=V8.poseAll;let po=null;V8.poseAll=function(d){_p(d);if(po){P.g.scale.x=Math.abs(P.g.scale.x);for(const b of[P.hips,P.waist,P.torso,P.neck,P.head,P.armL,P.armR,J.elbowL,J.elbowR,J.wristL,J.wristR,P.legL,P.legR,J.kneeL,J.kneeR,J.ankleL,J.ankleR])b.rotation.set(0,0,0);P.hips.position.set(0,P.m8.hips,0);po();P.g.updateMatrixWorld(true);}};
