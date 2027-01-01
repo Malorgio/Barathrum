@@ -1,4 +1,3 @@
 raros-armas-a
 raros-armas-b
-raros-armaduras
 raros-adornos
