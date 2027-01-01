@@ -10,7 +10,9 @@ for k, c, n in re.findall(r"(\w+):\['([^']+)','([^']+)'\]", s[s.index('const PAR
 ORDEM = ['torre', 'horreos', 'oratorio', 'lacustre', 'turfa', 'casaturfa', 'anel', 'igreja', 'kulla', 'stecci',
          # segunda e terceira levas (31/12/2026)
          'torrep', 'garran', 'banidos', 'laje', 'patio', 'juizo', 'salina', 'desertor', 'sede', 'cavaleiro', 'cavada', 'cincotorres', 'tora', 'gadofora', 'imposto',
-         'torrec', 'celas', 'cruz', 'broch', 'espelho', 'filas', 'colunas', 'cisterna', 'estaca', 'pavilhao', 'debaixo', 'ermida']
+         'torrec', 'celas', 'cruz', 'broch', 'espelho', 'filas', 'colunas', 'cisterna', 'estaca', 'pavilhao', 'debaixo', 'ermida',
+         # os seis ajustados (01/01/2027)
+         'janelas', 'rocha', 'ferrolhos', 'cones', 'cai', 'hortafria']
 L = [l for l in ORDEM if os.path.exists(A + 'europa-%s.json' % l)]
 for f in glob.glob(D + '*/*'):
     if not f.startswith(D + 'fotos/'): os.remove(f)  # as fotos já feitas ficam: refazer muda o arquivo sem mudar a foto

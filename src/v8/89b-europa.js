@@ -51,7 +51,8 @@
   /* ---- nome, e o que se lê ---- */
   const NOME={torre:'Torre do Sino Torto',horreos:'Aldeia dos Celeiros Altos',oratorio:'Capela do Barco Virado',lacustre:'Povoado da Estaca Baixa',turfa:'Estrada de Tábua',casaturfa:'Casa da Fumaça Baixa',anel:'O Anel Vazio',igreja:'Igreja do Machado',kulla:'Kulla dos Dremi',stecci:'Campo dos Sem-Povo',
     torrec:'Torre dos Corvos',celas:'Celas da Ilhota',cruz:'Cruz das Três Estradas',broch:'Torre Sem Porta',espelho:'Pedra do Espelho',filas:'As Filas e o Corredor',colunas:'Igreja das Colunas Emprestadas',cisterna:'Aldeia da Cisterna',estaca:'Morro da Estaca',pavilhao:'Pavilhão do Rei Nenhum',debaixo:'Aldeia Debaixo da Pedra',ermida:'Ermida dos Dois Lados',
-    torrep:'Torre Partida',garran:'Anel dos Garran',banidos:'Ilha dos Banidos',laje:'A Laje',patio:'Pátio dos Mortos',juizo:'Parede do Juízo',salina:'Salina do Fundo',desertor:'Degraus do Desertor',sede:'Celas do Vale da Sede',cavaleiro:'O Cavaleiro',cavada:'Cidade Cavada',cincotorres:'As Cinco Torres',tora:'Aldeia da Tora',gadofora:'Igreja do Gado Fora',imposto:'Praça do Imposto'};
+    torrep:'Torre Partida',garran:'Anel dos Garran',banidos:'Ilha dos Banidos',laje:'A Laje',patio:'Pátio dos Mortos',juizo:'Parede do Juízo',salina:'Salina do Fundo',desertor:'Degraus do Desertor',sede:'Celas do Vale da Sede',cavaleiro:'O Cavaleiro',cavada:'Cidade Cavada',cincotorres:'As Cinco Torres',tora:'Aldeia da Tora',gadofora:'Igreja do Gado Fora',imposto:'Praça do Imposto',
+    janelas:'Encosta das Janelas',rocha:'Rocha do Império',ferrolhos:'Aldeia dos Treze Ferrolhos',cones:'Fazenda dos Cones',cai:'Aldeia que Cai',hortafria:'Mosteiro da Horta Fria'};
   /* x, z, alcance, convite, título, texto */
   const LER={
     torre:[[9.4,7.6,2.6,'Ler a cruz','A cruz alta','Quatro cenas. Os três que trouxeram o sino. O ano da febre. Dois homens jurando. Um cavaleiro que vai embora.'],
@@ -104,6 +105,12 @@
     laje:[[-8,5.6,2.4,'Olhar a fenda','O poço da fenda','A água fica escondida numa rachadura da pedra. Só acha quem já sabe, ou quem segue os panos.'],
       [3,-1,2.8,'Olhar o portal','Mais velho que a estrada','Três pedras de pé e uma deitada por cima. Ninguém lembra quem fez, e todo mundo desvia a estrada dele.']],
     patio:[[2.4,13.3,3,'Olhar o arco','A vila mudou','A vila se mudou para perto da estrada. Os mortos ficaram aqui, e alguém ainda escreve o nome deles nas caixas.']],
+    janelas:[[4,6,4,'Olhar o lago','As casas de baixo','As pontas dos telhados ainda aparecem na água. Cada casa aqui em cima tem uma janela fechada com cal, virada para elas.']],
+    rocha:[[-64,-2,3.5,'Olhar a subida','A Rocha do Império','Uma passagem só, setenta e tantos degraus e uma porta lá no alto. O comandante ainda guarda o selo de um império que acabou sem ninguém avisar.']],
+    ferrolhos:[[0,22,3,'Contar os ferrolhos','O portão de carvalho','Treze línguas de ferro, treze famílias, treze chaves. Doze ainda estão aqui.']],
+    cones:[[13,-5,3,'Olhar o cone caído','A casa que deixou de existir','Tiraram a pedra-chave antes do fiscal chegar. Sem argamassa, a casa virou monte de pedra, e monte de pedra não paga imposto.']],
+    cai:[[0,-9.5,3,'Olhar a fenda','A corda da borda','Estacas e corda onde o chão já rachou. Até aqui ainda se pisa. Depois da corda fica a casa do próximo inverno.']],
+    hortafria:[[-5.4,2.9,3,'Ler a porta','A regra da casa','Quem se abriga paga em silêncio, trabalho e confissão. A confissão é escrita, e o livro fica do lado de dentro.']],
     juizo:[[-9.4,-3.4,3.5,'Olhar a fachada','O Juízo','A árvore no alto julga, o rio de fogo desce. No meio dos condenados, três rostos de Aurelia cobertos de cal, cada vez de um tom.']],
     salina:[[0,-11,3,'Olhar a boca','A boca da salina','Lá dentro, numa capela cavada no sal, o turno de sessenta anos atrás ainda está sentado. O sal não deixa apodrecer.']],
     desertor:[[1.2,18,3,'Olhar a cancela','O pedágio','A cancela ainda fecha a estrada. O pano vermelho era bandeira; agora é só pano.'],
@@ -115,7 +122,7 @@
     tora:[[0,4,2.8,'Olhar a casa queimada','A casa do meio','A casa do meio queimou e nunca foi refeita. Quem começou o fogo dorme ali, debaixo de uma lona, e toca o sino quando vê fumaça.']],
     gadofora:[[22,-7.1,3,'Olhar o curral','O gado fora','Na planície não há onde esconder. A gente entra na igreja; o gado fica no curral de varas, e o ladrão sabe.']],
     imposto:[[2.5,0,2.8,'Olhar o peso','O peso público','Quarenta lotes riscados no chão e vinte casas em pé. A cidade grande cobra pelos quarenta.']]};
-  for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=['torre','kulla','torrec','broch','pavilhao','torrep','cincotorres'].includes(P.id)?'torre':['igreja','oratorio','colunas','ermida','celas','juizo','gadofora','patio'].includes(P.id)?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
+  for(const P of E.L){const q={id:'eu_'+P.id,name:NOME[P.id],x:P.x,z:P.z,r:34};PLACES.push(q);V8.lugarTipo[q.id]=['torre','kulla','torrec','broch','pavilhao','torrep','cincotorres','rocha'].includes(P.id)?'torre':['igreja','oratorio','colunas','ermida','celas','juizo','gadofora','patio','ferrolhos','hortafria'].includes(P.id)?'igreja':'fogo';V8.lugaresBussola.push({id:q.id,x:q.x,z:q.z});
     for(const[x,z,r,t,h,s]of LER[P.id]||[])addInteract('vila',P.x+x,P.z+z,r,t,()=>{if(!(E.acha&&E.acha(P.id,t,h,s)))showDialogue(h,s);});}
   /* ---- a obra entra quando se chega perto ---- */
   const VER={torre:900};(V8.obras=V8.obras||[]).push({perto:(x,z)=>E.L.some(P=>Math.hypot(x-P.x,z-P.z)<90),monta:()=>Promise.all(E.L.filter(P=>Math.hypot(player.pos.x-P.x,player.pos.z-P.z)<90).map(E.monta)),pronta:()=>E.L.every(P=>P.ok||P.erro||Math.hypot(player.pos.x-P.x,player.pos.z-P.z)>=90)});

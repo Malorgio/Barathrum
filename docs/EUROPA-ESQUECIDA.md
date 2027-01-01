@@ -200,6 +200,24 @@ Contra os sete critérios de reprovação: 1 cartão-postal; 2 aldeia genérica;
 
 As fotos reais de Kilmacduagh, Radimlja, Corlea e Gallarus foram vistas e comparadas. **As de Maramureș, kulla, hórreo, casa de turfa, crannog e Trelleborg não carregaram**: esses seis seguiram só o texto e as medidas das páginas lidas. Falta comparar material e luz deles com foto.
 
+
+**Os seis ajustados (01/01/2027):** Felipe pediu para ajustar os seis fracos antes do merge ("Ajustar os seis antes"). Todos entram como forma própria do Barathrum.
+- Encosta das Janelas: quatro feitios de casa (cal com fileira de janelas, pedra nua com andar de tábua em balanço, alta de três andares, baixa com alpendre), cal em três tons, portadas, chaminés. Cada casa tem uma janela fechada com cal virada para o lago, a dos afogados. O lago fica numa bacia fechada (água do jogo por disco, E.POCA janelas -14, raio 55).
+- Rocha do Império: a rampa virou escada de 74 degraus com parapeito; o corte tem paredes de rocha em camadas dos dois lados (sem chão esticado). O rochedo fica numa baía fechada (E.POCA rocha 0, raio 66), com a passagem mais curta.
+- Treze Ferrolhos: o reboco do muro ganhou coordenadas de textura (antes saía chapado e escuro) e a pedra ficou mais clara.
+- Fazenda dos Cones: folha de oliveira pontuda nas duas pontas, com foto (antes a folha não ia para o jogo), e menos oliveiras para caber no peso.
+- Aldeia que Cai: barrancos irregulares no pé do paredão, praça de lajes, a fenda do próximo inverno marcada com estacas e corda, telhas de dois tons; paredão mais curto, que volta nas pontas.
+- Horta Fria: a trilha virou lajes meio enterradas na neve, sem a mancha escura.
+
+| Lugar (id) | Posição no jogo | G / raio |
+|---|---|---|
+| Encosta das Janelas (janelas) | -1788, 2430 | 72 / 88 |
+| Rocha do Império (rocha) | 6590, 3624 | 84 / 100 |
+| Treze Ferrolhos (ferrolhos) | -4716, 480 | 60 / 76 |
+| Fazenda dos Cones (cones) | 5684, 3358 | 56 / 72 |
+| Aldeia que Cai (cai) | 4572, 1412 | 72 / 90 |
+| Mosteiro da Horta Fria (hortafria) | -1222, -2008 | 56 / 72 |
+
 ### O que não foi testado, em nenhum lugar
 
 - **FPS.** Não foi medido. As prévias desenham de 4 a 13 milhões de triângulos por quadro, sombra incluída, porque cada pedra é uma peça. Isso é demais para o alvo de 30 FPS no MacBook Air M1: para o jogo, cada lugar precisa de versão leve e medição.

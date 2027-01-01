@@ -1,18 +1,22 @@
 /* 25. Mosteiro da Horta Fria: igreja de pedra e tijolo em faixas com cúpula sobre tambor, refeitório comprido, celas encostadas ao muro baixo
-   e a horta em canteiros sob a neve. Quem se abriga paga em silêncio, trabalho e confissão, e a confissão é escrita. Referência: Studenica, Gračanica, Rila. */
+   e a horta em canteiros sob a neve. Quem se abriga paga em silêncio, trabalho e confissão, e a confissão é escrita. Forma própria do Barathrum. */
 import{THREE,V,PI,R,r_,m4,mix,ss,cl,fbm,noise,hyp,mat,bloco,caixa,tora,semente}from'../comum.js';
 import{LUZ,chaoDe,capimDe,mataDe,pedras,corvo,gente,muroSeco,caixaFaixas,cupula,telhadoPlano,meda}from'../kit2.js';
 const RY=.25,C=Math.cos(RY),S=Math.sin(RY),mun=(u,w)=>[u*C+w*S,-u*S+w*C],loc=(x,z)=>[x*C-z*S,x*S+z*C];
 const recinto=(x,z)=>{const[u,w]=loc(x,z);return Math.max(Math.abs(u)-26,Math.abs(w)-20);};
 const horta=(x,z)=>{const[u,w]=loc(x,z);return u>4&&u<23&&w>4&&w<17;};
 const caminho=(x,z)=>{const[u,w]=loc(x,z);return w>18?Math.abs(u-2+1.5*Math.sin(w*.08))-1.2:(Math.abs(u-2)<1.4&&w>-6)?Math.abs(u-2)-1.2:9;};
+const borda=(x,z,h,a,b,f)=>mix(f(x,z,h),h,ss(a,b,Math.max(Math.abs(x),Math.abs(z))));
 export default{p:[-1350,-1800],quem:12,ondas:.8,sombra:[28,56],luz:{...LUZ.gelo,sol:[-.62,.30,.62],forca:2.8},
- terra:(x,z,h)=>{const r=recinto(x,z);let y=mix(.2+(fbm(x*.15,z*.15,3)-.5)*.35,h*.5,ss(0,50,r));if(horta(x,z)){const[u,w]=loc(x,z);y+=.18*ss(.5,.2,Math.abs(((w-4)%2.6+2.6)%2.6-1.3)-.85);}return y;},
+ terra:(x,z,h)=>borda(x,z,h,38,50,(x,z,h)=>{const r=recinto(x,z);let y=mix(.2+(fbm(x*.15,z*.15,3)-.5)*.35,h*.5,ss(0,50,r));if(horta(x,z)){const[u,w]=loc(x,z);y+=.18*ss(.5,.2,Math.abs(((w-4)%2.6+2.6)%2.6-1.3)-.85);}return y;}),
  async monta(K){
   const pd=await mat('pedra',{esc:1.5,cor:[.66,.62,.56],sat:.4,liquen:.5,musgo:.1,neve:.3}),tj=await mat('alven',{esc:.9,cor:[.66,.38,.28],sat:.8,neve:.2}),co=await mat('ferro',{esc:.6,cor:[.40,.42,.42],metal:.35,rug:.55,neve:.75}),
    te=await mat('tabua',{esc:.5,tri:0,cor:[.44,.40,.36],sat:.4,musgo:.2,lado:1}),vi=await mat('viga',{esc:1.2,tri:0,cor:[.45,.40,.36],sat:.5}),md=await mat('madeira',{esc:1.2,tri:0,cor:[.5,.45,.40]}),pt=await mat('ferro',{esc:.5,cor:[.09,.09,.10],rug:.7}),
    ne=new THREE.MeshStandardMaterial({color:0xb4b8c0,roughness:.9}),fe=await mat('palha',{esc:.5,cor:[.70,.62,.46],neve:.6}),tr=await mat('terra',{esc:.8,cor:[.42,.36,.30],sat:.6,neve:.85}),tb=await mat('tabua',{esc:.5,tri:0,cor:[.78,.70,.60],sat:.5,musgo:.15,neve:.35});
-  await chaoDe(K,'gelo',(x,z)=>[ss(.6,-.5,caminho(x,z))*.55,horta(x,z)?.5:0,0,.35]);
+  await chaoDe(K,'gelo',(x,z)=>[ss(.9,-.7,caminho(x,z)+.5*(fbm(x*.4,z*.4,3)-.5))*(.04+.05*fbm(x*.15,z*.15,3)),horta(x,z)?.5:0,0,.35]);
+  /* a trilha: lajes soltas, meio cobertas de neve, onde os pés já acharam caminho */
+  {semente(25);const lj=await mat('pedra',{esc:1.5,cor:[.62,.60,.56],sat:.3,liquen:.4,neve:.55});for(let w=-5;w<56;w+=.78){const u=w>18?2-1.5*Math.sin(w*.08):2,[x,z]=mun(u+r_(-.25,.25),w+r_(-.15,.15));if(recinto(x,z)>40)break;
+    K.inst('tl',bloco(840+((w*5)|0)%6,.08,.03),lj,m4(x,K.alt(x,z)-.05,z,RY+r_(-.4,.4),r_(.45,.7),.12,r_(.35,.55)),[.95,.95,.95]);}}
   /* a igreja: nave em faixas, abside, cúpula */
   {const[x,z]=mun(-6,-4);const{y0,em}=caixaFaixas(K,pd,tj,{x,z,ry:RY,L:13,W:8,h:6.4,empena:2.4,sem:1,vaos:[[6.5,0,1.5,2.8],[3,3.2,.5,1.4],[10,3.2,.5,1.4]]});
    telhadoPlano(K,co,em(0,6.35,0),13.2,8,2.5,{beiral:.5});const M=em(0,8.6,0);cupula(K,pd,tj,co,M,2.4,2.6);
