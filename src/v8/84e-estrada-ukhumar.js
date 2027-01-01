@@ -50,7 +50,7 @@
   const apaga=k=>{const c=cel.get(k);if(!c)return;if(c.m)solta(c.m);for(const o of c.L||[])solta(o);V8.solidosU.delete(k);cel.delete(k);};
   function* monta(a,b,n){const k=key(a,b);let c=cel.get(k);if(!c){c={a,b,n:0};cel.set(k,c);}
     const m=yield* chao(a,b,n);if(cel.get(k)!==c){m.geometry.dispose();return;}if(c.m)solta(c.m);c.m=m;c.n=n;raiz.add(m);
-    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(o);yield;}
+    if(!c.L){const v=yield* verde(a,b);if(cel.get(k)!==c){for(const o of v.L)o.dispose();return;}c.L=v.L;for(const o of v.L){raiz.add(V8.cresceAoEntrar(o));yield;}/* 01/01: a célula cresce do chão em vez de estalar (00f) */
       V8.solidosU.set(k,{x0:X0+a*CL,x1:X0+a*CL+CL,z0:Z0+b*CL,z1:Z0+b*CL+CL,l:v.obs});}}
   function plano(){fila=[];ger=null;const q=[];if(Math.abs(cx)>=1e5){fila=q;return;}/* fora da área (cx=1e6): nada a planejar; antes saíam células falsas lá longe, que levavam a janela junto */
     for(let j=-2;j<=2;j++)for(let i=-2;i<=2;i++){const a=cx+i,b=cz+j;if(!conta(a,b))continue;const n=Math.max(Math.abs(i),Math.abs(j))<2?V8.finura&&V8.finura(X0+(a+.5)*CL,Z0+(b+.5)*CL)||N_:n_,c=cel.get(key(a,b));if(c&&c.L&&c.n>=n)continue;

@@ -16,9 +16,8 @@ lugares:if(V8.frioM&&V8.frio&&V8.junta){
   const I_costa=(x,z)=>V8.ilha.costa(x,z),I_cid=(x,z)=>!!(V8.ilha.cidade&&V8.ilha.cidade(x,z));M.longinquo=[];/* some a 700 m */
   const ABR=[];/* onde o vento não pega: x, z, r, nome */
   const lugar=(L,tipo,r)=>{PLACES.push({id:L.id,name:L.n,x:L.x,z:L.z,r:r||16});V8.lugarTipo[L.id]=tipo;if(V8.lugaresBussola)V8.lugaresBussola.push({id:L.id,x:L.x,z:L.z});};
-  const fogo=(L,x,z,ped,mad)=>{const y=groundH(x,z),r=rnd(L.x|0);for(let k=0;k<10;k++){const a=(k+r()*.4)/10*6.283;ped.push([SX[k%4],M4(V(x+Math.cos(a)*.60,y-.05,z+Math.sin(a)*.60),0,r()*6,0,.40,.36,.40),.55+r()*.2]);}
-    for(let k=0;k<6;k++){const a=k*1.047+r()*.4;mad.push(viga(V(x+Math.cos(a)*.42,y+.05,z+Math.sin(a)*.42),V(x-Math.cos(a)*.04,y+.30+r()*.08,z-Math.sin(a)*.04),.065,.045,.14));}
-    const f={id:L.id,x,z,g:null,h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1};V8.fogueiras.push(f);V8.chama({x,y:y+.10,z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});L.fogo=f;L.fx=x;L.fz=z;
+  const fogo=(L,x,z,ped,mad)=>{const y=groundH(x,z);const g=V8.corpoFogueira(.62,Math.abs(L.x|0)+31,{alt:V8.chaoFogueira(x,z,y),seca:true});g.position.set(x,y,z);M.raiz.add(g);
+    const f={id:L.id,x,z,g:null,h:.8,piso:.42,max:9,li:null,base:0,u:9,k:1,y0:y};V8.fogueiras.push(f);V8.chama({x,y:y+.10,z,h:1.1,tipo:2,fumo:.9,brasa:true,fo:f,corpo:3});L.fogo=f;L.fx=x;L.fz=z;
     addInteract('vila',x,z,2.8,'Descansar — '+L.n[0].toUpperCase()+L.n.slice(1),()=>restAt(x,z,L.n));return f;};
   /* muro de pedra seca entre dois pontos, com a mão de quem levanta: fiada desencontrada, topo comido */
   const muro=(ped,ob,P,a,b,H,r,o={})=>{const l=hyp(b[0]-a[0],b[1]-a[1]),n=Math.max(2,Math.round(l/.52)),rm=-Math.atan2(b[1]-a[1],b[0]-a[0]);for(let i=0;i<=n;i++){const t=i/n,h=(typeof H==='function'?H(t):H),p0=P(mix(a[0],b[0],t),0,mix(a[1],b[1],t));for(let f=0,y=-.12;y<h;f++){const e=.86+r()*.35,al=.30+r()*.10,p=P(mix(a[0],b[0],t)+(f%2?.5/n*(b[0]-a[0]):0),0,mix(a[1],b[1],t)+(f%2?.5/n*(b[1]-a[1]):0));ped.push([PM[r()*6|0],M4(V(p.x,p0.y+y,p.z),(r()-.5)*.10,rm+o.yaw+(r()-.5)*.22,(r()-.5)*.10,.60*e,al/.60,1.05*e),.66+r()*.34]);y+=al*.92;}if(h>.5)ob.push({x:p0.x,z:p0.z,r:.36,h:p0.y+h});}};

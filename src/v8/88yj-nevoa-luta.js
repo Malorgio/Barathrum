@@ -15,7 +15,7 @@ if(V8.baixada){
   const joga=(x,z,f)=>{emp={x:x*f,z:z*f,t:.35};};
 
   /* o que ele ouve: 0 parado, 1 correndo, rolando ou batendo */
-  const ruido=()=>{const v=V8.ritmo(),n=(player.terrain&&player.terrain.noise)||1;return player.rollT>0?1:player.atkT>0?.75:v>4.2?.9*n:v>1.9?.42*n:v>.4?.15*n:0;};
+  const ruido=()=>player.rollT>0?1:player.atkT>0?.75:Math.min(1.25,.14*V8.furtivo.p);
   const tocha=()=>(player.torchOn||player.weapon==='tochaArma')&&player.torch>0;
   const pisoteia=(pct,x,z,o)=>{const p=player.pos,q=H(p.x-x,p.z-z)||1,dx=(p.x-x)/q,dz=(p.z-z)/q;V8.danoDe&&V8.danoDe(x,z);L.acertos++;let d=V8.vidaRef()*pct/100;parryT=0;
     if(player.blocking&&player.st>0){player.st-=player.maxSt*(o.tira||.3);V8.som('tabua',p.x,p.z,{v:.8,rate:.7});if(player.st<=0){player.st=0;player.blocking=false;player.hurtT=.8;d*=.6;}else d*=.3;}
@@ -51,7 +51,7 @@ if(V8.baixada){
 
   /* ================= DECIDIR ================= */
   const pensa=(_,dt)=>{const b=B;if(!C||dt<=0||!e||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=longeDele(),vivo=!player.dead&&player.zone===Zn;b.t+=dt;b.tM+=dt;b.bl=Math.max(0,b.bl-dt);b.tO+=dt;b.tS+=dt;b.cdP-=dt;b.cdF-=dt;b.cdT-=dt;b.foge-=dt;if(b.est==='espera')b.tE+=dt;e.hurtT=Math.max(0,e.hurtT-dt);
-    /* ouvir: longe o som erra o lugar */const r=vivo?ruido():0;if(r*34>d&&b.clip!=='sino'){const er=Math.min(1.4,d*.045);if(!b.ouv||b.tO>.12){b.ouv={x:p.x+sorte(-er,er),z:p.z+sorte(-er,er)};b.tO=0;}if(b.est!=='caca'){if(b.est==='calmo'){L.visto=1;flashPrompt('O passo parou. Ele ouviu você.');V8.ameacaDe(b.x,b.z);if(b.modo==='parado'||!b.clip)b.cdP=Math.max(b.cdP,1.1);}b.est='caca';}}
+    /* ouvir: longe o som erra o lugar */const r=vivo?ruido():0;if(vivo&&b.est==='calmo')V8.furtivo.anota(e,r*34/Math.max(.1,d),d/4.76,0,r*34/Math.max(.1,d));if(r*34>d&&b.clip!=='sino'){const er=Math.min(1.4,d*.045);if(!b.ouv||b.tO>.12){b.ouv={x:p.x+sorte(-er,er),z:p.z+sorte(-er,er)};b.tO=0;}if(b.est!=='caca'){if(b.est==='calmo'){L.visto=1;flashPrompt('O passo parou.');if(b.modo==='parado'||!b.clip)b.cdP=Math.max(b.cdP,1.1);}b.est='caca';}}
     if(!vivo||H(p.x-P0.X,p.z-P0.Z)>62){if(b.est!=='calmo'){b.est='calmo';b.ouv=null;b.alvo=null;b.troca=6;}}
     e.state=b.est==='caca'?'chase':'patrol';
     if(b.clip){golpe(dt);const m=MOV[b.clip];if(b.t>=m.dur-.02){const era=b.clip;if(era==='fogo'){/* o corpo recuou de verdade */const[x,z]=rot(b,0,-.70);b.x=x;b.z=z;b.p={...b.p,r:[b.p.r[0],b.p.r[1],b.p.r[2]+.70]};b.foge=3.5;}b.mira=null;muda(null,'parado',.45);b.vx=b.vz=b.om=0;if(era==='escuta')b.troca=sorte(6,14);}}
@@ -66,7 +66,7 @@ if(V8.baixada){
     else passeia(dt);
     if(b.est==='caca')b.baixou=0;corpoACorpo(p,vivo);poeAlvo(p);pinta(b,dt);};
   const passeia=dt=>{const b=B;b.troca-=dt;if(b.alvo){const dx=b.alvo.x-b.x,dz=b.alvo.z-b.z,d=H(dx,dz);if(d<1.2||b.troca<-30){b.alvo=null;b.troca=sorte(10,26);}else{const a=Math.atan2(dx,dz),g=Math.abs(volta(a-b.yaw));const s=Math.sin(b.yaw),c=Math.cos(b.yaw);anda(s,c,a,g>1.1?.2:.68,dt);}}else{para(dt);if(b.troca<0){const a=sorte(0,6.28),r=sorte(4,12);b.alvo={x:P0.X+Math.cos(a)*r,z:P0.Z+Math.sin(a)*r};}}};
-  const pisa=()=>{const b=B;b.cdP=sorte(5.2,6.6);b.vx=b.vz=b.om=0;b.mira=[0,0];muda('pisa',null,.3);L.pisoes++;som('torce',{v:.7,rate:.5,ref:9,prio:2,legenda:'juntas estalam lá em cima'});V8.ameacaDe(b.x,b.z);};
+  const pisa=()=>{const b=B;b.cdP=sorte(5.2,6.6);b.vx=b.vz=b.om=0;b.mira=[0,0];muda('pisa',null,.3);L.pisoes++;som('torce',{v:.7,rate:.5,ref:9,prio:2});V8.ameacaDe(b.x,b.z);};
   const golpe=dt=>{const b=B,t=b.t;if(b.clip==='pisa'){/* mira no último som até travar o golpe */if(t<1.06&&b.ouv){const a=volta(Math.atan2(b.ouv.x-b.x,b.ouv.z-b.z)+.17-b.yaw);b.yaw=volta(b.yaw+clamp(a,-.55*dt,.55*dt));const[x,z]=rot(b,...CAI),dx=b.ouv.x-x,dz=b.ouv.z-z,d=H(dx,dz),k=Math.min(1,1.15*RG/(d||1));b.mira=[dx*k,dz*k];}
       if(t>=1.47&&!b.feito.b){b.feito.b=1;const w=b.W.FD;w.y=0;w.ar=0;baque('FD',1.6,1);const p=player.pos,d=H(p.x-w.x,p.z-w.z);if(!player.dead&&player.zone===Zn&&player.rollT<=0){if(d<.85*RG)pisoteia(38,w.x,w.z,{joga:4.2,tira:.62});else if(d<2.1*RG){player.st=Math.max(0,player.st-player.maxSt*.16);joga((p.x-w.x)/d,(p.z-w.z)/d,1.6);L.tremeu=(L.tremeu||0)+1;}}}}
     else if(b.clip==='tornozelo'){if(t>.62&&!b.feito.b){b.feito.b=1;baque(b.esp,1.1);som('folego',{v:.8,rate:.35,ref:12,prio:2});}}

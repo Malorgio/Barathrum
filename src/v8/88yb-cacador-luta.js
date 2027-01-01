@@ -71,8 +71,8 @@ V8.molde('cacador',COPIA=>{
     /* ================= ANDAR ================= */
     gira(a,max,dt){this.yaw=volta(this.yaw+clamp(volta(a-this.yaw),-max*GR*dt,max*GR*dt));return Math.abs(volta(a-this.yaw));},
     /* vai a um ponto; true quando chega. Tronco no caminho: desvia para o lado mais curto */
-    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),cor=modo==='corre',v=cor?VC:VE;if(d<(cor?.45:.25))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,cor?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of W.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.36&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
-      const q=this.gira(a,cor?420:140,dt);this.segue(modo,.22);const k=q>1.2?.25:1,x0=e.pos.x,z0=e.pos.z;if(k<1)this.t-=dt*(1-k);this.leva(0,v*k*dt);/* preso num tronco: desiste do lugar */if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;},
+    vai(p,modo,dt){const e=this.e,dx=p.x-e.pos.x,dz=p.z-e.pos.z,d=H(dx,dz),cor=modo==='corre',pr=cor?V8.PRESSA:1,v=cor?VC*pr:VE;if(d<(cor?.45:.25))return true;let a=Math.atan2(dx,dz);const fr=Math.min(d,cor?2.6:1.2),fx=Math.sin(this.yaw),fz=Math.cos(this.yaw);let pior=null,m=9;for(const o of W.arv){const x=o.x-e.pos.x,z=o.z-e.pos.z,f=x*fx+z*fz,l=x*fz-z*fx;if(f>0&&f<fr+o.r&&Math.abs(l)<o.r+.36&&f<m){m=f;pior=l;}}if(pior!==null)a=volta(this.yaw+(pior>0?-.75:.75));
+      const q=this.gira(a,cor?420:140,dt);this.segue(modo,.22);const k=q>1.2?.25:1,c=k<1&&pr>1?.8:k,x0=e.pos.x,z0=e.pos.z;this.t+=dt*(c*pr-1);this.leva(0,v*k*dt);/* preso num tronco: desiste do lugar */if(this.ux!==undefined&&H(x0-this.ux,z0-this.uz)<v*dt*.25&&k===1)this.travaT+=dt;else this.travaT=Math.max(0,this.travaT-dt*2);this.ux=x0;this.uz=z0;return this.travaT>.7?(this.travaT=0,true):false;},
     /* atrás de tronco, meio corpo de fora, com linha até o jogador */
     lugar(){const e=this.e,px=player.pos.x,pz=player.pos.z,L_=[],x0=e.pos.x,z0=e.pos.z;for(const o of W.arv){const dp=H(o.x-px,o.z-pz);if(dp<10||dp>25)continue;const cam=H(o.x-x0,o.z-z0);if(cam<3.5||cam>24||H(o.x-W.X,o.z-W.Z)>50)continue;const ax=(o.x-px)/dp,az=(o.z-pz)/dp;
         for(const s of[-1,1]){const x=o.x+ax*(o.r+.10)+az*s*(o.r+.34),z=o.z+az*(o.r+.10)-ax*s*(o.r+.34);if(W.arv.some(q=>q!==o&&H(q.x-x,q.z-z)<q.r+.45))continue;if(W.barra(x,z,px,pz,.10)<=1)continue;
@@ -93,7 +93,7 @@ V8.molde('cacador',COPIA=>{
       if(this.vivo){/* ferro no ar perto dele é desafio */if(vivo&&(this.est==='paz'||this.est==='espera')&&d<3&&player.atkT>0&&Math.abs(volta(Math.atan2(e.pos.x-player.pos.x,e.pos.z-player.pos.z)-player.yaw))<.9)ofende('Ele salta para trás. O arco vem junto.');
         if(vivo&&d<.65&&d>.001){const k=(.65-d)/d;player.pos.x+=(player.pos.x-e.pos.x)*k;player.pos.z+=(player.pos.z-e.pos.z)*k;}this.poe();}},
     /* conhecido passa; estranho é visto de longe, ouvido de perto */
-    percebe(d,vel,dt){if(L.amigo||visto)return;const olho=(dayCycle.isNight?17:30)*(V8.agachado?.55:1),ouve=(vel>5?20:vel>.5?9:3)*(V8.agachado?.4:1);if(d<ouve||d<olho&&Math.abs(this.ang())<1.15&&this.ve())this.nota();},
+    percebe(d,vel,dt){if(L.amigo||visto)return;const olho=dayCycle.isNight?17:30;if(d<2||V8.furtivo.sente(this.e,d,d<olho&&Math.abs(this.ang())<1.15&&this.ve()?olho:0,1.5,2.9,22))this.nota();},
     /* confere o laço, escuta, vai agachado para o próximo ponto */
     rotina(dt){const p=ROTA[this.passo%ROTA.length];if(this.modo==='parado'&&!this.alvo){if((this.mede-=dt)<0){this.passo++;this.alvo=ROTA[this.passo%ROTA.length];}return;}
       if(!this.alvo)this.alvo=p;const longe=H(this.alvo.x-this.e.pos.x,this.alvo.z-this.e.pos.z);if(this.vai(this.alvo,longe>13?'corre':'espreita',dt)){const l=this.alvo.laco;this.alvo=null;this.mede=sorte(8,15);if(l){l.armado=true;l.arma.visible=true;this.voltas=2;this.yaw=volta(this.yaw);this.toca('laco',0,.45);}else this.segue('parado',.5);}},
@@ -107,7 +107,7 @@ V8.molde('cacador',COPIA=>{
       else if((this.cego+=dt)>.9)this.muda();},
     /* mira até um instante antes de soltar; dali em diante a flecha vai para onde o jogador ia */
     atira(cl,dt){const o=MOV[cl],f=o.fl,t=this.t;if(t<f.solta-.12)this.gira(this.yaw+this.ang(),t<f.noca?230:95,dt);else if(!this.feito.mira){this.feito.mira=1;const d=this.dist(),T=d*RG/VEL,k=cl==='aviso'?0:.7;this.mira=V(player.pos.x+(player.vel?player.vel.x:0)*(T+.12)*k,0,player.pos.z+(player.vel?player.vel.z:0)*(T+.12)*k);}
-      if(t>=f.noca&&!this.feito.corda){this.feito.corda=1;this.som('torce',{v:.5,rate:1.5,ref:9,prio:2,legenda:cl==='aviso'?'':'uma corda se estica'});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}
+      if(t>=f.noca&&!this.feito.corda){this.feito.corda=1;this.som('torce',{v:.5,rate:1.5,ref:9,prio:2});V8.ameacaDe(this.e.pos.x,this.e.pos.z);}
       if(t<f.solta||this.feito.solta)return;this.feito.solta=1;const c=this.C;c.livre={};poseA(c,o.f(f.solta-1e-3));this.C.g.updateMatrixWorld(true);const p0=c.g.localToWorld(c.arq.fio.clone()),al=this.mira;
       if(cl==='aviso'){const d=H(al.x-p0.x,al.z-p0.z),k=Math.max(.45,1-1.9/d);al.set(mix(p0.x,al.x,k),0,mix(p0.z,al.z,k));al.y=chao(al.x,al.z)-.02;}else al.y=chao(al.x,al.z)+(V8.agachado?.80:1.18);
       /* o corpo não acompanhou: a flecha sai por onde o arco aponta */const D=H(al.x-p0.x,al.z-p0.z),q=Math.atan2(al.x-p0.x,al.z-p0.z),er=clamp(volta(q-this.yaw),-.16,.16),erro=cl==='aviso'?0:(Math.random()-.5)*.012;al.x=p0.x+Math.sin(this.yaw+er+erro)*D;al.z=p0.z+Math.cos(this.yaw+er+erro)*D;

@@ -4,7 +4,7 @@
    Pela frente a carne não sente. O osso não aguenta o peso: joelho ferido o põe de quatro, com o rosto à altura da espada. Um só; morto, não volta. */
 if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
   const G=V8.ogro,CASA=V8.pedreira,{V,mix,clamp,ss}=V8.gundar,{MOV,poseK,li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA,NOME='Ogro';let P0=COPIA?V8.nenhures({posto:[{x:1e8,z:1e8,yaw:0}],dentro:()=>false,prende(){}}):CASA;
-  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),faro=e=>V8.faro?V8.faro(1,e):1;
+  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),faro=e=>V8.vento?V8.vento(e):1;/* o vento leva o cheiro e o som */
   /* dano em % da vida; JOE: quanto o joelho aguenta */
   const HP=440,JOE=70,CIMA=[1.52,1.70,36],VARRE=[1.02,1.44,26],PEGA=[.98,1.11,22],SOLTA=2.96,LONGE=36;
   const L=(COPIA?{}:V8).ogroLuta={ok:0,ms:0,fim:0,revistado:0,acertos:0,pegou:0,ajoelhou:0,viu:0};
@@ -25,7 +25,7 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
     pau(z){const C=this.C;return C.pos.arma.clone().add(V(0,0,z).applyQuaternion(C.rot.arma)).applyMatrix4(C.g.matrixWorld);}
     som(n,o){V8.som(n,this.x,this.z,o);}
     /* voz de gente, grande demais: feita com os sons que o jogo já tem */
-    voz(v=.8,r=1,leg){this.som('urso',{v,rate:.52*r*sorte(.95,1.05),ref:14,prio:2,legenda:leg||'uma voz de homem, funda demais'});this.som('folego',{v:v*.7,rate:.5*r,ref:9});}
+    voz(v=.8,r=1,leg){this.som('urso',{v,rate:.52*r*sorte(.95,1.05),ref:14,prio:2,legenda:leg??'uma voz de homem, funda demais'});this.som('folego',{v:v*.7,rate:.5*r,ref:9});}
     larga(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
     nasce(){this.larga();const some=!!L.fim,h=P0.posto[0];Object.assign(this,{x:h.x,z:h.z,yaw:P0.yaw,est:some?'ausente':'posto',clip:null,modo:'vigia',t:sorte(0,5),ant:null,bl:0,bd:.3,p:null,feito:{},cd:{agarra:2,joelho:0},tP:0,soma:0,joe:0,sus:0,longe:99,perde:0,ip:0,esp:sorte(4,8),K:null,tem:0});this.C.g.visible=!some;if(some)return;
       this.e={k:{g:this.C.g},pos:new THREE.Vector3(h.x,0,h.z),home:new THREE.Vector3(h.x,0,h.z),yaw:this.yaw,hp:HP,maxHp:HP,state:'patrol',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,souls:420,hitDone:false,zone:Zn,name:V8.nomeTerra(NOME,L.terra),baseName:NOME,dmg:10,speed:1,alert:0,aggro:0,boss:false,bossId:null,posture:1e6,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,eco:true,og:this,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);this.poe(0);}
@@ -43,8 +43,8 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
     anda(a,k,dt,giro){const q=this.gira(a,giro,dt),f=q>1?.45:1,m=MOV.anda,t0=this.t;this.segue('anda',.35);this.t+=dt*(k*f-1);const v=m.v*k*f*dt*RG;this.x+=Math.sin(this.yaw)*v;this.z+=Math.cos(this.yaw)*v;const D=m.dur,u=this.t%D,s=(this.ut||0);for(const[b,pe]of[[.02,'peE'],[1.07,'peD']])if(s<=b&&u>b||u<s&&(u>b||s<=b)){const w=this.pt(pe);V8.som('queda',w.x,w.z,{v:.42,rate:.42,ref:8});V8.som('passo',w.x,w.z,{v:.5,rate:.5,ref:6});if(this.longe<11)camShake=Math.max(camShake,.035);spawnBurst(w.x,w.y+.03,w.z,0x6a6252,4);}this.ut=u;return t0;}
 
     /* ================= PERCEBER ================= rosto pequeno, no fundo: olho fraco, ouvido de pedreiro */
-    sente(d,a){if(player.dead||player.zone!==Zn)return 0;const k=faro(this.e);if(d<2.6*k)return 3;let s=0;if(Math.abs(a)<1.0&&d<(player.lit?16:dayCycle.isNight?8:13)*k)s+=1.1-d/22;if(vj>1.2&&d<(4+vj*2.2)*k)s+=.4+vj*.10;return s;}
-    acorda(){if(this.est==='luta'||this.est==='ausente'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.perde=0;this.tP=1.15;L.viu++;if(!bestSeen.has('ogro')){bestSeen.add('ogro');V8.saber&&V8.saber('ogro',1);}this.voz(1,1);V8.calaT=2.5;V8.ameacaDe&&V8.ameacaDe(this.x,this.z);if(!L.aviso){L.aviso=1;flashPrompt('Ele tira o mourão do ombro devagar.');}}
+    sente(d,a){if(player.dead||player.zone!==Zn)return 0;const k=faro(this.e);if(d<2.6*k)return 3;let s=0;const p=V8.furtivo.p,n=V8.furtivo.sente(this.e,d,Math.abs(a)<1.0?(player.lit?16:dayCycle.isNight?8:13):0,4,2.2,22,k);if(n&2)s+=Math.max(.35,1.1-d/22);if(n&1)s+=.4+p*.10;return s;}
+    acorda(){if(this.est==='luta'||this.est==='ausente'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.perde=0;this.tP=1.15;L.viu++;if(!bestSeen.has('ogro')){bestSeen.add('ogro');V8.saber&&V8.saber('ogro',1);}this.voz(1,1);V8.calaT=2.5;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=H(p.x-this.x,p.z-this.z)/RG,cl=this.clip,a=this.para(p.x,p.z);this.longe=d*RG;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*9);this.joe=Math.max(0,this.joe-dt*2.2);for(const n in this.cd)this.cd[n]-=dt;
       if(cl){this.golpe(cl,dt,d);if(this.clip===cl&&this.t>=MOV[cl].dur-.02)this.fim(cl);}
       else if(this.est==='posto'){e.state='patrol';const s=this.sente(d,a);this.sus=clamp(this.sus+(s>0?s*dt*1.3:-dt*.35),0,1);if(this.sus>=.8)this.acorda();else if(this.sus>.3){this.segue('vigia');this.gira(this.yaw+a,28,dt);}else this.ronda(dt);}
@@ -61,7 +61,7 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
         if(d<2.35&&!(this.cd.agarra>0)&&player.rollT<=0){this.cd.agarra=sorte(8,12);this.ataca('agarra');return;}
         this.ataca(d<1.9?'varre':this.ult==='cima'?(Math.random()<.7?'varre':'cima'):Math.random()<.65?'cima':'varre');return;}
       this.anda(ca,1.75,dt,58);}
-    ataca(n){this.ult=n;this.toca(n,.16);this.som('torce',{v:.5,rate:.55,ref:6});if(n==='cima')this.voz(.8,1.1);else if(n==='agarra')this.som('folego',{v:.9,rate:.6,ref:8});}
+    ataca(n){this.ult=n;this.toca(n,.16);this.som('torce',{v:.5,rate:.55,ref:6});if(n==='cima')this.voz(.8,1.1,'');else if(n==='agarra')this.som('folego',{v:.9,rate:.6,ref:8});}
     golpe(cl,dt,d){const t=this.t,F=this.feito,p=player.pos,mira=(ate,v)=>{if(t<ate)this.gira(this.yaw+this.para(p.x,p.z),v,dt);};
       if(cl==='cima'){mira(1.20,46);/* a queda não corrige */if(!F.v&&t>1.36){F.v=1;this.som('chicote',{v:.7,rate:.45,ref:8});}
         if(!F.s&&t>1.62){F.s=1;const w=this.pau(2.1);V8.som('queda',w.x,w.z,{v:1,rate:.5,ref:14});V8.som('rochedo',w.x,w.z,{v:.7,rate:.8,ref:12});if(this.longe<16)camShake=Math.max(camShake,.26);for(const z of[1.2,1.7,2.2]){const q=this.pau(z);spawnBurst(q.x,chao(q.x,q.z)+.08,q.z,0x5c5140,9);}}

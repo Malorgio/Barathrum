@@ -47,7 +47,7 @@ if(V8.lugarM)V8.molde('mortos',COPIA=>{
       if((this.pas=(this.pas||0)+dt*f)>(this.q?.30:.57)){this.pas=0;this.som(this.q?'esfola':funda(this.e.pos.x,this.e.pos.z)>.05?'splash':'marteloAgua',{v:this.q?.12:.16,rate:this.q?1.3:.8,ref:3});}}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(this.est==='luta')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.2,.7);V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(this.est==='luta')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.2,.7);}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const vivo=!player.dead&&player.zone===Zn,d=this.dist(),cl=this.clip;this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.mede-=dt;e.hurtT=Math.max(0,e.hurtT-dt);for(const n in this.cd)this.cd[n]-=dt;
       if(this.est==='luta'&&(this.fala-=dt)<0){this.fala=sorte(5,11);if(!cl)this.geme(.3);}
       this.q?this.enforca(e,dt,d,vivo,cl):this.afoga(e,dt,d,vivo,cl);if(!this.e||e.dead)return;
@@ -76,7 +76,7 @@ if(V8.lugarM)V8.molde('mortos',COPIA=>{
 
     /* ===== Enforcado ===== */
     enforca(e,dt,d,vivo,cl){const h=this.casa(),dj=H(player.pos.x-h.x,player.pos.z-h.z);
-      if(this.est==='caido'){this.t=Math.min(this.t,this.M.cai.dur-.65);if(vivo&&d<5.5&&(vj>.3||d<2)){this.acorda();this.som('torce',{v:.6,rate:.5,ref:5});}return;}
+      if(this.est==='caido'){this.t=Math.min(this.t,this.M.cai.dur-.65);if(vivo&&(V8.furtivo.sente(e,d,0,3,3,5.5)||d<2)){this.acorda();this.som('torce',{v:.6,rate:.5,ref:5});}return;}
       if(this.est==='pende'){if(cl)return;if((this.fala-=dt)<0){this.fala=sorte(5,10);if(d<18)this.som('corda',{v:.28,rate:sorte(.6,.8),ref:5});}
         /* depois de recolhido, espera o jogador sair debaixo */if(this.quer<0){if(dj>4)this.quer=0;return;}if(vivo&&dj<1.45*RG&&!L.L.some(o=>o.q&&o!==this&&o.e&&!o.e.dead&&o.est==='luta')&&(this.quer+=dt)>.12){this.quer=0;L.desceu++;this.acorda();this.toca('desce',.12);this.som('corda',{v:1,rate:.7,ref:7,prio:2});}else if(dj>1.7*RG)this.quer=0;return;}
       if(cl){if(cl==='recolhe'){if(!this.feito.s){this.feito.s=1;this.som('corda',{v:.8,rate:.5,ref:7});}const k=1-Math.exp(-dt*4);this.x+=(h.x-e.pos.x)*k;this.z+=(h.z-e.pos.z)*k;return;}

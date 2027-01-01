@@ -234,8 +234,10 @@
         const pecas=L.pecas||[];
         if(!pecas.length&&!tentouObra){
           tentouObra=Date.now();
-          (V8.obras||[]).forEach(o=>{try{if(o.perto(player.pos.x,player.pos.z)&&!o.pronta())o.monta();}catch(e){console.warn('obra lagoa',e);}});
-          const ob=(V8.obras||[]).filter(o=>{try{return o.perto(player.pos.x,player.pos.z);}catch(e){return false;}});
+          /* só as obras desta zona: as de dentro (mina, salas, Gundar, Lumia) respondem sempre que estão perto, e daqui montavam Ferrugal inteiro */
+          const daqui=o=>(o.zona||'vila')===player.zone;
+          (V8.obras||[]).forEach(o=>{try{if(daqui(o)&&o.perto(player.pos.x,player.pos.z)&&!o.pronta())o.monta();}catch(e){console.warn('obra lagoa',e);}});
+          const ob=(V8.obras||[]).filter(o=>{try{return daqui(o)&&o.perto(player.pos.x,player.pos.z);}catch(e){return false;}});
           console.log('lagoa: pecas ausentes, obra chamada de novo d='+Math.round(d)+' obras perto='+ob.length+' prontas='+ob.map(o=>{try{return o.pronta()?1:0;}catch(e){return 'x';}}).join(''));
         }
         if(!pecas.length&&tentouObra&&!diagLagoa&&Date.now()-tentouObra>8000){

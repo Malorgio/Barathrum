@@ -26,7 +26,7 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
     pt(n){return this.C.pos[n].clone().applyMatrix4(this.C.g.matrixWorld);}
     som(n,o){V8.som(n,this.x,this.z,{max:260,...o});}
     /* rugido feito com os sons que o jogo já tem, bem abaixo do tom */
-    ruge(v=1,r=1,leg){this.som('urso',{v,rate:.34*r,ref:34,prio:3,legenda:leg||'um rugido que se sente no chão'});this.som('fornalha',{v:v*.8,rate:.45*r,ref:26});this.som('rochedo',{v:v*.5,rate:.5*r,ref:22});}
+    ruge(v=1,r=1,leg){this.som('urso',{v,rate:.34*r,ref:34,prio:3,legenda:leg??'um rugido que se sente no chão'});this.som('fornalha',{v:v*.8,rate:.45*r,ref:26});this.som('rochedo',{v:v*.5,rate:.5*r,ref:22});}
     larga(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
     zera(){this.larga();Object.assign(this,{est:'ausente',x:P0.X,z:P0.Z,yaw:P0.yaw,h:0,roll:0,pit:0,v:0,clip:null,modo:'vigia',t:0,ant:null,bl:0,bd:.3,p:null,feito:{},cd:{sopro:4},tP:0,soma:0,longe:1e9,tc:0,vf:null,so:0,sob:0,far:0,esp:0,bolsa:0,jato:0});this.C.g.visible=false;}
     vive(){const h=L.hp>0?L.hp:HP;this.e={k:{g:this.C.g},pos:new THREE.Vector3(this.x,0,this.z),home:new THREE.Vector3(P0.X,0,P0.Z),yaw:this.yaw,state:'chase',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,hitDone:false,zone:Zn,dmg:10,speed:1,alert:3,aggro:0,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,eco:true,cr:this,name:NOME,hp:h,maxHp:HP,souls:1800,posture:1e6,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);}
@@ -85,7 +85,7 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
       if(cl==='morde'){if(t<1.05)this.gira(this.yaw+this.para(p.x,p.z),30,dt);if(!F.s&&t>.7){F.s=1;this.som('folego',{v:1,rate:.4,ref:14});}if(!F.b&&T(MORDE)&&liv){const a=this.pt('queixo'),b=this.pt('n4'),[x,z]=this.loc(p.x,p.z),[u,w]=this.loc(a.x,a.z);if(a.y-chao(a.x,a.z)<2.6&&Math.abs(x-u)<1.25&&z>w-2.2&&z<w+3.6){F.b=1;fere(b.x,b.z,MORDE[2],MORDE[3],6,'morde');player.bleed=Math.max(player.bleed,7);}}return;}
       if(cl==='pancada'){if(t<1.2)this.gira(this.yaw+this.para(p.x,p.z)-.45,26,dt);if(!F.b&&T(PANCADA)&&liv){const a=this.pt('punhoE'),q=H(p.x-a.x,p.z-a.z)/RG;if(a.y-chao(a.x,a.z)<2.4&&q<3.3){F.b=1;if(q<1.9)fere(a.x,a.z,PANCADA[2],PANCADA[3],7,'queda');else fere(a.x,a.z,9,.3,4,'queda');}}return;}
       if(cl==='cauda'){if(!F.s&&t>1.35){F.s=1;this.som('chicote',{v:1,rate:.35,ref:14});}if(!F.b&&T(CAUDA)&&liv){const A=['r3','r4','r5','r6','r7'].map(n=>this.pt(n));for(let i=0;i<4&&!F.b;i++){const a=A[i],b=A[i+1],ux=b.x-a.x,uz=b.z-a.z,k=clamp(((p.x-a.x)*ux+(p.z-a.z)*uz)/(ux*ux+uz*uz),0,1),X=a.x+ux*k,Z=a.z+uz*k;if(H(p.x-X,p.z-Z)<1.0*RG){F.b=1;fere(X,Z,CAUDA[2],CAUDA[3],9,'queda');}}}return;}
-      if(cl==='sopro'){for(const[i,g]of[.45,.90,1.38].entries())if(!F['g'+i]&&t>g-.25){F['g'+i]=1;this.som('golfada',{v:.8,rate:.38+.05*i,ref:16,prio:2,legenda:i?'':'a garganta enche'});}if(t<2.0)this.gira(this.yaw+this.para(p.x,p.z),20,dt);
+      if(cl==='sopro'){for(const[i,g]of[.45,.90,1.38].entries())if(!F['g'+i]&&t>g-.25){F['g'+i]=1;this.som('golfada',{v:.8,rate:.38+.05*i,ref:16,prio:2});}if(t<2.0)this.gira(this.yaw+this.para(p.x,p.z),20,dt);
         /* a bolsa cortada não segura o óleo */if(L.corte>=CORTE&&t>1.45&&t<2.0){this.fura();return;}if(!F.j&&t>2.05){F.j=1;this.som('fornalha',{v:1,rate:.6,ref:24,prio:3});this.som('rajadadeserto',{v:.8,rate:.6,ref:20});}return;}
       if(cl==='engasga'){if(t>.2&&t<2.4&&(F.q=(F.q||0)+dt)>.4){F.q=0;this.tira(HP*.018);if(!this.e||this.e.dead)return;const q=this.pt('n4');for(let i=0;i<2;i++){const x=q.x+sorte(-2,2),z=q.z+sorte(-2,2);poças.push([x,z,3.2]);fogo.novo(x,chao(x,z)+.4,z,0,0,0,3,1.4,1);}}return;}
       if(cl==='decola'){if(!F.v&&t>2.42){F.v=1;this.som('asas',{v:1,rate:.28,ref:22});if(d<13&&liv){fere(this.x,this.z,8,.3,9,'queda');}}return;}
@@ -103,11 +103,11 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
       if(f.k==='sobe'){/* ganha altura saindo para longe */if(!f.a){f.a=1;const a=Math.atan2(this.x-p.x,this.z-p.z)+.5;f.x=p.x+Math.sin(a)*110;f.z=p.z+Math.cos(a)*110;}if(this.rumo(f.x,f.z,20*RG,16,dt)<22||f.t>11)prox('mira');return;}
       if(f.k==='mira'){/* volta-se para quem está no chão */const q=this.rumo(p.x,p.z,15*RG,17,dt,50),A=Math.abs(this.para(p.x,p.z));/* só enche a bolsa alinhado e na distância em que o jato passa por cima de quem mira */if(A<.12&&q>64&&q<86||(f.ten||0)>2&&f.t>5){f.ten=0;prox('passa',{sopra:1,yaw:this.yaw,j:0});}else if(f.t>16||q<64&&A<.5)prox('longe',{ten:(f.ten||0)+1,b:0});return;}
       if(f.k==='longe'){const a=this.yaw;if(!f.b){f.b=1;f.x=this.x+Math.sin(a)*105;f.z=this.z+Math.cos(a)*105;}if(this.rumo(f.x,f.z,17*RG,17,dt)<14||f.t>8)prox('mira');return;}
-      if(f.k==='passa'){/* linha reta: a bolsa enche em 1,7 s; depois o jato risca o chão. Sair da linha basta */const a=this.yaw;if(f.t<1.0)this.gira(this.yaw+this.para(p.x,p.z),28,dt);this.rumo(this.x+Math.sin(a)*50,this.z+Math.cos(a)*50,13*RG,18,dt,1);this.bolsa=f.t<1.7?ss(.1,1.6,f.t):Math.max(.05,1-(f.t-1.7)/2.7);if(!f.g){f.g=1;this.ruge(.9,1.25,'ele enche a garganta no ar');V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+      if(f.k==='passa'){/* linha reta: a bolsa enche em 1,7 s; depois o jato risca o chão. Sair da linha basta */const a=this.yaw;if(f.t<1.0)this.gira(this.yaw+this.para(p.x,p.z),28,dt);this.rumo(this.x+Math.sin(a)*50,this.z+Math.cos(a)*50,13*RG,18,dt,1);this.bolsa=f.t<1.7?ss(.1,1.6,f.t):Math.max(.05,1-(f.t-1.7)/2.7);if(!f.g){f.g=1;this.ruge(.9,1.25,'');V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
         if(!f.j&&f.t>1.7){f.j=1;this.som('fornalha',{v:1,rate:.6,ref:26,prio:3});}this.jato=f.t>1.7&&f.t<4.4?1:0;
         if(L.corte>=CORTE&&f.t>1.5&&f.t<1.9){this.fura();return;}
         if(f.t>4.9){this.jato=0;f.pas++;L.passou++;if(f.pas<f.n)prox('longe',{b:0,ten:0});else prox('pousa');}return;}
-      if(f.k==='foge'){if(this.rumo(f.x,f.z,70*RG,22,dt,26)<30||f.t>26){L.depois=gameDay+(dayCycle.hour||0)/24+.6;this.zera();}return;}
+      if(f.k==='foge'){if(this.rumo(f.x,f.z,70*RG,22,dt,26)<30||f.t>26){L.depois=V8.agoraR()+.6;this.zera();}return;}
       /* pousa: chega de longe, de frente para quem o espera, e desce a 15 m dele */
       if(!f.p){const a=Math.atan2(P0.X-p.x,P0.Z-p.z),far=H(P0.X-p.x,P0.Z-p.z);let x=p.x+Math.sin(a)*17,z=p.z+Math.cos(a)*17;if(far<6||far>40){const g=Math.atan2(this.x-P0.X,this.z-P0.Z);x=P0.X+Math.sin(g)*(far>40?0:9);z=P0.Z+Math.cos(g)*(far>40?0:9);}const r=H(x-P0.X,z-P0.Z);if(r>18){x=P0.X+(x-P0.X)*18/r;z=P0.Z+(z-P0.Z)*18/r;}
         const b=Math.atan2(x-p.x,z-p.z);f.p=[x,z];f.w=[x+Math.sin(b)*62,z+Math.cos(b)*62];f.ida=Math.abs(this.para(x,z))<.35&&H(x-this.x,z-this.z)>45?1:0;}
@@ -157,7 +157,7 @@ if(/[?&]dragoes/.test(location.search)&&V8.torreQ&&V8.carmesim){
       D.zera();c.g.visible=sombra.visible=fogo.o.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}c.g.visible=sombra.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Carmesim',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
 
   /* ================= TEMPO ================= */
-  const agora=()=>gameDay+(dayCycle.hour||0)/24;
+  const agora=()=>V8.agoraR();/* a volta depois de fugir conta no ritmo do dia antigo (05b) */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
   function tique(dt){const d=player.zone!==Zn?1e9:H(player.pos.x-P0.X,player.pos.z-P0.Z);if(!fase){if(d<260)monta();return;}if(!L.ok)return;raiz.visible=d<420;if(d>=420){if(!fora){fora=1;D.zera();vento=abre=0;poças.length=0;fogo.limpa();}return;}fora=0;if(dt<=0)return;dt=Math.min(dt,.05);sombra.visible=false;escuro=Math.max(0,escuro-dt*1.6);L.lamina=Math.max(0,L.lamina-dt);
     const u=fogo.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.14,1,dayCycle.daylight);u.uE.value=.62/Math.max(.6,renderer.toneMappingExposure);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);

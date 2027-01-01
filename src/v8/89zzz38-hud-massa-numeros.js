@@ -18,6 +18,6 @@
   'body.playing #pas canvas,body.playing #pas .lz,body.playing .embl{display:none!important}'+
   '#hx .barra12 .alm,#hx .barra12 .mt{overflow:hidden!important}#hx .barra12 .alm .lz,#hx .barra12 .alm small{display:none!important}';
  (document.head||document.documentElement).appendChild(st);
- setInterval(function(){if(st.parentNode)st.parentNode.appendChild(st);},1200);
+ if(window.V8ui)V8ui.porUltimo(st);else setInterval(function(){if(st.parentNode&&st.parentNode.lastElementChild!==st)st.parentNode.appendChild(st);},1200);
  console.log('hud38: massa fora, numeros 9/0/-/= por cima, cinto vazio/fim translucido');
 })();

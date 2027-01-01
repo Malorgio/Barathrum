@@ -69,7 +69,9 @@ if(V8.cemiterio)V8.molde('esqueletos',COPIA=>{
 
     /* ================= DECIDIR ================= */
     acorda(){if(!this.vivo||this.est!=='posto')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.3,1);this.chocalha(.5,1.3);if(this.i===3)this.toca('levanta',.5,.25);for(const o of L.L)if(o!==this&&o.i!==3&&o.vivo&&o.est==='posto'&&!(o.chama>0))o.chama=sorte(.5,1.8);}
-    percebe(d){const a=Math.abs(this.ang());if(d<1.6)return true;/* de frente vê; de costas, só o barulho do passo */return d<this.T.ve*(V8.faro?V8.faro('esqueleto'):1)*(a<1.2?1:.35+.12*Math.min(4,vj));}
+    percebe(d){const a=Math.abs(this.ang());if(d<1.6)return true;/* de frente vê; de costas, só o barulho do passo */const v=this.T.ve;return!!v&&V8.furtivo.sente(this.e,d,a<1.2?v:0,v*.35,v*.12,v*.95,V8.faro('esqueleto'))>0;}
+    /* longe do posto só briga com quem está perto; para voltar a brigar é preciso chegar mais perto do que para desistir, senão ele acorda e desiste no mesmo lugar */
+    redea(){const o=this.solto||O,q=H(player.pos.x-o.x,player.pos.z-o.z);return q>75?5:q>38?12:1e9;}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const d=this.dist(),vivo=!player.dead&&player.zone===Zn,cl=this.clip;
       if(this.est==='monte'){this.monte(dt);return;}
       e.hurtT=Math.max(0,e.hurtT-dt);this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.calmo+=dt;this.giro=0;for(const n in this.cd)this.cd[n]-=dt;if(this.calmo>3)e.posture=Math.min(this.T.po,(e.posture??this.T.po)+7*dt);
@@ -78,8 +80,8 @@ if(V8.cemiterio)V8.molde('esqueletos',COPIA=>{
       if(cl&&this.t>=this.M[cl].dur-.02){const torto=this.i===2&&GOLPES[cl]&&!this.acertou&&this.est==='luta';this.troca(null,this.est==='luta'?'guarda':'parado',0,this.est==='luta'?.18:.4);this.gx=this.gz=0;this.mede=sorte(.4,1.3);this.quer=0;
         /* errou: a placa leva o osso */if(torto&&Math.random()<.6){this.abala(1.3);this.som('metal',{v:.4,rate:.7,ref:5});}}
       else if(cl)this.golpe(cl,dt,d);
-      else if(this.est==='posto'){e.state='patrol';const h=this.casa();if(this.i!==3&&vivo&&this.percebe(d))this.acorda();else if(H(h.x-e.pos.x,h.z-e.pos.z)>(this.modo==='andar'?.35:.8))this.vai(h,'andar',dt);else{const a=volta(h.yaw-this.yaw);if(Math.abs(a)>.12)this.gira(this.yaw+a,60,dt);this.segue('parado',.5);}}
-      else if(this.est==='luta'){e.state='chase';if(!vivo||H(player.pos.x-(this.solto||O).x,player.pos.z-(this.solto||O).z)>38){this.est='posto';this.quer=0;}else this.cerca(d,dt);}
+      else if(this.est==='posto'){e.state='patrol';const h=this.casa();if(this.i!==3&&vivo&&this.percebe(d)&&d<this.redea()*.6)this.acorda();else if(H(h.x-e.pos.x,h.z-e.pos.z)>(this.modo==='andar'?.35:.8))this.vai(h,'andar',dt);else{const a=volta(h.yaw-this.yaw);if(Math.abs(a)>.12)this.gira(this.yaw+a,60,dt);this.segue('parado',.5);}}
+      else if(this.est==='luta'){e.state='chase';if(!vivo||d>this.redea()){this.est='posto';this.quer=0;}else this.cerca(d,dt);}
       if(this.vivo&&this.est!=='monte'){if(vivo&&d<.68&&d>.001){const k=(.68-d)/d;player.pos.x-=this.ax*k;player.pos.z-=this.az*k;}
         /* longe e parado, metade dos quadros basta */this.pula=!this.pula;if(this.est==='posto'&&!this.perto&&this.pula&&this.modo==='parado')return;this.poe(dt);}}
     cerca(d,dt){const a=this.ang(),p=player.pos,ox=this.ax/(d||1),oz=this.az/(d||1),R=this.T.R;

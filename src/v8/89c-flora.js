@@ -3,7 +3,7 @@
    A mancha tem número: colhida, fica o talo cortado e volta em dias. Colher correndo estraga.
    Uma InstancedMesh por espécie: até 12 chamadas de desenho, só as que estão perto. */
 {
-  const V=(x,y,z)=>new THREE.Vector3(x,y,z),hyp=Math.hypot,R=V8.rnd(7171),r_=(a,b)=>a+(b-a)*R(),hoje=()=>gameDay+dayCycle.hour/24;
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),hyp=Math.hypot,R=V8.rnd(7171),r_=(a,b)=>a+(b-a)*R(),hoje=()=>V8.agoraR()/* esperas no ritmo do dia antigo (05b) */;
   const est=()=>season().id,hora=()=>dayCycle.hour,noite=(a,b)=>{const h=hora();return a<b?h>=a&&h<b:h>=a||h<b;};
   let chuvaDia=-9;/* último dia com chuva de verdade: os fungos nascem depois dela */
   const depoisChuva=()=>hoje()-chuvaDia<1.6;

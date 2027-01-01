@@ -36,8 +36,6 @@
   #saveMsg:empty{display:none}
   #saveMsg.erro{color:#e08a7d}
   .controls{margin-top:28px;font-size:12px;line-height:1.9;letter-spacing:.14em;color:rgba(216,210,196,.6);text-align:center;text-transform:uppercase;padding:0 20px}
-  #death{background:rgba(0,0,0,.55)}
-  #death .logo{color:#8f1622;letter-spacing:.3em;text-shadow:0 0 44px rgba(143,22,34,.6)}
   /* Mobile */
   #joy{position:fixed;left:26px;bottom:74px;width:118px;height:118px;border:1px solid rgba(216,210,196,.28);border-radius:50%;z-index:6;display:none;touch-action:none}
   #joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(216,210,196,.16);border:1px solid rgba(216,210,196,.4)}
@@ -352,7 +350,6 @@ html,body{background:var(--cm-void);color:var(--cm-text);font-family:var(--cm-f-
 #narrTxt{color:var(--cm-title);font-family:var(--cm-f-ui);line-height:1.6;text-shadow:var(--cm-carve)}
 #tip span{color:var(--cm-text)}
 .overlay{background:radial-gradient(60% 46% at 50% 100%,rgb(94 22 24/.30),transparent),radial-gradient(ellipse at 50% 62%,rgba(26,16,16,.35),rgba(6,5,4,.92) 78%)}
-#death .logo{color:var(--cm-blush);text-shadow:0 0 26px rgb(122 29 31/.6),var(--cm-carve)}
 #saveMsg{color:var(--cm-meta);font-family:var(--cm-f-ui)}#saveMsg.erro{color:var(--cm-blush)}
 
 /* toque: placas redondas de ferro, foco carmesim só no ataque */
@@ -598,8 +595,7 @@ body{font-family:var(--cm-f-ui)}
 <div id="narr"><div class="barTop"></div><div id="narrTitle">BARATHRUM</div>
 <button id="narrSkip">PULAR ▸▸</button>
 <div class="barBot"><div id="narrTxt"></div></div></div>
-<div class="overlay hidden" id="death"><div class="logo">A névoa te levou</div>
-<div class="sub">e a fogueira te espera, como espera todos</div></div>
+<div class="overlay hidden" id="death" role="status"><div class="logo">A névoa te levou</div></div>
 <div class="overlay hidden" id="capture" style="background:#000;transition:opacity .18s">
   <div class="sub" style="color:#6e675a">você acorda onde a fogueira ainda arde</div>
 </div>
@@ -3734,7 +3730,8 @@ function updateProjectiles(dt){
         if(!hr.hit){p.passed.add(e);
           spawnDmgNum(e,0,false,false,hr.label);
           flashPrompt('O tiro errou — '+hr.label);continue;}
-        const dmg2=hr.crit?Math.round(p.dmg*1.35):p.dmg;
+        const furto=window.__v8&&window.__v8.furtivo;
+        const dmg2=Math.round(p.dmg*(hr.crit?1.35:1)*(furto?furto.golpe(e,p):1));
         spawnDmgNum(e,Math.max(1,dmg2-enemyArmorFlat(e)),p.crit||hr.crit,false,hr.label+' · '+p.rollLabel);
         
         damageEnemy(e,dmg2,0.35);hit=true;break;}
@@ -3796,7 +3793,6 @@ function updateBosses(dt){
       }
     }else if(dist<5.2&&e.slamCool<=0){
       e.slamT=0.85;bellTone(147,0.9,0.18);
-      dicaUmaVez('braco',e.name+' levanta o braço.');
     }
   }
   if(!shown)document.getElementById('bossBar').style.opacity=0;
@@ -4289,6 +4285,7 @@ function tryAttack(heavy=false,charge=0){
   if(w.type!=='ranged')setTimeout(()=>noiseBurst(0.13,P.atkFamily==='overhead'?520:950,0.13),
     player.atkDur*330);   // vento do golpe no arco, junto do dano
   player.atkT=player.atkDur;player.st-=cost;player.hitDone=false;
+  {const f=window.__v8&&window.__v8.furtivo;if(f)f.comeca(player.weapon);} // quem ainda não notou, no começo do golpe
   player.hunger=Math.max(0,player.hunger-0.14);
   if(w.type==='ranged'){
     if(player[w.ammo]<=0){flashPrompt('Sem '+(w.ammo==='arrows'?'flechas':w.ammo==='bolts'?'virotes':'pedras')+'.');player.atkT=0;player.st+=cost;return;}
@@ -4536,12 +4533,10 @@ document.getElementById('continueBtn').addEventListener('click',()=>{
   beginGame(!!data);});
 function die(){
   player.dead=true;player.souls=0;soulEl.textContent='0';
-  const d=document.getElementById('death');d.classList.remove('hidden');
-  const sub=d.querySelector('.sub');
+  const d=document.getElementById('death');d.classList.remove('hidden');/* só a frase: quem desenha é 83b-nevoa-te-levou */
   /* morrer gasta o que se veste e o que se empunha; o Lume fica no chão (89zq) */
   durability[player.weapon]=Math.max(0,(durability[player.weapon]??weaponMaxDur(player.weapon))-weaponMaxDur(player.weapon)*.15);
   armorDur[player.armor]=Math.max(0,(armorDur[player.armor]??armorMaxDur(player.armor))-armorMaxDur(player.armor)*.15);
-  if(sub)sub.textContent='O seu Lume ficou onde você caiu. Cair de novo antes de buscar apaga ele.';
   lockTarget=null;lockRing.visible=false;
   const volta=()=>{d.classList.add('hidden');
     player.zone='vila';player.pos.set(respawnPoint.x,0,respawnPoint.z);
@@ -5284,7 +5279,7 @@ let bfSpot={x:0,z:0,name:'a fogueira da vila'};
 const _restAt=restAt;
 restAt=function(x,z,name){bfSpot={x,z,name};openBonfire();};
 function openBonfire(){
-  document.getElementById('bfTitle').textContent=bfSpot.name;
+  document.getElementById('bfTitle').textContent=bfSpot.name.charAt(0).toUpperCase()+bfSpot.name.slice(1);/* o nome serve no meio da frase ("a fogueira da vila"); no título começa com maiúscula */
   document.getElementById('bfSub').textContent=
     'Lume '+player.souls+' · vida '+Math.ceil(player.hp)+'/'+player.maxHp+
     ' · o fogo lembra de você';
@@ -5527,11 +5522,11 @@ function updateSky(dt){
     hemi.groundColor.copy(dayCycle.hemiGround);
     hemi.intensity=dayCycle.hemiI*(1-cover*0.18)+cover*dayCycle.daylight*0.14;
     const useSun=dayCycle.sunElev>-0.04;
-    const dirVec=useSun?dayCycle.sunDir:dayCycle.moonDir;
+    const dirVec=dayCycle.luzDe?dayCycle.luzDe():useSun?dayCycle.sunDir:dayCycle.moonDir; // ciclo de 90 min (05b): sol com sombra presa a 8°, lua de 15 a 55°
     celestialLight.color.copy(dayCycle.dir);
     celestialLight.intensity=dayCycle.dirI*(1-cover*0.68);
     celestialLight.position.set(player.pos.x+dirVec.x*95,
-      Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
+      dayCycle.luzDe?dirVec.y*95:Math.max(16,dirVec.y*95),player.pos.z+dirVec.z*95);
     celestialLight.target.position.copy(player.pos);
     celestialLight.target.updateMatrixWorld();
     renderer.toneMappingExposure=dayCycle.exp-cover*0.05;
@@ -6123,7 +6118,14 @@ const clock=new THREE.Clock();let t=0;
 function frame(){
   requestAnimationFrame(frame);
   updateAdaptiveQuality(performance.now());
-  let dt=Math.min(clock.getDelta(),0.05);if(window.__v8&&window.__v8.pausa)dt=0;
+  /* 31/12: abaixo de 20 quadros o teto de 0,05 s por quadro jogava tempo fora e o jogo inteiro andava em câmera lenta (a 15 quadros, 75%; a 12, 60%).
+     O quadro demorado agora anda em até três passos curtos e desenha uma vez só, no último. */
+  const real=Math.min(clock.getDelta(),0.15),n=window.__v8&&window.__v8.pausa?1:Math.max(1,Math.ceil(real/0.052));
+  for(let i=1;i<=n;i++){if(window.__v8)window.__v8.meioPasso=i<n;passoDoJogo(real/n);}
+  renderer.render(scene,camera);
+}
+function passoDoJogo(dt){
+  if(window.__v8&&window.__v8.pausa)dt=0;
   if(hitStopT>0){hitStopT-=dt;dt*=0.12;}
   t+=dt;parryT=Math.max(0,parryT-dt);camShake=Math.max(0,camShake-dt*1.6);
   updateLoot(dt);updateBursts(dt);
@@ -6209,6 +6211,7 @@ function frame(){
             let fd=facing;while(fd>Math.PI)fd-=6.283;while(fd<-Math.PI)fd+=6.283;
             const backstab=Math.abs(fd)>2.35&&!e.boss;
             if(backstab){dmg=Math.round(dmg*2.25);}
+            const furto=window.__v8&&window.__v8.furtivo;if(furto)dmg=Math.round(dmg*furto.golpe(e)); // agachado, em quem não notou: 89zzzz-furtividade
             if(e.postureBroken>0){dmg=Math.round(dmg*2.4);e.postureBroken=0;
               hitStopT=0.09;camShake=Math.max(camShake,0.4);}
             e.posture=(e.posture??(e.boss?420:120))-dmg*(w.poise||1)*(player.atkHeavy?1.9:1);
@@ -6319,8 +6322,7 @@ function frame(){
           showDialogue(e.name,'Isso é do monte.');
           noiseBurst(0.7,110,0.5);camShake=0.6;}
         else if(dist>9&&dist<24&&e.breathCool<=0){
-          e.breathT=1.15;bellTone(55,1.6,0.4);
-          dicaUmaVez('sopro','Orbelkampaxis inspira.');}
+          e.breathT=1.15;bellTone(55,1.6,0.4);}
         else if(dist>6.2)dsp=e.speed;
         else if(e.cool<=0){e.atkT=0.8;e.cool=2.0;e.hitDone=false;
           noiseBurst(0.3,200,0.4);}
@@ -6339,12 +6341,13 @@ function frame(){
       if(e.boss&&e.state==='chase')showBossBar(e);
       continue;
     }
-    const hideMul=(player.terrain&&player.terrain.hide)?0.45:1;
+    const furto=window.__v8&&window.__v8.furtivo; // passo, carga, postura e mato: 89zzzz-furtividade
     const darkMul=(!player.lit&&(player.darkness||0)>0.4)?1.35:1; // no escuro, o perigo volta
     const nightMul=1+dayCycle.danger*0.28; // à noite eles percebem e caçam melhor
     const fogMul=player.zone==='vila'?Math.max(0.45,1.25-weather.cur.fog*26+weather.cur.clear*0.25):1;
     if(started&&!player.dead&&e.state!=='chase'){
-      if(dist<(e.aggro||11)*hideMul*darkMul*fogMul*nightMul*(window.__v8&&window.__v8.denuncia?window.__v8.denuncia(e):1)){
+      const alcance=(e.aggro||11)*darkMul*fogMul*nightMul*(window.__v8&&window.__v8.denuncia?window.__v8.denuncia(e):1);
+      if(furto?furto.antigo(e,alcance,dist):dist<alcance){
         e.alert=(e.alert||0)+dt*(dist<4?2.2:1.1)*nightMul; // demora a perceber
         if(e.alert>(e.boss?0.35:0.95))e.state='chase';
       }else e.alert=Math.max(0,(e.alert||0)-dt*0.7);
@@ -6515,7 +6518,6 @@ function frame(){
 
   updateSystems(dt);
   updateNarration(dt);
-  renderer.render(scene,camera);
 }
 frame();
 
@@ -6923,7 +6925,9 @@ window.__barathrum3={carryWeight,carryCap,encumbrance,skillValues,toggleSpecial,
 /* ================= CLASSES, DOENÇAS, ECONOMIA, CARMA, CRIME ================= */
 player.classe=null;player.karma=0;player.coins=24;player.diseases=[];
 player.goods={peixe:0,peixeRaro:0,minerio:0,gema:0,ervaMercado:0,cogumelo:0,fruto:0,lenha:0};
-let gameDay=1,lastHourSeen=6.75;
+let gameDay=1,lastHourSeen=6.75,diaRVisto=null;
+/* dia das esperas (05b, V8.diaR): anda um dia a cada 12 minutos reais, como o dia antigo. Loja, comerciante, mercado e doença contam por ele */
+const diaR=()=>typeof V8!=='undefined'&&V8.diaR?V8.diaR():gameDay;
 const CLASSES={
   guerreiro:{name:'Guerreiro',desc:'Força e Resistência. Bloqueio e postura de ferro.',
     bonus:{S:2,E:1},gear:()=>{gainArmor('couro');equipArmor('couro');player.bandage+=2;}},
@@ -7048,7 +7052,7 @@ function buyGood(id){
 function renderMarket(){
   const el=document.getElementById('marketBox');if(!el)return;
   let html='<h2>Praça do Mercado</h2><div class="sub2">10 Lume = 1 alma · você tem '+
-    player.coins+' Lume · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    player.coins+' Lume · carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg</div>';
   for(const id in GOODS){
     const p=market.prices[id],tr=market.trend[id]>0?'▲':market.trend[id]<0?'▼':'—';
     html+='<div class="spRow"><span class="spName">'+GOODS[id].name+
@@ -7185,7 +7189,7 @@ function rotateSmithStock(announce){
     smith.stock.push({id,price:Math.ceil((WEAPONS[id]?260:340)*
       ({comum:1,incomum:1.6,raro:2.6,epico:4.5,lendario:8}[rar]||1)*weatherPriceMul())});
   }
-  smith.nextDay=gameDay+2;
+  smith.nextDay=diaR()+2;
   if(announce)flashPrompt('A forja tem coisa nova. Estoque renovado.');
 }
 rotateSmithStock(false);
@@ -7211,7 +7215,7 @@ const MERCHANT_SPOTS=[['praça do mercado',12.4,12.4],['poço',9.5,11],['capela'
 function spawnMerchantAt(place){spawnMerchant(MERCHANT_SPOTS.find(x=>x[0]===place));}
 function spawnMerchant(forced){
   const spot=forced||MERCHANT_SPOTS[Math.floor(Math.random()*MERCHANT_SPOTS.length)];
-  merchant.active=true;merchant.place=spot[0];merchant.untilDay=gameDay+1;
+  merchant.active=true;merchant.place=spot[0];merchant.untilDay=diaR()+1;
   /* peça única tem dono e não se compra */
   merchant.stock=['falcione','espadaArmar','seax','besta']
     .filter(id=>WEAPONS[id]&&!ownedWeapons.has(id)).slice(0,3)
@@ -7228,7 +7232,7 @@ function spawnMerchant(forced){
   driftMarket(1.12);
 }
 function despawnMerchant(){
-  merchant.active=false;merchant.nextDay=gameDay+3;
+  merchant.active=false;merchant.nextDay=diaR()+3;
   if(merchant.npc)merchant.npc.g.visible=false;
   flashPrompt('O Comerciante da Névoa sumiu. A praça volta ao preço de sempre.');
   driftMarket(0.94);
@@ -7294,7 +7298,7 @@ function renderChest(){
   const el=document.getElementById('chestBox');if(!el)return;
   const cons=['food','water','bandage','herb','arrows','bolts','stones'];
   const names={food:'Comida',water:'Água',bandage:'Curativo',herb:'Erva',arrows:'Flechas',bolts:'Virotes',stones:'Pedras'};
-  let html='<h2>Baú da Cabana</h2><div class="sub2">carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg — o baú resolve o peso</div>';
+  let html='<h2>Baú da Cabana</h2><div class="sub2">carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg — o baú resolve o peso</div>';
   for(const k of cons)
     html+='<div class="spRow"><span class="spName">'+names[k]+'<small>você '+player[k]+' · baú '+chest[k]+'</small></span>'+
       '<button class="eqBtn" data-dep="'+k+'" style="min-width:110px">Guardar</button>'+
@@ -7454,14 +7458,6 @@ updateSystems=function(dt){
   if(!started)return;
   if(dayCycle.hour<lastHourSeen-12){ // virou o dia
     gameDay++;
-    driftMarket(1);
-    if(gameDay>=smith.nextDay)rotateSmithStock(true);
-    if(!merchant.active&&gameDay>=merchant.nextDay)spawnMerchant();
-    else if(merchant.active&&gameDay>merchant.untilDay)despawnMerchant();
-    for(const d of player.diseases)d.left--;
-    const cured=player.diseases.filter(d=>d.left<=0);
-    player.diseases=player.diseases.filter(d=>d.left>0);
-    for(const d of cured)flashPrompt(DISEASES[d.id].name+' passou. O corpo venceu desta vez.');
     if(prison.active){prison.ritualIn--;
       if(prison.ritualIn<=0){
         prison.active=false;
@@ -7475,6 +7471,16 @@ updateSystems=function(dt){
     saveGame();
   }
   lastHourSeen=dayCycle.hour;
+  {const r=diaR();if(diaRVisto===null)diaRVisto=r;else if(r>diaRVisto){diaRVisto=r; // virou o dia das esperas
+    driftMarket(1);
+    if(r>=smith.nextDay)rotateSmithStock(true);
+    if(!merchant.active&&r>=merchant.nextDay)spawnMerchant();
+    else if(merchant.active&&r>merchant.untilDay)despawnMerchant();
+    for(const d of player.diseases)d.left--;
+    const cured=player.diseases.filter(d=>d.left<=0);
+    player.diseases=player.diseases.filter(d=>d.left>0);
+    for(const d of cured)flashPrompt(DISEASES[d.id].name+' passou. O corpo venceu desta vez.');
+  }else if(r<diaRVisto)diaRVisto=r;}
   // doenças cobram
   for(const d of player.diseases){
     if(d.id==='febre'){player.thirst=Math.max(0,player.thirst-dt*0.14);
@@ -7552,8 +7558,10 @@ const SEASONS=[
    price:{fruto:0.65,cogumelo:0.75,ervaMercado:0.8,peixe:0.9},yield:1.6,cold:0.75},
   {id:'cinzas',name:'estação das cinzas',desc:'névoa espessa, corvos, doença no ar',
    price:{ervaMercado:1.35,peixeRaro:1.2,gema:1.15},yield:0.8,cold:1.1}];
-function season(){return SEASONS[Math.floor((gameDay-1)/6)%4];}
-function seasonDay(){return ((gameDay-1)%6)+1;}
+/* com o dia de 90 minutos (05b, 31/12), cada estação dura um dia: o ano de quatro dias fica perto do ritmo de antes (estação de 6 dias de 12 min) */
+const DIAS_ESTACAO=typeof location!=='undefined'&&/[?&]ciclo=antes/.test(location.search)?6:1;
+function season(){return SEASONS[Math.floor((gameDay-1)/DIAS_ESTACAO)%4];}
+function seasonDay(){return ((gameDay-1)%DIAS_ESTACAO)+1;}
 const _driftMarket5=driftMarket;
 driftMarket=function(boost){
   const s=season(),saved={};
@@ -7854,7 +7862,7 @@ function cook(r){
 function renderRecipes(){
   const el=document.getElementById('recipesBox');if(!el)return;
   let html='<h2>Receitas e Ofício</h2><div class="sub2">estação de '+season().name+
-    ' · '+season().desc+' · carga '+carryWeight().toFixed(1)+'/'+carryCap()+'kg</div>';
+    ' · '+season().desc+' · carga '+(+carryWeight().toFixed(1)).toLocaleString('pt-BR')+' de '+carryCap()+' kg</div>';
   for(const r of RECIPES)
     html+='<div class="spRow"><span class="spName">'+r.name+'<small>'+r.desc+
       ' · você tem '+(player.kit[r.id]||0)+'</small></span>'+

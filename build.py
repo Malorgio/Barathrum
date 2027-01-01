@@ -86,6 +86,7 @@ if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos
 if os.path.isdir('assets/serras'): dados['serras'] = pacote('serras', arquivos('assets/serras'))  # escultura das montanhas
 for _t in sorted(glob.glob('assets/trilha/*.m4a')): dados['trilha-' + _t.split('/')[-1][:-4]] = pacote('trilha-' + _t.split('/')[-1][:-4], {_t.split('/')[-1][:-4]: b64(_t)})  # trilha do mundo e da luta: uma peça por pacote
 dados['instrumentos'] = pacote('instrumentos', {_t.split('/')[-1][:-4]: b64(_t) for _t in sorted(glob.glob('assets/instrumentos/*.m4a'))})  # notas soltas de instrumentos de verdade: só abre quando a música rara vai tocar
+dados['corpo-tela'] = pacote('corpo-tela', arquivos('assets/corpo-tela'))  # gelo, gotas, lama, veia e rachadura dos efeitos do corpo na tela
 dados['submerso'] = pacote('submerso', arquivos('assets/submerso'))  # areia, concha, crosta e cantaria do fundo do mar
 dados['ferrugal-mina'] = pacote('ferrugal-mina', arquivos('assets/ferrugal-mina'))
 dados['gundar'] = pacote('gundar', arquivos('assets/gundar'))
@@ -153,6 +154,13 @@ os.makedirs('mac/app/dados/hud', exist_ok=True)
 for p in glob.glob('assets/hud/*.jpg') + glob.glob('assets/hud/*.png'):
     q = 'mac/app/dados/hud/' + p.split('/')[-1]
     if not os.path.exists(q) or not filecmp.cmp(p, q, shallow=False): shutil.copyfile(p, q)
+# O app que baixa os dados (mac/main-novo.js) confere cada arquivo pelo tamanho: a lista sai daqui, para nunca ficar velha.
+_man = sorted((os.path.relpath(os.path.join(d, f), 'mac/app/dados').replace(os.sep, '/'), os.path.getsize(os.path.join(d, f)))
+              for d, _, fs in os.walk('mac/app/dados') for f in fs if not f.startswith('.'))
+_novo = open('mac/main-novo.js', encoding='utf8').read()
+_novo, _n = re.subn(r'(const MANIFESTO=\[/\*@MANIFESTO@\*/).*?\n\];', lambda k: k.group(1) + '\n' + ',\n'.join(json.dumps(list(i), ensure_ascii=False) for i in _man) + '\n];', _novo, flags=re.S)
+assert _n == 1, 'mac/main-novo.js sem a marca do MANIFESTO'
+open('mac/main-novo.js', 'w', encoding='utf8').write(_novo)
 # O index.html da raiz usa a mesma pasta de dados, para não guardar tudo em dobro.
 for out, base in (('index.html', 'mac/app/dados/'), ('mac/app/index.html', 'dados/')):
     open(out, 'w', encoding='utf8').write(html.replace('@DADOS@', base))

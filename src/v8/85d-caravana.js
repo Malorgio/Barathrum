@@ -11,8 +11,8 @@
   const VILA={x:cx+(-cw/2-2.2)*co+1.0*si,z:cz-(-cw/2-2.2)*si+1.0*co},SAL={x:OX+.2,z:2197.5};
   const CHEGA_VILA={x:VILA.x+1.6,z:VILA.z+1.2,yaw:0},CHEGA_SAL={x:OX+.4,z:2204,yaw:0};
   const HORAS=9,SAI=[6,10],BASE=12;
-  const ciclo=()=>((gameDay%3)+3)%3,deOnde=()=>ciclo()===0?'vila':ciclo()===1?'sal':null;
-  const proxima=()=>{for(let d=0;d<4;d++){const c=((gameDay+d)%3+3)%3,h=dayCycle.hour;if(c===2)continue;if(d===0&&h>=SAI[1])continue;return[d,c===0?'da vila para Salmoura':'de Salmoura para a vila'];}return[0,''];};
+  /* com o dia de 90 minutos (05b) a carroça sai todo dia, um dia de cada lado; antes descansava um dia em três */const CI=V8.ciclo&&V8.ciclo.ativo?2:3,ciclo=()=>((gameDay%CI)+CI)%CI,deOnde=()=>ciclo()===0?'vila':ciclo()===1?'sal':null;
+  const proxima=()=>{for(let d=0;d<4;d++){const c=((gameDay+d)%CI+CI)%CI,h=dayCycle.hour;if(c===2)continue;if(d===0&&h>=SAI[1])continue;return[d,c===0?'da vila para Salmoura':'de Salmoura para a vila'];}return[0,''];};
   const frete=()=>BASE+Math.ceil(carryWeight());
   const aqui=lado=>deOnde()===lado&&dayCycle.hour>=SAI[0]&&dayCycle.hour<SAI[1];
   /* atraso: névoa fechada ou tempestade seguram a carroça */

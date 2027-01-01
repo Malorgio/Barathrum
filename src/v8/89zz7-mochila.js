@@ -20,6 +20,10 @@ mochila:{
   V8.trocaE=()=>{if(G||player.atkT>0||player.rollT>0||player.dead)return;if(duas(player.weapon)||longe(player.weapon))return fala(WEAPONS[player.weapon].name+' ocupa as duas mãos.');if(V8.maoE)ultE=V8.maoE;
     const L=Object.keys(E.F).filter(k=>k!=='nenhum'&&E.tem(k)).map(k=>'k:esc_'+k);if(ultE&&ownedWeapons.has(ultE)&&ultE!==player.weapon)L.push('w:'+ultE);if(!L.length)return fala('Nada para a mão esquerda.');
     const a=V8.maoE?'w:'+V8.maoE:'k:esc_'+player.shieldType,i=L.indexOf(a);if(i>=0&&L.length<2)return;const k=L[(i+1)%L.length],e=escOf(k);mem=null;if(e)poeEsc(e);else poeE(k.slice(2));};
+  /* a ficha (C) escolhe a mão esquerda pelas mesmas regras do inventário: escudos que você tem e armas de uma mão */
+  V8.esquerdaOpcoes=()=>{if(duas(player.weapon)||longe(player.weapon))return{duas:WEAPONS[player.weapon].name,L:[]};const L=Object.keys(E.F).filter(k=>k!=='nenhum'&&E.tem(k)).map(k=>({k:'k:esc_'+k,n:E.F[k][0]}));
+    for(const w of ownedWeapons)if(w!==player.weapon&&WEAPONS[w]&&!duas(w)&&!longe(w)&&w!=='tochaArma')L.push({k:'w:'+w,n:WEAPONS[w].name});return{L,atual:V8.maoE?'w:'+V8.maoE:player.shieldType&&player.shieldType!=='nenhum'?'k:esc_'+player.shieldType:null};};
+  V8.esquerdaPoe=k=>{if(!k){if(V8.maoE)poeE(null);else E.guarda();return;}const e=escOf(k);if(e){if(duas(player.weapon))return fala(WEAPONS[player.weapon].name+' ocupa as duas mãos.');mem=null;poeEsc(e);}else esquerda(k.slice(2));};
   /* o que a esquerda recebe no próximo toque, e se a direita ocupa as duas (a HUD mostra) */
   V8.maoEsq=()=>{const du=duas(player.weapon)||longe(player.weapon);if(du)return{duas:true,outra:mem};const u=V8.maoE||ultE,L=Object.keys(E.F).filter(k=>k!=='nenhum'&&E.tem(k)).map(k=>'k:esc_'+k);if(u&&ownedWeapons.has(u)&&u!==player.weapon)L.push('w:'+u);const a=V8.maoE?'w:'+V8.maoE:'k:esc_'+player.shieldType,i=L.indexOf(a),k=L[(i+1)%L.length];return{outra:k&&k!==a?k:null};};
   const _ew=equipWeapon;equipWeapon=function(id){fimE();const r=_ew.apply(this,arguments);if(player.weapon===V8.maoE)poeE(null);if(duas(player.weapon)||longe(player.weapon)&&V8.maoE)cedeE();else if(mem)voltaE();return r;};

@@ -27,7 +27,7 @@ if(V8.charcoNegro&&V8.negro){
     no(n,x,y,z){const h=this.C.def[n][1];return V(x-h[0],y-h[1],z-h[2]).applyQuaternion(this.C.rot[n]).add(this.C.pos[n]).applyMatrix4(this.C.g.matrixWorld);}
     som(n,o){V8.som(n,this.x,this.z,{max:220,...o});}
     /* o rugido que não acha a boca: grave, abafado, com o ácido no meio */
-    ronca(v=1,r=1,leg){this.som('urso',{v:v*.8,rate:.27*r,ref:24,prio:3,legenda:leg||'um ronco que não acha a boca'});this.som('gargarejo',{v:v*.9,rate:.42*r,ref:14});}
+    ronca(v=1,r=1,leg){this.som('urso',{v:v*.8,rate:.27*r,ref:24,prio:3,legenda:leg??'um ronco que não acha a boca'});this.som('gargarejo',{v:v*.9,rate:.42*r,ref:14});}
     larga(){if(!this.e)return;const i=enemies.indexOf(this.e);if(i>=0)enemies.splice(i,1);if(lockTarget===this.e)lockTarget=null;this.e=null;}
     zera(){this.larga();Object.assign(this,{est:'ausente',x:P0.X,z:P0.Z,yaw:0,clip:null,modo:'vigia',t:0,ta:0,ant:null,bl:0,bd:.3,p:null,feito:{},cd:{sopro:5,mergulho:14,ameaca:0},tP:0,soma:0,longe:1e9,tc:0,far:0,esp:0,sob:0,lon:0,ping:0,resto:0,tj:0});this.C.g.visible=false;}
     vive(){const h=L.hp>0?L.hp:HP;this.e={k:{g:this.C.g},pos:new THREE.Vector3(this.x,0,this.z),home:new THREE.Vector3(P0.X,0,P0.Z),yaw:this.yaw,state:'chase',atkT:0,cool:0,hurtT:0,walkPh:0,dead:false,hitDone:false,zone:Zn,dmg:10,speed:1,alert:3,aggro:0,boss:false,bossId:null,slamCool:1e9,slamT:0,grabT:0,retreatT:0,ring:null,kind:'corrompido',zoneId:null,eco:true,ng:this,name:NOME,hp:h,maxHp:HP,souls:1600,posture:1e6,brain:(e,dt)=>this.pensa(e,dt)};enemies.push(this.e);}
@@ -76,7 +76,7 @@ if(V8.charcoNegro&&V8.negro){
       const fr=[];if(b<-3.5&&d<14&&q>1.9)fr.push('cauda','cauda');if(b>6&&b<11&&Math.abs(a)<4.4)fr.push('cabeca','cabeca');if(!(this.cd.sopro>0)&&q<.42&&d>5&&d<17)fr.push('sopro','sopro');
       if(fr.length){const n=fr[Math.random()*fr.length|0];if(n==='sopro')this.cd.sopro=k<.55?9:13;this.ataca(n);return;}
       this.anda(this.yaw+an,dt,d>12?2.1:1.6);}
-    ataca(n){this.toca(n,.3);if(n==='sopro')this.som('gargarejo',{v:1,rate:.4,ref:16,prio:2,legenda:'o papo enche'});else if(n==='ameaca')this.ronca(1,.9);else{this.som('rosnado',{v:.7,rate:.32,ref:14});V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}}
+    ataca(n){this.toca(n,.3);if(n==='sopro')this.som('gargarejo',{v:1,rate:.4,ref:16,prio:2});else if(n==='ameaca')this.ronca(1,.9,'');else{this.som('rosnado',{v:.7,rate:.32,ref:14});V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}}
     fimDe(cl){const k=this.e.hp/HP;this.tP=cl==='sopro'?.3:cl==='engasga'?.5:cl==='afunda'?.25:k<.55?sorte(.3,.7):sorte(.6,1.3);if(cl==='sopro')L.papo*=.5;this.segue('vigia',.4);}
     golpe(cl,dt,d){const t=this.t,F=this.feito,p=player.pos,liv=player.rollT<=0,T=A=>t>=A[0]&&t<=A[1];
       if(cl==='cabeca'){if(t<1.0)this.gira(this.yaw+this.para(p.x,p.z),30,dt);if(!F.s&&t>1.2){F.s=1;this.som('chicote',{v:.8,rate:.33,ref:12});}
@@ -122,7 +122,7 @@ if(V8.charcoNegro&&V8.negro){
       D.zera();c.g.visible=acido.o.visible=true;try{await renderer.compileAsync(raiz,camera,scene);}catch(x){}c.g.visible=false;L.ms=performance.now()-t0|0;L.ok=1;fora=0;})().catch(x=>{console.error('Negro',x);L.erro=String(x)+' '+(x&&x.stack||'');});};
 
   /* ================= TEMPO ================= */
-  const agora=()=>gameDay+(dayCycle.hour||0)/24;
+  const agora=()=>V8.agoraR();/* a volta depois de fugir conta no ritmo do dia antigo (05b) */
   const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);tique(dt);};
   function tique(dt){const d=player.zone!==Zn?1e9:dC(player.pos.x,player.pos.z);if(!fase){if(d<230)monta();return;}L.lamina=Math.max(0,L.lamina-dt);if(!L.ok)return;raiz.visible=d<380;if(d>=380){if(!fora){fora=1;D.zera();vento=abre=0;acido.limpa();}return;}fora=0;if(dt<=0)return;dt=Math.min(dt,.05);
     const u=acido.u;u.uH.value=renderer.domElement.height;u.uL.value=mix(.12,1,dayCycle.daylight);CV.uTc.value=V8.uTime.value;const sl=dayCycle.sunElev>-.04;CV.uSoD.value.copy(sl?dayCycle.sunDir:dayCycle.moonDir);CV.uSoC.value.set(1.9,1.7,1.4).multiplyScalar(sl?ss(-.02,.25,dayCycle.sunElev)*(1-.75*clamp(V8.cover||0,0,1)):.05);

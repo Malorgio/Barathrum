@@ -24,15 +24,15 @@ musica:{
   const daqui=()=>{const W=V8.pesos||{},p=player.pos;if(player.zone!=='vila')return'';let n='',m=.35;for(const c in ONDE)for(const b of ONDE[c]){const w=W[b]||0;if(w>m){m=w;n=c;}}
     if(!n&&V8.terras){const T=V8.terras(p.x,p.z);if(T.gelo>.5)n='fiorde';else if(T.areia>.5)n='deserto';else if(T.brejo>.5||T.cinza>.5)n='pressagio';}
     /* mata e vila só têm presságio no escuro ou na névoa; de dia quem fala é o lugar */if(n==='pressagio'&&(dayCycle.darkness||0)<.45&&(weather.cur.fog||0)*40<.8)return'';return n;};
-  M.daqui=daqui;M.CENA=CENA;
+  M.daqui=daqui;M.CENA=CENA;M.nota=nota;M.um=um;M.AFINA=AFINA;/* 89zz3e toca com os mesmos instrumentos */
   let bus=null,vivos=[],pack=null,fimT=0;const vol=()=>(settings.musica??.8)/.8;
   const abre=()=>{if(bus)return;bus=audioCtx.createGain();bus.bus='musica';bus.gain.value=vol()*settings.volume;bus.connect(audioCtx.destination);const e=V8.ecoDe&&V8.ecoDe();if(e){const s=audioCtx.createGain();s.gain.value=.9;bus.connect(s);s.connect(e);}};
   const apaga=d=>{const t=audioCtx.currentTime;for(const v of vivos){v.g.gain.cancelScheduledValues(t);v.g.gain.setTargetAtTime(0,t,d/3);try{v.s.stop(t+d*1.6);}catch(e){}}vivos=[];M.toca=null;M.falta=420+R()*420;};
   M.para=()=>apaga(1.5);
   M.abreNotas=async L=>{const P=await __pacote('instrumentos'),B={};await Promise.all([...new Set(L.map(q=>q[1]))].map(async k=>{const s=atob(P[k]),u=new Uint8Array(s.length);for(let i=0;i<u.length;i++)u[i]=s.charCodeAt(i);B[k]=await audioCtx.decodeAudioData(u.buffer);}));return B;};
   const poe=(ac,L,B,T,dest)=>{const V=[];let fim=T;
-      for(const[t,k,r,v,lp,pan,en]of L){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner(),a=Math.max(T,T+t+(R()-.5)*.16);s.buffer=B[k];s.playbackRate.value=r*(1+(R()-.5)*.004);f.type='lowpass';f.frequency.value=lp;f.Q.value=.4;p.pan.value=pan;
-        if(en){g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+en);}else g.gain.value=v;s.connect(f);f.connect(g);g.connect(p);p.connect(dest);s.start(a);const w={s,g};V.push(w);s.onended=()=>{p.disconnect();vivos=vivos.filter(q=>q!==w);};fim=Math.max(fim,a+B[k].duration/r);}
+      for(const[t,k,r,v,lp,pan,en,sai]of L){const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain(),p=ac.createStereoPanner(),a=Math.max(T,T+t+(R()-.5)*.16);s.buffer=B[k];s.playbackRate.value=r*(1+(R()-.5)*.004);f.type='lowpass';f.frequency.value=lp;f.Q.value=.4;p.pan.value=pan;
+        if(en){g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(v,a+en);}else g.gain.value=v;if(sai){/* a nota se desfaz em vez de parar */const z=a+B[k].duration/r;g.gain.setValueAtTime(v,z-sai);g.gain.linearRampToValueAtTime(0,z);}s.connect(f);f.connect(g);g.connect(p);p.connect(dest);s.start(a);const w={s,g};V.push(w);s.onended=()=>{p.disconnect();vivos=vivos.filter(q=>q!==w);};fim=Math.max(fim,a+B[k].duration/r);}
       return{V,fim};};M.poe=poe;
   M.comeca=async n=>{if(M.toca||!CENA[n])return false;M.toca=n;try{abre();const L=CENA[n]().filter(Boolean),B=await M.abreNotas(L);
       if(M.toca!==n)return false;const T=audioCtx.currentTime+.3;M.partitura=L.map(q=>[+q[0].toFixed(1),q[1],+q[2].toFixed(3)]);
