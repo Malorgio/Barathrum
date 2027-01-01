@@ -95100,7 +95100,13 @@ if(V8.ALDRIO){
     for(const s of[-1,1])for(let k=0;k<8;k++){const y=246-k*29,L=[];for(let i=0;i<=8;i++){const t=i/8;L.push([128+s*t*122,y-34*t-18*t*t+Math.sin(t*6+k)*2]);}risco(L,2.4-k*.12,.62);for(let m=2;m<8;m+=2){const[x,z]=L[m];risco([[x,z],[x+s*12,z-16],[x+s*17,z-30]],1,.35);}}
     risco([[128,256],[127,160],[129,70],[128,6]],6,.9);const t=new T3.CanvasTexture(c);t.colorSpace=T3.SRGBColorSpace;t.wrapS=t.wrapT=T3.RepeatWrapping;t.anisotropy=8;return t;};
   const material=()=>{const t=pinta(),m=new T3.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:1.1,vertexColors:true,side:T3.DoubleSide,roughness:.72,metalness:0,envMapIntensity:.7});m.name='folhaHorta';m.userData.v8a=true;
-    m.onBeforeCompile=s=>{s.uniforms.uTime=V8.uTime;s.uniforms.uWind=V8.uWind;s.vertexShader='uniform float uTime,uWind;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    m.onBeforeCompile=s=>{s.uniforms.uTime=V8.uTime;s.uniforms.uWind=V8.uWind;
+      /* folha contra o sol não fica preta: a luz atravessa */
+      s.fragmentShader=s.fragmentShader.replace('#include <aomap_fragment>',`#include <aomap_fragment>
+        reflectedLight.indirectDiffuse*=1.5;
+        #if NUM_DIR_LIGHTS>0
+          reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.15,1.2,.7)*directionalLights[0].color*(.10+.34*max(0.,-dot(normal,directionalLights[0].direction)))*RECIPROCAL_PI;
+        #endif`);s.vertexShader='uniform float uTime,uWind;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       #ifdef USE_INSTANCING
       {vec3 ip=instanceMatrix[3].xyz;float k=position.y*position.y*min(1.,position.y*2.2);transformed.x+=k*(.10*uWind+(.03+.10*uWind)*sin(uTime*2.3+ip.x*.9+ip.z*.5+position.z*4.));transformed.z+=k*(.02+.06*uWind)*sin(uTime*1.7+ip.z*.8);}
       #endif`);};m.customProgramCacheKey=()=>'ald-folha-horta';return m;};
@@ -115268,6 +115274,10 @@ if(V8.ALDRIO&&V8.planta){
   for(const it of interactables){if(it.zone!=='vila'||it.loot||!dentro(it.x,it.z))continue;let l='';try{l=String(typeof it.label==='function'?it.label():it.label);}catch(e){continue;}
     const q=MISSAO.find(q=>q[0].test(l));if(q){const c=it.cond;it.cond=()=>q[1]()&&(!c||c());R.pontos.push([l,it.x,it.z,'só com a missão aberta']);continue;}
     if(!SAI.test(l))continue;it.cond=()=>false;if(it.mesh){if(it.mesh.parent)it.mesh.parent.remove(it.mesh);it.mesh=null;}R.pontos.push([l,it.x,it.z]);}
+  /* ================= NOMES NO MAPA ================= */
+  /* St. Cuthbert ainda aparecia onde ficava a igreja da vila; a capela e a cripta velhas não existem mais aqui */
+  {const c=PLACES.find(p=>p.id==='catedral');if(c&&dentro(c.x,c.z)&&V8.BIOMAS&&V8.BIOMAS.catedral){c.x=V8.BIOMAS.catedral.x;c.z=V8.BIOMAS.catedral.z;}
+   for(let i=PLACES.length-1;i>=0;i--)if(/^(capela|cripta)$/.test(PLACES[i].id)&&dentro(PLACES[i].x,PLACES[i].z))PLACES.splice(i,1);}
   /* ================= AS FOGUEIRAS ================= */
   /* a da praça e as três do vale (rio, clareira e refúgio da montanha) ficaram dentro dos muros, no ar ou enterradas.
      Descansar, melhorar e reparar em Aldermere é no fogo azul da Praça da Fonte, que já faz os três */

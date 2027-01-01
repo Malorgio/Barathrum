@@ -26,6 +26,10 @@ if(V8.ALDRIO&&V8.planta){
   for(const it of interactables){if(it.zone!=='vila'||it.loot||!dentro(it.x,it.z))continue;let l='';try{l=String(typeof it.label==='function'?it.label():it.label);}catch(e){continue;}
     const q=MISSAO.find(q=>q[0].test(l));if(q){const c=it.cond;it.cond=()=>q[1]()&&(!c||c());R.pontos.push([l,it.x,it.z,'só com a missão aberta']);continue;}
     if(!SAI.test(l))continue;it.cond=()=>false;if(it.mesh){if(it.mesh.parent)it.mesh.parent.remove(it.mesh);it.mesh=null;}R.pontos.push([l,it.x,it.z]);}
+  /* ================= NOMES NO MAPA ================= */
+  /* St. Cuthbert ainda aparecia onde ficava a igreja da vila; a capela e a cripta velhas não existem mais aqui */
+  {const c=PLACES.find(p=>p.id==='catedral');if(c&&dentro(c.x,c.z)&&V8.BIOMAS&&V8.BIOMAS.catedral){c.x=V8.BIOMAS.catedral.x;c.z=V8.BIOMAS.catedral.z;}
+   for(let i=PLACES.length-1;i>=0;i--)if(/^(capela|cripta)$/.test(PLACES[i].id)&&dentro(PLACES[i].x,PLACES[i].z))PLACES.splice(i,1);}
   /* ================= AS FOGUEIRAS ================= */
   /* a da praça e as três do vale (rio, clareira e refúgio da montanha) ficaram dentro dos muros, no ar ou enterradas.
      Descansar, melhorar e reparar em Aldermere é no fogo azul da Praça da Fonte, que já faz os três */

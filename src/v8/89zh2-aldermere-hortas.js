@@ -55,7 +55,13 @@ if(V8.ALDRIO){
     for(const s of[-1,1])for(let k=0;k<8;k++){const y=246-k*29,L=[];for(let i=0;i<=8;i++){const t=i/8;L.push([128+s*t*122,y-34*t-18*t*t+Math.sin(t*6+k)*2]);}risco(L,2.4-k*.12,.62);for(let m=2;m<8;m+=2){const[x,z]=L[m];risco([[x,z],[x+s*12,z-16],[x+s*17,z-30]],1,.35);}}
     risco([[128,256],[127,160],[129,70],[128,6]],6,.9);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;};
   const material=()=>{const t=pinta(),m=new THREE.MeshStandardMaterial({map:t,bumpMap:t,bumpScale:1.1,vertexColors:true,side:THREE.DoubleSide,roughness:.72,metalness:0,envMapIntensity:.7});m.name='folhaHorta';m.userData.v8a=true;
-    m.onBeforeCompile=s=>{s.uniforms.uTime=V8.uTime;s.uniforms.uWind=V8.uWind;s.vertexShader='uniform float uTime,uWind;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+    m.onBeforeCompile=s=>{s.uniforms.uTime=V8.uTime;s.uniforms.uWind=V8.uWind;
+      /* folha contra o sol não fica preta: a luz atravessa */
+      s.fragmentShader=s.fragmentShader.replace('#include <aomap_fragment>',`#include <aomap_fragment>
+        reflectedLight.indirectDiffuse*=1.5;
+        #if NUM_DIR_LIGHTS>0
+          reflectedLight.directDiffuse+=diffuseColor.rgb*vec3(1.15,1.2,.7)*directionalLights[0].color*(.10+.34*max(0.,-dot(normal,directionalLights[0].direction)))*RECIPROCAL_PI;
+        #endif`);s.vertexShader='uniform float uTime,uWind;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
       #ifdef USE_INSTANCING
       {vec3 ip=instanceMatrix[3].xyz;float k=position.y*position.y*min(1.,position.y*2.2);transformed.x+=k*(.10*uWind+(.03+.10*uWind)*sin(uTime*2.3+ip.x*.9+ip.z*.5+position.z*4.));transformed.z+=k*(.02+.06*uWind)*sin(uTime*1.7+ip.z*.8);}
       #endif`);};m.customProgramCacheKey=()=>'ald-folha-horta';return m;};
