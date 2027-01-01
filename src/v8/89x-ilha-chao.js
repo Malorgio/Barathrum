@@ -4,9 +4,10 @@
    Só pesa onde a terra é nova; cidades, estradas e o miolo antigo ficam como são. */
 {
   const {ss,clamp}=V8,I=V8.ilha,NM=512,LT=17920;
-  /* os picos ganham aresta e canaleta: só acima de 120 m, dentro da cordilheira; vale, trilha e cidade não mudam */
+  /* os picos ganham aresta e canaleta: só acima de 120 m, dentro da cordilheira; vale, trilha e cidade não mudam.
+     31/12: a aresta é arredondada (valor absoluto suave) e a canaleta miúda baixou de 17 para 10 m, porque o vinco seco virava lâminas na malha de 7 a 28 m */
   {const g=groundH,{fbm,noise}=V8;groundH=(x,z)=>{const h=g(x,z);if(h<112||z>-1500)return h;const k=I.cordK(x,z)*ss(112,230,h);if(k<=0)return h;const t=ss(60,120,I.trilha(x,z)[0])*ss(70,170,I.rio(x,z)[0]);if(t<=0)return h;
-    const wx=x+(noise(x*.013,z*.013+4)-.5)*46,wz=z+(noise(x*.013+8,z*.013)-.5)*46,a=1-Math.abs(fbm(wx*.0105+3,wz*.0105+9,3)*2-1),b=1-Math.abs(noise(wx*.034+1,wz*.034+6)*2-1);return h+k*t*((a*a-.62)*78+(b-.5)*17);};}
+    const wx=x+(noise(x*.013,z*.013+4)-.5)*46,wz=z+(noise(x*.013+8,z*.013)-.5)*46,ua=fbm(wx*.0105+3,wz*.0105+9,3)*2-1,ub=noise(wx*.034+1,wz*.034+6)*2-1,a=1-(Math.sqrt(ua*ua+.0625)-.25)/.781,b=1-(Math.sqrt(ub*ub+.09)-.3)/.744;return h+k*t*((a*a-.62)*78+(b-.5)*10);};}
   /* mapa da ilha: R quanto a terra é nova, G bosque, B metros até a água /510, A .5 + cordilheira/2 − secura/2 */
   const md=new Uint8Array(NM*NM*4);
   for(let j=0;j<NM;j++)for(let i=0;i<NM;i++){const x=((i+.5)/NM-.5)*LT,z=((j+.5)/NM-.5)*LT,k=(j*NM+i)*4;md[k+3]=128;const s=I.costa(x,z);if(s<-90)continue;let pc=1;for(const c of[V8.noroeste.F,V8.nordeste.F,V8.oeste.F,V8.sudeste.F])pc*=ss(330,600,Math.hypot(x-c.x,z-c.z));
@@ -138,7 +139,7 @@
           vec3 o=K*(.42+.62*clamp(gr0,0.,1.8));o=mix(o,PF_NEVE,ne);o=mix(o,PF_GELO,ge);e=mix(e,o,hw);ilR=mix(ilR,.42,ge*hw*rk);bb=mix(bb,bb*.5*(1.-max(ne,ge))-vec2(T.x-T.z,T.x+T.z)*.55,hw);}}
         c=mix(c,e,rk);ilN=mix(ilN,bb*1.3,rk);}
       ${FE}
-      float hn=mix(p.y-70.,p.y,cd)+smoothstep(.28,.62,Q.a)*225./* a neve do chão chega onde a árvore e a pedra já estão nevadas */+(n1-.5)*80.+(n2-.5)*26.,nv=smoothstep(118.,190.,hn)*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)))*(1.-ds)*(1.-de*smoothstep(430.,330.,p.y));/* e no deserto não neva *//* na cinza da caldeira a neve não para */
+      float hn=mix(p.y-70.,p.y,cd)+smoothstep(.28,.62,Q.a)*225./* a neve do chão chega onde a árvore e a pedra já estão nevadas */+(n1-.5)*80.+(n2-.5)*26.+(n3-.5)*34.,nv=smoothstep(84.,224.,hn)/* 31/12: a faixa era de 72 m de altura e virava linha seca no capim; agora 140 m, com um ruído a mais na borda */*smoothstep(.50,.74,n.y+(n2-.5)*.30)*(1.-smoothstep(.12,.5,Q.r)*(1.-smoothstep(.35,.95,Q.a)))*(1.-ds)*(1.-de*smoothstep(430.,330.,p.y));/* e no deserto não neva *//* na cinza da caldeira a neve não para */
       /* o vento raspa a neve do alto das ondas: aparece a terra gelada, em faixas */nv*=1.-.88*smoothstep(.57,.70,n2*.62+n3*.30+.12*sin(w.x*.21+w.y*.34+n1*9.))*smoothstep(.02,.10,sl+.05*n1);
       if(nv>0.){float cr=.5+.5*sin((w.x*.42+w.y*.91)*.62+n1*15.+n2*5.);/* o risco preto da foto some; ficam a crista que o vento deixa e o fundo azulado */vec3 e=mix(vec3(1.),ilP(6,w,1./9.,gx,gy,n1),.62)*mix(vec3(.36,.42,.51),vec3(.54,.565,.60),smoothstep(.25,.75,n3*.6+n2*.4))*(1.-.26*pt*smoothstep(.45,.95,cr))*(.80+.34*n2);c=mix(c,e,nv);ilN=mix(ilN,ilB(6,w/9.,gx/9.,gy/9.)*1.9+ilB(6,w/2.1,gx/2.1,gy/2.1)*1.2*pt+vec2(.42,.91)*(cos((w.x*.42+w.y*.91)*.62+n1*15.+n2*5.)*.46*pt+cos((w.x*.42+w.y*.91)*.13+n1*11.)*.34),nv);ilR=mix(ilR,.75,nv);}
       return c;}`;

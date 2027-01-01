@@ -123,3 +123,25 @@ Mostra o que falta para usar cada item que o jogador já tem. O objetivo nasce d
 - **Altura segura:** 3,4 m, mais 3 cm por ponto efetivo de Agilidade acima de 10, menos até 1 m conforme a carga vestida passa de 40%. Nunca menos de 1,8 m.
 - **Dano:** `vida máxima × 5,2% × (altura − segura)^1,32 × (0,72 + 0,80 × carga)`. A Agilidade apara até 36% e o Vigor até 20%.
 - **Água funda** não machuca. Conta em `src/v8/89zzg-salto.js`.
+
+## Drops (31/12)
+Um módulo só, `src/v8/89zzzz-drops-sorte.js`, o último a carregar, decide cada item que cai de um corpo pela raridade dele. Vale também por cima da Muse (`89zzz10`), porque carrega depois.
+
+- Chance de um item passar, com Sorte 10: comum 22%, incomum 15%, raro 5%, épico 2%.
+- Cada passo de Sorte (10 para 30 é um passo; 60 dá 1,75; 99 dá 2,2) multiplica essa chance: comum +30%, incomum e raro +50%, épico +80%.
+- Teto por corpo: 1 item; 2 com Sorte 30 ou mais.
+- "Item raro" e espólio de chefe: primeiro a raridade, depois o item. Pesos comum 55, incomum 30, raro 12, épico 3 (chefe: 0, 35, 40, 25). A Sorte puxa os pesos altos (incomum +40%, raro +100%, épico +200% por passo).
+- Fora do filtro: chefe, machado do lenhador e chave da casa (o dono larga uma vez), item único e Lume. Baús e achados do mapa não passam por aqui.
+
+Medido no jogo, 7 inimigos de Aldermere, 2.000 mortes cada:
+
+| | antes | Sorte 10 | Sorte 30 | Sorte 60 |
+|---|---|---|---|---|
+| corpo com algo | 92% | 32% | 42% | 50% |
+| itens por corpo | 1,84 | 0,32 | 0,50 | 0,62 |
+| comum | 89% | 31% | 41% | 48% |
+| incomum | 4,5% | 0,7% | 1,2% | 1,6% |
+| raro | 13% | 0,6% | 1,0% | 1,5% |
+| épico | ~0,6% | ~0,01% | ~0,01% | ~0,02% |
+
+Antes, a Sorte não mudava nada (92% em todas) e o "item raro" saía por igual do catálogo: um em seis era épico.
