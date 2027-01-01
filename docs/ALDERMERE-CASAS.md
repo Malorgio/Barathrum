@@ -13,7 +13,7 @@
 
 Código em `src/v8/89zh2-aldermere-casas.js`; fotos em `assets/aldermere-casas/`, feitas por `ferramentas/aldermere-casas.py`.
 
-- **Moldes:** 16, de mercador com empena em degraus a armazém com guincho, varanda de secar pano, forno e casa de barco.
+- **Moldes:** 25, de mercador com empena em degraus a armazém com guincho, varanda de secar pano, forno, casa de barco, casa de colmo, casa do clero com janela em ponta, casa de escriba e três casas da ponte.
 - **Fotos:** treze folhas numa textura de camadas. Doze são fotos CC0 da Poly Haven que o projeto já tinha; a última, com 16 emblemas de ofício, é desenho próprio.
 - **Ficha da casa:** parede, telhado, cor da porta, tabuleta e o que fica na calçada vêm da rua e do ofício. Padaria, taverna, cervejaria, curtume e as outras casas com nome seguem o dono (`DONO`).
 - **Vizinhas:** não repetem molde, parede nem telhado quando a rua oferece outro.
@@ -21,26 +21,50 @@ Código em `src/v8/89zh2-aldermere-casas.js`; fotos em `assets/aldermere-casas/`
 
 ## Onde vale
 
+Na cidade inteira: 431 casas, 421 combinações diferentes de molde, parede, telhado, viga e porta. Felipe viu primeiro três lugares e respondeu "Levar ao resto".
+
 | Lugar | Identidade |
 |---|---|
 | Rua dos Tintureiros | panos pendurados, tinas, reboco manchado de anil e ferrugem |
 | Praça da Feira | comércio: tijolo, toldos, tabuletas, empenas altas |
 | Cais do Norte | armazéns de tábua, guinchos, redes e barris |
+| Cais do Sul | pescador: casa caiada, rede e barco |
+| Praça da Fonte | gente de posse: reboco rosado e de mel, telha nova |
+| Rua do Sino | um sino em cada porta, pedra cinza e ardósia |
+| Rua de Aurelia | pedra clara e telha de barro, como em Aurelia |
+| Rua do Poente | fim da cidade: roça, tosquia e colmo |
+| Ilha e Adro de St. Cuthbert | igreja: pedra, janela em ponta, pouca cor |
+| Rua da Lã e Beco do Fuso | janela corrida para o tear, fardo e meada na porta |
+| Beco dos Fornos | tijolo e parede tisnada |
+| Beco do Couro, Beco da Cera, Rua dos Copistas e Rua dos Livros | couro esticado, vela, folha e pena na tabuleta |
 
-São 79 casas. As outras ruas seguem nos moldes de `89zh3`; para levar a uma rua, escreve-se a ficha dela em `RUAS`.
+As outras vias também têm ficha. Para mudar uma rua, muda-se a linha dela em `RUAS`. Os moldes de `89zh3` só voltam se as fotos não abrirem.
 
 ## Custo
 
-Mesma vista, mesma hora, na nuvem (contagem de desenhos e triângulos por quadro, com sombras):
+Mesma vista, mesma hora, na nuvem (desenhos e triângulos por quadro, com sombras), contra a main `a115de5`:
 
 | Vista | Antes | Depois |
 |---|---|---|
-| Rua dos Tintureiros, entrada | 420 e 1,09 mi | 322 e 0,91 mi |
-| Rua dos Tintureiros, meio | 421 e 0,96 mi | 314 e 0,87 mi |
-| Praça da Feira | 664 e 1,62 mi | 552 e 1,40 mi |
-| Cais do Norte, do rio | 313 e 0,93 mi | 298 e 0,86 mi |
-| Cais do Norte, de perto | 353 e 0,72 mi | 325 e 0,66 mi |
+| Rua do Sino, sul | 414 e 1,30 mi | 313 e 1,33 mi |
+| Rua do Poente | 677 e 1,89 mi | 566 e 1,97 mi |
+| Ponte do Sino | 512 e 1,84 mi | 396 e 1,48 mi |
+| Adro de St. Cuthbert | 310 e 0,90 mi | 210 e 0,90 mi |
+| Praça da Fonte | 346 e 1,40 mi | 284 e 1,65 mi |
+| Beco do Couro | 413 e 0,83 mi | 284 e 1,09 mi |
+| Rua de Aurelia | 300 e 1,04 mi | 193 e 0,86 mi |
+| Rua dos Livros | 361 e 1,01 mi | 285 e 1,08 mi |
+| Praça da Feira | 545 e 1,57 mi | 458 e 1,63 mi |
+| Cais do Norte | 303 e 0,98 mi | 238 e 1,00 mi |
+| Cidade do alto | 477 e 1,35 mi | 427 e 1,40 mi |
 
-- Cada molde é um desenho só; antes eram até dez.
+- Os desenhos caem de 10% a 36% em todas as vistas: cada molde é um desenho só.
+- Os triângulos sobem um pouco em oito das onze vistas; o pior caso é o Beco do Couro, com 31% a mais.
 - A memória da placa sobe cerca de 90 MB com as fotos novas.
 - **Falta:** quadros por segundo no M1, que só o Mac de Felipe mede.
+
+## Passo
+
+Os pontos em que as ruas seguram o passo são os mesmos 108 de antes, em 25.395 conferidos. As tinas, os barris e os bancos novos não fecham nenhuma rua.
+
+Fotos de antes e depois em `previas/aldermere-casas/`.
