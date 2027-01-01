@@ -15,8 +15,8 @@
   /* fontes de fuligem: x, z, alcance; o vento leva para +x e −z */
   const FULI=[[-3.4,-17.1,9],[27,-19.5,8],[-3.8,-7.5,6],[-34,-19,10],[-25,-20,10],[-16.4,-19,10]];
   const novoU=(giro=giroR)=>({t:{value:0},noite:{value:0},dens:{value:0},luz:{value:.5},rel:{value:0},cam:{value:new THREE.Vector3()},giro:{value:new THREE.Matrix4().makeRotationY(giro)}});
-  const fotos=async A=>{if(T.pronto)return;T.pronto=1;const L=new THREE.TextureLoader(),k=['pedra','rocha','alven','reboco','viga','tabua','ardosia','telhado','chao','terra','neve','ferro','tijolo'],t=[];for(const a of k){for(const b of'cna')t.push(L.loadAsync(A[a+'-'+b]).then(x=>{x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=8;x.colorSpace=b==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;T[a+'-'+b]=x;}));await Promise.all(t);}
-  };
+  const fotos=A=>T.pronto||(T.pronto=(async()=>{const L=new THREE.TextureLoader(),k=['pedra','rocha','alven','reboco','viga','tabua','ardosia','telhado','chao','terra','neve','ferro','tijolo'],t=[];for(const a of k){for(const b of'cna')t.push(L.loadAsync(A[a+'-'+b]).then(x=>{x.wrapS=x.wrapT=THREE.RepeatWrapping;x.anisotropy=8;x.colorSpace=b==='c'?THREE.SRGBColorSpace:THREE.NoColorSpace;T[a+'-'+b]=x;}));await Promise.all(t);}
+  })().catch(e=>{T.pronto=null;throw e;}));/* Ferrugal e a Vila do Nevoeiro usam as mesmas fotos: quem chega depois espera por elas; antes voltava na hora, o material nascia sem foto e a peça não aparecia */
   const materiais=(U,eR=9,FL=FULI)=>{const M={},ESC={...ESC0,rocha:eR};
   const veste=(m,k,o={})=>{const{ganho=1,sat=1,tinta=[1,1,1],rug=[0,1],musgo=.4,suj=1,tri=0,neve=1,metal=0,con=1,med=.4}=o,f=x=>x.toFixed(3);
     m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uGiro:U.giro,uLuz:U.luz,uCam:U.cam,uT:U.t,uNoite:U.noite,tNC:{value:T['neve-c']},tNN:{value:T['neve-n']},tA:{value:T[(k==='talha'?'pedra':k)+'-a']},tTC:{value:T['terra-c']},tTN:{value:T['terra-n']},uRel:U.rel});
