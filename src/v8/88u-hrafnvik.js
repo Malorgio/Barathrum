@@ -182,5 +182,5 @@ const naEscadinha=(X,Z)=>{if(piso(X,Z)>-1)return null;for(const p of PIERES)if(M
   const _cb=V8.casasBatem;V8.casasBatem=(x,y,z)=>{if(_cb&&_cb(x,y,z))return true;if(!dentro(player.pos.x,player.pos.z))return false;const p=L_(player.pos.x,player.pos.z),q=L_(x,z),py=Q.piso(p[0],p[1])+1.2,Y=y-AG;
     if(Y<Q.alt(q[0],q[1])+.15)return true;const eu=VOL().find(o=>em(o,p[0],py,p[1],0));if(eu)return!em(eu,q[0],Y,q[1],.28);return VOL().some(o=>em(o,q[0],Y,q[1],-.25));};
   /* da água só se sobe pela escada na ponta de cada píer */
-  S.escadinhas=()=>{for(const p of M.PIERES){const[x,z]=P.mundo(p.X,p.z1+.5);addInteract('vila',x,z,2.2,'Subir pela escada',()=>{const[a,b]=P.mundo(p.X,p.z1-.8);player.pos.x=a;player.pos.z=b;if(player.pos.hra)player.pos.hra.em=0;player.swimming=false;},{cond:()=>player.swimming});}};
+  S.escadinhas=()=>{for(const p of M.PIERES){const[x,z]=P.mundo(p.X,p.z1+.5);addInteract('vila',x,z,2.2,'Subir pela escada',()=>{const[a,b]=P.mundo(p.X,p.z1-.8),d=hyp(a-player.pos.x,b-player.pos.z)||1;/* mão e pé por vez (89zzp1); se não couber dali, vale o jeito antigo */if(V8.escala&&V8.escala.daAgua((a-player.pos.x)/d,(b-player.pos.z)/d,2.6))return;player.pos.x=a;player.pos.z=b;if(player.pos.hra)player.pos.hra.em=0;player.swimming=false;},{cond:()=>player.swimming&&!(V8.escala&&V8.escala.on)});}};
 }

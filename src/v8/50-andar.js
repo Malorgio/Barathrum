@@ -37,7 +37,7 @@
     const crouch=mix(0.012,0.048,mv)+run*mix(0.05,mix(.012,.028,cr),eu)+(o.block?0.05:0)+(o.atk?0.05:0)+w*0.012+ag*(0.285-0.03*mv)+gu*(o.block||o.atk?0.012:0.052)+fe*(0.014+0.030*mv*Math.max(0,Math.sin(TAU*ph)))/* manca de um lado */+(o.sal?o.sal.dobra*(1-o.sal.ar):0);const sA=o.sal?o.sal.ar:0,sV=o.sal?o.sal.vy:0,sP=ss(-3.5,3,sV)/* 1 subindo, 0 caindo */,sF=o.sal?o.sal.solta:0;
     const bob=mv*(run*-0.040*Math.cos(TAU*2*ph-mix(0.9,TAU*st*.92,eu))/* mais baixo com o pé debaixo do corpo, mais alto no voo */+(1-run)*-0.020*Math.cos(TAU*2*ph-0.35)*(1+w*0.4))*(1-0.6*ag)*(1+0.25*eu*run);
     const base=g.position.y,gx=g.position.x,gz=g.position.z;
-    const foot=[0,0];const P_=[];let low=0;
+    const foot=[0,0];const P_=[];let low=0;const dg=k===P&&!(o.sal&&o.sal.ar>.5)&&V8.degrau&&V8.degrau.w>.01?V8.degrau:null;
     for(let i=0;i<2;i++){const s=i?1:-1,p=(ph+(i?0.5:0))%1;let f,y=0,pit=0;
       if(p<st){const q=p/st;f=SL*(fr0-q);pit=mix(-0.26*(1-run*0.8),0,ss(0,0.20,q))+ss(0.52,1,q)*mix(0.62,0.86+.22*cr,run)+cr*.16*(1-ss(0,.35,q))/* a toda, quem toca primeiro é o meio do pé */;y=ss(0.52,1,q)*(0.105+.05*cr);}
       else{const q=(p-st)/(1-st),q2=q*q,q3=q2*q,E=(-2*q3+3*q2)+vm*(q3-2*q2+q)+vm*(q3-q2);f=SL*(fr0-1+E);y=(0.105+.05*cr)*(1-ss(0,0.42,q))+Math.pow(Math.sin(Math.PI*Math.min(1,q*1.03)),1.5)*mix(0.070,0.28,run)*(1-0.30*q);pit=mix(mix(0.62,0.86+.22*cr,run),-0.26*(1-run*0.8)+.16*cr,ss(0,0.88,q))+0.16*run*Math.sin(Math.PI*ss(0,.5,q));
@@ -48,8 +48,10 @@
       /* no ar: subindo, um joelho sobe e a outra perna fica para trás; caindo, as duas procuram o chão */
       if(sA>0){const b=Math.sin(S.t*11+i*2.6)*.10*sF;f=mix(f,(i?mix(.15,.30,sP)*mix(.55,1,run):-mix(.12,.34,sP)*mix(.55,1,run))+b,sA);y=mix(y,(i?mix(.09,.30,sP):mix(.05,.15,sP))+Math.abs(b)*.6,sA);pit=mix(pit,i?mix(.22,.10,sP):mix(.35,.75,sP),sA);}
       const fx=FX(),fz=FZ();
-      const wx=gx+(fx*mi*cy+fz*sy)*sc,wz=gz+(-fx*mi*sy+fz*cy)*sc,gr=sA>.5?0:o.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(gx,gz))/sc,-0.35,0.45):0;
-      const sl=sA>.5?0:o.zone==='vila'?clamp(Math.atan2(pisoH(wx+sy*0.22,wz+cy*0.22)-pisoH(wx-sy*0.22,wz-cy*0.22),0.44),-0.5,0.5):0;
+      const wx=gx+(fx*mi*cy+fz*sy)*sc,wz=gz+(-fx*mi*sy+fz*cy)*sc;let gr=sA>.5?0:o.zone==='vila'?clamp((pisoH(wx,wz)-pisoH(gx,gz)-(k===P&&V8.degrau?V8.degrau.off:0))/sc,-0.35,0.45):0;
+      let sl=sA>.5?0:o.zone==='vila'?clamp(Math.atan2(pisoH(wx+sy*0.22,wz+cy*0.22)-pisoH(wx-sy*0.22,wz-cy*0.22),0.44),-0.5,0.5):0;
+      /* escada (89zzp1): o pé pousa no degrau e fica nele; no ar, vai do que deixou ao que vai pisar */
+      if(dg){const f1=SL*fr0*mv,ax=s*wd+f1*S.dx,az=f1*S.dz+off*(1-mv*0.5),ap=p<st,qv=ap?p/st:(p-st)/(1-st),rs=ap?0:(1-qv)*(1-st)/Math.max(cad,.2),lx=gx+(ax*mi*cy+az*sy)*sc+o.vx*rs,lz=gz+(-ax*mi*sy+az*cy)*sc+o.vz*rs,r=dg.pe(i,ap,qv,wx,wz,lx,lz,g.position.y,sc);gr=mix(gr,r[0],r[3]);y+=r[1]*r[3];pit+=r[2]*r[3];sl*=1-r[3];}
       low=Math.min(low,gr);P_.push([fx,y+gr-m.leg[1]*0-0,fz,pit-sl*(y>0.04?0.3:1)]);}
     S.by+=(low-S.by)*(1-Math.exp(-dt*12));
     const ankleH=m.hips+m.leg[1]+m.knee+m.ankle,hy=m.hips-crouch*LL+bob+S.by*0.92;
