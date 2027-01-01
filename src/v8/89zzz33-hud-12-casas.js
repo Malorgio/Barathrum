@@ -39,7 +39,8 @@
       var k = el.querySelector(':scope > kbd');
       if (!k) { k = document.createElement('kbd'); el.appendChild(k); }
       if (k.textContent !== TECLAS[i]) k.textContent = TECLAS[i];
-      k.classList.remove('seta');
+      if (k.classList.contains('seta')) k.classList.remove('seta');
+      if (el.classList.contains('fora')) el.classList.remove('fora');
     });
   }
   function instala() {
@@ -61,9 +62,12 @@
     rotula();
     /* recolhimento imersivo: segue os recipientes antigos */
     var recipientes = [hx.querySelector('.cruz'), hx.querySelector('.c2'), hx.querySelector('.c4')];
+    /* a barra piscava: o desenho antigo (89j) refaz a casa do cavalo e as do cinto com a tecla velha ("1" em vez de "6")
+       e sem a tecla, e até 0,3 s depois este arquivo punha a certa de volta. Agora a correção vem na mesma hora, antes
+       de a tela ser desenhada, sempre que alguém mexe numa casa. */
+    if (window.MutationObserver) new MutationObserver(rotula).observe(barra, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
     setInterval(function () {
       rotula();
-      casas.forEach(function (el) { el.classList.remove('fora'); });
       var fora = recipientes.every(function (r) { return !r || r.classList.contains('fora'); });
       barra.classList.toggle('fora', fora);
     }, 300);

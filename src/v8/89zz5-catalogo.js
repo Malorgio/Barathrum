@@ -95,7 +95,6 @@ catalogo:{
   for(const w of['maca','estrela','mangual','marteloGuerra','macaGuerra','badalo','bicoCorvo'])if(WEAPONS[w])WEAPONS[w].poise=Math.max(WEAPONS[w].poise||1,1.9);for(const w of['khopesh','machado'])if(WEAPONS[w])WEAPONS[w].poise=Math.max(WEAPONS[w].poise||1,1.5);
   if(WEAPONS.sabre)WEAPONS.sabre.dur=Math.min(WEAPONS.sabre.dur,.40);if(WEAPONS.arcoLongo)WEAPONS.arcoLongo.range=Math.max(WEAPONS.arcoLongo.range,(WEAPONS.arcoComposto||{range:0}).range+4);
   {const o=damageEnemy;damageEnemy=function(e,d,crit,...r){if(crit&&player.weapon==='estilete')d*=1.25;if(player.weapon==='casteloMachado'&&e&&/cavaleir|guarda|soldad|carcereir|escudeir|lanceir|milícia|paladin/i.test((e.name||'')+' '+(e.baseName||'')))d*=1.15;return o.call(this,e,d,crit,...r);};}
-  if(V8.faro){const o=V8.faro;V8.faro=(b,e)=>o(b,e)*(player.armor==='cacador'||player.armor==='vigilia'?.85:1);}
   {const o=contractDisease;contractDisease=function(...a){if(V8.eq.cabeca==='mascara'&&R()<.5)return;return o.apply(this,a);};}
   /* a aguardente também lava ferida: evita a infecção por um dia. Curar a que já pegou é do pano-verde */
   if(V8.usoExtra){const o=V8.usoExtra,fere=()=>player.bleed>0||player.hp<player.maxHp*.7;V8.usoExtra=k=>{const u=o(k);if(!u||k!=='k:con_aguard'||!V8.consumo)return u;return[fere()?'Lavar a ferida':u[0],it=>{if(fere())V8.faz('lavando a ferida',2,()=>{V8.tiraItem({k,est:''},1);player.bleed=0;V8.consumo.limpo=V8.agoraR()+1;player.pain=Math.min(100,player.pain+18);flashPrompt('Arde até o osso. Hoje isso não apodrece.');});else u[1](it);}];};}
