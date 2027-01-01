@@ -109,6 +109,34 @@ V8.cresceAoEntrar=(o,ms=1400)=>{ /* guarda a matriz de cada peça, põe escala .
 transformed*=1.-smoothstep(corte-faixa, corte, length(cameraPosition.xz-origemDaPeca.xz));
 ```
 
+## Etapa 5: as técnicas dos vídeos (01/01)
+
+| Técnica | No jogo | O que fiz |
+|---|---|---|
+| Recorte fora da tela (frustum culling) | já existia; na serra fria, peça por peça | nada |
+| Recorte atrás de parede (occlusion culling) | não existia | **feito** (`00g-oclusao.js`) |
+| Nível de detalhe (LOD) | já existia | trocas suaves (etapas 1 e 4) |
+| Cor ACES | já existia | nada (paleta espera escolha) |
+| Materiais PBR, sujeira e desgaste | já existia (musgo, líquen, molhado) | nada |
+| Geometria procedural | já existia (pedras, abetos, chão) | nada |
+| Luz atravessando a folha (subsurface) | não existia | **feito**, espera a escolha de Felipe |
+| Partículas de poeira e lama | poeira no passo e na esquiva (`V8.poeira`) | nada |
+| Reflexo plano na água | a água reflete o céu do ambiente | não vale: desenha a cena duas vezes |
+| Pé que se ajusta ao chão (IK) | não existe | fica para a frente de animação (subir e escalar) |
+| Luz volumétrica | a névoa já clareia na direção do sol (`12-ar.js`) | raios na tela inteira seriam um passe a mais; combinar com os efeitos de sobrevivência |
+
+**Recorte atrás de parede.** Medido com perguntas à placa (`ANY_SAMPLES_PASSED`) em 5 ruas de Aldermere, 4 direções: de 35% a 70% das chamadas e de 21% a 63% dos triângulos eram de peças inteiras escondidas; as maiores eram o vale, o trigo e a mata das estradas fora dos muros (medidor: `ferramentas/foto/visual/oclusao-medidor.js`). Cada uma dessas peças pergunta à placa, ao ser desenhada, se algum ponto dela apareceu; duas respostas "nenhum" e no lugar dela vai só a caixa que a envolve, invisível, com a mesma pergunta. Quando a caixa aparece, a peça volta no quadro seguinte. A sombra não passa por aqui.
+
+| Vista (Aldermere) | Triângulos desligado | Ligado |
+|---|---|---|
+| (149, -99) quatro direções | 1,526 / 1,050 / 1,127 / 1,502 M | 0,953 / 0,588 / 0,714 / 0,919 M |
+| (56, -18) três direções | 1,570 / 1,537 / 1,791 M | 1,085 / 1,040 / 1,134 M |
+| (118, 50) | 1,319 M | 0,892 M |
+
+O número de chamadas fica igual (a caixa vai no lugar da peça). Nas fotos ligado e desligado nada some; o que muda é câmera e legenda. Risco: ao virar rápido, uma peça escondida pode aparecer um quadro atrasada (33 ms); só dá para ver no Mac. `?semoclusao` desliga.
+
+**Luz atravessando a folha.** Folhas (material recortado, dos dois lados) ganham luz do sol na cor delas quando a câmera olha para o sol através da copa: `outgoingLight += diffuseColor.rgb * corDoSol * pow(max(dot(-V, L), 0), 8) * 0.55`. Cinco contas por ponto de folha; de costas para o sol nada muda. Como muda a imagem contra o sol (o poente aprovado pode mudar), fica ligada no rascunho e espera Felipe escolher. `?semcontraluz` desliga. Foto: `previas/visual-etapa5/contraluz-sem-com.jpg`.
+
 ## Próximas etapas
 
 1. Os 9 matacões do gelo que ainda surgem a 196–219 m.
