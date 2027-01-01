@@ -47,7 +47,7 @@ if(V8.lugarM)V8.molde('mortos',COPIA=>{
       if((this.pas=(this.pas||0)+dt*f)>(this.q?.30:.57)){this.pas=0;this.som(this.q?'esfola':funda(this.e.pos.x,this.e.pos.z)>.05?'splash':'marteloAgua',{v:this.q?.12:.16,rate:this.q?1.3:.8,ref:3});}}
 
     /* ================= DECIDIR ================= */
-    acorda(){if(this.est==='luta')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.2,.7);V8.ameacaDe&&V8.ameacaDe(this.x,this.z);}
+    acorda(){if(this.est==='luta')return;this.est='luta';this.e.state='chase';this.e.alert=2;this.mede=sorte(.2,.7);}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const vivo=!player.dead&&player.zone===Zn,d=this.dist(),cl=this.clip;this.t+=dt;this.bl=Math.max(0,this.bl-dt);this.mede-=dt;e.hurtT=Math.max(0,e.hurtT-dt);for(const n in this.cd)this.cd[n]-=dt;
       if(this.est==='luta'&&(this.fala-=dt)<0){this.fala=sorte(5,11);if(!cl)this.geme(.3);}
       this.q?this.enforca(e,dt,d,vivo,cl):this.afoga(e,dt,d,vivo,cl);if(!this.e||e.dead)return;
