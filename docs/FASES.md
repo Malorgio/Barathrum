@@ -28,13 +28,13 @@ App instalado: `58acdb22`, em 01/01/2027, 17h04.
 - **Som:** trilha por lugar e hora, música de luta em quatro degraus com tema de chefe, som de descoberta de terra nova.
 - **Fluidez:** teto de 30 quadros, para a placa esquentar menos (falta medir no M1).
 - **Fogueiras (01/01, pedido de Felipe com três imagens):** um corpo só para toda fogueira de chão, com pedra partida, tora de casca, carvão em brasa e chão queimado (`85z-fogueira.js`); chama em línguas e faísca em risco (`86-fogo.js`); toda fogueira agora clareia o chão em volta, o que os pousos e abrigos não faziam; a azul deixou de ser um feixe branco. Fotos: `previas/fogueiras/`. A da capela ficou sem espada, por ordem dele. No app instalado desde 01/01. Falta medir o FPS no M1.
+- **Gráficos, fase 1 (01/01, auditoria pedida por Felipe):** o campo de visão sai igual ao escolhido (um dono só, `V8.tickCam`; a mira do arco fecha mais, 38 em vez de 45); a resolução é refeita quando a janela muda de tamanho; a queda da placa de vídeo guarda o progresso, para o mundo e avisa (`00h-placa-caiu.js`). Falta conferir no Mac.
 - **Consertos de 01/01:** as construções da Vila do Nevoeiro voltaram a aparecer; `V8.casas`, a lista de casas da cidade, tinha sido coberta pela ficha nova e quebrava o minimapa e a checagem de casa em Aldermere (`89zt2`; a tabela da ficha agora é `V8.casasFicha`).
 
 ### Em obra, em rascunho no GitHub (não pegar; fora da `main`)
 
 | Pedido | O que traz | Falta |
 |---|---|---|
-| `graficos/fase-1`, sem pull request | Três defeitos da auditoria gráfica (01/01): o campo de visão sai igual ao escolhido (um dono só, `V8.tickCam`); a resolução é refeita quando a janela muda de tamanho; queda da placa de vídeo guarda o progresso, para o mundo e avisa (`00h-placa-caiu.js`) | Abrir no Mac: mira do arco (fecha mais, 38 em vez de 45), janela pequena para tela cheia, e a queda provocada |
 | `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): inventário, loja, janela pequena e barra de 12 casas, com o visual aprovado por ele | Provas em foto e teclas; prévia da criação e das outras telas; só vai à `main` por ordem dele |
 | #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
 | #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
