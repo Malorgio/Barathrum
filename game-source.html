@@ -3730,7 +3730,8 @@ function updateProjectiles(dt){
         if(!hr.hit){p.passed.add(e);
           spawnDmgNum(e,0,false,false,hr.label);
           flashPrompt('O tiro errou — '+hr.label);continue;}
-        const dmg2=hr.crit?Math.round(p.dmg*1.35):p.dmg;
+        const furto=window.__v8&&window.__v8.furtivo;
+        const dmg2=Math.round(p.dmg*(hr.crit?1.35:1)*(furto?furto.golpe(e,p):1));
         spawnDmgNum(e,Math.max(1,dmg2-enemyArmorFlat(e)),p.crit||hr.crit,false,hr.label+' · '+p.rollLabel);
         
         damageEnemy(e,dmg2,0.35);hit=true;break;}
@@ -4285,6 +4286,7 @@ function tryAttack(heavy=false,charge=0){
   if(w.type!=='ranged')setTimeout(()=>noiseBurst(0.13,P.atkFamily==='overhead'?520:950,0.13),
     player.atkDur*330);   // vento do golpe no arco, junto do dano
   player.atkT=player.atkDur;player.st-=cost;player.hitDone=false;
+  {const f=window.__v8&&window.__v8.furtivo;if(f)f.comeca(player.weapon);} // quem ainda não notou, no começo do golpe
   player.hunger=Math.max(0,player.hunger-0.14);
   if(w.type==='ranged'){
     if(player[w.ammo]<=0){flashPrompt('Sem '+(w.ammo==='arrows'?'flechas':w.ammo==='bolts'?'virotes':'pedras')+'.');player.atkT=0;player.st+=cost;return;}
@@ -6210,6 +6212,7 @@ function passoDoJogo(dt){
             let fd=facing;while(fd>Math.PI)fd-=6.283;while(fd<-Math.PI)fd+=6.283;
             const backstab=Math.abs(fd)>2.35&&!e.boss;
             if(backstab){dmg=Math.round(dmg*2.25);}
+            const furto=window.__v8&&window.__v8.furtivo;if(furto)dmg=Math.round(dmg*furto.golpe(e)); // agachado, em quem não notou: 89zzzz-furtividade
             if(e.postureBroken>0){dmg=Math.round(dmg*2.4);e.postureBroken=0;
               hitStopT=0.09;camShake=Math.max(camShake,0.4);}
             e.posture=(e.posture??(e.boss?420:120))-dmg*(w.poise||1)*(player.atkHeavy?1.9:1);

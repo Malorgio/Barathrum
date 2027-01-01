@@ -55,6 +55,7 @@ progressao:{
     if(V8.recarga&&(k==='int'||k==='agi'))L.push(...V8.recarga.ficha(k,a,b).map(q=>linha('',q[0],q[1],vai(q[2],q[3],q[4]),'sq')));
     if(k==='car')L.push(linha('','Preços','desconto na conversa de balcão',vai(N1(clampV((ef(a.car)-10)*.48,-15,45)),N1(clampV((ef(b.car)-10)*.48,-15,45)),'%'),'sq'));
     if((k==='agi'||k==='per')&&V8.furtivo)L.push(linha('','Barulho do passo','quanto os inimigos ouvem',vai(Math.round(V8.furtivo.porAtributo(a)*100),Math.round(V8.furtivo.porAtributo(b)*100),'%'),'sq'));
+    if(k==='agi'&&V8.furtivo)L.push(linha('','Golpe furtivo','agachado, em quem não notou',vai('×'+N1(V8.furtivo.fere(player.weapon,a)),'×'+N1(V8.furtivo.fere(player.weapon,b))),'sq'));
     if(k==='sor')L.push(linha('','Golpe crítico','fere uma vez e meia',vai(N1(3+.3*ef(a.sor)),N1(3+.3*ef(b.sor)),'%'),'sq'));
     const W=[...ownedWeapons].filter(w=>WEAPONS[w]&&(G.regra(w).p===k||G.regra(w).g[k])).sort((x,y)=>mao.includes(y)-mao.includes(x)||(G.falta(x,a)>0)-(G.falta(y,a)>0)||G.dano(y,a)-G.dano(x,a));
     for(const w of W.slice(0,4-L.length)){const r=G.regra(w),f=G.falta(w,a),on=w===player.weapon?'na mão direita':w===V8.maoE?'na mão esquerda':'na mochila',n=WEAPONS[w].name.split(', ')[0]+(V8.reforco[w]?' +'+V8.reforco[w]:'');
