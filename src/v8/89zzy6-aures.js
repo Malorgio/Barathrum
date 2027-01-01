@@ -7,7 +7,7 @@
     (MM.lugares=MM.lugares||{}).aures={X:x,Z:z,yaw,get A(){const q=mundo(0,3);return groundH(q.x,q.z)+.45;},mundo,local:(a,b)=>({x:(a-x)*c-(b-z)*s,z:(a-x)*s+(b-z)*c})};}
   MM.zona({id:'aures',nome:'A Catacumba dos Aûre',sub:'Uma casa guarda os mortos. Esta guarda os recibos.',cx:-8000,cz:-6000,
     chega:{x:0,z:2,y:0,sx:0,sz:-.4,l:'Subir para a vinha'},nev:0x0c0f12,ceuD:0xa9bccb,bafo:'O ar de dentro cheira a cera e a pedra molhada.',
-    porta:{at:[0,.9],r:2.2,sai:[0,4.6],musgo:.4,tons:{marmore:[1.1,1.05,.95]},longeAt:[2,18],longe:260,fundo:0},
+    porta:{at:[0,.9],r:2.2,sai:[0,4.6],musgo:.4,tons:{marmore:[1.1,1.05,.95]},longeAt:[2,18],longe:260},
     ar:{descida:[.8,.011],nave:[.8,.0052],altar:[1.0,.0058],bustos:[.85,.0056],ossario:[.8,.0066],aqueduto:[.6,.014]},dist:{descida:3.6,aqueduto:3.4,nave:5.6,altar:5.4},
     dia:(s,x,z)=>s==='descida'?.8*V8.ss(14,0,z):s==='altar'?.5:0,terra:s=>s==='aqueduto'?{wet:1,noise:1.5}:{noise:1.45},
     inim:{hp:150,dmg:17,name:'Coveiro do ramo deserdado',armor:0x3c3830,cloth:0x2e2228},posto:[[6.6,70],[-8,99],[14,122],[-7,143],[8,172],[-38,121],[-62,133],[12,203],[66,201.5]],
