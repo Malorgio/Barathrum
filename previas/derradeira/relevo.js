@@ -25,10 +25,10 @@ export const C={u:42,v:4},FORA={a:56,b:41},DENTRO={a:42,b:28.5},NAVE={u:44,v:4,h
 export const PATIO=66.5,ZW=65.2,RONDA=7.0;/* piso da ronda acima do caminho entre muros */
 export const el=(q,u,v)=>{const dx=u-C.u,dy=v-C.v,r=Math.hypot(dx/q.a,dy/q.b);return r<1e-6?-q.b:Math.hypot(dx,dy)*(1-1/r);};/* distância ao anel no rumo do centro, + para fora */
 export const noAnel=(q,g)=>{const a=Math.PI-g*Math.PI/180;return[C.u+q.a*Math.cos(a),C.v+q.b*Math.sin(a)];};/* graus a partir da porta, + à esquerda (norte) */
-export const PDENTRO=38;/* a porta de dentro fica 38° fora do eixo: ninguém corre reto até a igreja */
-/* a porta de dentro, no quadro dela: x ao longo do muro, z para fora */
-const PI_=(()=>{const[u,v]=noAnel(DENTRO,PDENTRO),a=u-C.u,b=v-C.v,l=Math.hypot(a,b);return{u,v,du:a/l,dv:b/l};})();
-export const naPorta=(u,v)=>{const a=u-PI_.u,b=v-PI_.v;return[a*PI_.dv-b*PI_.du,a*PI_.du+b*PI_.dv];};
+export const grau=(q,u,v)=>{const g=180-Math.atan2((v-C.v)/q.b,(u-C.u)/q.a)*180/Math.PI;return g>180?g-360:g;};/* o contrário de noAnel */
+/* o anel de dentro é aberto na frente da igreja, de um celeiro ao outro: a porta torta que havia ali encostava na fachada e ninguém chegava à nave */
+export const FRENTE=[-52,62];
+const naFrente=(u,v)=>{const g=grau(DENTRO,u,v);return ss(FRENTE[0],FRENTE[0]+10,g)*ss(FRENTE[1],FRENTE[1]-10,g);};
 /* ---- o cemitério e a paliçada ---- */
 export const CEM={u0:-70,u1:80,v0:-114,v1:-46,porta:-30};
 export const PAL=[[[-176,10],[-174,24],[-166,36],[-140,40],[-104,41],[-70,40],[-40,40],[-12,33]],[[-176,-1],[-175,-14],[-168,-25],[-140,-30],[-108,-32],[-84,-34],[-72,-46]]];
@@ -43,8 +43,7 @@ export const base=(u,v)=>{
   const d=longe(u,v),n=d>0?natural(u,v):h;let g=mix(h,n,ss(0,64,d));
   if(u<-170){const e=Math.abs(v-mix(eixo(u),eixoEstrada(u),ss(-178,-215,u)));g=mix(S(u),g,ss(5,34,e)*1);g=mix(g,mix(S(u),n,ss(4,30,e)),ss(-178,-190,u));g=mix(g,n,ss(-235,-262,u));}
   const eo=el(FORA,u,v),ei=el(DENTRO,u,v);
-  g=mix(g,ZW,ss(5,0,eo));if(ei<4)g=mix(g,PATIO,ss(1.2,-.4,ei));
-  if(ei<8&&ei>-4){const[x,z]=naPorta(u,v);if(Math.abs(x)<1.75&&z>-1.6&&z<3.3)g=mix(PATIO,65.95,ss(-1.6,1.5,z));}return g;};
+  g=mix(g,ZW,ss(5,0,eo));if(ei<4.5)g=mix(g,PATIO,mix(ss(1.2,-.4,ei),ss(4.5,-3,ei),ei>-3?naFrente(u,v):0));/* sem o muro, o chão sobe em rampa mansa até o pátio */return g;};
 let EST=null;export const poeEstrada=e=>{EST=e;};
 export const eixoEstrada=u=>{const E=EST||A.est;for(let i=0;i<E.length-1;i++)if(u<=E[i][0]&&u>=E[i+1][0])return mix(E[i][1],E[i+1][1],(u-E[i][0])/(E[i+1][0]-E[i][0]));return 5;};
 /* ---- as casas: frente estreita para a rua, portão de carroça ao lado, corpo comprido para o fundo ---- */
@@ -75,13 +74,13 @@ export const CASAS=[];
    CASAS.push({id:rec?'receber':est?'estalagem':quem[k++],l,u:l.uc,v:l.vf+l.s*(.42+f/2),du:0,dv:-l.s,ih:[w/2-.42+.2,f/2+.2],w,d:f,h:est?3.35:l.h-.15,piso:l.piso,aberta:1,morada:rec||est?0:1,pu:l.uc+px,pv:l.vf-l.s*1.1});}}
 /* ---- a escada da ronda, encostada na muralha por dentro, do lado norte da porta ---- */
 export const ESC={g0:13,g1:27.5,g2:31.2,d0:-2.75,d1:-1.25,n:35};
-export const angulo=(u,v)=>{const a=Math.atan2((v-C.v)/FORA.b,(u-C.u)/FORA.a);let g=180-a*180/Math.PI;return g>180?g-360:g;};
+export const angulo=(u,v)=>grau(FORA,u,v);
 export const PONTES=[-164,-152,-139,-127,-114,-100,-91,-78,-66,-54,-43,-32];
 /* ---- por onde se anda: o chão mais tábua, degrau, ronda, guarita e soalho ---- */
 export const piso=(u,v)=>{
   if(u>-60){const eo=el(FORA,u,v);
     if(eo<1&&eo>-3){const g=angulo(u,v);if(Math.abs(g)>8.6){if(eo>-1.25&&eo<.86)return ZW+RONDA;if(eo>ESC.d0&&eo<=ESC.d1&&g>ESC.g0&&g<ESC.g2)return ZW+RONDA*Math.min(1,Math.ceil((g-ESC.g0)/(ESC.g1-ESC.g0)*ESC.n)/ESC.n);}}
-    if(eo<-8){const x=u-NAVE.u,y=v-NAVE.v;if(Math.abs(x)<NAVE.hu&&Math.abs(y)<NAVE.hv)return LAJE+(u>63.4&&Math.abs(y)<5.2?u>64?.36:.18:0);const[a,z]=naPorta(u,v);if(Math.abs(a)<1.75&&z>=3.3&&z<6.6)return Math.max(ZW,65.95-.19*Math.floor((z-3.3)/.42));}
+    if(eo<-8){const x=u-NAVE.u,y=v-NAVE.v;if(Math.abs(x)<NAVE.hu&&Math.abs(y)<NAVE.hv)return LAJE+(u>63.4&&Math.abs(y)<5.2?u>64?.36:.18:0);}
     return chao(u,v);}
   if(u<-160&&u>-176&&v>0){const z=VIGIA.u-u,x=VIGIA.v-v,l=VIGIA.l/2;/* quadro da torre: olha para −u */if(Math.abs(x)<l+.4&&Math.abs(z)<l+.4)return S0V()+VIGIA.h+.09;if(x>l+.2&&x<l+1.7&&z>-l-9.35&&z<-l+.2)return Math.max(chao(u,v),S0V()+Math.min(1,(z+l+9.35)/8.5)*VIGIA.h+.13);if(x>l-.1&&x<l+1.7&&z>=-l+.2-1&&z<-l+2)return S0V()+VIGIA.h+.09;}
   if(Math.abs(v-eixo(u))<1.22)for(const p of PONTES)if(Math.abs(u-p)<.78)return S(u)+.09;
