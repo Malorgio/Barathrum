@@ -516,14 +516,16 @@ function createWindow(){
     try{const b=fs.readFileSync(local);log('dados ponte: '+rel+' '+b.length+' bytes');return 'data:'+mime+';base64,'+b.toString('base64');}
     catch(err){log('dados ponte falhou: '+rel+' '+err.message);return null;}
   });
-  session.defaultSession.webRequest.onErrorOccurred({urls:['file://*/dados/*']},det=>{
+  // Em file:// são três barras: com duas, o Electron toma o asterisco pelo nome da máquina,
+  // o filtro não casa com nenhum pedido do jogo e nada do que foi baixado chega à página.
+  session.defaultSession.webRequest.onErrorOccurred({urls:['file:///*/dados/*']},det=>{
     log('dados erro: '+det.error+' '+det.resourceType+' '+det.url.split('/dados/').pop());
   });
-  session.defaultSession.webRequest.onCompleted({urls:['file://*/dados/*.js']},det=>{
+  session.defaultSession.webRequest.onCompleted({urls:['file:///*/dados/*.js']},det=>{
     const rel=det.url.split('/dados/').pop().split('?')[0];
     if(rel&&!rel.includes('/'))log('dados js: '+rel+' status='+det.statusCode);
   });
-  session.defaultSession.webRequest.onBeforeRequest({urls:['file://*/dados/*']},(det,cb)=>{
+  session.defaultSession.webRequest.onBeforeRequest({urls:['file:///*/dados/*']},(det,cb)=>{
     let rel,reqPath;try{reqPath=decodeURIComponent(new URL(det.url).pathname);rel=reqPath.split('/dados/').pop().split('?')[0].split('#')[0];}catch(e){return cb({});}
     if(!rel||rel.includes('..'))return cb({});
     const local=completo(rel);
