@@ -2,7 +2,7 @@
    Pedido de Felipe depois de jogar no Mac: a câmera nasce atrás do ombro, o nome da região espera o jogador andar,
    o menu principal não responde durante a partida, e a bolsa é uma só: Lume. */
 {
-  const LUME=V8.lume={andou:0,preso:null};
+  /* V8.lume já era função: a luz da voz que chama, em 58-marcas. Fica sendo ela, com a moeda pendurada */const LUME=V8.lume=Object.assign(V8.lume||(()=>{}),{andou:0,preso:null});
   /* ---- câmera: quem volta vê o mundo, não o próprio rosto ---- */
   const atras=()=>{camYaw=player.yaw;camPitch=.20;camVel=0;LUME.andou=0;};
   const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments),p=d&&d.player;

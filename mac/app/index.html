@@ -68474,6 +68474,51 @@ if(V8.submerso&&V8.ilha){
   S.bolsas=[];S.bolsa=(a,y,b)=>{for(const q of S.bolsas){const d=q.dentro?q.dentro(a,b):hyp(a-q.a,b-q.b)<q.r;if(d&&y>q.y-.75&&y<q.t)return q;}return null;};
 }
 </script>
+<script type="text/plain" data-p="16zr-comportas-chao">/* ---------- V8.16zr — A CASA DAS COMPORTAS: O CHÃO DA ENTRADA ----------
+   Na ponta sul do Brejo dos Devolvidos, a 60 m da ria: um corte na encosta, o terreiro encharcado na frente e o morro por cima do arco.
+   Aqui só o chão e a clareira. A pedra está em 89zzy3; o que há lá dentro, em 89zzy2 e 89zzy3. No referencial do lugar, +z olha para a água. */
+{
+  const {ss,mix,noise}=V8,H=Math.hypot,I=V8.ilha,X=-4412,Z=3044,R1=74,yaw=.80,s=Math.sin(yaw),c=Math.cos(yaw),g0=groundH;
+  const mundo=(x,z)=>({x:X+x*c+z*s,z:Z-x*s+z*c}),local=(x,z)=>({x:(x-X)*c-(z-Z)*s,z:(x-X)*s+(z-Z)*c});
+  const A=I.MAR+2.7;
+  /* quanto o lugar manda: tudo no terreiro e na cara do morro, nada lá fora */
+  const alto=(x,z,w,d,h)=>{const n=noise(w*.11+3,d*.11)-.5,m=noise(w*.4,d*.4)-.5,lado=Math.abs(w)+3*n;
+    const chao=A-.012*Math.max(0,d)+.16*m-.22*ss(.55,.75,noise(w*.22+9,d*.22+4))*ss(4,9,d);
+    const morro=A+(11.6+2.4*n)*ss(30,13,lado);/* por cima do arco */
+    const sobe=ss(-3.2,-8.5,d+.8*m),beira=ss(13.5,22,lado)*ss(20,2,d);let y=mix(chao,Math.max(h,morro),sobe);y=mix(y,Math.max(h,A+4.5*ss(30,16,lado)),beira*(1-sobe));
+    const vai=Math.max(ss(17,46,d),ss(26,46,lado),ss(-22,-46,d));return mix(y,h,vai);};
+  groundH=(x,z)=>{const a=x-X,b=z-Z;if(a>R1||a<-R1||b>R1||b<-R1)return g0(x,z);const w=a*c-b*s,d=a*s+b*c;if(d>46||d<-46||w>50||w<-50)return g0(x,z);return alto(x,z,w,d,g0(x,z));};
+  const perto=(x,z)=>{const q=local(x,z);return H(Math.max(0,Math.abs(q.x)-15),Math.max(0,-10-q.z,q.z-26));};
+  {const l=I.livre,b=I.bosque,p=I.pele;I.livre=(x,z)=>(H(x-X,z-Z)>R1||perto(x,z)>2)&&l(x,z);I.bosque=(x,z)=>{if(H(x-X,z-Z)>R1)return b(x,z);const d=perto(x,z);return d<3?0:b(x,z)*ss(3,12,d);};
+   I.pele=(Q,x,z)=>{const r=p(Q,x,z)||Q;if(H(x-X,z-Z)<R1){const k=ss(8,0,perto(x,z)+(noise(x*.2,z*.2)-.5)*6);r.g*=1-.6*k;if(r.t!==undefined)r.t=mix(r.t,.75,k);}return r;};}
+  (V8.masmorra=V8.masmorra||{}).lugar={X,Z,yaw,A,mundo,local};
+}
+</script>
+<script type="text/plain" data-p="16zr2-masmorras-chao">/* ---------- V8.16zr2 — AS MASMORRAS GRANDES: O CHÃO DAS ENTRADAS ----------
+   Cada entrada é um corte na encosta ou um terreiro: só o chão e a clareira. A pedra está em assets/LUGAR-porta; o lugar, em 89zzy5 em diante.
+   No referencial do lugar, +z sai da porta. Irmão de 16zr-comportas-chao.js. */
+{
+  const{ss,mix,noise}=V8,H=Math.hypot,I=V8.ilha,MM=V8.masmorra=V8.masmorra||{},LU=MM.lugares=MM.lugares||{};
+  /* corte: terreiro plano de meia largura lt e frente ft, parede atrás com mo metros, encosto dos lados; raio R some no natural */
+  MM.chao=(id,{X,Z,yaw,A,lt=14,ft=16,mo=12,tras=4,R=46,molha=0,nu=1,forma=null,cor=null})=>{
+    const s=Math.sin(yaw),c=Math.cos(yaw),g0=groundH,R1=R*1.5,mundo=(x,z)=>({x:X+x*c+z*s,z:Z-x*s+z*c}),local=(x,z)=>({x:(x-X)*c-(z-Z)*s,z:(x-X)*s+(z-Z)*c});
+    const alto=(w,d,h)=>{const n=noise(w*.11+X,d*.11)-.5,m=noise(w*.4,d*.4+Z)-.5;if(forma)return forma(w,d,h,n,m);const lado=Math.abs(w)+3*n,chao=A+.14*m-molha*ss(.55,.75,noise(w*.22+9,d*.22+4))*ss(4,9,d),morro=Math.max(h,A+(mo+2.4*n)*ss(lt*2.1,lt*.9,lado)),sobe=ss(-tras+.8,-tras-4.5,d+.8*m),beira=ss(lt*.95,lt*1.6,lado)*ss(ft*1.2,1,d);let y=mix(chao,morro,sobe);y=mix(y,Math.max(h,A+mo*.35*ss(lt*2.1,lt*1.1,lado)),beira*(1-sobe));return mix(y,h,Math.max(ss(ft,R,d),ss(lt*1.8,R,lado),ss(-R*.5,-R,d)));};
+    groundH=(x,z)=>{const a=x-X,b=z-Z;if(a>R1||a<-R1||b>R1||b<-R1)return g0(x,z);const w=a*c-b*s,d=a*s+b*c;if(d>R||d<-R||w>R*1.1||w<-R*1.1)return g0(x,z);return alto(w,d,g0(x,z));};
+    const perto=(x,z)=>{const q=local(x,z);return H(Math.max(0,Math.abs(q.x)-lt),Math.max(0,-tras*2.5-q.z,q.z-ft*1.5));};
+    {const l=I.livre,b=I.bosque,p=I.pele,ci=I.cidade;I.cidade=(x,z)=>H(x-X,z-Z)<R1&&perto(x,z)<2||!!(ci&&ci(x,z));I.livre=(x,z)=>(H(x-X,z-Z)>R1||perto(x,z)>2)&&l(x,z);I.bosque=(x,z)=>{if(H(x-X,z-Z)>R1)return b(x,z);const d=perto(x,z);return d<3?0:b(x,z)*ss(3,12,d);};
+     if(nu)I.pele=(Q,x,z)=>{const r=p(Q,x,z)||Q;if(H(x-X,z-Z)<R1){const k=nu*ss(9,0,perto(x,z)+(noise(x*.2,z*.2)-.5)*6);r.g*=1-.6*k;if(r.t!==undefined)r.t=mix(r.t,.75,k);}return r;};}
+    return LU[id]={X,Z,yaw,A,mundo,local,perto,R1};};
+  /* 4. a Mina do Degelo: corte no flanco da serra, a leste da nascente do rio */
+  MM.chao('degelo',{X:-2250,Z:-2430,yaw:-2.356,A:225,lt:15,ft:17,mo:16,tras:5.4,R:50});
+  /* 14. a Casa do Nome Riscado: degrau na falésia ao sul de Derradeira, de cara para o mar */
+  MM.chao('riscado',{X:-6480,Z:1180,yaw:0,A:35,lt:17,ft:16,mo:12,tras:5.6,R:46});
+  /* 8. a Igreja de Baixo: o telhado que sobrou, numa bacia de lama no meio do vale */
+  {const X=-3500,Z=1750,A=50.1;MM.chao('igreja-de-baixo',{X,Z,yaw:.35,A,lt:27,ft:16,tras:9,R:52,forma:(w,d,h,n,m)=>{const q=H(w*.8,(d+6)*1.05)+5*n;return mix(A+.18*m-.5*ss(16,4,Math.abs(w)+Math.max(0,d-6))-.35*ss(.5,.7,noise(w*.15+3,d*.15)),h,ss(26,50,q));}});}
+  /* 3. o Sumidouro: o arco por onde o Rio do Maciço some. O leito fica como está; sobem as margens */
+  {const R=I.RI&&I.RI[1];if(R&&R.gruta){const n=R.n,e=R.P[n],b=R.P[n-4],l=H(e[0]-b[0],e[1]-b[1]),yaw=Math.atan2((b[0]-e[0])/l,(b[1]-e[1])/l),A=R.A[n];
+    MM.chao('sumidouro',{X:e[0],Z:e[1],yaw,A,lt:16,ft:16,tras:5,R:44,nu:.5,forma:(w,d,h,n,m)=>{const a=Math.abs(w),leito=Math.min(h,A-.9),dir=w>0?1:0,marg=A+.62+.10*m,mu=A+(15+4*n)*ss(-3.5,-9,d)*ss(40,20,a),boca=a<12&&d>-14;let y=a<5.3?mix(leito,marg,ss(4.5,5.3,a)):mix(marg,Math.max(h,marg),ss(dir?10.5:8,dir?17:14,a+2*n));if(boca&&d<-3)return y;if(d<-3.5)y=Math.max(h,mu);return mix(y,h,Math.max(ss(18,42,d),ss(26,44,a),ss(-24,-42,d)));}});}}
+}
+</script>
 <script type="text/plain" data-p="20-territorio">/* ---------- V8.2 — TERRITÓRIO ---------- */
 /* construtor de malha compartilhado pelos módulos V8 */
 /* quanto uma pedra de raio R tem de afundar para a borda de baixo não ficar no ar; -1 quando o paredão não a segura */
@@ -97647,7 +97692,7 @@ if(V8.seteDegraus&&V8.seteDegraus.Lugar){
    Pedido de Felipe depois de jogar no Mac: a câmera nasce atrás do ombro, o nome da região espera o jogador andar,
    o menu principal não responde durante a partida, e a bolsa é uma só: Lume. */
 {
-  const LUME=V8.lume={andou:0,preso:null};
+  /* V8.lume já era função: a luz da voz que chama, em 58-marcas. Fica sendo ela, com a moeda pendurada */const LUME=V8.lume=Object.assign(V8.lume||(()=>{}),{andou:0,preso:null});
   /* ---- câmera: quem volta vê o mundo, não o próprio rosto ---- */
   const atras=()=>{camYaw=player.yaw;camPitch=.20;camVel=0;LUME.andou=0;};
   const _as=applySave;applySave=function(d){const r=_as.apply(this,arguments),p=d&&d.player;
@@ -103340,6 +103385,501 @@ semGente:{
   let T=0;const _t=V8.tickPoderes;V8.tickPoderes=function(dt){_t(dt);if((T-=dt)>0)return;T=.7;if(visto<interactables.length)cala();
     for(const q of fora.lojas){const perto=player.zone==='vila'&&hyp(q[1]-player.pos.x,q[2]-player.pos.z)<70;q[3].visible=perto;if(perto)q[3].position.y=floorYAt('vila',q[1],q[2]);/* o piso da cidade só existe depois que ela monta */}};
 }
+</script>
+<script type="text/plain" data-p="89zzy2-masmorra-obra">/* ---------- V8.89zzy2 — AS MASMORRAS GRANDES: A OBRA ----------
+   Lê assets/LUGAR/obra.bin (ferramentas/masmorras/assa.mjs) e monta a pedra, a água, as chamas, os fachos de dia e as quedas.
+   A luz parada já vem calculada por vértice em três canais (dia, chama, brasa) com o rumo de onde ela chega: o relevo da foto
+   e o molhado respondem a ela sem gastar luz de verdade. Não depende do resto do jogo: a prévia usa este mesmo arquivo.
+   Tudo que muda de um lugar para outro vem na PLANTA do próprio arquivo: aguas, fachos, quedas, giram, ve, salas, cor, mats. */
+{
+  const C=(h,k=1)=>new T3.Color(h).multiplyScalar(k),V3=(x,y,z)=>new T3.Vector3(x,y,z);
+  const MM=V8.masmorra=V8.masmorra||{};
+  /* ruído macio que se repete, para musgo, mancha e névoa */
+  const ruidoT=()=>{const n=256,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d'),d=g.createImageData(n,n),h=(x,y,s)=>{let k=Math.imul(x,374761393)^Math.imul(y,668265263)^Math.imul(s,1440662683);k=Math.imul(k^k>>>13,1274126177);return((k^k>>>16)>>>0)/4294967296;};
+    const q=(x,y,p,s)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,e=y-j,u=f*f*(3-2*f),v=e*e*(3-2*e),w=(a,b)=>h((a%p+p)%p,(b%p+p)%p,s);return(w(i,j)*(1-u)+w(i+1,j)*u)*(1-v)+(w(i,j+1)*(1-u)+w(i+1,j+1)*u)*v;};
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(let k=0;k<3;k++){let s=0,a=.5,p=[4,8,16][k],t=0;for(let o=0;o<5;o++){s+=a*q(x/n*p,y/n*p,p,k*9+o);t+=a;a*=.55;p*=2;}d.data[(y*n+x)*4+k]=s/t*255;d.data[(y*n+x)*4+3]=255;}g.putImageData(d,0,0);const t=new T3.CanvasTexture(c);t.wrapS=t.wrapT=T3.RepeatWrapping;t.anisotropy=2;return t;};
+  MM.GL=`
+    uniform vec3 uDia,uFogo,uBrasa,uNev,uCam;uniform float uT,uAgua,uDens,uAmb;uniform sampler2D uRu;
+    varying vec4 vE;varying vec3 vW,vR,vNw;varying vec3 vT;
+    vec3 brilhoDe(vec3 e){return uDia*e.x*e.x*8.+uFogo*e.y*e.y*8.+uBrasa*e.z*e.z*8.;}
+    /* ar da masmorra: mais grosso junto da água, azulado onde o dia alcança */
+    vec3 arDe(vec3 c,vec3 w,vec3 luz){vec3 d=w-uCam;float l=length(d),y0=max(uCam.y,w.y)-uAgua,ym=min(uCam.y,w.y)-uAgua,g=uDens*(1.+1.6*exp(-max(0.,.5*(y0+ym))*.16)),f=1.-exp(-l*g);return mix(c,uNev+luz*.035,f);}`;
+  /* material de pedra, madeira e ferro: foto + tom + musgo onde o dia bate + limo na linha da água */
+  const mat=(k,F,U,o={})=>{const p={tom:[1,1,1],ganho:1,sat:.8,rug:.9,molha:1,musgo:0,limo:1,nor:1,metal:0,gelo:0,neve:0,mescla:0,...o},f=x=>Number(x).toFixed(3);
+    const m=new T3.MeshStandardMaterial({map:F[p.foto+'-c'],normalMap:F[p.foto+'-n'],roughness:1,metalness:0});m.userData.v8a=true;m.name='masmorra-'+k;if(p.lado)m.side=T3.DoubleSide;
+    m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aE,aT,aD;varying vec4 vE;varying vec3 vW,vR,vNw,vT;').replace('#include <begin_vertex>','#include <begin_vertex>\nvE=aE;vT=aT.xyz;vR=mat3(modelMatrix)*aD.xyz;{float l=length(vR);vR*=length(aD.xyz)/max(l,1e-6);}vW=(modelMatrix*vec4(position,1.)).xyz;vNw=normalize(mat3(modelMatrix)*normal);');
+      s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\n'+MM.GL+'\nfloat molhado,musgoK,geloK=0.,geloM=1.;vec3 luzV;')
+       .replace('#include <map_fragment>',`vec3 gN=normalize(vNw);vec3 cc=texture2D(map,vMapUv).rgb;float ln=dot(cc,vec3(.3,.55,.15));cc=mix(vec3(ln),cc,${f(p.sat)})*vec3(${p.tom.map(f)})*${f(p.ganho)}*(.45+1.1*vT.x);
+         vec2 pw=abs(gN.y)>.6?vW.xz:abs(gN.x)>.6?vW.zy:vW.xy;vec3 ru=texture2D(uRu,pw*.045).rgb,rf=texture2D(uRu,pw*.23).rgb;
+         /* mancha grande: fuligem, salitre, água que já escorreu */cc*=.72+.56*ru.x;
+         float esc=texture2D(uRu,vec2(dot(pw,vec2(.11,0.))+.3,pw.y*.012)).y;esc=smoothstep(.44,.82,esc*.8+rf.y*.25)*(1.-abs(gN.y));
+         float sobre=vW.y-uAgua,linha=sobre+1.6*(ru.y-.5)+.5*(rf.x-.5);float li=${f(p.limo)}*(1.-smoothstep(.3,3.4,linha));
+         molhado=clamp(max(li,esc*.75)+(gN.y>.6?.55*smoothstep(.42,.62,ru.z):0.),0.,1.)*${f(p.molha)};
+         cc*=mix(1.,.52,molhado);cc=mix(cc,cc*vec3(.62,.74,.50)+vec3(.006,.010,.004),li*.85);
+         {/* musgo: precisa de claridade e de um lugar onde a água pare */float dd=vE.x*vE.x*8.;musgoK=${f(p.musgo)}*smoothstep(.02,.30,dd)*smoothstep(.47,.74,ru.x*.55+rf.y*.35+.22*gN.y+.25*(1.-vE.w)+.10*smoothstep(.1,.9,dd));musgoK=clamp(musgoK,0.,1.);vec3 mu=mix(vec3(.028,.040,.012),vec3(.085,.105,.030),rf.z*.7+.3*ln);cc=mix(cc,mu,musgoK*.92);}
+         ${p.neve?`{/* neve e geada pousam no que olha para cima */float nv=smoothstep(.45,.85,gN.y+.35*(ru.x-.5)+.25*(rf.y-.5))*${f(p.neve)}*(1.-vT.z);nv=clamp(nv*smoothstep(.0,.35,nv),0.,1.);cc=mix(cc,vec3(.50,.58,.64)*(.75+.35*rf.z),nv);molhado*=1.-nv;}`:''}${p.gelo?`{/* gelo velho: fundo azul, bolha e trinca branca, casca lisa */float gm=${p.mescla?'smoothstep(.43,.57,vT.y+(ru.y-.5)*.55+(rf.x-.5)*.30)':'1.'},tr=abs(ru.z-.5),t2=abs(rf.x-.5);geloK=1.-.75*smoothstep(.020,.0,tr)-.5*smoothstep(.022,.0,t2);vec3 fn=mix(vec3(.030,.105,.150),vec3(.16,.34,.42),smoothstep(.30,.72,ru.y));cc=mix(cc,mix(vec3(.55,.68,.74),fn,geloK)*(.7+.6*ln),gm);molhado=mix(molhado,.95*geloK,gm);geloK*=gm;${p.mescla?'geloM=gm;':''}}`:''}
+         diffuseColor.rgb=cc*mix(1.,vE.w,.55);`)
+       .replace('#include <roughnessmap_fragment>',`float roughnessFactor=mix(${f(p.rug)},.20,molhado*(1.-musgoK));`)
+       .replace('#include <normal_fragment_maps>',`vec3 nLiso=normal;{vec3 mapN=texture2D(normalMap,vNormalMapUv).xyz*2.-1.;mapN.xy*=${f(p.nor)}*(1.-.45*molhado)*(1.-.5*musgoK);normal=normalize(tbn*mapN);}`)
+       .replace('#include <aomap_fragment>',`{vec3 L=brilhoDe(vE.xyz);luzV=L;L+=uDia*uAmb*(.3+.7*vE.w);float foc=clamp(length(vR),0.,1.);vec3 rd=normalize((viewMatrix*vec4(vR,0.)).xyz+nLiso*.02);float a=max(.0,dot(nLiso,rd)),b=max(0.,dot(normal,rd));float rel=mix(1.,clamp((b+.12)/(a+.12),.15,2.6),foc*.95);
+         reflectedLight.indirectDiffuse*=vE.w*.25;reflectedLight.indirectDiffuse+=L*rel*BRDF_Lambert(diffuseColor.rgb);
+         /* brilho da pedra molhada, no rumo de onde a luz vem */vec3 hv=normalize(rd+geometryViewDir);float r2=max(.05,roughnessFactor*roughnessFactor),nh=max(0.,dot(normal,hv)),dn=nh*nh*(r2*r2-1.)+1.,D=r2*r2/(3.1416*dn*dn);float fr=.04+.96*pow(1.-max(0.,dot(normal,geometryViewDir)),5.);reflectedLight.indirectSpecular=reflectedLight.indirectSpecular*vE.w+L*foc*b*min(D,2.6)*fr*(.25+1.1*molhado)*${f(p.metal?3:1)};${p.gelo?'/* a luz atravessa o gelo e sai azul do outro lado */reflectedLight.indirectDiffuse+=(L.r+L.g+L.b)*.33*vec3(.020,.115,.165)*(.35+1.1*geloK*(1.-abs(dot(nLiso,geometryViewDir))*.6))*(.6+.8*(1.-vE.w))*geloM;':''}}`)
+       .replace('#include <opaque_fragment>',(p.ceu?'outgoingLight=uDia*(1.1+.35*texture2D(uRu,vW.xz*.011+uT*.0006).x);luzV=uDia*8.;':'')+(p.brasa?`{float q=texture2D(uRu,pw*.7+vec2(0.,uT*.012)).x,w=texture2D(uRu,pw*.31-vec2(uT*.007,0.)).y;outgoingLight+=vec3(2.6,.52,.07)*pow(smoothstep(.38,.85,q*.6+w*.55),2.2)*uBrasa.r*1.6;}`:'')+'\n#include <opaque_fragment>')
+       .replace('#include <tonemapping_fragment>','gl_FragColor.rgb=arDe(gl_FragColor.rgb,vW,luzV);\n#include <tonemapping_fragment>').replace('#include <fog_fragment>','');};
+    const ch='masmorra-'+k+JSON.stringify(p);m.customProgramCacheKey=()=>ch;return m;};
+  const MATS={pedra:{foto:'pedra',tom:[.60,.62,.60],musgo:1,sat:.55},lisa:{foto:'lisa',tom:[.50,.51,.49],musgo:1,sat:.5,rug:.85},laje:{foto:'laje',tom:[.70,.75,.74],musgo:.45,sat:.45,rug:.72,nor:1.2},tijolo:{foto:'tijolo',tom:[.60,.52,.48],musgo:.5,sat:.75},rocha:{foto:'rocha',tom:[1.5,1.45,1.3],musgo:1,sat:.6},lodo:{foto:'lodo',tom:[.55,.56,.44],musgo:.3,sat:.7,rug:.5},casca:{foto:'casca',tom:[1.5,1.35,1.1],musgo:.9,sat:.8,rug:.95,limo:.5},madeira:{foto:'madeira',tom:[1.7,1.5,1.28],musgo:.35,sat:.8,rug:.8},ferro:{foto:'ferro',tom:[.34,.33,.33],sat:.6,rug:.62,metal:1},osso:{foto:'lisa',tom:[1.25,1.12,.88],sat:.5,rug:.7,limo:0,molha:.3},cera:{foto:'lisa',tom:[1.5,1.32,.98],sat:.3,rug:.5,limo:0,molha:0},barro:{foto:'tijoloc',tom:[.95,.66,.50],sat:.8},brasa:{foto:'rocha',tom:[.5,.45,.4],sat:.3,brasa:1,molha:0,limo:0},papel:{foto:'lisa',tom:[1.5,1.35,1.0],sat:.4,limo:0,molha:0},couro:{foto:'casca',tom:[.9,.6,.42],limo:0},risco:{foto:'lisa',tom:[2.2,2.1,1.95],sat:.1,limo:0,molha:0},gelo:{foto:'rocha',tom:[1,1,1],gelo:1,limo:0,rug:.16,nor:.55},neve:{foto:'rocha',tom:[1.4,1.4,1.4],neve:1.3,limo:0,rug:.95,nor:.5},marmore:{foto:'lisa',tom:[1.25,1.20,1.08],sat:.25,rug:.45,nor:.45,limo:.6},ouro:{foto:'ferro',tom:[1.5,.98,.36],sat:.5,rug:.42,metal:1,limo:0},pano:{foto:'lisa',tom:[.62,.22,.16],sat:.3,nor:.3,limo:.4,molha:.3,lado:1},ceu:{foto:'lisa',ceu:1,limo:0,molha:0},vidro:{foto:'lisa',tom:[.35,.5,.45],sat:.2,nor:.2,rug:.2,limo:0}};
+  const MIUDO=/-(ferro|osso|cera|lodo|brasa)$/;/* o que não vale o espelho */
+  const chamas=(L,U)=>{const g=new T3.InstancedBufferGeometry(),q=new T3.PlaneGeometry(1,1);g.index=q.index;g.setAttribute('position',q.attributes.position);g.setAttribute('uv',q.attributes.uv);const o=new Float32Array(L.length*4),f=new Float32Array(L.length*2);L.forEach((c,i)=>{o.set([c[0],c[1],c[2],c[4]==='fogo'?1.15:c[4]==='tocha'?.62:.105],i*4);f.set([i*1.37%6.28,c[4]==='vela'?0:1],i*2);});g.setAttribute('iO',new T3.InstancedBufferAttribute(o,4));g.setAttribute('iF',new T3.InstancedBufferAttribute(f,2));g.instanceCount=L.length;
+      const m=new T3.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T3.AdditiveBlending,vertexShader:`attribute vec4 iO;attribute vec2 iF;varying vec2 vU;varying vec2 vF;varying vec3 vW;void main(){vU=uv;vF=iF;vec3 c=(modelMatrix*vec4(iO.xyz,1.)).xyz;vec3 d=normalize(vec3(cameraPosition.x-c.x,0.,cameraPosition.z-c.z)),r=vec3(d.z,0.,-d.x);float s=iO.w*(iF.y>.5?1.:1.);c+=r*position.x*s*.72+vec3(0.,position.y+.30,0.)*s*1.25+d*.03;vW=c;gl_Position=projectionMatrix*viewMatrix*vec4(c,1.);}`,
+        fragmentShader:`varying vec2 vU,vF;varying vec3 vW;uniform float uT,uDens;uniform vec3 uCam;uniform sampler2D uRu;void main(){vec2 p=vec2(vU.x*2.-1.,vU.y);float t=uT*(1.1+vF.y*.9)+vF.x*7.;float n=texture2D(uRu,vec2(p.x*.16+vF.x,p.y*.34-t*.42)).x-.5,n2=texture2D(uRu,vec2(p.x*.4+vF.x*3.,p.y*.8-t*.9)).y-.5;p.x+=(n*.9+n2*.35)*p.y*(.25+vF.y*1.1);float w=mix(.34,.62,vF.y)*pow(max(0.,1.-p.y),.62)*smoothstep(-.02,.20,p.y),a=smoothstep(w,w*.25,abs(p.x))*smoothstep(0.,.06,p.y);a*=1.-vF.y*smoothstep(.35,.95,p.y)*(.5+n2);float nu=smoothstep(.8,.1,p.y+abs(p.x)*1.3);vec3 c=mix(vec3(1.,.30,.05),vec3(1.,.72,.34),nu);float l=length(vW-uCam);gl_FragColor=vec4(c*a*2.1*exp(-l*uDens),a);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          }`});const e=new T3.Mesh(g,m);e.frustumCulled=false;e.renderOrder=6;e.userData.keep=true;e.name='masmorra-chamas';return e;};
+  /* as mesmas chamas, para usar fora da obra */MM.chamas=L=>{const U={uT:{value:0},uDens:{value:.002},uCam:{value:V3(0,0,0)},uRu:{value:MM.ru=MM.ru||ruidoT()}},m=chamas(L,U);return{m,passa(dt,cam){U.uT.value+=dt;U.uCam.value.setFromMatrixPosition(cam.matrixWorld);}};};
+  MM.obra=async(buf,FT,raiz,{folga=()=>{}}={})=>{
+    const dv=new DataView(buf),nj=dv.getUint32(0,true),cab=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),B=4+nj,PL=cab.planta;
+    const COR={dia:0x9fc4cc,fogo:0xffc080,brasa:0xff8440,nev:0x0a1012,...PL.cor};const F={};for(const k in FT){const t=FT[k];F[k]=t;t.wrapS=t.wrapT=T3.RepeatWrapping;t.anisotropy=8;if(k.endsWith('-c'))t.colorSpace=T3.SRGBColorSpace;}
+    const U={uT:{value:0},uAgua:{value:PL.aguas&&PL.aguas[0]?PL.aguas[0].y:-1e3},uDens:{value:PL.dens||.0085},uAmb:{value:PL.amb||0},uDia:{value:C(COR.dia)},uFogo:{value:C(COR.fogo)},uBrasa:{value:C(COR.brasa)},uNev:{value:C(COR.nev)},uCam:{value:V3(0,0,0)},uRu:{value:MM.ru=MM.ru||ruidoT()}},MT={};const usa=new Set(cab.lotes.map(l=>l.m));for(const k in MATS)if(usa.has(k))MT[k]=mat(k,F,U,{...MATS[k],...(PL.mats||{})[k]});
+    const O={cab,PL,U,MT,raiz,salas:{},pecas:[],gira:{},COR};const grupo=s=>{let g=O.salas[s];if(!g){g=O.salas[s]=new T3.Group();g.name='masmorra-'+s;raiz.add(g);}return g;};let n=0;
+    for(const l of cab.lotes){const g=new T3.BufferGeometry(),A=(T,o,k,t,nm)=>{const a=new T3.BufferAttribute(new T(buf,B+o,l.n*k),k,nm);return a;};g.setAttribute('position',A(Int16Array,l.p,4,0,false));g.setAttribute('normal',A(Int8Array,l.no,4,0,true));const uv=A(Int16Array,l.u,2,0,false);g.setAttribute('uv',uv);g.setAttribute('aT',A(Uint8Array,l.t,4,0,true));g.setAttribute('aE',A(Uint8Array,l.e,4,0,true));g.setAttribute('aD',A(Int8Array,l.d,4,0,true));
+      g.setIndex(new T3.BufferAttribute(l.n>65535?new Uint32Array(buf,B+l.ix,l.i):new Uint16Array(buf,B+l.ix,l.i),1));const bb=new T3.Box3(),P=g.attributes.position,v=V3();for(let i=0;i<l.n;i++)bb.expandByPoint(v.set(P.getX(i),P.getY(i),P.getZ(i)));g.boundingBox=bb;g.boundingSphere=bb.getBoundingSphere(new T3.Sphere());
+      const m=new T3.Mesh(g,MT[l.m]);m.scale.setScalar(.01);m.name=l.s+'-'+l.m;m.userData.keep=true;m.castShadow=m.receiveShadow=false;O.pecas.push(m);
+      const gi=PL.giram&&PL.giram[l.s];if(gi){/* o que se mexe: a malha vem em volta do próprio eixo, e cada cópia tem o seu lugar [x,y,z,escala,giro] */const L=O.gira[l.s]=O.gira[l.s]||gi.map(q=>{const r=new T3.Group();r.position.set(q[0],q[1],q[2]);r.scale.setScalar(q[3]||1);r.rotation.y=q[4]||0;const d=new T3.Group();r.add(d);grupo(l.s).add(r);d.userData.fora=r;return d;});L.forEach((r,i)=>r.add(i?m.clone():m));}else grupo(l.s).add(m);if(++n%24===0)await folga();}
+    /* a foto vem em 1/256 de volta: a conta fica na textura */for(const k in F)F[k].repeat.set(1/256,1/256);
+    /* ---- chamas ---- */
+    O.chamas=chamas(PL.chama,U);raiz.add(O.chamas);
+    /* ---- fachos de dia e o pó que anda neles: {x,y,z: pé do facho, h, r, f, sala, dx,dz: para onde ele se inclina em cima} ---- */
+    O.fachos=[];O.po=[];for(const Q of PL.fachos||[]){const{x,y,z,h,r=6.6,f=1,sala,dx=0,dz=0}=Q,UF=Object.assign({uPe:{value:y},uAl:{value:h},uF:{value:f},uEx:{value:V3(dx/h,1,dz/h)},uC:{value:V3(x,y,z)}},U),g=new T3.CylinderGeometry(r*.92,r*1.25,h,40,12,true);g.translate(0,h/2,0);{const p=g.attributes.position;for(let i=0;i<p.count;i++){const t=p.getY(i)/h;p.setXYZ(i,p.getX(i)+x+dx*t,p.getY(i)+y,p.getZ(i)+z+dz*t);}}
+      const m=new T3.ShaderMaterial({uniforms:UF,transparent:true,depthWrite:false,side:T3.DoubleSide,blending:T3.AdditiveBlending,vertexShader:`varying vec3 vW,vN;varying vec2 vU;void main(){vU=uv;vW=(modelMatrix*vec4(position,1.)).xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
+      fragmentShader:`varying vec3 vW,vN;varying vec2 vU;uniform float uT,uPe,uAl,uDens,uF;uniform vec3 uDia,uCam;uniform sampler2D uRu;void main(){vec3 d=normalize(vW-uCam);float f=abs(dot(normalize(vN.xz),normalize(d.xz)));float ris=texture2D(uRu,vec2(vU.x*3.,vU.y*.06+uT*.0016)).x*.7+texture2D(uRu,vec2(vU.x*7.,vU.y*.05-uT*.003)).y*.5;float h=(vW.y-uPe)*45./uAl,k=pow(f,1.7)*smoothstep(.36,.95,ris)*smoothstep(0.,7.,h)*mix(.42,1.,smoothstep(4.,36.,h))*(1.-smoothstep(38.,45.,h)*.55);float l=length(vW-uCam);k*=smoothstep(1.,9.,l)*exp(-l*uDens*.5);gl_FragColor=vec4(uDia*k*.135*uF,1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`});const e=new T3.Mesh(g,m);e.renderOrder=7;e.userData.keep=true;e.name='masmorra-facho';grupo(sala).add(e);O.fachos.push(e);
+      const np=Math.round(Math.min(420,60*r)),pg=new T3.BufferGeometry(),pp=new Float32Array(np*3),al=Math.min(h,34);for(let i=0;i<np;i++){const a=i*2.39996,q=Math.sqrt(i/np)*r*1.1;pp.set([Math.cos(a)*q,(i*.618034%1)*al,Math.sin(a)*q],i*3);}pg.setAttribute('position',new T3.BufferAttribute(pp,3));const pm=new T3.ShaderMaterial({uniforms:UF,transparent:true,depthWrite:false,blending:T3.AdditiveBlending,vertexShader:`uniform float uT;uniform vec3 uC,uEx;varying float vA;void main(){vec3 p=position;float s=p.x*3.1+p.z*1.7;p.y=mod(p.y-uT*(.10+.08*fract(s)),${al.toFixed(2)});p.x+=sin(uT*.21+s)*.9;p.z+=cos(uT*.17+s*1.3)*.9;p=uC+vec3(p.x+uEx.x*p.y,p.y,p.z+uEx.z*p.y);vec4 v=modelViewMatrix*vec4(p,1.);float l=-v.z;gl_PointSize=clamp(46./l,1.,4.);vA=smoothstep(60.,10.,l)*(.45+.55*sin(uT*.7+s*5.));gl_Position=projectionMatrix*v;}`,fragmentShader:`varying float vA;uniform vec3 uDia;uniform float uF;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(uDia*max(0.,vA)*.55*uF*smoothstep(1.,.2,d),1.);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`});const pt=new T3.Points(pg,pm);pt.frustumCulled=false;pt.renderOrder=8;pt.userData.keep=true;pt.name='masmorra-po';grupo(sala).add(pt);O.po.push(pt);}
+    /* ---- a água: espelho de verdade, em meia resolução, com ondas que nascem onde cai água ---- */
+    const AG0=PL.aguas&&PL.aguas[0];O.aguas=[];O.espelha=()=>false;if(AG0){const RT=O.RT=new T3.WebGLRenderTarget(16,16,{type:T3.HalfFloatType,samples:0}),vc=new T3.PerspectiveCamera(),TM=new T3.Matrix4(),Q=AG0.pingo||[1e5,1e5],FU=AG0.fundo||[.0045,.0075,.0062],sala=AG0.sala;O.espCam=vc;vc.matrixAutoUpdate=false;
+      const UA=Object.assign({tR:{value:RT.texture},uM:{value:TM},uQ:{value:new T3.Vector2(...Q)}},U),m=new T3.ShaderMaterial({uniforms:UA,vertexShader:`uniform mat4 uM;varying vec4 vP;varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vP=uM*w;gl_Position=projectionMatrix*viewMatrix*w;}`,
+        fragmentShader:`varying vec4 vP;varying vec3 vW;uniform sampler2D tR,uRu;uniform float uT,uDens;uniform vec3 uCam,uDia,uNev;uniform vec2 uQ;
+          vec2 onda(vec2 p){float e=.35${AG0.gelo?',uT=0.':''};vec2 a=p*.050+vec2(uT*.006,uT*.004),b=p*.021-vec2(uT*.003,-uT*.005);float h0=texture2D(uRu,a).z+texture2D(uRu,b).y*1.4,hx=texture2D(uRu,a+vec2(e*.050,0.)).z+texture2D(uRu,b+vec2(e*.021,0.)).y*1.4,hy=texture2D(uRu,a+vec2(0.,e*.050)).z+texture2D(uRu,b+vec2(0.,e*.021)).y*1.4;return vec2(h0-hx,h0-hy)/e;}
+          void main(){vec3 d=vW-uCam;float l=length(d);d/=l;vec2 n=onda(vW.xz)*${AG0.gelo?'.010':'.16'};/* pingos do rombo */for(int i=0;i<4;i++){float fi=float(i),t=uT*.31+fi*.27,k=floor(t),f=fract(t);vec2 c=uQ+(vec2(fract(sin(k*12.9+fi*78.2)*437.5),fract(sin(k*39.3+fi*11.1)*437.5))-.5)*26.;vec2 q=vW.xz-c;float r=length(q),w=r-f*7.;n+=q/max(r,.01)*sin(w*7.)*exp(-w*w*2.2)*(1.-f)*.05;}
+          float co=max(.02,-d.y);vec2 u=vP.xy/vP.w*.5+.5;u+=n*vec2(.9,1.6)*min(1.,8./l+.12);vec3 r=texture2D(tR,clamp(u,.002,.998)).rgb;float fr=.03+.97*pow(1.-co,5.);fr=mix(fr,1.,.10);
+          vec3 fundo=vec3(${FU.map(v=>v.toFixed(5))})*(1.+uDia*2.2*exp(-length(vW.xz-uQ)*.07)*3.);vec3 c=mix(fundo,r,clamp(fr*1.15,0.,.92));${AG0.gelo?`{/* lago parado: trinca branca por dentro, neve varrida por cima */vec3 k=texture2D(uRu,vW.xz*.05).rgb,k2=texture2D(uRu,vW.xz*.19+.4).rgb;float tr=smoothstep(.016,.0,abs(k.z-.5))+.6*smoothstep(.014,.0,abs(k2.x-.5)),nv=smoothstep(.52,.74,k.x*.7+k2.y*.35);c+=uDia*tr*.030;c=mix(c,uDia*(.045+.05*k2.z),nv*.75);}`:''}float g=uDens*2.;c=mix(c,uNev,1.-exp(-l*g*.55));gl_FragColor=vec4(c,1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          }`});const faz=(q,m)=>{const e=new T3.Mesh(new T3.PlaneGeometry(q.x1-q.x0,q.z1-q.z0).rotateX(-Math.PI/2).translate((q.x0+q.x1)/2,0,(q.z0+q.z1)/2),m);e.position.y=q.y;e.userData.keep=true;e.name='masmorra-agua';grupo(q.sala).add(e);O.aguas.push(e);return e;},e=O.agua=faz(AG0,m);
+      /* poça, tanque e lodo de outras salas: um espelho só por quadro, e é o da água grande */for(const q of PL.aguas.slice(1)){const c=q.fundo||[.006,.009,.006],c2=q.nata||c.map(v=>v*2);faz(q,new T3.ShaderMaterial({uniforms:U,vertexShader:'varying vec3 vW;void main(){vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}',fragmentShader:`varying vec3 vW;uniform sampler2D uRu;uniform float uT,uDens;uniform vec3 uCam,uDia,uFogo,uNev;void main(){vec2 p=vW.xz*.05;float n=texture2D(uRu,p+vec2(uT*.0015,0.)).x,m=texture2D(uRu,p*2.3-vec2(0.,uT*.002)).z;float cr=smoothstep(.46,.60,n*.6+m*.45);vec3 c=mix(vec3(${c.map(v=>v.toFixed(5))}),vec3(${c2.map(v=>v.toFixed(5))}),cr);vec3 d=normalize(vW-uCam);float f=pow(1.-max(0.,-d.y),4.)*(1.-cr*.9);c+=f*(uDia*.035+uFogo*.018)*(.6+.8*m);float l=length(vW-uCam);c=mix(c,uNev,1.-exp(-l*uDens));gl_FragColor=vec4(c,1.);
+          #include <tonemapping_fragment>
+          #include <colorspace_fragment>
+          }`}));}
+      const pl=new T3.Plane(),cp=new T3.Vector4(),qv=new T3.Vector4(),sz=new T3.Vector2(),cw=V3(),M=new T3.Matrix4(),inv=new T3.Matrix4();O.meia=.42;
+      /* o plano de perto inclinado estraga a conta do que está fora do quadro, e a ilha inteira entrava no espelho: 1,4 milhão de triângulos à toa.
+         O que está longe se esconde à mão, menos onde há luz dentro, porque mudar o número de luzes remonta os materiais */
+      let longe=[],tL=-1e9;const acende=o=>{let r=false;o.traverse(q=>{if(q.isLight)r=true;});return r;},separa=(o,c,L)=>{if(o===raiz||o.isLight||o.isCamera)return;const e=o.parent.parent?o.matrixWorld.elements:null,x=e?e[12]:o.position.x,z=e?e[14]:o.position.z;if(Math.hypot(x-c.x,z-c.z)<400)return;if(!acende(o))L.push(o);else for(const q of o.children)separa(q,c,L);};
+      O.espelha=(R,cena,cam,cru=R.render)=>{const y=raiz.position.y+e.position.y;cw.setFromMatrixPosition(cam.matrixWorld);if(!e.parent.visible||cw.y<y+.05)return false;R.getDrawingBufferSize(sz);const w=Math.max(8,Math.round(sz.x*O.meia)),h=Math.max(8,Math.round(sz.y*O.meia));if(RT.width!==w||RT.height!==h)RT.setSize(w,h);
+        /* câmera refletida no plano da água; o plano de perto fica na superfície, para não desenhar o que está embaixo */M.set(1,0,0,0,0,-1,0,2*y,0,0,1,0,0,0,0,1);vc.matrixWorld.multiplyMatrices(M,cam.matrixWorld);vc.matrixWorld.multiply(inv.makeScale(1,-1,1));vc.matrixWorldInverse.copy(vc.matrixWorld).invert();vc.projectionMatrix.copy(cam.projectionMatrix);vc.matrixWorldAutoUpdate=false;
+        TM.copy(vc.projectionMatrix).multiply(vc.matrixWorldInverse);pl.set(cw.set(0,1,0),-y-.02).applyMatrix4(vc.matrixWorldInverse);cp.set(pl.normal.x,pl.normal.y,pl.normal.z,pl.constant);const pm=vc.projectionMatrix.elements;qv.set((Math.sign(cp.x)+pm[8])/pm[0],(Math.sign(cp.y)+pm[9])/pm[5],-1,(1+pm[10])/pm[14]);cp.multiplyScalar(2/cp.dot(qv));pm[2]=cp.x;pm[6]=cp.y;pm[10]=cp.z+1;pm[14]=cp.w;vc.projectionMatrixInverse.copy(vc.projectionMatrix).invert();
+        const t=R.toneMapping,rt=R.getRenderTarget(),sh=R.shadowMap.autoUpdate,cs=R.outputColorSpace,u=U.uCam.value.clone();e.visible=false;const some=[];{const t=performance.now();if(t-tL>4000){tL=t;longe=[];cw.setFromMatrixPosition(cam.matrixWorld);for(const o of cena.children)separa(o,cw,longe);}for(const o of longe)if(o.visible){o.visible=false;some.push(o);}}for(const o of [...Object.values(O.salas),...O.salas[sala].children])if(o.visible&&(o.parent===raiz?o!==O.salas[sala]&&!(AG0.junto||[]).includes(o.name.slice(9)):o.name==='masmorra-po'||MIUDO.test(o.name))){o.visible=false;some.push(o);}R.toneMapping=T3.NoToneMapping;R.shadowMap.autoUpdate=false;U.uCam.value.setFromMatrixPosition(vc.matrixWorld);R.setRenderTarget(RT);R.clear();cru.call(R,cena,vc);R.setRenderTarget(rt);U.uCam.value.copy(u);R.toneMapping=t;R.shadowMap.autoUpdate=sh;e.visible=true;for(const o of some)o.visible=true;return true;};}
+    /* ---- água que cai: [x,y do alto,z,largura,altura,rumo 'x' ou giro em y,sala,força 0..1]. Até meio metro é fio na parede; acima disso vem em três folhas, com espuma e névoa no pé ---- */
+    {const VS='varying vec2 vU;varying vec3 vW;attribute vec2 tam;varying vec2 vTm;void main(){vU=uv;vTm=tam;vW=(modelMatrix*vec4(position,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}',folha=new Map(),mat_=(f,sd)=>{const k=f.toFixed(2)+sd;let m=folha.get(k);if(!m)folha.set(k,m=new T3.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:T3.DoubleSide,vertexShader:VS,fragmentShader:`varying vec2 vU,vTm;varying vec3 vW;uniform sampler2D uRu;uniform float uT,uDens;uniform vec3 uCam,uDia,uFogo,uNev;void main(){vec2 p=vec2(vU.x*vTm.x+${(sd*3.7).toFixed(1)},vU.y*vTm.y);float v=uT*${(.55+.05*sd).toFixed(2)};
+        ${f>.7?'float cai=1.-vU.y;v*=.62;':''}float a=texture2D(uRu,vec2(p.x*${f>.7?'.17':'.55'},p.y*${f>.7?'.018':'.045'}+v*${f>.7?'.45':'1.'})).y,b=texture2D(uRu,vec2(p.x*${f>.7?'.42':'1.3'}+.3,p.y*${f>.7?'.035':'.09'}+v*${f>.7?'.8':'1.5'})).z;
+        float k=smoothstep(.36,.75,a*.65+b*.45)*smoothstep(0.,${f>.7?'.10':'.22'},vU.x)*smoothstep(1.,${f>.7?'.90':'.78'},vU.x);${f>.7?'k=mix(smoothstep(.20,.62,a*.6+b*.5)*.9+.1,k,smoothstep(0.,.85,cai)*.6)*smoothstep(0.,.10,vU.x)*smoothstep(1.,.90,vU.x);k*=smoothstep(0.,.02,cai);':'k*=mix(.55,1.,vU.y);'}float esp=smoothstep(.16,0.,vU.y);k=max(k*${f>.7?'1.':'.55'},esp*.35*b);float l=length(vW-uCam);vec3 c=(uDia*${f>.7?'.17':'.20'}+uFogo*${f>.7?'.012':'.10'})*(${f>.7?'.35+1.3*b':'.5+b'});gl_FragColor=vec4(mix(c,uNev,1.-exp(-l*uDens)),min(.96,k*${(.62+.5*Math.max(0,f-.5)).toFixed(2)}));
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`}));return m;},nv=[];
+      for(const[x,y,z,w,h,ru,sala,f=.5]of PL.quedas||[]){const ry=ru==='x'?Math.PI/2:+ru||0,ng=f>.7?3:1;for(let q=0;q<ng;q++){const g=new T3.PlaneGeometry(w*(1-.12*q),h,f>.7?14:1,f>.7?20:6),p=g.attributes.position;g.translate(0,-h/2,0);if(f>.7)for(let i=0;i<p.count;i++){const t=-p.getY(i)/h,u=p.getX(i)/w;p.setZ(i,(1.1*Math.sqrt(t)+.9*t)*Math.min(3,h*.09)+q*.35-1.2*u*u+.25*Math.sin(u*9+q*2));p.setX(i,p.getX(i)*(1+.16*t));}g.rotateY(ry);g.translate(x,y,z);const tm=new Float32Array(p.count*2);for(let i=0;i<tm.length;i+=2){tm[i]=w;tm[i+1]=h;}g.setAttribute('tam',new T3.BufferAttribute(tm,2));const e=new T3.Mesh(g,mat_(f,q));e.renderOrder=5;e.userData.keep=true;e.name='masmorra-queda';grupo(sala).add(e);}
+        if(f>.7){const s=Math.min(3,h*.09)*2+.3;nv.push([x+Math.sin(ry)*s,y-h,z+Math.cos(ry)*s,w,sala,f,ry]);}}
+      for(const[x,y,z,w,sala,f,ry]of nv){const n=Math.round(10+w*5),g=new T3.BufferGeometry(),p=new Float32Array(n*4);for(let i=0;i<n;i++)p.set([(i*.618%1-.5)*w*1.2,i*.3819%1,(i*.7548%1-.5)*3,i*.5698%1],i*4);g.setAttribute('q',new T3.BufferAttribute(p,4));g.setAttribute('position',new T3.BufferAttribute(new Float32Array(n*3),3));
+        const m=new T3.ShaderMaterial({uniforms:Object.assign({uP:{value:V3(x,y,z)},uR:{value:new T3.Vector2(Math.cos(ry),Math.sin(ry))}},U),transparent:true,depthWrite:false,vertexShader:`attribute vec4 q;uniform vec3 uP;uniform vec2 uR;uniform float uT,uDens;varying float vA;void main(){float t=fract(q.y+uT*(.10+.07*q.w));vec3 o=vec3(q.x*(1.+t*.5),t*(1.2+2.6*q.w),q.z*(.5+1.6*t)+1.8*t);o=vec3(o.x*uR.x+o.z*uR.y,o.y,-o.x*uR.y+o.z*uR.x);vec4 v=modelViewMatrix*vec4(uP+o,1.);float l=-v.z;gl_PointSize=clamp((1.6+3.4*t)*520./l,2.,190.);vA=smoothstep(0.,.15,t)*(1.-t)*smoothstep(1.5,7.,l)*exp(-l*uDens)*${(.13*f).toFixed(3)};gl_Position=projectionMatrix*v;}`,fragmentShader:`varying float vA;uniform vec3 uDia,uFogo;uniform sampler2D uRu;void main(){vec2 c=gl_PointCoord-.5;float d=length(c)*2.,n=texture2D(uRu,c*.35+vA*3.).x;float a=smoothstep(1.,.1,d)*(.4+.9*n)*vA;if(a<.002)discard;gl_FragColor=vec4(uDia*.45+uFogo*.05,a);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+        }`});const e=new T3.Points(g,m);e.frustumCulled=false;e.renderOrder=9;e.userData.keep=true;e.name='masmorra-po';grupo(sala).add(e);}}
+    /* ---- quem se vê de onde: PL.salas [nome,x0,x1,z0,z1] na ordem, a última é o resto; PL.ve; PL.soSe {sala:{outra:[x0,x1,z0,z1]}} só mostra a outra de dentro desse chão ---- */
+    O.onde=(x,z)=>{for(const q of PL.salas)if(q.length<2||x>=q[1]&&x<=q[2]&&z>=q[3]&&z<=q[4])return q[0];return PL.salas[PL.salas.length-1][0];};
+    O.mostra=(x,z)=>{const s=O.onde(x,z),v=(PL.ve||{})[s],so=(PL.soSe||{})[s]||{};for(const n in O.salas){const q=so[n];O.salas[n].visible=n===s||!v||v.includes(n)&&(!q||x>=q[0]&&x<=q[1]&&z>=q[2]&&z<=q[3]);}return s;};
+    /* hora do dia na abertura e pulso das chamas */
+    O.passa=(dt,cam,dia=1,cor=null)=>{U.uT.value+=dt;const t=U.uT.value;U.uCam.value.setFromMatrixPosition(cam.matrixWorld);if(cor)U.uDia.value.copy(cor);else U.uDia.value.setHex(COR.dia).multiplyScalar(dia);const fl=.94+.035*Math.sin(t*7.3)+.035*Math.sin(t*11.9+1);U.uFogo.value.setHex(COR.fogo).multiplyScalar(O.fogo*fl);U.uBrasa.value.setHex(COR.brasa).multiplyScalar(O.brasa*(.9+.1*Math.sin(t*1.7)+.05*Math.sin(t*5.1)));if(O.mexe)O.mexe(t,dt);};O.fogo=1;O.brasa=1;
+    return O;};
+  MM.fotos={pedra:['teropolitata/pedra-c','teropolitata/pedra-n'],lisa:['ferrugal-nova/pedra-c','ferrugal-nova/pedra-n'],laje:['leito/laje-c','leito/laje-n'],tijolo:['ferrugal-nova/tijolo-c','ferrugal-nova/tijolo-n'],tijoloc:['teropolitata/barro-c','teropolitata/barro-n'],rocha:['ferrugal-nova/rocha-c','ferrugal-nova/rocha-n'],lodo:['salmoura-nova/brown_mud_03_c','salmoura-nova/brown_mud_03_n'],casca:['textures/bark_brown_02_diff','textures/bark_brown_02_nor_gl'],madeira:['leito/prancha-c','leito/prancha-n'],ferro:['ferrugal-nova/ferro-c','ferrugal-nova/ferro-n']};
+}
+</script>
+<script type="text/plain" data-p="89zzy3-comportas">/* ---------- V8.89zzy3 — A CASA DAS COMPORTAS (docs/MASMORRAS.md, nº 9) ----------
+   Engenheiros de fora ergueram isto para o vale ficar seco. Numa noite alguém cumpriu uma ordem escrita e abriu tudo.
+   O neto de quem abriu ainda alimenta o fogo, junta os ossos que a água devolve e diz a todos que a última comporta emperrou.
+   Aqui: a porta no mundo, a zona (chão, parede, câmera, ar), quem mora lá e o que fica depois. O desenho está em 89zzy2; o chão de fora, em 16zr. */
+comportas:{
+  const MM=V8.masmorra,LU=MM&&MM.lugar;if(!LU||!MM.obra){console.warn('comportas: sem lugar');break comportas;}
+  const {ss,mix,clamp}=V8,hyp=Math.hypot,PI=Math.PI,Z='comportas',cx=-8000,cz=-8000,NOME='O Neto das Comportas',C3=h=>new T3.Color(h);
+  const PL=/*PLANTA*/{"ret":[[-3.4,3.4,0,6,0],[-3.4,3.4,6,20,"z",0,-6],[-3.4,3.4,20,26,-6],[-3.4,3.4,26,40,"z",-6,-12],[-3.4,3.4,40,51,-12],[-3,3,66,74,-12],[-8.6,8.6,73,79.6,-12],[-2.7,2.7,79.6,93.6,"z",-12,-19],[-2.7,2.7,93.6,124.5,-19],[-2.7,2.7,140,160.2,-19],[-11.5,11.5,160,167.6,-19],[-61,61,105.4,110.6,-19],[11,36.2,163.4,167.6,-19],[36.2,57,163.4,167.6,"x",-19,-9],[57,66,163.4,167.6,-9],[60,65,106,110,-19],[64.4,89.6,96.4,119.6,-19],[89,94.6,110.4,114,-19],[90.4,94.6,113.6,137,"z",-19,-9],[90.5,94.6,136.8,141.4,-9],[88.6,90.6,137.5,140.5,-9],[64.4,89.6,128.4,167.6,-9],[-70.5,-60,106,110,-19],[-99.6,-70,92.4,97.5,-19],[-99.6,-70,118.5,123.6,-19],[-75.4,-70,92.4,123.6,-19],[-99.6,-94.4,92.4,123.6,-19],[-108,-99,119.4,122.6,-19],[-112.5,-106.4,116,124.6,-19],[-87.1,-82.9,88,93,-19],[-87.1,-82.9,6,88,"z",-2,-19],[-87.1,-82.9,0,6,-2],[-94.9,-74.9,105.2,110.8,-19]],"cir":[[0,58.6,9.6,-12],[0,132,9.4,-19]],"barra":[[-3.05,94.3,0.7],[3.05,94.3,0.7],[0,132,2.1],[4.6,135.2,1.5],[5.9,133.4,0.8],[-5,128.5,1.9],[-5.6,136,1.2],[-8.2,78.4,0.5],[8.2,78.4,0.5],[-10.6,161.2,0.5],[10.6,161.2,0.5],[-57.5,106.2,0.5],[57.5,109.8,0.5],[60.9,167,0.5],[66.4,98.6,1.01],[67.6,98.6,1.01],[72.02,98.2,0.8400000000000001],[72.98,98.2,0.8400000000000001],[66.28,117.6,1.01],[67.72,117.6,1.01],[87.24,117.4,1.1800000000000002],[87.96,117.4,1.1800000000000002],[75.4,117,1.5],[76.8,117,1.5],[80.5,98.4,0.9],[71,113.5,0.9],[68.6,103.4,0.75],[68.6,104.6,0.75],[66.2,111.5,0.5],[70,145.2,1],[70,147,1],[70,148.8,1],[73.5,161.5,1.5],[74,132.4,1.3],[75.25,161.5,1.5],[75.5,132.4,1.3],[77,161.5,1.5],[77,132.4,1.3],[78.75,161.5,1.5],[78.5,132.4,1.3],[80.5,161.5,1.5],[80,132.4,1.3],[87.5,156,0.5],[87.8,157.3,0.5],[66.3,155,0.5],[67.2,158.5,0.5],[87.2,144.6,0.5],[67.5,139.5,0.5],[-73,94.5,0.9],[-78,121.5,0.5],[-79.1,122,0.5],[-72.2,102,0.5],[-97.6,114.5,0.5],[-112.45,119.6,0.55]],"altas":[[-36,96,3.5],[-36,120,3.5],[-36,144,3.5],[-12,96,3.5],[-12,120,3.5],[-12,144,3.5],[12,96,3.5],[12,120,3.5],[12,144,3.5],[36,96,3.5],[36,120,3.5],[36,144,3.5]],"saida":[13.923404111017843,4.582697944242737],"portaFogo":[[-2.9,3.05,0.3999999999999999],[2.9,3.05,0.3999999999999999]],"ordem":[-111.8,120.1],"rodas":[[77,-3.4,161.5,5.1,1.7],[77,-3.4,132.4,4.2,1.3]],"tambor":[70,-7.1,147,0.75,3.8],"brasa":[92.6,-16.9,102.5],"rombo":[1.5,132.5]}/*FIM*/;
+  const T=MM.casa={Z,cx,cz,PL,O:null,erro:null,fim:0,aberta:0,leu:0,fase:0,e:null,mais:[],cd:0,ronda:[]};
+  ZONES[Z]={name:'A Casa das Comportas',sub:'alguém ainda alimenta o fogo',fy:0,cx,cz};wallsByZone[Z]=[];
+  const mu=(x,z)=>[cx+x,cz+z],eu=()=>[player.pos.x-cx,player.pos.z-cz];
+
+  /* ================= CHÃO ================= um andar só em cada ponto */
+  const alt=(q,x,z)=>q[4]==='z'?mix(q[5],q[6],clamp((z-q[2])/(q[3]-q[2]),0,1)):q[4]==='x'?mix(q[5],q[6],clamp((x-q[0])/(q[1]-q[0]),0,1)):q[4];
+  const piso=T.piso=(x,z)=>{let m=-1e9,fd=1e9,f=-12;for(const q of PL.ret){const a=Math.max(q[0]-x,x-q[1],0),b=Math.max(q[2]-z,z-q[3],0);if(a===0&&b===0)m=Math.max(m,alt(q,x,z));else{const d=a*a+b*b;if(d<fd){fd=d;f=alt(q,x,z);}}}for(const c of PL.cir)if(hyp(x-c[0],z-c[1])<c[2])m=Math.max(m,c[3]);return m>-1e8?m:f;};
+  /* para a câmera: fora do passadiço o que há embaixo é água */
+  const baixo=(x,z)=>{for(const q of PL.ret)if(x>=q[0]&&x<=q[1]&&z>=q[2]&&z<=q[3])return piso(x,z);for(const c of PL.cir)if(hyp(x-c[0],z-c[1])<c[2])return c[3];return x>-60&&x<60&&z>72&&z<168||x<-70&&x>-100&&z>92&&z<124?-20:piso(x,z);};
+  {const _f=floorYAt;floorYAt=function(zona,x,z){return zona===Z?baixo(x-cx,z-cz):_f(zona,x,z);};}
+  /* ================= PAREDE ================= distância até a beira do que se pisa, numa grade de 20 cm feita na primeira entrada */
+  const G={h:.2,x0:-115,z0:-2,nx:1070,nz:865,a:null,c:null};
+  const edt=(m,nx,nz)=>{const I=1e10,f=new Float64Array(nx*nz);for(let i=0;i<f.length;i++)f[i]=m[i]?0:I;const n=Math.max(nx,nz),v=new Int32Array(n),z=new Float64Array(n+1),d=new Float64Array(n),q=new Float64Array(n),um=(o,p,l)=>{for(let i=0;i<l;i++)q[i]=f[o+i*p];let k=0;v[0]=0;z[0]=-I;z[1]=I;for(let i=1;i<l;i++){let s=((q[i]+i*i)-(q[v[k]]+v[k]*v[k]))/(2*i-2*v[k]);while(s<=z[k]){k--;s=((q[i]+i*i)-(q[v[k]]+v[k]*v[k]))/(2*i-2*v[k]);}v[++k]=i;z[k]=s;z[k+1]=I;}k=0;for(let i=0;i<l;i++){while(z[k+1]<i)k++;d[i]=(i-v[k])*(i-v[k])+q[v[k]];}for(let i=0;i<l;i++)f[o+i*p]=d[i];};for(let x=0;x<nx;x++)um(x,nx,nz);for(let y=0;y<nz;y++)um(y*nx,1,nx);return f;};
+  const campo=m=>{const n=new Uint8Array(m.length);for(let i=0;i<n.length;i++)n[i]=m[i]?0:1;const a=edt(n,G.nx,G.nz),b=edt(m,G.nx,G.nz),r=new Float32Array(m.length);for(let i=0;i<r.length;i++)r[i]=(Math.min(200,Math.sqrt(a[i]))-Math.min(200,Math.sqrt(b[i])))*G.h;return r;};
+  const grade=()=>{if(G.a)return;const{nx,nz,h,x0,z0}=G,m=new Uint8Array(nx*nz),k=new Uint8Array(nx*nz),ret=(M,a,b,c,d,v=1)=>{for(let j=Math.max(0,Math.ceil((c-z0)/h));j<=Math.min(nz-1,(d-z0)/h);j++)for(let i=Math.max(0,Math.ceil((a-x0)/h));i<=Math.min(nx-1,(b-x0)/h);i++)M[j*nx+i]=v;},cir=(M,x,z,r,v=1)=>{for(let j=Math.max(0,Math.ceil((z-r-z0)/h));j<=Math.min(nz-1,(z+r-z0)/h);j++)for(let i=Math.max(0,Math.ceil((x-r-x0)/h));i<=Math.min(nx-1,(x+r-x0)/h);i++)if(hyp(x0+i*h-x,z0+j*h-z)<=r)M[j*nx+i]=v;};
+    for(const q of PL.ret){ret(m,q[0],q[1],q[2],q[3]);ret(k,q[0],q[1],q[2],q[3]);}for(const c of PL.cir){cir(m,c[0],c[1],c[2]);cir(k,c[0],c[1],c[2]);}for(const b of PL.barra)cir(m,b[0],b[1],b[2],0);
+    /* por onde a câmera passa: as salas inteiras, com água e tudo, menos os pilares */
+    for(const q of[[-59.7,59.7,72.3,167.7],[-99.7,-70.3,92.3,123.7],[64.3,89.7,96.3,119.7],[64.3,89.7,128.3,167.7]])ret(k,...q);for(const[x,z,r]of PL.altas)cir(k,x,z,r-.5,0);for(const[x,z]of[[-15.2,163.6],[15.2,163.6]])cir(k,x,z,3,0);
+    G.a=campo(m);G.c=campo(k);};
+  const le=(F,x,z)=>{const a=clamp((x-G.x0)/G.h,0,G.nx-1.01),b=clamp((z-G.z0)/G.h,0,G.nz-1.01),i=a|0,j=b|0,u=a-i,v=b-j,o=j*G.nx+i;return(F[o]*(1-u)+F[o+1]*u)*(1-v)+(F[o+G.nx]*(1-u)+F[o+G.nx+1]*u)*v;};
+  T.livre=(x,z)=>G.a?le(G.a,x,z):0;
+  {const _c=collide;collide=function(pos,r,zona='vila'){_c(pos,r,zona);if(zona!==Z)return;grade();let x=pos.x-cx,z=pos.z-cz;for(let k=0;k<5;k++){const d=le(G.a,x,z);if(d>=r-.005)break;const e=.25,gx=le(G.a,x+e,z)-le(G.a,x-e,z),gz=le(G.a,x,z+e)-le(G.a,x,z-e),l=hyp(gx,gz);if(l<1e-4)break;const q=Math.min(r-d,1.5);x+=gx/l*q;z+=gz/l*q;}
+      /* a grade do túnel só abre de dentro, depois da manobra */if(!T.aberta&&x>-88&&x<-82&&z<92.6+r&&z>89)z=92.6+r;pos.x=x+cx;pos.z=z+cz;};}
+  (V8.camZ=V8.camZ||{})[Z]=(X,Q,h)=>{if(!G.c)return false;const x=X-cx,z=Q-cz;if(le(G.c,x,z)<.42)return true;return h!==undefined&&h<baixo(x,z)+.2;};
+  const sala=()=>T.O?T.O.onde(...eu()):'galeria';
+  {const _t=terrainAt;terrainAt=function(zn,x,z){if(zn!==Z)return _t(zn,x,z);const s=sala();return{name:s==='lodo'?'laje limosa':'laje molhada',speed:1,stam:1,noise:1.3,shelter:true,cold:s==='fornalha'||s==='rodas'||s==='subida'?0:.6};};}
+  (V8.camTeto=V8.camTeto||{})[Z]=()=>{const[x,z]=eu(),s=sala(),p=piso(x,z),b=baixo(x,z);return(s==='cisterna'?(z<80&&p>-13?-4.5:1):s==='ossos'?(z>67||z<50.5?p+4:-4.4):s==='lodo'?(x>-70.5?p+4.3:-4):s==='fornalha'?(x<64.5?p+4.3:-10.4):s==='rodas'?(x<64.3?p+4.2:2.4):s==='cela'?(x>-106.8?p+2.7:p+4.6):s==='tunel'?p+3.3:s==='subida'?p+4.6:p+5.7)-b/* o jogo soma o chão */;};
+  Object.defineProperty(V8.camDist=V8.camDist||{},Z,{get:()=>({cisterna:5.6,ossos:4.8,lodo:5.2,fornalha:5,rodas:5.6,cela:3,tunel:3.4,subida:3.6})[sala()]||4.4});
+
+  /* ================= A OBRA ================= */
+  const raiz=T.raiz=new T3.Group();raiz.name='comportas';raiz.userData.keep=true;raiz.position.set(cx,0,cz);raiz.visible=false;
+  const FT={};let fF=null,fase=0;const bin=t=>MM.abre(t),resp=()=>new Promise(r=>setTimeout(r,0));
+  const foto=async A=>{const L=new T3.TextureLoader();await Promise.all(Object.entries(A).filter(([k,v])=>typeof v==='string'&&v.startsWith('data:')&&!FT[k]).map(([k,v])=>L.loadAsync(v).then(t=>{t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(1/256,1/256);t.anisotropy=8;if(k.endsWith('-c'))t.colorSpace=T3.SRGBColorSpace;FT[k]=t;})));};
+  const fotos=()=>fF=fF||(async()=>{await foto(await __pacote('comportas-fotos'));await foto({'casca-c':V8_TEX.bark_brown_02_diff,'casca-n':V8_TEX.bark_brown_02_nor_gl});})();
+  const monta=T.monta=()=>{if(fase)return T.vem;fase=1;return T.vem=(async()=>{grade();await resp();await fotos();await foto(await __pacote('masmorra-fotos'));const A=await __pacote('comportas-fundo');const O=await MM.obra(await bin(A.obra),FT,raiz,{folga:resp});O.giro=O.giroT=0;O.mexe=()=>{const[a,b]=O.gira.roda;a.rotation.z=O.giro;b.rotation.z=-O.giro*1.2;O.gira.tambor[0].rotation.z=O.giroT;};
+      for(const k in O.MT){const m=O.MT[k],f=m.onBeforeCompile;/* o sol, a lua e o céu do jogo não entram aqui; a tocha de quem anda, sim */m.onBeforeCompile=(s,r)=>{f(s,r);s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>',T3.ShaderChunk.lights_fragment_begin.replace('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )','#if 0'));};}
+      O.grade=(()=>{const g=new T3.Group(),m=new T3.MeshStandardMaterial({color:0x2a2826,roughness:.7});m.userData.v8a=true;for(let i=-4;i<=4;i++){const b=new T3.Mesh(new T3.BoxGeometry(.09,3.9,.09),m);b.position.set(-85+i*.48,-17.2,91.7);g.add(b);}for(const y of[-18.5,-17.3,-16]){const b=new T3.Mesh(new T3.BoxGeometry(4.3,.12,.1),m);b.position.set(-85,y,91.7);g.add(b);}g.traverse(o=>o.userData.keep=true);raiz.add(g);return g;})();
+      /* luz de gente: o corpo não lê a luz assada, então os fogos de chão também existem para ele */T.O=O;T.estado();raiz.visible=true;try{renderer.compile(raiz,camera,scene);}catch(e){}raiz.visible=player.zone===Z;})().catch(e=>{T.erro=e;console.error('comportas',e);});};
+  V8.obras.push({zona:Z,perto:()=>true,monta,pronta:()=>!!T.O||!!T.erro});
+
+  /* ================= AR E LUZ ================= */
+  {const q=document.createElement('style');q.textContent='body.emComportas #dark{opacity:0!important}body.emComportas #postFx{opacity:.5!important}';document.head.appendChild(q);}/* a noite do jogo escurece a tela; aqui a luz já vem pronta */
+  const ceuD=C3(0xa6c6cc),ceuT=C3(0xd9a070),ceuN=C3(0x6c88b8),cor=C3(0),amb=C3(0),key=C3(0);let kx=0,ky=1,kz=0;
+  const AR={galeria:[.9,.012],ossos:[1.25,.006],cisterna:[.62,.0085],fornalha:[1.0,.008],subida:[.9,.010],rodas:[1.1,.007],lodo:[.8,.011],cela:[.8,.010],tunel:[.35,.016]};
+  {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const O=T.O,[x,z]=eu(),s=sala(),a=AR[s]||AR.cisterna,d=clamp(dayCycle.daylight??1,0,1),h=dayCycle.hour||12,por=clamp(1-Math.abs(h-18.1)/1.3,0,1)+clamp(1-Math.abs(h-6.3)/1,0,1);
+      cor.copy(ceuN).multiplyScalar(.19).lerp(amb.copy(ceuD).lerp(ceuT,clamp(por,0,1)*.8),ss(0,.75,d));
+      /* o corpo recebe a luz mais forte de perto, do lado de onde ela vem */
+      let m=0,bx=0,by=1,bz=0,f=0;const y=P.g.position.y+1.2;if(O)for(const c of O.PL.chama){if(c[3]<4)continue;const dx=c[0]-x,dy=c[1]-y,dz=c[2]-z,l2=dx*dx+dy*dy+dz*dz;if(l2>900)continue;const q=c[3]*O.fogo/(Math.pow(l2,.78)+2);f+=q;bx+=dx*q;by+=dy*q;bz+=dz*q;}
+      const rb=hyp(x-PL.rombo[0],z-PL.rombo[1]),dia=s==='cisterna'?2.4*ss(16,4,rb)+.25*ss(60,10,rb):s==='galeria'?1.2*ss(16,0,z):s==='lodo'?.5:0;
+      const kf=Math.min(3.2,f*.9),kd=dia*(.15+.85*d);key.setHex(0xffb878).multiplyScalar(kf).add(amb.copy(cor).multiplyScalar(kd*1.6));const tot=kf+kd*1.6+1e-3;celestialLight.color.copy(key).multiplyScalar(1/tot);celestialLight.intensity=tot*.9;
+      const L=hyp(bx,by,bz)||1,w=kd*1.6/tot;const nx=mix(bx/L,s==='galeria'?0:(PL.rombo[0]-x)*.03,w),ny=mix(Math.max(.25,by/L),s==='galeria'?.4:1,w),nz=mix(bz/L,s==='galeria'?-1:(PL.rombo[1]-z)*.03,w),kk=Math.min(1,dt*4);kx+=(nx-kx)*kk;ky+=(ny-ky)*kk;kz+=(nz-kz)*kk;celestialLight.position.set(player.pos.x+kx*30,P.g.position.y+ky*30,player.pos.z+kz*30);celestialLight.target.position.copy(P.g.position);celestialLight.target.updateMatrixWorld();
+      /* a pedra recebe só um quarto disto (89zzy2); o resto é para o corpo não virar sombra chapada */hemi.color.copy(cor).multiplyScalar(.9).add(amb.setHex(0x8a6a4a).multiplyScalar(.30+.25*Math.min(1,f)));hemi.groundColor.setHex(0x2c241c);hemi.intensity=a[0]*4*(.55+.3*Math.min(1,f));scene.fog.color.setHex(0x0a1012);scene.background.setHex(0x0a1012);scene.fog.density=a[1]*.8;renderer.toneMappingExposure=1.4;V8.fireGain=1;if(O)O.U.uDens.value+=(a[1]-O.U.uDens.value)*Math.min(1,dt*1.5);};}
+  {/* o espelho da água, antes de cada quadro */const _r=renderer.render;let lt=performance.now();renderer.render=function(s,c){if(s===scene&&c===camera&&player.zone===Z&&T.O&&!renderer.getRenderTarget()){const O=T.O,n=performance.now(),dt=Math.min(.1,(n-lt)/1000);lt=n;camera.updateMatrixWorld();O.mostra(...eu());O.passa(V8.pausa?0:dt,camera,1,cor);if(MM.espelho!==0)try{O.espelha(renderer,scene,camera,V8.renderCru);}catch(e){MM.espelho=0;console.warn('espelho',e);}}return _r.apply(this,arguments);};}
+
+  /* ================= O QUE MUDA DEPOIS DA MANOBRA ================= */
+  let nivel=0;T.estado=()=>{const O=T.O;if(!O)return;O.agua.position.y=-20-nivel;O.U.uAgua.value=-20-nivel*.0;O.grade.visible=!T.aberta;};
+
+  /* ================= QUEM MORA LÁ ================= */
+  const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
+  const gente=(x,z,o={})=>{const[a,b]=mu(x,z),e=makeEnemy(Z,a,b,{hp:140,dmg:15,speed:2.3,aggro:13,souls:240,name:'Devolvido',scale:1,armor:0x2c3230,cloth:0x23302c,...o});return e;};
+  /* os que a água devolveu e não ficaram na prateleira. Cada um tem o seu posto; voltam quando o dia vira */
+  const POSTO=[[-22,108],[26,108.5],[2.6,121],[-3,141.5],[-72.5,120],[-97,96],[72,113],[92.6,138.6]];
+  const povoa=()=>{if(T.ronda.length&&T.dia===gameDay)return;T.ronda.forEach(tira);T.ronda=[];T.dia=gameDay;for(const[x,z]of POSTO)T.ronda.push(gente(x,z));};
+  const some=m=>{tira(T.e);T.mais.forEach(tira);T.e=null;T.mais=[];T.fase=0;T.cd=15;if(T.O)T.O.fogo=1;const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};
+  const fim=()=>{const e=T.e;T.e=null;T.fase=0;T.fim=gameDay||1;if(T.O)T.O.fogo=1;T.mais.forEach(tira);T.mais=[];if(e)setTimeout(()=>tira(e),2500);setTimeout(()=>showDialogue(NOME,'Ele se senta encostado no tambor da corrente, como quem termina o turno. «Não emperrou», diz. «Nunca emperrou. Meu avô deixou escrito: quem fechar responde pelos que estiverem do lado de dentro.» A mão dele solta a manivela. É a primeira vez, em três gerações, que ninguém a segura.'),1200);};
+  const acorda=()=>{T.fase=1;T.e=gente(74,149,{hp:860,dmg:26,speed:2.15,aggro:40,souls:3000,boss:true,bossId:'netoComportas',name:NOME,scale:1.22,armor:0x3a352c,cloth:0x28241d,onDeath:fim});T.e.state='chase';T.e.alert=3;
+    showDialogue(NOME,'Um homem larga a pá de carvão e fica entre você e a corrente. «A última comporta emperrou. Diga isso lá em cima, como todo mundo diz.» Ele não pergunta quem mandou você. Olha para a sua mão, para ver se você trouxe um papel.');if(typeof bellTone==='function')bellTone(62,3,.35);camShake=Math.max(camShake,.3);};
+  const manobra=()=>{T.aberta=gameDay||1;T.girando=0;T.estado();camShake=Math.max(camShake,.6);showDialogue('A manivela','A corrente range três voltas antes de andar. Lá embaixo a água desce um palmo, depois um braço, e a casa inteira respira pelos canos. Do outro lado da cisterna alguma coisa de ferro cai: a grade do túnel de descarga.');
+    V8.espalha&&V8.espalha('No Brejo dos Devolvidos, a água baixou numa noite.','Dizem que alguém girou a roda da Casa das Comportas.');saveGame();};
+
+  /* ================= PORTAS ================= */
+  const entra=async(x,z,y)=>{flashPrompt('O ar que sai de lá é frio e cheira a vela.');await monta();if(!T.O||player.dead||player.zone!=='vila'||transitioning)return;teleport(Z,...mu(x,z),y);},sai=(x,z)=>{const w=LU.mundo(x,z);teleport('vila',w.x,w.z,LU.yaw);};
+  T.vai=(x=0,z=2.4,y=0)=>{monta();teleport(Z,...mu(x,z),y);};
+  {const w=LU.mundo(0,1.6);addInteract('vila',w.x,w.z,2.8,'Entrar na Casa das Comportas',()=>entra(0,2.4,0));const q=PL.saida||[14,4.6],v=LU.mundo(q[0],q[1]);addInteract('vila',v.x,v.z,2.2,'Entrar no túnel',()=>entra(-85,3,0),{cond:()=>!!T.aberta});addInteract('vila',v.x,v.z,2.2,'Olhar pela grade',()=>showDialogue('A boca do túnel','Tijolo redondo, limo até a metade e uma grade sem fechadura. O trinco fica do lado de dentro.'),{cond:()=>!T.aberta});}
+  const E=(x,z,r,l,f,cond)=>addInteract(Z,...mu(x,z),r,l,f,cond?{cond}:{}),L=(t,x)=>()=>showDialogue(t,x);
+  E(0,1.2,2,'Sair para o brejo',()=>T.fase>0?flashPrompt('Não com ele de pé.'):sai(0,8.5));E(-85,1.6,2.2,'Sair pela boca do túnel',()=>{const q=PL.saida||[14,4.6];sai(q[0]+.6,q[1]+8);});
+  E(8.6,59.4,2.8,'Olhar as prateleiras',L('Os que a água devolveu','Estão lavados e virados para a porta. Debaixo de cada um há um risco na pedra, e não um nome. Na ponta da fileira sobra lugar. Alguém mede o lugar que sobra: há marca de polegar no pó.'));
+  E(0,128.6,2.6,'Ler a régua',L('A régua do vale','Um traço por palmo, um número por braço. Até o quarto bloco a pedra está gasta de tanto dedo. Do quinto para cima ninguém nunca tocou, menos numa linha, alta demais para um homem: ali a água parou, na noite em que o vale acabou.'));
+  E(0,163.8,3.4,'Olhar a última comporta',()=>showDialogue('A última comporta',T.aberta?'A madeira está escura até a altura do seu ombro e, pela primeira vez, seca acima disso. Do outro lado a ria empurra. Ela aguenta.':'Tábua de um palmo de grossura, ferro de ponta a ponta. Não está emperrada. A corrente está lubrificada, e o óleo é desta semana.'));
+  E(68.6,105.8,2,'Olhar a mesa',L('A mesa do neto','Um prato, uma colher e uma vela inteira guardada para outro dia. No tampo, riscado a faca, um desenho da casa vista de cima, com uma sala a mais, atrás da Câmara do Lodo.'));
+  E(...(PL.ordem||[-111.5,120]),2,'Ler a ordem',()=>{T.leu=1;showDialogue('A ordem escrita','O papel está no colo dele há tanto tempo que pegou a forma da perna. «Abram todas, esta noite, antes do sino.» Embaixo, no lugar do nome, só o cunho de um anel, apertado com força. Quem trouxe a ordem não saiu para dizer de quem era: a porta foi murada por fora, e há trinta e um riscos na parede.');});
+  E(70,142.6,2.6,'Falar com o homem da corrente',()=>acorda(),()=>!T.fim&&T.fase===0&&T.cd<=0);
+  E(70,142.6,2.6,'Girar a manivela',manobra,()=>!!T.fim&&!T.aberta);
+  E(-85,94.4,2.2,'Olhar a grade',L('A grade do túnel','Não tem fechadura. Tem uma corrente que entra na parede e sobe. Quem abre isto está em outro lugar, com a mão numa roda.'),()=>!T.aberta);
+
+  /* ================= A PORTA NO MUNDO ================= */
+  const fora=T.fora=new T3.Group();fora.name='comportas-porta';fora.userData.keep=true;fora.position.set(LU.X,LU.A,LU.Z);fora.rotation.y=LU.yaw;fora.visible=false;scene.add(fora);fora.updateMatrixWorld(true);let fp=0,gradeF=null;
+  const FM={pedra:[.74,.74,.70],lisa:[.66,.66,.62],laje:[.8,.82,.8],tijolo:[.7,.6,.55],casca:[1.2,1.1,.95],ferro:[.4,.38,.37]};
+  const montaF=()=>{if(fp)return;fp=1;(async()=>{await fotos();const A=await __pacote('comportas-porta'),buf=await bin(A.porta),dv=new DataView(buf),nj=dv.getUint32(0,true),cab=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),B=4+nj,MT={};
+      const mat=k=>{if(MT[k])return MT[k];if(k==='breu'){const m=new T3.MeshBasicMaterial({color:0x020303,fog:false});m.userData.v8a=true;return MT[k]=m;}const m=new T3.MeshStandardMaterial({map:FT[k+'-c'],normalMap:FT[k+'-n'],roughness:.95,metalness:0});m.color.setRGB(...FM[k]);m.userData.v8a=true;
+        m.onBeforeCompile=s=>{s.uniforms.uRu={value:V8.noiseTex};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aT;varying vec4 vT;varying vec3 vPw,vNw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvT=aT;vPw=(modelMatrix*vec4(position,1.)).xyz;vNw=normalize(mat3(modelMatrix)*normal);');
+          s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vT;varying vec3 vPw,vNw;uniform sampler2D uRu;').replace('#include <map_fragment>','#include <map_fragment>\n{vec3 n=normalize(vNw);vec2 p=abs(n.y)>.6?vPw.xz:abs(n.x)>.6?vPw.zy:vPw.xy;float a=texture2D(uRu,p*.05).r,b=texture2D(uRu,p*.21).r;diffuseColor.rgb*=(.5+vT.x)*(.72+.5*a);float mu='+(k==='ferro'?'0.':'smoothstep(.50,.78,a*.6+b*.35+.20*n.y+.16*(1.-vT.w))')+';diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.030,.042,.014),vec3(.090,.110,.034),b),mu*.88);diffuseColor.rgb*=mix('+(k==='casca'?'.75':'.35')+',1.,vT.w);}').replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vT.w;reflectedLight.indirectSpecular*=vT.w;');};m.customProgramCacheKey=()=>'comportas-fora-'+(k==='ferro'?1:k==='casca'?2:0);return MT[k]=m;};
+      for(const l of cab.lotes){const g=new T3.BufferGeometry(),at=(T,o,k,nm)=>new T3.BufferAttribute(new T(buf,B+o,l.n*k),k,nm);g.setAttribute('position',at(Int16Array,l.p,4,false));g.setAttribute('normal',at(Int8Array,l.no,4,true));g.setAttribute('uv',at(Int16Array,l.u,2,false));g.setAttribute('aT',at(Uint8Array,l.t,4,true));g.setIndex(new T3.BufferAttribute(l.n>65535?new Uint32Array(buf,B+l.ix,l.i):new Uint16Array(buf,B+l.ix,l.i),1));const o=new T3.Mesh(g,mat(l.m));o.scale.setScalar(.01);o.userData.keep=true;o.castShadow=l.m!=='breu';o.receiveShadow=true;if(l.s==='grade')gradeF=o;fora.add(o);await resp();}
+      for(const[x,y,z]of PL.portaFogo||[]){const l=new T3.PointLight(0xff9a50,22,15,1.7);l.position.set(x,y+.25,z);l.userData.keep=true;fora.add(l);V8.regLuz&&V8.regLuz(l);}
+      /* a chama usa o desenho da obra */{const F=MM.chamas&&MM.chamas((PL.portaFogo||[]).map(p=>[...p,11,'tocha']));if(F){fora.add(F.m);T.chamaF=F;}}fp=2;fora.updateMatrixWorld(true);})().catch(e=>{T.erroF=e;console.error('porta das comportas',e);fp=2;});};
+  (V8.obras=V8.obras||[]).push({perto:(x,z)=>hyp(x-LU.X,z-LU.Z)<220,monta:montaF,pronta:()=>fp===2});
+  /* o que barra lá fora: o frontão, os muros, o morro */
+  {const _c=collide,cx0=[[-8.4,-3.5,-9,3.6],[3.5,8.4,-9,3.6],[-3.6,3.6,-9,-2.2]];collide=function(pos,r,zona='vila'){_c(pos,r,zona);if(zona!=='vila')return;if(Math.abs(pos.x-LU.X)>40||Math.abs(pos.z-LU.Z)>40)return;const q=LU.local(pos.x,pos.z);let x=q.x,z=q.z,m=0;if(z<8&&z>-12){for(const b of cx0){const a=x-(b[0]-r),d=b[1]+r-x,e=z-(b[2]-r),f=b[3]+r-z;if(a<=0||d<=0||e<=0||f<=0)continue;const k=Math.min(a,d,e,f);m=1;if(k===a)x=b[0]-r;else if(k===d)x=b[1]+r;else if(k===e)z=b[2]-r;else z=b[3]+r;}
+        /* muros de arrimo, do frontão para fora */const w=Math.abs(x);if(w>8&&w<21.5){const l=1.2+(w-8.2)*.266+.3+r;if(z<l&&z>l-5){z=l;m=1;}}}if(m){const v=LU.mundo(x,z);pos.x=v.x;pos.z=v.z;}};}
+
+  /* ================= TEMPO ================= */
+  const lacos={};const laco=(n,alvo,rate=1)=>{try{const A=lacos[n]||(lacos[n]={});if(!A.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;A.g=audioCtx.createGain();A.g.gain.value=0;A.g.connect(ambMaster||audioCtx.destination);V8.fio(b,A.g,rate);}A.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);}catch(e){}};
+  let ac=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const em=player.zone===Z,df=player.zone==='vila'?hyp(player.pos.x-LU.X,player.pos.z-LU.Z):1e9;if(!raiz.parent){scene.add(raiz);raiz.updateMatrixWorld(true);}raiz.visible=em&&!!T.O;fora.visible=df<420;if(df<330&&!fp)montaF();if(T.chamaF&&fora.visible)T.chamaF.passa(dt,camera);if(gradeF)gradeF.visible=!T.aberta;if(em!==T.em){T.em=em;document.body.classList.toggle('emComportas',em);}if(em&&!T.O&&!fase)monta();if(df<45&&!fase)monta();/* quem chega à porta já encontra a casa pronta */
+    if((ac+=dt)>.25){ac=0;const s=em?sala():'';laco('gotaMina',em?(s==='fornalha'?.1:.42):0);laco('fonte',em?(s==='lodo'?.16:s==='cisterna'?.10:0):0,.7);laco('fornalha',em?(s==='fornalha'?.34:s==='rodas'?.10:0):0,.8);laco('rodaLonge',s==='rodas'&&T.aberta?.3:0,.8);}
+    if(T.cd>0)T.cd-=dt;if(!em){if(T.fase)some(null);return;}if(!T.O)return;povoa();
+    if(T.aberta){nivel=Math.min(2.2,nivel+dt*(T.girando!==undefined?.16:9));T.estado();const v=T.girando!==undefined&&nivel<2.2?1:.25;T.O.giro+=dt*.5*v;if(v===1)T.O.giroT-=dt*.9;}
+    if(T.fase>0){if(player.dead||sala()!=='rodas'&&sala()!=='subida'&&sala()!=='cisterna'){some(player.dead?null:'Atrás de você, a corrente volta a ranger. Ele não sai de perto dela.');return;}
+      const e=T.e;if(e&&T.fase===1&&e.hp/e.maxHp<=.5){T.fase=2;T.O.fogo=.38;const a=gente(67,160),b=gente(86,133);for(const q of[a,b]){q.state='chase';q.alert=3;}T.mais.push(a,b);showDialogue(NOME,'Ele chuta o trinco do tambor. A corrente corre solta, a água bate por baixo do chão e o vento da queda deita as chamas. No escuro, dois dos que ele guardava se levantam para ajudar.');camShake=Math.max(camShake,.6);}}};
+
+  /* ================= GUARDAR E CONSOLE ================= */
+  const _se=V8.saveExtra;V8.saveExtra=()=>({..._se(),comportas:{fim:T.fim,aberta:T.aberta,leu:T.leu}});
+  const _ax=V8.applyExtra;V8.applyExtra=d=>{_ax(d);const q=d&&d.comportas||{};T.fim=+q.fim||0;T.aberta=+q.aberta||0;T.leu=+q.leu||0;nivel=T.aberta?2.2:0;T.girando=undefined;T.ronda.forEach(tira);T.ronda=[];if(T.fase)some(null);T.estado();};
+  {const K=V8.console;if(K&&K.C.teleport){const c=K.C.teleport,_f=c.f,_o=c.op,SA={'':[0,2.4,0],ossos:[0,54,0],cisterna:[0,76,0],largo:[0,123,0],comporta:[0,158,0],fornalha:[66,108,PI/2],rodas:[86,139,-PI/2],lodo:[-72,108,-PI/2],cela:[-107.6,121,-PI/2],tunel:[-85,86,PI]},f=function(a){if(K.sem(a[0]||'')!=='comportas')return _f.apply(this,arguments);const n=K.sem(a[1]||'');if(n==='fora'){const w=LU.mundo(2,26);K.fecha();teleport('vila',w.x,w.z,LU.yaw+PI);return;}const q=SA[n];if(!q){K.diz('Nas comportas: fora, '+Object.keys(SA).filter(Boolean).join(', ')+'.','e');return;}K.fecha();T.vai(...q);K.diz('→ A Casa das Comportas');};
+      for(const k in K.C)if(K.C[k].f===_f)K.C[k].f=f;const op=()=>[...(_o?_o():[]),'comportas'];for(const k in K.C)if(K.C[k].op===_o)K.C[k].op=op;}}
+}
+</script>
+<script type="text/plain" data-p="89zzy4-masmorra-zona">/* ---------- V8.89zzy4 — AS MASMORRAS GRANDES: A ZONA ----------
+   O que toda masmorra grande precisa no jogo, menos a história dela: porta no mundo, chão, parede, câmera, ar e luz, quem mora lá,
+   chefe em duas fases, saída, som, save e console. Cada lugar chama V8.masmorra.zona({...}) com o que é só seu (89zzy5 em diante).
+   O chão, a parede e o teto vêm na grade de 40 cm que o assa.mjs mede na própria pedra. A Casa das Comportas é anterior e tem zona própria. */
+{
+  const MM=V8.masmorra;if(MM&&MM.obra){MM.lugares=MM.lugares||{};
+  const{ss,mix,clamp}=V8,hyp=Math.hypot,C3=h=>new T3.Color(h),resp=()=>new Promise(r=>setTimeout(r,0));
+  const abre=async t=>{const b=atob(t),a=new Uint8Array(b.length);for(let i=0;i<a.length;i++)a[i]=b.charCodeAt(i);if(a[0]!==31||a[1]!==139)return a.buffer;return new Response(new Blob([a]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();};
+  /* as fotos são as mesmas em todas: carregam uma vez só */
+  const FT={};let fA=null,fB=null;const foto=async A=>{const L=new T3.TextureLoader();await Promise.all(Object.entries(A).filter(([k,v])=>typeof v==='string'&&v.startsWith('data:')&&!FT[k]).map(([k,v])=>L.loadAsync(v).then(t=>{t.wrapS=t.wrapT=T3.RepeatWrapping;t.repeat.set(1/256,1/256);t.anisotropy=8;if(k.endsWith('-c'))t.colorSpace=T3.SRGBColorSpace;FT[k]=t;})));};
+  const fotosA=()=>fA=fA||(async()=>{await foto(await __pacote('comportas-fotos'));await foto({'casca-c':V8_TEX.bark_brown_02_diff,'casca-n':V8_TEX.bark_brown_02_nor_gl});})(),fotosB=()=>fB=fB||(async()=>{await fotosA();await foto(await __pacote('masmorra-fotos'));})();
+  MM.abre=abre;MM.FT=FT;MM.fotosA=fotosA;MM.fotosB=fotosB;
+  const edt=(m,nx,nz)=>{const I=1e10,f=new Float64Array(nx*nz);for(let i=0;i<f.length;i++)f[i]=m[i]?0:I;const n=Math.max(nx,nz),v=new Int32Array(n),z=new Float64Array(n+1),d=new Float64Array(n),q=new Float64Array(n),um=(o,p,l)=>{for(let i=0;i<l;i++)q[i]=f[o+i*p];let k=0;v[0]=0;z[0]=-I;z[1]=I;for(let i=1;i<l;i++){let s=((q[i]+i*i)-(q[v[k]]+v[k]*v[k]))/(2*i-2*v[k]);while(s<=z[k]){k--;s=((q[i]+i*i)-(q[v[k]]+v[k]*v[k]))/(2*i-2*v[k]);}v[++k]=i;z[k]=s;z[k+1]=I;}k=0;for(let i=0;i<l;i++){while(z[k+1]<i)k++;d[i]=(i-v[k])*(i-v[k])+q[v[k]];}for(let i=0;i<l;i++)f[o+i*p]=d[i];};for(let x=0;x<nx;x++)um(x,nx,nz);for(let y=0;y<nz;y++)um(y*nx,1,nx);return f;};
+  const em=document.createElement('style');em.textContent='body.emMasmorra #dark{opacity:0!important}body.emMasmorra #postFx{opacity:.5!important}';document.head.appendChild(em);
+
+  MM.casas={};MM.zona=c=>{
+    const LU=MM.lugares[c.id];if(!LU){console.warn(c.id+': sem lugar no mundo');return;}const Z=c.id,cx=c.cx,cz=c.cz;
+    const T=MM.casas[Z]={Z,cx,cz,c,O:null,PL:null,erro:null,fim:0,aberta:0,fase:0,e:null,mais:[],cd:0,ronda:[],em:false,v:{}};
+    ZONES[Z]={name:c.nome,sub:c.sub,fy:0,cx,cz};wallsByZone[Z]=[];const mu=T.mu=(x,z)=>[cx+x,cz+z],eu=T.eu=()=>[player.pos.x-cx,player.pos.z-cz];
+
+    /* ================= CHÃO, PAREDE E CÂMERA ================= */
+    let G=null;const grade=()=>{if(G||!T.O)return;const g=T.O.cab.grade,n=g.nx*g.nz,B=T.O.base,bf=T.buf,A=(K,o)=>new K(bf,B+o,n);G={...g,pi:A(Int16Array,g.piso),ba:A(Int16Array,g.base),te:A(Int16Array,g.teto)};const ok=A(Uint8Array,g.pode),no=new Uint8Array(n);for(let i=0;i<n;i++)no[i]=ok[i]?0:1;const a=edt(no,g.nx,g.nz),b=edt(ok,g.nx,g.nz),r=G.a=new Float32Array(n);for(let i=0;i<n;i++)r[i]=(Math.min(200,Math.sqrt(a[i]))-Math.min(200,Math.sqrt(b[i])))*g.h-.1;};
+    const le=(F,x,z)=>{const a=clamp((x-G.x0)/G.h,0,G.nx-1.01),b=clamp((z-G.z0)/G.h,0,G.nz-1.01),i=a|0,j=b|0,u=a-i,v=b-j,o=j*G.nx+i;return(F[o]*(1-u)+F[o+1]*u)*(1-v)+(F[o+G.nx]*(1-u)+F[o+G.nx+1]*u)*v;};
+    const piso=T.piso=(x,z)=>G?le(G.pi,x,z)/100:c.chega.h||0;T.livre=(x,z)=>G?le(G.a,x,z):1;
+    {const _f=floorYAt;floorYAt=function(zona,x,z){return zona===Z?piso(x-cx,z-cz):_f(zona,x,z);};}
+    {const _c=collide;collide=function(pos,r,zona='vila'){_c(pos,r,zona);if(zona!==Z||!G)return;let x=pos.x-cx,z=pos.z-cz;for(let k=0;k<5;k++){const d=le(G.a,x,z);if(d>=r-.005)break;const e=.3,gx=le(G.a,x+e,z)-le(G.a,x-e,z),gz=le(G.a,x,z+e)-le(G.a,x,z-e),l=hyp(gx,gz);if(l<1e-4)break;const q=Math.min(r-d,1.5);x+=gx/l*q;z+=gz/l*q;}if(c.barra){const q=c.barra(T,x,z,r);if(q){x=q[0];z=q[1];}}pos.x=x+cx;pos.z=z+cz;};}
+    {const _t=terrainAt;terrainAt=function(zn,x,z){if(zn!==Z)return _t(zn,x,z);const s=sala(),q=c.terra&&c.terra(s,x-cx,z-cz,T);return{name:'laje',speed:1,stam:1,noise:1.3,shelter:true,cold:.5,...q};};}
+    /* cabe a câmera? entre o chão e o teto da grade, com folga; por cima de vão aberto ela passa */
+    const cabe=(x,z,y)=>{const a=(x-G.x0)/G.h,b=(z-G.z0)/G.h;if(a<1||b<1||a>G.nx-2||b>G.nz-2)return false;const i=Math.round(a),j=Math.round(b);for(const o of[j*G.nx+i,(b|0)*G.nx+(a|0),(b|0)*G.nx+(a|0)+1,((b|0)+1)*G.nx+(a|0),((b|0)+1)*G.nx+(a|0)+1]){const q=G.ba[o],t=G.te[o];if(t-q<60||y!==undefined&&(y<q/100+.22||y>t/100-.25))return false;}return true;};
+    (V8.camZ=V8.camZ||{})[Z]=(X,Q,h)=>!!G&&!cabe(X-cx,Q-cz,h);(V8.camTeto=V8.camTeto||{})[Z]=()=>200;
+    const sala=T.sala=()=>T.O?T.O.onde(...eu()):'';Object.defineProperty(V8.camDist=V8.camDist||{},Z,{get:()=>(c.dist||{})[sala()]||5});
+    /* o jogo não deixa a câmera abaixo do chão do ponto dela; sobre um vão o chão é o fundo */
+    {const _f=floorYAt;floorYAt=function(zona,x,z){if(zona!==Z||!G)return _f(zona,x,z);const a=x-cx,b=z-cz;if(le(G.a,a,b)<-.5){const i=clamp(Math.round((a-G.x0)/G.h),0,G.nx-1),j=clamp(Math.round((b-G.z0)/G.h),0,G.nz-1),o=j*G.nx+i;if(G.te[o]-G.ba[o]>60)return Math.min(piso(a,b),G.ba[o]/100);}return piso(a,b);};}
+
+    /* ================= A OBRA ================= */
+    const raiz=T.raiz=new T3.Group();raiz.name=Z;raiz.userData.keep=true;raiz.position.set(cx,0,cz);raiz.visible=false;let fase=0;
+    const monta=T.monta=()=>{if(fase)return T.vem;fase=1;return T.vem=(async()=>{await fotosB();const A=await __pacote(Z+'-fundo'),buf=T.buf=await abre(A.obra);const O=await MM.obra(buf,FT,raiz,{folga:resp});O.base=4+new DataView(buf).getUint32(0,true);
+      for(const k in O.MT){const m=O.MT[k],f=m.onBeforeCompile;/* o sol, a lua e o céu do jogo não entram aqui; a tocha de quem anda, sim */m.onBeforeCompile=(s,r)=>{f(s,r);s.fragmentShader=s.fragmentShader.replace('#include <lights_fragment_begin>',T3.ShaderChunk.lights_fragment_begin.replace('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )','#if 0'));};}
+      T.PL=O.PL;T.O=O;grade();if(c.pronta)c.pronta(T,O);c.estado&&c.estado(T);raiz.visible=true;try{renderer.compile(raiz,camera,scene);}catch(e){}raiz.visible=player.zone===Z;})().catch(e=>{T.erro=e;console.error(Z,e);});};
+    (V8.obras=V8.obras||[]).push({zona:Z,perto:()=>true,monta,pronta:()=>!!T.O||!!T.erro});
+
+    /* ================= AR E LUZ ================= */
+    const ceuD=C3(c.ceuD||0xa6c6cc),ceuT=C3(0xd9a070),ceuN=C3(0x6c88b8),cor=C3(0),amb=C3(0),key=C3(0),nev=C3((c.nev||0x0a1012));let kx=0,ky=1,kz=0;
+    {const _u=updateSky;updateSky=function(dt){_u(dt);if(player.zone!==Z)return;const O=T.O,[x,z]=eu(),s=sala(),a=(c.ar||{})[s]||[.8,.0085],d=clamp(dayCycle.daylight??1,0,1),h=dayCycle.hour||12,por=clamp(1-Math.abs(h-18.1)/1.3,0,1)+clamp(1-Math.abs(h-6.3)/1,0,1);
+      cor.copy(ceuN).multiplyScalar(.19).lerp(amb.copy(ceuD).lerp(ceuT,clamp(por,0,1)*.8),ss(0,.75,d));
+      /* o corpo recebe a luz mais forte de perto, do lado de onde ela vem */let bx=0,by=1,bz=0,f=0;const y=P.g.position.y+1.2;if(O){const L=T.fogos=T.fogos||[...O.PL.chama,...(O.PL.luzes||[])].filter(q=>q[3]>=4);for(const q of L){const dx=q[0]-x,dy=q[1]-y,dz=q[2]-z,l2=dx*dx+dy*dy+dz*dz;if(l2>900)continue;const w=q[3]*O.fogo/(Math.pow(l2,.78)+2);f+=w;bx+=dx*w;by+=dy*w;bz+=dz*w;}}
+      let dia=c.dia?c.dia(s,x,z,T):0,px=0,pz=0;if(O)for(const q of O.PL.fachos||[]){const r=hyp(x-q.x,z-q.z),w=2.4*(q.f||1)*ss(q.r*2.4,q.r*.6,r)+.25*ss(60,10,r);if(w>dia){dia=w;px=(q.x-x)*.03;pz=(q.z-z)*.03;}}
+      const kf=Math.min(3.2,f*.9),kd=dia*(.15+.85*d);key.setHex(0xffb878).multiplyScalar(kf).add(amb.copy(cor).multiplyScalar(kd*1.6));const tot=kf+kd*1.6+1e-3;celestialLight.color.copy(key).multiplyScalar(1/tot);celestialLight.intensity=tot*.9;
+      const L=hyp(bx,by,bz)||1,w=kd*1.6/tot,nx=mix(bx/L,px,w),ny=mix(Math.max(.25,by/L),1,w),nz=mix(bz/L,pz,w),kk=Math.min(1,dt*4);kx+=(nx-kx)*kk;ky+=(ny-ky)*kk;kz+=(nz-kz)*kk;celestialLight.position.set(player.pos.x+kx*30,P.g.position.y+ky*30,player.pos.z+kz*30);celestialLight.target.position.copy(P.g.position);celestialLight.target.updateMatrixWorld();
+      hemi.color.copy(cor).multiplyScalar(.9).add(amb.setHex(c.chao||0x8a6a4a).multiplyScalar(.30+.25*Math.min(1,f)));hemi.groundColor.setHex(0x2c241c);hemi.intensity=a[0]*4*(.55+.3*Math.min(1,f));scene.fog.color.copy(nev);scene.background.copy(nev);scene.fog.density=a[1]*.8;renderer.toneMappingExposure=c.exp||1.4;V8.fireGain=1;if(O)O.U.uDens.value+=(a[1]-O.U.uDens.value)*Math.min(1,dt*1.5);if(c.luz)c.luz(T,cor,dt);};}
+    {const _r=renderer.render;let lt=performance.now();renderer.render=function(s,k){if(s===scene&&k===camera&&player.zone===Z&&T.O&&!renderer.getRenderTarget()){const O=T.O,n=performance.now(),dt=Math.min(.1,(n-lt)/1000);lt=n;camera.updateMatrixWorld();O.mostra(...eu());O.passa(V8.pausa?0:dt,camera,1,cor);if(MM.espelho!==0)try{O.espelha(renderer,scene,camera,V8.renderCru);}catch(e){MM.espelho=0;console.warn('espelho',e);}}return _r.apply(this,arguments);};}
+
+    /* ================= QUEM MORA LÁ ================= */
+    const tira=e=>{if(!e)return;e.dead=true;e.gone=true;scene.remove(e.k.g);if(e.ring)scene.remove(e.ring);};
+    const gente=T.gente=(x,z,o={})=>{const[a,b]=mu(x,z);return makeEnemy(Z,a,b,{hp:150,dmg:16,speed:2.3,aggro:13,souls:250,scale:1,...c.inim,...o});};
+    const povoa=()=>{if(T.ronda.length&&T.diaR===gameDay)return;T.ronda.forEach(tira);T.ronda=[];T.diaR=gameDay;for(const[x,z,o]of c.posto||[])T.ronda.push(gente(x,z,o));};
+    const H=c.chefe,some=T.some=m=>{tira(T.e);T.mais.forEach(tira);T.e=null;T.mais=[];T.fase=0;T.cd=15;if(T.O)T.O.fogo=1;c.volta&&c.volta(T);const b=document.getElementById('bossBar');if(b)b.style.opacity=0;if(m)flashPrompt(m);};
+    const fim=()=>{const e=T.e;T.e=null;T.fase=0;T.fim=gameDay||1;if(T.O)T.O.fogo=1;T.mais.forEach(tira);T.mais=[];if(e)setTimeout(()=>tira(e),2500);H.fim&&H.fim(T);if(H.ultima)setTimeout(()=>showDialogue(H.nome,H.ultima),1200);c.estado&&c.estado(T);saveGame();};
+    const acorda=T.acorda=()=>{if(T.fim||T.fase||T.cd>0)return;T.fase=1;T.e=gente(H.nasce[0],H.nasce[1],{hp:860,dmg:26,speed:2.15,aggro:40,souls:3000,boss:true,bossId:Z+'Chefe',name:H.nome,scale:1.22,...H.corpo,onDeath:fim});T.e.name=H.nome;T.e.state='chase';T.e.alert=3;showDialogue(H.nome,H.fala);if(typeof bellTone==='function')bellTone(H.sino||62,3,.35);camShake=Math.max(camShake,.3);H.comeca&&H.comeca(T);};
+
+    /* ================= PORTAS ================= */
+    const entra=T.entra=async(x,z,y)=>{flashPrompt(c.bafo||'O ar que sai de lá é frio.');await monta();if(!T.O||player.dead||player.zone!=='vila'||transitioning)return;teleport(Z,...mu(x,z),y);},sai=T.sai=(x,z,g=0)=>{const w=LU.mundo(x,z);teleport('vila',w.x,w.z,LU.yaw+g);};
+    T.vai=(x=c.chega.x,z=c.chega.z,y=c.chega.y||0)=>{monta().then(()=>teleport(Z,...mu(x,z),y));};
+    const X=T.X={E:(x,z,r,l,f,cond)=>addInteract(Z,...mu(x,z),r,l,f,cond?{cond}:{}),L:(t,x)=>()=>showDialogue(t,typeof x==='function'?x():x),F:(x,z,r,l,f,cond)=>{const w=LU.mundo(x,z);addInteract('vila',w.x,w.z,r,l,f,cond?{cond}:{});}};
+    X.F(c.porta.at[0],c.porta.at[1],c.porta.r||2.8,'Entrar: '+c.nome,()=>entra(c.chega.x,c.chega.z,c.chega.y||0),c.porta.cond&&(()=>c.porta.cond(T)));
+    X.E(c.chega.sx??c.chega.x,c.chega.sz??c.chega.z-1.2,2.2,c.chega.l||'Sair',()=>T.fase>0?flashPrompt('Não com ele de pé.'):sai(...c.porta.sai));
+    if(H)X.E(H.at[0],H.at[1],H.r||2.8,H.rotulo,acorda,()=>!T.fim&&T.fase===0&&T.cd<=0);
+    c.monta&&c.monta(T,X);
+
+    /* nada de moita e graveto no terreiro */if(LU.perto){const f=V8.semCapim;V8.semCapim=(x,z)=>hyp(x-LU.X,z-LU.Z)<LU.R1&&LU.perto(x,z)<1.5||!!f&&f(x,z);}
+
+    /* ================= A PORTA NO MUNDO ================= */
+    const fora=T.fora=new T3.Group();fora.name=Z+'-porta';fora.userData.keep=true;fora.position.set(LU.X,LU.A,LU.Z);fora.rotation.y=LU.yaw;fora.visible=false;scene.add(fora);fora.updateMatrixWorld(true);let fp=0;T.partes={};
+    const FM={pedra:[.74,.74,.70],lisa:[.66,.66,.62],laje:[.8,.82,.8],tijolo:[.7,.6,.55],casca:[1.2,1.1,.95],ferro:[.4,.38,.37],rocha:[1.1,1.08,1.02],madeira:[1.25,1.1,.95],marmore:[1.15,1.1,1],telha:[.62,.50,.45],gelo:[.62,.86,.98],lodo:[.7,.7,.6],...c.porta.tons},FO={marmore:'lisa',telha:'tijoloc',gelo:'rocha',...c.porta.fotos};
+    const montaF=()=>{if(fp)return;fp=1;(async()=>{await fotosA();const A=await __pacote(Z+'-porta'),buf=await abre(A.porta),dv=new DataView(buf),nj=dv.getUint32(0,true),cab=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,nj))),B=4+nj,MT={};if(cab.lotes.some(l=>l.m!=='breu'&&!FT[(FO[l.m]||l.m)+'-c']))await fotosB();
+      const mat=k=>{if(MT[k])return MT[k];if(k==='breu'){const m=new T3.MeshBasicMaterial({color:0x020303,fog:false});m.userData.v8a=true;return MT[k]=m;}const q=FO[k]||k,m=new T3.MeshStandardMaterial({map:FT[q+'-c'],normalMap:FT[q+'-n'],roughness:k==='gelo'?.25:.95,metalness:0});m.color.setRGB(...(FM[k]||[1,1,1]));m.userData.v8a=true;const mv=k==='ferro'||k==='gelo'?0:c.porta.musgo??1,ne=c.porta.neve||0;
+        m.onBeforeCompile=s=>{s.uniforms.uRu={value:V8.noiseTex};s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 aT;varying vec4 vT;varying vec3 vPw,vNw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvT=aT;vPw=(modelMatrix*vec4(position,1.)).xyz;vNw=normalize(mat3(modelMatrix)*normal);');
+          s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vT;varying vec3 vPw,vNw;uniform sampler2D uRu;').replace('#include <map_fragment>','#include <map_fragment>\n{vec3 n=normalize(vNw);vec2 p=abs(n.y)>.6?vPw.xz:abs(n.x)>.6?vPw.zy:vPw.xy;float a=texture2D(uRu,p*.05).r,b=texture2D(uRu,p*.21).r;diffuseColor.rgb*=(.5+vT.x)*(.72+.5*a);'+(mv?'float mu='+mv.toFixed(2)+'*smoothstep(.50,.78,a*.6+b*.35+.20*n.y+.16*(1.-vT.w));diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.030,.042,.014),vec3(.090,.110,.034),b),mu*.88);':'')+(ne?'float nv=smoothstep(.45,.80,n.y+.4*(a-.5)+.2*(b-.5))*vT.w*'+ne.toFixed(2)+';diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.80,.86,.92),clamp(nv,0.,1.));':'')+'diffuseColor.rgb*=mix('+(k==='casca'?'.75':'.35')+',1.,vT.w);}').replace('#include <aomap_fragment>','reflectedLight.indirectDiffuse*=vT.w;reflectedLight.indirectSpecular*=vT.w;');};const ch='masmorra-fora-'+mv+'-'+ne+(k==='casca'?'c':'');m.customProgramCacheKey=()=>ch;return MT[k]=m;};
+      for(const l of cab.lotes){const g=new T3.BufferGeometry(),at=(K,o,k,nm)=>new T3.BufferAttribute(new K(buf,B+o,l.n*k),k,nm);g.setAttribute('position',at(Int16Array,l.p,4,false));g.setAttribute('normal',at(Int8Array,l.no,4,true));g.setAttribute('uv',at(Int16Array,l.u,2,false));g.setAttribute('aT',at(Uint8Array,l.t,4,true));g.setIndex(new T3.BufferAttribute(l.n>65535?new Uint32Array(buf,B+l.ix,l.i):new Uint16Array(buf,B+l.ix,l.i),1));const o=new T3.Mesh(g,mat(l.m));o.scale.setScalar(.01);o.userData.keep=true;o.castShadow=l.m!=='breu';o.receiveShadow=true;(T.partes[l.s]=T.partes[l.s]||[]).push(o);fora.add(o);await resp();}
+      for(const[x,y,z]of c.porta.fogo||[]){const l=new T3.PointLight(0xff9a50,22,15,1.7);l.position.set(x,y+.25,z);l.userData.keep=true;fora.add(l);V8.regLuz&&V8.regLuz(l);}
+      if((c.porta.fogo||[]).length){const F=MM.chamas(c.porta.fogo.map(p=>[...p.slice(0,3),11,'tocha']));fora.add(F.m);T.chamaF=F;}c.porta.pronta&&c.porta.pronta(T,fora,FT);fp=2;fora.updateMatrixWorld(true);})().catch(e=>{T.erroF=e;console.error(Z+' porta',e);fp=2;});};
+    V8.obras.push({perto:(x,z)=>hyp(x-LU.X,z-LU.Z)<220,monta:montaF,pronta:()=>fp===2});
+    /* o que barra lá fora: caixas [x0,x1,z0,z1] no referencial da porta */
+    if(c.porta.barra){const Q=c.porta.barra,R=Math.max(...Q.flat().map(Math.abs))+4;const _c=collide;collide=function(pos,r,zona='vila'){_c(pos,r,zona);if(zona!=='vila'||Math.abs(pos.x-LU.X)>R*1.5||Math.abs(pos.z-LU.Z)>R*1.5)return;const q=LU.local(pos.x,pos.z);let x=q.x,z=q.z,m=0;for(const b of Q){const a=x-(b[0]-r),d=b[1]+r-x,e=z-(b[2]-r),f=b[3]+r-z;if(a<=0||d<=0||e<=0||f<=0)continue;const k=Math.min(a,d,e,f);m=1;if(k===a)x=b[0]-r;else if(k===d)x=b[1]+r;else if(k===e)z=b[2]-r;else z=b[3]+r;}if(m){const v=LU.mundo(x,z);pos.x=v.x;pos.z=v.z;}};}
+
+    /* ================= TEMPO ================= */
+    const lacos={},laco=(n,alvo,rate=1)=>{try{const A=lacos[n]||(lacos[n]={});if(!A.g){if(alvo<=.002||typeof audioCtx==='undefined'||!audioCtx||!realAudio.ready||!started)return;const b=realAudio.buffers[n]||realAudio.buffers[n+'1'];if(!b)return;A.g=audioCtx.createGain();A.g.gain.value=0;A.g.connect(ambMaster||audioCtx.destination);V8.fio(b,A.g,rate);}A.g.gain.setTargetAtTime(alvo,audioCtx.currentTime,.6);}catch(e){}};
+    let ac=0;const _tw=V8.tickWorld;V8.tickWorld=function(dt){_tw(dt);const em=player.zone===Z,df=player.zone==='vila'?hyp(player.pos.x-LU.X,player.pos.z-LU.Z):1e9;if(!raiz.parent){scene.add(raiz);raiz.updateMatrixWorld(true);}raiz.visible=em&&!!T.O;fora.visible=df<(c.porta.longe||420);if(df<330&&!fp)montaF();if(fora.visible){if(T.chamaF)T.chamaF.passa(dt,camera);c.porta.passa&&c.porta.passa(T,dt);}
+      if(em!==T.em){T.em=em;document.body.classList.toggle('emMasmorra',em);ac=1;}if(em&&!T.O&&!fase)monta();if(df<45&&!fase)monta();/* quem chega à porta já encontra a casa pronta */
+      if((em||T.soa)&&(ac+=dt)>.25){ac=0;const S=em&&c.som?c.som(sala(),T):{};T.soa=em;for(const n of new Set([...Object.keys(S),...Object.keys(lacos)]))laco(n,(S[n]||[0])[0],(S[n]||[0,1])[1]||1);}
+      if(T.cd>0)T.cd-=dt;if(!em){if(T.fase)some(null);return;}if(!T.O)return;povoa();c.passa&&c.passa(T,dt,X);
+      if(T.fase>0){if(player.dead||H.area&&!H.area.includes(sala())){some(player.dead?null:H.larga||'Ele não sai de perto dali.');return;}const e=T.e;if(e&&T.fase===1&&e.hp/e.maxHp<=.5){T.fase=2;H.metade&&H.metade(T,gente);camShake=Math.max(camShake,.6);}H.luta&&H.luta(T,dt);}};
+
+    /* ================= GUARDAR E CONSOLE ================= */
+    {const _s=V8.saveExtra;V8.saveExtra=()=>({..._s(),[Z]:{fim:T.fim,aberta:T.aberta,v:T.v}});const _a=V8.applyExtra;V8.applyExtra=d=>{_a(d);const q=d&&d[Z]||{};T.fim=+q.fim||0;T.aberta=+q.aberta||0;T.v={...(q.v||{})};T.ronda.forEach(tira);T.ronda=[];if(T.fase)some(null);c.estado&&c.estado(T,1);};}
+    {const K=V8.console;if(K&&K.C.teleport){const k0=K.C.teleport,_f=k0.f,_o=k0.op,SA={'':[c.chega.x,c.chega.z,c.chega.y||0],...c.tp},f=function(a){if(K.sem(a[0]||'')!==Z)return _f.apply(this,arguments);const n=K.sem(a[1]||'');K.fecha();if(n==='fora'){const w=LU.mundo(...(c.porta.longeAt||[2,26]));teleport('vila',w.x,w.z,LU.yaw+Math.PI);return;}const q=SA[n];if(!q){K.diz('Aqui: fora, '+Object.keys(SA).filter(Boolean).join(', ')+'.','e');return;}T.vai(...q);K.diz('→ '+c.nome);};for(const k in K.C)if(K.C[k].f===_f)K.C[k].f=f;const op=()=>[...(_o?_o():[]),Z];for(const k in K.C)if(K.C[k].op===_o)K.C[k].op=op;}}
+    return T;};
+}}
+</script>
+<script type="text/plain" data-p="89zzy5-degelo">/* ---------- V8.89zzy5 — A MINA DO DEGELO (docs/MASMORRAS.md, lugar 4) ----------
+   Prata da primeira moeda. A guilda furou o lago de gelo para baixar a água, e agora um contador toca a mina com gente presa por dívida.
+   Sem gente à vista enquanto a ordem de 89zzy valer: os presos já saíram pelo buraco que cavaram, e o livro ainda os cobra. */
+{
+  const MM=V8.masmorra,PI=Math.PI;if(MM&&MM.zona&&!/[?&]degelo=0/.test(location.search)){
+  const CO={armor:0x3a342c,cloth:0x2b2a30};
+  MM.zona({id:'degelo',nome:'A Mina do Degelo',sub:'A água que escorre daqui já foi lago.',cx:-8000,cz:-7000,
+    chega:{x:0,z:3,y:0,sx:0,sz:.6,l:'Sair para a serra'},nev:0x0a141c,ceuD:0x9fd0e8,chao:0x6a5a4a,exp:1.4,bafo:'De dentro vem um frio que não é do vento.',
+    porta:{at:[0,-1.5],r:3.4,sai:[0,7],fogo:[[-2.3,3.4,3],[2.3,3.4,3]],barra:[[-32,-3.3,-9,2.6],[3.3,32,-9,2.6],[-3.4,3.4,-9,-3.6],[3.9,5.6,8.2,10.8]],musgo:.35,neve:.7,tons:{madeira:[1.05,.92,.80],rocha:[1.7,1.72,1.75]},longeAt:[1,24]},
+    ar:{galeria:[.9,.012],gruta:[.7,.0058],presos:[.8,.010],lago:[.85,.0066],esgoto:[.6,.014]},dist:{galeria:3.6,esgoto:3.4,presos:4.4,gruta:5.4,lago:5.4},
+    dia:(s,x,z)=>s==='galeria'?1.1*V8.ss(14,0,z):s==='gruta'?.5:s==='lago'?.7:0,
+    terra:s=>s==='lago'?{name:'gelo',speed:.96,noise:1.1,cold:1.1}:s==='gruta'?{name:'rocha gelada',cold:.9}:{cold:.7},
+    inim:{hp:140,dmg:16,name:'Guarda da guilda',...CO},posto:[[0,33,{yaw:PI}],[-62,103],[52,99],[66,133],[3,166],[-6,146],[-5,226],[18,262],[74,248]],
+    som:(s)=>({gotaMina:[s==='lago'?.34:s==='esgoto'?.40:.22],ventoCasa:[s==='gruta'?.20:.08],rodaLonge:[s==='gruta'?.16:.03,.7]}),
+    tp:{mirante:[0,60,0],ponte:[0,84,0],ilha:[0,140,0],lago:[0,214,0],presos:[-98,124,-PI/2],veio:[67,133,PI/2],esgoto:[62,252,PI/2]},
+    pronta(T,O){O.giro=0;O.mexe=(t,dt)=>{O.giro+=dt*(T.aberta?.12:.34);O.gira.roda[0].rotation.z=O.giro;};},
+    chefe:{nome:'O Capataz da Roda',at:[11,155],r:3,rotulo:'Falar com quem está à mesa',nasce:[6,148],corpo:{hp:900,dmg:28,speed:2.2,scale:1.24,armor:0x4a3a2a,cloth:0x241f1c},area:['gruta'],larga:'Atrás de você, a roda volta ao ritmo. Ele não deixa a mesa sozinha.',sino:70,
+      fala:'O homem do livro não levanta os olhos. «Nome e valor.» Do outro lado do poço alguém larga uma corrente no chão. «Esse não está no livro», diz o capataz. O contador molha a pena. «Ainda.»',
+      metade(T,gente){T.O.fogo=.42;const a=gente(-6,160,{hp:210,dmg:18,speed:2.5,name:'O Contador',armor:0x2a2c34,cloth:0x3a2f24}),b=gente(8,140);for(const q of[a,b]){q.state='chase';q.alert=3;}T.mais.push(a,b);showDialogue('O Capataz da Roda','Ele solta a trava. A roda dispara, a corrente do balde chicoteia o estrado e o vento do poço deita as chamas. O contador fecha o livro, põe debaixo do braço e vem também.');},
+      ultima:'Ele cai sentado na beira do poço, com a mão ainda na corrente. «Trinta e um», diz. «No livro são trinta e um.» Olha para a passagem do oeste. «Faz nove dias que ninguém me responde de lá. Ele continua somando.»'},
+    monta(T,{E,L}){
+      E(0,46,2.2,'Olhar a lamparina',L('A lamparina baixa','A última da galeria foi pendurada rente ao chão. Quem pôs ali queria ver primeiro quando o ar acabasse. A chama está azul na ponta.'));
+      E(0,66.5,2.4,'Ler a tábua da ponte',L('A tábua','«Um de cada vez. Quem deve passa primeiro.» A primeira frase foi entalhada com cuidado. A segunda foi riscada depois, com prego.'));
+      E(76,129.5,3.2,'Olhar o veio',()=>{if(!T.v.prata){T.v.prata=1;player.coins+=60;saveGame();showDialogue('O veio de prata','Fios finos como cabelo, e um deles já solto da pedra. Vale sessenta Lume em qualquer balança honesta. Você pesa na mão: parece mais.');}else showDialogue('O veio de prata','O buraco de onde o fio saiu. Atrás dele a prata continua, e entra na montanha mais do que um homem alcança.');});
+      E(14,232,3,'Olhar o furo no gelo',L('O furo','Um palmo de serra, dois braços de fundo. Baixaram a água para chegar no veio de baixo. Na parede do furo, presa no gelo, há uma mão de luva. A luva é de criança e está muito abaixo do corte mais velho.'));
+      E(-1,277,4,'Olhar a cascata parada',()=>{if(!T.v.cunho){T.v.cunho=1;saveGame();}showDialogue('O cunho','Atrás da primeira cortina de gelo há um bloco de ferro com a cara de um rei sem coroa. É o cunho da primeira moeda. No lugar do nome, lixaram. O gelo aqui nunca derreteu: quem lixou, lixou antes do inverno começar.');});
+      E(-103,132.6,2.2,'Ler a lista',L('A lista da parede','Trinta e um riscos em grupos de cinco, e embaixo de cada grupo uma conta. O que se come soma. O que se cava desconta. Nenhuma das contas diminui.'));
+      for(const[x,z]of[[-112,115],[-118.6,117.5],[-112,134.8],[-118.6,132.2]])E(x,z,1.9,'Olhar a gaiola',()=>showDialogue('A gaiola',T.v.solta?'Aberta. A palha ainda tem a forma de quem dormia nela.':'Palha, uma tigela lambida e ninguém. O cadeado está fechado. No fundo, atrás da tábua, a pedra foi cavada com colher até dar passagem a um corpo magro. Eles já foram. O livro continua cobrando.'));
+      E(-8.5,154,3,'Parar a roda',()=>{T.aberta=gameDay||1;camShake=Math.max(camShake,.5);showDialogue('A trava da roda','A roda range, perde a pressa e para de puxar. Lá no fundo a água volta a subir para o lugar dela. No lago, pela primeira vez em meses, o gelo estala do jeito certo.');V8.espalha&&V8.espalha('A Mina do Degelo parou.','Dizem que a nascente do rio voltou a correr inteira.');saveGame();},()=>!!T.fim&&!T.aberta);
+      E(11,160.4,2.4,'Ler o livro',()=>{T.v.solta=1;T.v.livro=1;saveGame();showDialogue('O livro das dívidas','Trinta e um nomes. Na última coluna, onde deveria estar a data da soltura, ele escreveu a mesma palavra em todos: «depois». Você arranca as folhas. O fogo do caldeirão faz o resto.');},()=>!!T.fim);
+      E(3.4,152.2,2.2,'Subir no balde',()=>{flashPrompt('O contrapeso desce e você sobe.');T.sai(0,7);},()=>!!T.fim);
+      E(108,245.8,2.4,'Sair pela boca do esgoto',()=>T.sai(13,10));},
+  });
+}}
+</script>
+<script type="text/plain" data-p="89zzy6-aures">/* ---------- V8.89zzy6 — A CATACUMBA DOS AÛRE (docs/MASMORRAS.md, lugar 6) ----------
+   Debaixo do mausoléu que já está na vinha de Aurelia. O ramo deserdado alarga as covas para enterrar a casa inteira. */
+{
+  const MM=V8.masmorra,PI=Math.PI,AR=V8.arredA,AU=V8.aurelia;if(MM&&MM.zona&&AR&&AU&&!/[?&]aures=0/.test(location.search)){
+  /* a porta é a do mausoléu: +z sai dela */
+  {const[x,z]=AU.mundo(AR.MAUS.u-.2,AR.MAUS.v-1.45),[x1,z1]=AU.mundo(AR.MAUS.u-.2,AR.MAUS.v-2.45),yaw=Math.atan2(x1-x,z1-z),s=Math.sin(yaw),c=Math.cos(yaw),mundo=(a,b)=>({x:x+a*c+b*s,z:z-a*s+b*c});
+    (MM.lugares=MM.lugares||{}).aures={X:x,Z:z,yaw,get A(){const q=mundo(0,3);return groundH(q.x,q.z)+.45;},mundo,local:(a,b)=>({x:(a-x)*c-(b-z)*s,z:(a-x)*s+(b-z)*c})};}
+  MM.zona({id:'aures',nome:'A Catacumba dos Aûre',sub:'Uma casa guarda os mortos. Esta guarda os recibos.',cx:-8000,cz:-6000,
+    chega:{x:0,z:2,y:0,sx:0,sz:-.4,l:'Subir para a vinha'},nev:0x0c0f12,ceuD:0xa9bccb,bafo:'O ar de dentro cheira a cera e a pedra molhada.',
+    porta:{at:[0,.9],r:2.2,sai:[0,4.6],musgo:.4,tons:{marmore:[1.1,1.05,.95]},longeAt:[2,18],longe:260},
+    ar:{descida:[.8,.011],nave:[.8,.0052],altar:[1.0,.0058],bustos:[.85,.0056],ossario:[.8,.0066],aqueduto:[.6,.014]},dist:{descida:3.6,aqueduto:3.4,nave:5.6,altar:5.4},
+    dia:(s,x,z)=>s==='descida'?.8*V8.ss(14,0,z):s==='altar'?.5:0,terra:s=>s==='aqueduto'?{wet:1,noise:1.5}:{noise:1.45},
+    inim:{hp:150,dmg:17,name:'Coveiro do ramo deserdado',armor:0x3c3830,cloth:0x2e2228},posto:[[6.6,70],[-8,99],[14,122],[-7,143],[8,172],[-38,121],[-62,133],[12,203],[66,201.5]],
+    som:s=>({gotaMina:[s==='aqueduto'?.42:.24],fonte:[s==='aqueduto'?.16:s==='nave'?.06:0,.7],fogueira:[s==='nave'||s==='altar'?.10:.04,.8]}),
+    tp:{nave:[0,56,0],altar:[0,186,0],bustos:[29,121,PI/2],ossario:[-29,121,-PI/2],aqueduto:[28,201.4,PI/2]},
+    chefe:{nome:'O Herdeiro sem Nicho',at:[65,121],r:3,rotulo:'Falar com quem esculpe',nasce:[60,118],corpo:{hp:920,dmg:27,speed:2.45,scale:1.18,armor:0x5a5348,cloth:0x3a1f26},area:['bustos','nave'],larga:'Ele não sai da sala. Alguém precisa tomar conta do lugar vago.',sino:55,
+      fala:'Ele não para de bater no mármore. «Vinte e oito, e um vago. Sabe por que um vago?» Sopra o pó do rosto que está fazendo. É o dele. «Porque me riscaram vivo. Então vou enterrar todos, e a conta fecha.»',
+      metade(T,gente){T.O.fogo=.27;const a=gente(40,106),b=gente(40,136);for(const q of[a,b]){q.state='chase';q.alert=3;}T.mais.push(a,b);showDialogue('O Herdeiro sem Nicho','Ele corta a corda do caldeirão. O fogo cai, se espalha e morre no chão. No escuro, os bustos parecem virar o rosto. «Agora você também não tem nome», diz, de algum lugar perto.');},
+      fim(T){T.v.anel=1;},ultima:'Ele escorrega até o pedestal vago e fica sentado nele, do tamanho certo. Na mão, um anel de selo com a casa raspada. Por dentro, letra miúda: «a Aûre o que é de Aûre, e a conta a quem ficar».'},
+    monta(T,{E,L}){
+      const M=(k,v)=>{T.v[k]=v;saveGame();};
+      E(0,53.2,3,'Ler a verga',L('A verga','Oito nomes em letra de ferro. O último foi arrancado, e sobraram os furos dos pregos. Os furos ainda dizem o nome, para quem passar o dedo.'));
+      E(-6.4,160,2.6,'Olhar a cabeça caída',L('A cabeça','Mármore bom, rosto de ninguém que se lembre. Caiu há pouco: a quebra ainda é branca. No pescoço, marca de cunha e três pancadas. A terceira foi com raiva.'));
+      for(const[s,z,t]of[[1,76,'«Guardou a prata.» Ele segura a espada pela lâmina, e a pedra da mão está mais gasta que o resto.'],[-1,76,'«Alimentou a cidade no ano sem trigo.» Embaixo, riscado a faca: «e cobrou».'],[1,104,'«Assinou o que foi preciso.» O contrato está aberto na mão dele. As linhas são só riscos. Quem esculpiu não sabia ler, ou sabia demais.'],[-1,138,'«Fez do devedor um parente.» A placa foi polida esta semana.']])E(s*8.6,z,2.6,'Ler a placa',L('A placa da estátua',t));
+      E(0,207.6,3,'Olhar o altar',()=>{if(!T.v.contrato){M('contrato',1);showDialogue('O contrato original','Entre as velas há uma caixa de chumbo, e dentro uma folha só. Aldermere inteira, comprada por uma dívida de sete sacas. A testemunha assinou com um cunho de anel, e é o mesmo cunho que já fechou uma comporta.');}else showDialogue('O altar','A caixa de chumbo, vazia. A cera continua subindo nas velas. Alguém vem trocar.');});
+      E(-49,121,4,'Olhar as covas',L('As covas','Dezesseis, na medida. Cada lápide já tem o ano, e o ano é este. Os nomes são de gente que você viu comprando pão em Aurelia.'));
+      E(-28.5,104,3,'Olhar a parede de crânios',L('A parede','Os antigos foram tirados dos nichos para dar lugar. Estão arrumados por tamanho. Um deles tem uma moeda presa nos dentes, virada com a cara para dentro.'));
+      E(66.5,123.2,2.4,'Olhar o bloco',L('O rosto começado','Testa, nariz e a linha da boca. Falta o resto. Ele se fez mais velho do que é, como quem conta com o tempo que não vai ter.'));
+      E(107.4,201.3,2.4,'Sair pela galeria do aqueduto',()=>{const[x,z]=AU.mundo(-216,-103);T.aberta=T.aberta||1;teleport('vila',x,z,LUyaw());});
+      const LUyaw=()=>MM.lugares.aures.yaw;},
+  });
+}}
+</script>
+<script type="text/plain" data-p="89zzy7-riscado">/* ---------- V8.89zzy7 — A CASA DO NOME RISCADO (docs/MASMORRAS.md, lugar 14) ----------
+   Uma prisão na falésia, feita para guardar sem julgar. Fechou, e o capitão não foi avisado. */
+{
+  const MM=V8.masmorra,PI=Math.PI;if(MM&&MM.zona&&!/[?&]riscado=0/.test(location.search)){const F=-60,CZ=99;
+  MM.zona({id:'riscado',nome:'A Casa do Nome Riscado',sub:'Entrava-se pela porta. Saía-se pela calha.',cx:-8000,cz:-5000,
+    chega:{x:0,z:.6,y:0,sx:0,sz:-1.4,l:'Sair para a falésia'},nev:0x0b0d0f,ceuD:0xa4b4bc,bafo:'Lá dentro, longe, alguma coisa de ferro bate no compasso do vento.',
+    porta:{at:[0,-.6],r:3.2,sai:[0,7],fogo:[[-4.6,3.65,1.76],[4.6,3.65,1.76]],barra:[[-16,-3.2,-7,1.6],[3.2,16,-7,1.6],[-3.4,3.4,-7,-3.0],[-15.8,-8.2,-3,4.2],[8.2,15.8,-3,4.2]],musgo:.8,longeAt:[2,20],tons:{pedra:[.80,.78,.72],lisa:[.72,.70,.64]}},
+    ar:{patio:[.85,.009],poco:[.95,.0062]},dist:{patio:4.6,poco:5},dia:(s)=>s==='poco'?.7:0,terra:()=>({name:'laje gasta',noise:1.35}),
+    inim:{hp:150,dmg:17,name:'Carcereiro que Ficou',armor:0x35332f,cloth:0x2a2722},
+    posto:[[-3,34],[47.8,95.6],[-7.2,143.9],[-41.4,86.7],[37.2,85.3],[-6.4,135.3],[-30,82.4],[30.5,94.7],[-19.4,118.3],[17,92],[-13,92]],
+    som:s=>({gotaMina:[.18],ventoCasa:[s==='poco'?.34:.14],corrente:[s==='poco'?.10:0]}),
+    tp:{poco:[0,45,0],volta1:[5,58,PI/2],volta2:[5,66.6,PI/2],fundo:[2,79,0]},
+    chefe:{nome:'O Capitão que Ficou',at:[-3,90],r:3,rotulo:'Falar com o homem das chaves',nasce:[-6,88],corpo:{hp:960,dmg:30,speed:2.1,scale:1.28,armor:0x45413a,cloth:0x1f2430},larga:'Lá embaixo, ele começa a chamada outra vez.',sino:48,
+      fala:'Ele faz a chamada para ninguém. Espera a resposta, faz que sim e passa ao próximo. Chega ao fim da lista e olha para você. «Este não respondeu ontem também.» Ele abre uma cela vazia, com a chave certa, na primeira tentativa.',
+      metade(T,gente){const a=gente(12,86,{name:'Condenado',hp:130,armor:0x2a2622,cloth:0x3a342a}),b=gente(-14,104,{name:'Condenado',hp:130,armor:0x2a2622,cloth:0x3a342a}),c=gente(8,112,{name:'Condenado',hp:130,armor:0x2a2622,cloth:0x3a342a});for(const q of[a,b,c]){q.state='chase';q.alert=3;}T.mais.push(a,b,c);T.O.fogo=.6;showDialogue('O Capitão que Ficou','Ele gira a chave-mestra no ar e três grades sobem ao mesmo tempo. Quem sai não parece saber o que é estar do lado de fora. «Recaptura», diz o capitão, satisfeito. «Agora sim, temos serviço.»');},
+      fim(T){T.v.chave=1;},ultima:'Ele confere as chaves uma por uma antes de soltar a argola. «Quando vierem render a guarda», diz, «avise que está tudo fechado.» Passaram-se vinte e dois anos. Está mesmo tudo fechado.'},
+    monta(T,{E,L}){
+      E(4.6,29.4,2.2,'Ler o livro de entrada',()=>{if(!T.v.livro){T.v.livro=1;saveGame();showDialogue('O livro dos nomes','Cada linha tem nome, dia e um espaço para o motivo. O espaço do motivo está vazio em todas. Os nomes foram riscados com régua, com capricho, no mesmo dia da entrada. Você leva o livro. Por baixo do risco ainda dá para ler.');}else showDialogue('A mesa','A marca do livro no pó, e a pena ainda no tinteiro seco.');});
+      E(-10,26,2.4,'Olhar as roupas',L('O que tiraram de quem entrou','Casacos dobrados em pilha, um avental de padeiro, um par de botas de criança. Ninguém separou por dono. Não esperavam devolver.'));
+      E(0,50,3.2,'Olhar o poço',L('O poço','Três voltas, cento e tantas portas. No meio, a torre com o fogo aceso: de lá se vê cada cela, e de cada cela se vê a torre. Ninguém sobe nela há muito tempo. Não faz diferença. Ninguém sabe disso lá dentro.'));
+      E(15,106,2.6,'Olhar a roda',L('A roda','Os raios foram trocados muitas vezes. A cadeira de quem perguntava está de costas para ela. A pergunta vinha escrita, e a resposta também.'));
+      E(-13,107,2.6,'Olhar o potro',L('O potro','Alguém afiou a madeira com a unha, do lado de dentro, onde não se via de pé: «não fui eu». Embaixo, outra letra: «eu também não».'));
+      E(-2,117.6,2.4,'Olhar a donzela',L('A donzela de ferro','Aberta, limpa e com as dobradiças engraxadas. O inventário na porta diz: «ornamento. Nunca usada. Basta mostrar».'));
+      E(23.4,CZ,2.6,'Descer pela calha dos mortos',()=>{flashPrompt('A pedra é lisa de tanto uso. No fim dela há barulho de mar.');T.aberta=T.aberta||1;const w=MM.lugares.riscado.mundo(20,62);teleport('vila',w.x,w.z,0);},()=>!!T.fim);
+      E(23.4,CZ,2.6,'Olhar a calha',L('A calha dos mortos','Uma boca de pedra com tampa de ferro. Quem morria aqui saía por aqui, direto para o mar, sem passar pelo livro. A tampa tem fechadura.'),()=>!T.fim);
+      E(8,80.5,2.6,'Abrir a grade do pátio',()=>{T.sai(0,7);},()=>!!T.fim);},
+  });
+}}
+</script>
+<script type="text/plain" data-p="89zzy8-igreja-de-baixo">/* ---------- V8.89zzy8 — A IGREJA DE BAIXO (docs/MASMORRAS.md, lugar 8) ----------
+   O vale alagou em três horas. Do lado de fora sobrou o telhado. No altar, uma coisa do além: um dos dois únicos lugares onde isso vale. */
+{
+  const MM=V8.masmorra,PI=Math.PI;if(MM&&MM.zona&&!/[?&]igreja=0/.test(location.search)){const Z='igreja-de-baixo';
+  MM.zona({id:Z,nome:'A Igreja de Baixo',sub:'A aldeia inteira cabia nela. Coube.',cx:-7000,cz:-8000,
+    chega:{x:5.6,z:23.5,y:-.4,h:-.34,sx:3.4,sz:25,l:'Subir pela corda'},nev:0x0a100c,ceuD:0xb0c0ac,chao:0x6a6a48,bafo:'Você desce pela corda. A água está morna, e não devia.',
+    porta:{at:[.8,1.2],r:3,sai:[.8,5.5],musgo:1,tons:{telha:[.62,.52,.46],pedra:[.74,.74,.68],lisa:[.66,.66,.60]},longeAt:[3,24],longe:420,barra:[[-25,25,-17.6,-.4],[-23,-15,-14,-5]]},
+    ar:{torre:[.75,.010],nave:[1.0,.0064],coro:[.95,.0078]},dist:{torre:4.2,nave:5.4,coro:5},dia:s=>s==='nave'?.55:s==='coro'?.4:0,
+    terra:s=>s==='coro'?{noise:1.3}:{name:'água rasa',speed:.74,stam:1.25,noise:1.6,wet:1,vadeia:true,cold:.6},
+    inim:{hp:120,dmg:14,speed:1.9,name:'Doente de febre',armor:0x4a4a38,cloth:0x3c4230},posto:[[3.5,44],[-3,54],[-16,42],[17,70],[2,80],[-30,97],[31,100],[3,-8],[-3,106]],
+    som:s=>({gotaMina:[.34],fonte:[s==='nave'?.20:.10,.7],ventoCasa:[s==='torre'?.14:.05]}),
+    tp:{nave:[0,14,0],cruzeiro:[0,90,0],coro:[0,114,0],torre:[2,-5,PI],braco:[-26,97,-PI/2]},
+    chefe:{nome:'A Coisa do Altar',at:[0,130],r:3.2,rotulo:'Tocar o altar',nasce:[0,122],corpo:{kind:'tentacularMaior',hp:940,dmg:28,speed:2.3,scale:1.15,armor:undefined,cloth:undefined},larga:'A água atrás de você se fecha sem barulho.',sino:41,
+      fala:'A pedra está quente. As velas se inclinam todas para o mesmo lado, e é para o seu. Debaixo da água alguma coisa grande se ajeita, com cuidado, como quem não quer acordar os outros.',
+      metade(T,gente){const a=gente(-6,104),b=gente(6,104);for(const q of[a,b]){q.state='chase';q.alert=3;}T.mais.push(a,b);T.O.fogo=.25;showDialogue('A Coisa do Altar','Ela não grita. Quem grita são os doentes, do fundo da nave, todos no mesmo tom. Depois param, e andam.');},
+      fim(T){T.v.prata=1;player.coins+=120;},ultima:'Ela afunda no lugar onde o chão do coro não tem fundo. A febre da água baixa na mesma hora. Em cima do altar ficou a prata da igreja, que ninguém tinha vindo buscar. Cento e vinte Lume, mais ou menos. Você conta duas vezes, para ouvir outra coisa.'},
+    monta(T,{E,L}){const baixou=()=>!!(MM.casa&&MM.casa.aberta);
+      E(-9,74.4,2.6,'Ler o livro do púlpito',()=>{T.v.livro=1;saveGame();showDialogue('O livro da paróquia','O último registro é de um batizado. A tinta escorreu para cima, não para baixo: o livro estava de cabeça para baixo, ou a água veio por cima. Na margem, a lápis: «a água parou de subir quando o sino parou».');});
+      E(31,90.4,2.6,'Ler o papel na parede',()=>{T.v.receita=1;saveGame();showDialogue('A receita','Casca de salgueiro, sal, mel que não cristalizou. Ferver e não beber na lua cheia. Embaixo, outra letra: «segura a febre. Não tira». E mais embaixo: «não deixe ele saber que você melhorou».');});
+      E(-38,94,2.6,'Olhar o túmulo',L('O túmulo do braço norte','Um bispo de pedra com os pés gastos de beijo. A água chega até o cotovelo dele. Nas mãos postas alguém amarrou uma tábua com corda, para o caso de ele querer boiar.'));
+      E(2.6,-9,3,'Olhar as cordas do sino',L('As cordas','Três cordas, e a do meio tem um nó na altura do peito. Quem tocou se amarrou nela. Tocou até a água chegar na boca, e a aldeia que ouviu subiu no telhado.'));
+      E(-1,-8.4,2.4,'Subir pela corda do sino',()=>T.sai(.8,5.5),()=>!!T.fim);
+      E(0,-15.8,3,'Olhar a porta grande',()=>showDialogue('A porta grande',baixou()?'A água do outro lado baixou. A madeira range, procurando a posição antiga.':'As tábuas estão abauladas para dentro. Do outro lado o vale inteiro se apoia nela. Enquanto as comportas estiverem fechadas, ela não abre.'));
+      E(0,-14,2.4,'Sair pela porta grande',()=>{T.aberta=1;T.sai(-8,7);},baixou);},
+  });
+}}
+</script>
+<script type="text/plain" data-p="89zzy9-sumidouro">/* ---------- V8.89zzy9 — O SUMIDOURO (docs/MASMORRAS.md, lugar 3) ----------
+   Onde o Rio do Maciço entra na pedra. Um moleiro escondeu aqui um moinho do imposto; depois dele, doze devedores fugidos.
+   Não há luta, a menos que alguém tenha seguido você. Sem gente à vista enquanto a ordem de 89zzy valer: eles ouviram seus passos e se esconderam. */
+{
+  const MM=V8.masmorra,PI=Math.PI,I=V8.ilha,RI=I&&I.RI&&I.RI[1];if(MM&&MM.zona&&RI&&MM.lugares&&MM.lugares.sumidouro&&!/[?&]sumidouro=0/.test(location.search)){const LU=MM.lugares.sumidouro;
+  /* a boca antiga, de elipse e pedra solta, dá lugar ao arco */{const G=scene.getObjectByName('v8rios');if(G)for(const o of G.children){const e=o.isInstancedMesh?o.boundingSphere&&o.boundingSphere.center:o.position;if(e&&(o.isInstancedMesh||o.geometry.type==='ShapeGeometry')&&Math.hypot(e.x-LU.X,e.z-LU.Z)<14)o.visible=false;}}
+  MM.zona({id:'sumidouro',nome:'O Sumidouro',sub:'O rio entra aqui e não diz para onde vai.',cx:-7000,cz:-7000,
+    chega:{x:5.4,z:3,y:0,h:.7,sx:5.3,sz:-.5,l:'Sair para o rio'},nev:0x0b1210,ceuD:0xb6ccbe,chao:0x5c6a4a,bafo:'O barulho da água cobre até o dos seus passos.',
+    porta:{at:[6.6,-3],r:3.2,sai:[6.9,6],musgo:1.15,tons:{rocha:[1.25,1.22,1.1],lisa:[.7,.7,.62]},longeAt:[6,34],longe:420,barra:[[-30,-10.5,-9,2.5],[10.2,30,-9,2.5],[-10,10.4,-9,-6.4],[-18.6,-12.2,7,13],[12.2,18.8,9,16]]},
+    ar:{tunel:[.9,.010],gruta:[1.05,.0068],calha:[.7,.012]},dist:{tunel:4.2,calha:3.4,gruta:5.6},dia:(s,x,z)=>s==='gruta'?.7:s==='tunel'?1.0*V8.ss(16,0,z):0,
+    terra:(s,x,z,T)=>T.piso(x,z)<-.05?{name:'água rasa',speed:.66,stam:1.3,noise:.8,wet:1,vadeia:true,cold:1}:{name:'pedra molhada',noise:.55,cold:.5},
+    inim:{hp:170,dmg:18,name:'Homem do Cobrador',armor:0x3a3d44,cloth:0x2a2430},posto:[],
+    som:s=>({fonte:[s==='gruta'?.62:s==='tunel'?.34:.20,.55],gotaMina:[.16],rodaLonge:[s==='gruta'?.14:0]}),
+    tp:{acampamento:[32,54,.8],arco:[30,112,-PI/2],moinho:[-40,110,-2.2],oco:[-3,147,0],calha:[-72,120.5,-1]},
+    pronta(T,O){O.giro=0;O.mexe=(t,dt)=>{O.giro-=dt*.42;O.gira.roda[0].rotation.z=O.giro;};},
+    chefe:{nome:'O Cobrador do Fórum',at:[0,152],r:2.8,rotulo:'Riscar um nome do livro',nasce:[-18,142],corpo:{hp:640,dmg:24,speed:2.5,scale:1.1,armor:0x54565e,cloth:0x3a2430},larga:'Ele não corre atrás. Anota alguma coisa e senta para esperar.',sino:80,
+      fala:'Você risca. A pena faz um barulho alto demais. «Obrigado por mostrar o caminho», diz alguém atrás de você, sem subir a voz por cima da água. «Doze nomes. Treze, agora.»',
+      metade(T,gente){const a=gente(-24,140);a.state='chase';a.alert=3;T.mais.push(a);showDialogue('O Cobrador do Fórum','Ele assobia. Da trilha do moinho desce outro, com a corda já na mão. «Dívida não prescreve», diz. «Gente, sim.»');},
+      fim(T){T.v.nome=1;},ultima:'O livro dele cai aberto na água, e a tinta vai embora com o rio, para onde o rio vai. Lá embaixo, no acampamento, alguém põe mais lenha no fogo. Você não vê quem.'},
+    monta(T,{E,L}){
+      E(36,58,3,'Sentar perto do fogo',()=>{player.hp=Math.min(player.maxHp||100,player.hp+40);showDialogue('O fogo','Nove tigelas, e a sopa ainda quente. Ninguém aparece. Do escuro, atrás das barracas, vem a respiração de quem está tentando não respirar. Você come a décima tigela, a que alguém deixou cheia na sua frente enquanto você olhava para o lado.');});
+      E(30.6,51.4,2.2,'Olhar o varal',L('O varal','Cinco panos, e dois são de criança. Foram pendurados do lado de dentro da gruta, onde demora três dias para secar, para ninguém ver de fora.'));
+      E(-45.4,104,2.4,'Olhar o moinho',L('O moinho escondido','Duas mós, uma calha e nenhuma tábua de imposto. O moleiro trabalhava de noite, com a água cobrindo o barulho. Numa cheia o rio veio buscar a parte dele, e levou a roda junto com quem estava consertando. Esta é outra. Os de agora refizeram.'));
+      E(-38.5,101.2,2.4,'Deixar sessenta Lume no saco',()=>{if(player.coins<60){flashPrompt('Você não tem sessenta Lume.');return;}player.coins-=60;T.v.troca=(T.v.troca||0)+1;saveGame();showDialogue('A troca','Você deixa o dinheiro em cima do saco aberto. Quando volta a olhar, no lugar dele há pão escuro, ainda morno, embrulhado em pano limpo. Ninguém passou por você.');player.hp=player.maxHp||player.hp;});
+      E(7.4,30,2.2,'Olhar a risca na parede',L('A risca de espuma','Uma linha branca, mais alta que a sua cabeça. É até ali que a água vem quando chove na serra. Alguém pintou por cima dela doze riscos, e um mais baixo, na altura de uma criança.'));
+      E(-83.4,138,2.4,'Sair pela calha do moinho',()=>{T.aberta=T.aberta||1;T.sai(13,9);});},
+  });
+}}
 </script>
 <script type="text/plain" data-p="89zzz-estados">/* ---------- V8.89zzz — ESTADOS DO CORPO ----------
    Pedido de 28/12/2026: cada estado com o efeito escrito na ficha (C); menos vezes, e sentidos de verdade; calor em bioma extremo.
