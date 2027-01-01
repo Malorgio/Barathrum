@@ -19,8 +19,8 @@
     if(fp!==1)for(let i=0;i<h.pes.length;i+=3){const k=mix(fp,1,ss(.09,.17,h.pes[i+1]));h.pes[i]*=k;h.pes[i+2]*=k;}
     /* tronco: a caixa do peito não passa da junta do ombro, e a cintura volta à largura de gente */
     const cx=(fem?.80:.82)*M.arm[0],g2=(d,w)=>Math.exp(-d*d/(w*w)),pt=q.peito||1;
-    for(let j=0;j<h.lv.length;j++){const y=h.lv[j],zo=ss(ht-.05,ht+.03,y)*(1-ss(yS-.03,yS+.03,y)),ci=g2(y-M.hips-M.waist*.85,.095),pe=g2(y-ht-M.arm[1]*.4,.16);
-      for(let k=0;k<17;k++){const s=Math.sin(k/16*Math.PI);let t=h.tr[j*17+k]*(1+ci*(fem?.11:.12)*s*s);const x=t*s;if(x>cx*.8&&zo>0){const X=cx*.8+(x-cx*.8)*.30;t*=mix(1,X/x,zo);}h.tr[j*17+k]=t*a*(1+(pt-1)*pe);}}
+    for(let j=0;j<h.lv.length;j++){const y=h.lv[j],zo=ss(ht-.05,ht+.03,y)*(1-ss(yS-.03,yS+.03,y)),ci=g2(y-M.hips-M.waist*.95,.125),pe=g2(y-ht-M.arm[1]*.4,.16);
+      for(let k=0;k<17;k++){const s=Math.sin(k/16*Math.PI);let t=h.tr[j*17+k]*(1+ci*(fem?.24:.15)*s*s);const x=t*s;if(x>cx*.8&&zo>0){const X=cx*.8+(x-cx*.8)*.30;t*=mix(1,X/x,zo);}h.tr[j*17+k]=t*a*(1+(pt-1)*pe);}}
     for(let i=0;i<h.br.length;i++)h.br[i]*=a;for(let i=0;i<h.pn.length;i++)h.pn[i]*=a;
     return h;};
 }

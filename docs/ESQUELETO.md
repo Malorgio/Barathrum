@@ -1,0 +1,108 @@
+# Esqueleto, proporção e postura
+
+Branch `teste/esqueleto`, 01/01/2027. Módulos: `39c-proporcao`, `39d-esqueleto`, `51-postura`; mexidos: `39-humano`, `40-corpo`, `50-andar`.
+
+## Esqueleto: 17 ossos de comando, 72 de pele
+
+Os 17 que o jogo já movia não mudaram de nome nem de lugar: passada, clipes, golpes, gestos e IK continuam iguais. Antes de desenhar, 55 ossos são deduzidos deles. Eixos em repouso: +z frente, +y cima.
+
+```
+bacia (hips)
+├─ lombar* ─ cintura (waist) ─ dorsal* ─ tronco (torso)
+│   ├─ nuca* ─ pescoço (neck) ─ cabeça (head)
+│   └─ clavícula* ─ escápula*, ombro*
+│       └─ braço (arm) ─ torção do braço* ─ cotovelo* (meia dobra) ─ antebraço (elbow)
+│           └─ torção do antebraço* ─ punho* ─ mão (wrist)
+│               └─ cinco dedos de três ossos*
+└─ virilha* ─ coxa (leg) ─ joelho* ─ canela (knee) ─ tornozelo* ─ pé (ankle) ─ artelhos*
+                                                     (* deduzido; braços e pernas têm os dois lados)
+```
+
+| Osso | De onde sai | Limite |
+|---|---|---|
+| clavícula | sobe e avança com o braço; `k.ombroAlto` encolhe o ombro | subir 23°, recuar 11°, avançar 19° |
+| braço e antebraço de pele | dois ossos refeitos do ombro novo até o mesmo pulso | o pulso não sai do lugar |
+| escápula | acompanha o braço alto | 9° além da clavícula |
+| torção do antebraço | 72% do giro da mão | giro do pulso |
+| lombar, dorsal, nuca, ombro, cotovelo, punho, virilha, joelho, tornozelo | metade da dobra da junta | o da junta |
+| dedos | `uPu` (0 solto, 1 no cabo), ângulos lidos do molde de punho antigo | cada falange até 96° |
+| artelhos | desfazem a subida do calcanhar perto do chão | 57° |
+
+**IK.** Pés e joelhos: `V8.perna` na passada, sobre o terreno e a escada. Mãos: `V8.alcanca` e `V8.pega` nas armas. O ombro é refeito por IK a cada quadro. **FK:** coluna, cabeça, dedos e clipes.
+
+**Casas de equipamento.** `V8.esq72.casa(corpo, 'anel1')` devolve a matriz no mundo de cada casa: maoD, maoE, costas, cabeca, diadema, armadura, luvas, botas, capa, cinto, periapto, anel1, anel2.
+
+## Medidas
+
+Modelo de medida: aparência adulta, porte normal. Entre parênteses, a fração da altura.
+
+@TABELA@
+
+A coluna "gente" traz frações clássicas da altura (Drillis e Contini, 1966, tabela repetida no livro de Winter). **Foram postas de memória**: a busca achou o estudo, não a tabela. Conferir antes de citar.
+A largura do peito do jogo inclui o começo do braço; por isso passa da de gente.
+Antes, os cinco povos tinham exatamente o mesmo corpo. Agora cada um tem porte próprio, todos humanos (`PORTE`, em `39c`). A altura geral do jogo não foi mexida: o homem continua com cerca de 2 m.
+
+## Posturas
+
+`51-postura` soma sobre a passada comum; não troca a passada.
+
+- **Povo:** Alder curva de leve; Aûre abre o peito; Hrafir abre os pés; Rugl é baixo e firme; Ukhùr é ereto, de passo longo.
+- **Sexo e idade:** mulher com mais bacia e pés mais juntos; velhice curva, encurta o passo e dobra o joelho.
+- **Ofício (jogador):** nove, todos discretos.
+- **Estado:** carga, doença, chuva no corpo e quase morte entram em 1,1 s e saem em 2,2 s. Ferida, frio, fome e cansaço já existiam; agora o ombro sobe no frio e cai no cansaço.
+- **Arma:** sacada é guarda (entra em 0,34 s); guardada volta ao repouso em 1,15 s. Já era assim e foi mantido.
+
+## Animações
+
+| Movimento | Tipo | Duração | IK |
+|---|---|---|---|
+| andar, correr, agachar, parar | passada calculada, em laço | segue a velocidade real | pés e joelhos |
+| virar parado | troca de pés, nova | segue o giro | pés |
+| saltar, cair, pousar | calculado | segue o voo | pés |
+| golpes (6 de base e variações) | uma vez | a da arma (`WEAPONS.dur`), pesado ×1,5 | mãos |
+| defesa | enquanto segura | — | mão do escudo |
+| rolamento | uma vez | 0,70 a 1,12 s, conforme a carga | apoio no ponto mais baixo |
+| passo atrás | uma vez | 74% do rolamento | idem |
+| sentar / sentado / levantar | uma vez / laço / uma vez | 2,53 / 1,33 / 2,20 s | — |
+| parado, conversa, olhar em volta, cansado, tocha | laço | 2,53 / 2,93 / 4,60 / 2,33 / 1,27 s | — |
+| consertar, beber, usar, apanhar | uma vez | 5,20 / 3,00 / 2,00 / 1,93 s | — |
+| agachado parado | laço | 2,93 s | — |
+
+Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste trabalho. Som e instante do impacto não mudaram.
+
+## Defeitos
+
+| Defeito | Causa | Conserto | Tipo |
+|---|---|---|---|
+| ombro bola | um osso só para ombro e braço | clavícula, escápula, meia dobra, torção | rig |
+| mão de luva | punho era troca de forma da mão inteira | cinco dedos com três ossos | rig |
+| luva só no punho | a casa Luvas só vestia o punho | a mão toda recebe a luva | malha |
+| pé duro na ponta | pé de um osso | artelhos ficam no chão | rig |
+| cotovelo alto, antebraço longo | medida do modelo de base | juntas no lugar humano | proporção |
+| mão, pé e coxa curtos na mulher | idem | +12%, +12%, +4% | proporção |
+| peito de barril, cintura de vespa | largura do peito media o braço | limite pela junta do ombro | proporção |
+| túnica e couraça infladas | folga igual em todo o tronco | sobra de um dedo acima do cinto | malha |
+| greva em sino, calça furando a greva | calça larga por dentro | calça entra no cano | malha |
+| girar como pião | pés presos ao corpo | pé de apoio fica, o outro troca | movimento |
+| todos parados iguais | uma postura só | `51-postura` | postura |
+
+## Os doze modelos fornecidos
+
+São arquivos GLB de 40 a 46 MB, cerca de 1 milhão de triângulos cada, três imagens, **nenhum osso e nenhum peso**. Os dois corpos vêm de braços abertos, com roupa e pele numa malha só. Serviram de referência de proporção; não entram no jogo como estão.
+
+O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos, com anéis nas juntas; (2) separar corpo, cabeça, roupa, luvas e botas; (3) UV nova e textura assada do original; (4) os pesos saem de graça, porque `reparte` distribui qualquer malha presa aos 17 ossos pelos 72. Cabeças e rosto são da outra frente.
+
+## Provas
+
+@PROVAS@
+
+Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila de fotos; `monta.swift` faz o filme.
+
+## Pendências
+
+- **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
+- A capa ainda é uma tábua de pano sem osso próprio; saia, bainha e cabelo também. Pede desenho novo.
+- Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada.
+- Arte das armaduras: as chapas acompanham o corpo novo, mas a forma delas é a mesma; coxotes e elmos pedem remodelagem.
+- Ofício só muda a postura do jogador; os moradores estão fora do jogo.
+- A postura dos inimigos herda sexo, idade e povo quando a ficha deles diz; o resto não mudou.
