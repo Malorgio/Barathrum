@@ -1,6 +1,6 @@
 /* Instalação do zero: abre o app que baixa os dados e olha a tela, sem tocar na página. Uso: node zero.js <etapa> <segundos> [mundo] */
 const fs=require('fs'),dorme=ms=>new Promise(r=>setTimeout(r,ms)),[,,etapa,lim,mundo]=process.argv,log=s=>console.log('>> '+etapa+' '+s);
-(async()=>{let alvo;for(let i=0;i<120&&!alvo;i++){try{alvo=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(t=>t.type==='page'&&/index\.html/.test(t.url));}catch(e){}await dorme(500);}
+(async()=>{let alvo;for(let i=0;i<120&&!alvo;i++){try{alvo=(await(await fetch('http://127.0.0.1:9333/json')).json()).find(t=>t.type==='page'&&/(index|jogo)\.html/.test(t.url));}catch(e){}await dorme(500);}
  if(!alvo){log('sem janela');process.exit(1);}
  const w=new WebSocket(alvo.webSocketDebuggerUrl),esp=new Map();let n=0;await new Promise((ok,ruim)=>{w.onopen=ok;w.onerror=ruim;});w.onmessage=e=>{const m=JSON.parse(e.data);if(m.id&&esp.has(m.id)){esp.get(m.id)(m);esp.delete(m.id);}};
  const cmd=(method,params={})=>Promise.race([dorme(60000).then(()=>({})),new Promise(ok=>{const id=++n;esp.set(id,ok);w.send(JSON.stringify({id,method,params}));})]),js=async s=>{const r=await cmd('Runtime.evaluate',{expression:s,returnByValue:true,userGesture:true});return r.result&&r.result.result&&r.result.result.value;};

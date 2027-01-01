@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nome: [hoje, conserto]
+        nome: [conserto, pagina]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -27,7 +27,7 @@ jobs:
       - name: Instalar do zero e abrir duas vezes
         run: |
           N="$RUNNER_TEMP/novo"; mkdir -p "$N/app"
-          if [ "${{ matrix.nome }}" = hoje ]; then cp ferramentas/foto/main-novo-hoje.js "$N/app/main.js"; else cp mac/main-novo.js "$N/app/main.js"; fi
+          if [ "${{ matrix.nome }}" = pagina ]; then cp ferramentas/foto/main-novo-pagina.js "$N/app/main.js"; else cp mac/main-novo.js "$N/app/main.js"; fi
           cp mac/preload-novo.js "$N/app/preload.js"; cp mac/app/index.html "$N/app/index.html"
           echo '{"name":"barathrum","version":"6.0.0","main":"app/main.js"}' > "$N/package.json"
           ls -a "$N/app"; ls "$HOME/Library/Application Support/Barathrum" 2>/dev/null || echo '>> sem perfil anterior'
