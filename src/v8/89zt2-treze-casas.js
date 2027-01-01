@@ -12,7 +12,7 @@ treze:{
   /* casa: encaixes de hoje que ela reúne, na ordem em que valem num jogo salvo */
   const CASA={cabeca:['cabeca','diadema'],anel:['anel1','anel2']};
   const DE={};for(const c in CASA)for(const e of CASA[c])DE[e]=c;
-  V8.casas={CASA,DE};
+  V8.casasFicha={CASA,DE};/* V8.casas é a lista de casas da cidade (77-rotina): não gravar por cima */
 
   /* deixa só uma peça por casa; o que sai continua na mochila */
   const arruma=()=>{const eq=V8.eq;if(!eq)return false;let mudou=false;
