@@ -41,24 +41,10 @@
   let pg_=0;V8.tickSangue=function(dt){if(player.bleed>0&&started&&!player.dead&&(pg_-=dt*Math.max(.4,Math.hypot(player.vel.x,player.vel.z)))<0){pg_=1.5;V8.pinga(player.pos.x,player.pos.z);}
     bt-=dt;if(bt>0)return;bt=1;const ch=player.zone==='vila'?weather.cur.rainAmt:0;man.forEach((o,i)=>{if(!o)return;o.t+=1+ch*9;if(o.t>420){man[i]=null;bl.setMatrixAt(i,z0);bl.instanceMatrix.needsUpdate=true;}else if(o.t>60){if(!o.esc)bl.setColorAt(i,cc.setRGB(.085*Math.max(.35,1-o.t/500),.008,.008));if(o.t>300)pinta(o,i,1-(o.t-300)/120);}});bl.instanceColor.needsUpdate=true;};
 
-  /* ---- área de choque: terra que escurece e poeira que se levanta na borda ---- */
-  const mm=()=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,uniforms:{k:{value:0},an:{value:7},t:V8.uTime,uL:U.uL,ln:{value:0}},
-    vertexShader:'varying vec2 u;void main(){u=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-    fragmentShader:`varying vec2 u;uniform float k,an,t,uL,ln;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
-     void main(){float r=length(u),a=abs(atan(u.x,-u.y)),w=n(u*7.+vec2(t*.5,0.))*.5+n(u*17.-t*.3)*.5;float m=smoothstep(1.,.93,r+w*.10)*(an>6.?1.:smoothstep(an+.05,an-.07,a+w*.06/max(r,.2)));
-      float b=smoothstep(.16,.0,abs(r-k*.94)+w*.08)*k,e=an>6.?smoothstep(.80,.97,r):max(smoothstep(.82,.97,r),smoothstep(an-.16,an,a));
-      float al=m*(.30+.30*k)*(.55+w*.7)+m*b*.35+m*e*.30*k;vec3 c=mix(vec3(.018,.015,.013),vec3(.36,.31,.24)*uL,clamp(b*.8+e*.75,0.,1.));gl_FragColor=vec4(c,clamp(al,0.,.8));
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-    }`});
-  const pool=[];for(let i=0;i<5;i++){const geo=new THREE.PlaneGeometry(2,2,14,14);geo.rotateX(-Math.PI/2);const o=new THREE.Mesh(geo,mm());o.visible=false;o.renderOrder=3;o.frustumCulled=false;o.userData.keep=true;scene.add(o);pool.push({o,u:0,x:NaN});}
-  /* an=7: círculo; senão, meia abertura do arco à frente de yaw */
-  V8.marca=function(x,z,yaw,r,an,k,lin){const s=pool.find(p=>p.u>0&&Math.hypot(p.cx-x,p.cz-z)<1.2&&p.an===an)||pool.find(p=>p.u<=0);if(!s)return;let ox=x,oz=z,rr_=r;if(lin){ox=x-Math.sin(yaw)*r*.9;oz=z-Math.cos(yaw)*r*.9;rr_=r*2;}
-    s.u=.12;s.cx=x;s.cz=z;s.an=an;const o=s.o,p=o.geometry.attributes.position;o.visible=true;o.material.uniforms.k.value=V8.clamp(k,0,1);o.material.uniforms.an.value=an;
-    const key=ox.toFixed(1)+oz.toFixed(1)+yaw.toFixed(1)+rr_;if(s.key!==key){s.key=key;const sn=Math.sin(yaw),cs=Math.cos(yaw),y0=floorYAt(player.zone,ox,oz);for(let i=0;i<p.count;i++){const a=(i%15)/14*2-1,b=Math.floor(i/15)/14*2-1,px=a*rr_*cs+b*rr_*sn,pz=-a*rr_*sn+b*rr_*cs;p.setXYZ(i,px,floorYAt(player.zone,ox+px,oz+pz)-y0+.06,pz);}p.needsUpdate=true;o.position.set(ox,y0,oz);}};
-  V8.tickMarca=dt=>{for(const s of pool)if(s.u>0&&(s.u-=dt)<=0){s.o.visible=false;s.key=null;}};
-  /* anéis vermelhos dos chefes antigos (ogro, dragão, guardiões) viram a mesma terra revolvida */
-  V8.semAnel=e=>{const r=e.ring;if(!r||r.userData.v8)return;r.userData.v8=1;r.visible=false;const op={v:0};Object.defineProperty(r.material,'opacity',{get:()=>op.v,set:v=>{op.v=v;if(v>.02&&r.parent)V8.marca(r.position.x,r.position.z,0,Math.max(1,(e.slamT>0||e.breathT>0||e.grabT>0)?4.2:r.scale.x),7,v);}});};
+  /* ---- área de choque: NÃO se desenha. Felipe, 01/01: nenhum aviso visual de golpe; o corpo, o som e a regra continuam (docs/AVISO-DE-GOLPE.md).
+     Quem golpeia ainda chama V8.marca com o lugar e o raio do impacto; os anéis dos chefes antigos ficam escondidos ---- */
+  V8.marca=V8.tickMarca=()=>{};
+  V8.semAnel=e=>{if(e.ring)e.ring.visible=false;};
 
   /* ---- luz que imita vela, e o braço que laça ---- */
   const lv=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture((()=>{const c=document.createElement('canvas');c.width=c.height=64;const q=c.getContext('2d'),r=q.createRadialGradient(32,32,1,32,32,32);r.addColorStop(0,'rgba(255,236,196,1)');r.addColorStop(.18,'rgba(236,180,110,.55)');r.addColorStop(1,'rgba(160,90,40,0)');q.fillStyle=r;q.fillRect(0,0,64,64);return c;})()),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));lv.visible=false;lv.userData.keep=true;scene.add(lv);
