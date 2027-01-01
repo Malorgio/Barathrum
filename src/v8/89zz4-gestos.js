@@ -71,7 +71,7 @@ gestos:{
   A.assenta=()=>{if(!A.fora||nada()||sela()||player.dead||P.sword.parent!==J().wristR)return;const id=P.sword.userData.arma,u=A.u,G=P.sword,o=poeLugar(id,sp,sq);o.updateWorldMatrix(true,false);const wr=J().wristR;wr.updateWorldMatrix(true,false);wI.copy(wr.matrixWorld).invert();tm.compose(sp,sq,um).premultiply(o.matrixWorld).premultiply(wI).decompose(hp,hq,v1);
     const M=V8.ARMAS[id],b0=M&&M[3]==='baixo'&&medida(id)<-.78?-.95:-.62,a=ss(PEGA-.05,PEGA+.02,u),g=ss(.70,.97,u);v1.set(-.012,-.088,.014);
     /* enquanto a lâmina está no couro ela só corre pela linha dele; o desvio da mão entra quando ela sai */
-    if(/^cinto/.test(lugar(id))&&u<.80){const L=-medida(id);v1.applyMatrix4(wI.copy(tm).invert());const c=Math.max(ss(.42*L,.62*L,v1.y),ss(.70,.80,u));v1.x*=c;v1.z*=c;v1.y=Math.max(v1.y,0);v1.applyMatrix4(tm);}
+    if(/^cinto/.test(lugar(id))&&u<.80){const L=M?-medida(id):.4;/* tocha, garrafa, pedra e funda não têm ficha: sem isto o quadro caía enquanto elas saíam do cinto */v1.applyMatrix4(wI.copy(tm).invert());const c=Math.max(ss(.42*L,.62*L,v1.y),ss(.70,.80,u));v1.x*=c;v1.z*=c;v1.y=Math.max(v1.y,0);v1.applyMatrix4(tm);}
     G.position.copy(hp).lerp(v1,a);G.quaternion.copy(hq).slerp(q4.setFromEuler(E3.set(b0,0,0)),g);};
   function arma(dt,gesto){const id=P.sword.userData.arma,G=P.sword;if(nada()||sela()||player.dead||P.sword.parent!==J().wristR){if(player.dead||nada()){A.fora=A.aberta=false;A.tmp=0;A.ped=null;}else if(sela())A.fora=A.aberta=false;return;}
     /* o golpe já começou por outro caminho: a arma está na mão */if(player.atkT>0&&A.fora){A.u=A.alvo=1;A.st='mao';A.fora=false;}

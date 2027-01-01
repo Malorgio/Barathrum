@@ -4,7 +4,7 @@
    Pela frente a carne não sente. O osso não aguenta o peso: joelho ferido o põe de quatro, com o rosto à altura da espada. Um só; morto, não volta. */
 if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
   const G=V8.ogro,CASA=V8.pedreira,{V,mix,clamp,ss}=V8.gundar,{MOV,poseK,li}=G,H=Math.hypot,PI=Math.PI,GR=PI/180,Zn='vila',RG=V8.REGUA,NOME='Ogro';let P0=COPIA?V8.nenhures({posto:[{x:1e8,z:1e8,yaw:0}],dentro:()=>false,prende(){}}):CASA;
-  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),faro=e=>V8.faro?V8.faro(1,e):1;
+  const volta=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,sorte=(a,b)=>a+(b-a)*Math.random(),chao=(x,z)=>groundH(x,z),faro=e=>V8.vento?V8.vento(e):1;/* o vento leva o cheiro e o som */
   /* dano em % da vida; JOE: quanto o joelho aguenta */
   const HP=440,JOE=70,CIMA=[1.52,1.70,36],VARRE=[1.02,1.44,26],PEGA=[.98,1.11,22],SOLTA=2.96,LONGE=36;
   const L=(COPIA?{}:V8).ogroLuta={ok:0,ms:0,fim:0,revistado:0,acertos:0,pegou:0,ajoelhou:0,viu:0};
@@ -43,7 +43,7 @@ if(V8.pedreira&&V8.ogro)V8.molde('ogro',COPIA=>{
     anda(a,k,dt,giro){const q=this.gira(a,giro,dt),f=q>1?.45:1,m=MOV.anda,t0=this.t;this.segue('anda',.35);this.t+=dt*(k*f-1);const v=m.v*k*f*dt*RG;this.x+=Math.sin(this.yaw)*v;this.z+=Math.cos(this.yaw)*v;const D=m.dur,u=this.t%D,s=(this.ut||0);for(const[b,pe]of[[.02,'peE'],[1.07,'peD']])if(s<=b&&u>b||u<s&&(u>b||s<=b)){const w=this.pt(pe);V8.som('queda',w.x,w.z,{v:.42,rate:.42,ref:8});V8.som('passo',w.x,w.z,{v:.5,rate:.5,ref:6});if(this.longe<11)camShake=Math.max(camShake,.035);spawnBurst(w.x,w.y+.03,w.z,0x6a6252,4);}this.ut=u;return t0;}
 
     /* ================= PERCEBER ================= rosto pequeno, no fundo: olho fraco, ouvido de pedreiro */
-    sente(d,a){if(player.dead||player.zone!==Zn)return 0;const k=faro(this.e);if(d<2.6*k)return 3;let s=0;if(Math.abs(a)<1.0&&d<(player.lit?16:dayCycle.isNight?8:13)*k)s+=1.1-d/22;if(vj>1.2&&d<(4+vj*2.2)*k)s+=.4+vj*.10;return s;}
+    sente(d,a){if(player.dead||player.zone!==Zn)return 0;const k=faro(this.e);if(d<2.6*k)return 3;let s=0;const p=V8.furtivo.p,n=V8.furtivo.sente(this.e,d,Math.abs(a)<1.0?(player.lit?16:dayCycle.isNight?8:13):0,4,2.2,22,k);if(n&2)s+=Math.max(.35,1.1-d/22);if(n&1)s+=.4+p*.10;return s;}
     acorda(){if(this.est==='luta'||this.est==='ausente'||!this.e||this.e.dead)return;this.est='luta';this.e.state='chase';this.e.alert=2;this.perde=0;this.tP=1.15;L.viu++;if(!bestSeen.has('ogro')){bestSeen.add('ogro');V8.saber&&V8.saber('ogro',1);}this.voz(1,1);V8.calaT=2.5;V8.ameacaDe&&V8.ameacaDe(this.x,this.z);if(!L.aviso){L.aviso=1;flashPrompt('Ele tira o mourão do ombro devagar.');}}
     pensa(e,dt){if(!this.C||dt<=0||e.dead)return;dt=Math.min(dt,.05);const p=player.pos,d=H(p.x-this.x,p.z-this.z)/RG,cl=this.clip,a=this.para(p.x,p.z);this.longe=d*RG;this.t+=dt;this.bl=Math.max(0,this.bl-dt);e.hurtT=Math.max(0,e.hurtT-dt);this.soma=Math.max(0,this.soma-dt*9);this.joe=Math.max(0,this.joe-dt*2.2);for(const n in this.cd)this.cd[n]-=dt;
       if(cl){this.golpe(cl,dt,d);if(this.clip===cl&&this.t>=MOV[cl].dur-.02)this.fim(cl);}
