@@ -79,7 +79,7 @@ corpoVivo:{
 
   const _pa=V8.poseAll;V8.poseAll=function(dt){solta_();V8.espelho=!sela()&&!cria();if(P.g.scale.x<0)vira(false);
     _pa(dt);if(!(dt>0)){if(V8.espelho)vira(true);return;}dt=Math.min(dt,.05);
-    P.g.updateMatrixWorld(true);if(!cria()){peso(dt);P.g.updateMatrixWorld(true);tocha(dt);inercia(dt);P.g.updateMatrixWorld(true);if(!rola()&&!player.dead&&!sela()){punho(1);punhoTocha(wT);}if(V8.arma&&V8.arma.assenta)V8.arma.assenta();if(V8.escudoPoe&&!V8.gestoOn)V8.escudoPoe();}
+    P.g.updateMatrixWorld(true);if(!cria()){peso(dt);P.g.updateMatrixWorld(true);tocha(dt);inercia(dt);P.g.updateMatrixWorld(true);if(!rola()&&!player.dead&&!sela()){punho(1);punhoTocha(wT);}if(V8.escala&&V8.escala.fim){V8.escala.fim(dt);P.g.updateMatrixWorld(true);}/* subir e escalar: troca de pose sem corte */if(V8.arma&&V8.arma.assenta)V8.arma.assenta();if(V8.escudoPoe&&!V8.gestoOn)V8.escudoPoe();}
     if(V8.fundaG){const G=V8.fundaG;G.matrixAutoUpdate=true;}
     if(V8.espelho){I.copy(P.g.matrixWorld).invert();vira(true);const G=V8.fundaG;if(G&&G.visible){/* a funda é feita no mundo: passa pelo mesmo espelho */G.matrixAutoUpdate=false;G.updateMatrix();G.matrix.premultiply(I).premultiply(P.g.matrixWorld);G.matrixWorldNeedsUpdate=true;}}};
 

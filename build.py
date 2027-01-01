@@ -82,6 +82,7 @@ dados['ferrugal'] = pacote('ferrugal', {'obra': _f.pop('obra')})
 dados['ferrugal-fotos'] = pacote('ferrugal-fotos', _f)
 dados['nevoeiro'] = pacote('nevoeiro', arquivos('assets/nevoeiro-nova'))
 if os.path.isdir('assets/aldermere-nova'): dados['aldermere'] = pacote('aldermere', arquivos('assets/aldermere-nova'))  # em montagem, só com ?aldermere=nova
+if os.path.isdir('assets/aldermere-casas'): dados['aldermere-casas'] = pacote('aldermere-casas', arquivos('assets/aldermere-casas'))  # as treze fotos das casas com dono (89zh2)
 if os.path.isdir('assets/lagoa-nova'): dados['lagoa'] = pacote('lagoa', arquivos('assets/lagoa-nova'))  # píer, barco e ruína da Lagoa da Revelação
 if os.path.isdir('assets/serras'): dados['serras'] = pacote('serras', arquivos('assets/serras'))  # escultura das montanhas
 for _t in sorted(glob.glob('assets/trilha/*.m4a')): dados['trilha-' + _t.split('/')[-1][:-4]] = pacote('trilha-' + _t.split('/')[-1][:-4], {_t.split('/')[-1][:-4]: b64(_t)})  # trilha do mundo e da luta: uma peça por pacote

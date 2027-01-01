@@ -11,12 +11,13 @@ gestos:{
   const DN=V(0,-1,0),CY=V(0,1,0),gI=new THREE.Matrix4(),gQi=Q(),tm=new THREE.Matrix4(),q1=Q(),q2=Q(),q3=Q(),q4=Q(),v1=V(),v2=V(),v3=V(),v4=V(),v5=V(),v6=V(),um=V(1,1,1);
   const J=()=>P.J,moldura=()=>{P.g.updateMatrixWorld(true);gI.copy(P.g.matrixWorld).invert();P.g.getWorldQuaternion(gQi).invert();};
   /* braço até um ponto (no espaço do corpo). polo: para onde vai o cotovelo */
-  function braco(dir,x,y,z,w,punho=0,px=.55,py=-1,pz=-.35){if(w<.005)return;const j=J(),arm=dir?P.armR:P.armL,el=dir?j.elbowR:j.elbowL,wr=dir?j.wristR:j.wristL,s=dir?1:-1;arm.updateWorldMatrix(true,false);
-    const S=v1.setFromMatrixPosition(arm.matrixWorld).applyMatrix4(gI),L1=el.position.length(),L2=wr.position.length()+.085,h=v2.set(x,y,z).sub(S),d=clamp(h.length(),.16,(L1+L2)*.995);h.normalize();
+  function braco(dir,x,y,z,w,punho=0,px=.55,py=-1,pz=-.35,macio=0){if(w<.005)return;const j=J(),arm=dir?P.armR:P.armL,el=dir?j.elbowR:j.elbowL,wr=dir?j.wristR:j.wristL,s=dir?1:-1;arm.updateWorldMatrix(true,false);
+    const S=v1.setFromMatrixPosition(arm.matrixWorld).applyMatrix4(gI),L1=el.position.length(),L2=wr.position.length()+.085,h=v2.set(x,y,z).sub(S),al=h.length(),mx=L1+L2,fo_=mx*macio,/* macio: perto do alcance o braço estica aos poucos, sem estalar o cotovelo */d=macio&&al>mx-fo_?mx*.998-fo_*Math.exp(-(al-mx+fo_)/fo_):clamp(al,.16,mx*.995);h.normalize();
     const pl=v3.set(px*s,py,pz);pl.addScaledVector(h,-pl.dot(h)).normalize();const ca=clamp((L1*L1+d*d-L2*L2)/(2*L1*d),-1,1),sa=Math.sqrt(1-ca*ca);
     const up=v4.copy(h).multiplyScalar(L1*ca).addScaledVector(pl,L1*sa),fo=v5.copy(h).multiplyScalar(d).sub(up).normalize();up.normalize();
     arm.parent.getWorldQuaternion(q1).premultiply(gQi).invert();up.applyQuaternion(q1);fo.applyQuaternion(q1);q2.setFromUnitVectors(DN,up);q3.copy(q2).invert();const lo=v6.copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(CY,Math.atan2(lo.x,lo.z)));
     arm.quaternion.slerp(q2,w);el.quaternion.slerp(q1.setFromEuler(E3.set(-Math.acos(clamp(up.dot(fo),-1,1)),0,0)),w);wr.quaternion.slerp(q1.setFromEuler(E3.set(punho,0,0)),w);arm.updateMatrixWorld(true);}
+  V8.braco=braco;V8.moldura=moldura;/* escalar (89zzp1) resolve as mãos do mesmo jeito */
   const maoEm=(dir,o)=>{const w=dir?J().wristR:J().wristL;return o.set(0,-.085,.02).applyMatrix4(w.matrixWorld);};
 
   /* ================= 1. O LUGAR DA ARMA ================= */
@@ -63,6 +64,7 @@ gestos:{
   const escudo=(dt,quer)=>{const e=P.shield;if(!e||nada()||e.parent===P.torso){eU=0;return;}eU=clamp(eU+(quer?dt:-dt)/.38,0,1);const k=ss(0,1,eU);if(e.userData.casa===undefined){e.userData.casa=e.position.clone();e.userData.giro=e.quaternion.clone();}
     if(k<=0){if(e.userData.fora){e.position.copy(e.userData.casa);e.quaternion.copy(e.userData.giro);e.userData.fora=0;}else{e.userData.casa.copy(e.position);e.userData.giro.copy(e.quaternion);}return;}
     e.userData.fora=1;const l=v1.copy(bE);if(lugar(P.sword.userData.arma)==='costas')l.z-=.06;P.torso.updateWorldMatrix(true,false);e.parent.updateWorldMatrix(true,false);wI.copy(e.parent.matrixWorld).invert();tm.compose(l,bQ,um).premultiply(P.torso.matrixWorld).premultiply(wI).decompose(eP,eQ,v2);e.position.copy(e.userData.casa).lerp(eP,k);e.quaternion.copy(e.userData.giro).slerp(eQ,k);};
+  A.escudoCostas=()=>{eU=1;};/* quem acaba de subir traz o escudo das costas para o braço, sem aparecer nele */
   /* a mão vai até o cabo; a arma sai pela linha da lâmina e só depois gira para a guarda */
   const wI=new THREE.Matrix4(),pega=V(),fio=V();
   /* a arma pende do pulso, mas o lugar dela é o cinto: refeito por 89zzq depois que o braço ganha peso, senão ela balança fora da bainha */
@@ -75,7 +77,7 @@ gestos:{
     /* o golpe já começou por outro caminho: a arma está na mão */if(player.atkT>0&&A.fora){A.u=A.alvo=1;A.st='mao';A.fora=false;}
     if(!gesto&&A.st==='guardada'&&(player.charging||player.blocking||V8.aponta)){A.st='mao';A.sacar(true);}
     /* o gesto pede a mão livre: a arma vai para o lugar e volta quando ele acaba */
-    const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?.42:A.tmp?.50:.72;A.som=0;}A.tmp=gesto?1:A.u<1?A.tmp:0;
+    const quer=gesto?0:A.st==='mao'?1:0;if(quer!==A.alvo){A.alvo=quer;A.dur=gesto?gesto.d.dur||.42:A.tmp?A.tmp>1?.85:.50:.72;A.som=0;}A.tmp=gesto?gesto.d.dur?2:1:A.u<1?A.tmp:0;
     A.u=A.alvo?Math.min(1,A.u+dt/A.dur):Math.max(0,A.u-dt/A.dur);A.fora=A.u<1;
     if(A.ped){A.ped.t-=dt;const p=A.ped;if(!A.fora){A.ped=null;_ta(p.h,p.c);}else if(p.t<0||player.hurtT>.1)A.ped=null;}
     A.aberta=A.fora&&A.u<PEGA&&!(gesto&&gesto.d.prop);if(!A.fora)return;
@@ -178,11 +180,11 @@ gestos:{
         maoEm(1,v5).applyMatrix4(gI);y.set(x[o+16],x[o+17],x[o+18]).normalize();Ex=mix(Ex,v5.x-y.x*d.duas,wk);Ey=mix(Ey,v5.y-y.y*d.duas,wk);Ez=mix(Ez,v5.z-y.z*d.duas,wk);}}
     braco(0,Ex,Ey,Ez,Math.max(x[o+3],x[10],wk)*w,x[12],nb?1:.7,nb?-.55:-.8,nb?.1:-.45);
     /* dedos fechados no que seguram */}
-  const _pa=V8.poseAll;V8.poseAll=function(dt){V8.gestoOn=!!g&&!g.d.solto;
+  const _pa=V8.poseAll;V8.poseAll=function(dt){const sb=V8.escala&&V8.escala.on?V8.escala:null;V8.gestoOn=!!g&&!g.d.solto||!!sb;
     /* ao dar o passo até a coisa, a passada tem de ver o corpo andando */let sv=null;if(g&&g.anda&&!g.fim){sv=[player.vel.x,player.vel.z];player.vel.x=Math.sin(player.yaw)*1.7;player.vel.z=Math.cos(player.yaw)*1.7;}
     _pa(dt);if(sv){player.vel.x=sv[0];player.vel.z=sv[1];}if(!(dt>0)||typeof creatorOpen!=='undefined'&&creatorOpen)return;dt=Math.min(dt,.05);
     if(player.healT>0){if(!g)comeca('curar',player.healDur);}
-    if(g)pose(dt);moldura();arma(dt,g&&(g.pr||!g.d.solto||g.d.livre)?g:null);escudo(dt,!!g&&(!g.d.solto||g.d.costas)&&!g.fim||A.st==='guardada'&&A.u<.35);bainha();
+    if(g)pose(dt);moldura();arma(dt,g&&(g.pr||!g.d.solto||g.d.livre)?g:sb&&sb.gesto);escudo(dt,!!g&&(!g.d.solto||g.d.costas)&&!g.fim||A.st==='guardada'&&A.u<.35);bainha();
     if(toco&&toco.g.visible){toco.t+=dt;const k=ss(0,.30,toco.t);toco.M.forEach((m,i)=>{const s=i?1:-1;m.position.x=s*k*.20;m.position.y=.42-k*k*.30;m.rotation.z=-s*k*1.15;m.visible=toco.t<.80;});toco.um.visible=toco.t>=.80;if(toco.some!==undefined&&(!g||!g.d.toco)&&(toco.some-=dt)<=0){toco.g.visible=false;toco.some=undefined;}}
     P.g.updateMatrixWorld(true);};
   /* os objetos nascem um por vez, com o jogo já aberto, para o primeiro gesto não dar tranco */
