@@ -3,8 +3,8 @@
    Nada é desenhado à mão: cada pedaço de 20 m lê o jogo de verdade. O relevo vem do chão, a água e os caminhos do terreno,
    e os muros e as casas da própria colisão, então toda cidade aparece como está. Os pedaços nascem do centro para fora,
    com tempo contado por quadro, e os velhos são relidos (a cidade só monta quando se chega perto).
-   As figuras (caveira, folha, lenha, minério, peixe, arco de masmorra, cidade, gente, banca, porta, fogo, ferradura) moram em
-   89zzv-icones-mapa.js, prontas: aqui só são coladas. Inimigo logo além da borda é uma ponta de lança no aro, virada para ele.
+   As figuras (ameaça, coletável, masmorra, cidade, estalagem, poço, banca, fogo) moram em
+   89zzv-icones-mapa.js, prontas: aqui só são coladas. Inimigos reunidos levam uma ameaça só; além da borda, ela encosta no aro.
    Emboscada fica escondida até se mostrar (OCULTO), como antes. Cidade conhecida fica presa no aro até CIDLONGE metros, apontando
    o caminho; 0 = só aparece quando já está dentro do mapa.
    V8.minimapa.ms = custo por quadro. */
@@ -61,27 +61,25 @@
     for(const e of enemies){if(e.dead||e.gone||e.prey||e.zone!==zn||oc.has(e)||!e.pos)continue;const d=hyp(e.pos.x-px,e.pos.z-pz);if(d<RAIO*1.9)EN.push([e.pos.x,e.pos.z,d,e.boss]);}
     for(const v of villagers)if(!v.dead&&v.state==='hostile'&&v.zone===zn){const d=hyp(v.pos.x-px,v.pos.z-pz);if(d<RAIO*1.9)EN.push([v.pos.x,v.pos.z,d,0]);}return EN;};M.inimigos=()=>inimigos(player.pos.x,player.pos.z,player.zone).length;M.recursos=()=>recursos(player.pos.x,player.pos.z,player.zone).length;
   /* ---- masmorra é a porta que leva para baixo da terra: arco no lugar da porta comum ---- */
-  const PORTA=/^(Entrar|Sair|Abrir a porta)/,FUNDO=/^Descer à (cripta|masmorra)|^Descer pela galeria|^Entrar na mina|^Entrar no arco sob/;let PL=[],pt=0,pk='';
-  const portas=(px,pz,zn)=>{const t=performance.now();if(t<pt&&pk===zn)return PL;pt=t+900;pk=zn;PL=[];for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const f=FUNDO.test(it.label);if(!f&&!PORTA.test(it.label))continue;PL.push([it.x,it.z,f?'masmorra':'porta']);}return PL;};
-  /* ---- gente de paz: morador que anda, e quem espera parado para falar. Bando armado que fala antes de lutar é inimigo, e segue a regra dele ---- */
-  const FALA=/^Falar com (?!o estranho|o caçador|o mercenário|o cavaleiro|os guardas)/;let GL=[],gt=0,gk='';
-  const gente=(px,pz,zn)=>{const t=performance.now();if(t<gt&&gk===zn)return GL;gt=t+300;gk=zn;GL=[];const pe=(x,z)=>Math.abs(x-px)<RAIO&&Math.abs(z-pz)<RAIO;
-    for(const v of villagers)if(!v.dead&&v.zone===zn&&v.state!=='hostile'&&!v.dentro&&v.pos&&pe(v.pos.x,v.pos.z))GL.push([v.pos.x,v.pos.z]);
-    for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||!pe(it.x,it.z)||!FALA.test(it.label))continue;try{if(it.cond&&!it.cond())continue;}catch(e){continue;}if(!GL.some(q=>hyp(q[0]-it.x,q[1]-it.z)<2.5))GL.push([it.x,it.z]);}return GL;};
+  const PORTA=/^(Entrar|Sair|Abrir a porta)/,POUSO=/^Entrar n[ao] (estalagem|taverna|Taverna|cantina)/,POCO=/^(Encher o cantil no poço|Tirar água do poço)/,FUNDO=/^Descer à (cripta|masmorra)|^Descer pela galeria|^Entrar na mina|^Entrar no arco sob/;let PL=[],pt=0,pk='';
+  const portas=(px,pz,zn)=>{const t=performance.now();if(t<pt&&pk===zn)return PL;pt=t+900;pk=zn;PL=[];for(const it of interactables){if(it.zone!==zn||it.used||typeof it.label!=='string'||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;const f=FUNDO.test(it.label);if(!f&&!PORTA.test(it.label))continue;PL.push([it.x,it.z,f?'masmorra':POUSO.test(it.label)?'estalagem':'porta']);}for(const it of interactables){if(it.zone!==zn||typeof it.label!=='string'||!POCO.test(it.label)||Math.abs(it.x-px)>RAIO+20||Math.abs(it.z-pz)>RAIO+20)continue;PL.push([it.x,it.z,'agua']);}return PL;};
   /* ---- cidade conhecida: só quem já esteve nela a vê aqui (o mapa do M mostra todas, sempre). No centro dela a figura some: já se chegou ---- */
   const CIDLONGE=600;let CL=[],ct=0;const cidades=()=>{const t=performance.now();if(t<ct)return CL;ct=t+3000;CL=(V8.mapa&&V8.mapa.lugares||[]).filter(c=>!c.ceu&&(!c.p||knownPlaces.has(c.p)));return CL;};
-  /* as figuras, de baixo para cima: lugar, coisa, gente, perigo */
+  /* as figuras, de baixo para cima: lugar, coisa, perigo */
   const sinais=(px,pz,zn,e,c)=>{const u=innerHeight*Math.min(devicePixelRatio||1,2)/900,cola=(n,a,b,gira)=>{const L=Math.round(IC.LADO[n]*u),q=IC.pega(n,L);if(gira===undefined)g.drawImage(q,Math.round(c+a-L/2),Math.round(c+b-L/2));else{g.save();g.translate(c+a,c+b);g.rotate(gira);g.drawImage(q,-L/2,-L/2);g.restore();}},
       pinta=(x,z,n)=>{const a=(x-px)*e,b=(z-pz)*e;if(hyp(a,b)<=c-7*u)cola(n,a,b);},perto=(x,z)=>Math.abs(x-px)<RAIO&&Math.abs(z-pz)<RAIO;
     if(zn==='vila')for(const p of cidades()){let a=(p.x-px)*e,b=(p.z-pz)*e;const l=hyp(a,b),mx=c-(b<0&&Math.abs(a)<l*.2?30:13)*u;/* ao norte, desce para não ficar atrás do N */if(l/e<60)continue;if(l>mx){if(l/e>CIDLONGE)continue;a*=mx/l;b*=mx/l;}cola('cidade',a,b);}
-    const P=portas(px,pz,zn);for(const[x,z,n]of P)if(n==='porta'&&perto(x,z))pinta(x,z,n);
+    /* porta comum não entra: só o que serve a quem viaja, pouso e água */
+    const P=portas(px,pz,zn);for(const[x,z,n]of P)if((n==='estalagem'||n==='agua')&&perto(x,z))pinta(x,z,n);
     if(zn==='vila'){for(const f of V8.fogueiras||[])if(perto(f.x,f.z))pinta(f.x,f.z,'fogo');for(const q of V8.semGente&&V8.semGente.lojas||[])if(perto(q[1],q[2]))pinta(q[1],q[2],'banca');}
     /* na boca da mina também se minera: o recurso encosta ao lado do arco, para um não tapar o outro */
-    const F=P.filter(q=>q[2]==='masmorra'),lado=17*u/e;for(const[x,z,n]of recursos(px,pz,zn)){let X=x;for(const q of F)if(hyp(x-q[0],z-q[1])<lado*.7)X=q[0]+(x>q[0]+.1?lado:-lado);pinta(X,z,n);}
+    const F=P.filter(q=>q[2]==='masmorra'),lado=17*u/e;for(const[x,z,n]of recursos(px,pz,zn)){let X=x;for(const q of F)if(hyp(x-q[0],z-q[1])<lado*.7)X=q[0]+(x>q[0]+.1?lado:-lado);pinta(X,z,'coletavel');}
     for(const[x,z,n]of F)if(perto(x,z))pinta(x,z,n);
-    if(zn==='vila'){const L=V8.montaria;if(L&&L.ok&&L.tipo&&!L.morto&&!L.montado)pinta(L.x,L.z,'cavalo');}
-    for(const[x,z]of gente(px,pz,zn))pinta(x,z,'gente');
-    for(const[x,z,d,boss]of inimigos(px,pz,zn)){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(boss?11:7)*u,fora=l>mx;if(fora){a*=mx/l;b*=mx/l;}if(boss)cola('chefe',a,b);else if(fora)cola('beira',a,b,Math.atan2(a,-b));else cola('inimigo',a,b);/* uma marca só: quem notou não se distingue de quem não notou */}};
+    /* inimigo não se marca um a um: os que andam a menos de 18 m uns dos outros são um grupo, e o meio do grupo leva uma ameaça.
+       Longe demais, a ameaça encosta na borda, do lado de onde vem */
+    const I=inimigos(px,pz,zn),gr=[],vis=new Uint8Array(I.length);for(let k=0;k<I.length;k++){if(vis[k])continue;vis[k]=1;const fila=[k];let sx=0,sz=0,n=0;
+      while(fila.length){const a=fila.pop();sx+=I[a][0];sz+=I[a][1];n++;for(let b=0;b<I.length;b++)if(!vis[b]&&hyp(I[a][0]-I[b][0],I[a][1]-I[b][1])<18){vis[b]=1;fila.push(b);}}gr.push([sx/n,sz/n]);}
+    for(const[x,z]of gr){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-11*u;if(l>mx){a*=mx/l;b*=mx/l;}cola('ameaca',a,b);}};
   /* casa é o que a parede fecha: o que não se alcança a pé, nem de fora nem de onde se está, ganha telhado */
   const SO=new Uint8Array(MX*MX),FI=new Int32Array(MX*MX);let bx=1e9,bz=0,bk='';
   const inunda=(q,v)=>{let a=0,b=0;const poe=k=>{if(!SO[k]){SO[k]=v;FI[b++]=k;}};for(const k of q)poe(k);while(a<b){const k=FI[a++],i=k%W;if(i)poe(k-1);if(i<W-1)poe(k+1);if(k>=W)poe(k-W);if(k<W*W-W)poe(k+W);}return b;};
