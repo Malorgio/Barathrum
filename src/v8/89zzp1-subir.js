@@ -134,23 +134,23 @@ subir:{
   const X=new Float64Array(NC),OS=()=>{const J=P.J;return[P.hips,P.waist,P.torso,P.neck,P.head,P.armL,J.elbowL,J.wristL,P.armR,J.elbowR,J.wristR,P.legL,J.kneeL,J.ankleL,P.legR,J.kneeR,J.ankleR].filter(Boolean);};
   /* A TROCA SEM CORTE: ao entrar e ao sair, a diferença entre a pose de antes e a nova vira um resto que tem posição E velocidade
      e se apaga como mola amortecida. A conta é feita em 89zzq (E.fim), com o corpo já inteiro e ainda sem espelho. */
-  const NB_=18,PRE=[0,1].map(()=>({q:Array.from({length:NB_},Q),h:V(),y:0})),IN={on:0,t:0,w:12,x:Array.from({length:NB_},V),v:Array.from({length:NB_},V),h:V(),hv:V(),y:0,yv:0};let preT=.016,pede=0;
-  const ossos=()=>[...OS(),P.g],anota=dt=>{const a=PRE.pop();PRE.unshift(a);ossos().forEach((b,i)=>a.q[i].copy(b.quaternion));a.h.copy(P.hips.position);a.y=P.g.position.y;preT=Math.max(.004,dt);};
+  const NB_=18,PRE=[0,1].map(()=>({q:Array.from({length:NB_},Q),h:V(),g:V()})),IN={on:0,t:0,w:12,x:Array.from({length:NB_},V),v:Array.from({length:NB_},V),h:V(),hv:V(),g:V(),gv:V()};/* g: onde a raiz do corpo está em relação ao jogador; quem nada tem a raiz recuada, porque o corpo vai deitado */const raiz=o=>o.set(P.g.position.x-player.pos.x,P.g.position.y,P.g.position.z-player.pos.z),poeRaiz=o=>P.g.position.set(player.pos.x+o.x,o.y,player.pos.z+o.z);let preT=.016,pede=0;
+  const ossos=()=>[...OS(),P.g],anota=dt=>{const a=PRE.pop();PRE.unshift(a);ossos().forEach((b,i)=>a.q[i].copy(b.quaternion));a.h.copy(P.hips.position);raiz(a.g);preT=Math.max(.004,dt);};
   const iq=Q(),jq=Q(),iq2=Q(),v1_=V(),giro=(n,a,o)=>{iq.copy(n).invert().multiply(a);if(iq.w<0){iq.x=-iq.x;iq.y=-iq.y;iq.z=-iq.z;iq.w=-iq.w;}const s=hyp(iq.x,iq.y,iq.z),k=s<1e-6?2:2*Math.atan2(s,iq.w)/s;return o.set(iq.x*k,iq.y*k,iq.z*k);};
   const guarda=(w=12)=>{pede=w;};
   /* nos dois primeiros quadros o corpo segue no embalo que trazia; aí já se sabe para onde vai a pose nova e com que velocidade, e a mola começa */
-  const ALV={q:Array.from({length:NB_},Q),h:V(),y:0},rv=V(),teto=(v,m)=>{const l=v.length();return l>m?v.multiplyScalar(m/l):v;};let vH=V(),vY=0;const VEL=Array.from({length:NB_},V);
+  const ALV={q:Array.from({length:NB_},Q),h:V(),g:V()},rg=V(),rv=V(),teto=(v,m)=>{const l=v.length();return l>m?v.multiplyScalar(m/l):v;};const vH=V(),vG=V();const VEL=Array.from({length:NB_},V);
   const soma=(q,v,k)=>{const x=v.x*k,y=v.y*k,z=v.z*k,l=hyp(x,y,z);if(l>1e-5){const s=Math.sin(l/2)/l;q.multiply(jq.set(x*s,y*s,z*s,Math.cos(l/2)));}return q;};
-  const inercia=dt=>{const L=ossos(),H=P.hips.position,G=P.g.position;
-    if(pede){const[a,b]=PRE;IN.w=pede;pede=0;IN.on=0;if(!(Math.abs(a.y-G.y)<1.2))return;IN.on=1;
+  const inercia=dt=>{const L=ossos(),H=P.hips.position;
+    if(pede){const[a,b]=PRE;IN.w=pede;pede=0;IN.on=0;raiz(rg);if(!(a.g.distanceTo(rg)<1.6))return;IN.on=1;
       L.forEach((o,i)=>{ALV.q[i].copy(o.quaternion);teto(giro(b.q[i],a.q[i],VEL[i]).divideScalar(preT),7);o.quaternion.copy(soma(a.q[i].clone(),VEL[i],dt));});
-      ALV.h.copy(H);ALV.y=G.y;teto(vH.copy(a.h).sub(b.h).divideScalar(preT),1.5);vY=clamp((a.y-b.y)/preT,-2.5,2.5);H.copy(a.h).addScaledVector(vH,dt);G.y=a.y+vY*dt;return;}
+      ALV.h.copy(H);ALV.g.copy(rg);teto(vH.copy(a.h).sub(b.h).divideScalar(preT),1.5);teto(vG.copy(a.g).sub(b.g).divideScalar(preT),2.5);H.copy(a.h).addScaledVector(vH,dt);poeRaiz(rg.copy(a.g).addScaledVector(vG,dt));return;}
     if(!IN.on)return;
     if(IN.on===1){const a=PRE[0];IN.on=2;IN.t=0;L.forEach((o,i)=>{teto(giro(ALV.q[i],o.quaternion,rv).divideScalar(dt),2.5);iq2.copy(o.quaternion);o.quaternion.copy(soma(a.q[i].clone(),VEL[i],dt));giro(iq2,o.quaternion,IN.x[i]);IN.v[i].copy(VEL[i]).sub(rv);});
-      rv.copy(H).sub(ALV.h).divideScalar(dt);teto(rv,1.5);v1_.copy(H);H.copy(a.h).addScaledVector(vH,dt);IN.h.copy(H).sub(v1_);IN.hv.copy(vH).sub(rv);const vy=clamp((G.y-ALV.y)/dt,-2.5,2.5),y=G.y;G.y=a.y+vY*dt;IN.y=G.y-y;IN.yv=vY-vy;return;}
+      rv.copy(H).sub(ALV.h).divideScalar(dt);teto(rv,1.5);v1_.copy(H);H.copy(a.h).addScaledVector(vH,dt);IN.h.copy(H).sub(v1_);IN.hv.copy(vH).sub(rv);raiz(rg);teto(rv.copy(rg).sub(ALV.g).divideScalar(dt),2.5);IN.g.copy(a.g).addScaledVector(vG,dt);IN.gv.copy(vG).sub(rv);poeRaiz(IN.g);IN.g.sub(rg);return;}
     IN.t+=dt;const t=IN.t,w=IN.w,e=Math.exp(-w*t);if(w*t>11){IN.on=0;return;}
     L.forEach((o,i)=>{const x=IN.x[i],v=IN.v[i];rv.copy(v).addScaledVector(x,w).multiplyScalar(t).add(x);soma(o.quaternion,rv,e);});
-    for(const k of['x','y','z'])H[k]+=(IN.h[k]+(IN.hv[k]+w*IN.h[k])*t)*e;G.y+=(IN.y+(IN.yv+w*IN.y)*t)*e;};
+    for(const k of['x','y','z'])H[k]+=(IN.h[k]+(IN.hv[k]+w*IN.h[k])*t)*e;raiz(rg);poeRaiz(rg.addScaledVector(rv.copy(IN.gv).addScaledVector(IN.g,w).multiplyScalar(t).add(IN.g),e));};
   /* o escudo passa a morar nas costas enquanto dura a subida: preso ao pulso, ele voaria com a mão */
   let esc=null;const escA=V(),escQ=Q(),COS=V(.02,.10,-.125),COQ=Q().setFromEuler(new THREE.Euler(0,-PI/2,0)),escS=V();
   const escVai=()=>{const e=P.shield;if(esc||!e||!e.parent||e.parent===P.torso)return;P.torso.updateWorldMatrix(true,false);e.updateWorldMatrix(true,false);M.copy(P.torso.matrixWorld).invert().multiply(e.matrixWorld).decompose(escA,escQ,escS);
@@ -160,7 +160,7 @@ subir:{
     if(o.tipo==='agua'){o.yb=clamp(P.g.position.y+H-o.y0,-1.1,.1);N.d=0;N.quer=false;N.vy=0;}
     const lento=(pesado()?1.30:1)*(demais()?1.2:1)*mix(1.18,1,clamp(player.st/(player.maxSt*.4),0,1));
     let T={mureta:.90+.24*o.h,parede:1.26+.46*o.h,sobe:.96+.46*o.h,agua:1.60+.32*Math.max(0,o.h)+(o.h>E.maxAgua?1:0)}[o.tipo]*lento;
-    /* quem vem andando entra no gesto com a velocidade que trazia, e sai dele já no passo */const m_=moveDir(),vel=Math.max(0,player.vel.x*o.dx+player.vel.z*o.dz),v0=o.tipo==='agua'?Math.min(vel,.8):vel,v1=m_.mag>.1&&m_.x*o.dx+m_.z*o.dz>.5?clamp(vel*.45,1.5,2.6):0;/* quem vinha correndo sai mais solto */
+    /* quem vem andando entra no gesto com a velocidade que trazia, e sai dele já no passo */const m_=moveDir(),vel=Math.max(0,player.vel.x*o.dx+player.vel.z*o.dz),v0=vel,v1=m_.mag>.1&&m_.x*o.dx+m_.z*o.dz>.5?clamp(vel*.45,1.5,2.6):0;/* quem vinha correndo sai mais solto */
     o.arma=!!(V8.arma&&V8.arma.st==='mao'&&P.sword&&P.sword.visible);const K=FAZ[o.tipo](o,H),a0=K[1][1].s,ch=v0>1&&a0>.03?clamp(2.2*a0/v0/(K[1][0]*T),.40,1):1;T*=(1-K[1][0]*(1-ch))/.92;
     Object.assign(E,{on:1,tipo:o.tipo,o,t:0,u:0,T,x:p.x,z:p.z,yaw:Math.atan2(o.dx,o.dz),H,fn:curva(K,v0*T,v1*T,ch),s1:K[K.length-1][1].s,v0,v1,agua:o.tipo==='agua'?o.y0:null,hp:player.hp,s0:0,cam:[E.camY??P.g.position.y,o.y0+o.y1],
       v:hyp(player.vel.x,player.vel.z),uma:o.tipo==='mureta',ult:{tipo:o.tipo,h:+o.h.toFixed(2),T:+T.toFixed(2)}});
@@ -180,7 +180,7 @@ subir:{
     const passa=x=>u0<x&&u>=x,md=E.tipo==='agua'||V8.lagoa2&&terrainAt('vila',p.x,p.z).name==='tábua';
     if(passa(.18))som(md?'pier':'queda',.16,1.5);if(passa(.60)&&E.tipo!=='mureta')som(md?'pier':'queda',.20,1.25);if(passa(E.tipo==='mureta'?.78:.88)){som(md?'pier':'queda',.26,1.1);if(!md)V8.poeira(p.x,p.z,3);}
     if(E.agua!==null&&V8.particula&&u<.75&&Math.random()<dt*26)for(const s of[-1,1])V8.particula(p.x+s*.2,P.g.position.y+.75,p.z,{l:.5,v:[s*.2,-.3,0],g:9,s:.02,a:.4*(.25+.75*(1-(dayCycle.darkness||0))),c:[.62,.68,.68]});
-    if(u>=1){const N=V8.nado,ag=E.agua!==null,m=moveDir();E.camY=o.y0+o.y1;larga();if(p.sal)p.sal.em=0;if(p.hra)p.hra.em=0;player.swimming=false;tS=0;{/* o que sobrou do quadro já é passo */const r=Math.min(.05,E.t-E.T)*E.v1;p.x+=o.dx*r;p.z+=o.dz*r;}if(m.mag>.1){const v=Math.max(.6,E.v1*.9);player.vel.x=m.x*v;player.vel.z=m.z*v;}if(ag){V8.wet=Math.max(V8.wet||0,.8);/* o nado acaba aqui, sem voltar a deitar o corpo; a espada sai do lugar dela, não aparece na mão */N.on=false;N.w=N.d=0;const A=V8.arma;if(A&&A.st==='mao'){A.u=0;A.alvo=1;A.dur=.6;A.som=0;if(A.escudoCostas)A.escudoCostas();}}guarda();}};
+    if(u>=1){const N=V8.nado,ag=E.agua!==null,m=moveDir();E.camY=o.y0+o.y1;larga();if(p.sal)p.sal.em=0;if(p.hra)p.hra.em=0;player.swimming=false;tS=0;{/* o que sobrou do quadro já é passo */const r=Math.min(.05,E.t-E.T)*E.v1;p.x+=o.dx*r;p.z+=o.dz*r;}if(m.mag>.1){const v=Math.max(.6,E.v1*.9);player.vel.x=m.x*v;player.vel.z=m.z*v;}if(ag){V8.wet=Math.max(V8.wet||0,.8);/* o nado acaba aqui, sem voltar a deitar o corpo; a espada sai do lugar dela, não aparece na mão */N.on=false;N.w=N.d=0;const A=V8.arma;if(A&&A.st==='mao'){A.u=0;A.alvo=1;A.dur=.95;A.som=0;if(A.escudoCostas)A.escudoCostas();}}guarda();}};
 
   /* ---- a tecla ---- */
   const rumo=()=>{const m=moveDir();if(m.mag>.1&&(m.x||m.z)){const l=hyp(m.x,m.z);return[m.x/l,m.z/l];}const y=V8.fp>.5?camYaw:player.yaw;return[Math.sin(y),Math.cos(y)];};
@@ -200,24 +200,24 @@ subir:{
 
   /* ================= ESCADA ================= */
   /* w: quanto há de escada · sobe: 1 subindo, -1 descendo · off: quanto o corpo desenhado está acima do piso cru */
-  const D=V8.degrau={w:0,sobe:0,off:0};let tD=0,al=0,resD=0,bA=null,pA=[0,0],zA='',ddx=0,ddz=1;const PES=[{},{}];let rampa=0,custo=0,VJ=null,vx=0,vz=0,tV=0;const VISTO=new Map();
+  const D=V8.degrau={w:0,sobe:0,off:0};let tD=0,al=0,resD=0,bA=null,pA=[0,0],zA='',ddx=0,ddz=1;const PES=[{},{}];let dPe=.016,rampa=0,custo=0,VJ=null,vx=0,vz=0,tV=0;const VISTO=new Map();
   /* em muita escada o piso é uma rampa por baixo dos degraus desenhados: ali o pé pergunta à malha onde está o degrau */
   const visto=(x,z,y)=>{if(!rampa||player.zone!=='vila')return y;const k=Math.round(x*12)+','+Math.round(z*12),g=VISTO.get(k);if(g!==undefined)return Math.abs(g-y)<.4?g:y;if(!VJ||tV<=0||hyp(x-vx,z-vz)>2.6){VJ=junta(x,z,4);vx=x;vz=z;tV=3;}
     const A=corte(VJ,x,z-.04,0,1,y,-.30,.32,.08,UM);let h=-9;for(let i=1;i<A.length;i+=2)if(A[i]<=.32&&A[i]>h)h=A[i];const r=h>-.30?y+h:y;if(VISTO.size>400)VISTO.clear();VISTO.set(k,r);return r;};
-  const mede=()=>{const p=player.pos,v=hyp(player.vel.x,player.vel.z);if(v>.4){ddx=player.vel.x/v;ddz=player.vel.z/v;}const H=[];for(let i=-4;i<=9;i++)H.push(chao(p.x+ddx*i*.1,p.z+ddz*i*.1));
-    let salto=0;for(let i=1;i<H.length;i++)salto=Math.max(salto,Math.abs(H[i]-H[i-1]));const inc=(H[13]-H[1])/1.2,obra=player.zone!=='vila'||H[4]-groundH(p.x,p.z)>.05||H[11]-groundH(p.x+ddx*.7,p.z+ddz*.7)>.05;
+  const mede=()=>{const p=player.pos,v=hyp(player.vel.x,player.vel.z);if(v>.4){ddx=player.vel.x/v;ddz=player.vel.z/v;}/* quem vai depressa olha mais longe */const e=1+Math.min(.6,v*.1),H=[];for(let i=-4;i<=9;i++)H.push(chao(p.x+ddx*i*.1*e,p.z+ddz*i*.1*e));
+    let salto=0;for(let i=1;i<H.length;i++)salto=Math.max(salto,Math.abs(H[i]-H[i-1]));const inc=(H[13]-H[1])/1.2/e,obra=player.zone!=='vila'||H[4]-groundH(p.x,p.z)>.05||H[11]-groundH(p.x+ddx*.7,p.z+ddz*.7)>.05;
     /* degrau alto demais num salto só é beira ou mureta, não escada */al=salto<.62&&Math.abs(inc)>.20&&Math.abs(inc)<1.6&&(salto>.09||obra)?1:0;if(al){D.sobe=Math.sign(inc);custo=inc>0?Math.min(.40,.10+inc*.40):Math.min(.36,.04-inc*.38);rampa=obra&&salto<.09?1:0;}};
   const degrau=dt=>{const p=player.pos,fora=E.on||noAr()||player.swimming||player.dead||sela()||V8.cena||(V8.trapaca&&V8.trapaca.fly)||V8.capturado&&V8.capturado()||V8.salto&&V8.salto.prep>0,cru=chao(p.x,p.z);
     if(fora){D.w=Math.max(0,D.w-dt*5);D.off=0;bA=null;al=0;return;}
-    if((tD-=dt)<=0){tD=.1;mede();}D.w=clamp(D.w+(al?dt:-dt)*6,0,1);if(tV>0)tV-=dt;if(!al&&D.w<=0&&VJ){VJ=null;VISTO.clear();}
+    dPe=dt;if((tD-=dt)<=0){tD=.06;mede();}D.w=clamp(D.w+(al?dt*8:-dt*5),0,1);if(tV>0)tV-=dt;if(!al&&D.w<=0&&VJ){VJ=null;VISTO.clear();}
     let base=cru;if(D.w>.001){let s=0;/* perto pesa mais que longe: a subida começa e acaba em curva, não em quina */for(let i=-5;i<=5;i++)s+=(6-Math.abs(i))*clamp(chao(p.x+ddx*i*.12,p.z+ddz*i*.12),cru-.6,cru+.6);base=mix(cru,s/36,ss(0,1,D.w));}
     /* o que a base saltar além do que o passo explica vira um resto que se apaga: nenhum degrau solto dá tranco */
-    const mv=hyp(p.x-pA[0],p.z-pA[1]);if(bA===null||zA!==player.zone||!(mv<=1.6)||!isFinite(base+bA+resD))resD=0;else{const d=base-bA,m=mv*1.05+.012;if(Math.abs(d)>m)resD=clamp(resD-(d-Math.sign(d)*m),-.55,.55);}
+    const mv=hyp(p.x-pA[0],p.z-pA[1]);if(bA===null||zA!==player.zone||!(mv<=1.6)||!isFinite(base+bA+resD))resD=0;else{const d=base-bA,m=mv*mix(.45,1.05,D.w)+.012;if(Math.abs(d)>m)resD=clamp(resD-(d-Math.sign(d)*m),-.55,.55);}
     resD*=Math.exp(-dt*7);if(Math.abs(resD)<.002)resD=0;bA=base;pA=[p.x,p.z];zA=player.zone;D.off=clamp(base-cru+resD,-.55,.55);P.g.position.y+=D.off;};
   /* o pé (chamado pela passada, 50-andar): no apoio fica no degrau em que pousou; no ar vai do degrau que deixou ao que vai pisar */
-  D.pe=(i,apoio,q,wx,wz,lx,lz,gy,sc)=>{const F=PES[i],w=ss(0,1,D.w);if(apoio){if(!F.ap){F.ap=1;F.y=visto(wx,wz,chao(wx,wz));F.q=0;}F.v=F.y;return[clamp((F.y-gy)/sc,-.62,.62),0,0,w];}
-    if(F.ap||F.y===undefined){F.ap=0;F.y0=F.y===undefined?chao(wx,wz):F.y;F.q=0;}/* onde vai pisar: visto ao sair e de novo a meio do passo */if(!F.q||F.q<2&&q>.55){F.q=q>.55?2:1;F.al=visto(lx,lz,chao(lx,lz));}const al_=F.al,s=al_-F.y0,k=s>0?ss(0,.55,q):ss(.40,1,q),alto=Math.max(0,s)*.35*Math.sin(PI*Math.min(1,q*1.15))+.05*Math.sin(PI*q);F.y=al_;F.v=mix(F.y0,al_,k);return[clamp((F.v-gy)/sc,-.62,.75),alto/sc,s<-.04?.38*ss(.45,1,q):0,w];};
-  D.solta=()=>{for(const F of PES)F.ap=F.y=F.q=undefined;};
+  D.pe=(i,apoio,q,wx,wz,lx,lz,gy,sc)=>{const F=PES[i],w=ss(0,1,D.w);if(apoio){if(!F.ap){F.ap=1;F.y=visto(wx,wz,chao(wx,wz));F.q=0;if(F.v===undefined)F.v=F.y;}/* se o degrau não é bem o que se esperava, o pé termina de assentar em vez de estalar */F.v+=(F.y-F.v)*(1-Math.exp(-dPe*22));return[clamp((F.v-gy)/sc,-.62,.62),0,0,w];}
+    if(F.ap||F.y===undefined){F.ap=0;F.y0=F.v===undefined?chao(wx,wz):F.v;F.q=0;}/* onde vai pisar: visto ao sair e de novo a meio do passo */if(!F.q||F.q<2&&q>.55){F.q=q>.55?2:1;F.al=visto(lx,lz,chao(lx,lz));if(F.q<2||F.as===undefined)F.as=F.al;}F.as+=(F.al-F.as)*(1-Math.exp(-dPe*24));const al_=F.as,s=al_-F.y0,k=s>0?ss(0,.55,q):ss(.40,1,q),alto=Math.max(0,s)*.35*Math.sin(PI*Math.min(1,q*1.15))+.05*Math.sin(PI*q);F.y=al_;F.v=mix(F.y0,al_,k);return[clamp((F.v-gy)/sc,-.62,.75),alto/sc,s<-.04?.38*ss(.45,1,q):0,w];};
+  D.solta=()=>{for(const F of PES)F.ap=F.y=F.q=F.v=undefined;};
   /* o chão que o passo vê: escada custa como a ladeira já custava */
   const _ta=terrainAt;terrainAt=function(zn,x,z){const t=_ta(zn,x,z);const sai=tS<.45?mix(.28,1,ss(0,.45,tS)):1;return(D.w>.02||sai<1)&&t&&x===player.pos.x&&z===player.pos.z&&!E.on?{...t,speed:t.speed*(1-D.w*custo)*sai}:t;};
 
