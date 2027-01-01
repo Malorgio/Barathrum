@@ -304,6 +304,8 @@ Todas usam o mesmo motor, `V8.masmorra.zona` em `src/v8/89zzy4-masmorra-zona.js`
 - **Igreja de Baixo** (`89zzy8`): -3500, 1750. Fora só se vê o telhado; desce-se pela corda do sino. Nave alagada, braços, coro e altar. Chefe: a Coisa do Altar, um dos dois lugares do além. Com a água da Casa das Comportas baixada, a porta grande abre.
 - **O Sumidouro** (`89zzy9`): onde o Rio do Maciço entra na pedra. Lago com três quedas, arco de pedra que se atravessa, moinho escondido, acampamento e um oco atrás da queda do fundo. Não há luta, a menos que se risque um nome do livro: aí vem o Cobrador do Fórum.
 
+**Plantas:** [as seis, com números e caminhos](../previas/masmorras/plantas/). Saem da própria obra: `node ferramentas/masmorras/planta.mjs` grava os dados e `previas/masmorras/plantas.html` desenha.
+
 **Sem gente à vista.** A ordem de 27/12 tirou as pessoas do jogo. Presos, doentes e fugitivos destas fichas aparecem só pelo que deixaram: gaiola vazia, sopa quente, lista na parede. Quando as pessoas voltarem, os lugares delas já estão prontos.
 
 **Ainda não feito:** as missões completas das fichas (quem tirar, quem avisar), frio que mata no lago do Degelo, e a água do vale subindo e descendo de vista.
