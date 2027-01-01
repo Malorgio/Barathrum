@@ -79,7 +79,7 @@
        Longe demais, a ameaça encosta na borda, do lado de onde vem */
     const I=inimigos(px,pz,zn),gr=[],vis=new Uint8Array(I.length);for(let k=0;k<I.length;k++){if(vis[k])continue;vis[k]=1;const fila=[k];let sx=0,sz=0,n=0;
       while(fila.length){const a=fila.pop();sx+=I[a][0];sz+=I[a][1];n++;for(let b=0;b<I.length;b++)if(!vis[b]&&hyp(I[a][0]-I[b][0],I[a][1]-I[b][1])<18){vis[b]=1;fila.push(b);}}gr.push([sx/n,sz/n]);}
-    for(const[x,z]of gr){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-11*u;if(l>mx){a*=mx/l;b*=mx/l;}cola('ameaca',a,b);}};
+    const ja=[],perto2=IC.LADO.ameaca*u*.9;for(const[x,z]of gr){let a=(x-px)*e,b=(z-pz)*e;const l=hyp(a,b),mx=c-(b<0&&Math.abs(a)<l*.2?30:11)*u;/* ao norte, desce para não cobrir o N, como a cidade */if(l>mx){a*=mx/l;b*=mx/l;}/* duas ameaças que cairiam uma sobre a outra viram uma */if(ja.some(q=>hyp(q[0]-a,q[1]-b)<perto2))continue;ja.push([a,b]);cola('ameaca',a,b);}};
   /* casa é o que a parede fecha: o que não se alcança a pé, nem de fora nem de onde se está, ganha telhado */
   const SO=new Uint8Array(MX*MX),FI=new Int32Array(MX*MX);let bx=1e9,bz=0,bk='';
   const inunda=(q,v)=>{let a=0,b=0;const poe=k=>{if(!SO[k]){SO[k]=v;FI[b++]=k;}};for(const k of q)poe(k);while(a<b){const k=FI[a++],i=k%W;if(i)poe(k-1);if(i<W-1)poe(k+1);if(k>=W)poe(k-W);if(k<W*W-W)poe(k+W);}return b;};
