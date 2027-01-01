@@ -119,7 +119,7 @@ transformed*=1.-smoothstep(corte-faixa, corte, length(cameraPosition.xz-origemDa
 | Cor ACES | já existia | nada (paleta espera escolha) |
 | Materiais PBR, sujeira e desgaste | já existia (musgo, líquen, molhado) | nada |
 | Geometria procedural | já existia (pedras, abetos, chão) | nada |
-| Luz atravessando a folha (subsurface) | não existia | **feito**, espera a escolha de Felipe |
+| Luz atravessando a folha (subsurface) | não existia | **feito**, Felipe escolheu manter |
 | Partículas de poeira e lama | poeira no passo e na esquiva (`V8.poeira`) | nada |
 | Reflexo plano na água | a água reflete o céu do ambiente | não vale: desenha a cena duas vezes |
 | Pé que se ajusta ao chão (IK) | não existe | fica para a frente de animação (subir e escalar) |
@@ -135,7 +135,7 @@ transformed*=1.-smoothstep(corte-faixa, corte, length(cameraPosition.xz-origemDa
 
 O número de chamadas fica igual (a caixa vai no lugar da peça). Nas fotos ligado e desligado nada some; o que muda é câmera e legenda. Risco: ao virar rápido, uma peça escondida pode aparecer um quadro atrasada (33 ms); só dá para ver no Mac. `?semoclusao` desliga.
 
-**Luz atravessando a folha.** Folhas (material recortado, dos dois lados) ganham luz do sol na cor delas quando a câmera olha para o sol através da copa: `outgoingLight += diffuseColor.rgb * corDoSol * pow(max(dot(-V, L), 0), 8) * 0.55`. Cinco contas por ponto de folha; de costas para o sol nada muda. Como muda a imagem contra o sol (o poente aprovado pode mudar), fica ligada no rascunho e espera Felipe escolher. `?semcontraluz` desliga. Foto: `previas/visual-etapa5/contraluz-sem-com.jpg`.
+**Luz atravessando a folha.** Folhas (material recortado, dos dois lados) ganham luz do sol na cor delas quando a câmera olha para o sol através da copa: `outgoingLight += diffuseColor.rgb * corDoSol * pow(max(dot(-V, L), 0), 8) * 0.55`. Cinco contas por ponto de folha; de costas para o sol nada muda. Felipe escolheu manter (01/01). `?semcontraluz` desliga. Foto: `previas/visual-etapa5/contraluz-sem-com.jpg`.
 
 ## Próximas etapas
 
