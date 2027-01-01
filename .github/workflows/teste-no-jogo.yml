@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nome: [hoje, conserto]
+        nome: [conserto]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -31,10 +31,10 @@ jobs:
           cp mac/preload-novo.js "$N/app/preload.js"; cp mac/app/index.html "$N/app/index.html"
           echo '{"name":"barathrum","version":"6.0.0","main":"app/main.js"}' > "$N/package.json"
           ls -a "$N/app"; ls "$HOME/Library/Application Support/Barathrum" 2>/dev/null || echo '>> sem perfil anterior'
-          for vez in 1 2; do
+          for vez in 1; do
             "$RUNNER_TEMP/e/node_modules/.bin/electron" "$N" --remote-debugging-port=9333 --use-mock-keychain >"$RUNNER_TEMP/saida.txt" 2>&1 & P=$!
             node ferramentas/foto/zero.js "${{ matrix.nome }}-$vez" 240 $([ $vez = 2 ] && echo mundo) || true
             pkill -P $P || true; kill $P 2>/dev/null || true; wait $P 2>/dev/null || true; sleep 2
             sed 's/^/>> SAIDA /' "$RUNNER_TEMP/saida.txt" | cut -c1-240 | head -12
-            sed "s/^/>> LOG$vez /" "$N/barathroll-log.txt" | grep -v 'itens/' | cut -c1-300 | head -70
+            sed "s/^/>> LOG$vez /" "$N/barathroll-log.txt" | grep -v 'itens/' | cut -c1-300 | grep -v escala | head -110
           done
