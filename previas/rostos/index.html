@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><title>Rostos</title><style>body{margin:0;background:#15171a;overflow:hidden}canvas{display:block}</style><script type="importmap">{"imports":{"three":"../../three.module.js"}}</script>
+<script type="module">
+import * as THREE_ from 'three';window.THREE={...THREE_};window.V8={};
+await new Promise(r=>{const s=document.createElement('script');s.src='../../src/v8/89m9-rostos.js';s.onload=r;document.head.append(s);});
+const A='../../assets/rostos/',J=await(await fetch(A+'rostos.json')).json(),R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(1);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;document.body.append(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0x15181b);S.add(new THREE.HemisphereLight(0xa9b6c4,0x4a3d30,1.25));for(const[c,i,x,y,z]of[[0xffe0c0,2.7,-1.7,1.5,3],[0xa9c8e8,2.6,2.6,2.2,-3.4],[0x86a6c8,1.8,-2.6,2.4,-3.4]]){const l=new THREE.DirectionalLight(c,i);l.position.set(x,y,z);S.add(l);}
+const C=new THREE.PerspectiveCamera(20,1,.05,10),G={};
+window.pega=async n=>G[n]||(G[n]=await V8.rostos.monta({buf:await(await fetch(A+n+'.bin')).arrayBuffer(),cor:A+n+'-cor.jpg',nor:A+n+'-nor.jpg',mas:A+n+'-mas.jpg',dados:J[n]}));
+/* quadros: [nome, cabelo, barba, pele, giro, olhar y, distância, aparada] */
+window.grade=async(Q,col,w,h)=>{const lin=Math.ceil(Q.length/col);R.setSize(innerWidth,innerHeight);R.setScissorTest(true);R.setClearColor(0x15181b);R.clear();w=w||Math.floor(innerWidth/col);h=h||Math.floor(innerHeight/lin);
+ for(let i=0;i<Q.length;i++){const[n,c,b,p,g,y,d,ap]=Q[i],o=await pega(n);V8.rostos.tinge(o,c,b,p);V8.rostos.apara(o,!!ap);S.add(o);o.rotation.y=g||0;const X=i%col*w,Y=innerHeight-(Math.floor(i/col)+1)*h;R.setViewport(X,Y,w,h);R.setScissor(X,Y,w,h);C.aspect=w/h;C.updateProjectionMatrix();C.position.set(0,y??-.03,d||1.15);C.lookAt(0,y??-.03,0);R.render(S,C);S.remove(o);}
+ await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));};
+window.pronto=true;
+</script>
