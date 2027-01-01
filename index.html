@@ -59765,9 +59765,7 @@ function passoDoJogo(dt){
       floorYAt(lockTarget.zone,lockTarget.pos.x,lockTarget.pos.z)+0.18,lockTarget.pos.z);
     lockRing.rotation.z+=dt*1.6;
   }else if(lockTarget){lockTarget=null;lockRing.visible=false;}
-  const runFov=player.correndo&&Math.hypot(player.vel.x,player.vel.z)>5?64:58;
-  if(Math.abs(camera.fov-runFov)>0.05){camera.fov+=(runFov-camera.fov)*Math.min(1,dt*4);
-    camera.updateProjectionMatrix();}
+  /* o campo de visão é só do V8.tickCam (70-comandos): aqui ele puxava de volta para 58, e quem escolhia 75 recebia 69 */
   if(!dragging&&Math.abs(camVel)>0.0004){camYaw+=camVel;camVel*=Math.exp(-dt*7);} // inércia da câmera
   camera.position.lerp(new T3.Vector3(
     cx+(Math.random()-0.5)*camShake*0.5,cy+(Math.random()-0.5)*camShake*0.35,cz),
@@ -64005,6 +64003,9 @@ camera.far=1900;camera.updateProjectionMatrix();
     localStorage.setItem('barathrum-m1-preset','2');}
   if(qSel)qSel.value=settings.quality;
   if(settings.quality==='m1')applyM1();
+  /* janela mudou de tamanho: refaz a conta da resolução. Abrir pequeno e ir para tela cheia ficava com a densidade da janela pequena.
+     Vem depois do resize() do começo do arquivo, que já pôs o tamanho novo */
+  addEventListener('resize',()=>{if(settings.quality==='m1')applyM1();});
   const _applyQuality73=applyQuality;
   applyQuality=function(){
     if(settings.quality==='m1'){applyM1();return;}
@@ -64879,6 +64880,43 @@ V8.PRESSA=8.4/6.4;
       if(Z.liga&&m&&!visto.has(m)){visto.add(m);if(folha(m)&&!renderer.properties.get(m).currentProgram){m.defines={...(m.defines||{}),V8_FOLHA:''};Z.n++;Z.mats.push(m);}}
       return cru.call(this,c,s,g,m,o,gr);};
   }
+}
+</script>
+<script type="text/plain" data-p="00h-placa-caiu">/* ---------- V8.00h — A PLACA DE VÍDEO CAIU ----------
+   O Mac pode tirar a placa do jogo (memória cheia, sono, troca de tela). A imagem some, e antes o mundo seguia andando no escuro,
+   sem guardar nada e sem dizer o que houve. Agora, na hora da queda:
+   1. guarda o progresso (saveGame, com todas as camadas que os outros módulos puseram nele);
+   2. para o mundo: nenhum quadro novo, e as teclas e o mouse não chegam ao jogo;
+   3. mostra um aviso com um botão só, que abre o jogo de novo.
+   Por que abrir de novo, e não seguir: o reflexo do céu, as árvores de longe e as paredes de Aurelia são pintados uma vez dentro da
+   placa. Quando ela volta, voltam vazios. Abrir de novo refaz tudo.
+   Registrado cedo, antes de 70-comandos: assim o teclado para aqui primeiro, e a queda durante a carga também é avisada.
+   Para provar: renderer.getContext().getExtension('WEBGL_lose_context').loseContext(). */
+{
+  let caiu=false;
+  const css=document.createElement('style');css.textContent=`
+   #v8placa{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:var(--b-fundo);color:var(--b-texto);font-family:var(--b-f-serif);cursor:default}
+   #v8placa .cx{width:min(440px,88vw);display:grid;gap:var(--b-e4);justify-items:start}
+   #v8placa h2{font:400 var(--b-t-titulo)/1.2 var(--b-f-titulo);margin:0;color:var(--b-texto)}
+   #v8placa p{font-size:var(--b-t-corpo);line-height:1.5;margin:0;color:var(--b-texto-2)}
+   #v8placa button{min-height:46px;margin-top:var(--b-e2);padding:8px 20px;background:none;border:1px solid var(--b-ouro-fio);color:var(--b-texto);font:400 19px var(--b-f-serif);cursor:pointer}
+   #v8placa button:hover,#v8placa button:focus-visible{border-color:var(--b-ouro);outline:1px solid var(--b-ouro)}`;
+  document.head.appendChild(css);
+  const mostra=(jogando,guardou)=>{const d=document.createElement('div');d.id='v8placa';d.setAttribute('role','alertdialog');d.setAttribute('aria-labelledby','v8placaT');
+    d.innerHTML='<div class="cx"><h2 id="v8placaT">A imagem caiu</h2><p>A placa de vídeo do computador parou e o jogo perdeu a imagem.</p><p>'+
+      (!jogando?'Abra o jogo de novo para continuar.':guardou?'Seu progresso foi guardado agora. Abra o jogo de novo e escolha Continuar.':'Não deu para guardar este momento. Ao continuar, você volta ao último ponto guardado.')+
+      '</p><button type="button">Abrir o jogo de novo</button></div>';
+    const b=d.querySelector('button');b.onclick=()=>location.reload();document.body.appendChild(d);b.focus({preventScroll:true});};
+  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();if(caiu)return;caiu=true;
+    const i=renderer.info.render;V8.lost={ms:Math.round(performance.now()),msg:e.statusMessage,quadro:i.frame,calls:i.calls,tri:i.triangles};
+    let jogando=false,guardou=false;try{jogando=!!started;guardou=jogando&&saveGame()===true;}catch(x){console.error('placa',x);}V8.lost.guardou=guardou;
+    window.requestAnimationFrame=()=>0;/* o quadro que já estava na fila ainda roda; depois dele, mais nenhum */
+    if(document.pointerLockElement)document.exitPointerLock();
+    mostra(jogando,guardou);});
+  /* com o aviso aberto, tecla e mouse são dele; Cmd e Ctrl passam, para recarregar ou sair pelo menu */
+  for(const n of['keydown','keyup','mousedown','mouseup','mousemove','wheel','click','contextmenu'])addEventListener(n,e=>{if(!caiu||e.metaKey||e.ctrlKey)return;
+    const a=document.getElementById('v8placa');if(a&&a.contains(e.target)&&(n!=='keydown'||e.key==='Enter'||e.key===' ')){if(n!=='click')e.stopPropagation();return;}
+    e.preventDefault();e.stopImmediatePropagation();},true);
 }
 </script>
 <script type="text/plain" data-p="05-paleta">/* ---------- PALETA DO MUNDO DE FORA (fase 3 do ambiente) ----------
@@ -117002,9 +117040,6 @@ golpesSorteados:{
   {let reg=[],rT=0,dT=0,i0=0;const junta=()=>{const vis=new Set(reg.map(r=>r.o)),N=[];for(const top of scene.children){if(top===P.g||top===skyGroup||top.userData.keep)continue;top.traverse(o=>{if(vis.has(o)||!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.userData.tag||o.userData.keep||o.layers.mask!==1||!o.geometry||!o.material||o.material.transparent||o.material.isMeshBasicMaterial)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const e=o.matrixWorld.getMaxScaleOnAxis(),r=o.geometry.boundingSphere.radius*e;if(!(r<1.25))return;N.push({o,top,l:r<.3?46:r<.7?64:88});});}reg=reg.filter(r=>r.top.parent===scene).concat(N);};
    const _tw=V8.tickWorld;V8.tickWorld=function(dt){if(_tw)_tw(dt);if((rT-=dt)<=0){rT=9;junta();}if((dT-=dt)>0)return;dT=.5;const x=camera.position.x,z=camera.position.z;for(const r of reg){const d=Math.hypot(r.top.position.x-x,r.top.position.z-z),m=d<(r.o.layers.mask?r.l+4:r.l)?1:0;if(r.o.layers.mask!==m&&r.o.layers.mask<2)r.o.layers.mask=m;}
      for(const o of V8.trigos||(V8.trigos=scene.children.filter(o=>o.userData.tag==='trigo'||o.userData.tag==='couve')))o.visible=player.zone==='vila'&&z<104&&Math.hypot(x,z-20)<120;};V8.longe=()=>reg.length;}
-  /* placa de vídeo reiniciou: guarda o progresso e deixa o navegador devolver o contexto */
-  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const i=renderer.info;
-    V8.lost={ms:Math.round(performance.now()),msg:e.statusMessage,quadro:i.render.frame,calls:i.render.calls,tri:i.render.triangles};});
   /* ?cena=x,z,yaw[,zona]&hora=12&clima=chuva&dist=8&pitch=0.3 — só desenvolvimento, não grava save */
   const q=new URLSearchParams(location.search);
   if(q.has('auto')){V8.obst=obstacles;V8.cercas=CERCAS;V8.cena3=scene;}

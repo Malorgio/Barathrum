@@ -34,6 +34,7 @@ App instalado: `58acdb22`, em 01/01/2027, 17h04.
 
 | Pedido | O que traz | Falta |
 |---|---|---|
+| `graficos/fase-1`, sem pull request | Três defeitos da auditoria gráfica (01/01): o campo de visão sai igual ao escolhido (um dono só, `V8.tickCam`); a resolução é refeita quando a janela muda de tamanho; queda da placa de vídeo guarda o progresso, para o mundo e avisa (`00h-placa-caiu.js`) | Abrir no Mac: mira do arco (fecha mais, 38 em vez de 45), janela pequena para tela cheia, e a queda provocada |
 | `interface/redesenho`, sem pull request | Interface nova (pedido de Felipe, 01/01): inventário, loja, janela pequena e barra de 12 casas, com o visual aprovado por ele | Provas em foto e teclas; prévia da criação e das outras telas; só vai à `main` por ordem dele |
 | #57 `fauna/modelos-e-comportamento` | 14 bichos esculpidos, com comportamento próprio, e o ogro novo nos lugares do antigo | FPS no Mac; ogro nas ruínas do nordeste |
 | #50 `corpo/subir-e-escalar` | escada contínua, sair da água pelo píer, escalar até 1,80 m | FPS, teclado e controle de verdade |
