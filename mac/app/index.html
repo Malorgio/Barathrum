@@ -90290,22 +90290,70 @@ apuro:{
   V8.prog={AT,K,ef,doze,custo,vida,folego,veste,regra,falta,mult,dano,faixa,aqui,de,PERIGO,NOME,NOTA,vesteClasse,converte,limpo};
 }
 </script>
+<script type="text/plain" data-p="89m9-rostos">/* ---------- ROSTOS: as cabeças dos modelos de Felipe, com cabelo, barba e pele tingidos por máscara ----------
+   Formato, nomes e ponto do pescoço: docs/ROSTOS.md. Feitas por ferramentas/rostos/. Nada aqui mexe no corpo (39 e 40).
+   Máscara: R = fio (cabelo, sobrancelha, barba), G = quanto desse fio é barba, B = no fio, claro e escuro; na pele, quanto tinge. */
+V8.rostos=(()=>{
+  const lin=h=>{const c=new T3.Color(h);return new T3.Vector3(c.r,c.g,c.b);};
+  const malha=(buf,d)=>{const g=new T3.BufferGeometry(),n=d.v,P=new Uint16Array(buf,0,n*4),N=new Int8Array(buf,n*8,n*4),U=new Uint16Array(buf,n*12,n*2),I=new Uint16Array(buf,n*16,d.i),p=new Float32Array(n*3);
+    for(let i=0;i<n;i++)for(let k=0;k<3;k++)p[i*3+k]=d.min[k]+(d.max[k]-d.min[k])*P[i*4+k]/65535;
+    g.setAttribute('position',new T3.BufferAttribute(p,3));g.setAttribute('normal',new T3.BufferAttribute(N.slice(),4,true));g.setAttribute('uv',new T3.BufferAttribute(U,2,true));g.setIndex(new T3.BufferAttribute(I,1));g.computeBoundingSphere();g.userData={p:p.slice(),n:N.slice()};return g;};
+  /* barba aparada: os fios encolhem para o queixo; a malha não é cortada, porque embaixo da barba não existe rosto. O peso de cada ponto vem no quarto byte da normal */
+  const apara=(o,sim)=>{const g=o.geometry,P=g.attributes.position,N=g.attributes.normal,{p,n}=g.userData,Y=-.128,Z=-.035,lon=o.userData.longa,E=lon?.042:.030,T=lon?.10:.06;P.array.set(p);N.array.set(n);
+    if(sim)for(let i=0;i<P.count;i++){const b=n[i*4+3]/127;if(b<.02)continue;let x=p[i*3],y=p[i*3+1],z=p[i*3+2];const e=Math.min(1,Math.max(0,(-.07-y)/.05)),q=1-.16*e;x*=q;z=Z+(z-Z)*(1-.10*e);
+        if(y<Y){const f=Y-y;y=Y-E*(1-Math.exp(-f/E))-f*T;if(lon){const a=1-.42*(1-Math.exp(-f/.07));x*=a;z=.06+(z-.06)*a;}const k=Math.max(.2,Math.exp(-f/E)+T),v=[n[i*4],n[i*4+1]/k,n[i*4+2]],l=Math.hypot(...v)||1;for(let c=0;c<3;c++)N.array[i*4+c]=Math.round(v[c]/l*127);}
+        P.array[i*3]+=(x-P.array[i*3])*b;P.array[i*3+1]+=(y-P.array[i*3+1])*b;P.array[i*3+2]+=(z-P.array[i*3+2])*b;}
+    P.needsUpdate=N.needsUpdate=true;g.computeBoundingSphere();};
+  const foto=(src,cor)=>new Promise((ok,ruim)=>{const i=new Image();i.onload=()=>{const t=new T3.Texture(i);t.flipY=false;t.anisotropy=4;if(cor)t.colorSpace=T3.SRGBColorSpace;t.needsUpdate=true;ok(t);};i.onerror=()=>ruim(new Error('foto do rosto'));i.src=src;});
+  /* d: {buf, cor, nor, mas, dados}; devolve a malha, com a origem entre os olhos, frente em +z e medida em metros */
+  const monta=async d=>{const[map,nor,mas]=await Promise.all([foto(d.cor,1),foto(d.nor),foto(d.mas)]),D=d.dados,
+      U={uMas:{value:mas},uCab:{value:lin(0x4a3220)},uBar:{value:lin(0x4a3220)},uPele:{value:new T3.Vector3(1,1,1)}},
+      m=new T3.MeshStandardMaterial({map,normalMap:nor,normalScale:new T3.Vector2(1,-1),roughness:.62,metalness:0});
+    m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uMas;uniform vec3 uCab,uBar,uPele;float rFio;')
+      .replace('#include <map_fragment>',`#include <map_fragment>
+        {vec3 k=texture2D(uMas,vMapUv).rgb;rFio=smoothstep(.06,.94,k.r);float l=pow(k.b*2.,1.667);
+         vec3 fio=mix(uCab,uBar,smoothstep(.15,.85,k.g))*l;fio=mix(fio,vec3(dot(fio,vec3(.3,.6,.1))),.18*smoothstep(1.2,2.6,l));
+         diffuseColor.rgb=mix(diffuseColor.rgb*mix(vec3(1.),uPele,smoothstep(.08,.42,k.b)),fio,rFio);}`)
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.5,rFio);');};
+    m.customProgramCacheKey=()=>'rosto';
+    const o=new T3.Mesh(malha(d.buf,D),m);o.name='rosto';o.userData={pescoco:D.pescoco,U,longa:D.min[1]<-.23&&!!D.barba};return o;};
+  const tinge=(o,cab,bar,pele)=>{const U=o.userData.U;U.uCab.value.copy(lin(cab));U.uBar.value.copy(lin(bar));
+    const p=lin(pele),D=o.userData.pele;if(D)U.uPele.value.set(p.x/D[0],p.y/D[1],p.z/D[2]);};
+  const solta=o=>{if(!o)return;if(o.parent)o.parent.remove(o);o.geometry.dispose();o.material.map.dispose();o.material.normalMap.dispose();o.userData.U.uMas.value.dispose();o.material.dispose();};
+  const pronto=async d=>{const o=await monta(d);o.userData.pele=d.dados.pele.map(v=>v*1.55);return o;};
+  /* um pacote por cabeça; só a que se olha fica na memória */
+  const carrega=async n=>{const p=await __pacote('rosto-'+n),t=atob(p[n]),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);
+    return pronto({buf:b.buffer,cor:p[n+'-cor'],nor:p[n+'-nor'],mas:p[n+'-mas'],dados:p.dados});};
+  return{monta:pronto,carrega,tinge,apara,solta};
+})();
+</script>
 <script type="text/plain" data-p="89ma-criacao">/* ---------- CRIAÇÃO DE PERSONAGEM: POVO, OFÍCIO E ROSTO (prévia aprovada por Felipe em 01/01/2027) ----------
    Uma decisão por tela. No povo e no ofício as figuras são pintura em camadas (pacote 'criacao'), que andam devagar com o
-   mouse; só no rosto existe corpo vivo, o próprio P.g numa cena pequena. ← → escolhe, Enter segue, Esc volta.
+   mouse; no rosto aparece a cabeça dos modelos de Felipe (V8.rostos,
+   pacotes 'rosto-*'); só em Altura e Porte se vê o corpo vivo, o próprio P.g, cortado no pescoço até o esqueleto novo receber a cabeça. ← → escolhe, Enter segue, Esc volta.
    O povo muda roupa e aparência, sem bônus. O jogo guardado só é trocado em "Começar": desistir não apaga nada.
    Medidas em 1440×900, escaladas por --b-escala. */
 {
   const $=id=>document.getElementById(id),hyp=Math.hypot;
   const SK=[0xd09c77,0xc39a7c,0xb88a6a,0xa97c5e,0x8a6148,0x6d4a36];/* a ordem de 40-corpo é outra: guardo o índice dela */
   const SKI=[3,0,5,1,2,4];
-  const HC=[0x17120e,0x2a1d14,0x4a3220,0x6b4a2c,0x7a3f22,0x8b8378];
+  const HC=[0x17120e,0x2a1d14,0x4a3220,0x6b4a2c,0x7a3f22,0xa98a58,0x8b8378,0xcfc8b8];
   for(const o of CREATOR_OPTS){if(o[0]==='skin')o[2]=SK;if(o[0]==='hairColor')o[2]=HC;}
   const perto=(v,L)=>{if(L.includes(v))return v;const c=new T3.Color(v);let b=L[0],bd=9;for(const q of L){const d=c.clone().sub(new T3.Color(q));const s=hyp(d.r,d.g,d.b);if(s<bd){bd=s;b=q;}}return b;};
   const ap=player.appearance;ap.skin=perto(ap.skin,SK);ap.hairColor=perto(ap.hairColor,HC);
+  /* ---- rostos: nome de quem escolhe e, para o corpo de hoje, o cabelo e a barba mais parecidos ---- */
+  const ROSTOS={
+    h1:['Desgrenhado','picado','cheia'],h2:['Coque alto','coque','cheia'],h3:['Entradas','curto','longa'],h4:['Careca','careca','longa'],
+    r1:['Cabelo solto','longo'],r2:['Preso atrás','rabo'],r3:['Trança fina','tranca'],r4:['Cachos e trança','tranca'],r5:['Solto de lado','longo'],r6:['Mecha comprida','longo'],r7:['Com gola','rabo'],r8:['Meia cabeça raspada','tranca'],
+    l1:['Mechas no rosto','rabo'],l2:['Trança grossa','tranca'],l4:['Lados raspados','viking']};
+  const doSexo=f=>Object.keys(ROSTOS).filter(k=>(k[0]!=='h')===f),PADRAO={alder:['h1','r2'],aure:['h2','r1'],hrafir:['h4','l2'],rugl:['h3','r4'],ukhur:['h1','r3']};
+  const acerta=a=>{const f=a.sex==='feminino';if(!ROSTOS[a.rosto]||(a.rosto[0]!=='h')!==f)a.rosto=(PADRAO[a.povo]||PADRAO.alder)[f?1:0];
+    if(a.corte!=='aparada')a.corte='inteira';if(!HC.includes(a.beardColor))a.beardColor=perto(a.hairColor,HC);
+    const R=ROSTOS[a.rosto];a.hair=R[1];a.beard=f?'nenhuma':a.corte==='aparada'?'curta':R[2];a.face='sereno';a.scar='nenhuma';return a;};
+  V8.rostoDe=a=>({rosto:ROSTOS[a.rosto]?a.rosto:a.sex==='feminino'?'r2':'h1',cabelo:a.hairColor,barba:a.beardColor,pele:a.skin,aparada:a.corte==='aparada'});/* o que o esqueleto novo precisa para pôr a cabeça */
 
   /* ---- a aparência vai para o corpo que se vê ---- */
-  const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.hairColor,
+  const look=a=>{const fem=a.sex==='feminino',L={fem:fem?1:0,skin:SKI[Math.max(0,SK.indexOf(a.skin))],hairHex:a.hairColor,beardHex:a.beardColor??a.hairColor,
       girth:{magro:.92,normal:1,forte:1.06,pesado:1.2}[a.build]||1,wide:{magro:.95,normal:1,forte:1.08,pesado:1.1}[a.build]||1,
       hairLen:{longo:fem?.24:.18,tranca:.12,coque:.1,rabo:.12,repartido:.16,ondulado:.18,viking:.12,queixo:.12,careca:0,raspado:.01,moicano:.03}[a.hair]??.05,bald:a.hair==='careca'?1:0,cabe:{longo:'long01',curto:'short02',picado:'short01',repicado:'short04',queixo:'bob01',tranca:'braid01',rabo:'ponytail01'}[a.hair]||(a.hair==='careca'?undefined:a.hair)||'short02',
       beard:fem||a.beard==='nenhuma'?0:a.beard==='curta'||!a.beard?.12:.2,barba:a.beard||'curta',stub:fem||a.beard!=='nenhuma'?0:.25,
@@ -90321,10 +90369,18 @@ apuro:{
   /* o corpo de profundidade (corpoPre) briga com o pano visto de perto: fica fora do retrato */
   const semPre=f=>{let m=null;P.body.traverse(o=>{if(o.name==='corpoPre')m=o.material;});if(m)m.visible=false;f();if(m)m.visible=true;};
   let LB=[],LC=[];const luz=v=>{for(const l of LB)l.visible=!v;for(const l of LC)l.visible=v;};
-  let RR=null,RS=null,RC=null,ryaw=-.45,arr=null,emp=null,vivo=false,quadro='meio';
+  let RR=null,RS=null,RC=null,ryaw=-.45,arr=null,emp=null,vivo=false,quadro='busto';
   /* a câmera chega perto do que está sendo escolhido: [altura do olhar, distância], em alturas do corpo */
-  const PLANOS={corpo:[.60,2.5],meio:[.76,1.9],rosto:[.895,1.0]},cam=[.60,2.5];
-  const DE={name:'meio',face:'rosto',age:'rosto',scar:'rosto',hair:'rosto',beard:'rosto',skin:'rosto',hairColor:'rosto'};
+  const PLANOS={corpo:[.42,2.02]},cam=[.42,2.02];
+  const DE={height:'corpo',build:'corpo'};
+  /* o busto: [altura do olhar, distância], em metros a partir dos olhos */
+  const BUSTO={meio:[-.06,1.42],rosto:[-.035,1.12],barba:[-.105,1.28]},PERTO={rosto:'rosto',hairColor:'rosto',skin:'rosto',corte:'barba',beardColor:'barba'},cb=[-.06,1.42];
+  let CS=null,CC=null,busto=null,pediu='',olhar='meio',gasto=0;const larga1=()=>{gasto++;V8.rostos.solta(busto);busto=null;pediu='';};
+  const veste=()=>{if(!busto)return;const a=player.appearance;V8.rostos.tinge(busto,a.hairColor,a.beardColor,a.skin);if(a.rosto[0]==='h'){const c=a.corte==='aparada';if(busto.userData.ap!==c){busto.userData.ap=c;V8.rostos.apara(busto,c);}}};
+  const poeRosto=async()=>{const k=player.appearance.rosto;if(pediu===k){veste();return;}pediu=k;const n=++gasto;
+    try{const o=await V8.rostos.carrega(k);if(n!==gasto||!vivo){V8.rostos.solta(o);return;}const v=busto;busto=o;veste();CS.add(o);V8.rostos.solta(v);}catch(e){if(n===gasto)pediu='';console.warn('rosto',k,e);}};
+  const cenaRosto=()=>{if(CS)return;CS=new T3.Scene();CC=new T3.PerspectiveCamera(24,1,.05,10);CS.add(new T3.HemisphereLight(0xa9b6c4,0x4a3d30,1.25));
+    for(const[c,i,x,y,z]of[[0xffe0c0,2.7,-1.7,1.5,3],[0xa9c8e8,2.6,2.6,2.2,-3.4],[0x86a6c8,1.8,-2.6,2.4,-3.4]]){const l=new T3.DirectionalLight(c,i);l.position.set(x,y,z);CS.add(l);}};
   /* quem acabou de sair da água não traz arma: arco, aljava, tocha e escudo somem do retrato e voltam depois */
   const TRALHA=()=>[quiver,backBow,beltTorch,handFlame,P.shield,P.sword,P.cape];
   const retrato=cv=>{if(!RR){RR=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true});RR.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -90340,11 +90396,15 @@ apuro:{
   const empresta=()=>{if(emp)return;emp={pai:P.g.parent,p:P.g.position.clone(),r:P.g.rotation.y,v:P.g.visible,t:TRALHA().map(o=>[o,o.visible])};RS.add(P.g);P.g.position.set(0,0,0);P.g.visible=true;};
   const devolve=()=>{if(!emp)return;(emp.pai||scene).add(P.g);P.g.position.copy(emp.p);P.g.rotation.y=emp.r;P.g.visible=emp.v;for(const[o,v]of emp.t)o.visible=v;emp=null;};
   const desenha=cv=>{if(!vivo)return;requestAnimationFrame(()=>desenha(cv));const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;
-    const R=retrato(cv);if(cv.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);RC.aspect=w/h;RC.updateProjectionMatrix();
+    const R=retrato(cv);if(cv.width!==Math.round(w*R.getPixelRatio()))R.setSize(w,h,false);
+    const agora=performance.now()/1000,pas=1-Math.exp(-Math.min(.1,agora-(desenha.b||agora))*4.5);desenha.b=agora;
+    if(quadro!=='corpo'){const B=BUSTO[olhar];for(const i of[0,1])cb[i]+=(B[i]-cb[i])*pas;if(!busto){R.clear();return;}CC.aspect=w/h;CC.updateProjectionMatrix();CC.position.set(0,cb[0]+.02,cb[1]);CC.lookAt(0,cb[0],0);busto.rotation.y=ryaw+.1+Math.sin(agora*.35)*.07;R.render(CS,CC);return;}
+    RC.aspect=w/h;RC.updateProjectionMatrix();
     const H=1.85*P.g.scale.y,t=performance.now()/1000,al=PLANOS[quadro],k=1-Math.exp(-Math.min(.1,t-(desenha.t||t))*4.5);desenha.t=t;for(const i of[0,1])cam[i]+=(al[i]-cam[i])*k;
     RC.position.set(0,H*(cam[0]-.01),H*cam[1]);RC.lookAt(0,H*cam[0],0);
     if(P.g.parent!==RS)RS.add(P.g);for(const o of TRALHA())o.visible=false;
-    P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);semPre(()=>R.render(RS,RC));};
+    P.g.position.set(0,0,0);P.g.rotation.set(0,ryaw+Math.sin(t*.35)*.10,0);P.g.visible=true;V8.anima.posa(P,'Idle_Loop',t*.8);P.g.updateMatrixWorld(true);R.clippingPlanes=[CORTE.set(BAIXO,H*.862)];semPre(()=>R.render(RS,RC));R.clippingPlanes=[];};
+  const BAIXO=new T3.Vector3(0,-1,0),CORTE=new T3.Plane();
   const foto=(d,escudo)=>{/* o retrato de um save: a pessoa dele, com a roupa e as armas dele (tela Carregar). Quem se joga volta inteiro em fotoFim */
     if(vivo)return null;const p=d.player||{},v=d.v6||{},eq=(d.v8||{}).eq||{},g={ap:player.appearance,a:player.armor,w:player.weapon,s:player.shieldType,e:V8.eq};
     const oc=[];try{player.appearance={...g.ap,...(v.appearance||{})};player.armor=ARMORS[p.armor]?p.armor:'trapos';player.weapon=WEAPONS[p.weapon]?p.weapon:'espada';player.shieldType=escudo||'nenhum';V8.eq={...eq};
@@ -90355,7 +90415,7 @@ apuro:{
       R.setPixelRatio(pr);}catch(e){console.warn('retrato do save',e);}
     devolve();player.appearance=g.ap;player.armor=g.a;player.weapon=g.w;player.shieldType=g.s;V8.eq=g.e;return oc.length===2?oc:null;},
   fotoFim=()=>{if(vivo)return;applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);},
-  liga=cv=>{retrato(cv);luz(true);empresta();if(!vivo){vivo=true;desenha(cv);}},desliga=()=>{vivo=false;luz(false);devolve();};
+  liga=cv=>{retrato(cv);cenaRosto();luz(true);empresta();if(!vivo){vivo=true;desenha(cv);}poeRosto();},desliga=()=>{vivo=false;luz(false);devolve();larga1();};
 
   /* ---- povos: roupa de todo dia, pele e cabelo de partida; nada disso dá ponto ---- */
   const TERRA={
@@ -90431,13 +90491,13 @@ apuro:{
 
   /* rosto */
   #cria .rt .lago{filter:blur(13px) brightness(.6)}#cria .rt .halo{position:absolute;inset:0;background:radial-gradient(34% 54% at 66% 46%,rgba(150,170,184,.34),transparent)}
-  #cria .rt canvas{position:absolute;right:0;top:0;width:68%;height:100%;cursor:grab;touch-action:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%)}
+  #cria .rt canvas{position:absolute;right:0;top:0;width:68%;height:100%;cursor:grab;touch-action:none;-webkit-mask:linear-gradient(90deg,transparent,#000 22%),linear-gradient(#000 74%,transparent 92%);-webkit-mask-composite:source-in;mask-composite:intersect}
   #cria .rt .esc{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(6,7,9,.9) 18%,rgba(6,7,9,.5) 38%,transparent 52%),linear-gradient(transparent 72%,rgba(6,7,9,.85))}
   #cria .lis{left:72px;top:132px;width:470px}
   #cria .ro{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 26px;margin:0 -26px;font:400 22px/30px var(--b-f-serif);color:#c9bea8;text-shadow:0 1px 4px #000;outline:none;cursor:pointer}
   #cria .ro>span:last-child{display:flex;align-items:center}#cria .ro i{font-style:normal;color:#d9ad6c;padding:0 11px;line-height:54px;opacity:0;cursor:pointer}#cria .ro>span:last-child{position:relative}#cria .ro i:last-child{position:absolute;left:100%;padding:0 8px}
   #cria .ro:is(:focus,:focus-within){font-size:24px;color:#fbf1dc;background:linear-gradient(90deg,transparent,rgba(190,132,66,.34) 14%,rgba(190,132,66,.2) 80%,transparent)}#cria .ro:is(:focus,:focus-within,:hover) i{opacity:1}#cria .ro:hover{color:#f4ecdb}
-  #cria .ro u{display:block;width:26px;height:26px;margin-left:9px;text-decoration:none}#cria .ro u.on{outline:1.5px solid #f0dfb9;outline-offset:3px}#cria .ro.nao{opacity:.38;pointer-events:none}
+  #cria .ro u{display:block;width:26px;height:26px;margin-left:9px;text-decoration:none}#cria .ro u.on{outline:1.5px solid #f0dfb9;outline-offset:3px}
   #cria .ro input{all:unset;width:270px;text-align:right;font:inherit;color:inherit;user-select:text;-webkit-user-select:text}#cria .ro input::placeholder{color:#a0957f}`;
   document.head.appendChild(css);
 
@@ -90464,7 +90524,7 @@ apuro:{
   /* ---- povo ---- */
   const poePovo=(k,toca)=>{const mudou=povo!==k;povo=k;const i=POVOS.indexOf(k),T=TERRA[k];for(const b of Q('.fx'))b.classList.toggle('on',b.dataset.k===k);
     const d=q('.pvt>div');d.style.left=(i*210+300)/1440*100+'%';d.children[0].textContent=T.n;d.children[1].textContent=T.t;
-    player.appearance.povo=k;if(mudou)Object.assign(player.appearance,T.ap);if(toca)som('foco');};
+    player.appearance.povo=k;if(mudou)Object.assign(player.appearance,T.ap,{beardColor:T.ap.hairColor,rosto:PADRAO[k][player.appearance.sex==='feminino'?1:0]});acerta(player.appearance);if(toca)som('foco');};
   /* ---- ofício ---- */
   const NC={'w:gladio':'Gládio','w:arco':'Arco','a:couro':'Gibão de couro','a:trapos':'Roupa da terra','c:food':'Pão','c:water':'Água','c:bandage':'Curativo','c:herb':'Ervas','m:arrows':'Flechas'},nomeDe=k=>NC[k]||(V8.nomeDe&&V8.nomeDe(k)||'').split(', ')[0];
   let troca=0;const poeOf=(k,toca)=>{of=k;const c=CLASSES[k],A=c.at,o=V8.prog.doze(A),tx=q('.tx');for(const b of Q('.si'))b.classList.toggle('on',b.dataset.k===k);
@@ -90476,23 +90536,26 @@ apuro:{
   const atributos=v=>{const t=q('.tx');v=v??!t.classList.contains('at');t.classList.toggle('at',v);atb.textContent=v?'Resumo':'Atributos';atb.setAttribute('aria-pressed',v);};
 
   /* ---- rosto ---- */
-  const ROT={sex:'Corpo'},VAL={masculino:'Homem',feminino:'Mulher'};
-  const linhas=()=>{const a=player.appearance,fem=a.sex==='feminino',at=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#cria .ro'),foco=at&&at.dataset.k;
-    q('.lis').innerHTML=CREATOR_OPTS.map(([k,n,o])=>{const nn=ROT[k]||n;if(k==='name')return'<div class="ro" data-k="name"><span>Nome</span><input id="criaNome" maxlength="24" placeholder="Sem nome" spellcheck="false" autocomplete="off"></div>';
-      if(k==='skin'||k==='hairColor')return'<div class="ro" tabindex="0" data-k="'+k+'"><span>'+nn+'</span><span>'+o.map(c=>'<u data-v="'+c+'" class="'+(a[k]===c?'on':'')+'" style="background:#'+c.toString(16).padStart(6,'0')+'"></u>').join('')+'</span></div>';
-      const e=(o.find(x=>x[0]===a[k])||o[0]),nao=k==='beard'&&fem;return'<div class="ro'+(nao?' nao':'')+'" tabindex="'+(nao?-1:0)+'" data-k="'+k+'"><span>'+nn+'</span><span><i data-d="-1">‹</i>'+(nao?'Nenhuma':VAL[e[0]]||e[1])+'<i data-d="1">›</i></span></div>';}).join('');
+  const VAL={masculino:'Homem',feminino:'Mulher'},velha=k=>CREATOR_OPTS.find(x=>x[0]===k)[2],COR=new Set(['skin','hairColor','beardColor']);
+  const NOMES=new Map([[0x17120e,'Preto'],[0x2a1d14,'Castanho-escuro'],[0x4a3220,'Castanho'],[0x6b4a2c,'Castanho-claro'],[0x7a3f22,'Ruivo'],[0xa98a58,'Loiro'],[0x8b8378,'Grisalho'],[0xcfc8b8,'Branco']]);
+  const opcoes=()=>{const f=player.appearance.sex==='feminino',L=[['name','Nome',null],['sex','Corpo',velha('sex')],['rosto','Rosto',doSexo(f).map(k=>[k,ROSTOS[k][0]])],['hairColor',player.appearance.rosto==='h4'?'Cor da sobrancelha':'Cor do cabelo',HC]];
+    if(!f)L.push(['corte','Barba',[['inteira','Inteira'],['aparada','Aparada']]],['beardColor','Cor da barba',HC]);return[...L,['skin','Pele',SK],['height','Altura',velha('height')],['build','Porte',velha('build')]];};
+  const linhas=()=>{const a=acerta(player.appearance),at=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#cria .ro'),foco=at&&at.dataset.k;
+    q('.lis').innerHTML=opcoes().map(([k,n,o])=>{if(k==='name')return'<div class="ro" data-k="name"><span>Nome</span><input id="criaNome" maxlength="24" placeholder="Sem nome" spellcheck="false" autocomplete="off"></div>';
+      if(COR.has(k))return'<div class="ro" tabindex="0" data-k="'+k+'"><span>'+n+'</span><span>'+o.map(c=>'<u data-v="'+c+'"'+(NOMES.has(c)&&k!=='skin'?' title="'+NOMES.get(c)+'"':'')+' class="'+(a[k]===c?'on':'')+'" style="background:#'+c.toString(16).padStart(6,'0')+'"></u>').join('')+'</span></div>';
+      const e=o.find(x=>x[0]===a[k])||o[0];return'<div class="ro" tabindex="0" data-k="'+k+'"><span>'+n+'</span><span><i data-d="-1">‹</i>'+(VAL[e[0]]||e[1])+'<i data-d="1">›</i></span></div>';}).join('');
     const inp=$('criaNome');inp.value=a.name||'';inp.oninput=()=>{player.appearance.name=inp.value.trim();};
-    for(const r of Q('.ro')){r.addEventListener('focusin',()=>{const z=DE[r.dataset.k]||'corpo';if(quadro!==z)quadro=z;});r.onclick=e=>{const k=r.dataset.k;if(k==='name'){inp.focus();return;}if(e.target.dataset.v)poe(k,+e.target.dataset.v);else if(e.target.dataset.d)muda(k,+e.target.dataset.d);else r.focus({preventScroll:true});};}
+    for(const r of Q('.ro')){r.addEventListener('focusin',()=>{const k=r.dataset.k;quadro=DE[k]||'busto';olhar=PERTO[k]||'meio';});r.onclick=e=>{const k=r.dataset.k;if(k==='name'){inp.focus();return;}if(e.target.dataset.v)poe(k,+e.target.dataset.v);else if(e.target.dataset.d)muda(k,+e.target.dataset.d);else r.focus({preventScroll:true});};}
     if(foco&&foco!=='name'){const r=q('.ro[data-k="'+foco+'"]');if(r)r.focus({preventScroll:true});}};
-  const poe=(k,v)=>{player.appearance[k]=v;som('foco');const r=q('.ro[data-k="'+k+'"]');if(r)r.focus({preventScroll:true});linhas();applyAppearance();};
-  const muda=(k,d)=>{const o=CREATOR_OPTS.find(x=>x[0]===k)[2];if(!o)return;const V=o.map(x=>Array.isArray(x)?x[0]:x),i=V.indexOf(player.appearance[k]);poe(k,V[(i+d+V.length)%V.length]);};
+  const poe=(k,v)=>{player.appearance[k]=v;som('foco');const r=q('.ro[data-k="'+k+'"]');if(r)r.focus({preventScroll:true});linhas();poeRosto();applyAppearance();};
+  const muda=(k,d)=>{const L=opcoes().find(x=>x[0]===k),o=L&&L[2];if(!o)return;const V=o.map(x=>Array.isArray(x)?x[0]:x),i=V.indexOf(player.appearance[k]);poe(k,V[(i+d+V.length)%V.length]);};
   /* o rosto aparece de cabeça descoberta, com a roupa do povo; o que se vestia volta ao sair */
   const despe=()=>{if(guarda)return;guarda={a:player.armor,w:player.weapon,s:player.shieldType,e:{...V8.eq}};for(const k in V8.eq)delete V8.eq[k];player.armor='trapos';player.shieldType='nenhum';applyAppearance();},
     revestir=()=>{if(!guarda)return;player.armor=guarda.a;player.weapon=guarda.w;player.shieldType=guarda.s;for(const k in V8.eq)delete V8.eq[k];Object.assign(V8.eq,guarda.e);guarda=null;applyAppearance();buildWeaponVisual(player.weapon);V8.buildShield&&V8.buildShield(player.shieldType);};
 
   /* ---- andamento ---- */
   const vai=(n,toca)=>{passo=n;if(toca)som(toca);Q('.tela').forEach((t,i)=>t.classList.toggle('on',i===n));Q('.topo button').forEach((b,i)=>{b.classList.toggle('on',i===n);b.disabled=i>n;});seg.textContent=n===2?'Começar':'Seguir';
-    if(n===2){linhas();despe();quadro='meio';ryaw=-.38;cam[0]=.70;cam[1]=2.2;liga(cv);}else{desliga();revestir();}
+    if(n===2){linhas();despe();quadro='busto';olhar='meio';ryaw=.22;liga(cv);}else{desliga();revestir();}
     setTimeout(()=>{if(!aberta||passo!==n)return;const e=n===0?q('.fx.on'):n===1?q('.si.on'):$('criaNome');e&&e.focus({preventScroll:true});},30);};
   const abre=async has=>{if(aberta)return;aberta=true;doSave=!!has;creatorOpen=true;AP0={...player.appearance};document.body.classList.add('v8cria');$('menuNav').style.display='none';
     try{await figuras();}catch(e){console.warn('figuras da criação',e);FIG=FIG||{};}if(!aberta)return;pinta();{const k=TERRA[AP0.povo]?AP0.povo:'alder';povo=AP0.povo===k?k:'';poePovo(k);}poeOf(of);atributos(false);C.hidden=false;void C.offsetWidth;C.classList.add('on');vai(0);anda();};
@@ -90506,7 +90569,7 @@ apuro:{
   for(const b of Q('.fx'))b.onclick=()=>{if(b.dataset.k!==povo)poePovo(b.dataset.k,true);};
   for(const b of Q('.si'))b.onclick=()=>{if(b.dataset.k!==of)poeOf(b.dataset.k,true);};
   openCreator=abre;closeCreator=()=>{if(aberta)desiste();};
-  V8.criacao={abre,vai,poePovo,poeOf,estado:()=>({aberta,passo,povo,of})};
+  V8.criacao={abre,vai,poePovo,poeOf,estado:()=>({aberta,passo,povo,of}),busto:()=>busto};
 
   /* ---- camadas: cada plano anda um tanto, com atraso; parado, não gasta quadro ---- */
   let mx=0,my=0,x=0,y=0,rodando=false;const CAM=Q('.cam').map(e=>[e,+e.dataset.p]);
@@ -90517,13 +90580,13 @@ apuro:{
   /* ---- teclado e controle: antes do atalho do título ---- */
   addEventListener('keydown',e=>{if(!aberta||started)return;const k=e.code,a=document.activeElement,ro=a&&a.closest&&a.closest('#cria .ro'),para=()=>{e.preventDefault();e.stopImmediatePropagation();};
     if(k==='Escape'){para();if(!e.repeat)volta();return;}
-    if(k==='Enter'||k==='NumpadEnter'){if(e.repeat){para();return;}if(ro){para();const R=Q('.ro:not(.nao)'),i=R.indexOf(ro);(R[i+1]||seg).focus({preventScroll:true});return;}if(a===vol||a===atb||a===seg)return;para();segue();return;}
+    if(k==='Enter'||k==='NumpadEnter'){if(e.repeat){para();return;}if(ro){para();const R=Q('.ro'),i=R.indexOf(ro);(R[i+1]||seg).focus({preventScroll:true});return;}if(a===vol||a===atb||a===seg)return;para();segue();return;}
     if(a&&a.id==='criaNome'&&!/^Arrow(Up|Down)$/.test(k)){e.stopImmediatePropagation();return;}
     if(!/^Arrow/.test(k))return;para();const d=k==='ArrowRight'||k==='ArrowDown'?1:-1,lado=k==='ArrowLeft'||k==='ArrowRight';
     if(passo<2){const L=passo?OFS:POVOS,S=passo?'.si.on':'.fx.on';if(lado&&![vol,seg,atb].includes(a)){const v=L[(L.indexOf(passo?of:povo)+d+L.length)%L.length];passo?poeOf(v,true):poePovo(v,true);q(S).focus({preventScroll:true});return;}
       const B=passo?[vol,atb,seg]:[vol,seg];if(lado){B[(B.indexOf(a)+d+B.length)%B.length].focus();return;}if(d>0)seg.focus();else q(S).focus({preventScroll:true});return;}
     if(lado){if(ro)muda(ro.dataset.k,d);else(a===vol?seg:vol).focus();return;}
-    const R=[...Q('.ro:not(.nao)'),seg];let i=ro?R.indexOf(ro):R.indexOf(seg);i=(i+d+R.length)%R.length;const t=R[i];(t.dataset&&t.dataset.k==='name'?$('criaNome'):t).focus({preventScroll:true});som('foco');},true);
+    const R=[...Q('.ro'),seg];let i=ro?R.indexOf(ro):R.indexOf(seg);i=(i+d+R.length)%R.length;const t=R[i];(t.dataset&&t.dataset.k==='name'?$('criaNome'):t).focus({preventScroll:true});som('foco');},true);
   {const _pt=V8.padTitulo;V8.padTitulo=(s,v)=>{if(!aberta)return _pt?_pt(s,v):false;const k=v?'Escape':s[1]>0?'ArrowDown':s[1]<0?'ArrowUp':s[0]>0?'ArrowRight':'ArrowLeft';dispatchEvent(new KeyboardEvent('keydown',{code:k,key:k,bubbles:true,cancelable:true}));return true;};}
   /* o botão A clica no que tem foco: na figura já escolhida, isso é seguir */
   C.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.fx.on,.si.on');if(b&&!e.detail&&!e.isTrusted)segue();});
