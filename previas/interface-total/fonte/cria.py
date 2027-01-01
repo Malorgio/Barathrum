@@ -14,18 +14,18 @@ C=[
 css="""<style>
 .cam{position:absolute;inset:-60px;will-change:transform;transition:opacity .6s}
 .cam.bg{background-size:cover;background-position:center}
-.fig img{position:absolute;left:520px;bottom:-250px;height:1290px}
-.sombra{background:radial-gradient(36% 12% at 56% 98%,rgba(0,0,0,.8),transparent)}
+.fig img{position:absolute;left:195px;bottom:-240px;height:1165px;filter:brightness(1.12) contrast(1.04)}
+.sombra{background:radial-gradient(30% 14% at 47% 99%,rgba(0,0,0,.8),transparent)}
 .nv1{background:radial-gradient(60% 30% at 40% 78%,rgba(168,178,184,.28),transparent),radial-gradient(50% 24% at 78% 70%,rgba(150,160,168,.24),transparent)}
 .nv2{background:radial-gradient(46% 20% at 62% 99%,rgba(160,168,172,.34),transparent),radial-gradient(40% 16% at 30% 97%,rgba(140,148,152,.26),transparent)}
 .frente{background:radial-gradient(38% 60% at 0% 108%,#060504 55%,transparent),radial-gradient(40% 48% at 103% 112%,#060504 50%,transparent);filter:blur(7px)}
-.vinh{background:linear-gradient(90deg,rgba(6,5,4,.9),rgba(6,5,4,.55) 27%,transparent 42%,transparent 62%,rgba(6,5,4,.62) 74%,rgba(6,5,4,.88))}
+.vinh{background:linear-gradient(90deg,rgba(6,5,4,.92),rgba(6,5,4,.6) 24%,transparent 36%,transparent 55%,rgba(6,5,4,.8) 66%,rgba(6,5,4,.92))}
 .lista{z-index:1;isolation:isolate;position:absolute;left:131px;top:148px;width:260px}
 .lista div{height:58px;line-height:58px;font-size:25px;color:#b5aa94;position:relative;cursor:pointer;text-shadow:0 1px 4px #000}
 .lista .s{color:#fbf2de}.lista .s::before{content:'';position:absolute;left:-60px;right:-20px;top:6px;bottom:6px;z-index:-1;background:linear-gradient(90deg,transparent,rgba(198,154,91,.34) 26%,transparent);border-bottom:1px solid;border-image:linear-gradient(90deg,transparent,#c69a5b 30%,transparent) 1}
 .lado{position:absolute;left:953px;top:125px;width:356px;text-shadow:0 1px 4px #000}
 .lado h2{font:400 48px/54px Alegreya;color:#f8f0de}.lado .q{font-size:20px;line-height:28px;color:var(--t2);margin-bottom:22px}
-.lado p{font-size:18px;line-height:25px;color:var(--osso);padding:0 0 12px}.lado p.r{color:#d6a698}
+.lado p{font-size:18px;line-height:25px;color:var(--osso);padding:0 0 12px}.lado p.r{color:#d9a596}
 .n3{display:flex;border:solid;border-width:1px 0;border-image:linear-gradient(90deg,var(--fio),rgba(206,178,126,.08)) 1;padding:12px 0 10px;margin:8px 0 14px}.n3 div{flex:1;font-size:15px;line-height:20px;color:var(--t3)}.n3 b{display:block;height:36px;font:400 31px/36px Alegreya;color:#f4ecdb}.n3 small{font-size:16px}
 .a8{display:grid;grid-template-columns:1fr 1fr;column-gap:26px;margin-bottom:20px}.a8 div{display:flex;justify-content:space-between;font-size:16px;line-height:25px;color:var(--t3)}.a8 b{font:500 17px/25px 'Alegreya Sans'}.a8 .f,.a8 .f b{color:var(--ouro2)}
 .lv{display:grid;grid-template-columns:repeat(6,54px);gap:6px}.lv .casa{width:54px;height:54px}.lv em{font-size:13px!important;right:4px!important;bottom:1px!important}
