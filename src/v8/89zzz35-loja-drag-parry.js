@@ -12,9 +12,9 @@
     try {
       if (typeof player === 'undefined' || !player || player.dead) return;
       if (!player.blocking || player.shieldType === 'nenhum') return;
-      var tras = window.V8 && V8.segurando && V8.segurando('tras');
+      var tras = V8 && V8.segurando && V8.segurando('tras');
       if (!tras) return;
-      var ave = window.V8 && typeof V8.ave === 'number' ? V8.ave : 0;
+      var ave = V8 && typeof V8.ave === 'number' ? V8.ave : 0;
       var cy = typeof camYaw === 'number' ? camYaw : null;
       if (ave > .5 && cy !== null && player.rollT <= 0 && player.atkT <= 0) {
         var d = Math.atan2(Math.sin(cy - player.yaw), Math.cos(cy - player.yaw));
@@ -23,7 +23,7 @@
       if (Date.now() - ultimoParryLog > 900) {
         ultimoParryLog = Date.now();
         log('parry35: escudo erguido andando para tras ave=' + ave.toFixed(2) +
-          ' fp=' + (window.V8 && V8.fpOn ? 1 : 0) +
+          ' fp=' + (V8 && V8.fpOn ? 1 : 0) +
           ' yaw=' + player.yaw.toFixed(3) + ' camYaw=' + (cy === null ? '?' : cy.toFixed(3)) +
           ' parryT=' + (typeof parryT === 'number' ? parryT.toFixed(3) : '?'));
       }

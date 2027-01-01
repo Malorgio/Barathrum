@@ -24,7 +24,7 @@
     if (!casa || e.button) return;
     var i = +casa.dataset.casa;
     if (!(i >= 5 && i <= 8)) return; /* maos/municao/tocha/cura/montaria/lume: funcao fixa */
-    if (!window.V8 || !V8.cinto || !V8.cinto[i - 5] || !V8.cinto[i - 5].k) return;
+    if (!V8 || !V8.cinto || !V8.cinto[i - 5] || !V8.cinto[i - 5].k) return;
     arr = { de: i - 5, x: e.clientX, y: e.clientY, g: null, el: casa };
   }, true);
   document.addEventListener('pointermove', function (e) {
@@ -67,7 +67,7 @@
   function instalaCarga() {
     if (cargaFeita) return true;
     try {
-      if (window.V8 && V8.peso && V8.peso.T && typeof weaponKg === 'function' && typeof armorKg === 'function') {
+      if (V8 && V8.peso && V8.peso.T && typeof weaponKg === 'function' && typeof armorKg === 'function') {
         var wk = weaponKg, ak = armorKg;
         weaponKg = function (id) { return Math.round(wk(id) * 1.5 * 10) / 10; };
         armorKg = function (id) { return Math.round(ak(id) * 1.25 * 10) / 10; };

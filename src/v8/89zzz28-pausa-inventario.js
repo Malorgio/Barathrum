@@ -13,7 +13,7 @@
 
   var montaAtual = null;
   function instala() {
-    if (!window.V8 || !V8.montaPausa) return false;
+    if (!V8 || !V8.montaPausa) return false;
     /* o overlay da pausa util (89zzz18) embrulha montaPausa depois
        deste script: se o embrulho de cima nao e o nosso, embrulha de
        novo por cima, senao ele re-adiciona Vida/Lume/Mapa */
@@ -86,7 +86,7 @@
     var aberta = el.classList.contains('open');
     var bau = function (abrindo) {
       try {
-        console.log('inventario: bau ' + (abrindo ? 'abrindo' : 'fechando') + ' pedido'); if (!window.V8 || !V8.som) { console.log('inventario: bau sem V8.som'); return; }
+        console.log('inventario: bau ' + (abrindo ? 'abrindo' : 'fechando') + ' pedido'); if (!V8 || !V8.som) { console.log('inventario: bau sem V8.som'); return; }
         var pp = window.__player; var x = pp ? pp.pos.x : 0, z = pp ? pp.pos.z : 0;
         if (abrindo) {
           console.log('inventario: bau abrindo som=' + V8.som('tabua', x, z, { v: .5, rate: .55, bus: 'tela', livre: 1 }));

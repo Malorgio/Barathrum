@@ -55151,12 +55151,12 @@ const durability={};
 function gainWeapon(id){
   if(!ownedWeapons.has(id)){ownedWeapons.add(id);
     durability[id]=weaponMaxDur(id);
-    flashPrompt('Pegou: '+WEAPONS[id].name+' ('+RARITY[WEAPONS[id].rarity].name+') — '+(window.V8&&V8.tecla?V8.tecla('arma'):'→')+' troca de arma');}
+    flashPrompt('Pegou: '+WEAPONS[id].name+' ('+RARITY[WEAPONS[id].rarity].name+') — '+(V8&&V8.tecla?V8.tecla('arma'):'→')+' troca de arma');}
   else{durability[id]=weaponMaxDur(id);flashPrompt(WEAPONS[id].name+' restaurada na mão.');}
 }
 function gainArmor(id){
   if(!ownedArmors.has(id)){ownedArmors.add(id);armorDur[id]=armorMaxDur(id);
-    flashPrompt('Pegou: '+ARMORS[id].name+' ('+RARITY[ARMORS[id].rarity].name+') — '+(window.V8&&V8.tecla?V8.tecla('mochila'):'I')+' veste');}
+    flashPrompt('Pegou: '+ARMORS[id].name+' ('+RARITY[ARMORS[id].rarity].name+') — '+(V8&&V8.tecla?V8.tecla('mochila'):'I')+' veste');}
   else{armorDur[id]=armorMaxDur(id);flashPrompt(ARMORS[id].name+' restaurada.');}
 }
 function buildWeaponVisual(id){
@@ -108187,7 +108187,7 @@ lojaProfetaAbre:{
 
   var montaAtual = null;
   function instala() {
-    if (!window.V8 || !V8.montaPausa) return false;
+    if (!V8 || !V8.montaPausa) return false;
     /* o overlay da pausa util (89zzz18) embrulha montaPausa depois
        deste script: se o embrulho de cima nao e o nosso, embrulha de
        novo por cima, senao ele re-adiciona Vida/Lume/Mapa */
@@ -108260,7 +108260,7 @@ lojaProfetaAbre:{
     var aberta = el.classList.contains('open');
     var bau = function (abrindo) {
       try {
-        console.log('inventario: bau ' + (abrindo ? 'abrindo' : 'fechando') + ' pedido'); if (!window.V8 || !V8.som) { console.log('inventario: bau sem V8.som'); return; }
+        console.log('inventario: bau ' + (abrindo ? 'abrindo' : 'fechando') + ' pedido'); if (!V8 || !V8.som) { console.log('inventario: bau sem V8.som'); return; }
         var pp = window.__player; var x = pp ? pp.pos.x : 0, z = pp ? pp.pos.z : 0;
         if (abrindo) {
           console.log('inventario: bau abrindo som=' + V8.som('tabua', x, z, { v: .5, rate: .55, bus: 'tela', livre: 1 }));
@@ -114512,7 +114512,7 @@ cartaLojaProfeta:{
     dispatchEvent(e);
   }
   function cinto(i) {
-    var c = window.V8 && V8.cinto && V8.cinto[i];
+    var c = V8 && V8.cinto && V8.cinto[i];
     if (!c) return;
     V8.cintoI = i; V8.cintoT = 3;
     if (c.n() > 0) { if (!(V8.fazendo && V8.fazendo())) c.usa(); }
@@ -114537,7 +114537,7 @@ cartaLojaProfeta:{
       else if (i === 11 && typeof flashPrompt === 'function') flashPrompt((player.souls | 0).toLocaleString('pt-BR') + ' de Lume.');
     } catch (err) { console.warn('hud12: acao falhou', err); }
   }
-  (window.V8 || V8).teclas.push(function (e) {
+  V8.teclas.push(function (e) {
     var i = CODIGOS.indexOf(e.code);
     if (i < 0 || e.repeat) return false;
     if (!document.body.classList.contains('playing')) return false;
@@ -114549,10 +114549,10 @@ cartaLojaProfeta:{
     aciona(i);
     return true;
   });
-  if (window.V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
+  if (V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
   else {
     var tv = setInterval(function () {
-      if (window.V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
+      if (V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
     }, 250);
     setTimeout(function () { clearInterval(tv); }, 120000);
   }
@@ -114584,7 +114584,7 @@ cartaLojaProfeta:{
     if (!casa || e.button) return;
     var i = +casa.dataset.casa;
     if (!(i >= 5 && i <= 8)) return; /* maos/municao/tocha/cura/montaria/lume: funcao fixa */
-    if (!window.V8 || !V8.cinto || !V8.cinto[i - 5] || !V8.cinto[i - 5].k) return;
+    if (!V8 || !V8.cinto || !V8.cinto[i - 5] || !V8.cinto[i - 5].k) return;
     arr = { de: i - 5, x: e.clientX, y: e.clientY, g: null, el: casa };
   }, true);
   document.addEventListener('pointermove', function (e) {
@@ -114627,7 +114627,7 @@ cartaLojaProfeta:{
   function instalaCarga() {
     if (cargaFeita) return true;
     try {
-      if (window.V8 && V8.peso && V8.peso.T && typeof weaponKg === 'function' && typeof armorKg === 'function') {
+      if (V8 && V8.peso && V8.peso.T && typeof weaponKg === 'function' && typeof armorKg === 'function') {
         var wk = weaponKg, ak = armorKg;
         weaponKg = function (id) { return Math.round(wk(id) * 1.5 * 10) / 10; };
         armorKg = function (id) { return Math.round(ak(id) * 1.25 * 10) / 10; };
@@ -114660,9 +114660,9 @@ cartaLojaProfeta:{
     try {
       if (typeof player === 'undefined' || !player || player.dead) return;
       if (!player.blocking || player.shieldType === 'nenhum') return;
-      var tras = window.V8 && V8.segurando && V8.segurando('tras');
+      var tras = V8 && V8.segurando && V8.segurando('tras');
       if (!tras) return;
-      var ave = window.V8 && typeof V8.ave === 'number' ? V8.ave : 0;
+      var ave = V8 && typeof V8.ave === 'number' ? V8.ave : 0;
       var cy = typeof camYaw === 'number' ? camYaw : null;
       if (ave > .5 && cy !== null && player.rollT <= 0 && player.atkT <= 0) {
         var d = Math.atan2(Math.sin(cy - player.yaw), Math.cos(cy - player.yaw));
@@ -114671,7 +114671,7 @@ cartaLojaProfeta:{
       if (Date.now() - ultimoParryLog > 900) {
         ultimoParryLog = Date.now();
         log('parry35: escudo erguido andando para tras ave=' + ave.toFixed(2) +
-          ' fp=' + (window.V8 && V8.fpOn ? 1 : 0) +
+          ' fp=' + (V8 && V8.fpOn ? 1 : 0) +
           ' yaw=' + player.yaw.toFixed(3) + ' camYaw=' + (cy === null ? '?' : cy.toFixed(3)) +
           ' parryT=' + (typeof parryT === 'number' ? parryT.toFixed(3) : '?'));
       }
@@ -114882,7 +114882,7 @@ if(V8.ALDRIO&&V8.planta){
   /* a unidade da HUD (--u) vive no #hx e muda com "Tamanho da interface": a legenda, fora do #hx, lê a cópia --b-u */
   const copiaU = () => { const hx = document.getElementById('hx'); if (hx) document.documentElement.style.setProperty('--b-u', getComputedStyle(hx).getPropertyValue('--u').trim() || '1vh'); };
   copiaU();
-  if (window.V8 && typeof V8.aplicaHud === 'function' && !V8.aplicaHud.__copiaU) { const ap = V8.aplicaHud; V8.aplicaHud = function () { const r = ap.apply(this, arguments); copiaU(); return r; }; V8.aplicaHud.__copiaU = true; }
+  if (V8 && typeof V8.aplicaHud === 'function' && !V8.aplicaHud.__copiaU) { const ap = V8.aplicaHud; V8.aplicaHud = function () { const r = ap.apply(this, arguments); copiaU(); return r; }; V8.aplicaHud.__copiaU = true; }
 
   const st = document.createElement('style');
   st.id = 'sistema-interface';
@@ -114983,7 +114983,7 @@ html body #hx .mm .bt button,html body #hx.mmN .mm .bt button:nth-child(2){posit
 html body #hx .mm .bt b{right:auto!important;left:50%!important;top:calc(100% + var(--u)*.45)!important;transform:translateX(-50%)!important;font:500 calc(var(--u)*1.2)/1 var(--b-f-num),sans-serif!important}
 `;
   (document.head || document.documentElement).appendChild(st);
-  if (window.V8ui) V8ui.porUltimo(st);
+  if (V8ui) V8ui.porUltimo(st);
 
   /* ===== 6b. modal da loja: o Esc fechava a loja e deixava o modal de compra solto sobre o mundo =====
      O primeiro Esc agora só desfaz o modal; o segundo fecha a loja. Se a loja fechar por outro caminho,

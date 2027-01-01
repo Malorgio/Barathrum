@@ -71,7 +71,7 @@
     dispatchEvent(e);
   }
   function cinto(i) {
-    var c = window.V8 && V8.cinto && V8.cinto[i];
+    var c = V8 && V8.cinto && V8.cinto[i];
     if (!c) return;
     V8.cintoI = i; V8.cintoT = 3;
     if (c.n() > 0) { if (!(V8.fazendo && V8.fazendo())) c.usa(); }
@@ -96,7 +96,7 @@
       else if (i === 11 && typeof flashPrompt === 'function') flashPrompt((player.souls | 0).toLocaleString('pt-BR') + ' de Lume.');
     } catch (err) { console.warn('hud12: acao falhou', err); }
   }
-  (window.V8 || V8).teclas.push(function (e) {
+  V8.teclas.push(function (e) {
     var i = CODIGOS.indexOf(e.code);
     if (i < 0 || e.repeat) return false;
     if (!document.body.classList.contains('playing')) return false;
@@ -108,10 +108,10 @@
     aciona(i);
     return true;
   });
-  if (window.V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
+  if (V8) V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona };
   else {
     var tv = setInterval(function () {
-      if (window.V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
+      if (V8) { V8.hud12 = { casas: 12, atalhos: TECLAS.slice(), aciona: aciona }; clearInterval(tv); }
     }, 250);
     setTimeout(function () { clearInterval(tv); }, 120000);
   }
