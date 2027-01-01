@@ -5751,21 +5751,22 @@ function updateAmbient(dt){
   ambTimer-=dt;
   const indoor=player.zone!=='vila';
   const near=(x,z,r)=>player.zone==='vila'?Math.max(0,1-Math.hypot(player.pos.x-x,player.pos.z-z)/r):0;
+  /* praça, lago, mina e mata da vila velha: onde hoje é a Aldermere do rio, não soam */const velho=(x,z,r)=>naCidadeRio(player.pos.x,player.pos.z)?0:near(x,z,r);
   if(ambTimer<=0){
     ambTimer=0.4;
     const ac=audioCtx,now=ac.currentTime;
     const set=(g,v)=>g&&g.gain.setTargetAtTime(Math.min(0.16,v),now,0.9);
-    set(ambLayers.water,indoor?0:Math.max(near(34,40,26),near(10,122,30))*0.11);
-    set(ambLayers.forest,indoor?0:Math.max(near(-118,62,55),near(68,-8,34))*0.07);
-    set(ambLayers.mountain,indoor?0:near(-126,-104,70)*(0.05+weather.wind*0.07));
+    set(ambLayers.water,indoor?0:Math.max(velho(34,40,26),velho(10,122,30))*0.11);
+    set(ambLayers.forest,indoor?0:Math.max(velho(-118,62,55),velho(68,-8,34))*0.07);
+    set(ambLayers.mountain,indoor?0:velho(-126,-104,70)*(0.05+weather.wind*0.07));
     set(ambLayers.indoor,indoor?0.055:0);
     set(ambLayers.forge,near(...forjaEm(),22)*0.1);
-    set(ambLayers.fire,Math.max(near(0,0,13),0)*0.075);
+    set(ambLayers.fire,Math.max(velho(0,0,13),0)*0.075);
     if(windGain)windGain.gain.setTargetAtTime(
       (indoor?0.016:0.028+weather.cur.wind*0.05+weather.cur.rainAmt*0.075)*settings.volume,now,1.1);
   }
   // crepitar da fogueira / forja
-  if(Math.random()<dt*7&&near(0,0,12)>0.25)noiseBurst(0.05,2400,0.05);
+  if(Math.random()<dt*7&&velho(0,0,12)>0.25)noiseBurst(0.05,2400,0.05);
   if(indoor){dripTimer-=dt;if(dripTimer<=0){dripTimer=2.5+Math.random()*5;drip();}}
   crowTimer-=dt;
   if(crowTimer<=0){crowTimer=22+Math.random()*36;
@@ -6753,9 +6754,10 @@ updateAmbient=function(dt){
   if(!ambMaster||!started)return;
   const indoor=player.zone!=='vila';
   const near=(x,z,r)=>player.zone==='vila'?Math.max(0,1-Math.hypot(player.pos.x-x,player.pos.z-z)/r):0;
+  /* praça, lago, mina e mata da vila velha: onde hoje é a Aldermere do rio, não soam */const velho=(x,z,r)=>naCidadeRio(player.pos.x,player.pos.z)?0:near(x,z,r);
   const ac=audioCtx,now=ac.currentTime;
   const set=(g,v)=>g&&g.gain.setTargetAtTime(Math.min(0.16,v),now,0.9);
-  const market=near(5,9,26),tavernOut=near(31,24,24);
+  const market=velho(5,9,26),tavernOut=velho(31,24,24);
   const day=dayCycle.daylight>0.35&&weather.cur.storm<0.5;
   set(ambLayers.murmur,naZona('taverna')?0.085
     :indoor?0:Math.max(market*(day?0.07:0.02),tavernOut*0.05));
@@ -6771,7 +6773,7 @@ updateAmbient=function(dt){
   if(murmurTimer<=0){murmurTimer=1.2+Math.random()*2.6;
     const crowd=naZona('taverna')?1:Math.max(market,tavernOut);
     if(crowd>0.25&&(day||naZona('taverna')))voiceBlip(0.02+crowd*0.035);}
-  if(Math.random()<dt*9&&(near(0,0,12)>0.2||naZona('taverna')))
+  if(Math.random()<dt*9&&(velho(0,0,12)>0.2||naZona('taverna')))
     noiseBurst(0.04,2800,0.045); // fogo estalando
 };
 
@@ -8917,19 +8919,22 @@ updateAmbient=function(dt){
   ambMaster.gain.value=settings.volume;
   const indoor=player.zone!=='vila';
   const near=(x,z,r)=>player.zone==='vila'?Math.max(0,1-Math.hypot(player.pos.x-x,player.pos.z-z)/r):0;
+  /* praça, lago, mina e mata da vila velha: onde hoje é a Aldermere do rio, não soam */const velho=(x,z,r)=>naCidadeRio(player.pos.x,player.pos.z)?0:near(x,z,r);
   const now=audioCtx.currentTime;
   const set=(loop,v)=>{if(loop)loop.g.gain.setTargetAtTime(clampV(v,0,0.5),now,0.7);};
-  const fireNear=Math.max(near(0,0,15),near(...forjaEm(),13),
+  const fireNear=Math.max(velho(0,0,15),near(...forjaEm(),13),
     naZona('taverna')||naZona('cabana')?0.75:0,
     (typeof camp!=='undefined'&&camp&&player.zone==='vila')?
       Math.max(0,1-Math.hypot(player.pos.x-camp.x,player.pos.z-camp.z)/13):0);
   set(realAudio.loops.fire,fireNear*0.42);
-  set(realAudio.loops.water,indoor?0:Math.max(near(34,40,28),near(10,122,32))*0.3);
-  set(realAudio.loops.wind,indoor?0.015:0.05+weather.cur.wind*0.13+near(-126,-104,80)*0.12);
+  set(realAudio.loops.water,indoor?0:(naCidadeRio(player.pos.x,player.pos.z)?
+    Math.max(0,1-Math.max(0,window.__v8.planta.sdAgua(player.pos.x,player.pos.z))/26)*0.7: // na cidade a água se ouve da margem do rio, e não do lago que havia ali
+    Math.max(velho(34,40,28),velho(10,122,32)))*0.3);
+  set(realAudio.loops.wind,indoor?0.015:0.05+weather.cur.wind*0.13+velho(-126,-104,80)*0.12);
   set(realAudio.loops.rain,indoor?weather.cur.rainAmt*0.05:weather.cur.rainAmt*0.34);
   set(realAudio.loops.crickets,indoor||weather.cur.rainAmt>0.3?0:
     (dayCycle.isNight?0.2:dayCycle.phase==='entardecer'?0.08:0));
-  const crowd=naZona('taverna')?1:Math.max(near(5,9,26),near(31,24,24));
+  const crowd=naZona('taverna')?1:Math.max(velho(5,9,26),velho(31,24,24));
   set(realAudio.loops.murmur,crowd*(naZona('taverna')?0.34:
     dayCycle.daylight>0.3?0.24:0.05));
   const moving=Math.hypot(player.vel.x,player.vel.z);
