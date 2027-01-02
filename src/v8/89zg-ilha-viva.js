@@ -7,15 +7,22 @@ viva:{
   const W=V8.ilhaViva={grupos:0},w=(n,x,z)=>MP.peso(n,x,z);
   /* ================= NOMES ================= */
   const RUI=[['O Farol',6646,3829],['A Capela',1892,3837],['A Aldeia',-5181,2027],['A Torre',-3864,-4166],['As Antas',-3149,3506],['O Aqueduto',5921,2031]];
-  const REG=[['Ilha da Caldeira',(x,z)=>hyp(x-5750,z+500)<1050?1:0],
+  const TN=V8.terrasNovas;/* as dezesseis de 02/01/2027 (16zs) */
+  const REG=[['Ilha da Caldeira',(x,z)=>hyp(x-5750,z+500)<1050?1:0],...(TN?TN.corta:[]),
     ['Baía de Seixo',(x,z)=>z>2950&&x>-1700&&x<2300?1:0],
     ...(V8.alagado?V8.alagado.nomes:[]),...(V8.frio?V8.frio.nomes:[]),['Dentes Brancos',(x,z)=>w('gelo',x,z)],['Planície da Cinza',(x,z)=>w('cinza',x,z)],
     ['Dunas',(x,z)=>x>4700?w('areia',x,z):0],['Terra das Pedras em Pé',(x,z)=>w('seco',x,z)+(x>4700?0:w('areia',x,z))],
     ['Brejo dos Devolvidos',(x,z)=>z>2150?w('brejo',x,z):0],['Vale Afogado',(x,z)=>x<-1900&&z>650?Math.max(z>2150?0:w('brejo',x,z),z<2300?.62:0):0],
-    ['Mata sem Fundo',(x,z)=>x<-1500&&z<-250?w('pinho',x,z)+w('mata',x,z):0],['Mata do Meio',(x,z)=>x<-600&&x>-3000&&z>-250&&z<1900?w('mata',x,z)+w('pinho',x,z):0]];
+    ['Mata sem Fundo',(x,z)=>x<-1500&&z<-250?w('pinho',x,z)+w('mata',x,z):0],['Mata do Meio',(x,z)=>x<-600&&x>-3000&&z>-250&&z<1900?w('mata',x,z)+w('pinho',x,z):0],...(TN?TN.enche:[])];
+  /* as divisas antigas de conta reta (x > 4700, z > 650) tremem: no mapa saíam de régua */if(TN){const tr=(a,k)=>(V8.noise(a*.0042+k,k)-.5)*230+(V8.noise(a*.013+k,k+5)-.5)*60;for(const r of REG)if(/^(Baía de Seixo|Dunas|Terra das Pedras|Brejo dos|Vale Af|Mata sem|Mata do M)/.test(r[0])&&!TN.corta.includes(r)&&!TN.enche.includes(r)){const f=r[1];r[1]=(x,z)=>f(x+tr(z,7),z+tr(x,3));}}
   let reg=-1;
   /* entra com peso .6 e só sai abaixo de .4: na divisa o nome não pisca */
-  const regiao=W.regiao=(x,z)=>{for(const[n,a,b]of RUI)if(hyp(x-a,z-b)<120)return n;const f=REG.findIndex(r=>r[1](x,z)>=.6);/* a terra de dentro (antes na lista) toma o nome da de fora: quem vinha da Cinza chegava à Caldeira sem ler o nome dela */if(reg>=0&&REG[reg][1](x,z)>=.4&&(f<0||f>=reg))return REG[reg][0];reg=f;return reg<0?'':REG[reg][0];};
+  /* diz(x,z,de): a terra de um ponto, vindo da terra de número "de". A terra de dentro (antes na lista) toma o nome da de fora: quem vinha da Cinza chegava à Caldeira sem ler o nome dela */
+  const diz=(x,z,de)=>{const P=REG.map(r=>r[1](x,z)),f=P.findIndex(p=>p>=.6);if(de>=0&&P[de]>=.4&&(f<0||f>=de))return de;if(f>=0||!TN||I.costa(x,z)<0)return f;
+    /* entre duas terras, onde nenhuma manda: a que pesa mais; se nenhuma pesa, a nova mais perto. Assim a ilha inteira tem nome */let b=-1,m=.2;P.forEach((p,i)=>{if(p>m){m=p;b=i;}});if(b>=0)return b;const n=TN.perto(x,z);return n?REG.findIndex(r=>r[0]===n):-1;};
+  const ruina=(x,z)=>{for(const[n,a,b]of RUI)if(hyp(x-a,z-b)<120)return n;return'';};
+  const regiao=(x,z)=>{const n=ruina(x,z);if(n)return n;reg=diz(x,z,reg);return reg<0?'':REG[reg][0];};
+  /* para quem só pergunta (o mapa, o console): não mexe em onde o jogador está */W.regiao=(x,z)=>{const n=ruina(x,z);if(n)return n;const f=diz(x,z,-1);return f<0?'':REG[f][0];};/* a terra sem contar a ruína que está dentro dela: é o que a folha do mapa pinta */W.terra=(x,z)=>{const f=diz(x,z,-1);return f<0?'':REG[f][0];};W.nomes=[...new Set(REG.map(r=>r[0]))];
   const _ca=currentArea;currentArea=function(){const a=_ca();if(player.zone!=='vila'||a.id!=='fora')return a;const n=regiao(player.pos.x,player.pos.z);return n?{id:'terra-'+n,name:n}:a;};
   /* ================= BICHOS ================= */
   const VIVE={gelo:[['lobo',2],['cervo',2],null,['urso',1],['coelho',2]],pinho:[['cervo',3],['javali',2],['lobo',2],['coelho',2],['urso',1]],mata:[['coelho',2],['cervo',3],['javali',2],['cervo',2],['lobo',2]],
@@ -32,6 +39,9 @@ viva:{
       const V=VIVE[bi],c=conta[bi]=(conta[bi]??-1)+1,g=V[c%V.length];L.push([bi,P[0],P[1],g&&g[0]]);if(!g)continue;
       /* o nome do grupo vem do lugar: a ordem das estradas pode mudar e o save continua valendo */
       V8.novoGrupo('t'+Math.round(P[0]/20)+'_'+Math.round(P[1]/20),g[0],Math.round(P[0]),Math.round(P[1]),g[1]);W.grupos++;}});
+  /* as terras novas: dois bandos em cada uma, na volta dos lugares dela e fora da vista da obra */
+  if(TN)for(const[id,k,q,n]of TN.bichos){let P=null;for(let r=q.r+55;r<q.r+190&&!P;r+=15)for(let i=0;i<12&&!P;i++){const a=i*.5236+q.g,x=q.x+Math.sin(a)*r,z=q.z+Math.cos(a)*r;if(serve(x,z)&&V8.destino('vila',x,z)[0]==='A província'&&!L.some(g=>hyp(g[1]-x,g[2]-z)<120))P=[x,z];}
+    if(!P){console.warn('bando sem chão',id);continue;}L.push(['terra',P[0],P[1],k]);V8.novoGrupo(id,k,Math.round(P[0]),Math.round(P[1]),n);W.grupos++;}
   /* ================= BARCO DO MAR ================= */
   const H=V8.hrafnvik&&V8.hrafnvik.P,T=I.TRI.find(t=>t.nome==='trilha da baía de seixo');if(!H||!T){console.warn('barco do mar sem porto');break viva;}
   const qx=-14,cais=H.mundo(qx,H.beira(qx)-2.6),fim=[T.X[T.n-1],T.Z[T.n-1]];

@@ -49,6 +49,7 @@ if(V8.ilha&&V8.oficina&&V8.dar){
   for(const q of A.L)if((q.t==='bau'||q.t==='cofre')&&(q.longe||(q.q*53%1)<.5)){q.tranca=1;let m=1e9,D=null;for(const c of A.L)if((c.t==='corpo'||c.t==='cova')&&!c.dono){const d=hyp(c.x-q.x,c.z-q.z);if(d<m){m=d;D=c;}}if(D){D.dono=q.i;}}
   if(V8.frio){V8.frio.cala(false);for(const q of A.L)V8.frio.acomoda(q);for(const q of V8.frioAchados||[])A.L.push({i:A.L.length,...q});}
   if(V8.alagado){V8.alagado.cala(false);for(const q of V8.alagado.achados||[])A.L.push({i:A.L.length,...q});}
+  /* os das terras novas (16zs) entram depois de todos */for(const q of V8.terrasNovas?V8.terrasNovas.achados:[])A.L.push({i:A.L.length,...q});
   const RUMO=['norte','nordeste','leste','sudeste','sul','sudoeste','oeste','noroeste'],rumo=(a,b)=>RUMO[(Math.round(Math.atan2(b.x-a.x,a.z-b.z)/(PI/4))+8)%8];
   /* ---- o que sai: a raridade é do lugar e não muda com nova tentativa ---- */
   const IT=V8.ITENS||{},nomeDe=k=>{const[a,b]=k.split(':');return a==='w'?WEAPONS[b]&&WEAPONS[b].name:a==='a'?ARMORS[b]&&ARMORS[b].name:a==='p'?V8.PECAS[b]&&V8.PECAS[b][0]:IT[k]&&IT[k][1];};
