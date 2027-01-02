@@ -6496,9 +6496,7 @@ function passoDoJogo(dt){
       floorYAt(lockTarget.zone,lockTarget.pos.x,lockTarget.pos.z)+0.18,lockTarget.pos.z);
     lockRing.rotation.z+=dt*1.6;
   }else if(lockTarget){lockTarget=null;lockRing.visible=false;}
-  const runFov=player.correndo&&Math.hypot(player.vel.x,player.vel.z)>5?64:58;
-  if(Math.abs(camera.fov-runFov)>0.05){camera.fov+=(runFov-camera.fov)*Math.min(1,dt*4);
-    camera.updateProjectionMatrix();}
+  /* o campo de visão é só do V8.tickCam (70-comandos): aqui ele puxava de volta para 58, e quem escolhia 75 recebia 69 */
   if(!dragging&&Math.abs(camVel)>0.0004){camYaw+=camVel;camVel*=Math.exp(-dt*7);} // inércia da câmera
   camera.position.lerp(new THREE.Vector3(
     cx+(Math.random()-0.5)*camShake*0.5,cy+(Math.random()-0.5)*camShake*0.35,cz),
@@ -10735,6 +10733,9 @@ camera.far=1900;camera.updateProjectionMatrix();
     localStorage.setItem('barathrum-m1-preset','2');}
   if(qSel)qSel.value=settings.quality;
   if(settings.quality==='m1')applyM1();
+  /* janela mudou de tamanho: refaz a conta da resolução. Abrir pequeno e ir para tela cheia ficava com a densidade da janela pequena.
+     Vem depois do resize() do começo do arquivo, que já pôs o tamanho novo */
+  addEventListener('resize',()=>{if(settings.quality==='m1')applyM1();});
   const _applyQuality73=applyQuality;
   applyQuality=function(){
     if(settings.quality==='m1'){applyM1();return;}

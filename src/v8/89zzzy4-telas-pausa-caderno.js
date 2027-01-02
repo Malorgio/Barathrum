@@ -9,7 +9,7 @@ telasPausa:{
   const sn=v=>v?'sim':'não',cem=v=>String(Math.round(v*100)),por=(o,k)=>v=>{o[k]=v;},bol=(o,k)=>v=>{o[k]=!!v;};
 
   /* ================= AJUSTES ================= [nome, o que faz, lê, põe, de, até, passo, como se escreve, padrão] */
-  const QL=['auto','m1','baixa','media','alta'],QN=['automática','para o M1','baixa','média','alta'],MD=['imersivo','padrao','expandido'],MN=['o mínimo','o comum','tudo'],mix=k=>()=>V8.mix(k),pm=k=>v=>V8.poeMix(k,v),S=settings,G=()=>cfg.segura;
+  const QL=['auto','m1','baixa','media','alta'],QN=['automática','para o M1','baixa','média','alta'],MD=['imersivo','padrao','expandido'],MN=['o mínimo','o comum','tudo'],mix=k=>()=>V8.volumeDe(k),pm=k=>v=>V8.poeVolume(k,v),S=settings,G=()=>cfg.segura;
   const AB=[['som','Som',[
       ['Volume geral','Baixa ou levanta tudo de uma vez.',()=>S.volume,por(S,'volume'),0,1,.05,cem,.85],
       ['Música','Não mexe no vento nem no golpe.',()=>S.musica??.8,por(S,'musica'),0,1,.05,cem,.8],

@@ -70,9 +70,10 @@ Antes, os cinco povos tinham exatamente o mesmo corpo. Agora cada um tem porte p
 
 - **Povo:** Alder curva de leve; Aûre abre o peito; Hrafir abre os pés; Rugl é baixo e firme; Ukhùr é ereto, de passo longo.
 - **Sexo e idade:** mulher com mais bacia e pés mais juntos; velhice curva, encurta o passo e dobra o joelho.
-- **Ofício (jogador):** nove, todos discretos.
+- **Ofício (jogador):** nove posturas de descanso: mão no punho da espada (cavaleiro), mãos no cinto (guerreiro), um pé adiante (caçador e ladrão), mãos juntas à frente (penitente), ombros pesados (coveiro), peso numa perna (druida e bardo), mãos junto do peito (bruxo). Com arma na mão vale a guarda. **Até 01/01 quase não apareciam:** em descanso, o clipe gravado de `89r-anima.js` cobria a postura. Agora ele só empresta respiração e olhar.
 - **Estado:** carga, doença, chuva no corpo e quase morte entram em 1,1 s e saem em 2,2 s. Ferida, frio, fome e cansaço já existiam; agora o ombro sobe no frio e cai no cansaço.
-- **Arma:** sacada é guarda (entra em 0,34 s); guardada volta ao repouso em 1,15 s. Já era assim e foi mantido.
+- **Arma:** sacada é guarda (entra em 0,34 s); guardada volta ao repouso em 1,15 s. Cada família tem a sua, em `V8.guardas` (`89ra-empunha.js`): adaga, espada, machado e maça de uma mão, espada de duas mãos, montante, machado grande e lança. Armadura média e pesada abrem os braços. Em primeira pessoa o enquadramento não mudou.
+- **Mão no cabo:** o fecho dos dedos segue a grossura do cabo (`V8.fecho`). Usa `V8.armaCabo` quando ela existe; até `teste/itens-raros` entrar, vale uma medida por família. Inimigos ainda fecham a mão toda.
 
 ## Cabeça e pescoço
 
@@ -125,7 +126,10 @@ Os clipes são de Quaternius (CC0), já creditados. Nada foi baixado neste traba
 | túnica e couraça infladas | folga igual em todo o tronco | sobra de um dedo acima do cinto | malha |
 | greva em sino, calça furando a greva | calça larga por dentro | calça entra no cano | malha |
 | girar como pião | pés presos ao corpo | pé de apoio fica, o outro troca | movimento |
-| todos parados iguais | uma postura só | `51-postura` | postura |
+| todos parados iguais | uma postura só, e o clipe de descanso por cima | `51-postura`; o clipe só dá respiração e olhar | postura |
+| calça em farpas na coxa | pernas coladas por dentro, como membrana | cada perna com a sua face de dentro | malha |
+| mesma pose com qualquer arma | uma guarda só | guarda por família de arma | postura |
+| mão fecha igual em todo cabo | fecho sem medida | fecho pela grossura do cabo | movimento |
 
 ## Os doze modelos fornecidos
 
@@ -135,7 +139,20 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 
 ## Provas
 
-**Estado: relatório aberto.** Só a primeira versão do esqueleto foi vista no jogo, sem erro no console. Proporções, roupa, posturas, giro parado, luva, cabeça nova e molas do pano passaram na bancada, mas ainda não foram vistos no jogo.
+**Estado: relatório aberto.** Vistos no jogo, em foto, sobre a base anterior à junção com o `main`: dobras, armaduras de frente, andar, correr, parar e virar, oito cabeças novas em cinco ângulos (sem vão no pescoço) e as guardas por família. Nessa base o console avisou uma vez de uma malha com medida inválida (NaN); a origem não foi achada. Na base nova (787ea067) o aviso não voltou na rodada local.
+
+Essas fotos mostraram três defeitos. Estado na base nova, com foto do jogo:
+
+- **Bainha sumida:** a conta de mistura (`V8.mix`) tinha sido trocada pelo volume do som. O conserto veio do `main`. **Resolvido:** a bainha aparece com espada e espada longa.
+- **Cabelo e crânio furando o elmo:** agora recolhem sob elmo de chapa. **Resolvido no elmo fechado do homem, visto de trás e de cima;** nasal e bacinete só na bancada, onde sobram pontos pequenos atrás do bacinete da mulher.
+- **Primeira pessoa olhando só para o chão:** o conserto da câmera veio do `main`. **Resolvido:** reto, para baixo e nos pés, com pano e com armadura completa.
+
+O golpe de machado, que tinha saído avermelhado e interrompido, saiu inteiro e sem cor estranha no lote 53238099568; a causa não foi confirmada. O aviso de malha inválida também não apareceu em corpo e movimento.
+
+Esse lote mostrou mais dois defeitos, corrigidos na bancada e **por ver no jogo**:
+
+- **Sapato fora da calça:** a bota nascia 4 a 5 cm para fora do tornozelo e a barra da calça 1,4 cm para dentro. As duas foram para o eixo da canela; vale para bota, bota de pele e calça bufante.
+- **Braço esquerdo por dentro do peito** nos golpes de duas mãos: em 144 instantes de machado, lança e espada longa, estava dentro do tronco em 34; agora em 1, de raspão.
 
 | Prova | Resultado | Onde |
 |---|---|---|
@@ -144,8 +161,8 @@ O caminho mais curto para usá-los: (1) retopologia para 25 a 35 mil triângulos
 | pé de apoio, quase morte e guarda | 0 a 2 cm/s durante o apoio | bancada |
 | cabeça nova no corpo: 4 cabeças, cabeça virada, elmo e capuz | sem vão no pescoço; conferido a olho | bancada |
 | montar o corpo | 41 a 115 ms; repartir os pesos, 2 a 14 ms | bancada |
-| fotos e vídeos de antes e depois | na fila da nuvem, lote 53208743385 | falta |
-| corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas tiradas, sem erro no console; **fotos ainda não conferidas** | jogo, nuvem |
+| fotos e vídeos de antes e depois | na fila da nuvem, lote 53238099568 (o 53236812471 foi trocado: usava a base com a conta de mistura errada) | falta |
+| corpo novo, sem a cabeça nova: povos, guarda, armaduras e juntas | seis folhas conferidas a olho, sem erro no console; os ofícios saíam quase iguais, corrigido depois | jogo, nuvem |
 | quadro inteiro | 194 a 196 chamadas de desenho, 868 a 879 mil triângulos; conta do esqueleto, 0,06 a 0,08 ms (sem comparação com o antes) | jogo, nuvem |
 | quadros por segundo | só na tomada | falta |
 
@@ -153,9 +170,10 @@ Repetir: `python3 ferramentas/foto/esqueleto/gera.py saida.json grupos` e a fila
 
 ## Pendências
 
-- **Da prova conjunta 1 (`previas/conjunto/`), por corrigir:** calça da mulher em farpas por dentro da coxa (achar se é peso da virilha ou a malha da calça); mesma pose de braço com machado, espada e lança; pescoço com gola de malha.
-- **Mão no cabo:** ligar a grossura de `V8.armaCabo(id, y)` (`teste/itens-raros`, 14601ac5) ao fecho dos dedos.
-- **Cabeça nova, por conferir no jogo:** sombra, primeira pessoa, elmos, capuzes e memória ao trocar de rosto.
+- **Da prova conjunta 1, corrigido na bancada e por ver no jogo:** calça em farpas (as pernas da malha vinham coladas por dentro; agora cada uma tem a sua face), pose de braço igual para toda arma e barba que esticava.
+- **Pescoço com gola de malha:** a gola nova é da frente das armaduras; falta ver as duas juntas.
+- **Mão no cabo:** trocar a medida por família pela de `V8.armaCabo` quando `teste/itens-raros` entrar no conjunto.
+- **Cabeça nova, por conferir no jogo:** nasal, bacinete e capuzes. Nas duas rodadas locais, trocar de rosto nove vezes não aumentou a memória (na base nova, 3.055 malhas e 265 imagens do começo ao fim); na nuvem o número subiu no fim, e falta saber por quê.
 - **Quadros por segundo não medidos:** o Mac ficou na bateria o tempo todo. Não dá para dizer que atinge 30.
 - A capa ganhou mola, mas a forma ainda é dura. O desenho novo está sendo combinado com a frente das armaduras e pede prévia. Bainha e cabelo não têm movimento próprio.
 - Anéis, periapto e diadema têm lugar no corpo, mas não aparecem: é visual novo e pede prévia aprovada. O roteiro da prévia está pronto (`joias`, em `gera.py`).

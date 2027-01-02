@@ -7,9 +7,6 @@
   {let reg=[],rT=0,dT=0,i0=0;const junta=()=>{const vis=new Set(reg.map(r=>r.o)),N=[];for(const top of scene.children){if(top===P.g||top===skyGroup||top.userData.keep)continue;top.traverse(o=>{if(vis.has(o)||!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.userData.tag||o.userData.keep||o.layers.mask!==1||!o.geometry||!o.material||o.material.transparent||o.material.isMeshBasicMaterial)return;if(!o.geometry.boundingSphere)o.geometry.computeBoundingSphere();const e=o.matrixWorld.getMaxScaleOnAxis(),r=o.geometry.boundingSphere.radius*e;if(!(r<1.25))return;N.push({o,top,l:r<.3?46:r<.7?64:88});});}reg=reg.filter(r=>r.top.parent===scene).concat(N);};
    const _tw=V8.tickWorld;V8.tickWorld=function(dt){if(_tw)_tw(dt);if((rT-=dt)<=0){rT=9;junta();}if((dT-=dt)>0)return;dT=.5;const x=camera.position.x,z=camera.position.z;for(const r of reg){const d=Math.hypot(r.top.position.x-x,r.top.position.z-z),m=d<(r.o.layers.mask?r.l+4:r.l)?1:0;if(r.o.layers.mask!==m&&r.o.layers.mask<2)r.o.layers.mask=m;}
      for(const o of V8.trigos||(V8.trigos=scene.children.filter(o=>o.userData.tag==='trigo'||o.userData.tag==='couve')))o.visible=player.zone==='vila'&&z<104&&Math.hypot(x,z-20)<120;};V8.longe=()=>reg.length;}
-  /* placa de vídeo reiniciou: guarda o progresso e deixa o navegador devolver o contexto */
-  renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();const i=renderer.info;
-    V8.lost={ms:Math.round(performance.now()),msg:e.statusMessage,quadro:i.render.frame,calls:i.render.calls,tri:i.render.triangles};});
   /* ?cena=x,z,yaw[,zona]&hora=12&clima=chuva&dist=8&pitch=0.3 — só desenvolvimento, não grava save */
   const q=new URLSearchParams(location.search);
   if(q.has('auto')){V8.obst=obstacles;V8.cercas=CERCAS;V8.cena3=scene;}

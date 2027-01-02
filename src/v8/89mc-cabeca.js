@@ -6,13 +6,13 @@
    cobertura sob elmo, coifa, gorro ou capuz o cabelo assenta no volume do crânio
    O corpo só perde a cabeça antiga quando a nova já chegou: nunca se vê gente sem cabeça. */
 V8.cabeca=(()=>{
-  const{ss,clamp,mix}=V8,BARRA=(y,z,b)=>y+b-Math.min(.075,Math.max(0,-z)*.68);/* altura acima do corte inclinado: baixo na garganta, alto na nuca */
+  const{ss,clamp}=V8,mix=(a,b,k)=>a+(b-a)*k,/* V8.mix já é o volume do som quando este arquivo carrega (60b-mesa) */BARRA=(y,z,b)=>y+b-Math.min(.075,Math.max(0,-z)*.68);/* altura acima do corte inclinado: baixo na garganta, alto na nuca */
   /* onde a malha do pescoço acaba, em cada cabeça: só conta pele perto do eixo */
   const barra=(p,fio,c)=>{const L=[];for(let i=0;i<fio.length;i++){const x=p[i*3],y=p[i*3+1],z=p[i*3+2];if(fio[i]>.2||y>-.10||Math.hypot(x-c[0],z-c[2])>.085)continue;L.push(y-Math.min(.075,Math.max(0,-z)*.68));}L.sort((a,b)=>a-b);return L.length?-L[Math.floor(L.length*.02)]:.205;};
   const ALT=1.85;const ZO=(oz,olho,hk,e)=>oz+(olho[2]+.010)*hk-.105*e;
   const fica=(K,y,z,b=R?R.b:.205)=>{const e=K.alto/ALT;return BARRA((y-K.olho[1])*K.hk/e,(z*K.hk+K.oz-ZO(K.oz,K.olho,K.hk,e))/e,b)<.046;};/* o que sobra do pescoço do corpo, por baixo da barra */
   /* R: {p,n,fio,v,I} malha de origem; K: o que 40-corpo anota em geometry.userData.pescoco */
-  const encaixa=(R,D,K)=>{const{P,Q,T,wT,wP,yHd,oz,hx,hk,olho,alto,medidas,B,coberta}=K,n=R.v,e=alto/ALT,p=new Float32Array(n*3),N=new Float32Array(n*3),oy=yHd+olho[1]*hk;
+  const encaixa=(R,D,K)=>{const{P,Q,T,wT,wP,yHd,oz,hx,hk,olho,alto,medidas,B,coberta,elmo}=K,n=R.v,e=alto/ALT,p=new Float32Array(n*3),N=new Float32Array(n*3),oy=yHd+olho[1]*hk;
     /* superfície do pescoço do corpo: só os triângulos dali */
     const L=[],nv=P.length/3,NO=new Float32Array(nv*3),X=v=>P[v*3]*hx,Y=v=>yHd+P[v*3+1]*hk,Z=v=>oz+P[v*3+2]*hk;
     for(let i=0;i<T.length;i+=3){const[a,b,c]=[T[i],T[i+1],T[i+2]],m=Math.max(Y(a),Y(b),Y(c))-oy;if(m>-.06*e||Math.min(Y(a),Y(b),Y(c))-oy<-.36*e)continue;L.push(a,b,c);
@@ -29,7 +29,7 @@ V8.cabeca=(()=>{
     const zO=ZO(oz,olho,hk,e);let zo=zO;{const f=raio(yC,oz-.02,0,1),t=raio(yC,oz-.02,0,-1);if(f&&t&&f[0]<.085)zo=clamp(oz-.02+(f[0]-t[0])/2-D.pescoco.c[2]*e,zO-.015,zO+.015);}
     const czE=zo+D.pescoco.c[2]*e;
     /* casco do crânio antigo, para o cabelo assentar debaixo de elmo e capuz */
-    let casco=null;if(coberta){const NA=48,NB=28,G=new Float32Array(NA*NB);casco={NA,NB,G,cy:yHd+.060*hk,cz:oz-.012*hk};for(let v=0;v<nv;v++){const x=X(v),y=Y(v)-casco.cy,z=Z(v)-casco.cz,r=Math.hypot(x,y,z);if(Y(v)-oy<-.10||r>.25)continue;const a=Math.floor((Math.atan2(x,z)/(2*Math.PI)+.5)*NA)%NA,b=Math.floor(Math.acos(clamp(y/r,-1,1))/Math.PI*NB);for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++){const q=(a+i+NA)%NA+clamp(b+j,0,NB-1)*NA;G[q]=Math.max(G[q],r);}}}
+    let casco=null;if(coberta){const NA=48,NB=28,G=new Float32Array(NA*NB);casco={NA,NB,G,cy:yHd+.060*hk,cz:oz-.012*hk};for(let v=0;v<nv;v++){const x=X(v),y=Y(v)-casco.cy,z=Z(v)-casco.cz,r=Math.hypot(x,y,z);if(Y(v)-oy<-.10||r>.25)continue;const a=Math.floor((Math.atan2(x,z)/(2*Math.PI)+.5)*NA)%NA,b=Math.floor(Math.acos(clamp(y/r,-1,1))/Math.PI*NB);for(let i=-2;i<=2;i++)for(let j=-1;j<=1;j++){const q=(a+i+NA)%NA+clamp(b+j,0,NB-1)*NA;G[q]=Math.max(G[q],r);}}/* no topo sobram células sem medida: herdam das vizinhas, senão o cabelo dali escapa do elmo */for(let n=0;n<NB;n++){let falta=0;const C=G.slice();for(let b=0;b<NB;b++)for(let a=0;a<NA;a++){if(C[a+b*NA])continue;let t=0,w=0;for(const[x,y]of[[1,0],[-1,0],[0,1],[0,-1]]){const b2=b+y;if(b2<0||b2>=NB)continue;const q=C[(a+x+NA)%NA+b2*NA];if(q){t+=q;w++;}}if(w)G[a+b*NA]=t/w;else falta=1;}if(!falta)break;}}
     const FX=Math.min(.105,R.b-.112);/* a faixa de encaixe para antes da mandíbula */
     const b={n,p,si:new Array(n*4).fill(0),sw:new Array(n*4).fill(0)};
     for(let i=0;i<n;i++){const x0=R.p[i*3],y0=R.p[i*3+1],z0=R.p[i*3+2],ba=Math.max(0,R.n[i*4+3])/127,fio0=Math.max(ba,ss(.15,.5,R.fio[i]));let fio=fio0,x=x0*e,y=oy+y0*e,z=zo+z0*e,nx=R.n[i*4]/127,ny=R.n[i*4+1]/127,nz=R.n[i*4+2]/127;
@@ -47,7 +47,7 @@ V8.cabeca=(()=>{
       wh=1-wt-wn;
       if(casco){const X1=x,Y1=y-casco.cy,Z1=z-casco.cz,r=Math.hypot(X1,Y1,Z1),a=Math.floor((Math.atan2(X1,Z1)/(2*Math.PI)+.5)*casco.NA)%casco.NA,c=clamp(Math.floor(Math.acos(clamp(Y1/r,-1,1))/Math.PI*casco.NB),0,casco.NB-1),g=casco.G[a+c*casco.NA];
         /* o rosto fica: só assenta o que está na testa para cima, dos lados e atrás */
-        const rosto=ss(.15,.55,Z1/r)*(1-ss(.030,.060,y0)),m=(1-rosto)*(1-ba)*ss(-.11,-.06,y0);if(g&&r>g*.985&&m>0){const k=mix(1,g*.985/r,m);x=X1*k;y=casco.cy+Y1*k;z=casco.cz+Z1*k;}}
+        const rosto=ss(.15,.55,Z1/r)*(1-ss(.030,.060,y0)),m=(1-rosto)*(1-ba)*(elmo?ss(-.17,-.12,y0)*ss(.02,-.02,Z1)+ss(-.11,-.06,y0)*(1-ss(.02,-.02,Z1)):ss(-.11,-.06,y0));const ju=elmo?mix(.90,.74,ss(-.045,.03,y0)):.985;/* o elmo de chapa é mais justo que o crânio antigo, e por dentro dele ninguém vê */if(g&&r>g*ju&&m>0){const k=mix(1,g*ju/r,m);x=X1*k;y=casco.cy+Y1*k;z=casco.cz+Z1*k;}}
       p[i*3]=x;p[i*3+1]=y;p[i*3+2]=z;const l=Math.hypot(nx,ny,nz)||1;N[i*3]=nx/l;N[i*3+1]=ny/l;N[i*3+2]=nz/l;
       b.si[i*4]=B.head;b.sw[i*4]=wh;b.si[i*4+1]=B.neck;b.sw[i*4+1]=wn;b.si[i*4+2]=B.torso;b.sw[i*4+2]=wt;}
     V8.esq72.reparte(b,medidas);return{p,N,si:b.si,sw:b.sw,e,zo,oy};};

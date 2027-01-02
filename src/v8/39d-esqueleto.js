@@ -42,7 +42,7 @@
     const fecha=[];for(let f=0;f<5;f++){let pai=Q();for(let j=0;j<3;j++){const L=[];for(let i=0;i<n;i++)if(dono[i]===f&&peso[i*4+j+1]>.85)L.push(i);const R=L.length>5?giro(L):pai.clone();fecha.push(pai.clone().invert().multiply(R));pai=R;}}
     return{n,dono,peso,centro,fecha};})();
   /* em descanso os dedos já caem um pouco fechados, o mínimo mais que o indicador; fechando, o mínimo vai na frente */
-  const SOLTO=[.13,.15,.20,.25,.29];
+  const SOLTO=[.13,.15,.20,.25,.29];/* cabo fino: acima de 1, só o polegar, o indicador e o médio apertam mais */const FINO=[.5,1,.8,.25,0];
 
   /* ================= REPARTIR O PESO =================
      A malha nasce com peso nos 17 ossos (40-corpo). Aqui cada vértice passa aos 72, e volta a quatro por vértice. */
@@ -105,7 +105,7 @@
       /* ---- a torção do pulso entra aos poucos no antebraço ---- */
       q3.copy(qr).invert().multiply(qw);if(q3.w<0)q3.set(-q3.x,-q3.y,-q3.z,-q3.w);const tl=Math.hypot(q3.y,q3.w)||1;q2.set(0,q3.y/tl,0,q3.w/tl);q4.copy(I).slerp(q2,.72);filho(W(L.antebT),W(L.e),wr.position,q4);q4.slerp(q3,.5);filho(W(L.punho),W(L.e),wr.position,q4);
       /* ---- dedos ---- */
-      const Mw=wr.matrixWorld,g=ex?(s?ex.uPu.value.y:ex.uPu.value.x):0,wi=L.w*3;for(let k=0;k<5;k++){const a=SOLTO[k],t=clamp(a+(1-a)*clamp(g*(1+.10*(k-1))+.06*(k-2)*g*(1-g)*4,0,1),0,1);let pai=Mw,b=wi;for(let j=0;j<3;j++){const i=L.ded+k*3+j,o3=i*3,F=MAO.fecha[k*3+j];v3.set(p[o3]-p[b],p[o3+1]-p[b+1],p[o3+2]-p[b+2]);if(s)q2.copy(F);else q2.set(F.x,-F.y,-F.z,F.w);filho(W(i),pai,v3,q3.copy(I).slerp(q2,t));pai=W(i);b=o3;}}
+      const Mw=wr.matrixWorld,g=ex?(s?ex.uPu.value.y:ex.uPu.value.x):0,wi=L.w*3;for(let k=0;k<5;k++){const a=SOLTO[k],t=clamp(a+(1-a)*clamp(g*(1+.10*(k-1))+.06*(k-2)*g*(1-g)*4,0,1),0,1)+Math.max(0,g-1)*FINO[k];let pai=Mw,b=wi;for(let j=0;j<3;j++){const i=L.ded+k*3+j,o3=i*3,F=MAO.fecha[k*3+j];v3.set(p[o3]-p[b],p[o3+1]-p[b+1],p[o3+2]-p[b+2]);if(s)q2.copy(F);else q2.set(F.x,-F.y,-F.z,F.w);filho(W(i),pai,v3,q3.copy(I).slerp(q2,t));pai=W(i);b=o3;}}
       /* ---- perna ---- */
       const le=c[L.l],kn=c[L.k],an=c[L.t];filho(W(L.virilha),c[0].matrixWorld,le.position,meia(le.quaternion));const kx=Math.min(1.57,2*Math.acos(Math.min(1,Math.abs(kn.quaternion.w))));filho(W(L.joelho),le.matrixWorld,v3.copy(kn.position).addScaledVector(EZ,.003*Math.sin(kx)),meia(kn.quaternion));filho(W(L.tornoz),kn.matrixWorld,an.position,meia(an.quaternion));
       /* ---- artelhos: o calcanhar sobe, a ponta fica no chão ---- */

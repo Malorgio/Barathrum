@@ -8,7 +8,7 @@
   const G={perigo:2.3,corpo:2.1,efeito:2.0,ambiente:3.0,musica:1.5,tela:1.7};
   /* o que cada um regula nos Ajustes: ambiente, e efeito junto com o corpo */
   const volDe=n=>{const m=settings.mix||{};return n==='ambiente'?m.ambiente??1:n==='efeito'||n==='corpo'?m.efeito??1:1;};
-  V8.mix=k=>(settings.mix||{})[k]??1;V8.poeMix=(k,v)=>{settings.mix={...settings.mix,[k]:v};if(!A&&V8.mesa)for(const n in V8.mesa.bus)V8.mesa.bus[n].gain.setTargetAtTime(G[n]*volDe(n),V8.mesa.bus[n].context.currentTime,.05);};
+  V8.volumeDe=k=>(settings.mix||{})[k]??1;/* não chamar de V8.mix: é a conta de mistura de 00-base, e trocar esse nome prendia a câmera no corpo */V8.poeVolume=(k,v)=>{settings.mix={...settings.mix,[k]:v};if(!A&&V8.mesa)for(const n in V8.mesa.bus)V8.mesa.bus[n].gain.setTargetAtTime(G[n]*volDe(n),V8.mesa.bus[n].context.currentTime,.05);};
   const mesa=ac=>{let m=mesas.get(ac);if(m)return m;const ent=ac.createGain(),cp=ac.createDynamicsCompressor(),tr=ac.createDynamicsCompressor(),saida=ac.createGain();
     ent.gain.value=A?3.2:1;cp.threshold.value=A?-20:-15;cp.knee.value=A?14:12;cp.ratio.value=A?3.5:2.2;cp.attack.value=A?.006:.012;cp.release.value=.28;
     tr.threshold.value=-4;tr.knee.value=0;tr.ratio.value=20;tr.attack.value=.001;tr.release.value=.12;saida.gain.value=.82;
