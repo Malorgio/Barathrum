@@ -102,7 +102,7 @@ V8.batechapa=function(def,M,sp){
  const LISTA=[];if(def)LISTA.push(def.chapa?def.chapa(P_,A):null,def.elmo&&!sp.helm&&H[def.elmo]?H[def.elmo]():null);
  if(sp.helm&&sp.helm!=='coifa')LISTA.push((H[sp.helm==='grande'?'fechado':sp.helm]||H.nasal)());
  const q=sp.pecas;if(q){const f=v=>v==='ferro'?A.aco:A.couro;if(q.ombros)LISTA.push(P_.ombreira(f(q.ombros),q.ombros==='ferro'?4:3));if(q.bracos)LISTA.push(P_.cotovelo(A.aco));if(q.antebracos)LISTA.push(P_.avambraco(f(q.antebracos),{cordao:q.antebracos!=='ferro'}));if(q.joelhos)LISTA.push(P_.joelho(A.aco));if(q.pescoco==='ferro')LISTA.push(P_.gorjal(A.aco));}
- if(sp.av&&V8.avulsas)LISTA.push(V8.avulsas.faz(sp.av,{T,Br,Pn,yH,yW,yT,yS,yN,yL,yK,yA,yE,yWr,ax,lx,hx,hy,hz,RX,RY,RZ,oy,ox,b,par,wB,tor,cab,saia,bra,per_,casca,vivo,pt,placas,cravos,pesa,nuca,calota,aba,P_,H,A}));
+ if(sp.av&&V8.avulsas)LISTA.push(V8.avulsas.faz(sp.av,{T,Br,Pn,yH,yW,yT,yS,yN,yL,yK,yA,yE,yWr,ax,lx,hx,hy,hz,RX,RY,RZ,oy,ox,b,par,wB,tor,cab,saia,bra,per_,casca,vivo,pt,placas,cravos,pesa,nuca,calota,aba,P_,H,A,fe}));
  const E=LISTA.flat(9).filter(Boolean);if(!E.length)return null;
  return assa({n:'chapa'+(def?def.n:''),f:()=>E},sp.player?.46:.27,'corpo');};
 

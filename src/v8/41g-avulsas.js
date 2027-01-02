@@ -40,6 +40,23 @@ const mascara=K=>{const{hx,hy,hz,RX,RY,RZ,oy,ox}=K,a=K.A.couroC,zf=hz+RZ;return 
 const anelT=(K,t,dy=0,e=.6)=>{const y=K.oy+5.4+1.5*(1-cos(t))*.5+dy,q=clamp((y-K.hy)/K.RY,-1,1),s=Math.sqrt(1-q*q);return[K.hx+sin(t)*(K.RX*s+e),y,K.hz+cos(t)*(K.RZ*s+e)];};
 const trancado=(K,a,R,n,e)=>rep(3,j=>U(rep(49,i=>{const t=i/48*TAU,f=t*n+j*TAU/3;const p=anelT(K,t,cos(f)*R*1.7,e+sin(f)*R*1.2);return p;}),t=>R*(.8+.35*V8.hash2(Math.floor(t*40),j)),a,{n:150,s:6}));
 const ESPINHO=mt('madeira',0x3c2c1e,0x261a12,0x16100b,{r:.75,b:.7}),ESTANHO=mt('metal',0x77736c,0x4c4842,0x262320,{m:.8,r:.45,b:.7}),OURO=mt('metal',0x8a6a2c,0x59421c,0x1e180f,{m:.85,r:.42,b:.8});
+/* ---- corpetes inteiros: o perfil sobe pelo ombro até o pescoço e desce aberto até a coxa; escama, lâmina, tala e linho seguem o mesmo perfil ---- */
+const perfil=K=>{const{T,yS,yL,ax}=K,lado=T(yS-9);return y=>{if(y>yS-9){const c=Math.pow(clamp((y-yS+9)/14.5,0,1),1/.6),f=Math.acos(c)*2/PI,rx=Math.min(lado.rx,ax-2.5);return{x:lado.x,z:lado.z,rx:mix(8.2,rx,f),rz:mix(8.6,lado.rz,f)};}if(y<yL){const e=T(yL),d=yL-y;return{x:e.x,z:e.z,rx:e.rx+d*.13,rz:e.rz+d*.17};}return T(y);};};
+/* a cava fica livre para o braço */
+const cava=K=>(t,y)=>!(Math.abs(sin(t))>.80&&y<K.yS+1.5&&y>K.yS-15);
+const ACO_E=mt('metal',0x6c675e,0x433d34,0x241c15,{m:.85,r:.42,b:.8}),BRONZE_V=mt('metal',0x7a5c32,0x4e3a20,0x21190f,{m:.8,r:.46,b:.8}),ESCAMA=mt('metal',0x46585a,0x2c3a3c,0x4a3822,{m:.75,r:.40,b:.7}),FERRO_E=mt('metal',0x3a3835,0x23211f,0x3a2a1c,{m:.8,r:.50,b:.9}),LINHO_=mt('pano',0xa39577,0x82745a,0x55472f,{r:.95,b:.3,f:90});
+/* ripa: chapa estreita, abaulada, em pé; cada uma um pouco diferente na altura e na folga */
+const ripas=(K,Q,n,y0,y1,e,a,se)=>rep(n,i=>{const t0=(i+.5)/n*TAU;if(se&&!se(t0))return null;const h=V8.hash2(i,n),w=TAU/n*.43;return F((u,v)=>{const q=u*2-1;return K.pt(Q,t0+q*w,mix(y0,y1,v)+(h-.5)*.7*(1-v),e+.62*Math.sqrt(Math.max(0,1-q*q))+(h-.5)*.22+.55*Math.pow(1-v,2)*.3);},a,10,16);});
+const CORPETE={
+ _talas:K=>{const Q=perfil(K),{A,yS,yW,yL,casca,vivo,cravos,pt}=K,s1=yW-2;return K.pesa([casca(Q,s1,yS+5,.55,A.couro,{nu:60,nv:16}),ripas(K,Q,20,s1,yS+4.4,.75,ACO_E),casca(Q,yL-13,s1-2,.9,A.couro,{nu:60,nv:10,f:(t,v)=>.9*(1-v)}),ripas(K,Q,18,yL-12,s1-2,1.5,ACO_E),
+   [[yS+4.6,1.3,2.6],[yS-10,1.45,1.8],[s1,1.3,2.8],[yL-1,2.1,1.8],[yL-12,2.5,2.6]].map(([y,e,h])=>[vivo(Q,y,e,.42,BRONZE_V,{y:h}),cravos(Q,rep(30,i=>[i/30*TAU,y,e+.45]),.42,A.latao)]),
+   LA.map(s=>[F((u,v)=>{const q=v<.5?0:1,w=Math.abs(v-.5)*2,y=yS+4-17*Math.pow(w,1.3),t=s*mix(1.05,.62,w),p=pt(Q,q?PI-t:t,y,1.7),d=(u-.5)*5.2;return[p[0]+d,p[1],p[2]];},A.couroC,4,26),rep(4,i=>S(.42,A.latao,pt(Q,s*(.72+.0*i),yS-1-i*3.4,2.1),[0,0,0],1,7))])],K.saia);},
+ _escamas:K=>{const Q=perfil(K),{A,yS,yW,yL,casca,vivo,placas}=K;return K.pesa([casca(Q,yL-19,yS+4.6,.30,A.couroE,{nu:60,nv:30}),placas(Q,{y0:yL-21,y1:yS+3.4,dy:2.5,h:4.4,w:3.7,e:.75,incl:1.0,bojo:.5,forma:'escama',se:cava(K)},ESCAMA),vivo(Q,yS+4.6,.8,.5,BRONZE_V,{y:1.5}),rep(2,j=>LA.map(s=>U(rep(9,i=>{const f=i/8;return K.pt(Q,s*mix(.10,1.15,Math.pow(f,1.4)),mix(yW+1+j*5,yS-4,f),2.0);}),.40,BRONZE_V,{n:30})))],K.saia);},
+ _lamelar:K=>{const Q=perfil(K),{A,yS,yL,yW,casca,vivo,placas}=K,y1=yS+3;return K.pesa([casca(Q,yL-25,yS+4.6,.30,A.laE,{nu:60,nv:30}),placas(Q,{y0:yL-27,y1,dy:3.5,h:5.2,w:2.5,e:.8,incl:.75,bojo:.35,forma:'lamela',alt:0,se:cava(K)},FERRO_E),rep(Math.floor((y1-yL+22)/7),i=>vivo(Q,y1-3.2-i*7,1.55,.17,A.couroC)),vivo(Q,yS+4.6,.8,.5,A.couroE,{y:1.5}),vivo(Q,yL-25,2.0,.34,A.couroE,{y:1.6})],K.saia);},
+ _linotorax:K=>{const Q=perfil(K),{A,yS,yL,yW,yH,casca,vivo,placas,cravos,pt}=K;return[K.pesa([casca(Q,yW-5,yS+4.8,.9,LINHO_,{nu:90,nv:26,f:(t,v)=>.10*sin(t*22)*sin(v*18)}),placas(Q,{y0:yW-1,y1:yS-12,dy:2.3,h:3.6,w:3.0,e:1.35,incl:.7,forma:'escama'},BRONZE_V),[yS-11,yW-1,yW-5].map(y=>vivo(Q,y,1.8,.36,A.laV,{y:2.4})),
+   /* ombreiras de linho que passam por cima e amarram no peito */LA.map(s=>[F((u,v)=>{const q=v<.5?0:1,w=Math.abs(v-.5)*2,y=yS+4.4-(q?10:16)*Math.pow(w,1.3),t=s*mix(1.02,.50,w),p=pt(Q,q?PI-t:t,y,2.3);return[p[0]+(u-.5)*7.4,p[1]+.2*(1-Math.abs(u-.5)*2),p[2]];},LINHO_,6,26),[-3.7,3.7].map(d=>U(rep(15,i=>{const v=i/14,q=v<.5?0:1,w=Math.abs(v-.5)*2,y=yS+4.4-(q?10:16)*Math.pow(w,1.3),p=pt(Q,q?PI-s*mix(1.02,.50,w):s*mix(1.02,.50,w),y,2.45);return[p[0]+d,p[1],p[2]];}),.34,BRONZE_V,{n:34})),S(.9,A.latao,pt(Q,s*.48,yS-10.6,3.0),[0,0,0],[1,1,.5],10),U([pt(Q,s*.48,yS-10.8,3),pt(Q,s*.3,yS-16,2.9),pt(Q,s*.12,yS-18,2.8)],.26,A.corda,{n:10})])],K.saia),
+   K.pesa([0,1].map(j=>placas(Q,{y0:yW-8.1-j*.01,y1:yW-7.5,dy:40,h:j?25:31,w:5.4,e:j?2.1:1.1,incl:j?1.7:1.5,bojo:.25,forma:'tira',larg:.94,alt:j},LINHO_)),K.saia),K.pesa([placas(Q,{y0:yL-20.4,y1:yL-20,dy:40,h:3.6,w:5.4,e:3.9,incl:.3,forma:'tira',larg:.96,alt:0},BRONZE_V),vivo(Q,yW-7,2.4,.55,A.couroE,{y:4})],K.saia)];},
+};
 const FICHA={
  palha:{tira:['hat'],cobre:1,f:chapeu},
  mascara:{tira:['hood'],f:mascara},
@@ -73,5 +90,5 @@ const FICHA={
  botasViagem:{tira:['pes'],f:K=>canoDobrado(K,K.A.couroE,K.yK-4,8,{tiras:[K.yK-19]})},
  botasPesc:{tira:['pes'],f:K=>canoDobrado(K,MUSGO,K.yK-1,3)},
 };
-return{FICHA,faz:(L,K)=>L.map(id=>FICHA[id]&&FICHA[id].f(K))};
+return{FICHA,faz:(L,K)=>L.map(id=>CORPETE[id]?CORPETE[id](K):FICHA[id]&&FICHA[id].f(K))};
 })();
