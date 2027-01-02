@@ -117569,7 +117569,7 @@ golpesSorteados:{
    quebrada. Nos inimigos era o contrário: o pulso ficava reto e o cabo atravessava os dedos.
    Aqui o braço faz o que o de gente faz. O antebraço gira no próprio eixo até o polegar olhar para onde a arma vai, metade no
    cotovelo e metade no pulso; o pulso inclina só o que um pulso inclina; o cabo fica um pouco atravessado na palma; e o que
-   faltar a arma acompanha. Vale para todo corpo que segura arma, escudo, tocha ou ferramenta.
+   faltar a arma acompanha. Vale para todo corpo que segura arma, escudo ou tocha.
    Última camada da pose: roda depois de todas e desfaz o que fez antes de a pose seguinte começar. */
 pulso:{
   if(!P||!P.J||!P.J.wristR||!V8.mira){console.warn('pulso sem braço');break pulso;}
@@ -117633,9 +117633,7 @@ pulso:{
   const outros=dt=>{const px=player.pos.x,pz=player.pos.z;
     for(const o of enemies){const k=o.k;if(!k||!k.J||!k.J.wristR||!k.armaId||!k.sword||!k.g.visible||!k.g.parent||o.dead||o.zone!==player.zone||Math.hypot(k.g.position.x-px,k.g.position.z-pz)>26)continue;
       const M=V8.ARMAS[k.armaId],em=k.em||{},arco=M&&M[3]==='arco';if(k.sword.visible&&M&&M[2]&&!arco&&M[3]!=='besta')guarda2(k,k.sword,k.armaId,(em.duas||0)*(1-(em.gol||0))*(o.atkT>0?0:1));if(k.sword.visible&&arma(k,k.sword,arco?1:0,1,Math.max(em.gol||0,em.ap||0,o.atkT>0?1:0),dt,arco)&&!arco&&em.duas>.01&&M&&M[2]){outra(k,k.sword,k.armaId,em.duas,false,dt);}
-      if(k.shield&&k.shield.visible&&k.shield.userData.mao&&!(em.duas>.3))escudo(k,k.shield,1,dt);}
-    for(const v of villagers){const k=v.k,G=k&&k.tool;if(!G||!G.visible||!k.J||!k.J.wristR||G.parent!==k.J.wristR||!k.g.visible||!k.g.parent||v.dead||Math.hypot(k.g.position.x-px,k.g.position.z-pz)>26)continue;
-      /* ferramenta de quem trabalha: o gesto manda nela, a mão só se acerta ao cabo */guarda(k,G);G.updateWorldMatrix(true,false);G.getWorldQuaternion(qG);rumo.copy(PT).applyQuaternion(qG);if(mao(k,0,rumo,1,limite(0),dt))firma(G,qG,rumo,9);}};
+      if(k.shield&&k.shield.visible&&k.shield.userData.mao&&!(em.duas>.3))escudo(k,k.shield,1,dt);}};
 
   /* ================= OS CORPOS ESCULPIDOS =================
      Cavaleiro, guardas, caçador, emboscada, mercenários, esqueletos: a pose deles põe a mão inteira na linha da lâmina, e o pulso

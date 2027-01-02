@@ -33,7 +33,7 @@ Em graus, da mão sobre o antebraço.
 
 ## Fora
 
-Andar a cavalo, nadar, rolar e as cenas seguem como eram.
+Andar a cavalo, nadar, rolar e as cenas seguem como eram. Os moradores com ferramenta também: neles o pulso já era reto.
 
 ## Provar
 
