@@ -16,7 +16,9 @@
     q2.setFromUnitVectors(dn,up);q3.copy(q2).invert();const lo=V().copy(fo).applyQuaternion(q3);q2.multiply(q1.setFromAxisAngle(Y,Math.atan2(lo.x,lo.z)));arm.quaternion.slerp(q2,w);
     const be=-Math.acos(Math.max(-1,Math.min(1,up.dot(fo))));el.quaternion.slerp(q1.setFromEuler(e.set(be,0,0)),w);wr.quaternion.slerp(q1.identity(),w);arm.updateMatrixWorld(true);};
   V8.alcanca=alcanca;V8.mira=mira;
-  const pega=(k,G,id,w,gol)=>{const M=V8.ARMAS[id],g=M[1];let r=M[2];if(!r)return;if(gol){const sg=r[0]+r[1]>2*g?1:-1,pe=g+sg*10;r=sg>0?[Math.min(pe,r[0]),r[1]]:[r[0],Math.max(pe,r[1])];}/* no golpe a mão corre pelo cabo até perto da outra */k.armL.updateWorldMatrix(true,false);S.setFromMatrixPosition(k.armL.matrixWorld);let m=9;for(let i=0;i<=6;i++){const y=r[0]+(r[1]-r[0])*i/6;F.set(0,-(y-g)*.01,0);G.localToWorld(F);const d=F.distanceTo(S);if(d<m){m=d;T.copy(F);}}alcanca(k,1,V().copy(T),w*(m<.75?1:Math.max(0,1-(m-.75)*5)));};
+  /* gol: 0 a 1, o quanto a mão pode correr pelo cabo até perto da outra. so: só mede, não move o braço. Devolve a distância do ombro ao cabo; o ponto fica em pega.T */
+  const pega=(k,G,id,w,gol,so)=>{const M=V8.ARMAS[id],g=M[1];let r=M[2];if(!r)return;if(gol){const sg=r[0]+r[1]>2*g?1:-1,pe=g+sg*10,x=+gol;r=sg>0?[r[0]+(Math.min(pe,r[0])-r[0])*x,r[1]]:[r[0],r[1]+(Math.max(pe,r[1])-r[1])*x];}
+    k.armL.updateWorldMatrix(true,false);S.setFromMatrixPosition(k.armL.matrixWorld);F.copy(S);G.updateWorldMatrix(true,false);G.worldToLocal(F);F.set(0,Math.max(-(r[1]-g)*.01,Math.min(-(r[0]-g)*.01,F.y)),0);G.localToWorld(F);const m=F.distanceTo(S);T.copy(F);pega.T.copy(F);if(!so)alcanca(k,1,V().copy(T),w*(m<.75?1:Math.max(0,1-(m-.75)*5)));return m;/* o quanto o cabo está do ombro */};pega.T=V();
   V8.pega=pega;const vai=(o,k,alvo,dt,v)=>o[k]=(o[k]||0)+(alvo-(o[k]||0))*(1-Math.exp(-dt*v));
   /* golpe de arma pesada, com as duas mãos: tempo, mão direita (a partir do meio dos ombros,
      em comprimentos de braço) e para onde vai a ponta. O fio segue sempre o giro. */
