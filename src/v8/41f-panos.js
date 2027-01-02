@@ -79,7 +79,6 @@ const SAIOTES={
  armaduraBispo:{de:['yW',-.055],ate:['yK',-.16],cor:[.085,.014,.018],rasga:.03,dentes:25,pregas:15,abre:.055,estola:1,semente:41},
  vigilia:{de:['yW',-.050],ate:['yK',-.25],cor:[.044,.040,.038],rasga:.09,dentes:23,pregas:19,abre:.085,semente:42},
  cacador:{de:['yW',-.070],ate:['yL',-.27],cor:[.038,.054,.024],rasga:.16,dentes:17,pregas:13,abre:.035,semente:43},
- trapos:{de:['yW',-.060],ate:['yK',-.13],cor:[.070,.060,.046],rasga:.26,dentes:17,pregas:13,abre:.050,ab:.50,semente:45},
  malhaSineiro:{de:['yW',-.070],ate:['yK',-.03],cor:[.075,.056,.038],rasga:.24,dentes:15,pregas:13,abre:.045,ab:.36,semente:44},
 };
 const saiote=(L,M,o)=>{const g=novo(),{rente,cz}=mede(L,M,.25),NT=120,N=28,sd=o.semente,y1=M[o.de[0]]+o.de[1],y0=M[o.ate[0]]+o.ate[1],ab=o.ab||0,tab=[],id=[],tri=[];
@@ -87,7 +86,7 @@ const saiote=(L,M,o)=>{const g=novo(),{rente,cz}=mede(L,M,.25),NT=120,N=28,sd=o.
   for(let p=0;p<5;p++){const q=tab.map(l=>l.slice());for(let c=0;c<=NT;c++)for(let k=0;k<=N;k++){const e=q[(c+NT-1)%NT][k],d=q[(c+1)%NT][k],s=q[c][Math.max(0,k-1)];tab[c][k]=Math.max(q[c][k],(e+d+q[c][k])/3,s-.003);}}
   for(let c=0;c<=NT;c++){const u=c/NT*2-1,a=u*(PI-ab),col=[];id.push(col);const ci=clamp((a/PI+1)/2,0,1)*NT,i0=Math.min(NT-1,Math.floor(ci)),d=o.dentes||21,x=(a/TAU+.5)*d,f=x-Math.floor(x),h=h2(Math.floor(x),sd),rg=(o.rasga||0)*(h*.55+(.25+.75*h2(Math.floor(x),sd+3))*.45*Math.pow(Math.abs(f*2-1),1.4));
     for(let k=0;k<=N;k++){const v=k/N,y=mix(y1,y0+rg,v),b=clamp((y1-y)/(y1-y0),0,1)*N,j=Math.min(N-1,Math.floor(b)),t=q=>mix(tab[q][j],tab[q][j+1],b-j),on=Math.sin(a*(o.pregas||15)+sd+.6*Math.sin(v*3+a*2))+.5*Math.sin(a*((o.pregas||15)*1.7|0)+2);
-      const fr=PI-Math.abs(a),arco=fr*t(i0),es=o.estola?ss(.066,.058,arco):0;let r=mix(t(i0),t(i0+1),ci-i0)+.009+(o.abre||.04)*v*v+(.002+.013*v)*(on+1.2)*(1-.75*es)+.005*es-(k?0:.024)/* a boca entra e encosta na armadura */;
+      const fr=PI-Math.abs(a),arco=fr*t(i0),es=o.estola?ss(.066,.058,arco):0;let r=mix(t(i0),t(i0+1),ci-i0)+.009+(o.abre||.04)*v*v+(.002+.013*v)*(on+1.2)*(1-.75*es)+.005*es-(k?k<2?.014:0:.046)/* a boca entra e encosta na armadura */;
       const n=T.ruido(a*3+20,y*9,sd)*.6+T.ruido(a*11+40,y*23,sd+3)*.4,kk=(.66+.6*n)*(.78+.30*clamp(.5+on*.33,0,1)),su=ss(M.yK+.12,y0,y)*ss(.3,.6,n+v*.25)*.6;let cor=o.cor;
       if(o.estola){const B_=[.20,.135,.052],e2=Math.abs(Math.abs(arco)-.135);if(arco<.066){const lo=Math.abs(Math.sin(y*62))*Math.abs(Math.sin(arco*95+.6));cor=arco>.052?B_:[.125+.10*lo,.078+.07*lo,.030+.022*lo];}else if(e2<.006||v>.955||v<.075)cor=B_;}
       col.push(poe(g,[Math.sin(a)*r,y,cz-Math.cos(a)*r],cor.map((q,e)=>mix(q*kk,[.060,.046,.032][e]*(.6+.6*n),su)),[a*1.1,y*4],T.saia(M,Math.sin(a)*r,y),.5*ss(M.yL,y0,y)));}
