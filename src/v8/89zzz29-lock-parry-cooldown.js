@@ -29,7 +29,7 @@ lockParryCooldown:{
   let parrySegurado=false;
   const abreParry=()=>{
     encara();
-    if(player.st>=14&&player.atkT<=0&&player.rollT<=0&&!player.dead){
+    if(player.st>=14&&player.atkT<=0&&player.rollT<=0&&!player.dead&&!noMergulho()){
       parryT=.15;parrySegurado=true;
       console.log('parry: botao direito apertado, janela 0.15s, guarda segurada'+(alvo()?', de frente para '+alvo().name:''));
     }

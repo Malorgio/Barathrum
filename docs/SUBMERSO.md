@@ -34,6 +34,7 @@ Cada lugar se vê do anterior, ou a areia limpa da rota leva até ele. São no m
 
 - O olhar aponta o rumo; pulo sobe, agachar segurado desce, toque curto volta à tona, como antes. No fundo do Seixo o corpo anda um pouco mais (2,3 m/s, contra 1,95).
 - **Fôlego:** 66 s nadando, 51 com pressa, 85 parado (era 44, 34 e 56). Vale em toda água. A barra continua sem número.
+- **Sem golpe nem aparo** (Felipe, 02/01/2027): de cabeça debaixo d'água, e já na descida, nenhuma arma ataca nem apara, por tecla, mouse, controle ou toque, e nada se gasta. Golpe no meio, aparo aberto e carga segurada caem ao mergulhar; botão segurado no fundo não solta golpe na tona. Na superfície os dois seguem valendo. A guarda (bloquear) não mudou. Quem decide é `V8.mergulhando`, em `89zy-nado.js`.
 - **Ar preso:** gruta, torre e câmara da nau. Ali a cabeça para na linha d'água e o fôlego volta.
 - **Câmera:** desce com quem mergulha. No mar ela parava perto da tona. Em terceira pessoa agora também se olha para cima.
 

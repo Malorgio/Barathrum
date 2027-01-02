@@ -55484,8 +55484,9 @@ function toggleLock(){
   if(best){lockTarget=best;lockRing.visible=true;flashPrompt('Mirando: '+best.name);}
   else flashPrompt('Nada para mirar.');
 }
+const noMergulho=()=>!!(window.__v8&&window.__v8.mergulhando&&window.__v8.mergulhando()); // mergulhando não há golpe nem aparo (89zy-nado)
 function tryParry(){
-  if(!started||player.dead||parryT>0||player.atkT>0||player.rollT>0)return;
+  if(!started||player.dead||parryT>0||player.atkT>0||player.rollT>0||noMergulho())return;
   if(player.st<14){flashPrompt('Sem fôlego para aparar.');return;}
   player.st-=8;parryT=0.3;noiseBurst(0.1,1800,0.12);}
 
@@ -57534,7 +57535,7 @@ bind('btnInv',()=>toggleEquip());bind('btnParry',tryParry);
 document.getElementById('equipClose').addEventListener('click',()=>toggleEquip(false));
 
 function tryAttack(heavy=false,charge=0){
-  if(!started||player.dead||player.atkT>0||player.rollT>0||player.reloadT>0||player.healT>0)return;
+  if(!started||player.dead||player.atkT>0||player.rollT>0||player.reloadT>0||player.healT>0||noMergulho())return;
   const w=WEAPONS[player.weapon],a=ARMORS[player.armor];
   const cost=w.stam*a.stam*0.3;
   if(player.st<cost){flashPrompt('Sem fôlego.');return;}
@@ -72924,7 +72925,7 @@ const V8dom=[];
   const rola=d=>{if(V8.pulo>.05||player.dead)return;if(player.atkT>0&&player.atkT<player.atkDur*.45)player.atkT=0;const era=moveDir;if(d){const m=mundo(d[0],d[1]);moveDir=()=>m;}tryRoll();moveDir=era;if(player.rollT>0){V8.som('asas',player.pos.x,player.pos.z,{v:.12,rate:.6});V8.poeira(player.pos.x,player.pos.z,5);V8.agachado=false;}else if(player.atkT>0||player.hurtT>0)buffer={f:()=>rola(d),t:.16};};
   const mira=()=>{/* corpo aponta: alvo travado, ou para onde anda, ou para onde a câmera olha */if(lockTarget&&!lockTarget.dead){player.yaw=Math.atan2(lockTarget.pos.x-player.pos.x,lockTarget.pos.z-player.pos.z);return;}const m=moveDir();let y=V8.ave>.5&&m.mag<.2?player.yaw:V8.fp>.5||m.mag<.2||WEAPONS[player.weapon].type==='ranged'&&!(V8.ave>.5)?camYaw:Math.atan2(m.x,m.z);
     if(cfg.assist){let b=null,bs=.6;for(const e of enemies){if(e.dead||e.zone!==player.zone)continue;const dx=e.pos.x-player.pos.x,dz=e.pos.z-player.pos.z,d=hyp(dx,dz);if(d>WEAPONS[player.weapon].range+1.1||WEAPONS[player.weapon].type==='ranged')continue;const a=Math.abs(wrap(Math.atan2(dx,dz)-y));if(a<bs){bs=a;b=Math.atan2(dx,dz);}}if(b!==null)y=b;}player.yaw=y;};
-  faceCursor=function(){};const _ta=tryAttack;tryAttack=function(h,c){if(h instanceof Event)h=false;if(V8.fazendo&&V8.fazendo())return;if(player.atkT>0||player.rollT>0){buffer={f:()=>tryAttack(h,c),t:.20};return;}if(V8.carga)V8.larga();mira();_ta(h,c);if(player.atkT>0&&WEAPONS[player.weapon].type!=='ranged'){const p=h?1.5:.9;player.vel.x+=Math.sin(player.yaw)*p*1.6;player.vel.z+=Math.cos(player.yaw)*p*1.6;V8.agachado=false;}};
+  faceCursor=function(){};const _ta=tryAttack;tryAttack=function(h,c){if(h instanceof Event)h=false;if(V8.fazendo&&V8.fazendo()||noMergulho())return;if(player.atkT>0||player.rollT>0){buffer={f:()=>tryAttack(h,c),t:.20};return;}if(V8.carga)V8.larga();mira();_ta(h,c);if(player.atkT>0&&WEAPONS[player.weapon].type!=='ranged'){const p=h?1.5:.9;player.vel.x+=Math.sin(player.yaw)*p*1.6;player.vel.z+=Math.cos(player.yaw)*p*1.6;V8.agachado=false;}};
   const pula=()=>{if(V8.escala&&V8.escala.on)return;if(player.swimming&&V8.nado&&V8.nado.on){if(V8.escala&&V8.escala.tenta())return;if(V8.nado.d<.7||V8.nado.fundo)V8.nado.quer=false;return;}if(player.rollT>0||player.atkT>0||player.healT>0||V8.pulo>0||V8.salto.prep>0||V8.salto.am>.35||player.swimming||V8.carga||V8.px.peso>.3)return;if(V8.escala&&V8.escala.tenta())return;/* de frente para mureta ou parede baixa, sobe em vez de saltar (89zzp1) */const c=8*ARMORS[player.armor].stam;if(player.st<c)return flashPrompt('Sem fôlego.');player.st-=c;V8.salto.sobe(4.9*(encumbrance()>1?.8:1)*(V8.peso&&V8.peso.agora().i>1?.92:1));V8.agachado=false;V8.som('asas',player.pos.x,player.pos.z,{v:.10,rate:.7});};
   /* o cinto: até seis coisas à mão */
   const CT=V8.cinto=[{id:'curativo',n:()=>player.bandage+player.herb,nome:()=>player.bandage>0?'Curativo':'Erva',usa:()=>tryHeal()},{id:'comida',n:()=>player.food,nome:'Pão',usa:()=>V8.faz('comendo',1.7,()=>consume('food'))},{id:'agua',n:()=>player.water,nome:'Cantil',usa:()=>V8.faz('bebendo',1.3,()=>consume('water'))},{id:'assado',n:()=>player.kit.carneAssada+player.kit.sopa+player.kit.racao,nome:'Refeição',usa:()=>V8.faz('comendo',2.1,()=>eatKit())},{id:'remedio',n:()=>player.kit.remedio,nome:'Remédio',usa:()=>V8.faz('tomando remédio',1.8,()=>useRemedio())}];V8.cintoI=0;
@@ -72932,8 +72933,8 @@ const V8dom=[];
   /* luz e cura: toque usa, segurar troca (89zzc) */const seg={},SEGURA=380,pega=id=>{if(seg[id])return;const q=seg[id]={};q.t=setTimeout(()=>{q.foi=1;if(jogando()&&V8.maos4)V8.maos4.troca(id);},SEGURA);},larga4=id=>{const q=seg[id];if(!q)return;delete seg[id];clearTimeout(q.t);if(!q.foi&&jogando()&&V8.maos4)V8.maos4.usa(id);};
   const roda=d=>{for(let k=1;k<=CT.length;k++){const i=(V8.cintoI+d*k+CT.length*9)%CT.length;if(CT[i].n()>0||k===CT.length){V8.cintoI=i;break;}}V8.cintoT=3;};
   const R={pular:pula,rolar:()=>rola(null),agachar:()=>{if(cfg.segura.agachar)V8.agachado=true;else V8.agachado=!V8.agachado;},
-   atacar:()=>{if(V8.fazendo&&V8.fazendo())return;atkDown=performance.now();pressT=atkDown;player.charging=true;},
-   bloquear:()=>{if(V8.maoE&&V8.golpeE&&V8.golpeE())return;if(WEAPONS[player.weapon].type==='ranged'){V8.aponta=cfg.segura.mirar?true:!V8.aponta;return;}if(!cfg.segura.bloquear&&player.blocking){player.blocking=false;return;}player.blocking=true;pT0=performance.now();if(player.st>=14&&parryT<=0&&player.atkT<=0&&player.rollT<=0)parryT=.20;},
+   atacar:()=>{if(V8.fazendo&&V8.fazendo()||noMergulho())return;atkDown=performance.now();pressT=atkDown;player.charging=true;},
+   bloquear:()=>{if(V8.maoE&&V8.golpeE&&V8.golpeE())return;if(WEAPONS[player.weapon].type==='ranged'){V8.aponta=cfg.segura.mirar?true:!V8.aponta;return;}if(!cfg.segura.bloquear&&player.blocking){player.blocking=false;return;}player.blocking=true;pT0=performance.now();if(player.st>=14&&parryT<=0&&player.atkT<=0&&player.rollT<=0&&!noMergulho())parryT=.20;},
    travar:()=>toggleLock(),arma:()=>cycleWeapon(),bainha:()=>V8.arma&&V8.arma.troca(),escudo:()=>V8.trocaE?V8.trocaE():legado('KeyG'),municao:()=>legado('KeyY'),interagir:()=>tryRest(),usar:()=>{const c=CT[V8.cintoI];V8.cintoT=3;if(V8.fazendo&&V8.fazendo()||player.rollT>0||player.atkT>0)return;if(c.n()<=0){flashPrompt('Sem '+(typeof c.nome==='function'?'curativo':c.nome.toLowerCase())+'.');return;}c.usa();},cintoProx:()=>roda(1),cintoAnt:()=>roda(-1),
    tocha:()=>{if(player.torchOn)return consume('torch');if(player.torch<=0)return consume('torch');V8.faz('acendendo a tocha',player.rollT>0?1:.55,()=>{consume('torch');V8.som('apaga',player.pos.x,player.pos.z,{v:.25,rate:.6});});},armadilha:()=>legado('KeyZ'),acampar:()=>legado('KeyV'),receitas:()=>legado('KeyX'),pessoa:()=>{const n=V8.fpOn?3:cfg.vista==='ave'?1:'ave';V8.poeVista(n);flashPrompt(n===1?'Primeira pessoa.':n===3?'Terceira pessoa.':'Vista de cima. A roda do mouse aproxima.');},
    mochila:()=>toggleEquip(),mapa:()=>toggleMap(),mmAmplia:()=>V8.minimapa&&V8.minimapa.amplia(),mmEsconde:()=>V8.minimapa&&V8.minimapa.esconde(),personagem:()=>toggleSpecial(),habilidades:()=>toggleSkills(),diario:()=>toggleJournal(),bestiario:()=>toggleBestiary(),ajuda:()=>{if(onboarding.active)endOnboarding();else painel(true);},hud:()=>legado('KeyU'),pausa:()=>pausa(true)};
@@ -99054,6 +99055,10 @@ if(!/[?&]nado=velho/.test(location.search)){
   const pesado=()=>V8.peso?V8.peso.agora().i>1||encumbrance()>1.3:ARMORS[player.armor].weight==='pesado';
   const lago=(x,z)=>{const a=L&&L.agua(x,z);return a&&a[2]==='lago'?a[0]:0;};
   const daqui=()=>{if(V8.escala&&V8.escala.agua!=null&&!player.dead)return V8.escala.agua;/* a meio da subida ainda é água: a espada só volta à mão lá em cima */if(player.zone!=='vila'||player.dead||!player.swimming)return null;const p=player.pos,t=_ta('vila',p.x,p.z);if(!t.water)return null;if(t.mar){const y=V8.nadoY&&V8.nadoY(p.x,p.z,0);return y==null?null:y+1.62;}return lago(p.x,p.z)>0?L.Y:null;};
+  /* mergulhando não há golpe nem aparo (Felipe, 02/01/2027): conta do mergulho para baixo, o mesmo .42 que gasta o ar, e a descida até lá. Na tona e na água rasa, nada muda.
+     Quem recusa o botão é o jogo (noMergulho, em game-source); aqui cai o que vinha de cima: golpe no meio, aparo aberto e carga segurada, que também não sai ao voltar à tona */
+  V8.mergulhando=()=>N.on&&!player.dead&&(N.d>.42||N.quer&&N.vy>.3);
+  const larga=()=>{player.atkT=0;player.charging=false;parryT=0;};
   /* o impulso manda no passo: a água segura, a perna empurra */
   /* a média é 1 e a água não solta: entre um impulso e outro o corpo desliza, não para. Antes ia de .42 a 1.4 e o nado parecia engasgar */
   const pulso=ph=>.92+.17*Math.exp(-Math.pow((ph-.76)/.20,2))+.09*Math.exp(-Math.pow((ph-.30)/.18,2));
@@ -99142,6 +99147,7 @@ if(!/[?&]nado=velho/.test(location.search)){
         if(N.ar<.34&&(avT-=dt)<0){avT=2.4;som('coracao',.5,1,{prio:1});if(N.ar<.2&&!feito){feito=1;flashPrompt(N.fundo?'O ferro prende no fundo. Procure a margem.':'O peito pede ar. Sobe.');}}
         if(N.ar<=0){player.hp-=dt*9;camShake=Math.max(camShake,.05);if((coT-=dt)<0){coT=1.6;som('gargarejo',.6,1,{prio:1});}if(player.hp<=0){player.hp=0;die();return;}}}
       else{if(vinha){if(SOM_ANTIGO||!realAudio.buffers.vozArFora1){som('golfada',N.ar<.35?.8:.4,1,{prio:1});if(N.ar<.12)som('tosse',.6);}/* o ar e a tosse agora são da boca do protagonista, em 89zz3b */if(!sob){anel(p.x,p.z,1.1);gota(p.x,nv,p.z,14,.8);}}feito=0;N.ar=Math.min(1,N.ar+dt*.42);}
+      if(V8.mergulhando())larga();
       N.modo=N.fundo?'fundo':sob?'mergulho':N.costas>.5?'boia':pes?'pesado':anda?'peito':'parado';
       /* passada */
       const nada=anda&&!N.fundo&&N.costas<.5?1:0;N.nd=(N.nd||0)+(nada-(N.nd||0))*Math.min(1,dt*4.4);const T=sob?2.0:pes?1.35:corre?1.12:1.6,p0=N.ph;
@@ -110408,7 +110414,7 @@ lockParryCooldown:{
   let parrySegurado=false;
   const abreParry=()=>{
     encara();
-    if(player.st>=14&&player.atkT<=0&&player.rollT<=0&&!player.dead){
+    if(player.st>=14&&player.atkT<=0&&player.rollT<=0&&!player.dead&&!noMergulho()){
       parryT=.15;parrySegurado=true;
       console.log('parry: botao direito apertado, janela 0.15s, guarda segurada'+(alvo()?', de frente para '+alvo().name:''));
     }
